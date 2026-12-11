@@ -1,0 +1,3989 @@
+{
+ "schema": "pp-tth/m292c53ee32-b46-batchC/release-table/v1",
+ "key": "stable_id|cell",
+ "decision_source": "the reviewer's per-graph verdicts (records/review-record.json graphs[]): 0 release, 96 release-with-label, 0 withhold",
+ "package_labels": [
+  "bare Feynman-gauge single graphs (not gauge invariant); GAUGE-DEPENDENT SUBSET",
+  "archived 500 GeV event only (no two-loop master values at the 1 TeV event yet)",
+  "every graph uses master rows reached only through the public bank T2 or ZT2 (no second T1 contraction route)"
+ ],
+ "package_notes": [
+  "P8 calibration (package note): the producer's batch-C contraction of the already released D0128 [gg-two_loop_born-1] (fe791035d566558a938cec76eeb61b07), D0373 [gg-two_loop_born-1] (f7e8afd040e723c079a0051e1c0e774d) and D0911 [gg-two_loop_born-1] (d0fcf97adaefd300d477b1592f3c11d1) reproduces benchmarks/gg-light-massless72 to <= 1.83e-15 of the largest coefficient (reviewer: 1.825e-15, 6.709e-16, 5.004e-16; producer: max relative 1.608e-15, 6.102e-16, 4.770e-16), and the producer's 'identical to batch B' holds to the 30 printed significant digits of batch B (max relative difference 3.8e-30), not byte for byte"
+ ],
+ "graphs": {
+  "6ef0243ef925c839e4eb82e36490b0fa|gg-two_loop_born-1": {
+   "stable_id": "6ef0243ef925c839e4eb82e36490b0fa",
+   "cell": "gg-two_loop_born-1",
+   "display_name": "D0399",
+   "chart": "m292_beam_heavy",
+   "dashboard_status_at_snapshot": "not_started",
+   "decision": "release-with-label",
+   "review_verdict": "release-with-label",
+   "labels": [
+    "bare Feynman-gauge single graph (not gauge invariant)",
+    "numerator verified word-by-word at one fresh prime (N1); the second prime (N2) by Schwartz-Zippel at 4 random rho points (pre-registered budget substitute)",
+    "uses master rows ZT2[5], ZT2[7], ZT2[12], ZT2[13], ZT2[14], ZT2[15], ZT2[18], ZT2[19] reached only through the public bank ZT2 with no second T1 contraction route (checked by the exact literal basis, ZT2 = Z(T2), the rules tables vs fresh-prime Laporta, drop-root, and the bank's internal s0-via-s1 vs s4 route agreement <= 0.022 of its error)",
+    "display name D0399 also names a different graph in gg-two_loop_born-0: identify by (stable_id, cell) = (6ef0243ef925c839e4eb82e36490b0fa, gg-two_loop_born-1)"
+   ],
+   "notes": [],
+   "review_checks": {
+    "N_primes_word_by_word": 1,
+    "N_all_pass": true,
+    "N_offgrid_selfcheck_all": true,
+    "N2_schwartz_zippel": {
+     "points": 4,
+     "mismatching_points": 0,
+     "pass": true
+    },
+    "N_complex_entries": 8637,
+    "N_carrying_pivots": [
+     0,
+     1,
+     2
+    ],
+    "N_carrying_flip_caught": true,
+    "N_value_level_pivot_control": true,
+    "map_and_first_chart": true,
+    "T_chart_pass": true,
+    "V_pass": true,
+    "V_entries": 40,
+    "V_worst_over_combined_u": "9.023e-20",
+    "V_negation_caught": true,
+    "V_drop_root": {
+     "dropped_rows": 18,
+     "caught": true
+    }
+   }
+  },
+  "a8896291971ab3b3574182bd83db2e98|gg-two_loop_born-1": {
+   "stable_id": "a8896291971ab3b3574182bd83db2e98",
+   "cell": "gg-two_loop_born-1",
+   "display_name": "D0400",
+   "chart": "m292_beam_heavy",
+   "dashboard_status_at_snapshot": "not_started",
+   "decision": "release-with-label",
+   "review_verdict": "release-with-label",
+   "labels": [
+    "bare Feynman-gauge single graph (not gauge invariant)",
+    "numerator verified word-by-word at one fresh prime (N1); the second prime (N2) by Schwartz-Zippel at 4 random rho points (pre-registered budget substitute)",
+    "uses master rows ZT2[5], ZT2[7], ZT2[12], ZT2[13], ZT2[14], ZT2[15], ZT2[18], ZT2[19] reached only through the public bank ZT2 with no second T1 contraction route (checked by the exact literal basis, ZT2 = Z(T2), the rules tables vs fresh-prime Laporta, drop-root, and the bank's internal s0-via-s1 vs s4 route agreement <= 0.022 of its error)",
+    "display name D0400 also names a different graph in gg-two_loop_born-0: identify by (stable_id, cell) = (a8896291971ab3b3574182bd83db2e98, gg-two_loop_born-1)"
+   ],
+   "notes": [],
+   "review_checks": {
+    "N_primes_word_by_word": 1,
+    "N_all_pass": true,
+    "N_offgrid_selfcheck_all": true,
+    "N2_schwartz_zippel": {
+     "points": 4,
+     "mismatching_points": 0,
+     "pass": true
+    },
+    "N_complex_entries": 8637,
+    "N_carrying_pivots": [
+     0,
+     1
+    ],
+    "N_carrying_flip_caught": true,
+    "N_value_level_pivot_control": true,
+    "map_and_first_chart": true,
+    "T_chart_pass": true,
+    "V_pass": true,
+    "V_entries": 40,
+    "V_worst_over_combined_u": "2.279e-19",
+    "V_negation_caught": true,
+    "V_drop_root": {
+     "dropped_rows": 18,
+     "caught": true
+    }
+   }
+  },
+  "5a4163bb8f7b6acda5d1fbc10fde635e|gg-two_loop_born-1": {
+   "stable_id": "5a4163bb8f7b6acda5d1fbc10fde635e",
+   "cell": "gg-two_loop_born-1",
+   "display_name": "D0401",
+   "chart": "m292_beam_heavy",
+   "dashboard_status_at_snapshot": "not_started",
+   "decision": "release-with-label",
+   "review_verdict": "release-with-label",
+   "labels": [
+    "bare Feynman-gauge single graph (not gauge invariant)",
+    "numerator verified word-by-word at one fresh prime (N1); the second prime (N2) by Schwartz-Zippel at 4 random rho points (pre-registered budget substitute)",
+    "uses master rows ZT2[7], ZT2[13] reached only through the public bank ZT2 with no second T1 contraction route (checked by the exact literal basis, ZT2 = Z(T2), the rules tables vs fresh-prime Laporta, drop-root, and the bank's internal s0-via-s1 vs s4 route agreement <= 0.022 of its error)",
+    "display name D0401 also names a different graph in gg-two_loop_born-0: identify by (stable_id, cell) = (5a4163bb8f7b6acda5d1fbc10fde635e, gg-two_loop_born-1)"
+   ],
+   "notes": [],
+   "review_checks": {
+    "N_primes_word_by_word": 1,
+    "N_all_pass": true,
+    "N_offgrid_selfcheck_all": true,
+    "N2_schwartz_zippel": {
+     "points": 4,
+     "mismatching_points": 0,
+     "pass": true
+    },
+    "N_complex_entries": 3642,
+    "N_carrying_pivots": [
+     0,
+     1,
+     2
+    ],
+    "N_carrying_flip_caught": true,
+    "N_value_level_pivot_control": true,
+    "map_and_first_chart": true,
+    "T_chart_pass": true,
+    "V_pass": true,
+    "V_entries": 40,
+    "V_worst_over_combined_u": "1.153e-18",
+    "V_negation_caught": true,
+    "V_drop_root": {
+     "dropped_rows": 2,
+     "caught": true
+    }
+   }
+  },
+  "f4f2673c5f8b062d9926f0ae0db34dca|gg-two_loop_born-1": {
+   "stable_id": "f4f2673c5f8b062d9926f0ae0db34dca",
+   "cell": "gg-two_loop_born-1",
+   "display_name": "D0402",
+   "chart": "m292_beam_heavy",
+   "dashboard_status_at_snapshot": "not_started",
+   "decision": "release-with-label",
+   "review_verdict": "release-with-label",
+   "labels": [
+    "bare Feynman-gauge single graph (not gauge invariant)",
+    "numerator verified word-by-word at one fresh prime (N1); the second prime (N2) by Schwartz-Zippel at 4 random rho points (pre-registered budget substitute)",
+    "uses master rows ZT2[7], ZT2[13] reached only through the public bank ZT2 with no second T1 contraction route (checked by the exact literal basis, ZT2 = Z(T2), the rules tables vs fresh-prime Laporta, drop-root, and the bank's internal s0-via-s1 vs s4 route agreement <= 0.022 of its error)",
+    "display name D0402 also names a different graph in gg-two_loop_born-0: identify by (stable_id, cell) = (f4f2673c5f8b062d9926f0ae0db34dca, gg-two_loop_born-1)"
+   ],
+   "notes": [],
+   "review_checks": {
+    "N_primes_word_by_word": 1,
+    "N_all_pass": true,
+    "N_offgrid_selfcheck_all": true,
+    "N2_schwartz_zippel": {
+     "points": 4,
+     "mismatching_points": 0,
+     "pass": true
+    },
+    "N_complex_entries": 3642,
+    "N_carrying_pivots": [
+     0,
+     1
+    ],
+    "N_carrying_flip_caught": true,
+    "N_value_level_pivot_control": true,
+    "map_and_first_chart": true,
+    "T_chart_pass": true,
+    "V_pass": true,
+    "V_entries": 40,
+    "V_worst_over_combined_u": "6.957e-20",
+    "V_negation_caught": true,
+    "V_drop_root": {
+     "dropped_rows": 2,
+     "caught": true
+    }
+   }
+  },
+  "3e6901896ad19e079d91051970e2d688|gg-two_loop_born-1": {
+   "stable_id": "3e6901896ad19e079d91051970e2d688",
+   "cell": "gg-two_loop_born-1",
+   "display_name": "D0407",
+   "chart": "m292_beam_heavy",
+   "dashboard_status_at_snapshot": "not_started",
+   "decision": "release-with-label",
+   "review_verdict": "release-with-label",
+   "labels": [
+    "bare Feynman-gauge single graph (not gauge invariant)",
+    "numerator verified word-by-word at one fresh prime (N1); the second prime (N2) by Schwartz-Zippel at 4 random rho points (pre-registered budget substitute)",
+    "uses master rows ZT2[5], ZT2[12] reached only through the public bank ZT2 with no second T1 contraction route (checked by the exact literal basis, ZT2 = Z(T2), the rules tables vs fresh-prime Laporta, drop-root, and the bank's internal s0-via-s1 vs s4 route agreement <= 0.022 of its error)",
+    "display name D0407 also names a different graph in gg-two_loop_born-0: identify by (stable_id, cell) = (3e6901896ad19e079d91051970e2d688, gg-two_loop_born-1)"
+   ],
+   "notes": [],
+   "review_checks": {
+    "N_primes_word_by_word": 1,
+    "N_all_pass": true,
+    "N_offgrid_selfcheck_all": true,
+    "N2_schwartz_zippel": {
+     "points": 4,
+     "mismatching_points": 0,
+     "pass": true
+    },
+    "N_complex_entries": 3642,
+    "N_carrying_pivots": [
+     0,
+     1,
+     2
+    ],
+    "N_carrying_flip_caught": true,
+    "N_value_level_pivot_control": true,
+    "map_and_first_chart": true,
+    "T_chart_pass": true,
+    "V_pass": true,
+    "V_entries": 40,
+    "V_worst_over_combined_u": "8.860e-19",
+    "V_negation_caught": true,
+    "V_drop_root": {
+     "dropped_rows": 2,
+     "caught": true
+    }
+   }
+  },
+  "0cf5a2e55da99411791d240a820ec366|gg-two_loop_born-1": {
+   "stable_id": "0cf5a2e55da99411791d240a820ec366",
+   "cell": "gg-two_loop_born-1",
+   "display_name": "D0408",
+   "chart": "m292_beam_heavy",
+   "dashboard_status_at_snapshot": "not_started",
+   "decision": "release-with-label",
+   "review_verdict": "release-with-label",
+   "labels": [
+    "bare Feynman-gauge single graph (not gauge invariant)",
+    "numerator verified word-by-word at one fresh prime (N1); the second prime (N2) by Schwartz-Zippel at 4 random rho points (pre-registered budget substitute)",
+    "uses master rows ZT2[5], ZT2[12] reached only through the public bank ZT2 with no second T1 contraction route (checked by the exact literal basis, ZT2 = Z(T2), the rules tables vs fresh-prime Laporta, drop-root, and the bank's internal s0-via-s1 vs s4 route agreement <= 0.022 of its error)",
+    "display name D0408 also names a different graph in gg-two_loop_born-0: identify by (stable_id, cell) = (0cf5a2e55da99411791d240a820ec366, gg-two_loop_born-1)"
+   ],
+   "notes": [],
+   "review_checks": {
+    "N_primes_word_by_word": 1,
+    "N_all_pass": true,
+    "N_offgrid_selfcheck_all": true,
+    "N2_schwartz_zippel": {
+     "points": 4,
+     "mismatching_points": 0,
+     "pass": true
+    },
+    "N_complex_entries": 3642,
+    "N_carrying_pivots": [
+     0,
+     1
+    ],
+    "N_carrying_flip_caught": true,
+    "N_value_level_pivot_control": true,
+    "map_and_first_chart": true,
+    "T_chart_pass": true,
+    "V_pass": true,
+    "V_entries": 40,
+    "V_worst_over_combined_u": "5.313e-19",
+    "V_negation_caught": true,
+    "V_drop_root": {
+     "dropped_rows": 2,
+     "caught": true
+    }
+   }
+  },
+  "03d24d5e579365973675dfdb14728450|gg-two_loop_born-1": {
+   "stable_id": "03d24d5e579365973675dfdb14728450",
+   "cell": "gg-two_loop_born-1",
+   "display_name": "D0409",
+   "chart": "m292_id",
+   "dashboard_status_at_snapshot": "partial",
+   "decision": "release-with-label",
+   "review_verdict": "release-with-label",
+   "labels": [
+    "bare Feynman-gauge single graph (not gauge invariant)",
+    "uses master rows T2[5], T2[7], T2[12], T2[13], T2[14], T2[15], T2[18], T2[19] reached only through the public bank T2 with no second T1 contraction route (checked by the exact literal basis, the rules tables vs fresh-prime Laporta, drop-root, and the bank's internal s0-via-s1 vs s4 route agreement <= 0.022 of its error)",
+    "dashboard status before this batch: partial (earlier benchmark work on this graph exists, no released value): the release supersedes it and should set the status explicitly",
+    "display name D0409 also names a different graph in gg-two_loop_born-0: identify by (stable_id, cell) = (03d24d5e579365973675dfdb14728450, gg-two_loop_born-1)"
+   ],
+   "notes": [],
+   "review_checks": {
+    "N_primes_word_by_word": 3,
+    "N_all_pass": true,
+    "N_offgrid_selfcheck_all": true,
+    "N2_schwartz_zippel": {
+     "points": 4,
+     "mismatching_points": 0,
+     "pass": true
+    },
+    "N_complex_entries": 25911,
+    "N_carrying_pivots": [
+     0,
+     1
+    ],
+    "N_carrying_flip_caught": true,
+    "N_value_level_pivot_control": true,
+    "map_and_first_chart": true,
+    "T_chart_pass": true,
+    "V_pass": true,
+    "V_entries": 40,
+    "V_worst_over_combined_u": "2.490e-19",
+    "V_negation_caught": true,
+    "V_drop_root": {
+     "dropped_rows": 18,
+     "caught": true
+    }
+   }
+  },
+  "09d61eb8e4f5d5d7225f895b9c4d5ddc|gg-two_loop_born-1": {
+   "stable_id": "09d61eb8e4f5d5d7225f895b9c4d5ddc",
+   "cell": "gg-two_loop_born-1",
+   "display_name": "D0410",
+   "chart": "m292_id",
+   "dashboard_status_at_snapshot": "partial",
+   "decision": "release-with-label",
+   "review_verdict": "release-with-label",
+   "labels": [
+    "bare Feynman-gauge single graph (not gauge invariant)",
+    "uses master rows T2[5], T2[7], T2[12], T2[13], T2[14], T2[15], T2[18], T2[19] reached only through the public bank T2 with no second T1 contraction route (checked by the exact literal basis, the rules tables vs fresh-prime Laporta, drop-root, and the bank's internal s0-via-s1 vs s4 route agreement <= 0.022 of its error)",
+    "dashboard status before this batch: partial (earlier benchmark work on this graph exists, no released value): the release supersedes it and should set the status explicitly",
+    "display name D0410 also names a different graph in gg-two_loop_born-0: identify by (stable_id, cell) = (09d61eb8e4f5d5d7225f895b9c4d5ddc, gg-two_loop_born-1)"
+   ],
+   "notes": [],
+   "review_checks": {
+    "N_primes_word_by_word": 3,
+    "N_all_pass": true,
+    "N_offgrid_selfcheck_all": true,
+    "N2_schwartz_zippel": {
+     "points": 4,
+     "mismatching_points": 0,
+     "pass": true
+    },
+    "N_complex_entries": 25911,
+    "N_carrying_pivots": [
+     0,
+     1,
+     2
+    ],
+    "N_carrying_flip_caught": true,
+    "N_value_level_pivot_control": true,
+    "map_and_first_chart": true,
+    "T_chart_pass": true,
+    "V_pass": true,
+    "V_entries": 40,
+    "V_worst_over_combined_u": "3.718e-20",
+    "V_negation_caught": true,
+    "V_drop_root": {
+     "dropped_rows": 18,
+     "caught": true
+    }
+   }
+  },
+  "a62b38ef298233c7e26289ecd3eda508|gg-two_loop_born-1": {
+   "stable_id": "a62b38ef298233c7e26289ecd3eda508",
+   "cell": "gg-two_loop_born-1",
+   "display_name": "D0415",
+   "chart": "m292_id",
+   "dashboard_status_at_snapshot": "not_started",
+   "decision": "release-with-label",
+   "review_verdict": "release-with-label",
+   "labels": [
+    "bare Feynman-gauge single graph (not gauge invariant)",
+    "uses master rows T2[5], T2[12] reached only through the public bank T2 with no second T1 contraction route (checked by the exact literal basis, the rules tables vs fresh-prime Laporta, drop-root, and the bank's internal s0-via-s1 vs s4 route agreement <= 0.022 of its error)"
+   ],
+   "notes": [],
+   "review_checks": {
+    "N_primes_word_by_word": 3,
+    "N_all_pass": true,
+    "N_offgrid_selfcheck_all": true,
+    "N2_schwartz_zippel": {
+     "points": 4,
+     "mismatching_points": 0,
+     "pass": true
+    },
+    "N_complex_entries": 10926,
+    "N_carrying_pivots": [
+     0,
+     1
+    ],
+    "N_carrying_flip_caught": true,
+    "N_value_level_pivot_control": true,
+    "map_and_first_chart": true,
+    "T_chart_pass": true,
+    "V_pass": true,
+    "V_entries": 40,
+    "V_worst_over_combined_u": "7.591e-19",
+    "V_negation_caught": true,
+    "V_drop_root": {
+     "dropped_rows": 2,
+     "caught": true
+    }
+   }
+  },
+  "ce52cf0e11b05319f8c81497bd4331d6|gg-two_loop_born-1": {
+   "stable_id": "ce52cf0e11b05319f8c81497bd4331d6",
+   "cell": "gg-two_loop_born-1",
+   "display_name": "D0416",
+   "chart": "m292_id",
+   "dashboard_status_at_snapshot": "not_started",
+   "decision": "release-with-label",
+   "review_verdict": "release-with-label",
+   "labels": [
+    "bare Feynman-gauge single graph (not gauge invariant)",
+    "numerator verified word-by-word at one fresh prime (N1); the second prime (N2) by Schwartz-Zippel at 4 random rho points (pre-registered budget substitute)",
+    "uses master rows T2[5], T2[12] reached only through the public bank T2 with no second T1 contraction route (checked by the exact literal basis, the rules tables vs fresh-prime Laporta, drop-root, and the bank's internal s0-via-s1 vs s4 route agreement <= 0.022 of its error)"
+   ],
+   "notes": [],
+   "review_checks": {
+    "N_primes_word_by_word": 1,
+    "N_all_pass": true,
+    "N_offgrid_selfcheck_all": true,
+    "N2_schwartz_zippel": {
+     "points": 4,
+     "mismatching_points": 0,
+     "pass": true
+    },
+    "N_complex_entries": 3642,
+    "N_carrying_pivots": [
+     0,
+     1,
+     2
+    ],
+    "N_carrying_flip_caught": true,
+    "N_value_level_pivot_control": true,
+    "map_and_first_chart": true,
+    "T_chart_pass": true,
+    "V_pass": true,
+    "V_entries": 40,
+    "V_worst_over_combined_u": "1.884e-18",
+    "V_negation_caught": true,
+    "V_drop_root": {
+     "dropped_rows": 2,
+     "caught": true
+    }
+   }
+  },
+  "2ff5410a7c2a1b55ae06f0ea565aaefe|gg-two_loop_born-1": {
+   "stable_id": "2ff5410a7c2a1b55ae06f0ea565aaefe",
+   "cell": "gg-two_loop_born-1",
+   "display_name": "D0417",
+   "chart": "m292_id",
+   "dashboard_status_at_snapshot": "not_started",
+   "decision": "release-with-label",
+   "review_verdict": "release-with-label",
+   "labels": [
+    "bare Feynman-gauge single graph (not gauge invariant)",
+    "numerator verified word-by-word at one fresh prime (N1); the second prime (N2) by Schwartz-Zippel at 4 random rho points (pre-registered budget substitute)",
+    "uses master rows T2[7], T2[13] reached only through the public bank T2 with no second T1 contraction route (checked by the exact literal basis, the rules tables vs fresh-prime Laporta, drop-root, and the bank's internal s0-via-s1 vs s4 route agreement <= 0.022 of its error)"
+   ],
+   "notes": [],
+   "review_checks": {
+    "N_primes_word_by_word": 1,
+    "N_all_pass": true,
+    "N_offgrid_selfcheck_all": true,
+    "N2_schwartz_zippel": {
+     "points": 4,
+     "mismatching_points": 0,
+     "pass": true
+    },
+    "N_complex_entries": 3642,
+    "N_carrying_pivots": [
+     0,
+     1
+    ],
+    "N_carrying_flip_caught": true,
+    "N_value_level_pivot_control": true,
+    "map_and_first_chart": true,
+    "T_chart_pass": true,
+    "V_pass": true,
+    "V_entries": 40,
+    "V_worst_over_combined_u": "9.722e-19",
+    "V_negation_caught": true,
+    "V_drop_root": {
+     "dropped_rows": 2,
+     "caught": true
+    }
+   }
+  },
+  "f56093aae4605b95ce043609657ce90a|gg-two_loop_born-1": {
+   "stable_id": "f56093aae4605b95ce043609657ce90a",
+   "cell": "gg-two_loop_born-1",
+   "display_name": "D0418",
+   "chart": "m292_id",
+   "dashboard_status_at_snapshot": "not_started",
+   "decision": "release-with-label",
+   "review_verdict": "release-with-label",
+   "labels": [
+    "bare Feynman-gauge single graph (not gauge invariant)",
+    "numerator verified word-by-word at one fresh prime (N1); the second prime (N2) by Schwartz-Zippel at 4 random rho points (pre-registered budget substitute)",
+    "uses master rows T2[7], T2[13] reached only through the public bank T2 with no second T1 contraction route (checked by the exact literal basis, the rules tables vs fresh-prime Laporta, drop-root, and the bank's internal s0-via-s1 vs s4 route agreement <= 0.022 of its error)"
+   ],
+   "notes": [],
+   "review_checks": {
+    "N_primes_word_by_word": 1,
+    "N_all_pass": true,
+    "N_offgrid_selfcheck_all": true,
+    "N2_schwartz_zippel": {
+     "points": 4,
+     "mismatching_points": 0,
+     "pass": true
+    },
+    "N_complex_entries": 3642,
+    "N_carrying_pivots": [
+     0,
+     1,
+     2
+    ],
+    "N_carrying_flip_caught": true,
+    "N_value_level_pivot_control": true,
+    "map_and_first_chart": true,
+    "T_chart_pass": true,
+    "V_pass": true,
+    "V_entries": 40,
+    "V_worst_over_combined_u": "2.946e-18",
+    "V_negation_caught": true,
+    "V_drop_root": {
+     "dropped_rows": 2,
+     "caught": true
+    }
+   }
+  },
+  "ecc3843b6e08e92c7fb0a9d8f9fe66d5|gg-two_loop_born-1": {
+   "stable_id": "ecc3843b6e08e92c7fb0a9d8f9fe66d5",
+   "cell": "gg-two_loop_born-1",
+   "display_name": "D0992",
+   "chart": "m292_id",
+   "dashboard_status_at_snapshot": "not_started",
+   "decision": "release-with-label",
+   "review_verdict": "release-with-label",
+   "labels": [
+    "bare Feynman-gauge single graph (not gauge invariant)",
+    "uses master rows T2[7] reached only through the public bank T2 with no second T1 contraction route (checked by the exact literal basis, the rules tables vs fresh-prime Laporta, drop-root, and the bank's internal s0-via-s1 vs s4 route agreement <= 0.022 of its error)"
+   ],
+   "notes": [],
+   "review_checks": {
+    "N_primes_word_by_word": 3,
+    "N_all_pass": true,
+    "N_offgrid_selfcheck_all": true,
+    "N2_schwartz_zippel": {
+     "points": 4,
+     "mismatching_points": 0,
+     "pass": true
+    },
+    "N_complex_entries": 2907,
+    "N_carrying_pivots": [
+     0
+    ],
+    "N_carrying_flip_caught": true,
+    "N_value_level_pivot_control": true,
+    "map_and_first_chart": true,
+    "T_chart_pass": true,
+    "V_pass": true,
+    "V_entries": 40,
+    "V_worst_over_combined_u": "7.274e-18",
+    "V_negation_caught": true,
+    "V_drop_root": "no rooted rows used"
+   }
+  },
+  "83d7034efdfcfdb8666ffd5ab4aad6e1|gg-two_loop_born-1": {
+   "stable_id": "83d7034efdfcfdb8666ffd5ab4aad6e1",
+   "cell": "gg-two_loop_born-1",
+   "display_name": "D0993",
+   "chart": "m292_id",
+   "dashboard_status_at_snapshot": "not_started",
+   "decision": "release-with-label",
+   "review_verdict": "release-with-label",
+   "labels": [
+    "bare Feynman-gauge single graph (not gauge invariant)",
+    "numerator verified word-by-word at one fresh prime (N1); the second prime (N2) by Schwartz-Zippel at 4 random rho points (pre-registered budget substitute)",
+    "uses master rows T2[5], T2[7], T2[14], T2[15] reached only through the public bank T2 with no second T1 contraction route (checked by the exact literal basis, the rules tables vs fresh-prime Laporta, drop-root, and the bank's internal s0-via-s1 vs s4 route agreement <= 0.022 of its error)"
+   ],
+   "notes": [],
+   "review_checks": {
+    "N_primes_word_by_word": 1,
+    "N_all_pass": true,
+    "N_offgrid_selfcheck_all": true,
+    "N2_schwartz_zippel": {
+     "points": 4,
+     "mismatching_points": 0,
+     "pass": true
+    },
+    "N_complex_entries": 2784,
+    "N_carrying_pivots": [
+     0
+    ],
+    "N_carrying_flip_caught": true,
+    "N_value_level_pivot_control": true,
+    "map_and_first_chart": true,
+    "T_chart_pass": true,
+    "V_pass": true,
+    "V_entries": 40,
+    "V_worst_over_combined_u": "2.514e-18",
+    "V_negation_caught": true,
+    "V_drop_root": {
+     "dropped_rows": 6,
+     "caught": true
+    }
+   }
+  },
+  "9b36f5edf36ebc34b3812d2768e73f8d|gg-two_loop_born-1": {
+   "stable_id": "9b36f5edf36ebc34b3812d2768e73f8d",
+   "cell": "gg-two_loop_born-1",
+   "display_name": "D0994",
+   "chart": "m292_id",
+   "dashboard_status_at_snapshot": "not_started",
+   "decision": "release-with-label",
+   "review_verdict": "release-with-label",
+   "labels": [
+    "bare Feynman-gauge single graph (not gauge invariant)",
+    "numerator verified word-by-word at one fresh prime (N1); the second prime (N2) by Schwartz-Zippel at 4 random rho points (pre-registered budget substitute)",
+    "uses master rows T2[7] reached only through the public bank T2 with no second T1 contraction route (checked by the exact literal basis, the rules tables vs fresh-prime Laporta, drop-root, and the bank's internal s0-via-s1 vs s4 route agreement <= 0.022 of its error)"
+   ],
+   "notes": [],
+   "review_checks": {
+    "N_primes_word_by_word": 1,
+    "N_all_pass": true,
+    "N_offgrid_selfcheck_all": true,
+    "N2_schwartz_zippel": {
+     "points": 4,
+     "mismatching_points": 0,
+     "pass": true
+    },
+    "N_complex_entries": 969,
+    "N_carrying_pivots": [
+     0
+    ],
+    "N_carrying_flip_caught": true,
+    "N_value_level_pivot_control": true,
+    "map_and_first_chart": true,
+    "T_chart_pass": true,
+    "V_pass": true,
+    "V_entries": 40,
+    "V_worst_over_combined_u": "1.302e-18",
+    "V_negation_caught": true,
+    "V_drop_root": "no rooted rows used"
+   }
+  },
+  "4ab443a9142a815cdfdfb36c044d4d81|gg-two_loop_born-1": {
+   "stable_id": "4ab443a9142a815cdfdfb36c044d4d81",
+   "cell": "gg-two_loop_born-1",
+   "display_name": "D0995",
+   "chart": "m292_id",
+   "dashboard_status_at_snapshot": "not_started",
+   "decision": "release-with-label",
+   "review_verdict": "release-with-label",
+   "labels": [
+    "bare Feynman-gauge single graph (not gauge invariant)",
+    "numerator verified word-by-word at one fresh prime (N1); the second prime (N2) by Schwartz-Zippel at 4 random rho points (pre-registered budget substitute)",
+    "uses master rows T2[5] reached only through the public bank T2 with no second T1 contraction route (checked by the exact literal basis, the rules tables vs fresh-prime Laporta, drop-root, and the bank's internal s0-via-s1 vs s4 route agreement <= 0.022 of its error)"
+   ],
+   "notes": [],
+   "review_checks": {
+    "N_primes_word_by_word": 1,
+    "N_all_pass": true,
+    "N_offgrid_selfcheck_all": true,
+    "N2_schwartz_zippel": {
+     "points": 4,
+     "mismatching_points": 0,
+     "pass": true
+    },
+    "N_complex_entries": 969,
+    "N_carrying_pivots": [
+     0
+    ],
+    "N_carrying_flip_caught": true,
+    "N_value_level_pivot_control": true,
+    "map_and_first_chart": true,
+    "T_chart_pass": true,
+    "V_pass": true,
+    "V_entries": 40,
+    "V_worst_over_combined_u": "8.683e-19",
+    "V_negation_caught": true,
+    "V_drop_root": "no rooted rows used"
+   }
+  },
+  "326ee1bc679f9be0b85a5cb95c943ad9|gg-two_loop_born-1": {
+   "stable_id": "326ee1bc679f9be0b85a5cb95c943ad9",
+   "cell": "gg-two_loop_born-1",
+   "display_name": "D0996",
+   "chart": "m292_id",
+   "dashboard_status_at_snapshot": "not_started",
+   "decision": "release-with-label",
+   "review_verdict": "release-with-label",
+   "labels": [
+    "bare Feynman-gauge single graph (not gauge invariant)",
+    "numerator verified word-by-word at one fresh prime (N1); the second prime (N2) by Schwartz-Zippel at 4 random rho points (pre-registered budget substitute)",
+    "uses master rows T2[5], T2[7], T2[14], T2[15] reached only through the public bank T2 with no second T1 contraction route (checked by the exact literal basis, the rules tables vs fresh-prime Laporta, drop-root, and the bank's internal s0-via-s1 vs s4 route agreement <= 0.022 of its error)"
+   ],
+   "notes": [],
+   "review_checks": {
+    "N_primes_word_by_word": 1,
+    "N_all_pass": true,
+    "N_offgrid_selfcheck_all": true,
+    "N2_schwartz_zippel": {
+     "points": 4,
+     "mismatching_points": 0,
+     "pass": true
+    },
+    "N_complex_entries": 2784,
+    "N_carrying_pivots": [
+     0
+    ],
+    "N_carrying_flip_caught": true,
+    "N_value_level_pivot_control": true,
+    "map_and_first_chart": true,
+    "T_chart_pass": true,
+    "V_pass": true,
+    "V_entries": 40,
+    "V_worst_over_combined_u": "4.166e-19",
+    "V_negation_caught": true,
+    "V_drop_root": {
+     "dropped_rows": 6,
+     "caught": true
+    }
+   }
+  },
+  "68730718beaacc3c28d7d9d2d2ff062d|gg-two_loop_born-1": {
+   "stable_id": "68730718beaacc3c28d7d9d2d2ff062d",
+   "cell": "gg-two_loop_born-1",
+   "display_name": "D0997",
+   "chart": "m292_id",
+   "dashboard_status_at_snapshot": "not_started",
+   "decision": "release-with-label",
+   "review_verdict": "release-with-label",
+   "labels": [
+    "bare Feynman-gauge single graph (not gauge invariant)",
+    "numerator verified word-by-word at one fresh prime (N1); the second prime (N2) by Schwartz-Zippel at 4 random rho points (pre-registered budget substitute)",
+    "uses master rows T2[5] reached only through the public bank T2 with no second T1 contraction route (checked by the exact literal basis, the rules tables vs fresh-prime Laporta, drop-root, and the bank's internal s0-via-s1 vs s4 route agreement <= 0.022 of its error)"
+   ],
+   "notes": [],
+   "review_checks": {
+    "N_primes_word_by_word": 1,
+    "N_all_pass": true,
+    "N_offgrid_selfcheck_all": true,
+    "N2_schwartz_zippel": {
+     "points": 4,
+     "mismatching_points": 0,
+     "pass": true
+    },
+    "N_complex_entries": 969,
+    "N_carrying_pivots": [
+     0
+    ],
+    "N_carrying_flip_caught": true,
+    "N_value_level_pivot_control": true,
+    "map_and_first_chart": true,
+    "T_chart_pass": true,
+    "V_pass": true,
+    "V_entries": 40,
+    "V_worst_over_combined_u": "2.378e-19",
+    "V_negation_caught": true,
+    "V_drop_root": "no rooted rows used"
+   }
+  },
+  "30f196247e3cd90aaf3cca2af026d4c7|gg-two_loop_born-1": {
+   "stable_id": "30f196247e3cd90aaf3cca2af026d4c7",
+   "cell": "gg-two_loop_born-1",
+   "display_name": "D0998",
+   "chart": "m292_id",
+   "dashboard_status_at_snapshot": "not_started",
+   "decision": "release-with-label",
+   "review_verdict": "release-with-label",
+   "labels": [
+    "bare Feynman-gauge single graph (not gauge invariant)",
+    "numerator verified word-by-word at one fresh prime (N1); the second prime (N2) by Schwartz-Zippel at 4 random rho points (pre-registered budget substitute)",
+    "uses master rows T2[7] reached only through the public bank T2 with no second T1 contraction route (checked by the exact literal basis, the rules tables vs fresh-prime Laporta, drop-root, and the bank's internal s0-via-s1 vs s4 route agreement <= 0.022 of its error)"
+   ],
+   "notes": [],
+   "review_checks": {
+    "N_primes_word_by_word": 1,
+    "N_all_pass": true,
+    "N_offgrid_selfcheck_all": true,
+    "N2_schwartz_zippel": {
+     "points": 4,
+     "mismatching_points": 0,
+     "pass": true
+    },
+    "N_complex_entries": 969,
+    "N_carrying_pivots": [
+     0
+    ],
+    "N_carrying_flip_caught": true,
+    "N_value_level_pivot_control": true,
+    "map_and_first_chart": true,
+    "T_chart_pass": true,
+    "V_pass": true,
+    "V_entries": 40,
+    "V_worst_over_combined_u": "1.679e-19",
+    "V_negation_caught": true,
+    "V_drop_root": "no rooted rows used"
+   }
+  },
+  "59ee82416b8d5df2ab1bea1e9bb29b3f|gg-two_loop_born-1": {
+   "stable_id": "59ee82416b8d5df2ab1bea1e9bb29b3f",
+   "cell": "gg-two_loop_born-1",
+   "display_name": "D1000",
+   "chart": "m292_id",
+   "dashboard_status_at_snapshot": "not_started",
+   "decision": "release-with-label",
+   "review_verdict": "release-with-label",
+   "labels": [
+    "bare Feynman-gauge single graph (not gauge invariant)",
+    "numerator verified word-by-word at one fresh prime (N1); the second prime (N2) by Schwartz-Zippel at 4 random rho points (pre-registered budget substitute)",
+    "uses master rows T2[7] reached only through the public bank T2 with no second T1 contraction route (checked by the exact literal basis, the rules tables vs fresh-prime Laporta, drop-root, and the bank's internal s0-via-s1 vs s4 route agreement <= 0.022 of its error)"
+   ],
+   "notes": [],
+   "review_checks": {
+    "N_primes_word_by_word": 1,
+    "N_all_pass": true,
+    "N_offgrid_selfcheck_all": true,
+    "N2_schwartz_zippel": {
+     "points": 4,
+     "mismatching_points": 0,
+     "pass": true
+    },
+    "N_complex_entries": 969,
+    "N_carrying_pivots": [
+     0
+    ],
+    "N_carrying_flip_caught": true,
+    "N_value_level_pivot_control": true,
+    "map_and_first_chart": true,
+    "T_chart_pass": true,
+    "V_pass": true,
+    "V_entries": 40,
+    "V_worst_over_combined_u": "1.369e-18",
+    "V_negation_caught": true,
+    "V_drop_root": "no rooted rows used"
+   }
+  },
+  "a9acab6c03d7de08baa4b9e9517e434d|gg-two_loop_born-1": {
+   "stable_id": "a9acab6c03d7de08baa4b9e9517e434d",
+   "cell": "gg-two_loop_born-1",
+   "display_name": "D1009",
+   "chart": "m292_beam_heavy",
+   "dashboard_status_at_snapshot": "not_started",
+   "decision": "release-with-label",
+   "review_verdict": "release-with-label",
+   "labels": [
+    "bare Feynman-gauge single graph (not gauge invariant)",
+    "numerator verified word-by-word at one fresh prime (N1); the second prime (N2) by Schwartz-Zippel at 4 random rho points (pre-registered budget substitute)",
+    "uses master rows ZT2[7] reached only through the public bank ZT2 with no second T1 contraction route (checked by the exact literal basis, ZT2 = Z(T2), the rules tables vs fresh-prime Laporta, drop-root, and the bank's internal s0-via-s1 vs s4 route agreement <= 0.022 of its error)"
+   ],
+   "notes": [],
+   "review_checks": {
+    "N_primes_word_by_word": 1,
+    "N_all_pass": true,
+    "N_offgrid_selfcheck_all": true,
+    "N2_schwartz_zippel": {
+     "points": 4,
+     "mismatching_points": 0,
+     "pass": true
+    },
+    "N_complex_entries": 969,
+    "N_carrying_pivots": [
+     0
+    ],
+    "N_carrying_flip_caught": true,
+    "N_value_level_pivot_control": true,
+    "map_and_first_chart": true,
+    "T_chart_pass": true,
+    "V_pass": true,
+    "V_entries": 40,
+    "V_worst_over_combined_u": "1.579e-18",
+    "V_negation_caught": true,
+    "V_drop_root": "no rooted rows used"
+   }
+  },
+  "b934c76dbab84b689fc2c5fe55a4fad5|gg-two_loop_born-1": {
+   "stable_id": "b934c76dbab84b689fc2c5fe55a4fad5",
+   "cell": "gg-two_loop_born-1",
+   "display_name": "D1010",
+   "chart": "m292_beam_heavy",
+   "dashboard_status_at_snapshot": "not_started",
+   "decision": "release-with-label",
+   "review_verdict": "release-with-label",
+   "labels": [
+    "bare Feynman-gauge single graph (not gauge invariant)",
+    "uses master rows ZT2[5], ZT2[7], ZT2[14], ZT2[15] reached only through the public bank ZT2 with no second T1 contraction route (checked by the exact literal basis, ZT2 = Z(T2), the rules tables vs fresh-prime Laporta, drop-root, and the bank's internal s0-via-s1 vs s4 route agreement <= 0.022 of its error)"
+   ],
+   "notes": [],
+   "review_checks": {
+    "N_primes_word_by_word": 3,
+    "N_all_pass": true,
+    "N_offgrid_selfcheck_all": true,
+    "N2_schwartz_zippel": {
+     "points": 4,
+     "mismatching_points": 0,
+     "pass": true
+    },
+    "N_complex_entries": 8352,
+    "N_carrying_pivots": [
+     0
+    ],
+    "N_carrying_flip_caught": true,
+    "N_value_level_pivot_control": true,
+    "map_and_first_chart": true,
+    "T_chart_pass": true,
+    "V_pass": true,
+    "V_entries": 40,
+    "V_worst_over_combined_u": "6.797e-19",
+    "V_negation_caught": true,
+    "V_drop_root": {
+     "dropped_rows": 6,
+     "caught": true
+    }
+   }
+  },
+  "94c61a7a16830f70be00e4dd6fbffc05|gg-two_loop_born-1": {
+   "stable_id": "94c61a7a16830f70be00e4dd6fbffc05",
+   "cell": "gg-two_loop_born-1",
+   "display_name": "D1012",
+   "chart": "m292_beam_heavy",
+   "dashboard_status_at_snapshot": "not_started",
+   "decision": "release-with-label",
+   "review_verdict": "release-with-label",
+   "labels": [
+    "bare Feynman-gauge single graph (not gauge invariant)",
+    "numerator verified word-by-word at one fresh prime (N1); the second prime (N2) by Schwartz-Zippel at 4 random rho points (pre-registered budget substitute)",
+    "uses master rows ZT2[7] reached only through the public bank ZT2 with no second T1 contraction route (checked by the exact literal basis, ZT2 = Z(T2), the rules tables vs fresh-prime Laporta, drop-root, and the bank's internal s0-via-s1 vs s4 route agreement <= 0.022 of its error)"
+   ],
+   "notes": [],
+   "review_checks": {
+    "N_primes_word_by_word": 1,
+    "N_all_pass": true,
+    "N_offgrid_selfcheck_all": true,
+    "N2_schwartz_zippel": {
+     "points": 4,
+     "mismatching_points": 0,
+     "pass": true
+    },
+    "N_complex_entries": 969,
+    "N_carrying_pivots": [
+     0
+    ],
+    "N_carrying_flip_caught": true,
+    "N_value_level_pivot_control": true,
+    "map_and_first_chart": true,
+    "T_chart_pass": true,
+    "V_pass": true,
+    "V_entries": 40,
+    "V_worst_over_combined_u": "2.546e-19",
+    "V_negation_caught": true,
+    "V_drop_root": "no rooted rows used"
+   }
+  },
+  "8d663e13a9015a78d7df2f0a0eb7a72d|gg-two_loop_born-1": {
+   "stable_id": "8d663e13a9015a78d7df2f0a0eb7a72d",
+   "cell": "gg-two_loop_born-1",
+   "display_name": "D1015",
+   "chart": "m292_beam_heavy",
+   "dashboard_status_at_snapshot": "not_started",
+   "decision": "release-with-label",
+   "review_verdict": "release-with-label",
+   "labels": [
+    "bare Feynman-gauge single graph (not gauge invariant)",
+    "numerator verified word-by-word at one fresh prime (N1); the second prime (N2) by Schwartz-Zippel at 4 random rho points (pre-registered budget substitute)",
+    "uses master rows ZT2[7] reached only through the public bank ZT2 with no second T1 contraction route (checked by the exact literal basis, ZT2 = Z(T2), the rules tables vs fresh-prime Laporta, drop-root, and the bank's internal s0-via-s1 vs s4 route agreement <= 0.022 of its error)"
+   ],
+   "notes": [],
+   "review_checks": {
+    "N_primes_word_by_word": 1,
+    "N_all_pass": true,
+    "N_offgrid_selfcheck_all": true,
+    "N2_schwartz_zippel": {
+     "points": 4,
+     "mismatching_points": 0,
+     "pass": true
+    },
+    "N_complex_entries": 969,
+    "N_carrying_pivots": [
+     0
+    ],
+    "N_carrying_flip_caught": true,
+    "N_value_level_pivot_control": true,
+    "map_and_first_chart": true,
+    "T_chart_pass": true,
+    "V_pass": true,
+    "V_entries": 40,
+    "V_worst_over_combined_u": "8.020e-19",
+    "V_negation_caught": true,
+    "V_drop_root": "no rooted rows used"
+   }
+  },
+  "6d2fd510b85c2b58c582daceb53dfcb5|gg-two_loop_born-1": {
+   "stable_id": "6d2fd510b85c2b58c582daceb53dfcb5",
+   "cell": "gg-two_loop_born-1",
+   "display_name": "D1016",
+   "chart": "m292_beam_heavy",
+   "dashboard_status_at_snapshot": "not_started",
+   "decision": "release-with-label",
+   "review_verdict": "release-with-label",
+   "labels": [
+    "bare Feynman-gauge single graph (not gauge invariant)",
+    "numerator verified word-by-word at one fresh prime (N1); the second prime (N2) by Schwartz-Zippel at 4 random rho points (pre-registered budget substitute)",
+    "uses master rows ZT2[5], ZT2[7], ZT2[14], ZT2[15] reached only through the public bank ZT2 with no second T1 contraction route (checked by the exact literal basis, ZT2 = Z(T2), the rules tables vs fresh-prime Laporta, drop-root, and the bank's internal s0-via-s1 vs s4 route agreement <= 0.022 of its error)"
+   ],
+   "notes": [],
+   "review_checks": {
+    "N_primes_word_by_word": 1,
+    "N_all_pass": true,
+    "N_offgrid_selfcheck_all": true,
+    "N2_schwartz_zippel": {
+     "points": 4,
+     "mismatching_points": 0,
+     "pass": true
+    },
+    "N_complex_entries": 2784,
+    "N_carrying_pivots": [
+     0
+    ],
+    "N_carrying_flip_caught": true,
+    "N_value_level_pivot_control": true,
+    "map_and_first_chart": true,
+    "T_chart_pass": true,
+    "V_pass": true,
+    "V_entries": 40,
+    "V_worst_over_combined_u": "1.779e-18",
+    "V_negation_caught": true,
+    "V_drop_root": {
+     "dropped_rows": 6,
+     "caught": true
+    }
+   }
+  },
+  "4f629cce512e6fa09ed94b59f279ee65|gg-two_loop_born-1": {
+   "stable_id": "4f629cce512e6fa09ed94b59f279ee65",
+   "cell": "gg-two_loop_born-1",
+   "display_name": "D1018",
+   "chart": "m292_beam_heavy",
+   "dashboard_status_at_snapshot": "not_started",
+   "decision": "release-with-label",
+   "review_verdict": "release-with-label",
+   "labels": [
+    "bare Feynman-gauge single graph (not gauge invariant)",
+    "numerator verified word-by-word at one fresh prime (N1); the second prime (N2) by Schwartz-Zippel at 4 random rho points (pre-registered budget substitute)",
+    "uses master rows ZT2[7] reached only through the public bank ZT2 with no second T1 contraction route (checked by the exact literal basis, ZT2 = Z(T2), the rules tables vs fresh-prime Laporta, drop-root, and the bank's internal s0-via-s1 vs s4 route agreement <= 0.022 of its error)"
+   ],
+   "notes": [],
+   "review_checks": {
+    "N_primes_word_by_word": 1,
+    "N_all_pass": true,
+    "N_offgrid_selfcheck_all": true,
+    "N2_schwartz_zippel": {
+     "points": 4,
+     "mismatching_points": 0,
+     "pass": true
+    },
+    "N_complex_entries": 969,
+    "N_carrying_pivots": [
+     0
+    ],
+    "N_carrying_flip_caught": true,
+    "N_value_level_pivot_control": true,
+    "map_and_first_chart": true,
+    "T_chart_pass": true,
+    "V_pass": true,
+    "V_entries": 40,
+    "V_worst_over_combined_u": "6.721e-18",
+    "V_negation_caught": true,
+    "V_drop_root": "no rooted rows used"
+   }
+  },
+  "467a7871bb92e8387a979858872794bd|gg-two_loop_born-1": {
+   "stable_id": "467a7871bb92e8387a979858872794bd",
+   "cell": "gg-two_loop_born-1",
+   "display_name": "D1029",
+   "chart": "m292_beam_heavy",
+   "dashboard_status_at_snapshot": "not_started",
+   "decision": "release-with-label",
+   "review_verdict": "release-with-label",
+   "labels": [
+    "bare Feynman-gauge single graph (not gauge invariant)",
+    "numerator verified word-by-word at one fresh prime (N1); the second prime (N2) by Schwartz-Zippel at 4 random rho points (pre-registered budget substitute)",
+    "uses master rows ZT2[5] reached only through the public bank ZT2 with no second T1 contraction route (checked by the exact literal basis, ZT2 = Z(T2), the rules tables vs fresh-prime Laporta, drop-root, and the bank's internal s0-via-s1 vs s4 route agreement <= 0.022 of its error)"
+   ],
+   "notes": [],
+   "review_checks": {
+    "N_primes_word_by_word": 1,
+    "N_all_pass": true,
+    "N_offgrid_selfcheck_all": true,
+    "N2_schwartz_zippel": {
+     "points": 4,
+     "mismatching_points": 0,
+     "pass": true
+    },
+    "N_complex_entries": 969,
+    "N_carrying_pivots": [
+     0
+    ],
+    "N_carrying_flip_caught": true,
+    "N_value_level_pivot_control": true,
+    "map_and_first_chart": true,
+    "T_chart_pass": true,
+    "V_pass": true,
+    "V_entries": 40,
+    "V_worst_over_combined_u": "7.758e-19",
+    "V_negation_caught": true,
+    "V_drop_root": "no rooted rows used"
+   }
+  },
+  "276de598aa60f6e4d4e0abf757fbab8d|gg-two_loop_born-1": {
+   "stable_id": "276de598aa60f6e4d4e0abf757fbab8d",
+   "cell": "gg-two_loop_born-1",
+   "display_name": "D1031",
+   "chart": "m292_beam_heavy",
+   "dashboard_status_at_snapshot": "not_started",
+   "decision": "release-with-label",
+   "review_verdict": "release-with-label",
+   "labels": [
+    "bare Feynman-gauge single graph (not gauge invariant)",
+    "numerator verified word-by-word at one fresh prime (N1); the second prime (N2) by Schwartz-Zippel at 4 random rho points (pre-registered budget substitute)",
+    "uses master rows ZT2[5] reached only through the public bank ZT2 with no second T1 contraction route (checked by the exact literal basis, ZT2 = Z(T2), the rules tables vs fresh-prime Laporta, drop-root, and the bank's internal s0-via-s1 vs s4 route agreement <= 0.022 of its error)"
+   ],
+   "notes": [],
+   "review_checks": {
+    "N_primes_word_by_word": 1,
+    "N_all_pass": true,
+    "N_offgrid_selfcheck_all": true,
+    "N2_schwartz_zippel": {
+     "points": 4,
+     "mismatching_points": 0,
+     "pass": true
+    },
+    "N_complex_entries": 969,
+    "N_carrying_pivots": [
+     0
+    ],
+    "N_carrying_flip_caught": true,
+    "N_value_level_pivot_control": true,
+    "map_and_first_chart": true,
+    "T_chart_pass": true,
+    "V_pass": true,
+    "V_entries": 40,
+    "V_worst_over_combined_u": "3.268e-19",
+    "V_negation_caught": true,
+    "V_drop_root": "no rooted rows used"
+   }
+  },
+  "0bcfcd9868976817f9cbb4358dd70798|gg-two_loop_born-0": {
+   "stable_id": "0bcfcd9868976817f9cbb4358dd70798",
+   "cell": "gg-two_loop_born-0",
+   "display_name": "D0099",
+   "chart": "m292_id",
+   "dashboard_status_at_snapshot": "not_started",
+   "decision": "release-with-label",
+   "review_verdict": "release-with-label",
+   "labels": [
+    "bare Feynman-gauge single graph (not gauge invariant)",
+    "numerator verified word-by-word at one fresh prime (N1); the second prime (N2) by Schwartz-Zippel at 4 random rho points (pre-registered budget substitute)",
+    "uses master rows T2[5], T2[7], T2[12], T2[13], T2[14], T2[15], T2[18], T2[19] reached only through the public bank T2 with no second T1 contraction route (checked by the exact literal basis, the rules tables vs fresh-prime Laporta, drop-root, and the bank's internal s0-via-s1 vs s4 route agreement <= 0.022 of its error)"
+   ],
+   "notes": [],
+   "review_checks": {
+    "N_primes_word_by_word": 1,
+    "N_all_pass": true,
+    "N_offgrid_selfcheck_all": true,
+    "N2_schwartz_zippel": {
+     "points": 4,
+     "mismatching_points": 0,
+     "pass": true
+    },
+    "N_complex_entries": 7968,
+    "N_carrying_pivots": [
+     0,
+     2
+    ],
+    "N_carrying_flip_caught": true,
+    "N_value_level_pivot_control": true,
+    "map_and_first_chart": true,
+    "T_chart_pass": true,
+    "V_pass": true,
+    "V_entries": 40,
+    "V_worst_over_combined_u": "2.121e-19",
+    "V_negation_caught": true,
+    "V_drop_root": {
+     "dropped_rows": 18,
+     "caught": true
+    }
+   }
+  },
+  "b8e1bb8164e0e9efa4c6b08ad1f4c414|gg-two_loop_born-0": {
+   "stable_id": "b8e1bb8164e0e9efa4c6b08ad1f4c414",
+   "cell": "gg-two_loop_born-0",
+   "display_name": "D0101",
+   "chart": "m292_id",
+   "dashboard_status_at_snapshot": "not_started",
+   "decision": "release-with-label",
+   "review_verdict": "release-with-label",
+   "labels": [
+    "bare Feynman-gauge single graph (not gauge invariant)",
+    "numerator verified word-by-word at one fresh prime (N1); the second prime (N2) by Schwartz-Zippel at 4 random rho points (pre-registered budget substitute)",
+    "uses master rows T2[5], T2[7], T2[12], T2[13], T2[14], T2[15], T2[18], T2[19] reached only through the public bank T2 with no second T1 contraction route (checked by the exact literal basis, the rules tables vs fresh-prime Laporta, drop-root, and the bank's internal s0-via-s1 vs s4 route agreement <= 0.022 of its error)"
+   ],
+   "notes": [],
+   "review_checks": {
+    "N_primes_word_by_word": 1,
+    "N_all_pass": true,
+    "N_offgrid_selfcheck_all": true,
+    "N2_schwartz_zippel": {
+     "points": 4,
+     "mismatching_points": 0,
+     "pass": true
+    },
+    "N_complex_entries": 8502,
+    "N_carrying_pivots": [
+     0,
+     2
+    ],
+    "N_carrying_flip_caught": true,
+    "N_value_level_pivot_control": true,
+    "map_and_first_chart": true,
+    "T_chart_pass": true,
+    "V_pass": true,
+    "V_entries": 40,
+    "V_worst_over_combined_u": "1.629e-20",
+    "V_negation_caught": true,
+    "V_drop_root": {
+     "dropped_rows": 18,
+     "caught": true
+    }
+   }
+  },
+  "52ada98544617065600bc953229d8826|gg-two_loop_born-0": {
+   "stable_id": "52ada98544617065600bc953229d8826",
+   "cell": "gg-two_loop_born-0",
+   "display_name": "D0102",
+   "chart": "m292_id",
+   "dashboard_status_at_snapshot": "not_started",
+   "decision": "release-with-label",
+   "review_verdict": "release-with-label",
+   "labels": [
+    "bare Feynman-gauge single graph (not gauge invariant)",
+    "numerator verified word-by-word at one fresh prime (N1); the second prime (N2) by Schwartz-Zippel at 4 random rho points (pre-registered budget substitute)",
+    "uses master rows T2[5], T2[12] reached only through the public bank T2 with no second T1 contraction route (checked by the exact literal basis, the rules tables vs fresh-prime Laporta, drop-root, and the bank's internal s0-via-s1 vs s4 route agreement <= 0.022 of its error)"
+   ],
+   "notes": [],
+   "review_checks": {
+    "N_primes_word_by_word": 1,
+    "N_all_pass": true,
+    "N_offgrid_selfcheck_all": true,
+    "N2_schwartz_zippel": {
+     "points": 4,
+     "mismatching_points": 0,
+     "pass": true
+    },
+    "N_complex_entries": 3588,
+    "N_carrying_pivots": [
+     0,
+     2
+    ],
+    "N_carrying_flip_caught": true,
+    "N_value_level_pivot_control": true,
+    "map_and_first_chart": true,
+    "T_chart_pass": true,
+    "V_pass": true,
+    "V_entries": 40,
+    "V_worst_over_combined_u": "1.081e-19",
+    "V_negation_caught": true,
+    "V_drop_root": {
+     "dropped_rows": 2,
+     "caught": true
+    }
+   }
+  },
+  "c85968df7075ae715e0913c090549e62|gg-two_loop_born-0": {
+   "stable_id": "c85968df7075ae715e0913c090549e62",
+   "cell": "gg-two_loop_born-0",
+   "display_name": "D0104",
+   "chart": "m292_id",
+   "dashboard_status_at_snapshot": "not_started",
+   "decision": "release-with-label",
+   "review_verdict": "release-with-label",
+   "labels": [
+    "bare Feynman-gauge single graph (not gauge invariant)",
+    "numerator verified word-by-word at one fresh prime (N1); the second prime (N2) by Schwartz-Zippel at 4 random rho points (pre-registered budget substitute)",
+    "uses master rows T2[5], T2[12] reached only through the public bank T2 with no second T1 contraction route (checked by the exact literal basis, the rules tables vs fresh-prime Laporta, drop-root, and the bank's internal s0-via-s1 vs s4 route agreement <= 0.022 of its error)"
+   ],
+   "notes": [],
+   "review_checks": {
+    "N_primes_word_by_word": 1,
+    "N_all_pass": true,
+    "N_offgrid_selfcheck_all": true,
+    "N2_schwartz_zippel": {
+     "points": 4,
+     "mismatching_points": 0,
+     "pass": true
+    },
+    "N_complex_entries": 3612,
+    "N_carrying_pivots": [
+     0,
+     2
+    ],
+    "N_carrying_flip_caught": true,
+    "N_value_level_pivot_control": true,
+    "map_and_first_chart": true,
+    "T_chart_pass": true,
+    "V_pass": true,
+    "V_entries": 40,
+    "V_worst_over_combined_u": "9.961e-20",
+    "V_negation_caught": true,
+    "V_drop_root": {
+     "dropped_rows": 2,
+     "caught": true
+    }
+   }
+  },
+  "37f2c1448d2e1dd51ba755828c0a9c66|gg-two_loop_born-0": {
+   "stable_id": "37f2c1448d2e1dd51ba755828c0a9c66",
+   "cell": "gg-two_loop_born-0",
+   "display_name": "D0107",
+   "chart": "m292_id",
+   "dashboard_status_at_snapshot": "not_started",
+   "decision": "release-with-label",
+   "review_verdict": "release-with-label",
+   "labels": [
+    "bare Feynman-gauge single graph (not gauge invariant)",
+    "numerator verified word-by-word at one fresh prime (N1); the second prime (N2) by Schwartz-Zippel at 4 random rho points (pre-registered budget substitute)",
+    "uses master rows T2[7], T2[13] reached only through the public bank T2 with no second T1 contraction route (checked by the exact literal basis, the rules tables vs fresh-prime Laporta, drop-root, and the bank's internal s0-via-s1 vs s4 route agreement <= 0.022 of its error)"
+   ],
+   "notes": [],
+   "review_checks": {
+    "N_primes_word_by_word": 1,
+    "N_all_pass": true,
+    "N_offgrid_selfcheck_all": true,
+    "N2_schwartz_zippel": {
+     "points": 4,
+     "mismatching_points": 0,
+     "pass": true
+    },
+    "N_complex_entries": 3612,
+    "N_carrying_pivots": [
+     0,
+     2
+    ],
+    "N_carrying_flip_caught": true,
+    "N_value_level_pivot_control": true,
+    "map_and_first_chart": true,
+    "T_chart_pass": true,
+    "V_pass": true,
+    "V_entries": 40,
+    "V_worst_over_combined_u": "9.304e-20",
+    "V_negation_caught": true,
+    "V_drop_root": {
+     "dropped_rows": 2,
+     "caught": true
+    }
+   }
+  },
+  "047a1aa5dd8e340dd31e01326f52f882|gg-two_loop_born-0": {
+   "stable_id": "047a1aa5dd8e340dd31e01326f52f882",
+   "cell": "gg-two_loop_born-0",
+   "display_name": "D0109",
+   "chart": "m292_id",
+   "dashboard_status_at_snapshot": "not_started",
+   "decision": "release-with-label",
+   "review_verdict": "release-with-label",
+   "labels": [
+    "bare Feynman-gauge single graph (not gauge invariant)",
+    "numerator verified word-by-word at one fresh prime (N1); the second prime (N2) by Schwartz-Zippel at 4 random rho points (pre-registered budget substitute)",
+    "uses master rows T2[7], T2[13] reached only through the public bank T2 with no second T1 contraction route (checked by the exact literal basis, the rules tables vs fresh-prime Laporta, drop-root, and the bank's internal s0-via-s1 vs s4 route agreement <= 0.022 of its error)"
+   ],
+   "notes": [],
+   "review_checks": {
+    "N_primes_word_by_word": 1,
+    "N_all_pass": true,
+    "N_offgrid_selfcheck_all": true,
+    "N2_schwartz_zippel": {
+     "points": 4,
+     "mismatching_points": 0,
+     "pass": true
+    },
+    "N_complex_entries": 3522,
+    "N_carrying_pivots": [
+     0,
+     2
+    ],
+    "N_carrying_flip_caught": true,
+    "N_value_level_pivot_control": true,
+    "map_and_first_chart": true,
+    "T_chart_pass": true,
+    "V_pass": true,
+    "V_entries": 40,
+    "V_worst_over_combined_u": "1.171e-19",
+    "V_negation_caught": true,
+    "V_drop_root": {
+     "dropped_rows": 2,
+     "caught": true
+    }
+   }
+  },
+  "d5eded39201a8c937e0f3fc986237f2c|gg-two_loop_born-0": {
+   "stable_id": "d5eded39201a8c937e0f3fc986237f2c",
+   "cell": "gg-two_loop_born-0",
+   "display_name": "D0116",
+   "chart": "m292_beam_heavy",
+   "dashboard_status_at_snapshot": "not_started",
+   "decision": "release-with-label",
+   "review_verdict": "release-with-label",
+   "labels": [
+    "bare Feynman-gauge single graph (not gauge invariant)",
+    "numerator verified word-by-word at one fresh prime (N1); the second prime (N2) by Schwartz-Zippel at 4 random rho points (pre-registered budget substitute)",
+    "uses master rows ZT2[5], ZT2[7], ZT2[12], ZT2[13], ZT2[14], ZT2[15], ZT2[18], ZT2[19] reached only through the public bank ZT2 with no second T1 contraction route (checked by the exact literal basis, ZT2 = Z(T2), the rules tables vs fresh-prime Laporta, drop-root, and the bank's internal s0-via-s1 vs s4 route agreement <= 0.022 of its error)"
+   ],
+   "notes": [],
+   "review_checks": {
+    "N_primes_word_by_word": 1,
+    "N_all_pass": true,
+    "N_offgrid_selfcheck_all": true,
+    "N2_schwartz_zippel": {
+     "points": 4,
+     "mismatching_points": 0,
+     "pass": true
+    },
+    "N_complex_entries": 7968,
+    "N_carrying_pivots": [
+     0,
+     2
+    ],
+    "N_carrying_flip_caught": true,
+    "N_value_level_pivot_control": true,
+    "map_and_first_chart": true,
+    "T_chart_pass": true,
+    "V_pass": true,
+    "V_entries": 40,
+    "V_worst_over_combined_u": "1.823e-19",
+    "V_negation_caught": true,
+    "V_drop_root": {
+     "dropped_rows": 18,
+     "caught": true
+    }
+   }
+  },
+  "5ecc13adac67b30f91a17a7992074108|gg-two_loop_born-0": {
+   "stable_id": "5ecc13adac67b30f91a17a7992074108",
+   "cell": "gg-two_loop_born-0",
+   "display_name": "D0118",
+   "chart": "m292_beam_heavy",
+   "dashboard_status_at_snapshot": "not_started",
+   "decision": "release-with-label",
+   "review_verdict": "release-with-label",
+   "labels": [
+    "bare Feynman-gauge single graph (not gauge invariant)",
+    "numerator verified word-by-word at one fresh prime (N1); the second prime (N2) by Schwartz-Zippel at 4 random rho points (pre-registered budget substitute)",
+    "uses master rows ZT2[5], ZT2[7], ZT2[12], ZT2[13], ZT2[14], ZT2[15], ZT2[18], ZT2[19] reached only through the public bank ZT2 with no second T1 contraction route (checked by the exact literal basis, ZT2 = Z(T2), the rules tables vs fresh-prime Laporta, drop-root, and the bank's internal s0-via-s1 vs s4 route agreement <= 0.022 of its error)"
+   ],
+   "notes": [],
+   "review_checks": {
+    "N_primes_word_by_word": 1,
+    "N_all_pass": true,
+    "N_offgrid_selfcheck_all": true,
+    "N2_schwartz_zippel": {
+     "points": 4,
+     "mismatching_points": 0,
+     "pass": true
+    },
+    "N_complex_entries": 8502,
+    "N_carrying_pivots": [
+     0,
+     2
+    ],
+    "N_carrying_flip_caught": true,
+    "N_value_level_pivot_control": true,
+    "map_and_first_chart": true,
+    "T_chart_pass": true,
+    "V_pass": true,
+    "V_entries": 40,
+    "V_worst_over_combined_u": "1.040e-19",
+    "V_negation_caught": true,
+    "V_drop_root": {
+     "dropped_rows": 18,
+     "caught": true
+    }
+   }
+  },
+  "be278c87d9a1f6a1b291a188030532fa|gg-two_loop_born-0": {
+   "stable_id": "be278c87d9a1f6a1b291a188030532fa",
+   "cell": "gg-two_loop_born-0",
+   "display_name": "D0121",
+   "chart": "m292_beam_heavy",
+   "dashboard_status_at_snapshot": "not_started",
+   "decision": "release-with-label",
+   "review_verdict": "release-with-label",
+   "labels": [
+    "bare Feynman-gauge single graph (not gauge invariant)",
+    "numerator verified word-by-word at one fresh prime (N1); the second prime (N2) by Schwartz-Zippel at 4 random rho points (pre-registered budget substitute)",
+    "uses master rows ZT2[7], ZT2[13] reached only through the public bank ZT2 with no second T1 contraction route (checked by the exact literal basis, ZT2 = Z(T2), the rules tables vs fresh-prime Laporta, drop-root, and the bank's internal s0-via-s1 vs s4 route agreement <= 0.022 of its error)",
+    "display name D0121 also names a different graph in gg-two_loop_born-1: identify by (stable_id, cell) = (be278c87d9a1f6a1b291a188030532fa, gg-two_loop_born-0)"
+   ],
+   "notes": [],
+   "review_checks": {
+    "N_primes_word_by_word": 1,
+    "N_all_pass": true,
+    "N_offgrid_selfcheck_all": true,
+    "N2_schwartz_zippel": {
+     "points": 4,
+     "mismatching_points": 0,
+     "pass": true
+    },
+    "N_complex_entries": 3612,
+    "N_carrying_pivots": [
+     0,
+     2
+    ],
+    "N_carrying_flip_caught": true,
+    "N_value_level_pivot_control": true,
+    "map_and_first_chart": true,
+    "T_chart_pass": true,
+    "V_pass": true,
+    "V_entries": 40,
+    "V_worst_over_combined_u": "6.498e-19",
+    "V_negation_caught": true,
+    "V_drop_root": {
+     "dropped_rows": 2,
+     "caught": true
+    }
+   }
+  },
+  "9863fa92ef3b83c9ecb0be6d79f99fb6|gg-two_loop_born-0": {
+   "stable_id": "9863fa92ef3b83c9ecb0be6d79f99fb6",
+   "cell": "gg-two_loop_born-0",
+   "display_name": "D0123",
+   "chart": "m292_beam_heavy",
+   "dashboard_status_at_snapshot": "not_started",
+   "decision": "release-with-label",
+   "review_verdict": "release-with-label",
+   "labels": [
+    "bare Feynman-gauge single graph (not gauge invariant)",
+    "numerator verified word-by-word at one fresh prime (N1); the second prime (N2) by Schwartz-Zippel at 4 random rho points (pre-registered budget substitute)",
+    "uses master rows ZT2[7], ZT2[13] reached only through the public bank ZT2 with no second T1 contraction route (checked by the exact literal basis, ZT2 = Z(T2), the rules tables vs fresh-prime Laporta, drop-root, and the bank's internal s0-via-s1 vs s4 route agreement <= 0.022 of its error)",
+    "display name D0123 also names a different graph in gg-two_loop_born-1: identify by (stable_id, cell) = (9863fa92ef3b83c9ecb0be6d79f99fb6, gg-two_loop_born-0)"
+   ],
+   "notes": [],
+   "review_checks": {
+    "N_primes_word_by_word": 1,
+    "N_all_pass": true,
+    "N_offgrid_selfcheck_all": true,
+    "N2_schwartz_zippel": {
+     "points": 4,
+     "mismatching_points": 0,
+     "pass": true
+    },
+    "N_complex_entries": 3522,
+    "N_carrying_pivots": [
+     0,
+     2
+    ],
+    "N_carrying_flip_caught": true,
+    "N_value_level_pivot_control": true,
+    "map_and_first_chart": true,
+    "T_chart_pass": true,
+    "V_pass": true,
+    "V_entries": 40,
+    "V_worst_over_combined_u": "2.325e-19",
+    "V_negation_caught": true,
+    "V_drop_root": {
+     "dropped_rows": 2,
+     "caught": true
+    }
+   }
+  },
+  "a4eddb4c96058ff12276c787a4e06ada|gg-two_loop_born-0": {
+   "stable_id": "a4eddb4c96058ff12276c787a4e06ada",
+   "cell": "gg-two_loop_born-0",
+   "display_name": "D0124",
+   "chart": "m292_beam_heavy",
+   "dashboard_status_at_snapshot": "not_started",
+   "decision": "release-with-label",
+   "review_verdict": "release-with-label",
+   "labels": [
+    "bare Feynman-gauge single graph (not gauge invariant)",
+    "numerator verified word-by-word at one fresh prime (N1); the second prime (N2) by Schwartz-Zippel at 4 random rho points (pre-registered budget substitute)",
+    "uses master rows ZT2[5], ZT2[12] reached only through the public bank ZT2 with no second T1 contraction route (checked by the exact literal basis, ZT2 = Z(T2), the rules tables vs fresh-prime Laporta, drop-root, and the bank's internal s0-via-s1 vs s4 route agreement <= 0.022 of its error)",
+    "display name D0124 also names a different graph in gg-two_loop_born-1: identify by (stable_id, cell) = (a4eddb4c96058ff12276c787a4e06ada, gg-two_loop_born-0)"
+   ],
+   "notes": [],
+   "review_checks": {
+    "N_primes_word_by_word": 1,
+    "N_all_pass": true,
+    "N_offgrid_selfcheck_all": true,
+    "N2_schwartz_zippel": {
+     "points": 4,
+     "mismatching_points": 0,
+     "pass": true
+    },
+    "N_complex_entries": 3588,
+    "N_carrying_pivots": [
+     0,
+     2
+    ],
+    "N_carrying_flip_caught": true,
+    "N_value_level_pivot_control": true,
+    "map_and_first_chart": true,
+    "T_chart_pass": true,
+    "V_pass": true,
+    "V_entries": 40,
+    "V_worst_over_combined_u": "5.780e-20",
+    "V_negation_caught": true,
+    "V_drop_root": {
+     "dropped_rows": 2,
+     "caught": true
+    }
+   }
+  },
+  "6b0a63109bf8f5ad90aeee37e94dc216|gg-two_loop_born-0": {
+   "stable_id": "6b0a63109bf8f5ad90aeee37e94dc216",
+   "cell": "gg-two_loop_born-0",
+   "display_name": "D0126",
+   "chart": "m292_beam_heavy",
+   "dashboard_status_at_snapshot": "not_started",
+   "decision": "release-with-label",
+   "review_verdict": "release-with-label",
+   "labels": [
+    "bare Feynman-gauge single graph (not gauge invariant)",
+    "numerator verified word-by-word at one fresh prime (N1); the second prime (N2) by Schwartz-Zippel at 4 random rho points (pre-registered budget substitute)",
+    "uses master rows ZT2[5], ZT2[12] reached only through the public bank ZT2 with no second T1 contraction route (checked by the exact literal basis, ZT2 = Z(T2), the rules tables vs fresh-prime Laporta, drop-root, and the bank's internal s0-via-s1 vs s4 route agreement <= 0.022 of its error)",
+    "display name D0126 also names a different graph in gg-two_loop_born-1: identify by (stable_id, cell) = (6b0a63109bf8f5ad90aeee37e94dc216, gg-two_loop_born-0)"
+   ],
+   "notes": [],
+   "review_checks": {
+    "N_primes_word_by_word": 1,
+    "N_all_pass": true,
+    "N_offgrid_selfcheck_all": true,
+    "N2_schwartz_zippel": {
+     "points": 4,
+     "mismatching_points": 0,
+     "pass": true
+    },
+    "N_complex_entries": 3612,
+    "N_carrying_pivots": [
+     0,
+     2
+    ],
+    "N_carrying_flip_caught": true,
+    "N_value_level_pivot_control": true,
+    "map_and_first_chart": true,
+    "T_chart_pass": true,
+    "V_pass": true,
+    "V_entries": 40,
+    "V_worst_over_combined_u": "4.885e-18",
+    "V_negation_caught": true,
+    "V_drop_root": {
+     "dropped_rows": 2,
+     "caught": true
+    }
+   }
+  },
+  "8144f3084ec0904e99ebc2567c42ac67|gg-two_loop_born-0": {
+   "stable_id": "8144f3084ec0904e99ebc2567c42ac67",
+   "cell": "gg-two_loop_born-0",
+   "display_name": "D0194",
+   "chart": "m292_id",
+   "dashboard_status_at_snapshot": "not_started",
+   "decision": "release-with-label",
+   "review_verdict": "release-with-label",
+   "labels": [
+    "bare Feynman-gauge single graph (not gauge invariant)",
+    "numerator verified word-by-word at one fresh prime (N1); the second prime (N2) by Schwartz-Zippel at 4 random rho points (pre-registered budget substitute)",
+    "uses master rows T2[7] reached only through the public bank T2 with no second T1 contraction route (checked by the exact literal basis, the rules tables vs fresh-prime Laporta, drop-root, and the bank's internal s0-via-s1 vs s4 route agreement <= 0.022 of its error)"
+   ],
+   "notes": [
+    "generator-internal name D0178 (dashboard display name D0194); identify by stable_id"
+   ],
+   "review_checks": {
+    "N_primes_word_by_word": 1,
+    "N_all_pass": true,
+    "N_offgrid_selfcheck_all": true,
+    "N2_schwartz_zippel": {
+     "points": 4,
+     "mismatching_points": 0,
+     "pass": true
+    },
+    "N_complex_entries": 951,
+    "N_carrying_pivots": [
+     0
+    ],
+    "N_carrying_flip_caught": true,
+    "N_value_level_pivot_control": true,
+    "map_and_first_chart": true,
+    "T_chart_pass": true,
+    "V_pass": true,
+    "V_entries": 40,
+    "V_worst_over_combined_u": "1.225e-18",
+    "V_negation_caught": true,
+    "V_drop_root": "no rooted rows used"
+   }
+  },
+  "f0f9a9bfea98b8ca92270bab22f2cfdb|gg-two_loop_born-0": {
+   "stable_id": "f0f9a9bfea98b8ca92270bab22f2cfdb",
+   "cell": "gg-two_loop_born-0",
+   "display_name": "D0195",
+   "chart": "m292_id",
+   "dashboard_status_at_snapshot": "not_started",
+   "decision": "release-with-label",
+   "review_verdict": "release-with-label",
+   "labels": [
+    "bare Feynman-gauge single graph (not gauge invariant)",
+    "numerator verified word-by-word at one fresh prime (N1); the second prime (N2) by Schwartz-Zippel at 4 random rho points (pre-registered budget substitute)",
+    "uses master rows T2[5], T2[7], T2[14], T2[15] reached only through the public bank T2 with no second T1 contraction route (checked by the exact literal basis, the rules tables vs fresh-prime Laporta, drop-root, and the bank's internal s0-via-s1 vs s4 route agreement <= 0.022 of its error)"
+   ],
+   "notes": [
+    "generator-internal name D0179 (dashboard display name D0195); identify by stable_id"
+   ],
+   "review_checks": {
+    "N_primes_word_by_word": 1,
+    "N_all_pass": true,
+    "N_offgrid_selfcheck_all": true,
+    "N2_schwartz_zippel": {
+     "points": 4,
+     "mismatching_points": 0,
+     "pass": true
+    },
+    "N_complex_entries": 2475,
+    "N_carrying_pivots": [
+     0
+    ],
+    "N_carrying_flip_caught": true,
+    "N_value_level_pivot_control": true,
+    "map_and_first_chart": true,
+    "T_chart_pass": true,
+    "V_pass": true,
+    "V_entries": 40,
+    "V_worst_over_combined_u": "7.578e-19",
+    "V_negation_caught": true,
+    "V_drop_root": {
+     "dropped_rows": 6,
+     "caught": true
+    }
+   }
+  },
+  "7cec7d283c944b3e8bcec869ce9d4bb7|gg-two_loop_born-0": {
+   "stable_id": "7cec7d283c944b3e8bcec869ce9d4bb7",
+   "cell": "gg-two_loop_born-0",
+   "display_name": "D0196",
+   "chart": "m292_id",
+   "dashboard_status_at_snapshot": "not_started",
+   "decision": "release-with-label",
+   "review_verdict": "release-with-label",
+   "labels": [
+    "bare Feynman-gauge single graph (not gauge invariant)",
+    "numerator verified word-by-word at one fresh prime (N1); the second prime (N2) by Schwartz-Zippel at 4 random rho points (pre-registered budget substitute)",
+    "uses master rows T2[7] reached only through the public bank T2 with no second T1 contraction route (checked by the exact literal basis, the rules tables vs fresh-prime Laporta, drop-root, and the bank's internal s0-via-s1 vs s4 route agreement <= 0.022 of its error)"
+   ],
+   "notes": [
+    "generator-internal name D0180 (dashboard display name D0196); identify by stable_id"
+   ],
+   "review_checks": {
+    "N_primes_word_by_word": 1,
+    "N_all_pass": true,
+    "N_offgrid_selfcheck_all": true,
+    "N2_schwartz_zippel": {
+     "points": 4,
+     "mismatching_points": 0,
+     "pass": true
+    },
+    "N_complex_entries": 822,
+    "N_carrying_pivots": [
+     0
+    ],
+    "N_carrying_flip_caught": true,
+    "N_value_level_pivot_control": true,
+    "map_and_first_chart": true,
+    "T_chart_pass": true,
+    "V_pass": true,
+    "V_entries": 40,
+    "V_worst_over_combined_u": "2.453e-19",
+    "V_negation_caught": true,
+    "V_drop_root": "no rooted rows used"
+   }
+  },
+  "30307056e9cca8aea2e83710f65c1b43|gg-two_loop_born-0": {
+   "stable_id": "30307056e9cca8aea2e83710f65c1b43",
+   "cell": "gg-two_loop_born-0",
+   "display_name": "D0197",
+   "chart": "m292_id",
+   "dashboard_status_at_snapshot": "not_started",
+   "decision": "release-with-label",
+   "review_verdict": "release-with-label",
+   "labels": [
+    "bare Feynman-gauge single graph (not gauge invariant)",
+    "numerator verified word-by-word at one fresh prime (N1); the second prime (N2) by Schwartz-Zippel at 4 random rho points (pre-registered budget substitute)",
+    "uses master rows T2[5] reached only through the public bank T2 with no second T1 contraction route (checked by the exact literal basis, the rules tables vs fresh-prime Laporta, drop-root, and the bank's internal s0-via-s1 vs s4 route agreement <= 0.022 of its error)"
+   ],
+   "notes": [
+    "generator-internal name D0181 (dashboard display name D0197); identify by stable_id"
+   ],
+   "review_checks": {
+    "N_primes_word_by_word": 1,
+    "N_all_pass": true,
+    "N_offgrid_selfcheck_all": true,
+    "N2_schwartz_zippel": {
+     "points": 4,
+     "mismatching_points": 0,
+     "pass": true
+    },
+    "N_complex_entries": 951,
+    "N_carrying_pivots": [
+     0
+    ],
+    "N_carrying_flip_caught": true,
+    "N_value_level_pivot_control": true,
+    "map_and_first_chart": true,
+    "T_chart_pass": true,
+    "V_pass": true,
+    "V_entries": 40,
+    "V_worst_over_combined_u": "1.629e-19",
+    "V_negation_caught": true,
+    "V_drop_root": "no rooted rows used"
+   }
+  },
+  "13d3fa2f34cc78ba80cf6143e224aaab|gg-two_loop_born-0": {
+   "stable_id": "13d3fa2f34cc78ba80cf6143e224aaab",
+   "cell": "gg-two_loop_born-0",
+   "display_name": "D0198",
+   "chart": "m292_id",
+   "dashboard_status_at_snapshot": "not_started",
+   "decision": "release-with-label",
+   "review_verdict": "release-with-label",
+   "labels": [
+    "bare Feynman-gauge single graph (not gauge invariant)",
+    "numerator verified word-by-word at one fresh prime (N1); the second prime (N2) by Schwartz-Zippel at 4 random rho points (pre-registered budget substitute)",
+    "uses master rows T2[5], T2[7], T2[14], T2[15] reached only through the public bank T2 with no second T1 contraction route (checked by the exact literal basis, the rules tables vs fresh-prime Laporta, drop-root, and the bank's internal s0-via-s1 vs s4 route agreement <= 0.022 of its error)"
+   ],
+   "notes": [
+    "generator-internal name D0182 (dashboard display name D0198); identify by stable_id"
+   ],
+   "review_checks": {
+    "N_primes_word_by_word": 1,
+    "N_all_pass": true,
+    "N_offgrid_selfcheck_all": true,
+    "N2_schwartz_zippel": {
+     "points": 4,
+     "mismatching_points": 0,
+     "pass": true
+    },
+    "N_complex_entries": 2475,
+    "N_carrying_pivots": [
+     0
+    ],
+    "N_carrying_flip_caught": true,
+    "N_value_level_pivot_control": true,
+    "map_and_first_chart": true,
+    "T_chart_pass": true,
+    "V_pass": true,
+    "V_entries": 40,
+    "V_worst_over_combined_u": "5.016e-19",
+    "V_negation_caught": true,
+    "V_drop_root": {
+     "dropped_rows": 6,
+     "caught": true
+    }
+   }
+  },
+  "c77290882594c18696b26f50e6dc4277|gg-two_loop_born-0": {
+   "stable_id": "c77290882594c18696b26f50e6dc4277",
+   "cell": "gg-two_loop_born-0",
+   "display_name": "D0199",
+   "chart": "m292_id",
+   "dashboard_status_at_snapshot": "not_started",
+   "decision": "release-with-label",
+   "review_verdict": "release-with-label",
+   "labels": [
+    "bare Feynman-gauge single graph (not gauge invariant)",
+    "numerator verified word-by-word at one fresh prime (N1); the second prime (N2) by Schwartz-Zippel at 4 random rho points (pre-registered budget substitute)",
+    "uses master rows T2[5] reached only through the public bank T2 with no second T1 contraction route (checked by the exact literal basis, the rules tables vs fresh-prime Laporta, drop-root, and the bank's internal s0-via-s1 vs s4 route agreement <= 0.022 of its error)"
+   ],
+   "notes": [
+    "generator-internal name D0183 (dashboard display name D0199); identify by stable_id"
+   ],
+   "review_checks": {
+    "N_primes_word_by_word": 1,
+    "N_all_pass": true,
+    "N_offgrid_selfcheck_all": true,
+    "N2_schwartz_zippel": {
+     "points": 4,
+     "mismatching_points": 0,
+     "pass": true
+    },
+    "N_complex_entries": 951,
+    "N_carrying_pivots": [
+     0
+    ],
+    "N_carrying_flip_caught": true,
+    "N_value_level_pivot_control": true,
+    "map_and_first_chart": true,
+    "T_chart_pass": true,
+    "V_pass": true,
+    "V_entries": 40,
+    "V_worst_over_combined_u": "6.580e-20",
+    "V_negation_caught": true,
+    "V_drop_root": "no rooted rows used"
+   }
+  },
+  "7ae241360a364ddc35ac63e13ec58051|gg-two_loop_born-0": {
+   "stable_id": "7ae241360a364ddc35ac63e13ec58051",
+   "cell": "gg-two_loop_born-0",
+   "display_name": "D0200",
+   "chart": "m292_id",
+   "dashboard_status_at_snapshot": "not_started",
+   "decision": "release-with-label",
+   "review_verdict": "release-with-label",
+   "labels": [
+    "bare Feynman-gauge single graph (not gauge invariant)",
+    "numerator verified word-by-word at one fresh prime (N1); the second prime (N2) by Schwartz-Zippel at 4 random rho points (pre-registered budget substitute)",
+    "uses master rows T2[7] reached only through the public bank T2 with no second T1 contraction route (checked by the exact literal basis, the rules tables vs fresh-prime Laporta, drop-root, and the bank's internal s0-via-s1 vs s4 route agreement <= 0.022 of its error)"
+   ],
+   "notes": [
+    "generator-internal name D0184 (dashboard display name D0200); identify by stable_id"
+   ],
+   "review_checks": {
+    "N_primes_word_by_word": 1,
+    "N_all_pass": true,
+    "N_offgrid_selfcheck_all": true,
+    "N2_schwartz_zippel": {
+     "points": 4,
+     "mismatching_points": 0,
+     "pass": true
+    },
+    "N_complex_entries": 951,
+    "N_carrying_pivots": [
+     0
+    ],
+    "N_carrying_flip_caught": true,
+    "N_value_level_pivot_control": true,
+    "map_and_first_chart": true,
+    "T_chart_pass": true,
+    "V_pass": true,
+    "V_entries": 40,
+    "V_worst_over_combined_u": "3.982e-18",
+    "V_negation_caught": true,
+    "V_drop_root": "no rooted rows used"
+   }
+  },
+  "ac99cd1d55d8da0c0d2b91db40e71261|gg-two_loop_born-0": {
+   "stable_id": "ac99cd1d55d8da0c0d2b91db40e71261",
+   "cell": "gg-two_loop_born-0",
+   "display_name": "D0202",
+   "chart": "m292_id",
+   "dashboard_status_at_snapshot": "not_started",
+   "decision": "release-with-label",
+   "review_verdict": "release-with-label",
+   "labels": [
+    "bare Feynman-gauge single graph (not gauge invariant)",
+    "numerator verified word-by-word at one fresh prime (N1); the second prime (N2) by Schwartz-Zippel at 4 random rho points (pre-registered budget substitute)",
+    "uses master rows T2[7] reached only through the public bank T2 with no second T1 contraction route (checked by the exact literal basis, the rules tables vs fresh-prime Laporta, drop-root, and the bank's internal s0-via-s1 vs s4 route agreement <= 0.022 of its error)"
+   ],
+   "notes": [
+    "generator-internal name D0186 (dashboard display name D0202); identify by stable_id"
+   ],
+   "review_checks": {
+    "N_primes_word_by_word": 1,
+    "N_all_pass": true,
+    "N_offgrid_selfcheck_all": true,
+    "N2_schwartz_zippel": {
+     "points": 4,
+     "mismatching_points": 0,
+     "pass": true
+    },
+    "N_complex_entries": 822,
+    "N_carrying_pivots": [
+     0
+    ],
+    "N_carrying_flip_caught": true,
+    "N_value_level_pivot_control": true,
+    "map_and_first_chart": true,
+    "T_chart_pass": true,
+    "V_pass": true,
+    "V_entries": 40,
+    "V_worst_over_combined_u": "2.990e-19",
+    "V_negation_caught": true,
+    "V_drop_root": "no rooted rows used"
+   }
+  },
+  "ce9d578fb0e86e8add18d72fc774efb7|gg-two_loop_born-0": {
+   "stable_id": "ce9d578fb0e86e8add18d72fc774efb7",
+   "cell": "gg-two_loop_born-0",
+   "display_name": "D0211",
+   "chart": "m292_beam_heavy",
+   "dashboard_status_at_snapshot": "not_started",
+   "decision": "release-with-label",
+   "review_verdict": "release-with-label",
+   "labels": [
+    "bare Feynman-gauge single graph (not gauge invariant)",
+    "numerator verified word-by-word at one fresh prime (N1); the second prime (N2) by Schwartz-Zippel at 4 random rho points (pre-registered budget substitute)",
+    "uses master rows ZT2[7] reached only through the public bank ZT2 with no second T1 contraction route (checked by the exact literal basis, ZT2 = Z(T2), the rules tables vs fresh-prime Laporta, drop-root, and the bank's internal s0-via-s1 vs s4 route agreement <= 0.022 of its error)"
+   ],
+   "notes": [
+    "generator-internal name D0195 (dashboard display name D0211); identify by stable_id"
+   ],
+   "review_checks": {
+    "N_primes_word_by_word": 1,
+    "N_all_pass": true,
+    "N_offgrid_selfcheck_all": true,
+    "N2_schwartz_zippel": {
+     "points": 4,
+     "mismatching_points": 0,
+     "pass": true
+    },
+    "N_complex_entries": 951,
+    "N_carrying_pivots": [
+     0
+    ],
+    "N_carrying_flip_caught": true,
+    "N_value_level_pivot_control": true,
+    "map_and_first_chart": true,
+    "T_chart_pass": true,
+    "V_pass": true,
+    "V_entries": 40,
+    "V_worst_over_combined_u": "3.954e-18",
+    "V_negation_caught": true,
+    "V_drop_root": "no rooted rows used"
+   }
+  },
+  "7d0bb2ac6da0b462d974bb9b7722374f|gg-two_loop_born-0": {
+   "stable_id": "7d0bb2ac6da0b462d974bb9b7722374f",
+   "cell": "gg-two_loop_born-0",
+   "display_name": "D0212",
+   "chart": "m292_beam_heavy",
+   "dashboard_status_at_snapshot": "not_started",
+   "decision": "release-with-label",
+   "review_verdict": "release-with-label",
+   "labels": [
+    "bare Feynman-gauge single graph (not gauge invariant)",
+    "numerator verified word-by-word at one fresh prime (N1); the second prime (N2) by Schwartz-Zippel at 4 random rho points (pre-registered budget substitute)",
+    "uses master rows ZT2[5], ZT2[7], ZT2[14], ZT2[15] reached only through the public bank ZT2 with no second T1 contraction route (checked by the exact literal basis, ZT2 = Z(T2), the rules tables vs fresh-prime Laporta, drop-root, and the bank's internal s0-via-s1 vs s4 route agreement <= 0.022 of its error)"
+   ],
+   "notes": [
+    "generator-internal name D0196 (dashboard display name D0212); identify by stable_id"
+   ],
+   "review_checks": {
+    "N_primes_word_by_word": 1,
+    "N_all_pass": true,
+    "N_offgrid_selfcheck_all": true,
+    "N2_schwartz_zippel": {
+     "points": 4,
+     "mismatching_points": 0,
+     "pass": true
+    },
+    "N_complex_entries": 2475,
+    "N_carrying_pivots": [
+     0
+    ],
+    "N_carrying_flip_caught": true,
+    "N_value_level_pivot_control": true,
+    "map_and_first_chart": true,
+    "T_chart_pass": true,
+    "V_pass": true,
+    "V_entries": 40,
+    "V_worst_over_combined_u": "3.031e-20",
+    "V_negation_caught": true,
+    "V_drop_root": {
+     "dropped_rows": 6,
+     "caught": true
+    }
+   }
+  },
+  "a2dde3e7d866eb5a2a004d4066da2757|gg-two_loop_born-0": {
+   "stable_id": "a2dde3e7d866eb5a2a004d4066da2757",
+   "cell": "gg-two_loop_born-0",
+   "display_name": "D0214",
+   "chart": "m292_beam_heavy",
+   "dashboard_status_at_snapshot": "not_started",
+   "decision": "release-with-label",
+   "review_verdict": "release-with-label",
+   "labels": [
+    "bare Feynman-gauge single graph (not gauge invariant)",
+    "numerator verified word-by-word at one fresh prime (N1); the second prime (N2) by Schwartz-Zippel at 4 random rho points (pre-registered budget substitute)",
+    "uses master rows ZT2[7] reached only through the public bank ZT2 with no second T1 contraction route (checked by the exact literal basis, ZT2 = Z(T2), the rules tables vs fresh-prime Laporta, drop-root, and the bank's internal s0-via-s1 vs s4 route agreement <= 0.022 of its error)"
+   ],
+   "notes": [
+    "generator-internal name D0198 (dashboard display name D0214); identify by stable_id"
+   ],
+   "review_checks": {
+    "N_primes_word_by_word": 1,
+    "N_all_pass": true,
+    "N_offgrid_selfcheck_all": true,
+    "N2_schwartz_zippel": {
+     "points": 4,
+     "mismatching_points": 0,
+     "pass": true
+    },
+    "N_complex_entries": 951,
+    "N_carrying_pivots": [
+     0
+    ],
+    "N_carrying_flip_caught": true,
+    "N_value_level_pivot_control": true,
+    "map_and_first_chart": true,
+    "T_chart_pass": true,
+    "V_pass": true,
+    "V_entries": 40,
+    "V_worst_over_combined_u": "1.640e-18",
+    "V_negation_caught": true,
+    "V_drop_root": "no rooted rows used"
+   }
+  },
+  "4446f10ae2b0e5cad63510b60bcceaf7|gg-two_loop_born-0": {
+   "stable_id": "4446f10ae2b0e5cad63510b60bcceaf7",
+   "cell": "gg-two_loop_born-0",
+   "display_name": "D0217",
+   "chart": "m292_beam_heavy",
+   "dashboard_status_at_snapshot": "not_started",
+   "decision": "release-with-label",
+   "review_verdict": "release-with-label",
+   "labels": [
+    "bare Feynman-gauge single graph (not gauge invariant)",
+    "numerator verified word-by-word at one fresh prime (N1); the second prime (N2) by Schwartz-Zippel at 4 random rho points (pre-registered budget substitute)",
+    "uses master rows ZT2[7] reached only through the public bank ZT2 with no second T1 contraction route (checked by the exact literal basis, ZT2 = Z(T2), the rules tables vs fresh-prime Laporta, drop-root, and the bank's internal s0-via-s1 vs s4 route agreement <= 0.022 of its error)"
+   ],
+   "notes": [
+    "generator-internal name D0201 (dashboard display name D0217); identify by stable_id"
+   ],
+   "review_checks": {
+    "N_primes_word_by_word": 1,
+    "N_all_pass": true,
+    "N_offgrid_selfcheck_all": true,
+    "N2_schwartz_zippel": {
+     "points": 4,
+     "mismatching_points": 0,
+     "pass": true
+    },
+    "N_complex_entries": 822,
+    "N_carrying_pivots": [
+     0
+    ],
+    "N_carrying_flip_caught": true,
+    "N_value_level_pivot_control": true,
+    "map_and_first_chart": true,
+    "T_chart_pass": true,
+    "V_pass": true,
+    "V_entries": 40,
+    "V_worst_over_combined_u": "8.114e-19",
+    "V_negation_caught": true,
+    "V_drop_root": "no rooted rows used"
+   }
+  },
+  "c634f0f00299eea22cd0b5ccc3b5b18f|gg-two_loop_born-0": {
+   "stable_id": "c634f0f00299eea22cd0b5ccc3b5b18f",
+   "cell": "gg-two_loop_born-0",
+   "display_name": "D0218",
+   "chart": "m292_beam_heavy",
+   "dashboard_status_at_snapshot": "not_started",
+   "decision": "release-with-label",
+   "review_verdict": "release-with-label",
+   "labels": [
+    "bare Feynman-gauge single graph (not gauge invariant)",
+    "numerator verified word-by-word at one fresh prime (N1); the second prime (N2) by Schwartz-Zippel at 4 random rho points (pre-registered budget substitute)",
+    "uses master rows ZT2[5], ZT2[7], ZT2[14], ZT2[15] reached only through the public bank ZT2 with no second T1 contraction route (checked by the exact literal basis, ZT2 = Z(T2), the rules tables vs fresh-prime Laporta, drop-root, and the bank's internal s0-via-s1 vs s4 route agreement <= 0.022 of its error)"
+   ],
+   "notes": [
+    "generator-internal name D0202 (dashboard display name D0218); identify by stable_id"
+   ],
+   "review_checks": {
+    "N_primes_word_by_word": 1,
+    "N_all_pass": true,
+    "N_offgrid_selfcheck_all": true,
+    "N2_schwartz_zippel": {
+     "points": 4,
+     "mismatching_points": 0,
+     "pass": true
+    },
+    "N_complex_entries": 2475,
+    "N_carrying_pivots": [
+     0
+    ],
+    "N_carrying_flip_caught": true,
+    "N_value_level_pivot_control": true,
+    "map_and_first_chart": true,
+    "T_chart_pass": true,
+    "V_pass": true,
+    "V_entries": 40,
+    "V_worst_over_combined_u": "3.808e-19",
+    "V_negation_caught": true,
+    "V_drop_root": {
+     "dropped_rows": 6,
+     "caught": true
+    }
+   }
+  },
+  "d5e9ce8aecb3039aa0e81fad4d768f97|gg-two_loop_born-0": {
+   "stable_id": "d5e9ce8aecb3039aa0e81fad4d768f97",
+   "cell": "gg-two_loop_born-0",
+   "display_name": "D0220",
+   "chart": "m292_beam_heavy",
+   "dashboard_status_at_snapshot": "not_started",
+   "decision": "release-with-label",
+   "review_verdict": "release-with-label",
+   "labels": [
+    "bare Feynman-gauge single graph (not gauge invariant)",
+    "numerator verified word-by-word at one fresh prime (N1); the second prime (N2) by Schwartz-Zippel at 4 random rho points (pre-registered budget substitute)",
+    "uses master rows ZT2[7] reached only through the public bank ZT2 with no second T1 contraction route (checked by the exact literal basis, ZT2 = Z(T2), the rules tables vs fresh-prime Laporta, drop-root, and the bank's internal s0-via-s1 vs s4 route agreement <= 0.022 of its error)"
+   ],
+   "notes": [
+    "generator-internal name D0204 (dashboard display name D0220); identify by stable_id"
+   ],
+   "review_checks": {
+    "N_primes_word_by_word": 1,
+    "N_all_pass": true,
+    "N_offgrid_selfcheck_all": true,
+    "N2_schwartz_zippel": {
+     "points": 4,
+     "mismatching_points": 0,
+     "pass": true
+    },
+    "N_complex_entries": 822,
+    "N_carrying_pivots": [
+     0
+    ],
+    "N_carrying_flip_caught": true,
+    "N_value_level_pivot_control": true,
+    "map_and_first_chart": true,
+    "T_chart_pass": true,
+    "V_pass": true,
+    "V_entries": 40,
+    "V_worst_over_combined_u": "7.590e-19",
+    "V_negation_caught": true,
+    "V_drop_root": "no rooted rows used"
+   }
+  },
+  "d602dcb31427f5fa6e114b6ff6196827|gg-two_loop_born-0": {
+   "stable_id": "d602dcb31427f5fa6e114b6ff6196827",
+   "cell": "gg-two_loop_born-0",
+   "display_name": "D0231",
+   "chart": "m292_beam_heavy",
+   "dashboard_status_at_snapshot": "not_started",
+   "decision": "release-with-label",
+   "review_verdict": "release-with-label",
+   "labels": [
+    "bare Feynman-gauge single graph (not gauge invariant)",
+    "numerator verified word-by-word at one fresh prime (N1); the second prime (N2) by Schwartz-Zippel at 4 random rho points (pre-registered budget substitute)",
+    "uses master rows ZT2[5] reached only through the public bank ZT2 with no second T1 contraction route (checked by the exact literal basis, ZT2 = Z(T2), the rules tables vs fresh-prime Laporta, drop-root, and the bank's internal s0-via-s1 vs s4 route agreement <= 0.022 of its error)"
+   ],
+   "notes": [
+    "generator-internal name D0215 (dashboard display name D0231); identify by stable_id"
+   ],
+   "review_checks": {
+    "N_primes_word_by_word": 1,
+    "N_all_pass": true,
+    "N_offgrid_selfcheck_all": true,
+    "N2_schwartz_zippel": {
+     "points": 4,
+     "mismatching_points": 0,
+     "pass": true
+    },
+    "N_complex_entries": 951,
+    "N_carrying_pivots": [
+     0
+    ],
+    "N_carrying_flip_caught": true,
+    "N_value_level_pivot_control": true,
+    "map_and_first_chart": true,
+    "T_chart_pass": true,
+    "V_pass": true,
+    "V_entries": 40,
+    "V_worst_over_combined_u": "1.856e-19",
+    "V_negation_caught": true,
+    "V_drop_root": "no rooted rows used"
+   }
+  },
+  "451f6d342ccecee615b6b2f8d0c3b387|gg-two_loop_born-0": {
+   "stable_id": "451f6d342ccecee615b6b2f8d0c3b387",
+   "cell": "gg-two_loop_born-0",
+   "display_name": "D0233",
+   "chart": "m292_beam_heavy",
+   "dashboard_status_at_snapshot": "not_started",
+   "decision": "release-with-label",
+   "review_verdict": "release-with-label",
+   "labels": [
+    "bare Feynman-gauge single graph (not gauge invariant)",
+    "numerator verified word-by-word at one fresh prime (N1); the second prime (N2) by Schwartz-Zippel at 4 random rho points (pre-registered budget substitute)",
+    "uses master rows ZT2[5] reached only through the public bank ZT2 with no second T1 contraction route (checked by the exact literal basis, ZT2 = Z(T2), the rules tables vs fresh-prime Laporta, drop-root, and the bank's internal s0-via-s1 vs s4 route agreement <= 0.022 of its error)"
+   ],
+   "notes": [
+    "generator-internal name D0217 (dashboard display name D0233); identify by stable_id"
+   ],
+   "review_checks": {
+    "N_primes_word_by_word": 1,
+    "N_all_pass": true,
+    "N_offgrid_selfcheck_all": true,
+    "N2_schwartz_zippel": {
+     "points": 4,
+     "mismatching_points": 0,
+     "pass": true
+    },
+    "N_complex_entries": 951,
+    "N_carrying_pivots": [
+     0
+    ],
+    "N_carrying_flip_caught": true,
+    "N_value_level_pivot_control": true,
+    "map_and_first_chart": true,
+    "T_chart_pass": true,
+    "V_pass": true,
+    "V_entries": 40,
+    "V_worst_over_combined_u": "1.517e-19",
+    "V_negation_caught": true,
+    "V_drop_root": "no rooted rows used"
+   }
+  },
+  "e40e7b82fd85c099004db6f7815f5b3e|gg-two_loop_born-0": {
+   "stable_id": "e40e7b82fd85c099004db6f7815f5b3e",
+   "cell": "gg-two_loop_born-0",
+   "display_name": "D0537",
+   "chart": "m292_beam_heavy",
+   "dashboard_status_at_snapshot": "not_started",
+   "decision": "release-with-label",
+   "review_verdict": "release-with-label",
+   "labels": [
+    "bare Feynman-gauge single graph (not gauge invariant)",
+    "numerator verified word-by-word at one fresh prime (N1); the second prime (N2) by Schwartz-Zippel at 4 random rho points (pre-registered budget substitute)",
+    "uses master rows ZT2[5], ZT2[7], ZT2[12], ZT2[13], ZT2[14], ZT2[15], ZT2[18], ZT2[19] reached only through the public bank ZT2 with no second T1 contraction route (checked by the exact literal basis, ZT2 = Z(T2), the rules tables vs fresh-prime Laporta, drop-root, and the bank's internal s0-via-s1 vs s4 route agreement <= 0.022 of its error)"
+   ],
+   "notes": [
+    "generator-internal name D0489 (dashboard display name D0537); identify by stable_id"
+   ],
+   "review_checks": {
+    "N_primes_word_by_word": 1,
+    "N_all_pass": true,
+    "N_offgrid_selfcheck_all": true,
+    "N2_schwartz_zippel": {
+     "points": 4,
+     "mismatching_points": 0,
+     "pass": true
+    },
+    "N_complex_entries": 8694,
+    "N_carrying_pivots": [
+     0,
+     2
+    ],
+    "N_carrying_flip_caught": true,
+    "N_value_level_pivot_control": true,
+    "map_and_first_chart": true,
+    "T_chart_pass": true,
+    "V_pass": true,
+    "V_entries": 40,
+    "V_worst_over_combined_u": "4.747e-20",
+    "V_negation_caught": true,
+    "V_drop_root": {
+     "dropped_rows": 18,
+     "caught": true
+    }
+   }
+  },
+  "d1caccc817e25ba12319bf94f3927c1e|gg-two_loop_born-0": {
+   "stable_id": "d1caccc817e25ba12319bf94f3927c1e",
+   "cell": "gg-two_loop_born-0",
+   "display_name": "D0541",
+   "chart": "m292_id",
+   "dashboard_status_at_snapshot": "not_started",
+   "decision": "release-with-label",
+   "review_verdict": "release-with-label",
+   "labels": [
+    "bare Feynman-gauge single graph (not gauge invariant)",
+    "uses master rows T2[5], T2[7], T2[12], T2[13], T2[14], T2[15], T2[18], T2[19] reached only through the public bank T2 with no second T1 contraction route (checked by the exact literal basis, the rules tables vs fresh-prime Laporta, drop-root, and the bank's internal s0-via-s1 vs s4 route agreement <= 0.022 of its error)"
+   ],
+   "notes": [
+    "generator-internal name D0493 (dashboard display name D0541); identify by stable_id"
+   ],
+   "review_checks": {
+    "N_primes_word_by_word": 3,
+    "N_all_pass": true,
+    "N_offgrid_selfcheck_all": true,
+    "N2_schwartz_zippel": {
+     "points": 4,
+     "mismatching_points": 0,
+     "pass": true
+    },
+    "N_complex_entries": 26082,
+    "N_carrying_pivots": [
+     0,
+     2
+    ],
+    "N_carrying_flip_caught": true,
+    "N_value_level_pivot_control": true,
+    "map_and_first_chart": true,
+    "T_chart_pass": true,
+    "V_pass": true,
+    "V_entries": 40,
+    "V_worst_over_combined_u": "8.954e-20",
+    "V_negation_caught": true,
+    "V_drop_root": {
+     "dropped_rows": 18,
+     "caught": true
+    }
+   }
+  },
+  "aee1c9558bf6ffed8396036ecc75d182|gg-two_loop_born-0": {
+   "stable_id": "aee1c9558bf6ffed8396036ecc75d182",
+   "cell": "gg-two_loop_born-0",
+   "display_name": "D0552",
+   "chart": "m292_beam_heavy",
+   "dashboard_status_at_snapshot": "not_started",
+   "decision": "release-with-label",
+   "review_verdict": "release-with-label",
+   "labels": [
+    "bare Feynman-gauge single graph (not gauge invariant)",
+    "numerator verified word-by-word at one fresh prime (N1); the second prime (N2) by Schwartz-Zippel at 4 random rho points (pre-registered budget substitute)",
+    "uses master rows ZT2[7], ZT2[13] reached only through the public bank ZT2 with no second T1 contraction route (checked by the exact literal basis, ZT2 = Z(T2), the rules tables vs fresh-prime Laporta, drop-root, and the bank's internal s0-via-s1 vs s4 route agreement <= 0.022 of its error)"
+   ],
+   "notes": [
+    "generator-internal name D0504 (dashboard display name D0552); identify by stable_id"
+   ],
+   "review_checks": {
+    "N_primes_word_by_word": 1,
+    "N_all_pass": true,
+    "N_offgrid_selfcheck_all": true,
+    "N2_schwartz_zippel": {
+     "points": 4,
+     "mismatching_points": 0,
+     "pass": true
+    },
+    "N_complex_entries": 3681,
+    "N_carrying_pivots": [
+     0,
+     2
+    ],
+    "N_carrying_flip_caught": true,
+    "N_value_level_pivot_control": true,
+    "map_and_first_chart": true,
+    "T_chart_pass": true,
+    "V_pass": true,
+    "V_entries": 40,
+    "V_worst_over_combined_u": "6.300e-20",
+    "V_negation_caught": true,
+    "V_drop_root": {
+     "dropped_rows": 2,
+     "caught": true
+    }
+   }
+  },
+  "0050fdce775053ad75ce1a1e82f8bd4a|gg-two_loop_born-0": {
+   "stable_id": "0050fdce775053ad75ce1a1e82f8bd4a",
+   "cell": "gg-two_loop_born-0",
+   "display_name": "D0553",
+   "chart": "m292_id",
+   "dashboard_status_at_snapshot": "not_started",
+   "decision": "release-with-label",
+   "review_verdict": "release-with-label",
+   "labels": [
+    "bare Feynman-gauge single graph (not gauge invariant)",
+    "numerator verified word-by-word at one fresh prime (N1); the second prime (N2) by Schwartz-Zippel at 4 random rho points (pre-registered budget substitute)",
+    "uses master rows T2[5], T2[12] reached only through the public bank T2 with no second T1 contraction route (checked by the exact literal basis, the rules tables vs fresh-prime Laporta, drop-root, and the bank's internal s0-via-s1 vs s4 route agreement <= 0.022 of its error)"
+   ],
+   "notes": [
+    "generator-internal name D0505 (dashboard display name D0553); identify by stable_id"
+   ],
+   "review_checks": {
+    "N_primes_word_by_word": 1,
+    "N_all_pass": true,
+    "N_offgrid_selfcheck_all": true,
+    "N2_schwartz_zippel": {
+     "points": 4,
+     "mismatching_points": 0,
+     "pass": true
+    },
+    "N_complex_entries": 3681,
+    "N_carrying_pivots": [
+     0,
+     2
+    ],
+    "N_carrying_flip_caught": true,
+    "N_value_level_pivot_control": true,
+    "map_and_first_chart": true,
+    "T_chart_pass": true,
+    "V_pass": true,
+    "V_entries": 40,
+    "V_worst_over_combined_u": "1.425e-19",
+    "V_negation_caught": true,
+    "V_drop_root": {
+     "dropped_rows": 2,
+     "caught": true
+    }
+   }
+  },
+  "9cd6d947543ca8e75fd8a50f295b6d5c|gg-two_loop_born-0": {
+   "stable_id": "9cd6d947543ca8e75fd8a50f295b6d5c",
+   "cell": "gg-two_loop_born-0",
+   "display_name": "D0565",
+   "chart": "m292_beam_heavy",
+   "dashboard_status_at_snapshot": "not_started",
+   "decision": "release-with-label",
+   "review_verdict": "release-with-label",
+   "labels": [
+    "bare Feynman-gauge single graph (not gauge invariant)",
+    "numerator verified word-by-word at one fresh prime (N1); the second prime (N2) by Schwartz-Zippel at 4 random rho points (pre-registered budget substitute)",
+    "uses master rows ZT2[5], ZT2[12] reached only through the public bank ZT2 with no second T1 contraction route (checked by the exact literal basis, ZT2 = Z(T2), the rules tables vs fresh-prime Laporta, drop-root, and the bank's internal s0-via-s1 vs s4 route agreement <= 0.022 of its error)"
+   ],
+   "notes": [
+    "generator-internal name D0517 (dashboard display name D0565); identify by stable_id"
+   ],
+   "review_checks": {
+    "N_primes_word_by_word": 1,
+    "N_all_pass": true,
+    "N_offgrid_selfcheck_all": true,
+    "N2_schwartz_zippel": {
+     "points": 4,
+     "mismatching_points": 0,
+     "pass": true
+    },
+    "N_complex_entries": 3681,
+    "N_carrying_pivots": [
+     0,
+     2
+    ],
+    "N_carrying_flip_caught": true,
+    "N_value_level_pivot_control": true,
+    "map_and_first_chart": true,
+    "T_chart_pass": true,
+    "V_pass": true,
+    "V_entries": 40,
+    "V_worst_over_combined_u": "1.314e-19",
+    "V_negation_caught": true,
+    "V_drop_root": {
+     "dropped_rows": 2,
+     "caught": true
+    }
+   }
+  },
+  "99924bca273df84fba6a74353ab7a8bc|gg-two_loop_born-0": {
+   "stable_id": "99924bca273df84fba6a74353ab7a8bc",
+   "cell": "gg-two_loop_born-0",
+   "display_name": "D0569",
+   "chart": "m292_id",
+   "dashboard_status_at_snapshot": "not_started",
+   "decision": "release-with-label",
+   "review_verdict": "release-with-label",
+   "labels": [
+    "bare Feynman-gauge single graph (not gauge invariant)",
+    "numerator verified word-by-word at one fresh prime (N1); the second prime (N2) by Schwartz-Zippel at 4 random rho points (pre-registered budget substitute)",
+    "uses master rows T2[7], T2[13] reached only through the public bank T2 with no second T1 contraction route (checked by the exact literal basis, the rules tables vs fresh-prime Laporta, drop-root, and the bank's internal s0-via-s1 vs s4 route agreement <= 0.022 of its error)"
+   ],
+   "notes": [
+    "generator-internal name D0521 (dashboard display name D0569); identify by stable_id"
+   ],
+   "review_checks": {
+    "N_primes_word_by_word": 1,
+    "N_all_pass": true,
+    "N_offgrid_selfcheck_all": true,
+    "N2_schwartz_zippel": {
+     "points": 4,
+     "mismatching_points": 0,
+     "pass": true
+    },
+    "N_complex_entries": 3681,
+    "N_carrying_pivots": [
+     0,
+     2
+    ],
+    "N_carrying_flip_caught": true,
+    "N_value_level_pivot_control": true,
+    "map_and_first_chart": true,
+    "T_chart_pass": true,
+    "V_pass": true,
+    "V_entries": 40,
+    "V_worst_over_combined_u": "2.798e-19",
+    "V_negation_caught": true,
+    "V_drop_root": {
+     "dropped_rows": 2,
+     "caught": true
+    }
+   }
+  },
+  "ca3931967681a4d0d73f919ee27266c1|gg-two_loop_born-0": {
+   "stable_id": "ca3931967681a4d0d73f919ee27266c1",
+   "cell": "gg-two_loop_born-0",
+   "display_name": "D0843",
+   "chart": "m292_id",
+   "dashboard_status_at_snapshot": "not_started",
+   "decision": "release-with-label",
+   "review_verdict": "release-with-label",
+   "labels": [
+    "bare Feynman-gauge single graph (not gauge invariant)",
+    "numerator verified word-by-word at one fresh prime (N1); the second prime (N2) by Schwartz-Zippel at 4 random rho points (pre-registered budget substitute)",
+    "uses master rows T2[7] reached only through the public bank T2 with no second T1 contraction route (checked by the exact literal basis, the rules tables vs fresh-prime Laporta, drop-root, and the bank's internal s0-via-s1 vs s4 route agreement <= 0.022 of its error)",
+    "display name D0843 also names a different graph in gg-two_loop_born-1: identify by (stable_id, cell) = (ca3931967681a4d0d73f919ee27266c1, gg-two_loop_born-0)"
+   ],
+   "notes": [
+    "generator-internal name D0739 (dashboard display name D0843); identify by stable_id"
+   ],
+   "review_checks": {
+    "N_primes_word_by_word": 1,
+    "N_all_pass": true,
+    "N_offgrid_selfcheck_all": true,
+    "N2_schwartz_zippel": {
+     "points": 4,
+     "mismatching_points": 0,
+     "pass": true
+    },
+    "N_complex_entries": 1008,
+    "N_carrying_pivots": [
+     0
+    ],
+    "N_carrying_flip_caught": true,
+    "N_value_level_pivot_control": true,
+    "map_and_first_chart": true,
+    "T_chart_pass": true,
+    "V_pass": true,
+    "V_entries": 40,
+    "V_worst_over_combined_u": "6.017e-20",
+    "V_negation_caught": true,
+    "V_drop_root": "no rooted rows used"
+   }
+  },
+  "3b1586da21d4cc680631ddb5c962f725|gg-two_loop_born-0": {
+   "stable_id": "3b1586da21d4cc680631ddb5c962f725",
+   "cell": "gg-two_loop_born-0",
+   "display_name": "D0844",
+   "chart": "m292_id",
+   "dashboard_status_at_snapshot": "not_started",
+   "decision": "release-with-label",
+   "review_verdict": "release-with-label",
+   "labels": [
+    "bare Feynman-gauge single graph (not gauge invariant)",
+    "numerator verified word-by-word at one fresh prime (N1); the second prime (N2) by Schwartz-Zippel at 4 random rho points (pre-registered budget substitute)",
+    "uses master rows T2[5] reached only through the public bank T2 with no second T1 contraction route (checked by the exact literal basis, the rules tables vs fresh-prime Laporta, drop-root, and the bank's internal s0-via-s1 vs s4 route agreement <= 0.022 of its error)",
+    "display name D0844 also names a different graph in gg-two_loop_born-1: identify by (stable_id, cell) = (3b1586da21d4cc680631ddb5c962f725, gg-two_loop_born-0)"
+   ],
+   "notes": [
+    "generator-internal name D0740 (dashboard display name D0844); identify by stable_id"
+   ],
+   "review_checks": {
+    "N_primes_word_by_word": 1,
+    "N_all_pass": true,
+    "N_offgrid_selfcheck_all": true,
+    "N2_schwartz_zippel": {
+     "points": 4,
+     "mismatching_points": 0,
+     "pass": true
+    },
+    "N_complex_entries": 1008,
+    "N_carrying_pivots": [
+     0
+    ],
+    "N_carrying_flip_caught": true,
+    "N_value_level_pivot_control": true,
+    "map_and_first_chart": true,
+    "T_chart_pass": true,
+    "V_pass": true,
+    "V_entries": 40,
+    "V_worst_over_combined_u": "2.069e-20",
+    "V_negation_caught": true,
+    "V_drop_root": "no rooted rows used"
+   }
+  },
+  "36f34396a63901cce94bce5607067f2d|gg-two_loop_born-0": {
+   "stable_id": "36f34396a63901cce94bce5607067f2d",
+   "cell": "gg-two_loop_born-0",
+   "display_name": "D0845",
+   "chart": "m292_id",
+   "dashboard_status_at_snapshot": "not_started",
+   "decision": "release-with-label",
+   "review_verdict": "release-with-label",
+   "labels": [
+    "bare Feynman-gauge single graph (not gauge invariant)",
+    "numerator verified word-by-word at one fresh prime (N1); the second prime (N2) by Schwartz-Zippel at 4 random rho points (pre-registered budget substitute)",
+    "uses master rows T2[5], T2[7], T2[14], T2[15] reached only through the public bank T2 with no second T1 contraction route (checked by the exact literal basis, the rules tables vs fresh-prime Laporta, drop-root, and the bank's internal s0-via-s1 vs s4 route agreement <= 0.022 of its error)",
+    "display name D0845 also names a different graph in gg-two_loop_born-1: identify by (stable_id, cell) = (36f34396a63901cce94bce5607067f2d, gg-two_loop_born-0)"
+   ],
+   "notes": [
+    "generator-internal name D0741 (dashboard display name D0845); identify by stable_id"
+   ],
+   "review_checks": {
+    "N_primes_word_by_word": 1,
+    "N_all_pass": true,
+    "N_offgrid_selfcheck_all": true,
+    "N2_schwartz_zippel": {
+     "points": 4,
+     "mismatching_points": 0,
+     "pass": true
+    },
+    "N_complex_entries": 2838,
+    "N_carrying_pivots": [
+     0
+    ],
+    "N_carrying_flip_caught": true,
+    "N_value_level_pivot_control": true,
+    "map_and_first_chart": true,
+    "T_chart_pass": true,
+    "V_pass": true,
+    "V_entries": 40,
+    "V_worst_over_combined_u": "4.664e-20",
+    "V_negation_caught": true,
+    "V_drop_root": {
+     "dropped_rows": 6,
+     "caught": true
+    }
+   }
+  },
+  "7ae8fc185926534e42ee80e6bc2a90d3|gg-two_loop_born-0": {
+   "stable_id": "7ae8fc185926534e42ee80e6bc2a90d3",
+   "cell": "gg-two_loop_born-0",
+   "display_name": "D0852",
+   "chart": "m292_id",
+   "dashboard_status_at_snapshot": "not_started",
+   "decision": "release-with-label",
+   "review_verdict": "release-with-label",
+   "labels": [
+    "bare Feynman-gauge single graph (not gauge invariant)",
+    "numerator verified word-by-word at one fresh prime (N1); the second prime (N2) by Schwartz-Zippel at 4 random rho points (pre-registered budget substitute)",
+    "uses master rows T2[7] reached only through the public bank T2 with no second T1 contraction route (checked by the exact literal basis, the rules tables vs fresh-prime Laporta, drop-root, and the bank's internal s0-via-s1 vs s4 route agreement <= 0.022 of its error)",
+    "display name D0852 also names a different graph in gg-two_loop_born-1: identify by (stable_id, cell) = (7ae8fc185926534e42ee80e6bc2a90d3, gg-two_loop_born-0)"
+   ],
+   "notes": [
+    "generator-internal name D0748 (dashboard display name D0852); identify by stable_id"
+   ],
+   "review_checks": {
+    "N_primes_word_by_word": 1,
+    "N_all_pass": true,
+    "N_offgrid_selfcheck_all": true,
+    "N2_schwartz_zippel": {
+     "points": 4,
+     "mismatching_points": 0,
+     "pass": true
+    },
+    "N_complex_entries": 1008,
+    "N_carrying_pivots": [
+     0
+    ],
+    "N_carrying_flip_caught": true,
+    "N_value_level_pivot_control": true,
+    "map_and_first_chart": true,
+    "T_chart_pass": true,
+    "V_pass": true,
+    "V_entries": 40,
+    "V_worst_over_combined_u": "1.857e-19",
+    "V_negation_caught": true,
+    "V_drop_root": "no rooted rows used"
+   }
+  },
+  "0f54ca02e21a08f01fe280a5bca11a15|gg-two_loop_born-0": {
+   "stable_id": "0f54ca02e21a08f01fe280a5bca11a15",
+   "cell": "gg-two_loop_born-0",
+   "display_name": "D0874",
+   "chart": "m292_beam_heavy",
+   "dashboard_status_at_snapshot": "not_started",
+   "decision": "release-with-label",
+   "review_verdict": "release-with-label",
+   "labels": [
+    "bare Feynman-gauge single graph (not gauge invariant)",
+    "numerator verified word-by-word at one fresh prime (N1); the second prime (N2) by Schwartz-Zippel at 4 random rho points (pre-registered budget substitute)",
+    "uses master rows ZT2[7] reached only through the public bank ZT2 with no second T1 contraction route (checked by the exact literal basis, ZT2 = Z(T2), the rules tables vs fresh-prime Laporta, drop-root, and the bank's internal s0-via-s1 vs s4 route agreement <= 0.022 of its error)"
+   ],
+   "notes": [
+    "generator-internal name D0770 (dashboard display name D0874); identify by stable_id"
+   ],
+   "review_checks": {
+    "N_primes_word_by_word": 1,
+    "N_all_pass": true,
+    "N_offgrid_selfcheck_all": true,
+    "N2_schwartz_zippel": {
+     "points": 4,
+     "mismatching_points": 0,
+     "pass": true
+    },
+    "N_complex_entries": 1008,
+    "N_carrying_pivots": [
+     0
+    ],
+    "N_carrying_flip_caught": true,
+    "N_value_level_pivot_control": true,
+    "map_and_first_chart": true,
+    "T_chart_pass": true,
+    "V_pass": true,
+    "V_entries": 40,
+    "V_worst_over_combined_u": "4.734e-20",
+    "V_negation_caught": true,
+    "V_drop_root": "no rooted rows used"
+   }
+  },
+  "326b7cd41c9f67d04b16e3d630315ebd|gg-two_loop_born-0": {
+   "stable_id": "326b7cd41c9f67d04b16e3d630315ebd",
+   "cell": "gg-two_loop_born-0",
+   "display_name": "D0875",
+   "chart": "m292_beam_heavy",
+   "dashboard_status_at_snapshot": "not_started",
+   "decision": "release-with-label",
+   "review_verdict": "release-with-label",
+   "labels": [
+    "bare Feynman-gauge single graph (not gauge invariant)",
+    "numerator verified word-by-word at one fresh prime (N1); the second prime (N2) by Schwartz-Zippel at 4 random rho points (pre-registered budget substitute)",
+    "uses master rows ZT2[5], ZT2[7], ZT2[14], ZT2[15] reached only through the public bank ZT2 with no second T1 contraction route (checked by the exact literal basis, ZT2 = Z(T2), the rules tables vs fresh-prime Laporta, drop-root, and the bank's internal s0-via-s1 vs s4 route agreement <= 0.022 of its error)"
+   ],
+   "notes": [
+    "generator-internal name D0771 (dashboard display name D0875); identify by stable_id"
+   ],
+   "review_checks": {
+    "N_primes_word_by_word": 1,
+    "N_all_pass": true,
+    "N_offgrid_selfcheck_all": true,
+    "N2_schwartz_zippel": {
+     "points": 4,
+     "mismatching_points": 0,
+     "pass": true
+    },
+    "N_complex_entries": 2838,
+    "N_carrying_pivots": [
+     0
+    ],
+    "N_carrying_flip_caught": true,
+    "N_value_level_pivot_control": true,
+    "map_and_first_chart": true,
+    "T_chart_pass": true,
+    "V_pass": true,
+    "V_entries": 40,
+    "V_worst_over_combined_u": "6.058e-20",
+    "V_negation_caught": true,
+    "V_drop_root": {
+     "dropped_rows": 6,
+     "caught": true
+    }
+   }
+  },
+  "679ed3d7bb3643381bb8b88a0eabbd8d|gg-two_loop_born-0": {
+   "stable_id": "679ed3d7bb3643381bb8b88a0eabbd8d",
+   "cell": "gg-two_loop_born-0",
+   "display_name": "D0877",
+   "chart": "m292_beam_heavy",
+   "dashboard_status_at_snapshot": "not_started",
+   "decision": "release-with-label",
+   "review_verdict": "release-with-label",
+   "labels": [
+    "bare Feynman-gauge single graph (not gauge invariant)",
+    "numerator verified word-by-word at one fresh prime (N1); the second prime (N2) by Schwartz-Zippel at 4 random rho points (pre-registered budget substitute)",
+    "uses master rows ZT2[7] reached only through the public bank ZT2 with no second T1 contraction route (checked by the exact literal basis, ZT2 = Z(T2), the rules tables vs fresh-prime Laporta, drop-root, and the bank's internal s0-via-s1 vs s4 route agreement <= 0.022 of its error)"
+   ],
+   "notes": [
+    "generator-internal name D0773 (dashboard display name D0877); identify by stable_id"
+   ],
+   "review_checks": {
+    "N_primes_word_by_word": 1,
+    "N_all_pass": true,
+    "N_offgrid_selfcheck_all": true,
+    "N2_schwartz_zippel": {
+     "points": 4,
+     "mismatching_points": 0,
+     "pass": true
+    },
+    "N_complex_entries": 1008,
+    "N_carrying_pivots": [
+     0
+    ],
+    "N_carrying_flip_caught": true,
+    "N_value_level_pivot_control": true,
+    "map_and_first_chart": true,
+    "T_chart_pass": true,
+    "V_pass": true,
+    "V_entries": 40,
+    "V_worst_over_combined_u": "6.668e-20",
+    "V_negation_caught": true,
+    "V_drop_root": "no rooted rows used"
+   }
+  },
+  "fb353f812dc7395c76856810331790d5|gg-two_loop_born-0": {
+   "stable_id": "fb353f812dc7395c76856810331790d5",
+   "cell": "gg-two_loop_born-0",
+   "display_name": "D0896",
+   "chart": "m292_beam_heavy",
+   "dashboard_status_at_snapshot": "not_started",
+   "decision": "release-with-label",
+   "review_verdict": "release-with-label",
+   "labels": [
+    "bare Feynman-gauge single graph (not gauge invariant)",
+    "numerator verified word-by-word at one fresh prime (N1); the second prime (N2) by Schwartz-Zippel at 4 random rho points (pre-registered budget substitute)",
+    "uses master rows ZT2[5] reached only through the public bank ZT2 with no second T1 contraction route (checked by the exact literal basis, ZT2 = Z(T2), the rules tables vs fresh-prime Laporta, drop-root, and the bank's internal s0-via-s1 vs s4 route agreement <= 0.022 of its error)"
+   ],
+   "notes": [
+    "generator-internal name D0792 (dashboard display name D0896); identify by stable_id"
+   ],
+   "review_checks": {
+    "N_primes_word_by_word": 1,
+    "N_all_pass": true,
+    "N_offgrid_selfcheck_all": true,
+    "N2_schwartz_zippel": {
+     "points": 4,
+     "mismatching_points": 0,
+     "pass": true
+    },
+    "N_complex_entries": 1008,
+    "N_carrying_pivots": [
+     0
+    ],
+    "N_carrying_flip_caught": true,
+    "N_value_level_pivot_control": true,
+    "map_and_first_chart": true,
+    "T_chart_pass": true,
+    "V_pass": true,
+    "V_entries": 40,
+    "V_worst_over_combined_u": "1.208e-20",
+    "V_negation_caught": true,
+    "V_drop_root": "no rooted rows used"
+   }
+  },
+  "c845a6c3695311216816747b191a96f0|gg-two_loop_born-0": {
+   "stable_id": "c845a6c3695311216816747b191a96f0",
+   "cell": "gg-two_loop_born-0",
+   "display_name": "D0925",
+   "chart": "m292_beam_heavy",
+   "dashboard_status_at_snapshot": "not_started",
+   "decision": "release-with-label",
+   "review_verdict": "release-with-label",
+   "labels": [
+    "bare Feynman-gauge single graph (not gauge invariant)",
+    "numerator verified word-by-word at one fresh prime (N1); the second prime (N2) by Schwartz-Zippel at 4 random rho points (pre-registered budget substitute)",
+    "uses master rows ZT2[5], ZT2[7], ZT2[12], ZT2[13], ZT2[14], ZT2[15], ZT2[18], ZT2[19] reached only through the public bank ZT2 with no second T1 contraction route (checked by the exact literal basis, ZT2 = Z(T2), the rules tables vs fresh-prime Laporta, drop-root, and the bank's internal s0-via-s1 vs s4 route agreement <= 0.022 of its error)",
+    "display name D0925 also names a different graph in gg-two_loop_born-1: identify by (stable_id, cell) = (c845a6c3695311216816747b191a96f0, gg-two_loop_born-0)"
+   ],
+   "notes": [
+    "generator-internal name D0821 (dashboard display name D0925); identify by stable_id"
+   ],
+   "review_checks": {
+    "N_primes_word_by_word": 1,
+    "N_all_pass": true,
+    "N_offgrid_selfcheck_all": true,
+    "N2_schwartz_zippel": {
+     "points": 4,
+     "mismatching_points": 0,
+     "pass": true
+    },
+    "N_complex_entries": 168,
+    "N_carrying_pivots": [
+     0,
+     2
+    ],
+    "N_carrying_flip_caught": true,
+    "N_value_level_pivot_control": true,
+    "map_and_first_chart": true,
+    "T_chart_pass": true,
+    "V_pass": true,
+    "V_entries": 40,
+    "V_worst_over_combined_u": "7.815e-19",
+    "V_negation_caught": true,
+    "V_drop_root": {
+     "dropped_rows": 8,
+     "caught": true
+    }
+   }
+  },
+  "2306f4293c799f4ffaa27bcc22258cf6|gg-two_loop_born-0": {
+   "stable_id": "2306f4293c799f4ffaa27bcc22258cf6",
+   "cell": "gg-two_loop_born-0",
+   "display_name": "D0933",
+   "chart": "m292_beam_heavy",
+   "dashboard_status_at_snapshot": "not_started",
+   "decision": "release-with-label",
+   "review_verdict": "release-with-label",
+   "labels": [
+    "bare Feynman-gauge single graph (not gauge invariant)",
+    "numerator verified word-by-word at one fresh prime (N1); the second prime (N2) by Schwartz-Zippel at 4 random rho points (pre-registered budget substitute)",
+    "uses master rows ZT2[7], ZT2[13] reached only through the public bank ZT2 with no second T1 contraction route (checked by the exact literal basis, ZT2 = Z(T2), the rules tables vs fresh-prime Laporta, drop-root, and the bank's internal s0-via-s1 vs s4 route agreement <= 0.022 of its error)",
+    "display name D0933 also names a different graph in gg-two_loop_born-1: identify by (stable_id, cell) = (2306f4293c799f4ffaa27bcc22258cf6, gg-two_loop_born-0)"
+   ],
+   "notes": [
+    "generator-internal name D0829 (dashboard display name D0933); identify by stable_id"
+   ],
+   "review_checks": {
+    "N_primes_word_by_word": 1,
+    "N_all_pass": true,
+    "N_offgrid_selfcheck_all": true,
+    "N2_schwartz_zippel": {
+     "points": 4,
+     "mismatching_points": 0,
+     "pass": true
+    },
+    "N_complex_entries": 168,
+    "N_carrying_pivots": [
+     0,
+     2
+    ],
+    "N_carrying_flip_caught": true,
+    "N_value_level_pivot_control": true,
+    "map_and_first_chart": true,
+    "T_chart_pass": true,
+    "V_pass": true,
+    "V_entries": 40,
+    "V_worst_over_combined_u": "5.035e-19",
+    "V_negation_caught": true,
+    "V_drop_root": {
+     "dropped_rows": 1,
+     "caught": true
+    }
+   }
+  },
+  "b1c05dec4cdd5f0b496bae8a1b28bed2|gg-two_loop_born-0": {
+   "stable_id": "b1c05dec4cdd5f0b496bae8a1b28bed2",
+   "cell": "gg-two_loop_born-0",
+   "display_name": "D0939",
+   "chart": "m292_beam_heavy",
+   "dashboard_status_at_snapshot": "not_started",
+   "decision": "release-with-label",
+   "review_verdict": "release-with-label",
+   "labels": [
+    "bare Feynman-gauge single graph (not gauge invariant)",
+    "numerator verified word-by-word at one fresh prime (N1); the second prime (N2) by Schwartz-Zippel at 4 random rho points (pre-registered budget substitute)",
+    "uses master rows ZT2[5], ZT2[12] reached only through the public bank ZT2 with no second T1 contraction route (checked by the exact literal basis, ZT2 = Z(T2), the rules tables vs fresh-prime Laporta, drop-root, and the bank's internal s0-via-s1 vs s4 route agreement <= 0.022 of its error)",
+    "display name D0939 also names a different graph in gg-two_loop_born-1: identify by (stable_id, cell) = (b1c05dec4cdd5f0b496bae8a1b28bed2, gg-two_loop_born-0)"
+   ],
+   "notes": [
+    "generator-internal name D0835 (dashboard display name D0939); identify by stable_id"
+   ],
+   "review_checks": {
+    "N_primes_word_by_word": 1,
+    "N_all_pass": true,
+    "N_offgrid_selfcheck_all": true,
+    "N2_schwartz_zippel": {
+     "points": 4,
+     "mismatching_points": 0,
+     "pass": true
+    },
+    "N_complex_entries": 168,
+    "N_carrying_pivots": [
+     0,
+     2
+    ],
+    "N_carrying_flip_caught": true,
+    "N_value_level_pivot_control": true,
+    "map_and_first_chart": true,
+    "T_chart_pass": true,
+    "V_pass": true,
+    "V_entries": 40,
+    "V_worst_over_combined_u": "9.269e-19",
+    "V_negation_caught": true,
+    "V_drop_root": {
+     "dropped_rows": 1,
+     "caught": true
+    }
+   }
+  },
+  "95f730afd898a111cc54d551dd910a90|gg-two_loop_born-0": {
+   "stable_id": "95f730afd898a111cc54d551dd910a90",
+   "cell": "gg-two_loop_born-0",
+   "display_name": "D0959",
+   "chart": "m292_id",
+   "dashboard_status_at_snapshot": "not_started",
+   "decision": "release-with-label",
+   "review_verdict": "release-with-label",
+   "labels": [
+    "bare Feynman-gauge single graph (not gauge invariant)",
+    "numerator verified word-by-word at one fresh prime (N1); the second prime (N2) by Schwartz-Zippel at 4 random rho points (pre-registered budget substitute)",
+    "uses master rows T2[5], T2[7], T2[12], T2[13], T2[14], T2[15], T2[18], T2[19] reached only through the public bank T2 with no second T1 contraction route (checked by the exact literal basis, the rules tables vs fresh-prime Laporta, drop-root, and the bank's internal s0-via-s1 vs s4 route agreement <= 0.022 of its error)",
+    "display name D0959 also names a different graph in gg-two_loop_born-1: identify by (stable_id, cell) = (95f730afd898a111cc54d551dd910a90, gg-two_loop_born-0)"
+   ],
+   "notes": [
+    "generator-internal name D0855 (dashboard display name D0959); identify by stable_id"
+   ],
+   "review_checks": {
+    "N_primes_word_by_word": 1,
+    "N_all_pass": true,
+    "N_offgrid_selfcheck_all": true,
+    "N2_schwartz_zippel": {
+     "points": 4,
+     "mismatching_points": 0,
+     "pass": true
+    },
+    "N_complex_entries": 168,
+    "N_carrying_pivots": [
+     0,
+     2
+    ],
+    "N_carrying_flip_caught": true,
+    "N_value_level_pivot_control": true,
+    "map_and_first_chart": true,
+    "T_chart_pass": true,
+    "V_pass": true,
+    "V_entries": 40,
+    "V_worst_over_combined_u": "7.836e-19",
+    "V_negation_caught": true,
+    "V_drop_root": {
+     "dropped_rows": 8,
+     "caught": true
+    }
+   }
+  },
+  "1ff185e37dd80b0f925171ecd6e488a6|gg-two_loop_born-0": {
+   "stable_id": "1ff185e37dd80b0f925171ecd6e488a6",
+   "cell": "gg-two_loop_born-0",
+   "display_name": "D0965",
+   "chart": "m292_id",
+   "dashboard_status_at_snapshot": "not_started",
+   "decision": "release-with-label",
+   "review_verdict": "release-with-label",
+   "labels": [
+    "bare Feynman-gauge single graph (not gauge invariant)",
+    "numerator verified word-by-word at one fresh prime (N1); the second prime (N2) by Schwartz-Zippel at 4 random rho points (pre-registered budget substitute)",
+    "uses master rows T2[5], T2[12] reached only through the public bank T2 with no second T1 contraction route (checked by the exact literal basis, the rules tables vs fresh-prime Laporta, drop-root, and the bank's internal s0-via-s1 vs s4 route agreement <= 0.022 of its error)",
+    "display name D0965 also names a different graph in gg-two_loop_born-1: identify by (stable_id, cell) = (1ff185e37dd80b0f925171ecd6e488a6, gg-two_loop_born-0)"
+   ],
+   "notes": [
+    "generator-internal name D0861 (dashboard display name D0965); identify by stable_id"
+   ],
+   "review_checks": {
+    "N_primes_word_by_word": 1,
+    "N_all_pass": true,
+    "N_offgrid_selfcheck_all": true,
+    "N2_schwartz_zippel": {
+     "points": 4,
+     "mismatching_points": 0,
+     "pass": true
+    },
+    "N_complex_entries": 168,
+    "N_carrying_pivots": [
+     0,
+     2
+    ],
+    "N_carrying_flip_caught": true,
+    "N_value_level_pivot_control": true,
+    "map_and_first_chart": true,
+    "T_chart_pass": true,
+    "V_pass": true,
+    "V_entries": 40,
+    "V_worst_over_combined_u": "1.063e-18",
+    "V_negation_caught": true,
+    "V_drop_root": {
+     "dropped_rows": 1,
+     "caught": true
+    }
+   }
+  },
+  "d4fe57b0aacdee7bdf4673db121a5d72|gg-two_loop_born-0": {
+   "stable_id": "d4fe57b0aacdee7bdf4673db121a5d72",
+   "cell": "gg-two_loop_born-0",
+   "display_name": "D0973",
+   "chart": "m292_id",
+   "dashboard_status_at_snapshot": "not_started",
+   "decision": "release-with-label",
+   "review_verdict": "release-with-label",
+   "labels": [
+    "bare Feynman-gauge single graph (not gauge invariant)",
+    "numerator verified word-by-word at one fresh prime (N1); the second prime (N2) by Schwartz-Zippel at 4 random rho points (pre-registered budget substitute)",
+    "uses master rows T2[7], T2[13] reached only through the public bank T2 with no second T1 contraction route (checked by the exact literal basis, the rules tables vs fresh-prime Laporta, drop-root, and the bank's internal s0-via-s1 vs s4 route agreement <= 0.022 of its error)",
+    "display name D0973 also names a different graph in gg-two_loop_born-1: identify by (stable_id, cell) = (d4fe57b0aacdee7bdf4673db121a5d72, gg-two_loop_born-0)"
+   ],
+   "notes": [
+    "generator-internal name D0869 (dashboard display name D0973); identify by stable_id"
+   ],
+   "review_checks": {
+    "N_primes_word_by_word": 1,
+    "N_all_pass": true,
+    "N_offgrid_selfcheck_all": true,
+    "N2_schwartz_zippel": {
+     "points": 4,
+     "mismatching_points": 0,
+     "pass": true
+    },
+    "N_complex_entries": 168,
+    "N_carrying_pivots": [
+     0,
+     2
+    ],
+    "N_carrying_flip_caught": true,
+    "N_value_level_pivot_control": true,
+    "map_and_first_chart": true,
+    "T_chart_pass": true,
+    "V_pass": true,
+    "V_entries": 40,
+    "V_worst_over_combined_u": "1.999e-20",
+    "V_negation_caught": true,
+    "V_drop_root": {
+     "dropped_rows": 1,
+     "caught": true
+    }
+   }
+  },
+  "7737bd44edc99165a44af29eda70ec86|gg-two_loop_born-0": {
+   "stable_id": "7737bd44edc99165a44af29eda70ec86",
+   "cell": "gg-two_loop_born-0",
+   "display_name": "D1882",
+   "chart": "m292_id",
+   "dashboard_status_at_snapshot": "not_started",
+   "decision": "release-with-label",
+   "review_verdict": "release-with-label",
+   "labels": [
+    "bare Feynman-gauge single graph (not gauge invariant)",
+    "numerator verified word-by-word at one fresh prime (N1); the second prime (N2) by Schwartz-Zippel at 4 random rho points (pre-registered budget substitute)",
+    "uses master rows T2[7] reached only through the public bank T2 with no second T1 contraction route (checked by the exact literal basis, the rules tables vs fresh-prime Laporta, drop-root, and the bank's internal s0-via-s1 vs s4 route agreement <= 0.022 of its error)"
+   ],
+   "notes": [
+    "generator-internal name D1518 (dashboard display name D1882); identify by stable_id"
+   ],
+   "review_checks": {
+    "N_primes_word_by_word": 1,
+    "N_all_pass": true,
+    "N_offgrid_selfcheck_all": true,
+    "N2_schwartz_zippel": {
+     "points": 4,
+     "mismatching_points": 0,
+     "pass": true
+    },
+    "N_complex_entries": 63,
+    "N_carrying_pivots": [
+     0
+    ],
+    "N_carrying_flip_caught": true,
+    "N_value_level_pivot_control": true,
+    "map_and_first_chart": true,
+    "T_chart_pass": true,
+    "V_pass": true,
+    "V_entries": 40,
+    "V_worst_over_combined_u": "4.630e-19",
+    "V_negation_caught": true,
+    "V_drop_root": "no rooted rows used"
+   }
+  },
+  "b57aeb2152f8f87b047714eb3600f4dc|gg-two_loop_born-0": {
+   "stable_id": "b57aeb2152f8f87b047714eb3600f4dc",
+   "cell": "gg-two_loop_born-0",
+   "display_name": "D1883",
+   "chart": "m292_id",
+   "dashboard_status_at_snapshot": "not_started",
+   "decision": "release-with-label",
+   "review_verdict": "release-with-label",
+   "labels": [
+    "bare Feynman-gauge single graph (not gauge invariant)",
+    "numerator verified word-by-word at one fresh prime (N1); the second prime (N2) by Schwartz-Zippel at 4 random rho points (pre-registered budget substitute)",
+    "uses master rows T2[5] reached only through the public bank T2 with no second T1 contraction route (checked by the exact literal basis, the rules tables vs fresh-prime Laporta, drop-root, and the bank's internal s0-via-s1 vs s4 route agreement <= 0.022 of its error)"
+   ],
+   "notes": [
+    "generator-internal name D1519 (dashboard display name D1883); identify by stable_id"
+   ],
+   "review_checks": {
+    "N_primes_word_by_word": 1,
+    "N_all_pass": true,
+    "N_offgrid_selfcheck_all": true,
+    "N2_schwartz_zippel": {
+     "points": 4,
+     "mismatching_points": 0,
+     "pass": true
+    },
+    "N_complex_entries": 63,
+    "N_carrying_pivots": [
+     0
+    ],
+    "N_carrying_flip_caught": true,
+    "N_value_level_pivot_control": true,
+    "map_and_first_chart": true,
+    "T_chart_pass": true,
+    "V_pass": true,
+    "V_entries": 40,
+    "V_worst_over_combined_u": "2.008e-18",
+    "V_negation_caught": true,
+    "V_drop_root": "no rooted rows used"
+   }
+  },
+  "abb00f12ff8441317b2342832a353f3e|gg-two_loop_born-0": {
+   "stable_id": "abb00f12ff8441317b2342832a353f3e",
+   "cell": "gg-two_loop_born-0",
+   "display_name": "D1884",
+   "chart": "m292_id",
+   "dashboard_status_at_snapshot": "not_started",
+   "decision": "release-with-label",
+   "review_verdict": "release-with-label",
+   "labels": [
+    "bare Feynman-gauge single graph (not gauge invariant)",
+    "numerator verified word-by-word at one fresh prime (N1); the second prime (N2) by Schwartz-Zippel at 4 random rho points (pre-registered budget substitute)",
+    "uses master rows T2[5], T2[7], T2[14], T2[15] reached only through the public bank T2 with no second T1 contraction route (checked by the exact literal basis, the rules tables vs fresh-prime Laporta, drop-root, and the bank's internal s0-via-s1 vs s4 route agreement <= 0.022 of its error)"
+   ],
+   "notes": [
+    "generator-internal name D1520 (dashboard display name D1884); identify by stable_id"
+   ],
+   "review_checks": {
+    "N_primes_word_by_word": 1,
+    "N_all_pass": true,
+    "N_offgrid_selfcheck_all": true,
+    "N2_schwartz_zippel": {
+     "points": 4,
+     "mismatching_points": 0,
+     "pass": true
+    },
+    "N_complex_entries": 63,
+    "N_carrying_pivots": [
+     0
+    ],
+    "N_carrying_flip_caught": true,
+    "N_value_level_pivot_control": true,
+    "map_and_first_chart": true,
+    "T_chart_pass": true,
+    "V_pass": true,
+    "V_entries": 40,
+    "V_worst_over_combined_u": "6.454e-21",
+    "V_negation_caught": true,
+    "V_drop_root": {
+     "dropped_rows": 3,
+     "caught": true
+    }
+   }
+  },
+  "fd5261e7527de7e141c9a399e9997812|gg-two_loop_born-0": {
+   "stable_id": "fd5261e7527de7e141c9a399e9997812",
+   "cell": "gg-two_loop_born-0",
+   "display_name": "D1888",
+   "chart": "m292_id",
+   "dashboard_status_at_snapshot": "not_started",
+   "decision": "release-with-label",
+   "review_verdict": "release-with-label",
+   "labels": [
+    "bare Feynman-gauge single graph (not gauge invariant)",
+    "numerator verified word-by-word at one fresh prime (N1); the second prime (N2) by Schwartz-Zippel at 4 random rho points (pre-registered budget substitute)",
+    "uses master rows T2[7] reached only through the public bank T2 with no second T1 contraction route (checked by the exact literal basis, the rules tables vs fresh-prime Laporta, drop-root, and the bank's internal s0-via-s1 vs s4 route agreement <= 0.022 of its error)"
+   ],
+   "notes": [
+    "generator-internal name D1524 (dashboard display name D1888); identify by stable_id"
+   ],
+   "review_checks": {
+    "N_primes_word_by_word": 1,
+    "N_all_pass": true,
+    "N_offgrid_selfcheck_all": true,
+    "N2_schwartz_zippel": {
+     "points": 4,
+     "mismatching_points": 0,
+     "pass": true
+    },
+    "N_complex_entries": 63,
+    "N_carrying_pivots": [
+     0
+    ],
+    "N_carrying_flip_caught": true,
+    "N_value_level_pivot_control": true,
+    "map_and_first_chart": true,
+    "T_chart_pass": true,
+    "V_pass": true,
+    "V_entries": 40,
+    "V_worst_over_combined_u": "1.085e-18",
+    "V_negation_caught": true,
+    "V_drop_root": "no rooted rows used"
+   }
+  },
+  "db6356373fb82bedd37e3ba6491b3546|gg-two_loop_born-0": {
+   "stable_id": "db6356373fb82bedd37e3ba6491b3546",
+   "cell": "gg-two_loop_born-0",
+   "display_name": "D1917",
+   "chart": "m292_beam_heavy",
+   "dashboard_status_at_snapshot": "not_started",
+   "decision": "release-with-label",
+   "review_verdict": "release-with-label",
+   "labels": [
+    "bare Feynman-gauge single graph (not gauge invariant)",
+    "numerator verified word-by-word at one fresh prime (N1); the second prime (N2) by Schwartz-Zippel at 4 random rho points (pre-registered budget substitute)",
+    "uses master rows ZT2[7] reached only through the public bank ZT2 with no second T1 contraction route (checked by the exact literal basis, ZT2 = Z(T2), the rules tables vs fresh-prime Laporta, drop-root, and the bank's internal s0-via-s1 vs s4 route agreement <= 0.022 of its error)"
+   ],
+   "notes": [
+    "generator-internal name D1553 (dashboard display name D1917); identify by stable_id"
+   ],
+   "review_checks": {
+    "N_primes_word_by_word": 1,
+    "N_all_pass": true,
+    "N_offgrid_selfcheck_all": true,
+    "N2_schwartz_zippel": {
+     "points": 4,
+     "mismatching_points": 0,
+     "pass": true
+    },
+    "N_complex_entries": 63,
+    "N_carrying_pivots": [
+     0
+    ],
+    "N_carrying_flip_caught": true,
+    "N_value_level_pivot_control": true,
+    "map_and_first_chart": true,
+    "T_chart_pass": true,
+    "V_pass": true,
+    "V_entries": 40,
+    "V_worst_over_combined_u": "8.263e-19",
+    "V_negation_caught": true,
+    "V_drop_root": "no rooted rows used"
+   }
+  },
+  "7d5a7cc65d620c4d7dc58755c1b287d2|gg-two_loop_born-0": {
+   "stable_id": "7d5a7cc65d620c4d7dc58755c1b287d2",
+   "cell": "gg-two_loop_born-0",
+   "display_name": "D1918",
+   "chart": "m292_beam_heavy",
+   "dashboard_status_at_snapshot": "not_started",
+   "decision": "release-with-label",
+   "review_verdict": "release-with-label",
+   "labels": [
+    "bare Feynman-gauge single graph (not gauge invariant)",
+    "numerator verified word-by-word at one fresh prime (N1); the second prime (N2) by Schwartz-Zippel at 4 random rho points (pre-registered budget substitute)",
+    "uses master rows ZT2[5], ZT2[7], ZT2[14], ZT2[15] reached only through the public bank ZT2 with no second T1 contraction route (checked by the exact literal basis, ZT2 = Z(T2), the rules tables vs fresh-prime Laporta, drop-root, and the bank's internal s0-via-s1 vs s4 route agreement <= 0.022 of its error)"
+   ],
+   "notes": [
+    "generator-internal name D1554 (dashboard display name D1918); identify by stable_id"
+   ],
+   "review_checks": {
+    "N_primes_word_by_word": 1,
+    "N_all_pass": true,
+    "N_offgrid_selfcheck_all": true,
+    "N2_schwartz_zippel": {
+     "points": 4,
+     "mismatching_points": 0,
+     "pass": true
+    },
+    "N_complex_entries": 63,
+    "N_carrying_pivots": [
+     0
+    ],
+    "N_carrying_flip_caught": true,
+    "N_value_level_pivot_control": true,
+    "map_and_first_chart": true,
+    "T_chart_pass": true,
+    "V_pass": true,
+    "V_entries": 40,
+    "V_worst_over_combined_u": "6.673e-21",
+    "V_negation_caught": true,
+    "V_drop_root": {
+     "dropped_rows": 3,
+     "caught": true
+    }
+   }
+  },
+  "219ba88b0905cf29a79aab47f293679e|gg-two_loop_born-0": {
+   "stable_id": "219ba88b0905cf29a79aab47f293679e",
+   "cell": "gg-two_loop_born-0",
+   "display_name": "D1920",
+   "chart": "m292_beam_heavy",
+   "dashboard_status_at_snapshot": "not_started",
+   "decision": "release-with-label",
+   "review_verdict": "release-with-label",
+   "labels": [
+    "bare Feynman-gauge single graph (not gauge invariant)",
+    "numerator verified word-by-word at one fresh prime (N1); the second prime (N2) by Schwartz-Zippel at 4 random rho points (pre-registered budget substitute)",
+    "uses master rows ZT2[7] reached only through the public bank ZT2 with no second T1 contraction route (checked by the exact literal basis, ZT2 = Z(T2), the rules tables vs fresh-prime Laporta, drop-root, and the bank's internal s0-via-s1 vs s4 route agreement <= 0.022 of its error)"
+   ],
+   "notes": [
+    "generator-internal name D1556 (dashboard display name D1920); identify by stable_id"
+   ],
+   "review_checks": {
+    "N_primes_word_by_word": 1,
+    "N_all_pass": true,
+    "N_offgrid_selfcheck_all": true,
+    "N2_schwartz_zippel": {
+     "points": 4,
+     "mismatching_points": 0,
+     "pass": true
+    },
+    "N_complex_entries": 63,
+    "N_carrying_pivots": [
+     0
+    ],
+    "N_carrying_flip_caught": true,
+    "N_value_level_pivot_control": true,
+    "map_and_first_chart": true,
+    "T_chart_pass": true,
+    "V_pass": true,
+    "V_entries": 40,
+    "V_worst_over_combined_u": "3.119e-18",
+    "V_negation_caught": true,
+    "V_drop_root": "no rooted rows used"
+   }
+  },
+  "29431cdd9e90af955229cfc58bda0d0a|gg-two_loop_born-0": {
+   "stable_id": "29431cdd9e90af955229cfc58bda0d0a",
+   "cell": "gg-two_loop_born-0",
+   "display_name": "D1933",
+   "chart": "m292_beam_heavy",
+   "dashboard_status_at_snapshot": "not_started",
+   "decision": "release-with-label",
+   "review_verdict": "release-with-label",
+   "labels": [
+    "bare Feynman-gauge single graph (not gauge invariant)",
+    "numerator verified word-by-word at one fresh prime (N1); the second prime (N2) by Schwartz-Zippel at 4 random rho points (pre-registered budget substitute)",
+    "uses master rows ZT2[5] reached only through the public bank ZT2 with no second T1 contraction route (checked by the exact literal basis, ZT2 = Z(T2), the rules tables vs fresh-prime Laporta, drop-root, and the bank's internal s0-via-s1 vs s4 route agreement <= 0.022 of its error)"
+   ],
+   "notes": [
+    "generator-internal name D1569 (dashboard display name D1933); identify by stable_id"
+   ],
+   "review_checks": {
+    "N_primes_word_by_word": 1,
+    "N_all_pass": true,
+    "N_offgrid_selfcheck_all": true,
+    "N2_schwartz_zippel": {
+     "points": 4,
+     "mismatching_points": 0,
+     "pass": true
+    },
+    "N_complex_entries": 63,
+    "N_carrying_pivots": [
+     0
+    ],
+    "N_carrying_flip_caught": true,
+    "N_value_level_pivot_control": true,
+    "map_and_first_chart": true,
+    "T_chart_pass": true,
+    "V_pass": true,
+    "V_entries": 40,
+    "V_worst_over_combined_u": "6.988e-19",
+    "V_negation_caught": true,
+    "V_drop_root": "no rooted rows used"
+   }
+  },
+  "97861c40d5271c26e5c1594de7a7372d|qqbar-two_loop_born-0": {
+   "stable_id": "97861c40d5271c26e5c1594de7a7372d",
+   "cell": "qqbar-two_loop_born-0",
+   "display_name": "D237",
+   "chart": "m292_beam_heavy",
+   "dashboard_status_at_snapshot": "not_started",
+   "decision": "release-with-label",
+   "review_verdict": "release-with-label",
+   "labels": [
+    "bare Feynman-gauge single graph (not gauge invariant)",
+    "numerator verified word-by-word at one fresh prime (N1); the second prime (N2) by Schwartz-Zippel at 4 random rho points (pre-registered budget substitute)",
+    "uses master rows ZT2[5], ZT2[7], ZT2[12], ZT2[13], ZT2[14], ZT2[15], ZT2[18], ZT2[19] reached only through the public bank ZT2 with no second T1 contraction route (checked by the exact literal basis, ZT2 = Z(T2), the rules tables vs fresh-prime Laporta, drop-root, and the bank's internal s0-via-s1 vs s4 route agreement <= 0.022 of its error)"
+   ],
+   "notes": [],
+   "review_checks": {
+    "N_primes_word_by_word": 1,
+    "N_all_pass": true,
+    "N_offgrid_selfcheck_all": true,
+    "N2_schwartz_zippel": {
+     "points": 4,
+     "mismatching_points": 0,
+     "pass": true
+    },
+    "N_complex_entries": 2331,
+    "N_carrying_pivots": [
+     0
+    ],
+    "N_carrying_flip_caught": true,
+    "N_value_level_pivot_control": true,
+    "map_and_first_chart": true,
+    "T_chart_pass": true,
+    "V_pass": true,
+    "V_entries": 40,
+    "V_worst_over_combined_u": "1.473e-20",
+    "V_negation_caught": true,
+    "V_drop_root": {
+     "dropped_rows": 18,
+     "caught": true
+    }
+   }
+  },
+  "5a95f52fc14620689fdc9b3eee23878f|qqbar-two_loop_born-0": {
+   "stable_id": "5a95f52fc14620689fdc9b3eee23878f",
+   "cell": "qqbar-two_loop_born-0",
+   "display_name": "D240",
+   "chart": "m292_id",
+   "dashboard_status_at_snapshot": "not_started",
+   "decision": "release-with-label",
+   "review_verdict": "release-with-label",
+   "labels": [
+    "bare Feynman-gauge single graph (not gauge invariant)",
+    "uses master rows T2[5], T2[7], T2[12], T2[13], T2[14], T2[15], T2[18], T2[19] reached only through the public bank T2 with no second T1 contraction route (checked by the exact literal basis, the rules tables vs fresh-prime Laporta, drop-root, and the bank's internal s0-via-s1 vs s4 route agreement <= 0.022 of its error)"
+   ],
+   "notes": [],
+   "review_checks": {
+    "N_primes_word_by_word": 3,
+    "N_all_pass": true,
+    "N_offgrid_selfcheck_all": true,
+    "N2_schwartz_zippel": {
+     "points": 4,
+     "mismatching_points": 0,
+     "pass": true
+    },
+    "N_complex_entries": 6993,
+    "N_carrying_pivots": [
+     0
+    ],
+    "N_carrying_flip_caught": true,
+    "N_value_level_pivot_control": true,
+    "map_and_first_chart": true,
+    "T_chart_pass": true,
+    "V_pass": true,
+    "V_entries": 40,
+    "V_worst_over_combined_u": "3.325e-20",
+    "V_negation_caught": true,
+    "V_drop_root": {
+     "dropped_rows": 18,
+     "caught": true
+    }
+   }
+  },
+  "06edf1c5a6241eb0f73c2e499e7d809f|qqbar-two_loop_born-0": {
+   "stable_id": "06edf1c5a6241eb0f73c2e499e7d809f",
+   "cell": "qqbar-two_loop_born-0",
+   "display_name": "D248",
+   "chart": "m292_beam_heavy",
+   "dashboard_status_at_snapshot": "not_started",
+   "decision": "release-with-label",
+   "review_verdict": "release-with-label",
+   "labels": [
+    "bare Feynman-gauge single graph (not gauge invariant)",
+    "numerator verified word-by-word at one fresh prime (N1); the second prime (N2) by Schwartz-Zippel at 4 random rho points (pre-registered budget substitute)",
+    "uses master rows ZT2[7], ZT2[13] reached only through the public bank ZT2 with no second T1 contraction route (checked by the exact literal basis, ZT2 = Z(T2), the rules tables vs fresh-prime Laporta, drop-root, and the bank's internal s0-via-s1 vs s4 route agreement <= 0.022 of its error)"
+   ],
+   "notes": [],
+   "review_checks": {
+    "N_primes_word_by_word": 1,
+    "N_all_pass": true,
+    "N_offgrid_selfcheck_all": true,
+    "N2_schwartz_zippel": {
+     "points": 4,
+     "mismatching_points": 0,
+     "pass": true
+    },
+    "N_complex_entries": 2130,
+    "N_carrying_pivots": [
+     0
+    ],
+    "N_carrying_flip_caught": true,
+    "N_value_level_pivot_control": true,
+    "map_and_first_chart": true,
+    "T_chart_pass": true,
+    "V_pass": true,
+    "V_entries": 40,
+    "V_worst_over_combined_u": "2.270e-20",
+    "V_negation_caught": true,
+    "V_drop_root": {
+     "dropped_rows": 2,
+     "caught": true
+    }
+   }
+  },
+  "1b282a0dcd219342cf73dfd7ae2dedc5|qqbar-two_loop_born-0": {
+   "stable_id": "1b282a0dcd219342cf73dfd7ae2dedc5",
+   "cell": "qqbar-two_loop_born-0",
+   "display_name": "D249",
+   "chart": "m292_id",
+   "dashboard_status_at_snapshot": "not_started",
+   "decision": "release-with-label",
+   "review_verdict": "release-with-label",
+   "labels": [
+    "bare Feynman-gauge single graph (not gauge invariant)",
+    "numerator verified word-by-word at one fresh prime (N1); the second prime (N2) by Schwartz-Zippel at 4 random rho points (pre-registered budget substitute)",
+    "uses master rows T2[5], T2[12] reached only through the public bank T2 with no second T1 contraction route (checked by the exact literal basis, the rules tables vs fresh-prime Laporta, drop-root, and the bank's internal s0-via-s1 vs s4 route agreement <= 0.022 of its error)"
+   ],
+   "notes": [],
+   "review_checks": {
+    "N_primes_word_by_word": 1,
+    "N_all_pass": true,
+    "N_offgrid_selfcheck_all": true,
+    "N2_schwartz_zippel": {
+     "points": 4,
+     "mismatching_points": 0,
+     "pass": true
+    },
+    "N_complex_entries": 2130,
+    "N_carrying_pivots": [
+     0
+    ],
+    "N_carrying_flip_caught": true,
+    "N_value_level_pivot_control": true,
+    "map_and_first_chart": true,
+    "T_chart_pass": true,
+    "V_pass": true,
+    "V_entries": 40,
+    "V_worst_over_combined_u": "1.297e-21",
+    "V_negation_caught": true,
+    "V_drop_root": {
+     "dropped_rows": 2,
+     "caught": true
+    }
+   }
+  },
+  "a111f7f30198e28484ff4fd1f52c18fb|qqbar-two_loop_born-0": {
+   "stable_id": "a111f7f30198e28484ff4fd1f52c18fb",
+   "cell": "qqbar-two_loop_born-0",
+   "display_name": "D257",
+   "chart": "m292_beam_heavy",
+   "dashboard_status_at_snapshot": "not_started",
+   "decision": "release-with-label",
+   "review_verdict": "release-with-label",
+   "labels": [
+    "bare Feynman-gauge single graph (not gauge invariant)",
+    "numerator verified word-by-word at one fresh prime (N1); the second prime (N2) by Schwartz-Zippel at 4 random rho points (pre-registered budget substitute)",
+    "uses master rows ZT2[5], ZT2[12] reached only through the public bank ZT2 with no second T1 contraction route (checked by the exact literal basis, ZT2 = Z(T2), the rules tables vs fresh-prime Laporta, drop-root, and the bank's internal s0-via-s1 vs s4 route agreement <= 0.022 of its error)"
+   ],
+   "notes": [],
+   "review_checks": {
+    "N_primes_word_by_word": 1,
+    "N_all_pass": true,
+    "N_offgrid_selfcheck_all": true,
+    "N2_schwartz_zippel": {
+     "points": 4,
+     "mismatching_points": 0,
+     "pass": true
+    },
+    "N_complex_entries": 2130,
+    "N_carrying_pivots": [
+     0
+    ],
+    "N_carrying_flip_caught": true,
+    "N_value_level_pivot_control": true,
+    "map_and_first_chart": true,
+    "T_chart_pass": true,
+    "V_pass": true,
+    "V_entries": 40,
+    "V_worst_over_combined_u": "1.009e-22",
+    "V_negation_caught": true,
+    "V_drop_root": {
+     "dropped_rows": 2,
+     "caught": true
+    }
+   }
+  },
+  "2e89dfaaf6918d76ac1aeaa1ddb4ca2d|qqbar-two_loop_born-0": {
+   "stable_id": "2e89dfaaf6918d76ac1aeaa1ddb4ca2d",
+   "cell": "qqbar-two_loop_born-0",
+   "display_name": "D260",
+   "chart": "m292_id",
+   "dashboard_status_at_snapshot": "not_started",
+   "decision": "release-with-label",
+   "review_verdict": "release-with-label",
+   "labels": [
+    "bare Feynman-gauge single graph (not gauge invariant)",
+    "numerator verified word-by-word at one fresh prime (N1); the second prime (N2) by Schwartz-Zippel at 4 random rho points (pre-registered budget substitute)",
+    "uses master rows T2[7], T2[13] reached only through the public bank T2 with no second T1 contraction route (checked by the exact literal basis, the rules tables vs fresh-prime Laporta, drop-root, and the bank's internal s0-via-s1 vs s4 route agreement <= 0.022 of its error)"
+   ],
+   "notes": [],
+   "review_checks": {
+    "N_primes_word_by_word": 1,
+    "N_all_pass": true,
+    "N_offgrid_selfcheck_all": true,
+    "N2_schwartz_zippel": {
+     "points": 4,
+     "mismatching_points": 0,
+     "pass": true
+    },
+    "N_complex_entries": 2130,
+    "N_carrying_pivots": [
+     0
+    ],
+    "N_carrying_flip_caught": true,
+    "N_value_level_pivot_control": true,
+    "map_and_first_chart": true,
+    "T_chart_pass": true,
+    "V_pass": true,
+    "V_entries": 40,
+    "V_worst_over_combined_u": "5.261e-21",
+    "V_negation_caught": true,
+    "V_drop_root": {
+     "dropped_rows": 2,
+     "caught": true
+    }
+   }
+  },
+  "1892707460ebc024fef9b92b44e072ff|qqbar-two_loop_born-0": {
+   "stable_id": "1892707460ebc024fef9b92b44e072ff",
+   "cell": "qqbar-two_loop_born-0",
+   "display_name": "D427",
+   "chart": "m292_id",
+   "dashboard_status_at_snapshot": "not_started",
+   "decision": "release-with-label",
+   "review_verdict": "release-with-label",
+   "labels": [
+    "bare Feynman-gauge single graph (not gauge invariant)",
+    "numerator verified word-by-word at one fresh prime (N1); the second prime (N2) by Schwartz-Zippel at 4 random rho points (pre-registered budget substitute)",
+    "uses master rows T2[5], T2[7], T2[12], T2[13], T2[14], T2[15], T2[18], T2[19] reached only through the public bank T2 with no second T1 contraction route (checked by the exact literal basis, the rules tables vs fresh-prime Laporta, drop-root, and the bank's internal s0-via-s1 vs s4 route agreement <= 0.022 of its error)"
+   ],
+   "notes": [],
+   "review_checks": {
+    "N_primes_word_by_word": 1,
+    "N_all_pass": true,
+    "N_offgrid_selfcheck_all": true,
+    "N2_schwartz_zippel": {
+     "points": 4,
+     "mismatching_points": 0,
+     "pass": true
+    },
+    "N_complex_entries": 2325,
+    "N_carrying_pivots": [
+     0
+    ],
+    "N_carrying_flip_caught": true,
+    "N_value_level_pivot_control": true,
+    "map_and_first_chart": true,
+    "T_chart_pass": true,
+    "V_pass": true,
+    "V_entries": 40,
+    "V_worst_over_combined_u": "7.543e-19",
+    "V_negation_caught": true,
+    "V_drop_root": {
+     "dropped_rows": 16,
+     "caught": true
+    }
+   }
+  },
+  "9af43cc231a1dd5200559b73de62e285|qqbar-two_loop_born-0": {
+   "stable_id": "9af43cc231a1dd5200559b73de62e285",
+   "cell": "qqbar-two_loop_born-0",
+   "display_name": "D428",
+   "chart": "m292_beam_heavy",
+   "dashboard_status_at_snapshot": "not_started",
+   "decision": "release-with-label",
+   "review_verdict": "release-with-label",
+   "labels": [
+    "bare Feynman-gauge single graph (not gauge invariant)",
+    "uses master rows ZT2[5], ZT2[7], ZT2[12], ZT2[13], ZT2[14], ZT2[15], ZT2[18], ZT2[19] reached only through the public bank ZT2 with no second T1 contraction route (checked by the exact literal basis, ZT2 = Z(T2), the rules tables vs fresh-prime Laporta, drop-root, and the bank's internal s0-via-s1 vs s4 route agreement <= 0.022 of its error)"
+   ],
+   "notes": [],
+   "review_checks": {
+    "N_primes_word_by_word": 3,
+    "N_all_pass": true,
+    "N_offgrid_selfcheck_all": true,
+    "N2_schwartz_zippel": {
+     "points": 4,
+     "mismatching_points": 0,
+     "pass": true
+    },
+    "N_complex_entries": 6975,
+    "N_carrying_pivots": [
+     0
+    ],
+    "N_carrying_flip_caught": true,
+    "N_value_level_pivot_control": true,
+    "map_and_first_chart": true,
+    "T_chart_pass": true,
+    "V_pass": true,
+    "V_entries": 40,
+    "V_worst_over_combined_u": "3.831e-20",
+    "V_negation_caught": true,
+    "V_drop_root": {
+     "dropped_rows": 16,
+     "caught": true
+    }
+   }
+  },
+  "470731b8e2726f869a472e5847f9bae5|qqbar-two_loop_born-0": {
+   "stable_id": "470731b8e2726f869a472e5847f9bae5",
+   "cell": "qqbar-two_loop_born-0",
+   "display_name": "D440",
+   "chart": "m292_id",
+   "dashboard_status_at_snapshot": "not_started",
+   "decision": "release-with-label",
+   "review_verdict": "release-with-label",
+   "labels": [
+    "bare Feynman-gauge single graph (not gauge invariant)",
+    "numerator verified word-by-word at one fresh prime (N1); the second prime (N2) by Schwartz-Zippel at 4 random rho points (pre-registered budget substitute)",
+    "uses master rows T2[5], T2[12] reached only through the public bank T2 with no second T1 contraction route (checked by the exact literal basis, the rules tables vs fresh-prime Laporta, drop-root, and the bank's internal s0-via-s1 vs s4 route agreement <= 0.022 of its error)"
+   ],
+   "notes": [],
+   "review_checks": {
+    "N_primes_word_by_word": 1,
+    "N_all_pass": true,
+    "N_offgrid_selfcheck_all": true,
+    "N2_schwartz_zippel": {
+     "points": 4,
+     "mismatching_points": 0,
+     "pass": true
+    },
+    "N_complex_entries": 2124,
+    "N_carrying_pivots": [
+     0
+    ],
+    "N_carrying_flip_caught": true,
+    "N_value_level_pivot_control": true,
+    "map_and_first_chart": true,
+    "T_chart_pass": true,
+    "V_pass": true,
+    "V_entries": 40,
+    "V_worst_over_combined_u": "3.486e-19",
+    "V_negation_caught": true,
+    "V_drop_root": {
+     "dropped_rows": 2,
+     "caught": true
+    }
+   }
+  },
+  "2078a7461389c646d5751e8afc0a73fd|qqbar-two_loop_born-0": {
+   "stable_id": "2078a7461389c646d5751e8afc0a73fd",
+   "cell": "qqbar-two_loop_born-0",
+   "display_name": "D445",
+   "chart": "m292_beam_heavy",
+   "dashboard_status_at_snapshot": "not_started",
+   "decision": "release-with-label",
+   "review_verdict": "release-with-label",
+   "labels": [
+    "bare Feynman-gauge single graph (not gauge invariant)",
+    "numerator verified word-by-word at one fresh prime (N1); the second prime (N2) by Schwartz-Zippel at 4 random rho points (pre-registered budget substitute)",
+    "uses master rows ZT2[7], ZT2[13] reached only through the public bank ZT2 with no second T1 contraction route (checked by the exact literal basis, ZT2 = Z(T2), the rules tables vs fresh-prime Laporta, drop-root, and the bank's internal s0-via-s1 vs s4 route agreement <= 0.022 of its error)"
+   ],
+   "notes": [],
+   "review_checks": {
+    "N_primes_word_by_word": 1,
+    "N_all_pass": true,
+    "N_offgrid_selfcheck_all": true,
+    "N2_schwartz_zippel": {
+     "points": 4,
+     "mismatching_points": 0,
+     "pass": true
+    },
+    "N_complex_entries": 2124,
+    "N_carrying_pivots": [
+     0
+    ],
+    "N_carrying_flip_caught": true,
+    "N_value_level_pivot_control": true,
+    "map_and_first_chart": true,
+    "T_chart_pass": true,
+    "V_pass": true,
+    "V_entries": 40,
+    "V_worst_over_combined_u": "3.721e-21",
+    "V_negation_caught": true,
+    "V_drop_root": {
+     "dropped_rows": 2,
+     "caught": true
+    }
+   }
+  },
+  "ab04d9ef4e832692146a18aa4bf64e9d|qqbar-two_loop_born-0": {
+   "stable_id": "ab04d9ef4e832692146a18aa4bf64e9d",
+   "cell": "qqbar-two_loop_born-0",
+   "display_name": "D455",
+   "chart": "m292_id",
+   "dashboard_status_at_snapshot": "not_started",
+   "decision": "release-with-label",
+   "review_verdict": "release-with-label",
+   "labels": [
+    "bare Feynman-gauge single graph (not gauge invariant)",
+    "numerator verified word-by-word at one fresh prime (N1); the second prime (N2) by Schwartz-Zippel at 4 random rho points (pre-registered budget substitute)",
+    "uses master rows T2[7], T2[13] reached only through the public bank T2 with no second T1 contraction route (checked by the exact literal basis, the rules tables vs fresh-prime Laporta, drop-root, and the bank's internal s0-via-s1 vs s4 route agreement <= 0.022 of its error)"
+   ],
+   "notes": [],
+   "review_checks": {
+    "N_primes_word_by_word": 1,
+    "N_all_pass": true,
+    "N_offgrid_selfcheck_all": true,
+    "N2_schwartz_zippel": {
+     "points": 4,
+     "mismatching_points": 0,
+     "pass": true
+    },
+    "N_complex_entries": 2124,
+    "N_carrying_pivots": [
+     0
+    ],
+    "N_carrying_flip_caught": true,
+    "N_value_level_pivot_control": true,
+    "map_and_first_chart": true,
+    "T_chart_pass": true,
+    "V_pass": true,
+    "V_entries": 40,
+    "V_worst_over_combined_u": "2.863e-21",
+    "V_negation_caught": true,
+    "V_drop_root": {
+     "dropped_rows": 2,
+     "caught": true
+    }
+   }
+  },
+  "80f7f9dae47bf780db247ac84fa17cb3|qqbar-two_loop_born-0": {
+   "stable_id": "80f7f9dae47bf780db247ac84fa17cb3",
+   "cell": "qqbar-two_loop_born-0",
+   "display_name": "D456",
+   "chart": "m292_beam_heavy",
+   "dashboard_status_at_snapshot": "not_started",
+   "decision": "release-with-label",
+   "review_verdict": "release-with-label",
+   "labels": [
+    "bare Feynman-gauge single graph (not gauge invariant)",
+    "numerator verified word-by-word at one fresh prime (N1); the second prime (N2) by Schwartz-Zippel at 4 random rho points (pre-registered budget substitute)",
+    "uses master rows ZT2[5], ZT2[12] reached only through the public bank ZT2 with no second T1 contraction route (checked by the exact literal basis, ZT2 = Z(T2), the rules tables vs fresh-prime Laporta, drop-root, and the bank's internal s0-via-s1 vs s4 route agreement <= 0.022 of its error)"
+   ],
+   "notes": [],
+   "review_checks": {
+    "N_primes_word_by_word": 1,
+    "N_all_pass": true,
+    "N_offgrid_selfcheck_all": true,
+    "N2_schwartz_zippel": {
+     "points": 4,
+     "mismatching_points": 0,
+     "pass": true
+    },
+    "N_complex_entries": 2124,
+    "N_carrying_pivots": [
+     0
+    ],
+    "N_carrying_flip_caught": true,
+    "N_value_level_pivot_control": true,
+    "map_and_first_chart": true,
+    "T_chart_pass": true,
+    "V_pass": true,
+    "V_entries": 40,
+    "V_worst_over_combined_u": "1.309e-18",
+    "V_negation_caught": true,
+    "V_drop_root": {
+     "dropped_rows": 2,
+     "caught": true
+    }
+   }
+  }
+ }
+}

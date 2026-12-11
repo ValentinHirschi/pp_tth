@@ -1,0 +1,131 @@
+{
+ "schema": "independent-review-prereg-v1",
+ "milestone": "m292c53ee32-b46-batchC-independent-prereg",
+ "reviewer": {
+  "account": "independent account",
+  "model": "claude-opus-5-5",
+  "role": "fresh-context independent reviewer (not the producer the producer; batch-B reviewer was another account)"
+ },
+ "written_utc": "2026-12-11T13:01:13Z",
+ "subject": {
+  "record": "milestones/m292c53ee32-b46-batchC.json",
+  "sha256": "f27265762491891997e8a393f90312cb4ec1f154c9c52d5b69cb643b6d4704f7",
+  "quota_receipt": {
+   "file": "<quota receipt>",
+   "sha256": "36c12221261b70df3b39954df5b68cd4a762a7536d9fd43727a1d7192a9c82d1"
+  },
+  "precedent_read_for_conventions_only": {
+   "milestones/m292c53ee32-b46-batchB-independent.json": "f915cbec7bd405d49622cb82b3799aac18daf97cfacee040b5a5a96756892386"
+  }
+ },
+ "seen_before_writing": [
+  "subject record: structure, failed_or_unmet_first, gates, preregistration text, P1/P2/P5/P7/P8 summaries, costs",
+  "subject values_table: only the first entry's layout; this printed D0399 (cell gg-two_loop_born-1, chart m292_beam_heavy) raw|mu=m_t eps^-4 (0) and eps^-3 (8.1747e-9) and a truncated eps^-2; no other value",
+  "producer outputs as metadata only: per-graph word counts, ranks, chart maps and first-prime CPU in exact-C-g1/g2 graphs.json (and the first request coefficient of D0399 while inspecting the format), Laporta-dump timings and selection stats, rules-lane recon metadata, contraction config paths, target-manifest statistics",
+  "batch-B review record and its PREREGISTRATION.md, batch-B release README; another account's M292 patch diff (read; NOT reused: my chart lines are typed from grouped-family-scoping out/families.json, my sampler is my own example)",
+  "dashboard inventory at main (counting audit A1, already run: results are not comparisons with producer values)"
+ ],
+ "budget": {
+  "cpu_h_cap": 8.0,
+  "accounting": "GNU time rusage of every job (logs/ledger.txt), builds included; Python verifiers outside the ledger are timed separately and added",
+  "cores": "taskset <= 8 cores per job",
+  "cluster": "none",
+  "cargo": "CARGO_TARGET_DIR=<private path>; build-dir untouched"
+ },
+ "code": {
+  "source": "git archive of main cae52c5bddb716641d3720f1c63d9949d8952fc7 into the review directory src/ (P untouched)",
+  "patch": "src/src/exact/family.rs: four M292 Chart variants (lines from <private directory> in the stage-1 rho order; ISPs rho9..11 from the stage-1 family map)",
+  "numerators": "src/examples/b46c_reviewer_numerators.rs (mine): library two-stage Y-grid sampling on ExactBinding::pivot_values, per-pivot tables mod p",
+  "laporta": "my own build of reduction/examples/sector220_rank5_table (main), mode dump",
+  "contraction": "scripts/reviewer_contract.py (mine, stdlib only): exact Fraction/Gaussian Laurent coefficients C_r[o], decimal at >= 120 digits for roots and masters",
+  "producer_binaries": "never run"
+ },
+ "primes": {
+  "numerators_Fp2": {
+   "N1": 3458764513820540459,
+   "N2": 3458764513820540219,
+   "N3": 3458764513820539823,
+   "reserve": 3458764513820539331,
+   "rule": "first primes = 11 mod 12 below 3*2^60"
+  },
+  "laporta": {
+   "L": [
+    2882303761517117317,
+    2882303761517117309,
+    2882303761517117209
+   ],
+   "rule": "first primes below 5*2^59",
+   "eps_residues": [
+    577215664901532,
+    662607015000007,
+    160217663400003
+   ]
+  },
+  "disjointness": "asserted in code against every prime listed in the producer's exact-C summaries (29 near 2^62), its rules-lane recon files (heldout and reconstruction primes near 2^62-2^50 / 2^61-2^45, and 2^61-1), and batch B's review primes (2^60-93, 2^60-107, library offset-1000 primes near 2^62)"
+ },
+ "checks": {
+  "T_tables": {
+   "what": "my Laporta dump, both charts, at 3 primes x 3 eps (9 points per chart), in the producer's literal 46-row bases (basis-pub2 via the laporta-C manifests, used as data) for the producer's 3019 targets per chart",
+   "pre_checks": "manifest source lines equal my M292 chart lines (id; beam_heavy = beam+heavy crossing) and the gram entries equal those I compute from the archived event; manifest basis equals the recon file's basis manifest; my numerators' request words are all among the targets",
+   "pass": "every (target,row) cell of the producer's exact table reduced mod p at eps equals my dump: 0 mismatches over all 3019x46 cells x 9 points per chart; 0 numerator words missing from targets/tables",
+   "negative_controls": {
+    "eps_plus_1": "producer table at eps+1 vs my dump at eps: mismatches > 0",
+    "perturbed_entry": "one nonzero cell's eps^0 numerator coefficient + 1: that cell mismatches at every point, nothing else",
+    "swapped_master_map": "producer table with two basis columns (rows of differing content) swapped: mismatches > 0"
+   }
+  },
+  "N_numerators": {
+   "what": "all 96 graphs in their listed chart at N1 and N2; the subset S3 at N3 as well",
+   "S3": [
+    "D0409",
+    "D0410",
+    "D0415",
+    "D1010",
+    "D0992",
+    "D0541",
+    "D240",
+    "D428"
+   ],
+   "compare": "word set and every word x eps power (complex residues) of my pivot-summed table vs the producer's exact numerators (requests a = n - w with the same powers and chart map) reduced mod the same prime",
+   "pass": "identical word sets, 0 mismatches, my chart map (native_in_t1, powers) equal to the producer's, the listed chart the first embedding in the order heavy, beam, id, beam_heavy",
+   "ward": "Born Ward identity gg_ward at every prime: nonzero = 0 and physical-polarization amplitudes nonzero > 0",
+   "budget_rule": "N1 runs first for all 96. If after N1, both Laporta dumps and the builds the projected total for a full N2 exceeds 7.6 CPU-h, N2 runs word-by-word for as many graphs as fit in order (S3, then remaining gg n_l^1, then qqbar n_l^0, then gg n_l^0 by ascending cost) and every graph not reached gets a Schwartz-Zippel substitute at N2 (>= 4 random rho points, network value per pivot and eps power vs the producer's polynomial mod N2); any such substitution is listed in failed_or_unmet_first as UNMET-substituted",
+   "controls": {
+    "pivot_flip": "per graph at N1: each colour pivot sign-flipped in my pivot-summed table; a pivot with a nonzero table (carrying) must create mismatches with the producer; a non-carrying flip must create none (batch-B lesson reported, not a failure)",
+    "pivot_value_level": "master coefficients C_r(eps) = sum_w N_w T_wr mod N1 at the 3 Laporta eps residues (producer tables reduced mod N1): a carrying flip must move >= 1 nonzero C_r, a non-carrying flip none",
+    "negate_numerator": "negated table mismatches on every nonzero word, and value-level: moves every nonzero C_r",
+    "swap_chart_map": "graphs D1882 (id), D1917 (beam_heavy), D0992 (n_l^1 id), D445 (qqbar beam_heavy) sampled with the other chart's ChartData (same GraphMap) at N1: must mismatch the producer"
+   }
+  },
+  "V_values": {
+   "what": "my own contraction of all 96 graphs x 4 variants (raw/exp x mu=m_t / mu^2=1 GeV^2) x eps^-4..eps^0 x both components, from the producer's exact numerators and exact tables (after N and T pass), the public bank at git main and the public roots conventions",
+   "pass": "|mine - producer| <= u_mine + u_producer for every entry; completeness flags equal; leading poles: every Laurent order below eps^-4 has |S_n| <= my bound",
+   "controls": "negated numerators (every nonzero order moves beyond the uncertainty), drop-root on one rooted row per graph that uses one (must move a value beyond uncertainty), per chart",
+   "P8": "D0128, D0373, D0911 (gg n_l^1, chart of the producer's P8 run) through my contraction, if their numerators and tables are available as data: compared with the producer's P8 and with the released values within the released uncertainty; otherwise reported as not done"
+  },
+  "R_rotation_bank": {
+   "zt2": "my own tolerant parser of <private checks tree>/oracle/two-loop/2312.08131v2/anc/{T2,ZT2}/{basis,muijs}.m at main: 19 rows each, report every row not matching the Insertion[ pattern (expected: ZT2 row 15 'nsertion['), and ZT2 row i == T2 row i under Z (v12<->v23, v34<->v15, sqrtG1<->sqrtG2, sqrtG3<->sqrtG4) by exact evaluation at >= 3 random rational points per row (topologies identical, all 19 rows), mu rules likewise",
+   "overlap_residuals": "the 12 T1-vs-T2/ZT2 overlap residuals per chart recomputed with my contraction on both routes: |diff| <= combined master bounds at every order where both are complete",
+   "drop_root": "drop-root control on every rooted residual: must move it beyond its bound",
+   "disclose": "the 8 T2/ZT2-only residuals per chart (no second T1 route) listed explicitly"
+  },
+  "A_audit": {
+   "counting": "96 distinct (stable_id, cell), all M292c53ee32 in dashboard/remaining at main, status not_started except D0409/D0410 (partial: noted), none in a released value package (batch B, T1 family, any benchmarks/ fixture with values), display-name clashes across the three cells listed",
+   "hashes": "every producer file hash cited in the subject record recomputed (read-only)",
+   "privacy": "subject record scanned for usernames, home paths, hostnames, e-mail addresses, tokens; every hit listed for the release scrub"
+  }
+ },
+ "verdict_rule": {
+  "release": "N (all primes run for the graph word-by-word) and T for its chart pass, V all 40 entries within, leading poles ok, controls caught, no label-worthy caveat beyond the standard single-graph label",
+  "release-with-label": "all checks pass but a caveat must travel with the values: e.g. N2 substituted by Schwartz-Zippel, master rows reached only through T2/ZT2 (no second contraction route), D0409/D0410 dashboard status partial (supersession of earlier partial work), or any disclosed process caveat",
+  "withhold": "any check fails, or a required check could not be completed for the graph",
+  "standard_label_all": "bare Feynman-gauge single graph (not gauge invariant)"
+ },
+ "hygiene": {
+  "P": "read-only; no git writes, no builds in P",
+  "producer_directory": "read-only data access only (numerators, tables, manifests); producer binaries never run; producer not contacted",
+  "python": "-B; bytecode left in place",
+  "deletions": "none",
+  "symbolica": "only via <private path>; lock never touched"
+ }
+}
