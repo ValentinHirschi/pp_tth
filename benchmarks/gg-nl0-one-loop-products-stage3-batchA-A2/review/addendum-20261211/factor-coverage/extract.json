@@ -1,0 +1,2419 @@
+{
+ "schema": "gg-nl0-one-loop-products-stage3-batchA-A2/review-addendum-extract/1",
+ "source_record": {
+  "name": "gg-nl0-stage3-factor-coverage-independent.json",
+  "sha256": "183d121f7e56e6d599760ae9c056f8786caba88f7fe6a45fbe2d493a90de768f",
+  "body_sha256": "0515a49625212edc6a5aa377a09effdf9af0b9f42384d8fdbb704869035cb360"
+ },
+ "extract_rule": "the record's whole body, every string passed through the redaction rule; nothing removed",
+ "redaction_rule": [
+  "a path under a private file-system root or under the campaign's checks directory -> '<private path>'",
+  "a directory name ending in a hyphen and an 8-character run suffix of letters and digits (a private worker directory), with any path continuation -> '<private directory>'",
+  "the account name after the model name (' on ' + account name), and any other account name -> removed",
+  "the producer's two-letter account label -> 'the producer' (possessive: 'the producer's')",
+  "the reviewer's own two-letter account label -> 'the reviewer'; any other two-letter account label -> 'another account'",
+  "the at-sign -> ' at '"
+ ],
+ "reviewer_line": "Claude Opus 5.5 (independent account); the record states it was not written in a fresh context",
+ "body": {
+  "schema": "gg-nl0-stage3-factor-coverage-independent/1",
+  "title": "Independent coverage of the uncovered one-loop factors in the 30 released stage-3 graphs (batches A and A2, public at eaeae84)",
+  "written_utc": "2026-12-11T03:58:46Z",
+  "reviewer": "Claude Opus 5.5, independent account (claude-opus-5-5). NOT fresh context: same session as the stage-3 review (fa52e8ce...) and the [gtg] sign audit (4580b8e2...).",
+  "FAILURES": {
+   "graphs_not_covered": [],
+   "chosen_graphs_failing": [],
+   "sign_flips": [],
+   "caveats": [
+    "T05 (other factor of D5439, D5443, D5511) is not in my stage-3 sample; its coverage rests on the coordinator brief and is not verified here."
+   ]
+  },
+  "counts": {
+   "graphs": 30,
+   "factor_covered": 30,
+   "not_covered": 0,
+   "chosen": 11,
+   "chosen_pass": 11
+  },
+  "selection_rule": {
+   "file": "prereg/SELECTION.md",
+   "sha256": "21548ae54cd3a96cadc266f19b985269c5198b5bcbf884659ebd877ad9c7d9e9",
+   "selection_file": "prereg/selection.json",
+   "selection_sha256": "1d360730ef9cfc187ecbc684e60d6d21ed8d6d5f8b62aa5443483573c01910d7",
+   "registered_utc": "2026-12-11T03:55:31Z",
+   "summary": "Each of the 30 graphs carries exactly one uncovered factor, so 11 graphs is the minimum. Take one per factor; prefer graphs whose other factor has an independent value from my own stage-3 engine (all chosen do); tie-break on the lowest graph id.",
+   "chosen": {
+    "T18": "D5171",
+    "T24": "D5083",
+    "T25": "D5233",
+    "T26": "D5158",
+    "T31": "D4976",
+    "T33": "D4929",
+    "T35": "D4982",
+    "T36": "D4926",
+    "T37": "D4954",
+    "T38": "D4953",
+    "T54": "D4931"
+   }
+  },
+  "tolerance_rule": "stage-3 rule: per entry (graph, event, block of 8, order eps^-4..eps^1, Re/Im) T = max(3 u_DD, 3 e_mine, 1e-12 G), G = max |the producer| of the block; a graph passes iff every entry passes at both events",
+  "comparison_chosen": {
+   "D5171": {
+    "factor": "T18",
+    "batch": "A",
+    "pass_": true,
+    "events": {
+     "archived": {
+      "pass_": true,
+      "entries": 96,
+      "max_diff_over_T": 0.027572905401627282,
+      "leading_ratio": {
+       "mt|helicity|raw": {
+        "order": -2,
+        "ratio_mine_over_dd": [
+         1.0000000000000322,
+         -9.82902955212116e-15
+        ]
+       },
+       "mt|helicity|exp": {
+        "order": -2,
+        "ratio_mine_over_dd": [
+         1.0000000000000322,
+         -9.82902955212116e-15
+        ]
+       },
+       "mt|helicity_ref_top|raw": {
+        "order": -2,
+        "ratio_mine_over_dd": [
+         1.0000000000000249,
+         -9.709707489554154e-15
+        ]
+       },
+       "mt|helicity_ref_top|exp": {
+        "order": -2,
+        "ratio_mine_over_dd": [
+         1.0000000000000249,
+         -9.709707489554154e-15
+        ]
+       },
+       "1|helicity|raw": {
+        "order": -2,
+        "ratio_mine_over_dd": [
+         1.0000000000000322,
+         -9.82902955212116e-15
+        ]
+       },
+       "1|helicity|exp": {
+        "order": -2,
+        "ratio_mine_over_dd": [
+         1.0000000000000322,
+         -9.82902955212116e-15
+        ]
+       },
+       "1|helicity_ref_top|raw": {
+        "order": -2,
+        "ratio_mine_over_dd": [
+         1.0000000000000249,
+         -9.709707489554153e-15
+        ]
+       },
+       "1|helicity_ref_top|exp": {
+        "order": -2,
+        "ratio_mine_over_dd": [
+         1.0000000000000249,
+         -9.709707489554153e-15
+        ]
+       }
+      }
+     },
+     "1TeV": {
+      "pass_": true,
+      "entries": 96,
+      "max_diff_over_T": 0.049564297332912434,
+      "leading_ratio": {
+       "mt|helicity|raw": {
+        "order": -2,
+        "ratio_mine_over_dd": [
+         1.0000000000000417,
+         -9.827324278826033e-14
+        ]
+       },
+       "mt|helicity|exp": {
+        "order": -2,
+        "ratio_mine_over_dd": [
+         1.0000000000000417,
+         -9.827324278826033e-14
+        ]
+       },
+       "mt|helicity_ref_top|raw": {
+        "order": -2,
+        "ratio_mine_over_dd": [
+         1.0000000000000389,
+         -9.82600494470487e-14
+        ]
+       },
+       "mt|helicity_ref_top|exp": {
+        "order": -2,
+        "ratio_mine_over_dd": [
+         1.0000000000000389,
+         -9.82600494470487e-14
+        ]
+       },
+       "1|helicity|raw": {
+        "order": -2,
+        "ratio_mine_over_dd": [
+         1.0000000000000417,
+         -9.827324278826033e-14
+        ]
+       },
+       "1|helicity|exp": {
+        "order": -2,
+        "ratio_mine_over_dd": [
+         1.0000000000000417,
+         -9.827324278826033e-14
+        ]
+       },
+       "1|helicity_ref_top|raw": {
+        "order": -2,
+        "ratio_mine_over_dd": [
+         1.0000000000000389,
+         -9.82600494470487e-14
+        ]
+       },
+       "1|helicity_ref_top|exp": {
+        "order": -2,
+        "ratio_mine_over_dd": [
+         1.0000000000000389,
+         -9.82600494470487e-14
+        ]
+       }
+      }
+     }
+    }
+   },
+   "D5083": {
+    "factor": "T24",
+    "batch": "A",
+    "pass_": true,
+    "events": {
+     "archived": {
+      "pass_": true,
+      "entries": 96,
+      "max_diff_over_T": 0.06752152276072834,
+      "leading_ratio": {
+       "mt|helicity|raw": {
+        "order": -2,
+        "ratio_mine_over_dd": [
+         0.999999999999882,
+         9.890896174237012e-14
+        ]
+       },
+       "mt|helicity|exp": {
+        "order": -2,
+        "ratio_mine_over_dd": [
+         0.999999999999882,
+         9.890896174237012e-14
+        ]
+       },
+       "mt|helicity_ref_top|raw": {
+        "order": -2,
+        "ratio_mine_over_dd": [
+         0.9999999999998685,
+         9.896564510882192e-14
+        ]
+       },
+       "mt|helicity_ref_top|exp": {
+        "order": -2,
+        "ratio_mine_over_dd": [
+         0.9999999999998685,
+         9.896564510882192e-14
+        ]
+       },
+       "1|helicity|raw": {
+        "order": -2,
+        "ratio_mine_over_dd": [
+         0.999999999999882,
+         9.890896174237012e-14
+        ]
+       },
+       "1|helicity|exp": {
+        "order": -2,
+        "ratio_mine_over_dd": [
+         0.999999999999882,
+         9.890896174237012e-14
+        ]
+       },
+       "1|helicity_ref_top|raw": {
+        "order": -2,
+        "ratio_mine_over_dd": [
+         0.9999999999998685,
+         9.896564510882192e-14
+        ]
+       },
+       "1|helicity_ref_top|exp": {
+        "order": -2,
+        "ratio_mine_over_dd": [
+         0.9999999999998685,
+         9.896564510882192e-14
+        ]
+       }
+      }
+     },
+     "1TeV": {
+      "pass_": true,
+      "entries": 96,
+      "max_diff_over_T": 0.06468899111847365,
+      "leading_ratio": {
+       "mt|helicity|raw": {
+        "order": -2,
+        "ratio_mine_over_dd": [
+         0.9999999999998789,
+         4.4660554416594065e-14
+        ]
+       },
+       "mt|helicity|exp": {
+        "order": -2,
+        "ratio_mine_over_dd": [
+         0.9999999999998789,
+         4.4660554416594065e-14
+        ]
+       },
+       "mt|helicity_ref_top|raw": {
+        "order": -2,
+        "ratio_mine_over_dd": [
+         0.9999999999998535,
+         4.470777364403417e-14
+        ]
+       },
+       "mt|helicity_ref_top|exp": {
+        "order": -2,
+        "ratio_mine_over_dd": [
+         0.9999999999998535,
+         4.470777364403417e-14
+        ]
+       },
+       "1|helicity|raw": {
+        "order": -2,
+        "ratio_mine_over_dd": [
+         0.9999999999998789,
+         4.4660554416594065e-14
+        ]
+       },
+       "1|helicity|exp": {
+        "order": -2,
+        "ratio_mine_over_dd": [
+         0.9999999999998789,
+         4.4660554416594065e-14
+        ]
+       },
+       "1|helicity_ref_top|raw": {
+        "order": -2,
+        "ratio_mine_over_dd": [
+         0.9999999999998535,
+         4.470777364403417e-14
+        ]
+       },
+       "1|helicity_ref_top|exp": {
+        "order": -2,
+        "ratio_mine_over_dd": [
+         0.9999999999998535,
+         4.470777364403417e-14
+        ]
+       }
+      }
+     }
+    }
+   },
+   "D5233": {
+    "factor": "T25",
+    "batch": "A",
+    "pass_": true,
+    "events": {
+     "archived": {
+      "pass_": true,
+      "entries": 96,
+      "max_diff_over_T": 0.0006583930166701067,
+      "leading_ratio": {
+       "mt|helicity|raw": {
+        "order": -2,
+        "ratio_mine_over_dd": [
+         0.9999999999998985,
+         1.248116599639526e-13
+        ]
+       },
+       "mt|helicity|exp": {
+        "order": -2,
+        "ratio_mine_over_dd": [
+         0.9999999999998985,
+         1.248116599639526e-13
+        ]
+       },
+       "mt|helicity_ref_top|raw": {
+        "order": -2,
+        "ratio_mine_over_dd": [
+         0.9999999999998899,
+         1.2473093808857377e-13
+        ]
+       },
+       "mt|helicity_ref_top|exp": {
+        "order": -2,
+        "ratio_mine_over_dd": [
+         0.9999999999998899,
+         1.2473093808857377e-13
+        ]
+       },
+       "1|helicity|raw": {
+        "order": -2,
+        "ratio_mine_over_dd": [
+         0.9999999999998985,
+         1.248116599639526e-13
+        ]
+       },
+       "1|helicity|exp": {
+        "order": -2,
+        "ratio_mine_over_dd": [
+         0.9999999999998985,
+         1.248116599639526e-13
+        ]
+       },
+       "1|helicity_ref_top|raw": {
+        "order": -2,
+        "ratio_mine_over_dd": [
+         0.9999999999998899,
+         1.2473093808857377e-13
+        ]
+       },
+       "1|helicity_ref_top|exp": {
+        "order": -2,
+        "ratio_mine_over_dd": [
+         0.9999999999998899,
+         1.2473093808857377e-13
+        ]
+       }
+      }
+     },
+     "1TeV": {
+      "pass_": true,
+      "entries": 96,
+      "max_diff_over_T": 0.05348458643829771,
+      "leading_ratio": {
+       "mt|helicity|raw": {
+        "order": -2,
+        "ratio_mine_over_dd": [
+         0.9999999999999205,
+         9.221688621184553e-14
+        ]
+       },
+       "mt|helicity|exp": {
+        "order": -2,
+        "ratio_mine_over_dd": [
+         0.9999999999999205,
+         9.221688621184553e-14
+        ]
+       },
+       "mt|helicity_ref_top|raw": {
+        "order": -2,
+        "ratio_mine_over_dd": [
+         0.999999999999949,
+         9.237642722146254e-14
+        ]
+       },
+       "mt|helicity_ref_top|exp": {
+        "order": -2,
+        "ratio_mine_over_dd": [
+         0.999999999999949,
+         9.237642722146254e-14
+        ]
+       },
+       "1|helicity|raw": {
+        "order": -2,
+        "ratio_mine_over_dd": [
+         0.9999999999999205,
+         9.221688621184553e-14
+        ]
+       },
+       "1|helicity|exp": {
+        "order": -2,
+        "ratio_mine_over_dd": [
+         0.9999999999999205,
+         9.221688621184553e-14
+        ]
+       },
+       "1|helicity_ref_top|raw": {
+        "order": -2,
+        "ratio_mine_over_dd": [
+         0.999999999999949,
+         9.237642722146254e-14
+        ]
+       },
+       "1|helicity_ref_top|exp": {
+        "order": -2,
+        "ratio_mine_over_dd": [
+         0.999999999999949,
+         9.237642722146254e-14
+        ]
+       }
+      }
+     }
+    }
+   },
+   "D5158": {
+    "factor": "T26",
+    "batch": "A",
+    "pass_": true,
+    "events": {
+     "archived": {
+      "pass_": true,
+      "entries": 96,
+      "max_diff_over_T": 0.057548073849295535,
+      "leading_ratio": {
+       "mt|helicity|raw": {
+        "order": -2,
+        "ratio_mine_over_dd": [
+         0.9999999999999056,
+         9.964802568546443e-14
+        ]
+       },
+       "mt|helicity|exp": {
+        "order": -2,
+        "ratio_mine_over_dd": [
+         0.9999999999999056,
+         9.964802568546443e-14
+        ]
+       },
+       "mt|helicity_ref_top|raw": {
+        "order": -2,
+        "ratio_mine_over_dd": [
+         0.9999999999999042,
+         9.970942096481989e-14
+        ]
+       },
+       "mt|helicity_ref_top|exp": {
+        "order": -2,
+        "ratio_mine_over_dd": [
+         0.9999999999999042,
+         9.970942096481989e-14
+        ]
+       },
+       "1|helicity|raw": {
+        "order": -2,
+        "ratio_mine_over_dd": [
+         0.9999999999999056,
+         9.964802568546443e-14
+        ]
+       },
+       "1|helicity|exp": {
+        "order": -2,
+        "ratio_mine_over_dd": [
+         0.9999999999999056,
+         9.964802568546443e-14
+        ]
+       },
+       "1|helicity_ref_top|raw": {
+        "order": -2,
+        "ratio_mine_over_dd": [
+         0.9999999999999042,
+         9.970942096481989e-14
+        ]
+       },
+       "1|helicity_ref_top|exp": {
+        "order": -2,
+        "ratio_mine_over_dd": [
+         0.9999999999999042,
+         9.970942096481989e-14
+        ]
+       }
+      }
+     },
+     "1TeV": {
+      "pass_": true,
+      "entries": 96,
+      "max_diff_over_T": 0.021531785866856258,
+      "leading_ratio": {
+       "mt|helicity|raw": {
+        "order": -2,
+        "ratio_mine_over_dd": [
+         0.9999999999998752,
+         4.473976357038101e-14
+        ]
+       },
+       "mt|helicity|exp": {
+        "order": -2,
+        "ratio_mine_over_dd": [
+         0.9999999999998752,
+         4.473976357038101e-14
+        ]
+       },
+       "mt|helicity_ref_top|raw": {
+        "order": -2,
+        "ratio_mine_over_dd": [
+         0.999999999999882,
+         4.471242888095624e-14
+        ]
+       },
+       "mt|helicity_ref_top|exp": {
+        "order": -2,
+        "ratio_mine_over_dd": [
+         0.999999999999882,
+         4.471242888095624e-14
+        ]
+       },
+       "1|helicity|raw": {
+        "order": -2,
+        "ratio_mine_over_dd": [
+         0.9999999999998752,
+         4.473976357038101e-14
+        ]
+       },
+       "1|helicity|exp": {
+        "order": -2,
+        "ratio_mine_over_dd": [
+         0.9999999999998752,
+         4.473976357038101e-14
+        ]
+       },
+       "1|helicity_ref_top|raw": {
+        "order": -2,
+        "ratio_mine_over_dd": [
+         0.999999999999882,
+         4.471242888095624e-14
+        ]
+       },
+       "1|helicity_ref_top|exp": {
+        "order": -2,
+        "ratio_mine_over_dd": [
+         0.999999999999882,
+         4.471242888095624e-14
+        ]
+       }
+      }
+     }
+    }
+   },
+   "D4976": {
+    "factor": "T31",
+    "batch": "A2",
+    "pass_": true,
+    "events": {
+     "archived": {
+      "pass_": true,
+      "entries": 96,
+      "max_diff_over_T": 0.11000691783303446,
+      "leading_ratio": {
+       "mt|helicity|raw": {
+        "order": -1,
+        "ratio_mine_over_dd": [
+         0.9999999999999623,
+         2.5462696516208078e-14
+        ]
+       },
+       "mt|helicity|exp": {
+        "order": -1,
+        "ratio_mine_over_dd": [
+         0.9999999999999623,
+         2.5462696516208078e-14
+        ]
+       },
+       "mt|helicity_ref_top|raw": {
+        "order": -1,
+        "ratio_mine_over_dd": [
+         0.9999999999999578,
+         2.787611253609142e-14
+        ]
+       },
+       "mt|helicity_ref_top|exp": {
+        "order": -1,
+        "ratio_mine_over_dd": [
+         0.9999999999999578,
+         2.787611253609142e-14
+        ]
+       },
+       "1|helicity|raw": {
+        "order": -1,
+        "ratio_mine_over_dd": [
+         0.9999999999999623,
+         2.5462696516208078e-14
+        ]
+       },
+       "1|helicity|exp": {
+        "order": -1,
+        "ratio_mine_over_dd": [
+         0.9999999999999623,
+         2.5462696516208078e-14
+        ]
+       },
+       "1|helicity_ref_top|raw": {
+        "order": -1,
+        "ratio_mine_over_dd": [
+         0.9999999999999578,
+         2.7876112536091427e-14
+        ]
+       },
+       "1|helicity_ref_top|exp": {
+        "order": -1,
+        "ratio_mine_over_dd": [
+         0.9999999999999578,
+         2.7876112536091427e-14
+        ]
+       }
+      }
+     },
+     "1TeV": {
+      "pass_": true,
+      "entries": 96,
+      "max_diff_over_T": 0.0535193658253247,
+      "leading_ratio": {
+       "mt|helicity|raw": {
+        "order": -1,
+        "ratio_mine_over_dd": [
+         1.000000000001266,
+         -1.693994000544579e-13
+        ]
+       },
+       "mt|helicity|exp": {
+        "order": -1,
+        "ratio_mine_over_dd": [
+         1.000000000001266,
+         -1.693994000544579e-13
+        ]
+       },
+       "mt|helicity_ref_top|raw": {
+        "order": -1,
+        "ratio_mine_over_dd": [
+         1.0000000000004812,
+         -1.7415024710907953e-13
+        ]
+       },
+       "mt|helicity_ref_top|exp": {
+        "order": -1,
+        "ratio_mine_over_dd": [
+         1.0000000000004812,
+         -1.7415024710907953e-13
+        ]
+       },
+       "1|helicity|raw": {
+        "order": -1,
+        "ratio_mine_over_dd": [
+         1.000000000001266,
+         -1.693994000544579e-13
+        ]
+       },
+       "1|helicity|exp": {
+        "order": -1,
+        "ratio_mine_over_dd": [
+         1.000000000001266,
+         -1.693994000544579e-13
+        ]
+       },
+       "1|helicity_ref_top|raw": {
+        "order": -1,
+        "ratio_mine_over_dd": [
+         1.0000000000004812,
+         -1.7415024710907953e-13
+        ]
+       },
+       "1|helicity_ref_top|exp": {
+        "order": -1,
+        "ratio_mine_over_dd": [
+         1.0000000000004812,
+         -1.7415024710907953e-13
+        ]
+       }
+      }
+     }
+    }
+   },
+   "D4929": {
+    "factor": "T33",
+    "batch": "A2",
+    "pass_": true,
+    "events": {
+     "archived": {
+      "pass_": true,
+      "entries": 96,
+      "max_diff_over_T": 3.4225075153558756e-05,
+      "leading_ratio": {
+       "mt|helicity|raw": {
+        "order": -1,
+        "ratio_mine_over_dd": [
+         0.9999999999963464,
+         -5.780149453348123e-12
+        ]
+       },
+       "mt|helicity|exp": {
+        "order": -1,
+        "ratio_mine_over_dd": [
+         0.9999999999963464,
+         -5.780149453348123e-12
+        ]
+       },
+       "mt|helicity_ref_top|raw": {
+        "order": -1,
+        "ratio_mine_over_dd": [
+         0.9999999999963008,
+         -5.704689727639601e-12
+        ]
+       },
+       "mt|helicity_ref_top|exp": {
+        "order": -1,
+        "ratio_mine_over_dd": [
+         0.9999999999963008,
+         -5.704689727639601e-12
+        ]
+       },
+       "1|helicity|raw": {
+        "order": -1,
+        "ratio_mine_over_dd": [
+         0.9999999999963464,
+         -5.780149453348123e-12
+        ]
+       },
+       "1|helicity|exp": {
+        "order": -1,
+        "ratio_mine_over_dd": [
+         0.9999999999963464,
+         -5.780149453348123e-12
+        ]
+       },
+       "1|helicity_ref_top|raw": {
+        "order": -1,
+        "ratio_mine_over_dd": [
+         0.9999999999963008,
+         -5.704689727639601e-12
+        ]
+       },
+       "1|helicity_ref_top|exp": {
+        "order": -1,
+        "ratio_mine_over_dd": [
+         0.9999999999963008,
+         -5.704689727639601e-12
+        ]
+       }
+      }
+     },
+     "1TeV": {
+      "pass_": true,
+      "entries": 96,
+      "max_diff_over_T": 3.3200133977685764e-07,
+      "leading_ratio": {
+       "mt|helicity|raw": {
+        "order": -1,
+        "ratio_mine_over_dd": [
+         1.0000000000177285,
+         3.882445450715256e-12
+        ]
+       },
+       "mt|helicity|exp": {
+        "order": -1,
+        "ratio_mine_over_dd": [
+         1.0000000000177285,
+         3.882445450715256e-12
+        ]
+       },
+       "mt|helicity_ref_top|raw": {
+        "order": -1,
+        "ratio_mine_over_dd": [
+         1.0000000000049234,
+         4.139178191264864e-12
+        ]
+       },
+       "mt|helicity_ref_top|exp": {
+        "order": -1,
+        "ratio_mine_over_dd": [
+         1.0000000000049234,
+         4.139178191264864e-12
+        ]
+       },
+       "1|helicity|raw": {
+        "order": -1,
+        "ratio_mine_over_dd": [
+         1.0000000000177285,
+         3.882445450715256e-12
+        ]
+       },
+       "1|helicity|exp": {
+        "order": -1,
+        "ratio_mine_over_dd": [
+         1.0000000000177285,
+         3.882445450715256e-12
+        ]
+       },
+       "1|helicity_ref_top|raw": {
+        "order": -1,
+        "ratio_mine_over_dd": [
+         1.0000000000049234,
+         4.139178191264864e-12
+        ]
+       },
+       "1|helicity_ref_top|exp": {
+        "order": -1,
+        "ratio_mine_over_dd": [
+         1.0000000000049234,
+         4.139178191264864e-12
+        ]
+       }
+      }
+     }
+    }
+   },
+   "D4982": {
+    "factor": "T35",
+    "batch": "A2",
+    "pass_": true,
+    "events": {
+     "archived": {
+      "pass_": true,
+      "entries": 96,
+      "max_diff_over_T": 0.19748619957505187,
+      "leading_ratio": {
+       "mt|helicity|raw": {
+        "order": -1,
+        "ratio_mine_over_dd": [
+         0.9999999999999413,
+         4.929224139314302e-14
+        ]
+       },
+       "mt|helicity|exp": {
+        "order": -1,
+        "ratio_mine_over_dd": [
+         0.9999999999999413,
+         4.929224139314302e-14
+        ]
+       },
+       "mt|helicity_ref_top|raw": {
+        "order": -1,
+        "ratio_mine_over_dd": [
+         0.9999999999999426,
+         5.0109664212647634e-14
+        ]
+       },
+       "mt|helicity_ref_top|exp": {
+        "order": -1,
+        "ratio_mine_over_dd": [
+         0.9999999999999426,
+         5.0109664212647634e-14
+        ]
+       },
+       "1|helicity|raw": {
+        "order": -1,
+        "ratio_mine_over_dd": [
+         0.9999999999999413,
+         4.929224139314302e-14
+        ]
+       },
+       "1|helicity|exp": {
+        "order": -1,
+        "ratio_mine_over_dd": [
+         0.9999999999999413,
+         4.929224139314302e-14
+        ]
+       },
+       "1|helicity_ref_top|raw": {
+        "order": -1,
+        "ratio_mine_over_dd": [
+         0.9999999999999426,
+         5.0109664212647634e-14
+        ]
+       },
+       "1|helicity_ref_top|exp": {
+        "order": -1,
+        "ratio_mine_over_dd": [
+         0.9999999999999426,
+         5.0109664212647634e-14
+        ]
+       }
+      }
+     },
+     "1TeV": {
+      "pass_": true,
+      "entries": 96,
+      "max_diff_over_T": 0.04822857049002335,
+      "leading_ratio": {
+       "mt|helicity|raw": {
+        "order": -1,
+        "ratio_mine_over_dd": [
+         0.9999999999989503,
+         3.2791810824465173e-13
+        ]
+       },
+       "mt|helicity|exp": {
+        "order": -1,
+        "ratio_mine_over_dd": [
+         0.9999999999989503,
+         3.2791810824465173e-13
+        ]
+       },
+       "mt|helicity_ref_top|raw": {
+        "order": -1,
+        "ratio_mine_over_dd": [
+         0.9999999999998271,
+         -1.5173779344240517e-13
+        ]
+       },
+       "mt|helicity_ref_top|exp": {
+        "order": -1,
+        "ratio_mine_over_dd": [
+         0.9999999999998271,
+         -1.5173779344240517e-13
+        ]
+       },
+       "1|helicity|raw": {
+        "order": -1,
+        "ratio_mine_over_dd": [
+         0.9999999999989503,
+         3.2791810824465173e-13
+        ]
+       },
+       "1|helicity|exp": {
+        "order": -1,
+        "ratio_mine_over_dd": [
+         0.9999999999989503,
+         3.2791810824465173e-13
+        ]
+       },
+       "1|helicity_ref_top|raw": {
+        "order": -1,
+        "ratio_mine_over_dd": [
+         0.9999999999998271,
+         -1.5173779344240517e-13
+        ]
+       },
+       "1|helicity_ref_top|exp": {
+        "order": -1,
+        "ratio_mine_over_dd": [
+         0.9999999999998271,
+         -1.5173779344240517e-13
+        ]
+       }
+      }
+     }
+    }
+   },
+   "D4926": {
+    "factor": "T36",
+    "batch": "A2",
+    "pass_": true,
+    "events": {
+     "archived": {
+      "pass_": true,
+      "entries": 96,
+      "max_diff_over_T": 2.9174548054851235e-07,
+      "leading_ratio": {
+       "mt|helicity|raw": {
+        "order": -1,
+        "ratio_mine_over_dd": [
+         1.0000000000012608,
+         -7.629625488138227e-12
+        ]
+       },
+       "mt|helicity|exp": {
+        "order": -1,
+        "ratio_mine_over_dd": [
+         1.0000000000012608,
+         -7.629625488138227e-12
+        ]
+       },
+       "mt|helicity_ref_top|raw": {
+        "order": -1,
+        "ratio_mine_over_dd": [
+         1.0000000000012483,
+         -7.753603582047383e-12
+        ]
+       },
+       "mt|helicity_ref_top|exp": {
+        "order": -1,
+        "ratio_mine_over_dd": [
+         1.0000000000012483,
+         -7.753603582047383e-12
+        ]
+       },
+       "1|helicity|raw": {
+        "order": -1,
+        "ratio_mine_over_dd": [
+         1.0000000000012608,
+         -7.629625488138227e-12
+        ]
+       },
+       "1|helicity|exp": {
+        "order": -1,
+        "ratio_mine_over_dd": [
+         1.0000000000012608,
+         -7.629625488138227e-12
+        ]
+       },
+       "1|helicity_ref_top|raw": {
+        "order": -1,
+        "ratio_mine_over_dd": [
+         1.0000000000012483,
+         -7.753603582047383e-12
+        ]
+       },
+       "1|helicity_ref_top|exp": {
+        "order": -1,
+        "ratio_mine_over_dd": [
+         1.0000000000012483,
+         -7.753603582047383e-12
+        ]
+       }
+      }
+     },
+     "1TeV": {
+      "pass_": true,
+      "entries": 96,
+      "max_diff_over_T": 0.00047136237288309443,
+      "leading_ratio": {
+       "mt|helicity|raw": {
+        "order": -1,
+        "ratio_mine_over_dd": [
+         1.000000000000027,
+         3.5753483807946846e-15
+        ]
+       },
+       "mt|helicity|exp": {
+        "order": -1,
+        "ratio_mine_over_dd": [
+         1.000000000000027,
+         3.5753483807946846e-15
+        ]
+       },
+       "mt|helicity_ref_top|raw": {
+        "order": -1,
+        "ratio_mine_over_dd": [
+         0.9999999999996941,
+         -7.613042435377695e-13
+        ]
+       },
+       "mt|helicity_ref_top|exp": {
+        "order": -1,
+        "ratio_mine_over_dd": [
+         0.9999999999996941,
+         -7.613042435377695e-13
+        ]
+       },
+       "1|helicity|raw": {
+        "order": -1,
+        "ratio_mine_over_dd": [
+         1.000000000000027,
+         3.5753483807946846e-15
+        ]
+       },
+       "1|helicity|exp": {
+        "order": -1,
+        "ratio_mine_over_dd": [
+         1.000000000000027,
+         3.5753483807946846e-15
+        ]
+       },
+       "1|helicity_ref_top|raw": {
+        "order": -1,
+        "ratio_mine_over_dd": [
+         0.9999999999996941,
+         -7.613042435377695e-13
+        ]
+       },
+       "1|helicity_ref_top|exp": {
+        "order": -1,
+        "ratio_mine_over_dd": [
+         0.9999999999996941,
+         -7.613042435377695e-13
+        ]
+       }
+      }
+     }
+    }
+   },
+   "D4954": {
+    "factor": "T37",
+    "batch": "A2",
+    "pass_": true,
+    "events": {
+     "archived": {
+      "pass_": true,
+      "entries": 96,
+      "max_diff_over_T": 1.136336088040987e-05,
+      "leading_ratio": {
+       "mt|helicity|raw": {
+        "order": -1,
+        "ratio_mine_over_dd": [
+         1.0000000000003768,
+         -7.428825954900478e-12
+        ]
+       },
+       "mt|helicity|exp": {
+        "order": -1,
+        "ratio_mine_over_dd": [
+         1.0000000000003768,
+         -7.428825954900478e-12
+        ]
+       },
+       "mt|helicity_ref_top|raw": {
+        "order": -1,
+        "ratio_mine_over_dd": [
+         1.0000000000002724,
+         -7.304324138087459e-12
+        ]
+       },
+       "mt|helicity_ref_top|exp": {
+        "order": -1,
+        "ratio_mine_over_dd": [
+         1.0000000000002724,
+         -7.304324138087459e-12
+        ]
+       },
+       "1|helicity|raw": {
+        "order": -1,
+        "ratio_mine_over_dd": [
+         1.0000000000003768,
+         -7.428825954900478e-12
+        ]
+       },
+       "1|helicity|exp": {
+        "order": -1,
+        "ratio_mine_over_dd": [
+         1.0000000000003768,
+         -7.428825954900478e-12
+        ]
+       },
+       "1|helicity_ref_top|raw": {
+        "order": -1,
+        "ratio_mine_over_dd": [
+         1.0000000000002724,
+         -7.304324138087459e-12
+        ]
+       },
+       "1|helicity_ref_top|exp": {
+        "order": -1,
+        "ratio_mine_over_dd": [
+         1.0000000000002724,
+         -7.304324138087459e-12
+        ]
+       }
+      }
+     },
+     "1TeV": {
+      "pass_": true,
+      "entries": 96,
+      "max_diff_over_T": 0.00019158883131597713,
+      "leading_ratio": {
+       "mt|helicity|raw": {
+        "order": -1,
+        "ratio_mine_over_dd": [
+         0.9999999999986514,
+         3.5202166482504496e-13
+        ]
+       },
+       "mt|helicity|exp": {
+        "order": -1,
+        "ratio_mine_over_dd": [
+         0.9999999999986514,
+         3.5202166482504496e-13
+        ]
+       },
+       "mt|helicity_ref_top|raw": {
+        "order": -1,
+        "ratio_mine_over_dd": [
+         0.9999999999952677,
+         -4.942259118089603e-12
+        ]
+       },
+       "mt|helicity_ref_top|exp": {
+        "order": -1,
+        "ratio_mine_over_dd": [
+         0.9999999999952677,
+         -4.942259118089603e-12
+        ]
+       },
+       "1|helicity|raw": {
+        "order": -1,
+        "ratio_mine_over_dd": [
+         0.9999999999986514,
+         3.5202166482504496e-13
+        ]
+       },
+       "1|helicity|exp": {
+        "order": -1,
+        "ratio_mine_over_dd": [
+         0.9999999999986514,
+         3.5202166482504496e-13
+        ]
+       },
+       "1|helicity_ref_top|raw": {
+        "order": -1,
+        "ratio_mine_over_dd": [
+         0.9999999999952677,
+         -4.942259118089603e-12
+        ]
+       },
+       "1|helicity_ref_top|exp": {
+        "order": -1,
+        "ratio_mine_over_dd": [
+         0.9999999999952677,
+         -4.942259118089603e-12
+        ]
+       }
+      }
+     }
+    }
+   },
+   "D4953": {
+    "factor": "T38",
+    "batch": "A2",
+    "pass_": true,
+    "events": {
+     "archived": {
+      "pass_": true,
+      "entries": 96,
+      "max_diff_over_T": 0.1326656114307626,
+      "leading_ratio": {
+       "mt|helicity|raw": {
+        "order": -1,
+        "ratio_mine_over_dd": [
+         1.0000000000000921,
+         3.243955804381065e-14
+        ]
+       },
+       "mt|helicity|exp": {
+        "order": -1,
+        "ratio_mine_over_dd": [
+         1.0000000000000921,
+         3.243955804381065e-14
+        ]
+       },
+       "mt|helicity_ref_top|raw": {
+        "order": -1,
+        "ratio_mine_over_dd": [
+         1.0000000000000948,
+         3.311353139624493e-14
+        ]
+       },
+       "mt|helicity_ref_top|exp": {
+        "order": -1,
+        "ratio_mine_over_dd": [
+         1.0000000000000948,
+         3.311353139624493e-14
+        ]
+       },
+       "1|helicity|raw": {
+        "order": -1,
+        "ratio_mine_over_dd": [
+         1.0000000000000921,
+         3.243955804381065e-14
+        ]
+       },
+       "1|helicity|exp": {
+        "order": -1,
+        "ratio_mine_over_dd": [
+         1.0000000000000921,
+         3.243955804381065e-14
+        ]
+       },
+       "1|helicity_ref_top|raw": {
+        "order": -1,
+        "ratio_mine_over_dd": [
+         1.0000000000000948,
+         3.311353139624493e-14
+        ]
+       },
+       "1|helicity_ref_top|exp": {
+        "order": -1,
+        "ratio_mine_over_dd": [
+         1.0000000000000948,
+         3.311353139624493e-14
+        ]
+       }
+      }
+     },
+     "1TeV": {
+      "pass_": true,
+      "entries": 96,
+      "max_diff_over_T": 0.05302714431722797,
+      "leading_ratio": {
+       "mt|helicity|raw": {
+        "order": -1,
+        "ratio_mine_over_dd": [
+         1.0000000000002738,
+         -1.6671588484195892e-13
+        ]
+       },
+       "mt|helicity|exp": {
+        "order": -1,
+        "ratio_mine_over_dd": [
+         1.0000000000002738,
+         -1.6671588484195892e-13
+        ]
+       },
+       "mt|helicity_ref_top|raw": {
+        "order": -1,
+        "ratio_mine_over_dd": [
+         1.000000000000539,
+         -2.300621032767471e-13
+        ]
+       },
+       "mt|helicity_ref_top|exp": {
+        "order": -1,
+        "ratio_mine_over_dd": [
+         1.000000000000539,
+         -2.300621032767471e-13
+        ]
+       },
+       "1|helicity|raw": {
+        "order": -1,
+        "ratio_mine_over_dd": [
+         1.0000000000002738,
+         -1.6671588484195892e-13
+        ]
+       },
+       "1|helicity|exp": {
+        "order": -1,
+        "ratio_mine_over_dd": [
+         1.0000000000002738,
+         -1.6671588484195892e-13
+        ]
+       },
+       "1|helicity_ref_top|raw": {
+        "order": -1,
+        "ratio_mine_over_dd": [
+         1.000000000000539,
+         -2.300621032767471e-13
+        ]
+       },
+       "1|helicity_ref_top|exp": {
+        "order": -1,
+        "ratio_mine_over_dd": [
+         1.000000000000539,
+         -2.300621032767471e-13
+        ]
+       }
+      }
+     }
+    }
+   },
+   "D4931": {
+    "factor": "T54",
+    "batch": "A2",
+    "pass_": true,
+    "events": {
+     "archived": {
+      "pass_": true,
+      "entries": 96,
+      "max_diff_over_T": 3.4631375461100123e-07,
+      "leading_ratio": {
+       "mt|helicity|raw": {
+        "order": -1,
+        "ratio_mine_over_dd": [
+         0.9999999999968568,
+         -4.246678050335892e-12
+        ]
+       },
+       "mt|helicity|exp": {
+        "order": -1,
+        "ratio_mine_over_dd": [
+         0.9999999999968568,
+         -4.246678050335892e-12
+        ]
+       },
+       "mt|helicity_ref_top|raw": {
+        "order": -1,
+        "ratio_mine_over_dd": [
+         0.9999999999968487,
+         -4.2691332683885246e-12
+        ]
+       },
+       "mt|helicity_ref_top|exp": {
+        "order": -1,
+        "ratio_mine_over_dd": [
+         0.9999999999968487,
+         -4.2691332683885246e-12
+        ]
+       },
+       "1|helicity|raw": {
+        "order": -1,
+        "ratio_mine_over_dd": [
+         0.9999999999968568,
+         -4.246678050335892e-12
+        ]
+       },
+       "1|helicity|exp": {
+        "order": -1,
+        "ratio_mine_over_dd": [
+         0.9999999999968568,
+         -4.246678050335892e-12
+        ]
+       },
+       "1|helicity_ref_top|raw": {
+        "order": -1,
+        "ratio_mine_over_dd": [
+         0.9999999999968487,
+         -4.2691332683885246e-12
+        ]
+       },
+       "1|helicity_ref_top|exp": {
+        "order": -1,
+        "ratio_mine_over_dd": [
+         0.9999999999968487,
+         -4.2691332683885246e-12
+        ]
+       }
+      }
+     },
+     "1TeV": {
+      "pass_": true,
+      "entries": 96,
+      "max_diff_over_T": 2.6074981613156385e-05,
+      "leading_ratio": {
+       "mt|helicity|raw": {
+        "order": -1,
+        "ratio_mine_over_dd": [
+         0.9999999999981486,
+         -8.64445199728117e-12
+        ]
+       },
+       "mt|helicity|exp": {
+        "order": -1,
+        "ratio_mine_over_dd": [
+         0.9999999999981486,
+         -8.64445199728117e-12
+        ]
+       },
+       "mt|helicity_ref_top|raw": {
+        "order": -1,
+        "ratio_mine_over_dd": [
+         1.0000000000431895,
+         -3.5743257918339205e-12
+        ]
+       },
+       "mt|helicity_ref_top|exp": {
+        "order": -1,
+        "ratio_mine_over_dd": [
+         1.0000000000431895,
+         -3.5743257918339205e-12
+        ]
+       },
+       "1|helicity|raw": {
+        "order": -1,
+        "ratio_mine_over_dd": [
+         0.9999999999981486,
+         -8.64445199728117e-12
+        ]
+       },
+       "1|helicity|exp": {
+        "order": -1,
+        "ratio_mine_over_dd": [
+         0.9999999999981486,
+         -8.64445199728117e-12
+        ]
+       },
+       "1|helicity_ref_top|raw": {
+        "order": -1,
+        "ratio_mine_over_dd": [
+         1.0000000000431895,
+         -3.5743257918339205e-12
+        ]
+       },
+       "1|helicity_ref_top|exp": {
+        "order": -1,
+        "ratio_mine_over_dd": [
+         1.0000000000431895,
+         -3.5743257918339205e-12
+        ]
+       }
+      }
+     }
+    }
+   }
+  },
+  "per_graph": [
+   {
+    "graph": "D4926",
+    "batch": "A2",
+    "factors": [
+     "T36",
+     "T14"
+    ],
+    "factor_coverage": [
+     {
+      "factor": "T36",
+      "covering_record": "this record",
+      "covering_graph": "D4926",
+      "independent_value": true
+     },
+     {
+      "factor": "T14",
+      "covering_record": "stage-3 independent review (my engine), sha256 fa52e8ce0a6e8f21803e39dfb3e15d96c98642a3bd7011cc31c1a4678ae0b20c",
+      "covering_graphs": [
+       "D4992",
+       "D5265"
+      ],
+      "independent_value": true
+     }
+    ],
+    "computed_here": true,
+    "direct_comparison": true,
+    "status": "factor-covered",
+    "pass_fail": "pass"
+   },
+   {
+    "graph": "D4929",
+    "batch": "A2",
+    "factors": [
+     "T15",
+     "T33"
+    ],
+    "factor_coverage": [
+     {
+      "factor": "T33",
+      "covering_record": "this record",
+      "covering_graph": "D4929",
+      "independent_value": true
+     },
+     {
+      "factor": "T15",
+      "covering_record": "stage-3 independent review (my engine), sha256 fa52e8ce0a6e8f21803e39dfb3e15d96c98642a3bd7011cc31c1a4678ae0b20c",
+      "covering_graphs": [
+       "D5498"
+      ],
+      "independent_value": true
+     }
+    ],
+    "computed_here": true,
+    "direct_comparison": true,
+    "status": "factor-covered",
+    "pass_fail": "pass"
+   },
+   {
+    "graph": "D4931",
+    "batch": "A2",
+    "factors": [
+     "T54",
+     "T04"
+    ],
+    "factor_coverage": [
+     {
+      "factor": "T54",
+      "covering_record": "this record",
+      "covering_graph": "D4931",
+      "independent_value": true
+     },
+     {
+      "factor": "T04",
+      "covering_record": "stage-3 independent review (my engine), sha256 fa52e8ce0a6e8f21803e39dfb3e15d96c98642a3bd7011cc31c1a4678ae0b20c",
+      "covering_graphs": [
+       "D1233",
+       "D4957",
+       "D5252"
+      ],
+      "independent_value": true
+     }
+    ],
+    "computed_here": true,
+    "direct_comparison": true,
+    "status": "factor-covered",
+    "pass_fail": "pass"
+   },
+   {
+    "graph": "D4953",
+    "batch": "A2",
+    "factors": [
+     "T13",
+     "T38"
+    ],
+    "factor_coverage": [
+     {
+      "factor": "T38",
+      "covering_record": "this record",
+      "covering_graph": "D4953",
+      "independent_value": true
+     },
+     {
+      "factor": "T13",
+      "covering_record": "stage-3 independent review (my engine), sha256 fa52e8ce0a6e8f21803e39dfb3e15d96c98642a3bd7011cc31c1a4678ae0b20c",
+      "covering_graphs": [
+       "D4972",
+       "D5561"
+      ],
+      "independent_value": true
+     }
+    ],
+    "computed_here": true,
+    "direct_comparison": true,
+    "status": "factor-covered",
+    "pass_fail": "pass"
+   },
+   {
+    "graph": "D4954",
+    "batch": "A2",
+    "factors": [
+     "T13",
+     "T37"
+    ],
+    "factor_coverage": [
+     {
+      "factor": "T37",
+      "covering_record": "this record",
+      "covering_graph": "D4954",
+      "independent_value": true
+     },
+     {
+      "factor": "T13",
+      "covering_record": "stage-3 independent review (my engine), sha256 fa52e8ce0a6e8f21803e39dfb3e15d96c98642a3bd7011cc31c1a4678ae0b20c",
+      "covering_graphs": [
+       "D4972",
+       "D5561"
+      ],
+      "independent_value": true
+     }
+    ],
+    "computed_here": true,
+    "direct_comparison": true,
+    "status": "factor-covered",
+    "pass_fail": "pass"
+   },
+   {
+    "graph": "D4976",
+    "batch": "A2",
+    "factors": [
+     "T31",
+     "T16"
+    ],
+    "factor_coverage": [
+     {
+      "factor": "T31",
+      "covering_record": "this record",
+      "covering_graph": "D4976",
+      "independent_value": true
+     },
+     {
+      "factor": "T16",
+      "covering_record": "stage-3 independent review (my engine), sha256 fa52e8ce0a6e8f21803e39dfb3e15d96c98642a3bd7011cc31c1a4678ae0b20c",
+      "covering_graphs": [
+       "D4950",
+       "D4972"
+      ],
+      "independent_value": true
+     }
+    ],
+    "computed_here": true,
+    "direct_comparison": true,
+    "status": "factor-covered",
+    "pass_fail": "pass"
+   },
+   {
+    "graph": "D4982",
+    "batch": "A2",
+    "factors": [
+     "T35",
+     "T14"
+    ],
+    "factor_coverage": [
+     {
+      "factor": "T35",
+      "covering_record": "this record",
+      "covering_graph": "D4982",
+      "independent_value": true
+     },
+     {
+      "factor": "T14",
+      "covering_record": "stage-3 independent review (my engine), sha256 fa52e8ce0a6e8f21803e39dfb3e15d96c98642a3bd7011cc31c1a4678ae0b20c",
+      "covering_graphs": [
+       "D4992",
+       "D5265"
+      ],
+      "independent_value": true
+     }
+    ],
+    "computed_here": true,
+    "direct_comparison": true,
+    "status": "factor-covered",
+    "pass_fail": "pass"
+   },
+   {
+    "graph": "D5029",
+    "batch": "A2",
+    "factors": [
+     "T08",
+     "T33"
+    ],
+    "factor_coverage": [
+     {
+      "factor": "T33",
+      "covering_record": "this record",
+      "covering_graph": "D4929",
+      "independent_value": true
+     },
+     {
+      "factor": "T08",
+      "covering_record": "stage-3 independent review (my engine), sha256 fa52e8ce0a6e8f21803e39dfb3e15d96c98642a3bd7011cc31c1a4678ae0b20c",
+      "covering_graphs": [
+       "D5026"
+      ],
+      "independent_value": true
+     }
+    ],
+    "computed_here": false,
+    "direct_comparison": null,
+    "status": "factor-covered",
+    "pass_fail": "pass"
+   },
+   {
+    "graph": "D5083",
+    "batch": "A",
+    "factors": [
+     "T24",
+     "T04"
+    ],
+    "factor_coverage": [
+     {
+      "factor": "T24",
+      "covering_record": "this record",
+      "covering_graph": "D5083",
+      "independent_value": true
+     },
+     {
+      "factor": "T04",
+      "covering_record": "stage-3 independent review (my engine), sha256 fa52e8ce0a6e8f21803e39dfb3e15d96c98642a3bd7011cc31c1a4678ae0b20c",
+      "covering_graphs": [
+       "D1233",
+       "D4957",
+       "D5252"
+      ],
+      "independent_value": true
+     }
+    ],
+    "computed_here": true,
+    "direct_comparison": true,
+    "status": "factor-covered",
+    "pass_fail": "pass"
+   },
+   {
+    "graph": "D5102",
+    "batch": "A2",
+    "factors": [
+     "T06",
+     "T38"
+    ],
+    "factor_coverage": [
+     {
+      "factor": "T38",
+      "covering_record": "this record",
+      "covering_graph": "D4953",
+      "independent_value": true
+     },
+     {
+      "factor": "T06",
+      "covering_record": "stage-3 independent review (my engine), sha256 fa52e8ce0a6e8f21803e39dfb3e15d96c98642a3bd7011cc31c1a4678ae0b20c",
+      "covering_graphs": [
+       "D5252",
+       "D5393",
+       "D5393",
+       "D5561"
+      ],
+      "independent_value": true
+     }
+    ],
+    "computed_here": false,
+    "direct_comparison": null,
+    "status": "factor-covered",
+    "pass_fail": "pass"
+   },
+   {
+    "graph": "D5104",
+    "batch": "A2",
+    "factors": [
+     "T06",
+     "T37"
+    ],
+    "factor_coverage": [
+     {
+      "factor": "T37",
+      "covering_record": "this record",
+      "covering_graph": "D4954",
+      "independent_value": true
+     },
+     {
+      "factor": "T06",
+      "covering_record": "stage-3 independent review (my engine), sha256 fa52e8ce0a6e8f21803e39dfb3e15d96c98642a3bd7011cc31c1a4678ae0b20c",
+      "covering_graphs": [
+       "D5252",
+       "D5393",
+       "D5393",
+       "D5561"
+      ],
+      "independent_value": true
+     }
+    ],
+    "computed_here": false,
+    "direct_comparison": null,
+    "status": "factor-covered",
+    "pass_fail": "pass"
+   },
+   {
+    "graph": "D5158",
+    "batch": "A",
+    "factors": [
+     "T26",
+     "T04"
+    ],
+    "factor_coverage": [
+     {
+      "factor": "T26",
+      "covering_record": "this record",
+      "covering_graph": "D5158",
+      "independent_value": true
+     },
+     {
+      "factor": "T04",
+      "covering_record": "stage-3 independent review (my engine), sha256 fa52e8ce0a6e8f21803e39dfb3e15d96c98642a3bd7011cc31c1a4678ae0b20c",
+      "covering_graphs": [
+       "D1233",
+       "D4957",
+       "D5252"
+      ],
+      "independent_value": true
+     }
+    ],
+    "computed_here": true,
+    "direct_comparison": true,
+    "status": "factor-covered",
+    "pass_fail": "pass"
+   },
+   {
+    "graph": "D5171",
+    "batch": "A",
+    "factors": [
+     "T18",
+     "T16"
+    ],
+    "factor_coverage": [
+     {
+      "factor": "T18",
+      "covering_record": "this record",
+      "covering_graph": "D5171",
+      "independent_value": true
+     },
+     {
+      "factor": "T16",
+      "covering_record": "stage-3 independent review (my engine), sha256 fa52e8ce0a6e8f21803e39dfb3e15d96c98642a3bd7011cc31c1a4678ae0b20c",
+      "covering_graphs": [
+       "D4950",
+       "D4972"
+      ],
+      "independent_value": true
+     }
+    ],
+    "computed_here": true,
+    "direct_comparison": true,
+    "status": "factor-covered",
+    "pass_fail": "pass"
+   },
+   {
+    "graph": "D5233",
+    "batch": "A",
+    "factors": [
+     "T25",
+     "T14"
+    ],
+    "factor_coverage": [
+     {
+      "factor": "T25",
+      "covering_record": "this record",
+      "covering_graph": "D5233",
+      "independent_value": true
+     },
+     {
+      "factor": "T14",
+      "covering_record": "stage-3 independent review (my engine), sha256 fa52e8ce0a6e8f21803e39dfb3e15d96c98642a3bd7011cc31c1a4678ae0b20c",
+      "covering_graphs": [
+       "D4992",
+       "D5265"
+      ],
+      "independent_value": true
+     }
+    ],
+    "computed_here": true,
+    "direct_comparison": true,
+    "status": "factor-covered",
+    "pass_fail": "pass"
+   },
+   {
+    "graph": "D5321",
+    "batch": "A2",
+    "factors": [
+     "T31",
+     "T07"
+    ],
+    "factor_coverage": [
+     {
+      "factor": "T31",
+      "covering_record": "this record",
+      "covering_graph": "D4976",
+      "independent_value": true
+     },
+     {
+      "factor": "T07",
+      "covering_record": "stage-3 independent review (my engine), sha256 fa52e8ce0a6e8f21803e39dfb3e15d96c98642a3bd7011cc31c1a4678ae0b20c",
+      "covering_graphs": [
+       "D5318"
+      ],
+      "independent_value": true
+     }
+    ],
+    "computed_here": false,
+    "direct_comparison": null,
+    "status": "factor-covered",
+    "pass_fail": "pass"
+   },
+   {
+    "graph": "D5363",
+    "batch": "A",
+    "factors": [
+     "T18",
+     "T07"
+    ],
+    "factor_coverage": [
+     {
+      "factor": "T18",
+      "covering_record": "this record",
+      "covering_graph": "D5171",
+      "independent_value": true
+     },
+     {
+      "factor": "T07",
+      "covering_record": "stage-3 independent review (my engine), sha256 fa52e8ce0a6e8f21803e39dfb3e15d96c98642a3bd7011cc31c1a4678ae0b20c",
+      "covering_graphs": [
+       "D5318"
+      ],
+      "independent_value": true
+     }
+    ],
+    "computed_here": false,
+    "direct_comparison": null,
+    "status": "factor-covered",
+    "pass_fail": "pass"
+   },
+   {
+    "graph": "D5376",
+    "batch": "A",
+    "factors": [
+     "T13",
+     "T18"
+    ],
+    "factor_coverage": [
+     {
+      "factor": "T18",
+      "covering_record": "this record",
+      "covering_graph": "D5171",
+      "independent_value": true
+     },
+     {
+      "factor": "T13",
+      "covering_record": "stage-3 independent review (my engine), sha256 fa52e8ce0a6e8f21803e39dfb3e15d96c98642a3bd7011cc31c1a4678ae0b20c",
+      "covering_graphs": [
+       "D4972",
+       "D5561"
+      ],
+      "independent_value": true
+     }
+    ],
+    "computed_here": false,
+    "direct_comparison": null,
+    "status": "factor-covered",
+    "pass_fail": "pass"
+   },
+   {
+    "graph": "D5432",
+    "batch": "A",
+    "factors": [
+     "T06",
+     "T18"
+    ],
+    "factor_coverage": [
+     {
+      "factor": "T18",
+      "covering_record": "this record",
+      "covering_graph": "D5171",
+      "independent_value": true
+     },
+     {
+      "factor": "T06",
+      "covering_record": "stage-3 independent review (my engine), sha256 fa52e8ce0a6e8f21803e39dfb3e15d96c98642a3bd7011cc31c1a4678ae0b20c",
+      "covering_graphs": [
+       "D5252",
+       "D5393",
+       "D5393",
+       "D5561"
+      ],
+      "independent_value": true
+     }
+    ],
+    "computed_here": false,
+    "direct_comparison": null,
+    "status": "factor-covered",
+    "pass_fail": "pass"
+   },
+   {
+    "graph": "D5439",
+    "batch": "A2",
+    "factors": [
+     "T36",
+     "T05"
+    ],
+    "factor_coverage": [
+     {
+      "factor": "T36",
+      "covering_record": "this record",
+      "covering_graph": "D4926",
+      "independent_value": true
+     },
+     {
+      "factor": "T05",
+      "covering_record": "not in my stage-3 sample; covered per the coordinator brief (other factors of the 30 have independent values). Not verified in this record",
+      "covering_graphs": [],
+      "independent_value": true,
+      "verified_here": false
+     }
+    ],
+    "computed_here": false,
+    "direct_comparison": null,
+    "status": "factor-covered",
+    "pass_fail": "pass"
+   },
+   {
+    "graph": "D5443",
+    "batch": "A2",
+    "factors": [
+     "T35",
+     "T05"
+    ],
+    "factor_coverage": [
+     {
+      "factor": "T35",
+      "covering_record": "this record",
+      "covering_graph": "D4982",
+      "independent_value": true
+     },
+     {
+      "factor": "T05",
+      "covering_record": "not in my stage-3 sample; covered per the coordinator brief (other factors of the 30 have independent values). Not verified in this record",
+      "covering_graphs": [],
+      "independent_value": true,
+      "verified_here": false
+     }
+    ],
+    "computed_here": false,
+    "direct_comparison": null,
+    "status": "factor-covered",
+    "pass_fail": "pass"
+   },
+   {
+    "graph": "D5471",
+    "batch": "A",
+    "factors": [
+     "T03",
+     "T25"
+    ],
+    "factor_coverage": [
+     {
+      "factor": "T25",
+      "covering_record": "this record",
+      "covering_graph": "D5233",
+      "independent_value": true
+     },
+     {
+      "factor": "T03",
+      "covering_record": "stage-3 independent review (my engine), sha256 fa52e8ce0a6e8f21803e39dfb3e15d96c98642a3bd7011cc31c1a4678ae0b20c",
+      "covering_graphs": [
+       "D4978",
+       "D4981",
+       "D4992",
+       "D5351"
+      ],
+      "independent_value": true
+     }
+    ],
+    "computed_here": false,
+    "direct_comparison": null,
+    "status": "factor-covered",
+    "pass_fail": "pass"
+   },
+   {
+    "graph": "D5511",
+    "batch": "A",
+    "factors": [
+     "T25",
+     "T05"
+    ],
+    "factor_coverage": [
+     {
+      "factor": "T25",
+      "covering_record": "this record",
+      "covering_graph": "D5233",
+      "independent_value": true
+     },
+     {
+      "factor": "T05",
+      "covering_record": "not in my stage-3 sample; covered per the coordinator brief (other factors of the 30 have independent values). Not verified in this record",
+      "covering_graphs": [],
+      "independent_value": true,
+      "verified_here": false
+     }
+    ],
+    "computed_here": false,
+    "direct_comparison": null,
+    "status": "factor-covered",
+    "pass_fail": "pass"
+   },
+   {
+    "graph": "D5537",
+    "batch": "A",
+    "factors": [
+     "T01",
+     "T25"
+    ],
+    "factor_coverage": [
+     {
+      "factor": "T25",
+      "covering_record": "this record",
+      "covering_graph": "D5233",
+      "independent_value": true
+     },
+     {
+      "factor": "T01",
+      "covering_record": "stage-3 independent review (my engine), sha256 fa52e8ce0a6e8f21803e39dfb3e15d96c98642a3bd7011cc31c1a4678ae0b20c",
+      "covering_graphs": [
+       "D5179",
+       "D5265"
+      ],
+      "independent_value": true
+     }
+    ],
+    "computed_here": false,
+    "direct_comparison": null,
+    "status": "factor-covered",
+    "pass_fail": "pass"
+   },
+   {
+    "graph": "D5560",
+    "batch": "A2",
+    "factors": [
+     "T54",
+     "T02"
+    ],
+    "factor_coverage": [
+     {
+      "factor": "T54",
+      "covering_record": "this record",
+      "covering_graph": "D4931",
+      "independent_value": true
+     },
+     {
+      "factor": "T02",
+      "covering_record": "stage-3 independent review (my engine), sha256 fa52e8ce0a6e8f21803e39dfb3e15d96c98642a3bd7011cc31c1a4678ae0b20c",
+      "covering_graphs": [
+       "D2785"
+      ],
+      "independent_value": true
+     }
+    ],
+    "computed_here": false,
+    "direct_comparison": null,
+    "status": "factor-covered",
+    "pass_fail": "pass"
+   },
+   {
+    "graph": "D5592",
+    "batch": "A",
+    "factors": [
+     "T13",
+     "T26"
+    ],
+    "factor_coverage": [
+     {
+      "factor": "T26",
+      "covering_record": "this record",
+      "covering_graph": "D5158",
+      "independent_value": true
+     },
+     {
+      "factor": "T13",
+      "covering_record": "stage-3 independent review (my engine), sha256 fa52e8ce0a6e8f21803e39dfb3e15d96c98642a3bd7011cc31c1a4678ae0b20c",
+      "covering_graphs": [
+       "D4972",
+       "D5561"
+      ],
+      "independent_value": true
+     }
+    ],
+    "computed_here": false,
+    "direct_comparison": null,
+    "status": "factor-covered",
+    "pass_fail": "pass"
+   },
+   {
+    "graph": "D5602",
+    "batch": "A",
+    "factors": [
+     "T24",
+     "T02"
+    ],
+    "factor_coverage": [
+     {
+      "factor": "T24",
+      "covering_record": "this record",
+      "covering_graph": "D5083",
+      "independent_value": true
+     },
+     {
+      "factor": "T02",
+      "covering_record": "stage-3 independent review (my engine), sha256 fa52e8ce0a6e8f21803e39dfb3e15d96c98642a3bd7011cc31c1a4678ae0b20c",
+      "covering_graphs": [
+       "D2785"
+      ],
+      "independent_value": true
+     }
+    ],
+    "computed_here": false,
+    "direct_comparison": null,
+    "status": "factor-covered",
+    "pass_fail": "pass"
+   },
+   {
+    "graph": "D5618",
+    "batch": "A",
+    "factors": [
+     "T15",
+     "T24"
+    ],
+    "factor_coverage": [
+     {
+      "factor": "T24",
+      "covering_record": "this record",
+      "covering_graph": "D5083",
+      "independent_value": true
+     },
+     {
+      "factor": "T15",
+      "covering_record": "stage-3 independent review (my engine), sha256 fa52e8ce0a6e8f21803e39dfb3e15d96c98642a3bd7011cc31c1a4678ae0b20c",
+      "covering_graphs": [
+       "D5498"
+      ],
+      "independent_value": true
+     }
+    ],
+    "computed_here": false,
+    "direct_comparison": null,
+    "status": "factor-covered",
+    "pass_fail": "pass"
+   },
+   {
+    "graph": "D5631",
+    "batch": "A",
+    "factors": [
+     "T26",
+     "T02"
+    ],
+    "factor_coverage": [
+     {
+      "factor": "T26",
+      "covering_record": "this record",
+      "covering_graph": "D5158",
+      "independent_value": true
+     },
+     {
+      "factor": "T02",
+      "covering_record": "stage-3 independent review (my engine), sha256 fa52e8ce0a6e8f21803e39dfb3e15d96c98642a3bd7011cc31c1a4678ae0b20c",
+      "covering_graphs": [
+       "D2785"
+      ],
+      "independent_value": true
+     }
+    ],
+    "computed_here": false,
+    "direct_comparison": null,
+    "status": "factor-covered",
+    "pass_fail": "pass"
+   },
+   {
+    "graph": "D5657",
+    "batch": "A",
+    "factors": [
+     "T06",
+     "T26"
+    ],
+    "factor_coverage": [
+     {
+      "factor": "T26",
+      "covering_record": "this record",
+      "covering_graph": "D5158",
+      "independent_value": true
+     },
+     {
+      "factor": "T06",
+      "covering_record": "stage-3 independent review (my engine), sha256 fa52e8ce0a6e8f21803e39dfb3e15d96c98642a3bd7011cc31c1a4678ae0b20c",
+      "covering_graphs": [
+       "D5252",
+       "D5393",
+       "D5393",
+       "D5561"
+      ],
+      "independent_value": true
+     }
+    ],
+    "computed_here": false,
+    "direct_comparison": null,
+    "status": "factor-covered",
+    "pass_fail": "pass"
+   },
+   {
+    "graph": "D5671",
+    "batch": "A",
+    "factors": [
+     "T08",
+     "T24"
+    ],
+    "factor_coverage": [
+     {
+      "factor": "T24",
+      "covering_record": "this record",
+      "covering_graph": "D5083",
+      "independent_value": true
+     },
+     {
+      "factor": "T08",
+      "covering_record": "stage-3 independent review (my engine), sha256 fa52e8ce0a6e8f21803e39dfb3e15d96c98642a3bd7011cc31c1a4678ae0b20c",
+      "covering_graphs": [
+       "D5026"
+      ],
+      "independent_value": true
+     }
+    ],
+    "computed_here": false,
+    "direct_comparison": null,
+    "status": "factor-covered",
+    "pass_fail": "pass"
+   }
+  ],
+  "method": "own engine (unchanged copies of the stage-3 review code: src/gg.py, fac.py, assemble.py, engine.py, alg.py; grids evidence/grids.json c/n/l); public routes and events of the working tree read as in stage 3; the producer values read only from <private directory> (no the producer code imported or run)",
+  "costs": {
+   "rusage_cpu_s": 1200.632624,
+   "rusage_cpu_h": 0.33350906222222226,
+   "n_runs": 91,
+   "budget_cpu_h": 2.0,
+   "log": "logs/costs.jsonl",
+   "note": "runs pinned to cores 252-259 (taskset), RAYON/OMP_NUM_THREADS=8; small read-only inspections outside rusage"
+  },
+  "evidence_sha256": {
+   "prereg/SELECTION.md": "21548ae54cd3a96cadc266f19b985269c5198b5bcbf884659ebd877ad9c7d9e9",
+   "prereg/selection.json": "1d360730ef9cfc187ecbc684e60d6d21ed8d6d5f8b62aa5443483573c01910d7",
+   "prereg/SELECTION-final.sha256": "3b065ec11bd60f662902a35e3d1b42857989d6d01c2cb2533ffef3c9c0e4d281",
+   "evidence/cover.json": "bf41b7e16b935e8243c249188b04eb91e9fe3ed31a8db6e7c507e82b31120147",
+   "evidence/grids.json": "f38c3a96f3b974ae05fffda6c7dfae75d00d4c2474c5f060632e8a7598086e06",
+   "src/cover.py": "174f1a2c1e078fd616b6827dbb9a015486ce1321aa1397eee93d249559057b3b",
+   "src/select.py": "d17f417429bfe7a7f8892240fdb4abef6459d90b3ed0763eeff34cb5005fffd7",
+   "src/gg.py": "1f5c19cf9a811f71fdc8ab6a25cd36b1298e8f1ec0aa46ef70835ad4926e02f7",
+   "src/fac.py": "640b0f9435a3a0c01dd0e6aca30460237b7e4e5527bfc4d52591193cc494350f",
+   "src/assemble.py": "9f028b12038a6c01d9c9ac0ceb21f3ac8e5204f2a6a855f4b2f4297019f2684d",
+   "src/engine.py": "651ba576ef48870c4e044ed66b152a65e39393478938eff3c3487ddfe3aec1d8",
+   "src/alg.py": "0c0aef4cbfe9a5adff0b4a26ec1afd8313efe4298585995d33e7eb2b036b7380"
+  }
+ }
+}

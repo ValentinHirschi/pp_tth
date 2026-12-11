@@ -1,0 +1,106 @@
+{
+ "schema": "gg-nl0-one-loop-products-stage3-batchA-A2/review-addendum/1",
+ "date": "2026-12-11",
+ "reviewer_line": "Claude Opus 5.5 (independent account)",
+ "fresh_context": false,
+ "fresh_context_note": "both records state they were not written in a fresh context (same session as the stage-3 review)",
+ "records": {
+  "factor_coverage": {
+   "name": "gg-nl0-stage3-factor-coverage-independent.json",
+   "sha256": "183d121f7e56e6d599760ae9c056f8786caba88f7fe6a45fbe2d493a90de768f",
+   "body_sha256": "0515a49625212edc6a5aa377a09effdf9af0b9f42384d8fdbb704869035cb360",
+   "public_form": "extract (factor-coverage/extract.json) + byte-exact selection file and values",
+   "counts": {
+    "graphs": 30,
+    "factor_covered": 30,
+    "not_covered": 0,
+    "chosen": 11,
+    "chosen_pass": 11
+   }
+  },
+  "sign_audit": {
+   "name": "one-loop-products-gtg-sign-audit.json",
+   "sha256": "4580b8e29f23100ac85f3bd170dfb75dd04dcfbf1a532460324b416f5638de7c",
+   "body_sha256": "69b663dbb8585742cb476cc11a3ca5faad58b8e129d2666a6c9e085237f700d7",
+   "public_form": "extract (sign-audit/extract.json)",
+   "counts": {
+    "in_scope": 124,
+    "sign agrees": 109,
+    "flipped": 0,
+    "not checked": 15
+   }
+  }
+ },
+ "pre_registration": {
+  "selection_rule": {
+   "file": "factor-coverage/SELECTION.redacted.md",
+   "original_sha256": "21548ae54cd3a96cadc266f19b985269c5198b5bcbf884659ebd877ad9c7d9e9",
+   "note": "the rule as registered, passed through the redaction rule (its original names the reviewer's account and private directories); the original's sha256 is the one the record cites"
+  },
+  "selection": {
+   "file": "factor-coverage/selection.json",
+   "sha256": "1d360730ef9cfc187ecbc684e60d6d21ed8d6d5f8b62aa5443483573c01910d7",
+   "note": "byte-exact; the sha256 the record cites"
+  }
+ },
+ "independent_values": {
+  "files": "factor-coverage/values/<event>/<graph>.json",
+  "graphs": [
+   "D4926",
+   "D4929",
+   "D4931",
+   "D4953",
+   "D4954",
+   "D4976",
+   "D4982",
+   "D5083",
+   "D5158",
+   "D5171",
+   "D5233"
+  ],
+  "factor_of_each": {
+   "D5171": "T18",
+   "D5083": "T24",
+   "D5233": "T25",
+   "D5158": "T26",
+   "D4976": "T31",
+   "D4929": "T33",
+   "D4982": "T35",
+   "D4926": "T36",
+   "D4954": "T37",
+   "D4953": "T38",
+   "D4931": "T54"
+  },
+  "note": "byte-exact copies of the reviewer's per-graph value files (8 blocks x eps^-4..eps^1, with e_mine); the record does not hash them one by one; the verifier recomputes the record's comparison from them and the released values"
+ },
+ "T05_note": "T05, the other factor of D5439, D5443 and D5511, is covered by D3269 (T05 x T21), which is in the stage-3 review's pre-registered A3 sample (seed 20261214) and passes its criterion C2 at both events (stage-3 review record sha256 fa52e8ce0a6e8f21803e39dfb3e15d96c98642a3bd7011cc31c1a4678ae0b20c). The coverage record itself says T05 rests on the coordinator's brief and is not verified there. D3269 is an A3 graph and stays withheld; no A3 value is shipped here.",
+ "A3": "withheld; no A3 value from any source is in this addendum",
+ "files_sha256": {
+  "factor-coverage/SELECTION.redacted.md": "f5b45ac321e37fee5e266dabaa3d4aa24c29778423feee704a7578919e45a4e3",
+  "factor-coverage/extract.json": "8aa70bbb6a6c6cc71ae46c2af54f30d0ec43d3330b502df8d9730812b2b4bbbe",
+  "factor-coverage/selection.json": "1d360730ef9cfc187ecbc684e60d6d21ed8d6d5f8b62aa5443483573c01910d7",
+  "factor-coverage/values/1TeV/D4926.json": "3cf937cb234c3a7e0a27e995dbb3ec2955205d08dae86b68a72d0bb9bc82a963",
+  "factor-coverage/values/1TeV/D4929.json": "761d2d7af7c09f35f1f57ee60504b3a0d9a481f6e4cb0fa5bacefd5fd390083c",
+  "factor-coverage/values/1TeV/D4931.json": "6d79f6e3d1f9aec4e96b9c7ff1a7cf7d5ff85d8fd2e1898700e5a459b3f054c0",
+  "factor-coverage/values/1TeV/D4953.json": "07255597d257c9e26873ff20800160bb42abc234ae292e617531ae227a505f93",
+  "factor-coverage/values/1TeV/D4954.json": "7ca1d61d2b2ee102c5bb4691c8574539ddd15bfbb283928cf01037f5f8186096",
+  "factor-coverage/values/1TeV/D4976.json": "11f20b8db7ea6bd3ed33e46fff61d4e21589b9e0ba5388c1f3f9b4e4b4af80cd",
+  "factor-coverage/values/1TeV/D4982.json": "6bc1561be50396339a6bb923974cec90e1814ab332b72f482d301fd5800e796b",
+  "factor-coverage/values/1TeV/D5083.json": "0782acb1178c6cd922a62d5ef0f3304493770ed47f4f733ce439616b99ddc622",
+  "factor-coverage/values/1TeV/D5158.json": "803b72e3c627fcaa4e32d461b4b18e9db00f8f874825cc13953d04ddcdd2260c",
+  "factor-coverage/values/1TeV/D5171.json": "5aa3e9c5c1a6a5d77add7c38cd13950e856ec5fd0c9e00ec4dd410e1072ef59f",
+  "factor-coverage/values/1TeV/D5233.json": "d015f1f2c114435b8f3e4fe482b8aeede17e9e24b9ad64b906dff44d58d2009f",
+  "factor-coverage/values/archived/D4926.json": "696e644c29fa59e3885da73624f53539b576a22a215456b1f331834bbaf158d5",
+  "factor-coverage/values/archived/D4929.json": "a664d7bdf3801e609c55d3c3c6e3863e6fd7275820ff7e5cd57760293bf31221",
+  "factor-coverage/values/archived/D4931.json": "c885343ba1bf5bac0db9eda8aad323b50763a1a5853059afe1970bd2daceecaa",
+  "factor-coverage/values/archived/D4953.json": "c7d4c4ae58d1333e2a548fbb8bb31484c95b230acda0c1d44047429b215357cc",
+  "factor-coverage/values/archived/D4954.json": "1fd49a9bdc4fd33df8551b2d608bbd856d6ea2bfe621274ca110d79bb58aad46",
+  "factor-coverage/values/archived/D4976.json": "2595bfaccfe63250843622c48479336d33c524c3be55cb1aaed8a59a58cc89ee",
+  "factor-coverage/values/archived/D4982.json": "6ad7879804a9691cff689798e6a41236131228dc01cfc1fa975fd8a5056928aa",
+  "factor-coverage/values/archived/D5083.json": "836f5e5887cfb1f67b1b77cff0e5d16a2e227451e14369a473a8357741489354",
+  "factor-coverage/values/archived/D5158.json": "4325524e5a804b89e91146cf752a33e958f1b2f2d84f5d0ea19fe7bdd09d7b98",
+  "factor-coverage/values/archived/D5171.json": "ac93f2efcb9dcc950c4129200283975a778b28a77db6a998aa4e6a1b9200abb9",
+  "factor-coverage/values/archived/D5233.json": "2e34b53dfb2292dcf91bc086e6c0e12f996039a29d22f0d2e5bd44253154007b",
+  "sign-audit/extract.json": "472ecf9266aa7e668b54ccb5530ae85db4b8621cdd68689062bec3b488105cea"
+ }
+}

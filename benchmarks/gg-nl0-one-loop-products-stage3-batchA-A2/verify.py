@@ -27,9 +27,14 @@ Checks (all from the shipped fixtures and one pinned public file of this reposit
   disclosures        the F2 hash list (187 cited files, 8 changed, frozen copies only where unchanged); flags
   hygiene            no private path, account label or e-mail in any package file (frozen files decompressed)
   readme             every graph name and every required statement appears in README.md
+  review_addendum    review/addendum-20261211: every file has the sha256 its index lists, no unlisted file; the two
+                     extracts name the full records by the pinned sha256; the selection file is the one the coverage
+                     record cites; the 30 graphs are released graphs, all factor-covered; the sign-audit table counts
+                     124 = 109 agree + 0 flipped + 15 not checked; the 11 chosen graphs' independent values, compared
+                     with the released values under the stage-3 rule, pass and reproduce the record's max |diff|/T
 Negative controls (in memory; each must make its named check fail, and only for the stated reason):
   corrupt_one_value, flip_sign_of_one_released_graph, alter_one_u, drop_one_label, wrong_mt_at_1TeV,
-  add_an_A3_graph, alter_one_frozen_byte
+  add_an_A3_graph, alter_one_frozen_byte, alter_one_addendum_byte
 """
 import argparse
 import cmath
@@ -54,6 +59,10 @@ RECORDS = {"batchA": "2dc7d34ba25c57e98cf5940191c341dc092f5fc430dcad8fb128bd3302
            "batchA2": "154444d21eea5281b73f37b040af36cd78b713f7ec52a1ac5f6d1119b4c23ea8",
            "batchA2-supplement": "fdbf481cebbfaa2e7503eb3033d4eff77e74a68708fca8ee5519c8a920478c4d"}
 REVIEW_SHA = "fa52e8ce0a6e8f21803e39dfb3e15d96c98642a3bd7011cc31c1a4678ae0b20c"
+ADDENDUM = "review/addendum-20261211"
+ADDENDUM_RECORDS = {"factor_coverage": "183d121f7e56e6d599760ae9c056f8786caba88f7fe6a45fbe2d493a90de768f",
+                    "sign_audit": "4580b8e29f23100ac85f3bd170dfb75dd04dcfbf1a532460324b416f5638de7c"}
+ADDENDUM_SELECTION = "1d360730ef9cfc187ecbc684e60d6d21ed8d6d5f8b62aa5443483573c01910d7"
 A3 = ["D2903", "D2907", "D2999", "D3005", "D3020", "D3040", "D3045", "D3059", "D3167", "D3171", "D3263", "D3269", "D3284",
       "D3304", "D3309", "D3323"]
 DRIFT = ["logs/EVENTS.log", "logs/costs.jsonl", "out/L/summary-archived-L.json", "src/a3_prep.py", "src/make_batch.py",
@@ -363,6 +372,66 @@ def check_independent_sample(ctx, out, vals=None):
     return keys
 
 
+def check_review_addendum(ctx, out, files=None):
+    base = HERE / ADDENDUM
+    if files is None:
+        files = {str(p.relative_to(base)): p.read_bytes() for p in sorted(base.rglob("*")) if p.is_file()}
+    idx = json.loads(files["index.json"])
+    bad = [("sha256", k) for k, h in idx["files_sha256"].items() if k not in files or sha(files[k]) != h]
+    bad += [("unlisted", k) for k in sorted(set(files) - set(idx["files_sha256"]) - {"index.json"})]
+    if bad:
+        out["review_addendum"] = {"pass": False, "compared": len(idx["files_sha256"]), "measured": {"failures": bad}}
+        return bad
+    cov = json.loads(files["factor-coverage/extract.json"])
+    sig = json.loads(files["sign-audit/extract.json"])
+    for key, ext in (("factor_coverage", cov), ("sign_audit", sig)):
+        if not (idx["records"][key]["sha256"] == ext["source_record"]["sha256"] == ADDENDUM_RECORDS[key]):
+            bad.append(("record pin", key))
+    cb, sb = cov["body"], sig["body"]
+    if sha(files["factor-coverage/selection.json"]) != ADDENDUM_SELECTION or cb["selection_rule"]["selection_sha256"] != ADDENDUM_SELECTION:
+        bad.append(("selection pin",))
+    if idx["reviewer_line"] != "Claude Opus 5.5 (independent account)" or idx["fresh_context"] is not False:
+        bad.append(("reviewer line",))
+    rel = {r["graph"] for r in ctx.table["graphs"]}
+    pg = cb["per_graph"]
+    if len(pg) != 30 or any(g["graph"] not in rel or g["status"] != "factor-covered" for g in pg) or cb["counts"]["factor_covered"] != 30:
+        bad.append(("coverage table",))
+    signs = [g["sign"] for g in sb["per_graph"]]
+    c = sb["counts"]
+    if not (len(signs) == c["in_scope"] == 124 and signs.count("sign agrees") == c["sign agrees"] == 109
+            and c["flipped"] == 0 == signs.count("flipped") and signs.count("not checked") == c["not checked"] == 15):
+        bad.append(("sign-audit counts",))
+    n, worst = 0, 0.0
+    chosen = cb["selection_rule"]["chosen"]
+    if len(chosen) != 11 or set(chosen.values()) != set(cb["comparison_chosen"]):
+        bad.append(("chosen set",))
+    for f, g in sorted(chosen.items()):
+        b = ctx.rows[g]["batch"]
+        for ev in EVENTS:
+            S = json.loads(files[f"factor-coverage/values/{ev}/{g}.json"])
+            E = ctx.vals[b][g]["events"][ev]
+            mx = 0.0
+            for bk in BLOCKS:
+                B = E["blocks"][bk]
+                G = max(math.hypot(*v) for v in B["value"])
+                for i, o in enumerate(range(-4, 2)):
+                    mine = S["blocks"][bk][str(o)]
+                    T = max(3 * B["u"][i], 3 * S["e_mine"][bk][str(o)], 1e-12 * G)
+                    for cc in (0, 1):
+                        n += 1
+                        mx = max(mx, abs(mine[cc] - B["value"][i][cc]) / T)
+            rec = cb["comparison_chosen"][g]["events"][ev]["max_diff_over_T"]
+            worst = max(worst, mx)
+            if mx > 1 or abs(mx - rec) > 1e-6 * max(rec, 1e-300) or not cb["comparison_chosen"][g]["pass_"]:
+                bad.append(("chosen comparison", g, ev, mx, rec))
+    out["review_addendum"] = {"pass": not bad, "compared": n,
+                              "measured": {"files": len(idx["files_sha256"]), "coverage_graphs": len(pg), "chosen": len(chosen),
+                                           "chosen_max_diff_over_T": float("%.4g" % worst),
+                                           "sign_audit": {k: c[k] for k in ("in_scope", "sign agrees", "flipped", "not checked")},
+                                           "failures": [list(map(str, x)) for x in bad]}}
+    return bad
+
+
 def check_disclosures(ctx, out):
     d = ctx.disc
     F2 = d["provenance_F2"]
@@ -474,6 +543,15 @@ def controls(ctx):
     bp = check_pins(ctx, {}, fr)
     out["alter_one_frozen_byte"] = {"target": rel, "check_that_must_fail": "pins, for that file only", "failures": bp,
                                     "failed_for_stated_reason": bp == [rel]}
+    # 8 one byte added to an addendum file (an independent value file of the coverage review)
+    base = HERE / ADDENDUM
+    files = {str(p.relative_to(base)): p.read_bytes() for p in sorted(base.rglob("*")) if p.is_file()}
+    rel = "factor-coverage/values/archived/D4926.json"
+    files[rel] = files[rel] + b" "
+    ba = check_review_addendum(ctx, {}, files)
+    out["alter_one_addendum_byte"] = {"target": ADDENDUM + "/" + rel, "change": "one trailing byte added (the JSON still parses)",
+                                      "check_that_must_fail": "review_addendum, for that file's sha256 only", "failures": [list(x) for x in ba],
+                                      "failed_for_stated_reason": ba == [("sha256", rel)]}
     return out
 
 
@@ -494,6 +572,7 @@ def run():
     check_disclosures(ctx, out)
     check_hygiene(ctx, out)
     check_readme(ctx, out)
+    check_review_addendum(ctx, out)
     ctl = controls(ctx)
     return {"schema": "gg-nl0-one-loop-products-stage3-batchA-A2/results/1",
             "package": "GG-NL0 one-loop products, stage 3, batches A (84) and A2 (24); A3 withheld",

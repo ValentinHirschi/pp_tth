@@ -5,7 +5,7 @@ Per-graph values of 108 two-loop graphs of g g → t t̄ H with no light-quark l
 **Batch A3 (16 graphs) is withheld; this package holds no A3 value, neither the producer's nor the reviewer's.** Batch B (78 graphs) is not part of this release.
 
 ```bash
-python3 -B -I benchmarks/gg-nl0-one-loop-products-stage3-batchA-A2/verify.py     # 13 checks, 7 negative controls, about a second
+python3 -B -I benchmarks/gg-nl0-one-loop-products-stage3-batchA-A2/verify.py     # 14 checks, 8 negative controls, a few seconds
 ```
 
 It needs Python 3.8+ and nothing else. It reads this directory and one public file of the repository (the stage-2 events, pinned by sha256). Exit code 0 means every check passed, every negative control failed as required, and `results.json` was regenerated identically.
@@ -19,7 +19,7 @@ It needs Python 3.8+ and nothing else. It reads this directory and one public fi
    - **two-route-only at eps^0, eps^1** (40 batch-A graphs): at graph orders ε⁰, ε¹ the value rests on the producer's routes A and B only, and both use the producer's numerator and assembly. The NinjaRS library check (D1) covers graph orders ≤ ε⁻¹.
    - **producer criterion D3 missed its threshold at 1 TeV** (D2721, D2766; factor T44): the shared q q̄ block check missed at 1 TeV, ε⁰ (1.1×) and ε¹ (1.9×). The residual is the producer's route-A quadrature at 1 TeV and is inside u; criterion C passes.
    - **u inflated by route-B box non-convergence** (14 A2 graph/event pairs, exactly those with max|A − B| / max|f_G| > 1e-9, up to 9.7 × 10⁻³). Route B's box integrals did not converge; route A agrees with the NinjaRS box factors to ≤ 2 × 10⁻⁹ at factor ε⁰, and the producer's route-B scalar boxes miss the oneloopmaster library exactly where its tensor boxes missed NinjaRS. The producer's u is kept: the tighter u the review discussed was **not adopted**.
-5. **Independence.** Routes A, B, P, B-sub and the NinjaRS check D1 all share the producer's numerator and assembly, so none of them can see an error common to those, such as an overall sign. The reviewer's own route is independent (own numerators, colour, Born and assembly). Its pre-registered sample, 10 A graphs and 7 A2 graphs at both events, ships in `fixtures/independent-sample.json.gz` as a supplementary check, with the post-comparison change log. Every sampled entry agrees with the released value within T = max(3u, 3e_mine, 10⁻¹² G); the largest difference is 1.8 × 10⁻¹⁰ G (A) and 3.7 × 10⁻⁹ G (A2), G being the block maximum. **Only these 17 graphs are checked in sign**; for the other 91, no check here could see an overall sign.
+5. **Independence.** Routes A, B, P, B-sub and the NinjaRS check D1 all share the producer's numerator and assembly, so none of them can see an error common to those, such as an overall sign. The reviewer's own route is independent (own numerators, colour, Born and assembly). Its pre-registered sample, 10 A graphs and 7 A2 graphs at both events, ships in `fixtures/independent-sample.json.gz` as a supplementary check, with the post-comparison change log. Every sampled entry agrees with the released value within T = max(3u, 3e_mine, 10⁻¹² G); the largest difference is 1.8 × 10⁻¹⁰ G (A) and 3.7 × 10⁻⁹ G (A2), G being the block maximum. **Only these 17 graphs are checked in sign**; for the other 91, no check here could see an overall sign. The review addendum (below) adds 11 more graphs with independent values.
 
 ## Withheld: batch A3
 
@@ -41,6 +41,22 @@ By **Claude Opus 5.5 (independent account), fresh context** (record sha256 fa52e
 | C6 relations | PASS: exp = exp(2γ_E ε) × raw, μ scaling, Born calibration |
 
 Release table (binding): A 42 release, 42 release with label; A2 10 release, 14 release with label; A3 16 withheld.
+
+## Review addendum (2026-12-11)
+
+[`review/addendum-20261211/`](review/addendum-20261211/index.json) publishes two later records by the same reviewer. The reviewer line is **Claude Opus 5.5 (independent account)**. Both records state that they were **not written in a fresh context**: the session also wrote the stage-3 review. A3 stays withheld, and the addendum holds no A3 value from any source.
+
+**1. Factor coverage of 30 released graphs** (record sha256 183d121f…). Thirty A and A2 graphs each contain one one-loop factor (T18, T24–T26, T31, T33, T35–T38, T54) that had no independent value. The reviewer pre-registered a selection rule before computing anything: one graph per factor, so 11 graphs; prefer a graph whose other factor already has an own-engine value; break ties on the lowest id. It then computed those 11 graphs with its own engine at both events.
+- `factor-coverage/SELECTION.redacted.md`: the selection rule. The original's sha256 is 21548ae5…, the hash the record cites; the shipped copy has the account name and private directories redacted.
+- `factor-coverage/selection.json`: the selection file, byte-exact (sha256 1d360730…).
+- `factor-coverage/values/<event>/<graph>.json`: the reviewer's own values of the 11 chosen graphs (D4926, D4929, D4931, D4953, D4954, D4976, D4982, D5083, D5158, D5171, D5233), byte-exact, with e_mine.
+- `factor-coverage/extract.json`: the record's whole body, with the per-graph coverage table for the 30 graphs, redacted.
+
+All 11 pass the stage-3 rule at both events (T = max(3u, 3e_mine, 10⁻¹² G)), and the verifier recomputes the comparison from the shipped files. All 30 graphs are factor-covered. **T05**, the other factor of D5439, D5443 and D5511, is covered by D3269 (T05 × T21). D3269 is in the stage-3 review's pre-registered A3 sample (seed 20261214) and passes C2 at both events. The coverage record itself says T05 rests on the coordinator's brief and is not verified there. D3269 is an A3 graph and stays withheld.
+
+**2. Sign audit of every public graph with a [gtg]-type ggg vertex** (record sha256 4580b8e2…; `sign-audit/extract.json`). Of the 124 graphs in scope, 109 agree in sign, **0 are flipped** and 15 are not checked, with a reason per graph in the per-graph public table. The extract also carries the 6 exact zeros and the 36 graphs outside the definition. Localisation: the public `routes.py` is orientation-invariant, because the ggg Lorentz vertex and f^abc take their legs in the same order, so V·f does not change under a permutation of the legs. The A3 flip came from the producer's private factor-reuse key. That key sorted the ggg attachments, so the factor of the first graph per key was reused with the colour of the current graph, giving −1 when the [gtg] leg parities differ. This rule predicts the 16 A3 outcomes 16/16. No per-graph A3 entry is shipped.
+
+**Extract and redaction rules.** Each extract states its rule and the full record's sha256. The coverage extract keeps the whole body. The sign-audit extract keeps a fixed field selection. In both, every string passes through a fixed redaction: private paths and worker directories become placeholders, and account labels become roles ("the producer", "the reviewer"). The verifier's `review_addendum` check compares every addendum file with the sha256 in `index.json`, and the negative control `alter_one_addendum_byte` must fail it.
 
 ## Flags
 
@@ -186,4 +202,5 @@ Stable ids, cells and labels are in `fixtures/release-table.json`. All 108 graph
 | `costs.json` | producer and review costs (CPU-h, from rusage) |
 | `catalogue-entry.json` | source rows for the dashboard steward |
 | `verify.py`, `results.json` | standard-library verifier and its regenerated output |
+| `review/addendum-20261211/` | review addendum: factor coverage of 30 graphs (selection rule and file, 11 graphs' independent values, extract) and the [gtg] sign audit (extract); `index.json` lists every file's sha256 |
 | `MANIFEST.sha256` | sha256 of every package file except `results.json` |

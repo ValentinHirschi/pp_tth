@@ -1,0 +1,2296 @@
+{
+ "schema": "gg-nl0-one-loop-products-stage3-batchA-A2/review-addendum-extract/1",
+ "source_record": {
+  "name": "one-loop-products-gtg-sign-audit.json",
+  "sha256": "4580b8e29f23100ac85f3bd170dfb75dd04dcfbf1a532460324b416f5638de7c",
+  "body_sha256": "69b663dbb8585742cb476cc11a3ca5faad58b8e129d2666a6c9e085237f700d7"
+ },
+ "extract_rule": [
+  "kept whole: schema, title, written_utc, reviewer, public_state, counts, FAILURES_AND_FINDINGS_FIRST, definition_and_rule, prereg_sha256_final, exact_zeros, out_of_definition, independence, own_engine_calibration_and_controls, evidence_sha256",
+  "per_graph: per graph only graph, stable_id, cell, family, packages, released_by, release_commit, uses_routes_py, sign, not_checked_reason (where present), basis.kind and basis.reviewer_independent",
+  "localisation_routes_py: public_routes_py kept whole; of the private producer file only its sha256 and the 'mechanism' statement (its code lines are not shipped); of a3_prediction only rule, n_correct and n (no per-graph A3 entry)",
+  "dropped: costs, hygiene (operational)",
+  "then every string passed through the redaction rule"
+ ],
+ "redaction_rule": [
+  "a path under a private file-system root or under the campaign's checks directory -> '<private path>'",
+  "a directory name ending in a hyphen and an 8-character run suffix of letters and digits (a private worker directory), with any path continuation -> '<private directory>'",
+  "the account name after the model name (' on ' + account name), and any other account name -> removed",
+  "the producer's two-letter account label -> 'the producer' (possessive: 'the producer's')",
+  "the reviewer's own two-letter account label -> 'the reviewer'; any other two-letter account label -> 'another account'",
+  "the at-sign -> ' at '"
+ ],
+ "reviewer_line": "Claude Opus 5.5 (independent account); the record states it was not written in a fresh context",
+ "body": {
+  "schema": "one-loop-products-gtg-sign-audit/1",
+  "title": "Sign audit of every public graph with a [gtg]-type ggg vertex (pp_tth origin/main f4d00ab)",
+  "written_utc": "2026-12-11T03:54:48Z",
+  "reviewer": "Claude Opus 5.5, independent account (claude-opus-5-5). NOT fresh context: this session continues the one that wrote the gg n_l^0 stage-3 review (fa52e8ce...) and found F1. The requested line \"Claude Opus 5.5, fresh context, independent account\" is therefore true only for the account part.",
+  "public_state": "pp_tth origin/main f4d00ab7e0be10894ade5029a713ac12a07915f2, read with git --no-optional-locks only",
+  "counts": {
+   "in_scope": 124,
+   "sign agrees": 109,
+   "flipped": 0,
+   "not checked": 15,
+   "exact_zeros_not_applicable": 6,
+   "out_of_definition_not_audited": 36
+  },
+  "FAILURES_AND_FINDINGS_FIRST": {
+   "flipped_public_graphs": [],
+   "flipped_summary": "none",
+   "magnitude_disagreements": [],
+   "not_checked": [
+    {
+     "graph": "D0092",
+     "cell": "gg-two_loop_born-0",
+     "packages": [
+      "benchmarks/gg-nl0-one-loop-products-stage2",
+      "benchmarks/gg-pure-gauge-factorised53"
+     ],
+     "release_commit": "d6c3a5b",
+     "reason": "agrees (inferred, hybrid review). The hybrid review combines the reviewer's own current with the producer's route-B colour and gauge side, so it is not independent of the producer assembly; my engine has no massless gauge triangle off the top line, so I did not compute these within the audit"
+    },
+    {
+     "graph": "D0093",
+     "cell": "gg-two_loop_born-0",
+     "packages": [
+      "benchmarks/gg-nl0-one-loop-products-stage2",
+      "benchmarks/gg-pure-gauge-factorised53"
+     ],
+     "release_commit": "d6c3a5b",
+     "reason": "agrees (inferred, hybrid review). The hybrid review combines the reviewer's own current with the producer's route-B colour and gauge side, so it is not independent of the producer assembly; my engine has no massless gauge triangle off the top line, so I did not compute these within the audit"
+    },
+    {
+     "graph": "D0094",
+     "cell": "gg-two_loop_born-0",
+     "packages": [
+      "benchmarks/gg-nl0-one-loop-products-stage2",
+      "benchmarks/gg-pure-gauge-factorised53"
+     ],
+     "release_commit": "d6c3a5b",
+     "reason": "agrees (inferred, hybrid review). The hybrid review combines the reviewer's own current with the producer's route-B colour and gauge side, so it is not independent of the producer assembly; my engine has no massless gauge triangle off the top line, so I did not compute these within the audit"
+    },
+    {
+     "graph": "D0095",
+     "cell": "gg-two_loop_born-0",
+     "packages": [
+      "benchmarks/gg-nl0-one-loop-products-stage2",
+      "benchmarks/gg-pure-gauge-factorised53"
+     ],
+     "release_commit": "d6c3a5b",
+     "reason": "agrees (inferred, hybrid review). The hybrid review combines the reviewer's own current with the producer's route-B colour and gauge side, so it is not independent of the producer assembly; my engine has no massless gauge triangle off the top line, so I did not compute these within the audit"
+    },
+    {
+     "graph": "D0096",
+     "cell": "gg-two_loop_born-0",
+     "packages": [
+      "benchmarks/gg-nl0-one-loop-products-stage2",
+      "benchmarks/gg-pure-gauge-factorised53"
+     ],
+     "release_commit": "d6c3a5b",
+     "reason": "agrees (inferred, hybrid review). The hybrid review combines the reviewer's own current with the producer's route-B colour and gauge side, so it is not independent of the producer assembly; my engine has no massless gauge triangle off the top line, so I did not compute these within the audit"
+    },
+    {
+     "graph": "D0097",
+     "cell": "gg-two_loop_born-0",
+     "packages": [
+      "benchmarks/gg-nl0-one-loop-products-stage2",
+      "benchmarks/gg-pure-gauge-factorised53"
+     ],
+     "release_commit": "d6c3a5b",
+     "reason": "agrees (inferred, hybrid review). The hybrid review combines the reviewer's own current with the producer's route-B colour and gauge side, so it is not independent of the producer assembly; my engine has no massless gauge triangle off the top line, so I did not compute these within the audit"
+    },
+    {
+     "graph": "D0543",
+     "cell": "gg-two_loop_born-0",
+     "packages": [
+      "benchmarks/gg-nl0-one-loop-products-stage2",
+      "benchmarks/gg-pure-gauge-factorised53"
+     ],
+     "release_commit": "d6c3a5b",
+     "reason": "agrees (inferred, hybrid review). The hybrid review combines the reviewer's own current with the producer's route-B colour and gauge side, so it is not independent of the producer assembly; my engine has no massless gauge triangle off the top line, so I did not compute these within the audit"
+    },
+    {
+     "graph": "D0557",
+     "cell": "gg-two_loop_born-0",
+     "packages": [
+      "benchmarks/gg-nl0-one-loop-products-stage2",
+      "benchmarks/gg-pure-gauge-factorised53"
+     ],
+     "release_commit": "d6c3a5b",
+     "reason": "agrees (inferred, hybrid review). The hybrid review combines the reviewer's own current with the producer's route-B colour and gauge side, so it is not independent of the producer assembly; my engine has no massless gauge triangle off the top line, so I did not compute these within the audit"
+    },
+    {
+     "graph": "D0571",
+     "cell": "gg-two_loop_born-0",
+     "packages": [
+      "benchmarks/gg-nl0-one-loop-products-stage2",
+      "benchmarks/gg-pure-gauge-factorised53"
+     ],
+     "release_commit": "d6c3a5b",
+     "reason": "agrees (inferred, hybrid review). The hybrid review combines the reviewer's own current with the producer's route-B colour and gauge side, so it is not independent of the producer assembly; my engine has no massless gauge triangle off the top line, so I did not compute these within the audit"
+    },
+    {
+     "graph": "D145",
+     "cell": "qqbar-two_loop_born-0",
+     "packages": [
+      "benchmarks/qqbar-nl0-one-loop-products38"
+     ],
+     "release_commit": "d79d0b6",
+     "reason": "not checked (engine not applicable)"
+    },
+    {
+     "graph": "D152",
+     "cell": "qqbar-two_loop_born-0",
+     "packages": [
+      "benchmarks/qqbar-nl0-one-loop-products-uv32",
+      "benchmarks/qqbar-nl0-one-loop-products38"
+     ],
+     "release_commit": "9f553ea",
+     "reason": "not checked (engine not applicable)"
+    },
+    {
+     "graph": "D159",
+     "cell": "qqbar-two_loop_born-0",
+     "packages": [
+      "benchmarks/qqbar-nl0-one-loop-products-uv32",
+      "benchmarks/qqbar-nl0-one-loop-products38"
+     ],
+     "release_commit": "9f553ea",
+     "reason": "not checked (engine not applicable)"
+    },
+    {
+     "graph": "D241",
+     "cell": "qqbar-two_loop_born-0",
+     "packages": [
+      "benchmarks/qqbar-nl0-one-loop-products38"
+     ],
+     "release_commit": "d79d0b6",
+     "reason": "not checked (engine not applicable)"
+    },
+    {
+     "graph": "D251",
+     "cell": "qqbar-two_loop_born-0",
+     "packages": [
+      "benchmarks/qqbar-nl0-one-loop-products-uv32",
+      "benchmarks/qqbar-nl0-one-loop-products38"
+     ],
+     "release_commit": "9f553ea",
+     "reason": "not checked (engine not applicable)"
+    },
+    {
+     "graph": "D261",
+     "cell": "qqbar-two_loop_born-0",
+     "packages": [
+      "benchmarks/qqbar-nl0-one-loop-products-uv32",
+      "benchmarks/qqbar-nl0-one-loop-products38"
+     ],
+     "release_commit": "9f553ea",
+     "reason": "not checked (engine not applicable)"
+    }
+   ],
+   "findings": [
+    "F1 (localised, not public): the A3 sign flip is a factor-cache defect in the producer's private driver (<private path>), not in public routes.py. seg_key (lines 151-157) sorts the ggg attachments, so the factor key is orientation-free. cmd_factors (216-222) stores the factor Lorentz series of the first graph per key, and graph_series (line 258) multiplies it by the colour of the current graph. A graph whose [gtg] parity differs from its key representative therefore gets -1. This predicts the 16 A3 flips 16/16 (evidence/localisation.json); the A3 graphs are withheld and not public.",
+    "F2: public routes.py is orientation-invariant: the ggg Lorentz vertex (routes.py:168-176) and f^abc (321-323) take their legs in the same order from self.inc[v], so V*f does not change under a permutation of the legs. Every public producer that imports routes.py evaluates or caches its ggg-containing factors per graph or per orientation-consistent representative (per-package cache_pattern in the table). No public package shows the A3 mechanism.",
+    "F3 (diagnostic): within producer-style top-line words, [gtg] parity is not always uniform across the full inventories (evidence/word-parity.json: gg 57 of 286 signature classes mixed, q qbar n_l^0 3 of 43, q qbar n_l^1 3 of 6). Any future per-word cache must key on orientation or take colour from the same representative as the Lorentz factor.",
+    "F4 (scope): 15 in-scope public graphs are not checked; reasons are per graph. No flipped graph and no magnitude disagreement was found among the checked graphs."
+   ]
+  },
+  "definition_and_rule": "prereg/PREREG.md (registered 2026-12-11T03:26:26Z; addenda 1 and 2 appended before the comparisons they cover); sha256 history in prereg/PREREG.sha256",
+  "prereg_sha256_final": "6d37b12b1073b1abaa48d22acf23d14a612da8876f24848486c3db5b0707ff0d",
+  "per_graph": [
+   {
+    "graph": "D0140",
+    "stable_id": "1068e6cf867611fa187b103aa0ec7909",
+    "cell": "gg-two_loop_born-1",
+    "family": "light-dressed-gluon-with-top-line-nonabelian",
+    "packages": [
+     "benchmarks/qqbar-topside-three-gluon-six"
+    ],
+    "released_by": "benchmarks/qqbar-topside-three-gluon-six (the only package that releases it)",
+    "release_commit": "2961813",
+    "uses_routes_py": false,
+    "sign": "sign agrees",
+    "basis_kind": "earlier independent review (rule 1)",
+    "basis_reviewer_independent": true
+   },
+   {
+    "graph": "D0141",
+    "stable_id": "ec79cb24f749d692fcdeb122a6cf3c69",
+    "cell": "gg-two_loop_born-1",
+    "family": "light-dressed-gluon-with-top-line-nonabelian",
+    "packages": [
+     "benchmarks/qqbar-topside-three-gluon-six"
+    ],
+    "released_by": "benchmarks/qqbar-topside-three-gluon-six (the only package that releases it)",
+    "release_commit": "2961813",
+    "uses_routes_py": false,
+    "sign": "sign agrees",
+    "basis_kind": "earlier independent review (rule 1)",
+    "basis_reviewer_independent": true
+   },
+   {
+    "graph": "D0143",
+    "stable_id": "bf154f4859189c8007a731af83d1a51f",
+    "cell": "gg-two_loop_born-1",
+    "family": "light-dressed-gluon-with-top-line-nonabelian",
+    "packages": [
+     "benchmarks/nl0-bubble-insertions-massive-hosts",
+     "benchmarks/qqbar-topside-three-gluon-six"
+    ],
+    "released_by": "benchmarks/qqbar-topside-three-gluon-six (the only package that releases it)",
+    "release_commit": "2961813",
+    "uses_routes_py": false,
+    "sign": "sign agrees",
+    "basis_kind": "earlier independent review (rule 1)",
+    "basis_reviewer_independent": true
+   },
+   {
+    "graph": "D0144",
+    "stable_id": "8c964f741f4652786b4d062bd4ed12ff",
+    "cell": "gg-two_loop_born-1",
+    "family": "light-dressed-gluon-with-top-line-nonabelian",
+    "packages": [
+     "benchmarks/nl0-bubble-insertions-massive-hosts",
+     "benchmarks/qqbar-topside-three-gluon-six"
+    ],
+    "released_by": "benchmarks/qqbar-topside-three-gluon-six (the only package that releases it)",
+    "release_commit": "2961813",
+    "uses_routes_py": false,
+    "sign": "sign agrees",
+    "basis_kind": "earlier independent review (rule 1)",
+    "basis_reviewer_independent": true
+   },
+   {
+    "graph": "D0146",
+    "stable_id": "c90e690592c8378833d3111af91ea157",
+    "cell": "gg-two_loop_born-1",
+    "family": "light-dressed-gluon-with-top-line-nonabelian",
+    "packages": [
+     "benchmarks/nl0-bubble-insertions-massive-hosts",
+     "benchmarks/qqbar-topside-three-gluon-six"
+    ],
+    "released_by": "benchmarks/qqbar-topside-three-gluon-six (the only package that releases it)",
+    "release_commit": "2961813",
+    "uses_routes_py": false,
+    "sign": "sign agrees",
+    "basis_kind": "earlier independent review (rule 1)",
+    "basis_reviewer_independent": true
+   },
+   {
+    "graph": "D0147",
+    "stable_id": "2b7be0dc6415dfc0eed4938fcd4eb537",
+    "cell": "gg-two_loop_born-1",
+    "family": "light-dressed-gluon-with-top-line-nonabelian",
+    "packages": [
+     "benchmarks/nl0-bubble-insertions-massive-hosts",
+     "benchmarks/qqbar-topside-three-gluon-six"
+    ],
+    "released_by": "benchmarks/qqbar-topside-three-gluon-six (the only package that releases it)",
+    "release_commit": "2961813",
+    "uses_routes_py": false,
+    "sign": "sign agrees",
+    "basis_kind": "earlier independent review (rule 1)",
+    "basis_reviewer_independent": true
+   },
+   {
+    "graph": "D0142",
+    "stable_id": "3f0ac83993759e12d12b349b3442261d",
+    "cell": "gg-two_loop_born-1",
+    "family": "factorised-light-bubble",
+    "packages": [
+     "benchmarks/gg-factorized-top-current"
+    ],
+    "released_by": "benchmarks/gg-factorized-top-current (fixtures/production.json.gz, per graph; word 'B x tn~H~ntb')",
+    "release_commit": "c292896 (per-graph values; generator released in 7212264; per-graph COLLIER poles added in b078495; 6143811 changed no value)",
+    "uses_routes_py": "yes. routes.py:168-169 (ggg Lorentz legs) and :321-324 (f^{abc} legs) both use self.inc[v].",
+    "sign": "sign agrees",
+    "basis_kind": "earlier independent review (rule 1)",
+    "basis_reviewer_independent": "yes by imports; authorship not verified"
+   },
+   {
+    "graph": "D0145",
+    "stable_id": "df274c88bb7219f81d1146c4211f3143",
+    "cell": "gg-two_loop_born-1",
+    "family": "factorised-light-bubble",
+    "packages": [
+     "benchmarks/gg-factorized-top-current"
+    ],
+    "released_by": "benchmarks/gg-factorized-top-current ('B x tH-n~ntb')",
+    "release_commit": "c292896",
+    "uses_routes_py": "yes",
+    "sign": "sign agrees",
+    "basis_kind": "earlier independent review (rule 1)",
+    "basis_reviewer_independent": "yes by imports; authorship not verified"
+   },
+   {
+    "graph": "D0148",
+    "stable_id": "7e0cddf10041a740b2f82d4005debeeb",
+    "cell": "gg-two_loop_born-1",
+    "family": "factorised-light-bubble",
+    "packages": [
+     "benchmarks/gg-factorized-top-current"
+    ],
+    "released_by": "benchmarks/gg-factorized-top-current ('B x tn~n-Htb')",
+    "release_commit": "c292896",
+    "uses_routes_py": "yes",
+    "sign": "sign agrees",
+    "basis_kind": "earlier independent review (rule 1)",
+    "basis_reviewer_independent": "yes by imports; authorship not verified"
+   },
+   {
+    "graph": "D0421",
+    "stable_id": "12649902421ec2c5eb6a3099f78fe446",
+    "cell": "gg-two_loop_born-1",
+    "family": "factorised-light-triangle",
+    "packages": [
+     "benchmarks/gg-factorized-top-current"
+    ],
+    "released_by": "benchmarks/gg-factorized-top-current ('T(g1 g2 G) x tn~H~ntb')",
+    "release_commit": "c292896",
+    "uses_routes_py": "yes",
+    "sign": "sign agrees",
+    "basis_kind": "earlier independent review (rule 1)",
+    "basis_reviewer_independent": "yes by imports; authorship not verified"
+   },
+   {
+    "graph": "D0422",
+    "stable_id": "7c18843bea1011b175d8b0ffcc0d537e",
+    "cell": "gg-two_loop_born-1",
+    "family": "factorised-light-triangle",
+    "packages": [
+     "benchmarks/gg-factorized-top-current"
+    ],
+    "released_by": "benchmarks/gg-factorized-top-current ('T(g1 G g2) x tn~H~ntb')",
+    "release_commit": "c292896",
+    "uses_routes_py": "yes",
+    "sign": "sign agrees",
+    "basis_kind": "earlier independent review (rule 1)",
+    "basis_reviewer_independent": "yes by imports; authorship not verified"
+   },
+   {
+    "graph": "D0423",
+    "stable_id": "6ea459f2d977f78b6bbd7d1d078b3bbc",
+    "cell": "gg-two_loop_born-1",
+    "family": "factorised-light-triangle",
+    "packages": [
+     "benchmarks/gg-factorized-top-current"
+    ],
+    "released_by": "benchmarks/gg-factorized-top-current ('T(g1 g2 G) x tH-n~ntb')",
+    "release_commit": "c292896",
+    "uses_routes_py": "yes",
+    "sign": "sign agrees",
+    "basis_kind": "earlier independent review (rule 1)",
+    "basis_reviewer_independent": "yes by imports; authorship not verified"
+   },
+   {
+    "graph": "D0424",
+    "stable_id": "a6905844ff3da80741873307299b4b54",
+    "cell": "gg-two_loop_born-1",
+    "family": "factorised-light-triangle",
+    "packages": [
+     "benchmarks/gg-factorized-top-current"
+    ],
+    "released_by": "benchmarks/gg-factorized-top-current ('T(g1 G g2) x tH-n~ntb')",
+    "release_commit": "c292896",
+    "uses_routes_py": "yes",
+    "sign": "sign agrees",
+    "basis_kind": "earlier independent review (rule 1)",
+    "basis_reviewer_independent": "yes by imports; authorship not verified"
+   },
+   {
+    "graph": "D0425",
+    "stable_id": "e3e51c20aff019f3e54a319c6b6530a4",
+    "cell": "gg-two_loop_born-1",
+    "family": "factorised-light-triangle",
+    "packages": [
+     "benchmarks/gg-factorized-top-current"
+    ],
+    "released_by": "benchmarks/gg-factorized-top-current ('T(g1 g2 G) x tn~n-Htb')",
+    "release_commit": "c292896",
+    "uses_routes_py": "yes",
+    "sign": "sign agrees",
+    "basis_kind": "earlier independent review (rule 1)",
+    "basis_reviewer_independent": "yes by imports; authorship not verified"
+   },
+   {
+    "graph": "D0426",
+    "stable_id": "d98dbe0561250b1ffb65ff153c83509c",
+    "cell": "gg-two_loop_born-1",
+    "family": "factorised-light-triangle",
+    "packages": [
+     "benchmarks/gg-factorized-top-current"
+    ],
+    "released_by": "benchmarks/gg-factorized-top-current ('T(g1 G g2) x tn~n-Htb')",
+    "release_commit": "c292896",
+    "uses_routes_py": "yes",
+    "sign": "sign agrees",
+    "basis_kind": "earlier independent review (rule 1)",
+    "basis_reviewer_independent": "yes by imports; authorship not verified"
+   },
+   {
+    "graph": "D0252",
+    "stable_id": "ba727e07d204d7d05297c74e30ef784f",
+    "cell": "gg-two_loop_born-0",
+    "family": "two-loop-vertex-top-line",
+    "packages": [
+     "benchmarks/nl0-bubble-insertions-massive-hosts"
+    ],
+    "released_by": "benchmarks/nl0-bubble-insertions-massive-hosts (results-pilot.json; ghost-loop graph, host Hc3ee3661e7, n_l^1 partner gg D0144)",
+    "release_commit": "fe3d3fe",
+    "uses_routes_py": false,
+    "sign": "sign agrees",
+    "basis_kind": "earlier independent review (rule 1)",
+    "basis_reviewer_independent": true
+   },
+   {
+    "graph": "D0253",
+    "stable_id": "855906f6a0b2ed7cb9cc6b614fee128f",
+    "cell": "gg-two_loop_born-0",
+    "family": "two-loop-vertex-top-line",
+    "packages": [
+     "benchmarks/nl0-bubble-insertions-massive-hosts"
+    ],
+    "released_by": "benchmarks/nl0-bubble-insertions-massive-hosts (results-pilot.json; ghost-loop graph, host Hdccb31cbdd, n_l^1 partner gg D0143)",
+    "release_commit": "fe3d3fe",
+    "uses_routes_py": false,
+    "sign": "sign agrees",
+    "basis_kind": "earlier independent review (rule 1)",
+    "basis_reviewer_independent": true
+   },
+   {
+    "graph": "D0255",
+    "stable_id": "8e90884c58fa6dd80adad909e36bc247",
+    "cell": "gg-two_loop_born-0",
+    "family": "two-loop-vertex-top-line",
+    "packages": [
+     "benchmarks/nl0-bubble-insertions-massive-hosts"
+    ],
+    "released_by": "benchmarks/nl0-bubble-insertions-massive-hosts (results-pilot.json; ghost-loop graph, host He6bdaf6bb8, n_l^1 partner gg D0147)",
+    "release_commit": "fe3d3fe",
+    "uses_routes_py": false,
+    "sign": "sign agrees",
+    "basis_kind": "earlier independent review (rule 1)",
+    "basis_reviewer_independent": true
+   },
+   {
+    "graph": "D0256",
+    "stable_id": "16c65ca82405f564fac28ac6a0054787",
+    "cell": "gg-two_loop_born-0",
+    "family": "two-loop-vertex-top-line",
+    "packages": [
+     "benchmarks/nl0-bubble-insertions-massive-hosts"
+    ],
+    "released_by": "benchmarks/nl0-bubble-insertions-massive-hosts (results-pilot.json; ghost-loop graph, host Hfa4055e09a, n_l^1 partner gg D0146)",
+    "release_commit": "fe3d3fe",
+    "uses_routes_py": false,
+    "sign": "sign agrees",
+    "basis_kind": "earlier independent review (rule 1)",
+    "basis_reviewer_independent": true
+   },
+   {
+    "graph": "D0524",
+    "stable_id": "5dd77a1e830eee6c5a4c58d88d81653f",
+    "cell": "gg-two_loop_born-0",
+    "family": "two-loop-vertex-top-line",
+    "packages": [
+     "benchmarks/nl0-bubble-insertions-massive-hosts"
+    ],
+    "released_by": "benchmarks/nl0-bubble-insertions-massive-hosts (results-pilot.json; gluon-loop graph, host Hdccb31cbdd, n_l^1 partner gg D0143)",
+    "release_commit": "fe3d3fe",
+    "uses_routes_py": false,
+    "sign": "sign agrees",
+    "basis_kind": "earlier independent review (rule 1)",
+    "basis_reviewer_independent": true
+   },
+   {
+    "graph": "D0525",
+    "stable_id": "621939a438478b200bb1a08f0305d7af",
+    "cell": "gg-two_loop_born-0",
+    "family": "two-loop-vertex-top-line",
+    "packages": [
+     "benchmarks/nl0-bubble-insertions-massive-hosts"
+    ],
+    "released_by": "benchmarks/nl0-bubble-insertions-massive-hosts (results-pilot.json; gluon-loop graph, host Hc3ee3661e7, n_l^1 partner gg D0144)",
+    "release_commit": "fe3d3fe",
+    "uses_routes_py": false,
+    "sign": "sign agrees",
+    "basis_kind": "earlier independent review (rule 1)",
+    "basis_reviewer_independent": true
+   },
+   {
+    "graph": "D0528",
+    "stable_id": "d3407024999c6014f419c3fba523e677",
+    "cell": "gg-two_loop_born-0",
+    "family": "two-loop-vertex-top-line",
+    "packages": [
+     "benchmarks/nl0-bubble-insertions-massive-hosts"
+    ],
+    "released_by": "benchmarks/nl0-bubble-insertions-massive-hosts (results-pilot.json; gluon-loop graph, host Hfa4055e09a, n_l^1 partner gg D0146)",
+    "release_commit": "fe3d3fe",
+    "uses_routes_py": false,
+    "sign": "sign agrees",
+    "basis_kind": "earlier independent review (rule 1)",
+    "basis_reviewer_independent": true
+   },
+   {
+    "graph": "D0529",
+    "stable_id": "675e2e4b6f090028c2536c60103f9727",
+    "cell": "gg-two_loop_born-0",
+    "family": "two-loop-vertex-top-line",
+    "packages": [
+     "benchmarks/nl0-bubble-insertions-massive-hosts"
+    ],
+    "released_by": "benchmarks/nl0-bubble-insertions-massive-hosts (results-pilot.json; gluon-loop graph, host He6bdaf6bb8, n_l^1 partner gg D0147)",
+    "release_commit": "fe3d3fe",
+    "uses_routes_py": false,
+    "sign": "sign agrees",
+    "basis_kind": "earlier independent review (rule 1)",
+    "basis_reviewer_independent": true
+   },
+   {
+    "graph": "D0092",
+    "stable_id": "ace8cd95fff5b5e70a04179b3ae8cc28",
+    "cell": "gg-two_loop_born-0",
+    "family": "one-loop-products",
+    "packages": [
+     "benchmarks/gg-nl0-one-loop-products-stage2",
+     "benchmarks/gg-pure-gauge-factorised53"
+    ],
+    "released_by": "benchmarks/gg-nl0-one-loop-products-stage2 (block triangle_x_current; ghost triangle x tn~H~ntb; fixtures/values.json.gz, central = route A)",
+    "release_commit": "d6c3a5b",
+    "uses_routes_py": "yes per README ('Route A (central). The first-stage engine: the public Python engine ... with the first stage's ... extension'); not verified at code level because the code is not shipped",
+    "sign": "not checked",
+    "not_checked_reason": "agrees (inferred, hybrid review). The hybrid review combines the reviewer's own current with the producer's route-B colour and gauge side, so it is not independent of the producer assembly; my engine has no massless gauge triangle off the top line, so I did not compute these within the audit",
+    "basis_kind": "none independent",
+    "basis_reviewer_independent": "partial"
+   },
+   {
+    "graph": "D0093",
+    "stable_id": "784af91cad6059cd949e0939f45ec146",
+    "cell": "gg-two_loop_born-0",
+    "family": "one-loop-products",
+    "packages": [
+     "benchmarks/gg-nl0-one-loop-products-stage2",
+     "benchmarks/gg-pure-gauge-factorised53"
+    ],
+    "released_by": "benchmarks/gg-nl0-one-loop-products-stage2 (ghost triangle x tn~H~ntb)",
+    "release_commit": "d6c3a5b",
+    "uses_routes_py": "yes per README; not verified at code level",
+    "sign": "not checked",
+    "not_checked_reason": "agrees (inferred, hybrid review). The hybrid review combines the reviewer's own current with the producer's route-B colour and gauge side, so it is not independent of the producer assembly; my engine has no massless gauge triangle off the top line, so I did not compute these within the audit",
+    "basis_kind": "none independent",
+    "basis_reviewer_independent": "partial"
+   },
+   {
+    "graph": "D0094",
+    "stable_id": "bee28c959838c6150e6fe3b3bac33c1e",
+    "cell": "gg-two_loop_born-0",
+    "family": "one-loop-products",
+    "packages": [
+     "benchmarks/gg-nl0-one-loop-products-stage2",
+     "benchmarks/gg-pure-gauge-factorised53"
+    ],
+    "released_by": "benchmarks/gg-nl0-one-loop-products-stage2 (ghost triangle x tH-n~ntb)",
+    "release_commit": "d6c3a5b",
+    "uses_routes_py": "yes per README; not verified at code level",
+    "sign": "not checked",
+    "not_checked_reason": "agrees (inferred, hybrid review). The hybrid review combines the reviewer's own current with the producer's route-B colour and gauge side, so it is not independent of the producer assembly; my engine has no massless gauge triangle off the top line, so I did not compute these within the audit",
+    "basis_kind": "none independent",
+    "basis_reviewer_independent": "partial"
+   },
+   {
+    "graph": "D0095",
+    "stable_id": "5e3daf13f45e4af314f155bd045a18bc",
+    "cell": "gg-two_loop_born-0",
+    "family": "one-loop-products",
+    "packages": [
+     "benchmarks/gg-nl0-one-loop-products-stage2",
+     "benchmarks/gg-pure-gauge-factorised53"
+    ],
+    "released_by": "benchmarks/gg-nl0-one-loop-products-stage2 (ghost triangle x tH-n~ntb)",
+    "release_commit": "d6c3a5b",
+    "uses_routes_py": "yes per README; not verified at code level",
+    "sign": "not checked",
+    "not_checked_reason": "agrees (inferred, hybrid review). The hybrid review combines the reviewer's own current with the producer's route-B colour and gauge side, so it is not independent of the producer assembly; my engine has no massless gauge triangle off the top line, so I did not compute these within the audit",
+    "basis_kind": "none independent",
+    "basis_reviewer_independent": "partial"
+   },
+   {
+    "graph": "D0096",
+    "stable_id": "5767af657dd8ac65f7bc4791e9282336",
+    "cell": "gg-two_loop_born-0",
+    "family": "one-loop-products",
+    "packages": [
+     "benchmarks/gg-nl0-one-loop-products-stage2",
+     "benchmarks/gg-pure-gauge-factorised53"
+    ],
+    "released_by": "benchmarks/gg-nl0-one-loop-products-stage2 (ghost triangle x tn~n-Htb)",
+    "release_commit": "d6c3a5b",
+    "uses_routes_py": "yes per README; not verified at code level",
+    "sign": "not checked",
+    "not_checked_reason": "agrees (inferred, hybrid review). The hybrid review combines the reviewer's own current with the producer's route-B colour and gauge side, so it is not independent of the producer assembly; my engine has no massless gauge triangle off the top line, so I did not compute these within the audit",
+    "basis_kind": "none independent",
+    "basis_reviewer_independent": "partial"
+   },
+   {
+    "graph": "D0097",
+    "stable_id": "a736109f4ea57e9b8e7e0a3c68340da4",
+    "cell": "gg-two_loop_born-0",
+    "family": "one-loop-products",
+    "packages": [
+     "benchmarks/gg-nl0-one-loop-products-stage2",
+     "benchmarks/gg-pure-gauge-factorised53"
+    ],
+    "released_by": "benchmarks/gg-nl0-one-loop-products-stage2 (ghost triangle x tn~n-Htb)",
+    "release_commit": "d6c3a5b",
+    "uses_routes_py": "yes per README; not verified at code level",
+    "sign": "not checked",
+    "not_checked_reason": "agrees (inferred, hybrid review). The hybrid review combines the reviewer's own current with the producer's route-B colour and gauge side, so it is not independent of the producer assembly; my engine has no massless gauge triangle off the top line, so I did not compute these within the audit",
+    "basis_kind": "none independent",
+    "basis_reviewer_independent": "partial"
+   },
+   {
+    "graph": "D0248",
+    "stable_id": "ac07b83f7d9bf65ecd19bccd91a43bb5",
+    "cell": "gg-two_loop_born-0",
+    "family": "one-loop-products",
+    "packages": [
+     "benchmarks/gg-pure-gauge-factorised53"
+    ],
+    "released_by": "benchmarks/gg-pure-gauge-factorised53 (stage 1; fixtures/values.json.gz; ghost bubble x top current, top word tn~H~ntb)",
+    "release_commit": "39cb8db (6143811 later changed only README/pins; README says no value moved)",
+    "uses_routes_py": "yes: pgengine.py:40 imports the public routes; pgengine.py:62 `class PGGraph(routes.Graph)`. It overrides block_terms and colour with modified copies. The ggg Lorentz factor (pgengine.py:152-160) and f^{abc} (pgengine.py:233-236) both take their leg order from the same self.inc[v] filtered by _is_gluon_leg, so they are consistent within one graph.",
+    "sign": "sign agrees",
+    "basis_kind": "earlier independent review (rule 1)",
+    "basis_reviewer_independent": "yes per the method statement; code not shipped"
+   },
+   {
+    "graph": "D0251",
+    "stable_id": "49c79c297db169b4a6da893266cf0c7b",
+    "cell": "gg-two_loop_born-0",
+    "family": "one-loop-products",
+    "packages": [
+     "benchmarks/gg-pure-gauge-factorised53"
+    ],
+    "released_by": "benchmarks/gg-pure-gauge-factorised53 (ghost bubble x tH-n~ntb)",
+    "release_commit": "39cb8db",
+    "uses_routes_py": "yes (pgengine.py:40, :62); see D0248",
+    "sign": "sign agrees",
+    "basis_kind": "earlier independent review (rule 1)",
+    "basis_reviewer_independent": "yes per the method statement; code not shipped"
+   },
+   {
+    "graph": "D0254",
+    "stable_id": "b63eaf778b3601fcf443e7d0f93739a3",
+    "cell": "gg-two_loop_born-0",
+    "family": "one-loop-products",
+    "packages": [
+     "benchmarks/gg-pure-gauge-factorised53"
+    ],
+    "released_by": "benchmarks/gg-pure-gauge-factorised53 (ghost bubble x tn~n-Htb)",
+    "release_commit": "39cb8db",
+    "uses_routes_py": "yes (pgengine.py:40, :62)",
+    "sign": "sign agrees",
+    "basis_kind": "earlier independent review (rule 1)",
+    "basis_reviewer_independent": "yes per the method statement; code not shipped"
+   },
+   {
+    "graph": "D0519",
+    "stable_id": "4bfe61fc3e4831a0ed2d08ee431f0d2b",
+    "cell": "gg-two_loop_born-0",
+    "family": "one-loop-products",
+    "packages": [
+     "benchmarks/gg-pure-gauge-factorised53"
+    ],
+    "released_by": "benchmarks/gg-pure-gauge-factorised53 (gluon bubble x tn~H~ntb)",
+    "release_commit": "39cb8db",
+    "uses_routes_py": "yes (pgengine.py:40, :62)",
+    "sign": "sign agrees",
+    "basis_kind": "earlier independent review (rule 1)",
+    "basis_reviewer_independent": "yes per the method statement; code not shipped"
+   },
+   {
+    "graph": "D0523",
+    "stable_id": "729857d03f4e90f6eb5aa1eefa4d4339",
+    "cell": "gg-two_loop_born-0",
+    "family": "one-loop-products",
+    "packages": [
+     "benchmarks/gg-pure-gauge-factorised53"
+    ],
+    "released_by": "benchmarks/gg-pure-gauge-factorised53 (gluon bubble x tH-n~ntb)",
+    "release_commit": "39cb8db",
+    "uses_routes_py": "yes",
+    "sign": "sign agrees",
+    "basis_kind": "earlier independent review (rule 1)",
+    "basis_reviewer_independent": "yes per the method statement; code not shipped"
+   },
+   {
+    "graph": "D0527",
+    "stable_id": "008e684e6eca164e7f2f9cc639f24469",
+    "cell": "gg-two_loop_born-0",
+    "family": "one-loop-products",
+    "packages": [
+     "benchmarks/gg-pure-gauge-factorised53"
+    ],
+    "released_by": "benchmarks/gg-pure-gauge-factorised53 (gluon bubble x tn~n-Htb)",
+    "release_commit": "39cb8db",
+    "uses_routes_py": "yes",
+    "sign": "sign agrees",
+    "basis_kind": "earlier independent review (rule 1)",
+    "basis_reviewer_independent": "yes per the method statement; code not shipped"
+   },
+   {
+    "graph": "D0543",
+    "stable_id": "a65a3f95408d7b85da415614ce2cd7c6",
+    "cell": "gg-two_loop_born-0",
+    "family": "one-loop-products",
+    "packages": [
+     "benchmarks/gg-nl0-one-loop-products-stage2",
+     "benchmarks/gg-pure-gauge-factorised53"
+    ],
+    "released_by": "benchmarks/gg-nl0-one-loop-products-stage2 (gluon triangle x tn~H~ntb)",
+    "release_commit": "d6c3a5b",
+    "uses_routes_py": "yes per README; not verified at code level",
+    "sign": "not checked",
+    "not_checked_reason": "agrees (inferred, hybrid review). The hybrid review combines the reviewer's own current with the producer's route-B colour and gauge side, so it is not independent of the producer assembly; my engine has no massless gauge triangle off the top line, so I did not compute these within the audit",
+    "basis_kind": "none independent",
+    "basis_reviewer_independent": "partial"
+   },
+   {
+    "graph": "D0557",
+    "stable_id": "09221d99addd3f4b5a94a297de282f3c",
+    "cell": "gg-two_loop_born-0",
+    "family": "one-loop-products",
+    "packages": [
+     "benchmarks/gg-nl0-one-loop-products-stage2",
+     "benchmarks/gg-pure-gauge-factorised53"
+    ],
+    "released_by": "benchmarks/gg-nl0-one-loop-products-stage2 (gluon triangle x tH-n~ntb)",
+    "release_commit": "d6c3a5b",
+    "uses_routes_py": "yes per README; not verified at code level",
+    "sign": "not checked",
+    "not_checked_reason": "agrees (inferred, hybrid review). The hybrid review combines the reviewer's own current with the producer's route-B colour and gauge side, so it is not independent of the producer assembly; my engine has no massless gauge triangle off the top line, so I did not compute these within the audit",
+    "basis_kind": "none independent",
+    "basis_reviewer_independent": "partial"
+   },
+   {
+    "graph": "D0571",
+    "stable_id": "81291ee9b1cc15b3d421571742022424",
+    "cell": "gg-two_loop_born-0",
+    "family": "one-loop-products",
+    "packages": [
+     "benchmarks/gg-nl0-one-loop-products-stage2",
+     "benchmarks/gg-pure-gauge-factorised53"
+    ],
+    "released_by": "benchmarks/gg-nl0-one-loop-products-stage2 (gluon triangle x tn~n-Htb)",
+    "release_commit": "d6c3a5b",
+    "uses_routes_py": "yes per README; not verified at code level",
+    "sign": "not checked",
+    "not_checked_reason": "agrees (inferred, hybrid review). The hybrid review combines the reviewer's own current with the producer's route-B colour and gauge side, so it is not independent of the producer assembly; my engine has no massless gauge triangle off the top line, so I did not compute these within the audit",
+    "basis_kind": "none independent",
+    "basis_reviewer_independent": "partial"
+   },
+   {
+    "graph": "D0945",
+    "stable_id": "ec1f0e0f3aed6dc5e766eb5406d638b4",
+    "cell": "gg-two_loop_born-0",
+    "family": "one-loop-products",
+    "packages": [
+     "benchmarks/gg-pure-gauge-factorised53"
+    ],
+    "released_by": "benchmarks/gg-pure-gauge-factorised53 (s-channel seagull bubble x tn~H~ntb)",
+    "release_commit": "39cb8db",
+    "uses_routes_py": "yes",
+    "sign": "sign agrees",
+    "basis_kind": "earlier independent review (rule 1)",
+    "basis_reviewer_independent": "yes per the method statement; code not shipped"
+   },
+   {
+    "graph": "D0949",
+    "stable_id": "eadfe098933172cbf458b8b4f5928652",
+    "cell": "gg-two_loop_born-0",
+    "family": "one-loop-products",
+    "packages": [
+     "benchmarks/gg-pure-gauge-factorised53"
+    ],
+    "released_by": "benchmarks/gg-pure-gauge-factorised53 (seagull x tH-n~ntb)",
+    "release_commit": "39cb8db",
+    "uses_routes_py": "yes",
+    "sign": "sign agrees",
+    "basis_kind": "earlier independent review (rule 1)",
+    "basis_reviewer_independent": "yes per the method statement; code not shipped"
+   },
+   {
+    "graph": "D0953",
+    "stable_id": "6e3257d5cfdaa97f6c64fb93bdf57c06",
+    "cell": "gg-two_loop_born-0",
+    "family": "one-loop-products",
+    "packages": [
+     "benchmarks/gg-pure-gauge-factorised53"
+    ],
+    "released_by": "benchmarks/gg-pure-gauge-factorised53 (seagull x tn~n-Htb)",
+    "release_commit": "39cb8db",
+    "uses_routes_py": "yes",
+    "sign": "sign agrees",
+    "basis_kind": "earlier independent review (rule 1)",
+    "basis_reviewer_independent": "yes per the method statement; code not shipped"
+   },
+   {
+    "graph": "D1248",
+    "stable_id": "088da9a6204411e3bac3886ad6c5f820",
+    "cell": "gg-two_loop_born-0",
+    "family": "closed-higgs-factorised",
+    "packages": [
+     "benchmarks/gg-closed-higgs-open-top-nonabelian-vertex",
+     "benchmarks/gg-single-heavy-closed-higgs-vp"
+    ],
+    "released_by": "benchmarks/gg-closed-higgs-open-top-nonabelian-vertex",
+    "release_commit": "66a4f6b",
+    "uses_routes_py": false,
+    "sign": "sign agrees",
+    "basis_kind": "earlier independent review (rule 1)",
+    "basis_reviewer_independent": true
+   },
+   {
+    "graph": "D1250",
+    "stable_id": "65ae203bcc1aff6b690a061f36adfed4",
+    "cell": "gg-two_loop_born-0",
+    "family": "closed-higgs-factorised",
+    "packages": [
+     "benchmarks/gg-closed-higgs-open-top-nonabelian-vertex",
+     "benchmarks/gg-single-heavy-closed-higgs-vp"
+    ],
+    "released_by": "benchmarks/gg-closed-higgs-open-top-nonabelian-vertex",
+    "release_commit": "66a4f6b",
+    "uses_routes_py": false,
+    "sign": "sign agrees",
+    "basis_kind": "earlier independent review (rule 1)",
+    "basis_reviewer_independent": true
+   },
+   {
+    "graph": "D1428",
+    "stable_id": "5dbeaf3530785c4e014e361cce0ef895",
+    "cell": "gg-two_loop_born-0",
+    "family": "closed-higgs-factorised",
+    "packages": [
+     "benchmarks/gg-closed-higgs-open-top-nonabelian-vertex",
+     "benchmarks/gg-single-heavy-closed-higgs-vp"
+    ],
+    "released_by": "benchmarks/gg-closed-higgs-open-top-nonabelian-vertex",
+    "release_commit": "66a4f6b",
+    "uses_routes_py": false,
+    "sign": "sign agrees",
+    "basis_kind": "earlier independent review (rule 1)",
+    "basis_reviewer_independent": true
+   },
+   {
+    "graph": "D1430",
+    "stable_id": "1b2b85a76b843fa26f94fc91db93ba6d",
+    "cell": "gg-two_loop_born-0",
+    "family": "closed-higgs-factorised",
+    "packages": [
+     "benchmarks/gg-closed-higgs-open-top-nonabelian-vertex",
+     "benchmarks/gg-single-heavy-closed-higgs-vp"
+    ],
+    "released_by": "benchmarks/gg-closed-higgs-open-top-nonabelian-vertex",
+    "release_commit": "66a4f6b",
+    "uses_routes_py": false,
+    "sign": "sign agrees",
+    "basis_kind": "earlier independent review (rule 1)",
+    "basis_reviewer_independent": true
+   },
+   {
+    "graph": "D1511",
+    "stable_id": "edf581b737f7f7ae2bfa75209a7b2b95",
+    "cell": "gg-two_loop_born-0",
+    "family": "closed-higgs-factorised",
+    "packages": [
+     "benchmarks/gg-closed-higgs-open-top-nonabelian-vertex",
+     "benchmarks/gg-single-heavy-closed-higgs-vp"
+    ],
+    "released_by": "benchmarks/gg-closed-higgs-open-top-nonabelian-vertex",
+    "release_commit": "66a4f6b",
+    "uses_routes_py": false,
+    "sign": "sign agrees",
+    "basis_kind": "earlier independent review (rule 1)",
+    "basis_reviewer_independent": true
+   },
+   {
+    "graph": "D1513",
+    "stable_id": "6c342c05a11f64829a413b95a7ffed6d",
+    "cell": "gg-two_loop_born-0",
+    "family": "closed-higgs-factorised",
+    "packages": [
+     "benchmarks/gg-closed-higgs-open-top-nonabelian-vertex",
+     "benchmarks/gg-single-heavy-closed-higgs-vp"
+    ],
+    "released_by": "benchmarks/gg-closed-higgs-open-top-nonabelian-vertex",
+    "release_commit": "66a4f6b",
+    "uses_routes_py": false,
+    "sign": "sign agrees",
+    "basis_kind": "earlier independent review (rule 1)",
+    "basis_reviewer_independent": true
+   },
+   {
+    "graph": "D2835",
+    "stable_id": "d5be695eb5135bada2187d036614011c",
+    "cell": "gg-two_loop_born-0",
+    "family": "closed-higgs-factorised",
+    "packages": [
+     "benchmarks/gg-closed-higgs-open-top-nonabelian-vertex",
+     "benchmarks/gg-single-heavy-closed-higgs-vp"
+    ],
+    "released_by": "benchmarks/gg-closed-higgs-open-top-nonabelian-vertex",
+    "release_commit": "66a4f6b",
+    "uses_routes_py": false,
+    "sign": "sign agrees",
+    "basis_kind": "earlier independent review (rule 1)",
+    "basis_reviewer_independent": true
+   },
+   {
+    "graph": "D2845",
+    "stable_id": "2454d7f9247c145162063c804606f434",
+    "cell": "gg-two_loop_born-0",
+    "family": "closed-higgs-factorised",
+    "packages": [
+     "benchmarks/gg-closed-higgs-open-top-nonabelian-vertex",
+     "benchmarks/gg-single-heavy-closed-higgs-vp"
+    ],
+    "released_by": "benchmarks/gg-closed-higgs-open-top-nonabelian-vertex",
+    "release_commit": "66a4f6b",
+    "uses_routes_py": false,
+    "sign": "sign agrees",
+    "basis_kind": "earlier independent review (rule 1)",
+    "basis_reviewer_independent": true
+   },
+   {
+    "graph": "D2870",
+    "stable_id": "8a5336a08fd72f2bc23cbec62f7aeb76",
+    "cell": "gg-two_loop_born-0",
+    "family": "closed-higgs-factorised",
+    "packages": [
+     "benchmarks/gg-closed-higgs-open-top-nonabelian-vertex",
+     "benchmarks/gg-single-heavy-closed-higgs-vp"
+    ],
+    "released_by": "benchmarks/gg-closed-higgs-open-top-nonabelian-vertex",
+    "release_commit": "66a4f6b",
+    "uses_routes_py": false,
+    "sign": "sign agrees",
+    "basis_kind": "earlier independent review (rule 1)",
+    "basis_reviewer_independent": true
+   },
+   {
+    "graph": "D2878",
+    "stable_id": "83d62f91432a1277b9b6daa4f0d4ef5e",
+    "cell": "gg-two_loop_born-0",
+    "family": "closed-higgs-factorised",
+    "packages": [
+     "benchmarks/gg-closed-higgs-open-top-nonabelian-vertex",
+     "benchmarks/gg-single-heavy-closed-higgs-vp"
+    ],
+    "released_by": "benchmarks/gg-closed-higgs-open-top-nonabelian-vertex",
+    "release_commit": "66a4f6b",
+    "uses_routes_py": false,
+    "sign": "sign agrees",
+    "basis_kind": "earlier independent review (rule 1)",
+    "basis_reviewer_independent": true
+   },
+   {
+    "graph": "D2884",
+    "stable_id": "5a38006135041a3b369e40f213c87546",
+    "cell": "gg-two_loop_born-0",
+    "family": "closed-higgs-factorised",
+    "packages": [
+     "benchmarks/gg-closed-higgs-open-top-boxes",
+     "benchmarks/gg-single-heavy-closed-higgs-vp"
+    ],
+    "released_by": "benchmarks/gg-closed-higgs-open-top-boxes",
+    "release_commit": "ae36ad8",
+    "uses_routes_py": false,
+    "sign": "sign agrees",
+    "basis_kind": "earlier independent review (rule 1)",
+    "basis_reviewer_independent": true
+   },
+   {
+    "graph": "D2888",
+    "stable_id": "51e915de5a7cec074cfedfefdb261f6e",
+    "cell": "gg-two_loop_born-0",
+    "family": "closed-higgs-factorised",
+    "packages": [
+     "benchmarks/gg-closed-higgs-open-top-boxes",
+     "benchmarks/gg-single-heavy-closed-higgs-vp"
+    ],
+    "released_by": "benchmarks/gg-closed-higgs-open-top-boxes",
+    "release_commit": "ae36ad8",
+    "uses_routes_py": false,
+    "sign": "sign agrees",
+    "basis_kind": "earlier independent review (rule 1)",
+    "basis_reviewer_independent": true
+   },
+   {
+    "graph": "D3099",
+    "stable_id": "dfdcf6f0e5633f43322f3fe2aad5ccd2",
+    "cell": "gg-two_loop_born-0",
+    "family": "closed-higgs-factorised",
+    "packages": [
+     "benchmarks/gg-closed-higgs-open-top-nonabelian-vertex",
+     "benchmarks/gg-single-heavy-closed-higgs-vp"
+    ],
+    "released_by": "benchmarks/gg-closed-higgs-open-top-nonabelian-vertex",
+    "release_commit": "66a4f6b",
+    "uses_routes_py": false,
+    "sign": "sign agrees",
+    "basis_kind": "earlier independent review (rule 1)",
+    "basis_reviewer_independent": true
+   },
+   {
+    "graph": "D3109",
+    "stable_id": "68d3841548fa488f96f66655b0b688da",
+    "cell": "gg-two_loop_born-0",
+    "family": "closed-higgs-factorised",
+    "packages": [
+     "benchmarks/gg-closed-higgs-open-top-nonabelian-vertex",
+     "benchmarks/gg-single-heavy-closed-higgs-vp"
+    ],
+    "released_by": "benchmarks/gg-closed-higgs-open-top-nonabelian-vertex",
+    "release_commit": "66a4f6b",
+    "uses_routes_py": false,
+    "sign": "sign agrees",
+    "basis_kind": "earlier independent review (rule 1)",
+    "basis_reviewer_independent": true
+   },
+   {
+    "graph": "D3134",
+    "stable_id": "e0cf5e367ff52259e99c6afe36f99ff4",
+    "cell": "gg-two_loop_born-0",
+    "family": "closed-higgs-factorised",
+    "packages": [
+     "benchmarks/gg-closed-higgs-open-top-nonabelian-vertex",
+     "benchmarks/gg-single-heavy-closed-higgs-vp"
+    ],
+    "released_by": "benchmarks/gg-closed-higgs-open-top-nonabelian-vertex",
+    "release_commit": "66a4f6b",
+    "uses_routes_py": false,
+    "sign": "sign agrees",
+    "basis_kind": "earlier independent review (rule 1)",
+    "basis_reviewer_independent": true
+   },
+   {
+    "graph": "D3142",
+    "stable_id": "8c77b5bee88f141d9ecbe9e8d2b3d5ac",
+    "cell": "gg-two_loop_born-0",
+    "family": "closed-higgs-factorised",
+    "packages": [
+     "benchmarks/gg-closed-higgs-open-top-nonabelian-vertex",
+     "benchmarks/gg-single-heavy-closed-higgs-vp"
+    ],
+    "released_by": "benchmarks/gg-closed-higgs-open-top-nonabelian-vertex",
+    "release_commit": "66a4f6b",
+    "uses_routes_py": false,
+    "sign": "sign agrees",
+    "basis_kind": "earlier independent review (rule 1)",
+    "basis_reviewer_independent": true
+   },
+   {
+    "graph": "D3148",
+    "stable_id": "e510c1008263c25962a6208f547b3024",
+    "cell": "gg-two_loop_born-0",
+    "family": "closed-higgs-factorised",
+    "packages": [
+     "benchmarks/gg-closed-higgs-open-top-boxes",
+     "benchmarks/gg-single-heavy-closed-higgs-vp"
+    ],
+    "released_by": "benchmarks/gg-closed-higgs-open-top-boxes",
+    "release_commit": "ae36ad8",
+    "uses_routes_py": false,
+    "sign": "sign agrees",
+    "basis_kind": "earlier independent review (rule 1)",
+    "basis_reviewer_independent": true
+   },
+   {
+    "graph": "D3152",
+    "stable_id": "90b91888eafdb41dd7ba839a603a46dc",
+    "cell": "gg-two_loop_born-0",
+    "family": "closed-higgs-factorised",
+    "packages": [
+     "benchmarks/gg-closed-higgs-open-top-boxes",
+     "benchmarks/gg-single-heavy-closed-higgs-vp"
+    ],
+    "released_by": "benchmarks/gg-closed-higgs-open-top-boxes",
+    "release_commit": "ae36ad8",
+    "uses_routes_py": false,
+    "sign": "sign agrees",
+    "basis_kind": "earlier independent review (rule 1)",
+    "basis_reviewer_independent": true
+   },
+   {
+    "graph": "D3334",
+    "stable_id": "fdee92538774b52263d1e80b6b06f0a7",
+    "cell": "gg-two_loop_born-0",
+    "family": "closed-higgs-factorised",
+    "packages": [
+     "benchmarks/gg-closed-higgs-open-top-nonabelian-vertex",
+     "benchmarks/gg-single-heavy-closed-higgs-vp"
+    ],
+    "released_by": "benchmarks/gg-closed-higgs-open-top-nonabelian-vertex",
+    "release_commit": "66a4f6b",
+    "uses_routes_py": false,
+    "sign": "sign agrees",
+    "basis_kind": "earlier independent review (rule 1)",
+    "basis_reviewer_independent": true
+   },
+   {
+    "graph": "D3335",
+    "stable_id": "47272a6c12edd2f24f7642b1d0a6fa53",
+    "cell": "gg-two_loop_born-0",
+    "family": "closed-higgs-factorised",
+    "packages": [
+     "benchmarks/gg-closed-higgs-open-top-nonabelian-vertex",
+     "benchmarks/gg-single-heavy-closed-higgs-vp"
+    ],
+    "released_by": "benchmarks/gg-closed-higgs-open-top-nonabelian-vertex",
+    "release_commit": "66a4f6b",
+    "uses_routes_py": false,
+    "sign": "sign agrees",
+    "basis_kind": "earlier independent review (rule 1)",
+    "basis_reviewer_independent": true
+   },
+   {
+    "graph": "D3337",
+    "stable_id": "74c229b2a77f4749e0a239feecb59760",
+    "cell": "gg-two_loop_born-0",
+    "family": "closed-higgs-factorised",
+    "packages": [
+     "benchmarks/gg-closed-higgs-open-top-boxes",
+     "benchmarks/gg-single-heavy-closed-higgs-vp"
+    ],
+    "released_by": "benchmarks/gg-closed-higgs-open-top-boxes",
+    "release_commit": "ae36ad8",
+    "uses_routes_py": false,
+    "sign": "sign agrees",
+    "basis_kind": "earlier independent review (rule 1)",
+    "basis_reviewer_independent": true
+   },
+   {
+    "graph": "D3342",
+    "stable_id": "5e3b7191b099d024179c4de59b4476f9",
+    "cell": "gg-two_loop_born-0",
+    "family": "closed-higgs-factorised",
+    "packages": [
+     "benchmarks/gg-closed-higgs-open-top-nonabelian-vertex",
+     "benchmarks/gg-single-heavy-closed-higgs-vp"
+    ],
+    "released_by": "benchmarks/gg-closed-higgs-open-top-nonabelian-vertex",
+    "release_commit": "66a4f6b",
+    "uses_routes_py": false,
+    "sign": "sign agrees",
+    "basis_kind": "earlier independent review (rule 1)",
+    "basis_reviewer_independent": true
+   },
+   {
+    "graph": "D3343",
+    "stable_id": "99221a76348f415059ef5dd51d1dc161",
+    "cell": "gg-two_loop_born-0",
+    "family": "closed-higgs-factorised",
+    "packages": [
+     "benchmarks/gg-closed-higgs-open-top-nonabelian-vertex",
+     "benchmarks/gg-single-heavy-closed-higgs-vp"
+    ],
+    "released_by": "benchmarks/gg-closed-higgs-open-top-nonabelian-vertex",
+    "release_commit": "66a4f6b",
+    "uses_routes_py": false,
+    "sign": "sign agrees",
+    "basis_kind": "earlier independent review (rule 1)",
+    "basis_reviewer_independent": true
+   },
+   {
+    "graph": "D3344",
+    "stable_id": "cf3ea758fd0ca4d92cbfc95a6030d9a8",
+    "cell": "gg-two_loop_born-0",
+    "family": "closed-higgs-factorised",
+    "packages": [
+     "benchmarks/gg-closed-higgs-open-top-boxes",
+     "benchmarks/gg-single-heavy-closed-higgs-vp"
+    ],
+    "released_by": "benchmarks/gg-closed-higgs-open-top-boxes",
+    "release_commit": "ae36ad8",
+    "uses_routes_py": false,
+    "sign": "sign agrees",
+    "basis_kind": "earlier independent review (rule 1)",
+    "basis_reviewer_independent": true
+   },
+   {
+    "graph": "D3350",
+    "stable_id": "4b11b103baf5647a4f9353c9cf29dd8b",
+    "cell": "gg-two_loop_born-0",
+    "family": "closed-higgs-factorised",
+    "packages": [
+     "benchmarks/gg-closed-higgs-open-top-nonabelian-vertex",
+     "benchmarks/gg-single-heavy-closed-higgs-vp"
+    ],
+    "released_by": "benchmarks/gg-closed-higgs-open-top-nonabelian-vertex",
+    "release_commit": "66a4f6b",
+    "uses_routes_py": false,
+    "sign": "sign agrees",
+    "basis_kind": "earlier independent review (rule 1)",
+    "basis_reviewer_independent": true
+   },
+   {
+    "graph": "D3351",
+    "stable_id": "ffed496a22ee09263d9c54c088106fab",
+    "cell": "gg-two_loop_born-0",
+    "family": "closed-higgs-factorised",
+    "packages": [
+     "benchmarks/gg-closed-higgs-open-top-nonabelian-vertex",
+     "benchmarks/gg-single-heavy-closed-higgs-vp"
+    ],
+    "released_by": "benchmarks/gg-closed-higgs-open-top-nonabelian-vertex",
+    "release_commit": "66a4f6b",
+    "uses_routes_py": false,
+    "sign": "sign agrees",
+    "basis_kind": "earlier independent review (rule 1)",
+    "basis_reviewer_independent": true
+   },
+   {
+    "graph": "D3352",
+    "stable_id": "820302fa70c895951c1c8ec4f63bc4d0",
+    "cell": "gg-two_loop_born-0",
+    "family": "closed-higgs-factorised",
+    "packages": [
+     "benchmarks/gg-closed-higgs-open-top-boxes",
+     "benchmarks/gg-single-heavy-closed-higgs-vp"
+    ],
+    "released_by": "benchmarks/gg-closed-higgs-open-top-boxes",
+    "release_commit": "ae36ad8",
+    "uses_routes_py": false,
+    "sign": "sign agrees",
+    "basis_kind": "earlier independent review (rule 1)",
+    "basis_reviewer_independent": true
+   },
+   {
+    "graph": "D3354",
+    "stable_id": "9731669bf7df1f4fdd3acd350b44f056",
+    "cell": "gg-two_loop_born-0",
+    "family": "closed-higgs-factorised",
+    "packages": [
+     "benchmarks/gg-closed-higgs-open-top-boxes",
+     "benchmarks/gg-single-heavy-closed-higgs-vp"
+    ],
+    "released_by": "benchmarks/gg-closed-higgs-open-top-boxes",
+    "release_commit": "ae36ad8",
+    "uses_routes_py": false,
+    "sign": "sign agrees",
+    "basis_kind": "earlier independent review (rule 1)",
+    "basis_reviewer_independent": true
+   },
+   {
+    "graph": "D3387",
+    "stable_id": "2ec782708c5b9d8b30b4fa5fa5dbd5f2",
+    "cell": "gg-two_loop_born-0",
+    "family": "closed-higgs-factorised",
+    "packages": [
+     "benchmarks/gg-closed-higgs-open-top-nonabelian-vertex",
+     "benchmarks/gg-single-heavy-closed-higgs-vp"
+    ],
+    "released_by": "benchmarks/gg-closed-higgs-open-top-nonabelian-vertex",
+    "release_commit": "66a4f6b",
+    "uses_routes_py": false,
+    "sign": "sign agrees",
+    "basis_kind": "earlier independent review (rule 1)",
+    "basis_reviewer_independent": true
+   },
+   {
+    "graph": "D3403",
+    "stable_id": "2589a3015529fa5b6481f75aced09c52",
+    "cell": "gg-two_loop_born-0",
+    "family": "closed-higgs-factorised",
+    "packages": [
+     "benchmarks/gg-closed-higgs-open-top-nonabelian-vertex",
+     "benchmarks/gg-single-heavy-closed-higgs-vp"
+    ],
+    "released_by": "benchmarks/gg-closed-higgs-open-top-nonabelian-vertex",
+    "release_commit": "66a4f6b",
+    "uses_routes_py": false,
+    "sign": "sign agrees",
+    "basis_kind": "earlier independent review (rule 1)",
+    "basis_reviewer_independent": true
+   },
+   {
+    "graph": "D3417",
+    "stable_id": "e836000cba8dffa7c9491dcdd4b1585a",
+    "cell": "gg-two_loop_born-0",
+    "family": "closed-higgs-factorised",
+    "packages": [
+     "benchmarks/gg-closed-higgs-open-top-nonabelian-vertex",
+     "benchmarks/gg-single-heavy-closed-higgs-vp"
+    ],
+    "released_by": "benchmarks/gg-closed-higgs-open-top-nonabelian-vertex",
+    "release_commit": "66a4f6b",
+    "uses_routes_py": false,
+    "sign": "sign agrees",
+    "basis_kind": "earlier independent review (rule 1)",
+    "basis_reviewer_independent": true
+   },
+   {
+    "graph": "D3422",
+    "stable_id": "21f273b0e2d24f5158bbe4d338f6b41c",
+    "cell": "gg-two_loop_born-0",
+    "family": "closed-higgs-factorised",
+    "packages": [
+     "benchmarks/gg-closed-higgs-open-top-nonabelian-vertex",
+     "benchmarks/gg-single-heavy-closed-higgs-vp"
+    ],
+    "released_by": "benchmarks/gg-closed-higgs-open-top-nonabelian-vertex",
+    "release_commit": "66a4f6b",
+    "uses_routes_py": false,
+    "sign": "sign agrees",
+    "basis_kind": "earlier independent review (rule 1)",
+    "basis_reviewer_independent": true
+   },
+   {
+    "graph": "D3441",
+    "stable_id": "4cf10d3fe200f37df4c61eb555a375ac",
+    "cell": "gg-two_loop_born-0",
+    "family": "closed-higgs-factorised",
+    "packages": [
+     "benchmarks/gg-closed-higgs-open-top-nonabelian-vertex",
+     "benchmarks/gg-single-heavy-closed-higgs-vp"
+    ],
+    "released_by": "benchmarks/gg-closed-higgs-open-top-nonabelian-vertex",
+    "release_commit": "66a4f6b",
+    "uses_routes_py": false,
+    "sign": "sign agrees",
+    "basis_kind": "earlier independent review (rule 1)",
+    "basis_reviewer_independent": true
+   },
+   {
+    "graph": "D3444",
+    "stable_id": "4c6e4cfe378d6bb9b50d5db3ba748564",
+    "cell": "gg-two_loop_born-0",
+    "family": "closed-higgs-factorised",
+    "packages": [
+     "benchmarks/gg-closed-higgs-open-top-nonabelian-vertex",
+     "benchmarks/gg-single-heavy-closed-higgs-vp"
+    ],
+    "released_by": "benchmarks/gg-closed-higgs-open-top-nonabelian-vertex",
+    "release_commit": "66a4f6b",
+    "uses_routes_py": false,
+    "sign": "sign agrees",
+    "basis_kind": "earlier independent review (rule 1)",
+    "basis_reviewer_independent": true
+   },
+   {
+    "graph": "D3464",
+    "stable_id": "7e4cdcb2d5a45559f973b17b48730490",
+    "cell": "gg-two_loop_born-0",
+    "family": "closed-higgs-factorised",
+    "packages": [
+     "benchmarks/gg-closed-higgs-open-top-nonabelian-vertex",
+     "benchmarks/gg-single-heavy-closed-higgs-vp"
+    ],
+    "released_by": "benchmarks/gg-closed-higgs-open-top-nonabelian-vertex",
+    "release_commit": "66a4f6b",
+    "uses_routes_py": false,
+    "sign": "sign agrees",
+    "basis_kind": "earlier independent review (rule 1)",
+    "basis_reviewer_independent": true
+   },
+   {
+    "graph": "D3468",
+    "stable_id": "6457a4a123b8e25999804da7932bda54",
+    "cell": "gg-two_loop_born-0",
+    "family": "closed-higgs-factorised",
+    "packages": [
+     "benchmarks/gg-closed-higgs-open-top-nonabelian-vertex",
+     "benchmarks/gg-single-heavy-closed-higgs-vp"
+    ],
+    "released_by": "benchmarks/gg-closed-higgs-open-top-nonabelian-vertex",
+    "release_commit": "66a4f6b",
+    "uses_routes_py": false,
+    "sign": "sign agrees",
+    "basis_kind": "earlier independent review (rule 1)",
+    "basis_reviewer_independent": true
+   },
+   {
+    "graph": "D1246",
+    "stable_id": "ad906c4fc9fbbe10a59ff227de9fd453",
+    "cell": "gg-two_loop_born-0",
+    "family": "single-top-loop-factorised-open-higgs",
+    "packages": [
+     "benchmarks/gg-single-heavy-open-current"
+    ],
+    "released_by": "benchmarks/gg-single-heavy-open-current (per-graph values in fixtures/campaign.json.gz)",
+    "release_commit": "78aaf46",
+    "uses_routes_py": true,
+    "sign": "sign agrees",
+    "basis_kind": "earlier independent review (rule 1)",
+    "basis_reviewer_independent": "qualified"
+   },
+   {
+    "graph": "D1267",
+    "stable_id": "509b0ab2ea2d47665923d7f574056521",
+    "cell": "gg-two_loop_born-0",
+    "family": "single-top-loop-factorised-open-higgs",
+    "packages": [
+     "benchmarks/gg-single-heavy-open-current"
+    ],
+    "released_by": "benchmarks/gg-single-heavy-open-current",
+    "release_commit": "78aaf46",
+    "uses_routes_py": true,
+    "sign": "sign agrees",
+    "basis_kind": "earlier independent review (rule 1)",
+    "basis_reviewer_independent": "qualified"
+   },
+   {
+    "graph": "D1283",
+    "stable_id": "245c58c3ade787be3bccff32ab36f0b1",
+    "cell": "gg-two_loop_born-0",
+    "family": "single-top-loop-factorised-open-higgs",
+    "packages": [
+     "benchmarks/gg-single-heavy-open-current"
+    ],
+    "released_by": "benchmarks/gg-single-heavy-open-current",
+    "release_commit": "78aaf46",
+    "uses_routes_py": true,
+    "sign": "sign agrees",
+    "basis_kind": "earlier independent review (rule 1)",
+    "basis_reviewer_independent": "qualified"
+   },
+   {
+    "graph": "D3339",
+    "stable_id": "324484c5c598bd3992f2b82c6bd23d70",
+    "cell": "gg-two_loop_born-0",
+    "family": "single-top-loop-factorised-open-higgs",
+    "packages": [
+     "benchmarks/gg-single-heavy-open-current"
+    ],
+    "released_by": "benchmarks/gg-single-heavy-open-current",
+    "release_commit": "78aaf46",
+    "uses_routes_py": true,
+    "sign": "sign agrees",
+    "basis_kind": "earlier independent review (rule 1)",
+    "basis_reviewer_independent": "qualified"
+   },
+   {
+    "graph": "D3347",
+    "stable_id": "ae2da0d0e0a2c973bdcf3250ce83441a",
+    "cell": "gg-two_loop_born-0",
+    "family": "single-top-loop-factorised-open-higgs",
+    "packages": [
+     "benchmarks/gg-single-heavy-open-current"
+    ],
+    "released_by": "benchmarks/gg-single-heavy-open-current",
+    "release_commit": "78aaf46",
+    "uses_routes_py": true,
+    "sign": "sign agrees",
+    "basis_kind": "earlier independent review (rule 1)",
+    "basis_reviewer_independent": "qualified"
+   },
+   {
+    "graph": "D3392",
+    "stable_id": "b75a80c8047f807dea59590d7017cb3c",
+    "cell": "gg-two_loop_born-0",
+    "family": "single-top-loop-factorised-open-higgs",
+    "packages": [
+     "benchmarks/gg-single-heavy-open-current"
+    ],
+    "released_by": "benchmarks/gg-single-heavy-open-current",
+    "release_commit": "78aaf46",
+    "uses_routes_py": true,
+    "sign": "sign agrees",
+    "basis_kind": "earlier independent review (rule 1)",
+    "basis_reviewer_independent": "qualified"
+   },
+   {
+    "graph": "D3410",
+    "stable_id": "cab4462ee1b8d005dfd3c0e11d0e9e60",
+    "cell": "gg-two_loop_born-0",
+    "family": "single-top-loop-factorised-open-higgs",
+    "packages": [
+     "benchmarks/gg-single-heavy-open-current"
+    ],
+    "released_by": "benchmarks/gg-single-heavy-open-current",
+    "release_commit": "78aaf46",
+    "uses_routes_py": true,
+    "sign": "sign agrees",
+    "basis_kind": "earlier independent review (rule 1)",
+    "basis_reviewer_independent": "qualified"
+   },
+   {
+    "graph": "D3485",
+    "stable_id": "47df661519fd4235887e057dc16745b0",
+    "cell": "gg-two_loop_born-0",
+    "family": "single-top-loop-factorised-open-higgs",
+    "packages": [
+     "benchmarks/gg-single-heavy-open-current"
+    ],
+    "released_by": "benchmarks/gg-single-heavy-open-current",
+    "release_commit": "78aaf46",
+    "uses_routes_py": true,
+    "sign": "sign agrees",
+    "basis_kind": "earlier independent review (rule 1)",
+    "basis_reviewer_independent": "qualified"
+   },
+   {
+    "graph": "D3490",
+    "stable_id": "7d43820d8e9067eda26c9ff527291560",
+    "cell": "gg-two_loop_born-0",
+    "family": "single-top-loop-factorised-open-higgs",
+    "packages": [
+     "benchmarks/gg-single-heavy-open-current"
+    ],
+    "released_by": "benchmarks/gg-single-heavy-open-current",
+    "release_commit": "78aaf46",
+    "uses_routes_py": true,
+    "sign": "sign agrees",
+    "basis_kind": "earlier independent review (rule 1)",
+    "basis_reviewer_independent": "qualified"
+   },
+   {
+    "graph": "D042",
+    "stable_id": "e0e82bb7a54bb704b208d7cdad52b92b",
+    "cell": "qqbar-two_loop_born-1",
+    "family": "light-bubble-x-one-loop-top-current",
+    "packages": [
+     "benchmarks/qqbar-bridge-partners",
+     "benchmarks/qqbar-bridge-top-current",
+     "benchmarks/<private directory>",
+     "benchmarks/qqbar-heavy-bubble-chains",
+     "benchmarks/qqbar-nl0-one-loop-products38"
+    ],
+    "released_by": "benchmarks/qqbar-bridge-top-current (top word tn~H~ntb, κ = −1.5i). A byte-identical copy is in <private directory> (806e96a).",
+    "release_commit": "aca4b4d",
+    "uses_routes_py": true,
+    "sign": "sign agrees",
+    "basis_kind": "earlier independent review (rule 1)",
+    "basis_reviewer_independent": true
+   },
+   {
+    "graph": "D045",
+    "stable_id": "2e8974bcfcd4823ab03670ce6480ef39",
+    "cell": "qqbar-two_loop_born-1",
+    "family": "light-bubble-x-one-loop-top-current",
+    "packages": [
+     "benchmarks/qqbar-bridge-partners",
+     "benchmarks/qqbar-bridge-top-current",
+     "benchmarks/<private directory>",
+     "benchmarks/qqbar-heavy-bubble-chains",
+     "benchmarks/qqbar-nl0-one-loop-products-uv32"
+    ],
+    "released_by": "benchmarks/qqbar-bridge-top-current (top word tH-n~ntb, κ = +1.5i). Byte-identical copy in <private directory> (806e96a).",
+    "release_commit": "aca4b4d",
+    "uses_routes_py": true,
+    "sign": "sign agrees",
+    "basis_kind": "earlier independent review (rule 1)",
+    "basis_reviewer_independent": true
+   },
+   {
+    "graph": "D048",
+    "stable_id": "4bcea4e8af6cb872440b6ba5a425f069",
+    "cell": "qqbar-two_loop_born-1",
+    "family": "light-bubble-x-one-loop-top-current",
+    "packages": [
+     "benchmarks/qqbar-bridge-partners",
+     "benchmarks/qqbar-bridge-top-current",
+     "benchmarks/<private directory>",
+     "benchmarks/qqbar-heavy-bubble-chains",
+     "benchmarks/qqbar-nl0-one-loop-products-uv32"
+    ],
+    "released_by": "benchmarks/qqbar-bridge-top-current (top word tn~n-Htb, κ = −1.5i). Byte-identical copy in <private directory> (806e96a).",
+    "release_commit": "aca4b4d",
+    "uses_routes_py": true,
+    "sign": "sign agrees",
+    "basis_kind": "earlier independent review (rule 1)",
+    "basis_reviewer_independent": true
+   },
+   {
+    "graph": "D040",
+    "stable_id": "abee8f5975eabd9c2559adc3b37a0e43",
+    "cell": "qqbar-two_loop_born-1",
+    "family": "nonabelian-top-vertex-light-bubble",
+    "packages": [
+     "benchmarks/qqbar-bridge-partners",
+     "benchmarks/<private directory>",
+     "benchmarks/qqbar-incoming-nonabelian",
+     "benchmarks/qqbar-topside-three-gluon-six",
+     "benchmarks/two-loop-planar-family-coverage.json"
+    ],
+    "released_by": "benchmarks/qqbar-topside-three-gluon-six (the only package that releases it)",
+    "release_commit": "2961813",
+    "uses_routes_py": false,
+    "sign": "sign agrees",
+    "basis_kind": "earlier independent review (rule 1)",
+    "basis_reviewer_independent": true
+   },
+   {
+    "graph": "D041",
+    "stable_id": "56a279035d7a6d6e2c4db4e560260ee5",
+    "cell": "qqbar-two_loop_born-1",
+    "family": "nonabelian-top-vertex-light-bubble",
+    "packages": [
+     "benchmarks/qqbar-bridge-partners",
+     "benchmarks/<private directory>",
+     "benchmarks/qqbar-incoming-nonabelian",
+     "benchmarks/qqbar-topside-three-gluon-six"
+    ],
+    "released_by": "benchmarks/qqbar-topside-three-gluon-six (the only package that releases it)",
+    "release_commit": "2961813",
+    "uses_routes_py": false,
+    "sign": "sign agrees",
+    "basis_kind": "earlier independent review (rule 1)",
+    "basis_reviewer_independent": true
+   },
+   {
+    "graph": "D043",
+    "stable_id": "e92aad2763f290924a031643da01c2d1",
+    "cell": "qqbar-two_loop_born-1",
+    "family": "nonabelian-top-vertex-light-bubble",
+    "packages": [
+     "benchmarks/nl0-bubble-insertions-massive-hosts",
+     "benchmarks/qqbar-bridge-partners",
+     "benchmarks/<private directory>",
+     "benchmarks/qqbar-incoming-nonabelian",
+     "benchmarks/qqbar-topside-three-gluon-six"
+    ],
+    "released_by": "benchmarks/qqbar-topside-three-gluon-six (the only package that releases it)",
+    "release_commit": "2961813",
+    "uses_routes_py": false,
+    "sign": "sign agrees",
+    "basis_kind": "earlier independent review (rule 1)",
+    "basis_reviewer_independent": true
+   },
+   {
+    "graph": "D044",
+    "stable_id": "d9e56c9498318744e164080416c66aab",
+    "cell": "qqbar-two_loop_born-1",
+    "family": "nonabelian-top-vertex-light-bubble",
+    "packages": [
+     "benchmarks/nl0-bubble-insertions-massive-hosts",
+     "benchmarks/qqbar-bridge-partners",
+     "benchmarks/<private directory>",
+     "benchmarks/qqbar-incoming-nonabelian",
+     "benchmarks/qqbar-topside-three-gluon-six"
+    ],
+    "released_by": "benchmarks/qqbar-topside-three-gluon-six (the only package that releases it)",
+    "release_commit": "2961813",
+    "uses_routes_py": false,
+    "sign": "sign agrees",
+    "basis_kind": "earlier independent review (rule 1)",
+    "basis_reviewer_independent": true
+   },
+   {
+    "graph": "D046",
+    "stable_id": "501b542387e9d0cad60c2c4ffb8dcea1",
+    "cell": "qqbar-two_loop_born-1",
+    "family": "nonabelian-top-vertex-light-bubble",
+    "packages": [
+     "benchmarks/nl0-bubble-insertions-massive-hosts",
+     "benchmarks/qqbar-bridge-partners",
+     "benchmarks/<private directory>",
+     "benchmarks/qqbar-incoming-nonabelian",
+     "benchmarks/qqbar-topside-three-gluon-six"
+    ],
+    "released_by": "benchmarks/qqbar-topside-three-gluon-six (the only package that releases it)",
+    "release_commit": "2961813",
+    "uses_routes_py": false,
+    "sign": "sign agrees",
+    "basis_kind": "earlier independent review (rule 1)",
+    "basis_reviewer_independent": true
+   },
+   {
+    "graph": "D047",
+    "stable_id": "e5633b11ca34b68c1b264982accc7393",
+    "cell": "qqbar-two_loop_born-1",
+    "family": "nonabelian-top-vertex-light-bubble",
+    "packages": [
+     "benchmarks/nl0-bubble-insertions-massive-hosts",
+     "benchmarks/qqbar-bridge-partners",
+     "benchmarks/<private directory>",
+     "benchmarks/qqbar-incoming-nonabelian",
+     "benchmarks/qqbar-topside-three-gluon-six"
+    ],
+    "released_by": "benchmarks/qqbar-topside-three-gluon-six (the only package that releases it)",
+    "release_commit": "2961813",
+    "uses_routes_py": false,
+    "sign": "sign agrees",
+    "basis_kind": "earlier independent review (rule 1)",
+    "basis_reviewer_independent": true
+   },
+   {
+    "graph": "D038",
+    "stable_id": "5cf05a5e9d79c5de146781e8955a4419",
+    "cell": "qqbar-two_loop_born-0",
+    "family": "gauge-top-line",
+    "packages": [
+     "benchmarks/nl0-bubble-insertions-massive-hosts"
+    ],
+    "released_by": "benchmarks/nl0-bubble-insertions-massive-hosts (results-pilot.json; ghost-loop graph, host Hc3ee3661e7, n_l^1 partner qq D044)",
+    "release_commit": "fe3d3fe",
+    "uses_routes_py": false,
+    "sign": "sign agrees",
+    "basis_kind": "earlier independent review (rule 1)",
+    "basis_reviewer_independent": true
+   },
+   {
+    "graph": "D039",
+    "stable_id": "a78704644c80ee1ec534c7c77f7f6c41",
+    "cell": "qqbar-two_loop_born-0",
+    "family": "gauge-top-line",
+    "packages": [
+     "benchmarks/nl0-bubble-insertions-massive-hosts"
+    ],
+    "released_by": "benchmarks/nl0-bubble-insertions-massive-hosts (results-pilot.json; ghost-loop graph, host Hdccb31cbdd, n_l^1 partner qq D043)",
+    "release_commit": "fe3d3fe",
+    "uses_routes_py": false,
+    "sign": "sign agrees",
+    "basis_kind": "earlier independent review (rule 1)",
+    "basis_reviewer_independent": true
+   },
+   {
+    "graph": "D041",
+    "stable_id": "640566bcecf470f656ca9bb6649d2f49",
+    "cell": "qqbar-two_loop_born-0",
+    "family": "gauge-top-line",
+    "packages": [
+     "benchmarks/nl0-bubble-insertions-massive-hosts"
+    ],
+    "released_by": "benchmarks/nl0-bubble-insertions-massive-hosts (results-pilot.json; ghost-loop graph, host He6bdaf6bb8, n_l^1 partner qq D047)",
+    "release_commit": "fe3d3fe",
+    "uses_routes_py": false,
+    "sign": "sign agrees",
+    "basis_kind": "earlier independent review (rule 1)",
+    "basis_reviewer_independent": true
+   },
+   {
+    "graph": "D042",
+    "stable_id": "90d368427ae5d536e96b06948392a051",
+    "cell": "qqbar-two_loop_born-0",
+    "family": "gauge-top-line",
+    "packages": [
+     "benchmarks/nl0-bubble-insertions-massive-hosts"
+    ],
+    "released_by": "benchmarks/nl0-bubble-insertions-massive-hosts (results-pilot.json; ghost-loop graph, host Hfa4055e09a, n_l^1 partner qq D046)",
+    "release_commit": "fe3d3fe",
+    "uses_routes_py": false,
+    "sign": "sign agrees",
+    "basis_kind": "earlier independent review (rule 1)",
+    "basis_reviewer_independent": true
+   },
+   {
+    "graph": "D108",
+    "stable_id": "e399448dc11cbe26eda0638d66d2cdb9",
+    "cell": "qqbar-two_loop_born-0",
+    "family": "gauge-top-line",
+    "packages": [
+     "benchmarks/nl0-bubble-insertions-massive-hosts"
+    ],
+    "released_by": "benchmarks/nl0-bubble-insertions-massive-hosts (results-pilot.json; gluon-loop graph, host Hdccb31cbdd, n_l^1 partner qq D043)",
+    "release_commit": "fe3d3fe",
+    "uses_routes_py": false,
+    "sign": "sign agrees",
+    "basis_kind": "earlier independent review (rule 1)",
+    "basis_reviewer_independent": true
+   },
+   {
+    "graph": "D109",
+    "stable_id": "eb1a4993b45489226f7576eb33d9ef39",
+    "cell": "qqbar-two_loop_born-0",
+    "family": "gauge-top-line",
+    "packages": [
+     "benchmarks/nl0-bubble-insertions-massive-hosts"
+    ],
+    "released_by": "benchmarks/nl0-bubble-insertions-massive-hosts (results-pilot.json; gluon-loop graph, host Hc3ee3661e7, n_l^1 partner qq D044)",
+    "release_commit": "fe3d3fe",
+    "uses_routes_py": false,
+    "sign": "sign agrees",
+    "basis_kind": "earlier independent review (rule 1)",
+    "basis_reviewer_independent": true
+   },
+   {
+    "graph": "D112",
+    "stable_id": "ad9de21ccb43097e81755e64a677cee9",
+    "cell": "qqbar-two_loop_born-0",
+    "family": "gauge-top-line",
+    "packages": [
+     "benchmarks/nl0-bubble-insertions-massive-hosts"
+    ],
+    "released_by": "benchmarks/nl0-bubble-insertions-massive-hosts (results-pilot.json; gluon-loop graph, host Hfa4055e09a, n_l^1 partner qq D046)",
+    "release_commit": "fe3d3fe",
+    "uses_routes_py": false,
+    "sign": "sign agrees",
+    "basis_kind": "earlier independent review (rule 1)",
+    "basis_reviewer_independent": true
+   },
+   {
+    "graph": "D113",
+    "stable_id": "7f8972116906b79a034a71c2737ef069",
+    "cell": "qqbar-two_loop_born-0",
+    "family": "gauge-top-line",
+    "packages": [
+     "benchmarks/nl0-bubble-insertions-massive-hosts"
+    ],
+    "released_by": "benchmarks/nl0-bubble-insertions-massive-hosts (results-pilot.json; gluon-loop graph, host He6bdaf6bb8, n_l^1 partner qq D047)",
+    "release_commit": "fe3d3fe",
+    "uses_routes_py": false,
+    "sign": "sign agrees",
+    "basis_kind": "earlier independent review (rule 1)",
+    "basis_reviewer_independent": true
+   },
+   {
+    "graph": "D318",
+    "stable_id": "dbbb2b72b74fc89a7451382a016460dd",
+    "cell": "qqbar-two_loop_born-0",
+    "family": "gauge-top-line",
+    "packages": [
+     "benchmarks/qqbar-nl0-one-loop-products-stage2",
+     "benchmarks/qqbar-nl0-one-loop-products38"
+    ],
+    "released_by": "benchmarks/qqbar-nl0-one-loop-products-stage2 (item 3, blocks HT x NB; central route C)",
+    "release_commit": "5f6c2b9",
+    "uses_routes_py": "not verified. The README says 'Route C shares no code with that engine' (the ε-circle family); nothing public states the relation to routes.py.",
+    "sign": "sign agrees",
+    "basis_kind": "own value (rule 2)",
+    "basis_reviewer_independent": null
+   },
+   {
+    "graph": "D322",
+    "stable_id": "1df1c8d98dbe761ea20cab6e31cf551d",
+    "cell": "qqbar-two_loop_born-0",
+    "family": "gauge-top-line",
+    "packages": [
+     "benchmarks/qqbar-nl0-one-loop-products-stage2",
+     "benchmarks/qqbar-nl0-one-loop-products38"
+    ],
+    "released_by": "benchmarks/qqbar-nl0-one-loop-products-stage2 (item 3, NT x HB; central C)",
+    "release_commit": "5f6c2b9",
+    "uses_routes_py": "not verified",
+    "sign": "sign agrees",
+    "basis_kind": "own value (rule 2)",
+    "basis_reviewer_independent": null
+   },
+   {
+    "graph": "D352",
+    "stable_id": "dfb782fb97fa129e7d5bf65d8e91ec29",
+    "cell": "qqbar-two_loop_born-0",
+    "family": "gauge-top-line",
+    "packages": [
+     "benchmarks/qqbar-nl0-one-loop-products-stage2",
+     "benchmarks/qqbar-nl0-one-loop-products38"
+    ],
+    "released_by": "benchmarks/qqbar-nl0-one-loop-products-stage2 (item 3, NB x SIG35; central C)",
+    "release_commit": "5f6c2b9",
+    "uses_routes_py": "not verified",
+    "sign": "sign agrees",
+    "basis_kind": "own value (rule 2)",
+    "basis_reviewer_independent": null
+   },
+   {
+    "graph": "D367",
+    "stable_id": "9f8916655f30e600af3aee83c96be0f3",
+    "cell": "qqbar-two_loop_born-0",
+    "family": "gauge-top-line",
+    "packages": [
+     "benchmarks/qqbar-nl0-one-loop-products-stage2",
+     "benchmarks/qqbar-nl0-one-loop-products38"
+    ],
+    "released_by": "benchmarks/qqbar-nl0-one-loop-products-stage2 (item 3, NT x SIG45; central C)",
+    "release_commit": "5f6c2b9",
+    "uses_routes_py": "not verified",
+    "sign": "sign agrees",
+    "basis_kind": "own value (rule 2)",
+    "basis_reviewer_independent": null
+   },
+   {
+    "graph": "D335",
+    "stable_id": "84760f20f1ca04d6d8216c8a6b457115",
+    "cell": "qqbar-two_loop_born-0",
+    "family": "single-heavy-reducible-chains",
+    "packages": [
+     "benchmarks/qqbar-heavy-bubble-chains"
+    ],
+    "released_by": "benchmarks/qqbar-heavy-bubble-chains (class (a): Π_t x tn~H~ntb current, sibling D042; through ε^0, ε^1 withheld)",
+    "release_commit": "0f5fafb (6143811 later changed only README and provenance)",
+    "uses_routes_py": "Route A: not verified. Route C: yes, it imports routes and calls routes.Graph per graph with bridge.graph_value (native/run_native.py:31,92,98).",
+    "sign": "sign agrees",
+    "basis_kind": "own value (rule 2)",
+    "basis_reviewer_independent": null
+   },
+   {
+    "graph": "D356",
+    "stable_id": "f5b3e91957441d4c4cd7e404563b395b",
+    "cell": "qqbar-two_loop_born-0",
+    "family": "single-heavy-reducible-chains",
+    "packages": [
+     "benchmarks/qqbar-heavy-bubble-chains"
+    ],
+    "released_by": "benchmarks/qqbar-heavy-bubble-chains (class (a), tH-n~ntb, sibling D045)",
+    "release_commit": "0f5fafb",
+    "uses_routes_py": "As D335.",
+    "sign": "sign agrees",
+    "basis_kind": "own value (rule 2)",
+    "basis_reviewer_independent": null
+   },
+   {
+    "graph": "D372",
+    "stable_id": "5253d51ba6efa4f4ee5e63c2385e7d03",
+    "cell": "qqbar-two_loop_born-0",
+    "family": "single-heavy-reducible-chains",
+    "packages": [
+     "benchmarks/qqbar-heavy-bubble-chains"
+    ],
+    "released_by": "benchmarks/qqbar-heavy-bubble-chains (class (a), tn~n-Htb, sibling D048)",
+    "release_commit": "0f5fafb",
+    "uses_routes_py": "As D335.",
+    "sign": "sign agrees",
+    "basis_kind": "own value (rule 2)",
+    "basis_reviewer_independent": null
+   },
+   {
+    "graph": "D034",
+    "stable_id": "ba0d1179ff2900ec56206b06ef1bc9f3",
+    "cell": "qqbar-two_loop_born-0",
+    "family": "gauge-reducible-products",
+    "packages": [
+     "benchmarks/qqbar-nl0-one-loop-products38"
+    ],
+    "released_by": "benchmarks/qqbar-nl0-one-loop-products38 (class 'X x finite non-Abelian box': Bgh(s) x word tn~H~ntb, from ε^-1 to ε^0)",
+    "release_commit": "d79d0b6",
+    "uses_routes_py": "Indirect only. products.py imports only chains and mpmath (uv32/producer/products.py:34,37). The word comes from the native engine, and the public driver of that engine for these words imports routes (qqbar-bridge-top-current/bridge.py:41) and takes colour from routes.Graph.colour (bridge.py:183). native_currents.py itself is not public: not verified.",
+    "sign": "sign agrees",
+    "basis_kind": "own value (rule 2)",
+    "basis_reviewer_independent": null
+   },
+   {
+    "graph": "D037",
+    "stable_id": "d19a5c9eb25d96224cb03f72f7070f41",
+    "cell": "qqbar-two_loop_born-0",
+    "family": "gauge-reducible-products",
+    "packages": [
+     "benchmarks/qqbar-nl0-one-loop-products-uv32",
+     "benchmarks/qqbar-nl0-one-loop-products38"
+    ],
+    "released_by": "benchmarks/qqbar-nl0-one-loop-products-uv32 (Bgh(s) x tH-n~ntb, ε^-2..ε^0); withheld in products38",
+    "release_commit": "9f553ea",
+    "uses_routes_py": "Indirect. products.py imports only chains (uv32/producer/products.py:37). The word comes from the private native_currents.py, the native engine export. The public word driver imports routes (qqbar-bridge-top-current/bridge.py:41).",
+    "sign": "sign agrees",
+    "basis_kind": "own value (rule 2)",
+    "basis_reviewer_independent": null
+   },
+   {
+    "graph": "D040",
+    "stable_id": "6609851c670fc49a70e67e3ffb1a4351",
+    "cell": "qqbar-two_loop_born-0",
+    "family": "gauge-reducible-products",
+    "packages": [
+     "benchmarks/qqbar-nl0-one-loop-products-uv32",
+     "benchmarks/qqbar-nl0-one-loop-products38"
+    ],
+    "released_by": "benchmarks/qqbar-nl0-one-loop-products-uv32 (Bgh(s) x tn~n-Htb)",
+    "release_commit": "9f553ea",
+    "uses_routes_py": "As D037 (indirect).",
+    "sign": "sign agrees",
+    "basis_kind": "own value (rule 2)",
+    "basis_reviewer_independent": null
+   },
+   {
+    "graph": "D103",
+    "stable_id": "d7c926a7d7d0f5423533b84dd41e6b01",
+    "cell": "qqbar-two_loop_born-0",
+    "family": "gauge-reducible-products",
+    "packages": [
+     "benchmarks/qqbar-nl0-one-loop-products38"
+    ],
+    "released_by": "benchmarks/qqbar-nl0-one-loop-products38 (Bg(s) x tn~H~ntb)",
+    "release_commit": "d79d0b6",
+    "uses_routes_py": "As D034 (indirect; not verified).",
+    "sign": "sign agrees",
+    "basis_kind": "own value (rule 2)",
+    "basis_reviewer_independent": null
+   },
+   {
+    "graph": "D107",
+    "stable_id": "bee8f184d7065328e3def5d22f154ad7",
+    "cell": "qqbar-two_loop_born-0",
+    "family": "gauge-reducible-products",
+    "packages": [
+     "benchmarks/qqbar-nl0-one-loop-products-uv32",
+     "benchmarks/qqbar-nl0-one-loop-products38"
+    ],
+    "released_by": "benchmarks/qqbar-nl0-one-loop-products-uv32 (Bg(s) x tH-n~ntb)",
+    "release_commit": "9f553ea",
+    "uses_routes_py": "As D037.",
+    "sign": "sign agrees",
+    "basis_kind": "own value (rule 2)",
+    "basis_reviewer_independent": null
+   },
+   {
+    "graph": "D111",
+    "stable_id": "494babbac06523b07440345cc9f7fa2f",
+    "cell": "qqbar-two_loop_born-0",
+    "family": "gauge-reducible-products",
+    "packages": [
+     "benchmarks/qqbar-nl0-one-loop-products-uv32",
+     "benchmarks/qqbar-nl0-one-loop-products38"
+    ],
+    "released_by": "benchmarks/qqbar-nl0-one-loop-products-uv32 (Bg(s) x tn~n-Htb)",
+    "release_commit": "9f553ea",
+    "uses_routes_py": "As D037.",
+    "sign": "sign agrees",
+    "basis_kind": "own value (rule 2)",
+    "basis_reviewer_independent": null
+   },
+   {
+    "graph": "D145",
+    "stable_id": "711365c70b41c7b84722f31e53275a83",
+    "cell": "qqbar-two_loop_born-0",
+    "family": "gauge-reducible-products",
+    "packages": [
+     "benchmarks/qqbar-nl0-one-loop-products38"
+    ],
+    "released_by": "benchmarks/qqbar-nl0-one-loop-products38 (Vq1-NA(s) x tn~H~ntb)",
+    "release_commit": "d79d0b6",
+    "uses_routes_py": "As D034 (indirect; not verified).",
+    "sign": "not checked",
+    "not_checked_reason": "not checked (engine not applicable)",
+    "basis_kind": "own value (rule 2)",
+    "basis_reviewer_independent": null
+   },
+   {
+    "graph": "D152",
+    "stable_id": "4977d1bee95f27ee8390c104dd73fc11",
+    "cell": "qqbar-two_loop_born-0",
+    "family": "gauge-reducible-products",
+    "packages": [
+     "benchmarks/qqbar-nl0-one-loop-products-uv32",
+     "benchmarks/qqbar-nl0-one-loop-products38"
+    ],
+    "released_by": "benchmarks/qqbar-nl0-one-loop-products-uv32 (Vq1-NA(s) x tH-n~ntb)",
+    "release_commit": "9f553ea",
+    "uses_routes_py": "As D037.",
+    "sign": "not checked",
+    "not_checked_reason": "not checked (engine not applicable)",
+    "basis_kind": "own value (rule 2)",
+    "basis_reviewer_independent": null
+   },
+   {
+    "graph": "D159",
+    "stable_id": "ec680d4ae4f91706f77b33402fb359e1",
+    "cell": "qqbar-two_loop_born-0",
+    "family": "gauge-reducible-products",
+    "packages": [
+     "benchmarks/qqbar-nl0-one-loop-products-uv32",
+     "benchmarks/qqbar-nl0-one-loop-products38"
+    ],
+    "released_by": "benchmarks/qqbar-nl0-one-loop-products-uv32 (Vq1-NA(s) x tn~n-Htb)",
+    "release_commit": "9f553ea",
+    "uses_routes_py": "As D037.",
+    "sign": "not checked",
+    "not_checked_reason": "not checked (engine not applicable)",
+    "basis_kind": "own value (rule 2)",
+    "basis_reviewer_independent": null
+   },
+   {
+    "graph": "D241",
+    "stable_id": "899d8f565f094966a46f1cd5dbb573cd",
+    "cell": "qqbar-two_loop_born-0",
+    "family": "gauge-reducible-products",
+    "packages": [
+     "benchmarks/qqbar-nl0-one-loop-products38"
+    ],
+    "released_by": "benchmarks/qqbar-nl0-one-loop-products38 (Vq1-A(s) x tn~H~ntb, from ε^-2 to ε^0)",
+    "release_commit": "d79d0b6",
+    "uses_routes_py": "As D034 (indirect; not verified).",
+    "sign": "not checked",
+    "not_checked_reason": "not checked (engine not applicable)",
+    "basis_kind": "own value (rule 2)",
+    "basis_reviewer_independent": null
+   },
+   {
+    "graph": "D251",
+    "stable_id": "e4f5406b5deab3dc8a61d2cd22b364f3",
+    "cell": "qqbar-two_loop_born-0",
+    "family": "gauge-reducible-products",
+    "packages": [
+     "benchmarks/qqbar-nl0-one-loop-products-uv32",
+     "benchmarks/qqbar-nl0-one-loop-products38"
+    ],
+    "released_by": "benchmarks/qqbar-nl0-one-loop-products-uv32 (Vq1-A(s) x tH-n~ntb, ε^-3..ε^0)",
+    "release_commit": "9f553ea",
+    "uses_routes_py": "As D037.",
+    "sign": "not checked",
+    "not_checked_reason": "not checked (engine not applicable)",
+    "basis_kind": "own value (rule 2)",
+    "basis_reviewer_independent": null
+   },
+   {
+    "graph": "D261",
+    "stable_id": "db5db48573a25ec4d35a34587cfa989b",
+    "cell": "qqbar-two_loop_born-0",
+    "family": "gauge-reducible-products",
+    "packages": [
+     "benchmarks/qqbar-nl0-one-loop-products-uv32",
+     "benchmarks/qqbar-nl0-one-loop-products38"
+    ],
+    "released_by": "benchmarks/qqbar-nl0-one-loop-products-uv32 (Vq1-A(s) x tn~n-Htb)",
+    "release_commit": "9f553ea",
+    "uses_routes_py": "As D037.",
+    "sign": "not checked",
+    "not_checked_reason": "not checked (engine not applicable)",
+    "basis_kind": "own value (rule 2)",
+    "basis_reviewer_independent": null
+   },
+   {
+    "graph": "D337",
+    "stable_id": "3cf161d8789d2a3df201ea694758b1d6",
+    "cell": "qqbar-two_loop_born-0",
+    "family": "closed-higgs-factorised",
+    "packages": [
+     "benchmarks/qqbar-heavy-bubble-chains",
+     "benchmarks/qqbar-nl0-one-loop-products-stage2",
+     "benchmarks/qqbar-nl0-one-loop-products38"
+    ],
+    "released_by": "benchmarks/qqbar-nl0-one-loop-products-stage2 (item 1: T_H x on-shell non-Abelian t tbar g*(K) vertex; central A); 'not reached' in products38",
+    "release_commit": "5f6c2b9",
+    "uses_routes_py": "not verified (code not public; no mention of routes.py)",
+    "sign": "sign agrees",
+    "basis_kind": "earlier independent review (rule 1)",
+    "basis_reviewer_independent": "yes per record; blinding not stated"
+   },
+   {
+    "graph": "D339",
+    "stable_id": "64895a60be11e505a53da6dd9955c8b2",
+    "cell": "qqbar-two_loop_born-0",
+    "family": "closed-higgs-factorised",
+    "packages": [
+     "benchmarks/qqbar-heavy-bubble-chains",
+     "benchmarks/qqbar-nl0-one-loop-products-stage2",
+     "benchmarks/qqbar-nl0-one-loop-products38"
+    ],
+    "released_by": "benchmarks/qqbar-nl0-one-loop-products-stage2 (item 1; central A)",
+    "release_commit": "5f6c2b9",
+    "uses_routes_py": "not verified",
+    "sign": "sign agrees",
+    "basis_kind": "own value (rule 2)",
+    "basis_reviewer_independent": null
+   }
+  ],
+  "exact_zeros": [
+   "D0927",
+   "D0934",
+   "D0941",
+   "D0960",
+   "D0967",
+   "D0974"
+  ],
+  "out_of_definition": [
+   "D0709",
+   "D0710",
+   "D0724",
+   "D0736",
+   "D1445",
+   "D1446",
+   "D1449",
+   "D1464",
+   "D1473",
+   "D1474",
+   "D1475",
+   "D1476",
+   "D1487",
+   "D1488",
+   "D1528",
+   "D1529",
+   "D1532",
+   "D1547",
+   "D1556",
+   "D1557",
+   "D1558",
+   "D1559",
+   "D1570",
+   "D1571",
+   "D172",
+   "D173",
+   "D187",
+   "D199",
+   "D275",
+   "D276",
+   "D281",
+   "D282",
+   "D292",
+   "D298",
+   "D306",
+   "D310"
+  ],
+  "localisation_routes_py": {
+   "public_routes_py": {
+    "file": "benchmarks/gg-factorized-top-current/routes.py at f4d00ab",
+    "sha256": "90a556ad25c055cb85f1c1e9b39c8c0f54af506928590c1fa44a15cdeade9fe3",
+    "lorentz": {
+     "168": "            if k in (\"ggg\",):",
+     "169": "                legs = [x for x in self.inc[v] if (isinstance(x, tuple) and x[1] in (\"g1\", \"g2\")) or (not isinstance(x, tuple) and self.E[x][\"pdg\"] == 21)]",
+     "170": "                assert len(legs) == 3, (self.name, v, legs)",
+     "171": "                labs = [glab(x, v) for x in legs]",
+     "172": "                moms = [self._in_mom(x, v, lv) for x in legs]",
+     "173": "                alts = []",
+     "174": "                for (i, j, kk) in ((0, 1, 2), (1, 2, 0), (2, 0, 1)):",
+     "175": "                    diff = (moms[i][0] - moms[j][0], moms[i][1] - moms[j][1])",
+     "176": "                    alts.append((1.0, [], [(\"II\", labs[i], labs[j]), (\"VI\", diff, labs[kk])]))"
+    },
+    "colour": {
+     "321": "            elif k == \"ggg\":",
+     "322": "                legs = [x for x in items if (isinstance(x, tuple) and x[1] in (\"g1\", \"g2\")) or (not isinstance(x, tuple) and self.E[x][\"pdg\"] == 21)]",
+     "323": "                ops.append(kin.FABC.astype(complex))"
+    },
+    "verdict": "both the ggg Lorentz vertex (V = g(k_i - k_j) cyclic, incoming) and f^{abc} take the legs in the same order, self.inc[v] filtered to gluons; V f is invariant under any leg permutation, so a per-graph evaluation with routes.py cannot produce an orientation-dependent sign. No defect line in routes.py."
+   },
+   "private_producer_factor_cache": {
+    "sha256": "445757f15ec581c4ece8781a5b5c7f7351215d8239204908484808ec60da570e",
+    "mechanism": "factor Lorentz series are computed once per seg_key (first graph carrying the key) and reused; seg_key sorts the ggg attachments, so two orientations share one series; graph_series multiplies by g.colour() of the current graph, built in that graph's own leg order. For a graph whose ggg leg-order parity differs from the representative's, V and f^{abc} are taken in orders of opposite parity: overall factor -1."
+   },
+   "a3_prediction": {
+    "rule": "flip iff parity(graph) != parity(representative), representative = first graph per factor in sorted order (the producer PLAN order not verified)",
+    "n_correct": 16,
+    "n": 16
+   }
+  },
+  "independence": "Graphs marked \"own value\" were computed with my own code: src/qq.py and src/qqrun.py (Feynman rules, D-dim Clifford algebra, colour network, assembly; one-loop engine src/engine.py, src/alg.py from my stage-3 review). Only route topology is read from the q qbar inventory (inputs/qqbar-full-inventory-nl1active.json; the q qbar n_l^0 routes are not in a public fixture) and events from the public fixture. No producer, reviewer or routes.py code was imported or run. Graphs marked \"earlier independent review\" rest on the cited review records. Fresh-context subagents of this session read those records read-only on the public tree (evidence/agent-*.json); I spot-checked the blind closed-Higgs review values myself (evidence/spot-nav.json). A reviewer that imports routes.py for event loading only is marked qualified in its row. The uv32 fix32 review is not used as a sign basis, because its f^abc sign was fixed at value level; those graphs were recomputed (addendum 2).",
+  "own_engine_calibration_and_controls": {
+   "calibration": "Before any comparison of the audited graphs, src/qq.py reproduced my earlier independent q qbar values for D705 (no ggg) and D337 (ggg, parity 1) at the c grid, sign included (<private directory>, d337-archived.json).",
+   "orientation_control": {
+    "what": "D318 (parity 0) and D322 (parity 1), archived, c grid: every ggg leg list reversed (QQ_REVERSE_GGG=1). V3 and f^abc both change sign under the odd permutation, so V*f and the graph must be unchanged.",
+    "graphs": {
+     "D318": {
+      "max_rel_diff": 3.5728123618264344e-16,
+      "pass": true
+     },
+     "D322": {
+      "max_rel_diff": 2.7809231544425705e-16,
+      "pass": true
+     }
+    },
+    "pass": true
+   }
+  },
+  "evidence_sha256": {
+   "evidence/census-gtg.json": "88ce92ed99209a2db4a36dc162313bc951c17b769343e6b523738534757d455d",
+   "evidence/a3-features.json": "d1ef8a7de59f078f432b79cf9af7a5c6d466634a5623d074221828d96bbd59c5",
+   "evidence/localisation.json": "6af5786f6ca45d571a4331877e97e14d972fb14f791d4c682b19c0bf1e2144bb",
+   "evidence/review-scan.json": "a5a2ac6b1c43e2351b932f8eee7de7aa9ee1f63473a356510ee2e0df7686d461",
+   "evidence/spot-nav.json": "91d76b1115eafd457a1257303e9a1244fc838045319d15ae2c92617eda5f1100",
+   "evidence/word-parity.json": "fee9804aa310ba5a1d10208f4bb5c79d3d3577a7e72c0ac2af9d33d1fb4f6239",
+   "evidence/qq-compare.json": "2096bbf6e46865fccb58894ffcee64ffc2f789bceeffa7010ae04221c473a441",
+   "evidence/qq-orientation-control.json": "acaf3bcb731c2000ed460f0e451d83d3b4383f711a3382888e42ce39593beeca",
+   "evidence/agent-dressed.json": "4c2951290830baef4525650f6ec38d15e1c1ba344ead6396969917e4668c0fb4",
+   "evidence/agent-gg-closedtop.json": "051f8bccb4e1941687a38e0398df5a5a7dfadd8dbf9acbd0d9e78c9a9b20a86f",
+   "evidence/agent-gg-products.json": "2dc2b6434d8b228fad8719890a174b8429195918adf23e735fa8ead1538dcea3",
+   "evidence/agent-qq-nl0.json": "7ec9393818b2c59a5f9f9d8d56e88c4a8217514a0dcd2b43f3b496d5eb46ac65",
+   "src/qq.py": "2c5d1ee10ba7ad324c619bcb23966a6152b4e990712407e499055151e15ce407",
+   "src/qqrun.py": "2a910d3225f57a984aab32f2fa02c833981b36966684b23051626e170c85aaf1",
+   "src/compare_qq.py": "7886dc472727ad2f0db09e758ff18588f56370de4cd4b3d271ea8ed7cfe61f8e",
+   "src/topo.py": "539a053988f58d4382d31efaec8a510f7d30923a285626aed9bed4ebe30d0099",
+   "src/census.py": "eee0a8ccd9baa657636720fb641f42cec488a5300018d605ce68203ca9cb8ca5",
+   "src/write_audit.py": "e196eba9025e926e409a458f96abd2ba143f2f7f9b54df08e61ed9cf6df66cbb",
+   "inputs/SHA256": "e2f88b8443958afb4d18e12374c0ab2b7c72c3e9bb43355f7020ec94a06092d2"
+  }
+ }
+}

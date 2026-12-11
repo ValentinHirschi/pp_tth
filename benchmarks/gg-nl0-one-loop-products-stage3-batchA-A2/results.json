@@ -4,9 +4,9 @@
  "checks": {
   "manifest": {
    "pass": true,
-   "compared": 85,
+   "compared": 112,
    "measured": {
-    "files": 85,
+    "files": 112,
     "mismatches": [],
     "unlisted": [],
     "missing": [],
@@ -128,7 +128,7 @@
   },
   "hygiene": {
    "pass": true,
-   "compared": 102,
+   "compared": 136,
    "measured": {
     "hits": []
    }
@@ -139,6 +139,23 @@
    "measured": {
     "names_missing": [],
     "statements_missing": []
+   }
+  },
+  "review_addendum": {
+   "pass": true,
+   "compared": 2112,
+   "measured": {
+    "files": 26,
+    "coverage_graphs": 30,
+    "chosen": 11,
+    "chosen_max_diff_over_T": 0.1975,
+    "sign_audit": {
+     "in_scope": 124,
+     "sign agrees": 109,
+     "flipped": 0,
+     "not checked": 15
+    },
+    "failures": []
    }
   }
  },
@@ -262,13 +279,25 @@
     "src/rb_core.py"
    ],
    "failed_for_stated_reason": true
+  },
+  "alter_one_addendum_byte": {
+   "target": "review/addendum-20261211/factor-coverage/values/archived/D4926.json",
+   "change": "one trailing byte added (the JSON still parses)",
+   "check_that_must_fail": "review_addendum, for that file's sha256 only",
+   "failures": [
+    [
+     "sha256",
+     "factor-coverage/values/archived/D4926.json"
+    ]
+   ],
+   "failed_for_stated_reason": true
   }
  },
  "summary": {
-  "checks": 13,
-  "checks_passed": 13,
-  "values_compared": 35310,
-  "controls": 7,
-  "controls_failed_for_stated_reason": 7
+  "checks": 14,
+  "checks_passed": 14,
+  "values_compared": 37483,
+  "controls": 8,
+  "controls_failed_for_stated_reason": 8
  }
 }
