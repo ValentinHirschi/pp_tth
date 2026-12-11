@@ -1,0 +1,583 @@
+{
+ "schema": "gg-wp5-box-batch1-two-ggg/graphs/1",
+ "dashboard_snapshot": "dashboard/remaining/*-items.jsonl at commit 1670169302ffb977e25e5089d8280a49446db373 (the parent of the release commit)",
+ "stable_id": "the dashboard graph_id (equal to the producer's and the reviewer's graph_id)",
+ "cells": {
+  "gg-two_loop_born-1": "light-quark loop graphs (n_l^1)",
+  "gg-two_loop_born-0": "ghost-loop and gluon-loop graphs (n_l^0)"
+ },
+ "stable_id_collisions": [],
+ "graphs": [
+  {
+   "graph": "D0159",
+   "stable_id": "83887e34207aa68d7196ca7b8bb2b592",
+   "cell": "gg-two_loop_born-1",
+   "bubble": "light-quark loop",
+   "host": "D0159",
+   "family": "X4a2ee4496e",
+   "class": "two-ggg",
+   "batch": 1,
+   "dashboard_row_at_parent": {
+    "graph_id": "83887e34207aa68d7196ca7b8bb2b592",
+    "name": "D0159",
+    "family": "light-dressed-gluon-with-top-line-nonabelian",
+    "status": "not_started",
+    "group": "massless-bubble-insertions",
+    "integral_family": null
+   },
+   "same_name_in_other_cell": [
+    {
+     "file": "dashboard/remaining/gg-two_loop_born-0-items.jsonl",
+     "graph_id": "6fb917709e362d9a3331b8c25078e2af",
+     "status": "complete",
+     "group": "one-loop-products"
+    }
+   ],
+   "released_events": [
+    "archived",
+    "authors1tev"
+   ],
+   "withheld_events": [],
+   "archived_only": false,
+   "route_label_by_event": {
+    "archived": "two-route",
+    "authors1tev": "single-route (route A)"
+   },
+   "labels_by_event": {
+    "archived": [
+     "near-cancellation [archived|mu=mt|exp graph]: mu=mt eps^0 relative uncertainty 0.011 is large only because of the near-cancellation (|c0|/M = 0.017, U/M = 0.00019)",
+     "near-cancellation [archived|mu=mt|exp longitudinal]: mu=mt eps^0 relative uncertainty 0.069 is large only because of the near-cancellation (|c0|/M = 0.0027, U/M = 0.00019)",
+     "near-cancellation [archived|mu=mt|raw graph]: mu=mt eps^0 relative uncertainty 0.01 is large only because of the near-cancellation (|c0|/M = 0.016, U/M = 0.00016)",
+     "near-cancellation [archived|mu=mt|raw longitudinal]: mu=mt eps^0 relative uncertainty 0.067 is large only because of the near-cancellation (|c0|/M = 0.0024, U/M = 0.00016)",
+     "producer sign control (npts=24 perm) failed; overall sign independently confirmed by this review (sign confirmed, flipped hypothesis rejected)",
+     "producer route: two-route (metric and longitudinal cross-checked by producer); values independently confirmed by this review",
+     "integration precision (independent review) [host D0159, archived]: the reviewer's longitudinal integral reached max err/max|J| = 1.3e-04 (coarser than the 1.5e-06 to 6.6e-06 of the other two-ggg host-events: a correspondingly weaker, but still pre-registered, check; the review's PASS holds under its pre-registered rule)",
+     "u resolution (independent review): producer u not confirmable below ~1e-6 M (my integration errors are coarser); no u understated; Delta/u_producer up to 5.53e+03 (my error dominated).",
+     "integration precision (independent review): QMC integrations were wall-limited (budget-adaptive, <= 300 s, 4 threads) on cores shared with other load; achieved max err/max|J| per integral: D0159_archived_long 1.3e-04, D0159_archived_long_ggg_flip 1.3e-04, D0159_authors1tev_long 6.6e-06, D0160_archived_long 2.3e-06, D0165_archived_long 1.8e-06, D0165_authors1tev_long 2.5e-06, D0166_archived_long 1.5e-06. Integrals with coarser precision (e.g. D0159 archived, first in priority with the shortest wall limit) give a correspondingly weaker (but still pre-registered) check."
+    ],
+    "authors1tev": [
+     "producer sign control (npts=24 perm) failed; overall sign independently confirmed by this review (sign confirmed, flipped hypothesis rejected)",
+     "producer route: single-route (route A; producer pySecDec metric QMC aborted at authors1tev, addendum r3); metric and longitudinal pieces independently confirmed only by this review",
+     "integration precision (independent review) [host D0159, authors1tev]: the reviewer's longitudinal integral reached max err/max|J| = 6.6e-06",
+     "u resolution (independent review): producer u not confirmable below ~1e-6 M (my integration errors are coarser); no u understated; Delta/u_producer up to 5.53e+03 (my error dominated).",
+     "integration precision (independent review): QMC integrations were wall-limited (budget-adaptive, <= 300 s, 4 threads) on cores shared with other load; achieved max err/max|J| per integral: D0159_archived_long 1.3e-04, D0159_archived_long_ggg_flip 1.3e-04, D0159_authors1tev_long 6.6e-06, D0160_archived_long 2.3e-06, D0165_archived_long 1.8e-06, D0165_authors1tev_long 2.5e-06, D0166_archived_long 1.5e-06. Integrals with coarser precision (e.g. D0159 archived, first in priority with the shortest wall limit) give a correspondingly weaker (but still pre-registered) check."
+    ]
+   },
+   "dashboard_move": "not_started -> complete (release with label)"
+  },
+  {
+   "graph": "D0160",
+   "stable_id": "2f558d968a164bd3756dd218700ae668",
+   "cell": "gg-two_loop_born-1",
+   "bubble": "light-quark loop",
+   "host": "D0160",
+   "family": "X4a2ee4496e",
+   "class": "two-ggg",
+   "batch": 1,
+   "dashboard_row_at_parent": {
+    "graph_id": "2f558d968a164bd3756dd218700ae668",
+    "name": "D0160",
+    "family": "light-dressed-gluon-with-top-line-nonabelian",
+    "status": "not_started",
+    "group": "massless-bubble-insertions",
+    "integral_family": null
+   },
+   "same_name_in_other_cell": [
+    {
+     "file": "dashboard/remaining/gg-two_loop_born-0-items.jsonl",
+     "graph_id": "f8bd7a87e3308c98a0184e168a89c639",
+     "status": "complete",
+     "group": "one-loop-products"
+    }
+   ],
+   "released_events": [
+    "archived"
+   ],
+   "withheld_events": [
+    {
+     "event": "authors1tev",
+     "reason": "authors1tev not converged in producer (max U/M = 2.26e+03 > 1e-3 release threshold); not recomputed by this review"
+    }
+   ],
+   "archived_only": true,
+   "route_label_by_event": {
+    "archived": "metric two-route, longitudinal single-route (route A)"
+   },
+   "labels_by_event": {
+    "archived": [
+     "producer route: metric two-route, longitudinal single-route (route A); longitudinal piece independently confirmed only by this review",
+     "archived only: authors1tev withheld (not converged)",
+     "integration precision (independent review) [host D0160, archived]: the reviewer's longitudinal integral reached max err/max|J| = 2.3e-06",
+     "u resolution (independent review): producer u not confirmable below ~1e-6 M (my integration errors are coarser); no u understated; Delta/u_producer up to 5.53e+03 (my error dominated).",
+     "integration precision (independent review): QMC integrations were wall-limited (budget-adaptive, <= 300 s, 4 threads) on cores shared with other load; achieved max err/max|J| per integral: D0159_archived_long 1.3e-04, D0159_archived_long_ggg_flip 1.3e-04, D0159_authors1tev_long 6.6e-06, D0160_archived_long 2.3e-06, D0165_archived_long 1.8e-06, D0165_authors1tev_long 2.5e-06, D0166_archived_long 1.5e-06. Integrals with coarser precision (e.g. D0159 archived, first in priority with the shortest wall limit) give a correspondingly weaker (but still pre-registered) check."
+    ]
+   },
+   "dashboard_move": "not_started -> complete (release with label); archived (500 GeV) only, the 1 TeV event is withheld (not converged)"
+  },
+  {
+   "graph": "D0165",
+   "stable_id": "14f2ed9500b35dbdd8877177afa9f5ca",
+   "cell": "gg-two_loop_born-1",
+   "bubble": "light-quark loop",
+   "host": "D0165",
+   "family": "X4a2ee4496e",
+   "class": "two-ggg",
+   "batch": 1,
+   "dashboard_row_at_parent": {
+    "graph_id": "14f2ed9500b35dbdd8877177afa9f5ca",
+    "name": "D0165",
+    "family": "light-dressed-gluon-with-top-line-nonabelian",
+    "status": "not_started",
+    "group": "massless-bubble-insertions",
+    "integral_family": null
+   },
+   "same_name_in_other_cell": [
+    {
+     "file": "dashboard/remaining/gg-two_loop_born-0-items.jsonl",
+     "graph_id": "d93c7d7ff29ce03033298d368f016b51",
+     "status": "complete",
+     "group": "one-loop-products"
+    }
+   ],
+   "released_events": [
+    "archived",
+    "authors1tev"
+   ],
+   "withheld_events": [],
+   "archived_only": false,
+   "route_label_by_event": {
+    "archived": "metric two-route, longitudinal single-route (route A)",
+    "authors1tev": "single-route (route A)"
+   },
+   "labels_by_event": {
+    "archived": [
+     "producer sign control (npts=24 perm) failed; overall sign independently confirmed by this review (sign confirmed, flipped hypothesis rejected)",
+     "producer route: metric two-route, longitudinal single-route (route A); longitudinal piece independently confirmed only by this review",
+     "integration precision (independent review) [host D0165, archived]: the reviewer's longitudinal integral reached max err/max|J| = 1.8e-06",
+     "u resolution (independent review): producer u not confirmable below ~1e-6 M (my integration errors are coarser); no u understated; Delta/u_producer up to 5.53e+03 (my error dominated).",
+     "integration precision (independent review): QMC integrations were wall-limited (budget-adaptive, <= 300 s, 4 threads) on cores shared with other load; achieved max err/max|J| per integral: D0159_archived_long 1.3e-04, D0159_archived_long_ggg_flip 1.3e-04, D0159_authors1tev_long 6.6e-06, D0160_archived_long 2.3e-06, D0165_archived_long 1.8e-06, D0165_authors1tev_long 2.5e-06, D0166_archived_long 1.5e-06. Integrals with coarser precision (e.g. D0159 archived, first in priority with the shortest wall limit) give a correspondingly weaker (but still pre-registered) check."
+    ],
+    "authors1tev": [
+     "producer sign control (npts=24 perm) failed; overall sign independently confirmed by this review (sign confirmed, flipped hypothesis rejected)",
+     "producer route: single-route (route A; producer pySecDec metric QMC aborted at authors1tev, addendum r3); metric and longitudinal pieces independently confirmed only by this review",
+     "integration precision (independent review) [host D0165, authors1tev]: the reviewer's longitudinal integral reached max err/max|J| = 2.5e-06",
+     "u resolution (independent review): producer u not confirmable below ~1e-6 M (my integration errors are coarser); no u understated; Delta/u_producer up to 5.53e+03 (my error dominated).",
+     "integration precision (independent review): QMC integrations were wall-limited (budget-adaptive, <= 300 s, 4 threads) on cores shared with other load; achieved max err/max|J| per integral: D0159_archived_long 1.3e-04, D0159_archived_long_ggg_flip 1.3e-04, D0159_authors1tev_long 6.6e-06, D0160_archived_long 2.3e-06, D0165_archived_long 1.8e-06, D0165_authors1tev_long 2.5e-06, D0166_archived_long 1.5e-06. Integrals with coarser precision (e.g. D0159 archived, first in priority with the shortest wall limit) give a correspondingly weaker (but still pre-registered) check."
+    ]
+   },
+   "dashboard_move": "not_started -> complete (release with label)"
+  },
+  {
+   "graph": "D0166",
+   "stable_id": "ba1c82716875b57b61d3dc2b47018df0",
+   "cell": "gg-two_loop_born-1",
+   "bubble": "light-quark loop",
+   "host": "D0166",
+   "family": "X4a2ee4496e",
+   "class": "two-ggg",
+   "batch": 1,
+   "dashboard_row_at_parent": {
+    "graph_id": "ba1c82716875b57b61d3dc2b47018df0",
+    "name": "D0166",
+    "family": "light-dressed-gluon-with-top-line-nonabelian",
+    "status": "not_started",
+    "group": "massless-bubble-insertions",
+    "integral_family": null
+   },
+   "same_name_in_other_cell": [
+    {
+     "file": "dashboard/remaining/gg-two_loop_born-0-items.jsonl",
+     "graph_id": "abab35797b8b855a9e8b63a026515057",
+     "status": "complete",
+     "group": "one-loop-products"
+    }
+   ],
+   "released_events": [
+    "archived"
+   ],
+   "withheld_events": [
+    {
+     "event": "authors1tev",
+     "reason": "authors1tev not converged in producer (max U/M = 898 > 1e-3 release threshold); not recomputed by this review"
+    }
+   ],
+   "archived_only": true,
+   "route_label_by_event": {
+    "archived": "metric two-route, longitudinal single-route (route A)"
+   },
+   "labels_by_event": {
+    "archived": [
+     "producer sign control (npts=24 perm) failed; overall sign independently confirmed by this review (sign confirmed, flipped hypothesis rejected)",
+     "producer route: metric two-route, longitudinal single-route (route A); longitudinal piece independently confirmed only by this review",
+     "archived only: authors1tev withheld (not converged)",
+     "integration precision (independent review) [host D0166, archived]: the reviewer's longitudinal integral reached max err/max|J| = 1.5e-06",
+     "u resolution (independent review): producer u not confirmable below ~1e-6 M (my integration errors are coarser); no u understated; Delta/u_producer up to 5.53e+03 (my error dominated).",
+     "integration precision (independent review): QMC integrations were wall-limited (budget-adaptive, <= 300 s, 4 threads) on cores shared with other load; achieved max err/max|J| per integral: D0159_archived_long 1.3e-04, D0159_archived_long_ggg_flip 1.3e-04, D0159_authors1tev_long 6.6e-06, D0160_archived_long 2.3e-06, D0165_archived_long 1.8e-06, D0165_authors1tev_long 2.5e-06, D0166_archived_long 1.5e-06. Integrals with coarser precision (e.g. D0159 archived, first in priority with the shortest wall limit) give a correspondingly weaker (but still pre-registered) check."
+    ]
+   },
+   "dashboard_move": "not_started -> complete (release with label); archived (500 GeV) only, the 1 TeV event is withheld (not converged)"
+  },
+  {
+   "graph": "D0263",
+   "stable_id": "53bc0c98d14c98232774ab6886f57c60",
+   "cell": "gg-two_loop_born-0",
+   "bubble": "ghost loop",
+   "host": "D0159",
+   "family": "X4a2ee4496e",
+   "class": "two-ggg",
+   "batch": 1,
+   "dashboard_row_at_parent": {
+    "graph_id": "53bc0c98d14c98232774ab6886f57c60",
+    "name": "D0263",
+    "family": "planar-two-loop-boxes",
+    "status": "not_started",
+    "group": "massless-bubble-insertions",
+    "integral_family": null
+   },
+   "same_name_in_other_cell": [],
+   "released_events": [
+    "archived",
+    "authors1tev"
+   ],
+   "withheld_events": [],
+   "archived_only": false,
+   "route_label_by_event": {
+    "archived": "two-route",
+    "authors1tev": "single-route (route A)"
+   },
+   "labels_by_event": {
+    "archived": [
+     "near-cancellation [archived|mu=mt|exp graph]: mu=mt eps^0 relative uncertainty 0.015 is large only because of the near-cancellation (|c0|/M = 0.035, U/M = 0.00053)",
+     "near-cancellation [archived|mu=mt|exp longitudinal]: mu=mt eps^0 relative uncertainty 0.069 is large only because of the near-cancellation (|c0|/M = 0.0078, U/M = 0.00053)",
+     "near-cancellation [archived|mu=mt|raw graph]: mu=mt eps^0 relative uncertainty 0.014 is large only because of the near-cancellation (|c0|/M = 0.032, U/M = 0.00047)",
+     "near-cancellation [archived|mu=mt|raw longitudinal]: mu=mt eps^0 relative uncertainty 0.067 is large only because of the near-cancellation (|c0|/M = 0.0069, U/M = 0.00047)",
+     "producer sign control (npts=24 perm) failed; overall sign independently confirmed by this review (sign confirmed, flipped hypothesis rejected)",
+     "producer route: two-route (metric and longitudinal cross-checked by producer); values independently confirmed by this review",
+     "integration precision (independent review) [host D0159, archived]: the reviewer's longitudinal integral reached max err/max|J| = 1.3e-04 (coarser than the 1.5e-06 to 6.6e-06 of the other two-ggg host-events: a correspondingly weaker, but still pre-registered, check; the review's PASS holds under its pre-registered rule)",
+     "u resolution (independent review): producer u not confirmable below ~1e-6 M (my integration errors are coarser); no u understated; Delta/u_producer up to 5.53e+03 (my error dominated).",
+     "integration precision (independent review): QMC integrations were wall-limited (budget-adaptive, <= 300 s, 4 threads) on cores shared with other load; achieved max err/max|J| per integral: D0159_archived_long 1.3e-04, D0159_archived_long_ggg_flip 1.3e-04, D0159_authors1tev_long 6.6e-06, D0160_archived_long 2.3e-06, D0165_archived_long 1.8e-06, D0165_authors1tev_long 2.5e-06, D0166_archived_long 1.5e-06. Integrals with coarser precision (e.g. D0159 archived, first in priority with the shortest wall limit) give a correspondingly weaker (but still pre-registered) check."
+    ],
+    "authors1tev": [
+     "producer sign control (npts=24 perm) failed; overall sign independently confirmed by this review (sign confirmed, flipped hypothesis rejected)",
+     "producer route: single-route (route A; producer pySecDec metric QMC aborted at authors1tev, addendum r3); metric and longitudinal pieces independently confirmed only by this review",
+     "integration precision (independent review) [host D0159, authors1tev]: the reviewer's longitudinal integral reached max err/max|J| = 6.6e-06",
+     "u resolution (independent review): producer u not confirmable below ~1e-6 M (my integration errors are coarser); no u understated; Delta/u_producer up to 5.53e+03 (my error dominated).",
+     "integration precision (independent review): QMC integrations were wall-limited (budget-adaptive, <= 300 s, 4 threads) on cores shared with other load; achieved max err/max|J| per integral: D0159_archived_long 1.3e-04, D0159_archived_long_ggg_flip 1.3e-04, D0159_authors1tev_long 6.6e-06, D0160_archived_long 2.3e-06, D0165_archived_long 1.8e-06, D0165_authors1tev_long 2.5e-06, D0166_archived_long 1.5e-06. Integrals with coarser precision (e.g. D0159 archived, first in priority with the shortest wall limit) give a correspondingly weaker (but still pre-registered) check."
+    ]
+   },
+   "dashboard_move": "not_started -> complete (release with label)"
+  },
+  {
+   "graph": "D0264",
+   "stable_id": "34c9d1c62e8a38c13ef99e1834b0bb4e",
+   "cell": "gg-two_loop_born-0",
+   "bubble": "ghost loop",
+   "host": "D0160",
+   "family": "X4a2ee4496e",
+   "class": "two-ggg",
+   "batch": 1,
+   "dashboard_row_at_parent": {
+    "graph_id": "34c9d1c62e8a38c13ef99e1834b0bb4e",
+    "name": "D0264",
+    "family": "planar-two-loop-boxes",
+    "status": "not_started",
+    "group": "massless-bubble-insertions",
+    "integral_family": null
+   },
+   "same_name_in_other_cell": [],
+   "released_events": [
+    "archived"
+   ],
+   "withheld_events": [
+    {
+     "event": "authors1tev",
+     "reason": "authors1tev not converged in producer (max U/M = 2.26e+03 > 1e-3 release threshold); not recomputed by this review"
+    }
+   ],
+   "archived_only": true,
+   "route_label_by_event": {
+    "archived": "metric two-route, longitudinal single-route (route A)"
+   },
+   "labels_by_event": {
+    "archived": [
+     "producer route: metric two-route, longitudinal single-route (route A); longitudinal piece independently confirmed only by this review",
+     "archived only: authors1tev withheld (not converged)",
+     "integration precision (independent review) [host D0160, archived]: the reviewer's longitudinal integral reached max err/max|J| = 2.3e-06",
+     "u resolution (independent review): producer u not confirmable below ~1e-6 M (my integration errors are coarser); no u understated; Delta/u_producer up to 5.53e+03 (my error dominated).",
+     "integration precision (independent review): QMC integrations were wall-limited (budget-adaptive, <= 300 s, 4 threads) on cores shared with other load; achieved max err/max|J| per integral: D0159_archived_long 1.3e-04, D0159_archived_long_ggg_flip 1.3e-04, D0159_authors1tev_long 6.6e-06, D0160_archived_long 2.3e-06, D0165_archived_long 1.8e-06, D0165_authors1tev_long 2.5e-06, D0166_archived_long 1.5e-06. Integrals with coarser precision (e.g. D0159 archived, first in priority with the shortest wall limit) give a correspondingly weaker (but still pre-registered) check."
+    ]
+   },
+   "dashboard_move": "not_started -> complete (release with label); archived (500 GeV) only, the 1 TeV event is withheld (not converged)"
+  },
+  {
+   "graph": "D0269",
+   "stable_id": "ca598f69ec757f4b3fbfa3ad29645268",
+   "cell": "gg-two_loop_born-0",
+   "bubble": "ghost loop",
+   "host": "D0165",
+   "family": "X4a2ee4496e",
+   "class": "two-ggg",
+   "batch": 1,
+   "dashboard_row_at_parent": {
+    "graph_id": "ca598f69ec757f4b3fbfa3ad29645268",
+    "name": "D0269",
+    "family": "planar-two-loop-boxes",
+    "status": "not_started",
+    "group": "massless-bubble-insertions",
+    "integral_family": null
+   },
+   "same_name_in_other_cell": [],
+   "released_events": [
+    "archived",
+    "authors1tev"
+   ],
+   "withheld_events": [],
+   "archived_only": false,
+   "route_label_by_event": {
+    "archived": "metric two-route, longitudinal single-route (route A)",
+    "authors1tev": "single-route (route A)"
+   },
+   "labels_by_event": {
+    "archived": [
+     "producer sign control (npts=24 perm) failed; overall sign independently confirmed by this review (sign confirmed, flipped hypothesis rejected)",
+     "producer route: metric two-route, longitudinal single-route (route A); longitudinal piece independently confirmed only by this review",
+     "integration precision (independent review) [host D0165, archived]: the reviewer's longitudinal integral reached max err/max|J| = 1.8e-06",
+     "u resolution (independent review): producer u not confirmable below ~1e-6 M (my integration errors are coarser); no u understated; Delta/u_producer up to 5.53e+03 (my error dominated).",
+     "integration precision (independent review): QMC integrations were wall-limited (budget-adaptive, <= 300 s, 4 threads) on cores shared with other load; achieved max err/max|J| per integral: D0159_archived_long 1.3e-04, D0159_archived_long_ggg_flip 1.3e-04, D0159_authors1tev_long 6.6e-06, D0160_archived_long 2.3e-06, D0165_archived_long 1.8e-06, D0165_authors1tev_long 2.5e-06, D0166_archived_long 1.5e-06. Integrals with coarser precision (e.g. D0159 archived, first in priority with the shortest wall limit) give a correspondingly weaker (but still pre-registered) check."
+    ],
+    "authors1tev": [
+     "producer sign control (npts=24 perm) failed; overall sign independently confirmed by this review (sign confirmed, flipped hypothesis rejected)",
+     "producer route: single-route (route A; producer pySecDec metric QMC aborted at authors1tev, addendum r3); metric and longitudinal pieces independently confirmed only by this review",
+     "integration precision (independent review) [host D0165, authors1tev]: the reviewer's longitudinal integral reached max err/max|J| = 2.5e-06",
+     "u resolution (independent review): producer u not confirmable below ~1e-6 M (my integration errors are coarser); no u understated; Delta/u_producer up to 5.53e+03 (my error dominated).",
+     "integration precision (independent review): QMC integrations were wall-limited (budget-adaptive, <= 300 s, 4 threads) on cores shared with other load; achieved max err/max|J| per integral: D0159_archived_long 1.3e-04, D0159_archived_long_ggg_flip 1.3e-04, D0159_authors1tev_long 6.6e-06, D0160_archived_long 2.3e-06, D0165_archived_long 1.8e-06, D0165_authors1tev_long 2.5e-06, D0166_archived_long 1.5e-06. Integrals with coarser precision (e.g. D0159 archived, first in priority with the shortest wall limit) give a correspondingly weaker (but still pre-registered) check."
+    ]
+   },
+   "dashboard_move": "not_started -> complete (release with label)"
+  },
+  {
+   "graph": "D0270",
+   "stable_id": "59001093329d6cd19b4082fe5db3f766",
+   "cell": "gg-two_loop_born-0",
+   "bubble": "ghost loop",
+   "host": "D0166",
+   "family": "X4a2ee4496e",
+   "class": "two-ggg",
+   "batch": 1,
+   "dashboard_row_at_parent": {
+    "graph_id": "59001093329d6cd19b4082fe5db3f766",
+    "name": "D0270",
+    "family": "planar-two-loop-boxes",
+    "status": "not_started",
+    "group": "massless-bubble-insertions",
+    "integral_family": null
+   },
+   "same_name_in_other_cell": [],
+   "released_events": [
+    "archived"
+   ],
+   "withheld_events": [
+    {
+     "event": "authors1tev",
+     "reason": "authors1tev not converged in producer (max U/M = 900 > 1e-3 release threshold); not recomputed by this review"
+    }
+   ],
+   "archived_only": true,
+   "route_label_by_event": {
+    "archived": "metric two-route, longitudinal single-route (route A)"
+   },
+   "labels_by_event": {
+    "archived": [
+     "producer sign control (npts=24 perm) failed; overall sign independently confirmed by this review (sign confirmed, flipped hypothesis rejected)",
+     "producer route: metric two-route, longitudinal single-route (route A); longitudinal piece independently confirmed only by this review",
+     "archived only: authors1tev withheld (not converged)",
+     "integration precision (independent review) [host D0166, archived]: the reviewer's longitudinal integral reached max err/max|J| = 1.5e-06",
+     "u resolution (independent review): producer u not confirmable below ~1e-6 M (my integration errors are coarser); no u understated; Delta/u_producer up to 5.53e+03 (my error dominated).",
+     "integration precision (independent review): QMC integrations were wall-limited (budget-adaptive, <= 300 s, 4 threads) on cores shared with other load; achieved max err/max|J| per integral: D0159_archived_long 1.3e-04, D0159_archived_long_ggg_flip 1.3e-04, D0159_authors1tev_long 6.6e-06, D0160_archived_long 2.3e-06, D0165_archived_long 1.8e-06, D0165_authors1tev_long 2.5e-06, D0166_archived_long 1.5e-06. Integrals with coarser precision (e.g. D0159 archived, first in priority with the shortest wall limit) give a correspondingly weaker (but still pre-registered) check."
+    ]
+   },
+   "dashboard_move": "not_started -> complete (release with label); archived (500 GeV) only, the 1 TeV event is withheld (not converged)"
+  },
+  {
+   "graph": "D0545",
+   "stable_id": "e305b40fd60990bdc9d5e69680905a26",
+   "cell": "gg-two_loop_born-0",
+   "bubble": "gluon loop",
+   "host": "D0159",
+   "family": "X4a2ee4496e",
+   "class": "two-ggg",
+   "batch": 1,
+   "dashboard_row_at_parent": {
+    "graph_id": "e305b40fd60990bdc9d5e69680905a26",
+    "name": "D0545",
+    "family": "planar-two-loop-boxes",
+    "status": "not_started",
+    "group": "massless-bubble-insertions",
+    "integral_family": null
+   },
+   "same_name_in_other_cell": [],
+   "released_events": [
+    "archived",
+    "authors1tev"
+   ],
+   "withheld_events": [],
+   "archived_only": false,
+   "route_label_by_event": {
+    "archived": "two-route",
+    "authors1tev": "single-route (route A)"
+   },
+   "labels_by_event": {
+    "archived": [
+     "near-cancellation [archived|mu=mt|exp graph]: mu=mt eps^0 relative uncertainty 0.013 is large only because of the near-cancellation (|c0|/M = 0.018, U/M = 0.00023)",
+     "near-cancellation [archived|mu=mt|exp longitudinal]: mu=mt eps^0 relative uncertainty 0.064 is large only because of the near-cancellation (|c0|/M = 0.0036, U/M = 0.00023)",
+     "near-cancellation [archived|mu=mt|raw graph]: mu=mt eps^0 relative uncertainty 0.013 is large only because of the near-cancellation (|c0|/M = 0.016, U/M = 0.0002)",
+     "near-cancellation [archived|mu=mt|raw longitudinal]: mu=mt eps^0 relative uncertainty 0.066 is large only because of the near-cancellation (|c0|/M = 0.0031, U/M = 0.0002)",
+     "producer sign control (npts=24 perm) failed; overall sign independently confirmed by this review (sign confirmed, flipped hypothesis rejected)",
+     "producer route: two-route (metric and longitudinal cross-checked by producer); values independently confirmed by this review",
+     "integration precision (independent review) [host D0159, archived]: the reviewer's longitudinal integral reached max err/max|J| = 1.3e-04 (coarser than the 1.5e-06 to 6.6e-06 of the other two-ggg host-events: a correspondingly weaker, but still pre-registered, check; the review's PASS holds under its pre-registered rule)",
+     "u resolution (independent review): producer u not confirmable below ~1e-6 M (my integration errors are coarser); no u understated; Delta/u_producer up to 5.53e+03 (my error dominated).",
+     "integration precision (independent review): QMC integrations were wall-limited (budget-adaptive, <= 300 s, 4 threads) on cores shared with other load; achieved max err/max|J| per integral: D0159_archived_long 1.3e-04, D0159_archived_long_ggg_flip 1.3e-04, D0159_authors1tev_long 6.6e-06, D0160_archived_long 2.3e-06, D0165_archived_long 1.8e-06, D0165_authors1tev_long 2.5e-06, D0166_archived_long 1.5e-06. Integrals with coarser precision (e.g. D0159 archived, first in priority with the shortest wall limit) give a correspondingly weaker (but still pre-registered) check."
+    ],
+    "authors1tev": [
+     "producer sign control (npts=24 perm) failed; overall sign independently confirmed by this review (sign confirmed, flipped hypothesis rejected)",
+     "producer route: single-route (route A; producer pySecDec metric QMC aborted at authors1tev, addendum r3); metric and longitudinal pieces independently confirmed only by this review",
+     "integration precision (independent review) [host D0159, authors1tev]: the reviewer's longitudinal integral reached max err/max|J| = 6.6e-06",
+     "u resolution (independent review): producer u not confirmable below ~1e-6 M (my integration errors are coarser); no u understated; Delta/u_producer up to 5.53e+03 (my error dominated).",
+     "integration precision (independent review): QMC integrations were wall-limited (budget-adaptive, <= 300 s, 4 threads) on cores shared with other load; achieved max err/max|J| per integral: D0159_archived_long 1.3e-04, D0159_archived_long_ggg_flip 1.3e-04, D0159_authors1tev_long 6.6e-06, D0160_archived_long 2.3e-06, D0165_archived_long 1.8e-06, D0165_authors1tev_long 2.5e-06, D0166_archived_long 1.5e-06. Integrals with coarser precision (e.g. D0159 archived, first in priority with the shortest wall limit) give a correspondingly weaker (but still pre-registered) check."
+    ]
+   },
+   "dashboard_move": "not_started -> complete (release with label)"
+  },
+  {
+   "graph": "D0546",
+   "stable_id": "ee78544ecc18bce3be0850c6679463cc",
+   "cell": "gg-two_loop_born-0",
+   "bubble": "gluon loop",
+   "host": "D0160",
+   "family": "X4a2ee4496e",
+   "class": "two-ggg",
+   "batch": 1,
+   "dashboard_row_at_parent": {
+    "graph_id": "ee78544ecc18bce3be0850c6679463cc",
+    "name": "D0546",
+    "family": "planar-two-loop-boxes",
+    "status": "not_started",
+    "group": "massless-bubble-insertions",
+    "integral_family": null
+   },
+   "same_name_in_other_cell": [],
+   "released_events": [
+    "archived"
+   ],
+   "withheld_events": [
+    {
+     "event": "authors1tev",
+     "reason": "authors1tev not converged in producer (max U/M = 2.72e+03 > 1e-3 release threshold); not recomputed by this review"
+    }
+   ],
+   "archived_only": true,
+   "route_label_by_event": {
+    "archived": "metric two-route, longitudinal single-route (route A)"
+   },
+   "labels_by_event": {
+    "archived": [
+     "producer route: metric two-route, longitudinal single-route (route A); longitudinal piece independently confirmed only by this review",
+     "archived only: authors1tev withheld (not converged)",
+     "integration precision (independent review) [host D0160, archived]: the reviewer's longitudinal integral reached max err/max|J| = 2.3e-06",
+     "u resolution (independent review): producer u not confirmable below ~1e-6 M (my integration errors are coarser); no u understated; Delta/u_producer up to 5.53e+03 (my error dominated).",
+     "integration precision (independent review): QMC integrations were wall-limited (budget-adaptive, <= 300 s, 4 threads) on cores shared with other load; achieved max err/max|J| per integral: D0159_archived_long 1.3e-04, D0159_archived_long_ggg_flip 1.3e-04, D0159_authors1tev_long 6.6e-06, D0160_archived_long 2.3e-06, D0165_archived_long 1.8e-06, D0165_authors1tev_long 2.5e-06, D0166_archived_long 1.5e-06. Integrals with coarser precision (e.g. D0159 archived, first in priority with the shortest wall limit) give a correspondingly weaker (but still pre-registered) check."
+    ]
+   },
+   "dashboard_move": "not_started -> complete (release with label); archived (500 GeV) only, the 1 TeV event is withheld (not converged)"
+  },
+  {
+   "graph": "D0559",
+   "stable_id": "7daf00e768b97eed93da84258ab6a57e",
+   "cell": "gg-two_loop_born-0",
+   "bubble": "gluon loop",
+   "host": "D0165",
+   "family": "X4a2ee4496e",
+   "class": "two-ggg",
+   "batch": 1,
+   "dashboard_row_at_parent": {
+    "graph_id": "7daf00e768b97eed93da84258ab6a57e",
+    "name": "D0559",
+    "family": "planar-two-loop-boxes",
+    "status": "not_started",
+    "group": "massless-bubble-insertions",
+    "integral_family": null
+   },
+   "same_name_in_other_cell": [],
+   "released_events": [
+    "archived",
+    "authors1tev"
+   ],
+   "withheld_events": [],
+   "archived_only": false,
+   "route_label_by_event": {
+    "archived": "metric two-route, longitudinal single-route (route A)",
+    "authors1tev": "single-route (route A)"
+   },
+   "labels_by_event": {
+    "archived": [
+     "producer sign control (npts=24 perm) failed; overall sign independently confirmed by this review (sign confirmed, flipped hypothesis rejected)",
+     "producer route: metric two-route, longitudinal single-route (route A); longitudinal piece independently confirmed only by this review",
+     "integration precision (independent review) [host D0165, archived]: the reviewer's longitudinal integral reached max err/max|J| = 1.8e-06",
+     "u resolution (independent review): producer u not confirmable below ~1e-6 M (my integration errors are coarser); no u understated; Delta/u_producer up to 5.53e+03 (my error dominated).",
+     "integration precision (independent review): QMC integrations were wall-limited (budget-adaptive, <= 300 s, 4 threads) on cores shared with other load; achieved max err/max|J| per integral: D0159_archived_long 1.3e-04, D0159_archived_long_ggg_flip 1.3e-04, D0159_authors1tev_long 6.6e-06, D0160_archived_long 2.3e-06, D0165_archived_long 1.8e-06, D0165_authors1tev_long 2.5e-06, D0166_archived_long 1.5e-06. Integrals with coarser precision (e.g. D0159 archived, first in priority with the shortest wall limit) give a correspondingly weaker (but still pre-registered) check."
+    ],
+    "authors1tev": [
+     "producer sign control (npts=24 perm) failed; overall sign independently confirmed by this review (sign confirmed, flipped hypothesis rejected)",
+     "producer route: single-route (route A; producer pySecDec metric QMC aborted at authors1tev, addendum r3); metric and longitudinal pieces independently confirmed only by this review",
+     "integration precision (independent review) [host D0165, authors1tev]: the reviewer's longitudinal integral reached max err/max|J| = 2.5e-06",
+     "u resolution (independent review): producer u not confirmable below ~1e-6 M (my integration errors are coarser); no u understated; Delta/u_producer up to 5.53e+03 (my error dominated).",
+     "integration precision (independent review): QMC integrations were wall-limited (budget-adaptive, <= 300 s, 4 threads) on cores shared with other load; achieved max err/max|J| per integral: D0159_archived_long 1.3e-04, D0159_archived_long_ggg_flip 1.3e-04, D0159_authors1tev_long 6.6e-06, D0160_archived_long 2.3e-06, D0165_archived_long 1.8e-06, D0165_authors1tev_long 2.5e-06, D0166_archived_long 1.5e-06. Integrals with coarser precision (e.g. D0159 archived, first in priority with the shortest wall limit) give a correspondingly weaker (but still pre-registered) check."
+    ]
+   },
+   "dashboard_move": "not_started -> complete (release with label)"
+  },
+  {
+   "graph": "D0560",
+   "stable_id": "3dd43c84bfae160b1aa83cc8b73feb74",
+   "cell": "gg-two_loop_born-0",
+   "bubble": "gluon loop",
+   "host": "D0166",
+   "family": "X4a2ee4496e",
+   "class": "two-ggg",
+   "batch": 1,
+   "dashboard_row_at_parent": {
+    "graph_id": "3dd43c84bfae160b1aa83cc8b73feb74",
+    "name": "D0560",
+    "family": "planar-two-loop-boxes",
+    "status": "not_started",
+    "group": "massless-bubble-insertions",
+    "integral_family": null
+   },
+   "same_name_in_other_cell": [],
+   "released_events": [
+    "archived"
+   ],
+   "withheld_events": [
+    {
+     "event": "authors1tev",
+     "reason": "authors1tev not converged in producer (max U/M = 1.05e+03 > 1e-3 release threshold); not recomputed by this review"
+    }
+   ],
+   "archived_only": true,
+   "route_label_by_event": {
+    "archived": "metric two-route, longitudinal single-route (route A)"
+   },
+   "labels_by_event": {
+    "archived": [
+     "producer sign control (npts=24 perm) failed; overall sign independently confirmed by this review (sign confirmed, flipped hypothesis rejected)",
+     "producer route: metric two-route, longitudinal single-route (route A); longitudinal piece independently confirmed only by this review",
+     "archived only: authors1tev withheld (not converged)",
+     "integration precision (independent review) [host D0166, archived]: the reviewer's longitudinal integral reached max err/max|J| = 1.5e-06",
+     "u resolution (independent review): producer u not confirmable below ~1e-6 M (my integration errors are coarser); no u understated; Delta/u_producer up to 5.53e+03 (my error dominated).",
+     "integration precision (independent review): QMC integrations were wall-limited (budget-adaptive, <= 300 s, 4 threads) on cores shared with other load; achieved max err/max|J| per integral: D0159_archived_long 1.3e-04, D0159_archived_long_ggg_flip 1.3e-04, D0159_authors1tev_long 6.6e-06, D0160_archived_long 2.3e-06, D0165_archived_long 1.8e-06, D0165_authors1tev_long 2.5e-06, D0166_archived_long 1.5e-06. Integrals with coarser precision (e.g. D0159 archived, first in priority with the shortest wall limit) give a correspondingly weaker (but still pre-registered) check."
+    ]
+   },
+   "dashboard_move": "not_started -> complete (release with label); archived (500 GeV) only, the 1 TeV event is withheld (not converged)"
+  }
+ ]
+}

@@ -1,0 +1,56 @@
+{
+ "schema": "gg-wp5-v5-amendment/1",
+ "date_utc": "2026-12-11T06:50Z",
+ "final": "v5 is the LAST pre-registration of the WP5 gg box lane (coordinator, 06:37Z). If the v5 gate fails: record and stop, no further amendment.",
+ "amends": "benchmarks/gg-wp5-box-v4/runs/amendment-v4-preregistration.json (commit 86941cf); v4 gate record W/milestones/gg-wp5-box-production-v4-gate-r2.json (5f261e4c), erratum gg-wp5-box-production-v4-gate-r2-erratum.json (32881e1c)",
+ "written_before": "any v5 run. Known when writing (all in the v4 record): v4 route-A outputs at npts 48 and 64 (both grid lambda, K16 and K32, archived) for D0466 and D0159, the v4 gate result and the step-1 post-hoc D0159 long_direct numbers (lambda 5: npts 64 vs 96 = 5.4e-5, lambda 5 vs 8 = 1.1e-4). No npts-80 run exists; no v5 statistic has been computed",
+ "still_dropped": "the rank-1 lattice-shift rule of d8506d9 (known defect: O(1) wrong on D0159 long_direct at every lambda in sectors with two second-order IBP directions); not used anywhere in v5",
+ "budget": "37.6 CPU-h for v5 (rusage ledger benchmarks/gg-wp5-box-v5/runs/cpu-ledger.jsonl); 2 CPU-h reserve, so optional items start only while the projected v5 total stays <= 35.6 CPU-h",
+ "route_A_protocol": {
+  "binary": "gg_crossline from d8506d9 sources (sha256 b51d27e8...), `graph --methods A-direct --rho 0.12 --hnpts 64 --lo -4 --hi 0`, metric (nu_d = 1+eps) and unreduced longitudinal (nu_d = 2+eps) parts with the ghost/gluon partners via --relation-ids; Gauss product rule; single-threaded processes",
+  "lambda_by_class": {"one three-gluon vertex (16 hosts)": {"lambda_c": 3, "lambda_alt": 2}, "two three-gluon vertices (12 hosts)": {"lambda_c": 5, "lambda_alt": 8}},
+  "class_coverage": "the gate contains D0466 (one three-gluon vertex) and D0159 (two), so both classes are covered and the class lambda is used in production for every host of the class",
+  "runs_per_host_event": "G80 = npts 80 and G64 = npts 64 at lambda_c (core); G64alt = npts 64 at lambda_alt (optional item 4 below; always available for the gate hosts at archived from v4)",
+  "central_value": "G80(lambda_c)",
+  "e_res": "|G80(lambda_c) - G64(lambda_c)|",
+  "e_lambda": "|G64(lambda_c) - G64(lambda_alt)|",
+  "u": "max(e_res, e_lambda) where G64alt exists; otherwise rho_class x e_res, with rho_class = max(1, largest ratio max|e_lambda| / max|e_res| at the class's gate host (archived), over the two host pieces and over the three bubbles at graph level)",
+  "K": "per class, decided by the K check at the class's gate host (archived, lambda_c, npts 64): K = 16 for the class only if |G(K16) - G(K32)| <= 0.1 x u(K16) for both host pieces (piece norm) AND for every bubble at graph level (max over charts, parts, orders of the absolute difference <= 0.1 x max over charts, parts, orders of the absolute u); otherwise K = 32 for the class. Production hosts are not K-checked individually (cost); this is disclosed"
+ },
+ "norms": {
+  "host_piece": "as v4: max over orders eps^-2..eps^0 of the complex modulus of the difference, divided by max over those orders of |G80| (per piece)",
+  "graph_absolute_per_chart": "for each graph (bubble), event, chart (mu2=1|exp, mu2=1|raw, mu=mt|exp, mu=mt|raw), part (graph, metric, longitudinal) and order eps^-4..eps^0: absolute uncertainty u(c,p,n) by the rule above applied per coefficient; per-chart absolute uncertainty U(c,p) = max over orders of u(c,p,n)",
+  "M": "max |coefficient| of the graph's full value (part 'graph') over the two mu2=1 charts and orders eps^-4..eps^0, from G80"
+ },
+ "graph_status": {
+  "status_bound": "max over charts and parts of U(c,p) / M <= 1e-3",
+  "pole_bound": "in each mu2=1 chart, part 'graph': max over orders eps^-4..eps^-1 of u <= 1e-3 x max over those orders of |G80|",
+  "cross_route": "every pySecDec comparison of the host at that event agrees: d <= 3 sqrt(u_piece^2 + e_psd^2) (host-piece norm, u_piece by the rule above)",
+  "sign_control": "the host's sign control passes",
+  "near_cancellation_label": "for each mu=mt chart and part with U(c,p) / |G80(c,p,eps^0)| > 1e-3: if the graph meets the status bound, the label 'mu=mt eps^0 relative uncertainty R is large only because of the near-cancellation (|c0|/M = x, U/M = y <= 1e-3)' is attached to that chart's per-chart uncertainty AND to the status; if the graph fails the status bound, the same numbers are stated in the flag reason. Never hidden",
+  "values": "ok | ok, labelled near-cancellation | flagged: reasons (values kept)",
+  "route_labels": "'two-route' (metric and longitudinal pySecDec agree), 'metric two-route, longitudinal single-route (route A)', or 'single-route (route A)'"
+ },
+ "pySecDec_protocol": {
+  "version": "1.6.6, QMC korobov3, epsrel 1e-5, maxeval 5e7, phase pySecDec x exp(+i pi N_nu)(-1)^n_int (pilot calibration)",
+  "packages": "one package per host and piece from the union export (benchmarks/gg-wp5-box-v4/runs/export/union, gg_psd_union 1e-12), integrated at both events",
+  "e_psd": "its error estimate in the host-piece norm"
+ },
+ "gate": {
+  "event": "archived (500 GeV)",
+  "new_runs": "D0466: lambda 3 npts 80 at K16 and K32; D0159: lambda 5 npts 80 at K16 and K32 (K32 run unconditionally so that the gate completes in one pass). npts 64 runs at both lambda and both K are the v4 files (identical binary and settings; reused)",
+  "references": "as v4: D0466 metric pilot D0466m2, D0466 long_direct pilot D0466l, D0159 metric pilot D0159m2, D0159 long_direct v4 D0159lt12",
+  "pass_rule": "for each host in {D0466, D0159} and part in {metric, long_direct}, at the class K: d = |G80(lambda_c) - V_psd| <= 3 sqrt(u_piece^2 + e_psd^2) AND sqrt(u_piece^2 + e_psd^2) <= 5e-4, with u_piece = max(e_res, e_lambda). All four must pass. Fail -> record, stop",
+  "side_by_side": "the record shows the v4-rule outcome (v4 record, fail on D0159 long_direct precision) next to the v5-rule outcome"
+ },
+ "production": {
+  "plan": "28 hosts (benchmarks/gg-wp5-box-production/runs/plan-wp5.json), 84 graphs, events archived and authors1tev",
+  "batch1": "families X4c509f1973 (D0466 D0477 D0494 D0505), X4a2ee4496e (D0159 D0160 D0165 D0166), X3e34784514 (D0462 D0474 D0490 D0502), hosts D0464 D0471 of X46cee4b052: 14 hosts, 42 graphs; plus the sign controls of all 28 hosts and the Born calibration",
+  "batch2": "D0492 D0499 of X46cee4b052, families X9e7ebc6e72 (D0459 D0468 D0487 D0496), X4d7f8148ea (D0156 D0158 D0162 D0164), Xf4a1339106 (D0155 D0157 D0161 D0163): 14 hosts, 42 graphs",
+  "priority": ["1 core route-A runs (G64, G80 at lambda_c, class K) for every host and event", "2 pySecDec metric for every host (both events)", "3 sign controls (28 hosts, archived) and Born calibration (both events)", "4 G64alt (lambda_alt, npts 64, class K) for every host and event: all-or-nothing, decided once after the gate from the projection (gate-measured CPU per run x remaining runs + 400 CPU-s per metric package + 0.6 CPU-h for item 3) <= 35.6 CPU-h", "5 pySecDec long_direct for the one-three-gluon-vertex hosts in plan order, each started only if the projected total stays <= 35.6 CPU-h; two-three-gluon-vertex long_direct parts are single-route (D0159 has its v4 package at archived)"],
+  "sign_control": "archived, K16, npts 24, hnpts 24, lambda_c: the original route entry vs two relabelled entries (rev: every gluon edge reversed; perm: edge list reversed, reordering the legs of every three-gluon vertex; benchmarks/gg-wp5-box-production/runs/sign); pass if the max deviation over bubbles, charts, parts and orders, divided by the max coefficient per (bubble, chart, part), is <= 0.05 (a sign error gives 2)",
+  "born_calibration": "gg_crossline checks (V-b2 Born Ward identity with its sign-flip negative control, V-b4 Born vs GgBorn) at both events; only the born block is used",
+  "records": "after batch 1: W/milestones/gg-wp5-box-production-batch1.json (O_EXCL), path and sha256 sent to the coordinator thread, then batch 2; after batch 2: W/milestones/gg-wp5-box-production-batch2.json, end of turn. Each record: failures first, per-graph values with absolute per-chart uncertainties at both events and route labels, the lattice defect disclosed, CPU from rusage, commits"
+ },
+ "limits": "<= 16 threads in total, pinned (taskset) to 16 cores, RAYON_NUM_THREADS/OMP_NUM_THREADS set; pySecDec compilation memory <= 6 GB per package as measured; a session watchdog (benchmarks/gg-wp5-box-v4/watchdog_session.py, unchanged) stops every process of a run session, compilers included, at the CPU cap or memory cap; no edits to files cited by the WP4 or WP5-pilot records (new files only)"
+}

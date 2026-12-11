@@ -1,0 +1,384 @@
+{
+ "all_checks_pass": true,
+ "all_controls_fail_as_required": true,
+ "checks": {
+  "bubble_relation": {
+   "compared": 96,
+   "measured": {
+    "at": [
+     "D0545",
+     "archived",
+     "mu=mt|raw",
+     "longitudinal"
+    ],
+    "coefficients": "(C_A/T_F) c_X/c with c = -2(D-2)/(D-1); gluon c_g = (6D-5)/(4(D-1)), c_L = (7D-6)/(4(D-1)); ghost c_g = 1/(4(D-1)), c_L = -(D-2)/(4(D-1))",
+    "failures": [],
+    "host_groups": {
+     "D0159": [
+      "D0159",
+      "D0263",
+      "D0545"
+     ],
+     "D0160": [
+      "D0160",
+      "D0264",
+      "D0546"
+     ],
+     "D0165": [
+      "D0165",
+      "D0269",
+      "D0559"
+     ],
+     "D0166": [
+      "D0166",
+      "D0270",
+      "D0560"
+     ]
+    },
+    "tolerance": 1e-12,
+    "worst": 1.5348765585928517e-13
+   },
+   "pass": true
+  },
+  "catalogue": {
+   "compared": 5,
+   "measured": {
+    "failures": [],
+    "rule": "every source path is an existing FILE of this package (dashboard generation accepts blobs only), unique ids, revision left to the dashboard steward",
+    "sources": 5
+   },
+   "pass": true
+  },
+  "central_values": {
+   "compared": 1098,
+   "measured": {
+    "comparison_entries": 1080,
+    "failures": [],
+    "graph_events": 18
+   },
+   "pass": true
+  },
+  "chart_transport": {
+   "compared": 162,
+   "measured": {
+    "at": [
+     "D0263",
+     "archived",
+     "mu=mt|exp",
+     "graph"
+    ],
+    "failures": [],
+    "tolerance": "1e-9 M",
+    "worst_over_M": 1.2706207654039718e-10,
+    "worst_over_U_abs": 5.1662745846099895e-05,
+    "worst_over_the_chart_part_largest_coefficient": 1.6360729798960677e-08
+   },
+   "pass": true
+  },
+  "hygiene": {
+   "compared": 104,
+   "measured": {
+    "files_with_private_strings": []
+   },
+   "pass": true
+  },
+  "ids_cells": {
+   "compared": 174,
+   "measured": {
+    "cells": {
+     "gg-two_loop_born-0": 8,
+     "gg-two_loop_born-1": 4
+    },
+    "failures": [],
+    "same_name_in_other_cell": [
+     "D0159",
+     "D0160",
+     "D0165",
+     "D0166"
+    ],
+    "unique_ids": 12
+   },
+   "pass": true
+  },
+  "manifest": {
+   "compared": 103,
+   "measured": {
+    "files": 103,
+    "mismatches": [],
+    "missing": [],
+    "not_in_provenance_list": [],
+    "results_json": "checked by regeneration, not by hash",
+    "unlisted": []
+   },
+   "pass": true
+  },
+  "pins": {
+   "compared": 296,
+   "measured": {
+    "copies_whose_original_a_record_cites": 89,
+    "listed_files": 100,
+    "mismatches": [],
+    "shipped_copies": 89
+   },
+   "pass": true
+  },
+  "producer_not_reviewer": {
+   "compared": 1080,
+   "measured": {
+    "entries_where_values_differ": 1080,
+    "failures": []
+   },
+   "pass": true
+  },
+  "producer_status": {
+   "compared": 126,
+   "measured": {
+    "failures": [],
+    "flagged_only_by_sign_control": 15,
+    "near_cancellation_labels": 12
+   },
+   "pass": true
+  },
+  "readme": {
+   "compared": 58,
+   "measured": {
+    "missing": []
+   },
+   "pass": true
+  },
+  "release_labels": {
+   "compared": 105,
+   "measured": {
+    "coarse_precision_labels": 3,
+    "failures": [],
+    "labels": 105,
+    "precision_by_host_event": {
+     "D0159|archived": "1.3e-04",
+     "D0159|authors1tev": "6.6e-06",
+     "D0160|archived": "2.3e-06",
+     "D0165|archived": "1.8e-06",
+     "D0165|authors1tev": "2.5e-06",
+     "D0166|archived": "1.5e-06"
+    }
+   },
+   "pass": true
+  },
+  "review_comparison": {
+   "compared": 1486,
+   "measured": {
+    "controls_by_kind": {
+     "NC2_wrong_host": 18,
+     "NC3_wrong_rho": 18,
+     "ggg_flip_long": 3,
+     "ggg_mixed": 3
+    },
+    "controls_recomputed": 42,
+    "entries": 1080,
+    "failures": [],
+    "max_Delta_over_s": 2.5884182936393287,
+    "max_Delta_over_u_producer": 5532.492752315958,
+    "max_rel_to_M_raw": 5.572683076319983e-07,
+    "u_producer_understated_entries": 0
+   },
+   "pass": true
+  },
+  "selection": {
+   "compared": 174,
+   "measured": {
+    "failures": [],
+    "graphs": 12,
+    "released_elsewhere": 24,
+    "released_graph_events": 18,
+    "withheld": {
+     "1 TeV not converged": 18,
+     "X3e34784514": 24
+    }
+   },
+   "pass": true
+  },
+  "structure": {
+   "compared": 216,
+   "measured": {
+    "failures": [],
+    "largest_max_U_over_M": 0.0005341875614360795,
+    "tolerance": 1e-14,
+    "worst_graph_minus_parts_over_M": 6.771227319898648e-16
+   },
+   "pass": true
+  },
+  "withheld": {
+   "compared": 39065,
+   "measured": {
+    "digest_hits": [],
+    "failures": [],
+    "masked_fields_checked": 180,
+    "numbers_scanned": 38885,
+    "withheld_digests": 4257,
+    "withheld_graph_events": 42
+   },
+   "pass": true
+  }
+ },
+ "negative_controls": {
+  "account_label_in_a_file": {
+   "expected": [
+    "hygiene"
+   ],
+   "failed_checks": [
+    "hygiene"
+   ],
+   "pass": true
+  },
+  "alter_one_u": {
+   "expected": [
+    "central_values",
+    "review_comparison",
+    "structure"
+   ],
+   "failed_checks": [
+    "central_values",
+    "review_comparison",
+    "structure"
+   ],
+   "pass": true
+  },
+  "directory_in_catalogue": {
+   "expected": [
+    "catalogue"
+   ],
+   "failed_checks": [
+    "catalogue"
+   ],
+   "pass": true
+  },
+  "drop_archived_only_flag": {
+   "expected": [
+    "release_labels"
+   ],
+   "failed_checks": [
+    "release_labels"
+   ],
+   "pass": true
+  },
+  "drop_near_cancellation_label": {
+   "expected": [
+    "release_labels"
+   ],
+   "failed_checks": [
+    "release_labels"
+   ],
+   "pass": true
+  },
+  "drop_sign_control_note": {
+   "expected": [
+    "release_labels"
+   ],
+   "failed_checks": [
+    "release_labels"
+   ],
+   "pass": true
+  },
+  "drop_u_resolution_label": {
+   "expected": [
+    "release_labels"
+   ],
+   "failed_checks": [
+    "release_labels"
+   ],
+   "pass": true
+  },
+  "flip_reviewer_sign": {
+   "expected": [
+    "review_comparison"
+   ],
+   "failed_checks": [
+    "review_comparison"
+   ],
+   "pass": true
+  },
+  "other_graph_value_substituted": {
+   "expected": [
+    "bubble_relation",
+    "central_values",
+    "chart_transport",
+    "review_comparison",
+    "structure"
+   ],
+   "failed_checks": [
+    "bubble_relation",
+    "central_values",
+    "chart_transport",
+    "review_comparison",
+    "structure"
+   ],
+   "pass": true
+  },
+  "reviewer_value_instead_of_producer": {
+   "expected": [
+    "central_values",
+    "chart_transport",
+    "producer_not_reviewer",
+    "producer_status",
+    "review_comparison",
+    "structure"
+   ],
+   "failed_checks": [
+    "central_values",
+    "chart_transport",
+    "producer_not_reviewer",
+    "producer_status",
+    "review_comparison",
+    "structure"
+   ],
+   "pass": true
+  },
+  "ship_withheld_graph_event": {
+   "expected": [
+    "selection",
+    "withheld"
+   ],
+   "failed_checks": [
+    "selection",
+    "withheld"
+   ],
+   "pass": true
+  },
+  "unmask_withheld_record_entry": {
+   "expected": [
+    "withheld"
+   ],
+   "failed_checks": [
+    "withheld"
+   ],
+   "pass": true
+  },
+  "weaken_precision_label": {
+   "expected": [
+    "release_labels"
+   ],
+   "failed_checks": [
+    "release_labels"
+   ],
+   "pass": true
+  },
+  "withheld_number_in_a_file": {
+   "expected": [
+    "withheld"
+   ],
+   "failed_checks": [
+    "withheld"
+   ],
+   "pass": true
+  },
+  "wrong_cell": {
+   "expected": [
+    "ids_cells"
+   ],
+   "failed_checks": [
+    "ids_cells"
+   ],
+   "pass": true
+  }
+ },
+ "schema": "gg-wp5-box-batch1-two-ggg/results/1"
+}
