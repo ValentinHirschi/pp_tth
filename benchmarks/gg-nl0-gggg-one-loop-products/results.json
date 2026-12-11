@@ -1,0 +1,456 @@
+{
+ "schema": "pp-tth/gg-nl0-gggg-one-loop-products/results/v1",
+ "package": "gg n_l^0 four-gluon-vertex one-loop products D3630, D3634, D3651, D3658 (eps^-4..eps^0, both events, 8 blocks)",
+ "checks": {
+  "manifest": {
+   "pass": true,
+   "compared": 52,
+   "measured": {
+    "files": 28,
+    "mismatches": [],
+    "unlisted": [],
+    "missing": [],
+    "provenance_content_mismatches": [],
+    "results_json": "checked by regeneration, not by hash"
+   }
+  },
+  "pins": {
+   "pass": true,
+   "compared": 30,
+   "measured": {
+    "items": 30,
+    "mismatches": []
+   }
+  },
+  "release_values": {
+   "pass": true,
+   "compared": 320,
+   "measured": {
+    "values": 320,
+    "mismatches": [],
+    "n_mismatches": 0,
+    "m_t_GeV": {
+     "archived": 173.3,
+     "1TeV": 175.00000000000017
+    }
+   }
+  },
+  "u_rule": {
+   "pass": true,
+   "compared": 320,
+   "measured": {
+    "entries": 320,
+    "mismatches": [],
+    "n_mismatches": 0,
+    "largest_component_count": {
+     "lib_T_vs_N": 0,
+     "ulp": 24,
+     "oeps_FQ_vs_AMF": 0,
+     "floor": 296
+    },
+    "max_u_over_G": 4.345422615570993e-11,
+    "rule": "u = lib_T_vs_N + ulp + oeps_FQ_vs_AMF + 1e-12 G (G = max |value| of the block), exact float recomputation"
+   }
+  },
+  "structural_zeros": {
+   "pass": true,
+   "compared": 320,
+   "measured": {
+    "entries": 320,
+    "violations": [],
+    "rule": "eps^-4..eps^-2 exactly 0; eps^-1, eps^0 nonzero"
+   }
+  },
+  "step1": {
+   "pass": true,
+   "compared": 256,
+   "measured": {
+    "values": 256,
+    "mismatches": [],
+    "max_abs_step1_minus_step2_over_G_eps-1": 1.9171653342081327e-13,
+    "producer_record_states": 1.9171653342081327e-13,
+    "note": "step 1 parsed event momenta without float_roundtrip (fixed in step 2); step-1 values are not released"
+   }
+  },
+  "p6": {
+   "pass": true,
+   "compared": 32,
+   "measured": {
+    "TIRust_max_over_G": 1.207812874516748e-13,
+    "NinjaRS_max_over_G": 9.773355045418075e-11,
+    "TIRust_over_1e-13": [
+     [
+      "archived",
+      "D3658",
+      "T_ulpp",
+      1.207812874516748e-13
+     ]
+    ],
+    "NinjaRS_over_1e-12": [
+     [
+      "archived",
+      "D3634",
+      "N_ulpm",
+      1.8866829028918722e-11
+     ],
+     [
+      "archived",
+      "D3634",
+      "N_ulpp",
+      1.3711819178309934e-12
+     ],
+     [
+      "archived",
+      "D3658",
+      "N_ulpm",
+      9.773355045418075e-11
+     ],
+     [
+      "archived",
+      "D3658",
+      "N_ulpp",
+      7.246403196460085e-12
+     ]
+    ],
+    "graphs_with_P6_label": [
+     "D3634",
+     "D3658"
+    ],
+    "mismatches": [],
+    "rule": "max over blocks and graph orders eps^-4..eps^-1 of |variant - base| / G (step-1 output)"
+   }
+  },
+  "q2_and_oeps": {
+   "pass": true,
+   "compared": 28,
+   "measured": {
+    "q2_rows": 20,
+    "q2_failing": [
+     [
+      "1TeV",
+      [
+       "D3630",
+       "D3651"
+      ],
+      "1000",
+      1.4255316022948812
+     ],
+     [
+      "1TeV",
+      [
+       "D3634",
+       "D3658"
+      ],
+      "0000",
+      1.147441642005275
+     ],
+     [
+      "1TeV",
+      [
+       "D3634",
+       "D3658"
+      ],
+      "1000",
+      1.2811241354592007
+     ]
+    ],
+    "max_absdiff_over_combined_u": 1.4255316022948812,
+    "max_absdiff_eps1": 4.1301156034614853e-13,
+    "pySecDec_scalar_C0_eps1_max_abs_vs_AMF": 7.099407485460598e-16,
+    "pySecDec_scalar_C0_eps1_max_abs_vs_FQ": 1.539851719410458e-13,
+    "T41_1TeV": {
+     "psd_minus_AMF": 6.758924343478424e-16,
+     "psd_minus_FQ": 3.7286018390591176e-14
+    },
+    "mismatches": [],
+    "units": "m_t = 1, mu = m_t, measure d^Dl/(i pi^(D/2)); only the scalar moment 0000 is compared with pySecDec"
+   }
+  },
+  "reviewer_comparison": {
+   "pass": true,
+   "compared": 576,
+   "measured": {
+    "values": 576,
+    "agree": 576,
+    "u_producer_alone_covers": 576,
+    "max_abs_diff_over_G": 1.4753096661090344e-12,
+    "max_abs_diff_over_u": 0.552663673431411,
+    "max_abs_diff_over_T": 0.184221224477137,
+    "rows_differing_from_reviewer_file": 0,
+    "failures": [],
+    "rule": "agree iff |reviewer - producer| <= T = max(3 u_producer, 3 e_reviewer, 1e-12 G) (pre-registered C)"
+   }
+  },
+  "reviewer_negatives": {
+   "pass": true,
+   "compared": 4,
+   "measured": {
+    "ratios": {
+     "N1_flip_gggg": {
+      "min_ratio_eps0": 15341814263.997496,
+      "max_ratio_eps-1": 450685108531.72186,
+      "min_ratio_any": 1e+300,
+      "min_ratio_eps-1": 5326692207.744064
+     },
+     "N2_drop_structure3": {
+      "min_ratio_eps0": 5242382675.473978,
+      "max_ratio_eps-1": 182695712549.8439,
+      "min_ratio_any": 1e+300,
+      "min_ratio_eps-1": 967094136.8267812
+     },
+     "N3a_eps1_moments_x(1+1e-4)": {
+      "min_ratio_eps0": 105034.94092048224,
+      "max_ratio_eps-1": 0.09100894793337778,
+      "min_ratio_any": 1e+300,
+      "min_ratio_eps-1": 2.544621460998082e-05
+     },
+     "N3b_eps1_moments_zero": {
+      "min_ratio_eps0": 1050349458.3917602,
+      "max_ratio_eps-1": 0.09100894793337778,
+      "min_ratio_any": 1e+300,
+      "min_ratio_eps-1": 2.544621460998082e-05
+     }
+    },
+    "mismatches": [],
+    "rule": "ratio = |X - producer| / T; must be >= 100 at eps^0 (all) and eps^-1 (N1, N2)"
+   }
+  },
+  "review_record": {
+   "pass": true,
+   "compared": 12,
+   "measured": {
+    "statuses": {
+     "D3630": "release-with-label",
+     "D3634": "release-with-label",
+     "D3651": "release-with-label",
+     "D3658": "release-with-label"
+    },
+    "A1_unnormalised": [
+     1.4491926190185343e-12,
+     5.602754483134143e-12,
+     2.3904134694383713e-12
+    ],
+    "A1_dimensionless_per_GeV": [
+     5.796770476074137e-15,
+     1.1205508966268284e-14,
+     5.508075064429279e-15
+    ],
+    "A1_limit_preregistered": 1e-12,
+    "mismatches": [],
+    "R1": "the A1 ratio as pre-registered is not dimensionless; the coordinator approved deviation R1"
+   }
+  },
+  "release_table": {
+   "pass": true,
+   "compared": 48,
+   "measured": {
+    "graphs": 4,
+    "statuses": {
+     "D3630": "release-with-label",
+     "D3634": "release-with-label",
+     "D3651": "release-with-label",
+     "D3658": "release-with-label"
+    },
+    "labels_per_graph": {
+     "D3630": 2,
+     "D3634": 3,
+     "D3651": 2,
+     "D3658": 3
+    },
+    "mismatches": [],
+    "dashboard_snapshot": "dashboard/remaining/*.jsonl at commit c31e36a8a01c3918d60bee938468aa02b9661bf9 (the parent of the release commit)"
+   }
+  },
+  "hygiene": {
+   "pass": true,
+   "compared": 28,
+   "measured": {
+    "files": 28,
+    "hits": [],
+    "not_scanned": "verify.py (holds the patterns), results.json (generated)"
+   }
+  },
+  "readme": {
+   "pass": true,
+   "compared": 31,
+   "measured": {
+    "names_ids_labels_missing": [],
+    "statements_missing": []
+   }
+  }
+ },
+ "controls": {
+  "corrupt_one_value": {
+   "target": [
+    "D3634",
+    "archived",
+    "mt|helicity|raw",
+    "eps^0"
+   ],
+   "change": "Re x (1 + 1e-9)",
+   "check_that_must_fail": "release_values, that graph only",
+   "failures": [
+    "D3634"
+   ],
+   "failed_for_stated_reason": true
+  },
+  "shrink_one_u": {
+   "target": [
+    "D3658",
+    "1TeV",
+    "1|helicity|exp",
+    "eps^-1"
+   ],
+   "change": "u x 0.5",
+   "check_that_must_fail": "u_rule, that entry only",
+   "failures": [
+    "D3658|1TeV|1|helicity|exp|-1"
+   ],
+   "failed_for_stated_reason": true
+  },
+  "drop_ulp_variants": {
+   "target": [
+    "D3658",
+    "archived"
+   ],
+   "change": "+-1 ulp variant routes replaced by their base routes (ulp component -> 0)",
+   "check_that_must_fail": "u_rule, for exactly the entries of that graph-event with a nonzero ulp component",
+   "failures": [
+    "D3658|archived|1|helicity_ref_top|exp|-2",
+    "D3658|archived|1|helicity_ref_top|exp|-1",
+    "D3658|archived|1|helicity_ref_top|exp|0",
+    "D3658|archived|1|helicity_ref_top|raw|-2",
+    "D3658|archived|1|helicity_ref_top|raw|-1",
+    "D3658|archived|1|helicity_ref_top|raw|0",
+    "D3658|archived|1|helicity|exp|-2",
+    "D3658|archived|1|helicity|exp|-1",
+    "D3658|archived|1|helicity|exp|0",
+    "D3658|archived|1|helicity|raw|-2",
+    "D3658|archived|1|helicity|raw|-1",
+    "D3658|archived|1|helicity|raw|0",
+    "D3658|archived|mt|helicity_ref_top|exp|-2",
+    "D3658|archived|mt|helicity_ref_top|exp|-1",
+    "D3658|archived|mt|helicity_ref_top|exp|0",
+    "D3658|archived|mt|helicity_ref_top|raw|-2",
+    "D3658|archived|mt|helicity_ref_top|raw|-1",
+    "D3658|archived|mt|helicity_ref_top|raw|0",
+    "D3658|archived|mt|helicity|exp|-2",
+    "D3658|archived|mt|helicity|exp|-1",
+    "D3658|archived|mt|helicity|exp|0",
+    "D3658|archived|mt|helicity|raw|-2",
+    "D3658|archived|mt|helicity|raw|-1",
+    "D3658|archived|mt|helicity|raw|0"
+   ],
+   "failed_for_stated_reason": true
+  },
+  "nonzero_structural_zero": {
+   "target": [
+    "D3651",
+    "1TeV",
+    "1|helicity_ref_top|raw",
+    "eps^-2"
+   ],
+   "change": "0 -> 1e-30",
+   "check_that_must_fail": "structural_zeros",
+   "failures": [
+    "D3651|1TeV|1|helicity_ref_top|raw|-2"
+   ],
+   "failed_for_stated_reason": true
+  },
+  "wrong_m_t_at_1TeV": {
+   "target": "1TeV",
+   "change": "m_t = 173.3 GeV instead of 175 GeV",
+   "check_that_must_fail": "release_values (m_t)",
+   "failures": [
+    "1TeV: m_t"
+   ],
+   "failed_for_stated_reason": true
+  },
+  "perturb_one_reviewer_value": {
+   "target": [
+    "D3630",
+    "1TeV",
+    "mt|helicity_ref_top|exp",
+    "eps^0"
+   ],
+   "change": "Im + 1e-9 G in every reviewer route (T, N, pySecDec-error routes)",
+   "check_that_must_fail": "reviewer_comparison, that value only",
+   "failures": [
+    "v2|D3630|1TeV|mt|helicity_ref_top|exp|0"
+   ],
+   "failed_for_stated_reason": true
+  },
+  "bias_AMF_scalar_eps1": {
+   "target": [
+    "T41",
+    "1TeV",
+    "moment 0000",
+    "eps^1"
+   ],
+   "change": "Re + 1e-12",
+   "check_that_must_fail": "q2_and_oeps (pySecDec vs AMF, and the Q2 rows)",
+   "failures": [
+    "q2 row 1TeV D3634/D3658 0000",
+    "Q2 summary",
+    "pySecDec vs AMF"
+   ],
+   "failed_for_stated_reason": true
+  },
+  "drop_R1_label": {
+   "target": "D3630",
+   "change": "the R1 label removed",
+   "check_that_must_fail": "release_table, that graph only",
+   "failures": [
+    "D3630"
+   ],
+   "failed_for_stated_reason": true
+  },
+  "drop_P6_label": {
+   "target": "D3658",
+   "change": "the P6 label removed",
+   "check_that_must_fail": "p6, that graph only",
+   "failures": [
+    "D3658"
+   ],
+   "failed_for_stated_reason": true
+  },
+  "swap_two_stable_ids": {
+   "target": [
+    "D3630",
+    "D3651"
+   ],
+   "change": "release-table ids swapped",
+   "check_that_must_fail": "release_table",
+   "failures": [
+    "D3630",
+    "D3651"
+   ],
+   "failed_for_stated_reason": true
+  },
+  "flip_one_byte_of_a_producer_file": {
+   "target": "fixtures/producer/step2/graphs-final-archived.json",
+   "change": "one digit changed",
+   "check_that_must_fail": "pins, that file only",
+   "failures": [
+    "fixtures/producer/step2/graphs-final-archived.json"
+   ],
+   "failed_for_stated_reason": true
+  },
+  "private_path_in_a_record": {
+   "target": "records/producer-step2.json",
+   "change": "a home-directory path appended",
+   "check_that_must_fail": "hygiene",
+   "failures": [
+    "fixtures/records/producer-step2.json.gz"
+   ],
+   "failed_for_stated_reason": true
+  }
+ },
+ "summary": {
+  "checks": 14,
+  "checks_passed": 14,
+  "items_compared": 2057,
+  "controls": 12,
+  "controls_failed_for_stated_reason": 12
+ }
+}
