@@ -1,0 +1,348 @@
+{
+ "schema": "qqbar-nl1-penta-bubbles/results/1",
+ "package": "q qbar n_l^1 penta-bubbles D107-D110 (GAUGE-DEPENDENT SUBSET)",
+ "checks": {
+  "manifest": {
+   "pass": true,
+   "compared": 74,
+   "measured": {
+    "files": 74,
+    "mismatches": [],
+    "unlisted": [],
+    "missing": [],
+    "results_json": "checked by regeneration, not by hash"
+   }
+  },
+  "pins": {
+   "pass": true,
+   "compared": 138,
+   "measured": {
+    "producer_files_byte_exact": 45,
+    "review_files_byte_exact": 20,
+    "producer_files_kept_privately": [
+     "src/ctrl_pb.py",
+     "src/make_pb_handoff.py",
+     "src/record.py"
+    ],
+    "review_files_not_shipped": [
+     "PREREGISTER.txt",
+     "logs/ledger.txt",
+     "src/c3.py",
+     "src/compare.py",
+     "src/compare_final2.py",
+     "src/record.py",
+     "src/secdec.py"
+    ],
+    "mismatches": []
+   }
+  },
+  "selection": {
+   "pass": true,
+   "compared": 28,
+   "measured": {
+    "graphs": [
+     "D107",
+     "D108",
+     "D109",
+     "D110"
+    ],
+    "failures": []
+   }
+  },
+  "structure": {
+   "pass": true,
+   "compared": 256,
+   "measured": {
+    "failures": []
+   }
+  },
+  "sums": {
+   "pass": true,
+   "compared": 128,
+   "measured": {
+    "failures": []
+   }
+  },
+  "colour": {
+   "pass": true,
+   "compared": 8,
+   "measured": {
+    "colour": {
+     "D107": 1.1666666666666667,
+     "D108": -0.3333333333333333,
+     "D109": -0.3333333333333333,
+     "D110": 1.1666666666666667
+    },
+    "failures": []
+   }
+  },
+  "release_rule": {
+   "pass": true,
+   "compared": 256,
+   "measured": {
+    "entries_with_changed_allowance": 4,
+    "values_changed": 0,
+    "rule": "longW eps^-3: allowance 2|value|; everything else as the producer's record",
+    "failures": []
+   }
+  },
+  "analytic_zero": {
+   "pass": true,
+   "compared": 8,
+   "measured": {
+    "reviewer_longW_eps-3": "exactly 0 (Re, Im) for all four",
+    "producer_stored_abs_max": 6.624338072195496e-23,
+    "producer_T3_zero_checks_pass": true
+   }
+  },
+  "independent_values": {
+   "pass": true,
+   "compared": 128,
+   "measured": {
+    "entries": 128,
+    "max_abs_diff_over_allowance_excluding_analytic_zeros": 0.4855,
+    "review_value": 0.4855,
+    "analytic_zero_entries_abs_diff_over_allowance": 0.5,
+    "failing_entries": []
+   }
+  },
+  "review_reproduced": {
+   "pass": true,
+   "compared": 128,
+   "measured": {
+    "review_FAIL_entries": 8,
+    "which": "longW eps^-3 Re/Im of all four graphs (F1), against the producer's allowance",
+    "failures": []
+   }
+  },
+  "review_files": {
+   "pass": true,
+   "compared": 96,
+   "measured": {
+    "file": "review/out/compare-final2.json",
+    "failures": []
+   }
+  },
+  "sign": {
+   "pass": true,
+   "compared": 76,
+   "measured": {
+    "significant_coefficients": 76,
+    "failures": []
+   }
+  },
+  "leading_pole": {
+   "pass": true,
+   "compared": 8,
+   "measured": {
+    "reviewer_metric_eps-3_vs_analytic_max_rel": 7.67e-11,
+    "failures": []
+   }
+  },
+  "c_pairs": {
+   "pass": true,
+   "compared": 16,
+   "measured": {
+    "pairs": [
+     "D107/D110",
+     "D108/D109"
+    ],
+    "note": "tests the builder's C mapping (F2), not the grid error",
+    "failures": []
+   }
+  },
+  "hygiene": {
+   "pass": true,
+   "compared": 74,
+   "measured": {
+    "files": 74,
+    "hits": [],
+    "not_scanned": "verify.py (holds the patterns), results.json (generated)"
+   }
+  },
+  "readme": {
+   "pass": true,
+   "compared": 33,
+   "measured": {
+    "names_missing": [],
+    "statements_missing": []
+   }
+  }
+ },
+ "controls": {
+  "corrupt_one_value": {
+   "target": [
+    "D109",
+    "eps^0",
+    "metric",
+    "Re"
+   ],
+   "change": "x (1 + 1e-6)",
+   "check_that_must_fail": "sums and release_rule, for that entry only",
+   "sums_failures": [
+    [
+     "D109",
+     "0",
+     0
+    ]
+   ],
+   "release_rule_failures": [
+    [
+     "D109",
+     "0",
+     "metric"
+    ]
+   ],
+   "failed_for_stated_reason": true
+  },
+  "flip_sign_of_one_graph": {
+   "target": "D110",
+   "change": "every value times -1, allowances unchanged",
+   "check_that_must_fail": "independent_values and sign, for that graph only (sums cannot see it)",
+   "independent_values_graphs": [
+    "D110"
+   ],
+   "sign_graphs": [
+    "D110"
+   ],
+   "failed_for_stated_reason": true
+  },
+  "F1_not_applied": {
+   "change": "the producer's allowance kept on the longitudinal eps^-3 entries",
+   "check_that_must_fail": "independent_values on exactly the 8 longW eps^-3 entries, and release_rule",
+   "independent_values_failing_entries": [
+    [
+     "D107",
+     "-3",
+     "longW",
+     "Re"
+    ],
+    [
+     "D107",
+     "-3",
+     "longW",
+     "Im"
+    ],
+    [
+     "D108",
+     "-3",
+     "longW",
+     "Re"
+    ],
+    [
+     "D108",
+     "-3",
+     "longW",
+     "Im"
+    ],
+    [
+     "D109",
+     "-3",
+     "longW",
+     "Re"
+    ],
+    [
+     "D109",
+     "-3",
+     "longW",
+     "Im"
+    ],
+    [
+     "D110",
+     "-3",
+     "longW",
+     "Re"
+    ],
+    [
+     "D110",
+     "-3",
+     "longW",
+     "Im"
+    ]
+   ],
+   "release_rule_failures": [
+    [
+     "D107",
+     "-3",
+     "longW"
+    ],
+    [
+     "D108",
+     "-3",
+     "longW"
+    ],
+    [
+     "D109",
+     "-3",
+     "longW"
+    ],
+    [
+     "D110",
+     "-3",
+     "longW"
+    ]
+   ],
+   "failed_for_stated_reason": true
+  },
+  "widen_another_allowance": {
+   "target": [
+    "D108",
+    "eps^-1",
+    "metric",
+    "aRe"
+   ],
+   "change": "x 2",
+   "check_that_must_fail": "release_rule, for that entry only (only F1 may change an allowance)",
+   "failures": [
+    [
+     "D108",
+     "-1",
+     "metric"
+    ]
+   ],
+   "failed_for_stated_reason": true
+  },
+  "wrong_colour": {
+   "target": "D107",
+   "change": "colour -1/3 instead of 7/6",
+   "check_that_must_fail": "colour and sums (total_with_colour), for that graph only",
+   "colour_failures": [
+    "D107"
+   ],
+   "sums_graphs": [
+    "D107"
+   ],
+   "failed_for_stated_reason": true
+  },
+  "alter_one_producer_byte": {
+   "target": "producer/runs/pb-compare.json",
+   "check_that_must_fail": "pins, for that file only",
+   "failures": [
+    "producer/runs/pb-compare.json",
+    "producer/runs/pb-compare.json"
+   ],
+   "failed_for_stated_reason": true
+  },
+  "alter_one_reviewer_value": {
+   "target": [
+    "D108",
+    "eps^0",
+    "metric",
+    "Re"
+   ],
+   "change": "x (1 + 1e-9) in the record extract's reviewer values",
+   "check_that_must_fail": "review_files, for that graph only",
+   "failures": [
+    "D108"
+   ],
+   "failed_for_stated_reason": true
+  }
+ },
+ "summary": {
+  "checks": 16,
+  "checks_passed": 16,
+  "values_compared": 1455,
+  "controls": 7,
+  "controls_failed_for_stated_reason": 7
+ }
+}

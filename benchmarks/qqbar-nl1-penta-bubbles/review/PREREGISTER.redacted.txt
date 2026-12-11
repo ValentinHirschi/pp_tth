@@ -1,0 +1,57 @@
+# Redacted copy of the reviewer's pre-registration (sha256 of the original: 41ea6bb01014afb476361887ca38ee6cde908f7e6cecdbfd8dc5d5a3ebbd7ffe). Redaction rule: a campaign directory prefix (the campaign's checks directory followed by one directory name) -> '<private directory>/'; the campaign's checks directory itself -> removed | a path under a private file-system root -> '<private path>' | the name of any directory of the campaign's private checks tree (a worker directory), with any path continuation -> '<private directory>' | the account name after the model name, and any other account name -> removed | the producer's two-letter account label -> 'the producer' (possessive: 'the producer's'); the reviewer's -> 'the reviewer'; any other two-letter account label -> 'another account' | the at-sign -> ' at '
+
+PRE-REGISTRATION: independent review of W/milestones/qqbar-nl1-penta-bubbles.json (c775ec9c..., producer the producer)
+Reviewer: Claude Opus 5.5, fresh context, independent account. Written before any computation of a penta-bubble value.
+Written UTC: see `date -u` line appended below.
+
+ROUTE (C2), all code new in src/ of this directory; amp_pb.py, kernel/*.py, prod_pb.py, run_pb.py, ctrl_pb.py are NOT imported or copied.
+ R1 graph builder from ref/qqbar-native-one.json.gz edge data (own parser): fermion strings, propagators, plain/dressed gluon.
+ R2 own Born, own spin sums: Q = 2 sum_spins B* M, Tr_L[G_L p1/ g^b p2/] Tr_T[G_T (p4/-m) Gbar_b (p3/+m)].
+ R3 HV numerator via explicit 16x16 Clifford algebra in D = 4..8 (first D gammas of the 8-dim algebra), Born index b
+    4-dimensional, gluon and loop indices D-dimensional; polynomial in D fitted exactly from D = 4..8 (degree <= 4;
+    the D^4 coefficient must vanish to roundoff = internal check).
+ R4 dressed gluon kernel from my own derivation: i b'(eps)[g/(-l^2)^(1+eps) + l l/(-l^2)^(2+eps)],
+    b' = -8 Gamma(eps) Gamma(2-eps)^2/(16 pi^2 Gamma(4-2eps)); checked = README b symbolically (series, 1e-30).
+ R5 metric part: full pentagon (nu_C = 1+eps) with own Feynman-parameter tensor formula (shift, l-pair contraction).
+    long part: own Ward reduction of l/ insertions (S(k_out) l/ S(k_in) = i S(k_in) - i S(k_out)-type identity),
+    checked pointwise at random D-dim loop momenta against the unreduced l l numerator before use.
+ R6 own primary + iterated sector decomposition (support-based, sympy-exact zero structure), contour deformation
+    z = t - i lam t(1-t) dF<private path> with per-sector lam check Im F~ < 0, endpoint subtraction (a = -1 only; a <= -2 is a stop),
+    ANALYTIC eps expansion per point (truncated power series; no eps circle), randomized rank-1 Korobov lattice QMC with
+    Korobov-3 periodization, error = std over R random shifts / sqrt(R).
+ Calibration before any penta-bubble value is looked at against the producer:
+    K1 released D113 metric and long, archived500, raw mu^2=1, colour -1/3 applied (values.json of crossline8):
+       pass if |mine - release| <= 3 sigma_mine + a_release at every order eps^-3..eps^0 (both Re, Im).
+       A failure here stops the comparison until the convention defect is found and disclosed.
+    K2 nu_C = 1 plain pentagon ("int") of one graph vs the producer int values (same rule as C2) -- secondary, if budget allows.
+
+SAMPLE (C2): D108 and D107 (one per pentagon pair), metric + long + total, eps^-3..eps^0, Re and Im, archived500.
+ If budget allows after these: D109 and D110 as well (order of preference D109, D110).
+
+PASS RULE (C2, per graph, part, order, Re/Im component):
+  |mine - the producer| <= a_QQ + 3 sigma_mine  -> agree.
+  Else if |mine - the producer| <= 3 (a_QQ + 3 sigma_mine) -> "tension" (reported, counts as FAIL of the allowance, not of value).
+  Else -> FAIL.
+  A graph PASSES C2 if every component of total agrees and metric/long agree; report reached precision
+  (sigma_mine relative to max(|Re|,|Im|) per order) and |mine-the producer|/a_QQ.
+  Colour: compare colour-stripped; colour applied separately (C1) and with-colour checked as product.
+
+C1: stable ids present in ref inventory and absent from released crossline8 / topline8 census and other released n_l^1 packages
+    found under W/milestones and ref/; colour factors recomputed with explicit Gell-Mann matrices from the string orders
+    (expect 7/6 for D107/D110, -1/3 for D108/D109).
+C3: from the producer's per-sector n32/n40/n48/n56 runs: Richardson-type extrapolation assuming geometric/power convergence
+    (estimate rate from the last three steps; extrapolated remainder vs 3x last step). Allowance "credible" if
+    extrapolated remainder <= 3x last step for >= 95% of the allowance budget; graph flagged wider/narrower otherwise.
+    Independent anchor: |mine - the producer| vs a_QQ from C2.
+C4: qualitative + file evidence (what code each control shares with the production route), C-pairs, negative controls,
+    D108 non-blind grid rule (judged by whether D108 deviates from my value more than the blind graphs).
+C5: K1 calibration result + conventions read from README/numer docstrings.
+C6: no three-gluon vertex in D107-D110 (check from vertex list); overall sign fixed by my independent value (sign of
+    the leading pole and eps^0 total must agree with the producer).
+C7 release table per graph:
+  release            : C2 PASS on that graph (computed) or C-partner computed and PASS and C-map evidence ok; C3 credible.
+  release-with-label : value agrees but allowance not credible or only covered by partner/at reduced precision;
+                       label states my reached precision and any widened allowance.
+  withhold           : C2 FAIL or sign/normalisation disagreement, or graph not checked at all with no partner evidence.
+BUDGET: <= 8 CPU-h measured by rusage (GNU time ledger); taskset 8 cores; RAYON/OMP/BLAS threads = 8.
+written 2026-12-11T04:18:40Z
