@@ -1,0 +1,213 @@
+{
+ "failed_or_unmet_first": [
+  "none at pre-registration time"
+ ],
+ "schema": "prereg-v1",
+ "written_utc": "2026-12-11T11:15:54Z",
+ "task": "coordinator the producer v10b (quota receipt <quota receipt>): pure-Rust rows-64/65 rotation (t1dc_assemble3) + D143/D432 values at the direct chart",
+ "paths_relative_to": "pp_tth (repository working tree; read-only inputs)",
+ "written_before": "any compilation of t1dc_assemble3 and any assembly run of this task",
+ "inputs": {
+  "numerators": {
+   "path": "<private directory>/<private directory>",
+   "sha256": "1b9249ebe8d76c28cc15a5c8b9fa9126cd5096b9c87be73f6e069593f12a76cd"
+  },
+  "numerators_record": {
+   "path": "<private directory>/milestones/t1-s255-exact-numerators.json",
+   "sha256": "b992796c496db9a37d750b811299a637b8d21b7cf225b6bd9bfbc95a55e62392"
+  },
+  "tables_in_config_order": "every direct-chart table of the producer pilots (sorted pilot/*, then sorted stage2/pilot/*), then the producer's pd/prod tables, then another account's s254; first table holding a word wins, shared words checked by V5",
+  "tables": {
+   "d255s-r0": {
+    "dir": "<private directory>/pilot/d255s-r0",
+    "manifest_sha256": "a048a812096df9823928e9e0109639f9edfe58472cd28e943a4e9a35de2b8e76",
+    "table_sha256": "63db31e9ccebff49ba5816e22b233ed9c8599f60df9fc5abdc2099cb5db8da9a"
+   },
+   "job-direct-S253-A": {
+    "dir": "<private directory>/pilot/job-direct-S253-A",
+    "manifest_sha256": "a1cd53341b0d79c45f26ca3a1acd65ea04091e6ffb488400050b5cefddce13e7",
+    "table_sha256": "241fb25dfe6b11f4e7ffea53417a3ceaff0854c34248094e5b2613b847556e13"
+   },
+   "s2-direct-D-S239": {
+    "dir": "<private directory>/stage2/pilot/s2-direct-D-S239",
+    "manifest_sha256": "51b0a76342571f99d27e7909778779383104cbd2e7d2c2d9a87020083e9b6192",
+    "table_sha256": "c27484873f8e09fd3f3da1dd242ef53bfb535ef7b2637ea92fedd9a80b48a5dd"
+   },
+   "s2-direct-TOP4": {
+    "dir": "<private directory>/stage2/pilot/s2-direct-TOP4",
+    "manifest_sha256": "86abe58d2f1b0513f1c25b5f144ad1ca136996ebdf92b2b62fc3a738b6bac97e",
+    "table_sha256": "6ca7b0f1b12daaed937641724d146e27caaf2fc22dcf9ef96c4e9d5ebaa6b860"
+   },
+   "s2-direct-V3-S157": {
+    "dir": "<private directory>/stage2/pilot/s2-direct-V3-S157",
+    "manifest_sha256": "a69ca54800586416a42294756cf956ba512e34d696667479d8c642fc60177d0c",
+    "table_sha256": "a2f11039f4652ede3d890c36b8218ec94fd7ac581bf96d1fd988c3d7f19fc56a"
+   },
+   "s2-direct-V3-S169": {
+    "dir": "<private directory>/stage2/pilot/s2-direct-V3-S169",
+    "manifest_sha256": "8db4c01e01e25d2b42eaf7e09ae448e2f6115a04ab343d3e0974cf842a8d14fd",
+    "table_sha256": "bd324b8678a567a71bbc7e8d07123ea70c57e387d9b3ed0ced7c55750b36269d"
+   },
+   "s2-direct-V3-S177": {
+    "dir": "<private directory>/stage2/pilot/s2-direct-V3-S177",
+    "manifest_sha256": "99454a081abead0ba64a7b7c38f000599cff08e8fc8ba11e45ac69a68d942f53",
+    "table_sha256": "f277ad54a413423225b05f2fb28fcc7d5db9bc76361da24beb0f499da7d6367b"
+   },
+   "s2-direct-V3-S184": {
+    "dir": "<private directory>/stage2/pilot/s2-direct-V3-S184",
+    "manifest_sha256": "1ca0b27e39857b598fdb126ae4f7528a828e8859d2effee180866ebbf0f3436e",
+    "table_sha256": "1d9c2a16ba943fdfbd2908f8b587dda0b8ba68d7ca72c08d0ee6bd9ecff6837a"
+   },
+   "s2-direct-V3-S61": {
+    "dir": "<private directory>/stage2/pilot/s2-direct-V3-S61",
+    "manifest_sha256": "1ab8afaafa35b896c1ab128765fd4b6ecc5cbb5fcbdbd76e94ede29efa2e4a3a",
+    "table_sha256": "c9d9a804c45adaecb5261e528e878af67bb563ccbae1afe58b917af3953f9bd2"
+   },
+   "pd-direct-S253": {
+    "dir": "<private directory>/tables/pd-direct-S253",
+    "manifest_sha256": "814ed602dce19592e29c59a8cfcb062876cced25fe66dbac11eba07c32c54a30",
+    "table_sha256": "b27904747918d66f8e09dccc654072f494066348638bdcdb083fc16d09c8a756"
+   },
+   "prod-direct-S253": {
+    "dir": "<private directory>/tables/prod-direct-S253",
+    "manifest_sha256": "080795c5fefe2da8384e2f71ff2ee1e1e3d83ee1c404fdc4b728082c9dae2b47",
+    "table_sha256": "3d6b5227d1e38a4c5cdb8ae7c19158b57bce6c4457be9341865bb0339e00a29d"
+   },
+   "prod-direct-S251": {
+    "dir": "<private directory>/tables/prod-direct-S251",
+    "manifest_sha256": "4d8f2214c8c3386b0d6b6ca08084c2076745eca5f66ca8371ae3381bd80c2aff",
+    "table_sha256": "6ae08a4302f8dc8674960f947d2c7e2a3c19a26c4688e5fbb75e7fb172ec2b27"
+   },
+   "prod-direct-S247": {
+    "dir": "<private directory>/tables/prod-direct-S247",
+    "manifest_sha256": "6c0c99dddb2cd401a8d5b224531e93d91f36349d82e6e8310a6dd2241e69dad3",
+    "table_sha256": "1cac34e15eb73d71aab85fb9d511dad67d8caaac95e811e227f16f36dac1831a"
+   },
+   "prod-direct-S223": {
+    "dir": "<private directory>/tables/prod-direct-S223",
+    "manifest_sha256": "a8c43f9ea6f674b2bbd57365a0151b9fcbdadcf02164eed68242199b1c060e28",
+    "table_sha256": "d4a2ea170906bb0a840fea32f2de4d1d5bfe2474dbd108cacbec7b33bf929fb0"
+   },
+   "prod-direct-S191": {
+    "dir": "<private directory>/tables/prod-direct-S191",
+    "manifest_sha256": "ff1d736186fe50d782cb4c21d54be4a518b85de1fa0a0e3a37098d0bb81f33a6",
+    "table_sha256": "00fb5e0a1bd85ef35a2637c8f474e1b3d09f041ee121f486b07ff56d287106cd"
+   },
+   "prod-direct-S127": {
+    "dir": "<private directory>/tables/prod-direct-S127",
+    "manifest_sha256": "6be1aeee24461b0737d75e3c4f9177c1678d56234a22e5d6c6ce51e26af09c09",
+    "table_sha256": "c3677b7e0ac190f01438126ee29899a9b82249826938722dceee5a8d3a70fe8f"
+   },
+   "s254 (another account, verified)": {
+    "dir": "<private directory>/<private directory>",
+    "manifest_sha256": "a7dbdd45c8c8e9eee86a621c2e6b5f89d2c093913e68a4bc3daf3dc9a5b481e3",
+    "table_sha256": "c9d8a23206bce18274b8f02d7089aeb31bc366efcff3e488d6061e3d2b745945"
+   }
+  },
+  "S254_record_and_review": {
+   "record": {
+    "path": "<private directory>/milestones/t1-direct-s249-s254-tables.json",
+    "sha256": "d81571ba4906836bb334d1a593b7b24742d887e4c5cbd03e10428d134ec1be21"
+   },
+   "addendum": {
+    "path": "<private directory>/milestones/t1-direct-s249-s254-tables-addendum.json",
+    "sha256": "be267f784ed443c1d89123e91574856b2192fc83c0298c35de2c54a1453a0934"
+   },
+   "another_account_review": {
+    "path": "<private directory>/milestones/t1-direct-s249-s254-tables-independent.json",
+    "sha256": "be6423a3764b7c8be7233cb7fedbcf661f597a9df2048f0aec19c0f2a74aecc5"
+   }
+  },
+  "TOP4_V4": {
+   "path": "<private directory>/milestones/t1-direct-top4-v4.json",
+   "sha256": "051e1e544e808efe2344b20ceda47fd68d82869227d04ba933a97cb45c160a9e"
+  },
+  "masters_primary": {
+   "path": "<private directory>/stage2/transport/masters-direct.json",
+   "sha256": "699dbc61896c9c798e7e7a0cbaf5f30498a0610f9460665927dacb31a0b47da3"
+  },
+  "masters_s0via1": {
+   "path": "<private directory>/stage2/transport/direct/T1_s0-via-s1.json",
+   "sha256": "0ffac9695cc705ec714a32cfb15a42c1e2f783550ff3c63a1eb43d157e6c11a4"
+  },
+  "masters_s4": {
+   "path": "<private directory>/stage2/transport/direct/T1_s4.json",
+   "sha256": "f2555b2e72ff2d04e676bb6f4e73fc3195e16747d3b96293c2641eeb425a3534"
+  },
+  "basis_rows": {
+   "path": "<private directory>/out/t1-basis-direct.json",
+   "sha256": "902214cd621e053e6ab8366bfd6f8f556723f689acdd93cdff4ae6f1dc6df0a2"
+  },
+  "nonzero_sectors": {
+   "path": "<private directory>/out/check-zero-sectors.json",
+   "sha256": "e36b6c3740aacf1e43e22d0b0a1d0d51da28f7db8c4d1b244083c8ceb0f1f29d"
+  },
+  "roots": {
+   "path": "<private path>",
+   "sha256": "44a70bcd3d01ba0c4e7a2be41a9fdfbc9d2dcc9daa2395d34b19ab84ee53b360"
+  },
+  "rotation_reference_verification_only": {
+   "direct": {
+    "path": "<private directory>/stage2/out/rotation-direct.json",
+    "sha256": "d9b64ca96fc551ad5b793939782a24701b192ba967d6f4adc25dcab7dc16d461"
+   },
+   "bank": {
+    "path": "<private directory>/stage2/out/rotation-bank.json",
+    "sha256": "7565c98e7270ee0b8c31ef0985315eee1df4db5b9d45ad510eb690acb0b89a51"
+   },
+   "python": {
+    "path": "<private directory>/stage2/rotation.py",
+    "sha256": "8683b607a8ef9ae7a06e5727685a5c714dab13ce70a46560a1cad8f79b9c6039"
+   },
+   "values_py": {
+    "path": "<private directory>/stage2/values.py",
+    "sha256": "51ee1726455b840680f5012b5d850779b479f38c9151aadb62135cea6ef3475a"
+   }
+  },
+  "base_assembler": {
+   "source": {
+    "path": "<private directory>/assemble2/src/main.rs",
+    "sha256": "7a4590f9b7cdbf397c5c06e628a6dd62ed6f064b2247c96aba55fd7758f762f6"
+   },
+   "note": "t1dc_assemble and t1dc_assemble2 stay untouched; t1dc_assemble3 is a new crate copied from assemble2"
+  }
+ },
+ "rotation_spec": {
+  "rows": [
+   64,
+   65
+  ],
+  "paper_sector": 182,
+  "definition": "T = [[sqrtN1, sqrtC1*sqrtN2], [sqrtN2, sqrtC1*sqrtN1]] (principal roots from anc/roots.m at the chart, the same values the assembler already uses), M = [[2, 3], [3, 2]], Q = M T^-1 (2x2 complex inverse at 256 bits; det T must be nonzero). Stand-in g'_i = sum_j Q_ij g_j, i, j in (64, 65).",
+  "use": "the exact per-row coefficients A_i[o] (i = 64, 65, the stand-in rows of the tables, normalisation eps^-a den from the manifest basis as for every row) are kept exact; in the contraction stand-in row i contributes A_i[o] * sum_m Q_im g_m[k] with g_m the canonical master of row m (masters file), with NO division by a row root (roots are inside Q)",
+  "bound": "|A_i[o]| * sum_m |Q_im| err_m[k] added to the master bound; the 2^-200 x L1 rounding bound includes these terms (Q at 256 bits contributes < 2^-240 relative)",
+  "unchanged": "every other row is handled exactly as in t1dc_assemble2 (code path not edited)",
+  "controls": {
+   "rotation_mode": "standard | identity (stand-ins as if canonical, no rotation) | transpose (Q^T) | inverse (Q^-1) | drop (rows 64/65 dropped)",
+   "flip_root": "if it names sqrtN1, sqrtN2 or sqrtC1 the root is negated inside T as well"
+  },
+  "output": "40 significant digits (as t1dc_assemble2); Q, det T and the number of words reaching rows 64/65 are printed",
+  "bank_cross_check_input_mode": "numerators_format = stage2_requests_divided: the producer's stage-2 exact request files (coefficients already / binary64(173.3), [re, im] rational pairs) are read directly in Rust without dividing by the mass again; decompression of .json.gz and extraction of the T1 bank masters from the archived bank file are byte-level orchestration in Python"
+ },
+ "pass_rules": {
+  "R_a_Q_reference": "Rust Q vs the Python reference q_matrix (rotation.py, mpmath 60 dps, run read-only as a check): max |dQ_ij| <= 1e-50 at the direct and bank charts; vs the 30-digit strings in rotation-direct.json / rotation-bank.json: <= 1e-29",
+  "R_b_regression": "t1dc_assemble3 on all 14 s251/s253 graphs (primary, s0via1, s4 and their negative controls) and the 7 V3 graphs: every output field except seconds, schema and the new rotation block is identical to t1dc_assemble2 (40-digit strings bit-identical)",
+  "R_c_released_cross_check": "all 13 released bank-chart graphs whose producer values went through rows 64/65 (D0944, D0110, D0111, D0522, D0391, D0392, D016, D017, D106, D144, D429, D111, D112) at the bank chart with the release's bank masters and bank tables: vs the released fixtures (origin/main benchmarks/t1-family-born-values) K1 rule (relative <= 1e-10 per order where |v| > 10 u, else within summed uncertainties) and vs the producer's values-bank-exact.json (relative <= 1e-15, Amendment-1 zero rule, or within summed uncertainties). Graphs whose released fixture is a different graph or missing are listed, not counted",
+  "R_d_negative_controls": "on D143 and D432 (and D144 at the bank chart): rotation_mode identity, transpose, inverse and drop each change the raw eps^0 or eps^-1 value at mu = m_t by more than 1e-10 relative AND more than 10 u; standard controls mass = 173, shift_eps, flip_root sqrtN1 (inside Q) and flip of another root used must also change it",
+  "K1_K2_pipeline": "V3 graphs through t1dc_assemble3: K1 vs released values and K2 (Amendments 1+2) as in s251",
+  "K3": "every table holding a used word has V4 exit 0 (TOP4: cluster V4 PASS record; s254: another account's check rc 0 and another account's review PASS)",
+  "K4": "s0-via-s1 vs s4 masters: difference <= summed bounds per order, both scales, raw and exp",
+  "K5": "completeness (no weight > 4 needed), pole labels at eps^-4..eps^-2, K4 at pole orders",
+  "K6": "exact numerators: the numerator producer's fresh-prime verification; plus exact/173.3 vs stage-1 fitted <= 1e-8 for m > 1e-6 and 0 exact words outside the fitted support",
+  "K7": "0 missing live words: D143 746/746, D432 577/577 (89 / 88 through rows 64/65)",
+  "V5": "shared words across tables identical; reported as vacuous if no shared words",
+  "label": "PRODUCTION VALUE (pending independent review) only if R_a, R_b, R_c, R_d, K1-K7 and V5 pass; otherwise reported with the failure first"
+ },
+ "budget": {
+  "cap_cpu_h": 3,
+  "cluster": 0,
+  "pinning": "taskset <= 8 cores, RAYON/OMP threads <= 8",
+  "build": "CARGO_TARGET_DIR under the user's build cache only"
+ },
+ "privacy": "records written with relative paths only; scanned for username, home paths, hostname, absolute paths and secrets before the O_EXCL write"
+}

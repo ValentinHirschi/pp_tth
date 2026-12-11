@@ -1,0 +1,116 @@
+{
+ "sources": {
+  "merged_info": {
+   "file": "out/merged-info.json",
+   "sha256": "4c651c6afd7f344983120ae019e2b9673b72dbec5a5a840742f75b4b46f10118"
+  },
+  "primes_disjoint": {
+   "file": "out/primes-disjoint.json",
+   "sha256": "5b6e974d49a1616291a7666e9ca42ccea647bfa16bcbd964de2e67b95001e636"
+  }
+ },
+ "merged_info": {
+  "basis_check": {
+   "rows_compared": 755,
+   "mismatches": []
+  },
+  "controls": {
+   "coef-S251": {
+    "kind": "one numerator coefficient x 8/7",
+    "word": [
+     -2,
+     1,
+     0,
+     1,
+     1,
+     1,
+     1,
+     1,
+     0,
+     -1,
+     0
+    ],
+    "T1_row": 1,
+    "holder": "prod-direct-S251"
+   },
+   "coef-TOP4-6465": {
+    "kind": "one numerator coefficient x 8/7",
+    "word": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     -2,
+     -2,
+     0
+    ],
+    "T1_row": 64,
+    "holder": "s2-direct-TOP4"
+   },
+   "map-S251": {
+    "kind": "T1_row labels of the first two terms swapped",
+    "word": [
+     -2,
+     1,
+     0,
+     1,
+     1,
+     1,
+     1,
+     1,
+     0,
+     -1,
+     0
+    ],
+    "rows": [
+     1,
+     4
+    ]
+   },
+   "eps-shift-S251": {
+    "kind": "eps -> eps+1 in every cell of the words held by prod-direct-S251",
+    "cells": 2463
+   }
+  },
+  "holder_counts": {
+   "d255s-r0": 1,
+   "job-direct-S253-A": 424,
+   "s2-direct-D-S239": 137,
+   "s2-direct-TOP4": 26,
+   "s2-direct-V3-S157": 0,
+   "s2-direct-V3-S169": 0,
+   "s2-direct-V3-S177": 0,
+   "s2-direct-V3-S184": 0,
+   "s2-direct-V3-S61": 0,
+   "pd-direct-S253": 0,
+   "prod-direct-S253": 0,
+   "prod-direct-S251": 100,
+   "prod-direct-S247": 95,
+   "prod-direct-S223": 169,
+   "prod-direct-S191": 224,
+   "prod-direct-S127": 279,
+   "s254": 24,
+   "None": 183
+  },
+  "union": 1662,
+  "not_held": 183
+ },
+ "primes_disjoint": {
+  "input_files_scanned": 197,
+  "their_primes": 175,
+  "their_min": 4611686018427370711,
+  "their_min_offset_from_2_62": 17193,
+  "my_primes": [
+   4611684918915760093,
+   4611684918915760117,
+   4611684918915760121
+  ],
+  "my_max_offset_from_2_62": 1099511627783,
+  "intersection": [],
+  "DISJOINT": true
+ }
+}

@@ -1,0 +1,109 @@
+{
+ "failed_or_unmet_first": [
+  "none at pre-registration time (no comparison run yet)"
+ ],
+ "schema": "independent-review-prereg-v1",
+ "milestone": "t1-direct-s251-s255-independent-prereg",
+ "reviewer": {
+  "account": "",
+  "model": "claude-opus-5-5",
+  "role": "fresh-context independent reviewer (not the producer, not the numerator producer)"
+ },
+ "written_utc": "2026-12-11T12:19:32Z",
+ "quota_receipt": {
+  "path": "<private directory>/<quota receipt>",
+  "sha256": "470c1c1f3e3f0f01f52c61ac1d62b5b75131cfa1099d60545d6ef06eab678ca9"
+ },
+ "paths_relative_to": "pp_tth repository working tree (read-only); review directory <private directory>/<private directory> (R)",
+ "subjects": {
+  "s251_values": {
+   "path": "<private directory>/milestones/t1-direct-chart-s251-values.json",
+   "sha256": "720a16187fdfd1b9775dc23d60ee75a5fc02451c0b876f1b9ca98eeb20e770e0"
+  },
+  "s255_values": {
+   "path": "<private directory>/milestones/t1-direct-chart-s255-D143-D432-values.json",
+   "sha256": "3843aebf82ffa84fdad567f980aa016adb51c32f8ba0630df5f4ef8ab0087f9d"
+  },
+  "s255_prereg": {
+   "path": "<private directory>/milestones/t1-direct-chart-s255-D143-D432-prereg.json",
+   "sha256": "a862c63012eefbcb28d0df0b1b3d315796456f589b03b002762c17af7c99587b"
+  },
+  "numerator_producer_numerators_record": {
+   "path": "<private directory>/milestones/t1-s255-exact-numerators.json",
+   "sha256": "b992796c496db9a37d750b811299a637b8d21b7cf225b6bd9bfbc95a55e62392"
+  },
+  "numerator_producer_numerators_combined": {
+   "path": "<private directory>/<private directory>",
+   "sha256": "1b9249ebe8d76c28cc15a5c8b9fa9126cd5096b9c87be73f6e069593f12a76cd"
+  },
+  "assemble3": "the producer branch t1-direct-chart-21 commit cb07630 (read with git show only; never built or run)",
+  "graphs": [
+   "D0067",
+   "D0068",
+   "D0568",
+   "D0947",
+   "D0948",
+   "D157",
+   "D460",
+   "D143",
+   "D432"
+  ],
+  "producer_union_tables": [
+   "prod-direct-S127",
+   "prod-direct-S191",
+   "prod-direct-S223",
+   "prod-direct-S247",
+   "prod-direct-S251"
+  ]
+ },
+ "disclosure_seen_before_this_preregistration": [
+  "s251 record: structure, labels, gates (all true), table metadata, the observation text including the two D0067/D0068 eps^-1 numbers (4.70270484997749808068008349e-10 vs ...8352e-10).",
+  "s255 record: failed_or_unmet_first (K6 numbers), pass_summary, the first part of D143's values block (mu = m_t, raw and exp, all orders, and their uncertainties), R_a residual numbers; s255 producer pre-registration in full.",
+  "Earlier independent records (s253 review, S254 table review, rows-64/65 batch-3 review including its bank-chart Q) and their code, read for method only.",
+  "the producer's assembly configs (cfg/*.json: table order, file paths) were read to locate inputs; no the producer value file (out/prod-s251/*.json, out/prod-s255q/*.json, out/bank/val) has been opened; they were copied unread into R/inputs/hh-out."
+ ],
+ "independence": {
+  "not_used": "the producer's binaries t1dc_assemble/2/3 (never built or run), the producer's scripts, the numerator producer's driver; no contact with the producer",
+  "own_code": "R/code/*.py written for this review (assembly, rotation, comparisons); the numerator evaluator is adapted from the s253 reviewer's numcheck.py/numcheck6.py and its kinS.py (independent account, not the producer/the numerator producer); this reuse is disclosed and the adapted code is pinned",
+  "independent_solver": "rules lane (another account's RustRed solveSector rules + modular replay + reconstruction), existing binary <private path> (sha256 9927dcea...); no build. Common mode with the producer's Laporta tables: RustRed family compiler and IBP generator (disclosed)",
+  "common_inputs_not_rederived": "masters files (masters-direct.json, bank-archived masters) beyond what the assembly uses; the native graph routes; the archived event/chart"
+ },
+ "checks": {
+  "T1_fresh_prime_table_check": "rules-lane 'check' (fresh process, fresh rule derivation, primes descending from 2^62 - 2^40) on each of the producer's 5 union tables with the producer's own manifest. Primes must be disjoint from every training, verification and V4 prime listed in the producer's table.json/check.json (verified by script). PASS per table iff exit 0 and 0 mismatches.",
+  "T2_own_table": "rules-lane 'table' with the source and 114-row basis of the producer's d255s-r0 manifest (rows checked identical to t1-basis-direct.json and to the rows of every holding table's manifest) and targets = the union of the exactly nonzero request words of the 9 graphs (1662 words). Required: held-out primes 0 mismatches, eps+1 held-out control > 0 mismatches, IBP closure 0 nonzero residuals and its eps+1 control > 0.",
+  "T3_cellwise": "every union word held by a table in the producer's config order: every T1_row cell of the holding table equals mine as a rational function of eps (cross-multiplied; zero cells must be zero in both); words held by no table must reduce to exactly 0 in mine (all rows). PASS iff 0 mismatches. Reported per table; the verdict for the 5 the producer union tables is the T1+T3 result restricted to them (T3 covers only the union words; T1 the whole table).",
+  "T_controls": "(a) eps+1 (T2); (b) copy of prod-direct-S251 table with one rational numerator coefficient x 8/7; (c) copy with the T1_row labels of the first two terms of one target swapped. Each control must give > 0 mismatches in T1 'check' and in T3.",
+  "Q1_source_audit": "read assemble3/src/main.rs at cb07630 (git show) and its diff to assemble2: the rotation code path, Q construction, bound, controls; findings listed; no build/run.",
+  "Q2_own_rotation": "derive Q from the published canonical rows 64/65 (anc T1/basis.m, parsed by my code) and the stand-in rows 64/65 of t1-basis-direct.json (bank: t1-basis-bank.json): g_r = Tt_r.(A2,A3), g'_r = Mt_r.(A2,A3), Q = Mt Tt^-1; roots from anc roots.m (mpmath, 80 digits, principal branch). Exact (sympy) structure checks must hold. Compare with the producer's printed Q (D143/D432 primary; D144/D429 bank) and with rotation-direct.json/rotation-bank.json: PASS iff max |dQ_ij| <= 1e-29 (absolute; |Q_ij| = O(1)).",
+  "Q3_rotation_in_values": "my assembly through rows 64/65 for D143, D432 (direct) and for released bank graphs D144 and D429 (bank chart: released fixture numerators from origin/main, producer bank tables as listed in the producer's bank cfg (paths only), bank masters from origin/main bank-archived.json.gz): rule V against the producer's values and, for D144/D429, against the released fixture values (rule V with the fixture's stated uncertainties; if the fixture has none: relative <= 1e-10 per order where |v| > 10 u_mine).",
+  "Q_controls": "per graph D143, D432, D144, D429: unrotated stand-ins (identity), Q^T, Q^-1, rows 64/65 dropped, sqrtN1 opposite sheet: each must fail rule V by a factor >= 10 in at least one of the 20 entries (FAILS as required).",
+  "N1_numerators_D4": "own Feynman-rule evaluation (Feynman gauge, D = 4 loop momenta, Born-projected, binary64) of each of the 9 graphs at >= 6 random loop-momentum points vs sum_w P_w(eps=0) prod_i D_i^(powers_i - w_i) of the exact numerators (the producer's out/exact-direct-prod.json for s251, the numerator producer's for D143/D432): PASS iff the ratio exact/mine has max relative spread <= 1e-9 and its constant kappa agrees within 1e-9 (relative) with kappa of a released bank-chart partner of the same channel evaluated the same way.",
+  "N2_numerators_D6": "same in D = 6 (eps = -1; two extra-dimensional loop components; Born four-dimensional): PASS iff spread <= 1e-9 and kappa6/kappa4 = 2^-n (n spinor traces), as in the s253 review.",
+  "N3_fresh_prime_numerators": "attempt: if the reconstruction driver allows a verification-only run at an explicitly given prime, evaluate D143 and D432 at >= 2 primes disjoint from the numerator producer's 16 + 1 and the producer's primes and compare with the numerator producer's rationals reduced mod p (0 mismatches required). If not possible within budget, reported as UNMET (not a value criterion; N1/N2 carry the numerator verdict).",
+  "K6_ruling": "for D143 and D432 also evaluate the stage-1 fitted numerators (support > 1e-13, divided as the exact ones) at the same N1/N2 points. s_e = spread of exact/mine, s_f = spread of fitted/mine, r = median |Delta(k,l)| / |N(k,l)| with Delta = fitted - exact/173.3. Ruling: COARSE-FIT ARTIFACT iff exact passes N1 (and N2) and (r >= 10 s_e and s_f >= 10 s_e): my Feynman rules resolve the exact-vs-fitted difference and side with exact. NOT RESOLVED iff exact passes but r < 10 s_e: then K6 cannot be attributed by me; exact numerators verified only to s_e. EXACT WRONG iff exact fails N1/N2 or s_f < s_e / 10 with r >= 10 s_f. Also recompute the producer's K6 statistic (exact/173.3 vs fitted per word) independently from the files.",
+  "A_values": "own assembly (exact Gaussian-rational coefficients, mpmath 60 digits) of all 9 graphs using MY T2 table for every word (zero for words my reduction sends to 0), the exact numerators, masters-direct.json (s0-via-s1 primary), my roots and my Q. Rule V per entry (eps^-4..eps^0 x raw/exp x mu = m_t, mu^2 = 1 GeV^2; 20 per graph): |mine - producer| <= 1e-25 * max_k |producer_k| (same scale and measure) + 1e-3 * u_producer. Graph PASS iff 20/20. Report d/u_producer and my own error bound sum |C| abs_error / |root| vs the producer's u (informative).",
+  "A_poles": "report leading pole and every entry with |v| <= u (zero within uncertainty) for both sides; must agree.",
+  "A_D0067_D0068": "compute Delta = v(D0067) - v(D0068) at eps^-1 (all 4 series) and the exact per-row coefficient difference Delta C_r[o]. EXACT iff every Delta C_r[o] contributing to eps^-1 is exactly 0 or the contributions cancel exactly in exact arithmetic up to master-independent structure (then |Delta| = 0 up to rounding); COINCIDENCE-WITHIN-UNCERTAINTY iff |Delta| <= u_67 + u_68 but not exact; DIFFERENT otherwise. Also compare eps^0 and lower orders.",
+  "A_controls": "per graph: numerator sign flipped; wrong mass 173 (numerator normalisation and scale); eps shift (numerator eps^k -> eps^(k+1)); for D143/D432 also unrotated rows 64/65. Each must fail rule V by >= 10x in at least one entry.",
+  "IDs_cells_privacy": "stable ids and cells of the 9 graphs vs the native inventories (gg native-five.json.gz, qqbar inventory) and vs released fixtures on origin/main with the same display name: any same-name released graph with a different stable id is a display-name clash (label). Privacy scan of the two producer records and the numerator producer's record for usernames, home paths, hostnames (count and location, not printed)."
+ },
+ "release_rule": {
+  "release": "T (all words of the graph), N1, N2, A (20/20), (Q2, Q3 for D143/D432) pass, all controls fail as required, nothing unchecked",
+  "release-with-label": "as release, but with unchecked or common-mode ingredients (masters not re-derived; single Feynman-gauge graph; K6 ruling) listed as labels; for D143/D432 only if K6 is ruled COARSE-FIT ARTIFACT (or NOT RESOLVED, then with the label 'numerators verified to s_e only')",
+  "withhold": "any failure of T/N/A/Q affecting the graph, a control that does not fail, or K6 ruled EXACT WRONG"
+ },
+ "budget": {
+  "cap_cpu_h": 5,
+  "plan_cpu_h": {
+   "tables": 2.0,
+   "numerators": 1.5,
+   "assembly_rotation": 0.5,
+   "reserve": 1.0
+  },
+  "cluster": 0,
+  "pinning": "taskset <= 8 cores, RAYON/OMP <= 8, systemd-run --user --scope MemoryMax=24G",
+  "accounting": "getrusage(RUSAGE_CHILDREN) per command, receipts in R/logs/receipts",
+  "build": "none planned; if needed CARGO_TARGET_DIR=<private path> only"
+ },
+ "hygiene": "python -B; Symbolica only via <private path>; nothing deleted; no git writes; the producer's directory and branch read only"
+}

@@ -1,0 +1,1081 @@
+{
+ "schema": 1,
+ "kind": "t1-s255-exact-numerators",
+ "reviewer": {
+  "model": "Claude Opus 5.5 (claude-opus-5-5)",
+  "account": ""
+ },
+ "written_utc": "2026-12-11T07:04:38Z",
+ "task": "coordinator v4 06:03Z: exact numerators of the 7 sector-255 T1 direct-chart graphs (quota receipt <quota receipt>)",
+ "directory": "<private directory>",
+ "WORDS_OUTSIDE_FITTED_SUPPORT": "none: for all 7 graphs the exact nonzero support is a subset of the stage-1 fitted support (> 1e-13), so tables built on the fitted support cover them",
+ "FAILURES_AND_FINDINGS_FIRST": [
+  "No failure. 7/7 graphs reconstructed (exit 0 from rusage), each confirmed on a fresh verification prime; 0 retries; no pause.",
+  "Exact support subset of fitted support for 7/7 (exact/fitted: D143 769/1070, D432 598/893, D0055 907/1638, D0056 907/1361, D0540 2117/2218, D0935 1429/2069, D0936 1429/1633).",
+  "Rows 64/65: exact stand-in check passes for all 20 direct-chart row-64/65 entries present at 06:57Z (t1-basis-direct.json and 9 manifests incl. s2-direct-TOP4/TOP5 and the producer's prod-direct-S191/S247). Each graph has exact words in nonzero sectors containing sector 182 (count per graph in the table), i.e. it can reach rows 64/65 through the tables.",
+  "Embedding: at the direct chart t1_exact_embed finds exactly 1 embedding for each of the 7 graphs (the stage-2 membership embedding_direct is perm id with n_alternatives_same_perm = 1); these graphs are not in the release map (no released direct-chart values), so the D0120-type variant choice does not arise; the producer's rule (variant whose exact words lie in the fitted support) is satisfied.",
+  "Cost was well below the producer's projection (7-9 CPU-h for the joint run): one graph per run took 5.86 CPU-h in total; D0055/D0056 need only ~100 CPU-s each.",
+  "Observation, not a check: the exact word counts equal those of their bank-chart siblings (D0055/D0056 907 = D0054/D0058; D0540 2117 = D0542; D0935/D0936 1429 = D0934/D0938; D143 769 = D144; D432 598 = D429).",
+  "Nothing written in the producer's directory; the producer's processes (cores 108-123) not touched; my runs on 16 other cores."
+ ],
+ "preregistration": {
+  "file": "PREREGISTRATION.md",
+  "sha256": "90b3f4a91fe51d289c70c36227d3005e424acc948c42e3f027193254954dcba5",
+  "text": "# Pre-registration: exact numerators of the 7 sector-255 T1 direct-chart graphs (written 2026-12-11T06:04:39Z, before any run)\nReviewer: Claude Opus 5.5 (claude-opus-5-5), account. Coordinator task v4 (06:03Z).\n## Procedure (the producer's, so the output plugs into t1dc_assemble)\nT1_CHART=direct <private path> bin/t1_exact_embed archived out/exact-<NAME>.json 8 <CELL>/<NAME>\n- bin/t1_exact_embed: copy of the producer's borrowed binary; sha256 232de85f1e3557ac3374793e12e086a4854f77b49dbbb1fc14954f7ac42fbc2d equals the producer's\n  BORROWED-BINARIES.sha256 (record t1-direct-chart-21-scoping-pilot 388c33cf: \"232de85f...\") and the producer's stage2/exact/bin/t1_exact_embed.\n  Source copy bin/src/t1_exact_embed.rs d2df522e... (deedc58 exact::driver). Same output format the producer's assembler reads (graphs[].variant, requests).\n- Embedding: the stage-2 direct embedding (membership.json embedding_direct, perm id, n_alternatives_same_perm = 1). t1_exact_embed enumerates\n  all direct-chart embeddings; the producer's log shows 1 per graph. If more than one appears, the variant used is the one whose exact nonzero words\n  lie in the fitted support (the producer's / exact_requests.py rule); all variants are reported.\n- Reconstruction: the driver's multi-prime CRT with stability and a verification on a fresh prime (log line \"verifying on a fresh prime\");\n  a graph counts as reconstructed only with that line and exit 0.\n## Order and execution\nOne graph per run: D143, D432 (qqbar n_l^0) first, then D0055, D0056, D0540, D0935, D0936. Two lanes (8 cores each:\n76,349,91,327,200,201,202,203 | 326,87,223,306,204,205,206,207; the producer uses 108-123), RAYON_NUM_THREADS = OMP_NUM_THREADS = 8 per run (16 total).\nWatchdog (scripts/runq.py, every 20 s): total CPU = finished rusage + live driver CPU; at >= 9.6 CPU-h no new run starts and live drivers are\npaused (SIGSTOP, never killed); also paused if the summed RSS of my drivers exceeds 36 GB. Failed run: retried once alone; else NOT RUN.\n## Checks\nC1 support: exact nonzero words (all eps coefficients not all zero) vs the stage-1 fitted support (t1-grouped-reduction/out/requests/direct/<id>.json.gz,\n   requests_above_1e-13). Must be a subset; any word outside is listed at the top of the record. Also reported within the nonzero sectors.\nC2 rows 64/65: my exact stand-in check (t1-rows6465 port, check_rows) on rows 64/65 of t1-basis-direct.json and of every direct-chart table manifest\n   present at check time (producer stage1/stage2 pilot dirs, the producer's tables/, another account fetches if present), plus a count of each graph's exact words\n   whose sector contains 182 (i.e. that can reach rows 64/65).\nC3 fresh prime: verification-prime line present for every graph.\nBudget 10 CPU-h (rusage); RSS <= 40 GB.\n"
+ },
+ "procedure": "T1_CHART=direct <private path> bin/t1_exact_embed archived out/exact-<NAME>.json 8 <CELL>/<NAME> (the producer's command, one graph per run); output format = the producer's numerators_file (graphs[].id, variant, requests in top-mass units; the assembler divides by binary64(173.3))",
+ "for_producer": {
+  "combined_numerators_file": "out/exact-direct-s255.json",
+  "sha256": "1b9249ebe8d76c28cc15a5c8b9fa9126cd5096b9c87be73f6e069593f12a76cd",
+  "variant": 0,
+  "per_graph_files": {
+   "D143": [
+    "out/exact-D143.json",
+    "05b0e60413f98df085d41bb0a822f287966583e7c2f64267e73ed027df9d24b4"
+   ],
+   "D432": [
+    "out/exact-D432.json",
+    "037ce7cc0694a27ce849c21cf28a8a49859d59676fbb6bec11d96f8d26e2c1b9"
+   ],
+   "D0055": [
+    "out/exact-D0055.json",
+    "1adfb9323bfaafdb3b979ec3da108f26054aedf7f2c4e41135bff74d76e49698"
+   ],
+   "D0056": [
+    "out/exact-D0056.json",
+    "b68240b6f2560b411e89618a51548e36abbdf242677d456a8b10bd125ccc8a6a"
+   ],
+   "D0540": [
+    "out/exact-D0540.json",
+    "ac2dff8fa06709f43b72a9fd17ae978b86c2c3dda5592bcb473d4402d25779da"
+   ],
+   "D0935": [
+    "out/exact-D0935.json",
+    "98d7d7f151b850046f915209324daed69a8a0472431049b6c6dff21d147dfcd4"
+   ],
+   "D0936": [
+    "out/exact-D0936.json",
+    "3c0bed57d561dc17c5941af1d2935201b034a31cb5b97ff9caf09ef6df4b0b41"
+   ]
+  }
+ },
+ "per_graph": [
+  {
+   "graph": "D143",
+   "stable_id": "f6b48e38ca248044f075524690b9c4a3",
+   "cell": "qqbar-two_loop_born-0",
+   "numerator_file": "out/exact-D143.json",
+   "numerator_file_sha256": "05b0e60413f98df085d41bb0a822f287966583e7c2f64267e73ed027df9d24b4",
+   "embedding_variants_at_direct_chart": 1,
+   "variant_used": 0,
+   "native_in_t1": [
+    [
+     1,
+     0,
+     -1,
+     -1,
+     0,
+     0
+    ],
+    [
+     0,
+     -1,
+     0,
+     -1,
+     0,
+     0
+    ]
+   ],
+   "edges": [
+    [
+     5,
+     3,
+     1
+    ],
+    [
+     6,
+     2,
+     1
+    ],
+    [
+     7,
+     4,
+     1
+    ],
+    [
+     8,
+     1,
+     -1
+    ],
+    [
+     9,
+     7,
+     -1
+    ],
+    [
+     10,
+     6,
+     -1
+    ],
+    [
+     11,
+     8,
+     1
+    ],
+    [
+     12,
+     5,
+     -1
+    ]
+   ],
+   "membership_embedding_direct": {
+    "perm": "id",
+    "A": [
+     1,
+     0,
+     0,
+     -1
+    ],
+    "u": [
+     -1,
+     -1,
+     0,
+     0
+    ],
+    "v": [
+     0,
+     -1,
+     0,
+     0
+    ],
+    "rho": [
+     8,
+     7,
+     6,
+     5,
+     4,
+     1,
+     3,
+     2
+    ],
+    "signs": [
+     -1,
+     -1,
+     -1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "sector": 255,
+    "n_alternatives_same_perm": 1
+   },
+   "exact_nonzero_words": 769,
+   "exact_in_nonzero_sectors": 746,
+   "fitted_support_words": 1070,
+   "fitted_in_nonzero_sectors": 1034,
+   "exact_subset_of_fitted": true,
+   "words_outside_fitted": [],
+   "fitted_not_exact": 301,
+   "exact_words_reaching_sector_182_in_nonzero_sectors": 135,
+   "primes": 16,
+   "fresh_prime_verified": true,
+   "stability_line": [
+    "[   466.1s] stable over 16 primes; verifying on a fresh prime"
+   ],
+   "exit": 0,
+   "cpu_s": 1938.35,
+   "wall_s": 496.0,
+   "maxrss_kb": 126464
+  },
+  {
+   "graph": "D432",
+   "stable_id": "7d334e272192523ef99be5d1a4252679",
+   "cell": "qqbar-two_loop_born-0",
+   "numerator_file": "out/exact-D432.json",
+   "numerator_file_sha256": "037ce7cc0694a27ce849c21cf28a8a49859d59676fbb6bec11d96f8d26e2c1b9",
+   "embedding_variants_at_direct_chart": 1,
+   "variant_used": 0,
+   "native_in_t1": [
+    [
+     -1,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     1,
+     1,
+     1,
+     0,
+     0
+    ]
+   ],
+   "edges": [
+    [
+     5,
+     3,
+     1
+    ],
+    [
+     6,
+     2,
+     1
+    ],
+    [
+     7,
+     4,
+     1
+    ],
+    [
+     8,
+     1,
+     -1
+    ],
+    [
+     9,
+     5,
+     1
+    ],
+    [
+     10,
+     6,
+     1
+    ],
+    [
+     11,
+     8,
+     1
+    ],
+    [
+     12,
+     7,
+     -1
+    ]
+   ],
+   "membership_embedding_direct": {
+    "perm": "id",
+    "A": [
+     -1,
+     0,
+     0,
+     1
+    ],
+    "u": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "v": [
+     1,
+     1,
+     0,
+     0
+    ],
+    "rho": [
+     6,
+     7,
+     8,
+     5,
+     1,
+     4,
+     2,
+     3
+    ],
+    "signs": [
+     1,
+     1,
+     1,
+     -1,
+     -1,
+     -1,
+     -1,
+     -1
+    ],
+    "sector": 255,
+    "n_alternatives_same_perm": 1
+   },
+   "exact_nonzero_words": 598,
+   "exact_in_nonzero_sectors": 577,
+   "fitted_support_words": 893,
+   "fitted_in_nonzero_sectors": 866,
+   "exact_subset_of_fitted": true,
+   "words_outside_fitted": [],
+   "fitted_not_exact": 295,
+   "exact_words_reaching_sector_182_in_nonzero_sectors": 126,
+   "primes": 15,
+   "fresh_prime_verified": true,
+   "stability_line": [
+    "[   945.5s] stable over 15 primes; verifying on a fresh prime"
+   ],
+   "exit": 0,
+   "cpu_s": 1832.84,
+   "wall_s": 996.8,
+   "maxrss_kb": 130160
+  },
+  {
+   "graph": "D0055",
+   "stable_id": "54ead8ff7622a19d8567576e1ee341a2",
+   "cell": "gg-two_loop_born-0",
+   "numerator_file": "out/exact-D0055.json",
+   "numerator_file_sha256": "1adfb9323bfaafdb3b979ec3da108f26054aedf7f2c4e41135bff74d76e49698",
+   "embedding_variants_at_direct_chart": 1,
+   "variant_used": 0,
+   "native_in_t1": [
+    [
+     1,
+     0,
+     -1,
+     -1,
+     0,
+     0
+    ],
+    [
+     0,
+     1,
+     0,
+     1,
+     0,
+     0
+    ]
+   ],
+   "edges": [
+    [
+     5,
+     3,
+     1
+    ],
+    [
+     6,
+     2,
+     1
+    ],
+    [
+     7,
+     4,
+     1
+    ],
+    [
+     8,
+     1,
+     -1
+    ],
+    [
+     9,
+     7,
+     1
+    ],
+    [
+     10,
+     8,
+     1
+    ],
+    [
+     11,
+     6,
+     1
+    ],
+    [
+     12,
+     5,
+     1
+    ]
+   ],
+   "membership_embedding_direct": {
+    "perm": "id",
+    "A": [
+     1,
+     0,
+     0,
+     1
+    ],
+    "u": [
+     -1,
+     -1,
+     0,
+     0
+    ],
+    "v": [
+     0,
+     1,
+     0,
+     0
+    ],
+    "rho": [
+     6,
+     7,
+     8,
+     4,
+     1,
+     5,
+     3,
+     2
+    ],
+    "signs": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "sector": 255,
+    "n_alternatives_same_perm": 1
+   },
+   "exact_nonzero_words": 907,
+   "exact_in_nonzero_sectors": 842,
+   "fitted_support_words": 1638,
+   "fitted_in_nonzero_sectors": 1551,
+   "exact_subset_of_fitted": true,
+   "words_outside_fitted": [],
+   "fitted_not_exact": 731,
+   "exact_words_reaching_sector_182_in_nonzero_sectors": 116,
+   "primes": 21,
+   "fresh_prime_verified": true,
+   "stability_line": [
+    "[    28.6s] stable over 21 primes; verifying on a fresh prime"
+   ],
+   "exit": 0,
+   "cpu_s": 96.28,
+   "wall_s": 29.7,
+   "maxrss_kb": 277688
+  },
+  {
+   "graph": "D0056",
+   "stable_id": "8cb12033448680bd7cf4a765b22086e6",
+   "cell": "gg-two_loop_born-0",
+   "numerator_file": "out/exact-D0056.json",
+   "numerator_file_sha256": "b68240b6f2560b411e89618a51548e36abbdf242677d456a8b10bd125ccc8a6a",
+   "embedding_variants_at_direct_chart": 1,
+   "variant_used": 0,
+   "native_in_t1": [
+    [
+     1,
+     0,
+     -1,
+     -1,
+     0,
+     0
+    ],
+    [
+     0,
+     -1,
+     0,
+     -1,
+     0,
+     0
+    ]
+   ],
+   "edges": [
+    [
+     5,
+     3,
+     1
+    ],
+    [
+     6,
+     2,
+     1
+    ],
+    [
+     7,
+     4,
+     1
+    ],
+    [
+     8,
+     1,
+     -1
+    ],
+    [
+     9,
+     7,
+     -1
+    ],
+    [
+     10,
+     6,
+     -1
+    ],
+    [
+     11,
+     8,
+     -1
+    ],
+    [
+     12,
+     5,
+     -1
+    ]
+   ],
+   "membership_embedding_direct": {
+    "perm": "id",
+    "A": [
+     1,
+     0,
+     0,
+     -1
+    ],
+    "u": [
+     -1,
+     -1,
+     0,
+     0
+    ],
+    "v": [
+     0,
+     -1,
+     0,
+     0
+    ],
+    "rho": [
+     8,
+     7,
+     6,
+     5,
+     4,
+     1,
+     3,
+     2
+    ],
+    "signs": [
+     -1,
+     -1,
+     -1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "sector": 255,
+    "n_alternatives_same_perm": 1
+   },
+   "exact_nonzero_words": 907,
+   "exact_in_nonzero_sectors": 842,
+   "fitted_support_words": 1361,
+   "fitted_in_nonzero_sectors": 1289,
+   "exact_subset_of_fitted": true,
+   "words_outside_fitted": [],
+   "fitted_not_exact": 454,
+   "exact_words_reaching_sector_182_in_nonzero_sectors": 116,
+   "primes": 21,
+   "fresh_prime_verified": true,
+   "stability_line": [
+    "[    33.4s] stable over 21 primes; verifying on a fresh prime"
+   ],
+   "exit": 0,
+   "cpu_s": 100.01,
+   "wall_s": 34.6,
+   "maxrss_kb": 278792
+  },
+  {
+   "graph": "D0540",
+   "stable_id": "f75b8dfad5b482c72626f3a2fc731054",
+   "cell": "gg-two_loop_born-0",
+   "numerator_file": "out/exact-D0540.json",
+   "numerator_file_sha256": "ac2dff8fa06709f43b72a9fd17ae978b86c2c3dda5592bcb473d4402d25779da",
+   "embedding_variants_at_direct_chart": 1,
+   "variant_used": 0,
+   "native_in_t1": [
+    [
+     1,
+     0,
+     -1,
+     -1,
+     0,
+     0
+    ],
+    [
+     0,
+     1,
+     0,
+     1,
+     0,
+     0
+    ]
+   ],
+   "edges": [
+    [
+     5,
+     3,
+     1
+    ],
+    [
+     6,
+     2,
+     1
+    ],
+    [
+     7,
+     4,
+     1
+    ],
+    [
+     8,
+     1,
+     -1
+    ],
+    [
+     9,
+     7,
+     1
+    ],
+    [
+     10,
+     6,
+     -1
+    ],
+    [
+     11,
+     8,
+     1
+    ],
+    [
+     12,
+     5,
+     -1
+    ]
+   ],
+   "membership_embedding_direct": {
+    "perm": "id",
+    "A": [
+     1,
+     0,
+     0,
+     1
+    ],
+    "u": [
+     -1,
+     -1,
+     0,
+     0
+    ],
+    "v": [
+     0,
+     1,
+     0,
+     0
+    ],
+    "rho": [
+     6,
+     7,
+     8,
+     4,
+     1,
+     5,
+     3,
+     2
+    ],
+    "signs": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "sector": 255,
+    "n_alternatives_same_perm": 1
+   },
+   "exact_nonzero_words": 2117,
+   "exact_in_nonzero_sectors": 1955,
+   "fitted_support_words": 2218,
+   "fitted_in_nonzero_sectors": 2052,
+   "exact_subset_of_fitted": true,
+   "words_outside_fitted": [],
+   "fitted_not_exact": 101,
+   "exact_words_reaching_sector_182_in_nonzero_sectors": 232,
+   "primes": 23,
+   "fresh_prime_verified": true,
+   "stability_line": [
+    "[  1189.5s] stable over 23 primes; verifying on a fresh prime"
+   ],
+   "exit": 0,
+   "cpu_s": 4776.21,
+   "wall_s": 1246.4,
+   "maxrss_kb": 286176
+  },
+  {
+   "graph": "D0935",
+   "stable_id": "e26bb2660b441d25e5fef862ae66dfea",
+   "cell": "gg-two_loop_born-1",
+   "numerator_file": "out/exact-D0935.json",
+   "numerator_file_sha256": "98d7d7f151b850046f915209324daed69a8a0472431049b6c6dff21d147dfcd4",
+   "embedding_variants_at_direct_chart": 1,
+   "variant_used": 0,
+   "native_in_t1": [
+    [
+     1,
+     0,
+     -1,
+     -1,
+     0,
+     0
+    ],
+    [
+     0,
+     1,
+     0,
+     1,
+     0,
+     0
+    ]
+   ],
+   "edges": [
+    [
+     5,
+     3,
+     1
+    ],
+    [
+     6,
+     2,
+     1
+    ],
+    [
+     7,
+     4,
+     1
+    ],
+    [
+     8,
+     1,
+     -1
+    ],
+    [
+     9,
+     7,
+     1
+    ],
+    [
+     10,
+     6,
+     1
+    ],
+    [
+     11,
+     8,
+     1
+    ],
+    [
+     12,
+     5,
+     1
+    ]
+   ],
+   "membership_embedding_direct": {
+    "perm": "id",
+    "A": [
+     1,
+     0,
+     0,
+     1
+    ],
+    "u": [
+     -1,
+     -1,
+     0,
+     0
+    ],
+    "v": [
+     0,
+     1,
+     0,
+     0
+    ],
+    "rho": [
+     6,
+     7,
+     8,
+     4,
+     1,
+     5,
+     3,
+     2
+    ],
+    "signs": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "sector": 255,
+    "n_alternatives_same_perm": 1
+   },
+   "exact_nonzero_words": 1429,
+   "exact_in_nonzero_sectors": 1311,
+   "fitted_support_words": 2069,
+   "fitted_in_nonzero_sectors": 1922,
+   "exact_subset_of_fitted": true,
+   "words_outside_fitted": [],
+   "fitted_not_exact": 640,
+   "exact_words_reaching_sector_182_in_nonzero_sectors": 188,
+   "primes": 22,
+   "fresh_prime_verified": true,
+   "stability_line": [
+    "[  1878.7s] stable over 22 primes; verifying on a fresh prime"
+   ],
+   "exit": 0,
+   "cpu_s": 5862.49,
+   "wall_s": 1983.1,
+   "maxrss_kb": 146580
+  },
+  {
+   "graph": "D0936",
+   "stable_id": "4dbcee7904ba33e77d7ae9513a15d880",
+   "cell": "gg-two_loop_born-1",
+   "numerator_file": "out/exact-D0936.json",
+   "numerator_file_sha256": "3c0bed57d561dc17c5941af1d2935201b034a31cb5b97ff9caf09ef6df4b0b41",
+   "embedding_variants_at_direct_chart": 1,
+   "variant_used": 0,
+   "native_in_t1": [
+    [
+     1,
+     0,
+     -1,
+     -1,
+     0,
+     0
+    ],
+    [
+     0,
+     -1,
+     0,
+     -1,
+     0,
+     0
+    ]
+   ],
+   "edges": [
+    [
+     5,
+     3,
+     1
+    ],
+    [
+     6,
+     2,
+     1
+    ],
+    [
+     7,
+     4,
+     1
+    ],
+    [
+     8,
+     1,
+     -1
+    ],
+    [
+     9,
+     7,
+     -1
+    ],
+    [
+     10,
+     6,
+     -1
+    ],
+    [
+     11,
+     8,
+     -1
+    ],
+    [
+     12,
+     5,
+     -1
+    ]
+   ],
+   "membership_embedding_direct": {
+    "perm": "id",
+    "A": [
+     1,
+     0,
+     0,
+     -1
+    ],
+    "u": [
+     -1,
+     -1,
+     0,
+     0
+    ],
+    "v": [
+     0,
+     -1,
+     0,
+     0
+    ],
+    "rho": [
+     8,
+     7,
+     6,
+     5,
+     4,
+     1,
+     3,
+     2
+    ],
+    "signs": [
+     -1,
+     -1,
+     -1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "sector": 255,
+    "n_alternatives_same_perm": 1
+   },
+   "exact_nonzero_words": 1429,
+   "exact_in_nonzero_sectors": 1311,
+   "fitted_support_words": 1633,
+   "fitted_in_nonzero_sectors": 1507,
+   "exact_subset_of_fitted": true,
+   "words_outside_fitted": [],
+   "fitted_not_exact": 204,
+   "exact_words_reaching_sector_182_in_nonzero_sectors": 188,
+   "primes": 23,
+   "fresh_prime_verified": true,
+   "stability_line": [
+    "[  1576.6s] stable over 23 primes; verifying on a fresh prime"
+   ],
+   "exit": 0,
+   "cpu_s": 6470.32,
+   "wall_s": 1651.9,
+   "maxrss_kb": 142716
+  }
+ ],
+ "C2_rows_64_65_exact_standin": {
+  "chart": "direct",
+  "qsq": "2343056035488559/4503599627370496",
+  "rows_checked": 20,
+  "rows_exact": 20,
+  "pass": true,
+  "files": [
+   "<private directory>",
+   "<private directory>",
+   "<private directory>",
+   "<private directory>",
+   "<private directory>",
+   "<private directory>",
+   "<private directory>",
+   "<private directory>",
+   "<private directory>",
+   "<private directory>"
+  ]
+ },
+ "measured_costs": {
+  "total_cpu_s": 21076.55,
+  "total_cpu_h": 5.855,
+  "budget_cpu_h": 10,
+  "per_run": {
+   "D0055": {
+    "cpu_s": 96.28,
+    "wall_s": 29.7,
+    "maxrss_kb": 277688,
+    "exit": 0
+   },
+   "D0056": {
+    "cpu_s": 100.01,
+    "wall_s": 34.6,
+    "maxrss_kb": 278792,
+    "exit": 0
+   },
+   "D0540": {
+    "cpu_s": 4776.21,
+    "wall_s": 1246.4,
+    "maxrss_kb": 286176,
+    "exit": 0
+   },
+   "D0935": {
+    "cpu_s": 5862.49,
+    "wall_s": 1983.1,
+    "maxrss_kb": 146580,
+    "exit": 0
+   },
+   "D0936": {
+    "cpu_s": 6470.32,
+    "wall_s": 1651.9,
+    "maxrss_kb": 142716,
+    "exit": 0
+   },
+   "D143": {
+    "cpu_s": 1938.35,
+    "wall_s": 496.0,
+    "maxrss_kb": 126464,
+    "exit": 0
+   },
+   "D432": {
+    "cpu_s": 1832.84,
+    "wall_s": 996.8,
+    "maxrss_kb": 130160,
+    "exit": 0
+   },
+   "check-rows": {
+    "cpu_s": 0.05,
+    "wall_s": 0.1,
+    "maxrss_kb": 9296,
+    "exit": 0
+   }
+  },
+  "max_rss_kb_any_run": 286176,
+  "rss_limit": "40 GB (watchdog pause at 36 GB summed; max summed observed in logs/watchdog.log)",
+  "pinning": "two lanes x 8 cores (76,349,91,327,200,201,202,203 | 326,87,223,306,204,205,206,207), RAYON_NUM_THREADS = OMP_NUM_THREADS = 8 per run",
+  "source": "getrusage(RUSAGE_CHILDREN) per run",
+  "max_summed_rss_kb_watchdog": 447652
+ },
+ "manifest": {
+  "file": "MANIFEST.json",
+  "sha256": "243e294a92ba81ca39a3f12e4be4d05933948c49014d3733e69f18bf82d75e7f"
+ },
+ "files_sha256": {
+  "logs/exact-D0055.log": "0a5f1dbeee0ac4c51c99b0f150541fe72ac9ed4b4545e23f0bd17e3a9e7889fe",
+  "logs/exact-D0056.log": "ec897d2d8b5dc7da9a6dbd5dde2f0d0f2f6bf0f5eaa9071938297ab45a0bb44a",
+  "logs/exact-D0540.log": "47e67aaa5d6a61011d00d8194054280e7a186dcccbf5689abe8450df69ca896d",
+  "logs/exact-D0935.log": "8daf521d132f3ccf79884689e18c7a357d1db54cc0668d0bc71bce53beb633a8",
+  "logs/exact-D0936.log": "91fcb7c399fb8c902b9759b42ed6fa64d45e3910dd5b110609fbe733b276ad5c",
+  "logs/exact-D143.log": "45c2573b32e81a326443a28d20e3d102ece906d6c21118f43d4d670204a73b43",
+  "logs/exact-D432.log": "1f4e26e0b884576643ba93a1b20db91fe7f7623282f9b0b4cff461e95d3d5185",
+  "logs/process-log.txt": "4d9cff7c05d176b98684f6723a6d82a6f1dc49a27aa21545b0cb8912c8da800d",
+  "logs/watchdog.log": "a51b0c88ec609797103f87b31826a1be6f91f9236f0f7ccc374cf60bf0a64ea8",
+  "out/C1-support.json": "9ba313d2d848a8e8733a82329ffa9b778c98b648259aae7bfc3c2c50f2ad7204",
+  "out/C2-check-rows-direct.json": "c71e52c709e7f86e35e19176c19d55995ad57e15e9b5209ea32583040c93d110",
+  "out/exact-D0055.json": "1adfb9323bfaafdb3b979ec3da108f26054aedf7f2c4e41135bff74d76e49698",
+  "out/exact-D0056.json": "b68240b6f2560b411e89618a51548e36abbdf242677d456a8b10bd125ccc8a6a",
+  "out/exact-D0540.json": "ac2dff8fa06709f43b72a9fd17ae978b86c2c3dda5592bcb473d4402d25779da",
+  "out/exact-D0935.json": "98d7d7f151b850046f915209324daed69a8a0472431049b6c6dff21d147dfcd4",
+  "out/exact-D0936.json": "3c0bed57d561dc17c5941af1d2935201b034a31cb5b97ff9caf09ef6df4b0b41",
+  "out/exact-D143.json": "05b0e60413f98df085d41bb0a822f287966583e7c2f64267e73ed027df9d24b4",
+  "out/exact-D432.json": "037ce7cc0694a27ce849c21cf28a8a49859d59676fbb6bec11d96f8d26e2c1b9",
+  "out/exact-direct-s255.json": "1b9249ebe8d76c28cc15a5c8b9fa9126cd5096b9c87be73f6e069593f12a76cd"
+ },
+ "paths_relative_to": "<private path>",
+ "content_signature": {
+  "algorithm": "sha256",
+  "over": "json.dumps(record without content_signature, indent=1, sort_keys=False), UTF-8",
+  "value": "d71b4933e693760b3d1da676bff275cba7f4dac90dbebb8f1d7a23a5ed43deae",
+  "signed_by": {
+   "model": "Claude Opus 5.5 (claude-opus-5-5)",
+   "account": ""
+  }
+ }
+}

@@ -1,0 +1,172 @@
+{
+ "schema": "pp-tth/t1-direct-chart-s251-s255/release-table/v1",
+ "decision_source": "the reviewer's release_table (records/review-record.json; labels verbatim, account labels replaced by role names) and the coordinator's rulings on D0067 (post-hoc N2 disclosure) and D143/D432 (K6 coarse-fit artifact)",
+ "package_labels": [
+  "bare Feynman-gauge single graphs at one phase-space point (archived 500 GeV); GAUGE-DEPENDENT SUBSET",
+  "master integrals: the producer's direct-chart transport (s0 via s1 primary, s4 cross-check), not re-derived by the reviewer",
+  "reduction tables: verified by a fresh-prime modular IBP closure (0/1136808 cells mismatched), not by an independent exact reconstruction",
+  "values: the producer's 40-digit prints and uncertainties, unchanged"
+ ],
+ "graphs": {
+  "D0067": {
+   "stable_id": "36b7d1a447bf3a6b8f36906f18a17790",
+   "cell": "gg-two_loop_born-0",
+   "group": "s251",
+   "decision": "release-with-label",
+   "reviewer_recommendation": "release-with-label",
+   "literal_prereg_rule": "withhold",
+   "literal_triggers": [
+    "N2 spread 2.90e-09 > 1e-9 at seed 1 (one D=6 point)"
+   ],
+   "labels": [
+    "bare Feynman-gauge single graph (not gauge invariant); only gauge-invariant sums are physical",
+    "master integrals not re-derived by the reviewer (common mode: masters-direct.json, s0-via-s1 primary)",
+    "reduction tables verified by fresh-prime modular IBP closure (independent rules lane, 3 disjoint primes x 2 eps, 0/1136808 cells mismatched), not by an independent exact reconstruction",
+    "N2 (D=6) Feynman-rule check met only on the 8-point replicate (spread 2.2e-11 D6, 1.2e-10 D4); the seed-1 miss (2.9e-9 at a point with condition number 6e7, deviation <= 1.25 x cond x 2^-53 at all points) is attributed to binary64 conditioning (post-hoc attribution, not pre-registered)",
+    "eps^-1 coefficient equals that of D0068 to 6e-27 relative (route-independent master-level cancellation; see D0067_D0068)",
+    "numerators: the producer exact-direct-prod.json; verified by own Feynman rules (D=4 and D=6) up to a graph-independent |kappa|"
+   ],
+   "coordinator_labels": [
+    "coordinator ruling (post hoc, recorded as such): the pre-registered N2 rule literally says withhold; the coordinator approved release-with-label with this explicit post-hoc disclosure: the seed-1 D=6 spread 2.9e-9 (threshold 1e-9) occurred at a single point with condition number 6e7, inside 1.25 x cond x 2^-53 binary64 rounding; the 8-point replicate seed passed at 2.2e-11 (D=6) and 1.2e-10 (D=4); the values agree with the reviewer's independent assembly 20/20 to 4e-40 of the series maximum"
+   ]
+  },
+  "D0068": {
+   "stable_id": "39c1c05d75809d8bceb4cc94c6b99c44",
+   "cell": "gg-two_loop_born-0",
+   "group": "s251",
+   "decision": "release-with-label",
+   "reviewer_recommendation": "release-with-label",
+   "literal_prereg_rule": "release-with-label",
+   "literal_triggers": [],
+   "labels": [
+    "bare Feynman-gauge single graph (not gauge invariant); only gauge-invariant sums are physical",
+    "master integrals not re-derived by the reviewer (common mode: masters-direct.json, s0-via-s1 primary)",
+    "reduction tables verified by fresh-prime modular IBP closure (independent rules lane, 3 disjoint primes x 2 eps, 0/1136808 cells mismatched), not by an independent exact reconstruction",
+    "eps^-1 coefficient equals that of D0067 to 6e-27 relative (route-independent master-level cancellation; see D0067_D0068)",
+    "numerators: the producer exact-direct-prod.json; verified by own Feynman rules (D=4 and D=6) up to a graph-independent |kappa|"
+   ],
+   "coordinator_labels": []
+  },
+  "D0568": {
+   "stable_id": "879eacb5423c5bc582f8af026e4729c2",
+   "cell": "gg-two_loop_born-0",
+   "group": "s251",
+   "decision": "release-with-label",
+   "reviewer_recommendation": "release-with-label",
+   "literal_prereg_rule": "release-with-label",
+   "literal_triggers": [],
+   "labels": [
+    "bare Feynman-gauge single graph (not gauge invariant); only gauge-invariant sums are physical",
+    "master integrals not re-derived by the reviewer (common mode: masters-direct.json, s0-via-s1 primary)",
+    "reduction tables verified by fresh-prime modular IBP closure (independent rules lane, 3 disjoint primes x 2 eps, 0/1136808 cells mismatched), not by an independent exact reconstruction",
+    "numerators: the producer exact-direct-prod.json; verified by own Feynman rules (D=4 and D=6) up to a graph-independent |kappa|"
+   ],
+   "coordinator_labels": []
+  },
+  "D0947": {
+   "stable_id": "484133521377e4d3f533e4ddd88c22f8",
+   "cell": "gg-two_loop_born-1",
+   "group": "s251",
+   "decision": "release-with-label",
+   "reviewer_recommendation": "release-with-label",
+   "literal_prereg_rule": "release-with-label",
+   "literal_triggers": [],
+   "labels": [
+    "bare Feynman-gauge single graph (not gauge invariant); only gauge-invariant sums are physical",
+    "master integrals not re-derived by the reviewer (common mode: masters-direct.json, s0-via-s1 primary)",
+    "reduction tables verified by fresh-prime modular IBP closure (independent rules lane, 3 disjoint primes x 2 eps, 0/1136808 cells mismatched), not by an independent exact reconstruction",
+    "numerators: the producer exact-direct-prod.json; verified by own Feynman rules (D=4 and D=6) up to a graph-independent |kappa|"
+   ],
+   "coordinator_labels": []
+  },
+  "D0948": {
+   "stable_id": "f83bd048829d2a651285f64a4f993b2e",
+   "cell": "gg-two_loop_born-1",
+   "group": "s251",
+   "decision": "release-with-label",
+   "reviewer_recommendation": "release-with-label",
+   "literal_prereg_rule": "release-with-label",
+   "literal_triggers": [],
+   "labels": [
+    "bare Feynman-gauge single graph (not gauge invariant); only gauge-invariant sums are physical",
+    "master integrals not re-derived by the reviewer (common mode: masters-direct.json, s0-via-s1 primary)",
+    "reduction tables verified by fresh-prime modular IBP closure (independent rules lane, 3 disjoint primes x 2 eps, 0/1136808 cells mismatched), not by an independent exact reconstruction",
+    "display-name clash: released D0948 is a different graph (stable id dc340366a145b147e5e95215e2055a0e, cell gg-two_loop_born-0); always identify this graph by stable id f83bd048829d2a651285f64a4f993b2e + cell gg-two_loop_born-1 (native-five global name D3774)",
+    "numerators: the producer exact-direct-prod.json; verified by own Feynman rules (D=4 and D=6) up to a graph-independent |kappa|"
+   ],
+   "coordinator_labels": []
+  },
+  "D157": {
+   "stable_id": "bcfddf21bca24bb24a360b9a4d786781",
+   "cell": "qqbar-two_loop_born-0",
+   "group": "s251",
+   "decision": "release-with-label",
+   "reviewer_recommendation": "release-with-label",
+   "literal_prereg_rule": "release-with-label",
+   "literal_triggers": [],
+   "labels": [
+    "bare Feynman-gauge single graph (not gauge invariant); only gauge-invariant sums are physical",
+    "master integrals not re-derived by the reviewer (common mode: masters-direct.json, s0-via-s1 primary)",
+    "reduction tables verified by fresh-prime modular IBP closure (independent rules lane, 3 disjoint primes x 2 eps, 0/1136808 cells mismatched), not by an independent exact reconstruction",
+    "numerators: the producer exact-direct-prod.json; verified by own Feynman rules (D=4 and D=6) up to a graph-independent |kappa|"
+   ],
+   "coordinator_labels": []
+  },
+  "D460": {
+   "stable_id": "dcbe3c3ec98e645c437f596fafb2aa47",
+   "cell": "qqbar-two_loop_born-0",
+   "group": "s251",
+   "decision": "release-with-label",
+   "reviewer_recommendation": "release-with-label",
+   "literal_prereg_rule": "release-with-label",
+   "literal_triggers": [],
+   "labels": [
+    "bare Feynman-gauge single graph (not gauge invariant); only gauge-invariant sums are physical",
+    "master integrals not re-derived by the reviewer (common mode: masters-direct.json, s0-via-s1 primary)",
+    "reduction tables verified by fresh-prime modular IBP closure (independent rules lane, 3 disjoint primes x 2 eps, 0/1136808 cells mismatched), not by an independent exact reconstruction",
+    "numerators: the producer exact-direct-prod.json; verified by own Feynman rules (D=4 and D=6) up to a graph-independent |kappa|"
+   ],
+   "coordinator_labels": []
+  },
+  "D143": {
+   "stable_id": "f6b48e38ca248044f075524690b9c4a3",
+   "cell": "qqbar-two_loop_born-0",
+   "group": "s255",
+   "decision": "release-with-label",
+   "reviewer_recommendation": "release-with-label",
+   "literal_prereg_rule": "release-with-label",
+   "literal_triggers": [],
+   "labels": [
+    "bare Feynman-gauge single graph (not gauge invariant); only gauge-invariant sums are physical",
+    "master integrals not re-derived by the reviewer (common mode: masters-direct.json, s0-via-s1 primary)",
+    "reduction tables verified by fresh-prime modular IBP closure (independent rules lane, 3 disjoint primes x 2 eps, 0/1136808 cells mismatched), not by an independent exact reconstruction",
+    "K6 ruled COARSE-FIT ARTIFACT: exact (the numerator producer) numerators verified by Feynman rules to 6.5e-13; the stage-1 fitted numerators deviate by 4.4e-09 (median) and must not be used",
+    "rows 64/65 via Q = M T^-1 (pure-Rust port verified by source audit + independent Q to <= 2.4e-30 + independent assembly)",
+    "N3 fresh-prime numerator reconstruction not done (UNMET; Feynman-rule N1/N2 carry the numerator verdict)"
+   ],
+   "coordinator_labels": [
+    "coordinator ruling: the producer's pre-registered K6 (exact numerators / 173.3 vs the stage-1 fitted numerators, per word <= 1e-8) is UNMET; the coordinator ruled it definitively a coarse-fit artifact (the reviewer's Feynman rules side with the exact numerators) and approved release-with-label"
+   ]
+  },
+  "D432": {
+   "stable_id": "7d334e272192523ef99be5d1a4252679",
+   "cell": "qqbar-two_loop_born-0",
+   "group": "s255",
+   "decision": "release-with-label",
+   "reviewer_recommendation": "release-with-label",
+   "literal_prereg_rule": "release-with-label",
+   "literal_triggers": [],
+   "labels": [
+    "bare Feynman-gauge single graph (not gauge invariant); only gauge-invariant sums are physical",
+    "master integrals not re-derived by the reviewer (common mode: masters-direct.json, s0-via-s1 primary)",
+    "reduction tables verified by fresh-prime modular IBP closure (independent rules lane, 3 disjoint primes x 2 eps, 0/1136808 cells mismatched), not by an independent exact reconstruction",
+    "K6 ruled COARSE-FIT ARTIFACT: exact (the numerator producer) numerators verified by Feynman rules to 9.7e-13; the stage-1 fitted numerators deviate by 7.1e-09 (median) and must not be used",
+    "rows 64/65 via Q = M T^-1 (pure-Rust port verified by source audit + independent Q to <= 2.4e-30 + independent assembly)",
+    "N3 fresh-prime numerator reconstruction not done (UNMET; Feynman-rule N1/N2 carry the numerator verdict)"
+   ],
+   "coordinator_labels": [
+    "coordinator ruling: the producer's pre-registered K6 (exact numerators / 173.3 vs the stage-1 fitted numerators, per word <= 1e-8) is UNMET; the coordinator ruled it definitively a coarse-fit artifact (the reviewer's Feynman rules side with the exact numerators) and approved release-with-label"
+   ]
+  }
+ }
+}

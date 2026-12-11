@@ -1,0 +1,30 @@
+{
+ "schema": "t1-direct-chart-s251-s255/catalogue-entry/1",
+ "note": "Source rows in the schema of dashboard/catalogue.json 'sources' for the dashboard steward to add. Every path is a FILE (dashboard generation accepts blobs only; no directory entries). 'revision' is the release commit that adds this package (recorded in the release receipt, since a file cannot name its own commit). Not applied to dashboard/ by the release steward.",
+ "sources": [
+  {
+   "id": "t1dc251255-readme",
+   "title": "T1 direct chart, s251 + s255 (9 graphs: D0067, D0068, D0568, D0947, D0948, D157, D460, D143, D432) · README: GAUGE-DEPENDENT SUBSET (single Feynman-gauge graphs), archived 500 GeV only, eps^-4…eps^0; exact numerators and exact rebuild incl. rows 64/65 (Q = M T^-1); release with label (masters not re-derived; tables verified modularly; D0067 by post-hoc coordinator ruling; D143/D432 K6 ruled a coarse-fit artifact); D0948 here is f83bd048… (gg-two_loop_born-1), NOT the released D0948; released after an independent review by Claude Opus 5.5 (fresh context, independent account)",
+   "path": "benchmarks/t1-direct-chart-s251-s255/README.md",
+   "revision": null
+  },
+  {
+   "id": "t1dc251255-table",
+   "title": "T1 direct chart, s251 + s255 · release table: stable id, cell, the reviewer's labels verbatim, the coordinator's rulings",
+   "path": "benchmarks/t1-direct-chart-s251-s255/fixtures/release-table.json",
+   "revision": null
+  },
+  {
+   "id": "t1dc251255-results",
+   "title": "T1 direct chart, s251 + s255 · verifier record: checks and negative controls",
+   "path": "benchmarks/t1-direct-chart-s251-s255/results.json",
+   "revision": null
+  },
+  {
+   "id": "t1dc251255-verify",
+   "title": "T1 direct chart, s251 + s255 · standard-library verifier (exact rebuild, rows 64/65 rotation)",
+   "path": "benchmarks/t1-direct-chart-s251-s255/verify.py",
+   "revision": null
+  }
+ ]
+}
