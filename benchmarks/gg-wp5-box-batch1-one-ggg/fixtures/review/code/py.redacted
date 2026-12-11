@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+# redacted copy (sha256 of the original: 2b723839698a8f4765fb195ece79698ed4d141eae58f24da50611079400d66fd); redaction rule: a path under a private file-system root (including brace lists) -> '<private path>' | the reviewer's private working directory name -> '<review directory>' (its path continuation is kept) | the name of any other directory of the campaign's private checks tree, with any path continuation -> '<private directory>' | the campaign's checks-directory prefix -> removed | a quota-receipt file name -> '<quota receipt>' | the user name -> '<user>'; the host name -> '<host>' | the producer's two-letter account label -> 'producer' (also in key names and notation: <label>_x -> producer_x, u<label> -> u_producer, possessive -> "producer's"); the reviewer's -> 'reviewer'; any other account label -> 'another account' | the at-sign -> ' at '
+# pySecDec venv interpreter (numpy, sympy, mpmath, pySecDec 1.6.6), -B, single-threaded BLAS
+export OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 NUMEXPR_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1
+exec <private path> -B "$ at "

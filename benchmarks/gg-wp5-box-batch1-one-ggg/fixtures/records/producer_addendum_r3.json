@@ -1,0 +1,244 @@
+{
+ "schema": "gg-wp5-box-batch1-one-ggg/record-copy/1",
+ "source_record": {
+  "role": "producer_addendum_r3",
+  "file": "milestones/gg-wp5-box-production-batch1-addendum-r3.json",
+  "sha256": "e587f1311847b4417995b93933677f9cf9cc29aab2b6280d9b67269b50ac7831"
+ },
+ "copy_rule": "the whole record; every string (keys included) passed through the redaction rule; numbers of withheld graph-events and host-events -> null by the mask rule; nothing else changed or removed",
+ "mask_rule": "at each of the 60 withheld graph-events: the producer's per-graph charts (values, u_abs, U_abs), M, host_piece_u and pySecDec comparison -> null; at each withheld host-event: the producer's host-level pySecDec comparison numbers and the addendum's 1 TeV host-piece e_res/u -> null; the reviewer's comparison entries and assembled values of withheld graph-events -> not shipped; any other number equal to a withheld value's |Re|, |Im| or modulus, or to a withheld uncertainty, M or host-piece number -> null. Status strings, verdicts, reasons and ratios (U/M, Delta/s) of withheld graph-events are kept: they state why the graph-event is withheld",
+ "masked_numbers": 8,
+ "redaction_rule": [
+  "a path under a private file-system root (including brace lists) -> '<private path>'",
+  "the reviewer's private working directory name -> '<review directory>' (its path continuation is kept)",
+  "the name of any other directory of the campaign's private checks tree, with any path continuation -> '<private directory>'",
+  "the campaign's checks-directory prefix -> removed",
+  "a quota-receipt file name -> '<quota receipt>'",
+  "the user name -> '<user>'; the host name -> '<host>'",
+  "the producer's two-letter account label -> 'producer' (also in key names and notation: <label>_x -> producer_x, u<label> -> u_producer, possessive -> \"producer's\"); the reviewer's -> 'reviewer'; any other account label -> 'another account'",
+  "the at-sign -> ' at '"
+ ],
+ "record": {
+  "schema": "gg-wp5-addendum/1 r3",
+  "created_utc": "2026-12-11T08:20Z",
+  "addendum_to": {
+   "file": "milestones/gg-wp5-box-production-batch1.json",
+   "sha256": "79ece55777707a7afcbb1e95b7f101ee710a85260d7cb4382b328c9dfbdf93ba",
+   "note": "batch1 is not edited; this corrects one wrong statement and explains three items the record lists without their cause"
+  },
+  "correction": {
+   "wrong": "failed_or_unmet_first item 'pySecDec metric QMC aborted at authors1tev (1 TeV) for D0165 and D0166'",
+   "correct": "the pySecDec metric QMC aborted at authors1tev for FIVE batch-1 hosts: D0159, D0160, D0165, D0166, D0471. Each failed the same way: 'positive polynomial' sign check, all deformation parameters at minimum. Their metric pieces are single-route at 1 TeV. All 14 archived integrations and the other 9 authors1tev integrations succeeded, and all comparisons agree (largest d/combined 0.78, D0505 authors1tev metric)",
+   "logs": "<private path>"
+  },
+  "explanations": [
+   {
+    "item": "the 24 graph-events 'not computed' are exactly the 4 hosts of family X3e34784514 (D0462, D0474, D0490, D0502) x 3 graphs x 2 events. The record's 'which' list also contains the pySecDec-missing entries above, which are a different item",
+    "cause": "route A (gg_crossline d8506d9) cannot integrate these hosts: endpoint subtraction is implemented to second order and they need third order",
+    "errors": {
+     "D0462 archived n80": "exponent t^(-3-4eps) needs subtraction order 3 > 2 (sector [[2, 1, 0], [1, 1, 0], [1, 0, 1]])",
+     "D0462 archived n64": "exponent t^(-3-4eps) needs subtraction order 3 > 2 (sector [[2, 1, 0], [1, 1, 0], [1, 0, 1]])",
+     "D0462 authors1tev n80": "exponent t^(-3-4eps) needs subtraction order 3 > 2 (sector [[2, 1, 0], [1, 1, 0], [1, 0, 1]])",
+     "D0462 authors1tev n64": "exponent t^(-3-4eps) needs subtraction order 3 > 2 (sector [[2, 1, 0], [1, 1, 0], [1, 0, 1]])",
+     "D0474 archived n80": "exponent t^(-3-4eps) needs subtraction order 3 > 2 (sector [[2, 1, 0], [1, 1, 0], [1, 0, 1]])",
+     "D0474 archived n64": "exponent t^(-3-4eps) needs subtraction order 3 > 2 (sector [[2, 1, 0], [1, 1, 0], [1, 0, 1]])",
+     "D0474 authors1tev n80": "exponent t^(-3-4eps) needs subtraction order 3 > 2 (sector [[2, 1, 0], [1, 1, 0], [1, 0, 1]])",
+     "D0474 authors1tev n64": "exponent t^(-3-4eps) needs subtraction order 3 > 2 (sector [[2, 1, 0], [1, 1, 0], [1, 0, 1]])",
+     "D0490 archived n80": "exponent t^(-3-4eps) needs subtraction order 3 > 2 (sector [[2, 1, 0], [1, 1, 0], [1, 0, 1]])",
+     "D0490 archived n64": "exponent t^(-3-4eps) needs subtraction order 3 > 2 (sector [[2, 1, 0], [1, 1, 0], [1, 0, 1]])",
+     "D0490 authors1tev n80": "exponent t^(-3-4eps) needs subtraction order 3 > 2 (sector [[2, 1, 0], [1, 1, 0], [1, 0, 1]])",
+     "D0490 authors1tev n64": "exponent t^(-3-4eps) needs subtraction order 3 > 2 (sector [[2, 1, 0], [1, 1, 0], [1, 0, 1]])",
+     "D0502 archived n80": "exponent t^(-3-4eps) needs subtraction order 3 > 2 (sector [[2, 1, 0], [1, 1, 0], [1, 0, 1]])",
+     "D0502 archived n64": "exponent t^(-3-4eps) needs subtraction order 3 > 2 (sector [[2, 1, 0], [1, 1, 0], [1, 0, 1]])",
+     "D0502 authors1tev n80": "exponent t^(-3-4eps) needs subtraction order 3 > 2 (sector [[2, 1, 0], [1, 1, 0], [1, 0, 1]])",
+     "D0502 authors1tev n64": "exponent t^(-3-4eps) needs subtraction order 3 > 2 (sector [[2, 1, 0], [1, 1, 0], [1, 0, 1]])"
+    },
+    "pySecDec": "their metric union packages did integrate at both events (8 results in benchmarks/gg-wp5-box-v5/runs/psd), but without route-A values no graph value is produced",
+    "scope_beyond_batch1": "route A cannot integrate 12 of the 28 hosts: families X3e34784514, X9e7ebc6e72, Xf4a1339106 (hosts D0462, D0474, D0490, D0502, D0459, D0468, D0487, D0496, D0155, D0157, D0161, D0163); the sign-control runs (archived, all 28 hosts) fail with the same error for every one of them. In batch 2 this affects 8 hosts (24 graphs x 2 events); their 32 queued route-A jobs were not run (4 already running were stopped by me) and are marked SKIPPED in benchmarks/gg-wp5-box-v5/runs/jobs/skipped-third-order.txt"
+   },
+   {
+    "item": "sign control fails the pre-registered 0.05 criterion for D0159, D0165, D0166 (all of family X4a2ee4496e except D0160); 15 batch-1 graph-events are flagged for that alone (D0159 both events, D0165 both events, D0166 archived; D0166 at 1 TeV is also flagged for non-convergence)",
+    "per_host": {
+     "D0464": {
+      "rev": 0.0,
+      "perm": 1.4194596896807352e-11,
+      "perm_eps-4": 6.40009382581634e-16,
+      "pass": true
+     },
+     "D0471": {
+      "rev": 0.0,
+      "perm": 3.5230862866476433e-12,
+      "perm_eps-4": 1.0921709439923907e-15,
+      "pass": true
+     },
+     "D0492": {
+      "rev": 0.0,
+      "perm": 1.0069915438520588e-11,
+      "perm_eps-4": 1.6179957432670164e-15,
+      "pass": true
+     },
+     "D0499": {
+      "rev": 0.0,
+      "perm": 1.6586093459390416e-11,
+      "perm_eps-4": 1.194854797037564e-15,
+      "pass": true
+     },
+     "D0159": {
+      "rev": 0.0,
+      "perm": 1.7114943333191308,
+      "perm_eps-4": 3.5657718753721722e-12,
+      "pass": false
+     },
+     "D0160": {
+      "rev": 0.0,
+      "perm": 0.009744051834120799,
+      "perm_eps-4": 1.3285249247690305e-12,
+      "pass": true
+     },
+     "D0165": {
+      "rev": 0.0,
+      "perm": 0.8457415800770245,
+      "perm_eps-4": 5.186919593230091e-12,
+      "pass": false
+     },
+     "D0166": {
+      "rev": 0.0,
+      "perm": 0.05893022566093341,
+      "perm_eps-4": 3.3772251253823174e-13,
+      "pass": false
+     },
+     "D0466": {
+      "rev": 0.0,
+      "perm": 5.972061938464047e-13,
+      "perm_eps-4": 5.464075854791238e-16,
+      "pass": true
+     },
+     "D0477": {
+      "rev": 0.0,
+      "perm": 1.7016209700476238e-12,
+      "perm_eps-4": 1.0444783013731442e-15,
+      "pass": true
+     },
+     "D0494": {
+      "rev": 0.0,
+      "perm": 1.0098659930111295e-12,
+      "perm_eps-4": 1.0202374556576119e-15,
+      "pass": true
+     },
+     "D0505": {
+      "rev": 0.0,
+      "perm": 2.35150912704768e-13,
+      "perm_eps-4": 7.497220140785505e-16,
+      "pass": true
+     },
+     "D0156": {
+      "rev": 0.0,
+      "perm": 2.226222979665979e-12,
+      "perm_eps-4": 1.0858150542214502e-15,
+      "pass": true
+     },
+     "D0158": {
+      "rev": 0.0,
+      "perm": 2.4092960398384106e-13,
+      "perm_eps-4": 2.454838980567026e-16,
+      "pass": true
+     },
+     "D0162": {
+      "rev": 0.0,
+      "perm": 5.140516182931036e-13,
+      "perm_eps-4": 5.363349192219171e-16,
+      "pass": true
+     },
+     "D0164": {
+      "rev": 0.0,
+      "perm": 8.182038890046081e-13,
+      "perm_eps-4": 7.061069214645179e-16,
+      "pass": true
+     }
+    },
+    "facts": "rev (every gluon edge reversed) reproduces the values exactly (deviation 0) for all 16 hosts route A can integrate. perm (edge list reversed) agrees to <= 2e-11 for all of them except the 4 hosts of family X4a2ee4496e. For those, the eps^-4 coefficient agrees to <= 5e-12, where a sign error would give 2, and the deviation grows with the order (D0159 graph: eps^-3 0.08, eps^-2 0.3, eps^-1 0.6, eps^0 2)",
+    "post_hoc_reading": "consistent with npts-24 quadrature on a different sector parametrization of the long_direct piece, not with a sign error. This is a post-hoc diagnosis and does not count as a pass"
+   },
+   {
+    "item": "1 TeV (authors1tev): the route-A long_direct piece is not converged at the class lambda for most batch-1 hosts. |G80 - G64| relative to G80 is O(1): D0466 1.4, D0477 3.7, D0464 3.5, D0471 1.3, D0160 7.8, D0166 34. The metric piece is converged and agrees with pySecDec where pySecDec ran. The gate covered 500 GeV only",
+    "consequence": "18 graph-events at 1 TeV (D0466, D0477, D0464, D0471, D0160, D0166) are flagged with max U/M 2.8 .. 2.7e3 and failing pole bounds; values are kept but carry no precision claim",
+    "authors1tev_piece_e_res": {
+     "D0466": null,
+     "D0477": null,
+     "D0494": {
+      "long_e_res": 0.001179130980690223,
+      "long_u": 0.008040525140152311,
+      "metric_e_res": 1.2432093330090174e-06
+     },
+     "D0505": {
+      "long_e_res": 4.7677478355623386e-08,
+      "long_u": 3.2511397767960974e-07,
+      "metric_e_res": 3.444087466241933e-11
+     },
+     "D0159": null,
+     "D0160": null,
+     "D0165": null,
+     "D0166": null,
+     "D0464": null,
+     "D0471": null
+    },
+    "converged_at_1TeV": "D0494 (long e_res 1.2e-3), D0505, D0159, D0165 (<= 4e-7)"
+   }
+  ],
+  "status_breakdown_batch1": {
+   "ok": {
+    "graph_events": 18,
+    "host_events": [
+     "D0160 archived",
+     "D0466 archived",
+     "D0471 archived",
+     "D0477 archived",
+     "D0505 archived",
+     "D0505 authors1tev"
+    ]
+   },
+   "flagged": {
+    "graph_events": 33,
+    "host_events": [
+     "D0159 archived",
+     "D0159 authors1tev",
+     "D0160 authors1tev",
+     "D0165 archived",
+     "D0165 authors1tev",
+     "D0166 archived",
+     "D0166 authors1tev",
+     "D0464 authors1tev",
+     "D0466 authors1tev",
+     "D0471 authors1tev",
+     "D0477 authors1tev"
+    ]
+   },
+   "ok, labelled near-cancellation": {
+    "graph_events": 9,
+    "host_events": [
+     "D0464 archived",
+     "D0494 archived",
+     "D0494 authors1tev"
+    ]
+   },
+   "not computed": {
+    "graph_events": 24,
+    "host_events": [
+     "D0462 archived",
+     "D0462 authors1tev",
+     "D0474 archived",
+     "D0474 authors1tev",
+     "D0490 archived",
+     "D0490 authors1tev",
+     "D0502 archived",
+     "D0502 authors1tev"
+    ]
+   }
+  },
+  "supersedes": {
+   "file": "milestones/gg-wp5-box-production-batch1-addendum-r2.json",
+   "sha256": "c8ec7eaa38694cd6120551fd79e54b3ad82b3ff113d4c6fcca100bbc647d4169",
+   "why": "r2 repeated two unverified statements from r1: '18 graph-events flagged for sign alone' (it is 15) and a rev/perm statement checked on 6 hosts only; r3 computes both over all 28 hosts and adds that route A cannot integrate 12 of 28 hosts (r1 sha c9498e5f8eb3965741462d36b025db1e3ee700f1a4b189e81a1c7cc4657a889b, r2 sha c8ec7eaa38694cd6120551fd79e54b3ad82b3ff113d4c6fcca100bbc647d4169)"
+  }
+ }
+}
