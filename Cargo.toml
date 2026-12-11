@@ -13,6 +13,8 @@ resolver = "3"
 
 [dependencies]
 blake3 = "1"
+flate2 = "1"
+num-complex = "0.4"
 symbolica = { version = "~3.0.2", default-features = false, features = ["integer-gmp", "float-mpfr", "serde", "bincode"] }
 symbolica-amflow = { git = "https://github.com/alphal00p/RustFlow", rev = "8e5cb6cf9b2bd416784557a3a3cfd558b699bea5" }
 feynkit-amplitude = { git = "https://github.com/alphal00p/gammaloop", rev = "cd79757a5285b44dbe29feed37040a731ace795e", default-features = false, features = ["native"] }
