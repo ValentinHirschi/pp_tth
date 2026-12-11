@@ -1,0 +1,658 @@
+{
+ "schema": "gg-nl0-one-loop-products-stage3-batchB1/file-extract/1",
+ "source_file": {
+  "file": "out5/notes-B1.json",
+  "sha256": "f33b15be04d0a2cc65672286a219b1c4affce563b8b233b7670720cf2918bf77",
+  "cited_by_producer_record": true,
+  "cited_sha256_equals_current": true
+ },
+ "extract_rule": "the whole file, every string (keys included) passed through the redaction rule; nothing removed",
+ "redaction_rule": [
+  "a campaign directory prefix (the campaign's checks directory followed by one directory name) -> '<private directory>/'; the campaign's checks directory itself -> removed",
+  "a path under a private file-system root -> '<private path>'",
+  "the name of any directory of the campaign's private checks tree (a worker directory), with any path continuation -> '<private directory>'",
+  "the account name after the model name, and any other account name -> removed",
+  "the producer's two-letter account label -> 'the producer' (possessive: 'the producer's'); the reviewer's -> 'the reviewer'; any other two-letter account label -> 'another account'",
+  "the at-sign -> ' at '"
+ ],
+ "content": {
+  "failed_or_unmet": [
+   {
+    "item": "PRE-REGISTERED CONTROL C FAILS FOR ALL 38 B1 GRAPHS AT BOTH EVENTS; NO B1 VALUES ARE RELEASED",
+    "detail": "Central route P vs second route B-sub differ by 0.10-1.0 of max|f_G| (archived) per graph. Cause: route P is not valid for the 4 new [gtg] triangle classes 0956fc0c76fe363e, 2ba9668024524b71, 3cd3b9a779df23ec, 5d748b8878910421, which occur in every B1 graph. For them a3 = (m_t^2 - q3^2)/m_t^2 = 0 identically (|a3| <= 7e-16 at both events; the T19-T22 classes have a3 = -2.3..-15). Then A(eta) = a1 eta + a3 (1 - eta) vanishes at the eta = 0 endpoint, the factor has an eps^-2 leading pole (T19-T22: eps^-1), and route P's Gauss-Legendre eta panel does not apply. Factor level: |P - B| / max|B| = 0.07-0.11 at eps^-2 and 0.9-1.8 at eps^-1; P - L is of the same size; B-sub vs L agrees to <= 7e-11 (orders -2..0) at both events. The 4 existing route-P classes (T19-T22 parity classes) agree with B-sub to <= 7.5e-5 (archived, T21- at eps^2) and <= 3.9e-6 (1TeV) at eps^-2..2, and with L to <= 2.8e-10 at eps^-2..0.",
+    "own_error": "In the batch-B estimate reply I wrote that route P's kinematics check 'accepts the 4 new triangles (a3 = 0 to 1e-15)'. That check does not test applicability: a3 = 0 is exactly the degenerate case route P does not handle. The coordinator's approval of route P as the B1 second route relied on that statement."
+   },
+   {
+    "item": "pre-registered control D1 fails for all 38 graphs at both events",
+    "detail": "Graph-level |L - B| at graph orders <= -1 is 6.8e-5..4.9e-4 (archived) and 4.9e-5..2.0e-3 (1TeV) of max|f_G|, tolerance 2(a_P + a_B) + 1e-10 max|f_G|. Structural: the library factors stop at eps^0 (orders > 0 set to zero) and the new triangles start at eps^-2, so graph order eps^-1 needs the partner factor at eps^+1, which L does not provide. Factor level B-sub vs L at eps^-2..0: <= 7e-11 for the 4 new triangles, <= 2e-9 for the other existing keys except the T21-/T19- classes (2e-6 archived c552, 3e-7 1TeV 7fdf at eps^0). Consequence for the B2/B3 policy (a): 'B-sub plus L at all orders' is not available. L covers factor orders <= 0, i.e. graph orders <= -2 for graphs with an eps^-2 factor; graph orders -1..1 would rest on route B-sub alone."
+   },
+   {
+    "item": "factor-level C fails for the existing class T19- (7fdf29cb429a3eca) at the archived event",
+    "detail": "|P - B| <= 3.1e-10 relative (eps^0..2) but above 2(a_P + a_B) there (route-P variants agree to better than that). Graph-level C is dominated by the new-triangle failure, so it cannot be judged separately in B1. At 1TeV this class passes."
+   },
+   {
+    "item": "10-sector [ggtg] measurement (D1297-1, archived, route B-sub, cap 1.5 CPU-h) still running when this record was written",
+    "detail": "Result goes into the B2/B3 re-estimate file, not into this record."
+   },
+   {
+    "item": "capped.py's own /proc polling CPU is not in the rusage log",
+    "detail": "about 34 s per 23 min of the capped run; reported in the re-estimate."
+   }
+  ],
+  "graphs": {
+   "B1": [
+    "D1335",
+    "D1347",
+    "D1375",
+    "D1382",
+    "D1406",
+    "D1407",
+    "D2838",
+    "D2848",
+    "D2871",
+    "D2879",
+    "D2949",
+    "D2953",
+    "D2967",
+    "D2969",
+    "D2973",
+    "D2987",
+    "D3004",
+    "D3021",
+    "D3026",
+    "D3044",
+    "D3060",
+    "D3065",
+    "D3102",
+    "D3112",
+    "D3135",
+    "D3143",
+    "D3213",
+    "D3217",
+    "D3231",
+    "D3233",
+    "D3237",
+    "D3251",
+    "D3268",
+    "D3285",
+    "D3290",
+    "D3308",
+    "D3324",
+    "D3329"
+   ],
+   "n": 38
+  },
+  "protocol": {
+   "pre_declaration": {
+    "file": "<private directory>/out5/protocol-B.json",
+    "sha256": "d9ac807a6ea1a34c43137074c0550c324717e25d1ea2a9367e49b15218e92473",
+    "note": "written with O_EXCL before any B1 run; includes the B2/B3 sign-control amendment as a new dated entry (the A3 v2 declaration is not edited)"
+   }
+  },
+  "results": {
+   "archived": {
+    "C_fail": 38,
+    "D1_fail": 38,
+    "max_rel_P_minus_B": 0.9999061425176237,
+    "max_rel_P_minus_L_graph_orders_le_-1": 0.01598241995176381,
+    "P4_Pflip_fails_C": {
+     "n": 38,
+     "failing_C": 38,
+     "not_failing": []
+    }
+   },
+   "1TeV": {
+    "C_fail": 38,
+    "D1_fail": 38,
+    "max_rel_P_minus_B": 0.9998779194574077,
+    "max_rel_P_minus_L_graph_orders_le_-1": 0.022393296172862384,
+    "P4_Pflip_fails_C": {
+     "n": 38,
+     "failing_C": 38,
+     "not_failing": []
+    }
+   }
+  },
+  "sign_control": {
+   "as_pre_declared_vs_central_P": {
+    "SC-O": "fails 76/76 (38 graphs x 2 events)",
+    "SC-L": "fails 76/76",
+    "reason": "V = the central route-P value, which is wrong (see first item)"
+   },
+   "vs_route_B_sub_post_data_diagnostic": {
+    "SC-O_max_rel": 0.0,
+    "SC-L_max_rel": "<= 1.9e-11 (archived), <= 3.2e-10 (1TeV), all 38 graphs",
+    "verdict": "no parity defect: the relabelled graphs with all factors recomputed from own segments reproduce the fkey4 route-B values",
+    "label": "post-data diagnostic, not the pre-declared comparison"
+   }
+  },
+  "factor_level_parity_classes": {
+   "archived": {
+    "n3-:0956fc0c76fe363e": {
+     "key": "0956fc0c76fe363e",
+     "C_pass": false,
+     "max_rel_P_minus_B_by_order": [
+      0.10283878023631149,
+      1.6575025731700026,
+      13.734914230190018,
+      76.61770883543409,
+      323.77408556583646
+     ],
+     "max_rel_aP_by_order": [
+      3.2721069109616435e-16,
+      0.17835633879604504,
+      3.023559458759802,
+      26.34955020921595,
+      154.5547717877539
+     ],
+     "max_rel_aB_by_order": [
+      3.4109775386721837e-18,
+      2.2795658705916154e-14,
+      2.1287084512493266e-11,
+      3.125907544544708e-09,
+      2.3103132917541052e-07
+     ],
+     "max_rel_P_minus_L_orders_-2..0": [
+      0.33190594326726364,
+      5.349489305023425,
+      44.32860495611394
+     ],
+     "P4_Pflip_fails_C": true
+    },
+    "T20+:14d0c238bd5ec27e": {
+     "key": "14d0c238bd5ec27e",
+     "C_pass": true,
+     "max_rel_P_minus_B_by_order": [
+      1.2853574976814964e-17,
+      4.3759186917092217e-13,
+      4.257638560986263e-12,
+      3.08963320159941e-11,
+      1.6102244152173457e-10
+     ],
+     "max_rel_aP_by_order": [
+      2.5273901526790987e-17,
+      1.2102536288334322e-16,
+      4.990003545467312e-16,
+      1.4035811779197312e-15,
+      5.084438297307669e-15
+     ],
+     "max_rel_aB_by_order": [
+      0.0,
+      7.125986234077864e-10,
+      6.810410990890997e-09,
+      3.3138053531322244e-08,
+      1.0888896107840033e-07
+     ],
+     "max_rel_P_minus_L_orders_-2..0": [
+      1.2853574976777452e-17,
+      1.3237597283814654e-13,
+      4.377382319802137e-13
+     ],
+     "P4_Pflip_fails_C": true
+    },
+    "T22+:25bfb4d6b2705221": {
+     "key": "25bfb4d6b2705221",
+     "C_pass": true,
+     "max_rel_P_minus_B_by_order": [
+      8.004135094090376e-18,
+      1.397265828792186e-10,
+      1.5645899534536485e-09,
+      8.861009000053018e-09,
+      3.394568050323654e-08
+     ],
+     "max_rel_aP_by_order": [
+      1.008691505831094e-17,
+      2.392925996212635e-16,
+      2.6701625181685467e-16,
+      1.0895441023320073e-15,
+      6.446607520122356e-15
+     ],
+     "max_rel_aB_by_order": [
+      0.0,
+      7.031995547388142e-08,
+      7.705405533716231e-07,
+      4.276330524928761e-06,
+      1.604324468932305e-05
+     ],
+     "max_rel_P_minus_L_orders_-2..0": [
+      8.004135106388543e-18,
+      1.6379090187690418e-13,
+      4.716908877524019e-13
+     ],
+     "P4_Pflip_fails_C": true
+    },
+    "n3+:2ba9668024524b71": {
+     "key": "2ba9668024524b71",
+     "C_pass": false,
+     "max_rel_P_minus_B_by_order": [
+      0.10541782094578515,
+      1.667178468547852,
+      13.318265954153128,
+      71.67476794284029,
+      292.432737712462
+     ],
+     "max_rel_aP_by_order": [
+      3.9935493826924353e-16,
+      0.18282924539312478,
+      3.0468778671844903,
+      25.644448351440175,
+      145.37368376661817
+     ],
+     "max_rel_aB_by_order": [
+      1.0737366240350717e-18,
+      3.404561038602116e-14,
+      3.495940361216136e-11,
+      3.357475086502304e-09,
+      3.9174184658951954e-07
+     ],
+     "max_rel_P_minus_L_orders_-2..0": [
+      0.2839045700150004,
+      4.489939006562222,
+      35.86790672714016
+     ],
+     "P4_Pflip_fails_C": true
+    },
+    "n3+:3cd3b9a779df23ec": {
+     "key": "3cd3b9a779df23ec",
+     "C_pass": false,
+     "max_rel_P_minus_B_by_order": [
+      0.1021758314276877,
+      1.6417829460803544,
+      13.296857224560718,
+      75.61194912037753,
+      325.84795237001504
+     ],
+     "max_rel_aP_by_order": [
+      4.0416628346693777e-16,
+      0.17720656706582102,
+      2.9980161425166902,
+      25.566352764043927,
+      152.0763881285607
+     ],
+     "max_rel_aB_by_order": [
+      2.4863904351610547e-17,
+      2.2326467675020836e-14,
+      3.188388187730476e-11,
+      6.416891962653421e-09,
+      1.596024698475666e-07
+     ],
+     "max_rel_P_minus_L_orders_-2..0": [
+      0.3587396346691873,
+      5.764304591930999,
+      46.685303523628484
+     ],
+     "P4_Pflip_fails_C": true
+    },
+    "n3-:5d748b8878910421": {
+     "key": "5d748b8878910421",
+     "C_pass": false,
+     "max_rel_P_minus_B_by_order": [
+      0.10396163243943697,
+      1.6843157706130951,
+      13.777364046915249,
+      75.88420692858124,
+      316.7094258857581
+     ],
+     "max_rel_aP_by_order": [
+      3.507980929752153e-16,
+      0.18030373458871246,
+      3.0744718284730514,
+      26.465031633149618,
+      153.36723195478692
+     ],
+     "max_rel_aB_by_order": [
+      3.196685876569497e-17,
+      2.474484835650848e-14,
+      1.439114817354495e-11,
+      1.8594477821958786e-09,
+      2.800148775556458e-07
+     ],
+     "max_rel_P_minus_L_orders_-2..0": [
+      0.30977171526932423,
+      5.01871097129894,
+      41.05204576495817
+     ],
+     "P4_Pflip_fails_C": true
+    },
+    "T19-:7fdf29cb429a3eca": {
+     "key": "7fdf29cb429a3eca",
+     "C_pass": false,
+     "max_rel_P_minus_B_by_order": [
+      1.0403589571570753e-17,
+      3.281081997777534e-16,
+      1.3419361534579468e-13,
+      4.266163120115215e-12,
+      3.0611928020351287e-10
+     ],
+     "max_rel_aP_by_order": [
+      1.1194536782544025e-17,
+      2.456092775873711e-16,
+      5.024265042075059e-16,
+      1.2200855155913805e-15,
+      5.418326164863594e-15
+     ],
+     "max_rel_aB_by_order": [
+      0.0,
+      1.4840565629496632e-13,
+      2.0072275883717582e-12,
+      1.583576886584846e-11,
+      6.288685400606741e-10
+     ],
+     "max_rel_P_minus_L_orders_-2..0": [
+      1.0403589571572529e-17,
+      4.098223660607615e-13,
+      1.1455077037625818e-12
+     ],
+     "P4_Pflip_fails_C": true
+    },
+    "T21-:c55210983bf0f252": {
+     "key": "c55210983bf0f252",
+     "C_pass": true,
+     "max_rel_P_minus_B_by_order": [
+      7.301506510285224e-18,
+      1.6294748392586717e-07,
+      2.273220615535816e-06,
+      1.5975493248869356e-05,
+      7.545476503409043e-05
+     ],
+     "max_rel_aP_by_order": [
+      1.0822781966563376e-17,
+      7.146545676326085e-17,
+      3.3336931242377657e-16,
+      1.0922765074948374e-15,
+      8.298318226419993e-15
+     ],
+     "max_rel_aB_by_order": [
+      0.0,
+      1.8616491209422583e-05,
+      0.00025627210100344697,
+      0.0017783212550012654,
+      0.00829892975441761
+     ],
+     "max_rel_P_minus_L_orders_-2..0": [
+      7.301492244162735e-18,
+      1.5543576034385154e-13,
+      7.092764512858356e-13
+     ],
+     "P4_Pflip_fails_C": true
+    }
+   },
+   "1TeV": {
+    "n3-:0956fc0c76fe363e": {
+     "key": "0956fc0c76fe363e",
+     "C_pass": false,
+     "max_rel_P_minus_B_by_order": [
+      0.08236627192881177,
+      1.1152841053168359,
+      7.655786895999906,
+      35.53450844089878,
+      125.51577339938422
+     ],
+     "max_rel_aP_by_order": [
+      2.908285948216339e-16,
+      0.14285026200934375,
+      2.055676883977887,
+      14.990462218351876,
+      73.87611862473526
+     ],
+     "max_rel_aB_by_order": [
+      1.5053629279249213e-18,
+      4.1306098918297007e-11,
+      1.988765180875922e-10,
+      4.225298775286459e-09,
+      1.450792414240443e-07
+     ],
+     "max_rel_P_minus_L_orders_-2..0": [
+      0.155353089121369,
+      2.1035652937974842,
+      14.439771475589152
+     ],
+     "P4_Pflip_fails_C": true
+    },
+    "T20+:14d0c238bd5ec27e": {
+     "key": "14d0c238bd5ec27e",
+     "C_pass": true,
+     "max_rel_P_minus_B_by_order": [
+      8.490361718539878e-18,
+      9.071854594798214e-12,
+      3.190322609731165e-10,
+      2.488001451902023e-09,
+      9.351526732872357e-09
+     ],
+     "max_rel_aP_by_order": [
+      8.407119370148322e-18,
+      8.540413412756186e-17,
+      4.2541782733043313e-16,
+      9.412057432953108e-16,
+      4.1875038283030225e-15
+     ],
+     "max_rel_aB_by_order": [
+      0.0,
+      4.5313877556187655e-09,
+      8.296012506089704e-08,
+      5.339869227645549e-07,
+      1.987991760464621e-06
+     ],
+     "max_rel_P_minus_L_orders_-2..0": [
+      1.1201265589287456e-17,
+      2.0150286074728326e-13,
+      6.114380747616344e-13
+     ],
+     "P4_Pflip_fails_C": true
+    },
+    "T22+:25bfb4d6b2705221": {
+     "key": "25bfb4d6b2705221",
+     "C_pass": true,
+     "max_rel_P_minus_B_by_order": [
+      4.8348237439954676e-18,
+      1.9311244120276875e-11,
+      1.655554006003339e-10,
+      7.183685239459428e-10,
+      2.018866588639898e-09
+     ],
+     "max_rel_aP_by_order": [
+      5.678738075077597e-18,
+      8.328448094538933e-17,
+      2.482956448885013e-16,
+      6.280211683501778e-16,
+      3.02955318893843e-15
+     ],
+     "max_rel_aB_by_order": [
+      0.0,
+      7.921002753360678e-09,
+      6.362408738712713e-08,
+      2.603582677110304e-07,
+      7.255022478339789e-07
+     ],
+     "max_rel_P_minus_L_orders_-2..0": [
+      6.449742482757854e-18,
+      4.934505374872414e-13,
+      9.078872361989855e-13
+     ],
+     "P4_Pflip_fails_C": true
+    },
+    "n3+:2ba9668024524b71": {
+     "key": "2ba9668024524b71",
+     "C_pass": false,
+     "max_rel_P_minus_B_by_order": [
+      0.07107524062981734,
+      0.9258308211535649,
+      6.12040113063159,
+      27.387863116954083,
+      93.37015914835878
+     ],
+     "max_rel_aP_by_order": [
+      1.706285243052571e-16,
+      0.12326789241022926,
+      1.7104786963192173,
+      12.039272657687942,
+      57.32491555216227
+     ],
+     "max_rel_aB_by_order": [
+      7.239391617247397e-19,
+      1.0807052654284931e-10,
+      4.494350072320691e-10,
+      1.8458666340741539e-09,
+      2.797733306915461e-07
+     ],
+     "max_rel_P_minus_L_orders_-2..0": [
+      0.13848027462672577,
+      1.8038532861109264,
+      11.92475497635564
+     ],
+     "P4_Pflip_fails_C": true
+    },
+    "n3+:3cd3b9a779df23ec": {
+     "key": "3cd3b9a779df23ec",
+     "C_pass": false,
+     "max_rel_P_minus_B_by_order": [
+      0.11464573155697384,
+      1.8252318778167116,
+      14.641764848192258,
+      78.92136859460666,
+      321.6340754806611
+     ],
+     "max_rel_aP_by_order": [
+      1.050980546731281e-15,
+      0.19883348375146948,
+      3.3345186913938787,
+      28.178897370820554,
+      160.01121156758416
+     ],
+     "max_rel_aB_by_order": [
+      3.563163858031186e-19,
+      2.9205179124248016e-14,
+      3.653443311434673e-11,
+      3.0163405904865992e-09,
+      1.9953199293995547e-07
+     ],
+     "max_rel_P_minus_L_orders_-2..0": [
+      0.39107981086850413,
+      6.226235620572228,
+      49.94602546327871
+     ],
+     "P4_Pflip_fails_C": true
+    },
+    "n3-:5d748b8878910421": {
+     "key": "5d748b8878910421",
+     "C_pass": false,
+     "max_rel_P_minus_B_by_order": [
+      0.09150893163065152,
+      1.2248243270120658,
+      8.583363708727383,
+      40.64909807770063,
+      146.41295635210625
+     ],
+     "max_rel_aP_by_order": [
+      2.2173870767427497e-16,
+      0.15870664719328198,
+      2.254772779022583,
+      16.765676072908477,
+      84.20599625767416
+     ],
+     "max_rel_aB_by_order": [
+      3.3634827934167025e-17,
+      1.036923072485873e-11,
+      5.7033545872049875e-11,
+      2.0927627935357334e-09,
+      2.664700063781594e-07
+     ],
+     "max_rel_P_minus_L_orders_-2..0": [
+      0.17182980102054185,
+      2.2998992190736343,
+      16.11730846240782
+     ],
+     "P4_Pflip_fails_C": true
+    },
+    "T19-:7fdf29cb429a3eca": {
+     "key": "7fdf29cb429a3eca",
+     "C_pass": true,
+     "max_rel_P_minus_B_by_order": [
+      4.762573353539995e-18,
+      1.9308819359549663e-08,
+      1.9291451621338647e-07,
+      1.0394310104799852e-06,
+      3.857683318148089e-06
+     ],
+     "max_rel_aP_by_order": [
+      5.9315541278385106e-18,
+      7.402930812402574e-17,
+      1.653296416343546e-16,
+      6.695340190074613e-16,
+      2.256310503354612e-15
+     ],
+     "max_rel_aB_by_order": [
+      0.0,
+      1.3328311541633263e-06,
+      1.5052542359467232e-05,
+      8.769471967914242e-05,
+      0.00035074055310571736
+     ],
+     "max_rel_P_minus_L_orders_-2..0": [
+      6.957689609688965e-18,
+      4.004823836225124e-13,
+      1.6340116614461004e-12
+     ],
+     "P4_Pflip_fails_C": true
+    },
+    "T21-:c55210983bf0f252": {
+     "key": "c55210983bf0f252",
+     "C_pass": true,
+     "max_rel_P_minus_B_by_order": [
+      6.941115873590888e-18,
+      2.979352146401387e-11,
+      2.2124871899655162e-10,
+      8.425825526910229e-10,
+      2.2749664525836847e-09
+     ],
+     "max_rel_aP_by_order": [
+      2.0614900830002324e-17,
+      3.109378756945078e-11,
+      2.3259515707820064e-10,
+      8.9089732020981e-10,
+      2.334798128981122e-09
+     ],
+     "max_rel_aB_by_order": [
+      0.0,
+      3.7558401913876817e-10,
+      2.0324742054961766e-09,
+      5.499255569742053e-09,
+      1.0327124949410531e-08
+     ],
+     "max_rel_P_minus_L_orders_-2..0": [
+      8.996434215484482e-18,
+      3.825332728698925e-11,
+      2.848916609099917e-10
+     ],
+     "P4_Pflip_fails_C": true
+    }
+   }
+  },
+  "old_key_store_audit": "coordinator note 04:09Z: no B1 run read an old-key store. B-sub and variants, route P, NinjaRS (out5/Lroot), own and own-legswap factors were computed fresh under fkey4/own keys in out5. The only planned old-store read (src/a5_prep.py copying route-A partners from out/A/fac) was changed before its first run to read out5/A/fac, which was filled fresh by src/drv5.py ra factors.",
+  "values": {
+   "file": "<private directory>/out5/release/batchB1-values.json",
+   "status": "NOT RELEASED. Assembled by the pre-registered build with route P as central; invalid for all 38 graphs. Kept only as evidence."
+  },
+  "routes": {
+   "central_designated": "route P (ggg-parity classes) + route-A partners (fresh, fkey4), route-A assembly",
+   "second": "route B-sub (fkey4)",
+   "library": "NinjaRS L through factor eps^0"
+  },
+  "costs_measured": {
+   "B1_cpu_h": 1.94,
+   "by_part_cpu_h": {
+    "routeP5": 1.593,
+    "route B (sub, variants, own, own-legswap, graphs)": 0.205,
+    "route A (factors, graphs)": 0.132,
+    "NinjaRS": 0.012
+   },
+   "logged_total_cpu_h_stage3": 22.31,
+   "unlogged_estimate_cpu_h": 2.8,
+   "note": "the measurement run is logged when it ends"
+  },
+  "proposal": [
+   "(1) Route P extension for a3 = 0 (new code): with A = a1 eta the eta integral has an eta^gamma endpoint factor. Integrate it analytically (endpoint subtraction, or Gauss-Jacobi with that weight) and keep the rest of route P. Pre-register P1-type checks on the scalar triangle against oneloopmaster. Development is about 1-2 h wall; route P CPU for B1 was 1.6 CPU-h (8 classes x 4 variants x 2 events), so a rerun on the 4 new classes is about 0.8 CPU-h. This restores an independent second route at all orders for B1 and for the triangles in B2/B3; it does not cover the boxes.",
+   "(2) Otherwise label B1 like policy (a): B-sub central, L as the second route only at graph orders <= -2, and graph orders -1..1 on route B alone with u from its variants."
+  ]
+ }
+}

@@ -1,0 +1,81 @@
+{
+ "schema": "gg-nl0-one-loop-products-stage3-batchB1/file-extract/1",
+ "source_file": {
+  "file": "out5/protocol-B-amendment2.json",
+  "sha256": "43334148c98f3f18472524712e1e5214802c65f1ada18ce6a67c32b3502fa890",
+  "cited_by_producer_record": false
+ },
+ "extract_rule": "the whole file, every string (keys included) passed through the redaction rule; nothing removed",
+ "redaction_rule": [
+  "a campaign directory prefix (the campaign's checks directory followed by one directory name) -> '<private directory>/'; the campaign's checks directory itself -> removed",
+  "a path under a private file-system root -> '<private path>'",
+  "the name of any directory of the campaign's private checks tree (a worker directory), with any path continuation -> '<private directory>'",
+  "the account name after the model name, and any other account name -> removed",
+  "the producer's two-letter account label -> 'the producer' (possessive: 'the producer's'); the reviewer's -> 'the reviewer'; any other two-letter account label -> 'another account'",
+  "the at-sign -> ' at '"
+ ],
+ "content": {
+  "amendment": 2,
+  "written_utc": "2026-12-11T04:39:47Z",
+  "amends": {
+   "file": "<private directory>/out5/protocol-B.json",
+   "sha256": "d9ac807a6ea1a34c43137074c0550c324717e25d1ea2a9367e49b15218e92473",
+   "note": "earlier entries unchanged; this is a new dated entry"
+  },
+  "source": "coordinator decisions 04:39Z",
+  "B2": {
+   "graphs": [
+    "D1334",
+    "D1336",
+    "D1340",
+    "D1341",
+    "D2830",
+    "D2833",
+    "D2840",
+    "D2842",
+    "D2852",
+    "D2853",
+    "D2856",
+    "D2858",
+    "D2950",
+    "D2970",
+    "D3006",
+    "D3046",
+    "D3094",
+    "D3097",
+    "D3104",
+    "D3106",
+    "D3116",
+    "D3117",
+    "D3120",
+    "D3122",
+    "D3214",
+    "D3234",
+    "D3270",
+    "D3310"
+   ],
+   "classification": "every B2 graph contains at least one factor without an independent second route: a new 8-sector ggg box (20 graphs; route A O(1) wrong, route P not applicable) or an a3 = 0 [gtg] triangle (12 graphs). So all 28 graphs carry the label below.",
+   "label": "single producer route (B-sub) at graph orders eps^-1..eps^1; library L check to graph order eps^-2; independent reviewer value on the sampled factors",
+   "central": "route B-sub, key fkey4 (src/key4.py) via src/drv5.py, store out5/B/fac/<ev>-sub; triangles/bubbles from the B1 fkey4 store, boxes (8 new ggg keys + 8 A2 keys recomputed under fkey4) new. No old-key store is read.",
+   "uncertainty": "u = a_B = |B - subN45| + |B - sublam03| per value (complex modulus)",
+   "controls": {
+    "D1": "graph level: |B - L| <= 2 a_B + 1e-10 max|f_G| at graph orders k <= min over the graph's factors of the factor leading order (L is valid through factor eps^0 only); both events, all blocks, raw and exp",
+    "FL-L": "factor level, every B2 box key: |B - L| <= 2 a_B + 1e-9 max|B| at factor orders eps^-2..eps^0",
+    "FL-A": "factor level, the 8 A2 box keys (no ggg vertex, route A valid in A2): route A (fresh, fkey4, out5/A/fac; converted to route-B format Z_B = U^-1 Z_A U / NLOOP) vs B-sub: C rule |Re|,|Im| of A - B <= 2(a_A + a_B) + 1e-12 max|B| at factor orders eps^-2..eps^2, a_A = |A - Nlow| + |A - lam4|",
+    "P4": "not applicable: route P is not used in B2",
+    "sign_control": {
+     "full": "SC-O and SC-L as pre-declared (all factors recomputed from own segments; SC-L on the ggg-relabelled graph) vs the B-sub value, pass iff max rel <= 1e-4, on D3046, D3106, D2970, D1334, both events",
+     "key_level_all_28": "for every segment of every B2 graph: its fkey4 class has a single ggg parity and a single oriented segment key over all occurrences in batch B (74 graphs); every factor the assembly loads is in an out5 fkey4 store (no old-key store)",
+     "replaces": "the narrowed SC-L of amendment 1 for B2 (coordinator 04:39Z: another account confirmed single parity per fkey4 class)"
+    }
+   },
+   "stop_rule": "stop and report if B2 alone is heading past 35 CPU-h (projection from finished jobs, checked while running)"
+  },
+  "B1_label": "B1 is not amended here (its record stands); its release table is decided by the independent review. Label policy for B1 as for B2 (coordinator 04:39Z item 2).",
+  "B3": "not started until the coordinator replies",
+  "budget": {
+   "v2_total_cap_cpu_h": 85,
+   "B2_plus_B3_max_cpu_h": 50
+  }
+ }
+}

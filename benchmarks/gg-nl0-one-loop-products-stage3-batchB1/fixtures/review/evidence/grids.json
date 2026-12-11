@@ -1,0 +1,8 @@
+{"written_before_any_comparison": true,
+ "rule": "central value from setting c; e_mine per graph entry = sum over the two factors of max(|f(c) - f(factor i from n)|, |f(c) - f(factor i from l)|)",
+ "bubble (n=2)": {"method": "integrate_poly sector rule, p 5, auto lam (0 if Delta >= 0 on the grid)", "c": {"N": 192, "lam": 8.0}, "n": {"N": 128, "lam": 8.0}, "l": {"N": 192, "lam": 4.0}},
+ "triangle (n=3)": {"method": "integrate_poly sector rule, p 5, auto lam", "c": {"N": 128, "lam": 8.0}, "n": {"N": 96, "lam": 8.0}, "l": {"N": 128, "lam": 4.0}},
+ "collinear triangle (T19-T22)": {"method": "integrate_coll (y = x_top factored, exact y^(-1-eps) subtraction, u-deformation, Duffy corners), p 3", "c": {"N": 128, "kappa": 0.5}, "n": {"N": 96, "kappa": 0.5}, "l": {"N": 128, "kappa": 0.3}},
+ "box (n=4)": {"method": "integrate_poly sector rule, p 5, auto lam", "c": {"N": 80, "lam": 8.0}, "n": {"N": 64, "lam": 8.0}, "l": {"N": 80, "lam": 4.0}},
+ "orders": "factor orders eps^-2..eps^2 (omax 2), graph orders eps^-4..eps^1",
+ "numerator": "own Clifford algebra in D = 4,6,8,10 (HV, partial trace over the extra space), fitted in (k0..k3, mu^2) of degree rank, exact interpolation in D"}

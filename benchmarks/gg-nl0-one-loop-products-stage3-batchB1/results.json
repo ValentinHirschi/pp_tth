@@ -1,0 +1,416 @@
+{
+ "schema": "gg-nl0-one-loop-products-stage3-batchB1/results/1",
+ "package": "GG-NL0 one-loop products, stage 3, batch B1 (38 graphs)",
+ "checks": {
+  "manifest": {
+   "pass": true,
+   "compared": 138,
+   "measured": {
+    "files": 138,
+    "mismatches": [],
+    "unlisted": [],
+    "missing": [],
+    "results_json": "checked by regeneration, not by hash"
+   }
+  },
+  "pins": {
+   "pass": true,
+   "compared": 174,
+   "measured": {
+    "producer_files_byte_exact": 16,
+    "review_files_with_cited_sha256": 18,
+    "listed_files": 135,
+    "mismatches": []
+   }
+  },
+  "selection": {
+   "pass": true,
+   "compared": 228,
+   "measured": {
+    "graphs": 38,
+    "statuses": {
+     "release with label": 33,
+     "release with label (partial)": 5
+    },
+    "failures": []
+   }
+  },
+  "ids": {
+   "pass": true,
+   "compared": 266,
+   "measured": {
+    "unique": 38,
+    "failures": []
+   }
+  },
+  "structure": {
+   "pass": true,
+   "compared": 3608,
+   "measured": {
+    "released_complex_values": 3608,
+    "failures": []
+   }
+  },
+  "central_route": {
+   "pass": true,
+   "compared": 3608,
+   "measured": {
+    "failures": [],
+    "n_failures": 0
+   }
+  },
+  "a_B_rule": {
+   "pass": true,
+   "compared": 3648,
+   "measured": {
+    "max_rel_vs_producer_cmp_a_B": 4.35e-16,
+    "failures": []
+   }
+  },
+  "u_rule": {
+   "pass": true,
+   "compared": 3608,
+   "measured": {
+    "eps1_entries_where_floor_raises_u": 365,
+    "failures": [],
+    "n_failures": 0
+   }
+  },
+  "floor": {
+   "pass": true,
+   "compared": 76,
+   "measured": {
+    "max_rel_vs_review": 2.18e-16,
+    "failures": []
+   }
+  },
+  "withheld": {
+   "pass": true,
+   "compared": 3648,
+   "measured": {
+    "withheld_entries": 40,
+    "expected": "5 graphs x 1 TeV x 8 blocks x eps^1 = 40",
+    "failures": []
+   }
+  },
+  "exp_raw": {
+   "pass": true,
+   "compared": 1804,
+   "measured": {
+    "max_rel_graph_max": 1.59e-16,
+    "failures": []
+   }
+  },
+  "mu_scaling": {
+   "pass": true,
+   "compared": 1804,
+   "measured": {
+    "m_t_GeV": {
+     "archived": 173.3,
+     "1TeV": 175.00000000000017
+    },
+    "max_rel_graph_max": 9.46e-16,
+    "failures": 0
+   }
+  },
+  "review_rows": {
+   "pass": true,
+   "compared": 7296,
+   "measured": {
+    "graph_events": 76,
+    "failures": []
+   }
+  },
+  "prereg_rule": {
+   "pass": true,
+   "compared": 7296,
+   "measured": {
+    "graph_events_pass": 71,
+    "graph_events": 76,
+    "failing": [
+     [
+      "D2838",
+      "1TeV"
+     ],
+     [
+      "D2949",
+      "1TeV"
+     ],
+     [
+      "D2953",
+      "1TeV"
+     ],
+     [
+      "D2967",
+      "1TeV"
+     ],
+     [
+      "D2973",
+      "1TeV"
+     ]
+    ],
+    "failures": []
+   }
+  },
+  "independent_values": {
+   "pass": true,
+   "compared": 7216,
+   "measured": {
+    "graph_events": 76,
+    "released_components": 7216,
+    "max_diff_over_T": 0.6284,
+    "sign": "+1 at the leading order of every block",
+    "failing_graph_events": []
+   }
+  },
+  "library": {
+   "pass": true,
+   "compared": 3648,
+   "measured": {
+    "graph_orders": "eps^-4..eps^-2",
+    "max_abs_L_minus_Bsub_over_G": 1.77e-08,
+    "max_abs_L_minus_reviewer_over_G": 2.62e-12,
+    "tolerances": "1e-7 G (vs B-sub), 1e-11 G (vs reviewer)",
+    "eps^-1_for_information": {
+     "max_abs_L_minus_Bsub_over_G": 0.341,
+     "why": "library factors stop at eps^0; graph order eps^-1 needs the partner at eps^+1"
+    },
+    "failures": []
+   }
+  },
+  "control_C": {
+   "pass": true,
+   "compared": 3648,
+   "measured": {
+    "min_over_graph_events_of_max_abs_P_minus_reviewer_over_G": 19.2,
+    "max_abs_Bsub_minus_reviewer_over_G_eps^-4..eps^-1": 1.21e-07,
+    "producer_C_false": 76,
+    "failures": []
+   }
+  },
+  "sign_control": {
+   "pass": true,
+   "compared": 155,
+   "measured": {
+    "pre_declared_vs_route_P_fails": {
+     "SC-L_vs_B1": 76,
+     "SC-O_vs_B1": 76
+    },
+    "post_data_vs_Bsub_SC_O_max_rel": 0.0,
+    "post_data_vs_Bsub_SC_L": "<= 1.9e-11 (archived), <= 3.2e-10 (1TeV), all 38 graphs",
+    "failures": []
+   }
+  },
+  "library_finding": {
+   "pass": true,
+   "compared": 24,
+   "measured": {
+    "triangles": 8,
+    "requests_with_invariant_1_plus_O(1e-16)": 5,
+    "of_which_without_eps^-2_pole": 5,
+    "requests_already_exact": 3,
+    "failures": []
+   }
+  },
+  "labels": {
+   "pass": true,
+   "compared": 38,
+   "measured": {
+    "partial": [
+     "D2838",
+     "D2949",
+     "D2953",
+     "D2967",
+     "D2973"
+    ],
+    "failures": []
+   }
+  },
+  "hygiene": {
+   "pass": true,
+   "compared": 138,
+   "measured": {
+    "files": 138,
+    "hits": [],
+    "not_scanned": "verify.py (holds the patterns), results.json (generated)"
+   }
+  },
+  "readme": {
+   "pass": true,
+   "compared": 74,
+   "measured": {
+    "names_missing": [],
+    "statements_missing": []
+   }
+  }
+ },
+ "controls": {
+  "corrupt_one_value": {
+   "target": [
+    "D3102",
+    "archived",
+    "mt|helicity|raw",
+    4
+   ],
+   "check_that_must_fail": "exp_raw and mu_scaling, on that graph and configuration only",
+   "exp_raw_failures": [
+    [
+     "D3102",
+     "archived",
+     "mt|helicity"
+    ]
+   ],
+   "mu_scaling_failures": [
+    [
+     "D3102",
+     "archived",
+     "helicity",
+     "raw"
+    ]
+   ],
+   "failed_for_stated_reason": true
+  },
+  "flip_sign_of_one_graph": {
+   "target": "D1335",
+   "change": "every value of the graph times -1 (both events, all blocks), u unchanged",
+   "check_that_must_fail": "independent_values, for that graph at both events only (exp_raw, mu_scaling and u_rule cannot see a sign)",
+   "independent_values_failures": [
+    [
+     "D1335",
+     "archived"
+    ],
+    [
+     "D1335",
+     "1TeV"
+    ]
+   ],
+   "failed_for_stated_reason": true
+  },
+  "ship_one_withheld_entry": {
+   "target": [
+    "D2949",
+    "1TeV",
+    "1|helicity_ref_top|raw",
+    5
+   ],
+   "change": "the B-sub value at graph order eps^1 restored, with u = a_B",
+   "check_that_must_fail": "withheld (that entry only) and independent_values (that graph-event only)",
+   "withheld_failures": [
+    [
+     "D2949",
+     "1TeV",
+     "1|helicity_ref_top|raw",
+     1
+    ]
+   ],
+   "independent_values_failures": [
+    [
+     "D2949",
+     "1TeV"
+    ]
+   ],
+   "failed_for_stated_reason": true
+  },
+  "drop_floor_on_one_graph": {
+   "target": [
+    "D3329",
+    "archived"
+   ],
+   "change": "u at graph order eps^1 set back to a_B in all 8 blocks",
+   "check_that_must_fail": "u_rule, on the 8 eps^1 entries of that graph-event only",
+   "failures": [
+    [
+     "D3329",
+     "archived",
+     "mt|helicity|raw",
+     1
+    ],
+    [
+     "D3329",
+     "archived",
+     "mt|helicity|exp",
+     1
+    ],
+    [
+     "D3329",
+     "archived",
+     "mt|helicity_ref_top|raw",
+     1
+    ],
+    [
+     "D3329",
+     "archived",
+     "mt|helicity_ref_top|exp",
+     1
+    ],
+    [
+     "D3329",
+     "archived",
+     "1|helicity|raw",
+     1
+    ],
+    [
+     "D3329",
+     "archived",
+     "1|helicity|exp",
+     1
+    ],
+    [
+     "D3329",
+     "archived",
+     "1|helicity_ref_top|raw",
+     1
+    ],
+    [
+     "D3329",
+     "archived",
+     "1|helicity_ref_top|exp",
+     1
+    ]
+   ],
+   "failed_for_stated_reason": true
+  },
+  "wrong_mt_at_1TeV": {
+   "change": "m_t = 173.3 GeV at the 1 TeV point",
+   "check_that_must_fail": "mu_scaling at every 1 TeV row",
+   "failures": 152,
+   "rows_at_1TeV": 152,
+   "worst": 0.00694,
+   "failed_for_stated_reason": true
+  },
+  "alter_one_producer_byte": {
+   "target": "out5/graphs/B-1TeV-sub.json",
+   "check_that_must_fail": "pins, for that file only",
+   "failures": [
+    "out5/graphs/B-1TeV-sub.json",
+    "fixtures/producer/out5/graphs/B-1TeV-sub.json.gz"
+   ],
+   "failed_for_stated_reason": true
+  },
+  "alter_one_reviewer_value": {
+   "target": [
+    "D2838",
+    "1TeV",
+    "1|helicity|raw",
+    0,
+    "Re"
+   ],
+   "change": "x (1 + 1e-9)",
+   "check_that_must_fail": "review_rows, for that graph-event only",
+   "failures": [
+    [
+     "D2838",
+     "1TeV"
+    ]
+   ],
+   "failed_for_stated_reason": true
+  }
+ },
+ "summary": {
+  "checks": 22,
+  "checks_passed": 22,
+  "values_compared": 52143,
+  "controls": 7,
+  "controls_failed_for_stated_reason": 7
+ }
+}
