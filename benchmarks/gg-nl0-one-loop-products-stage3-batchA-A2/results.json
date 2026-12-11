@@ -1,0 +1,274 @@
+{
+ "schema": "gg-nl0-one-loop-products-stage3-batchA-A2/results/1",
+ "package": "GG-NL0 one-loop products, stage 3, batches A (84) and A2 (24); A3 withheld",
+ "checks": {
+  "manifest": {
+   "pass": true,
+   "compared": 85,
+   "measured": {
+    "files": 85,
+    "mismatches": [],
+    "unlisted": [],
+    "missing": [],
+    "results_json": "checked by regeneration, not by hash"
+   }
+  },
+  "pins": {
+   "pass": true,
+   "compared": 85,
+   "measured": {
+    "public_files": 1,
+    "frozen_files": 77,
+    "values_files": 2,
+    "mismatches": []
+   }
+  },
+  "selection": {
+   "pass": true,
+   "compared": 124,
+   "measured": {
+    "A": 84,
+    "A2": 24,
+    "withheld_A3": 16,
+    "failures": []
+   }
+  },
+  "ids": {
+   "pass": true,
+   "compared": 108,
+   "measured": {
+    "unique": 108,
+    "failures": []
+   }
+  },
+  "structure": {
+   "pass": true,
+   "compared": 10368,
+   "measured": {
+    "failures": []
+   }
+  },
+  "exp_raw": {
+   "pass": true,
+   "compared": 5184,
+   "measured": {
+    "max_rel_graph_max": 1.8e-16,
+    "failures": []
+   }
+  },
+  "mu_scaling": {
+   "pass": true,
+   "compared": 5184,
+   "measured": {
+    "m_t_GeV": {
+     "archived": 173.3,
+     "1TeV": 175.00000000000017
+    },
+    "max_rel_graph_max": 8.48e-16,
+    "failures": 0
+   }
+  },
+  "u_rule": {
+   "pass": true,
+   "compared": 10368,
+   "measured": {
+    "failures": []
+   }
+  },
+  "labels": {
+   "pass": true,
+   "compared": 108,
+   "measured": {
+    "two_route_only": 40,
+    "D3_at_1TeV": [
+     "D2721",
+     "D2766"
+    ],
+    "A2_large_u_pairs": 14,
+    "every_value": [
+     "bare 't Hooft-Veltman single-graph building block (Feynman gauge with ghosts; not gauge invariant, not physical alone)",
+     "u is a route-agreement uncertainty of the producer's routes (batch A: u = max(2 a_A, eps_ind max|f_G|); batch A2: u = max(|A - B|, a_A, a_B)), not a rigorous bound"
+    ],
+    "failures": []
+   }
+  },
+  "independent_sample": {
+   "pass": true,
+   "compared": 3264,
+   "measured": {
+    "graphs": 17,
+    "graph_events": 34,
+    "max_abs_diff_over_G": {
+     "A": 1.77e-10,
+     "A2": 3.66e-09
+    },
+    "failing_graph_events": [],
+    "failing_entries": 0
+   }
+  },
+  "disclosures": {
+   "pass": true,
+   "compared": 187,
+   "measured": {
+    "cited_files": 187,
+    "changed_after_records": [
+     "logs/EVENTS.log",
+     "logs/costs.jsonl",
+     "out/L/summary-archived-L.json",
+     "src/a3_prep.py",
+     "src/make_batch.py",
+     "src/olm_call.py",
+     "src/rb3_run.py",
+     "srcA/ra3_run.py"
+    ],
+    "shipped_frozen": 77,
+    "flags_present": true,
+    "review_line": "Claude Opus 5.5 (independent account), fresh context"
+   }
+  },
+  "hygiene": {
+   "pass": true,
+   "compared": 102,
+   "measured": {
+    "hits": []
+   }
+  },
+  "readme": {
+   "pass": true,
+   "compared": 143,
+   "measured": {
+    "names_missing": [],
+    "statements_missing": []
+   }
+  }
+ },
+ "controls": {
+  "corrupt_one_value": {
+   "target": [
+    "D1229",
+    "archived",
+    "mt|helicity|raw",
+    4
+   ],
+   "check_that_must_fail": "exp_raw and mu_scaling, on that graph and configuration only",
+   "exp_raw_failures": [
+    [
+     "D1229",
+     "archived",
+     "mt|helicity"
+    ]
+   ],
+   "mu_scaling_failures": [
+    [
+     "D1229",
+     "archived",
+     "helicity",
+     "raw"
+    ]
+   ],
+   "failed_for_stated_reason": true
+  },
+  "flip_sign_of_one_released_graph": {
+   "target": "D1233",
+   "change": "every value of the graph times -1 (both events, all blocks), u unchanged",
+   "check_that_must_fail": "independent_sample, for that graph at both events only (exp_raw, mu_scaling and u_rule cannot see a sign)",
+   "independent_sample_failures": [
+    [
+     "D1233",
+     "1TeV"
+    ],
+    [
+     "D1233",
+     "archived"
+    ]
+   ],
+   "failed_for_stated_reason": true
+  },
+  "alter_one_u": {
+   "target": [
+    "D4925",
+    "1TeV",
+    "1|helicity_ref_top|exp",
+    5
+   ],
+   "change": "u x 0.5",
+   "check_that_must_fail": "u_rule, on that value only",
+   "failures": [
+    [
+     "D4925",
+     "1TeV",
+     "1|helicity_ref_top|exp",
+     5
+    ]
+   ],
+   "failed_for_stated_reason": true
+  },
+  "drop_one_label": {
+   "target": [
+    "D5179",
+    "archived",
+    "u inflated by route-B box non-convergence"
+   ],
+   "check_that_must_fail": "labels, for that graph only",
+   "failures": [
+    [
+     "D5179",
+     "label set",
+     "[\"('archived', 0.009716586322008381)\"]",
+     "[]"
+    ],
+    [
+     "D5179",
+     "status"
+    ]
+   ],
+   "failed_for_stated_reason": true
+  },
+  "wrong_mt_at_1TeV": {
+   "change": "m_t = 173.3 GeV at the 1 TeV point",
+   "check_that_must_fail": "mu_scaling at every 1 TeV row",
+   "failures": 432,
+   "rows_at_1TeV": 432,
+   "worst": 0.00679,
+   "failed_for_stated_reason": true
+  },
+  "add_an_A3_graph": {
+   "target": "D3304",
+   "check_that_must_fail": "selection",
+   "failures": [
+    [
+     "decisions",
+     "A",
+     "{'release': 43, 'release with label': 42}"
+    ],
+    [
+     "A3 graph in values",
+     "D3304"
+    ],
+    [
+     "A3 name in",
+     "values A"
+    ],
+    [
+     "withheld list"
+    ]
+   ],
+   "failed_for_stated_reason": true
+  },
+  "alter_one_frozen_byte": {
+   "target": "src/rb_core.py",
+   "check_that_must_fail": "pins, for that file only",
+   "failures": [
+    "src/rb_core.py"
+   ],
+   "failed_for_stated_reason": true
+  }
+ },
+ "summary": {
+  "checks": 13,
+  "checks_passed": 13,
+  "values_compared": 35310,
+  "controls": 7,
+  "controls_failed_for_stated_reason": 7
+ }
+}

@@ -1,0 +1,2839 @@
+{
+ "schema": "gg-nl0-one-loop-products-stage3-batchA-A2/release-table/1",
+ "what": "release table of the independent review of batches A, A2, A3 (binding), restricted to A and A2; A3 withheld; batch B not part of this release",
+ "reviewer": "Claude Opus 5.5 (independent account), fresh context",
+ "counts": {
+  "A": {
+   "release": 42,
+   "release with label": 42
+  },
+  "A2": {
+   "release": 10,
+   "release with label": 14
+  },
+  "released": 108
+ },
+ "labels_on_every_value": [
+  "bare 't Hooft-Veltman single-graph building block (Feynman gauge with ghosts; not gauge invariant, not physical alone)",
+  "u is a route-agreement uncertainty of the producer's routes (batch A: u = max(2 a_A, eps_ind max|f_G|); batch A2: u = max(|A - B|, a_A, a_B)), not a rigorous bound"
+ ],
+ "label_rules": {
+  "two-route-only at eps^0, eps^1": "batch-A graph not in the review's independent sample with at least one factor whose producer support is 'none (two routes only)'; graph orders eps^0, eps^1 rest on the producer's routes A and B only (both use the producer's numerator and assembly); library check D1 covers graph orders <= eps^-1",
+  "producer criterion D3 missed its threshold at 1 TeV": "batch-A graph with the factor T44 (shared q qbar block), not in the independent sample: the producer's criterion D3 for T44 missed its threshold at 1 TeV, eps^0 (1.1x) and eps^1 (1.9x)",
+  "u inflated by route-B box non-convergence": "batch-A2 graph/event pair with max |A - B| / max|f_G| > 1e-9: u inflated by route-B box non-convergence; the producer's u is kept (the tighter u discussed in the review was not adopted)"
+ },
+ "graphs": [
+  {
+   "graph": "D1229",
+   "stable_id": "8d11433eee5dd180fbe75ea59ec625ef",
+   "cell": "gg-two_loop_born-0",
+   "batch": "A",
+   "factors_in_line_order": [
+    "T03",
+    "T40"
+   ],
+   "status": "release",
+   "dashboard_status": "complete",
+   "dashboard_status_before": "not_started",
+   "labels": [],
+   "labels_by_event": {},
+   "independent_sample": false,
+   "review_basis": [],
+   "review_check": null,
+   "independent_support_per_factor": {
+    "T03": "D3",
+    "T40": "D3"
+   }
+  },
+  {
+   "graph": "D1233",
+   "stable_id": "9b5a24ceb4fae57411043f408a390b1f",
+   "cell": "gg-two_loop_born-0",
+   "batch": "A",
+   "factors_in_line_order": [
+    "T39",
+    "T04"
+   ],
+   "status": "release",
+   "dashboard_status": "complete",
+   "dashboard_status_before": "not_started",
+   "labels": [],
+   "labels_by_event": {},
+   "independent_sample": true,
+   "review_basis": [
+    "independent value from this review at all orders, both events, pass"
+   ],
+   "review_check": {
+    "archived": {
+     "pass_": true,
+     "max_abs_diff_over_G": 8.595370395666748e-12,
+     "max_e_mine_over_G": 1.751694430922573e-13,
+     "max_u_DD_over_G": 1.002465001688426e-12
+    },
+    "1TeV": {
+     "pass_": true,
+     "max_abs_diff_over_G": 4.1906294235909895e-12,
+     "max_e_mine_over_G": 6.107211952365529e-13,
+     "max_u_DD_over_G": 2.2526518354743448e-11
+    }
+   },
+   "independent_support_per_factor": {
+    "T39": "D3",
+    "T04": "D3"
+   }
+  },
+  {
+   "graph": "D1263",
+   "stable_id": "07cc9ec1cfb1abbc5dfac07162b72353",
+   "cell": "gg-two_loop_born-0",
+   "batch": "A",
+   "factors_in_line_order": [
+    "T01",
+    "T40"
+   ],
+   "status": "release",
+   "dashboard_status": "complete",
+   "dashboard_status_before": "not_started",
+   "labels": [],
+   "labels_by_event": {},
+   "independent_sample": false,
+   "review_basis": [],
+   "review_check": null,
+   "independent_support_per_factor": {
+    "T01": "D2,D3",
+    "T40": "D3"
+   }
+  },
+  {
+   "graph": "D1278",
+   "stable_id": "50f1a8c88c18ac5e71972e9d40da20c5",
+   "cell": "gg-two_loop_born-0",
+   "batch": "A",
+   "factors_in_line_order": [
+    "T39",
+    "T02"
+   ],
+   "status": "release",
+   "dashboard_status": "complete",
+   "dashboard_status_before": "not_started",
+   "labels": [],
+   "labels_by_event": {},
+   "independent_sample": false,
+   "review_basis": [],
+   "review_check": null,
+   "independent_support_per_factor": {
+    "T39": "D3",
+    "T02": "D2,D3"
+   }
+  },
+  {
+   "graph": "D2707",
+   "stable_id": "e22b185a29d5ad11461c9b95f9f92734",
+   "cell": "gg-two_loop_born-0",
+   "batch": "A",
+   "factors_in_line_order": [
+    "T43",
+    "T04"
+   ],
+   "status": "release",
+   "dashboard_status": "complete",
+   "dashboard_status_before": "not_started",
+   "labels": [],
+   "labels_by_event": {},
+   "independent_sample": false,
+   "review_basis": [],
+   "review_check": null,
+   "independent_support_per_factor": {
+    "T43": "D3",
+    "T04": "D3"
+   }
+  },
+  {
+   "graph": "D2721",
+   "stable_id": "aad458d47239eb8fd47e48f722692b82",
+   "cell": "gg-two_loop_born-0",
+   "batch": "A",
+   "factors_in_line_order": [
+    "T03",
+    "T44"
+   ],
+   "status": "release with label",
+   "dashboard_status": "complete-with-label",
+   "dashboard_status_before": "not_started",
+   "labels": [
+    "producer criterion D3 missed its threshold at 1 TeV",
+    "producer criterion D3 (q qbar block T44) missed its threshold at 1TeV eps^0 (1.1x) and eps^1 (1.9x); residual is the producer's route-A quadrature at 1TeV and is inside u; criterion C passes"
+   ],
+   "labels_by_event": {},
+   "independent_sample": false,
+   "review_basis": [],
+   "review_check": null,
+   "independent_support_per_factor": {
+    "T03": "D3",
+    "T44": "D3"
+   }
+  },
+  {
+   "graph": "D2728",
+   "stable_id": "139f8a2924cca4a9d262175a663184fc",
+   "cell": "gg-two_loop_born-0",
+   "batch": "A",
+   "factors_in_line_order": [
+    "T03",
+    "T01"
+   ],
+   "status": "release",
+   "dashboard_status": "complete",
+   "dashboard_status_before": "not_started",
+   "labels": [],
+   "labels_by_event": {},
+   "independent_sample": false,
+   "review_basis": [],
+   "review_check": null,
+   "independent_support_per_factor": {
+    "T03": "D3",
+    "T01": "D2,D3"
+   }
+  },
+  {
+   "graph": "D2739",
+   "stable_id": "00454b27d1b130419656955e3cdfaed4",
+   "cell": "gg-two_loop_born-0",
+   "batch": "A",
+   "factors_in_line_order": [
+    "T02",
+    "T04"
+   ],
+   "status": "release",
+   "dashboard_status": "complete",
+   "dashboard_status_before": "not_started",
+   "labels": [],
+   "labels_by_event": {},
+   "independent_sample": false,
+   "review_basis": [],
+   "review_check": null,
+   "independent_support_per_factor": {
+    "T02": "D2,D3",
+    "T04": "D3"
+   }
+  },
+  {
+   "graph": "D2766",
+   "stable_id": "f142eb4d87b5b993cf3b9aaabc48f74e",
+   "cell": "gg-two_loop_born-0",
+   "batch": "A",
+   "factors_in_line_order": [
+    "T01",
+    "T44"
+   ],
+   "status": "release with label",
+   "dashboard_status": "complete-with-label",
+   "dashboard_status_before": "not_started",
+   "labels": [
+    "producer criterion D3 missed its threshold at 1 TeV",
+    "producer criterion D3 (q qbar block T44) missed its threshold at 1TeV eps^0 (1.1x) and eps^1 (1.9x); residual is the producer's route-A quadrature at 1TeV and is inside u; criterion C passes"
+   ],
+   "labels_by_event": {},
+   "independent_sample": false,
+   "review_basis": [],
+   "review_check": null,
+   "independent_support_per_factor": {
+    "T01": "D2,D3",
+    "T44": "D3"
+   }
+  },
+  {
+   "graph": "D2781",
+   "stable_id": "67478c554b74b4d7fa668de6ebe8bf4a",
+   "cell": "gg-two_loop_born-0",
+   "batch": "A",
+   "factors_in_line_order": [
+    "T01",
+    "T01"
+   ],
+   "status": "release",
+   "dashboard_status": "complete",
+   "dashboard_status_before": "not_started",
+   "labels": [],
+   "labels_by_event": {},
+   "independent_sample": false,
+   "review_basis": [],
+   "review_check": null,
+   "independent_support_per_factor": {
+    "T01": "D2,D3"
+   }
+  },
+  {
+   "graph": "D2785",
+   "stable_id": "4d061d39dd20c52fcf18cfe128c80df2",
+   "cell": "gg-two_loop_born-0",
+   "batch": "A",
+   "factors_in_line_order": [
+    "T43",
+    "T02"
+   ],
+   "status": "release",
+   "dashboard_status": "complete",
+   "dashboard_status_before": "not_started",
+   "labels": [],
+   "labels_by_event": {},
+   "independent_sample": true,
+   "review_basis": [
+    "independent value from this review at all orders, both events, pass"
+   ],
+   "review_check": {
+    "archived": {
+     "pass_": true,
+     "max_abs_diff_over_G": 3.39604083423063e-12,
+     "max_e_mine_over_G": 2.275230077129314e-12,
+     "max_u_DD_over_G": 1.4099292789237074e-12
+    },
+    "1TeV": {
+     "pass_": true,
+     "max_abs_diff_over_G": 2.0659859333582774e-12,
+     "max_e_mine_over_G": 2.0093209020323538e-13,
+     "max_u_DD_over_G": 8.311322158446886e-10
+    }
+   },
+   "independent_support_per_factor": {
+    "T43": "D3",
+    "T02": "D2,D3"
+   }
+  },
+  {
+   "graph": "D2801",
+   "stable_id": "a6d4eab2f170019bd59abfaca8328bd6",
+   "cell": "gg-two_loop_born-0",
+   "batch": "A",
+   "factors_in_line_order": [
+    "T02",
+    "T02"
+   ],
+   "status": "release",
+   "dashboard_status": "complete",
+   "dashboard_status_before": "not_started",
+   "labels": [],
+   "labels_by_event": {},
+   "independent_sample": false,
+   "review_basis": [],
+   "review_check": null,
+   "independent_support_per_factor": {
+    "T02": "D2,D3"
+   }
+  },
+  {
+   "graph": "D4942",
+   "stable_id": "a135475194e163dd617c0f2749553276",
+   "cell": "gg-two_loop_born-0",
+   "batch": "A",
+   "factors_in_line_order": [
+    "T15",
+    "T04"
+   ],
+   "status": "release with label",
+   "dashboard_status": "complete-with-label",
+   "dashboard_status_before": "not_started",
+   "labels": [
+    "two-route-only at eps^0, eps^1",
+    "graph orders eps^0, eps^1 rest on the producer's routes A and B only (both use the producer's numerator and assembly); library D1 covers graph orders <= eps^-1; no independent value"
+   ],
+   "labels_by_event": {},
+   "independent_sample": false,
+   "review_basis": [],
+   "review_check": null,
+   "independent_support_per_factor": {
+    "T15": "none (two routes only)",
+    "T04": "D3"
+   }
+  },
+  {
+   "graph": "D4947",
+   "stable_id": "56cb598d2a43f29bcc2b11dd0e9d9990",
+   "cell": "gg-two_loop_born-0",
+   "batch": "A",
+   "factors_in_line_order": [
+    "T15",
+    "T14"
+   ],
+   "status": "release with label",
+   "dashboard_status": "complete-with-label",
+   "dashboard_status_before": "not_started",
+   "labels": [
+    "two-route-only at eps^0, eps^1",
+    "graph orders eps^0, eps^1 rest on the producer's routes A and B only (both use the producer's numerator and assembly); library D1 covers graph orders <= eps^-1; no independent value"
+   ],
+   "labels_by_event": {},
+   "independent_sample": false,
+   "review_basis": [],
+   "review_check": null,
+   "independent_support_per_factor": {
+    "T15": "none (two routes only)",
+    "T14": "none (two routes only)"
+   }
+  },
+  {
+   "graph": "D4967",
+   "stable_id": "c52717bf7c1243edc91b0938446ac502",
+   "cell": "gg-two_loop_born-0",
+   "batch": "A",
+   "factors_in_line_order": [
+    "T13",
+    "T04"
+   ],
+   "status": "release with label",
+   "dashboard_status": "complete-with-label",
+   "dashboard_status_before": "not_started",
+   "labels": [
+    "two-route-only at eps^0, eps^1",
+    "graph orders eps^0, eps^1 rest on the producer's routes A and B only (both use the producer's numerator and assembly); library D1 covers graph orders <= eps^-1; no independent value"
+   ],
+   "labels_by_event": {},
+   "independent_sample": false,
+   "review_basis": [],
+   "review_check": null,
+   "independent_support_per_factor": {
+    "T13": "none (two routes only)",
+    "T04": "D3"
+   }
+  },
+  {
+   "graph": "D4972",
+   "stable_id": "76d0894dfacf65b10454d253c3208d6e",
+   "cell": "gg-two_loop_born-0",
+   "batch": "A",
+   "factors_in_line_order": [
+    "T13",
+    "T16"
+   ],
+   "status": "release",
+   "dashboard_status": "complete",
+   "dashboard_status_before": "not_started",
+   "labels": [],
+   "labels_by_event": {},
+   "independent_sample": true,
+   "review_basis": [
+    "independent value from this review at all orders, both events, pass"
+   ],
+   "review_check": {
+    "archived": {
+     "pass_": true,
+     "max_abs_diff_over_G": 9.853538228002586e-12,
+     "max_e_mine_over_G": 1.7497701771784492e-13,
+     "max_u_DD_over_G": 1e-12
+    },
+    "1TeV": {
+     "pass_": true,
+     "max_abs_diff_over_G": 8.655559626559714e-12,
+     "max_e_mine_over_G": 1.0714047666523078e-13,
+     "max_u_DD_over_G": 1e-12
+    }
+   },
+   "independent_support_per_factor": {
+    "T13": "none (two routes only)",
+    "T16": "none (two routes only)"
+   }
+  },
+  {
+   "graph": "D4992",
+   "stable_id": "96380af1011f5a297a6533589ef2b846",
+   "cell": "gg-two_loop_born-0",
+   "batch": "A",
+   "factors_in_line_order": [
+    "T03",
+    "T14"
+   ],
+   "status": "release",
+   "dashboard_status": "complete",
+   "dashboard_status_before": "not_started",
+   "labels": [],
+   "labels_by_event": {},
+   "independent_sample": true,
+   "review_basis": [
+    "independent value from this review at all orders, both events, pass"
+   ],
+   "review_check": {
+    "archived": {
+     "pass_": true,
+     "max_abs_diff_over_G": 1.0721509231678762e-11,
+     "max_e_mine_over_G": 1.5815466452786463e-13,
+     "max_u_DD_over_G": 1.1874538030663946e-12
+    },
+    "1TeV": {
+     "pass_": true,
+     "max_abs_diff_over_G": 1.2666967027928468e-11,
+     "max_e_mine_over_G": 1.0895388024178108e-13,
+     "max_u_DD_over_G": 1.66053762728232e-12
+    }
+   },
+   "independent_support_per_factor": {
+    "T03": "D3",
+    "T14": "none (two routes only)"
+   }
+  },
+  {
+   "graph": "D4998",
+   "stable_id": "2a1686d1d20cddf943c7dffa308b0976",
+   "cell": "gg-two_loop_born-0",
+   "batch": "A",
+   "factors_in_line_order": [
+    "T03",
+    "T16"
+   ],
+   "status": "release with label",
+   "dashboard_status": "complete-with-label",
+   "dashboard_status_before": "not_started",
+   "labels": [
+    "two-route-only at eps^0, eps^1",
+    "graph orders eps^0, eps^1 rest on the producer's routes A and B only (both use the producer's numerator and assembly); library D1 covers graph orders <= eps^-1; no independent value"
+   ],
+   "labels_by_event": {},
+   "independent_sample": false,
+   "review_basis": [],
+   "review_check": null,
+   "independent_support_per_factor": {
+    "T03": "D3",
+    "T16": "none (two routes only)"
+   }
+  },
+  {
+   "graph": "D5028",
+   "stable_id": "443a73a08a9da7eb64b0af18c41ee3c8",
+   "cell": "gg-two_loop_born-0",
+   "batch": "A",
+   "factors_in_line_order": [
+    "T05",
+    "T14"
+   ],
+   "status": "release with label",
+   "dashboard_status": "complete-with-label",
+   "dashboard_status_before": "not_started",
+   "labels": [
+    "two-route-only at eps^0, eps^1",
+    "graph orders eps^0, eps^1 rest on the producer's routes A and B only (both use the producer's numerator and assembly); library D1 covers graph orders <= eps^-1; no independent value"
+   ],
+   "labels_by_event": {},
+   "independent_sample": false,
+   "review_basis": [],
+   "review_check": null,
+   "independent_support_per_factor": {
+    "T05": "D2",
+    "T14": "none (two routes only)"
+   }
+  },
+  {
+   "graph": "D5030",
+   "stable_id": "01ee3f8a263c7851d70de3b91a7bd94e",
+   "cell": "gg-two_loop_born-0",
+   "batch": "A",
+   "factors_in_line_order": [
+    "T02",
+    "T04"
+   ],
+   "status": "release",
+   "dashboard_status": "complete",
+   "dashboard_status_before": "not_started",
+   "labels": [],
+   "labels_by_event": {},
+   "independent_sample": false,
+   "review_basis": [],
+   "review_check": null,
+   "independent_support_per_factor": {
+    "T02": "D2,D3",
+    "T04": "D3"
+   }
+  },
+  {
+   "graph": "D5083",
+   "stable_id": "28698a5ffe4abb6d5ad3001be1985d6a",
+   "cell": "gg-two_loop_born-0",
+   "batch": "A",
+   "factors_in_line_order": [
+    "T24",
+    "T04"
+   ],
+   "status": "release with label",
+   "dashboard_status": "complete-with-label",
+   "dashboard_status_before": "not_started",
+   "labels": [
+    "two-route-only at eps^0, eps^1",
+    "graph orders eps^0, eps^1 rest on the producer's routes A and B only (both use the producer's numerator and assembly); library D1 covers graph orders <= eps^-1; no independent value"
+   ],
+   "labels_by_event": {},
+   "independent_sample": false,
+   "review_basis": [],
+   "review_check": null,
+   "independent_support_per_factor": {
+    "T24": "none (two routes only)",
+    "T04": "D3"
+   }
+  },
+  {
+   "graph": "D5095",
+   "stable_id": "a17753f5e5296b95bbf510e5af324482",
+   "cell": "gg-two_loop_born-0",
+   "batch": "A",
+   "factors_in_line_order": [
+    "T17",
+    "T14"
+   ],
+   "status": "release with label",
+   "dashboard_status": "complete-with-label",
+   "dashboard_status_before": "not_started",
+   "labels": [
+    "two-route-only at eps^0, eps^1",
+    "graph orders eps^0, eps^1 rest on the producer's routes A and B only (both use the producer's numerator and assembly); library D1 covers graph orders <= eps^-1; no independent value"
+   ],
+   "labels_by_event": {},
+   "independent_sample": false,
+   "review_basis": [],
+   "review_check": null,
+   "independent_support_per_factor": {
+    "T17": "none (two routes only)",
+    "T14": "none (two routes only)"
+   }
+  },
+  {
+   "graph": "D5101",
+   "stable_id": "08a56c4748a31caf3fb2d95181306dd8",
+   "cell": "gg-two_loop_born-0",
+   "batch": "A",
+   "factors_in_line_order": [
+    "T07",
+    "T16"
+   ],
+   "status": "release with label",
+   "dashboard_status": "complete-with-label",
+   "dashboard_status_before": "not_started",
+   "labels": [
+    "two-route-only at eps^0, eps^1",
+    "graph orders eps^0, eps^1 rest on the producer's routes A and B only (both use the producer's numerator and assembly); library D1 covers graph orders <= eps^-1; no independent value"
+   ],
+   "labels_by_event": {},
+   "independent_sample": false,
+   "review_basis": [],
+   "review_check": null,
+   "independent_support_per_factor": {
+    "T07": "D2",
+    "T16": "none (two routes only)"
+   }
+  },
+  {
+   "graph": "D5103",
+   "stable_id": "7b51668aad5aea277fdb38162c37b9ac",
+   "cell": "gg-two_loop_born-0",
+   "batch": "A",
+   "factors_in_line_order": [
+    "T02",
+    "T04"
+   ],
+   "status": "release",
+   "dashboard_status": "complete",
+   "dashboard_status_before": "not_started",
+   "labels": [],
+   "labels_by_event": {},
+   "independent_sample": false,
+   "review_basis": [],
+   "review_check": null,
+   "independent_support_per_factor": {
+    "T02": "D2,D3",
+    "T04": "D3"
+   }
+  },
+  {
+   "graph": "D5158",
+   "stable_id": "3c91c2cd86ab5c11cd2f9d78870532ba",
+   "cell": "gg-two_loop_born-0",
+   "batch": "A",
+   "factors_in_line_order": [
+    "T26",
+    "T04"
+   ],
+   "status": "release with label",
+   "dashboard_status": "complete-with-label",
+   "dashboard_status_before": "not_started",
+   "labels": [
+    "two-route-only at eps^0, eps^1",
+    "graph orders eps^0, eps^1 rest on the producer's routes A and B only (both use the producer's numerator and assembly); library D1 covers graph orders <= eps^-1; no independent value"
+   ],
+   "labels_by_event": {},
+   "independent_sample": false,
+   "review_basis": [],
+   "review_check": null,
+   "independent_support_per_factor": {
+    "T26": "none (two routes only)",
+    "T04": "D3"
+   }
+  },
+  {
+   "graph": "D5171",
+   "stable_id": "f56d65c663a34ef743db7d8bac8b2a90",
+   "cell": "gg-two_loop_born-0",
+   "batch": "A",
+   "factors_in_line_order": [
+    "T18",
+    "T16"
+   ],
+   "status": "release with label",
+   "dashboard_status": "complete-with-label",
+   "dashboard_status_before": "not_started",
+   "labels": [
+    "two-route-only at eps^0, eps^1",
+    "graph orders eps^0, eps^1 rest on the producer's routes A and B only (both use the producer's numerator and assembly); library D1 covers graph orders <= eps^-1; no independent value"
+   ],
+   "labels_by_event": {},
+   "independent_sample": false,
+   "review_basis": [],
+   "review_check": null,
+   "independent_support_per_factor": {
+    "T18": "none (two routes only)",
+    "T16": "none (two routes only)"
+   }
+  },
+  {
+   "graph": "D5175",
+   "stable_id": "38cdcd5f4fabe163356e2fdd1b3da36c",
+   "cell": "gg-two_loop_born-0",
+   "batch": "A",
+   "factors_in_line_order": [
+    "T07",
+    "T16"
+   ],
+   "status": "release with label",
+   "dashboard_status": "complete-with-label",
+   "dashboard_status_before": "not_started",
+   "labels": [
+    "two-route-only at eps^0, eps^1",
+    "graph orders eps^0, eps^1 rest on the producer's routes A and B only (both use the producer's numerator and assembly); library D1 covers graph orders <= eps^-1; no independent value"
+   ],
+   "labels_by_event": {},
+   "independent_sample": false,
+   "review_basis": [],
+   "review_check": null,
+   "independent_support_per_factor": {
+    "T07": "D2",
+    "T16": "none (two routes only)"
+   }
+  },
+  {
+   "graph": "D5177",
+   "stable_id": "dbd623f3d1845c9b54deed1b81cc9e88",
+   "cell": "gg-two_loop_born-0",
+   "batch": "A",
+   "factors_in_line_order": [
+    "T05",
+    "T14"
+   ],
+   "status": "release with label",
+   "dashboard_status": "complete-with-label",
+   "dashboard_status_before": "not_started",
+   "labels": [
+    "two-route-only at eps^0, eps^1",
+    "graph orders eps^0, eps^1 rest on the producer's routes A and B only (both use the producer's numerator and assembly); library D1 covers graph orders <= eps^-1; no independent value"
+   ],
+   "labels_by_event": {},
+   "independent_sample": false,
+   "review_basis": [],
+   "review_check": null,
+   "independent_support_per_factor": {
+    "T05": "D2",
+    "T14": "none (two routes only)"
+   }
+  },
+  {
+   "graph": "D5233",
+   "stable_id": "37895d6f4a554583e2b367f5d4c9b494",
+   "cell": "gg-two_loop_born-0",
+   "batch": "A",
+   "factors_in_line_order": [
+    "T25",
+    "T14"
+   ],
+   "status": "release with label",
+   "dashboard_status": "complete-with-label",
+   "dashboard_status_before": "not_started",
+   "labels": [
+    "two-route-only at eps^0, eps^1",
+    "graph orders eps^0, eps^1 rest on the producer's routes A and B only (both use the producer's numerator and assembly); library D1 covers graph orders <= eps^-1; no independent value"
+   ],
+   "labels_by_event": {},
+   "independent_sample": false,
+   "review_basis": [],
+   "review_check": null,
+   "independent_support_per_factor": {
+    "T25": "none (two routes only)",
+    "T14": "none (two routes only)"
+   }
+  },
+  {
+   "graph": "D5245",
+   "stable_id": "8b937b1c49d2abffb0f6d448fef13258",
+   "cell": "gg-two_loop_born-0",
+   "batch": "A",
+   "factors_in_line_order": [
+    "T23",
+    "T16"
+   ],
+   "status": "release with label",
+   "dashboard_status": "complete-with-label",
+   "dashboard_status_before": "not_started",
+   "labels": [
+    "two-route-only at eps^0, eps^1",
+    "graph orders eps^0, eps^1 rest on the producer's routes A and B only (both use the producer's numerator and assembly); library D1 covers graph orders <= eps^-1; no independent value"
+   ],
+   "labels_by_event": {},
+   "independent_sample": false,
+   "review_basis": [],
+   "review_check": null,
+   "independent_support_per_factor": {
+    "T23": "none (two routes only)",
+    "T16": "none (two routes only)"
+   }
+  },
+  {
+   "graph": "D5252",
+   "stable_id": "a913ef53852ab1677c9cd8d363ba5aa8",
+   "cell": "gg-two_loop_born-0",
+   "batch": "A",
+   "factors_in_line_order": [
+    "T06",
+    "T04"
+   ],
+   "status": "release",
+   "dashboard_status": "complete",
+   "dashboard_status_before": "not_started",
+   "labels": [],
+   "labels_by_event": {},
+   "independent_sample": true,
+   "review_basis": [
+    "independent value from this review at all orders, both events, pass"
+   ],
+   "review_check": {
+    "archived": {
+     "pass_": true,
+     "max_abs_diff_over_G": 2.326155940263537e-11,
+     "max_e_mine_over_G": 9.618759324417479e-14,
+     "max_u_DD_over_G": 1.0014164258791639e-12
+    },
+    "1TeV": {
+     "pass_": true,
+     "max_abs_diff_over_G": 3.5985471860333145e-11,
+     "max_e_mine_over_G": 4.92185399733932e-14,
+     "max_u_DD_over_G": 1.0061051986639675e-12
+    }
+   },
+   "independent_support_per_factor": {
+    "T06": "D2",
+    "T04": "D3"
+   }
+  },
+  {
+   "graph": "D5265",
+   "stable_id": "853da25f805704bbd94bfe666dd9ec98",
+   "cell": "gg-two_loop_born-0",
+   "batch": "A",
+   "factors_in_line_order": [
+    "T01",
+    "T14"
+   ],
+   "status": "release",
+   "dashboard_status": "complete",
+   "dashboard_status_before": "not_started",
+   "labels": [],
+   "labels_by_event": {},
+   "independent_sample": true,
+   "review_basis": [
+    "independent value from this review at all orders, both events, pass"
+   ],
+   "review_check": {
+    "archived": {
+     "pass_": true,
+     "max_abs_diff_over_G": 7.43360228925978e-12,
+     "max_e_mine_over_G": 1.047915571372695e-13,
+     "max_u_DD_over_G": 1.024088620372004e-12
+    },
+    "1TeV": {
+     "pass_": true,
+     "max_abs_diff_over_G": 1.9027157537924084e-11,
+     "max_e_mine_over_G": 6.495313270933115e-14,
+     "max_u_DD_over_G": 1.0938139005362988e-12
+    }
+   },
+   "independent_support_per_factor": {
+    "T01": "D2,D3",
+    "T14": "none (two routes only)"
+   }
+  },
+  {
+   "graph": "D5275",
+   "stable_id": "e449ad0c188d3c1dcb7740ae75750756",
+   "cell": "gg-two_loop_born-0",
+   "batch": "A",
+   "factors_in_line_order": [
+    "T08",
+    "T04"
+   ],
+   "status": "release",
+   "dashboard_status": "complete",
+   "dashboard_status_before": "not_started",
+   "labels": [],
+   "labels_by_event": {},
+   "independent_sample": false,
+   "review_basis": [],
+   "review_check": null,
+   "independent_support_per_factor": {
+    "T08": "D2",
+    "T04": "D3"
+   }
+  },
+  {
+   "graph": "D5287",
+   "stable_id": "2d0dffc8b0fd304b211e88f08fbeb318",
+   "cell": "gg-two_loop_born-0",
+   "batch": "A",
+   "factors_in_line_order": [
+    "T01",
+    "T16"
+   ],
+   "status": "release with label",
+   "dashboard_status": "complete-with-label",
+   "dashboard_status_before": "not_started",
+   "labels": [
+    "two-route-only at eps^0, eps^1",
+    "graph orders eps^0, eps^1 rest on the producer's routes A and B only (both use the producer's numerator and assembly); library D1 covers graph orders <= eps^-1; no independent value"
+   ],
+   "labels_by_event": {},
+   "independent_sample": false,
+   "review_basis": [],
+   "review_check": null,
+   "independent_support_per_factor": {
+    "T01": "D2,D3",
+    "T16": "none (two routes only)"
+   }
+  },
+  {
+   "graph": "D5299",
+   "stable_id": "391487780a7c57d7630581771a5f510c",
+   "cell": "gg-two_loop_born-0",
+   "batch": "A",
+   "factors_in_line_order": [
+    "T08",
+    "T14"
+   ],
+   "status": "release with label",
+   "dashboard_status": "complete-with-label",
+   "dashboard_status_before": "not_started",
+   "labels": [
+    "two-route-only at eps^0, eps^1",
+    "graph orders eps^0, eps^1 rest on the producer's routes A and B only (both use the producer's numerator and assembly); library D1 covers graph orders <= eps^-1; no independent value"
+   ],
+   "labels_by_event": {},
+   "independent_sample": false,
+   "review_basis": [],
+   "review_check": null,
+   "independent_support_per_factor": {
+    "T08": "D2",
+    "T14": "none (two routes only)"
+   }
+  },
+  {
+   "graph": "D5311",
+   "stable_id": "c39126232b6f203dd0a474e4e92507b2",
+   "cell": "gg-two_loop_born-0",
+   "batch": "A",
+   "factors_in_line_order": [
+    "T06",
+    "T16"
+   ],
+   "status": "release with label",
+   "dashboard_status": "complete-with-label",
+   "dashboard_status_before": "not_started",
+   "labels": [
+    "two-route-only at eps^0, eps^1",
+    "graph orders eps^0, eps^1 rest on the producer's routes A and B only (both use the producer's numerator and assembly); library D1 covers graph orders <= eps^-1; no independent value"
+   ],
+   "labels_by_event": {},
+   "independent_sample": false,
+   "review_basis": [],
+   "review_check": null,
+   "independent_support_per_factor": {
+    "T06": "D2",
+    "T16": "none (two routes only)"
+   }
+  },
+  {
+   "graph": "D5320",
+   "stable_id": "f117b5fb1ae51119fa8cbd220d46ae76",
+   "cell": "gg-two_loop_born-0",
+   "batch": "A",
+   "factors_in_line_order": [
+    "T13",
+    "T06"
+   ],
+   "status": "release with label",
+   "dashboard_status": "complete-with-label",
+   "dashboard_status_before": "not_started",
+   "labels": [
+    "two-route-only at eps^0, eps^1",
+    "graph orders eps^0, eps^1 rest on the producer's routes A and B only (both use the producer's numerator and assembly); library D1 covers graph orders <= eps^-1; no independent value"
+   ],
+   "labels_by_event": {},
+   "independent_sample": false,
+   "review_basis": [],
+   "review_check": null,
+   "independent_support_per_factor": {
+    "T13": "none (two routes only)",
+    "T06": "D2"
+   }
+  },
+  {
+   "graph": "D5323",
+   "stable_id": "353362d5b0aa441374e497ece71cd074",
+   "cell": "gg-two_loop_born-0",
+   "batch": "A",
+   "factors_in_line_order": [
+    "T03",
+    "T01"
+   ],
+   "status": "release",
+   "dashboard_status": "complete",
+   "dashboard_status_before": "not_started",
+   "labels": [],
+   "labels_by_event": {},
+   "independent_sample": false,
+   "review_basis": [],
+   "review_check": null,
+   "independent_support_per_factor": {
+    "T03": "D3",
+    "T01": "D2,D3"
+   }
+  },
+  {
+   "graph": "D5351",
+   "stable_id": "56775c36a9dee7bdc6b4549f68bb1e5a",
+   "cell": "gg-two_loop_born-0",
+   "batch": "A",
+   "factors_in_line_order": [
+    "T03",
+    "T23"
+   ],
+   "status": "release",
+   "dashboard_status": "complete",
+   "dashboard_status_before": "not_started",
+   "labels": [],
+   "labels_by_event": {},
+   "independent_sample": true,
+   "review_basis": [
+    "independent value from this review at all orders, both events, pass"
+   ],
+   "review_check": {
+    "archived": {
+     "pass_": true,
+     "max_abs_diff_over_G": 1.2604136503961368e-11,
+     "max_e_mine_over_G": 1.0093165049235146e-13,
+     "max_u_DD_over_G": 1.302011129152032e-12
+    },
+    "1TeV": {
+     "pass_": true,
+     "max_abs_diff_over_G": 5.945799316596717e-12,
+     "max_e_mine_over_G": 1.0995812582140712e-13,
+     "max_u_DD_over_G": 8.981776612080043e-11
+    }
+   },
+   "independent_support_per_factor": {
+    "T03": "D3",
+    "T23": "none (two routes only)"
+   }
+  },
+  {
+   "graph": "D5363",
+   "stable_id": "db3000c2087185a59024cff66d3015da",
+   "cell": "gg-two_loop_born-0",
+   "batch": "A",
+   "factors_in_line_order": [
+    "T18",
+    "T07"
+   ],
+   "status": "release with label",
+   "dashboard_status": "complete-with-label",
+   "dashboard_status_before": "not_started",
+   "labels": [
+    "two-route-only at eps^0, eps^1",
+    "graph orders eps^0, eps^1 rest on the producer's routes A and B only (both use the producer's numerator and assembly); library D1 covers graph orders <= eps^-1; no independent value"
+   ],
+   "labels_by_event": {},
+   "independent_sample": false,
+   "review_basis": [],
+   "review_check": null,
+   "independent_support_per_factor": {
+    "T18": "none (two routes only)",
+    "T07": "D2"
+   }
+  },
+  {
+   "graph": "D5376",
+   "stable_id": "292f1161dae2f435c8dd772023b93a02",
+   "cell": "gg-two_loop_born-0",
+   "batch": "A",
+   "factors_in_line_order": [
+    "T13",
+    "T18"
+   ],
+   "status": "release with label",
+   "dashboard_status": "complete-with-label",
+   "dashboard_status_before": "not_started",
+   "labels": [
+    "two-route-only at eps^0, eps^1",
+    "graph orders eps^0, eps^1 rest on the producer's routes A and B only (both use the producer's numerator and assembly); library D1 covers graph orders <= eps^-1; no independent value"
+   ],
+   "labels_by_event": {},
+   "independent_sample": false,
+   "review_basis": [],
+   "review_check": null,
+   "independent_support_per_factor": {
+    "T13": "none (two routes only)",
+    "T18": "none (two routes only)"
+   }
+  },
+  {
+   "graph": "D5391",
+   "stable_id": "e0bbd73b8d9a76d580b56dd46763311e",
+   "cell": "gg-two_loop_born-0",
+   "batch": "A",
+   "factors_in_line_order": [
+    "T23",
+    "T07"
+   ],
+   "status": "release with label",
+   "dashboard_status": "complete-with-label",
+   "dashboard_status_before": "not_started",
+   "labels": [
+    "two-route-only at eps^0, eps^1",
+    "graph orders eps^0, eps^1 rest on the producer's routes A and B only (both use the producer's numerator and assembly); library D1 covers graph orders <= eps^-1; no independent value"
+   ],
+   "labels_by_event": {},
+   "independent_sample": false,
+   "review_basis": [],
+   "review_check": null,
+   "independent_support_per_factor": {
+    "T23": "none (two routes only)",
+    "T07": "D2"
+   }
+  },
+  {
+   "graph": "D5392",
+   "stable_id": "7429ca2b8ebcfae137bb538db338d20e",
+   "cell": "gg-two_loop_born-0",
+   "batch": "A",
+   "factors_in_line_order": [
+    "T07",
+    "T07"
+   ],
+   "status": "release",
+   "dashboard_status": "complete",
+   "dashboard_status_before": "not_started",
+   "labels": [],
+   "labels_by_event": {},
+   "independent_sample": false,
+   "review_basis": [],
+   "review_check": null,
+   "independent_support_per_factor": {
+    "T07": "D2"
+   }
+  },
+  {
+   "graph": "D5393",
+   "stable_id": "4512e6d6effd4653d2aeb0943c6a4b94",
+   "cell": "gg-two_loop_born-0",
+   "batch": "A",
+   "factors_in_line_order": [
+    "T06",
+    "T06"
+   ],
+   "status": "release",
+   "dashboard_status": "complete",
+   "dashboard_status_before": "not_started",
+   "labels": [],
+   "labels_by_event": {},
+   "independent_sample": true,
+   "review_basis": [
+    "independent value from this review at all orders, both events, pass"
+   ],
+   "review_check": {
+    "archived": {
+     "pass_": true,
+     "max_abs_diff_over_G": 1.7737722936036052e-10,
+     "max_e_mine_over_G": 1.0502139920965584e-14,
+     "max_u_DD_over_G": 1e-12
+    },
+    "1TeV": {
+     "pass_": true,
+     "max_abs_diff_over_G": 1.3193984096504797e-10,
+     "max_e_mine_over_G": 5.822032335201841e-16,
+     "max_u_DD_over_G": 1e-12
+    }
+   },
+   "independent_support_per_factor": {
+    "T06": "D2"
+   }
+  },
+  {
+   "graph": "D5398",
+   "stable_id": "497dcdc1998457b9c26500c3e806643e",
+   "cell": "gg-two_loop_born-0",
+   "batch": "A",
+   "factors_in_line_order": [
+    "T07",
+    "T07"
+   ],
+   "status": "release",
+   "dashboard_status": "complete",
+   "dashboard_status_before": "not_started",
+   "labels": [],
+   "labels_by_event": {},
+   "independent_sample": false,
+   "review_basis": [],
+   "review_check": null,
+   "independent_support_per_factor": {
+    "T07": "D2"
+   }
+  },
+  {
+   "graph": "D5399",
+   "stable_id": "c17681f7c730933173fc21e52995e07a",
+   "cell": "gg-two_loop_born-0",
+   "batch": "A",
+   "factors_in_line_order": [
+    "T01",
+    "T01"
+   ],
+   "status": "release",
+   "dashboard_status": "complete",
+   "dashboard_status_before": "not_started",
+   "labels": [],
+   "labels_by_event": {},
+   "independent_sample": false,
+   "review_basis": [],
+   "review_check": null,
+   "independent_support_per_factor": {
+    "T01": "D2,D3"
+   }
+  },
+  {
+   "graph": "D5414",
+   "stable_id": "cf9d6a19db30dc43a62221a0906fd9a4",
+   "cell": "gg-two_loop_born-0",
+   "batch": "A",
+   "factors_in_line_order": [
+    "T13",
+    "T07"
+   ],
+   "status": "release with label",
+   "dashboard_status": "complete-with-label",
+   "dashboard_status_before": "not_started",
+   "labels": [
+    "two-route-only at eps^0, eps^1",
+    "graph orders eps^0, eps^1 rest on the producer's routes A and B only (both use the producer's numerator and assembly); library D1 covers graph orders <= eps^-1; no independent value"
+   ],
+   "labels_by_event": {},
+   "independent_sample": false,
+   "review_basis": [],
+   "review_check": null,
+   "independent_support_per_factor": {
+    "T13": "none (two routes only)",
+    "T07": "D2"
+   }
+  },
+  {
+   "graph": "D5416",
+   "stable_id": "e8f8664ebee4bb8bc8977d3f0e6b4608",
+   "cell": "gg-two_loop_born-0",
+   "batch": "A",
+   "factors_in_line_order": [
+    "T01",
+    "T23"
+   ],
+   "status": "release with label",
+   "dashboard_status": "complete-with-label",
+   "dashboard_status_before": "not_started",
+   "labels": [
+    "two-route-only at eps^0, eps^1",
+    "graph orders eps^0, eps^1 rest on the producer's routes A and B only (both use the producer's numerator and assembly); library D1 covers graph orders <= eps^-1; no independent value"
+   ],
+   "labels_by_event": {},
+   "independent_sample": false,
+   "review_basis": [],
+   "review_check": null,
+   "independent_support_per_factor": {
+    "T01": "D2,D3",
+    "T23": "none (two routes only)"
+   }
+  },
+  {
+   "graph": "D5428",
+   "stable_id": "1909261bc11fda0135e36f550cfabbce",
+   "cell": "gg-two_loop_born-0",
+   "batch": "A",
+   "factors_in_line_order": [
+    "T03",
+    "T07"
+   ],
+   "status": "release",
+   "dashboard_status": "complete",
+   "dashboard_status_before": "not_started",
+   "labels": [],
+   "labels_by_event": {},
+   "independent_sample": false,
+   "review_basis": [],
+   "review_check": null,
+   "independent_support_per_factor": {
+    "T03": "D3",
+    "T07": "D2"
+   }
+  },
+  {
+   "graph": "D5430",
+   "stable_id": "23f4a463f6f489a7f6bbcb6e9584221c",
+   "cell": "gg-two_loop_born-0",
+   "batch": "A",
+   "factors_in_line_order": [
+    "T01",
+    "T07"
+   ],
+   "status": "release",
+   "dashboard_status": "complete",
+   "dashboard_status_before": "not_started",
+   "labels": [],
+   "labels_by_event": {},
+   "independent_sample": false,
+   "review_basis": [],
+   "review_check": null,
+   "independent_support_per_factor": {
+    "T01": "D2,D3",
+    "T07": "D2"
+   }
+  },
+  {
+   "graph": "D5431",
+   "stable_id": "a04cdac1bf8adccd2f5d1a060a03669e",
+   "cell": "gg-two_loop_born-0",
+   "batch": "A",
+   "factors_in_line_order": [
+    "T06",
+    "T07"
+   ],
+   "status": "release",
+   "dashboard_status": "complete",
+   "dashboard_status_before": "not_started",
+   "labels": [],
+   "labels_by_event": {},
+   "independent_sample": false,
+   "review_basis": [],
+   "review_check": null,
+   "independent_support_per_factor": {
+    "T06": "D2",
+    "T07": "D2"
+   }
+  },
+  {
+   "graph": "D5432",
+   "stable_id": "8c4e1d7304194fef82c8eba58c01d978",
+   "cell": "gg-two_loop_born-0",
+   "batch": "A",
+   "factors_in_line_order": [
+    "T06",
+    "T18"
+   ],
+   "status": "release with label",
+   "dashboard_status": "complete-with-label",
+   "dashboard_status_before": "not_started",
+   "labels": [
+    "two-route-only at eps^0, eps^1",
+    "graph orders eps^0, eps^1 rest on the producer's routes A and B only (both use the producer's numerator and assembly); library D1 covers graph orders <= eps^-1; no independent value"
+   ],
+   "labels_by_event": {},
+   "independent_sample": false,
+   "review_basis": [],
+   "review_check": null,
+   "independent_support_per_factor": {
+    "T06": "D2",
+    "T18": "none (two routes only)"
+   }
+  },
+  {
+   "graph": "D5438",
+   "stable_id": "36970858234134694507398c1a10dbde",
+   "cell": "gg-two_loop_born-0",
+   "batch": "A",
+   "factors_in_line_order": [
+    "T15",
+    "T08"
+   ],
+   "status": "release with label",
+   "dashboard_status": "complete-with-label",
+   "dashboard_status_before": "not_started",
+   "labels": [
+    "two-route-only at eps^0, eps^1",
+    "graph orders eps^0, eps^1 rest on the producer's routes A and B only (both use the producer's numerator and assembly); library D1 covers graph orders <= eps^-1; no independent value"
+   ],
+   "labels_by_event": {},
+   "independent_sample": false,
+   "review_basis": [],
+   "review_check": null,
+   "independent_support_per_factor": {
+    "T15": "none (two routes only)",
+    "T08": "D2"
+   }
+  },
+  {
+   "graph": "D5442",
+   "stable_id": "dde9e5b54680fb8f7ec161886e5c5044",
+   "cell": "gg-two_loop_born-0",
+   "batch": "A",
+   "factors_in_line_order": [
+    "T03",
+    "T01"
+   ],
+   "status": "release",
+   "dashboard_status": "complete",
+   "dashboard_status_before": "not_started",
+   "labels": [],
+   "labels_by_event": {},
+   "independent_sample": false,
+   "review_basis": [],
+   "review_check": null,
+   "independent_support_per_factor": {
+    "T03": "D3",
+    "T01": "D2,D3"
+   }
+  },
+  {
+   "graph": "D5471",
+   "stable_id": "0d71e15375e1437396f4e0db1a6a14e8",
+   "cell": "gg-two_loop_born-0",
+   "batch": "A",
+   "factors_in_line_order": [
+    "T03",
+    "T25"
+   ],
+   "status": "release with label",
+   "dashboard_status": "complete-with-label",
+   "dashboard_status_before": "not_started",
+   "labels": [
+    "two-route-only at eps^0, eps^1",
+    "graph orders eps^0, eps^1 rest on the producer's routes A and B only (both use the producer's numerator and assembly); library D1 covers graph orders <= eps^-1; no independent value"
+   ],
+   "labels_by_event": {},
+   "independent_sample": false,
+   "review_basis": [],
+   "review_check": null,
+   "independent_support_per_factor": {
+    "T03": "D3",
+    "T25": "none (two routes only)"
+   }
+  },
+  {
+   "graph": "D5482",
+   "stable_id": "d958aa718f2856d30802721e099c2c38",
+   "cell": "gg-two_loop_born-0",
+   "batch": "A",
+   "factors_in_line_order": [
+    "T17",
+    "T05"
+   ],
+   "status": "release with label",
+   "dashboard_status": "complete-with-label",
+   "dashboard_status_before": "not_started",
+   "labels": [
+    "two-route-only at eps^0, eps^1",
+    "graph orders eps^0, eps^1 rest on the producer's routes A and B only (both use the producer's numerator and assembly); library D1 covers graph orders <= eps^-1; no independent value"
+   ],
+   "labels_by_event": {},
+   "independent_sample": false,
+   "review_basis": [],
+   "review_check": null,
+   "independent_support_per_factor": {
+    "T17": "none (two routes only)",
+    "T05": "D2"
+   }
+  },
+  {
+   "graph": "D5498",
+   "stable_id": "4ef9de6b1761d8899dd07ba9eea59ab2",
+   "cell": "gg-two_loop_born-0",
+   "batch": "A",
+   "factors_in_line_order": [
+    "T15",
+    "T17"
+   ],
+   "status": "release",
+   "dashboard_status": "complete",
+   "dashboard_status_before": "not_started",
+   "labels": [],
+   "labels_by_event": {},
+   "independent_sample": true,
+   "review_basis": [
+    "independent value from this review at all orders, both events, pass"
+   ],
+   "review_check": {
+    "archived": {
+     "pass_": true,
+     "max_abs_diff_over_G": 1.8726664636458422e-11,
+     "max_e_mine_over_G": 6.37303332383123e-14,
+     "max_u_DD_over_G": 1e-12
+    },
+    "1TeV": {
+     "pass_": true,
+     "max_abs_diff_over_G": 3.2457678420124136e-11,
+     "max_e_mine_over_G": 3.882665009636492e-14,
+     "max_u_DD_over_G": 1e-12
+    }
+   },
+   "independent_support_per_factor": {
+    "T15": "none (two routes only)",
+    "T17": "none (two routes only)"
+   }
+  },
+  {
+   "graph": "D5511",
+   "stable_id": "98c2b0d6cec6cc1b4df5a5845018118c",
+   "cell": "gg-two_loop_born-0",
+   "batch": "A",
+   "factors_in_line_order": [
+    "T25",
+    "T05"
+   ],
+   "status": "release with label",
+   "dashboard_status": "complete-with-label",
+   "dashboard_status_before": "not_started",
+   "labels": [
+    "two-route-only at eps^0, eps^1",
+    "graph orders eps^0, eps^1 rest on the producer's routes A and B only (both use the producer's numerator and assembly); library D1 covers graph orders <= eps^-1; no independent value"
+   ],
+   "labels_by_event": {},
+   "independent_sample": false,
+   "review_basis": [],
+   "review_check": null,
+   "independent_support_per_factor": {
+    "T25": "none (two routes only)",
+    "T05": "D2"
+   }
+  },
+  {
+   "graph": "D5512",
+   "stable_id": "06227952f97377e90a83b94b181d0f22",
+   "cell": "gg-two_loop_born-0",
+   "batch": "A",
+   "factors_in_line_order": [
+    "T08",
+    "T08"
+   ],
+   "status": "release",
+   "dashboard_status": "complete",
+   "dashboard_status_before": "not_started",
+   "labels": [],
+   "labels_by_event": {},
+   "independent_sample": false,
+   "review_basis": [],
+   "review_check": null,
+   "independent_support_per_factor": {
+    "T08": "D2"
+   }
+  },
+  {
+   "graph": "D5513",
+   "stable_id": "8ef69b0949ed0d39eff6d6e96eb3e896",
+   "cell": "gg-two_loop_born-0",
+   "batch": "A",
+   "factors_in_line_order": [
+    "T05",
+    "T05"
+   ],
+   "status": "release",
+   "dashboard_status": "complete",
+   "dashboard_status_before": "not_started",
+   "labels": [],
+   "labels_by_event": {},
+   "independent_sample": false,
+   "review_basis": [],
+   "review_check": null,
+   "independent_support_per_factor": {
+    "T05": "D2"
+   }
+  },
+  {
+   "graph": "D5518",
+   "stable_id": "b5bd5ade4fab2ad19e27a249491122a2",
+   "cell": "gg-two_loop_born-0",
+   "batch": "A",
+   "factors_in_line_order": [
+    "T05",
+    "T05"
+   ],
+   "status": "release",
+   "dashboard_status": "complete",
+   "dashboard_status_before": "not_started",
+   "labels": [],
+   "labels_by_event": {},
+   "independent_sample": false,
+   "review_basis": [],
+   "review_check": null,
+   "independent_support_per_factor": {
+    "T05": "D2"
+   }
+  },
+  {
+   "graph": "D5519",
+   "stable_id": "e4a7e22ee9a92747c15c5b3c7ed3cb94",
+   "cell": "gg-two_loop_born-0",
+   "batch": "A",
+   "factors_in_line_order": [
+    "T01",
+    "T01"
+   ],
+   "status": "release",
+   "dashboard_status": "complete",
+   "dashboard_status_before": "not_started",
+   "labels": [],
+   "labels_by_event": {},
+   "independent_sample": false,
+   "review_basis": [],
+   "review_check": null,
+   "independent_support_per_factor": {
+    "T01": "D2,D3"
+   }
+  },
+  {
+   "graph": "D5535",
+   "stable_id": "62b05eb71ce987514cb10ec3794a1732",
+   "cell": "gg-two_loop_born-0",
+   "batch": "A",
+   "factors_in_line_order": [
+    "T15",
+    "T05"
+   ],
+   "status": "release with label",
+   "dashboard_status": "complete-with-label",
+   "dashboard_status_before": "not_started",
+   "labels": [
+    "two-route-only at eps^0, eps^1",
+    "graph orders eps^0, eps^1 rest on the producer's routes A and B only (both use the producer's numerator and assembly); library D1 covers graph orders <= eps^-1; no independent value"
+   ],
+   "labels_by_event": {},
+   "independent_sample": false,
+   "review_basis": [],
+   "review_check": null,
+   "independent_support_per_factor": {
+    "T15": "none (two routes only)",
+    "T05": "D2"
+   }
+  },
+  {
+   "graph": "D5537",
+   "stable_id": "802b9e8c7535e451e9593d1c4983ee96",
+   "cell": "gg-two_loop_born-0",
+   "batch": "A",
+   "factors_in_line_order": [
+    "T01",
+    "T25"
+   ],
+   "status": "release with label",
+   "dashboard_status": "complete-with-label",
+   "dashboard_status_before": "not_started",
+   "labels": [
+    "two-route-only at eps^0, eps^1",
+    "graph orders eps^0, eps^1 rest on the producer's routes A and B only (both use the producer's numerator and assembly); library D1 covers graph orders <= eps^-1; no independent value"
+   ],
+   "labels_by_event": {},
+   "independent_sample": false,
+   "review_basis": [],
+   "review_check": null,
+   "independent_support_per_factor": {
+    "T01": "D2,D3",
+    "T25": "none (two routes only)"
+   }
+  },
+  {
+   "graph": "D5546",
+   "stable_id": "8423f1c4a63af161a8de6ef631666416",
+   "cell": "gg-two_loop_born-0",
+   "batch": "A",
+   "factors_in_line_order": [
+    "T03",
+    "T05"
+   ],
+   "status": "release",
+   "dashboard_status": "complete",
+   "dashboard_status_before": "not_started",
+   "labels": [],
+   "labels_by_event": {},
+   "independent_sample": false,
+   "review_basis": [],
+   "review_check": null,
+   "independent_support_per_factor": {
+    "T03": "D3",
+    "T05": "D2"
+   }
+  },
+  {
+   "graph": "D5549",
+   "stable_id": "4fd50b458fdfa61961ccdde2102e943a",
+   "cell": "gg-two_loop_born-0",
+   "batch": "A",
+   "factors_in_line_order": [
+    "T08",
+    "T05"
+   ],
+   "status": "release",
+   "dashboard_status": "complete",
+   "dashboard_status_before": "not_started",
+   "labels": [],
+   "labels_by_event": {},
+   "independent_sample": false,
+   "review_basis": [],
+   "review_check": null,
+   "independent_support_per_factor": {
+    "T08": "D2",
+    "T05": "D2"
+   }
+  },
+  {
+   "graph": "D5550",
+   "stable_id": "36645718a39baddba82a17d8551d9088",
+   "cell": "gg-two_loop_born-0",
+   "batch": "A",
+   "factors_in_line_order": [
+    "T01",
+    "T05"
+   ],
+   "status": "release",
+   "dashboard_status": "complete",
+   "dashboard_status_before": "not_started",
+   "labels": [],
+   "labels_by_event": {},
+   "independent_sample": false,
+   "review_basis": [],
+   "review_check": null,
+   "independent_support_per_factor": {
+    "T01": "D2,D3",
+    "T05": "D2"
+   }
+  },
+  {
+   "graph": "D5551",
+   "stable_id": "1b46d855fd44f4f1ad09ec5030b8993e",
+   "cell": "gg-two_loop_born-0",
+   "batch": "A",
+   "factors_in_line_order": [
+    "T08",
+    "T17"
+   ],
+   "status": "release with label",
+   "dashboard_status": "complete-with-label",
+   "dashboard_status_before": "not_started",
+   "labels": [
+    "two-route-only at eps^0, eps^1",
+    "graph orders eps^0, eps^1 rest on the producer's routes A and B only (both use the producer's numerator and assembly); library D1 covers graph orders <= eps^-1; no independent value"
+   ],
+   "labels_by_event": {},
+   "independent_sample": false,
+   "review_basis": [],
+   "review_check": null,
+   "independent_support_per_factor": {
+    "T08": "D2",
+    "T17": "none (two routes only)"
+   }
+  },
+  {
+   "graph": "D5558",
+   "stable_id": "48853a91fdeeafc3b201ef023b5d6f94",
+   "cell": "gg-two_loop_born-0",
+   "batch": "A",
+   "factors_in_line_order": [
+    "T15",
+    "T08"
+   ],
+   "status": "release with label",
+   "dashboard_status": "complete-with-label",
+   "dashboard_status_before": "not_started",
+   "labels": [
+    "two-route-only at eps^0, eps^1",
+    "graph orders eps^0, eps^1 rest on the producer's routes A and B only (both use the producer's numerator and assembly); library D1 covers graph orders <= eps^-1; no independent value"
+   ],
+   "labels_by_event": {},
+   "independent_sample": false,
+   "review_basis": [],
+   "review_check": null,
+   "independent_support_per_factor": {
+    "T15": "none (two routes only)",
+    "T08": "D2"
+   }
+  },
+  {
+   "graph": "D5561",
+   "stable_id": "c8b2c80c6ddb348d2794ce8b51b853ce",
+   "cell": "gg-two_loop_born-0",
+   "batch": "A",
+   "factors_in_line_order": [
+    "T13",
+    "T06"
+   ],
+   "status": "release",
+   "dashboard_status": "complete",
+   "dashboard_status_before": "not_started",
+   "labels": [],
+   "labels_by_event": {},
+   "independent_sample": true,
+   "review_basis": [
+    "independent value from this review at all orders, both events, pass"
+   ],
+   "review_check": {
+    "archived": {
+     "pass_": true,
+     "max_abs_diff_over_G": 2.8670763549060135e-11,
+     "max_e_mine_over_G": 7.084736763260441e-14,
+     "max_u_DD_over_G": 1e-12
+    },
+    "1TeV": {
+     "pass_": true,
+     "max_abs_diff_over_G": 4.658237451860966e-11,
+     "max_e_mine_over_G": 5.636721848751142e-14,
+     "max_u_DD_over_G": 1e-12
+    }
+   },
+   "independent_support_per_factor": {
+    "T13": "none (two routes only)",
+    "T06": "D2"
+   }
+  },
+  {
+   "graph": "D5592",
+   "stable_id": "48214f2e1c781cf7a0c4763ac8a70dfc",
+   "cell": "gg-two_loop_born-0",
+   "batch": "A",
+   "factors_in_line_order": [
+    "T13",
+    "T26"
+   ],
+   "status": "release with label",
+   "dashboard_status": "complete-with-label",
+   "dashboard_status_before": "not_started",
+   "labels": [
+    "two-route-only at eps^0, eps^1",
+    "graph orders eps^0, eps^1 rest on the producer's routes A and B only (both use the producer's numerator and assembly); library D1 covers graph orders <= eps^-1; no independent value"
+   ],
+   "labels_by_event": {},
+   "independent_sample": false,
+   "review_basis": [],
+   "review_check": null,
+   "independent_support_per_factor": {
+    "T13": "none (two routes only)",
+    "T26": "none (two routes only)"
+   }
+  },
+  {
+   "graph": "D5602",
+   "stable_id": "74f4c6ae0896cd79692be5b6461e9f66",
+   "cell": "gg-two_loop_born-0",
+   "batch": "A",
+   "factors_in_line_order": [
+    "T24",
+    "T02"
+   ],
+   "status": "release with label",
+   "dashboard_status": "complete-with-label",
+   "dashboard_status_before": "not_started",
+   "labels": [
+    "two-route-only at eps^0, eps^1",
+    "graph orders eps^0, eps^1 rest on the producer's routes A and B only (both use the producer's numerator and assembly); library D1 covers graph orders <= eps^-1; no independent value"
+   ],
+   "labels_by_event": {},
+   "independent_sample": false,
+   "review_basis": [],
+   "review_check": null,
+   "independent_support_per_factor": {
+    "T24": "none (two routes only)",
+    "T02": "D2,D3"
+   }
+  },
+  {
+   "graph": "D5618",
+   "stable_id": "8733f358afe8a1d3c95a13397b510394",
+   "cell": "gg-two_loop_born-0",
+   "batch": "A",
+   "factors_in_line_order": [
+    "T15",
+    "T24"
+   ],
+   "status": "release with label",
+   "dashboard_status": "complete-with-label",
+   "dashboard_status_before": "not_started",
+   "labels": [
+    "two-route-only at eps^0, eps^1",
+    "graph orders eps^0, eps^1 rest on the producer's routes A and B only (both use the producer's numerator and assembly); library D1 covers graph orders <= eps^-1; no independent value"
+   ],
+   "labels_by_event": {},
+   "independent_sample": false,
+   "review_basis": [],
+   "review_check": null,
+   "independent_support_per_factor": {
+    "T15": "none (two routes only)",
+    "T24": "none (two routes only)"
+   }
+  },
+  {
+   "graph": "D5631",
+   "stable_id": "5f135a08212685392bb951ae2f4f5bf6",
+   "cell": "gg-two_loop_born-0",
+   "batch": "A",
+   "factors_in_line_order": [
+    "T26",
+    "T02"
+   ],
+   "status": "release with label",
+   "dashboard_status": "complete-with-label",
+   "dashboard_status_before": "not_started",
+   "labels": [
+    "two-route-only at eps^0, eps^1",
+    "graph orders eps^0, eps^1 rest on the producer's routes A and B only (both use the producer's numerator and assembly); library D1 covers graph orders <= eps^-1; no independent value"
+   ],
+   "labels_by_event": {},
+   "independent_sample": false,
+   "review_basis": [],
+   "review_check": null,
+   "independent_support_per_factor": {
+    "T26": "none (two routes only)",
+    "T02": "D2,D3"
+   }
+  },
+  {
+   "graph": "D5632",
+   "stable_id": "02635837a738fe77c4b3d92066deb794",
+   "cell": "gg-two_loop_born-0",
+   "batch": "A",
+   "factors_in_line_order": [
+    "T08",
+    "T08"
+   ],
+   "status": "release",
+   "dashboard_status": "complete",
+   "dashboard_status_before": "not_started",
+   "labels": [],
+   "labels_by_event": {},
+   "independent_sample": false,
+   "review_basis": [],
+   "review_check": null,
+   "independent_support_per_factor": {
+    "T08": "D2"
+   }
+  },
+  {
+   "graph": "D5633",
+   "stable_id": "aa062ede5f2c473b154a2b7a0bbdaa34",
+   "cell": "gg-two_loop_born-0",
+   "batch": "A",
+   "factors_in_line_order": [
+    "T02",
+    "T02"
+   ],
+   "status": "release",
+   "dashboard_status": "complete",
+   "dashboard_status_before": "not_started",
+   "labels": [],
+   "labels_by_event": {},
+   "independent_sample": false,
+   "review_basis": [],
+   "review_check": null,
+   "independent_support_per_factor": {
+    "T02": "D2,D3"
+   }
+  },
+  {
+   "graph": "D5638",
+   "stable_id": "84a1a27b79612365219f9d6c4d670642",
+   "cell": "gg-two_loop_born-0",
+   "batch": "A",
+   "factors_in_line_order": [
+    "T02",
+    "T02"
+   ],
+   "status": "release",
+   "dashboard_status": "complete",
+   "dashboard_status_before": "not_started",
+   "labels": [],
+   "labels_by_event": {},
+   "independent_sample": false,
+   "review_basis": [],
+   "review_check": null,
+   "independent_support_per_factor": {
+    "T02": "D2,D3"
+   }
+  },
+  {
+   "graph": "D5639",
+   "stable_id": "bab796af64ce2b01b04119772d2c0d0a",
+   "cell": "gg-two_loop_born-0",
+   "batch": "A",
+   "factors_in_line_order": [
+    "T06",
+    "T06"
+   ],
+   "status": "release",
+   "dashboard_status": "complete",
+   "dashboard_status_before": "not_started",
+   "labels": [],
+   "labels_by_event": {},
+   "independent_sample": false,
+   "review_basis": [],
+   "review_check": null,
+   "independent_support_per_factor": {
+    "T06": "D2"
+   }
+  },
+  {
+   "graph": "D5655",
+   "stable_id": "90a39f37914037997f75000f425c23a2",
+   "cell": "gg-two_loop_born-0",
+   "batch": "A",
+   "factors_in_line_order": [
+    "T15",
+    "T02"
+   ],
+   "status": "release with label",
+   "dashboard_status": "complete-with-label",
+   "dashboard_status_before": "not_started",
+   "labels": [
+    "two-route-only at eps^0, eps^1",
+    "graph orders eps^0, eps^1 rest on the producer's routes A and B only (both use the producer's numerator and assembly); library D1 covers graph orders <= eps^-1; no independent value"
+   ],
+   "labels_by_event": {},
+   "independent_sample": false,
+   "review_basis": [],
+   "review_check": null,
+   "independent_support_per_factor": {
+    "T15": "none (two routes only)",
+    "T02": "D2,D3"
+   }
+  },
+  {
+   "graph": "D5657",
+   "stable_id": "f1b5c3c6d3b3a04deded52d5967136ea",
+   "cell": "gg-two_loop_born-0",
+   "batch": "A",
+   "factors_in_line_order": [
+    "T06",
+    "T26"
+   ],
+   "status": "release with label",
+   "dashboard_status": "complete-with-label",
+   "dashboard_status_before": "not_started",
+   "labels": [
+    "two-route-only at eps^0, eps^1",
+    "graph orders eps^0, eps^1 rest on the producer's routes A and B only (both use the producer's numerator and assembly); library D1 covers graph orders <= eps^-1; no independent value"
+   ],
+   "labels_by_event": {},
+   "independent_sample": false,
+   "review_basis": [],
+   "review_check": null,
+   "independent_support_per_factor": {
+    "T06": "D2",
+    "T26": "none (two routes only)"
+   }
+  },
+  {
+   "graph": "D5667",
+   "stable_id": "237d752e29f2c085314cbc6e1deedefe",
+   "cell": "gg-two_loop_born-0",
+   "batch": "A",
+   "factors_in_line_order": [
+    "T13",
+    "T02"
+   ],
+   "status": "release with label",
+   "dashboard_status": "complete-with-label",
+   "dashboard_status_before": "not_started",
+   "labels": [
+    "two-route-only at eps^0, eps^1",
+    "graph orders eps^0, eps^1 rest on the producer's routes A and B only (both use the producer's numerator and assembly); library D1 covers graph orders <= eps^-1; no independent value"
+   ],
+   "labels_by_event": {},
+   "independent_sample": false,
+   "review_basis": [],
+   "review_check": null,
+   "independent_support_per_factor": {
+    "T13": "none (two routes only)",
+    "T02": "D2,D3"
+   }
+  },
+  {
+   "graph": "D5669",
+   "stable_id": "3125263c482348531f1f9deb412d07b8",
+   "cell": "gg-two_loop_born-0",
+   "batch": "A",
+   "factors_in_line_order": [
+    "T08",
+    "T02"
+   ],
+   "status": "release",
+   "dashboard_status": "complete",
+   "dashboard_status_before": "not_started",
+   "labels": [],
+   "labels_by_event": {},
+   "independent_sample": false,
+   "review_basis": [],
+   "review_check": null,
+   "independent_support_per_factor": {
+    "T08": "D2",
+    "T02": "D2,D3"
+   }
+  },
+  {
+   "graph": "D5670",
+   "stable_id": "0ad39c54b21ae7ad7e1593d71ff03fea",
+   "cell": "gg-two_loop_born-0",
+   "batch": "A",
+   "factors_in_line_order": [
+    "T06",
+    "T02"
+   ],
+   "status": "release",
+   "dashboard_status": "complete",
+   "dashboard_status_before": "not_started",
+   "labels": [],
+   "labels_by_event": {},
+   "independent_sample": false,
+   "review_basis": [],
+   "review_check": null,
+   "independent_support_per_factor": {
+    "T06": "D2",
+    "T02": "D2,D3"
+   }
+  },
+  {
+   "graph": "D5671",
+   "stable_id": "4f8d9c2a2f11435bb9de647f821c1e30",
+   "cell": "gg-two_loop_born-0",
+   "batch": "A",
+   "factors_in_line_order": [
+    "T08",
+    "T24"
+   ],
+   "status": "release with label",
+   "dashboard_status": "complete-with-label",
+   "dashboard_status_before": "not_started",
+   "labels": [
+    "two-route-only at eps^0, eps^1",
+    "graph orders eps^0, eps^1 rest on the producer's routes A and B only (both use the producer's numerator and assembly); library D1 covers graph orders <= eps^-1; no independent value"
+   ],
+   "labels_by_event": {},
+   "independent_sample": false,
+   "review_basis": [],
+   "review_check": null,
+   "independent_support_per_factor": {
+    "T08": "D2",
+    "T24": "none (two routes only)"
+   }
+  },
+  {
+   "graph": "D4925",
+   "stable_id": "fc1d393fb58d377df7550692fa904fee",
+   "cell": "gg-two_loop_born-0",
+   "batch": "A2",
+   "factors_in_line_order": [
+    "T15",
+    "T34"
+   ],
+   "status": "release",
+   "dashboard_status": "complete",
+   "dashboard_status_before": "not_started",
+   "labels": [],
+   "labels_by_event": {},
+   "independent_sample": false,
+   "review_basis": [],
+   "review_check": null,
+   "independent_support_per_factor": null
+  },
+  {
+   "graph": "D4926",
+   "stable_id": "10f33d2687d25ec511bb2747a2d3ca1a",
+   "cell": "gg-two_loop_born-0",
+   "batch": "A2",
+   "factors_in_line_order": [
+    "T36",
+    "T14"
+   ],
+   "status": "release with label",
+   "dashboard_status": "complete-with-label",
+   "dashboard_status_before": "not_started",
+   "labels": [
+    "archived: u inflated by route-B box non-convergence",
+    "archived: u inflated by the producer's route-B box non-convergence (max|A-B|/max|f| = 1.45e-06); central value supported by route A vs NinjaRS at factor eps^0; no non-route-B support at graph eps^0, eps^1"
+   ],
+   "labels_by_event": {
+    "archived": [
+     "u inflated by route-B box non-convergence",
+     "u inflated by the producer's route-B box non-convergence (max|A-B|/max|f| = 1.45e-06); central value supported by route A vs NinjaRS at factor eps^0; no non-route-B support at graph eps^0, eps^1"
+    ]
+   },
+   "independent_sample": false,
+   "review_basis": [],
+   "review_check": null,
+   "independent_support_per_factor": null
+  },
+  {
+   "graph": "D4929",
+   "stable_id": "1abc9fbb51efce15d86ddbc757b4a556",
+   "cell": "gg-two_loop_born-0",
+   "batch": "A2",
+   "factors_in_line_order": [
+    "T15",
+    "T33"
+   ],
+   "status": "release with label",
+   "dashboard_status": "complete-with-label",
+   "dashboard_status_before": "not_started",
+   "labels": [
+    "1TeV: u inflated by route-B box non-convergence",
+    "1TeV: u inflated by the producer's route-B box non-convergence (max|A-B|/max|f| = 1.13e-04); central value supported by route A vs NinjaRS at factor eps^0; no non-route-B support at graph eps^0, eps^1"
+   ],
+   "labels_by_event": {
+    "1TeV": [
+     "u inflated by route-B box non-convergence",
+     "u inflated by the producer's route-B box non-convergence (max|A-B|/max|f| = 1.13e-04); central value supported by route A vs NinjaRS at factor eps^0; no non-route-B support at graph eps^0, eps^1"
+    ]
+   },
+   "independent_sample": false,
+   "review_basis": [],
+   "review_check": null,
+   "independent_support_per_factor": null
+  },
+  {
+   "graph": "D4931",
+   "stable_id": "5f0be40ad1c8a7996cf674d289cc8e86",
+   "cell": "gg-two_loop_born-0",
+   "batch": "A2",
+   "factors_in_line_order": [
+    "T54",
+    "T04"
+   ],
+   "status": "release with label",
+   "dashboard_status": "complete-with-label",
+   "dashboard_status_before": "not_started",
+   "labels": [
+    "archived: u inflated by route-B box non-convergence",
+    "archived: u inflated by the producer's route-B box non-convergence (max|A-B|/max|f| = 1.17e-07); central value supported by route A vs NinjaRS at factor eps^0; no non-route-B support at graph eps^0, eps^1"
+   ],
+   "labels_by_event": {
+    "archived": [
+     "u inflated by route-B box non-convergence",
+     "u inflated by the producer's route-B box non-convergence (max|A-B|/max|f| = 1.17e-07); central value supported by route A vs NinjaRS at factor eps^0; no non-route-B support at graph eps^0, eps^1"
+    ]
+   },
+   "independent_sample": false,
+   "review_basis": [],
+   "review_check": null,
+   "independent_support_per_factor": null
+  },
+  {
+   "graph": "D4950",
+   "stable_id": "c8e45cc94e29e3877593f8e12de68bb4",
+   "cell": "gg-two_loop_born-0",
+   "batch": "A2",
+   "factors_in_line_order": [
+    "T32",
+    "T16"
+   ],
+   "status": "release with label",
+   "dashboard_status": "complete-with-label",
+   "dashboard_status_before": "not_started",
+   "labels": [
+    "1TeV: u inflated by route-B box non-convergence",
+    "1TeV: u inflated by the producer's route-B box non-convergence (max|A-B|/max|f| = 2.34e-03); central value supported by route A vs NinjaRS at factor eps^0 and by this review at all orders (|mine - A| + 3 e_mine <= 1.1e-7 of the block maximum)"
+   ],
+   "labels_by_event": {
+    "1TeV": [
+     "u inflated by route-B box non-convergence",
+     "u inflated by the producer's route-B box non-convergence (max|A-B|/max|f| = 2.34e-03); central value supported by route A vs NinjaRS at factor eps^0 and by this review at all orders (|mine - A| + 3 e_mine <= 1.1e-7 of the block maximum)"
+    ]
+   },
+   "independent_sample": true,
+   "review_basis": [
+    "independent value from this review at all orders, both events, pass"
+   ],
+   "review_check": {
+    "archived": {
+     "pass_": true,
+     "max_abs_diff_over_G": 2.276239474329911e-10,
+     "max_e_mine_over_G": 7.882433410503915e-10,
+     "max_u_DD_over_G": 2.3091539288404913e-07
+    },
+    "1TeV": {
+     "pass_": true,
+     "max_abs_diff_over_G": 9.237882302060999e-10,
+     "max_e_mine_over_G": 3.3318449673402725e-10,
+     "max_u_DD_over_G": 0.011213900169320314
+    }
+   },
+   "independent_support_per_factor": null
+  },
+  {
+   "graph": "D4953",
+   "stable_id": "5b3e245a699b47adade72ef9d3f25372",
+   "cell": "gg-two_loop_born-0",
+   "batch": "A2",
+   "factors_in_line_order": [
+    "T13",
+    "T38"
+   ],
+   "status": "release",
+   "dashboard_status": "complete",
+   "dashboard_status_before": "not_started",
+   "labels": [],
+   "labels_by_event": {},
+   "independent_sample": false,
+   "review_basis": [],
+   "review_check": null,
+   "independent_support_per_factor": null
+  },
+  {
+   "graph": "D4954",
+   "stable_id": "62c4f225572012c3cbd42a6327d9c8e0",
+   "cell": "gg-two_loop_born-0",
+   "batch": "A2",
+   "factors_in_line_order": [
+    "T13",
+    "T37"
+   ],
+   "status": "release",
+   "dashboard_status": "complete",
+   "dashboard_status_before": "not_started",
+   "labels": [],
+   "labels_by_event": {},
+   "independent_sample": false,
+   "review_basis": [],
+   "review_check": null,
+   "independent_support_per_factor": null
+  },
+  {
+   "graph": "D4957",
+   "stable_id": "c4947d2e111624d55f1be6f26ade50be",
+   "cell": "gg-two_loop_born-0",
+   "batch": "A2",
+   "factors_in_line_order": [
+    "T53",
+    "T04"
+   ],
+   "status": "release with label",
+   "dashboard_status": "complete-with-label",
+   "dashboard_status_before": "not_started",
+   "labels": [
+    "1TeV: u inflated by route-B box non-convergence",
+    "1TeV: u inflated by the producer's route-B box non-convergence (max|A-B|/max|f| = 1.18e-04); central value supported by route A vs NinjaRS at factor eps^0 and by this review at all orders (|mine - A| + 3 e_mine <= 1.1e-7 of the block maximum)"
+   ],
+   "labels_by_event": {
+    "1TeV": [
+     "u inflated by route-B box non-convergence",
+     "u inflated by the producer's route-B box non-convergence (max|A-B|/max|f| = 1.18e-04); central value supported by route A vs NinjaRS at factor eps^0 and by this review at all orders (|mine - A| + 3 e_mine <= 1.1e-7 of the block maximum)"
+    ]
+   },
+   "independent_sample": true,
+   "review_basis": [
+    "independent value from this review at all orders, both events, pass"
+   ],
+   "review_check": {
+    "archived": {
+     "pass_": true,
+     "max_abs_diff_over_G": 7.343834607604982e-10,
+     "max_e_mine_over_G": 2.1924601345414479e-10,
+     "max_u_DD_over_G": 2.339966059401978e-08
+    },
+    "1TeV": {
+     "pass_": true,
+     "max_abs_diff_over_G": 3.661823691137136e-09,
+     "max_e_mine_over_G": 4.3617332203762756e-10,
+     "max_u_DD_over_G": 0.0004084344108220545
+    }
+   },
+   "independent_support_per_factor": null
+  },
+  {
+   "graph": "D4976",
+   "stable_id": "59bff0c104db4337bbbf97e9c117b1f4",
+   "cell": "gg-two_loop_born-0",
+   "batch": "A2",
+   "factors_in_line_order": [
+    "T31",
+    "T16"
+   ],
+   "status": "release",
+   "dashboard_status": "complete",
+   "dashboard_status_before": "not_started",
+   "labels": [],
+   "labels_by_event": {},
+   "independent_sample": false,
+   "review_basis": [],
+   "review_check": null,
+   "independent_support_per_factor": null
+  },
+  {
+   "graph": "D4978",
+   "stable_id": "d87d7bdb74cead8d84b4df0cc68a6842",
+   "cell": "gg-two_loop_born-0",
+   "batch": "A2",
+   "factors_in_line_order": [
+    "T03",
+    "T56"
+   ],
+   "status": "release with label",
+   "dashboard_status": "complete-with-label",
+   "dashboard_status_before": "not_started",
+   "labels": [
+    "1TeV: u inflated by route-B box non-convergence",
+    "1TeV: u inflated by the producer's route-B box non-convergence (max|A-B|/max|f| = 1.16e-03); central value supported by route A vs NinjaRS at factor eps^0 and by this review at all orders (|mine - A| + 3 e_mine <= 1.1e-7 of the block maximum)"
+   ],
+   "labels_by_event": {
+    "1TeV": [
+     "u inflated by route-B box non-convergence",
+     "u inflated by the producer's route-B box non-convergence (max|A-B|/max|f| = 1.16e-03); central value supported by route A vs NinjaRS at factor eps^0 and by this review at all orders (|mine - A| + 3 e_mine <= 1.1e-7 of the block maximum)"
+    ]
+   },
+   "independent_sample": true,
+   "review_basis": [
+    "independent value from this review at all orders, both events, pass"
+   ],
+   "review_check": {
+    "archived": {
+     "pass_": true,
+     "max_abs_diff_over_G": 1.2202092314473435e-09,
+     "max_e_mine_over_G": 5.088868366721859e-10,
+     "max_u_DD_over_G": 1.7669434343596693e-10
+    },
+    "1TeV": {
+     "pass_": true,
+     "max_abs_diff_over_G": 3.1264966301224575e-09,
+     "max_e_mine_over_G": 2.705365582461262e-10,
+     "max_u_DD_over_G": 0.007338114298958237
+    }
+   },
+   "independent_support_per_factor": null
+  },
+  {
+   "graph": "D4981",
+   "stable_id": "17d9ca0365a157531223e868197a2000",
+   "cell": "gg-two_loop_born-0",
+   "batch": "A2",
+   "factors_in_line_order": [
+    "T03",
+    "T55"
+   ],
+   "status": "release with label",
+   "dashboard_status": "complete-with-label",
+   "dashboard_status_before": "not_started",
+   "labels": [
+    "archived: u inflated by route-B box non-convergence",
+    "archived: u inflated by the producer's route-B box non-convergence (max|A-B|/max|f| = 7.78e-03); central value supported by route A vs NinjaRS at factor eps^0 and by this review at all orders (|mine - A| + 3 e_mine <= 1.1e-7 of the block maximum)"
+   ],
+   "labels_by_event": {
+    "archived": [
+     "u inflated by route-B box non-convergence",
+     "u inflated by the producer's route-B box non-convergence (max|A-B|/max|f| = 7.78e-03); central value supported by route A vs NinjaRS at factor eps^0 and by this review at all orders (|mine - A| + 3 e_mine <= 1.1e-7 of the block maximum)"
+    ]
+   },
+   "independent_sample": true,
+   "review_basis": [
+    "independent value from this review at all orders, both events, pass"
+   ],
+   "review_check": {
+    "archived": {
+     "pass_": true,
+     "max_abs_diff_over_G": 2.750797496758006e-10,
+     "max_e_mine_over_G": 4.026986231504204e-10,
+     "max_u_DD_over_G": 0.048856246127786086
+    },
+    "1TeV": {
+     "pass_": true,
+     "max_abs_diff_over_G": 1.8178968859100132e-10,
+     "max_e_mine_over_G": 1.7736559097262833e-11,
+     "max_u_DD_over_G": 5.207692241617933e-07
+    }
+   },
+   "independent_support_per_factor": null
+  },
+  {
+   "graph": "D4982",
+   "stable_id": "7610cd52a5cc9113012dea425cf87ae8",
+   "cell": "gg-two_loop_born-0",
+   "batch": "A2",
+   "factors_in_line_order": [
+    "T35",
+    "T14"
+   ],
+   "status": "release",
+   "dashboard_status": "complete",
+   "dashboard_status_before": "not_started",
+   "labels": [],
+   "labels_by_event": {},
+   "independent_sample": false,
+   "review_basis": [],
+   "review_check": null,
+   "independent_support_per_factor": null
+  },
+  {
+   "graph": "D5026",
+   "stable_id": "ba7199fb1a6e7ab53b4c0a4e9f9eb9da",
+   "cell": "gg-two_loop_born-0",
+   "batch": "A2",
+   "factors_in_line_order": [
+    "T08",
+    "T34"
+   ],
+   "status": "release",
+   "dashboard_status": "complete",
+   "dashboard_status_before": "not_started",
+   "labels": [],
+   "labels_by_event": {},
+   "independent_sample": true,
+   "review_basis": [
+    "independent value from this review at all orders, both events, pass"
+   ],
+   "review_check": {
+    "archived": {
+     "pass_": true,
+     "max_abs_diff_over_G": 3.4688107702843273e-11,
+     "max_e_mine_over_G": 1.3797078250127924e-12,
+     "max_u_DD_over_G": 7.978782304246006e-13
+    },
+    "1TeV": {
+     "pass_": true,
+     "max_abs_diff_over_G": 4.5720768704394333e-10,
+     "max_e_mine_over_G": 1.780940312658962e-11,
+     "max_u_DD_over_G": 1.0536743232528418e-11
+    }
+   },
+   "independent_support_per_factor": null
+  },
+  {
+   "graph": "D5029",
+   "stable_id": "28bc26fcbf388aa5ff1c4e59dbadec9e",
+   "cell": "gg-two_loop_born-0",
+   "batch": "A2",
+   "factors_in_line_order": [
+    "T08",
+    "T33"
+   ],
+   "status": "release with label",
+   "dashboard_status": "complete-with-label",
+   "dashboard_status_before": "not_started",
+   "labels": [
+    "1TeV: u inflated by route-B box non-convergence",
+    "1TeV: u inflated by the producer's route-B box non-convergence (max|A-B|/max|f| = 4.97e-05); central value supported by route A vs NinjaRS at factor eps^0; no non-route-B support at graph eps^0, eps^1"
+   ],
+   "labels_by_event": {
+    "1TeV": [
+     "u inflated by route-B box non-convergence",
+     "u inflated by the producer's route-B box non-convergence (max|A-B|/max|f| = 4.97e-05); central value supported by route A vs NinjaRS at factor eps^0; no non-route-B support at graph eps^0, eps^1"
+    ]
+   },
+   "independent_sample": false,
+   "review_basis": [],
+   "review_check": null,
+   "independent_support_per_factor": null
+  },
+  {
+   "graph": "D5102",
+   "stable_id": "7837290a2f7db2b95f65658daac31412",
+   "cell": "gg-two_loop_born-0",
+   "batch": "A2",
+   "factors_in_line_order": [
+    "T06",
+    "T38"
+   ],
+   "status": "release",
+   "dashboard_status": "complete",
+   "dashboard_status_before": "not_started",
+   "labels": [],
+   "labels_by_event": {},
+   "independent_sample": false,
+   "review_basis": [],
+   "review_check": null,
+   "independent_support_per_factor": null
+  },
+  {
+   "graph": "D5104",
+   "stable_id": "8ec848c66b073885c900488a9ff01ec6",
+   "cell": "gg-two_loop_born-0",
+   "batch": "A2",
+   "factors_in_line_order": [
+    "T06",
+    "T37"
+   ],
+   "status": "release",
+   "dashboard_status": "complete",
+   "dashboard_status_before": "not_started",
+   "labels": [],
+   "labels_by_event": {},
+   "independent_sample": false,
+   "review_basis": [],
+   "review_check": null,
+   "independent_support_per_factor": null
+  },
+  {
+   "graph": "D5176",
+   "stable_id": "9186ae81a3bc3cdd4022fc90f465f172",
+   "cell": "gg-two_loop_born-0",
+   "batch": "A2",
+   "factors_in_line_order": [
+    "T01",
+    "T56"
+   ],
+   "status": "release with label",
+   "dashboard_status": "complete-with-label",
+   "dashboard_status_before": "not_started",
+   "labels": [
+    "1TeV: u inflated by route-B box non-convergence",
+    "1TeV: u inflated by the producer's route-B box non-convergence (max|A-B|/max|f| = 3.61e-04); central value supported by route A vs NinjaRS at factor eps^0; no non-route-B support at graph eps^0, eps^1"
+   ],
+   "labels_by_event": {
+    "1TeV": [
+     "u inflated by route-B box non-convergence",
+     "u inflated by the producer's route-B box non-convergence (max|A-B|/max|f| = 3.61e-04); central value supported by route A vs NinjaRS at factor eps^0; no non-route-B support at graph eps^0, eps^1"
+    ]
+   },
+   "independent_sample": false,
+   "review_basis": [],
+   "review_check": null,
+   "independent_support_per_factor": null
+  },
+  {
+   "graph": "D5179",
+   "stable_id": "6a4930985edc2c3933ffeb156e418e46",
+   "cell": "gg-two_loop_born-0",
+   "batch": "A2",
+   "factors_in_line_order": [
+    "T01",
+    "T55"
+   ],
+   "status": "release with label",
+   "dashboard_status": "complete-with-label",
+   "dashboard_status_before": "not_started",
+   "labels": [
+    "archived: u inflated by route-B box non-convergence",
+    "archived: u inflated by the producer's route-B box non-convergence (max|A-B|/max|f| = 9.72e-03); central value supported by route A vs NinjaRS at factor eps^0 and by this review at all orders (|mine - A| + 3 e_mine <= 1.1e-7 of the block maximum)"
+   ],
+   "labels_by_event": {
+    "archived": [
+     "u inflated by route-B box non-convergence",
+     "u inflated by the producer's route-B box non-convergence (max|A-B|/max|f| = 9.72e-03); central value supported by route A vs NinjaRS at factor eps^0 and by this review at all orders (|mine - A| + 3 e_mine <= 1.1e-7 of the block maximum)"
+    ]
+   },
+   "independent_sample": true,
+   "review_basis": [
+    "independent value from this review at all orders, both events, pass"
+   ],
+   "review_check": {
+    "archived": {
+     "pass_": true,
+     "max_abs_diff_over_G": 2.1596282321530258e-10,
+     "max_e_mine_over_G": 3.997834203636356e-10,
+     "max_u_DD_over_G": 0.052344540406968294
+    },
+    "1TeV": {
+     "pass_": true,
+     "max_abs_diff_over_G": 4.475925664234868e-11,
+     "max_e_mine_over_G": 1.3333449848316802e-11,
+     "max_u_DD_over_G": 2.2535058839504572e-07
+    }
+   },
+   "independent_support_per_factor": null
+  },
+  {
+   "graph": "D5318",
+   "stable_id": "8a24936a059b537759e56a0058d404fc",
+   "cell": "gg-two_loop_born-0",
+   "batch": "A2",
+   "factors_in_line_order": [
+    "T32",
+    "T07"
+   ],
+   "status": "release with label",
+   "dashboard_status": "complete-with-label",
+   "dashboard_status_before": "not_started",
+   "labels": [
+    "1TeV: u inflated by route-B box non-convergence",
+    "1TeV: u inflated by the producer's route-B box non-convergence (max|A-B|/max|f| = 1.46e-03); central value supported by route A vs NinjaRS at factor eps^0 and by this review at all orders (|mine - A| + 3 e_mine <= 1.1e-7 of the block maximum)"
+   ],
+   "labels_by_event": {
+    "1TeV": [
+     "u inflated by route-B box non-convergence",
+     "u inflated by the producer's route-B box non-convergence (max|A-B|/max|f| = 1.46e-03); central value supported by route A vs NinjaRS at factor eps^0 and by this review at all orders (|mine - A| + 3 e_mine <= 1.1e-7 of the block maximum)"
+    ]
+   },
+   "independent_sample": true,
+   "review_basis": [
+    "independent value from this review at all orders, both events, pass"
+   ],
+   "review_check": {
+    "archived": {
+     "pass_": true,
+     "max_abs_diff_over_G": 8.691737992292969e-10,
+     "max_e_mine_over_G": 6.800644067408863e-11,
+     "max_u_DD_over_G": 2.433541346841645e-08
+    },
+    "1TeV": {
+     "pass_": true,
+     "max_abs_diff_over_G": 3.3217250606092373e-09,
+     "max_e_mine_over_G": 2.55277116477018e-10,
+     "max_u_DD_over_G": 0.007783722550788437
+    }
+   },
+   "independent_support_per_factor": null
+  },
+  {
+   "graph": "D5321",
+   "stable_id": "93f2aafd2a06c5ffe2e16d0326861714",
+   "cell": "gg-two_loop_born-0",
+   "batch": "A2",
+   "factors_in_line_order": [
+    "T31",
+    "T07"
+   ],
+   "status": "release",
+   "dashboard_status": "complete",
+   "dashboard_status_before": "not_started",
+   "labels": [],
+   "labels_by_event": {},
+   "independent_sample": false,
+   "review_basis": [],
+   "review_check": null,
+   "independent_support_per_factor": null
+  },
+  {
+   "graph": "D5439",
+   "stable_id": "35afddbe0b08e3f74cc6cd1cf8eb6758",
+   "cell": "gg-two_loop_born-0",
+   "batch": "A2",
+   "factors_in_line_order": [
+    "T36",
+    "T05"
+   ],
+   "status": "release with label",
+   "dashboard_status": "complete-with-label",
+   "dashboard_status_before": "not_started",
+   "labels": [
+    "archived: u inflated by route-B box non-convergence",
+    "archived: u inflated by the producer's route-B box non-convergence (max|A-B|/max|f| = 6.06e-08); central value supported by route A vs NinjaRS at factor eps^0; no non-route-B support at graph eps^0, eps^1"
+   ],
+   "labels_by_event": {
+    "archived": [
+     "u inflated by route-B box non-convergence",
+     "u inflated by the producer's route-B box non-convergence (max|A-B|/max|f| = 6.06e-08); central value supported by route A vs NinjaRS at factor eps^0; no non-route-B support at graph eps^0, eps^1"
+    ]
+   },
+   "independent_sample": false,
+   "review_basis": [],
+   "review_check": null,
+   "independent_support_per_factor": null
+  },
+  {
+   "graph": "D5443",
+   "stable_id": "55378e1556951501627983f43625a966",
+   "cell": "gg-two_loop_born-0",
+   "batch": "A2",
+   "factors_in_line_order": [
+    "T35",
+    "T05"
+   ],
+   "status": "release",
+   "dashboard_status": "complete",
+   "dashboard_status_before": "not_started",
+   "labels": [],
+   "labels_by_event": {},
+   "independent_sample": false,
+   "review_basis": [],
+   "review_check": null,
+   "independent_support_per_factor": null
+  },
+  {
+   "graph": "D5560",
+   "stable_id": "c450db2ac18600df5b0f5b80b8024bf4",
+   "cell": "gg-two_loop_born-0",
+   "batch": "A2",
+   "factors_in_line_order": [
+    "T54",
+    "T02"
+   ],
+   "status": "release with label",
+   "dashboard_status": "complete-with-label",
+   "dashboard_status_before": "not_started",
+   "labels": [
+    "archived: u inflated by route-B box non-convergence",
+    "archived: u inflated by the producer's route-B box non-convergence (max|A-B|/max|f| = 1.11e-07); central value supported by route A vs NinjaRS at factor eps^0; no non-route-B support at graph eps^0, eps^1"
+   ],
+   "labels_by_event": {
+    "archived": [
+     "u inflated by route-B box non-convergence",
+     "u inflated by the producer's route-B box non-convergence (max|A-B|/max|f| = 1.11e-07); central value supported by route A vs NinjaRS at factor eps^0; no non-route-B support at graph eps^0, eps^1"
+    ]
+   },
+   "independent_sample": false,
+   "review_basis": [],
+   "review_check": null,
+   "independent_support_per_factor": null
+  },
+  {
+   "graph": "D5563",
+   "stable_id": "cc0c249e9085889b4b6d7fbd4de9f9b4",
+   "cell": "gg-two_loop_born-0",
+   "batch": "A2",
+   "factors_in_line_order": [
+    "T53",
+    "T02"
+   ],
+   "status": "release with label",
+   "dashboard_status": "complete-with-label",
+   "dashboard_status_before": "not_started",
+   "labels": [
+    "1TeV: u inflated by route-B box non-convergence",
+    "1TeV: u inflated by the producer's route-B box non-convergence (max|A-B|/max|f| = 2.14e-04); central value supported by route A vs NinjaRS at factor eps^0; no non-route-B support at graph eps^0, eps^1"
+   ],
+   "labels_by_event": {
+    "1TeV": [
+     "u inflated by route-B box non-convergence",
+     "u inflated by the producer's route-B box non-convergence (max|A-B|/max|f| = 2.14e-04); central value supported by route A vs NinjaRS at factor eps^0; no non-route-B support at graph eps^0, eps^1"
+    ]
+   },
+   "independent_sample": false,
+   "review_basis": [],
+   "review_check": null,
+   "independent_support_per_factor": null
+  }
+ ],
+ "withheld": {
+  "batch": "A3",
+  "graphs": [
+   "D2903",
+   "D2907",
+   "D2999",
+   "D3005",
+   "D3020",
+   "D3040",
+   "D3045",
+   "D3059",
+   "D3167",
+   "D3171",
+   "D3263",
+   "D3269",
+   "D3284",
+   "D3304",
+   "D3309",
+   "D3323"
+  ],
+  "count": 16,
+  "reason": "the review found an overall sign defect in 8 of the 16 A3 graphs, tied to the orientation of the [gtg] three-gluon vertex; all 16 withheld until the producer locates the cause and re-releases them; no A3 value (producer's or reviewer's) is in this package",
+  "dashboard_status": "stays not_started"
+ },
+ "not_part_of_this_release": {
+  "batch": "B",
+  "count": 78
+ },
+ "stable_ids_source": "dashboard/remaining/gg-two_loop_born-0-items.jsonl at f4d00ab (batch A ids also equal the producer's diagram_id in the values file)"
+}

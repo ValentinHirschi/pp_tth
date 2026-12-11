@@ -1,0 +1,311 @@
+{
+ "schema": "gg-nl0-one-loop-products-stage3-batchA-A2/review/1",
+ "reviewer": "Claude Opus 5.5 (independent account), fresh context",
+ "role": "independent reviewer (not the producer), single-model review acting as release gate",
+ "record": {
+  "name": "gg-nl0-one-loop-products-stage3-batchA-A2-independent.json",
+  "sha256": "fa52e8ce0a6e8f21803e39dfb3e15d96c98642a3bd7011cc31c1a4678ae0b20c",
+  "written_utc": "2026-12-11T03:13:57Z",
+  "body_sha256": "d78495802db6fcdad181b341647f36b408792fa0a7662f27b6536f55d65a2153"
+ },
+ "subjects": {
+  "batchA": {
+   "name": "gg-nl0-one-loop-products-stage3-batchA.json",
+   "sha256": "2dc7d34ba25c57e98cf5940191c341dc092f5fc430dcad8fb128bd3302fed96c"
+  },
+  "batchA-supplement": {
+   "name": "gg-nl0-one-loop-products-stage3-batchA-supplement.json",
+   "sha256": "f8ec4337ac3622e38e4db565672b8d073893cfa50af8bb275f28f3eb4c34dd7b"
+  },
+  "batchA2": {
+   "name": "gg-nl0-one-loop-products-stage3-batchA2.json",
+   "sha256": "154444d21eea5281b73f37b040af36cd78b713f7ec52a1ac5f6d1119b4c23ea8"
+  },
+  "batchA3": {
+   "name": "gg-nl0-one-loop-products-stage3-batchA3.json",
+   "sha256": "9be78053eb40a9375579be91076106f87d99899bc7eb6cee6951102a4c61624d"
+  },
+  "batchA2-supplement": {
+   "name": "gg-nl0-one-loop-products-stage3-batchA2-supplement.json",
+   "sha256": "fdbf481cebbfaa2e7503eb3033d4eff77e74a68708fca8ee5519c8a920478c4d"
+  }
+ },
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "blocking for A3",
+   "finding": "blocking for A3 only: 8 of 16 A3 graphs have the wrong overall sign in the producer's values (tied to the [gtg] vertex orientation); no A or A2 factor has a [gtg] vertex and every sampled A/A2 graph agrees in sign; A3 is withheld"
+  },
+  {
+   "id": "F2",
+   "severity": "disclosure",
+   "finding": "the five subject records cite files that changed after the records were written: 5-8 per record, all in the producer's directory (src/make_batch.py, src/rb3_run.py, srcA/ra3_run.py, src/a3_prep.py, src/olm_call.py, out/L/summary-archived-L.json, logs/costs.jsonl, logs/EVENTS.log), modified 02:45Z-02:59Z on 2026-12-11 by the producer's batch-B work. The release values files are unchanged. out/L/summary-archived-L.json (cited by four records as library support) no longer has the cited hash."
+  },
+  {
+   "id": "F3",
+   "severity": "label",
+   "finding": "A2 u is honest but inflated by route-B box non-convergence for 14 graph/event pairs (up to 1.27 of the block maximum). The A2 supplement localises the failure to route B's box integration (its scalar boxes miss oneloopmaster exactly there) but adds no route-A support beyond factor eps^0. My values bound |A - truth| at <= 1.1e-7 of the block maximum for the 6 large-u pairs in my sample, at all orders."
+  },
+  {
+   "id": "F4",
+   "severity": "limitation",
+   "finding": "No control N1-N7 (nor A3 N1/N2/N4/P4) flips a ggg orientation or otherwise tests an overall sign, so the controls passed while F1 stood."
+  }
+ ],
+ "verdicts": {
+  "C1": {
+   "verdict": "PASS",
+   "detail": "A 84, A2 24, A3 16, B 78: disjoint, 202 total; all 108 A/A2 graphs parse to two top-line loops matching their labels (kinds, externals, family invariants); no invariant key carries two labels; A3 = exactly the 16 graphs with T19-T22; B = 78, each with a lead eps^-2 factor (the producer batch-B criterion); no graph eligible for A/A2/A3 is left in B. Shared factors with q qbar (T01-T04, T39, T40, T43, T44) are exactly the factors that depend on p1, p2 only via p1 + p2; cited q qbar record hashes match."
+  },
+  "C2": {
+   "verdict": "FAIL (A3: D3304 at both events); PASS for A (10 graphs) and A2 (7 graphs) and A3 D2907, D3269",
+   "calibrations": {
+    "born": "<= 4.1e-15 relative at both events and both references (threshold 1e-10)",
+    "scalars": "40 B0/C0/D0 vs oneloopmaster <= 1.27e-11 (eps^0), poles <= 5.6e-14 (threshold 1e-7); collinear C0 (T19, T21, T22, both events) <= 6.3e-15 at eps^-1 and eps^0, including T21 at 1TeV where the producer's route P missed (2.9e-10)"
+   },
+   "max_abs_diff_over_G": {
+    "A": 1.7737722936036052e-10,
+    "A2": 3.661823691137136e-09,
+    "A3_unflipped": 2.4732640101934028e-09
+   },
+   "orders_beyond_library": "all comparisons include graph eps^0, eps^1 (factor eps^1, eps^2 for boxes and collinear triangles); all pass for A, A2 and the unflipped A3 graphs"
+  },
+  "C3": {
+   "verdict": "u honest (PASS) for A, A2 and unflipped A3; for the 8 flipped A3 graphs u does not cover the error (F1). Tighter u for A2: supported at graph eps^-4..eps^-2; not resolved by this review at eps^-1..eps^1 (pre-registered rule: my e_mine exceeds 10 u' there); contradicted nowhere.",
+   "honesty": {
+    "A": {
+     "n_entries": 1280,
+     "frac_diff_le_u_plus_e_mine": 1.0,
+     "frac_within_T": 1.0
+    },
+    "A2": {
+     "n_entries": 672,
+     "frac_diff_le_u_plus_e_mine": 1.0,
+     "frac_within_T": 1.0
+    },
+    "A3": {
+     "n_entries": 384,
+     "frac_diff_le_u_plus_e_mine": 1.0,
+     "frac_within_T": 1.0
+    }
+   },
+   "uprime_rule": "u' = max(2 a_A, 1e-12 G) (route A + library, no |A - B| term)",
+   "uprime_per_order": {
+    "A2": {
+     "-4": {
+      "n": 224,
+      "n_cover": 224,
+      "n_resolvable": 224,
+      "worst_emine_over_uprime": 0.0,
+      "worst_diff_over_uprime": 0.0,
+      "verdict": "supported"
+     },
+     "-3": {
+      "n": 224,
+      "n_cover": 224,
+      "n_resolvable": 224,
+      "worst_emine_over_uprime": 0.0,
+      "worst_diff_over_uprime": 0.0,
+      "verdict": "supported"
+     },
+     "-2": {
+      "n": 224,
+      "n_cover": 224,
+      "n_resolvable": 224,
+      "worst_emine_over_uprime": 0.0,
+      "worst_diff_over_uprime": 0.0,
+      "verdict": "supported"
+     },
+     "-1": {
+      "n": 224,
+      "n_cover": 224,
+      "n_resolvable": 200,
+      "worst_emine_over_uprime": 18.218619200748766,
+      "worst_diff_over_uprime": 1.1524138800104016,
+      "verdict": "not resolved by this review"
+     },
+     "0": {
+      "n": 224,
+      "n_cover": 224,
+      "n_resolvable": 172,
+      "worst_emine_over_uprime": 707.0429497497784,
+      "worst_diff_over_uprime": 50.14829489088237,
+      "verdict": "not resolved by this review"
+     },
+     "1": {
+      "n": 224,
+      "n_cover": 224,
+      "n_resolvable": 120,
+      "worst_emine_over_uprime": 3224.6045199257583,
+      "worst_diff_over_uprime": 247.89196267797558,
+      "verdict": "not resolved by this review"
+     }
+    },
+    "A": {
+     "-4": {
+      "n": 320,
+      "n_cover": 320,
+      "n_resolvable": 320,
+      "worst_emine_over_uprime": 0.0,
+      "worst_diff_over_uprime": 0.0,
+      "verdict": "supported"
+     },
+     "-3": {
+      "n": 320,
+      "n_cover": 320,
+      "n_resolvable": 320,
+      "worst_emine_over_uprime": 0.0,
+      "worst_diff_over_uprime": 0.0,
+      "verdict": "supported"
+     },
+     "-2": {
+      "n": 320,
+      "n_cover": 320,
+      "n_resolvable": 320,
+      "worst_emine_over_uprime": 0.0107456120039178,
+      "worst_diff_over_uprime": 0.06575237305147086,
+      "verdict": "supported"
+     },
+     "-1": {
+      "n": 320,
+      "n_cover": 320,
+      "n_resolvable": 320,
+      "worst_emine_over_uprime": 0.07724005380480581,
+      "worst_diff_over_uprime": 0.22820256502796668,
+      "verdict": "supported"
+     },
+     "0": {
+      "n": 320,
+      "n_cover": 320,
+      "n_resolvable": 320,
+      "worst_emine_over_uprime": 3.271482822750082,
+      "worst_diff_over_uprime": 1.3420236658814357,
+      "verdict": "supported"
+     },
+     "1": {
+      "n": 320,
+      "n_cover": 320,
+      "n_resolvable": 312,
+      "worst_emine_over_uprime": 34.76026078099131,
+      "worst_diff_over_uprime": 1.5311959910571276,
+      "verdict": "not resolved by this review"
+     }
+    },
+    "A3": {
+     "-4": {
+      "n": 64,
+      "n_cover": 64,
+      "n_resolvable": 64,
+      "worst_emine_over_uprime": 0.0,
+      "worst_diff_over_uprime": 3.3634740568523476e-06,
+      "verdict": "supported"
+     },
+     "-3": {
+      "n": 64,
+      "n_cover": 64,
+      "n_resolvable": 64,
+      "worst_emine_over_uprime": 0.0,
+      "worst_diff_over_uprime": 1.367315380641743e-05,
+      "verdict": "supported"
+     },
+     "-2": {
+      "n": 64,
+      "n_cover": 64,
+      "n_resolvable": 64,
+      "worst_emine_over_uprime": 0.0075505203997124045,
+      "worst_diff_over_uprime": 0.4418492181856239,
+      "verdict": "supported"
+     },
+     "-1": {
+      "n": 64,
+      "n_cover": 64,
+      "n_resolvable": 64,
+      "worst_emine_over_uprime": 0.7255698314807961,
+      "worst_diff_over_uprime": 0.46995683369894037,
+      "verdict": "supported"
+     },
+     "0": {
+      "n": 64,
+      "n_cover": 64,
+      "n_resolvable": 64,
+      "worst_emine_over_uprime": 3.8066561844210565,
+      "worst_diff_over_uprime": 0.8975874051682867,
+      "verdict": "supported"
+     },
+     "1": {
+      "n": 64,
+      "n_cover": 64,
+      "n_resolvable": 64,
+      "worst_emine_over_uprime": 8.317376723693007,
+      "worst_diff_over_uprime": 1.9103604722651912,
+      "verdict": "supported"
+     }
+    }
+   },
+   "bound_my_evidence_supports": {
+    "A2_max_over_block_max": 1.0528221897251022e-07,
+    "A2_DD_u_max_over_block_max": 1.274925943330482,
+    "note": "|mine - A| + 3 e_mine; for the 7 sampled A2 graphs; graph-maximum normalisation ~1e-9"
+   },
+   "answer_A2_supplement": "No change in substance. The supplement shows route B (not route A) misses the scalar library where it missed the tensor library, which supports dropping |A - B| from u for those boxes; it checks route-B scalars only, so route-A support remains NinjaRS at factor eps^0 (<= 2e-9) plus this review's values at all orders for 6 of the 14 large-u graph/event pairs.",
+   "recommended_protocol_change": "Record a protocol change for A2: where route B is shown non-converged against the library, u = max(2 a_A, |A - L| propagated, 1e-12 G) at graph orders fed only by factor orders <= eps^0, and at graph eps^0, eps^1 u = max(that, |A - mine| + 3 e_mine) where this review covers the graph/event; for the 8 uncovered pairs (D4926, D4931, D5439, D5560 archived; D4929, D5029, D5176, D5563 1TeV) keep the current u or obtain a non-route-B value at those orders."
+  },
+  "C4": {
+   "verdict": "PASS with limitation F4",
+   "detail": "N1-N7 mutate what they claim and fail where required. N1 non-triggers (14) are identity cases (same factor twice). The A2 non-triggers (N2 archived D4981; N4 archived D4981, D5179; N4 1TeV D4978) are weak: u is inflated by route-B non-convergence; with u' they would trigger. No defect. A3 controls N1/N2/N4/P4 fail as required. No control tests an overall sign or ggg orientation."
+  },
+  "C5": {
+   "verdict": "PASS with finding F2",
+   "lock": "from file evidence the flock was never taken (licence env file 2026-12-08 23:08, wrapper 23:20, wrapper execs without flock when the licence is set), consistent with the producer's batch-A supplement correction; the breach that stands is a Symbolica-linked run before the present/absent check",
+   "dependency": "no build script reads out/B/discarded (text mention only); central values never use L; no released value depends on the breach run",
+   "post_data_changes": "the post-data changes in the producer logs/EVENTS.log are disclosed in the records; F2 (cited-file drift after writing) is not"
+  },
+  "C6": {
+   "verdict": "PASS",
+   "detail": "events equal the public stage-2 gg fixture (read by my code); exp = exp(2 gamma_E eps) x raw bit-identically on all 124 graphs; mu scaling <= 3.4e-15 of G; Born calibration and C2 agreement confirm normalisation, phase and (except F1) sign",
+   "per_batch": {
+    "A": {
+     "exp_raw": 0,
+     "mu_scaling": 3.350355384456513e-15
+    },
+    "A2": {
+     "exp_raw": 0,
+     "mu_scaling": 1.7834089340276604e-15
+    },
+    "A3": {
+     "exp_raw": 0,
+     "mu_scaling": 5.796351230101602e-16
+    }
+   }
+  }
+ },
+ "release_table_counts": {
+  "A": {
+   "release": 42,
+   "release-with-label": 42
+  },
+  "A2": {
+   "release": 10,
+   "release-with-label": 14
+  },
+  "A3": {
+   "withhold": 16
+  }
+ },
+ "public_package_must_ship": [
+  "A3: nothing until the producer locates the sign defect and re-releases all 16 graphs; the re-release must state the root cause, which code shares it (public routes.py, batch B, stage-2 gg), and agree with this review's values (evidence/graph/<event>/<graph>.json) in sign and within T",
+  "an orientation-independent sign control (e.g. ggg leg relabelling or line reversal through the full assembly) for every graph with a [gtg]-type vertex, before batch B is released",
+  "A2: the 14 large-u graph/event pairs labelled \"u inflated by route-B box non-convergence\", or the recorded protocol change of C3 with its coverage",
+  "independence disclosure: routes A, B, P, B-sub and the NinjaRS D1 check all use the producer's numerator and assembly; graph eps^0, eps^1 of the unsampled two-route A graphs are labelled two-route-only",
+  "provenance: frozen copies of every cited file with the cited sha256, or a re-issued hash list (F2)",
+  "flags: D2721, D2766 (D3 at 1TeV); route P T21 1TeV miss; the lock-breach correction",
+  "this review's independent values (20 graphs x 2 events pre-registered; all 16 A3 graphs x 2 events as a diagnostic) as a supplementary check, with the post-comparison change log"
+ ],
+ "costs_measured": {
+  "cpu_h": 0.5467,
+  "wall_h_sum": 0.5771,
+  "runs": 317,
+  "max_rss_MB": 1608.4,
+  "cap_cpu_h": 10
+ }
+}

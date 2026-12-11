@@ -1,0 +1,135 @@
+{
+ "schema": "gg-nl0-one-loop-products-stage3-batchA-A2/costs/1",
+ "producer": {
+  "batchA": {
+   "by_category": {
+    "batchA": {
+     "runs": 82,
+     "cpu_h": 5.562,
+     "wall_h_sum_of_runs": 5.666,
+     "max_rss_MiB": 188.7,
+     "first_start_utc": "2026-12-10T21:22:28Z",
+     "last_end_utc": "2026-12-10T23:41:53Z",
+     "elapsed_wall_h": 2.324
+    },
+    "diagnostic_under_lock_breach": {
+     "runs": 1,
+     "cpu_h": 0.002,
+     "wall_h_sum_of_runs": 0.002,
+     "max_rss_MiB": 151.7,
+     "first_start_utc": "2026-12-10T22:33:51Z",
+     "last_end_utc": "2026-12-10T22:33:59Z",
+     "elapsed_wall_h": 0.002
+    },
+    "A3_preparation": {
+     "runs": 5,
+     "cpu_h": 0.051,
+     "wall_h_sum_of_runs": 0.053,
+     "max_rss_MiB": 189.7,
+     "first_start_utc": "2026-12-10T22:37:54Z",
+     "last_end_utc": "2026-12-10T23:30:08Z",
+     "elapsed_wall_h": 0.871
+    }
+   },
+   "unlogged_killed_runs_estimate_cpu_h": 2.3,
+   "directory_bytes": 28642610,
+   "limits": "local, <= 4 concurrent single-threaded processes, no cluster jobs, no cargo build"
+  },
+  "batchA-supplement": {
+   "library_factors": {
+    "runs": 4,
+    "cpu_h": 0.667,
+    "wall_h_sum_of_runs": 0.774,
+    "max_rss_MiB": 148.7,
+    "first_start_utc": "2026-12-11T00:56:04Z",
+    "last_end_utc": "2026-12-11T01:47:46Z"
+   },
+   "graph_assembly_L": {
+    "runs": 4,
+    "cpu_h": 0.086,
+    "wall_h_sum_of_runs": 0.088,
+    "max_rss_MiB": 88.1,
+    "first_start_utc": "2026-12-11T02:13:07Z",
+    "last_end_utc": "2026-12-11T02:14:27Z"
+   }
+  },
+  "batchA2": {
+   "A2_all_runs": {
+    "runs": 96,
+    "cpu_h": 9.501,
+    "wall_h_sum_of_runs": 10.645,
+    "max_rss_MiB": 1157.0,
+    "first_start_utc": "2026-12-10T23:47:02Z",
+    "last_end_utc": "2026-12-11T02:14:19Z"
+   },
+   "route_A_factors": {
+    "runs": 16,
+    "cpu_h": 1.237,
+    "wall_h_sum_of_runs": 1.332,
+    "max_rss_MiB": 824.0,
+    "first_start_utc": "2026-12-10T23:47:02Z",
+    "last_end_utc": "2026-12-11T01:59:26Z"
+   },
+   "route_B_factors": {
+    "runs": 51,
+    "cpu_h": 8.178,
+    "wall_h_sum_of_runs": 9.211,
+    "max_rss_MiB": 1157.0,
+    "first_start_utc": "2026-12-10T23:47:02Z",
+    "last_end_utc": "2026-12-11T02:11:43Z"
+   },
+   "library_NinjaRS": {
+    "runs": 2,
+    "cpu_h": 0.071,
+    "wall_h_sum_of_runs": 0.088,
+    "max_rss_MiB": 146.8,
+    "first_start_utc": "2026-12-11T01:06:43Z",
+    "last_end_utc": "2026-12-11T01:36:06Z"
+   },
+   "graphs_and_controls": {
+    "runs": 27,
+    "cpu_h": 0.014,
+    "wall_h_sum_of_runs": 0.015,
+    "max_rss_MiB": 116.8,
+    "first_start_utc": "2026-12-11T02:11:46Z",
+    "last_end_utc": "2026-12-11T02:14:19Z"
+   },
+   "stage3_total_logged": {
+    "runs": 199,
+    "cpu_h": 16.304,
+    "wall_h_sum_of_runs": 17.693,
+    "max_rss_MiB": 1157.0,
+    "first_start_utc": "2026-12-10T21:22:28Z",
+    "last_end_utc": "2026-12-11T02:16:09Z"
+   },
+   "stage3_unlogged_killed_runs_estimate_cpu_h": 2.3,
+   "budget_cpu_h": 55,
+   "note": "cpu from getrusage of each run (children included); wall_h_sum_of_runs adds runs in parallel slots; A2 queue wall 00:55-02:12Z on 7 slots"
+  },
+  "batchA2-supplement": {
+   "own_scalar_runs": {
+    "runs": 4,
+    "cpu_h": 0.357,
+    "wall_h_sum_of_runs": 0.383,
+    "max_rss_MiB": 146.7,
+    "first_start_utc": "2026-12-11T02:21:31Z",
+    "last_end_utc": "2026-12-11T02:44:33Z"
+   },
+   "oneloopmaster_calls": {
+    "runs": 2,
+    "cpu_h": 0.001,
+    "wall_h_sum_of_runs": 0.001,
+    "max_rss_MiB": 275.6,
+    "first_start_utc": "2026-12-11T02:32:13Z",
+    "last_end_utc": "2026-12-11T02:44:34Z"
+   }
+  }
+ },
+ "review": {
+  "cpu_h": 0.5467,
+  "wall_h_sum": 0.5771,
+  "runs": 317,
+  "max_rss_MB": 1608.4,
+  "cap_cpu_h": 10
+ }
+}

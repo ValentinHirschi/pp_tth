@@ -1,0 +1,2163 @@
+{
+ "schema": "gg-nl0-one-loop-products-stage3-batchA-A2/disclosures/1",
+ "independence": {
+  "statement": "routes A, B, P, B-sub and the NinjaRS library check D1 all use the producer's numerator and assembly; none of them can see an error common to that numerator or assembly (such as an overall sign). The independent reviewer's route is independent in numerator, colour, Born and assembly; its pre-registered sample (10 A graphs, 7 A2 graphs, both events) ships as a supplementary check in fixtures/independent-sample.json, with its post-comparison change log.",
+  "routes": {
+   "A": "public engine route, production quadrature (central)",
+   "B": "the producer's own sector decomposition and contour deformation",
+   "S": "exact self-energies (D2)",
+   "D3": "shared q qbar two-route blocks (T01-T04, T39, T40, T43, T44)",
+   "L / D1": "NinjaRS tensor factors through factor eps^0, assembled with the route-B numerator (graph orders <= eps^-1)",
+   "P, B-sub": "used for batch A3 only (not released)"
+  },
+  "two_route_only": "40 batch-A graphs carry 'two-route-only at eps^0, eps^1' (review: graph orders eps^0, eps^1 rest on the producer's routes A and B only)",
+  "sign": "no producer control tests an overall sign (review finding F4); in this package only the 17 independently sampled graphs are checked in sign (verifier check independent_sample)"
+ },
+ "flags": {
+  "D3_at_1TeV": {
+   "graphs": [
+    "D2721",
+    "D2766"
+   ],
+   "statement": "the producer's criterion D3 for the q qbar block T44 missed its threshold at 1 TeV: eps^0 1.4e-10 vs threshold 1.24e-10 (1.1x), eps^1 7.4e-10 vs 3.9e-10 (1.9x); the residual is the producer's route-A quadrature at 1 TeV and is inside u; criterion C passes"
+  },
+  "route_P_T21_1TeV_miss": {
+   "graphs_released_here": [],
+   "statement": "the producer's route P missed its scalar calibration for the collinear factor T21 at 1 TeV (2.9e-10; the review's own collinear C0 agrees with the library to <= 6.3e-15 there); T21 is an A3 factor and route P is used for A3 only, so this touches no released graph (A3-only)"
+  },
+  "lock_breach_and_correction": {
+   "statement": "the batch-A record self-reported taking the Symbolica lock in one 7.7 s diagnostic library call (2026-12-10 22:33:51Z); the batch-A supplement corrected this: the wrapper takes its lock only when no licence is configured and one was, so the lock was not taken. The breach that stands is that a Symbolica-linked binary ran before the required present/absent check. The values of that run were set aside and support nothing; every later library call was gated by a present/absent check.",
+   "review_C5": "from file evidence the flock was never taken (licence env file 2026-12-08 23:08, wrapper 23:20, wrapper execs without flock when the licence is set), consistent with the producer's batch-A supplement correction; the breach that stands is a Symbolica-linked run before the present/absent check",
+   "review_dependency": "no build script reads out/B/discarded (text mention only); central values never use L; no released value depends on the breach run"
+  },
+  "calibration_B2_route_A": "route A vs route S self-energies up to 8.08e-10 > 1e-10 (frozen threshold); the miss stands; D2 at graph level passes",
+  "A2_controls": "N2/N4 did not fail for 3 A2 graph/event cases (D4981 archived; D5179 archived; D4978 1 TeV) because u there is dominated by the route-B box error; N3 not run for boxes; lam03 contour control on 3 boxes, archived only",
+  "A2_library_eps1": "the eps^1 coefficients of A0/B0 were not checked against oneloopmaster (the wheel returns through eps^0 only)",
+  "A2_tighter_u_not_adopted": "the review recommended a protocol change that would tighten u for A2; it was not adopted: the producer's u ships, labelled where inflated",
+  "N1_N6_scope": "control N1 (factor order reversed) can fail only for the 26 graphs with two different equal-shape factors; N6 (wrong sheet) only above threshold"
+ },
+ "review_findings": {
+  "F2": "the five subject records cite files that changed after the records were written: 5-8 per record, all in the producer's directory (src/make_batch.py, src/rb3_run.py, srcA/ra3_run.py, src/a3_prep.py, src/olm_call.py, out/L/summary-archived-L.json, logs/costs.jsonl, logs/EVENTS.log), modified 02:45Z-02:59Z on 2026-12-11 by the producer's batch-B work. The release values files are unchanged. out/L/summary-archived-L.json (cited by four records as library support) no longer has the cited hash.",
+  "F3": "A2 u is honest but inflated by route-B box non-convergence for 14 graph/event pairs (up to 1.27 of the block maximum). The A2 supplement localises the failure to route B's box integration (its scalar boxes miss oneloopmaster exactly there) but adds no route-A support beyond factor eps^0. My values bound |A - truth| at <= 1.1e-7 of the block maximum for the 6 large-u pairs in my sample, at all orders.",
+  "F4": "No control N1-N7 (nor A3 N1/N2/N4/P4) flips a ggg orientation or otherwise tests an overall sign, so the controls passed while F1 stood."
+ },
+ "review_finding_F1_summary": "blocking for A3 only: 8 of 16 A3 graphs have the wrong overall sign in the producer's values (tied to the [gtg] vertex orientation); no A or A2 factor has a [gtg] vertex and every sampled A/A2 graph agrees in sign; A3 is withheld",
+ "provenance_F2": {
+  "statement": "the producer modified files cited by its four records after writing them (2026-12-11 02:32-02:59Z, during batch-B work). The two release values files are unchanged and ship byte-exact. Below, for every cited file: the cited sha256 per record and the current sha256; frozen copies only where the current file equals every citation.",
+  "reviewer_statement": [
+   "the five subject records cite files that changed after the records were written: 5-8 per record, all in the producer's directory (src/make_batch.py, src/rb3_run.py, srcA/ra3_run.py, src/a3_prep.py, src/olm_call.py, out/L/summary-archived-L.json, logs/costs.jsonl, logs/EVENTS.log), modified 02:45Z-02:59Z on 2026-12-11 by the producer's batch-B work. The release values files are unchanged. out/L/summary-archived-L.json (cited by four records as library support) no longer has the cited hash.",
+   "C5: no build script reads out/B/discarded (text mention only); central values never use L; no released value depends on the breach run"
+  ],
+  "steward_note": "the released values are read only from the two release values files, whose current sha256 equals the records' citations; the eight changed files are producer code (make_batch.py, rb3_run.py, ra3_run.py, a3_prep.py, olm_call.py), logs (costs.jsonl, EVENTS.log) and the archived-event library summary out/L/summary-archived-L.json (library support D1, never central). The producer will issue an erratum for the records; this release does not wait for it.",
+  "records": {
+   "batchA": {
+    "name": "gg-nl0-one-loop-products-stage3-batchA.json",
+    "sha256": "2dc7d34ba25c57e98cf5940191c341dc092f5fc430dcad8fb128bd3302fed96c",
+    "written_utc": "2026-12-10T23:45:42Z"
+   },
+   "batchA-supplement": {
+    "name": "gg-nl0-one-loop-products-stage3-batchA-supplement.json",
+    "sha256": "f8ec4337ac3622e38e4db565672b8d073893cfa50af8bb275f28f3eb4c34dd7b",
+    "written_utc": "2026-12-11T02:19:05Z"
+   },
+   "batchA2": {
+    "name": "gg-nl0-one-loop-products-stage3-batchA2.json",
+    "sha256": "154444d21eea5281b73f37b040af36cd78b713f7ec52a1ac5f6d1119b4c23ea8",
+    "written_utc": "2026-12-11T02:19:05Z"
+   },
+   "batchA2-supplement": {
+    "name": "gg-nl0-one-loop-products-stage3-batchA2-supplement.json",
+    "sha256": "fdbf481cebbfaa2e7503eb3033d4eff77e74a68708fca8ee5519c8a920478c4d",
+    "written_utc": "2026-12-11T02:45:35Z"
+   }
+  },
+  "frozen_at_utc": "2026-12-11T03:18:07Z",
+  "counts": {
+   "cited_files": 187,
+   "changed_after_records": 8,
+   "unchanged": 179,
+   "shipped_frozen": 77,
+   "kept_private_A3": 93,
+   "kept_private_paths": 9
+  },
+  "changed_after_records": [
+   "logs/EVENTS.log",
+   "logs/costs.jsonl",
+   "out/L/summary-archived-L.json",
+   "src/a3_prep.py",
+   "src/make_batch.py",
+   "src/olm_call.py",
+   "src/rb3_run.py",
+   "srcA/ra3_run.py"
+  ],
+  "files": [
+   {
+    "file": "PROTOCOL-C5.md",
+    "cited_sha256_by_record": {
+     "batchA-supplement": "e4ba1fd165777c722ab2f117efbb2122a5aaeab78228e824015e7929c370e7c6",
+     "batchA2": "e4ba1fd165777c722ab2f117efbb2122a5aaeab78228e824015e7929c370e7c6",
+     "batchA2-supplement": "e4ba1fd165777c722ab2f117efbb2122a5aaeab78228e824015e7929c370e7c6"
+    },
+    "current_sha256": "e4ba1fd165777c722ab2f117efbb2122a5aaeab78228e824015e7929c370e7c6",
+    "current_equals_every_citation": true,
+    "frozen_copy": "byte-exact copy kept privately by the release steward; not shipped: it contains batch-A3 data or names (no A3 value ships)"
+   },
+   {
+    "file": "PROTOCOL.md",
+    "cited_sha256_by_record": {
+     "batchA": "13acabaecddfe5889669ebe46f75ea0a4109782814d56cee867c12132e26ff2a",
+     "batchA-supplement": "13acabaecddfe5889669ebe46f75ea0a4109782814d56cee867c12132e26ff2a",
+     "batchA2": "13acabaecddfe5889669ebe46f75ea0a4109782814d56cee867c12132e26ff2a",
+     "batchA2-supplement": "13acabaecddfe5889669ebe46f75ea0a4109782814d56cee867c12132e26ff2a"
+    },
+    "current_sha256": "13acabaecddfe5889669ebe46f75ea0a4109782814d56cee867c12132e26ff2a",
+    "current_equals_every_citation": true,
+    "frozen_copy": "byte-exact copy kept privately by the release steward; not shipped: it contains batch-A3 data or names (no A3 value ships)"
+   },
+   {
+    "file": "PUB.sha256",
+    "cited_sha256_by_record": {
+     "batchA": "76504ad4791b5e3a8e4422c6df04f26fe50cca82e57cb0337add6abd5c54de57",
+     "batchA-supplement": "76504ad4791b5e3a8e4422c6df04f26fe50cca82e57cb0337add6abd5c54de57",
+     "batchA2": "76504ad4791b5e3a8e4422c6df04f26fe50cca82e57cb0337add6abd5c54de57",
+     "batchA2-supplement": "76504ad4791b5e3a8e4422c6df04f26fe50cca82e57cb0337add6abd5c54de57"
+    },
+    "current_sha256": "76504ad4791b5e3a8e4422c6df04f26fe50cca82e57cb0337add6abd5c54de57",
+    "current_equals_every_citation": true,
+    "frozen_copy": "shipped: fixtures/producer-frozen/PUB.sha256.gz"
+   },
+   {
+    "file": "copies/FROM-STAGE2.sha256",
+    "cited_sha256_by_record": {
+     "batchA": "c7d0d2aa3a68c98a65b7d47f0138f735bfafa50197f20ebad64420f3926c4ee4",
+     "batchA-supplement": "c7d0d2aa3a68c98a65b7d47f0138f735bfafa50197f20ebad64420f3926c4ee4",
+     "batchA2": "c7d0d2aa3a68c98a65b7d47f0138f735bfafa50197f20ebad64420f3926c4ee4",
+     "batchA2-supplement": "c7d0d2aa3a68c98a65b7d47f0138f735bfafa50197f20ebad64420f3926c4ee4"
+    },
+    "current_sha256": "c7d0d2aa3a68c98a65b7d47f0138f735bfafa50197f20ebad64420f3926c4ee4",
+    "current_equals_every_citation": true,
+    "frozen_copy": "shipped: fixtures/producer-frozen/copies/FROM-STAGE2.sha256.gz"
+   },
+   {
+    "file": "logs/EVENTS.log",
+    "cited_sha256_by_record": {
+     "batchA": "5293f73c4c9d721ebf4180f026371b0e12dd3f62c10df07e14a18468fde228d9",
+     "batchA-supplement": "32b3530649978a792bc8183683c5a340e1333ca0648a9bb6236679cf4623dde3",
+     "batchA2": "32b3530649978a792bc8183683c5a340e1333ca0648a9bb6236679cf4623dde3",
+     "batchA2-supplement": "ec0356efebaa3c9df880e70c280724645ec2cf6db22d9bf6202249114d955075"
+    },
+    "current_sha256": "96dc7ff5828547016dc46b7c6a2e8386beda7f8aa236a1e32008f4e02a354795",
+    "current_equals_every_citation": false,
+    "frozen_copy": "none: the file changed after the records were written; the cited version is not available",
+    "changed_after": "modified 2026-12-11 02:32-02:59Z by the producer's later work (batch B); see the review's finding F2"
+   },
+   {
+    "file": "logs/costs.jsonl",
+    "cited_sha256_by_record": {
+     "batchA": "f26bf208befe705fad368ce3a2ca54e5fb13cf0f9013d3532e75fc8b4b7485cb",
+     "batchA-supplement": "c9cd7e7c6badf6ff2bf55b4a68a95575c334172a5b92fc5b9b7cb9fd1da993c4",
+     "batchA2": "c9cd7e7c6badf6ff2bf55b4a68a95575c334172a5b92fc5b9b7cb9fd1da993c4",
+     "batchA2-supplement": "aa087c36e374a045191619d8f809fbbe9a1c51efb9abb59f73e7db3924f1ad36"
+    },
+    "current_sha256": "e4f1909b5edce55fe46b3e271e317a090c58f70d39352f43cc8d7fdc7f280b79",
+    "current_equals_every_citation": false,
+    "frozen_copy": "none: the file changed after the records were written; the cited version is not available",
+    "changed_after": "modified 2026-12-11 02:32-02:59Z by the producer's later work (batch B); see the review's finding F2"
+   },
+   {
+    "file": "out/A/graphs-1TeV-Nlow.json",
+    "cited_sha256_by_record": {
+     "batchA": "c470a197e163bb745710e0f013d4f5d82d835217b574c818f2df50dff7d85edb",
+     "batchA-supplement": "c470a197e163bb745710e0f013d4f5d82d835217b574c818f2df50dff7d85edb",
+     "batchA2": "c470a197e163bb745710e0f013d4f5d82d835217b574c818f2df50dff7d85edb",
+     "batchA2-supplement": "c470a197e163bb745710e0f013d4f5d82d835217b574c818f2df50dff7d85edb"
+    },
+    "current_sha256": "c470a197e163bb745710e0f013d4f5d82d835217b574c818f2df50dff7d85edb",
+    "current_equals_every_citation": true,
+    "frozen_copy": "byte-exact copy kept privately by the release steward; not shipped: it contains batch-A3 data or names (no A3 value ships)"
+   },
+   {
+    "file": "out/A/graphs-1TeV-lam4.json",
+    "cited_sha256_by_record": {
+     "batchA": "6a038e2166f97644f24acd1aa1ff16970544a2b816337d4494e08d69982f242d",
+     "batchA-supplement": "6a038e2166f97644f24acd1aa1ff16970544a2b816337d4494e08d69982f242d",
+     "batchA2": "6a038e2166f97644f24acd1aa1ff16970544a2b816337d4494e08d69982f242d",
+     "batchA2-supplement": "6a038e2166f97644f24acd1aa1ff16970544a2b816337d4494e08d69982f242d"
+    },
+    "current_sha256": "6a038e2166f97644f24acd1aa1ff16970544a2b816337d4494e08d69982f242d",
+    "current_equals_every_citation": true,
+    "frozen_copy": "byte-exact copy kept privately by the release steward; not shipped: it contains batch-A3 data or names (no A3 value ships)"
+   },
+   {
+    "file": "out/A/graphs-1TeV-prod.json",
+    "cited_sha256_by_record": {
+     "batchA": "bdd50e4347b9504edb2aef1d7c3364ce32e41b7017c573befae1ccf04a3a2710",
+     "batchA-supplement": "bdd50e4347b9504edb2aef1d7c3364ce32e41b7017c573befae1ccf04a3a2710",
+     "batchA2": "bdd50e4347b9504edb2aef1d7c3364ce32e41b7017c573befae1ccf04a3a2710",
+     "batchA2-supplement": "bdd50e4347b9504edb2aef1d7c3364ce32e41b7017c573befae1ccf04a3a2710"
+    },
+    "current_sha256": "bdd50e4347b9504edb2aef1d7c3364ce32e41b7017c573befae1ccf04a3a2710",
+    "current_equals_every_citation": true,
+    "frozen_copy": "byte-exact copy kept privately by the release steward; not shipped: it contains batch-A3 data or names (no A3 value ships)"
+   },
+   {
+    "file": "out/A/graphs-archived-Nlow.json",
+    "cited_sha256_by_record": {
+     "batchA": "11b4a014f7585f5534ba0d40623e79e33ba50d579869dc5829e9452461a9ae83",
+     "batchA-supplement": "11b4a014f7585f5534ba0d40623e79e33ba50d579869dc5829e9452461a9ae83",
+     "batchA2": "11b4a014f7585f5534ba0d40623e79e33ba50d579869dc5829e9452461a9ae83",
+     "batchA2-supplement": "11b4a014f7585f5534ba0d40623e79e33ba50d579869dc5829e9452461a9ae83"
+    },
+    "current_sha256": "11b4a014f7585f5534ba0d40623e79e33ba50d579869dc5829e9452461a9ae83",
+    "current_equals_every_citation": true,
+    "frozen_copy": "byte-exact copy kept privately by the release steward; not shipped: it contains batch-A3 data or names (no A3 value ships)"
+   },
+   {
+    "file": "out/A/graphs-archived-lam4.json",
+    "cited_sha256_by_record": {
+     "batchA": "1dcce78210847c5668b3bfb4ddea7442b96fe46727fbe2fa7c9e9c0762d807cc",
+     "batchA-supplement": "1dcce78210847c5668b3bfb4ddea7442b96fe46727fbe2fa7c9e9c0762d807cc",
+     "batchA2": "1dcce78210847c5668b3bfb4ddea7442b96fe46727fbe2fa7c9e9c0762d807cc",
+     "batchA2-supplement": "1dcce78210847c5668b3bfb4ddea7442b96fe46727fbe2fa7c9e9c0762d807cc"
+    },
+    "current_sha256": "1dcce78210847c5668b3bfb4ddea7442b96fe46727fbe2fa7c9e9c0762d807cc",
+    "current_equals_every_citation": true,
+    "frozen_copy": "byte-exact copy kept privately by the release steward; not shipped: it contains batch-A3 data or names (no A3 value ships)"
+   },
+   {
+    "file": "out/A/graphs-archived-prod.json",
+    "cited_sha256_by_record": {
+     "batchA": "b78be247fad240e4aa3976feefb4a56d72a462bfd7df9b70dcd6442e0c4b14e6",
+     "batchA-supplement": "b78be247fad240e4aa3976feefb4a56d72a462bfd7df9b70dcd6442e0c4b14e6",
+     "batchA2": "b78be247fad240e4aa3976feefb4a56d72a462bfd7df9b70dcd6442e0c4b14e6",
+     "batchA2-supplement": "b78be247fad240e4aa3976feefb4a56d72a462bfd7df9b70dcd6442e0c4b14e6"
+    },
+    "current_sha256": "b78be247fad240e4aa3976feefb4a56d72a462bfd7df9b70dcd6442e0c4b14e6",
+    "current_equals_every_citation": true,
+    "frozen_copy": "byte-exact copy kept privately by the release steward; not shipped: it contains batch-A3 data or names (no A3 value ships)"
+   },
+   {
+    "file": "out/A/graphs2-1TeV-Nlow.json",
+    "cited_sha256_by_record": {
+     "batchA-supplement": "6fd68314c2aee0ea2977abf0254cf8082215727700167010a15d3caa32162f70",
+     "batchA2": "6fd68314c2aee0ea2977abf0254cf8082215727700167010a15d3caa32162f70",
+     "batchA2-supplement": "6fd68314c2aee0ea2977abf0254cf8082215727700167010a15d3caa32162f70"
+    },
+    "current_sha256": "6fd68314c2aee0ea2977abf0254cf8082215727700167010a15d3caa32162f70",
+    "current_equals_every_citation": true,
+    "frozen_copy": "shipped: fixtures/producer-frozen/out/A/graphs2-1TeV-Nlow.json.gz"
+   },
+   {
+    "file": "out/A/graphs2-1TeV-lam4.json",
+    "cited_sha256_by_record": {
+     "batchA-supplement": "9783d819ab4c9486c3a1ad4b8ce4c0246753e2f22d7b211982a3ade701bd2baa",
+     "batchA2": "9783d819ab4c9486c3a1ad4b8ce4c0246753e2f22d7b211982a3ade701bd2baa",
+     "batchA2-supplement": "9783d819ab4c9486c3a1ad4b8ce4c0246753e2f22d7b211982a3ade701bd2baa"
+    },
+    "current_sha256": "9783d819ab4c9486c3a1ad4b8ce4c0246753e2f22d7b211982a3ade701bd2baa",
+    "current_equals_every_citation": true,
+    "frozen_copy": "shipped: fixtures/producer-frozen/out/A/graphs2-1TeV-lam4.json.gz"
+   },
+   {
+    "file": "out/A/graphs2-1TeV-prod.json",
+    "cited_sha256_by_record": {
+     "batchA-supplement": "7ec703785758238077191cde205c1072a60348c3c3030f4dc7c742e439f80ac8",
+     "batchA2": "7ec703785758238077191cde205c1072a60348c3c3030f4dc7c742e439f80ac8",
+     "batchA2-supplement": "7ec703785758238077191cde205c1072a60348c3c3030f4dc7c742e439f80ac8"
+    },
+    "current_sha256": "7ec703785758238077191cde205c1072a60348c3c3030f4dc7c742e439f80ac8",
+    "current_equals_every_citation": true,
+    "frozen_copy": "shipped: fixtures/producer-frozen/out/A/graphs2-1TeV-prod.json.gz"
+   },
+   {
+    "file": "out/A/graphs2-archived-Nlow.json",
+    "cited_sha256_by_record": {
+     "batchA-supplement": "bb0201149c02f156d133be71bc483785248b5ee549022abc979fbd998d5848ac",
+     "batchA2": "bb0201149c02f156d133be71bc483785248b5ee549022abc979fbd998d5848ac",
+     "batchA2-supplement": "bb0201149c02f156d133be71bc483785248b5ee549022abc979fbd998d5848ac"
+    },
+    "current_sha256": "bb0201149c02f156d133be71bc483785248b5ee549022abc979fbd998d5848ac",
+    "current_equals_every_citation": true,
+    "frozen_copy": "shipped: fixtures/producer-frozen/out/A/graphs2-archived-Nlow.json.gz"
+   },
+   {
+    "file": "out/A/graphs2-archived-lam4.json",
+    "cited_sha256_by_record": {
+     "batchA-supplement": "f6b9aa48aca31c6a385b1af977334b1f6b4ddf6bc6aaa16c46ea05606088fa72",
+     "batchA2": "f6b9aa48aca31c6a385b1af977334b1f6b4ddf6bc6aaa16c46ea05606088fa72",
+     "batchA2-supplement": "f6b9aa48aca31c6a385b1af977334b1f6b4ddf6bc6aaa16c46ea05606088fa72"
+    },
+    "current_sha256": "f6b9aa48aca31c6a385b1af977334b1f6b4ddf6bc6aaa16c46ea05606088fa72",
+    "current_equals_every_citation": true,
+    "frozen_copy": "shipped: fixtures/producer-frozen/out/A/graphs2-archived-lam4.json.gz"
+   },
+   {
+    "file": "out/A/graphs2-archived-prod.json",
+    "cited_sha256_by_record": {
+     "batchA-supplement": "0795080733e90f9a3c96602e83ad3ee4ef17059594ee98b37aeaf3225f218b7d",
+     "batchA2": "0795080733e90f9a3c96602e83ad3ee4ef17059594ee98b37aeaf3225f218b7d",
+     "batchA2-supplement": "0795080733e90f9a3c96602e83ad3ee4ef17059594ee98b37aeaf3225f218b7d"
+    },
+    "current_sha256": "0795080733e90f9a3c96602e83ad3ee4ef17059594ee98b37aeaf3225f218b7d",
+    "current_equals_every_citation": true,
+    "frozen_copy": "shipped: fixtures/producer-frozen/out/A/graphs2-archived-prod.json.gz"
+   },
+   {
+    "file": "out/A/graphs3-1TeV-P.json",
+    "cited_sha256_by_record": {
+     "batchA2-supplement": "8dbc7fa2c077ee050db74e3667e7f663a8502a14d7cdf10c37e33eb6e0757f55"
+    },
+    "current_sha256": "8dbc7fa2c077ee050db74e3667e7f663a8502a14d7cdf10c37e33eb6e0757f55",
+    "current_equals_every_citation": true,
+    "frozen_copy": "byte-exact copy kept privately by the release steward; not shipped: it contains batch-A3 data or names (no A3 value ships)"
+   },
+   {
+    "file": "out/A/graphs3-1TeV-PNlow.json",
+    "cited_sha256_by_record": {
+     "batchA2-supplement": "2b48ff4d75f45369af54e15e37654e2abba083af933ee3401546925cbd2c87f2"
+    },
+    "current_sha256": "2b48ff4d75f45369af54e15e37654e2abba083af933ee3401546925cbd2c87f2",
+    "current_equals_every_citation": true,
+    "frozen_copy": "byte-exact copy kept privately by the release steward; not shipped: it contains batch-A3 data or names (no A3 value ships)"
+   },
+   {
+    "file": "out/A/graphs3-1TeV-Pflip.json",
+    "cited_sha256_by_record": {
+     "batchA2-supplement": "217b11392b2e199ed8718d62c07fdc6cd8f5669a1a80d6ba892cea7c1064e9cb"
+    },
+    "current_sha256": "217b11392b2e199ed8718d62c07fdc6cd8f5669a1a80d6ba892cea7c1064e9cb",
+    "current_equals_every_citation": true,
+    "frozen_copy": "byte-exact copy kept privately by the release steward; not shipped: it contains batch-A3 data or names (no A3 value ships)"
+   },
+   {
+    "file": "out/A/graphs3-1TeV-Plam4.json",
+    "cited_sha256_by_record": {
+     "batchA2-supplement": "4cc645c890ba7ab9db05615ee9104b3db903bd96216d269a570f60fc223b279c"
+    },
+    "current_sha256": "4cc645c890ba7ab9db05615ee9104b3db903bd96216d269a570f60fc223b279c",
+    "current_equals_every_citation": true,
+    "frozen_copy": "byte-exact copy kept privately by the release steward; not shipped: it contains batch-A3 data or names (no A3 value ships)"
+   },
+   {
+    "file": "out/A/graphs3-1TeV-Pq.json",
+    "cited_sha256_by_record": {
+     "batchA2-supplement": "daad495d8116816ef9d54533b449007e5e9e93e983ccd31ac9d3cc3a5bc06a41"
+    },
+    "current_sha256": "daad495d8116816ef9d54533b449007e5e9e93e983ccd31ac9d3cc3a5bc06a41",
+    "current_equals_every_citation": true,
+    "frozen_copy": "byte-exact copy kept privately by the release steward; not shipped: it contains batch-A3 data or names (no A3 value ships)"
+   },
+   {
+    "file": "out/A/graphs3-1TeV-Pr15.json",
+    "cited_sha256_by_record": {
+     "batchA2-supplement": "a9ffcecc341011b25b6c93c4b2bb5a77e757b271c6cd36ad6c53c187e7dfcd40"
+    },
+    "current_sha256": "a9ffcecc341011b25b6c93c4b2bb5a77e757b271c6cd36ad6c53c187e7dfcd40",
+    "current_equals_every_citation": true,
+    "frozen_copy": "byte-exact copy kept privately by the release steward; not shipped: it contains batch-A3 data or names (no A3 value ships)"
+   },
+   {
+    "file": "out/A/graphs3-archived-P.json",
+    "cited_sha256_by_record": {
+     "batchA2-supplement": "0ba3c817c3b679c27cf9e38cdb1963e897f6ca31764b2868a1e4d213f5625e8a"
+    },
+    "current_sha256": "0ba3c817c3b679c27cf9e38cdb1963e897f6ca31764b2868a1e4d213f5625e8a",
+    "current_equals_every_citation": true,
+    "frozen_copy": "byte-exact copy kept privately by the release steward; not shipped: it contains batch-A3 data or names (no A3 value ships)"
+   },
+   {
+    "file": "out/A/graphs3-archived-PNlow.json",
+    "cited_sha256_by_record": {
+     "batchA2-supplement": "8d59c8f3f78d88748dc393b2baeec6ebd10a126caa3a4261de929006755a753a"
+    },
+    "current_sha256": "8d59c8f3f78d88748dc393b2baeec6ebd10a126caa3a4261de929006755a753a",
+    "current_equals_every_citation": true,
+    "frozen_copy": "byte-exact copy kept privately by the release steward; not shipped: it contains batch-A3 data or names (no A3 value ships)"
+   },
+   {
+    "file": "out/A/graphs3-archived-Pflip.json",
+    "cited_sha256_by_record": {
+     "batchA2-supplement": "33acd356facd88f3f7759e97378d45db1dc568a8cd3c65d78571feca0695591a"
+    },
+    "current_sha256": "33acd356facd88f3f7759e97378d45db1dc568a8cd3c65d78571feca0695591a",
+    "current_equals_every_citation": true,
+    "frozen_copy": "byte-exact copy kept privately by the release steward; not shipped: it contains batch-A3 data or names (no A3 value ships)"
+   },
+   {
+    "file": "out/A/graphs3-archived-Plam4.json",
+    "cited_sha256_by_record": {
+     "batchA2-supplement": "004ad4e3161369654115c896ca0ff8a89a7c2dd119a959cfade5553d362123a9"
+    },
+    "current_sha256": "004ad4e3161369654115c896ca0ff8a89a7c2dd119a959cfade5553d362123a9",
+    "current_equals_every_citation": true,
+    "frozen_copy": "byte-exact copy kept privately by the release steward; not shipped: it contains batch-A3 data or names (no A3 value ships)"
+   },
+   {
+    "file": "out/A/graphs3-archived-Pq.json",
+    "cited_sha256_by_record": {
+     "batchA2-supplement": "456249efc7fa168b66a6660592c6f3798514f707f3b3bf9a1d2869698b5c1adc"
+    },
+    "current_sha256": "456249efc7fa168b66a6660592c6f3798514f707f3b3bf9a1d2869698b5c1adc",
+    "current_equals_every_citation": true,
+    "frozen_copy": "byte-exact copy kept privately by the release steward; not shipped: it contains batch-A3 data or names (no A3 value ships)"
+   },
+   {
+    "file": "out/A/graphs3-archived-Pr15.json",
+    "cited_sha256_by_record": {
+     "batchA2-supplement": "70f521fbe16526cb65b2feb547b9f61778ca0d821ae0f1b2e26bab025d1dbb9d"
+    },
+    "current_sha256": "70f521fbe16526cb65b2feb547b9f61778ca0d821ae0f1b2e26bab025d1dbb9d",
+    "current_equals_every_citation": true,
+    "frozen_copy": "byte-exact copy kept privately by the release steward; not shipped: it contains batch-A3 data or names (no A3 value ships)"
+   },
+   {
+    "file": "out/A2-cost-estimate.json",
+    "cited_sha256_by_record": {
+     "batchA-supplement": "acc3e41d226d6f18999886e0cf463561e7344933c3a5dfd84635e23bd3f6678f",
+     "batchA2": "acc3e41d226d6f18999886e0cf463561e7344933c3a5dfd84635e23bd3f6678f",
+     "batchA2-supplement": "acc3e41d226d6f18999886e0cf463561e7344933c3a5dfd84635e23bd3f6678f"
+    },
+    "current_sha256": "acc3e41d226d6f18999886e0cf463561e7344933c3a5dfd84635e23bd3f6678f",
+    "current_equals_every_citation": true,
+    "frozen_copy": "shipped: fixtures/producer-frozen/out/A2-cost-estimate.json.gz"
+   },
+   {
+    "file": "out/A2scalar/cmp-1TeV-N45.json",
+    "cited_sha256_by_record": {
+     "batchA2-supplement": "1e65a7f2ab0df0de4b4ffbb995d84e6bbaf29544c52b1fba38f8f0dace56cf2c"
+    },
+    "current_sha256": "1e65a7f2ab0df0de4b4ffbb995d84e6bbaf29544c52b1fba38f8f0dace56cf2c",
+    "current_equals_every_citation": true,
+    "frozen_copy": "shipped: fixtures/producer-frozen/out/A2scalar/cmp-1TeV-N45.json.gz"
+   },
+   {
+    "file": "out/A2scalar/cmp-1TeV-prod.json",
+    "cited_sha256_by_record": {
+     "batchA2-supplement": "8de416deda38ca1739fb8681a4daa6178550fa12ec337b669272a92fb8956d94"
+    },
+    "current_sha256": "8de416deda38ca1739fb8681a4daa6178550fa12ec337b669272a92fb8956d94",
+    "current_equals_every_citation": true,
+    "frozen_copy": "shipped: fixtures/producer-frozen/out/A2scalar/cmp-1TeV-prod.json.gz"
+   },
+   {
+    "file": "out/A2scalar/cmp-archived-N45.json",
+    "cited_sha256_by_record": {
+     "batchA2-supplement": "81871458e4c3c59b35c01b7797a3de87f12c83a5e76fddb32ef6404bc542520e"
+    },
+    "current_sha256": "81871458e4c3c59b35c01b7797a3de87f12c83a5e76fddb32ef6404bc542520e",
+    "current_equals_every_citation": true,
+    "frozen_copy": "shipped: fixtures/producer-frozen/out/A2scalar/cmp-archived-N45.json.gz"
+   },
+   {
+    "file": "out/A2scalar/cmp-archived-prod.json",
+    "cited_sha256_by_record": {
+     "batchA2-supplement": "b9b7f663b74f60ecec951158ac53e6ac9fe85721e637b78561769e3ab5f93a03"
+    },
+    "current_sha256": "b9b7f663b74f60ecec951158ac53e6ac9fe85721e637b78561769e3ab5f93a03",
+    "current_equals_every_citation": true,
+    "frozen_copy": "shipped: fixtures/producer-frozen/out/A2scalar/cmp-archived-prod.json.gz"
+   },
+   {
+    "file": "out/A2scalar/own-1TeV-N45.json",
+    "cited_sha256_by_record": {
+     "batchA2-supplement": "25e7eb29947ef80e50aebca4b694841c2d6495398f502f736962a89782557b3b"
+    },
+    "current_sha256": "25e7eb29947ef80e50aebca4b694841c2d6495398f502f736962a89782557b3b",
+    "current_equals_every_citation": true,
+    "frozen_copy": "shipped: fixtures/producer-frozen/out/A2scalar/own-1TeV-N45.json.gz"
+   },
+   {
+    "file": "out/A2scalar/own-1TeV-prod.json",
+    "cited_sha256_by_record": {
+     "batchA2-supplement": "b12ad89c61c5c4cb44c44bc9e24eb49dd5c4870eb0127b92a295494fb85f3a47"
+    },
+    "current_sha256": "b12ad89c61c5c4cb44c44bc9e24eb49dd5c4870eb0127b92a295494fb85f3a47",
+    "current_equals_every_citation": true,
+    "frozen_copy": "shipped: fixtures/producer-frozen/out/A2scalar/own-1TeV-prod.json.gz"
+   },
+   {
+    "file": "out/A2scalar/own-archived-N45.json",
+    "cited_sha256_by_record": {
+     "batchA2-supplement": "3ff921734059dd7fd91460318321a1b3fe5673424ddc6636b1eb6da1ffbd6dc5"
+    },
+    "current_sha256": "3ff921734059dd7fd91460318321a1b3fe5673424ddc6636b1eb6da1ffbd6dc5",
+    "current_equals_every_citation": true,
+    "frozen_copy": "shipped: fixtures/producer-frozen/out/A2scalar/own-archived-N45.json.gz"
+   },
+   {
+    "file": "out/A2scalar/own-archived-prod.json",
+    "cited_sha256_by_record": {
+     "batchA2-supplement": "6c790d66002700e64f37f956eef6b0c82045ec972c040c26d9e320390e398c9a"
+    },
+    "current_sha256": "6c790d66002700e64f37f956eef6b0c82045ec972c040c26d9e320390e398c9a",
+    "current_equals_every_citation": true,
+    "frozen_copy": "shipped: fixtures/producer-frozen/out/A2scalar/own-archived-prod.json.gz"
+   },
+   {
+    "file": "out/A2scalar/req-1TeV.json",
+    "cited_sha256_by_record": {
+     "batchA2-supplement": "a4bf9b01b75c278a9c60c2d42fd76c302ff4d007655c191a6b4229ad0350261a"
+    },
+    "current_sha256": "a4bf9b01b75c278a9c60c2d42fd76c302ff4d007655c191a6b4229ad0350261a",
+    "current_equals_every_citation": true,
+    "frozen_copy": "shipped: fixtures/producer-frozen/out/A2scalar/req-1TeV.json.gz"
+   },
+   {
+    "file": "out/A2scalar/req-archived.json",
+    "cited_sha256_by_record": {
+     "batchA2-supplement": "e060e09a05a348c3ed89d6befa502a7f245cf35568e6b90d0faa68daff443931"
+    },
+    "current_sha256": "e060e09a05a348c3ed89d6befa502a7f245cf35568e6b90d0faa68daff443931",
+    "current_equals_every_citation": true,
+    "frozen_copy": "shipped: fixtures/producer-frozen/out/A2scalar/req-archived.json.gz"
+   },
+   {
+    "file": "out/A2scalar/res-1TeV.json",
+    "cited_sha256_by_record": {
+     "batchA2-supplement": "92c6f9eb54122558fc1c4f91294c26d52e64586fe8b3e634486357013c30d83d"
+    },
+    "current_sha256": "92c6f9eb54122558fc1c4f91294c26d52e64586fe8b3e634486357013c30d83d",
+    "current_equals_every_citation": true,
+    "frozen_copy": "shipped: fixtures/producer-frozen/out/A2scalar/res-1TeV.json.gz"
+   },
+   {
+    "file": "out/A2scalar/res-archived.json",
+    "cited_sha256_by_record": {
+     "batchA2-supplement": "dc075626c8a5f55be1f6c443b606ca5beb273cbdd53a7e953a0af566f2275c1f"
+    },
+    "current_sha256": "dc075626c8a5f55be1f6c443b606ca5beb273cbdd53a7e953a0af566f2275c1f",
+    "current_equals_every_citation": true,
+    "frozen_copy": "shipped: fixtures/producer-frozen/out/A2scalar/res-archived.json.gz"
+   },
+   {
+    "file": "out/A2scalar/test.json",
+    "cited_sha256_by_record": {
+     "batchA2-supplement": "e0901bc14404ec3e3bce3e0247fe5ef9faf45f42fbd596b1deebf63a723a007b"
+    },
+    "current_sha256": "e0901bc14404ec3e3bce3e0247fe5ef9faf45f42fbd596b1deebf63a723a007b",
+    "current_equals_every_citation": true,
+    "frozen_copy": "shipped: fixtures/producer-frozen/out/A2scalar/test.json.gz"
+   },
+   {
+    "file": "out/B/ctl-1TeV-N1_reverse.json",
+    "cited_sha256_by_record": {
+     "batchA": "fbb4b053140badd6f94fe7fd14df0875bbeaf5e48935d2b4b27ddf1e33d41afe",
+     "batchA-supplement": "fbb4b053140badd6f94fe7fd14df0875bbeaf5e48935d2b4b27ddf1e33d41afe",
+     "batchA2": "fbb4b053140badd6f94fe7fd14df0875bbeaf5e48935d2b4b27ddf1e33d41afe",
+     "batchA2-supplement": "fbb4b053140badd6f94fe7fd14df0875bbeaf5e48935d2b4b27ddf1e33d41afe"
+    },
+    "current_sha256": "fbb4b053140badd6f94fe7fd14df0875bbeaf5e48935d2b4b27ddf1e33d41afe",
+    "current_equals_every_citation": true,
+    "frozen_copy": "byte-exact copy kept privately by the release steward; not shipped: it contains batch-A3 data or names (no A3 value ships)"
+   },
+   {
+    "file": "out/B/ctl-1TeV-N2_mirror.json",
+    "cited_sha256_by_record": {
+     "batchA": "056ed4c6f5a01f02fb1cab4cd668ec9b3c29f33d82e7b9dab396b9c3aabea64c",
+     "batchA-supplement": "056ed4c6f5a01f02fb1cab4cd668ec9b3c29f33d82e7b9dab396b9c3aabea64c",
+     "batchA2": "056ed4c6f5a01f02fb1cab4cd668ec9b3c29f33d82e7b9dab396b9c3aabea64c",
+     "batchA2-supplement": "056ed4c6f5a01f02fb1cab4cd668ec9b3c29f33d82e7b9dab396b9c3aabea64c"
+    },
+    "current_sha256": "056ed4c6f5a01f02fb1cab4cd668ec9b3c29f33d82e7b9dab396b9c3aabea64c",
+    "current_equals_every_citation": true,
+    "frozen_copy": "byte-exact copy kept privately by the release steward; not shipped: it contains batch-A3 data or names (no A3 value ships)"
+   },
+   {
+    "file": "out/B/ctl-1TeV-N4_eps2_zero.json",
+    "cited_sha256_by_record": {
+     "batchA": "bfe8ebc1ba87a5d587d222142a4e44cfcd72df816b5e3fbc16f35cfd1f90793c",
+     "batchA-supplement": "bfe8ebc1ba87a5d587d222142a4e44cfcd72df816b5e3fbc16f35cfd1f90793c",
+     "batchA2": "bfe8ebc1ba87a5d587d222142a4e44cfcd72df816b5e3fbc16f35cfd1f90793c",
+     "batchA2-supplement": "bfe8ebc1ba87a5d587d222142a4e44cfcd72df816b5e3fbc16f35cfd1f90793c"
+    },
+    "current_sha256": "bfe8ebc1ba87a5d587d222142a4e44cfcd72df816b5e3fbc16f35cfd1f90793c",
+    "current_equals_every_citation": true,
+    "frozen_copy": "byte-exact copy kept privately by the release steward; not shipped: it contains batch-A3 data or names (no A3 value ships)"
+   },
+   {
+    "file": "out/B/ctl-archived-N1_reverse.json",
+    "cited_sha256_by_record": {
+     "batchA": "3b0845ba4bfbfbb4eca3b3588c4aa4f6467e6381731228268ee70219c776c134",
+     "batchA-supplement": "3b0845ba4bfbfbb4eca3b3588c4aa4f6467e6381731228268ee70219c776c134",
+     "batchA2": "3b0845ba4bfbfbb4eca3b3588c4aa4f6467e6381731228268ee70219c776c134",
+     "batchA2-supplement": "3b0845ba4bfbfbb4eca3b3588c4aa4f6467e6381731228268ee70219c776c134"
+    },
+    "current_sha256": "3b0845ba4bfbfbb4eca3b3588c4aa4f6467e6381731228268ee70219c776c134",
+    "current_equals_every_citation": true,
+    "frozen_copy": "byte-exact copy kept privately by the release steward; not shipped: it contains batch-A3 data or names (no A3 value ships)"
+   },
+   {
+    "file": "out/B/ctl-archived-N2_mirror.json",
+    "cited_sha256_by_record": {
+     "batchA": "febb410cfe870693901c234d7ec640bf31f8aeb1f3d0bfeca0c7521dcadb3447",
+     "batchA-supplement": "febb410cfe870693901c234d7ec640bf31f8aeb1f3d0bfeca0c7521dcadb3447",
+     "batchA2": "febb410cfe870693901c234d7ec640bf31f8aeb1f3d0bfeca0c7521dcadb3447",
+     "batchA2-supplement": "febb410cfe870693901c234d7ec640bf31f8aeb1f3d0bfeca0c7521dcadb3447"
+    },
+    "current_sha256": "febb410cfe870693901c234d7ec640bf31f8aeb1f3d0bfeca0c7521dcadb3447",
+    "current_equals_every_citation": true,
+    "frozen_copy": "byte-exact copy kept privately by the release steward; not shipped: it contains batch-A3 data or names (no A3 value ships)"
+   },
+   {
+    "file": "out/B/ctl-archived-N4_eps2_zero.json",
+    "cited_sha256_by_record": {
+     "batchA": "1e59db09d5a2157231a1c55fa9c88afc9b46a435246a119cfc45977935e8a13e",
+     "batchA-supplement": "1e59db09d5a2157231a1c55fa9c88afc9b46a435246a119cfc45977935e8a13e",
+     "batchA2": "1e59db09d5a2157231a1c55fa9c88afc9b46a435246a119cfc45977935e8a13e",
+     "batchA2-supplement": "1e59db09d5a2157231a1c55fa9c88afc9b46a435246a119cfc45977935e8a13e"
+    },
+    "current_sha256": "1e59db09d5a2157231a1c55fa9c88afc9b46a435246a119cfc45977935e8a13e",
+    "current_equals_every_citation": true,
+    "frozen_copy": "byte-exact copy kept privately by the release steward; not shipped: it contains batch-A3 data or names (no A3 value ships)"
+   },
+   {
+    "file": "out/B/ctl2-1TeV-N1_reverse.json",
+    "cited_sha256_by_record": {
+     "batchA-supplement": "ad115e81523a1973724b1194cf8c45465d64ba6b4da50240703e3e76689beda7",
+     "batchA2": "ad115e81523a1973724b1194cf8c45465d64ba6b4da50240703e3e76689beda7",
+     "batchA2-supplement": "ad115e81523a1973724b1194cf8c45465d64ba6b4da50240703e3e76689beda7"
+    },
+    "current_sha256": "ad115e81523a1973724b1194cf8c45465d64ba6b4da50240703e3e76689beda7",
+    "current_equals_every_citation": true,
+    "frozen_copy": "shipped: fixtures/producer-frozen/out/B/ctl2-1TeV-N1_reverse.json.gz"
+   },
+   {
+    "file": "out/B/ctl2-1TeV-N2_mirror.json",
+    "cited_sha256_by_record": {
+     "batchA-supplement": "aa3b7f5934c467eed907fcb884a63282f805f395f03a36268781ae8da2166ea2",
+     "batchA2": "aa3b7f5934c467eed907fcb884a63282f805f395f03a36268781ae8da2166ea2",
+     "batchA2-supplement": "aa3b7f5934c467eed907fcb884a63282f805f395f03a36268781ae8da2166ea2"
+    },
+    "current_sha256": "aa3b7f5934c467eed907fcb884a63282f805f395f03a36268781ae8da2166ea2",
+    "current_equals_every_citation": true,
+    "frozen_copy": "shipped: fixtures/producer-frozen/out/B/ctl2-1TeV-N2_mirror.json.gz"
+   },
+   {
+    "file": "out/B/ctl2-1TeV-N4_eps2_zero.json",
+    "cited_sha256_by_record": {
+     "batchA-supplement": "1e26778b2a20a01bfe828bf7383c419c0588be35d6aca31ef12a2cdb753cd21a",
+     "batchA2": "1e26778b2a20a01bfe828bf7383c419c0588be35d6aca31ef12a2cdb753cd21a",
+     "batchA2-supplement": "1e26778b2a20a01bfe828bf7383c419c0588be35d6aca31ef12a2cdb753cd21a"
+    },
+    "current_sha256": "1e26778b2a20a01bfe828bf7383c419c0588be35d6aca31ef12a2cdb753cd21a",
+    "current_equals_every_citation": true,
+    "frozen_copy": "shipped: fixtures/producer-frozen/out/B/ctl2-1TeV-N4_eps2_zero.json.gz"
+   },
+   {
+    "file": "out/B/ctl2-archived-N1_reverse.json",
+    "cited_sha256_by_record": {
+     "batchA-supplement": "5b65f9b912843e9370e239dd143c887ccae6cfb5b7aa4f316b2d9e86e7a6d25e",
+     "batchA2": "5b65f9b912843e9370e239dd143c887ccae6cfb5b7aa4f316b2d9e86e7a6d25e",
+     "batchA2-supplement": "5b65f9b912843e9370e239dd143c887ccae6cfb5b7aa4f316b2d9e86e7a6d25e"
+    },
+    "current_sha256": "5b65f9b912843e9370e239dd143c887ccae6cfb5b7aa4f316b2d9e86e7a6d25e",
+    "current_equals_every_citation": true,
+    "frozen_copy": "shipped: fixtures/producer-frozen/out/B/ctl2-archived-N1_reverse.json.gz"
+   },
+   {
+    "file": "out/B/ctl2-archived-N2_mirror.json",
+    "cited_sha256_by_record": {
+     "batchA-supplement": "f805053a2406e8bc4d99ad3900b2cb3f5d70c6997ab73f02918d4abcfa8e7ed4",
+     "batchA2": "f805053a2406e8bc4d99ad3900b2cb3f5d70c6997ab73f02918d4abcfa8e7ed4",
+     "batchA2-supplement": "f805053a2406e8bc4d99ad3900b2cb3f5d70c6997ab73f02918d4abcfa8e7ed4"
+    },
+    "current_sha256": "f805053a2406e8bc4d99ad3900b2cb3f5d70c6997ab73f02918d4abcfa8e7ed4",
+    "current_equals_every_citation": true,
+    "frozen_copy": "shipped: fixtures/producer-frozen/out/B/ctl2-archived-N2_mirror.json.gz"
+   },
+   {
+    "file": "out/B/ctl2-archived-N4_eps2_zero.json",
+    "cited_sha256_by_record": {
+     "batchA-supplement": "afb921e9ab489554ff1a0b7a5997d36f9afb8c32d65fabddd3d2f6678396142f",
+     "batchA2": "afb921e9ab489554ff1a0b7a5997d36f9afb8c32d65fabddd3d2f6678396142f",
+     "batchA2-supplement": "afb921e9ab489554ff1a0b7a5997d36f9afb8c32d65fabddd3d2f6678396142f"
+    },
+    "current_sha256": "afb921e9ab489554ff1a0b7a5997d36f9afb8c32d65fabddd3d2f6678396142f",
+    "current_equals_every_citation": true,
+    "frozen_copy": "shipped: fixtures/producer-frozen/out/B/ctl2-archived-N4_eps2_zero.json.gz"
+   },
+   {
+    "file": "out/B/ctl3-1TeV-N1_reverse.json",
+    "cited_sha256_by_record": {
+     "batchA2-supplement": "808428f8c23152e178f17cd5781048a5f1f08d8dc0fb4b89bec775895c9d876d"
+    },
+    "current_sha256": "808428f8c23152e178f17cd5781048a5f1f08d8dc0fb4b89bec775895c9d876d",
+    "current_equals_every_citation": true,
+    "frozen_copy": "byte-exact copy kept privately by the release steward; not shipped: it contains batch-A3 data or names (no A3 value ships)"
+   },
+   {
+    "file": "out/B/ctl3-1TeV-N2_mirror.json",
+    "cited_sha256_by_record": {
+     "batchA2-supplement": "ce4181196b8fe1c7bbf3405132b2a51b4a21f7f629b89c7cc1943f4836205a2c"
+    },
+    "current_sha256": "ce4181196b8fe1c7bbf3405132b2a51b4a21f7f629b89c7cc1943f4836205a2c",
+    "current_equals_every_citation": true,
+    "frozen_copy": "byte-exact copy kept privately by the release steward; not shipped: it contains batch-A3 data or names (no A3 value ships)"
+   },
+   {
+    "file": "out/B/ctl3-1TeV-N4_eps2_zero.json",
+    "cited_sha256_by_record": {
+     "batchA2-supplement": "e3aa3b19cbcb1c21f2aadd9c1ddd133f37a008becfe546d7ce96ddbd1c172f8d"
+    },
+    "current_sha256": "e3aa3b19cbcb1c21f2aadd9c1ddd133f37a008becfe546d7ce96ddbd1c172f8d",
+    "current_equals_every_citation": true,
+    "frozen_copy": "byte-exact copy kept privately by the release steward; not shipped: it contains batch-A3 data or names (no A3 value ships)"
+   },
+   {
+    "file": "out/B/ctl3-archived-N1_reverse.json",
+    "cited_sha256_by_record": {
+     "batchA2-supplement": "77b2070da5549bf6c3e1e46741d582efe05337d9c743bbae0274f62febe40ced"
+    },
+    "current_sha256": "77b2070da5549bf6c3e1e46741d582efe05337d9c743bbae0274f62febe40ced",
+    "current_equals_every_citation": true,
+    "frozen_copy": "byte-exact copy kept privately by the release steward; not shipped: it contains batch-A3 data or names (no A3 value ships)"
+   },
+   {
+    "file": "out/B/ctl3-archived-N2_mirror.json",
+    "cited_sha256_by_record": {
+     "batchA2-supplement": "cad0f4634ad7b21c60505eaa536ec9c606a7ed8be06ace7d025cfb4df3831177"
+    },
+    "current_sha256": "cad0f4634ad7b21c60505eaa536ec9c606a7ed8be06ace7d025cfb4df3831177",
+    "current_equals_every_citation": true,
+    "frozen_copy": "byte-exact copy kept privately by the release steward; not shipped: it contains batch-A3 data or names (no A3 value ships)"
+   },
+   {
+    "file": "out/B/ctl3-archived-N4_eps2_zero.json",
+    "cited_sha256_by_record": {
+     "batchA2-supplement": "d091c9d174ebc69a464e6176bd1df07eccf9a191b04b0f472018d54ac43ec00b"
+    },
+    "current_sha256": "d091c9d174ebc69a464e6176bd1df07eccf9a191b04b0f472018d54ac43ec00b",
+    "current_equals_every_citation": true,
+    "frozen_copy": "byte-exact copy kept privately by the release steward; not shipped: it contains batch-A3 data or names (no A3 value ships)"
+   },
+   {
+    "file": "out/B/graphs-1TeV-L-norgamma.json",
+    "cited_sha256_by_record": {
+     "batchA-supplement": "f0ce364ca5b91f96bddedf49f1cc66b820ca20931e1aca3d616fcf3c2b64d90a",
+     "batchA2": "f0ce364ca5b91f96bddedf49f1cc66b820ca20931e1aca3d616fcf3c2b64d90a",
+     "batchA2-supplement": "f0ce364ca5b91f96bddedf49f1cc66b820ca20931e1aca3d616fcf3c2b64d90a"
+    },
+    "current_sha256": "f0ce364ca5b91f96bddedf49f1cc66b820ca20931e1aca3d616fcf3c2b64d90a",
+    "current_equals_every_citation": true,
+    "frozen_copy": "byte-exact copy kept privately by the release steward; not shipped: it contains batch-A3 data or names (no A3 value ships)"
+   },
+   {
+    "file": "out/B/graphs-1TeV-L.json",
+    "cited_sha256_by_record": {
+     "batchA-supplement": "105249f21054ed2813fc31e34d1427091a09b2ee5e9d90893d552c1805386494",
+     "batchA2": "105249f21054ed2813fc31e34d1427091a09b2ee5e9d90893d552c1805386494",
+     "batchA2-supplement": "105249f21054ed2813fc31e34d1427091a09b2ee5e9d90893d552c1805386494"
+    },
+    "current_sha256": "105249f21054ed2813fc31e34d1427091a09b2ee5e9d90893d552c1805386494",
+    "current_equals_every_citation": true,
+    "frozen_copy": "byte-exact copy kept privately by the release steward; not shipped: it contains batch-A3 data or names (no A3 value ships)"
+   },
+   {
+    "file": "out/B/graphs-1TeV-N45.json",
+    "cited_sha256_by_record": {
+     "batchA": "88a3ceb055833e7e45e8f4307e4385ea15bb28bef4305d94c98282c666a41992",
+     "batchA-supplement": "88a3ceb055833e7e45e8f4307e4385ea15bb28bef4305d94c98282c666a41992",
+     "batchA2": "88a3ceb055833e7e45e8f4307e4385ea15bb28bef4305d94c98282c666a41992",
+     "batchA2-supplement": "88a3ceb055833e7e45e8f4307e4385ea15bb28bef4305d94c98282c666a41992"
+    },
+    "current_sha256": "88a3ceb055833e7e45e8f4307e4385ea15bb28bef4305d94c98282c666a41992",
+    "current_equals_every_citation": true,
+    "frozen_copy": "byte-exact copy kept privately by the release steward; not shipped: it contains batch-A3 data or names (no A3 value ships)"
+   },
+   {
+    "file": "out/B/graphs-1TeV-S.json",
+    "cited_sha256_by_record": {
+     "batchA": "1ce217cbfe6729becdde83a8ed0d16791cf4fb6578053775617c1f45ea6f79e0",
+     "batchA-supplement": "1ce217cbfe6729becdde83a8ed0d16791cf4fb6578053775617c1f45ea6f79e0",
+     "batchA2": "1ce217cbfe6729becdde83a8ed0d16791cf4fb6578053775617c1f45ea6f79e0",
+     "batchA2-supplement": "1ce217cbfe6729becdde83a8ed0d16791cf4fb6578053775617c1f45ea6f79e0"
+    },
+    "current_sha256": "1ce217cbfe6729becdde83a8ed0d16791cf4fb6578053775617c1f45ea6f79e0",
+    "current_equals_every_citation": true,
+    "frozen_copy": "byte-exact copy kept privately by the release steward; not shipped: it contains batch-A3 data or names (no A3 value ships)"
+   },
+   {
+    "file": "out/B/graphs-1TeV-Swrong.json",
+    "cited_sha256_by_record": {
+     "batchA": "fd1e565ec1ca05f1b1e149c1f7357f5bf50b8efa4588bc3f2647efb1bd71f69c",
+     "batchA-supplement": "fd1e565ec1ca05f1b1e149c1f7357f5bf50b8efa4588bc3f2647efb1bd71f69c",
+     "batchA2": "fd1e565ec1ca05f1b1e149c1f7357f5bf50b8efa4588bc3f2647efb1bd71f69c",
+     "batchA2-supplement": "fd1e565ec1ca05f1b1e149c1f7357f5bf50b8efa4588bc3f2647efb1bd71f69c"
+    },
+    "current_sha256": "fd1e565ec1ca05f1b1e149c1f7357f5bf50b8efa4588bc3f2647efb1bd71f69c",
+    "current_equals_every_citation": true,
+    "frozen_copy": "byte-exact copy kept privately by the release steward; not shipped: it contains batch-A3 data or names (no A3 value ships)"
+   },
+   {
+    "file": "out/B/graphs-1TeV-d4.json",
+    "cited_sha256_by_record": {
+     "batchA": "da31186821ebd3f4287c207f920c30dbea2ca8758cb7724691b7587eed6ecad6",
+     "batchA-supplement": "da31186821ebd3f4287c207f920c30dbea2ca8758cb7724691b7587eed6ecad6",
+     "batchA2": "da31186821ebd3f4287c207f920c30dbea2ca8758cb7724691b7587eed6ecad6",
+     "batchA2-supplement": "da31186821ebd3f4287c207f920c30dbea2ca8758cb7724691b7587eed6ecad6"
+    },
+    "current_sha256": "da31186821ebd3f4287c207f920c30dbea2ca8758cb7724691b7587eed6ecad6",
+    "current_equals_every_citation": true,
+    "frozen_copy": "byte-exact copy kept privately by the release steward; not shipped: it contains batch-A3 data or names (no A3 value ships)"
+   },
+   {
+    "file": "out/B/graphs-1TeV-lam03.json",
+    "cited_sha256_by_record": {
+     "batchA": "9d380c02518be9af0134d7e6f0af55c7dbf2b0583d423915909c9edea780db5b",
+     "batchA-supplement": "9d380c02518be9af0134d7e6f0af55c7dbf2b0583d423915909c9edea780db5b",
+     "batchA2": "9d380c02518be9af0134d7e6f0af55c7dbf2b0583d423915909c9edea780db5b",
+     "batchA2-supplement": "9d380c02518be9af0134d7e6f0af55c7dbf2b0583d423915909c9edea780db5b"
+    },
+    "current_sha256": "9d380c02518be9af0134d7e6f0af55c7dbf2b0583d423915909c9edea780db5b",
+    "current_equals_every_citation": true,
+    "frozen_copy": "byte-exact copy kept privately by the release steward; not shipped: it contains batch-A3 data or names (no A3 value ships)"
+   },
+   {
+    "file": "out/B/graphs-1TeV-prod.json",
+    "cited_sha256_by_record": {
+     "batchA": "ec98896ce786ad7cf49e8eb3fbd551a2678c8ab166fcc36ea2a8be14b3457f73",
+     "batchA-supplement": "ec98896ce786ad7cf49e8eb3fbd551a2678c8ab166fcc36ea2a8be14b3457f73",
+     "batchA2": "ec98896ce786ad7cf49e8eb3fbd551a2678c8ab166fcc36ea2a8be14b3457f73",
+     "batchA2-supplement": "ec98896ce786ad7cf49e8eb3fbd551a2678c8ab166fcc36ea2a8be14b3457f73"
+    },
+    "current_sha256": "ec98896ce786ad7cf49e8eb3fbd551a2678c8ab166fcc36ea2a8be14b3457f73",
+    "current_equals_every_citation": true,
+    "frozen_copy": "byte-exact copy kept privately by the release steward; not shipped: it contains batch-A3 data or names (no A3 value ships)"
+   },
+   {
+    "file": "out/B/graphs-archived-L-norgamma.json",
+    "cited_sha256_by_record": {
+     "batchA-supplement": "c11c237052232a18f6a5e48d710e8cf28cc8c967236eafe633b532bc32912f6d",
+     "batchA2": "c11c237052232a18f6a5e48d710e8cf28cc8c967236eafe633b532bc32912f6d",
+     "batchA2-supplement": "c11c237052232a18f6a5e48d710e8cf28cc8c967236eafe633b532bc32912f6d"
+    },
+    "current_sha256": "c11c237052232a18f6a5e48d710e8cf28cc8c967236eafe633b532bc32912f6d",
+    "current_equals_every_citation": true,
+    "frozen_copy": "byte-exact copy kept privately by the release steward; not shipped: it contains batch-A3 data or names (no A3 value ships)"
+   },
+   {
+    "file": "out/B/graphs-archived-L.json",
+    "cited_sha256_by_record": {
+     "batchA-supplement": "3eb9f5dfb144815485961a284ecec9d9fc855ff00d2c8875da3535ea90832333",
+     "batchA2": "3eb9f5dfb144815485961a284ecec9d9fc855ff00d2c8875da3535ea90832333",
+     "batchA2-supplement": "3eb9f5dfb144815485961a284ecec9d9fc855ff00d2c8875da3535ea90832333"
+    },
+    "current_sha256": "3eb9f5dfb144815485961a284ecec9d9fc855ff00d2c8875da3535ea90832333",
+    "current_equals_every_citation": true,
+    "frozen_copy": "byte-exact copy kept privately by the release steward; not shipped: it contains batch-A3 data or names (no A3 value ships)"
+   },
+   {
+    "file": "out/B/graphs-archived-N45.json",
+    "cited_sha256_by_record": {
+     "batchA": "4d440c8eb469a3d6a5d90bf9da1540ba92eebe44ac5a5ffea32e34424bb3ecf5",
+     "batchA-supplement": "4d440c8eb469a3d6a5d90bf9da1540ba92eebe44ac5a5ffea32e34424bb3ecf5",
+     "batchA2": "4d440c8eb469a3d6a5d90bf9da1540ba92eebe44ac5a5ffea32e34424bb3ecf5",
+     "batchA2-supplement": "4d440c8eb469a3d6a5d90bf9da1540ba92eebe44ac5a5ffea32e34424bb3ecf5"
+    },
+    "current_sha256": "4d440c8eb469a3d6a5d90bf9da1540ba92eebe44ac5a5ffea32e34424bb3ecf5",
+    "current_equals_every_citation": true,
+    "frozen_copy": "byte-exact copy kept privately by the release steward; not shipped: it contains batch-A3 data or names (no A3 value ships)"
+   },
+   {
+    "file": "out/B/graphs-archived-S.json",
+    "cited_sha256_by_record": {
+     "batchA": "fa4e1e776321240a2208baecd20491bf757d9b9710f08ae61d26960000b76021",
+     "batchA-supplement": "fa4e1e776321240a2208baecd20491bf757d9b9710f08ae61d26960000b76021",
+     "batchA2": "fa4e1e776321240a2208baecd20491bf757d9b9710f08ae61d26960000b76021",
+     "batchA2-supplement": "fa4e1e776321240a2208baecd20491bf757d9b9710f08ae61d26960000b76021"
+    },
+    "current_sha256": "fa4e1e776321240a2208baecd20491bf757d9b9710f08ae61d26960000b76021",
+    "current_equals_every_citation": true,
+    "frozen_copy": "byte-exact copy kept privately by the release steward; not shipped: it contains batch-A3 data or names (no A3 value ships)"
+   },
+   {
+    "file": "out/B/graphs-archived-Swrong.json",
+    "cited_sha256_by_record": {
+     "batchA": "83c42f3b483b096ae97a9b0fa068adb0fd06620e5e40de2ad818615b1086b423",
+     "batchA-supplement": "83c42f3b483b096ae97a9b0fa068adb0fd06620e5e40de2ad818615b1086b423",
+     "batchA2": "83c42f3b483b096ae97a9b0fa068adb0fd06620e5e40de2ad818615b1086b423",
+     "batchA2-supplement": "83c42f3b483b096ae97a9b0fa068adb0fd06620e5e40de2ad818615b1086b423"
+    },
+    "current_sha256": "83c42f3b483b096ae97a9b0fa068adb0fd06620e5e40de2ad818615b1086b423",
+    "current_equals_every_citation": true,
+    "frozen_copy": "byte-exact copy kept privately by the release steward; not shipped: it contains batch-A3 data or names (no A3 value ships)"
+   },
+   {
+    "file": "out/B/graphs-archived-d4.json",
+    "cited_sha256_by_record": {
+     "batchA": "285006c68cea518ecdfed1d464199a8dba76a8793217a611fa76a2d52f426c9d",
+     "batchA-supplement": "285006c68cea518ecdfed1d464199a8dba76a8793217a611fa76a2d52f426c9d",
+     "batchA2": "285006c68cea518ecdfed1d464199a8dba76a8793217a611fa76a2d52f426c9d",
+     "batchA2-supplement": "285006c68cea518ecdfed1d464199a8dba76a8793217a611fa76a2d52f426c9d"
+    },
+    "current_sha256": "285006c68cea518ecdfed1d464199a8dba76a8793217a611fa76a2d52f426c9d",
+    "current_equals_every_citation": true,
+    "frozen_copy": "byte-exact copy kept privately by the release steward; not shipped: it contains batch-A3 data or names (no A3 value ships)"
+   },
+   {
+    "file": "out/B/graphs-archived-lam03.json",
+    "cited_sha256_by_record": {
+     "batchA": "f07bde8d9d48d323c1b4038419b4c18ad24ac59d00532cd9f18f9e99e955d3f1",
+     "batchA-supplement": "f07bde8d9d48d323c1b4038419b4c18ad24ac59d00532cd9f18f9e99e955d3f1",
+     "batchA2": "f07bde8d9d48d323c1b4038419b4c18ad24ac59d00532cd9f18f9e99e955d3f1",
+     "batchA2-supplement": "f07bde8d9d48d323c1b4038419b4c18ad24ac59d00532cd9f18f9e99e955d3f1"
+    },
+    "current_sha256": "f07bde8d9d48d323c1b4038419b4c18ad24ac59d00532cd9f18f9e99e955d3f1",
+    "current_equals_every_citation": true,
+    "frozen_copy": "byte-exact copy kept privately by the release steward; not shipped: it contains batch-A3 data or names (no A3 value ships)"
+   },
+   {
+    "file": "out/B/graphs-archived-prod.json",
+    "cited_sha256_by_record": {
+     "batchA": "adf63ad06915b64ec6d897fd263d3c5ff33b4cc2654fa44daba6e252e60e1c20",
+     "batchA-supplement": "adf63ad06915b64ec6d897fd263d3c5ff33b4cc2654fa44daba6e252e60e1c20",
+     "batchA2": "adf63ad06915b64ec6d897fd263d3c5ff33b4cc2654fa44daba6e252e60e1c20",
+     "batchA2-supplement": "adf63ad06915b64ec6d897fd263d3c5ff33b4cc2654fa44daba6e252e60e1c20"
+    },
+    "current_sha256": "adf63ad06915b64ec6d897fd263d3c5ff33b4cc2654fa44daba6e252e60e1c20",
+    "current_equals_every_citation": true,
+    "frozen_copy": "byte-exact copy kept privately by the release steward; not shipped: it contains batch-A3 data or names (no A3 value ships)"
+   },
+   {
+    "file": "out/B/graphs2-1TeV-L.json",
+    "cited_sha256_by_record": {
+     "batchA-supplement": "f65720ced6f40d5f6e7cc828ce808069b1ede548d0ceb2ca88ead57a57841d9d",
+     "batchA2": "f65720ced6f40d5f6e7cc828ce808069b1ede548d0ceb2ca88ead57a57841d9d",
+     "batchA2-supplement": "f65720ced6f40d5f6e7cc828ce808069b1ede548d0ceb2ca88ead57a57841d9d"
+    },
+    "current_sha256": "f65720ced6f40d5f6e7cc828ce808069b1ede548d0ceb2ca88ead57a57841d9d",
+    "current_equals_every_citation": true,
+    "frozen_copy": "shipped: fixtures/producer-frozen/out/B/graphs2-1TeV-L.json.gz"
+   },
+   {
+    "file": "out/B/graphs2-1TeV-N45.json",
+    "cited_sha256_by_record": {
+     "batchA-supplement": "ba86083f3ef4978a7a28516a9ee3fcdf207a225c5299a96eec0aa0cc859b020a",
+     "batchA2": "ba86083f3ef4978a7a28516a9ee3fcdf207a225c5299a96eec0aa0cc859b020a",
+     "batchA2-supplement": "ba86083f3ef4978a7a28516a9ee3fcdf207a225c5299a96eec0aa0cc859b020a"
+    },
+    "current_sha256": "ba86083f3ef4978a7a28516a9ee3fcdf207a225c5299a96eec0aa0cc859b020a",
+    "current_equals_every_citation": true,
+    "frozen_copy": "shipped: fixtures/producer-frozen/out/B/graphs2-1TeV-N45.json.gz"
+   },
+   {
+    "file": "out/B/graphs2-1TeV-S.json",
+    "cited_sha256_by_record": {
+     "batchA-supplement": "3ae95c811819113f99e71ca41a472e933c6680ad3f5f15f979852cb18d8761d5",
+     "batchA2": "3ae95c811819113f99e71ca41a472e933c6680ad3f5f15f979852cb18d8761d5",
+     "batchA2-supplement": "3ae95c811819113f99e71ca41a472e933c6680ad3f5f15f979852cb18d8761d5"
+    },
+    "current_sha256": "3ae95c811819113f99e71ca41a472e933c6680ad3f5f15f979852cb18d8761d5",
+    "current_equals_every_citation": true,
+    "frozen_copy": "shipped: fixtures/producer-frozen/out/B/graphs2-1TeV-S.json.gz"
+   },
+   {
+    "file": "out/B/graphs2-1TeV-Swrong.json",
+    "cited_sha256_by_record": {
+     "batchA-supplement": "60f45ef4ae13654e4821bbfbdceb0a95adcd0c2fc5aa270bf6eba70a8145c8f2",
+     "batchA2": "60f45ef4ae13654e4821bbfbdceb0a95adcd0c2fc5aa270bf6eba70a8145c8f2",
+     "batchA2-supplement": "60f45ef4ae13654e4821bbfbdceb0a95adcd0c2fc5aa270bf6eba70a8145c8f2"
+    },
+    "current_sha256": "60f45ef4ae13654e4821bbfbdceb0a95adcd0c2fc5aa270bf6eba70a8145c8f2",
+    "current_equals_every_citation": true,
+    "frozen_copy": "shipped: fixtures/producer-frozen/out/B/graphs2-1TeV-Swrong.json.gz"
+   },
+   {
+    "file": "out/B/graphs2-1TeV-prod.json",
+    "cited_sha256_by_record": {
+     "batchA-supplement": "56d56cd6a65d00c3eba9113c481cd6d563c945227394175c5fa53ff7e4c53c16",
+     "batchA2": "56d56cd6a65d00c3eba9113c481cd6d563c945227394175c5fa53ff7e4c53c16",
+     "batchA2-supplement": "56d56cd6a65d00c3eba9113c481cd6d563c945227394175c5fa53ff7e4c53c16"
+    },
+    "current_sha256": "56d56cd6a65d00c3eba9113c481cd6d563c945227394175c5fa53ff7e4c53c16",
+    "current_equals_every_citation": true,
+    "frozen_copy": "shipped: fixtures/producer-frozen/out/B/graphs2-1TeV-prod.json.gz"
+   },
+   {
+    "file": "out/B/graphs2-archived-L.json",
+    "cited_sha256_by_record": {
+     "batchA-supplement": "75bf78453b7b3c76a134b9f478947ef8eb9df0a82743754f0f65aaea1706a4f0",
+     "batchA2": "75bf78453b7b3c76a134b9f478947ef8eb9df0a82743754f0f65aaea1706a4f0",
+     "batchA2-supplement": "75bf78453b7b3c76a134b9f478947ef8eb9df0a82743754f0f65aaea1706a4f0"
+    },
+    "current_sha256": "75bf78453b7b3c76a134b9f478947ef8eb9df0a82743754f0f65aaea1706a4f0",
+    "current_equals_every_citation": true,
+    "frozen_copy": "shipped: fixtures/producer-frozen/out/B/graphs2-archived-L.json.gz"
+   },
+   {
+    "file": "out/B/graphs2-archived-N45.json",
+    "cited_sha256_by_record": {
+     "batchA-supplement": "726c68c8b7e2a44fb94cf1adb829ab850c2c65e18b9c733f61330426c70a2222",
+     "batchA2": "726c68c8b7e2a44fb94cf1adb829ab850c2c65e18b9c733f61330426c70a2222",
+     "batchA2-supplement": "726c68c8b7e2a44fb94cf1adb829ab850c2c65e18b9c733f61330426c70a2222"
+    },
+    "current_sha256": "726c68c8b7e2a44fb94cf1adb829ab850c2c65e18b9c733f61330426c70a2222",
+    "current_equals_every_citation": true,
+    "frozen_copy": "shipped: fixtures/producer-frozen/out/B/graphs2-archived-N45.json.gz"
+   },
+   {
+    "file": "out/B/graphs2-archived-S.json",
+    "cited_sha256_by_record": {
+     "batchA-supplement": "9584edeea9bb041b08ba36f406a4740954b3b80f1a9ca789b813e10420a468bf",
+     "batchA2": "9584edeea9bb041b08ba36f406a4740954b3b80f1a9ca789b813e10420a468bf",
+     "batchA2-supplement": "9584edeea9bb041b08ba36f406a4740954b3b80f1a9ca789b813e10420a468bf"
+    },
+    "current_sha256": "9584edeea9bb041b08ba36f406a4740954b3b80f1a9ca789b813e10420a468bf",
+    "current_equals_every_citation": true,
+    "frozen_copy": "shipped: fixtures/producer-frozen/out/B/graphs2-archived-S.json.gz"
+   },
+   {
+    "file": "out/B/graphs2-archived-Swrong.json",
+    "cited_sha256_by_record": {
+     "batchA-supplement": "ac3ea02b437556de29bf26c9d87ba07dcc8ed8cf13bc3725c3ae0b2c306a4d11",
+     "batchA2": "ac3ea02b437556de29bf26c9d87ba07dcc8ed8cf13bc3725c3ae0b2c306a4d11",
+     "batchA2-supplement": "ac3ea02b437556de29bf26c9d87ba07dcc8ed8cf13bc3725c3ae0b2c306a4d11"
+    },
+    "current_sha256": "ac3ea02b437556de29bf26c9d87ba07dcc8ed8cf13bc3725c3ae0b2c306a4d11",
+    "current_equals_every_citation": true,
+    "frozen_copy": "shipped: fixtures/producer-frozen/out/B/graphs2-archived-Swrong.json.gz"
+   },
+   {
+    "file": "out/B/graphs2-archived-lam03.json",
+    "cited_sha256_by_record": {
+     "batchA-supplement": "8135b5b36a62992a0028bf7ea054d681ebb94c6041ac7635fa68fb2063422046",
+     "batchA2": "8135b5b36a62992a0028bf7ea054d681ebb94c6041ac7635fa68fb2063422046",
+     "batchA2-supplement": "8135b5b36a62992a0028bf7ea054d681ebb94c6041ac7635fa68fb2063422046"
+    },
+    "current_sha256": "8135b5b36a62992a0028bf7ea054d681ebb94c6041ac7635fa68fb2063422046",
+    "current_equals_every_citation": true,
+    "frozen_copy": "shipped: fixtures/producer-frozen/out/B/graphs2-archived-lam03.json.gz"
+   },
+   {
+    "file": "out/B/graphs2-archived-prod.json",
+    "cited_sha256_by_record": {
+     "batchA-supplement": "6828a17b8648bfb73b9cab806cb355e759229b87342194666275c3ca04f69123",
+     "batchA2": "6828a17b8648bfb73b9cab806cb355e759229b87342194666275c3ca04f69123",
+     "batchA2-supplement": "6828a17b8648bfb73b9cab806cb355e759229b87342194666275c3ca04f69123"
+    },
+    "current_sha256": "6828a17b8648bfb73b9cab806cb355e759229b87342194666275c3ca04f69123",
+    "current_equals_every_citation": true,
+    "frozen_copy": "shipped: fixtures/producer-frozen/out/B/graphs2-archived-prod.json.gz"
+   },
+   {
+    "file": "out/B/graphs3-1TeV-sub.json",
+    "cited_sha256_by_record": {
+     "batchA2-supplement": "f7aca81b73c8456209663bef23b5927cf11a99ee74e8b1933d3da58851b227aa"
+    },
+    "current_sha256": "f7aca81b73c8456209663bef23b5927cf11a99ee74e8b1933d3da58851b227aa",
+    "current_equals_every_citation": true,
+    "frozen_copy": "byte-exact copy kept privately by the release steward; not shipped: it contains batch-A3 data or names (no A3 value ships)"
+   },
+   {
+    "file": "out/B/graphs3-1TeV-subN45.json",
+    "cited_sha256_by_record": {
+     "batchA2-supplement": "9fde2634f502274241fc1fafcc0dd06fd7bc76eb0096ef5222b4ad6ef1e5287e"
+    },
+    "current_sha256": "9fde2634f502274241fc1fafcc0dd06fd7bc76eb0096ef5222b4ad6ef1e5287e",
+    "current_equals_every_citation": true,
+    "frozen_copy": "byte-exact copy kept privately by the release steward; not shipped: it contains batch-A3 data or names (no A3 value ships)"
+   },
+   {
+    "file": "out/B/graphs3-1TeV-sublam03.json",
+    "cited_sha256_by_record": {
+     "batchA2-supplement": "8e6bdd6cd04d5da7c1a8a348e9261c921cc19922ee73daab439c37eb7d21b61f"
+    },
+    "current_sha256": "8e6bdd6cd04d5da7c1a8a348e9261c921cc19922ee73daab439c37eb7d21b61f",
+    "current_equals_every_citation": true,
+    "frozen_copy": "byte-exact copy kept privately by the release steward; not shipped: it contains batch-A3 data or names (no A3 value ships)"
+   },
+   {
+    "file": "out/B/graphs3-archived-sub.json",
+    "cited_sha256_by_record": {
+     "batchA2-supplement": "a91c4b5cb5cef8d875272bcd7e3905448f30f587e522c45a491d4130eacb8328"
+    },
+    "current_sha256": "a91c4b5cb5cef8d875272bcd7e3905448f30f587e522c45a491d4130eacb8328",
+    "current_equals_every_citation": true,
+    "frozen_copy": "byte-exact copy kept privately by the release steward; not shipped: it contains batch-A3 data or names (no A3 value ships)"
+   },
+   {
+    "file": "out/B/graphs3-archived-subN45.json",
+    "cited_sha256_by_record": {
+     "batchA2-supplement": "a6112cc69d705141d9aa06d5e104c444a2bca1f7144d731f773301f535a90d64"
+    },
+    "current_sha256": "a6112cc69d705141d9aa06d5e104c444a2bca1f7144d731f773301f535a90d64",
+    "current_equals_every_citation": true,
+    "frozen_copy": "byte-exact copy kept privately by the release steward; not shipped: it contains batch-A3 data or names (no A3 value ships)"
+   },
+   {
+    "file": "out/B/graphs3-archived-sublam03.json",
+    "cited_sha256_by_record": {
+     "batchA2-supplement": "085549af5a126eb2a4e8b1f43d3329d8a18b5bdcd19ad7f74afdb27e736279d3"
+    },
+    "current_sha256": "085549af5a126eb2a4e8b1f43d3329d8a18b5bdcd19ad7f74afdb27e736279d3",
+    "current_equals_every_citation": true,
+    "frozen_copy": "byte-exact copy kept privately by the release steward; not shipped: it contains batch-A3 data or names (no A3 value ships)"
+   },
+   {
+    "file": "out/L/summary-1TeV-L-norgamma.json",
+    "cited_sha256_by_record": {
+     "batchA-supplement": "4670d4fbf3272d77d333c1ff0c1386312c0aafb186953d2f43e34781444330d0",
+     "batchA2": "4670d4fbf3272d77d333c1ff0c1386312c0aafb186953d2f43e34781444330d0",
+     "batchA2-supplement": "4670d4fbf3272d77d333c1ff0c1386312c0aafb186953d2f43e34781444330d0"
+    },
+    "current_sha256": "4670d4fbf3272d77d333c1ff0c1386312c0aafb186953d2f43e34781444330d0",
+    "current_equals_every_citation": true,
+    "frozen_copy": "byte-exact copy kept privately by the release steward; not shipped: it contains batch-A3 data or names (no A3 value ships)"
+   },
+   {
+    "file": "out/L/summary-1TeV-L.json",
+    "cited_sha256_by_record": {
+     "batchA-supplement": "17766362d8fd80f2c4d8edfaf9fad783712c5d64153dffb702d5c8602e4f9069",
+     "batchA2": "17766362d8fd80f2c4d8edfaf9fad783712c5d64153dffb702d5c8602e4f9069",
+     "batchA2-supplement": "17766362d8fd80f2c4d8edfaf9fad783712c5d64153dffb702d5c8602e4f9069"
+    },
+    "current_sha256": "17766362d8fd80f2c4d8edfaf9fad783712c5d64153dffb702d5c8602e4f9069",
+    "current_equals_every_citation": true,
+    "frozen_copy": "shipped: fixtures/producer-frozen/out/L/summary-1TeV-L.json.gz"
+   },
+   {
+    "file": "out/L/summary-archived-L-norgamma.json",
+    "cited_sha256_by_record": {
+     "batchA-supplement": "e695c21eff58f1dc300e1919ff1f362c7a595b66072bee23257a5ed4f1b85a45",
+     "batchA2": "e695c21eff58f1dc300e1919ff1f362c7a595b66072bee23257a5ed4f1b85a45",
+     "batchA2-supplement": "e695c21eff58f1dc300e1919ff1f362c7a595b66072bee23257a5ed4f1b85a45"
+    },
+    "current_sha256": "e695c21eff58f1dc300e1919ff1f362c7a595b66072bee23257a5ed4f1b85a45",
+    "current_equals_every_citation": true,
+    "frozen_copy": "byte-exact copy kept privately by the release steward; not shipped: it contains batch-A3 data or names (no A3 value ships)"
+   },
+   {
+    "file": "out/L/summary-archived-L.json",
+    "cited_sha256_by_record": {
+     "batchA-supplement": "2c372712bd3340056538dfe5934949fd819f424a42d37a1f3d4d8bee46a41b04",
+     "batchA2": "2c372712bd3340056538dfe5934949fd819f424a42d37a1f3d4d8bee46a41b04",
+     "batchA2-supplement": "2c372712bd3340056538dfe5934949fd819f424a42d37a1f3d4d8bee46a41b04"
+    },
+    "current_sha256": "deb3307c2722a520463816665d9c7595c3d5084c298aff5ca1c6a6660dfc468c",
+    "current_equals_every_citation": false,
+    "frozen_copy": "none: the file changed after the records were written; the cited version is not available",
+    "changed_after": "modified 2026-12-11 02:32-02:59Z by the producer's later work (batch B); see the review's finding F2"
+   },
+   {
+    "file": "out/P/diag-nq-1TeV-T21.json",
+    "cited_sha256_by_record": {
+     "batchA2-supplement": "e7171497741363902612bc4b5d882416b0ff1ef819b189b3f809ce433b8faeb4"
+    },
+    "current_sha256": "e7171497741363902612bc4b5d882416b0ff1ef819b189b3f809ce433b8faeb4",
+    "current_equals_every_citation": true,
+    "frozen_copy": "byte-exact copy kept privately by the release steward; not shipped: it contains batch-A3 data or names (no A3 value ships)"
+   },
+   {
+    "file": "out/P/olm-req-c0-1TeV-prec34.json",
+    "cited_sha256_by_record": {
+     "batchA2-supplement": "2a66666d41087095f1b21f8bf627a399d46c07772fc28342a15f553bdb5ffbad"
+    },
+    "current_sha256": "2a66666d41087095f1b21f8bf627a399d46c07772fc28342a15f553bdb5ffbad",
+    "current_equals_every_citation": true,
+    "frozen_copy": "byte-exact copy kept privately by the release steward; not shipped: it contains batch-A3 data or names (no A3 value ships)"
+   },
+   {
+    "file": "out/P/olm-req-c0-1TeV.json",
+    "cited_sha256_by_record": {
+     "batchA2-supplement": "6c84968c33eec53bb154f507db05d5c940e932efc5c3e9a835eb8d7f03ccfe45"
+    },
+    "current_sha256": "6c84968c33eec53bb154f507db05d5c940e932efc5c3e9a835eb8d7f03ccfe45",
+    "current_equals_every_citation": true,
+    "frozen_copy": "byte-exact copy kept privately by the release steward; not shipped: it contains batch-A3 data or names (no A3 value ships)"
+   },
+   {
+    "file": "out/P/olm-req-c0-archived.json",
+    "cited_sha256_by_record": {
+     "batchA-supplement": "1e50ec1af3aad08f720741327540081bc70d1d81ea03bcbff7545ab2ccf34469",
+     "batchA2": "1e50ec1af3aad08f720741327540081bc70d1d81ea03bcbff7545ab2ccf34469",
+     "batchA2-supplement": "1e50ec1af3aad08f720741327540081bc70d1d81ea03bcbff7545ab2ccf34469"
+    },
+    "current_sha256": "1e50ec1af3aad08f720741327540081bc70d1d81ea03bcbff7545ab2ccf34469",
+    "current_equals_every_citation": true,
+    "frozen_copy": "byte-exact copy kept privately by the release steward; not shipped: it contains batch-A3 data or names (no A3 value ships)"
+   },
+   {
+    "file": "out/P/olm-res-c0-1TeV-prec34.json",
+    "cited_sha256_by_record": {
+     "batchA2-supplement": "6a2902a728e090f72b64fdfc7938e3326ebf9f7461a7405167b914a4d8597679"
+    },
+    "current_sha256": "6a2902a728e090f72b64fdfc7938e3326ebf9f7461a7405167b914a4d8597679",
+    "current_equals_every_citation": true,
+    "frozen_copy": "shipped: fixtures/producer-frozen/out/P/olm-res-c0-1TeV-prec34.json.gz"
+   },
+   {
+    "file": "out/P/olm-res-c0-1TeV.json",
+    "cited_sha256_by_record": {
+     "batchA2-supplement": "1bf30d679f0eae9846ea862d11e00cda7862fef7847689b46a2aec64af6c9e64"
+    },
+    "current_sha256": "1bf30d679f0eae9846ea862d11e00cda7862fef7847689b46a2aec64af6c9e64",
+    "current_equals_every_citation": true,
+    "frozen_copy": "shipped: fixtures/producer-frozen/out/P/olm-res-c0-1TeV.json.gz"
+   },
+   {
+    "file": "out/P/olm-res-c0-archived.json",
+    "cited_sha256_by_record": {
+     "batchA-supplement": "996931ccbb89733ec8c425d5a2165f3d478437bdca794be506f250b80e1b14d4",
+     "batchA2": "996931ccbb89733ec8c425d5a2165f3d478437bdca794be506f250b80e1b14d4",
+     "batchA2-supplement": "996931ccbb89733ec8c425d5a2165f3d478437bdca794be506f250b80e1b14d4"
+    },
+    "current_sha256": "996931ccbb89733ec8c425d5a2165f3d478437bdca794be506f250b80e1b14d4",
+    "current_equals_every_citation": true,
+    "frozen_copy": "shipped: fixtures/producer-frozen/out/P/olm-res-c0-archived.json.gz"
+   },
+   {
+    "file": "out/P/scalar-1TeV.json",
+    "cited_sha256_by_record": {
+     "batchA-supplement": "e697d5e044acc8a3984eea6ce4d0fc33d21de11610435ed48b7b00e5d1c899de",
+     "batchA2": "e697d5e044acc8a3984eea6ce4d0fc33d21de11610435ed48b7b00e5d1c899de",
+     "batchA2-supplement": "e697d5e044acc8a3984eea6ce4d0fc33d21de11610435ed48b7b00e5d1c899de"
+    },
+    "current_sha256": "e697d5e044acc8a3984eea6ce4d0fc33d21de11610435ed48b7b00e5d1c899de",
+    "current_equals_every_citation": true,
+    "frozen_copy": "byte-exact copy kept privately by the release steward; not shipped: it contains batch-A3 data or names (no A3 value ships)"
+   },
+   {
+    "file": "out/P/scalar-archived.json",
+    "cited_sha256_by_record": {
+     "batchA-supplement": "66a7e9626e342f99e90a0b760842e5c15c326bf20db0377abb121b2ec971e607",
+     "batchA2": "66a7e9626e342f99e90a0b760842e5c15c326bf20db0377abb121b2ec971e607",
+     "batchA2-supplement": "66a7e9626e342f99e90a0b760842e5c15c326bf20db0377abb121b2ec971e607"
+    },
+    "current_sha256": "66a7e9626e342f99e90a0b760842e5c15c326bf20db0377abb121b2ec971e607",
+    "current_equals_every_citation": true,
+    "frozen_copy": "byte-exact copy kept privately by the release steward; not shipped: it contains batch-A3 data or names (no A3 value ships)"
+   },
+   {
+    "file": "out/P/scalar-cmp-1TeV.json",
+    "cited_sha256_by_record": {
+     "batchA2-supplement": "71442d90ecd35504180e9f02f4d222d7fbec5c07fb7a3dd61bbd89a61c2b064a"
+    },
+    "current_sha256": "71442d90ecd35504180e9f02f4d222d7fbec5c07fb7a3dd61bbd89a61c2b064a",
+    "current_equals_every_citation": true,
+    "frozen_copy": "byte-exact copy kept privately by the release steward; not shipped: it contains batch-A3 data or names (no A3 value ships)"
+   },
+   {
+    "file": "out/P/scalar-cmp-archived.json",
+    "cited_sha256_by_record": {
+     "batchA2-supplement": "d20fb7b9cf4b1d29c1cae40ecb8cfd76c41c990d54afc6612e2f1352fe10b7ef"
+    },
+    "current_sha256": "d20fb7b9cf4b1d29c1cae40ecb8cfd76c41c990d54afc6612e2f1352fe10b7ef",
+    "current_equals_every_citation": true,
+    "frozen_copy": "byte-exact copy kept privately by the release steward; not shipped: it contains batch-A3 data or names (no A3 value ships)"
+   },
+   {
+    "file": "out/S/se-1TeV-wrongsheet.json",
+    "cited_sha256_by_record": {
+     "batchA": "61fd4553cc6831f255fa67bb851b7158d096c802968e8a58c327f384fb43b4b1",
+     "batchA-supplement": "61fd4553cc6831f255fa67bb851b7158d096c802968e8a58c327f384fb43b4b1",
+     "batchA2": "61fd4553cc6831f255fa67bb851b7158d096c802968e8a58c327f384fb43b4b1",
+     "batchA2-supplement": "61fd4553cc6831f255fa67bb851b7158d096c802968e8a58c327f384fb43b4b1"
+    },
+    "current_sha256": "61fd4553cc6831f255fa67bb851b7158d096c802968e8a58c327f384fb43b4b1",
+    "current_equals_every_citation": true,
+    "frozen_copy": "shipped: fixtures/producer-frozen/out/S/se-1TeV-wrongsheet.json.gz"
+   },
+   {
+    "file": "out/S/se-1TeV.json",
+    "cited_sha256_by_record": {
+     "batchA": "3f20313e7eb8cb4c93dbc47c2b8369c43046fac1464da954f0a7b2944b86a8c5",
+     "batchA-supplement": "3f20313e7eb8cb4c93dbc47c2b8369c43046fac1464da954f0a7b2944b86a8c5",
+     "batchA2": "3f20313e7eb8cb4c93dbc47c2b8369c43046fac1464da954f0a7b2944b86a8c5",
+     "batchA2-supplement": "3f20313e7eb8cb4c93dbc47c2b8369c43046fac1464da954f0a7b2944b86a8c5"
+    },
+    "current_sha256": "3f20313e7eb8cb4c93dbc47c2b8369c43046fac1464da954f0a7b2944b86a8c5",
+    "current_equals_every_citation": true,
+    "frozen_copy": "shipped: fixtures/producer-frozen/out/S/se-1TeV.json.gz"
+   },
+   {
+    "file": "out/S/se-archived-wrongsheet.json",
+    "cited_sha256_by_record": {
+     "batchA": "64eb9be863345430f3eea0abe973ab81ebd876bb2b506656c67ec513078f94aa",
+     "batchA-supplement": "64eb9be863345430f3eea0abe973ab81ebd876bb2b506656c67ec513078f94aa",
+     "batchA2": "64eb9be863345430f3eea0abe973ab81ebd876bb2b506656c67ec513078f94aa",
+     "batchA2-supplement": "64eb9be863345430f3eea0abe973ab81ebd876bb2b506656c67ec513078f94aa"
+    },
+    "current_sha256": "64eb9be863345430f3eea0abe973ab81ebd876bb2b506656c67ec513078f94aa",
+    "current_equals_every_citation": true,
+    "frozen_copy": "shipped: fixtures/producer-frozen/out/S/se-archived-wrongsheet.json.gz"
+   },
+   {
+    "file": "out/S/se-archived.json",
+    "cited_sha256_by_record": {
+     "batchA": "6ae44920c4e3ab1af32635d504ccc83ce38931c243ea6585eaf693f7b561bb19",
+     "batchA-supplement": "6ae44920c4e3ab1af32635d504ccc83ce38931c243ea6585eaf693f7b561bb19",
+     "batchA2": "6ae44920c4e3ab1af32635d504ccc83ce38931c243ea6585eaf693f7b561bb19",
+     "batchA2-supplement": "6ae44920c4e3ab1af32635d504ccc83ce38931c243ea6585eaf693f7b561bb19"
+    },
+    "current_sha256": "6ae44920c4e3ab1af32635d504ccc83ce38931c243ea6585eaf693f7b561bb19",
+    "current_equals_every_citation": true,
+    "frozen_copy": "shipped: fixtures/producer-frozen/out/S/se-archived.json.gz"
+   },
+   {
+    "file": "out/a3-names.txt",
+    "cited_sha256_by_record": {
+     "batchA2-supplement": "b705a2dcb546ebee649c5da6a1083939efeade13e3c58d4c62bb5f6db1edfa16"
+    },
+    "current_sha256": "b705a2dcb546ebee649c5da6a1083939efeade13e3c58d4c62bb5f6db1edfa16",
+    "current_equals_every_citation": true,
+    "frozen_copy": "byte-exact copy kept privately by the release steward; not shipped: it contains batch-A3 data or names (no A3 value ships)"
+   },
+   {
+    "file": "out/batchA-notes.json",
+    "cited_sha256_by_record": {
+     "batchA": "706f85347a8ea4fbb382b8f67e50cd21bbc34210cffce79d47ace6ad37a3156b",
+     "batchA-supplement": "706f85347a8ea4fbb382b8f67e50cd21bbc34210cffce79d47ace6ad37a3156b",
+     "batchA2": "706f85347a8ea4fbb382b8f67e50cd21bbc34210cffce79d47ace6ad37a3156b",
+     "batchA2-supplement": "706f85347a8ea4fbb382b8f67e50cd21bbc34210cffce79d47ace6ad37a3156b"
+    },
+    "current_sha256": "706f85347a8ea4fbb382b8f67e50cd21bbc34210cffce79d47ace6ad37a3156b",
+    "current_equals_every_citation": true,
+    "frozen_copy": "byte-exact copy kept privately by the release steward; not shipped: it contains batch-A3 data or names (no A3 value ships)"
+   },
+   {
+    "file": "out/batchA-supplement-notes.json",
+    "cited_sha256_by_record": {
+     "batchA-supplement": "09d56a30d242853f1acb6344180f9736192d1b97d626cfb8d4ad9e8192bcccab",
+     "batchA2": "09d56a30d242853f1acb6344180f9736192d1b97d626cfb8d4ad9e8192bcccab",
+     "batchA2-supplement": "09d56a30d242853f1acb6344180f9736192d1b97d626cfb8d4ad9e8192bcccab"
+    },
+    "current_sha256": "09d56a30d242853f1acb6344180f9736192d1b97d626cfb8d4ad9e8192bcccab",
+    "current_equals_every_citation": true,
+    "frozen_copy": "byte-exact copy kept privately by the release steward; not shipped: it contains batch-A3 data or names (no A3 value ships)"
+   },
+   {
+    "file": "out/batchA2-notes.json",
+    "cited_sha256_by_record": {
+     "batchA-supplement": "a4abcabd53a4154ae67e7828ce85dfe43a1a59e1af95b0e33885fb622837be69",
+     "batchA2": "a4abcabd53a4154ae67e7828ce85dfe43a1a59e1af95b0e33885fb622837be69",
+     "batchA2-supplement": "a4abcabd53a4154ae67e7828ce85dfe43a1a59e1af95b0e33885fb622837be69"
+    },
+    "current_sha256": "a4abcabd53a4154ae67e7828ce85dfe43a1a59e1af95b0e33885fb622837be69",
+    "current_equals_every_citation": true,
+    "frozen_copy": "byte-exact copy kept privately by the release steward; not shipped: it contains private paths or account labels"
+   },
+   {
+    "file": "out/batchA2-supplement-notes.json",
+    "cited_sha256_by_record": {
+     "batchA2-supplement": "5930222a3b20bde09b45722618a24261a822bcc956d6c430964ad90a62cd5a30"
+    },
+    "current_sha256": "5930222a3b20bde09b45722618a24261a822bcc956d6c430964ad90a62cd5a30",
+    "current_equals_every_citation": true,
+    "frozen_copy": "byte-exact copy kept privately by the release steward; not shipped: it contains private paths or account labels"
+   },
+   {
+    "file": "out/batchA3-notes.json",
+    "cited_sha256_by_record": {
+     "batchA2-supplement": "d907e8483b972bdd985b1f1e83f408e86f8acb1e0772f4b5a6eb7c69436a63f4"
+    },
+    "current_sha256": "d907e8483b972bdd985b1f1e83f408e86f8acb1e0772f4b5a6eb7c69436a63f4",
+    "current_equals_every_citation": true,
+    "frozen_copy": "byte-exact copy kept privately by the release steward; not shipped: it contains batch-A3 data or names (no A3 value ships)"
+   },
+   {
+    "file": "out/calib/FROZEN.sha256",
+    "cited_sha256_by_record": {
+     "batchA": "4eff7fa1f85ef7654437ecd49574b2c1950549fdd2e7a7624460f279bbaed1ae",
+     "batchA-supplement": "4eff7fa1f85ef7654437ecd49574b2c1950549fdd2e7a7624460f279bbaed1ae",
+     "batchA2": "4eff7fa1f85ef7654437ecd49574b2c1950549fdd2e7a7624460f279bbaed1ae",
+     "batchA2-supplement": "4eff7fa1f85ef7654437ecd49574b2c1950549fdd2e7a7624460f279bbaed1ae"
+    },
+    "current_sha256": "4eff7fa1f85ef7654437ecd49574b2c1950549fdd2e7a7624460f279bbaed1ae",
+    "current_equals_every_citation": true,
+    "frozen_copy": "shipped: fixtures/producer-frozen/out/calib/FROZEN.sha256.gz"
+   },
+   {
+    "file": "out/calib/calib.json",
+    "cited_sha256_by_record": {
+     "batchA": "6816900d3dedf584d9fc5a8d5173a24abf179f309a9932bc11bdcc09cb4befea",
+     "batchA-supplement": "6816900d3dedf584d9fc5a8d5173a24abf179f309a9932bc11bdcc09cb4befea",
+     "batchA2": "6816900d3dedf584d9fc5a8d5173a24abf179f309a9932bc11bdcc09cb4befea",
+     "batchA2-supplement": "6816900d3dedf584d9fc5a8d5173a24abf179f309a9932bc11bdcc09cb4befea"
+    },
+    "current_sha256": "6816900d3dedf584d9fc5a8d5173a24abf179f309a9932bc11bdcc09cb4befea",
+    "current_equals_every_citation": true,
+    "frozen_copy": "shipped: fixtures/producer-frozen/out/calib/calib.json.gz"
+   },
+   {
+    "file": "out/census-endpoint.json",
+    "cited_sha256_by_record": {
+     "batchA-supplement": "61fe3c3682b9eaf1cb2cd8d849d88cde26cb7a64ed3d8cf220b273d30082e514",
+     "batchA2": "61fe3c3682b9eaf1cb2cd8d849d88cde26cb7a64ed3d8cf220b273d30082e514",
+     "batchA2-supplement": "61fe3c3682b9eaf1cb2cd8d849d88cde26cb7a64ed3d8cf220b273d30082e514"
+    },
+    "current_sha256": "61fe3c3682b9eaf1cb2cd8d849d88cde26cb7a64ed3d8cf220b273d30082e514",
+    "current_equals_every_citation": true,
+    "frozen_copy": "byte-exact copy kept privately by the release steward; not shipped: it contains batch-A3 data or names (no A3 value ships)"
+   },
+   {
+    "file": "out/cmp/A2-boxfac.json",
+    "cited_sha256_by_record": {
+     "batchA-supplement": "a0f5773774148a5f928c84b9d42624ed319d74df5b22fa506d87c567c9ba35cb",
+     "batchA2": "a0f5773774148a5f928c84b9d42624ed319d74df5b22fa506d87c567c9ba35cb",
+     "batchA2-supplement": "a0f5773774148a5f928c84b9d42624ed319d74df5b22fa506d87c567c9ba35cb"
+    },
+    "current_sha256": "a0f5773774148a5f928c84b9d42624ed319d74df5b22fa506d87c567c9ba35cb",
+    "current_equals_every_citation": true,
+    "frozen_copy": "shipped: fixtures/producer-frozen/out/cmp/A2-boxfac.json.gz"
+   },
+   {
+    "file": "out/cmp/A2-summary.json",
+    "cited_sha256_by_record": {
+     "batchA-supplement": "85689174f68fa77f88401334cd8a1d4dbb08c46cc7b3fd62ce8b42924870ba81",
+     "batchA2": "85689174f68fa77f88401334cd8a1d4dbb08c46cc7b3fd62ce8b42924870ba81",
+     "batchA2-supplement": "85689174f68fa77f88401334cd8a1d4dbb08c46cc7b3fd62ce8b42924870ba81"
+    },
+    "current_sha256": "85689174f68fa77f88401334cd8a1d4dbb08c46cc7b3fd62ce8b42924870ba81",
+    "current_equals_every_citation": true,
+    "frozen_copy": "byte-exact copy kept privately by the release steward; not shipped: it contains private paths or account labels"
+   },
+   {
+    "file": "out/cmp/A2.json",
+    "cited_sha256_by_record": {
+     "batchA-supplement": "0ff0887aa12cf35a6d0c4748bcf8cafc8aea6f1faf966452497936ded159e05a",
+     "batchA2": "0ff0887aa12cf35a6d0c4748bcf8cafc8aea6f1faf966452497936ded159e05a",
+     "batchA2-supplement": "0ff0887aa12cf35a6d0c4748bcf8cafc8aea6f1faf966452497936ded159e05a"
+    },
+    "current_sha256": "0ff0887aa12cf35a6d0c4748bcf8cafc8aea6f1faf966452497936ded159e05a",
+    "current_equals_every_citation": true,
+    "frozen_copy": "shipped: fixtures/producer-frozen/out/cmp/A2.json.gz"
+   },
+   {
+    "file": "out/cmp/A3-summary.json",
+    "cited_sha256_by_record": {
+     "batchA2-supplement": "4b03b7fe38952a23331b3359db99cbc21fb14d7b497de50df74c7d045316d082"
+    },
+    "current_sha256": "4b03b7fe38952a23331b3359db99cbc21fb14d7b497de50df74c7d045316d082",
+    "current_equals_every_citation": true,
+    "frozen_copy": "byte-exact copy kept privately by the release steward; not shipped: it contains batch-A3 data or names (no A3 value ships)"
+   },
+   {
+    "file": "out/cmp/A3.json",
+    "cited_sha256_by_record": {
+     "batchA2-supplement": "7fd83c6a754d5a0d14583cc95f337a636d7726b72918a1f0401619e31728c80c"
+    },
+    "current_sha256": "7fd83c6a754d5a0d14583cc95f337a636d7726b72918a1f0401619e31728c80c",
+    "current_equals_every_citation": true,
+    "frozen_copy": "byte-exact copy kept privately by the release steward; not shipped: it contains batch-A3 data or names (no A3 value ships)"
+   },
+   {
+    "file": "out/cmp/C-1TeV.json",
+    "cited_sha256_by_record": {
+     "batchA": "b75a1debb0ceae32495c223f93e56505bd62a8ca6f782bffe1df0e3801a773c1",
+     "batchA-supplement": "b75a1debb0ceae32495c223f93e56505bd62a8ca6f782bffe1df0e3801a773c1",
+     "batchA2": "b75a1debb0ceae32495c223f93e56505bd62a8ca6f782bffe1df0e3801a773c1",
+     "batchA2-supplement": "b75a1debb0ceae32495c223f93e56505bd62a8ca6f782bffe1df0e3801a773c1"
+    },
+    "current_sha256": "b75a1debb0ceae32495c223f93e56505bd62a8ca6f782bffe1df0e3801a773c1",
+    "current_equals_every_citation": true,
+    "frozen_copy": "byte-exact copy kept privately by the release steward; not shipped: it contains batch-A3 data or names (no A3 value ships)"
+   },
+   {
+    "file": "out/cmp/C-archived.json",
+    "cited_sha256_by_record": {
+     "batchA": "5a4d9022c9dc29c09059999e237761fd1f74ba41aa9d05e0d0d5daa22cd629ea",
+     "batchA-supplement": "5a4d9022c9dc29c09059999e237761fd1f74ba41aa9d05e0d0d5daa22cd629ea",
+     "batchA2": "5a4d9022c9dc29c09059999e237761fd1f74ba41aa9d05e0d0d5daa22cd629ea",
+     "batchA2-supplement": "5a4d9022c9dc29c09059999e237761fd1f74ba41aa9d05e0d0d5daa22cd629ea"
+    },
+    "current_sha256": "5a4d9022c9dc29c09059999e237761fd1f74ba41aa9d05e0d0d5daa22cd629ea",
+    "current_equals_every_citation": true,
+    "frozen_copy": "byte-exact copy kept privately by the release steward; not shipped: it contains batch-A3 data or names (no A3 value ships)"
+   },
+   {
+    "file": "out/cmp/D1-1TeV-L-norgamma.json",
+    "cited_sha256_by_record": {
+     "batchA-supplement": "c31df9821576ca3622331c79cfd37692b9dab6dd130088b1b08e18e97194fab9",
+     "batchA2": "c31df9821576ca3622331c79cfd37692b9dab6dd130088b1b08e18e97194fab9",
+     "batchA2-supplement": "c31df9821576ca3622331c79cfd37692b9dab6dd130088b1b08e18e97194fab9"
+    },
+    "current_sha256": "c31df9821576ca3622331c79cfd37692b9dab6dd130088b1b08e18e97194fab9",
+    "current_equals_every_citation": true,
+    "frozen_copy": "byte-exact copy kept privately by the release steward; not shipped: it contains batch-A3 data or names (no A3 value ships)"
+   },
+   {
+    "file": "out/cmp/D1-1TeV-L.json",
+    "cited_sha256_by_record": {
+     "batchA-supplement": "07c147c71f39b108d95c5d4ab37ed80ba950a0bfb481bf20b55df0aee0793a1b",
+     "batchA2": "07c147c71f39b108d95c5d4ab37ed80ba950a0bfb481bf20b55df0aee0793a1b",
+     "batchA2-supplement": "07c147c71f39b108d95c5d4ab37ed80ba950a0bfb481bf20b55df0aee0793a1b"
+    },
+    "current_sha256": "07c147c71f39b108d95c5d4ab37ed80ba950a0bfb481bf20b55df0aee0793a1b",
+    "current_equals_every_citation": true,
+    "frozen_copy": "byte-exact copy kept privately by the release steward; not shipped: it contains batch-A3 data or names (no A3 value ships)"
+   },
+   {
+    "file": "out/cmp/D1-archived-L-norgamma.json",
+    "cited_sha256_by_record": {
+     "batchA-supplement": "723a791228f64abc012b53dd2f0166b4d48c278e1d0933416a4e3c382f85c9ba",
+     "batchA2": "723a791228f64abc012b53dd2f0166b4d48c278e1d0933416a4e3c382f85c9ba",
+     "batchA2-supplement": "723a791228f64abc012b53dd2f0166b4d48c278e1d0933416a4e3c382f85c9ba"
+    },
+    "current_sha256": "723a791228f64abc012b53dd2f0166b4d48c278e1d0933416a4e3c382f85c9ba",
+    "current_equals_every_citation": true,
+    "frozen_copy": "byte-exact copy kept privately by the release steward; not shipped: it contains batch-A3 data or names (no A3 value ships)"
+   },
+   {
+    "file": "out/cmp/D1-archived-L.json",
+    "cited_sha256_by_record": {
+     "batchA-supplement": "2cef5d93e67baf65934119be373cafb6999f9b749c1977a29afa0a5a7b89b721",
+     "batchA2": "2cef5d93e67baf65934119be373cafb6999f9b749c1977a29afa0a5a7b89b721",
+     "batchA2-supplement": "2cef5d93e67baf65934119be373cafb6999f9b749c1977a29afa0a5a7b89b721"
+    },
+    "current_sha256": "2cef5d93e67baf65934119be373cafb6999f9b749c1977a29afa0a5a7b89b721",
+    "current_equals_every_citation": true,
+    "frozen_copy": "byte-exact copy kept privately by the release steward; not shipped: it contains batch-A3 data or names (no A3 value ships)"
+   },
+   {
+    "file": "out/cmp/D3.json",
+    "cited_sha256_by_record": {
+     "batchA": "c6d6d6ae5de49075cf90fe25b24c8cd4dbebe06f666a4d0d7fe65ced3f640330",
+     "batchA-supplement": "c6d6d6ae5de49075cf90fe25b24c8cd4dbebe06f666a4d0d7fe65ced3f640330",
+     "batchA2": "c6d6d6ae5de49075cf90fe25b24c8cd4dbebe06f666a4d0d7fe65ced3f640330",
+     "batchA2-supplement": "c6d6d6ae5de49075cf90fe25b24c8cd4dbebe06f666a4d0d7fe65ced3f640330"
+    },
+    "current_sha256": "c6d6d6ae5de49075cf90fe25b24c8cd4dbebe06f666a4d0d7fe65ced3f640330",
+    "current_equals_every_citation": true,
+    "frozen_copy": "shipped: fixtures/producer-frozen/out/cmp/D3.json.gz"
+   },
+   {
+    "file": "out/cmp/N6-1TeV.json",
+    "cited_sha256_by_record": {
+     "batchA": "29cbdbb77dafc6edbfe9de17083dd87562bc38d02a9eced7ab5c40d6796e4d2a",
+     "batchA-supplement": "29cbdbb77dafc6edbfe9de17083dd87562bc38d02a9eced7ab5c40d6796e4d2a",
+     "batchA2": "29cbdbb77dafc6edbfe9de17083dd87562bc38d02a9eced7ab5c40d6796e4d2a",
+     "batchA2-supplement": "29cbdbb77dafc6edbfe9de17083dd87562bc38d02a9eced7ab5c40d6796e4d2a"
+    },
+    "current_sha256": "29cbdbb77dafc6edbfe9de17083dd87562bc38d02a9eced7ab5c40d6796e4d2a",
+    "current_equals_every_citation": true,
+    "frozen_copy": "byte-exact copy kept privately by the release steward; not shipped: it contains batch-A3 data or names (no A3 value ships)"
+   },
+   {
+    "file": "out/cmp/N6-archived.json",
+    "cited_sha256_by_record": {
+     "batchA": "330ace92b5f8ec19e8c82a7ebd94ef50852e7b6a6bdbc8f37b1aa2369eea96c9",
+     "batchA-supplement": "330ace92b5f8ec19e8c82a7ebd94ef50852e7b6a6bdbc8f37b1aa2369eea96c9",
+     "batchA2": "330ace92b5f8ec19e8c82a7ebd94ef50852e7b6a6bdbc8f37b1aa2369eea96c9",
+     "batchA2-supplement": "330ace92b5f8ec19e8c82a7ebd94ef50852e7b6a6bdbc8f37b1aa2369eea96c9"
+    },
+    "current_sha256": "330ace92b5f8ec19e8c82a7ebd94ef50852e7b6a6bdbc8f37b1aa2369eea96c9",
+    "current_equals_every_citation": true,
+    "frozen_copy": "byte-exact copy kept privately by the release steward; not shipped: it contains batch-A3 data or names (no A3 value ships)"
+   },
+   {
+    "file": "out/cmp/ctl-1TeV.json",
+    "cited_sha256_by_record": {
+     "batchA": "585dd8540a0d5dee5a6e0556b15ee61394c249acf875dc11726a1010c3efbcc6",
+     "batchA-supplement": "585dd8540a0d5dee5a6e0556b15ee61394c249acf875dc11726a1010c3efbcc6",
+     "batchA2": "585dd8540a0d5dee5a6e0556b15ee61394c249acf875dc11726a1010c3efbcc6",
+     "batchA2-supplement": "585dd8540a0d5dee5a6e0556b15ee61394c249acf875dc11726a1010c3efbcc6"
+    },
+    "current_sha256": "585dd8540a0d5dee5a6e0556b15ee61394c249acf875dc11726a1010c3efbcc6",
+    "current_equals_every_citation": true,
+    "frozen_copy": "byte-exact copy kept privately by the release steward; not shipped: it contains batch-A3 data or names (no A3 value ships)"
+   },
+   {
+    "file": "out/cmp/ctl-archived.json",
+    "cited_sha256_by_record": {
+     "batchA": "d9fb71ada701cfa0c1550a91ca186c9904819ab4643bc5899bb80fd1873ff328",
+     "batchA-supplement": "d9fb71ada701cfa0c1550a91ca186c9904819ab4643bc5899bb80fd1873ff328",
+     "batchA2": "d9fb71ada701cfa0c1550a91ca186c9904819ab4643bc5899bb80fd1873ff328",
+     "batchA2-supplement": "d9fb71ada701cfa0c1550a91ca186c9904819ab4643bc5899bb80fd1873ff328"
+    },
+    "current_sha256": "d9fb71ada701cfa0c1550a91ca186c9904819ab4643bc5899bb80fd1873ff328",
+    "current_equals_every_citation": true,
+    "frozen_copy": "byte-exact copy kept privately by the release steward; not shipped: it contains batch-A3 data or names (no A3 value ships)"
+   },
+   {
+    "file": "out/cmp/guard-sub.json",
+    "cited_sha256_by_record": {
+     "batchA": "a7187d36fcc922f0a8c83c6d5908f32e5b7d2336aea8eb5894008b8704161bd2",
+     "batchA-supplement": "a7187d36fcc922f0a8c83c6d5908f32e5b7d2336aea8eb5894008b8704161bd2",
+     "batchA2": "a7187d36fcc922f0a8c83c6d5908f32e5b7d2336aea8eb5894008b8704161bd2",
+     "batchA2-supplement": "a7187d36fcc922f0a8c83c6d5908f32e5b7d2336aea8eb5894008b8704161bd2"
+    },
+    "current_sha256": "a7187d36fcc922f0a8c83c6d5908f32e5b7d2336aea8eb5894008b8704161bd2",
+    "current_equals_every_citation": true,
+    "frozen_copy": "byte-exact copy kept privately by the release steward; not shipped: it contains batch-A3 data or names (no A3 value ships)"
+   },
+   {
+    "file": "out/cmp/pre-C-archived.json",
+    "cited_sha256_by_record": {
+     "batchA": "d40d46815e9d5b9f48f7d056c036f4d1eeafc62fd47b2e60ad17100e344147f7",
+     "batchA-supplement": "d40d46815e9d5b9f48f7d056c036f4d1eeafc62fd47b2e60ad17100e344147f7",
+     "batchA2": "d40d46815e9d5b9f48f7d056c036f4d1eeafc62fd47b2e60ad17100e344147f7",
+     "batchA2-supplement": "d40d46815e9d5b9f48f7d056c036f4d1eeafc62fd47b2e60ad17100e344147f7"
+    },
+    "current_sha256": "d40d46815e9d5b9f48f7d056c036f4d1eeafc62fd47b2e60ad17100e344147f7",
+    "current_equals_every_citation": true,
+    "frozen_copy": "byte-exact copy kept privately by the release steward; not shipped: it contains batch-A3 data or names (no A3 value ships)"
+   },
+   {
+    "file": "out/d3-1TeV-B.json",
+    "cited_sha256_by_record": {
+     "batchA": "2973474beef06913f1781d894667ddeb8ac1d2d975a48c5ff4c27421f60def4a",
+     "batchA-supplement": "2973474beef06913f1781d894667ddeb8ac1d2d975a48c5ff4c27421f60def4a",
+     "batchA2": "2973474beef06913f1781d894667ddeb8ac1d2d975a48c5ff4c27421f60def4a",
+     "batchA2-supplement": "2973474beef06913f1781d894667ddeb8ac1d2d975a48c5ff4c27421f60def4a"
+    },
+    "current_sha256": "2973474beef06913f1781d894667ddeb8ac1d2d975a48c5ff4c27421f60def4a",
+    "current_equals_every_citation": true,
+    "frozen_copy": "byte-exact copy kept privately by the release steward; not shipped: it contains private paths or account labels"
+   },
+   {
+    "file": "out/d3-archived-B.json",
+    "cited_sha256_by_record": {
+     "batchA": "32cb6f59f2b62b1e00f41f5634bd7968ad14b04bb667ce51e3d01e84c86e1dc3",
+     "batchA-supplement": "32cb6f59f2b62b1e00f41f5634bd7968ad14b04bb667ce51e3d01e84c86e1dc3",
+     "batchA2": "32cb6f59f2b62b1e00f41f5634bd7968ad14b04bb667ce51e3d01e84c86e1dc3",
+     "batchA2-supplement": "32cb6f59f2b62b1e00f41f5634bd7968ad14b04bb667ce51e3d01e84c86e1dc3"
+    },
+    "current_sha256": "32cb6f59f2b62b1e00f41f5634bd7968ad14b04bb667ce51e3d01e84c86e1dc3",
+    "current_equals_every_citation": true,
+    "frozen_copy": "byte-exact copy kept privately by the release steward; not shipped: it contains private paths or account labels"
+   },
+   {
+    "file": "out/g7-factor-table.json",
+    "cited_sha256_by_record": {
+     "batchA": "d62af7e7d55ccfa7c28fb287f3ddb0326f42f22f74e51a287eb8c6485e7b3f86",
+     "batchA-supplement": "d62af7e7d55ccfa7c28fb287f3ddb0326f42f22f74e51a287eb8c6485e7b3f86",
+     "batchA2": "d62af7e7d55ccfa7c28fb287f3ddb0326f42f22f74e51a287eb8c6485e7b3f86",
+     "batchA2-supplement": "d62af7e7d55ccfa7c28fb287f3ddb0326f42f22f74e51a287eb8c6485e7b3f86"
+    },
+    "current_sha256": "d62af7e7d55ccfa7c28fb287f3ddb0326f42f22f74e51a287eb8c6485e7b3f86",
+    "current_equals_every_citation": true,
+    "frozen_copy": "byte-exact copy kept privately by the release steward; not shipped: it contains batch-A3 data or names (no A3 value ships)"
+   },
+   {
+    "file": "out/keymap-A.json",
+    "cited_sha256_by_record": {
+     "batchA": "54df9b495f2ccd322a10fb71d42f10924e67aeb0985067965223556df056a1a1",
+     "batchA-supplement": "54df9b495f2ccd322a10fb71d42f10924e67aeb0985067965223556df056a1a1",
+     "batchA2": "54df9b495f2ccd322a10fb71d42f10924e67aeb0985067965223556df056a1a1",
+     "batchA2-supplement": "54df9b495f2ccd322a10fb71d42f10924e67aeb0985067965223556df056a1a1"
+    },
+    "current_sha256": "54df9b495f2ccd322a10fb71d42f10924e67aeb0985067965223556df056a1a1",
+    "current_equals_every_citation": true,
+    "frozen_copy": "byte-exact copy kept privately by the release steward; not shipped: it contains batch-A3 data or names (no A3 value ships)"
+   },
+   {
+    "file": "out/keymap-A2.json",
+    "cited_sha256_by_record": {
+     "batchA-supplement": "a41fbcd740e7b47763f6bd5bbe23998d4400a96ea9f7673e9d634749ac040bfe",
+     "batchA2": "a41fbcd740e7b47763f6bd5bbe23998d4400a96ea9f7673e9d634749ac040bfe",
+     "batchA2-supplement": "a41fbcd740e7b47763f6bd5bbe23998d4400a96ea9f7673e9d634749ac040bfe"
+    },
+    "current_sha256": "a41fbcd740e7b47763f6bd5bbe23998d4400a96ea9f7673e9d634749ac040bfe",
+    "current_equals_every_citation": true,
+    "frozen_copy": "shipped: fixtures/producer-frozen/out/keymap-A2.json.gz"
+   },
+   {
+    "file": "out/release/batchA-values.json",
+    "cited_sha256_by_record": {
+     "batchA": "d538c7dd275a7cea1c576ff460f666d96a06cde25a802f25502bf7bda9a474c9",
+     "batchA-supplement": "d538c7dd275a7cea1c576ff460f666d96a06cde25a802f25502bf7bda9a474c9",
+     "batchA2": "d538c7dd275a7cea1c576ff460f666d96a06cde25a802f25502bf7bda9a474c9",
+     "batchA2-supplement": "d538c7dd275a7cea1c576ff460f666d96a06cde25a802f25502bf7bda9a474c9"
+    },
+    "current_sha256": "d538c7dd275a7cea1c576ff460f666d96a06cde25a802f25502bf7bda9a474c9",
+    "current_equals_every_citation": true,
+    "frozen_copy": "shipped: fixtures/producer-frozen/out/release/batchA-values.json.gz"
+   },
+   {
+    "file": "out/release/batchA2-values.json",
+    "cited_sha256_by_record": {
+     "batchA-supplement": "e6c6fcb3e67c7d4e4841b858ebbc2f0098e82297443dac1c6a98b67bca63d98e",
+     "batchA2": "e6c6fcb3e67c7d4e4841b858ebbc2f0098e82297443dac1c6a98b67bca63d98e",
+     "batchA2-supplement": "e6c6fcb3e67c7d4e4841b858ebbc2f0098e82297443dac1c6a98b67bca63d98e"
+    },
+    "current_sha256": "e6c6fcb3e67c7d4e4841b858ebbc2f0098e82297443dac1c6a98b67bca63d98e",
+    "current_equals_every_citation": true,
+    "frozen_copy": "shipped: fixtures/producer-frozen/out/release/batchA2-values.json.gz"
+   },
+   {
+    "file": "out/release/batchA3-values.json",
+    "cited_sha256_by_record": {
+     "batchA2-supplement": "f460dcd809ed77baa5ebbbad92e818ad54735800241c55e867b3cb948712137f"
+    },
+    "current_sha256": "f460dcd809ed77baa5ebbbad92e818ad54735800241c55e867b3cb948712137f",
+    "current_equals_every_citation": true,
+    "frozen_copy": "byte-exact copy kept privately by the release steward; not shipped: it contains batch-A3 data or names (no A3 value ships)"
+   },
+   {
+    "file": "src/a2_boxfac.py",
+    "cited_sha256_by_record": {
+     "batchA-supplement": "0e55a241c9baafab239521c5adb28f85787b4e069a8eb93ec2b37f230554b169",
+     "batchA2": "0e55a241c9baafab239521c5adb28f85787b4e069a8eb93ec2b37f230554b169",
+     "batchA2-supplement": "0e55a241c9baafab239521c5adb28f85787b4e069a8eb93ec2b37f230554b169"
+    },
+    "current_sha256": "0e55a241c9baafab239521c5adb28f85787b4e069a8eb93ec2b37f230554b169",
+    "current_equals_every_citation": true,
+    "frozen_copy": "shipped: fixtures/producer-frozen/src/a2_boxfac.py.gz"
+   },
+   {
+    "file": "src/a2_build.py",
+    "cited_sha256_by_record": {
+     "batchA-supplement": "c10b8d79b20b2c0ca84246aaff59c51a7f286faa3bc045a519a21bf8a66b0bf0",
+     "batchA2": "c10b8d79b20b2c0ca84246aaff59c51a7f286faa3bc045a519a21bf8a66b0bf0",
+     "batchA2-supplement": "c10b8d79b20b2c0ca84246aaff59c51a7f286faa3bc045a519a21bf8a66b0bf0"
+    },
+    "current_sha256": "c10b8d79b20b2c0ca84246aaff59c51a7f286faa3bc045a519a21bf8a66b0bf0",
+    "current_equals_every_citation": true,
+    "frozen_copy": "byte-exact copy kept privately by the release steward; not shipped: it contains private paths or account labels"
+   },
+   {
+    "file": "src/a2_scalar.py",
+    "cited_sha256_by_record": {
+     "batchA2-supplement": "7b0b207ad4375ebc5ad1c9e349ad19ad6feecd4bcb554ecaf48f523a747cf4d9"
+    },
+    "current_sha256": "7b0b207ad4375ebc5ad1c9e349ad19ad6feecd4bcb554ecaf48f523a747cf4d9",
+    "current_equals_every_citation": true,
+    "frozen_copy": "shipped: fixtures/producer-frozen/src/a2_scalar.py.gz"
+   },
+   {
+    "file": "src/a3_build.py",
+    "cited_sha256_by_record": {
+     "batchA2-supplement": "2cbf4a34711ec6815d26429fe2a9b17b18869b61b7c9efef9f88f71a26a36613"
+    },
+    "current_sha256": "2cbf4a34711ec6815d26429fe2a9b17b18869b61b7c9efef9f88f71a26a36613",
+    "current_equals_every_citation": true,
+    "frozen_copy": "byte-exact copy kept privately by the release steward; not shipped: it contains batch-A3 data or names (no A3 value ships)"
+   },
+   {
+    "file": "src/a3_prep.py",
+    "cited_sha256_by_record": {
+     "batchA-supplement": "cc32c56e9354750475f7f76485d218102d797cb10485e1dcffe091149b938247",
+     "batchA2": "cc32c56e9354750475f7f76485d218102d797cb10485e1dcffe091149b938247",
+     "batchA2-supplement": "2daac61dbb1c4dd714dd7cdf45c115e294c0134678a687d4fc6bc13848c8f434"
+    },
+    "current_sha256": "2daac61dbb1c4dd714dd7cdf45c115e294c0134678a687d4fc6bc13848c8f434",
+    "current_equals_every_citation": false,
+    "frozen_copy": "none: the file changed after the records were written; the cited version is not available",
+    "changed_after": "modified 2026-12-11 02:32-02:59Z by the producer's later work (batch B); see the review's finding F2"
+   },
+   {
+    "file": "src/batchA_build.py",
+    "cited_sha256_by_record": {
+     "batchA": "2c3dbb180c39b89c437312a1c0ecdb8d3a5ab785dd3db9bd9a3214e726c1cf17",
+     "batchA-supplement": "2c3dbb180c39b89c437312a1c0ecdb8d3a5ab785dd3db9bd9a3214e726c1cf17",
+     "batchA2": "2c3dbb180c39b89c437312a1c0ecdb8d3a5ab785dd3db9bd9a3214e726c1cf17",
+     "batchA2-supplement": "2c3dbb180c39b89c437312a1c0ecdb8d3a5ab785dd3db9bd9a3214e726c1cf17"
+    },
+    "current_sha256": "2c3dbb180c39b89c437312a1c0ecdb8d3a5ab785dd3db9bd9a3214e726c1cf17",
+    "current_equals_every_citation": true,
+    "frozen_copy": "byte-exact copy kept privately by the release steward; not shipped: it contains batch-A3 data or names (no A3 value ships)"
+   },
+   {
+    "file": "src/calib3.py",
+    "cited_sha256_by_record": {
+     "batchA": "7b0f40d91184ffe2c075a304830ee00c25c1f04016df36cc94a3efd4002a16e5",
+     "batchA-supplement": "7b0f40d91184ffe2c075a304830ee00c25c1f04016df36cc94a3efd4002a16e5",
+     "batchA2": "7b0f40d91184ffe2c075a304830ee00c25c1f04016df36cc94a3efd4002a16e5",
+     "batchA2-supplement": "7b0f40d91184ffe2c075a304830ee00c25c1f04016df36cc94a3efd4002a16e5"
+    },
+    "current_sha256": "7b0f40d91184ffe2c075a304830ee00c25c1f04016df36cc94a3efd4002a16e5",
+    "current_equals_every_citation": true,
+    "frozen_copy": "byte-exact copy kept privately by the release steward; not shipped: it contains batch-A3 data or names (no A3 value ships)"
+   },
+   {
+    "file": "src/census_endpoint.py",
+    "cited_sha256_by_record": {
+     "batchA-supplement": "05c716641bd3169ac85e58d1e10165dbf73302afcf276075435f82bd1f4af422",
+     "batchA2": "05c716641bd3169ac85e58d1e10165dbf73302afcf276075435f82bd1f4af422",
+     "batchA2-supplement": "05c716641bd3169ac85e58d1e10165dbf73302afcf276075435f82bd1f4af422"
+    },
+    "current_sha256": "05c716641bd3169ac85e58d1e10165dbf73302afcf276075435f82bd1f4af422",
+    "current_equals_every_citation": true,
+    "frozen_copy": "shipped: fixtures/producer-frozen/src/census_endpoint.py.gz"
+   },
+   {
+    "file": "src/cmp3.py",
+    "cited_sha256_by_record": {
+     "batchA": "b5da745d3dc76d39f7416d5dc24c537dff6eb85d546254b26a917e3dcb24354a",
+     "batchA-supplement": "b5da745d3dc76d39f7416d5dc24c537dff6eb85d546254b26a917e3dcb24354a",
+     "batchA2": "b5da745d3dc76d39f7416d5dc24c537dff6eb85d546254b26a917e3dcb24354a",
+     "batchA2-supplement": "b5da745d3dc76d39f7416d5dc24c537dff6eb85d546254b26a917e3dcb24354a"
+    },
+    "current_sha256": "b5da745d3dc76d39f7416d5dc24c537dff6eb85d546254b26a917e3dcb24354a",
+    "current_equals_every_citation": true,
+    "frozen_copy": "shipped: fixtures/producer-frozen/src/cmp3.py.gz"
+   },
+   {
+    "file": "src/ctl3.py",
+    "cited_sha256_by_record": {
+     "batchA": "0ef6d1aaf1d82d636fcd654a45611cb0fa209a07cf2f62b798b28513646cba28",
+     "batchA-supplement": "0ef6d1aaf1d82d636fcd654a45611cb0fa209a07cf2f62b798b28513646cba28",
+     "batchA2": "0ef6d1aaf1d82d636fcd654a45611cb0fa209a07cf2f62b798b28513646cba28",
+     "batchA2-supplement": "0ef6d1aaf1d82d636fcd654a45611cb0fa209a07cf2f62b798b28513646cba28"
+    },
+    "current_sha256": "0ef6d1aaf1d82d636fcd654a45611cb0fa209a07cf2f62b798b28513646cba28",
+    "current_equals_every_citation": true,
+    "frozen_copy": "byte-exact copy kept privately by the release steward; not shipped: it contains batch-A3 data or names (no A3 value ships)"
+   },
+   {
+    "file": "src/d3_qqblocks.py",
+    "cited_sha256_by_record": {
+     "batchA": "1746238eedd37baff1c222fba4adfa79cacf38fe8f3c4d96c7558014efc55714",
+     "batchA-supplement": "1746238eedd37baff1c222fba4adfa79cacf38fe8f3c4d96c7558014efc55714",
+     "batchA2": "1746238eedd37baff1c222fba4adfa79cacf38fe8f3c4d96c7558014efc55714",
+     "batchA2-supplement": "1746238eedd37baff1c222fba4adfa79cacf38fe8f3c4d96c7558014efc55714"
+    },
+    "current_sha256": "1746238eedd37baff1c222fba4adfa79cacf38fe8f3c4d96c7558014efc55714",
+    "current_equals_every_citation": true,
+    "frozen_copy": "byte-exact copy kept privately by the release steward; not shipped: it contains private paths or account labels"
+   },
+   {
+    "file": "src/d3eval.py",
+    "cited_sha256_by_record": {
+     "batchA": "0c9bbdcc41cdf856407ea25e191f0dbd86d361c03feb13f57c75bdf1d6899d6f",
+     "batchA-supplement": "0c9bbdcc41cdf856407ea25e191f0dbd86d361c03feb13f57c75bdf1d6899d6f",
+     "batchA2": "0c9bbdcc41cdf856407ea25e191f0dbd86d361c03feb13f57c75bdf1d6899d6f",
+     "batchA2-supplement": "0c9bbdcc41cdf856407ea25e191f0dbd86d361c03feb13f57c75bdf1d6899d6f"
+    },
+    "current_sha256": "0c9bbdcc41cdf856407ea25e191f0dbd86d361c03feb13f57c75bdf1d6899d6f",
+    "current_equals_every_citation": true,
+    "frozen_copy": "shipped: fixtures/producer-frozen/src/d3eval.py.gz"
+   },
+   {
+    "file": "src/g7_table.py",
+    "cited_sha256_by_record": {
+     "batchA": "aaaeccbf2b18e1845986f628719adc7a3050ec85dca84c4100a865aca5549b2f",
+     "batchA-supplement": "aaaeccbf2b18e1845986f628719adc7a3050ec85dca84c4100a865aca5549b2f",
+     "batchA2": "aaaeccbf2b18e1845986f628719adc7a3050ec85dca84c4100a865aca5549b2f",
+     "batchA2-supplement": "aaaeccbf2b18e1845986f628719adc7a3050ec85dca84c4100a865aca5549b2f"
+    },
+    "current_sha256": "aaaeccbf2b18e1845986f628719adc7a3050ec85dca84c4100a865aca5549b2f",
+    "current_equals_every_citation": true,
+    "frozen_copy": "byte-exact copy kept privately by the release steward; not shipped: it contains private paths or account labels"
+   },
+   {
+    "file": "src/guard3.py",
+    "cited_sha256_by_record": {
+     "batchA": "4258778f40240268fc553d5698bb91e36255046febf6e4af82d4a77ab39b4148",
+     "batchA-supplement": "4258778f40240268fc553d5698bb91e36255046febf6e4af82d4a77ab39b4148",
+     "batchA2": "4258778f40240268fc553d5698bb91e36255046febf6e4af82d4a77ab39b4148",
+     "batchA2-supplement": "4258778f40240268fc553d5698bb91e36255046febf6e4af82d4a77ab39b4148"
+    },
+    "current_sha256": "4258778f40240268fc553d5698bb91e36255046febf6e4af82d4a77ab39b4148",
+    "current_equals_every_citation": true,
+    "frozen_copy": "byte-exact copy kept privately by the release steward; not shipped: it contains batch-A3 data or names (no A3 value ships)"
+   },
+   {
+    "file": "src/keymap.py",
+    "cited_sha256_by_record": {
+     "batchA": "54e4cf30015fbaef74f66b661995e43af918fd7c03e8517e91932460d9ef97b4",
+     "batchA-supplement": "54e4cf30015fbaef74f66b661995e43af918fd7c03e8517e91932460d9ef97b4",
+     "batchA2": "54e4cf30015fbaef74f66b661995e43af918fd7c03e8517e91932460d9ef97b4",
+     "batchA2-supplement": "54e4cf30015fbaef74f66b661995e43af918fd7c03e8517e91932460d9ef97b4"
+    },
+    "current_sha256": "54e4cf30015fbaef74f66b661995e43af918fd7c03e8517e91932460d9ef97b4",
+    "current_equals_every_citation": true,
+    "frozen_copy": "shipped: fixtures/producer-frozen/src/keymap.py.gz"
+   },
+   {
+    "file": "src/lib_ninja.py",
+    "cited_sha256_by_record": {
+     "batchA": "81f805087726fd767c63769d5ca014d2938819bbd55dc68471cb2144257047a8",
+     "batchA-supplement": "81f805087726fd767c63769d5ca014d2938819bbd55dc68471cb2144257047a8",
+     "batchA2": "81f805087726fd767c63769d5ca014d2938819bbd55dc68471cb2144257047a8",
+     "batchA2-supplement": "81f805087726fd767c63769d5ca014d2938819bbd55dc68471cb2144257047a8"
+    },
+    "current_sha256": "81f805087726fd767c63769d5ca014d2938819bbd55dc68471cb2144257047a8",
+    "current_equals_every_citation": true,
+    "frozen_copy": "shipped: fixtures/producer-frozen/src/lib_ninja.py.gz"
+   },
+   {
+    "file": "src/make_batch.py",
+    "cited_sha256_by_record": {
+     "batchA": "acf4a59aa5a43e8ca05483650f81c2f2a13ec98ff61215c7e3455972b5ba75b1",
+     "batchA-supplement": "959cb5732286d1af908b1837eeb6e911413ce6b72a3f80e1906a4fbb01180594",
+     "batchA2": "959cb5732286d1af908b1837eeb6e911413ce6b72a3f80e1906a4fbb01180594",
+     "batchA2-supplement": "cf84b294dc44381fc44d9528023cfc97905f3877b19306638d87706d7f41b49d"
+    },
+    "current_sha256": "cf84b294dc44381fc44d9528023cfc97905f3877b19306638d87706d7f41b49d",
+    "current_equals_every_citation": false,
+    "frozen_copy": "none: the file changed after the records were written; the cited version is not available",
+    "changed_after": "modified 2026-12-11 02:32-02:59Z by the producer's later work (batch B); see the review's finding F2"
+   },
+   {
+    "file": "src/olm_call.py",
+    "cited_sha256_by_record": {
+     "batchA-supplement": "a454008225d2bc36b278c0126e033750d45114c3a98b1d8320cd2a5acee303e8",
+     "batchA2": "a454008225d2bc36b278c0126e033750d45114c3a98b1d8320cd2a5acee303e8",
+     "batchA2-supplement": "0370c5afe2928088364eae129e99a6c905df54298108101e9c0a01a7632943bf"
+    },
+    "current_sha256": "0370c5afe2928088364eae129e99a6c905df54298108101e9c0a01a7632943bf",
+    "current_equals_every_citation": false,
+    "frozen_copy": "none: the file changed after the records were written; the cited version is not available",
+    "changed_after": "modified 2026-12-11 02:32-02:59Z by the producer's later work (batch B); see the review's finding F2"
+   },
+   {
+    "file": "src/p_diag_nq.py",
+    "cited_sha256_by_record": {
+     "batchA2-supplement": "abf6c7aede9035b4c87cbc2735fff81ebf377dd4fc835b044bdb415cf2b6403e"
+    },
+    "current_sha256": "abf6c7aede9035b4c87cbc2735fff81ebf377dd4fc835b044bdb415cf2b6403e",
+    "current_equals_every_citation": true,
+    "frozen_copy": "byte-exact copy kept privately by the release steward; not shipped: it contains batch-A3 data or names (no A3 value ships)"
+   },
+   {
+    "file": "src/p_scalar_cmp.py",
+    "cited_sha256_by_record": {
+     "batchA2-supplement": "5820a49e5f547e2b74d465856a33c2eb13dc9ffe47b09b1af096e5f5d2ec3d42"
+    },
+    "current_sha256": "5820a49e5f547e2b74d465856a33c2eb13dc9ffe47b09b1af096e5f5d2ec3d42",
+    "current_equals_every_citation": true,
+    "frozen_copy": "shipped: fixtures/producer-frozen/src/p_scalar_cmp.py.gz"
+   },
+   {
+    "file": "src/queue.py",
+    "cited_sha256_by_record": {
+     "batchA": "d99a6cb3bfa986e8c61ca25a2075352cf1a3b6804f1634e6d9d80557d320465a",
+     "batchA-supplement": "d99a6cb3bfa986e8c61ca25a2075352cf1a3b6804f1634e6d9d80557d320465a",
+     "batchA2": "d99a6cb3bfa986e8c61ca25a2075352cf1a3b6804f1634e6d9d80557d320465a",
+     "batchA2-supplement": "d99a6cb3bfa986e8c61ca25a2075352cf1a3b6804f1634e6d9d80557d320465a"
+    },
+    "current_sha256": "d99a6cb3bfa986e8c61ca25a2075352cf1a3b6804f1634e6d9d80557d320465a",
+    "current_equals_every_citation": true,
+    "frozen_copy": "shipped: fixtures/producer-frozen/src/queue.py.gz"
+   },
+   {
+    "file": "src/rb3_graph.py",
+    "cited_sha256_by_record": {
+     "batchA": "009adadb37ab718a5d19e6c98fd12e126a1e389ccc0184d0684252b9ae42f931",
+     "batchA-supplement": "009adadb37ab718a5d19e6c98fd12e126a1e389ccc0184d0684252b9ae42f931",
+     "batchA2": "009adadb37ab718a5d19e6c98fd12e126a1e389ccc0184d0684252b9ae42f931",
+     "batchA2-supplement": "009adadb37ab718a5d19e6c98fd12e126a1e389ccc0184d0684252b9ae42f931"
+    },
+    "current_sha256": "009adadb37ab718a5d19e6c98fd12e126a1e389ccc0184d0684252b9ae42f931",
+    "current_equals_every_citation": true,
+    "frozen_copy": "shipped: fixtures/producer-frozen/src/rb3_graph.py.gz"
+   },
+   {
+    "file": "src/rb3_run.py",
+    "cited_sha256_by_record": {
+     "batchA": "4b3ef9b2c7d619831fb42a16715aba9a044fc360b510e197649150ab231d2ee2",
+     "batchA-supplement": "25fa9aa9722cd6350e82a8fb136f6a7f5041f14a177a239f24e89310ff7dfcd4",
+     "batchA2": "25fa9aa9722cd6350e82a8fb136f6a7f5041f14a177a239f24e89310ff7dfcd4",
+     "batchA2-supplement": "25fa9aa9722cd6350e82a8fb136f6a7f5041f14a177a239f24e89310ff7dfcd4"
+    },
+    "current_sha256": "1bb9421514ccebba73f54105abf334f9622535b9cb777ba31ad7919cab1466d3",
+    "current_equals_every_citation": false,
+    "frozen_copy": "none: the file changed after the records were written; the cited version is not available",
+    "changed_after": "modified 2026-12-11 02:32-02:59Z by the producer's later work (batch B); see the review's finding F2"
+   },
+   {
+    "file": "src/rb_assemble.py",
+    "cited_sha256_by_record": {
+     "batchA": "0a873de180af21b9c3eb70c473edb6095652ddf73d4433bfe429261a905b5f1e",
+     "batchA-supplement": "0a873de180af21b9c3eb70c473edb6095652ddf73d4433bfe429261a905b5f1e",
+     "batchA2": "0a873de180af21b9c3eb70c473edb6095652ddf73d4433bfe429261a905b5f1e",
+     "batchA2-supplement": "0a873de180af21b9c3eb70c473edb6095652ddf73d4433bfe429261a905b5f1e"
+    },
+    "current_sha256": "0a873de180af21b9c3eb70c473edb6095652ddf73d4433bfe429261a905b5f1e",
+    "current_equals_every_citation": true,
+    "frozen_copy": "shipped: fixtures/producer-frozen/src/rb_assemble.py.gz"
+   },
+   {
+    "file": "src/rb_blocks.py",
+    "cited_sha256_by_record": {
+     "batchA": "fd52e83a776b4a6d27f8c65a0f48542dbc68156c2bf6c8fa5d5b7c6114ac3610",
+     "batchA-supplement": "fd52e83a776b4a6d27f8c65a0f48542dbc68156c2bf6c8fa5d5b7c6114ac3610",
+     "batchA2": "fd52e83a776b4a6d27f8c65a0f48542dbc68156c2bf6c8fa5d5b7c6114ac3610",
+     "batchA2-supplement": "fd52e83a776b4a6d27f8c65a0f48542dbc68156c2bf6c8fa5d5b7c6114ac3610"
+    },
+    "current_sha256": "fd52e83a776b4a6d27f8c65a0f48542dbc68156c2bf6c8fa5d5b7c6114ac3610",
+    "current_equals_every_citation": true,
+    "frozen_copy": "shipped: fixtures/producer-frozen/src/rb_blocks.py.gz"
+   },
+   {
+    "file": "src/rb_born.py",
+    "cited_sha256_by_record": {
+     "batchA": "ef624a00bc88f0de293c95c3eba59af46a637aa1246076b80863474cdfd3d248",
+     "batchA-supplement": "ef624a00bc88f0de293c95c3eba59af46a637aa1246076b80863474cdfd3d248",
+     "batchA2": "ef624a00bc88f0de293c95c3eba59af46a637aa1246076b80863474cdfd3d248",
+     "batchA2-supplement": "ef624a00bc88f0de293c95c3eba59af46a637aa1246076b80863474cdfd3d248"
+    },
+    "current_sha256": "ef624a00bc88f0de293c95c3eba59af46a637aa1246076b80863474cdfd3d248",
+    "current_equals_every_citation": true,
+    "frozen_copy": "shipped: fixtures/producer-frozen/src/rb_born.py.gz"
+   },
+   {
+    "file": "src/rb_core.py",
+    "cited_sha256_by_record": {
+     "batchA": "48186ab0490c20404f3f39bca1282727946226615b21c24841b7c23b7a9e2b16",
+     "batchA-supplement": "48186ab0490c20404f3f39bca1282727946226615b21c24841b7c23b7a9e2b16",
+     "batchA2": "48186ab0490c20404f3f39bca1282727946226615b21c24841b7c23b7a9e2b16",
+     "batchA2-supplement": "48186ab0490c20404f3f39bca1282727946226615b21c24841b7c23b7a9e2b16"
+    },
+    "current_sha256": "48186ab0490c20404f3f39bca1282727946226615b21c24841b7c23b7a9e2b16",
+    "current_equals_every_citation": true,
+    "frozen_copy": "shipped: fixtures/producer-frozen/src/rb_core.py.gz"
+   },
+   {
+    "file": "src/rb_graph.py",
+    "cited_sha256_by_record": {
+     "batchA": "ea6ca6f110606db2ca7137a4922d76d05d64dcbf1fb7348915a7e5338a7661e6",
+     "batchA-supplement": "ea6ca6f110606db2ca7137a4922d76d05d64dcbf1fb7348915a7e5338a7661e6",
+     "batchA2": "ea6ca6f110606db2ca7137a4922d76d05d64dcbf1fb7348915a7e5338a7661e6",
+     "batchA2-supplement": "ea6ca6f110606db2ca7137a4922d76d05d64dcbf1fb7348915a7e5338a7661e6"
+    },
+    "current_sha256": "ea6ca6f110606db2ca7137a4922d76d05d64dcbf1fb7348915a7e5338a7661e6",
+    "current_equals_every_citation": true,
+    "frozen_copy": "shipped: fixtures/producer-frozen/src/rb_graph.py.gz"
+   },
+   {
+    "file": "src/rb_loop.py",
+    "cited_sha256_by_record": {
+     "batchA": "e7815e45812ad61db4a82968c4b41f7d8f751d0c1f31dd54e641dac926323909",
+     "batchA-supplement": "e7815e45812ad61db4a82968c4b41f7d8f751d0c1f31dd54e641dac926323909",
+     "batchA2": "e7815e45812ad61db4a82968c4b41f7d8f751d0c1f31dd54e641dac926323909",
+     "batchA2-supplement": "e7815e45812ad61db4a82968c4b41f7d8f751d0c1f31dd54e641dac926323909"
+    },
+    "current_sha256": "e7815e45812ad61db4a82968c4b41f7d8f751d0c1f31dd54e641dac926323909",
+    "current_equals_every_citation": true,
+    "frozen_copy": "shipped: fixtures/producer-frozen/src/rb_loop.py.gz"
+   },
+   {
+    "file": "src/rb_loop2.py",
+    "cited_sha256_by_record": {
+     "batchA": "c159004f7c945727620a3fedd7113453cde29b12f2e485f82aa9cd54e173eedd",
+     "batchA-supplement": "c159004f7c945727620a3fedd7113453cde29b12f2e485f82aa9cd54e173eedd",
+     "batchA2": "c159004f7c945727620a3fedd7113453cde29b12f2e485f82aa9cd54e173eedd",
+     "batchA2-supplement": "c159004f7c945727620a3fedd7113453cde29b12f2e485f82aa9cd54e173eedd"
+    },
+    "current_sha256": "c159004f7c945727620a3fedd7113453cde29b12f2e485f82aa9cd54e173eedd",
+    "current_equals_every_citation": true,
+    "frozen_copy": "shipped: fixtures/producer-frozen/src/rb_loop2.py.gz"
+   },
+   {
+    "file": "src/rb_sd.py",
+    "cited_sha256_by_record": {
+     "batchA": "e27e434734f0790610696a4e24806beeeab27b893af985059e19f84256269795",
+     "batchA-supplement": "e27e434734f0790610696a4e24806beeeab27b893af985059e19f84256269795",
+     "batchA2": "e27e434734f0790610696a4e24806beeeab27b893af985059e19f84256269795",
+     "batchA2-supplement": "e27e434734f0790610696a4e24806beeeab27b893af985059e19f84256269795"
+    },
+    "current_sha256": "e27e434734f0790610696a4e24806beeeab27b893af985059e19f84256269795",
+    "current_equals_every_citation": true,
+    "frozen_copy": "shipped: fixtures/producer-frozen/src/rb_sd.py.gz"
+   },
+   {
+    "file": "src/rb_sd2.py",
+    "cited_sha256_by_record": {
+     "batchA": "9ad3e4f41b2477a620ab9b0bc16ed584213cd08187a5e8f60ff43aa4852c63df",
+     "batchA-supplement": "9ad3e4f41b2477a620ab9b0bc16ed584213cd08187a5e8f60ff43aa4852c63df",
+     "batchA2": "9ad3e4f41b2477a620ab9b0bc16ed584213cd08187a5e8f60ff43aa4852c63df",
+     "batchA2-supplement": "9ad3e4f41b2477a620ab9b0bc16ed584213cd08187a5e8f60ff43aa4852c63df"
+    },
+    "current_sha256": "9ad3e4f41b2477a620ab9b0bc16ed584213cd08187a5e8f60ff43aa4852c63df",
+    "current_equals_every_citation": true,
+    "frozen_copy": "shipped: fixtures/producer-frozen/src/rb_sd2.py.gz"
+   },
+   {
+    "file": "src/rb_series.py",
+    "cited_sha256_by_record": {
+     "batchA": "577ab49aaa4de97e41d6b06d1b1fe66aa394d2f6e4be77949c92a33031a61725",
+     "batchA-supplement": "577ab49aaa4de97e41d6b06d1b1fe66aa394d2f6e4be77949c92a33031a61725",
+     "batchA2": "577ab49aaa4de97e41d6b06d1b1fe66aa394d2f6e4be77949c92a33031a61725",
+     "batchA2-supplement": "577ab49aaa4de97e41d6b06d1b1fe66aa394d2f6e4be77949c92a33031a61725"
+    },
+    "current_sha256": "577ab49aaa4de97e41d6b06d1b1fe66aa394d2f6e4be77949c92a33031a61725",
+    "current_equals_every_citation": true,
+    "frozen_copy": "byte-exact copy kept privately by the release steward; not shipped: it contains private paths or account labels"
+   },
+   {
+    "file": "src/routeP.py",
+    "cited_sha256_by_record": {
+     "batchA-supplement": "60f50c909036edc908739033718f5cb5bdad6f7be5519c8e0f13eb5ae9ecdcbf",
+     "batchA2": "60f50c909036edc908739033718f5cb5bdad6f7be5519c8e0f13eb5ae9ecdcbf",
+     "batchA2-supplement": "60f50c909036edc908739033718f5cb5bdad6f7be5519c8e0f13eb5ae9ecdcbf"
+    },
+    "current_sha256": "60f50c909036edc908739033718f5cb5bdad6f7be5519c8e0f13eb5ae9ecdcbf",
+    "current_equals_every_citation": true,
+    "frozen_copy": "byte-exact copy kept privately by the release steward; not shipped: it contains batch-A3 data or names (no A3 value ships)"
+   },
+   {
+    "file": "src/rs_selfenergy.py",
+    "cited_sha256_by_record": {
+     "batchA": "770d9b11a7db50397f33b9745eeffa72416f7ba1550d7a29b1bbf379934a79f1",
+     "batchA-supplement": "770d9b11a7db50397f33b9745eeffa72416f7ba1550d7a29b1bbf379934a79f1",
+     "batchA2": "770d9b11a7db50397f33b9745eeffa72416f7ba1550d7a29b1bbf379934a79f1",
+     "batchA2-supplement": "770d9b11a7db50397f33b9745eeffa72416f7ba1550d7a29b1bbf379934a79f1"
+    },
+    "current_sha256": "770d9b11a7db50397f33b9745eeffa72416f7ba1550d7a29b1bbf379934a79f1",
+    "current_equals_every_citation": true,
+    "frozen_copy": "shipped: fixtures/producer-frozen/src/rs_selfenergy.py.gz"
+   },
+   {
+    "file": "src/timed.py",
+    "cited_sha256_by_record": {
+     "batchA": "d259b22c2e0b9aba7f94dcfdcc1334b28f1d5d1ad64428be1b63f35369181827",
+     "batchA-supplement": "d259b22c2e0b9aba7f94dcfdcc1334b28f1d5d1ad64428be1b63f35369181827",
+     "batchA2": "d259b22c2e0b9aba7f94dcfdcc1334b28f1d5d1ad64428be1b63f35369181827",
+     "batchA2-supplement": "d259b22c2e0b9aba7f94dcfdcc1334b28f1d5d1ad64428be1b63f35369181827"
+    },
+    "current_sha256": "d259b22c2e0b9aba7f94dcfdcc1334b28f1d5d1ad64428be1b63f35369181827",
+    "current_equals_every_citation": true,
+    "frozen_copy": "shipped: fixtures/producer-frozen/src/timed.py.gz"
+   },
+   {
+    "file": "srcA/pgengine.py",
+    "cited_sha256_by_record": {
+     "batchA": "d826a5a1663d98d3f681b443a6c791ca8e7653cb6c2202b948381fd11d4d6f2d",
+     "batchA-supplement": "d826a5a1663d98d3f681b443a6c791ca8e7653cb6c2202b948381fd11d4d6f2d",
+     "batchA2": "d826a5a1663d98d3f681b443a6c791ca8e7653cb6c2202b948381fd11d4d6f2d",
+     "batchA2-supplement": "d826a5a1663d98d3f681b443a6c791ca8e7653cb6c2202b948381fd11d4d6f2d"
+    },
+    "current_sha256": "d826a5a1663d98d3f681b443a6c791ca8e7653cb6c2202b948381fd11d4d6f2d",
+    "current_equals_every_citation": true,
+    "frozen_copy": "shipped: fixtures/producer-frozen/srcA/pgengine.py.gz"
+   },
+   {
+    "file": "srcA/ra3_run.py",
+    "cited_sha256_by_record": {
+     "batchA": "aa88361a13a4708e28144e34d717e7e4fe66c9e9be926be3f18ee9bddb942b07",
+     "batchA-supplement": "aa88361a13a4708e28144e34d717e7e4fe66c9e9be926be3f18ee9bddb942b07",
+     "batchA2": "aa88361a13a4708e28144e34d717e7e4fe66c9e9be926be3f18ee9bddb942b07",
+     "batchA2-supplement": "aa88361a13a4708e28144e34d717e7e4fe66c9e9be926be3f18ee9bddb942b07"
+    },
+    "current_sha256": "445757f15ec581c4ece8781a5b5c7f7351215d8239204908484808ec60da570e",
+    "current_equals_every_citation": false,
+    "frozen_copy": "none: the file changed after the records were written; the cited version is not available",
+    "changed_after": "modified 2026-12-11 02:32-02:59Z by the producer's later work (batch B); see the review's finding F2"
+   }
+  ]
+ },
+ "protocol": {
+  "PROTOCOL.md_sha256": "13acabaecddfe5889669ebe46f75ea0a4109782814d56cee867c12132e26ff2a",
+  "hash_history": [
+   {
+    "file": "PROTOCOL.sha256",
+    "sha256": "87d1c4d5048b288a33aed6acf5e630af81fe7c6945b7301a3eb590cb648da4f2",
+    "utc": "2026-12-10T21:18:48Z"
+   },
+   {
+    "file": "PROTOCOL-C5.sha256",
+    "sha256": "e4ba1fd165777c722ab2f117efbb2122a5aaeab78228e824015e7929c370e7c6",
+    "utc": "2026-12-11T00:54:44Z"
+   },
+   {
+    "file": "PROTOCOL.v2.sha256",
+    "sha256": "98c81b2a2e25a27321c86788c259c53b8fad635907c1b7a005fc42f3006b224c",
+    "utc": "2026-12-10T21:39:50Z"
+   },
+   {
+    "file": "PROTOCOL.v3.sha256",
+    "sha256": "efc939929b17d80370726240868916a1cca9f984d637d09f5c7dad831a3b0aa7",
+    "utc": "2026-12-10T22:02:04Z"
+   },
+   {
+    "file": "PROTOCOL.v4.sha256",
+    "sha256": "13acabaecddfe5889669ebe46f75ea0a4109782814d56cee867c12132e26ff2a",
+    "utc": "2026-12-10T22:45:07Z"
+   }
+  ],
+  "PROTOCOL-C5.md_sha256": "e4ba1fd165777c722ab2f117efbb2122a5aaeab78228e824015e7929c370e7c6",
+  "post_data_changes": "C3 (route-B collinear fix, A3), C4 (library support), C5 (lock statement, library gate), C6 (A2 reduced control set), C8 (A2 budget); every change with its UTC time in the producer's event log"
+ }
+}
