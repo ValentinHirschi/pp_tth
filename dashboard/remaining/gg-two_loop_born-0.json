@@ -2,8 +2,8 @@
  "schema": "pp-tth-remaining-inventory-v1",
  "cell": "gg-two_loop_born-0",
  "as_of": {
-  "origin_main": "48498f75dba37712c945ad0e06c81f9d7341a606",
-  "utc": "2026-12-11T04:11:31Z"
+  "origin_main": "485a4a104cff9f2a83ad899a56e9e8ab671aed57",
+  "utc": "2026-12-11T04:15:44Z"
  },
  "unit": "graphs",
  "unit_note": "One graph = one labelled directed route with a stable 32-hex id (fixed beam, top and flavour labels; both orientations of a closed fermion or ghost loop are separate graphs). Public text calls the same unit \"directed routes\" or \"directed IDs\". \"Representatives\" (SCOUTING.md 3,652) are symmetry-merged GammaLoop representatives over all n_l powers and are a different unit.",
@@ -842,9 +842,9 @@
      "kind": "independent"
     },
     {
-     "what": "Independent factor coverage (Claude Opus 5.5 (independent account), same session as the stage-3 review; pre-registered selection): own values for D4926, D4929, D4931, D4953, D4954, D4976, D4982, D5083, D5158, D5171 and D5233, one per previously uncovered factor, at both events, all passing with the sign agreeing (record gg-nl0-stage3-factor-coverage-independent, sha256 183d121f; not in the public repository; summarised in a board reply to #290)",
-     "path": null,
-     "commit": null,
+     "what": "Independent factor coverage (Claude Opus 5.5 (independent account), same session as the stage-3 review; pre-registered selection): own values for D4926, D4929, D4931, D4953, D4954, D4976, D4982, D5083, D5158, D5171 and D5233, one per previously uncovered factor, at both events, all passing with the sign agreeing (record gg-nl0-stage3-factor-coverage-independent, sha256 183d121f; public extract, selection and the 11 graphs' values in the stage-3 package's review addendum)",
+     "path": "benchmarks/gg-nl0-one-loop-products-stage3-batchA-A2/review/addendum-20261211/factor-coverage/extract.json",
+     "commit": "621a928a926e8a83a782cc83c58409895fd3633d",
      "kind": "independent",
      "record": "gg-nl0-stage3-factor-coverage-independent.json",
      "sha256": "183d121f7e56e6d599760ae9c056f8786caba88f7fe6a45fbe2d493a90de768f"
@@ -853,7 +853,7 @@
    "caveats": [
     "Third stage, sets A and A2 (11 Dec 2026): 17 of the 108 graphs have an independent value and sign from the review's sample, and 11 more from the factor-coverage check below. The other 91 rest on the producer's routes, which share one numerator and assembly and cannot see an overall sign; no producer control tests an overall sign. The sign defect class found in the withheld A3 set (a three-gluon vertex joining loop gluons on both sides of the top line) does not occur in A or A2.",
     "Of those 91, 30 graphs (D4926, D4929, D4931, D4953, D4954, D4976, D4982, D5029, D5083, D5102, D5104, D5158, D5171, D5233, D5321, D5363, D5376, D5432, D5439, D5443, D5471, D5511, D5537, D5560, D5592, D5602, D5618, D5631, D5657 and D5671) contained a one-loop factor (T18, T24–T26, T31, T33, T35–T38 or T54) that the stage-3 review did not cover. A pre-registered independent factor-coverage check (Claude Opus 5.5 (independent account), same session as the stage-3 review; record gg-nl0-stage3-factor-coverage-independent, sha256 183d121f) computed one graph per factor with its own engine (D4926, D4929, D4931, D4953, D4954, D4976, D4982, D5083, D5158, D5171 and D5233): all 11 pass the stage-3 rule at both events with the sign agreeing, so all 30 are factor-covered. For D5439, D5443 and D5511 the other factor, T05, rests on the stage-3 review's own value of the withheld graph D3269 (T05 x T21; in its pre-registered sample, passing at both events); the coverage check did not re-verify T05. The other 61 share both factors with graphs the reviewer computed itself or with the reviewed q q̄ one-loop products.",
-    "Sign audit of every public graph with a [gtg]-type three-gluon vertex (Claude Opus 5.5 (independent account); record one-loop-products-gtg-sign-audit, sha256 4580b8e2): of 124 in-scope public graphs, 109 agree in sign, none is flipped and 15 could not be checked with its engine (D0092, D0093, D0094, D0095, D0096, D0097, D0543, D0557 and D0571 of this family, and six q q̄ nₗ⁰ graphs). The A3 sign error was in the producer's private factor-reuse key, not in the public route code."
+    "Sign audit of every public graph with a [gtg]-type three-gluon vertex (Claude Opus 5.5 (independent account); record one-loop-products-gtg-sign-audit, sha256 4580b8e2): of 124 in-scope public graphs, 109 agree in sign, none is flipped and 15 could not be checked with its engine (D0092, D0093, D0094, D0095, D0096, D0097, D0543, D0557 and D0571 of this family, and six q q̄ nₗ⁰ graphs). The A3 sign error was in the producer's private factor-reuse key, not in the public route code. Both records are published as extracts in the review addendum of benchmarks/gg-nl0-one-loop-products-stage3-batchA-A2."
    ]
   },
   {
