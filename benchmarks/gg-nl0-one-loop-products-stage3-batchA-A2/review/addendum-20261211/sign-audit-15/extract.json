@@ -1,0 +1,1323 @@
+{
+ "schema": "gg-nl0-one-loop-products-stage3-batchA-A2/review-addendum-extract/2",
+ "source_record": {
+  "name": "one-loop-products-sign-audit-15-independent.json",
+  "sha256": "218bb6c5631c8c15bde255a6a266359299d8eec158d28b938f3c9083d2896dae",
+  "role": "sign audit of the 15 graphs not checked in 4580b8e2"
+ },
+ "extract_rule": "the whole record, every string (keys included) passed through the redaction rule; nothing removed",
+ "redaction_rule": [
+  "a path under a private file-system root or under the campaign's checks directory -> '<private path>'",
+  "a directory name ending in a hyphen and an 8-character run suffix of letters and digits (a private worker directory), with any path continuation -> '<private directory>'",
+  "the account name after the model name (' on ' + account name), and any other account name -> removed",
+  "the producer's two-letter account label (where the record has one producer) -> 'the producer' (possessive: 'the producer's')",
+  "the reviewer's own two-letter account label -> 'the reviewer'; any other two-letter account label -> 'another account'",
+  "the at-sign -> ' at '"
+ ],
+ "reviewer_line": "Claude Opus 5.5, fresh context, independent account",
+ "record": {
+  "body": {
+   "schema": "sign-audit-15-independent/1",
+   "title": "Independent sign audit of the 15 one-loop-products graphs another account could not check",
+   "created_utc": "2026-12-11T05:18:15Z",
+   "requested_by": "coordinator, 2026-12-11T04:37Z",
+   "closes_gap_in": {
+    "record": "milestones/one-loop-products-gtg-sign-audit.json",
+    "sha256": "4580b8e29f23100ac85f3bd170dfb75dd04dcfbf1a532460324b416f5638de7c",
+    "gap": "15 graphs not checkable there (9 gg n_l^0 stage 2, 6 q qbar n_l^0)"
+   },
+   "FAILURES": {
+    "flipped_public_graphs": [],
+    "flipped_summary": "none",
+    "magnitude_mismatches": [],
+    "not_run_among_15": [],
+    "remedy_changes_result": [],
+    "other_deviations": [
+     "Control graph D034 (pre-registered diagnostic, not one of the 15) NOT RUN: it is a propagator insertion (Bgh) with two bridge gluon edges, outside route S single-bridge graph class (graphS assertion). It does not affect any of the 15.",
+     "The pre-registered own-error remedy was triggered for all 15 graphs (e_C > 1e-8 S in at least one series); the n = 72 pair was run and is reported per graph (remedy_n72). See findings F1."
+    ]
+   },
+   "counts_15": {
+    "sign agrees": 15,
+    "flipped": 0,
+    "magnitude mismatch": 0,
+    "not run": 0
+   },
+   "counts_15_remedy_n72_pair": {
+    "sign agrees": 15,
+    "flipped": 0,
+    "magnitude mismatch": 0,
+    "not run": 0
+   },
+   "verdict": "All 15 graphs: published sign confirmed by an independent route; magnitudes agree within the pre-registered tolerance max(u, own error).",
+   "per_graph": [
+    {
+     "graph": "D0092",
+     "cell": "gg-two_loop_born-0",
+     "package": "benchmarks/gg-nl0-one-loop-products-stage2",
+     "release_commit": "d6c3a5b",
+     "events": [
+      "archived",
+      "1TeV"
+     ],
+     "charts": "mu in {mt, 1} x reference in {beam, top} x measure in {raw, exp}",
+     "orders": "eps^-4..eps^1 (every shipped order)",
+     "result": "sign agrees",
+     "max_d_over_u": 5282.2291987338285,
+     "max_d_over_T": 0.25693857867475134,
+     "sigma_range": [
+      0.999998735736465,
+      1.000003948884912
+     ],
+     "tolerance_used": [
+      "e_C"
+     ],
+     "max_own_error_over_S": 5.574667551480819e-05,
+     "max_d_over_S": 1.3029395150290264e-05,
+     "series_passed": "16/16",
+     "native_weight": "InternalFermionLoopSign(-1)*ExternalFermionOrderingSign(1)/AutG(1)",
+     "remedy_n72": {
+      "result": "sign agrees",
+      "max_d_over_u": 15.546707925669741,
+      "max_d_over_T": 0.007143260145253607,
+      "sigma_min": 0.9999999987047006,
+      "sigma_max": 1.0000000005719316,
+      "tolerance_used": [
+       "e_C"
+      ],
+      "max_e_C_over_S": 7.535062003899789e-06,
+      "max_d_over_S": 2.9918383913617808e-09,
+      "n_series": 16,
+      "n_pass": 16
+     }
+    },
+    {
+     "graph": "D0093",
+     "cell": "gg-two_loop_born-0",
+     "package": "benchmarks/gg-nl0-one-loop-products-stage2",
+     "release_commit": "d6c3a5b",
+     "events": [
+      "archived",
+      "1TeV"
+     ],
+     "charts": "mu in {mt, 1} x reference in {beam, top} x measure in {raw, exp}",
+     "orders": "eps^-4..eps^1 (every shipped order)",
+     "result": "sign agrees",
+     "max_d_over_u": 5126.429078423306,
+     "max_d_over_T": 0.48554347336935516,
+     "sigma_range": [
+      0.9999987204299498,
+      1.0000015536575277
+     ],
+     "tolerance_used": [
+      "e_C"
+     ],
+     "max_own_error_over_S": 2.2097961255083875e-05,
+     "max_d_over_S": 5.354439247528363e-06,
+     "series_passed": "16/16",
+     "native_weight": "InternalFermionLoopSign(-1)*ExternalFermionOrderingSign(1)/AutG(1)",
+     "remedy_n72": {
+      "result": "sign agrees",
+      "max_d_over_u": 13.226585293931665,
+      "max_d_over_T": 0.007211962584828655,
+      "sigma_min": 0.9999999991692003,
+      "sigma_max": 1.000000000329336,
+      "tolerance_used": [
+       "e_C"
+      ],
+      "max_e_C_over_S": 2.7968548605784024e-06,
+      "max_d_over_S": 1.0760013593845992e-09,
+      "n_series": 16,
+      "n_pass": 16
+     }
+    },
+    {
+     "graph": "D0094",
+     "cell": "gg-two_loop_born-0",
+     "package": "benchmarks/gg-nl0-one-loop-products-stage2",
+     "release_commit": "d6c3a5b",
+     "events": [
+      "archived",
+      "1TeV"
+     ],
+     "charts": "mu in {mt, 1} x reference in {beam, top} x measure in {raw, exp}",
+     "orders": "eps^-4..eps^1 (every shipped order)",
+     "result": "sign agrees",
+     "max_d_over_u": 1847.6837553957816,
+     "max_d_over_T": 0.42916662872177064,
+     "sigma_range": [
+      0.9999999970437051,
+      1.000000006550806
+     ],
+     "tolerance_used": [
+      "e_C",
+      "u"
+     ],
+     "max_own_error_over_S": 2.3241999480816564e-07,
+     "max_d_over_S": 1.5186819152735873e-08,
+     "series_passed": "16/16",
+     "native_weight": "InternalFermionLoopSign(-1)*ExternalFermionOrderingSign(1)/AutG(1)",
+     "remedy_n72": {
+      "result": "sign agrees",
+      "max_d_over_u": 50.51754359949479,
+      "max_d_over_T": 0.09868174802642414,
+      "sigma_min": 0.9999999998690161,
+      "sigma_max": 1.000000000212947,
+      "tolerance_used": [
+       "e_C",
+       "u"
+      ],
+      "max_e_C_over_S": 7.090349040878412e-09,
+      "max_d_over_S": 4.1522300363659334e-10,
+      "n_series": 16,
+      "n_pass": 16
+     }
+    },
+    {
+     "graph": "D0095",
+     "cell": "gg-two_loop_born-0",
+     "package": "benchmarks/gg-nl0-one-loop-products-stage2",
+     "release_commit": "d6c3a5b",
+     "events": [
+      "archived",
+      "1TeV"
+     ],
+     "charts": "mu in {mt, 1} x reference in {beam, top} x measure in {raw, exp}",
+     "orders": "eps^-4..eps^1 (every shipped order)",
+     "result": "sign agrees",
+     "max_d_over_u": 2110.6453673013807,
+     "max_d_over_T": 0.5904310164000596,
+     "sigma_range": [
+      0.9999999975294089,
+      1.0000000065165802
+     ],
+     "tolerance_used": [
+      "e_C"
+     ],
+     "max_own_error_over_S": 3.0674685128556713e-07,
+     "max_d_over_S": 1.2045813386525622e-08,
+     "series_passed": "16/16",
+     "native_weight": "InternalFermionLoopSign(-1)*ExternalFermionOrderingSign(1)/AutG(1)",
+     "remedy_n72": {
+      "result": "sign agrees",
+      "max_d_over_u": 48.412294469828836,
+      "max_d_over_T": 0.13421569396825625,
+      "sigma_min": 0.9999999997502348,
+      "sigma_max": 1.0000000001511247,
+      "tolerance_used": [
+       "e_C",
+       "u"
+      ],
+      "max_e_C_over_S": 7.893410278894376e-09,
+      "max_d_over_S": 3.3114755454197955e-10,
+      "n_series": 16,
+      "n_pass": 16
+     }
+    },
+    {
+     "graph": "D0096",
+     "cell": "gg-two_loop_born-0",
+     "package": "benchmarks/gg-nl0-one-loop-products-stage2",
+     "release_commit": "d6c3a5b",
+     "events": [
+      "archived",
+      "1TeV"
+     ],
+     "charts": "mu in {mt, 1} x reference in {beam, top} x measure in {raw, exp}",
+     "orders": "eps^-4..eps^1 (every shipped order)",
+     "result": "sign agrees",
+     "max_d_over_u": 1982.880611813511,
+     "max_d_over_T": 0.25524105798121893,
+     "sigma_range": [
+      0.9999999805377268,
+      1.000000017330913
+     ],
+     "tolerance_used": [
+      "e_C"
+     ],
+     "max_own_error_over_S": 5.808656842943676e-07,
+     "max_d_over_S": 1.0840276485167695e-07,
+     "series_passed": "16/16",
+     "native_weight": "InternalFermionLoopSign(-1)*ExternalFermionOrderingSign(1)/AutG(1)",
+     "remedy_n72": {
+      "result": "sign agrees",
+      "max_d_over_u": 60.69869859258172,
+      "max_d_over_T": 0.21687359197654713,
+      "sigma_min": 0.9999999999535251,
+      "sigma_max": 1.000000000194282,
+      "tolerance_used": [
+       "e_C",
+       "u"
+      ],
+      "max_e_C_over_S": 9.41486184555863e-09,
+      "max_d_over_S": 3.834920214330646e-10,
+      "n_series": 16,
+      "n_pass": 16
+     }
+    },
+    {
+     "graph": "D0097",
+     "cell": "gg-two_loop_born-0",
+     "package": "benchmarks/gg-nl0-one-loop-products-stage2",
+     "release_commit": "d6c3a5b",
+     "events": [
+      "archived",
+      "1TeV"
+     ],
+     "charts": "mu in {mt, 1} x reference in {beam, top} x measure in {raw, exp}",
+     "orders": "eps^-4..eps^1 (every shipped order)",
+     "result": "sign agrees",
+     "max_d_over_u": 1968.670872087363,
+     "max_d_over_T": 0.23388791741344855,
+     "sigma_range": [
+      0.9999998368163635,
+      1.0000000360968557
+     ],
+     "tolerance_used": [
+      "e_C"
+     ],
+     "max_own_error_over_S": 1.3902157173865045e-06,
+     "max_d_over_S": 1.8850714246789006e-07,
+     "series_passed": "16/16",
+     "native_weight": "InternalFermionLoopSign(-1)*ExternalFermionOrderingSign(1)/AutG(1)",
+     "remedy_n72": {
+      "result": "sign agrees",
+      "max_d_over_u": 59.43503391717325,
+      "max_d_over_T": 0.2090959854283115,
+      "sigma_min": 0.9999999998016625,
+      "sigma_max": 1.0000000004531695,
+      "tolerance_used": [
+       "e_C",
+       "u"
+      ],
+      "max_e_C_over_S": 1.8895894419806802e-08,
+      "max_d_over_S": 9.776107581821004e-10,
+      "n_series": 16,
+      "n_pass": 16
+     }
+    },
+    {
+     "graph": "D0543",
+     "cell": "gg-two_loop_born-0",
+     "package": "benchmarks/gg-nl0-one-loop-products-stage2",
+     "release_commit": "d6c3a5b",
+     "events": [
+      "archived",
+      "1TeV"
+     ],
+     "charts": "mu in {mt, 1} x reference in {beam, top} x measure in {raw, exp}",
+     "orders": "eps^-4..eps^1 (every shipped order)",
+     "result": "sign agrees",
+     "max_d_over_u": 7189.526685864641,
+     "max_d_over_T": 0.28334080012905133,
+     "sigma_range": [
+      0.9999952213375543,
+      1.0000008019758209
+     ],
+     "tolerance_used": [
+      "e_C"
+     ],
+     "max_own_error_over_S": 3.16695557568944e-05,
+     "max_d_over_S": 8.55885488660959e-06,
+     "series_passed": "16/16",
+     "native_weight": "ExternalFermionOrderingSign(1)/AutG(1)",
+     "remedy_n72": {
+      "result": "sign agrees",
+      "max_d_over_u": 73.21717719520694,
+      "max_d_over_T": 0.020437915316404404,
+      "sigma_min": 0.9999999987212624,
+      "sigma_max": 1.0000000012298136,
+      "tolerance_used": [
+       "e_C"
+      ],
+      "max_e_C_over_S": 3.768474584205453e-06,
+      "max_d_over_S": 2.4921504344486356e-09,
+      "n_series": 16,
+      "n_pass": 16
+     }
+    },
+    {
+     "graph": "D0557",
+     "cell": "gg-two_loop_born-0",
+     "package": "benchmarks/gg-nl0-one-loop-products-stage2",
+     "release_commit": "d6c3a5b",
+     "events": [
+      "archived",
+      "1TeV"
+     ],
+     "charts": "mu in {mt, 1} x reference in {beam, top} x measure in {raw, exp}",
+     "orders": "eps^-4..eps^1 (every shipped order)",
+     "result": "sign agrees",
+     "max_d_over_u": 1630.5937277396365,
+     "max_d_over_T": 0.4494472784611463,
+     "sigma_range": [
+      0.9999999735662677,
+      1.0000000442367287
+     ],
+     "tolerance_used": [
+      "e_C",
+      "u"
+     ],
+     "max_own_error_over_S": 6.234825601546632e-07,
+     "max_d_over_S": 1.9540183077892254e-07,
+     "series_passed": "16/16",
+     "native_weight": "ExternalFermionOrderingSign(1)/AutG(1)",
+     "remedy_n72": {
+      "result": "sign agrees",
+      "max_d_over_u": 71.6209973964508,
+      "max_d_over_T": 0.33267554525858517,
+      "sigma_min": 0.9999999983678977,
+      "sigma_max": 1.0000000017321067,
+      "tolerance_used": [
+       "e_C",
+       "u"
+      ],
+      "max_e_C_over_S": 3.6356115608255225e-08,
+      "max_d_over_S": 8.582686033558415e-09,
+      "n_series": 16,
+      "n_pass": 16
+     }
+    },
+    {
+     "graph": "D0571",
+     "cell": "gg-two_loop_born-0",
+     "package": "benchmarks/gg-nl0-one-loop-products-stage2",
+     "release_commit": "d6c3a5b",
+     "events": [
+      "archived",
+      "1TeV"
+     ],
+     "charts": "mu in {mt, 1} x reference in {beam, top} x measure in {raw, exp}",
+     "orders": "eps^-4..eps^1 (every shipped order)",
+     "result": "sign agrees",
+     "max_d_over_u": 1737.4611929986456,
+     "max_d_over_T": 0.5751429828670452,
+     "sigma_range": [
+      0.9999999523614989,
+      1.0000000389339807
+     ],
+     "tolerance_used": [
+      "e_C"
+     ],
+     "max_own_error_over_S": 4.5872315283093585e-07,
+     "max_d_over_S": 2.228806916219846e-07,
+     "series_passed": "16/16",
+     "native_weight": "ExternalFermionOrderingSign(1)/AutG(1)",
+     "remedy_n72": {
+      "result": "sign agrees",
+      "max_d_over_u": 72.34901676032403,
+      "max_d_over_T": 0.34170635459790044,
+      "sigma_min": 0.999999997783199,
+      "sigma_max": 1.0000000014700527,
+      "tolerance_used": [
+       "e_C",
+       "u"
+      ],
+      "max_e_C_over_S": 2.716044689951706e-08,
+      "max_d_over_S": 9.280897299283821e-09,
+      "n_series": 16,
+      "n_pass": 16
+     }
+    },
+    {
+     "graph": "D145",
+     "cell": "qqbar-two_loop_born-0",
+     "package": "benchmarks/qqbar-nl0-one-loop-products38",
+     "release_commit": "d79d0b6",
+     "events": [
+      "archived",
+      "authors"
+     ],
+     "charts": "mu in {mu_mt, mu2_1} x measure in {raw, exp}",
+     "orders": "every shipped order (leading pole..eps^0)",
+     "result": "sign agrees",
+     "max_d_over_u": 3.4494564558983716,
+     "max_d_over_T": 0.2086675429233448,
+     "sigma_range": [
+      1.000000004546333,
+      1.00000162871227
+     ],
+     "tolerance_used": [
+      "e_C",
+      "u"
+     ],
+     "max_own_error_over_S": 9.816492331164893e-06,
+     "max_d_over_S": 1.9619248529690618e-06,
+     "series_passed": "8/8",
+     "native_weight": "ExternalFermionOrderingSign(-1)/AutG(1)",
+     "remedy_n72": {
+      "result": "sign agrees",
+      "max_d_over_u": 0.0006815824682530634,
+      "max_d_over_T": 0.00046420888462078474,
+      "sigma_min": 0.9999999999450523,
+      "sigma_max": 1.0000000002074805,
+      "tolerance_used": [
+       "e_C",
+       "u"
+      ],
+      "max_e_C_over_S": 8.350965016106597e-07,
+      "max_d_over_S": 3.8765921556340373e-10,
+      "n_series": 8,
+      "n_pass": 8
+     },
+     "max_below_lead_rel": 2.2459274254016127e-16
+    },
+    {
+     "graph": "D241",
+     "cell": "qqbar-two_loop_born-0",
+     "package": "benchmarks/qqbar-nl0-one-loop-products38",
+     "release_commit": "d79d0b6",
+     "events": [
+      "archived",
+      "authors"
+     ],
+     "charts": "mu in {mu_mt, mu2_1} x measure in {raw, exp}",
+     "orders": "every shipped order (leading pole..eps^0)",
+     "result": "sign agrees",
+     "max_d_over_u": 4.515976542401261,
+     "max_d_over_T": 0.24431480633156533,
+     "sigma_range": [
+      0.9999993500566107,
+      1.0000009086468569
+     ],
+     "tolerance_used": [
+      "e_C",
+      "u"
+     ],
+     "max_own_error_over_S": 1.048048880697783e-05,
+     "max_d_over_S": 2.3559073205049587e-06,
+     "series_passed": "8/8",
+     "native_weight": "ExternalFermionOrderingSign(-1)/AutG(1)",
+     "remedy_n72": {
+      "result": "sign agrees",
+      "max_d_over_u": 0.002941729822575683,
+      "max_d_over_T": 0.002941729822575683,
+      "sigma_min": 0.9999999996200845,
+      "sigma_max": 1.0000000001499088,
+      "tolerance_used": [
+       "e_C",
+       "u"
+      ],
+      "max_e_C_over_S": 1.1388283430579313e-06,
+      "max_d_over_S": 4.437755794323517e-10,
+      "n_series": 8,
+      "n_pass": 8
+     },
+     "max_below_lead_rel": 8.887569009856821e-17
+    },
+    {
+     "graph": "D152",
+     "cell": "qqbar-two_loop_born-0",
+     "package": "benchmarks/qqbar-nl0-one-loop-products-uv32",
+     "release_commit": "9f553ea",
+     "events": [
+      "archived",
+      "authors"
+     ],
+     "charts": "mu in {mu_mt, mu2_1} x measure in {raw, exp}",
+     "orders": "every shipped order (leading pole..eps^0)",
+     "result": "sign agrees",
+     "max_d_over_u": 6.012263126641493,
+     "max_d_over_T": 0.4322777517102474,
+     "sigma_range": [
+      0.9999999953694628,
+      1.000000001537495
+     ],
+     "tolerance_used": [
+      "e_C"
+     ],
+     "max_own_error_over_S": 1.233564076717258e-07,
+     "max_d_over_S": 8.477841829010854e-09,
+     "series_passed": "8/8",
+     "native_weight": "ExternalFermionOrderingSign(-1)/AutG(1)",
+     "remedy_n72": {
+      "result": "sign agrees",
+      "max_d_over_u": 0.018557540496756036,
+      "max_d_over_T": 0.008202899919912337,
+      "sigma_min": 0.9999999999992601,
+      "sigma_max": 1.0000000000143336,
+      "tolerance_used": [
+       "e_C",
+       "u"
+      ],
+      "max_e_C_over_S": 3.172111999000863e-09,
+      "max_d_over_S": 2.1435909972550457e-11,
+      "n_series": 8,
+      "n_pass": 8
+     },
+     "max_below_lead_rel": 1.6447528308163621e-18
+    },
+    {
+     "graph": "D159",
+     "cell": "qqbar-two_loop_born-0",
+     "package": "benchmarks/qqbar-nl0-one-loop-products-uv32",
+     "release_commit": "9f553ea",
+     "events": [
+      "archived",
+      "authors"
+     ],
+     "charts": "mu in {mu_mt, mu2_1} x measure in {raw, exp}",
+     "orders": "every shipped order (leading pole..eps^0)",
+     "result": "sign agrees",
+     "max_d_over_u": 29.223379572992837,
+     "max_d_over_T": 0.1628691510645466,
+     "sigma_range": [
+      0.9999999999963886,
+      1.0000000168102672
+     ],
+     "tolerance_used": [
+      "e_C"
+     ],
+     "max_own_error_over_S": 2.3380505323248288e-07,
+     "max_d_over_S": 3.559924145270183e-08,
+     "series_passed": "8/8",
+     "native_weight": "ExternalFermionOrderingSign(-1)/AutG(1)",
+     "remedy_n72": {
+      "result": "sign agrees",
+      "max_d_over_u": 0.017544864879469144,
+      "max_d_over_T": 0.017544864879469144,
+      "sigma_min": 0.9999999999992953,
+      "sigma_max": 1.0000000000135694,
+      "tolerance_used": [
+       "e_C",
+       "u"
+      ],
+      "max_e_C_over_S": 2.49855868257607e-09,
+      "max_d_over_S": 1.9178479887485342e-11,
+      "n_series": 8,
+      "n_pass": 8
+     },
+     "max_below_lead_rel": 1.5385222328588794e-18
+    },
+    {
+     "graph": "D251",
+     "cell": "qqbar-two_loop_born-0",
+     "package": "benchmarks/qqbar-nl0-one-loop-products-uv32",
+     "release_commit": "9f553ea",
+     "events": [
+      "archived",
+      "authors"
+     ],
+     "charts": "mu in {mu_mt, mu2_1} x measure in {raw, exp}",
+     "orders": "every shipped order (leading pole..eps^0)",
+     "result": "sign agrees",
+     "max_d_over_u": 25.39864117724307,
+     "max_d_over_T": 0.45246776551291196,
+     "sigma_range": [
+      0.9999999986053326,
+      1.0000000074704358
+     ],
+     "tolerance_used": [
+      "e_C"
+     ],
+     "max_own_error_over_S": 4.503615660478235e-07,
+     "max_d_over_S": 2.6162964090216846e-08,
+     "series_passed": "8/8",
+     "native_weight": "ExternalFermionOrderingSign(-1)/AutG(1)",
+     "remedy_n72": {
+      "result": "sign agrees",
+      "max_d_over_u": 0.8784697063965804,
+      "max_d_over_T": 0.1299029078230835,
+      "sigma_min": 0.9999999999050121,
+      "sigma_max": 1.0000000002974399,
+      "tolerance_used": [
+       "e_C",
+       "u"
+      ],
+      "max_e_C_over_S": 1.298691096297451e-08,
+      "max_d_over_S": 9.049055507500904e-10,
+      "n_series": 8,
+      "n_pass": 8
+     },
+     "max_below_lead_rel": 1.3768550521231179e-17
+    },
+    {
+     "graph": "D261",
+     "cell": "qqbar-two_loop_born-0",
+     "package": "benchmarks/qqbar-nl0-one-loop-products-uv32",
+     "release_commit": "9f553ea",
+     "events": [
+      "archived",
+      "authors"
+     ],
+     "charts": "mu in {mu_mt, mu2_1} x measure in {raw, exp}",
+     "orders": "every shipped order (leading pole..eps^0)",
+     "result": "sign agrees",
+     "max_d_over_u": 33.23180703949773,
+     "max_d_over_T": 0.6180574082140009,
+     "sigma_range": [
+      1.0000000000374731,
+      1.0000000202982773
+     ],
+     "tolerance_used": [
+      "e_C"
+     ],
+     "max_own_error_over_S": 1.9687809928682218e-07,
+     "max_d_over_S": 3.3793621091005094e-08,
+     "series_passed": "8/8",
+     "native_weight": "ExternalFermionOrderingSign(-1)/AutG(1)",
+     "remedy_n72": {
+      "result": "sign agrees",
+      "max_d_over_u": 0.8030547105884647,
+      "max_d_over_T": 0.3013182264458753,
+      "sigma_min": 0.9999999998503329,
+      "sigma_max": 1.0000000002848486,
+      "tolerance_used": [
+       "e_C",
+       "u"
+      ],
+      "max_e_C_over_S": 3.1983972047490672e-09,
+      "max_d_over_S": 8.087590363771742e-10,
+      "n_series": 8,
+      "n_pass": 8
+     },
+     "max_below_lead_rel": 1.2690560512828858e-17
+    }
+   ],
+   "findings": [
+    {
+     "id": "F1",
+     "title": "Magnitude agreement is within my own error (e_C), which exceeds the released u",
+     "text": "Pass rule (pre-registered): d <= T = max(u, e_C). The released u is small (u/S over all series: gg 5.3e-12..6.8e-08, q qbar 1e-09..6.1e-07) and my top-current integration has an own error e_C above u in most series, so T = e_C there. Pre-registered pair: max d/u gg 1.6e+03..7.2e+03, q qbar 3.4..33; max d/T gg 0.23..0.59, q qbar 0.16..0.62; max e_C/S 1.2e-07..5.6e-05. Remedy pair (n = 72): max d/u gg 13..73, q qbar 0.00068..0.88; max d/T 0.00046..0.34; max e_C/S 2.5e-09..7.5e-06. In every series sigma is 1 within 4.8e-06, so the sign verdict does not depend on the tolerance: a flip would give sigma = -1. e_C is largest for the box-word (tn~H~ntb) graphs D0092, D0093, D0543, D145 and in the mu = m_t charts, where the published coefficients are smaller than at mu^2 = 1 by factors 0.00066..0.017 (cancellation). In the mu^2 = 1 raw chart max d/S is 1.3e-09..1.3e-06 (pre-registered pair).",
+     "stats": {
+      "prereg_pair_nominal_variation": {
+       "D0092": {
+        "u_over_S": [
+         8.922805941648086e-12,
+         6.763532269026592e-08
+        ],
+        "max_d_over_u": 5282.2291987338285,
+        "max_d_over_T": 0.25693857867475134,
+        "max_e_C_over_S": 5.574667551480819e-05,
+        "mu2_1_raw_max_d_over_S": 1.2983570558260537e-06,
+        "S_mu_mt_over_S_mu2_1": 0.005356959919980036,
+        "sigma_dev_from_1": 3.948884911952888e-06
+       },
+       "D0093": {
+        "u_over_S": [
+         9.176110610544698e-12,
+         3.302061444501811e-08
+        ],
+        "max_d_over_u": 5126.429078423306,
+        "max_d_over_T": 0.48554347336935516,
+        "max_e_C_over_S": 2.2097961255083875e-05,
+        "mu2_1_raw_max_d_over_S": 4.774806238750051e-07,
+        "S_mu_mt_over_S_mu2_1": 0.005152764876769206,
+        "sigma_dev_from_1": 1.5536575277419473e-06
+       },
+       "D0094": {
+        "u_over_S": [
+         7.402308034051062e-12,
+         2.534872518371831e-09
+        ],
+        "max_d_over_u": 1847.6837553957816,
+        "max_d_over_T": 0.42916662872177064,
+        "max_e_C_over_S": 2.3241999480816564e-07,
+        "mu2_1_raw_max_d_over_S": 1.2992731395027657e-09,
+        "S_mu_mt_over_S_mu2_1": 0.0022462143466804763,
+        "sigma_dev_from_1": 6.550805897731493e-09
+       },
+       "D0095": {
+        "u_over_S": [
+         5.348909833281664e-12,
+         3.3328760031732817e-09
+        ],
+        "max_d_over_u": 2110.6453673013807,
+        "max_d_over_T": 0.5904310164000596,
+        "max_e_C_over_S": 3.0674685128556713e-07,
+        "mu2_1_raw_max_d_over_S": 2.220875359675983e-09,
+        "S_mu_mt_over_S_mu2_1": 0.0014746291853508671,
+        "sigma_dev_from_1": 6.516580164372954e-09
+       },
+       "D0096": {
+        "u_over_S": [
+         5.2637731789683894e-12,
+         8.504771651323216e-10
+        ],
+        "max_d_over_u": 1982.880611813511,
+        "max_d_over_T": 0.25524105798121893,
+        "max_e_C_over_S": 5.808656842943676e-07,
+        "mu2_1_raw_max_d_over_S": 1.62174647936057e-08,
+        "S_mu_mt_over_S_mu2_1": 0.0015079257784413112,
+        "sigma_dev_from_1": 1.9462273237458305e-08
+       },
+       "D0097": {
+        "u_over_S": [
+         6.688481990543397e-12,
+         1.6175296792910249e-09
+        ],
+        "max_d_over_u": 1968.670872087363,
+        "max_d_over_T": 0.23388791741344855,
+        "max_e_C_over_S": 1.3902157173865045e-06,
+        "mu2_1_raw_max_d_over_S": 2.7768802659102852e-09,
+        "S_mu_mt_over_S_mu2_1": 0.0006622646769127422,
+        "sigma_dev_from_1": 1.6318363649237e-07
+       },
+       "D0543": {
+        "u_over_S": [
+         3.403778361741841e-11,
+         4.998772887439731e-08
+        ],
+        "max_d_over_u": 7189.526685864641,
+        "max_d_over_T": 0.28334080012905133,
+        "max_e_C_over_S": 3.16695557568944e-05,
+        "mu2_1_raw_max_d_over_S": 7.682608120833191e-07,
+        "S_mu_mt_over_S_mu2_1": 0.0016406202216644938,
+        "sigma_dev_from_1": 4.778662445747983e-06
+       },
+       "D0557": {
+        "u_over_S": [
+         1.1968705654385604e-10,
+         3.6489568990892866e-09
+        ],
+        "max_d_over_u": 1630.5937277396365,
+        "max_d_over_T": 0.4494472784611463,
+        "max_e_C_over_S": 6.234825601546632e-07,
+        "mu2_1_raw_max_d_over_S": 1.454469944795214e-09,
+        "S_mu_mt_over_S_mu2_1": 0.000741938898133728,
+        "sigma_dev_from_1": 4.4236728724555974e-08
+       },
+       "D0571": {
+        "u_over_S": [
+         1.1821528280858475e-10,
+         7.412143776300313e-10
+        ],
+        "max_d_over_u": 1737.4611929986456,
+        "max_d_over_T": 0.5751429828670452,
+        "max_e_C_over_S": 4.5872315283093585e-07,
+        "mu2_1_raw_max_d_over_S": 4.175727899141497e-09,
+        "S_mu_mt_over_S_mu2_1": 0.0008909672433423656,
+        "sigma_dev_from_1": 4.763850114386514e-08
+       },
+       "D145": {
+        "u_over_S": [
+         4.9964404237637283e-08,
+         5.809789092698371e-07
+        ],
+        "max_d_over_u": 3.4494564558983716,
+        "max_d_over_T": 0.2086675429233448,
+        "max_e_C_over_S": 9.816492331164893e-06,
+        "mu2_1_raw_max_d_over_S": 1.1415517908881539e-06,
+        "S_mu_mt_over_S_mu2_1": 0.01727862558232559,
+        "sigma_dev_from_1": 1.6287122699409906e-06
+       },
+       "D241": {
+        "u_over_S": [
+         4.990344981528354e-08,
+         6.078797083693016e-07
+        ],
+        "max_d_over_u": 4.515976542401261,
+        "max_d_over_T": 0.24431480633156533,
+        "max_e_C_over_S": 1.048048880697783e-05,
+        "mu2_1_raw_max_d_over_S": 7.959604670144775e-07,
+        "S_mu_mt_over_S_mu2_1": 0.004095748224617998,
+        "sigma_dev_from_1": 9.086468568675343e-07
+       },
+       "D152": {
+        "u_over_S": [
+         1.0785857154641237e-09,
+         1.4100916161576344e-09
+        ],
+        "max_d_over_u": 6.012263126641493,
+        "max_d_over_T": 0.4322777517102474,
+        "max_e_C_over_S": 1.233564076717258e-07,
+        "mu2_1_raw_max_d_over_S": 1.364897921759725e-09,
+        "S_mu_mt_over_S_mu2_1": 0.0023413749766784996,
+        "sigma_dev_from_1": 4.630537175920324e-09
+       },
+       "D159": {
+        "u_over_S": [
+         1.082337316030269e-09,
+         1.2181767465937213e-09
+        ],
+        "max_d_over_u": 29.223379572992837,
+        "max_d_over_T": 0.1628691510645466,
+        "max_e_C_over_S": 2.3380505323248288e-07,
+        "mu2_1_raw_max_d_over_S": 3.507394102528378e-09,
+        "S_mu_mt_over_S_mu2_1": 0.0028640722140115308,
+        "sigma_dev_from_1": 1.6810267178257732e-08
+       },
+       "D251": {
+        "u_over_S": [
+         1.0300930631540476e-09,
+         1.293122868216428e-09
+        ],
+        "max_d_over_u": 25.39864117724307,
+        "max_d_over_T": 0.45246776551291196,
+        "max_e_C_over_S": 4.503615660478235e-07,
+        "mu2_1_raw_max_d_over_S": 1.657086794708097e-09,
+        "S_mu_mt_over_S_mu2_1": 0.0010698657548014402,
+        "sigma_dev_from_1": 7.470435825496224e-09
+       },
+       "D261": {
+        "u_over_S": [
+         1.0071032841392954e-09,
+         1.2697658336198268e-09
+        ],
+        "max_d_over_u": 33.23180703949773,
+        "max_d_over_T": 0.6180574082140009,
+        "max_e_C_over_S": 1.9687809928682218e-07,
+        "mu2_1_raw_max_d_over_S": 4.6870412498907484e-09,
+        "S_mu_mt_over_S_mu2_1": 0.0010480605101826357,
+        "sigma_dev_from_1": 2.0298277281227683e-08
+       }
+      },
+      "remedy_pair_n72": {
+       "D0092": {
+        "u_over_S": [
+         8.922805941648086e-12,
+         6.763532269026592e-08
+        ],
+        "max_d_over_u": 15.546707925669741,
+        "max_d_over_T": 0.007143260145253607,
+        "max_e_C_over_S": 7.535062003899789e-06,
+        "mu2_1_raw_max_d_over_S": 3.47476160561078e-10,
+        "S_mu_mt_over_S_mu2_1": 0.005356959919980036,
+        "sigma_dev_from_1": 1.2952994232762194e-09
+       },
+       "D0093": {
+        "u_over_S": [
+         9.176110610544698e-12,
+         3.302061444501811e-08
+        ],
+        "max_d_over_u": 13.226585293931665,
+        "max_d_over_T": 0.007211962584828655,
+        "max_e_C_over_S": 2.7968548605784024e-06,
+        "mu2_1_raw_max_d_over_S": 5.403991517614295e-11,
+        "S_mu_mt_over_S_mu2_1": 0.005152764876769206,
+        "sigma_dev_from_1": 8.30799651296843e-10
+       },
+       "D0094": {
+        "u_over_S": [
+         7.402308034051062e-12,
+         2.534872518371831e-09
+        ],
+        "max_d_over_u": 50.51754359949479,
+        "max_d_over_T": 0.09868174802642414,
+        "max_e_C_over_S": 7.090349040878412e-09,
+        "mu2_1_raw_max_d_over_S": 2.599900377581275e-12,
+        "S_mu_mt_over_S_mu2_1": 0.0022462143466804763,
+        "sigma_dev_from_1": 2.1294699337204293e-10
+       },
+       "D0095": {
+        "u_over_S": [
+         5.348909833281664e-12,
+         3.3328760031732817e-09
+        ],
+        "max_d_over_u": 48.412294469828836,
+        "max_d_over_T": 0.13421569396825625,
+        "max_e_C_over_S": 7.893410278894376e-09,
+        "mu2_1_raw_max_d_over_S": 1.8016842924000985e-12,
+        "S_mu_mt_over_S_mu2_1": 0.0014746291853508671,
+        "sigma_dev_from_1": 2.4976520851538453e-10
+       },
+       "D0096": {
+        "u_over_S": [
+         5.2637731789683894e-12,
+         8.504771651323216e-10
+        ],
+        "max_d_over_u": 60.69869859258172,
+        "max_d_over_T": 0.21687359197654713,
+        "max_e_C_over_S": 9.41486184555863e-09,
+        "mu2_1_raw_max_d_over_S": 3.944722018093703e-12,
+        "S_mu_mt_over_S_mu2_1": 0.0015079257784413112,
+        "sigma_dev_from_1": 1.942819238820448e-10
+       },
+       "D0097": {
+        "u_over_S": [
+         6.688481990543397e-12,
+         1.6175296792910249e-09
+        ],
+        "max_d_over_u": 59.43503391717325,
+        "max_d_over_T": 0.2090959854283115,
+        "max_e_C_over_S": 1.8895894419806802e-08,
+        "mu2_1_raw_max_d_over_S": 1.8784594818840056e-12,
+        "S_mu_mt_over_S_mu2_1": 0.0006622646769127422,
+        "sigma_dev_from_1": 4.5316950192386685e-10
+       },
+       "D0543": {
+        "u_over_S": [
+         3.403778361741841e-11,
+         4.998772887439731e-08
+        ],
+        "max_d_over_u": 73.21717719520694,
+        "max_d_over_T": 0.020437915316404404,
+        "max_e_C_over_S": 3.768474584205453e-06,
+        "mu2_1_raw_max_d_over_S": 1.3574829151881357e-10,
+        "S_mu_mt_over_S_mu2_1": 0.0016406202216644938,
+        "sigma_dev_from_1": 1.2787375602840712e-09
+       },
+       "D0557": {
+        "u_over_S": [
+         1.1968705654385604e-10,
+         3.6489568990892866e-09
+        ],
+        "max_d_over_u": 71.6209973964508,
+        "max_d_over_T": 0.33267554525858517,
+        "max_e_C_over_S": 3.6356115608255225e-08,
+        "mu2_1_raw_max_d_over_S": 4.874057787690848e-12,
+        "S_mu_mt_over_S_mu2_1": 0.000741938898133728,
+        "sigma_dev_from_1": 1.7321066803077656e-09
+       },
+       "D0571": {
+        "u_over_S": [
+         1.1821528280858475e-10,
+         7.412143776300313e-10
+        ],
+        "max_d_over_u": 72.34901676032403,
+        "max_d_over_T": 0.34170635459790044,
+        "max_e_C_over_S": 2.716044689951706e-08,
+        "mu2_1_raw_max_d_over_S": 4.620130953768677e-12,
+        "S_mu_mt_over_S_mu2_1": 0.0008909672433423656,
+        "sigma_dev_from_1": 2.2168009650158638e-09
+       },
+       "D145": {
+        "u_over_S": [
+         4.9964404237637283e-08,
+         5.809789092698371e-07
+        ],
+        "max_d_over_u": 0.0006815824682530634,
+        "max_d_over_T": 0.00046420888462078474,
+        "max_e_C_over_S": 8.350965016106597e-07,
+        "mu2_1_raw_max_d_over_S": 3.0227930379042694e-10,
+        "S_mu_mt_over_S_mu2_1": 0.01727862558232559,
+        "sigma_dev_from_1": 2.0748047724339358e-10
+       },
+       "D241": {
+        "u_over_S": [
+         4.990344981528354e-08,
+         6.078797083693016e-07
+        ],
+        "max_d_over_u": 0.002941729822575683,
+        "max_d_over_T": 0.002941729822575683,
+        "max_e_C_over_S": 1.1388283430579313e-06,
+        "mu2_1_raw_max_d_over_S": 1.9564124136886643e-10,
+        "S_mu_mt_over_S_mu2_1": 0.004095748224617998,
+        "sigma_dev_from_1": 3.79915543469167e-10
+       },
+       "D152": {
+        "u_over_S": [
+         1.0785857154641237e-09,
+         1.4100916161576344e-09
+        ],
+        "max_d_over_u": 0.018557540496756036,
+        "max_d_over_T": 0.008202899919912337,
+        "max_e_C_over_S": 3.172111999000863e-09,
+        "mu2_1_raw_max_d_over_S": 6.413893304735628e-13,
+        "S_mu_mt_over_S_mu2_1": 0.0023413749766784996,
+        "sigma_dev_from_1": 1.4333645381725546e-11
+       },
+       "D159": {
+        "u_over_S": [
+         1.082337316030269e-09,
+         1.2181767465937213e-09
+        ],
+        "max_d_over_u": 0.017544864879469144,
+        "max_d_over_T": 0.017544864879469144,
+        "max_e_C_over_S": 2.49855868257607e-09,
+        "mu2_1_raw_max_d_over_S": 6.155553379937441e-13,
+        "S_mu_mt_over_S_mu2_1": 0.0028640722140115308,
+        "sigma_dev_from_1": 1.3569367851573588e-11
+       },
+       "D251": {
+        "u_over_S": [
+         1.0300930631540476e-09,
+         1.293122868216428e-09
+        ],
+        "max_d_over_u": 0.8784697063965804,
+        "max_d_over_T": 0.1299029078230835,
+        "max_e_C_over_S": 1.298691096297451e-08,
+        "mu2_1_raw_max_d_over_S": 1.3769612825641232e-12,
+        "S_mu_mt_over_S_mu2_1": 0.0010698657548014402,
+        "sigma_dev_from_1": 2.974398505273257e-10
+       },
+       "D261": {
+        "u_over_S": [
+         1.0071032841392954e-09,
+         1.2697658336198268e-09
+        ],
+        "max_d_over_u": 0.8030547105884647,
+        "max_d_over_T": 0.3013182264458753,
+        "max_e_C_over_S": 3.1983972047490672e-09,
+        "mu2_1_raw_max_d_over_S": 1.3254624944716417e-12,
+        "S_mu_mt_over_S_mu2_1": 0.0010480605101826357,
+        "sigma_dev_from_1": 2.8484858916044686e-10
+       }
+      }
+     }
+    },
+    {
+     "id": "F2",
+     "title": "Native weights",
+     "text": "My graph signs come from my own Feynman rules: ghost loop -1 for D0092/D0093, symmetry factor 1 for all 15. That matches the native weights InternalFermionLoopSign(-1)/AutG(1) (ghost) and AutG(1) (gluon). For q qbar the native ExternalFermionOrderingSign(-1) is common to the Born and to M, so it cancels in 2 Re/Im(B* M); I did not apply it. My q qbar Born overlaps reproduce events.json born_overlap to <= 1.2e-15, which fixes this convention independently."
+    },
+    {
+     "id": "F3",
+     "title": "Colour bug in my own code, found by K6 and fixed before any comparison",
+     "text": "lineS colour() first assigned the bridge colour index to whichever external leg came first. K6 (relabelling of the [gtg] legs) caught it with deviation 1.0. Fixed by mapping the bridge explicitly. The default leg order was unaffected. No graph value had been compared with a published value before the fix. After the fix, K6 <= 1.8e-16."
+    },
+    {
+     "id": "F4",
+     "title": "Secondary packages ship no values for these graphs",
+     "text": "another account lists gg-pure-gauge-factorised53 for the 9 gg graphs and products38 for D152/D159/D251/D261. Neither ships values for them: gg-pure-gauge-factorised53 values.json.gz has 53 other graphs, and products38 carries D145, D241, D034 but not the four uv32 graphs. The only published numbers are in the release packages compared here (gg-nl0-one-loop-products-stage2 d6c3a5b; products38 d79d0b6; products-uv32 9f553ea)."
+    },
+    {
+     "id": "F5",
+     "title": "Public state",
+     "text": "I compared against pp_tth origin/main 43e2e8f (equal to GitHub main when read), via git archive. another account read f4d00ab. The release commits and fixtures of the three packages are the ones named above."
+    }
+   ],
+   "calibrations": {
+    "K1_born_and_sign": {
+     "gg_born_ward_identity": {
+      "archived": 5.937055325037091e-16,
+      "1TeV": 1.444580866273919e-15,
+      "with_ggg_sign_flipped": [
+       2.976222501728177,
+       2.8061092705455013
+      ]
+     },
+     "meaning": "The overall ggg sign is fixed by the Born Ward identity (gauge invariance of the 8-diagram gg Born); the wrong sign violates it at O(1). The same f^{abc} and ggg vertex are used in the [gtg] top current.",
+     "polarisation_sums_max": 1.6209256159527285e-14,
+     "spinor_completeness_max": 3.552713678932073e-14,
+     "colour_algebra_max": 1.3322676295501878e-15,
+     "qq_born_overlap_vs_events_json_max_rel": 1.168215284409512e-15
+    },
+    "K2_abelian_vertex_vs_textbook_form_factor_max_rel": 3.516741296029026e-16,
+    "K3_light_vertex_UV": {
+     "NA_over_A_dev_from_-27": 1.3158198810372225e-16,
+     "A_UV_vs_(CF-CA/2)/16pi^2_rel": 2.0545241343808462e-16
+    },
+    "K4_ggg_1PI_UV_vs_-(2/3)CA/16pi^2": {
+     "ghost_loop_sign_as_coded_(-1)": 3.085140269140386e-15,
+     "ghost_loop_sign_flipped_(+1)": 0.12500000000000117,
+     "note": "key 'ghost_sign_+1' in k4.json is the run with the ghost-loop factor applied as coded (-1); 'ghost_sign_-1' flips it"
+    },
+    "K5_top_current_UV_and_box_finiteness_nominal": {
+     "top-D0092-1TeV-nominal.json": {
+      "word": "box",
+      "eps_m1_over_eps0": 1.0419219458965158e-15,
+      "colour_residual": 0.0
+     },
+     "top-D0092-archived-nominal.json": {
+      "word": "box",
+      "eps_m1_over_eps0": 3.715202832415082e-16,
+      "colour_residual": 0.0
+     },
+     "top-D0094-1TeV-nominal.json": {
+      "word": "triangle",
+      "max_rel_dev": 5.2164870252623864e-15,
+      "colour_residual": 0.0
+     },
+     "top-D0094-archived-nominal.json": {
+      "word": "triangle",
+      "max_rel_dev": 3.904965030175847e-15,
+      "colour_residual": 0.0
+     },
+     "top-D0096-1TeV-nominal.json": {
+      "word": "triangle",
+      "max_rel_dev": 4.596040976810657e-15,
+      "colour_residual": 0.0
+     },
+     "top-D0096-archived-nominal.json": {
+      "word": "triangle",
+      "max_rel_dev": 4.224362259835561e-15,
+      "colour_residual": 0.0
+     },
+     "top-D145-authors-nominal.json": {
+      "word": "box",
+      "eps_m1_over_eps0": 1.032431038683458e-15,
+      "colour_residual": 0.0
+     },
+     "top-D152-authors-nominal.json": {
+      "word": "triangle",
+      "max_rel_dev": 5.146087797344036e-15,
+      "colour_residual": 0.0
+     },
+     "top-D159-authors-nominal.json": {
+      "word": "triangle",
+      "max_rel_dev": 4.634359612244802e-15,
+      "colour_residual": 0.0
+     }
+    },
+    "K6_gtg_leg_relabelling_max": 1.809319039149409e-16
+   },
+   "control_D034": {
+    "result": "not run",
+    "reason": "two bridge edges (propagator insertion); route S graph class handles one bridge. Pre-registered as a diagnostic after the 15."
+   },
+   "method": {
+    "route": "S (own): light one-loop subgraph x s-channel bridge gluon x open-top one-loop current with the [gtg] ggg vertex",
+    "conventions": "Peskin-Schroeder rules, g_s = g_Htt = 1, iM = sum of diagrams, HV, Feynman gauge; measure (i/16pi^2) d^Dk/(i pi^{D/2})",
+    "numerators": "own Feynman rules; Dirac strings reduced with the public D-dimensional dirac.reduce_loop and evaluated with own 4x4 Dirac matrices and spinors",
+    "projectors": "gg: sum over helicities and colours of B* M with own 8-diagram Born and own polarisation basis (both references); q qbar: 2 sum B* M, own Born",
+    "colour": "own SU(3) generators and f^{abc}; colour contracted numerically",
+    "light_loops": "exact Feynman-parameter (Dirichlet) integration, Laurent series by mpmath Cauchy contour",
+    "top_loop": "own WP3 integrator (sector decomposition, contour deformation), eps circle with discrete Cauchy",
+    "charts": "mu^2 = 1 raw computed; other charts by exact exp(l eps) transport",
+    "comparison": "pre-registered: d = max |mine - pub| over orders and Re/Im; sigma = Re sum conj(pub) mine / sum |pub|^2; T = max(u, e_C), e_C = 3 max|nominal - variation| + 1e-13 S"
+   },
+   "preregistration": {
+    "file": "sign-audit-15-review-20261211/prereg/PREREGISTRATION.md",
+    "sha256": "f33615a1cae29ab283ee8e09b600ad63016dac63303602512ba7c871ae823f6d",
+    "written_utc": "2026-12-11T04:50:32Z",
+    "changes_after_preregistration": [
+     "K6 colour fix (F3), before any comparison with published values",
+     "compare.py parameterised to take the setting pair (no change to the rule)",
+     "remedy: 'raise n (n = 72)' applied to both members of the pair (raised: n72 p3 lambda1 rho0.15 K24; raised_var: n72 p4 lambda0.7 rho0.10 K32)",
+     "control D034 not run (outside graph class)",
+     "secondary-package check (F4) added; no values to compare"
+    ]
+   },
+   "costs": {
+    "rusage_cpu_hours_receipted": 0.7930374402777778,
+    "cap_cpu_hours": 5.0,
+    "by_group": {
+     "receipts-raised": {
+      "cpu_hours": 0.5670085880555555,
+      "jobs": 32
+     },
+     "receipts": {
+      "cpu_hours": 0.22602885222222224,
+      "jobs": 33
+     }
+    },
+    "receipts": 65,
+    "nonzero_exit": [
+     {
+      "file": "logs/receipts-raised/D034-archived.json",
+      "exit": 1,
+      "reason": "D034 control: graph class assertion (two bridges), failed at load in < 1 s"
+     },
+     {
+      "file": "logs/receipts-raised/D034-authors.json",
+      "exit": 1,
+      "reason": "D034 control: graph class assertion (two bridges), failed at load in < 1 s"
+     },
+     {
+      "file": "logs/receipts/D034-archived.json",
+      "exit": 1,
+      "reason": "D034 control: graph class assertion (two bridges), failed at load in < 1 s"
+     },
+     {
+      "file": "logs/receipts/D034-authors.json",
+      "exit": 1,
+      "reason": "D034 control: graph class assertion (two bridges), failed at load in < 1 s"
+     }
+    ],
+    "max_single_process_rss_kb": 182280,
+    "unreceipted": "interactive development and calibration runs (K1, K2/K3, K4, quick dev runs, compare and this writer) ran in seconds to about a minute each without rusage receipts; estimated < 0.1 CPU-h",
+    "cpu_source": "getrusage(RUSAGE_CHILDREN) of the runner per job"
+   },
+   "independence": "Route S is my own code (sign-audit-15-review-20261211/code). I imported, copied or read as code no file of another account, another account or another account: no producer engine, no kin.py, no route-B colour or gauge side, no another account engine. Numerator, projector (Born and polarisation sums) and colour are my own. The overall sign is fixed by my own Born Ward identity (K1), not by any published value. Common mode: the graph definitions (native routes and weights from the public catalogue), the event fixtures, the public dirac.reduce_loop Dirac reduction tool (grep: not imported by any another account or another account producer file), standard conventions, and integA.py, which I wrote for WP3. Published values were used only for the final comparison.",
+   "reviewer": "Claude Opus 5.5, fresh context, independent account. This session earlier reviewed WP4 (gg cross-line production; record d6d6705f), which is unrelated to these 15 graphs.",
+   "hygiene": {
+    "cpu_pinning": "taskset -c 0-7; RAYON_NUM_THREADS = OMP_NUM_THREADS = 8",
+    "build": "none (no cargo build)",
+    "symbolica": "not used",
+    "python": "python -B; python -I for ancillary scripts",
+    "deletions": "none",
+    "stray_file": "one empty scratch file was left in the session temp dir by a shell heredoc that hung on stdin; not deleted (no-deletions rule)",
+    "git_board_dashboard": "untouched; no messages to another account, another account or another account",
+    "processes": "only my own, by recorded PID"
+   },
+   "evidence": {
+    "root": "sign-audit-15-review-20261211",
+    "sha256": {
+     "prereg/PREREGISTRATION.md": "f33615a1cae29ab283ee8e09b600ad63016dac63303602512ba7c871ae823f6d",
+     "out/compare/compare-prod.json": "fd19f5d933c416d02f5042909c34595215e98d38eeae74003932dce5611f9c0f",
+     "out/compare/compare-raised.json": "15bbe3c531120427236ad4ba65ae1de4b37e7eb136d2f4e586e161d801ae27e1",
+     "out/k1/k1.json": "abced0aabafa3a1280783d53eaf5e9301955fd32ed80d2057a3ff9bc2a387e60",
+     "out/k23/k23.json": "05efa66d1b095d8812af406aaf76e8529ae0791b32420073700fbe62f67e3bbf",
+     "out/k4/k4.json": "8c0b662b7be93f44412384c25efe346f0ba003060b0d0f51e851efc20133807e",
+     "out/k5/k5k6.json": "726439b876816fc3c1ffb4e4163e66024828ebc63da004146aa0bd3223e84883",
+     "code/assembleS.py": "64d319f900593daf8adf9ded1a9393e6725d430c80af1ff9021fe5e97dab5340",
+     "code/compare.py": "f7b45be534ce472fa324e4c43a60e2fca358bd19718145089f5737a4ef7de888",
+     "code/graphS.py": "ecbaaf4437092d87af24044a7ab0b542b10d462d06c516f2d365cdcb0a9ba0e0",
+     "code/graph_run.py": "d01e7992390e0031073304b8f9d528ea7cef401a423b6af47be7cdb261787f3c",
+     "code/integA.py": "a83104a04473030c4bac2b316d1b46ff7e4fb6c1ed96de1b369c09c0343d054b",
+     "code/k1_born.py": "d1348e47fc7523f4d34b70b8fc300ce0371229b358c15685da641265eb2e0ccb",
+     "code/k23_light_qq.py": "b27d604ae38f5570606e22a6ed8fe15e939535c13c64723b82f3b355cc8b8edf",
+     "code/k4_ggg_uv.py": "2d3dcc189f342c24d23f12fd7bfba918426dd4addaba6bc79c72207d41e207d6",
+     "code/k5_run.sh": "f2980cde737f4887f041f629340c1c18e2c84ff02a0966e2bdf3ebd1e9541647",
+     "code/k5_top_uv.py": "abfa892dd5983443d50ee785f50e12a446cdd11285b6307ebc1460ec7459c823",
+     "code/kinS.py": "6dab7a5c92fc14936d9055db8717bb768fb5e38a25adc7bb90161e81caf572e7",
+     "code/lineS.py": "bba23745205c3340ba169a7fc70aeeefe04dd3f3c7c3331c1c647c1d6bece393",
+     "code/py": "5fc647d0e9d703cf8e7c0d7c32e84b1e785310a49351090c17935b69436b3543",
+     "code/queue_prod.sh": "637000b6a27bdab7fefbc2b6b12e00c6a098d079278a04f027c148096216239b",
+     "code/queue_prod.txt": "4546759dc2b568304e1fd4de1ce589f1adb7e487a9d1c340f96842de4c8b6f4e",
+     "code/queue_raised.sh": "02756005a105b94174d13e74acfb4ef5c237b9734aae1914029cbe0c547129f2",
+     "code/run.py": "70ae0b56e39542d467079bb66ada9d3837e1ae29dbff81f088360a6f7e067a14",
+     "code/tens.py": "3171b0dacdcc90716fcd67ef594e87c9181a3965424cbd31cca530636ab3882e",
+     "code/top_run.py": "7dd107de04cd301b61a533258099f9e93dbaf872defdc2b201d555217ebb840f",
+     "code/write_record.py": "1d9bc1eb3c6e0444b18fd3c8361298265bcd8a6ae2bcaf596243b1fabdf18aa2",
+     "out/prod/D0092-1TeV.json": "793de2e1834124255c8269d1ad339bec50f261ae9c5bf9639f36d72c4075f25c",
+     "out/prod/D0092-archived.json": "6e9353aef2d607dbcf3419965f00c61affbdc748354b3dd2cb2224a3866667d7",
+     "out/prod/D0093-1TeV.json": "8d8201188de724edf47ee8d8e1c04139e34bff3472cea632d7c8e57533dab7fe",
+     "out/prod/D0093-archived.json": "1e909eb8979de513be250d8b0ac5021f7b43a68b047ccffd430265ad0439b131",
+     "out/prod/D0094-1TeV.json": "3a25adedcc023e22803b753b970c35f270f91a0794de4c5e877ab051644b3c64",
+     "out/prod/D0094-archived.json": "b9b2f1d66835b35e2d7b143ebaa66e627981560007d15bf8f41eb09088ea8138",
+     "out/prod/D0095-1TeV.json": "f2c55d763627220d0d8d2f15085eeeed499469037c976a247d9b4d741134c3e6",
+     "out/prod/D0095-archived.json": "894e80c6155fae60e0256c573a1e2f590fe46e05d6d2c09a3512a36633c03851",
+     "out/prod/D0096-1TeV.json": "9e92d5a1f3206a8bee451ab2ff9d3832addfddda27d460bf2cd7c746ff29a1ed",
+     "out/prod/D0096-archived.json": "1fba3c082c78d0d5ba2af10569780e93e8a8e71832c31a5da1f1c0a32f75646a",
+     "out/prod/D0097-1TeV.json": "8adc7ec37bb8824dff1d34ebd3cbd7cf8840aeb0a26e2176bc0ee73df5d42403",
+     "out/prod/D0097-archived.json": "ed275e8d6a80235475a468e924fd71ea65850cc4249e8642bc4aee1e78802383",
+     "out/prod/D0543-1TeV.json": "3657f1e2a0f4b28f5b3ae5d5e90a46eb37fd288b86ab6128154d7ed6cd354ea9",
+     "out/prod/D0543-archived.json": "eb5f63a2a4253656936ad2370d8fc8f4801347c1e951760a2f4c864c88bbef34",
+     "out/prod/D0557-1TeV.json": "e38868872b91cf2d5b5435c30a16ef9b148702ad05fe2a032b0a3592b6643200",
+     "out/prod/D0557-archived.json": "f4dbeeabf36d538844a6ad6ae3d83a2739e36df23be64842f91b6ec01af224a3",
+     "out/prod/D0571-1TeV.json": "55cc6238d8369c481aac65d54de469592add9020d5e8f31825934a07770a601e",
+     "out/prod/D0571-archived.json": "fad1c7f4f12e0cda2fac65bd14c7d584dd422035024551361b368d1f3927ecfe",
+     "out/prod/D145-archived.json": "71367acf881188e5124e054cce20ed37bc0a4a36cdd6e1427ead003025ebe500",
+     "out/prod/D145-authors.json": "6a6e7dd91969d4824d5b25048c713e6da27919efc0edae12bc6e889b6b8e10c7",
+     "out/prod/D152-archived.json": "e2ec204210278eac5e8e44fcf0f14ef5ec09707db88216bfdb88947995375bc5",
+     "out/prod/D152-authors.json": "91794c0c73ee68ee907495198928e36875851b2cebc53ff8a4ef840f0156281e",
+     "out/prod/D159-archived.json": "f60fafc296d65af6ff1dbd3f22ebae8192ce6674482a1776e3d4da2fa451ebd5",
+     "out/prod/D159-authors.json": "545ddee3f930ab36773f26a8af997448c4440d49fcb80ca1f1a4e8fe001a987e",
+     "out/prod/D241-archived.json": "f699e95eb4bc1b361d6ebbea20de6e8e18d6f3fca864256940ef39bd741407cf",
+     "out/prod/D241-authors.json": "8f8e934f113f7f77d9a1e1ba17bbe6f23d39734316b69f06e90d7868d0233b02",
+     "out/prod/D251-archived.json": "b962ba14fa6df206f71f51bcfdc05255be7c7e3dfdee38902c71cc6c292d5954",
+     "out/prod/D251-authors.json": "028fa3197d7c7c6a04639b4e35f1ca778fc084ad74d44a00f5976875bb52595e",
+     "out/prod/D261-archived.json": "94695b0a75bc3584c2f37d94558db75111035853af98435f05a64defc20de44a",
+     "out/prod/D261-authors.json": "b6057766d59f2bbb4d7af95354f624cd2fb2c9da07ae1b6c0954cd895055c7ee",
+     "out/raised/D0092-1TeV.json": "55dbe4c0ff7522672a362fc675203516f2fe2d2a58b486390a34a0d70d702dc5",
+     "out/raised/D0092-archived.json": "ef387abf448edb1125f7cadd09901741332a1f3b20e88f31c5d8bf0c242f0e13",
+     "out/raised/D0093-1TeV.json": "951a03d6998e081b446ba5fb1cd738fb40668ac21c3e4a368d6ae0f6ccfc1308",
+     "out/raised/D0093-archived.json": "946979e29c048e98194e7dc1113b0afc9676d2488ae993ee7b3a48969b94187a",
+     "out/raised/D0094-1TeV.json": "85f2f7506e5fcbe5088997c25c942e04aaaa2f30d02a7de1096283a5daeab710",
+     "out/raised/D0094-archived.json": "420e9b6920df8ea024b9d7108bf6ec1d94202cee5c4d63ae597558c9826e6ab9",
+     "out/raised/D0095-1TeV.json": "8231895966c2d77c45280a4ac4d82864a64c020c9f68d7dc5662afd1fc348964",
+     "out/raised/D0095-archived.json": "9dc33211b675ff4e6140b7c6bf1ae6443270a9a2e9700b63c82ea5e2f96a09c5",
+     "out/raised/D0096-1TeV.json": "96dc6fa6727d432b797beea515eda63b211b1f501bb751175c89ef39585f2b83",
+     "out/raised/D0096-archived.json": "1578c4513847e4ebeefc90d9baa3ce93553c5e61e90fe4f85b6eda4bdacf3d93",
+     "out/raised/D0097-1TeV.json": "5fd5207c73387d180f2867f954af0e14674331d1ae84563d118e3b0799f2ae21",
+     "out/raised/D0097-archived.json": "3959d420ccad355145977957aaa93e4951e060b6dd34177383e2496b435a2e0d",
+     "out/raised/D0543-1TeV.json": "17b0ba272e5e40107401cb62f0f90de40a0d2157c543f63d44778e13032c7a44",
+     "out/raised/D0543-archived.json": "0589f2488558d410feb6224c43096b6b88038e33334f85d330c714d4cff341c9",
+     "out/raised/D0557-1TeV.json": "deb11d2e2c9d7f8273fe4a21f4fafe4674f3c066feb7632ab7be438d56f225b9",
+     "out/raised/D0557-archived.json": "9af8c498dfc1295daf48e343fa4fa823bc14c530d6274003bfab383d51c860bc",
+     "out/raised/D0571-1TeV.json": "fac08a657f1f6f1d00d5f8ae0f6a1f9f3efa6ccc517f840a1978aea7bc55efa1",
+     "out/raised/D0571-archived.json": "d8238b8faae7c7b371bd6121cc9dd98f516e0634725e7dcf7be825f9c6288008",
+     "out/raised/D145-archived.json": "475a9ae9a6585360abb663d0d20e7e3706b7709992cdd7f07fd931e77a4af698",
+     "out/raised/D145-authors.json": "204ee4a069c19a62446abdb72052d20b2a4c61b8a26509ecfd0f693e05b2a6fe",
+     "out/raised/D152-archived.json": "5a1b87d7e620b13a3551791d6a07f8b6c1d588aeed704e8232f2b2792740986b",
+     "out/raised/D152-authors.json": "cf8bb0641543de2608d2df6c461fa247f88375c696802d0e5e583c4201baf096",
+     "out/raised/D159-archived.json": "0a99bf093fd0a4c72d62fea3ffa19b706535fae8bfb017e62307fe641ee2a802",
+     "out/raised/D159-authors.json": "3dd501453a430db39bcc94270dced87920d9cd98b4246027f14e02dbdec014d3",
+     "out/raised/D241-archived.json": "261e8f0e5e111da695753276cb36be9967da54cc0f62864fd4e6d233b9b371c0",
+     "out/raised/D241-authors.json": "ec9f94d20b5ec6de83611b5909ae7ed1a7d08fbaff467c4fc51bd741a231c549",
+     "out/raised/D251-archived.json": "5f41413e46870fc320bfe02540eb2384f86585a57a860f8af84b46055a524e8c",
+     "out/raised/D251-authors.json": "1d2d301b7e8c8db68955ede67e4dd3d5c12e2fdf3708694f171e74aeb7db5a3c",
+     "out/raised/D261-archived.json": "c9a2ece5565f7f94566984c80d2e630db20897d75b5716ac02475c5d488e409a",
+     "out/raised/D261-authors.json": "5b5b11b06375a8ea0b7746d0b78d2eacf744401ac08fd3b70133a5795ab75b1f"
+    }
+   }
+  },
+  "signature": {
+   "algorithm": "sha256 of canonical JSON body (sort_keys, compact separators, utf-8)",
+   "body_sha256": "ba154d5f3837053e62d20a45f2f09e827edb07c4de06fff861d468a3657c8caf",
+   "signed_by": "Claude Opus 5.5 (independent reviewer)"
+  }
+ }
+}

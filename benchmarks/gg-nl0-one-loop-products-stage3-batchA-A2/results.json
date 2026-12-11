@@ -4,9 +4,9 @@
  "checks": {
   "manifest": {
    "pass": true,
-   "compared": 112,
+   "compared": 113,
    "measured": {
-    "files": 112,
+    "files": 113,
     "mismatches": [],
     "unlisted": [],
     "missing": [],
@@ -128,14 +128,14 @@
   },
   "hygiene": {
    "pass": true,
-   "compared": 136,
+   "compared": 138,
    "measured": {
     "hits": []
    }
   },
   "readme": {
    "pass": true,
-   "compared": 143,
+   "compared": 150,
    "measured": {
     "names_missing": [],
     "statements_missing": []
@@ -145,7 +145,7 @@
    "pass": true,
    "compared": 2112,
    "measured": {
-    "files": 26,
+    "files": 27,
     "coverage_graphs": 30,
     "chosen": 11,
     "chosen_max_diff_over_T": 0.1975,
@@ -155,6 +155,17 @@
      "flipped": 0,
      "not checked": 15
     },
+    "sign_audit_15": {
+     "graphs": 15,
+     "sign agrees": 15,
+     "qqbar_max_d_over_u_remedy": 0.878,
+     "gg_d_over_u_remedy": [
+      13.2,
+      73.2
+     ],
+     "gg_max_d_over_S_remedy": 9.28e-09
+    },
+    "independently_sign_checked": 124,
     "failures": []
    }
   }
@@ -291,13 +302,24 @@
     ]
    ],
    "failed_for_stated_reason": true
+  },
+  "flip_one_sign_audit_15_result": {
+   "target": "review/addendum-20261211/sign-audit-15/extract.json per_graph[0] (D0092)",
+   "change": "result 'sign agrees' -> 'flipped', hashes kept consistent",
+   "check_that_must_fail": "review_addendum, on the sign-audit-15 counts only",
+   "failures": [
+    [
+     "sign-audit-15 counts"
+    ]
+   ],
+   "failed_for_stated_reason": true
   }
  },
  "summary": {
   "checks": 14,
   "checks_passed": 14,
-  "values_compared": 37483,
-  "controls": 8,
-  "controls_failed_for_stated_reason": 8
+  "values_compared": 37493,
+  "controls": 9,
+  "controls_failed_for_stated_reason": 9
  }
 }

@@ -31,10 +31,14 @@ Checks (all from the shipped fixtures and one pinned public file of this reposit
                      extracts name the full records by the pinned sha256; the selection file is the one the coverage
                      record cites; the 30 graphs are released graphs, all factor-covered; the sign-audit table counts
                      124 = 109 agree + 0 flipped + 15 not checked; the 11 chosen graphs' independent values, compared
-                     with the released values under the stage-3 rule, pass and reproduce the record's max |diff|/T
+                     with the released values under the stage-3 rule, pass and reproduce the record's max |diff|/T;
+                     sign-audit-15 (record 218bb6c5, a second reviewer): its 15 graphs are exactly the 15 'not checked'
+                     above, all 15 agree in sign (both the pre-registered and the n = 72 remedy pair), 0 flipped, so
+                     124 = 109 + 15 independently sign-checked; q qbar magnitudes within the released u (remedy pair),
+                     gg stage-2 magnitudes within 1e-8 of the series scale (13..73 x u, the reviewer's precision)
 Negative controls (in memory; each must make its named check fail, and only for the stated reason):
   corrupt_one_value, flip_sign_of_one_released_graph, alter_one_u, drop_one_label, wrong_mt_at_1TeV,
-  add_an_A3_graph, alter_one_frozen_byte, alter_one_addendum_byte
+  add_an_A3_graph, alter_one_frozen_byte, alter_one_addendum_byte, flip_one_sign_audit_15_result
 """
 import argparse
 import cmath
@@ -61,7 +65,9 @@ RECORDS = {"batchA": "2dc7d34ba25c57e98cf5940191c341dc092f5fc430dcad8fb128bd3302
 REVIEW_SHA = "fa52e8ce0a6e8f21803e39dfb3e15d96c98642a3bd7011cc31c1a4678ae0b20c"
 ADDENDUM = "review/addendum-20261211"
 ADDENDUM_RECORDS = {"factor_coverage": "183d121f7e56e6d599760ae9c056f8786caba88f7fe6a45fbe2d493a90de768f",
-                    "sign_audit": "4580b8e29f23100ac85f3bd170dfb75dd04dcfbf1a532460324b416f5638de7c"}
+                    "sign_audit": "4580b8e29f23100ac85f3bd170dfb75dd04dcfbf1a532460324b416f5638de7c",
+                    "sign_audit_15": "218bb6c5631c8c15bde255a6a266359299d8eec158d28b938f3c9083d2896dae"}
+SA15_REVIEWER = "Claude Opus 5.5, fresh context, independent account"
 ADDENDUM_SELECTION = "1d360730ef9cfc187ecbc684e60d6d21ed8d6d5f8b62aa5443483573c01910d7"
 A3 = ["D2903", "D2907", "D2999", "D3005", "D3020", "D3040", "D3045", "D3059", "D3167", "D3171", "D3263", "D3269", "D3284",
       "D3304", "D3309", "D3323"]
@@ -79,7 +85,9 @@ README_STATEMENTS = [
     REVIEWER, SHORT_TWO, SHORT_D3, SHORT_U, "D2721", "D2766", "withheld", "A3", "[gtg]", "overall sign", "Batch B",
     "route-agreement uncertainty", "NinjaRS", "oneloopmaster", "Routes A, B, P, B-sub", "independent-sample",
     "post-comparison", "F2", "cited", "frozen", "erratum", "lock", "present/absent", "T21", "A3-only", "m_t = 175 GeV",
-    "173.3", "not adopted", "108", "84", "24", "1e-9", "D3", "T44", "complete-with-label",
+    "173.3", "not adopted", "108", "84", "24", "1e-9", "D3", "T44", "complete-with-label", "218bb6c5",
+    "all 124 public one-loop-product graphs", "Claude Opus 5.5, fresh context, independent account", "13–73×",
+    "not at u", "within the released u", "No value changes",
 ]
 PRIV_RE = re.compile(rb"/shared/|/home/|/common/|/tmp/|~/|vhirschi|itphlies|claude-account|native-campaign|checks/|"
                      rb"\b(CC|OO|JJ|QQ|LL|HH|MM|AA|EE|PP|FF|DD)\b|@[A-Za-z]")
@@ -401,6 +409,31 @@ def check_review_addendum(ctx, out, files=None):
     if not (len(signs) == c["in_scope"] == 124 and signs.count("sign agrees") == c["sign agrees"] == 109
             and c["flipped"] == 0 == signs.count("flipped") and signs.count("not checked") == c["not checked"] == 15):
         bad.append(("sign-audit counts",))
+    s15 = json.loads(files["sign-audit-15/extract.json"])
+    r15 = idx["records"]["sign_audit_15"]
+    if not (r15["sha256"] == s15["source_record"]["sha256"] == ADDENDUM_RECORDS["sign_audit_15"]) or s15["reviewer_line"] != SA15_REVIEWER \
+            or r15["reviewer_line"] != SA15_REVIEWER or not s15["record"]["body"]["reviewer"].startswith(SA15_REVIEWER):
+        bad.append(("record pin", "sign_audit_15"))
+    b15 = s15["record"]["body"]
+    pg15 = b15["per_graph"]
+    nc = sorted(g["graph"] for g in sb["per_graph"] if g["sign"] == "not checked")
+    if sorted(g["graph"] for g in pg15) != nc or len(nc) != 15 or b15["closes_gap_in"]["sha256"] != ADDENDUM_RECORDS["sign_audit"]:
+        bad.append(("sign-audit-15 graph set",))
+    res, rem = [g["result"] for g in pg15], [g["remedy_n72"]["result"] for g in pg15]
+    if res.count("sign agrees") != 15 or rem.count("sign agrees") != 15 or b15["FAILURES"]["flipped_public_graphs"] \
+            or b15["counts_15"] != {"sign agrees": 15, "flipped": 0, "magnitude mismatch": 0, "not run": 0}:
+        bad.append(("sign-audit-15 counts",))
+    qq15 = [g["remedy_n72"] for g in pg15 if g["cell"].startswith("qqbar")]
+    gg15 = [g["remedy_n72"] for g in pg15 if g["cell"].startswith("gg")]
+    q_du = max(x["max_d_over_u"] for x in qq15)
+    g_du = (min(x["max_d_over_u"] for x in gg15), max(x["max_d_over_u"] for x in gg15))
+    g_ds = max(x["max_d_over_S"] for x in gg15)
+    if len(qq15) != 6 or len(gg15) != 9 or q_du > 1 or g_ds > 1e-8 or not (13 <= g_du[0] and g_du[1] <= 74):
+        bad.append(("sign-audit-15 magnitudes",))
+    comb = idx["combined_sign_audit"]
+    if not (comb["independently_sign_checked"] == comb["public_one_loop_product_graphs_in_scope"] == c["sign agrees"] + len(pg15) == 124
+            and comb["flipped"] == 0 and comb["values_changed"] == 0):
+        bad.append(("combined sign audit",))
     n, worst = 0, 0.0
     chosen = cb["selection_rule"]["chosen"]
     if len(chosen) != 11 or set(chosen.values()) != set(cb["comparison_chosen"]):
@@ -428,6 +461,11 @@ def check_review_addendum(ctx, out, files=None):
                               "measured": {"files": len(idx["files_sha256"]), "coverage_graphs": len(pg), "chosen": len(chosen),
                                            "chosen_max_diff_over_T": float("%.4g" % worst),
                                            "sign_audit": {k: c[k] for k in ("in_scope", "sign agrees", "flipped", "not checked")},
+                                           "sign_audit_15": {"graphs": len(pg15), "sign agrees": res.count("sign agrees"),
+                                                             "qqbar_max_d_over_u_remedy": float("%.3g" % q_du),
+                                                             "gg_d_over_u_remedy": [float("%.3g" % x) for x in g_du],
+                                                             "gg_max_d_over_S_remedy": float("%.3g" % g_ds)},
+                                           "independently_sign_checked": comb["independently_sign_checked"],
                                            "failures": [list(map(str, x)) for x in bad]}}
     return bad
 
@@ -552,6 +590,20 @@ def controls(ctx):
     out["alter_one_addendum_byte"] = {"target": ADDENDUM + "/" + rel, "change": "one trailing byte added (the JSON still parses)",
                                       "check_that_must_fail": "review_addendum, for that file's sha256 only", "failures": [list(x) for x in ba],
                                       "failed_for_stated_reason": ba == [("sha256", rel)]}
+    # 9 one result of the second sign audit set to 'flipped' (file and index sha256 updated consistently in memory)
+    files = {str(p.relative_to(base)): p.read_bytes() for p in sorted(base.rglob("*")) if p.is_file()}
+    rel = "sign-audit-15/extract.json"
+    ext = json.loads(files[rel])
+    ext["record"]["body"]["per_graph"][0]["result"] = "flipped"
+    files[rel] = (json.dumps(ext, indent=1, ensure_ascii=False) + "\n").encode()
+    idx = json.loads(files["index.json"])
+    idx["files_sha256"][rel] = sha(files[rel])
+    files["index.json"] = (json.dumps(idx, indent=1, ensure_ascii=False) + "\n").encode()
+    ba = check_review_addendum(ctx, {}, files)
+    out["flip_one_sign_audit_15_result"] = {"target": ADDENDUM + "/" + rel + " per_graph[0] (" + ext["record"]["body"]["per_graph"][0]["graph"] + ")",
+                                            "change": "result 'sign agrees' -> 'flipped', hashes kept consistent",
+                                            "check_that_must_fail": "review_addendum, on the sign-audit-15 counts only",
+                                            "failures": [list(x) for x in ba], "failed_for_stated_reason": ba == [("sign-audit-15 counts",)]}
     return out
 
 

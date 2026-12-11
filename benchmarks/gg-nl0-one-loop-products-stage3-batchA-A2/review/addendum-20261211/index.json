@@ -29,6 +29,26 @@
     "flipped": 0,
     "not checked": 15
    }
+  },
+  "sign_audit_15": {
+   "name": "one-loop-products-sign-audit-15-independent.json",
+   "sha256": "218bb6c5631c8c15bde255a6a266359299d8eec158d28b938f3c9083d2896dae",
+   "body_sha256": "ba154d5f3837053e62d20a45f2f09e827edb07c4de06fff861d468a3657c8caf",
+   "reviewer_line": "Claude Opus 5.5, fresh context, independent account",
+   "fresh_context": true,
+   "public_form": "extract (sign-audit-15/extract.json): the whole record, redacted",
+   "closes": "the 15 graphs marked 'not checked' in the sign audit 4580b8e2 (9 gg n_l^0 stage 2, 6 q qbar n_l^0)",
+   "counts": {
+    "sign agrees": 15,
+    "flipped": 0,
+    "magnitude mismatch": 0,
+    "not run": 0
+   },
+   "magnitude": {
+    "rule": "pre-registered d <= T = max(u, e_C), e_C the reviewer's own error",
+    "q_qbar_6": "agree within the released u with the n = 72 remedy pair (max d/u 0.00068..0.88)",
+    "gg_stage2_9": "agree to <= 9.3e-09 of the series scale with the n = 72 remedy pair: the reviewer's precision, 13..73 x the released u; magnitude confirmed at the reviewer's precision, not at u"
+   }
   }
  },
  "pre_registration": {
@@ -101,6 +121,17 @@
   "factor-coverage/values/archived/D5158.json": "4325524e5a804b89e91146cf752a33e958f1b2f2d84f5d0ea19fe7bdd09d7b98",
   "factor-coverage/values/archived/D5171.json": "ac93f2efcb9dcc950c4129200283975a778b28a77db6a998aa4e6a1b9200abb9",
   "factor-coverage/values/archived/D5233.json": "2e34b53dfb2292dcf91bc086e6c0e12f996039a29d22f0d2e5bd44253154007b",
+  "sign-audit-15/extract.json": "be83ee9fc97e7d65385e3fbbf8e9ad6460c48b4c85611e689483842b21800f98",
   "sign-audit/extract.json": "472ecf9266aa7e668b54ccb5530ae85db4b8621cdd68689062bec3b488105cea"
+ },
+ "combined_sign_audit": {
+  "public_one_loop_product_graphs_in_scope": 124,
+  "independently_sign_checked": 124,
+  "by_record": {
+   "4580b8e2": 109,
+   "218bb6c5": 15
+  },
+  "flipped": 0,
+  "values_changed": 0
  }
 }

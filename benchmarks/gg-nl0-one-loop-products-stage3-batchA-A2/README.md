@@ -5,7 +5,7 @@ Per-graph values of 108 two-loop graphs of g g → t t̄ H with no light-quark l
 **Batch A3 (16 graphs) is withheld; this package holds no A3 value, neither the producer's nor the reviewer's.** Batch B (78 graphs) is not part of this release.
 
 ```bash
-python3 -B -I benchmarks/gg-nl0-one-loop-products-stage3-batchA-A2/verify.py     # 14 checks, 8 negative controls, a few seconds
+python3 -B -I benchmarks/gg-nl0-one-loop-products-stage3-batchA-A2/verify.py     # 14 checks, 9 negative controls, a few seconds
 ```
 
 It needs Python 3.8+ and nothing else. It reads this directory and one public file of the repository (the stage-2 events, pinned by sha256). Exit code 0 means every check passed, every negative control failed as required, and `results.json` was regenerated identically.
@@ -46,7 +46,7 @@ Release table (binding): A 42 release, 42 release with label; A2 10 release, 14 
 
 ## Review addendum (2026-12-11)
 
-[`review/addendum-20261211/`](review/addendum-20261211/index.json) publishes two later records by the same reviewer. The reviewer line is **Claude Opus 5.5 (independent account)**. Both records state that they were **not written in a fresh context**: the session also wrote the stage-3 review. A3 stays withheld, and the addendum holds no A3 value from any source.
+[`review/addendum-20261211/`](review/addendum-20261211/index.json) publishes two later records by the same reviewer (items 1 and 2) and, added later the same day, a record by a second reviewer (item 3). For items 1 and 2 the reviewer line is **Claude Opus 5.5 (independent account)**, and both records state that they were **not written in a fresh context**: the session also wrote the stage-3 review. A3 stays withheld, and the addendum holds no A3 value from any source.
 
 **1. Factor coverage of 30 released graphs** (record sha256 183d121f…). Thirty A and A2 graphs each contain one one-loop factor (T18, T24–T26, T31, T33, T35–T38, T54) that had no independent value. The reviewer pre-registered a selection rule before computing anything: one graph per factor, so 11 graphs; prefer a graph whose other factor already has an own-engine value; break ties on the lowest id. It then computed those 11 graphs with its own engine at both events.
 - `factor-coverage/SELECTION.redacted.md`: the selection rule. The original's sha256 is 21548ae5…, the hash the record cites; the shipped copy has the account name and private directories redacted.
@@ -58,7 +58,13 @@ All 11 pass the stage-3 rule at both events (T = max(3u, 3e_mine, 10⁻¹² G)),
 
 **2. Sign audit of every public graph with a [gtg]-type ggg vertex** (record sha256 4580b8e2…; `sign-audit/extract.json`). Of the 124 graphs in scope, 109 agree in sign, **0 are flipped** and 15 are not checked, with a reason per graph in the per-graph public table. The extract also carries the 6 exact zeros and the 36 graphs outside the definition. Localisation: the public `routes.py` is orientation-invariant, because the ggg Lorentz vertex and f^abc take their legs in the same order, so V·f does not change under a permutation of the legs. The A3 flip came from the producer's private factor-reuse key. That key sorted the ggg attachments, so the factor of the first graph per key was reused with the colour of the current graph, giving −1 when the [gtg] leg parities differ. This rule predicts the 16 A3 outcomes 16/16. No per-graph A3 entry is shipped.
 
-**Extract and redaction rules.** Each extract states its rule and the full record's sha256. The coverage extract keeps the whole body. The sign-audit extract keeps a fixed field selection. In both, every string passes through a fixed redaction: private paths and worker directories become placeholders, and account labels become roles ("the producer", "the reviewer"). The verifier's `review_addendum` check compares every addendum file with the sha256 in `index.json`, and the negative control `alter_one_addendum_byte` must fail it.
+**3. Sign audit of the 15 graphs not checked in item 2** (record sha256 218bb6c5…; `sign-audit-15/extract.json`). Reviewer: **Claude Opus 5.5, fresh context, independent account**, a different reviewer from items 1 and 2. Its own route (light one-loop subgraph × bridge gluon × open-top current with the [gtg] vertex; overall sign fixed by its own Born Ward identity) recomputed the 15 graphs item 2 could not check: the 9 gg n_l⁰ stage-2 graphs D0092–D0097, D0543, D0557, D0571 and the 6 q q̄ n_l⁰ graphs D145, D152, D159, D241, D251, D261. **All 15 agree in sign, 0 are flipped.** With item 2, **all 124 public one-loop-product graphs are now independently sign-checked**: 109 in record 4580b8e2 and 15 in record 218bb6c5, 0 flipped.
+- Magnitudes, with the reviewer's pre-registered n = 72 remedy pair: the 6 q q̄ graphs agree **within the released u** (max d/u 0.00068–0.88).
+- The 9 gg stage-2 graphs agree to ≤ 9.3e-9 of the series scale (about 1e-8 relative). That is the reviewer's precision, and it is **13–73×** the released u: the magnitude is confirmed at the reviewer's precision, **not at u**. The sign verdict does not depend on this (σ = 1 within 4.8e-6 in every series; a flip gives −1).
+- The record also discloses a colour bug in the reviewer's own code, found by its relabelling control and fixed before any comparison, and a pre-registered diagnostic graph (D034) that its route cannot handle; neither touches the 15.
+- **No value changes.** The extract keeps the whole record.
+
+**Extract and redaction rules.** Each extract states its rule and the full record's sha256. The coverage and sign-audit-15 extracts keep the whole record body. The first sign-audit extract keeps a fixed field selection. In all three, every string passes through a fixed redaction: private paths and worker directories become placeholders, and account labels become roles ("the producer", "the reviewer"). The verifier's `review_addendum` check compares every addendum file with the sha256 in `index.json`, and the negative controls `alter_one_addendum_byte` and `flip_one_sign_audit_15_result` must fail it.
 
 ## Flags
 
@@ -204,5 +210,5 @@ Stable ids, cells and labels are in `fixtures/release-table.json`. All 108 graph
 | `costs.json` | producer and review costs (CPU-h, from rusage) |
 | `catalogue-entry.json` | source rows for the dashboard steward |
 | `verify.py`, `results.json` | standard-library verifier and its regenerated output |
-| `review/addendum-20261211/` | review addendum: factor coverage of 30 graphs (selection rule and file, 11 graphs' independent values, extract) and the [gtg] sign audit (extract); `index.json` lists every file's sha256 |
+| `review/addendum-20261211/` | review addendum: factor coverage of 30 graphs (selection rule and file, 11 graphs' independent values, extract), the [gtg] sign audit (extract) and the sign audit of its 15 unchecked graphs (extract); `index.json` lists every file's sha256 |
 | `MANIFEST.sha256` | sha256 of every package file except `results.json` |
