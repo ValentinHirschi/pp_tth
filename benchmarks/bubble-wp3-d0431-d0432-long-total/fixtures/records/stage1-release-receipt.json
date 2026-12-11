@@ -1,0 +1,1498 @@
+{
+ "schema": "pp-tth/release-receipt/1",
+ "utc_written": "2026-12-11T01:23Z",
+ "role": "release steward, bubble insertions on massive boxes, WP3 stage 1",
+ "status": "released",
+ "unmet_first": [
+  "R4(b): the inventory still lists the 14 born-1 light-quark graphs (and the 28 partners and D071-D167) as not_started and D0431/D0432 [gg-two_loop_born-1] as in_progress; the status change is for the dashboard steward (block below); the tick-off is met when that lands",
+  "R3 tick-off read with one convention: the 80 exact colour-zero entries (c_d) of D0431/D0432 [gg-two_loop_born-1] keep delta = 0 (see conditions.R3.reading_of_the_test)",
+  "own rule slip: one non -B Python import in my release checkout wrote benchmarks/bubble-insertions-massive-boxes-stage1/__pycache__/build.cpython-314.pyc (gitignored, not committed, left in place per the no-deletion rule)"
+ ],
+ "scope": {
+  "released_now": [
+   "D071 [qqbar-two_loop_born-0]",
+   "D072 [qqbar-two_loop_born-0]",
+   "D166 [qqbar-two_loop_born-0]",
+   "D167 [qqbar-two_loop_born-0]"
+  ],
+  "released_after_conditions": {
+   "the_42_graphs": [
+    "D0393 [gg-two_loop_born-0]",
+    "D0394 [gg-two_loop_born-0]",
+    "D0439 [gg-two_loop_born-0]",
+    "D0442 [gg-two_loop_born-0]",
+    "D0449 [gg-two_loop_born-0]",
+    "D0451 [gg-two_loop_born-0]",
+    "D0457 [gg-two_loop_born-0]",
+    "D0460 [gg-two_loop_born-0]",
+    "D0461 [gg-two_loop_born-0]",
+    "D0467 [gg-two_loop_born-0]",
+    "D0474 [gg-two_loop_born-0]",
+    "D0480 [gg-two_loop_born-0]",
+    "D0487 [gg-two_loop_born-0]",
+    "D0492 [gg-two_loop_born-0]",
+    "D0843 [gg-two_loop_born-1]",
+    "D0844 [gg-two_loop_born-1]",
+    "D0942 [gg-two_loop_born-0]",
+    "D0943 [gg-two_loop_born-0]",
+    "D1040 [gg-two_loop_born-1]",
+    "D1043 [gg-two_loop_born-1]",
+    "D1050 [gg-two_loop_born-1]",
+    "D1052 [gg-two_loop_born-1]",
+    "D1058 [gg-two_loop_born-1]",
+    "D1061 [gg-two_loop_born-1]",
+    "D1062 [gg-two_loop_born-1]",
+    "D1068 [gg-two_loop_born-1]",
+    "D1075 [gg-two_loop_born-1]",
+    "D1081 [gg-two_loop_born-1]",
+    "D1088 [gg-two_loop_born-1]",
+    "D1093 [gg-two_loop_born-1]",
+    "D1585 [gg-two_loop_born-0]",
+    "D1588 [gg-two_loop_born-0]",
+    "D1595 [gg-two_loop_born-0]",
+    "D1597 [gg-two_loop_born-0]",
+    "D1603 [gg-two_loop_born-0]",
+    "D1606 [gg-two_loop_born-0]",
+    "D1607 [gg-two_loop_born-0]",
+    "D1613 [gg-two_loop_born-0]",
+    "D1620 [gg-two_loop_born-0]",
+    "D1626 [gg-two_loop_born-0]",
+    "D1633 [gg-two_loop_born-0]",
+    "D1638 [gg-two_loop_born-0]"
+   ],
+   "metric_parts": [
+    "D0431 [gg-two_loop_born-1]",
+    "D0432 [gg-two_loop_born-1]"
+   ]
+  },
+  "not_released": [
+   "D0431 [gg-two_loop_born-1], D0432 [gg-two_loop_born-1]: longitudinal and total parts",
+   "five-point soft pilot (host Haf756e03a0: D1032 [gg-two_loop_born-1], D1577 [gg-two_loop_born-0], D0431 [gg-two_loop_born-0]): not converged, no second route",
+   "gluon+ghost pair sums (not shipped)",
+   "producer internal allowances (not an uncertainty; review note)",
+   "producer's direct D167 evaluation (not independent; D167 released from the exact relation)"
+  ]
+ },
+ "inputs": {
+  "producer_receipt": {
+   "path": "milestones/bubble-wp3-massive-boxes-stage1.json",
+   "sha256": "0eb88f6e748ac441afe61de9fb6cb5207d9d0dbd8c09fc47b5fed297d4a18518",
+   "verified": true
+  },
+  "independent_review": {
+   "path": "milestones/bubble-wp3-massive-boxes-stage1-independent.json",
+   "sha256": "20b6905b224aae65c7e5d7d7e5b749854bf072c417a0ce75113d5791c9c26a35",
+   "verified": true,
+   "reviewer_as_named_in_public": "Claude Opus 5.5, fresh context, separate account, single-model review"
+  },
+  "sources_sha256": {
+   "plan graph table": "99a75c30f8673c3285398343f1b452d6bd3af1170e6c194a842e1a37a371be11",
+   "plan WP3 id list": "fab23f2626d689038ed359c3f079d7d71b4e1a878363e59f12e9a0a60ec1853b",
+   "producer F values": "61d49c3878d12812a9ad67ad1a1e41501850c99b4fdae05c84afc6caf9ef766c",
+   "producer D0431/D0432 values": "ec3ac8978df7d48c7940852ffd3f5b40ebc03a1d4ca33a9b0bcce5e6d5da96c9",
+   "producer R-public values": "ef0dfe2e80c8e76ff43012b272c001a824daf4bd1562a079b3013ae5af95cf82",
+   "pilot D1032 archived500 metric": "8b5a87a17b09a359bd41d45faf54b713668cd64d5c8c6525ce08cea30ea2c7d7",
+   "pilot D1032 authors1tev metric": "fca1ddcac6b38a6d30a98c153186496cbe935ada00e121afd556e89dab6e1e51",
+   "review compare F.json": "9f428ffe2bef63d9377ad67ece9eefa8ed4ed24c43da7b4117bc5bcd2b0c5aad",
+   "review compare D0431_D0432_metric.json": "a9e6d0017192de457c55483f87ab845ae2e5f60fa47db24e2376aa9f56fe9faa",
+   "review allowance_table.py": "0605bd61c09c3e2f0f16bc9ae6fae09b229b76ab559e152e50e7cd28d88e54a5"
+  },
+  "public_inputs": {
+   "benchmarks/qqbar-topline-eight-bubble/results.json": "f606d96451f19fac324aa284cbffbcc7855ae5709ffbb8e9b9909747c497c827 (= the producer pin)"
+  }
+ },
+ "commit": {
+  "sha": "f7ed3a4156b2ac7bd9922f0a83d21c3727d88284",
+  "parent": "20021254eb872b4f6e6e491eee7c2c5d84d0914a",
+  "subject": "Release bubble insertions on massive boxes, stage 1: 48 graphs",
+  "requested_base": "0a2626b or later",
+  "history": "built on 0a2626b; origin/main moved to 2002125 (5f6c2b9, 9bfa61e, 1864232, 2002125: stage-2 products release, T1 docs, dashboard) before the push; rebased onto 2002125 (no conflict; none of those commits touches the pinned inputs or the 48 graphs' dashboard ids/statuses), then pushed as a fast-forward, no force",
+  "files_staged_explicitly": [
+   "README.md",
+   "build.py",
+   "fixtures/graphs.json",
+   "fixtures/producer-F.json",
+   "fixtures/producer-R-public.json",
+   "fixtures/producer-S-metric.json",
+   "fixtures/review-compare-F.json",
+   "fixtures/review-compare-S-metric.json",
+   "results.json",
+   "review/allowance_table.py",
+   "review/independent-review-extract.json",
+   "verify.py",
+   "provenance.json"
+  ],
+  "checkout": "own release clone (not P)"
+ },
+ "remote_verification": {
+  "ls_remote_from_release_clone": "f7ed3a4156b2ac7bd9922f0a83d21c3727d88284\trefs/heads/main",
+  "ls_remote_from_P": "f7ed3a4156b2ac7bd9922f0a83d21c3727d88284\trefs/heads/main",
+  "equal_to_commit": true
+ },
+ "package": {
+  "path": "benchmarks/bubble-insertions-massive-boxes-stage1",
+  "files": {
+   "README.md": "2a75c2d25705da1f23ef32349f785c432e0a00124bad10938cf9f80dc5619859",
+   "build.py": "dc58974e7c6a664705109395c84386d10ec8827a1e6584af1fe5796b7f917868",
+   "fixtures/graphs.json": "2d9cada1a593f44829413705ae8c0518add42d36992a3be75cae7bf2860ae644",
+   "fixtures/producer-F.json": "2f49ddd14393d664314cdf702a10497e17844478107be7e0f7a58561072a5493",
+   "fixtures/producer-R-public.json": "e31a9e0c02c71d1990a48091cc1fe7135e9765e8f085b9652a30618dd2971e2e",
+   "fixtures/producer-S-metric.json": "508b3db4aaedbb5fad569e61198d280c7d9c2c95e1c88512eba25c84fbb25508",
+   "fixtures/review-compare-F.json": "7ba27d6c7c2028296ef5f59c3f5de851b326b6096945fa6f90ec60456694c1c3",
+   "fixtures/review-compare-S-metric.json": "a38d80d3144d86c2990c5cd329ec5764e0d2b440e31fa784cbc83ca90dda38db",
+   "results.json": "dd303af5369557182006126babae5ec92fda3498988416222e515f1a4ccc1b29",
+   "review/allowance_table.py": "0605bd61c09c3e2f0f16bc9ae6fae09b229b76ab559e152e50e7cd28d88e54a5",
+   "review/independent-review-extract.json": "2adbb08161c8ddc458eb74d3a4d2ef34a5c919e2bb2f1258f1b4209fdda79837",
+   "verify.py": "92286d5c0292468b536ba5d232ea5cea03a2f75c9210b6ce8de1b4209ab88fc9",
+   "provenance.json": "692029cfb3a07f34bd8300152d4f9fc97e248e0a19fa94bb4df1f5c60b3e32e4"
+  },
+  "bytes": 3993742
+ },
+ "conditions": {
+  "R1": {
+   "condition": "restate the allowance on raw_mu=mt, exp_mu2=1 and exp_mu=mt as at least the transport of the raw mu^2=1 allowances (sum_k |l|^k/k! a_raw(n-k), l = 2 ln m_t^2, 2 gamma_E, 2 ln m_t^2 + 2 gamma_E)",
+   "tick_off_test": "for every (graph, event, component, part, order), allowance_supported[chart][n] >= sum_{k>=0} |l|^k/k! * allowance_supported[raw_mu2=1][n-k] (relative tolerance 1e-9); zero violations, recomputed by src/allowance_table.py (entries_chart_allowance_below_transport = 0 everywhere)",
+   "met": true,
+   "how": "u[chart][n] = max(producer allowance_supported, transport of the raw mu^2=1 supported allowances) for every entry; no value changed",
+   "test_output": [
+    "verify.py R1: 7776 entries; violations 0; 5073 entries raised from the producer allowance to the transport (largest factor 86.2: D1075 [gg-two_loop_born-1] authors1tev exp_mu=mt c_BA metric eps^0)",
+    "verify.py R1_review (review's src/allowance_table.py, byte copy sha256 0605bd61..., run on the restated allowances with the review's own S): 144 cells, 4320 entries, entries_chart_allowance_below_transport = 0 in every cell"
+   ]
+  },
+  "R2": {
+   "condition": "quote in the release summary, per event, chart and order, the uncertainty of stated_uncertainty_per_chart_and_order.the_42_graphs (state_at_least_over_S, the largest per-entry max(chart allowance, transported raw allowance) of the cell), and document that routes A and B (and my route) all use x-space contour deformations, so their agreement is partly correlated; the evidence that does not share the method is (i) my D1040 cross-check with the sector-wise contour (4.8e-14 S) and (ii) the grid convergence of my route onto the producer values (evidence/ladder_diag_authors1tev_metric.json)",
+   "tick_off_test": "the release summary lists, for each (event, family group, part, chart, order) cell, a relative uncertainty >= state_at_least_over_S of that cell after R1 is applied (recompute with src/allowance_table.py on the restated file); the receipt carries the correlated-method sentence",
+   "met": true,
+   "how": "results.json uncertainty_table_42_graphs and the README table quote all 144 (event, family group, part, chart, order) cells; quoted = largest u/S of the cell rounded up to two digits, never below the review's state_at_least_over_S; cells whose maximum comes from entries the review did not compare (authors1tev long/total of the other 12 families) are marked and quoted at up to 7.6x the review's number",
+   "test_output": [
+    "verify.py R2: 144 cells, all quoted >= review and >= cell maxima; the review's numbers reproduced from the restated allowances to its two-digit rounding in all 144 cells; the review script's needed_over_S equals the table maxima to 1e-12"
+   ],
+   "correlated_method_sentence": "Routes A and B of the producer and the reviewer's own route all evaluate the light-quark graphs with x-space contour deformations (different parametrisations and codes, the same kind of method), so their agreement is partly correlated. The evidence that does not share the method is (i) the reviewer's cross-check of D1040 with a sector-wise contour, which agrees to 4.8e-14 of the series scale, and (ii) the grid convergence of the reviewer's route onto the released values (n64 -> n96 -> n128, differences shrinking geometrically to <= 2.8e-11 of the series scale at raw eps^1)."
+  },
+  "R3": {
+   "condition": "replace the 1e-12 S floor allowances by a supported uncertainty of at least the observed blind difference, transported to the other charts, i.e. at least the state_at_least_over_S column of stated_uncertainty_per_chart_and_order.D0431_D0432_metric (raw: 3e-12, 2.2e-11, 1.1e-9, 1.9e-8, 1.4e-7 S at eps^-3..eps^1; mu=m_t: 3e-11, 8.3e-10, 2.6e-8, 1.4e-7, 1.4e-6 S); label the values 'route A plus an independent blind reviewer evaluation, no second producer route'",
+   "tick_off_test": "for each of the 320 (graph, event, chart, component, order) entries in evidence/compare/D0431_D0432_metric.json: producer allowance >= |producer - reviewer| (diff_over_S * S); and the criterion-4 transport inequality of R1 holds",
+   "met": true,
+   "how": "u_raw = max(route A spread, |P - R|, review column x S); other charts: the same and the transport of u_raw; label 'route A plus an independent blind reviewer evaluation, no second producer route'",
+   "test_output": [
+    "verify.py R3: 320 entries; 240 non-zero: u >= |P-R| (largest |P-R|/u = 1.00), u >= column x S, chart u >= transport; 80 exact colour zeros"
+   ],
+   "reading_of_the_test": "At the 80 entries of the colour-zero component c_d (gamma = 0 exactly) the producer value and allowance are exactly 0 and are released as exact zeros with delta 0; the reviewer's value there is its own floating-point rounding (<= 2.4e-18 S, below its 1e-14 S comparison floor). Read literally ('producer allowance >= |P-R|') these 80 entries would need a non-zero uncertainty on an exact zero; the release does not state one. Stated in the README."
+  },
+  "R4": {
+   "condition": "fix the documentation items of U5 (pilot file path, inventory status of the 14 born-1 graphs and D0431/D0432, D0431 born-0/born-1 label)",
+   "tick_off_test": "the receipt's pilot path exists and hashes as stated; families.final.json/graphs_by_status lists the released graphs under their released status; every graph label in the receipt is unique or carries its born tag",
+   "met": "partly: (a) and (c) met; (b) handed to the dashboard steward",
+   "a_pilot_path": {
+    "correct_paths": {
+     "out/pilot/D1032_archived500_metric.json": {
+      "exists": true,
+      "sha256": "8b5a87a17b09a359bd41d45faf54b713668cd64d5c8c6525ce08cea30ea2c7d7"
+     },
+     "out/pilot/D1032_authors1tev_metric.json": {
+      "exists": true,
+      "sha256": "fca1ddcac6b38a6d30a98c153186496cbe935ada00e121afd556e89dab6e1e51"
+     }
+    },
+    "hashes_match_producer_receipt": true,
+    "wrong_name_out_pilot_pentagon_json_exists": false
+   },
+   "b_inventory": "not changed by this release (dashboard files are the dashboard steward's): for_the_dashboard_steward lists the 46 graphs to move to complete and D0431/D0432 [gg-two_loop_born-1] to partial; the tick-off (graphs_by_status lists the released graphs under their released status) is met only once that update lands",
+   "c_labels": "every graph in this receipt and in results.json is keyed \"name [cell]\"; verify.py R4 checks keys and that README names D0431, D0432, D1032, D1577 only with the cell tag"
+  }
+ },
+ "labels": {
+  "F42": "route A central value; route B and the independent review agree within u; partly correlated methods (all x-space contour deformations)",
+  "S_metric": "route A plus an independent blind reviewer evaluation, no second producer route (metric part only)",
+  "R_public": "exact relation applied to the public D131/D132 values (D167 from the relation, not from the direct evaluation)"
+ },
+ "clean_archive_verifier": {
+  "how": "git archive of the commit (package + 3 pinned public files) into an empty directory; python3 -B -I verify.py --self-test under taskset -c 0-3, RAYON/OMP=4",
+  "runs": {
+   "clean-f7ed3a4.verify-3.11.15.log": {
+    "last_lines": [
+     "self-test: 14/14 corruptions rejected by every named section",
+     "verify: all sections passed"
+    ],
+    "sections": [
+     "files ok",
+     "rebuild ok",
+     "counts ok",
+     "values ok",
+     "R1 ok",
+     "R1_review ok",
+     "R2 ok",
+     "R3 ok",
+     "R4 ok",
+     "relation ok",
+     "charts ok",
+     "colour ok",
+     "privacy ok"
+    ]
+   },
+   "clean-f7ed3a4.verify-3.12.12.log": {
+    "last_lines": [
+     "self-test: 14/14 corruptions rejected by every named section",
+     "verify: all sections passed"
+    ],
+    "sections": [
+     "files ok",
+     "rebuild ok",
+     "counts ok",
+     "values ok",
+     "R1 ok",
+     "R1_review ok",
+     "R2 ok",
+     "R3 ok",
+     "R4 ok",
+     "relation ok",
+     "charts ok",
+     "colour ok",
+     "privacy ok"
+    ]
+   },
+   "clean-f7ed3a4.verify-3.13.9.log": {
+    "last_lines": [
+     "self-test: 14/14 corruptions rejected by every named section",
+     "verify: all sections passed"
+    ],
+    "sections": [
+     "files ok",
+     "rebuild ok",
+     "counts ok",
+     "values ok",
+     "R1 ok",
+     "R1_review ok",
+     "R2 ok",
+     "R3 ok",
+     "R4 ok",
+     "relation ok",
+     "charts ok",
+     "colour ok",
+     "privacy ok"
+    ]
+   },
+   "clean-f7ed3a4.verify-3.14.10.log": {
+    "last_lines": [
+     "self-test: 14/14 corruptions rejected by every named section",
+     "verify: all sections passed"
+    ],
+    "sections": [
+     "files ok",
+     "rebuild ok",
+     "counts ok",
+     "values ok",
+     "R1 ok",
+     "R1_review ok",
+     "R2 ok",
+     "R3 ok",
+     "R4 ok",
+     "relation ok",
+     "charts ok",
+     "colour ok",
+     "privacy ok"
+    ]
+   },
+   "readback-origin-main.log": {
+    "last_lines": [
+     "self-test: 14/14 corruptions rejected by every named section",
+     "verify: all sections passed"
+    ],
+    "sections": [
+     "files ok",
+     "rebuild ok",
+     "counts ok",
+     "values ok",
+     "R1 ok",
+     "R1_review ok",
+     "R2 ok",
+     "R3 ok",
+     "R4 ok",
+     "relation ok",
+     "charts ok",
+     "colour ok",
+     "privacy ok"
+    ]
+   },
+   "verify-3.11.log": {
+    "last_lines": [
+     "self-test: 14/14 corruptions rejected by every named section",
+     "verify: FAILED (1)"
+    ],
+    "sections": [
+     "files ok",
+     "rebuild FAIL",
+     "- build.py",
+     "counts ok",
+     "values ok",
+     "R1 ok",
+     "R1_review ok",
+     "R2 ok",
+     "R3 ok",
+     "R4 ok",
+     "relation ok",
+     "charts ok",
+     "colour ok"
+    ]
+   },
+   "verify-3.12.log": {
+    "last_lines": [
+     "self-test: 14/14 corruptions rejected by every named section",
+     "verify: all sections passed"
+    ],
+    "sections": [
+     "files ok",
+     "rebuild ok",
+     "counts ok",
+     "values ok",
+     "R1 ok",
+     "R1_review ok",
+     "R2 ok",
+     "R3 ok",
+     "R4 ok",
+     "relation ok",
+     "charts ok",
+     "colour ok",
+     "privacy ok"
+    ]
+   },
+   "verify-3.13.log": {
+    "last_lines": [
+     "self-test: 14/14 corruptions rejected by every named section",
+     "verify: all sections passed"
+    ],
+    "sections": [
+     "files ok",
+     "rebuild ok",
+     "counts ok",
+     "values ok",
+     "R1 ok",
+     "R1_review ok",
+     "R2 ok",
+     "R3 ok",
+     "R4 ok",
+     "relation ok",
+     "charts ok",
+     "colour ok",
+     "privacy ok"
+    ]
+   },
+   "verify-3.14.log": {
+    "last_lines": [
+     "self-test: 14/14 corruptions rejected by every named section",
+     "verify: all sections passed"
+    ],
+    "sections": [
+     "files ok",
+     "rebuild ok",
+     "counts ok",
+     "values ok",
+     "R1 ok",
+     "R1_review ok",
+     "R2 ok",
+     "R3 ok",
+     "R4 ok",
+     "relation ok",
+     "charts ok",
+     "colour ok",
+     "privacy ok"
+    ]
+   }
+  },
+  "python_versions": [
+   "3.14.10",
+   "3.11.15",
+   "3.12.12",
+   "3.13.9"
+  ],
+  "all_passed": true,
+  "note": "first run on 3.11 failed the byte-identical rebuild (sum() of floats is compensated only from 3.12); build.transport switched to math.fsum before the push (no value or uncertainty changed on 3.14); all four versions pass at the pushed commit",
+  "readback": "git archive of origin/main after the push: all sections passed, self-test 14/14"
+ },
+ "mutation_tests": {
+  "self_test": "14/14 in-memory corruptions rejected by every named section (all four Pythons)",
+  "source_mutations": "9/9 rejected (build.py or fixture mutated, results.json and provenance.json regenerated consistently, verify.py must fail the named sections)",
+  "source_mutation_results": [
+   {
+    "m": "R1 transport dropped (u = producer chart allowance)",
+    "failing": [
+     "R1",
+     "R1_review",
+     "R2"
+    ],
+    "rejected": true
+   },
+   {
+    "m": "R1 transport with l/2",
+    "failing": [
+     "R1",
+     "R1_review",
+     "R2",
+     "R3"
+    ],
+    "rejected": true
+   },
+   {
+    "m": "chart exponent with ln m_t instead of ln m_t^2",
+    "failing": [
+     "R1",
+     "R1_review",
+     "R2",
+     "R3"
+    ],
+    "rejected": true
+   },
+   {
+    "m": "R3 review column floor dropped",
+    "failing": [
+     "R3"
+    ],
+    "rejected": true
+   },
+   {
+    "m": "R3 |producer - reviewer| and column dropped",
+    "failing": [
+     "R3"
+    ],
+    "rejected": true
+   },
+   {
+    "m": "R3 transport to the other charts dropped",
+    "failing": [
+     "R3"
+    ],
+    "rejected": true
+   },
+   {
+    "m": "R2 quoted value rounded to nearest instead of up",
+    "failing": [
+     "R2"
+    ],
+    "rejected": true
+   },
+   {
+    "m": "R2 review floor not applied",
+    "failing": [
+     "R2"
+    ],
+    "rejected": true
+   },
+   {
+    "m": "R-public fixture value off by 1e-15",
+    "failing": [
+     "relation"
+    ],
+    "rejected": true
+   }
+  ],
+  "limitation": "the shipped verifier cannot detect a consistent change of a producer value in a fixture plus provenance (the reviewer values are not shipped); the steward checked results.json against the producer files directly (own_checks.source_values)"
+ },
+ "own_checks": {
+  "source_values": "results.json central values equal the producer files (not the fixtures) at 9536 coefficients, 0 mismatches; R-public also deltas",
+  "dashboard_ids": "graph_id and cell of all 48 from dashboard/remaining/<cell>-items.jsonl and identical to the plan ids; unchanged at 2002125",
+  "privacy_scan": "verify.py privacy section (absolute paths, e-mail, campaign names) plus a steward grep for user, account, host and worker names over every package file: no hit except the standard reviewer naming"
+ },
+ "for_the_dashboard_steward": {
+  "move_to_complete": [
+   {
+    "label": "D0393 [gg-two_loop_born-0]",
+    "graph_id": "64869e94eb7bee81e44be4df62a33684",
+    "cell": "gg-two_loop_born-0",
+    "dashboard_row": "planar-two-loop-pentagons",
+    "dashboard_group": "massless-bubble-insertions",
+    "status_at_parent": "not_started",
+    "release_label": "route A central value; route B and the independent review agree within u; partly correlated methods (all x-space contour deformations)",
+    "parts": [
+     "metric",
+     "long",
+     "total"
+    ],
+    "review_coverage_long_total": "reviewed at both events"
+   },
+   {
+    "label": "D0394 [gg-two_loop_born-0]",
+    "graph_id": "5c6c8495f32353c34581c7a463798dd2",
+    "cell": "gg-two_loop_born-0",
+    "dashboard_row": "planar-two-loop-pentagons",
+    "dashboard_group": "massless-bubble-insertions",
+    "status_at_parent": "not_started",
+    "release_label": "route A central value; route B and the independent review agree within u; partly correlated methods (all x-space contour deformations)",
+    "parts": [
+     "metric",
+     "long",
+     "total"
+    ],
+    "review_coverage_long_total": "reviewed at both events"
+   },
+   {
+    "label": "D0439 [gg-two_loop_born-0]",
+    "graph_id": "4584849822480591c829e08c3b3adeca",
+    "cell": "gg-two_loop_born-0",
+    "dashboard_row": "planar-two-loop-boxes",
+    "dashboard_group": "massless-bubble-insertions",
+    "status_at_parent": "not_started",
+    "release_label": "route A central value; route B and the independent review agree within u; partly correlated methods (all x-space contour deformations)",
+    "parts": [
+     "metric",
+     "long",
+     "total"
+    ],
+    "review_coverage_long_total": "not directly checked by the review (route A and route B only)"
+   },
+   {
+    "label": "D0442 [gg-two_loop_born-0]",
+    "graph_id": "6bacbd9574b88525e2f46954655d642a",
+    "cell": "gg-two_loop_born-0",
+    "dashboard_row": "planar-two-loop-boxes",
+    "dashboard_group": "massless-bubble-insertions",
+    "status_at_parent": "not_started",
+    "release_label": "route A central value; route B and the independent review agree within u; partly correlated methods (all x-space contour deformations)",
+    "parts": [
+     "metric",
+     "long",
+     "total"
+    ],
+    "review_coverage_long_total": "not directly checked by the review (route A and route B only)"
+   },
+   {
+    "label": "D0449 [gg-two_loop_born-0]",
+    "graph_id": "bdf3da4f58c621abf4177822e2622404",
+    "cell": "gg-two_loop_born-0",
+    "dashboard_row": "planar-two-loop-boxes",
+    "dashboard_group": "massless-bubble-insertions",
+    "status_at_parent": "not_started",
+    "release_label": "route A central value; route B and the independent review agree within u; partly correlated methods (all x-space contour deformations)",
+    "parts": [
+     "metric",
+     "long",
+     "total"
+    ],
+    "review_coverage_long_total": "reviewed at archived500; not directly checked by the review at authors1tev"
+   },
+   {
+    "label": "D0451 [gg-two_loop_born-0]",
+    "graph_id": "e6eeee204926bf2733d510de3137c678",
+    "cell": "gg-two_loop_born-0",
+    "dashboard_row": "planar-two-loop-boxes",
+    "dashboard_group": "massless-bubble-insertions",
+    "status_at_parent": "not_started",
+    "release_label": "route A central value; route B and the independent review agree within u; partly correlated methods (all x-space contour deformations)",
+    "parts": [
+     "metric",
+     "long",
+     "total"
+    ],
+    "review_coverage_long_total": "not directly checked by the review (route A and route B only)"
+   },
+   {
+    "label": "D0457 [gg-two_loop_born-0]",
+    "graph_id": "6693f7e0e68cdb8f776f1221899de564",
+    "cell": "gg-two_loop_born-0",
+    "dashboard_row": "planar-two-loop-boxes",
+    "dashboard_group": "massless-bubble-insertions",
+    "status_at_parent": "not_started",
+    "release_label": "route A central value; route B and the independent review agree within u; partly correlated methods (all x-space contour deformations)",
+    "parts": [
+     "metric",
+     "long",
+     "total"
+    ],
+    "review_coverage_long_total": "not directly checked by the review (route A and route B only)"
+   },
+   {
+    "label": "D0460 [gg-two_loop_born-0]",
+    "graph_id": "30d6b8603bf98ec308a2c74151153a50",
+    "cell": "gg-two_loop_born-0",
+    "dashboard_row": "planar-two-loop-boxes",
+    "dashboard_group": "massless-bubble-insertions",
+    "status_at_parent": "not_started",
+    "release_label": "route A central value; route B and the independent review agree within u; partly correlated methods (all x-space contour deformations)",
+    "parts": [
+     "metric",
+     "long",
+     "total"
+    ],
+    "review_coverage_long_total": "reviewed at both events"
+   },
+   {
+    "label": "D0461 [gg-two_loop_born-0]",
+    "graph_id": "f0d9e7e4e38c4f539a74c5e100a69cb0",
+    "cell": "gg-two_loop_born-0",
+    "dashboard_row": "planar-two-loop-boxes",
+    "dashboard_group": "massless-bubble-insertions",
+    "status_at_parent": "not_started",
+    "release_label": "route A central value; route B and the independent review agree within u; partly correlated methods (all x-space contour deformations)",
+    "parts": [
+     "metric",
+     "long",
+     "total"
+    ],
+    "review_coverage_long_total": "not directly checked by the review (route A and route B only)"
+   },
+   {
+    "label": "D0467 [gg-two_loop_born-0]",
+    "graph_id": "68de96cc45e4caabb79300e6f0ad9368",
+    "cell": "gg-two_loop_born-0",
+    "dashboard_row": "planar-two-loop-boxes",
+    "dashboard_group": "massless-bubble-insertions",
+    "status_at_parent": "not_started",
+    "release_label": "route A central value; route B and the independent review agree within u; partly correlated methods (all x-space contour deformations)",
+    "parts": [
+     "metric",
+     "long",
+     "total"
+    ],
+    "review_coverage_long_total": "not directly checked by the review (route A and route B only)"
+   },
+   {
+    "label": "D0474 [gg-two_loop_born-0]",
+    "graph_id": "dfb138a59680af45cb6ff5c0a25c268a",
+    "cell": "gg-two_loop_born-0",
+    "dashboard_row": "planar-two-loop-boxes",
+    "dashboard_group": "massless-bubble-insertions",
+    "status_at_parent": "not_started",
+    "release_label": "route A central value; route B and the independent review agree within u; partly correlated methods (all x-space contour deformations)",
+    "parts": [
+     "metric",
+     "long",
+     "total"
+    ],
+    "review_coverage_long_total": "not directly checked by the review (route A and route B only)"
+   },
+   {
+    "label": "D0480 [gg-two_loop_born-0]",
+    "graph_id": "4b184815c40bbd9766ffe21778c68f70",
+    "cell": "gg-two_loop_born-0",
+    "dashboard_row": "planar-two-loop-boxes",
+    "dashboard_group": "massless-bubble-insertions",
+    "status_at_parent": "not_started",
+    "release_label": "route A central value; route B and the independent review agree within u; partly correlated methods (all x-space contour deformations)",
+    "parts": [
+     "metric",
+     "long",
+     "total"
+    ],
+    "review_coverage_long_total": "not directly checked by the review (route A and route B only)"
+   },
+   {
+    "label": "D0487 [gg-two_loop_born-0]",
+    "graph_id": "60621b4d4c6f24835b3349e574edb968",
+    "cell": "gg-two_loop_born-0",
+    "dashboard_row": "planar-two-loop-boxes",
+    "dashboard_group": "massless-bubble-insertions",
+    "status_at_parent": "not_started",
+    "release_label": "route A central value; route B and the independent review agree within u; partly correlated methods (all x-space contour deformations)",
+    "parts": [
+     "metric",
+     "long",
+     "total"
+    ],
+    "review_coverage_long_total": "not directly checked by the review (route A and route B only)"
+   },
+   {
+    "label": "D0492 [gg-two_loop_born-0]",
+    "graph_id": "83faae8a2b0f61bf6f51b18e19abea78",
+    "cell": "gg-two_loop_born-0",
+    "dashboard_row": "planar-two-loop-boxes",
+    "dashboard_group": "massless-bubble-insertions",
+    "status_at_parent": "not_started",
+    "release_label": "route A central value; route B and the independent review agree within u; partly correlated methods (all x-space contour deformations)",
+    "parts": [
+     "metric",
+     "long",
+     "total"
+    ],
+    "review_coverage_long_total": "not directly checked by the review (route A and route B only)"
+   },
+   {
+    "label": "D0942 [gg-two_loop_born-0]",
+    "graph_id": "d9e074688f5c7e919a57dc1f512416d8",
+    "cell": "gg-two_loop_born-0",
+    "dashboard_row": "planar-two-loop-pentagons",
+    "dashboard_group": "massless-bubble-insertions",
+    "status_at_parent": "not_started",
+    "release_label": "route A central value; route B and the independent review agree within u; partly correlated methods (all x-space contour deformations)",
+    "parts": [
+     "metric",
+     "long",
+     "total"
+    ],
+    "review_coverage_long_total": "reviewed at both events"
+   },
+   {
+    "label": "D0943 [gg-two_loop_born-0]",
+    "graph_id": "474651553e0512157178075437977864",
+    "cell": "gg-two_loop_born-0",
+    "dashboard_row": "planar-two-loop-pentagons",
+    "dashboard_group": "massless-bubble-insertions",
+    "status_at_parent": "not_started",
+    "release_label": "route A central value; route B and the independent review agree within u; partly correlated methods (all x-space contour deformations)",
+    "parts": [
+     "metric",
+     "long",
+     "total"
+    ],
+    "review_coverage_long_total": "reviewed at both events"
+   },
+   {
+    "label": "D1585 [gg-two_loop_born-0]",
+    "graph_id": "0a2cd8953dac9ff1a422e7ada57f789e",
+    "cell": "gg-two_loop_born-0",
+    "dashboard_row": "planar-two-loop-boxes",
+    "dashboard_group": "massless-bubble-insertions",
+    "status_at_parent": "not_started",
+    "release_label": "route A central value; route B and the independent review agree within u; partly correlated methods (all x-space contour deformations)",
+    "parts": [
+     "metric",
+     "long",
+     "total"
+    ],
+    "review_coverage_long_total": "not directly checked by the review (route A and route B only)"
+   },
+   {
+    "label": "D1588 [gg-two_loop_born-0]",
+    "graph_id": "36bc1d2c4fdaae0554a1a191e6c9710e",
+    "cell": "gg-two_loop_born-0",
+    "dashboard_row": "planar-two-loop-boxes",
+    "dashboard_group": "massless-bubble-insertions",
+    "status_at_parent": "not_started",
+    "release_label": "route A central value; route B and the independent review agree within u; partly correlated methods (all x-space contour deformations)",
+    "parts": [
+     "metric",
+     "long",
+     "total"
+    ],
+    "review_coverage_long_total": "not directly checked by the review (route A and route B only)"
+   },
+   {
+    "label": "D1595 [gg-two_loop_born-0]",
+    "graph_id": "24dd898f0cf1538b69b7f60127cc9788",
+    "cell": "gg-two_loop_born-0",
+    "dashboard_row": "planar-two-loop-boxes",
+    "dashboard_group": "massless-bubble-insertions",
+    "status_at_parent": "not_started",
+    "release_label": "route A central value; route B and the independent review agree within u; partly correlated methods (all x-space contour deformations)",
+    "parts": [
+     "metric",
+     "long",
+     "total"
+    ],
+    "review_coverage_long_total": "reviewed at archived500; not directly checked by the review at authors1tev"
+   },
+   {
+    "label": "D1597 [gg-two_loop_born-0]",
+    "graph_id": "26bfe90e0dc68d073f7d50b6df062f1c",
+    "cell": "gg-two_loop_born-0",
+    "dashboard_row": "planar-two-loop-boxes",
+    "dashboard_group": "massless-bubble-insertions",
+    "status_at_parent": "not_started",
+    "release_label": "route A central value; route B and the independent review agree within u; partly correlated methods (all x-space contour deformations)",
+    "parts": [
+     "metric",
+     "long",
+     "total"
+    ],
+    "review_coverage_long_total": "not directly checked by the review (route A and route B only)"
+   },
+   {
+    "label": "D1603 [gg-two_loop_born-0]",
+    "graph_id": "36348ea91257506f4c25aa4861715398",
+    "cell": "gg-two_loop_born-0",
+    "dashboard_row": "planar-two-loop-boxes",
+    "dashboard_group": "massless-bubble-insertions",
+    "status_at_parent": "not_started",
+    "release_label": "route A central value; route B and the independent review agree within u; partly correlated methods (all x-space contour deformations)",
+    "parts": [
+     "metric",
+     "long",
+     "total"
+    ],
+    "review_coverage_long_total": "not directly checked by the review (route A and route B only)"
+   },
+   {
+    "label": "D1606 [gg-two_loop_born-0]",
+    "graph_id": "d8e46468ff192923845c901c0995bd24",
+    "cell": "gg-two_loop_born-0",
+    "dashboard_row": "planar-two-loop-boxes",
+    "dashboard_group": "massless-bubble-insertions",
+    "status_at_parent": "not_started",
+    "release_label": "route A central value; route B and the independent review agree within u; partly correlated methods (all x-space contour deformations)",
+    "parts": [
+     "metric",
+     "long",
+     "total"
+    ],
+    "review_coverage_long_total": "reviewed at both events"
+   },
+   {
+    "label": "D1607 [gg-two_loop_born-0]",
+    "graph_id": "daa2992990b1b5b35b5c29a06e80c244",
+    "cell": "gg-two_loop_born-0",
+    "dashboard_row": "planar-two-loop-boxes",
+    "dashboard_group": "massless-bubble-insertions",
+    "status_at_parent": "not_started",
+    "release_label": "route A central value; route B and the independent review agree within u; partly correlated methods (all x-space contour deformations)",
+    "parts": [
+     "metric",
+     "long",
+     "total"
+    ],
+    "review_coverage_long_total": "not directly checked by the review (route A and route B only)"
+   },
+   {
+    "label": "D1613 [gg-two_loop_born-0]",
+    "graph_id": "e621bb451f150f0b6375605e0898d71c",
+    "cell": "gg-two_loop_born-0",
+    "dashboard_row": "planar-two-loop-boxes",
+    "dashboard_group": "massless-bubble-insertions",
+    "status_at_parent": "not_started",
+    "release_label": "route A central value; route B and the independent review agree within u; partly correlated methods (all x-space contour deformations)",
+    "parts": [
+     "metric",
+     "long",
+     "total"
+    ],
+    "review_coverage_long_total": "not directly checked by the review (route A and route B only)"
+   },
+   {
+    "label": "D1620 [gg-two_loop_born-0]",
+    "graph_id": "912c02f387550925be39e7c108c6ae3e",
+    "cell": "gg-two_loop_born-0",
+    "dashboard_row": "planar-two-loop-boxes",
+    "dashboard_group": "massless-bubble-insertions",
+    "status_at_parent": "not_started",
+    "release_label": "route A central value; route B and the independent review agree within u; partly correlated methods (all x-space contour deformations)",
+    "parts": [
+     "metric",
+     "long",
+     "total"
+    ],
+    "review_coverage_long_total": "not directly checked by the review (route A and route B only)"
+   },
+   {
+    "label": "D1626 [gg-two_loop_born-0]",
+    "graph_id": "258af5cd31861677dd8985f793d2f534",
+    "cell": "gg-two_loop_born-0",
+    "dashboard_row": "planar-two-loop-boxes",
+    "dashboard_group": "massless-bubble-insertions",
+    "status_at_parent": "not_started",
+    "release_label": "route A central value; route B and the independent review agree within u; partly correlated methods (all x-space contour deformations)",
+    "parts": [
+     "metric",
+     "long",
+     "total"
+    ],
+    "review_coverage_long_total": "not directly checked by the review (route A and route B only)"
+   },
+   {
+    "label": "D1633 [gg-two_loop_born-0]",
+    "graph_id": "ca9c72379770396370f544fd045caccc",
+    "cell": "gg-two_loop_born-0",
+    "dashboard_row": "planar-two-loop-boxes",
+    "dashboard_group": "massless-bubble-insertions",
+    "status_at_parent": "not_started",
+    "release_label": "route A central value; route B and the independent review agree within u; partly correlated methods (all x-space contour deformations)",
+    "parts": [
+     "metric",
+     "long",
+     "total"
+    ],
+    "review_coverage_long_total": "not directly checked by the review (route A and route B only)"
+   },
+   {
+    "label": "D1638 [gg-two_loop_born-0]",
+    "graph_id": "ee662b0dc9d1da1f6212adc8e132ac2c",
+    "cell": "gg-two_loop_born-0",
+    "dashboard_row": "planar-two-loop-boxes",
+    "dashboard_group": "massless-bubble-insertions",
+    "status_at_parent": "not_started",
+    "release_label": "route A central value; route B and the independent review agree within u; partly correlated methods (all x-space contour deformations)",
+    "parts": [
+     "metric",
+     "long",
+     "total"
+    ],
+    "review_coverage_long_total": "not directly checked by the review (route A and route B only)"
+   },
+   {
+    "label": "D0843 [gg-two_loop_born-1]",
+    "graph_id": "5220bb4dc9d405dbcabd3ffee5e39076",
+    "cell": "gg-two_loop_born-1",
+    "dashboard_row": "light-dressed-gluon-with-top-line-nonabelian",
+    "dashboard_group": "massless-bubble-insertions",
+    "status_at_parent": "not_started",
+    "release_label": "route A central value; route B and the independent review agree within u; partly correlated methods (all x-space contour deformations)",
+    "parts": [
+     "metric",
+     "long",
+     "total"
+    ],
+    "review_coverage_long_total": "reviewed at both events"
+   },
+   {
+    "label": "D0844 [gg-two_loop_born-1]",
+    "graph_id": "b5357d9fdd467a1fe55532b34874b5c2",
+    "cell": "gg-two_loop_born-1",
+    "dashboard_row": "light-dressed-gluon-with-top-line-nonabelian",
+    "dashboard_group": "massless-bubble-insertions",
+    "status_at_parent": "not_started",
+    "release_label": "route A central value; route B and the independent review agree within u; partly correlated methods (all x-space contour deformations)",
+    "parts": [
+     "metric",
+     "long",
+     "total"
+    ],
+    "review_coverage_long_total": "reviewed at both events"
+   },
+   {
+    "label": "D1040 [gg-two_loop_born-1]",
+    "graph_id": "77376f1eef7d15ff3208cf1c4ee10710",
+    "cell": "gg-two_loop_born-1",
+    "dashboard_row": "light-dressed-gluon-on-top-line",
+    "dashboard_group": "massless-bubble-insertions",
+    "status_at_parent": "not_started",
+    "release_label": "route A central value; route B and the independent review agree within u; partly correlated methods (all x-space contour deformations)",
+    "parts": [
+     "metric",
+     "long",
+     "total"
+    ],
+    "review_coverage_long_total": "not directly checked by the review (route A and route B only)"
+   },
+   {
+    "label": "D1043 [gg-two_loop_born-1]",
+    "graph_id": "ff87ccacf709eb1375cba12c2caa73c0",
+    "cell": "gg-two_loop_born-1",
+    "dashboard_row": "light-dressed-gluon-on-top-line",
+    "dashboard_group": "massless-bubble-insertions",
+    "status_at_parent": "not_started",
+    "release_label": "route A central value; route B and the independent review agree within u; partly correlated methods (all x-space contour deformations)",
+    "parts": [
+     "metric",
+     "long",
+     "total"
+    ],
+    "review_coverage_long_total": "not directly checked by the review (route A and route B only)"
+   },
+   {
+    "label": "D1050 [gg-two_loop_born-1]",
+    "graph_id": "dfbe8bbfce7965f9c803f533adb0dbfa",
+    "cell": "gg-two_loop_born-1",
+    "dashboard_row": "light-dressed-gluon-on-top-line",
+    "dashboard_group": "massless-bubble-insertions",
+    "status_at_parent": "not_started",
+    "release_label": "route A central value; route B and the independent review agree within u; partly correlated methods (all x-space contour deformations)",
+    "parts": [
+     "metric",
+     "long",
+     "total"
+    ],
+    "review_coverage_long_total": "reviewed at archived500; not directly checked by the review at authors1tev"
+   },
+   {
+    "label": "D1052 [gg-two_loop_born-1]",
+    "graph_id": "9b46e7337e3eb4352ee13508ee3426a6",
+    "cell": "gg-two_loop_born-1",
+    "dashboard_row": "light-dressed-gluon-on-top-line",
+    "dashboard_group": "massless-bubble-insertions",
+    "status_at_parent": "not_started",
+    "release_label": "route A central value; route B and the independent review agree within u; partly correlated methods (all x-space contour deformations)",
+    "parts": [
+     "metric",
+     "long",
+     "total"
+    ],
+    "review_coverage_long_total": "not directly checked by the review (route A and route B only)"
+   },
+   {
+    "label": "D1058 [gg-two_loop_born-1]",
+    "graph_id": "1f758ec79ea7c9d529a0de4441fb4fb2",
+    "cell": "gg-two_loop_born-1",
+    "dashboard_row": "light-dressed-gluon-on-top-line",
+    "dashboard_group": "massless-bubble-insertions",
+    "status_at_parent": "not_started",
+    "release_label": "route A central value; route B and the independent review agree within u; partly correlated methods (all x-space contour deformations)",
+    "parts": [
+     "metric",
+     "long",
+     "total"
+    ],
+    "review_coverage_long_total": "not directly checked by the review (route A and route B only)"
+   },
+   {
+    "label": "D1061 [gg-two_loop_born-1]",
+    "graph_id": "e169a5a1efe92749f858e9cdfa598ce6",
+    "cell": "gg-two_loop_born-1",
+    "dashboard_row": "light-dressed-gluon-on-top-line",
+    "dashboard_group": "massless-bubble-insertions",
+    "status_at_parent": "not_started",
+    "release_label": "route A central value; route B and the independent review agree within u; partly correlated methods (all x-space contour deformations)",
+    "parts": [
+     "metric",
+     "long",
+     "total"
+    ],
+    "review_coverage_long_total": "reviewed at both events"
+   },
+   {
+    "label": "D1062 [gg-two_loop_born-1]",
+    "graph_id": "1b94e5f0982a1a99362acf9f07269076",
+    "cell": "gg-two_loop_born-1",
+    "dashboard_row": "light-dressed-gluon-on-top-line",
+    "dashboard_group": "massless-bubble-insertions",
+    "status_at_parent": "not_started",
+    "release_label": "route A central value; route B and the independent review agree within u; partly correlated methods (all x-space contour deformations)",
+    "parts": [
+     "metric",
+     "long",
+     "total"
+    ],
+    "review_coverage_long_total": "not directly checked by the review (route A and route B only)"
+   },
+   {
+    "label": "D1068 [gg-two_loop_born-1]",
+    "graph_id": "165c3c20f32837e1cd5b01037eacec1e",
+    "cell": "gg-two_loop_born-1",
+    "dashboard_row": "light-dressed-gluon-on-top-line",
+    "dashboard_group": "massless-bubble-insertions",
+    "status_at_parent": "not_started",
+    "release_label": "route A central value; route B and the independent review agree within u; partly correlated methods (all x-space contour deformations)",
+    "parts": [
+     "metric",
+     "long",
+     "total"
+    ],
+    "review_coverage_long_total": "not directly checked by the review (route A and route B only)"
+   },
+   {
+    "label": "D1075 [gg-two_loop_born-1]",
+    "graph_id": "d520d55e9a7c4b7b6899eb047553ac58",
+    "cell": "gg-two_loop_born-1",
+    "dashboard_row": "light-dressed-gluon-on-top-line",
+    "dashboard_group": "massless-bubble-insertions",
+    "status_at_parent": "not_started",
+    "release_label": "route A central value; route B and the independent review agree within u; partly correlated methods (all x-space contour deformations)",
+    "parts": [
+     "metric",
+     "long",
+     "total"
+    ],
+    "review_coverage_long_total": "not directly checked by the review (route A and route B only)"
+   },
+   {
+    "label": "D1081 [gg-two_loop_born-1]",
+    "graph_id": "69acb74adac60a257e4ca1dbb28dee66",
+    "cell": "gg-two_loop_born-1",
+    "dashboard_row": "light-dressed-gluon-on-top-line",
+    "dashboard_group": "massless-bubble-insertions",
+    "status_at_parent": "not_started",
+    "release_label": "route A central value; route B and the independent review agree within u; partly correlated methods (all x-space contour deformations)",
+    "parts": [
+     "metric",
+     "long",
+     "total"
+    ],
+    "review_coverage_long_total": "not directly checked by the review (route A and route B only)"
+   },
+   {
+    "label": "D1088 [gg-two_loop_born-1]",
+    "graph_id": "362c753e11fe51c90de95edc52d88336",
+    "cell": "gg-two_loop_born-1",
+    "dashboard_row": "light-dressed-gluon-on-top-line",
+    "dashboard_group": "massless-bubble-insertions",
+    "status_at_parent": "not_started",
+    "release_label": "route A central value; route B and the independent review agree within u; partly correlated methods (all x-space contour deformations)",
+    "parts": [
+     "metric",
+     "long",
+     "total"
+    ],
+    "review_coverage_long_total": "not directly checked by the review (route A and route B only)"
+   },
+   {
+    "label": "D1093 [gg-two_loop_born-1]",
+    "graph_id": "7eb34dee584bed05079a57f34ed58e96",
+    "cell": "gg-two_loop_born-1",
+    "dashboard_row": "light-dressed-gluon-on-top-line",
+    "dashboard_group": "massless-bubble-insertions",
+    "status_at_parent": "not_started",
+    "release_label": "route A central value; route B and the independent review agree within u; partly correlated methods (all x-space contour deformations)",
+    "parts": [
+     "metric",
+     "long",
+     "total"
+    ],
+    "review_coverage_long_total": "not directly checked by the review (route A and route B only)"
+   },
+   {
+    "label": "D071 [qqbar-two_loop_born-0]",
+    "graph_id": "9432d686e045fc2b1d36f31ec12bbe82",
+    "cell": "qqbar-two_loop_born-0",
+    "dashboard_row": "gauge-top-line",
+    "dashboard_group": "massless-bubble-insertions",
+    "status_at_parent": "not_started",
+    "release_label": "exact relation applied to the public D131/D132 values (D167 from the relation, not from the direct evaluation)",
+    "parts": [
+     "metric",
+     "long",
+     "total"
+    ]
+   },
+   {
+    "label": "D072 [qqbar-two_loop_born-0]",
+    "graph_id": "b6169f501e1d30d397345312038be3fa",
+    "cell": "qqbar-two_loop_born-0",
+    "dashboard_row": "gauge-top-line",
+    "dashboard_group": "massless-bubble-insertions",
+    "status_at_parent": "not_started",
+    "release_label": "exact relation applied to the public D131/D132 values (D167 from the relation, not from the direct evaluation)",
+    "parts": [
+     "metric",
+     "long",
+     "total"
+    ]
+   },
+   {
+    "label": "D166 [qqbar-two_loop_born-0]",
+    "graph_id": "3d0b559d2871d4835e42ce26236df33a",
+    "cell": "qqbar-two_loop_born-0",
+    "dashboard_row": "gauge-top-line",
+    "dashboard_group": "massless-bubble-insertions",
+    "status_at_parent": "not_started",
+    "release_label": "exact relation applied to the public D131/D132 values (D167 from the relation, not from the direct evaluation)",
+    "parts": [
+     "metric",
+     "long",
+     "total"
+    ]
+   },
+   {
+    "label": "D167 [qqbar-two_loop_born-0]",
+    "graph_id": "378eb0905c9f3fcba75141fd6843f412",
+    "cell": "qqbar-two_loop_born-0",
+    "dashboard_row": "gauge-top-line",
+    "dashboard_group": "massless-bubble-insertions",
+    "status_at_parent": "not_started",
+    "release_label": "exact relation applied to the public D131/D132 values (D167 from the relation, not from the direct evaluation)",
+    "parts": [
+     "metric",
+     "long",
+     "total"
+    ]
+   }
+  ],
+  "move_to_partial": [
+   {
+    "label": "D0431 [gg-two_loop_born-1]",
+    "graph_id": "46292b812a3fce8b5a9b3c601f152f4e",
+    "cell": "gg-two_loop_born-1",
+    "dashboard_row": "light-dressed-gluon-with-top-line-nonabelian",
+    "dashboard_group": "massless-bubble-insertions",
+    "status_at_parent": "in_progress",
+    "release_label": "route A plus an independent blind reviewer evaluation, no second producer route (metric part only)",
+    "parts": [
+     "metric"
+    ]
+   },
+   {
+    "label": "D0432 [gg-two_loop_born-1]",
+    "graph_id": "f10370996c99ce337ad58cb5a0a86c46",
+    "cell": "gg-two_loop_born-1",
+    "dashboard_row": "light-dressed-gluon-with-top-line-nonabelian",
+    "dashboard_group": "massless-bubble-insertions",
+    "status_at_parent": "in_progress",
+    "release_label": "route A plus an independent blind reviewer evaluation, no second producer route (metric part only)",
+    "parts": [
+     "metric"
+    ]
+   }
+  ],
+  "partial_note": "D0431/D0432 [gg-two_loop_born-1]: metric part released; longitudinal and total open (currently in_progress)",
+  "rows_touched": {
+   "gg-two_loop_born-0 / planar-two-loop-pentagons": 4,
+   "gg-two_loop_born-0 / planar-two-loop-boxes": 24,
+   "gg-two_loop_born-1 / light-dressed-gluon-with-top-line-nonabelian": 2,
+   "gg-two_loop_born-1 / light-dressed-gluon-on-top-line": 12,
+   "qqbar-two_loop_born-0 / gauge-top-line": 4
+  },
+  "stays_open": {
+   "D0431_D0432_born1_long_total": [
+    "D0431 [gg-two_loop_born-1]",
+    "D0432 [gg-two_loop_born-1]"
+   ],
+   "wp3_open_30": [
+    {
+     "label": "D0249 [gg-two_loop_born-0]",
+     "graph_id": "1ce4d850af29264ac0f7656bd7de3e79",
+     "cls": "F",
+     "mode": "R-pilot",
+     "bubble": "ghost loop",
+     "partner": "D0141"
+    },
+    {
+     "label": "D0250 [gg-two_loop_born-0]",
+     "graph_id": "c4c279b291bf09062b49ad7c2e5971b9",
+     "cls": "F",
+     "mode": "R-pilot",
+     "bubble": "ghost loop",
+     "partner": "D0140"
+    },
+    {
+     "label": "D0319 [gg-two_loop_born-0]",
+     "graph_id": "01c1e1ea70f7af2d4067b565e56f1418",
+     "cls": "S",
+     "mode": "R-pilot",
+     "bubble": "ghost loop",
+     "partner": "D0431"
+    },
+    {
+     "label": "D0320 [gg-two_loop_born-0]",
+     "graph_id": "636b5add67c138bd5834ca55ef6fef60",
+     "cls": "S",
+     "mode": "R-pilot",
+     "bubble": "ghost loop",
+     "partner": "D0432"
+    },
+    {
+     "label": "D0431 [gg-two_loop_born-0]",
+     "graph_id": "cb62521210c4013f408cfc81d8663dfc",
+     "cls": "S",
+     "mode": "H3",
+     "bubble": "ghost loop",
+     "partner": "D1032"
+    },
+    {
+     "label": "D0432 [gg-two_loop_born-0]",
+     "graph_id": "4966ea2df41cc0c1479e37bc041e7e76",
+     "cls": "S",
+     "mode": "H3",
+     "bubble": "ghost loop",
+     "partner": "D1033"
+    },
+    {
+     "label": "D0433 [gg-two_loop_born-0]",
+     "graph_id": "1cdc257a4fd20845fc38d636b6d3a982",
+     "cls": "S",
+     "mode": "H3",
+     "bubble": "ghost loop",
+     "partner": "D1034"
+    },
+    {
+     "label": "D0434 [gg-two_loop_born-0]",
+     "graph_id": "3ebbcf67cd502735f4097b9e51a4144a",
+     "cls": "S",
+     "mode": "H3",
+     "bubble": "ghost loop",
+     "partner": "D1035"
+    },
+    {
+     "label": "D0435 [gg-two_loop_born-0]",
+     "graph_id": "af09b1f9e6dbb755dd50d2ffe5bc8d82",
+     "cls": "S",
+     "mode": "H3",
+     "bubble": "ghost loop",
+     "partner": "D1036"
+    },
+    {
+     "label": "D0436 [gg-two_loop_born-0]",
+     "graph_id": "36beeb0b7e1095d5e7ea1864fca2c79a",
+     "cls": "S",
+     "mode": "H3",
+     "bubble": "ghost loop",
+     "partner": "D1037"
+    },
+    {
+     "label": "D0520 [gg-two_loop_born-0]",
+     "graph_id": "2609e3a3cc7427f6dec93c2df299a4a9",
+     "cls": "F",
+     "mode": "R-pilot",
+     "bubble": "gluon loop",
+     "partner": "D0140"
+    },
+    {
+     "label": "D0521 [gg-two_loop_born-0]",
+     "graph_id": "1c3fe67aec39871a2bfd6455c11e96d9",
+     "cls": "F",
+     "mode": "R-pilot",
+     "bubble": "gluon loop",
+     "partner": "D0141"
+    },
+    {
+     "label": "D0703 [gg-two_loop_born-0]",
+     "graph_id": "57ccf34158ca719df0a82f0d95a0d600",
+     "cls": "S",
+     "mode": "R-pilot",
+     "bubble": "gluon loop",
+     "partner": "D0431"
+    },
+    {
+     "label": "D0704 [gg-two_loop_born-0]",
+     "graph_id": "0137a0e92db403ed5bf89548322655a8",
+     "cls": "S",
+     "mode": "R-pilot",
+     "bubble": "gluon loop",
+     "partner": "D0432"
+    },
+    {
+     "label": "D1577 [gg-two_loop_born-0]",
+     "graph_id": "bcbbb15130fff09f2f3a09f92f714b90",
+     "cls": "S",
+     "mode": "H3",
+     "bubble": "gluon loop",
+     "partner": "D1032"
+    },
+    {
+     "label": "D1578 [gg-two_loop_born-0]",
+     "graph_id": "05946c1a0b6d27a1ba25afbe4cadd39a",
+     "cls": "S",
+     "mode": "H3",
+     "bubble": "gluon loop",
+     "partner": "D1033"
+    },
+    {
+     "label": "D1579 [gg-two_loop_born-0]",
+     "graph_id": "d89540d15f92b5251c0314d4396574a6",
+     "cls": "S",
+     "mode": "H3",
+     "bubble": "gluon loop",
+     "partner": "D1034"
+    },
+    {
+     "label": "D1580 [gg-two_loop_born-0]",
+     "graph_id": "78526b4d90b830953baee4c59ff9714e",
+     "cls": "S",
+     "mode": "H3",
+     "bubble": "gluon loop",
+     "partner": "D1035"
+    },
+    {
+     "label": "D1581 [gg-two_loop_born-0]",
+     "graph_id": "82a7f9aee2e9df354966fdd9a82f3c36",
+     "cls": "S",
+     "mode": "H3",
+     "bubble": "gluon loop",
+     "partner": "D1036"
+    },
+    {
+     "label": "D1582 [gg-two_loop_born-0]",
+     "graph_id": "b67fcadf2b6dfb35992405f895fd01be",
+     "cls": "S",
+     "mode": "H3",
+     "bubble": "gluon loop",
+     "partner": "D1037"
+    },
+    {
+     "label": "D1032 [gg-two_loop_born-1]",
+     "graph_id": "fa4a7007a40e8c954e717b493305bcea",
+     "cls": "S",
+     "mode": "H3",
+     "bubble": "light-quark loop",
+     "partner": null
+    },
+    {
+     "label": "D1033 [gg-two_loop_born-1]",
+     "graph_id": "b88265e2534b92070f96ca2acd0cb604",
+     "cls": "S",
+     "mode": "H3",
+     "bubble": "light-quark loop",
+     "partner": null
+    },
+    {
+     "label": "D1034 [gg-two_loop_born-1]",
+     "graph_id": "60075558bf81cddb9f177ca8a109e1d0",
+     "cls": "S",
+     "mode": "H3",
+     "bubble": "light-quark loop",
+     "partner": null
+    },
+    {
+     "label": "D1035 [gg-two_loop_born-1]",
+     "graph_id": "7943051035ba8b9bc1ca89b408f5dea8",
+     "cls": "S",
+     "mode": "H3",
+     "bubble": "light-quark loop",
+     "partner": null
+    },
+    {
+     "label": "D1036 [gg-two_loop_born-1]",
+     "graph_id": "24ce18397dcdfc1bc9fac2c41c3be2c0",
+     "cls": "S",
+     "mode": "H3",
+     "bubble": "light-quark loop",
+     "partner": null
+    },
+    {
+     "label": "D1037 [gg-two_loop_born-1]",
+     "graph_id": "47041b1d07f29f8bcc3565dd96cdaf68",
+     "cls": "S",
+     "mode": "H3",
+     "bubble": "light-quark loop",
+     "partner": null
+    },
+    {
+     "label": "D035 [qqbar-two_loop_born-0]",
+     "graph_id": "90117c41b7a903e85ac06eca6bdd080b",
+     "cls": "F",
+     "mode": "R-pilot",
+     "bubble": "ghost loop",
+     "partner": "D041"
+    },
+    {
+     "label": "D036 [qqbar-two_loop_born-0]",
+     "graph_id": "a31b384bcca67e28cea4f35b779426f3",
+     "cls": "F",
+     "mode": "R-pilot",
+     "bubble": "ghost loop",
+     "partner": "D040"
+    },
+    {
+     "label": "D104 [qqbar-two_loop_born-0]",
+     "graph_id": "360cd10d895aded0ef72ca8cafa497ab",
+     "cls": "F",
+     "mode": "R-pilot",
+     "bubble": "gluon loop",
+     "partner": "D040"
+    },
+    {
+     "label": "D105 [qqbar-two_loop_born-0]",
+     "graph_id": "d38cfe6f011ff3ec7147ddea7cabb92b",
+     "cls": "F",
+     "mode": "R-pilot",
+     "bubble": "gluon loop",
+     "partner": "D041"
+    }
+   ],
+   "wp3_open_note": "18 graphs on the six five-point soft families (6 light-quark [born-1], 6 ghost and 6 gluon [born-0]; includes the pilot D1032 [gg-two_loop_born-1], D1577 [gg-two_loop_born-0], D0431 [gg-two_loop_born-0]) and 12 R-pilot graphs of stage two (8 F, 4 S whose partners are D0431/D0432 [gg-two_loop_born-1])"
+  },
+  "r4b": "moving these statuses is what ticks off R4(b)"
+ },
+ "review_disclosures_shipped": [
+  "correlated-method sentence (README, results.json correlated_methods)",
+  "long/total parts not directly reviewed for 10 families and D1050 at 1 TeV (per graph review_coverage)",
+  "internal allowance not quoted (README)",
+  "D167 from the exact relation; direct check not independent (README, results.json note)",
+  "D0431 born-0/born-1 disambiguated by cell everywhere",
+  "review not_checked items (README Not covered; extract)"
+ ],
+ "rules_kept": {
+  "cpu": {
+   "gate_pass_measured_cpu_s": 29.4,
+   "gate_pass_wall_s": 31.1,
+   "session_estimate": "under 5 CPU-min in total (gates ran about five times, each about 30 CPU-s; extraction and builds under 1 s each); cap 2 CPU-h",
+   "taskset": "0-3",
+   "RAYON_OMP": 4
+  },
+  "builds": "no cargo",
+  "symbolica": "not used",
+  "P": "only ls-remote (--no-optional-locks); no checkout/pull/fetch/reset/stash/add/commit in P",
+  "deletions": "none",
+  "bytecode": "-B everywhere except one slip (unmet_first)",
+  "board_posts": "none",
+  "other_workers_dirs": "read only (producer and reviewer files)",
+  "force_push": "no"
+ },
+ "notes": [
+  "benchmarks/bubble-insertions-massive-boxes-stage1/README.md carries the label table, the R2 table and the R3 columns",
+  "review record shipped as a sanitised extract (sections subject, own_process_notes, hashes dropped; no path strings needed replacing); the full record is pinned by sha256"
+ ]
+}

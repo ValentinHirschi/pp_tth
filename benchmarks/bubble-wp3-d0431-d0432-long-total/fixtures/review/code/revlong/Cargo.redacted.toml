@@ -1,0 +1,12 @@
+# redacted copy (sha256 of the original: b43e9246c07842ff06663c5591389ec5189f09886efdce4423dde48dd6315c7b); redaction rule: a path under a private file-system root -> '<private path>' | the producer's private working directory name -> '<producer directory>'; the reviewer's -> '<review directory>'; any other directory of the campaign's private checks tree -> '<private directory>'; the campaign's checks-directory prefix -> removed | a quota-receipt file name -> '<quota receipt>' | the user name -> '<user>'; the host name -> '<host>' | the reviewer's two-letter account label -> 'reviewer' ('account <label>' -> 'independent account'; lower-case forms in names: '<label>-review/' -> 'independent-review/', '<label>long' -> 'revlong', '<label>-wp3...' build-cache names -> '<private path>'); any other account label -> 'another account' | the at-sign -> ' at '
+[package]
+name = "revlong"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+
+[profile.release]
+opt-level = 3
+
+[workspace]

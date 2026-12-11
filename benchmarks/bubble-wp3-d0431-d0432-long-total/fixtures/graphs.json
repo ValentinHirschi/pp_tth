@@ -1,0 +1,157 @@
+{
+ "schema": "bubble-wp3-d0431-d0432-long-total/graphs/1",
+ "dashboard_snapshot": "dashboard/remaining/*-items.jsonl at commit 961e6b6146c87b5465102f3aae6bb0aca2ba57c0 (the parent of the release commit)",
+ "key": "(stable_id, cell)",
+ "graphs": [
+  {
+   "stable_id": "46292b812a3fce8b5a9b3c601f152f4e",
+   "cell": "gg-two_loop_born-1",
+   "display_name": "D0431 [gg-two_loop_born-1]",
+   "bubble": "light-quark loop",
+   "dashboard_row_at_parent": {
+    "graph_id": "46292b812a3fce8b5a9b3c601f152f4e",
+    "name": "D0431",
+    "family": "light-dressed-gluon-with-top-line-nonabelian",
+    "status": "partial",
+    "group": "massless-bubble-insertions",
+    "integral_family": null,
+    "waits_on": "Metric part public with an independent blind evaluation; the longitudinal and total parts wait for a reviewed public release",
+    "since": "2026-12-11"
+   },
+   "dashboard_move": "partial -> complete (release with label)",
+   "parts": {
+    "metric": "released in benchmarks/bubble-insertions-massive-boxes-stage1 (unchanged; not re-released)",
+    "long": "released here",
+    "total": "released here"
+   },
+   "labels": [
+    "longitudinal and total: producer route A, confirmed by an independent blind reviewer evaluation (Ward-reduced closed two-point form) and by the Ward identity against public partners at both events; metric part as released (route A plus independent blind reviewer evaluation)",
+    "allowance (release condition RL1/RL2): allowance_supported of every longitudinal and total entry is the reviewer's supported allowance (pre-registered rule incl. criterion-4 transport; the total carries the released metric uncertainty); the producer's internal allowance understated it on 438 of 480 non-zero entries (worst factor 4.09e+06)",
+    "independence (review U7): my direct evaluation uses the exact Ward reduction (Dirac equation at both dressed-gluon ends) to a closed two-point form; therefore my direct value and the Ward identity share that algebraic identity. Numerics, Born/colour code and integral representation are my own (std-only Rust) and independent of the producer route A box integration and of the public BUB54/nl0 codes; agreement with the producer direct box (<= 2.2e-13 S at eps^0) tests both the identity and the producer integrator.",
+    "gauge-dependent building block: a single Feynman-gauge light-quark-loop graph, no physical meaning on its own"
+   ],
+   "review_verdict": "release-after-allowance-fix",
+   "same_display_name_other_graph": {
+    "stable_id": "cb62521210c4013f408cfc81d8663dfc",
+    "cell": "gg-two_loop_born-0",
+    "display_name": "D0431 [gg-two_loop_born-0]",
+    "dashboard_row_at_parent": {
+     "graph_id": "cb62521210c4013f408cfc81d8663dfc",
+     "name": "D0431",
+     "family": "planar-two-loop-pentagons",
+     "status": "not_started",
+     "group": "massless-bubble-insertions",
+     "integral_family": null
+    },
+    "note": "a different graph (five-point pentagon ghost partner); NOT touched by this release"
+   },
+   "n_l0_partners_not_included": [
+    {
+     "stable_id": "01c1e1ea70f7af2d4067b565e56f1418",
+     "cell": "gg-two_loop_born-0",
+     "display_name": "D0319 [gg-two_loop_born-0]",
+     "bubble": "ghost loop",
+     "dashboard_row_at_parent": {
+      "graph_id": "01c1e1ea70f7af2d4067b565e56f1418",
+      "name": "D0319",
+      "family": "planar-two-loop-boxes",
+      "status": "not_started",
+      "group": "massless-bubble-insertions",
+      "integral_family": null
+     },
+     "note": "NOT included; stays not_started pending its own exact-relation release"
+    },
+    {
+     "stable_id": "57ccf34158ca719df0a82f0d95a0d600",
+     "cell": "gg-two_loop_born-0",
+     "display_name": "D0703 [gg-two_loop_born-0]",
+     "bubble": "gluon loop",
+     "dashboard_row_at_parent": {
+      "graph_id": "57ccf34158ca719df0a82f0d95a0d600",
+      "name": "D0703",
+      "family": "planar-two-loop-boxes",
+      "status": "not_started",
+      "group": "massless-bubble-insertions",
+      "integral_family": null
+     },
+     "note": "NOT included; stays not_started pending its own exact-relation release"
+    }
+   ]
+  },
+  {
+   "stable_id": "f10370996c99ce337ad58cb5a0a86c46",
+   "cell": "gg-two_loop_born-1",
+   "display_name": "D0432 [gg-two_loop_born-1]",
+   "bubble": "light-quark loop",
+   "dashboard_row_at_parent": {
+    "graph_id": "f10370996c99ce337ad58cb5a0a86c46",
+    "name": "D0432",
+    "family": "light-dressed-gluon-with-top-line-nonabelian",
+    "status": "partial",
+    "group": "massless-bubble-insertions",
+    "integral_family": null,
+    "waits_on": "Metric part public with an independent blind evaluation; the longitudinal and total parts wait for a reviewed public release",
+    "since": "2026-12-11"
+   },
+   "dashboard_move": "partial -> complete (release with label)",
+   "parts": {
+    "metric": "released in benchmarks/bubble-insertions-massive-boxes-stage1 (unchanged; not re-released)",
+    "long": "released here",
+    "total": "released here"
+   },
+   "labels": [
+    "longitudinal and total: producer route A, confirmed by an independent blind reviewer evaluation (Ward-reduced closed two-point form) and by the Ward identity against public partners at both events; metric part as released (route A plus independent blind reviewer evaluation)",
+    "allowance (release condition RL1/RL2): allowance_supported of every longitudinal and total entry is the reviewer's supported allowance (pre-registered rule incl. criterion-4 transport; the total carries the released metric uncertainty); the producer's internal allowance understated it on 438 of 480 non-zero entries (worst factor 4.09e+06)",
+    "independence (review U7): my direct evaluation uses the exact Ward reduction (Dirac equation at both dressed-gluon ends) to a closed two-point form; therefore my direct value and the Ward identity share that algebraic identity. Numerics, Born/colour code and integral representation are my own (std-only Rust) and independent of the producer route A box integration and of the public BUB54/nl0 codes; agreement with the producer direct box (<= 2.2e-13 S at eps^0) tests both the identity and the producer integrator.",
+    "gauge-dependent building block: a single Feynman-gauge light-quark-loop graph, no physical meaning on its own"
+   ],
+   "review_verdict": "release-after-allowance-fix",
+   "same_display_name_other_graph": {
+    "stable_id": "4966ea2df41cc0c1479e37bc041e7e76",
+    "cell": "gg-two_loop_born-0",
+    "display_name": "D0432 [gg-two_loop_born-0]",
+    "dashboard_row_at_parent": {
+     "graph_id": "4966ea2df41cc0c1479e37bc041e7e76",
+     "name": "D0432",
+     "family": "planar-two-loop-pentagons",
+     "status": "not_started",
+     "group": "massless-bubble-insertions",
+     "integral_family": null
+    },
+    "note": "a different graph (five-point pentagon ghost partner); NOT touched by this release"
+   },
+   "n_l0_partners_not_included": [
+    {
+     "stable_id": "636b5add67c138bd5834ca55ef6fef60",
+     "cell": "gg-two_loop_born-0",
+     "display_name": "D0320 [gg-two_loop_born-0]",
+     "bubble": "ghost loop",
+     "dashboard_row_at_parent": {
+      "graph_id": "636b5add67c138bd5834ca55ef6fef60",
+      "name": "D0320",
+      "family": "planar-two-loop-boxes",
+      "status": "not_started",
+      "group": "massless-bubble-insertions",
+      "integral_family": null
+     },
+     "note": "NOT included; stays not_started pending its own exact-relation release"
+    },
+    {
+     "stable_id": "0137a0e92db403ed5bf89548322655a8",
+     "cell": "gg-two_loop_born-0",
+     "display_name": "D0704 [gg-two_loop_born-0]",
+     "bubble": "gluon loop",
+     "dashboard_row_at_parent": {
+      "graph_id": "0137a0e92db403ed5bf89548322655a8",
+      "name": "D0704",
+      "family": "planar-two-loop-boxes",
+      "status": "not_started",
+      "group": "massless-bubble-insertions",
+      "integral_family": null
+     },
+     "note": "NOT included; stays not_started pending its own exact-relation release"
+    }
+   ]
+  }
+ ]
+}

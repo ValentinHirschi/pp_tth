@@ -1,0 +1,320 @@
+{
+ "all_checks_pass": true,
+ "all_controls_fail_as_required": true,
+ "checks": {
+  "allowance_RL1_RL2": {
+   "compared": 1920,
+   "measured": {
+    "entries": 640,
+    "failures": [],
+    "max_rel_table_vs_recomputed": 0.0,
+    "raised_above_producer_internal": 438,
+    "tolerance": "shipped >= A_supported (1 - 1e-9)",
+    "worst_factor_A_over_a_P": 4087049.711624909
+   },
+   "pass": true
+  },
+  "catalogue": {
+   "compared": 5,
+   "measured": {
+    "failures": [],
+    "rule": "every source path is an existing FILE of this package (dashboard generation accepts blobs only), unique ids, revision left to the dashboard steward",
+    "sources": 5
+   },
+   "pass": true
+  },
+  "cd_zeros_RL3": {
+   "compared": 320,
+   "measured": {
+    "c_d_entries": 320,
+    "nonzero": [],
+    "per_part": 80
+   },
+   "pass": true
+  },
+  "central_values": {
+   "compared": 960,
+   "measured": {
+    "entries": 960,
+    "failures": []
+   },
+   "pass": true
+  },
+  "chart_transport": {
+   "compared": 720,
+   "measured": {
+    "at": [
+     "D0431",
+     "archived500",
+     "exp_mu=mt",
+     "c_AB",
+     "long",
+     1
+    ],
+    "failures": [],
+    "tolerance": "1e-12 S (eps^-3..0), 1e-11 S (eps^1); S = max |raw_mu2=1| over eps^-2..1",
+    "worst_over_S": 7.715170738217613e-14
+   },
+   "pass": true
+  },
+  "hygiene_RL5": {
+   "compared": 30,
+   "measured": {
+    "files_with_private_strings": [],
+    "logs_listed_as_not_shipped": [
+     "<producer directory>/logs/ (199 files at build time; never opened)"
+    ],
+    "producer_log_files_shipped": []
+   },
+   "pass": true
+  },
+  "identity_RL4": {
+   "compared": 40,
+   "measured": {
+    "bare_display_names": [],
+    "failures": [],
+    "keys": [
+     "46292b812a3fce8b5a9b3c601f152f4e|gg-two_loop_born-1",
+     "f10370996c99ce337ad58cb5a0a86c46|gg-two_loop_born-1"
+    ]
+   },
+   "pass": true
+  },
+  "manifest": {
+   "compared": 28,
+   "measured": {
+    "files": 28,
+    "mismatches": [],
+    "missing": [],
+    "not_in_provenance_list": [],
+    "unlisted": []
+   },
+   "pass": true
+  },
+  "metric_released": {
+   "compared": 320,
+   "measured": {
+    "bitwise_mismatches": [],
+    "entries": 320
+   },
+   "pass": true
+  },
+  "pins": {
+   "compared": 91,
+   "measured": {
+    "byte_exact": 14,
+    "failures": [],
+    "redacted": 8,
+    "shipped_copies": 22
+   },
+   "pass": true
+  },
+  "readme": {
+   "compared": 37,
+   "measured": {
+    "missing": []
+   },
+   "pass": true
+  },
+  "review_comparison": {
+   "compared": 643,
+   "measured": {
+    "failures": [],
+    "long_classes": {
+     "AGREE": 320
+    },
+    "total_classes": {
+     "AGREE": 320
+    },
+    "worst_long_diff_over_S": 9.601925647586249e-10,
+    "worst_total_diff_over_S": 1.626529888733175e-11
+   },
+   "pass": true
+  },
+  "sum_exact": {
+   "compared": 640,
+   "measured": {
+    "comparisons": 640,
+    "nonzero_ulp": []
+   },
+   "pass": true
+  },
+  "transport_crit4": {
+   "compared": 480,
+   "measured": {
+    "entries": 480,
+    "failures": []
+   },
+   "pass": true
+  },
+  "ward": {
+   "compared": 64,
+   "measured": {
+    "failures": [],
+    "producer_rows": 32,
+    "relations": "D0431^L = -D0449^L = -D0450^L/8; D0432^L = -D0443^L = -D0444^L/8 (gg-two_loop_born-1 graphs; targets from the public nl0 and BUB54 packages)",
+    "rows": 64,
+    "worst_producer_diff_over_S": 8.821892290665066e-10,
+    "worst_reviewer_diff_over_S": 1.1898376573406262e-11
+   },
+   "pass": true
+  }
+ },
+ "graphs": {
+  "D0431 [gg-two_loop_born-1]": {
+   "cell": "gg-two_loop_born-1",
+   "stable_id": "46292b812a3fce8b5a9b3c601f152f4e"
+  },
+  "D0432 [gg-two_loop_born-1]": {
+   "cell": "gg-two_loop_born-1",
+   "stable_id": "f10370996c99ce337ad58cb5a0a86c46"
+  }
+ },
+ "negative_controls": {
+  "alter_one_long_value": {
+   "expected": [
+    "central_values",
+    "sum_exact"
+   ],
+   "failed_checks": [
+    "central_values",
+    "sum_exact"
+   ],
+   "pass": true
+  },
+  "bare_display_name_key": {
+   "expected": [
+    "identity_RL4"
+   ],
+   "failed_checks": [
+    "identity_RL4"
+   ],
+   "pass": true
+  },
+  "born0_stable_id": {
+   "expected": [
+    "identity_RL4"
+   ],
+   "failed_checks": [
+    "identity_RL4"
+   ],
+   "pass": true
+  },
+  "directory_in_catalogue": {
+   "expected": [
+    "catalogue"
+   ],
+   "failed_checks": [
+    "catalogue"
+   ],
+   "pass": true
+  },
+  "drop_metric_from_total_allowance": {
+   "expected": [
+    "allowance_RL1_RL2",
+    "transport_crit4"
+   ],
+   "failed_checks": [
+    "allowance_RL1_RL2",
+    "transport_crit4"
+   ],
+   "pass": true
+  },
+  "flip_reviewer_sign": {
+   "expected": [
+    "allowance_RL1_RL2",
+    "review_comparison",
+    "ward"
+   ],
+   "failed_checks": [
+    "allowance_RL1_RL2",
+    "review_comparison",
+    "ward"
+   ],
+   "pass": true
+  },
+  "metric_not_released": {
+   "expected": [
+    "metric_released"
+   ],
+   "failed_checks": [
+    "metric_released"
+   ],
+   "pass": true
+  },
+  "nonzero_c_d": {
+   "expected": [
+    "cd_zeros_RL3",
+    "central_values",
+    "chart_transport",
+    "review_comparison",
+    "sum_exact"
+   ],
+   "failed_checks": [
+    "cd_zeros_RL3",
+    "central_values",
+    "chart_transport",
+    "review_comparison",
+    "sum_exact"
+   ],
+   "pass": true
+  },
+  "producer_floor_on_total": {
+   "expected": [
+    "allowance_RL1_RL2"
+   ],
+   "failed_checks": [
+    "allowance_RL1_RL2"
+   ],
+   "pass": true
+  },
+  "producer_log_shipped": {
+   "expected": [
+    "hygiene_RL5"
+   ],
+   "failed_checks": [
+    "hygiene_RL5"
+   ],
+   "pass": true
+  },
+  "understate_long_allowance": {
+   "expected": [
+    "allowance_RL1_RL2",
+    "transport_crit4"
+   ],
+   "failed_checks": [
+    "allowance_RL1_RL2",
+    "transport_crit4"
+   ],
+   "pass": true
+  },
+  "wrong_ward_partner": {
+   "expected": [
+    "ward"
+   ],
+   "failed_checks": [
+    "ward"
+   ],
+   "pass": true
+  }
+ },
+ "release_conditions": {
+  "RL1": [
+   "allowance_RL1_RL2",
+   "transport_crit4"
+  ],
+  "RL2": [
+   "allowance_RL1_RL2"
+  ],
+  "RL3": [
+   "cd_zeros_RL3"
+  ],
+  "RL4": [
+   "identity_RL4"
+  ],
+  "RL5": [
+   "hygiene_RL5"
+  ]
+ },
+ "schema": "bubble-wp3-d0431-d0432-long-total/results/1"
+}
