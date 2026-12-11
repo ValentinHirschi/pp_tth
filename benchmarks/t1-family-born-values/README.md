@@ -1,11 +1,11 @@
 # T1-family two-loop Born-interference values, per graph
 
-This package publishes per-graph values of the bare two-loop × Born interference for **31 graphs** of the planar integral family T1 ([arXiv:2312.08131v2](https://arxiv.org/abs/2312.08131v2)) at the archived 500 GeV event. Each graph ships four things: its Born-projected request words, its master-coefficient vectors, the T1 master values it uses with the roots, and the values with uncertainties at ε⁻⁴…ε⁰, raw and exp measure, μ = m_t and μ² = 1 GeV². The exact reduction rows of every word used ship as well. A standard-library verifier rebuilds the master coefficients from words × reduction rows, then recomputes every value from the coefficients and masters.
+This package publishes per-graph values of the bare two-loop × Born interference for **32 graphs** of the planar integral family T1 ([arXiv:2312.08131v2](https://arxiv.org/abs/2312.08131v2)) at the archived 500 GeV event. Each graph ships four things: its Born-projected request words, its master-coefficient vectors, the T1 master values it uses with the roots, and the values with uncertainties at ε⁻⁴…ε⁰, raw and exp measure, μ = m_t and μ² = 1 GeV². The exact reduction rows of every word used ship as well. A standard-library verifier rebuilds the master coefficients from words × reduction rows, then recomputes every value from the coefficients and masters.
 
 The values come from the stage-2 grouped T1 reduction with **fitted** binary64 numerators. Their uncertainty adds a master bound and a numerator fit-noise **ESTIMATE**, so it is **not a bound**. No value here has been checked against an independent public value of the same graph. No value is gauge invariant.
 
 ```bash
-python3 -B -I benchmarks/t1-family-born-values/verify.py            # 14 checks and 16 negative controls, about 20 s
+python3 -B -I benchmarks/t1-family-born-values/verify.py            # 15 checks and 20 negative controls, about 50 s
 python3 -B -I benchmarks/t1-family-born-values/verify.py --output /path/outside/receipt.json
 ```
 
@@ -15,13 +15,13 @@ Run it from a checkout or from a clean `git archive`. It needs Python 3.8+ and n
 
 | Cell (channel, n_l power) | T1 graphs (bank chart) | Released here | Graphs |
 | --- | ---: | ---: | --- |
-| gg, n_l⁰ | 39 | 10 | D0061, D0066, D0070, D0130, D0131, D0554, D0570, D0609, D0612, D0952 |
+| gg, n_l⁰ | 39 | 11 | D0061, D0066, D0070, D0130, D0131, D0554, D0570, D0609, D0612, D0944, D0952 |
 | gg, n_l¹ | 32 | 5 | D0838, D0941, D0942, D0946, D0950 |
 | qq̄, n_l⁰ | 33 | 16 | D008, D012, D013, D014, D015, D021, D098, D102, D150, D158, D215, D226, D396, D410, D446, D457 |
 | qq̄, n_l¹ | 6 | 0 | — |
-| **Total** | **110** | **31** | |
+| **Total** | **110** | **32** | |
 
-The producer froze 33 graphs: 26 in its final record and 7 more in a batch record (D0066, D0070, D0570, D0946, D0950, D158, D457). The independent review and its addendum mark all 33 except D0944 "release with label". Two are withheld: **D0944**, as the review asks, and **D0837**, by the release coordinator (see below). [`fixtures/release-table.json`](fixtures/release-table.json) lists all 33 with status, reason, the review row and, for released graphs, the value at ε⁰ and any notes.
+The producer froze 33 graphs: 26 in its final record and 7 more in a batch record (D0066, D0070, D0570, D0946, D0950, D158, D457). The independent review and its addendum mark all 33 except D0944 "release with label". **D0944** is released after the independent rotation check (see [Rows 64/65 and D0944](#rows-6465-and-d0944)); its release-table row says "released after independent rotation check (t1-rows-64-65-rotation-independent)" and names the release coordinator. One graph is withheld: **D0837**, by the release coordinator (see below). [`fixtures/release-table.json`](fixtures/release-table.json) lists all 33 with status, reason, the review row and, for released graphs, the value at ε⁰ and any notes.
 
 **Compatible with zero.** Five released graphs have |value| ≤ uncertainty at every order from ε⁻³ to ε⁰: **D0130, D0131, D0609, D0612 and D0838**. Their label says so (`label.zero_compatible`), and their quoted numbers are numerator-fit noise around zero. The verifier recomputes the rule for every released graph and requires exactly these five. D0837 would also pass the rule, but it is withheld because the label is not established.
 
@@ -39,13 +39,14 @@ The producer froze 33 graphs: 26 in its final record and 7 more in a batch recor
 
   with g_r[k] the weight-k coefficient of canonical T1 master r (k = 0…4) and root_r its square root, or 1. `raw|mu=m_t` is the primary vector. Each other vector is the primary series times exp(c ε), with c = 2γ_E, 2 ln(1 GeV²/m_t²), or their sum.
 - `word_level_abs_sum`: per row and order, Σ |P_w K_{w,r}| over request words and table terms. This is the input of the fit-noise ESTIMATE.
-- `request_words`: the graph's Born-projected request words above 10⁻¹³ at the bank chart. Each has its eleven propagator exponents, the fitted P at ε⁰, ε¹ and ε² (binary64 complex), and its relative magnitude. Words in zero sectors contribute nothing. The verifier forms C_r[o] = Σ_w Σ_j P_w[j] [ε^{o−j}] K_{w,r}(ε) with K_{w,r} = R_{w,r}(ε) den_r(ε) ε^{−a_r} from [`fixtures/reduction-rows.json.gz`](fixtures/reduction-rows.json.gz). Symmetry rows 1000+ are folded onto their canonical row, and the result must equal the shipped primary vector and word-level sums.
+- `request_words`: the graph's Born-projected request words above 10⁻¹³ at the bank chart. Each has its eleven propagator exponents, the fitted P at ε⁰, ε¹ and ε² (binary64 complex), and its relative magnitude. Words in zero sectors contribute nothing. The verifier forms C_r[o] = Σ_w Σ_j P_w[j] [ε^{o−j}] K_{w,r}(ε) with K_{w,r} = R_{w,r}(ε) den_r(ε) ε^{−a_r} from [`fixtures/reduction-rows.json.gz`](fixtures/reduction-rows.json.gz). Symmetry rows 1000+ are folded onto their canonical row, the stand-in rows 64/65 are rotated (below), and the result must equal the shipped primary vector and word-level sums.
 - `root_of_row`, `roots`: the root of each row used and its value at the event.
 - `masters`: the weights 0…4 and absolute errors of every T1 row used, copied from the public bank [`benchmarks/oracle/native_planar/bank-archived.json.gz`](../oracle/native_planar/bank-archived.json.gz). That bank transports the published 2024 AMFlow s0 boundary natively via s1 and checks it with the s4 route; see its [README](../oracle/native_planar/README.md).
 - `values_GeV-2`: the producer's values, verbatim. For each scale and measure they give the value, the uncertainty and its two components, `master_bound_*` and `fit_noise_ESTIMATE_*`. The only exception is the ε⁻⁴ uncertainty of D012–D015 above, which is listed in `uncertainty_adjustments`.
 - `source_record`: the producer record the values come from, by name and SHA-256.
+- `rows_64_65_rotation` (D0944 only): the rotation definition, the producer's Q, the independent reviewer's Q, and the pinned review record with its verdicts and stated limitation.
 
-[`fixtures/conventions.json`](fixtures/conventions.json) holds the shared conventions and the 14 root formulas. [`fixtures/reduction-rows.json.gz`](fixtures/reduction-rows.json.gz) holds, for each of the 2015 words the released graphs use, the completed reduction table it came from and its exact terms. Each term is a T1 row with a rational function of ε. The file also holds the normalisation (ε power, denominator, symmetry identification) of the 60 basis rows those terms reach, and the 125 nonzero sectors. These tables are exact over ℚ(ε) at the bank chart and come from the producer's grouped T1 reduction. Each word's table passed a fresh-prime check-mode rerun (V4), and words shared between tables are identical (V5). This package does not recheck them.
+[`fixtures/conventions.json`](fixtures/conventions.json) holds the shared conventions and the 14 root formulas. [`fixtures/reduction-rows.json.gz`](fixtures/reduction-rows.json.gz) holds, for each of the 2148 words the released graphs use, the completed reduction table it came from and its exact terms. Each term is a T1 row with a rational function of ε. The file also holds the normalisation (ε power, denominator, symmetry identification) of the 81 basis rows those terms reach, and the 125 nonzero sectors. These tables are exact over ℚ(ε) at the bank chart and come from the producer's grouped T1 reduction. Each word's table passed a fresh-prime check-mode rerun (V4), and words shared between tables are identical (V5). This package does not recheck them.
 
 ## Conventions
 
@@ -55,6 +56,26 @@ The producer froze 33 graphs: 26 in its final record and 7 more in a batch recor
 - **Scales.** `mu=m_t`: μ² = m_t² (integrals at m_t² = μ² = 1). `mu^2=1GeV^2`: the series times (μ²/m_t²)^{2ε} = exp(2ε ln(1 GeV²/m_t²)), one factor (μ²/m_t²)^ε per loop.
 - **Roots.** The 14 roots of `anc/roots.m` of arXiv:2312.08131v2, transcribed to Python syntax in `conventions.json`. All are principal square roots, so a negative real radicand gives +i√(−x). sqrtN1 is nested over sqrtR4, and sqrtN2 is an expression in sqrtC1 and sqrtN1. The verifier checks the root of each row against the public T1 basis rows in [`reduction/sector247_common_native84/paper-tables.json`](../../reduction/sector247_common_native84/paper-tables.json).
 - **Numerators.** The fitted request coefficients are in units with m_t = 1. The exact numerators released at deedc58 equal 173.3 × these coefficients and must be divided by binary64(173.3) before use here. They are **not** used in this package.
+
+## Rows 64/65 and D0944
+
+D0944 (gg, n_l⁰, stable id 1653c4133c2130415bceb71ad2a70800) is the only released graph whose words reach T1 rows 64 and 65 (sector 182), whose canonical masters mix square roots. The reduction tables reduce onto stand-ins with sqrtC1, sqrtN1 and sqrtN2 replaced by 1, 2 and 3:
+
+- stand-ins g′ = M (X, Y), M = [[2, 3], [3, 2]];
+- canonical g = T (X, Y), T = [[sqrtN1, sqrtC1 sqrtN2], [sqrtN2, sqrtC1 sqrtN1]], with X = ε³/2 (1/z3 − 1/z2) and Y = ε³/2 (1/z2 + 1/z3)/q² from the published T1 basis, at principal roots.
+
+Hence g′ = Q g with **Q = M T^-1**. A table coefficient K′_r on stand-in row r contributes K′_r Q_rm to canonical row m, with no root division on rows 64/65. The verifier computes Q from the 14 published roots at the event, applies it while rebuilding the coefficients from words × reduction rows, and checks it against the producer's Q and the independent reviewer's Q (agreement better than 10⁻³⁵ relative).
+
+**Independent rotation check.** D0944 was withheld from the first release because the review had not reproduced this rotation. It is released after a separate independent check, the record `t1-rows-64-65-rotation-independent.json` (SHA-256 0e98f2e2f2755dc47d919bc5008789a1cecff5e046597c83b1515feeeeda7cbd), also by Claude Opus 5.5, independent account, with its own code; the producer's rotation code was not run. Its verdicts:
+
+- structure PASS: the rotation follows exactly from the published T1 basis;
+- the reviewer's Q agrees with the producer's rotation bank to 4.7 × 10⁻³¹;
+- the reduction tables pass at a fresh prime with 0 mismatches;
+- D0944 values AGREE with the producer in all 80 entries: from the fitted numerators within 9.6 × 10⁻²² of the uncertainty, and from the exact numerators within 1.2 × 10⁻⁵ of it.
+
+Dropping the rotation (stand-in coefficients left on rows 64/65) changes ε⁰ (raw, μ = m_t) by +43.53 relative, a factor of about 44. The verifier recomputes this number and requires it to equal the record's, and one negative control drops the rotation and must fail. (The first package quoted 62×, from control n6 of the first review record; the number above is the rotation review's, and it is the one the verifier reproduces.)
+
+**Limitation, stated by the review.** The rows-64/65 master values are defined at the chart by the transport endpoint rotation with principal roots. The reviewer re-implemented that formula and got the same roots, and the s0 and s4 master routes agree, but no master value for rows 64/65 independent of the repository transport was computed. The review clears the rotation step only. The release decision is the release coordinator's.
 
 ## Uncertainties and what is estimated
 
@@ -79,7 +100,6 @@ No released value uses the exact numerators. The released values are the produce
 
 ## Not released, and why
 
-- **D0944** (gg, n_l⁰) is withheld. It is the only frozen graph whose words reach T1 rows 64/65, which are stage-1 stand-ins rotated to canonical by a separate step. The review did not reproduce that rotation; using the stand-ins without it changes the value by 62×. It needs an independent check of the rotation, or an exact-numerator value by a route that does not reuse it. The verifier refuses rows 64/65.
 - **D0837** (gg, n_l¹) is withheld by the release coordinator. The review's exact-numerator check of this graph is inconclusive. The repository's embedding of the graph differs from the stage-2 one. One exact word in a nonzero sector, [1,0,0,1,1,1,−3,1,0,0,0], has no producer table and is nonzero in the independent reduction. So the "compatible with zero" label is not established. It should be closed in the stage-2 embedding, for example by an exact re-assembly.
 - **77 further graphs** are not closed (producer batch record):
   - 64 are INCOMPLETE. Request words below τ = 10⁻⁸ have no completed table; 58 of them also wait for a V4 fresh-prime rerun.
@@ -100,8 +120,8 @@ The exact Born-projected numerators are public since deedc58. The review recomme
 
 | File | Content |
 | --- | --- |
-| `fixtures/graphs/*.json.gz` | 31 per-graph fixtures with request words, coefficients, masters, roots, values and labels (gzip, deterministic) |
-| `fixtures/reduction-rows.json.gz` | exact reduction rows of the 2015 words used, basis-row normalisation, nonzero sectors |
+| `fixtures/graphs/*.json.gz` | 32 per-graph fixtures with request words, coefficients, masters, roots, values and labels (gzip, deterministic) |
+| `fixtures/reduction-rows.json.gz` | exact reduction rows of the 2148 words used, basis-row normalisation, nonzero sectors |
 | `fixtures/conventions.json` | event, normalisation, measures, scales, uncertainty rule, root formulas |
 | `fixtures/release-table.json` | released and withheld graphs with reasons, notes and review rows |
 | `verify.py` | offline verifier (standard library) |
@@ -112,7 +132,7 @@ The exact Born-projected numerators are public since deedc58. The review recomme
 [`provenance.json`](provenance.json) pins by SHA-256:
 
 - every package file and the three public repository inputs;
-- the producer's value records (final and batch 1), the independent review record and its addendum, and the exact-numerator release receipt;
+- the producer's value records (final and batch 1), the independent review record and its addendum, the independent rows-64/65 rotation review record, and the exact-numerator release receipt;
 - the producer's code and intermediate files, every reduction table that supplies a word of a released graph, and every released graph's request file;
 - the arXiv ancillary `roots.m`.
 

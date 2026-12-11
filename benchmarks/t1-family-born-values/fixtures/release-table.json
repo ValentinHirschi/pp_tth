@@ -1,7 +1,7 @@
 {
  "schema": "pp-tth/t1-family-born-values/release-table/v1",
- "released": 31,
- "withheld": 2,
+ "released": 32,
+ "withheld": 1,
  "not_released_pending_addendum": 0,
  "decisions": {
   "review": "t1-family-grouped-values-stage2-final-independent.json",
@@ -10,6 +10,28 @@
   ],
   "coordinator_withheld": {
    "D0837": "withheld by the release coordinator: the reviewer's exact-numerator check is inconclusive (the repository embedding differs from the stage-2 membership embedding, and one exact word in a nonzero sector, [1,0,0,1,1,1,-3,1,0,0,0], has no producer table and is nonzero in the rules lane), so the zero-compatible label is not established; to be closed in the stage-2 embedding, e.g. by an exact re-assembly"
+  },
+  "coordinator_released": {
+   "D0944": "released after independent rotation check (t1-rows-64-65-rotation-independent)"
+  },
+  "rows_64_65_rotation_check": {
+   "name": "t1-rows-64-65-rotation-independent.json",
+   "sha256": "0e98f2e2f2755dc47d919bc5008789a1cecff5e046597c83b1515feeeeda7cbd",
+   "content_sha256": "fc3b595b8ee73c49f5fb9f1edf20901f9cc56e7f8331af4dbd0c219c81ff361a",
+   "schema": "pp-tth/milestone/t1-rows-64-65-rotation-independent/v1",
+   "written_utc": "2026-12-10T23:57:21+00:00",
+   "clears": [
+    "D0944",
+    "D111",
+    "D112"
+   ],
+   "verdicts": {
+    "structure": "PASS",
+    "Q_vs_producer_max_rel": "4.7169e-31",
+    "branches": "CONSISTENT",
+    "tables_fresh_prime": "PASS",
+    "values": "AGREE"
+   }
   },
   "eps^-4_uncertainty_raised": [
    "D012",
@@ -742,8 +764,14 @@
     "record": "final"
    },
    "review_source": "t1-family-grouped-values-stage2-final-independent-addendum.json",
-   "status": "withheld",
-   "reason": "withhold until the rows-64/65 rotation path is checked independently (or the value is recomputed with exact numerators by a route that does not reuse [non-public file])"
+   "release_basis": "released after independent rotation check (t1-rows-64-65-rotation-independent)",
+   "decided_by": "release coordinator",
+   "status": "released",
+   "fixture": "fixtures/graphs/D0944.json.gz",
+   "label": "fitted",
+   "zero_compatible": false,
+   "raw_eps0_mu_mt": "1.1278037935524338e-6",
+   "uncertainty_raw_eps0_mu_mt": "5.440e-10"
   },
   {
    "graph": "D0946",

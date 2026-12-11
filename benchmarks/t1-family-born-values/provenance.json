@@ -1,7 +1,7 @@
 {
  "schema": "pp-tth/t1-family-born-values/provenance/v1",
  "repository": "pp_tth",
- "origin_main_base": "a3752260edab88566f246e135b8115940e8d753f",
+ "origin_main_base": "429125508a4c63db2ecb41be081763edf2f4a4e8",
  "roles": {
   "producer": "stage-2 grouped T1 reduction (producer records below)",
   "independent_reviewer": "Claude Opus 5.5, independent account",
@@ -66,7 +66,35 @@
     "T1_verdict": "MET (requirement satisfied by 7 graphs incl. q qbar n_l^0, gg n_l^0, gg n_l^1 and 3 of batch1), WITH A FAILED SUB-FINDING: the producer stated uncertainty is wrong at eps^-4 for 4 q qbar n_l^0 graphs"
    }
   ],
-  "release_decisions": "graphs released or withheld, coordinator decisions (D0837 withheld) and the eps^-4 uncertainty fix of D012-D015 are listed in fixtures/release-table.json",
+  "release_decisions": "graphs released or withheld, coordinator decisions (D0837 withheld; D0944 released after the independent rows-64/65 rotation check) and the eps^-4 uncertainty fix of D012-D015 are listed in fixtures/release-table.json",
+  "rows_64_65_rotation_review_record": {
+   "name": "t1-rows-64-65-rotation-independent.json",
+   "sha256": "0e98f2e2f2755dc47d919bc5008789a1cecff5e046597c83b1515feeeeda7cbd",
+   "content_sha256": "fc3b595b8ee73c49f5fb9f1edf20901f9cc56e7f8331af4dbd0c219c81ff361a",
+   "schema": "pp-tth/milestone/t1-rows-64-65-rotation-independent/v1",
+   "written_utc": "2026-12-10T23:57:21+00:00",
+   "clears": [
+    "D0944",
+    "D111",
+    "D112"
+   ],
+   "verdicts": {
+    "structure": "PASS",
+    "Q_vs_producer_max_rel": "4.7169e-31",
+    "branches": "CONSISTENT",
+    "tables_fresh_prime": "PASS",
+    "values": "AGREE"
+   },
+   "no_rotation_effect_eps0_raw_mu_mt": {
+    "D0944": "+43.5277",
+    "D111": "+0.2096",
+    "D112": "+0.2096"
+   },
+   "limitation": "the rows-64/65 master values are DEFINED at the chart by the transport endpoint rotation with principal roots; the reviewer re-implemented that formula and gets the same roots (dev 0), and the s0 and s4 master routes (different boundary points, both rotated with principal roots at their own endpoints) agree. No master value for rows 64/65 independent of the repository transport was computed here.",
+   "reviewer_model": "Claude Opus 5.5 (claude-opus-5-5)",
+   "role": "independent check of the rows-64/65 stand-in rotation (own code; producer rotation code not run)",
+   "decides_release": "no (the record clears the rotation step only; D0944 was released by the release coordinator)"
+  },
   "exact_numerators_release_receipt": {
    "name": "t1-family-exact-numerators-release.json",
    "sha256": "7e5d8615a30e4284b81dd383b7811657947a1c98b167699b12b3db63ee765930",
@@ -84,7 +112,8 @@
   "producer_intermediates_sha256": {
    "t1 basis at the bank chart": "fad9c38b174c2f86ab05138709604bd5cb9c99207930b577a07770ff16231b87",
    "zero-sector census": "e36b6c3740aacf1e43e22d0b0a1d0d51da28f7db8c4d1b244083c8ceb0f1f29d",
-   "graph membership and embeddings": "bc88bd2f6a1f919b754a8b8f4ef4c63dda4895d41727bd919f6149df1eff4555"
+   "graph membership and embeddings": "bc88bd2f6a1f919b754a8b8f4ef4c63dda4895d41727bd919f6149df1eff4555",
+   "rows-64/65 rotation bank (compared by the rotation review)": "7565c98e7270ee0b8c31ef0985315eee1df4db5b9d45ad510eb690acb0b89a51"
   },
   "reduction_tables_supplying_released_words_sha256": {
    "b57-all": "8132d1cbc7721df18237fe60acb8d8b4494cb821bf064acf34c1c8007ed54824",
@@ -128,20 +157,21 @@
    "D0838 (6db4b081cc2b0f5e62a2823d1c727185)": "6085ec2687614e4942f711c004b60076e84b9afcc338c0d04612fb83ad6fc889",
    "D0941 (5318f6cd8c3fe2ebe7963b4b6437dd70)": "23f91e4189606d8130d2ccf994e3b506e5748bcfda88b834fb2aee62700f497f",
    "D0942 (5fb6ad789cfd44159aba8c833a2c5056)": "a4fbf51ef18791779c14239cda0dc4a0437dce9afd041193d0a1f560a360a93e",
+   "D0944 (1653c4133c2130415bceb71ad2a70800)": "c22a64b3c505678e45a497e7c27a8985a52186d72751beaafb40027c31db5a9c",
    "D0946 (89618747aefe91b90790a30f68b06d56)": "74fd444ce95c8cafc6075171a3c8a7d6355d86ad549a7b91e6334126c5af5528",
    "D0950 (a9c9f79ba9ce5feb6621ba053e65ef0c)": "dfa9c6dddaa71f57c6c2bdf7ed4e13b04bf858727e4024526d0d8bc2f4a379eb",
    "D0952 (d6e71b6571a549ab9f816272b34ce922)": "c597f512ad19130e01b9901ecdfd514c13654dc9b1fe6e6ae36da0ea79976c6b"
   },
   "roots.m (arXiv:2312.08131v2 anc)": "44a70bcd3d01ba0c4e7a2be41a9fdfbc9d2dcc9daa2395d34b19ab84ee53b360",
   "steward_tools_sha256 (not shipped)": {
-   "export.py": "df2c6dd760e336e24c7b78b30351a20327d8802ff325b152404dc01121f8e86d",
-   "build_package.py": "84f59e53f7a660fa00469b475fd9588d81fedae46a59b7b1dec5c1732196e73c",
-   "gen_provenance.py": "eb1aec5d8746e31bff0b6adbb57399520e74eccf4647d5393f21aa11bcb60118"
+   "export.py": "44a1238b06252491d904210efb674e8602e41d55b0cc7ffdbd2462719d0f0e82",
+   "build_package.py": "63239bdf6b86bba728cb3561a993394bdec43a33a66a2050e79e0a38a88cc814",
+   "gen_provenance.py": "eecd91abc5ae492cd4ba1d104aa3917e1e9fe629c8b1fff16ebe47d43e0b45d1"
   }
  },
  "package_files_sha256": {
-  "README.md": "f819e95d682517739d8ff26e0feaebff1ac2444a39c085c5bc7dfb8d64c5c893",
-  "fixtures/conventions.json": "82a5380d6b688e57756bd19ed30e5b0421b4fcd9ad58205f0d46d3f1cb697dd8",
+  "README.md": "b2a9b1d6364ba72968ec4cc630891635d63ebbfd575b4079c9479120647142cd",
+  "fixtures/conventions.json": "6945e72e44c0423c2208ae8685fccb14f3e3b6337e00d64ad7a0712d75a24d82",
   "fixtures/graphs/D0061.json.gz": "d02ba771b7c52cd7056e0d4d9cf51486f83b39a55d7361b03de5b76f19f3627c",
   "fixtures/graphs/D0066.json.gz": "8d286c9711af8dc101b93e537d9d00d268b5f836291d9774b17039c4e84019a1",
   "fixtures/graphs/D0070.json.gz": "8edcb58b3e9b69a1cf9ee059fe046bfc7745929b391bad47bc1c3c264bc6c204",
@@ -160,6 +190,7 @@
   "fixtures/graphs/D0838.json.gz": "c8afe0e83a7059501770daab66e6e4ccd6f5012114a93e5a23ccc4f82bcdb44a",
   "fixtures/graphs/D0941.json.gz": "c62ca8b3c3c3e7ba61264bfc0ba3d1c9a085c6e8ed8a5c6cdfc501f47ea40db3",
   "fixtures/graphs/D0942.json.gz": "6ffe318f65d1be075b79ab65f611a015e3c38a6d2b00ec59de9666baede2cad1",
+  "fixtures/graphs/D0944.json.gz": "d0fac251a7cba54b77fdf519e48bb909296eee1ddc9c97574a6cec535c49ba19",
   "fixtures/graphs/D0946.json.gz": "27bf1da802d91fea3a32726e61f6f8bd6f46f9adbff5f241920234265119d4ee",
   "fixtures/graphs/D0950.json.gz": "c18558926b065887c292d7f6286a4067474a906a1a8d3fd6ccee24560564939a",
   "fixtures/graphs/D0952.json.gz": "281d4d81b3dba38c17dc1604f5e655e73b7048559a56864ab582fb9750ba7f21",
@@ -173,8 +204,8 @@
   "fixtures/graphs/D410.json.gz": "c8027f87a72763159251a8250de03095becf632aa5cb49a76e5f2a3945f73f46",
   "fixtures/graphs/D446.json.gz": "2c0e5cc301c9684b2447f6ceead04ef2ce3e95920cb705e8a362d3efd6121943",
   "fixtures/graphs/D457.json.gz": "237217e8491eac0e78d5214ea7a86f78963cb1200365587d49261deba04dfe1d",
-  "fixtures/reduction-rows.json.gz": "5751ae2f1261c16ffc3b9470193142a18e4970eb99bf7fdcd514fa92768dd424",
-  "fixtures/release-table.json": "f5c9b41194d1649362f05ed5988c656233fb2330ee80148bc993c0b54021c6f1",
-  "verify.py": "c5392260103c813874e6bd2ef31af1431c4a04b67c2fc4b2498c6a2098169c2a"
+  "fixtures/reduction-rows.json.gz": "c947d7c6188f844c60ce588a5cdc15eab097ff901e09c9f614ce81385fbb07f6",
+  "fixtures/release-table.json": "178d7b09859bf1d9b962b0a28b514946c545310206c8f18fbef779ca5a6ddeaa",
+  "verify.py": "993144675a193bd4e8c7719294af93867dece43ff721a8b4927b2548b6dea969"
  }
 }

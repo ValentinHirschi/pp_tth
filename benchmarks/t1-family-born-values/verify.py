@@ -26,10 +26,13 @@ ROOT = HERE.parents[1]
 ORD = [-4, -3, -2, -1, 0]
 SORD = [str(o) for o in ORD]
 VARIANTS = ["raw|mu=m_t", "exp|mu=m_t", "raw|mu^2=1GeV^2", "exp|mu^2=1GeV^2"]
-ZERO_COMPATIBLE = {"D0130", "D0131", "D0609", "D0612", "D0838"}  # recomputed on the released set (D0837 withheld)
-WITHHELD = {"D0944": "rows 64/65 rotation not checked independently", "D0837": "exact-numerator check inconclusive"}
+ZERO_COMPATIBLE = {"D0130", "D0131", "D0609", "D0612", "D0838"}  # recomputed by check_labels on the released set
+WITHHELD = {"D0837": "exact-numerator check inconclusive"}
 EPS4_RAISED = {"D012", "D013", "D014", "D015"}  # review addendum finding 1
-EXPECTED_RELEASED = 31
+EXPECTED_RELEASED = 32
+MIXED = ("64", "65")  # paper rows with mixed square roots (sector 182), reduced onto stand-ins and rotated
+ROTATED = {"D0944"}  # released graphs that use rows 64/65 (coordinator release after the independent rotation check)
+ROTATION_RECORD = "t1-rows-64-65-rotation-independent.json"
 _ABS = "|".join("/" + d + "/" for d in ("shared", "home", "common"))  # absolute paths of the build host
 _ACCT = r"\b(" + "|".join(c + c for c in "COJQL") + r")\b"  # account labels
 _SCRATCH = r"(?<![\w/.])(" + "|".join(("stage" + "2", "scripts", "add", "logs", "out", "pilot")) + r")/[\w./-]+"
@@ -270,9 +273,29 @@ def word_sector(w):
     return sum(1 << j for j in range(8) if w[j] > 0)
 
 
+def rotation_Q(ctx):
+    """Q with g'_r = sum_m Q[r][m] g_m: stand-ins g' = M (X, Y), M = [[2, 3], [3, 2]]; canonical g = T (X, Y),
+    T = [[sqrtN1, sqrtC1 sqrtN2], [sqrtN2, sqrtC1 sqrtN1]] (published T1 basis, principal roots); Q = M T^-1."""
+    rt = roots_at_event(ctx)
+    n1, n2, c1 = rt["sqrtN1"], rt["sqrtN2"], rt["sqrtC1"]
+    T = [[n1, cmul(c1, n2)], [n2, cmul(c1, n1)]]
+    det = csub(cmul(T[0][0], T[1][1]), cmul(T[0][1], T[1][0]))
+    Ti = [[cdiv(T[1][1], det), cdiv((-T[0][1][0], -T[0][1][1]), det)],
+          [cdiv((-T[1][0][0], -T[1][0][1]), det), cdiv(T[0][0], det)]]
+    M = [[C(2), C(3)], [C(3), C(2)]]
+    Q = [[cadd(cmul(M[i][0], Ti[0][j]), cmul(M[i][1], Ti[1][j])) for j in range(2)] for i in range(2)]
+    if ctx.get("transpose_rotation"):
+        Q = [[Q[j][i] for j in range(2)] for i in range(2)]
+    return Q
+
+
 def coefficients_from_words(ctx, g, cache):
-    """C_r[o] = sum_w sum_j P_w[j] [eps^(o-j)] (R den_r eps^-a_r) and the word-level |.| sums, orders o <= 0."""
+    """C_r[o] = sum_w sum_j P_w[j] [eps^(o-j)] (R den_r eps^-a_r) and the word-level |.| sums, orders o <= 0.
+    A stand-in row r in {64, 65} contributes with weight Q[r][m] to the canonical rows m in {64, 65}."""
     red = ctx["red"]
+    Q = rotation_Q(ctx)
+    if ctx.get("drop_rotation"):
+        Q = [[C(1), C(0)], [C(0), C(1)]]
     nonzero = set(red["nonzero_sectors"])
     A, W, zero, used, missing = {}, {}, 0, 0, []
     for w, co, _m in g["request_words"]["words"]:
@@ -300,15 +323,17 @@ def coefficients_from_words(ctx, g, cache):
             if ks is None:
                 continue
             lead, ser = ks
-            dst, ab = A.setdefault(r, {}), W.setdefault(r, {})
-            for i, sv in enumerate(ser):
-                for j in range(3):
-                    o = lead + i + j
-                    if o > 0 or c[j] == (0, 0):
-                        continue
-                    v = (c[j][0] * sv, c[j][1] * sv)
-                    dst[o] = cadd(dst.get(o, C(0)), v)
-                    ab[o] = ab.get(o, Dec(0)) + cabs(v)
+            targets = [(r, C(1))] if r not in MIXED else [(m, Q[MIXED.index(r)][k]) for k, m in enumerate(MIXED)]
+            for rr, q in targets:
+                dst, ab = A.setdefault(rr, {}), W.setdefault(rr, {})
+                for i, sv in enumerate(ser):
+                    for j in range(3):
+                        o = lead + i + j
+                        if o > 0 or c[j] == (0, 0):
+                            continue
+                        v = cmul((c[j][0] * sv, c[j][1] * sv), q)
+                        dst[o] = cadd(dst.get(o, C(0)), v)
+                        ab[o] = ab.get(o, Dec(0)) + cabs(v)
     return A, W, zero, used, missing
 
 
@@ -404,8 +429,10 @@ def check_root_assignment(ctx):
     bad = []
     for gname, g in ctx["graphs"].items():
         for r, name in g["root_of_row"].items():
-            if int(r) in (64, 65):
-                bad.append([gname, r, "rows 64/65 are refused (stand-in rotation)"])
+            if r in MIXED:  # mixed roots: no division, the roots enter through Q (check rows_64_65_rotation)
+                pub = sorted(set(re.findall(r"sqrt\w+", ctx["paper"][r])))
+                if name is not None or pub != ["sqrtC1", "sqrtN1", "sqrtN2"] or not g.get("rows_64_65_rotation"):
+                    bad.append([gname, r, name, pub, "rows 64/65 need the rotation"])
                 continue
             pub = sorted(set(re.findall(r"sqrt\w+", ctx["paper"][r])))
             if pub != ([name] if name else []):
@@ -595,16 +622,61 @@ def check_release_table(ctx):
         "released_count": len(rel) == t["released"] == EXPECTED_RELEASED == len(ctx["graphs"]),
         "fixture_per_released_graph": set(rel) == set(ctx["graphs"])
         and all(e["fixture"] in ctx["files"] for e in rel.values()),
-        "released_rows_say_release_with_label": all(
-            e["review_row"]["after_fixes"].startswith("release with label") for e in rel.values()),
+        "released_rows_say_release_with_label_or_coordinator_release": all(
+            e["review_row"]["after_fixes"].startswith("release with label")
+            or (e.get("decided_by") == "release coordinator" and e.get("release_basis")
+                and t["decisions"].get("coordinator_released", {}).get(k) == e["release_basis"]
+                and e["release_basis"].startswith("released after independent rotation check"))
+            for k, e in rel.items()),
         "withheld": all(any(e["graph"] == k and e["status"] == "withheld" for e in t["graphs"]) for k in WITHHELD),
         "eps4_notes": all(("eps^-4 uncertainty raised per review addendum finding 1" in e.get("notes", []))
                           == (k in EPS4_RAISED) for k, e in rel.items()),
-        "no_release_uses_rows_64_65": all(not ({"64", "65"} & set(g["root_of_row"])) for g in ctx["graphs"].values()),
+        "rows_64_65_only_with_rotation_check": {k for k, g in ctx["graphs"].items() if set(MIXED) & set(g["root_of_row"])}
+        == {k for k, e in rel.items() if "independent rotation check" in (e.get("release_basis") or "")}
+        == set(t["decisions"].get("coordinator_released", {})) == ROTATED
+        and ROTATED <= set(t["decisions"]["rows_64_65_rotation_check"]["clears"]),
         "values_equal_release_table": all(
             ctx["graphs"][k]["values_GeV-2"]["mu=m_t"]["raw"]["0"] == e["raw_eps0_mu_mt"] for k, e in rel.items()),
     }
     return all(res.values()), res
+
+
+def check_rows_64_65_rotation(ctx):
+    """Q recomputed from the published roots equals the shipped Q and the independent reviewer's Q; the pinned
+    review record is the one the release table and provenance name; dropping the rotation moves eps^0 as reviewed."""
+    Q = rotation_Q(ctx)
+    prov = ctx["prov"]["private_sources_pinned"]["rows_64_65_rotation_review_record"]
+    dec = ctx["table"]["decisions"]["rows_64_65_rotation_check"]
+    res, worst = {}, {}
+    users = {k for k, g in ctx["graphs"].items() if g.get("rows_64_65_rotation")}
+    res["only_rotated_graphs_carry_the_rotation"] = users == ROTATED
+    for gname in sorted(users):
+        rot = ctx["graphs"][gname]["rows_64_65_rotation"]
+        ic = rot["independent_check"]
+        for key in ("Q_standin_from_canonical", "Q_reviewer"):
+            d = max(cabs(csub(Q[i][j], C(*rot[key][i][j]))) / cabs(Q[i][j]) for i in range(2) for j in range(2)
+                    if cabs(Q[i][j]) > 0)
+            worst[f"{gname} {key}"] = f"{d:.1e}"
+            res[f"{gname}_{key}_equals_verifier_Q"] = d < Dec("1e-35")
+        res[f"{gname}_review_record_pinned"] = (
+            ic["name"] == dec["name"] == prov["name"] == ROTATION_RECORD and ic["sha256"] == dec["sha256"] == prov["sha256"]
+            and ic["content_sha256"] == dec["content_sha256"] == prov["content_sha256"]
+            and gname in dec["clears"] and gname in prov["clears"])
+        v = ic["verdicts"]
+        res[f"{gname}_review_verdicts"] = (v["structure"] == "PASS" and v["tables_fresh_prime"] == "PASS"
+                                           and v["values"] == "AGREE" and v["branches"] == "CONSISTENT"
+                                           and float(v["Q_vs_producer_max_rel"]) < 1e-25 and v == dec["verdicts"])
+        # sensitivity: the same words with the stand-in coefficients left on rows 64/65 unrotated
+        g = ctx["graphs"][gname]
+        c2 = dict(ctx, drop_rotation=True)
+        A, _W, _z, _u, _m = coefficients_from_words(c2, g, {})
+        vec = {r: {str(o): [str(x[0]), str(x[1])] for o, x in s.items()} for r, s in A.items()}
+        S, _, _ = contract(ctx, g, vec)
+        S0, _, _ = contract(ctx, g, g["master_coefficients"]["by_variant"]["raw|mu=m_t"])
+        rel_ = (S[0][1] - S0[0][1]) / S0[0][1]
+        worst[f"{gname} eps0 change without rotation"] = f"{rel_:+.4f}"
+        res[f"{gname}_no_rotation_effect_as_reviewed"] = f"{rel_:+.4f}" == ic["no_rotation_effect_eps0_raw_mu_mt"][gname]
+    return all(res.values()), {**res, "detail": worst}
 
 
 def check_hygiene(ctx):
@@ -622,7 +694,7 @@ def check_hygiene(ctx):
 
 def check_readme(ctx):
     t = ctx["files"]["README.md"].decode()
-    need = ["31 graphs", "D0837", "eps^-4 uncertainty raised per review addendum finding 1", "Claude Opus 5.5, independent account", "D0944", "ESTIMATE", "not a bound",
+    need = ["32 graphs", ROTATION_RECORD, "Q = M T^-1", "released after independent rotation check", "D0837", "eps^-4 uncertainty raised per review addendum finding 1", "Claude Opus 5.5, independent account", "D0944", "ESTIMATE", "not a bound",
             "python3 -B -I benchmarks/t1-family-born-values/verify.py", "binary64(173.3)", "2 Im S / [(16 pi^2)^2 m_t]"]
     miss = [x for x in need if x not in t]
     return not miss, {"missing": miss}
@@ -666,6 +738,7 @@ CHECKS = [("pins", check_pins), ("conventions", check_conventions), ("roots", ch
           ("root_assignment", check_root_assignment), ("masters", check_masters),
           ("coefficients_from_words", check_coefficients_from_words), ("values", check_values),
           ("variants", check_variants), ("bounds", check_bounds), ("noise_and_uncertainty", check_noise_and_uncertainty),
+          ("rows_64_65_rotation", check_rows_64_65_rotation),
           ("labels", check_labels), ("release_table", check_release_table), ("hygiene", check_hygiene),
           ("readme", check_readme)]
 
@@ -737,11 +810,12 @@ def controls(ctx):
         c["root_branch"] = -1
     run("n10 non-principal square-root branch", branch, check_roots)
 
-    def release_d0944(c):
+    def d0944_without_check(c):
         for e in c["table"]["graphs"]:
             if e["graph"] == "D0944":
-                e["status"] = "released"
-    run("n11 withheld D0944 marked released", release_d0944, check_release_table)
+                e.pop("release_basis", None)
+        c["table"]["decisions"]["coordinator_released"].pop("D0944", None)
+    run("n11 D0944 released without the rotation check", d0944_without_check, check_release_table)
 
     def release_d0837(c):
         for e in c["table"]["graphs"]:
@@ -768,6 +842,20 @@ def controls(ctx):
     def shift_p(c):
         c["shift_P"] = True
     run("n13 numerator P shifted by one eps order", shift_p, check_coefficients_from_words, only={g1})
+
+    def drop_rotation(c):
+        c["drop_rotation"] = True
+    run("n15 rows-64/65 rotation dropped (D0944)", drop_rotation, check_coefficients_from_words, only={"D0944"})
+
+    def transpose_rotation(c):
+        c["transpose_rotation"] = True
+    run("n15b rows-64/65 rotation transposed (D0944)", transpose_rotation, check_coefficients_from_words,
+        only={"D0944"})
+    run("n15c rows-64/65 rotation transposed (shipped and reviewer Q)", transpose_rotation, check_rows_64_65_rotation)
+
+    def d0944_rows_unrotated(c):
+        del c["graphs"]["D0944"]["rows_64_65_rotation"]
+    run("n15d D0944 rows 64/65 without the rotation record", d0944_rows_unrotated, check_root_assignment)
     return out
 
 
