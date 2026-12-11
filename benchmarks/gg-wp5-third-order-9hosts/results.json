@@ -1,0 +1,453 @@
+{
+ "all_checks_pass": true,
+ "all_controls_fail_as_required": true,
+ "checks": {
+  "bubble_relation": {
+   "compared": 192,
+   "measured": {
+    "at": [
+     "D0869",
+     "archived",
+     "mu=mt|raw",
+     "longitudinal"
+    ],
+    "coefficients": "(C_A/T_F) c_X/c with c = -2(D-2)/(D-1); gluon c_g = (6D-5)/(4(D-1)), c_L = (7D-6)/(4(D-1)); ghost c_g = 1/(4(D-1)), c_L = -(D-2)/(4(D-1))",
+    "failures": [],
+    "host_groups": {
+     "D0155": [
+      "D0155",
+      "D0267",
+      "D0549"
+     ],
+     "D0157": [
+      "D0157",
+      "D0268",
+      "D0550"
+     ],
+     "D0161": [
+      "D0161",
+      "D0273",
+      "D0563"
+     ],
+     "D0163": [
+      "D0163",
+      "D0274",
+      "D0564"
+     ],
+     "D0462": [
+      "D0352",
+      "D0462",
+      "D0830"
+     ],
+     "D0474": [
+      "D0363",
+      "D0474",
+      "D0850"
+     ],
+     "D0487": [
+      "D0377",
+      "D0487",
+      "D0869"
+     ],
+     "D0490": [
+      "D0380",
+      "D0490",
+      "D0872"
+     ],
+     "D0502": [
+      "D0391",
+      "D0502",
+      "D0892"
+     ]
+    },
+    "tolerance": 1e-11,
+    "worst": 3.0319514874577482e-12
+   },
+   "pass": true
+  },
+  "catalogue": {
+   "compared": 7,
+   "measured": {
+    "failures": [],
+    "rule": "every source path is an existing FILE of this package (dashboard generation accepts blobs only), unique ids, revision left to the dashboard steward",
+    "sources": 7
+   },
+   "pass": true
+  },
+  "central_values": {
+   "compared": 36,
+   "measured": {
+    "failures": [],
+    "graph_events": 36
+   },
+   "pass": true
+  },
+  "chart_transport": {
+   "compared": 324,
+   "measured": {
+    "at": [
+     "D0377",
+     "archived",
+     "archived|mu=mt|exp|graph"
+    ],
+    "failures": [],
+    "mu2=1_exp_worst_over_chart_part_max": 9.179935008480152e-13,
+    "mu_mt_worst_over_chart_part_max": 8.389935159981458e-07,
+    "tolerance_exp": 1e-11,
+    "tolerance_mu_mt": 1e-06
+   },
+   "pass": true
+  },
+  "hygiene": {
+   "compared": 14,
+   "measured": {
+    "files_with_private_strings": []
+   },
+   "pass": true
+  },
+  "ids_cells": {
+   "compared": 540,
+   "measured": {
+    "failures": [],
+    "released_graphs_by_cell": {
+     "gg-two_loop_born-0": 18,
+     "gg-two_loop_born-1": 9
+    },
+    "same_name_in_other_cell": [
+     "D0155",
+     "D0157",
+     "D0161",
+     "D0163",
+     "D0377",
+     "D0380",
+     "D0385",
+     "D0391",
+     "D0459",
+     "D0462",
+     "D0468",
+     "D0474",
+     "D0487",
+     "D0490",
+     "D0496",
+     "D0502",
+     "D0841",
+     "D0850"
+    ],
+    "unique_ids": 36
+   },
+   "pass": true
+  },
+  "manifest": {
+   "compared": 13,
+   "measured": {
+    "files": 13,
+    "mismatches": [],
+    "missing": [],
+    "not_in_provenance_list": [],
+    "results_json": "checked by regeneration, not by hash",
+    "unlisted": []
+   },
+   "pass": true
+  },
+  "mu_mt_allowance": {
+   "compared": 1118,
+   "measured": {
+    "at": [
+     "D0377",
+     "archived",
+     "mu=mt|exp",
+     "graph",
+     0
+    ],
+    "failures": [],
+    "max_deviation_over_M": 1.4697501171375923e-08,
+    "max_deviation_over_chart_part_max": 8.389935159981458e-07,
+    "max_raise_ratio": 3.000014172051268,
+    "mu_mt_entries": 1080,
+    "raised": 56
+   },
+   "pass": true
+  },
+  "pins": {
+   "compared": 24,
+   "measured": {
+    "chain_links": 5,
+    "listed_files": 9,
+    "mismatches": [],
+    "records": 4
+   },
+   "pass": true
+  },
+  "producer_status": {
+   "compared": 252,
+   "measured": {
+    "failures": [],
+    "near_cancellation_labels": 23
+   },
+   "pass": true
+  },
+  "readme": {
+   "compared": 114,
+   "measured": {
+    "missing": []
+   },
+   "pass": true
+  },
+  "release_labels": {
+   "compared": 297,
+   "measured": {
+    "archived_only_rows": 18,
+    "failures": [],
+    "labels": 256,
+    "release_wide_labels": 5
+   },
+   "pass": true
+  },
+  "review_rows": {
+   "compared": 218,
+   "measured": {
+    "failures": [],
+    "largest_reviewer_max_U_over_M": 0.0006390115795177547
+   },
+   "pass": true
+  },
+  "selection": {
+   "compared": 373,
+   "measured": {
+    "by_event": {
+     "archived": 27,
+     "authors1tev": 9
+    },
+    "failures": [],
+    "precision_gated_withheld": 9,
+    "released_graph_events": 36,
+    "withheld": 36
+   },
+   "pass": true
+  },
+  "structure": {
+   "compared": 432,
+   "measured": {
+    "failures": [],
+    "largest_max_U_over_M": 0.0002535262042380914,
+    "tolerance": 1e-14,
+    "worst_graph_minus_parts_over_M": 7.396859528604979e-16
+   },
+   "pass": true
+  },
+  "withheld": {
+   "compared": 27341,
+   "measured": {
+    "digest_hits": [],
+    "failures": [],
+    "masked_fields_checked": 240,
+    "numbers_scanned": 27101,
+    "withheld_digests": 9030,
+    "withheld_graph_events": 36,
+    "withheld_host_events": 12
+   },
+   "pass": true
+  }
+ },
+ "negative_controls": {
+  "account_label_in_a_file": {
+   "expected": [
+    "hygiene"
+   ],
+   "failed_checks": [
+    "hygiene"
+   ],
+   "pass": true
+  },
+  "alter_one_u": {
+   "expected": [
+    "central_values",
+    "structure"
+   ],
+   "failed_checks": [
+    "central_values",
+    "structure"
+   ],
+   "pass": true
+  },
+  "directory_in_catalogue": {
+   "expected": [
+    "catalogue"
+   ],
+   "failed_checks": [
+    "catalogue"
+   ],
+   "pass": true
+  },
+  "drop_archived_only_label": {
+   "expected": [
+    "release_labels"
+   ],
+   "failed_checks": [
+    "release_labels"
+   ],
+   "pass": true
+  },
+  "drop_near_cancellation_label": {
+   "expected": [
+    "release_labels"
+   ],
+   "failed_checks": [
+    "release_labels"
+   ],
+   "pass": true
+  },
+  "drop_numerator_disclosure": {
+   "expected": [
+    "release_labels"
+   ],
+   "failed_checks": [
+    "release_labels"
+   ],
+   "pass": true
+  },
+  "drop_one_raised_entry": {
+   "expected": [
+    "mu_mt_allowance"
+   ],
+   "failed_checks": [
+    "mu_mt_allowance"
+   ],
+   "pass": true
+  },
+  "drop_precision_gate_note": {
+   "expected": [
+    "release_labels"
+   ],
+   "failed_checks": [
+    "release_labels"
+   ],
+   "pass": true
+  },
+  "lower_one_allowance": {
+   "expected": [
+    "mu_mt_allowance"
+   ],
+   "failed_checks": [
+    "mu_mt_allowance"
+   ],
+   "pass": true
+  },
+  "lowercase_account_label_in_a_file": {
+   "expected": [
+    "hygiene"
+   ],
+   "failed_checks": [
+    "hygiene"
+   ],
+   "pass": true
+  },
+  "other_graph_value_substituted": {
+   "expected": [
+    "bubble_relation",
+    "central_values",
+    "chart_transport",
+    "mu_mt_allowance",
+    "structure"
+   ],
+   "failed_checks": [
+    "bubble_relation",
+    "central_values",
+    "chart_transport",
+    "mu_mt_allowance",
+    "structure"
+   ],
+   "pass": true
+  },
+  "quota_receipt_name_in_a_file": {
+   "expected": [
+    "hygiene"
+   ],
+   "failed_checks": [
+    "hygiene"
+   ],
+   "pass": true
+  },
+  "release_a_precision_gated_graph_event": {
+   "expected": [
+    "release_labels",
+    "selection"
+   ],
+   "failed_checks": [
+    "release_labels",
+    "selection"
+   ],
+   "pass": true
+  },
+  "ship_withheld_graph_event": {
+   "expected": [
+    "chart_transport",
+    "selection",
+    "withheld"
+   ],
+   "failed_checks": [
+    "chart_transport",
+    "selection",
+    "withheld"
+   ],
+   "pass": true
+  },
+  "swap_stable_ids": {
+   "expected": [
+    "ids_cells"
+   ],
+   "failed_checks": [
+    "ids_cells"
+   ],
+   "pass": true
+  },
+  "unmask_withheld_host_piece": {
+   "expected": [
+    "withheld"
+   ],
+   "failed_checks": [
+    "withheld"
+   ],
+   "pass": true
+  },
+  "unmask_withheld_record_entry": {
+   "expected": [
+    "withheld"
+   ],
+   "failed_checks": [
+    "withheld"
+   ],
+   "pass": true
+  },
+  "weaken_transport_label": {
+   "expected": [
+    "mu_mt_allowance",
+    "release_labels"
+   ],
+   "failed_checks": [
+    "mu_mt_allowance",
+    "release_labels"
+   ],
+   "pass": true
+  },
+  "withheld_number_in_a_file": {
+   "expected": [
+    "withheld"
+   ],
+   "failed_checks": [
+    "withheld"
+   ],
+   "pass": true
+  },
+  "wrong_cell": {
+   "expected": [
+    "ids_cells"
+   ],
+   "failed_checks": [
+    "ids_cells"
+   ],
+   "pass": true
+  }
+ },
+ "schema": "gg-wp5-third-order-9hosts/results/1"
+}

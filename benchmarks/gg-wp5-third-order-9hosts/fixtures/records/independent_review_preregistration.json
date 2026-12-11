@@ -1,0 +1,88 @@
+{
+ "schema": "gg-wp5-third-order-9hosts/record-copy/1",
+ "source_record": {
+  "role": "independent_review_preregistration",
+  "file": "W/milestones/gg-wp5-third-order-12-hosts-independent-prereg.json",
+  "sha256": "90d5d2a28c987f2c54f827f5ead0f804adb331fd4e78fa0beffbab19bd6cfb37"
+ },
+ "copy_rule": "the whole record; every string (keys included) passed through the redaction rule; numbers of withheld graph-events and host-events -> null by the mask rule; nothing else changed or removed",
+ "mask_rule": "at each of the 36 withheld graph-events: the producer's per-graph charts (values, u_abs, U_abs), M, host_piece_u, pySecDec comparison and leading-pole numbers -> null; at each of the 12 withheld host-events: the producer's host-level pySecDec comparison, auxiliary pySecDec diagnostic, grid/lambda host-piece uncertainties and leading-pole checks, and the reviewer's host-piece comparison -> null; any other number equal to a withheld value's |Re|, |Im| or modulus, or to a withheld uncertainty, M or host-piece number -> null; a withheld host-piece number quoted in a sentence -> '<withheld>'. Status strings, verdicts, reasons and dimensionless ratios (U/M, Delta/s, relative deviations) of withheld graph-events are kept: they state why the graph-event is withheld",
+ "masked_numbers": 0,
+ "redaction_rule": [
+  "a path under a private file-system root (including brace lists) -> '<private path>'",
+  "the reviewer's private working directory name -> '<review directory>'; the producer's run directory name -> '<producer directory>' (their path continuations are kept)",
+  "the name of any other directory of the campaign's private checks tree, with any path continuation -> '<private directory>'",
+  "the campaign's checks-directory prefix -> removed; any other reference into the private checks tree -> '<private checks tree>/'",
+  "a quota-receipt file name -> '<quota receipt>' (the receipt is pinned by sha256 only)",
+  "the user name -> '<user>'; the host name -> '<host>'",
+  "the two-letter account label of the earlier WP5 lane the producer cites -> 'another account' (also in key names: <label>_x -> another_account_x, x_<label>_y -> x_another_account_y; possessive -> \"another account's\"); the reviewer's label -> 'reviewer'; any other account label -> 'another account'",
+  "the at-sign -> ' at '"
+ ],
+ "record": {
+  "schema": "gg-wp5-third-order-12-hosts-independent-prereg/1",
+  "date_utc": "2026-12-11T14:25:31Z",
+  "reviewer": "Claude Opus 5.5, fresh context, review sub-agent (account label of the quota receipt)",
+  "pinned_inputs": {
+   "producer_record": {
+    "path": "W/milestones/gg-wp5-third-order-12-hosts.json",
+    "sha256": "20d97d732193da0e19c7653928139b6c010f6856fad43681b563c0562e8728f4"
+   },
+   "producer_prereg": {
+    "path": "W/milestones/gg-wp5-third-order-prereg.json",
+    "sha256": "5cff69735ee7ee599f73051488295d5a8c817e38a143b833ecf3467f0ea80023"
+   },
+   "quota_receipt": {
+    "path": "<quota receipt>",
+    "sha256": "b3c4f803b2d07019eb547ab706f2602ab624e78a585841e0c9c82077651f3e31"
+   },
+   "host_definitions": "P git object 6912e85 (an ancestor-independent commit on branch t3/gg-wp5-third-order-12-hosts; read with git show, never checked out): benchmarks/gg-wp5-box-v4/runs/export/union/U-<host>-<event>-<piece>.json (one-loop host pieces: propagators q_t, masses, powers nu_t = n_t + b_t eps, numerator N(k) = sum c (k^2)^kk prod (k.p_i)^kp_i with eps polynomials, Gram matrix). These exports are produced by the producer's pipeline (gg_crossline export) and are the same inputs as the producer's pySecDec route B; numerator independence is therefore NOT claimed by this review (disclosed limitation).",
+   "anchor": "P/benchmarks/gg-wp5-box-batch1-one-ggg (released, independently reviewed batch 1; fixtures/release-values.json.gz) for the order-<=2 regression and the host->graph assembly convention"
+  },
+  "disclosure_seen_before_filing": [
+   "producer record key structure; texts of failed_or_unmet_first (it contains producer status strings with U/M, pole-bound ratios, |c0|/M ratios and relative uncertainties of the 27 flagged graph-events; no central value), schema, preregistration, kernel, unit_tests, exponent_survey (sector order patterns), kernel_validation; per_graph key names only; content_sha256_rule text",
+   "producer pre-registration (full text; contains no value)",
+   "one union export (D0462 archived long_direct) printed in part, including numerator coefficients (inputs, not results)",
+   "released batch-1 README (public in P)",
+   "an earlier reviewer's pre-registration text and code header for a different batch (method only; none of its code, packages or numbers is used)",
+   "NOT seen: any per_graph chart value, M, u_abs, host_piece_u, host-piece central value, pySecDec value, grid_and_lambda numbers, sign-control numbers of the 12 hosts"
+  ],
+  "independent_route": {
+   "R0_integrity": "recompute sha256 of all 282 entries of files_sha256 (W/P-relative); recompute content_sha256 per the record's rule and test the documented integer-key defect hypothesis (json round-trip turns int dict keys into strings or sort_keys fails on mixed keys); privacy scan of the producer record, producer prereg and my files: absolute paths (/home, /shared, /common, /tmp, /nix), user and real names, e-mail addresses, host names, venv paths. Account labels are listed separately as scrub items.",
+   "R1_evaluator": "new std+serde_json Rust crate (code/rs, no P crate linked, no producer binary run). Host piece I = int d^Dk/(i pi^{D/2}) N(k)/prod D_t^{nu_t}. Feynman parameters (projective, U = sum x, Q = sum x_t q_t, F = Q^2 + U sum x_t (m_t^2 - q_t^2) - i0), shift k = l - Q/U, tensor reduction of l-monomials by perfect matchings, int (-l^2)^r: Gamma(r+D/2)Gamma(nu-r-D/2)/Gamma(D/2) closed form, so I = sum_r int dx delta(1-sum x) P_r(w) Gamma(nu-r-D/2)/prod Gamma(nu_t) prod x^{nu_t-1} U^{nu-D-2r} F^{D/2+r-nu}. Primary sectors (x_j = 1), iterated sector decomposition (minimal vanishing subset rule) until U and F factorize; fully analytic contour deformation z_k = t_k - i lam t_k(1-t_k) dF~/dt_k / s_F (all occurrences of t deformed incl. monomials and Jacobian, det of the complex Jacobian), log with the -i0 branch (cut on the positive imaginary axis). Endpoint subtraction by Taylor expansion AT t=0 (plus-distribution form int t^e H = sum_{m<K} H_m/(e+m+1) + int t^e [H - sum_{m<K} H_m t^m]), nested over every singular direction (orders 1..4 supported), Taylor coefficients from discrete Cauchy integrals on circles |t|=rho (M points) of the analytically continued integrand, series tail sum_{m>=K} H_m t^m below a switch point. eps-dependence by truncated eps-series arithmetic (Gamma Laurent series from zeta values), no eps-contour extraction. Quadrature: tanh-sinh (double exponential) product rule. These choices differ from the producer's gg_crossline (IBP at t=1, Taylor arithmetic, eps contour K=32, Gauss product rule with quintic map).",
+   "R1_uncertainty": "u_mine(n) = 3 x max(|I(h) - I(h/2)|, |I(lam) - I(lam')|) + 1e-12 |I| per order, h the tanh-sinh step, lam' = lam/2 (or another value if the sign check fails); Cauchy parameters (rho, M) varied once per piece-class as a diagnostic.",
+   "R2_assembly": "graph part = N0 x a_X(D) x G(eps) x chart x J_part, G = Gamma(eps)Gamma(1-eps)^2/Gamma(2-2eps), D = 4-2eps. a_X from my own derivation of the massless one-loop self-energy (Feynman gauge) split into g^{mu nu} q^2 (metric, dressed power 1+eps) and q^mu q^nu (longitudinal, power 2+eps) pieces: light quark (T_F) metric c, long -c, c = -2(D-2)/(D-1); ghost (C_A) metric 1/(4(D-1)), long (D-2)/(4(D-1)); gluon (C_A) metric (6D-5)/(4(D-1)), long -(7D-6)/(4(D-1)); ghost+gluon is transverse with (3D-2)/(2(D-1)) (checked). The sign of the long part relative to J_long and the single complex constant N0 (and the chart transports mu2=1 -> mu=mt, raw -> exp) are inferred ONLY from the released anchor hosts (D0466 archived, D0494 archived+authors1tev) and must then reproduce every anchor entry under the comparison rule; the inferred N0 must be eps-independent and identical for all anchor host-events to 1e-6 relative, else assembly UNMET (then only host-piece KV is reported).",
+   "R3_bubble_relations": "structural check on producer values (no integration): ghost and gluon parts = (C_A/T_F)(a_X/a_lq) x light-quark part as exact eps series, per chart and part, rel <= 1e-10 of the largest coefficient; chart transports exact to 1e-10.",
+   "R4_pySecDec": "optional and conditional: only if <= 5 CPU-h are spent after items 1-5, one pySecDec 1.6.6 generation of ONE isolated order-3 one-loop integral (WorkSpace 6e9 pre-set in codegen/form.set), single trial bounded to 1.0 CPU-h by a hard timeout; otherwise not attempted (stated in the record)."
+  },
+  "tests_of_my_evaluator_before_any_host": {
+   "T1": "1D/2D closed forms: int_0^1 t^{-K + a eps} P(t) (polynomial P, K = 1..4) and products, Beta-function integrals int t^{-3+a eps}(1-t)^{b eps} and int t1^{-3+..} t2^{-2+..} (1+t1)^{..}(1+t2)^{..} reduced to Beta series: max |dev| <= 1e-10 x max |coef|",
+   "T2": "one-loop analytic: massless bubble with powers (nu1, nu2) = (1,1), (2+eps,1), (3+eps,1), (4+eps,1) at timelike p^2 (needs orders up to 3 and contour/branch handling), and a rank-1/rank-2 tensor bubble checked against its exact reduction to scalar bubbles: max |dev| <= 1e-8 x max |coef|",
+   "T3": "equal-mass massive bubble B0 above threshold (contour deformation) against its closed form: <= 1e-7",
+   "rule": "any T failure blocks host evaluation until fixed; fixes are disclosed in the record"
+  },
+  "comparison_rules": {
+   "host_piece_KV": "for each host-event and piece (metric, long_direct), orders eps^-2..eps^0 (and eps^1 reported): d_n = |mine_n - prod_n| (complex), s = hypot(u_prod_piece, u_mine_n), floor f = 1e-7 x M_h (M_h = max_{n=-2..0} |mine_n|). PASS if d_n <= max(3 s, f); MARGINAL if <= max(10 s, 10 f); FAIL otherwise. Producer host-piece values are taken from the producer's G80 central-run outputs listed in its files_sha256 (sha256 re-verified).",
+   "KV_verdict": "KV PASSES if the long_direct piece of D0462 archived (the producer's pre-registered KV host) PASSes AND combined s <= 5e-4 x M_h (v5 gate precision bound); KV is reported for every host-event, and KV_all = PASS on every archived host-event of the 10 archived-ok hosts.",
+   "graph_level": "for each graph-event, chart (4), part (graph, metric, longitudinal), order eps^-4..eps^0: Delta = |prod - mine|, u_prod = producer u_abs[n], u_mine propagated linearly, s = hypot, f = 1e-7 x M_mine (max over orders of that chart and part). PASS / MARGINAL / FAIL as above; graph-event verdict = worst entry.",
+   "sign": "CONFIRMED if the graph-event passes and the flipped hypothesis (-prod vs mine) FAILS on >= 1 entry with |mine_n| > 10 s",
+   "u_audit": "u_prod UNDERSTATED for an entry if Delta > 3 s and Delta > 3 u_mine; if u_mine > u_prod for most entries, the label 'u resolution' (verbatim in the record) is attached",
+   "near_cancellation": "recompute the producer rule from producer values (per mu=mt chart and part: U/M <= 1e-3 while u0/|c0| > 1e-3); CONFIRMED if the same chart/part set results and my |c0| agrees with the producer's c0 under the PASS rule; labels copied verbatim from the producer status string"
+  },
+  "release_table_rule": {
+   "release": "producer status 'ok' (no label), graph-level PASS on every entry, sign confirmed, u_prod not understated",
+   "release-with-label": "as release, with labels: producer near-cancellation labels (verbatim); route label = producer route_label verbatim + '; longitudinal piece independently confirmed only by this review' (or '; values independently confirmed only by this review' for 'single-route (route A)'); 'u resolution' label when applicable; MARGINAL entries allowed only at orders with |mine_n| < 1e-3 M_mine",
+   "withhold": "producer status flagged (binding, whatever my values show), any FAIL, MARGINAL elsewhere, assembly or route UNMET for that graph-event, or not computed within the budget",
+   "flagged_audit": "for the producer-flagged archived hosts D0459 and D0496 (and every flagged 1 TeV host-event computed within budget) my independent values are compared and an 'upgrade_candidate' verdict (true if every entry PASSes and my own U/M <= 1e-3) is reported for the release steward / producer; the binding table keeps them withhold",
+   "priority": "integrity -> evaluator tests -> anchor -> 10 archived-ok hosts (both pieces) -> 5 authors1tev-ok hosts -> D0459, D0496 archived -> negative controls (they are cheap and run on D0462 archived whatever the order) -> other flagged 1 TeV (audit only)"
+  },
+  "negative_controls": {
+   "NC1": "flipped sign of the highest integrated subtraction term (m = K-1) in every order-3 direction: the long_direct piece of D0462 archived must FAIL the host_piece_KV rule against both my correct value and the producer",
+   "NC2": "all integrated (boundary) subtraction terms of order-3 directions dropped: must FAIL likewise",
+   "NC3": "wrong external permutation (p1 <-> p2 in propagator shifts and in the numerator k.p_i indices) for D0462 and D0155 archived: both pieces must FAIL against the producer",
+   "NC4": "ghost and gluon coefficients swapped in the assembly: must FAIL at graph level",
+   "rule": "a control that does not FAIL on a host-event is reported as non-biting; if NC1 or NC2 does not bite, the third-order kernel is not tested by this review and KV is UNMET"
+  },
+  "budget_and_conduct": "<= 10.0 CPU-h total (getrusage ledger of every run + /proc watchdog over my process session, hard stop at 9.5 CPU-h), taskset -c 0-7, <= 8 threads, 0 CHF cluster; Cargo with CARGO_TARGET_DIR under <private path> only (CARGO_BUILD_BUILD_DIR untouched); Python only as verifier/driver with -B; no file or directory deletion; no edit or git write in P (git show / cat-file reads only); no producer binary, build or pySecDec package; no board posts; no foreign jobs, no symbolica lock.",
+  "deliverable": "W/milestones/gg-wp5-third-order-12-hosts-independent.json (O_EXCL, failed_or_unmet_first first, checkout-relative paths, 0 privacy hits)"
+ }
+}

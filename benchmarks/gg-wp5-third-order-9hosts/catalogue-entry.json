@@ -1,0 +1,48 @@
+{
+ "schema": "gg-wp5-third-order-9hosts/catalogue-entry/1",
+ "note": "Source rows in the schema of dashboard/catalogue.json 'sources' for the dashboard steward to add. Every path is a FILE (dashboard generation accepts blobs only; no directory entries). 'revision' is the release commit that adds this package (recorded in the release receipt, since a file cannot name its own commit). Not applied to dashboard/ by the release steward.",
+ "sources": [
+  {
+   "id": "wp5-third-order-9hosts-readme",
+   "title": "gg WP5 third-order lane, 9 hosts (27 graphs, 36 graph-events released with label) · README",
+   "path": "benchmarks/gg-wp5-third-order-9hosts/README.md",
+   "revision": null
+  },
+  {
+   "id": "wp5-third-order-9hosts-table",
+   "title": "gg WP5 third-order · release table: rows keyed by stable_id|cell|event, the reviewer's binding labels verbatim (redacted), archived-only, transport and release-wide labels; 36 withheld rows (no value)",
+   "path": "benchmarks/gg-wp5-third-order-9hosts/fixtures/release-table.json.gz",
+   "revision": null
+  },
+  {
+   "id": "wp5-third-order-9hosts-values",
+   "title": "gg WP5 third-order · release values: the producer's per-graph entries (36 graph-events)",
+   "path": "benchmarks/gg-wp5-third-order-9hosts/fixtures/release-values.json.gz",
+   "revision": null
+  },
+  {
+   "id": "wp5-third-order-9hosts-transport",
+   "title": "gg WP5 third-order · mu=mt transport audit: deviation, u_producer and allowance_supported per mu=mt entry; 56 raised entries",
+   "path": "benchmarks/gg-wp5-third-order-9hosts/fixtures/mu-mt-transport-audit.json.gz",
+   "revision": null
+  },
+  {
+   "id": "wp5-third-order-9hosts-graphs",
+   "title": "gg WP5 third-order · graphs keyed by stable_id|cell: dashboard row at the parent, released and withheld events, labels by event, dashboard move",
+   "path": "benchmarks/gg-wp5-third-order-9hosts/fixtures/graphs.json.gz",
+   "revision": null
+  },
+  {
+   "id": "wp5-third-order-9hosts-results",
+   "title": "gg WP5 third-order · verifier record: checks and negative controls",
+   "path": "benchmarks/gg-wp5-third-order-9hosts/results.json",
+   "revision": null
+  },
+  {
+   "id": "wp5-third-order-9hosts-verify",
+   "title": "gg WP5 third-order · standard-library verifier",
+   "path": "benchmarks/gg-wp5-third-order-9hosts/verify.py",
+   "revision": null
+  }
+ ]
+}

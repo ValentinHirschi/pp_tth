@@ -1,0 +1,102 @@
+{
+ "schema": "gg-wp5-third-order-9hosts/record-copy/1",
+ "source_record": {
+  "role": "producer_preregistration",
+  "file": "W/milestones/gg-wp5-third-order-prereg.json",
+  "sha256": "5cff69735ee7ee599f73051488295d5a8c817e38a143b833ecf3467f0ea80023"
+ },
+ "copy_rule": "the whole record; every string (keys included) passed through the redaction rule; numbers of withheld graph-events and host-events -> null by the mask rule; nothing else changed or removed",
+ "mask_rule": "at each of the 36 withheld graph-events: the producer's per-graph charts (values, u_abs, U_abs), M, host_piece_u, pySecDec comparison and leading-pole numbers -> null; at each of the 12 withheld host-events: the producer's host-level pySecDec comparison, auxiliary pySecDec diagnostic, grid/lambda host-piece uncertainties and leading-pole checks, and the reviewer's host-piece comparison -> null; any other number equal to a withheld value's |Re|, |Im| or modulus, or to a withheld uncertainty, M or host-piece number -> null; a withheld host-piece number quoted in a sentence -> '<withheld>'. Status strings, verdicts, reasons and dimensionless ratios (U/M, Delta/s, relative deviations) of withheld graph-events are kept: they state why the graph-event is withheld",
+ "masked_numbers": 0,
+ "redaction_rule": [
+  "a path under a private file-system root (including brace lists) -> '<private path>'",
+  "the reviewer's private working directory name -> '<review directory>'; the producer's run directory name -> '<producer directory>' (their path continuations are kept)",
+  "the name of any other directory of the campaign's private checks tree, with any path continuation -> '<private directory>'",
+  "the campaign's checks-directory prefix -> removed; any other reference into the private checks tree -> '<private checks tree>/'",
+  "a quota-receipt file name -> '<quota receipt>' (the receipt is pinned by sha256 only)",
+  "the user name -> '<user>'; the host name -> '<host>'",
+  "the two-letter account label of the earlier WP5 lane the producer cites -> 'another account' (also in key names: <label>_x -> another_account_x, x_<label>_y -> x_another_account_y; possessive -> \"another account's\"); the reviewer's label -> 'reviewer'; any other account label -> 'another account'",
+  "the at-sign -> ' at '"
+ ],
+ "record": {
+  "schema": "gg-wp5-third-order-prereg/1",
+  "date_utc": "2026-12-11T11:05Z",
+  "scope": "the 12 WP5 gg box hosts route A (gg_crossline d8506d9, second order) could not integrate: X3e34784514 (D0462 D0474 D0490 D0502), X9e7ebc6e72 (D0459 D0468 D0487 D0496), Xf4a1339106 (D0155 D0157 D0161 D0163); 36 graphs (light-quark loop host + ghost-loop and gluon-loop partners via the WP5 relations), events archived (500 GeV) and authors1tev (1 TeV): 72 graph-events. No overlap with the 16 hosts of the WP5 v5 lane.",
+  "conventions": "WP5 v5 (benchmarks/gg-wp5-box-v5/runs/amendment-v5-preregistration.json, sha256 48a7266d...; record W/milestones/gg-wp5-box-production-batch1.json sha256 79ece557..., addendum r3 sha256 e587f131...): same charts (mu2=1|exp, mu2=1|raw, mu=mt|exp, mu=mt|raw), parts (graph, metric, longitudinal), orders eps^-4..eps^0, host-piece norm over eps^-2..eps^0, graph norm M, per-chart absolute uncertainties, status values and route labels, computed with the unchanged v5 verifier library (benchmarks/gg-wp5-box-v5/v5lib.py, v4lib.py).",
+  "written_before": "any production integration. Done before writing (all disclosed in the record): exponent survey of the 12 hosts (every host needs order exactly 3, only in long_direct: one [3,0,0] and two [3,2,0] sectors; metric order <= 1); unit tests; regression D0466 archived npts 24 K16 (default path bit-identical to the d8506d9 production binary, 374/374 numbers; forced general path within 4.6e-13); timing runs T24 (D0462, D0459, D0155 archived, npts 24, K16; values not inspected); negative-control smoke runs at npts 8 (D0462 archived: deviations O(1) seen). No npts >= 64 run of any of the 12 hosts exists in this lane; another account's pySecDec metric results for X3e34784514 have not been read.",
+  "kernel": {
+   "code": "branch t3/gg-wp5-third-order-12-hosts from 6912e85; commits eb37fa3 (k-th order integration by parts, TN Taylor arithmetic, tests) and 59dbb4d (--neg-control, glue)",
+   "binary": "gg_crossline built from 59dbb4d sources, sha256 888248d35dd37dea4c0e6cef1850602d3c6d1d7331803cee1238bc2fa0e53fd8 (frozen copy outside the repository)",
+   "method": "sectors with an endpoint t^(-k + B eps), k >= 3: k-th order integration by parts in every singular direction, int t^e H = sum_{m<k} (-1)^m H^(m)(1)/prod_{i<=m+1}(e+i) + (-1)^k int t^(e+k) H^(k) / prod_{i<=k}(e+i), derivatives exact (truncated Taylor arithmetic through the deformed integrand). --general-ibp 1 uses the same path for every sector with a singular direction (orders 1, 2 too).",
+   "production_path": "--general-ibp 1 --max-order 3 for every route-A run of this lane (cost about half of the second-order path at equal npts; agreement with the second-order path on D0466 at npts 24: host pieces <= 1.4e-13, graph values <= 4.6e-13 relative)"
+  },
+  "route_A_protocol": {
+   "command": "gg_crossline graph --methods A-direct --rho 0.12 --hnpts 64 --lo -4 --hi 0 --k 32 --general-ibp 1 --max-order 3 --relation-ids ghost=..,gluon=.. (Gauss product rule, quintic map), single-threaded processes pinned with taskset",
+   "lambda": {
+    "one three-gluon vertex (X3e34784514, X9e7ebc6e72)": {
+     "lambda_c": 3,
+     "lambda_alt": 2
+    },
+    "two three-gluon vertices (Xf4a1339106)": {
+     "lambda_c": 5,
+     "lambda_alt": 8
+    }
+   },
+   "K": "32 for both classes (the v5 per-class K check failed for both classes)",
+   "runs_per_host_event": "G80 = npts 80, G64 = npts 64, both at lambda_c (core); G64alt = npts 64 at lambda_alt for the pilot hosts (always) and for the other hosts only if the budget gate allows it for all of them (all-or-nothing)",
+   "central_value": "G80(lambda_c)",
+   "e_res": "|G80 - G64|",
+   "e_lambda": "|G64 - G64alt|",
+   "u": "max(e_res, e_lambda) where G64alt exists (v5lib.uncertainties); otherwise rho_fam x e_res with rho_fam = max(rho_class_v5 (6.819 one-ggg, 7.661 two-ggg), v5lib.rho_class at the family's pilot host, max over both events) — the family pilot ratios are computed from the pilot runs and fixed before any non-pilot host is evaluated"
+  },
+  "pilot": {
+   "hosts": {
+    "X3e34784514": "D0462",
+    "X9e7ebc6e72": "D0459",
+    "Xf4a1339106": "D0155"
+   },
+   "events": [
+    "archived",
+    "authors1tev"
+   ],
+   "route_A": "G80, G64, G64alt at both events",
+   "route_B": "pySecDec metric union package of each pilot host at both events; pySecDec long_direct union package of D0462 at both events (CPU cap below)",
+   "authors1tev_inspection": "per pilot host: e_res and e_lambda of each piece at 1 TeV are reported; if the long piece has e_res > 1e-3 (host-piece norm), the contour face scan (gg_crossline faces, lambda_c, ngrid 81) is run for that host at authors1tev to separate a contour problem (zero of F~ on a face where the deformation vanishes) from slow grid convergence; reported as a diagnosis, never as a pass"
+  },
+  "route_B_protocol": {
+   "pySecDec": "1.6.6 (<private path>), thin drivers benchmarks/gg-wp5-box-integration/psd_gen.py, psd_int.py (unchanged, this worktree), run with python -B; union exports benchmarks/gg-wp5-box-v4/runs/export/union/U-HOST-EVENT-PIECE.json (committed in 6912e85, sha256 listed in the record); package generated from the archived export, integrated at both events; QMC korobov3, epsrel 1e-5, maxeval 5e7, 4 threads; phase as v5 (v4lib.psd_series)",
+   "retry": "if an integration aborts, exactly one retry with deformation_parameters_maximum 0.1; if that also fails the piece is single-route at that event (stated in failed_or_unmet_first)",
+   "long_direct_cap": "D0462 long_direct: generation + compilation + both integrations capped at 6000 CPU-s together (getrusage); a stage that would exceed the cap is stopped and the long_direct second route recorded as not obtained",
+   "comparison": "v5lib.compare_psd: d = |G80 - V_psd| in the host-piece norm (eps^-2..eps^0, normalised by G80), agree if d <= 3 sqrt(u_piece^2 + e_psd^2)",
+   "another_account_results": "another account's pySecDec metric results for X3e34784514 may be read only after this lane's own pySecDec results exist, as an auxiliary diagnostic (reported separately, never used for a value or status)"
+  },
+  "kernel_validation": {
+   "KV": "D0462 long_direct at archived: route A G80 (third-order sectors included) vs this lane's pySecDec long_direct: pass if d <= 3 x combined AND combined <= 5e-4 (the v5 gate precision bound). KV fail -> production stops after the pilot, interim record, report. KV not obtained (cap) -> production may continue; every long part single-route, stated first in the record",
+   "KV_1TeV": "the same comparison at authors1tev is reported (agreement required for the 1 TeV status of D0462, not for continuing)"
+  },
+  "sign_controls": {
+   "variants": "orig (native-five), rev (every gluon edge reversed), perm (edge list reversed) — the WP5 production sign routes (benchmarks/gg-wp5-box-production/runs/sign); perm also changes the t-parametrisation of the order-3 sectors, so it doubles as an internal cross-check of the new kernel",
+   "settings": "archived, K16, npts 24, hnpts 24, lambda_c, --general-ibp 1",
+   "pass": "max over bubbles, charts, parts and orders of |orig - variant| / max coefficient per (bubble, chart, part) <= 0.05 for rev and for perm (v5 rule)",
+   "escalation": "if a host fails, orig and the failing variant are rerun once at npts 48 (same other settings); pass at escalation if the deviation is <= 0.05 there; such a host is labelled 'sign control passed at npts 48 (failed at npts 24: x)'. Fail at escalation -> 'sign control failed' (flag)",
+   "negative_control": "deliberate wrong input that MUST fail: route variant negctl (benchmarks/gg-wp5-third-order/make_negctl_routes.py: one internal gluon edge at a three-gluon vertex reversed WITHOUT negating its momentum coefficients), same settings, for every host that gets a sign control; it must give deviation > 0.05. If it passes for any host, the sign control is considered powerless and every graph-event of this lane carries 'sign control inconclusive' (flag)",
+   "kernel_negative_control": "D0462 archived, npts 24, K16, lambda 3, --neg-control drop-integrated (the boundary terms of the integration by parts dropped): the long host piece must deviate from orig by > 0.05 (host-piece norm); if not, the third-order boundary terms are not tested by the checks above and this is stated first in the record"
+  },
+  "leading_pole_checks": {
+   "LP1_structural": "in G80, for both host pieces: |c_-4| and |c_-3| <= 1e-9 x max_n |c_n|; for every graph, chart and part: |c_-4| <= 1e-9 x M. Violation -> flag 'leading-pole structure violated'",
+   "LP2_pole_bound": "v5 pole bound: in each mu2=1 chart, part graph: max over eps^-4..eps^-1 of u <= 1e-3 x max |pole| (flag otherwise)",
+   "LP3_cross_route": "the host-metric eps^-2 coefficient enters the pySecDec comparison (eps^-2..eps^0)",
+   "LP4_info": "whether the host long eps^-2 coefficient vanishes (as for the one-three-gluon-vertex hosts of the v5 lane, <= 1e-11) is reported per host-event, no pass/fail"
+  },
+  "graph_status": "v5 unchanged (v5lib.graph_entry, graph_status): status bound max U/M <= 1e-3; pole bound; every pySecDec comparison of the host-event agrees; sign control passes; near-cancellation label for mu=mt charts; plus LP1. Values: ok | ok, labelled near-cancellation | flagged: reasons (values kept). Route labels: 'two-route' (metric and long pySecDec agree), 'metric two-route, longitudinal single-route (route A)', 'single-route (route A)'",
+  "budget_gate": {
+   "cap": "12 CPU-h for this lane in total: getrusage ledger W/<producer directory>/ledger/cpu-ledger.jsonl, including builds (dependency build 6804 CPU-s already in it), tests, regression, pySecDec and verifiers' subprocesses; spent when writing: 8535 CPU-s (2.37 CPU-h)",
+   "projection": "after the pilot (route A, sign controls of the pilot hosts, pySecDec metric of the pilot hosts and D0462 long_direct): ledger total + for the 9 other hosts route-A G80 + G64 at both events (measured pilot mean per class and npts) + their sign controls (measured pilot mean) + their pySecDec metric packages (measured pilot mean per package) + 0.25 CPU-h reserve for verifiers/records",
+   "rule": "projection <= 12 CPU-h -> all 12 hosts (then G64alt for the 9 other hosts only if the projection including them is also <= 12 CPU-h; otherwise rho_fam). projection > 12 CPU-h -> finish family X3e34784514 only (D0474, D0490, D0502: G80, G64, sign controls, pySecDec metric), write the interim record W/milestones/gg-wp5-third-order-12-hosts.json with measured costs and options, stop and report",
+   "order_after_gate": "X3e34784514 first, then X9e7ebc6e72, then Xf4a1339106; route A before pySecDec metric before G64alt",
+   "running_check": "the projection is recomputed before each new family; if the ledger total plus the remaining queue would exceed 12 CPU-h, queued work is not started and the record states what was not done"
+  },
+  "limits": "<= 12 cores in total (route A on cores 300-307, pySecDec on 308-311), RAYON/OMP threads set; no cluster; CARGO_TARGET_DIR <private path> only; Python only as pySecDec driver, verifier and record writer (python -B); quota probe every 10 min (PAUSE flag stops new jobs)",
+  "records": "W/milestones/gg-wp5-third-order-12-hosts.json (O_EXCL): failed_or_unmet_first first, per-graph values with per-chart absolute uncertainties at both events, route labels, sign controls, leading-pole checks, pySecDec comparisons, exact rusage CPU, commits, file sha256 manifest, content sha256"
+ }
+}
