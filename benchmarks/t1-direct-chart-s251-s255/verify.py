@@ -75,15 +75,16 @@ README_STATEMENTS = ["GAUGE-DEPENDENT SUBSET", "not the released D0948", RELEASE
                      "half a unit in the last printed place", "40 significant digits", "Q = M T^-1",
                      "coordinator", "post hoc", "coarse-fit artifact", "not re-derived", "fresh-prime",
                      "1136808", "N3", "6e-27", "python3 -B -I verify.py"]
-_U = "vhir" + "schi"
-_HOST = "itph" + "lies"
 _L = "|".join(a + a for a in "CJOQLHAEPFGNIKBMD")
 _ROOTS = "|".join("/" + x + "/" for x in ("sha" + "red", "ho" + "me", "com" + "mon", "t" + "mp")) + "|~" + "/"
 _WORDS = "|".join(("claude-" + "account", "native-" + "campaign", "chec" + "ks/", "quota-" + "check"))
-PRIV_RE = re.compile((_ROOTS + "|" + _U + "|" + _HOST + "|" + _WORDS + r"|(?<![A-Za-z0-9])(" + _L + "|" + "Ne" + "on" +
+PRIV_RE = re.compile((_ROOTS + "|" + _WORDS + r"|(?<![A-Za-z0-9])(" + _L + "|" + "Ne" + "on" +
                       r")(?![A-Za-z0-9])|(?<![A-Za-z0-9])(hh|mm|ll)(?=[_|])|(?<=[_|])(hh|mm|ll)(?![A-Za-z0-9])|\"(hh|mm|ll)\"|"
                       r"\x40[A-Za-z]").encode())
 SUFFIX_RE = re.compile(rb"-([A-Za-z0-9]{8})\b")
+# the user and host names are matched by sha256 of 8-letter words so that neither appears in this file
+NAME_SHA = {"c1122c588e9dfb7bbf72185c2c46ef2215a6c7a94c490e7b3f6b177acb9abedc", "f14cf9b862c9f0dc4f85d607dd0c97b3a987fe1e6b217167344a92f71852c1f0"}
+WORD8_RE = re.compile(rb"[a-z]{8}")
 
 
 # ============================================================================================ helpers
@@ -93,6 +94,8 @@ def sha(b):
 
 def private(b):
     if PRIV_RE.search(b):
+        return True
+    if any(hashlib.sha256(w).hexdigest() in NAME_SHA for w in set(WORD8_RE.findall(b.lower()))):
         return True
     return any(re.search(rb"[a-z]", m) and re.search(rb"[A-Z]", m) and re.search(rb"[0-9]", m) for m in SUFFIX_RE.findall(b))
 

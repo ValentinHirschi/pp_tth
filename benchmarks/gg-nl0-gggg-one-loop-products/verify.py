@@ -46,9 +46,12 @@ README_STATEMENTS = ["576/576", "R1", "approved", "Q2", "P6", "pySecDec", "float
                      "ε¹ is not delivered", "python3 -B -I verify.py", "Claude Opus 5.5", "claude-opus-5-5", "partial-with-label",
                      "release with label", "archived 500 GeV", "1 TeV", "structural zeros", "6.8e-16", "3.7e-14"]
 _L = "|".join(a + a for a in "CJOQLHAEPFGNIKBMD")
-PRIV_RE = re.compile(("/sh" + "ared/|/ho" + "me/|/com" + "mon/|/t" + "mp/|~" + "/|vhir" + "schi|claude-acc" + "ount|native-camp" + "aign|"
+PRIV_RE = re.compile(("/sh" + "ared/|/ho" + "me/|/com" + "mon/|/t" + "mp/|~" + "/|claude-acc" + "ount|native-camp" + "aign|"
                       "chec" + "ks/|wck" + "ey|licen[cs]e.?key|(?<![A-Za-z0-9])(" + _L + "|Ne" + "on)(?![A-Za-z0-9])|\\x40[A-Za-z]").encode())
 SUFFIX_RE = re.compile(rb"-([A-Za-z0-9]{8})\b")
+# the user and host names are matched by sha256 of 8-letter words so that neither appears in this file
+NAME_SHA = {"c1122c588e9dfb7bbf72185c2c46ef2215a6c7a94c490e7b3f6b177acb9abedc", "f14cf9b862c9f0dc4f85d607dd0c97b3a987fe1e6b217167344a92f71852c1f0"}
+WORD8_RE = re.compile(rb"[a-z]{8}")
 
 
 def sha(b):
@@ -57,6 +60,8 @@ def sha(b):
 
 def private(b):
     if PRIV_RE.search(b):
+        return True
+    if any(hashlib.sha256(w).hexdigest() in NAME_SHA for w in set(WORD8_RE.findall(b.lower()))):
         return True
     return any(re.search(rb"[a-z]", m) and re.search(rb"[A-Z]", m) and re.search(rb"[0-9]", m) for m in SUFFIX_RE.findall(b))
 
