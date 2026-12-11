@@ -1,0 +1,572 @@
+{
+ "all_checks_pass": true,
+ "all_controls_fail_as_required": true,
+ "checks": {
+  "agreement": {
+   "compared": 960,
+   "measured": {
+    "failures": [],
+    "rule": "|delta| <= sqrt(allowance_supported^2 + u_reviewer^2) + 1e-14 x graph scale (structural zeros: |shipped| <= max(allowance_supported, f, 1e-20))",
+    "selection_a_top_current_11": {
+     "entries": 80,
+     "gross": 0,
+     "pass": 80,
+     "understated": 0,
+     "untestable": 0
+    },
+    "summary": {
+     "adequate": 778,
+     "entries": 880,
+     "fail": 0,
+     "gross": 0,
+     "pass": 880,
+     "understated": 0,
+     "untestable": 102
+    },
+    "worst_delta_over_pass_bound": {
+     "cell": "archived_mu_mt|exp|eps^-1|2Re",
+     "name": "D716",
+     "ratio": 0.7966946808676733
+    }
+   },
+   "pass": true
+  },
+  "allowance_floor": {
+   "compared": 880,
+   "measured": {
+    "failures": [],
+    "floor_coefficient": 3e-13,
+    "raised_per_graph": {
+     "D335": 0,
+     "D356": 80,
+     "D372": 80,
+     "D613": 48,
+     "D621": 48,
+     "D636": 77,
+     "D649": 77,
+     "D683": 0,
+     "D700": 0,
+     "D716": 0,
+     "D722": 0
+    },
+    "raised_total": 410,
+    "review_failed_or_understated_entries_raised": 30,
+    "rule": "max(shipped_allowance, 3e-13 x S) for every eps^-4..eps^0 [2Re, 2Im] entry of the six graphs D356, D372, D613, D621, D636, D649; = shipped_allowance for D335, D683, D700, D716, D722"
+   },
+   "pass": true
+  },
+  "base_pins": {
+   "compared": 17,
+   "measured": {
+    "base_package": "benchmarks/qqbar-heavy-bubble-chains",
+    "failures": [],
+    "files": 17,
+    "last_commit_touching_package": "6143811efc080dd8d8d60ea01ec9de5a262ca458",
+    "package_tree": "543e6ed3fd36adb820393e474d7eca5894545cc1"
+   },
+   "pass": true
+  },
+  "catalogue": {
+   "compared": 8,
+   "measured": {
+    "failures": [],
+    "rule": "every source path is an existing FILE of this package (dashboard generation accepts blobs only), unique ids, revision left to the dashboard steward",
+    "sources": 8
+   },
+   "pass": true
+  },
+  "central_values": {
+   "compared": 1048,
+   "measured": {
+    "central_value_changes": 0,
+    "failures": [],
+    "floor_table_blocks": 88,
+    "per_graph_entries": 880,
+    "selection_entries": 80
+   },
+   "pass": true
+  },
+  "disclosures": {
+   "compared": 880,
+   "measured": {
+    "D613_D621_eps0_max_u_over_shipped_allowance": 0.23072479003469776,
+    "W3_max_other_graphs": 3.721902236102907e-11,
+    "W3_target_rel": 1e-09,
+    "W3_unmet": {
+     "D613": 2.9187698160174787e-08,
+     "D621": 3.1855811525631676e-08
+    },
+    "failures": [],
+    "nonzero_entries_u_reviewer_gt_shipped_allowance": 361,
+    "untestable_vs_shipped_allowance": 122
+   },
+   "pass": true
+  },
+  "hygiene": {
+   "compared": 12,
+   "measured": {
+    "files_with_private_strings": []
+   },
+   "pass": true
+  },
+  "ids_cells": {
+   "compared": 11,
+   "measured": {
+    "failures": [],
+    "graphs": [
+     {
+      "cell": "qqbar-two_loop_born-0",
+      "display_name": "D335",
+      "stable_id": "84760f20f1ca04d6d8216c8a6b457115"
+     },
+     {
+      "cell": "qqbar-two_loop_born-0",
+      "display_name": "D356",
+      "stable_id": "f5b3e91957441d4c4cd7e404563b395b"
+     },
+     {
+      "cell": "qqbar-two_loop_born-0",
+      "display_name": "D372",
+      "stable_id": "5253d51ba6efa4f4ee5e63c2385e7d03"
+     },
+     {
+      "cell": "qqbar-two_loop_born-0",
+      "display_name": "D613",
+      "stable_id": "5f88176a41c17e6d9a73379400ade584"
+     },
+     {
+      "cell": "qqbar-two_loop_born-0",
+      "display_name": "D621",
+      "stable_id": "88285233738cad1d2cb1765d03069a04"
+     },
+     {
+      "cell": "qqbar-two_loop_born-0",
+      "display_name": "D636",
+      "stable_id": "3bc144630d3121c95782c4adce204044"
+     },
+     {
+      "cell": "qqbar-two_loop_born-0",
+      "display_name": "D649",
+      "stable_id": "7bb8aa3fdba9a4d5c3670de0568283d8"
+     },
+     {
+      "cell": "qqbar-two_loop_born-0",
+      "display_name": "D683",
+      "stable_id": "3b33824367b376ff4e3457c95a0ad82e"
+     },
+     {
+      "cell": "qqbar-two_loop_born-0",
+      "display_name": "D700",
+      "stable_id": "9d147ab484b81abb21bf1e4a129be06a"
+     },
+     {
+      "cell": "qqbar-two_loop_born-0",
+      "display_name": "D716",
+      "stable_id": "c04e93587199ec711da7158946bd9bf8"
+     },
+     {
+      "cell": "qqbar-two_loop_born-0",
+      "display_name": "D722",
+      "stable_id": "6fc5e23075444865a69669d93ba997b0"
+     }
+    ],
+    "key": "stable_id|qqbar-two_loop_born-0"
+   },
+   "pass": true
+  },
+  "manifest": {
+   "compared": 11,
+   "measured": {
+    "files": 11,
+    "mismatches": [],
+    "missing": [],
+    "not_in_provenance_list": [],
+    "results_json": "checked by regeneration, not by hash",
+    "unlisted": []
+   },
+   "pass": true
+  },
+  "pins": {
+   "compared": 13,
+   "measured": {
+    "failures": [],
+    "record_sha256": "12c36b86e047020f4482986ff51d8b01677d94634e0f0307a9d7e7a80af1c4da",
+    "verbatim_copies": [
+     "fixtures/review-comparison.json.gz",
+     "fixtures/review-internal-checks.json.gz",
+     "fixtures/review-negative-controls.json.gz"
+    ]
+   },
+   "pass": true
+  },
+  "readme": {
+   "compared": 54,
+   "measured": {
+    "missing": []
+   },
+   "pass": true
+  },
+  "review_reproduced": {
+   "compared": 960,
+   "measured": {
+    "fail_per_graph": {
+     "D356": 2,
+     "D372": 1,
+     "D613": 2,
+     "D621": 2,
+     "D636": 5,
+     "D649": 6
+    },
+    "failures": [],
+    "graphs_with_failed_or_understated_entries": [
+     "D356",
+     "D372",
+     "D613",
+     "D621",
+     "D636",
+     "D649"
+    ],
+    "selection_summary": {
+     "entries": 80,
+     "gross": 0,
+     "pass": 80,
+     "understated": 0,
+     "untestable": 0
+    },
+    "summary": {
+     "adequate": 746,
+     "entries": 880,
+     "fail": 18,
+     "gross": 0,
+     "pass": 862,
+     "understated": 12,
+     "untestable": 122
+    }
+   },
+   "pass": true
+  },
+  "verdict": {
+   "compared": 11,
+   "measured": {
+    "complete_as_released": [
+     "D335",
+     "D683",
+     "D700",
+     "D716",
+     "D722"
+    ],
+    "conditions": {
+     "1_allowance_floor": "fixtures/allowance-floor.json.gz (checks allowance_floor, agreement)",
+     "2_public_documentation": "README.md, fixtures/review-*.json*, fixtures/blind-values.json.gz"
+    },
+    "dashboard_moves": [
+     {
+      "cell": "qqbar-two_loop_born-0",
+      "display_name": "D335",
+      "from": "partial",
+      "stable_id": "84760f20f1ca04d6d8216c8a6b457115",
+      "to": "complete (release with label)"
+     },
+     {
+      "cell": "qqbar-two_loop_born-0",
+      "display_name": "D356",
+      "from": "partial",
+      "stable_id": "f5b3e91957441d4c4cd7e404563b395b",
+      "to": "complete (release with label)"
+     },
+     {
+      "cell": "qqbar-two_loop_born-0",
+      "display_name": "D372",
+      "from": "partial",
+      "stable_id": "5253d51ba6efa4f4ee5e63c2385e7d03",
+      "to": "complete (release with label)"
+     },
+     {
+      "cell": "qqbar-two_loop_born-0",
+      "display_name": "D613",
+      "from": "partial",
+      "stable_id": "5f88176a41c17e6d9a73379400ade584",
+      "to": "complete (release with label)"
+     },
+     {
+      "cell": "qqbar-two_loop_born-0",
+      "display_name": "D621",
+      "from": "partial",
+      "stable_id": "88285233738cad1d2cb1765d03069a04",
+      "to": "complete (release with label)"
+     },
+     {
+      "cell": "qqbar-two_loop_born-0",
+      "display_name": "D636",
+      "from": "partial",
+      "stable_id": "3bc144630d3121c95782c4adce204044",
+      "to": "complete (release with label)"
+     },
+     {
+      "cell": "qqbar-two_loop_born-0",
+      "display_name": "D649",
+      "from": "partial",
+      "stable_id": "7bb8aa3fdba9a4d5c3670de0568283d8",
+      "to": "complete (release with label)"
+     },
+     {
+      "cell": "qqbar-two_loop_born-0",
+      "display_name": "D683",
+      "from": "partial",
+      "stable_id": "3b33824367b376ff4e3457c95a0ad82e",
+      "to": "complete (release with label)"
+     },
+     {
+      "cell": "qqbar-two_loop_born-0",
+      "display_name": "D700",
+      "from": "partial",
+      "stable_id": "9d147ab484b81abb21bf1e4a129be06a",
+      "to": "complete (release with label)"
+     },
+     {
+      "cell": "qqbar-two_loop_born-0",
+      "display_name": "D716",
+      "from": "partial",
+      "stable_id": "c04e93587199ec711da7158946bd9bf8",
+      "to": "complete (release with label)"
+     },
+     {
+      "cell": "qqbar-two_loop_born-0",
+      "display_name": "D722",
+      "from": "partial",
+      "stable_id": "6fc5e23075444865a69669d93ba997b0",
+      "to": "complete (release with label)"
+     }
+    ],
+    "failures": [],
+    "release_patch_required": [
+     "D356",
+     "D372",
+     "D613",
+     "D621",
+     "D636",
+     "D649"
+    ]
+   },
+   "pass": true
+  },
+  "withheld": {
+   "compared": 368,
+   "measured": {
+    "failures": [],
+    "null_eps1_arrays": 368,
+    "rule": "eps^1 of the 11 class (a) graphs and of every selection containing them is withheld by the public release; the reviewer's eps^1 numbers are null in the blind-table copy"
+   },
+   "pass": true
+  }
+ },
+ "negative_controls": {
+  "account_label_in_a_file": {
+   "expected": [
+    "hygiene"
+   ],
+   "failed_checks": [
+    "hygiene"
+   ],
+   "pass": true
+  },
+  "base_class_a_central_value_changed": {
+   "expected": [
+    "agreement",
+    "base_pins",
+    "central_values",
+    "review_reproduced"
+   ],
+   "failed_checks": [
+    "agreement",
+    "base_pins",
+    "central_values",
+    "review_reproduced"
+   ],
+   "pass": true
+  },
+  "base_class_b_value_changed": {
+   "expected": [
+    "base_pins"
+   ],
+   "failed_checks": [
+    "base_pins"
+   ],
+   "pass": true
+  },
+  "base_selection_allowance_changed": {
+   "expected": [
+    "base_pins",
+    "central_values",
+    "review_reproduced"
+   ],
+   "failed_checks": [
+    "base_pins",
+    "central_values",
+    "review_reproduced"
+   ],
+   "pass": true
+  },
+  "blind_value_tampered": {
+   "expected": [
+    "agreement",
+    "pins",
+    "review_reproduced"
+   ],
+   "failed_checks": [
+    "agreement",
+    "pins",
+    "review_reproduced"
+   ],
+   "pass": true
+  },
+  "directory_in_catalogue": {
+   "expected": [
+    "catalogue"
+   ],
+   "failed_checks": [
+    "catalogue"
+   ],
+   "pass": true
+  },
+  "drop_a_graph": {
+   "expected": [
+    "agreement",
+    "allowance_floor",
+    "central_values",
+    "ids_cells",
+    "pins"
+   ],
+   "failed_checks": [
+    "agreement",
+    "allowance_floor",
+    "central_values",
+    "ids_cells",
+    "pins"
+   ],
+   "pass": true
+  },
+  "drop_untestable_disclosure": {
+   "expected": [
+    "readme"
+   ],
+   "failed_checks": [
+    "readme"
+   ],
+   "pass": true
+  },
+  "eps1_unmasked": {
+   "expected": [
+    "pins",
+    "withheld"
+   ],
+   "failed_checks": [
+    "pins",
+    "withheld"
+   ],
+   "pass": true
+  },
+  "floor_on_a_graph_not_patched": {
+   "expected": [
+    "allowance_floor",
+    "pins"
+   ],
+   "failed_checks": [
+    "allowance_floor",
+    "pins"
+   ],
+   "pass": true
+  },
+  "halve_the_floor_coefficient": {
+   "expected": [
+    "agreement",
+    "allowance_floor",
+    "pins"
+   ],
+   "failed_checks": [
+    "agreement",
+    "allowance_floor",
+    "pins"
+   ],
+   "pass": true
+  },
+  "lowercase_account_label_in_a_file": {
+   "expected": [
+    "hygiene"
+   ],
+   "failed_checks": [
+    "hygiene"
+   ],
+   "pass": true
+  },
+  "private_path_in_a_file": {
+   "expected": [
+    "hygiene"
+   ],
+   "failed_checks": [
+    "hygiene"
+   ],
+   "pass": true
+  },
+  "quota_receipt_name_in_a_file": {
+   "expected": [
+    "hygiene"
+   ],
+   "failed_checks": [
+    "hygiene"
+   ],
+   "pass": true
+  },
+  "swap_stable_ids": {
+   "expected": [
+    "central_values",
+    "ids_cells",
+    "pins"
+   ],
+   "failed_checks": [
+    "central_values",
+    "ids_cells",
+    "pins"
+   ],
+   "pass": true
+  },
+  "undo_floor_on_a_failed_entry": {
+   "expected": [
+    "agreement",
+    "allowance_floor",
+    "pins"
+   ],
+   "failed_checks": [
+    "agreement",
+    "allowance_floor",
+    "pins"
+   ],
+   "pass": true
+  },
+  "verdict_changed": {
+   "expected": [
+    "allowance_floor",
+    "pins",
+    "verdict"
+   ],
+   "failed_checks": [
+    "allowance_floor",
+    "pins",
+    "verdict"
+   ],
+   "pass": true
+  },
+  "wrong_cell": {
+   "expected": [
+    "ids_cells",
+    "pins"
+   ],
+   "failed_checks": [
+    "ids_cells",
+    "pins"
+   ],
+   "pass": true
+  }
+ },
+ "schema": "qqbar-heavy-bubble-chains-classA-independent/results/1"
+}

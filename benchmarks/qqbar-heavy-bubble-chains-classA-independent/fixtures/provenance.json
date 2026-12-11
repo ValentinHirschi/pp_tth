@@ -1,0 +1,57 @@
+{
+ "schema": "qqbar-heavy-bubble-chains-classA-independent/provenance/1",
+ "base_package": {
+  "path": "benchmarks/qqbar-heavy-bubble-chains",
+  "origin_main_at_release_base": "b0ee72b4f0feebdf986bc949a3f6aec22893f37b",
+  "last_commit_touching_package": "6143811efc080dd8d8d60ea01ec9de5a262ca458",
+  "package_tree": "543e6ed3fd36adb820393e474d7eca5894545cc1",
+  "files_sha256": {
+   "README.md": "88c88939577a1955fd653686d06c17636ec678add28a04762e78fe61a7b0c12f",
+   "build.py": "bb431ff435c06b60584e104cc5c003319e3405a30c33c0901fcb986d5b98adf8",
+   "census.py": "14cc9ffaafc3ec36b33807ea621beaf21b98016264fc0d072e91bdc6e2ff1e09",
+   "controls.json": "4b72539e0cd27ed6c9a4abf58b1391193e7a24049c72142de77c91adf53cd234",
+   "costs.json": "460f317d32cd66344794479b81eb98728c462779f2d02b854483eef680aecaa3",
+   "decnum.py": "753d9cb0158d76b2be1c605bb7bec3c8cd817a47a2b6694bbca6281518f43c5f",
+   "fixtures/native-crosscheck.json.gz": "a21df0f8943d0aea99222fd91acdd8235b03d3def4d64957173a7f53ad9f3283",
+   "fixtures/producer-values.json.gz": "91e92d09c3d40ad3d940e226e533ed9b5462a56352d54403dcb6ec2f9babaa9e",
+   "fixtures/review-findings.json": "8c070cec39e6958a333fa57227a110d4b6ddb542f809ced93dd4d6f2866733ad",
+   "fixtures/routes-single-heavy.json.gz": "ad1d7fd5fe9a4aa52f5b1de63b4d604e1604e2fcfdf9e5608cbe6b48bb65a20e",
+   "native/causal_log.py": "f58aca9b71b91f1cc13016fbc5abdd1fbb7f76e512151cf50c450ee6a3bc0b57",
+   "native/heavy_blocks.py": "75a90747761a58a8dedbb0b740e6b453aac581d9fece2db94fa5f0079f01a4b0",
+   "native/run_native.py": "292e7f94051f456d381b92fa2781455bd609ddf09b1d123b847a693eaec9f2d7",
+   "provenance.json": "fb40ca7c3caff3c8030bdbd4389352eca9037efe64fe665149fd94ecf11d1a23",
+   "results.json": "9a18be0c9f27af45c79a0f476e9893a31b24ee9d5a00acb3d99c08ed5fc11e72",
+   "tables.py": "6be2cd749dacd79cbb7eaec5e10e075e7fe3b21025834fea32b12a93cc0e4d44",
+   "verify.py": "fb45bb9b34aee4faeb9dba05ef5a52006a1f1c91328b1ded8fdc52e551275fbf"
+  }
+ },
+ "review": {
+  "record_sha256": "12c36b86e047020f4482986ff51d8b01677d94634e0f0307a9d7e7a80af1c4da",
+  "prereg_sha256": "9db2fe2e88754f91d61221c75c175f519a006a653c6d740a4af78b101e1c80a0",
+  "blind_values_sha256": "b2270b8f787b0a61f0509050689514a167ebb34782cccf235c41fa4a3c6a8aaf",
+  "comparison_sha256": "6edc62bea4cb82f3bd3e430305ebdb0c1b0720adf5410f8f4f0d76281543c647",
+  "internal_checks_sha256": "cc4a378a119819b79e329f0f1a8a10c22832db39ab3addb80678669de76655cc",
+  "negative_controls_sha256": "57ad48d8cf06f678131c4053b6ae8d77bc1d42d435e49750bca29a41bbea9e95",
+  "reviewer_quota_receipt_sha256": "2d8df68fcff944ee233fc6c155e60fa2be3b5516c09ead251990f2b5c9df2b88",
+  "verbatim_copies": [
+   "fixtures/review-comparison.json.gz",
+   "fixtures/review-internal-checks.json.gz",
+   "fixtures/review-negative-controls.json.gz"
+  ],
+  "redacted_copies": [
+   "fixtures/review-record.json",
+   "fixtures/review-prereg.json"
+  ],
+  "masked_copy": "fixtures/blind-values.json.gz (eps^1 null)"
+ },
+ "release_steward_quota_receipt_sha256": "26f0db10499fa73ce96a4316e47ce73300c07317e6b45de8a05720f22438af46",
+ "files_sha256": {
+  "fixtures/review-record.json": "fd84cd76299576521ee221c7c1b1fe5fcda41b5dbd260ac0f602755b101434e0",
+  "fixtures/review-prereg.json": "09c8b19fb753799b04724d0554f8b0f0cf1a0bede77835c9b7210ced20cd5d14",
+  "fixtures/blind-values.json.gz": "6b3c1104d797348271a2f1deda14e0c8761b59fa532849e0136100d2bb2347ef",
+  "fixtures/review-comparison.json.gz": "6edc62bea4cb82f3bd3e430305ebdb0c1b0720adf5410f8f4f0d76281543c647",
+  "fixtures/review-internal-checks.json.gz": "cc4a378a119819b79e329f0f1a8a10c22832db39ab3addb80678669de76655cc",
+  "fixtures/review-negative-controls.json.gz": "57ad48d8cf06f678131c4053b6ae8d77bc1d42d435e49750bca29a41bbea9e95",
+  "fixtures/allowance-floor.json.gz": "e16093e3912718536a890e532148000ad13aea70ded65793568b44e9491e2629"
+ }
+}

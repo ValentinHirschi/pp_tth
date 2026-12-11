@@ -1,0 +1,978 @@
+{
+ "schema": "qqbar-heavy-bubble-chains-classA-independent/review-record-copy/1",
+ "original_sha256": "12c36b86e047020f4482986ff51d8b01677d94634e0f0307a9d7e7a80af1c4da",
+ "redaction": [
+  "the campaign's checks-directory prefix and the campaign name prefix of schema names -> removed",
+  "a path under a private file-system root -> '<private path>'",
+  "the reviewer's private working directory name -> '<review directory>' (path continuation kept)",
+  "a quota-receipt file name -> '<quota receipt>' (the receipt is pinned by sha256 only)",
+  "the user name -> '<user>'; the host name -> '<host>'",
+  "the reviewer's two-letter account label -> 'reviewer'; any other account label -> 'another account'",
+  "the at-sign -> ' at '"
+ ],
+ "record": {
+  "failed_or_unmet_first": [
+   "NOT all 11 can move directly to complete: no graph is dashboard-ready until an independent check is documented PUBLICLY (dashboard checks entry of kind 'independent' or release README/notes); this record is private.",
+   "18 of 880 per-graph entries FAIL the pre-registered agreement test and 12 are 'understated', all non-gross and at binary64 round-off (|delta| <= 1.9e-13 of the graph scale, |delta| <= 1e-19 GeV^-2): the shipped per-graph allowances at those entries are below binary64 noise. Graphs affected: D356, D372, D613, D621, D636, D649 -> release_patch_required (allowance floor only; central values unchanged).",
+   "W3 convergence target (variation <= 1e-9/3 relative) UNMET for the soft boxes D613/D621: max variation 3.2e-08 relative (500 GeV, deformation lambda 0.25 vs 0.15); all other graphs <= 3.7e-11. u_mine of those entries is enlarged accordingly; at eps^0 their u_mine stays below the shipped allowance, so no decision depends on it.",
+   "122 entries 'untestable_by_my_precision' (u_mine > shipped allowance; mostly eps^0 entries whose per-graph allowance is ~1e-13 of the graph scale): those allowances are neither confirmed nor refuted beyond 'my values agree to ~1e-11 relative'.",
+   "Protocol deviation from the prereg u_mine definition: quadrature variation was N=160 vs 128 (not N vs 2N) and deformation lambda 0.25 vs 0.15 (not lambda/2); disclosed, applied identically to all graphs.",
+   "Reference control (unmodified evaluator at nq 96) sits at 2.7 x the combined uncertainty (not a strict PASS, not gross), consistent with allowances at the round-off scale.",
+   "CPU accounting incomplete: 0.831 CPU-h logged by rusage; early debug builds/runs before the rusage wrapper (estimated <= 0.2 CPU-h) and one production attempt stopped by a 30 min background limit (authors event, run A partial, ~10 min wall, <= 8 threads pinned, upper bound 1.4 CPU-h, realistic ~0.2) are not logged. Upper bound total 2.43 CPU-h < 3.8 stop.",
+   "Hygiene: one early build (15:33 UTC) ran before CARGO_TARGET_DIR was exported and left a final-output directory t1rev/target (432 KiB: binary + dep-info, no intermediates) inside the review directory; left in place per the no-delete rule, excluded from the manifest.",
+   "Record corrected in place once, seconds after its O_EXCL creation: the privacy-scan pattern labels themselves contained two absolute-path prefixes (self-referential, no real path); labels reworded, no other content changed."
+  ],
+  "schema": "qqbar-heavy-chains-classA-independent/1",
+  "written_utc": "2026-12-11T16:51:50+00:00",
+  "reviewer": "independent fresh-context review sub-agent (reviewer v9), Claude Opus 5.5",
+  "scope": {
+   "cell": "qqbar-two_loop_born-0",
+   "family": "single-heavy-reducible-chains",
+   "class": "a (spine Vq0|Bt|T1)",
+   "graphs": 11,
+   "events": [
+    "archived 500 GeV",
+    "authors 1 TeV"
+   ],
+   "scales": [
+    "mu=mt",
+    "mu2=1"
+   ],
+   "measures": [
+    "raw",
+    "exp"
+   ],
+   "orders": "eps^-4..eps^0",
+   "key": "(stable_id, cell)"
+  },
+  "pins": {
+   "public_package": {
+    "path": "benchmarks/qqbar-heavy-bubble-chains",
+    "origin_main_at_prereg": "5af1fbe3b5b18b153ab7c540a2652c68ca8ce299",
+    "origin_main_at_record": "fde613208caf9880a1e2539ea2aae6601313f47a",
+    "last_commit_touching_package": "6143811efc080dd8d8d60ea01ec9de5a262ca458",
+    "package_tree": "543e6ed3fd36adb820393e474d7eca5894545cc1",
+    "package_unchanged_since_prereg": true,
+    "files_sha256": {
+     "results.json": "9a18be0c9f27af45c79a0f476e9893a31b24ee9d5a00acb3d99c08ed5fc11e72",
+     "README.md": "88c88939577a1955fd653686d06c17636ec678add28a04762e78fe61a7b0c12f",
+     "verify.py": "fb45bb9b34aee4faeb9dba05ef5a52006a1f1c91328b1ded8fdc52e551275fbf",
+     "build.py": "bb431ff435c06b60584e104cc5c003319e3405a30c33c0901fcb986d5b98adf8"
+    }
+   },
+   "prereg": {
+    "path": "milestones/qqbar-heavy-chains-classA-independent-prereg.json",
+    "sha256": "9db2fe2e88754f91d61221c75c175f519a006a653c6d740a4af78b101e1c80a0"
+   },
+   "quota_receipt": {
+    "path": "<quota receipt>",
+    "sha256": "2d8df68fcff944ee233fc6c155e60fa2be3b5516c09ead251990f2b5c9df2b88"
+   }
+  },
+  "independence": {
+   "statement": "Pure-Rust evaluator written from Feynman rules in this review (D-dim Dirac traces, Feynman parameters, iterated sector decomposition, contour deformation, Gauss-Legendre); analytic massive bubble Pi_t. No public N44 one-loop current kernels, producer binaries, tables, COLLIER or Symbolica were called or read. Shipped class (a) values were opened only after the blind table was frozen.",
+   "evaluator_source": "<review directory>/t1rev",
+   "shipped_inputs_used_after_freeze_only_for_W2_W5": [
+    "vacuum_polarisation (W2 cross-check)",
+    "events.born_colour_summed (W5)"
+   ],
+   "event_momenta_from": "benchmarks/qqbar-bridge-partners/fixtures/{archived-point,authors1tev-point}.json"
+  },
+  "blind_freeze": {
+   "file": "<review directory>/runs/blind-values.json",
+   "sha256": "b2270b8f787b0a61f0509050689514a167ebb34782cccf235c41fa4a3c6a8aaf",
+   "frozen_utc": "2026-12-11T16:42:51+00:00",
+   "log": "<review directory>/logs/freeze.txt",
+   "central": "nq 160, lambda 0.25",
+   "u_mine": "3 x max(|nq160 - nq128|, |lambda 0.25 - 0.15 at nq128|) + 1e-15 x graph scale"
+  },
+  "comparison": {
+   "thresholds": "as pre-registered (PASS |delta| <= sqrt(a^2+u^2)+f, f = 1e-14 x graph scale; adequacy |delta| <= a+2u+f; gross > 10x)",
+   "summary": {
+    "entries": 880,
+    "pass": 862,
+    "fail": 18,
+    "gross": 0,
+    "adequate": 746,
+    "understated": 12,
+    "untestable": 122
+   },
+   "verdict_counts": {
+    "complete_as_released": 5,
+    "release_patch_required": 6
+   },
+   "per_graph": {
+    "84760f20f1ca04d6d8216c8a6b457115": {
+     "name": "D335",
+     "cell": "qqbar-two_loop_born-0",
+     "top_word": "tn~H~ntb",
+     "entries": 80,
+     "pass": 80,
+     "fail": 0,
+     "gross": 0,
+     "structural_zero_entries_eps-4_eps-3": 48,
+     "allowance": {
+      "adequate": 74,
+      "untestable": 6
+     },
+     "max_rel_delta_to_graph_scale_all_orders": 7.045245169553843e-13,
+     "max_rel_delta_to_graph_scale_eps0": 7.045245169553843e-13,
+     "max_delta_over_allowance_eps0": 14.585820532580215,
+     "worst_entry_vs_combined": {
+      "cell": "archived_mu_mt|raw|eps^-1|2Im",
+      "shipped": 8.457398684604061e-07,
+      "mine": 8.457398684604418e-07,
+      "delta": -3.56812629030874e-20,
+      "allowance": 1.0217334926254997e-19,
+      "u_mine": 2.2222119605651515e-20,
+      "delta_over_combined": 0.34124496744254257
+     },
+     "flagged_entries": [],
+     "verdict": "complete_as_released",
+     "dashboard_ready": false,
+     "dashboard_blocker": "SCHEMA/DATA criterion: an independent check must be documented publicly (dashboard checks entry of kind independent, or the release README/notes); this record is private campaign evidence"
+    },
+    "f5b3e91957441d4c4cd7e404563b395b": {
+     "name": "D356",
+     "cell": "qqbar-two_loop_born-0",
+     "top_word": "tH-n~ntb",
+     "entries": 80,
+     "pass": 78,
+     "fail": 2,
+     "gross": 0,
+     "structural_zero_entries_eps-4_eps-3": 32,
+     "allowance": {
+      "adequate": 67,
+      "untestable": 13
+     },
+     "max_rel_delta_to_graph_scale_all_orders": 1.7327149068082403e-12,
+     "max_rel_delta_to_graph_scale_eps0": 1.7327149068082403e-12,
+     "max_delta_over_allowance_eps0": 17.5578792206778,
+     "worst_entry_vs_combined": {
+      "cell": "archived_mu_mt|exp|eps^-1|2Re",
+      "shipped": -4.76960396593202e-07,
+      "mine": -4.769603965932407e-07,
+      "delta": 3.864587821847745e-20,
+      "allowance": 2.047646675989112e-20,
+      "u_mine": 2.5911949656457096e-21,
+      "delta_over_combined": 1.8723989566155557
+     },
+     "flagged_entries": [
+      {
+       "cell": "archived_mu_mt|raw|eps^-1|2Re",
+       "shipped": -2.516170170982568e-07,
+       "mine": -2.516170170982982e-07,
+       "delta": 4.139873529705393e-20,
+       "allowance": 2.8482542990568537e-20,
+       "u_mine": 2.3779773218944255e-21,
+       "pass": false,
+       "allowance_check": "adequate",
+       "rel_to_graph_scale": 4.360784813092314e-14
+      },
+      {
+       "cell": "archived_mu_mt|exp|eps^-1|2Re",
+       "shipped": -4.76960396593202e-07,
+       "mine": -4.769603965932407e-07,
+       "delta": 3.864587821847745e-20,
+       "allowance": 2.047646675989112e-20,
+       "u_mine": 2.5911949656457096e-21,
+       "pass": false,
+       "allowance_check": "adequate",
+       "rel_to_graph_scale": 2.1956708657262136e-14
+      }
+     ],
+     "verdict": "release_patch_required",
+     "required_patch": "raise the per-graph allowance of the flagged entries to at least |delta| (largest flagged |delta| = 4.36e-14 of the graph scale), e.g. by a binary64 floor of 3e-13 x the graph's largest |coefficient| per block/measure; central values need no change",
+     "dashboard_ready": false,
+     "dashboard_blocker": "SCHEMA/DATA criterion: an independent check must be documented publicly (dashboard checks entry of kind independent, or the release README/notes); this record is private campaign evidence; plus the allowance patch above"
+    },
+    "5253d51ba6efa4f4ee5e63c2385e7d03": {
+     "name": "D372",
+     "cell": "qqbar-two_loop_born-0",
+     "top_word": "tn~n-Htb",
+     "entries": 80,
+     "pass": 79,
+     "fail": 1,
+     "gross": 0,
+     "structural_zero_entries_eps-4_eps-3": 32,
+     "allowance": {
+      "adequate": 66,
+      "untestable": 14
+     },
+     "max_rel_delta_to_graph_scale_all_orders": 1.8238852441482456e-12,
+     "max_rel_delta_to_graph_scale_eps0": 1.8238852441482456e-12,
+     "max_delta_over_allowance_eps0": 18.494414010827658,
+     "worst_entry_vs_combined": {
+      "cell": "archived_mu_mt|raw|eps^-2|2Im",
+      "shipped": 6.3294005839899385e-21,
+      "mine": 7.434365403672118e-23,
+      "delta": 6.255056929953217e-21,
+      "allowance": 3.1635522527090543e-21,
+      "u_mine": 1.1435612582372312e-21,
+      "delta_over_combined": 1.8594680785989135
+     },
+     "flagged_entries": [
+      {
+       "cell": "archived_mu_mt|raw|eps^-1|2Re",
+       "shipped": -2.1253904169540128e-07,
+       "mine": -2.1253904169543653e-07,
+       "delta": 3.525774642946025e-20,
+       "allowance": 2.585812691636996e-20,
+       "u_mine": 1.768955018124521e-21,
+       "pass": false,
+       "allowance_check": "adequate",
+       "rel_to_graph_scale": 4.37196794055115e-14
+      }
+     ],
+     "verdict": "release_patch_required",
+     "required_patch": "raise the per-graph allowance of the flagged entries to at least |delta| (largest flagged |delta| = 4.37e-14 of the graph scale), e.g. by a binary64 floor of 3e-13 x the graph's largest |coefficient| per block/measure; central values need no change",
+     "dashboard_ready": false,
+     "dashboard_blocker": "SCHEMA/DATA criterion: an independent check must be documented publicly (dashboard checks entry of kind independent, or the release README/notes); this record is private campaign evidence; plus the allowance patch above"
+    },
+    "5f88176a41c17e6d9a73379400ade584": {
+     "name": "D613",
+     "cell": "qqbar-two_loop_born-0",
+     "top_word": "ta~G~H~atb",
+     "entries": 80,
+     "pass": 78,
+     "fail": 2,
+     "gross": 0,
+     "structural_zero_entries_eps-4_eps-3": 32,
+     "allowance": {
+      "adequate": 78,
+      "understated": 2
+     },
+     "max_rel_delta_to_graph_scale_all_orders": 2.0836281046979975e-05,
+     "max_rel_delta_to_graph_scale_eps0": 2.0836281046979975e-05,
+     "max_delta_over_allowance_eps0": 0.49151124621696135,
+     "worst_entry_vs_combined": {
+      "cell": "authors_mu_mt|exp|eps^-2|2Im",
+      "shipped": -2.8457343386144354e-09,
+      "mine": -2.8457343386167714e-09,
+      "delta": 2.33595804984975e-21,
+      "allowance": 4.136021711080402e-25,
+      "u_mine": 1.3421536176000154e-22,
+      "delta_over_combined": 17.404467921149145
+     },
+     "flagged_entries": [
+      {
+       "cell": "authors_mu_mt|raw|eps^-2|2Im",
+       "shipped": -2.8457343386150335e-09,
+       "mine": -2.8457343386167714e-09,
+       "delta": 1.737906466973911e-21,
+       "allowance": 4.135920145974608e-25,
+       "u_mine": 1.6493964927221355e-22,
+       "pass": false,
+       "allowance_check": "understated",
+       "rel_to_graph_scale": 4.2174989091939255e-14
+      },
+      {
+       "cell": "authors_mu_mt|exp|eps^-2|2Im",
+       "shipped": -2.8457343386144354e-09,
+       "mine": -2.8457343386167714e-09,
+       "delta": 2.33595804984975e-21,
+       "allowance": 4.136021711080402e-25,
+       "u_mine": 1.3421536176000154e-22,
+       "pass": false,
+       "allowance_check": "understated",
+       "rel_to_graph_scale": 7.179562197359208e-14
+      }
+     ],
+     "verdict": "release_patch_required",
+     "required_patch": "raise the per-graph allowance of the flagged entries to at least |delta| (largest flagged |delta| = 7.18e-14 of the graph scale), e.g. by a binary64 floor of 3e-13 x the graph's largest |coefficient| per block/measure; central values need no change",
+     "dashboard_ready": false,
+     "dashboard_blocker": "SCHEMA/DATA criterion: an independent check must be documented publicly (dashboard checks entry of kind independent, or the release README/notes); this record is private campaign evidence; plus the allowance patch above"
+    },
+    "88285233738cad1d2cb1765d03069a04": {
+     "name": "D621",
+     "cell": "qqbar-two_loop_born-0",
+     "top_word": "ta~H~G~atb",
+     "entries": 80,
+     "pass": 78,
+     "fail": 2,
+     "gross": 0,
+     "structural_zero_entries_eps-4_eps-3": 32,
+     "allowance": {
+      "adequate": 77,
+      "understated": 2,
+      "untestable": 1
+     },
+     "max_rel_delta_to_graph_scale_all_orders": 5.293646389333536e-06,
+     "max_rel_delta_to_graph_scale_eps0": 5.293646389333536e-06,
+     "max_delta_over_allowance_eps0": 0.5130915500526176,
+     "worst_entry_vs_combined": {
+      "cell": "authors_mu_mt|exp|eps^-2|2Im",
+      "shipped": -2.3646293280170575e-09,
+      "mine": -2.36462932801956e-09,
+      "delta": 2.5026349432791852e-21,
+      "allowance": 2.7338830717185004e-29,
+      "u_mine": 1.615361486918754e-22,
+      "delta_over_combined": 15.492723848782845
+     },
+     "flagged_entries": [
+      {
+       "cell": "authors_mu_mt|raw|eps^-2|2Im",
+       "shipped": -2.364629328017705e-09,
+       "mine": -2.36462932801956e-09,
+       "delta": 1.8549525236501646e-21,
+       "allowance": 4.180725769665664e-30,
+       "u_mine": 1.8762145837960665e-22,
+       "pass": false,
+       "allowance_check": "understated",
+       "rel_to_graph_scale": 4.79747204437711e-14
+      },
+      {
+       "cell": "authors_mu_mt|exp|eps^-2|2Im",
+       "shipped": -2.3646293280170575e-09,
+       "mine": -2.36462932801956e-09,
+       "delta": 2.5026349432791852e-21,
+       "allowance": 2.7338830717185004e-29,
+       "u_mine": 1.615361486918754e-22,
+       "pass": false,
+       "allowance_check": "understated",
+       "rel_to_graph_scale": 9.003736217903927e-14
+      }
+     ],
+     "verdict": "release_patch_required",
+     "required_patch": "raise the per-graph allowance of the flagged entries to at least |delta| (largest flagged |delta| = 9.00e-14 of the graph scale), e.g. by a binary64 floor of 3e-13 x the graph's largest |coefficient| per block/measure; central values need no change",
+     "dashboard_ready": false,
+     "dashboard_blocker": "SCHEMA/DATA criterion: an independent check must be documented publicly (dashboard checks entry of kind independent, or the release README/notes); this record is private campaign evidence; plus the allowance patch above"
+    },
+    "3bc144630d3121c95782c4adce204044": {
+     "name": "D636",
+     "cell": "qqbar-two_loop_born-0",
+     "top_word": "tG-a~H~atb",
+     "entries": 80,
+     "pass": 75,
+     "fail": 5,
+     "gross": 0,
+     "structural_zero_entries_eps-4_eps-3": 32,
+     "allowance": {
+      "adequate": 66,
+      "understated": 4,
+      "untestable": 10
+     },
+     "max_rel_delta_to_graph_scale_all_orders": 5.476885880852778e-12,
+     "max_rel_delta_to_graph_scale_eps0": 5.476885880852778e-12,
+     "max_delta_over_allowance_eps0": 33.487828364455495,
+     "worst_entry_vs_combined": {
+      "cell": "archived_mu_mt|exp|eps^-1|2Re",
+      "shipped": -2.1794518668012934e-07,
+      "mine": -2.1794518668010874e-07,
+      "delta": -2.0593488530120177e-20,
+      "allowance": 6.0083176591565904e-21,
+      "u_mine": 2.222371348315938e-21,
+      "delta_over_combined": 3.214641252217347
+     },
+     "flagged_entries": [
+      {
+       "cell": "archived_mu_mt|raw|eps^-2|2Im",
+       "shipped": 1.9429885293781612e-20,
+       "mine": 1.564490539387625e-23,
+       "delta": 1.9414240388387735e-20,
+       "allowance": 9.774586503385991e-21,
+       "u_mine": 1.9614406682602266e-21,
+       "pass": false,
+       "allowance_check": "understated",
+       "rel_to_graph_scale": 3.909430398169107e-14
+      },
+      {
+       "cell": "archived_mu_mt|raw|eps^-1|2Re",
+       "shipped": 2.647861180971948e-08,
+       "mine": 2.6478611809732773e-08,
+       "delta": -1.3294446804952261e-20,
+       "allowance": 7.070310687140865e-21,
+       "u_mine": 2.791139481585914e-21,
+       "pass": false,
+       "allowance_check": "adequate",
+       "rel_to_graph_scale": 2.6770923521277522e-14
+      },
+      {
+       "cell": "archived_mu_mt|raw|eps^-1|2Im",
+       "shipped": -4.966002310076491e-07,
+       "mine": -4.966002310075646e-07,
+       "delta": -8.449153648861646e-20,
+       "allowance": 6.875805471407328e-20,
+       "u_mine": 4.746594449661272e-21,
+       "pass": false,
+       "allowance_check": "understated",
+       "rel_to_graph_scale": 1.70139946002823e-13
+      },
+      {
+       "cell": "archived_mu_mt|exp|eps^-2|2Im",
+       "shipped": 1.9429885293781612e-20,
+       "mine": 1.564490539387625e-23,
+       "delta": 1.9414240388387735e-20,
+       "allowance": 9.774586503385994e-21,
+       "u_mine": 1.9783164086777942e-21,
+       "pass": false,
+       "allowance_check": "understated",
+       "rel_to_graph_scale": 3.909430398169107e-14
+      },
+      {
+       "cell": "archived_mu_mt|exp|eps^-1|2Re",
+       "shipped": -2.1794518668012934e-07,
+       "mine": -2.1794518668010874e-07,
+       "delta": -2.0593488530120177e-20,
+       "allowance": 6.0083176591565904e-21,
+       "u_mine": 2.222371348315938e-21,
+       "pass": false,
+       "allowance_check": "understated",
+       "rel_to_graph_scale": 4.1468946738783295e-14
+      }
+     ],
+     "verdict": "release_patch_required",
+     "required_patch": "raise the per-graph allowance of the flagged entries to at least |delta| (largest flagged |delta| = 1.70e-13 of the graph scale), e.g. by a binary64 floor of 3e-13 x the graph's largest |coefficient| per block/measure; central values need no change",
+     "dashboard_ready": false,
+     "dashboard_blocker": "SCHEMA/DATA criterion: an independent check must be documented publicly (dashboard checks entry of kind independent, or the release README/notes); this record is private campaign evidence; plus the allowance patch above"
+    },
+    "7bb8aa3fdba9a4d5c3670de0568283d8": {
+     "name": "D649",
+     "cell": "qqbar-two_loop_born-0",
+     "top_word": "ta~H~a-Gtb",
+     "entries": 80,
+     "pass": 74,
+     "fail": 6,
+     "gross": 0,
+     "structural_zero_entries_eps-4_eps-3": 32,
+     "allowance": {
+      "adequate": 66,
+      "understated": 4,
+      "untestable": 10
+     },
+     "max_rel_delta_to_graph_scale_all_orders": 5.950954848631503e-12,
+     "max_rel_delta_to_graph_scale_eps0": 5.950954848631503e-12,
+     "max_delta_over_allowance_eps0": 41.25253390402675,
+     "worst_entry_vs_combined": {
+      "cell": "archived_mu_mt|exp|eps^-1|2Re",
+      "shipped": -2.3206086387300516e-07,
+      "mine": -2.3206086387298152e-07,
+      "delta": -2.363751318431532e-20,
+      "allowance": 7.171441550214789e-21,
+      "u_mine": 3.6835626343379844e-21,
+      "delta_over_combined": 2.9319130990025495
+     },
+     "flagged_entries": [
+      {
+       "cell": "archived_mu_mt|raw|eps^-2|2Im",
+       "shipped": 2.1943709990765118e-20,
+       "mine": 3.5879975318880846e-23,
+       "delta": 2.1907830015446237e-20,
+       "allowance": 1.097885807768663e-20,
+       "u_mine": 2.3499943490730972e-21,
+       "pass": false,
+       "allowance_check": "understated",
+       "rel_to_graph_scale": 4.211991233093006e-14
+      },
+      {
+       "cell": "archived_mu_mt|raw|eps^-1|2Re",
+       "shipped": 3.501277108397256e-08,
+       "mine": 3.5012771083987314e-08,
+       "delta": -1.4756902127946014e-20,
+       "allowance": 7.92747181539746e-21,
+       "u_mine": 3.817362043086314e-21,
+       "pass": false,
+       "allowance_check": "adequate",
+       "rel_to_graph_scale": 2.8371565027981656e-14
+      },
+      {
+       "cell": "archived_mu_mt|raw|eps^-1|2Im",
+       "shipped": -5.201300003505169e-07,
+       "mine": -5.201300003504183e-07,
+       "delta": -9.867933835512599e-20,
+       "allowance": 8.005219515729238e-20,
+       "u_mine": 3.837214377787587e-21,
+       "pass": false,
+       "allowance_check": "understated",
+       "rel_to_graph_scale": 1.8972052811536434e-13
+      },
+      {
+       "cell": "archived_mu_mt|exp|eps^-2|2Im",
+       "shipped": 2.1943709990765118e-20,
+       "mine": 3.5879975318880846e-23,
+       "delta": 2.1907830015446237e-20,
+       "allowance": 1.0978858077686635e-20,
+       "u_mine": 2.4345706220387665e-21,
+       "pass": false,
+       "allowance_check": "understated",
+       "rel_to_graph_scale": 4.047468805548634e-14
+      },
+      {
+       "cell": "archived_mu_mt|exp|eps^-1|2Re",
+       "shipped": -2.3206086387300516e-07,
+       "mine": -2.3206086387298152e-07,
+       "delta": -2.363751318431532e-20,
+       "allowance": 7.171441550214789e-21,
+       "u_mine": 3.6835626343379844e-21,
+       "pass": false,
+       "allowance_check": "understated",
+       "rel_to_graph_scale": 4.367027550734448e-14
+      },
+      {
+       "cell": "archived_mu_mt|exp|eps^-1|2Im",
+       "shipped": -5.201300003504916e-07,
+       "mine": -5.201300003504183e-07,
+       "delta": -7.337422905590377e-20,
+       "allowance": 6.737785742694947e-20,
+       "u_mine": 3.9217906507532564e-21,
+       "pass": false,
+       "allowance_check": "adequate",
+       "rel_to_graph_scale": 1.3555879474396294e-13
+      }
+     ],
+     "verdict": "release_patch_required",
+     "required_patch": "raise the per-graph allowance of the flagged entries to at least |delta| (largest flagged |delta| = 1.90e-13 of the graph scale), e.g. by a binary64 floor of 3e-13 x the graph's largest |coefficient| per block/measure; central values need no change",
+     "dashboard_ready": false,
+     "dashboard_blocker": "SCHEMA/DATA criterion: an independent check must be documented publicly (dashboard checks entry of kind independent, or the release README/notes); this record is private campaign evidence; plus the allowance patch above"
+    },
+    "3b33824367b376ff4e3457c95a0ad82e": {
+     "name": "D683",
+     "cell": "qqbar-two_loop_born-0",
+     "top_word": "tH-a~G~atb",
+     "entries": 80,
+     "pass": 80,
+     "fail": 0,
+     "gross": 0,
+     "structural_zero_entries_eps-4_eps-3": 32,
+     "allowance": {
+      "adequate": 64,
+      "untestable": 16
+     },
+     "max_rel_delta_to_graph_scale_all_orders": 2.375903621229488e-12,
+     "max_rel_delta_to_graph_scale_eps0": 2.375903621229488e-12,
+     "max_delta_over_allowance_eps0": 838.6221761808334,
+     "worst_entry_vs_combined": {
+      "cell": "archived_mu_mt|raw|eps^-1|2Re",
+      "shipped": -5.907853472756122e-08,
+      "mine": -5.907853472756432e-08,
+      "delta": 3.10358165829896e-21,
+      "allowance": 2.771062182101146e-22,
+      "u_mine": 7.225213488703436e-22,
+      "delta_over_combined": 4.010635845569455
+     },
+     "flagged_entries": [],
+     "verdict": "complete_as_released",
+     "dashboard_ready": false,
+     "dashboard_blocker": "SCHEMA/DATA criterion: an independent check must be documented publicly (dashboard checks entry of kind independent, or the release README/notes); this record is private campaign evidence"
+    },
+    "9d147ab484b81abb21bf1e4a129be06a": {
+     "name": "D700",
+     "cell": "qqbar-two_loop_born-0",
+     "top_word": "tH-a~a-Gtb",
+     "entries": 80,
+     "pass": 80,
+     "fail": 0,
+     "gross": 0,
+     "structural_zero_entries_eps-4_eps-3": 32,
+     "allowance": {
+      "adequate": 62,
+      "untestable": 18
+     },
+     "max_rel_delta_to_graph_scale_all_orders": 8.278207166273939e-12,
+     "max_rel_delta_to_graph_scale_eps0": 8.278207166273939e-12,
+     "max_delta_over_allowance_eps0": 16.420419174835914,
+     "worst_entry_vs_combined": {
+      "cell": "archived_mu_mt|raw|eps^-2|2Re",
+      "shipped": -1.5510245861012154e-07,
+      "mine": -1.5510245861012543e-07,
+      "delta": 3.891057601449442e-21,
+      "allowance": 1.9322939109238614e-21,
+      "u_mine": 1.5588994134887528e-21,
+      "delta_over_combined": 1.567252284973974
+     },
+     "flagged_entries": [],
+     "verdict": "complete_as_released",
+     "dashboard_ready": false,
+     "dashboard_blocker": "SCHEMA/DATA criterion: an independent check must be documented publicly (dashboard checks entry of kind independent, or the release README/notes); this record is private campaign evidence"
+    },
+    "c04e93587199ec711da7158946bd9bf8": {
+     "name": "D716",
+     "cell": "qqbar-two_loop_born-0",
+     "top_word": "ta~G~a-Htb",
+     "entries": 80,
+     "pass": 80,
+     "fail": 0,
+     "gross": 0,
+     "structural_zero_entries_eps-4_eps-3": 32,
+     "allowance": {
+      "adequate": 64,
+      "untestable": 16
+     },
+     "max_rel_delta_to_graph_scale_all_orders": 3.674258756461115e-12,
+     "max_rel_delta_to_graph_scale_eps0": 3.674258756461115e-12,
+     "max_delta_over_allowance_eps0": 378.5669409231199,
+     "worst_entry_vs_combined": {
+      "cell": "archived_mu_mt|raw|eps^-1|2Re",
+      "shipped": -5.0626955926597144e-08,
+      "mine": -5.062695592659972e-08,
+      "delta": 2.574186066265022e-21,
+      "allowance": 3.4091266849665597e-22,
+      "u_mine": 5.576355679814578e-22,
+      "delta_over_combined": 3.9385381065996063
+     },
+     "flagged_entries": [],
+     "verdict": "complete_as_released",
+     "dashboard_ready": false,
+     "dashboard_blocker": "SCHEMA/DATA criterion: an independent check must be documented publicly (dashboard checks entry of kind independent, or the release README/notes); this record is private campaign evidence"
+    },
+    "6fc5e23075444865a69669d93ba997b0": {
+     "name": "D722",
+     "cell": "qqbar-two_loop_born-0",
+     "top_word": "tG-a~a-Htb",
+     "entries": 80,
+     "pass": 80,
+     "fail": 0,
+     "gross": 0,
+     "structural_zero_entries_eps-4_eps-3": 32,
+     "allowance": {
+      "adequate": 62,
+      "untestable": 18
+     },
+     "max_rel_delta_to_graph_scale_all_orders": 1.3688538411020976e-11,
+     "max_rel_delta_to_graph_scale_eps0": 1.3688538411020976e-11,
+     "max_delta_over_allowance_eps0": 18.728846910190683,
+     "worst_entry_vs_combined": {
+      "cell": "archived_mu_mt|raw|eps^-2|2Re",
+      "shipped": -1.2945356702382903e-07,
+      "mine": -1.294535670238326e-07,
+      "delta": 3.5734202462290796e-21,
+      "allowance": 1.641126335305198e-21,
+      "u_mine": 1.4035637529644363e-21,
+      "delta_over_combined": 1.6547714828983242
+     },
+     "flagged_entries": [],
+     "verdict": "complete_as_released",
+     "dashboard_ready": false,
+     "dashboard_blocker": "SCHEMA/DATA criterion: an independent check must be documented publicly (dashboard checks entry of kind independent, or the release README/notes); this record is private campaign evidence"
+    }
+   },
+   "selection_a_top_current_11": {
+    "entries": 80,
+    "pass": 80,
+    "gross": 0,
+    "understated": 0,
+    "untestable": 0
+   },
+   "full_entry_table": {
+    "file": "<review directory>/runs/compare.json",
+    "sha256": "6edc62bea4cb82f3bd3e430305ebdb0c1b0720adf5410f8f4f0d76281543c647"
+   }
+  },
+  "allowance_adequacy": {
+   "per_graph_allowances": "adequate wherever testable except 12 round-off-level entries (see per_graph.flagged_entries); largest real (non-round-off) differences are the 1 TeV soft boxes, max |delta|/allowance at eps^0 = 0.49 (D613), 0.51 (D621)",
+   "selection_allowance": "a_top_current_11 corrected allowance adequate in all 80 entries (no understated, no untestable)",
+   "soft_box_1TeV_cross_check": {
+    "statement": "my independent (shipped - mine) for D613 + D621 at 1 TeV eps^0 reproduces the package's published heavy soft-box shift (native N44 - independent) to <= 6e-17 GeV^-2 in all 8 entries; the 2e-5 relative 1 TeV soft-box deviation is the known kernel error, already inside the corrected allowance",
+    "entries": {
+     "authors_mu_mt|raw|eps^0|2Re": {
+      "my_delta_D613_plus_D621": 7.986001647543248e-14,
+      "public_heavy_shift_native_minus_independent": 7.982073304015521e-14,
+      "residual": 3.928343527726833e-17
+     },
+     "authors_mu_mt|raw|eps^0|2Im": {
+      "my_delta_D613_plus_D621": -7.370084947015372e-13,
+      "public_heavy_shift_native_minus_independent": -7.36955400585326e-13,
+      "residual": -5.3094116211248085e-17
+     },
+     "authors_mu_mt|exp|eps^0|2Re": {
+      "my_delta_D613_plus_D621": 2.9315367746300007e-14,
+      "public_heavy_shift_native_minus_independent": 2.927607868655693e-14,
+      "residual": 3.928905974307517e-17
+     },
+     "authors_mu_mt|exp|eps^0|2Im": {
+      "my_delta_D613_plus_D621": -8.250734276499771e-13,
+      "public_heavy_shift_native_minus_independent": -8.250203283132663e-13,
+      "residual": -5.3099336710763337e-17
+     },
+     "authors_mu2_1|raw|eps^0|2Re": {
+      "my_delta_D613_plus_D621": 9.843824559652074e-13,
+      "public_heavy_shift_native_minus_independent": 9.843441497327768e-13,
+      "residual": 3.830623243059041e-17
+     },
+     "authors_mu2_1|raw|eps^0|2Im": {
+      "my_delta_D613_plus_D621": 8.389591399506302e-13,
+      "public_heavy_shift_native_minus_independent": 8.390128915682097e-13,
+      "residual": -5.375161757948468e-17
+     },
+     "authors_mu2_1|exp|eps^0|2Re": {
+      "my_delta_D613_plus_D621": 9.338378292093007e-13,
+      "public_heavy_shift_native_minus_independent": 9.337994143909534e-13,
+      "residual": 3.8414818347302174e-17
+     },
+     "authors_mu2_1|exp|eps^0|2Im": {
+      "my_delta_D613_plus_D621": 7.508941922155097e-13,
+      "public_heavy_shift_native_minus_independent": 7.509478577464407e-13,
+      "residual": -5.366553093100571e-17
+     }
+    }
+   }
+  },
+  "internal_checks": {
+   "W1_pole_identity": {
+    "threshold_rel": 1e-08,
+    "pass": true,
+    "per_event": {
+     "archived": {
+      "max_rel": 1.8795763787343353e-14,
+      "total_rel": 1.8795763787343353e-14,
+      "max_eps-2_abs": 0.0
+     },
+     "authors": {
+      "max_rel": 6.3741428450778394e-15,
+      "total_rel": 6.3741428450778394e-15,
+      "max_eps-2_abs": 0.0
+     }
+    }
+   },
+   "W2_pi_t": {
+    "threshold": 1e-12,
+    "per_event": {
+     "archived": {
+      "beta": 0.7207452809418872,
+      "pole_mine": [
+       -0.004221715985097409,
+       2.981682839631674e-19
+      ],
+      "pole_analytic": -0.004221715985097407,
+      "pole_absdiff": 2.0328917599399744e-18,
+      "im_eps0_mine": -0.011855899876198365,
+      "im_eps0_analytic_beta(3-beta^2)/2": -0.011855899876198358,
+      "im_rel": 5.852692732196228e-16,
+      "vs_shipped_pi_top_raw_eps-1..3_max_rel": 5.094976417472651e-16
+     },
+     "authors": {
+      "beta": 0.9367496997597596,
+      "pole_mine": [
+       -0.004221715985097412,
+       2.6110435971095114e-18
+      ],
+      "pole_analytic": -0.004221715985097407,
+      "pole_absdiff": 6.947852287051529e-18,
+      "im_eps0_mine": -0.013185000524788121,
+      "im_eps0_analytic_beta(3-beta^2)/2": -0.013185000524788104,
+      "im_rel": 1.3156794895195393e-15,
+      "vs_shipped_pi_top_raw_eps-1..3_max_rel": 9.465451053355559e-16
+     }
+    },
+    "massless_limit": "beta -> 1 of the same analytic absorptive form gives -1.326291192432461e-02; massless-bubble control run (N6) uses my massless Pi_l",
+    "pass": true
+   },
+   "W3_convergence": {
+    "max_rel_variation_per_graph_eps-4..eps0": {
+     "D335": 2.6360601758186112e-12,
+     "D356": 7.2280654520103665e-12,
+     "D372": 6.603115783846232e-12,
+     "D613": 2.9187698160174787e-08,
+     "D621": 3.1855811525631676e-08,
+     "D636": 1.5165055237204002e-11,
+     "D649": 1.6573777702103853e-11,
+     "D683": 5.672723731542371e-12,
+     "D700": 2.2676887836260977e-11,
+     "D716": 1.0373968676075574e-11,
+     "D722": 3.721902236102907e-11
+    },
+    "target_rel": 1e-09,
+    "max": 3.1855811525631676e-08,
+    "pass": false
+   },
+   "W4_scale_measure_identities": {
+    "max_rel_scale": 3.8372416764449406e-16,
+    "max_rel_measure": 2.165102482419169e-16,
+    "pass": true
+   },
+   "W5_born": {
+    "per_event": {
+     "archived": {
+      "mine": 0.0015537364205145273,
+      "shipped": 0.001553736420514528,
+      "rel": 4.440892098500626e-16
+     },
+     "authors": {
+      "mine": 8.554739953388338e-05,
+      "shipped": 8.55473995338834e-05,
+      "rel": 1.1102230246251565e-16
+     }
+    },
+    "threshold_rel": 1e-12,
+    "pass": true
+   },
+   "file": {
+    "path": "<review directory>/runs/checks.json",
+    "sha256": "cc4a378a119819b79e329f0f1a8a10c22832db39ab3addb80678669de76655cc"
+   }
+  },
+  "negative_controls": {
+   "summary": {
+    "N1_flip_sign_T1": {
+     "graphs_tested": 22,
+     "graphs_gross_fail": 22,
+     "min_ratio": 317502.47018598224,
+     "max_ratio": 38329613332311.72,
+     "control_fails_loudly": true
+    },
+    "N5_permuted_graph_keys": {
+     "graphs_tested": 8,
+     "graphs_gross_fail": 8,
+     "min_ratio": 27435.8588298664,
+     "max_ratio": 2484169839696.986,
+     "control_fails_loudly": true
+    },
+    "N2_wrong_top_mass_in_loop": {
+     "graphs_tested": 3,
+     "graphs_gross_fail": 3,
+     "min_ratio": 22172252.1971032,
+     "max_ratio": 267679794164.66687,
+     "control_fails_loudly": true
+    },
+    "N3_wrong_colour": {
+     "graphs_tested": 4,
+     "graphs_gross_fail": 4,
+     "min_ratio": 206620839.5867286,
+     "max_ratio": 23664878643455.24,
+     "control_fails_loudly": true
+    },
+    "N4_wrong_external_permutation": {
+     "graphs_tested": 11,
+     "graphs_gross_fail": 11,
+     "min_ratio": 950330.8441197088,
+     "max_ratio": 2453644422412.6416,
+     "control_fails_loudly": true
+    },
+    "N6_dropped_bubble": {
+     "graphs_tested": 2,
+     "graphs_gross_fail": 2,
+     "min_ratio": 34594451661.1386,
+     "max_ratio": 1608802278395.6904,
+     "control_fails_loudly": true
+    },
+    "REF_unmodified_nq96": {
+     "graphs_tested": 5,
+     "graphs_gross_fail": 0,
+     "min_ratio": 2.4272613610147196,
+     "max_ratio": 2.6669389634869582,
+     "control_fails_loudly": true
+    }
+   },
+   "all_fail_loudly": true,
+   "N3_also_breaks_W1_pole_identity": {
+    "D613": 5.7370103562393435,
+    "D621": 6.268637583955614,
+    "D683": 0.28125000000000006,
+    "D716": 0.25739790202931895
+   },
+   "file": {
+    "path": "<review directory>/runs/controls.json",
+    "sha256": "57ad48d8cf06f678131c4053b6ae8d77bc1d42d435e49750bca29a41bbea9e95"
+   }
+  },
+  "verdict": {
+   "overall": "release_patch_required",
+   "complete_as_released": [
+    "D335",
+    "D683",
+    "D700",
+    "D716",
+    "D722"
+   ],
+   "release_patch_required": [
+    "D356",
+    "D372",
+    "D613",
+    "D621",
+    "D636",
+    "D649"
+   ],
+   "withhold": [],
+   "all_11_directly_to_complete": false,
+   "path_to_complete": "(1) allowance floor patch for D356, D372, D613, D621, D636, D649 (round-off level, central values unchanged); (2) public documentation of this independent check (dashboard checks entry kind 'independent' or README/release notes) for all 11. After both, qqbar n_l^0 class (a) partials 11 -> 0 is supported by this review."
+  },
+  "cpu": {
+   "logged_cpu_h": 0.8308264363888889,
+   "logged_runs": 24,
+   "unlogged_estimate_cpu_h_upper": 1.6,
+   "total_upper_cpu_h": 2.430826436388889,
+   "cap": 4.0,
+   "stop": 3.8,
+   "cluster_chf": 0,
+   "pinning": "taskset -c 0-7",
+   "log": "<review directory>/logs/cpu.jsonl"
+  },
+  "sha256_manifest": {
+   "<review directory>/scripts/checks.py": "43b6cba4988ced1ee8d52d948ae5083535a75454f06ebb355bb938530d7f5974",
+   "<review directory>/scripts/compare.py": "ff66e9f2c8ea5a189780b1ba39edf6479cf3d8d2ffc937cf5154dd25fd04dd62",
+   "<review directory>/scripts/controls.py": "32770eaa05b6a01e8ef7a80aa744967787c65f35a626dfe66526743873bea336",
+   "<review directory>/scripts/freeze.py": "af42ef84969a4ec9ed65a684b15e2559c28c795120094a77755426919c657cc6",
+   "<review directory>/scripts/inspect.py": "662c160ebbdb3d10b3e4f389cdf86412124cd42ad7578ced8a79ce090526eac7",
+   "<review directory>/scripts/production.sh": "d467cc41d860c2223f6b015cf045413a5fbde7ccc2d8363d9af84a1cb8a59fc9",
+   "<review directory>/scripts/run.py": "71f20979c631553695bc3bbf335e99dbbb70b6408f8d99b23c532cb8dcc1614c",
+   "<review directory>/scripts/write_milestone.py": "8fc15e82bffc3b9268f6a109a240adcaf7189c558152e8dbd239d284fc5fb1c6",
+   "<review directory>/scripts/write_prereg.py": "8e9cf129922d46c3e381755dda08b983274967808635e3bce7b24889bfde646f",
+   "<review directory>/logs/controls.log": "587e86ea0193a2d0de13fdb647d9d13aec735da0bbab9cdcb204ee976a82ecb4",
+   "<review directory>/logs/cpu.jsonl": "bc4b1f3caf9356946b1bd8e01f1bffe869327f58df1b122b8042bf364e45b8c0",
+   "<review directory>/logs/env.txt": "1bdcfe595a31d5c3fa22763fa7c095824b498aadfc82eb7b087af567c085c277",
+   "<review directory>/logs/freeze.txt": "3be4ff1e60c193f444af107db52c08256e98b8863c8fd1d1bd42a9607d4050df",
+   "<review directory>/logs/prereg-sha256.txt": "a54248651ad0499e98d7b4865f2518de66e03e4cfa9f4db1dedd517a6dd0e761",
+   "<review directory>/logs/production-authors.log": "f29d8d1e394fcecb4314d7fa40b50e358c824517cf804fe78e94523da1188e97",
+   "<review directory>/logs/production.log": "210937c8e31d908fc7a455dad850eb4596280ae44af8fbbfedfc6823ba438c1b",
+   "<review directory>/logs/source-sha256-at-production.txt": "25f051a9c03bba7b611589790e9cc8530b7f37422559525791dfddf5bd15f6e4",
+   "<review directory>/runs/blind-values.json": "b2270b8f787b0a61f0509050689514a167ebb34782cccf235c41fa4a3c6a8aaf",
+   "<review directory>/runs/checks.json": "cc4a378a119819b79e329f0f1a8a10c22832db39ab3addb80678669de76655cc",
+   "<review directory>/runs/compare.json": "6edc62bea4cb82f3bd3e430305ebdb0c1b0720adf5410f8f4f0d76281543c647",
+   "<review directory>/runs/controls.json": "57ad48d8cf06f678131c4053b6ae8d77bc1d42d435e49750bca29a41bbea9e95",
+   "<review directory>/runs/ctrl-N2-mloop1.01.json": "17c66d8aba363819ddf6415040c7f0b28b4ff634e87556f0c0b9d5af53b7ecdf",
+   "<review directory>/runs/ctrl-N3-colour-ab-cf.json": "0ba1588274f7340f36ddab17704c429a58c25a4849e9654157b12e2b7ed58561",
+   "<review directory>/runs/ctrl-N4-swap-t.json": "933891e9a6f3e1f02e4ba1769b4e6d7ccf2ceb638d48024f952594897eadb508",
+   "<review directory>/runs/ctrl-N6-massless-bubble.json": "cd6d15d09d63093ae39712cd6416a756726f3cb01c0a88dc570f3667e6f21478",
+   "<review directory>/runs/ctrl-ref-nq96.json": "f6d9336b2080cf494ade1e9653d4c44ba11e5a28315d8d2f192a3f4908ca1c02",
+   "<review directory>/runs/dbg-32.txt": "47b017152f1f803de8d9a2fe4bc841406bee8630a91ac5ae5ef2537d7e7a27c9",
+   "<review directory>/runs/dbg-48.txt": "cad53b57a28a03db8c012ca03f363ea7868a793056f84cba2da876009d85349d",
+   "<review directory>/runs/dbg2-32.txt": "c6ea76f5da0e5fb09e5f53ad914e7a2ec8e06cad4ec6a858816de3cd0e846253",
+   "<review directory>/runs/dbg2-48.txt": "8206c1ce428dac0470d201f65d0b8804d14935b8dff46db5186d9cc3b24284cf",
+   "<review directory>/runs/dbg3-2-32.txt": "0dceafe41ddda69cb669895df943b73e5547ff1ff96232841b1fff7940b5bb7b",
+   "<review directory>/runs/dbg3-2-48.txt": "9c43a71cfcd1a3316b3685819fa4b9d3fe3abbfe425a87d8e035afdab44212b1",
+   "<review directory>/runs/dbg3-4-32.txt": "0dceafe41ddda69cb669895df943b73e5547ff1ff96232841b1fff7940b5bb7b",
+   "<review directory>/runs/dbg3-4-48.txt": "9c43a71cfcd1a3316b3685819fa4b9d3fe3abbfe425a87d8e035afdab44212b1",
+   "<review directory>/runs/dbg4-0.5-24.txt": "65ec2e12f626643b085c62b4f01428691d8e31d7f67050587ba85c0a86c97064",
+   "<review directory>/runs/dbg4-0.5-32.txt": "1234f174abdd740a2e772e5339f0662bd0a6e72e480d59e90e1b191575fe2780",
+   "<review directory>/runs/dbg4-0.5-48.txt": "01b68b8d090cff04908607c6c4564bc52e5409ee48019aab3a07a7f5ff1a86a3",
+   "<review directory>/runs/dbg4-1-24.txt": "65ec2e12f626643b085c62b4f01428691d8e31d7f67050587ba85c0a86c97064",
+   "<review directory>/runs/dbg4-1-32.txt": "1234f174abdd740a2e772e5339f0662bd0a6e72e480d59e90e1b191575fe2780",
+   "<review directory>/runs/dbg4-1-48.txt": "01b68b8d090cff04908607c6c4564bc52e5409ee48019aab3a07a7f5ff1a86a3",
+   "<review directory>/runs/dbg5-0.5-24.txt": "65ec2e12f626643b085c62b4f01428691d8e31d7f67050587ba85c0a86c97064",
+   "<review directory>/runs/dbg5-0.5-32.txt": "1234f174abdd740a2e772e5339f0662bd0a6e72e480d59e90e1b191575fe2780",
+   "<review directory>/runs/dbg5-0.5-48.txt": "01b68b8d090cff04908607c6c4564bc52e5409ee48019aab3a07a7f5ff1a86a3",
+   "<review directory>/runs/dbg5-1-24.txt": "65ec2e12f626643b085c62b4f01428691d8e31d7f67050587ba85c0a86c97064",
+   "<review directory>/runs/dbg5-1-32.txt": "1234f174abdd740a2e772e5339f0662bd0a6e72e480d59e90e1b191575fe2780",
+   "<review directory>/runs/dbg5-1-48.txt": "01b68b8d090cff04908607c6c4564bc52e5409ee48019aab3a07a7f5ff1a86a3",
+   "<review directory>/runs/dev-archived-nq16.json": "a6c2b3d298cd3cebf30dd74181b25ebfb5a1049635ecdf2f5d61ca1200b909f9",
+   "<review directory>/runs/dev-archived-nq64.json": "eefdbcffe1ff08effcdf649ed41d7740ae8f1a80ae54d386d618e361c23b57c7",
+   "<review directory>/runs/event-archived.txt": "5bf7cb9b3a428d0721257c2aeb580088b7a7841df82484e16fcae99b51615e11",
+   "<review directory>/runs/event-authors.txt": "160f1ba7d235460f03efd49143b2260156751112fa9bcdcde3d3353532d83432",
+   "<review directory>/runs/freeze-cfg.json": "28956bb60ea898bab84f2333f850846a008e15d2034496db34bec8a697336c10",
+   "<review directory>/runs/prod-archived-A-nq160-lam0.25.json": "72eec486e7a4054292386b80cda8f7fe5c7764464b3d0f50b01da3ab2a7735e2",
+   "<review directory>/runs/prod-archived-B-nq128-lam0.25.json": "7851af2ad7a9162ff8e867bebe9bb156aa483874f194face93720f897a181c88",
+   "<review directory>/runs/prod-archived-C-nq128-lam0.15.json": "27b9ecd434f0520afaae34f303bd1b88c888de5fb0648648aeff1d1cac6930b4",
+   "<review directory>/runs/prod-authors-A-nq160-lam0.25.json": "3410220363eb8d1a7b11a4e216975bf0db5165590b7a6fef95967451a4da3912",
+   "<review directory>/runs/prod-authors-B-nq128-lam0.25.json": "5d6b6e41c8876d2ef219079b46329256ce016cf331940c0d1e47d42e449b3eeb",
+   "<review directory>/runs/prod-authors-C-nq128-lam0.15.json": "cbe77475b147805feca2043a0c04c46b734093c0593592fe7d1b152e079f5b59",
+   "<review directory>/t1rev/src/amp.rs": "f41706949032c6305be241f16fe89e1487d7615e046b0b44dae0b339a83f2754",
+   "<review directory>/t1rev/src/cx.rs": "71e7ca096490030d27172c38748235c067c69b917db2a7be43569cdfa91dbae3",
+   "<review directory>/t1rev/src/main.rs": "ac62c59ada37c681217f016dc59525a1b7b19551b67ad16658cd1be019c94792",
+   "<review directory>/t1rev/src/poly.rs": "fae871aa8e50fd875cef0c76d19c099dfee6faf07b89f2757925348f3a28b06e",
+   "<review directory>/t1rev/src/secdec.rs": "a1bac7fbbb66a9e4cd7e387b1856d42d4cebc38eaa9e7615dc50f25938bd9855",
+   "<review directory>/t1rev/src/ser.rs": "5fbf189e11c40d1b19a4efd5ed9335c2d01a09af790d687347143561d0f8279a",
+   "<review directory>/t1rev/src/trace.rs": "1ff393de4b5e492f9f8cd1df905dd62d60a295a4c4dcf7899aa5947fecae2b33",
+   "<review directory>/t1rev/Cargo.toml": "9490499ed64abc501fc70e2d51c159d68050a21c1c6b1194bf5a9a2ddd1b03bf"
+  },
+  "privacy_scan": {
+   "patterns": [
+    "absolute shared-filesystem root",
+    "absolute home root",
+    "build-cache user path",
+    "user name",
+    "user e-mail (2 patterns)"
+   ],
+   "hits_in_record": 0
+  }
+ }
+}
