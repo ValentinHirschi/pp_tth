@@ -2,8 +2,8 @@
  "schema": "pp-tth-remaining-inventory-v1",
  "cell": "gg-two_loop_born-0",
  "as_of": {
-  "origin_main": "7801843ac5391a3e8a70e373b1371121189d82da",
-  "utc": "2026-12-11T05:31:47Z"
+  "origin_main": "9f58dfcddd95d8ac448fe4c212a37242dd18f2e5",
+  "utc": "2026-12-11T06:23:26Z"
  },
  "unit": "graphs",
  "unit_note": "One graph = one labelled directed route with a stable 32-hex id (fixed beam, top and flavour labels; both orientations of a closed fermion or ghost loop are separate graphs). Public text calls the same unit \"directed routes\" or \"directed IDs\". \"Representatives\" (SCOUTING.md 3,652) are symmetry-merged GammaLoop representatives over all n_l powers and are a different unit.",
@@ -754,10 +754,10 @@
    "count": 297,
    "status": "partial",
    "progress": {
-    "complete": 219,
+    "complete": 257,
     "partial": 0,
     "in_progress": 0,
-    "not_started": 78
+    "not_started": 40
    },
    "public": [
     {
@@ -787,14 +787,21 @@
      "path": "benchmarks/gg-nl0-one-loop-products-stage3-batchA3v2/README.md",
      "board_post": null,
      "scope": "archived 500 GeV and 1 TeV events, eps^-4 to eps^1; 't Hooft-Veltman single-graph building blocks (Feynman gauge with ghosts; not gauge invariant); 8 released without a label (D2903, D3040, D3045, D3059, D3167, D3304, D3309 and D3323) and 8 with one: 'factor-level C check misses at ε² (1 of 64 components) at the archived event; graph-level C passes' (D2907, D2999, D3005 and D3020); 'route P misses P1/P2 thresholds at 1 TeV; u (via a_B) covers it; independent value agrees within T at 1 TeV' (D3171, D3263, D3269 and D3284); every graph agrees with the reviewer's own values in sign and within tolerance at both events (32 of 32 graph-events)"
+    },
+    {
+     "what": "Values of the 38 graphs of the third stage's B1 set (products of two one-loop subgraphs, each containing one of the four collinear three-gluon-vertex triangle classes with an eps^-2 leading pole), bare single-graph building blocks with an uncertainty per value, the independent reviewer's own values for all 38, an independent review and a standard-library verifier",
+     "commit": "9f58dfcddd95d8ac448fe4c212a37242dd18f2e5",
+     "path": "benchmarks/gg-nl0-one-loop-products-stage3-batchB1/README.md",
+     "board_post": null,
+     "scope": "archived 500 GeV and 1 TeV events, eps^-4 to eps^1; 't Hooft-Veltman single-graph building blocks (Feynman gauge with ghosts; not gauge invariant); all 38 released with labels: 'single producer route (B-sub) at graph orders ε⁻¹..ε¹; library L agrees at graph orders ε⁻⁴..ε⁻²; independent reviewer value at every order'; 'ε¹ uncertainty floor: at graph order ε¹, u = max(a_B, |B-sub − reviewer value|), applied mechanically from the review's per-graph u_eps1_floor_over_G'; for D2838, D2949, D2953, D2967 and D2973 graph order eps^1 at 1 TeV is withheld in all 8 blocks: 'ε¹ at 1 TeV withheld: route disagreement'; everything else, including eps^1 at the archived event, is released"
     }
    ],
    "in_flight": [
     {
-     "what": "Third stage of the one-loop products, B set (78 graphs): sign root cause fixed (producer factor-reuse key); B1 (38 graphs) in production with the full orientation-independent sign control; B2/B3 (36 graphs with new box integrals) await a measured cost re-estimate; 4 graphs with a four-gluon vertex (D3630, D3634, D3651, D3658) excluded pending support in both routes"
+     "what": "Third stage of the one-loop products, B2 and B3 sets (36 graphs with new box integrals): await a measured cost re-estimate; 4 graphs with a four-gluon vertex (D3630, D3634, D3651, D3658) excluded pending support in both routes"
     }
    ],
-   "remains": "78 graphs have no public graph-level value: the third stage's B set (74 graphs, and 4 with a four-gluon vertex excluded for now). 219 are complete: 16 with benchmarks/gg-nl0-one-loop-products-stage3-batchA3v2 (11 Dec 2026; the A3 set after the sign fix: 8 without a label and 8 with one), 108 with benchmarks/gg-nl0-one-loop-products-stage3-batchA-A2 (11 Dec 2026; third stage, sets A and A2: 52 without a label and 56 with one; 30 of them were partial for some hours until an independent check covered their remaining one-loop factor), 53 with the release benchmarks/gg-pure-gauge-factorised53 and 42 with benchmarks/gg-nl0-one-loop-products-stage2 (10 Dec 2026), the 36 triangle x current graphs and the six bubble x soft-box graphs D0313, D0314, D0697, D0698, D1805 and D1806 that the first stage withheld. Stage-2 labels: 84 graph-events: 48 released without a label and 36 with one; every central value from route A; at 1 TeV route B is a supplementary value only, for the six soft-word graphs (D0154, D0155, D0158, D0159, D0737, D0738) and the six bubble x soft-box graphs (D0313, D0314, D0697, D0698, D1805, D1806); not independently resolved: the figure-eight graphs D0906, D0911 and D0916, and D0092, D0093 and D0543 at 500 GeV.",
+   "remains": "40 graphs have no public graph-level value: the third stage's B2 and B3 sets (36 graphs) and 4 graphs of its B set with a four-gluon vertex, excluded for now. 257 are complete: 38 with benchmarks/gg-nl0-one-loop-products-stage3-batchB1 (11 Dec 2026; the B1 set, all with labels; for 5 of them graph order eps^1 at 1 TeV is withheld), 16 with benchmarks/gg-nl0-one-loop-products-stage3-batchA3v2 (11 Dec 2026; the A3 set after the sign fix: 8 without a label and 8 with one), 108 with benchmarks/gg-nl0-one-loop-products-stage3-batchA-A2 (11 Dec 2026; third stage, sets A and A2: 52 without a label and 56 with one; 30 of them were partial for some hours until an independent check covered their remaining one-loop factor), 53 with the release benchmarks/gg-pure-gauge-factorised53 and 42 with benchmarks/gg-nl0-one-loop-products-stage2 (10 Dec 2026), the 36 triangle x current graphs and the six bubble x soft-box graphs D0313, D0314, D0697, D0698, D1805 and D1806 that the first stage withheld. Stage-2 labels: 84 graph-events: 48 released without a label and 36 with one; every central value from route A; at 1 TeV route B is a supplementary value only, for the six soft-word graphs (D0154, D0155, D0158, D0159, D0737, D0738) and the six bubble x soft-box graphs (D0313, D0314, D0697, D0698, D1805, D1806); not independently resolved: the figure-eight graphs D0906, D0911 and D0916, and D0092, D0093 and D0543 at 500 GeV.",
    "needs": [
     "one-loop tensor integrals with massive top lines through the eps orders needed by the product (eps^2 of each factor against the other's double pole)",
     "graph-level numerator assembly of the product and Born projection"
@@ -864,13 +871,20 @@
      "path": "benchmarks/gg-nl0-one-loop-products-stage3-batchA-A2/review/addendum-20261211/sign-audit/extract.json",
      "commit": "621a928a926e8a83a782cc83c58409895fd3633d",
      "kind": "independent"
+    },
+    {
+     "what": "Independent review of the B1 set (Claude Opus 5.5 (independent account), not a fresh context; pre-registered; record gg-nl0-one-loop-products-stage3-batchB1-independent, sha256 f5313143): the reviewer's own values for all 38 graphs at every graph order and both events; leading-order sign ratio +1 in all 608 blocks; its pre-registered rule passes 71 of 76 graph-events, the 5 failures are graph order eps^1 at 1 TeV (D2838, D2949, D2953, D2967 and D2973), which is withheld; release table 33 release with label, 5 release with label (partial)",
+     "path": "benchmarks/gg-nl0-one-loop-products-stage3-batchB1/fixtures/records/independent_review.json.gz",
+     "commit": "9f58dfcddd95d8ac448fe4c212a37242dd18f2e5",
+     "kind": "independent"
     }
    ],
    "caveats": [
     "Third stage, sets A and A2 (11 Dec 2026): 17 of the 108 graphs have an independent value and sign from the review's sample, and 11 more from the factor-coverage check below. The other 91 rest on the producer's routes, which share one numerator and assembly and cannot see an overall sign; no producer control tests an overall sign. The sign defect class found in the A3 set (fixed before its release) (a three-gluon vertex joining loop gluons on both sides of the top line) does not occur in A or A2.",
     "Of those 91, 30 graphs (D4926, D4929, D4931, D4953, D4954, D4976, D4982, D5029, D5083, D5102, D5104, D5158, D5171, D5233, D5321, D5363, D5376, D5432, D5439, D5443, D5471, D5511, D5537, D5560, D5592, D5602, D5618, D5631, D5657 and D5671) contained a one-loop factor (T18, T24–T26, T31, T33, T35–T38 or T54) that the stage-3 review did not cover. A pre-registered independent factor-coverage check (Claude Opus 5.5 (independent account), same session as the stage-3 review; record gg-nl0-stage3-factor-coverage-independent, sha256 183d121f) computed one graph per factor with its own engine (D4926, D4929, D4931, D4953, D4954, D4976, D4982, D5083, D5158, D5171 and D5233): all 11 pass the stage-3 rule at both events with the sign agreeing, so all 30 are factor-covered. For D5439, D5443 and D5511 the other factor, T05, rests on the stage-3 review's own value of the A3 graph D3269 (T05 x T21; in its pre-registered sample, passing at both events); the coverage check did not re-verify T05. The other 61 share both factors with graphs the reviewer computed itself or with the reviewed q q̄ one-loop products.",
     "Sign audit of every public graph with a [gtg]-type three-gluon vertex (Claude Opus 5.5 (independent account); record one-loop-products-gtg-sign-audit, sha256 4580b8e2): of 124 in-scope public graphs, 109 agree in sign, none is flipped and 15 could not be checked with its engine (D0092, D0093, D0094, D0095, D0096, D0097, D0543, D0557 and D0571 of this family, and six q q̄ nₗ⁰ graphs). The A3 sign error was in the producer's private factor-reuse key, not in the public route code. Both records are published as extracts in the review addendum of benchmarks/gg-nl0-one-loop-products-stage3-batchA-A2.",
-    "A3 set (released 11 Dec 2026 after the sign fix): only D2907, D3269 and D3304 have independent values from the reviewer's pre-registered sample; the other 13 rest on its post-comparison values of all 16 (one grid setting, no reviewer error estimate), so their tolerance is set by the producer's u. The factor T20 (D2903, D3040, D3045 and D3059) has no pre-registered independent value. All 16 agree in sign at both events."
+    "A3 set (released 11 Dec 2026 after the sign fix): only D2907, D3269 and D3304 have independent values from the reviewer's pre-registered sample; the other 13 rest on its post-comparison values of all 16 (one grid setting, no reviewer error estimate), so their tolerance is set by the producer's u. The factor T20 (D2903, D3040, D3045 and D3059) has no pre-registered independent value. All 16 agree in sign at both events.",
+    "B set, B1 (released 11 Dec 2026): the producer's pre-declared central route P is not valid for these collinear triangles and failed the pre-registered control C for 38 of 38 graphs; the release uses the producer's route B-sub, a single producer route at graph orders eps^-1 to eps^1 (library L reaches only eps^-4 to eps^-2), checked against the reviewer's own value at every order. The pre-declared sign control, which compared against route P, failed as declared; the reviewer's sign agrees in every block. For D2838, D2949, D2953, D2967 and D2973 the route difference at eps^1 and 1 TeV (d/T 1.00 to 5.72) is unresolved, so that order at that event is withheld; they are counted complete because every order at the archived event and every order through eps^0 at 1 TeV are public and independently checked."
    ]
   },
   {
@@ -1577,10 +1591,10 @@
   },
   "overlaps": [],
   "status_totals": {
-   "complete": 963,
+   "complete": 1001,
    "partial": 1,
    "in_progress": 0,
-   "not_started": 2349
+   "not_started": 2311
   }
  },
  "unreconciled": [
@@ -1601,7 +1615,7 @@
  ],
  "caveats": [
   "Status \"complete\" is per graph: a public value at the archived 500 GeV event with a publicly documented independent check (cited per family under independent_check). Most released subsets are gauge- and polarisation-reference dependent and are never physical subtotals. No amplitude total is formed or implied.",
-  "Of the 963 complete graphs, 771 carry computed public values (39 of them T1-family graphs with exact numerators and an independent review, four of them exactly zero; 219 of them products of two one-loop subgraphs; 192 of them gauge-dependent bubble insertions: 28 on massless hosts, four of which are zero only for the opposite-beam polarisation reference, 116 on massive hosts and 48 cross-line insertions on one-loop hosts with a three-gluon vertex); 126 are exact zeros (scaleless integrals), 50 are exact zeros because their colour tensor vanishes, and 16 are on-shell insertions on external legs, accounted for by the public two-loop gluon residue. These 192 are complete without a computed value of their own.",
+  "Of the 1,001 complete graphs, 809 carry computed public values (39 of them T1-family graphs with exact numerators and an independent review, four of them exactly zero; 257 of them products of two one-loop subgraphs; 192 of them gauge-dependent bubble insertions: 28 on massless hosts, four of which are zero only for the opposite-beam polarisation reference, 116 on massive hosts and 48 cross-line insertions on one-loop hosts with a three-gluon vertex); 126 are exact zeros (scaleless integrals), 50 are exact zeros because their colour tensor vanishes, and 16 are on-shell insertions on external legs, accounted for by the public two-loop gluon residue. These 192 are complete without a computed value of their own.",
   "The 28 Abelian open-top vertex graphs (class B) were released conditionally: 109 of 111 release checks pass, two strict precision targets and one second evaluation route are declared unmet, and the quoted uncertainty is an internal convergence estimate only; a second set of corrections is in progress. The 24 class-D graphs are released through eps^0. Both stay complete with the caveats listed on the closed-Higgs family.",
   "D0544 is partial through public sector projections; the running work on the main seven-line non-planar sector refines it (and the nₗ¹ light boxes) and does not start any other graph of this cell. The six T1-family graphs that were partial became complete with the exact-numerator release of 11 Dec 2026. 30 products of two one-loop subgraphs from the third-stage release of the same day were partial for some hours, until an independent check covered their remaining one-loop factor.",
   "The running gluon-channel calculation with the auxiliary-mass-flow method is one-loop and is not attributed to this cell.",
