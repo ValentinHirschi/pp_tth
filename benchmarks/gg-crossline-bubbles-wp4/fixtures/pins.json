@@ -1,0 +1,1476 @@
+{
+ "schema": "gg-crossline-bubbles-wp4/pins/1",
+ "records": {
+  "producer": {
+   "sha256": "863d6d592764da0e89b7f970d16034295f1838d72ae7089740a397aa59a68fea",
+   "extract": "fixtures/records/producer.extract.json"
+  },
+  "independent_review": {
+   "sha256": "d6d6705f9960c96153a943518ea927d2db9a8e1ca316c396717a846c1e04c3ee",
+   "extract": "fixtures/records/independent-review.extract.json",
+   "reviewer": "Claude Opus 5.5, fresh context, independent account",
+   "verdict": "PASS-WITH-LABELS: 36 of 72 graphs (12 of 24 hosts, all four cross families, both events, four charts, three parts, eps^-4..eps^0) independently recomputed by route C; all 36 PASS the pre-registered C2 rule with d_max <= 1.3e-9 of the largest coefficient and correct sign. C1 PASS, C3 PASS, C5 events and relation PASS, C5 chart-transport tolerance MISSED at 1.3e-11 (see failures). D0470's 1.3e-3 is conservative by ~2.4e6."
+  },
+  "pilot": {
+   "sha256": "2514b6c80e650b1eab56396d24a3683c27574b93308029f9fda345b0ff2b5c74",
+   "extract": "fixtures/records/pilot.extract.json"
+  }
+ },
+ "producer_commit": "fe34df3325f0ac90d2a7132627cea566b6f75621",
+ "production_binary_commit": "a2668428d2fe25a859bc6214556ae2f7342be482",
+ "production_binary_sha256": "e87a1fa6cb2ea2b9fade9523f0b243cb5847a67686fcd5a988e4ae3ec6aba41a",
+ "production_binary": "gg_crossline, built by the producer from the production binary commit",
+ "kernel_source_sha256_at_production_binary_commit": {
+  "src/bin/gg_crossline.rs": "fc19c3b1706e61020fb60c4691316ec7842601d6a0423e2b3dddf0fb2da98b2e",
+  "src/two_loop/crossline.rs": "4f281a09e00f3f44ef81a46b1e2e89f99c0cba29a17c19544fe3201819d34ba9",
+  "src/two_loop/crossline/cx.rs": "c42e77b68f4194955abdfcc53e779e8f3698ad138a4ad44e961c5a39885dba4c",
+  "src/two_loop/crossline/engine.rs": "e1244e450bdee0fd64195e7af9768faaa5fede336c6c6b922bc35a3a8245522f",
+  "src/two_loop/crossline/gg.rs": "043dd662a677397fdd861b703255b29dd0f28bfb43c4d80926a469fdbbf3f098",
+  "src/two_loop/crossline/hyper.rs": "dfcfec27bdc37525dd06b229a2a6bdc0038738523b916a4230a76abe34629ff2",
+  "src/two_loop/crossline/secdec.rs": "f178e8f1baf56d74851b9f89ce9ff6418201ba82e5794551510104982f829613"
+ },
+ "kernel_source_note": "the same files are on main (added unchanged from the production binary commit, with the module line in src/two_loop.rs and the flate2 and num-complex dependencies); fe34df3 has the same source",
+ "producer_files": {
+  "producer/README.md": {
+   "source": "benchmarks/gg-wp4-crossline-production/README.md",
+   "sha256": "b24e4901aeac33d6221b4a804c37de7a4062b5094593f45eaf6ee687e885eb89",
+   "compressed": false
+  },
+  "producer/analyse.py": {
+   "source": "benchmarks/gg-wp4-crossline-production/analyse.py",
+   "sha256": "c5b40a84bbeb1ced3a3a1a7c0c2fbe3210787804d87b174909c3f9592dea8127",
+   "compressed": false
+  },
+  "producer/lam_compare.py": {
+   "source": "benchmarks/gg-wp4-crossline-production/lam_compare.py",
+   "sha256": "e09ffd19622ad52c5b945688754410fd035847e065f76d278268369d219ec6bc",
+   "compressed": false
+  },
+  "producer/make_events.py": {
+   "source": "benchmarks/gg-wp4-crossline-production/make_events.py",
+   "sha256": "e6803ce7fedb994d8a72722cad1ddeb83f8ffaf9a095d694b1537f293f211bb3",
+   "compressed": false
+  },
+  "producer/run_jobs.sh": {
+   "source": "benchmarks/gg-wp4-crossline-production/run_jobs.sh",
+   "sha256": "ecd04caa008c6e13aba5261e831ad0bd3003548004ae35a36c2ff196e5748457",
+   "compressed": false
+  },
+  "producer/run_rusage.py": {
+   "source": "benchmarks/gg-wp4-crossline-production/run_rusage.py",
+   "sha256": "a159bbd8bbf11849d459a32e0ca167136e0e1c34a716377e5a05e7e196a0c5ea",
+   "compressed": false
+  },
+  "producer/events/archived-b-point.json": {
+   "source": "benchmarks/gg-wp4-crossline-production/events/archived-b-point.json",
+   "sha256": "edf18884c5f03b3f5c94151b8b03bca6a4e602f22d3a14255465391d5f800c80",
+   "compressed": false
+  },
+  "producer/events/archived-bt-point.json": {
+   "source": "benchmarks/gg-wp4-crossline-production/events/archived-bt-point.json",
+   "sha256": "f8e732261bb9149e25440e4c1f7e9ac15e506c6190bb17055b3e6e92f98e736a",
+   "compressed": false
+  },
+  "producer/events/archived-t-point.json": {
+   "source": "benchmarks/gg-wp4-crossline-production/events/archived-t-point.json",
+   "sha256": "66d5922062164c7b59e82a682a4f9a5e491e498b4b7547f11df16d5793396f99",
+   "compressed": false
+  },
+  "producer/events/authors1tev-b-point.json": {
+   "source": "benchmarks/gg-wp4-crossline-production/events/authors1tev-b-point.json",
+   "sha256": "3b98f09111060c587dc78241db76ab6f90c77ed3301c40f83f48bc8d86d1ddf5",
+   "compressed": false
+  },
+  "producer/events/authors1tev-bt-point.json": {
+   "source": "benchmarks/gg-wp4-crossline-production/events/authors1tev-bt-point.json",
+   "sha256": "2a847900f78ec6681e0d7ccb48205e77f1b9129f5ad8b027bd227fd12d200d83",
+   "compressed": false
+  },
+  "producer/events/authors1tev-t-point.json": {
+   "source": "benchmarks/gg-wp4-crossline-production/events/authors1tev-t-point.json",
+   "sha256": "0befc65515a24393512288ee24b0ab13f86e866220e40f8b6939f07a18ac81ca",
+   "compressed": false
+  },
+  "producer/onelooplib/src/main.rs": {
+   "source": "benchmarks/gg-wp4-crossline-production/onelooplib/src/main.rs",
+   "sha256": "2838045edb773522f020d474cbfc610ee11843aad45e920ae09693af27316cdd",
+   "compressed": false
+  },
+  "producer/onelooplib/src/bin/olm_eps.rs": {
+   "source": "benchmarks/gg-wp4-crossline-production/onelooplib/src/bin/olm_eps.rs",
+   "sha256": "9d08322303f9681b60fd518abdcb3e78b329f82dfdba98f7a5ad8886af23e215",
+   "compressed": false
+  },
+  "producer/onelooplib/Cargo.lock": {
+   "source": "benchmarks/gg-wp4-crossline-production/onelooplib/Cargo.lock",
+   "sha256": "3604b2c73bb651e603f2ec009c6491a976e455318a7f5369a04812332599f627",
+   "compressed": false
+  },
+  "producer/runs/plan-wp4.json": {
+   "source": "benchmarks/gg-wp4-crossline-production/runs/plan-wp4.json",
+   "sha256": "c9bf12180585f4e3c211ae0de9bc11ffd7230a5f3bf4e0c04ac3c4b24f70d981",
+   "compressed": false
+  },
+  "producer/runs/hosts.ids": {
+   "source": "benchmarks/gg-wp4-crossline-production/runs/hosts.ids",
+   "sha256": "60b1a102f7c2994a986d3dadb984f92f39761bcc6899ed2245154c8e7fedc07c",
+   "compressed": false
+  },
+  "producer/runs/lam-compare.txt": {
+   "source": "benchmarks/gg-wp4-crossline-production/runs/lam-compare.txt",
+   "sha256": "e17242914cb8903d529b452fc07d66ed5239d0b4b89abb2886ee17bfeaa6c643",
+   "compressed": false
+  },
+  "producer/runs/lib-combine.json": {
+   "source": "benchmarks/gg-wp4-crossline-production/runs/lib-combine.json",
+   "sha256": "035653f1af230e1639e95f1c89e1b017c4f79dc6028e07df8b9a650b8aab747e",
+   "compressed": false
+  },
+  "producer/runs/summary-final.json.gz": {
+   "source": "benchmarks/gg-wp4-crossline-production/runs/summary-final.json",
+   "sha256": "da064d7c3685fb20bd594efcd7888e3fcd05dd1924709522a73231a906e75b21",
+   "compressed": true
+  }
+ },
+ "producer_files_not_shipped": {
+  "benchmarks/gg-wp4-crossline-production/make_jobs.py": {
+   "sha256": "b42832fd426ad2dc50dcfa16782876b8cbfa86147decc3dbd9459ed62ee813fe",
+   "reason": "contains private paths; its output is shipped as producer/jobs-public.txt (mechanical substitution)"
+  },
+  "benchmarks/gg-wp4-crossline-production/onelooplib/Cargo.toml": {
+   "sha256": "066ad91fc298a2c0dc0b24518464be3acbd73bbf801bccb58c2ac2a0da55c4f4",
+   "reason": "contains private paths"
+  },
+  "benchmarks/gg-wp4-crossline-production/onelooplib/SOURCE-MANIFEST.sha256": {
+   "sha256": "4f9717a5c24ff0d123ae13b89a7e9b397d6c84d790e540b9cc9c77d9aecabc81",
+   "reason": "contains private paths"
+  },
+  "benchmarks/gg-wp4-crossline-production/plan_wp4.py": {
+   "sha256": "76337f8a23afd140a28ccfd182a4ba64d775ae9d8afae8f90a1b3373f7a9bd88",
+   "reason": "contains private paths; its output runs/plan-wp4.json is shipped"
+  },
+  "benchmarks/gg-wp4-crossline-production/runs/D0458-highres.json": {
+   "sha256": "c50041a851974ac7c74f8afab0849d82c1a73164bec31011ca906693694d6a95",
+   "reason": "per-host run file (size); the primary values are in runs/summary-final.json, shipped"
+  },
+  "benchmarks/gg-wp4-crossline-production/runs/D0458-nominal.json": {
+   "sha256": "112ef2af6b31e58d5705caafefd50089eb8e417685b2735b21db7e4e7a31025b",
+   "reason": "per-host run file (size); the primary values are in runs/summary-final.json, shipped"
+  },
+  "benchmarks/gg-wp4-crossline-production/runs/D0458-permuted.json": {
+   "sha256": "8ccbd2f42af6ce03e6673577705e354faa3bda93f7e07c13564dced1b718c224",
+   "reason": "per-host run file (size); the primary values are in runs/summary-final.json, shipped"
+  },
+  "benchmarks/gg-wp4-crossline-production/runs/D0461-highres.json": {
+   "sha256": "ce1751316b44f31916c7f4964f5f8513ac91dd75c205eeea88f00a17a36ee7ae",
+   "reason": "per-host run file (size); the primary values are in runs/summary-final.json, shipped"
+  },
+  "benchmarks/gg-wp4-crossline-production/runs/D0461-nominal.json": {
+   "sha256": "9a7d18f37546d285f0fd255732016afba9a7bfb3f1a4a1607abd839803578229",
+   "reason": "per-host run file (size); the primary values are in runs/summary-final.json, shipped"
+  },
+  "benchmarks/gg-wp4-crossline-production/runs/D0461-permuted.json": {
+   "sha256": "c09b7f278ea0bccb8a6cebdd7665aa1b1e3d1c67b9aa422ca72bfe26cc3fc511",
+   "reason": "per-host run file (size); the primary values are in runs/summary-final.json, shipped"
+  },
+  "benchmarks/gg-wp4-crossline-production/runs/D0463-highres.json": {
+   "sha256": "39184c2a8c33bcefad7934ae0ce28b9183f4fe13febe9bf98bdf4b937f25f51f",
+   "reason": "per-host run file (size); the primary values are in runs/summary-final.json, shipped"
+  },
+  "benchmarks/gg-wp4-crossline-production/runs/D0463-lam4.json": {
+   "sha256": "6cad285c1357258e4fd7317644ec413e629c0b0ff79767446dbe4d72751fbca6",
+   "reason": "per-host run file (size); the primary values are in runs/summary-final.json, shipped"
+  },
+  "benchmarks/gg-wp4-crossline-production/runs/D0463-lastset.json": {
+   "sha256": "4298f048b4c4a111ea3b516a76cb85ea50f07a806e560903e2ed5ce2f7a59373",
+   "reason": "per-host run file (size); the primary values are in runs/summary-final.json, shipped"
+  },
+  "benchmarks/gg-wp4-crossline-production/runs/D0463-nominal.json": {
+   "sha256": "9efd918bcd946c9da29177bb455d934842e274e0d1afa4cc2e1b90de7296e8ba",
+   "reason": "per-host run file (size); the primary values are in runs/summary-final.json, shipped"
+  },
+  "benchmarks/gg-wp4-crossline-production/runs/D0463-permuted.json": {
+   "sha256": "fe75bdac51768e86782e6734690c7aa232d22cf5ebad362e7ac3d0b478ee0540",
+   "reason": "per-host run file (size); the primary values are in runs/summary-final.json, shipped"
+  },
+  "benchmarks/gg-wp4-crossline-production/runs/D0465-highres.json": {
+   "sha256": "04315e0c61cdc41f02f5cf6ab1f0df3d84a23bbe86e03e583c74198b83a6bd00",
+   "reason": "per-host run file (size); the primary values are in runs/summary-final.json, shipped"
+  },
+  "benchmarks/gg-wp4-crossline-production/runs/D0465-lam4.json": {
+   "sha256": "5116711457826226c38a3c204f4d533b7173b6cf7b36ad2efe6c971494b70186",
+   "reason": "per-host run file (size); the primary values are in runs/summary-final.json, shipped"
+  },
+  "benchmarks/gg-wp4-crossline-production/runs/D0465-lastset.json": {
+   "sha256": "c66506b49db41c8e4ff121133c01e58dc99c2ed94a35aa8c8a8cf7dcf7c5dbda",
+   "reason": "per-host run file (size); the primary values are in runs/summary-final.json, shipped"
+  },
+  "benchmarks/gg-wp4-crossline-production/runs/D0465-nominal.json": {
+   "sha256": "c1dd3a31b88d2d76fd63f20cb1e637b1c414fc7c9d8d9419b0179cd7dca526cc",
+   "reason": "per-host run file (size); the primary values are in runs/summary-final.json, shipped"
+  },
+  "benchmarks/gg-wp4-crossline-production/runs/D0465-permuted.json": {
+   "sha256": "2dd9e752522ad163d5a794cf27d1140b8f733b192f9fda434f1f54a0ff49c1e7",
+   "reason": "per-host run file (size); the primary values are in runs/summary-final.json, shipped"
+  },
+  "benchmarks/gg-wp4-crossline-production/runs/D0467-highres.json": {
+   "sha256": "e0cad537827d326bfa3c077d2858dbf993e34f8744dee7b3d2ae274b36a018af",
+   "reason": "per-host run file (size); the primary values are in runs/summary-final.json, shipped"
+  },
+  "benchmarks/gg-wp4-crossline-production/runs/D0467-nominal.json": {
+   "sha256": "e7fbb500ce1a1ad9b5a850f70723959025e2aec014ddc3564c72dfa87ab4dac0",
+   "reason": "per-host run file (size); the primary values are in runs/summary-final.json, shipped"
+  },
+  "benchmarks/gg-wp4-crossline-production/runs/D0467-permuted.json": {
+   "sha256": "e5bc04d52c62e5f766b61c1d602739268d37ccbc7f7a0c6c4193e50974269cea",
+   "reason": "per-host run file (size); the primary values are in runs/summary-final.json, shipped"
+  },
+  "benchmarks/gg-wp4-crossline-production/runs/D0469-highres.json": {
+   "sha256": "b28f43dd197e79df78e8b446edc9784da96e571a0cbe3268655f0e54bce5b617",
+   "reason": "per-host run file (size); the primary values are in runs/summary-final.json, shipped"
+  },
+  "benchmarks/gg-wp4-crossline-production/runs/D0469-lam4.json": {
+   "sha256": "4478b6b5b48fdb5e3eba16c36295cc29f639b833e6e1d4e4d51028fcefcd9fdc",
+   "reason": "per-host run file (size); the primary values are in runs/summary-final.json, shipped"
+  },
+  "benchmarks/gg-wp4-crossline-production/runs/D0469-lastset.json": {
+   "sha256": "12fe71575e4b6abc886d030012ae7de90da46aa186d5d11892f22189d67fd591",
+   "reason": "per-host run file (size); the primary values are in runs/summary-final.json, shipped"
+  },
+  "benchmarks/gg-wp4-crossline-production/runs/D0469-nominal.json": {
+   "sha256": "11321b9918e4a8390ce566a5d682bed815c0c9ba690e12b87230cf0c43d4f05b",
+   "reason": "per-host run file (size); the primary values are in runs/summary-final.json, shipped"
+  },
+  "benchmarks/gg-wp4-crossline-production/runs/D0469-permuted.json": {
+   "sha256": "0102ff701682679dd05663672354a445385fd5e510d07d5ee57b6f706604e8a2",
+   "reason": "per-host run file (size); the primary values are in runs/summary-final.json, shipped"
+  },
+  "benchmarks/gg-wp4-crossline-production/runs/D0470-highres.json": {
+   "sha256": "173df2fd0f3c51155bbff5e23b864e0eabe995290e6abbed2b432950c945ec23",
+   "reason": "per-host run file (size); the primary values are in runs/summary-final.json, shipped"
+  },
+  "benchmarks/gg-wp4-crossline-production/runs/D0470-lam12.json": {
+   "sha256": "b4ca3ec9d40e436a94eaaa0c4691ae6edd1f912ebc8da863b728e9e92672d3fe",
+   "reason": "per-host run file (size); the primary values are in runs/summary-final.json, shipped"
+  },
+  "benchmarks/gg-wp4-crossline-production/runs/D0470-lam4-highres.json": {
+   "sha256": "56af4bce0d4b3d1d3643b09c151b07957db2f0682487b1fd55c0ed540972662a",
+   "reason": "per-host run file (size); the primary values are in runs/summary-final.json, shipped"
+  },
+  "benchmarks/gg-wp4-crossline-production/runs/D0470-lam4.json": {
+   "sha256": "9d5667383d700afee3722973d25db0ac7b77ffa9a65548091cdaee7a62f703cc",
+   "reason": "per-host run file (size); the primary values are in runs/summary-final.json, shipped"
+  },
+  "benchmarks/gg-wp4-crossline-production/runs/D0470-lastset.json": {
+   "sha256": "760af9361031dfc01ff4c4dbc6a61396104d83c8b5cba8fbb9edae3798546276",
+   "reason": "per-host run file (size); the primary values are in runs/summary-final.json, shipped"
+  },
+  "benchmarks/gg-wp4-crossline-production/runs/D0470-nominal.json": {
+   "sha256": "15bb958b7013f07e8c0356cf5d17d68d2ba5febc8993959108e7f72bba512000",
+   "reason": "per-host run file (size); the primary values are in runs/summary-final.json, shipped"
+  },
+  "benchmarks/gg-wp4-crossline-production/runs/D0470-permuted.json": {
+   "sha256": "5ed81e1d3a26c73100a5fd1e381377474831b2cb70dbcd23791d3f923486dd06",
+   "reason": "per-host run file (size); the primary values are in runs/summary-final.json, shipped"
+  },
+  "benchmarks/gg-wp4-crossline-production/runs/D0472-highres.json": {
+   "sha256": "f50ce6e70468b8f96e6657755d9b9d0ab00bd6304465c84dbc06a625d23dc4ac",
+   "reason": "per-host run file (size); the primary values are in runs/summary-final.json, shipped"
+  },
+  "benchmarks/gg-wp4-crossline-production/runs/D0472-nominal.json": {
+   "sha256": "8250b7f0463f2137e418c55e01786172fce96f84741907fa52ca6ac692570bd5",
+   "reason": "per-host run file (size); the primary values are in runs/summary-final.json, shipped"
+  },
+  "benchmarks/gg-wp4-crossline-production/runs/D0472-permuted.json": {
+   "sha256": "0a30aa1bf2fc57769a16ba9fbffeb4ffa20a4ed825217298abde636a433941a0",
+   "reason": "per-host run file (size); the primary values are in runs/summary-final.json, shipped"
+  },
+  "benchmarks/gg-wp4-crossline-production/runs/D0473-highres.json": {
+   "sha256": "eafbd3f99b0a4628bb31a9dc11773d9c9706b1c79d06397d7d143d302fc57e9f",
+   "reason": "per-host run file (size); the primary values are in runs/summary-final.json, shipped"
+  },
+  "benchmarks/gg-wp4-crossline-production/runs/D0473-nominal.json": {
+   "sha256": "e5af3148568b1709744f71ef7b1ea919d0e7c67b7ad97d515008a5ca0d64b3bd",
+   "reason": "per-host run file (size); the primary values are in runs/summary-final.json, shipped"
+  },
+  "benchmarks/gg-wp4-crossline-production/runs/D0473-permuted.json": {
+   "sha256": "9a8bed09d0f66ef045594ca638005d17f067dfb1389332601e794975dc249d79",
+   "reason": "per-host run file (size); the primary values are in runs/summary-final.json, shipped"
+  },
+  "benchmarks/gg-wp4-crossline-production/runs/D0475-highres.json": {
+   "sha256": "067e69c53ad64298b6cb6d6ab10220ad1a09c397eb457ab447ec978166490cb9",
+   "reason": "per-host run file (size); the primary values are in runs/summary-final.json, shipped"
+  },
+  "benchmarks/gg-wp4-crossline-production/runs/D0475-lam4.json": {
+   "sha256": "3a929f850e404285bb94d61f65a58fed2ea57db9eeb14c3c7c55e70963182fb7",
+   "reason": "per-host run file (size); the primary values are in runs/summary-final.json, shipped"
+  },
+  "benchmarks/gg-wp4-crossline-production/runs/D0475-lastset.json": {
+   "sha256": "bcf026592d92fbd7ea9032f32d58dd3acce4e2369d385f60333cb57bfa41d087",
+   "reason": "per-host run file (size); the primary values are in runs/summary-final.json, shipped"
+  },
+  "benchmarks/gg-wp4-crossline-production/runs/D0475-nominal.json": {
+   "sha256": "02d8110daab801e12ddd38271b12f48386eab08faafccaa8de469ceb20914a98",
+   "reason": "per-host run file (size); the primary values are in runs/summary-final.json, shipped"
+  },
+  "benchmarks/gg-wp4-crossline-production/runs/D0475-permuted.json": {
+   "sha256": "0f5b61c435a350a6c42719fe257622cf83a4c78929365fad2eeffc1b55d50264",
+   "reason": "per-host run file (size); the primary values are in runs/summary-final.json, shipped"
+  },
+  "benchmarks/gg-wp4-crossline-production/runs/D0476-highres.json": {
+   "sha256": "2e7042c1fee3008c3b7f94916628ef6356d62621760fe917752b8175148878b9",
+   "reason": "per-host run file (size); the primary values are in runs/summary-final.json, shipped"
+  },
+  "benchmarks/gg-wp4-crossline-production/runs/D0476-nominal.json": {
+   "sha256": "686bccd1ceaa9c1535145a9ea76904c2b58469730b56716676220629c7b78114",
+   "reason": "per-host run file (size); the primary values are in runs/summary-final.json, shipped"
+  },
+  "benchmarks/gg-wp4-crossline-production/runs/D0476-permuted.json": {
+   "sha256": "0c62533e6527bea56178c4d8d27686408bff5ead6e69a71b8c6fbf1aa0731621",
+   "reason": "per-host run file (size); the primary values are in runs/summary-final.json, shipped"
+  },
+  "benchmarks/gg-wp4-crossline-production/runs/D0478-highres.json": {
+   "sha256": "9f89c17823754545c8de649d7b339b0123bebabf7229998118e181b3fb449589",
+   "reason": "per-host run file (size); the primary values are in runs/summary-final.json, shipped"
+  },
+  "benchmarks/gg-wp4-crossline-production/runs/D0478-lam12.json": {
+   "sha256": "cae85b6559e843c925c96cc101bc76928a98f1206b440fdf3c8c2b34f9200d18",
+   "reason": "per-host run file (size); the primary values are in runs/summary-final.json, shipped"
+  },
+  "benchmarks/gg-wp4-crossline-production/runs/D0478-lam4-highres.json": {
+   "sha256": "e7c26ae3a6382518b40202fa682fa78f85a80e71571745f351ade4e8509683e3",
+   "reason": "per-host run file (size); the primary values are in runs/summary-final.json, shipped"
+  },
+  "benchmarks/gg-wp4-crossline-production/runs/D0478-lam4.json": {
+   "sha256": "bbf74c7b67efe0618b1661d066f568382891785d934d4f48131a7e815222b53b",
+   "reason": "per-host run file (size); the primary values are in runs/summary-final.json, shipped"
+  },
+  "benchmarks/gg-wp4-crossline-production/runs/D0478-lastset.json": {
+   "sha256": "814f59b9d3d4b19ed7ea49293d7d4ed4325c371a62fad3f15b630e93f23f77f2",
+   "reason": "per-host run file (size); the primary values are in runs/summary-final.json, shipped"
+  },
+  "benchmarks/gg-wp4-crossline-production/runs/D0478-nominal.json": {
+   "sha256": "0f404b0fb057ce74d90abc2ac06e280fc7a78c2a7f55797399a8c8bd3f9fcc8e",
+   "reason": "per-host run file (size); the primary values are in runs/summary-final.json, shipped"
+  },
+  "benchmarks/gg-wp4-crossline-production/runs/D0478-permuted.json": {
+   "sha256": "b511aca2c9e24190bfa3ad131494d7fc0d609363c92f5e45d1513320d274b902",
+   "reason": "per-host run file (size); the primary values are in runs/summary-final.json, shipped"
+  },
+  "benchmarks/gg-wp4-crossline-production/runs/D0486-highres.json": {
+   "sha256": "9a75cd2699e025608ff4f75afb0c29bd0170f169c6707b5f90441afb8ea7623c",
+   "reason": "per-host run file (size); the primary values are in runs/summary-final.json, shipped"
+  },
+  "benchmarks/gg-wp4-crossline-production/runs/D0486-nominal.json": {
+   "sha256": "f8258c97db8b1594a82cdb8ba69d99b3d7ebcaacfcc1c133dc1718175a891fd7",
+   "reason": "per-host run file (size); the primary values are in runs/summary-final.json, shipped"
+  },
+  "benchmarks/gg-wp4-crossline-production/runs/D0486-permuted.json": {
+   "sha256": "8a55ea372064246f7bdb0a37f3b5e13e545e880c7b2640fcf2461c2a1804d89e",
+   "reason": "per-host run file (size); the primary values are in runs/summary-final.json, shipped"
+  },
+  "benchmarks/gg-wp4-crossline-production/runs/D0489-highres.json": {
+   "sha256": "edaf3584935f3e348bd0351ebe32a90af580bae42716067618e30dabf1db187a",
+   "reason": "per-host run file (size); the primary values are in runs/summary-final.json, shipped"
+  },
+  "benchmarks/gg-wp4-crossline-production/runs/D0489-nominal.json": {
+   "sha256": "e40b9a28c1aa7ac21ebfe6138d8f325a0357fbc2ddbde927f833fbaf7d652d6c",
+   "reason": "per-host run file (size); the primary values are in runs/summary-final.json, shipped"
+  },
+  "benchmarks/gg-wp4-crossline-production/runs/D0489-permuted.json": {
+   "sha256": "26a5cbc401f509bac8ccfc24769454f758c55887db2e062b0b4c06b833df2d99",
+   "reason": "per-host run file (size); the primary values are in runs/summary-final.json, shipped"
+  },
+  "benchmarks/gg-wp4-crossline-production/runs/D0491-highres.json": {
+   "sha256": "5b2b8890849190d84cbb562ad3f7ae499ac457de6fe463993684fae795b8a265",
+   "reason": "per-host run file (size); the primary values are in runs/summary-final.json, shipped"
+  },
+  "benchmarks/gg-wp4-crossline-production/runs/D0491-lam4.json": {
+   "sha256": "bfbea6f34c20e6205bf545e11a0abd6374468fe8f3f01fee95dde585d16872d9",
+   "reason": "per-host run file (size); the primary values are in runs/summary-final.json, shipped"
+  },
+  "benchmarks/gg-wp4-crossline-production/runs/D0491-lastset.json": {
+   "sha256": "c1d1f593baa731c8dde4551da7062d256ac0383f1491ae378eaf972b765d54bf",
+   "reason": "per-host run file (size); the primary values are in runs/summary-final.json, shipped"
+  },
+  "benchmarks/gg-wp4-crossline-production/runs/D0491-nominal.json": {
+   "sha256": "807067fd3724fe03bdea9659852e40d8d9ec30146416eb0d406d6deb64b14c77",
+   "reason": "per-host run file (size); the primary values are in runs/summary-final.json, shipped"
+  },
+  "benchmarks/gg-wp4-crossline-production/runs/D0491-permuted.json": {
+   "sha256": "1e9452423f2fb2390464399b4832fc5227af9dea7b2cf9041d2283d94ef84a8c",
+   "reason": "per-host run file (size); the primary values are in runs/summary-final.json, shipped"
+  },
+  "benchmarks/gg-wp4-crossline-production/runs/D0493-highres.json": {
+   "sha256": "6ab427c290967dfb296fcc49fb1725b6a6fb68cba9a783d1491a7519923ad876",
+   "reason": "per-host run file (size); the primary values are in runs/summary-final.json, shipped"
+  },
+  "benchmarks/gg-wp4-crossline-production/runs/D0493-lam4.json": {
+   "sha256": "24baa81ffb03bbd48120b7747d3cc74b222560ff8ea758eaff430d94c4e54c5f",
+   "reason": "per-host run file (size); the primary values are in runs/summary-final.json, shipped"
+  },
+  "benchmarks/gg-wp4-crossline-production/runs/D0493-lastset.json": {
+   "sha256": "37084d7f860fe29453c66cdf4ab454ab618a4a76ccfd644d2535468b25d2f144",
+   "reason": "per-host run file (size); the primary values are in runs/summary-final.json, shipped"
+  },
+  "benchmarks/gg-wp4-crossline-production/runs/D0493-nominal.json": {
+   "sha256": "e2be7d5e7bc13f77ad725d2754750f88eecb022010c68d6f86e103c0bc5ccf99",
+   "reason": "per-host run file (size); the primary values are in runs/summary-final.json, shipped"
+  },
+  "benchmarks/gg-wp4-crossline-production/runs/D0493-permuted.json": {
+   "sha256": "26cb32fbe69d18992d1976b921c6b42cfe82e2ee329ce0fafec368d6323656ff",
+   "reason": "per-host run file (size); the primary values are in runs/summary-final.json, shipped"
+  },
+  "benchmarks/gg-wp4-crossline-production/runs/D0495-highres.json": {
+   "sha256": "5f2f63520093b4ec89e481d55195385ba223c7f8fc7572b4137ff05258326d05",
+   "reason": "per-host run file (size); the primary values are in runs/summary-final.json, shipped"
+  },
+  "benchmarks/gg-wp4-crossline-production/runs/D0495-nominal.json": {
+   "sha256": "f49df01db367365957dd870870b56ad461581db41acfea51c2d65e17dd70bbd9",
+   "reason": "per-host run file (size); the primary values are in runs/summary-final.json, shipped"
+  },
+  "benchmarks/gg-wp4-crossline-production/runs/D0495-permuted.json": {
+   "sha256": "9301ac32cf42c6737bbce2343f9483b1ad81110e2762e6c7cdbdcb27cec6ab12",
+   "reason": "per-host run file (size); the primary values are in runs/summary-final.json, shipped"
+  },
+  "benchmarks/gg-wp4-crossline-production/runs/D0497-highres.json": {
+   "sha256": "846870b9cf29ff1d55a951f484ce5297479fe6904d92c4c9a3bbf7c8a8f995e6",
+   "reason": "per-host run file (size); the primary values are in runs/summary-final.json, shipped"
+  },
+  "benchmarks/gg-wp4-crossline-production/runs/D0497-lam4.json": {
+   "sha256": "240e0af1e610e598b2ea0afbbfd85176dbb2da2d19d7d4bb628fc885f6d05999",
+   "reason": "per-host run file (size); the primary values are in runs/summary-final.json, shipped"
+  },
+  "benchmarks/gg-wp4-crossline-production/runs/D0497-lastset.json": {
+   "sha256": "f5e567530da87748a0336de948307b870bedbd6c302f426b56f0b1aa330cad49",
+   "reason": "per-host run file (size); the primary values are in runs/summary-final.json, shipped"
+  },
+  "benchmarks/gg-wp4-crossline-production/runs/D0497-nominal.json": {
+   "sha256": "90860b40bb03c3ad703d4d0ed0bfa5328addf51cdc098ee342bf823d129ff101",
+   "reason": "per-host run file (size); the primary values are in runs/summary-final.json, shipped"
+  },
+  "benchmarks/gg-wp4-crossline-production/runs/D0497-permuted.json": {
+   "sha256": "5f3c4b978c144e9ca9ea43528652ab8bf317135b55ba233f6cf49a5a76ccac7a",
+   "reason": "per-host run file (size); the primary values are in runs/summary-final.json, shipped"
+  },
+  "benchmarks/gg-wp4-crossline-production/runs/D0498-highres.json": {
+   "sha256": "b60a0ca470bdbbdf4e7734b69bade5e88f8fac3bdf6c9af1c1a9462c53d52826",
+   "reason": "per-host run file (size); the primary values are in runs/summary-final.json, shipped"
+  },
+  "benchmarks/gg-wp4-crossline-production/runs/D0498-lam4.json": {
+   "sha256": "5aeb5f1f43b2e0cd31a2b07c98bd7e217cdad7a3000c4d531e01203745ad6406",
+   "reason": "per-host run file (size); the primary values are in runs/summary-final.json, shipped"
+  },
+  "benchmarks/gg-wp4-crossline-production/runs/D0498-lastset.json": {
+   "sha256": "93370846e5bdfbbc290cb9d478687e098c8fb8be96317430393be6d21dfb9970",
+   "reason": "per-host run file (size); the primary values are in runs/summary-final.json, shipped"
+  },
+  "benchmarks/gg-wp4-crossline-production/runs/D0498-nominal.json": {
+   "sha256": "e290f2a7be51c6ddf4fa095829ea0f9784d9667713d98f1db15117d3d37ee6d8",
+   "reason": "per-host run file (size); the primary values are in runs/summary-final.json, shipped"
+  },
+  "benchmarks/gg-wp4-crossline-production/runs/D0498-permuted.json": {
+   "sha256": "910741bc39186d4e25aa027d060b3a7826aafc2a280f5668196488b7c54fac82",
+   "reason": "per-host run file (size); the primary values are in runs/summary-final.json, shipped"
+  },
+  "benchmarks/gg-wp4-crossline-production/runs/D0500-highres.json": {
+   "sha256": "c8a616bb1da692818c59b9c2bcadeb9737540a3a4a51ff04d6f00274d77bf0a2",
+   "reason": "per-host run file (size); the primary values are in runs/summary-final.json, shipped"
+  },
+  "benchmarks/gg-wp4-crossline-production/runs/D0500-nominal.json": {
+   "sha256": "2871eaaf5e8d96bb571ffad8a451d6a062c7625d26981783e6ce3e786a4aad86",
+   "reason": "per-host run file (size); the primary values are in runs/summary-final.json, shipped"
+  },
+  "benchmarks/gg-wp4-crossline-production/runs/D0500-permuted.json": {
+   "sha256": "65319d225ecca4081910697d812786dcd612c3b4abc38debc77384e5da431d8c",
+   "reason": "per-host run file (size); the primary values are in runs/summary-final.json, shipped"
+  },
+  "benchmarks/gg-wp4-crossline-production/runs/D0501-highres.json": {
+   "sha256": "e3097872439410f476211997687edd3c0b39e7ce6dca63d588c1a8c9e13739f4",
+   "reason": "per-host run file (size); the primary values are in runs/summary-final.json, shipped"
+  },
+  "benchmarks/gg-wp4-crossline-production/runs/D0501-nominal.json": {
+   "sha256": "ace8a2281de7217a8a9fa90e8425c17d1a7d70de74fb4c8bbdf5549a17ed5bcc",
+   "reason": "per-host run file (size); the primary values are in runs/summary-final.json, shipped"
+  },
+  "benchmarks/gg-wp4-crossline-production/runs/D0501-permuted.json": {
+   "sha256": "3d91f1d062ab6d4c18caf7de8c88c89e90ba926553af1b93a5afc21f61a85282",
+   "reason": "per-host run file (size); the primary values are in runs/summary-final.json, shipped"
+  },
+  "benchmarks/gg-wp4-crossline-production/runs/D0503-highres.json": {
+   "sha256": "7bd67db21bfa7e6d91aece989697ce5b38dc546a228b755ad07d1105897c2552",
+   "reason": "per-host run file (size); the primary values are in runs/summary-final.json, shipped"
+  },
+  "benchmarks/gg-wp4-crossline-production/runs/D0503-lam4.json": {
+   "sha256": "199a10b79091799fa998dcaa80e1d0d9d7a6993e58c525873baf02ab19d30abd",
+   "reason": "per-host run file (size); the primary values are in runs/summary-final.json, shipped"
+  },
+  "benchmarks/gg-wp4-crossline-production/runs/D0503-lastset.json": {
+   "sha256": "b511c44b12313d03b71ce05037270a707632c6492a52fedec9a1cfca8d3e3466",
+   "reason": "per-host run file (size); the primary values are in runs/summary-final.json, shipped"
+  },
+  "benchmarks/gg-wp4-crossline-production/runs/D0503-nominal.json": {
+   "sha256": "c1b9931a31f4d3b31555422127822611d5324bc4efd8738684743f1c042036e4",
+   "reason": "per-host run file (size); the primary values are in runs/summary-final.json, shipped"
+  },
+  "benchmarks/gg-wp4-crossline-production/runs/D0503-permuted.json": {
+   "sha256": "ce4c593cf9ab22e1dddc04f21f4207ca5bc8216019df3fad4b751bc1a8693f07",
+   "reason": "per-host run file (size); the primary values are in runs/summary-final.json, shipped"
+  },
+  "benchmarks/gg-wp4-crossline-production/runs/D0504-highres.json": {
+   "sha256": "f73931d354bc07b51bcc93d80ad406153c39a5f2403efa55f33628d92b52d08c",
+   "reason": "per-host run file (size); the primary values are in runs/summary-final.json, shipped"
+  },
+  "benchmarks/gg-wp4-crossline-production/runs/D0504-nominal.json": {
+   "sha256": "4eab410fda524668b8bd0225cee5c412215f708c7f004a494b021e9aa39fde4b",
+   "reason": "per-host run file (size); the primary values are in runs/summary-final.json, shipped"
+  },
+  "benchmarks/gg-wp4-crossline-production/runs/D0504-permuted.json": {
+   "sha256": "6dea7ddcab7678d069af77f32477cf173cfe6b8114eb80b84c0d79ee7ba75b6e",
+   "reason": "per-host run file (size); the primary values are in runs/summary-final.json, shipped"
+  },
+  "benchmarks/gg-wp4-crossline-production/runs/D0506-highres.json": {
+   "sha256": "28baa738ed573ef93788637d81f2de3762169b353362db40b5394a16df01e120",
+   "reason": "per-host run file (size); the primary values are in runs/summary-final.json, shipped"
+  },
+  "benchmarks/gg-wp4-crossline-production/runs/D0506-lam4.json": {
+   "sha256": "b5a41b469b70eac4c4a779fbec963cac5a0913c7711379e3e2c68632daa4aa7f",
+   "reason": "per-host run file (size); the primary values are in runs/summary-final.json, shipped"
+  },
+  "benchmarks/gg-wp4-crossline-production/runs/D0506-lastset.json": {
+   "sha256": "f2ed98040a240a36f000af414c4dfc3144a7059fa97add2323df013fe5d0ab02",
+   "reason": "per-host run file (size); the primary values are in runs/summary-final.json, shipped"
+  },
+  "benchmarks/gg-wp4-crossline-production/runs/D0506-nominal.json": {
+   "sha256": "babc02cfccfcddce320ee7fe264f1dc0225edfa43db08e0b2cb9720d629be3ed",
+   "reason": "per-host run file (size); the primary values are in runs/summary-final.json, shipped"
+  },
+  "benchmarks/gg-wp4-crossline-production/runs/D0506-permuted.json": {
+   "sha256": "5f2e39e300771c689e11025fd9a2840fdc5b01216c302b3915881ce018c1d448",
+   "reason": "per-host run file (size); the primary values are in runs/summary-final.json, shipped"
+  },
+  "benchmarks/gg-wp4-crossline-production/runs/binary.sha256": {
+   "sha256": "b7a4ee08f1b5911f1d085b1c7e41e4566316c5f3240c60f2629c769bf97a87a7",
+   "reason": "contains a private path; the hash is pinned in fixtures/pins.json"
+  },
+  "benchmarks/gg-wp4-crossline-production/runs/cpu-ledger.jsonl": {
+   "sha256": "003b80f3e4a38b941d4c141a955d194a34dd3e6a8fedf771cf6da0e39bcd07d6",
+   "reason": "contains private paths; totals are in the producer record extract"
+  },
+  "benchmarks/gg-wp4-crossline-production/runs/jobs-lam-extra.txt": {
+   "sha256": "81cb87276fceff38fec4926dfd6a7f029f157ae7b58b956df1416f8f33b5a0e9",
+   "reason": "contains private paths; shipped as producer/jobs-public.txt (mechanical substitution)"
+  },
+  "benchmarks/gg-wp4-crossline-production/runs/jobs.txt": {
+   "sha256": "46cecf9d22f538aca8ee61de4671c454c224575d751d1dd43dc54b7f5f484ef5",
+   "reason": "contains private paths; shipped as producer/jobs-public.txt (mechanical substitution)"
+  },
+  "benchmarks/gg-wp4-crossline-production/runs/lib-output.json": {
+   "sha256": "1c6c47eda5da76ccb00536e88c11797c16c5ec655d55d1f7eabcc13d0ce42829",
+   "reason": "one-loop library output (size); the comparison runs/lib-combine.json is shipped"
+  },
+  "benchmarks/gg-wp4-crossline-production/runs/lib-request.json": {
+   "sha256": "321db1385d31859aa9f658ef5c849d55bc177e9dc3a324c066b2aaf35308476f",
+   "reason": "one-loop library request (size); the comparison runs/lib-combine.json is shipped"
+  },
+  "benchmarks/gg-wp4-crossline-production/runs/logs/highres-D0458.log": {
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "reason": "run log"
+  },
+  "benchmarks/gg-wp4-crossline-production/runs/logs/highres-D0461.log": {
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "reason": "run log"
+  },
+  "benchmarks/gg-wp4-crossline-production/runs/logs/highres-D0463.log": {
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "reason": "run log"
+  },
+  "benchmarks/gg-wp4-crossline-production/runs/logs/highres-D0465.log": {
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "reason": "run log"
+  },
+  "benchmarks/gg-wp4-crossline-production/runs/logs/highres-D0467.log": {
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "reason": "run log"
+  },
+  "benchmarks/gg-wp4-crossline-production/runs/logs/highres-D0469.log": {
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "reason": "run log"
+  },
+  "benchmarks/gg-wp4-crossline-production/runs/logs/highres-D0470.log": {
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "reason": "run log"
+  },
+  "benchmarks/gg-wp4-crossline-production/runs/logs/highres-D0472.log": {
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "reason": "run log"
+  },
+  "benchmarks/gg-wp4-crossline-production/runs/logs/highres-D0473.log": {
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "reason": "run log"
+  },
+  "benchmarks/gg-wp4-crossline-production/runs/logs/highres-D0475.log": {
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "reason": "run log"
+  },
+  "benchmarks/gg-wp4-crossline-production/runs/logs/highres-D0476.log": {
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "reason": "run log"
+  },
+  "benchmarks/gg-wp4-crossline-production/runs/logs/highres-D0478.log": {
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "reason": "run log"
+  },
+  "benchmarks/gg-wp4-crossline-production/runs/logs/highres-D0486.log": {
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "reason": "run log"
+  },
+  "benchmarks/gg-wp4-crossline-production/runs/logs/highres-D0489.log": {
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "reason": "run log"
+  },
+  "benchmarks/gg-wp4-crossline-production/runs/logs/highres-D0491.log": {
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "reason": "run log"
+  },
+  "benchmarks/gg-wp4-crossline-production/runs/logs/highres-D0493.log": {
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "reason": "run log"
+  },
+  "benchmarks/gg-wp4-crossline-production/runs/logs/highres-D0495.log": {
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "reason": "run log"
+  },
+  "benchmarks/gg-wp4-crossline-production/runs/logs/highres-D0497.log": {
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "reason": "run log"
+  },
+  "benchmarks/gg-wp4-crossline-production/runs/logs/highres-D0498.log": {
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "reason": "run log"
+  },
+  "benchmarks/gg-wp4-crossline-production/runs/logs/highres-D0500.log": {
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "reason": "run log"
+  },
+  "benchmarks/gg-wp4-crossline-production/runs/logs/highres-D0501.log": {
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "reason": "run log"
+  },
+  "benchmarks/gg-wp4-crossline-production/runs/logs/highres-D0503.log": {
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "reason": "run log"
+  },
+  "benchmarks/gg-wp4-crossline-production/runs/logs/highres-D0504.log": {
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "reason": "run log"
+  },
+  "benchmarks/gg-wp4-crossline-production/runs/logs/highres-D0506.log": {
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "reason": "run log"
+  },
+  "benchmarks/gg-wp4-crossline-production/runs/logs/jobs-lam-extra.out": {
+   "sha256": "ea10d0dd934bec3529ea5681a37bc87c00e765fb22d88befbde52a3f78050de7",
+   "reason": "run log"
+  },
+  "benchmarks/gg-wp4-crossline-production/runs/logs/jobs.out": {
+   "sha256": "1c93325b600290b52ff46f1770fe10d573b4db67cc9a656c4db3f70bcf64396b",
+   "reason": "run log"
+  },
+  "benchmarks/gg-wp4-crossline-production/runs/logs/lam12-D0470.log": {
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "reason": "run log"
+  },
+  "benchmarks/gg-wp4-crossline-production/runs/logs/lam12-D0478.log": {
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "reason": "run log"
+  },
+  "benchmarks/gg-wp4-crossline-production/runs/logs/lam4-D0463.log": {
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "reason": "run log"
+  },
+  "benchmarks/gg-wp4-crossline-production/runs/logs/lam4-D0465.log": {
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "reason": "run log"
+  },
+  "benchmarks/gg-wp4-crossline-production/runs/logs/lam4-D0469.log": {
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "reason": "run log"
+  },
+  "benchmarks/gg-wp4-crossline-production/runs/logs/lam4-D0470.log": {
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "reason": "run log"
+  },
+  "benchmarks/gg-wp4-crossline-production/runs/logs/lam4-D0475.log": {
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "reason": "run log"
+  },
+  "benchmarks/gg-wp4-crossline-production/runs/logs/lam4-D0478.log": {
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "reason": "run log"
+  },
+  "benchmarks/gg-wp4-crossline-production/runs/logs/lam4-D0491.log": {
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "reason": "run log"
+  },
+  "benchmarks/gg-wp4-crossline-production/runs/logs/lam4-D0493.log": {
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "reason": "run log"
+  },
+  "benchmarks/gg-wp4-crossline-production/runs/logs/lam4-D0497.log": {
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "reason": "run log"
+  },
+  "benchmarks/gg-wp4-crossline-production/runs/logs/lam4-D0498.log": {
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "reason": "run log"
+  },
+  "benchmarks/gg-wp4-crossline-production/runs/logs/lam4-D0503.log": {
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "reason": "run log"
+  },
+  "benchmarks/gg-wp4-crossline-production/runs/logs/lam4-D0506.log": {
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "reason": "run log"
+  },
+  "benchmarks/gg-wp4-crossline-production/runs/logs/lam4highres-D0470.log": {
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "reason": "run log"
+  },
+  "benchmarks/gg-wp4-crossline-production/runs/logs/lam4highres-D0478.log": {
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "reason": "run log"
+  },
+  "benchmarks/gg-wp4-crossline-production/runs/logs/lastset-D0463.log": {
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "reason": "run log"
+  },
+  "benchmarks/gg-wp4-crossline-production/runs/logs/lastset-D0465.log": {
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "reason": "run log"
+  },
+  "benchmarks/gg-wp4-crossline-production/runs/logs/lastset-D0469.log": {
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "reason": "run log"
+  },
+  "benchmarks/gg-wp4-crossline-production/runs/logs/lastset-D0470.log": {
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "reason": "run log"
+  },
+  "benchmarks/gg-wp4-crossline-production/runs/logs/lastset-D0475.log": {
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "reason": "run log"
+  },
+  "benchmarks/gg-wp4-crossline-production/runs/logs/lastset-D0478.log": {
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "reason": "run log"
+  },
+  "benchmarks/gg-wp4-crossline-production/runs/logs/lastset-D0491.log": {
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "reason": "run log"
+  },
+  "benchmarks/gg-wp4-crossline-production/runs/logs/lastset-D0493.log": {
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "reason": "run log"
+  },
+  "benchmarks/gg-wp4-crossline-production/runs/logs/lastset-D0497.log": {
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "reason": "run log"
+  },
+  "benchmarks/gg-wp4-crossline-production/runs/logs/lastset-D0498.log": {
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "reason": "run log"
+  },
+  "benchmarks/gg-wp4-crossline-production/runs/logs/lastset-D0503.log": {
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "reason": "run log"
+  },
+  "benchmarks/gg-wp4-crossline-production/runs/logs/lastset-D0506.log": {
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "reason": "run log"
+  },
+  "benchmarks/gg-wp4-crossline-production/runs/logs/lib-request.log": {
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "reason": "run log"
+  },
+  "benchmarks/gg-wp4-crossline-production/runs/logs/nominal-D0458.log": {
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "reason": "run log"
+  },
+  "benchmarks/gg-wp4-crossline-production/runs/logs/nominal-D0461.log": {
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "reason": "run log"
+  },
+  "benchmarks/gg-wp4-crossline-production/runs/logs/nominal-D0463.log": {
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "reason": "run log"
+  },
+  "benchmarks/gg-wp4-crossline-production/runs/logs/nominal-D0465.log": {
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "reason": "run log"
+  },
+  "benchmarks/gg-wp4-crossline-production/runs/logs/nominal-D0467.log": {
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "reason": "run log"
+  },
+  "benchmarks/gg-wp4-crossline-production/runs/logs/nominal-D0469.log": {
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "reason": "run log"
+  },
+  "benchmarks/gg-wp4-crossline-production/runs/logs/nominal-D0470.log": {
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "reason": "run log"
+  },
+  "benchmarks/gg-wp4-crossline-production/runs/logs/nominal-D0472.log": {
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "reason": "run log"
+  },
+  "benchmarks/gg-wp4-crossline-production/runs/logs/nominal-D0473.log": {
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "reason": "run log"
+  },
+  "benchmarks/gg-wp4-crossline-production/runs/logs/nominal-D0475.log": {
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "reason": "run log"
+  },
+  "benchmarks/gg-wp4-crossline-production/runs/logs/nominal-D0476.log": {
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "reason": "run log"
+  },
+  "benchmarks/gg-wp4-crossline-production/runs/logs/nominal-D0478.log": {
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "reason": "run log"
+  },
+  "benchmarks/gg-wp4-crossline-production/runs/logs/nominal-D0486.log": {
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "reason": "run log"
+  },
+  "benchmarks/gg-wp4-crossline-production/runs/logs/nominal-D0489.log": {
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "reason": "run log"
+  },
+  "benchmarks/gg-wp4-crossline-production/runs/logs/nominal-D0491.log": {
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "reason": "run log"
+  },
+  "benchmarks/gg-wp4-crossline-production/runs/logs/nominal-D0493.log": {
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "reason": "run log"
+  },
+  "benchmarks/gg-wp4-crossline-production/runs/logs/nominal-D0495.log": {
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "reason": "run log"
+  },
+  "benchmarks/gg-wp4-crossline-production/runs/logs/nominal-D0497.log": {
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "reason": "run log"
+  },
+  "benchmarks/gg-wp4-crossline-production/runs/logs/nominal-D0498.log": {
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "reason": "run log"
+  },
+  "benchmarks/gg-wp4-crossline-production/runs/logs/nominal-D0500.log": {
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "reason": "run log"
+  },
+  "benchmarks/gg-wp4-crossline-production/runs/logs/nominal-D0501.log": {
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "reason": "run log"
+  },
+  "benchmarks/gg-wp4-crossline-production/runs/logs/nominal-D0503.log": {
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "reason": "run log"
+  },
+  "benchmarks/gg-wp4-crossline-production/runs/logs/nominal-D0504.log": {
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "reason": "run log"
+  },
+  "benchmarks/gg-wp4-crossline-production/runs/logs/nominal-D0506.log": {
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "reason": "run log"
+  },
+  "benchmarks/gg-wp4-crossline-production/runs/logs/permuted-D0458.log": {
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "reason": "run log"
+  },
+  "benchmarks/gg-wp4-crossline-production/runs/logs/permuted-D0461.log": {
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "reason": "run log"
+  },
+  "benchmarks/gg-wp4-crossline-production/runs/logs/permuted-D0463.log": {
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "reason": "run log"
+  },
+  "benchmarks/gg-wp4-crossline-production/runs/logs/permuted-D0465.log": {
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "reason": "run log"
+  },
+  "benchmarks/gg-wp4-crossline-production/runs/logs/permuted-D0467.log": {
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "reason": "run log"
+  },
+  "benchmarks/gg-wp4-crossline-production/runs/logs/permuted-D0469.log": {
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "reason": "run log"
+  },
+  "benchmarks/gg-wp4-crossline-production/runs/logs/permuted-D0470.log": {
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "reason": "run log"
+  },
+  "benchmarks/gg-wp4-crossline-production/runs/logs/permuted-D0472.log": {
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "reason": "run log"
+  },
+  "benchmarks/gg-wp4-crossline-production/runs/logs/permuted-D0473.log": {
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "reason": "run log"
+  },
+  "benchmarks/gg-wp4-crossline-production/runs/logs/permuted-D0475.log": {
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "reason": "run log"
+  },
+  "benchmarks/gg-wp4-crossline-production/runs/logs/permuted-D0476.log": {
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "reason": "run log"
+  },
+  "benchmarks/gg-wp4-crossline-production/runs/logs/permuted-D0478.log": {
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "reason": "run log"
+  },
+  "benchmarks/gg-wp4-crossline-production/runs/logs/permuted-D0486.log": {
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "reason": "run log"
+  },
+  "benchmarks/gg-wp4-crossline-production/runs/logs/permuted-D0489.log": {
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "reason": "run log"
+  },
+  "benchmarks/gg-wp4-crossline-production/runs/logs/permuted-D0491.log": {
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "reason": "run log"
+  },
+  "benchmarks/gg-wp4-crossline-production/runs/logs/permuted-D0493.log": {
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "reason": "run log"
+  },
+  "benchmarks/gg-wp4-crossline-production/runs/logs/permuted-D0495.log": {
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "reason": "run log"
+  },
+  "benchmarks/gg-wp4-crossline-production/runs/logs/permuted-D0497.log": {
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "reason": "run log"
+  },
+  "benchmarks/gg-wp4-crossline-production/runs/logs/permuted-D0498.log": {
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "reason": "run log"
+  },
+  "benchmarks/gg-wp4-crossline-production/runs/logs/permuted-D0500.log": {
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "reason": "run log"
+  },
+  "benchmarks/gg-wp4-crossline-production/runs/logs/permuted-D0501.log": {
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "reason": "run log"
+  },
+  "benchmarks/gg-wp4-crossline-production/runs/logs/permuted-D0503.log": {
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "reason": "run log"
+  },
+  "benchmarks/gg-wp4-crossline-production/runs/logs/permuted-D0504.log": {
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "reason": "run log"
+  },
+  "benchmarks/gg-wp4-crossline-production/runs/logs/permuted-D0506.log": {
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "reason": "run log"
+  },
+  "benchmarks/gg-wp4-crossline-production/runs/summary.json": {
+   "sha256": "2195dccd3403a953abf15dc36c20073ee85056b87ef852bcba09c1e97bfad727",
+   "reason": "first-pass analysis, superseded by runs/summary-final.json"
+  },
+  "benchmarks/gg-wp4-crossline-production/write_milestone.py": {
+   "sha256": "25474e761b12dc77c7367b9bd08cc282730d612e1bd394ee7346b74a73cbdfa2",
+   "reason": "contains private paths; its output is the producer record (extract shipped)"
+  }
+ },
+ "jobs_public": {
+  "file": "producer/jobs-public.txt",
+  "sources": {
+   "benchmarks/gg-wp4-crossline-production/runs/jobs.txt": "46cecf9d22f538aca8ee61de4671c454c224575d751d1dd43dc54b7f5f484ef5",
+   "benchmarks/gg-wp4-crossline-production/runs/jobs-lam-extra.txt": "81cb87276fceff38fec4926dfd6a7f029f157ae7b58b956df1416f8f33b5a0e9"
+  },
+  "rule": [
+   "the producer's build directory followed by 'release/gg_crossline' -> 'target/release/gg_crossline'",
+   "the private copy of the route definitions -> 'benchmarks/gg-factorized-top-current/fixtures/native-five.json.gz' (byte-identical: sha256 checked by the steward)"
+  ]
+ },
+ "pilot_readme": {
+  "file": "producer/pilot/README.md",
+  "source": "benchmarks/gg-crossline-kernel-pilot/README.md",
+  "sha256": "5e4cf32844f452ad49502120853054fd76bacff11b63c95afda3518a46a503c3",
+  "pinned_by": "pilot record files_sha256"
+ },
+ "review_files": {
+  "review/code/c3_controls.py": {
+   "source": "code/c3_controls.py",
+   "sha256": "6fa0e61c0cd0edb7c43bce247263880f4bfa457188701fba1c7276c3a4c4fdd0",
+   "compressed": false
+  },
+  "review/code/c4_lambda.py": {
+   "source": "code/c4_lambda.py",
+   "sha256": "70b31dd09cab85cf570d9bda355d2a66f7802aea1b35067ff70f7bc896e79c67",
+   "compressed": false
+  },
+  "review/code/c5_conventions_v2.py": {
+   "source": "code/c5_conventions_v2.py",
+   "sha256": "93928aa136207d9db5c96d3ea5cfc1c0b32bdea2dd16ec8099fc325e35043812",
+   "compressed": false
+  },
+  "review/code/compare_c2_raised.py": {
+   "source": "code/compare_c2_raised.py",
+   "sha256": "8d25de2f6b80c7b5d83df283ddd5ecc1a5ba054114f1bca6992ad9fb0b6f5f36",
+   "compressed": false
+  },
+  "review/code/compare_c2_v2.py": {
+   "source": "code/compare_c2_v2.py",
+   "sha256": "20d7ad3961543175f3b267376f76c317dca7ab0eafafc0379041639d00422c13",
+   "compressed": false
+  },
+  "review/code/costs.py": {
+   "source": "code/costs.py",
+   "sha256": "5e96671c7f84aae1a9fe77daa29979f5d0ecfe072aecfc3972a16c867e60a912",
+   "compressed": false
+  },
+  "review/code/from-wp3/bubble_coeffs.py": {
+   "source": "code/from-wp3/bubble_coeffs.py",
+   "sha256": "068e623eb4e7c9da2dcdbf2fefa6f152acb91e9ab42738c721f8cfb621894063",
+   "compressed": false
+  },
+  "review/code/from-wp3/graphsA.py": {
+   "source": "code/from-wp3/graphsA.py",
+   "sha256": "0eb0abeeb62a0db8f3f3362fb6441c11067d15f0421f981466bfe183df8aa5a5",
+   "compressed": false
+  },
+  "review/code/from-wp3/integA.py": {
+   "source": "code/from-wp3/integA.py",
+   "sha256": "a83104a04473030c4bac2b316d1b46ff7e4fb6c1ed96de1b369c09c0343d054b",
+   "compressed": false
+  },
+  "review/code/from-wp3/numA.py": {
+   "source": "code/from-wp3/numA.py",
+   "sha256": "ce4f91f937b5a47a2c81aab227202a9b54363b4ff9894cd2c02148d9e5d2f883",
+   "compressed": false
+  },
+  "review/code/hostC.py": {
+   "source": "code/hostC.py",
+   "sha256": "0ec7ff28496c3c22f4a504093ef1ad2b59abe228c1c07b89980cb05cbca8e260",
+   "compressed": false
+  },
+  "review/code/numC.py": {
+   "source": "code/numC.py",
+   "sha256": "966e2739b04f6a0a5e51e0f98fb05d9b13e721fa5a03f314073a3edab5366fa1",
+   "compressed": false
+  },
+  "review/code/out/bubble_coeffs.json": {
+   "source": "code/out/bubble_coeffs.json",
+   "sha256": "3877aa07db71b538dd21cad721d29c27db68ee73872db04c04cceb493623979f",
+   "compressed": false
+  },
+  "review/code/queue_core.sh": {
+   "source": "code/queue_core.sh",
+   "sha256": "e009fbf5061a73b7096503b0ca16fc7fe422b6821f7623344a4630d5e0b6c150",
+   "compressed": false
+  },
+  "review/code/queue_ext.sh": {
+   "source": "code/queue_ext.sh",
+   "sha256": "ce1a4dc52b8d9393e6ed21badacf50f1fdbbbd98f8fc4f9581e9fe8fa1be5e8b",
+   "compressed": false
+  },
+  "review/code/routeC.py": {
+   "source": "code/routeC.py",
+   "sha256": "bc169f50878cc7aed089148b0b7ed5cabde33dba3b383d4a9ab57dcab84e7441",
+   "compressed": false
+  },
+  "review/code/run.py": {
+   "source": "code/run.py",
+   "sha256": "70ae0b56e39542d467079bb66ada9d3837e1ae29dbff81f088360a6f7e067a14",
+   "compressed": false
+  },
+  "review/code/v1_validate.py": {
+   "source": "code/v1_validate.py",
+   "sha256": "79e3474937924906ad7111e4690af00189c0f7381873ccbb2f75f0edd948d621",
+   "compressed": false
+  },
+  "review/code/v1b_validate.py": {
+   "source": "code/v1b_validate.py",
+   "sha256": "edac37e65cc4b1460502963fced896b406b16cf3987ad868b8c90b491035e3b3",
+   "compressed": false
+  },
+  "review/code/v1c_validate.py": {
+   "source": "code/v1c_validate.py",
+   "sha256": "f7f002ebe318f9664bc2e35e533bb74f28e842ff359da304d08177368c49d9bd",
+   "compressed": false
+  },
+  "review/out/c1/c1.json": {
+   "source": "out/c1/c1.json",
+   "sha256": "3abca2af4390906c7116002aefe7cd3da3b4094b538d1f8c57c21748c8c60697",
+   "compressed": false
+  },
+  "review/out/c2/c2-core.json.gz": {
+   "source": "out/c2/c2-core.json",
+   "sha256": "85cc83175fef9f2b1b724b396dabf3c151f3e5b1c17ae666d7fdfc7fdf3ebe38",
+   "compressed": true
+  },
+  "review/out/c2/c2-ext.json.gz": {
+   "source": "out/c2/c2-ext.json",
+   "sha256": "7f3ab531c72b75ede8bad0247afb0aa9ea3a11584fc89a109545eac92fecc941",
+   "compressed": true
+  },
+  "review/out/c2/raised-D0498.json.gz": {
+   "source": "out/c2/raised-D0498.json",
+   "sha256": "e2f47e775f7f48a0becef5a56e53b4cc2c84ec01ec82bfb0184b745d013d6fa5",
+   "compressed": true
+  },
+  "review/out/c3/c3.json": {
+   "source": "out/c3/c3.json",
+   "sha256": "b7f7f9fbd00473b758770fe02022b75da9b273d0ff85642328806db5f94cc9ba",
+   "compressed": false
+  },
+  "review/out/c4/c4.json.gz": {
+   "source": "out/c4/c4.json",
+   "sha256": "3e1be4c1c36d6659045b56e551974246eda995d0b60a049d4a58bc544eb9a76d",
+   "compressed": true
+  },
+  "review/out/c5/c5.json": {
+   "source": "out/c5/c5.json",
+   "sha256": "6e4090a8bed27232f770541f8a2acce995e55d8f2ce2e6aa631cab6edbcef520",
+   "compressed": false
+  },
+  "review/out/core/D0458-archived500-nominal.json": {
+   "source": "out/core/D0458-archived500-nominal.json",
+   "sha256": "ce2f16d44cdb9b7dba49df404335640c308b848805c94030ff462d8756f48a40",
+   "compressed": false
+  },
+  "review/out/core/D0458-archived500-variation.json": {
+   "source": "out/core/D0458-archived500-variation.json",
+   "sha256": "0802045f960f1680fe3fc7a11f48399ac7ed37c4f886691e36bfa57443a54723",
+   "compressed": false
+  },
+  "review/out/core/D0458-authors1tev-nominal.json": {
+   "source": "out/core/D0458-authors1tev-nominal.json",
+   "sha256": "a87765b9a1a7620d1320a64ea262962c731dee1a104f063efa0372f71e956cad",
+   "compressed": false
+  },
+  "review/out/core/D0458-authors1tev-variation.json": {
+   "source": "out/core/D0458-authors1tev-variation.json",
+   "sha256": "656e426db45f12dfade463b25a82a07e6d3f835e6a07ff37795893762c4f2866",
+   "compressed": false
+  },
+  "review/out/core/D0463-archived500-nominal.json": {
+   "source": "out/core/D0463-archived500-nominal.json",
+   "sha256": "b97d7baba5db1a312340796a881e523ead9aa58cfcfbd8e811408ac1aec7f8c4",
+   "compressed": false
+  },
+  "review/out/core/D0463-archived500-variation.json": {
+   "source": "out/core/D0463-archived500-variation.json",
+   "sha256": "0922a2761e212513549be9016f082e1f493a03271c3d5cda51e1d7ffae28fef3",
+   "compressed": false
+  },
+  "review/out/core/D0463-authors1tev-nominal.json": {
+   "source": "out/core/D0463-authors1tev-nominal.json",
+   "sha256": "455aa4684fab3d6f1312f13cad983c4589ce6b7c905c2773ac8696e843fc7e8f",
+   "compressed": false
+  },
+  "review/out/core/D0463-authors1tev-variation.json": {
+   "source": "out/core/D0463-authors1tev-variation.json",
+   "sha256": "48715755af422018c0126c1152f53921e9e2d5be2cd1a65173ec693f7bae0b75",
+   "compressed": false
+  },
+  "review/out/core/D0470-archived500-nominal.json": {
+   "source": "out/core/D0470-archived500-nominal.json",
+   "sha256": "7427bd58990b916a27c528f8193e14b8a6704d5c543ae1e4c4e6e4dfaa79d459",
+   "compressed": false
+  },
+  "review/out/core/D0470-archived500-variation.json": {
+   "source": "out/core/D0470-archived500-variation.json",
+   "sha256": "9fead5bdd8e69cfdea50c2a6da5707ae3ce32c408ca003790c85712210095576",
+   "compressed": false
+  },
+  "review/out/core/D0470-authors1tev-nominal.json": {
+   "source": "out/core/D0470-authors1tev-nominal.json",
+   "sha256": "9c2318af1fd3480ea39cc03bcdfc0a4daa1e9651fd33965b74ec52a3fb68fedd",
+   "compressed": false
+  },
+  "review/out/core/D0470-authors1tev-variation.json": {
+   "source": "out/core/D0470-authors1tev-variation.json",
+   "sha256": "99912c852f51598bc036703a49afede9dc7429a3a3d4ebad303a9f0ba7c84fbc",
+   "compressed": false
+  },
+  "review/out/core/D0472-archived500-nominal.json": {
+   "source": "out/core/D0472-archived500-nominal.json",
+   "sha256": "d106468bdee98db9285161971ec9e8888b7628e60014a115267e1c97bab65262",
+   "compressed": false
+  },
+  "review/out/core/D0472-archived500-variation.json": {
+   "source": "out/core/D0472-archived500-variation.json",
+   "sha256": "4917d338ac66a9e6440a72af4a224ea136b873e3a45b388929d3df42314c1625",
+   "compressed": false
+  },
+  "review/out/core/D0472-authors1tev-nominal.json": {
+   "source": "out/core/D0472-authors1tev-nominal.json",
+   "sha256": "d829fdead02fb1f4a0a779f45e1f59d77014ed22b1bd627fbe5fb59326d4ace1",
+   "compressed": false
+  },
+  "review/out/core/D0472-authors1tev-variation.json": {
+   "source": "out/core/D0472-authors1tev-variation.json",
+   "sha256": "85cfd3a37d691a481a217bc65f1cc906052c192f2fd2d678af266b7f8dc3e045",
+   "compressed": false
+  },
+  "review/out/core/D0478-archived500-nominal.json": {
+   "source": "out/core/D0478-archived500-nominal.json",
+   "sha256": "287313b2c488bae9db96c811e469e1cead9b11be68a6184f96cd55d09ef74d5c",
+   "compressed": false
+  },
+  "review/out/core/D0478-archived500-variation.json": {
+   "source": "out/core/D0478-archived500-variation.json",
+   "sha256": "590fc33ddd382c7a264fe666bb9decab39a8857e514a53ada2dfd12c5a01aeae",
+   "compressed": false
+  },
+  "review/out/core/D0478-authors1tev-nominal.json": {
+   "source": "out/core/D0478-authors1tev-nominal.json",
+   "sha256": "f22234eb19e8a90d1b2582fd84dfba09e680a71578527b67382f076ef64c7e7b",
+   "compressed": false
+  },
+  "review/out/core/D0478-authors1tev-variation.json": {
+   "source": "out/core/D0478-authors1tev-variation.json",
+   "sha256": "49f0f04c47bcb0edf2a26f838470c109577a8beedac4cf853d562596bce80a52",
+   "compressed": false
+  },
+  "review/out/core/D0497-archived500-nominal.json": {
+   "source": "out/core/D0497-archived500-nominal.json",
+   "sha256": "322a80e10c1f6a946526c6bb3ea3134d2a96a6ee647e41cd5af8438395033768",
+   "compressed": false
+  },
+  "review/out/core/D0497-archived500-variation.json": {
+   "source": "out/core/D0497-archived500-variation.json",
+   "sha256": "0f86e668fb8f8035b6c3ae13b3a6e52f11f29ea7ce1201c635ef0146951db5e8",
+   "compressed": false
+  },
+  "review/out/core/D0497-authors1tev-nominal.json": {
+   "source": "out/core/D0497-authors1tev-nominal.json",
+   "sha256": "41cf8bb1e544142a4dcde56888aec8c2e71c84bd62cc6cc30289c05ed10bb82d",
+   "compressed": false
+  },
+  "review/out/core/D0497-authors1tev-variation.json": {
+   "source": "out/core/D0497-authors1tev-variation.json",
+   "sha256": "c80e525bcf844e3659d7f84f5d5be0d904ef4d22ea8a777ab4421c00b05c5030",
+   "compressed": false
+  },
+  "review/out/core/D0498-archived500-nominal.json": {
+   "source": "out/core/D0498-archived500-nominal.json",
+   "sha256": "7ba005a3fd0524e8065c5f5302dee49c7210f785dfd60b3871ff3f908210a186",
+   "compressed": false
+  },
+  "review/out/core/D0498-archived500-variation.json": {
+   "source": "out/core/D0498-archived500-variation.json",
+   "sha256": "a3d335231dfa3be807a54e1c26652c758becd9b828c1adbe2d3f663e946aada3",
+   "compressed": false
+  },
+  "review/out/core/D0498-authors1tev-nominal.json": {
+   "source": "out/core/D0498-authors1tev-nominal.json",
+   "sha256": "5e2900c21813d40e426ef73b994f886747a960d1ec1aefa5f44f932e097027e8",
+   "compressed": false
+  },
+  "review/out/core/D0498-authors1tev-variation.json": {
+   "source": "out/core/D0498-authors1tev-variation.json",
+   "sha256": "7e399b97c2e179922a0f3f09c73ea8533750fcdc7559c555a95fa86cad2b1cce",
+   "compressed": false
+  },
+  "review/out/core/D0506-archived500-nominal.json": {
+   "source": "out/core/D0506-archived500-nominal.json",
+   "sha256": "fc3bce2d84a9d33021657c13ac168c8841100d748893a50d06861bbf3bb65f8b",
+   "compressed": false
+  },
+  "review/out/core/D0506-archived500-variation.json": {
+   "source": "out/core/D0506-archived500-variation.json",
+   "sha256": "f9e005caf9ecb759d3c28e1ac0f0e6ecf46c12dab73bdc270984acea3cbdc4b7",
+   "compressed": false
+  },
+  "review/out/core/D0506-authors1tev-nominal.json": {
+   "source": "out/core/D0506-authors1tev-nominal.json",
+   "sha256": "4bd7b37d194c4967e228974f68e90d09ca6054779df6bb52c8e76012b435281b",
+   "compressed": false
+  },
+  "review/out/core/D0506-authors1tev-variation.json": {
+   "source": "out/core/D0506-authors1tev-variation.json",
+   "sha256": "fc998808a6c8439e19103225f5ce155f8063e9ae4e8b47a1c2cef7445cc2b90f",
+   "compressed": false
+  },
+  "review/out/ext/D0486-archived500-nominal.json": {
+   "source": "out/ext/D0486-archived500-nominal.json",
+   "sha256": "ff8262a4c9252ede35ddecc4f3ca191de364c65ba308314a5ca19913bccf6eae",
+   "compressed": false
+  },
+  "review/out/ext/D0486-archived500-variation.json": {
+   "source": "out/ext/D0486-archived500-variation.json",
+   "sha256": "e9080f3eedd88d75d3f6501c48756e8b7404c91749da0441bcab5728cb5267bb",
+   "compressed": false
+  },
+  "review/out/ext/D0486-authors1tev-nominal.json": {
+   "source": "out/ext/D0486-authors1tev-nominal.json",
+   "sha256": "b64358f71545af0b9f9e91548ebec3e24d60e9d83a3a159c9b16f4a5c95069c0",
+   "compressed": false
+  },
+  "review/out/ext/D0486-authors1tev-variation.json": {
+   "source": "out/ext/D0486-authors1tev-variation.json",
+   "sha256": "43969e22e23f902a0ca0b3bbc03dec805fb7432c045a8374f2b4b24a5f01dd9f",
+   "compressed": false
+  },
+  "review/out/ext/D0491-archived500-nominal.json": {
+   "source": "out/ext/D0491-archived500-nominal.json",
+   "sha256": "635483b58c1ce004e7eddaf4c0bbbb9afa4fb0efb9ea9e7820c7a7b769e7519a",
+   "compressed": false
+  },
+  "review/out/ext/D0491-archived500-variation.json": {
+   "source": "out/ext/D0491-archived500-variation.json",
+   "sha256": "bb3815b90557cbeb356cfca16a5446092e3d573b4c6dd808981427289e6bcf7f",
+   "compressed": false
+  },
+  "review/out/ext/D0491-authors1tev-nominal.json": {
+   "source": "out/ext/D0491-authors1tev-nominal.json",
+   "sha256": "b35f921ced55b9bf16f74fed4264bffff2f3439e47b8e83e91de5b29752ba00a",
+   "compressed": false
+  },
+  "review/out/ext/D0491-authors1tev-variation.json": {
+   "source": "out/ext/D0491-authors1tev-variation.json",
+   "sha256": "c68138f1a2ed300bbf6b26c9762eb1a880eccf1a1c32a701cdc190eb838d455e",
+   "compressed": false
+  },
+  "review/out/ext/D0500-archived500-nominal.json": {
+   "source": "out/ext/D0500-archived500-nominal.json",
+   "sha256": "8c11173cc7c93c13e85cf0c64f0f8ec8c1c440a4d8d48323a127c49b216f0786",
+   "compressed": false
+  },
+  "review/out/ext/D0500-archived500-variation.json": {
+   "source": "out/ext/D0500-archived500-variation.json",
+   "sha256": "7a045f2f597b8a4ef1474af49bd39b6a4f110ab95a7b4dca7ea43fd10654e5bd",
+   "compressed": false
+  },
+  "review/out/ext/D0500-authors1tev-nominal.json": {
+   "source": "out/ext/D0500-authors1tev-nominal.json",
+   "sha256": "681924675cbea11b26ea7568003e8e9b9915aba01b1c6bc110c21e5e8290d1d6",
+   "compressed": false
+  },
+  "review/out/ext/D0500-authors1tev-variation.json": {
+   "source": "out/ext/D0500-authors1tev-variation.json",
+   "sha256": "0590efc59114219650ba63494d516688594e4847edf923179571a01f0ac48099",
+   "compressed": false
+  },
+  "review/out/ext/D0504-archived500-nominal.json": {
+   "source": "out/ext/D0504-archived500-nominal.json",
+   "sha256": "b9bbf4592e5f35d5d42b6e9a5596b8d10adc394a0a7e205895fcf7c7c15da177",
+   "compressed": false
+  },
+  "review/out/ext/D0504-archived500-variation.json": {
+   "source": "out/ext/D0504-archived500-variation.json",
+   "sha256": "283b1d9929070aa4bd2fb9e226ca68c52dd0444b2d75add05b7de523ca947142",
+   "compressed": false
+  },
+  "review/out/ext/D0504-authors1tev-nominal.json": {
+   "source": "out/ext/D0504-authors1tev-nominal.json",
+   "sha256": "298b070d06764d2d8d1b8ad9d017510f73c0cf64dbb05f68a481b437c91c0321",
+   "compressed": false
+  },
+  "review/out/ext/D0504-authors1tev-variation.json": {
+   "source": "out/ext/D0504-authors1tev-variation.json",
+   "sha256": "20fa9d2ccd0c565e75a20f68570f6d3bf7af164c3349bc58345e2c9d45a19648",
+   "compressed": false
+  },
+  "review/out/raised/D0498-archived500-raised.json": {
+   "source": "out/raised/D0498-archived500-raised.json",
+   "sha256": "cbb3249a0100532b58d6bcd03f73ad1a314967f21b696ebe524e4f9b08a04b40",
+   "compressed": false
+  },
+  "review/out/raised/D0498-authors1tev-raised.json": {
+   "source": "out/raised/D0498-authors1tev-raised.json",
+   "sha256": "0cb5f49f207ebdac23547d65106347c0935163b59d44176dbb7eb5693b0f86f6",
+   "compressed": false
+  },
+  "review/out/v1/v1.json": {
+   "source": "out/v1/v1.json",
+   "sha256": "4392fe2cb19d712224a2802c6a7baf0b21f287aec380b376e067d9afd934a22e",
+   "compressed": false
+  },
+  "review/out/v1b/v1b.json": {
+   "source": "out/v1b/v1b.json",
+   "sha256": "ac2ceac5e1e5b8dddf68d79e77d56a19c9273bc5ef95542a627244d154794437",
+   "compressed": false
+  },
+  "review/out/v1c/v1c.json": {
+   "source": "out/v1c/v1c.json",
+   "sha256": "3d0d91cb94991e545a2e533221f900e6f87cb116ef449b6b1a37a017e26219dd",
+   "compressed": false
+  },
+  "review/README.redacted.md": {
+   "source": "README.md",
+   "sha256_of_source": "e55cd577ec9f61cc7d5359896c5aee204441aa90a507b96e8fd3e07a73021c28",
+   "redacted": true
+  },
+  "review/prereg/PREREGISTRATION.redacted.md": {
+   "source": "prereg/PREREGISTRATION.md",
+   "sha256_of_source": "edfb1d8ba059948688be49e574ee0b25718b1dbaa9435606fa5ef866e6c26a18",
+   "redacted": true
+  }
+ },
+ "review_files_not_shipped": {
+  "README.md": {
+   "sha256": "e55cd577ec9f61cc7d5359896c5aee204441aa90a507b96e8fd3e07a73021c28",
+   "reason": "shipped as review/README.redacted.md"
+  },
+  "code/c1_inventory.py": {
+   "sha256": "098edeaf5ae2b0e9f95c7a6a03c3afbb749c3e57e518379c03af25e317d35d05",
+   "reason": "contains private paths or account labels"
+  },
+  "code/c5_conventions.py": {
+   "sha256": "87e80add6ab757635d40f75ceb7e8300b12410e3d5f682aee3fa7782fbc113ef",
+   "reason": "earlier version kept by the reviewer; the version used is shipped"
+  },
+  "code/compare_c2.py": {
+   "sha256": "237dda0c00410e939dd46e7b5b8c043ea075a778391e78027e91a739e0c6ec66",
+   "reason": "earlier version kept by the reviewer; the version used is shipped"
+  },
+  "code/from-wp3/wp3common.py": {
+   "sha256": "fb2532d87368245dc8bdb5fd1aab55e9da3e04fb6110d0ed47c491057b60122f",
+   "reason": "contains private paths or account labels"
+  },
+  "code/hostC.v0.py": {
+   "sha256": "062f0c661e65a49d73be7498c55a1f44c8e54052aea0975d965a882f81e16225",
+   "reason": "earlier version kept by the reviewer; the version used is shipped"
+  },
+  "code/routeC.v0.py": {
+   "sha256": "35db8c2db095d4693ad8b9c4862931d4b74a253da49c5761c7ae27c6f348ab10",
+   "reason": "earlier version kept by the reviewer; the version used is shipped"
+  },
+  "code/wp4common.py": {
+   "sha256": "dbfb47be7cee3b653aa549e0ca321b87a1ba5f09d626f11de41b9b2b9893e722",
+   "reason": "contains private paths or account labels"
+  },
+  "code/write_record.py": {
+   "sha256": "4cb4755782342b3155525e60b255f873c553a8efdd063d9a2ade3b2fae5cff28",
+   "reason": "contains private paths or account labels"
+  },
+  "prereg/PREREGISTRATION.md": {
+   "sha256": "edfb1d8ba059948688be49e574ee0b25718b1dbaa9435606fa5ef866e6c26a18",
+   "reason": "shipped as review/prereg/PREREGISTRATION.redacted.md"
+  }
+ },
+ "redaction_rule": [
+  "a campaign directory prefix (the campaign's checks directory followed by one directory name) -> '<private directory>/'; the campaign's checks directory itself -> removed",
+  "a path under a private file-system root -> '<private path>'",
+  "the name of any directory of the campaign's private checks tree (a worker directory), with any path continuation -> '<private directory>'",
+  "the account name after the model name, and any other account name -> removed",
+  "the producer's two-letter account label -> 'the producer' (possessive: 'the producer's'); the reviewer's -> 'the reviewer'; any other two-letter account label -> 'another account'",
+  "the at-sign -> ' at '"
+ ]
+}

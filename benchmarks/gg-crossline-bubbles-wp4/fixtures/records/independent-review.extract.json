@@ -1,0 +1,2515 @@
+{
+ "extract_of": "the independent review record",
+ "full_record_sha256": "d6d6705f9960c96153a943518ea927d2db9a8e1ca316c396717a846c1e04c3ee",
+ "redaction_rule": [
+  "a campaign directory prefix (the campaign's checks directory followed by one directory name) -> '<private directory>/'; the campaign's checks directory itself -> removed",
+  "a path under a private file-system root -> '<private path>'",
+  "the name of any directory of the campaign's private checks tree (a worker directory), with any path continuation -> '<private directory>'",
+  "the account name after the model name, and any other account name -> removed",
+  "the producer's two-letter account label -> 'the producer' (possessive: 'the producer's'); the reviewer's -> 'the reviewer'; any other two-letter account label -> 'another account'",
+  "the at-sign -> ' at '"
+ ],
+ "note": "whole record; every string (keys included) passed through the redaction rule; numbers, booleans and structure unchanged",
+ "record": {
+  "schema": "gg-wp4-crossline-production-independent/1",
+  "written_utc": "2026-12-11T04:35:56Z",
+  "reviewer": "Claude Opus 5.5, fresh context, independent account",
+  "subject": {
+   "record": "milestones/gg-wp4-crossline-production.json",
+   "record_sha256": "863d6d592764da0e89b7f970d16034295f1838d72ae7089740a397aa59a68fea",
+   "producer": "the producer",
+   "branch": "t3/gg-crossline-kernel-extensions",
+   "head": "fe34df3325f0ac90d2a7132627cea566b6f75621",
+   "production_binary_commit": "a266842",
+   "production_binary_sha256": "e87a1fa6cb2ea2b9fade9523f0b243cb5847a67686fcd5a988e4ae3ec6aba41a",
+   "pilot": "milestones/gg-crossline-kernel-extensions.json",
+   "pilot_sha256": "2514b6c80e650b1eab56396d24a3683c27574b93308029f9fda345b0ff2b5c74",
+   "plan": "milestones/bubble-insertion-grouped-plan.json",
+   "plan_sha256": "3612a7b1dcd01e03da9328729359e7bb91f4e128c4c98016be84ca4139c0df31",
+   "read_from": "own clone (fetched from the producer worktree path at fe34df3; nothing written, built or run there)"
+  },
+  "FAILURES_AND_FINDINGS_FIRST": [
+   {
+    "item": "C5(b) chart transport: pre-registered tolerance 1e-12 MISSED",
+    "evidence": "In the producer's highres A-reduced files, the mu2=1|exp, mu=mt|raw and mu=mt|exp charts equal exact exp(l eps) transport of the mu2=1|raw chart to <= 1.32e-11 of the largest coefficient of each target series (worst D0470 authors1tev light-quark longitudinal mu=mt|exp, where the chart cancels by ~85x). 299 of 1,260 non-zero series exceed 1e-12; per graph the mismatch is <= 1.5% of that graph's quoted uncertainty. The chart definitions (l = 2 ln mu^2 + 2 gamma_E for a two-loop quantity) are confirmed: a convention error would be O(1).",
+    "consequence": "Strict pre-registered C6 rule ('any C5 failure -> withhold the affected scope'): the mu=mt and exp charts of the affected graphs are withheld and only the raw mu^2=1 chart is released (column strict_preregistered). Reviewer recommendation, a judgement made AFTER seeing the data and flagged as such: release those charts with a label stating the mismatch (column recommended). The coordinator chooses."
+   },
+   {
+    "item": "C4: the producer's quoted uncertainties count A-reduced variations only",
+    "evidence": "Using the producer's own run files and its own measure, 21 of 72 graphs have method/contour spreads involving A-direct (nominal A-direct, lam4-highres A-direct) above the quoted u, by up to 5.3x (D0470 family 6.9e-3 vs 1.3e-3; D0384 2.7e-9 vs 4.7e-10; D0498 3.8e-9 vs 8.7e-10; D0472 3.2e-7 vs 2.6e-7). The nominal-resolution lambda=4 runs differ by up to 1.5 (D0470, A-direct, 1 TeV mu=mt|exp longitudinal) and 5e-4 (D0478). out/c4/c4.json.",
+    "consequence": "No accuracy consequence: on all 36 sampled graphs (including 18 of these 21) the independent route C value agrees with the primary value within the quoted u (largest ratio d/u = 0.89, D0500, where my own two settings also differ by 3.7e-10). The spreads belong to the less accurate A-direct method and to the small lambda=4 contour, not to the primary value. One unsampled graph (D0387) carries an informational label."
+   },
+   {
+    "item": "Producer's X943a7fd494 longitudinal part is identically zero (8 hosts, 24 graphs); its two longitudinal methods (A-reduced, B-reduced) share the Ward reduction",
+    "evidence": "Independent route C integrates the UNREDUCED longitudinal numerator: D0458 and D0486 give |long| <= ~2e-20 against a metric scale of ~8e-5 at both events (numerically zero). My WP3 sector-decomposition integrator has no convergence strip for this integral at any fixed eps tried (-0.7, -0.9, -1.3), consistent with a sum of scaleless pieces.",
+    "consequence": "Zero confirmed independently on 2 of 8 hosts of the family; C2 for these series is scaled by the graph part (disclosed change, see changed_after_seeing_data)."
+   },
+   {
+    "item": "V1 (route C vs my WP3 integrator) is not available for the X943a7fd494 longitudinal part",
+    "evidence": "The reference integrator does not converge there (internal spread 0.4..11). Metric part on all four cross families: <= 5.4e-8 (pre-registered <= 1e-7, PASS); longitudinal on the other three families: <= 1.7e-8.",
+    "consequence": "Route C's X943 longitudinal value (zero) rests on route C alone, cross-checked by the producer's two (reduction-sharing) methods."
+   },
+   {
+    "item": "V2 (my own settings, u_C <= 1e-8) not met at first for the D0498 family",
+    "evidence": "nominal (tanh-sinh level 5) vs variation: 5.1e-8 at 1 TeV, mu=mt|exp longitudinal. Pre-registered remedy applied: a 'raised' setting (level 7, same contour as nominal) agrees with the variation to 1.5e-12 and with the producer to 9.4e-11.",
+    "consequence": "None for the verdict (D0498 family PASS with either setting); reported."
+   },
+   {
+    "item": "First C5 run crashed (division by an identically zero series); rerun as c5_conventions_v2.py with zero series listed",
+    "consequence": "none"
+   },
+   {
+    "item": "C3 is a calibration of MY vertex and an agreement test, not a gauge-invariance test of the producer's code",
+    "evidence": "Born calibration + leg relabelling of my numerator, and value-sign agreement on 36 sampled graphs; unsampled graphs share the producer's single ggg-in-loop code path (inference)."
+   },
+   {
+    "item": "pySecDec not installed on this host; not used"
+   }
+  ],
+  "verdict": "PASS-WITH-LABELS: 36 of 72 graphs (12 of 24 hosts, all four cross families, both events, four charts, three parts, eps^-4..eps^0) independently recomputed by route C; all 36 PASS the pre-registered C2 rule with d_max <= 1.3e-9 of the largest coefficient and correct sign. C1 PASS, C3 PASS, C5 events and relation PASS, C5 chart-transport tolerance MISSED at 1.3e-11 (see failures). D0470's 1.3e-3 is conservative by ~2.4e6.",
+  "independence": {
+   "statement": "The producer's production (Rust: src/two_loop/crossline/*, src/bin/gg_crossline.rs, at fe34df3; Python planning/comparison scripts) imports or copies none of my code: git grep over src/ and both benchmark directories finds no reference to my WP3 (<private directory>) or bub54 (<private directory>) directories or modules. My review code imports or copies none of the producer's code: it consists of my own WP3 Python modules (copied unchanged, sha256 in code/FROM-WP3.sha256) and new modules (numC.py three-gluon loop vertex, routeC.py, hostC.py, comparison/inventory scripts); producer files are read only as data by the comparison and audit scripts.",
+   "consequence": "Numerator assembly, integration method (route C: closed form in the collinear top parameter, 1-D tanh-sinh with deformation, exact soft-endpoint series, no Ward reduction), Laurent extraction and bubble relation coefficients are independent of the producer. Common mode remains in the graph definitions (native routes, grouped plan), the public conventions (event fixtures, Born, kin.py, dirac.py from origin/main) and the bubble relation itself (my sympy derivation reproduces the same coefficients). Event fixtures are identical (C5a)."
+  },
+  "preregistration": {
+   "file": "gg-wp4-crossline-review-20261211/prereg/PREREGISTRATION.md",
+   "sha256": "edfb1d8ba059948688be49e574ee0b25718b1dbaa9435606fa5ef866e6c26a18",
+   "written_utc": "2026-12-11T03:36:39Z",
+   "changed_after_seeing_data": [
+    "compare_c2_v2.py: producer series identically zero (X943 longitudinal) are scaled by the graph part of the same (graph, event, chart); the sign test skips them.",
+    "hostC.py: added setting 'raised' (level 7) for the D0498 family as the pre-registered V2 remedy; compare_c2_raised.py compares it.",
+    "c5_conventions_v2.py: handles identically zero series (the first run crashed).",
+    "C6: the recommended column replaces the strict 'withhold the affected scope' for the C5(b) chart-transport miss by a label; the strict column is kept.",
+    "V1 extras at eps -0.9 and -1.3 (longitudinal) were not pre-registered."
+   ]
+  },
+  "criteria": {
+   "C1": "PASS: (a) 72 = WP4.ids exactly, names/families/bubbles/partners match the plan, all 24 hosts parse as ggg-in-loop triangles; (b) no native id carries public values at origin/main eaeae84 (hits are route definitions, orbit membership and dashboard inventory only; display names collide with other-cell graphs in 9 public files, none the same graph); (c) dashboard data at f4d00ab: all 72 not_started (0 partial), group massless-bubble-insertions; unchanged at eaeae84.",
+   "C2": "PASS on all 36 sampled graphs (core 24 + extension 12): two-route 18 (D0472, D0458, D0500, D0486, D0504), single-route metric 9 (D0463, D0497, D0491), single-route both 12 (D0470, D0478, D0498, D0506); max d 1.3e-9 of the largest coefficient; includes D0470 family and D0478.",
+   "C3": "PASS per sampled graph: (a) my vertex = public ggg current (0 difference), Born Ward identity 5e-17/1.6e-16, flipped sign 0.24/0.15 (both events); (b) leg relabelling (cyclic, odd with f flipped) <= 2.1e-16 on all 12 sampled hosts x 2 events x 2 parts; (c) value sign agrees on all 36 graphs, every chart/part/event.",
+   "C4": "D0470: 1.3e-3 conservative (independent agreement 5.4e-10, ratio ~2.4e6); no sampled graph exceeds its quoted u (max ratio 0.89); the lambda=4 discrepancies are inaccuracies of the lambda=4 runs; no graph needs a larger uncertainty; quoted-u definition omits A-direct spreads (finding).",
+   "C5": "(a) events identical (fixtures sha f249cecb / 12dc7cab at fe34df3 and eaeae84; momenta and masses equal to rounding); (b) chart transport consistent to 1.3e-11 (pre-registered 1e-12 MISSED); (c) relation inside the producer files to 5.2e-14 on 384 comparisons, coefficients equal to my sympy derivation."
+  },
+  "route_c_validation": {
+   "V1": {
+    "preregistered": "metric, eps=-0.3, -0.3+0.05i, <= 1e-7",
+    "rows": {
+     "D0472": {
+      "metric": {
+       "max_rel": 9.365108135338692e-11,
+       "integA_internal": 5.756092178666872e-10
+      },
+      "long": {
+       "max_rel": 3.57039349492046e-15,
+       "integA_internal": 1.4355124090882769e-11
+      }
+     },
+     "D0458": {
+      "metric": {
+       "max_rel": 1.5415288787608906e-10,
+       "integA_internal": 8.710806142921726e-10
+      },
+      "long": {
+       "max_rel": 1.2728830825513,
+       "integA_internal": 0.41732606455328675
+      }
+     },
+     "D0463": {
+      "metric": {
+       "max_rel": 1.5018098027993745e-10,
+       "integA_internal": 8.73447026313736e-10
+      },
+      "long": {
+       "max_rel": 5.2887648896915896e-15,
+       "integA_internal": 3.862440771658997e-16
+      }
+     },
+     "D0498": {
+      "metric": {
+       "max_rel": 5.356579374099186e-08,
+       "integA_internal": 8.857028489805632e-07
+      },
+      "long": {
+       "max_rel": 1.7155982699514916e-08,
+       "integA_internal": 3.674605530289724e-07
+      }
+     }
+    },
+    "extra_long_eps_minus09": {
+     "D0458": 0.3611058566128271,
+     "D0478": 5.000529958626597e-15
+    },
+    "extra_eps_minus13": {
+     "D0458": {
+      "long": {
+       "max_rel": 1.0360049111269822,
+       "integA_internal": 10.6697743610328
+      },
+      "metric": {
+       "max_rel": 3.487598389499679e-07,
+       "integA_internal": 2.64397498740414e-07
+      }
+     },
+     "D0467": {
+      "long": {
+       "max_rel": 1.076308726804257,
+       "integA_internal": 11.378848542164473
+      },
+      "metric": {
+       "max_rel": 3.5651792125886893e-07,
+       "integA_internal": 2.6090979798381133e-07
+      }
+     }
+    }
+   },
+   "V2": {
+    "bound": "u_C <= 1e-8",
+    "result": "met on 33 of 36 sampled graphs with nominal/variation (max 4.2e-10); D0498 family 5.1e-8 -> raised level 7: 1.5e-12 vs variation (met)"
+   }
+  },
+  "c3_sign": {
+   "a_born_calibration": {
+    "archived500": {
+     "current_vs_public_max_rel": 0.0,
+     "ward_my_vertex_max": 5.1411481216125054e-17,
+     "ward_public_vertex_max": 5.1411481216125054e-17,
+     "ward_flipped_vertex_min": 0.24174091606734782,
+     "passed": true
+    },
+    "authors1tev": {
+     "current_vs_public_max_rel": 0.0,
+     "ward_my_vertex_max": 1.5617429582683928e-16,
+     "ward_public_vertex_max": 1.5617429582683928e-16,
+     "ward_flipped_vertex_min": 0.14934430270858903,
+     "passed": true
+    }
+   },
+   "b_leg_relabelling": {
+    "D0472|archived500": {
+     "max_rel": {
+      "metric|cyclic": 9.940728588988488e-17,
+      "metric|odd": 9.940728588988488e-17,
+      "long|cyclic": 1.3020711424687238e-16,
+      "long|odd": 1.3020711424687238e-16
+     },
+     "passed": true
+    },
+    "D0458|archived500": {
+     "max_rel": {
+      "metric|cyclic": 4.82213354110983e-17,
+      "metric|odd": 1.928853416443932e-16,
+      "long|cyclic": 7.867299406902323e-17,
+      "long|odd": 7.867299406902323e-17
+     },
+     "passed": true
+    },
+    "D0463|archived500": {
+     "max_rel": {
+      "metric|cyclic": 0.0,
+      "metric|odd": 1.6806471771588858e-16,
+      "long|cyclic": 6.961297267878726e-17,
+      "long|odd": 6.961297267878726e-17
+     },
+     "passed": true
+    },
+    "D0497|archived500": {
+     "max_rel": {
+      "metric|cyclic": 0.0,
+      "metric|odd": 1.599997684094282e-33,
+      "long|cyclic": 1.296117132203682e-16,
+      "long|odd": 1.296117132203682e-16
+     },
+     "passed": true
+    },
+    "D0470|archived500": {
+     "max_rel": {
+      "metric|cyclic": 0.0,
+      "metric|odd": 6.827173538074006e-17,
+      "long|cyclic": 2.0448740164482123e-16,
+      "long|odd": 2.0448740164482123e-16
+     },
+     "passed": true
+    },
+    "D0478|archived500": {
+     "max_rel": {
+      "metric|cyclic": 1.1722691510320292e-16,
+      "metric|odd": 1.1722691510320292e-16,
+      "long|cyclic": 9.53062457763072e-17,
+      "long|odd": 9.53062457763072e-17
+     },
+     "passed": true
+    },
+    "D0498|archived500": {
+     "max_rel": {
+      "metric|cyclic": 2.1393844884583964e-33,
+      "metric|odd": 0.0,
+      "long|cyclic": 1.4323268066184495e-16,
+      "long|odd": 1.4323268066184495e-16
+     },
+     "passed": true
+    },
+    "D0506|archived500": {
+     "max_rel": {
+      "metric|cyclic": 0.0,
+      "metric|odd": 1.2604706012160095e-21,
+      "long|cyclic": 6.765344705662141e-17,
+      "long|odd": 6.765344705662141e-17
+     },
+     "passed": true
+    },
+    "D0472|authors1tev": {
+     "max_rel": {
+      "metric|cyclic": 3.769803359043802e-17,
+      "metric|odd": 1.5079213436175208e-16,
+      "long|cyclic": 9.696037087087412e-17,
+      "long|odd": 9.696037087087412e-17
+     },
+     "passed": true
+    },
+    "D0458|authors1tev": {
+     "max_rel": {
+      "metric|cyclic": 1.909665408880714e-16,
+      "metric|odd": 1.909665408880714e-16,
+      "long|cyclic": 4.0326205663735825e-17,
+      "long|odd": 8.065241132747165e-17
+     },
+     "passed": true
+    },
+    "D0463|authors1tev": {
+     "max_rel": {
+      "metric|cyclic": 1.9096654088807112e-16,
+      "metric|odd": 4.774163522201778e-17,
+      "long|cyclic": 5.3263454376614905e-17,
+      "long|odd": 1.0652690875322981e-16
+     },
+     "passed": true
+    },
+    "D0497|authors1tev": {
+     "max_rel": {
+      "metric|cyclic": 9.897292674166393e-17,
+      "metric|odd": 4.9486463370831966e-17,
+      "long|cyclic": 6.909186938088061e-17,
+      "long|odd": 1.3818373876176123e-16
+     },
+     "passed": true
+    },
+    "D0470|authors1tev": {
+     "max_rel": {
+      "metric|cyclic": 0.0,
+      "metric|odd": 7.204311114411504e-17,
+      "long|cyclic": 1.390082120947063e-16,
+      "long|odd": 1.390082120947063e-16
+     },
+     "passed": true
+    },
+    "D0478|authors1tev": {
+     "max_rel": {
+      "metric|cyclic": 1.1637500017614349e-16,
+      "metric|odd": 7.273437511008968e-18,
+      "long|cyclic": 1.2137899442744815e-16,
+      "long|odd": 1.2137899442744815e-16
+     },
+     "passed": true
+    },
+    "D0498|authors1tev": {
+     "max_rel": {
+      "metric|cyclic": 0.0,
+      "metric|odd": 7.365884159039896e-17,
+      "long|cyclic": 7.730131544767207e-22,
+      "long|odd": 2.0264076036714547e-16
+     },
+     "passed": true
+    },
+    "D0506|authors1tev": {
+     "max_rel": {
+      "metric|cyclic": 1.5314583944898179e-16,
+      "metric|odd": 1.5314583944898179e-16,
+      "long|cyclic": 4.691970802920397e-17,
+      "long|odd": 9.383941605840794e-17
+     },
+     "passed": true
+    }
+   },
+   "c_value_sign_per_sampled_graph": {
+    "D0472": true,
+    "D0356": true,
+    "D0840": true,
+    "D0458": true,
+    "D0348": true,
+    "D0826": true,
+    "D0463": true,
+    "D0343": true,
+    "D0820": true,
+    "D0497": true,
+    "D0381": true,
+    "D0879": true,
+    "D0470": true,
+    "D0358": true,
+    "D0842": true,
+    "D0478": true,
+    "D0362": true,
+    "D0849": true,
+    "D0498": true,
+    "D0386": true,
+    "D0884": true,
+    "D0506": true,
+    "D0390": true,
+    "D0891": true,
+    "D0500": true,
+    "D0384": true,
+    "D0882": true,
+    "D0491": true,
+    "D0371": true,
+    "D0862": true,
+    "D0486": true,
+    "D0376": true,
+    "D0868": true,
+    "D0504": true,
+    "D0392": true,
+    "D0893": true
+   }
+  },
+  "c4_lambda_audit_file": "gg-wp4-crossline-review-20261211/out/c4/c4.json",
+  "c5": {
+   "events": {
+    "rows": {
+     "archived|fe34df3": {
+      "max_abs_momentum_diff_GeV": 79.16426526343838,
+      "mt": 173.3,
+      "mh": 125.0,
+      "mine_mt": 173.3,
+      "mine_mh": 125.0,
+      "dmt": 0.0,
+      "dmh": 0.0
+     },
+     "archived|eaeae84": {
+      "max_abs_momentum_diff_GeV": 79.16426526343838,
+      "mt": 173.3,
+      "mh": 125.0,
+      "mine_mt": 173.3,
+      "mine_mh": 125.0,
+      "dmt": 0.0,
+      "dmh": 0.0
+     },
+     "authors1tev|fe34df3": {
+      "max_abs_momentum_diff_GeV": 0.0,
+      "mt": 175.00000000000017,
+      "mh": 124.99999999999945,
+      "mine_mt": 175.00000000000017,
+      "mine_mh": 124.99999999999945,
+      "dmt": 0.0,
+      "dmh": 0.0
+     },
+     "authors1tev|eaeae84": {
+      "max_abs_momentum_diff_GeV": 0.0,
+      "mt": 175.00000000000017,
+      "mh": 124.99999999999945,
+      "mine_mt": 175.00000000000017,
+      "mine_mh": 124.99999999999945,
+      "dmt": 0.0,
+      "dmh": 0.0
+     }
+    },
+    "passed": false
+   },
+   "charts": {
+    "hosts": 24,
+    "comparisons": 1584,
+    "worst": 1.318283879636962e-11,
+    "worst_at": [
+     "D0470",
+     "authors1tev",
+     "light-quark loop",
+     "longitudinal",
+     "mu=mt|exp"
+    ],
+    "passed": false
+   },
+   "identically_zero_series": {
+    "count": 144,
+    "hosts": [
+     "D0458",
+     "D0461",
+     "D0467",
+     "D0473",
+     "D0486",
+     "D0489",
+     "D0495",
+     "D0501"
+    ]
+   },
+   "relation": {
+    "comparisons": 384,
+    "worst": 5.231558510941076e-14,
+    "worst_at": [
+     "D0491",
+     "authors1tev",
+     "ghost loop",
+     "metric",
+     "mu=mt|exp"
+    ],
+    "passed": true,
+    "coefficients": "my sympy derivation (bubble_coeffs.py, all_agree) = producer README table"
+   },
+   "bubble_coeffs_derivation": {
+    "quark": {
+     "alpha": "-2*(D - 2)/(D - 1)",
+     "beta": "-2*(D - 2)/(D - 1)",
+     "expected_alpha": "-2*(D - 2)/(D - 1)",
+     "expected_beta": "-2*(D - 2)/(D - 1)",
+     "agree": true
+    },
+    "gluon": {
+     "alpha": "(6*D - 5)/(4*(D - 1))",
+     "beta": "(7*D - 6)/(4*(D - 1))",
+     "expected_alpha": "(6*D - 5)/(4*(D - 1))",
+     "expected_beta": "(7*D - 6)/(4*(D - 1))",
+     "agree": true
+    },
+    "ghost": {
+     "alpha": "1/(4*(D - 1))",
+     "beta": "-(D - 2)/(4*(D - 1))",
+     "expected_alpha": "1/(4*(D - 1))",
+     "expected_beta": "-(D - 2)/(4*(D - 1))",
+     "agree": true
+    },
+    "gluon_plus_ghost_transverse": true,
+    "r_ratio": "-(3*D - 2)/(4*(D - 2))",
+    "all_agree": true
+   }
+  },
+  "c1": {
+   "a": {
+    "n_milestone": 72,
+    "n_plan": 72,
+    "set_equal": true,
+    "mismatches": [],
+    "passed": true,
+    "cells": {
+     "gg-two_loop_born-0": 48,
+     "gg-two_loop_born-1": 24
+    }
+   },
+   "b": {
+    "native_id_hits_text": [
+     "eaeae84:dashboard/data.json",
+     "eaeae84:dashboard/remaining/gg-two_loop_born-0-items.jsonl",
+     "eaeae84:dashboard/remaining/gg-two_loop_born-1-items.jsonl"
+    ],
+    "native_id_hits_gz": [
+     "benchmarks/gg-factorized-top-current/fixtures/native-five.json.gz 1",
+     "benchmarks/gg-factorized-top-current/fixtures/native-one.json.gz 1",
+     "benchmarks/two-loop-gg-flavour-orbits.json.gz 1"
+    ],
+    "classification": {
+     "dashboard/data.json, dashboard/remaining/*-items.jsonl": "inventory listing (status), no values",
+     "benchmarks/gg-factorized-top-current/fixtures/native-five.json.gz, native-one.json.gz": "route definitions (/routes[i]/id), no values",
+     "benchmarks/two-loop-gg-flavour-orbits.json.gz": "flavour-orbit membership, no values"
+    },
+    "display_name_collisions": "9 public results files name some of the 72 display names; every such entry is a different graph (other gg cell, different native id) - see c1-name-collisions in the review README",
+    "passed": true
+   },
+   "c_f4d00ab": {
+    "found": 72,
+    "counts": {
+     "not_started": 72
+    },
+    "per_graph": {
+     "D0343|gg-two_loop_born-0": "not_started",
+     "D0345|gg-two_loop_born-0": "not_started",
+     "D0348|gg-two_loop_born-0": "not_started",
+     "D0351|gg-two_loop_born-0": "not_started",
+     "D0353|gg-two_loop_born-0": "not_started",
+     "D0355|gg-two_loop_born-0": "not_started",
+     "D0356|gg-two_loop_born-0": "not_started",
+     "D0358|gg-two_loop_born-0": "not_started",
+     "D0359|gg-two_loop_born-0": "not_started",
+     "D0361|gg-two_loop_born-0": "not_started",
+     "D0362|gg-two_loop_born-0": "not_started",
+     "D0364|gg-two_loop_born-0": "not_started",
+     "D0371|gg-two_loop_born-0": "not_started",
+     "D0373|gg-two_loop_born-0": "not_started",
+     "D0376|gg-two_loop_born-0": "not_started",
+     "D0379|gg-two_loop_born-0": "not_started",
+     "D0381|gg-two_loop_born-0": "not_started",
+     "D0383|gg-two_loop_born-0": "not_started",
+     "D0384|gg-two_loop_born-0": "not_started",
+     "D0386|gg-two_loop_born-0": "not_started",
+     "D0387|gg-two_loop_born-0": "not_started",
+     "D0389|gg-two_loop_born-0": "not_started",
+     "D0390|gg-two_loop_born-0": "not_started",
+     "D0392|gg-two_loop_born-0": "not_started",
+     "D0820|gg-two_loop_born-0": "not_started",
+     "D0823|gg-two_loop_born-0": "not_started",
+     "D0826|gg-two_loop_born-0": "not_started",
+     "D0829|gg-two_loop_born-0": "not_started",
+     "D0837|gg-two_loop_born-0": "not_started",
+     "D0839|gg-two_loop_born-0": "not_started",
+     "D0840|gg-two_loop_born-0": "not_started",
+     "D0842|gg-two_loop_born-0": "not_started",
+     "D0846|gg-two_loop_born-0": "not_started",
+     "D0848|gg-two_loop_born-0": "not_started",
+     "D0849|gg-two_loop_born-0": "not_started",
+     "D0851|gg-two_loop_born-0": "not_started",
+     "D0862|gg-two_loop_born-0": "not_started",
+     "D0865|gg-two_loop_born-0": "not_started",
+     "D0868|gg-two_loop_born-0": "not_started",
+     "D0871|gg-two_loop_born-0": "not_started",
+     "D0879|gg-two_loop_born-0": "not_started",
+     "D0881|gg-two_loop_born-0": "not_started",
+     "D0882|gg-two_loop_born-0": "not_started",
+     "D0884|gg-two_loop_born-0": "not_started",
+     "D0888|gg-two_loop_born-0": "not_started",
+     "D0890|gg-two_loop_born-0": "not_started",
+     "D0891|gg-two_loop_born-0": "not_started",
+     "D0893|gg-two_loop_born-0": "not_started",
+     "D0458|gg-two_loop_born-1": "not_started",
+     "D0461|gg-two_loop_born-1": "not_started",
+     "D0463|gg-two_loop_born-1": "not_started",
+     "D0465|gg-two_loop_born-1": "not_started",
+     "D0467|gg-two_loop_born-1": "not_started",
+     "D0469|gg-two_loop_born-1": "not_started",
+     "D0470|gg-two_loop_born-1": "not_started",
+     "D0472|gg-two_loop_born-1": "not_started",
+     "D0473|gg-two_loop_born-1": "not_started",
+     "D0475|gg-two_loop_born-1": "not_started",
+     "D0476|gg-two_loop_born-1": "not_started",
+     "D0478|gg-two_loop_born-1": "not_started",
+     "D0486|gg-two_loop_born-1": "not_started",
+     "D0489|gg-two_loop_born-1": "not_started",
+     "D0491|gg-two_loop_born-1": "not_started",
+     "D0493|gg-two_loop_born-1": "not_started",
+     "D0495|gg-two_loop_born-1": "not_started",
+     "D0497|gg-two_loop_born-1": "not_started",
+     "D0498|gg-two_loop_born-1": "not_started",
+     "D0500|gg-two_loop_born-1": "not_started",
+     "D0501|gg-two_loop_born-1": "not_started",
+     "D0503|gg-two_loop_born-1": "not_started",
+     "D0504|gg-two_loop_born-1": "not_started",
+     "D0506|gg-two_loop_born-1": "not_started"
+    },
+    "groups": {
+     "massless-bubble-insertions": 72
+    }
+   },
+   "c_eaeae84": {
+    "found": 72,
+    "counts": {
+     "not_started": 72
+    },
+    "groups": {
+     "massless-bubble-insertions": 72
+    }
+   }
+  },
+  "release_table_counts": {
+   "recommended": {
+    "release-with-label": 62,
+    "release": 10
+   },
+   "strict_preregistered": {
+    "release-with-label": 62,
+    "release": 10
+   }
+  },
+  "release_table": [
+   {
+    "graph": "D0470",
+    "bubble": "light-quark loop",
+    "host": "D0470",
+    "fixed_family": "H823ff6b597",
+    "cross_family": "X1ac46373a4",
+    "metric_routes_production": "single-route (route A only)",
+    "longitudinal_routes_production": "single-route (route A, reduced and direct)",
+    "u_quoted": 0.001299276908148368,
+    "basis": "sampled (core): independent route C at both events, 4 charts, 3 parts, eps^-4..eps^0; d_max 5.4e-10 (verdict PASS)",
+    "c5b_transport_mismatch": 1.318283879636962e-11,
+    "recommended": "release-with-label",
+    "recommended_label": "quoted uncertainty 1.3e-3 of the largest coefficient (lambda=4 contour spread at 1 TeV, mu=mt charts, longitudinal part); conservative: the independent route C value agrees to 5.4e-10 ; chart values (mu=mt, exp) equal exact exp(l eps) transport of the producer's raw mu^2=1 chart to 1.3e-11 of the largest coefficient (pre-registered C5b tolerance 1e-12 missed; 0.0% of the quoted uncertainty)",
+    "strict_preregistered": "release-with-label",
+    "strict_label": "quoted uncertainty 1.3e-3 of the largest coefficient (lambda=4 contour spread at 1 TeV, mu=mt charts, longitudinal part); conservative: the independent route C value agrees to 5.4e-10 ; raw mu^2=1 chart only; mu=mt and exp charts withheld (strict C6 rule for the C5b failure)",
+    "c2_verdict": "PASS",
+    "d_max": 5.416647718707948e-10,
+    "d_max_best_setting": 5.416647718707948e-10,
+    "u_C": 1.251167836967464e-11,
+    "T": 0.003897830861980139,
+    "sign_ok": true,
+    "d_max_by_event": {
+     "archived": 6.789195548705949e-11,
+     "authors1tev": 5.416647718707948e-10
+    },
+    "d_max_by_part": {
+     "graph": 4.217924813757216e-10,
+     "metric": 2.025774303575349e-10,
+     "longitudinal": 5.416647718707948e-10
+    }
+   },
+   {
+    "graph": "D0358",
+    "bubble": "ghost loop",
+    "host": "D0470",
+    "fixed_family": "H823ff6b597",
+    "cross_family": "X1ac46373a4",
+    "metric_routes_production": "single-route (route A only)",
+    "longitudinal_routes_production": "single-route (route A, reduced and direct)",
+    "u_quoted": 0.0012992769081211053,
+    "basis": "sampled (core): independent route C at both events, 4 charts, 3 parts, eps^-4..eps^0; d_max 5.4e-10 (verdict PASS)",
+    "c5b_transport_mismatch": 1.3168655774902942e-11,
+    "recommended": "release-with-label",
+    "recommended_label": "quoted uncertainty 1.3e-3 of the largest coefficient (lambda=4 contour spread at 1 TeV, mu=mt charts, longitudinal part); conservative: the independent route C value agrees to 5.4e-10 ; chart values (mu=mt, exp) equal exact exp(l eps) transport of the producer's raw mu^2=1 chart to 1.3e-11 of the largest coefficient (pre-registered C5b tolerance 1e-12 missed; 0.0% of the quoted uncertainty)",
+    "strict_preregistered": "release-with-label",
+    "strict_label": "quoted uncertainty 1.3e-3 of the largest coefficient (lambda=4 contour spread at 1 TeV, mu=mt charts, longitudinal part); conservative: the independent route C value agrees to 5.4e-10 ; raw mu^2=1 chart only; mu=mt and exp charts withheld (strict C6 rule for the C5b failure)",
+    "c2_verdict": "PASS",
+    "d_max": 5.416804315067012e-10,
+    "d_max_best_setting": 5.416804315067012e-10,
+    "u_C": 1.2515336899331522e-11,
+    "T": 0.003897830861909326,
+    "sign_ok": true,
+    "d_max_by_event": {
+     "archived": 6.789668571621543e-11,
+     "authors1tev": 5.416804315067012e-10
+    },
+    "d_max_by_part": {
+     "graph": 1.549412917246351e-10,
+     "metric": 1.0663610279929757e-10,
+     "longitudinal": 5.416804315067012e-10
+    }
+   },
+   {
+    "graph": "D0842",
+    "bubble": "gluon loop",
+    "host": "D0470",
+    "fixed_family": "H823ff6b597",
+    "cross_family": "X1ac46373a4",
+    "metric_routes_production": "single-route (route A only)",
+    "longitudinal_routes_production": "single-route (route A, reduced and direct)",
+    "u_quoted": 0.0012729549595832455,
+    "basis": "sampled (core): independent route C at both events, 4 charts, 3 parts, eps^-4..eps^0; d_max 5.3e-10 (verdict PASS)",
+    "c5b_transport_mismatch": 1.2478955538904642e-11,
+    "recommended": "release-with-label",
+    "recommended_label": "quoted uncertainty 1.3e-3 of the largest coefficient (lambda=4 contour spread at 1 TeV, mu=mt charts, longitudinal part); conservative: the independent route C value agrees to 5.3e-10 ; chart values (mu=mt, exp) equal exact exp(l eps) transport of the producer's raw mu^2=1 chart to 1.2e-11 of the largest coefficient (pre-registered C5b tolerance 1e-12 missed; 0.0% of the quoted uncertainty)",
+    "strict_preregistered": "release-with-label",
+    "strict_label": "quoted uncertainty 1.3e-3 of the largest coefficient (lambda=4 contour spread at 1 TeV, mu=mt charts, longitudinal part); conservative: the independent route C value agrees to 5.3e-10 ; raw mu^2=1 chart only; mu=mt and exp charts withheld (strict C6 rule for the C5b failure)",
+    "c2_verdict": "PASS",
+    "d_max": 5.285306600132953e-10,
+    "d_max_best_setting": 5.285306600132953e-10,
+    "u_C": 1.249718667221068e-11,
+    "T": 0.0038188650162412963,
+    "sign_ok": true,
+    "d_max_by_event": {
+     "archived": 6.534375685124639e-11,
+     "authors1tev": 5.285306600132953e-10
+    },
+    "d_max_by_part": {
+     "graph": 4.592119758543237e-10,
+     "metric": 1.5280180767274816e-10,
+     "longitudinal": 5.285306600132953e-10
+    }
+   },
+   {
+    "graph": "D0478",
+    "bubble": "light-quark loop",
+    "host": "D0478",
+    "fixed_family": "Hf53d98ec0b",
+    "cross_family": "X1ac46373a4",
+    "metric_routes_production": "single-route (route A only)",
+    "longitudinal_routes_production": "single-route (route A, reduced and direct)",
+    "u_quoted": 1.2143409094712673e-08,
+    "basis": "sampled (core): independent route C at both events, 4 charts, 3 parts, eps^-4..eps^0; d_max 7.7e-11 (verdict PASS)",
+    "c5b_transport_mismatch": 2.448168043362432e-12,
+    "recommended": "release-with-label",
+    "recommended_label": "chart values (mu=mt, exp) equal exact exp(l eps) transport of the producer's raw mu^2=1 chart to 2.4e-12 of the largest coefficient (pre-registered C5b tolerance 1e-12 missed; 0.0% of the quoted uncertainty)",
+    "strict_preregistered": "release-with-label",
+    "strict_label": "raw mu^2=1 chart only; mu=mt and exp charts withheld (strict C6 rule for the C5b failure)",
+    "c2_verdict": "PASS",
+    "d_max": 7.691767364646243e-11,
+    "d_max_best_setting": 7.691767364646243e-11,
+    "u_C": 6.680176344471958e-12,
+    "T": 3.655026781317144e-08,
+    "sign_ok": true,
+    "d_max_by_event": {
+     "archived": 7.691767364646243e-11,
+     "authors1tev": 3.41777617887731e-11
+    },
+    "d_max_by_part": {
+     "graph": 5.4011893573973005e-11,
+     "metric": 2.25361900203412e-11,
+     "longitudinal": 7.691767364646243e-11
+    }
+   },
+   {
+    "graph": "D0362",
+    "bubble": "ghost loop",
+    "host": "D0478",
+    "fixed_family": "Hf53d98ec0b",
+    "cross_family": "X1ac46373a4",
+    "metric_routes_production": "single-route (route A only)",
+    "longitudinal_routes_production": "single-route (route A, reduced and direct)",
+    "u_quoted": 1.2143402178273377e-08,
+    "basis": "sampled (core): independent route C at both events, 4 charts, 3 parts, eps^-4..eps^0; d_max 7.7e-11 (verdict PASS)",
+    "c5b_transport_mismatch": 1.462691453628056e-12,
+    "recommended": "release-with-label",
+    "recommended_label": "chart values (mu=mt, exp) equal exact exp(l eps) transport of the producer's raw mu^2=1 chart to 1.5e-12 of the largest coefficient (pre-registered C5b tolerance 1e-12 missed; 0.0% of the quoted uncertainty)",
+    "strict_preregistered": "release-with-label",
+    "strict_label": "raw mu^2=1 chart only; mu=mt and exp charts withheld (strict C6 rule for the C5b failure)",
+    "c2_verdict": "PASS",
+    "d_max": 7.691171874995823e-11,
+    "d_max_best_setting": 7.691171874995823e-11,
+    "u_C": 6.680489874295244e-12,
+    "T": 3.655024800444302e-08,
+    "sign_ok": true,
+    "d_max_by_event": {
+     "archived": 7.691171874995823e-11,
+     "authors1tev": 2.2703649533971816e-11
+    },
+    "d_max_by_part": {
+     "graph": 2.1517705725741816e-11,
+     "metric": 2.1614356059293273e-11,
+     "longitudinal": 7.691171874995823e-11
+    }
+   },
+   {
+    "graph": "D0849",
+    "bubble": "gluon loop",
+    "host": "D0478",
+    "fixed_family": "Hf53d98ec0b",
+    "cross_family": "X1ac46373a4",
+    "metric_routes_production": "single-route (route A only)",
+    "longitudinal_routes_production": "single-route (route A, reduced and direct)",
+    "u_quoted": 1.5898114995772864e-08,
+    "basis": "sampled (core): independent route C at both events, 4 charts, 3 parts, eps^-4..eps^0; d_max 7.4e-11 (verdict PASS)",
+    "c5b_transport_mismatch": 3.0240259395284905e-12,
+    "recommended": "release-with-label",
+    "recommended_label": "chart values (mu=mt, exp) equal exact exp(l eps) transport of the producer's raw mu^2=1 chart to 3.0e-12 of the largest coefficient (pre-registered C5b tolerance 1e-12 missed; 0.0% of the quoted uncertainty)",
+    "strict_preregistered": "release-with-label",
+    "strict_label": "raw mu^2=1 chart only; mu=mt and exp charts withheld (strict C6 rule for the C5b failure)",
+    "c2_verdict": "PASS",
+    "d_max": 7.422110347043402e-11,
+    "d_max_best_setting": 7.422110347043402e-11,
+    "u_C": 6.273580920566419e-12,
+    "T": 4.781316573008029e-08,
+    "sign_ok": true,
+    "d_max_by_event": {
+     "archived": 7.422110347043402e-11,
+     "authors1tev": 4.643738329007991e-11
+    },
+    "d_max_by_part": {
+     "graph": 6.195382543990014e-11,
+     "metric": 2.2147409100383026e-11,
+     "longitudinal": 7.422110347043402e-11
+    }
+   },
+   {
+    "graph": "D0498",
+    "bubble": "light-quark loop",
+    "host": "D0498",
+    "fixed_family": "H1ac46373a4",
+    "cross_family": "X1ac46373a4",
+    "metric_routes_production": "single-route (route A only)",
+    "longitudinal_routes_production": "single-route (route A, reduced and direct)",
+    "u_quoted": 8.703851484451265e-10,
+    "basis": "sampled (core): independent route C at both events, 4 charts, 3 parts, eps^-4..eps^0; d_max 9.4e-11 (verdict PASS)",
+    "c5b_transport_mismatch": 1.0495853066430926e-12,
+    "recommended": "release-with-label",
+    "recommended_label": "chart values (mu=mt, exp) equal exact exp(l eps) transport of the producer's raw mu^2=1 chart to 1.0e-12 of the largest coefficient (pre-registered C5b tolerance 1e-12 missed; 0.1% of the quoted uncertainty)",
+    "strict_preregistered": "release-with-label",
+    "strict_label": "raw mu^2=1 chart only; mu=mt and exp charts withheld (strict C6 rule for the C5b failure)",
+    "c2_verdict": "PASS",
+    "d_max": 5.0609650236712074e-08,
+    "d_max_best_setting": 9.410378427820313e-11,
+    "u_C": 5.0570145244146936e-08,
+    "T": 1.544215911777762e-07,
+    "sign_ok": true,
+    "d_max_by_event": {
+     "archived": 1.0113452705960972e-10,
+     "authors1tev": 5.0609650236712074e-08
+    },
+    "d_max_by_part": {
+     "graph": 3.3776201195629913e-09,
+     "metric": 2.343325015834048e-10,
+     "longitudinal": 5.0609650236712074e-08
+    }
+   },
+   {
+    "graph": "D0386",
+    "bubble": "ghost loop",
+    "host": "D0498",
+    "fixed_family": "H1ac46373a4",
+    "cross_family": "X1ac46373a4",
+    "metric_routes_production": "single-route (route A only)",
+    "longitudinal_routes_production": "single-route (route A, reduced and direct)",
+    "u_quoted": 8.703817268341686e-10,
+    "basis": "sampled (core): independent route C at both events, 4 charts, 3 parts, eps^-4..eps^0; d_max 9.4e-11 (verdict PASS)",
+    "c5b_transport_mismatch": 1.4675655176200053e-12,
+    "recommended": "release-with-label",
+    "recommended_label": "chart values (mu=mt, exp) equal exact exp(l eps) transport of the producer's raw mu^2=1 chart to 1.5e-12 of the largest coefficient (pre-registered C5b tolerance 1e-12 missed; 0.2% of the quoted uncertainty)",
+    "strict_preregistered": "release-with-label",
+    "strict_label": "raw mu^2=1 chart only; mu=mt and exp charts withheld (strict C6 rule for the C5b failure)",
+    "c2_verdict": "PASS",
+    "d_max": 5.06096369295158e-08,
+    "d_max_best_setting": 9.410865807298315e-11,
+    "u_C": 5.0570158981677456e-08,
+    "T": 1.5442162212553487e-07,
+    "sign_ok": true,
+    "d_max_by_event": {
+     "archived": 1.0113756142314917e-10,
+     "authors1tev": 5.06096369295158e-08
+    },
+    "d_max_by_part": {
+     "graph": 8.628507322812818e-09,
+     "metric": 3.843136323930699e-10,
+     "longitudinal": 5.06096369295158e-08
+    }
+   },
+   {
+    "graph": "D0884",
+    "bubble": "gluon loop",
+    "host": "D0498",
+    "fixed_family": "H1ac46373a4",
+    "cross_family": "X1ac46373a4",
+    "metric_routes_production": "single-route (route A only)",
+    "longitudinal_routes_production": "single-route (route A, reduced and direct)",
+    "u_quoted": 8.396336447303284e-10,
+    "basis": "sampled (core): independent route C at both events, 4 charts, 3 parts, eps^-4..eps^0; d_max 9.0e-11 (verdict PASS)",
+    "c5b_transport_mismatch": 1.2694472564155824e-12,
+    "recommended": "release-with-label",
+    "recommended_label": "chart values (mu=mt, exp) equal exact exp(l eps) transport of the producer's raw mu^2=1 chart to 1.3e-12 of the largest coefficient (pre-registered C5b tolerance 1e-12 missed; 0.2% of the quoted uncertainty)",
+    "strict_preregistered": "release-with-label",
+    "strict_label": "raw mu^2=1 chart only; mu=mt and exp charts withheld (strict C6 rule for the C5b failure)",
+    "c2_verdict": "PASS",
+    "d_max": 5.0221895010165045e-08,
+    "d_max_best_setting": 8.99307925783889e-11,
+    "u_C": 5.018343434594268e-08,
+    "T": 1.5316920397201905e-07,
+    "sign_ok": true,
+    "d_max_by_event": {
+     "archived": 9.579551570395233e-11,
+     "authors1tev": 5.0221895010165045e-08
+    },
+    "d_max_by_part": {
+     "graph": 5.150643472469061e-09,
+     "metric": 3.118280295091651e-10,
+     "longitudinal": 5.0221895010165045e-08
+    }
+   },
+   {
+    "graph": "D0506",
+    "bubble": "light-quark loop",
+    "host": "D0506",
+    "fixed_family": "H3d875ce419",
+    "cross_family": "X1ac46373a4",
+    "metric_routes_production": "single-route (route A only)",
+    "longitudinal_routes_production": "single-route (route A, reduced and direct)",
+    "u_quoted": 6.910465620947893e-10,
+    "basis": "sampled (core): independent route C at both events, 4 charts, 3 parts, eps^-4..eps^0; d_max 8.0e-11 (verdict PASS)",
+    "c5b_transport_mismatch": 1.653081265870885e-12,
+    "recommended": "release-with-label",
+    "recommended_label": "chart values (mu=mt, exp) equal exact exp(l eps) transport of the producer's raw mu^2=1 chart to 1.7e-12 of the largest coefficient (pre-registered C5b tolerance 1e-12 missed; 0.2% of the quoted uncertainty)",
+    "strict_preregistered": "release-with-label",
+    "strict_label": "raw mu^2=1 chart only; mu=mt and exp charts withheld (strict C6 rule for the C5b failure)",
+    "c2_verdict": "PASS",
+    "d_max": 8.030785791547895e-11,
+    "d_max_best_setting": 8.030785791547895e-11,
+    "u_C": 7.616270617686625e-12,
+    "T": 2.195988498137428e-09,
+    "sign_ok": true,
+    "d_max_by_event": {
+     "archived": 8.030785791547895e-11,
+     "authors1tev": 6.700847580994117e-11
+    },
+    "d_max_by_part": {
+     "graph": 7.048874706113676e-11,
+     "metric": 6.700847580994117e-11,
+     "longitudinal": 8.030785791547895e-11
+    }
+   },
+   {
+    "graph": "D0390",
+    "bubble": "ghost loop",
+    "host": "D0506",
+    "fixed_family": "H3d875ce419",
+    "cross_family": "X1ac46373a4",
+    "metric_routes_production": "single-route (route A only)",
+    "longitudinal_routes_production": "single-route (route A, reduced and direct)",
+    "u_quoted": 1.0687703337496534e-09,
+    "basis": "sampled (core): independent route C at both events, 4 charts, 3 parts, eps^-4..eps^0; d_max 1.1e-10 (verdict PASS)",
+    "c5b_transport_mismatch": 1.8347892294776567e-12,
+    "recommended": "release-with-label",
+    "recommended_label": "chart values (mu=mt, exp) equal exact exp(l eps) transport of the producer's raw mu^2=1 chart to 1.8e-12 of the largest coefficient (pre-registered C5b tolerance 1e-12 missed; 0.2% of the quoted uncertainty)",
+    "strict_preregistered": "release-with-label",
+    "strict_label": "raw mu^2=1 chart only; mu=mt and exp charts withheld (strict C6 rule for the C5b failure)",
+    "c2_verdict": "PASS",
+    "d_max": 1.1490303101738121e-10,
+    "d_max_best_setting": 1.1490303101738121e-10,
+    "u_C": 7.617666337589656e-12,
+    "T": 3.3291640002617288e-09,
+    "sign_ok": true,
+    "d_max_by_event": {
+     "archived": 8.030152731891573e-11,
+     "authors1tev": 1.1490303101738121e-10
+    },
+    "d_max_by_part": {
+     "graph": 8.185005943492555e-11,
+     "metric": 1.1490303101738121e-10,
+     "longitudinal": 8.030152731891573e-11
+    }
+   },
+   {
+    "graph": "D0891",
+    "bubble": "gluon loop",
+    "host": "D0506",
+    "fixed_family": "H3d875ce419",
+    "cross_family": "X1ac46373a4",
+    "metric_routes_production": "single-route (route A only)",
+    "longitudinal_routes_production": "single-route (route A, reduced and direct)",
+    "u_quoted": 7.527638766242982e-10,
+    "basis": "sampled (core): independent route C at both events, 4 charts, 3 parts, eps^-4..eps^0; d_max 8.1e-11 (verdict PASS)",
+    "c5b_transport_mismatch": 1.7750296724540227e-12,
+    "recommended": "release-with-label",
+    "recommended_label": "chart values (mu=mt, exp) equal exact exp(l eps) transport of the producer's raw mu^2=1 chart to 1.8e-12 of the largest coefficient (pre-registered C5b tolerance 1e-12 missed; 0.2% of the quoted uncertainty)",
+    "strict_preregistered": "release-with-label",
+    "strict_label": "raw mu^2=1 chart only; mu=mt and exp charts withheld (strict C6 rule for the C5b failure)",
+    "c2_verdict": "PASS",
+    "d_max": 8.085972177777634e-11,
+    "d_max_best_setting": 8.085972177777634e-11,
+    "u_C": 7.311467829776744e-12,
+    "T": 2.380226033362225e-09,
+    "sign_ok": true,
+    "d_max_by_event": {
+     "archived": 7.846626555827381e-11,
+     "authors1tev": 8.085972177777634e-11
+    },
+    "d_max_by_part": {
+     "graph": 7.846626555827381e-11,
+     "metric": 8.085972177777634e-11,
+     "longitudinal": 7.68744396682109e-11
+    }
+   },
+   {
+    "graph": "D0472",
+    "bubble": "light-quark loop",
+    "host": "D0472",
+    "fixed_family": "Hb38c4945c5",
+    "cross_family": "X4669eae71a",
+    "metric_routes_production": "two routes (A, B)",
+    "longitudinal_routes_production": "two routes (A, B)",
+    "u_quoted": 2.570099958204224e-07,
+    "basis": "sampled (core): independent route C at both events, 4 charts, 3 parts, eps^-4..eps^0; d_max 4.3e-11 (verdict PASS)",
+    "c5b_transport_mismatch": 8.127528812191923e-13,
+    "recommended": "release",
+    "recommended_label": null,
+    "strict_preregistered": "release",
+    "strict_label": null,
+    "c2_verdict": "PASS",
+    "d_max": 4.2892742368579945e-11,
+    "d_max_best_setting": 4.2892742368579945e-11,
+    "u_C": 6.451983973709048e-12,
+    "T": 7.711493434131882e-07,
+    "sign_ok": true,
+    "d_max_by_event": {
+     "archived": 2.5125766509358828e-11,
+     "authors1tev": 4.2892742368579945e-11
+    },
+    "d_max_by_part": {
+     "graph": 2.7185681336856645e-11,
+     "metric": 2.5125766509358828e-11,
+     "longitudinal": 4.2892742368579945e-11
+    }
+   },
+   {
+    "graph": "D0356",
+    "bubble": "ghost loop",
+    "host": "D0472",
+    "fixed_family": "Hb38c4945c5",
+    "cross_family": "X4669eae71a",
+    "metric_routes_production": "two routes (A, B)",
+    "longitudinal_routes_production": "two routes (A, B)",
+    "u_quoted": 3.9171190446396974e-07,
+    "basis": "sampled (core): independent route C at both events, 4 charts, 3 parts, eps^-4..eps^0; d_max 5.7e-11 (verdict PASS)",
+    "c5b_transport_mismatch": 1.0798457277520104e-12,
+    "recommended": "release-with-label",
+    "recommended_label": "chart values (mu=mt, exp) equal exact exp(l eps) transport of the producer's raw mu^2=1 chart to 1.1e-12 of the largest coefficient (pre-registered C5b tolerance 1e-12 missed; 0.0% of the quoted uncertainty)",
+    "strict_preregistered": "release-with-label",
+    "strict_label": "raw mu^2=1 chart only; mu=mt and exp charts withheld (strict C6 rule for the C5b failure)",
+    "c2_verdict": "PASS",
+    "d_max": 5.710871908444162e-11,
+    "d_max_best_setting": 5.710871908444162e-11,
+    "u_C": 9.42496220634166e-12,
+    "T": 1.1752639882785282e-06,
+    "sign_ok": true,
+    "d_max_by_event": {
+     "archived": 2.6118524935967417e-11,
+     "authors1tev": 5.710871908444162e-11
+    },
+    "d_max_by_part": {
+     "graph": 5.710871908444162e-11,
+     "metric": 2.6118524935967417e-11,
+     "longitudinal": 4.28913977239613e-11
+    }
+   },
+   {
+    "graph": "D0840",
+    "bubble": "gluon loop",
+    "host": "D0472",
+    "fixed_family": "Hb38c4945c5",
+    "cross_family": "X4669eae71a",
+    "metric_routes_production": "two routes (A, B)",
+    "longitudinal_routes_production": "two routes (A, B)",
+    "u_quoted": 2.8462159200858015e-07,
+    "basis": "sampled (core): independent route C at both events, 4 charts, 3 parts, eps^-4..eps^0; d_max 4.7e-11 (verdict PASS)",
+    "c5b_transport_mismatch": 8.654651738508604e-13,
+    "recommended": "release",
+    "recommended_label": null,
+    "strict_preregistered": "release",
+    "strict_label": null,
+    "c2_verdict": "PASS",
+    "d_max": 4.7173853001609323e-11,
+    "d_max_best_setting": 4.7173853001609323e-11,
+    "u_C": 6.708837759229947e-12,
+    "T": 8.539849025390182e-07,
+    "sign_ok": true,
+    "d_max_by_event": {
+     "archived": 2.550643933163979e-11,
+     "authors1tev": 4.7173853001609323e-11
+    },
+    "d_max_by_part": {
+     "graph": 2.907754066668063e-11,
+     "metric": 2.550643933163979e-11,
+     "longitudinal": 4.7173853001609323e-11
+    }
+   },
+   {
+    "graph": "D0476",
+    "bubble": "light-quark loop",
+    "host": "D0476",
+    "fixed_family": "Hb67775ff98",
+    "cross_family": "X4669eae71a",
+    "metric_routes_production": "two routes (A, B)",
+    "longitudinal_routes_production": "two routes (A, B)",
+    "u_quoted": 2.8873574430781536e-10,
+    "basis": "not sampled; cross family X4669eae71a validated by independent route C on sampled hosts D0472,D0500,D0504 (all PASS: True)",
+    "c5b_transport_mismatch": 1.5884809749597885e-12,
+    "recommended": "release-with-label",
+    "recommended_label": "chart values (mu=mt, exp) equal exact exp(l eps) transport of the producer's raw mu^2=1 chart to 1.6e-12 of the largest coefficient (pre-registered C5b tolerance 1e-12 missed; 0.6% of the quoted uncertainty)",
+    "strict_preregistered": "release-with-label",
+    "strict_label": "raw mu^2=1 chart only; mu=mt and exp charts withheld (strict C6 rule for the C5b failure)"
+   },
+   {
+    "graph": "D0364",
+    "bubble": "ghost loop",
+    "host": "D0476",
+    "fixed_family": "Hb67775ff98",
+    "cross_family": "X4669eae71a",
+    "metric_routes_production": "two routes (A, B)",
+    "longitudinal_routes_production": "two routes (A, B)",
+    "u_quoted": 3.603283107083952e-10,
+    "basis": "not sampled; cross family X4669eae71a validated by independent route C on sampled hosts D0472,D0500,D0504 (all PASS: True)",
+    "c5b_transport_mismatch": 2.0369196964734508e-12,
+    "recommended": "release-with-label",
+    "recommended_label": "chart values (mu=mt, exp) equal exact exp(l eps) transport of the producer's raw mu^2=1 chart to 2.0e-12 of the largest coefficient (pre-registered C5b tolerance 1e-12 missed; 0.6% of the quoted uncertainty)",
+    "strict_preregistered": "release-with-label",
+    "strict_label": "raw mu^2=1 chart only; mu=mt and exp charts withheld (strict C6 rule for the C5b failure)"
+   },
+   {
+    "graph": "D0851",
+    "bubble": "gluon loop",
+    "host": "D0476",
+    "fixed_family": "Hb67775ff98",
+    "cross_family": "X4669eae71a",
+    "metric_routes_production": "two routes (A, B)",
+    "longitudinal_routes_production": "two routes (A, B)",
+    "u_quoted": 3.1118081302430384e-10,
+    "basis": "not sampled; cross family X4669eae71a validated by independent route C on sampled hosts D0472,D0500,D0504 (all PASS: True)",
+    "c5b_transport_mismatch": 1.7288807127369475e-12,
+    "recommended": "release-with-label",
+    "recommended_label": "chart values (mu=mt, exp) equal exact exp(l eps) transport of the producer's raw mu^2=1 chart to 1.7e-12 of the largest coefficient (pre-registered C5b tolerance 1e-12 missed; 0.6% of the quoted uncertainty)",
+    "strict_preregistered": "release-with-label",
+    "strict_label": "raw mu^2=1 chart only; mu=mt and exp charts withheld (strict C6 rule for the C5b failure)"
+   },
+   {
+    "graph": "D0500",
+    "bubble": "light-quark loop",
+    "host": "D0500",
+    "fixed_family": "H4669eae71a",
+    "cross_family": "X4669eae71a",
+    "metric_routes_production": "two routes (A, B)",
+    "longitudinal_routes_production": "two routes (A, B)",
+    "u_quoted": 4.1140324325478526e-10,
+    "basis": "sampled (extension): independent route C at both events, 4 charts, 3 parts, eps^-4..eps^0; d_max 3.7e-10 (verdict PASS)",
+    "c5b_transport_mismatch": 4.091513569462901e-13,
+    "recommended": "release",
+    "recommended_label": null,
+    "strict_preregistered": "release",
+    "strict_label": null,
+    "c2_verdict": "PASS",
+    "d_max": 3.6674060467861084e-10,
+    "d_max_best_setting": 3.6674060467861084e-10,
+    "u_C": 3.7345901365023354e-10,
+    "T": 2.4545867707150565e-09,
+    "sign_ok": true,
+    "d_max_by_event": {
+     "archived": 3.7439435778578516e-11,
+     "authors1tev": 3.6674060467861084e-10
+    },
+    "d_max_by_part": {
+     "graph": 1.850884631122992e-10,
+     "metric": 1.256840120488398e-10,
+     "longitudinal": 3.6674060467861084e-10
+    }
+   },
+   {
+    "graph": "D0384",
+    "bubble": "ghost loop",
+    "host": "D0500",
+    "fixed_family": "H4669eae71a",
+    "cross_family": "X4669eae71a",
+    "metric_routes_production": "two routes (A, B)",
+    "longitudinal_routes_production": "two routes (A, B)",
+    "u_quoted": 4.677450409708298e-10,
+    "basis": "sampled (extension): independent route C at both events, 4 charts, 3 parts, eps^-4..eps^0; d_max 3.7e-10 (verdict PASS)",
+    "c5b_transport_mismatch": 5.174021011512438e-13,
+    "recommended": "release",
+    "recommended_label": null,
+    "strict_preregistered": "release",
+    "strict_label": null,
+    "c2_verdict": "PASS",
+    "d_max": 3.667396170242962e-10,
+    "d_max_best_setting": 3.667396170242962e-10,
+    "u_C": 3.73456142539648e-10,
+    "T": 2.6236035505314336e-09,
+    "sign_ok": true,
+    "d_max_by_event": {
+     "archived": 3.540467683928835e-11,
+     "authors1tev": 3.667396170242962e-10
+    },
+    "d_max_by_part": {
+     "graph": 2.1606624783329327e-10,
+     "metric": 1.8465895037782484e-10,
+     "longitudinal": 3.667396170242962e-10
+    }
+   },
+   {
+    "graph": "D0882",
+    "bubble": "gluon loop",
+    "host": "D0500",
+    "fixed_family": "H4669eae71a",
+    "cross_family": "X4669eae71a",
+    "metric_routes_production": "two routes (A, B)",
+    "longitudinal_routes_production": "two routes (A, B)",
+    "u_quoted": 4.789677358204552e-10,
+    "basis": "sampled (extension): independent route C at both events, 4 charts, 3 parts, eps^-4..eps^0; d_max 4.2e-10 (verdict PASS)",
+    "c5b_transport_mismatch": 4.742170307581787e-13,
+    "recommended": "release",
+    "recommended_label": null,
+    "strict_preregistered": "release",
+    "strict_label": null,
+    "c2_verdict": "PASS",
+    "d_max": 4.167545964204896e-10,
+    "d_max_best_setting": 4.167545964204896e-10,
+    "u_C": 4.241458138058856e-10,
+    "T": 2.8093406488790226e-09,
+    "sign_ok": true,
+    "d_max_by_event": {
+     "archived": 3.668043551076882e-11,
+     "authors1tev": 4.167545964204896e-10
+    },
+    "d_max_by_part": {
+     "graph": 2.376661777870219e-10,
+     "metric": 1.4802938596038694e-10,
+     "longitudinal": 4.167545964204896e-10
+    }
+   },
+   {
+    "graph": "D0504",
+    "bubble": "light-quark loop",
+    "host": "D0504",
+    "fixed_family": "H61bc458c65",
+    "cross_family": "X4669eae71a",
+    "metric_routes_production": "two routes (A, B)",
+    "longitudinal_routes_production": "two routes (A, B)",
+    "u_quoted": 4.14902046455784e-10,
+    "basis": "sampled (extension): independent route C at both events, 4 charts, 3 parts, eps^-4..eps^0; d_max 4.5e-11 (verdict PASS)",
+    "c5b_transport_mismatch": 1.0192350945036328e-12,
+    "recommended": "release-with-label",
+    "recommended_label": "chart values (mu=mt, exp) equal exact exp(l eps) transport of the producer's raw mu^2=1 chart to 1.0e-12 of the largest coefficient (pre-registered C5b tolerance 1e-12 missed; 0.2% of the quoted uncertainty)",
+    "strict_preregistered": "release-with-label",
+    "strict_label": "raw mu^2=1 chart only; mu=mt and exp charts withheld (strict C6 rule for the C5b failure)",
+    "c2_verdict": "PASS",
+    "d_max": 4.509032732678609e-11,
+    "d_max_best_setting": 4.509032732678609e-11,
+    "u_C": 2.3069499806418007e-12,
+    "T": 1.3516269893092774e-09,
+    "sign_ok": true,
+    "d_max_by_event": {
+     "archived": 3.162889060522899e-11,
+     "authors1tev": 4.509032732678609e-11
+    },
+    "d_max_by_part": {
+     "graph": 3.2135805128468516e-11,
+     "metric": 4.509032732678609e-11,
+     "longitudinal": 1.4970642085019985e-11
+    }
+   },
+   {
+    "graph": "D0392",
+    "bubble": "ghost loop",
+    "host": "D0504",
+    "fixed_family": "H61bc458c65",
+    "cross_family": "X4669eae71a",
+    "metric_routes_production": "two routes (A, B)",
+    "longitudinal_routes_production": "two routes (A, B)",
+    "u_quoted": 4.26401846251038e-10,
+    "basis": "sampled (extension): independent route C at both events, 4 charts, 3 parts, eps^-4..eps^0; d_max 4.6e-11 (verdict PASS)",
+    "c5b_transport_mismatch": 1.0956975415887237e-12,
+    "recommended": "release-with-label",
+    "recommended_label": "chart values (mu=mt, exp) equal exact exp(l eps) transport of the producer's raw mu^2=1 chart to 1.1e-12 of the largest coefficient (pre-registered C5b tolerance 1e-12 missed; 0.3% of the quoted uncertainty)",
+    "strict_preregistered": "release-with-label",
+    "strict_label": "raw mu^2=1 chart only; mu=mt and exp charts withheld (strict C6 rule for the C5b failure)",
+    "c2_verdict": "PASS",
+    "d_max": 4.636746903979782e-11,
+    "d_max_best_setting": 4.636746903979782e-11,
+    "u_C": 7.916383249638462e-12,
+    "T": 1.4029546885020293e-09,
+    "sign_ok": true,
+    "d_max_by_event": {
+     "archived": 2.944710727095967e-11,
+     "authors1tev": 4.636746903979782e-11
+    },
+    "d_max_by_part": {
+     "graph": 2.7492850087964516e-11,
+     "metric": 4.636746903979782e-11,
+     "longitudinal": 1.497268193049295e-11
+    }
+   },
+   {
+    "graph": "D0893",
+    "bubble": "gluon loop",
+    "host": "D0504",
+    "fixed_family": "H61bc458c65",
+    "cross_family": "X4669eae71a",
+    "metric_routes_production": "two routes (A, B)",
+    "longitudinal_routes_production": "two routes (A, B)",
+    "u_quoted": 4.369569980399162e-10,
+    "basis": "sampled (extension): independent route C at both events, 4 charts, 3 parts, eps^-4..eps^0; d_max 4.7e-11 (verdict PASS)",
+    "c5b_transport_mismatch": 1.0707243215280182e-12,
+    "recommended": "release-with-label",
+    "recommended_label": "chart values (mu=mt, exp) equal exact exp(l eps) transport of the producer's raw mu^2=1 chart to 1.1e-12 of the largest coefficient (pre-registered C5b tolerance 1e-12 missed; 0.2% of the quoted uncertainty)",
+    "strict_preregistered": "release-with-label",
+    "strict_label": "raw mu^2=1 chart only; mu=mt and exp charts withheld (strict C6 rule for the C5b failure)",
+    "c2_verdict": "PASS",
+    "d_max": 4.742111827700613e-11,
+    "d_max_best_setting": 4.742111827700613e-11,
+    "u_C": 2.400872290167636e-12,
+    "T": 1.4180736109902516e-09,
+    "sign_ok": true,
+    "d_max_by_event": {
+     "archived": 3.080316024881632e-11,
+     "authors1tev": 4.742111827700613e-11
+    },
+    "d_max_by_part": {
+     "graph": 3.1260997225879435e-11,
+     "metric": 4.742111827700613e-11,
+     "longitudinal": 1.653829723452999e-11
+    }
+   },
+   {
+    "graph": "D0458",
+    "bubble": "light-quark loop",
+    "host": "D0458",
+    "fixed_family": "Hf3ce690a23",
+    "cross_family": "X943a7fd494",
+    "metric_routes_production": "two routes (A, B)",
+    "longitudinal_routes_production": "two routes (A, B)",
+    "u_quoted": 6.0812268823244485e-09,
+    "basis": "sampled (core): independent route C at both events, 4 charts, 3 parts, eps^-4..eps^0; d_max 7.4e-10 (verdict PASS)",
+    "c5b_transport_mismatch": 1.766309411743037e-12,
+    "recommended": "release-with-label",
+    "recommended_label": "chart values (mu=mt, exp) equal exact exp(l eps) transport of the producer's raw mu^2=1 chart to 1.8e-12 of the largest coefficient (pre-registered C5b tolerance 1e-12 missed; 0.0% of the quoted uncertainty)",
+    "strict_preregistered": "release-with-label",
+    "strict_label": "raw mu^2=1 chart only; mu=mt and exp charts withheld (strict C6 rule for the C5b failure)",
+    "c2_verdict": "PASS",
+    "d_max": 7.383457450859274e-10,
+    "d_max_best_setting": 7.383457450859274e-10,
+    "u_C": 1e-12,
+    "T": 1.8346680646973347e-08,
+    "sign_ok": true,
+    "d_max_by_event": {
+     "archived": 3.948524445333193e-10,
+     "authors1tev": 7.383457450859274e-10
+    },
+    "d_max_by_part": {
+     "graph": 7.383457450859274e-10,
+     "metric": 7.383402694740122e-10,
+     "longitudinal": 5.570797498346058e-15
+    }
+   },
+   {
+    "graph": "D0348",
+    "bubble": "ghost loop",
+    "host": "D0458",
+    "fixed_family": "Hf3ce690a23",
+    "cross_family": "X943a7fd494",
+    "metric_routes_production": "two routes (A, B)",
+    "longitudinal_routes_production": "two routes (A, B)",
+    "u_quoted": 5.651386307579039e-09,
+    "basis": "sampled (core): independent route C at both events, 4 charts, 3 parts, eps^-4..eps^0; d_max 6.9e-10 (verdict PASS)",
+    "c5b_transport_mismatch": 1.516981518839814e-12,
+    "recommended": "release-with-label",
+    "recommended_label": "chart values (mu=mt, exp) equal exact exp(l eps) transport of the producer's raw mu^2=1 chart to 1.5e-12 of the largest coefficient (pre-registered C5b tolerance 1e-12 missed; 0.0% of the quoted uncertainty)",
+    "strict_preregistered": "release-with-label",
+    "strict_label": "raw mu^2=1 chart only; mu=mt and exp charts withheld (strict C6 rule for the C5b failure)",
+    "c2_verdict": "PASS",
+    "d_max": 6.864319682531009e-10,
+    "d_max_best_setting": 6.864319682531009e-10,
+    "u_C": 1e-12,
+    "T": 1.705715892273712e-08,
+    "sign_ok": true,
+    "d_max_by_event": {
+     "archived": 3.782729506284059e-10,
+     "authors1tev": 6.864319682531009e-10
+    },
+    "d_max_by_part": {
+     "graph": 6.864240677434076e-10,
+     "metric": 6.864319682531009e-10,
+     "longitudinal": 9.995259431897237e-15
+    }
+   },
+   {
+    "graph": "D0826",
+    "bubble": "gluon loop",
+    "host": "D0458",
+    "fixed_family": "Hf3ce690a23",
+    "cross_family": "X943a7fd494",
+    "metric_routes_production": "two routes (A, B)",
+    "longitudinal_routes_production": "two routes (A, B)",
+    "u_quoted": 5.888441014561457e-09,
+    "basis": "sampled (core): independent route C at both events, 4 charts, 3 parts, eps^-4..eps^0; d_max 7.1e-10 (verdict PASS)",
+    "c5b_transport_mismatch": 1.669309903685033e-12,
+    "recommended": "release-with-label",
+    "recommended_label": "chart values (mu=mt, exp) equal exact exp(l eps) transport of the producer's raw mu^2=1 chart to 1.7e-12 of the largest coefficient (pre-registered C5b tolerance 1e-12 missed; 0.0% of the quoted uncertainty)",
+    "strict_preregistered": "release-with-label",
+    "strict_label": "raw mu^2=1 chart only; mu=mt and exp charts withheld (strict C6 rule for the C5b failure)",
+    "c2_verdict": "PASS",
+    "d_max": 7.142865982435405e-10,
+    "d_max_best_setting": 7.142865982435405e-10,
+    "u_C": 1e-12,
+    "T": 1.7768323043684372e-08,
+    "sign_ok": true,
+    "d_max_by_event": {
+     "archived": 3.824119866872298e-10,
+     "authors1tev": 7.142865982435405e-10
+    },
+    "d_max_by_part": {
+     "graph": 7.142865982435405e-10,
+     "metric": 7.142799924813067e-10,
+     "longitudinal": 6.7251846767960344e-15
+    }
+   },
+   {
+    "graph": "D0461",
+    "bubble": "light-quark loop",
+    "host": "D0461",
+    "fixed_family": "Hf3ce690a23",
+    "cross_family": "X943a7fd494",
+    "metric_routes_production": "two routes (A, B)",
+    "longitudinal_routes_production": "two routes (A, B)",
+    "u_quoted": 2.114437609219736e-09,
+    "basis": "not sampled; cross family X943a7fd494 validated by independent route C on sampled hosts D0458,D0486 (all PASS: True)",
+    "c5b_transport_mismatch": 1.0904068816395427e-12,
+    "recommended": "release-with-label",
+    "recommended_label": "chart values (mu=mt, exp) equal exact exp(l eps) transport of the producer's raw mu^2=1 chart to 1.1e-12 of the largest coefficient (pre-registered C5b tolerance 1e-12 missed; 0.1% of the quoted uncertainty)",
+    "strict_preregistered": "release-with-label",
+    "strict_label": "raw mu^2=1 chart only; mu=mt and exp charts withheld (strict C6 rule for the C5b failure)"
+   },
+   {
+    "graph": "D0351",
+    "bubble": "ghost loop",
+    "host": "D0461",
+    "fixed_family": "Hf3ce690a23",
+    "cross_family": "X943a7fd494",
+    "metric_routes_production": "two routes (A, B)",
+    "longitudinal_routes_production": "two routes (A, B)",
+    "u_quoted": 1.97508303340239e-09,
+    "basis": "not sampled; cross family X943a7fd494 validated by independent route C on sampled hosts D0458,D0486 (all PASS: True)",
+    "c5b_transport_mismatch": 9.32475277678628e-13,
+    "recommended": "release",
+    "recommended_label": null,
+    "strict_preregistered": "release",
+    "strict_label": null
+   },
+   {
+    "graph": "D0829",
+    "bubble": "gluon loop",
+    "host": "D0461",
+    "fixed_family": "Hf3ce690a23",
+    "cross_family": "X943a7fd494",
+    "metric_routes_production": "two routes (A, B)",
+    "longitudinal_routes_production": "two routes (A, B)",
+    "u_quoted": 2.0599868762695294e-09,
+    "basis": "not sampled; cross family X943a7fd494 validated by independent route C on sampled hosts D0458,D0486 (all PASS: True)",
+    "c5b_transport_mismatch": 1.0223481309511692e-12,
+    "recommended": "release-with-label",
+    "recommended_label": "chart values (mu=mt, exp) equal exact exp(l eps) transport of the producer's raw mu^2=1 chart to 1.0e-12 of the largest coefficient (pre-registered C5b tolerance 1e-12 missed; 0.0% of the quoted uncertainty)",
+    "strict_preregistered": "release-with-label",
+    "strict_label": "raw mu^2=1 chart only; mu=mt and exp charts withheld (strict C6 rule for the C5b failure)"
+   },
+   {
+    "graph": "D0467",
+    "bubble": "light-quark loop",
+    "host": "D0467",
+    "fixed_family": "H943a7fd494",
+    "cross_family": "X943a7fd494",
+    "metric_routes_production": "two routes (A, B)",
+    "longitudinal_routes_production": "two routes (A, B)",
+    "u_quoted": 1.7430603027170435e-09,
+    "basis": "not sampled; cross family X943a7fd494 validated by independent route C on sampled hosts D0458,D0486 (all PASS: True)",
+    "c5b_transport_mismatch": 2.354051504675249e-12,
+    "recommended": "release-with-label",
+    "recommended_label": "chart values (mu=mt, exp) equal exact exp(l eps) transport of the producer's raw mu^2=1 chart to 2.4e-12 of the largest coefficient (pre-registered C5b tolerance 1e-12 missed; 0.1% of the quoted uncertainty)",
+    "strict_preregistered": "release-with-label",
+    "strict_label": "raw mu^2=1 chart only; mu=mt and exp charts withheld (strict C6 rule for the C5b failure)"
+   },
+   {
+    "graph": "D0355",
+    "bubble": "ghost loop",
+    "host": "D0467",
+    "fixed_family": "H943a7fd494",
+    "cross_family": "X943a7fd494",
+    "metric_routes_production": "two routes (A, B)",
+    "longitudinal_routes_production": "two routes (A, B)",
+    "u_quoted": 1.6225051027068626e-09,
+    "basis": "not sampled; cross family X943a7fd494 validated by independent route C on sampled hosts D0458,D0486 (all PASS: True)",
+    "c5b_transport_mismatch": 2.148534306523405e-12,
+    "recommended": "release-with-label",
+    "recommended_label": "chart values (mu=mt, exp) equal exact exp(l eps) transport of the producer's raw mu^2=1 chart to 2.1e-12 of the largest coefficient (pre-registered C5b tolerance 1e-12 missed; 0.1% of the quoted uncertainty)",
+    "strict_preregistered": "release-with-label",
+    "strict_label": "raw mu^2=1 chart only; mu=mt and exp charts withheld (strict C6 rule for the C5b failure)"
+   },
+   {
+    "graph": "D0839",
+    "bubble": "gluon loop",
+    "host": "D0467",
+    "fixed_family": "H943a7fd494",
+    "cross_family": "X943a7fd494",
+    "metric_routes_production": "two routes (A, B)",
+    "longitudinal_routes_production": "two routes (A, B)",
+    "u_quoted": 1.6958293144961774e-09,
+    "basis": "not sampled; cross family X943a7fd494 validated by independent route C on sampled hosts D0458,D0486 (all PASS: True)",
+    "c5b_transport_mismatch": 2.2632713752515933e-12,
+    "recommended": "release-with-label",
+    "recommended_label": "chart values (mu=mt, exp) equal exact exp(l eps) transport of the producer's raw mu^2=1 chart to 2.3e-12 of the largest coefficient (pre-registered C5b tolerance 1e-12 missed; 0.1% of the quoted uncertainty)",
+    "strict_preregistered": "release-with-label",
+    "strict_label": "raw mu^2=1 chart only; mu=mt and exp charts withheld (strict C6 rule for the C5b failure)"
+   },
+   {
+    "graph": "D0473",
+    "bubble": "light-quark loop",
+    "host": "D0473",
+    "fixed_family": "H943a7fd494",
+    "cross_family": "X943a7fd494",
+    "metric_routes_production": "two routes (A, B)",
+    "longitudinal_routes_production": "two routes (A, B)",
+    "u_quoted": 2.6115336584441905e-09,
+    "basis": "not sampled; cross family X943a7fd494 validated by independent route C on sampled hosts D0458,D0486 (all PASS: True)",
+    "c5b_transport_mismatch": 2.7656958658575878e-12,
+    "recommended": "release-with-label",
+    "recommended_label": "chart values (mu=mt, exp) equal exact exp(l eps) transport of the producer's raw mu^2=1 chart to 2.8e-12 of the largest coefficient (pre-registered C5b tolerance 1e-12 missed; 0.1% of the quoted uncertainty)",
+    "strict_preregistered": "release-with-label",
+    "strict_label": "raw mu^2=1 chart only; mu=mt and exp charts withheld (strict C6 rule for the C5b failure)"
+   },
+   {
+    "graph": "D0361",
+    "bubble": "ghost loop",
+    "host": "D0473",
+    "fixed_family": "H943a7fd494",
+    "cross_family": "X943a7fd494",
+    "metric_routes_production": "two routes (A, B)",
+    "longitudinal_routes_production": "two routes (A, B)",
+    "u_quoted": 2.506746972848993e-09,
+    "basis": "not sampled; cross family X943a7fd494 validated by independent route C on sampled hosts D0458,D0486 (all PASS: True)",
+    "c5b_transport_mismatch": 2.39617812351849e-12,
+    "recommended": "release-with-label",
+    "recommended_label": "chart values (mu=mt, exp) equal exact exp(l eps) transport of the producer's raw mu^2=1 chart to 2.4e-12 of the largest coefficient (pre-registered C5b tolerance 1e-12 missed; 0.1% of the quoted uncertainty)",
+    "strict_preregistered": "release-with-label",
+    "strict_label": "raw mu^2=1 chart only; mu=mt and exp charts withheld (strict C6 rule for the C5b failure)"
+   },
+   {
+    "graph": "D0848",
+    "bubble": "gluon loop",
+    "host": "D0473",
+    "fixed_family": "H943a7fd494",
+    "cross_family": "X943a7fd494",
+    "metric_routes_production": "two routes (A, B)",
+    "longitudinal_routes_production": "two routes (A, B)",
+    "u_quoted": 2.535684582958609e-09,
+    "basis": "not sampled; cross family X943a7fd494 validated by independent route C on sampled hosts D0458,D0486 (all PASS: True)",
+    "c5b_transport_mismatch": 2.6196481516017926e-12,
+    "recommended": "release-with-label",
+    "recommended_label": "chart values (mu=mt, exp) equal exact exp(l eps) transport of the producer's raw mu^2=1 chart to 2.6e-12 of the largest coefficient (pre-registered C5b tolerance 1e-12 missed; 0.1% of the quoted uncertainty)",
+    "strict_preregistered": "release-with-label",
+    "strict_label": "raw mu^2=1 chart only; mu=mt and exp charts withheld (strict C6 rule for the C5b failure)"
+   },
+   {
+    "graph": "D0486",
+    "bubble": "light-quark loop",
+    "host": "D0486",
+    "fixed_family": "H698eb77af1",
+    "cross_family": "X943a7fd494",
+    "metric_routes_production": "two routes (A, B)",
+    "longitudinal_routes_production": "two routes (A, B)",
+    "u_quoted": 2.2888071908399008e-09,
+    "basis": "sampled (extension): independent route C at both events, 4 charts, 3 parts, eps^-4..eps^0; d_max 2.8e-10 (verdict PASS)",
+    "c5b_transport_mismatch": 1.7183876006510581e-12,
+    "recommended": "release-with-label",
+    "recommended_label": "chart values (mu=mt, exp) equal exact exp(l eps) transport of the producer's raw mu^2=1 chart to 1.7e-12 of the largest coefficient (pre-registered C5b tolerance 1e-12 missed; 0.1% of the quoted uncertainty)",
+    "strict_preregistered": "release-with-label",
+    "strict_label": "raw mu^2=1 chart only; mu=mt and exp charts withheld (strict C6 rule for the C5b failure)",
+    "c2_verdict": "PASS",
+    "d_max": 2.806467853158907e-10,
+    "d_max_best_setting": 2.806467853158907e-10,
+    "u_C": 1e-12,
+    "T": 6.9694215725197024e-09,
+    "sign_ok": true,
+    "d_max_by_event": {
+     "archived": 2.806467853158907e-10,
+     "authors1tev": 7.370600451054455e-11
+    },
+    "d_max_by_part": {
+     "graph": 2.806467853158907e-10,
+     "metric": 2.8064523325739295e-10,
+     "longitudinal": 1.57369596699762e-15
+    }
+   },
+   {
+    "graph": "D0376",
+    "bubble": "ghost loop",
+    "host": "D0486",
+    "fixed_family": "H698eb77af1",
+    "cross_family": "X943a7fd494",
+    "metric_routes_production": "two routes (A, B)",
+    "longitudinal_routes_production": "two routes (A, B)",
+    "u_quoted": 2.1783672723321177e-09,
+    "basis": "sampled (extension): independent route C at both events, 4 charts, 3 parts, eps^-4..eps^0; d_max 2.7e-10 (verdict PASS)",
+    "c5b_transport_mismatch": 1.696240323568214e-12,
+    "recommended": "release-with-label",
+    "recommended_label": "chart values (mu=mt, exp) equal exact exp(l eps) transport of the producer's raw mu^2=1 chart to 1.7e-12 of the largest coefficient (pre-registered C5b tolerance 1e-12 missed; 0.1% of the quoted uncertainty)",
+    "strict_preregistered": "release-with-label",
+    "strict_label": "raw mu^2=1 chart only; mu=mt and exp charts withheld (strict C6 rule for the C5b failure)",
+    "c2_verdict": "PASS",
+    "d_max": 2.6723415237200425e-10,
+    "d_max_best_setting": 2.6723415237200425e-10,
+    "u_C": 1e-12,
+    "T": 6.638101816996353e-09,
+    "sign_ok": true,
+    "d_max_by_event": {
+     "archived": 2.6723415237200425e-10,
+     "authors1tev": 7.46331485018715e-11
+    },
+    "d_max_by_part": {
+     "graph": 2.672318452765988e-10,
+     "metric": 2.6723415237200425e-10,
+     "longitudinal": 2.765905633661609e-15
+    }
+   },
+   {
+    "graph": "D0868",
+    "bubble": "gluon loop",
+    "host": "D0486",
+    "fixed_family": "H698eb77af1",
+    "cross_family": "X943a7fd494",
+    "metric_routes_production": "two routes (A, B)",
+    "longitudinal_routes_production": "two routes (A, B)",
+    "u_quoted": 2.199110227817206e-09,
+    "basis": "sampled (extension): independent route C at both events, 4 charts, 3 parts, eps^-4..eps^0; d_max 2.7e-10 (verdict PASS)",
+    "c5b_transport_mismatch": 1.712460083495062e-12,
+    "recommended": "release-with-label",
+    "recommended_label": "chart values (mu=mt, exp) equal exact exp(l eps) transport of the producer's raw mu^2=1 chart to 1.7e-12 of the largest coefficient (pre-registered C5b tolerance 1e-12 missed; 0.1% of the quoted uncertainty)",
+    "strict_preregistered": "release-with-label",
+    "strict_label": "raw mu^2=1 chart only; mu=mt and exp charts withheld (strict C6 rule for the C5b failure)",
+    "c2_verdict": "PASS",
+    "d_max": 2.6941594292011217e-10,
+    "d_max_best_setting": 2.6941594292011217e-10,
+    "u_C": 1e-12,
+    "T": 6.700330683451617e-09,
+    "sign_ok": true,
+    "d_max_by_event": {
+     "archived": 2.6941594292011217e-10,
+     "authors1tev": 7.406707611726814e-11
+    },
+    "d_max_by_part": {
+     "graph": 2.6941594292011217e-10,
+     "metric": 2.6941400938344354e-10,
+     "longitudinal": 1.894463320231369e-15
+    }
+   },
+   {
+    "graph": "D0489",
+    "bubble": "light-quark loop",
+    "host": "D0489",
+    "fixed_family": "H698eb77af1",
+    "cross_family": "X943a7fd494",
+    "metric_routes_production": "two routes (A, B)",
+    "longitudinal_routes_production": "two routes (A, B)",
+    "u_quoted": 1.3652785780228294e-09,
+    "basis": "not sampled; cross family X943a7fd494 validated by independent route C on sampled hosts D0458,D0486 (all PASS: True)",
+    "c5b_transport_mismatch": 6.609432968214176e-13,
+    "recommended": "release",
+    "recommended_label": null,
+    "strict_preregistered": "release",
+    "strict_label": null
+   },
+   {
+    "graph": "D0379",
+    "bubble": "ghost loop",
+    "host": "D0489",
+    "fixed_family": "H698eb77af1",
+    "cross_family": "X943a7fd494",
+    "metric_routes_production": "two routes (A, B)",
+    "longitudinal_routes_production": "two routes (A, B)",
+    "u_quoted": 1.2755468639711337e-09,
+    "basis": "not sampled; cross family X943a7fd494 validated by independent route C on sampled hosts D0458,D0486 (all PASS: True)",
+    "c5b_transport_mismatch": 5.691520951243122e-13,
+    "recommended": "release",
+    "recommended_label": null,
+    "strict_preregistered": "release",
+    "strict_label": null
+   },
+   {
+    "graph": "D0871",
+    "bubble": "gluon loop",
+    "host": "D0489",
+    "fixed_family": "H698eb77af1",
+    "cross_family": "X943a7fd494",
+    "metric_routes_production": "two routes (A, B)",
+    "longitudinal_routes_production": "two routes (A, B)",
+    "u_quoted": 1.3302250713236714e-09,
+    "basis": "not sampled; cross family X943a7fd494 validated by independent route C on sampled hosts D0458,D0486 (all PASS: True)",
+    "c5b_transport_mismatch": 6.289398904085271e-13,
+    "recommended": "release",
+    "recommended_label": null,
+    "strict_preregistered": "release",
+    "strict_label": null
+   },
+   {
+    "graph": "D0495",
+    "bubble": "light-quark loop",
+    "host": "D0495",
+    "fixed_family": "H75b0b74ea4",
+    "cross_family": "X943a7fd494",
+    "metric_routes_production": "two routes (A, B)",
+    "longitudinal_routes_production": "two routes (A, B)",
+    "u_quoted": 2.5749096948558933e-09,
+    "basis": "not sampled; cross family X943a7fd494 validated by independent route C on sampled hosts D0458,D0486 (all PASS: True)",
+    "c5b_transport_mismatch": 1.3852641508738314e-12,
+    "recommended": "release-with-label",
+    "recommended_label": "chart values (mu=mt, exp) equal exact exp(l eps) transport of the producer's raw mu^2=1 chart to 1.4e-12 of the largest coefficient (pre-registered C5b tolerance 1e-12 missed; 0.1% of the quoted uncertainty)",
+    "strict_preregistered": "release-with-label",
+    "strict_label": "raw mu^2=1 chart only; mu=mt and exp charts withheld (strict C6 rule for the C5b failure)"
+   },
+   {
+    "graph": "D0383",
+    "bubble": "ghost loop",
+    "host": "D0495",
+    "fixed_family": "H75b0b74ea4",
+    "cross_family": "X943a7fd494",
+    "metric_routes_production": "two routes (A, B)",
+    "longitudinal_routes_production": "two routes (A, B)",
+    "u_quoted": 2.580944768288599e-09,
+    "basis": "not sampled; cross family X943a7fd494 validated by independent route C on sampled hosts D0458,D0486 (all PASS: True)",
+    "c5b_transport_mismatch": 1.1862813781836496e-12,
+    "recommended": "release-with-label",
+    "recommended_label": "chart values (mu=mt, exp) equal exact exp(l eps) transport of the producer's raw mu^2=1 chart to 1.2e-12 of the largest coefficient (pre-registered C5b tolerance 1e-12 missed; 0.0% of the quoted uncertainty)",
+    "strict_preregistered": "release-with-label",
+    "strict_label": "raw mu^2=1 chart only; mu=mt and exp charts withheld (strict C6 rule for the C5b failure)"
+   },
+   {
+    "graph": "D0881",
+    "bubble": "gluon loop",
+    "host": "D0495",
+    "fixed_family": "H75b0b74ea4",
+    "cross_family": "X943a7fd494",
+    "metric_routes_production": "two routes (A, B)",
+    "longitudinal_routes_production": "two routes (A, B)",
+    "u_quoted": 2.577164232692004e-09,
+    "basis": "not sampled; cross family X943a7fd494 validated by independent route C on sampled hosts D0458,D0486 (all PASS: True)",
+    "c5b_transport_mismatch": 1.306089683743614e-12,
+    "recommended": "release-with-label",
+    "recommended_label": "chart values (mu=mt, exp) equal exact exp(l eps) transport of the producer's raw mu^2=1 chart to 1.3e-12 of the largest coefficient (pre-registered C5b tolerance 1e-12 missed; 0.1% of the quoted uncertainty)",
+    "strict_preregistered": "release-with-label",
+    "strict_label": "raw mu^2=1 chart only; mu=mt and exp charts withheld (strict C6 rule for the C5b failure)"
+   },
+   {
+    "graph": "D0501",
+    "bubble": "light-quark loop",
+    "host": "D0501",
+    "fixed_family": "H75b0b74ea4",
+    "cross_family": "X943a7fd494",
+    "metric_routes_production": "two routes (A, B)",
+    "longitudinal_routes_production": "two routes (A, B)",
+    "u_quoted": 2.6090377710349888e-09,
+    "basis": "not sampled; cross family X943a7fd494 validated by independent route C on sampled hosts D0458,D0486 (all PASS: True)",
+    "c5b_transport_mismatch": 2.0071730888702154e-12,
+    "recommended": "release-with-label",
+    "recommended_label": "chart values (mu=mt, exp) equal exact exp(l eps) transport of the producer's raw mu^2=1 chart to 2.0e-12 of the largest coefficient (pre-registered C5b tolerance 1e-12 missed; 0.1% of the quoted uncertainty)",
+    "strict_preregistered": "release-with-label",
+    "strict_label": "raw mu^2=1 chart only; mu=mt and exp charts withheld (strict C6 rule for the C5b failure)"
+   },
+   {
+    "graph": "D0389",
+    "bubble": "ghost loop",
+    "host": "D0501",
+    "fixed_family": "H75b0b74ea4",
+    "cross_family": "X943a7fd494",
+    "metric_routes_production": "two routes (A, B)",
+    "longitudinal_routes_production": "two routes (A, B)",
+    "u_quoted": 2.4881548505599494e-09,
+    "basis": "not sampled; cross family X943a7fd494 validated by independent route C on sampled hosts D0458,D0486 (all PASS: True)",
+    "c5b_transport_mismatch": 1.7461166599692986e-12,
+    "recommended": "release-with-label",
+    "recommended_label": "chart values (mu=mt, exp) equal exact exp(l eps) transport of the producer's raw mu^2=1 chart to 1.7e-12 of the largest coefficient (pre-registered C5b tolerance 1e-12 missed; 0.1% of the quoted uncertainty)",
+    "strict_preregistered": "release-with-label",
+    "strict_label": "raw mu^2=1 chart only; mu=mt and exp charts withheld (strict C6 rule for the C5b failure)"
+   },
+   {
+    "graph": "D0890",
+    "bubble": "gluon loop",
+    "host": "D0501",
+    "fixed_family": "H75b0b74ea4",
+    "cross_family": "X943a7fd494",
+    "metric_routes_production": "two routes (A, B)",
+    "longitudinal_routes_production": "two routes (A, B)",
+    "u_quoted": 2.497281361298585e-09,
+    "basis": "not sampled; cross family X943a7fd494 validated by independent route C on sampled hosts D0458,D0486 (all PASS: True)",
+    "c5b_transport_mismatch": 1.901748276420653e-12,
+    "recommended": "release-with-label",
+    "recommended_label": "chart values (mu=mt, exp) equal exact exp(l eps) transport of the producer's raw mu^2=1 chart to 1.9e-12 of the largest coefficient (pre-registered C5b tolerance 1e-12 missed; 0.1% of the quoted uncertainty)",
+    "strict_preregistered": "release-with-label",
+    "strict_label": "raw mu^2=1 chart only; mu=mt and exp charts withheld (strict C6 rule for the C5b failure)"
+   },
+   {
+    "graph": "D0463",
+    "bubble": "light-quark loop",
+    "host": "D0463",
+    "fixed_family": "Ha4b01b253d",
+    "cross_family": "Xa4b01b253d",
+    "metric_routes_production": "single-route (route A only)",
+    "longitudinal_routes_production": "two routes (A, B)",
+    "u_quoted": 8.4832499344086e-09,
+    "basis": "sampled (core): independent route C at both events, 4 charts, 3 parts, eps^-4..eps^0; d_max 1.0e-09 (verdict PASS)",
+    "c5b_transport_mismatch": 2.0751935258887565e-12,
+    "recommended": "release-with-label",
+    "recommended_label": "chart values (mu=mt, exp) equal exact exp(l eps) transport of the producer's raw mu^2=1 chart to 2.1e-12 of the largest coefficient (pre-registered C5b tolerance 1e-12 missed; 0.0% of the quoted uncertainty)",
+    "strict_preregistered": "release-with-label",
+    "strict_label": "raw mu^2=1 chart only; mu=mt and exp charts withheld (strict C6 rule for the C5b failure)",
+    "c2_verdict": "PASS",
+    "d_max": 1.0269484424247895e-09,
+    "d_max_best_setting": 1.0269484424247895e-09,
+    "u_C": 1e-12,
+    "T": 2.55527498032258e-08,
+    "sign_ok": true,
+    "d_max_by_event": {
+     "archived": 3.9652366680904434e-10,
+     "authors1tev": 1.0269484424247895e-09
+    },
+    "d_max_by_part": {
+     "graph": 1.0269484424247895e-09,
+     "metric": 4.869883138353949e-10,
+     "longitudinal": 8.21527851503725e-11
+    }
+   },
+   {
+    "graph": "D0343",
+    "bubble": "ghost loop",
+    "host": "D0463",
+    "fixed_family": "Ha4b01b253d",
+    "cross_family": "Xa4b01b253d",
+    "metric_routes_production": "single-route (route A only)",
+    "longitudinal_routes_production": "two routes (A, B)",
+    "u_quoted": 3.680132545507025e-09,
+    "basis": "sampled (core): independent route C at both events, 4 charts, 3 parts, eps^-4..eps^0; d_max 4.5e-10 (verdict PASS)",
+    "c5b_transport_mismatch": 9.12375589663312e-13,
+    "recommended": "release",
+    "recommended_label": null,
+    "strict_preregistered": "release",
+    "strict_label": null,
+    "c2_verdict": "PASS",
+    "d_max": 4.4802150163000673e-10,
+    "d_max_best_setting": 4.4802150163000673e-10,
+    "u_C": 1e-12,
+    "T": 1.1143397636521075e-08,
+    "sign_ok": true,
+    "d_max_by_event": {
+     "archived": 2.553803287891256e-10,
+     "authors1tev": 4.4802150163000673e-10
+    },
+    "d_max_by_part": {
+     "graph": 2.2317888683930616e-10,
+     "metric": 4.4802150163000673e-10,
+     "longitudinal": 8.215521377898395e-11
+    }
+   },
+   {
+    "graph": "D0820",
+    "bubble": "gluon loop",
+    "host": "D0463",
+    "fixed_family": "Ha4b01b253d",
+    "cross_family": "Xa4b01b253d",
+    "metric_routes_production": "single-route (route A only)",
+    "longitudinal_routes_production": "two routes (A, B)",
+    "u_quoted": 1.0661061599989498e-08,
+    "basis": "sampled (core): independent route C at both events, 4 charts, 3 parts, eps^-4..eps^0; d_max 1.3e-09 (verdict PASS)",
+    "c5b_transport_mismatch": 2.526596715000173e-12,
+    "recommended": "release-with-label",
+    "recommended_label": "chart values (mu=mt, exp) equal exact exp(l eps) transport of the producer's raw mu^2=1 chart to 2.5e-12 of the largest coefficient (pre-registered C5b tolerance 1e-12 missed; 0.0% of the quoted uncertainty)",
+    "strict_preregistered": "release-with-label",
+    "strict_label": "raw mu^2=1 chart only; mu=mt and exp charts withheld (strict C6 rule for the C5b failure)",
+    "c2_verdict": "PASS",
+    "d_max": 1.287589966405613e-09,
+    "d_max_best_setting": 1.287589966405613e-09,
+    "u_C": 1e-12,
+    "T": 3.2086184799968494e-08,
+    "sign_ok": true,
+    "d_max_by_event": {
+     "archived": 4.1466365181368197e-10,
+     "authors1tev": 1.287589966405613e-09
+    },
+    "d_max_by_part": {
+     "graph": 1.287589966405613e-09,
+     "metric": 4.674861117973512e-10,
+     "longitudinal": 7.732045165394859e-11
+    }
+   },
+   {
+    "graph": "D0465",
+    "bubble": "light-quark loop",
+    "host": "D0465",
+    "fixed_family": "Ha4b01b253d",
+    "cross_family": "Xa4b01b253d",
+    "metric_routes_production": "single-route (route A only)",
+    "longitudinal_routes_production": "two routes (A, B)",
+    "u_quoted": 1.937629107931516e-09,
+    "basis": "not sampled; cross family Xa4b01b253d validated by independent route C on sampled hosts D0463,D0497,D0491 (all PASS: True)",
+    "c5b_transport_mismatch": 1.983652723677445e-12,
+    "recommended": "release-with-label",
+    "recommended_label": "metric part single-route in production (route A); cross family validated by an independent route (route C) on sampled hosts D0463,D0497,D0491 at both events (worst agreement 1.3e-09 of the largest coefficient); this graph not independently recomputed ; chart values (mu=mt, exp) equal exact exp(l eps) transport of the producer's raw mu^2=1 chart to 2.0e-12 of the largest coefficient (pre-registered C5b tolerance 1e-12 missed; 0.1% of the quoted uncertainty)",
+    "strict_preregistered": "release-with-label",
+    "strict_label": "metric part single-route in production (route A); cross family validated by an independent route (route C) on sampled hosts D0463,D0497,D0491 at both events (worst agreement 1.3e-09 of the largest coefficient); this graph not independently recomputed ; raw mu^2=1 chart only; mu=mt and exp charts withheld (strict C6 rule for the C5b failure)"
+   },
+   {
+    "graph": "D0345",
+    "bubble": "ghost loop",
+    "host": "D0465",
+    "fixed_family": "Ha4b01b253d",
+    "cross_family": "Xa4b01b253d",
+    "metric_routes_production": "single-route (route A only)",
+    "longitudinal_routes_production": "two routes (A, B)",
+    "u_quoted": 1.394971541382041e-09,
+    "basis": "not sampled; cross family Xa4b01b253d validated by independent route C on sampled hosts D0463,D0497,D0491 (all PASS: True)",
+    "c5b_transport_mismatch": 1.3541059948845774e-12,
+    "recommended": "release-with-label",
+    "recommended_label": "metric part single-route in production (route A); cross family validated by an independent route (route C) on sampled hosts D0463,D0497,D0491 at both events (worst agreement 1.3e-09 of the largest coefficient); this graph not independently recomputed ; chart values (mu=mt, exp) equal exact exp(l eps) transport of the producer's raw mu^2=1 chart to 1.4e-12 of the largest coefficient (pre-registered C5b tolerance 1e-12 missed; 0.1% of the quoted uncertainty)",
+    "strict_preregistered": "release-with-label",
+    "strict_label": "metric part single-route in production (route A); cross family validated by an independent route (route C) on sampled hosts D0463,D0497,D0491 at both events (worst agreement 1.3e-09 of the largest coefficient); this graph not independently recomputed ; raw mu^2=1 chart only; mu=mt and exp charts withheld (strict C6 rule for the C5b failure)"
+   },
+   {
+    "graph": "D0823",
+    "bubble": "gluon loop",
+    "host": "D0465",
+    "fixed_family": "Ha4b01b253d",
+    "cross_family": "Xa4b01b253d",
+    "metric_routes_production": "single-route (route A only)",
+    "longitudinal_routes_production": "two routes (A, B)",
+    "u_quoted": 1.969869720355802e-09,
+    "basis": "not sampled; cross family Xa4b01b253d validated by independent route C on sampled hosts D0463,D0497,D0491 (all PASS: True)",
+    "c5b_transport_mismatch": 1.9144668988763473e-12,
+    "recommended": "release-with-label",
+    "recommended_label": "metric part single-route in production (route A); cross family validated by an independent route (route C) on sampled hosts D0463,D0497,D0491 at both events (worst agreement 1.3e-09 of the largest coefficient); this graph not independently recomputed ; chart values (mu=mt, exp) equal exact exp(l eps) transport of the producer's raw mu^2=1 chart to 1.9e-12 of the largest coefficient (pre-registered C5b tolerance 1e-12 missed; 0.1% of the quoted uncertainty)",
+    "strict_preregistered": "release-with-label",
+    "strict_label": "metric part single-route in production (route A); cross family validated by an independent route (route C) on sampled hosts D0463,D0497,D0491 at both events (worst agreement 1.3e-09 of the largest coefficient); this graph not independently recomputed ; raw mu^2=1 chart only; mu=mt and exp charts withheld (strict C6 rule for the C5b failure)"
+   },
+   {
+    "graph": "D0469",
+    "bubble": "light-quark loop",
+    "host": "D0469",
+    "fixed_family": "H933ef10616",
+    "cross_family": "Xa4b01b253d",
+    "metric_routes_production": "single-route (route A only)",
+    "longitudinal_routes_production": "two routes (A, B)",
+    "u_quoted": 1.5831912815336476e-09,
+    "basis": "not sampled; cross family Xa4b01b253d validated by independent route C on sampled hosts D0463,D0497,D0491 (all PASS: True)",
+    "c5b_transport_mismatch": 3.967570514220478e-12,
+    "recommended": "release-with-label",
+    "recommended_label": "metric part single-route in production (route A); cross family validated by an independent route (route C) on sampled hosts D0463,D0497,D0491 at both events (worst agreement 1.3e-09 of the largest coefficient); this graph not independently recomputed ; chart values (mu=mt, exp) equal exact exp(l eps) transport of the producer's raw mu^2=1 chart to 4.0e-12 of the largest coefficient (pre-registered C5b tolerance 1e-12 missed; 0.3% of the quoted uncertainty)",
+    "strict_preregistered": "release-with-label",
+    "strict_label": "metric part single-route in production (route A); cross family validated by an independent route (route C) on sampled hosts D0463,D0497,D0491 at both events (worst agreement 1.3e-09 of the largest coefficient); this graph not independently recomputed ; raw mu^2=1 chart only; mu=mt and exp charts withheld (strict C6 rule for the C5b failure)"
+   },
+   {
+    "graph": "D0353",
+    "bubble": "ghost loop",
+    "host": "D0469",
+    "fixed_family": "H933ef10616",
+    "cross_family": "Xa4b01b253d",
+    "metric_routes_production": "single-route (route A only)",
+    "longitudinal_routes_production": "two routes (A, B)",
+    "u_quoted": 1.1707507150545477e-09,
+    "basis": "not sampled; cross family Xa4b01b253d validated by independent route C on sampled hosts D0463,D0497,D0491 (all PASS: True)",
+    "c5b_transport_mismatch": 2.7855430175772766e-12,
+    "recommended": "release-with-label",
+    "recommended_label": "metric part single-route in production (route A); cross family validated by an independent route (route C) on sampled hosts D0463,D0497,D0491 at both events (worst agreement 1.3e-09 of the largest coefficient); this graph not independently recomputed ; chart values (mu=mt, exp) equal exact exp(l eps) transport of the producer's raw mu^2=1 chart to 2.8e-12 of the largest coefficient (pre-registered C5b tolerance 1e-12 missed; 0.2% of the quoted uncertainty)",
+    "strict_preregistered": "release-with-label",
+    "strict_label": "metric part single-route in production (route A); cross family validated by an independent route (route C) on sampled hosts D0463,D0497,D0491 at both events (worst agreement 1.3e-09 of the largest coefficient); this graph not independently recomputed ; raw mu^2=1 chart only; mu=mt and exp charts withheld (strict C6 rule for the C5b failure)"
+   },
+   {
+    "graph": "D0837",
+    "bubble": "gluon loop",
+    "host": "D0469",
+    "fixed_family": "H933ef10616",
+    "cross_family": "Xa4b01b253d",
+    "metric_routes_production": "single-route (route A only)",
+    "longitudinal_routes_production": "two routes (A, B)",
+    "u_quoted": 1.5904250797660124e-09,
+    "basis": "not sampled; cross family Xa4b01b253d validated by independent route C on sampled hosts D0463,D0497,D0491 (all PASS: True)",
+    "c5b_transport_mismatch": 3.804673103420037e-12,
+    "recommended": "release-with-label",
+    "recommended_label": "metric part single-route in production (route A); cross family validated by an independent route (route C) on sampled hosts D0463,D0497,D0491 at both events (worst agreement 1.3e-09 of the largest coefficient); this graph not independently recomputed ; chart values (mu=mt, exp) equal exact exp(l eps) transport of the producer's raw mu^2=1 chart to 3.8e-12 of the largest coefficient (pre-registered C5b tolerance 1e-12 missed; 0.2% of the quoted uncertainty)",
+    "strict_preregistered": "release-with-label",
+    "strict_label": "metric part single-route in production (route A); cross family validated by an independent route (route C) on sampled hosts D0463,D0497,D0491 at both events (worst agreement 1.3e-09 of the largest coefficient); this graph not independently recomputed ; raw mu^2=1 chart only; mu=mt and exp charts withheld (strict C6 rule for the C5b failure)"
+   },
+   {
+    "graph": "D0475",
+    "bubble": "light-quark loop",
+    "host": "D0475",
+    "fixed_family": "H933ef10616",
+    "cross_family": "Xa4b01b253d",
+    "metric_routes_production": "single-route (route A only)",
+    "longitudinal_routes_production": "two routes (A, B)",
+    "u_quoted": 2.5392807091775227e-09,
+    "basis": "not sampled; cross family Xa4b01b253d validated by independent route C on sampled hosts D0463,D0497,D0491 (all PASS: True)",
+    "c5b_transport_mismatch": 1.9163182276931505e-12,
+    "recommended": "release-with-label",
+    "recommended_label": "metric part single-route in production (route A); cross family validated by an independent route (route C) on sampled hosts D0463,D0497,D0491 at both events (worst agreement 1.3e-09 of the largest coefficient); this graph not independently recomputed ; chart values (mu=mt, exp) equal exact exp(l eps) transport of the producer's raw mu^2=1 chart to 1.9e-12 of the largest coefficient (pre-registered C5b tolerance 1e-12 missed; 0.1% of the quoted uncertainty)",
+    "strict_preregistered": "release-with-label",
+    "strict_label": "metric part single-route in production (route A); cross family validated by an independent route (route C) on sampled hosts D0463,D0497,D0491 at both events (worst agreement 1.3e-09 of the largest coefficient); this graph not independently recomputed ; raw mu^2=1 chart only; mu=mt and exp charts withheld (strict C6 rule for the C5b failure)"
+   },
+   {
+    "graph": "D0359",
+    "bubble": "ghost loop",
+    "host": "D0475",
+    "fixed_family": "H933ef10616",
+    "cross_family": "Xa4b01b253d",
+    "metric_routes_production": "single-route (route A only)",
+    "longitudinal_routes_production": "two routes (A, B)",
+    "u_quoted": 1.7454507327869788e-09,
+    "basis": "not sampled; cross family Xa4b01b253d validated by independent route C on sampled hosts D0463,D0497,D0491 (all PASS: True)",
+    "c5b_transport_mismatch": 1.4460605649887008e-12,
+    "recommended": "release-with-label",
+    "recommended_label": "metric part single-route in production (route A); cross family validated by an independent route (route C) on sampled hosts D0463,D0497,D0491 at both events (worst agreement 1.3e-09 of the largest coefficient); this graph not independently recomputed ; chart values (mu=mt, exp) equal exact exp(l eps) transport of the producer's raw mu^2=1 chart to 1.4e-12 of the largest coefficient (pre-registered C5b tolerance 1e-12 missed; 0.1% of the quoted uncertainty)",
+    "strict_preregistered": "release-with-label",
+    "strict_label": "metric part single-route in production (route A); cross family validated by an independent route (route C) on sampled hosts D0463,D0497,D0491 at both events (worst agreement 1.3e-09 of the largest coefficient); this graph not independently recomputed ; raw mu^2=1 chart only; mu=mt and exp charts withheld (strict C6 rule for the C5b failure)"
+   },
+   {
+    "graph": "D0846",
+    "bubble": "gluon loop",
+    "host": "D0475",
+    "fixed_family": "H933ef10616",
+    "cross_family": "Xa4b01b253d",
+    "metric_routes_production": "single-route (route A only)",
+    "longitudinal_routes_production": "two routes (A, B)",
+    "u_quoted": 2.592339230361365e-09,
+    "basis": "not sampled; cross family Xa4b01b253d validated by independent route C on sampled hosts D0463,D0497,D0491 (all PASS: True)",
+    "c5b_transport_mismatch": 1.9096769248983612e-12,
+    "recommended": "release-with-label",
+    "recommended_label": "metric part single-route in production (route A); cross family validated by an independent route (route C) on sampled hosts D0463,D0497,D0491 at both events (worst agreement 1.3e-09 of the largest coefficient); this graph not independently recomputed ; chart values (mu=mt, exp) equal exact exp(l eps) transport of the producer's raw mu^2=1 chart to 1.9e-12 of the largest coefficient (pre-registered C5b tolerance 1e-12 missed; 0.1% of the quoted uncertainty)",
+    "strict_preregistered": "release-with-label",
+    "strict_label": "metric part single-route in production (route A); cross family validated by an independent route (route C) on sampled hosts D0463,D0497,D0491 at both events (worst agreement 1.3e-09 of the largest coefficient); this graph not independently recomputed ; raw mu^2=1 chart only; mu=mt and exp charts withheld (strict C6 rule for the C5b failure)"
+   },
+   {
+    "graph": "D0491",
+    "bubble": "light-quark loop",
+    "host": "D0491",
+    "fixed_family": "H31a37896a7",
+    "cross_family": "Xa4b01b253d",
+    "metric_routes_production": "single-route (route A only)",
+    "longitudinal_routes_production": "two routes (A, B)",
+    "u_quoted": 2.2346296703786876e-09,
+    "basis": "sampled (extension): independent route C at both events, 4 charts, 3 parts, eps^-4..eps^0; d_max 2.8e-10 (verdict PASS)",
+    "c5b_transport_mismatch": 3.897482451504792e-12,
+    "recommended": "release-with-label",
+    "recommended_label": "chart values (mu=mt, exp) equal exact exp(l eps) transport of the producer's raw mu^2=1 chart to 3.9e-12 of the largest coefficient (pre-registered C5b tolerance 1e-12 missed; 0.2% of the quoted uncertainty)",
+    "strict_preregistered": "release-with-label",
+    "strict_label": "raw mu^2=1 chart only; mu=mt and exp charts withheld (strict C6 rule for the C5b failure)",
+    "c2_verdict": "PASS",
+    "d_max": 2.756091525243045e-10,
+    "d_max_best_setting": 2.756091525243045e-10,
+    "u_C": 1e-12,
+    "T": 6.8068890111360625e-09,
+    "sign_ok": true,
+    "d_max_by_event": {
+     "archived": 2.756091525243045e-10,
+     "authors1tev": 6.49519259351289e-11
+    },
+    "d_max_by_part": {
+     "graph": 2.756091525243045e-10,
+     "metric": 2.0851799873868215e-10,
+     "longitudinal": 6.381318432472668e-11
+    }
+   },
+   {
+    "graph": "D0371",
+    "bubble": "ghost loop",
+    "host": "D0491",
+    "fixed_family": "H31a37896a7",
+    "cross_family": "Xa4b01b253d",
+    "metric_routes_production": "single-route (route A only)",
+    "longitudinal_routes_production": "two routes (A, B)",
+    "u_quoted": 1.5628351608550058e-09,
+    "basis": "sampled (extension): independent route C at both events, 4 charts, 3 parts, eps^-4..eps^0; d_max 1.9e-10 (verdict PASS)",
+    "c5b_transport_mismatch": 2.640054598845225e-12,
+    "recommended": "release-with-label",
+    "recommended_label": "chart values (mu=mt, exp) equal exact exp(l eps) transport of the producer's raw mu^2=1 chart to 2.6e-12 of the largest coefficient (pre-registered C5b tolerance 1e-12 missed; 0.2% of the quoted uncertainty)",
+    "strict_preregistered": "release-with-label",
+    "strict_label": "raw mu^2=1 chart only; mu=mt and exp charts withheld (strict C6 rule for the C5b failure)",
+    "c2_verdict": "PASS",
+    "d_max": 1.9374965305215413e-10,
+    "d_max_best_setting": 1.9374965305215413e-10,
+    "u_C": 1e-12,
+    "T": 4.7915054825650174e-09,
+    "sign_ok": true,
+    "d_max_by_event": {
+     "archived": 1.9374965305215413e-10,
+     "authors1tev": 6.465113646722929e-11
+    },
+    "d_max_by_part": {
+     "graph": 1.2954217859561463e-10,
+     "metric": 1.9374965305215413e-10,
+     "longitudinal": 6.380687625368194e-11
+    }
+   },
+   {
+    "graph": "D0862",
+    "bubble": "gluon loop",
+    "host": "D0491",
+    "fixed_family": "H31a37896a7",
+    "cross_family": "Xa4b01b253d",
+    "metric_routes_production": "single-route (route A only)",
+    "longitudinal_routes_production": "two routes (A, B)",
+    "u_quoted": 2.2716038422226252e-09,
+    "basis": "sampled (extension): independent route C at both events, 4 charts, 3 parts, eps^-4..eps^0; d_max 2.8e-10 (verdict PASS)",
+    "c5b_transport_mismatch": 3.879451424784274e-12,
+    "recommended": "release-with-label",
+    "recommended_label": "chart values (mu=mt, exp) equal exact exp(l eps) transport of the producer's raw mu^2=1 chart to 3.9e-12 of the largest coefficient (pre-registered C5b tolerance 1e-12 missed; 0.2% of the quoted uncertainty)",
+    "strict_preregistered": "release-with-label",
+    "strict_label": "raw mu^2=1 chart only; mu=mt and exp charts withheld (strict C6 rule for the C5b failure)",
+    "c2_verdict": "PASS",
+    "d_max": 2.7960206550048857e-10,
+    "d_max_best_setting": 2.7960206550048857e-10,
+    "u_C": 1e-12,
+    "T": 6.917811526667876e-09,
+    "sign_ok": true,
+    "d_max_by_event": {
+     "archived": 2.7960206550048857e-10,
+     "authors1tev": 6.823880685994425e-11
+    },
+    "d_max_by_part": {
+     "graph": 2.7960206550048857e-10,
+     "metric": 1.9879723794114012e-10,
+     "longitudinal": 6.139782942463151e-11
+    }
+   },
+   {
+    "graph": "D0493",
+    "bubble": "light-quark loop",
+    "host": "D0493",
+    "fixed_family": "H31a37896a7",
+    "cross_family": "Xa4b01b253d",
+    "metric_routes_production": "single-route (route A only)",
+    "longitudinal_routes_production": "two routes (A, B)",
+    "u_quoted": 1.2461766994981778e-09,
+    "basis": "not sampled; cross family Xa4b01b253d validated by independent route C on sampled hosts D0463,D0497,D0491 (all PASS: True)",
+    "c5b_transport_mismatch": 2.003743062549979e-12,
+    "recommended": "release-with-label",
+    "recommended_label": "metric part single-route in production (route A); cross family validated by an independent route (route C) on sampled hosts D0463,D0497,D0491 at both events (worst agreement 1.3e-09 of the largest coefficient); this graph not independently recomputed ; chart values (mu=mt, exp) equal exact exp(l eps) transport of the producer's raw mu^2=1 chart to 2.0e-12 of the largest coefficient (pre-registered C5b tolerance 1e-12 missed; 0.2% of the quoted uncertainty)",
+    "strict_preregistered": "release-with-label",
+    "strict_label": "metric part single-route in production (route A); cross family validated by an independent route (route C) on sampled hosts D0463,D0497,D0491 at both events (worst agreement 1.3e-09 of the largest coefficient); this graph not independently recomputed ; raw mu^2=1 chart only; mu=mt and exp charts withheld (strict C6 rule for the C5b failure)"
+   },
+   {
+    "graph": "D0373",
+    "bubble": "ghost loop",
+    "host": "D0493",
+    "fixed_family": "H31a37896a7",
+    "cross_family": "Xa4b01b253d",
+    "metric_routes_production": "single-route (route A only)",
+    "longitudinal_routes_production": "two routes (A, B)",
+    "u_quoted": 9.512698234370376e-10,
+    "basis": "not sampled; cross family Xa4b01b253d validated by independent route C on sampled hosts D0463,D0497,D0491 (all PASS: True)",
+    "c5b_transport_mismatch": 1.5053583463605786e-12,
+    "recommended": "release-with-label",
+    "recommended_label": "metric part single-route in production (route A); cross family validated by an independent route (route C) on sampled hosts D0463,D0497,D0491 at both events (worst agreement 1.3e-09 of the largest coefficient); this graph not independently recomputed ; chart values (mu=mt, exp) equal exact exp(l eps) transport of the producer's raw mu^2=1 chart to 1.5e-12 of the largest coefficient (pre-registered C5b tolerance 1e-12 missed; 0.2% of the quoted uncertainty)",
+    "strict_preregistered": "release-with-label",
+    "strict_label": "metric part single-route in production (route A); cross family validated by an independent route (route C) on sampled hosts D0463,D0497,D0491 at both events (worst agreement 1.3e-09 of the largest coefficient); this graph not independently recomputed ; raw mu^2=1 chart only; mu=mt and exp charts withheld (strict C6 rule for the C5b failure)"
+   },
+   {
+    "graph": "D0865",
+    "bubble": "gluon loop",
+    "host": "D0493",
+    "fixed_family": "H31a37896a7",
+    "cross_family": "Xa4b01b253d",
+    "metric_routes_production": "single-route (route A only)",
+    "longitudinal_routes_production": "two routes (A, B)",
+    "u_quoted": 1.244836008483548e-09,
+    "basis": "not sampled; cross family Xa4b01b253d validated by independent route C on sampled hosts D0463,D0497,D0491 (all PASS: True)",
+    "c5b_transport_mismatch": 1.8969034085299176e-12,
+    "recommended": "release-with-label",
+    "recommended_label": "metric part single-route in production (route A); cross family validated by an independent route (route C) on sampled hosts D0463,D0497,D0491 at both events (worst agreement 1.3e-09 of the largest coefficient); this graph not independently recomputed ; chart values (mu=mt, exp) equal exact exp(l eps) transport of the producer's raw mu^2=1 chart to 1.9e-12 of the largest coefficient (pre-registered C5b tolerance 1e-12 missed; 0.2% of the quoted uncertainty)",
+    "strict_preregistered": "release-with-label",
+    "strict_label": "metric part single-route in production (route A); cross family validated by an independent route (route C) on sampled hosts D0463,D0497,D0491 at both events (worst agreement 1.3e-09 of the largest coefficient); this graph not independently recomputed ; raw mu^2=1 chart only; mu=mt and exp charts withheld (strict C6 rule for the C5b failure)"
+   },
+   {
+    "graph": "D0497",
+    "bubble": "light-quark loop",
+    "host": "D0497",
+    "fixed_family": "H5fe52ddc85",
+    "cross_family": "Xa4b01b253d",
+    "metric_routes_production": "single-route (route A only)",
+    "longitudinal_routes_production": "two routes (A, B)",
+    "u_quoted": 3.250969079437658e-09,
+    "basis": "sampled (core): independent route C at both events, 4 charts, 3 parts, eps^-4..eps^0; d_max 4.0e-10 (verdict PASS)",
+    "c5b_transport_mismatch": 3.914936249783783e-12,
+    "recommended": "release-with-label",
+    "recommended_label": "chart values (mu=mt, exp) equal exact exp(l eps) transport of the producer's raw mu^2=1 chart to 3.9e-12 of the largest coefficient (pre-registered C5b tolerance 1e-12 missed; 0.1% of the quoted uncertainty)",
+    "strict_preregistered": "release-with-label",
+    "strict_label": "raw mu^2=1 chart only; mu=mt and exp charts withheld (strict C6 rule for the C5b failure)",
+    "c2_verdict": "PASS",
+    "d_max": 4.018970403264347e-10,
+    "d_max_best_setting": 4.018970403264347e-10,
+    "u_C": 1e-12,
+    "T": 9.855907238312972e-09,
+    "sign_ok": true,
+    "d_max_by_event": {
+     "archived": 1.7788156201698938e-10,
+     "authors1tev": 4.018970403264347e-10
+    },
+    "d_max_by_part": {
+     "graph": 4.018970403264347e-10,
+     "metric": 2.51284755850022e-10,
+     "longitudinal": 6.349096338130555e-11
+    }
+   },
+   {
+    "graph": "D0381",
+    "bubble": "ghost loop",
+    "host": "D0497",
+    "fixed_family": "H5fe52ddc85",
+    "cross_family": "Xa4b01b253d",
+    "metric_routes_production": "single-route (route A only)",
+    "longitudinal_routes_production": "two routes (A, B)",
+    "u_quoted": 2.1701613244503917e-09,
+    "basis": "sampled (core): independent route C at both events, 4 charts, 3 parts, eps^-4..eps^0; d_max 2.7e-10 (verdict PASS)",
+    "c5b_transport_mismatch": 2.6609846401650448e-12,
+    "recommended": "release-with-label",
+    "recommended_label": "chart values (mu=mt, exp) equal exact exp(l eps) transport of the producer's raw mu^2=1 chart to 2.7e-12 of the largest coefficient (pre-registered C5b tolerance 1e-12 missed; 0.1% of the quoted uncertainty)",
+    "strict_preregistered": "release-with-label",
+    "strict_label": "raw mu^2=1 chart only; mu=mt and exp charts withheld (strict C6 rule for the C5b failure)",
+    "c2_verdict": "PASS",
+    "d_max": 2.683744592720677e-10,
+    "d_max_best_setting": 2.683744592720677e-10,
+    "u_C": 1e-12,
+    "T": 6.6134839733511745e-09,
+    "sign_ok": true,
+    "d_max_by_event": {
+     "archived": 1.3337571731281713e-10,
+     "authors1tev": 2.683744592720677e-10
+    },
+    "d_max_by_part": {
+     "graph": 1.462021914356372e-10,
+     "metric": 2.683744592720677e-10,
+     "longitudinal": 6.348968160007017e-11
+    }
+   },
+   {
+    "graph": "D0879",
+    "bubble": "gluon loop",
+    "host": "D0497",
+    "fixed_family": "H5fe52ddc85",
+    "cross_family": "Xa4b01b253d",
+    "metric_routes_production": "single-route (route A only)",
+    "longitudinal_routes_production": "two routes (A, B)",
+    "u_quoted": 3.582266606849651e-09,
+    "basis": "sampled (core): independent route C at both events, 4 charts, 3 parts, eps^-4..eps^0; d_max 4.4e-10 (verdict PASS)",
+    "c5b_transport_mismatch": 4.231637630087315e-12,
+    "recommended": "release-with-label",
+    "recommended_label": "chart values (mu=mt, exp) equal exact exp(l eps) transport of the producer's raw mu^2=1 chart to 4.2e-12 of the largest coefficient (pre-registered C5b tolerance 1e-12 missed; 0.1% of the quoted uncertainty)",
+    "strict_preregistered": "release-with-label",
+    "strict_label": "raw mu^2=1 chart only; mu=mt and exp charts withheld (strict C6 rule for the C5b failure)",
+    "c2_verdict": "PASS",
+    "d_max": 4.4214082948089217e-10,
+    "d_max_best_setting": 4.4214082948089217e-10,
+    "u_C": 1e-12,
+    "T": 1.0849799820548952e-08,
+    "sign_ok": true,
+    "d_max_by_event": {
+     "archived": 1.7757274656124813e-10,
+     "authors1tev": 4.4214082948089217e-10
+    },
+    "d_max_by_part": {
+     "graph": 4.4214082948089217e-10,
+     "metric": 2.574721898434048e-10,
+     "longitudinal": 5.943305673936795e-11
+    }
+   },
+   {
+    "graph": "D0503",
+    "bubble": "light-quark loop",
+    "host": "D0503",
+    "fixed_family": "H5fe52ddc85",
+    "cross_family": "Xa4b01b253d",
+    "metric_routes_production": "single-route (route A only)",
+    "longitudinal_routes_production": "two routes (A, B)",
+    "u_quoted": 2.776054851022312e-09,
+    "basis": "not sampled; cross family Xa4b01b253d validated by independent route C on sampled hosts D0463,D0497,D0491 (all PASS: True)",
+    "c5b_transport_mismatch": 2.434906540305068e-12,
+    "recommended": "release-with-label",
+    "recommended_label": "metric part single-route in production (route A); cross family validated by an independent route (route C) on sampled hosts D0463,D0497,D0491 at both events (worst agreement 1.3e-09 of the largest coefficient); this graph not independently recomputed ; chart values (mu=mt, exp) equal exact exp(l eps) transport of the producer's raw mu^2=1 chart to 2.4e-12 of the largest coefficient (pre-registered C5b tolerance 1e-12 missed; 0.1% of the quoted uncertainty)",
+    "strict_preregistered": "release-with-label",
+    "strict_label": "metric part single-route in production (route A); cross family validated by an independent route (route C) on sampled hosts D0463,D0497,D0491 at both events (worst agreement 1.3e-09 of the largest coefficient); this graph not independently recomputed ; raw mu^2=1 chart only; mu=mt and exp charts withheld (strict C6 rule for the C5b failure)"
+   },
+   {
+    "graph": "D0387",
+    "bubble": "ghost loop",
+    "host": "D0503",
+    "fixed_family": "H5fe52ddc85",
+    "cross_family": "Xa4b01b253d",
+    "metric_routes_production": "single-route (route A only)",
+    "longitudinal_routes_production": "two routes (A, B)",
+    "u_quoted": 1.9494816052451732e-09,
+    "basis": "not sampled; cross family Xa4b01b253d validated by independent route C on sampled hosts D0463,D0497,D0491 (all PASS: True)",
+    "c5b_transport_mismatch": 1.584201427309386e-12,
+    "recommended": "release-with-label",
+    "recommended_label": "metric part single-route in production (route A); cross family validated by an independent route (route C) on sampled hosts D0463,D0497,D0491 at both events (worst agreement 1.3e-09 of the largest coefficient); this graph not independently recomputed ; the producer's own A-direct method spread 2.6e-09 exceeds the quoted 1.9e-09 (quoted u counts A-reduced variations only); cross family sampled hosts agree within their quoted u ; chart values (mu=mt, exp) equal exact exp(l eps) transport of the producer's raw mu^2=1 chart to 1.6e-12 of the largest coefficient (pre-registered C5b tolerance 1e-12 missed; 0.1% of the quoted uncertainty)",
+    "strict_preregistered": "release-with-label",
+    "strict_label": "metric part single-route in production (route A); cross family validated by an independent route (route C) on sampled hosts D0463,D0497,D0491 at both events (worst agreement 1.3e-09 of the largest coefficient); this graph not independently recomputed ; the producer's own A-direct method spread 2.6e-09 exceeds the quoted 1.9e-09 (quoted u counts A-reduced variations only); cross family sampled hosts agree within their quoted u ; raw mu^2=1 chart only; mu=mt and exp charts withheld (strict C6 rule for the C5b failure)"
+   },
+   {
+    "graph": "D0888",
+    "bubble": "gluon loop",
+    "host": "D0503",
+    "fixed_family": "H5fe52ddc85",
+    "cross_family": "Xa4b01b253d",
+    "metric_routes_production": "single-route (route A only)",
+    "longitudinal_routes_production": "two routes (A, B)",
+    "u_quoted": 3.02680328658452e-09,
+    "basis": "not sampled; cross family Xa4b01b253d validated by independent route C on sampled hosts D0463,D0497,D0491 (all PASS: True)",
+    "c5b_transport_mismatch": 2.454652623643795e-12,
+    "recommended": "release-with-label",
+    "recommended_label": "metric part single-route in production (route A); cross family validated by an independent route (route C) on sampled hosts D0463,D0497,D0491 at both events (worst agreement 1.3e-09 of the largest coefficient); this graph not independently recomputed ; chart values (mu=mt, exp) equal exact exp(l eps) transport of the producer's raw mu^2=1 chart to 2.5e-12 of the largest coefficient (pre-registered C5b tolerance 1e-12 missed; 0.1% of the quoted uncertainty)",
+    "strict_preregistered": "release-with-label",
+    "strict_label": "metric part single-route in production (route A); cross family validated by an independent route (route C) on sampled hosts D0463,D0497,D0491 at both events (worst agreement 1.3e-09 of the largest coefficient); this graph not independently recomputed ; raw mu^2=1 chart only; mu=mt and exp charts withheld (strict C6 rule for the C5b failure)"
+   }
+  ],
+  "raised_setting_D0498": {
+   "D0498": {
+    "d_max_raised_vs_producer": 9.410378427820313e-11,
+    "u_raised_vs_variation": 1.4513815527378936e-12,
+    "verdict_with_raised": "PASS",
+    "d_max_nominal_vs_producer": 5.0609650236712074e-08,
+    "u_C_nominal_vs_variation": 5.0570145244146936e-08
+   },
+   "D0386": {
+    "d_max_raised_vs_producer": 9.410865807298315e-11,
+    "u_raised_vs_variation": 1.4441537543227461e-12,
+    "verdict_with_raised": "PASS",
+    "d_max_nominal_vs_producer": 5.06096369295158e-08,
+    "u_C_nominal_vs_variation": 5.0570158981677456e-08
+   },
+   "D0884": {
+    "d_max_raised_vs_producer": 8.99307925783889e-11,
+    "u_raised_vs_variation": 1.4398659070781413e-12,
+    "verdict_with_raised": "PASS",
+    "d_max_nominal_vs_producer": 5.0221895010165045e-08,
+    "u_C_nominal_vs_variation": 5.018343434594268e-08
+   }
+  },
+  "costs": {
+   "total_cpu_h": 4.22418257,
+   "cap_cpu_h": 10,
+   "top_level": {
+    "bubble_coeffs": {
+     "cpu_s": 1.308154,
+     "wall_s": 1.5914299488067627,
+     "exit": 0,
+     "maxrss_kb": 58404
+    },
+    "c3": {
+     "cpu_s": 23.403218,
+     "wall_s": 23.785873651504517,
+     "exit": 0,
+     "maxrss_kb": 96000
+    },
+    "c5": {
+     "cpu_s": 0.22756099999999999,
+     "wall_s": 0.5480811595916748,
+     "exit": 1,
+     "maxrss_kb": 21552
+    },
+    "c5v2": {
+     "cpu_s": 0.344298,
+     "wall_s": 0.42987704277038574,
+     "exit": 0,
+     "maxrss_kb": 24624
+    },
+    "queue_core": {
+     "cpu_s": 8931.593588,
+     "wall_s": 1278.9449479579926,
+     "exit": 0,
+     "maxrss_kb": 95984
+    },
+    "queue_ext": {
+     "cpu_s": 3964.450953,
+     "wall_s": 601.0980348587036,
+     "exit": 0,
+     "maxrss_kb": 95964
+    },
+    "v1": {
+     "cpu_s": 73.041877,
+     "wall_s": 74.0082573890686,
+     "exit": 0,
+     "maxrss_kb": 90192
+    },
+    "v1b": {
+     "cpu_s": 26.142334,
+     "wall_s": 28.960800409317017,
+     "exit": 0,
+     "maxrss_kb": 93740
+    },
+    "v1c": {
+     "cpu_s": 26.928777,
+     "wall_s": 32.976948738098145,
+     "exit": 0,
+     "maxrss_kb": 95872
+    },
+    "raised:D0498-archived500-raised": {
+     "cpu_s": 1121.783246,
+     "wall_s": 1136.354255914688,
+     "exit": 0
+    },
+    "raised:D0498-authors1tev-raised": {
+     "cpu_s": 1037.833246,
+     "wall_s": 1051.6171140670776,
+     "exit": 0
+    }
+   },
+   "source": "getrusage(RUSAGE_CHILDREN) of code/run.py",
+   "not_receipted": "C1 inventory, C4 lambda audit, C2 comparison: python3 -I -B on JSON files, a few seconds each (run interactively)"
+  },
+  "evidence_files_sha256": {
+   "gg-wp4-crossline-review-20261211/README.md": "e55cd577ec9f61cc7d5359896c5aee204441aa90a507b96e8fd3e07a73021c28",
+   "gg-wp4-crossline-review-20261211/code/c1_inventory.py": "098edeaf5ae2b0e9f95c7a6a03c3afbb749c3e57e518379c03af25e317d35d05",
+   "gg-wp4-crossline-review-20261211/code/c3_controls.py": "6fa0e61c0cd0edb7c43bce247263880f4bfa457188701fba1c7276c3a4c4fdd0",
+   "gg-wp4-crossline-review-20261211/code/c4_lambda.py": "70b31dd09cab85cf570d9bda355d2a66f7802aea1b35067ff70f7bc896e79c67",
+   "gg-wp4-crossline-review-20261211/code/c5_conventions.py": "87e80add6ab757635d40f75ceb7e8300b12410e3d5f682aee3fa7782fbc113ef",
+   "gg-wp4-crossline-review-20261211/code/c5_conventions_v2.py": "93928aa136207d9db5c96d3ea5cfc1c0b32bdea2dd16ec8099fc325e35043812",
+   "gg-wp4-crossline-review-20261211/code/compare_c2.py": "237dda0c00410e939dd46e7b5b8c043ea075a778391e78027e91a739e0c6ec66",
+   "gg-wp4-crossline-review-20261211/code/compare_c2_raised.py": "8d25de2f6b80c7b5d83df283ddd5ecc1a5ba054114f1bca6992ad9fb0b6f5f36",
+   "gg-wp4-crossline-review-20261211/code/compare_c2_v2.py": "20d7ad3961543175f3b267376f76c317dca7ab0eafafc0379041639d00422c13",
+   "gg-wp4-crossline-review-20261211/code/costs.py": "5e96671c7f84aae1a9fe77daa29979f5d0ecfe072aecfc3972a16c867e60a912",
+   "gg-wp4-crossline-review-20261211/code/from-wp3/bubble_coeffs.py": "068e623eb4e7c9da2dcdbf2fefa6f152acb91e9ab42738c721f8cfb621894063",
+   "gg-wp4-crossline-review-20261211/code/from-wp3/graphsA.py": "0eb0abeeb62a0db8f3f3362fb6441c11067d15f0421f981466bfe183df8aa5a5",
+   "gg-wp4-crossline-review-20261211/code/from-wp3/integA.py": "a83104a04473030c4bac2b316d1b46ff7e4fb6c1ed96de1b369c09c0343d054b",
+   "gg-wp4-crossline-review-20261211/code/from-wp3/numA.py": "ce4f91f937b5a47a2c81aab227202a9b54363b4ff9894cd2c02148d9e5d2f883",
+   "gg-wp4-crossline-review-20261211/code/from-wp3/wp3common.py": "fb2532d87368245dc8bdb5fd1aab55e9da3e04fb6110d0ed47c491057b60122f",
+   "gg-wp4-crossline-review-20261211/code/hostC.py": "0ec7ff28496c3c22f4a504093ef1ad2b59abe228c1c07b89980cb05cbca8e260",
+   "gg-wp4-crossline-review-20261211/code/hostC.v0.py": "062f0c661e65a49d73be7498c55a1f44c8e54052aea0975d965a882f81e16225",
+   "gg-wp4-crossline-review-20261211/code/numC.py": "966e2739b04f6a0a5e51e0f98fb05d9b13e721fa5a03f314073a3edab5366fa1",
+   "gg-wp4-crossline-review-20261211/code/out/bubble_coeffs.json": "3877aa07db71b538dd21cad721d29c27db68ee73872db04c04cceb493623979f",
+   "gg-wp4-crossline-review-20261211/code/queue_core.sh": "e009fbf5061a73b7096503b0ca16fc7fe422b6821f7623344a4630d5e0b6c150",
+   "gg-wp4-crossline-review-20261211/code/queue_ext.sh": "ce1a4dc52b8d9393e6ed21badacf50f1fdbbbd98f8fc4f9581e9fe8fa1be5e8b",
+   "gg-wp4-crossline-review-20261211/code/routeC.py": "bc169f50878cc7aed089148b0b7ed5cabde33dba3b383d4a9ab57dcab84e7441",
+   "gg-wp4-crossline-review-20261211/code/routeC.v0.py": "35db8c2db095d4693ad8b9c4862931d4b74a253da49c5761c7ae27c6f348ab10",
+   "gg-wp4-crossline-review-20261211/code/run.py": "70ae0b56e39542d467079bb66ada9d3837e1ae29dbff81f088360a6f7e067a14",
+   "gg-wp4-crossline-review-20261211/code/v1_validate.py": "79e3474937924906ad7111e4690af00189c0f7381873ccbb2f75f0edd948d621",
+   "gg-wp4-crossline-review-20261211/code/v1b_validate.py": "edac37e65cc4b1460502963fced896b406b16cf3987ad868b8c90b491035e3b3",
+   "gg-wp4-crossline-review-20261211/code/v1c_validate.py": "f7f002ebe318f9664bc2e35e533bb74f28e842ff359da304d08177368c49d9bd",
+   "gg-wp4-crossline-review-20261211/code/wp4common.py": "dbfb47be7cee3b653aa549e0ca321b87a1ba5f09d626f11de41b9b2b9893e722",
+   "gg-wp4-crossline-review-20261211/code/write_record.py": "4cb4755782342b3155525e60b255f873c553a8efdd063d9a2ade3b2fae5cff28",
+   "gg-wp4-crossline-review-20261211/out/c1/c1.json": "3abca2af4390906c7116002aefe7cd3da3b4094b538d1f8c57c21748c8c60697",
+   "gg-wp4-crossline-review-20261211/out/c2/c2-core.json": "85cc83175fef9f2b1b724b396dabf3c151f3e5b1c17ae666d7fdfc7fdf3ebe38",
+   "gg-wp4-crossline-review-20261211/out/c2/c2-ext.json": "7f3ab531c72b75ede8bad0247afb0aa9ea3a11584fc89a109545eac92fecc941",
+   "gg-wp4-crossline-review-20261211/out/c2/raised-D0498.json": "e2f47e775f7f48a0becef5a56e53b4cc2c84ec01ec82bfb0184b745d013d6fa5",
+   "gg-wp4-crossline-review-20261211/out/c3/c3.json": "b7f7f9fbd00473b758770fe02022b75da9b273d0ff85642328806db5f94cc9ba",
+   "gg-wp4-crossline-review-20261211/out/c4/c4.json": "3e1be4c1c36d6659045b56e551974246eda995d0b60a049d4a58bc544eb9a76d",
+   "gg-wp4-crossline-review-20261211/out/c5/c5.json": "6e4090a8bed27232f770541f8a2acce995e55d8f2ce2e6aa631cab6edbcef520",
+   "gg-wp4-crossline-review-20261211/out/core/D0458-archived500-nominal.json": "ce2f16d44cdb9b7dba49df404335640c308b848805c94030ff462d8756f48a40",
+   "gg-wp4-crossline-review-20261211/out/core/D0458-archived500-variation.json": "0802045f960f1680fe3fc7a11f48399ac7ed37c4f886691e36bfa57443a54723",
+   "gg-wp4-crossline-review-20261211/out/core/D0458-authors1tev-nominal.json": "a87765b9a1a7620d1320a64ea262962c731dee1a104f063efa0372f71e956cad",
+   "gg-wp4-crossline-review-20261211/out/core/D0458-authors1tev-variation.json": "656e426db45f12dfade463b25a82a07e6d3f835e6a07ff37795893762c4f2866",
+   "gg-wp4-crossline-review-20261211/out/core/D0463-archived500-nominal.json": "b97d7baba5db1a312340796a881e523ead9aa58cfcfbd8e811408ac1aec7f8c4",
+   "gg-wp4-crossline-review-20261211/out/core/D0463-archived500-variation.json": "0922a2761e212513549be9016f082e1f493a03271c3d5cda51e1d7ffae28fef3",
+   "gg-wp4-crossline-review-20261211/out/core/D0463-authors1tev-nominal.json": "455aa4684fab3d6f1312f13cad983c4589ce6b7c905c2773ac8696e843fc7e8f",
+   "gg-wp4-crossline-review-20261211/out/core/D0463-authors1tev-variation.json": "48715755af422018c0126c1152f53921e9e2d5be2cd1a65173ec693f7bae0b75",
+   "gg-wp4-crossline-review-20261211/out/core/D0470-archived500-nominal.json": "7427bd58990b916a27c528f8193e14b8a6704d5c543ae1e4c4e6e4dfaa79d459",
+   "gg-wp4-crossline-review-20261211/out/core/D0470-archived500-variation.json": "9fead5bdd8e69cfdea50c2a6da5707ae3ce32c408ca003790c85712210095576",
+   "gg-wp4-crossline-review-20261211/out/core/D0470-authors1tev-nominal.json": "9c2318af1fd3480ea39cc03bcdfc0a4daa1e9651fd33965b74ec52a3fb68fedd",
+   "gg-wp4-crossline-review-20261211/out/core/D0470-authors1tev-variation.json": "99912c852f51598bc036703a49afede9dc7429a3a3d4ebad303a9f0ba7c84fbc",
+   "gg-wp4-crossline-review-20261211/out/core/D0472-archived500-nominal.json": "d106468bdee98db9285161971ec9e8888b7628e60014a115267e1c97bab65262",
+   "gg-wp4-crossline-review-20261211/out/core/D0472-archived500-variation.json": "4917d338ac66a9e6440a72af4a224ea136b873e3a45b388929d3df42314c1625",
+   "gg-wp4-crossline-review-20261211/out/core/D0472-authors1tev-nominal.json": "d829fdead02fb1f4a0a779f45e1f59d77014ed22b1bd627fbe5fb59326d4ace1",
+   "gg-wp4-crossline-review-20261211/out/core/D0472-authors1tev-variation.json": "85cfd3a37d691a481a217bc65f1cc906052c192f2fd2d678af266b7f8dc3e045",
+   "gg-wp4-crossline-review-20261211/out/core/D0478-archived500-nominal.json": "287313b2c488bae9db96c811e469e1cead9b11be68a6184f96cd55d09ef74d5c",
+   "gg-wp4-crossline-review-20261211/out/core/D0478-archived500-variation.json": "590fc33ddd382c7a264fe666bb9decab39a8857e514a53ada2dfd12c5a01aeae",
+   "gg-wp4-crossline-review-20261211/out/core/D0478-authors1tev-nominal.json": "f22234eb19e8a90d1b2582fd84dfba09e680a71578527b67382f076ef64c7e7b",
+   "gg-wp4-crossline-review-20261211/out/core/D0478-authors1tev-variation.json": "49f0f04c47bcb0edf2a26f838470c109577a8beedac4cf853d562596bce80a52",
+   "gg-wp4-crossline-review-20261211/out/core/D0497-archived500-nominal.json": "322a80e10c1f6a946526c6bb3ea3134d2a96a6ee647e41cd5af8438395033768",
+   "gg-wp4-crossline-review-20261211/out/core/D0497-archived500-variation.json": "0f86e668fb8f8035b6c3ae13b3a6e52f11f29ea7ce1201c635ef0146951db5e8",
+   "gg-wp4-crossline-review-20261211/out/core/D0497-authors1tev-nominal.json": "41cf8bb1e544142a4dcde56888aec8c2e71c84bd62cc6cc30289c05ed10bb82d",
+   "gg-wp4-crossline-review-20261211/out/core/D0497-authors1tev-variation.json": "c80e525bcf844e3659d7f84f5d5be0d904ef4d22ea8a777ab4421c00b05c5030",
+   "gg-wp4-crossline-review-20261211/out/core/D0498-archived500-nominal.json": "7ba005a3fd0524e8065c5f5302dee49c7210f785dfd60b3871ff3f908210a186",
+   "gg-wp4-crossline-review-20261211/out/core/D0498-archived500-variation.json": "a3d335231dfa3be807a54e1c26652c758becd9b828c1adbe2d3f663e946aada3",
+   "gg-wp4-crossline-review-20261211/out/core/D0498-authors1tev-nominal.json": "5e2900c21813d40e426ef73b994f886747a960d1ec1aefa5f44f932e097027e8",
+   "gg-wp4-crossline-review-20261211/out/core/D0498-authors1tev-variation.json": "7e399b97c2e179922a0f3f09c73ea8533750fcdc7559c555a95fa86cad2b1cce",
+   "gg-wp4-crossline-review-20261211/out/core/D0506-archived500-nominal.json": "fc3bce2d84a9d33021657c13ac168c8841100d748893a50d06861bbf3bb65f8b",
+   "gg-wp4-crossline-review-20261211/out/core/D0506-archived500-variation.json": "f9e005caf9ecb759d3c28e1ac0f0e6ecf46c12dab73bdc270984acea3cbdc4b7",
+   "gg-wp4-crossline-review-20261211/out/core/D0506-authors1tev-nominal.json": "4bd7b37d194c4967e228974f68e90d09ca6054779df6bb52c8e76012b435281b",
+   "gg-wp4-crossline-review-20261211/out/core/D0506-authors1tev-variation.json": "fc998808a6c8439e19103225f5ce155f8063e9ae4e8b47a1c2cef7445cc2b90f",
+   "gg-wp4-crossline-review-20261211/out/ext/D0486-archived500-nominal.json": "ff8262a4c9252ede35ddecc4f3ca191de364c65ba308314a5ca19913bccf6eae",
+   "gg-wp4-crossline-review-20261211/out/ext/D0486-archived500-variation.json": "e9080f3eedd88d75d3f6501c48756e8b7404c91749da0441bcab5728cb5267bb",
+   "gg-wp4-crossline-review-20261211/out/ext/D0486-authors1tev-nominal.json": "b64358f71545af0b9f9e91548ebec3e24d60e9d83a3a159c9b16f4a5c95069c0",
+   "gg-wp4-crossline-review-20261211/out/ext/D0486-authors1tev-variation.json": "43969e22e23f902a0ca0b3bbc03dec805fb7432c045a8374f2b4b24a5f01dd9f",
+   "gg-wp4-crossline-review-20261211/out/ext/D0491-archived500-nominal.json": "635483b58c1ce004e7eddaf4c0bbbb9afa4fb0efb9ea9e7820c7a7b769e7519a",
+   "gg-wp4-crossline-review-20261211/out/ext/D0491-archived500-variation.json": "bb3815b90557cbeb356cfca16a5446092e3d573b4c6dd808981427289e6bcf7f",
+   "gg-wp4-crossline-review-20261211/out/ext/D0491-authors1tev-nominal.json": "b35f921ced55b9bf16f74fed4264bffff2f3439e47b8e83e91de5b29752ba00a",
+   "gg-wp4-crossline-review-20261211/out/ext/D0491-authors1tev-variation.json": "c68138f1a2ed300bbf6b26c9762eb1a880eccf1a1c32a701cdc190eb838d455e",
+   "gg-wp4-crossline-review-20261211/out/ext/D0500-archived500-nominal.json": "8c11173cc7c93c13e85cf0c64f0f8ec8c1c440a4d8d48323a127c49b216f0786",
+   "gg-wp4-crossline-review-20261211/out/ext/D0500-archived500-variation.json": "7a045f2f597b8a4ef1474af49bd39b6a4f110ab95a7b4dca7ea43fd10654e5bd",
+   "gg-wp4-crossline-review-20261211/out/ext/D0500-authors1tev-nominal.json": "681924675cbea11b26ea7568003e8e9b9915aba01b1c6bc110c21e5e8290d1d6",
+   "gg-wp4-crossline-review-20261211/out/ext/D0500-authors1tev-variation.json": "0590efc59114219650ba63494d516688594e4847edf923179571a01f0ac48099",
+   "gg-wp4-crossline-review-20261211/out/ext/D0504-archived500-nominal.json": "b9bbf4592e5f35d5d42b6e9a5596b8d10adc394a0a7e205895fcf7c7c15da177",
+   "gg-wp4-crossline-review-20261211/out/ext/D0504-archived500-variation.json": "283b1d9929070aa4bd2fb9e226ca68c52dd0444b2d75add05b7de523ca947142",
+   "gg-wp4-crossline-review-20261211/out/ext/D0504-authors1tev-nominal.json": "298b070d06764d2d8d1b8ad9d017510f73c0cf64dbb05f68a481b437c91c0321",
+   "gg-wp4-crossline-review-20261211/out/ext/D0504-authors1tev-variation.json": "20fa9d2ccd0c565e75a20f68570f6d3bf7af164c3349bc58345e2c9d45a19648",
+   "gg-wp4-crossline-review-20261211/out/raised/D0498-archived500-raised.json": "cbb3249a0100532b58d6bcd03f73ad1a314967f21b696ebe524e4f9b08a04b40",
+   "gg-wp4-crossline-review-20261211/out/raised/D0498-authors1tev-raised.json": "0cb5f49f207ebdac23547d65106347c0935163b59d44176dbb7eb5693b0f86f6",
+   "gg-wp4-crossline-review-20261211/out/v1/v1.json": "4392fe2cb19d712224a2802c6a7baf0b21f287aec380b376e067d9afd934a22e",
+   "gg-wp4-crossline-review-20261211/out/v1b/v1b.json": "ac2ceac5e1e5b8dddf68d79e77d56a19c9273bc5ef95542a627244d154794437",
+   "gg-wp4-crossline-review-20261211/out/v1c/v1c.json": "3d0d91cb94991e545a2e533221f900e6f87cb116ef449b6b1a37a017e26219dd",
+   "gg-wp4-crossline-review-20261211/prereg/PREREGISTRATION.md": "edfb1d8ba059948688be49e574ee0b25718b1dbaa9435606fa5ef866e6c26a18"
+  },
+  "hygiene": {
+   "taskset": "0-7",
+   "threads": "RAYON_NUM_THREADS=OMP_NUM_THREADS=8 in the runner; python workers single-threaded (<= 8 concurrent)",
+   "cargo": "no build",
+   "symbolica": "not used",
+   "python": "python3 -B / -I -B (ancillary)",
+   "deletions": 0,
+   "producer_worktree": "read only through git fetch",
+   "dashboard_board_git": "untouched",
+   "messages_to_producer": 0,
+   "pysecdec": "not installed on this host; not used"
+  },
+  "signature": {
+   "kind": "reviewer attestation by SHA-256 (no cryptographic key)",
+   "body_sha256_canonical": "d905e244dcc00fd47e0c097045be2f32a8eaa35f2e140599b3118690a2fad6c7",
+   "canonicalisation": "json.dumps(record without \"signature\", sort_keys=True, separators=(\",\",\":\"))",
+   "signed_by": "Claude Opus 5.5, fresh context, independent account"
+  }
+ }
+}

@@ -1,0 +1,6097 @@
+{
+ "extract_of": "the producer's pilot record (kernel extensions)",
+ "full_record_sha256": "2514b6c80e650b1eab56396d24a3683c27574b93308029f9fda345b0ff2b5c74",
+ "redaction_rule": [
+  "a campaign directory prefix (the campaign's checks directory followed by one directory name) -> '<private directory>/'; the campaign's checks directory itself -> removed",
+  "a path under a private file-system root -> '<private path>'",
+  "the name of any directory of the campaign's private checks tree (a worker directory), with any path continuation -> '<private directory>'",
+  "the account name after the model name, and any other account name -> removed",
+  "the producer's two-letter account label -> 'the producer' (possessive: 'the producer's'); the reviewer's -> 'the reviewer'; any other two-letter account label -> 'another account'",
+  "the at-sign -> ' at '"
+ ],
+ "note": "whole record; every string (keys included) passed through the redaction rule; numbers, booleans and structure unchanged",
+ "record": {
+  "schema": "gg-crossline-kernel-extensions/1",
+  "created_utc": "2026-12-10T23:46:26Z",
+  "failed_or_unmet_first": [
+   {
+    "item": "WP5 gg boxes: route A does not converge on 4-propagator pieces",
+    "evidence": "direct box longitudinal vs Ward-reduced pieces at fixed eps differ by 0.03-1.0 relative on all 8 hosts where both exist (identity-WP5-*.json) while the integrands agree to <= 1e-13; direct values change by orders of magnitude between npts 32 and 64 (D0466/D2051 at eps=-0.3+0.05i: -2.5e3-2.6e2i -> 1.9e3-6.0e3i; reduced -0.171-0.521i -> -0.172-0.522i). Box metric part of D0466 not converged (eps^0: -4.1e-3, 8.2e-3, 1.7e-2 at npts 32, 48, 64). Contour diagnostics show no failure (Im F <= 0, min|F|/scale 0.26 on samples); cause not identified (hypothesis, untested: zero of F inside a boundary face where the deformation vanishes)",
+    "impact": "no WP5 gg value can be produced; WP4 (3-propagator hosts) unaffected"
+   },
+   {
+    "item": "WP5 gg boxes: no second route",
+    "evidence": "route B is implemented for 2-3 propagator pieces only (scan-WP5.json)"
+   },
+   {
+    "item": "WP5 gg: 12 hosts with two three-gluon vertices",
+    "evidence": "Ward reduction implemented for one three-gluon vertex; Xf4a1339106 (4 hosts, 12 graphs) also needs subtraction order 3 for the unreduced form: no method"
+   },
+   {
+    "item": "WP4: metric part of 36 graphs (Xa4b01b253d, X1ac46373a4) has route A only",
+    "evidence": "route condition fails there (G0hat(0) = 0 or < 0); scan-WP4.json"
+   },
+   {
+    "item": "one-loop library cross-check (ninjars / oneloopmaster / TIRust / COLLIER) not run",
+    "evidence": "oneloopmaster pins Symbolica d0424f9 vs 4b15efe in this crate, so it cannot be linked into the same binary; the integer-power control uses route A vs route B and the end-to-end comparison with released graphs instead. COLLIER not used."
+   },
+   {
+    "item": "gauge-parameter independence not tested",
+    "evidence": "Feynman gauge only, as in the released packages"
+   },
+   {
+    "item": "only the pilot family was evaluated for values",
+    "evidence": "the other 15 WP4 families were scanned and checked (identity, Ward) but not evaluated at production resolution; by design of the brief"
+   }
+  ],
+  "commits": {
+   "branch": "t3/gg-crossline-kernel-extensions",
+   "base": "a7c9433",
+   "head": "91963fa1574a948f1c0f654ca106c5b2cf4b006b",
+   "pushed": false,
+   "worktree": "<private path>",
+   "list": [
+    {
+     "sha": "91963fa1574a948f1c0f654ca106c5b2cf4b006b",
+     "subject": "gg cross-line kernel pilot: WP4 family H4669eae71a, host scans, box ladder"
+    },
+    {
+     "sha": "5846cb17034e83dd67ae6bfbc699edd6c4869b8a",
+     "subject": "Cross-line kernel: gg numerators (3g vertex, polarisation sums, non-abelian reduction, 2nd-order subtraction)"
+    }
+   ]
+  },
+  "tests_and_controls": {
+   "unit_tests": {
+    "command": "cargo test --release --lib crossline (through <private path>)",
+    "result": "12 passed, 0 failed",
+    "tests": [
+     "cx::gamma_values",
+     "cx::jet_derivatives",
+     "cx::taylor2_derivatives",
+     "engine::eight_gamma_trace_in_d",
+     "engine::d_dimensional_trace_identities",
+     "gg::born_is_minus_i_times_ggborn_and_gauge_invariant",
+     "gg::structure_constants",
+     "hyper::hypergeometric_branches",
+     "hyper::route_b_matches_route_a",
+     "secdec::massless_triangle_integer_and_dressed_powers",
+     "secdec::second_order_subtraction_power_like_direction",
+     "secdec::subtraction_order_by_order"
+    ]
+   },
+   "capability_map": {
+    "a_three_gluon_vertex": [
+     "V-b4 Born = -i x GgBorn",
+     "V-b2 Ward identity on the Born (negative control: 3g sign flipped)"
+    ],
+    "b_opposite_beam_polarisation_sums": [
+     "V-b1 sum = -g + (kn+nk)/k.n",
+     "V-b3 reference independence (negative control: s-channel dropped)"
+    ],
+    "c_non_abelian_longitudinal_reduction": [
+     "V-c0 integrand identity (negative control: remainder dropped)",
+     "V-c1 reduced vs unreduced integrated, nu_d = 2+eps and integer nu_d = 2",
+     "identity runs: V-c0 on all 40 reducible n_l^1 hosts of WP4 and WP5 gg"
+    ],
+    "d_second_order_subtraction": [
+     "unit tests second_order / subtraction_order_by_order against the closed-form massless triangle",
+     "V-d1 order by order at eps = -0.7, -0.3+0.05i, 0.1+0.05i, reference = Ward-reduced evaluation at the same non-singular point (negative controls: integrated terms dropped; first-order only refused)",
+     "identity runs: direct vs reduced at fixed eps on the 16 WP4 hosts where direct applies"
+    ],
+    "second_route": [
+     "V-a2 integer-power host route A vs route B",
+     "hyper::route_b_matches_route_a"
+    ]
+   },
+   "pilot_host_checks_file": "benchmarks/gg-crossline-kernel-pilot/runs/checks.json",
+   "pilot_host_checks": {
+    "archived": {
+     "V-b1 polarisation sum = opposite-beam W (max |Σεε* − W|)": {
+      "pass": true,
+      "threshold": 1e-12,
+      "value": 2.220446049250313e-16
+     },
+     "V-b2 Born Ward identity ε_i → p_i (max |B| / max |B_phys|)": {
+      "negative_control_fails_as_expected": true,
+      "negative_control_three_gluon_sign_flipped": 1393.8458714314206,
+      "pass": true,
+      "threshold": 1e-11,
+      "value": 4.443868228061753e-14
+     },
+     "V-b3 Σ|B|² opposite-beam vs p_t-direction reference (relative)": {
+      "negative_control_fails_as_expected": true,
+      "negative_control_s_channel_dropped": 7.7984660370433785,
+      "pass": true,
+      "threshold": 1e-12,
+      "value": 4.739554520843139e-16
+     },
+     "V-b4 Born vs GgBorn (common factor, max deviation / max |B|)": {
+      "pass": true,
+      "threshold": 1e-12,
+      "value": 8.444003675091991e-16
+     },
+     "V-a2 one-loop host at integer power (ν_d = 1): route A vs route B": {
+      "pass": true,
+      "threshold": 1e-07,
+      "value": 9.78270926405808e-12
+     },
+     "V-c0 Ward-reduced longitudinal = unreduced, integrand level, 6 random k (max relative)": {
+      "negative_control_fails_as_expected": true,
+      "negative_control_remainder_dropped_min_relative": 0.002092576679254424,
+      "pass": true,
+      "threshold": 1e-10,
+      "value": 2.53627603049464e-15
+     },
+     "V-c1 host longitudinal: direct (2nd-order subtraction) vs Ward-reduced, route A, ν_d = 2 + ε (max over orders / max |coeff|)": {
+      "pass": true,
+      "threshold": 1e-07,
+      "value": 3.9164808008600126e-11
+     },
+     "V-c1 integer power ν_d = 2: direct vs Ward-reduced, route A": {
+      "pass": true,
+      "threshold": 1e-07,
+      "value": 4.2246637239530374e-11
+     },
+     "V-d1 subtraction order by order": {
+      "eps=-0.3+0.05i": {
+       "pass": true,
+       "negative_control_integrated_terms_dropped_relative": 15.791333117524776,
+       "order_0": {
+        "drift_n_vs_2n": 1.0016064233943385e-08,
+        "relative_to_reference": 8.958900864986221e-10,
+        "expected_integrable": false
+       },
+       "order_1": {
+        "drift_n_vs_2n": 1.9424120579506042e-08,
+        "relative_to_reference": 1.7445180340816338e-09,
+        "expected_integrable": true
+       },
+       "order_2": {
+        "drift_n_vs_2n": 6.603098935260049e-14,
+        "relative_to_reference": 4.104788272653052e-14,
+        "expected_integrable": true
+       }
+      },
+      "eps=-0.7+0i": {
+       "pass": true,
+       "negative_control_integrated_terms_dropped_relative": 5.584792488716727,
+       "order_0": {
+        "drift_n_vs_2n": 2.4234393078686155e-14,
+        "relative_to_reference": 1.451779575827691e-14,
+        "expected_integrable": true
+       },
+       "order_1": {
+        "drift_n_vs_2n": 6.263543026191595e-14,
+        "relative_to_reference": 4.5500863814047017e-14,
+        "expected_integrable": true
+       },
+       "order_2": {
+        "drift_n_vs_2n": 4.103442800628625e-15,
+        "relative_to_reference": 2.4756411163566206e-14,
+        "expected_integrable": true
+       }
+      },
+      "eps=0.1+0.05i": {
+       "pass": true,
+       "negative_control_integrated_terms_dropped_relative": 54.46276230298108,
+       "order_0": {
+        "drift_n_vs_2n": 0.6270523258534167,
+        "relative_to_reference": 490.2726833768681,
+        "expected_integrable": false
+       },
+       "order_1": {
+        "drift_n_vs_2n": 0.6250642554904408,
+        "relative_to_reference": 705.0846694906152,
+        "expected_integrable": false
+       },
+       "order_2": {
+        "drift_n_vs_2n": 7.572035944772148e-09,
+        "relative_to_reference": 3.10975901292297e-10,
+        "expected_integrable": true
+       }
+      },
+      "negative_control_first_order_only_refuses": {
+       "message": "exponent t^(-2-2eps) needs subtraction order 2 > 1 (sector [[1, 0], [0, 1]])",
+       "refused": true
+      }
+     }
+    },
+    "authors1tev": {
+     "V-b1 polarisation sum = opposite-beam W (max |Σεε* − W|)": {
+      "pass": true,
+      "threshold": 1e-12,
+      "value": 2.220446049250313e-16
+     },
+     "V-b2 Born Ward identity ε_i → p_i (max |B| / max |B_phys|)": {
+      "negative_control_fails_as_expected": true,
+      "negative_control_three_gluon_sign_flipped": 1955.4035827160678,
+      "pass": true,
+      "threshold": 1e-11,
+      "value": 1.594372118380991e-12
+     },
+     "V-b3 Σ|B|² opposite-beam vs p_t-direction reference (relative)": {
+      "negative_control_fails_as_expected": true,
+      "negative_control_s_channel_dropped": 9.181474468640953,
+      "pass": true,
+      "threshold": 1e-12,
+      "value": 3.162067876319352e-15
+     },
+     "V-b4 Born vs GgBorn (common factor, max deviation / max |B|)": {
+      "pass": true,
+      "threshold": 1e-12,
+      "value": 3.3599868703042275e-15
+     },
+     "V-a2 one-loop host at integer power (ν_d = 1): route A vs route B": {
+      "pass": true,
+      "threshold": 1e-07,
+      "value": 2.167052499993724e-12
+     },
+     "V-c0 Ward-reduced longitudinal = unreduced, integrand level, 6 random k (max relative)": {
+      "negative_control_fails_as_expected": true,
+      "negative_control_remainder_dropped_min_relative": 0.03662910648847731,
+      "pass": true,
+      "threshold": 1e-10,
+      "value": 2.8694897124531745e-15
+     },
+     "V-c1 host longitudinal: direct (2nd-order subtraction) vs Ward-reduced, route A, ν_d = 2 + ε (max over orders / max |coeff|)": {
+      "pass": true,
+      "threshold": 1e-07,
+      "value": 1.0320306199429073e-12
+     },
+     "V-c1 integer power ν_d = 2: direct vs Ward-reduced, route A": {
+      "pass": true,
+      "threshold": 1e-07,
+      "value": 1.0962945087635882e-12
+     },
+     "V-d1 subtraction order by order": {
+      "eps=-0.3+0.05i": {
+       "pass": true,
+       "negative_control_integrated_terms_dropped_relative": 0.4736683858182657,
+       "order_0": {
+        "drift_n_vs_2n": 1.349852792958552e-08,
+        "relative_to_reference": 1.2439410238417596e-09,
+        "expected_integrable": false
+       },
+       "order_1": {
+        "drift_n_vs_2n": 6.048793788968686e-09,
+        "relative_to_reference": 5.432667659473614e-10,
+        "expected_integrable": true
+       },
+       "order_2": {
+        "drift_n_vs_2n": 3.463059660543999e-14,
+        "relative_to_reference": 1.9343295132433826e-14,
+        "expected_integrable": true
+       }
+      },
+      "eps=-0.7+0i": {
+       "pass": true,
+       "negative_control_integrated_terms_dropped_relative": 0.38159506436765905,
+       "order_0": {
+        "drift_n_vs_2n": 1.6374121262324846e-14,
+        "relative_to_reference": 2.4302083772740957e-14,
+        "expected_integrable": true
+       },
+       "order_1": {
+        "drift_n_vs_2n": 7.81876807619691e-14,
+        "relative_to_reference": 5.223580431887543e-14,
+        "expected_integrable": true
+       },
+       "order_2": {
+        "drift_n_vs_2n": 9.408167509636462e-14,
+        "relative_to_reference": 8.70516994734048e-14,
+        "expected_integrable": true
+       }
+      },
+      "eps=0.1+0.05i": {
+       "pass": true,
+       "negative_control_integrated_terms_dropped_relative": 0.5732904189648131,
+       "order_0": {
+        "drift_n_vs_2n": 0.6250082066227214,
+        "relative_to_reference": 472.10980999520956,
+        "expected_integrable": false
+       },
+       "order_1": {
+        "drift_n_vs_2n": 0.6229673872075056,
+        "relative_to_reference": 182.45742613469903,
+        "expected_integrable": false
+       },
+       "order_2": {
+        "drift_n_vs_2n": 1.2163878568479695e-10,
+        "relative_to_reference": 3.6199712443345922e-12,
+        "expected_integrable": true
+       }
+      },
+      "negative_control_first_order_only_refuses": {
+       "message": "exponent t^(-2-2eps) needs subtraction order 2 > 1 (sector [[1, 0], [0, 1]])",
+       "refused": true
+      }
+     }
+    }
+   },
+   "ward_reduction_all_hosts": {
+    "files": [
+     "benchmarks/gg-crossline-kernel-pilot/runs/identity-WP4.json",
+     "benchmarks/gg-crossline-kernel-pilot/runs/identity-WP5-part1.json",
+     "benchmarks/gg-crossline-kernel-pilot/runs/identity-WP5-part2.json"
+    ],
+    "V-c0_host_event_pairs": 80,
+    "V-c0_max_relative": 8.624008680705773e-13,
+    "negative_control_min_relative": 3.8780592407698314e-05,
+    "negative_control_pairs_below_1e-3": 14,
+    "note": "the negative control separates from the identity by >= 4.5e7 on every pair; 14 of 80 pairs fall below the 1e-3 flag only"
+   },
+   "direct_vs_reduced_fixed_eps_WP4": {
+    "eps=-0.3+0.05i npts_128": {
+     "hosts": 16,
+     "max_relative": 3.7967688029299153e-14
+    },
+    "eps=-0.3+0.05i npts_64": {
+     "hosts": 16,
+     "max_relative": 9.667999918366567e-09
+    },
+    "eps=0.1+0.05i npts_128": {
+     "hosts": 16,
+     "max_relative": 8.540689495547754e-09
+    },
+    "eps=0.1+0.05i npts_64": {
+     "hosts": 16,
+     "max_relative": 0.0005744157293390233
+    }
+   },
+   "direct_vs_reduced_fixed_eps_WP5_boxes_FAILS": {
+    "eps=-0.3+0.05i npts_32": {
+     "hosts": 8,
+     "min_relative": 0.9991507432977415,
+     "max_relative": 1.001535830634499
+    },
+    "eps=-0.3+0.05i npts_64": {
+     "hosts": 8,
+     "min_relative": 0.6262528701591723,
+     "max_relative": 1.0075919797504445
+    },
+    "eps=0.1+0.05i npts_32": {
+     "hosts": 8,
+     "min_relative": 0.9773224998045859,
+     "max_relative": 1.002594112835141
+    },
+    "eps=0.1+0.05i npts_64": {
+     "hosts": 8,
+     "min_relative": 0.0328441628907427,
+     "max_relative": 1.0051033705628607
+    }
+   },
+   "end_to_end_released_graphs": {
+    "file": "benchmarks/gg-crossline-kernel-pilot/runs/e2e-comparison.json",
+    "graphs": [
+     "D0240",
+     "D0503",
+     "D0245",
+     "D0512",
+     "D0241",
+     "D0504",
+     "D0244",
+     "D0511"
+    ],
+    "partners_n_l1": [
+     "D0071",
+     "D0074",
+     "D0070",
+     "D0075"
+    ],
+    "reference": "benchmarks/massless-host-bubble-insertions/results.json",
+    "summary": {
+     "worst": 3.0874255262669166e-08
+    },
+    "worst_relative_to_max_coefficient": 3.1e-08
+   },
+   "checks_rerun_note": "checks.json was regenerated with the committed binary; identical to the previous run apart from timings"
+  },
+  "pilot_two_routes": {
+   "family": "H4669eae71a (cross family X4669eae71a, WP4, route condition holds on both events)",
+   "graphs": {
+    "light-quark loop": "D0500 (native D2085, id 0d9022a3b1ddf232f9a4721592416fcb, direct)",
+    "ghost loop": "D0384 (id 6214b059644949b4c297f7688d3dee65, bubble relation)",
+    "gluon loop": "D0882 (id 499698ceda78e792be014ed777aaf33b, bubble relation)"
+   },
+   "events": {
+    "archived": "benchmarks/qqbar-bridge-partners/fixtures/archived-point.json (500 GeV)",
+    "authors1tev": "benchmarks/qqbar-bridge-partners/fixtures/authors1tev-point.json (1 TeV)"
+   },
+   "conventions": "bare HV, Feynman gauge with ghosts, g = 1, one light flavour, observable 2 Re/Im sum_{h,c} B* M in GeV^-2, charts event|mu2=1|raw, event|mu=mt|raw and exp versions, orders eps^-4..eps^0; same conventions as the released packages",
+   "routes": {
+    "A-direct": "route A (sector decomposition) on the unreduced longitudinal part, uses the second-order subtraction",
+    "A-reduced": "route A on the Ward-reduced pieces",
+    "B-reduced": "route B (closed-form 2F1 in the dressed parameter + 1-D quadrature) on the Ward-reduced pieces"
+   },
+   "nominal": {
+    "opts": {
+     "hnpts": 128,
+     "k": 32,
+     "map": "Quintic",
+     "nmax": 2,
+     "nmin": -4,
+     "npts": 128,
+     "rho": 0.12
+    },
+    "route": {
+     "id": "0d9022a3b1ddf232f9a4721592416fcb",
+     "name": "D2085"
+    },
+    "relation_ids": [
+     [
+      "ghost loop",
+      "6214b059644949b4c297f7688d3dee65"
+     ],
+     [
+      "gluon loop",
+      "499698ceda78e792be014ed777aaf33b"
+     ]
+    ],
+    "archived": {
+     "agreement_max_relative_to_max_coeff": {
+      "A-direct vs A-reduced": 2.5430805908190927e-09,
+      "A-direct vs B-reduced": 2.746989686640792e-09,
+      "A-reduced vs B-reduced": 3.8323447158986615e-10
+     },
+     "values": {
+      "A-direct": {
+       "ghost loop": {
+        "archived|mu2=1|exp": {
+         "graph": {
+          "orders": [
+           -4,
+           -3,
+           -2,
+           -1,
+           0
+          ],
+          "two_im": [
+           1.2317909582084301e-23,
+           2.0241115994038507e-22,
+           4.7428420996618535e-09,
+           1.4481026718015726e-07,
+           -4.104186096050698e-06
+          ],
+          "two_re": [
+           -1.557968296630153e-23,
+           1.3155156091121855e-22,
+           7.660878657635344e-08,
+           -1.5192837575728372e-06,
+           1.4739414121119909e-05
+          ]
+         },
+         "longitudinal": {
+          "orders": [
+           -4,
+           -3,
+           -2,
+           -1,
+           0
+          ],
+          "two_im": [
+           1.040393264941725e-23,
+           2.0180771047962674e-22,
+           6.089224147722619e-11,
+           2.781251033440066e-07,
+           -5.70282258184012e-06
+          ],
+          "two_re": [
+           -2.6011589151316066e-23,
+           1.5057981450800457e-22,
+           3.8268499861690044e-08,
+           -8.003135000345352e-07,
+           7.43018562341507e-06
+          ]
+         },
+         "metric": {
+          "orders": [
+           -4,
+           -3,
+           -2,
+           -1,
+           0
+          ],
+          "two_im": [
+           1.913976932667049e-24,
+           6.034494607583318e-25,
+           4.681949858184627e-09,
+           -1.3331483616384935e-07,
+           1.5986364857894215e-06
+          ],
+          "two_re": [
+           1.0431906185014534e-23,
+           -1.9028253596786027e-23,
+           3.83402867146634e-08,
+           -7.189702575383022e-07,
+           7.309228497704838e-06
+          ]
+         }
+        },
+        "archived|mu2=1|raw": {
+         "graph": {
+          "orders": [
+           -4,
+           -3,
+           -2,
+           -1,
+           0
+          ],
+          "two_im": [
+           1.819759468359933e-23,
+           1.8479713285586292e-22,
+           4.742842099661629e-09,
+           1.393349816679988e-07,
+           -4.2681991847931986e-06
+          ],
+          "two_re": [
+           -1.9921018081611958e-23,
+           1.5204312167106047e-22,
+           7.660878657635328e-08,
+           -1.607723340934776e-06,
+           1.6544371602636794e-05
+          ]
+         },
+         "longitudinal": {
+          "orders": [
+           -4,
+           -3,
+           -2,
+           -1,
+           0
+          ],
+          "two_im": [
+           1.6064146141589135e-23,
+           1.8652992078160982e-22,
+           6.089224147700141e-11,
+           2.780548074327035e-07,
+           -6.023858338843974e-06
+          ],
+          "two_re": [
+           -2.5499026012200168e-23,
+           1.8031254848910058e-22,
+           3.826849986168985e-08,
+           -8.444918552194343e-07,
+           8.379593040181592e-06
+          ]
+         },
+         "metric": {
+          "orders": [
+           -4,
+           -3,
+           -2,
+           -1,
+           0
+          ],
+          "two_im": [
+           2.133448542010193e-24,
+           -1.732787925746895e-24,
+           4.681949858184628e-09,
+           -1.387198257647047e-07,
+           1.7556591540507756e-06
+          ],
+          "two_re": [
+           5.578007930588209e-24,
+           -2.82694268180401e-23,
+           3.8340286714663426e-08,
+           -7.632314857153419e-07,
+           8.164778562455202e-06
+          ]
+         }
+        },
+        "archived|mu=mt|exp": {
+         "graph": {
+          "orders": [
+           -4,
+           -3,
+           -2,
+           -1,
+           0
+          ],
+          "two_im": [
+           -9.270321444643218e-23,
+           -6.263652233327203e-22,
+           4.742842099661203e-09,
+           2.426081303201261e-07,
+           -1.0988366931259618e-07
+          ],
+          "two_re": [
+           6.196390750198554e-23,
+           6.097751605664526e-22,
+           7.660878657635834e-08,
+           6.039683635751614e-08,
+           -3.017806371714473e-07
+          ]
+         },
+         "longitudinal": {
+          "orders": [
+           -4,
+           -3,
+           -2,
+           -1,
+           0
+          ],
+          "two_im": [
+           -9.069705710190379e-23,
+           -6.260182882862605e-22,
+           6.08922414764348e-11,
+           2.7938070725685864e-07,
+           4.508930508053871e-08
+          ],
+          "two_re": [
+           -3.516683404558189e-23,
+           -4.801726892865567e-22,
+           3.826849986168697e-08,
+           -1.121332899755288e-08,
+           -9.366952564830947e-07
+          ]
+         },
+         "metric": {
+          "orders": [
+           -4,
+           -3,
+           -2,
+           -1,
+           0
+          ],
+          "two_im": [
+           -2.0061573445283983e-24,
+           -3.4693504645970083e-25,
+           4.6819498581847684e-09,
+           -3.67725769367325e-08,
+           -1.549729743931349e-07
+          ],
+          "two_re": [
+           9.713074154756743e-23,
+           1.0899478498530091e-21,
+           3.8340286714671367e-08,
+           7.16101653550687e-08,
+           6.349146193116372e-07
+          ]
+         }
+        },
+        "archived|mu=mt|raw": {
+         "graph": {
+          "orders": [
+           -4,
+           -3,
+           -2,
+           -1,
+           0
+          ],
+          "two_im": [
+           -8.682352934491713e-23,
+           -5.227395745475894e-22,
+           4.742842099661866e-09,
+           2.371328448079679e-07,
+           -3.8679767525166914e-07
+          ],
+          "two_re": [
+           5.76225723866751e-23,
+           5.407479710642854e-22,
+           7.660878657635768e-08,
+           -2.8042747004428226e-08,
+           -3.2045592436967264e-07
+          ]
+         },
+         "longitudinal": {
+          "orders": [
+           -4,
+           -3,
+           -2,
+           -1,
+           0
+          ],
+          "two_im": [
+           -8.503684360973189e-23,
+           -5.245819279412537e-22,
+           6.089224147709832e-11,
+           2.793104113455559e-07,
+           -2.773959604181351e-07
+          ],
+          "two_re": [
+           -3.4654270906466e-23,
+           -4.398708537675006e-22,
+           3.82684998616875e-08,
+           -5.539168418244893e-08,
+           -8.982497995146225e-07
+          ]
+         },
+         "metric": {
+          "orders": [
+           -4,
+           -3,
+           -2,
+           -1,
+           0
+          ],
+          "two_im": [
+           -1.786685735185254e-24,
+           1.8423533936643933e-24,
+           4.681949858184768e-09,
+           -4.2177566537588025e-08,
+           -1.0940171483353361e-07
+          ],
+          "two_re": [
+           9.22768432931411e-23,
+           9.80618824831786e-22,
+           3.8340286714670175e-08,
+           2.734893717802049e-08,
+           5.777938751449448e-07
+          ]
+         }
+        }
+       },
+       "gluon loop": {
+        "archived|mu2=1|exp": {
+         "graph": {
+          "orders": [
+           -4,
+           -3,
+           -2,
+           -1,
+           0
+          ],
+          "two_im": [
+           -5.618422257663217e-23,
+           -2.2533906022108415e-21,
+           8.828723264925763e-08,
+           -5.648784991161337e-06,
+           9.359217568186463e-05
+          ],
+          "two_re": [
+           4.356547295431007e-22,
+           -2.037275310688112e-21,
+           3.075119491000138e-07,
+           -5.470143832870577e-06,
+           6.881912268997719e-05
+          ]
+         },
+         "longitudinal": {
+          "orders": [
+           -4,
+           -3,
+           -2,
+           -1,
+           0
+          ],
+          "two_im": [
+           -9.483113204327124e-23,
+           -2.2418884187732453e-21,
+           -6.69814656250318e-10,
+           -3.0596197057499834e-06,
+           6.161830441789941e-05
+          ],
+          "two_re": [
+           2.8790346551826056e-22,
+           -1.550555618129003e-21,
+           -4.2095349847859114e-07,
+           8.65037450093313e-06,
+           -7.868386185687443e-05
+          ]
+         },
+         "metric": {
+          "orders": [
+           -4,
+           -3,
+           -2,
+           -1,
+           0
+          ],
+          "two_im": [
+           3.864690946663905e-23,
+           -1.1502183437596278e-23,
+           8.895704730550795e-08,
+           -2.5891652854113534e-06,
+           3.197387126396521e-05
+          ],
+          "two_re": [
+           1.4775126402484018e-22,
+           -4.867196925591091e-22,
+           7.284654475786049e-07,
+           -1.4120518333803708e-05,
+           0.00014750298454685164
+          ]
+         }
+        },
+        "archived|mu2=1|raw": {
+         "graph": {
+          "orders": [
+           -4,
+           -3,
+           -2,
+           -1,
+           0
+          ],
+          "two_im": [
+           -1.1427661041300319e-22,
+           -2.15499793915706e-21,
+           8.828723264926019e-08,
+           -5.750706538553254e-06,
+           0.00010017214076472822
+          ],
+          "two_re": [
+           3.3779246817872567e-22,
+           -2.4837211491873434e-21,
+           3.075119491000164e-07,
+           -5.82514526120044e-06,
+           7.533894049466643e-05
+          ]
+         },
+         "longitudinal": {
+          "orders": [
+           -4,
+           -3,
+           -2,
+           -1,
+           0
+          ],
+          "two_im": [
+           -1.57093480457162e-22,
+           -2.0964735860637468e-21,
+           -6.698146562478069e-10,
+           -3.0588464507256485e-06,
+           6.514997892858702e-05
+          ],
+          "two_re": [
+           2.822652709879857e-22,
+           -1.8796659444775227e-21,
+           -4.209534984785892e-07,
+           9.136336407967022e-06,
+           -8.895063002056658e-05
+          ]
+         },
+         "metric": {
+          "orders": [
+           -4,
+           -3,
+           -2,
+           -1,
+           0
+          ],
+          "two_im": [
+           4.281687004415879e-23,
+           -5.852435309331332e-23,
+           8.8957047305508e-08,
+           -2.691860087827605e-06,
+           3.50221618361412e-05
+          ],
+          "two_re": [
+           5.552719719073996e-23,
+           -6.040552047098207e-22,
+           7.284654475786056e-07,
+           -1.4961481669167462e-05,
+           0.000164289570515233
+          ]
+         }
+        },
+        "archived|mu=mt|exp": {
+         "graph": {
+          "orders": [
+           -4,
+           -3,
+           -2,
+           -1,
+           0
+          ],
+          "two_im": [
+           9.814441134211858e-22,
+           7.28608364890841e-21,
+           8.828723264927276e-08,
+           -3.828293708887484e-06,
+           -4.116964344108039e-06
+          ],
+          "two_re": [
+           2.1836402952685307e-21,
+           2.4967783151824613e-20,
+           3.0751194910018823e-07,
+           8.707823206965851e-07,
+           2.1399482920517854e-05
+          ]
+         },
+         "longitudinal": {
+          "orders": [
+           -4,
+           -3,
+           -2,
+           -1,
+           0
+          ],
+          "two_im": [
+           1.0172797552212604e-21,
+           7.268601526656803e-21,
+           -6.69814656237897e-10,
+           -3.073431348791349e-06,
+           -1.6137487538792647e-06
+          ],
+          "two_re": [
+           3.886111593551847e-22,
+           5.424342903188238e-21,
+           -4.2095349847855477e-07,
+           -2.972738047366391e-08,
+           1.019542713785752e-05
+          ]
+         },
+         "metric": {
+          "orders": [
+           -4,
+           -3,
+           -2,
+           -1,
+           0
+          ],
+          "two_im": [
+           -3.583564180007447e-23,
+           1.7482122251606577e-23,
+           8.895704730551065e-08,
+           -7.548623600961344e-07,
+           -2.5032155902287608e-06
+          ],
+          "two_re": [
+           1.7950291359133458e-21,
+           1.9543440248636373e-20,
+           7.28465447578743e-07,
+           9.005097011702507e-07,
+           1.120405578266032e-05
+          ]
+         }
+        },
+        "archived|mu=mt|raw": {
+         "graph": {
+          "orders": [
+           -4,
+           -3,
+           -2,
+           -1,
+           0
+          ],
+          "two_im": [
+           9.233517255848148e-22,
+           6.186605652194888e-21,
+           8.828723264926499e-08,
+           -3.930215256279411e-06,
+           3.613685668652926e-07
+          ],
+          "two_re": [
+           2.0857780339041556e-21,
+           2.2503408012208405e-20,
+           3.0751194910016086e-07,
+           5.157808923665373e-07,
+           2.0599136913561608e-05
+          ]
+         },
+         "longitudinal": {
+          "orders": [
+           -4,
+           -3,
+           -2,
+           -1,
+           0
+          ],
+          "two_im": [
+           9.550174068073696e-22,
+           6.1301607088930395e-21,
+           -6.69814656245624e-10,
+           -3.072658093767022e-06,
+           1.9338703502513524e-06
+          ],
+          "two_re": [
+           3.8297296482490985e-22,
+           4.978972459922158e-21,
+           -4.209534984785608e-07,
+           4.562345265601904e-07,
+           9.949240531943913e-06
+          ]
+         },
+         "metric": {
+          "orders": [
+           -4,
+           -3,
+           -2,
+           -1,
+           0
+          ],
+          "two_im": [
+           -3.166568122255472e-23,
+           5.64449433018465e-23,
+           8.895704730551061e-08,
+           -8.575571625123894e-07,
+           -1.5725017833860734e-06
+          ],
+          "two_re": [
+           1.7028050690792457e-21,
+           1.752443555228625e-20,
+           7.284654475787216e-07,
+           5.954636580634611e-08,
+           1.0649896381617721e-05
+          ]
+         }
+        }
+       },
+       "light-quark loop": {
+        "archived|mu2=1|exp": {
+         "graph": {
+          "orders": [
+           -4,
+           -3,
+           -2,
+           -1,
+           0
+          ],
+          "two_im": [
+           8.261005546340845e-24,
+           2.725716872312589e-22,
+           -1.2404009966522705e-08,
+           7.388249005174327e-07,
+           -1.222230030099555e-05
+          ],
+          "two_re": [
+           -5.128832347502995e-23,
+           2.7933351209547426e-22,
+           -5.121609809018239e-08,
+           9.524101179618616e-07,
+           -1.1501615849428283e-05
+          ]
+         },
+         "longitudinal": {
+          "orders": [
+           -4,
+           -3,
+           -2,
+           -1,
+           0
+          ],
+          "two_im": [
+           1.3871910199223002e-23,
+           2.6907694730616895e-22,
+           8.118965530296826e-11,
+           3.708334711253421e-07,
+           -7.603763442453493e-06
+          ],
+          "two_re": [
+           -3.4682118868421424e-23,
+           2.007730860106728e-22,
+           5.1024666482253386e-08,
+           -1.0670846667127134e-06,
+           9.906914164553428e-06
+          ]
+         },
+         "metric": {
+          "orders": [
+           -4,
+           -3,
+           -2,
+           -1,
+           0
+          ],
+          "two_im": [
+           -5.6109046528821555e-24,
+           3.494739925089914e-24,
+           -1.2485199621825673e-08,
+           3.679914293920906e-07,
+           -4.618536858542056e-06
+          ],
+          "two_re": [
+           -1.660620460660853e-23,
+           7.85604260848015e-23,
+           -1.0224076457243578e-07,
+           2.019494784674575e-06,
+           -2.140853001398171e-05
+          ]
+         }
+        },
+        "archived|mu2=1|raw": {
+         "graph": {
+          "orders": [
+           -4,
+           -3,
+           -2,
+           -1,
+           0
+          ],
+          "two_im": [
+           1.522269924432164e-23,
+           2.590165249561653e-22,
+           -1.2404009966523013e-08,
+           7.531444782379762e-07,
+           -1.308348839796658e-05
+          ],
+          "two_re": [
+           -3.7661177277738557e-23,
+           3.3067655731514294e-22,
+           -5.121609809018274e-08,
+           1.0115355861874354e-06,
+           -1.263523607487933e-05
+          ]
+         },
+         "longitudinal": {
+          "orders": [
+           -4,
+           -3,
+           -2,
+           -1,
+           0
+          ],
+          "two_im": [
+           2.1418861522118847e-23,
+           2.487065610421464e-22,
+           8.118965530266855e-11,
+           3.7073974324360463e-07,
+           -8.031811118458632e-06
+          ],
+          "two_re": [
+           -3.3998701349600226e-23,
+           2.404167313188008e-22,
+           5.1024666482253134e-08,
+           -1.125989140292579e-06,
+           1.1172790720242124e-05
+          ]
+         },
+         "metric": {
+          "orders": [
+           -4,
+           -3,
+           -2,
+           -1,
+           0
+          ],
+          "two_im": [
+           -6.196162277797206e-24,
+           1.0309963914018902e-23,
+           -1.2485199621825681e-08,
+           3.824047349943715e-07,
+           -5.0516772795079476e-06
+          ],
+          "two_re": [
+           -3.6624759281383304e-24,
+           9.025982599634216e-23,
+           -1.0224076457243588e-07,
+           2.1375247264800144e-06,
+           -2.3808026795121453e-05
+          ]
+         }
+        },
+        "archived|mu=mt|exp": {
+         "graph": {
+          "orders": [
+           -4,
+           -3,
+           -2,
+           -1,
+           0
+          ],
+          "two_im": [
+           -1.1608662271623266e-22,
+           -8.391156438431974e-22,
+           -1.2404009966524141e-08,
+           4.830530144622575e-07,
+           3.7532013332445735e-07
+          ],
+          "two_re": [
+           -2.946922109675255e-22,
+           -3.287742541196587e-21,
+           -5.121609809020478e-08,
+           -1.0367078170446349e-07,
+           -2.751072219194981e-06
+          ]
+         },
+         "longitudinal": {
+          "orders": [
+           -4,
+           -3,
+           -2,
+           -1,
+           0
+          ],
+          "two_im": [
+           -1.2092940946920504e-22,
+           -8.346910510483475e-22,
+           8.118965530191307e-11,
+           3.725076096758115e-07,
+           6.011907344071771e-08
+          ],
+          "two_re": [
+           -4.688911206077586e-23,
+           -6.402302523820756e-22,
+           5.102466648224929e-08,
+           -1.4951105330070578e-08,
+           -1.2489270086441268e-06
+          ]
+         },
+         "metric": {
+          "orders": [
+           -4,
+           -3,
+           -2,
+           -1,
+           0
+          ],
+          "two_im": [
+           4.84278675297237e-24,
+           -4.4245927948498845e-24,
+           -1.2485199621826054e-08,
+           1.10545404786446e-07,
+           3.152010598837388e-07
+          ],
+          "two_re": [
+           -2.478030989067496e-22,
+           -2.6475122888145115e-21,
+           -1.0224076457245407e-07,
+           -8.87196763743927e-08,
+           -1.5021452105508525e-06
+          ]
+         }
+        },
+        "archived|mu=mt|raw": {
+         "graph": {
+          "orders": [
+           -4,
+           -3,
+           -2,
+           -1,
+           0
+          ],
+          "two_im": [
+           -1.0912492901825186e-22,
+           -7.091200082652709e-22,
+           -1.2404009966523248e-08,
+           4.97372592182802e-07,
+           -1.9059688510165915e-07
+          ],
+          "two_re": [
+           -2.8106506477023403e-22,
+           -2.955406422459721e-21,
+           -5.121609809020118e-08,
+           -4.454531347886616e-08,
+           -2.665519567264628e-06
+          ]
+         },
+         "longitudinal": {
+          "orders": [
+           -4,
+           -3,
+           -2,
+           -1,
+           0
+          ],
+          "two_im": [
+           -1.1338245814630918e-22,
+           -6.994425705883384e-22,
+           8.118965530279777e-11,
+           3.724138817940745e-07,
+           -3.6986128055751517e-07
+          ],
+          "two_re": [
+           -4.620569454195466e-23,
+           -5.864944716900007e-22,
+           5.102466648225e-08,
+           -7.385557890993197e-08,
+           -1.19766639935283e-06
+          ]
+         },
+         "metric": {
+          "orders": [
+           -4,
+           -3,
+           -2,
+           -1,
+           0
+          ],
+          "two_im": [
+           4.257529128057317e-24,
+           -9.677437676932399e-24,
+           -1.2485199621826045e-08,
+           1.249587103887274e-07,
+           1.7926439545585433e-07
+          ],
+          "two_re": [
+           -2.348593702282794e-22,
+           -2.3689119507697202e-21,
+           -1.0224076457245118e-07,
+           2.931026543106581e-08,
+           -1.4678531679118013e-06
+          ]
+         }
+        }
+       }
+      },
+      "A-reduced": {
+       "ghost loop": {
+        "archived|mu2=1|exp": {
+         "graph": {
+          "orders": [
+           -4,
+           -3,
+           -2,
+           -1,
+           0
+          ],
+          "two_im": [
+           1.2107195092795066e-24,
+           8.088060959408555e-24,
+           4.742842099657358e-09,
+           1.4481026719421867e-07,
+           -4.104186095630847e-06
+          ],
+          "two_re": [
+           1.0119652936075252e-23,
+           -1.7532748002672777e-23,
+           7.660878657621812e-08,
+           -1.5192837575802818e-06,
+           1.4739414120896184e-05
+          ]
+         },
+         "longitudinal": {
+          "orders": [
+           -4,
+           -3,
+           -2,
+           -1,
+           0
+          ],
+          "two_im": [
+           -7.032574233875425e-25,
+           7.484611498650224e-24,
+           6.089224147273066e-11,
+           2.78125103358068e-07,
+           -5.7028225814202684e-06
+          ],
+          "two_re": [
+           -3.1225324893928194e-25,
+           1.4955055941132527e-24,
+           3.826849986155472e-08,
+           -8.003135000419796e-07,
+           7.4301856231913435e-06
+          ]
+         },
+         "metric": {
+          "orders": [
+           -4,
+           -3,
+           -2,
+           -1,
+           0
+          ],
+          "two_im": [
+           1.913976932667049e-24,
+           6.034494607583318e-25,
+           4.681949858184627e-09,
+           -1.3331483616384935e-07,
+           1.5986364857894215e-06
+          ],
+          "two_re": [
+           1.0431906185014534e-23,
+           -1.9028253596786027e-23,
+           3.83402867146634e-08,
+           -7.189702575383022e-07,
+           7.309228497704838e-06
+          ]
+         }
+        },
+        "archived|mu2=1|raw": {
+         "graph": {
+          "orders": [
+           -4,
+           -3,
+           -2,
+           -1,
+           0
+          ],
+          "two_im": [
+           1.4686381407871901e-24,
+           6.5414937519162984e-24,
+           4.7428420996573495e-09,
+           1.3933498168206527e-07,
+           -4.268199184389582e-06
+          ],
+          "two_re": [
+           8.37743608308931e-24,
+           -2.820955753961269e-23,
+           7.660878657621814e-08,
+           -1.6077233409420646e-06,
+           1.6544371602421573e-05
+          ]
+         },
+         "longitudinal": {
+          "orders": [
+           -4,
+           -3,
+           -2,
+           -1,
+           0
+          ],
+          "two_im": [
+           -6.648104012230032e-25,
+           8.274281677663193e-24,
+           6.089224147272156e-11,
+           2.7805480744676996e-07,
+           -6.023858338440358e-06
+          ],
+          "two_re": [
+           2.799428152501101e-24,
+           5.986927842741119e-26,
+           3.826849986155472e-08,
+           -8.444918552267227e-07,
+           8.37959303996637e-06
+          ]
+         },
+         "metric": {
+          "orders": [
+           -4,
+           -3,
+           -2,
+           -1,
+           0
+          ],
+          "two_im": [
+           2.133448542010193e-24,
+           -1.732787925746895e-24,
+           4.681949858184628e-09,
+           -1.387198257647047e-07,
+           1.7556591540507756e-06
+          ],
+          "two_re": [
+           5.578007930588209e-24,
+           -2.82694268180401e-23,
+           3.8340286714663426e-08,
+           -7.632314857153419e-07,
+           8.164778562455202e-06
+          ]
+         }
+        },
+        "archived|mu=mt|exp": {
+         "graph": {
+          "orders": [
+           -4,
+           -3,
+           -2,
+           -1,
+           0
+          ],
+          "two_im": [
+           -3.396143634097702e-24,
+           -1.4443767527665118e-23,
+           4.742842099657455e-09,
+           2.42608130334074e-07,
+           -1.0988366860396842e-07
+          ],
+          "two_re": [
+           4.123859366894922e-23,
+           5.119732598975154e-22,
+           7.660878657622211e-08,
+           6.039683634726979e-08,
+           -3.0178063757754875e-07
+          ]
+         },
+         "longitudinal": {
+          "orders": [
+           -4,
+           -3,
+           -2,
+           -1,
+           0
+          ],
+          "two_im": [
+           -1.3899862895693033e-24,
+           -1.4096832481205423e-23,
+           6.089224147268682e-11,
+           2.7938070727080647e-07,
+           4.508930578916647e-08
+          ],
+          "two_re": [
+           -5.589214787861823e-23,
+           -5.779745899554938e-22,
+           3.826849986155075e-08,
+           -1.1213329007798909e-08,
+           -9.366952568891894e-07
+          ]
+         },
+         "metric": {
+          "orders": [
+           -4,
+           -3,
+           -2,
+           -1,
+           0
+          ],
+          "two_im": [
+           -2.0061573445283983e-24,
+           -3.4693504645970083e-25,
+           4.6819498581847684e-09,
+           -3.67725769367325e-08,
+           -1.549729743931349e-07
+          ],
+          "two_re": [
+           9.713074154756743e-23,
+           1.0899478498530091e-21,
+           3.8340286714671367e-08,
+           7.16101653550687e-08,
+           6.349146193116372e-07
+          ]
+         }
+        },
+        "archived|mu=mt|raw": {
+         "graph": {
+          "orders": [
+           -4,
+           -3,
+           -2,
+           -1,
+           0
+          ],
+          "two_im": [
+           -3.1382250025900178e-24,
+           -1.067202759032769e-23,
+           4.74284209965747e-09,
+           2.3713284482192043e-07,
+           -3.86797674559146e-07
+          ],
+          "two_re": [
+           3.9496376815963274e-23,
+           4.65371770228261e-22,
+           7.660878657622154e-08,
+           -2.8042747014517235e-08,
+           -3.204559247640376e-07
+          ]
+         },
+         "longitudinal": {
+          "orders": [
+           -4,
+           -3,
+           -2,
+           -1,
+           0
+          ],
+          "two_im": [
+           -1.351539267404764e-24,
+           -1.2514380983992089e-23,
+           6.089224147270217e-11,
+           2.7931041135950846e-07,
+           -2.7739595972561283e-07
+          ],
+          "two_re": [
+           -5.2780466477177834e-23,
+           -5.152470546035251e-22,
+           3.8268499861551376e-08,
+           -5.539168419253783e-08,
+           -8.982497999089808e-07
+          ]
+         },
+         "metric": {
+          "orders": [
+           -4,
+           -3,
+           -2,
+           -1,
+           0
+          ],
+          "two_im": [
+           -1.786685735185254e-24,
+           1.8423533936643933e-24,
+           4.681949858184768e-09,
+           -4.2177566537588025e-08,
+           -1.0940171483353361e-07
+          ],
+          "two_re": [
+           9.22768432931411e-23,
+           9.80618824831786e-22,
+           3.8340286714670175e-08,
+           2.734893717802049e-08,
+           5.777938751449448e-07
+          ]
+         }
+        }
+       },
+       "gluon loop": {
+        "archived|mu2=1|exp": {
+         "graph": {
+          "orders": [
+           -4,
+           -3,
+           -2,
+           -1,
+           0
+          ],
+          "two_im": [
+           4.651595657352464e-23,
+           -9.088666477957599e-23,
+           8.82872326493079e-08,
+           -5.648784991315994e-06,
+           9.359217567719002e-05
+          ],
+          "two_re": [
+           1.6196774399169326e-22,
+           -4.9113954687007685e-22,
+           3.075119491015029e-07,
+           -5.470143832788147e-06,
+           6.881912269246851e-05
+          ]
+         },
+         "longitudinal": {
+          "orders": [
+           -4,
+           -3,
+           -2,
+           -1,
+           0
+          ],
+          "two_im": [
+           7.869047106885596e-24,
+           -7.93844813419797e-23,
+           -6.698146562000649e-10,
+           -3.05961970590464e-06,
+           6.161830441322482e-05
+          ],
+          "two_re": [
+           1.4216479966853098e-23,
+           -4.419854310967663e-24,
+           -4.2095349847710206e-07,
+           8.65037450101556e-06,
+           -7.868386185438313e-05
+          ]
+         },
+         "metric": {
+          "orders": [
+           -4,
+           -3,
+           -2,
+           -1,
+           0
+          ],
+          "two_im": [
+           3.864690946663905e-23,
+           -1.1502183437596278e-23,
+           8.895704730550795e-08,
+           -2.5891652854113534e-06,
+           3.197387126396521e-05
+          ],
+          "two_re": [
+           1.4775126402484018e-22,
+           -4.867196925591091e-22,
+           7.284654475786049e-07,
+           -1.4120518333803708e-05,
+           0.00014750298454685164
+          ]
+         }
+        },
+        "archived|mu2=1|raw": {
+         "graph": {
+          "orders": [
+           -4,
+           -3,
+           -2,
+           -1,
+           0
+          ],
+          "two_im": [
+           5.026299990723445e-23,
+           -1.4674899449309386e-22,
+           8.828723264930803e-08,
+           -5.750706538707967e-06,
+           0.0001001721407602322
+          ],
+          "two_re": [
+           3.5515181741748837e-23,
+           -6.051297851540056e-22,
+           3.075119491015035e-07,
+           -5.825145261119728e-06,
+           7.533894049706357e-05
+          ]
+         },
+         "longitudinal": {
+          "orders": [
+           -4,
+           -3,
+           -2,
+           -1,
+           0
+          ],
+          "two_im": [
+           7.446129863075663e-24,
+           -8.822464139978053e-23,
+           -6.698146561999681e-10,
+           -3.0588464508803616e-06,
+           6.5149978924091e-05
+          ],
+          "two_re": [
+           -2.001201544899113e-23,
+           -1.074580444184929e-24,
+           -4.2095349847710206e-07,
+           9.136336408047734e-06,
+           -8.895063001816944e-05
+          ]
+         },
+         "metric": {
+          "orders": [
+           -4,
+           -3,
+           -2,
+           -1,
+           0
+          ],
+          "two_im": [
+           4.281687004415879e-23,
+           -5.852435309331332e-23,
+           8.8957047305508e-08,
+           -2.691860087827605e-06,
+           3.50221618361412e-05
+          ],
+          "two_re": [
+           5.552719719073996e-23,
+           -6.040552047098207e-22,
+           7.284654475786056e-07,
+           -1.4961481669167462e-05,
+           0.000164289570515233
+          ]
+         }
+        },
+        "archived|mu=mt|exp": {
+         "graph": {
+          "orders": [
+           -4,
+           -3,
+           -2,
+           -1,
+           0
+          ],
+          "two_im": [
+           -2.0412577165189508e-23,
+           1.7824044015276613e-22,
+           8.828723264931117e-08,
+           -3.8282937090408975e-06,
+           -4.116964351958706e-06
+          ],
+          "two_re": [
+           2.4206244568066676e-21,
+           2.61355110238898e-20,
+           3.075119491016872e-07,
+           8.707823208098359e-07,
+           2.1399482925026414e-05
+          ]
+         },
+         "longitudinal": {
+          "orders": [
+           -4,
+           -3,
+           -2,
+           -1,
+           0
+          ],
+          "two_im": [
+           1.5423064634884967e-23,
+           1.607583179011596e-22,
+           -6.698146561994936e-10,
+           -3.073431348944763e-06,
+           -1.6137487617299455e-06
+          ],
+          "two_re": [
+           6.255953208933217e-22,
+           6.592070775253428e-21,
+           -4.209534984770558e-07,
+           -2.972738036041391e-08,
+           1.019542714236608e-05
+          ]
+         },
+         "metric": {
+          "orders": [
+           -4,
+           -3,
+           -2,
+           -1,
+           0
+          ],
+          "two_im": [
+           -3.583564180007447e-23,
+           1.7482122251606577e-23,
+           8.895704730551065e-08,
+           -7.548623600961344e-07,
+           -2.5032155902287608e-06
+          ],
+          "two_re": [
+           1.7950291359133458e-21,
+           1.9543440248636373e-20,
+           7.28465447578743e-07,
+           9.005097011702507e-07,
+           1.120405578266032e-05
+          ]
+         }
+        },
+        "archived|mu=mt|raw": {
+         "graph": {
+          "orders": [
+           -4,
+           -3,
+           -2,
+           -1,
+           0
+          ],
+          "two_im": [
+           -1.6665533831479692e-23,
+           1.996425066450013e-22,
+           8.828723264931094e-08,
+           -3.930215256432874e-06,
+           3.6136855919175685e-07
+          ],
+          "two_re": [
+           2.2941718945567228e-21,
+           2.3414056713062255e-20,
+           3.075119491016586e-07,
+           5.157808924780594e-07,
+           2.0599136917940456e-05
+          ]
+         },
+         "longitudinal": {
+          "orders": [
+           -4,
+           -3,
+           -2,
+           -1,
+           0
+          ],
+          "two_im": [
+           1.5000147391075035e-23,
+           1.431975633431548e-22,
+           -6.69814656199669e-10,
+           -3.072658093920485e-06,
+           1.9338703425778167e-06
+          ],
+          "two_re": [
+           5.913668254774775e-22,
+           5.88962116077601e-21,
+           -4.20953498477063e-07,
+           4.5623452667171074e-07,
+           9.949240536322735e-06
+          ]
+         },
+         "metric": {
+          "orders": [
+           -4,
+           -3,
+           -2,
+           -1,
+           0
+          ],
+          "two_im": [
+           -3.166568122255472e-23,
+           5.64449433018465e-23,
+           8.895704730551061e-08,
+           -8.575571625123894e-07,
+           -1.5725017833860734e-06
+          ],
+          "two_re": [
+           1.7028050690792457e-21,
+           1.752443555228625e-20,
+           7.284654475787216e-07,
+           5.954636580634611e-08,
+           1.0649896381617721e-05
+          ]
+         }
+        }
+       },
+       "light-quark loop": {
+        "archived|mu2=1|exp": {
+         "graph": {
+          "orders": [
+           -4,
+           -3,
+           -2,
+           -1,
+           0
+          ],
+          "two_im": [
+           -6.548581217398879e-24,
+           1.3474221923290212e-23,
+           -1.2404009966528699e-08,
+           7.388249005361812e-07,
+           -1.2222300300435749e-05
+          ],
+          "two_re": [
+           -1.7022542271860905e-23,
+           8.055443354361917e-23,
+           -5.121609809036282e-08,
+           9.524101179519357e-07,
+           -1.1501615849726588e-05
+          ]
+         },
+         "longitudinal": {
+          "orders": [
+           -4,
+           -3,
+           -2,
+           -1,
+           0
+          ],
+          "two_im": [
+           -9.376765645167234e-25,
+           9.979481998200298e-24,
+           8.118965529697422e-11,
+           3.7083347114409066e-07,
+           -7.6037634418936915e-06
+          ],
+          "two_re": [
+           -4.163376652523764e-25,
+           1.99400745881767e-24,
+           5.1024666482072955e-08,
+           -1.0670846667226394e-06,
+           9.906914164255125e-06
+          ]
+         },
+         "metric": {
+          "orders": [
+           -4,
+           -3,
+           -2,
+           -1,
+           0
+          ],
+          "two_im": [
+           -5.6109046528821555e-24,
+           3.494739925089914e-24,
+           -1.2485199621825673e-08,
+           3.679914293920906e-07,
+           -4.618536858542056e-06
+          ],
+          "two_re": [
+           -1.660620460660853e-23,
+           7.85604260848015e-23,
+           -1.0224076457243578e-07,
+           2.019494784674575e-06,
+           -2.140853001398171e-05
+          ]
+         }
+        },
+        "archived|mu2=1|raw": {
+         "graph": {
+          "orders": [
+           -4,
+           -3,
+           -2,
+           -1,
+           0
+          ],
+          "two_im": [
+           -7.082576146094544e-24,
+           2.1342339484236493e-23,
+           -1.2404009966528718e-08,
+           7.531444782567315e-07,
+           -1.3083488397428426e-05
+          ],
+          "two_re": [
+           7.009494186313749e-26,
+           9.033965170091205e-23,
+           -5.121609809036292e-08,
+           1.0115355861777176e-06,
+           -1.2635236075166294e-05
+          ]
+         },
+         "longitudinal": {
+          "orders": [
+           -4,
+           -3,
+           -2,
+           -1,
+           0
+          ],
+          "two_im": [
+           -8.864138682973376e-25,
+           1.1032375570217591e-23,
+           8.118965529696209e-11,
+           3.7073974326235995e-07,
+           -8.031811117920478e-06
+          ],
+          "two_re": [
+           3.732570870001468e-24,
+           7.982570456988132e-26,
+           5.1024666482072955e-08,
+           -1.1259891403022968e-06,
+           1.1172790719955159e-05
+          ]
+         },
+         "metric": {
+          "orders": [
+           -4,
+           -3,
+           -2,
+           -1,
+           0
+          ],
+          "two_im": [
+           -6.196162277797206e-24,
+           1.0309963914018902e-23,
+           -1.2485199621825681e-08,
+           3.824047349943715e-07,
+           -5.0516772795079476e-06
+          ],
+          "two_re": [
+           -3.6624759281383304e-24,
+           9.025982599634216e-23,
+           -1.0224076457243588e-07,
+           2.1375247264800144e-06,
+           -2.3808026795121453e-05
+          ]
+         }
+        },
+        "archived|mu=mt|exp": {
+         "graph": {
+          "orders": [
+           -4,
+           -3,
+           -2,
+           -1,
+           0
+          ],
+          "two_im": [
+           2.9894717002132973e-24,
+           -2.3220369436457115e-23,
+           -1.2404009966529137e-08,
+           4.830530144808547e-07,
+           3.753201342692938e-07
+          ],
+          "two_re": [
+           -3.2232596274490723e-22,
+           -3.4181450754218366e-21,
+           -5.1216098090386414e-08,
+           -1.0367078171812465e-07,
+           -2.7510722197364434e-06
+          ]
+         },
+         "longitudinal": {
+          "orders": [
+           -4,
+           -3,
+           -2,
+           -1,
+           0
+          ],
+          "two_im": [
+           -1.8533150527590714e-24,
+           -1.879577664160723e-23,
+           8.118965529691576e-11,
+           3.725076096944086e-07,
+           6.011907438555417e-08
+          ],
+          "two_re": [
+           -7.452286383815762e-23,
+           -7.706327866073251e-22,
+           5.1024666482067654e-08,
+           -1.495110534373195e-08,
+           -1.2489270091855875e-06
+          ]
+         },
+         "metric": {
+          "orders": [
+           -4,
+           -3,
+           -2,
+           -1,
+           0
+          ],
+          "two_im": [
+           4.84278675297237e-24,
+           -4.4245927948498845e-24,
+           -1.2485199621826054e-08,
+           1.10545404786446e-07,
+           3.152010598837388e-07
+          ],
+          "two_re": [
+           -2.478030989067496e-22,
+           -2.6475122888145115e-21,
+           -1.0224076457245407e-07,
+           -8.87196763743927e-08,
+           -1.5021452105508525e-06
+          ]
+         }
+        },
+        "archived|mu=mt|raw": {
+         "graph": {
+          "orders": [
+           -4,
+           -3,
+           -2,
+           -1,
+           0
+          ],
+          "two_im": [
+           2.4554767715176313e-24,
+           -2.6363278988921875e-23,
+           -1.2404009966529109e-08,
+           4.973725922014054e-07,
+           -1.9059688417829668e-07
+          ],
+          "two_re": [
+           -3.052333255311832e-22,
+           -3.0559080235744202e-21,
+           -5.121609809038268e-08,
+           -4.454531349231789e-08,
+           -2.6655195677904406e-06
+          ]
+         },
+         "longitudinal": {
+          "orders": [
+           -4,
+           -3,
+           -2,
+           -1,
+           0
+          ],
+          "two_im": [
+           -1.8020523565396853e-24,
+           -1.6685841311989452e-23,
+           8.118965529693624e-11,
+           3.7241388181267796e-07,
+           -3.69861279634151e-07
+          ],
+          "two_re": [
+           -7.037395530290377e-23,
+           -6.869960728047002e-22,
+           5.10246664820685e-08,
+           -7.38555789233837e-08,
+           -1.1976663998786393e-06
+          ]
+         },
+         "metric": {
+          "orders": [
+           -4,
+           -3,
+           -2,
+           -1,
+           0
+          ],
+          "two_im": [
+           4.257529128057317e-24,
+           -9.677437676932399e-24,
+           -1.2485199621826045e-08,
+           1.249587103887274e-07,
+           1.7926439545585433e-07
+          ],
+          "two_re": [
+           -2.348593702282794e-22,
+           -2.3689119507697202e-21,
+           -1.0224076457245118e-07,
+           2.931026543106581e-08,
+           -1.4678531679118013e-06
+          ]
+         }
+        }
+       }
+      },
+      "B-reduced": {
+       "ghost loop": {
+        "archived|mu2=1|exp": {
+         "graph": {
+          "orders": [
+           -4,
+           -3,
+           -2,
+           -1,
+           0
+          ],
+          "two_im": [
+           -1.1226702423968258e-23,
+           -6.676066447499254e-23,
+           4.742842099657173e-09,
+           1.4481026718982747e-07,
+           -4.104186095492464e-06
+          ],
+          "two_re": [
+           -3.807046697565079e-24,
+           -4.399680109300883e-23,
+           7.66087865762219e-08,
+           -1.5192837575822143e-06,
+           1.473941412088712e-05
+          ]
+         },
+         "longitudinal": {
+          "orders": [
+           -4,
+           -3,
+           -2,
+           -1,
+           0
+          ],
+          "two_im": [
+           4.7018028041219136e-26,
+           1.8327604955711832e-24,
+           6.089224147299983e-11,
+           2.781251033550572e-07,
+           -5.702822581482391e-06
+          ],
+          "two_re": [
+           -1.6253588870710376e-24,
+           -1.1394888620620996e-23,
+           3.826849986155888e-08,
+           -8.00313500040721e-07,
+           7.430185623244056e-06
+          ]
+         },
+         "metric": {
+          "orders": [
+           -4,
+           -3,
+           -2,
+           -1,
+           0
+          ],
+          "two_im": [
+           -1.1273720452009477e-23,
+           -6.859342497056372e-23,
+           4.681949858184173e-09,
+           -1.3331483616522972e-07,
+           1.598636485989927e-06
+          ],
+          "two_re": [
+           -2.1816878104940414e-24,
+           -3.260191247238783e-23,
+           3.834028671466303e-08,
+           -7.189702575414933e-07,
+           7.309228497643064e-06
+          ]
+         }
+        },
+        "archived|mu2=1|raw": {
+         "graph": {
+          "orders": [
+           -4,
+           -3,
+           -2,
+           -1,
+           0
+          ],
+          "two_im": [
+           -1.0626226186113077e-23,
+           -5.414681175727871e-23,
+           4.742842099657243e-09,
+           1.3933498167767422e-07,
+           -4.2681991842461305e-06
+          ],
+          "two_re": [
+           -3.7802410048208784e-24,
+           -3.9617299777076896e-23,
+           7.660878657622195e-08,
+           -1.6077233409440015e-06,
+           1.6544371602414743e-05
+          ]
+         },
+         "longitudinal": {
+          "orders": [
+           -4,
+           -3,
+           -2,
+           -1,
+           0
+          ],
+          "two_im": [
+           8.808817871001242e-26,
+           1.754775076608947e-24,
+           6.089224147299775e-11,
+           2.780548074437588e-07,
+           -6.023858338499004e-06
+          ],
+          "two_re": [
+           1.3298921502835454e-24,
+           -1.1224340591689917e-23,
+           3.826849986155889e-08,
+           -8.444918552254689e-07,
+           8.379593040017632e-06
+          ]
+         },
+         "metric": {
+          "orders": [
+           -4,
+           -3,
+           -2,
+           -1,
+           0
+          ],
+          "two_im": [
+           -1.0714314364823089e-23,
+           -5.590158683388766e-23,
+           4.681949858184245e-09,
+           -1.387198257660846e-07,
+           1.755659154252874e-06
+          ],
+          "two_re": [
+           -5.110133155104424e-24,
+           -2.839295918538698e-23,
+           3.834028671466306e-08,
+           -7.632314857185326e-07,
+           8.16477856239711e-06
+          ]
+         }
+        },
+        "archived|mu=mt|exp": {
+         "graph": {
+          "orders": [
+           -4,
+           -3,
+           -2,
+           -1,
+           0
+          ],
+          "two_im": [
+           -2.1952224006019723e-23,
+           -4.088370016106577e-22,
+           4.7428420996526495e-09,
+           2.4260813032964264e-07,
+           -1.0988366855638465e-07
+          ],
+          "two_re": [
+           -4.285841723787423e-24,
+           -1.2743487235988864e-22,
+           7.660878657622015e-08,
+           6.039683634537794e-08,
+           -3.0178063762584657e-07
+          ]
+         },
+         "longitudinal": {
+          "orders": [
+           -4,
+           -3,
+           -2,
+           -1,
+           0
+          ],
+          "two_im": [
+           -6.865643514208714e-25,
+           -4.760993048321656e-24,
+           6.089224147299563e-11,
+           2.793807072678011e-07,
+           4.508930566501431e-08
+          ],
+          "two_re": [
+           -5.441114254229531e-23,
+           -5.891339301566327e-22,
+           3.826849986155456e-08,
+           -1.1213329006458055e-08,
+           -9.366952568096631e-07
+          ]
+         },
+         "metric": {
+          "orders": [
+           -4,
+           -3,
+           -2,
+           -1,
+           0
+          ],
+          "two_im": [
+           -2.1265659654598852e-23,
+           -4.04076008562336e-22,
+           4.681949858179654e-09,
+           -3.677257693815845e-08,
+           -1.549729742213996e-07
+          ],
+          "two_re": [
+           5.012530081850788e-23,
+           4.6169905779674395e-22,
+           3.8340286714665596e-08,
+           7.161016535183621e-08,
+           6.349146191838183e-07
+          ]
+         }
+        },
+        "archived|mu=mt|raw": {
+         "graph": {
+          "orders": [
+           -4,
+           -3,
+           -2,
+           -1,
+           0
+          ],
+          "two_im": [
+           -2.1351747768164543e-23,
+           -3.838412707501447e-22,
+           4.742842099653107e-09,
+           2.3713284481749437e-07,
+           -3.8679767450644955e-07
+          ],
+          "two_re": [
+           -4.259036031043222e-24,
+           -1.2250263506513175e-22,
+           7.66087865762203e-08,
+           -2.804274701640739e-08,
+           -3.204559248101501e-07
+          ]
+         },
+         "longitudinal": {
+          "orders": [
+           -4,
+           -3,
+           -2,
+           -1,
+           0
+          ],
+          "two_im": [
+           -6.45494200752078e-25,
+           -3.992107985441374e-24,
+           6.089224147300067e-11,
+           2.793104113565027e-07,
+           -2.773959598462947e-07
+          ],
+          "two_re": [
+           -5.145589150494071e-23,
+           -5.28025819707904e-22,
+           3.82684998615552e-08,
+           -5.539168419120132e-08,
+           -8.982497998309995e-07
+          ]
+         },
+         "metric": {
+          "orders": [
+           -4,
+           -3,
+           -2,
+           -1,
+           0
+          ],
+          "two_im": [
+           -2.0706253567412464e-23,
+           -3.798491627647033e-22,
+           4.6819498581801064e-09,
+           -4.217756653900834e-08,
+           -1.0940171466015507e-07
+          ],
+          "two_re": [
+           4.7196855473897494e-23,
+           4.055231846427723e-22,
+           3.83402867146651e-08,
+           2.734893717479414e-08,
+           5.777938750208511e-07
+          ]
+         }
+        }
+       },
+       "gluon loop": {
+        "archived|mu2=1|exp": {
+         "graph": {
+          "orders": [
+           -4,
+           -3,
+           -2,
+           -1,
+           0
+          ],
+          "two_im": [
+           -2.087607082655884e-22,
+           -1.1881965622277344e-21,
+           8.828723264929715e-08,
+           -5.648784991309098e-06,
+           9.359217568171159e-05
+          ],
+          "two_re": [
+           -4.377383711894184e-23,
+           -4.511711956893385e-22,
+           3.075119491014503e-07,
+           -5.470143832862634e-06,
+           6.881912269074815e-05
+          ]
+         },
+         "longitudinal": {
+          "orders": [
+           -4,
+           -3,
+           -2,
+           -1,
+           0
+          ],
+          "two_im": [
+           -3.7489395614238927e-25,
+           -2.0206133211136888e-23,
+           -6.698146562030059e-10,
+           -3.059619705871522e-06,
+           6.161830441392021e-05
+          ],
+          "two_re": [
+           2.8118624942768144e-23,
+           1.4208488756010188e-22,
+           -4.2095349847714775e-07,
+           8.650374501001699e-06,
+           -7.868386185496801e-05
+          ]
+         },
+         "metric": {
+          "orders": [
+           -4,
+           -3,
+           -2,
+           -1,
+           0
+          ],
+          "two_im": [
+           -2.08385814309446e-22,
+           -1.1679904290165974e-21,
+           8.895704730550015e-08,
+           -2.589165285437576e-06,
+           3.197387126779138e-05
+          ],
+          "two_re": [
+           -7.189246206170999e-23,
+           -5.932560832494405e-22,
+           7.284654475785981e-07,
+           -1.4120518333864332e-05,
+           0.00014750298454571618
+          ]
+         }
+        },
+        "archived|mu2=1|raw": {
+         "graph": {
+          "orders": [
+           -4,
+           -3,
+           -2,
+           -1,
+           0
+          ],
+          "two_im": [
+           -1.9858376426640376e-22,
+           -9.530709516712163e-22,
+           8.828723264929838e-08,
+           -5.750706538701059e-06,
+           0.0001001721407647458
+          ],
+          "two_re": [
+           -1.3192206007743956e-22,
+           -3.4975677156865787e-22,
+           3.075119491014508e-07,
+           -5.825145261194154e-06,
+           7.533894049542918e-05
+          ]
+         },
+         "longitudinal": {
+          "orders": [
+           -4,
+           -3,
+           -2,
+           -1,
+           0
+          ],
+          "two_im": [
+           -8.266656134991156e-25,
+           -1.9512574205227467e-23,
+           -6.69814656202983e-10,
+           -3.05884645084724e-06,
+           6.514997892474816e-05
+          ],
+          "two_re": [
+           -4.389136468132286e-24,
+           1.2838785509244169e-22,
+           -4.209534984771479e-07,
+           9.136336408033925e-06,
+           -8.895063001873836e-05
+          ]
+         },
+         "metric": {
+          "orders": [
+           -4,
+           -3,
+           -2,
+           -1,
+           0
+          ],
+          "two_im": [
+           -1.9775709865290463e-22,
+           -9.335583774659888e-22,
+           8.895704730550136e-08,
+           -2.691860087853819e-06,
+           3.502216183999764e-05
+          ],
+          "two_re": [
+           -1.2753292360930727e-22,
+           -4.781446266610996e-22,
+           7.284654475785987e-07,
+           -1.4961481669228079e-05,
+           0.00016428957051416754
+          ]
+         }
+        },
+        "archived|mu=mt|exp": {
+         "graph": {
+          "orders": [
+           -4,
+           -3,
+           -2,
+           -1,
+           0
+          ],
+          "two_im": [
+           -3.9053814694070357e-22,
+           -7.366996761539667e-21,
+           8.828723264921539e-08,
+           -3.828293709034871e-06,
+           -4.116964347300933e-06
+          ],
+          "two_re": [
+           1.5307025670395623e-21,
+           1.4879135967393177e-20,
+           3.0751194910154327e-07,
+           8.707823207337232e-07,
+           2.139948292175646e-05
+          ]
+         },
+         "longitudinal": {
+          "orders": [
+           -4,
+           -3,
+           -2,
+           -1,
+           0
+          ],
+          "two_im": [
+           7.694512217940608e-24,
+           5.52594852895328e-23,
+           -6.698146562029304e-10,
+           -3.073431348911705e-06,
+           -1.6137487603522363e-06
+          ],
+          "two_re": [
+           6.087622451502354e-22,
+           6.70835747907713e-21,
+           -4.209534984770977e-07,
+           -2.9727380375176e-08,
+           1.0195427141485925e-05
+          ]
+         },
+         "metric": {
+          "orders": [
+           -4,
+           -3,
+           -2,
+           -1,
+           0
+          ],
+          "two_im": [
+           -3.982326591586442e-22,
+           -7.4222562468292e-21,
+           8.895704730541831e-08,
+           -7.548623601231666e-07,
+           -2.5032155869486833e-06
+          ],
+          "two_re": [
+           9.219403218893267e-22,
+           8.170778488316044e-21,
+           7.284654475786409e-07,
+           9.005097011088984e-07,
+           1.1204055780270522e-05
+          ]
+         }
+        },
+        "archived|mu=mt|raw": {
+         "graph": {
+          "orders": [
+           -4,
+           -3,
+           -2,
+           -1,
+           0
+          ],
+          "two_im": [
+           -3.8036120294151894e-22,
+           -6.922021580725241e-21,
+           8.828723264922363e-08,
+           -3.930215256426742e-06,
+           3.613685638424963e-07
+          ],
+          "two_re": [
+           1.4425543440810645e-21,
+           1.3162925502517606e-20,
+           3.075119491015271e-07,
+           5.15780892402106e-07,
+           2.059913691475827e-05
+          ]
+         },
+         "longitudinal": {
+          "orders": [
+           -4,
+           -3,
+           -2,
+           -1,
+           0
+          ],
+          "two_im": [
+           7.242740560583882e-24,
+           4.66374689951745e-23,
+           -6.698146562029893e-10,
+           -3.072658093887423e-06,
+           1.9338703439173485e-06
+          ],
+          "two_re": [
+           5.762544837393349e-22,
+           6.024347259991697e-21,
+           -4.20953498477105e-07,
+           4.562345266569978e-07,
+           9.949240535459601e-06
+          ]
+         },
+         "metric": {
+          "orders": [
+           -4,
+           -3,
+           -2,
+           -1,
+           0
+          ],
+          "two_im": [
+           -3.876039435021028e-22,
+           -6.968659049720415e-21,
+           8.895704730542661e-08,
+           -8.575571625393195e-07,
+           -1.5725017800748454e-06
+          ],
+          "two_re": [
+           8.662998603417294e-22,
+           7.138578242525907e-21,
+           7.284654475786321e-07,
+           5.9546365745107325e-08,
+           1.0649896379298694e-05
+          ]
+         }
+        }
+       },
+       "light-quark loop": {
+        "archived|mu2=1|exp": {
+         "graph": {
+          "orders": [
+           -4,
+           -3,
+           -2,
+           -1,
+           0
+          ],
+          "two_im": [
+           2.8833750958583765e-23,
+           1.5529622604357292e-22,
+           -1.2404009966527316e-08,
+           7.388249005358467e-07,
+           -1.222230030105694e-05
+          ],
+          "two_re": [
+           1.0415220903516769e-23,
+           6.592741427088877e-23,
+           -5.1216098090356325e-08,
+           9.52410117962122e-07,
+           -1.1501615849500078e-05
+          ]
+         },
+         "longitudinal": {
+          "orders": [
+           -4,
+           -3,
+           -2,
+           -1,
+           0
+          ],
+          "two_im": [
+           6.269070405495873e-26,
+           2.443680660761578e-24,
+           8.118965529733309e-11,
+           3.708334711400762e-07,
+           -7.60376344197652e-06
+          ],
+          "two_re": [
+           -2.167145182761384e-24,
+           -1.5193184827494663e-23,
+           5.10246664820785e-08,
+           -1.0670846667209614e-06,
+           9.906914164325408e-06
+          ]
+         },
+         "metric": {
+          "orders": [
+           -4,
+           -3,
+           -2,
+           -1,
+           0
+          ],
+          "two_im": [
+           2.8771060254528805e-23,
+           1.5285254538281134e-22,
+           -1.2485199621824649e-08,
+           3.679914293957704e-07,
+           -4.618536859080418e-06
+          ],
+          "two_re": [
+           1.2582366086278153e-23,
+           8.112059909838344e-23,
+           -1.0224076457243483e-07,
+           2.0194947846830834e-06,
+           -2.1408530013825484e-05
+          ]
+         }
+        },
+        "archived|mu2=1|raw": {
+         "graph": {
+          "orders": [
+           -4,
+           -3,
+           -2,
+           -1,
+           0
+          ],
+          "two_im": [
+           2.739676159364512e-23,
+           1.2283909335298413e-22,
+           -1.2404009966527476e-08,
+           7.531444782563954e-07,
+           -1.308348839804923e-05
+          ],
+          "two_re": [
+           2.2164743205617233e-23,
+           4.7121748625166916e-23,
+           -5.121609809035639e-08,
+           1.0115355861878964e-06,
+           -1.2635236074951539e-05
+          ]
+         },
+         "longitudinal": {
+          "orders": [
+           -4,
+           -3,
+           -2,
+           -1,
+           0
+          ],
+          "two_im": [
+           1.174509049466831e-25,
+           2.3397001021452635e-24,
+           8.118965529733032e-11,
+           3.7073974325834507e-07,
+           -8.031811117998672e-06
+          ],
+          "two_re": [
+           1.7731895337113937e-24,
+           -1.4965787455586557e-23,
+           5.102466648207852e-08,
+           -1.1259891403006252e-06,
+           1.117279072002351e-05
+          ]
+         },
+         "metric": {
+          "orders": [
+           -4,
+           -3,
+           -2,
+           -1,
+           0
+          ],
+          "two_im": [
+           2.7279310688698437e-23,
+           1.2049939325083887e-22,
+           -1.2485199621824806e-08,
+           3.824047349980503e-07,
+           -5.051677280050557e-06
+          ],
+          "two_re": [
+           2.039155367190584e-23,
+           6.208753608075348e-23,
+           -1.0224076457243491e-07,
+           2.1375247264885216e-06,
+           -2.380802679497505e-05
+          ]
+         }
+        },
+        "archived|mu=mt|exp": {
+         "graph": {
+          "orders": [
+           -4,
+           -3,
+           -2,
+           -1,
+           0
+          ],
+          "two_im": [
+           5.450081232620598e-23,
+           1.0144796063562035e-21,
+           -1.2404009966516165e-08,
+           4.830530144806365e-07,
+           3.7532013364199645e-07
+          ],
+          "two_re": [
+           -1.9945112698078737e-22,
+           -1.88304192548414e-21,
+           -5.121609809036762e-08,
+           -1.0367078170773261e-07,
+           -2.7510722192981784e-06
+          ]
+         },
+         "longitudinal": {
+          "orders": [
+           -4,
+           -3,
+           -2,
+           -1,
+           0
+          ],
+          "two_im": [
+           -9.154191352278285e-25,
+           -6.347990731095542e-24,
+           8.118965529732749e-11,
+           3.725076096904014e-07,
+           6.011907422001852e-08
+          ],
+          "two_re": [
+           -7.254819005639373e-23,
+           -7.855119068755103e-22,
+           5.102466648207274e-08,
+           -1.4951105341944286e-08,
+           -1.248927009079556e-06
+          ]
+         },
+         "metric": {
+          "orders": [
+           -4,
+           -3,
+           -2,
+           -1,
+           0
+          ],
+          "two_im": [
+           5.54162314614338e-23,
+           1.0208275970872991e-21,
+           -1.2485199621813492e-08,
+           1.1054540479023494e-07,
+           3.152010594219754e-07
+          ],
+          "two_re": [
+           -1.2690293692439363e-22,
+           -1.0975300186086299e-21,
+           -1.0224076457244036e-07,
+           -8.871967636578811e-08,
+           -1.5021452102186292e-06
+          ]
+         }
+        },
+        "archived|mu=mt|raw": {
+         "graph": {
+          "orders": [
+           -4,
+           -3,
+           -2,
+           -1,
+           0
+          ],
+          "two_im": [
+           5.306382296126733e-23,
+           9.523916138788538e-22,
+           -1.24040099665173e-08,
+           4.973725922011729e-07,
+           -1.9059688480533314e-07
+          ],
+          "two_re": [
+           -1.877016046786869e-22,
+           -1.6595713040608717e-21,
+           -5.121609809036558e-08,
+           -4.45453134819464e-08,
+           -2.665519567364161e-06
+          ]
+         },
+         "longitudinal": {
+          "orders": [
+           -4,
+           -3,
+           -2,
+           -1,
+           0
+          ],
+          "two_im": [
+           -8.606589343361041e-25,
+           -5.322810647255166e-24,
+           8.118965529733423e-11,
+           3.724138818086703e-07,
+           -3.6986127979506016e-07
+          ],
+          "two_re": [
+           -6.860785533992096e-23,
+           -7.040344262772054e-22,
+           5.10246664820736e-08,
+           -7.385557892160197e-08,
+           -1.197666399774671e-06
+          ]
+         },
+         "metric": {
+          "orders": [
+           -4,
+           -3,
+           -2,
+           -1,
+           0
+          ],
+          "two_im": [
+           5.392448189560344e-23,
+           9.577144245261089e-22,
+           -1.2485199621814633e-08,
+           1.2495871039250248e-07,
+           1.7926439498972532e-07
+          ],
+          "two_re": [
+           -1.1909374933876594e-22,
+           -9.555368777836664e-22,
+           -1.0224076457243919e-07,
+           2.9310265439655572e-08,
+           -1.4678531675894883e-06
+          ]
+         }
+        }
+       }
+      }
+     }
+    },
+    "authors1tev": {
+     "agreement_max_relative_to_max_coeff": {
+      "A-direct vs A-reduced": 4.9753030291423414e-11,
+      "A-direct vs B-reduced": 5.285158694384176e-10,
+      "A-reduced vs B-reduced": 5.31604547851882e-10
+     },
+     "values": {
+      "A-direct": {
+       "ghost loop": {
+        "authors1tev|mu2=1|exp": {
+         "graph": {
+          "orders": [
+           -4,
+           -3,
+           -2,
+           -1,
+           0
+          ],
+          "two_im": [
+           4.2550533358942755e-25,
+           -2.523755135788218e-24,
+           -2.8526010532855107e-09,
+           7.225206133545473e-08,
+           -8.781391188073664e-07
+          ],
+          "two_re": [
+           -4.725152415726689e-25,
+           -5.224480699266648e-24,
+           2.4084279172215255e-09,
+           -3.9079859028598844e-08,
+           2.6878090142872524e-07
+          ]
+         },
+         "longitudinal": {
+          "orders": [
+           -4,
+           -3,
+           -2,
+           -1,
+           0
+          ],
+          "two_im": [
+           6.74152132322522e-26,
+           -7.096475225347042e-25,
+           -2.1587062975628208e-10,
+           9.157133713808985e-09,
+           -1.4925628282346194e-07
+          ],
+          "two_re": [
+           -1.1273633493865506e-25,
+           -4.925351547142037e-25,
+           7.449682925250717e-10,
+           -1.5647936071293964e-08,
+           1.5435590285612052e-07
+          ]
+         },
+         "metric": {
+          "orders": [
+           -4,
+           -3,
+           -2,
+           -1,
+           0
+          ],
+          "two_im": [
+           3.580901203571753e-25,
+           -1.814107613253514e-24,
+           -2.6367304235292286e-09,
+           6.309492762164575e-08,
+           -7.288828359839045e-07
+          ],
+          "two_re": [
+           -3.5977890663401385e-25,
+           -4.731945544552445e-24,
+           1.6634596246964535e-09,
+           -2.3431922957304884e-08,
+           1.1442499857260475e-07
+          ]
+         }
+        },
+        "authors1tev|mu2=1|raw": {
+         "graph": {
+          "orders": [
+           -4,
+           -3,
+           -2,
+           -1,
+           0
+          ],
+          "two_im": [
+           5.23704069821926e-25,
+           -3.07165367270909e-24,
+           -2.8526010532855074e-09,
+           7.554519336279675e-08,
+           -9.634500094486388e-07
+          ],
+          "two_re": [
+           2.557726933157426e-25,
+           -5.099373505162074e-24,
+           2.4084279172215313e-09,
+           -4.186022367181172e-08,
+           3.155007850818278e-07
+          ]
+         },
+         "longitudinal": {
+          "orders": [
+           -4,
+           -3,
+           -2,
+           -1,
+           0
+          ],
+          "two_im": [
+           5.524031290779211e-26,
+           -7.804462136094772e-25,
+           -2.1587062975628123e-10,
+           9.406341531983954e-09,
+           -1.5997141153034547e-07
+          ],
+          "two_re": [
+           8.224994943845802e-26,
+           -4.74937935437263e-25,
+           7.449682925250722e-10,
+           -1.6507950807894803e-08,
+           1.7291678448158995e-07
+          ]
+         },
+         "metric": {
+          "orders": [
+           -4,
+           -3,
+           -2,
+           -1,
+           0
+          ],
+          "two_im": [
+           4.684637569141339e-25,
+           -2.2912074590996127e-24,
+           -2.636730423529226e-09,
+           6.613885183081279e-08,
+           -8.034785979182934e-07
+          ],
+          "two_re": [
+           1.735227438772846e-25,
+           -4.624435569724811e-24,
+           1.6634596246964589e-09,
+           -2.5352272863916923e-08,
+           1.4258400060023788e-07
+          ]
+         }
+        },
+        "authors1tev|mu=mt|exp": {
+         "graph": {
+          "orders": [
+           -4,
+           -3,
+           -2,
+           -1,
+           0
+          ],
+          "two_im": [
+           -1.331811684607374e-24,
+           -1.1885511795418802e-23,
+           -2.852601053285597e-09,
+           1.3319765698620371e-08,
+           5.781225249836589e-09
+          ],
+          "two_re": [
+           -1.3505603356847767e-23,
+           -1.4961246245718924e-22,
+           2.4084279172203894e-09,
+           1.0676199875680802e-08,
+           -2.4616739373428445e-08
+          ]
+         },
+         "longitudinal": {
+          "orders": [
+           -4,
+           -3,
+           -2,
+           -1,
+           0
+          ],
+          "two_im": [
+           2.852913321709686e-25,
+           2.9336601146844407e-24,
+           -2.1587062975626685e-10,
+           4.697431310819884e-09,
+           -6.144556595433467e-09
+          ],
+          "two_re": [
+           -3.60211643286157e-24,
+           -3.886537409536531e-23,
+           7.449682925247892e-10,
+           -2.575289182905533e-10,
+           -9.940742117745613e-09
+          ]
+         },
+         "metric": {
+          "orders": [
+           -4,
+           -3,
+           -2,
+           -1,
+           0
+          ],
+          "two_im": [
+           -1.6171030167783423e-24,
+           -1.4819171910103242e-23,
+           -2.63673042352933e-09,
+           8.622334387800479e-09,
+           1.1925781845269924e-08
+          ],
+          "two_re": [
+           -9.903486923986196e-24,
+           -1.1074708836182392e-22,
+           1.6634596246956e-09,
+           1.0933728793971352e-08,
+           -1.4675997255682885e-08
+          ]
+         }
+        },
+        "authors1tev|mu=mt|raw": {
+         "graph": {
+          "orders": [
+           -4,
+           -3,
+           -2,
+           -1,
+           0
+          ],
+          "two_im": [
+           -1.2336129483748756e-24,
+           -1.040470851013718e-23,
+           -2.852601053285584e-09,
+           1.661289772596248e-08,
+           -1.1496376971057735e-08
+          ],
+          "two_re": [
+           -1.2777315421959354e-23,
+           -1.3444155001872709e-22,
+           2.4084279172205536e-09,
+           7.895835232469142e-09,
+           -3.533680896695387e-08
+          ]
+         },
+         "longitudinal": {
+          "orders": [
+           -4,
+           -3,
+           -2,
+           -1,
+           0
+          ],
+          "two_im": [
+           2.7311643184650847e-25,
+           2.611338405890914e-24,
+           -2.1587062975627006e-10,
+           4.946639128994839e-09,
+           -1.1711265126708347e-08
+          ],
+          "two_re": [
+           -3.407130148484457e-24,
+           -3.4819527169454864e-23,
+           7.449682925248317e-10,
+           -1.117543654891094e-09,
+           -9.14702868812871e-09
+          ]
+         },
+         "metric": {
+          "orders": [
+           -4,
+           -3,
+           -2,
+           -1,
+           0
+          ],
+          "two_im": [
+           -1.5067293802213838e-24,
+           -1.3016046916028094e-23,
+           -2.636730423529314e-09,
+           1.1666258596967635e-08,
+           2.1488815565047955e-10
+          ],
+          "two_re": [
+           -9.370185273474897e-24,
+           -9.962202284927222e-23,
+           1.6634596246957215e-09,
+           9.013378887360223e-09,
+           -2.618978027882524e-08
+          ]
+         }
+        }
+       },
+       "gluon loop": {
+        "authors1tev|mu2=1|exp": {
+         "graph": {
+          "orders": [
+           -4,
+           -3,
+           -2,
+           -1,
+           0
+          ],
+          "two_im": [
+           7.167263976422069e-24,
+           -3.1270849128083946e-23,
+           -4.7723301119736217e-08,
+           1.1305794015607468e-06,
+           -1.2999858956432068e-05
+          ],
+          "two_re": [
+           6.234360259777105e-25,
+           -7.904517660997427e-23,
+           2.341108165145689e-08,
+           -2.9602062807101686e-07,
+           8.16954988064899e-07
+          ]
+         },
+         "longitudinal": {
+          "orders": [
+           -4,
+           -3,
+           -2,
+           -1,
+           0
+          ],
+          "two_im": [
+           -7.837522724885818e-25,
+           7.494276968018934e-24,
+           2.3745769273191065e-09,
+           -9.986498833287373e-08,
+           1.6060540587218713e-06
+          ],
+          "two_re": [
+           1.915709499628385e-24,
+           6.544441856914042e-24,
+           -8.19465121777579e-09,
+           1.691474236141334e-07,
+           -1.638303060302251e-06
+          ]
+         },
+         "metric": {
+          "orders": [
+           -4,
+           -3,
+           -2,
+           -1,
+           0
+          ],
+          "two_im": [
+           7.951016248910651e-24,
+           -3.8765126096102877e-23,
+           -5.0097878047055324e-08,
+           1.2304443898936205e-06,
+           -1.4605913015153939e-05
+          ],
+          "two_re": [
+           -1.2922734736506744e-24,
+           -8.558961846688831e-23,
+           3.160573286923268e-08,
+           -4.6516805168515023e-07,
+           2.45525804836715e-06
+          ]
+         }
+        },
+        "authors1tev|mu2=1|raw": {
+         "graph": {
+          "orders": [
+           -4,
+           -3,
+           -2,
+           -1,
+           0
+          ],
+          "two_im": [
+           9.398286974573343e-24,
+           -4.0832744634722984e-23,
+           -4.772330111973618e-08,
+           1.185672675534996e-06,
+           -1.4336835939192443e-05
+          ],
+          "two_re": [
+           8.611318257544138e-24,
+           -8.437562144393962e-23,
+           2.3411081651456983e-08,
+           -3.2304711419403644e-07,
+           1.1742905865355125e-06
+          ]
+         },
+         "longitudinal": {
+          "orders": [
+           -4,
+           -3,
+           -2,
+           -1,
+           0
+          ],
+          "two_im": [
+           -6.498283689195207e-25,
+           8.321762171139277e-24,
+           2.3745769273190974e-09,
+           -1.026062743327984e-07,
+           1.7229236432248902e-06
+          ],
+          "two_re": [
+           -2.291396285198599e-25,
+           5.5709273073592425e-24,
+           -8.194651217775797e-09,
+           1.7860758571674261e-07,
+           -1.8390326992360114e-06
+          ]
+         },
+         "metric": {
+          "orders": [
+           -4,
+           -3,
+           -2,
+           -1,
+           0
+          ],
+          "two_im": [
+           1.0048115343492864e-23,
+           -4.915450680586226e-23,
+           -5.009787804705527e-08,
+           1.2882789498677944e-06,
+           -1.6059759582417333e-05
+          ],
+          "two_re": [
+           8.840457886063998e-24,
+           -8.994654875129885e-23,
+           3.160573286923278e-08,
+           -5.016546999107791e-07,
+           3.013323285771524e-06
+          ]
+         }
+        },
+        "authors1tev|mu=mt|exp": {
+         "graph": {
+          "orders": [
+           -4,
+           -3,
+           -2,
+           -1,
+           0
+          ],
+          "two_im": [
+           -3.2758042937478665e-23,
+           -2.956126416077681e-22,
+           -4.7723301119738175e-08,
+           1.4465685655056787e-07,
+           1.7278572223204292e-07
+          ],
+          "two_re": [
+           -1.4232383522656173e-22,
+           -1.5427496451910527e-21,
+           2.341108165144522e-08,
+           1.876322765202056e-07,
+           -3.026502875873649e-07
+          ]
+         },
+         "longitudinal": {
+          "orders": [
+           -4,
+           -3,
+           -2,
+           -1,
+           0
+          ],
+          "two_im": [
+           -3.1803895808144637e-24,
+           -3.345361151714655e-23,
+           2.3745769273189236e-09,
+           -5.080826189999368e-08,
+           4.966387982551415e-08
+          ],
+          "two_re": [
+           4.0298890576780466e-23,
+           4.426031905957681e-22,
+           -8.194651217772516e-09,
+           -1.4705506890292304e-10,
+           1.0739840579826445e-07
+          ]
+         },
+         "metric": {
+          "orders": [
+           -4,
+           -3,
+           -2,
+           -1,
+           0
+          ],
+          "two_im": [
+           -2.95776533566642e-23,
+           -2.621590300906216e-22,
+           -5.00978780470571e-08,
+           1.9546511845056156e-07,
+           1.231218424065309e-07
+          ],
+          "two_re": [
+           -1.8262272580334217e-22,
+           -1.9853528357868204e-21,
+           3.160573286921774e-08,
+           1.8777933158910846e-07,
+           -4.100486933856289e-07
+          ]
+         }
+        },
+        "authors1tev|mu=mt|raw": {
+         "graph": {
+          "orders": [
+           -4,
+           -3,
+           -2,
+           -1,
+           0
+          ],
+          "two_im": [
+           -3.052701993932738e-23,
+           -2.5908351196099713e-22,
+           -4.772330111973786e-08,
+           1.997501305248192e-07,
+           -2.6011385809408962e-08
+          ],
+          "two_re": [
+           -1.3433595299499529e-22,
+           -1.3830572815812293e-21,
+           2.3411081651446908e-08,
+           1.6060579039719845e-07,
+           -5.03658754927118e-07
+          ]
+         },
+         "longitudinal": {
+          "orders": [
+           -4,
+           -3,
+           -2,
+           -1,
+           0
+          ],
+          "two_im": [
+           -3.0464656772454022e-24,
+           -2.985937311911991e-23,
+           2.37457692731896e-09,
+           -5.354954789991817e-08,
+           1.0990084239683778e-07
+          ],
+          "two_re": [
+           3.815404144863222e-23,
+           3.9731892927324467e-22,
+           -8.194651217773e-09,
+           9.313107033702822e-09,
+           1.0210761701888125e-07
+          ]
+         },
+         "metric": {
+          "orders": [
+           -4,
+           -3,
+           -2,
+           -1,
+           0
+          ],
+          "two_im": [
+           -2.748055426208198e-23,
+           -2.2922413884187722e-22,
+           -5.009787804705681e-08,
+           2.5329967842473733e-07,
+           -1.3591222820624716e-07
+          ],
+          "two_re": [
+           -1.7248999444362747e-22,
+           -1.7803762108544738e-21,
+           3.160573286921991e-08,
+           1.5129268336349568e-07,
+           -6.057663719459993e-07
+          ]
+         }
+        }
+       },
+       "light-quark loop": {
+        "authors1tev|mu2=1|exp": {
+         "graph": {
+          "orders": [
+           -4,
+           -3,
+           -2,
+           -1,
+           0
+          ],
+          "two_im": [
+           -1.119976472670424e-24,
+           4.846330592915566e-24,
+           6.7434536230695605e-09,
+           -1.63074909835388e-07,
+           1.912932325850185e-06
+          ],
+          "two_re": [
+           -4.227993072043007e-25,
+           1.1002397494830212e-23,
+           -3.442601275823793e-09,
+           4.6057105456944944e-08,
+           -1.61810586938265e-07
+          ]
+         },
+         "longitudinal": {
+          "orders": [
+           -4,
+           -3,
+           -2,
+           -1,
+           0
+          ],
+          "two_im": [
+           8.988695097633627e-26,
+           -9.461966967129389e-25,
+           -2.878275063417094e-10,
+           1.2209511618411978e-08,
+           -1.9900837709794927e-07
+          ],
+          "two_re": [
+           -1.503151132515401e-25,
+           -6.567135396189383e-25,
+           9.932910567000957e-10,
+           -2.0863914761725284e-08,
+           2.0580787047482736e-07
+          ]
+         },
+         "metric": {
+          "orders": [
+           -4,
+           -3,
+           -2,
+           -1,
+           0
+          ],
+          "two_im": [
+           -1.2098634236467604e-24,
+           5.792527289628505e-24,
+           7.03128112941127e-09,
+           -1.7528442145379995e-07,
+           2.111940702948134e-06
+          ],
+          "two_re": [
+           -2.7248419395276076e-25,
+           1.165911103444915e-23,
+           -4.4358923325238884e-09,
+           6.692102021867022e-08,
+           -3.676184574130924e-07
+          ]
+         }
+        },
+        "authors1tev|mu2=1|raw": {
+         "graph": {
+          "orders": [
+           -4,
+           -3,
+           -2,
+           -1,
+           0
+          ],
+          "two_im": [
+           -1.4305393705882603e-24,
+           6.318528291224021e-24,
+           6.743453623069554e-09,
+           -1.7085976396893348e-07,
+           2.105684650623823e-06
+          ],
+          "two_re": [
+           -1.584955329398279e-24,
+           1.2161304922355906e-23,
+           -3.4426012758238062e-09,
+           5.0031352225775943e-08,
+           -2.1727434992895955e-07
+          ]
+         },
+         "longitudinal": {
+          "orders": [
+           -4,
+           -3,
+           -2,
+           -1,
+           0
+          ],
+          "two_im": [
+           7.365375054372282e-26,
+           -1.040594951479303e-24,
+           -2.878275063417083e-10,
+           1.2541788709311937e-08,
+           -2.1329521537379396e-07
+          ],
+          "two_re": [
+           1.0966659925127734e-25,
+           -6.332505805830174e-25,
+           9.932910567000963e-10,
+           -2.201060107719307e-08,
+           2.3055571264211993e-07
+          ]
+         },
+         "metric": {
+          "orders": [
+           -4,
+           -3,
+           -2,
+           -1,
+           0
+          ],
+          "two_im": [
+           -1.5041931211319831e-24,
+           7.359123242703324e-24,
+           7.0312811294112625e-09,
+           -1.834015526782454e-07,
+           2.3189798659976166e-06
+          ],
+          "two_re": [
+           -1.6946219286495564e-24,
+           1.2794555502938923e-23,
+           -4.4358923325239025e-09,
+           7.204195330296901e-08,
+           -4.478300625710795e-07
+          ]
+         }
+        },
+        "authors1tev|mu=mt|exp": {
+         "graph": {
+          "orders": [
+           -4,
+           -3,
+           -2,
+           -1,
+           0
+          ],
+          "two_im": [
+           4.437706718275912e-24,
+           3.911706386844566e-23,
+           6.743453623069817e-09,
+           -2.3760931082453057e-08,
+           -1.700193534716401e-08
+          ],
+          "two_re": [
+           2.037458194183763e-23,
+           2.170957717070802e-22,
+           -3.4426012758221767e-09,
+           -2.5064089675789392e-08,
+           5.50382799754172e-08
+          ]
+         },
+         "longitudinal": {
+          "orders": [
+           -4,
+           -3,
+           -2,
+           -1,
+           0
+          ],
+          "two_im": [
+           3.8038844289462482e-25,
+           3.9115468195792545e-24,
+           -2.8782750634168915e-10,
+           6.263241747759844e-09,
+           -8.192742127244641e-09
+          ],
+          "two_re": [
+           -4.802821910482093e-24,
+           -5.182049879382041e-23,
+           9.932910566997189e-10,
+           -3.4337189105407105e-10,
+           -1.3254322823660818e-08
+          ]
+         },
+         "metric": {
+          "orders": [
+           -4,
+           -3,
+           -2,
+           -1,
+           0
+          ],
+          "two_im": [
+           4.0573182753812874e-24,
+           3.5205517048866403e-23,
+           7.0312811294115065e-09,
+           -3.002417283021288e-08,
+           -8.80919321991942e-09
+          ],
+          "two_re": [
+           2.517740385231972e-23,
+           2.689162705009006e-22,
+           -4.435892332521896e-09,
+           -2.472071778473532e-08,
+           6.82926027990777e-08
+          ]
+         }
+        },
+        "authors1tev|mu=mt|raw": {
+         "graph": {
+          "orders": [
+           -4,
+           -3,
+           -2,
+           -1,
+           0
+          ],
+          "two_im": [
+           4.127143820358075e-24,
+           3.4173297970005773e-23,
+           6.743453623069775e-09,
+           -3.15457852159988e-08,
+           1.492196767456753e-08
+          ],
+          "two_re": [
+           1.921242591964365e-23,
+           1.9424553064285303e-22,
+           -3.4426012758224136e-09,
+           -2.1089842906960126e-08,
+           8.167905285898943e-08
+          ]
+         },
+         "longitudinal": {
+          "orders": [
+           -4,
+           -3,
+           -2,
+           -1,
+           0
+          ],
+          "two_im": [
+           3.6415524246201134e-25,
+           3.481784541187886e-24,
+           -2.878275063416934e-10,
+           6.5955188386597836e-09,
+           -1.561502016894447e-08
+          ],
+          "two_re": [
+           -4.542840197979275e-24,
+           -4.642603622593982e-23,
+           9.932910566997758e-10,
+           -1.4900582065214563e-09,
+           -1.2196038250838316e-08
+          ]
+         },
+         "metric": {
+          "orders": [
+           -4,
+           -3,
+           -2,
+           -1,
+           0
+          ],
+          "two_im": [
+           3.762988577896064e-24,
+           3.069151342881789e-23,
+           7.0312811294114684e-09,
+           -3.8141304054658574e-08,
+           3.0536987843511815e-08
+          ],
+          "two_re": [
+           2.3755266117622924e-23,
+           2.4067156686879285e-22,
+           -4.435892332522189e-09,
+           -1.9599784700438663e-08,
+           9.387509110982785e-08
+          ]
+         }
+        }
+       }
+      },
+      "A-reduced": {
+       "ghost loop": {
+        "authors1tev|mu2=1|exp": {
+         "graph": {
+          "orders": [
+           -4,
+           -3,
+           -2,
+           -1,
+           0
+          ],
+          "two_im": [
+           3.142864098829349e-25,
+           -1.6167095125689496e-24,
+           -2.8526010532855136e-09,
+           7.225206133545835e-08,
+           -8.781391188073872e-07
+          ],
+          "two_re": [
+           -4.1311977231981793e-25,
+           -5.092337475579592e-24,
+           2.408427917221523e-09,
+           -3.907985902861044e-08,
+           2.6878090142843714e-07
+          ]
+         },
+         "longitudinal": {
+          "orders": [
+           -4,
+           -3,
+           -2,
+           -1,
+           0
+          ],
+          "two_im": [
+           -4.3803710474240435e-26,
+           1.973981006845645e-25,
+           -2.1587062975628502e-10,
+           9.157133713812596e-09,
+           -1.492562828234827e-07
+          ],
+          "two_re": [
+           -5.334086568580415e-26,
+           -3.6039193102714784e-25,
+           7.449682925250693e-10,
+           -1.5647936071305558e-08,
+           1.5435590285583237e-07
+          ]
+         },
+         "metric": {
+          "orders": [
+           -4,
+           -3,
+           -2,
+           -1,
+           0
+          ],
+          "two_im": [
+           3.580901203571753e-25,
+           -1.814107613253514e-24,
+           -2.6367304235292286e-09,
+           6.309492762164575e-08,
+           -7.288828359839045e-07
+          ],
+          "two_re": [
+           -3.5977890663401385e-25,
+           -4.731945544552445e-24,
+           1.6634596246964535e-09,
+           -2.3431922957304884e-08,
+           1.1442499857260475e-07
+          ]
+         }
+        },
+        "authors1tev|mu2=1|raw": {
+         "graph": {
+          "orders": [
+           -4,
+           -3,
+           -2,
+           -1,
+           0
+          ],
+          "two_im": [
+           4.1190176329343343e-25,
+           -2.0358767017925764e-24,
+           -2.8526010532855115e-09,
+           7.554519336280036e-08,
+           -9.634500094486638e-07
+          ],
+          "two_re": [
+           3.3536756840233186e-25,
+           -5.047457685497801e-24,
+           2.408427917221529e-09,
+           -4.1860223671823316e-08,
+           3.1550078508155305e-07
+          ]
+         },
+         "longitudinal": {
+          "orders": [
+           -4,
+           -3,
+           -2,
+           -1,
+           0
+          ],
+          "two_im": [
+           -5.656199362070043e-26,
+           2.553307573070363e-25,
+           -2.1587062975628528e-10,
+           9.40634153198757e-09,
+           -1.5997141153037037e-07
+          ],
+          "two_re": [
+           1.6184482452504724e-25,
+           -4.2302211577299015e-25,
+           7.449682925250697e-10,
+           -1.6507950807906393e-08,
+           1.7291678448131517e-07
+          ]
+         },
+         "metric": {
+          "orders": [
+           -4,
+           -3,
+           -2,
+           -1,
+           0
+          ],
+          "two_im": [
+           4.684637569141339e-25,
+           -2.2912074590996127e-24,
+           -2.636730423529226e-09,
+           6.613885183081279e-08,
+           -8.034785979182934e-07
+          ],
+          "two_re": [
+           1.735227438772846e-25,
+           -4.624435569724811e-24,
+           1.6634596246964589e-09,
+           -2.5352272863916923e-08,
+           1.4258400060023788e-07
+          ]
+         }
+        },
+        "authors1tev|mu=mt|exp": {
+         "graph": {
+          "orders": [
+           -4,
+           -3,
+           -2,
+           -1,
+           0
+          ],
+          "two_im": [
+           -1.4325906719098291e-24,
+           -1.3168313846759734e-23,
+           -2.852601053285604e-09,
+           1.3319765698623945e-08,
+           5.781225249890164e-09
+          ],
+          "two_re": [
+           -1.380768667022455e-23,
+           -1.5198718078024822e-22,
+           2.408427917220377e-09,
+           1.0676199875669136e-08,
+           -2.4616739373956676e-08
+          ]
+         },
+         "longitudinal": {
+          "orders": [
+           -4,
+           -3,
+           -2,
+           -1,
+           0
+          ],
+          "two_im": [
+           1.8451234486851318e-25,
+           1.6508580633435081e-24,
+           -2.1587062975627406e-10,
+           4.69743131082347e-09,
+           -6.144556595379681e-09
+          ],
+          "two_re": [
+           -3.904199746238353e-24,
+           -4.12400924184243e-23,
+           7.449682925247766e-10,
+           -2.575289183022132e-10,
+           -9.940742118273738e-09
+          ]
+         },
+         "metric": {
+          "orders": [
+           -4,
+           -3,
+           -2,
+           -1,
+           0
+          ],
+          "two_im": [
+           -1.6171030167783423e-24,
+           -1.4819171910103242e-23,
+           -2.63673042352933e-09,
+           8.622334387800479e-09,
+           1.1925781845269924e-08
+          ],
+          "two_re": [
+           -9.903486923986196e-24,
+           -1.1074708836182392e-22,
+           1.6634596246956e-09,
+           1.0933728793971352e-08,
+           -1.4675997255682885e-08
+          ]
+         }
+        },
+        "authors1tev|mu=mt|raw": {
+         "graph": {
+          "orders": [
+           -4,
+           -3,
+           -2,
+           -1,
+           0
+          ],
+          "two_im": [
+           -1.3349753184993305e-24,
+           -1.1570831403446839e-23,
+           -2.85260105328559e-09,
+           1.6612897725966066e-08,
+           -1.1496376971008395e-08
+          ],
+          "two_re": [
+           -1.30591993295024e-23,
+           -1.3647919331408212e-22,
+           2.4084279172205432e-09,
+           7.895835232457489e-09,
+           -3.533680896746855e-08
+          ]
+         },
+         "longitudinal": {
+          "orders": [
+           -4,
+           -3,
+           -2,
+           -1,
+           0
+          ],
+          "two_im": [
+           1.7175406172205315e-25,
+           1.4452155125812544e-24,
+           -2.1587062975627585e-10,
+           4.946639128998431e-09,
+           -1.1711265126658716e-08
+          ],
+          "two_re": [
+           -3.6890140560275016e-24,
+           -3.685717046480991e-23,
+           7.449682925248216e-10,
+           -1.1175436549027373e-09,
+           -9.147028688643336e-09
+          ]
+         },
+         "metric": {
+          "orders": [
+           -4,
+           -3,
+           -2,
+           -1,
+           0
+          ],
+          "two_im": [
+           -1.5067293802213838e-24,
+           -1.3016046916028094e-23,
+           -2.636730423529314e-09,
+           1.1666258596967635e-08,
+           2.1488815565047955e-10
+          ],
+          "two_re": [
+           -9.370185273474897e-24,
+           -9.962202284927222e-23,
+           1.6634596246957215e-09,
+           9.013378887360223e-09,
+           -2.618978027882524e-08
+          ]
+         }
+        }
+       },
+       "gluon loop": {
+        "authors1tev|mu2=1|exp": {
+         "graph": {
+          "orders": [
+           -4,
+           -3,
+           -2,
+           -1,
+           0
+          ],
+          "two_im": [
+           8.388650768552708e-24,
+           -4.0805496657310713e-23,
+           -4.7723301119736184e-08,
+           1.130579401560707e-06,
+           -1.2999858956431854e-05
+          ],
+          "two_re": [
+           4.007497593393339e-26,
+           -8.06663448358057e-23,
+           2.3411081651456914e-08,
+           -2.9602062807088933e-07,
+           8.169549880681152e-07
+          ]
+         },
+         "longitudinal": {
+          "orders": [
+           -4,
+           -3,
+           -2,
+           -1,
+           0
+          ],
+          "two_im": [
+           4.376345196420565e-25,
+           -2.040370561207838e-24,
+           2.374576927319136e-09,
+           -9.986498833291347e-08,
+           1.6060540587220847e-06
+          ],
+          "two_re": [
+           1.332348449584607e-24,
+           4.9232736310826064e-24,
+           -8.194651217775764e-09,
+           1.691474236142609e-07,
+           -1.6383030602990347e-06
+          ]
+         },
+         "metric": {
+          "orders": [
+           -4,
+           -3,
+           -2,
+           -1,
+           0
+          ],
+          "two_im": [
+           7.951016248910651e-24,
+           -3.8765126096102877e-23,
+           -5.0097878047055324e-08,
+           1.2304443898936205e-06,
+           -1.4605913015153939e-05
+          ],
+          "two_re": [
+           -1.2922734736506744e-24,
+           -8.558961846688831e-23,
+           3.160573286923268e-08,
+           -4.6516805168515023e-07,
+           2.45525804836715e-06
+          ]
+         }
+        },
+        "authors1tev|mu2=1|raw": {
+         "graph": {
+          "orders": [
+           -4,
+           -3,
+           -2,
+           -1,
+           0
+          ],
+          "two_im": [
+           1.062609097774598e-23,
+           -5.1781103457331445e-23,
+           -4.772330111973613e-08,
+           1.1856726755349562e-06,
+           -1.4336835939192184e-05
+          ],
+          "two_re": [
+           7.80576374332924e-24,
+           -8.519508584885538e-23,
+           2.341108165145701e-08,
+           -3.2304711419390896e-07,
+           1.1742905865385815e-06
+          ]
+         },
+         "longitudinal": {
+          "orders": [
+           -4,
+           -3,
+           -2,
+           -1,
+           0
+          ],
+          "two_im": [
+           5.779756342531164e-25,
+           -2.6265966514691882e-24,
+           2.3745769273191383e-09,
+           -1.0260627433283818e-07,
+           1.7229236432251496e-06
+          ],
+          "two_re": [
+           -1.034694142734759e-24,
+           4.751462902443467e-24,
+           -8.194651217775768e-09,
+           1.786075857168701e-07,
+           -1.8390326992329423e-06
+          ]
+         },
+         "metric": {
+          "orders": [
+           -4,
+           -3,
+           -2,
+           -1,
+           0
+          ],
+          "two_im": [
+           1.0048115343492864e-23,
+           -4.915450680586226e-23,
+           -5.009787804705527e-08,
+           1.2882789498677944e-06,
+           -1.6059759582417333e-05
+          ],
+          "two_re": [
+           8.840457886063998e-24,
+           -8.994654875129885e-23,
+           3.160573286923278e-08,
+           -5.016546999107791e-07,
+           3.013323285771524e-06
+          ]
+         }
+        },
+        "authors1tev|mu=mt|exp": {
+         "graph": {
+          "orders": [
+           -4,
+           -3,
+           -2,
+           -1,
+           0
+          ],
+          "two_im": [
+           -3.165149544579242e-23,
+           -2.811007244624488e-22,
+           -4.772330111973808e-08,
+           1.4465685655052849e-07,
+           1.7278572223143814e-07
+          ],
+          "two_re": [
+           -1.3893092966767952e-22,
+           -1.5153494212721593e-21,
+           2.3411081651445373e-08,
+           1.8763227652033392e-07,
+           -3.0265028758150914e-07
+          ]
+         },
+         "longitudinal": {
+          "orders": [
+           -4,
+           -3,
+           -2,
+           -1,
+           0
+          ],
+          "two_im": [
+           -2.0738420891282346e-24,
+           -1.894169437182724e-23,
+           2.374576927319008e-09,
+           -5.0808261900033104e-08,
+           4.966387982490789e-08
+          ],
+          "two_re": [
+           4.369179613566266e-23,
+           4.700034145146616e-22,
+           -8.194651217772364e-09,
+           -1.4705506877459755e-10,
+           1.073984058041202e-07
+          ]
+         },
+         "metric": {
+          "orders": [
+           -4,
+           -3,
+           -2,
+           -1,
+           0
+          ],
+          "two_im": [
+           -2.95776533566642e-23,
+           -2.621590300906216e-22,
+           -5.00978780470571e-08,
+           1.9546511845056156e-07,
+           1.231218424065309e-07
+          ],
+          "two_re": [
+           -1.8262272580334217e-22,
+           -1.9853528357868204e-21,
+           3.160573286921774e-08,
+           1.8777933158910846e-07,
+           -4.100486933856289e-07
+          ]
+         }
+        },
+        "authors1tev|mu=mt|raw": {
+         "graph": {
+          "orders": [
+           -4,
+           -3,
+           -2,
+           -1,
+           0
+          ],
+          "two_im": [
+           -2.941405523659915e-23,
+           -2.458527320227338e-22,
+           -4.772330111973778e-08,
+           1.997501305247798e-07,
+           -2.6011385809971392e-08
+          ],
+          "two_re": [
+           -1.311652409002842e-22,
+           -1.359445680590414e-21,
+           2.341108165144703e-08,
+           1.6060579039732657e-07,
+           -5.036587549214122e-07
+          ]
+         },
+         "longitudinal": {
+          "orders": [
+           -4,
+           -3,
+           -2,
+           -1,
+           0
+          ],
+          "two_im": [
+           -1.9335009745171745e-24,
+           -1.6628593180856604e-23,
+           2.3745769273190287e-09,
+           -5.354954789995768e-08,
+           1.0990084239627683e-07
+          ],
+          "two_re": [
+           4.1324753543343286e-23,
+           4.2093053026405993e-22,
+           -8.194651217772878e-09,
+           9.313107033830989e-09,
+           1.0210761702458793e-07
+          ]
+         },
+         "metric": {
+          "orders": [
+           -4,
+           -3,
+           -2,
+           -1,
+           0
+          ],
+          "two_im": [
+           -2.748055426208198e-23,
+           -2.2922413884187722e-22,
+           -5.009787804705681e-08,
+           2.5329967842473733e-07,
+           -1.3591222820624716e-07
+          ],
+          "two_re": [
+           -1.7248999444362747e-22,
+           -1.7803762108544738e-21,
+           3.160573286921991e-08,
+           1.5129268336349568e-07,
+           -6.057663719459993e-07
+          ]
+         }
+        }
+       },
+       "light-quark loop": {
+        "authors1tev|mu2=1|exp": {
+         "graph": {
+          "orders": [
+           -4,
+           -3,
+           -2,
+           -1,
+           0
+          ],
+          "two_im": [
+           -1.2682683709457477e-24,
+           6.0557247572079246e-24,
+           6.743453623069557e-09,
+           -1.6307490983538318e-07,
+           1.912932325850157e-06
+          ],
+          "two_re": [
+           -3.436053482004995e-25,
+           1.1178588459746286e-23,
+           -3.4426012758237963e-09,
+           4.6057105456929485e-08,
+           -1.6181058693864922e-07
+          ]
+         },
+         "longitudinal": {
+          "orders": [
+           -4,
+           -3,
+           -2,
+           -1,
+           0
+          ],
+          "two_im": [
+           -5.840494729898727e-26,
+           2.6319746757941935e-25,
+           -2.8782750634171335e-10,
+           1.2209511618416797e-08,
+           -1.990083770979769e-07
+          ],
+          "two_re": [
+           -7.112115424773886e-26,
+           -4.805225747028638e-25,
+           9.932910567000924e-10,
+           -2.0863914761740743e-08,
+           2.0580787047444316e-07
+          ]
+         },
+         "metric": {
+          "orders": [
+           -4,
+           -3,
+           -2,
+           -1,
+           0
+          ],
+          "two_im": [
+           -1.2098634236467604e-24,
+           5.792527289628505e-24,
+           7.03128112941127e-09,
+           -1.7528442145379995e-07,
+           2.111940702948134e-06
+          ],
+          "two_re": [
+           -2.7248419395276076e-25,
+           1.165911103444915e-23,
+           -4.4358923325238884e-09,
+           6.692102021867022e-08,
+           -3.676184574130924e-07
+          ]
+         }
+        },
+        "authors1tev|mu2=1|raw": {
+         "graph": {
+          "orders": [
+           -4,
+           -3,
+           -2,
+           -1,
+           0
+          ],
+          "two_im": [
+           -1.5796091126262504e-24,
+           7.69956425244604e-24,
+           6.743453623069549e-09,
+           -1.7085976396892866e-07,
+           2.1056846506237894e-06
+          ],
+          "two_re": [
+           -1.4788288292828268e-24,
+           1.2230526015241603e-23,
+           -3.4426012758238095e-09,
+           5.003135222576049e-08,
+           -2.1727434992932592e-07
+          ]
+         },
+         "longitudinal": {
+          "orders": [
+           -4,
+           -3,
+           -2,
+           -1,
+           0
+          ],
+          "two_im": [
+           -7.541599149426726e-26,
+           3.4044100974271513e-25,
+           -2.878275063417137e-10,
+           1.2541788709316761e-08,
+           -2.1329521537382716e-07
+          ],
+          "two_re": [
+           2.1579309936672965e-25,
+           -5.640294876973202e-25,
+           9.93291056700093e-10,
+           -2.2010601077208522e-08,
+           2.3055571264175356e-07
+          ]
+         },
+         "metric": {
+          "orders": [
+           -4,
+           -3,
+           -2,
+           -1,
+           0
+          ],
+          "two_im": [
+           -1.5041931211319831e-24,
+           7.359123242703324e-24,
+           7.0312811294112625e-09,
+           -1.834015526782454e-07,
+           2.3189798659976166e-06
+          ],
+          "two_re": [
+           -1.6946219286495564e-24,
+           1.2794555502938923e-23,
+           -4.4358923325239025e-09,
+           7.204195330296901e-08,
+           -4.478300625710795e-07
+          ]
+         }
+        },
+        "authors1tev|mu=mt|exp": {
+         "graph": {
+          "orders": [
+           -4,
+           -3,
+           -2,
+           -1,
+           0
+          ],
+          "two_im": [
+           4.3033347352059716e-24,
+           3.740666113332441e-23,
+           6.743453623069808e-09,
+           -2.3760931082448266e-08,
+           -1.7001935347092434e-08
+          ],
+          "two_re": [
+           1.9971804190668585e-23,
+           2.139294806096682e-22,
+           -3.442601275822193e-09,
+           -2.5064089675804936e-08,
+           5.503827997471308e-08
+          ]
+         },
+         "longitudinal": {
+          "orders": [
+           -4,
+           -3,
+           -2,
+           -1,
+           0
+          ],
+          "two_im": [
+           2.4601645982468423e-25,
+           2.2011440844580105e-24,
+           -2.878275063416987e-10,
+           6.263241747764627e-09,
+           -8.192742127172855e-09
+          ],
+          "two_re": [
+           -5.205599661651137e-24,
+           -5.49867898912324e-23,
+           9.932910566997021e-10,
+           -3.4337189106961543e-10,
+           -1.325432282436494e-08
+          ]
+         },
+         "metric": {
+          "orders": [
+           -4,
+           -3,
+           -2,
+           -1,
+           0
+          ],
+          "two_im": [
+           4.0573182753812874e-24,
+           3.5205517048866403e-23,
+           7.0312811294115065e-09,
+           -3.002417283021288e-08,
+           -8.80919321991942e-09
+          ],
+          "two_re": [
+           2.517740385231972e-23,
+           2.689162705009006e-22,
+           -4.435892332521896e-09,
+           -2.472071778473532e-08,
+           6.82926027990777e-08
+          ]
+         }
+        },
+        "authors1tev|mu=mt|raw": {
+         "graph": {
+          "orders": [
+           -4,
+           -3,
+           -2,
+           -1,
+           0
+          ],
+          "two_im": [
+           3.991993993525468e-24,
+           3.26184674455929e-23,
+           6.743453623069767e-09,
+           -3.154578521599401e-08,
+           1.4921967674633597e-08
+          ],
+          "two_re": [
+           1.8836580709586257e-23,
+           1.91528672915713e-22,
+           -3.4426012758224273e-09,
+           -2.1089842906975644e-08,
+           8.16790528583033e-08
+          ]
+         },
+         "longitudinal": {
+          "orders": [
+           -4,
+           -3,
+           -2,
+           -1,
+           0
+          ],
+          "two_im": [
+           2.290054156294042e-25,
+           1.9269540167750055e-24,
+           -2.878275063417011e-10,
+           6.595518838664576e-09,
+           -1.561502016887827e-08
+          ],
+          "two_re": [
+           -4.918685408036668e-24,
+           -4.9142893953079875e-23,
+           9.93291056699762e-10,
+           -1.4900582065369842e-09,
+           -1.219603825152444e-08
+          ]
+         },
+         "metric": {
+          "orders": [
+           -4,
+           -3,
+           -2,
+           -1,
+           0
+          ],
+          "two_im": [
+           3.762988577896064e-24,
+           3.069151342881789e-23,
+           7.0312811294114684e-09,
+           -3.8141304054658574e-08,
+           3.0536987843511815e-08
+          ],
+          "two_re": [
+           2.3755266117622924e-23,
+           2.4067156686879285e-22,
+           -4.435892332522189e-09,
+           -1.9599784700438663e-08,
+           9.387509110982785e-08
+          ]
+         }
+        }
+       }
+      },
+      "B-reduced": {
+       "ghost loop": {
+        "authors1tev|mu2=1|exp": {
+         "graph": {
+          "orders": [
+           -4,
+           -3,
+           -2,
+           -1,
+           0
+          ],
+          "two_im": [
+           3.3074859635231984e-25,
+           2.436521819386171e-24,
+           -2.852601053285486e-09,
+           7.225206133567398e-08,
+           -8.781391188218923e-07
+          ],
+          "two_re": [
+           -1.035620806238256e-24,
+           -6.753545049571041e-24,
+           2.4084279172214403e-09,
+           -3.9079859028597217e-08,
+           2.687809014262661e-07
+          ]
+         },
+         "longitudinal": {
+          "orders": [
+           -4,
+           -3,
+           -2,
+           -1,
+           0
+          ],
+          "two_im": [
+           1.780874973398892e-26,
+           1.0391017168548038e-25,
+           -2.158706297562849e-10,
+           9.157133713797843e-09,
+           -1.4925628282372981e-07
+          ],
+          "two_re": [
+           -2.2591433926829424e-26,
+           -2.8473559378859086e-25,
+           7.449682925250748e-10,
+           -1.5647936071293567e-08,
+           1.5435590285620411e-07
+          ]
+         },
+         "metric": {
+          "orders": [
+           -4,
+           -3,
+           -2,
+           -1,
+           0
+          ],
+          "two_im": [
+           3.1293984661833094e-25,
+           2.3326116477006906e-24,
+           -2.636730423529201e-09,
+           6.309492762187614e-08,
+           -7.288828359981626e-07
+          ],
+          "two_re": [
+           -1.0130293723114265e-24,
+           -6.4688094557824495e-24,
+           1.663459624696366e-09,
+           -2.3431922957303646e-08,
+           1.1442499857006196e-07
+          ]
+         }
+        },
+        "authors1tev|mu2=1|raw": {
+         "graph": {
+          "orders": [
+           -4,
+           -3,
+           -2,
+           -1,
+           0
+          ],
+          "two_im": [
+           3.269552617412697e-25,
+           2.0568848496283764e-24,
+           -2.8526010532854884e-09,
+           7.554519336301597e-08,
+           -9.634500094634179e-07
+          ],
+          "two_re": [
+           -3.157826479778267e-25,
+           -5.973493806195476e-24,
+           2.4084279172214478e-09,
+           -4.1860223671809995e-08,
+           3.155007850793667e-07
+          ]
+         },
+         "longitudinal": {
+          "orders": [
+           -4,
+           -3,
+           -2,
+           -1,
+           0
+          ],
+          "two_im": [
+           2.137980053132321e-26,
+           8.128992658756109e-26,
+           -2.15870629756285e-10,
+           9.406341531972817e-09,
+           -1.5997141153060048e-07
+          ],
+          "two_re": [
+           1.7824303886282425e-25,
+           -3.7458013842471185e-25,
+           7.449682925250751e-10,
+           -1.650795080789441e-08,
+           1.729167844816731e-07
+          ]
+         },
+         "metric": {
+          "orders": [
+           -4,
+           -3,
+           -2,
+           -1,
+           0
+          ],
+          "two_im": [
+           3.0557546120994646e-25,
+           1.9755949230408152e-24,
+           -2.6367304235292034e-09,
+           6.613885183104316e-08,
+           -8.034785979328175e-07
+          ],
+          "two_re": [
+           -4.94025686840651e-25,
+           -5.598913667770764e-24,
+           1.6634596246963729e-09,
+           -2.5352272863915586e-08,
+           1.425840005976936e-07
+          ]
+         }
+        },
+        "authors1tev|mu=mt|exp": {
+         "graph": {
+          "orders": [
+           -4,
+           -3,
+           -2,
+           -1,
+           0
+          ],
+          "two_im": [
+           3.9863227513949465e-25,
+           9.970714008844239e-24,
+           -2.85260105328536e-09,
+           1.3319765698841711e-08,
+           5.7812252398547295e-09
+          ],
+          "two_re": [
+           -1.3917495811874568e-23,
+           -1.6121283900091455e-22,
+           2.4084279172201636e-09,
+           1.0676199875679578e-08,
+           -2.461673937587833e-08
+          ]
+         },
+         "longitudinal": {
+          "orders": [
+           -4,
+           -3,
+           -2,
+           -1,
+           0
+          ],
+          "two_im": [
+           -4.609704559257011e-26,
+           -1.8829581566771732e-25,
+           -2.158706297562835e-10,
+           4.697431310808682e-09,
+           -6.144556595931708e-09
+          ],
+          "two_re": [
+           -3.616627878940062e-24,
+           -3.7876313320041586e-23,
+           7.449682925248083e-10,
+           -2.575289182899544e-10,
+           -9.940742117652334e-09
+          ]
+         },
+         "metric": {
+          "orders": [
+           -4,
+           -3,
+           -2,
+           -1,
+           0
+          ],
+          "two_im": [
+           4.447293207320648e-25,
+           1.0159009824511956e-23,
+           -2.6367304235290764e-09,
+           8.622334388033036e-09,
+           1.1925781835786332e-08
+          ],
+          "two_re": [
+           -1.0300867932934506e-23,
+           -1.2333652568087298e-22,
+           1.6634596246953554e-09,
+           1.0933728793969539e-08,
+           -1.4675997258226048e-08
+          ]
+         }
+        },
+        "authors1tev|mu=mt|raw": {
+         "graph": {
+          "orders": [
+           -4,
+           -3,
+           -2,
+           -1,
+           0
+          ],
+          "two_im": [
+           3.948389405284445e-25,
+           9.512709993512241e-24,
+           -2.8526010532853713e-09,
+           1.661289772618357e-08,
+           -1.1496376981295081e-08
+          ],
+          "two_re": [
+           -1.319765765361414e-23,
+           -1.4556154766442536e-22,
+           2.4084279172203406e-09,
+           7.89583523246817e-09,
+           -3.5336808969402486e-08
+          ]
+         },
+         "longitudinal": {
+          "orders": [
+           -4,
+           -3,
+           -2,
+           -1,
+           0
+          ],
+          "two_im": [
+           -4.252599479523582e-26,
+           -1.3714120848467448e-25,
+           -2.158706297562833e-10,
+           4.946639128983655e-09,
+           -1.1711265127193644e-08
+          ],
+          "two_re": [
+           -3.415793406150408e-24,
+           -3.3817089592100395e-23,
+           7.449682925248497e-10,
+           -1.1175436548905149e-09,
+           -9.14702868803612e-09
+          ]
+         },
+         "metric": {
+          "orders": [
+           -4,
+           -3,
+           -2,
+           -1,
+           0
+          ],
+          "two_im": [
+           4.373649353236803e-25,
+           9.649851201996916e-24,
+           -2.636730423529088e-09,
+           1.166625859719992e-08,
+           2.1488814589858923e-10
+          ],
+          "two_re": [
+           -9.78186424746373e-24,
+           -1.1174445807232498e-22,
+           1.663459624695491e-09,
+           9.013378887358688e-09,
+           -2.618978028136634e-08
+          ]
+         }
+        }
+       },
+       "gluon loop": {
+        "authors1tev|mu2=1|exp": {
+         "graph": {
+          "orders": [
+           -4,
+           -3,
+           -2,
+           -1,
+           0
+          ],
+          "two_im": [
+           5.685783420928901e-24,
+           3.9362469626996756e-23,
+           -4.772330111973573e-08,
+           1.1305794015652462e-06,
+           -1.2999858956702746e-05
+          ],
+          "two_re": [
+           -1.2908276751510753e-23,
+           -1.068326966662701e-22,
+           2.3411081651455213e-08,
+           -2.9602062807099674e-07,
+           8.169549880156497e-07
+          ]
+         },
+         "longitudinal": {
+          "orders": [
+           -4,
+           -3,
+           -2,
+           -1,
+           0
+          ],
+          "two_im": [
+           -1.8352287949403775e-25,
+           -1.2018735198964004e-24,
+           2.3745769273191346e-09,
+           -9.986498833275116e-08,
+           1.6060540587248626e-06
+          ],
+          "two_re": [
+           9.443790316726603e-25,
+           3.918330525859355e-24,
+           -8.194651217775823e-09,
+           1.6914742361412903e-07,
+           -1.638303060303172e-06
+          ]
+         },
+         "metric": {
+          "orders": [
+           -4,
+           -3,
+           -2,
+           -1,
+           0
+          ],
+          "two_im": [
+           5.8693063004229385e-24,
+           4.056434314689316e-23,
+           -5.009787804705486e-08,
+           1.2304443898979973e-06,
+           -1.4605913015427608e-05
+          ],
+          "two_re": [
+           -1.3852655783183412e-23,
+           -1.1075102719212944e-22,
+           3.160573286923104e-08,
+           -4.651680516851258e-07,
+           2.455258048318822e-06
+          ]
+         }
+        },
+        "authors1tev|mu2=1|raw": {
+         "graph": {
+          "orders": [
+           -4,
+           -3,
+           -2,
+           -1,
+           0
+          ],
+          "two_im": [
+           5.506578539398919e-24,
+           3.290206297624751e-23,
+           -4.772330111973577e-08,
+           1.1856726755394948e-06,
+           -1.4336835939468315e-05
+          ],
+          "two_re": [
+           -5.256385928252206e-24,
+           -9.634776881985865e-23,
+           2.341108165145533e-08,
+           -3.230471141940144e-07,
+           1.174290586486239e-06
+          ]
+         },
+         "longitudinal": {
+          "orders": [
+           -4,
+           -3,
+           -2,
+           -1,
+           0
+          ],
+          "two_im": [
+           -2.2280443826471494e-25,
+           -9.673350270086254e-25,
+           2.374576927319136e-09,
+           -1.0260627433267587e-07,
+           1.72292364322774e-06
+          ],
+          "two_re": [
+           -1.2648001690135315e-24,
+           4.1032826256980716e-24,
+           -8.194651217775828e-09,
+           1.786075857167383e-07,
+           -1.8390326992369274e-06
+          ]
+         },
+         "metric": {
+          "orders": [
+           -4,
+           -3,
+           -2,
+           -1,
+           0
+          ],
+          "two_im": [
+           5.7293829776636335e-24,
+           3.386939800325614e-23,
+           -5.00978780470549e-08,
+           1.2882789498721708e-06,
+           -1.6059759582696054e-05
+          ],
+          "two_re": [
+           -3.991585759238675e-24,
+           -1.0045105144555673e-22,
+           3.160573286923116e-08,
+           -5.016546999107527e-07,
+           3.0133232857231663e-06
+          ]
+         }
+        },
+        "authors1tev|mu=mt|exp": {
+         "graph": {
+          "orders": [
+           -4,
+           -3,
+           -2,
+           -1,
+           0
+          ],
+          "two_im": [
+           8.892747177681993e-24,
+           1.8995245033923746e-22,
+           -4.772330111973347e-08,
+           1.4465685655510606e-07,
+           1.7278572205458274e-07
+          ],
+          "two_re": [
+           -1.4984280850820374e-22,
+           -1.7879817414466773e-21,
+           2.341108165144051e-08,
+           1.8763227652016737e-07,
+           -3.0265028763669016e-07
+          ]
+         },
+         "longitudinal": {
+          "orders": [
+           -4,
+           -3,
+           -2,
+           -1,
+           0
+          ],
+          "two_im": [
+           5.19440869098112e-25,
+           2.268015522295016e-24,
+           2.3745769273191205e-09,
+           -5.080826189987037e-08,
+           4.9663879831039984e-08
+          ],
+          "two_re": [
+           4.047877992681824e-23,
+           4.318018312946954e-22,
+           -8.19465121777273e-09,
+           -1.4705506890954048e-10,
+           1.0739840579723742e-07
+          ]
+         },
+         "metric": {
+          "orders": [
+           -4,
+           -3,
+           -2,
+           -1,
+           0
+          ],
+          "two_im": [
+           8.373306308583881e-24,
+           1.8768443481694242e-22,
+           -5.009787804705259e-08,
+           1.954651184549765e-07,
+           1.2312184222354467e-07
+          ],
+          "two_re": [
+           -1.90321588435022e-22,
+           -2.219783572741373e-21,
+           3.160573286921324e-08,
+           1.8777933158907702e-07,
+           -4.10048693433928e-07
+          ]
+         }
+        },
+        "authors1tev|mu=mt|raw": {
+         "graph": {
+          "orders": [
+           -4,
+           -3,
+           -2,
+           -1,
+           0
+          ],
+          "two_im": [
+           8.713542296152012e-24,
+           1.7978982425414948e-22,
+           -4.772330111973368e-08,
+           1.997501305293523e-07,
+           -2.6011385992107193e-08
+          ],
+          "two_re": [
+           -1.4219091768494518e-22,
+           -1.6194153000084265e-21,
+           2.3411081651442475e-08,
+           1.6060579039716563e-07,
+           -5.036587549764043e-07
+          ]
+         },
+         "longitudinal": {
+          "orders": [
+           -4,
+           -3,
+           -2,
+           -1,
+           0
+          ],
+          "two_im": [
+           4.801593103274347e-25,
+           1.6910306400922068e-24,
+           2.3745769273191184e-09,
+           -5.3549547899795064e-08,
+           1.0990084240222152e-07
+          ],
+          "two_re": [
+           3.8269600726132046e-23,
+           3.8634703239618363e-22,
+           -8.194651217773201e-09,
+           9.313107033696443e-09,
+           1.0210761701786058e-07
+          ]
+         },
+         "metric": {
+          "orders": [
+           -4,
+           -3,
+           -2,
+           -1,
+           0
+          ],
+          "two_im": [
+           8.233382985824577e-24,
+           1.7809879361405727e-22,
+           -5.00978780470528e-08,
+           2.532996784291474e-07,
+           -1.3591222839432913e-07
+          ],
+          "two_re": [
+           -1.8046051841107723e-22,
+           -2.0057623324046104e-21,
+           3.160573286921568e-08,
+           1.5129268336346921e-07,
+           -6.057663719942645e-07
+          ]
+         }
+        }
+       },
+       "light-quark loop": {
+        "authors1tev|mu2=1|exp": {
+         "graph": {
+          "orders": [
+           -4,
+           -3,
+           -2,
+           -1,
+           0
+          ],
+          "two_im": [
+           -7.937499723757082e-25,
+           -5.247244573972319e-24,
+           6.743453623069495e-09,
+           -1.630749098360171e-07,
+           1.9129323258884636e-06
+          ],
+          "two_re": [
+           1.4724225718760992e-24,
+           1.4169099430871273e-23,
+           -3.4426012758235597e-09,
+           4.605710545694194e-08,
+           -1.6181058693136945e-07
+          ]
+         },
+         "longitudinal": {
+          "orders": [
+           -4,
+           -3,
+           -2,
+           -1,
+           0
+          ],
+          "two_im": [
+           2.374499964531855e-26,
+           1.3854689558064053e-25,
+           -2.878275063417132e-10,
+           1.2209511618397123e-08,
+           -1.9900837709830643e-07
+          ],
+          "two_re": [
+           -3.012191190243925e-26,
+           -3.7964745838478794e-25,
+           9.932910567000998e-10,
+           -2.0863914761724758e-08,
+           2.0580787047493883e-07
+          ]
+         },
+         "metric": {
+          "orders": [
+           -4,
+           -3,
+           -2,
+           -1,
+           0
+          ],
+          "two_im": [
+           -8.174949720210267e-25,
+           -5.3857914695529594e-24,
+           7.031281129411209e-09,
+           -1.7528442145441424e-07,
+           2.11194070298677e-06
+          ],
+          "two_re": [
+           1.5025444837785384e-24,
+           1.454874688925606e-23,
+           -4.43589233252366e-09,
+           6.692102021866669e-08,
+           -3.676184574063083e-07
+          ]
+         }
+        },
+        "authors1tev|mu2=1|raw": {
+         "graph": {
+          "orders": [
+           -4,
+           -3,
+           -2,
+           -1,
+           0
+          ],
+          "two_im": [
+           -7.693502102235706e-25,
+           -4.344998662765569e-24,
+           6.743453623069501e-09,
+           -1.7085976396956253e-07,
+           2.105684650662828e-06
+          ],
+          "two_re": [
+           3.561920410069027e-25,
+           1.3113594431247353e-23,
+           -3.4426012758235754e-09,
+           5.003135222577267e-08,
+           -2.1727434992206036e-07
+          ]
+         },
+         "longitudinal": {
+          "orders": [
+           -4,
+           -3,
+           -2,
+           -1,
+           0
+          ],
+          "two_im": [
+           2.8506400708430935e-26,
+           1.0838656878341483e-25,
+           -2.8782750634171335e-10,
+           1.2541788709297088e-08,
+           -2.1329521537413397e-07
+          ],
+          "two_re": [
+           2.376573851504323e-25,
+           -4.994401845662825e-25,
+           9.932910567001002e-10,
+           -2.2010601077192547e-08,
+           2.305557126422308e-07
+          ]
+         },
+         "metric": {
+          "orders": [
+           -4,
+           -3,
+           -2,
+           -1,
+           0
+          ],
+          "two_im": [
+           -7.978566109320015e-25,
+           -4.453385231548984e-24,
+           7.0312811294112145e-09,
+           -1.8340155267885962e-07,
+           2.3189798660369617e-06
+          ],
+          "two_re": [
+           1.185346558564704e-25,
+           1.3613034615813635e-23,
+           -4.435892332523676e-09,
+           7.204195330296522e-08,
+           -4.4783006256429115e-07
+          ]
+         }
+        },
+        "authors1tev|mu=mt|exp": {
+         "graph": {
+          "orders": [
+           -4,
+           -3,
+           -2,
+           -1,
+           0
+          ],
+          "two_im": [
+           -1.2303962971144102e-24,
+           -2.6155809097636662e-23,
+           6.7434536230691866e-09,
+           -2.376093108308738e-08,
+           -1.7001935321917768e-08
+          ],
+          "two_re": [
+           2.1447943473520003e-23,
+           2.5092666956778043e-22,
+           -3.442601275821532e-09,
+           -2.5064089675784422e-08,
+           5.5038279982318084e-08
+          ]
+         },
+         "longitudinal": {
+          "orders": [
+           -4,
+           -3,
+           -2,
+           -1,
+           0
+          ],
+          "two_im": [
+           -6.146272745676016e-26,
+           -2.510610875569565e-25,
+           -2.8782750634171133e-10,
+           6.2632417477449085e-09,
+           -8.19274212790898e-09
+          ],
+          "two_re": [
+           -4.8221705052534164e-24,
+           -5.0501751093388774e-23,
+           9.932910566997445e-10,
+           -3.4337189105327365e-10,
+           -1.325432282353641e-08
+          ]
+         },
+         "metric": {
+          "orders": [
+           -4,
+           -3,
+           -2,
+           -1,
+           0
+          ],
+          "two_im": [
+           -1.1689335696576501e-24,
+           -2.590474801007971e-23,
+           7.0312811294108985e-09,
+           -3.002417283083227e-08,
+           -8.80919319400826e-09
+          ],
+          "two_re": [
+           2.6270113978773418e-23,
+           3.0142842066116923e-22,
+           -4.435892332521277e-09,
+           -2.4720717784731152e-08,
+           6.82926028058546e-08
+          ]
+         }
+        },
+        "authors1tev|mu=mt|raw": {
+         "graph": {
+          "orders": [
+           -4,
+           -3,
+           -2,
+           -1,
+           0
+          ],
+          "two_im": [
+           -1.2059965349622724e-24,
+           -2.4749484989108188e-23,
+           6.7434536230692155e-09,
+           -3.1545785216632486e-08,
+           1.4921967700545606e-08
+          ],
+          "two_re": [
+           2.0331712942650803e-23,
+           2.2681079741016277e-22,
+           -3.4426012758218077e-09,
+           -2.1089842906955884e-08,
+           8.167905286588502e-08
+          ]
+         },
+         "longitudinal": {
+          "orders": [
+           -4,
+           -3,
+           -2,
+           -1,
+           0
+          ],
+          "two_im": [
+           -5.670132639364776e-26,
+           -1.8285494464623261e-25,
+           -2.878275063417111e-10,
+           6.59551883864487e-09,
+           -1.561502016959155e-08
+          ],
+          "two_re": [
+           -4.554391208200544e-24,
+           -4.508945278946719e-23,
+           9.932910566997997e-10,
+           -1.4900582065206854e-09,
+           -1.2196038250714861e-08
+          ]
+         },
+         "metric": {
+          "orders": [
+           -4,
+           -3,
+           -2,
+           -1,
+           0
+          ],
+          "two_im": [
+           -1.1492952085686247e-24,
+           -2.456663004446196e-23,
+           7.0312811294109275e-09,
+           -3.814130405527733e-08,
+           3.053698787013745e-08
+          ],
+          "two_re": [
+           2.4886104150851348e-23,
+           2.7190025019962997e-22,
+           -4.435892332521608e-09,
+           -1.9599784700435196e-08,
+           9.387509111659999e-08
+          ]
+         }
+        }
+       }
+      }
+     }
+    }
+   },
+   "high_resolution_agreement": {
+    "archived": {
+     "A-direct vs A-reduced": 2.3224395504821623e-10,
+     "A-direct vs B-reduced": 2.520425672542163e-10,
+     "A-reduced vs B-reduced": 3.7160440467272983e-11
+    },
+    "authors1tev": {
+     "A-direct vs A-reduced": 4.817491445814236e-12,
+     "A-direct vs B-reduced": 4.963116429949715e-11,
+     "A-reduced vs B-reduced": 4.951842190947472e-11
+    }
+   },
+   "nominal_vs_high_resolution_max_relative_to_max_coeff": 2.2724618304844597e-09,
+   "leading_pole": "eps^-2; eps^-4 and eps^-3 coefficients are zero to ~1e-23",
+   "uncertainty": "about 1e-8 relative to the largest coefficient per graph and chart (worst of the end-to-end control 3.1e-8, nominal vs high resolution, route A vs route B)",
+   "files": [
+    "benchmarks/gg-crossline-kernel-pilot/runs/pilot-nominal.json",
+    "benchmarks/gg-crossline-kernel-pilot/runs/pilot-highres.json"
+   ]
+  },
+  "measured_costs": {
+   "machine": "itphlies, single thread per run, at most 4 concurrent",
+   "pilot_family_per_event_seconds_nominal": {
+    "archived": {
+     "setup_s": 0.131525309,
+     "A-direct": 4.3354529490000004,
+     "A-reduced": 3.377511128,
+     "B-reduced": 0.251696862
+    },
+    "authors1tev": {
+     "setup_s": 0.000352671,
+     "A-direct": 4.600454747,
+     "A-reduced": 3.449914,
+     "B-reduced": 0.143900036
+    }
+   },
+   "pilot_family_per_event_seconds_high_resolution": {
+    "archived": {
+     "setup_s": 0.042697125,
+     "A-direct": 14.706243176,
+     "A-reduced": 11.213054253,
+     "B-reduced": 0.533888545
+    },
+    "authors1tev": {
+     "setup_s": 0.000324941,
+     "A-direct": 15.802450411,
+     "A-reduced": 11.580352941,
+     "B-reduced": 0.337099414
+    }
+   },
+   "pilot_family_total_seconds": {
+    "nominal_both_events": 16.297467449,
+    "high_resolution_both_events": 54.218974458
+   },
+   "checks_both_events_seconds": 85.288083548,
+   "scan_WP4_low_resolution": {
+    "opts": {
+     "hnpts": 64,
+     "k": 8,
+     "npts": 48,
+     "rho": 0.12
+    },
+    "per_host_seconds": {
+     "D2055": {
+      "metric_A": 0.06951525,
+      "long_direct_A": 0.17748927,
+      "long_reduced_A": 0.110939201
+     },
+     "D2063": {
+      "metric_A": 0.065389684,
+      "long_direct_A": 0.16209917,
+      "long_reduced_A": 0.139314062
+     },
+     "D2083": {
+      "metric_A": 0.067400102,
+      "long_direct_A": 0.168938556,
+      "long_reduced_A": 0.150210213
+     },
+     "D2091": {
+      "metric_A": 0.067152481,
+      "long_direct_A": 0.170101071,
+      "long_reduced_A": 0.111847255
+     },
+     "D2057": {
+      "metric_A": 0.091985877,
+      "long_direct_A": 0.160173223,
+      "long_reduced_A": 0.116673014,
+      "metric_B": 0.026553854,
+      "long_reduced_B": 0.017110237
+     },
+     "D2061": {
+      "metric_A": 0.072271731,
+      "long_direct_A": 0.159816201,
+      "long_reduced_A": 0.111820725,
+      "metric_B": 0.018110581,
+      "long_reduced_B": 0.013357752
+     },
+     "D2085": {
+      "metric_A": 0.086690397,
+      "long_direct_A": 0.188041731,
+      "long_reduced_A": 0.122470557,
+      "metric_B": 0.0180661,
+      "long_reduced_B": 0.015725541
+     },
+     "D2089": {
+      "metric_A": 0.068573886,
+      "long_direct_A": 0.171147185,
+      "long_reduced_A": 0.113584432,
+      "metric_B": 0.024968807,
+      "long_reduced_B": 0.01793202
+     },
+     "D2043": {
+      "metric_A": 0.147495633,
+      "long_reduced_A": 9.42e-06,
+      "metric_B": 0.003716355,
+      "long_reduced_B": 3.671e-06
+     },
+     "D2046": {
+      "metric_A": 0.157570523,
+      "long_reduced_A": 8.62e-06,
+      "metric_B": 0.003776825,
+      "long_reduced_B": 3.94e-06
+     },
+     "D2052": {
+      "metric_A": 0.150800707,
+      "long_reduced_A": 8.311e-06,
+      "metric_B": 0.003670174,
+      "long_reduced_B": 3.95e-06
+     },
+     "D2058": {
+      "metric_A": 0.145819717,
+      "long_reduced_A": 9.62e-06,
+      "metric_B": 0.004026996,
+      "long_reduced_B": 4.48e-06
+     },
+     "D2071": {
+      "metric_A": 0.150331415,
+      "long_reduced_A": 6.77e-06,
+      "metric_B": 0.003758764,
+      "long_reduced_B": 3.67e-06
+     },
+     "D2074": {
+      "metric_A": 0.182841561,
+      "long_reduced_A": 8.68e-06,
+      "metric_B": 0.003831405,
+      "long_reduced_B": 4.06e-06
+     },
+     "D2080": {
+      "metric_A": 0.149902933,
+      "long_reduced_A": 8.98e-06,
+      "metric_B": 0.003753955,
+      "long_reduced_B": 5.55e-06
+     },
+     "D2086": {
+      "metric_A": 0.178806515,
+      "long_reduced_A": 1.064e-05,
+      "metric_B": 0.003872965,
+      "long_reduced_B": 5.549e-06
+     },
+     "D2048": {
+      "metric_A": 0.147769225,
+      "long_direct_A": 0.484656485,
+      "long_reduced_A": 0.000921903,
+      "long_reduced_B": 0.000490202
+     },
+     "D2050": {
+      "metric_A": 0.150095454,
+      "long_direct_A": 0.50668737,
+      "long_reduced_A": 0.000605752,
+      "long_reduced_B": 0.000383322
+     },
+     "D2054": {
+      "metric_A": 0.146948032,
+      "long_direct_A": 0.487840177,
+      "long_reduced_A": 0.000622892,
+      "long_reduced_B": 0.000248341
+     },
+     "D2060": {
+      "metric_A": 0.163279714,
+      "long_direct_A": 0.476984994,
+      "long_reduced_A": 0.000485602,
+      "long_reduced_B": 0.000243091
+     },
+     "D2076": {
+      "metric_A": 0.151543219,
+      "long_direct_A": 0.518882808,
+      "long_reduced_A": 0.000501242,
+      "long_reduced_B": 0.000179141
+     },
+     "D2078": {
+      "metric_A": 0.148658868,
+      "long_direct_A": 0.548818944,
+      "long_reduced_A": 0.000489271,
+      "long_reduced_B": 0.000184931
+     },
+     "D2082": {
+      "metric_A": 0.16195689,
+      "long_direct_A": 0.523426116,
+      "long_reduced_A": 0.000546692,
+      "long_reduced_B": 0.000199641
+     },
+     "D2088": {
+      "metric_A": 0.169057397,
+      "long_direct_A": 0.501715931,
+      "long_reduced_A": 0.000498322,
+      "long_reduced_B": 0.000188861
+     }
+    }
+   },
+   "scan_WP5_low_resolution": {
+    "opts": {
+     "hnpts": 48,
+     "k": 4,
+     "npts": 24,
+     "rho": 0.12
+    },
+    "per_host_seconds": {
+     "D2047": {
+      "metric_A": 2.23010632,
+      "long_reduced_A": 0.0206781
+     },
+     "D2059": {
+      "metric_A": 2.187601166,
+      "long_reduced_A": 0.019682277
+     },
+     "D2075": {
+      "metric_A": 2.196420021,
+      "long_reduced_A": 0.019346345
+     },
+     "D2087": {
+      "metric_A": 2.184337854,
+      "long_reduced_A": 0.019700777
+     },
+     "D2049": {
+      "metric_A": 2.127702524,
+      "long_direct_A": 7.535251229,
+      "long_reduced_A": 0.031955484
+     },
+     "D2056": {
+      "metric_A": 2.16457647,
+      "long_direct_A": 8.564147208,
+      "long_reduced_A": 0.049487993
+     },
+     "D2077": {
+      "metric_A": 3.116986757,
+      "long_direct_A": 9.695913275,
+      "long_reduced_A": 0.03858581
+     },
+     "D2084": {
+      "metric_A": 2.740665656,
+      "long_direct_A": 8.761853963,
+      "long_reduced_A": 0.034595925
+     },
+     "D1026": {
+      "metric_A": 3.60651842,
+      "long_direct_A": 13.69013314
+     },
+     "D1027": {
+      "metric_A": 3.463303795,
+      "long_direct_A": 12.280107644
+     },
+     "D1032": {
+      "metric_A": 3.266356422,
+      "long_direct_A": 12.454328364
+     },
+     "D1033": {
+      "metric_A": 3.150843834,
+      "long_direct_A": 12.282169835
+     },
+     "D2051": {
+      "metric_A": 2.079048291,
+      "long_direct_A": 7.321510451,
+      "long_reduced_A": 0.032381906,
+      "long_reduced_B": 0.035038957
+     },
+     "D2062": {
+      "metric_A": 2.18383565,
+      "long_direct_A": 7.791536287,
+      "long_reduced_A": 0.033006969,
+      "long_reduced_B": 0.021629915
+     },
+     "D2079": {
+      "metric_A": 2.300399936,
+      "long_direct_A": 7.549892179,
+      "long_reduced_A": 0.032452897,
+      "long_reduced_B": 0.0129733
+     },
+     "D2090": {
+      "metric_A": 2.118165717,
+      "long_direct_A": 7.216266202,
+      "long_reduced_A": 0.031738703,
+      "long_reduced_B": 0.011848546
+     },
+     "D1023": {
+      "metric_A": 3.136604628,
+      "long_direct_A": 6.924260847
+     },
+     "D1025": {
+      "metric_A": 3.085542741,
+      "long_direct_A": 6.71389072
+     },
+     "D1029": {
+      "metric_A": 3.160045143,
+      "long_direct_A": 6.924015302
+     },
+     "D1031": {
+      "metric_A": 3.188523655,
+      "long_direct_A": 6.828544313
+     },
+     "D2044": {
+      "metric_A": 2.049813165,
+      "long_reduced_A": 0.019018984,
+      "long_reduced_B": 0.00507492
+     },
+     "D2053": {
+      "metric_A": 2.076342439,
+      "long_reduced_A": 0.018426502,
+      "long_reduced_B": 0.005644502
+     },
+     "D2072": {
+      "metric_A": 2.121876297,
+      "long_reduced_A": 0.019416386,
+      "long_reduced_B": 0.004952549
+     },
+     "D2081": {
+      "metric_A": 2.109175988,
+      "long_reduced_A": 0.018951644,
+      "long_reduced_B": 0.004863989
+     },
+     "D1022": {
+      "metric_A": 3.203333586
+     },
+     "D1024": {
+      "metric_A": 3.11446328
+     },
+     "D1028": {
+      "metric_A": 3.438686285
+     },
+     "D1030": {
+      "metric_A": 3.382151526
+     }
+    },
+    "wall_seconds": 422
+   },
+   "box_ladder_archived_seconds": {
+    "D0466 K8 npts32": {
+     "A-direct": 32.817094618,
+     "A-reduced": 8.416639064
+    },
+    "D0466 K8 npts48": {
+     "A-direct": 94.431475787,
+     "A-reduced": 21.415975961
+    },
+    "D0466 K8 npts64": {
+     "A-direct": 228.547605079,
+     "A-reduced": 51.382009359
+    },
+    "D0466 K16 npts48": {
+     "A-direct": 177.121023298,
+     "A-reduced": 43.746229942
+    },
+    "D0159 K8 npts32": {
+     "A-direct": 51.658313807
+    },
+    "D0159 K8 npts48": {
+     "A-direct": 190.366069561
+    },
+    "D0159 K8 npts64": {
+     "A-direct": 465.783230995
+    },
+    "D0159 K16 npts48": {
+     "A-direct": 221.083886617
+    }
+   },
+   "identity_runs_wall_seconds": {
+    "WP4": 56,
+    "WP5_part1": 1816,
+    "WP5_part2": 758
+   },
+   "total_cpu_used_hours_approx": 1.6,
+   "cap_cpu_hours": 25
+  },
+  "projection": {
+   "label": "ESTIMATE (not a measurement); basis given per item",
+   "remaining_WP4": {
+    "scope": "15 families, 23 n_l^1 hosts, 69 graphs (each host gives its light-quark graph directly and the ghost/gluon graphs by the bubble relation)",
+    "estimate_cpu_hours": "1-2 (under 30 min wall on 4 cores)",
+    "basis": [
+     "pilot family measured at 70 s for nominal + high resolution, three methods, both events, all charts",
+     "scan-WP4.json: other hosts cost 0.5-2.5 x the pilot host at equal settings",
+     "23 x 70 s x <= 2.5 = 1.1 CPU-h, plus ~0.5 CPU-h of per-host V-c1/V-d1 checks"
+    ],
+    "readiness": "ready: route A runs on all 24 hosts, no S1 fallback; Ward identity and direct-vs-reduced checks pass on every host",
+    "route_coverage": {
+     "X4669eae71a (4 families, 4 hosts, 12 graphs, incl. pilot)": "metric A,B; longitudinal A-direct, A-reduced, B-reduced",
+     "X943a7fd494 (4 families, 8 hosts, 24 graphs)": "metric A,B; longitudinal A-reduced, B-reduced (A-direct needs subtraction order 3: refused)",
+     "Xa4b01b253d (4 families, 8 hosts, 24 graphs)": "metric A only (route condition fails, G0hat(0) = 0); longitudinal A-direct, A-reduced, B-reduced",
+     "X1ac46373a4 (4 families, 4 hosts, 12 graphs)": "metric A only (route condition fails, G0hat(0) < 0); longitudinal A-direct, A-reduced"
+    },
+    "expected_accuracy": "about 1e-8 of the largest coefficient as in the pilot; the 36 graphs with a route-A-only metric part rely on resolution and eps-circle variation"
+   },
+   "gg_part_of_WP5": {
+    "scope": "28 families, 28 n_l^1 hosts (all 4-propagator boxes), 84 graphs",
+    "estimate": "BLOCKED: no values can be produced with this kernel as it stands",
+    "blockers": [
+     "route A does not converge on 4-propagator pieces (see failed_or_unmet_first)",
+     "no second route: route B handles 2-3 propagators only",
+     "12 hosts have two three-gluon vertices (reduction not implemented); 4 of them (Xf4a1339106, 12 graphs) also need subtraction order 3, so no method for their longitudinal part",
+     "K >= 16 needed on the eps circle (K = 8 aliases the large eps^1, eps^2 box coefficients into the poles)"
+    ],
+    "cost_if_integrator_fixed_at_same_cost": "about 5 CPU-h per host and event at pilot resolution (K 32, npts 128), i.e. ~280 CPU-h for 28 hosts x 2 events before high-resolution runs",
+    "cost_basis": "box ladder: D0159 52 s (npts 32) -> 466 s (npts 64) at K 8, two parts, one event; cost ~ K x npts^3.3; extrapolated from 2 hosts. A different integrator (lattice/QMC or adaptive) would have its own cost model."
+   }
+  },
+  "inputs": {
+   "routes": "<private path> directory>/inputs/native-five.json.gz",
+   "graph_plan": "<private path> directory>/out/graph-plan.tsv",
+   "route_condition": "<private path> directory>/out/hypergeometric-route-condition.json",
+   "commands": "benchmarks/gg-crossline-kernel-pilot/runs/commands.sh",
+   "readme": "benchmarks/gg-crossline-kernel-pilot/README.md"
+  },
+  "files_sha256_paths_relative_to_worktree": {
+   "benchmarks/gg-crossline-kernel-pilot/README.md": "5e4cf32844f452ad49502120853054fd76bacff11b63c95afda3518a46a503c3",
+   "benchmarks/gg-crossline-kernel-pilot/runs/box-D0159-k16-n48.json": "4ff4bc3b1756f08946b34d68a78e4a0b00728566be6f579e9ec95e7b3a4cecc8",
+   "benchmarks/gg-crossline-kernel-pilot/runs/box-D0159-k8-n32.json": "2e2115f3487eb1b6cf119606a7cf21cfc0db40c9fe6e427fc8c98a40e27173ac",
+   "benchmarks/gg-crossline-kernel-pilot/runs/box-D0159-k8-n48.json": "a58009df388214214da5f74cc53387cfee0abdce42f25757571bc5bef9b6f54b",
+   "benchmarks/gg-crossline-kernel-pilot/runs/box-D0159-k8-n64.json": "9ebf04547830d91ae3de40c4724131ac75f3176a6a8c9375d48347f905fb915a",
+   "benchmarks/gg-crossline-kernel-pilot/runs/box-D0466-k16-n48.json": "fd56d38569c8419f968647b65e27b36a8af1688e3d5d9f2e5ade4a5d24002efc",
+   "benchmarks/gg-crossline-kernel-pilot/runs/box-D0466-k8-n32.json": "4fdf495113e13f59b07eeab497ec9b35fb42efbfeefef7b7324236c768dc831f",
+   "benchmarks/gg-crossline-kernel-pilot/runs/box-D0466-k8-n48.json": "5f4d02799b3066f3b9283d6cb87dee849055022e0aca76b2e903164578f34a68",
+   "benchmarks/gg-crossline-kernel-pilot/runs/box-D0466-k8-n64.json": "570288a793c77627861f45696edcbb7c8d7826178d4884f969b375b4bd024c47",
+   "benchmarks/gg-crossline-kernel-pilot/runs/checks.json": "482e0237df0cc0a5b0157fe4b7454291efe21c6fd411e26946c582b9783eaaa7",
+   "benchmarks/gg-crossline-kernel-pilot/runs/commands.sh": "79619ddbd12620707ca69ce4d3ca58e94cc9408d4fb92319e90e069d9b09ca85",
+   "benchmarks/gg-crossline-kernel-pilot/runs/e2e-D0070-D0241-D0504.json": "06816a0726738c1e7f0b9e9c4a7d90a89476c51489ac18e2947b217431609771",
+   "benchmarks/gg-crossline-kernel-pilot/runs/e2e-D0071-D0240-D0503.json": "389cd76dc646ba049fd56b987a8f0e9116559131690e923d2ea305364ca96993",
+   "benchmarks/gg-crossline-kernel-pilot/runs/e2e-D0074-D0245-D0512.json": "1ac71c5ce24f52f23a6a2dd53a70d023035819fafd00500c93c8190485618063",
+   "benchmarks/gg-crossline-kernel-pilot/runs/e2e-D0075-D0244-D0511.json": "c1565af47ecaedf18450f3b67d73f883aeb977647ac63ce4d6b40d6f7f43218d",
+   "benchmarks/gg-crossline-kernel-pilot/runs/e2e-comparison.json": "98c622977c6c02db6f9aeb0b69b435685ef791d741e1e687cd8a8d64b3822f4a",
+   "benchmarks/gg-crossline-kernel-pilot/runs/identity-WP4.json": "11a873a82e061565bd177d2b3a097947c4c7e8cdb20121560558cc8d33908a19",
+   "benchmarks/gg-crossline-kernel-pilot/runs/identity-WP5-part1.json": "60af01fe23c0b199eef838b138f21eeb40babaeeabffea2d88ef574418edd744",
+   "benchmarks/gg-crossline-kernel-pilot/runs/identity-WP5-part2.json": "7d01af066ac637dac1eb0a9417c393fbf2f7cb209c4201ae93471166525b57be",
+   "benchmarks/gg-crossline-kernel-pilot/runs/pilot-highres.json": "fb826c9550c0553f2e20dfa25491a1a5680bc5e30c0c1232f109b46509f46812",
+   "benchmarks/gg-crossline-kernel-pilot/runs/pilot-nominal.json": "0f81c7c44437694d6b6143586dd1357c4ac05ffc48e2cf0d4c9148990c2a6170",
+   "benchmarks/gg-crossline-kernel-pilot/runs/scan-WP4-nl1.ids": "60b1a102f7c2994a986d3dadb984f92f39761bcc6899ed2245154c8e7fedc07c",
+   "benchmarks/gg-crossline-kernel-pilot/runs/scan-WP4.json": "dfa41eddad0decc1dab88e0a673338f60e8d4d3e09e82f111990cd4067abed10",
+   "benchmarks/gg-crossline-kernel-pilot/runs/scan-WP5-nl1-part1.ids": "c69d71c7c4e731a0c27885c6466c6fc1d15655c8beabe1ff75695bdd36f43172",
+   "benchmarks/gg-crossline-kernel-pilot/runs/scan-WP5-nl1-part2.ids": "b5ec289c4d875196e5dc3b76d5482b78c21e29315c98d651d648f6a4b9e6b789",
+   "benchmarks/gg-crossline-kernel-pilot/runs/scan-WP5-nl1.ids": "ffed4001cd0b82d8c9cda24c9b2dc8da5e9852335e86081fb985a7dfc4b09f6f",
+   "benchmarks/gg-crossline-kernel-pilot/runs/scan-WP5.json": "31105436bb828001dac01bc04dbc6f27724bc243cd0cbbccfc4cf2410b25227b",
+   "benchmarks/gg-crossline-kernel-pilot/verify_e2e.py": "6d5fbc27afe01b7dbb94186594f41a409d8af72f5cdda566e5e54a90c82ab0ac",
+   "src/bin/gg_crossline.rs": "f36b728906a352286b3e194a1246f15e3da98c7d6473667ceb79cb72a595c3d5",
+   "src/two_loop/crossline.rs": "4f281a09e00f3f44ef81a46b1e2e89f99c0cba29a17c19544fe3201819d34ba9",
+   "src/two_loop/crossline/cx.rs": "c42e77b68f4194955abdfcc53e779e8f3698ad138a4ad44e961c5a39885dba4c",
+   "src/two_loop/crossline/engine.rs": "6f5246b0fc88a321e95e8d04afb61f08a91623fc54056e9a9aabe2e7618b119c",
+   "src/two_loop/crossline/gg.rs": "043dd662a677397fdd861b703255b29dd0f28bfb43c4d80926a469fdbbf3f098",
+   "src/two_loop/crossline/hyper.rs": "dfcfec27bdc37525dd06b229a2a6bdc0038738523b916a4230a76abe34629ff2",
+   "src/two_loop/crossline/secdec.rs": "f178e8f1baf56d74851b9f89ce9ff6418201ba82e5794551510104982f829613"
+  },
+  "policy": {
+   "no_deletion": true,
+   "no_push": true,
+   "no_post": true,
+   "cluster_jobs": 0,
+   "symbolica_via_wrapper_only": true,
+   "cargo_target_dir": "<private path>"
+  }
+ }
+}

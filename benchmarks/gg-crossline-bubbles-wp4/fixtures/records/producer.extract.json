@@ -1,0 +1,2722 @@
+{
+ "extract_of": "the producer record (WP4 production)",
+ "full_record_sha256": "863d6d592764da0e89b7f970d16034295f1838d72ae7089740a397aa59a68fea",
+ "redaction_rule": [
+  "a campaign directory prefix (the campaign's checks directory followed by one directory name) -> '<private directory>/'; the campaign's checks directory itself -> removed",
+  "a path under a private file-system root -> '<private path>'",
+  "the name of any directory of the campaign's private checks tree (a worker directory), with any path continuation -> '<private directory>'",
+  "the account name after the model name, and any other account name -> removed",
+  "the producer's two-letter account label -> 'the producer' (possessive: 'the producer's'); the reviewer's -> 'the reviewer'; any other two-letter account label -> 'another account'",
+  "the at-sign -> ' at '"
+ ],
+ "note": "whole record; every string (keys included) passed through the redaction rule; numbers, booleans and structure unchanged",
+ "record": {
+  "schema": "gg-wp4-crossline-production/1",
+  "created_utc": "2026-12-11T00:56:57Z",
+  "failed_or_unmet_first": [
+   {
+    "item": "lambda=4 contour variation at 1 TeV, D0470 (H823ff6b597) and D0478 (Hf53d98ec0b), X1ac46373a4 single-route longitudinal part",
+    "status": "control not met at nominal resolution; converging with resolution",
+    "evidence": "nominal lambda=4 vs lambda=8: D0470 A-direct 1.2, A-reduced 0.29; D0478 6.6e-4 (mu=mt charts, longitudinal part, a ~100x cancellation there; host series differ only 2e-6). lambda=4 at high resolution: D0470 1.3e-3, D0478 1.6e-8; lambda=12: D0470 4.0e-6, D0478 4.5e-10; metric part <= 1.1e-8 for every lambda. runs/lam-compare.txt",
+    "consequence": "D0470's three graphs carry uncertainty 1.3e-3 (the lambda=4 high-resolution spread, included conservatively); all other graphs <= 3.9e-7"
+   },
+   {
+    "item": "last minimal hitting set (--last-set 1) is not an independent control",
+    "evidence": "bit-identical to the default on every host: all WP4 host pieces (2-3 propagators) have a unique minimal hitting set"
+   },
+   {
+    "item": "analytic leading pole: the derived eps^-1 relation (1/2) does not apply to X943a7fd494 and Xa4b01b253d",
+    "evidence": "the integer-power metric part has an eps^-2 pole there; the eps^-2 ratio dressed/integer is exactly 1/4 (X943a7fd494, two-route; follows from two endpoint variables with exponent -1-2eps vs -1-eps) and exactly 1/3 (Xa4b01b253d, single-route) to <= 9e-14; the 1/3 is observed, not derived"
+   },
+   {
+    "item": "production binary build (a266842) CPU not in the rusage ledger (built before the ledger existed)"
+   }
+  ],
+  "scope": {
+   "fixed_families": 16,
+   "hosts": 24,
+   "graphs": 72,
+   "new": "15 families, 23 hosts, 69 graphs",
+   "pilot": "H4669eae71a, D0500 + ghost/gluon partners (3 graphs), recomputed",
+   "events": [
+    "archived (sqrt s = 500 GeV)",
+    "authors1tev (sqrt s = 1 TeV)"
+   ],
+   "charts": [
+    "event",
+    "mu2=1|raw",
+    "mu=mt",
+    "exp"
+   ],
+   "orders": "eps^-4..eps^0 (eps^1, eps^2 kept in run files)",
+   "parts": [
+    "graph",
+    "metric",
+    "longitudinal"
+   ],
+   "primary_value": "high resolution (K48, rho 0.15, npts/hnpts 192), route A on the Ward-reduced pieces (A-reduced)",
+   "methods": "second-order subtraction and non-Abelian (Ward) reduction exactly as validated in benchmarks/gg-crossline-kernel-pilot"
+  },
+  "commits": {
+   "branch": "t3/gg-crossline-kernel-extensions",
+   "head": "fe34df3325f0ac90d2a7132627cea566b6f75621",
+   "production_binary_commit": "a266842",
+   "production_binary_sha256": "e87a1fa6cb2ea2b9fade9523f0b243cb5847a67686fcd5a988e4ae3ec6aba41a",
+   "pushed": false,
+   "worktree": "<private path>"
+  },
+  "summary": {
+   "two_route_graphs": 36,
+   "single_route_metric_graphs": 36,
+   "single_route_longitudinal_graphs": 12,
+   "route_A_vs_B_metric_max": 7.6e-10,
+   "route_A_vs_B_reduced_longitudinal_max": 8.2e-11,
+   "reduced_vs_direct_longitudinal_route_A_max": 2e-09,
+   "integer_power_route_A_vs_NinjaRS_max": 1.2676009497177087e-11,
+   "integer_power_route_B_vs_NinjaRS_max": 4.900364876712879e-14,
+   "leading_pole_max_deviation": 1.083929874090886e-11,
+   "permuted_partner_worst": 1.9634512347760025e-12,
+   "pilot_reproduction_max_relative": 0.0,
+   "max_uncertainty_excluding_D0470": 3.9171190446396974e-07,
+   "README": "benchmarks/gg-wp4-crossline-production/README.md"
+  },
+  "one_loop_library_cross_check": {
+   "library": "NinjaRS (oneloopmaster's crates, git rev 41e21234740802cf367bca9b0eb1cd36f88edc4a, its own pinned Symbolica), built as a separate binary (onelooplib/, CARGO_TARGET_DIR under <private path>), exchanging data through files (runs/lib-request.json -> lib-output.json), run through <private path>",
+   "scope": "integer-power (nu_d = 1) metric part of all 24 hosts x 2 events = 48 one-loop tensor integrals",
+   "cpu_seconds": 3270.826616,
+   "under_1_cpu_h": true,
+   "tirust_collier": "not needed (NinjaRS reached all 48)"
+  },
+  "graphs": [
+   {
+    "graph": "D0470",
+    "bubble": "light-quark loop",
+    "host": "D0470",
+    "fixed_family": "H823ff6b597",
+    "cross_family": "X1ac46373a4",
+    "status": "computed",
+    "metric_part": "single-route (route A only)",
+    "longitudinal_part": "single-route (route A, reduced and direct)",
+    "uncertainty_relative_to_max_coefficient": 0.001299276908148368,
+    "controls": {
+     "archived": {
+      "integer_power_route_a_vs_NinjaRS": 2.0693991684931016e-12,
+      "integer_power_route_b_vs_NinjaRS": null,
+      "leading_pole": {
+       "relation": "eps^-1 dressed = 1/2 eps^-1 integer (derived)",
+       "deviation": 1.3441594908555439e-14
+      },
+      "permuted_partners_worst": 4.72814254634704e-14
+     },
+     "authors1tev": {
+      "integer_power_route_a_vs_NinjaRS": 5.6512331694758994e-12,
+      "integer_power_route_b_vs_NinjaRS": null,
+      "leading_pole": {
+       "relation": "eps^-1 dressed = 1/2 eps^-1 integer (derived)",
+       "deviation": 1.083929874090886e-11
+      },
+      "permuted_partners_worst": 9.632300239849248e-14
+     }
+    },
+    "cpu_seconds_measured_host_runs": 243.015411,
+    "cpu_seconds_per_graph_share": 81.005137
+   },
+   {
+    "graph": "D0358",
+    "bubble": "ghost loop",
+    "host": "D0470",
+    "fixed_family": "H823ff6b597",
+    "cross_family": "X1ac46373a4",
+    "status": "computed",
+    "metric_part": "single-route (route A only)",
+    "longitudinal_part": "single-route (route A, reduced and direct)",
+    "uncertainty_relative_to_max_coefficient": 0.0012992769081211053,
+    "controls": {
+     "archived": {
+      "integer_power_route_a_vs_NinjaRS": 2.0693991684931016e-12,
+      "integer_power_route_b_vs_NinjaRS": null,
+      "leading_pole": {
+       "relation": "eps^-1 dressed = 1/2 eps^-1 integer (derived)",
+       "deviation": 1.3441594908555439e-14
+      },
+      "permuted_partners_worst": 4.72814254634704e-14
+     },
+     "authors1tev": {
+      "integer_power_route_a_vs_NinjaRS": 5.6512331694758994e-12,
+      "integer_power_route_b_vs_NinjaRS": null,
+      "leading_pole": {
+       "relation": "eps^-1 dressed = 1/2 eps^-1 integer (derived)",
+       "deviation": 1.083929874090886e-11
+      },
+      "permuted_partners_worst": 9.632300239849248e-14
+     }
+    },
+    "cpu_seconds_measured_host_runs": 243.015411,
+    "cpu_seconds_per_graph_share": 81.005137
+   },
+   {
+    "graph": "D0842",
+    "bubble": "gluon loop",
+    "host": "D0470",
+    "fixed_family": "H823ff6b597",
+    "cross_family": "X1ac46373a4",
+    "status": "computed",
+    "metric_part": "single-route (route A only)",
+    "longitudinal_part": "single-route (route A, reduced and direct)",
+    "uncertainty_relative_to_max_coefficient": 0.0012729549595832455,
+    "controls": {
+     "archived": {
+      "integer_power_route_a_vs_NinjaRS": 2.0693991684931016e-12,
+      "integer_power_route_b_vs_NinjaRS": null,
+      "leading_pole": {
+       "relation": "eps^-1 dressed = 1/2 eps^-1 integer (derived)",
+       "deviation": 1.3441594908555439e-14
+      },
+      "permuted_partners_worst": 4.72814254634704e-14
+     },
+     "authors1tev": {
+      "integer_power_route_a_vs_NinjaRS": 5.6512331694758994e-12,
+      "integer_power_route_b_vs_NinjaRS": null,
+      "leading_pole": {
+       "relation": "eps^-1 dressed = 1/2 eps^-1 integer (derived)",
+       "deviation": 1.083929874090886e-11
+      },
+      "permuted_partners_worst": 9.632300239849248e-14
+     }
+    },
+    "cpu_seconds_measured_host_runs": 243.015411,
+    "cpu_seconds_per_graph_share": 81.005137
+   },
+   {
+    "graph": "D0478",
+    "bubble": "light-quark loop",
+    "host": "D0478",
+    "fixed_family": "Hf53d98ec0b",
+    "cross_family": "X1ac46373a4",
+    "status": "computed",
+    "metric_part": "single-route (route A only)",
+    "longitudinal_part": "single-route (route A, reduced and direct)",
+    "uncertainty_relative_to_max_coefficient": 1.2143409094712673e-08,
+    "controls": {
+     "archived": {
+      "integer_power_route_a_vs_NinjaRS": 2.5842323800483293e-12,
+      "integer_power_route_b_vs_NinjaRS": null,
+      "leading_pole": {
+       "relation": "eps^-1 dressed = 1/2 eps^-1 integer (derived)",
+       "deviation": 1.3151357780350243e-14
+      },
+      "permuted_partners_worst": 5.4806982244187705e-14
+     },
+     "authors1tev": {
+      "integer_power_route_a_vs_NinjaRS": 9.402484809523322e-13,
+      "integer_power_route_b_vs_NinjaRS": null,
+      "leading_pole": {
+       "relation": "eps^-1 dressed = 1/2 eps^-1 integer (derived)",
+       "deviation": 2.6791867677610985e-14
+      },
+      "permuted_partners_worst": 8.987406286561409e-13
+     }
+    },
+    "cpu_seconds_measured_host_runs": 260.713545,
+    "cpu_seconds_per_graph_share": 86.904515
+   },
+   {
+    "graph": "D0362",
+    "bubble": "ghost loop",
+    "host": "D0478",
+    "fixed_family": "Hf53d98ec0b",
+    "cross_family": "X1ac46373a4",
+    "status": "computed",
+    "metric_part": "single-route (route A only)",
+    "longitudinal_part": "single-route (route A, reduced and direct)",
+    "uncertainty_relative_to_max_coefficient": 1.2143402178273377e-08,
+    "controls": {
+     "archived": {
+      "integer_power_route_a_vs_NinjaRS": 2.5842323800483293e-12,
+      "integer_power_route_b_vs_NinjaRS": null,
+      "leading_pole": {
+       "relation": "eps^-1 dressed = 1/2 eps^-1 integer (derived)",
+       "deviation": 1.3151357780350243e-14
+      },
+      "permuted_partners_worst": 5.4806982244187705e-14
+     },
+     "authors1tev": {
+      "integer_power_route_a_vs_NinjaRS": 9.402484809523322e-13,
+      "integer_power_route_b_vs_NinjaRS": null,
+      "leading_pole": {
+       "relation": "eps^-1 dressed = 1/2 eps^-1 integer (derived)",
+       "deviation": 2.6791867677610985e-14
+      },
+      "permuted_partners_worst": 8.987406286561409e-13
+     }
+    },
+    "cpu_seconds_measured_host_runs": 260.713545,
+    "cpu_seconds_per_graph_share": 86.904515
+   },
+   {
+    "graph": "D0849",
+    "bubble": "gluon loop",
+    "host": "D0478",
+    "fixed_family": "Hf53d98ec0b",
+    "cross_family": "X1ac46373a4",
+    "status": "computed",
+    "metric_part": "single-route (route A only)",
+    "longitudinal_part": "single-route (route A, reduced and direct)",
+    "uncertainty_relative_to_max_coefficient": 1.5898114995772864e-08,
+    "controls": {
+     "archived": {
+      "integer_power_route_a_vs_NinjaRS": 2.5842323800483293e-12,
+      "integer_power_route_b_vs_NinjaRS": null,
+      "leading_pole": {
+       "relation": "eps^-1 dressed = 1/2 eps^-1 integer (derived)",
+       "deviation": 1.3151357780350243e-14
+      },
+      "permuted_partners_worst": 5.4806982244187705e-14
+     },
+     "authors1tev": {
+      "integer_power_route_a_vs_NinjaRS": 9.402484809523322e-13,
+      "integer_power_route_b_vs_NinjaRS": null,
+      "leading_pole": {
+       "relation": "eps^-1 dressed = 1/2 eps^-1 integer (derived)",
+       "deviation": 2.6791867677610985e-14
+      },
+      "permuted_partners_worst": 8.987406286561409e-13
+     }
+    },
+    "cpu_seconds_measured_host_runs": 260.713545,
+    "cpu_seconds_per_graph_share": 86.904515
+   },
+   {
+    "graph": "D0498",
+    "bubble": "light-quark loop",
+    "host": "D0498",
+    "fixed_family": "H1ac46373a4",
+    "cross_family": "X1ac46373a4",
+    "status": "computed",
+    "metric_part": "single-route (route A only)",
+    "longitudinal_part": "single-route (route A, reduced and direct)",
+    "uncertainty_relative_to_max_coefficient": 8.703851484451265e-10,
+    "controls": {
+     "archived": {
+      "integer_power_route_a_vs_NinjaRS": 4.157279019483946e-12,
+      "integer_power_route_b_vs_NinjaRS": null,
+      "leading_pole": {
+       "relation": "eps^-1 dressed = 1/2 eps^-1 integer (derived)",
+       "deviation": 3.124064076897095e-14
+      },
+      "permuted_partners_worst": 4.584072070315261e-14
+     },
+     "authors1tev": {
+      "integer_power_route_a_vs_NinjaRS": 1.1009160221369426e-12,
+      "integer_power_route_b_vs_NinjaRS": null,
+      "leading_pole": {
+       "relation": "eps^-1 dressed = 1/2 eps^-1 integer (derived)",
+       "deviation": 4.681693783802924e-15
+      },
+      "permuted_partners_worst": 1.9634512347760025e-12
+     }
+    },
+    "cpu_seconds_measured_host_runs": 144.27582999999998,
+    "cpu_seconds_per_graph_share": 48.091943333333326
+   },
+   {
+    "graph": "D0386",
+    "bubble": "ghost loop",
+    "host": "D0498",
+    "fixed_family": "H1ac46373a4",
+    "cross_family": "X1ac46373a4",
+    "status": "computed",
+    "metric_part": "single-route (route A only)",
+    "longitudinal_part": "single-route (route A, reduced and direct)",
+    "uncertainty_relative_to_max_coefficient": 8.703817268341686e-10,
+    "controls": {
+     "archived": {
+      "integer_power_route_a_vs_NinjaRS": 4.157279019483946e-12,
+      "integer_power_route_b_vs_NinjaRS": null,
+      "leading_pole": {
+       "relation": "eps^-1 dressed = 1/2 eps^-1 integer (derived)",
+       "deviation": 3.124064076897095e-14
+      },
+      "permuted_partners_worst": 4.584072070315261e-14
+     },
+     "authors1tev": {
+      "integer_power_route_a_vs_NinjaRS": 1.1009160221369426e-12,
+      "integer_power_route_b_vs_NinjaRS": null,
+      "leading_pole": {
+       "relation": "eps^-1 dressed = 1/2 eps^-1 integer (derived)",
+       "deviation": 4.681693783802924e-15
+      },
+      "permuted_partners_worst": 1.9634512347760025e-12
+     }
+    },
+    "cpu_seconds_measured_host_runs": 144.27582999999998,
+    "cpu_seconds_per_graph_share": 48.091943333333326
+   },
+   {
+    "graph": "D0884",
+    "bubble": "gluon loop",
+    "host": "D0498",
+    "fixed_family": "H1ac46373a4",
+    "cross_family": "X1ac46373a4",
+    "status": "computed",
+    "metric_part": "single-route (route A only)",
+    "longitudinal_part": "single-route (route A, reduced and direct)",
+    "uncertainty_relative_to_max_coefficient": 8.396336447303284e-10,
+    "controls": {
+     "archived": {
+      "integer_power_route_a_vs_NinjaRS": 4.157279019483946e-12,
+      "integer_power_route_b_vs_NinjaRS": null,
+      "leading_pole": {
+       "relation": "eps^-1 dressed = 1/2 eps^-1 integer (derived)",
+       "deviation": 3.124064076897095e-14
+      },
+      "permuted_partners_worst": 4.584072070315261e-14
+     },
+     "authors1tev": {
+      "integer_power_route_a_vs_NinjaRS": 1.1009160221369426e-12,
+      "integer_power_route_b_vs_NinjaRS": null,
+      "leading_pole": {
+       "relation": "eps^-1 dressed = 1/2 eps^-1 integer (derived)",
+       "deviation": 4.681693783802924e-15
+      },
+      "permuted_partners_worst": 1.9634512347760025e-12
+     }
+    },
+    "cpu_seconds_measured_host_runs": 144.27582999999998,
+    "cpu_seconds_per_graph_share": 48.091943333333326
+   },
+   {
+    "graph": "D0506",
+    "bubble": "light-quark loop",
+    "host": "D0506",
+    "fixed_family": "H3d875ce419",
+    "cross_family": "X1ac46373a4",
+    "status": "computed",
+    "metric_part": "single-route (route A only)",
+    "longitudinal_part": "single-route (route A, reduced and direct)",
+    "uncertainty_relative_to_max_coefficient": 6.910465620947893e-10,
+    "controls": {
+     "archived": {
+      "integer_power_route_a_vs_NinjaRS": 3.688598520655388e-12,
+      "integer_power_route_b_vs_NinjaRS": null,
+      "leading_pole": {
+       "relation": "eps^-1 dressed = 1/2 eps^-1 integer (derived)",
+       "deviation": 2.044718100429817e-14
+      },
+      "permuted_partners_worst": 3.12910691511593e-14
+     },
+     "authors1tev": {
+      "integer_power_route_a_vs_NinjaRS": 1.6999353580063313e-12,
+      "integer_power_route_b_vs_NinjaRS": null,
+      "leading_pole": {
+       "relation": "eps^-1 dressed = 1/2 eps^-1 integer (derived)",
+       "deviation": 2.7116744399127395e-15
+      },
+      "permuted_partners_worst": 8.539354028430564e-13
+     }
+    },
+    "cpu_seconds_measured_host_runs": 169.82108,
+    "cpu_seconds_per_graph_share": 56.60702666666666
+   },
+   {
+    "graph": "D0390",
+    "bubble": "ghost loop",
+    "host": "D0506",
+    "fixed_family": "H3d875ce419",
+    "cross_family": "X1ac46373a4",
+    "status": "computed",
+    "metric_part": "single-route (route A only)",
+    "longitudinal_part": "single-route (route A, reduced and direct)",
+    "uncertainty_relative_to_max_coefficient": 1.0687703337496534e-09,
+    "controls": {
+     "archived": {
+      "integer_power_route_a_vs_NinjaRS": 3.688598520655388e-12,
+      "integer_power_route_b_vs_NinjaRS": null,
+      "leading_pole": {
+       "relation": "eps^-1 dressed = 1/2 eps^-1 integer (derived)",
+       "deviation": 2.044718100429817e-14
+      },
+      "permuted_partners_worst": 3.12910691511593e-14
+     },
+     "authors1tev": {
+      "integer_power_route_a_vs_NinjaRS": 1.6999353580063313e-12,
+      "integer_power_route_b_vs_NinjaRS": null,
+      "leading_pole": {
+       "relation": "eps^-1 dressed = 1/2 eps^-1 integer (derived)",
+       "deviation": 2.7116744399127395e-15
+      },
+      "permuted_partners_worst": 8.539354028430564e-13
+     }
+    },
+    "cpu_seconds_measured_host_runs": 169.82108,
+    "cpu_seconds_per_graph_share": 56.60702666666666
+   },
+   {
+    "graph": "D0891",
+    "bubble": "gluon loop",
+    "host": "D0506",
+    "fixed_family": "H3d875ce419",
+    "cross_family": "X1ac46373a4",
+    "status": "computed",
+    "metric_part": "single-route (route A only)",
+    "longitudinal_part": "single-route (route A, reduced and direct)",
+    "uncertainty_relative_to_max_coefficient": 7.527638766242982e-10,
+    "controls": {
+     "archived": {
+      "integer_power_route_a_vs_NinjaRS": 3.688598520655388e-12,
+      "integer_power_route_b_vs_NinjaRS": null,
+      "leading_pole": {
+       "relation": "eps^-1 dressed = 1/2 eps^-1 integer (derived)",
+       "deviation": 2.044718100429817e-14
+      },
+      "permuted_partners_worst": 3.12910691511593e-14
+     },
+     "authors1tev": {
+      "integer_power_route_a_vs_NinjaRS": 1.6999353580063313e-12,
+      "integer_power_route_b_vs_NinjaRS": null,
+      "leading_pole": {
+       "relation": "eps^-1 dressed = 1/2 eps^-1 integer (derived)",
+       "deviation": 2.7116744399127395e-15
+      },
+      "permuted_partners_worst": 8.539354028430564e-13
+     }
+    },
+    "cpu_seconds_measured_host_runs": 169.82108,
+    "cpu_seconds_per_graph_share": 56.60702666666666
+   },
+   {
+    "graph": "D0472",
+    "bubble": "light-quark loop",
+    "host": "D0472",
+    "fixed_family": "Hb38c4945c5",
+    "cross_family": "X4669eae71a",
+    "status": "computed",
+    "metric_part": "two routes (A, B)",
+    "longitudinal_part": "two routes (A, B)",
+    "uncertainty_relative_to_max_coefficient": 2.570099958204224e-07,
+    "controls": {
+     "archived": {
+      "integer_power_route_a_vs_NinjaRS": 2.0713751412230523e-12,
+      "integer_power_route_b_vs_NinjaRS": 3.53262276854685e-14,
+      "leading_pole": {
+       "relation": "eps^-1 dressed = 1/2 eps^-1 integer (derived)",
+       "deviation": 1.2128306798976574e-14
+      },
+      "permuted_partners_worst": 4.119733057843352e-14
+     },
+     "authors1tev": {
+      "integer_power_route_a_vs_NinjaRS": 5.645268560178078e-12,
+      "integer_power_route_b_vs_NinjaRS": 2.629192598025757e-14,
+      "leading_pole": {
+       "relation": "eps^-1 dressed = 1/2 eps^-1 integer (derived)",
+       "deviation": 1.080458213862676e-11
+      },
+      "permuted_partners_worst": 7.190754554244134e-14
+     }
+    },
+    "cpu_seconds_measured_host_runs": 112.36962299999999,
+    "cpu_seconds_per_graph_share": 37.456540999999994
+   },
+   {
+    "graph": "D0356",
+    "bubble": "ghost loop",
+    "host": "D0472",
+    "fixed_family": "Hb38c4945c5",
+    "cross_family": "X4669eae71a",
+    "status": "computed",
+    "metric_part": "two routes (A, B)",
+    "longitudinal_part": "two routes (A, B)",
+    "uncertainty_relative_to_max_coefficient": 3.9171190446396974e-07,
+    "controls": {
+     "archived": {
+      "integer_power_route_a_vs_NinjaRS": 2.0713751412230523e-12,
+      "integer_power_route_b_vs_NinjaRS": 3.53262276854685e-14,
+      "leading_pole": {
+       "relation": "eps^-1 dressed = 1/2 eps^-1 integer (derived)",
+       "deviation": 1.2128306798976574e-14
+      },
+      "permuted_partners_worst": 4.119733057843352e-14
+     },
+     "authors1tev": {
+      "integer_power_route_a_vs_NinjaRS": 5.645268560178078e-12,
+      "integer_power_route_b_vs_NinjaRS": 2.629192598025757e-14,
+      "leading_pole": {
+       "relation": "eps^-1 dressed = 1/2 eps^-1 integer (derived)",
+       "deviation": 1.080458213862676e-11
+      },
+      "permuted_partners_worst": 7.190754554244134e-14
+     }
+    },
+    "cpu_seconds_measured_host_runs": 112.36962299999999,
+    "cpu_seconds_per_graph_share": 37.456540999999994
+   },
+   {
+    "graph": "D0840",
+    "bubble": "gluon loop",
+    "host": "D0472",
+    "fixed_family": "Hb38c4945c5",
+    "cross_family": "X4669eae71a",
+    "status": "computed",
+    "metric_part": "two routes (A, B)",
+    "longitudinal_part": "two routes (A, B)",
+    "uncertainty_relative_to_max_coefficient": 2.8462159200858015e-07,
+    "controls": {
+     "archived": {
+      "integer_power_route_a_vs_NinjaRS": 2.0713751412230523e-12,
+      "integer_power_route_b_vs_NinjaRS": 3.53262276854685e-14,
+      "leading_pole": {
+       "relation": "eps^-1 dressed = 1/2 eps^-1 integer (derived)",
+       "deviation": 1.2128306798976574e-14
+      },
+      "permuted_partners_worst": 4.119733057843352e-14
+     },
+     "authors1tev": {
+      "integer_power_route_a_vs_NinjaRS": 5.645268560178078e-12,
+      "integer_power_route_b_vs_NinjaRS": 2.629192598025757e-14,
+      "leading_pole": {
+       "relation": "eps^-1 dressed = 1/2 eps^-1 integer (derived)",
+       "deviation": 1.080458213862676e-11
+      },
+      "permuted_partners_worst": 7.190754554244134e-14
+     }
+    },
+    "cpu_seconds_measured_host_runs": 112.36962299999999,
+    "cpu_seconds_per_graph_share": 37.456540999999994
+   },
+   {
+    "graph": "D0476",
+    "bubble": "light-quark loop",
+    "host": "D0476",
+    "fixed_family": "Hb67775ff98",
+    "cross_family": "X4669eae71a",
+    "status": "computed",
+    "metric_part": "two routes (A, B)",
+    "longitudinal_part": "two routes (A, B)",
+    "uncertainty_relative_to_max_coefficient": 2.8873574430781536e-10,
+    "controls": {
+     "archived": {
+      "integer_power_route_a_vs_NinjaRS": 2.5851416597869415e-12,
+      "integer_power_route_b_vs_NinjaRS": 3.9865341502542727e-14,
+      "leading_pole": {
+       "relation": "eps^-1 dressed = 1/2 eps^-1 integer (derived)",
+       "deviation": 2.1677744095784455e-14
+      },
+      "permuted_partners_worst": 3.256037125569604e-14
+     },
+     "authors1tev": {
+      "integer_power_route_a_vs_NinjaRS": 9.438612509513824e-13,
+      "integer_power_route_b_vs_NinjaRS": 3.1588247506643545e-14,
+      "leading_pole": {
+       "relation": "eps^-1 dressed = 1/2 eps^-1 integer (derived)",
+       "deviation": 2.5082548640853734e-14
+      },
+      "permuted_partners_worst": 7.830818408014357e-14
+     }
+    },
+    "cpu_seconds_measured_host_runs": 103.501651,
+    "cpu_seconds_per_graph_share": 34.50055033333333
+   },
+   {
+    "graph": "D0364",
+    "bubble": "ghost loop",
+    "host": "D0476",
+    "fixed_family": "Hb67775ff98",
+    "cross_family": "X4669eae71a",
+    "status": "computed",
+    "metric_part": "two routes (A, B)",
+    "longitudinal_part": "two routes (A, B)",
+    "uncertainty_relative_to_max_coefficient": 3.603283107083952e-10,
+    "controls": {
+     "archived": {
+      "integer_power_route_a_vs_NinjaRS": 2.5851416597869415e-12,
+      "integer_power_route_b_vs_NinjaRS": 3.9865341502542727e-14,
+      "leading_pole": {
+       "relation": "eps^-1 dressed = 1/2 eps^-1 integer (derived)",
+       "deviation": 2.1677744095784455e-14
+      },
+      "permuted_partners_worst": 3.256037125569604e-14
+     },
+     "authors1tev": {
+      "integer_power_route_a_vs_NinjaRS": 9.438612509513824e-13,
+      "integer_power_route_b_vs_NinjaRS": 3.1588247506643545e-14,
+      "leading_pole": {
+       "relation": "eps^-1 dressed = 1/2 eps^-1 integer (derived)",
+       "deviation": 2.5082548640853734e-14
+      },
+      "permuted_partners_worst": 7.830818408014357e-14
+     }
+    },
+    "cpu_seconds_measured_host_runs": 103.501651,
+    "cpu_seconds_per_graph_share": 34.50055033333333
+   },
+   {
+    "graph": "D0851",
+    "bubble": "gluon loop",
+    "host": "D0476",
+    "fixed_family": "Hb67775ff98",
+    "cross_family": "X4669eae71a",
+    "status": "computed",
+    "metric_part": "two routes (A, B)",
+    "longitudinal_part": "two routes (A, B)",
+    "uncertainty_relative_to_max_coefficient": 3.1118081302430384e-10,
+    "controls": {
+     "archived": {
+      "integer_power_route_a_vs_NinjaRS": 2.5851416597869415e-12,
+      "integer_power_route_b_vs_NinjaRS": 3.9865341502542727e-14,
+      "leading_pole": {
+       "relation": "eps^-1 dressed = 1/2 eps^-1 integer (derived)",
+       "deviation": 2.1677744095784455e-14
+      },
+      "permuted_partners_worst": 3.256037125569604e-14
+     },
+     "authors1tev": {
+      "integer_power_route_a_vs_NinjaRS": 9.438612509513824e-13,
+      "integer_power_route_b_vs_NinjaRS": 3.1588247506643545e-14,
+      "leading_pole": {
+       "relation": "eps^-1 dressed = 1/2 eps^-1 integer (derived)",
+       "deviation": 2.5082548640853734e-14
+      },
+      "permuted_partners_worst": 7.830818408014357e-14
+     }
+    },
+    "cpu_seconds_measured_host_runs": 103.501651,
+    "cpu_seconds_per_graph_share": 34.50055033333333
+   },
+   {
+    "graph": "D0500",
+    "bubble": "light-quark loop",
+    "host": "D0500",
+    "fixed_family": "H4669eae71a",
+    "cross_family": "X4669eae71a",
+    "status": "computed",
+    "metric_part": "two routes (A, B)",
+    "longitudinal_part": "two routes (A, B)",
+    "uncertainty_relative_to_max_coefficient": 4.1140324325478526e-10,
+    "controls": {
+     "archived": {
+      "integer_power_route_a_vs_NinjaRS": 4.157591072939573e-12,
+      "integer_power_route_b_vs_NinjaRS": 4.900364876712879e-14,
+      "leading_pole": {
+       "relation": "eps^-1 dressed = 1/2 eps^-1 integer (derived)",
+       "deviation": 9.779197713683964e-15
+      },
+      "permuted_partners_worst": 4.884055688354341e-14
+     },
+     "authors1tev": {
+      "integer_power_route_a_vs_NinjaRS": 1.1000524472473672e-12,
+      "integer_power_route_b_vs_NinjaRS": 5.711839784123888e-15,
+      "leading_pole": {
+       "relation": "eps^-1 dressed = 1/2 eps^-1 integer (derived)",
+       "deviation": 1.2309381401146412e-14
+      },
+      "permuted_partners_worst": 1.0717228573383712e-13
+     }
+    },
+    "cpu_seconds_measured_host_runs": 98.85679800000001,
+    "cpu_seconds_per_graph_share": 32.952266
+   },
+   {
+    "graph": "D0384",
+    "bubble": "ghost loop",
+    "host": "D0500",
+    "fixed_family": "H4669eae71a",
+    "cross_family": "X4669eae71a",
+    "status": "computed",
+    "metric_part": "two routes (A, B)",
+    "longitudinal_part": "two routes (A, B)",
+    "uncertainty_relative_to_max_coefficient": 4.677450409708298e-10,
+    "controls": {
+     "archived": {
+      "integer_power_route_a_vs_NinjaRS": 4.157591072939573e-12,
+      "integer_power_route_b_vs_NinjaRS": 4.900364876712879e-14,
+      "leading_pole": {
+       "relation": "eps^-1 dressed = 1/2 eps^-1 integer (derived)",
+       "deviation": 9.779197713683964e-15
+      },
+      "permuted_partners_worst": 4.884055688354341e-14
+     },
+     "authors1tev": {
+      "integer_power_route_a_vs_NinjaRS": 1.1000524472473672e-12,
+      "integer_power_route_b_vs_NinjaRS": 5.711839784123888e-15,
+      "leading_pole": {
+       "relation": "eps^-1 dressed = 1/2 eps^-1 integer (derived)",
+       "deviation": 1.2309381401146412e-14
+      },
+      "permuted_partners_worst": 1.0717228573383712e-13
+     }
+    },
+    "cpu_seconds_measured_host_runs": 98.85679800000001,
+    "cpu_seconds_per_graph_share": 32.952266
+   },
+   {
+    "graph": "D0882",
+    "bubble": "gluon loop",
+    "host": "D0500",
+    "fixed_family": "H4669eae71a",
+    "cross_family": "X4669eae71a",
+    "status": "computed",
+    "metric_part": "two routes (A, B)",
+    "longitudinal_part": "two routes (A, B)",
+    "uncertainty_relative_to_max_coefficient": 4.789677358204552e-10,
+    "controls": {
+     "archived": {
+      "integer_power_route_a_vs_NinjaRS": 4.157591072939573e-12,
+      "integer_power_route_b_vs_NinjaRS": 4.900364876712879e-14,
+      "leading_pole": {
+       "relation": "eps^-1 dressed = 1/2 eps^-1 integer (derived)",
+       "deviation": 9.779197713683964e-15
+      },
+      "permuted_partners_worst": 4.884055688354341e-14
+     },
+     "authors1tev": {
+      "integer_power_route_a_vs_NinjaRS": 1.1000524472473672e-12,
+      "integer_power_route_b_vs_NinjaRS": 5.711839784123888e-15,
+      "leading_pole": {
+       "relation": "eps^-1 dressed = 1/2 eps^-1 integer (derived)",
+       "deviation": 1.2309381401146412e-14
+      },
+      "permuted_partners_worst": 1.0717228573383712e-13
+     }
+    },
+    "cpu_seconds_measured_host_runs": 98.85679800000001,
+    "cpu_seconds_per_graph_share": 32.952266
+   },
+   {
+    "graph": "D0504",
+    "bubble": "light-quark loop",
+    "host": "D0504",
+    "fixed_family": "H61bc458c65",
+    "cross_family": "X4669eae71a",
+    "status": "computed",
+    "metric_part": "two routes (A, B)",
+    "longitudinal_part": "two routes (A, B)",
+    "uncertainty_relative_to_max_coefficient": 4.14902046455784e-10,
+    "controls": {
+     "archived": {
+      "integer_power_route_a_vs_NinjaRS": 3.686658360121298e-12,
+      "integer_power_route_b_vs_NinjaRS": 4.554922329761709e-14,
+      "leading_pole": {
+       "relation": "eps^-1 dressed = 1/2 eps^-1 integer (derived)",
+       "deviation": 3.222230694528158e-14
+      },
+      "permuted_partners_worst": 4.025799334648913e-14
+     },
+     "authors1tev": {
+      "integer_power_route_a_vs_NinjaRS": 1.7077227302287279e-12,
+      "integer_power_route_b_vs_NinjaRS": 2.7136230214193216e-14,
+      "leading_pole": {
+       "relation": "eps^-1 dressed = 1/2 eps^-1 integer (derived)",
+       "deviation": 4.7001567100908634e-15
+      },
+      "permuted_partners_worst": 5.087971000322273e-13
+     }
+    },
+    "cpu_seconds_measured_host_runs": 97.98468199999999,
+    "cpu_seconds_per_graph_share": 32.66156066666667
+   },
+   {
+    "graph": "D0392",
+    "bubble": "ghost loop",
+    "host": "D0504",
+    "fixed_family": "H61bc458c65",
+    "cross_family": "X4669eae71a",
+    "status": "computed",
+    "metric_part": "two routes (A, B)",
+    "longitudinal_part": "two routes (A, B)",
+    "uncertainty_relative_to_max_coefficient": 4.26401846251038e-10,
+    "controls": {
+     "archived": {
+      "integer_power_route_a_vs_NinjaRS": 3.686658360121298e-12,
+      "integer_power_route_b_vs_NinjaRS": 4.554922329761709e-14,
+      "leading_pole": {
+       "relation": "eps^-1 dressed = 1/2 eps^-1 integer (derived)",
+       "deviation": 3.222230694528158e-14
+      },
+      "permuted_partners_worst": 4.025799334648913e-14
+     },
+     "authors1tev": {
+      "integer_power_route_a_vs_NinjaRS": 1.7077227302287279e-12,
+      "integer_power_route_b_vs_NinjaRS": 2.7136230214193216e-14,
+      "leading_pole": {
+       "relation": "eps^-1 dressed = 1/2 eps^-1 integer (derived)",
+       "deviation": 4.7001567100908634e-15
+      },
+      "permuted_partners_worst": 5.087971000322273e-13
+     }
+    },
+    "cpu_seconds_measured_host_runs": 97.98468199999999,
+    "cpu_seconds_per_graph_share": 32.66156066666667
+   },
+   {
+    "graph": "D0893",
+    "bubble": "gluon loop",
+    "host": "D0504",
+    "fixed_family": "H61bc458c65",
+    "cross_family": "X4669eae71a",
+    "status": "computed",
+    "metric_part": "two routes (A, B)",
+    "longitudinal_part": "two routes (A, B)",
+    "uncertainty_relative_to_max_coefficient": 4.369569980399162e-10,
+    "controls": {
+     "archived": {
+      "integer_power_route_a_vs_NinjaRS": 3.686658360121298e-12,
+      "integer_power_route_b_vs_NinjaRS": 4.554922329761709e-14,
+      "leading_pole": {
+       "relation": "eps^-1 dressed = 1/2 eps^-1 integer (derived)",
+       "deviation": 3.222230694528158e-14
+      },
+      "permuted_partners_worst": 4.025799334648913e-14
+     },
+     "authors1tev": {
+      "integer_power_route_a_vs_NinjaRS": 1.7077227302287279e-12,
+      "integer_power_route_b_vs_NinjaRS": 2.7136230214193216e-14,
+      "leading_pole": {
+       "relation": "eps^-1 dressed = 1/2 eps^-1 integer (derived)",
+       "deviation": 4.7001567100908634e-15
+      },
+      "permuted_partners_worst": 5.087971000322273e-13
+     }
+    },
+    "cpu_seconds_measured_host_runs": 97.98468199999999,
+    "cpu_seconds_per_graph_share": 32.66156066666667
+   },
+   {
+    "graph": "D0458",
+    "bubble": "light-quark loop",
+    "host": "D0458",
+    "fixed_family": "Hf3ce690a23",
+    "cross_family": "X943a7fd494",
+    "status": "computed",
+    "metric_part": "two routes (A, B)",
+    "longitudinal_part": "two routes (A, B)",
+    "uncertainty_relative_to_max_coefficient": 6.0812268823244485e-09,
+    "controls": {
+     "archived": {
+      "integer_power_route_a_vs_NinjaRS": 8.425776337536503e-12,
+      "integer_power_route_b_vs_NinjaRS": 1.6938387413927268e-14,
+      "leading_pole": {
+       "relation": "eps^-2 dressed / eps^-2 integer = 0.25",
+       "deviation": 3.651383670308018e-14
+      },
+      "permuted_partners_worst": 8.273603057570038e-14
+     },
+     "authors1tev": {
+      "integer_power_route_a_vs_NinjaRS": 1.1261832166345728e-11,
+      "integer_power_route_b_vs_NinjaRS": 1.930185862444942e-14,
+      "leading_pole": {
+       "relation": "eps^-2 dressed / eps^-2 integer = 0.25",
+       "deviation": 2.5150077243247924e-14
+      },
+      "permuted_partners_worst": 3.980111542403029e-14
+     }
+    },
+    "cpu_seconds_measured_host_runs": 47.073305,
+    "cpu_seconds_per_graph_share": 15.691101666666667
+   },
+   {
+    "graph": "D0348",
+    "bubble": "ghost loop",
+    "host": "D0458",
+    "fixed_family": "Hf3ce690a23",
+    "cross_family": "X943a7fd494",
+    "status": "computed",
+    "metric_part": "two routes (A, B)",
+    "longitudinal_part": "two routes (A, B)",
+    "uncertainty_relative_to_max_coefficient": 5.651386307579039e-09,
+    "controls": {
+     "archived": {
+      "integer_power_route_a_vs_NinjaRS": 8.425776337536503e-12,
+      "integer_power_route_b_vs_NinjaRS": 1.6938387413927268e-14,
+      "leading_pole": {
+       "relation": "eps^-2 dressed / eps^-2 integer = 0.25",
+       "deviation": 3.651383670308018e-14
+      },
+      "permuted_partners_worst": 8.273603057570038e-14
+     },
+     "authors1tev": {
+      "integer_power_route_a_vs_NinjaRS": 1.1261832166345728e-11,
+      "integer_power_route_b_vs_NinjaRS": 1.930185862444942e-14,
+      "leading_pole": {
+       "relation": "eps^-2 dressed / eps^-2 integer = 0.25",
+       "deviation": 2.5150077243247924e-14
+      },
+      "permuted_partners_worst": 3.980111542403029e-14
+     }
+    },
+    "cpu_seconds_measured_host_runs": 47.073305,
+    "cpu_seconds_per_graph_share": 15.691101666666667
+   },
+   {
+    "graph": "D0826",
+    "bubble": "gluon loop",
+    "host": "D0458",
+    "fixed_family": "Hf3ce690a23",
+    "cross_family": "X943a7fd494",
+    "status": "computed",
+    "metric_part": "two routes (A, B)",
+    "longitudinal_part": "two routes (A, B)",
+    "uncertainty_relative_to_max_coefficient": 5.888441014561457e-09,
+    "controls": {
+     "archived": {
+      "integer_power_route_a_vs_NinjaRS": 8.425776337536503e-12,
+      "integer_power_route_b_vs_NinjaRS": 1.6938387413927268e-14,
+      "leading_pole": {
+       "relation": "eps^-2 dressed / eps^-2 integer = 0.25",
+       "deviation": 3.651383670308018e-14
+      },
+      "permuted_partners_worst": 8.273603057570038e-14
+     },
+     "authors1tev": {
+      "integer_power_route_a_vs_NinjaRS": 1.1261832166345728e-11,
+      "integer_power_route_b_vs_NinjaRS": 1.930185862444942e-14,
+      "leading_pole": {
+       "relation": "eps^-2 dressed / eps^-2 integer = 0.25",
+       "deviation": 2.5150077243247924e-14
+      },
+      "permuted_partners_worst": 3.980111542403029e-14
+     }
+    },
+    "cpu_seconds_measured_host_runs": 47.073305,
+    "cpu_seconds_per_graph_share": 15.691101666666667
+   },
+   {
+    "graph": "D0461",
+    "bubble": "light-quark loop",
+    "host": "D0461",
+    "fixed_family": "Hf3ce690a23",
+    "cross_family": "X943a7fd494",
+    "status": "computed",
+    "metric_part": "two routes (A, B)",
+    "longitudinal_part": "two routes (A, B)",
+    "uncertainty_relative_to_max_coefficient": 2.114437609219736e-09,
+    "controls": {
+     "archived": {
+      "integer_power_route_a_vs_NinjaRS": 8.258653586499444e-12,
+      "integer_power_route_b_vs_NinjaRS": 1.719862724606344e-14,
+      "leading_pole": {
+       "relation": "eps^-2 dressed / eps^-2 integer = 0.25",
+       "deviation": 2.555823345742158e-14
+      },
+      "permuted_partners_worst": 4.789152264494775e-14
+     },
+     "authors1tev": {
+      "integer_power_route_a_vs_NinjaRS": 8.049202692572206e-12,
+      "integer_power_route_b_vs_NinjaRS": 1.4631173515780386e-14,
+      "leading_pole": {
+       "relation": "eps^-2 dressed / eps^-2 integer = 0.25",
+       "deviation": 3.733351459063814e-15
+      },
+      "permuted_partners_worst": 1.1923745359758365e-13
+     }
+    },
+    "cpu_seconds_measured_host_runs": 48.253069,
+    "cpu_seconds_per_graph_share": 16.084356333333336
+   },
+   {
+    "graph": "D0351",
+    "bubble": "ghost loop",
+    "host": "D0461",
+    "fixed_family": "Hf3ce690a23",
+    "cross_family": "X943a7fd494",
+    "status": "computed",
+    "metric_part": "two routes (A, B)",
+    "longitudinal_part": "two routes (A, B)",
+    "uncertainty_relative_to_max_coefficient": 1.97508303340239e-09,
+    "controls": {
+     "archived": {
+      "integer_power_route_a_vs_NinjaRS": 8.258653586499444e-12,
+      "integer_power_route_b_vs_NinjaRS": 1.719862724606344e-14,
+      "leading_pole": {
+       "relation": "eps^-2 dressed / eps^-2 integer = 0.25",
+       "deviation": 2.555823345742158e-14
+      },
+      "permuted_partners_worst": 4.789152264494775e-14
+     },
+     "authors1tev": {
+      "integer_power_route_a_vs_NinjaRS": 8.049202692572206e-12,
+      "integer_power_route_b_vs_NinjaRS": 1.4631173515780386e-14,
+      "leading_pole": {
+       "relation": "eps^-2 dressed / eps^-2 integer = 0.25",
+       "deviation": 3.733351459063814e-15
+      },
+      "permuted_partners_worst": 1.1923745359758365e-13
+     }
+    },
+    "cpu_seconds_measured_host_runs": 48.253069,
+    "cpu_seconds_per_graph_share": 16.084356333333336
+   },
+   {
+    "graph": "D0829",
+    "bubble": "gluon loop",
+    "host": "D0461",
+    "fixed_family": "Hf3ce690a23",
+    "cross_family": "X943a7fd494",
+    "status": "computed",
+    "metric_part": "two routes (A, B)",
+    "longitudinal_part": "two routes (A, B)",
+    "uncertainty_relative_to_max_coefficient": 2.0599868762695294e-09,
+    "controls": {
+     "archived": {
+      "integer_power_route_a_vs_NinjaRS": 8.258653586499444e-12,
+      "integer_power_route_b_vs_NinjaRS": 1.719862724606344e-14,
+      "leading_pole": {
+       "relation": "eps^-2 dressed / eps^-2 integer = 0.25",
+       "deviation": 2.555823345742158e-14
+      },
+      "permuted_partners_worst": 4.789152264494775e-14
+     },
+     "authors1tev": {
+      "integer_power_route_a_vs_NinjaRS": 8.049202692572206e-12,
+      "integer_power_route_b_vs_NinjaRS": 1.4631173515780386e-14,
+      "leading_pole": {
+       "relation": "eps^-2 dressed / eps^-2 integer = 0.25",
+       "deviation": 3.733351459063814e-15
+      },
+      "permuted_partners_worst": 1.1923745359758365e-13
+     }
+    },
+    "cpu_seconds_measured_host_runs": 48.253069,
+    "cpu_seconds_per_graph_share": 16.084356333333336
+   },
+   {
+    "graph": "D0467",
+    "bubble": "light-quark loop",
+    "host": "D0467",
+    "fixed_family": "H943a7fd494",
+    "cross_family": "X943a7fd494",
+    "status": "computed",
+    "metric_part": "two routes (A, B)",
+    "longitudinal_part": "two routes (A, B)",
+    "uncertainty_relative_to_max_coefficient": 1.7430603027170435e-09,
+    "controls": {
+     "archived": {
+      "integer_power_route_a_vs_NinjaRS": 7.660064303640875e-12,
+      "integer_power_route_b_vs_NinjaRS": 9.872380509939627e-15,
+      "leading_pole": {
+       "relation": "eps^-2 dressed / eps^-2 integer = 0.25",
+       "deviation": 4.728088982822695e-14
+      },
+      "permuted_partners_worst": 3.673846938921319e-14
+     },
+     "authors1tev": {
+      "integer_power_route_a_vs_NinjaRS": 5.6243975461329035e-12,
+      "integer_power_route_b_vs_NinjaRS": 1.1036205720417283e-14,
+      "leading_pole": {
+       "relation": "eps^-2 dressed / eps^-2 integer = 0.25",
+       "deviation": 8.581159312512197e-14
+      },
+      "permuted_partners_worst": 1.2229943153408882e-13
+     }
+    },
+    "cpu_seconds_measured_host_runs": 48.555277000000004,
+    "cpu_seconds_per_graph_share": 16.185092333333333
+   },
+   {
+    "graph": "D0355",
+    "bubble": "ghost loop",
+    "host": "D0467",
+    "fixed_family": "H943a7fd494",
+    "cross_family": "X943a7fd494",
+    "status": "computed",
+    "metric_part": "two routes (A, B)",
+    "longitudinal_part": "two routes (A, B)",
+    "uncertainty_relative_to_max_coefficient": 1.6225051027068626e-09,
+    "controls": {
+     "archived": {
+      "integer_power_route_a_vs_NinjaRS": 7.660064303640875e-12,
+      "integer_power_route_b_vs_NinjaRS": 9.872380509939627e-15,
+      "leading_pole": {
+       "relation": "eps^-2 dressed / eps^-2 integer = 0.25",
+       "deviation": 4.728088982822695e-14
+      },
+      "permuted_partners_worst": 3.673846938921319e-14
+     },
+     "authors1tev": {
+      "integer_power_route_a_vs_NinjaRS": 5.6243975461329035e-12,
+      "integer_power_route_b_vs_NinjaRS": 1.1036205720417283e-14,
+      "leading_pole": {
+       "relation": "eps^-2 dressed / eps^-2 integer = 0.25",
+       "deviation": 8.581159312512197e-14
+      },
+      "permuted_partners_worst": 1.2229943153408882e-13
+     }
+    },
+    "cpu_seconds_measured_host_runs": 48.555277000000004,
+    "cpu_seconds_per_graph_share": 16.185092333333333
+   },
+   {
+    "graph": "D0839",
+    "bubble": "gluon loop",
+    "host": "D0467",
+    "fixed_family": "H943a7fd494",
+    "cross_family": "X943a7fd494",
+    "status": "computed",
+    "metric_part": "two routes (A, B)",
+    "longitudinal_part": "two routes (A, B)",
+    "uncertainty_relative_to_max_coefficient": 1.6958293144961774e-09,
+    "controls": {
+     "archived": {
+      "integer_power_route_a_vs_NinjaRS": 7.660064303640875e-12,
+      "integer_power_route_b_vs_NinjaRS": 9.872380509939627e-15,
+      "leading_pole": {
+       "relation": "eps^-2 dressed / eps^-2 integer = 0.25",
+       "deviation": 4.728088982822695e-14
+      },
+      "permuted_partners_worst": 3.673846938921319e-14
+     },
+     "authors1tev": {
+      "integer_power_route_a_vs_NinjaRS": 5.6243975461329035e-12,
+      "integer_power_route_b_vs_NinjaRS": 1.1036205720417283e-14,
+      "leading_pole": {
+       "relation": "eps^-2 dressed / eps^-2 integer = 0.25",
+       "deviation": 8.581159312512197e-14
+      },
+      "permuted_partners_worst": 1.2229943153408882e-13
+     }
+    },
+    "cpu_seconds_measured_host_runs": 48.555277000000004,
+    "cpu_seconds_per_graph_share": 16.185092333333333
+   },
+   {
+    "graph": "D0473",
+    "bubble": "light-quark loop",
+    "host": "D0473",
+    "fixed_family": "H943a7fd494",
+    "cross_family": "X943a7fd494",
+    "status": "computed",
+    "metric_part": "two routes (A, B)",
+    "longitudinal_part": "two routes (A, B)",
+    "uncertainty_relative_to_max_coefficient": 2.6115336584441905e-09,
+    "controls": {
+     "archived": {
+      "integer_power_route_a_vs_NinjaRS": 7.792910769307634e-12,
+      "integer_power_route_b_vs_NinjaRS": 1.0433846302849712e-14,
+      "leading_pole": {
+       "relation": "eps^-2 dressed / eps^-2 integer = 0.25",
+       "deviation": 3.8537536089675506e-14
+      },
+      "permuted_partners_worst": 7.988009689854042e-14
+     },
+     "authors1tev": {
+      "integer_power_route_a_vs_NinjaRS": 6.544449305491519e-12,
+      "integer_power_route_b_vs_NinjaRS": 1.2493019279974905e-14,
+      "leading_pole": {
+       "relation": "eps^-2 dressed / eps^-2 integer = 0.25",
+       "deviation": 4.150047896148239e-14
+      },
+      "permuted_partners_worst": 1.3837599766473832e-13
+     }
+    },
+    "cpu_seconds_measured_host_runs": 46.019303,
+    "cpu_seconds_per_graph_share": 15.339767666666667
+   },
+   {
+    "graph": "D0361",
+    "bubble": "ghost loop",
+    "host": "D0473",
+    "fixed_family": "H943a7fd494",
+    "cross_family": "X943a7fd494",
+    "status": "computed",
+    "metric_part": "two routes (A, B)",
+    "longitudinal_part": "two routes (A, B)",
+    "uncertainty_relative_to_max_coefficient": 2.506746972848993e-09,
+    "controls": {
+     "archived": {
+      "integer_power_route_a_vs_NinjaRS": 7.792910769307634e-12,
+      "integer_power_route_b_vs_NinjaRS": 1.0433846302849712e-14,
+      "leading_pole": {
+       "relation": "eps^-2 dressed / eps^-2 integer = 0.25",
+       "deviation": 3.8537536089675506e-14
+      },
+      "permuted_partners_worst": 7.988009689854042e-14
+     },
+     "authors1tev": {
+      "integer_power_route_a_vs_NinjaRS": 6.544449305491519e-12,
+      "integer_power_route_b_vs_NinjaRS": 1.2493019279974905e-14,
+      "leading_pole": {
+       "relation": "eps^-2 dressed / eps^-2 integer = 0.25",
+       "deviation": 4.150047896148239e-14
+      },
+      "permuted_partners_worst": 1.3837599766473832e-13
+     }
+    },
+    "cpu_seconds_measured_host_runs": 46.019303,
+    "cpu_seconds_per_graph_share": 15.339767666666667
+   },
+   {
+    "graph": "D0848",
+    "bubble": "gluon loop",
+    "host": "D0473",
+    "fixed_family": "H943a7fd494",
+    "cross_family": "X943a7fd494",
+    "status": "computed",
+    "metric_part": "two routes (A, B)",
+    "longitudinal_part": "two routes (A, B)",
+    "uncertainty_relative_to_max_coefficient": 2.535684582958609e-09,
+    "controls": {
+     "archived": {
+      "integer_power_route_a_vs_NinjaRS": 7.792910769307634e-12,
+      "integer_power_route_b_vs_NinjaRS": 1.0433846302849712e-14,
+      "leading_pole": {
+       "relation": "eps^-2 dressed / eps^-2 integer = 0.25",
+       "deviation": 3.8537536089675506e-14
+      },
+      "permuted_partners_worst": 7.988009689854042e-14
+     },
+     "authors1tev": {
+      "integer_power_route_a_vs_NinjaRS": 6.544449305491519e-12,
+      "integer_power_route_b_vs_NinjaRS": 1.2493019279974905e-14,
+      "leading_pole": {
+       "relation": "eps^-2 dressed / eps^-2 integer = 0.25",
+       "deviation": 4.150047896148239e-14
+      },
+      "permuted_partners_worst": 1.3837599766473832e-13
+     }
+    },
+    "cpu_seconds_measured_host_runs": 46.019303,
+    "cpu_seconds_per_graph_share": 15.339767666666667
+   },
+   {
+    "graph": "D0486",
+    "bubble": "light-quark loop",
+    "host": "D0486",
+    "fixed_family": "H698eb77af1",
+    "cross_family": "X943a7fd494",
+    "status": "computed",
+    "metric_part": "two routes (A, B)",
+    "longitudinal_part": "two routes (A, B)",
+    "uncertainty_relative_to_max_coefficient": 2.2888071908399008e-09,
+    "controls": {
+     "archived": {
+      "integer_power_route_a_vs_NinjaRS": 7.031284224569784e-12,
+      "integer_power_route_b_vs_NinjaRS": 1.4323573069098005e-14,
+      "leading_pole": {
+       "relation": "eps^-2 dressed / eps^-2 integer = 0.25",
+       "deviation": 4.2905058932648826e-14
+      },
+      "permuted_partners_worst": 7.463205415391656e-14
+     },
+     "authors1tev": {
+      "integer_power_route_a_vs_NinjaRS": 2.614539869132411e-12,
+      "integer_power_route_b_vs_NinjaRS": 6.201426954295856e-15,
+      "leading_pole": {
+       "relation": "eps^-2 dressed / eps^-2 integer = 0.25",
+       "deviation": 6.788107017429009e-14
+      },
+      "permuted_partners_worst": 1.2364332404404785e-13
+     }
+    },
+    "cpu_seconds_measured_host_runs": 42.955173,
+    "cpu_seconds_per_graph_share": 14.318391
+   },
+   {
+    "graph": "D0376",
+    "bubble": "ghost loop",
+    "host": "D0486",
+    "fixed_family": "H698eb77af1",
+    "cross_family": "X943a7fd494",
+    "status": "computed",
+    "metric_part": "two routes (A, B)",
+    "longitudinal_part": "two routes (A, B)",
+    "uncertainty_relative_to_max_coefficient": 2.1783672723321177e-09,
+    "controls": {
+     "archived": {
+      "integer_power_route_a_vs_NinjaRS": 7.031284224569784e-12,
+      "integer_power_route_b_vs_NinjaRS": 1.4323573069098005e-14,
+      "leading_pole": {
+       "relation": "eps^-2 dressed / eps^-2 integer = 0.25",
+       "deviation": 4.2905058932648826e-14
+      },
+      "permuted_partners_worst": 7.463205415391656e-14
+     },
+     "authors1tev": {
+      "integer_power_route_a_vs_NinjaRS": 2.614539869132411e-12,
+      "integer_power_route_b_vs_NinjaRS": 6.201426954295856e-15,
+      "leading_pole": {
+       "relation": "eps^-2 dressed / eps^-2 integer = 0.25",
+       "deviation": 6.788107017429009e-14
+      },
+      "permuted_partners_worst": 1.2364332404404785e-13
+     }
+    },
+    "cpu_seconds_measured_host_runs": 42.955173,
+    "cpu_seconds_per_graph_share": 14.318391
+   },
+   {
+    "graph": "D0868",
+    "bubble": "gluon loop",
+    "host": "D0486",
+    "fixed_family": "H698eb77af1",
+    "cross_family": "X943a7fd494",
+    "status": "computed",
+    "metric_part": "two routes (A, B)",
+    "longitudinal_part": "two routes (A, B)",
+    "uncertainty_relative_to_max_coefficient": 2.199110227817206e-09,
+    "controls": {
+     "archived": {
+      "integer_power_route_a_vs_NinjaRS": 7.031284224569784e-12,
+      "integer_power_route_b_vs_NinjaRS": 1.4323573069098005e-14,
+      "leading_pole": {
+       "relation": "eps^-2 dressed / eps^-2 integer = 0.25",
+       "deviation": 4.2905058932648826e-14
+      },
+      "permuted_partners_worst": 7.463205415391656e-14
+     },
+     "authors1tev": {
+      "integer_power_route_a_vs_NinjaRS": 2.614539869132411e-12,
+      "integer_power_route_b_vs_NinjaRS": 6.201426954295856e-15,
+      "leading_pole": {
+       "relation": "eps^-2 dressed / eps^-2 integer = 0.25",
+       "deviation": 6.788107017429009e-14
+      },
+      "permuted_partners_worst": 1.2364332404404785e-13
+     }
+    },
+    "cpu_seconds_measured_host_runs": 42.955173,
+    "cpu_seconds_per_graph_share": 14.318391
+   },
+   {
+    "graph": "D0489",
+    "bubble": "light-quark loop",
+    "host": "D0489",
+    "fixed_family": "H698eb77af1",
+    "cross_family": "X943a7fd494",
+    "status": "computed",
+    "metric_part": "two routes (A, B)",
+    "longitudinal_part": "two routes (A, B)",
+    "uncertainty_relative_to_max_coefficient": 1.3652785780228294e-09,
+    "controls": {
+     "archived": {
+      "integer_power_route_a_vs_NinjaRS": 6.817483880132133e-12,
+      "integer_power_route_b_vs_NinjaRS": 1.4516753760760978e-14,
+      "leading_pole": {
+       "relation": "eps^-2 dressed / eps^-2 integer = 0.25",
+       "deviation": 2.7896708780747214e-14
+      },
+      "permuted_partners_worst": 5.757002898327633e-14
+     },
+     "authors1tev": {
+      "integer_power_route_a_vs_NinjaRS": 3.845170324237994e-12,
+      "integer_power_route_b_vs_NinjaRS": 7.793214126506523e-15,
+      "leading_pole": {
+       "relation": "eps^-2 dressed / eps^-2 integer = 0.25",
+       "deviation": 2.374214979392634e-14
+      },
+      "permuted_partners_worst": 1.5045264859494845e-13
+     }
+    },
+    "cpu_seconds_measured_host_runs": 46.344874,
+    "cpu_seconds_per_graph_share": 15.448291333333332
+   },
+   {
+    "graph": "D0379",
+    "bubble": "ghost loop",
+    "host": "D0489",
+    "fixed_family": "H698eb77af1",
+    "cross_family": "X943a7fd494",
+    "status": "computed",
+    "metric_part": "two routes (A, B)",
+    "longitudinal_part": "two routes (A, B)",
+    "uncertainty_relative_to_max_coefficient": 1.2755468639711337e-09,
+    "controls": {
+     "archived": {
+      "integer_power_route_a_vs_NinjaRS": 6.817483880132133e-12,
+      "integer_power_route_b_vs_NinjaRS": 1.4516753760760978e-14,
+      "leading_pole": {
+       "relation": "eps^-2 dressed / eps^-2 integer = 0.25",
+       "deviation": 2.7896708780747214e-14
+      },
+      "permuted_partners_worst": 5.757002898327633e-14
+     },
+     "authors1tev": {
+      "integer_power_route_a_vs_NinjaRS": 3.845170324237994e-12,
+      "integer_power_route_b_vs_NinjaRS": 7.793214126506523e-15,
+      "leading_pole": {
+       "relation": "eps^-2 dressed / eps^-2 integer = 0.25",
+       "deviation": 2.374214979392634e-14
+      },
+      "permuted_partners_worst": 1.5045264859494845e-13
+     }
+    },
+    "cpu_seconds_measured_host_runs": 46.344874,
+    "cpu_seconds_per_graph_share": 15.448291333333332
+   },
+   {
+    "graph": "D0871",
+    "bubble": "gluon loop",
+    "host": "D0489",
+    "fixed_family": "H698eb77af1",
+    "cross_family": "X943a7fd494",
+    "status": "computed",
+    "metric_part": "two routes (A, B)",
+    "longitudinal_part": "two routes (A, B)",
+    "uncertainty_relative_to_max_coefficient": 1.3302250713236714e-09,
+    "controls": {
+     "archived": {
+      "integer_power_route_a_vs_NinjaRS": 6.817483880132133e-12,
+      "integer_power_route_b_vs_NinjaRS": 1.4516753760760978e-14,
+      "leading_pole": {
+       "relation": "eps^-2 dressed / eps^-2 integer = 0.25",
+       "deviation": 2.7896708780747214e-14
+      },
+      "permuted_partners_worst": 5.757002898327633e-14
+     },
+     "authors1tev": {
+      "integer_power_route_a_vs_NinjaRS": 3.845170324237994e-12,
+      "integer_power_route_b_vs_NinjaRS": 7.793214126506523e-15,
+      "leading_pole": {
+       "relation": "eps^-2 dressed / eps^-2 integer = 0.25",
+       "deviation": 2.374214979392634e-14
+      },
+      "permuted_partners_worst": 1.5045264859494845e-13
+     }
+    },
+    "cpu_seconds_measured_host_runs": 46.344874,
+    "cpu_seconds_per_graph_share": 15.448291333333332
+   },
+   {
+    "graph": "D0495",
+    "bubble": "light-quark loop",
+    "host": "D0495",
+    "fixed_family": "H75b0b74ea4",
+    "cross_family": "X943a7fd494",
+    "status": "computed",
+    "metric_part": "two routes (A, B)",
+    "longitudinal_part": "two routes (A, B)",
+    "uncertainty_relative_to_max_coefficient": 2.5749096948558933e-09,
+    "controls": {
+     "archived": {
+      "integer_power_route_a_vs_NinjaRS": 7.318686167187044e-12,
+      "integer_power_route_b_vs_NinjaRS": 1.5676092511878083e-14,
+      "leading_pole": {
+       "relation": "eps^-2 dressed / eps^-2 integer = 0.25",
+       "deviation": 2.297923279798142e-14
+      },
+      "permuted_partners_worst": 4.855945951278203e-14
+     },
+     "authors1tev": {
+      "integer_power_route_a_vs_NinjaRS": 1.2676009497177087e-11,
+      "integer_power_route_b_vs_NinjaRS": 2.1358633822231347e-14,
+      "leading_pole": {
+       "relation": "eps^-2 dressed / eps^-2 integer = 0.25",
+       "deviation": 3.942485508355274e-14
+      },
+      "permuted_partners_worst": 6.804761801814326e-14
+     }
+    },
+    "cpu_seconds_measured_host_runs": 51.913701,
+    "cpu_seconds_per_graph_share": 17.304567000000002
+   },
+   {
+    "graph": "D0383",
+    "bubble": "ghost loop",
+    "host": "D0495",
+    "fixed_family": "H75b0b74ea4",
+    "cross_family": "X943a7fd494",
+    "status": "computed",
+    "metric_part": "two routes (A, B)",
+    "longitudinal_part": "two routes (A, B)",
+    "uncertainty_relative_to_max_coefficient": 2.580944768288599e-09,
+    "controls": {
+     "archived": {
+      "integer_power_route_a_vs_NinjaRS": 7.318686167187044e-12,
+      "integer_power_route_b_vs_NinjaRS": 1.5676092511878083e-14,
+      "leading_pole": {
+       "relation": "eps^-2 dressed / eps^-2 integer = 0.25",
+       "deviation": 2.297923279798142e-14
+      },
+      "permuted_partners_worst": 4.855945951278203e-14
+     },
+     "authors1tev": {
+      "integer_power_route_a_vs_NinjaRS": 1.2676009497177087e-11,
+      "integer_power_route_b_vs_NinjaRS": 2.1358633822231347e-14,
+      "leading_pole": {
+       "relation": "eps^-2 dressed / eps^-2 integer = 0.25",
+       "deviation": 3.942485508355274e-14
+      },
+      "permuted_partners_worst": 6.804761801814326e-14
+     }
+    },
+    "cpu_seconds_measured_host_runs": 51.913701,
+    "cpu_seconds_per_graph_share": 17.304567000000002
+   },
+   {
+    "graph": "D0881",
+    "bubble": "gluon loop",
+    "host": "D0495",
+    "fixed_family": "H75b0b74ea4",
+    "cross_family": "X943a7fd494",
+    "status": "computed",
+    "metric_part": "two routes (A, B)",
+    "longitudinal_part": "two routes (A, B)",
+    "uncertainty_relative_to_max_coefficient": 2.577164232692004e-09,
+    "controls": {
+     "archived": {
+      "integer_power_route_a_vs_NinjaRS": 7.318686167187044e-12,
+      "integer_power_route_b_vs_NinjaRS": 1.5676092511878083e-14,
+      "leading_pole": {
+       "relation": "eps^-2 dressed / eps^-2 integer = 0.25",
+       "deviation": 2.297923279798142e-14
+      },
+      "permuted_partners_worst": 4.855945951278203e-14
+     },
+     "authors1tev": {
+      "integer_power_route_a_vs_NinjaRS": 1.2676009497177087e-11,
+      "integer_power_route_b_vs_NinjaRS": 2.1358633822231347e-14,
+      "leading_pole": {
+       "relation": "eps^-2 dressed / eps^-2 integer = 0.25",
+       "deviation": 3.942485508355274e-14
+      },
+      "permuted_partners_worst": 6.804761801814326e-14
+     }
+    },
+    "cpu_seconds_measured_host_runs": 51.913701,
+    "cpu_seconds_per_graph_share": 17.304567000000002
+   },
+   {
+    "graph": "D0501",
+    "bubble": "light-quark loop",
+    "host": "D0501",
+    "fixed_family": "H75b0b74ea4",
+    "cross_family": "X943a7fd494",
+    "status": "computed",
+    "metric_part": "two routes (A, B)",
+    "longitudinal_part": "two routes (A, B)",
+    "uncertainty_relative_to_max_coefficient": 2.6090377710349888e-09,
+    "controls": {
+     "archived": {
+      "integer_power_route_a_vs_NinjaRS": 7.459555934134608e-12,
+      "integer_power_route_b_vs_NinjaRS": 1.469832365655409e-14,
+      "leading_pole": {
+       "relation": "eps^-2 dressed / eps^-2 integer = 0.25",
+       "deviation": 1.691167799027118e-14
+      },
+      "permuted_partners_worst": 9.159448715712105e-14
+     },
+     "authors1tev": {
+      "integer_power_route_a_vs_NinjaRS": 1.1641480706102523e-11,
+      "integer_power_route_b_vs_NinjaRS": 1.8651796616630308e-14,
+      "leading_pole": {
+       "relation": "eps^-2 dressed / eps^-2 integer = 0.25",
+       "deviation": 1.6059002494478977e-14
+      },
+      "permuted_partners_worst": 2.0130635357597733e-13
+     }
+    },
+    "cpu_seconds_measured_host_runs": 49.55791,
+    "cpu_seconds_per_graph_share": 16.519303333333333
+   },
+   {
+    "graph": "D0389",
+    "bubble": "ghost loop",
+    "host": "D0501",
+    "fixed_family": "H75b0b74ea4",
+    "cross_family": "X943a7fd494",
+    "status": "computed",
+    "metric_part": "two routes (A, B)",
+    "longitudinal_part": "two routes (A, B)",
+    "uncertainty_relative_to_max_coefficient": 2.4881548505599494e-09,
+    "controls": {
+     "archived": {
+      "integer_power_route_a_vs_NinjaRS": 7.459555934134608e-12,
+      "integer_power_route_b_vs_NinjaRS": 1.469832365655409e-14,
+      "leading_pole": {
+       "relation": "eps^-2 dressed / eps^-2 integer = 0.25",
+       "deviation": 1.691167799027118e-14
+      },
+      "permuted_partners_worst": 9.159448715712105e-14
+     },
+     "authors1tev": {
+      "integer_power_route_a_vs_NinjaRS": 1.1641480706102523e-11,
+      "integer_power_route_b_vs_NinjaRS": 1.8651796616630308e-14,
+      "leading_pole": {
+       "relation": "eps^-2 dressed / eps^-2 integer = 0.25",
+       "deviation": 1.6059002494478977e-14
+      },
+      "permuted_partners_worst": 2.0130635357597733e-13
+     }
+    },
+    "cpu_seconds_measured_host_runs": 49.55791,
+    "cpu_seconds_per_graph_share": 16.519303333333333
+   },
+   {
+    "graph": "D0890",
+    "bubble": "gluon loop",
+    "host": "D0501",
+    "fixed_family": "H75b0b74ea4",
+    "cross_family": "X943a7fd494",
+    "status": "computed",
+    "metric_part": "two routes (A, B)",
+    "longitudinal_part": "two routes (A, B)",
+    "uncertainty_relative_to_max_coefficient": 2.497281361298585e-09,
+    "controls": {
+     "archived": {
+      "integer_power_route_a_vs_NinjaRS": 7.459555934134608e-12,
+      "integer_power_route_b_vs_NinjaRS": 1.469832365655409e-14,
+      "leading_pole": {
+       "relation": "eps^-2 dressed / eps^-2 integer = 0.25",
+       "deviation": 1.691167799027118e-14
+      },
+      "permuted_partners_worst": 9.159448715712105e-14
+     },
+     "authors1tev": {
+      "integer_power_route_a_vs_NinjaRS": 1.1641480706102523e-11,
+      "integer_power_route_b_vs_NinjaRS": 1.8651796616630308e-14,
+      "leading_pole": {
+       "relation": "eps^-2 dressed / eps^-2 integer = 0.25",
+       "deviation": 1.6059002494478977e-14
+      },
+      "permuted_partners_worst": 2.0130635357597733e-13
+     }
+    },
+    "cpu_seconds_measured_host_runs": 49.55791,
+    "cpu_seconds_per_graph_share": 16.519303333333333
+   },
+   {
+    "graph": "D0463",
+    "bubble": "light-quark loop",
+    "host": "D0463",
+    "fixed_family": "Ha4b01b253d",
+    "cross_family": "Xa4b01b253d",
+    "status": "computed",
+    "metric_part": "single-route (route A only)",
+    "longitudinal_part": "two routes (A, B)",
+    "uncertainty_relative_to_max_coefficient": 8.4832499344086e-09,
+    "controls": {
+     "archived": {
+      "integer_power_route_a_vs_NinjaRS": 8.427586722682404e-12,
+      "integer_power_route_b_vs_NinjaRS": null,
+      "leading_pole": {
+       "relation": "eps^-2 dressed / eps^-2 integer = 0.333333",
+       "deviation": 1.2146117064967977e-14
+      },
+      "permuted_partners_worst": 1.47803167730759e-13
+     },
+     "authors1tev": {
+      "integer_power_route_a_vs_NinjaRS": 1.1261963972373461e-11,
+      "integer_power_route_b_vs_NinjaRS": null,
+      "leading_pole": {
+       "relation": "eps^-2 dressed / eps^-2 integer = 0.333333",
+       "deviation": 3.3247129662752424e-14
+      },
+      "permuted_partners_worst": 2.1526524147194167e-13
+     }
+    },
+    "cpu_seconds_measured_host_runs": 270.27545599999996,
+    "cpu_seconds_per_graph_share": 90.09181866666665
+   },
+   {
+    "graph": "D0343",
+    "bubble": "ghost loop",
+    "host": "D0463",
+    "fixed_family": "Ha4b01b253d",
+    "cross_family": "Xa4b01b253d",
+    "status": "computed",
+    "metric_part": "single-route (route A only)",
+    "longitudinal_part": "two routes (A, B)",
+    "uncertainty_relative_to_max_coefficient": 3.680132545507025e-09,
+    "controls": {
+     "archived": {
+      "integer_power_route_a_vs_NinjaRS": 8.427586722682404e-12,
+      "integer_power_route_b_vs_NinjaRS": null,
+      "leading_pole": {
+       "relation": "eps^-2 dressed / eps^-2 integer = 0.333333",
+       "deviation": 1.2146117064967977e-14
+      },
+      "permuted_partners_worst": 1.47803167730759e-13
+     },
+     "authors1tev": {
+      "integer_power_route_a_vs_NinjaRS": 1.1261963972373461e-11,
+      "integer_power_route_b_vs_NinjaRS": null,
+      "leading_pole": {
+       "relation": "eps^-2 dressed / eps^-2 integer = 0.333333",
+       "deviation": 3.3247129662752424e-14
+      },
+      "permuted_partners_worst": 2.1526524147194167e-13
+     }
+    },
+    "cpu_seconds_measured_host_runs": 270.27545599999996,
+    "cpu_seconds_per_graph_share": 90.09181866666665
+   },
+   {
+    "graph": "D0820",
+    "bubble": "gluon loop",
+    "host": "D0463",
+    "fixed_family": "Ha4b01b253d",
+    "cross_family": "Xa4b01b253d",
+    "status": "computed",
+    "metric_part": "single-route (route A only)",
+    "longitudinal_part": "two routes (A, B)",
+    "uncertainty_relative_to_max_coefficient": 1.0661061599989498e-08,
+    "controls": {
+     "archived": {
+      "integer_power_route_a_vs_NinjaRS": 8.427586722682404e-12,
+      "integer_power_route_b_vs_NinjaRS": null,
+      "leading_pole": {
+       "relation": "eps^-2 dressed / eps^-2 integer = 0.333333",
+       "deviation": 1.2146117064967977e-14
+      },
+      "permuted_partners_worst": 1.47803167730759e-13
+     },
+     "authors1tev": {
+      "integer_power_route_a_vs_NinjaRS": 1.1261963972373461e-11,
+      "integer_power_route_b_vs_NinjaRS": null,
+      "leading_pole": {
+       "relation": "eps^-2 dressed / eps^-2 integer = 0.333333",
+       "deviation": 3.3247129662752424e-14
+      },
+      "permuted_partners_worst": 2.1526524147194167e-13
+     }
+    },
+    "cpu_seconds_measured_host_runs": 270.27545599999996,
+    "cpu_seconds_per_graph_share": 90.09181866666665
+   },
+   {
+    "graph": "D0465",
+    "bubble": "light-quark loop",
+    "host": "D0465",
+    "fixed_family": "Ha4b01b253d",
+    "cross_family": "Xa4b01b253d",
+    "status": "computed",
+    "metric_part": "single-route (route A only)",
+    "longitudinal_part": "two routes (A, B)",
+    "uncertainty_relative_to_max_coefficient": 1.937629107931516e-09,
+    "controls": {
+     "archived": {
+      "integer_power_route_a_vs_NinjaRS": 8.25815392583813e-12,
+      "integer_power_route_b_vs_NinjaRS": null,
+      "leading_pole": {
+       "relation": "eps^-2 dressed / eps^-2 integer = 0.333333",
+       "deviation": 2.678542716681841e-14
+      },
+      "permuted_partners_worst": 1.335165681609271e-13
+     },
+     "authors1tev": {
+      "integer_power_route_a_vs_NinjaRS": 8.045369297959038e-12,
+      "integer_power_route_b_vs_NinjaRS": null,
+      "leading_pole": {
+       "relation": "eps^-2 dressed / eps^-2 integer = 0.333333",
+       "deviation": 2.4007220542655194e-14
+      },
+      "permuted_partners_worst": 2.1861220549688893e-13
+     }
+    },
+    "cpu_seconds_measured_host_runs": 244.766862,
+    "cpu_seconds_per_graph_share": 81.588954
+   },
+   {
+    "graph": "D0345",
+    "bubble": "ghost loop",
+    "host": "D0465",
+    "fixed_family": "Ha4b01b253d",
+    "cross_family": "Xa4b01b253d",
+    "status": "computed",
+    "metric_part": "single-route (route A only)",
+    "longitudinal_part": "two routes (A, B)",
+    "uncertainty_relative_to_max_coefficient": 1.394971541382041e-09,
+    "controls": {
+     "archived": {
+      "integer_power_route_a_vs_NinjaRS": 8.25815392583813e-12,
+      "integer_power_route_b_vs_NinjaRS": null,
+      "leading_pole": {
+       "relation": "eps^-2 dressed / eps^-2 integer = 0.333333",
+       "deviation": 2.678542716681841e-14
+      },
+      "permuted_partners_worst": 1.335165681609271e-13
+     },
+     "authors1tev": {
+      "integer_power_route_a_vs_NinjaRS": 8.045369297959038e-12,
+      "integer_power_route_b_vs_NinjaRS": null,
+      "leading_pole": {
+       "relation": "eps^-2 dressed / eps^-2 integer = 0.333333",
+       "deviation": 2.4007220542655194e-14
+      },
+      "permuted_partners_worst": 2.1861220549688893e-13
+     }
+    },
+    "cpu_seconds_measured_host_runs": 244.766862,
+    "cpu_seconds_per_graph_share": 81.588954
+   },
+   {
+    "graph": "D0823",
+    "bubble": "gluon loop",
+    "host": "D0465",
+    "fixed_family": "Ha4b01b253d",
+    "cross_family": "Xa4b01b253d",
+    "status": "computed",
+    "metric_part": "single-route (route A only)",
+    "longitudinal_part": "two routes (A, B)",
+    "uncertainty_relative_to_max_coefficient": 1.969869720355802e-09,
+    "controls": {
+     "archived": {
+      "integer_power_route_a_vs_NinjaRS": 8.25815392583813e-12,
+      "integer_power_route_b_vs_NinjaRS": null,
+      "leading_pole": {
+       "relation": "eps^-2 dressed / eps^-2 integer = 0.333333",
+       "deviation": 2.678542716681841e-14
+      },
+      "permuted_partners_worst": 1.335165681609271e-13
+     },
+     "authors1tev": {
+      "integer_power_route_a_vs_NinjaRS": 8.045369297959038e-12,
+      "integer_power_route_b_vs_NinjaRS": null,
+      "leading_pole": {
+       "relation": "eps^-2 dressed / eps^-2 integer = 0.333333",
+       "deviation": 2.4007220542655194e-14
+      },
+      "permuted_partners_worst": 2.1861220549688893e-13
+     }
+    },
+    "cpu_seconds_measured_host_runs": 244.766862,
+    "cpu_seconds_per_graph_share": 81.588954
+   },
+   {
+    "graph": "D0469",
+    "bubble": "light-quark loop",
+    "host": "D0469",
+    "fixed_family": "H933ef10616",
+    "cross_family": "Xa4b01b253d",
+    "status": "computed",
+    "metric_part": "single-route (route A only)",
+    "longitudinal_part": "two routes (A, B)",
+    "uncertainty_relative_to_max_coefficient": 1.5831912815336476e-09,
+    "controls": {
+     "archived": {
+      "integer_power_route_a_vs_NinjaRS": 7.658875241129778e-12,
+      "integer_power_route_b_vs_NinjaRS": null,
+      "leading_pole": {
+       "relation": "eps^-2 dressed / eps^-2 integer = 0.333333",
+       "deviation": 3.998162180617443e-14
+      },
+      "permuted_partners_worst": 1.251519329159002e-13
+     },
+     "authors1tev": {
+      "integer_power_route_a_vs_NinjaRS": 5.6245166922902345e-12,
+      "integer_power_route_b_vs_NinjaRS": null,
+      "leading_pole": {
+       "relation": "eps^-2 dressed / eps^-2 integer = 0.333333",
+       "deviation": 3.700042550631318e-14
+      },
+      "permuted_partners_worst": 1.7907620749307493e-13
+     }
+    },
+    "cpu_seconds_measured_host_runs": 225.63398,
+    "cpu_seconds_per_graph_share": 75.21132666666666
+   },
+   {
+    "graph": "D0353",
+    "bubble": "ghost loop",
+    "host": "D0469",
+    "fixed_family": "H933ef10616",
+    "cross_family": "Xa4b01b253d",
+    "status": "computed",
+    "metric_part": "single-route (route A only)",
+    "longitudinal_part": "two routes (A, B)",
+    "uncertainty_relative_to_max_coefficient": 1.1707507150545477e-09,
+    "controls": {
+     "archived": {
+      "integer_power_route_a_vs_NinjaRS": 7.658875241129778e-12,
+      "integer_power_route_b_vs_NinjaRS": null,
+      "leading_pole": {
+       "relation": "eps^-2 dressed / eps^-2 integer = 0.333333",
+       "deviation": 3.998162180617443e-14
+      },
+      "permuted_partners_worst": 1.251519329159002e-13
+     },
+     "authors1tev": {
+      "integer_power_route_a_vs_NinjaRS": 5.6245166922902345e-12,
+      "integer_power_route_b_vs_NinjaRS": null,
+      "leading_pole": {
+       "relation": "eps^-2 dressed / eps^-2 integer = 0.333333",
+       "deviation": 3.700042550631318e-14
+      },
+      "permuted_partners_worst": 1.7907620749307493e-13
+     }
+    },
+    "cpu_seconds_measured_host_runs": 225.63398,
+    "cpu_seconds_per_graph_share": 75.21132666666666
+   },
+   {
+    "graph": "D0837",
+    "bubble": "gluon loop",
+    "host": "D0469",
+    "fixed_family": "H933ef10616",
+    "cross_family": "Xa4b01b253d",
+    "status": "computed",
+    "metric_part": "single-route (route A only)",
+    "longitudinal_part": "two routes (A, B)",
+    "uncertainty_relative_to_max_coefficient": 1.5904250797660124e-09,
+    "controls": {
+     "archived": {
+      "integer_power_route_a_vs_NinjaRS": 7.658875241129778e-12,
+      "integer_power_route_b_vs_NinjaRS": null,
+      "leading_pole": {
+       "relation": "eps^-2 dressed / eps^-2 integer = 0.333333",
+       "deviation": 3.998162180617443e-14
+      },
+      "permuted_partners_worst": 1.251519329159002e-13
+     },
+     "authors1tev": {
+      "integer_power_route_a_vs_NinjaRS": 5.6245166922902345e-12,
+      "integer_power_route_b_vs_NinjaRS": null,
+      "leading_pole": {
+       "relation": "eps^-2 dressed / eps^-2 integer = 0.333333",
+       "deviation": 3.700042550631318e-14
+      },
+      "permuted_partners_worst": 1.7907620749307493e-13
+     }
+    },
+    "cpu_seconds_measured_host_runs": 225.63398,
+    "cpu_seconds_per_graph_share": 75.21132666666666
+   },
+   {
+    "graph": "D0475",
+    "bubble": "light-quark loop",
+    "host": "D0475",
+    "fixed_family": "H933ef10616",
+    "cross_family": "Xa4b01b253d",
+    "status": "computed",
+    "metric_part": "single-route (route A only)",
+    "longitudinal_part": "two routes (A, B)",
+    "uncertainty_relative_to_max_coefficient": 2.5392807091775227e-09,
+    "controls": {
+     "archived": {
+      "integer_power_route_a_vs_NinjaRS": 7.787723124749585e-12,
+      "integer_power_route_b_vs_NinjaRS": null,
+      "leading_pole": {
+       "relation": "eps^-2 dressed / eps^-2 integer = 0.333333",
+       "deviation": 2.859234020324741e-14
+      },
+      "permuted_partners_worst": 1.9821426824567901e-13
+     },
+     "authors1tev": {
+      "integer_power_route_a_vs_NinjaRS": 6.54331390135646e-12,
+      "integer_power_route_b_vs_NinjaRS": null,
+      "leading_pole": {
+       "relation": "eps^-2 dressed / eps^-2 integer = 0.333333",
+       "deviation": 6.251121184122467e-14
+      },
+      "permuted_partners_worst": 2.762901464915246e-13
+     }
+    },
+    "cpu_seconds_measured_host_runs": 288.89575,
+    "cpu_seconds_per_graph_share": 96.29858333333334
+   },
+   {
+    "graph": "D0359",
+    "bubble": "ghost loop",
+    "host": "D0475",
+    "fixed_family": "H933ef10616",
+    "cross_family": "Xa4b01b253d",
+    "status": "computed",
+    "metric_part": "single-route (route A only)",
+    "longitudinal_part": "two routes (A, B)",
+    "uncertainty_relative_to_max_coefficient": 1.7454507327869788e-09,
+    "controls": {
+     "archived": {
+      "integer_power_route_a_vs_NinjaRS": 7.787723124749585e-12,
+      "integer_power_route_b_vs_NinjaRS": null,
+      "leading_pole": {
+       "relation": "eps^-2 dressed / eps^-2 integer = 0.333333",
+       "deviation": 2.859234020324741e-14
+      },
+      "permuted_partners_worst": 1.9821426824567901e-13
+     },
+     "authors1tev": {
+      "integer_power_route_a_vs_NinjaRS": 6.54331390135646e-12,
+      "integer_power_route_b_vs_NinjaRS": null,
+      "leading_pole": {
+       "relation": "eps^-2 dressed / eps^-2 integer = 0.333333",
+       "deviation": 6.251121184122467e-14
+      },
+      "permuted_partners_worst": 2.762901464915246e-13
+     }
+    },
+    "cpu_seconds_measured_host_runs": 288.89575,
+    "cpu_seconds_per_graph_share": 96.29858333333334
+   },
+   {
+    "graph": "D0846",
+    "bubble": "gluon loop",
+    "host": "D0475",
+    "fixed_family": "H933ef10616",
+    "cross_family": "Xa4b01b253d",
+    "status": "computed",
+    "metric_part": "single-route (route A only)",
+    "longitudinal_part": "two routes (A, B)",
+    "uncertainty_relative_to_max_coefficient": 2.592339230361365e-09,
+    "controls": {
+     "archived": {
+      "integer_power_route_a_vs_NinjaRS": 7.787723124749585e-12,
+      "integer_power_route_b_vs_NinjaRS": null,
+      "leading_pole": {
+       "relation": "eps^-2 dressed / eps^-2 integer = 0.333333",
+       "deviation": 2.859234020324741e-14
+      },
+      "permuted_partners_worst": 1.9821426824567901e-13
+     },
+     "authors1tev": {
+      "integer_power_route_a_vs_NinjaRS": 6.54331390135646e-12,
+      "integer_power_route_b_vs_NinjaRS": null,
+      "leading_pole": {
+       "relation": "eps^-2 dressed / eps^-2 integer = 0.333333",
+       "deviation": 6.251121184122467e-14
+      },
+      "permuted_partners_worst": 2.762901464915246e-13
+     }
+    },
+    "cpu_seconds_measured_host_runs": 288.89575,
+    "cpu_seconds_per_graph_share": 96.29858333333334
+   },
+   {
+    "graph": "D0491",
+    "bubble": "light-quark loop",
+    "host": "D0491",
+    "fixed_family": "H31a37896a7",
+    "cross_family": "Xa4b01b253d",
+    "status": "computed",
+    "metric_part": "single-route (route A only)",
+    "longitudinal_part": "two routes (A, B)",
+    "uncertainty_relative_to_max_coefficient": 2.2346296703786876e-09,
+    "controls": {
+     "archived": {
+      "integer_power_route_a_vs_NinjaRS": 7.033214239639313e-12,
+      "integer_power_route_b_vs_NinjaRS": null,
+      "leading_pole": {
+       "relation": "eps^-2 dressed / eps^-2 integer = 0.333333",
+       "deviation": 6.16795571376324e-14
+      },
+      "permuted_partners_worst": 1.431880172128365e-13
+     },
+     "authors1tev": {
+      "integer_power_route_a_vs_NinjaRS": 2.6190207058484734e-12,
+      "integer_power_route_b_vs_NinjaRS": null,
+      "leading_pole": {
+       "relation": "eps^-2 dressed / eps^-2 integer = 0.333333",
+       "deviation": 8.006054691203874e-14
+      },
+      "permuted_partners_worst": 2.0304614090042352e-13
+     }
+    },
+    "cpu_seconds_measured_host_runs": 293.619137,
+    "cpu_seconds_per_graph_share": 97.87304566666667
+   },
+   {
+    "graph": "D0371",
+    "bubble": "ghost loop",
+    "host": "D0491",
+    "fixed_family": "H31a37896a7",
+    "cross_family": "Xa4b01b253d",
+    "status": "computed",
+    "metric_part": "single-route (route A only)",
+    "longitudinal_part": "two routes (A, B)",
+    "uncertainty_relative_to_max_coefficient": 1.5628351608550058e-09,
+    "controls": {
+     "archived": {
+      "integer_power_route_a_vs_NinjaRS": 7.033214239639313e-12,
+      "integer_power_route_b_vs_NinjaRS": null,
+      "leading_pole": {
+       "relation": "eps^-2 dressed / eps^-2 integer = 0.333333",
+       "deviation": 6.16795571376324e-14
+      },
+      "permuted_partners_worst": 1.431880172128365e-13
+     },
+     "authors1tev": {
+      "integer_power_route_a_vs_NinjaRS": 2.6190207058484734e-12,
+      "integer_power_route_b_vs_NinjaRS": null,
+      "leading_pole": {
+       "relation": "eps^-2 dressed / eps^-2 integer = 0.333333",
+       "deviation": 8.006054691203874e-14
+      },
+      "permuted_partners_worst": 2.0304614090042352e-13
+     }
+    },
+    "cpu_seconds_measured_host_runs": 293.619137,
+    "cpu_seconds_per_graph_share": 97.87304566666667
+   },
+   {
+    "graph": "D0862",
+    "bubble": "gluon loop",
+    "host": "D0491",
+    "fixed_family": "H31a37896a7",
+    "cross_family": "Xa4b01b253d",
+    "status": "computed",
+    "metric_part": "single-route (route A only)",
+    "longitudinal_part": "two routes (A, B)",
+    "uncertainty_relative_to_max_coefficient": 2.2716038422226252e-09,
+    "controls": {
+     "archived": {
+      "integer_power_route_a_vs_NinjaRS": 7.033214239639313e-12,
+      "integer_power_route_b_vs_NinjaRS": null,
+      "leading_pole": {
+       "relation": "eps^-2 dressed / eps^-2 integer = 0.333333",
+       "deviation": 6.16795571376324e-14
+      },
+      "permuted_partners_worst": 1.431880172128365e-13
+     },
+     "authors1tev": {
+      "integer_power_route_a_vs_NinjaRS": 2.6190207058484734e-12,
+      "integer_power_route_b_vs_NinjaRS": null,
+      "leading_pole": {
+       "relation": "eps^-2 dressed / eps^-2 integer = 0.333333",
+       "deviation": 8.006054691203874e-14
+      },
+      "permuted_partners_worst": 2.0304614090042352e-13
+     }
+    },
+    "cpu_seconds_measured_host_runs": 293.619137,
+    "cpu_seconds_per_graph_share": 97.87304566666667
+   },
+   {
+    "graph": "D0493",
+    "bubble": "light-quark loop",
+    "host": "D0493",
+    "fixed_family": "H31a37896a7",
+    "cross_family": "Xa4b01b253d",
+    "status": "computed",
+    "metric_part": "single-route (route A only)",
+    "longitudinal_part": "two routes (A, B)",
+    "uncertainty_relative_to_max_coefficient": 1.2461766994981778e-09,
+    "controls": {
+     "archived": {
+      "integer_power_route_a_vs_NinjaRS": 6.820130859191401e-12,
+      "integer_power_route_b_vs_NinjaRS": null,
+      "leading_pole": {
+       "relation": "eps^-2 dressed / eps^-2 integer = 0.333333",
+       "deviation": 1.071063421733503e-14
+      },
+      "permuted_partners_worst": 1.1025798342133426e-13
+     },
+     "authors1tev": {
+      "integer_power_route_a_vs_NinjaRS": 3.842072321530292e-12,
+      "integer_power_route_b_vs_NinjaRS": null,
+      "leading_pole": {
+       "relation": "eps^-2 dressed / eps^-2 integer = 0.333333",
+       "deviation": 3.6978331863414005e-14
+      },
+      "permuted_partners_worst": 1.4361159413954398e-13
+     }
+    },
+    "cpu_seconds_measured_host_runs": 328.23317899999995,
+    "cpu_seconds_per_graph_share": 109.41105966666665
+   },
+   {
+    "graph": "D0373",
+    "bubble": "ghost loop",
+    "host": "D0493",
+    "fixed_family": "H31a37896a7",
+    "cross_family": "Xa4b01b253d",
+    "status": "computed",
+    "metric_part": "single-route (route A only)",
+    "longitudinal_part": "two routes (A, B)",
+    "uncertainty_relative_to_max_coefficient": 9.512698234370376e-10,
+    "controls": {
+     "archived": {
+      "integer_power_route_a_vs_NinjaRS": 6.820130859191401e-12,
+      "integer_power_route_b_vs_NinjaRS": null,
+      "leading_pole": {
+       "relation": "eps^-2 dressed / eps^-2 integer = 0.333333",
+       "deviation": 1.071063421733503e-14
+      },
+      "permuted_partners_worst": 1.1025798342133426e-13
+     },
+     "authors1tev": {
+      "integer_power_route_a_vs_NinjaRS": 3.842072321530292e-12,
+      "integer_power_route_b_vs_NinjaRS": null,
+      "leading_pole": {
+       "relation": "eps^-2 dressed / eps^-2 integer = 0.333333",
+       "deviation": 3.6978331863414005e-14
+      },
+      "permuted_partners_worst": 1.4361159413954398e-13
+     }
+    },
+    "cpu_seconds_measured_host_runs": 328.23317899999995,
+    "cpu_seconds_per_graph_share": 109.41105966666665
+   },
+   {
+    "graph": "D0865",
+    "bubble": "gluon loop",
+    "host": "D0493",
+    "fixed_family": "H31a37896a7",
+    "cross_family": "Xa4b01b253d",
+    "status": "computed",
+    "metric_part": "single-route (route A only)",
+    "longitudinal_part": "two routes (A, B)",
+    "uncertainty_relative_to_max_coefficient": 1.244836008483548e-09,
+    "controls": {
+     "archived": {
+      "integer_power_route_a_vs_NinjaRS": 6.820130859191401e-12,
+      "integer_power_route_b_vs_NinjaRS": null,
+      "leading_pole": {
+       "relation": "eps^-2 dressed / eps^-2 integer = 0.333333",
+       "deviation": 1.071063421733503e-14
+      },
+      "permuted_partners_worst": 1.1025798342133426e-13
+     },
+     "authors1tev": {
+      "integer_power_route_a_vs_NinjaRS": 3.842072321530292e-12,
+      "integer_power_route_b_vs_NinjaRS": null,
+      "leading_pole": {
+       "relation": "eps^-2 dressed / eps^-2 integer = 0.333333",
+       "deviation": 3.6978331863414005e-14
+      },
+      "permuted_partners_worst": 1.4361159413954398e-13
+     }
+    },
+    "cpu_seconds_measured_host_runs": 328.23317899999995,
+    "cpu_seconds_per_graph_share": 109.41105966666665
+   },
+   {
+    "graph": "D0497",
+    "bubble": "light-quark loop",
+    "host": "D0497",
+    "fixed_family": "H5fe52ddc85",
+    "cross_family": "Xa4b01b253d",
+    "status": "computed",
+    "metric_part": "single-route (route A only)",
+    "longitudinal_part": "two routes (A, B)",
+    "uncertainty_relative_to_max_coefficient": 3.250969079437658e-09,
+    "controls": {
+     "archived": {
+      "integer_power_route_a_vs_NinjaRS": 7.32514460835306e-12,
+      "integer_power_route_b_vs_NinjaRS": null,
+      "leading_pole": {
+       "relation": "eps^-2 dressed / eps^-2 integer = 0.333333",
+       "deviation": 3.035925672201919e-14
+      },
+      "permuted_partners_worst": 8.551699405016598e-14
+     },
+     "authors1tev": {
+      "integer_power_route_a_vs_NinjaRS": 1.2673598380935152e-11,
+      "integer_power_route_b_vs_NinjaRS": null,
+      "leading_pole": {
+       "relation": "eps^-2 dressed / eps^-2 integer = 0.333333",
+       "deviation": 5.0498100037442034e-14
+      },
+      "permuted_partners_worst": 7.49834334587774e-14
+     }
+    },
+    "cpu_seconds_measured_host_runs": 326.738103,
+    "cpu_seconds_per_graph_share": 108.91270100000001
+   },
+   {
+    "graph": "D0381",
+    "bubble": "ghost loop",
+    "host": "D0497",
+    "fixed_family": "H5fe52ddc85",
+    "cross_family": "Xa4b01b253d",
+    "status": "computed",
+    "metric_part": "single-route (route A only)",
+    "longitudinal_part": "two routes (A, B)",
+    "uncertainty_relative_to_max_coefficient": 2.1701613244503917e-09,
+    "controls": {
+     "archived": {
+      "integer_power_route_a_vs_NinjaRS": 7.32514460835306e-12,
+      "integer_power_route_b_vs_NinjaRS": null,
+      "leading_pole": {
+       "relation": "eps^-2 dressed / eps^-2 integer = 0.333333",
+       "deviation": 3.035925672201919e-14
+      },
+      "permuted_partners_worst": 8.551699405016598e-14
+     },
+     "authors1tev": {
+      "integer_power_route_a_vs_NinjaRS": 1.2673598380935152e-11,
+      "integer_power_route_b_vs_NinjaRS": null,
+      "leading_pole": {
+       "relation": "eps^-2 dressed / eps^-2 integer = 0.333333",
+       "deviation": 5.0498100037442034e-14
+      },
+      "permuted_partners_worst": 7.49834334587774e-14
+     }
+    },
+    "cpu_seconds_measured_host_runs": 326.738103,
+    "cpu_seconds_per_graph_share": 108.91270100000001
+   },
+   {
+    "graph": "D0879",
+    "bubble": "gluon loop",
+    "host": "D0497",
+    "fixed_family": "H5fe52ddc85",
+    "cross_family": "Xa4b01b253d",
+    "status": "computed",
+    "metric_part": "single-route (route A only)",
+    "longitudinal_part": "two routes (A, B)",
+    "uncertainty_relative_to_max_coefficient": 3.582266606849651e-09,
+    "controls": {
+     "archived": {
+      "integer_power_route_a_vs_NinjaRS": 7.32514460835306e-12,
+      "integer_power_route_b_vs_NinjaRS": null,
+      "leading_pole": {
+       "relation": "eps^-2 dressed / eps^-2 integer = 0.333333",
+       "deviation": 3.035925672201919e-14
+      },
+      "permuted_partners_worst": 8.551699405016598e-14
+     },
+     "authors1tev": {
+      "integer_power_route_a_vs_NinjaRS": 1.2673598380935152e-11,
+      "integer_power_route_b_vs_NinjaRS": null,
+      "leading_pole": {
+       "relation": "eps^-2 dressed / eps^-2 integer = 0.333333",
+       "deviation": 5.0498100037442034e-14
+      },
+      "permuted_partners_worst": 7.49834334587774e-14
+     }
+    },
+    "cpu_seconds_measured_host_runs": 326.738103,
+    "cpu_seconds_per_graph_share": 108.91270100000001
+   },
+   {
+    "graph": "D0503",
+    "bubble": "light-quark loop",
+    "host": "D0503",
+    "fixed_family": "H5fe52ddc85",
+    "cross_family": "Xa4b01b253d",
+    "status": "computed",
+    "metric_part": "single-route (route A only)",
+    "longitudinal_part": "two routes (A, B)",
+    "uncertainty_relative_to_max_coefficient": 2.776054851022312e-09,
+    "controls": {
+     "archived": {
+      "integer_power_route_a_vs_NinjaRS": 7.465423391324892e-12,
+      "integer_power_route_b_vs_NinjaRS": null,
+      "leading_pole": {
+       "relation": "eps^-2 dressed / eps^-2 integer = 0.333333",
+       "deviation": 2.7906182872353307e-14
+      },
+      "permuted_partners_worst": 1.3866692397547425e-13
+     },
+     "authors1tev": {
+      "integer_power_route_a_vs_NinjaRS": 1.1641289437679743e-11,
+      "integer_power_route_b_vs_NinjaRS": null,
+      "leading_pole": {
+       "relation": "eps^-2 dressed / eps^-2 integer = 0.333333",
+       "deviation": 2.5207784925229216e-14
+      },
+      "permuted_partners_worst": 3.4497476323405844e-13
+     }
+    },
+    "cpu_seconds_measured_host_runs": 331.56640600000003,
+    "cpu_seconds_per_graph_share": 110.52213533333334
+   },
+   {
+    "graph": "D0387",
+    "bubble": "ghost loop",
+    "host": "D0503",
+    "fixed_family": "H5fe52ddc85",
+    "cross_family": "Xa4b01b253d",
+    "status": "computed",
+    "metric_part": "single-route (route A only)",
+    "longitudinal_part": "two routes (A, B)",
+    "uncertainty_relative_to_max_coefficient": 1.9494816052451732e-09,
+    "controls": {
+     "archived": {
+      "integer_power_route_a_vs_NinjaRS": 7.465423391324892e-12,
+      "integer_power_route_b_vs_NinjaRS": null,
+      "leading_pole": {
+       "relation": "eps^-2 dressed / eps^-2 integer = 0.333333",
+       "deviation": 2.7906182872353307e-14
+      },
+      "permuted_partners_worst": 1.3866692397547425e-13
+     },
+     "authors1tev": {
+      "integer_power_route_a_vs_NinjaRS": 1.1641289437679743e-11,
+      "integer_power_route_b_vs_NinjaRS": null,
+      "leading_pole": {
+       "relation": "eps^-2 dressed / eps^-2 integer = 0.333333",
+       "deviation": 2.5207784925229216e-14
+      },
+      "permuted_partners_worst": 3.4497476323405844e-13
+     }
+    },
+    "cpu_seconds_measured_host_runs": 331.56640600000003,
+    "cpu_seconds_per_graph_share": 110.52213533333334
+   },
+   {
+    "graph": "D0888",
+    "bubble": "gluon loop",
+    "host": "D0503",
+    "fixed_family": "H5fe52ddc85",
+    "cross_family": "Xa4b01b253d",
+    "status": "computed",
+    "metric_part": "single-route (route A only)",
+    "longitudinal_part": "two routes (A, B)",
+    "uncertainty_relative_to_max_coefficient": 3.02680328658452e-09,
+    "controls": {
+     "archived": {
+      "integer_power_route_a_vs_NinjaRS": 7.465423391324892e-12,
+      "integer_power_route_b_vs_NinjaRS": null,
+      "leading_pole": {
+       "relation": "eps^-2 dressed / eps^-2 integer = 0.333333",
+       "deviation": 2.7906182872353307e-14
+      },
+      "permuted_partners_worst": 1.3866692397547425e-13
+     },
+     "authors1tev": {
+      "integer_power_route_a_vs_NinjaRS": 1.1641289437679743e-11,
+      "integer_power_route_b_vs_NinjaRS": null,
+      "leading_pole": {
+       "relation": "eps^-2 dressed / eps^-2 integer = 0.333333",
+       "deviation": 2.5207784925229216e-14
+      },
+      "permuted_partners_worst": 3.4497476323405844e-13
+     }
+    },
+    "cpu_seconds_measured_host_runs": 331.56640600000003,
+    "cpu_seconds_per_graph_share": 110.52213533333334
+   }
+  ],
+  "measured_cpu_seconds": {
+   "production_runs": 3920.143061,
+   "one_loop_library_incl_builds": 3270.826616,
+   "ledger_total_all_work_so_far_incl_wp5": 8814.574018,
+   "source": "benchmarks/gg-wp4-crossline-production/runs/cpu-ledger.jsonl (getrusage RUSAGE_CHILDREN)"
+  },
+  "files_sha256_paths_relative_to_worktree": {
+   "benchmarks/gg-wp4-crossline-production/README.md": "b24e4901aeac33d6221b4a804c37de7a4062b5094593f45eaf6ee687e885eb89",
+   "benchmarks/gg-wp4-crossline-production/analyse.py": "c5b40a84bbeb1ced3a3a1a7c0c2fbe3210787804d87b174909c3f9592dea8127",
+   "benchmarks/gg-wp4-crossline-production/events/archived-b-point.json": "edf18884c5f03b3f5c94151b8b03bca6a4e602f22d3a14255465391d5f800c80",
+   "benchmarks/gg-wp4-crossline-production/events/archived-bt-point.json": "f8e732261bb9149e25440e4c1f7e9ac15e506c6190bb17055b3e6e92f98e736a",
+   "benchmarks/gg-wp4-crossline-production/events/archived-t-point.json": "66d5922062164c7b59e82a682a4f9a5e491e498b4b7547f11df16d5793396f99",
+   "benchmarks/gg-wp4-crossline-production/events/authors1tev-b-point.json": "3b98f09111060c587dc78241db76ab6f90c77ed3301c40f83f48bc8d86d1ddf5",
+   "benchmarks/gg-wp4-crossline-production/events/authors1tev-bt-point.json": "2a847900f78ec6681e0d7ccb48205e77f1b9129f5ad8b027bd227fd12d200d83",
+   "benchmarks/gg-wp4-crossline-production/events/authors1tev-t-point.json": "0befc65515a24393512288ee24b0ab13f86e866220e40f8b6939f07a18ac81ca",
+   "benchmarks/gg-wp4-crossline-production/lam_compare.py": "e09ffd19622ad52c5b945688754410fd035847e065f76d278268369d219ec6bc",
+   "benchmarks/gg-wp4-crossline-production/make_events.py": "e6803ce7fedb994d8a72722cad1ddeb83f8ffaf9a095d694b1537f293f211bb3",
+   "benchmarks/gg-wp4-crossline-production/make_jobs.py": "b42832fd426ad2dc50dcfa16782876b8cbfa86147decc3dbd9459ed62ee813fe",
+   "benchmarks/gg-wp4-crossline-production/onelooplib/Cargo.lock": "3604b2c73bb651e603f2ec009c6491a976e455318a7f5369a04812332599f627",
+   "benchmarks/gg-wp4-crossline-production/onelooplib/Cargo.toml": "066ad91fc298a2c0dc0b24518464be3acbd73bbf801bccb58c2ac2a0da55c4f4",
+   "benchmarks/gg-wp4-crossline-production/onelooplib/SOURCE-MANIFEST.sha256": "4f9717a5c24ff0d123ae13b89a7e9b397d6c84d790e540b9cc9c77d9aecabc81",
+   "benchmarks/gg-wp4-crossline-production/onelooplib/src/bin/olm_eps.rs": "9d08322303f9681b60fd518abdcb3e78b329f82dfdba98f7a5ad8886af23e215",
+   "benchmarks/gg-wp4-crossline-production/onelooplib/src/main.rs": "2838045edb773522f020d474cbfc610ee11843aad45e920ae09693af27316cdd",
+   "benchmarks/gg-wp4-crossline-production/plan_wp4.py": "76337f8a23afd140a28ccfd182a4ba64d775ae9d8afae8f90a1b3373f7a9bd88",
+   "benchmarks/gg-wp4-crossline-production/run_jobs.sh": "ecd04caa008c6e13aba5261e831ad0bd3003548004ae35a36c2ff196e5748457",
+   "benchmarks/gg-wp4-crossline-production/run_rusage.py": "a159bbd8bbf11849d459a32e0ca167136e0e1c34a716377e5a05e7e196a0c5ea",
+   "benchmarks/gg-wp4-crossline-production/runs/D0458-highres.json": "c50041a851974ac7c74f8afab0849d82c1a73164bec31011ca906693694d6a95",
+   "benchmarks/gg-wp4-crossline-production/runs/D0458-nominal.json": "112ef2af6b31e58d5705caafefd50089eb8e417685b2735b21db7e4e7a31025b",
+   "benchmarks/gg-wp4-crossline-production/runs/D0458-permuted.json": "8ccbd2f42af6ce03e6673577705e354faa3bda93f7e07c13564dced1b718c224",
+   "benchmarks/gg-wp4-crossline-production/runs/D0461-highres.json": "ce1751316b44f31916c7f4964f5f8513ac91dd75c205eeea88f00a17a36ee7ae",
+   "benchmarks/gg-wp4-crossline-production/runs/D0461-nominal.json": "9a7d18f37546d285f0fd255732016afba9a7bfb3f1a4a1607abd839803578229",
+   "benchmarks/gg-wp4-crossline-production/runs/D0461-permuted.json": "c09b7f278ea0bccb8a6cebdd7665aa1b1e3d1c67b9aa422ca72bfe26cc3fc511",
+   "benchmarks/gg-wp4-crossline-production/runs/D0463-highres.json": "39184c2a8c33bcefad7934ae0ce28b9183f4fe13febe9bf98bdf4b937f25f51f",
+   "benchmarks/gg-wp4-crossline-production/runs/D0463-lam4.json": "6cad285c1357258e4fd7317644ec413e629c0b0ff79767446dbe4d72751fbca6",
+   "benchmarks/gg-wp4-crossline-production/runs/D0463-lastset.json": "4298f048b4c4a111ea3b516a76cb85ea50f07a806e560903e2ed5ce2f7a59373",
+   "benchmarks/gg-wp4-crossline-production/runs/D0463-nominal.json": "9efd918bcd946c9da29177bb455d934842e274e0d1afa4cc2e1b90de7296e8ba",
+   "benchmarks/gg-wp4-crossline-production/runs/D0463-permuted.json": "fe75bdac51768e86782e6734690c7aa232d22cf5ebad362e7ac3d0b478ee0540",
+   "benchmarks/gg-wp4-crossline-production/runs/D0465-highres.json": "04315e0c61cdc41f02f5cf6ab1f0df3d84a23bbe86e03e583c74198b83a6bd00",
+   "benchmarks/gg-wp4-crossline-production/runs/D0465-lam4.json": "5116711457826226c38a3c204f4d533b7173b6cf7b36ad2efe6c971494b70186",
+   "benchmarks/gg-wp4-crossline-production/runs/D0465-lastset.json": "c66506b49db41c8e4ff121133c01e58dc99c2ed94a35aa8c8a8cf7dcf7c5dbda",
+   "benchmarks/gg-wp4-crossline-production/runs/D0465-nominal.json": "c1dd3a31b88d2d76fd63f20cb1e637b1c414fc7c9d8d9419b0179cd7dca526cc",
+   "benchmarks/gg-wp4-crossline-production/runs/D0465-permuted.json": "2dd9e752522ad163d5a794cf27d1140b8f733b192f9fda434f1f54a0ff49c1e7",
+   "benchmarks/gg-wp4-crossline-production/runs/D0467-highres.json": "e0cad537827d326bfa3c077d2858dbf993e34f8744dee7b3d2ae274b36a018af",
+   "benchmarks/gg-wp4-crossline-production/runs/D0467-nominal.json": "e7fbb500ce1a1ad9b5a850f70723959025e2aec014ddc3564c72dfa87ab4dac0",
+   "benchmarks/gg-wp4-crossline-production/runs/D0467-permuted.json": "e5bc04d52c62e5f766b61c1d602739268d37ccbc7f7a0c6c4193e50974269cea",
+   "benchmarks/gg-wp4-crossline-production/runs/D0469-highres.json": "b28f43dd197e79df78e8b446edc9784da96e571a0cbe3268655f0e54bce5b617",
+   "benchmarks/gg-wp4-crossline-production/runs/D0469-lam4.json": "4478b6b5b48fdb5e3eba16c36295cc29f639b833e6e1d4e4d51028fcefcd9fdc",
+   "benchmarks/gg-wp4-crossline-production/runs/D0469-lastset.json": "12fe71575e4b6abc886d030012ae7de90da46aa186d5d11892f22189d67fd591",
+   "benchmarks/gg-wp4-crossline-production/runs/D0469-nominal.json": "11321b9918e4a8390ce566a5d682bed815c0c9ba690e12b87230cf0c43d4f05b",
+   "benchmarks/gg-wp4-crossline-production/runs/D0469-permuted.json": "0102ff701682679dd05663672354a445385fd5e510d07d5ee57b6f706604e8a2",
+   "benchmarks/gg-wp4-crossline-production/runs/D0470-highres.json": "173df2fd0f3c51155bbff5e23b864e0eabe995290e6abbed2b432950c945ec23",
+   "benchmarks/gg-wp4-crossline-production/runs/D0470-lam12.json": "b4ca3ec9d40e436a94eaaa0c4691ae6edd1f912ebc8da863b728e9e92672d3fe",
+   "benchmarks/gg-wp4-crossline-production/runs/D0470-lam4-highres.json": "56af4bce0d4b3d1d3643b09c151b07957db2f0682487b1fd55c0ed540972662a",
+   "benchmarks/gg-wp4-crossline-production/runs/D0470-lam4.json": "9d5667383d700afee3722973d25db0ac7b77ffa9a65548091cdaee7a62f703cc",
+   "benchmarks/gg-wp4-crossline-production/runs/D0470-lastset.json": "760af9361031dfc01ff4c4dbc6a61396104d83c8b5cba8fbb9edae3798546276",
+   "benchmarks/gg-wp4-crossline-production/runs/D0470-nominal.json": "15bb958b7013f07e8c0356cf5d17d68d2ba5febc8993959108e7f72bba512000",
+   "benchmarks/gg-wp4-crossline-production/runs/D0470-permuted.json": "5ed81e1d3a26c73100a5fd1e381377474831b2cb70dbcd23791d3f923486dd06",
+   "benchmarks/gg-wp4-crossline-production/runs/D0472-highres.json": "f50ce6e70468b8f96e6657755d9b9d0ab00bd6304465c84dbc06a625d23dc4ac",
+   "benchmarks/gg-wp4-crossline-production/runs/D0472-nominal.json": "8250b7f0463f2137e418c55e01786172fce96f84741907fa52ca6ac692570bd5",
+   "benchmarks/gg-wp4-crossline-production/runs/D0472-permuted.json": "0a30aa1bf2fc57769a16ba9fbffeb4ffa20a4ed825217298abde636a433941a0",
+   "benchmarks/gg-wp4-crossline-production/runs/D0473-highres.json": "eafbd3f99b0a4628bb31a9dc11773d9c9706b1c79d06397d7d143d302fc57e9f",
+   "benchmarks/gg-wp4-crossline-production/runs/D0473-nominal.json": "e5af3148568b1709744f71ef7b1ea919d0e7c67b7ad97d515008a5ca0d64b3bd",
+   "benchmarks/gg-wp4-crossline-production/runs/D0473-permuted.json": "9a8bed09d0f66ef045594ca638005d17f067dfb1389332601e794975dc249d79",
+   "benchmarks/gg-wp4-crossline-production/runs/D0475-highres.json": "067e69c53ad64298b6cb6d6ab10220ad1a09c397eb457ab447ec978166490cb9",
+   "benchmarks/gg-wp4-crossline-production/runs/D0475-lam4.json": "3a929f850e404285bb94d61f65a58fed2ea57db9eeb14c3c7c55e70963182fb7",
+   "benchmarks/gg-wp4-crossline-production/runs/D0475-lastset.json": "bcf026592d92fbd7ea9032f32d58dd3acce4e2369d385f60333cb57bfa41d087",
+   "benchmarks/gg-wp4-crossline-production/runs/D0475-nominal.json": "02d8110daab801e12ddd38271b12f48386eab08faafccaa8de469ceb20914a98",
+   "benchmarks/gg-wp4-crossline-production/runs/D0475-permuted.json": "0f5b61c435a350a6c42719fe257622cf83a4c78929365fad2eeffc1b55d50264",
+   "benchmarks/gg-wp4-crossline-production/runs/D0476-highres.json": "2e7042c1fee3008c3b7f94916628ef6356d62621760fe917752b8175148878b9",
+   "benchmarks/gg-wp4-crossline-production/runs/D0476-nominal.json": "686bccd1ceaa9c1535145a9ea76904c2b58469730b56716676220629c7b78114",
+   "benchmarks/gg-wp4-crossline-production/runs/D0476-permuted.json": "0c62533e6527bea56178c4d8d27686408bff5ead6e69a71b8c6fbf1aa0731621",
+   "benchmarks/gg-wp4-crossline-production/runs/D0478-highres.json": "9f89c17823754545c8de649d7b339b0123bebabf7229998118e181b3fb449589",
+   "benchmarks/gg-wp4-crossline-production/runs/D0478-lam12.json": "cae85b6559e843c925c96cc101bc76928a98f1206b440fdf3c8c2b34f9200d18",
+   "benchmarks/gg-wp4-crossline-production/runs/D0478-lam4-highres.json": "e7c26ae3a6382518b40202fa682fa78f85a80e71571745f351ade4e8509683e3",
+   "benchmarks/gg-wp4-crossline-production/runs/D0478-lam4.json": "bbf74c7b67efe0618b1661d066f568382891785d934d4f48131a7e815222b53b",
+   "benchmarks/gg-wp4-crossline-production/runs/D0478-lastset.json": "814f59b9d3d4b19ed7ea49293d7d4ed4325c371a62fad3f15b630e93f23f77f2",
+   "benchmarks/gg-wp4-crossline-production/runs/D0478-nominal.json": "0f404b0fb057ce74d90abc2ac06e280fc7a78c2a7f55797399a8c8bd3f9fcc8e",
+   "benchmarks/gg-wp4-crossline-production/runs/D0478-permuted.json": "b511aca2c9e24190bfa3ad131494d7fc0d609363c92f5e45d1513320d274b902",
+   "benchmarks/gg-wp4-crossline-production/runs/D0486-highres.json": "9a75cd2699e025608ff4f75afb0c29bd0170f169c6707b5f90441afb8ea7623c",
+   "benchmarks/gg-wp4-crossline-production/runs/D0486-nominal.json": "f8258c97db8b1594a82cdb8ba69d99b3d7ebcaacfcc1c133dc1718175a891fd7",
+   "benchmarks/gg-wp4-crossline-production/runs/D0486-permuted.json": "8a55ea372064246f7bdb0a37f3b5e13e545e880c7b2640fcf2461c2a1804d89e",
+   "benchmarks/gg-wp4-crossline-production/runs/D0489-highres.json": "edaf3584935f3e348bd0351ebe32a90af580bae42716067618e30dabf1db187a",
+   "benchmarks/gg-wp4-crossline-production/runs/D0489-nominal.json": "e40b9a28c1aa7ac21ebfe6138d8f325a0357fbc2ddbde927f833fbaf7d652d6c",
+   "benchmarks/gg-wp4-crossline-production/runs/D0489-permuted.json": "26a5cbc401f509bac8ccfc24769454f758c55887db2e062b0b4c06b833df2d99",
+   "benchmarks/gg-wp4-crossline-production/runs/D0491-highres.json": "5b2b8890849190d84cbb562ad3f7ae499ac457de6fe463993684fae795b8a265",
+   "benchmarks/gg-wp4-crossline-production/runs/D0491-lam4.json": "bfbea6f34c20e6205bf545e11a0abd6374468fe8f3f01fee95dde585d16872d9",
+   "benchmarks/gg-wp4-crossline-production/runs/D0491-lastset.json": "c1d1f593baa731c8dde4551da7062d256ac0383f1491ae378eaf972b765d54bf",
+   "benchmarks/gg-wp4-crossline-production/runs/D0491-nominal.json": "807067fd3724fe03bdea9659852e40d8d9ec30146416eb0d406d6deb64b14c77",
+   "benchmarks/gg-wp4-crossline-production/runs/D0491-permuted.json": "1e9452423f2fb2390464399b4832fc5227af9dea7b2cf9041d2283d94ef84a8c",
+   "benchmarks/gg-wp4-crossline-production/runs/D0493-highres.json": "6ab427c290967dfb296fcc49fb1725b6a6fb68cba9a783d1491a7519923ad876",
+   "benchmarks/gg-wp4-crossline-production/runs/D0493-lam4.json": "24baa81ffb03bbd48120b7747d3cc74b222560ff8ea758eaff430d94c4e54c5f",
+   "benchmarks/gg-wp4-crossline-production/runs/D0493-lastset.json": "37084d7f860fe29453c66cdf4ab454ab618a4a76ccfd644d2535468b25d2f144",
+   "benchmarks/gg-wp4-crossline-production/runs/D0493-nominal.json": "e2be7d5e7bc13f77ad725d2754750f88eecb022010c68d6f86e103c0bc5ccf99",
+   "benchmarks/gg-wp4-crossline-production/runs/D0493-permuted.json": "26cb32fbe69d18992d1976b921c6b42cfe82e2ee329ce0fafec368d6323656ff",
+   "benchmarks/gg-wp4-crossline-production/runs/D0495-highres.json": "5f2f63520093b4ec89e481d55195385ba223c7f8fc7572b4137ff05258326d05",
+   "benchmarks/gg-wp4-crossline-production/runs/D0495-nominal.json": "f49df01db367365957dd870870b56ad461581db41acfea51c2d65e17dd70bbd9",
+   "benchmarks/gg-wp4-crossline-production/runs/D0495-permuted.json": "9301ac32cf42c6737bbce2343f9483b1ad81110e2762e6c7cdbdcb27cec6ab12",
+   "benchmarks/gg-wp4-crossline-production/runs/D0497-highres.json": "846870b9cf29ff1d55a951f484ce5297479fe6904d92c4c9a3bbf7c8a8f995e6",
+   "benchmarks/gg-wp4-crossline-production/runs/D0497-lam4.json": "240e0af1e610e598b2ea0afbbfd85176dbb2da2d19d7d4bb628fc885f6d05999",
+   "benchmarks/gg-wp4-crossline-production/runs/D0497-lastset.json": "f5e567530da87748a0336de948307b870bedbd6c302f426b56f0b1aa330cad49",
+   "benchmarks/gg-wp4-crossline-production/runs/D0497-nominal.json": "90860b40bb03c3ad703d4d0ed0bfa5328addf51cdc098ee342bf823d129ff101",
+   "benchmarks/gg-wp4-crossline-production/runs/D0497-permuted.json": "5f3c4b978c144e9ca9ea43528652ab8bf317135b55ba233f6cf49a5a76ccac7a",
+   "benchmarks/gg-wp4-crossline-production/runs/D0498-highres.json": "b60a0ca470bdbbdf4e7734b69bade5e88f8fac3bdf6c9af1c1a9462c53d52826",
+   "benchmarks/gg-wp4-crossline-production/runs/D0498-lam4.json": "5aeb5f1f43b2e0cd31a2b07c98bd7e217cdad7a3000c4d531e01203745ad6406",
+   "benchmarks/gg-wp4-crossline-production/runs/D0498-lastset.json": "93370846e5bdfbbc290cb9d478687e098c8fb8be96317430393be6d21dfb9970",
+   "benchmarks/gg-wp4-crossline-production/runs/D0498-nominal.json": "e290f2a7be51c6ddf4fa095829ea0f9784d9667713d98f1db15117d3d37ee6d8",
+   "benchmarks/gg-wp4-crossline-production/runs/D0498-permuted.json": "910741bc39186d4e25aa027d060b3a7826aafc2a280f5668196488b7c54fac82",
+   "benchmarks/gg-wp4-crossline-production/runs/D0500-highres.json": "c8a616bb1da692818c59b9c2bcadeb9737540a3a4a51ff04d6f00274d77bf0a2",
+   "benchmarks/gg-wp4-crossline-production/runs/D0500-nominal.json": "2871eaaf5e8d96bb571ffad8a451d6a062c7625d26981783e6ce3e786a4aad86",
+   "benchmarks/gg-wp4-crossline-production/runs/D0500-permuted.json": "65319d225ecca4081910697d812786dcd612c3b4abc38debc77384e5da431d8c",
+   "benchmarks/gg-wp4-crossline-production/runs/D0501-highres.json": "e3097872439410f476211997687edd3c0b39e7ce6dca63d588c1a8c9e13739f4",
+   "benchmarks/gg-wp4-crossline-production/runs/D0501-nominal.json": "ace8a2281de7217a8a9fa90e8425c17d1a7d70de74fb4c8bbdf5549a17ed5bcc",
+   "benchmarks/gg-wp4-crossline-production/runs/D0501-permuted.json": "3d91f1d062ab6d4c18caf7de8c88c89e90ba926553af1b93a5afc21f61a85282",
+   "benchmarks/gg-wp4-crossline-production/runs/D0503-highres.json": "7bd67db21bfa7e6d91aece989697ce5b38dc546a228b755ad07d1105897c2552",
+   "benchmarks/gg-wp4-crossline-production/runs/D0503-lam4.json": "199a10b79091799fa998dcaa80e1d0d9d7a6993e58c525873baf02ab19d30abd",
+   "benchmarks/gg-wp4-crossline-production/runs/D0503-lastset.json": "b511c44b12313d03b71ce05037270a707632c6492a52fedec9a1cfca8d3e3466",
+   "benchmarks/gg-wp4-crossline-production/runs/D0503-nominal.json": "c1b9931a31f4d3b31555422127822611d5324bc4efd8738684743f1c042036e4",
+   "benchmarks/gg-wp4-crossline-production/runs/D0503-permuted.json": "ce4c593cf9ab22e1dddc04f21f4207ca5bc8216019df3fad4b751bc1a8693f07",
+   "benchmarks/gg-wp4-crossline-production/runs/D0504-highres.json": "f73931d354bc07b51bcc93d80ad406153c39a5f2403efa55f33628d92b52d08c",
+   "benchmarks/gg-wp4-crossline-production/runs/D0504-nominal.json": "4eab410fda524668b8bd0225cee5c412215f708c7f004a494b021e9aa39fde4b",
+   "benchmarks/gg-wp4-crossline-production/runs/D0504-permuted.json": "6dea7ddcab7678d069af77f32477cf173cfe6b8114eb80b84c0d79ee7ba75b6e",
+   "benchmarks/gg-wp4-crossline-production/runs/D0506-highres.json": "28baa738ed573ef93788637d81f2de3762169b353362db40b5394a16df01e120",
+   "benchmarks/gg-wp4-crossline-production/runs/D0506-lam4.json": "b5a41b469b70eac4c4a779fbec963cac5a0913c7711379e3e2c68632daa4aa7f",
+   "benchmarks/gg-wp4-crossline-production/runs/D0506-lastset.json": "f2ed98040a240a36f000af414c4dfc3144a7059fa97add2323df013fe5d0ab02",
+   "benchmarks/gg-wp4-crossline-production/runs/D0506-nominal.json": "babc02cfccfcddce320ee7fe264f1dc0225edfa43db08e0b2cb9720d629be3ed",
+   "benchmarks/gg-wp4-crossline-production/runs/D0506-permuted.json": "5f2e39e300771c689e11025fd9a2840fdc5b01216c302b3915881ce018c1d448",
+   "benchmarks/gg-wp4-crossline-production/runs/binary.sha256": "b7a4ee08f1b5911f1d085b1c7e41e4566316c5f3240c60f2629c769bf97a87a7",
+   "benchmarks/gg-wp4-crossline-production/runs/cpu-ledger.jsonl": "003b80f3e4a38b941d4c141a955d194a34dd3e6a8fedf771cf6da0e39bcd07d6",
+   "benchmarks/gg-wp4-crossline-production/runs/hosts.ids": "60b1a102f7c2994a986d3dadb984f92f39761bcc6899ed2245154c8e7fedc07c",
+   "benchmarks/gg-wp4-crossline-production/runs/jobs-lam-extra.txt": "81cb87276fceff38fec4926dfd6a7f029f157ae7b58b956df1416f8f33b5a0e9",
+   "benchmarks/gg-wp4-crossline-production/runs/jobs.txt": "46cecf9d22f538aca8ee61de4671c454c224575d751d1dd43dc54b7f5f484ef5",
+   "benchmarks/gg-wp4-crossline-production/runs/lam-compare.txt": "e17242914cb8903d529b452fc07d66ed5239d0b4b89abb2886ee17bfeaa6c643",
+   "benchmarks/gg-wp4-crossline-production/runs/lib-combine.json": "035653f1af230e1639e95f1c89e1b017c4f79dc6028e07df8b9a650b8aab747e",
+   "benchmarks/gg-wp4-crossline-production/runs/lib-output.json": "1c6c47eda5da76ccb00536e88c11797c16c5ec655d55d1f7eabcc13d0ce42829",
+   "benchmarks/gg-wp4-crossline-production/runs/lib-request.json": "321db1385d31859aa9f658ef5c849d55bc177e9dc3a324c066b2aaf35308476f",
+   "benchmarks/gg-wp4-crossline-production/runs/logs/highres-D0458.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "benchmarks/gg-wp4-crossline-production/runs/logs/highres-D0461.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "benchmarks/gg-wp4-crossline-production/runs/logs/highres-D0463.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "benchmarks/gg-wp4-crossline-production/runs/logs/highres-D0465.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "benchmarks/gg-wp4-crossline-production/runs/logs/highres-D0467.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "benchmarks/gg-wp4-crossline-production/runs/logs/highres-D0469.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "benchmarks/gg-wp4-crossline-production/runs/logs/highres-D0470.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "benchmarks/gg-wp4-crossline-production/runs/logs/highres-D0472.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "benchmarks/gg-wp4-crossline-production/runs/logs/highres-D0473.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "benchmarks/gg-wp4-crossline-production/runs/logs/highres-D0475.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "benchmarks/gg-wp4-crossline-production/runs/logs/highres-D0476.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "benchmarks/gg-wp4-crossline-production/runs/logs/highres-D0478.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "benchmarks/gg-wp4-crossline-production/runs/logs/highres-D0486.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "benchmarks/gg-wp4-crossline-production/runs/logs/highres-D0489.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "benchmarks/gg-wp4-crossline-production/runs/logs/highres-D0491.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "benchmarks/gg-wp4-crossline-production/runs/logs/highres-D0493.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "benchmarks/gg-wp4-crossline-production/runs/logs/highres-D0495.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "benchmarks/gg-wp4-crossline-production/runs/logs/highres-D0497.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "benchmarks/gg-wp4-crossline-production/runs/logs/highres-D0498.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "benchmarks/gg-wp4-crossline-production/runs/logs/highres-D0500.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "benchmarks/gg-wp4-crossline-production/runs/logs/highres-D0501.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "benchmarks/gg-wp4-crossline-production/runs/logs/highres-D0503.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "benchmarks/gg-wp4-crossline-production/runs/logs/highres-D0504.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "benchmarks/gg-wp4-crossline-production/runs/logs/highres-D0506.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "benchmarks/gg-wp4-crossline-production/runs/logs/jobs-lam-extra.out": "ea10d0dd934bec3529ea5681a37bc87c00e765fb22d88befbde52a3f78050de7",
+   "benchmarks/gg-wp4-crossline-production/runs/logs/jobs.out": "1c93325b600290b52ff46f1770fe10d573b4db67cc9a656c4db3f70bcf64396b",
+   "benchmarks/gg-wp4-crossline-production/runs/logs/lam12-D0470.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "benchmarks/gg-wp4-crossline-production/runs/logs/lam12-D0478.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "benchmarks/gg-wp4-crossline-production/runs/logs/lam4-D0463.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "benchmarks/gg-wp4-crossline-production/runs/logs/lam4-D0465.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "benchmarks/gg-wp4-crossline-production/runs/logs/lam4-D0469.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "benchmarks/gg-wp4-crossline-production/runs/logs/lam4-D0470.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "benchmarks/gg-wp4-crossline-production/runs/logs/lam4-D0475.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "benchmarks/gg-wp4-crossline-production/runs/logs/lam4-D0478.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "benchmarks/gg-wp4-crossline-production/runs/logs/lam4-D0491.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "benchmarks/gg-wp4-crossline-production/runs/logs/lam4-D0493.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "benchmarks/gg-wp4-crossline-production/runs/logs/lam4-D0497.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "benchmarks/gg-wp4-crossline-production/runs/logs/lam4-D0498.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "benchmarks/gg-wp4-crossline-production/runs/logs/lam4-D0503.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "benchmarks/gg-wp4-crossline-production/runs/logs/lam4-D0506.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "benchmarks/gg-wp4-crossline-production/runs/logs/lam4highres-D0470.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "benchmarks/gg-wp4-crossline-production/runs/logs/lam4highres-D0478.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "benchmarks/gg-wp4-crossline-production/runs/logs/lastset-D0463.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "benchmarks/gg-wp4-crossline-production/runs/logs/lastset-D0465.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "benchmarks/gg-wp4-crossline-production/runs/logs/lastset-D0469.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "benchmarks/gg-wp4-crossline-production/runs/logs/lastset-D0470.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "benchmarks/gg-wp4-crossline-production/runs/logs/lastset-D0475.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "benchmarks/gg-wp4-crossline-production/runs/logs/lastset-D0478.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "benchmarks/gg-wp4-crossline-production/runs/logs/lastset-D0491.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "benchmarks/gg-wp4-crossline-production/runs/logs/lastset-D0493.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "benchmarks/gg-wp4-crossline-production/runs/logs/lastset-D0497.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "benchmarks/gg-wp4-crossline-production/runs/logs/lastset-D0498.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "benchmarks/gg-wp4-crossline-production/runs/logs/lastset-D0503.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "benchmarks/gg-wp4-crossline-production/runs/logs/lastset-D0506.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "benchmarks/gg-wp4-crossline-production/runs/logs/lib-request.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "benchmarks/gg-wp4-crossline-production/runs/logs/nominal-D0458.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "benchmarks/gg-wp4-crossline-production/runs/logs/nominal-D0461.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "benchmarks/gg-wp4-crossline-production/runs/logs/nominal-D0463.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "benchmarks/gg-wp4-crossline-production/runs/logs/nominal-D0465.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "benchmarks/gg-wp4-crossline-production/runs/logs/nominal-D0467.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "benchmarks/gg-wp4-crossline-production/runs/logs/nominal-D0469.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "benchmarks/gg-wp4-crossline-production/runs/logs/nominal-D0470.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "benchmarks/gg-wp4-crossline-production/runs/logs/nominal-D0472.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "benchmarks/gg-wp4-crossline-production/runs/logs/nominal-D0473.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "benchmarks/gg-wp4-crossline-production/runs/logs/nominal-D0475.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "benchmarks/gg-wp4-crossline-production/runs/logs/nominal-D0476.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "benchmarks/gg-wp4-crossline-production/runs/logs/nominal-D0478.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "benchmarks/gg-wp4-crossline-production/runs/logs/nominal-D0486.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "benchmarks/gg-wp4-crossline-production/runs/logs/nominal-D0489.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "benchmarks/gg-wp4-crossline-production/runs/logs/nominal-D0491.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "benchmarks/gg-wp4-crossline-production/runs/logs/nominal-D0493.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "benchmarks/gg-wp4-crossline-production/runs/logs/nominal-D0495.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "benchmarks/gg-wp4-crossline-production/runs/logs/nominal-D0497.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "benchmarks/gg-wp4-crossline-production/runs/logs/nominal-D0498.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "benchmarks/gg-wp4-crossline-production/runs/logs/nominal-D0500.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "benchmarks/gg-wp4-crossline-production/runs/logs/nominal-D0501.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "benchmarks/gg-wp4-crossline-production/runs/logs/nominal-D0503.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "benchmarks/gg-wp4-crossline-production/runs/logs/nominal-D0504.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "benchmarks/gg-wp4-crossline-production/runs/logs/nominal-D0506.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "benchmarks/gg-wp4-crossline-production/runs/logs/permuted-D0458.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "benchmarks/gg-wp4-crossline-production/runs/logs/permuted-D0461.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "benchmarks/gg-wp4-crossline-production/runs/logs/permuted-D0463.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "benchmarks/gg-wp4-crossline-production/runs/logs/permuted-D0465.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "benchmarks/gg-wp4-crossline-production/runs/logs/permuted-D0467.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "benchmarks/gg-wp4-crossline-production/runs/logs/permuted-D0469.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "benchmarks/gg-wp4-crossline-production/runs/logs/permuted-D0470.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "benchmarks/gg-wp4-crossline-production/runs/logs/permuted-D0472.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "benchmarks/gg-wp4-crossline-production/runs/logs/permuted-D0473.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "benchmarks/gg-wp4-crossline-production/runs/logs/permuted-D0475.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "benchmarks/gg-wp4-crossline-production/runs/logs/permuted-D0476.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "benchmarks/gg-wp4-crossline-production/runs/logs/permuted-D0478.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "benchmarks/gg-wp4-crossline-production/runs/logs/permuted-D0486.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "benchmarks/gg-wp4-crossline-production/runs/logs/permuted-D0489.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "benchmarks/gg-wp4-crossline-production/runs/logs/permuted-D0491.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "benchmarks/gg-wp4-crossline-production/runs/logs/permuted-D0493.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "benchmarks/gg-wp4-crossline-production/runs/logs/permuted-D0495.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "benchmarks/gg-wp4-crossline-production/runs/logs/permuted-D0497.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "benchmarks/gg-wp4-crossline-production/runs/logs/permuted-D0498.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "benchmarks/gg-wp4-crossline-production/runs/logs/permuted-D0500.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "benchmarks/gg-wp4-crossline-production/runs/logs/permuted-D0501.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "benchmarks/gg-wp4-crossline-production/runs/logs/permuted-D0503.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "benchmarks/gg-wp4-crossline-production/runs/logs/permuted-D0504.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "benchmarks/gg-wp4-crossline-production/runs/logs/permuted-D0506.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "benchmarks/gg-wp4-crossline-production/runs/plan-wp4.json": "c9bf12180585f4e3c211ae0de9bc11ffd7230a5f3bf4e0c04ac3c4b24f70d981",
+   "benchmarks/gg-wp4-crossline-production/runs/summary-final.json": "da064d7c3685fb20bd594efcd7888e3fcd05dd1924709522a73231a906e75b21",
+   "benchmarks/gg-wp4-crossline-production/runs/summary.json": "2195dccd3403a953abf15dc36c20073ee85056b87ef852bcba09c1e97bfad727",
+   "benchmarks/gg-wp4-crossline-production/write_milestone.py": "25474e761b12dc77c7367b9bd08cc282730d612e1bd394ee7346b74a73cbdfa2"
+  },
+  "policy": {
+   "no_deletion": true,
+   "no_push": true,
+   "no_post": true,
+   "cluster_jobs": 0,
+   "symbolica_via_wrapper_only": true,
+   "threads_per_process_max": 4,
+   "processes_max": 4,
+   "cargo_target_dir": "<private path>"
+  }
+ }
+}

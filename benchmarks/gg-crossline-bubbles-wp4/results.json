@@ -1,0 +1,552 @@
+{
+ "schema": "gg-crossline-bubbles-wp4/results/1",
+ "package": "gg cross-line bubble insertions, WP4 (72 graphs)",
+ "checks": {
+  "manifest": {
+   "pass": true,
+   "compared": 113,
+   "measured": {
+    "files": 113,
+    "mismatches": [],
+    "unlisted": [],
+    "missing": [],
+    "results_json": "checked by regeneration, not by hash"
+   }
+  },
+  "pins": {
+   "pass": true,
+   "compared": 335,
+   "measured": {
+    "failures": [],
+    "kernel_source_in_this_checkout": {
+     "src/bin/gg_crossline.rs": "match",
+     "src/two_loop/crossline.rs": "match",
+     "src/two_loop/crossline/cx.rs": "match",
+     "src/two_loop/crossline/engine.rs": "match",
+     "src/two_loop/crossline/gg.rs": "match",
+     "src/two_loop/crossline/hyper.rs": "match",
+     "src/two_loop/crossline/secdec.rs": "match"
+    },
+    "production_binary_sha256": "e87a1fa6cb2ea2b9fade9523f0b243cb5847a67686fcd5a988e4ae3ec6aba41a"
+   }
+  },
+  "ids_cells": {
+   "pass": true,
+   "compared": 72,
+   "measured": {
+    "failures": [],
+    "cells": {
+     "gg-two_loop_born-0": 48,
+     "gg-two_loop_born-1": 24
+    },
+    "previous_status": [
+     "not_started"
+    ],
+    "dashboard_snapshot": "43e2e8fb4503d87d00e4799c645b3cda7b374eac"
+   }
+  },
+  "structure": {
+   "pass": true,
+   "compared": 1728,
+   "measured": {
+    "failures": [],
+    "identical_to_summary_final": true,
+    "series": 1728,
+    "u_mismatch": []
+   }
+  },
+  "graph_sum": {
+   "pass": true,
+   "compared": 576,
+   "measured": {
+    "worst": 9.043404962944629e-14,
+    "at": [
+     "D0463",
+     "authors1tev",
+     "mu=mt|raw"
+    ],
+    "tolerance": 1e-12,
+    "failures": []
+   }
+  },
+  "chart_transport": {
+   "pass": true,
+   "compared": 1296,
+   "measured": {
+    "worst": 1.318283879636962e-11,
+    "worst_graph": "D0470",
+    "graphs_above_1e-12": 62,
+    "max_mismatch_over_u": 0.005652954918998523,
+    "identically_zero_targets": 144,
+    "failures": []
+   }
+  },
+  "bubble_relation": {
+   "pass": true,
+   "compared": 768,
+   "measured": {
+    "worst": 5.270824894949671e-14,
+    "at": [
+     "D0371",
+     "authors1tev",
+     "mu=mt|exp",
+     "metric"
+    ],
+    "tolerance": 1e-12,
+    "failures": [],
+    "coefficients": "(C_A/T_F) c_X/c with c = -2(D-2)/(D-1); gluon c_g = (6D-5)/(4(D-1)), c_L = (7D-6)/(4(D-1)); ghost c_g = 1/(4(D-1)), c_L = -(D-2)/(4(D-1))"
+   }
+  },
+  "x943_zero": {
+   "pass": true,
+   "compared": 76,
+   "measured": {
+    "x943_graphs_identically_zero": 24,
+    "route_c_unreduced": {
+     "D0458|archived": {
+      "max_abs_longitudinal": 2.024011823261072e-20,
+      "metric_scale": 7.769505096259273e-05,
+      "ratio": 2.6050717493390384e-16
+     },
+     "D0458|authors1tev": {
+      "max_abs_longitudinal": 3.241329943000523e-22,
+      "metric_scale": 6.075690729946104e-07,
+      "ratio": 5.334915957826043e-16
+     },
+     "D0486|archived": {
+      "max_abs_longitudinal": 4.2398427036165734e-21,
+      "metric_scale": 4.2756652771914425e-05,
+      "ratio": 9.916217544516488e-17
+     },
+     "D0486|authors1tev": {
+      "max_abs_longitudinal": 1.7452407347434385e-22,
+      "metric_scale": 6.635721696337582e-07,
+      "ratio": 2.6300692141846146e-16
+     }
+    },
+    "failures": []
+   }
+  },
+  "route_c": {
+   "pass": true,
+   "compared": 36,
+   "measured": {
+    "graphs": 36,
+    "hosts": [
+     "D0458",
+     "D0463",
+     "D0470",
+     "D0472",
+     "D0478",
+     "D0486",
+     "D0491",
+     "D0497",
+     "D0498",
+     "D0500",
+     "D0504",
+     "D0506"
+    ],
+    "max_d_over_u": 0.8914382924577128,
+    "at": "D0500",
+    "max_d": 1.287589156507572e-09,
+    "D0470_family_u_over_d": {
+     "D0470": 2398673.4519598573,
+     "D0358": 2398604.1077893944,
+     "D0842": 2408478.932047621
+    },
+    "failures": [],
+    "per_graph": {
+     "D0343": {
+      "d_max": 4.48077561259464e-10,
+      "d_over_u": 0.12175582148705755,
+      "sign_ok": true,
+      "setting": "nominal"
+     },
+     "D0348": {
+      "d_max": 6.864318419774542e-10,
+      "d_over_u": 0.12146255885160154,
+      "sign_ok": true,
+      "setting": "nominal"
+     },
+     "D0356": {
+      "d_max": 5.710871908444162e-11,
+      "d_over_u": 0.0001457926563722665,
+      "sign_ok": true,
+      "setting": "nominal"
+     },
+     "D0358": {
+      "d_max": 5.416804315067012e-10,
+      "d_over_u": 4.1690915009798e-07,
+      "sign_ok": true,
+      "setting": "nominal"
+     },
+     "D0362": {
+      "d_max": 7.691141708587553e-11,
+      "d_over_u": 0.006333597121857926,
+      "sign_ok": true,
+      "setting": "nominal"
+     },
+     "D0371": {
+      "d_max": 1.937623397671325e-10,
+      "d_over_u": 0.12398130309605253,
+      "sign_ok": true,
+      "setting": "nominal"
+     },
+     "D0376": {
+      "d_max": 2.6723410746942964e-10,
+      "d_over_u": 0.1226763323446987,
+      "sign_ok": true,
+      "setting": "nominal"
+     },
+     "D0381": {
+      "d_max": 2.683887898579978e-10,
+      "d_over_u": 0.12367227580464281,
+      "sign_ok": true,
+      "setting": "nominal"
+     },
+     "D0384": {
+      "d_max": 3.667396170242962e-10,
+      "d_over_u": 0.7840588031956651,
+      "sign_ok": true,
+      "setting": "nominal"
+     },
+     "D0386": {
+      "d_max": 9.410855486894773e-11,
+      "d_over_u": 0.1081233118384136,
+      "sign_ok": true,
+      "setting": "raised"
+     },
+     "D0390": {
+      "d_max": 1.149022896309413e-10,
+      "d_over_u": 0.1075088688397818,
+      "sign_ok": true,
+      "setting": "nominal"
+     },
+     "D0392": {
+      "d_max": 4.6365074929940436e-11,
+      "d_over_u": 0.10873563362257034,
+      "sign_ok": true,
+      "setting": "nominal"
+     },
+     "D0458": {
+      "d_max": 7.383457450859274e-10,
+      "d_over_u": 0.121413944813009,
+      "sign_ok": true,
+      "setting": "nominal"
+     },
+     "D0463": {
+      "d_max": 1.0269484424247895e-09,
+      "d_over_u": 0.12105601631037906,
+      "sign_ok": true,
+      "setting": "nominal"
+     },
+     "D0470": {
+      "d_max": 5.416647718707948e-10,
+      "d_over_u": 4.168970975115188e-07,
+      "sign_ok": true,
+      "setting": "nominal"
+     },
+     "D0472": {
+      "d_max": 4.2892742368579945e-11,
+      "d_over_u": 0.00016689133911565796,
+      "sign_ok": true,
+      "setting": "nominal"
+     },
+     "D0478": {
+      "d_max": 7.691767364646243e-11,
+      "d_over_u": 0.0063341087372205005,
+      "sign_ok": true,
+      "setting": "nominal"
+     },
+     "D0486": {
+      "d_max": 2.806467853158907e-10,
+      "d_over_u": 0.12261704980615015,
+      "sign_ok": true,
+      "setting": "nominal"
+     },
+     "D0491": {
+      "d_max": 2.756091525243045e-10,
+      "d_over_u": 0.12333549320393607,
+      "sign_ok": true,
+      "setting": "nominal"
+     },
+     "D0497": {
+      "d_max": 4.018970403264347e-10,
+      "d_over_u": 0.1236237658698229,
+      "sign_ok": true,
+      "setting": "nominal"
+     },
+     "D0498": {
+      "d_max": 9.410378427820313e-11,
+      "d_over_u": 0.10811740577870844,
+      "sign_ok": true,
+      "setting": "raised"
+     },
+     "D0500": {
+      "d_max": 3.6674060467861084e-10,
+      "d_over_u": 0.8914382924577128,
+      "sign_ok": true,
+      "setting": "nominal"
+     },
+     "D0504": {
+      "d_max": 4.509032732678609e-11,
+      "d_over_u": 0.10867704247776314,
+      "sign_ok": true,
+      "setting": "nominal"
+     },
+     "D0506": {
+      "d_max": 8.030785791547895e-11,
+      "d_over_u": 0.11621193465175406,
+      "sign_ok": true,
+      "setting": "nominal"
+     },
+     "D0820": {
+      "d_max": 1.287589156507572e-09,
+      "d_over_u": 0.12077494763831402,
+      "sign_ok": true,
+      "setting": "nominal"
+     },
+     "D0826": {
+      "d_max": 7.142559663198914e-10,
+      "d_over_u": 0.12129797420974688,
+      "sign_ok": true,
+      "setting": "nominal"
+     },
+     "D0840": {
+      "d_max": 4.7173853001609323e-11,
+      "d_over_u": 0.00016574235520468606,
+      "sign_ok": true,
+      "setting": "nominal"
+     },
+     "D0842": {
+      "d_max": 5.285306600132953e-10,
+      "d_over_u": 4.151998120863064e-07,
+      "sign_ok": true,
+      "setting": "nominal"
+     },
+     "D0849": {
+      "d_max": 7.422099848259876e-11,
+      "d_over_u": 0.004668540798851519,
+      "sign_ok": true,
+      "setting": "nominal"
+     },
+     "D0862": {
+      "d_max": 2.795874843828439e-10,
+      "d_over_u": 0.12307933240211667,
+      "sign_ok": true,
+      "setting": "nominal"
+     },
+     "D0868": {
+      "d_max": 2.6941590018012274e-10,
+      "d_over_u": 0.12251132152094973,
+      "sign_ok": true,
+      "setting": "nominal"
+     },
+     "D0879": {
+      "d_max": 4.421408951830988e-10,
+      "d_over_u": 0.12342489929076783,
+      "sign_ok": true,
+      "setting": "nominal"
+     },
+     "D0882": {
+      "d_max": 4.167545964204896e-10,
+      "d_over_u": 0.8701099578379812,
+      "sign_ok": true,
+      "setting": "nominal"
+     },
+     "D0884": {
+      "d_max": 8.99334739737836e-11,
+      "d_over_u": 0.10711037431410723,
+      "sign_ok": true,
+      "setting": "raised"
+     },
+     "D0891": {
+      "d_max": 8.085504534616501e-11,
+      "d_over_u": 0.10741089982791441,
+      "sign_ok": true,
+      "setting": "nominal"
+     },
+     "D0893": {
+      "d_max": 4.7422240648837154e-11,
+      "d_over_u": 0.10852839263717459,
+      "sign_ok": true,
+      "setting": "nominal"
+     }
+    }
+   }
+  },
+  "release_table": {
+   "pass": true,
+   "compared": 72,
+   "measured": {
+    "counts": {
+     "release": 10,
+     "release-with-label": 62,
+     "withhold": 0
+    },
+    "label_counts": {
+     "chart-transport": 62,
+     "single-route": 15,
+     "a-direct-spread": 1,
+     "uncertainty-conservative": 3
+    },
+    "single_route": [
+     "D0345",
+     "D0353",
+     "D0359",
+     "D0373",
+     "D0387",
+     "D0465",
+     "D0469",
+     "D0475",
+     "D0493",
+     "D0503",
+     "D0823",
+     "D0837",
+     "D0846",
+     "D0865",
+     "D0888"
+    ],
+    "a_direct_spread": [
+     "D0387"
+    ],
+    "uncertainty_conservative": [
+     "D0358",
+     "D0470",
+     "D0842"
+    ],
+    "failures": []
+   }
+  },
+  "c4_statement": {
+   "pass": true,
+   "compared": 48,
+   "measured": {
+    "graphs_above_u": 21,
+    "largest_ratio": 5.82375045398461,
+    "largest_at": [
+     "D0384",
+     "archived|nominal_A-direct"
+    ],
+    "D0470_family_ratio": 5.292230086209596,
+    "sampled_by_route_c": 20,
+    "unsampled": [
+     "D0387"
+    ],
+    "spread_equal_to_u_within_1e-8": [
+     "D0343",
+     "D0345",
+     "D0353",
+     "D0359",
+     "D0364",
+     "D0373",
+     "D0476",
+     "D0851",
+     "D0893"
+    ],
+    "rule": "max over the producer's A-direct spreads (nominal, high resolution, lambda=12, lambda=4 high resolution, last set; not the nominal lambda=4 runs) at both events, divided by the quoted u"
+   }
+  },
+  "hygiene": {
+   "pass": true,
+   "compared": 141,
+   "measured": {
+    "hits": []
+   }
+  },
+  "readme": {
+   "pass": true,
+   "compared": 111,
+   "measured": {
+    "names_missing": [],
+    "statements_missing": []
+   }
+  }
+ },
+ "controls": {
+  "flip_sign_of_one_graph": {
+   "target": "D0472",
+   "change": "every value of the graph times -1 (both events, all charts and parts)",
+   "check_that_must_fail": "route_c for that graph only, and bubble_relation for its two partners (graph_sum and chart_transport cannot see a sign)",
+   "route_c_failures": [
+    "D0472"
+   ],
+   "bubble_relation_failures": [
+    "D0356",
+    "D0840"
+   ],
+   "failed_for_stated_reason": true
+  },
+  "perturb_one_chart_value_above_tolerance": {
+   "target": [
+    "D0478",
+    "archived",
+    "mu=mt|exp",
+    "longitudinal (and graph part, so that graph = metric + longitudinal still holds)",
+    -1
+   ],
+   "change": "two_re + 1e-10 x the largest coefficient of the series (the chart-transport bound is 1.32e-11)",
+   "check_that_must_fail": "chart_transport, for that graph only",
+   "failures": [
+    "D0478",
+    "D0478 (review value not reproduced)"
+   ],
+   "failed_for_stated_reason": true
+  },
+  "mark_one_labelled_graph_released": {
+   "target": "D0465",
+   "change": "release = 'release', labels removed (the graph carries the chart-transport and single-route labels)",
+   "check_that_must_fail": "release_table (that graph, and the 10/62 counts) and chart_transport (that graph only)",
+   "release_table_failures": [
+    "D0465",
+    "counts"
+   ],
+   "chart_transport_failures": [
+    "D0465"
+   ],
+   "failed_for_stated_reason": true
+  },
+  "alter_one_u": {
+   "target": "D0470",
+   "change": "u_quoted 1.3e-3 -> 1e-10",
+   "check_that_must_fail": "route_c (d 5.4e-10 > u) and release_table (the conservative-uncertainty label no longer applies), for that graph only",
+   "route_c_failures": [
+    "D0470"
+   ],
+   "release_table_failures": [
+    "D0470"
+   ],
+   "failed_for_stated_reason": true
+  },
+  "make_one_x943_longitudinal_nonzero": {
+   "target": [
+    "D0461",
+    "archived",
+    "mu2=1|raw",
+    "longitudinal",
+    -1
+   ],
+   "change": "0 -> 1e-30",
+   "check_that_must_fail": "x943_zero, for that graph only",
+   "failures": [
+    "D0461"
+   ],
+   "failed_for_stated_reason": true
+  },
+  "alter_one_producer_byte": {
+   "target": "producer/analyse.py",
+   "check_that_must_fail": "pins, for that file only",
+   "failures": [
+    "producer/analyse.py"
+   ],
+   "failed_for_stated_reason": true
+  }
+ },
+ "summary": {
+  "checks": 13,
+  "checks_passed": 13,
+  "values_compared": 5372,
+  "controls": 6,
+  "controls_failed_for_stated_reason": 6
+ }
+}
