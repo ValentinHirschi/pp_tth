@@ -1,0 +1,83 @@
+{
+ "written_utc": "2026-12-11T08:20:26Z",
+ "what": "B2 stop report (stop rule: B2 heading past 35 CPU-h). Not the B2 milestone record; no B2 values are released or offered.",
+ "stop": {
+  "first_soft_stop": "05:2xZ at a 35 CPU-h projection from loaded archived runs; resumed 05:45Z when 1TeV and later archived runs gave ~28 CPU-h",
+  "final_stop": "08:2xZ: sublam03 costs 2.1-2.2x sub for boxes (2244/1076 s, 2409/1113 s), and the SC-sample two-ext own boxes took ~5000 s CPU each vs 2190 s in production; projection ~50 CPU-h",
+  "killed": "6 running jobs by recorded PID (4 SC sample jobs, 2 archived sublam03 two-ext boxes); their partial CPU is logged (rc 143)",
+  "cpu_load_note": "the SC own factor D2970-1 is bit-identical to the production factor (SC-O diff 0.0) but took ~2.3x the CPU time: CPU seconds on cores 208-215 inflate by up to ~2x under machine load (load average 280-380 during the runs), so unit costs measured at different times differ by that much"
+ },
+ "cpu_h": {
+  "B2_logged": 24.03,
+  "stage3_logged_total": 46.83,
+  "unlogged_est": 2.8,
+  "cap_total": 85,
+  "remaining_under_cap": 35.4
+ },
+ "done": {
+  "B-sub factors": "16 box keys x 2 events (all)",
+  "subN45": "32/32",
+  "sublam03": "2/32 (archived 29773c, 9db1f6)",
+  "L": "all box keys, both events",
+  "route A": "8 A2 boxes x prod/Nlow/lam4 x 2 events",
+  "SC sample": "own and own-legswap factors for 6 of 8 segments per event (D1334, D2970 complete; D3046-0 and D3106-1 two-ext boxes missing)",
+  "graphs": "sub, subN45, L assembled for all 28 graphs, both events"
+ },
+ "to_finish_as_preregistered_cpu_h": {
+  "sublam03_30_box_runs": 15.8,
+  "SC_sample_4_two_ext_own_boxes_x_2_modes": 11.1,
+  "assembly": 0.3,
+  "total": 27.2,
+  "note": "at the measured load; B2 would end near 51 CPU-h, beyond the 50 CPU-h for B2+B3"
+ },
+ "partial_results": {
+  "file": "out5/cmp/B2-partial.json",
+  "sha256": "9aacf7178cb311a5a964c52a06fa6bbbb98ec3a389c6e79d206fdd092cc6a02e",
+  "a_B_used": "partial a_B' = |B - subN45| only",
+  "D1_partial_fail": {
+   "archived": [],
+   "1TeV": []
+  },
+  "eps_depth_fail": {
+   "archived": [],
+   "1TeV": []
+  },
+  "FL-L_partial_fail": {
+   "archived": [],
+   "1TeV": [
+    "d8893e55f6b1490a"
+   ]
+  },
+  "FL-A_partial_fail": {
+   "archived": [
+    "0c47b614a214e3fa",
+    "2d3a68ee2a3fd22c",
+    "d8893e55f6b1490a"
+   ],
+   "1TeV": [
+    "0c47b614a214e3fa",
+    "2d3a68ee2a3fd22c"
+   ]
+  },
+  "sign_control_partial": {
+   "file": "out5/cmp/B2-sc-partial.json",
+   "sha256": "3f613957229a84ab4c30f80cbd3cc48bb23a05e3a1b0d3bbc7043eb853a3f1ae",
+   "result": "D1334, D2970 both events: SC-O 0.0, SC-L <= 2.9e-11 (flip would give 2.0); pass"
+  },
+  "keycheck": {
+   "files": [
+    "out5/sign/keycheck-B2-archived.json",
+    "out5/sign/keycheck-B2-1TeV.json"
+   ],
+   "classes": "50 fkey4 classes in batch B, none with mixed parity or mixed oriented key",
+   "graphs": "fail only on the missing sublam03 files (6/28 archived pass, 0/28 1TeV)"
+  }
+ },
+ "quality_finding": "The route-B eps series of several boxes is poorly determined at higher orders. The partial spread |sub - subN45| relative to max|B(-2..0)| reaches: archived d2b46f 2e-3 (eps^-1), 2e-2 (eps^0), 0.2 (eps^1), 1 (eps^2); 1TeV cd8d3f 9e-3, 0.1, 0.7, 3; 1TeV e0c2db (A2 box) 0.2 at eps^1. B - L at eps^0 reaches 2e-3 (1TeV cd8d3f, e0c2db), 6e-4 (1TeV c18f6e), 1e-4 (1TeV c8297b); the library value is exact to ~1e-10 there, so the B-sub main value is off by that much at eps^0 while subN45 is off by more. Graph eps^0..eps^1 of the B2 graphs with these boxes would carry u of order 1e-2..1 relative. Route A for the A2 boxes agrees with B to <= 2e-12..7e-11 where B is stable, and tracks B's spread where it is not (e.g. 1TeV e0c2db A-B 4e-2 at eps^1).",
+ "options": [
+  "(1) Stop B2 here; record it as incomplete with the partial controls above, nothing released.",
+  "(2) Finish as pre-registered: +27 CPU-h (B2 ~51 CPU-h), likely with u ~1e-2..1 at graph eps^0..eps^1 for the affected graphs.",
+  "(3) Finish without sublam03 for boxes (u from subN45 only; amendment needed) and with the SC sample reduced to D1334, D2970 (complete) plus the key-level check: +~0.3 CPU-h assembly; B2 ~24.5 CPU-h. The eps^0..eps^1 quality problem remains.",
+  "(4) Any route-B setting change for boxes (e.g. series extraction) would change producer values; not started."
+ ]
+}

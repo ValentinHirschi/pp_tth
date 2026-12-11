@@ -1,0 +1,464 @@
+{
+ "schema": "gg-nl0-one-loop-products-stage3-batchB2/file-copy/1",
+ "source_file": {
+  "file": "<private directory>/out5/cmp/B2-summary.json",
+  "sha256": "16d2ce50162a3a4cf24ab590fc25b1f02edd5dfe3eb38dc9d51d759c2b257e9d",
+  "cited_by_producer_record": true,
+  "cited_sha256_equals_original": true
+ },
+ "how": "redacted",
+ "mask_rule": null,
+ "masked_entries": [],
+ "masked_values": 0,
+ "redaction_rule": [
+  "a campaign directory prefix (the campaign's checks directory followed by one directory name) -> '<private directory>/'; the campaign's checks directory itself -> removed",
+  "a path under a private file-system root -> '<private path>'",
+  "the name of any directory of the campaign's private checks tree (a worker directory), with any path continuation -> '<private directory>'",
+  "a quota-receipt file name -> '<quota receipt>'",
+  "the account name after the model name, and any other account name -> removed",
+  "the producer's two-letter account label -> 'producer', also inside notation (u_<label> -> u_producer, |<reviewer label>-<producer label>| -> |reviewer-producer|; possessive -> \"producer's\"); the reviewer's -> 'reviewer'; any other two-letter account label -> 'another account'",
+  "the at-sign -> ' at '"
+ ],
+ "content": {
+  "events": {
+   "archived": {
+    "D1_fail": [],
+    "max_rel_B_minus_L_D1_orders": 3.752349391837182e-10,
+    "max_rel_u": 0.0005376994267803744,
+    "FL-L_fail": [],
+    "FL-A_fail": [
+     "0c47b614a214e3fa",
+     "2d3a68ee2a3fd22c",
+     "d8893e55f6b1490a"
+    ],
+    "SC_fail": [],
+    "SC_max_rel": 2.913122357847652e-11,
+    "keycheck": {
+     "n_classes": 50,
+     "classes_failing": [],
+     "graphs_pass_without_sublam03": 28,
+     "failing_graphs": [],
+     "file": "<private directory>/out5/sign/keycheck-B2-archived.json",
+     "sha256": "5ed983f2f06aed11e298baea19f36088afc48bffcf3c5be0084af5bbbe0b445b"
+    }
+   },
+   "1TeV": {
+    "D1_fail": [],
+    "max_rel_B_minus_L_D1_orders": 2.649754522647611e-07,
+    "max_rel_u": 0.0012624300528195,
+    "FL-L_fail": [
+     "d8893e55f6b1490a"
+    ],
+    "FL-A_fail": [
+     "0c47b614a214e3fa",
+     "2d3a68ee2a3fd22c"
+    ],
+    "SC_fail": [],
+    "SC_max_rel": 1.8495146602528175e-11,
+    "keycheck": {
+     "n_classes": 50,
+     "classes_failing": [],
+     "graphs_pass_without_sublam03": 28,
+     "failing_graphs": [],
+     "file": "<private directory>/out5/sign/keycheck-B2-1TeV.json",
+     "sha256": "e9bf88c8eca5318ada7e5d1f30382afcd8133626602ea6c5003b7604f9949c74"
+    }
+   }
+  },
+  "coarse": {
+   "archived": {
+    "D1340": {
+     "orders": [
+      -1,
+      0,
+      1
+     ],
+     "rel_u_by_order_-4..1": [
+      3.3568288841424174e-09,
+      6.804009852580385e-08,
+      6.721400452138917e-07,
+      4.281805560785189e-06,
+      1.9760464398683456e-05,
+      7.459331022417444e-05
+     ],
+     "poorly_determined_boxes": [
+      "d2b46faf7816aab6"
+     ]
+    },
+    "D2830": {
+     "orders": [
+      -1,
+      0,
+      1
+     ],
+     "rel_u_by_order_-4..1": [
+      0.0,
+      0.0,
+      3.858332456145219e-07,
+      4.8061123456758415e-06,
+      2.669687477999597e-05,
+      7.653206490982193e-05
+     ],
+     "poorly_determined_boxes": [
+      "f3e84345258500a5"
+     ]
+    },
+    "D2833": {
+     "orders": [
+      -1,
+      0,
+      1
+     ],
+     "rel_u_by_order_-4..1": [
+      0.0,
+      3.1195798924216904e-08,
+      7.650989936596076e-07,
+      9.580081954042682e-06,
+      8.184719257576689e-05,
+      0.0005376994267803744
+     ],
+     "poorly_determined_boxes": [
+      "d2b46faf7816aab6"
+     ]
+    },
+    "D2842": {
+     "orders": [
+      0,
+      1
+     ],
+     "rel_u_by_order_-4..1": [
+      0.0,
+      3.363745229687935e-20,
+      1.4105266205491502e-08,
+      2.0199525384823827e-07,
+      1.502344411869432e-06,
+      7.804166587308825e-06
+     ],
+     "poorly_determined_boxes": []
+    },
+    "D2853": {
+     "orders": [
+      1
+     ],
+     "rel_u_by_order_-4..1": [
+      0.0,
+      0.0,
+      4.1065249420661145e-09,
+      5.353027145141222e-08,
+      3.05201544335847e-07,
+      1.154244120155816e-06
+     ],
+     "poorly_determined_boxes": []
+    },
+    "D2858": {
+     "orders": [
+      1
+     ],
+     "rel_u_by_order_-4..1": [
+      0.0,
+      1.338672419047824e-10,
+      2.7661844398715814e-09,
+      2.9728790643208753e-08,
+      2.2240839509022938e-07,
+      1.30109305778266e-06
+     ],
+     "poorly_determined_boxes": []
+    },
+    "D2950": {
+     "orders": [
+      -1,
+      0,
+      1
+     ],
+     "rel_u_by_order_-4..1": [
+      0.0,
+      3.428762400156981e-08,
+      8.281573810715485e-07,
+      1.0096619731194224e-05,
+      8.301313129090249e-05,
+      0.0005187362249146919
+     ],
+     "poorly_determined_boxes": [
+      "d2b46faf7816aab6"
+     ]
+    },
+    "D2970": {
+     "orders": [
+      0,
+      1
+     ],
+     "rel_u_by_order_-4..1": [
+      0.0,
+      7.771283483078274e-21,
+      1.6248721521731157e-08,
+      2.528087254215074e-07,
+      1.9872090113888593e-06,
+      1.0520764090751605e-05
+     ],
+     "poorly_determined_boxes": []
+    },
+    "D3006": {
+     "orders": [
+      1
+     ],
+     "rel_u_by_order_-4..1": [
+      0.0,
+      1.4501463899690923e-10,
+      2.9355022299464354e-09,
+      3.0372613693463176e-08,
+      2.143305217876753e-07,
+      1.161568320791718e-06
+     ],
+     "poorly_determined_boxes": []
+    },
+    "D3106": {
+     "orders": [
+      0,
+      1
+     ],
+     "rel_u_by_order_-4..1": [
+      0.0,
+      2.8120574701120545e-20,
+      1.1483698687597992e-08,
+      1.6476665330160087e-07,
+      1.227886492038656e-06,
+      6.392203786929076e-06
+     ],
+     "poorly_determined_boxes": []
+    },
+    "D3122": {
+     "orders": [
+      1
+     ],
+     "rel_u_by_order_-4..1": [
+      0.0,
+      1.0483937716947522e-12,
+      7.65304552936503e-10,
+      1.5978072955427468e-08,
+      1.6127274377369033e-07,
+      1.0739371300373622e-06
+     ],
+     "poorly_determined_boxes": []
+    },
+    "D3234": {
+     "orders": [
+      0,
+      1
+     ],
+     "rel_u_by_order_-4..1": [
+      0.0,
+      4.1660388869845e-20,
+      1.4399083940733001e-08,
+      2.2448583858824271e-07,
+      1.7681299219679173e-06,
+      9.379493370643754e-06
+     ],
+     "poorly_determined_boxes": []
+    }
+   },
+   "1TeV": {
+    "D1336": {
+     "orders": [
+      -1,
+      0,
+      1
+     ],
+     "rel_u_by_order_-4..1": [
+      2.8387380960693908e-14,
+      2.572069777862155e-09,
+      4.108702780942602e-07,
+      7.576433665388173e-06,
+      6.2415273703687e-05,
+      0.0003225600853999411
+     ],
+     "poorly_determined_boxes": [
+      "c18f6e3844798517"
+     ]
+    },
+    "D2842": {
+     "orders": [
+      0,
+      1
+     ],
+     "rel_u_by_order_-4..1": [
+      0.0,
+      6.447086969635019e-17,
+      5.395668699326266e-08,
+      7.592149588299267e-07,
+      5.378902124953264e-06,
+      2.5753497284381248e-05
+     ],
+     "poorly_determined_boxes": [
+      "df73bb3eabe62014"
+     ]
+    },
+    "D2858": {
+     "orders": [
+      -1,
+      0,
+      1
+     ],
+     "rel_u_by_order_-4..1": [
+      0.0,
+      4.808196993370566e-13,
+      1.5411154263111334e-08,
+      2.5471247137501564e-06,
+      3.3476592350972014e-05,
+      0.0002331529050007749
+     ],
+     "poorly_determined_boxes": [
+      "c18f6e3844798517"
+     ]
+    },
+    "D2950": {
+     "orders": [
+      1
+     ],
+     "rel_u_by_order_-4..1": [
+      0.0,
+      1.908974314542566e-13,
+      8.086575791165999e-10,
+      1.6031746483843844e-08,
+      1.6811667725785553e-07,
+      1.1156720764996462e-06
+     ],
+     "poorly_determined_boxes": []
+    },
+    "D2970": {
+     "orders": [
+      0,
+      1
+     ],
+     "rel_u_by_order_-4..1": [
+      0.0,
+      1.2236308257561386e-16,
+      4.951731726230733e-08,
+      7.650356380984505e-07,
+      5.8952422079998735e-06,
+      3.0291685553590738e-05
+     ],
+     "poorly_determined_boxes": [
+      "df73bb3eabe62014"
+     ]
+    },
+    "D3006": {
+     "orders": [
+      -1,
+      0,
+      1
+     ],
+     "rel_u_by_order_-4..1": [
+      0.0,
+      5.280985923212375e-13,
+      1.914282580954638e-08,
+      3.093749728559321e-06,
+      4.001302318324485e-05,
+      0.0002752141922267756
+     ],
+     "poorly_determined_boxes": [
+      "c18f6e3844798517"
+     ]
+    },
+    "D3094": {
+     "orders": [
+      -2,
+      -1,
+      0,
+      1
+     ],
+     "rel_u_by_order_-4..1": [
+      0.0,
+      0.0,
+      1.195674852029967e-06,
+      1.9215472097065364e-05,
+      0.000128432712341369,
+      0.0004202552687718006
+     ],
+     "poorly_determined_boxes": [
+      "e0c2db2145648907"
+     ]
+    },
+    "D3106": {
+     "orders": [
+      -2,
+      -1,
+      0,
+      1
+     ],
+     "rel_u_by_order_-4..1": [
+      0.0,
+      1.5383293265023823e-16,
+      2.267399776479233e-06,
+      3.2055728748639156e-05,
+      0.000228063456237673,
+      0.0010934345758296673
+     ],
+     "poorly_determined_boxes": [
+      "cd8d3f2c0d2c0381"
+     ]
+    },
+    "D3117": {
+     "orders": [
+      -1,
+      0,
+      1
+     ],
+     "rel_u_by_order_-4..1": [
+      0.0,
+      0.0,
+      7.52816083447337e-08,
+      1.2451102391761883e-06,
+      9.170929727227514e-06,
+      3.652052262653554e-05
+     ],
+     "poorly_determined_boxes": [
+      "c8297b12cdc0703b"
+     ]
+    },
+    "D3234": {
+     "orders": [
+      -2,
+      -1,
+      0,
+      1
+     ],
+     "rel_u_by_order_-4..1": [
+      0.0,
+      8.666502794989992e-17,
+      2.4118905943567276e-06,
+      3.508103451470197e-05,
+      0.0002568038514154719,
+      0.0012624300528195
+     ],
+     "poorly_determined_boxes": [
+      "cd8d3f2c0d2c0381"
+     ]
+    }
+   }
+  },
+  "eps_depth_fail": {
+   "archived": [],
+   "1TeV": []
+  },
+  "n_graphs": 28,
+  "n_box_keys": 16,
+  "a2_box_keys": [
+   "0c47b614a214e3fa",
+   "2d3a68ee2a3fd22c",
+   "8c9138fc46408e12",
+   "b9d5a17390163105",
+   "c8297b12cdc0703b",
+   "d8893e55f6b1490a",
+   "e0c2db2145648907",
+   "f3e84345258500a5"
+  ],
+  "sample": [
+   "D1334",
+   "D2970"
+  ],
+  "values_file": {
+   "file": "<private directory>/out5/release/batchB2-values.json",
+   "sha256": "db30f49d87018a63656fecd10f407b4eb4932f9497edcd4b7de78ec190d7df39"
+  }
+ }
+}

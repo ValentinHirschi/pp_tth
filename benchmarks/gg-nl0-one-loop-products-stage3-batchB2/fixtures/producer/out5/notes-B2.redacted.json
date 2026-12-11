@@ -1,0 +1,1153 @@
+{
+ "schema": "gg-nl0-one-loop-products-stage3-batchB2/file-copy/1",
+ "source_file": {
+  "file": "<private directory>/out5/notes-B2.json",
+  "sha256": "1084c7021cbb0f5ba882f6cdd69eb03e44eb86fbfa317fd4330a23185972be56",
+  "cited_by_producer_record": true,
+  "cited_sha256_equals_original": true
+ },
+ "how": "redacted",
+ "mask_rule": null,
+ "masked_entries": [],
+ "masked_values": 0,
+ "redaction_rule": [
+  "a campaign directory prefix (the campaign's checks directory followed by one directory name) -> '<private directory>/'; the campaign's checks directory itself -> removed",
+  "a path under a private file-system root -> '<private path>'",
+  "the name of any directory of the campaign's private checks tree (a worker directory), with any path continuation -> '<private directory>'",
+  "a quota-receipt file name -> '<quota receipt>'",
+  "the account name after the model name, and any other account name -> removed",
+  "the producer's two-letter account label -> 'producer', also inside notation (u_<label> -> u_producer, |<reviewer label>-<producer label>| -> |reviewer-producer|; possessive -> \"producer's\"); the reviewer's -> 'reviewer'; any other two-letter account label -> 'another account'",
+  "the at-sign -> ' at '"
+ ],
+ "content": {
+  "failed_or_unmet": [
+   {
+    "item": "B2 STOPPED AT THE 35 CPU-h STOP RULE; COMPLETED UNDER POST-STOP AMENDMENT 3 (option 3, coordinator 08:22Z); NOTHING RELEASED",
+    "detail": "Stop report out5/batchB2-stop-report.json. Amendment 3 (out5/protocol-B-amendment3.json) was written after the stop and after the partial results were seen. No new route or value generation after the stop: assembly from existing B-sub, subN45, L and route-A outputs only."
+   },
+   {
+    "item": "sublam03 dropped for the B2 boxes; producer u = |B - subN45| only",
+    "detail": "30 of 32 sublam03 box runs never ran or were killed (2 archived two-ext runs at ~53 CPU-min each). The 2 completed runs (archived 29773ced, 9db1f695) are diagnostic data only (factor_level entries). u from one variant is smaller than the pre-registered two-variant a_B, and the B1 review showed the variant spread may not cover the route difference at graph eps^1; the reviewer sets the floor."
+   },
+   {
+    "item": "sign-control sample incomplete: D3046 and D3106 not evaluated",
+    "detail": "SC-O/SC-L completed for D1334 and D2970 at both events (SC-O 0.0, SC-L <= 2.9e-11; sign flip would give 2.0). The own and own-legswap factors for the two-ext boxes D3046-0 and D3106-1 were not finished (jobs killed at the stop)."
+   },
+   {
+    "item": "FL-L fails for the A2 box d8893e55f6b1490a at 1TeV",
+    "detail": "factor level |B - L| exceeds 2u + 1e-9 max|B| at eps^-2..0 with u = |B - subN45| (see factor_level)."
+   },
+   {
+    "item": "FL-A fails (small) for A2 boxes 0c47b614, 2d3a68ee, d8893e55 (archived) and 0c47b614, 2d3a68ee (1TeV)",
+    "detail": "route A vs B-sub differs by <= 7e-11 relative at eps^-2..2 for these, above 2(a_A + |B - subN45|) where both spreads are tiny; sublam03 term missing from the tolerance."
+   },
+   {
+    "item": "poorly determined route-B boxes (eps series at higher orders)",
+    "boxes": {
+     "archived": [
+      "d2b46faf7816aab6",
+      "f3e84345258500a5"
+     ],
+     "1TeV": [
+      "cd8d3f2c0d2c0381",
+      "e0c2db2145648907",
+      "c18f6e3844798517",
+      "c8297b12cdc0703b",
+      "df73bb3eabe62014"
+     ]
+    },
+    "detail": "factor-level |B - subN45| reaches 1e-2..3 relative at eps^0..eps^2 and B - L at eps^0 reaches 2e-3 (1TeV cd8d3f, e0c2db), 6e-4 (c18f6e), 1e-4 (c8297b). Per-box numbers in factor_level_boxes."
+   },
+   {
+    "item": "graphs and orders with coarse producer u (u / max|f_G| > 1e-6), per event",
+    "coarse": {
+     "archived": {
+      "D1340": {
+       "orders_with_u_rel_gt_1e-6": [
+        -1,
+        0,
+        1
+       ],
+       "max_u_rel": 7.46e-05,
+       "poorly_determined_boxes": [
+        "d2b46faf7816aab6"
+       ]
+      },
+      "D2830": {
+       "orders_with_u_rel_gt_1e-6": [
+        -1,
+        0,
+        1
+       ],
+       "max_u_rel": 7.65e-05,
+       "poorly_determined_boxes": [
+        "f3e84345258500a5"
+       ]
+      },
+      "D2833": {
+       "orders_with_u_rel_gt_1e-6": [
+        -1,
+        0,
+        1
+       ],
+       "max_u_rel": 0.000538,
+       "poorly_determined_boxes": [
+        "d2b46faf7816aab6"
+       ]
+      },
+      "D2842": {
+       "orders_with_u_rel_gt_1e-6": [
+        0,
+        1
+       ],
+       "max_u_rel": 7.8e-06,
+       "poorly_determined_boxes": []
+      },
+      "D2853": {
+       "orders_with_u_rel_gt_1e-6": [
+        1
+       ],
+       "max_u_rel": 1.15e-06,
+       "poorly_determined_boxes": []
+      },
+      "D2858": {
+       "orders_with_u_rel_gt_1e-6": [
+        1
+       ],
+       "max_u_rel": 1.3e-06,
+       "poorly_determined_boxes": []
+      },
+      "D2950": {
+       "orders_with_u_rel_gt_1e-6": [
+        -1,
+        0,
+        1
+       ],
+       "max_u_rel": 0.000519,
+       "poorly_determined_boxes": [
+        "d2b46faf7816aab6"
+       ]
+      },
+      "D2970": {
+       "orders_with_u_rel_gt_1e-6": [
+        0,
+        1
+       ],
+       "max_u_rel": 1.05e-05,
+       "poorly_determined_boxes": []
+      },
+      "D3006": {
+       "orders_with_u_rel_gt_1e-6": [
+        1
+       ],
+       "max_u_rel": 1.16e-06,
+       "poorly_determined_boxes": []
+      },
+      "D3106": {
+       "orders_with_u_rel_gt_1e-6": [
+        0,
+        1
+       ],
+       "max_u_rel": 6.39e-06,
+       "poorly_determined_boxes": []
+      },
+      "D3122": {
+       "orders_with_u_rel_gt_1e-6": [
+        1
+       ],
+       "max_u_rel": 1.07e-06,
+       "poorly_determined_boxes": []
+      },
+      "D3234": {
+       "orders_with_u_rel_gt_1e-6": [
+        0,
+        1
+       ],
+       "max_u_rel": 9.38e-06,
+       "poorly_determined_boxes": []
+      }
+     },
+     "1TeV": {
+      "D1336": {
+       "orders_with_u_rel_gt_1e-6": [
+        -1,
+        0,
+        1
+       ],
+       "max_u_rel": 0.000323,
+       "poorly_determined_boxes": [
+        "c18f6e3844798517"
+       ]
+      },
+      "D2842": {
+       "orders_with_u_rel_gt_1e-6": [
+        0,
+        1
+       ],
+       "max_u_rel": 2.58e-05,
+       "poorly_determined_boxes": [
+        "df73bb3eabe62014"
+       ]
+      },
+      "D2858": {
+       "orders_with_u_rel_gt_1e-6": [
+        -1,
+        0,
+        1
+       ],
+       "max_u_rel": 0.000233,
+       "poorly_determined_boxes": [
+        "c18f6e3844798517"
+       ]
+      },
+      "D2950": {
+       "orders_with_u_rel_gt_1e-6": [
+        1
+       ],
+       "max_u_rel": 1.12e-06,
+       "poorly_determined_boxes": []
+      },
+      "D2970": {
+       "orders_with_u_rel_gt_1e-6": [
+        0,
+        1
+       ],
+       "max_u_rel": 3.03e-05,
+       "poorly_determined_boxes": [
+        "df73bb3eabe62014"
+       ]
+      },
+      "D3006": {
+       "orders_with_u_rel_gt_1e-6": [
+        -1,
+        0,
+        1
+       ],
+       "max_u_rel": 0.000275,
+       "poorly_determined_boxes": [
+        "c18f6e3844798517"
+       ]
+      },
+      "D3094": {
+       "orders_with_u_rel_gt_1e-6": [
+        -2,
+        -1,
+        0,
+        1
+       ],
+       "max_u_rel": 0.00042,
+       "poorly_determined_boxes": [
+        "e0c2db2145648907"
+       ]
+      },
+      "D3106": {
+       "orders_with_u_rel_gt_1e-6": [
+        -2,
+        -1,
+        0,
+        1
+       ],
+       "max_u_rel": 0.00109,
+       "poorly_determined_boxes": [
+        "cd8d3f2c0d2c0381"
+       ]
+      },
+      "D3117": {
+       "orders_with_u_rel_gt_1e-6": [
+        -1,
+        0,
+        1
+       ],
+       "max_u_rel": 3.65e-05,
+       "poorly_determined_boxes": [
+        "c8297b12cdc0703b"
+       ]
+      },
+      "D3234": {
+       "orders_with_u_rel_gt_1e-6": [
+        -2,
+        -1,
+        0,
+        1
+       ],
+       "max_u_rel": 0.00126,
+       "poorly_determined_boxes": [
+        "cd8d3f2c0d2c0381"
+       ]
+      }
+     }
+    },
+    "detail": "graph orders not listed have u / max|f_G| <= 1e-6. 1TeV D3094, D3106, D3234 are coarse already at eps^-2."
+   },
+   {
+    "item": "T10/T11 at graph eps^1 (B1 review): cause not found",
+    "detail": "No cause found within budget. The high orders of the a3 = 0 triangles carry a noise floor of about 2e-8 (eps^1), 2e-6 (eps^2) and 2e-4 (eps^3) relative, independent of the quadrature N and of J; the variants sample that floor. A bias common to all route-B settings (numerator D-fit, or the cancellation in the endpoint subtraction) is not excluded. The variants do not vary the sector quadrature N (subN45/sublam03 change the eps-series extraction only), which is a stated limitation of a_B.",
+    "file": "out5/diag/t10-summary.json"
+   },
+   {
+    "item": "eps^1 uncertainty statement (coordinator 05:00Z)",
+    "detail": "the producer variant spread may not cover the route difference at graph eps^1; u was not inflated by the producer."
+   }
+  ],
+  "graphs": {
+   "B2": [
+    "D1334",
+    "D1336",
+    "D1340",
+    "D1341",
+    "D2830",
+    "D2833",
+    "D2840",
+    "D2842",
+    "D2852",
+    "D2853",
+    "D2856",
+    "D2858",
+    "D2950",
+    "D2970",
+    "D3006",
+    "D3046",
+    "D3094",
+    "D3097",
+    "D3104",
+    "D3106",
+    "D3116",
+    "D3117",
+    "D3120",
+    "D3122",
+    "D3214",
+    "D3234",
+    "D3270",
+    "D3310"
+   ],
+   "n": 28,
+   "label": "single producer route (B-sub) at graph orders eps^-1..eps^1; library L check to graph order eps^-2; independent reviewer value on the sampled factors"
+  },
+  "results": {
+   "D1": "28/28 pass at both events (graph orders <= min factor lead; max rel B - L 3.8e-10 archived, 2.6e-7 1TeV)",
+   "eps_depth": "28/28: every factor reliable through the order its partner needs for graph eps^1 (new boxes through eps^4, A2 boxes eps^6, triangles >= eps^3)",
+   "keycheck": {
+    "n_classes": 50,
+    "classes_failing": [],
+    "graphs_pass_without_sublam03": 28,
+    "failing_graphs": [],
+    "file": "<private directory>/out5/sign/keycheck-B2-archived.json",
+    "sha256": "5ed983f2f06aed11e298baea19f36088afc48bffcf3c5be0084af5bbbe0b445b",
+    "1TeV": {
+     "n_classes": 50,
+     "classes_failing": [],
+     "graphs_pass_without_sublam03": 28,
+     "failing_graphs": [],
+     "file": "<private directory>/out5/sign/keycheck-B2-1TeV.json",
+     "sha256": "e9bf88c8eca5318ada7e5d1f30382afcd8133626602ea6c5003b7604f9949c74"
+    }
+   },
+   "sign_control": {
+    "archived": {
+     "D1334": {
+      "SC-O_vs_B2": {
+       "rel_diff": 0.0,
+       "rel_diff_if_sign_flipped": 2.0,
+       "pass": true
+      },
+      "SC-L_vs_B2": {
+       "rel_diff": 2.913122357847652e-11,
+       "rel_diff_if_sign_flipped": 1.9999999999711706,
+       "pass": true
+      }
+     },
+     "D2970": {
+      "SC-O_vs_B2": {
+       "rel_diff": 0.0,
+       "rel_diff_if_sign_flipped": 2.0,
+       "pass": true
+      },
+      "SC-L_vs_B2": {
+       "rel_diff": 1.0685934300788071e-12,
+       "rel_diff_if_sign_flipped": 1.999999999999547,
+       "pass": true
+      }
+     }
+    },
+    "1TeV": {
+     "D1334": {
+      "SC-O_vs_B2": {
+       "rel_diff": 0.0,
+       "rel_diff_if_sign_flipped": 2.0,
+       "pass": true
+      },
+      "SC-L_vs_B2": {
+       "rel_diff": 1.8495146602528175e-11,
+       "rel_diff_if_sign_flipped": 2.0000000000183484,
+       "pass": true
+      }
+     },
+     "D2970": {
+      "SC-O_vs_B2": {
+       "rel_diff": 0.0,
+       "rel_diff_if_sign_flipped": 2.0,
+       "pass": true
+      },
+      "SC-L_vs_B2": {
+       "rel_diff": 6.961802906094227e-12,
+       "rel_diff_if_sign_flipped": 2.0000000000003366,
+       "pass": true
+      }
+     }
+    }
+   },
+   "max_rel_u": {
+    "archived": 0.0005376994267803744,
+    "1TeV": 0.0012624300528195
+   }
+  },
+  "factor_level_boxes": {
+   "archived": {
+    "0c47b614a214e3fa": {
+     "new": false,
+     "lead": 0,
+     "B_minus_L_rel_eps-2..0": [
+      0.0,
+      1.37e-14,
+      1.83e-10
+     ],
+     "u_rel_eps-2..2": [
+      0.0,
+      0.0,
+      3.41e-12,
+      2.16e-11,
+      6.7e-11
+     ],
+     "A_minus_B_rel_eps-2..2": [
+      0.0,
+      0.0,
+      5.1e-14,
+      2.04e-12,
+      5.69e-11
+     ],
+     "FL-A_pass": false,
+     "FL-L_pass": true,
+     "poorly_determined": false
+    },
+    "29773ced318b6ebf": {
+     "new": true,
+     "lead": -2,
+     "B_minus_L_rel_eps-2..0": [
+      7.06e-11,
+      1.14e-09,
+      1.67e-08
+     ],
+     "u_rel_eps-2..2": [
+      2.47e-09,
+      1.04e-05,
+      0.000139,
+      0.000937,
+      0.00425
+     ],
+     "FL-L_pass": true,
+     "poorly_determined": false,
+     "diagnostic_B_minus_sublam03_rel_eps-2..2": [
+      3.58e-13,
+      3e-07,
+      4.39e-06,
+      3.23e-05,
+      0.00016
+     ]
+    },
+    "2d3a68ee2a3fd22c": {
+     "new": false,
+     "lead": 0,
+     "B_minus_L_rel_eps-2..0": [
+      0.0,
+      1.86e-14,
+      1.66e-10
+     ],
+     "u_rel_eps-2..2": [
+      0.0,
+      0.0,
+      2.79e-12,
+      1.71e-11,
+      5.14e-11
+     ],
+     "A_minus_B_rel_eps-2..2": [
+      0.0,
+      0.0,
+      3.58e-14,
+      2.71e-12,
+      6.66e-11
+     ],
+     "FL-A_pass": false,
+     "FL-L_pass": true,
+     "poorly_determined": false
+    },
+    "2d835a580dc0fdf6": {
+     "new": true,
+     "lead": -2,
+     "B_minus_L_rel_eps-2..0": [
+      2.16e-10,
+      2.21e-10,
+      5.66e-10
+     ],
+     "u_rel_eps-2..2": [
+      1.51e-16,
+      1.03e-07,
+      1.1e-06,
+      5.91e-06,
+      2.15e-05
+     ],
+     "FL-L_pass": true,
+     "poorly_determined": false
+    },
+    "4f15c1b1ff4b7dd1": {
+     "new": true,
+     "lead": -2,
+     "B_minus_L_rel_eps-2..0": [
+      5.57e-11,
+      2.05e-10,
+      5.76e-10
+     ],
+     "u_rel_eps-2..2": [
+      1.07e-16,
+      7.52e-08,
+      8e-07,
+      4.31e-06,
+      1.57e-05
+     ],
+     "FL-L_pass": true,
+     "poorly_determined": false
+    },
+    "8c9138fc46408e12": {
+     "new": false,
+     "lead": 0,
+     "B_minus_L_rel_eps-2..0": [
+      0.0,
+      6.48e-15,
+      1.67e-10
+     ],
+     "u_rel_eps-2..2": [
+      0.0,
+      0.0,
+      5.24e-06,
+      6.37e-05,
+      0.0004
+     ],
+     "A_minus_B_rel_eps-2..2": [
+      0.0,
+      0.0,
+      1.49e-10,
+      1.99e-09,
+      1.36e-08
+     ],
+     "FL-A_pass": true,
+     "FL-L_pass": true,
+     "poorly_determined": false
+    },
+    "9db1f6953a244642": {
+     "new": true,
+     "lead": -2,
+     "B_minus_L_rel_eps-2..0": [
+      3.42e-11,
+      9.6e-11,
+      2.16e-10
+     ],
+     "u_rel_eps-2..2": [
+      7.36e-11,
+      8.35e-08,
+      8.93e-07,
+      4.82e-06,
+      1.77e-05
+     ],
+     "FL-L_pass": true,
+     "poorly_determined": false,
+     "diagnostic_B_minus_sublam03_rel_eps-2..2": [
+      2.85e-16,
+      1.17e-10,
+      1.37e-09,
+      9.67e-09,
+      1.72e-07
+     ]
+    },
+    "b9d5a17390163105": {
+     "new": false,
+     "lead": 0,
+     "B_minus_L_rel_eps-2..0": [
+      0.0,
+      2.99e-15,
+      2.37e-10
+     ],
+     "u_rel_eps-2..2": [
+      0.0,
+      0.0,
+      1.26e-12,
+      8.12e-12,
+      2.55e-11
+     ],
+     "A_minus_B_rel_eps-2..2": [
+      0.0,
+      0.0,
+      7.4e-14,
+      1.85e-12,
+      3.54e-11
+     ],
+     "FL-A_pass": true,
+     "FL-L_pass": true,
+     "poorly_determined": false
+    },
+    "c18f6e3844798517": {
+     "new": true,
+     "lead": -2,
+     "B_minus_L_rel_eps-2..0": [
+      4.68e-11,
+      1.31e-10,
+      3.28e-10
+     ],
+     "u_rel_eps-2..2": [
+      3.09e-07,
+      5.99e-06,
+      5.94e-05,
+      0.000411,
+      0.00218
+     ],
+     "FL-L_pass": true,
+     "poorly_determined": false
+    },
+    "c8297b12cdc0703b": {
+     "new": false,
+     "lead": 0,
+     "B_minus_L_rel_eps-2..0": [
+      0.0,
+      5.35e-15,
+      4.9e-10
+     ],
+     "u_rel_eps-2..2": [
+      0.0,
+      0.0,
+      6.35e-07,
+      7.15e-06,
+      4.18e-05
+     ],
+     "A_minus_B_rel_eps-2..2": [
+      0.0,
+      0.0,
+      3.84e-12,
+      4.49e-11,
+      2.55e-10
+     ],
+     "FL-A_pass": true,
+     "FL-L_pass": true,
+     "poorly_determined": false
+    },
+    "cd8d3f2c0d2c0381": {
+     "new": true,
+     "lead": -2,
+     "B_minus_L_rel_eps-2..0": [
+      2.63e-11,
+      4.82e-09,
+      7.04e-08
+     ],
+     "u_rel_eps-2..2": [
+      6.13e-17,
+      2.6e-05,
+      0.000349,
+      0.00236,
+      0.0107
+     ],
+     "FL-L_pass": true,
+     "poorly_determined": false
+    },
+    "d2b46faf7816aab6": {
+     "new": true,
+     "lead": -2,
+     "B_minus_L_rel_eps-2..0": [
+      1.35e-09,
+      6.53e-08,
+      1.14e-06
+     ],
+     "u_rel_eps-2..2": [
+      8.29e-05,
+      0.00192,
+      0.0224,
+      0.176,
+      1.05
+     ],
+     "FL-L_pass": true,
+     "poorly_determined": true
+    },
+    "d8893e55f6b1490a": {
+     "new": false,
+     "lead": 0,
+     "B_minus_L_rel_eps-2..0": [
+      0.0,
+      4.75e-15,
+      4.47e-10
+     ],
+     "u_rel_eps-2..2": [
+      0.0,
+      0.0,
+      1.99e-12,
+      1.25e-11,
+      3.84e-11
+     ],
+     "A_minus_B_rel_eps-2..2": [
+      0.0,
+      0.0,
+      1.45e-13,
+      2.16e-12,
+      5.75e-11
+     ],
+     "FL-A_pass": false,
+     "FL-L_pass": true,
+     "poorly_determined": false
+    },
+    "df73bb3eabe62014": {
+     "new": true,
+     "lead": -2,
+     "B_minus_L_rel_eps-2..0": [
+      1.17e-10,
+      2.02e-09,
+      2.95e-08
+     ],
+     "u_rel_eps-2..2": [
+      1.25e-16,
+      1.84e-05,
+      0.000246,
+      0.00166,
+      0.00753
+     ],
+     "FL-L_pass": true,
+     "poorly_determined": false
+    },
+    "e0c2db2145648907": {
+     "new": false,
+     "lead": 0,
+     "B_minus_L_rel_eps-2..0": [
+      0.0,
+      3.73e-14,
+      2.04e-10
+     ],
+     "u_rel_eps-2..2": [
+      0.0,
+      0.0,
+      7.7e-08,
+      8.12e-07,
+      4.72e-06
+     ],
+     "A_minus_B_rel_eps-2..2": [
+      0.0,
+      0.0,
+      3.98e-13,
+      4e-12,
+      2.49e-11
+     ],
+     "FL-A_pass": true,
+     "FL-L_pass": true,
+     "poorly_determined": false
+    },
+    "f3e84345258500a5": {
+     "new": false,
+     "lead": 0,
+     "B_minus_L_rel_eps-2..0": [
+      0.0,
+      5.4e-14,
+      5.21e-07
+     ],
+     "u_rel_eps-2..2": [
+      0.0,
+      0.0,
+      0.000535,
+      0.00794,
+      0.0602
+     ],
+     "A_minus_B_rel_eps-2..2": [
+      0.0,
+      0.0,
+      5.21e-07,
+      8.31e-06,
+      6.76e-05
+     ],
+     "FL-A_pass": true,
+     "FL-L_pass": true,
+     "poorly_determined": true
+    }
+   },
+   "1TeV": {
+    "0c47b614a214e3fa": {
+     "new": false,
+     "lead": 0,
+     "B_minus_L_rel_eps-2..0": [
+      0.0,
+      3.28e-15,
+      8.92e-10
+     ],
+     "u_rel_eps-2..2": [
+      0.0,
+      0.0,
+      1.21e-13,
+      5.76e-13,
+      1.84e-12
+     ],
+     "A_minus_B_rel_eps-2..2": [
+      0.0,
+      0.0,
+      1.81e-13,
+      1.01e-12,
+      2.23e-11
+     ],
+     "FL-A_pass": false,
+     "FL-L_pass": true,
+     "poorly_determined": false
+    },
+    "29773ced318b6ebf": {
+     "new": true,
+     "lead": -2,
+     "B_minus_L_rel_eps-2..0": [
+      1.45e-10,
+      3.77e-10,
+      1.05e-09
+     ],
+     "u_rel_eps-2..2": [
+      3.27e-11,
+      5.57e-09,
+      3.51e-08,
+      1.32e-07,
+      4.01e-07
+     ],
+     "FL-L_pass": true,
+     "poorly_determined": false
+    },
+    "2d3a68ee2a3fd22c": {
+     "new": false,
+     "lead": 0,
+     "B_minus_L_rel_eps-2..0": [
+      0.0,
+      3.94e-16,
+      2.66e-10
+     ],
+     "u_rel_eps-2..2": [
+      0.0,
+      0.0,
+      3.25e-12,
+      2.33e-11,
+      8.17e-11
+     ],
+     "A_minus_B_rel_eps-2..2": [
+      0.0,
+      0.0,
+      9e-14,
+      1.93e-12,
+      5.04e-11
+     ],
+     "FL-A_pass": false,
+     "FL-L_pass": true,
+     "poorly_determined": false
+    },
+    "2d835a580dc0fdf6": {
+     "new": true,
+     "lead": -2,
+     "B_minus_L_rel_eps-2..0": [
+      3e-10,
+      7.99e-10,
+      1.53e-07
+     ],
+     "u_rel_eps-2..2": [
+      4.35e-17,
+      2.03e-08,
+      6.6e-06,
+      4.87e-05,
+      0.00018
+     ],
+     "FL-L_pass": true,
+     "poorly_determined": false
+    },
+    "4f15c1b1ff4b7dd1": {
+     "new": true,
+     "lead": -2,
+     "B_minus_L_rel_eps-2..0": [
+      9.19e-11,
+      5.07e-10,
+      1.18e-09
+     ],
+     "u_rel_eps-2..2": [
+      5.04e-17,
+      6.82e-09,
+      5.54e-08,
+      2.29e-07,
+      6.51e-07
+     ],
+     "FL-L_pass": true,
+     "poorly_determined": false
+    },
+    "8c9138fc46408e12": {
+     "new": false,
+     "lead": 0,
+     "B_minus_L_rel_eps-2..0": [
+      0.0,
+      6.09e-16,
+      1.15e-09
+     ],
+     "u_rel_eps-2..2": [
+      0.0,
+      0.0,
+      8.74e-07,
+      9.03e-06,
+      4.89e-05
+     ],
+     "A_minus_B_rel_eps-2..2": [
+      0.0,
+      0.0,
+      3.31e-12,
+      4.49e-11,
+      2.39e-10
+     ],
+     "FL-A_pass": true,
+     "FL-L_pass": true,
+     "poorly_determined": false
+    },
+    "9db1f6953a244642": {
+     "new": true,
+     "lead": -2,
+     "B_minus_L_rel_eps-2..0": [
+      7.6e-11,
+      3.38e-10,
+      7.5e-10
+     ],
+     "u_rel_eps-2..2": [
+      3.8e-10,
+      1.37e-07,
+      1.17e-06,
+      5.16e-06,
+      1.56e-05
+     ],
+     "FL-L_pass": true,
+     "poorly_determined": false
+    },
+    "b9d5a17390163105": {
+     "new": false,
+     "lead": 0,
+     "B_minus_L_rel_eps-2..0": [
+      0.0,
+      8.25e-16,
+      4.44e-10
+     ],
+     "u_rel_eps-2..2": [
+      0.0,
+      0.0,
+      4.74e-12,
+      1.08e-11,
+      7.48e-11
+     ],
+     "A_minus_B_rel_eps-2..2": [
+      0.0,
+      0.0,
+      1.68e-13,
+      8.63e-13,
+      2.4e-11
+     ],
+     "FL-A_pass": true,
+     "FL-L_pass": true,
+     "poorly_determined": false
+    },
+    "c18f6e3844798517": {
+     "new": true,
+     "lead": -2,
+     "B_minus_L_rel_eps-2..0": [
+      1.83e-10,
+      8.94e-09,
+      0.000551
+     ],
+     "u_rel_eps-2..2": [
+      1.29e-09,
+      2.8e-05,
+      0.0046,
+      0.044,
+      0.213
+     ],
+     "FL-L_pass": true,
+     "poorly_determined": true
+    },
+    "c8297b12cdc0703b": {
+     "new": false,
+     "lead": 0,
+     "B_minus_L_rel_eps-2..0": [
+      0.0,
+      3.83e-15,
+      0.000109
+     ],
+     "u_rel_eps-2..2": [
+      0.0,
+      0.0,
+      0.000539,
+      0.0118,
+      0.13
+     ],
+     "A_minus_B_rel_eps-2..2": [
+      0.0,
+      0.0,
+      0.000109,
+      0.00258,
+      0.0308
+     ],
+     "FL-A_pass": true,
+     "FL-L_pass": true,
+     "poorly_determined": true
+    },
+    "cd8d3f2c0d2c0381": {
+     "new": true,
+     "lead": -2,
+     "B_minus_L_rel_eps-2..0": [
+      1.08e-10,
+      0.000128,
+      0.00176
+     ],
+     "u_rel_eps-2..2": [
+      3.35e-13,
+      0.00871,
+      0.11,
+      0.725,
+      3.22
+     ],
+     "FL-L_pass": true,
+     "poorly_determined": true
+    },
+    "d2b46faf7816aab6": {
+     "new": true,
+     "lead": -2,
+     "B_minus_L_rel_eps-2..0": [
+      5.2e-10,
+      6.22e-10,
+      3.95e-07
+     ],
+     "u_rel_eps-2..2": [
+      2.13e-09,
+      2.51e-06,
+      3.28e-05,
+      0.000214,
+      0.000815
+     ],
+     "FL-L_pass": true,
+     "poorly_determined": false
+    },
+    "d8893e55f6b1490a": {
+     "new": false,
+     "lead": 0,
+     "B_minus_L_rel_eps-2..0": [
+      0.0,
+      1.19e-15,
+      1.05e-09
+     ],
+     "u_rel_eps-2..2": [
+      0.0,
+      0.0,
+      1.75e-12,
+      9.96e-12,
+      3.03e-11
+     ],
+     "A_minus_B_rel_eps-2..2": [
+      0.0,
+      0.0,
+      2.27e-13,
+      1.34e-12,
+      3.64e-11
+     ],
+     "FL-A_pass": true,
+     "FL-L_pass": false,
+     "poorly_determined": false
+    },
+    "df73bb3eabe62014": {
+     "new": true,
+     "lead": -2,
+     "B_minus_L_rel_eps-2..0": [
+      7.82e-10,
+      5.72e-07,
+      9.57e-06
+     ],
+     "u_rel_eps-2..2": [
+      5.28e-13,
+      6.71e-05,
+      0.000874,
+      0.00571,
+      0.0251
+     ],
+     "FL-L_pass": true,
+     "poorly_determined": true
+    },
+    "e0c2db2145648907": {
+     "new": false,
+     "lead": 0,
+     "B_minus_L_rel_eps-2..0": [
+      0.0,
+      6.74e-16,
+      0.00164
+     ],
+     "u_rel_eps-2..2": [
+      0.0,
+      0.0,
+      0.00739,
+      0.164,
+      1.83
+     ],
+     "A_minus_B_rel_eps-2..2": [
+      0.0,
+      0.0,
+      0.00164,
+      0.0375,
+      0.432
+     ],
+     "FL-A_pass": true,
+     "FL-L_pass": true,
+     "poorly_determined": true
+    },
+    "f3e84345258500a5": {
+     "new": false,
+     "lead": 0,
+     "B_minus_L_rel_eps-2..0": [
+      0.0,
+      3.88e-16,
+      4.47e-10
+     ],
+     "u_rel_eps-2..2": [
+      0.0,
+      0.0,
+      1.26e-08,
+      8.8e-08,
+      3.38e-07
+     ],
+     "A_minus_B_rel_eps-2..2": [
+      0.0,
+      0.0,
+      1.3e-13,
+      1.81e-12,
+      4.89e-11
+     ],
+     "FL-A_pass": true,
+     "FL-L_pass": true,
+     "poorly_determined": false
+    }
+   }
+  },
+  "library_note": "L is NinjaRS fed with momentum shifts, not oneloopmaster (coordinator note on the oneloopmaster C0 snapping defect). In B1 the on-shell-leg (a3 = 0) triangles agree B - L <= 7e-11 at eps^-2..0, and here the 16 box keys agree at eps^-2 to <= 1e-9: no sign of pole loss in L.",
+  "old_key_store": "none read; all factors from out5 fkey4 stores (keycheck)",
+  "costs_measured": {
+   "B2_cpu_h_rusage": 24.03,
+   "B2_jobs": 95,
+   "killed_jobs_rc143": 6,
+   "this_pass_cpu_s": "~6 (assembly/build only)",
+   "stage3_logged_total_cpu_h": 46.83,
+   "unlogged_est_cpu_h": 2.8,
+   "cap_cpu_h": 85
+  },
+  "pins_sha256": {
+   "out5/protocol-B.json": "d9ac807a6ea1a34c43137074c0550c324717e25d1ea2a9367e49b15218e92473",
+   "out5/protocol-B-amendment2.json": "43334148c98f3f18472524712e1e5214802c65f1ada18ce6a67c32b3502fa890",
+   "out5/protocol-B-amendment3.json": "5086e36cdeadb8b28bf56618c529c76ce2e0cdf46442a6b06586e95f15399b07",
+   "out5/batchB2-stop-report.json": "e84cca839c4d4b98c69e4df653c9ecfed79d684bb82e02deebd359c1879e6848",
+   "out5/cmp/B2-partial.json": "9aacf7178cb311a5a964c52a06fa6bbbb98ec3a389c6e79d206fdd092cc6a02e",
+   "out5/cmp/B2-sc-partial.json": "3f613957229a84ab4c30f80cbd3cc48bb23a05e3a1b0d3bbc7043eb853a3f1ae",
+   "out5/diag/t10-summary.json": "8c8653d93759fa2c6697451228b4dca48c1ae45081dff126bb7841063259488f",
+   "out5/cmp/B2.json": "c6dbdaa822af412d37d13ed90fcbd3a7b2bbe089da478979e338b1e8f80cef63",
+   "out5/cmp/B2-summary.json": "16d2ce50162a3a4cf24ab590fc25b1f02edd5dfe3eb38dc9d51d759c2b257e9d",
+   "out5/release/batchB2-values.json": "db30f49d87018a63656fecd10f407b4eb4932f9497edcd4b7de78ec190d7df39"
+  },
+  "review": "reviewer: independent review of B2 decides release-with-label or withholding per graph and order; B3 held."
+ }
+}

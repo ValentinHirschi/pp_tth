@@ -1,0 +1,45 @@
+{
+ "schema": "gg-nl0-one-loop-products-stage3-batchB2/file-copy/1",
+ "source_file": {
+  "file": "<private directory>/out5/protocol-B-amendment3.json",
+  "sha256": "5086e36cdeadb8b28bf56618c529c76ce2e0cdf46442a6b06586e95f15399b07",
+  "cited_by_producer_record": true,
+  "cited_sha256_equals_original": true
+ },
+ "how": "redacted",
+ "mask_rule": null,
+ "masked_entries": [],
+ "masked_values": 0,
+ "redaction_rule": [
+  "a campaign directory prefix (the campaign's checks directory followed by one directory name) -> '<private directory>/'; the campaign's checks directory itself -> removed",
+  "a path under a private file-system root -> '<private path>'",
+  "the name of any directory of the campaign's private checks tree (a worker directory), with any path continuation -> '<private directory>'",
+  "a quota-receipt file name -> '<quota receipt>'",
+  "the account name after the model name, and any other account name -> removed",
+  "the producer's two-letter account label -> 'producer', also inside notation (u_<label> -> u_producer, |<reviewer label>-<producer label>| -> |reviewer-producer|; possessive -> \"producer's\"); the reviewer's -> 'reviewer'; any other two-letter account label -> 'another account'",
+  "the at-sign -> ' at '"
+ ],
+ "content": {
+  "amendment": 3,
+  "written_utc": "2026-12-11T08:23:32Z",
+  "post_stop": true,
+  "source": "coordinator decision 2026-12-11T08:22Z (option 3 of out5/batchB2-stop-report.json); quota receipt W/<quota receipt> sha256 09c29f2c5a2a0c9d033fdd4cf0964b7e57692ac25c5417583ce6cd19984f54b6",
+  "amends": {
+   "out5/protocol-B.json": "d9ac807a6ea1a34c43137074c0550c324717e25d1ea2a9367e49b15218e92473",
+   "out5/protocol-B-amendment2.json": "43334148c98f3f18472524712e1e5214802c65f1ada18ce6a67c32b3502fa890",
+   "note": "earlier entries unchanged"
+  },
+  "stop_report": {
+   "file": "out5/batchB2-stop-report.json",
+   "sha256": "e84cca839c4d4b98c69e4df653c9ecfed79d684bb82e02deebd359c1879e6848"
+  },
+  "written_after_data": "yes: after the B2 stop and after the partial results (out5/cmp/B2-partial.json, out5/cmp/B2-sc-partial.json) were seen",
+  "changes": {
+   "uncertainty": "sublam03 dropped for B2 at the 35 CPU-h stop rule; producer u = |B - subN45| per value. The 2 completed sublam03 box runs (archived 29773ced318b6ebf, 9db1f6953a244642) are kept as diagnostic data only.",
+   "sign_control": "full SC-O + SC-L limited to the 2 completed sample graphs D1334 and D2970 at both events (D3046, D3106 incomplete); key-level parity check across all 50 fkey4 classes of batch B (0 mixed parity) and, per B2 graph, presence of the sub, subN45 and L factor files in the out5 fkey4 store and representative key match.",
+   "D1, FL-L, FL-A": "as amendment 2, with a_B replaced by |B - subN45|",
+   "generation": "no new route or value generation: assembly from the already computed B-sub, subN45, L and route-A outputs only"
+  },
+  "B3": "held pending the independent review of B2"
+ }
+}

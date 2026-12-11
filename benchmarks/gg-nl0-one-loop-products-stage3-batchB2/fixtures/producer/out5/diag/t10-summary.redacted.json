@@ -1,0 +1,37 @@
+{
+ "schema": "gg-nl0-one-loop-products-stage3-batchB2/file-copy/1",
+ "source_file": {
+  "file": "<private directory>/out5/diag/t10-summary.json",
+  "sha256": "8c8653d93759fa2c6697451228b4dca48c1ae45081dff126bb7841063259488f",
+  "cited_by_producer_record": true,
+  "cited_sha256_equals_original": true
+ },
+ "how": "redacted",
+ "mask_rule": null,
+ "masked_entries": [],
+ "masked_values": 0,
+ "redaction_rule": [
+  "a campaign directory prefix (the campaign's checks directory followed by one directory name) -> '<private directory>/'; the campaign's checks directory itself -> removed",
+  "a path under a private file-system root -> '<private path>'",
+  "the name of any directory of the campaign's private checks tree (a worker directory), with any path continuation -> '<private directory>'",
+  "a quota-receipt file name -> '<quota receipt>'",
+  "the account name after the model name, and any other account name -> removed",
+  "the producer's two-letter account label -> 'producer', also inside notation (u_<label> -> u_producer, |<reviewer label>-<producer label>| -> |reviewer-producer|; possessive -> \"producer's\"); the reviewer's -> 'reviewer'; any other two-letter account label -> 'another account'",
+  "the at-sign -> ' at '"
+ ],
+ "content": {
+  "written_utc": "2026-12-11T05:03:31Z",
+  "question": "B1 review (coordinator 05:00Z): graph eps^1 at 1TeV for graphs with T10/T11 differs from the reviewer by 1.2e-10..2.5e-9 max|f_G|, and all producer route-B variants sit at the same distance. Find the cause within budget.",
+  "tests": {
+   "files": [
+    "out5/diag/t10-1TeV.json (src/t10_diag.py)",
+    "out5/diag/t10-3cd3-1TeV-N150.npz (inline run, logged in EVENTS.log)"
+   ],
+   "J8_vs_J6": "bit-identical for all 4 a3 = 0 triangle classes: the endpoint-expansion depth J is not the cause (J = 6 already saturates the stored orders).",
+   "sector_quadrature_N": "N = 90/120/150 vs production N = 60 (3cd3b9a779df23ec, 1TeV; relative to max|eps^-2|): eps^0 3e-10..6e-10, eps^1 2e-8..4e-8, eps^2 1.4e-6..1.9e-6, eps^3 1.5e-4..2.2e-4. Successive refinements differ by the same amount, so this is a precision floor, not quadrature convergence. The production variants (subN45, sublam03) differ from sub by the same sizes (eps^1 1.1e-8..1.5e-8, eps^2 1.1e-6..1.2e-6, eps^3 1.2e-4).",
+   "same_for_all_4_classes": "N90 vs N60: eps^1 2.2e-8..2.8e-8, eps^2 1.0e-6..2.4e-6, eps^3 6e-5..1.6e-4 for 0956fc0c, 2ba96680, 3cd3b9a7, 5d748b88."
+  },
+  "finding": "No cause found within budget. The high orders of the a3 = 0 triangles carry a noise floor of about 2e-8 (eps^1), 2e-6 (eps^2) and 2e-4 (eps^3) relative, independent of the quadrature N and of J; the variants sample that floor. A bias common to all route-B settings (numerator D-fit, or the cancellation in the endpoint subtraction) is not excluded. The variants do not vary the sector quadrature N (subN45/sublam03 change the eps-series extraction only), which is a stated limitation of a_B.",
+  "not_done": "No graph-level re-assembly with refined factors; no comparison of factor values with the reviewer's values (kept independent)."
+ }
+}

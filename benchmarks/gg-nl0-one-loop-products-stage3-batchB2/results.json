@@ -1,0 +1,454 @@
+{
+ "schema": "gg-nl0-one-loop-products-stage3-batchB2/results/1",
+ "package": "gg n_l^0 one-loop products, stage 3, batch B2 (28 graphs)",
+ "checks": {
+  "manifest": {
+   "pass": true,
+   "compared": 348,
+   "measured": {
+    "files": 348,
+    "mismatches": [],
+    "unlisted": [],
+    "missing": [],
+    "results_json": "checked by regeneration, not by hash"
+   }
+  },
+  "pins": {
+   "pass": true,
+   "compared": 745,
+   "measured": {
+    "shipped_copies": 339,
+    "copies_whose_original_a_record_cites": 54,
+    "listed_files": 345,
+    "mismatches": []
+   }
+  },
+  "selection": {
+   "pass": true,
+   "compared": 504,
+   "measured": {
+    "graphs": 28,
+    "statuses": {
+     "release with label": 23,
+     "release with label (partial)": 5
+    },
+    "released_graph_event_orders": 328,
+    "withheld": [
+     [
+      "D1340",
+      "1TeV",
+      1
+     ],
+     [
+      "D1340",
+      "archived",
+      1
+     ],
+     [
+      "D1341",
+      "1TeV",
+      1
+     ],
+     [
+      "D1341",
+      "archived",
+      1
+     ],
+     [
+      "D2840",
+      "1TeV",
+      1
+     ],
+     [
+      "D3094",
+      "1TeV",
+      0
+     ],
+     [
+      "D3310",
+      "archived",
+      0
+     ],
+     [
+      "D3310",
+      "archived",
+      1
+     ]
+    ],
+    "failures": []
+   }
+  },
+  "ids": {
+   "pass": true,
+   "compared": 252,
+   "measured": {
+    "unique": 28,
+    "failures": []
+   }
+  },
+  "structure": {
+   "pass": true,
+   "compared": 2624,
+   "measured": {
+    "released_complex_values": 2624,
+    "failures": []
+   }
+  },
+  "central_route": {
+   "pass": true,
+   "compared": 2624,
+   "measured": {
+    "failures": [],
+    "n_failures": 0
+   }
+  },
+  "producer_not_reviewer": {
+   "pass": true,
+   "compared": 2624,
+   "measured": {
+    "released_equal_to_reviewer_value": 512,
+    "reviewer_equal_to_producer": 512,
+    "failures": []
+   }
+  },
+  "u_producer": {
+   "pass": true,
+   "compared": 2624,
+   "measured": {
+    "max_rel_vs_abs_Bsub_minus_subN45": 2.62e-16,
+    "failures": []
+   }
+  },
+  "u_rule": {
+   "pass": true,
+   "compared": 2624,
+   "measured": {
+    "graph_event_orders_with_floor_label": 97,
+    "complex_values_where_floor_raises_u": 644,
+    "failures": [],
+    "n_failures": 0
+   }
+  },
+  "withheld": {
+   "pass": true,
+   "compared": 2729,
+   "measured": {
+    "withheld_complex_values": 64,
+    "expected": "8 graph-event-orders x 8 blocks = 64",
+    "masked_copies_checked": 41,
+    "failures": []
+   }
+  },
+  "exp_raw": {
+   "pass": true,
+   "compared": 1308,
+   "measured": {
+    "max_rel_graph_max": 1.42e-16,
+    "failures": []
+   }
+  },
+  "mu_scaling": {
+   "pass": true,
+   "compared": 1308,
+   "measured": {
+    "m_t_GeV": {
+     "archived": 173.3,
+     "1TeV": 175.00000000000017
+    },
+    "max_rel_graph_max": 7.45e-16,
+    "failures": 0
+   }
+  },
+  "review_statistics": {
+   "pass": true,
+   "compared": 989,
+   "measured": {
+    "max_rel_vs_unified_table": 3.51e-16,
+    "graph_event_orders_with_masked_G_(conservative)": 29,
+    "failures": []
+   }
+  },
+  "reviewer_reach": {
+   "pass": true,
+   "compared": 328,
+   "measured": {
+    "failures": []
+   }
+  },
+  "sign": {
+   "pass": true,
+   "compared": 448,
+   "measured": {
+    "flips": [],
+    "outside_1e-6": [
+     "1TeV|D3094",
+     "1TeV|D3117"
+    ]
+   }
+  },
+  "negative_controls": {
+   "pass": true,
+   "compared": 3196,
+   "measured": {
+    "leading_order_controls_failing": 896,
+    "of": 896,
+    "supplement_biting_entries_recomputed": 2300,
+    "biting_and_failing": 2300,
+    "supplement_record_counts": {
+     "N1_biting_entries": 1336,
+     "N1_biting_and_fail": 1336,
+     "N2_biting_entries": 1332,
+     "N2_biting_and_fail": 1332,
+     "supp_entries": 1376
+    },
+    "note": "recomputed where G is shipped (graph-events with a masked G excluded)",
+    "failures": []
+   }
+  },
+  "labels": {
+   "pass": true,
+   "compared": 336,
+   "measured": {
+    "partial": [
+     "D1340",
+     "D1341",
+     "D2840",
+     "D3094",
+     "D3310"
+    ],
+    "poorly_determined_keys_in_labels": [
+     "c18f6e38",
+     "c8297b12",
+     "cd8d3f2c",
+     "d2b46faf",
+     "df73bb3e",
+     "e0c2db21",
+     "f3e84345"
+    ],
+    "failures": []
+   }
+  },
+  "hygiene": {
+   "pass": true,
+   "compared": 348,
+   "measured": {
+    "files": 348,
+    "hits": [],
+    "not_scanned": "verify.py (holds the patterns), results.json (generated)"
+   }
+  },
+  "readme": {
+   "pass": true,
+   "compared": 67,
+   "measured": {
+    "names_missing": [],
+    "statements_missing": []
+   }
+  }
+ },
+ "controls": {
+  "ship_one_withheld_entry": {
+   "target": [
+    "D2840",
+    "1TeV",
+    "1|helicity|raw",
+    1
+   ],
+   "change": "a number (with u) in the withheld slot",
+   "check_that_must_fail": "withheld, at that entry only",
+   "failures": [
+    [
+     "D2840",
+     "1TeV",
+     "1|helicity|raw",
+     1
+    ]
+   ],
+   "failed_for_stated_reason": true
+  },
+  "reviewer_value_instead_of_producer": {
+   "target": [
+    "D3120",
+    "archived",
+    "1|helicity_ref_top|exp",
+    0
+   ],
+   "change": "the released value replaced by the reviewer's value at that entry",
+   "check_that_must_fail": "central_route and producer_not_reviewer, at that entry only",
+   "central_route_failures": [
+    [
+     "D3120",
+     "archived",
+     "1|helicity_ref_top|exp",
+     0
+    ]
+   ],
+   "producer_not_reviewer_failures": [
+    [
+     "D3120",
+     "archived",
+     "1|helicity_ref_top|exp",
+     0
+    ]
+   ],
+   "failed_for_stated_reason": true
+  },
+  "corrupt_one_value": {
+   "target": [
+    "D1336",
+    "archived",
+    "mt|helicity|raw",
+    3
+   ],
+   "check_that_must_fail": "exp_raw and mu_scaling, on that graph and configuration only",
+   "exp_raw_failures": [
+    [
+     "D1336",
+     "archived",
+     "mt|helicity"
+    ]
+   ],
+   "mu_scaling_failures": [
+    [
+     "D1336",
+     "archived",
+     "helicity",
+     "raw"
+    ]
+   ],
+   "failed_for_stated_reason": true
+  },
+  "drop_floor_on_one_entry": {
+   "target": [
+    "D1334",
+    "archived",
+    "mt|helicity|raw",
+    -1
+   ],
+   "change": "u set back to u_producer at a floor-labelled entry",
+   "check_that_must_fail": "u_rule, at that entry only",
+   "failures": [
+    [
+     "D1334",
+     "archived",
+     "mt|helicity|raw",
+     -1
+    ]
+   ],
+   "failed_for_stated_reason": true
+  },
+  "alter_u_producer": {
+   "target": [
+    "D3214",
+    "1TeV",
+    "mt|helicity_ref_top|raw",
+    -1
+   ],
+   "change": "u_producer x 0.5",
+   "check_that_must_fail": "u_producer, at that entry only",
+   "failures": [
+    [
+     "D3214",
+     "1TeV",
+     "mt|helicity_ref_top|raw",
+     -1
+    ]
+   ],
+   "failed_for_stated_reason": true
+  },
+  "unmask_one_fixture_value": {
+   "target": [
+    "fixtures/producer/out5/graphs/B2-B-1TeV-sub.masked.json.gz",
+    "D1341",
+    "mt|helicity|raw",
+    1
+   ],
+   "change": "a number in the masked slot",
+   "check_that_must_fail": "withheld (that copy only) and pins (that copy only)",
+   "withheld_failures": [
+    [
+     "fixtures/producer/out5/graphs/B2-B-1TeV-sub.masked.json.gz",
+     "masked positions",
+     1
+    ]
+   ],
+   "pins_failures": [
+    "fixtures/producer/out5/graphs/B2-B-1TeV-sub.masked.json.gz"
+   ],
+   "failed_for_stated_reason": true
+  },
+  "drop_one_label": {
+   "target": [
+    "D3106",
+    "archived",
+    -3
+   ],
+   "change": "the producer sign-control label removed",
+   "check_that_must_fail": "labels, at that graph-event-order only",
+   "failures": [
+    [
+     "D3106",
+     "archived",
+     -3,
+     "labels"
+    ]
+   ],
+   "failed_for_stated_reason": true
+  },
+  "flip_sign_of_one_graph": {
+   "target": "D2970",
+   "change": "every value of the graph x -1",
+   "check_that_must_fail": "sign (every block of that graph) and review_statistics (that graph only)",
+   "sign_failures": 16,
+   "review_statistics_failures": 36,
+   "failed_for_stated_reason": true
+  },
+  "alter_one_reviewer_value": {
+   "target": [
+    "D3270",
+    "archived",
+    "1|helicity|exp",
+    0,
+    "Im"
+   ],
+   "change": "x (1 + 1e-3)",
+   "check_that_must_fail": "review_statistics, at that graph-event-order only",
+   "failures": [
+    [
+     "D3270",
+     "archived",
+     0,
+     "max_d_over_G"
+    ],
+    [
+     "D3270",
+     "archived",
+     0,
+     "max_d_over_T1"
+    ],
+    [
+     "D3270",
+     "archived",
+     0,
+     "R1"
+    ]
+   ],
+   "failed_for_stated_reason": true
+  },
+  "account_label_in_a_file": {
+   "change": "a file naming the reviewer's account label",
+   "check_that_must_fail": "hygiene, that file only",
+   "failures": [
+    "fixtures/injected.json"
+   ],
+   "failed_for_stated_reason": true
+  }
+ },
+ "summary": {
+  "checks": 19,
+  "checks_passed": 19,
+  "values_compared": 26026,
+  "controls": 10,
+  "controls_failed_for_stated_reason": 10
+ }
+}

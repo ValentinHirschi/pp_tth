@@ -1,0 +1,91 @@
+{
+ "written_utc": "2026-12-11T04:05:56Z",
+ "source": "coordinator decisions 04:05Z on the batch-B split",
+ "B1": {
+  "graphs": [
+   "D1335",
+   "D1347",
+   "D1375",
+   "D1382",
+   "D1406",
+   "D1407",
+   "D2838",
+   "D2848",
+   "D2871",
+   "D2879",
+   "D2949",
+   "D2953",
+   "D2967",
+   "D2969",
+   "D2973",
+   "D2987",
+   "D3004",
+   "D3021",
+   "D3026",
+   "D3044",
+   "D3060",
+   "D3065",
+   "D3102",
+   "D3112",
+   "D3135",
+   "D3143",
+   "D3213",
+   "D3217",
+   "D3231",
+   "D3233",
+   "D3237",
+   "D3251",
+   "D3268",
+   "D3285",
+   "D3290",
+   "D3308",
+   "D3324",
+   "D3329"
+  ],
+  "central": "route P for every ggg-parity class (the collinear [gtg] triangles), route-A partners (read-only copies of the batch A/A2 route-A stores), route-A assembly; key = fkey4 (src/key4.py) via src/drv5.py",
+  "second_route": "route B-sub per fkey4 class (fresh, out5/B/fac)",
+  "uncertainty": "u = max(|P - B|, a_P, a_B), a_P = |P - Pr15| + |P - Pq| + |P - PNlow| + |P - Plam4|, a_B = |B - subN45| + |B - sublam03| (C7, unchanged)",
+  "controls": {
+   "C": "|Re|,|Im| of P - B <= 2(a_P + a_B) + 1e-12 max|f_G| for every block/order",
+   "D1": "P vs fresh NinjaRS L (fkey4 classes, out5/Lroot) at graph orders <= -1: <= 2(a_P + a_B) + 1e-10 max|f_G|",
+   "P4": "Pflip must fail C for every graph",
+   "factor_level": "per ggg-parity class: C at factor level, P - L at eps^-2..0",
+   "sign_control": "full pre-declared control on every B1 graph (all 38 have a ggg vertex in a factor): SC-O = every factor recomputed from its own segments (route B-sub, key <graph>-<segment>, no reuse), SC-L = the same on the ggg-relabelled graph (key4.legswap); X vs V = the new B1 value; pass iff max|X - V| / max|f_G| <= 1e-4 over all blocks/orders/raw-exp/events"
+  }
+ },
+ "measurement": {
+  "what": "one 10-sector [ggtg] box on route B-sub, own key D1297-1, archived event, to completion",
+  "cap_cpu_s": 5400,
+  "if_capped": "stop at 1.5 CPU-h, record 5400 s as the new lower bound"
+ },
+ "amendment_B2_B3": {
+  "dated": "2026-12-11T04:05:56Z",
+  "note": "new dated entry; the original sign-control declaration (logs/EVENTS.log, A3 v2) is not edited",
+  "second_route": "option (a): route B-sub + library L at all orders form the C pair; u from the B variants (a_B = |B - subN45| + |B - sublam03|); route A not used",
+  "label": "two integration routes (B-sub, library L) sharing one numerator and assembly; route A not applicable (collinear endpoint)",
+  "sign_control": "SC-L restricted: on the ggg-relabelled graph only the ggg-containing factors are recomputed from own segments (route B-sub, no reuse); factors without a ggg vertex keep the production fkey4 factor (parity-independent key). Pass rule as B1.",
+  "full_sample": {
+   "rule": "full SC-O + SC-L on: B2 = first 4 graphs in sha256('B2-sample:'+name) order; B3 = first graph in sha256('B3-sample:'+name) order from each of the two [ggtg] box families (old keys)",
+   "B2": [
+    "D3046",
+    "D3106",
+    "D2970",
+    "D1334"
+   ],
+   "B3": [
+    "D1370",
+    "D1318"
+   ]
+  },
+  "review": "the independent review sample must include B2/B3 boxes (coordinator)"
+ },
+ "excluded": {
+  "T41/T42": [
+   "D3630",
+   "D3634",
+   "D3651",
+   "D3658"
+  ],
+  "status": "open item (gggg vertex), not built"
+ }
+}
