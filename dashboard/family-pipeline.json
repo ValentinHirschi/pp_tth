@@ -1,5 +1,5 @@
 {
-  "revision": "627e92b639aec11589dc85b176b3a5c1af7b12dd",
+  "revision": "28e03bedee347d3961ec7d5882c280ec78c473a5",
   "schema": "pp-tth-family-pipeline-v1",
   "label": "States come only from public commits on origin/main: a stage is \"not started\" unless a public record says otherwise, \"partial\" when part of it is public and \"public\" when it is public for the whole family at the points stated. Work in flight is listed with the family and does not set a state.",
   "stages": [
@@ -120,6 +120,19 @@
               ],
               "board_post": null,
               "scope": "96 of the 356 graphs; two charts of the family; exact in epsilon"
+            },
+            {
+              "what": "Exact Born-projected numerators of 94 more graphs of the family (60 gg nₗ⁰ and 34 q q̄ nₗ⁰, all on rows of the public T1 bank), per graph, verified at three fresh primes by an independent review",
+              "commit": "28e03bedee347d3961ec7d5882c280ec78c473a5",
+              "url": "https://github.com/ValentinHirschi/pp_tth/blob/28e03bedee347d3961ec7d5882c280ec78c473a5/benchmarks/m292c53ee32-b46-batchA-bank/README.md",
+              "paths": [
+                {
+                  "path": "benchmarks/m292c53ee32-b46-batchA-bank/README.md",
+                  "url": "https://github.com/ValentinHirschi/pp_tth/blob/28e03bedee347d3961ec7d5882c280ec78c473a5/benchmarks/m292c53ee32-b46-batchA-bank/README.md"
+                }
+              ],
+              "board_post": null,
+              "scope": "94 of the 356 graphs; two charts of the family (m292_heavy and m292_beam); exact in epsilon"
             }
           ]
         },
@@ -159,6 +172,23 @@
               ],
               "board_post": null,
               "scope": "the requested words of 96 graphs only, not a grouped reduction of the whole family; archived 500 GeV event"
+            },
+            {
+              "what": "Exact reduction cells of every word requested by 94 more graphs, onto rows of the public T1 master bank only, checked against an independent Laporta reduction modulo fresh primes",
+              "commit": "28e03bedee347d3961ec7d5882c280ec78c473a5",
+              "url": "https://github.com/ValentinHirschi/pp_tth/blob/28e03bedee347d3961ec7d5882c280ec78c473a5/benchmarks/m292c53ee32-b46-batchA-bank/fixtures/reduction-m292_heavy.json.gz",
+              "paths": [
+                {
+                  "path": "benchmarks/m292c53ee32-b46-batchA-bank/fixtures/reduction-m292_heavy.json.gz",
+                  "url": "https://github.com/ValentinHirschi/pp_tth/blob/28e03bedee347d3961ec7d5882c280ec78c473a5/benchmarks/m292c53ee32-b46-batchA-bank/fixtures/reduction-m292_heavy.json.gz"
+                },
+                {
+                  "path": "benchmarks/m292c53ee32-b46-batchA-bank/fixtures/reduction-m292_beam.json.gz",
+                  "url": "https://github.com/ValentinHirschi/pp_tth/blob/28e03bedee347d3961ec7d5882c280ec78c473a5/benchmarks/m292c53ee32-b46-batchA-bank/fixtures/reduction-m292_beam.json.gz"
+                }
+              ],
+              "board_post": null,
+              "scope": "the requested words of 94 graphs only, not a grouped reduction of the whole family; archived 500 GeV event"
             }
           ]
         },
@@ -173,7 +203,7 @@
       },
       "graph_values": {
         "state": "partial",
-        "complete": 143,
+        "complete": 237,
         "partial": 0
       }
     },
@@ -3405,9 +3435,9 @@
         }
       },
       "graph_values": {
-        "state": "partial",
-        "complete": 126,
-        "partial": 2
+        "state": "public",
+        "complete": 131,
+        "partial": 0
       }
     },
     {
@@ -3510,7 +3540,7 @@
     }
   ],
   "as_of": {
-    "origin_main": "627e92b639aec11589dc85b176b3a5c1af7b12dd",
-    "utc": "2026-12-11T17:25:41Z"
+    "origin_main": "28e03bedee347d3961ec7d5882c280ec78c473a5",
+    "utc": "2026-12-11T23:04:32Z"
   }
 }
