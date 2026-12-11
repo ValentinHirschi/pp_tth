@@ -1,0 +1,78 @@
+{
+ "schema": "gg-crossline-bubbles-wp4/review-addendum-extract/1",
+ "source_record": {
+  "name": "gg-wp4-crossline-production-independent-erratum-1.json",
+  "sha256": "b948eeb3772cab27e9276925004d624ab661f1266d2274f0d043cd5185890cc4",
+  "role": "erratum 1 to the WP4 review (c5.events)"
+ },
+ "extract_rule": "the whole record, every string (keys included) passed through the redaction rule; nothing removed",
+ "redaction_rule": [
+  "a path under a private file-system root or under the campaign's checks directory -> '<private path>'",
+  "a directory name ending in a hyphen and an 8-character run suffix of letters and digits (a private worker directory), with any path continuation -> '<private directory>'",
+  "the account name after the model name (' on ' + account name), and any other account name -> removed",
+  "the producer's two-letter account label (where the record has one producer) -> 'the producer' (possessive: 'the producer's')",
+  "the reviewer's own two-letter account label -> 'the reviewer'; any other two-letter account label -> 'another account'",
+  "the at-sign -> ' at '"
+ ],
+ "reviewer_line": "Claude Opus 5.5, fresh context, independent account",
+ "record": {
+  "schema": "gg-wp4-crossline-production-independent-erratum/1",
+  "kind": "erratum",
+  "written_utc": "2026-12-11T05:39:23Z",
+  "reviewer": "Claude Opus 5.5, fresh context, independent account (author of the record corrected here)",
+  "erratum_to": {
+   "file": "milestones/gg-wp4-crossline-production-independent.json",
+   "sha256": "d6d6705f9960c96153a943518ea927d2db9a8e1ca316c396717a846c1e04c3ee",
+   "body_sha256_canonical": "d905e244dcc00fd47e0c097045be2f32a8eaa35f2e140599b3118690a2fad6c7",
+   "entry": "c5.events (passed: false; max_abs_momentum_diff_GeV 79.164 at archived, both fe34df3 and eaeae84)",
+   "not_edited": true
+  },
+  "summary": "RECONCILED. The 79 GeV difference is a frame convention, not a different event. The archived 500 GeV point that I used (built from the public point-table chart coordinates, whose builder fixes the azimuth by setting the anti-top p_y = 0) and the producer's point (momenta from benchmarks/two-loop-complete-mixed-gg.json, as read by gg-factorized-top-current/kin.load_point) are the same event rotated by -179.865277 degrees about the beam (z) axis. No published or reviewed value changes.",
+  "cause": "My c5.events check compared momentum components in a fixed frame with tolerance 1e-9 GeV and no allowance for a rotation about the beam axis. The two sources choose different azimuths. Energies and p_z agree to 5.7e-14 GeV; only p_x and p_y differ.",
+  "evidence": {
+   "script": "gg-wp4-crossline-supplement-20261211/code/e1_events.py",
+   "output": "gg-wp4-crossline-supplement-20261211/out/e1-events.json",
+   "output_sha256": "13170bee10c181235174ee52fba881d11f8326d6a68261357a9535bf5e4701fd",
+   "archived": {
+    "azimuth_deg": -179.8652767001207,
+    "max_abs_momentum_diff_GeV_as_recorded": 79.16426526343838,
+    "max_abs_momentum_diff_GeV_after_rotation": 4.911626660941693e-13,
+    "all_pi_dot_pj_max_rel_diff": 2.6193447411060334e-16,
+    "parity_odd_eps_p1_p2_pt_ptb_rel_diff": 1.0711695783233001e-14,
+    "eps_sign_same": true,
+    "masses_GeV": {
+     "mt": [
+      173.3,
+      173.3
+     ],
+     "mh": [
+      125.0,
+      125.0
+     ]
+    },
+    "same_at_fe34df3_and_eaeae84": true
+   },
+   "authors1tev": {
+    "max_abs_momentum_diff_GeV": 0.0,
+    "azimuth_deg": 0.0
+   },
+   "passed_same_event_up_to_azimuth": true
+  },
+  "why_no_value_changes": "The compared quantities (helicity- and colour-summed interferences, beam or top polarisation reference, all parts and charts) are Lorentz scalars of the event. A proper rotation about the beam axis keeps the beams fixed and preserves every p_i.p_j and the parity-odd contraction, so all values are identical. This is consistent with the record: route C, run on my frame, agrees with the producer (run on its frame) to <= 1.3e-9 of the largest coefficient on 36 graphs at both events.",
+  "correction": {
+   "c5.events.passed": "read as: true, same event up to an azimuthal rotation about the beam axis (this erratum)",
+   "criteria.C5(a)": "The record's criteria text already says \"events identical ... momenta and masses equal to rounding\", which contradicted c5.events.passed = false. Correct statement: masses equal; archived momenta equal to 4.9e-13 GeV after a rotation of -179.8653 deg about z; authors1tev momenta identical.",
+   "verdict_and_release_table": "unchanged (PASS-WITH-LABELS; 10 release, 62 release-with-label)",
+   "release_readme_disclosure": "The release README entry calling c5.events passed: false \"unreconciled\" can cite this erratum as the reconciliation."
+  },
+  "costs": {
+   "cpu_seconds_rusage": 0.17635399999999998
+  },
+  "signature": {
+   "kind": "reviewer attestation by SHA-256 (no cryptographic key)",
+   "body_sha256_canonical": "2d8a2db978d9e493e58d73722850636f2be271ba53b680e31eef6c7d40f80d3e",
+   "canonicalisation": "json.dumps(record without \"signature\", sort_keys=True, separators=(\",\",\":\"))",
+   "signed_by": "Claude Opus 5.5, fresh context, independent account"
+  }
+ }
+}

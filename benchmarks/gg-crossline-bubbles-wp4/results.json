@@ -4,9 +4,9 @@
  "checks": {
   "manifest": {
    "pass": true,
-   "compared": 113,
+   "compared": 116,
    "measured": {
-    "files": 113,
+    "files": 116,
     "mismatches": [],
     "unlisted": [],
     "missing": [],
@@ -449,17 +449,31 @@
   },
   "hygiene": {
    "pass": true,
-   "compared": 141,
+   "compared": 147,
    "measured": {
     "hits": []
    }
   },
   "readme": {
    "pass": true,
-   "compared": 111,
+   "compared": 121,
    "measured": {
     "names_missing": [],
     "statements_missing": []
+   }
+  },
+  "review_addendum": {
+   "pass": true,
+   "compared": 41,
+   "measured": {
+    "failures": [],
+    "supplement_graphs": 36,
+    "supplement_max_d_over_released_u": 0.12508719027138593,
+    "single_route_graphs_recomputed": 15,
+    "x943_hosts_recomputed": "8 of 8",
+    "graphs_independently_recomputed": "72 of 72",
+    "erratum_azimuth_deg": -179.8652767001207,
+    "erratum_momentum_diff_after_rotation_GeV": 4.911626660941693e-13
    }
   }
  },
@@ -540,13 +554,36 @@
     "producer/analyse.py"
    ],
    "failed_for_stated_reason": true
+  },
+  "alter_one_addendum_byte": {
+   "target": "review/addendum-20261211/supplement/extract.json",
+   "change": "final newline -> space (the JSON still parses)",
+   "check_that_must_fail": "review_addendum, for that file only",
+   "failures": [
+    "supplement/extract.json"
+   ],
+   "failed_for_stated_reason": true
+  },
+  "mark_one_supplement_graph_disagree": {
+   "target": [
+    "review/addendum-20261211/supplement/extract.json",
+    "D0465"
+   ],
+   "change": "verdict agree -> disagree, index.json sha256 updated to match",
+   "check_that_must_fail": "review_addendum: that graph and the supplement counts (and the coverage it carries)",
+   "failures": [
+    "D0465",
+    "supplement counts",
+    "supplement coverage"
+   ],
+   "failed_for_stated_reason": true
   }
  },
  "summary": {
-  "checks": 13,
-  "checks_passed": 13,
-  "values_compared": 5372,
-  "controls": 6,
-  "controls_failed_for_stated_reason": 6
+  "checks": 14,
+  "checks_passed": 14,
+  "values_compared": 5432,
+  "controls": 8,
+  "controls_failed_for_stated_reason": 8
  }
 }

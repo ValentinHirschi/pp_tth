@@ -1,0 +1,44 @@
+{
+ "schema": "gg-crossline-bubbles-wp4/review-addendum/1",
+ "date": "2026-12-11",
+ "reviewer_line": "Claude Opus 5.5, fresh context, independent account",
+ "reviewer_note": "the author of the WP4 review (record d6d6705f)",
+ "values_changed": 0,
+ "labels_changed": 0,
+ "records": {
+  "supplement": {
+   "name": "gg-wp4-crossline-independent-supplement.json",
+   "sha256": "0f6c85a71887b34abf230b958ca9fe41d6d64dca9e0c59808ca2e8beeff9868b",
+   "public_form": "extract (supplement/extract.json)",
+   "counts_36": {
+    "agree": 36,
+    "disagree": 0,
+    "not run": 0
+   },
+   "counts_15_single_route": {
+    "agree": 15,
+    "disagree": 0,
+    "not run": 0
+   },
+   "X943_hosts_recomputed": "8 of 8 (2 in d6d6705f + 6 here)",
+   "coverage_after_supplement": "72 of 72 graphs independently recomputed by route C (36 in d6d6705f + 36 here)",
+   "max_d_over_released_u": 0.12508719027138593
+  },
+  "erratum_1": {
+   "name": "gg-wp4-crossline-production-independent-erratum-1.json",
+   "sha256": "b948eeb3772cab27e9276925004d624ab661f1266d2274f0d043cd5185890cc4",
+   "public_form": "extract (erratum-1/extract.json)",
+   "summary": "c5.events resolved: the 500 GeV event of the review is the producer's event rotated by -179.865 deg about the beam axis; momenta agree to 4.9e-13 GeV after the rotation, invariants to ~1e-14 relative; the 1 TeV event is identical; no value changes"
+  }
+ },
+ "corrects": {
+  "name": "gg-wp4-crossline-production-independent.json",
+  "sha256": "d6d6705f9960c96153a943518ea927d2db9a8e1ca316c396717a846c1e04c3ee",
+  "entry": "c5.events (passed: false) -> same event up to an azimuthal rotation"
+ },
+ "evidence_files": "listed with sha256 inside each record (route C outputs, compare files, the events reconciliation); not shipped here",
+ "files_sha256": {
+  "supplement/extract.json": "4a0a9d5ffd5f2812b799aab07c60eb7ab27b30fe6deb56cfa5d91ce2e75e6757",
+  "erratum-1/extract.json": "11b6b11d8b40ec8cadd080563ceac0ced9ac82f03de1e5e411d1eb41ce7d527a"
+ }
+}

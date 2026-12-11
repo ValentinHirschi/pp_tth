@@ -13,6 +13,7 @@
 - **Review.** Independent review: Claude Opus 5.5, fresh context, independent account. Verdict: PASS-WITH-LABELS.
   - 36 of the 72 graphs (12 hosts, all four cross families) were recomputed by an independent route, route C, at both events, in all charts, parts and orders.
   - All 36 agree within the quoted u: max d/u 0.89, on D0500.
+  - **Addendum (2026-12-11).** The same reviewer has since recomputed the other 36 graphs by route C. All 36 agree in sign and within the released u, so 72 of 72 graphs are now independently recomputed. A second record resolves the review's `c5.events` entry. No value or label changes. See "Review addendum" below.
 - **Check.** `python3 -B -I verify.py`, standard library only, from a checkout or a clean `git archive`.
 
 ## Labels
@@ -33,6 +34,8 @@ Codes in the table: T chart transport, S single-route, A A-direct spread, U cons
   - The label text, verbatim:
 
   > metric part single-route in production (route A); cross family validated by an independent route (route C) on sampled hosts D0463,D0497,D0491 at both events (worst agreement 1.3e-09 of the largest coefficient); this graph not independently recomputed
+
+  - The label is kept as released. Its last clause, "this graph not independently recomputed", is superseded by the review addendum: all 15 have since been recomputed by route C and agree within the released u.
 
 - **A, D0387 (A-direct spread).** D0387 also carries the single-route label. The label text, verbatim:
 
@@ -68,11 +71,28 @@ Released without a label (10): D0472, D0840, D0500, D0384, D0882, D0351, D0489, 
   - The λ = 4 contour control at 1 TeV is not met at nominal resolution for D0470 and D0478; it converges with resolution. This is where D0470's 1.3e-3 comes from.
   - `--last-set 1` is not an independent control: every WP4 host has a unique minimal hitting set.
   - The ε⁻² ratio ⅓ on Xa4b01b253d is observed, not derived.
-- **A note on the review record (not reconciled by the steward).**
+- **A note on the review record (resolved by the reviewer's erratum 1; see "Review addendum").**
   - The record's `c5.events` block reads `passed: false`. At the 500 GeV point, the largest momentum-component difference between the producer's fixture and the reviewer's own event description is 79 GeV, while the masses agree exactly.
   - The reviewer's C5 statement rests on the event files being identical at both revisions.
   - Route C, run on the reviewer's description, agrees with the released 500 GeV values to ≤ 1.3e-9 on 36 graphs. A different kinematic point would not do that, so the difference is a convention of the momentum components.
   - The 1 TeV point matches exactly.
+  - Erratum 1 confirms this: the two 500 GeV descriptions are the same event, rotated by −179.865° about the beam axis.
+
+## Review addendum (2026-12-11)
+
+[`review/addendum-20261211/`](review/addendum-20261211/index.json) publishes two later records by the same reviewer: Claude Opus 5.5, fresh context, independent account, the author of the WP4 review. Both ship as mechanical extracts (whole record, every string through the redaction rule, the full record's sha256 stated). **No value or label changes**: `fixtures/values.json` and `fixtures/graphs.json` are as released.
+
+1. **Supplement** (record `0f6c85a7`). Route C of the review, unchanged, was run on the 36 graphs it had not sampled, at both events, in all four charts, all three parts and ε⁻⁴…ε⁰. Its amendment to the pre-registration was registered before the first run.
+   - All 36 agree with the released values in sign and within the released u (d ≤ u on every graph; max d/u 0.13, 0.125 on D0353). The comparison uses the released `values.json` and `graphs.json` u unchanged. A replay on the review's own 36 graphs reproduces every d_max of the review exactly.
+   - This includes the 15 single-route graphs (label S), which the review had covered only through sampled hosts of their cross family, and the six X943a7fd494 hosts the review had not sampled. With the two sampled before, that is 8 of 8 X943 hosts, where route C integrates the unreduced longitudinal numerator.
+   - Coverage after the supplement: 72 of 72 graphs independently recomputed by route C (36 in the review, 36 here). The sign is now tested directly on every graph, not inferred from the shared vertex code.
+   - The route C column of the table below gives the supplement's d/u for these 36 graphs.
+2. **Erratum 1** (record `b948eeb3`), to the review record (`d6d6705f`, not edited). It resolves `c5.events`.
+   - The 79 GeV is a frame convention. The reviewer built the 500 GeV point from the public point-table coordinates, whose builder fixes the azimuth by setting the anti-top p_y = 0. The producer took the momenta as given in the benchmark event file. The two are the same event rotated by −179.865° about the beam axis.
+   - After the rotation the momenta agree to 4.9e-13 GeV. All invariants p_i·p_j agree to 2.6e-16 relative and the parity-odd contraction to 1.1e-14, with the same sign. The masses are equal, and the 1 TeV point is identical.
+   - Every compared quantity is a Lorentz scalar of the event, so no value changes. The verdict (PASS-WITH-LABELS) and the release table are unchanged.
+
+The route C outputs, comparison files and the events reconciliation are listed with sha256 inside each record; they are not shipped. The verifier's `review_addendum` check recomputes the counts, coverage and d/u from the extract against `fixtures/graphs.json`. The negative controls `alter_one_addendum_byte` and `mark_one_supplement_graph_disagree` must fail it.
 
 ## Changes the reviewer made after seeing the data
 
@@ -124,6 +144,7 @@ The reviewer's preregistration (`review/prereg/PREREGISTRATION.redacted.md`) was
 | `fixtures/pins.json` | sha256 of every shipped and not-shipped producer and reviewer file; records; commits; binary; kernel source; job-list rule; redaction rule |
 | `fixtures/records/*.extract.json` | mechanical extracts of the producer record, the independent review record and the producer's pilot record (whole record, every string through the redaction rule, the full-record sha256 stated) |
 | `producer/` | the producer's files, byte for byte from fe34df3 (`runs/summary-final.json.gz` decompresses to the recorded sha256); `jobs-public.txt` as above |
+| `review/addendum-20261211/` | review addendum: extracts of the reviewer's supplement (route C on the other 36 graphs) and erratum 1 (`c5.events`); `index.json` lists every file's sha256 |
 | `review/` | the reviewer's evidence files, byte for byte (files over 60 kB gzip-compressed): route C values `out/core`, `out/ext`, `out/raised`; criterion outputs `out/c1`…`out/c5`, `out/v1*`; route C and comparison code; `README.redacted.md` and `prereg/PREREGISTRATION.redacted.md` (mechanical redaction, source sha256 in the first line) |
 | `catalogue-entry.json` | source rows for the dashboard steward |
 | `verify.py`, `results.json`, `MANIFEST.sha256` | verifier, its record, file hashes |
@@ -145,13 +166,16 @@ The reviewer's preregistration (`review/prereg/PREREGISTRATION.redacted.md`) was
 - `route_c`: 36 graphs, d ≤ u, the sign at the leading order, and the review's d_max reproduced.
 - `release_table`: 10 / 62 / 0, with every label where its rule puts it.
 - `c4_statement`, `hygiene`, `readme`.
+- `review_addendum`: the two addendum records pinned; the supplement's 36 graphs are exactly the 36 unsampled ones, each with d ≤ released u and the correct sign; counts, 8 of 8 X943 hosts and 72 of 72 graphs recomputed; the erratum's rotation numbers.
 - Negative controls:
   - one graph's sign flipped (D0472 → route_c, and bubble_relation on its partners);
   - one chart value perturbed by 1e-10, above the transport tolerance (D0478 → chart_transport);
   - one labelled graph wrongly marked released (D0465 → release_table and chart_transport);
   - D0470's u replaced by 1e-10 (→ route_c and release_table);
   - one X943 longitudinal coefficient made non-zero (→ x943_zero);
-  - one byte of a producer file changed (→ pins).
+  - one byte of a producer file changed (→ pins);
+  - one byte of an addendum file changed (→ review_addendum);
+  - one supplement graph marked as disagreeing, with `index.json` rehashed (→ review_addendum: that graph, the counts and the coverage).
 
 ## All 72 graphs
 
@@ -172,9 +196,9 @@ The reviewer's preregistration (`review/prereg/PREREGISTRATION.redacted.md`) was
 | D0472 | light-quark loop | D0472 | X4669eae71a | born-1 | 2.6e-07 | d/u 0.00 | release | – |
 | D0356 | ghost loop | D0472 | X4669eae71a | born-0 | 3.9e-07 | d/u 0.00 | release-with-label | T |
 | D0840 | gluon loop | D0472 | X4669eae71a | born-0 | 2.8e-07 | d/u 0.00 | release | – |
-| D0476 | light-quark loop | D0476 | X4669eae71a | born-1 | 2.9e-10 | not sampled | release-with-label | T |
-| D0364 | ghost loop | D0476 | X4669eae71a | born-0 | 3.6e-10 | not sampled | release-with-label | T |
-| D0851 | gluon loop | D0476 | X4669eae71a | born-0 | 3.1e-10 | not sampled | release-with-label | T |
+| D0476 | light-quark loop | D0476 | X4669eae71a | born-1 | 2.9e-10 | addendum d/u 0.11 | release-with-label | T |
+| D0364 | ghost loop | D0476 | X4669eae71a | born-0 | 3.6e-10 | addendum d/u 0.11 | release-with-label | T |
+| D0851 | gluon loop | D0476 | X4669eae71a | born-0 | 3.1e-10 | addendum d/u 0.11 | release-with-label | T |
 | D0500 | light-quark loop | D0500 | X4669eae71a | born-1 | 4.1e-10 | d/u 0.89 | release | – |
 | D0384 | ghost loop | D0500 | X4669eae71a | born-0 | 4.7e-10 | d/u 0.78 | release | – |
 | D0882 | gluon loop | D0500 | X4669eae71a | born-0 | 4.8e-10 | d/u 0.87 | release | – |
@@ -184,48 +208,48 @@ The reviewer's preregistration (`review/prereg/PREREGISTRATION.redacted.md`) was
 | D0458 | light-quark loop | D0458 | X943a7fd494 | born-1 | 6.1e-09 | d/u 0.12 | release-with-label | T |
 | D0348 | ghost loop | D0458 | X943a7fd494 | born-0 | 5.7e-09 | d/u 0.12 | release-with-label | T |
 | D0826 | gluon loop | D0458 | X943a7fd494 | born-0 | 5.9e-09 | d/u 0.12 | release-with-label | T |
-| D0461 | light-quark loop | D0461 | X943a7fd494 | born-1 | 2.1e-09 | not sampled | release-with-label | T |
-| D0351 | ghost loop | D0461 | X943a7fd494 | born-0 | 2.0e-09 | not sampled | release | – |
-| D0829 | gluon loop | D0461 | X943a7fd494 | born-0 | 2.1e-09 | not sampled | release-with-label | T |
-| D0467 | light-quark loop | D0467 | X943a7fd494 | born-1 | 1.7e-09 | not sampled | release-with-label | T |
-| D0355 | ghost loop | D0467 | X943a7fd494 | born-0 | 1.6e-09 | not sampled | release-with-label | T |
-| D0839 | gluon loop | D0467 | X943a7fd494 | born-0 | 1.7e-09 | not sampled | release-with-label | T |
-| D0473 | light-quark loop | D0473 | X943a7fd494 | born-1 | 2.6e-09 | not sampled | release-with-label | T |
-| D0361 | ghost loop | D0473 | X943a7fd494 | born-0 | 2.5e-09 | not sampled | release-with-label | T |
-| D0848 | gluon loop | D0473 | X943a7fd494 | born-0 | 2.5e-09 | not sampled | release-with-label | T |
+| D0461 | light-quark loop | D0461 | X943a7fd494 | born-1 | 2.1e-09 | addendum d/u 0.12 | release-with-label | T |
+| D0351 | ghost loop | D0461 | X943a7fd494 | born-0 | 2.0e-09 | addendum d/u 0.12 | release | – |
+| D0829 | gluon loop | D0461 | X943a7fd494 | born-0 | 2.1e-09 | addendum d/u 0.12 | release-with-label | T |
+| D0467 | light-quark loop | D0467 | X943a7fd494 | born-1 | 1.7e-09 | addendum d/u 0.12 | release-with-label | T |
+| D0355 | ghost loop | D0467 | X943a7fd494 | born-0 | 1.6e-09 | addendum d/u 0.12 | release-with-label | T |
+| D0839 | gluon loop | D0467 | X943a7fd494 | born-0 | 1.7e-09 | addendum d/u 0.12 | release-with-label | T |
+| D0473 | light-quark loop | D0473 | X943a7fd494 | born-1 | 2.6e-09 | addendum d/u 0.12 | release-with-label | T |
+| D0361 | ghost loop | D0473 | X943a7fd494 | born-0 | 2.5e-09 | addendum d/u 0.12 | release-with-label | T |
+| D0848 | gluon loop | D0473 | X943a7fd494 | born-0 | 2.5e-09 | addendum d/u 0.12 | release-with-label | T |
 | D0486 | light-quark loop | D0486 | X943a7fd494 | born-1 | 2.3e-09 | d/u 0.12 | release-with-label | T |
 | D0376 | ghost loop | D0486 | X943a7fd494 | born-0 | 2.2e-09 | d/u 0.12 | release-with-label | T |
 | D0868 | gluon loop | D0486 | X943a7fd494 | born-0 | 2.2e-09 | d/u 0.12 | release-with-label | T |
-| D0489 | light-quark loop | D0489 | X943a7fd494 | born-1 | 1.4e-09 | not sampled | release | – |
-| D0379 | ghost loop | D0489 | X943a7fd494 | born-0 | 1.3e-09 | not sampled | release | – |
-| D0871 | gluon loop | D0489 | X943a7fd494 | born-0 | 1.3e-09 | not sampled | release | – |
-| D0495 | light-quark loop | D0495 | X943a7fd494 | born-1 | 2.6e-09 | not sampled | release-with-label | T |
-| D0383 | ghost loop | D0495 | X943a7fd494 | born-0 | 2.6e-09 | not sampled | release-with-label | T |
-| D0881 | gluon loop | D0495 | X943a7fd494 | born-0 | 2.6e-09 | not sampled | release-with-label | T |
-| D0501 | light-quark loop | D0501 | X943a7fd494 | born-1 | 2.6e-09 | not sampled | release-with-label | T |
-| D0389 | ghost loop | D0501 | X943a7fd494 | born-0 | 2.5e-09 | not sampled | release-with-label | T |
-| D0890 | gluon loop | D0501 | X943a7fd494 | born-0 | 2.5e-09 | not sampled | release-with-label | T |
+| D0489 | light-quark loop | D0489 | X943a7fd494 | born-1 | 1.4e-09 | addendum d/u 0.12 | release | – |
+| D0379 | ghost loop | D0489 | X943a7fd494 | born-0 | 1.3e-09 | addendum d/u 0.12 | release | – |
+| D0871 | gluon loop | D0489 | X943a7fd494 | born-0 | 1.3e-09 | addendum d/u 0.12 | release | – |
+| D0495 | light-quark loop | D0495 | X943a7fd494 | born-1 | 2.6e-09 | addendum d/u 0.12 | release-with-label | T |
+| D0383 | ghost loop | D0495 | X943a7fd494 | born-0 | 2.6e-09 | addendum d/u 0.12 | release-with-label | T |
+| D0881 | gluon loop | D0495 | X943a7fd494 | born-0 | 2.6e-09 | addendum d/u 0.12 | release-with-label | T |
+| D0501 | light-quark loop | D0501 | X943a7fd494 | born-1 | 2.6e-09 | addendum d/u 0.12 | release-with-label | T |
+| D0389 | ghost loop | D0501 | X943a7fd494 | born-0 | 2.5e-09 | addendum d/u 0.12 | release-with-label | T |
+| D0890 | gluon loop | D0501 | X943a7fd494 | born-0 | 2.5e-09 | addendum d/u 0.12 | release-with-label | T |
 | D0463 | light-quark loop | D0463 | Xa4b01b253d | born-1 | 8.5e-09 | d/u 0.12 | release-with-label | T |
 | D0343 | ghost loop | D0463 | Xa4b01b253d | born-0 | 3.7e-09 | d/u 0.12 | release | – |
 | D0820 | gluon loop | D0463 | Xa4b01b253d | born-0 | 1.1e-08 | d/u 0.12 | release-with-label | T |
-| D0465 | light-quark loop | D0465 | Xa4b01b253d | born-1 | 1.9e-09 | not sampled | release-with-label | S T |
-| D0345 | ghost loop | D0465 | Xa4b01b253d | born-0 | 1.4e-09 | not sampled | release-with-label | S T |
-| D0823 | gluon loop | D0465 | Xa4b01b253d | born-0 | 2.0e-09 | not sampled | release-with-label | S T |
-| D0469 | light-quark loop | D0469 | Xa4b01b253d | born-1 | 1.6e-09 | not sampled | release-with-label | S T |
-| D0353 | ghost loop | D0469 | Xa4b01b253d | born-0 | 1.2e-09 | not sampled | release-with-label | S T |
-| D0837 | gluon loop | D0469 | Xa4b01b253d | born-0 | 1.6e-09 | not sampled | release-with-label | S T |
-| D0475 | light-quark loop | D0475 | Xa4b01b253d | born-1 | 2.5e-09 | not sampled | release-with-label | S T |
-| D0359 | ghost loop | D0475 | Xa4b01b253d | born-0 | 1.7e-09 | not sampled | release-with-label | S T |
-| D0846 | gluon loop | D0475 | Xa4b01b253d | born-0 | 2.6e-09 | not sampled | release-with-label | S T |
+| D0465 | light-quark loop | D0465 | Xa4b01b253d | born-1 | 1.9e-09 | addendum d/u 0.12 | release-with-label | S T |
+| D0345 | ghost loop | D0465 | Xa4b01b253d | born-0 | 1.4e-09 | addendum d/u 0.12 | release-with-label | S T |
+| D0823 | gluon loop | D0465 | Xa4b01b253d | born-0 | 2.0e-09 | addendum d/u 0.12 | release-with-label | S T |
+| D0469 | light-quark loop | D0469 | Xa4b01b253d | born-1 | 1.6e-09 | addendum d/u 0.12 | release-with-label | S T |
+| D0353 | ghost loop | D0469 | Xa4b01b253d | born-0 | 1.2e-09 | addendum d/u 0.13 | release-with-label | S T |
+| D0837 | gluon loop | D0469 | Xa4b01b253d | born-0 | 1.6e-09 | addendum d/u 0.12 | release-with-label | S T |
+| D0475 | light-quark loop | D0475 | Xa4b01b253d | born-1 | 2.5e-09 | addendum d/u 0.12 | release-with-label | S T |
+| D0359 | ghost loop | D0475 | Xa4b01b253d | born-0 | 1.7e-09 | addendum d/u 0.12 | release-with-label | S T |
+| D0846 | gluon loop | D0475 | Xa4b01b253d | born-0 | 2.6e-09 | addendum d/u 0.12 | release-with-label | S T |
 | D0491 | light-quark loop | D0491 | Xa4b01b253d | born-1 | 2.2e-09 | d/u 0.12 | release-with-label | T |
 | D0371 | ghost loop | D0491 | Xa4b01b253d | born-0 | 1.6e-09 | d/u 0.12 | release-with-label | T |
 | D0862 | gluon loop | D0491 | Xa4b01b253d | born-0 | 2.3e-09 | d/u 0.12 | release-with-label | T |
-| D0493 | light-quark loop | D0493 | Xa4b01b253d | born-1 | 1.2e-09 | not sampled | release-with-label | S T |
-| D0373 | ghost loop | D0493 | Xa4b01b253d | born-0 | 9.5e-10 | not sampled | release-with-label | S T |
-| D0865 | gluon loop | D0493 | Xa4b01b253d | born-0 | 1.2e-09 | not sampled | release-with-label | S T |
+| D0493 | light-quark loop | D0493 | Xa4b01b253d | born-1 | 1.2e-09 | addendum d/u 0.12 | release-with-label | S T |
+| D0373 | ghost loop | D0493 | Xa4b01b253d | born-0 | 9.5e-10 | addendum d/u 0.12 | release-with-label | S T |
+| D0865 | gluon loop | D0493 | Xa4b01b253d | born-0 | 1.2e-09 | addendum d/u 0.12 | release-with-label | S T |
 | D0497 | light-quark loop | D0497 | Xa4b01b253d | born-1 | 3.3e-09 | d/u 0.12 | release-with-label | T |
 | D0381 | ghost loop | D0497 | Xa4b01b253d | born-0 | 2.2e-09 | d/u 0.12 | release-with-label | T |
 | D0879 | gluon loop | D0497 | Xa4b01b253d | born-0 | 3.6e-09 | d/u 0.12 | release-with-label | T |
-| D0503 | light-quark loop | D0503 | Xa4b01b253d | born-1 | 2.8e-09 | not sampled | release-with-label | S T |
-| D0387 | ghost loop | D0503 | Xa4b01b253d | born-0 | 1.9e-09 | not sampled | release-with-label | S A T |
-| D0888 | gluon loop | D0503 | Xa4b01b253d | born-0 | 3.0e-09 | not sampled | release-with-label | S T |
+| D0503 | light-quark loop | D0503 | Xa4b01b253d | born-1 | 2.8e-09 | addendum d/u 0.12 | release-with-label | S T |
+| D0387 | ghost loop | D0503 | Xa4b01b253d | born-0 | 1.9e-09 | addendum d/u 0.12 | release-with-label | S A T |
+| D0888 | gluon loop | D0503 | Xa4b01b253d | born-0 | 3.0e-09 | addendum d/u 0.12 | release-with-label | S T |

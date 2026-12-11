@@ -42,9 +42,18 @@ Checks:
                     quoted u (beyond 1e-8 relative), the largest ratio, how many of them route C sampled
   hygiene           no private path, account label or e-mail in any package file (gzip files decompressed)
   readme            every graph name and every required statement appears in README.md
+  review_addendum   review/addendum-20261211 (two later records of the same reviewer): every file has the sha256 in
+                    index.json; the extracts name the pinned full-record sha256s and the reviewer line; the
+                    supplement's 36 graphs are exactly the 36 graphs route C had not sampled, with cell, host,
+                    release decision and released u equal to graphs.json; every one agrees in sign and within the
+                    released u (d/u = d_max/u, max <= 0.13); the 15 single-route graphs are among them; counts,
+                    X943a7fd494 host coverage (8 of 8) and graph coverage (72 of 72) recomputed; the erratum's
+                    c5.events reconciliation (rotation about the beam axis, momenta to <= 1e-12 GeV, invariants
+                    unchanged, 1 TeV identical); no value or label changed
 Negative controls (in memory; each must make the named checks fail, and only for the stated reason):
   flip_sign_of_one_graph, perturb_one_chart_value_above_tolerance, mark_one_labelled_graph_released, alter_one_u,
-  make_one_x943_longitudinal_nonzero, alter_one_producer_byte
+  make_one_x943_longitudinal_nonzero, alter_one_producer_byte, alter_one_addendum_byte,
+  mark_one_supplement_graph_disagree
 """
 import argparse
 import copy
@@ -76,6 +85,10 @@ EG = 0.57721566490153286061
 X943 = "X943a7fd494"
 MT = {"archived": 173.3, "authors1tev": 175.0}   # GeV; the event files carry 173.3 and 175.00000000000017
 CELLS = {"gg-two_loop_born-0": 48, "gg-two_loop_born-1": 24}
+ADD = "review/addendum-20261211/"
+ADDENDUM_RECORDS = {"supplement": "0f6c85a71887b34abf230b958ca9fe41d6d64dca9e0c59808ca2e8beeff9868b",
+                    "erratum_1": "b948eeb3772cab27e9276925004d624ab661f1266d2274f0d043cd5185890cc4"}
+ADDENDUM_FILES = {"supplement": "supplement/extract.json", "erratum_1": "erratum-1/extract.json"}
 README_STATEMENTS = [
     REVIEWER, CHART_LABEL, "10 release", "62 release with label", "0 withheld", "A-reduced variations only", "21 graphs",
     "5.8×", "5.3×", "max d/u 0.89", "identically zero", "24 graphs", "Ward reduction", "unreduced", "2e-20",
@@ -83,6 +96,8 @@ README_STATEMENTS = [
     "no code is shared", "graph definitions", "public conventions", "bubble relation", "1.3e-3", "conservative",
     "single-route", "D0387", "a266842", BIN_SHA, "fe34df3", "src/two_loop/crossline", "gg_crossline", "redaction",
     "not_started", "verify.py", "pre-registered",
+    "0f6c85a7", "b948eeb3", "72 of 72", "8 of 8", "max d/u 0.13", "−179.865°", "4.9e-13 GeV", "beam axis",
+    "No value or label changes", "superseded",
 ]
 PRIV_RE = re.compile(rb"/shared/|/home/|/common/|/tmp/|~/|vhirschi|claude-account|native-campaign|checks/|"
                      rb"\b(CC|OO|JJ|QQ|LL|HH|MM|AA|EE|PP|FF|DD|Neon)\b|@(?!generated\b)[A-Za-z]")
@@ -557,6 +572,88 @@ def check_readme(ctx, out):
                      "measured": {"names_missing": miss, "statements_missing": missn}}
 
 
+# ============================================================================================ review addendum
+def check_review_addendum(ctx, out, override=None):
+    """override: {relative path under the addendum directory: bytes} (negative controls only)."""
+    bad = []
+    n = 0
+    ov = override or {}
+    get = lambda rel: ov.get(rel) or (HERE / ADD / rel).read_bytes()
+    idx = json.loads(get("index.json"))
+    for rel, h in idx["files_sha256"].items():
+        n += 1
+        if sha(get(rel)) != h:
+            bad.append(rel)
+    if sorted(idx["files_sha256"]) != sorted(ADDENDUM_FILES.values()):
+        bad.append("index file list")
+    ex = {k: json.loads(get(rel)) for k, rel in ADDENDUM_FILES.items()}
+    for k, h in ADDENDUM_RECORDS.items():
+        n += 1
+        e = ex[k]
+        if not (e["source_record"]["sha256"] == h == idx["records"][k]["sha256"] and e["reviewer_line"] == REVIEWER
+                and idx["reviewer_line"] == REVIEWER and e["record"]["reviewer"].startswith(REVIEWER)
+                and e["record"]["signature"]["signed_by"] == REVIEWER):
+            bad.append(f"{k} record pin")
+    sup, err = ex["supplement"]["record"], ex["erratum_1"]["record"]
+    if not (sup["subject"]["review_record"]["sha256"] == RECORDS["independent-review"]
+            == err["erratum_to"]["sha256"] == idx["corrects"]["sha256"]):
+        bad.append("corrected record")
+    # the supplement: per graph
+    rows = ctx.rows
+    unsampled = sorted(g for g, r in rows.items() if not r["sampled_by_route_c"])
+    pg = {p["graph"]: p for p in sup["per_graph"]}
+    if len(pg) != len(sup["per_graph"]) or sorted(pg) != unsampled or len(unsampled) != 36:
+        bad.append("supplement graph set")
+    dmax = 0.0
+    for g, p in sorted(pg.items()):
+        n += 1
+        r = rows.get(g)
+        d_u = p["d_max"] / p["u_released"] if r else math.inf
+        ok = (r is not None and p["cell"] == r["cell"] and p["host"] == r["host"] and p["released_as"] == r["release"]
+              and p["u_released"] == r["u_quoted"] and abs(d_u - p["d_over_u"]) <= 1e-12 * max(1.0, d_u)
+              and p["d_max"] <= p["u_released"] and p["verdict"] == "agree" and p["c2_verdict"] == "PASS"
+              and p["sign_ok"] is True and p["beyond_released_u"] is False)
+        if not ok:
+            bad.append(g)
+        dmax = max(dmax, d_u)
+    if dmax > 0.13:
+        bad.append("supplement max d/u")
+    single = sorted(g for g, r in rows.items() if any(l["kind"] == "single-route" for l in r["labels"]))
+    agree = sorted(g for g, p in pg.items() if p["verdict"] == "agree")
+    c36 = {"agree": len(agree), "disagree": len(pg) - len(agree), "not run": 36 - len(pg)}
+    c15 = {"agree": len(set(single) & set(agree)), "disagree": len(set(single) & (set(pg) - set(agree))),
+           "not run": len(set(single) - set(pg))}
+    if not (c36 == sup["counts_36"] == idx["records"]["supplement"]["counts_36"] == {"agree": 36, "disagree": 0, "not run": 0}
+            and c15 == sup["counts_15_single_route_S"] == idx["records"]["supplement"]["counts_15_single_route"]
+            == {"agree": 15, "disagree": 0, "not run": 0} and len(single) == 15):
+        bad.append("supplement counts")
+    x943 = {r["host"] for r in rows.values() if r["cross_family"] == X943}
+    x943_cov = {r["host"] for r in rows.values() if r["cross_family"] == X943 and (r["sampled_by_route_c"] or r["graph"] in agree)}
+    cover = sum(1 for g, r in rows.items() if r["sampled_by_route_c"] or g in agree)
+    if not (len(x943) == 8 and x943_cov == x943 and sup["X943a7fd494_hosts_now_recomputed"].startswith("8 of 8")
+            and cover == 72 and sup["coverage_after_supplement"].startswith("72 of 72")):
+        bad.append("supplement coverage")
+    # the erratum: c5.events
+    ev = err["evidence"]
+    a = ev["archived"]
+    n += 1
+    if not (-179.87 < a["azimuth_deg"] < -179.86 and a["max_abs_momentum_diff_GeV_as_recorded"] > 79
+            and a["max_abs_momentum_diff_GeV_after_rotation"] <= 1e-12 and a["all_pi_dot_pj_max_rel_diff"] <= 1e-15
+            and a["parity_odd_eps_p1_p2_pt_ptb_rel_diff"] <= 1e-13 and a["eps_sign_same"] is True
+            and a["masses_GeV"]["mt"] == [MT["archived"]] * 2 and a["masses_GeV"]["mh"][0] == a["masses_GeV"]["mh"][1]
+            and ev["authors1tev"]["max_abs_momentum_diff_GeV"] == 0.0 and ev["passed_same_event_up_to_azimuth"] is True
+            and err["erratum_to"]["entry"].startswith("c5.events")):
+        bad.append("erratum c5.events")
+    if not (idx["values_changed"] == 0 and idx["labels_changed"] == 0):
+        bad.append("values or labels changed")
+    out["review_addendum"] = {"pass": not bad, "compared": n, "measured": {
+        "failures": bad, "supplement_graphs": len(pg), "supplement_max_d_over_released_u": dmax,
+        "single_route_graphs_recomputed": c15["agree"], "x943_hosts_recomputed": f"{len(x943_cov)} of {len(x943)}",
+        "graphs_independently_recomputed": f"{cover} of {len(rows)}",
+        "erratum_azimuth_deg": a["azimuth_deg"], "erratum_momentum_diff_after_rotation_GeV": a["max_abs_momentum_diff_GeV_after_rotation"]}}
+    return bad
+
+
 # ============================================================================================ negative controls
 def controls(ctx):
     out = {}
@@ -623,6 +720,25 @@ def controls(ctx):
     bp = check_pins(ctx, {}, {rel: b[:-1] + bytes([b[-1] ^ 1])})
     out["alter_one_producer_byte"] = {"target": rel, "check_that_must_fail": "pins, for that file only", "failures": bp,
                                       "failed_for_stated_reason": bp == [rel]}
+    # 7 one byte of an addendum file changed
+    rel = "supplement/extract.json"
+    b = (HERE / ADD / rel).read_bytes()
+    ba = check_review_addendum(ctx, {}, {rel: b[:-1] + b" "})
+    out["alter_one_addendum_byte"] = {"target": ADD + rel, "change": "final newline -> space (the JSON still parses)",
+                                      "check_that_must_fail": "review_addendum, for that file only",
+                                      "failures": ba, "failed_for_stated_reason": ba == [rel]}
+    # 8 one supplement graph marked as disagreeing (index.json rehashed, so only the content can fail)
+    e = json.loads((HERE / ADD / rel).read_bytes())
+    g = e["record"]["per_graph"][0]["graph"]
+    e["record"]["per_graph"][0]["verdict"] = "disagree"
+    eb = (json.dumps(e, indent=1, ensure_ascii=False) + "\n").encode()
+    idx = json.loads((HERE / ADD / "index.json").read_bytes())
+    idx["files_sha256"][rel] = sha(eb)
+    ba = check_review_addendum(ctx, {}, {rel: eb, "index.json": json.dumps(idx).encode()})
+    out["mark_one_supplement_graph_disagree"] = {
+        "target": [ADD + rel, g], "change": "verdict agree -> disagree, index.json sha256 updated to match",
+        "check_that_must_fail": "review_addendum: that graph and the supplement counts (and the coverage it carries)",
+        "failures": ba, "failed_for_stated_reason": ba == [g, "supplement counts", "supplement coverage"]}
     return out
 
 
@@ -643,6 +759,7 @@ def run():
     check_c4_statement(ctx, out)
     check_hygiene(ctx, out)
     check_readme(ctx, out)
+    check_review_addendum(ctx, out)
     ctl = controls(ctx)
     return {"schema": "gg-crossline-bubbles-wp4/results/1",
             "package": "gg cross-line bubble insertions, WP4 (72 graphs)",
