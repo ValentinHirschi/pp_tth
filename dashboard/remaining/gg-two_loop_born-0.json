@@ -2,8 +2,8 @@
  "schema": "pp-tth-remaining-inventory-v1",
  "cell": "gg-two_loop_born-0",
  "as_of": {
-  "origin_main": "b8c7038e2e7c1f7655b815f2282ba04921f21fdb",
-  "utc": "2026-12-11T00:41:07Z"
+  "origin_main": "186423239ea41238d93ab6d978b9d688af6c07d1",
+  "utc": "2026-12-11T01:09:08Z"
  },
  "unit": "graphs",
  "unit_note": "One graph = one labelled directed route with a stable 32-hex id (fixed beam, top and flavour labels; both orientations of a closed fermion or ghost loop are separate graphs). Public text calls the same unit \"directed routes\" or \"directed IDs\". \"Representatives\" (SCOUTING.md 3,652) are symmetry-merged GammaLoop representatives over all n_l powers and are a different unit.",
@@ -775,7 +775,11 @@
      "scope": "archived 500 GeV and 1 TeV events, four configurations, raw and exp; NinjaRS, TIRust and COLLIER agree with one another to 6e-14 and with route A to about 1e-13 at the orders they reach; 84 graph-events: 48 released without a label and 36 with one; every central value from route A; at 1 TeV route B is a supplementary value only, for the six soft-word graphs (D0154, D0155, D0158, D0159, D0737, D0738) and the six bubble x soft-box graphs (D0313, D0314, D0697, D0698, D1805, D1806); not independently resolved: the figure-eight graphs D0906, D0911 and D0916, and D0092, D0093 and D0543 at 500 GeV"
     }
    ],
-   "in_flight": [],
+   "in_flight": [
+    {
+     "what": "Third stage of the one-loop products: production running under a reduced control protocol"
+    }
+   ],
    "remains": "202 graphs have no public graph-level value. 95 are complete: 53 with the release benchmarks/gg-pure-gauge-factorised53 and 42 with benchmarks/gg-nl0-one-loop-products-stage2 (10 Dec 2026), the 36 triangle x current graphs and the six bubble x soft-box graphs D0313, D0314, D0697, D0698, D1805 and D1806 that the first stage withheld. Stage-2 labels: 84 graph-events: 48 released without a label and 36 with one; every central value from route A; at 1 TeV route B is a supplementary value only, for the six soft-word graphs (D0154, D0155, D0158, D0159, D0737, D0738) and the six bubble x soft-box graphs (D0313, D0314, D0697, D0698, D1805, D1806); not independently resolved: the figure-eight graphs D0906, D0911 and D0916, and D0092, D0093 and D0543 at 500 GeV.",
    "needs": [
     "one-loop tensor integrals with massive top lines through the eps orders needed by the product (eps^2 of each factor against the other's double pole)",
@@ -1086,7 +1090,7 @@
      "commit": "f0f9d296f6596214219a7d1ff119c41ff0b36f4a",
      "path": "benchmarks/t1-family-born-values/README.md",
      "board_post": null,
-     "scope": "archived 500 GeV event, eps^-4 to eps^0, raw and exp measures, mu = m_t and mu^2 = 1 GeV^2; fitted binary64 numerators, so the uncertainty adds a master bound and a numerator fit-noise ESTIMATE and is not a bound; bare individual Feynman-gauge graph, not gauge invariant; the rows-64/65 master values depend on the repository transport (no independent master value)"
+     "scope": "archived 500 GeV event, eps^-4 to eps^0, raw and exp measures, mu = m_t and mu^2 = 1 GeV^2; fitted binary64 numerators, so the uncertainty adds a master bound and a numerator fit-noise ESTIMATE and is not a bound; bare individual Feynman-gauge graph, not gauge invariant; rows 64/65: the reduction-implied differential equation equals the published one in all 12,321 entries, rows and columns 64/65 included, and the transport reproduces the authors' benchmark values (README note at 1864232)"
     }
    ],
    "in_flight": [],
