@@ -2,8 +2,8 @@
  "schema": "pp-tth-remaining-inventory-v1",
  "cell": "gg-two_loop_born-0",
  "as_of": {
-  "origin_main": "f873d2c7b613c5dd299d4cb0ea888050f391fd68",
-  "utc": "2026-12-11T04:02:23Z"
+  "origin_main": "48498f75dba37712c945ad0e06c81f9d7341a606",
+  "utc": "2026-12-11T04:11:31Z"
  },
  "unit": "graphs",
  "unit_note": "One graph = one labelled directed route with a stable 32-hex id (fixed beam, top and flavour labels; both orientations of a closed fermion or ghost loop are separate graphs). Public text calls the same unit \"directed routes\" or \"directed IDs\". \"Representatives\" (SCOUTING.md 3,652) are symmetry-merged GammaLoop representatives over all n_l powers and are a different unit.",
@@ -784,10 +784,10 @@
    ],
    "in_flight": [
     {
-     "what": "Third stage of the one-loop products, A3 set (16 graphs): sign defect fixed (producer factor-reuse key); corrected values under independent review"
+     "what": "Third stage of the one-loop products, A3 set (16 graphs): sign defect fixed and independently confirmed; release in preparation"
     },
     {
-     "what": "Third stage of the one-loop products, B set (78 graphs): production in progress; graphs with the three-gluon [gtg] vertex paused until the A3 sign root cause is fixed; sign control required before release"
+     "what": "Third stage of the one-loop products, B set (78 graphs): sign root cause fixed (producer factor-reuse key); B1 (38 graphs) in production with the full orientation-independent sign control; B2/B3 (36 graphs with new box integrals) await a measured cost re-estimate; 4 graphs with a four-gluon vertex (D3630, D3634, D3651, D3658) excluded pending support in both routes"
     }
    ],
    "remains": "94 graphs have no public graph-level value: the 16 graphs of the third stage's A3 set (withheld after the independent review found an overall sign error on 8 of them) and the 78 of its B set. 203 are complete: 108 with benchmarks/gg-nl0-one-loop-products-stage3-batchA-A2 (11 Dec 2026; third stage, sets A and A2: 52 without a label and 56 with one; 30 of them were partial for some hours until an independent check covered their remaining one-loop factor), 53 with the release benchmarks/gg-pure-gauge-factorised53 and 42 with benchmarks/gg-nl0-one-loop-products-stage2 (10 Dec 2026), the 36 triangle x current graphs and the six bubble x soft-box graphs D0313, D0314, D0697, D0698, D1805 and D1806 that the first stage withheld. Stage-2 labels: 84 graph-events: 48 released without a label and 36 with one; every central value from route A; at 1 TeV route B is a supplementary value only, for the six soft-word graphs (D0154, D0155, D0158, D0159, D0737, D0738) and the six bubble x soft-box graphs (D0313, D0314, D0697, D0698, D1805, D1806); not independently resolved: the figure-eight graphs D0906, D0911 and D0916, and D0092, D0093 and D0543 at 500 GeV.",
@@ -1188,10 +1188,10 @@
    "count": 360,
    "status": "partial",
    "progress": {
-    "complete": 5,
+    "complete": 8,
     "partial": 0,
     "in_progress": 0,
-    "not_started": 355
+    "not_started": 352
    },
    "public": [
     {
@@ -1214,14 +1214,17 @@
      "path": "benchmarks/t1-family-born-values/README.md",
      "board_post": null,
      "scope": "archived 500 GeV event, eps^-4 to eps^0, raw and exp measures, mu = m_t and mu^2 = 1 GeV^2; exact Born-projected numerators; uncertainty: master error bound plus rounding bound; bare Feynman-gauge single graphs (not gauge invariant); V3 passed (run level); V3 reach C (chart-dependent master rows not exercised by V3; these masters rest on the published-DE anchor and the transport benchmarks): D0944; supersedes the earlier fitted values of D0944 (all within their old uncertainties)"
-    }
-   ],
-   "in_flight": [
+    },
     {
-     "what": "D0054, D0058 and D0542: T1-family values wait on new reduction tables for their rank-five words; independent review pending"
+     "what": "Bare Born interference of 3 T1-family graphs of this group (D0054, D0058 and D0542) with exact Born-projected numerators, held earlier for new reduction tables, with independent checks of the tables and of the assembly and a standard-library verifier",
+     "commit": "b028cdf731a8d4bb7e345ac8b797d9a92138f22d",
+     "path": "benchmarks/t1-family-born-values/README.md",
+     "board_post": null,
+     "scope": "archived 500 GeV event, eps^-4 to eps^0, raw and exp measures, mu = m_t and mu^2 = 1 GeV^2; exact Born-projected numerators; uncertainty: master error bound plus rounding bound; bare Feynman-gauge single graphs (not gauge invariant); V3 passed (run level); V3 reach not classified (rows 64/65 rest on the rotation check and the published-DE anchor); tables S127, S223 and S255 from the parametric-IBP rules lane, independently checked against own Laporta; numerators read as data by the assembly check, independent numerator regeneration in progress; real eps^-4 pole: D0542"
     }
    ],
-   "remains": "D0944 is complete (T1-family release benchmarks/t1-family-born-values, 11 Dec 2026, after an independent rotation check that also recomputed it from the exact numerators). Four more are complete with benchmarks/bubble-insertions-massive-boxes-stage1 (ghost-loop and gluon-loop partners of gg nₗ¹ light-quark bubble insertions on massive boxes, by the exact relation; gauge-dependent building blocks). The other 355 have no public graph-level value; the T1-family graphs D0054, D0058 and D0542 among them wait on new reduction tables, whose independent review is pending; 12 of them are graphs of the five-point soft families and pilots of the massive-box bubble insertions, whose second stage has not started production.",
+   "in_flight": [],
+   "remains": "D0944, D0054, D0058 and D0542 are complete (T1-family release benchmarks/t1-family-born-values, 11 Dec 2026, D0944 after an independent rotation check that also recomputed it from the exact numerators; the other three, held earlier for new reduction tables, after independent checks of those tables and of the assembly). Four more are complete with benchmarks/bubble-insertions-massive-boxes-stage1 (ghost-loop and gluon-loop partners of gg nₗ¹ light-quark bubble insertions on massive boxes, by the exact relation; gauge-dependent building blocks). The other 352 have no public graph-level value; 12 of them are graphs of the five-point soft families and pilots of the massive-box bubble insertions, whose second stage has not started production.",
    "needs": [
     "planar five-point two-loop families with massive internal and external lines",
     "IBP reduction and masters; for 116 of the 360 a public exact triangle identity proves that the eight-line sector needs no master (76 by the full triangle rule, 40 by the on-shell rule); their seven-line daughters still need reduction"
@@ -1281,10 +1284,17 @@
      "path": "benchmarks/t1-family-born-values/README.md",
      "commit": "6157e2be4427b41f5f278129c335d36c005b519b",
      "kind": "independent"
+    },
+    {
+     "what": "Independent checks (Claude Opus 5.5, independent account): the three rules-lane tables against the reviewer's own Laporta reduction (record t1-uncovered-words-23-independent, sha256 f9a3711d; partially independent: it shares the rule compiler and IBP generator, the elimination is its own), and rows 64/65 rotation and assembly with its own code (record t1-rows-64-65-rotation-independent-batch3, sha256 d9a677f7; numerators read as data; the producer's eps^0 values were seen before its pre-registration, disclosed) for D0054, D0058 and D0542; documented in the release README",
+     "path": "benchmarks/t1-family-born-values/README.md",
+     "commit": "b028cdf731a8d4bb7e345ac8b797d9a92138f22d",
+     "kind": "independent"
     }
    ],
    "caveats": [
-    "D0944 (exact-numerator T1 release of 11 Dec 2026): the reviewer did not regenerate their numerators per graph; it re-assembled them from the producer's exact numerators with its own code, and its own numerators for an 18-graph sample are identical in every coefficient. V3 tests chart-dependent master values through only two graphs, the protocol minimum."
+    "D0944 (exact-numerator T1 release of 11 Dec 2026): the reviewer did not regenerate their numerators per graph; it re-assembled them from the producer's exact numerators with its own code, and its own numerators for an 18-graph sample are identical in every coefficient. V3 tests chart-dependent master values through only two graphs, the protocol minimum.",
+    "D0054, D0058 and D0542 (T1-family release of 11 Dec 2026, the five graphs held for new tables): their numerators were read as data, not regenerated, by the assembly check; independent regeneration is in progress. The tables check shares the rule compiler and IBP generator with the producer's rules lane. V3 does not classify these graphs."
    ]
   },
   {
@@ -1535,10 +1545,10 @@
   },
   "overlaps": [],
   "status_totals": {
-   "complete": 896,
+   "complete": 899,
    "partial": 1,
    "in_progress": 0,
-   "not_started": 2416
+   "not_started": 2413
   }
  },
  "unreconciled": [
@@ -1559,7 +1569,7 @@
  ],
  "caveats": [
   "Status \"complete\" is per graph: a public value at the archived 500 GeV event with a publicly documented independent check (cited per family under independent_check). Most released subsets are gauge- and polarisation-reference dependent and are never physical subtotals. No amplitude total is formed or implied.",
-  "Of the 896 complete graphs, 704 carry computed public values (36 of them T1-family graphs with exact numerators and an independent review, four of them exactly zero; 203 of them products of two one-loop subgraphs; 144 of them gauge-dependent bubble insertions: 28 on massless hosts, four of which are zero only for the opposite-beam polarisation reference, and 116 on massive hosts); 126 are exact zeros (scaleless integrals), 50 are exact zeros because their colour tensor vanishes, and 16 are on-shell insertions on external legs, accounted for by the public two-loop gluon residue. These 192 are complete without a computed value of their own.",
+  "Of the 899 complete graphs, 707 carry computed public values (39 of them T1-family graphs with exact numerators and an independent review, four of them exactly zero; 203 of them products of two one-loop subgraphs; 144 of them gauge-dependent bubble insertions: 28 on massless hosts, four of which are zero only for the opposite-beam polarisation reference, and 116 on massive hosts); 126 are exact zeros (scaleless integrals), 50 are exact zeros because their colour tensor vanishes, and 16 are on-shell insertions on external legs, accounted for by the public two-loop gluon residue. These 192 are complete without a computed value of their own.",
   "The 28 Abelian open-top vertex graphs (class B) were released conditionally: 109 of 111 release checks pass, two strict precision targets and one second evaluation route are declared unmet, and the quoted uncertainty is an internal convergence estimate only; a second set of corrections is in progress. The 24 class-D graphs are released through eps^0. Both stay complete with the caveats listed on the closed-Higgs family.",
   "D0544 is partial through public sector projections; the running work on the main seven-line non-planar sector refines it (and the nₗ¹ light boxes) and does not start any other graph of this cell. The six T1-family graphs that were partial became complete with the exact-numerator release of 11 Dec 2026. 30 products of two one-loop subgraphs from the third-stage release of the same day were partial for some hours, until an independent check covered their remaining one-loop factor.",
   "The running gluon-channel calculation with the auxiliary-mass-flow method is one-loop and is not attributed to this cell.",

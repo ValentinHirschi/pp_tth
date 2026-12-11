@@ -1,5 +1,5 @@
 {
-  "revision": "f873d2c7b613c5dd299d4cb0ea888050f391fd68",
+  "revision": "48498f75dba37712c945ad0e06c81f9d7341a606",
   "schema": "pp-tth-family-pipeline-v1",
   "label": "States come only from public commits on origin/main: a stage is \"not started\" unless a public record says otherwise, \"partial\" when part of it is public and \"public\" when it is public for the whole family at the points stated. Work in flight is listed with the family and does not set a state.",
   "stages": [
@@ -3211,6 +3211,19 @@
               ],
               "board_post": null,
               "scope": "archived 500 GeV event (bank chart); tables with fresh-prime checks; the rank-five words of five graphs have no table yet"
+            },
+            {
+              "what": "Exact reduction rows for the 244 request words of the five graphs held for new tables (23 rank-five words from three rules-lane tables, independently checked against own Laporta)",
+              "commit": "b028cdf731a8d4bb7e345ac8b797d9a92138f22d",
+              "url": "https://github.com/ValentinHirschi/pp_tth/blob/b028cdf731a8d4bb7e345ac8b797d9a92138f22d/benchmarks/t1-family-born-values/fixtures/reduction-rows-ff5.json.gz",
+              "paths": [
+                {
+                  "path": "benchmarks/t1-family-born-values/fixtures/reduction-rows-ff5.json.gz",
+                  "url": "https://github.com/ValentinHirschi/pp_tth/blob/b028cdf731a8d4bb7e345ac8b797d9a92138f22d/benchmarks/t1-family-born-values/fixtures/reduction-rows-ff5.json.gz"
+                }
+              ],
+              "board_post": null,
+              "scope": "archived 500 GeV event (bank chart); the 21 graphs reached only in the direct chart have no tables here"
             }
           ]
         },
@@ -3253,8 +3266,8 @@
       },
       "graph_values": {
         "state": "partial",
-        "complete": 105,
-        "partial": 4
+        "complete": 110,
+        "partial": 2
       }
     },
     {
@@ -3357,7 +3370,7 @@
     }
   ],
   "as_of": {
-    "origin_main": "f873d2c7b613c5dd299d4cb0ea888050f391fd68",
-    "utc": "2026-12-11T04:02:23Z"
+    "origin_main": "48498f75dba37712c945ad0e06c81f9d7341a606",
+    "utc": "2026-12-11T04:11:31Z"
   }
 }

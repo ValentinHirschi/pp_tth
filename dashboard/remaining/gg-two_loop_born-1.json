@@ -2,8 +2,8 @@
  "schema": "pp-tth-remaining-inventory-v1",
  "cell": "gg-two_loop_born-1",
  "as_of": {
-  "origin_main": "6157e2be4427b41f5f278129c335d36c005b519b",
-  "utc": "2026-12-11T02:53:47Z"
+  "origin_main": "48498f75dba37712c945ad0e06c81f9d7341a606",
+  "utc": "2026-12-11T04:11:31Z"
  },
  "unit": "graphs",
  "total": {
@@ -1607,8 +1607,8 @@
    "count": 18,
    "status": "partial",
    "progress": {
-    "complete": 4,
-    "partial": 6,
+    "complete": 6,
+    "partial": 4,
     "in_progress": 0,
     "not_started": 8
    },
@@ -1683,17 +1683,21 @@
      "path": "benchmarks/t1-family-born-values/README.md",
      "board_post": null,
      "scope": "archived 500 GeV event, eps^-4 to eps^0, raw and exp measures, mu = m_t and mu^2 = 1 GeV^2; exact Born-projected numerators; uncertainty: master error bound plus rounding bound; bare Feynman-gauge single graphs (not gauge invariant); V3 passed (run level); V3 reach C (chart-dependent master rows not exercised by V3; these masters rest on the published-DE anchor and the transport benchmarks): D0941, D0942, D0946 and D0950; supersedes the earlier fitted values of D0941, D0942, D0946 and D0950 (all within their old uncertainties)"
+    },
+    {
+     "what": "Bare Born interference of 2 T1-family graphs of this group (D0934 and D0938) with exact Born-projected numerators, held earlier for new reduction tables, with independent checks of the tables and of the assembly and a standard-library verifier",
+     "commit": "b028cdf731a8d4bb7e345ac8b797d9a92138f22d",
+     "path": "benchmarks/t1-family-born-values/README.md",
+     "board_post": null,
+     "scope": "archived 500 GeV event, eps^-4 to eps^0, raw and exp measures, mu = m_t and mu^2 = 1 GeV^2; exact Born-projected numerators; uncertainty: master error bound plus rounding bound; bare Feynman-gauge single graphs (not gauge invariant); V3 passed (run level); V3 reach not classified (rows 64/65 rest on the rotation check and the published-DE anchor); tables S127, S223 and S255 from the parametric-IBP rules lane, independently checked against own Laporta; numerators read as data by the assembly check, independent numerator regeneration in progress; eps^-4 zero within the rounding bound"
     }
    ],
    "in_flight": [
     {
      "what": "Reduction tables at numerator rank four, in five kinematic invariants, for two five-line sectors (135 integrals each): reviewed privately; a public release is prepared but not pushed, pending a decision on where its data are hosted"
-    },
-    {
-     "what": "D0934 and D0938: T1-family values wait on new reduction tables for their rank-five words; independent review pending"
     }
    ],
-   "remains": "Six boxes: 10,672 integrals that are not scaleless, and every contribution of higher sectors produced by the reduction, for all other seven-line sectors (the main seven-line sector is public in all 36 directions). Of the 12 boxes with the Higgs outside the loop, four are public through the T1-family release (benchmarks/t1-family-born-values): all four are complete (D0942 since 10 Dec 2026; D0941, D0946 and D0950 with the exact-numerator release of 11 Dec 2026); the other eight have nothing public. The T1-family graphs D0934 and D0938 wait on new reduction tables, whose independent review is pending.",
+   "remains": "Six boxes: 10,672 integrals that are not scaleless, and every contribution of higher sectors produced by the reduction, for all other seven-line sectors (the main seven-line sector is public in all 36 directions). Of the 12 boxes with the Higgs outside the loop, four are public through the T1-family release (benchmarks/t1-family-born-values): all four are complete (D0942 since 10 Dec 2026; D0941, D0946 and D0950 with the exact-numerator release of 11 Dec 2026); the other eight have nothing public. The T1-family graphs D0934 and D0938 are complete with the release of the five graphs held for new tables (11 Dec 2026).",
    "needs": [
     "Full reduction of the three 8-line two-top families (the non-planar T1 family and two planar orientations), including the main seven-line sector and all other seven-line sectors",
     "Reduction and masters of 6 seven-line one-top families for the 12 Higgs-outside boxes",
@@ -1779,10 +1783,17 @@
      "path": "benchmarks/t1-family-born-values/README.md",
      "commit": "6157e2be4427b41f5f278129c335d36c005b519b",
      "kind": "independent"
+    },
+    {
+     "what": "Independent checks (Claude Opus 5.5, independent account): the three rules-lane tables against the reviewer's own Laporta reduction (record t1-uncovered-words-23-independent, sha256 f9a3711d; partially independent: it shares the rule compiler and IBP generator, the elimination is its own), and rows 64/65 rotation and assembly with its own code (record t1-rows-64-65-rotation-independent-batch3, sha256 d9a677f7; numerators read as data; the producer's eps^0 values were seen before its pre-registration, disclosed) for D0934 and D0938; documented in the release README",
+     "path": "benchmarks/t1-family-born-values/README.md",
+     "commit": "b028cdf731a8d4bb7e345ac8b797d9a92138f22d",
+     "kind": "independent"
     }
    ],
    "caveats": [
-    "D0941, D0942, D0946 and D0950 (exact-numerator T1 release of 11 Dec 2026): the reviewer did not regenerate their numerators per graph; it re-assembled them from the producer's exact numerators with its own code, and its own numerators for an 18-graph sample are identical in every coefficient. V3 tests chart-dependent master values through only two graphs, the protocol minimum."
+    "D0941, D0942, D0946 and D0950 (exact-numerator T1 release of 11 Dec 2026): the reviewer did not regenerate their numerators per graph; it re-assembled them from the producer's exact numerators with its own code, and its own numerators for an 18-graph sample are identical in every coefficient. V3 tests chart-dependent master values through only two graphs, the protocol minimum.",
+    "D0934 and D0938 (T1-family release of 11 Dec 2026, the five graphs held for new tables): their numerators were read as data, not regenerated, by the assembly check; independent regeneration is in progress. The tables check shares the rule compiler and IBP generator with the producer's rules lane. V3 does not classify these graphs."
    ]
   }
  ],
@@ -1792,8 +1803,8 @@
   "unclassified": 0,
   "overlaps": [],
   "status_totals": {
-   "complete": 283,
-   "partial": 10,
+   "complete": 285,
+   "partial": 8,
    "in_progress": 0,
    "not_started": 150
   },
@@ -1882,7 +1893,7 @@
   "Integral-family counts are distinct fixed-label denominator sets after loop-momentum relabelling (no crossings). Families recur across graph families, so per-family counts must not be summed: the 288 open graphs use 151 distinct sets.",
   "A graph is partial when a signed Born projection of part of it is public, or when its value is public without a documented independent check. Public scalar-reduction tests, master-bank witnesses, coverage maps and crossing embeddings (for example D1032, D0367, D0370, D0149, D0152, D0397, D0398, D0411, D0412, the eight-line three-top triangles and the A6-pinch graphs) leave a graph not started.",
   "Exact zeros: 30 complete graphs vanish identically in dimensional regularisation (exact_zero_items): 26 are inside the 101 release and D0839-D0842 are established from the graphs (two-loop massless insertion on an on-shell beam).",
-  "Statuses are per graph and describe the public state. The 72 massless graphs became complete with the public release benchmarks/gg-light-massless72, 26 light-bubble triangles with benchmarks/gg-light-bubble-three-point26 and the 6 three-gluon twins with benchmarks/qqbar-topside-three-gluon-six, all on 10 Dec 2026. The s-channel boxes D0431 and D0432, withheld from the light-bubble release, are partial since the massive-box release of 11 Dec 2026 (benchmarks/bubble-insertions-massive-boxes-stage1): their metric part is public with an independent blind evaluation, and their longitudinal and total parts are open. That release also made 14 light-quark bubble insertions on massive boxes complete. The T1-family release of 10 Dec 2026 (benchmarks/t1-family-born-values) made D0942 complete (recomputed independently from the exact numerators) and D0941, D0946 and D0950 partial; D0838, already complete as an exact zero in the opposite-beam reference, has a T1 value compatible with zero, and D0837 was withheld from that release. The exact-numerator T1 release of 11 Dec 2026 made D0941, D0946, D0950 and D0391 to D0396 complete and gave exact values for 21 graphs that were already complete (D0837 and D0838 exactly zero)."
+  "Statuses are per graph and describe the public state. The 72 massless graphs became complete with the public release benchmarks/gg-light-massless72, 26 light-bubble triangles with benchmarks/gg-light-bubble-three-point26 and the 6 three-gluon twins with benchmarks/qqbar-topside-three-gluon-six, all on 10 Dec 2026. The s-channel boxes D0431 and D0432, withheld from the light-bubble release, are partial since the massive-box release of 11 Dec 2026 (benchmarks/bubble-insertions-massive-boxes-stage1): their metric part is public with an independent blind evaluation, and their longitudinal and total parts are open. That release also made 14 light-quark bubble insertions on massive boxes complete. The T1-family release of 10 Dec 2026 (benchmarks/t1-family-born-values) made D0942 complete (recomputed independently from the exact numerators) and D0941, D0946 and D0950 partial; D0838, already complete as an exact zero in the opposite-beam reference, has a T1 value compatible with zero, and D0837 was withheld from that release. The exact-numerator T1 release of 11 Dec 2026 made D0941, D0946, D0950 and D0391 to D0396 complete and gave exact values for 21 graphs that were already complete (D0837 and D0838 exactly zero). The release of the five graphs held for new tables (11 Dec 2026) made D0934 and D0938 complete."
  ],
  "unit_note": "graphs (directed labelled representatives at one representative light flavour, d; multiply by 5 for the labelled five-flavour count)",
  "graph_references": [
