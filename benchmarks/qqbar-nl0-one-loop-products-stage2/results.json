@@ -1,0 +1,306 @@
+{
+ "checks": {
+  "central_and_uncertainty": {
+   "detail": {
+    "entries": 608,
+    "item3_entries_where_grid_check_dominates": 53,
+    "mismatched": []
+   },
+   "pass": true
+  },
+  "hygiene": {
+   "detail": {
+    "files_scanned": 37,
+    "hits": []
+   },
+   "pass": true
+  },
+  "independent_values": {
+   "detail": {
+    "graphs": {
+     "D118": {
+      "at": [
+       "archived",
+       "mu_mt|exp",
+       "-1",
+       "2Im",
+       5.904539500844855e-16
+      ],
+      "entries": 48,
+      "worst_over_G": 1.5745438668919612e-15,
+      "worst_over_preregistered_T": 0.014424255259616452,
+      "worst_over_u_plus_e_mine": 0.04302752157215466
+     },
+     "D122": {
+      "at": [
+       "archived",
+       "mu_mt|exp",
+       "0",
+       "2Re",
+       1.5053945727141443e-15
+      ],
+      "entries": 48,
+      "worst_over_G": 1.5053945727141443e-15,
+      "worst_over_preregistered_T": 0.013761245501655356,
+      "worst_over_u_plus_e_mine": 0.0396186368359987
+     },
+     "D202": {
+      "at": [
+       "archived",
+       "mu2_1|exp",
+       "-1",
+       "2Re",
+       1.289797997617592e-16
+      ],
+      "entries": 48,
+      "worst_over_G": 1.2466484379724166e-15,
+      "worst_over_preregistered_T": 0.012466484379724167,
+      "worst_over_u_plus_e_mine": 0.04242646591430268
+     },
+     "D205": {
+      "at": [
+       "archived",
+       "mu2_1|exp",
+       "-1",
+       "2Re",
+       1.409318739469089e-16
+      ],
+      "entries": 48,
+      "worst_over_G": 1.5972279047316342e-15,
+      "worst_over_preregistered_T": 0.01597227904731634,
+      "worst_over_u_plus_e_mine": 0.04655353334646815
+     },
+     "D206": {
+      "at": [
+       "archived",
+       "mu_mt|exp",
+       "-1",
+       "2Im",
+       1.5096866131295011e-09
+      ],
+      "entries": 32,
+      "worst_over_G": 3.567817593754319e-08,
+      "worst_over_preregistered_T": 0.2988771234197237,
+      "worst_over_u_plus_e_mine": 0.5612355369473055
+     },
+     "D337": {
+      "at": [
+       "archived",
+       "mu_mt|exp",
+       "0",
+       "2Im",
+       1.220237021761055e-10
+      ],
+      "entries": 32,
+      "worst_over_G": 8.644939755262756e-10,
+      "worst_over_preregistered_T": 0.4226899619600119,
+      "worst_over_u_plus_e_mine": 1.1983107062874734
+     },
+     "D462": {
+      "at": [
+       "authors",
+       "mu2_1|exp",
+       "0",
+       "2Re",
+       1.5315684030170612e-07
+      ],
+      "entries": 64,
+      "worst_over_G": 1.6315748136777314e-06,
+      "worst_over_preregistered_T": 0.029831187146982487,
+      "worst_over_u_plus_e_mine": 0.04887106799693574
+     },
+     "D705": {
+      "at": [
+       "authors",
+       "mu_mt|exp",
+       "-2",
+       "2Re",
+       2.054716916753783e-16
+      ],
+      "entries": 48,
+      "worst_over_G": 1.693801423550075e-14,
+      "worst_over_preregistered_T": 0.0066671794211294565,
+      "worst_over_u_plus_e_mine": 0.05435658352649894
+     },
+     "D725": {
+      "at": [
+       "authors",
+       "mu_mt|exp",
+       "-1",
+       "2Re",
+       4.466536197009825e-15
+      ],
+      "entries": 48,
+      "worst_over_G": 1.7178072810810694e-14,
+      "worst_over_preregistered_T": 0.04412952308918271,
+      "worst_over_u_plus_e_mine": 0.13015155709062867
+     }
+    },
+    "rule": "pass if |mine - central| <= T = max(3 u, 3 e_mine, 1e-13 G) per entry (the review's pre-registered rule, with the published u)"
+   },
+   "pass": true
+  },
+  "leading_order": {
+   "detail": {
+    "bad": [],
+    "graphs": 28,
+    "leading_orders": {
+     "-1": [
+      "D206",
+      "D209",
+      "D212",
+      "D337",
+      "D339",
+      "D382",
+      "D383",
+      "D384",
+      "D614",
+      "D616"
+     ],
+     "-2": [
+      "D118",
+      "D122",
+      "D202",
+      "D205",
+      "D318",
+      "D322",
+      "D352",
+      "D367",
+      "D631",
+      "D645",
+      "D652",
+      "D663",
+      "D690",
+      "D705",
+      "D709",
+      "D725"
+     ],
+     "-3": [
+      "D462",
+      "D463"
+     ]
+    },
+    "worst_u_over_leading_coefficient": 1.0540013582663839e-06
+   },
+   "pass": true
+  },
+  "manifest_and_pins": {
+   "detail": {
+    "files": 36,
+    "graph_source_pins_bad": [],
+    "mismatched": [],
+    "public_events_pin": true,
+    "repinned_current_files_pinned": true,
+    "unlisted": []
+   },
+   "pass": true
+  },
+  "poles_vs_first_stage": {
+   "detail": {
+    "bad": [],
+    "entries": 96,
+    "worst_ratio_to_u_here_plus_u_first_stage": 0.4967748916475535
+   },
+   "pass": true
+  },
+  "raw_exp_and_mu_relations": {
+   "detail": {
+    "allowance": "u(target) + transported u(source) + 1e-12 of the block maximum",
+    "bad": [],
+    "worst_ratio_to_allowance": {
+     "exp_vs_raw": 0.00019676936464556725,
+     "mu2_1_vs_mu_mt": 0.002808673616404588
+    }
+   },
+   "pass": true
+  },
+  "readme": {
+   "detail": {
+    "missing": []
+   },
+   "pass": true
+  },
+  "route_numbers_in_labels": {
+   "detail": {
+    "quoted": {
+     "D206/D382": "up to 2.5e-6 G at 1 TeV",
+     "item 1": "9.0e-12",
+     "item 2": "7.1e-9"
+    },
+    "worst_route_difference_over_block_max": {
+     "D206_D382": 2.0652158621969994e-06,
+     "item1_siblings_D339_D614_D616": 9.049104820105396e-12,
+     "item2_D209_D212_D383_D384": 7.07347141016278e-09
+    }
+   },
+   "pass": true
+  },
+  "schema": {
+   "detail": {
+    "blocks_complete": true,
+    "central_routes": true,
+    "graph_set_is_the_28": true,
+    "graphs": 28,
+    "labelled_20_with_review_label": true,
+    "missing_keys": [],
+    "stable_ids_match_table": true,
+    "unlabelled_8": true
+   },
+   "pass": true
+  },
+  "scope": {
+   "detail": {
+    "counts": true,
+    "item5_absent_from_values": true,
+    "item5_not_started": true,
+    "supplement_read_with_stage2": true
+   },
+   "pass": true
+  }
+ },
+ "mutations": {
+  "central_value_changed_1e-9": {
+   "check_that_must_fail": "central_and_uncertainty",
+   "failed_as_required": true
+  },
+  "dropped_leading_pole_D118": {
+   "check_that_must_fail": "leading_order",
+   "failed_as_required": true
+  },
+  "exp_measure_exp_gammaE_eps": {
+   "check_that_must_fail": "raw_exp_and_mu_relations",
+   "failed_as_required": true
+  },
+  "independent_value_D462_moved_10u": {
+   "check_that_must_fail": "independent_values",
+   "failed_as_required": true
+  },
+  "item3_grid_check_dropped": {
+   "check_that_must_fail": "central_and_uncertainty",
+   "failed_as_required": true
+  },
+  "item5_graph_dropped_from_not_started": {
+   "check_that_must_fail": "scope",
+   "failed_as_required": true
+  },
+  "route_B_as_central_D206": {
+   "check_that_must_fail": "central_and_uncertainty",
+   "failed_as_required": true
+  },
+  "stale_fig8t_pin": {
+   "check_that_must_fail": "manifest_and_pins",
+   "failed_as_required": true
+  },
+  "uncertainty_halved_D206_1TeV": {
+   "check_that_must_fail": "central_and_uncertainty",
+   "failed_as_required": true
+  }
+ },
+ "schema": "qqbar-nl0-one-loop-products-stage2/results/1",
+ "summary": {
+  "checks": 11,
+  "failed_as_required": 9,
+  "mutations": 9,
+  "passed": 11
+ }
+}

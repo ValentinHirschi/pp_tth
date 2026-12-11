@@ -1,0 +1,895 @@
+{
+ "sanitised_copy": "Copy of the independent review record (sha256 ec1d1963df8d1b2233ce59c5c69a0f594f367df2138c3da62d39417e3d9abe9d of the private original, content sha256 682801e0bd79eda1f06a66f23594070cda6548056e3deb6282f10fb6ddffb2c9). Removed: account labels, the review directory name and private directory paths. Every other field is verbatim.",
+ "schema": "pp-tth-private-milestone-v1",
+ "milestone": "qqbar-nl0-one-loop-products-stage2-independent",
+ "role": "independent review sub-agent; private, not released",
+ "reviewer": "Claude Opus 5.5, independent account (fresh context, separate account, single-model review acting as release gate)",
+ "written_utc": "2026-12-11T00:45:13Z",
+ "reviewed_records": {
+  "qqbar-nl0-one-loop-products-stage2.json": "73f14d456df6fade01663f6472fcb4da8384a32afb6e68cbffae89f0ddd3a2fd",
+  "qqbar-nl0-one-loop-products-stage2-D206-D382.json": "d82fc76648c844b09f238e50ee58392d8b34c0291d0deb135ad82803597b5907",
+  "soft-box-current-independent.json": "5580f73acba9c1404503073cb8e77757328b60fad1ab71c326c51d87d181e378"
+ },
+ "failed_or_unmet_first": [
+  "nothing FAILED; no criterion failed",
+  "unmet by the records (fix before release): no per-value central route or uncertainty for items 1-3 and D206/D382 (only D462/D463 have one)",
+  "unmet by the records: three sha256 pins in the stage-2 record no longer verify (fig8t 4a8c765a, m-currents 6a3d308b, soft-box record 43122c17); the files were rewritten in place and the old versions are gone. Quoted values were re-verified bit-identical by the reviewer; the pins themselves cannot be repaired",
+  "not covered by this review: item 5 (8 graphs, not claimed) and per-graph recomputation of 19 of the 28 claimed graphs (they rest on two producer routes plus the reviewer checks of siblings sharing their blocks)"
+ ],
+ "pre_registration": {
+  "file": "TOLERANCE.md",
+  "sha256": "43085b490db5cc1cd30f1d770bc573313287a7adbab326dc5ce825990366427b",
+  "registered_utc": "2026-12-10T22:33:12Z",
+  "rule": "T = max(3 u_prod, 3 e_mine, 1e-13 G); u_prod = |A - B| per entry (D462/D463: producer uncertainty_abs, reference = producer central route B); G = largest component in the block",
+  "deviation": "item 3 has no route A in the producer file: reference = route B, u_prod = |B - C| (the file names only B and C); no other deviation"
+ },
+ "verdicts": {
+  "C1_inventory": {
+   "verdict": "PASS-WITH-FIXES",
+   "numbers": {
+    "census_graphs": 106,
+    "released_38": 38,
+    "uv32": 32,
+    "D462_D463_poles_only_before": 2,
+    "not_reached_stage1": 34,
+    "claimed_stage2_plus_supplement": {
+     "item1": 4,
+     "item2": 10,
+     "item3": 12,
+     "not_reached_now_claimed": 26,
+     "D462_D463_completed_through_eps0": 2,
+     "total_claimed": 28
+    },
+    "item5_not_claimed": [
+     "D540",
+     "D544",
+     "D554",
+     "D561",
+     "D585",
+     "D589",
+     "D600",
+     "D604"
+    ],
+    "check": "26 + 8 = 34; every claimed graph is in the census; item 5 is listed as not started in the record"
+   },
+   "fix": "the stage-2 record still lists D206/D382 as not reached; the release manifest must take the inventory from stage-2 + the D206/D382 supplement together"
+  },
+  "C2_independent_values": {
+   "verdict": "PASS",
+   "graphs_recomputed": [
+    "D337 (item 1)",
+    "D118, D122, D202, D205 (item 2)",
+    "D705, D725 (item 3)",
+    "D206 (D206/D382)",
+    "D462 (D462/D463)"
+   ],
+   "events": "all nine graphs at 500 GeV (archived) and 1 TeV (authors); all four configurations (mu_mt/mu2_1 x raw/exp)",
+   "comparisons": {
+    "D118|archived": {
+     "reference": "producer route A (item 3: route B; second route C)",
+     "producer_file": "fig8-D118-D122.json",
+     "all_pass": true,
+     "worst_diff_over_T": 0.01671043241981618,
+     "worst_diff_vs_ref_over_G": 1.7074546223099505e-15,
+     "worst_diff_vs_second_route_over_G": 3.832955436295336e-14
+    },
+    "D118|authors": {
+     "reference": "producer route A (item 3: route B; second route C)",
+     "producer_file": "fig8-D118-D122.json",
+     "all_pass": true,
+     "worst_diff_over_T": 0.0034542205355580827,
+     "worst_diff_vs_ref_over_G": 3.454220535558083e-16,
+     "worst_diff_vs_second_route_over_G": 3.584993969458272e-14
+    },
+    "D122|archived": {
+     "reference": "producer route A (item 3: route B; second route C)",
+     "producer_file": "fig8-D118-D122.json",
+     "all_pass": true,
+     "worst_diff_over_T": 0.015109878399602646,
+     "worst_diff_vs_ref_over_G": 1.5109878399602646e-15,
+     "worst_diff_vs_second_route_over_G": 3.868609841188049e-14
+    },
+    "D122|authors": {
+     "reference": "producer route A (item 3: route B; second route C)",
+     "producer_file": "fig8-D118-D122.json",
+     "all_pass": true,
+     "worst_diff_over_T": 0.002870243744466456,
+     "worst_diff_vs_ref_over_G": 2.870243744466456e-16,
+     "worst_diff_vs_second_route_over_G": 3.5746900612268285e-14
+    },
+    "D202|archived": {
+     "reference": "producer route A (item 3: route B; second route C)",
+     "producer_file": "fig8t-tensor-coupled.json",
+     "all_pass": true,
+     "worst_diff_over_T": 0.014635325334085292,
+     "worst_diff_vs_ref_over_G": 1.4635325334085292e-15,
+     "worst_diff_vs_second_route_over_G": 1.911255708016475e-14
+    },
+    "D202|authors": {
+     "reference": "producer route A (item 3: route B; second route C)",
+     "producer_file": "fig8t-tensor-coupled.json",
+     "all_pass": true,
+     "worst_diff_over_T": 0.0020522301690308674,
+     "worst_diff_vs_ref_over_G": 2.0522301690308674e-16,
+     "worst_diff_vs_second_route_over_G": 1.7801349365585896e-14
+    },
+    "D205|archived": {
+     "reference": "producer route A (item 3: route B; second route C)",
+     "producer_file": "fig8t-tensor-coupled.json",
+     "all_pass": true,
+     "worst_diff_over_T": 0.019091684420092226,
+     "worst_diff_vs_ref_over_G": 1.9091684420092225e-15,
+     "worst_diff_vs_second_route_over_G": 1.9000694352737765e-14
+    },
+    "D205|authors": {
+     "reference": "producer route A (item 3: route B; second route C)",
+     "producer_file": "fig8t-tensor-coupled.json",
+     "all_pass": true,
+     "worst_diff_over_T": 0.0021526828083498414,
+     "worst_diff_vs_ref_over_G": 2.1526828083498416e-16,
+     "worst_diff_vs_second_route_over_G": 1.7950491040212303e-14
+    },
+    "D206|archived": {
+     "reference": "producer route A (item 3: route B; second route C)",
+     "producer_file": "fig8t-tensor-coupled.json",
+     "all_pass": true,
+     "worst_diff_over_T": 0.5001268536564148,
+     "worst_diff_vs_ref_over_G": 3.586453077448687e-08,
+     "worst_diff_vs_second_route_over_G": 1.7614195361925425e-07
+    },
+    "D206|authors": {
+     "reference": "producer route A (item 3: route B; second route C)",
+     "producer_file": "fig8t-tensor-coupled.json",
+     "all_pass": true,
+     "worst_diff_over_T": 0.0021267672170999672,
+     "worst_diff_vs_ref_over_G": 1.135387606440456e-09,
+     "worst_diff_vs_second_route_over_G": 2.5333709060074745e-06
+    },
+    "D337|archived": {
+     "reference": "producer route A (item 3: route B; second route C)",
+     "producer_file": "item1-products.json",
+     "all_pass": true,
+     "worst_diff_over_T": 0.4226899619600119,
+     "worst_diff_vs_ref_over_G": 2.1322116837510037e-10,
+     "worst_diff_vs_second_route_over_G": 2.231797682671546e-10
+    },
+    "D337|authors": {
+     "reference": "producer route A (item 3: route B; second route C)",
+     "producer_file": "item1-products.json",
+     "all_pass": true,
+     "worst_diff_over_T": 0.39449045100144686,
+     "worst_diff_vs_ref_over_G": 9.422105406755654e-10,
+     "worst_diff_vs_second_route_over_G": 9.35803739117457e-10
+    },
+    "D462|archived": {
+     "reference": "producer central (route B) with uncertainty_abs",
+     "all_pass": true,
+     "worst_diff_over_T": 0.008718592377776174,
+     "worst_diff_over_G": 1.0976030813839203e-08,
+     "worst_diff_over_producer_uncertainty": 0.12118550553338474
+    },
+    "D462|authors": {
+     "reference": "producer central (route B) with uncertainty_abs",
+     "all_pass": true,
+     "worst_diff_over_T": 0.029831187146982487,
+     "worst_diff_over_G": 1.6457102830066758e-06,
+     "worst_diff_over_producer_uncertainty": 0.13164934447982105
+    },
+    "D705|archived": {
+     "reference": "producer route A (item 3: route B; second route C)",
+     "producer_file": "item3-topline-products.json",
+     "all_pass": true,
+     "worst_diff_over_T": 0.3484848484848485,
+     "worst_diff_vs_ref_over_G": 5.422595824150786e-14,
+     "worst_diff_vs_second_route_over_G": 7.816218821332133e-15
+    },
+    "D705|authors": {
+     "reference": "producer route A (item 3: route B; second route C)",
+     "producer_file": "item3-topline-products.json",
+     "all_pass": true,
+     "worst_diff_over_T": 0.34820562560620755,
+     "worst_diff_vs_ref_over_G": 1.1760935650061213e-12,
+     "worst_diff_vs_second_route_over_G": 1.93484780582015e-14
+    },
+    "D725|archived": {
+     "reference": "producer route A (item 3: route B; second route C)",
+     "producer_file": "item3-topline-products.json",
+     "all_pass": true,
+     "worst_diff_over_T": 0.32934397163120566,
+     "worst_diff_vs_ref_over_G": 5.6154258028493665e-14,
+     "worst_diff_vs_second_route_over_G": 5.971413941680308e-15
+    },
+    "D725|authors": {
+     "reference": "producer route A (item 3: route B; second route C)",
+     "producer_file": "item3-topline-products.json",
+     "all_pass": true,
+     "worst_diff_over_T": 0.34368530020703936,
+     "worst_diff_vs_ref_over_G": 3.2939993038359546e-13,
+     "worst_diff_vs_second_route_over_G": 1.8497679279336626e-14
+    }
+   },
+   "reviewer_own_grid_error": {
+    "D337|archived": {
+     "grid_diff_abs_mu_mt_raw_by_order": {
+      "-2": 3.3328435736415163e-34,
+      "-1": 5.971425053091362e-20,
+      "0": 2.306603942538108e-16,
+      "1": 9.438260769436403e-12
+     },
+     "settings": [
+      500,
+      2.0,
+      700,
+      2.5
+     ]
+    },
+    "D337|authors": {
+     "grid_diff_abs_mu_mt_raw_by_order": {
+      "-2": 2.680239282767084e-36,
+      "-1": 2.510324583023834e-21,
+      "0": 2.8105150507381647e-17,
+      "1": 5.251076192930576e-13
+     },
+     "settings": [
+      500,
+      2.0,
+      700,
+      2.5
+     ]
+    },
+    "D206|archived": {
+     "grid_diff_abs_mu_mt_raw_by_order": {
+      "-1": 1.9643242667037746e-14,
+      "0": 1.030784696965974e-13
+     },
+     "settings": [
+      [
+       80.0,
+       2.0,
+       200.0,
+       800.0
+      ],
+      [
+       120.0,
+       2.0,
+       300.0,
+       1600.0
+      ]
+     ]
+    },
+    "D206|authors": {
+     "grid_diff_abs_mu_mt_raw_by_order": {
+      "-1": 3.920354165162079e-14,
+      "0": 1.8782072831842174e-13
+     },
+     "settings": [
+      [
+       80.0,
+       2.0,
+       200.0,
+       800.0
+      ],
+      [
+       120.0,
+       2.0,
+       300.0,
+       1600.0
+      ]
+     ]
+    },
+    "D462|archived": {
+     "grid_diff_abs_mu_mt_raw_by_order": {
+      "-3": 3.351959981735455e-21,
+      "-2": 1.0821183854249644e-14,
+      "-1": 5.63756363209047e-14,
+      "0": 1.4266360169215988e-13
+     },
+     "settings": [
+      [
+       30.0,
+       2.0,
+       200.0,
+       800.0
+      ],
+      [
+       45.0,
+       2.0,
+       300.0,
+       1600.0
+      ],
+      400
+     ]
+    },
+    "D462|authors": {
+     "grid_diff_abs_mu_mt_raw_by_order": {
+      "-3": 5.0143488487708594e-20,
+      "-2": 2.0077894516353322e-14,
+      "-1": 9.813644901873493e-14,
+      "0": 2.0169037989991001e-13
+     },
+     "settings": [
+      [
+       30.0,
+       2.0,
+       200.0,
+       800.0
+      ],
+      [
+       45.0,
+       2.0,
+       300.0,
+       1600.0
+      ],
+      400
+     ]
+    }
+   },
+   "routes": {
+    "D337": "own Feynman-parameter engine (D-dim Clifford algebra, contour deformation, two grids) for the vertex and T_H",
+    "D118/D122": "massless bubbles with linear numerators exact: B0(s) x V3(k = K/2); 4g vertex and colour numeric",
+    "D202/D205": "massless triangle by Feynman parameters in closed form (Delta = -s x0 x2, Dirichlet moments, exact in eps) x bubble",
+    "D705/D725": "self-energy insertions from exact A0/B0 (mpmath, all orders) on the Born top line",
+    "D206": "top box current by a Feynman-parameter integration-by-parts identity (dimension shift; faces done by a second IBP step) + exact light bubble; scalar-box validation vs oneloopmaster D0: 4e-13",
+    "D462": "light Abelian vertex exact (Dirichlet moments) x soft top box: subtraction [N(0)+l.dN(0)] D2/D2(0), analytic soft triangle (rho done analytically, complex y contour), subtracted box by two IBP steps, soft face factorised; soft pole vs closed form 1.2e-13"
+   },
+   "libraries": {
+    "used": "oneloopmaster (wheel, via with-symbolica): C0 vertex and D0 box validation of my engine at eps^0; olm_eps (oneloopmaster A0/B0 through eps^1): the B0 pieces of D705/D725/D118/D202 agree to <= 2.8e-16 through eps^1",
+    "not_used": "NinjaRS and TIRust: they stop at eps^0 and every product needs one-loop pieces at eps^1 or eps^2; COLLIER not used for the same reason (it does not reach eps^1 either)",
+    "olm_eps_comparison": [
+     {
+      "event": "archived",
+      "integral": "B0(p35;0,1)",
+      "p2": 3.2704656454219405,
+      "rel_diff_by_order": {
+       "-1": 1.1102230246251565e-16,
+       "0": 1.9034897485138833e-16,
+       "1": 1.9752530592820212e-16
+      },
+      "lib": {
+       "-1": [
+        1.0,
+        0.0
+       ],
+       "0": [
+        1.4307392771426628,
+        2.1809977432021994
+       ],
+       "1": [
+        -0.3132263343432919,
+        3.369559710096806
+       ]
+      }
+     },
+     {
+      "event": "archived",
+      "integral": "B0(p45;0,1)",
+      "p2": 3.4894617277979787,
+      "rel_diff_by_order": {
+       "-1": 1.1102230246251565e-16,
+       "0": 1.8978873162821803e-16,
+       "1": 1.7134222484190272e-16
+      },
+      "lib": {
+       "-1": [
+        1.0,
+        0.0
+       ],
+       "0": [
+        1.3493109093136677,
+        2.2412839817499415
+       ],
+       "1": [
+        -0.5355769234319282,
+        3.195206863505112
+       ]
+      }
+     },
+     {
+      "event": "archived",
+      "integral": "B0(s;0,0)",
+      "p2": 8.324207227476276,
+      "rel_diff_by_order": {
+       "-1": 7.247916357377298e-32,
+       "0": 4.414262449342983e-18,
+       "1": 1.6069146836532417e-16
+      },
+      "lib": {
+       "-1": [
+        1.0,
+        0.0
+       ],
+       "0": [
+        -0.11916780340126253,
+        3.141592653589793
+       ],
+       "1": [
+        -2.927701717860938,
+        -0.37437669570983917
+       ]
+      }
+     },
+     {
+      "event": "authors",
+      "integral": "B0(p35;0,1)",
+      "p2": 16.168009254807213,
+      "rel_diff_by_order": {
+       "-1": 1.1102230246251565e-16,
+       "0": 1.5266966428918065e-16,
+       "1": 7.234587969624655e-17
+      },
+      "lib": {
+       "-1": [
+        1.0,
+        0.0
+       ],
+       "0": [
+        -0.5510052924817036,
+        2.947283471545275
+       ],
+       "1": [
+        -2.3852517808927547,
+        -1.9314802917973153
+       ]
+      }
+     },
+     {
+      "event": "authors",
+      "integral": "B0(p45;0,1)",
+      "p2": 11.91280540764053,
+      "rel_diff_by_order": {
+       "-1": 1.1102230246251565e-16,
+       "0": 3.849464456883259e-17,
+       "1": 2.765415597027879e-16
+      },
+      "lib": {
+       "-1": [
+        1.0,
+        0.0
+       ],
+       "0": [
+        -0.18931775665976025,
+        2.877877051253599
+       ],
+       "1": [
+        -2.418994946075529,
+        -0.8698668562813746
+       ]
+      }
+     },
+     {
+      "event": "authors",
+      "integral": "B0(s;0,0)",
+      "p2": 32.65306122448974,
+      "rel_diff_by_order": {
+       "-1": 1.1102230246251565e-16,
+       "0": 0.0,
+       "1": 1.8257748667519653e-16
+      },
+      "lib": {
+       "-1": [
+        1.0,
+        0.0
+       ],
+       "0": [
+        -1.4859386101172443,
+        3.141592653589793
+       ],
+       "1": [
+        -1.8307954240260955,
+        -4.668213821229763
+       ]
+      }
+     }
+    ]
+   }
+  },
+  "C3_route_independence": {
+   "verdict": "PASS-WITH-FIXES",
+   "shared_blocks_against": [
+    "D462/D463: the factor F_A is common to routes A and B (closed form); independence for F comes only from this review (reviewer F agrees: the eps^-3 of D462 matches to 1e-15 rel)",
+    "item 3 route B is anchored to the stage-1 words produced by the same eps-circle family (stated by the producer); route C is independent",
+    "D206/D382 route A takes its top current from route C (mcurC.py + xint.py); xint.py is also item 3 route C: one integrator underlies the independent route of both items",
+    "D118/D122 values exist twice (fig8-D118-D122.json and fig8t-tensor-coupled.json), differing at <= 1.4e-15 G: two evaluations, not a second route"
+   ],
+   "ward_test": {
+    "production": 6.49e-17,
+    "controls": {
+     "opposite_sign": 0.089,
+     "twice": 0.0445,
+     "colour_channels_permuted": 0.0236,
+     "dropped": 0.0445
+    },
+    "normalisation_vs_textbook": "1 - 2e-16",
+    "exercises_production_code": "yes: s2_fig8t.py and s2_fig8.py route B import v4ward.V4; route A uses hand colour weights checked against explicit SU(3)",
+    "remark": "twice and dropped give identical residuals (the residual is linear in the V4 term), so there are three distinct negative controls, not four"
+   }
+  },
+  "C4_D206_D382_precision_1TeV": {
+   "verdict": "PASS-WITH-FIXES",
+   "numbers": {
+    "archived_eps0": {
+     "mine": [
+      -1.901971963731902e-05,
+      -2.3257218642229977e-06
+     ],
+     "routeA": [
+      -1.901971934454026e-05,
+      -2.325721201731829e-06
+     ],
+     "routeB": [
+      -1.9019718031867527e-05,
+      -2.325718514052475e-06
+     ],
+     "mine_minus_A_abs": 6.624911686436681e-13,
+     "mine_minus_B_abs": 3.3501705226372433e-12,
+     "A_minus_B_abs": 2.6876793539935752e-12
+    },
+    "authors_eps0": {
+     "mine": [
+      -7.43699006667907e-07,
+      -1.6660564116400575e-06
+     ],
+     "routeA": [
+      -7.436990064384308e-07,
+      -1.666056413216077e-06
+     ],
+     "routeB": [
+      -7.437022569450712e-07,
+      -1.6660569973978522e-06
+     ],
+     "mine_minus_A_abs": 1.5760195713309787e-15,
+     "mine_minus_B_abs": 3.2502771641460698e-12,
+     "A_minus_B_abs": 3.2505066404063158e-12
+    },
+    "authors_eps-1": {
+     "mine": [
+      -2.0309030915171505e-07,
+      2.596909852586171e-07
+     ],
+     "routeA": [
+      -2.030903089729308e-07,
+      2.596909852800856e-07
+     ],
+     "routeB": [
+      -2.0309049189858542e-07,
+      2.5969128070940423e-07
+     ],
+     "mine_minus_A_abs": 1.7878425002859004e-16,
+     "mine_minus_B_abs": 2.9545078713419994e-13,
+     "A_minus_B_abs": 2.9542931860769575e-13
+    },
+    "routeB_tmHmtb_N96_vs_N72_eps0": 2.6e-05,
+    "routeC_central_vs_check_eps0_1TeV": 1.5e-08,
+    "C_minus_B_current_eps0_1TeV": 3.5e-06
+   },
+   "finding": "at 1 TeV the reviewer value agrees with route A to 1.1e-9 G (mine - A = 1.6e-15 abs at eps^0) and differs from route B by 2.5e-6 G; route B carries the error, and its real size (about |A - B|) is well below its own N96-vs-N72 change (2.6e-5 at current level). |A - B| is therefore an honest, slightly tight, uncertainty for route B and a conservative one for route A. At 500 GeV mine - A = 3.6e-8 G, consistent with route C own check (4.3e-8 at current level) and larger than my own grid difference (5e-9 G): 500 GeV is near the t tbar threshold",
+   "fix": "state route A as central for D206/D382 with uncertainty max(|A - B|, route-C own check propagated); the record currently gives no central route"
+  },
+  "C5_regenerated_and_rewritten_files": {
+   "verdict": "PASS-WITH-FIXES",
+   "bit_identity_of_stage2_quotes_in_regenerated_files": {
+    "fig8t_sha256_now": "919fc85190bb5a9ce3db56c7a993fe424dc32b12a87ff115825bc4d72f29d297",
+    "mcur_sha256_now": "1959ed8131d8388c63209e0922ebfa8f25286aa021172f1b4068d4abb37bdde8",
+    "routeA_vs_routeB_worst_by_graph": {
+     "D118": [
+      4.279795286128725e-14,
+      4.279795286128725e-14,
+      true
+     ],
+     "D122": [
+      4.277132799460221e-14,
+      4.277132799460221e-14,
+      true
+     ],
+     "D202": [
+      2.164900425462822e-14,
+      2.164900425462822e-14,
+      true
+     ],
+     "D205": [
+      2.1374218626072395e-14,
+      2.1374218626072395e-14,
+      true
+     ],
+     "D209": [
+      7.073471421127908e-09,
+      7.073471421127908e-09,
+      true
+     ],
+     "D212": [
+      6.46138421331895e-09,
+      6.46138421331895e-09,
+      true
+     ],
+     "D383": [
+      6.834237269361761e-09,
+      6.834237269361761e-09,
+      true
+     ],
+     "D384": [
+      6.392009718743348e-09,
+      6.392009718743348e-09,
+      true
+     ]
+    },
+    "lead_guard": {
+     "found_in_file": true,
+     "mismatches": [],
+     "n_quoted_leaves": 96
+    },
+    "colour_hand_vs_explicit": {
+     "found_in_file": true,
+     "mismatches": [],
+     "n_quoted_leaves": 52
+    },
+    "top_m_current_routeC_vs_routeB": {
+     "found_in_file": true,
+     "mismatches": [],
+     "n_quoted_leaves": 16
+    },
+    "m_current_comparisons": {
+     "mismatches": [],
+     "quoted_keys": [
+      "archived|tH-m~mtb",
+      "archived|tm~H~mtb",
+      "archived|tm~m-Htb",
+      "authors1tev|tH-m~mtb",
+      "authors1tev|tm~H~mtb",
+      "authors1tev|tm~m-Htb"
+     ]
+    }
+   },
+   "soft_box_rewrite": {
+    "gg_release_copy_record_sha256": "cd12bf2b (copy in the gg products-2 directory)",
+    "gg_values_file_sha256": "bc4f7ea8 (unchanged)",
+    "differences_vs_current_record": 28,
+    "where": "only tensor-current coverage entries (tH-m~mtb, tm~H~mtb, tm~m-Htb), code hashes (mcompare.py, sbmilestone.py), written_utc, signature",
+    "words_values_used_by_d6c3a5b": "ta~G~H~atb and ta~H~G~atb: precision, checks and values-file pin unchanged",
+    "all_three_signatures_verify": true
+   },
+   "stale_pins": {
+    "stage2_record": {
+     "soft-box-current-independent.json": "43122c17 (no such version exists now; current 5580f73a)",
+     "fig8t-tensor-coupled.json": "4a8c765a (current 919fc851)",
+     "m-currents-compare.json": "6a3d308b (current 1959ed81)"
+    }
+   },
+   "fix": "pin the current files in the release manifest and record that the stage-2 quotes were re-verified bit-identical; regenerate into new file names, never in place"
+  },
+  "C6_conventions": {
+   "verdict": "PASS",
+   "numbers": {
+    "born_overlap_vs_public_fixture": "1e-15 at both events, D-independent",
+    "D074_vs_released_benchmark": "diff/u <= 6.5e-4 at both events (u = published uncertainty, about 1e-13 relative)",
+    "four_configuration_relations": "my configs are built from mu_mt|raw by exp(-2 eps ln m_t^2) and exp(2 gamma_E eps); they match the producer in all four configurations for every graph checked"
+   }
+  }
+ },
+ "ranked_findings": [
+  {
+   "rank": 1,
+   "severity": "blocks release as is",
+   "finding": "no per-value central route or uncertainty for items 1-3 and D206/D382",
+   "fix": "add per graph, event, scale, measure and order: central = route A (items 1 and 2, incl. D206/D382), route C (item 3); uncertainty = max(|A - B| (item 3: |B - C|), own grid check); label status two-route"
+  },
+  {
+   "rank": 2,
+   "severity": "blocks verification",
+   "finding": "stale sha256 pins in the stage-2 record (soft-box record 43122c17, fig8t 4a8c765a, m-currents 6a3d308b); files rewritten in place, old versions gone",
+   "fix": "release manifest pins 5580f73a, 919fc851, 1959ed81 and cites this review for the bit-identity of the quoted values; future regenerations go to new file names"
+  },
+  {
+   "rank": 3,
+   "severity": "label",
+   "finding": "D206/D382 central route unspecified; route B is the less accurate one at 1 TeV",
+   "fix": "central = route A, uncertainty max(|A - B|, route-C check)"
+  },
+  {
+   "rank": 4,
+   "severity": "documentation",
+   "finding": "F_A common to both D462/D463 routes; item 3 route B anchored; xint.py shared by item-3 route C and item-2 route A",
+   "fix": "state these in the README; cite this review for F_A"
+  },
+  {
+   "rank": 5,
+   "severity": "documentation",
+   "finding": "D118/D122 in two files, not bit-identical (<= 1.4e-15 G)",
+   "fix": "name fig8-D118-D122.json (quoted by stage 2) as canonical and build the fixtures only from it"
+  },
+  {
+   "rank": 6,
+   "severity": "minor",
+   "finding": "Ward controls twice and dropped are the same test",
+   "fix": "replace one with a distinct control (for example one Lorentz structure with the wrong sign), or report three controls"
+  },
+  {
+   "rank": 7,
+   "severity": "minor",
+   "finding": "stage-2 unmet list still names D206/D382 as not reached",
+   "fix": "take the inventory from stage 2 + supplement"
+  }
+ ],
+ "release_table": {
+  "D337": {
+   "decision": "release",
+   "basis": "two producer routes agree and the reviewer recomputed it independently at 500 GeV and 1 TeV within the pre-registered tolerance"
+  },
+  "D705": {
+   "decision": "release",
+   "basis": "two producer routes agree and the reviewer recomputed it independently at 500 GeV and 1 TeV within the pre-registered tolerance"
+  },
+  "D725": {
+   "decision": "release",
+   "basis": "two producer routes agree and the reviewer recomputed it independently at 500 GeV and 1 TeV within the pre-registered tolerance"
+  },
+  "D118": {
+   "decision": "release",
+   "basis": "two producer routes agree and the reviewer recomputed it independently at 500 GeV and 1 TeV within the pre-registered tolerance"
+  },
+  "D122": {
+   "decision": "release",
+   "basis": "two producer routes agree and the reviewer recomputed it independently at 500 GeV and 1 TeV within the pre-registered tolerance"
+  },
+  "D202": {
+   "decision": "release",
+   "basis": "two producer routes agree and the reviewer recomputed it independently at 500 GeV and 1 TeV within the pre-registered tolerance"
+  },
+  "D205": {
+   "decision": "release",
+   "basis": "two producer routes agree and the reviewer recomputed it independently at 500 GeV and 1 TeV within the pre-registered tolerance"
+  },
+  "D462": {
+   "decision": "release",
+   "basis": "two producer routes agree and the reviewer recomputed it independently at 500 GeV and 1 TeV within the pre-registered tolerance"
+  },
+  "D206": {
+   "decision": "release with label",
+   "label": "central = route A; uncertainty = |A - B| per order (conservative: reviewer value agrees with A to 1.1e-9 G at 1 TeV and 3.6e-8 G at 500 GeV; route B is off by up to 2.5e-6 G at 1 TeV)"
+  },
+  "D382": {
+   "decision": "release with label",
+   "label": "as D206 (same tm~H~mtb current, route C); not recomputed by the reviewer"
+  },
+  "D339": {
+   "decision": "release with label",
+   "label": "two-route (worst 9.0e-12); not recomputed by the reviewer (sibling D337 was)"
+  },
+  "D614": {
+   "decision": "release with label",
+   "label": "two-route (worst 9.0e-12); not recomputed by the reviewer (sibling D337 was)"
+  },
+  "D616": {
+   "decision": "release with label",
+   "label": "two-route (worst 9.0e-12); not recomputed by the reviewer (sibling D337 was)"
+  },
+  "D209": {
+   "decision": "release with label",
+   "label": "two-route (worst A-B 7.1e-9); not recomputed by the reviewer (D202/D205/D206 sharing the light m current, bubble and 4g vertex were); D383/D384 had the (m,m) colour table corrected after data (caught by the explicit-SU(3) check)"
+  },
+  "D212": {
+   "decision": "release with label",
+   "label": "two-route (worst A-B 7.1e-9); not recomputed by the reviewer (D202/D205/D206 sharing the light m current, bubble and 4g vertex were); D383/D384 had the (m,m) colour table corrected after data (caught by the explicit-SU(3) check)"
+  },
+  "D383": {
+   "decision": "release with label",
+   "label": "two-route (worst A-B 7.1e-9); not recomputed by the reviewer (D202/D205/D206 sharing the light m current, bubble and 4g vertex were); D383/D384 had the (m,m) colour table corrected after data (caught by the explicit-SU(3) check)"
+  },
+  "D384": {
+   "decision": "release with label",
+   "label": "two-route (worst A-B 7.1e-9); not recomputed by the reviewer (D202/D205/D206 sharing the light m current, bubble and 4g vertex were); D383/D384 had the (m,m) colour table corrected after data (caught by the explicit-SU(3) check)"
+  },
+  "D318": {
+   "decision": "release with label",
+   "label": "route C independent, route B anchored to the stage-1 words it reproduces (not independent of the anchor); not recomputed by the reviewer (D705/D725, SIG35/SIG45 blocks, were)"
+  },
+  "D322": {
+   "decision": "release with label",
+   "label": "route C independent, route B anchored to the stage-1 words it reproduces (not independent of the anchor); not recomputed by the reviewer (D705/D725, SIG35/SIG45 blocks, were)"
+  },
+  "D352": {
+   "decision": "release with label",
+   "label": "route C independent, route B anchored to the stage-1 words it reproduces (not independent of the anchor); not recomputed by the reviewer (D705/D725, SIG35/SIG45 blocks, were)"
+  },
+  "D367": {
+   "decision": "release with label",
+   "label": "route C independent, route B anchored to the stage-1 words it reproduces (not independent of the anchor); not recomputed by the reviewer (D705/D725, SIG35/SIG45 blocks, were)"
+  },
+  "D631": {
+   "decision": "release with label",
+   "label": "route C independent, route B anchored to the stage-1 words it reproduces (not independent of the anchor); not recomputed by the reviewer (D705/D725, SIG35/SIG45 blocks, were)"
+  },
+  "D645": {
+   "decision": "release with label",
+   "label": "route C independent, route B anchored to the stage-1 words it reproduces (not independent of the anchor); not recomputed by the reviewer (D705/D725, SIG35/SIG45 blocks, were)"
+  },
+  "D652": {
+   "decision": "release with label",
+   "label": "route C independent, route B anchored to the stage-1 words it reproduces (not independent of the anchor); not recomputed by the reviewer (D705/D725, SIG35/SIG45 blocks, were)"
+  },
+  "D663": {
+   "decision": "release with label",
+   "label": "route C independent, route B anchored to the stage-1 words it reproduces (not independent of the anchor); not recomputed by the reviewer (D705/D725, SIG35/SIG45 blocks, were)"
+  },
+  "D690": {
+   "decision": "release with label",
+   "label": "route C independent, route B anchored to the stage-1 words it reproduces (not independent of the anchor); not recomputed by the reviewer (D705/D725, SIG35/SIG45 blocks, were)"
+  },
+  "D709": {
+   "decision": "release with label",
+   "label": "route C independent, route B anchored to the stage-1 words it reproduces (not independent of the anchor); not recomputed by the reviewer (D705/D725, SIG35/SIG45 blocks, were)"
+  },
+  "D463": {
+   "decision": "release with label",
+   "label": "central route B with uncertainty_abs (eps^0 at 1 TeV included); not recomputed by the reviewer; the identical machinery for D462 was confirmed at both energies at <= 0.06 of the stated uncertainty"
+  }
+ },
+ "release_package_must_ship": {
+  "fixtures": "one JSON per graph: event (500 GeV, 1 TeV with m_t), scale (mu = m_t, mu^2 = 1), measure (raw, exp), order (lead..0), [2Re, 2Im] in GeV^-2, uncertainty_abs, central route, label from the release table; plus the kinematics fixture already public (d79d0b6)",
+  "verifier": "a script that checks the fixture hashes and schema, the leading order per graph, the raw/exp and mu relations among the four configurations, and the independent values for the nine reviewer-checked graphs within the stated uncertainties; runnable offline with numpy only",
+  "README": "conventions (HV, Feynman gauge, P&S rules, g_s = |y_t| = 1, observable 2 sum B^* G per graph, normalisation per loop), route descriptions, independence statement (shared blocks above), labels, item 5 excluded, eps^0 at 1 TeV for D462/D463 accepted (D462 reviewer-confirmed)",
+  "no_private_paths": "none of the reviewed outputs contain absolute /shared, /home, /common or user paths (scanned); the package must also drop the relative campaign paths ([private directory], worker directory names) used in the private records"
+ },
+ "overall_verdict": "PASS-WITH-FIXES: every recomputed value (9 graphs, both energies, all configurations) agrees within the pre-registered tolerance; release after fixes 1-3, with the labels in the release table",
+ "costs": {
+  "cpu_hours_rusage": 2.126,
+  "wall_hours_rusage": 1.8947,
+  "runs": 63,
+  "limit_cpu_hours": 6,
+  "threads": "RAYON/OMP/OPENBLAS/MKL/NUMEXPR = 4, taskset -c 200-203",
+  "not_rusage_measured": "small comparison scripts (cmp_s2.py, cmp_d462.py, c5_bitident.py) and one olm_eps call; each seconds",
+  "stopped_own_processes": "stopped own diagnostic PID 483397 (d462conv, superseded by box_ibp3)"
+ },
+ "constraints_observed": [
+  "writes only in [private directory] and this file (O_EXCL)",
+  "no checkout, pull, commit, deletion, post; producer records not amended",
+  "Symbolica only via with-symbolica after the present check; lock not taken",
+  "no cluster jobs; python -B"
+ ],
+ "code_sha256": {
+  "src/alg.py": "0c0aef4cbfe9a5adff0b4a26ec1afd8313efe4298585995d33e7eb2b036b7380",
+  "src/boxdiag.py": "6211ac47e1e6c142596af3a1d419b5c1489286eb94eb75c50fc753212d66b268",
+  "src/boxdiag2.py": "ecf69dd6d86e55a3e9fe6e398849d1cd110298b100a4a734611179bc6cb2cbe5",
+  "src/boxdiag3.py": "9f3db76aaf2e8284db0541fd4b0b6a90653f8b2d2297a840dc8d3af1574d0146",
+  "src/c5_bitident.py": "3e29a0179283f411a2052aeb435343e57b927258fe135f8f18ef592087f417f3",
+  "src/cmp_d462.py": "f4973766c3cfeb080961b42500abed43fbc95cde7111ca0f5a750ac936158368",
+  "src/cmp_pub.py": "eac18e129d8192c3505b82f2c40a7d21d19be3c17416d23e112ce3d2d2de375f",
+  "src/cmp_s2.py": "ad353d9ce65390c5d11309f16e2f3cf3dad32e521f722777829fed0786e5dcc3",
+  "src/coltest.py": "9b63b763bfd6e79ae35513acd7aa4180dea30c46d8fd4f7b72f2c6faeff51d3a",
+  "src/common.py": "eb210c6462018044243206f0dcec37853112053a7cb6f7183373a36872927260",
+  "src/conv_test.py": "8fc31484b152edc11784070e24ad22d860e6285863c5bb221af054b19c6d5aad",
+  "src/d074.py": "7a6ee8b916980b163363b6fe0d0182454e2af65b192ae31001aeb0a7107cba0e",
+  "src/d118.py": "083c49701012a316c9a2d5c62e2e1e183a37c13fb8673de61e61ad5d4deb5a94",
+  "src/d202.py": "a7e1bc39bd0edf959127ff7a8be6e3c8866ab44ca38b02fedb95390efaa78814",
+  "src/d206.py": "a8ea4da2bba7998140cd345abbc0272ca9a34c2041424d967334155d568329f7",
+  "src/d206scan.py": "28c7594ef232d2f861848dae9deef01faf0c066b3ec40c4985a631ced663ea04",
+  "src/d337.py": "002ca6df11e07bdbc45a7c11c71a86ac506d03cf096a791dab8032c286a681f8",
+  "src/d337mod.py": "924aade8b69691bce8bf1947e825b74a39017f0eacf8cf12ed99d918981d700c",
+  "src/d462.py": "7f3024b7f6ce550de1cad4e32a172ecfd64b0e0ea51e2aeb39d7d5ae1f46727a",
+  "src/d462conv.py": "3d6fc48405b48bfb2a8502d5211de01115861960a7dc20b3314c7171798b0efc",
+  "src/d462conv2.py": "751fe039116c786cde59dd587455b7724de35443750b3421be00a4266657128e",
+  "src/d462dbg.py": "9031c1aefcb1ed1fcf53db2f82b1cc2d4149d15a1ade09278a11c54edf18a298",
+  "src/d705.py": "f85e11cb0116fb07ed8fa77dfc87be98e113b2cec8972042feaeb5d819ab138d",
+  "src/engine.py": "bbe7f54b8015aa029715dfdb2e820d896c0030ac3b87634194e6acda58c209c0",
+  "src/hello.py": "e9a754b17fc39d87b0af3f40e5cb9016a3be16c623e1fa3e7db498f11f1f7710",
+  "src/ibp.py": "78827e45a9bffe0667586755f47b07b8fe4625e3f316f9b254a32c805127aa68",
+  "src/kin.py": "38b7f837f1841458aa325ffcb8bc7e03001b6ae84ba304967dc8edc68f8e3845",
+  "src/lam_scan.py": "baf42644d485adefc595023474545d360b8dd0be61cf16d667fb39bf9de79d5a",
+  "src/lam_scan2.py": "6a5676016b1be9217ab006a4e14da22f7975af6f8a91bd818dd1a992fbaab6d8",
+  "src/lam_scan3.py": "82fac1b4968d0cf4caf6271192074510ff110a937dad959281e1793d582c1a31",
+  "src/n_scan.py": "b4f6622ac3df6cf8e1e5b2ade392348a1a12dedf011960c2e9737b8571cc25d1",
+  "src/olm_ref.py": "97fe8d073a4790338e23a5860e9ff136e84815e5a18f8038016a567a9d5f5d22",
+  "src/olmeps_cmp.py": "7509c67380ae0905b1247adea5993570632094e122438ca0b0e40ec432ef1810",
+  "src/p_scan.py": "6358a000370b161c5be783e62725d215a2a47062008adbb0f393ce17d32cc6d8",
+  "src/rusage.py": "2f2289a8c64945418581cc492810b9dd1e06bd06d0baa6827316b7557a0da5f6",
+  "src/test_engine.py": "938c7e28f4198b952a4bf4ac393286348ad5971459f75964b4a65d28d943d4b3",
+  "src/th.py": "180faea74c934ec1bcd2a523fb4e60ed9aa45773b56d95204b4b0b3e2e448b3c",
+  "src/v3.py": "1ba1d7d858d85c113404b479f99903743352ce9c3e9af2ae912fa1d0719b449b",
+  "src/write_record.py": "12a950a1c75be232b055e787f32a479e7a4928d0b098614da9b69f19e9a9f634",
+  "src/ycontour.py": "540fc27d88daace89ff1b53ff358c72ddcae22a7d7afc397fb5fdbc4eef2e797",
+  "run.sh": "2afb24a94f790e368852ed07bd6472c6abb960adcf1dbd6fea74368030226170"
+ },
+ "signature": {
+  "method": "sha256 of this JSON serialized with indent=1 before this field was added",
+  "content_sha256": "682801e0bd79eda1f06a66f23594070cda6548056e3deb6282f10fb6ddffb2c9"
+ }
+}
