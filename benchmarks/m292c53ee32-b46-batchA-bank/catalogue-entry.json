@@ -1,0 +1,36 @@
+{
+ "schema": "pp-tth/m292c53ee32-b46-batchA-bank/catalogue-entry/v1",
+ "note": "Source rows in the schema of dashboard/catalogue.json 'sources' for the dashboard steward to add. Every path is a FILE (dashboard generation accepts blobs only; no directory entries). 'revision' is the release commit (recorded in the release receipt, since a file cannot name its own commit). Not applied to dashboard/ by the release steward.",
+ "sources": [
+  {
+   "id": "m292c53ee32-b46-batchA-bank-readme",
+   "title": "M292c53ee32 (b46) batch A, public bank: 94 graphs keyed by (stable_id, cell) in gg-two_loop_born-0, qqbar-two_loop_born-0 · README: GAUGE-DEPENDENT SUBSET, archived 500 GeV, 92 release and 2 exact zeros released with label after an independent review",
+   "path": "benchmarks/m292c53ee32-b46-batchA-bank/README.md",
+   "revision": null
+  },
+  {
+   "id": "m292c53ee32-b46-batchA-bank-release-table",
+   "title": "M292c53ee32 (b46) batch A, public bank · release table: per (stable_id, cell) decision, review labels, notes and dashboard move",
+   "path": "benchmarks/m292c53ee32-b46-batchA-bank/fixtures/release-table.json",
+   "revision": null
+  },
+  {
+   "id": "m292c53ee32-b46-batchA-bank-identity",
+   "title": "M292c53ee32 (b46) batch A, public bank · identity: (stable_id, cell), dashboard snapshot, display-name clashes, generator names",
+   "path": "benchmarks/m292c53ee32-b46-batchA-bank/fixtures/identity.json",
+   "revision": null
+  },
+  {
+   "id": "m292c53ee32-b46-batchA-bank-results",
+   "title": "M292c53ee32 (b46) batch A, public bank · verifier record: checks and negative controls",
+   "path": "benchmarks/m292c53ee32-b46-batchA-bank/results.json",
+   "revision": null
+  },
+  {
+   "id": "m292c53ee32-b46-batchA-bank-verify",
+   "title": "M292c53ee32 (b46) batch A, public bank · standard-library verifier (exact rebuild against the public bank, exact-zero cancellation)",
+   "path": "benchmarks/m292c53ee32-b46-batchA-bank/verify.py",
+   "revision": null
+  }
+ ]
+}

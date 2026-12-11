@@ -1,0 +1,135 @@
+{
+ "schema": "independent-review-prereg-v1",
+ "milestone": "m292c53ee32-b46-batchA-bank-independent-prereg",
+ "reviewer": {
+  "account": "reviewer",
+  "model": "claude-opus-5-5",
+  "role": "fresh-context independent reviewer (not the producer; not the batch-B (another account) or batch-C (another account) reviewer)"
+ },
+ "written_utc": "2026-12-11T14:20:19Z",
+ "subject": {
+  "record": "milestones/m292c53ee32-b46-batchA-bank.json",
+  "sha256": "3daf6899fd59de0547cbbea28044e4090fab1d780d442e7a2fd67f5c99efd8eb",
+  "producer_prereg": {
+   "file": "milestones/m292c53ee32-b46-batchA-bank-prereg.json",
+   "sha256": "7e7abf89d99c24417297030ae06cf5bfbba6a8bcae19475fb25f6fc31789139a"
+  },
+  "quota_receipt": {
+   "file": "<quota receipt>",
+   "sha256": "1f940e40dbc4ad546608c764c7ee6858cccbe04cabe6240d5ad2afa9a295bdbd"
+  },
+  "precedent_read_for_conventions_only": {
+   "milestones/m292c53ee32-b46-batchB-independent.json": "f915cbec7bd405d49622cb82b3799aac18daf97cfacee040b5a5a96756892386",
+   "milestones/m292c53ee32-b46-batchC-independent-prereg.json": "d5c841a30f039c7d38529af872b97da8536e6f4ea47e98d388097d4663dd388d"
+  }
+ },
+ "seen_before_writing": [
+  "subject record: key structure, failed_or_unmet_first (incl. the D1649/D1651 exact-zero claim: 6 words, single row sector 35 = T1[4] at bank, C_r = 0 at eps 1/7, 3/11, 5/13), counts, gates booleans, P1/P2 reduction summaries (targets 1262, primes, mismatches), P7 summary (25 primes near 2^62, c1 family summaries), costs, language split; values_table: only the key layout of the first entry (D0005) with its values field hidden; NO value or uncertainty of any graph was printed",
+  "producer outputs as metadata/format only: out/exact-Abank/graphs.json key layout of D0005 (incl. a truncated first request coefficient string, format inspection), summary.json key list and its prime list; out/targets/laporta-Abank-m292_heavy.json key layout and source string; out/rules/recon-Abank-bank-m292_heavy.json key layout and its first target entry (format inspection); out/rotation/v2/basis-bank-m292_heavy.json row_map (labels, roots, momentum maps) and the literal rows of T1[4], T1[20], T1[12]",
+  "public data at P HEAD ad7d3ec: bank-archived.json.gz chart, convention string and the T1[1], T1[4], T1[20] bank weights (used to hand-check the T1[4] literal normalisation against the analytic massless sunrise: weight 0 = -1/2, weight 1 = gamma_E + ln s - i pi; both agree)",
+  "precedent tooling read for library API conventions only (not reused): batch-C reviewer's numerator example, prep_laporta.py, table_check.py, ll_contract.py and family.rs patch; batch-B reviewer record"
+ ],
+ "budget": {
+  "cpu_h_cap": 8.0,
+  "stop_at_cpu_h": 7.5,
+  "accounting": "GNU time rusage of every job appended to logs/ledger.txt (builds included); Python verifiers timed separately and added",
+  "cores": "taskset -c 0-7 for every job",
+  "cluster": "none, 0 CHF",
+  "cargo": "CARGO_TARGET_DIR=<private path>,red}; CARGO_BUILD_BUILD_DIR untouched, no --build-dir"
+ },
+ "code": {
+  "source": "git archive of P HEAD ad7d3ec1bf987471d789acc4d514a256d5fe7ae9 into <review directory>/src (P untouched, no build in P)",
+  "patch": "src/src/exact/family.rs: two (plus two auxiliary) M292 Chart variants typed by me from the stage-1 family line list; heavy = pt<->ptbar, beam = p1<->p2 on every line",
+  "numerators": "src/examples/b46a_reviewer_numerators.rs (mine): library exact::family::graph_table over Fp2 at my primes; also map mode (embedding/chart map) and a HighPrecision binary64 Feynman-rule spot check",
+  "laporta": "my build of reduction/examples/sector220_rank5_table at HEAD, mode dump, my primes and eps",
+  "contraction": "src/examples/b46a_reviewer_contract.rs (mine, Rust, rug Rational + MPFR Float 512 bit): exact complex Laurent coefficients C_r[o], my own parser/evaluator of anc/roots.m, bank masters from HEAD bank-archived.json.gz",
+  "python": "verification/comparison/orchestration/records only, no value-producing Python",
+  "producer_binaries": "never built or run; producer's reduction tables and exact numerators are read only as the objects under test, and are used in my contraction only after they pass N and T below (disclosed)"
+ },
+ "primes": {
+  "numerators_Fp2": {
+   "N1": 2017612633061982179,
+   "N2": 2017612633061982107,
+   "N3": 2017612633061981999,
+   "reserve": 2017612633061981819,
+   "rule": "first primes = 11 mod 12 below 7*2^58"
+  },
+  "laporta": {
+   "L1": 1729382256910270433,
+   "L2": 1729382256910270363,
+   "rule": "first primes below 3*2^59",
+   "eps_residues": [
+    141421356237309,
+    173205080756887,
+    223606797749978
+   ]
+  },
+  "disjointness": "asserted in code against the producer's 25 P7 primes (near 2^62), the producer's P1/P2 primes (2^61-1 and every prime listed in recon-Abank-*.json), batch-B reviewer primes (near 2^62 and 2^60-93/-107) and batch-C reviewer primes (below 3*2^60 and 5*2^59)"
+ },
+ "standard_statement": "Exact verification standard (as in batch-B review f915cbec): the producer's exact numerators are verified by fresh-prime modular evaluation (>= 2 disjoint primes for every graph, word-set equality, every word x eps power), not re-lifted from scratch (that would cost > 10 CPU-h); the reduction tables are verified against my own Laporta dump at disjoint primes and eps.",
+ "checks": {
+  "A_inventory": {
+   "what": "94 (stable_id, cell, display_name, chart) from the record vs: my regeneration of both cells at HEAD (same name for the id), my first-chart-wins embedding over the M292 crossings in the order heavy, beam, id, beam_heavy equals the listed chart, my GraphMap powers and native_in_t1 equal the producer's exact-Abank graphs.json entries, counts 37/21/23/13; disjoint from batch B (23) and batch C (96) by (stable_id, cell); display-name clashes listed; dashboard/remaining status at HEAD",
+   "pass": "all 94 identities equal, 0 overlap, chart map equal for every graph"
+  },
+  "N_numerators": {
+   "what": "all 94 graphs in their listed chart at N1 and N2; N3 for all 94 if the projected total stays <= 6.5 CPU-h after N1, N2, builds and Laporta, else N3 for D1649, D1651 and >= 2 graphs per cell/chart (then listed as partial in failed_or_unmet_first, not release-blocking)",
+   "compare": "word set and every word x eps power (complex residues) of my graph_table vs the producer's exact numerators (requests a = n - w) reduced mod the same prime",
+   "pass": "identical word sets and 0 mismatches at every prime run",
+   "ward": "Born Ward identity gg_ward at every prime: nonzero = 0, physical-polarization amplitudes nonzero > 0",
+   "binary64": "per graph, 2 random rational rho points: library HighPrecision-ring network value vs the producer's exact numerator polynomial evaluated exactly; pass: relative difference <= 1e-10 of the larger magnitude (or absolute <= 1e-25 if both vanish); if the library ring does not support this, reported UNMET (not release-blocking: the modular check is exact)",
+   "controls": {
+    "wrong_chart": "every graph also sampled at N1 with the other chart's ChartData (heavy <-> beam) when it embeds there, otherwise reported; must mismatch the producer (or fail to embed)",
+    "flipped_sign": "my table negated: mismatch on every nonzero word",
+    "dropped_word": "my table with one word (first in order) removed: word-set mismatch detected",
+    "shifted_eps": "producer numerator eps coefficients shifted by one power: mismatches > 0"
+   }
+  },
+  "T_tables": {
+   "what": "my Laporta dump, both charts, 2 primes x 3 eps (6 points per chart), in the producer's literal 46-row bases for the producer's 1262 targets per chart (manifest taken as data after pre-checks: source lines == my M292 chart lines, gram == archived event at HEAD, basis == basis manifest)",
+   "pass": "every (target, row) cell of the producer's exact recon-Abank-bank table reduced mod p at eps equals my dump: 0 mismatches over 1262x46 cells x 6 points per chart; all my numerator request words are among the targets",
+   "negative_controls": {
+    "eps_plus_1": "mismatches > 0",
+    "perturbed_entry": "one cell +1 on its eps^0 numerator coefficient: only that cell mismatches",
+    "swapped_rows": "two rows swapped: mismatches > 0"
+   }
+  },
+  "P5_rotation_literal_rows": {
+   "what": "for every labelled row of both basis manifests (heavy, beam): (L1) the recorded loop-momentum map sends the chart's M292 sector lines onto the T1 at bank lines (T1 with pt<->ptbar, P HEAD PaperFamily::PentaBox) of the mapped line numbers, exactly up to sign, masses equal; (L2) the literal row equals the anc/T1/basis.m Insertion of that T1 row: exact Fraction evaluation at >= 3 random rational points (eps, z_j) of eps^a/den(eps) sum_t poly_t(eps) prod z^-w (relabelled by the line map) vs Insertion(ep, z, kinematics at the bank chart of HEAD bank-archived.json.gz, root symbol treated per the row_map root). Rows whose literal terms need ISP expansion: checked if mechanically possible, else listed",
+   "pass": "L1 and L2 pass for every row with a nonzero coefficient for some A-bank graph; any other row failing is reported (blocking only if used)",
+   "controls": "wrong line map (two mapped lines swapped) and eps-normalisation shifted by one power must fail L1/L2"
+  },
+  "Z_exact_zero": {
+   "what": "D1649 and D1651 (gg-two_loop_born-0, m292_heavy): my mod-p numerators (N1, N2, N3) nonzero with 6 words equal to the producer's; C_r(eps) = sum_w N_w T_wr = 0 for every row at all my Laporta (prime, eps) points using MY dump values (numerators mod the Laporta prime from the producer's exact numerators, verified by N); and exactly with the producer's exact tables at eps in {1/7, 3/11, 5/13, 2/17, 7/19, 11/23} in Fractions; my contraction returns 0 with u = 0",
+   "controls": "dropping one word, or flipping the sign of one word, must give C_r != 0 at every point"
+  },
+  "V_values": {
+   "what": "my Rust contraction of all 94 graphs x 4 variants (raw/exp x mu=m_t / mu^2=1 GeV^2) x eps^-4..eps^0 x (value, second), from the producer's exact numerators and exact tables after N and T pass, the HEAD bank and anc/roots.m",
+   "pass": "|mine - producer| <= u_mine + u_producer for every entry; |u_mine - u_producer| <= 1e-3 u_producer + 1e-60 (print rounding); complete flags equal; every Laurent order below eps^-4 has |S_n| <= my bound; exact zeros: both exactly 0",
+   "controls": {
+    "flipped_sign": "negated numerators: every order with |value| > u moves beyond u",
+    "dropped_word": "per graph, the word with the largest |C| contribution dropped: >= 1 entry moves beyond u (or C unchanged reported)",
+    "shifted_eps": "table read at eps-shifted Laurent order (C_r[o] -> C_r[o-1]): >= 1 entry moves",
+    "wrong_chart": "graph contracted with the other chart's table and basis: mismatches or missing words",
+    "injected_value": "comparator fed a producer value +10u: caught"
+   }
+  },
+  "privacy": {
+   "what": "subject record, producer prereg and every producer input file I read: usernames, home paths, absolute paths, hostnames, e-mail addresses, tokens/credentials, account labels; every hit listed for the release steward (release steward)"
+  }
+ },
+ "verdict_rule": {
+  "release": "A, N (>= 2 primes), Ward, T (its chart), P5 rows used, V all 40 entries pass, controls caught, no caveat beyond the standard single-graph label",
+  "release-with-label": "all checks pass but a caveat must travel with the values (e.g. exact zero at this event: D1649/D1651 'exactly zero at the archived event: the reduction coefficients onto T1[4] at bank cancel identically'; binary64 spot check UNMET; any disclosed process caveat)",
+  "withhold": "any check fails, or a required check could not be completed for the graph",
+  "standard_label_all": "bare Feynman-gauge single graph (not gauge invariant)"
+ },
+ "hygiene": {
+  "P": "read-only; no git writes, no builds in P",
+  "producer_directory": "read-only data access; producer binaries never run; producer not contacted",
+  "python": "-B / PYTHONDONTWRITEBYTECODE=1; bytecode left in place",
+  "deletions": "none",
+  "symbolica": "only via the with-symbolica wrapper; lock never touched",
+  "board": "no posts"
+ }
+}

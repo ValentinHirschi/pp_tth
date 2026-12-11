@@ -1,0 +1,579 @@
+{
+ "schema": "pp-tth/m292c53ee32-b46-batchA-bank/results/v1",
+ "package": "M292c53ee32 (b46) batch A, public-bank subset: 94 graphs in gg-two_loop_born-0 (60), qqbar-two_loop_born-0 (34); GAUGE-DEPENDENT SUBSET; keyed by (stable_id, cell)",
+ "checks": {
+  "manifest": {
+   "pass": true,
+   "compared": 208,
+   "measured": {
+    "files": 106,
+    "mismatches": [],
+    "unlisted": [],
+    "missing": [],
+    "provenance_content_mismatches": [],
+    "results_json": "checked by regeneration, not by hash"
+   }
+  },
+  "records": {
+   "pass": true,
+   "compared": 2266,
+   "measured": {
+    "failures": []
+   }
+  },
+  "public_inputs": {
+   "pass": true,
+   "compared": 23,
+   "measured": {
+    "bank_sha256": "cfc2e965acc9192d443ccd86aec32c2522d52bee1206189f636139ee4260afdc",
+    "bank_pinned": true,
+    "conventions_pinned": true,
+    "rows_used_by_batch": 21,
+    "row_families_used": [
+     "T1"
+    ],
+    "all_rows_used_are_public_bank_rows": true,
+    "routes_of_rows_with_nonzero_rebuilt_coefficients": [
+     "bank"
+    ],
+    "basis_routes_present_in_the_literal_basis": [
+     "bank",
+     "direct",
+     "identity"
+    ],
+    "note": "the literal basis of each chart also has direct and identity rows; no graph of this batch has a nonzero coefficient on them"
+   }
+  },
+  "exact_coefficients": {
+   "pass": true,
+   "compared": 746,
+   "measured": {
+    "rule": "exact C_r[o] from words x reduction cells equals the producer's 40-digit print within half a unit in the last place; same (row, order) support",
+    "failing_graphs": [],
+    "max_diff_in_units_of_last_printed_digit": 0.5
+   }
+  },
+  "values": {
+   "pass": true,
+   "compared": 6580,
+   "measured": {
+    "rule": "S and values within half a unit of the producer's 45-digit print (+1e-95 of the series maximum); uncertainty within half a unit of its 4-digit print; flags equal; rows used equal",
+    "failing_graphs": [],
+    "max_S_diff_over_series_max": 3.14e-45,
+    "max_value_diff_over_series_max": 4.14e-45,
+    "max_rel_diff_uncertainty_vs_4_digit_print": 0.000469
+   }
+  },
+  "exact_zeros": {
+   "pass": true,
+   "compared": 192,
+   "measured": {
+    "rule": "for each exact zero: 6 nonzero numerator words; the reduction support is the single bank row T1[4] (one word, scaleless, reduces to 0); sum over words of P_w(eps) x reduction coefficient(eps) is exactly 0 at 6 rational eps points with >= 2 nonzero terms cancelling; the exact rebuild has no coefficient; every released and reviewer value and uncertainty is 0. Every other graph has a nonzero exact rebuild.",
+    "graphs": {
+     "D1649 [gg-two_loop_born-0]": {
+      "stable_id": "348fc8565020f93ff54a8623dabc06ea",
+      "words": 6,
+      "rows_touched": [
+       "T1[4] at bank"
+      ],
+      "words_reducing_to_zero": [
+       "1|1|0|1|0|0|0|0|0|0|0"
+      ],
+      "nonzero_word_row_terms_per_eps_point": [
+       5,
+       5,
+       5,
+       5,
+       5,
+       5
+      ],
+      "exact_eps_points": [
+       "1/7",
+       "3/11",
+       "5/13",
+       "2/17",
+       "7/19",
+       "11/23"
+      ],
+      "failures": []
+     },
+     "D1651 [gg-two_loop_born-0]": {
+      "stable_id": "341bd69c30349cffdec9f1f79e81b67e",
+      "words": 6,
+      "rows_touched": [
+       "T1[4] at bank"
+      ],
+      "words_reducing_to_zero": [
+       "1|1|0|1|0|0|0|0|0|0|0"
+      ],
+      "nonzero_word_row_terms_per_eps_point": [
+       5,
+       5,
+       5,
+       5,
+       5,
+       5
+      ],
+      "exact_eps_points": [
+       "1/7",
+       "3/11",
+       "5/13",
+       "2/17",
+       "7/19",
+       "11/23"
+      ],
+      "failures": []
+     }
+    },
+    "other_graphs_with_empty_rebuild": []
+   }
+  },
+  "poles_and_completeness": {
+   "pass": true,
+   "compared": 94,
+   "measured": {
+    "rule": "no pole beyond eps^-4 (|S_n| <= bound for n < -4), every order eps^-4..eps^0 complete (weights <= 4), no unavailable row, no missing word",
+    "failing_graphs": [],
+    "lowest_coefficient_order": [
+     -4
+    ]
+   }
+  },
+  "print_precision": {
+   "pass": true,
+   "compared": 3760,
+   "measured": {
+    "entries_where_print_is_coarser_than_u": []
+   }
+  },
+  "reviewer_values": {
+   "pass": true,
+   "compared": 3760,
+   "measured": {
+    "rule": "the reviewer's own contraction (pre-registered V): every value and second component within the combined uncertainty of the rebuild and the reviewer; completeness, rows and exact-zero flag equal",
+    "failing_graphs": [],
+    "max_diff_over_combined_uncertainty": 6.28e-23,
+    "max_diff_over_series_max": 4.74e-50
+   }
+  },
+  "identity": {
+   "pass": true,
+   "compared": 481,
+   "measured": {
+    "failures": [],
+    "per_cell": {
+     "gg-two_loop_born-0": 60,
+     "qqbar-two_loop_born-0": 34
+    },
+    "per_cell_chart": {
+     "gg-two_loop_born-0|m292_beam": 23,
+     "gg-two_loop_born-0|m292_heavy": 37,
+     "qqbar-two_loop_born-0|m292_beam": 13,
+     "qqbar-two_loop_born-0|m292_heavy": 21
+    },
+    "graphs_with_display_name_clashes": 7,
+    "graphs_with_generator_internal_name_notes": 36,
+    "dashboard_status_at_snapshot": [
+     "not_started"
+    ]
+   }
+  },
+  "labels": {
+   "pass": true,
+   "compared": 283,
+   "measured": {
+    "counts": {
+     "bare": 94,
+     "exact_zero": 2,
+     "notes": 2
+    },
+    "failures": [],
+    "rule": "every graph carries exactly the independent review's labels and notes: the gauge label; the exact-zero label and note iff the exact rebuild of the graph has no coefficient"
+   }
+  },
+  "release_table": {
+   "pass": true,
+   "compared": 286,
+   "measured": {
+    "failures": [],
+    "decisions": {
+     "release": 92,
+     "release-with-label": 2
+    },
+    "dashboard_moves": {
+     "not_started -> complete": 92,
+     "not_started -> complete (release with label)": 2
+    },
+    "p8_producer_max_rel": {
+     "D0128": "1.608e-15",
+     "D0373": "6.102e-16",
+     "D0911": "4.770e-16"
+    }
+   }
+  },
+  "catalogue": {
+   "pass": true,
+   "compared": 5,
+   "measured": {
+    "rule": "every source path is an existing FILE of this package (dashboard generation accepts blobs only), unique ids, revision left to the dashboard steward, no bare display name",
+    "sources": 5,
+    "failures": []
+   }
+  },
+  "hygiene": {
+   "pass": true,
+   "compared": 107,
+   "measured": {
+    "files": 107,
+    "files_with_private_strings": {},
+    "rule": "no user or host name and no private file-system root (both matched by sha256 of words, so neither appears in this file), no two-letter account label, no at-sign, no home-relative path, no mixed-case directory suffix, in any file but results.json (gzip files are checked decompressed)"
+   }
+  },
+  "readme": {
+   "pass": true,
+   "compared": 119,
+   "measured": {
+    "stable_ids_missing": [],
+    "statements_missing": [],
+    "bare_display_names": []
+   }
+  }
+ },
+ "controls": {
+  "value_corrupt_one_numerator": {
+   "target": [
+    "26bddc16b30eba54bd8e9230e3718fab|gg-two_loop_born-0",
+    "the request with the most reduction terms",
+    "eps^0"
+   ],
+   "change": "x (1 + 1e-6)",
+   "check_that_must_fail": "exact_coefficients, for that graph only",
+   "failures": [
+    "26bddc16b30eba54bd8e9230e3718fab|gg-two_loop_born-0"
+   ],
+   "failed_for_stated_reason": true
+  },
+  "value_numerators_not_divided_by_m_t": {
+   "target": "d02681b29dec9a9cdbd2f10a92558a5f|qqbar-two_loop_born-0",
+   "change": "P_w = coefficient (no division by binary64(173.3))",
+   "check_that_must_fail": "exact_coefficients",
+   "failures": [
+    "d02681b29dec9a9cdbd2f10a92558a5f|qqbar-two_loop_born-0"
+   ],
+   "failed_for_stated_reason": true
+  },
+  "sign_negate_numerators": {
+   "target": "6a61936370167ec1406d6870c88e9d1e|gg-two_loop_born-0",
+   "change": "every numerator times -1",
+   "check_that_must_fail": "exact_coefficients and values",
+   "failures": [
+    "6a61936370167ec1406d6870c88e9d1e|gg-two_loop_born-0",
+    "6a61936370167ec1406d6870c88e9d1e|gg-two_loop_born-0"
+   ],
+   "failed_for_stated_reason": true
+  },
+  "value_drop_roots": {
+   "target": [
+    "eb2a2da7e371c63f32f6f88b3704af9e|gg-two_loop_born-0",
+    "3cc32dbe990666ee043aa66f47b4eba3|qqbar-two_loop_born-0"
+   ],
+   "change": "every root_r -> 1",
+   "check_that_must_fail": "values",
+   "failures": [
+    "eb2a2da7e371c63f32f6f88b3704af9e|gg-two_loop_born-0",
+    "3cc32dbe990666ee043aa66f47b4eba3|qqbar-two_loop_born-0"
+   ],
+   "failed_for_stated_reason": true
+  },
+  "value_drop_exp_gamma": {
+   "target": "25685d28425fcc0c3342871881a77c85|gg-two_loop_born-0",
+   "change": "exp(2 gamma_E eps) -> 1",
+   "check_that_must_fail": "values",
+   "failures": [
+    "25685d28425fcc0c3342871881a77c85|gg-two_loop_born-0"
+   ],
+   "failed_for_stated_reason": true
+  },
+  "value_one_loop_mu_factor": {
+   "target": "c1b7547d3ec0aa14cbd9ec042b0e3f2d|gg-two_loop_born-0",
+   "change": "(mu^2/m_t^2)^eps instead of ^(2 eps)",
+   "check_that_must_fail": "values",
+   "failures": [
+    "c1b7547d3ec0aa14cbd9ec042b0e3f2d|gg-two_loop_born-0"
+   ],
+   "failed_for_stated_reason": true
+  },
+  "value_perturb_one_bank_master": {
+   "target": [
+    "T1[4]",
+    "weight 0",
+    "Re"
+   ],
+   "change": "+ 1000 abs_error + 1e-20",
+   "check_that_must_fail": "values, for exactly the graphs that use T1[4] (not the exact zeros, whose T1[4] coefficients cancel)",
+   "failures": [
+    "25685d28425fcc0c3342871881a77c85|gg-two_loop_born-0",
+    "b8c436766b357b0a0719066bb91f328b|gg-two_loop_born-0",
+    "436f6ab752754ad20a7c6c7560b7639b|gg-two_loop_born-0",
+    "e7893be74f0935308341a08848e453d1|gg-two_loop_born-0",
+    "96b4faacf262bcc86f703d9a680bd9a5|gg-two_loop_born-0",
+    "bc55a1a8add1da666ad3077122c88f0b|gg-two_loop_born-0",
+    "a0849c5fc08a904ec2352f48e7cee81b|gg-two_loop_born-0",
+    "beba4d6f80895e3ca6cf4cb21a8930c1|gg-two_loop_born-0",
+    "0e9a987e7069806845047e85c835872d|gg-two_loop_born-0",
+    "176d9a421b223f6440c25022c82f5f9d|gg-two_loop_born-0",
+    "79f68d579f65cf54ede3d5074cc8fa0d|gg-two_loop_born-0",
+    "de35b51c58a3e320bfb2f22cff0ceb7d|gg-two_loop_born-0",
+    "8d001ab408bb8918a584c1b397486b7d|gg-two_loop_born-0",
+    "c1b7547d3ec0aa14cbd9ec042b0e3f2d|gg-two_loop_born-0",
+    "c9f1f2566a678144f9771604f1ce77dd|gg-two_loop_born-0",
+    "ce3820a8a14fb5d074b94285afa1b20d|gg-two_loop_born-0",
+    "a60689a32d69604e5e90ac431f88c86b|gg-two_loop_born-0",
+    "922b554f523c15ae183a93925e9cbfdb|gg-two_loop_born-0",
+    "6319cf7ad41815ba874289eaa9de2beb|gg-two_loop_born-0",
+    "fdf81570bb59c99a79f9cb0ad2a5415b|gg-two_loop_born-0",
+    "a4b875b9b28acbda23d28002b33496ff|gg-two_loop_born-0",
+    "49edafceb7a7f55a8216fa0f2df1fdcf|gg-two_loop_born-0",
+    "0afa07c534aea5b6158c5a2ebfdf0f0f|gg-two_loop_born-0",
+    "b02f41da39cbcf367398b80c170e14df|gg-two_loop_born-0",
+    "123a871026cd8256a813d3e0ef13c6bb|gg-two_loop_born-0",
+    "8be1f22efcfcbfc677398d2aefbe26c3|gg-two_loop_born-0",
+    "356b219bda51c8023c1881f6becb113b|gg-two_loop_born-0",
+    "854daf71b40294725dc381ddc35f1cc3|gg-two_loop_born-0",
+    "e9a6bfceefb2be280392184b05f9914b|gg-two_loop_born-0",
+    "26bddc16b30eba54bd8e9230e3718fab|gg-two_loop_born-0",
+    "c637baf1c28f3d365a98a7f6f579dad9|gg-two_loop_born-0",
+    "c81d521167b6904236497ddfba4418c5|gg-two_loop_born-0",
+    "6a5a5d6365192ede3f65e3ab6085fda5|gg-two_loop_born-0",
+    "73a370e71554a3383b4b497bbf3543f3|gg-two_loop_born-0",
+    "2c67a2af12656535378dc9bf326bcac2|gg-two_loop_born-0",
+    "6a61936370167ec1406d6870c88e9d1e|gg-two_loop_born-0",
+    "ec798e8c81166f5f9915af3886176464|gg-two_loop_born-0",
+    "bee20ab400eb679bd523a72ae0abd100|gg-two_loop_born-0",
+    "0135b626090c2d791473aac0553ab0e6|gg-two_loop_born-0",
+    "39a9b8b3f0a9e8b5bdce6631967cb1d2|gg-two_loop_born-0",
+    "f762bc5072371a13de8451515a632a68|gg-two_loop_born-0",
+    "f9bba4915f5af2df0a8b6a080de8fdf4|gg-two_loop_born-0",
+    "eb2a2da7e371c63f32f6f88b3704af9e|gg-two_loop_born-0",
+    "a9d1534c23950c5b188496d37d9d22b2|gg-two_loop_born-0",
+    "f1446a27e01d61adab6164a333dfe3ec|gg-two_loop_born-0",
+    "1d921f1e9e3d40b9bd05b859b3f777f0|gg-two_loop_born-0",
+    "590be7038fd7b2c12071c71c9c33bf48|gg-two_loop_born-0",
+    "c063788603d45f0de63c85fc7986191c|gg-two_loop_born-0",
+    "1c9eb51a012c969b875de5f0c020fc56|gg-two_loop_born-0",
+    "77acb7e5984fbe5bc31032c2d77798ca|gg-two_loop_born-0",
+    "91d2c34171041adf7c68e83fb86ac832|gg-two_loop_born-0",
+    "f29c0a938ca4db1f45d95b4eaf39e186|gg-two_loop_born-0",
+    "f045a1d594bf907439aeaa7562bf16b7|qqbar-two_loop_born-0",
+    "b8e99375519bd3ba3cc18973d993dc21|qqbar-two_loop_born-0",
+    "5e3ad84704d569fee716e8283608fd51|qqbar-two_loop_born-0",
+    "ecde2f175c03b41cc506a4e311bfcc7b|qqbar-two_loop_born-0",
+    "da64cb2983870ca7f69714e61dff0aa6|qqbar-two_loop_born-0",
+    "96648b9fdd07eded2af237e638f11520|qqbar-two_loop_born-0",
+    "8b522aa984916c9793c2e96393cd2ed2|qqbar-two_loop_born-0",
+    "3122da10418757cd435f14845c4af5ac|qqbar-two_loop_born-0",
+    "c8c842a0db3099830fdd6e799c195cd8|qqbar-two_loop_born-0",
+    "b4dd3ac9e27368954fab471e8af5a142|qqbar-two_loop_born-0",
+    "7e8ba7f02370729d0d371e4ddcddbcb2|qqbar-two_loop_born-0",
+    "b441106da67812bfb1332c97dea13ae4|qqbar-two_loop_born-0",
+    "3cc32dbe990666ee043aa66f47b4eba3|qqbar-two_loop_born-0",
+    "ed4cce8abbcb61c2a113197c3eb285bf|qqbar-two_loop_born-0",
+    "e2f0cf2ba8bbcdfc05fccf67a189a5a1|qqbar-two_loop_born-0",
+    "fb6f452e31184380a72d55fc3b5e212d|qqbar-two_loop_born-0",
+    "bb1078d5761cc5d8f847f37b96fbdb75|qqbar-two_loop_born-0",
+    "0b773f7c1be1a52c0ef4d2d7eb187241|qqbar-two_loop_born-0",
+    "295d294a3706316d0e7a6ff9fdb27eb0|qqbar-two_loop_born-0",
+    "5780e71ad5ecc9ef13386357fc53656e|qqbar-two_loop_born-0",
+    "84f467a1f5d5f7ff85c30842319756c2|qqbar-two_loop_born-0",
+    "5007df9aaa6a6bb103987dbcf1806380|qqbar-two_loop_born-0",
+    "c41b77ba9b859b4de5ab81822f32a7bc|qqbar-two_loop_born-0",
+    "36f1ace6717b7fff2ed628fc134a025a|qqbar-two_loop_born-0",
+    "76ae41ce0280700f83ac30b9488de1be|qqbar-two_loop_born-0",
+    "8d6b2ebc862a5621095aebb2a629158c|qqbar-two_loop_born-0",
+    "929635f35ba0665dd667e7adb71fe07c|qqbar-two_loop_born-0",
+    "9f56aad182bf5eb5bcb61bf8faa90f10|qqbar-two_loop_born-0",
+    "d02681b29dec9a9cdbd2f10a92558a5f|qqbar-two_loop_born-0",
+    "65d50a704b934126f3c88ddfcfbf0df9|qqbar-two_loop_born-0",
+    "089a394d0c69eccf28371a03d91889e2|qqbar-two_loop_born-0",
+    "2418012aa0f351e7fa6e9c2e86bc74e6|qqbar-two_loop_born-0",
+    "fa1bf749f58603dfcbfba04abed2ce5e|qqbar-two_loop_born-0",
+    "9fe19e2a0b1e72d7e51bb4657475b712|qqbar-two_loop_born-0"
+   ],
+   "failed_for_stated_reason": true
+  },
+  "value_change_one_released_value": {
+   "target": [
+    "26bddc16b30eba54bd8e9230e3718fab|gg-two_loop_born-0",
+    "raw|mu=m_t",
+    "eps^0"
+   ],
+   "change": "one digit of the released value changed",
+   "check_that_must_fail": "records (released values = the producer's)",
+   "failures": [
+    "26bddc16b30eba54bd8e9230e3718fab|gg-two_loop_born-0",
+    "26bddc16b30eba54bd8e9230e3718fab|gg-two_loop_born-0|raw|mu=m_t|0"
+   ],
+   "failed_for_stated_reason": true
+  },
+  "value_shrink_one_uncertainty": {
+   "target": [
+    "26bddc16b30eba54bd8e9230e3718fab|gg-two_loop_born-0",
+    "exp|mu=m_t",
+    "eps^-1"
+   ],
+   "change": "producer u / 10",
+   "check_that_must_fail": "values",
+   "failures": [
+    "26bddc16b30eba54bd8e9230e3718fab|gg-two_loop_born-0"
+   ],
+   "failed_for_stated_reason": true
+  },
+  "zero_corrupt_one_numerator_word": {
+   "target": [
+    "348fc8565020f93ff54a8623dabc06ea|gg-two_loop_born-0",
+    "first word with a nonzero reduction",
+    "eps^0"
+   ],
+   "change": "x (1 + 1e-6)",
+   "check_that_must_fail": "exact_zeros and exact_coefficients, for that graph only",
+   "failures": [
+    "348fc8565020f93ff54a8623dabc06ea|gg-two_loop_born-0",
+    "348fc8565020f93ff54a8623dabc06ea|gg-two_loop_born-0"
+   ],
+   "failed_for_stated_reason": true
+  },
+  "zero_drop_one_numerator_word": {
+   "target": "341bd69c30349cffdec9f1f79e81b67e|gg-two_loop_born-0",
+   "change": "the first word with a nonzero reduction removed",
+   "check_that_must_fail": "exact_zeros",
+   "failures": [
+    "341bd69c30349cffdec9f1f79e81b67e|gg-two_loop_born-0"
+   ],
+   "failed_for_stated_reason": true
+  },
+  "zero_released_nonzero_uncertainty": {
+   "target": [
+    "348fc8565020f93ff54a8623dabc06ea|gg-two_loop_born-0",
+    "exp|mu=m_t",
+    "eps^0"
+   ],
+   "change": "released u 0 -> 1e-40",
+   "check_that_must_fail": "exact_zeros",
+   "failures": [
+    "348fc8565020f93ff54a8623dabc06ea|gg-two_loop_born-0"
+   ],
+   "failed_for_stated_reason": true
+  },
+  "clash_swap_two_stable_ids": {
+   "target": [
+    "25685d28425fcc0c3342871881a77c85|gg-two_loop_born-0",
+    "26bddc16b30eba54bd8e9230e3718fab|gg-two_loop_born-0"
+   ],
+   "change": "identity fixture ids swapped",
+   "check_that_must_fail": "identity",
+   "failures": [
+    "25685d28425fcc0c3342871881a77c85|gg-two_loop_born-0: identity",
+    "26bddc16b30eba54bd8e9230e3718fab|gg-two_loop_born-0: identity"
+   ],
+   "failed_for_stated_reason": true
+  },
+  "clash_point_a_clash_at_this_graph": {
+   "target": "f045a1d594bf907439aeaa7562bf16b7|qqbar-two_loop_born-0",
+   "change": "the clash partner recorded as this very (stable_id, cell)",
+   "check_that_must_fail": "identity",
+   "failures": [
+    "f045a1d594bf907439aeaa7562bf16b7|qqbar-two_loop_born-0: clash record"
+   ],
+   "failed_for_stated_reason": true
+  },
+  "clash_bare_display_name_key": {
+   "target": "f045a1d594bf907439aeaa7562bf16b7|qqbar-two_loop_born-0",
+   "change": "release-table row keyed by the bare display name",
+   "check_that_must_fail": "identity",
+   "failures": [
+    "release table: keys are not (stable_id|cell)"
+   ],
+   "failed_for_stated_reason": true
+  },
+  "label_drop_exact_zero_label": {
+   "target": "348fc8565020f93ff54a8623dabc06ea|gg-two_loop_born-0",
+   "change": "the exact-zero label removed from the release table",
+   "check_that_must_fail": "labels",
+   "failures": [
+    "348fc8565020f93ff54a8623dabc06ea|gg-two_loop_born-0: labels or notes differ from the review"
+   ],
+   "failed_for_stated_reason": true
+  },
+  "label_exact_zero_on_a_nonzero_graph": {
+   "target": "25685d28425fcc0c3342871881a77c85|gg-two_loop_born-0",
+   "change": "the exact-zero label added in both the table and the review record",
+   "check_that_must_fail": "labels",
+   "failures": [
+    "25685d28425fcc0c3342871881a77c85|gg-two_loop_born-0: labels are not gauge only"
+   ],
+   "failed_for_stated_reason": true
+  },
+  "release_decision_differs_from_review": {
+   "target": "25685d28425fcc0c3342871881a77c85|gg-two_loop_born-0",
+   "change": "decision release -> release-with-label",
+   "check_that_must_fail": "release_table",
+   "failures": [
+    "25685d28425fcc0c3342871881a77c85|gg-two_loop_born-0"
+   ],
+   "failed_for_stated_reason": true
+  },
+  "privacy_home_path_in_a_record": {
+   "target": "records/review-preregistration.json",
+   "change": "a home-directory path appended",
+   "check_that_must_fail": "hygiene",
+   "failures": [
+    "records/review-preregistration.json"
+   ],
+   "failed_for_stated_reason": true
+  },
+  "privacy_account_label": {
+   "target": "fixtures/identity.json",
+   "change": "a two-letter account label added to a key",
+   "check_that_must_fail": "hygiene",
+   "failures": [
+    "fixtures/identity.json"
+   ],
+   "failed_for_stated_reason": true
+  },
+  "privacy_at_sign_route_suffix": {
+   "target": "fixtures/release-table.json",
+   "change": "one ' at bank' written with the at-sign",
+   "check_that_must_fail": "hygiene",
+   "failures": [
+    "fixtures/release-table.json"
+   ],
+   "failed_for_stated_reason": true
+  },
+  "manifest_one_byte_appended": {
+   "target": "fixtures/identity.json",
+   "change": "one space appended",
+   "check_that_must_fail": "manifest (MANIFEST hash and provenance content hash)",
+   "failures": [
+    "fixtures/identity.json",
+    "fixtures/identity.json"
+   ],
+   "failed_for_stated_reason": true
+  },
+  "manifest_unlisted_file": {
+   "target": "fixtures/extra.json",
+   "change": "an extra file",
+   "check_that_must_fail": "manifest",
+   "failures": [
+    "fixtures/extra.json"
+   ],
+   "failed_for_stated_reason": true
+  }
+ },
+ "summary": {
+  "checks": 15,
+  "checks_passed": 15,
+  "values_compared": 18910,
+  "controls": 23,
+  "controls_failed_for_stated_reason": 23
+ }
+}
