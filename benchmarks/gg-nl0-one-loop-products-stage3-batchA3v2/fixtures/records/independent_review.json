@@ -1,0 +1,1227 @@
+{
+ "schema": "gg-nl0-one-loop-products-stage3-batchA3v2/record-extract/1",
+ "source_record": {
+  "role": "independent_review",
+  "sha256": "1c25624c02bb4e0569cf45270d755f039d86be9071a7942586e56e74721f051e"
+ },
+ "extract_rule": "the whole record, every string (keys included) passed through the redaction rule; nothing removed",
+ "redaction_rule": [
+  "a campaign directory prefix (the campaign's checks directory followed by one directory name) -> '<private directory>/'; the campaign's checks directory itself -> removed",
+  "a path under a private file-system root -> '<private path>'",
+  "the name of any directory of the campaign's private checks tree (a worker directory), with any path continuation -> '<private directory>'",
+  "the account name after the model name, and any other account name -> removed",
+  "the producer's two-letter account label -> 'the producer' (possessive: 'the producer's')",
+  "the reviewer of the A3 v2 values' two-letter account label -> 'the A3 v2 reviewer'; the stage-3 reviewer's -> 'the stage-3 reviewer'; any other two-letter account label -> 'another account'",
+  "the at-sign -> ' at '"
+ ],
+ "record": {
+  "schema": "pp-tth-private-milestone-v1",
+  "milestone": "gg-nl0-stage3-A3v2-independent",
+  "written_utc": "2026-12-11T04:08:49Z",
+  "verdict": "CONFIRMED. Root cause confirmed, key4 fix confirmed, released A/A2 and public stage-2 values unaffected, A3 v2 agrees with the stage-3 reviewer's independent values (32/32 signs, 3072/3072 entries within T, worst 0.23 T), F2 spot check passes. Release table: 8 release, 8 release-with-label, 0 withhold.",
+  "FAILURES_AND_FINDINGS_FIRST": [
+   {
+    "item": "my pre-registration error (T1e), not a producer defect",
+    "detail": "I pre-registered T1e as 'with the opposite representative parity for T20/T22 the flipped set is {D2903,D3040,D3045,D3059,D3167,D3304,D3309,D3323}'. My script computed the graphs that would then have the WRONG sign: {D2903,D3045,D3167,D3309} (4, not the listed 8), so T1e as worded fails. the producer's statement compares with the withdrawn values: an opposite-parity representative makes D2903/D3045/D3167/D3309 wrong and D3040/D3059/D3304/D3323 right, so all 8 members of the two keys change sign relative to the withdrawn values, which matches the producer's 8. I read it this way only after seeing the data. It is consistent with my parity classes, but I do not count T1e as a pre-registered pass."
+   },
+   {
+    "item": "finding (batch B; no released or A3 v2 value affected): old keys shared across batches",
+    "detail": "The old factor store out/B/fac/<event>-<variant> is not separated by batch, and four old keys occur in both A3 and B: dc01427b9918cf2d (T20, B member D1407), bdff5d8547333eb9 (T19, D1382), 87f617a27a6a9328 (T22, D1406), 8ed8f1f6a485bffa (T21, D1375). D1406 and D1407 have the opposite parity to the A representatives (D3167, D2903). the producer's census statement that 'no batch-B key mixes parities' holds within batch B alone. Across A and B, the T20 and T22 old keys mix parity, and this is the mechanism behind the producer's 'seen from the other side' flip. fkey4 separates them: every fkey4 class in A, A2 and the keyable part of B has a single parity. Batch-B production must use fkey4 or no reuse, as the producer states. The 8 [ggtg] graphs are also unkeyable under my rule (same 8 as the producer's)."
+   },
+   {
+    "item": "independence limits",
+    "detail": "(a) My parity is a new implementation that reads only the route JSON, but it applies the same canonical role rule as the producer's key4 (loop legs by top-walk position, outgoing leg last); the rule is a convention, and any consistent rule gives the same class split. (b) Grouping uses the producer's old fkey, imported read only, because the defect is a property of that key. (c) The T2d re-run imports the producer's route-B modules: it tests relabelling invariance and no-reuse agreement for released values, not an independent integration. (d) For Q4, independence comes from the stage-3 reviewer's values; the stage-3 reviewer carries e_mine = 0 for 13 of the 16 graphs, so T is set there by the producer's u or by the 1e-12 G floor."
+   },
+   {
+    "item": "producer items carried into the release table or notes (not re-tested beyond Q4)",
+    "detail": "T21 1 TeV route-P P1/P2 miss (label); T19 archived factor-level C miss at eps^2 (label); N1/N2/N4 route-B controls not re-run (replaced by SC-L/SC-O and P4); route P shares route B's fitted numerator (NinjaRS D1 covers graph orders <= -1 only); route B-sub less accurate than route P, which inflates u for some graphs up to 5.8e-8 relative."
+   },
+   {
+    "item": "reviewer context not fresh",
+    "detail": "The same session earlier reviewed T1 tables, the DE anchor and the 23 uncovered words. It had no prior contact with the gg n_l^0 work, the producer or the stage-3 reviewer. The coordinator was told before this review."
+   }
+  ],
+  "Q1_root_cause": {
+   "verdict": "CONFIRMED",
+   "code_reading": "src/rb3_graph.py R3Graph.seg_key 123-144: ggg attachments keep only legs not in s['edges'] and are sorted (139-143), so in-segment leg order is dropped; srcA/ra3_run.py A3Graph.seg_key 136-157 is identical; src/rb3_run.py fkey 52-53 = sha1(repr(seg_key))[:16], distinct() 78-91 representative = first occurrence (setdefault). src/rb_graph.py 235-239: ggg Lorentz V from inc[v] gluon-leg order of the graph that computes the factor (the representative); 402-405: colour f^abc from each graph's own inc[v] order; inc built from route['edges'] order (61-67).",
+   "T1a_my_parity_eq_DD_ggg_parity": {
+    "A": true,
+    "A2": true,
+    "B": true,
+    "ggg_occurrences": {
+     "A": 20,
+     "A2": 0,
+     "B": 84
+    }
+   },
+   "T1b_flipped_set": {
+    "mine": [
+     "D2999",
+     "D3020",
+     "D3040",
+     "D3059",
+     "D3263",
+     "D3284",
+     "D3304",
+     "D3323"
+    ],
+    "equals_DD_8": true,
+    "equals_EE_value_level_pre_fix_both_events": true,
+    "mixed_old_keys_in_A": [
+     "dc01427b9918cf2d",
+     "bdff5d8547333eb9",
+     "87f617a27a6a9328",
+     "8ed8f1f6a485bffa"
+    ],
+    "ggg_old_keys_A": {
+     "a60ed94a5b0b2cec": [
+      [
+       "D1229",
+       1,
+       [
+        1
+       ]
+      ],
+      [
+       "D1263",
+       1,
+       [
+        1
+       ]
+      ]
+     ],
+     "c9a62d5d116f3ea3": [
+      [
+       "D1233",
+       0,
+       [
+        -1
+       ]
+      ],
+      [
+       "D1278",
+       0,
+       [
+        -1
+       ]
+      ]
+     ],
+     "dc01427b9918cf2d": [
+      [
+       "D2903",
+       0,
+       [
+        -1
+       ]
+      ],
+      [
+       "D3040",
+       1,
+       [
+        1
+       ]
+      ],
+      [
+       "D3045",
+       0,
+       [
+        -1
+       ]
+      ],
+      [
+       "D3059",
+       1,
+       [
+        1
+       ]
+      ]
+     ],
+     "bdff5d8547333eb9": [
+      [
+       "D2907",
+       0,
+       [
+        -1
+       ]
+      ],
+      [
+       "D2999",
+       1,
+       [
+        1
+       ]
+      ],
+      [
+       "D3005",
+       0,
+       [
+        -1
+       ]
+      ],
+      [
+       "D3020",
+       1,
+       [
+        1
+       ]
+      ]
+     ],
+     "87f617a27a6a9328": [
+      [
+       "D3167",
+       0,
+       [
+        -1
+       ]
+      ],
+      [
+       "D3304",
+       1,
+       [
+        1
+       ]
+      ],
+      [
+       "D3309",
+       0,
+       [
+        -1
+       ]
+      ],
+      [
+       "D3323",
+       1,
+       [
+        1
+       ]
+      ]
+     ],
+     "8ed8f1f6a485bffa": [
+      [
+       "D3171",
+       0,
+       [
+        -1
+       ]
+      ],
+      [
+       "D3263",
+       1,
+       [
+        1
+       ]
+      ],
+      [
+       "D3269",
+       0,
+       [
+        -1
+       ]
+      ],
+      [
+       "D3284",
+       1,
+       [
+        1
+       ]
+      ]
+     ]
+    }
+   },
+   "T1c": "confirmed by code reading (above)",
+   "T1d": {
+    "nonggg_segments_with_fkey4_ne_fkey": {
+     "A": 0,
+     "A2": 0,
+     "B": 0
+    },
+    "fkey4_classes_with_mixed_parity": {
+     "A": [],
+     "A2": [],
+     "B": []
+    },
+    "A3_fkey4_ggg_classes_eq_DD_ggg-classes-A3.txt": true,
+    "A3_all_fkey4_keys_eq_DD_A3-fkey4-keys.txt": true
+   },
+   "T1e": {
+    "as_preregistered": "FAIL (wording error, see first finding)",
+    "wrong_sign_set_under_opposite_T20_T22_representative": [
+     "D2903",
+     "D3045",
+     "D3167",
+     "D3309"
+    ],
+    "changed_vs_withdrawn_set": [
+     "D2903",
+     "D3040",
+     "D3045",
+     "D3059",
+     "D3167",
+     "D3304",
+     "D3309",
+     "D3323"
+    ],
+    "post_hoc_matches_DD": true
+   }
+  },
+  "Q2_released_A_A2": {
+   "verdict": "CONFIRMED: no released A or A2 value affected",
+   "T2a": {
+    "single_parity_non_A3_ggg_keys": {
+     "a60ed94a5b0b2cec": [
+      [
+       "D1229",
+       1,
+       [
+        1
+       ]
+      ],
+      [
+       "D1263",
+       1,
+       [
+        1
+       ]
+      ]
+     ],
+     "c9a62d5d116f3ea3": [
+      [
+       "D1233",
+       0,
+       [
+        -1
+       ]
+      ],
+      [
+       "D1278",
+       0,
+       [
+        -1
+       ]
+      ]
+     ]
+    },
+    "note": "D2707, D2721, D2728, D2739, D2766, D2781, D2785, D2801 have their ggg vertex outside the reused segments (my census: no ggg in any of their segments)"
+   },
+   "T2b_A2_segments_with_ggg": 0,
+   "T2c_DD_sign_control_12_released_A_both_events": {
+    "pass": true,
+    "max_rel_diff": 8.802510769135151e-10,
+    "per_case": {
+     "D1229 at archived": {
+      "SC-L_vs_released_A": 3.4220096603479403e-13,
+      "SC-O_vs_released_A": 3.412059376956622e-13
+     },
+     "D1233 at archived": {
+      "SC-L_vs_released_A": 2.767394596942278e-13,
+      "SC-O_vs_released_A": 2.763988825906668e-13
+     },
+     "D1263 at archived": {
+      "SC-L_vs_released_A": 2.3821383641088596e-13,
+      "SC-O_vs_released_A": 2.379216141425661e-13
+     },
+     "D1278 at archived": {
+      "SC-L_vs_released_A": 1.9360100645910328e-13,
+      "SC-O_vs_released_A": 1.9369811438257426e-13
+     },
+     "D2707 at archived": {
+      "SC-L_vs_released_A": 1.6388360881237925e-13,
+      "SC-O_vs_released_A": 1.6388360881237925e-13
+     },
+     "D2721 at archived": {
+      "SC-L_vs_released_A": 1.6354839935383227e-13,
+      "SC-O_vs_released_A": 1.6354839935383227e-13
+     },
+     "D2728 at archived": {
+      "SC-L_vs_released_A": 1.8564740770669198e-13,
+      "SC-O_vs_released_A": 1.8564740770669198e-13
+     },
+     "D2739 at archived": {
+      "SC-L_vs_released_A": 1.8097906100472036e-13,
+      "SC-O_vs_released_A": 1.8097906100472036e-13
+     },
+     "D2766 at archived": {
+      "SC-L_vs_released_A": 7.189176497325606e-14,
+      "SC-O_vs_released_A": 7.189176497325606e-14
+     },
+     "D2781 at archived": {
+      "SC-L_vs_released_A": 6.632400104557023e-14,
+      "SC-O_vs_released_A": 6.632400104557023e-14
+     },
+     "D2785 at archived": {
+      "SC-L_vs_released_A": 7.170456427220153e-14,
+      "SC-O_vs_released_A": 7.170456427220153e-14
+     },
+     "D2801 at archived": {
+      "SC-L_vs_released_A": 6.867335744676854e-14,
+      "SC-O_vs_released_A": 6.867335744676854e-14
+     },
+     "D1229 at 1TeV": {
+      "SC-L_vs_released_A": 5.194310252804845e-10,
+      "SC-O_vs_released_A": 5.194296750916134e-10
+     },
+     "D1233 at 1TeV": {
+      "SC-L_vs_released_A": 2.085137476811435e-11,
+      "SC-O_vs_released_A": 2.0851864784827745e-11
+     },
+     "D1263 at 1TeV": {
+      "SC-L_vs_released_A": 3.7983951044551373e-10,
+      "SC-O_vs_released_A": 3.7983879828512036e-10
+     },
+     "D1278 at 1TeV": {
+      "SC-L_vs_released_A": 1.590574876927831e-11,
+      "SC-O_vs_released_A": 1.5904650933026302e-11
+     },
+     "D2707 at 1TeV": {
+      "SC-L_vs_released_A": 8.381111164192016e-10,
+      "SC-O_vs_released_A": 8.381111164192016e-10
+     },
+     "D2721 at 1TeV": {
+      "SC-L_vs_released_A": 8.802510769135151e-10,
+      "SC-O_vs_released_A": 8.802510769135151e-10
+     },
+     "D2728 at 1TeV": {
+      "SC-L_vs_released_A": 2.4532938111579646e-12,
+      "SC-O_vs_released_A": 2.4532938111579646e-12
+     },
+     "D2739 at 1TeV": {
+      "SC-L_vs_released_A": 5.576757000634323e-13,
+      "SC-O_vs_released_A": 5.576757000634323e-13
+     },
+     "D2766 at 1TeV": {
+      "SC-L_vs_released_A": 5.93644788726218e-10,
+      "SC-O_vs_released_A": 5.93644788726218e-10
+     },
+     "D2781 at 1TeV": {
+      "SC-L_vs_released_A": 5.084768646086829e-14,
+      "SC-O_vs_released_A": 5.084768646086829e-14
+     },
+     "D2785 at 1TeV": {
+      "SC-L_vs_released_A": 6.287045685541425e-10,
+      "SC-O_vs_released_A": 6.287045685541425e-10
+     },
+     "D2801 at 1TeV": {
+      "SC-L_vs_released_A": 4.810506684529969e-14,
+      "SC-O_vs_released_A": 4.810506684529969e-14
+     }
+    }
+   },
+   "T2d_my_rerun_legswap_no_reuse": {
+    "D1263|archived": {
+     "rel_diff_over_max_f": 2.01424025443368e-13,
+     "sign": 1,
+     "pass": true,
+     "parity_orig_vs_legswap": [
+      [
+       [],
+       []
+      ],
+      [
+       [
+        1
+       ],
+       [
+        -1
+       ]
+      ]
+     ]
+    },
+    "D1278|archived": {
+     "rel_diff_over_max_f": 1.912056333717674e-13,
+     "sign": 1,
+     "pass": true,
+     "parity_orig_vs_legswap": [
+      [
+       [
+        -1
+       ],
+       [
+        1
+       ]
+      ],
+      [
+       [],
+       []
+      ]
+     ]
+    },
+    "D2785|archived": {
+     "rel_diff_over_max_f": 8.917457055901729e-14,
+     "sign": 1,
+     "pass": true,
+     "parity_orig_vs_legswap": [
+      [
+       [],
+       []
+      ],
+      [
+       [],
+       []
+      ]
+     ]
+    },
+    "D1263|1TeV": {
+     "rel_diff_over_max_f": 3.994989322070224e-10,
+     "sign": 1,
+     "pass": true,
+     "parity_orig_vs_legswap": [
+      [
+       [],
+       []
+      ],
+      [
+       [
+        1
+       ],
+       [
+        -1
+       ]
+      ]
+     ]
+    },
+    "D1278|1TeV": {
+     "rel_diff_over_max_f": 2.225349682808553e-11,
+     "sign": 1,
+     "pass": true,
+     "parity_orig_vs_legswap": [
+      [
+       [
+        -1
+       ],
+       [
+        1
+       ]
+      ],
+      [
+       [],
+       []
+      ]
+     ]
+    },
+    "D2785|1TeV": {
+     "rel_diff_over_max_f": 8.133930179904354e-10,
+     "sign": 1,
+     "pass": true,
+     "parity_orig_vs_legswap": [
+      [
+       [],
+       []
+      ],
+      [
+       [],
+       []
+      ]
+     ]
+    }
+   },
+   "T2e_released_A_vs_EE": {
+    "D1233|archived": [
+     1,
+     0,
+     96,
+     0.0537
+    ],
+    "D2785|archived": [
+     1,
+     0,
+     96,
+     0.0403
+    ],
+    "D1233|1TeV": [
+     1,
+     0,
+     96,
+     0.0022
+    ],
+    "D2785|1TeV": [
+     1,
+     0,
+     96,
+     0.0001
+    ]
+   }
+  },
+  "Q3_public_stage2": {
+   "verdict": "CONFIRMED: no top word mixes parity",
+   "mine": {
+    "n_graphs": 75,
+    "n_skipped": 0,
+    "n_words": 14,
+    "words_with_ggg": [
+     "tH-n~ntb",
+     "tn~H~ntb",
+     "tn~n-Htb"
+    ],
+    "undetermined": [],
+    "mixed_words": [],
+    "members_of_ggg_words": {
+     "tn~H~ntb": [
+      [
+       "D0092",
+       [
+        -1
+       ]
+      ],
+      [
+       "D0093",
+       [
+        -1
+       ]
+      ],
+      [
+       "D0543",
+       [
+        -1
+       ]
+      ],
+      [
+       "D0248",
+       [
+        -1
+       ]
+      ],
+      [
+       "D0519",
+       [
+        -1
+       ]
+      ],
+      [
+       "D0945",
+       [
+        -1
+       ]
+      ]
+     ],
+     "tH-n~ntb": [
+      [
+       "D0094",
+       [
+        1
+       ]
+      ],
+      [
+       "D0095",
+       [
+        1
+       ]
+      ],
+      [
+       "D0557",
+       [
+        1
+       ]
+      ],
+      [
+       "D0251",
+       [
+        1
+       ]
+      ],
+      [
+       "D0523",
+       [
+        1
+       ]
+      ],
+      [
+       "D0949",
+       [
+        1
+       ]
+      ]
+     ],
+     "tn~n-Htb": [
+      [
+       "D0096",
+       [
+        -1
+       ]
+      ],
+      [
+       "D0097",
+       [
+        -1
+       ]
+      ],
+      [
+       "D0571",
+       [
+        -1
+       ]
+      ],
+      [
+       "D0254",
+       [
+        -1
+       ]
+      ],
+      [
+       "D0527",
+       [
+        -1
+       ]
+      ],
+      [
+       "D0953",
+       [
+        -1
+       ]
+      ]
+     ]
+    }
+   },
+   "agrees_with_DD_stage2-parity.json": true
+  },
+  "Q4_A3v2_values": {
+   "verdict": "CONFIRMED",
+   "summary": {
+    "v2_signs_plus": 32,
+    "v2_cases": 32,
+    "v2_entries": 3072,
+    "v2_entry_fails": 0,
+    "v2_worst_ratio_to_T": 0.2305970259743571,
+    "v2_worst_case": "D3020|archived",
+    "withdrawn_minus_sign_by_event": {
+     "archived": [
+      "D2999",
+      "D3020",
+      "D3040",
+      "D3059",
+      "D3263",
+      "D3284",
+      "D3304",
+      "D3323"
+     ],
+     "1TeV": [
+      "D2999",
+      "D3020",
+      "D3040",
+      "D3059",
+      "D3263",
+      "D3284",
+      "D3304",
+      "D3323"
+     ]
+    },
+    "v2_eq_minus_withdrawn": [
+     "D2999",
+     "D3020",
+     "D3040",
+     "D3059",
+     "D3263",
+     "D3284",
+     "D3304",
+     "D3323"
+    ],
+    "v2_vs_withdrawn_max_rel": 5.0892270266175094e-15
+   },
+   "worst_entry": [
+    "mt|helicity|raw",
+    "0",
+    "Re"
+   ],
+   "provenance": {
+    "values_file_sha256": "9ea157ecc2df983d1b03eb4253efb2faddf94782039a7cfa08c9848afbb2c814",
+    "files_sha256_match": "67/67",
+    "append_only_log_prefixes_match": true,
+    "mtimes": {
+     "src/key4.py": "2026-12-11T03:24:18Z",
+     "src/drv4.py": "2026-12-11T03:29:51Z",
+     "src/routeP4.py": "2026-12-11T03:28:31Z",
+     "src/a4_prep.py": "2026-12-11T03:31:01Z",
+     "src/a4_build.py": "2026-12-11T03:31:59Z",
+     "out4/release/batchA3v2-values.json": "2026-12-11T03:54:20Z",
+     "out/release/batchA3-values.json": "2026-12-11T02:44:25Z"
+    },
+    "out4_P_fac_dirs_hold_exactly_the_8_fkey4_ggg_classes": true,
+    "code_reading": "routeP4/a4_prep/a4_build use fkey4 and out4 stores; a4_prep copies non-ggg factors from out/A/fac (keys unchanged by T1d)"
+   }
+  },
+  "Q5_F2": {
+   "verdict": "CONFIRMED",
+   "frozen_spot_check": {
+    "frozen/4b3ef9b2c7d61983/src/rb3_run.py": {
+     "cited_sha256": "4b3ef9b2c7d619831fb42a16715aba9a044fc360b510e197649150ab231d2ee2",
+     "frozen_sha256": "4b3ef9b2c7d619831fb42a16715aba9a044fc360b510e197649150ab231d2ee2",
+     "match": true,
+     "record": "gg-nl0-one-loop-products-stage3-batchA.json"
+    },
+    "frozen/aa88361a13a4708e/srcA/ra3_run.py": {
+     "cited_sha256": "aa88361a13a4708e28144e34d717e7e4fe66c9e9be926be3f18ee9bddb942b07",
+     "frozen_sha256": "aa88361a13a4708e28144e34d717e7e4fe66c9e9be926be3f18ee9bddb942b07",
+     "match": true,
+     "record": "gg-nl0-one-loop-products-stage3-batchA.json"
+    },
+    "frozen/cc32c56e93547504/src/a3_prep.py": {
+     "cited_sha256": "cc32c56e9354750475f7f76485d218102d797cb10485e1dcffe091149b938247",
+     "frozen_sha256": "cc32c56e9354750475f7f76485d218102d797cb10485e1dcffe091149b938247",
+     "match": true,
+     "record": "gg-nl0-one-loop-products-stage3-batchA-supplement.json"
+    }
+   },
+   "summary_archived_L": "only writer: src/lib_ninja.py:151 (library diagnostics); only other reference: src/make_batch.py:49 (record-builder file list for citing hashes). No value pipeline reads it; it is not among the 67 files cited by the A3v2 record, and those all match their sha256."
+  },
+  "Q6_release_table_A3v2": {
+   "rule": "pre-registered (PREREGISTER.json Q6_release_rule)",
+   "counts": {
+    "release": 8,
+    "release-with-label": 8,
+    "withhold": 0
+   },
+   "per_graph": {
+    "D2903": {
+     "decision": "release",
+     "labels": [],
+     "factors_in_line_order": [
+      "T20-",
+      "T04"
+     ],
+     "sign_vs_EE": {
+      "archived": 1,
+      "1TeV": 1
+     },
+     "entries_within_T": {
+      "archived": "96/96",
+      "1TeV": "96/96"
+     },
+     "worst_ratio_to_T": {
+      "archived": 0.0004,
+      "1TeV": 0.0
+     },
+     "DD_flags_C_D1_both_events": true,
+     "withdrawn_value_relation": 1
+    },
+    "D2907": {
+     "decision": "release-with-label",
+     "labels": [
+      "T19: factor-level criterion C misses at the archived event for both T19 parity classes (1 of 64 components, eps^2; |P-B| up to 4.3e-12 x max|factor|, < 2x over 2(a_P+a_B)+1e-12 max); graph-level C passes at both events."
+     ],
+     "factors_in_line_order": [
+      "T19-",
+      "T16"
+     ],
+     "sign_vs_EE": {
+      "archived": 1,
+      "1TeV": 1
+     },
+     "entries_within_T": {
+      "archived": "96/96",
+      "1TeV": "96/96"
+     },
+     "worst_ratio_to_T": {
+      "archived": 0.0798,
+      "1TeV": 0.0
+     },
+     "DD_flags_C_D1_both_events": true,
+     "withdrawn_value_relation": 1
+    },
+    "D2999": {
+     "decision": "release-with-label",
+     "labels": [
+      "T19: factor-level criterion C misses at the archived event for both T19 parity classes (1 of 64 components, eps^2; |P-B| up to 4.3e-12 x max|factor|, < 2x over 2(a_P+a_B)+1e-12 max); graph-level C passes at both events."
+     ],
+     "factors_in_line_order": [
+      "T03",
+      "T19+"
+     ],
+     "sign_vs_EE": {
+      "archived": 1,
+      "1TeV": 1
+     },
+     "entries_within_T": {
+      "archived": "96/96",
+      "1TeV": "96/96"
+     },
+     "worst_ratio_to_T": {
+      "archived": 0.0249,
+      "1TeV": 0.0
+     },
+     "DD_flags_C_D1_both_events": true,
+     "withdrawn_value_relation": -1
+    },
+    "D3005": {
+     "decision": "release-with-label",
+     "labels": [
+      "T19: factor-level criterion C misses at the archived event for both T19 parity classes (1 of 64 components, eps^2; |P-B| up to 4.3e-12 x max|factor|, < 2x over 2(a_P+a_B)+1e-12 max); graph-level C passes at both events."
+     ],
+     "factors_in_line_order": [
+      "T19-",
+      "T07"
+     ],
+     "sign_vs_EE": {
+      "archived": 1,
+      "1TeV": 1
+     },
+     "entries_within_T": {
+      "archived": "96/96",
+      "1TeV": "96/96"
+     },
+     "worst_ratio_to_T": {
+      "archived": 0.0341,
+      "1TeV": 0.0
+     },
+     "DD_flags_C_D1_both_events": true,
+     "withdrawn_value_relation": 1
+    },
+    "D3020": {
+     "decision": "release-with-label",
+     "labels": [
+      "T19: factor-level criterion C misses at the archived event for both T19 parity classes (1 of 64 components, eps^2; |P-B| up to 4.3e-12 x max|factor|, < 2x over 2(a_P+a_B)+1e-12 max); graph-level C passes at both events."
+     ],
+     "factors_in_line_order": [
+      "T01",
+      "T19+"
+     ],
+     "sign_vs_EE": {
+      "archived": 1,
+      "1TeV": 1
+     },
+     "entries_within_T": {
+      "archived": "96/96",
+      "1TeV": "96/96"
+     },
+     "worst_ratio_to_T": {
+      "archived": 0.2306,
+      "1TeV": 0.0
+     },
+     "DD_flags_C_D1_both_events": true,
+     "withdrawn_value_relation": -1
+    },
+    "D3040": {
+     "decision": "release",
+     "labels": [],
+     "factors_in_line_order": [
+      "T15",
+      "T20+"
+     ],
+     "sign_vs_EE": {
+      "archived": 1,
+      "1TeV": 1
+     },
+     "entries_within_T": {
+      "archived": "96/96",
+      "1TeV": "96/96"
+     },
+     "worst_ratio_to_T": {
+      "archived": 0.0008,
+      "1TeV": 0.0
+     },
+     "DD_flags_C_D1_both_events": true,
+     "withdrawn_value_relation": -1
+    },
+    "D3045": {
+     "decision": "release",
+     "labels": [],
+     "factors_in_line_order": [
+      "T20-",
+      "T02"
+     ],
+     "sign_vs_EE": {
+      "archived": 1,
+      "1TeV": 1
+     },
+     "entries_within_T": {
+      "archived": "96/96",
+      "1TeV": "96/96"
+     },
+     "worst_ratio_to_T": {
+      "archived": 0.0026,
+      "1TeV": 0.0
+     },
+     "DD_flags_C_D1_both_events": true,
+     "withdrawn_value_relation": 1
+    },
+    "D3059": {
+     "decision": "release",
+     "labels": [],
+     "factors_in_line_order": [
+      "T08",
+      "T20+"
+     ],
+     "sign_vs_EE": {
+      "archived": 1,
+      "1TeV": 1
+     },
+     "entries_within_T": {
+      "archived": "96/96",
+      "1TeV": "96/96"
+     },
+     "worst_ratio_to_T": {
+      "archived": 0.0001,
+      "1TeV": 0.0
+     },
+     "DD_flags_C_D1_both_events": true,
+     "withdrawn_value_relation": -1
+    },
+    "D3167": {
+     "decision": "release",
+     "labels": [],
+     "factors_in_line_order": [
+      "T22-",
+      "T04"
+     ],
+     "sign_vs_EE": {
+      "archived": 1,
+      "1TeV": 1
+     },
+     "entries_within_T": {
+      "archived": "96/96",
+      "1TeV": "96/96"
+     },
+     "worst_ratio_to_T": {
+      "archived": 0.0,
+      "1TeV": 0.0
+     },
+     "DD_flags_C_D1_both_events": true,
+     "withdrawn_value_relation": 1
+    },
+    "D3171": {
+     "decision": "release-with-label",
+     "labels": [
+      "T21: at 1 TeV route P misses the pre-registered P1 (C0 eps^-1 rel 8.7e-11 vs 1e-12) and P2 (eps^0 2.9e-10 vs 1e-10) thresholds (eta quadrature not converged near eta = 0.864); values not changed; u >= a_B = 2.0e-9 (factor eps^0) covers it, and the stage-3 reviewer's independent values agree within T at 1 TeV for all four T21 graphs."
+     ],
+     "factors_in_line_order": [
+      "T21-",
+      "T14"
+     ],
+     "sign_vs_EE": {
+      "archived": 1,
+      "1TeV": 1
+     },
+     "entries_within_T": {
+      "archived": "96/96",
+      "1TeV": "96/96"
+     },
+     "worst_ratio_to_T": {
+      "archived": 0.0,
+      "1TeV": 0.0501
+     },
+     "DD_flags_C_D1_both_events": true,
+     "withdrawn_value_relation": 1
+    },
+    "D3263": {
+     "decision": "release-with-label",
+     "labels": [
+      "T21: at 1 TeV route P misses the pre-registered P1 (C0 eps^-1 rel 8.7e-11 vs 1e-12) and P2 (eps^0 2.9e-10 vs 1e-10) thresholds (eta quadrature not converged near eta = 0.864); values not changed; u >= a_B = 2.0e-9 (factor eps^0) covers it, and the stage-3 reviewer's independent values agree within T at 1 TeV for all four T21 graphs."
+     ],
+     "factors_in_line_order": [
+      "T03",
+      "T21+"
+     ],
+     "sign_vs_EE": {
+      "archived": 1,
+      "1TeV": 1
+     },
+     "entries_within_T": {
+      "archived": "96/96",
+      "1TeV": "96/96"
+     },
+     "worst_ratio_to_T": {
+      "archived": 0.0,
+      "1TeV": 0.0244
+     },
+     "DD_flags_C_D1_both_events": true,
+     "withdrawn_value_relation": -1
+    },
+    "D3269": {
+     "decision": "release-with-label",
+     "labels": [
+      "T21: at 1 TeV route P misses the pre-registered P1 (C0 eps^-1 rel 8.7e-11 vs 1e-12) and P2 (eps^0 2.9e-10 vs 1e-10) thresholds (eta quadrature not converged near eta = 0.864); values not changed; u >= a_B = 2.0e-9 (factor eps^0) covers it, and the stage-3 reviewer's independent values agree within T at 1 TeV for all four T21 graphs."
+     ],
+     "factors_in_line_order": [
+      "T21-",
+      "T05"
+     ],
+     "sign_vs_EE": {
+      "archived": 1,
+      "1TeV": 1
+     },
+     "entries_within_T": {
+      "archived": "96/96",
+      "1TeV": "96/96"
+     },
+     "worst_ratio_to_T": {
+      "archived": 0.0,
+      "1TeV": 0.0579
+     },
+     "DD_flags_C_D1_both_events": true,
+     "withdrawn_value_relation": 1
+    },
+    "D3284": {
+     "decision": "release-with-label",
+     "labels": [
+      "T21: at 1 TeV route P misses the pre-registered P1 (C0 eps^-1 rel 8.7e-11 vs 1e-12) and P2 (eps^0 2.9e-10 vs 1e-10) thresholds (eta quadrature not converged near eta = 0.864); values not changed; u >= a_B = 2.0e-9 (factor eps^0) covers it, and the stage-3 reviewer's independent values agree within T at 1 TeV for all four T21 graphs."
+     ],
+     "factors_in_line_order": [
+      "T01",
+      "T21+"
+     ],
+     "sign_vs_EE": {
+      "archived": 1,
+      "1TeV": 1
+     },
+     "entries_within_T": {
+      "archived": "96/96",
+      "1TeV": "96/96"
+     },
+     "worst_ratio_to_T": {
+      "archived": 0.0,
+      "1TeV": 0.0497
+     },
+     "DD_flags_C_D1_both_events": true,
+     "withdrawn_value_relation": -1
+    },
+    "D3304": {
+     "decision": "release",
+     "labels": [],
+     "factors_in_line_order": [
+      "T13",
+      "T22+"
+     ],
+     "sign_vs_EE": {
+      "archived": 1,
+      "1TeV": 1
+     },
+     "entries_within_T": {
+      "archived": "96/96",
+      "1TeV": "96/96"
+     },
+     "worst_ratio_to_T": {
+      "archived": 0.0,
+      "1TeV": 0.0
+     },
+     "DD_flags_C_D1_both_events": true,
+     "withdrawn_value_relation": -1
+    },
+    "D3309": {
+     "decision": "release",
+     "labels": [],
+     "factors_in_line_order": [
+      "T22-",
+      "T02"
+     ],
+     "sign_vs_EE": {
+      "archived": 1,
+      "1TeV": 1
+     },
+     "entries_within_T": {
+      "archived": "96/96",
+      "1TeV": "96/96"
+     },
+     "worst_ratio_to_T": {
+      "archived": 0.0,
+      "1TeV": 0.0
+     },
+     "DD_flags_C_D1_both_events": true,
+     "withdrawn_value_relation": 1
+    },
+    "D3323": {
+     "decision": "release",
+     "labels": [],
+     "factors_in_line_order": [
+      "T06",
+      "T22+"
+     ],
+     "sign_vs_EE": {
+      "archived": 1,
+      "1TeV": 1
+     },
+     "entries_within_T": {
+      "archived": "96/96",
+      "1TeV": "96/96"
+     },
+     "worst_ratio_to_T": {
+      "archived": 0.0,
+      "1TeV": 0.0001
+     },
+     "DD_flags_C_D1_both_events": true,
+     "withdrawn_value_relation": -1
+    }
+   },
+   "batch_notes": [
+    "N1/N2/N4 route-B controls not re-run",
+    "route P shares route B's fitted numerator",
+    "route B-sub less accurate than route P (u inflated, honest)"
+   ]
+  },
+  "preregistration": {
+   "path": "<private directory>/ggnl0/run/PREREGISTER.json",
+   "sha256": "806d6afe8f2cc9e43a77c98bd9524789c80139f12d638a4f361878504d048176",
+   "written_utc": "2026-12-11T04:03:26Z"
+  },
+  "inputs_verified_sha256": {
+   "gg-nl0-one-loop-products-stage3-batchA-A2-independent.json": "fa52e8ce0a6e8f21803e39dfb3e15d96c98642a3bd7011cc31c1a4678ae0b20c",
+   "gg-nl0-stage3-sign-defect-root-cause.json": "da993b983d3fb6c875409b046003110a41fb9fe3e7059faa52514b70c77be9e5",
+   "gg-nl0-stage3-sign-control-AA2.json": "0bf7012e184eb263a78505de8eca9544fd35c111d09de1329bfdece631cd8761",
+   "gg-nl0-one-loop-products-stage3-batchA3v2.json": "94538dc2d9b45aa99c8d56d2418500addc918d85d25c3178db96953e76be3d94",
+   "errata/F2-erratum-stage3.json": "4ac0af9c86d58cc50feb3653f00da7fd10b9057530353dbcb7971adda02f089f"
+  },
+  "evidence": {
+   "scripts/prereg.py": "ddc18b80dc91bd89031f46f383405b4a95c376adc407094ad349da32f167355c",
+   "scripts/parity.py": "c2ac52a9faf99305a78c933a1a0ef94ace13c37a26d8b450e86c801c2321d2d6",
+   "scripts/analyse_parity.py": "8c087e65cdf64f7d8a1282f7b941690821f95b6a67a54bb7a5eeed1aba03c403",
+   "scripts/t2d.py": "f34cdd741335e0cf510a20b5e03f24718462d42494424c304efa3179af9dc41a",
+   "scripts/cmp_values.py": "d9b320845d186b30fbaa4656c941f5531abfb962e3d37aa7874396327b4cb179",
+   "scripts/prov.py": "a5eacfed8b7be2b5d028ec44de52a610bebfc335046c01f227145bed3c192e18",
+   "scripts/stage2_parity_mine.py": "c0fdca402c27fe2a0530cd8c195fcde84ead941e60743d361fe3403e013013d1",
+   "scripts/run.sh": "64beebe178666d327bcef230e6c2bb7030f82196c7ab4beb959175a9ea08b292",
+   "scripts/rus.py": "868ab725ff076a3273a562fe14947698878116fa1de6536a5c04bed351f90630",
+   "scripts/write_record.py": "f4d046fc5f07c82efb0bfd9704b00696af10b7fc573af1794adc78d54f8bbded",
+   "run/parity-census.json": "e1bc1a946ba4d5dde978ff88af7a9d5f084fb999f8f8691ee27484112cb1136b",
+   "run/parity-analysis.json": "4ab7ad973e4e4e59e22c2fe3a890491c303c494795ea73f5c6efd9b218186187",
+   "run/t2d-rerun.json": "750d3201a83295518107d7492403da06243a3c5bc4960ebe9230cd6df7760c42",
+   "run/q4-compare.json": "f67ede37c53ca3295c4763ceca3c2429af98b2a62830db424b7161cbcad360df",
+   "run/prov-q5.json": "5571380e6c0075abe8c47c7b1c4126986783cb1d5b08f310356f264bcfcb305f",
+   "run/stage2-parity-mine.json": "89571e0fff0e2b0572fbbd675973e7e6d9ec0023e33cdaad1729d79a46f1e6ad",
+   "logs/costs.jsonl": "d3b8bce868fbd5a535e781c89bbcb1083dbf9ab40e5adb3ba6d1ee5b0844cba6"
+  },
+  "evidence_dir": "<private directory>/ggnl0/",
+  "costs": {
+   "measured_rusage_children_cpu_s": 341.7,
+   "measured_core_h": 0.0949,
+   "runs": [
+    {
+     "cmd": "uv run --offline --no-project --with numpy --with mpmath --with sympy python -B -I scripts/parity.py run/parity-census.json",
+     "wall_s": 0.82,
+     "user_s": 1.529753,
+     "sys_s": 0.111702,
+     "maxrss_kib": 87448,
+     "rc": 0
+    },
+    {
+     "cmd": "uv run --offline --no-project --with numpy --with mpmath --with sympy python -B -I scripts/t2d.py D1263,D1278,D2785 archived,1TeV run/t2d-rerun.json",
+     "wall_s": 68.06,
+     "user_s": 337.871165,
+     "sys_s": 0.7053969999999999,
+     "maxrss_kib": 191928,
+     "rc": 0
+    },
+    {
+     "cmd": "uv run --offline --no-project --with numpy --with mpmath --with sympy python -B -I scripts/stage2_parity_mine.py run/stage2-parity-mine.json",
+     "wall_s": 0.85,
+     "user_s": 1.425307,
+     "sys_s": 0.10620099999999999,
+     "maxrss_kib": 81332,
+     "rc": 0
+    }
+   ],
+   "unmeasured": "direct python3 -I analysis and read-only scripts (analyse_parity, cmp_values, prov, small checks), each < 5 s wall single-threaded; bound <= 0.01 core-h",
+   "upper_bound_core_h": 0.105,
+   "cap_core_h": 3,
+   "pinning": "taskset -c 108-115, RAYON/OMP/OPENBLAS/MKL = 8, from the first command"
+  },
+  "independence_statement": "Independent of the producer and the stage-3 reviewer: separate account; no messages to the producer or the stage-3 reviewer. the producer's and the stage-3 reviewer's files were read as data only, and their directories were not written. I wrote the parity census, the stage-2 parity check, the value comparison, the provenance and F2 checks, and the re-run driver. The re-run driver imports the producer's route-B modules read only, and the producer's old key is imported for grouping. Limits are listed in FAILURES_AND_FINDINGS_FIRST.",
+  "reviewer": "Claude Opus 5.5, independent account; not a fresh context: earlier T1 reviews in this session; no prior contact with the gg n_l^0 work",
+  "content_sha256_definition": "sha256 of json.dumps(record without content_sha256, content_sha256_definition and signature, indent=1, sort_keys=True)",
+  "content_sha256": "2336c6bba68e894c02b0a38f61659a5832139180259770fef866334ebdd47357",
+  "signature": {
+   "role": "independent reviewer",
+   "model": "Claude Opus 5.5",
+   "account": "",
+   "producer": "the producer (different account)",
+   "content_sha256": "2336c6bba68e894c02b0a38f61659a5832139180259770fef866334ebdd47357",
+   "statement": "Independent review result as stated; not a fresh context."
+  }
+ }
+}

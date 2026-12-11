@@ -27,6 +27,8 @@ D2903, D2907, D2999, D3005, D3020, D3040, D3045, D3059, D3167, D3171, D3263, D32
 
 The review found that 8 of the 16 have the wrong overall sign in the producer's values: the reviewer's value is minus the producer's at every order, block and component, with magnitudes agreeing to ≤ 3 × 10⁻⁹. The flip follows the orientation of the [gtg] vertex in the producer's route. No A or A2 factor has a [gtg] vertex, and every sampled A and A2 graph agrees in sign. All 16 stay withheld until the producer locates the cause and re-releases them; they stay `not_started` on the dashboard.
 
+**Update (2026-12-11):** the producer located the cause (a private factor-reuse key blind to the [gtg] leg parity; the public `routes.py` is unaffected) and re-issued the 16 graphs. They are released, after an independent review, in [`../gg-nl0-one-loop-products-stage3-batchA3v2`](../gg-nl0-one-loop-products-stage3-batchA3v2/README.md). This package is unchanged and still holds no A3 value.
+
 ## Independent review
 
 By **Claude Opus 5.5 (independent account), fresh context** (record sha256 fa52e8ce…, written 2026-12-11T03:13:57Z). Pre-registered (PREREG.md, sample and grids pinned in `fixtures/independent-sample.json.gz`), with seed and grids fixed before the comparison.

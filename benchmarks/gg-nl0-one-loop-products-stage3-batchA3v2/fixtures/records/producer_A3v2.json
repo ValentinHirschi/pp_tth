@@ -1,0 +1,1197 @@
+{
+ "schema": "gg-nl0-one-loop-products-stage3-batchA3v2/record-extract/1",
+ "source_record": {
+  "role": "producer_A3v2",
+  "sha256": "94538dc2d9b45aa99c8d56d2418500addc918d85d25c3178db96953e76be3d94"
+ },
+ "extract_rule": "the whole record, every string (keys included) passed through the redaction rule; nothing removed",
+ "redaction_rule": [
+  "a campaign directory prefix (the campaign's checks directory followed by one directory name) -> '<private directory>/'; the campaign's checks directory itself -> removed",
+  "a path under a private file-system root -> '<private path>'",
+  "the name of any directory of the campaign's private checks tree (a worker directory), with any path continuation -> '<private directory>'",
+  "the account name after the model name, and any other account name -> removed",
+  "the producer's two-letter account label -> 'the producer' (possessive: 'the producer's')",
+  "the reviewer of the A3 v2 values' two-letter account label -> 'the A3 v2 reviewer'; the stage-3 reviewer's -> 'the stage-3 reviewer'; any other two-letter account label -> 'another account'",
+  "the at-sign -> ' at '"
+ ],
+ "record": {
+  "schema": "pp-tth-private-milestone-v1",
+  "milestone": "gg-nl0-one-loop-products-stage3-batchA3v2",
+  "written_utc": "2026-12-11T03:56:54Z",
+  "role": "implementation sub-agent (producer the producer), gg n_l^0 one-loop-products stage 3; private",
+  "result_directory": "<private directory>",
+  "failed_or_unmet_first": [
+   {
+    "item": "supersedes the withdrawn batch-A3 record; 8 of its graphs had the wrong overall sign",
+    "detail": "D2999, D3020, D3040, D3059, D3263, D3284, D3304, D3323: withdrawn values = -1 x correct. Root cause and fix: milestones/gg-nl0-stage3-sign-defect-root-cause.json. Values of the other 8 graphs are unchanged (the parity class with the representative's parity reproduces the old factors bit-for-bit)."
+   },
+   {
+    "item": "P1 and P2 fail for T21 at 1 TeV (pre-registered thresholds missed)",
+    "detail": "route-P scalar C0 eps^-1 vs the P1 closed form 8.7e-11 (threshold 1e-12); eps^0 vs oneloopmaster 2.9e-10 (threshold 1e-10). Closed form vs oneloopmaster agree to 1.4e-16, and oneloopmaster at prec 34 equals prec 16 to 5e-16, so route P is the outlier. Post-data diagnostic (src/p_diag_nq.py, not a control): the eta Gauss-Legendre panel is not converged near the zero of A at eta = 0.864 (nq 48: 8.7e-11; nq 72 kappa 0.35 = Pq: 1.0e-11; nq 72 kappa 0.5: 6.6e-16; nq 96: 1.4e-16). Values NOT changed after the data: route P stays at the pre-registered P settings; at factor level a_P (|P - Pr15| + |P - Pq|) for T21 1TeV equals 2.3e-10 at eps^0, slightly below |P - L| (2.9e-10), so a_P alone under-covers by ~1.3x; u = max(|P - B|, a_P, a_B) >= a_B = 2.0e-9 (factor eps^0) covers the route-P error there. Other 7 factor/event cases pass P1 (<= 1.9e-16) and P2 (<= 5e-16).",
+    "P1": {
+     "archived|T19": {
+      "C0_eps-1_rel": 1.9349650929660912e-16,
+      "Q2_eps-1_minus_1/4": 5.782411586589357e-19,
+      "pass_1e-12": true
+     },
+     "archived|T20": {
+      "C0_eps-1_rel": 1.8016447181616403e-16,
+      "Q2_eps-1_minus_1/4": 5.782411586589357e-19,
+      "pass_1e-12": true
+     },
+     "archived|T21": {
+      "C0_eps-1_rel": 2.3244938987986874e-18,
+      "Q2_eps-1_minus_1/4": 1.2287624621502384e-18,
+      "pass_1e-12": true
+     },
+     "archived|T22": {
+      "C0_eps-1_rel": 3.186396558546469e-17,
+      "Q2_eps-1_minus_1/4": 1.0119220276531375e-18,
+      "pass_1e-12": true
+     },
+     "1TeV|T19": {
+      "C0_eps-1_rel": 1.7460906240401943e-16,
+      "Q2_eps-1_minus_1/4": 6.143812310751192e-19,
+      "pass_1e-12": true
+     },
+     "1TeV|T20": {
+      "C0_eps-1_rel": 1.2996308725352717e-16,
+      "Q2_eps-1_minus_1/4": 1.899612556375644e-18,
+      "pass_1e-12": true
+     },
+     "1TeV|T21": {
+      "C0_eps-1_rel": 8.738320354879318e-11,
+      "Q2_eps-1_minus_1/4": 1.1926223897340549e-18,
+      "pass_1e-12": false
+     },
+     "1TeV|T22": {
+      "C0_eps-1_rel": 2.9116565984548354e-18,
+      "Q2_eps-1_minus_1/4": 1.4591554238034081e-18,
+      "pass_1e-12": true
+     }
+    },
+    "P2_P4": {
+     "archived": {
+      "T19": {
+       "a1": 3.7310403982676235,
+       "a3": -2.270465645421939,
+       "P": {
+        "-2": 1.3962984484816047e-18,
+        "-1": 1.0888137792367254e-17,
+        "0": 3.484204093557521e-16
+       },
+       "Pr15": {
+        "-2": 1.0136742866591909e-18,
+        "-1": 1.0888137792367254e-17,
+        "0": 3.484204093557521e-16
+       },
+       "Pflip": {
+        "-2": 1.3962984484816047e-18,
+        "-1": 0.8962017665466209,
+        "0": 0.40780541781077534
+       },
+       "P2_pass": true,
+       "P4_fails_as_required": true,
+       "P1": {
+        "C0raw_eps-1": [
+         2.7557428801993143e-06,
+         1.7429803840851547e-05
+        ],
+        "Q2one_eps-1": [
+         0.25,
+         0.0
+        ]
+       }
+      },
+      "T20": {
+       "a1": -2.4894617277979774,
+       "a3": 3.0746189125481553,
+       "P": {
+        "-2": 1.7873789343260898e-18,
+        "-1": 8.263890417561215e-17,
+        "0": 3.890478129775843e-16
+       },
+       "Pr15": {
+        "-2": 1.0374010019886702e-18,
+        "-1": 1.6503646803019606e-16,
+        "0": 3.6885270137310842e-16
+       },
+       "Pflip": {
+        "-2": 1.7873789343260898e-18,
+        "-1": 0.9153074623342968,
+        "0": 0.5257393668713448
+       },
+       "P2_pass": true,
+       "P4_fails_as_required": true,
+       "P1": {
+        "C0raw_eps-1": [
+         1.263360858459748e-06,
+         1.8800064171012233e-05
+        ],
+        "Q2one_eps-1": [
+         0.25,
+         0.0
+        ]
+       }
+      },
+      "T21": {
+       "a1": 2.3227011837867124,
+       "a3": -2.270465645421939,
+       "P": {
+        "-2": 8.855289834750742e-19,
+        "-1": 7.01312396839149e-18,
+        "0": 1.72630743837329e-16
+       },
+       "Pr15": {
+        "-2": 4.450409308648813e-19,
+        "-1": 1.5105190085766286e-17,
+        "0": 1.72630743837329e-16
+       },
+       "Pflip": {
+        "-2": 8.855289834750742e-19,
+        "-1": 0.9283000235301013,
+        "0": 0.42241132865447456
+       },
+       "P2_pass": true,
+       "P4_fails_as_required": true,
+       "P1": {
+        "C0raw_eps-1": [
+         1.6488958676895713e-07,
+         2.2774063512344996e-05
+        ],
+        "Q2one_eps-1": [
+         0.25,
+         0.0
+        ]
+       }
+      },
+      "T22": {
+       "a1": -2.4894617277979774,
+       "a3": 2.7601265871301415,
+       "P": {
+        "-2": 9.807646265154861e-19,
+        "-1": 1.2253576100015776e-17,
+        "0": 3.350227202946181e-16
+       },
+       "Pr15": {
+        "-2": 1.602395533788866e-18,
+        "-1": 1.2253576100015776e-17,
+        "0": 3.1613276434149793e-16
+       },
+       "Pflip": {
+        "-2": 9.807646265154861e-19,
+        "-1": 0.9224440374771786,
+        "0": 0.5298385124062013
+       },
+       "P2_pass": true,
+       "P4_fails_as_required": true,
+       "P1": {
+        "C0raw_eps-1": [
+         6.546354696967331e-07,
+         1.9926338374712427e-05
+        ],
+        "Q2one_eps-1": [
+         0.25,
+         0.0
+        ]
+       }
+      }
+     },
+     "1TeV": {
+      "T19": {
+       "a1": 15.090306082189699,
+       "a3": -15.168009254807227,
+       "P": {
+        "-2": 1.5725799945835745e-18,
+        "-1": 3.953799712023539e-17,
+        "0": 2.232518492112469e-16
+       },
+       "Pr15": {
+        "-2": 3.4471891374609654e-19,
+        "-1": 4.0084228939505016e-17,
+        "0": 2.232518492112469e-16
+       },
+       "Pflip": {
+        "-2": 1.5725799945835745e-18,
+        "-1": 0.6318424410915038,
+        "0": 1.67775812429619
+       },
+       "P2_pass": true,
+       "P4_fails_as_required": true,
+       "P1": {
+        "C0raw_eps-1": [
+         -5.542479752120085e-09,
+         3.3902289707003823e-06
+        ],
+        "Q2one_eps-1": [
+         0.25,
+         0.0
+        ]
+       }
+      },
+      "T20": {
+       "a1": -10.912805407640544,
+       "a3": 10.080016754641372,
+       "P": {
+        "-2": 1.0870544942373958e-18,
+        "-1": 6.271089149114407e-17,
+        "0": 4.978130420452291e-16
+       },
+       "Pr15": {
+        "-2": 6.481940651630588e-19,
+        "-1": 6.179618955554948e-17,
+        "0": 5.399540555948475e-16
+       },
+       "Pflip": {
+        "-2": 1.0870544942373958e-18,
+        "-1": 0.6965374229042436,
+        "0": 1.603610184029458
+       },
+       "P2_pass": true,
+       "P4_fails_as_required": true,
+       "P1": {
+        "C0raw_eps-1": [
+         -1.2347385827248968e-07,
+         4.886556770074785e-06
+        ],
+        "Q2one_eps-1": [
+         0.25,
+         0.0
+        ]
+       }
+      },
+      "T21": {
+       "a1": 2.394745887492818,
+       "a3": -15.168009254807227,
+       "P": {
+        "-2": 1.0397718844145306e-18,
+        "-1": 3.618278995911589e-11,
+        "0": 2.8909645757904476e-10
+       },
+       "Pr15": {
+        "-2": 5.434858695786334e-19,
+        "-1": 3.618278995911589e-11,
+        "0": 2.8909645757904476e-10
+       },
+       "Pflip": {
+        "-2": 1.0397718844145306e-18,
+        "-1": 0.7140088910669866,
+        "0": 1.8959381954443433
+       },
+       "P2_pass": false,
+       "P4_fails_as_required": true,
+       "P1": {
+        "C0raw_eps-1": [
+         -3.4319591946433528e-06,
+         5.84091826304653e-06
+        ],
+        "Q2one_eps-1": [
+         0.25,
+         0.0
+        ]
+       }
+      },
+      "T22": {
+       "a1": -10.912805407640544,
+       "a3": 11.660239062207825,
+       "P": {
+        "-2": 1.4136904616427947e-18,
+        "-1": 9.933711976619691e-18,
+        "0": 2.543030266014641e-16
+       },
+       "Pr15": {
+        "-2": 7.207766794890037e-19,
+        "-1": 6.507908231982114e-17,
+        "0": 2.543030266014641e-16
+       },
+       "Pflip": {
+        "-2": 1.4136904616427947e-18,
+        "-1": 0.682189244486696,
+        "0": 1.5705769480882876
+       },
+       "P2_pass": true,
+       "P4_fails_as_required": true,
+       "P1": {
+        "C0raw_eps-1": [
+         9.583078969721644e-08,
+         4.5444741579762525e-06
+        ],
+        "Q2one_eps-1": [
+         0.25,
+         0.0
+        ]
+       }
+      }
+     }
+    },
+    "diagnostic": [
+     {
+      "nq": 48,
+      "kappa": 0.5,
+      "rel_eps-1_vs_closed": 8.738320354879318e-11,
+      "rel_eps0_vs_lib": 2.890964646354667e-10
+     },
+     {
+      "nq": 72,
+      "kappa": 0.35,
+      "rel_eps-1_vs_closed": 1.0258051024785483e-11,
+      "rel_eps0_vs_lib": 3.747181306991241e-11
+     },
+     {
+      "nq": 72,
+      "kappa": 0.5,
+      "rel_eps-1_vs_closed": 6.645511341719879e-16,
+      "rel_eps0_vs_lib": 2.6565514313016464e-15
+     },
+     {
+      "nq": 96,
+      "kappa": 0.5,
+      "rel_eps-1_vs_closed": 1.3978938169907129e-16,
+      "rel_eps0_vs_lib": 5.1771744450179284e-17
+     },
+     {
+      "nq": 144,
+      "kappa": 0.5,
+      "rel_eps-1_vs_closed": 1.3978938169907129e-16,
+      "rel_eps0_vs_lib": 5.1771744450179284e-17
+     }
+    ]
+   },
+   {
+    "item": "factor-level C fails for both T19 parity classes at the archived event (1 of 64 components at eps^2)",
+    "detail": "|P - B| = 3.7e-12 / 4.3e-12 x max|factor| at eps^2 exceeds 2(a_P + a_B) + 1e-12 max by < 2x; graph-level C passes for all 16 graphs at both events (same item as in the withdrawn record)."
+   },
+   {
+    "item": "route-B sub less accurate than route P",
+    "detail": "factor eps^0 vs NinjaRS: route P <= 1.7e-12 (T21 1TeV 2.9e-10); route B-sub up to 2.3e-6 (T21 archived). u for the graphs containing T21/T22 archived and T19 1TeV is set by |P - B| or a_B (up to 5.8e-8 relative per graph); it is honest but larger than route P's own precision."
+   },
+   {
+    "item": "route P shares route B's fitted numerator",
+    "detail": "stated in C7: the two routes for T19-T22 are independent in the integration (closed-form xi integral + contour quadrature vs sector decomposition with endpoint subtraction) but not in the tensor numerator; the NinjaRS D1 check (independent numerator) covers graph orders <= -1 / factor orders <= eps^0 only."
+   },
+   {
+    "item": "the extra route-B N1/N2/N4 controls of the withdrawn record were not re-run",
+    "detail": "they look up factor labels by the old key; replaced by the pre-declared sign control (SC-L, SC-O) and P4, which are re-run."
+   }
+  ],
+  "supersedes": {
+   "record": "<private directory>/milestones/gg-nl0-one-loop-products-stage3-batchA3.json",
+   "sha256": "9be78053eb40a9375579be91076106f87d99899bc7eb6cee6951102a4c61624d"
+  },
+  "graphs": {
+   "n": 16,
+   "names": [
+    "D2903",
+    "D2907",
+    "D2999",
+    "D3005",
+    "D3020",
+    "D3040",
+    "D3045",
+    "D3059",
+    "D3167",
+    "D3171",
+    "D3263",
+    "D3269",
+    "D3284",
+    "D3304",
+    "D3309",
+    "D3323"
+   ]
+  },
+  "results": {
+   "archived": {
+    "C_fail": [],
+    "D1_fail": [],
+    "max_rel_P_minus_B": 5.7653485558069516e-08,
+    "max_rel_P_minus_L": 1.6419677633582896e-14,
+    "P4": {
+     "n": 16,
+     "failing_C": 16,
+     "not_failing": []
+    }
+   },
+   "1TeV": {
+    "C_fail": [],
+    "D1_fail": [],
+    "max_rel_P_minus_B": 1.4143919349673182e-08,
+    "max_rel_P_minus_L": 5.83330945315609e-13,
+    "P4": {
+     "n": 16,
+     "failing_C": 16,
+     "not_failing": []
+    }
+   }
+  },
+  "sign_control": {
+   "definition": "see the root-cause record (pre-declared)",
+   "results": {
+    "SC-L_vs_released_A": {
+     "n_pass": 24,
+     "n_fail": 0,
+     "failing_graphs": []
+    },
+    "SC-O_vs_released_A": {
+     "n_pass": 24,
+     "n_fail": 0,
+     "failing_graphs": []
+    },
+    "SC-old_routeB_vs_released_A": {
+     "n_pass": 16,
+     "n_fail": 8,
+     "failing_graphs": [
+      "D1229",
+      "D1233",
+      "D1263",
+      "D1278"
+     ]
+    },
+    "SC-L_vs_new_A3": {
+     "n_pass": 32,
+     "n_fail": 0,
+     "failing_graphs": []
+    },
+    "SC-O_vs_new_A3": {
+     "n_pass": 32,
+     "n_fail": 0,
+     "failing_graphs": []
+    },
+    "SC-L_vs_withdrawn_A3": {
+     "n_pass": 16,
+     "n_fail": 16,
+     "failing_graphs": [
+      "D2999",
+      "D3020",
+      "D3040",
+      "D3059",
+      "D3263",
+      "D3284",
+      "D3304",
+      "D3323"
+     ]
+    },
+    "SC-old_routeA_vs_withdrawn_A3": {
+     "n_pass": 0,
+     "n_fail": 32,
+     "failing_graphs": [
+      "D2903",
+      "D2907",
+      "D2999",
+      "D3005",
+      "D3020",
+      "D3040",
+      "D3045",
+      "D3059",
+      "D3167",
+      "D3171",
+      "D3263",
+      "D3269",
+      "D3284",
+      "D3304",
+      "D3309",
+      "D3323"
+     ]
+    },
+    "SC-old_routeB_vs_withdrawn_A3": {
+     "n_pass": 0,
+     "n_fail": 32,
+     "failing_graphs": [
+      "D2903",
+      "D2907",
+      "D2999",
+      "D3005",
+      "D3020",
+      "D3040",
+      "D3045",
+      "D3059",
+      "D3167",
+      "D3171",
+      "D3263",
+      "D3269",
+      "D3284",
+      "D3304",
+      "D3309",
+      "D3323"
+     ]
+    }
+   }
+  },
+  "reviewer_comparison": {
+   "first_looked_utc": "2026-12-11T03:54:32Z (after the fix and the sign control had passed; logged)",
+   "tolerance": "T = max(3 u_DD, 3 e_mine, 1e-12 G) per entry, as in the review record",
+   "new_A3": {
+    "n": 32,
+    "pass_T": 32,
+    "sign_agrees": 32,
+    "max_over_T": 0.2305970259743571
+   },
+   "withdrawn_A3_sign_disagree": [
+    "D2999",
+    "D3020",
+    "D3040",
+    "D3059",
+    "D3263",
+    "D3284",
+    "D3304",
+    "D3323"
+   ],
+   "file": "out4/cmp/A3v2-vs-review.json"
+  },
+  "factor_level_parity_classes": {
+   "archived": {
+    "T20+": {
+     "key": "14d0c238bd5ec27e",
+     "C_pass": true,
+     "max_rel_P_minus_B_by_order": [
+      1.2853574976814964e-17,
+      4.3759186917092217e-13,
+      4.257638560986263e-12,
+      3.08963320159941e-11,
+      1.6102244152173457e-10
+     ],
+     "max_rel_aP_by_order": [
+      2.5273901526790987e-17,
+      1.2102536288334322e-16,
+      4.990003545467312e-16,
+      1.4035811779197312e-15,
+      5.084438297307669e-15
+     ],
+     "max_rel_aB_by_order": [
+      0.0,
+      7.125986234077864e-10,
+      6.810410990890997e-09,
+      3.3138053531322244e-08,
+      1.0888896107840033e-07
+     ],
+     "max_rel_P_minus_L_orders_-2..0": [
+      1.2853574976778245e-17,
+      2.3006227297719694e-13,
+      4.894387935490697e-13
+     ],
+     "P4_Pflip_fails_C": true
+    },
+    "T22+": {
+     "key": "25bfb4d6b2705221",
+     "C_pass": true,
+     "max_rel_P_minus_B_by_order": [
+      8.004135094090376e-18,
+      1.397265828792186e-10,
+      1.5645899534536485e-09,
+      8.861009000053018e-09,
+      3.394568050323654e-08
+     ],
+     "max_rel_aP_by_order": [
+      1.008691505831094e-17,
+      2.392925996212635e-16,
+      2.6701625181685467e-16,
+      1.0895441023320073e-15,
+      6.446607520122356e-15
+     ],
+     "max_rel_aB_by_order": [
+      0.0,
+      7.031995547388142e-08,
+      7.705405533716231e-07,
+      4.276330524928761e-06,
+      1.604324468932305e-05
+     ],
+     "max_rel_P_minus_L_orders_-2..0": [
+      8.004135106388307e-18,
+      2.9804698877405954e-13,
+      6.467133105271246e-13
+     ],
+     "P4_Pflip_fails_C": true
+    },
+    "T22-": {
+     "key": "37ff016e521a73f3",
+     "C_pass": true,
+     "max_rel_P_minus_B_by_order": [
+      1.2393127016031422e-17,
+      1.3972654982503249e-10,
+      1.564618476374979e-09,
+      8.861092306185839e-09,
+      3.394692497837866e-08
+     ],
+     "max_rel_aP_by_order": [
+      1.5660156337486762e-17,
+      1.7990537323817895e-16,
+      3.77618004693415e-16,
+      1.393086283889562e-15,
+      8.045384034404216e-15
+     ],
+     "max_rel_aB_by_order": [
+      0.0,
+      7.03199554730859e-08,
+      7.705405675914113e-07,
+      4.276328848725891e-06,
+      1.6043286639492255e-05
+     ],
+     "max_rel_P_minus_L_orders_-2..0": [
+      1.2393127035074051e-17,
+      3.059574508281433e-13,
+      4.943291207766295e-13
+     ],
+     "P4_Pflip_fails_C": true
+    },
+    "T19+": {
+     "key": "7b609d3b1bbea69f",
+     "C_pass": false,
+     "max_rel_P_minus_B_by_order": [
+      1.070620822808293e-17,
+      3.052352372507708e-16,
+      1.3484205029560754e-13,
+      3.7061496146175445e-12,
+      3.0637931156735677e-10
+     ],
+     "max_rel_aP_by_order": [
+      1.5400941441314785e-17,
+      1.8341805966953447e-16,
+      4.0871854341735464e-16,
+      1.5268553913659866e-15,
+      6.057145075325299e-15
+     ],
+     "max_rel_aB_by_order": [
+      0.0,
+      1.4826559482281553e-13,
+      1.9884875850460204e-12,
+      1.4980267634942573e-11,
+      6.175666994935418e-10
+     ],
+     "max_rel_P_minus_L_orders_-2..0": [
+      1.070620822808512e-17,
+      3.2178879495533796e-13,
+      1.0811497803773975e-12
+     ],
+     "P4_Pflip_fails_C": true
+    },
+    "T20-": {
+     "key": "7da05d81b32a5f77",
+     "C_pass": true,
+     "max_rel_P_minus_B_by_order": [
+      1.1923477018692683e-17,
+      4.3760750785227466e-13,
+      4.251339748652364e-12,
+      3.05358162114373e-11,
+      1.895930532501674e-10
+     ],
+     "max_rel_aP_by_order": [
+      1.476379093565166e-17,
+      1.2797618468137618e-16,
+      3.0256340720835557e-16,
+      1.5975806323428667e-15,
+      9.533388387702566e-15
+     ],
+     "max_rel_aB_by_order": [
+      0.0,
+      7.125987620472701e-10,
+      6.8104309759359275e-09,
+      3.313886610705331e-08,
+      1.0891759061027071e-07
+     ],
+     "max_rel_P_minus_L_orders_-2..0": [
+      1.19234770186588e-17,
+      4.876470561198485e-13,
+      1.2211881188847835e-12
+     ],
+     "P4_Pflip_fails_C": true
+    },
+    "T19-": {
+     "key": "7fdf29cb429a3eca",
+     "C_pass": false,
+     "max_rel_P_minus_B_by_order": [
+      1.0403589571570753e-17,
+      3.281081997777534e-16,
+      1.3419361534579468e-13,
+      4.266163120115215e-12,
+      3.0611928020351287e-10
+     ],
+     "max_rel_aP_by_order": [
+      1.1194536782544025e-17,
+      2.456092775873711e-16,
+      5.024265042075059e-16,
+      1.2200855155913805e-15,
+      5.418326164863594e-15
+     ],
+     "max_rel_aB_by_order": [
+      0.0,
+      1.4840565629496632e-13,
+      2.0072275883717582e-12,
+      1.583576886584846e-11,
+      6.288685400606741e-10
+     ],
+     "max_rel_P_minus_L_orders_-2..0": [
+      1.0403589571570022e-17,
+      2.725680741656568e-13,
+      6.606439315343996e-13
+     ],
+     "P4_Pflip_fails_C": true
+    },
+    "T21+": {
+     "key": "9d777a9147b40bad",
+     "C_pass": true,
+     "max_rel_P_minus_B_by_order": [
+      9.052731961293494e-18,
+      1.6294748391033242e-07,
+      2.273220646920443e-06,
+      1.5975492720486494e-05,
+      7.545478147098997e-05
+     ],
+     "max_rel_aP_by_order": [
+      9.72474197457563e-18,
+      1.1472880583148048e-16,
+      3.61589787833907e-16,
+      1.8330854832522913e-15,
+      1.0866961312074472e-14
+     ],
+     "max_rel_aB_by_order": [
+      0.0,
+      1.8616491209473866e-05,
+      0.00025627210103343193,
+      0.001778321253920172,
+      0.008298929764351443
+     ],
+     "max_rel_P_minus_L_orders_-2..0": [
+      9.05271427352133e-18,
+      5.28046768748951e-13,
+      1.1401074712768894e-12
+     ],
+     "P4_Pflip_fails_C": true
+    },
+    "T21-": {
+     "key": "c55210983bf0f252",
+     "C_pass": true,
+     "max_rel_P_minus_B_by_order": [
+      7.301506510285224e-18,
+      1.6294748392586717e-07,
+      2.273220615535816e-06,
+      1.5975493248869356e-05,
+      7.545476503409043e-05
+     ],
+     "max_rel_aP_by_order": [
+      1.0822781966563376e-17,
+      7.146545676326085e-17,
+      3.3336931242377657e-16,
+      1.0922765074948374e-15,
+      8.298318226419993e-15
+     ],
+     "max_rel_aB_by_order": [
+      0.0,
+      1.8616491209422583e-05,
+      0.00025627210100344697,
+      0.0017783212550012654,
+      0.00829892975441761
+     ],
+     "max_rel_P_minus_L_orders_-2..0": [
+      7.301492244162274e-18,
+      7.621658349207287e-13,
+      1.6123535753307702e-12
+     ],
+     "P4_Pflip_fails_C": true
+    }
+   },
+   "1TeV": {
+    "T20+": {
+     "key": "14d0c238bd5ec27e",
+     "C_pass": true,
+     "max_rel_P_minus_B_by_order": [
+      8.490361718539878e-18,
+      9.071854594798214e-12,
+      3.190322609731165e-10,
+      2.488001451902023e-09,
+      9.351526732872357e-09
+     ],
+     "max_rel_aP_by_order": [
+      8.407119370148322e-18,
+      8.540413412756186e-17,
+      4.2541782733043313e-16,
+      9.412057432953108e-16,
+      4.1875038283030225e-15
+     ],
+     "max_rel_aB_by_order": [
+      0.0,
+      4.5313877556187655e-09,
+      8.296012506089704e-08,
+      5.339869227645549e-07,
+      1.987991760464621e-06
+     ],
+     "max_rel_P_minus_L_orders_-2..0": [
+      1.1201265589288223e-17,
+      3.331375751635027e-13,
+      1.0039903017330102e-12
+     ],
+     "P4_Pflip_fails_C": true
+    },
+    "T22+": {
+     "key": "25bfb4d6b2705221",
+     "C_pass": true,
+     "max_rel_P_minus_B_by_order": [
+      4.8348237439954676e-18,
+      1.9311244120276875e-11,
+      1.655554006003339e-10,
+      7.183685239459428e-10,
+      2.018866588639898e-09
+     ],
+     "max_rel_aP_by_order": [
+      5.678738075077597e-18,
+      8.328448094538933e-17,
+      2.482956448885013e-16,
+      6.280211683501778e-16,
+      3.02955318893843e-15
+     ],
+     "max_rel_aB_by_order": [
+      0.0,
+      7.921002753360678e-09,
+      6.362408738712713e-08,
+      2.603582677110304e-07,
+      7.255022478339789e-07
+     ],
+     "max_rel_P_minus_L_orders_-2..0": [
+      6.449742482759464e-18,
+      4.061776454222594e-13,
+      8.048915159623193e-13
+     ],
+     "P4_Pflip_fails_C": true
+    },
+    "T22-": {
+     "key": "37ff016e521a73f3",
+     "C_pass": true,
+     "max_rel_P_minus_B_by_order": [
+      5.142879337424072e-18,
+      1.9311270666927603e-11,
+      1.6556608846100662e-10,
+      7.178266770849202e-10,
+      2.0244262142156355e-09
+     ],
+     "max_rel_aP_by_order": [
+      6.794314322386977e-18,
+      8.409679081630807e-17,
+      2.0571517349696288e-16,
+      8.900599274211245e-16,
+      2.7928818081152565e-15
+     ],
+     "max_rel_aB_by_order": [
+      0.0,
+      7.921002925545453e-09,
+      6.362412709755347e-08,
+      2.6035702256473686e-07,
+      7.255242929152838e-07
+     ],
+     "max_rel_P_minus_L_orders_-2..0": [
+      6.860694226439453e-18,
+      4.409116086881324e-13,
+      8.35142378407612e-13
+     ],
+     "P4_Pflip_fails_C": true
+    },
+    "T19+": {
+     "key": "7b609d3b1bbea69f",
+     "C_pass": true,
+     "max_rel_P_minus_B_by_order": [
+      5.923919460110663e-18,
+      1.9308819171683996e-08,
+      1.9291447784934544e-07,
+      1.0394289195891876e-06,
+      3.857669821558592e-06
+     ],
+     "max_rel_aP_by_order": [
+      6.806890830683745e-18,
+      1.114697521295623e-16,
+      2.338114214614013e-16,
+      6.317236736757198e-16,
+      3.254507407783599e-15
+     ],
+     "max_rel_aB_by_order": [
+      0.0,
+      1.332831153912833e-06,
+      1.5052542322229851e-05,
+      8.769472025815542e-05,
+      0.0003507405763896124
+     ],
+     "max_rel_P_minus_L_orders_-2..0": [
+      8.654311401975563e-18,
+      4.789677288839413e-13,
+      8.050938046861085e-13
+     ],
+     "P4_Pflip_fails_C": true
+    },
+    "T20-": {
+     "key": "7da05d81b32a5f77",
+     "C_pass": true,
+     "max_rel_P_minus_B_by_order": [
+      6.996601923015484e-18,
+      9.07184225303876e-12,
+      3.1903445020417677e-10,
+      2.4875822901470718e-09,
+      9.35596103547197e-09
+     ],
+     "max_rel_aP_by_order": [
+      7.740542026561029e-18,
+      6.265828831481256e-17,
+      4.492913011924128e-16,
+      9.42302888311713e-16,
+      4.80382472528995e-15
+     ],
+     "max_rel_aB_by_order": [
+      0.0,
+      4.531387652629445e-09,
+      8.296013236135119e-08,
+      5.339870471749753e-07,
+      1.9879847394006784e-06
+     ],
+     "max_rel_P_minus_L_orders_-2..0": [
+      9.230560364829874e-18,
+      3.6057393051204276e-13,
+      6.978589520039192e-13
+     ],
+     "P4_Pflip_fails_C": true
+    },
+    "T19-": {
+     "key": "7fdf29cb429a3eca",
+     "C_pass": true,
+     "max_rel_P_minus_B_by_order": [
+      4.762573353539995e-18,
+      1.9308819359549663e-08,
+      1.9291451621338647e-07,
+      1.0394310104799852e-06,
+      3.857683318148089e-06
+     ],
+     "max_rel_aP_by_order": [
+      5.9315541278385106e-18,
+      7.402930812402574e-17,
+      1.653296416343546e-16,
+      6.695340190074613e-16,
+      2.256310503354612e-15
+     ],
+     "max_rel_aB_by_order": [
+      0.0,
+      1.3328311541633263e-06,
+      1.5052542359467232e-05,
+      8.769471967914242e-05,
+      0.00035074055310571736
+     ],
+     "max_rel_P_minus_L_orders_-2..0": [
+      6.957689609689179e-18,
+      2.426602999328957e-13,
+      9.23683830599081e-13
+     ],
+     "P4_Pflip_fails_C": true
+    },
+    "T21+": {
+     "key": "9d777a9147b40bad",
+     "C_pass": true,
+     "max_rel_P_minus_B_by_order": [
+      1.0272531676649381e-17,
+      2.9793475358220126e-11,
+      2.2124937723303002e-10,
+      8.42600796755992e-10,
+      2.26027539111649e-09
+     ],
+     "max_rel_aP_by_order": [
+      2.8828497216316624e-17,
+      3.109378835554725e-11,
+      2.3259533547396444e-10,
+      8.908977834681203e-10,
+      2.3347978524296755e-09
+     ],
+     "max_rel_aB_by_order": [
+      0.0,
+      3.755841776147764e-10,
+      2.0324572436643277e-09,
+      5.499278457305809e-09,
+      1.0314815408095707e-08
+     ],
+     "max_rel_P_minus_L_orders_-2..0": [
+      1.3314308122563626e-17,
+      3.8213985754074373e-11,
+      2.8513711036338934e-10
+     ],
+     "P4_Pflip_fails_C": true
+    },
+    "T21-": {
+     "key": "c55210983bf0f252",
+     "C_pass": true,
+     "max_rel_P_minus_B_by_order": [
+      6.941115873590888e-18,
+      2.979352146401387e-11,
+      2.2124871899655162e-10,
+      8.425825526910229e-10,
+      2.2749664525836847e-09
+     ],
+     "max_rel_aP_by_order": [
+      2.0614900830002324e-17,
+      3.109378756945078e-11,
+      2.3259515707820064e-10,
+      8.9089732020981e-10,
+      2.334798128981122e-09
+     ],
+     "max_rel_aB_by_order": [
+      0.0,
+      3.7558401913876817e-10,
+      2.0324742054961766e-09,
+      5.499255569742053e-09,
+      1.0327124949410531e-08
+     ],
+     "max_rel_P_minus_L_orders_-2..0": [
+      8.996434215484477e-18,
+      3.8296958232347106e-11,
+      2.8492767102991594e-10
+     ],
+     "P4_Pflip_fails_C": true
+    }
+   }
+  },
+  "values": {
+   "file": "<private directory>/out4/release/batchA3v2-values.json",
+   "sha256": "9ea157ecc2df983d1b03eb4253efb2faddf94782039a7cfa08c9848afbb2c814",
+   "content": "per graph and event: value (route P central), u, a_P, a_B, |P-B| per order eps^-4..eps^1 for 4 blocks x raw/exp; C, D1 flags"
+  },
+  "routes": {
+   "P": "own semi-analytic (C7): closed-form xi integral (2F1), eta Gauss-Legendre on a complex contour (nq 48, kappa 0.5), Cauchy circle r 0.25, M 48, 30 digits; variants Pr15 (r 0.15), Pq (nq 72, kappa 0.35, 34 digits), Pflip (P4); partners route A prod (PNlow, Plam4 vary the partners)",
+   "B": "own sector decomposition with endpoint subtraction (C3), sub (J 6); controls subN45, sublam03",
+   "L": "NinjaRS tensor factors through eps^0 (D1)",
+   "key": "factor reuse per src/key4.py fkey4 (parity-aware); stores out4/"
+  },
+  "protocol": "C7 unchanged (PROTOCOL-C5.md); route-P settings unchanged after the data; P1-P4 as pre-registered",
+  "costs_measured": {
+   "route_P_parity_classes": {
+    "runs": 8,
+    "cpu_h": 1.998,
+    "wall_h_sum_of_runs": 2.026,
+    "max_rss_MiB": 87.9
+   },
+   "route_B_classes_and_library": {
+    "runs": 12,
+    "cpu_h": 0.083,
+    "wall_h_sum_of_runs": 0.084,
+    "max_rss_MiB": 232.8
+   },
+   "sign_control_factors": {
+    "runs": 4,
+    "cpu_h": 0.058,
+    "wall_h_sum_of_runs": 0.058,
+    "max_rss_MiB": 232.8
+   },
+   "own_factor_diagnosis": {
+    "runs": 2,
+    "cpu_h": 0.082,
+    "wall_h_sum_of_runs": 0.083,
+    "max_rss_MiB": 191.5
+   },
+   "graph_assembly_and_controls": {
+    "runs": 28,
+    "cpu_h": 0.27,
+    "wall_h_sum_of_runs": 0.281,
+    "max_rss_MiB": 150.1
+   }
+  },
+  "files_sha256": {
+   "<private directory>/src/key4.py": "bc6367b743595ad657f5a4c10bf0a89d9fdf06264a0ae6d0d4a42f97088284f8",
+   "<private directory>/src/drv4.py": "0bcf1133e9a20f5aba4851d80c2885df4f3511bd04d06e3aac3cd74ef84e9989",
+   "<private directory>/src/own4.py": "d2b145c3a4980e75c4e4498e662ce642f8073aedf8a329f2962d679c3dac0999",
+   "<private directory>/src/sign_probe.py": "40c0c5edc3058a6fa9a8a453f2b4e8146b5239695c7841f46dc94f6460965426",
+   "<private directory>/src/sign4_check.py": "17410a98563cbd0d99c750e74143c0e5e29fe0bbfb92168c72a13c99b5a63dd6",
+   "<private directory>/src/sign4_census_B.py": "ca06d7a15cea1019551d3a2129d250a05ec587d7230f73b6d165d4bc1df990a5",
+   "<private directory>/src/routeP4.py": "752d1e784d9fae58c70639e345843e49193ffb0571a71180daf6f89a990771e7",
+   "<private directory>/src/a4_prep.py": "cdcca76502ad301cd3047457b7cc5ec6d6ebb18a0482bc70cc593546a482da8f",
+   "<private directory>/src/a4_build.py": "c8e19b2ded992962ce861ccb1f5ed42a9eaf47ad56402aa943d6ee62f23b3327",
+   "<private directory>/src/a4_vs_review.py": "f6b663628c9ceabac3466e27503df594291ac97cee678bbeb91f89dd9bd07a0d",
+   "<private directory>/src/stage2_parity.py": "ff50cdbf118222e5736e7a424f10c001abcc22874e497cf4a71f9860e7647074",
+   "<private directory>/src/f2_reconstruct.py": "bec8fde815041b411af1b4809b25c19e10f1c20b10186a5493b38cc2f22cc979",
+   "<private directory>/src/make_record4.py": "0d0542a0a33e3389137937efdbad2f4e0f337b8536b2c1fca4f38376adc1b4a2",
+   "<private directory>/out4/sign/census-B-archived.json": "c2ea0bf8fefe97745f1defa1251ef4c7f26cf9df4c2033dbc1f89dfe84584c99",
+   "<private directory>/out4/sign/ggg-census-A-A2.json": "42ed35672b8cecd8e94f499d7087d546755222ddca99e58fdf826cd0593a5df5",
+   "<private directory>/out4/sign/keys-A-archived.json": "0e789e0c5ce06388bf32c3740aeeb5b443a905850d9a1255f6c4cffec38371de",
+   "<private directory>/out4/sign/keys-A2-archived.json": "6ab4f3ce51e99a173eab602c5cd3ee7417b34f5696ce342e2098484dc6e71b2c",
+   "<private directory>/out4/sign/own-A-1TeV.json": "83992b978d00c43cbc4fd9b6db6e3e9fcee4c8669c564af4a3ca9aa3fa63beb9",
+   "<private directory>/out4/sign/own-A-archived.json": "f7027cf4883147a818aa4fe0aa130ee277049aaff48fd5ababe1d26ddaed4e08",
+   "<private directory>/out4/sign/stage2-parity.json": "953532bea52d08c6fa38cd77559ad138cce7d0fb9a342c4e2e0ded0c3640bd05",
+   "<private directory>/out4/sign/A3-fkey4-keys.txt": "6c7fc4e2859744656a15a400b6f3bd203bc2a0b59575bef549b9f0159cfbf738",
+   "<private directory>/out4/sign/ggg-classes-A3.txt": "46f968e30f7715f975a00ff89d735dcc5ca5085d038c97eb3eff9ae91fc16cff",
+   "<private directory>/out4/sign/scope-names.txt": "a534fa9c6f0c391b6a9707e77c3d95c861af2af4516159c3da2be0e32ab01eb3",
+   "<private directory>/out4/cmp/A3v2-summary.json": "3c661f1b9cb2fb2b7d568c056ce8feef9b65a14023e8f0d92706e6599ab131b6",
+   "<private directory>/out4/cmp/A3v2-vs-review.json": "7cf6a2202147ae3309bd786381ea1ea5fd03383b5c550429daaee6db44d8d6e5",
+   "<private directory>/out4/cmp/A3v2.json": "599e2f21797bbb98b2992ff4e64d416ae41bab9595c645abfc009566e03ad6b3",
+   "<private directory>/out4/cmp/sign-control.json": "defd72e9dfca74ec8ca839ac126b223cdafb94afbf80b46f89c09a1cbb531c6e",
+   "<private directory>/out4/release/batchA3v2-values.json": "9ea157ecc2df983d1b03eb4253efb2faddf94782039a7cfa08c9848afbb2c814",
+   "<private directory>/out4/graphs/A-1TeV-P.json": "f8bde62dc52bcc6b2248f873f278d0a9a14c5938d6f3f3711d94f4aed2d5b347",
+   "<private directory>/out4/graphs/A-1TeV-PNlow.json": "42388c3a1c98d4696419c698a98cd3ba679104e2d4fce6206d32857ddbca621f",
+   "<private directory>/out4/graphs/A-1TeV-Pflip.json": "40e09bf92ca012ee6eed704dbbff08684e1e401cbe20c1909ff93272cf4e38de",
+   "<private directory>/out4/graphs/A-1TeV-Plam4.json": "100ff4aa6571b5c379330af3e19aae86c27c952de91671fdc5f1d183247c69de",
+   "<private directory>/out4/graphs/A-1TeV-Pq.json": "169ad9788455dae98cd7b56942a9d6c5d7b1a58f4369f547c311321ed1a3bb83",
+   "<private directory>/out4/graphs/A-1TeV-Pr15.json": "c3d98f0284846eb68bb7d6f7e32443e490df82daab7617d9e0108d1e22e93cc0",
+   "<private directory>/out4/graphs/A-archived-P.json": "85dbd3be8ff6eab8247e65c706c34fe8ee35322188c8f6cd0ca82b91a5a07b6d",
+   "<private directory>/out4/graphs/A-archived-PNlow.json": "1366dfe50eeb43a4f173b97a43c7b5064be2573afd7732766bbc2078896532ce",
+   "<private directory>/out4/graphs/A-archived-Pflip.json": "d8d0edcef3c8656acf87c6ddf7c2c0591e111cc64e9f93d73ac28a00fff0c392",
+   "<private directory>/out4/graphs/A-archived-Plam4.json": "d2f131e1199f8e63818038ded0b926794670511cea49678cde6fdec3b172abec",
+   "<private directory>/out4/graphs/A-archived-Pq.json": "1973746af119c69875a8e64a647db5becf5797126f2e448243aad239b696dc38",
+   "<private directory>/out4/graphs/A-archived-Pr15.json": "1705b9b54fb59f8ea6a7498ad4d3dfe98b39970628e1bf57f2c6c17ab809b8f6",
+   "<private directory>/out4/graphs/B-1TeV-sub.json": "39ba0d89336f9d747c2cb831cfe2900f3e37ba59b6c6d09f88954244f99ef249",
+   "<private directory>/out4/graphs/B-1TeV-subN45.json": "6dd7ba8a9712800924485873b7af536c2f521d55ff82636b1576d8abf59f2219",
+   "<private directory>/out4/graphs/B-1TeV-sublam03.json": "23b976ea3e9ba4fc3ce884dccf91be2b58940c275daede3231806c84728b9748",
+   "<private directory>/out4/graphs/B-archived-sub.json": "c6c4686f63a3333dad34d64a37ec2861e86095580bba1f12969f5d05b4d0f5d1",
+   "<private directory>/out4/graphs/B-archived-subN45.json": "8608f222ea91ca61cc3bda15e7b31b0823688bdcc40310494b1de6670882ff91",
+   "<private directory>/out4/graphs/B-archived-sublam03.json": "ceb17d8e8c2ef2ebc1e79ea3deac66bc452dc4604d6dda6dda876b238b3eb7bb",
+   "<private directory>/out4/graphs/L-1TeV.json": "66f821e2015182dff83293c2599b1bf88c9d718a2c8f029ed4b724c690d0d419",
+   "<private directory>/out4/graphs/L-archived.json": "1e511f79c22f13498d2f9f9530a5c816af3a2deb093139ad527cc0ed81ba2af5",
+   "<private directory>/out4/graphs/oldls-A-1TeV.json": "2e96e089a7413585e6f48194e1591af3d73499a54eadcaf689b1f69e85598b2a",
+   "<private directory>/out4/graphs/oldls-A-archived.json": "4b935f0a89ee66383dfd2899fad2d76937a456704c665ca6ca0a5b8e78854998",
+   "<private directory>/out4/graphs/oldls-B-1TeV.json": "d5bfba74defc30b3c7f08b0b2b37a25a19042b04c219fc386098dc0e6d144d68",
+   "<private directory>/out4/graphs/oldls-B-archived.json": "5035d32ab9b8f9284b087553d7704c9a9b90c4eebebb267f655be4aee1ba3ef1",
+   "<private directory>/out4/graphs/own-1TeV.json": "76ef183ef5ae860d8841a4c5df3960779109f99c6130402f91a235dafc4218e5",
+   "<private directory>/out4/graphs/own-archived.json": "83f2da4890be499f981895b25583738d4c55631559cabc34afb161bd7d857646",
+   "<private directory>/out4/graphs/ownls-1TeV.json": "157e714e25181a0776cb90ccb1a4354f1c12ec30bd668f3881488da677663c43",
+   "<private directory>/out4/graphs/ownls-archived.json": "215a789c82c5cb45f01b9933d3782a663fc0ceb09087c682209110fcac7ac3cb",
+   "<private directory>/out/F2/graphs-A-archived-L-recheck.json": "0efb3bc7d897c6d30ef960aba2bd854f5291c1ffe5252d17571ad8b5fcad689d",
+   "<private directory>/out/F2/graphs-A2-archived-L-recheck.json": "016613a55c2affaae0bacf73b5f475cb62757ea1eea253986b699e6d507b87cd",
+   "<private directory>/out/f2-reconstruct.json": "4605059023c1c7b215d8bf36704d707c18226b70795801e6ae2628da0f272226",
+   "<private directory>/out/sign/probe-A-archived.json": "c76ff098b4d116688b5b6305055ff90129f07f35d234217f62f5b301cb5fff32",
+   "<private directory>/out/sign/probe-A2-archived.json": "8f9781454fb7a9449eb6fa86690f2971df4e4fb72d417d4659b195733c16b6ee",
+   "<private directory>/errata/F2-erratum-stage3.json": "4ac0af9c86d58cc50feb3653f00da7fd10b9057530353dbcb7971adda02f089f",
+   "<private directory>/out4/notes-A3v2.json": "fa204b5a718fdd6af60ee153bb949319d27ba6041cc5114baca442e1724e80da",
+   "<private directory>/out4/notes-root-cause.json": "c0c74feaef288f85e11f9ef7a11e4f20e9fdc3c4e0dd6aaee867f8e6593fae6b",
+   "<private directory>/out4/notes-sign-control-AA2.json": "94cddc3a2c23f048de93f719fefc1784e8b3c40c9ef893ecbf16ea05e5502da1",
+   "<private directory>/PROTOCOL.md": "13acabaecddfe5889669ebe46f75ea0a4109782814d56cee867c12132e26ff2a",
+   "<private directory>/PROTOCOL-C5.md": "e4ba1fd165777c722ab2f117efbb2122a5aaeab78228e824015e7929c370e7c6"
+  },
+  "append_only_logs": {
+   "<private directory>/logs/EVENTS.log": {
+    "bytes": 12788,
+    "sha256_of_prefix": "88043dcaec1287cbc45df96c868370842be545e1417468286721fe65f9ea03f5"
+   },
+   "<private directory>/logs/costs.jsonl": {
+    "bytes": 90027,
+    "sha256_of_prefix": "a010300f688fc96c299009d59d1fc87e7ebcf69b9e980ef7c2bc1551c39ce07a"
+   }
+  },
+  "protocol_hash_history": [
+   {
+    "file": "<private directory>/PROTOCOL.sha256",
+    "sha256": "87d1c4d5048b288a33aed6acf5e630af81fe7c6945b7301a3eb590cb648da4f2",
+    "utc": "2026-12-10T21:18:48Z"
+   },
+   {
+    "file": "<private directory>/PROTOCOL-C5.sha256",
+    "sha256": "e4ba1fd165777c722ab2f117efbb2122a5aaeab78228e824015e7929c370e7c6",
+    "utc": "2026-12-11T00:54:44Z"
+   },
+   {
+    "file": "<private directory>/PROTOCOL.v2.sha256",
+    "sha256": "98c81b2a2e25a27321c86788c259c53b8fad635907c1b7a005fc42f3006b224c",
+    "utc": "2026-12-10T21:39:50Z"
+   },
+   {
+    "file": "<private directory>/PROTOCOL.v3.sha256",
+    "sha256": "efc939929b17d80370726240868916a1cca9f984d637d09f5c7dad831a3b0aa7",
+    "utc": "2026-12-10T22:02:04Z"
+   },
+   {
+    "file": "<private directory>/PROTOCOL.v4.sha256",
+    "sha256": "13acabaecddfe5889669ebe46f75ea0a4109782814d56cee867c12132e26ff2a",
+    "utc": "2026-12-10T22:45:07Z"
+   }
+  ],
+  "signature": {
+   "algorithm": "sha256 of json.dumps(record without this field, indent=1)",
+   "sha256": "4ec7ae2e56671c209edd545eb6ce78cfdc00676f94eddef72084fb97ed51c634"
+  }
+ }
+}

@@ -1,0 +1,251 @@
+{
+ "schema": "gg-nl0-one-loop-products-stage3-batchA3v2/results/1",
+ "package": "GG-NL0 one-loop products, stage 3, batch A3 v2 (16 graphs)",
+ "checks": {
+  "manifest": {
+   "pass": true,
+   "compared": 47,
+   "measured": {
+    "files": 47,
+    "mismatches": [],
+    "unlisted": [],
+    "missing": [],
+    "results_json": "checked by regeneration, not by hash"
+   }
+  },
+  "pins": {
+   "pass": true,
+   "compared": 62,
+   "measured": {
+    "frozen_files": 5,
+    "listed_files": 44,
+    "mismatches": []
+   }
+  },
+  "selection": {
+   "pass": true,
+   "compared": 16,
+   "measured": {
+    "graphs": 16,
+    "decisions": {
+     "release": 8,
+     "release with label": 8
+    },
+    "failures": []
+   }
+  },
+  "ids": {
+   "pass": true,
+   "compared": 16,
+   "measured": {
+    "unique": 16,
+    "failures": []
+   }
+  },
+  "structure": {
+   "pass": true,
+   "compared": 1536,
+   "measured": {
+    "failures": []
+   }
+  },
+  "exp_raw": {
+   "pass": true,
+   "compared": 768,
+   "measured": {
+    "max_rel_graph_max": 1.27e-16,
+    "failures": []
+   }
+  },
+  "mu_scaling": {
+   "pass": true,
+   "compared": 768,
+   "measured": {
+    "m_t_GeV": {
+     "archived": 173.3,
+     "1TeV": 175.00000000000017
+    },
+    "max_rel_graph_max": 6.33e-16,
+    "failures": 0
+   }
+  },
+  "u_rule": {
+   "pass": true,
+   "compared": 1536,
+   "measured": {
+    "failures": []
+   }
+  },
+  "flags": {
+   "pass": true,
+   "compared": 32,
+   "measured": {
+    "failures": []
+   }
+  },
+  "labels": {
+   "pass": true,
+   "compared": 16,
+   "measured": {
+    "with_label": 8,
+    "failures": []
+   }
+  },
+  "independent_values": {
+   "pass": true,
+   "compared": 3072,
+   "measured": {
+    "graph_events": 32,
+    "entries": 3072,
+    "max_diff_over_T": 0.2306,
+    "worst_ratio_differing_from_the_review_at_4_decimals": [
+     [
+      "D3005",
+      "archived",
+      0.0322,
+      0.0341
+     ]
+    ],
+    "failing_graph_events": [],
+    "failing_entries": 0
+   }
+  },
+  "sign_control": {
+   "pass": true,
+   "compared": 96,
+   "measured": {
+    "SC_L_and_SC_O_on_A3v2": "32/32 each",
+    "withdrawn_sign_wrong": [
+     "D2999",
+     "D3020",
+     "D3040",
+     "D3059",
+     "D3263",
+     "D3284",
+     "D3304",
+     "D3323"
+    ],
+    "failures": []
+   }
+  },
+  "hygiene": {
+   "pass": true,
+   "compared": 68,
+   "measured": {
+    "hits": []
+   }
+  },
+  "readme": {
+   "pass": true,
+   "compared": 42,
+   "measured": {
+    "names_missing": [],
+    "statements_missing": []
+   }
+  }
+ },
+ "controls": {
+  "corrupt_one_value": {
+   "target": [
+    "D3304",
+    "archived",
+    "mt|helicity|raw",
+    4
+   ],
+   "check_that_must_fail": "exp_raw and mu_scaling, on that graph and configuration only",
+   "exp_raw_failures": [
+    [
+     "D3304",
+     "archived",
+     "mt|helicity"
+    ]
+   ],
+   "mu_scaling_failures": [
+    [
+     "D3304",
+     "archived",
+     "helicity",
+     "raw"
+    ]
+   ],
+   "failed_for_stated_reason": true
+  },
+  "flip_sign_of_one_A3_graph": {
+   "target": "D3040",
+   "change": "every value of the graph times -1 (both events, all blocks), u unchanged (the withdrawn defect, re-introduced)",
+   "check_that_must_fail": "independent_values, for that graph at both events only (exp_raw, mu_scaling and u_rule cannot see a sign)",
+   "independent_values_failures": [
+    [
+     "D3040",
+     "1TeV"
+    ],
+    [
+     "D3040",
+     "archived"
+    ]
+   ],
+   "failed_for_stated_reason": true
+  },
+  "alter_one_u": {
+   "target": [
+    "D3171",
+    "1TeV",
+    "1|helicity_ref_top|exp",
+    5
+   ],
+   "change": "u x 0.5",
+   "check_that_must_fail": "u_rule, on that value only",
+   "failures": [
+    [
+     "D3171",
+     "1TeV",
+     "1|helicity_ref_top|exp",
+     5
+    ]
+   ],
+   "failed_for_stated_reason": true
+  },
+  "drop_one_label": {
+   "target": [
+    "D3269",
+    "route P misses P1/P2 thresholds at 1 TeV; u (via a_B) covers it; independent value agrees within T at 1 TeV"
+   ],
+   "check_that_must_fail": "labels, for that graph only",
+   "failures": [
+    [
+     "D3269",
+     "labels"
+    ],
+    [
+     "D3269",
+     "status"
+    ]
+   ],
+   "failed_for_stated_reason": true
+  },
+  "wrong_mt_at_1TeV": {
+   "change": "m_t = 173.3 GeV at the 1 TeV point",
+   "check_that_must_fail": "mu_scaling at every 1 TeV row",
+   "failures": 64,
+   "rows_at_1TeV": 64,
+   "worst": 0.00551,
+   "failed_for_stated_reason": true
+  },
+  "alter_one_frozen_byte": {
+   "target": "aa88361a13a4708e/srcA/ra3_run.py",
+   "check_that_must_fail": "pins, for that file only",
+   "failures": [
+    "aa88361a13a4708e/srcA/ra3_run.py",
+    "fixtures/producer-frozen/aa88361a13a4708e/srcA/ra3_run.py.gz"
+   ],
+   "failed_for_stated_reason": true
+  }
+ },
+ "summary": {
+  "checks": 14,
+  "checks_passed": 14,
+  "values_compared": 8075,
+  "controls": 6,
+  "controls_failed_for_stated_reason": 6
+ }
+}

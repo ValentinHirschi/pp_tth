@@ -1,0 +1,642 @@
+{
+ "schema": "gg-nl0-one-loop-products-stage3-batchA3v2/record-extract/1",
+ "source_record": {
+  "role": "root_cause",
+  "sha256": "da993b983d3fb6c875409b046003110a41fb9fe3e7059faa52514b70c77be9e5"
+ },
+ "extract_rule": "the whole record, every string (keys included) passed through the redaction rule; nothing removed",
+ "redaction_rule": [
+  "a campaign directory prefix (the campaign's checks directory followed by one directory name) -> '<private directory>/'; the campaign's checks directory itself -> removed",
+  "a path under a private file-system root -> '<private path>'",
+  "the name of any directory of the campaign's private checks tree (a worker directory), with any path continuation -> '<private directory>'",
+  "the account name after the model name, and any other account name -> removed",
+  "the producer's two-letter account label -> 'the producer' (possessive: 'the producer's')",
+  "the reviewer of the A3 v2 values' two-letter account label -> 'the A3 v2 reviewer'; the stage-3 reviewer's -> 'the stage-3 reviewer'; any other two-letter account label -> 'another account'",
+  "the at-sign -> ' at '"
+ ],
+ "record": {
+  "schema": "pp-tth-private-milestone-v1",
+  "milestone": "gg-nl0-stage3-sign-defect-root-cause",
+  "written_utc": "2026-12-11T03:56:54Z",
+  "role": "implementation sub-agent (producer the producer), gg n_l^0 one-loop-products stage 3; private",
+  "result_directory": "<private directory>",
+  "failed_or_unmet_first": [
+   {
+    "item": "F1 confirmed: overall sign wrong for 8 A3 graphs in the withdrawn batch-A3 record (D2999, D3020, D3040, D3059, D3263, D3284, D3304, D3323), both events, all orders and blocks",
+    "detail": "defect in MY drivers (factor reuse), not in the public routes.py. All four of my A3 routes (P, B-sub, the NinjaRS check, the route-A assembly) shared it, so no control could see it (reviewer F4 is correct)."
+   },
+   {
+    "item": "batch B: production paused; key-level only",
+    "detail": "no batch-B values exist. src/key4.py refuses (NotImplementedError) to key the [ggtg] box segments (8 graphs: D1297, D1301, D1311, D1318, D1366, D1370, D1395, D1399; keys 5f7d4d4dfcd34b99, 2b77fe923921ce0c) because a ggg loop leg ends on the other ggg vertex, not on the top line: a canonical role rule must be added before those factors are reused. 4 graphs (D3630, D3634, D3651, D3658; T41/T42, gggg) are not supported by either route. Among the 66 keyable batch-B graphs, no key mixes parities (0 graphs would flip). Batch-B production must use fkey4 (or no reuse); its graph-level sign control will run with its production."
+   },
+   {
+    "item": "the old reuse pipeline fails the relabelling control also for the released D1229, D1233, D1263, D1278",
+    "detail": "these have a ggg vertex inside a reused triangle factor whose members all share one parity, so their released values are right (SC-L and SC-O pass, and the reviewer's sample agrees for D1233); under relabelling the old pipeline flips them because its key ignores the parity. This shows the old pipeline is not relabelling invariant, not that a released value is wrong. Results in the sign-control record."
+   },
+   {
+    "item": "stage-2 route B shares the pattern; audited by key only",
+    "detail": "stage-2 route B reuses one stored top current per top word (<private directory> word_representatives; src/rb_graphs.py StoredCurrents.for_graph; src/rb_graph.py top_word lines 425-454: a gluon to a ggg vertex is the token 'n', no leg parity). Audit (src/stage2_parity.py, read only): 14 words, 75 graphs, 3 words with a ggg vertex in the top block, 0 words with mixed parity, so no stage-2 graph got a flipped current. Not recomputed."
+   },
+   {
+    "item": "F2: one cited file not reproducible",
+    "detail": "out/L/summary-archived-L.json (fit diagnostics) was overwritten by the batch-B library probe; every other changed cited file is reproduced byte-exactly under frozen/. Erratum: errata/F2-erratum-stage3.json."
+   }
+  ],
+  "root_cause": {
+   "summary": "Factor reuse keyed by a segment key that is blind to the leg order of a ggg vertex inside the segment. The ggg vertex is written with the leg order of g.inc[v] (route['edges'] order) both in the Lorentz part of the factor numerator and in the f^{abc} colour weight; each is antisymmetric, so for one graph evaluated alone the product is invariant. With reuse, the factor is computed once from the key's representative (first graph in batch order) and carries the representative's leg order, while the colour weight is the graph's own: every graph whose ggg leg parity differs from the representative's gets -1.",
+   "where": [
+    {
+     "file": "src/rb3_graph.py",
+     "function": "R3Graph.seg_key",
+     "lines": "123-144; ggg attachments at 139-143 (legs inside the segment dropped by 'x not in s[\"edges\"]' at 142, remaining attachments sorted), attachment lists sorted at 137 and 144"
+    },
+    {
+     "file": "src/rb3_run.py",
+     "function": "fkey (52-53), distinct (78-, representative = first occurrence: setdefault at 85 in the cited version, 90 now), cmd_graphs (load_factor by fkey at 282 cited / 287 now)"
+    },
+    {
+     "file": "srcA/ra3_run.py",
+     "function": "A3Graph.seg_key (136-157, same code), fkey (160-161), cmd_factors (seen.setdefault(fkey) at 220), cmd_graphs (load by fkey at 349)"
+    },
+    {
+     "file": "src/lib_ninja.py",
+     "function": "main: factors by distinct (75) - the NinjaRS check reused the same representative"
+    },
+    {
+     "file": "src/routeP.py",
+     "function": "main factors: representative via keymap (219) - route P reused the same representative"
+    },
+    {
+     "file": "src/rb_graph.py",
+     "function": "ggg Lorentz V from self.inc[v] order (235-239); colour f^{abc} from the same order (402-405) - correct per graph"
+    }
+   ],
+   "not_in_public_routes_py": "pub/benchmarks/gg-factorized-top-current/routes.py writes the ggg Lorentz part (168-176) and colour FABC (321-324) with the same per-graph g.inc order and reuses only scalar kernels per propagator family (oneloop.py docstring), which carry no numerator: consistent. My pre-correction route A has the reviewer-reported sign because my route-A driver (srcA/ra3_run.py) adds factor reuse by the same blind key.",
+   "evidence": {
+    "key_level": "src/sign4_check.py -> out4/sign/keys-A-archived.json: the T19-T22 keys each split into two parity classes; the members with the representative's opposite parity are exactly the reviewer's 8 graphs; route A and route B give the same parity for every occurrence; the other two batch-A keys with a ggg vertex (D1229/D1263, D1233/D1278) have one parity each",
+    "integral_level": "src/own4.py -> out4/sign/own-A-<event>.json: each of the 200 batch-A segment occurrences recomputed from its own segment (route B-sub, no reuse) equals the reused factor (residual <= 1.2e-10) except exactly the 8 graphs, where own = -1.000000000 x reused (residual <= 1.2e-10), both events",
+    "non_plus_one": {
+     "archived": [
+      [
+       "D2999",
+       1,
+       "-1",
+       -1.0000000000016693,
+       3.555288490810132e-11
+      ],
+      [
+       "D3020",
+       1,
+       "-1",
+       -1.0000000000016693,
+       3.555288490810132e-11
+      ],
+      [
+       "D3040",
+       1,
+       "-1",
+       -0.9999999999987346,
+       4.8689668784276865e-11
+      ],
+      [
+       "D3059",
+       1,
+       "-1",
+       -0.9999999999987346,
+       4.8689668784276865e-11
+      ],
+      [
+       "D3263",
+       1,
+       "-1",
+       -0.9999999999969462,
+       1.19171699082745e-10
+      ],
+      [
+       "D3284",
+       1,
+       "-1",
+       -0.9999999999969462,
+       1.19171699082745e-10
+      ],
+      [
+       "D3304",
+       1,
+       "-1",
+       -1.0000000000005647,
+       9.023304977886262e-11
+      ],
+      [
+       "D3323",
+       1,
+       "-1",
+       -1.0000000000005647,
+       9.023304977886262e-11
+      ]
+     ],
+     "1TeV": [
+      [
+       "D2999",
+       1,
+       "-1",
+       -0.9999999999900498,
+       4.542139426604962e-11
+      ],
+      [
+       "D3020",
+       1,
+       "-1",
+       -0.9999999999900498,
+       4.542139426604962e-11
+      ],
+      [
+       "D3040",
+       1,
+       "-1",
+       -0.9999999999994246,
+       1.681321945831833e-11
+      ],
+      [
+       "D3059",
+       1,
+       "-1",
+       -0.9999999999994246,
+       1.681321945831833e-11
+      ],
+      [
+       "D3263",
+       1,
+       "-1",
+       -1.0000000000017284,
+       4.115952578816506e-11
+      ],
+      [
+       "D3284",
+       1,
+       "-1",
+       -1.0000000000017284,
+       4.115952578816506e-11
+      ],
+      [
+       "D3304",
+       1,
+       "-1",
+       -0.9999999999997631,
+       2.0117628275609848e-11
+      ],
+      [
+       "D3323",
+       1,
+       "-1",
+       -0.9999999999997631,
+       2.0117628275609848e-11
+      ]
+     ]
+    },
+    "seen_from_the_other_side": "the batch-B NinjaRS probe rewrote the T20/T22 library factors from a batch-B representative of the opposite parity: re-assembling batch A from them flips exactly D2903, D3040, D3045, D3059, D3167, D3304, D3309, D3323 (out/F2/graphs-A-archived-L-recheck.json)",
+    "reviewer": "after the fix and the control passed (first look 2026-12-11T03:54:32Z, logged): A3 v2 agrees with the reviewer in sign and within T for 32/32 graph-event cases (max 0.23 T); the withdrawn values disagree in sign for exactly the 8 graphs (out4/cmp/A3v2-vs-review.json)"
+   },
+   "code_paths_sharing_it": {
+    "public routes.py": "no (see above)",
+    "my stage-3 drivers": "rb3_run.py, ra3_run.py, lib_ninja.py, routeP.py, a3_prep.py (copies by key), keymap.py (labels per key): all batches",
+    "batch A (released)": "keys with a ggg vertex: T19-T22 (moved to A3) and two triangle keys of D1229/D1263 and D1233/D1278 with a single parity each: no released batch-A value affected; batch A2: no ggg vertex in any factor, none affected",
+    "batch B": "shares it (same drivers); paused; key-level census above",
+    "public stage-2 gg": "route A (srcA/fig8.py, public engine) evaluates per graph and caches only per graph and helicity: not affected; route B reuses stored top currents per top word, blind to ggg parity (same class); audit shows no mixed-parity word, so no stage-2 value affected",
+    "anything else I know of": "src/census_endpoint.py and src/sign_probe.py only read keys; the q qbar stage (other worker) not inspected"
+   }
+  },
+  "fix": {
+   "files": [
+    "src/key4.py",
+    "src/drv4.py",
+    "src/routeP4.py",
+    "src/a4_prep.py",
+    "src/a4_build.py"
+   ],
+   "rule": "fkey4(g, s) = fkey(g, s) for segments without a ggg vertex (keys and files unchanged); otherwise sha1(repr((seg_key, parity))), parity per ggg vertex = sign of the permutation sorting its gluon legs (g.inc order) into canonical roles (loop legs by top-walk position of their other end, then the leg leaving the segment); segments without a canonical role raise NotImplementedError. The cited drivers are run unchanged through src/drv4.py, which swaps the key function and the store directories (out4/). No cited file edited."
+  },
+  "sign_control": {
+   "pre_declared_utc": "logged before any result (logs/EVENTS.log, SIGN CONTROL line)",
+   "definition": "SC-L: relabel every ggg vertex of the graph (odd permutation of its legs via route['edges'] order, src/key4.py legswap), recompute every factor from the relabelled graph's own segments (route B-sub, no reuse) and assemble the whole graph; compare with the value V under test: pass iff max|X - V| / max|f_G| <= 1e-4 (a sign error gives 2). SC-O: the same without relabelling. SC-old: the old reuse pipeline on the relabelled graphs.",
+   "fails_on_old_code": "SC-L vs the withdrawn A3 values fails for exactly D2999, D3020, D3040, D3059, D3263, D3284, D3304, D3323 at both events and passes for the other 8; SC-old fails for all 16 A3 graphs (the old pipeline is not relabelling invariant)",
+   "passes_on_new": "SC-L and SC-O vs A3 v2: 32/32",
+   "summary": {
+    "SC-L_vs_released_A": {
+     "pass": [
+      "D1229 at archived",
+      "D1233 at archived",
+      "D1263 at archived",
+      "D1278 at archived",
+      "D2707 at archived",
+      "D2721 at archived",
+      "D2728 at archived",
+      "D2739 at archived",
+      "D2766 at archived",
+      "D2781 at archived",
+      "D2785 at archived",
+      "D2801 at archived",
+      "D1229 at 1TeV",
+      "D1233 at 1TeV",
+      "D1263 at 1TeV",
+      "D1278 at 1TeV",
+      "D2707 at 1TeV",
+      "D2721 at 1TeV",
+      "D2728 at 1TeV",
+      "D2739 at 1TeV",
+      "D2766 at 1TeV",
+      "D2781 at 1TeV",
+      "D2785 at 1TeV",
+      "D2801 at 1TeV"
+     ],
+     "fail": []
+    },
+    "SC-O_vs_released_A": {
+     "pass": [
+      "D1229 at archived",
+      "D1233 at archived",
+      "D1263 at archived",
+      "D1278 at archived",
+      "D2707 at archived",
+      "D2721 at archived",
+      "D2728 at archived",
+      "D2739 at archived",
+      "D2766 at archived",
+      "D2781 at archived",
+      "D2785 at archived",
+      "D2801 at archived",
+      "D1229 at 1TeV",
+      "D1233 at 1TeV",
+      "D1263 at 1TeV",
+      "D1278 at 1TeV",
+      "D2707 at 1TeV",
+      "D2721 at 1TeV",
+      "D2728 at 1TeV",
+      "D2739 at 1TeV",
+      "D2766 at 1TeV",
+      "D2781 at 1TeV",
+      "D2785 at 1TeV",
+      "D2801 at 1TeV"
+     ],
+     "fail": []
+    },
+    "SC-old_routeB_vs_released_A": {
+     "pass": [
+      "D2707 at archived",
+      "D2721 at archived",
+      "D2728 at archived",
+      "D2739 at archived",
+      "D2766 at archived",
+      "D2781 at archived",
+      "D2785 at archived",
+      "D2801 at archived",
+      "D2707 at 1TeV",
+      "D2721 at 1TeV",
+      "D2728 at 1TeV",
+      "D2739 at 1TeV",
+      "D2766 at 1TeV",
+      "D2781 at 1TeV",
+      "D2785 at 1TeV",
+      "D2801 at 1TeV"
+     ],
+     "fail": [
+      "D1229 at archived",
+      "D1233 at archived",
+      "D1263 at archived",
+      "D1278 at archived",
+      "D1229 at 1TeV",
+      "D1233 at 1TeV",
+      "D1263 at 1TeV",
+      "D1278 at 1TeV"
+     ]
+    },
+    "SC-L_vs_new_A3": {
+     "pass": [
+      "D2903 at archived",
+      "D2907 at archived",
+      "D2999 at archived",
+      "D3005 at archived",
+      "D3020 at archived",
+      "D3040 at archived",
+      "D3045 at archived",
+      "D3059 at archived",
+      "D3167 at archived",
+      "D3171 at archived",
+      "D3263 at archived",
+      "D3269 at archived",
+      "D3284 at archived",
+      "D3304 at archived",
+      "D3309 at archived",
+      "D3323 at archived",
+      "D2903 at 1TeV",
+      "D2907 at 1TeV",
+      "D2999 at 1TeV",
+      "D3005 at 1TeV",
+      "D3020 at 1TeV",
+      "D3040 at 1TeV",
+      "D3045 at 1TeV",
+      "D3059 at 1TeV",
+      "D3167 at 1TeV",
+      "D3171 at 1TeV",
+      "D3263 at 1TeV",
+      "D3269 at 1TeV",
+      "D3284 at 1TeV",
+      "D3304 at 1TeV",
+      "D3309 at 1TeV",
+      "D3323 at 1TeV"
+     ],
+     "fail": []
+    },
+    "SC-O_vs_new_A3": {
+     "pass": [
+      "D2903 at archived",
+      "D2907 at archived",
+      "D2999 at archived",
+      "D3005 at archived",
+      "D3020 at archived",
+      "D3040 at archived",
+      "D3045 at archived",
+      "D3059 at archived",
+      "D3167 at archived",
+      "D3171 at archived",
+      "D3263 at archived",
+      "D3269 at archived",
+      "D3284 at archived",
+      "D3304 at archived",
+      "D3309 at archived",
+      "D3323 at archived",
+      "D2903 at 1TeV",
+      "D2907 at 1TeV",
+      "D2999 at 1TeV",
+      "D3005 at 1TeV",
+      "D3020 at 1TeV",
+      "D3040 at 1TeV",
+      "D3045 at 1TeV",
+      "D3059 at 1TeV",
+      "D3167 at 1TeV",
+      "D3171 at 1TeV",
+      "D3263 at 1TeV",
+      "D3269 at 1TeV",
+      "D3284 at 1TeV",
+      "D3304 at 1TeV",
+      "D3309 at 1TeV",
+      "D3323 at 1TeV"
+     ],
+     "fail": []
+    },
+    "SC-L_vs_withdrawn_A3": {
+     "pass": [
+      "D2903 at archived",
+      "D2907 at archived",
+      "D3005 at archived",
+      "D3045 at archived",
+      "D3167 at archived",
+      "D3171 at archived",
+      "D3269 at archived",
+      "D3309 at archived",
+      "D2903 at 1TeV",
+      "D2907 at 1TeV",
+      "D3005 at 1TeV",
+      "D3045 at 1TeV",
+      "D3167 at 1TeV",
+      "D3171 at 1TeV",
+      "D3269 at 1TeV",
+      "D3309 at 1TeV"
+     ],
+     "fail": [
+      "D2999 at archived",
+      "D3020 at archived",
+      "D3040 at archived",
+      "D3059 at archived",
+      "D3263 at archived",
+      "D3284 at archived",
+      "D3304 at archived",
+      "D3323 at archived",
+      "D2999 at 1TeV",
+      "D3020 at 1TeV",
+      "D3040 at 1TeV",
+      "D3059 at 1TeV",
+      "D3263 at 1TeV",
+      "D3284 at 1TeV",
+      "D3304 at 1TeV",
+      "D3323 at 1TeV"
+     ]
+    },
+    "SC-old_routeA_vs_withdrawn_A3": {
+     "pass": [],
+     "fail": [
+      "D2903 at archived",
+      "D2907 at archived",
+      "D2999 at archived",
+      "D3005 at archived",
+      "D3020 at archived",
+      "D3040 at archived",
+      "D3045 at archived",
+      "D3059 at archived",
+      "D3167 at archived",
+      "D3171 at archived",
+      "D3263 at archived",
+      "D3269 at archived",
+      "D3284 at archived",
+      "D3304 at archived",
+      "D3309 at archived",
+      "D3323 at archived",
+      "D2903 at 1TeV",
+      "D2907 at 1TeV",
+      "D2999 at 1TeV",
+      "D3005 at 1TeV",
+      "D3020 at 1TeV",
+      "D3040 at 1TeV",
+      "D3045 at 1TeV",
+      "D3059 at 1TeV",
+      "D3167 at 1TeV",
+      "D3171 at 1TeV",
+      "D3263 at 1TeV",
+      "D3269 at 1TeV",
+      "D3284 at 1TeV",
+      "D3304 at 1TeV",
+      "D3309 at 1TeV",
+      "D3323 at 1TeV"
+     ]
+    },
+    "SC-old_routeB_vs_withdrawn_A3": {
+     "pass": [],
+     "fail": [
+      "D2903 at archived",
+      "D2907 at archived",
+      "D2999 at archived",
+      "D3005 at archived",
+      "D3020 at archived",
+      "D3040 at archived",
+      "D3045 at archived",
+      "D3059 at archived",
+      "D3167 at archived",
+      "D3171 at archived",
+      "D3263 at archived",
+      "D3269 at archived",
+      "D3284 at archived",
+      "D3304 at archived",
+      "D3309 at archived",
+      "D3323 at archived",
+      "D2903 at 1TeV",
+      "D2907 at 1TeV",
+      "D2999 at 1TeV",
+      "D3005 at 1TeV",
+      "D3020 at 1TeV",
+      "D3040 at 1TeV",
+      "D3045 at 1TeV",
+      "D3059 at 1TeV",
+      "D3167 at 1TeV",
+      "D3171 at 1TeV",
+      "D3263 at 1TeV",
+      "D3269 at 1TeV",
+      "D3284 at 1TeV",
+      "D3304 at 1TeV",
+      "D3309 at 1TeV",
+      "D3323 at 1TeV"
+     ]
+    }
+   }
+  },
+  "related_records": {
+   "erratum": {
+    "file": "<private directory>/errata/F2-erratum-stage3.json",
+    "sha256": "4ac0af9c86d58cc50feb3653f00da7fd10b9057530353dbcb7971adda02f089f"
+   },
+   "sign_control_record": "milestones/gg-nl0-stage3-sign-control-AA2.json",
+   "A3_reissue_record": "milestones/gg-nl0-one-loop-products-stage3-batchA3v2.json"
+  },
+  "costs_measured": {
+   "sign_work_since_steer": {
+    "runs": 54,
+    "cpu_h": 2.455,
+    "wall_h_sum_of_runs": 2.497,
+    "max_rss_MiB": 232.8
+   },
+   "batchB_probe_before_steer": {
+    "runs": 7,
+    "cpu_h": 0.357,
+    "wall_h_sum_of_runs": 0.386,
+    "max_rss_MiB": 793.5
+   },
+   "stage3_total_logged": {
+    "runs": 300,
+    "cpu_h": 20.368,
+    "wall_h_sum_of_runs": 21.891,
+    "max_rss_MiB": 1157.0
+   },
+   "stage3_unlogged_killed_runs_estimate_cpu_h": 2.8,
+   "budget_cpu_h": 55,
+   "note": "rusage per run (src/timed.py); <= 8 single-thread processes pinned to 8 cores; the stopped 10-sector box probe (02:47-03:17Z, ~0.5 CPU-h) is in the unlogged estimate"
+  },
+  "files_sha256": {
+   "<private directory>/src/key4.py": "bc6367b743595ad657f5a4c10bf0a89d9fdf06264a0ae6d0d4a42f97088284f8",
+   "<private directory>/src/drv4.py": "0bcf1133e9a20f5aba4851d80c2885df4f3511bd04d06e3aac3cd74ef84e9989",
+   "<private directory>/src/own4.py": "d2b145c3a4980e75c4e4498e662ce642f8073aedf8a329f2962d679c3dac0999",
+   "<private directory>/src/sign_probe.py": "40c0c5edc3058a6fa9a8a453f2b4e8146b5239695c7841f46dc94f6460965426",
+   "<private directory>/src/sign4_check.py": "17410a98563cbd0d99c750e74143c0e5e29fe0bbfb92168c72a13c99b5a63dd6",
+   "<private directory>/src/sign4_census_B.py": "ca06d7a15cea1019551d3a2129d250a05ec587d7230f73b6d165d4bc1df990a5",
+   "<private directory>/src/routeP4.py": "752d1e784d9fae58c70639e345843e49193ffb0571a71180daf6f89a990771e7",
+   "<private directory>/src/a4_prep.py": "cdcca76502ad301cd3047457b7cc5ec6d6ebb18a0482bc70cc593546a482da8f",
+   "<private directory>/src/a4_build.py": "c8e19b2ded992962ce861ccb1f5ed42a9eaf47ad56402aa943d6ee62f23b3327",
+   "<private directory>/src/a4_vs_review.py": "f6b663628c9ceabac3466e27503df594291ac97cee678bbeb91f89dd9bd07a0d",
+   "<private directory>/src/stage2_parity.py": "ff50cdbf118222e5736e7a424f10c001abcc22874e497cf4a71f9860e7647074",
+   "<private directory>/src/f2_reconstruct.py": "bec8fde815041b411af1b4809b25c19e10f1c20b10186a5493b38cc2f22cc979",
+   "<private directory>/src/make_record4.py": "0d0542a0a33e3389137937efdbad2f4e0f337b8536b2c1fca4f38376adc1b4a2",
+   "<private directory>/out4/sign/census-B-archived.json": "c2ea0bf8fefe97745f1defa1251ef4c7f26cf9df4c2033dbc1f89dfe84584c99",
+   "<private directory>/out4/sign/ggg-census-A-A2.json": "42ed35672b8cecd8e94f499d7087d546755222ddca99e58fdf826cd0593a5df5",
+   "<private directory>/out4/sign/keys-A-archived.json": "0e789e0c5ce06388bf32c3740aeeb5b443a905850d9a1255f6c4cffec38371de",
+   "<private directory>/out4/sign/keys-A2-archived.json": "6ab4f3ce51e99a173eab602c5cd3ee7417b34f5696ce342e2098484dc6e71b2c",
+   "<private directory>/out4/sign/own-A-1TeV.json": "83992b978d00c43cbc4fd9b6db6e3e9fcee4c8669c564af4a3ca9aa3fa63beb9",
+   "<private directory>/out4/sign/own-A-archived.json": "f7027cf4883147a818aa4fe0aa130ee277049aaff48fd5ababe1d26ddaed4e08",
+   "<private directory>/out4/sign/stage2-parity.json": "953532bea52d08c6fa38cd77559ad138cce7d0fb9a342c4e2e0ded0c3640bd05",
+   "<private directory>/out4/sign/A3-fkey4-keys.txt": "6c7fc4e2859744656a15a400b6f3bd203bc2a0b59575bef549b9f0159cfbf738",
+   "<private directory>/out4/sign/ggg-classes-A3.txt": "46f968e30f7715f975a00ff89d735dcc5ca5085d038c97eb3eff9ae91fc16cff",
+   "<private directory>/out4/sign/scope-names.txt": "a534fa9c6f0c391b6a9707e77c3d95c861af2af4516159c3da2be0e32ab01eb3",
+   "<private directory>/out4/cmp/A3v2-summary.json": "3c661f1b9cb2fb2b7d568c056ce8feef9b65a14023e8f0d92706e6599ab131b6",
+   "<private directory>/out4/cmp/A3v2-vs-review.json": "7cf6a2202147ae3309bd786381ea1ea5fd03383b5c550429daaee6db44d8d6e5",
+   "<private directory>/out4/cmp/A3v2.json": "599e2f21797bbb98b2992ff4e64d416ae41bab9595c645abfc009566e03ad6b3",
+   "<private directory>/out4/cmp/sign-control.json": "defd72e9dfca74ec8ca839ac126b223cdafb94afbf80b46f89c09a1cbb531c6e",
+   "<private directory>/out4/release/batchA3v2-values.json": "9ea157ecc2df983d1b03eb4253efb2faddf94782039a7cfa08c9848afbb2c814",
+   "<private directory>/out4/graphs/A-1TeV-P.json": "f8bde62dc52bcc6b2248f873f278d0a9a14c5938d6f3f3711d94f4aed2d5b347",
+   "<private directory>/out4/graphs/A-1TeV-PNlow.json": "42388c3a1c98d4696419c698a98cd3ba679104e2d4fce6206d32857ddbca621f",
+   "<private directory>/out4/graphs/A-1TeV-Pflip.json": "40e09bf92ca012ee6eed704dbbff08684e1e401cbe20c1909ff93272cf4e38de",
+   "<private directory>/out4/graphs/A-1TeV-Plam4.json": "100ff4aa6571b5c379330af3e19aae86c27c952de91671fdc5f1d183247c69de",
+   "<private directory>/out4/graphs/A-1TeV-Pq.json": "169ad9788455dae98cd7b56942a9d6c5d7b1a58f4369f547c311321ed1a3bb83",
+   "<private directory>/out4/graphs/A-1TeV-Pr15.json": "c3d98f0284846eb68bb7d6f7e32443e490df82daab7617d9e0108d1e22e93cc0",
+   "<private directory>/out4/graphs/A-archived-P.json": "85dbd3be8ff6eab8247e65c706c34fe8ee35322188c8f6cd0ca82b91a5a07b6d",
+   "<private directory>/out4/graphs/A-archived-PNlow.json": "1366dfe50eeb43a4f173b97a43c7b5064be2573afd7732766bbc2078896532ce",
+   "<private directory>/out4/graphs/A-archived-Pflip.json": "d8d0edcef3c8656acf87c6ddf7c2c0591e111cc64e9f93d73ac28a00fff0c392",
+   "<private directory>/out4/graphs/A-archived-Plam4.json": "d2f131e1199f8e63818038ded0b926794670511cea49678cde6fdec3b172abec",
+   "<private directory>/out4/graphs/A-archived-Pq.json": "1973746af119c69875a8e64a647db5becf5797126f2e448243aad239b696dc38",
+   "<private directory>/out4/graphs/A-archived-Pr15.json": "1705b9b54fb59f8ea6a7498ad4d3dfe98b39970628e1bf57f2c6c17ab809b8f6",
+   "<private directory>/out4/graphs/B-1TeV-sub.json": "39ba0d89336f9d747c2cb831cfe2900f3e37ba59b6c6d09f88954244f99ef249",
+   "<private directory>/out4/graphs/B-1TeV-subN45.json": "6dd7ba8a9712800924485873b7af536c2f521d55ff82636b1576d8abf59f2219",
+   "<private directory>/out4/graphs/B-1TeV-sublam03.json": "23b976ea3e9ba4fc3ce884dccf91be2b58940c275daede3231806c84728b9748",
+   "<private directory>/out4/graphs/B-archived-sub.json": "c6c4686f63a3333dad34d64a37ec2861e86095580bba1f12969f5d05b4d0f5d1",
+   "<private directory>/out4/graphs/B-archived-subN45.json": "8608f222ea91ca61cc3bda15e7b31b0823688bdcc40310494b1de6670882ff91",
+   "<private directory>/out4/graphs/B-archived-sublam03.json": "ceb17d8e8c2ef2ebc1e79ea3deac66bc452dc4604d6dda6dda876b238b3eb7bb",
+   "<private directory>/out4/graphs/L-1TeV.json": "66f821e2015182dff83293c2599b1bf88c9d718a2c8f029ed4b724c690d0d419",
+   "<private directory>/out4/graphs/L-archived.json": "1e511f79c22f13498d2f9f9530a5c816af3a2deb093139ad527cc0ed81ba2af5",
+   "<private directory>/out4/graphs/oldls-A-1TeV.json": "2e96e089a7413585e6f48194e1591af3d73499a54eadcaf689b1f69e85598b2a",
+   "<private directory>/out4/graphs/oldls-A-archived.json": "4b935f0a89ee66383dfd2899fad2d76937a456704c665ca6ca0a5b8e78854998",
+   "<private directory>/out4/graphs/oldls-B-1TeV.json": "d5bfba74defc30b3c7f08b0b2b37a25a19042b04c219fc386098dc0e6d144d68",
+   "<private directory>/out4/graphs/oldls-B-archived.json": "5035d32ab9b8f9284b087553d7704c9a9b90c4eebebb267f655be4aee1ba3ef1",
+   "<private directory>/out4/graphs/own-1TeV.json": "76ef183ef5ae860d8841a4c5df3960779109f99c6130402f91a235dafc4218e5",
+   "<private directory>/out4/graphs/own-archived.json": "83f2da4890be499f981895b25583738d4c55631559cabc34afb161bd7d857646",
+   "<private directory>/out4/graphs/ownls-1TeV.json": "157e714e25181a0776cb90ccb1a4354f1c12ec30bd668f3881488da677663c43",
+   "<private directory>/out4/graphs/ownls-archived.json": "215a789c82c5cb45f01b9933d3782a663fc0ceb09087c682209110fcac7ac3cb",
+   "<private directory>/out/F2/graphs-A-archived-L-recheck.json": "0efb3bc7d897c6d30ef960aba2bd854f5291c1ffe5252d17571ad8b5fcad689d",
+   "<private directory>/out/F2/graphs-A2-archived-L-recheck.json": "016613a55c2affaae0bacf73b5f475cb62757ea1eea253986b699e6d507b87cd",
+   "<private directory>/out/f2-reconstruct.json": "4605059023c1c7b215d8bf36704d707c18226b70795801e6ae2628da0f272226",
+   "<private directory>/out/sign/probe-A-archived.json": "c76ff098b4d116688b5b6305055ff90129f07f35d234217f62f5b301cb5fff32",
+   "<private directory>/out/sign/probe-A2-archived.json": "8f9781454fb7a9449eb6fa86690f2971df4e4fb72d417d4659b195733c16b6ee",
+   "<private directory>/errata/F2-erratum-stage3.json": "4ac0af9c86d58cc50feb3653f00da7fd10b9057530353dbcb7971adda02f089f",
+   "<private directory>/out4/notes-A3v2.json": "fa204b5a718fdd6af60ee153bb949319d27ba6041cc5114baca442e1724e80da",
+   "<private directory>/out4/notes-root-cause.json": "c0c74feaef288f85e11f9ef7a11e4f20e9fdc3c4e0dd6aaee867f8e6593fae6b",
+   "<private directory>/out4/notes-sign-control-AA2.json": "94cddc3a2c23f048de93f719fefc1784e8b3c40c9ef893ecbf16ea05e5502da1",
+   "<private directory>/PROTOCOL.md": "13acabaecddfe5889669ebe46f75ea0a4109782814d56cee867c12132e26ff2a",
+   "<private directory>/PROTOCOL-C5.md": "e4ba1fd165777c722ab2f117efbb2122a5aaeab78228e824015e7929c370e7c6"
+  },
+  "append_only_logs": {
+   "<private directory>/logs/EVENTS.log": {
+    "bytes": 12788,
+    "sha256_of_prefix": "88043dcaec1287cbc45df96c868370842be545e1417468286721fe65f9ea03f5"
+   },
+   "<private directory>/logs/costs.jsonl": {
+    "bytes": 90027,
+    "sha256_of_prefix": "a010300f688fc96c299009d59d1fc87e7ebcf69b9e980ef7c2bc1551c39ce07a"
+   }
+  },
+  "protocol_hash_history": [
+   {
+    "file": "<private directory>/PROTOCOL.sha256",
+    "sha256": "87d1c4d5048b288a33aed6acf5e630af81fe7c6945b7301a3eb590cb648da4f2",
+    "utc": "2026-12-10T21:18:48Z"
+   },
+   {
+    "file": "<private directory>/PROTOCOL-C5.sha256",
+    "sha256": "e4ba1fd165777c722ab2f117efbb2122a5aaeab78228e824015e7929c370e7c6",
+    "utc": "2026-12-11T00:54:44Z"
+   },
+   {
+    "file": "<private directory>/PROTOCOL.v2.sha256",
+    "sha256": "98c81b2a2e25a27321c86788c259c53b8fad635907c1b7a005fc42f3006b224c",
+    "utc": "2026-12-10T21:39:50Z"
+   },
+   {
+    "file": "<private directory>/PROTOCOL.v3.sha256",
+    "sha256": "efc939929b17d80370726240868916a1cca9f984d637d09f5c7dad831a3b0aa7",
+    "utc": "2026-12-10T22:02:04Z"
+   },
+   {
+    "file": "<private directory>/PROTOCOL.v4.sha256",
+    "sha256": "13acabaecddfe5889669ebe46f75ea0a4109782814d56cee867c12132e26ff2a",
+    "utc": "2026-12-10T22:45:07Z"
+   }
+  ],
+  "signature": {
+   "algorithm": "sha256 of json.dumps(record without this field, indent=1)",
+   "sha256": "cecac0b057fc3fa739f06c962e1db8472fa3cece461e473fdb58fe39266e10f4"
+  }
+ }
+}

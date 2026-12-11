@@ -1,0 +1,339 @@
+{
+ "schema": "gg-nl0-one-loop-products-stage3-batchA3v2/record-extract/1",
+ "source_record": {
+  "role": "erratum_F2",
+  "sha256": "4ac0af9c86d58cc50feb3653f00da7fd10b9057530353dbcb7971adda02f089f"
+ },
+ "extract_rule": "the whole record, every string (keys included) passed through the redaction rule; nothing removed",
+ "redaction_rule": [
+  "a campaign directory prefix (the campaign's checks directory followed by one directory name) -> '<private directory>/'; the campaign's checks directory itself -> removed",
+  "a path under a private file-system root -> '<private path>'",
+  "the name of any directory of the campaign's private checks tree (a worker directory), with any path continuation -> '<private directory>'",
+  "the account name after the model name, and any other account name -> removed",
+  "the producer's two-letter account label -> 'the producer' (possessive: 'the producer's')",
+  "the reviewer of the A3 v2 values' two-letter account label -> 'the A3 v2 reviewer'; the stage-3 reviewer's -> 'the stage-3 reviewer'; any other two-letter account label -> 'another account'",
+  "the at-sign -> ' at '"
+ ],
+ "record": {
+  "what": "F2 erratum (coordinator steer 2026-12-11 ~03:25Z): files cited by the five stage-3 records that changed after the record was written; written to a new path; current files not overwritten",
+  "written_utc": "2026-12-11T03:30:36Z",
+  "cause": "my own edits and runs after each record (logged in logs/EVENTS.log): batch-B preparation patches (src/rb3_run.py, srcA/ra3_run.py), record-builder pattern extensions (src/make_batch.py), A3 fixes before assembly (src/a3_prep.py, src/olm_call.py), append-only logs, and the batch-B NinjaRS probe writing to the batch-A/A2 library output paths. Release values files: unchanged.",
+  "changed_cited_files": [
+   {
+    "record": "gg-nl0-one-loop-products-stage3-batchA.json",
+    "file": "<private directory>/src/make_batch.py",
+    "cited_sha256": "acf4a59aa5a43e8ca05483650f81c2f2a13ec98ff61215c7e3455972b5ba75b1",
+    "current_sha256": "cf84b294dc44381fc44d9528023cfc97905f3877b19306638d87706d7f41b49d",
+    "reproduced": true,
+    "frozen_copy": "<private directory>/frozen/acf4a59aa5a43e8c/src/make_batch.py",
+    "file_local": "src/make_batch.py",
+    "depends": "record builder only (file-pattern list); no value depends on it."
+   },
+   {
+    "record": "gg-nl0-one-loop-products-stage3-batchA.json",
+    "file": "<private directory>/src/rb3_run.py",
+    "cited_sha256": "4b3ef9b2c7d619831fb42a16715aba9a044fc360b510e197649150ab231d2ee2",
+    "current_sha256": "1bb9421514ccebba73f54105abf334f9622535b9cb777ba31ad7919cab1466d3",
+    "reproduced": true,
+    "frozen_copy": "<private directory>/frozen/4b3ef9b2c7d61983/src/rb3_run.py",
+    "file_local": "src/rb3_run.py",
+    "depends": "no value depends on the change: the 02:46:59Z edit only skips graphs whose R3Graph raises the 'gauge part' assertion (T41/T42 graphs, batch B only; no A/A2/A3 graph raises it). For the batch-A record (cited 4b3e...), the later edits (00:55Z N2_mirror label merge, 02:13Z route-S .get) are logged; batch-A outputs were produced before them and are cited by their own sha256."
+   },
+   {
+    "record": "gg-nl0-one-loop-products-stage3-batchA.json",
+    "file": "<private directory>/srcA/ra3_run.py",
+    "cited_sha256": "aa88361a13a4708e28144e34d717e7e4fe66c9e9be926be3f18ee9bddb942b07",
+    "current_sha256": "445757f15ec581c4ece8781a5b5c7f7351215d8239204908484808ec60da570e",
+    "reproduced": true,
+    "frozen_copy": "<private directory>/frozen/aa88361a13a4708e/srcA/ra3_run.py",
+    "file_local": "srcA/ra3_run.py",
+    "depends": "no value depends on it: the 02:47:32Z edit only skips factors raising NotImplementedError('four-gluon vertex') (T41/T42, batch B)."
+   },
+   {
+    "record": "gg-nl0-one-loop-products-stage3-batchA.json",
+    "file": "<private directory>/logs/costs.jsonl",
+    "cited_sha256": "f26bf208befe705fad368ce3a2ca54e5fb13cf0f9013d3532e75fc8b4b7485cb",
+    "current_sha256": "3a7eedfbb422b6855be01d0174d7a1b6d90ba5b8d40e9ccc335b75dca5efed93",
+    "reproduced": true,
+    "frozen_copy": "<private directory>/frozen/f26bf208befe705f/logs/costs.jsonl",
+    "file_local": "logs/costs.jsonl",
+    "depends": "append-only; the cited bytes are a prefix of the current file (frozen copy)."
+   },
+   {
+    "record": "gg-nl0-one-loop-products-stage3-batchA.json",
+    "file": "<private directory>/logs/EVENTS.log",
+    "cited_sha256": "5293f73c4c9d721ebf4180f026371b0e12dd3f62c10df07e14a18468fde228d9",
+    "current_sha256": "1933ed86f2d86a1c87251bf0075c6240360d032a91f99098bd7e5c450480a3a7",
+    "reproduced": true,
+    "frozen_copy": "<private directory>/frozen/5293f73c4c9d721e/logs/EVENTS.log",
+    "file_local": "logs/EVENTS.log",
+    "depends": "append-only; the cited bytes are a prefix of the current file (frozen copy)."
+   },
+   {
+    "record": "gg-nl0-one-loop-products-stage3-batchA-supplement.json",
+    "file": "<private directory>/src/a3_prep.py",
+    "cited_sha256": "cc32c56e9354750475f7f76485d218102d797cb10485e1dcffe091149b938247",
+    "current_sha256": "2daac61dbb1c4dd714dd7cdf45c115e294c0134678a687d4fc6bc13848c8f434",
+    "reproduced": true,
+    "frozen_copy": "<private directory>/frozen/cc32c56e93547504/src/a3_prep.py",
+    "file_local": "src/a3_prep.py",
+    "depends": "the cited version in the batchA-supplement and batchA2 records is the pre-fix one (never used for their values); the A3 record cites the fixed version (02:32:41Z, before A3 assembly). A3 values are withheld anyway (sign defect)."
+   },
+   {
+    "record": "gg-nl0-one-loop-products-stage3-batchA-supplement.json",
+    "file": "<private directory>/src/make_batch.py",
+    "cited_sha256": "959cb5732286d1af908b1837eeb6e911413ce6b72a3f80e1906a4fbb01180594",
+    "current_sha256": "cf84b294dc44381fc44d9528023cfc97905f3877b19306638d87706d7f41b49d",
+    "reproduced": true,
+    "frozen_copy": "<private directory>/frozen/959cb5732286d1af/src/make_batch.py",
+    "file_local": "src/make_batch.py",
+    "depends": "record builder only (file-pattern list); no value depends on it."
+   },
+   {
+    "record": "gg-nl0-one-loop-products-stage3-batchA-supplement.json",
+    "file": "<private directory>/src/olm_call.py",
+    "cited_sha256": "a454008225d2bc36b278c0126e033750d45114c3a98b1d8320cd2a5acee303e8",
+    "current_sha256": "0370c5afe2928088364eae129e99a6c905df54298108101e9c0a01a7632943bf",
+    "reproduced": true,
+    "frozen_copy": "<private directory>/frozen/a454008225d2bc36/src/olm_call.py",
+    "file_local": "src/olm_call.py",
+    "depends": "optional per-request kwargs added 02:33:28Z for the prec-34 library test; default calls unchanged; no released value depends on it (library checks only)."
+   },
+   {
+    "record": "gg-nl0-one-loop-products-stage3-batchA-supplement.json",
+    "file": "<private directory>/src/rb3_run.py",
+    "cited_sha256": "25fa9aa9722cd6350e82a8fb136f6a7f5041f14a177a239f24e89310ff7dfcd4",
+    "current_sha256": "1bb9421514ccebba73f54105abf334f9622535b9cb777ba31ad7919cab1466d3",
+    "reproduced": true,
+    "frozen_copy": "<private directory>/frozen/25fa9aa9722cd635/src/rb3_run.py",
+    "file_local": "src/rb3_run.py",
+    "depends": "no value depends on the change: the 02:46:59Z edit only skips graphs whose R3Graph raises the 'gauge part' assertion (T41/T42 graphs, batch B only; no A/A2/A3 graph raises it). For the batch-A record (cited 4b3e...), the later edits (00:55Z N2_mirror label merge, 02:13Z route-S .get) are logged; batch-A outputs were produced before them and are cited by their own sha256."
+   },
+   {
+    "record": "gg-nl0-one-loop-products-stage3-batchA-supplement.json",
+    "file": "<private directory>/srcA/ra3_run.py",
+    "cited_sha256": "aa88361a13a4708e28144e34d717e7e4fe66c9e9be926be3f18ee9bddb942b07",
+    "current_sha256": "445757f15ec581c4ece8781a5b5c7f7351215d8239204908484808ec60da570e",
+    "reproduced": true,
+    "frozen_copy": "<private directory>/frozen/aa88361a13a4708e/srcA/ra3_run.py",
+    "file_local": "srcA/ra3_run.py",
+    "depends": "no value depends on it: the 02:47:32Z edit only skips factors raising NotImplementedError('four-gluon vertex') (T41/T42, batch B)."
+   },
+   {
+    "record": "gg-nl0-one-loop-products-stage3-batchA-supplement.json",
+    "file": "<private directory>/out/L/summary-archived-L.json",
+    "cited_sha256": "2c372712bd3340056538dfe5934949fd819f424a42d37a1f3d4d8bee46a41b04",
+    "current_sha256": "deb3307c2722a520463816665d9c7595c3d5084c298aff5ca1c6a6660dfc468c",
+    "reproduced": false,
+    "file_local": "out/L/summary-archived-L.json",
+    "depends": "NOT reproducible: overwritten 02:49:50Z by the batch-B NinjaRS probe (lib_ninja --batch B, same output path). It holds fit diagnostics of the A2 library run (01:36Z), cited as library support; no released or proposed value depends on it (values are route A central; library is a check). The library graph files actually used for D1 (out/B/graphs-<ev>-L.json, out/B/graphs2-<ev>-L.json) are unchanged and match their cited sha256."
+   },
+   {
+    "record": "gg-nl0-one-loop-products-stage3-batchA-supplement.json",
+    "file": "<private directory>/logs/costs.jsonl",
+    "cited_sha256": "c9cd7e7c6badf6ff2bf55b4a68a95575c334172a5b92fc5b9b7cb9fd1da993c4",
+    "current_sha256": "3a7eedfbb422b6855be01d0174d7a1b6d90ba5b8d40e9ccc335b75dca5efed93",
+    "reproduced": true,
+    "frozen_copy": "<private directory>/frozen/c9cd7e7c6badf6ff/logs/costs.jsonl",
+    "file_local": "logs/costs.jsonl",
+    "depends": "append-only; the cited bytes are a prefix of the current file (frozen copy)."
+   },
+   {
+    "record": "gg-nl0-one-loop-products-stage3-batchA-supplement.json",
+    "file": "<private directory>/logs/EVENTS.log",
+    "cited_sha256": "32b3530649978a792bc8183683c5a340e1333ca0648a9bb6236679cf4623dde3",
+    "current_sha256": "1933ed86f2d86a1c87251bf0075c6240360d032a91f99098bd7e5c450480a3a7",
+    "reproduced": true,
+    "frozen_copy": "<private directory>/frozen/32b3530649978a79/logs/EVENTS.log",
+    "file_local": "logs/EVENTS.log",
+    "depends": "append-only; the cited bytes are a prefix of the current file (frozen copy)."
+   },
+   {
+    "record": "gg-nl0-one-loop-products-stage3-batchA2.json",
+    "file": "<private directory>/src/a3_prep.py",
+    "cited_sha256": "cc32c56e9354750475f7f76485d218102d797cb10485e1dcffe091149b938247",
+    "current_sha256": "2daac61dbb1c4dd714dd7cdf45c115e294c0134678a687d4fc6bc13848c8f434",
+    "reproduced": true,
+    "frozen_copy": "<private directory>/frozen/cc32c56e93547504/src/a3_prep.py",
+    "file_local": "src/a3_prep.py",
+    "depends": "the cited version in the batchA-supplement and batchA2 records is the pre-fix one (never used for their values); the A3 record cites the fixed version (02:32:41Z, before A3 assembly). A3 values are withheld anyway (sign defect)."
+   },
+   {
+    "record": "gg-nl0-one-loop-products-stage3-batchA2.json",
+    "file": "<private directory>/src/make_batch.py",
+    "cited_sha256": "959cb5732286d1af908b1837eeb6e911413ce6b72a3f80e1906a4fbb01180594",
+    "current_sha256": "cf84b294dc44381fc44d9528023cfc97905f3877b19306638d87706d7f41b49d",
+    "reproduced": true,
+    "frozen_copy": "<private directory>/frozen/959cb5732286d1af/src/make_batch.py",
+    "file_local": "src/make_batch.py",
+    "depends": "record builder only (file-pattern list); no value depends on it."
+   },
+   {
+    "record": "gg-nl0-one-loop-products-stage3-batchA2.json",
+    "file": "<private directory>/src/olm_call.py",
+    "cited_sha256": "a454008225d2bc36b278c0126e033750d45114c3a98b1d8320cd2a5acee303e8",
+    "current_sha256": "0370c5afe2928088364eae129e99a6c905df54298108101e9c0a01a7632943bf",
+    "reproduced": true,
+    "frozen_copy": "<private directory>/frozen/a454008225d2bc36/src/olm_call.py",
+    "file_local": "src/olm_call.py",
+    "depends": "optional per-request kwargs added 02:33:28Z for the prec-34 library test; default calls unchanged; no released value depends on it (library checks only)."
+   },
+   {
+    "record": "gg-nl0-one-loop-products-stage3-batchA2.json",
+    "file": "<private directory>/src/rb3_run.py",
+    "cited_sha256": "25fa9aa9722cd6350e82a8fb136f6a7f5041f14a177a239f24e89310ff7dfcd4",
+    "current_sha256": "1bb9421514ccebba73f54105abf334f9622535b9cb777ba31ad7919cab1466d3",
+    "reproduced": true,
+    "frozen_copy": "<private directory>/frozen/25fa9aa9722cd635/src/rb3_run.py",
+    "file_local": "src/rb3_run.py",
+    "depends": "no value depends on the change: the 02:46:59Z edit only skips graphs whose R3Graph raises the 'gauge part' assertion (T41/T42 graphs, batch B only; no A/A2/A3 graph raises it). For the batch-A record (cited 4b3e...), the later edits (00:55Z N2_mirror label merge, 02:13Z route-S .get) are logged; batch-A outputs were produced before them and are cited by their own sha256."
+   },
+   {
+    "record": "gg-nl0-one-loop-products-stage3-batchA2.json",
+    "file": "<private directory>/srcA/ra3_run.py",
+    "cited_sha256": "aa88361a13a4708e28144e34d717e7e4fe66c9e9be926be3f18ee9bddb942b07",
+    "current_sha256": "445757f15ec581c4ece8781a5b5c7f7351215d8239204908484808ec60da570e",
+    "reproduced": true,
+    "frozen_copy": "<private directory>/frozen/aa88361a13a4708e/srcA/ra3_run.py",
+    "file_local": "srcA/ra3_run.py",
+    "depends": "no value depends on it: the 02:47:32Z edit only skips factors raising NotImplementedError('four-gluon vertex') (T41/T42, batch B)."
+   },
+   {
+    "record": "gg-nl0-one-loop-products-stage3-batchA2.json",
+    "file": "<private directory>/out/L/summary-archived-L.json",
+    "cited_sha256": "2c372712bd3340056538dfe5934949fd819f424a42d37a1f3d4d8bee46a41b04",
+    "current_sha256": "deb3307c2722a520463816665d9c7595c3d5084c298aff5ca1c6a6660dfc468c",
+    "reproduced": false,
+    "file_local": "out/L/summary-archived-L.json",
+    "depends": "NOT reproducible: overwritten 02:49:50Z by the batch-B NinjaRS probe (lib_ninja --batch B, same output path). It holds fit diagnostics of the A2 library run (01:36Z), cited as library support; no released or proposed value depends on it (values are route A central; library is a check). The library graph files actually used for D1 (out/B/graphs-<ev>-L.json, out/B/graphs2-<ev>-L.json) are unchanged and match their cited sha256."
+   },
+   {
+    "record": "gg-nl0-one-loop-products-stage3-batchA2.json",
+    "file": "<private directory>/logs/costs.jsonl",
+    "cited_sha256": "c9cd7e7c6badf6ff2bf55b4a68a95575c334172a5b92fc5b9b7cb9fd1da993c4",
+    "current_sha256": "3a7eedfbb422b6855be01d0174d7a1b6d90ba5b8d40e9ccc335b75dca5efed93",
+    "reproduced": true,
+    "frozen_copy": "<private directory>/frozen/c9cd7e7c6badf6ff/logs/costs.jsonl",
+    "file_local": "logs/costs.jsonl",
+    "depends": "append-only; the cited bytes are a prefix of the current file (frozen copy)."
+   },
+   {
+    "record": "gg-nl0-one-loop-products-stage3-batchA2.json",
+    "file": "<private directory>/logs/EVENTS.log",
+    "cited_sha256": "32b3530649978a792bc8183683c5a340e1333ca0648a9bb6236679cf4623dde3",
+    "current_sha256": "1933ed86f2d86a1c87251bf0075c6240360d032a91f99098bd7e5c450480a3a7",
+    "reproduced": true,
+    "frozen_copy": "<private directory>/frozen/32b3530649978a79/logs/EVENTS.log",
+    "file_local": "logs/EVENTS.log",
+    "depends": "append-only; the cited bytes are a prefix of the current file (frozen copy)."
+   },
+   {
+    "record": "gg-nl0-one-loop-products-stage3-batchA2-supplement.json",
+    "file": "<private directory>/src/rb3_run.py",
+    "cited_sha256": "25fa9aa9722cd6350e82a8fb136f6a7f5041f14a177a239f24e89310ff7dfcd4",
+    "current_sha256": "1bb9421514ccebba73f54105abf334f9622535b9cb777ba31ad7919cab1466d3",
+    "reproduced": true,
+    "frozen_copy": "<private directory>/frozen/25fa9aa9722cd635/src/rb3_run.py",
+    "file_local": "src/rb3_run.py",
+    "depends": "no value depends on the change: the 02:46:59Z edit only skips graphs whose R3Graph raises the 'gauge part' assertion (T41/T42 graphs, batch B only; no A/A2/A3 graph raises it). For the batch-A record (cited 4b3e...), the later edits (00:55Z N2_mirror label merge, 02:13Z route-S .get) are logged; batch-A outputs were produced before them and are cited by their own sha256."
+   },
+   {
+    "record": "gg-nl0-one-loop-products-stage3-batchA2-supplement.json",
+    "file": "<private directory>/srcA/ra3_run.py",
+    "cited_sha256": "aa88361a13a4708e28144e34d717e7e4fe66c9e9be926be3f18ee9bddb942b07",
+    "current_sha256": "445757f15ec581c4ece8781a5b5c7f7351215d8239204908484808ec60da570e",
+    "reproduced": true,
+    "frozen_copy": "<private directory>/frozen/aa88361a13a4708e/srcA/ra3_run.py",
+    "file_local": "srcA/ra3_run.py",
+    "depends": "no value depends on it: the 02:47:32Z edit only skips factors raising NotImplementedError('four-gluon vertex') (T41/T42, batch B)."
+   },
+   {
+    "record": "gg-nl0-one-loop-products-stage3-batchA2-supplement.json",
+    "file": "<private directory>/out/L/summary-archived-L.json",
+    "cited_sha256": "2c372712bd3340056538dfe5934949fd819f424a42d37a1f3d4d8bee46a41b04",
+    "current_sha256": "deb3307c2722a520463816665d9c7595c3d5084c298aff5ca1c6a6660dfc468c",
+    "reproduced": false,
+    "file_local": "out/L/summary-archived-L.json",
+    "depends": "NOT reproducible: overwritten 02:49:50Z by the batch-B NinjaRS probe (lib_ninja --batch B, same output path). It holds fit diagnostics of the A2 library run (01:36Z), cited as library support; no released or proposed value depends on it (values are route A central; library is a check). The library graph files actually used for D1 (out/B/graphs-<ev>-L.json, out/B/graphs2-<ev>-L.json) are unchanged and match their cited sha256."
+   },
+   {
+    "record": "gg-nl0-one-loop-products-stage3-batchA2-supplement.json",
+    "file": "<private directory>/logs/costs.jsonl",
+    "cited_sha256": "aa087c36e374a045191619d8f809fbbe9a1c51efb9abb59f73e7db3924f1ad36",
+    "current_sha256": "3a7eedfbb422b6855be01d0174d7a1b6d90ba5b8d40e9ccc335b75dca5efed93",
+    "reproduced": true,
+    "frozen_copy": "<private directory>/frozen/aa087c36e374a045/logs/costs.jsonl",
+    "file_local": "logs/costs.jsonl",
+    "depends": "append-only; the cited bytes are a prefix of the current file (frozen copy)."
+   },
+   {
+    "record": "gg-nl0-one-loop-products-stage3-batchA2-supplement.json",
+    "file": "<private directory>/logs/EVENTS.log",
+    "cited_sha256": "ec0356efebaa3c9df880e70c280724645ec2cf6db22d9bf6202249114d955075",
+    "current_sha256": "1933ed86f2d86a1c87251bf0075c6240360d032a91f99098bd7e5c450480a3a7",
+    "reproduced": true,
+    "frozen_copy": "<private directory>/frozen/ec0356efebaa3c9d/logs/EVENTS.log",
+    "file_local": "logs/EVENTS.log",
+    "depends": "append-only; the cited bytes are a prefix of the current file (frozen copy)."
+   },
+   {
+    "record": "gg-nl0-one-loop-products-stage3-batchA3.json",
+    "file": "<private directory>/src/rb3_run.py",
+    "cited_sha256": "25fa9aa9722cd6350e82a8fb136f6a7f5041f14a177a239f24e89310ff7dfcd4",
+    "current_sha256": "1bb9421514ccebba73f54105abf334f9622535b9cb777ba31ad7919cab1466d3",
+    "reproduced": true,
+    "frozen_copy": "<private directory>/frozen/25fa9aa9722cd635/src/rb3_run.py",
+    "file_local": "src/rb3_run.py",
+    "depends": "no value depends on the change: the 02:46:59Z edit only skips graphs whose R3Graph raises the 'gauge part' assertion (T41/T42 graphs, batch B only; no A/A2/A3 graph raises it). For the batch-A record (cited 4b3e...), the later edits (00:55Z N2_mirror label merge, 02:13Z route-S .get) are logged; batch-A outputs were produced before them and are cited by their own sha256."
+   },
+   {
+    "record": "gg-nl0-one-loop-products-stage3-batchA3.json",
+    "file": "<private directory>/srcA/ra3_run.py",
+    "cited_sha256": "aa88361a13a4708e28144e34d717e7e4fe66c9e9be926be3f18ee9bddb942b07",
+    "current_sha256": "445757f15ec581c4ece8781a5b5c7f7351215d8239204908484808ec60da570e",
+    "reproduced": true,
+    "frozen_copy": "<private directory>/frozen/aa88361a13a4708e/srcA/ra3_run.py",
+    "file_local": "srcA/ra3_run.py",
+    "depends": "no value depends on it: the 02:47:32Z edit only skips factors raising NotImplementedError('four-gluon vertex') (T41/T42, batch B)."
+   },
+   {
+    "record": "gg-nl0-one-loop-products-stage3-batchA3.json",
+    "file": "<private directory>/out/L/summary-archived-L.json",
+    "cited_sha256": "2c372712bd3340056538dfe5934949fd819f424a42d37a1f3d4d8bee46a41b04",
+    "current_sha256": "deb3307c2722a520463816665d9c7595c3d5084c298aff5ca1c6a6660dfc468c",
+    "reproduced": false,
+    "file_local": "out/L/summary-archived-L.json",
+    "depends": "NOT reproducible: overwritten 02:49:50Z by the batch-B NinjaRS probe (lib_ninja --batch B, same output path). It holds fit diagnostics of the A2 library run (01:36Z), cited as library support; no released or proposed value depends on it (values are route A central; library is a check). The library graph files actually used for D1 (out/B/graphs-<ev>-L.json, out/B/graphs2-<ev>-L.json) are unchanged and match their cited sha256."
+   },
+   {
+    "record": "gg-nl0-one-loop-products-stage3-batchA3.json",
+    "file": "<private directory>/logs/costs.jsonl",
+    "cited_sha256": "aa087c36e374a045191619d8f809fbbe9a1c51efb9abb59f73e7db3924f1ad36",
+    "current_sha256": "3a7eedfbb422b6855be01d0174d7a1b6d90ba5b8d40e9ccc335b75dca5efed93",
+    "reproduced": true,
+    "frozen_copy": "<private directory>/frozen/aa087c36e374a045/logs/costs.jsonl",
+    "file_local": "logs/costs.jsonl",
+    "depends": "append-only; the cited bytes are a prefix of the current file (frozen copy)."
+   },
+   {
+    "record": "gg-nl0-one-loop-products-stage3-batchA3.json",
+    "file": "<private directory>/logs/EVENTS.log",
+    "cited_sha256": "ec0356efebaa3c9df880e70c280724645ec2cf6db22d9bf6202249114d955075",
+    "current_sha256": "1933ed86f2d86a1c87251bf0075c6240360d032a91f99098bd7e5c450480a3a7",
+    "reproduced": true,
+    "frozen_copy": "<private directory>/frozen/ec0356efebaa3c9d/logs/EVENTS.log",
+    "file_local": "logs/EVENTS.log",
+    "depends": "append-only; the cited bytes are a prefix of the current file (frozen copy)."
+   }
+  ],
+  "uncited_but_underlying": {
+   "files": [
+    "out/F2/graphs-A-archived-L-recheck.json",
+    "out/F2/graphs-A2-archived-L-recheck.json"
+   ],
+   "recheck": "archived L graphs re-assembled from the current npz into out/F2/: batch A2 24 graphs agree with the cited out/B/graphs2-archived-L.json to 3.5e-9 relative (refit noise); batch A 92 of 100 identical (< 1e-8), 8 differ by exactly -1 (D2903, D3040, D3045, D3059, D3167, D3304, D3309, D3323; all A3 graphs, not released): the batch-B representative of T20/T22 has the opposite ggg leg parity - the sign defect F1 seen from the other side. No released value depends on these npz."
+  },
+  "frozen_copies": "frozen/<cited sha256[:16]>/<path>, written only when the reconstructed bytes have exactly the cited sha256 (src/f2_reconstruct.py; out/f2-reconstruct.json)",
+  "rule_from_now": "batch-B and all new outputs only under new paths (out4/, errata/, frozen/)"
+ }
+}
