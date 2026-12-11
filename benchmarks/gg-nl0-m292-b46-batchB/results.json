@@ -1,0 +1,298 @@
+{
+ "schema": "pp-tth/gg-nl0-m292-b46-batchB/results/v1",
+ "package": "gg n_l^0, family M292c53ee32 (b46), batch B: 23 graphs (GAUGE-DEPENDENT SUBSET)",
+ "checks": {
+  "manifest": {
+   "pass": true,
+   "compared": 66,
+   "measured": {
+    "files": 35,
+    "mismatches": [],
+    "unlisted": [],
+    "missing": [],
+    "provenance_content_mismatches": [],
+    "results_json": "checked by regeneration, not by hash"
+   }
+  },
+  "records": {
+   "pass": true,
+   "compared": 970,
+   "measured": {
+    "failures": [],
+    "producer_clerical_metadata_graphs_expected_names_match_rows": [
+     1,
+     false,
+     23
+    ]
+   }
+  },
+  "public_inputs": {
+   "pass": true,
+   "compared": 56,
+   "measured": {
+    "bank_sha256": "cfc2e965acc9192d443ccd86aec32c2522d52bee1206189f636139ee4260afdc",
+    "bank_pinned": true,
+    "rows_used_by_batch": 55,
+    "all_rows_used_are_public_bank_rows": true,
+    "note": "unlabelled 'identity' basis rows are rule residuals with no master; no graph of this batch has a nonzero coefficient on them (values check: rows used equal, none unavailable)",
+    "basis_routes": [
+     "bank",
+     "identity"
+    ],
+    "basis_rows_with_labels": 55
+   }
+  },
+  "exact_coefficients": {
+   "pass": true,
+   "compared": 1022,
+   "measured": {
+    "rule": "exact C_r[o] from words x reduction cells equals the producer's 40-digit print within half a unit in the last place; same (row, order) support",
+    "failing_graphs": [],
+    "max_diff_in_units_of_last_printed_digit": 0.5
+   }
+  },
+  "values": {
+   "pass": true,
+   "compared": 1610,
+   "measured": {
+    "rule": "S and values within half a unit of the producer's 45-digit print (+1e-95 of the series maximum); uncertainty within half a unit of its 4-digit print; flags equal; rows used equal",
+    "failing_graphs": [],
+    "max_S_diff_over_series_max": 1.54e-45,
+    "max_value_diff_over_series_max": 4.1e-45,
+    "max_rel_diff_uncertainty_vs_4_digit_print": 0.000465
+   }
+  },
+  "poles_and_completeness": {
+   "pass": true,
+   "compared": 23,
+   "measured": {
+    "rule": "no pole beyond eps^-4 (|S_n| <= bound for n < -4), every order eps^-4..eps^0 complete (weights <= 4), no unavailable row, no missing word",
+    "failing_graphs": [],
+    "lowest_coefficient_order": [
+     -4
+    ]
+   }
+  },
+  "print_precision": {
+   "pass": true,
+   "compared": 920,
+   "measured": {
+    "entries_where_print_is_coarser_than_u": []
+   }
+  },
+  "reviewer_values": {
+   "pass": true,
+   "compared": 920,
+   "measured": {
+    "rule": "the reviewer's own contraction (pre-registered R5): every value and second component within the combined uncertainty of the rebuild and the reviewer; flags and rows equal",
+    "failing_graphs": [],
+    "max_diff_over_combined_uncertainty": 4.21e-18,
+    "max_diff_over_series_max": 4.1e-45
+   }
+  },
+  "identity": {
+   "pass": true,
+   "compared": 127,
+   "measured": {
+    "failures": [],
+    "charts": {
+     "m292_id": 20,
+     "m292_beam_heavy": 3
+    },
+    "display_name_collisions_recorded": [
+     "D0921",
+     "D0923",
+     "D0931",
+     "D0935",
+     "D0937",
+     "D0955",
+     "D0957",
+     "D0961",
+     "D0963",
+     "D0969",
+     "D0971"
+    ]
+   }
+  },
+  "release_table": {
+   "pass": true,
+   "compared": 24,
+   "measured": {
+    "failures": [],
+    "counts": {
+     "release": 23
+    }
+   }
+  },
+  "hygiene": {
+   "pass": true,
+   "compared": 35,
+   "measured": {
+    "files": 35,
+    "hits": [],
+    "not_scanned": "verify.py (holds the patterns), results.json (generated)",
+    "note": "'@bank' (a master-row route suffix) is exempt from the at-sign rule"
+   }
+  },
+  "readme": {
+   "pass": true,
+   "compared": 61,
+   "measured": {
+    "names_or_ids_missing": [],
+    "statements_missing": []
+   }
+  }
+ },
+ "controls": {
+  "corrupt_one_numerator": {
+   "target": [
+    "D1880",
+    "request 4",
+    "eps^0"
+   ],
+   "change": "x (1 + 1e-6)",
+   "check_that_must_fail": "exact_coefficients, for that graph only",
+   "failures": [
+    "D1880"
+   ],
+   "failed_for_stated_reason": true
+  },
+  "numerators_not_divided_by_m_t": {
+   "target": "D3497",
+   "change": "P_w = coefficient (no division by binary64(173.3))",
+   "check_that_must_fail": "exact_coefficients",
+   "failures": [
+    "D3497"
+   ],
+   "failed_for_stated_reason": true
+  },
+  "negate_numerators": {
+   "target": "D0957",
+   "change": "every numerator times -1",
+   "check_that_must_fail": "exact_coefficients and values",
+   "failures": [
+    "D0957",
+    "D0957"
+   ],
+   "failed_for_stated_reason": true
+  },
+  "drop_roots": {
+   "target": "D0921",
+   "change": "every root_r -> 1",
+   "check_that_must_fail": "values",
+   "failures": [
+    "D0921"
+   ],
+   "failed_for_stated_reason": true
+  },
+  "drop_exp_gamma": {
+   "target": "exp measure",
+   "change": "exp(2 gamma_E eps) -> 1",
+   "check_that_must_fail": "values",
+   "failures": [
+    "D1885"
+   ],
+   "failed_for_stated_reason": true
+  },
+  "one_loop_mu_factor": {
+   "target": "mu^2 = 1 GeV^2",
+   "change": "(mu^2/m_t^2)^eps instead of ^(2 eps)",
+   "check_that_must_fail": "values",
+   "failures": [
+    "D3500"
+   ],
+   "failed_for_stated_reason": true
+  },
+  "perturb_one_bank_master": {
+   "target": [
+    "T1[7]",
+    "weight 2",
+    "Re"
+   ],
+   "change": "+ 1e-20 (above its abs_error)",
+   "check_that_must_fail": "values, for exactly the graphs that use T1[7]",
+   "failures": [
+    "D0921",
+    "D0923",
+    "D0935",
+    "D0937",
+    "D0955",
+    "D0957",
+    "D0969",
+    "D0971",
+    "D1880",
+    "D1881",
+    "D1886",
+    "D1912",
+    "D1931",
+    "D3501"
+   ],
+   "failed_for_stated_reason": true
+  },
+  "change_one_released_value": {
+   "target": [
+    "D0961",
+    "raw|mu=m_t",
+    "eps^0"
+   ],
+   "change": "one digit of the released value changed",
+   "check_that_must_fail": "records (released values = the producer's)",
+   "failures": [
+    "D0961",
+    "D0961|raw|mu=m_t|0"
+   ],
+   "failed_for_stated_reason": true
+  },
+  "shrink_one_uncertainty": {
+   "target": [
+    "D1912",
+    "exp|mu=m_t",
+    "eps^-1"
+   ],
+   "change": "producer u / 10",
+   "check_that_must_fail": "values",
+   "failures": [
+    "D1912"
+   ],
+   "failed_for_stated_reason": true
+  },
+  "swap_two_stable_ids": {
+   "target": [
+    "D0921",
+    "D0923"
+   ],
+   "change": "identity fixture ids swapped",
+   "check_that_must_fail": "identity",
+   "failures": [
+    "D0921: identity",
+    "D0923: identity"
+   ],
+   "failed_for_stated_reason": true
+  },
+  "hide_a_display_name_collision": {
+   "target": "D0957",
+   "change": "the gg n_l^1 D0957 recorded with this package's id",
+   "check_that_must_fail": "identity",
+   "failures": [
+    "collision record D0957"
+   ],
+   "failed_for_stated_reason": true
+  },
+  "private_path_in_a_record": {
+   "target": "records/producer-record.json",
+   "change": "a home-directory path appended",
+   "check_that_must_fail": "hygiene",
+   "failures": [
+    "records/producer-record.json.gz"
+   ],
+   "failed_for_stated_reason": true
+  }
+ },
+ "summary": {
+  "checks": 12,
+  "checks_passed": 12,
+  "values_compared": 5834,
+  "controls": 12,
+  "controls_failed_for_stated_reason": 12
+ }
+}
