@@ -1,0 +1,122 @@
+{
+ "schema": "pp-tth/qqbar-topline-eight-bubble/independent-check/documents/v1",
+ "documents": {
+  "PREREGISTRATION-part1.md": {
+   "original_sha256": "5fa05fbda61df9413d5094772d2a894f8c38060d05708ea22ca792e20bab6f34",
+   "original_mtime_utc": "2026-12-10T22:31:18+00:00",
+   "redactions": 1,
+   "shipped_sha256": "6bc6d2fd89d15a443be90614bda9adf2c69e9a518d8ff6af1c816b7c43dbdd92"
+  },
+  "AMENDMENT-part1-metric.md": {
+   "original_sha256": "cdd8aa7900c259dbd5f508d814f214ef02a14f4771d961cd708a4e9b503f6327",
+   "original_mtime_utc": "2026-12-10T22:42:33+00:00",
+   "redactions": 0,
+   "shipped_sha256": "cdd8aa7900c259dbd5f508d814f214ef02a14f4771d961cd708a4e9b503f6327"
+  }
+ },
+ "redaction_rule": "account labels of the 5623f7e producer, reviewer and release steward replaced by '[label redacted]'; nothing else changed",
+ "preregistration_logged_utc": "2026-12-10T22:31:32Z",
+ "first_production_run_utc": "22:32:18",
+ "preregistered_compare_utc": "22:40:04",
+ "amendment_A1": {
+  "status": "POST HOC",
+  "written_after": "the pre-registered comparison had been produced and read",
+  "scope": "metric pieces only; the longitudinal verdict is identical with and without A1",
+  "reviewer_justification_internal_only": "at lambda = 8 the metric n-spread reaches 7.3e2 of the value scale (max over 24 cells of n-spread / max|value|, eps^-2..eps^1), while lambda = 5 has <= 1.3e-6 and lambda 3 vs lambda 5 agree to <= 6.6e-6; no release value is needed for this",
+  "A1_text_motivation_note": "the A1 text also cites the agreement of the pre-registered lam5 variant with the release; the reviewer's internal-only justification above does not use the release"
+ },
+ "smoke_tests_before_preregistration": [
+  {
+   "run": "D144_archived500_long_test32",
+   "written_utc": "2026-12-10T22:27:30+00:00",
+   "settings": {
+    "npts": 32,
+    "K": 24,
+    "rho": 0.07,
+    "lam": 8.0,
+    "m_t": 173.3
+   },
+   "run_file_sha256": "2bfb874e023aa972c08bac53f3a7bf91fd4746f64b48b230b1b7bff7134ecd77",
+   "disclosed_in_preregistration": true
+  },
+  {
+   "run": "D132_archived500_metric_test32",
+   "written_utc": "2026-12-10T22:28:03+00:00",
+   "settings": {
+    "npts": 32,
+    "K": 24,
+    "rho": 0.07,
+    "lam": 8.0,
+    "m_t": 173.3
+   },
+   "run_file_sha256": "5dad09e45eb4f365cabcc23f2ac22433e7c1d34d30bce4363da0405b407a4ef9",
+   "disclosed_in_preregistration": false
+  },
+  {
+   "run": "D156_archived500_long_test32",
+   "written_utc": "2026-12-10T22:28:15+00:00",
+   "settings": {
+    "npts": 32,
+    "K": 24,
+    "rho": 0.07,
+    "lam": 8.0,
+    "m_t": 173.3
+   },
+   "run_file_sha256": "89765cfef10e8880c5b59ec4878118aeac75b174a6fd898e9d4f60f8452535a3",
+   "disclosed_in_preregistration": false
+  },
+  {
+   "run": "D144_archived500_longW_test32",
+   "written_utc": "2026-12-10T22:30:50+00:00",
+   "settings": {
+    "npts": 32,
+    "K": 24,
+    "rho": 0.07,
+    "lam": 8.0,
+    "m_t": 173.3
+   },
+   "run_file_sha256": "9c1e9981e35c16b8158862059a42f9decb470a9cba4d5e7095672c7181b95d34",
+   "disclosed_in_preregistration": true
+  },
+  {
+   "run": "D130_archived500_longW_test32",
+   "written_utc": "2026-12-10T22:30:51+00:00",
+   "settings": {
+    "npts": 32,
+    "K": 24,
+    "rho": 0.07,
+    "lam": 8.0,
+    "m_t": 173.3
+   },
+   "run_file_sha256": "f9d1230ba77ab4270afcba7e92dd89f108a26ca2f1fb8265d6f56cc8267b4fca",
+   "disclosed_in_preregistration": true
+  },
+  {
+   "run": "D132_archived500_longW_test32",
+   "written_utc": "2026-12-10T22:30:51+00:00",
+   "settings": {
+    "npts": 32,
+    "K": 24,
+    "rho": 0.07,
+    "lam": 8.0,
+    "m_t": 173.3
+   },
+   "run_file_sha256": "343a4552aa3e51db6b649623fe7419f06fa29f16ea92aede37acdce0c93575fd",
+   "disclosed_in_preregistration": true
+  },
+  {
+   "run": "D156_archived500_longW_test32",
+   "written_utc": "2026-12-10T22:30:51+00:00",
+   "settings": {
+    "npts": 32,
+    "K": 24,
+    "rho": 0.07,
+    "lam": 8.0,
+    "m_t": 173.3
+   },
+   "run_file_sha256": "8c13a21aa40e2bbe88ea08fa29949a891675a31079002bcb57ad9257a7d9a1fe",
+   "disclosed_in_preregistration": true
+  }
+ ],
+ "smoke_tests_note": "7 runs predate the pre-registration; it disclosed 5 (the direct D144 longitudinal and the Ward-reduced D144, D156, D130, D132 longitudinal pieces). Not disclosed there: D132 metric (n 32, lambda 8, rho 0.07) and D156 direct longitudinal. None enters any compared value."
+}

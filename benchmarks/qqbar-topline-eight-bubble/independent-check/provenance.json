@@ -1,0 +1,90 @@
+{
+ "schema": "pp-tth/qqbar-topline-eight-bubble/independent-check/provenance/v1",
+ "origin_main_base": "f0f9d296f6596214219a7d1ff119c41ff0b36f4a",
+ "subject_release": {
+  "commit": "5623f7eb65b2cc6f6831d2fd8d0fbf67f125a48d",
+  "package": "benchmarks/qqbar-topline-eight-bubble",
+  "results_json_sha256": "f606d96451f19fac324aa284cbffbcc7855ae5709ffbb8e9b9909747c497c827",
+  "manifest_json_sha256": "77e1a2ec7c97c5fdd65c65d0ef973e38a6d95b584250c186718509a88ea2eee4"
+ },
+ "public_inputs_sha256": {
+  "benchmarks/qqbar-topline-eight-bubble/results.json": "f606d96451f19fac324aa284cbffbcc7855ae5709ffbb8e9b9909747c497c827",
+  "benchmarks/qqbar-crossline-dressed-boxes8/producer/src/numer.py": "194583231c1837dc0a3e6e847b1b5426b919c0a79bf710755032c475d2b0127c",
+  "benchmarks/qqbar-crossline-dressed-boxes8/producer/src/secdec.py": "244be634f82072c9bfc8239913189387bd8afbfc20932d925787450eea6f8163",
+  "benchmarks/qqbar-crossline-dressed-boxes8/producer/src/amp.py": "7e82b692e466744d7e5d543826afd990065567155cecb220b908d970aae8f168"
+ },
+ "code_pins": {
+  "kernel (byte-identical to the public cross-line files at a7c9433f)": {
+   "numer.py": "194583231c1837dc0a3e6e847b1b5426b919c0a79bf710755032c475d2b0127c",
+   "secdec.py": "244be634f82072c9bfc8239913189387bd8afbfc20932d925787450eea6f8163"
+  },
+  "checker's own code (not public)": {
+   "amp_tl.py": "6af0b64962a097427c35b418aaf0e3ee9714153cf8e10f869c8ee3d9bb1b7ea8",
+   "run_tl.py": "803ef3b3783aa03f8ef9892221b0464963d828004939a91f65a3ffa9e202a55e",
+   "events.py": "456c7a56fe77b0efbded7457e10c55fe33839f6c56c5b7257c150a207d564fa5",
+   "colour_tl.py": "12059d537959f65860eadf1299d646504be0b1e86b72cb9f059b777e1cc7c404",
+   "compare_p1.py": "0430bad554250c82cb0cbac6f35fcfb1dcebbbf2cb887031e12ba29e2203fe80",
+   "compare_p1_a1.py": "e262c6c682b53eeb57ead80bb4e465d7f03ff6364002298e684e7903e6758fc5",
+   "record.py": "a087e7e39015105ddf5f11782037c3003becaac6615003c221a8ba2641712242",
+   "make_p1_handoff.py": "f199347c34cb1d45503d34e7b3f7728c1f7356f684743c2b94c90c8174d35f10"
+  },
+  "job lists (not public)": {
+   "jobs-part1.txt": "14b44119ac89a6bdbd6a93bffe02b4965b0894851ba5174363b8700e6cc6f62d",
+   "jobs-part1-a1.txt": "54af4a13450935042db088b954cf5d62aafe55d2b2f13985ecf9e2f2f406e17f",
+   "jobs-part1-a1-rest.txt": "8a338abce73ffe771c1e55436ee43504e430d168583ea192c5d58d36cd7b13c8"
+  }
+ },
+ "private_sources_pinned": {
+  "checker_record": {
+   "name": "qqbar-topline-eight-longitudinal-independent-check.json",
+   "sha256": "691d97b28dc1acbeb64d7e379494ae29a03f875f6e18d9cf6ced00acfb88ce9b",
+   "content_signature": "d17649892db9a9a29f0eced33176acf5b87c9319004f4a8a50c777ffea449f8b",
+   "created_utc": "2026-12-10T22:49:19Z"
+  },
+  "independent_review_record": {
+   "name": "qqbar-nl1-topline-and-light-triangle-independent.json",
+   "sha256": "018000cbab45f46a1b3005b421db10697aee6428063dc554202ca777e23268a9",
+   "content_signature": "1e8fe219c1c24549b42f08f5f2e10de84d6ec12f5197e8065b975e7911408d91",
+   "created_utc": "2026-12-11T00:09:46Z",
+   "reviewer": "Claude Opus 5.5, independent account",
+   "verdicts": {
+    "P1_independence_part1": "PASS-WITH-FIXES",
+    "P2_preregistration": "PASS-WITH-FIXES",
+    "P3_recompute": "PASS"
+   }
+  },
+  "comparison_outputs": {
+   "part1-compare.json": "8dcd249e9510a442dabb03e27fe6aacc0bacd483cf72ad052f1ec7bfd6ac262a",
+   "part1-compare-a1.json": "bae90b22efe204dbd0f8c1ea3ee0b818640d6b849dc065b65b9f2ccb5228c5f0",
+   "part1-a1-informative.json": "a5ade72ddf9654c58309a97e5c1c153d0fd275657a0c3fdd219f84ae4faca21a",
+   "colour.json": "45f41873ff078c6677c152b1d4f228d880e18d59151068da9da7eb94c3f7a791"
+  }
+ },
+ "independence_measured_by_the_review": {
+  "files_of_5623f7e_imported_or_executed": 0,
+  "kernel_lines_shared_with_5623f7e (non-trivial, > 20 chars)": {
+   "dirac.py": 7,
+   "integ.py": 14,
+   "longit.py": 1,
+   "compute.py, common.py, graphs.py": 0
+  },
+  "builder_vs_crossline_amp.py": {
+   "sequence_matching_lines": 83,
+   "amp_tl_lines": 255,
+   "verbatim_nontrivial": "32/128"
+  }
+ },
+ "addendum_files_sha256": {
+  "README.md": "0fd81baad7104114b070ecc6e412ed5edd5f3762d6d8d7189681c436fa40e800",
+  "data/colour.json": "45f41873ff078c6677c152b1d4f228d880e18d59151068da9da7eb94c3f7a791",
+  "data/comparison-a1-metric.json.gz": "fdf2a432d85e2581332214bfd83cc77689778503a54b853d8afcec3618477835",
+  "data/comparison-preregistered.json.gz": "8acfea91e4fd25a8caa97d1c48e10e712990aa570e1a42e1ee6b0a1b16692eea",
+  "data/documents.json": "2505781efd61f341116f8ba255911270aaced454e12f9fbe0636760d88c1bcee",
+  "data/laurent.json.gz": "170475e0f078c436fe62e17cf05cfceca15dfce3686d2cbdc0085a344020374b",
+  "data/smoke-tests.json.gz": "2b2dd9ab36364347b8e5b33421fb0bb78cbced9183902853834776209fd2490b",
+  "documents/AMENDMENT-part1-metric.md": "cdd8aa7900c259dbd5f508d814f214ef02a14f4771d961cd708a4e9b503f6327",
+  "documents/PREREGISTRATION-part1.md": "6bc6d2fd89d15a443be90614bda9adf2c69e9a518d8ff6af1c816b7c43dbdd92",
+  "verify.py": "6ec0dccbc1f73f034a6e3d3acc434117669331af0f55b3069071b548a932ca6b"
+ },
+ "steward_tool_sha256 (not shipped)": "cf416ec606360d366943e607554c9d40e923ac514a2203a2df5c2fb75ac79871"
+}
