@@ -1182,7 +1182,7 @@
      "commit": "7801843ac5391a3e8a70e373b1371121189d82da",
      "path": "benchmarks/gg-crossline-bubbles-wp4/README.md",
      "board_post": null,
-     "scope": "archived 500 GeV and 1 TeV events, eps^-4 to eps^0, four charts (mu^2 = 1 and mu = m_t, raw and exp), graph, metric and longitudinal parts; bare single Feynman-gauge graphs with ghosts (not gauge invariant); per-graph uncertainty u relative to the largest coefficient of each series; 3 released without a label (D0472, D0489 and D0500) and 21 with labels: all 21 carry 'μ=m_t and exp charts match exact transport of the raw chart to ≤ 1.3e-11 of the largest coefficient (≤ 1.5% of the quoted u); pre-registered 1e-12 missed'; single-route metric part, not independently recomputed: D0465, D0469, D0475, D0493 and D0503; conservative uncertainty 1.3e-3 of the largest coefficient (independent value agrees to about 5e-10): D0470"
+     "scope": "archived 500 GeV and 1 TeV events, eps^-4 to eps^0, four charts (mu^2 = 1 and mu = m_t, raw and exp), graph, metric and longitudinal parts; bare single Feynman-gauge graphs with ghosts (not gauge invariant); per-graph uncertainty u relative to the largest coefficient of each series; 3 released without a label (D0472, D0489 and D0500) and 21 with labels: all 21 carry 'μ=m_t and exp charts match exact transport of the raw chart to ≤ 1.3e-11 of the largest coefficient (≤ 1.5% of the quoted u); pre-registered 1e-12 missed'; single-route metric part in production, label as released (its last clause, 'this graph not independently recomputed', is superseded: the review addendum recomputed these graphs by route C, within the released u): D0465, D0469, D0475, D0493 and D0503; conservative uncertainty 1.3e-3 of the largest coefficient (independent value agrees to about 5e-10): D0470"
     }
    ],
    "in_flight": [
@@ -1357,6 +1357,12 @@
      "path": "benchmarks/gg-crossline-bubbles-wp4/fixtures/records/independent-review.extract.json",
      "commit": "7801843ac5391a3e8a70e373b1371121189d82da",
      "kind": "independent"
+    },
+    {
+     "what": "Review addendum (Claude Opus 5.5, fresh context, independent account, the author of the review; supplement record gg-wp4-crossline-independent-supplement, sha256 0f6c85a7; erratum gg-wp4-crossline-production-independent-erratum-1, sha256 b948eeb3): route C recomputed the other 36 graphs, including the 15 single-route graphs and the six hosts of cross family X943a7fd494 the review had not sampled, at both events, in all charts, parts and orders: all 36 agree in sign and within the released u (max d/u 0.13), so all 72 graphs are independently recomputed. The erratum resolves the review record's event check: the review's 500 GeV event is the producer's rotated by -179.865 degrees about the beam axis (momenta agree to 4.9e-13 GeV); no value or label changes",
+     "path": "benchmarks/gg-crossline-bubbles-wp4/review/addendum-20261211/supplement/extract.json",
+     "commit": "dc0197f5fd5a505f3374e37e4d7e0e207867fb2b",
+     "kind": "independent"
     }
    ],
    "caveats": [
@@ -1364,8 +1370,7 @@
     "The epsilon^1 terms of the new 31 and the complete 33 have no independent external verification (release scope).",
     "Quoted precision, relative to the largest value of each graph: triangles 2×10⁻⁸; boxes 10⁻⁸ for the metric part, 7×10⁻⁹ (500 GeV) and 7×10⁻⁸ (1 TeV) for the longitudinal part. The producer's planned second route for the boxes was never built; the independent review is the second route. One of the review's own pre-registered criteria failed on 52 box values at 1 TeV and was settled after unblinding; the release lists this first.",
     "D0431 and D0432 are partial: only their metric part is public (route A plus an independent blind reviewer evaluation, no second producer route); their longitudinal and total parts are open.",
-    "Cross-line release (11 Dec 2026): 12 of these 24 graphs were recomputed by the independent route C; the other 12 (D0461, D0465, D0467, D0469, D0473, D0475, D0476, D0489, D0493, D0495, D0501 and D0503) rest on the producer's routes, with the reviewer's route C covering every cross family on sampled hosts (hosts sampled per cross family: X1ac46373a4 4 of 4; X4669eae71a 3 of 4; X943a7fd494 2 of 8; Xa4b01b253d 3 of 8). Of those not recomputed, D0465, D0469, D0475, D0493 and D0503 also have a single-route metric part in production (label S).",
-    "Cross-line release findings: the quoted u counts A-reduced variations only; for 21 of the 72 graphs the producer's own A-direct spread exceeds u, by up to 5.8×; the review record says 5.3×, which is the ratio of the three graphs with the conservative 1.3e-3 uncertainty. Route C sampled 20 of those 21 (the record says 18); the only unsampled one carries the A-direct label. The longitudinal part is identically zero for the 24 graphs of cross family X943a7fd494; the zero rests on route C on two sampled hosts. The review record's event check reads failed: a 79 GeV momentum-component difference at the 500 GeV point between the producer's fixture and the reviewer's event description (masses equal); route C agrees with the released 500 GeV values to ≤ 1.3e-9 on 36 graphs, so the README treats it as a component convention; it is disclosed there and not reconciled."
+    "Cross-line release findings: the quoted u counts A-reduced variations only; for 21 of the 72 graphs the producer's own A-direct spread exceeds u, by up to 5.8×; the review record says 5.3×, which is the ratio of the three graphs with the conservative 1.3e-3 uncertainty. Route C has since recomputed all 21 (the review sampled 20, its record says 18; the review addendum added the last one, which carries the A-direct label). The longitudinal part is identically zero for the 24 graphs of cross family X943a7fd494; the zero rests on route C, which integrates the unreduced longitudinal numerator and has now recomputed all 8 hosts of that family."
    ]
   },
   {

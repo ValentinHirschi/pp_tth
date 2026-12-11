@@ -2,8 +2,8 @@
  "schema": "pp-tth-remaining-inventory-v1",
  "cell": "qqbar-two_loop_born-1",
  "as_of": {
-  "origin_main": "6157e2be4427b41f5f278129c335d36c005b519b",
-  "utc": "2026-12-11T02:53:47Z"
+  "origin_main": "dc0197f5fd5a505f3374e37e4d7e0e207867fb2b",
+  "utc": "2026-12-11T06:38:49Z"
  },
  "unit": "graphs",
  "unit_note": "directed fixed-label native routes for one representative closed light flavour; the n_l = 5 multiplicity is 5 x (five-flavour inventory: 435 routes)",
@@ -884,25 +884,37 @@
    "title": "Penta-bubble: pentagon between light and top lines with a light bubble",
    "description": "One-loop pentagon (two light-line, three top-line vertices including the Higgs) with one exchanged gluon dressed by a light bubble. Seven denominators. Colour 2 C_F T_F - C_A T_F or 2 C_F T_F - C_A T_F/2. D108 pinches to the published six-line T~2 (PentaBubble), D109 to its crossing.",
    "count": 4,
-   "status": "in_progress",
+   "status": "complete",
    "progress": {
-    "complete": 0,
+    "complete": 4,
     "partial": 0,
-    "in_progress": 4,
+    "in_progress": 0,
     "not_started": 0
    },
-   "public": [],
-   "independent_check": [],
-   "exact_zero_members": [],
-   "caveats": [
-    "These four graphs embed in the T1 propagator set only with an auxiliary denominator, outside the published master sectors, so the T1 grouped tables do not cover them; they were withheld from the light-triangle release and are evaluated by the dressed-gluon kernel route instead."
-   ],
-   "in_flight": [
+   "public": [
     {
-     "what": "Evaluation of all four graphs by the released dressed-gluon kernel route (archived 500 GeV event through eps^0, with an internal control) is running since 10 Dec 2026; an independent check follows"
+     "what": "GAUGE-DEPENDENT SUBSET: bare Born interference of the four penta-bubbles D107, D108, D109 and D110 (single Feynman-gauge graphs), per graph, metric, Ward-reduced longitudinal and total parts and the total with colour, with an independent review and a standard-library verifier",
+     "commit": "c4f8872e7d99bb7dab1baab46810a66f34831dc3",
+     "path": "benchmarks/qqbar-nl1-penta-bubbles/README.md",
+     "board_post": null,
+     "scope": "archived 500 GeV event only, raw measure, mu^2 = 1 GeV^2, eps^-3 to eps^0; colour 7/6 for D107 and D110, -1/3 for D108 and D109; each entry with the producer's allowance, an estimate (3 x the last grid step per sector), not a bound; all four released without a label"
     }
    ],
-   "remains": "Finite Born interference of all four graphs with a publicly documented independent check (only scalar masters and numerator sampling are public); an evaluation by the released dressed-gluon kernel route is running.",
+   "independent_check": [
+    {
+     "what": "Independent review (Claude Opus 5.5, fresh context, independent account; pre-registered; record qqbar-nl1-penta-bubbles-independent, sha256 c5c801ae): verdict PASS-WITH-FINDINGS. Its own graph walker, numerator, Ward reduction, sector decomposition and lattice QMC (no producer code) recomputed all four graphs; every entry agrees within the allowance plus three reviewer standard deviations (max 0.49 of the allowance, excluding the analytically zero entries); finding F1 (eight analytically zero longitudinal eps^-3 entries outside the producer's allowance) is fixed in the release by an allowance of 2|value|, values unchanged",
+     "path": "benchmarks/qqbar-nl1-penta-bubbles/README.md",
+     "commit": "c4f8872e7d99bb7dab1baab46810a66f34831dc3",
+     "kind": "independent"
+    }
+   ],
+   "exact_zero_members": [],
+   "caveats": [
+    "These four graphs embed in the T1 propagator set only with an auxiliary denominator, outside the published master sectors, so the T1 grouped tables do not cover them; they were withheld from the light-triangle release and are evaluated by the dressed-gluon kernel route instead.",
+    "Release of 11 Dec 2026: the values cover the archived 500 GeV event only (raw measure, mu^2 = 1 GeV^2, eps^-3 to eps^0); the allowance is the producer's estimate, not a bound. The review's findings F2 (control independence) and F3 (most of each allowance comes from sectors with a single grid step; the allowances are conservative) are disclosed in the release."
+   ],
+   "in_flight": [],
+   "remains": "Nothing remains for the bare per-graph values at the archived 500 GeV event: all four graphs are complete with the public release benchmarks/qqbar-nl1-penta-bubbles (11 Dec 2026), released as a gauge-dependent subset. No sum over the four is a channel total.",
    "needs": [
     "numerator: D108 full numerator sampling exists (D = 6,7,8, 7.23 s; TWO_LOOP_LIGHT_FLAVOUR.md)",
     "reduction: seven-line two-loop five-point sectors into T~2 / T1 (and crossed) masters",
@@ -976,16 +988,16 @@
    }
   ],
   "status_totals": {
-   "complete": 83,
+   "complete": 87,
    "partial": 0,
-   "in_progress": 4,
+   "in_progress": 0,
    "not_started": 0
   }
  },
  "caveats": [
   "Per-graph values are bare and in Feynman gauge (HV); the released subsets other than n_l n_h are not separately gauge invariant, so 'complete' families do not form a physical subtotal.",
   "All UV-renormalised poles of the whole n_l^1 coefficient are public (benchmarks/two-loop-light-poles.json, IR-operator prediction); they are amplitude-level, not per-graph, so they do not raise any graph to partial.",
-  "83 of the 87 graphs are complete. Only the four penta-bubbles D107, D108, D109 and D110 are open; they are in progress (an evaluation by the released dressed-gluon kernel route has been running since 10 Dec 2026; they lie outside the published T1 master sectors). The six light-triangle graphs became complete with benchmarks/qqbar-nl1-light-triangle (500 GeV only) and the eight top-line dressed-gluon graphs with the independent-check addendum benchmarks/qqbar-topline-eight-bubble/independent-check, both on 11 Dec 2026; the six top-side three-gluon graphs (benchmarks/qqbar-topside-three-gluon-six) and the eight cross-line boxes (benchmarks/qqbar-crossline-dressed-boxes8) on 10 Dec 2026. Private progress checked 11 Dec 2026, 00:41 UTC.",
+  "All 87 graphs are complete. The last four, the penta-bubbles D107, D108, D109 and D110 (outside the published T1 master sectors), became complete with benchmarks/qqbar-nl1-penta-bubbles on 11 Dec 2026 (archived 500 GeV event only, a gauge-dependent subset). The six light-triangle graphs became complete with benchmarks/qqbar-nl1-light-triangle (500 GeV only) and the eight top-line dressed-gluon graphs with the independent-check addendum benchmarks/qqbar-topline-eight-bubble/independent-check, both on 11 Dec 2026; the six top-side three-gluon graphs (benchmarks/qqbar-topside-three-gluon-six) and the eight cross-line boxes (benchmarks/qqbar-crossline-dressed-boxes8) on 10 Dec 2026. Private progress checked 11 Dec 2026, 00:41 UTC.",
   "Colour coefficients are exact SU(N) birdtrack contractions with the octet Born (colour.py); the sign of each f^{abc} follows sorted edge order, so only which Casimir structures occur is meaningful.",
   "Context only: the complete one-loop quark-channel calculation (33 masters) became public after this count (benchmarks/qqbar-native-amf-8192); it does not enter this two-loop cell.",
   "Board post numbers are given only where the project records name them (241, 244); the others are left blank."
