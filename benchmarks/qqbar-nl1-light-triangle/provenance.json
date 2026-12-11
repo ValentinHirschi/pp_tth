@@ -1,0 +1,153 @@
+{
+ "schema": "pp-tth/qqbar-nl1-light-triangle/provenance/v1",
+ "repository": "pp_tth",
+ "origin_main_base": "f0f9d296f6596214219a7d1ff119c41ff0b36f4a",
+ "roles": {
+  "producer": "qqbar n_l^1 closing worker (exact numerators, coverage, word maps, evaluation with the T1 campaign's contraction)",
+  "reduction_tables": "the T1 grouped-reduction campaign (producer of benchmarks/t1-family-born-values)",
+  "independent_reviewer": "Claude Opus 5.5, independent account",
+  "rotation_reviewer": "Claude Opus 5.5, independent account (separate check)",
+  "release_steward": "Claude Opus 5.5 (prepared this package; neither producer nor reviewer)"
+ },
+ "public_inputs_sha256": {
+  "benchmarks/oracle/native_planar/bank-archived.json.gz": "cfc2e965acc9192d443ccd86aec32c2522d52bee1206189f636139ee4260afdc",
+  "benchmarks/oracle/native_planar/events.json": "e3412ca2d8e98efd17d54cae001f4af49a84226a689115e2333bea05acf498ca",
+  "reduction/sector247_common_native84/paper-tables.json": "832ed6c1b723d046f7bb630daade2ac4dd6f52ffb47de2d258a234f5b2822a0f"
+ },
+ "referenced_public_file": {
+  "path": "benchmarks/t1-family-born-values/fixtures/reduction-rows.json.gz",
+  "pinned_at_commit": "f0f9d296f6596214219a7d1ff119c41ff0b36f4a",
+  "sha256_at_commit": "c947d7c6188f844c60ce588a5cdc15eab097ff901e09c9f614ce81385fbb07f6",
+  "use": "reduction rows of the words and basis rows referenced by hash in fixtures/reduction-rows.json.gz"
+ },
+ "private_sources_pinned": {
+  "note": "not public; named by role, pinned by SHA-256",
+  "producer_record": {
+   "name": "qqbar-nl1-light-triangle-penta-bubble.json",
+   "sha256": "cbef506a16b71b4e14dc8a22bbbb5b084fc4c7563ce18da628bdf70a6db15020",
+   "content_signature": "5dedf079497571221ed671c8fcce3d7fd4943260619a14fbb4c1581564995801",
+   "schema": "pp-tth-qqbar-nl1-light-triangle-penta-bubble-v1",
+   "created_utc": "2026-12-10T23:26:33Z"
+  },
+  "independent_review_record": {
+   "name": "qqbar-nl1-topline-and-light-triangle-independent.json",
+   "sha256": "018000cbab45f46a1b3005b421db10697aee6428063dc554202ca777e23268a9",
+   "content_signature": "1e8fe219c1c24549b42f08f5f2e10de84d6ec12f5197e8065b975e7911408d91",
+   "schema": "pp-tth-qqbar-nl1-topline-and-light-triangle-independent-v1",
+   "created_utc": "2026-12-11T00:09:46Z",
+   "reviewer": "Claude Opus 5.5, independent account",
+   "overall_verdict": "PASS-WITH-FIXES",
+   "fixes_applied_here": [
+    "P5: '119 uncovered words' counts (graph, word) incidences; 59 distinct words, all exactly zero in the exact numerators",
+    "P7: D107-D110 embed in the T1 propagator set only with an auxiliary rho as a denominator, outside the published master sectors; listed as open",
+    "finding 7: the bound transport rule is stated (|L| then 2 gamma_E; conservative)",
+    "finding 8: D111/D112 labels cite the rotation reproduction"
+   ]
+  },
+  "rotation_review_record": {
+   "name": "t1-rows-64-65-rotation-independent.json",
+   "sha256": "0e98f2e2f2755dc47d919bc5008789a1cecff5e046597c83b1515feeeeda7cbd",
+   "content_sha256": "fc3b595b8ee73c49f5fb9f1edf20901f9cc56e7f8331af4dbd0c219c81ff361a",
+   "clears": [
+    "D0944",
+    "D111",
+    "D112"
+   ]
+  },
+  "producer_files_sha256": {
+   "local-patch.diff": "e3b8b45cd203106fb9f67035ae3eeac038e7887a6c711f366b71ee27733db72d",
+   "graphs.json (exact-bank-archived)": "91383a294f105ff03365b70ee4ff05971118d90ab2cf75245d2794e877e50e34",
+   "summary.json (exact-bank-archived)": "6d00f3ad3b72f44963b2b4702038bb1e4f423b82c09ba82ca9bfbe11191ba98c",
+   "family_qqbar-two_loop_born-1_bank.json (exact-bank-archived)": "d3ac7dbbb37a0a95c73943ef99c4c9a70df2c64458e6bd4a108ca0d72e7ce9b4",
+   "exact-vs-fitted.json": "f8aaf2c4e5d3742dd5239f4cc458eda84b7cf546322f852c3e6caac6393c663a",
+   "coverage-exact.json": "214e72ad192dbbe741bf3f03efe902ab40f1afcc27e98b32ab9f9881b15ef115",
+   "coverage-stage1-binary64.json": "ebf6df848dbf245be6bf949a0872bedb0a43df40e366c8c93c04d6389d346b1a",
+   "word-map.json": "2707bc27f7df067579edcc2e5b0a57dd98e6d6c864538eec48728657b821541e",
+   "values-bank-exactq.json": "cf8c2f865258aa680d04255d37b6a82b530c57160ffedcb7ea870affefea634b",
+   "values-bank-s4-exactq.json": "cc976c02bfa6451dba3ba3911fd3bbce99f6f9bbb1d2ba4dc00209a61e7afed7",
+   "values-bank-exact.json": "b93b8db6e709b6e71562a93ccf73f7d5bad0f5d5037ff651fff7c43541afda1d",
+   "values-bank-fitted.json": "1810cc64f8c07815aa54db49c232b2aafe5da069003324cf9e466df59ebe875b",
+   "pentabubble-membership.json": "d4a50a20808ea48e8add0cdc86edb3c4cf2fd728ce7494468f4316e5f8681022",
+   "exact_to_requests.py": "d6e1a36fe3d5425f12d3d8a836da6da45b29f2d5332493f3d6861b131aa43f05",
+   "exactq_requests.py": "b1939b7188c8036257bff568efc29973a6922e408da9bf20d318632a016027c0",
+   "cov_p2.py": "dc37cd16c0d7dd5880f1a76f40e688ee06c432899fda71c30f7142565ae2fdf5",
+   "eval_p2.py": "c9ee1a1e150e2c3b84d29cc0a99cec03fc5d252fe23ef6c4f9454e8bb1eb8d9e",
+   "word_map.py": "bb3622506d74fa82917e55d597ddfbf4504e972405ff96465a032c96f0025ee5",
+   "pentabubble_membership.py": "f57b0b2894d459f6010529e3fc3e5e42252cd9e05053ddfb907fd09362585959"
+  },
+  "deedc58_exact_tool": {
+   "binary_sha256": "62ce86e0b4be8899d448376903ba3dc7b24ba6f8a3b21fafc9c77214df698d7d",
+   "local_patch_sha256": "e3b8b45cd203106fb9f67035ae3eeac038e7887a6c711f366b71ee27733db72d",
+   "patch_scope": "diff of the producer's src-deedc58 vs git archive deedc58: one file, one hunk in the example's `run` command (env T1_FORCE_CHART -> library prepare_jobs_in with Some(Chart)); the library and the `fit --chart` path already expose this; nothing else changed"
+  },
+  "reduction_tables_sha256": {
+   "b187-sym": "39523179c64a0915fbd76ea72977689ac38802d9a3961eb36c1302431dea1289",
+   "b57-all": "8132d1cbc7721df18237fe60acb8d8b4494cb821bf064acf34c1c8007ed54824",
+   "job-bank-S191-A": "8e05c2fc5ac5d2aa527e2e90984c78e3c843fc008a2c5d369a367c0fa073f422",
+   "job-bank-S251-A": "04ea3de2cafeae716007cf5a0be31790236216732dec744344899d83896d57d5",
+   "job-bank-S253-A": "b4e43800d188153c5f5ae16aa51f3c034bb1c482f8b625b674cb003d1e367408",
+   "s2-bank-S191-B": "fdcc4e298851d06e2b3eb7e46b07087577dd50bc4a276c6a14c36366ff7a3990"
+  },
+  "reduction_table_fresh_prime_checks": {
+   "b187-sym": {
+    "check_sha256": "0f58b19672b61eacbd7fab05ccf0ac8c1a0c7379db972456ed2217fcdc7d65d9",
+    "cells_compared": 5280,
+    "primes": 3,
+    "exit_code": 0,
+    "started_utc": "2026-12-10T09:05:25Z"
+   },
+   "b57-all": {
+    "check_sha256": "fd1d8e7e4edbcfe595ef8218bb30b2adbdf05d731b7c155199b586a6a17a7a8a",
+    "cells_compared": 216,
+    "primes": 3,
+    "exit_code": 0,
+    "started_utc": "2026-12-10T09:26:48Z"
+   },
+   "job-bank-S191-A": {
+    "check_sha256": "f67d62e3bb2a41c26b47fc0486f9e35e16674f58befc01a2ebddcc75b622020c",
+    "cells_compared": 100200,
+    "primes": 3,
+    "exit_code": 0,
+    "started_utc": "2026-12-10T09:35:25Z"
+   },
+   "job-bank-S251-A": {
+    "check_sha256": "b580c1fe6cfd2a2df5bd4a31fc35d2d41901b4da4b71b7217abd86db1d773f40",
+    "cells_compared": 269376,
+    "primes": 3,
+    "exit_code": 0,
+    "started_utc": "2026-12-10T09:45:28Z"
+   },
+   "job-bank-S253-A": {
+    "check_sha256": "2048ba4071c14d12ad9759d5d7c4f07f7f86ac16186873a5b36c3cb70c548e3d",
+    "cells_compared": 139776,
+    "primes": 3,
+    "exit_code": 0,
+    "started_utc": "2026-12-10T09:49:54Z"
+   },
+   "s2-bank-S191-B": {
+    "check_sha256": "60947bf2aced1b3789d314d05755c2e441872322af3bf8d2751925b2388b7267",
+    "cells_compared": 2100,
+    "primes": 3,
+    "exit_code": 0,
+    "started_utc": "2026-12-10T21:38:27Z"
+   }
+  }
+ },
+ "package_files_sha256": {
+  "README.md": "fcead0e9f3070fbadde8f1eba7cc3928b1f57580a35ce0287b2d84d202398cea",
+  "fixtures/conventions.json": "ebc88afff6b30101131c7e034f018cf70e7993094581b874c480ea974f8b81f0",
+  "fixtures/graphs/D111.json.gz": "32f2cf653222e2be7d3321d551810566a8a30b33bd7de1b76cd3097904399343",
+  "fixtures/graphs/D112.json.gz": "fb4919fe82246405e370fb32d60ab911fb4afe6cb47865dbea138e2a090d3895",
+  "fixtures/graphs/D117.json.gz": "5ee2906e02e560910f96be9d72b6053f1e6b11699a2260d6e37688adb1fd791b",
+  "fixtures/graphs/D118.json.gz": "919bd8ffb2b4c5f583518ffe0ab8a5ef92e525f8d6ba753d89fee31826fbc708",
+  "fixtures/graphs/D123.json.gz": "df482d74bfd2113b2e98054273f66ec20ca39c0e1163e79729407c3214425e43",
+  "fixtures/graphs/D124.json.gz": "6bf5fa5caed8ef2184e5b07d07c76b9fdc97e35911f687a9d3a3921fc6b1f01e",
+  "fixtures/reduction-rows.json.gz": "cd54f067d37304ae9d4e34a85ee7cd689f88051182255744ad6fe8d375fa6dcc",
+  "fixtures/release-table.json": "8edd132d484681237bae82038d43cabe5fbcb839a1f636b9d6e69b3dcf868d72",
+  "verify.py": "a99285f99bc196326b792eff35796dd01f73f1f79627dc6fce0e5998186ece90"
+ },
+ "steward_tools_sha256 (not shipped)": {
+  "export.py": "44a1238b06252491d904210efb674e8602e41d55b0cc7ffdbd2462719d0f0e82",
+  "build_nl1lt.py": "9888ef6288b4885ff1dc2e07771615fe3ce4b3a70116b101d22b16b5ce74f93d"
+ }
+}
