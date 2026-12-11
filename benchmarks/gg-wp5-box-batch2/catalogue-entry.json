@@ -1,0 +1,36 @@
+{
+ "schema": "gg-wp5-box-batch2/catalogue-entry/1",
+ "note": "Source rows in the schema of dashboard/catalogue.json 'sources' for the dashboard steward to add. Every path is a FILE (dashboard generation accepts blobs only; no directory entries). 'revision' is the release commit that adds this package (recorded in the release receipt, since a file cannot name its own commit). Not applied to dashboard/ by the release steward.",
+ "sources": [
+  {
+   "id": "wp5b2-box-readme",
+   "title": "gg WP5 box insertions, batch 2 (X46cee4b052 hosts D0492, D0499; X4d7f8148ea host D0156; 9 graphs: D0492, D0372, D0863, D0499, D0382, D0880, D0156, D0265, D0547) · README: 15 graph-events released (6 release, 9 release with label); D0156, D0265, D0547 at 500 GeV only (1 TeV withheld, not computed by the review); 21 graph-events of the reviewed batch withheld; producer values and u unchanged; released after an independent review by Claude Opus 5.5, fresh context, independent account",
+   "path": "benchmarks/gg-wp5-box-batch2/README.md",
+   "revision": null
+  },
+  {
+   "id": "wp5b2-box-table",
+   "title": "gg WP5 batch 2 · release table: stable id, cell, decision and the reviewer's binding labels verbatim; the 21 withheld rows (no value)",
+   "path": "benchmarks/gg-wp5-box-batch2/fixtures/release-table.json.gz",
+   "revision": null
+  },
+  {
+   "id": "wp5b2-box-graphs",
+   "title": "gg WP5 batch 2 · graphs: stable id, cell, dashboard row at the parent commit, released and withheld events, labels and caveats by event, dashboard move",
+   "path": "benchmarks/gg-wp5-box-batch2/fixtures/graphs.json",
+   "revision": null
+  },
+  {
+   "id": "wp5b2-box-results",
+   "title": "gg WP5 batch 2 · verifier record: checks and negative controls",
+   "path": "benchmarks/gg-wp5-box-batch2/results.json",
+   "revision": null
+  },
+  {
+   "id": "wp5b2-box-verify",
+   "title": "gg WP5 batch 2 · standard-library verifier",
+   "path": "benchmarks/gg-wp5-box-batch2/verify.py",
+   "revision": null
+  }
+ ]
+}

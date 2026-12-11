@@ -1,0 +1,189 @@
+{
+ "classes": {
+  "one-ggg": {
+   "gate_host": "D0466",
+   "lambda_c": 3,
+   "lambda_alt": 2,
+   "K_check": {
+    "pieces": {
+     "metric": {
+      "K16_vs_K32": 1.5275676135781e-07,
+      "u_K16": 2.8061169317266944e-07,
+      "pass": false
+     },
+     "long": {
+      "K16_vs_K32": 1.6244789617313262e-06,
+      "u_K16": 1.1937245796047623e-06,
+      "pass": false
+     }
+    },
+    "graph": {
+     "ghost loop": {
+      "max_abs_K16_vs_K32_over_M": 6.165942475821729e-05,
+      "max_abs_u_K16_over_M": 2.5707285806075858e-06,
+      "pass": false
+     },
+     "gluon loop": {
+      "max_abs_K16_vs_K32_over_M": 2.191055229559464e-05,
+      "max_abs_u_K16_over_M": 1.7718404473547332e-06,
+      "pass": false
+     },
+     "light-quark loop": {
+      "max_abs_K16_vs_K32_over_M": 1.9230046270721437e-05,
+      "max_abs_u_K16_over_M": 1.6769778590652684e-06,
+      "pass": false
+     }
+    },
+    "info_npts80": {
+     "metric": 1.5275717697369023e-07,
+     "long": 1.624479209784047e-06
+    },
+    "pass": false,
+    "K": 32
+   },
+   "K": 32,
+   "rho_class": 6.819026275983066,
+   "rho_ratios": [
+    6.807470346524126,
+    6.819026275983066,
+    6.709804476086131,
+    6.737809814348465,
+    6.738908033231688
+   ],
+   "piece_u": {
+    "metric": {
+     "e_res": 4.122112935763474e-08,
+     "e_lambda": 2.806116157523336e-07,
+     "u": 2.806116157523336e-07
+    },
+    "long": {
+     "e_res": 1.7505809693825123e-07,
+     "e_lambda": 1.1937257628455258e-06,
+     "u": 1.1937257628455258e-06
+    }
+   },
+   "graph": {
+    "ghost loop": {
+     "M": 7.677097962500528e-06,
+     "max_U_over_M": 2.5707229417237303e-06,
+     "labels": []
+    },
+    "gluon loop": {
+     "M": 0.00017841086260883754,
+     "max_U_over_M": 1.771836037104302e-06,
+     "labels": []
+    },
+    "light-quark loop": {
+     "M": 2.5824258275603197e-05,
+     "max_U_over_M": 1.67697377792917e-06,
+     "labels": []
+    }
+   },
+   "runs": {
+    "G80": "benchmarks/gg-wp5-box-v5/runs/routeA/A-D0466-archived-l3-n80-k32.json",
+    "G64": "benchmarks/gg-wp5-box-v4/runs/routeA/A-D0466-archived-l3-n64-k32.json",
+    "G64alt": "benchmarks/gg-wp5-box-v4/runs/routeA/A-D0466-archived-l2-n64-k32.json"
+   }
+  },
+  "two-ggg": {
+   "gate_host": "D0159",
+   "lambda_c": 5,
+   "lambda_alt": 8,
+   "K_check": {
+    "pieces": {
+     "metric": {
+      "K16_vs_K32": 1.515276792543049e-07,
+      "u_K16": 1.8250276250733475e-08,
+      "pass": false
+     },
+     "long": {
+      "K16_vs_K32": 4.1037453605047187e-07,
+      "u_K16": 8.815007978973827e-05,
+      "pass": true
+     }
+    },
+    "graph": {
+     "ghost loop": {
+      "max_abs_K16_vs_K32_over_M": 8.266143426455764e-05,
+      "max_abs_u_K16_over_M": 0.0005341878112002698,
+      "pass": false
+     },
+     "gluon loop": {
+      "max_abs_K16_vs_K32_over_M": 4.151857221988919e-05,
+      "max_abs_u_K16_over_M": 0.00023259007452805836,
+      "pass": false
+     },
+     "light-quark loop": {
+      "max_abs_K16_vs_K32_over_M": 3.646821920499461e-05,
+      "max_abs_u_K16_over_M": 0.00018644019497463692,
+      "pass": false
+     }
+    },
+    "info_npts80": {
+     "metric": 1.5152791644888124e-07,
+     "long": 4.085509415131699e-07
+    },
+    "pass": false,
+    "K": 32
+   },
+   "K": 32,
+   "rho_class": 7.66086555100004,
+   "rho_ratios": [
+    0.7808890260585145,
+    1.5734904015508886,
+    7.515661553849109,
+    7.66086555100004,
+    7.519464599399661
+   ],
+   "piece_u": {
+    "metric": {
+     "e_res": 1.8250051803777292e-08,
+     "e_lambda": 1.4251265178569085e-08,
+     "u": 1.8250051803777292e-08
+    },
+    "long": {
+     "e_res": 5.602112489406595e-05,
+     "e_lambda": 8.814870230489632e-05,
+     "u": 8.814870230489632e-05
+    }
+   },
+   "graph": {
+    "ghost loop": {
+     "M": 4.430434488086105e-05,
+     "max_U_over_M": 0.0005341875614360795,
+     "labels": [
+      "archived|mu=mt|exp graph: mu=mt eps^0 relative uncertainty 0.015 is large only because of the near-cancellation (|c0|/M = 0.035, U/M = 0.00053)",
+      "archived|mu=mt|exp longitudinal: mu=mt eps^0 relative uncertainty 0.069 is large only because of the near-cancellation (|c0|/M = 0.0078, U/M = 0.00053)",
+      "archived|mu=mt|raw graph: mu=mt eps^0 relative uncertainty 0.014 is large only because of the near-cancellation (|c0|/M = 0.032, U/M = 0.00047)",
+      "archived|mu=mt|raw longitudinal: mu=mt eps^0 relative uncertainty 0.067 is large only because of the near-cancellation (|c0|/M = 0.0069, U/M = 0.00047)"
+     ]
+    },
+    "gluon loop": {
+     "M": 0.0011686608133509772,
+     "max_U_over_M": 0.0002325899652101541,
+     "labels": [
+      "archived|mu=mt|exp graph: mu=mt eps^0 relative uncertainty 0.013 is large only because of the near-cancellation (|c0|/M = 0.018, U/M = 0.00023)",
+      "archived|mu=mt|exp longitudinal: mu=mt eps^0 relative uncertainty 0.064 is large only because of the near-cancellation (|c0|/M = 0.0036, U/M = 0.00023)",
+      "archived|mu=mt|raw graph: mu=mt eps^0 relative uncertainty 0.013 is large only because of the near-cancellation (|c0|/M = 0.016, U/M = 0.0002)",
+      "archived|mu=mt|raw longitudinal: mu=mt eps^0 relative uncertainty 0.066 is large only because of the near-cancellation (|c0|/M = 0.0031, U/M = 0.0002)"
+     ]
+    },
+    "light-quark loop": {
+     "M": 0.00016923254105104832,
+     "max_U_over_M": 0.00018644010563382218,
+     "labels": [
+      "archived|mu=mt|exp graph: mu=mt eps^0 relative uncertainty 0.011 is large only because of the near-cancellation (|c0|/M = 0.017, U/M = 0.00019)",
+      "archived|mu=mt|exp longitudinal: mu=mt eps^0 relative uncertainty 0.069 is large only because of the near-cancellation (|c0|/M = 0.0027, U/M = 0.00019)",
+      "archived|mu=mt|raw graph: mu=mt eps^0 relative uncertainty 0.01 is large only because of the near-cancellation (|c0|/M = 0.016, U/M = 0.00016)",
+      "archived|mu=mt|raw longitudinal: mu=mt eps^0 relative uncertainty 0.067 is large only because of the near-cancellation (|c0|/M = 0.0024, U/M = 0.00016)"
+     ]
+    }
+   },
+   "runs": {
+    "G80": "benchmarks/gg-wp5-box-v5/runs/routeA/A-D0159-archived-l5-n80-k32.json",
+    "G64": "benchmarks/gg-wp5-box-v4/runs/routeA/A-D0159-archived-l5-n64-k32.json",
+    "G64alt": "benchmarks/gg-wp5-box-v4/runs/routeA/A-D0159-archived-l8-n64-k32.json"
+   }
+  }
+ }
+}
