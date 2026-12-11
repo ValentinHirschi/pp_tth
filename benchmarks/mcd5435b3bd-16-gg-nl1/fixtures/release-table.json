@@ -1,0 +1,593 @@
+{
+ "schema": "mcd5435b3bd-16-gg-nl1/release-table/v1",
+ "verdict": "PASS-WITH-FINDINGS",
+ "verdict_basis": "every gating check passes for all 16 graphs (values to <= 4.3e-40 relative, bound reproduced to 9e-16, all negative controls detected); findings are labels, producer privacy stripping, and inputs not re-derived by this review",
+ "release_summary": {
+  "release": 0,
+  "release-with-label": 16,
+  "withhold": 0,
+  "why_not_plain_release": "bare single Feynman-gauge graphs and single-route E boundaries (masters review C4 unmet) always require labels"
+ },
+ "labels_required": [
+  "GAUGE-DEPENDENT: bare Born interference of a single Feynman-gauge two-loop graph (not gauge invariant, not a physical observable on its own); g_s = y_t = 1, summed over the 16 helicities and colours, no averaging",
+  "SINGLE POINT: archived 500 GeV event only; orders eps^-4..eps^0 (eps^-4 exactly 0); 4 conventions raw/exp x (mu = m_t, mu^2 = 1 GeV^2); value_n = 2 Im S_n / [(16 pi^2)^2 m_t] GeV^-2, m_t = binary64(173.3)",
+  "UNCERTAINTY MODEL: linear worst case over the 50 E-boundary pySecDec 1-SD estimates propagated through the exact boundary Jacobian (any correlation of boundary deviations within the 1-SD box); not a confidence interval; replaces the per-master uncertainties printed in the values record",
+  "SINGLE-ROUTE BOUNDARIES: E boundaries from one integrator (pySecDec); the masters review could not obtain the mandatory second route for 02011011, 10101011, 20101110, 00101111 (and the 00011001 normalisation control)",
+  "DEGRADED 02011011: E boundary at epsrel 1e-7; its eps^2 coefficient never enters these values; its eps^1 at P (sector 218) enters every eps^0 value and is validated at P only through the DE transport",
+  "SECTOR-180 SD: the 00101101 boundary SD may be understated by ~1.0-1.3 (masters review); quote the bound with that SD doubled (column max_rel_primary_00101101_x2) or keep this label",
+  "PARTIAL-RUN SD: the 00211011 boundary SD comes from a partial pySecDec run",
+  "EXACT INPUTS: 16 exact numerators from one pipeline (self-verified at a fresh prime; the same binary was independently reviewed on the n_l^0 lane only); IBP tables verified by the producer's reversed-order independent session of the same solver at disjoint primes",
+  "IDENTITY: key strictly by (graph_id, cell gg-two_loop_born-1); five display names (D0976, D0977, D0978, D0979, D0985) also name different graphs of the n_l^0 cell"
+ ],
+ "sensitivity_worst_over_16_graphs": {
+  "baseline": 2.205366944882898e-05,
+  "00101101_x2": 2.265359910659464e-05,
+  "00211011_x3": 2.2147992433945486e-05,
+  "00211011_x10": 2.247812288185325e-05,
+  "all_x3": 6.616100834648695e-05
+ },
+ "headline_claims": {
+  "D1005_D1007_raw_mu_mt_max_rel": [
+   7.56889638086577e-06,
+   7.568896380865771e-06
+  ],
+  "D1004_D1006_raw_mu_mt_max_rel": [
+   8.320867858107464e-06,
+   8.320867858107463e-06
+  ],
+  "worst_all_16_all_4_variants": 2.205366944882898e-05,
+  "record_claims": {
+   "D1005": 7.5689e-06,
+   "D1007": 7.57e-06,
+   "D1004": 8.3209e-06,
+   "D1006": 8.32e-06,
+   "all16_all_variants_max": 2.205e-05
+  }
+ },
+ "graphs": [
+  {
+   "stable_id": "318bd75dbc89db302dbfb07959740e95",
+   "cell": "gg-two_loop_born-1",
+   "display_name": "D1004",
+   "chart": "fam_id",
+   "lines": 8,
+   "decision": "release-with-label",
+   "review_columns": {
+    "max_rel_primary_all_variants_eps-3_to_eps0": 8.320867858107464e-06,
+    "max_rel_primary_raw_mu_mt": 8.320867858107464e-06,
+    "max_rel_primary_00101101_x2": 8.62208922354863e-06,
+    "max_rel_primary_00211011_x3": 9.420065217145511e-06,
+    "max_rel_primary_00211011_x10": 1.3267255973778678e-05,
+    "max_rel_primary_all_SD_x3": 2.496260357432239e-05
+   },
+   "share_of_bound_max": {
+    "02011011": 0.2964,
+    "10101011": 0.0001,
+    "20101110": 0.073,
+    "00101111": 0.001,
+    "00011001": 0.0005,
+    "00101101": 0.038,
+    "00211011": 0.0683
+   },
+   "SD_inflation_tolerated_before_rel_1e-4_min": {
+    "02011011": 180.4,
+    "10101011": 215625.1,
+    "20101110": 216.7,
+    "00101111": 11616.8,
+    "00011001": 786931.3,
+    "00101101": 305.4,
+    "00211011": 167.8
+   },
+   "graph_specific_note": "depends on all caveat boundaries (02011011 ~30%, 20101110 ~7%, 00211011 ~7%, 00101101 ~4% of the bound)",
+   "labels": "all 9 release labels (labels_required)",
+   "dashboard_move": "not_started -> complete (release with label)"
+  },
+  {
+   "stable_id": "77b65c83b5baf460162135639bba8675",
+   "cell": "gg-two_loop_born-1",
+   "display_name": "D1006",
+   "chart": "fam_id",
+   "lines": 8,
+   "decision": "release-with-label",
+   "review_columns": {
+    "max_rel_primary_all_variants_eps-3_to_eps0": 8.320867858107463e-06,
+    "max_rel_primary_raw_mu_mt": 8.320867858107463e-06,
+    "max_rel_primary_00101101_x2": 8.622089223548629e-06,
+    "max_rel_primary_00211011_x3": 9.420065217145511e-06,
+    "max_rel_primary_00211011_x10": 1.3267255973778678e-05,
+    "max_rel_primary_all_SD_x3": 2.496260357432239e-05
+   },
+   "share_of_bound_max": {
+    "02011011": 0.2964,
+    "10101011": 0.0001,
+    "20101110": 0.073,
+    "00101111": 0.001,
+    "00011001": 0.0005,
+    "00101101": 0.038,
+    "00211011": 0.0683
+   },
+   "SD_inflation_tolerated_before_rel_1e-4_min": {
+    "02011011": 180.4,
+    "10101011": 215625.1,
+    "20101110": 216.7,
+    "00101111": 11616.8,
+    "00011001": 786931.3,
+    "00101101": 305.4,
+    "00211011": 167.8
+   },
+   "graph_specific_note": "depends on all caveat boundaries (02011011 ~30%, 20101110 ~7%, 00211011 ~7%, 00101101 ~4% of the bound)",
+   "labels": "all 9 release labels (labels_required)",
+   "dashboard_move": "not_started -> complete (release with label)"
+  },
+  {
+   "stable_id": "ac9a11d848f1f9da9995319740a6800f",
+   "cell": "gg-two_loop_born-1",
+   "display_name": "D1013",
+   "chart": "fam_id",
+   "lines": 7,
+   "decision": "release-with-label",
+   "review_columns": {
+    "max_rel_primary_all_variants_eps-3_to_eps0": 4.040158309065368e-07,
+    "max_rel_primary_raw_mu_mt": 4.040158309065368e-07,
+    "max_rel_primary_00101101_x2": 4.040158309065368e-07,
+    "max_rel_primary_00211011_x3": 4.6643822730006016e-07,
+    "max_rel_primary_00211011_x10": 6.849166146773918e-07,
+    "max_rel_primary_all_SD_x3": 1.2120474927196105e-06
+   },
+   "share_of_bound_max": {
+    "02011011": 0.7123,
+    "10101011": 0.0001,
+    "00011001": 0.0064,
+    "00211011": 0.0871
+   },
+   "SD_inflation_tolerated_before_rel_1e-4_min": {
+    "02011011": 906.4,
+    "10101011": 2651955.4,
+    "00011001": 23732667.2,
+    "00211011": 3192.0
+   },
+   "graph_specific_note": "the degraded single-route 02011011 boundary carries 71% of the bound",
+   "labels": "all 9 release labels (labels_required)",
+   "dashboard_move": "not_started -> complete (release with label)"
+  },
+  {
+   "stable_id": "6a4bd809e58e260a7b84c8e3914a79ef",
+   "cell": "gg-two_loop_born-1",
+   "display_name": "D1019",
+   "chart": "fam_id",
+   "lines": 7,
+   "decision": "release-with-label",
+   "review_columns": {
+    "max_rel_primary_all_variants_eps-3_to_eps0": 4.0401583090653685e-07,
+    "max_rel_primary_raw_mu_mt": 4.0401583090653685e-07,
+    "max_rel_primary_00101101_x2": 4.0401583090653685e-07,
+    "max_rel_primary_00211011_x3": 4.6643822730006016e-07,
+    "max_rel_primary_00211011_x10": 6.849166146773919e-07,
+    "max_rel_primary_all_SD_x3": 1.2120474927196105e-06
+   },
+   "share_of_bound_max": {
+    "02011011": 0.7123,
+    "10101011": 0.0001,
+    "00011001": 0.0064,
+    "00211011": 0.0871
+   },
+   "SD_inflation_tolerated_before_rel_1e-4_min": {
+    "02011011": 906.4,
+    "10101011": 2651955.4,
+    "00011001": 23732667.2,
+    "00211011": 3192.0
+   },
+   "graph_specific_note": "the degraded single-route 02011011 boundary carries 71% of the bound",
+   "labels": "all 9 release labels (labels_required)",
+   "dashboard_move": "not_started -> complete (release with label)"
+  },
+  {
+   "stable_id": "36f53c40d97a2efefc37e99a24ad1c3f",
+   "cell": "gg-two_loop_born-1",
+   "display_name": "D0976",
+   "chart": "fam_beam",
+   "lines": 8,
+   "decision": "release-with-label",
+   "review_columns": {
+    "max_rel_primary_all_variants_eps-3_to_eps0": 2.0578830053280515e-06,
+    "max_rel_primary_raw_mu_mt": 1.4415055621360061e-06,
+    "max_rel_primary_00101101_x2": 2.1138600051926147e-06,
+    "max_rel_primary_00211011_x3": 2.0666909546224308e-06,
+    "max_rel_primary_00211011_x10": 2.1279551671180128e-06,
+    "max_rel_primary_all_SD_x3": 6.173649015984155e-06
+   },
+   "share_of_bound_max": {
+    "02011011": 0.2961,
+    "10101011": 0.0001,
+    "20101110": 0.0731,
+    "00101111": 0.0009,
+    "00011001": 0.0005,
+    "00101101": 0.0384,
+    "00211011": 0.0677
+   },
+   "SD_inflation_tolerated_before_rel_1e-4_min": {
+    "02011011": 161.8,
+    "10101011": 1455264.8,
+    "20101110": 744.2,
+    "00101111": 78867.4,
+    "00011001": 5025836.3,
+    "00101101": 1750.7,
+    "00211011": 1114.8
+   },
+   "graph_specific_note": "depends on all caveat boundaries (02011011 ~30%, 20101110 ~7%, 00211011 ~7%, 00101101 ~4% of the bound)",
+   "labels": "all 9 release labels (labels_required)",
+   "dashboard_move": "not_started -> complete (release with label)"
+  },
+  {
+   "stable_id": "db0c17c4ef5c0ba646e555c6b752af17",
+   "cell": "gg-two_loop_born-1",
+   "display_name": "D0978",
+   "chart": "fam_beam",
+   "lines": 8,
+   "decision": "release-with-label",
+   "review_columns": {
+    "max_rel_primary_all_variants_eps-3_to_eps0": 2.0578830053280515e-06,
+    "max_rel_primary_raw_mu_mt": 1.441505562136006e-06,
+    "max_rel_primary_00101101_x2": 2.1138600051926147e-06,
+    "max_rel_primary_00211011_x3": 2.0666909546224308e-06,
+    "max_rel_primary_00211011_x10": 2.127955167118013e-06,
+    "max_rel_primary_all_SD_x3": 6.173649015984155e-06
+   },
+   "share_of_bound_max": {
+    "02011011": 0.2961,
+    "10101011": 0.0001,
+    "20101110": 0.0731,
+    "00101111": 0.0009,
+    "00011001": 0.0005,
+    "00101101": 0.0384,
+    "00211011": 0.0677
+   },
+   "SD_inflation_tolerated_before_rel_1e-4_min": {
+    "02011011": 161.8,
+    "10101011": 1455264.8,
+    "20101110": 744.2,
+    "00101111": 78867.4,
+    "00011001": 5025836.3,
+    "00101101": 1750.7,
+    "00211011": 1114.8
+   },
+   "graph_specific_note": "depends on all caveat boundaries (02011011 ~30%, 20101110 ~7%, 00211011 ~7%, 00101101 ~4% of the bound)",
+   "labels": "all 9 release labels (labels_required)",
+   "dashboard_move": "not_started -> complete (release with label)"
+  },
+  {
+   "stable_id": "bddf29735dbf3150a3380757376211c1",
+   "cell": "gg-two_loop_born-1",
+   "display_name": "D0985",
+   "chart": "fam_beam",
+   "lines": 7,
+   "decision": "release-with-label",
+   "review_columns": {
+    "max_rel_primary_all_variants_eps-3_to_eps0": 4.1640186923206093e-07,
+    "max_rel_primary_raw_mu_mt": 4.1640186923206093e-07,
+    "max_rel_primary_00101101_x2": 4.1640186923206093e-07,
+    "max_rel_primary_00211011_x3": 4.800386458210173e-07,
+    "max_rel_primary_00211011_x10": 7.027673638823645e-07,
+    "max_rel_primary_all_SD_x3": 1.2492056076961829e-06
+   },
+   "share_of_bound_max": {
+    "02011011": 0.7586,
+    "10101011": 0.0001,
+    "00011001": 0.0043,
+    "00211011": 0.0878
+   },
+   "SD_inflation_tolerated_before_rel_1e-4_min": {
+    "02011011": 897.7,
+    "10101011": 2767097.1,
+    "00011001": 25857612.1,
+    "00211011": 3130.7
+   },
+   "graph_specific_note": "the degraded single-route 02011011 boundary carries 76% of the bound",
+   "labels": "all 9 release labels (labels_required)",
+   "dashboard_move": "not_started -> complete (release with label)"
+  },
+  {
+   "stable_id": "7f6f0aeebd0288b8d83dbee5820d3339",
+   "cell": "gg-two_loop_born-1",
+   "display_name": "D0991",
+   "chart": "fam_beam",
+   "lines": 7,
+   "decision": "release-with-label",
+   "review_columns": {
+    "max_rel_primary_all_variants_eps-3_to_eps0": 4.1640186923206093e-07,
+    "max_rel_primary_raw_mu_mt": 4.1640186923206093e-07,
+    "max_rel_primary_00101101_x2": 4.1640186923206093e-07,
+    "max_rel_primary_00211011_x3": 4.800386458210173e-07,
+    "max_rel_primary_00211011_x10": 7.027673638823645e-07,
+    "max_rel_primary_all_SD_x3": 1.2492056076961829e-06
+   },
+   "share_of_bound_max": {
+    "02011011": 0.7586,
+    "10101011": 0.0001,
+    "00011001": 0.0043,
+    "00211011": 0.0878
+   },
+   "SD_inflation_tolerated_before_rel_1e-4_min": {
+    "02011011": 897.7,
+    "10101011": 2767097.1,
+    "00011001": 25857612.1,
+    "00211011": 3130.7
+   },
+   "graph_specific_note": "the degraded single-route 02011011 boundary carries 76% of the bound",
+   "labels": "all 9 release labels (labels_required)",
+   "dashboard_move": "not_started -> complete (release with label)"
+  },
+  {
+   "stable_id": "e19300909b75781ab2cf6b52d55b3227",
+   "cell": "gg-two_loop_born-1",
+   "display_name": "D1005",
+   "chart": "fam_heavy",
+   "lines": 8,
+   "decision": "release-with-label",
+   "review_columns": {
+    "max_rel_primary_all_variants_eps-3_to_eps0": 7.56889638086577e-06,
+    "max_rel_primary_raw_mu_mt": 7.56889638086577e-06,
+    "max_rel_primary_00101101_x2": 7.853454975106432e-06,
+    "max_rel_primary_00211011_x3": 8.598229812608172e-06,
+    "max_rel_primary_00211011_x10": 1.2200896823706584e-05,
+    "max_rel_primary_all_SD_x3": 2.2706689142597313e-05
+   },
+   "share_of_bound_max": {
+    "02011011": 0.2957,
+    "10101011": 0.0001,
+    "20101110": 0.0729,
+    "00101111": 0.001,
+    "00011001": 0.0005,
+    "00101101": 0.0389,
+    "00211011": 0.0697
+   },
+   "SD_inflation_tolerated_before_rel_1e-4_min": {
+    "02011011": 218.8,
+    "10101011": 222271.1,
+    "20101110": 264.1,
+    "00101111": 12559.7,
+    "00011001": 844872.2,
+    "00101101": 325.8,
+    "00211011": 180.6
+   },
+   "graph_specific_note": "depends on all caveat boundaries (02011011 ~30%, 20101110 ~7%, 00211011 ~7%, 00101101 ~4% of the bound)",
+   "labels": "all 9 release labels (labels_required)",
+   "dashboard_move": "not_started -> complete (release with label)"
+  },
+  {
+   "stable_id": "13dbe30252ce2a0a2cfbe05676cb3e87",
+   "cell": "gg-two_loop_born-1",
+   "display_name": "D1007",
+   "chart": "fam_heavy",
+   "lines": 8,
+   "decision": "release-with-label",
+   "review_columns": {
+    "max_rel_primary_all_variants_eps-3_to_eps0": 7.568896380865771e-06,
+    "max_rel_primary_raw_mu_mt": 7.568896380865771e-06,
+    "max_rel_primary_00101101_x2": 7.853454975106432e-06,
+    "max_rel_primary_00211011_x3": 8.598229812608172e-06,
+    "max_rel_primary_00211011_x10": 1.2200896823706584e-05,
+    "max_rel_primary_all_SD_x3": 2.270668914259731e-05
+   },
+   "share_of_bound_max": {
+    "02011011": 0.2957,
+    "10101011": 0.0001,
+    "20101110": 0.0729,
+    "00101111": 0.001,
+    "00011001": 0.0005,
+    "00101101": 0.0389,
+    "00211011": 0.0697
+   },
+   "SD_inflation_tolerated_before_rel_1e-4_min": {
+    "02011011": 218.8,
+    "10101011": 222271.1,
+    "20101110": 264.1,
+    "00101111": 12559.7,
+    "00011001": 844872.2,
+    "00101101": 325.8,
+    "00211011": 180.6
+   },
+   "graph_specific_note": "depends on all caveat boundaries (02011011 ~30%, 20101110 ~7%, 00211011 ~7%, 00101101 ~4% of the bound)",
+   "labels": "all 9 release labels (labels_required)",
+   "dashboard_move": "not_started -> complete (release with label)"
+  },
+  {
+   "stable_id": "257d3b2362c773767f06bddd4d0e2c7f",
+   "cell": "gg-two_loop_born-1",
+   "display_name": "D1027",
+   "chart": "fam_heavy",
+   "lines": 7,
+   "decision": "release-with-label",
+   "review_columns": {
+    "max_rel_primary_all_variants_eps-3_to_eps0": 6.791615344317961e-07,
+    "max_rel_primary_raw_mu_mt": 6.791615344317961e-07,
+    "max_rel_primary_00101101_x2": 6.791615344317961e-07,
+    "max_rel_primary_00211011_x3": 7.544960881134838e-07,
+    "max_rel_primary_00211011_x10": 1.018167025999391e-06,
+    "max_rel_primary_all_SD_x3": 2.0374846032953885e-06
+   },
+   "share_of_bound_max": {
+    "02011011": 0.6846,
+    "10101011": 0.0001,
+    "00011001": 0.0082,
+    "00211011": 0.0864
+   },
+   "SD_inflation_tolerated_before_rel_1e-4_min": {
+    "02011011": 516.3,
+    "10101011": 1358988.2,
+    "00011001": 14322847.1,
+    "00211011": 2637.8
+   },
+   "graph_specific_note": "the degraded single-route 02011011 boundary carries 68% of the bound",
+   "labels": "all 9 release labels (labels_required)",
+   "dashboard_move": "not_started -> complete (release with label)"
+  },
+  {
+   "stable_id": "4b75da0645726ea63277af7fc74e7e5f",
+   "cell": "gg-two_loop_born-1",
+   "display_name": "D1030",
+   "chart": "fam_heavy",
+   "lines": 7,
+   "decision": "release-with-label",
+   "review_columns": {
+    "max_rel_primary_all_variants_eps-3_to_eps0": 6.791615344317962e-07,
+    "max_rel_primary_raw_mu_mt": 6.791615344317962e-07,
+    "max_rel_primary_00101101_x2": 6.791615344317962e-07,
+    "max_rel_primary_00211011_x3": 7.544960881134838e-07,
+    "max_rel_primary_00211011_x10": 1.018167025999391e-06,
+    "max_rel_primary_all_SD_x3": 2.0374846032953885e-06
+   },
+   "share_of_bound_max": {
+    "02011011": 0.6846,
+    "10101011": 0.0001,
+    "00011001": 0.0082,
+    "00211011": 0.0864
+   },
+   "SD_inflation_tolerated_before_rel_1e-4_min": {
+    "02011011": 516.3,
+    "10101011": 1358988.2,
+    "00011001": 14322847.1,
+    "00211011": 2637.8
+   },
+   "graph_specific_note": "the degraded single-route 02011011 boundary carries 68% of the bound",
+   "labels": "all 9 release labels (labels_required)",
+   "dashboard_move": "not_started -> complete (release with label)"
+  },
+  {
+   "stable_id": "4cfd14b4e72af038269ec2bf8052cda1",
+   "cell": "gg-two_loop_born-1",
+   "display_name": "D0977",
+   "chart": "fam_beam_heavy",
+   "lines": 8,
+   "decision": "release-with-label",
+   "review_columns": {
+    "max_rel_primary_all_variants_eps-3_to_eps0": 2.205366944882898e-05,
+    "max_rel_primary_raw_mu_mt": 1.8480237530048791e-06,
+    "max_rel_primary_00101101_x2": 2.2653599106594638e-05,
+    "max_rel_primary_00211011_x3": 2.2147992433945486e-05,
+    "max_rel_primary_00211011_x10": 2.247812288185325e-05,
+    "max_rel_primary_all_SD_x3": 6.616100834648695e-05
+   },
+   "share_of_bound_max": {
+    "02011011": 0.2954,
+    "10101011": 0.0001,
+    "20101110": 0.0725,
+    "00101111": 0.001,
+    "00011001": 0.0005,
+    "00101101": 0.0387,
+    "00211011": 0.0686
+   },
+   "SD_inflation_tolerated_before_rel_1e-4_min": {
+    "02011011": 13.0,
+    "10101011": 982130.2,
+    "20101110": 56.1,
+    "00101111": 55338.4,
+    "00011001": 892680.6,
+    "00101101": 130.9,
+    "00211011": 780.8
+   },
+   "graph_specific_note": "depends on all caveat boundaries (02011011 ~30%, 20101110 ~7%, 00211011 ~7%, 00101101 ~4% of the bound); least margin: an 02011011 SD understated x13 would reach rel 1e-4 (raw mu^2 = 1 GeV^2, eps^-2, where the value is suppressed by cancellation)",
+   "labels": "all 9 release labels (labels_required)",
+   "dashboard_move": "not_started -> complete (release with label)"
+  },
+  {
+   "stable_id": "5fa0d175bc774860e266c08654a49c19",
+   "cell": "gg-two_loop_born-1",
+   "display_name": "D0979",
+   "chart": "fam_beam_heavy",
+   "lines": 8,
+   "decision": "release-with-label",
+   "review_columns": {
+    "max_rel_primary_all_variants_eps-3_to_eps0": 2.205366944882898e-05,
+    "max_rel_primary_raw_mu_mt": 1.8480237530048791e-06,
+    "max_rel_primary_00101101_x2": 2.265359910659464e-05,
+    "max_rel_primary_00211011_x3": 2.2147992433945482e-05,
+    "max_rel_primary_00211011_x10": 2.247812288185325e-05,
+    "max_rel_primary_all_SD_x3": 6.616100834648693e-05
+   },
+   "share_of_bound_max": {
+    "02011011": 0.2954,
+    "10101011": 0.0001,
+    "20101110": 0.0725,
+    "00101111": 0.001,
+    "00011001": 0.0005,
+    "00101101": 0.0387,
+    "00211011": 0.0686
+   },
+   "SD_inflation_tolerated_before_rel_1e-4_min": {
+    "02011011": 13.0,
+    "10101011": 982130.2,
+    "20101110": 56.1,
+    "00101111": 55338.4,
+    "00011001": 892680.6,
+    "00101101": 130.9,
+    "00211011": 780.8
+   },
+   "graph_specific_note": "depends on all caveat boundaries (02011011 ~30%, 20101110 ~7%, 00211011 ~7%, 00101101 ~4% of the bound); least margin: an 02011011 SD understated x13 would reach rel 1e-4 (raw mu^2 = 1 GeV^2, eps^-2, where the value is suppressed by cancellation)",
+   "labels": "all 9 release labels (labels_required)",
+   "dashboard_move": "not_started -> complete (release with label)"
+  },
+  {
+   "stable_id": "7402a8c2f66706b45301493b4cad46a1",
+   "cell": "gg-two_loop_born-1",
+   "display_name": "D0999",
+   "chart": "fam_beam_heavy",
+   "lines": 7,
+   "decision": "release-with-label",
+   "review_columns": {
+    "max_rel_primary_all_variants_eps-3_to_eps0": 6.710424992372989e-07,
+    "max_rel_primary_raw_mu_mt": 6.710424992372989e-07,
+    "max_rel_primary_00101101_x2": 6.710424992372989e-07,
+    "max_rel_primary_00211011_x3": 7.430823891312613e-07,
+    "max_rel_primary_00211011_x10": 9.952220037601294e-07,
+    "max_rel_primary_all_SD_x3": 2.013127497711897e-06
+   },
+   "share_of_bound_max": {
+    "02011011": 0.6843,
+    "10101011": 0.0001,
+    "00011001": 0.0081,
+    "00211011": 0.087
+   },
+   "SD_inflation_tolerated_before_rel_1e-4_min": {
+    "02011011": 533.7,
+    "10101011": 1353184.0,
+    "00011001": 14214440.6,
+    "00211011": 2758.6
+   },
+   "graph_specific_note": "the degraded single-route 02011011 boundary carries 68% of the bound",
+   "labels": "all 9 release labels (labels_required)",
+   "dashboard_move": "not_started -> complete (release with label)"
+  },
+  {
+   "stable_id": "03ca99604fe3097c314ce6df597a8719",
+   "cell": "gg-two_loop_born-1",
+   "display_name": "D1002",
+   "chart": "fam_beam_heavy",
+   "lines": 7,
+   "decision": "release-with-label",
+   "review_columns": {
+    "max_rel_primary_all_variants_eps-3_to_eps0": 6.710424992372988e-07,
+    "max_rel_primary_raw_mu_mt": 6.710424992372988e-07,
+    "max_rel_primary_00101101_x2": 6.710424992372988e-07,
+    "max_rel_primary_00211011_x3": 7.430823891312613e-07,
+    "max_rel_primary_00211011_x10": 9.952220037601294e-07,
+    "max_rel_primary_all_SD_x3": 2.013127497711897e-06
+   },
+   "share_of_bound_max": {
+    "02011011": 0.6843,
+    "10101011": 0.0001,
+    "00011001": 0.0081,
+    "00211011": 0.087
+   },
+   "SD_inflation_tolerated_before_rel_1e-4_min": {
+    "02011011": 533.7,
+    "10101011": 1353184.0,
+    "00011001": 14214440.6,
+    "00211011": 2758.6
+   },
+   "graph_specific_note": "the degraded single-route 02011011 boundary carries 68% of the bound",
+   "labels": "all 9 release labels (labels_required)",
+   "dashboard_move": "not_started -> complete (release with label)"
+  }
+ ]
+}

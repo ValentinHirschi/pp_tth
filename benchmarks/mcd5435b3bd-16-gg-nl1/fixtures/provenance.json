@@ -1,0 +1,70 @@
+{
+ "schema": "mcd5435b3bd-16-gg-nl1/provenance/v1",
+ "rule": "inputs are pinned by sha256 only; none of the raw records, preregistrations, fetched reduction tables or verification outputs is shipped",
+ "inputs_sha256": {
+  "values record (producer, 16 values, exact coefficients)": "52edbddb4243bba60f6b7107ad98b925d009c9252848f5698bde73d1d0e302e1",
+  "boundary-level bound record (producer, exact 512-bit linear bound)": "32ccf011e37b9eb155aea67c9bda6b88ad59014d3a7c259e1797b13b9d0cabd7",
+  "independent review (16/16 release with label)": "ff2dd3aa6b924acebf77f26df58ad385c7b5f7c3b4a23107d418167afa45e465",
+  "numerators record (16 exact numerators)": "d95c17551751f533c7ae5b68d26f20a30bf4ae1243d179de0796b98183d73e50",
+  "masters record (50 masters, bank)": "9439ca67cb74b6c0db8ce36211e2bebed27cc42e799d6c838fa4cecd5d387518",
+  "masters independent review": "62a213f86b5e9b1c4d82ea590fbd8ffab70dbe4b4cffe59ecf0904105ee92a4e",
+  "bound run per-graph budget output (source of the shipped Jacobians)": "bb2d1eaf54d82f8d101c06537b8d1b4251767896db0e7af5b660a36ae7f152f0",
+  "E-boundary table (source of the shipped SDs)": "9e0bb7cc73eaa6d11678599a962faef2507355b3424c908dc0384b327563ebf5"
+ },
+ "masters_bank_sha256_by_chart": {
+  "fam_id": "b508f4f751aca986dffcd011ac3facd2f2b1d563e7ccd994c35c85b5c529e07a",
+  "fam_beam": "356315cb0a6dcedf0a29c51395c9920372216e2b3a4b59bf808d0e9589870e08",
+  "fam_heavy": "26f3ed9bb36e11fc8ddb4f372e7564f97f1c8c4f60798e45614f4613d52552fe",
+  "fam_beam_heavy": "1073b8ea080e5e095a59bd29b61f77d0e86356bdf2398164212071b365fd8e71"
+ },
+ "coefficient_files_sha256": {
+  "318bd75dbc89db302dbfb07959740e95": "6b1f1f4d02b011b9fb1a879cbc2f56f91663ef45cc3615e5443cfdd054405ad9",
+  "77b65c83b5baf460162135639bba8675": "c9feb68e28ef81912709297535b313aebaed28890cb46c6bcb602275976079cf",
+  "ac9a11d848f1f9da9995319740a6800f": "2bae61d9d17555fbe63593d61526f07f2e5277d212cf8de968213f2ea951ff1a",
+  "6a4bd809e58e260a7b84c8e3914a79ef": "17365b78b5df264be5af56f4e33f30875e5f330e3bc8508bd8229cbf4910b9e0",
+  "36f53c40d97a2efefc37e99a24ad1c3f": "99f8fabfc4fc1d275b69eb2d87bce0c4db140ac6a5e186f5ba023d4068ca1d89",
+  "db0c17c4ef5c0ba646e555c6b752af17": "8d011588a12c0179cc055d147b375539e679c585fdb7a2be1cee5153839c1935",
+  "bddf29735dbf3150a3380757376211c1": "6807a28b86b13fd4a93ad038bbc1857446c27353966c70784fb0ebe8b2127183",
+  "7f6f0aeebd0288b8d83dbee5820d3339": "f24fa23e72187931c4678f32e6ce61ae5596159aac1cacc9c277953de296fe9a",
+  "e19300909b75781ab2cf6b52d55b3227": "0453bbaa4c65f2b87f95018ca2939d47374aef46c7c8f4523b07e996249c59d0",
+  "13dbe30252ce2a0a2cfbe05676cb3e87": "c270c76bb677284ee571a15eea2491f35e51bc6f55654d16c52f23b058dfc4c7",
+  "257d3b2362c773767f06bddd4d0e2c7f": "8c1fe088ab90e037100790bc39fb1e72510d61e3a1a2841389696515202129a0",
+  "4b75da0645726ea63277af7fc74e7e5f": "7b21a62f9a934dda38def34faff680df47e0dc42f458b93c644efbb8e1bdbf63",
+  "4cfd14b4e72af038269ec2bf8052cda1": "b728c1a590274ec95094f728d65aa377f67484f4db608816f975f3c5f5964804",
+  "5fa0d175bc774860e266c08654a49c19": "082a3a1593d8d20f435c9078be483408ac61b7e525c830757af805f5e19580e5",
+  "7402a8c2f66706b45301493b4cad46a1": "10926a03cb4298c1b788424a9cf2a7b709d417ad314d032627a61fe7e371a518",
+  "03ca99604fe3097c314ce6df597a8719": "5a8118f07bca7fc298fda9bfa7fb233309c0714b518c39731543bd9832a1f901"
+ },
+ "producer_constants": {
+  "pi": "3.1415926535897932384626433832795028841971693993751",
+  "gamma_E": "5.7721566490153286060651209008240243104215933593992e-1",
+  "L_mu=2ln(1/mt^2)": "-20.62009678688624184607363156936367418917",
+  "scale_2_over_(16pi^2)^2_mt": "4.627985364380921142749331118897096131672e-7"
+ },
+ "m_t": "binary64(173.3) = 3048725841497293/17592186044416",
+ "conventions": "value_n = 2 Im S_n / [(16 pi^2)^2 m_t] GeV^-2 with P_w = C_w / m_t (numerators in top-mass units), m_t = binary64(173.3); second component -2 Re S_n / [..]; raw: d^Dk/(i pi^{D/2}) per loop, no exp(eps gamma_E); exp: x exp(2 gamma_E eps); mu^2 = 1 GeV^2: x exp(eps L), L = 2 ln(1/m_t^2); g_s = y_t = 1, summed over 16 helicities and colours, no averaging; masters bank50b (raw, m_t^2 = mu^2 = 1)",
+ "shipped_content_sha256": {
+  "fixtures/graphs/318bd75dbc89db302dbfb07959740e95.json.gz": "053478f217ca08de191612b842f0e8d57346f75488e64f846e0852ce9644e196",
+  "fixtures/graphs/77b65c83b5baf460162135639bba8675.json.gz": "eac8697ab4449e23cedbe299a64cf6754ffd3bb04069c20fbe63a77b54bd78df",
+  "fixtures/graphs/ac9a11d848f1f9da9995319740a6800f.json.gz": "a9a090cdc86ea178bbee3b255f5991ca92e69c59ba60b937f0258b84803664c3",
+  "fixtures/graphs/6a4bd809e58e260a7b84c8e3914a79ef.json.gz": "eefaa5b9772cda99fb12672c71a2d1db3fcc5f50d13e01b981487956d035a977",
+  "fixtures/graphs/36f53c40d97a2efefc37e99a24ad1c3f.json.gz": "322a3604d8a057248833554b962bba2fad3586b5c23cba68726186300ae202d5",
+  "fixtures/graphs/db0c17c4ef5c0ba646e555c6b752af17.json.gz": "d0bd38bc7a7100237d205f753dc3f36d8667d79efe2733c1742c9a20b97dc242",
+  "fixtures/graphs/bddf29735dbf3150a3380757376211c1.json.gz": "c768046eae716dda36baeece19efcff58176d2e8524b471e2a8559e1cf9991a5",
+  "fixtures/graphs/7f6f0aeebd0288b8d83dbee5820d3339.json.gz": "8871bd23b8f66f1ee09dd3a64db419f5a7251cdecc56e7ffacf3046fed6d99a0",
+  "fixtures/graphs/e19300909b75781ab2cf6b52d55b3227.json.gz": "9ade914b4bc55120dfe44dd881e0d37e4b4fd94c0170e670ca6e948792f81057",
+  "fixtures/graphs/13dbe30252ce2a0a2cfbe05676cb3e87.json.gz": "d9fa1436f605716f266efb29d792ea3787de4913b6b98b31fd89e88b733e550a",
+  "fixtures/graphs/257d3b2362c773767f06bddd4d0e2c7f.json.gz": "4e185c69d90cecef9841d4907793e2d3bcd49ba8c33a5aaf59e4100a9fb85ba9",
+  "fixtures/graphs/4b75da0645726ea63277af7fc74e7e5f.json.gz": "4568f5687faec7cc9493423d1a7041d7e274255965f89905d20af9ae27e7cf4e",
+  "fixtures/graphs/4cfd14b4e72af038269ec2bf8052cda1.json.gz": "2ee56823d1eae8e5a64a8aacc99ff6afd0ae58aef3327f61396dc9b42dfaf540",
+  "fixtures/graphs/5fa0d175bc774860e266c08654a49c19.json.gz": "676c965299bb6b6df151bea28c8eca0b75705e656f5313dda3b70d16169c7205",
+  "fixtures/graphs/7402a8c2f66706b45301493b4cad46a1.json.gz": "67545efe5f8cb199cacb99587a9af01fad0ef854ec911f6bad964f97fc07c02b",
+  "fixtures/graphs/03ca99604fe3097c314ce6df597a8719.json.gz": "60e0aa7c5b08809da26d5d46f02981c64a30b62885cc1fc9dcc01dc5a1dd6c8a",
+  "fixtures/values.json": "a467b214fe98b9c1085c2f97f82b2c317cde3204c81a89a2b1894f216b98954e",
+  "fixtures/masters-bank.json.gz": "4101027b7e197d0d06c7d2480e2494874eeb992d7e279e415705980f8dfa34fd",
+  "fixtures/boundary-sd.json": "4f70330bea5f7a8aa7fedafd7d84ba84683020faa4739a63d6030ffa91c8befb",
+  "fixtures/release-table.json": "45966d2e5645a46357a3d1afb6d5ab874be2d3050f7d9b66201bf5e217d1d1bf",
+  "identity.json": "73c7a89177fb539655098a5abc15737de8e45de21bfe982a2f885fe88fdc5ae2"
+ },
+ "content_sha256_rule": "sha256 of the uncompressed text of each fixture"
+}
