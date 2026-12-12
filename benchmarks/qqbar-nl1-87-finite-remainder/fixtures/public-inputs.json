@@ -1,0 +1,8078 @@
+{
+ "schema": "qqbar-nl1-87-finite-remainder/public-inputs/1",
+ "what": "snapshot of the 83 public q qbar n_l^1 inputs (75 light-only graphs + the 8-graph n_l n_h sum) and the public one-loop inputs used by the closure, exactly as read from the public benchmark packages",
+ "quantity": "2<M0|M2> (Re, Im), bare, HV, Feynman gauge, g_s = y_t = 1, 16 helicities and colours summed (unaveraged), per light flavour (n_h = 1 for the n_l n_h sum), (16 pi^2)^-2 included, GeV^-2, orders eps^-4..eps^0",
+ "charts": {
+  "exp|mu2=1GeV2": "raw x exp(2 gamma_E eps), mu^2 = 1 GeV^2",
+  "exp|mu=mt": "the same x (m_t^2)^(2 eps), m_t = 173.3 GeV"
+ },
+ "orders": [
+  -4,
+  -3,
+  -2,
+  -1,
+  0
+ ],
+ "extraction_commit": "ae48c717561c8d39402e1cef2111175ff8d2e65a",
+ "source_files_sha256": [
+  [
+   "benchmarks/oracle/{HEAVY}.csv",
+   "5d0e078afddd8e86b3f076354e73a3e885ba5cf51087947d85098a5e5fd1027f"
+  ],
+  [
+   "benchmarks/oracle/full_laurent.csv",
+   "e42a018649bae7ddf06f817c7324b0637498000695b1b520be99182898670ec7"
+  ],
+  [
+   "benchmarks/qqbar-bridge-partners/README.md",
+   "502f757f26836c1cb84184d7646fbc87c55589e6319158c32425afe29cb6d3f4"
+  ],
+  [
+   "benchmarks/qqbar-bridge-partners/fixtures/archived-point.json",
+   "f249cecbe396fc8ea5c21a370212d905454248e3c20ebdad923048280001ff1b"
+  ],
+  [
+   "benchmarks/qqbar-bridge-partners/fixtures/census-partners.json",
+   "57697981b6de01cfea85bb7e454f009ad171cc010323824cce66e6561401129d"
+  ],
+  [
+   "benchmarks/qqbar-bridge-partners/results.json",
+   "005f5985f2b8073f7ec10b009daa25af897063ebfea3f675c74f2249d78f3f06"
+  ],
+  [
+   "benchmarks/qqbar-bridge-top-current/README.md",
+   "de06bac9ab22726ab2f83081d60a619beb273743e602988649e9cb70232d4802"
+  ],
+  [
+   "benchmarks/qqbar-bridge-top-current/results.json",
+   "d8f009e4e7cf89048c63e99a5530d4aa69169cb43d4e1e376c83bba258a5fe37"
+  ],
+  [
+   "benchmarks/qqbar-crossline-dressed-boxes8/README.md",
+   "6f0fa2592db95e1b81061b32686d012c2427626eb3a11cd814d83e8d41754373"
+  ],
+  [
+   "benchmarks/qqbar-crossline-dressed-boxes8/fixtures/allowance-provenance.json",
+   "684a6d2d3e5b9a5bbb243d48ef6cafde10f5de216efb5bf2fae4aecf350ae7d2"
+  ],
+  [
+   "benchmarks/qqbar-crossline-dressed-boxes8/fixtures/census.json",
+   "56f4076b3406c54e15c5ccdb742835a1aec1ee485c57b6cecb33f15ce49daf2a"
+  ],
+  [
+   "benchmarks/qqbar-crossline-dressed-boxes8/fixtures/values.json",
+   "3aa9d8c2a01a99d9c490c2674110d64f54e53112dd2d9d02cc10af8b55336517"
+  ],
+  [
+   "benchmarks/qqbar-incoming-nonabelian/README.md",
+   "1740ce435ada11d1ecb4845f2937134f4244af55fd4445c7405e737d235223bd"
+  ],
+  [
+   "benchmarks/qqbar-incoming-nonabelian/analyse.py",
+   "d864be8bfe64f1a704c0cbbb631dd768b91de4724e0adcafa65adca03023e1f4"
+  ],
+  [
+   "benchmarks/qqbar-incoming-nonabelian/census.json",
+   "6e6ef701bb33e33c3ee2b342bfaf8e7eb416cf6751adbd0ef1b673ed6fd692c1"
+  ],
+  [
+   "benchmarks/qqbar-incoming-nonabelian/compute.py",
+   "fafb1d9be0116636d842073bdce411512900121b13fc4784b73cbd48d2cdebf0"
+  ],
+  [
+   "benchmarks/qqbar-incoming-nonabelian/results.json",
+   "88d33dd667eabe675de80914b4fcdcb235b7ca869521781ee4c089df049b80df"
+  ],
+  [
+   "benchmarks/qqbar-light-gluon-polarization14/README.md",
+   "e9c2f34f95b2ab4a4cdf562f1d9e3e016d12218c8326697ee77448b9c3c65681"
+  ],
+  [
+   "benchmarks/qqbar-light-gluon-polarization14/analyse.py",
+   "97a3718c7c275a11a674414946fba47597150153769dc9d66b6e61e0c605bd74"
+  ],
+  [
+   "benchmarks/qqbar-light-gluon-polarization14/census.json",
+   "c835d230162471c1fd294f0db892d75d0613b36de7c31ebe27fbe3151af9abd5"
+  ],
+  [
+   "benchmarks/qqbar-light-gluon-polarization14/results.json",
+   "9c55e5782e5cb5e424888c695d55e1f029680e06cbe588af90a0dd204db562d1"
+  ],
+  [
+   "benchmarks/qqbar-native-amf-8192/results/observables_archived.csv",
+   "e2566dd90ebfab62a2a17d1fe7005c459097e7c9e70476e20d456dc90f56eb18"
+  ],
+  [
+   "benchmarks/qqbar-nl1-light-triangle/README.md",
+   "c1c8a40749c820d73625a467aee5c3aa036de9c047bfce4fd552bef5a6fbff5a"
+  ],
+  [
+   "benchmarks/qqbar-nl1-light-triangle/fixtures/conventions.json",
+   "ebc88afff6b30101131c7e034f018cf70e7993094581b874c480ea974f8b81f0"
+  ],
+  [
+   "benchmarks/qqbar-nl1-light-triangle/fixtures/graphs/D111.json.gz",
+   "32f2cf653222e2be7d3321d551810566a8a30b33bd7de1b76cd3097904399343"
+  ],
+  [
+   "benchmarks/qqbar-nl1-light-triangle/fixtures/graphs/D112.json.gz",
+   "fb4919fe82246405e370fb32d60ab911fb4afe6cb47865dbea138e2a090d3895"
+  ],
+  [
+   "benchmarks/qqbar-nl1-light-triangle/fixtures/graphs/D117.json.gz",
+   "5ee2906e02e560910f96be9d72b6053f1e6b11699a2260d6e37688adb1fd791b"
+  ],
+  [
+   "benchmarks/qqbar-nl1-light-triangle/fixtures/graphs/D118.json.gz",
+   "919bd8ffb2b4c5f583518ffe0ab8a5ef92e525f8d6ba753d89fee31826fbc708"
+  ],
+  [
+   "benchmarks/qqbar-nl1-light-triangle/fixtures/graphs/D123.json.gz",
+   "df482d74bfd2113b2e98054273f66ec20ca39c0e1163e79729407c3214425e43"
+  ],
+  [
+   "benchmarks/qqbar-nl1-light-triangle/fixtures/graphs/D124.json.gz",
+   "6bf5fa5caed8ef2184e5b07d07c76b9fdc97e35911f687a9d3a3921fc6b1f01e"
+  ],
+  [
+   "benchmarks/qqbar-nl1-light-triangle/fixtures/release-table.json",
+   "8edd132d484681237bae82038d43cabe5fbcb839a1f636b9d6e69b3dcf868d72"
+  ],
+  [
+   "benchmarks/qqbar-nl1-penta-bubbles/README.md",
+   "7f5437b8d414d718fadf63079054699cd4f47f381482cf37637d81ad5b5fcb29"
+  ],
+  [
+   "benchmarks/qqbar-nl1-penta-bubbles/fixtures/records/independent_review.json.gz",
+   "3bb08fa17c581d36b0581cba05b013375ef83564e5a7938fcdf0b54cbcd3330f"
+  ],
+  [
+   "benchmarks/qqbar-nl1-penta-bubbles/fixtures/release-table.json",
+   "7a84bcb56ed67240bf2665f7a5a7877ee69394775c630dc22775007f7280f70c"
+  ],
+  [
+   "benchmarks/qqbar-nl1-penta-bubbles/fixtures/release-values.json",
+   "340b28206425aafc41b2e8b200f119076d210f1a94fbe5c93c36e71a72777de2"
+  ],
+  [
+   "benchmarks/qqbar-nl1-penta-bubbles/producer/PREREGISTRATION-pentabubbles.md",
+   "2e826fb81f18a4dd298570999c51cbdd9c368c39a66b83251e9abb13d8bfc69c"
+  ],
+  [
+   "benchmarks/qqbar-nl1-penta-bubbles/producer/src/amp_pb.py",
+   "1b9a5c95e1adb76970d05e6af20ef8900a24cf0b9c6be73c4077c76b34dc395e"
+  ],
+  [
+   "benchmarks/qqbar-topline-eight-bubble/README.md",
+   "177709862fcc399ad384ba530b395fc730ba27389fd8952b34f96827e1a500f0"
+  ],
+  [
+   "benchmarks/qqbar-topline-eight-bubble/assemble.py",
+   "88da3b6bb07337772c7797e4dede14dafbcf38a36d79efc135d619a3e3d8c537"
+  ],
+  [
+   "benchmarks/qqbar-topline-eight-bubble/census.json",
+   "052e6852be9ab42ccf7342cfbea92d480a32a7fa02513f5f3b3acb5da8d849da"
+  ],
+  [
+   "benchmarks/qqbar-topline-eight-bubble/independent-check/README.md",
+   "0fd81baad7104114b070ecc6e412ed5edd5f3762d6d8d7189681c436fa40e800"
+  ],
+  [
+   "benchmarks/qqbar-topline-eight-bubble/independent-check/data/colour.json",
+   "45f41873ff078c6677c152b1d4f228d880e18d59151068da9da7eb94c3f7a791"
+  ],
+  [
+   "benchmarks/qqbar-topline-eight-bubble/independent-check/data/comparison-a1-metric.json.gz",
+   "fdf2a432d85e2581332214bfd83cc77689778503a54b853d8afcec3618477835"
+  ],
+  [
+   "benchmarks/qqbar-topline-eight-bubble/independent-check/data/comparison-preregistered.json.gz",
+   "8acfea91e4fd25a8caa97d1c48e10e712990aa570e1a42e1ee6b0a1b16692eea"
+  ],
+  [
+   "benchmarks/qqbar-topline-eight-bubble/results.json",
+   "f606d96451f19fac324aa284cbffbcc7855ae5709ffbb8e9b9909747c497c827"
+  ],
+  [
+   "benchmarks/qqbar-topside-three-gluon-six/README.md",
+   "3a4bb088c858377a7050db9efb05ab02538d808540b67222ace823b617d4add6"
+  ],
+  [
+   "benchmarks/qqbar-topside-three-gluon-six/fixtures/events.json",
+   "924d6cf55c0da9e7b172d6a473ca5cb884f6477afff06cddf9df738ec39f2a2b"
+  ],
+  [
+   "benchmarks/qqbar-topside-three-gluon-six/fixtures/producer-values.json",
+   "5fb50b4dce72f0781b9c279c393225835ccd5bf4c52b90938e92f7b67483e4de"
+  ],
+  [
+   "benchmarks/qqbar-topside-three-gluon-six/results.json",
+   "ceb998e3f980e4b1f53473b97d4127eea596ab358a753ea8098158bb0c2a4d6b"
+  ],
+  [
+   "benchmarks/renormalization/qqbar-gauge-mass-insertion/golden.json",
+   "67865008d0d0ca3232d37fe24ad5581df7b6a0013593fed04694fd8d8670c2b4"
+  ],
+  [
+   "benchmarks/t1-family-born-values/README.md",
+   "bfafbb3dac1008fde5caf4d6a1995f5b7fb0bec1b433214e8be7dcb8199513fa"
+  ],
+  [
+   "benchmarks/t1-family-born-values/fixtures/conventions.json",
+   "061c505453fc0b3fbe954bd19fe0be4d227f316dcb194710f2717db7ffe9f679"
+  ],
+  [
+   "benchmarks/t1-family-born-values/fixtures/graphs/D117.json.gz",
+   "b05a68274a058827fd1ae0e738c9278352753dcc25db9d0bf8726ea206e34a05"
+  ],
+  [
+   "benchmarks/t1-family-born-values/fixtures/graphs/D118.json.gz",
+   "cb8b04f707e211c04a18d52f500cb0ee1f10ca07451603f634fbc660a7cb14a6"
+  ],
+  [
+   "benchmarks/t1-family-born-values/fixtures/graphs/D123.json.gz",
+   "f26806b1d654d88f5da1397aa3e8dfb23f9e5eaaf1f8cf87dcc3957d68058679"
+  ],
+  [
+   "benchmarks/t1-family-born-values/fixtures/graphs/D124.json.gz",
+   "379c1c4746365fc36bc95cbe072ea3298e9ad11c02568160fd6b35f899d8ab7a"
+  ],
+  [
+   "benchmarks/t1-family-born-values/fixtures/release-table.json",
+   "67c33c8a2aabd6ca9fbd14042b2d35aa2c0271aff2147e234f0300bb57dc6052"
+  ],
+  [
+   "benchmarks/two-loop-incoming-quark-vertex.json",
+   "c5dcb9e624078f33c9147ec9db9c98aae85385d1b1cc4832a23bf1534f18cb9f"
+  ],
+  [
+   "benchmarks/two-loop-mixed-fermions.json",
+   "c6f4b1d6f42db36068ad3776d0523827a82346d2888edadb9286aff57b9390db"
+  ],
+  [
+   "dashboard/remaining/qqbar-two_loop_born-1-items.jsonl",
+   "e0bba70d4c22c5dd9a59ed80aef9eff4edc8a9f0d458f05ac2d948da7ec30190"
+  ],
+  [
+   "dashboard/remaining/qqbar-two_loop_born-1.json",
+   "0487e779c8ee406c77d81d6d67196003478a47c9dc81de7c275f88748c1ce80f"
+  ]
+ ],
+ "source_path_note": "{HEAVY} stands for the heavy-quark one-loop oracle file name in benchmarks/oracle/ (spelled out by verify.py)",
+ "kinematics": {
+  "momenta_GeV_p1_p2_t_tbar_H": [
+   [
+    250.0,
+    0.0,
+    0.0,
+    250.0
+   ],
+   [
+    250.0,
+    0.0,
+    0.0,
+    -250.0
+   ],
+   [
+    175.2342697698334,
+    -4.433226676655815,
+    -23.77594657580581,
+    9.445113415123416
+   ],
+   [
+    181.81135502226388,
+    -35.12091059704763,
+    -0.08258223783436236,
+    42.29649671119161
+   ],
+   [
+    142.95437520790279,
+    39.55413727370344,
+    23.85852881364017,
+    -51.74161012631501
+   ]
+  ],
+  "m_t": 173.3,
+  "m_H": 125.0,
+  "source": "benchmarks/qqbar-bridge-partners/fixtures/archived-point.json"
+ },
+ "born": {
+  "B": 0.001553736420514527,
+  "B_note": "sum over helicities and colours of |M0|^2, g_s = y_t = 1 (native Born = MadLoop Born, 1.5537364205145251e-3)",
+  "PD0_m_dB_dm_trace": 0.0036967852856472205,
+  "PD0_m_dB_dm_finite_difference_review": 0.0036967852856466207
+ },
+ "graphs": {
+  "7fabd43c620d3009b026387be27f118c": {
+   "name": "D000",
+   "stable_id": "7fabd43c620d3009b026387be27f118c",
+   "cell": "qqbar-two_loop_born-1",
+   "family": "s-channel-bubble-chain-gluon-ghost",
+   "package": "benchmarks/qqbar-bridge-partners",
+   "unc_model": "none published per graph (package-level error model used)",
+   "im": "published",
+   "charts": {
+    "exp|mu2=1GeV2": {
+     "re": [
+      2.066596556595236e-25,
+      -4.259830626509428e-24,
+      -1.0844366672501445e-08,
+      2.2258170019990978e-07,
+      -2.0951332384387234e-06
+     ],
+     "im": [
+      5.699545654250746e-25,
+      -2.4980527518226786e-24,
+      -6.817914612314767e-24,
+      -6.813716534232915e-08,
+      1.3985220683431246e-06
+     ],
+     "unc_re": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "unc_im": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "round_re": [
+      5e-41,
+      5e-40,
+      5e-25,
+      5e-24,
+      5e-23
+     ],
+     "round_im": [
+      5e-41,
+      5e-41,
+      5e-40,
+      5e-24,
+      5e-23
+     ]
+    },
+    "exp|mu=mt": {
+     "re": [
+      3.1661880095338695e-25,
+      1.262135866741523e-24,
+      -1.0844366672501478e-08,
+      -1.0301901795541096e-09,
+      1.8907355151154297e-07
+     ],
+     "im": [
+      2.907324661395308e-25,
+      6.053329455828668e-24,
+      3.9128782792251765e-23,
+      -6.813716534232913e-08,
+      -6.472875799774614e-09
+     ],
+     "unc_re": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "unc_im": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "round_re": [
+      5e-42,
+      5e-40,
+      5e-25,
+      5e-26,
+      5e-24
+     ],
+     "round_im": [
+      5e-41,
+      5e-40,
+      5e-40,
+      5e-24,
+      5e-25
+     ]
+    }
+   }
+  },
+  "5f2aeb5d0d853f934f53e6ca4eacbec6": {
+   "name": "D001",
+   "stable_id": "5f2aeb5d0d853f934f53e6ca4eacbec6",
+   "cell": "qqbar-two_loop_born-1",
+   "family": "s-channel-bubble-chain-gluon-ghost",
+   "package": "benchmarks/qqbar-bridge-partners",
+   "unc_model": "none published per graph (package-level error model used)",
+   "im": "published",
+   "charts": {
+    "exp|mu2=1GeV2": {
+     "re": [
+      2.066596556595236e-25,
+      -4.259830626509428e-24,
+      -1.0844366672501445e-08,
+      2.2258170019990978e-07,
+      -2.0951332384387234e-06
+     ],
+     "im": [
+      5.699545654250746e-25,
+      -2.4980527518226786e-24,
+      -6.817914612314767e-24,
+      -6.813716534232915e-08,
+      1.3985220683431246e-06
+     ],
+     "unc_re": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "unc_im": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "round_re": [
+      5e-41,
+      5e-40,
+      5e-25,
+      5e-24,
+      5e-23
+     ],
+     "round_im": [
+      5e-41,
+      5e-41,
+      5e-40,
+      5e-24,
+      5e-23
+     ]
+    },
+    "exp|mu=mt": {
+     "re": [
+      3.1661880095338695e-25,
+      1.262135866741523e-24,
+      -1.0844366672501478e-08,
+      -1.0301901795541096e-09,
+      1.8907355151154297e-07
+     ],
+     "im": [
+      2.907324661395308e-25,
+      6.053329455828668e-24,
+      3.9128782792251765e-23,
+      -6.813716534232913e-08,
+      -6.472875799774614e-09
+     ],
+     "unc_re": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "unc_im": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "round_re": [
+      5e-42,
+      5e-40,
+      5e-25,
+      5e-26,
+      5e-24
+     ],
+     "round_im": [
+      5e-41,
+      5e-40,
+      5e-40,
+      5e-24,
+      5e-25
+     ]
+    }
+   }
+  },
+  "f9537b6011856bd92172d60092820248": {
+   "name": "D002",
+   "stable_id": "f9537b6011856bd92172d60092820248",
+   "cell": "qqbar-two_loop_born-1",
+   "family": "s-channel-bubble-chain-gluon-ghost",
+   "package": "benchmarks/qqbar-bridge-partners",
+   "unc_model": "none published per graph (package-level error model used)",
+   "im": "published",
+   "charts": {
+    "exp|mu2=1GeV2": {
+     "re": [
+      1.8913337529195674e-25,
+      -3.898565213382278e-24,
+      -9.924683485648131e-09,
+      2.0370511168560206e-07,
+      -1.9174503112747374e-06
+     ],
+     "im": [
+      5.216181667286981e-25,
+      -2.286199244365241e-24,
+      -6.356958110789472e-24,
+      -6.23586254554323e-08,
+      1.2799169647403516e-06
+     ],
+     "unc_re": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "unc_im": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "round_re": [
+      5e-42,
+      5e-40,
+      5e-25,
+      5e-24,
+      5e-23
+     ],
+     "round_im": [
+      5e-41,
+      5e-40,
+      5e-40,
+      5e-23,
+      5e-23
+     ]
+    },
+    "exp|mu=mt": {
+     "re": [
+      2.897671648300099e-25,
+      1.1550973304007967e-24,
+      -9.924683485648161e-09,
+      -9.42822367674437e-10,
+      1.7303870395841246e-07
+     ],
+     "im": [
+      2.6607618430622295e-25,
+      5.5399619634580534e-24,
+      3.576729291410587e-23,
+      -6.235862545543229e-08,
+      -5.92392764785186e-09
+     ],
+     "unc_re": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "unc_im": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "round_re": [
+      5e-41,
+      5e-41,
+      5e-25,
+      5e-25,
+      5e-24
+     ],
+     "round_im": [
+      5e-42,
+      5e-41,
+      5e-39,
+      5e-24,
+      5e-24
+     ]
+    }
+   }
+  },
+  "8cdda415e6b1a41348bfa40d05b29372": {
+   "name": "D003",
+   "stable_id": "8cdda415e6b1a41348bfa40d05b29372",
+   "cell": "qqbar-two_loop_born-1",
+   "family": "s-channel-bubble-chain-gluon-ghost",
+   "package": "benchmarks/qqbar-bridge-partners",
+   "unc_model": "none published per graph (package-level error model used)",
+   "im": "published",
+   "charts": {
+    "exp|mu2=1GeV2": {
+     "re": [
+      1.8913337529195674e-25,
+      -3.898565213382278e-24,
+      -9.924683485648131e-09,
+      2.0370511168560206e-07,
+      -1.9174503112747374e-06
+     ],
+     "im": [
+      5.216181667286981e-25,
+      -2.286199244365241e-24,
+      -6.356958110789472e-24,
+      -6.23586254554323e-08,
+      1.2799169647403516e-06
+     ],
+     "unc_re": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "unc_im": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "round_re": [
+      5e-42,
+      5e-40,
+      5e-25,
+      5e-24,
+      5e-23
+     ],
+     "round_im": [
+      5e-41,
+      5e-40,
+      5e-40,
+      5e-23,
+      5e-23
+     ]
+    },
+    "exp|mu=mt": {
+     "re": [
+      2.897671648300099e-25,
+      1.1550973304007967e-24,
+      -9.924683485648161e-09,
+      -9.42822367674437e-10,
+      1.7303870395841246e-07
+     ],
+     "im": [
+      2.6607618430622295e-25,
+      5.5399619634580534e-24,
+      3.576729291410587e-23,
+      -6.235862545543229e-08,
+      -5.92392764785186e-09
+     ],
+     "unc_re": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "unc_im": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "round_re": [
+      5e-41,
+      5e-41,
+      5e-25,
+      5e-25,
+      5e-24
+     ],
+     "round_im": [
+      5e-42,
+      5e-41,
+      5e-39,
+      5e-24,
+      5e-24
+     ]
+    }
+   }
+  },
+  "3468fcf6cc4a642beaef0b8cdb1afaee": {
+   "name": "D012",
+   "stable_id": "3468fcf6cc4a642beaef0b8cdb1afaee",
+   "cell": "qqbar-two_loop_born-1",
+   "family": "s-channel-bubble-chain-gluon-ghost",
+   "package": "benchmarks/qqbar-bridge-partners",
+   "unc_model": "none published per graph (package-level error model used)",
+   "im": "published",
+   "charts": {
+    "exp|mu2=1GeV2": {
+     "re": [
+      1.3886705934288054e-23,
+      -1.1135669975866129e-22,
+      -2.060429667775276e-07,
+      4.359184703868304e-06,
+      -4.247851193273468e-05
+     ],
+     "im": [
+      -2.4491351873207946e-23,
+      1.5025883380952113e-22,
+      -9.178630781306859e-22,
+      -1.2946061415042523e-06,
+      2.7389565282627316e-05
+     ],
+     "unc_re": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "unc_im": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "round_re": [
+      5e-40,
+      5e-39,
+      5e-23,
+      5e-22,
+      5e-21
+     ],
+     "round_im": [
+      5e-40,
+      5e-39,
+      5e-38,
+      5e-23,
+      5e-22
+     ]
+    },
+    "exp|mu=mt": {
+     "re": [
+      -6.878275582048964e-24,
+      -6.307118889024264e-23,
+      -2.0604296677752865e-07,
+      1.1055878665848661e-07,
+      3.6047597608739562e-06
+     ],
+     "im": [
+      2.3532378211877273e-23,
+      1.9581186753739285e-22,
+      9.791830973823863e-22,
+      -1.2946061415042531e-06,
+      6.946613439122256e-07
+     ],
+     "unc_re": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "unc_im": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "round_re": [
+      5e-40,
+      5e-39,
+      5e-24,
+      5e-24,
+      5e-23
+     ],
+     "round_im": [
+      5e-40,
+      5e-39,
+      5e-38,
+      5e-23,
+      5e-23
+     ]
+    }
+   }
+  },
+  "73d5cb705f80d8abc9111fc4615e0836": {
+   "name": "D013",
+   "stable_id": "73d5cb705f80d8abc9111fc4615e0836",
+   "cell": "qqbar-two_loop_born-1",
+   "family": "s-channel-bubble-chain-gluon-ghost",
+   "package": "benchmarks/qqbar-bridge-partners",
+   "unc_model": "none published per graph (package-level error model used)",
+   "im": "published",
+   "charts": {
+    "exp|mu2=1GeV2": {
+     "re": [
+      1.3886705934288054e-23,
+      -1.1135669975866129e-22,
+      -2.060429667775276e-07,
+      4.359184703868304e-06,
+      -4.247851193273468e-05
+     ],
+     "im": [
+      -2.4491351873207946e-23,
+      1.5025883380952113e-22,
+      -9.178630781306859e-22,
+      -1.2946061415042523e-06,
+      2.7389565282627316e-05
+     ],
+     "unc_re": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "unc_im": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "round_re": [
+      5e-40,
+      5e-39,
+      5e-23,
+      5e-22,
+      5e-21
+     ],
+     "round_im": [
+      5e-40,
+      5e-39,
+      5e-38,
+      5e-23,
+      5e-22
+     ]
+    },
+    "exp|mu=mt": {
+     "re": [
+      -6.878275582048964e-24,
+      -6.307118889024264e-23,
+      -2.0604296677752865e-07,
+      1.1055878665848661e-07,
+      3.6047597608739562e-06
+     ],
+     "im": [
+      2.3532378211877273e-23,
+      1.9581186753739285e-22,
+      9.791830973823863e-22,
+      -1.2946061415042531e-06,
+      6.946613439122256e-07
+     ],
+     "unc_re": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "unc_im": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "round_re": [
+      5e-40,
+      5e-39,
+      5e-24,
+      5e-24,
+      5e-23
+     ],
+     "round_im": [
+      5e-40,
+      5e-39,
+      5e-38,
+      5e-23,
+      5e-23
+     ]
+    }
+   }
+  },
+  "9e03a633f319ecab068cd130f21197da": {
+   "name": "D015",
+   "stable_id": "9e03a633f319ecab068cd130f21197da",
+   "cell": "qqbar-two_loop_born-1",
+   "family": "s-channel-bubble-chain-gluon-ghost",
+   "package": "benchmarks/qqbar-bridge-partners",
+   "unc_model": "none published per graph (package-level error model used)",
+   "im": "published",
+   "charts": {
+    "exp|mu2=1GeV2": {
+     "re": [
+      1.2709009683853645e-23,
+      -1.019128209592468e-22,
+      -1.8856898622731458e-07,
+      3.989493323854219e-06,
+      -3.8876017254447246e-05
+     ],
+     "im": [
+      -2.2414302542313076e-23,
+      1.3751576385401887e-22,
+      -8.316462292774648e-22,
+      -1.1848138836532123e-06,
+      2.506672583553187e-05
+     ],
+     "unc_re": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "unc_im": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "round_re": [
+      5e-40,
+      5e-38,
+      5e-24,
+      5e-22,
+      5e-22
+     ],
+     "round_im": [
+      5e-40,
+      5e-39,
+      5e-38,
+      5e-23,
+      5e-21
+     ]
+    },
+    "exp|mu=mt": {
+     "re": [
+      -6.2949465045294064e-24,
+      -5.772228159588741e-23,
+      -1.8856898622731556e-07,
+      1.0118257684196098e-07,
+      3.299049243621921e-06
+     ],
+     "im": [
+      2.1536657000880584e-23,
+      1.7920556052112997e-22,
+      8.970288241636438e-22,
+      -1.1848138836532133e-06,
+      6.357488801559959e-07
+     ],
+     "unc_re": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "unc_im": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "round_re": [
+      5e-41,
+      5e-39,
+      5e-24,
+      5e-24,
+      5e-22
+     ],
+     "round_im": [
+      5e-40,
+      5e-39,
+      5e-38,
+      5e-23,
+      5e-23
+     ]
+    }
+   }
+  },
+  "dd7074ad8650612b108dd1cd20ea21e2": {
+   "name": "D016",
+   "stable_id": "dd7074ad8650612b108dd1cd20ea21e2",
+   "cell": "qqbar-two_loop_born-1",
+   "family": "s-channel-bubble-chain-gluon-ghost",
+   "package": "benchmarks/qqbar-bridge-partners",
+   "unc_model": "none published per graph (package-level error model used)",
+   "im": "published",
+   "charts": {
+    "exp|mu2=1GeV2": {
+     "re": [
+      1.2709009683853645e-23,
+      -1.019128209592468e-22,
+      -1.8856898622731458e-07,
+      3.989493323854219e-06,
+      -3.8876017254447246e-05
+     ],
+     "im": [
+      -2.2414302542313076e-23,
+      1.3751576385401887e-22,
+      -8.316462292774648e-22,
+      -1.1848138836532123e-06,
+      2.506672583553187e-05
+     ],
+     "unc_re": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "unc_im": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "round_re": [
+      5e-40,
+      5e-38,
+      5e-24,
+      5e-22,
+      5e-22
+     ],
+     "round_im": [
+      5e-40,
+      5e-39,
+      5e-38,
+      5e-23,
+      5e-21
+     ]
+    },
+    "exp|mu=mt": {
+     "re": [
+      -6.2949465045294064e-24,
+      -5.772228159588741e-23,
+      -1.8856898622731556e-07,
+      1.0118257684196098e-07,
+      3.299049243621921e-06
+     ],
+     "im": [
+      2.1536657000880584e-23,
+      1.7920556052112997e-22,
+      8.970288241636438e-22,
+      -1.1848138836532133e-06,
+      6.357488801559959e-07
+     ],
+     "unc_re": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "unc_im": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "round_re": [
+      5e-41,
+      5e-39,
+      5e-24,
+      5e-24,
+      5e-22
+     ],
+     "round_im": [
+      5e-40,
+      5e-39,
+      5e-38,
+      5e-23,
+      5e-23
+     ]
+    }
+   }
+  },
+  "6be738a3ccac6fe96021576939fc57fc": {
+   "name": "D030",
+   "stable_id": "6be738a3ccac6fe96021576939fc57fc",
+   "cell": "qqbar-two_loop_born-1",
+   "family": "one-loop-incoming-vertex-x-light-bubble",
+   "package": "benchmarks/qqbar-bridge-partners",
+   "unc_model": "none published per graph (package-level error model used)",
+   "im": "published",
+   "charts": {
+    "exp|mu2=1GeV2": {
+     "re": [
+      -1.6183489771338594e-23,
+      1.3102134341036097e-22,
+      6.50662000350081e-08,
+      -1.3788676678894619e-06,
+      1.3461126231431963e-05
+     ],
+     "im": [
+      -8.32761067890203e-24,
+      3.6595518754387335e-23,
+      -3.792042552279597e-23,
+      4.088229920539751e-07,
+      -8.663681071428065e-06
+     ],
+     "unc_re": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "unc_im": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "round_re": [
+      5e-40,
+      5e-39,
+      5e-23,
+      5e-23,
+      5e-22
+     ],
+     "round_im": [
+      5e-39,
+      5e-40,
+      5e-39,
+      5e-23,
+      5e-22
+     ]
+    },
+    "exp|mu=mt": {
+     "re": [
+      2.323021921970563e-24,
+      9.483746031736802e-24,
+      6.506620003500892e-08,
+      -3.719632561268111e-08,
+      -1.1385620697874778e-06
+     ],
+     "im": [
+      4.220311261012268e-24,
+      8.734777200944026e-24,
+      -8.134767536713634e-24,
+      4.0882299205397556e-07,
+      -2.337114065706665e-07
+     ],
+     "unc_re": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "unc_im": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "round_re": [
+      5e-40,
+      5e-40,
+      5e-24,
+      5e-24,
+      5e-23
+     ],
+     "round_im": [
+      5e-40,
+      5e-40,
+      5e-40,
+      5e-24,
+      5e-23
+     ]
+    }
+   }
+  },
+  "87255ca32989f3390dbf135fdeb866f8": {
+   "name": "D035",
+   "stable_id": "87255ca32989f3390dbf135fdeb866f8",
+   "cell": "qqbar-two_loop_born-1",
+   "family": "one-loop-incoming-vertex-x-light-bubble",
+   "package": "benchmarks/qqbar-bridge-partners",
+   "unc_model": "none published per graph (package-level error model used)",
+   "im": "published",
+   "charts": {
+    "exp|mu2=1GeV2": {
+     "re": [
+      -1.4811009118775097e-23,
+      1.1990975614183049e-22,
+      5.954810091388827e-08,
+      -1.2619294040562026e-06,
+      1.231952231439082e-05
+     ],
+     "im": [
+      -7.621367173924744e-24,
+      3.349194578152493e-23,
+      -3.7476102305623307e-23,
+      3.741517527325941e-07,
+      -7.928936290263839e-06
+     ],
+     "unc_re": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "unc_im": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "round_re": [
+      5e-40,
+      5e-39,
+      5e-24,
+      5e-23,
+      5e-21
+     ],
+     "round_im": [
+      5e-40,
+      5e-39,
+      5e-40,
+      5e-23,
+      5e-22
+     ]
+    },
+    "exp|mu=mt": {
+     "re": [
+      2.126012334518538e-24,
+      8.67945362470375e-24,
+      5.9548100913889017e-08,
+      -3.404179973654591e-08,
+      -1.0420035132211758e-06
+     ],
+     "im": [
+      3.862397384872059e-24,
+      7.99400293765873e-24,
+      -6.21820192430958e-24,
+      3.7415175273259446e-07,
+      -2.138909359346157e-07
+     ],
+     "unc_re": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "unc_im": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "round_re": [
+      5e-40,
+      5e-39,
+      5e-25,
+      5e-24,
+      5e-23
+     ],
+     "round_im": [
+      5e-40,
+      5e-39,
+      5e-39,
+      5e-24,
+      5e-23
+     ]
+    }
+   }
+  },
+  "a34433dc1e937f1ba8d4b3326018683e": {
+   "name": "D094",
+   "stable_id": "a34433dc1e937f1ba8d4b3326018683e",
+   "cell": "qqbar-two_loop_born-1",
+   "family": "one-loop-incoming-vertex-x-light-bubble",
+   "package": "benchmarks/qqbar-bridge-partners",
+   "unc_model": "none published per graph (package-level error model used)",
+   "im": "published",
+   "charts": {
+    "exp|mu2=1GeV2": {
+     "re": [
+      1.6910439582244722e-24,
+      -1.4459155563335294e-08,
+      3.1364461509043766e-07,
+      -3.1590280589803814e-06,
+      1.9332306457627447e-05
+     ],
+     "im": [
+      4.0448857157669865e-24,
+      -4.3869157054915934e-23,
+      -9.084955378977208e-08,
+      1.9706872372122332e-06,
+      -2.1044290893047643e-05
+     ],
+     "unc_re": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "unc_im": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "round_re": [
+      5e-41,
+      5e-25,
+      5e-24,
+      5e-23,
+      5e-22
+     ],
+     "round_im": [
+      5e-41,
+      5e-40,
+      5e-24,
+      5e-23,
+      5e-22
+     ]
+    },
+    "exp|mu=mt": {
+     "re": [
+      1.3180101440547955e-24,
+      -1.4459155563335313e-08,
+      1.549542791781896e-08,
+      2.3442171265469394e-07,
+      -2.563953946675941e-07
+     ],
+     "im": [
+      7.827395609376234e-24,
+      5.181693802770378e-23,
+      -9.084955378977216e-08,
+      9.736064502170156e-08,
+      2.773828527417958e-07
+     ],
+     "unc_re": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "unc_im": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "round_re": [
+      5e-41,
+      5e-25,
+      5e-24,
+      5e-24,
+      5e-23
+     ],
+     "round_im": [
+      5e-40,
+      5e-39,
+      5e-24,
+      5e-24,
+      5e-23
+     ]
+    }
+   }
+  },
+  "5afcf6afa5ab039b36f526d71ee38a2a": {
+   "name": "D102",
+   "stable_id": "5afcf6afa5ab039b36f526d71ee38a2a",
+   "cell": "qqbar-two_loop_born-1",
+   "family": "one-loop-incoming-vertex-x-light-bubble",
+   "package": "benchmarks/qqbar-bridge-partners",
+   "unc_model": "none published per graph (package-level error model used)",
+   "im": "published",
+   "charts": {
+    "exp|mu2=1GeV2": {
+     "re": [
+      1.5476308163069663e-24,
+      -1.323291131419754e-08,
+      2.8704521211403336e-07,
+      -2.8911189149628502e-06,
+      1.7692782661621892e-05
+     ],
+     "im": [
+      3.701849234441892e-24,
+      -4.0051717871031044e-23,
+      -8.314483394057629e-08,
+      1.803558259251141e-06,
+      -1.925957804645391e-05
+     ],
+     "unc_re": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "unc_im": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "round_re": [
+      5e-41,
+      5e-24,
+      5e-24,
+      5e-23,
+      5e-22
+     ],
+     "round_im": [
+      5e-40,
+      5e-40,
+      5e-24,
+      5e-22,
+      5e-21
+     ]
+    },
+    "exp|mu=mt": {
+     "re": [
+      1.2062330522064519e-24,
+      -1.3232911314197558e-08,
+      1.4181300042997814e-08,
+      2.1454100276422412e-07,
+      -2.3465115263081926e-07
+     ],
+     "im": [
+      7.163574073624691e-24,
+      4.746399821219257e-23,
+      -8.314483394057634e-08,
+      8.910373606687014e-08,
+      2.53858717705407e-07
+     ],
+     "unc_re": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "unc_im": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "round_re": [
+      5e-41,
+      5e-25,
+      5e-25,
+      5e-24,
+      5e-24
+     ],
+     "round_im": [
+      5e-40,
+      5e-39,
+      5e-24,
+      5e-24,
+      5e-22
+     ]
+    }
+   }
+  },
+  "15458ecb913b40674af08aca18765146": {
+   "name": "D127",
+   "stable_id": "15458ecb913b40674af08aca18765146",
+   "cell": "qqbar-two_loop_born-1",
+   "family": "light-bubble-x-one-loop-top-current",
+   "package": "benchmarks/qqbar-bridge-top-current",
+   "unc_model": "none published per graph (package-level error model used)",
+   "im": "published",
+   "charts": {
+    "exp|mu2=1GeV2": {
+     "re": [
+      -9.815230348129676e-24,
+      4.114152009300297e-23,
+      -2.3134648901337257e-07,
+      4.76370654975295e-06,
+      -4.932650733606776e-05
+     ],
+     "im": [
+      5.077728071255577e-25,
+      -2.0187913476442834e-23,
+      2.1955268741390083e-20,
+      -5.972330784553569e-07,
+      1.2540066106986056e-05
+     ],
+     "unc_re": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "unc_im": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "round_re": [
+      5e-40,
+      5e-39,
+      5e-24,
+      5e-21,
+      5e-21
+     ],
+     "round_im": [
+      5e-41,
+      5e-40,
+      5e-37,
+      5e-23,
+      5e-22
+     ]
+    },
+    "exp|mu=mt": {
+     "re": [
+      1.2193071990839464e-23,
+      9.106425623716927e-23,
+      -2.3134648901337194e-07,
+      -6.6804450091024564e-09,
+      -2.8133798728649397e-07
+     ],
+     "im": [
+      1.4477114411498257e-23,
+      1.5043364452266527e-22,
+      2.280757068320501e-20,
+      -5.972330784549013e-07,
+      2.250622249112384e-07
+     ],
+     "unc_re": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "unc_im": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "round_re": [
+      5e-40,
+      5e-39,
+      5e-24,
+      5e-26,
+      5e-24
+     ],
+     "round_im": [
+      5e-40,
+      5e-39,
+      5e-36,
+      5e-23,
+      5e-23
+     ]
+    }
+   }
+  },
+  "2e8974bcfcd4823ab03670ce6480ef39": {
+   "name": "D045",
+   "stable_id": "2e8974bcfcd4823ab03670ce6480ef39",
+   "cell": "qqbar-two_loop_born-1",
+   "family": "light-bubble-x-one-loop-top-current",
+   "package": "benchmarks/qqbar-bridge-top-current",
+   "unc_model": "none published per graph (package-level error model used)",
+   "im": "published",
+   "charts": {
+    "exp|mu2=1GeV2": {
+     "re": [
+      -7.755899805087576e-24,
+      1.841110600969329e-23,
+      -1.9519860010502891e-07,
+      3.7382183586536116e-06,
+      -3.4637846430701164e-05
+     ],
+     "im": [
+      2.467135991864226e-24,
+      -2.3524049821882812e-23,
+      6.781325393747522e-21,
+      -7.673520883799033e-07,
+      1.4582556538125482e-05
+     ],
+     "unc_re": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "unc_im": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "round_re": [
+      5e-40,
+      5e-39,
+      5e-24,
+      5e-23,
+      5e-22
+     ],
+     "round_im": [
+      5e-40,
+      5e-40,
+      5e-37,
+      5e-23,
+      5e-22
+     ]
+    },
+    "exp|mu=mt": {
+     "re": [
+      1.0813605293416533e-23,
+      7.13734160319124e-23,
+      -1.9519860010502862e-07,
+      -2.867956681767853e-07,
+      9.464885343425615e-07
+     ],
+     "im": [
+      1.425376797055455e-23,
+      1.6247613644182847e-22,
+      7.803950925319003e-21,
+      -7.673520883797595e-07,
+      -1.2403177938859624e-06
+     ],
+     "unc_re": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "unc_im": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "round_re": [
+      5e-40,
+      5e-38,
+      5e-24,
+      5e-23,
+      5e-23
+     ],
+     "round_im": [
+      5e-39,
+      5e-39,
+      5e-37,
+      5e-23,
+      5e-23
+     ]
+    }
+   }
+  },
+  "4bcea4e8af6cb872440b6ba5a425f069": {
+   "name": "D048",
+   "stable_id": "4bcea4e8af6cb872440b6ba5a425f069",
+   "cell": "qqbar-two_loop_born-1",
+   "family": "light-bubble-x-one-loop-top-current",
+   "package": "benchmarks/qqbar-bridge-top-current",
+   "unc_model": "none published per graph (package-level error model used)",
+   "im": "published",
+   "charts": {
+    "exp|mu2=1GeV2": {
+     "re": [
+      -7.227749414251562e-24,
+      1.7302300768123164e-23,
+      -1.7864430274166894e-07,
+      3.4389285322099832e-06,
+      -3.1970343613486406e-05
+     ],
+     "im": [
+      2.2812166061077134e-24,
+      -2.2594177866275076e-23,
+      6.341480392680047e-21,
+      -7.185873778141005e-07,
+      1.3772080391409622e-05
+     ],
+     "unc_re": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "unc_im": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "round_re": [
+      5e-40,
+      5e-40,
+      5e-24,
+      5e-23,
+      5e-22
+     ],
+     "round_im": [
+      5e-41,
+      5e-40,
+      5e-37,
+      5e-23,
+      5e-22
+     ]
+    },
+    "exp|mu=mt": {
+     "re": [
+      9.766923133580251e-24,
+      6.310048712272207e-23,
+      -1.7864430274166864e-07,
+      -2.4473428074903585e-07,
+      9.619536971337854e-07
+     ],
+     "im": [
+      1.3068254271197718e-23,
+      1.4811250392883537e-22,
+      7.257005721086608e-21,
+      -7.185873778139664e-07,
+      -1.0452608889505683e-06
+     ],
+     "unc_re": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "unc_im": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "round_re": [
+      5e-40,
+      5e-39,
+      5e-24,
+      5e-24,
+      5e-23
+     ],
+     "round_im": [
+      5e-40,
+      5e-39,
+      5e-37,
+      5e-23,
+      5e-23
+     ]
+    }
+   }
+  },
+  "7180ebeaeea5a7590ece0c6991011a5c": {
+   "name": "D126",
+   "stable_id": "7180ebeaeea5a7590ece0c6991011a5c",
+   "cell": "qqbar-two_loop_born-1",
+   "family": "light-bubble-x-one-loop-top-current",
+   "package": "benchmarks/qqbar-bridge-top-current",
+   "unc_model": "none published per graph (package-level error model used)",
+   "im": "published",
+   "charts": {
+    "exp|mu2=1GeV2": {
+     "re": [
+      -6.316698426169058e-23,
+      2.5708656307263793e-22,
+      1.4861542532951993e-08,
+      7.059570331019966e-07,
+      -1.534733393919172e-05
+     ],
+     "im": [
+      4.8668871703404964e-24,
+      -1.3200740883156437e-22,
+      -1.6113636627712988e-07,
+      2.9959403855863664e-06,
+      -2.5232922536007288e-05
+     ],
+     "unc_re": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "unc_im": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "round_re": [
+      5e-39,
+      5e-39,
+      5e-25,
+      5e-23,
+      5e-21
+     ],
+     "round_im": [
+      5e-41,
+      5e-39,
+      5e-24,
+      5e-23,
+      5e-22
+     ]
+    },
+    "exp|mu=mt": {
+     "re": [
+      4.5459664861041233e-23,
+      1.9992525013259658e-22,
+      1.4861542532952924e-08,
+      1.0124034785339047e-06,
+      2.369046093156092e-06
+     ],
+     "im": [
+      3.266684314779877e-23,
+      2.8706030728242185e-22,
+      -1.611363662771292e-07,
+      -3.2670708293521257e-07,
+      2.28700198771609e-06
+     ],
+     "unc_re": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "unc_im": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "round_re": [
+      5e-40,
+      5e-39,
+      5e-25,
+      5e-23,
+      5e-22
+     ],
+     "round_im": [
+      5e-39,
+      5e-39,
+      5e-23,
+      5e-24,
+      5e-21
+     ]
+    }
+   }
+  },
+  "983bf3b4472a0fe93adba95cc5fc3b7c": {
+   "name": "D158",
+   "stable_id": "983bf3b4472a0fe93adba95cc5fc3b7c",
+   "cell": "qqbar-two_loop_born-1",
+   "family": "light-bubble-x-one-loop-top-current",
+   "package": "benchmarks/qqbar-bridge-top-current",
+   "unc_model": "none published per graph (package-level error model used)",
+   "im": "published",
+   "charts": {
+    "exp|mu2=1GeV2": {
+     "re": [
+      -5.910738599193377e-24,
+      1.3201418453465845e-23,
+      -1.2945356702382913e-07,
+      2.572497841844753e-06,
+      -2.4191252328525698e-05
+     ],
+     "im": [
+      1.892840221247593e-24,
+      -2.1636538412638178e-23,
+      3.18208420040142e-21,
+      -6.237858231435144e-07,
+      1.2291588408695225e-05
+     ],
+     "unc_re": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "unc_im": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "round_re": [
+      5e-40,
+      5e-40,
+      5e-24,
+      5e-22,
+      5e-22
+     ],
+     "round_im": [
+      5e-40,
+      5e-40,
+      5e-36,
+      5e-23,
+      5e-22
+     ]
+    },
+    "exp|mu=mt": {
+     "re": [
+      6.4043531667059816e-24,
+      3.2507536296183304e-23,
+      -1.2945356702382908e-07,
+      -9.684723959426863e-08,
+      1.3328251859334044e-06
+     ],
+     "im": [
+      9.709605054692274e-24,
+      1.0700915208600877e-22,
+      3.785765778675051e-21,
+      -6.237858231434474e-07,
+      -5.709356388108788e-07
+     ],
+     "unc_re": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "unc_im": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "round_re": [
+      5e-41,
+      5e-40,
+      5e-24,
+      5e-24,
+      5e-23
+     ],
+     "round_im": [
+      5e-40,
+      5e-39,
+      5e-37,
+      5e-23,
+      5e-23
+     ]
+    }
+   }
+  },
+  "b91370a43765c42d2602d982e5751b48": {
+   "name": "D125",
+   "stable_id": "b91370a43765c42d2602d982e5751b48",
+   "cell": "qqbar-two_loop_born-1",
+   "family": "light-bubble-x-one-loop-top-current",
+   "package": "benchmarks/qqbar-bridge-top-current",
+   "unc_model": "none published per graph (package-level error model used)",
+   "im": "published",
+   "charts": {
+    "exp|mu2=1GeV2": {
+     "re": [
+      -6.575447035779064e-23,
+      2.670826930721663e-22,
+      1.360117286720463e-08,
+      6.427313194564199e-07,
+      -1.4149007460493716e-05
+     ],
+     "im": [
+      5.933946526266725e-24,
+      -1.3834784234332192e-22,
+      -1.4747080042795053e-07,
+      2.7684974220075e-06,
+      -2.354482462042118e-05
+     ],
+     "unc_re": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "unc_im": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "round_re": [
+      5e-39,
+      5e-38,
+      5e-24,
+      5e-23,
+      5e-22
+     ],
+     "round_im": [
+      5e-40,
+      5e-39,
+      5e-24,
+      5e-20,
+      5e-21
+     ]
+    },
+    "exp|mu=mt": {
+     "re": [
+      4.9802229370157363e-23,
+      2.360165910403905e-22,
+      1.3601172867205805e-08,
+      9.231888203933637e-07,
+      1.9957049616247507e-06
+     ],
+     "im": [
+      3.3178000357326836e-23,
+      2.963496120817251e-22,
+      -1.4747080042794984e-07,
+      -2.723647560564335e-07,
+      2.1904239619884885e-06
+     ],
+     "unc_re": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "unc_im": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "round_re": [
+      5e-40,
+      5e-38,
+      5e-25,
+      5e-23,
+      5e-23
+     ],
+     "round_im": [
+      5e-40,
+      5e-38,
+      5e-24,
+      5e-23,
+      5e-23
+     ]
+    }
+   }
+  },
+  "cd99b46ae47570ddbda81e059b2c5268": {
+   "name": "D155",
+   "stable_id": "cd99b46ae47570ddbda81e059b2c5268",
+   "cell": "qqbar-two_loop_born-1",
+   "family": "light-bubble-x-one-loop-top-current",
+   "package": "benchmarks/qqbar-bridge-top-current",
+   "unc_model": "none published per graph (package-level error model used)",
+   "im": "published",
+   "charts": {
+    "exp|mu2=1GeV2": {
+     "re": [
+      6.589825882137334e-25,
+      -2.2599750315640333e-24,
+      6.61645565709943e-09,
+      -1.8586649570088247e-07,
+      2.133012367804115e-06
+     ],
+     "im": [
+      -1.0445121897764505e-25,
+      3.7122169436697056e-24,
+      -6.6107938983287855e-22,
+      6.807208565171383e-08,
+      -1.6396002447980755e-06
+     ],
+     "unc_re": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "unc_im": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "round_re": [
+      5e-41,
+      5e-41,
+      5e-24,
+      5e-24,
+      5e-22
+     ],
+     "round_im": [
+      5e-42,
+      5e-41,
+      5e-39,
+      5e-24,
+      5e-23
+     ]
+    },
+    "exp|mu=mt": {
+     "re": [
+      2.9550271627289763e-26,
+      4.1121956876147935e-24,
+      6.616455657099471e-09,
+      -4.9434539665351e-08,
+      -2.9295269384902497e-07
+     ],
+     "im": [
+      -5.039711324994932e-25,
+      -3.0218652487618836e-24,
+      -6.401270199120237e-22,
+      6.807208565170064e-08,
+      -2.3594725017466293e-07
+     ],
+     "unc_re": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "unc_im": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "round_re": [
+      5e-43,
+      5e-41,
+      5e-25,
+      5e-22,
+      5e-24
+     ],
+     "round_im": [
+      5e-41,
+      5e-41,
+      5e-38,
+      5e-24,
+      5e-24
+     ]
+    }
+   }
+  },
+  "e0e82bb7a54bb704b208d7cdad52b92b": {
+   "name": "D042",
+   "stable_id": "e0e82bb7a54bb704b208d7cdad52b92b",
+   "cell": "qqbar-two_loop_born-1",
+   "family": "light-bubble-x-one-loop-top-current",
+   "package": "benchmarks/qqbar-bridge-top-current",
+   "unc_model": "none published per graph (package-level error model used)",
+   "im": "published",
+   "charts": {
+    "exp|mu2=1GeV2": {
+     "re": [
+      3.2880717153757548e-24,
+      7.667225350824143e-24,
+      -1.267751528831191e-22,
+      -1.7588568887738163e-07,
+      -6.885618494761248e-07
+     ],
+     "im": [
+      -3.386788424437342e-24,
+      3.91148486456601e-23,
+      -1.3631148723578287e-22,
+      8.457398684604066e-07,
+      -1.7983404139611036e-05
+     ],
+     "unc_re": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "unc_im": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "round_re": [
+      5e-41,
+      5e-40,
+      5e-38,
+      5e-24,
+      5e-23
+     ],
+     "round_im": [
+      5e-40,
+      5e-38,
+      5e-39,
+      5e-23,
+      5e-22
+     ]
+    },
+    "exp|mu=mt": {
+     "re": [
+      3.2880717153757548e-24,
+      7.546758236409527e-23,
+      7.303487378372888e-22,
+      -1.7588568887737782e-07,
+      -4.315341777555886e-06
+     ],
+     "im": [
+      -3.386788424437342e-24,
+      -3.072105646294384e-23,
+      -4.977108362747366e-23,
+      8.457398684604072e-07,
+      -5.441661954290117e-07
+     ],
+     "unc_re": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "unc_im": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "round_re": [
+      5e-41,
+      5e-39,
+      5e-38,
+      5e-24,
+      5e-22
+     ],
+     "round_im": [
+      5e-40,
+      5e-39,
+      5e-39,
+      5e-23,
+      5e-23
+     ]
+    }
+   }
+  },
+  "e8d7d7fd54764ffba7b17fe588b2bd8a": {
+   "name": "D148",
+   "stable_id": "e8d7d7fd54764ffba7b17fe588b2bd8a",
+   "cell": "qqbar-two_loop_born-1",
+   "family": "light-bubble-x-one-loop-top-current",
+   "package": "benchmarks/qqbar-bridge-top-current",
+   "unc_model": "none published per graph (package-level error model used)",
+   "im": "published",
+   "charts": {
+    "exp|mu2=1GeV2": {
+     "re": [
+      -7.033437992877237e-24,
+      1.5722427164977506e-23,
+      -1.5510245861012165e-07,
+      3.0766094943723907e-06,
+      -2.8915019133773898e-05
+     ],
+     "im": [
+      2.2485317750527054e-24,
+      -2.5452687889278293e-23,
+      3.807520682957676e-21,
+      -7.396422410844488e-07,
+      1.4536471812095489e-05
+     ],
+     "unc_re": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "unc_im": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "round_re": [
+      5e-40,
+      5e-40,
+      5e-24,
+      5e-23,
+      5e-22
+     ],
+     "round_im": [
+      5e-41,
+      5e-40,
+      5e-37,
+      5e-23,
+      5e-22
+     ]
+    },
+    "exp|mu=mt": {
+     "re": [
+      7.721667291696761e-24,
+      3.985186035664725e-23,
+      -1.5510245861012157e-07,
+      -1.2161821405233508e-07,
+      1.5510839685283274e-06
+     ],
+     "im": [
+      1.1614047704183001e-23,
+      1.282830224079511e-22,
+      4.544135185809009e-21,
+      -7.396422410843679e-07,
+      -7.150227867344821e-07
+     ],
+     "unc_re": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "unc_im": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "round_re": [
+      5e-40,
+      5e-39,
+      5e-24,
+      5e-24,
+      5e-23
+     ],
+     "round_im": [
+      5e-40,
+      5e-38,
+      5e-37,
+      5e-23,
+      5e-23
+     ]
+    }
+   }
+  },
+  "eed3f16c13ab07755b83445bb8229b1c": {
+   "name": "D143",
+   "stable_id": "eed3f16c13ab07755b83445bb8229b1c",
+   "cell": "qqbar-two_loop_born-1",
+   "family": "light-bubble-x-one-loop-top-current",
+   "package": "benchmarks/qqbar-bridge-top-current",
+   "unc_model": "none published per graph (package-level error model used)",
+   "im": "published",
+   "charts": {
+    "exp|mu2=1GeV2": {
+     "re": [
+      7.476290839512633e-25,
+      -2.5162744541816467e-24,
+      7.229577781668348e-09,
+      -2.0685021531097617e-07,
+      2.3812630000692437e-06
+     ],
+     "im": [
+      -1.1924170692885597e-25,
+      4.2732254067911665e-24,
+      -7.156426565950812e-22,
+      7.787467746199925e-08,
+      -1.8762863130597314e-06
+     ],
+     "unc_re": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "unc_im": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "round_re": [
+      5e-41,
+      5e-41,
+      5e-25,
+      5e-24,
+      5e-23
+     ],
+     "round_im": [
+      5e-42,
+      5e-41,
+      5e-38,
+      5e-24,
+      5e-23
+     ]
+    },
+    "exp|mu=mt": {
+     "re": [
+      5.98696358584331e-26,
+      5.015105370453262e-24,
+      7.229577781668398e-09,
+      -5.777562172465224e-08,
+      -3.470421859234799e-07
+     ],
+     "im": [
+      -5.557836320655293e-25,
+      -3.1902761801916143e-24,
+      -6.89071182300504e-22,
+      7.787467746198504e-08,
+      -2.7050292654590524e-07
+     ],
+     "unc_re": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "unc_im": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "round_re": [
+      5e-41,
+      5e-40,
+      5e-25,
+      5e-24,
+      5e-23
+     ],
+     "round_im": [
+      5e-41,
+      5e-41,
+      5e-37,
+      5e-24,
+      5e-24
+     ]
+    }
+   }
+  },
+  "f37f94d36ead9dc1968e2b5d9add8d7c": {
+   "name": "D129",
+   "stable_id": "f37f94d36ead9dc1968e2b5d9add8d7c",
+   "cell": "qqbar-two_loop_born-1",
+   "family": "light-bubble-x-one-loop-top-current",
+   "package": "benchmarks/qqbar-bridge-top-current",
+   "unc_model": "none published per graph (package-level error model used)",
+   "im": "published",
+   "charts": {
+    "exp|mu2=1GeV2": {
+     "re": [
+      -9.017420855784364e-24,
+      3.701749840274099e-23,
+      -2.1172658102716706e-07,
+      4.3541438845865465e-06,
+      -4.492480443931705e-05
+     ],
+     "im": [
+      5.759571774596065e-25,
+      -1.9231415365376756e-23,
+      1.9453175586560475e-20,
+      -5.671643929425279e-07,
+      1.1858794783028552e-05
+     ],
+     "unc_re": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "unc_im": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "round_re": [
+      5e-40,
+      5e-39,
+      5e-24,
+      5e-23,
+      5e-21
+     ],
+     "round_im": [
+      5e-41,
+      5e-40,
+      5e-37,
+      5e-23,
+      5e-22
+     ]
+    },
+    "exp|mu=mt": {
+     "re": [
+      1.112441327498035e-23,
+      8.199305656952087e-23,
+      -2.1172658102716653e-07,
+      -1.167870855014701e-08,
+      -1.5377832754029075e-07
+     ],
+     "im": [
+      1.336059441015797e-23,
+      1.392140917022708e-22,
+      2.023751323038754e-20,
+      -5.671643929421245e-07,
+      1.6381010648217543e-07
+     ],
+     "unc_re": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "unc_im": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "round_re": [
+      5e-39,
+      5e-39,
+      5e-24,
+      5e-24,
+      5e-24
+     ],
+     "round_im": [
+      5e-39,
+      5e-38,
+      5e-36,
+      5e-23,
+      5e-24
+     ]
+    }
+   }
+  },
+  "9a6b855d24011a097e77176684e4bc1c": {
+   "name": "D032",
+   "stable_id": "9a6b855d24011a097e77176684e4bc1c",
+   "cell": "qqbar-two_loop_born-1",
+   "family": "coupled-incoming-vertex-light-loop",
+   "package": "benchmarks/qqbar-incoming-nonabelian",
+   "unc_model": "published per-graph delta",
+   "im": "published",
+   "charts": {
+    "exp|mu2=1GeV2": {
+     "re": [
+      1.583477492282484e-50,
+      -4.692564458123049e-48,
+      1.219991250656413e-07,
+      -2.6057100648036805e-06,
+      2.5989738874072116e-05
+     ],
+     "im": [
+      -4.4815400724975966e-51,
+      3.3927051441620446e-49,
+      1.6695600394839588e-26,
+      7.665431101012023e-07,
+      -1.6372159193944453e-05
+     ],
+     "unc_re": [
+      5.031163748296558e-19,
+      5.031163748296558e-19,
+      5.031163748296558e-19,
+      5.031163748296558e-19,
+      5.031163748296558e-19
+     ],
+     "unc_im": [
+      5.031163748296558e-19,
+      5.031163748296558e-19,
+      5.031163748296558e-19,
+      5.031163748296558e-19,
+      5.031163748296558e-19
+     ],
+     "round_re": [
+      5e-66,
+      5e-64,
+      5e-23,
+      5e-23,
+      5e-22
+     ],
+     "round_im": [
+      5e-68,
+      5e-66,
+      5e-43,
+      5e-23,
+      5e-22
+     ]
+    },
+    "exp|mu=mt": {
+     "re": [
+      1.583477492282484e-50,
+      -4.3660498666158415e-48,
+      1.219991250656413e-07,
+      -9.007629803471743e-08,
+      -1.8039489851757845e-06
+     ],
+     "im": [
+      -4.4815400724975966e-51,
+      2.4686072436699485e-49,
+      1.6695600394839588e-26,
+      7.665431101012023e-07,
+      -5.659660723368661e-07
+     ],
+     "unc_re": [
+      3.096741182376675e-20,
+      3.096741182376675e-20,
+      3.096741182376675e-20,
+      3.096741182376675e-20,
+      3.096741182376675e-20
+     ],
+     "unc_im": [
+      3.096741182376675e-20,
+      3.096741182376675e-20,
+      3.096741182376675e-20,
+      3.096741182376675e-20,
+      3.096741182376675e-20
+     ],
+     "round_re": [
+      5e-66,
+      5e-65,
+      5e-23,
+      5e-24,
+      5e-23
+     ],
+     "round_im": [
+      5e-68,
+      5e-66,
+      5e-43,
+      5e-23,
+      5e-23
+     ]
+    }
+   }
+  },
+  "b3433cc47ef3ba8522f2e8b864524230": {
+   "name": "D034",
+   "stable_id": "b3433cc47ef3ba8522f2e8b864524230",
+   "cell": "qqbar-two_loop_born-1",
+   "family": "coupled-incoming-vertex-light-loop",
+   "package": "benchmarks/qqbar-incoming-nonabelian",
+   "unc_model": "published per-graph delta",
+   "im": "published",
+   "charts": {
+    "exp|mu2=1GeV2": {
+     "re": [
+      1.583477492282484e-50,
+      -4.692564458123049e-48,
+      1.219991250656413e-07,
+      -2.6057100648036805e-06,
+      2.5989738874072116e-05
+     ],
+     "im": [
+      -4.4815400724975966e-51,
+      3.3927051441620446e-49,
+      1.6695600394839588e-26,
+      7.665431101012023e-07,
+      -1.6372159193944453e-05
+     ],
+     "unc_re": [
+      5.031163748296558e-19,
+      5.031163748296558e-19,
+      5.031163748296558e-19,
+      5.031163748296558e-19,
+      5.031163748296558e-19
+     ],
+     "unc_im": [
+      5.031163748296558e-19,
+      5.031163748296558e-19,
+      5.031163748296558e-19,
+      5.031163748296558e-19,
+      5.031163748296558e-19
+     ],
+     "round_re": [
+      5e-66,
+      5e-64,
+      5e-23,
+      5e-23,
+      5e-22
+     ],
+     "round_im": [
+      5e-68,
+      5e-66,
+      5e-43,
+      5e-23,
+      5e-22
+     ]
+    },
+    "exp|mu=mt": {
+     "re": [
+      1.583477492282484e-50,
+      -4.3660498666158415e-48,
+      1.219991250656413e-07,
+      -9.007629803471743e-08,
+      -1.8039489851757845e-06
+     ],
+     "im": [
+      -4.4815400724975966e-51,
+      2.4686072436699485e-49,
+      1.6695600394839588e-26,
+      7.665431101012023e-07,
+      -5.659660723368661e-07
+     ],
+     "unc_re": [
+      3.096741182376675e-20,
+      3.096741182376675e-20,
+      3.096741182376675e-20,
+      3.096741182376675e-20,
+      3.096741182376675e-20
+     ],
+     "unc_im": [
+      3.096741182376675e-20,
+      3.096741182376675e-20,
+      3.096741182376675e-20,
+      3.096741182376675e-20,
+      3.096741182376675e-20
+     ],
+     "round_re": [
+      5e-66,
+      5e-65,
+      5e-23,
+      5e-24,
+      5e-23
+     ],
+     "round_im": [
+      5e-68,
+      5e-66,
+      5e-43,
+      5e-23,
+      5e-23
+     ]
+    }
+   }
+  },
+  "14132c80d37955d9958657d66a615018": {
+   "name": "D037",
+   "stable_id": "14132c80d37955d9958657d66a615018",
+   "cell": "qqbar-two_loop_born-1",
+   "family": "coupled-incoming-vertex-light-loop",
+   "package": "benchmarks/qqbar-incoming-nonabelian",
+   "unc_model": "published per-graph delta",
+   "im": "published",
+   "charts": {
+    "exp|mu2=1GeV2": {
+     "re": [
+      1.4491867890636745e-50,
+      -4.294599988118117e-48,
+      1.1165268921354156e-07,
+      -2.3847264141409705e-06,
+      2.3785615148359094e-05
+     ],
+     "im": [
+      -4.101472044519833e-51,
+      3.1049784402182692e-49,
+      8.347800197419794e-27,
+      7.01534536373613e-07,
+      -1.4983677966973608e-05
+     ],
+     "unc_re": [
+      4.604483532719994e-19,
+      4.604483532719994e-19,
+      4.604483532719994e-19,
+      4.604483532719994e-19,
+      4.604483532719994e-19
+     ],
+     "unc_im": [
+      4.604483532719994e-19,
+      4.604483532719994e-19,
+      4.604483532719994e-19,
+      4.604483532719994e-19,
+      4.604483532719994e-19
+     ],
+     "round_re": [
+      5e-67,
+      5e-64,
+      5e-24,
+      5e-23,
+      5e-22
+     ],
+     "round_im": [
+      5e-67,
+      5e-66,
+      5e-43,
+      5e-22,
+      5e-22
+     ]
+    },
+    "exp|mu=mt": {
+     "re": [
+      1.4491867890636745e-50,
+      -3.995776269590419e-48,
+      1.1165268921354156e-07,
+      -8.243715604161397e-08,
+      -1.6509606547632563e-06
+     ],
+     "im": [
+      -4.101472044519833e-51,
+      2.2592509349511976e-49,
+      8.347800197419794e-27,
+      7.01534536373613e-07,
+      -5.179679276063397e-07
+     ],
+     "unc_re": [
+      2.834114430121061e-20,
+      2.834114430121061e-20,
+      2.834114430121061e-20,
+      2.834114430121061e-20,
+      2.834114430121061e-20
+     ],
+     "unc_im": [
+      2.834114430121061e-20,
+      2.834114430121061e-20,
+      2.834114430121061e-20,
+      2.834114430121061e-20,
+      2.834114430121061e-20
+     ],
+     "round_re": [
+      5e-67,
+      5e-64,
+      5e-24,
+      5e-24,
+      5e-23
+     ],
+     "round_im": [
+      5e-67,
+      5e-66,
+      5e-43,
+      5e-22,
+      5e-23
+     ]
+    }
+   }
+  },
+  "ef70f346655817a5fa23fa4095d26b3c": {
+   "name": "D039",
+   "stable_id": "ef70f346655817a5fa23fa4095d26b3c",
+   "cell": "qqbar-two_loop_born-1",
+   "family": "coupled-incoming-vertex-light-loop",
+   "package": "benchmarks/qqbar-incoming-nonabelian",
+   "unc_model": "published per-graph delta",
+   "im": "published",
+   "charts": {
+    "exp|mu2=1GeV2": {
+     "re": [
+      1.4491867890636745e-50,
+      -4.294599988118117e-48,
+      1.1165268921354156e-07,
+      -2.3847264141409705e-06,
+      2.3785615148359094e-05
+     ],
+     "im": [
+      -4.101472044519833e-51,
+      3.1049784402182692e-49,
+      8.347800197419794e-27,
+      7.01534536373613e-07,
+      -1.4983677966973608e-05
+     ],
+     "unc_re": [
+      4.604483532719994e-19,
+      4.604483532719994e-19,
+      4.604483532719994e-19,
+      4.604483532719994e-19,
+      4.604483532719994e-19
+     ],
+     "unc_im": [
+      4.604483532719994e-19,
+      4.604483532719994e-19,
+      4.604483532719994e-19,
+      4.604483532719994e-19,
+      4.604483532719994e-19
+     ],
+     "round_re": [
+      5e-67,
+      5e-64,
+      5e-24,
+      5e-23,
+      5e-22
+     ],
+     "round_im": [
+      5e-67,
+      5e-66,
+      5e-43,
+      5e-22,
+      5e-22
+     ]
+    },
+    "exp|mu=mt": {
+     "re": [
+      1.4491867890636745e-50,
+      -3.995776269590419e-48,
+      1.1165268921354156e-07,
+      -8.243715604161397e-08,
+      -1.6509606547632563e-06
+     ],
+     "im": [
+      -4.101472044519833e-51,
+      2.2592509349511976e-49,
+      8.347800197419794e-27,
+      7.01534536373613e-07,
+      -5.179679276063397e-07
+     ],
+     "unc_re": [
+      2.834114430121061e-20,
+      2.834114430121061e-20,
+      2.834114430121061e-20,
+      2.834114430121061e-20,
+      2.834114430121061e-20
+     ],
+     "unc_im": [
+      2.834114430121061e-20,
+      2.834114430121061e-20,
+      2.834114430121061e-20,
+      2.834114430121061e-20,
+      2.834114430121061e-20
+     ],
+     "round_re": [
+      5e-67,
+      5e-64,
+      5e-24,
+      5e-24,
+      5e-23
+     ],
+     "round_im": [
+      5e-67,
+      5e-66,
+      5e-43,
+      5e-22,
+      5e-23
+     ]
+    }
+   }
+  },
+  "116608dd2fe537eb953fb6fb521a3b42": {
+   "name": "D096",
+   "stable_id": "116608dd2fe537eb953fb6fb521a3b42",
+   "cell": "qqbar-two_loop_born-1",
+   "family": "coupled-incoming-vertex-light-loop",
+   "package": "benchmarks/qqbar-incoming-nonabelian",
+   "unc_model": "published per-graph delta",
+   "im": "published",
+   "charts": {
+    "exp|mu2=1GeV2": {
+     "re": [
+      -3.2165656331675166e-47,
+      8.641954215557959e-46,
+      -3.6147888908338166e-08,
+      8.177975568378702e-07,
+      -8.772893705144452e-06
+     ],
+     "im": [
+      3.7258739893232334e-47,
+      -8.472594256171153e-46,
+      -4.946844561433952e-27,
+      -2.271238844744303e-07,
+      5.138373593371069e-06
+     ],
+     "unc_re": [
+      1.6652684513716467e-19,
+      1.6652684513716467e-19,
+      1.6652684513716467e-19,
+      1.6652684513716467e-19,
+      1.6652684513716467e-19
+     ],
+     "unc_im": [
+      1.6652684513716467e-19,
+      1.6652684513716467e-19,
+      1.6652684513716467e-19,
+      1.6652684513716467e-19,
+      1.6652684513716467e-19
+     ],
+     "round_re": [
+      5e-64,
+      5e-62,
+      5e-25,
+      5e-23,
+      5e-22
+     ],
+     "round_im": [
+      5e-64,
+      5e-62,
+      5e-43,
+      5e-23,
+      5e-22
+     ]
+    },
+    "exp|mu=mt": {
+     "re": [
+      -3.2165656331675166e-47,
+      2.0093647478293365e-46,
+      -3.6147888908338166e-08,
+      7.242458890632559e-08,
+      4.0533969839298095e-07
+     ],
+     "im": [
+      3.7258739893232334e-47,
+      -7.898060286124508e-47,
+      -4.946844561433952e-27,
+      -2.271238844744303e-07,
+      4.5505711289474664e-07
+     ],
+     "unc_re": [
+      9.981639851981873e-21,
+      9.981639851981873e-21,
+      9.981639851981873e-21,
+      9.981639851981873e-21,
+      9.981639851981873e-21
+     ],
+     "unc_im": [
+      9.981639851981873e-21,
+      9.981639851981873e-21,
+      9.981639851981873e-21,
+      9.981639851981873e-21,
+      9.981639851981873e-21
+     ],
+     "round_re": [
+      5e-64,
+      5e-63,
+      5e-25,
+      5e-24,
+      5e-24
+     ],
+     "round_im": [
+      5e-64,
+      5e-63,
+      5e-43,
+      5e-23,
+      5e-24
+     ]
+    }
+   }
+  },
+  "84a4d95ef0b6efd522588d1e59ad14d4": {
+   "name": "D097",
+   "stable_id": "84a4d95ef0b6efd522588d1e59ad14d4",
+   "cell": "qqbar-two_loop_born-1",
+   "family": "coupled-incoming-vertex-light-loop",
+   "package": "benchmarks/qqbar-incoming-nonabelian",
+   "unc_model": "published per-graph delta",
+   "im": "published",
+   "charts": {
+    "exp|mu2=1GeV2": {
+     "re": [
+      -1.1257748169849229e-46,
+      3.024750464766415e-45,
+      -1.2651761117918359e-07,
+      2.8622914489325456e-06,
+      -3.070512796800558e-05
+     ],
+     "im": [
+      1.3040056656681523e-46,
+      -2.965101818754194e-45,
+      -1.7313955965018833e-26,
+      -7.94933595660506e-07,
+      1.798430757679874e-05
+     ],
+     "unc_re": [
+      5.828439579800763e-19,
+      5.828439579800763e-19,
+      5.828439579800763e-19,
+      5.828439579800763e-19,
+      5.828439579800763e-19
+     ],
+     "unc_im": [
+      5.828439579800763e-19,
+      5.828439579800763e-19,
+      5.828439579800763e-19,
+      5.828439579800763e-19,
+      5.828439579800763e-19
+     ],
+     "round_re": [
+      5e-63,
+      5e-61,
+      5e-24,
+      5e-23,
+      5e-21
+     ],
+     "round_im": [
+      5e-63,
+      5e-61,
+      5e-43,
+      5e-22,
+      5e-21
+     ]
+    },
+    "exp|mu=mt": {
+     "re": [
+      -1.1257748169849229e-46,
+      7.033918961195893e-46,
+      -1.2651761117918359e-07,
+      2.534860611721396e-07,
+      1.4186889443754334e-06
+     ],
+     "im": [
+      1.3040056656681523e-46,
+      -2.7622951508166176e-46,
+      -1.7313955965018833e-26,
+      -7.94933595660506e-07,
+      1.5926998951316132e-06
+     ],
+     "unc_re": [
+      3.493573948193656e-20,
+      3.493573948193656e-20,
+      3.493573948193656e-20,
+      3.493573948193656e-20,
+      3.493573948193656e-20
+     ],
+     "unc_im": [
+      3.493573948193656e-20,
+      3.493573948193656e-20,
+      3.493573948193656e-20,
+      3.493573948193656e-20,
+      3.493573948193656e-20
+     ],
+     "round_re": [
+      5e-63,
+      5e-62,
+      5e-24,
+      5e-23,
+      5e-23
+     ],
+     "round_im": [
+      5e-63,
+      5e-63,
+      5e-43,
+      5e-22,
+      5e-23
+     ]
+    }
+   }
+  },
+  "7b8171dbccf7da2b6ad8b3c3cfff2c62": {
+   "name": "D098",
+   "stable_id": "7b8171dbccf7da2b6ad8b3c3cfff2c62",
+   "cell": "qqbar-two_loop_born-1",
+   "family": "coupled-incoming-vertex-light-loop",
+   "package": "benchmarks/qqbar-incoming-nonabelian",
+   "unc_model": "published per-graph delta",
+   "im": "published",
+   "charts": {
+    "exp|mu2=1GeV2": {
+     "re": [
+      -2.1332130745088562e-49,
+      -3.6147888908338166e-09,
+      7.298897043635849e-08,
+      -7.030101045450514e-07,
+      4.269256663889159e-06
+     ],
+     "im": [
+      -6.072486798234243e-50,
+      -4.946844561433952e-28,
+      -2.271238844744303e-08,
+      4.5860322663189287e-07,
+      -4.716025811649765e-06
+     ],
+     "unc_re": [
+      1.0419507207246999e-19,
+      1.0419507207246999e-19,
+      1.0419507207246999e-19,
+      1.0419507207246999e-19,
+      1.0419507207246999e-19
+     ],
+     "unc_im": [
+      1.0419507207246999e-19,
+      1.0419507207246999e-19,
+      1.0419507207246999e-19,
+      1.0419507207246999e-19,
+      1.0419507207246999e-19
+     ],
+     "round_re": [
+      5e-66,
+      5e-26,
+      5e-24,
+      5e-23,
+      5e-22
+     ],
+     "round_im": [
+      5e-66,
+      5e-44,
+      5e-24,
+      5e-24,
+      5e-22
+     ]
+    },
+    "exp|mu=mt": {
+     "re": [
+      -2.1332130745088562e-49,
+      -3.6147888908338166e-09,
+      -1.548326356795973e-09,
+      3.354639317398392e-08,
+      8.086179522826075e-09
+     ],
+     "im": [
+      -6.072486798234243e-50,
+      -4.946844561433952e-28,
+      -2.271238844744303e-08,
+      -9.728421415739356e-09,
+      -8.810484727386778e-08
+     ],
+     "unc_re": [
+      1.4491572324103752e-21,
+      1.4491572324103752e-21,
+      1.4491572324103752e-21,
+      1.4491572324103752e-21,
+      1.4491572324103752e-21
+     ],
+     "unc_im": [
+      1.4491572324103752e-21,
+      1.4491572324103752e-21,
+      1.4491572324103752e-21,
+      1.4491572324103752e-21,
+      1.4491572324103752e-21
+     ],
+     "round_re": [
+      5e-66,
+      5e-26,
+      5e-25,
+      5e-24,
+      5e-25
+     ],
+     "round_im": [
+      5e-66,
+      5e-44,
+      5e-24,
+      5e-25,
+      5e-24
+     ]
+    }
+   }
+  },
+  "3a17e684ba3a9b6b9328df726910c63e": {
+   "name": "D104",
+   "stable_id": "3a17e684ba3a9b6b9328df726910c63e",
+   "cell": "qqbar-two_loop_born-1",
+   "family": "coupled-incoming-vertex-light-loop",
+   "package": "benchmarks/qqbar-incoming-nonabelian",
+   "unc_model": "published per-graph delta",
+   "im": "published",
+   "charts": {
+    "exp|mu2=1GeV2": {
+     "re": [
+      -2.9437768736601834e-47,
+      7.909052033841944e-46,
+      -3.30822782854938e-08,
+      7.484422236969616e-07,
+      -8.028886877974756e-06
+     ],
+     "im": [
+      3.40989208205301e-47,
+      -7.754055062343511e-46,
+      -2.473422280716976e-27,
+      -2.078620848514409e-07,
+      4.702601183205567e-06
+     ],
+     "unc_re": [
+      1.524041264706399e-19,
+      1.524041264706399e-19,
+      1.524041264706399e-19,
+      1.524041264706399e-19,
+      1.524041264706399e-19
+     ],
+     "unc_im": [
+      1.524041264706399e-19,
+      1.524041264706399e-19,
+      1.524041264706399e-19,
+      1.524041264706399e-19,
+      1.524041264706399e-19
+     ],
+     "round_re": [
+      5e-64,
+      5e-62,
+      5e-23,
+      5e-23,
+      5e-22
+     ],
+     "round_im": [
+      5e-62,
+      5e-62,
+      5e-43,
+      5e-23,
+      5e-22
+     ]
+    },
+    "exp|mu=mt": {
+     "re": [
+      -2.9437768736601834e-47,
+      1.838955628454907e-46,
+      -3.30822782854938e-08,
+      6.628244351937455e-08,
+      3.709638683575118e-07
+     ],
+     "im": [
+      3.40989208205301e-47,
+      -7.228245858664997e-47,
+      -2.473422280716976e-27,
+      -2.078620848514409e-07,
+      4.164648752448949e-07
+     ],
+     "unc_re": [
+      9.135122334977334e-21,
+      9.135122334977334e-21,
+      9.135122334977334e-21,
+      9.135122334977334e-21,
+      9.135122334977334e-21
+     ],
+     "unc_im": [
+      9.135122334977334e-21,
+      9.135122334977334e-21,
+      9.135122334977334e-21,
+      9.135122334977334e-21,
+      9.135122334977334e-21
+     ],
+     "round_re": [
+      5e-64,
+      5e-62,
+      5e-23,
+      5e-24,
+      5e-23
+     ],
+     "round_im": [
+      5e-62,
+      5e-63,
+      5e-43,
+      5e-23,
+      5e-23
+     ]
+    }
+   }
+  },
+  "985b6b15bf4829f5270421cee2ae8790": {
+   "name": "D105",
+   "stable_id": "985b6b15bf4829f5270421cee2ae8790",
+   "cell": "qqbar-two_loop_born-1",
+   "family": "coupled-incoming-vertex-light-loop",
+   "package": "benchmarks/qqbar-incoming-nonabelian",
+   "unc_model": "published per-graph delta",
+   "im": "published",
+   "charts": {
+    "exp|mu2=1GeV2": {
+     "re": [
+      -1.0303007148421674e-46,
+      2.7682290623754046e-45,
+      -1.1578797399922829e-07,
+      2.619547782939366e-06,
+      -2.810110407291165e-05
+     ],
+     "im": [
+      1.1934162580527212e-46,
+      -2.7136390664911904e-45,
+      -8.656977982509417e-27,
+      -7.275172969800431e-07,
+      1.6459104141219485e-05
+     ],
+     "unc_re": [
+      5.334144426472398e-19,
+      5.334144426472398e-19,
+      5.334144426472398e-19,
+      5.334144426472398e-19,
+      5.334144426472398e-19
+     ],
+     "unc_im": [
+      5.334144426472398e-19,
+      5.334144426472398e-19,
+      5.334144426472398e-19,
+      5.334144426472398e-19,
+      5.334144426472398e-19
+     ],
+     "round_re": [
+      5e-63,
+      5e-62,
+      5e-24,
+      5e-22,
+      5e-21
+     ],
+     "round_im": [
+      5e-63,
+      5e-62,
+      5e-43,
+      5e-23,
+      5e-22
+     ]
+    },
+    "exp|mu=mt": {
+     "re": [
+      -1.0303007148421674e-46,
+      6.437390164110468e-46,
+      -1.1578797399922829e-07,
+      2.3198855231781088e-07,
+      1.2983735392512911e-06
+     ],
+     "im": [
+      1.1934162580527212e-46,
+      -2.5280319168211853e-46,
+      -8.656977982509417e-27,
+      -7.275172969800431e-07,
+      1.4576270633571322e-06
+     ],
+     "unc_re": [
+      3.197292817242067e-20,
+      3.197292817242067e-20,
+      3.197292817242067e-20,
+      3.197292817242067e-20,
+      3.197292817242067e-20
+     ],
+     "unc_im": [
+      3.197292817242067e-20,
+      3.197292817242067e-20,
+      3.197292817242067e-20,
+      3.197292817242067e-20,
+      3.197292817242067e-20
+     ],
+     "round_re": [
+      5e-63,
+      5e-62,
+      5e-24,
+      5e-24,
+      5e-23
+     ],
+     "round_im": [
+      5e-63,
+      5e-63,
+      5e-43,
+      5e-23,
+      5e-23
+     ]
+    }
+   }
+  },
+  "e51c1b18f3c762ab0e9d3a0ab5b970de": {
+   "name": "D106",
+   "stable_id": "e51c1b18f3c762ab0e9d3a0ab5b970de",
+   "cell": "qqbar-two_loop_born-1",
+   "family": "coupled-incoming-vertex-light-loop",
+   "package": "benchmarks/qqbar-incoming-nonabelian",
+   "unc_model": "published per-graph delta",
+   "im": "published",
+   "charts": {
+    "exp|mu2=1GeV2": {
+     "re": [
+      -1.9523006931914405e-49,
+      -3.3082278285493795e-09,
+      6.679896128568411e-08,
+      -6.433896036099853e-07,
+      3.907191852479142e-06
+     ],
+     "im": [
+      -5.557494620324374e-50,
+      -2.473422280716976e-28,
+      -2.078620848514409e-08,
+      4.197102520850684e-07,
+      -4.316071643856944e-06
+     ],
+     "unc_re": [
+      9.535855272265762e-20,
+      9.535855272265762e-20,
+      9.535855272265762e-20,
+      9.535855272265762e-20,
+      9.535855272265762e-20
+     ],
+     "unc_im": [
+      9.535855272265762e-20,
+      9.535855272265762e-20,
+      9.535855272265762e-20,
+      9.535855272265762e-20,
+      9.535855272265762e-20
+     ],
+     "round_re": [
+      5e-66,
+      5e-26,
+      5e-24,
+      5e-23,
+      5e-22
+     ],
+     "round_im": [
+      5e-66,
+      5e-44,
+      5e-24,
+      5e-23,
+      5e-22
+     ]
+    },
+    "exp|mu=mt": {
+     "re": [
+      -1.9523006931914405e-49,
+      -3.3082278285493795e-09,
+      -1.4170167320746031e-09,
+      3.070140879514355e-08,
+      7.400411180827984e-09
+     ],
+     "im": [
+      -5.557494620324374e-50,
+      -2.473422280716976e-28,
+      -2.078620848514409e-08,
+      -8.90337871099878e-09,
+      -8.063289901122533e-08
+     ],
+     "unc_re": [
+      1.3262578891841586e-21,
+      1.3262578891841586e-21,
+      1.3262578891841586e-21,
+      1.3262578891841586e-21,
+      1.3262578891841586e-21
+     ],
+     "unc_im": [
+      1.3262578891841586e-21,
+      1.3262578891841586e-21,
+      1.3262578891841586e-21,
+      1.3262578891841586e-21,
+      1.3262578891841586e-21
+     ],
+     "round_re": [
+      5e-66,
+      5e-26,
+      5e-26,
+      5e-24,
+      5e-25
+     ],
+     "round_im": [
+      5e-66,
+      5e-44,
+      5e-24,
+      5e-24,
+      5e-24
+     ]
+    }
+   }
+  },
+  "42c31d674c5d96cd54294e7b5db0b880": {
+   "name": "D014",
+   "stable_id": "42c31d674c5d96cd54294e7b5db0b880",
+   "cell": "qqbar-two_loop_born-1",
+   "family": "s-channel-gluon-two-loop-self-energy",
+   "package": "benchmarks/qqbar-light-gluon-polarization14",
+   "unc_model": "published per-component radius",
+   "im": "published",
+   "charts": {
+    "exp|mu2=1GeV2": {
+     "re": [
+      0.0,
+      0.0,
+      -2.3857606679503204e-07,
+      5.131758682302205e-06,
+      -5.148124921139869e-05
+     ],
+     "im": [
+      0.0,
+      0.0,
+      0.0,
+      -1.499017637531241e-06,
+      3.224379075263249e-05
+     ],
+     "unc_re": [
+      0.0,
+      0.0,
+      3.127785444020738e-22,
+      6.98519611861377e-21,
+      7.860982400196448e-20
+     ],
+     "unc_im": [
+      0.0,
+      0.0,
+      0.0,
+      6.581880843573212e-21,
+      7.647403707034526e-20
+     ],
+     "round_re": [
+      0.0,
+      0.0,
+      5e-32,
+      5e-31,
+      5e-30
+     ],
+     "round_im": [
+      0.0,
+      0.0,
+      0.0,
+      5e-31,
+      5e-30
+     ]
+    },
+    "exp|mu=mt": {
+     "re": [
+      0.0,
+      0.0,
+      -2.3857606679503204e-07,
+      2.1229709395400792e-07,
+      3.616224459062117e-06
+     ],
+     "im": [
+      0.0,
+      0.0,
+      0.0,
+      -1.499017637531241e-06,
+      1.3339019814887468e-06
+     ],
+     "unc_re": [
+      0.0,
+      0.0,
+      3.127785444020738e-22,
+      1.8403411520043305e-21,
+      5.026757592211755e-21
+     ],
+     "unc_im": [
+      0.0,
+      0.0,
+      0.0,
+      1.9831958293780945e-21,
+      4.773368895789607e-21
+     ],
+     "round_re": [
+      0.0,
+      0.0,
+      5e-32,
+      5e-32,
+      5e-31
+     ],
+     "round_im": [
+      0.0,
+      0.0,
+      0.0,
+      5e-31,
+      5e-31
+     ]
+    }
+   }
+  },
+  "acd7e44e6c1e3c2d59ebbc7112596a8c": {
+   "name": "D017",
+   "stable_id": "acd7e44e6c1e3c2d59ebbc7112596a8c",
+   "cell": "qqbar-two_loop_born-1",
+   "family": "s-channel-gluon-two-loop-self-energy",
+   "package": "benchmarks/qqbar-light-gluon-polarization14",
+   "unc_model": "published per-component radius",
+   "im": "published",
+   "charts": {
+    "exp|mu2=1GeV2": {
+     "re": [
+      0.0,
+      0.0,
+      -2.1834303668425914e-07,
+      4.696547265938949e-06,
+      -4.711525525640016e-05
+     ],
+     "im": [
+      0.0,
+      0.0,
+      0.0,
+      -1.3718897600195104e-06,
+      2.950927677582206e-05
+     ],
+     "unc_re": [
+      0.0,
+      0.0,
+      2.8625259068045493e-22,
+      6.3927993820249786e-21,
+      7.19431245404432e-20
+     ],
+     "unc_im": [
+      0.0,
+      0.0,
+      0.0,
+      6.023688250818518e-21,
+      6.998846827242391e-20
+     ],
+     "round_re": [
+      0.0,
+      0.0,
+      5e-32,
+      5e-31,
+      5e-30
+     ],
+     "round_im": [
+      0.0,
+      0.0,
+      0.0,
+      5e-31,
+      5e-30
+     ]
+    },
+    "exp|mu=mt": {
+     "re": [
+      0.0,
+      0.0,
+      -2.1834303668425914e-07,
+      1.9429271676687227e-07,
+      3.309541649883368e-06
+     ],
+     "im": [
+      0.0,
+      0.0,
+      0.0,
+      -1.3718897600195104e-06,
+      1.2207771432816169e-06
+     ],
+     "unc_re": [
+      0.0,
+      0.0,
+      2.8625259068045493e-22,
+      1.6842664943791445e-21,
+      4.600451051538689e-21
+     ],
+     "unc_im": [
+      0.0,
+      0.0,
+      0.0,
+      1.815006029494103e-21,
+      4.368551606713782e-21
+     ],
+     "round_re": [
+      0.0,
+      0.0,
+      5e-32,
+      5e-32,
+      5e-31
+     ],
+     "round_im": [
+      0.0,
+      0.0,
+      0.0,
+      5e-31,
+      5e-31
+     ]
+    }
+   }
+  },
+  "4384ebbbdea5a0052da9d239f4b9cd2c": {
+   "name": "D031",
+   "stable_id": "4384ebbbdea5a0052da9d239f4b9cd2c",
+   "cell": "qqbar-two_loop_born-1",
+   "family": "s-channel-gluon-two-loop-self-energy",
+   "package": "benchmarks/qqbar-light-gluon-polarization14",
+   "unc_model": "published per-component radius",
+   "im": "published",
+   "charts": {
+    "exp|mu2=1GeV2": {
+     "re": [
+      0.0,
+      0.0,
+      5.422183336250728e-09,
+      -1.8810511403017334e-07,
+      2.4601659497138e-06
+     ],
+     "im": [
+      0.0,
+      0.0,
+      0.0,
+      3.4068582671164566e-08,
+      -1.181899288679726e-06
+     ],
+     "unc_re": [
+      0.0,
+      0.0,
+      7.108603281865314e-24,
+      2.5028231804536174e-22,
+      3.548342517729702e-21
+     ],
+     "unc_im": [
+      0.0,
+      0.0,
+      0.0,
+      2.331808276705451e-22,
+      3.406426409860627e-21
+     ],
+     "round_re": [
+      0.0,
+      0.0,
+      5e-34,
+      5e-32,
+      5e-31
+     ],
+     "round_im": [
+      0.0,
+      0.0,
+      0.0,
+      5e-33,
+      5e-31
+     ]
+    },
+    "exp|mu=mt": {
+     "re": [
+      0.0,
+      0.0,
+      5.422183336250728e-09,
+      -7.629916884044159e-08,
+      -2.6585500211586405e-07
+     ],
+     "im": [
+      0.0,
+      0.0,
+      0.0,
+      3.4068582671164566e-08,
+      -4.794018166082772e-07
+     ],
+     "unc_re": [
+      0.0,
+      0.0,
+      7.108603281865314e-24,
+      1.0874260703755468e-22,
+      6.873358530333297e-22
+     ],
+     "unc_im": [
+      0.0,
+      0.0,
+      0.0,
+      1.0405407012669988e-22,
+      7.110443120618131e-22
+     ],
+     "round_re": [
+      0.0,
+      0.0,
+      5e-34,
+      5e-33,
+      5e-32
+     ],
+     "round_im": [
+      0.0,
+      0.0,
+      0.0,
+      5e-33,
+      5e-32
+     ]
+    }
+   }
+  },
+  "7b73a880e51a22b531de68fe3c64be4c": {
+   "name": "D033",
+   "stable_id": "7b73a880e51a22b531de68fe3c64be4c",
+   "cell": "qqbar-two_loop_born-1",
+   "family": "s-channel-gluon-two-loop-self-energy",
+   "package": "benchmarks/qqbar-light-gluon-polarization14",
+   "unc_model": "published per-component radius",
+   "im": "published",
+   "charts": {
+    "exp|mu2=1GeV2": {
+     "re": [
+      0.0,
+      0.0,
+      5.422183336250728e-09,
+      -1.8810511403017334e-07,
+      2.4601659497138e-06
+     ],
+     "im": [
+      0.0,
+      0.0,
+      0.0,
+      3.4068582671164566e-08,
+      -1.181899288679726e-06
+     ],
+     "unc_re": [
+      0.0,
+      0.0,
+      7.108603281865314e-24,
+      2.5028231804536174e-22,
+      3.548342517729702e-21
+     ],
+     "unc_im": [
+      0.0,
+      0.0,
+      0.0,
+      2.331808276705451e-22,
+      3.406426409860627e-21
+     ],
+     "round_re": [
+      0.0,
+      0.0,
+      5e-34,
+      5e-32,
+      5e-31
+     ],
+     "round_im": [
+      0.0,
+      0.0,
+      0.0,
+      5e-33,
+      5e-31
+     ]
+    },
+    "exp|mu=mt": {
+     "re": [
+      0.0,
+      0.0,
+      5.422183336250728e-09,
+      -7.629916884044159e-08,
+      -2.6585500211586405e-07
+     ],
+     "im": [
+      0.0,
+      0.0,
+      0.0,
+      3.4068582671164566e-08,
+      -4.794018166082772e-07
+     ],
+     "unc_re": [
+      0.0,
+      0.0,
+      7.108603281865314e-24,
+      1.0874260703755468e-22,
+      6.873358530333297e-22
+     ],
+     "unc_im": [
+      0.0,
+      0.0,
+      0.0,
+      1.0405407012669988e-22,
+      7.110443120618131e-22
+     ],
+     "round_re": [
+      0.0,
+      0.0,
+      5e-34,
+      5e-33,
+      5e-32
+     ],
+     "round_im": [
+      0.0,
+      0.0,
+      0.0,
+      5e-33,
+      5e-32
+     ]
+    }
+   }
+  },
+  "7fb2a23dc509fd257149a1cb3ed72468": {
+   "name": "D036",
+   "stable_id": "7fb2a23dc509fd257149a1cb3ed72468",
+   "cell": "qqbar-two_loop_born-1",
+   "family": "s-channel-gluon-two-loop-self-energy",
+   "package": "benchmarks/qqbar-light-gluon-polarization14",
+   "unc_model": "published per-component radius",
+   "im": "published",
+   "charts": {
+    "exp|mu2=1GeV2": {
+     "re": [
+      0.0,
+      0.0,
+      4.9623417428240715e-09,
+      -1.7215239719947523e-07,
+      2.2515255256899517e-06
+     ],
+     "im": [
+      0.0,
+      0.0,
+      0.0,
+      3.1179312727716145e-08,
+      -1.081665412679487e-06
+     ],
+     "unc_re": [
+      0.0,
+      0.0,
+      6.5057406972830666e-24,
+      2.290565105063496e-22,
+      3.247416603537978e-21
+     ],
+     "unc_im": [
+      0.0,
+      0.0,
+      0.0,
+      2.134053540830522e-22,
+      3.1175360402324975e-21
+     ],
+     "round_re": [
+      0.0,
+      0.0,
+      5e-34,
+      5e-32,
+      5e-31
+     ],
+     "round_im": [
+      0.0,
+      0.0,
+      0.0,
+      5e-33,
+      5e-31
+     ]
+    },
+    "exp|mu=mt": {
+     "re": [
+      0.0,
+      0.0,
+      4.9623417428240715e-09,
+      -6.982843017283713e-08,
+      -2.4330851480399476e-07
+     ],
+     "im": [
+      0.0,
+      0.0,
+      0.0,
+      3.1179312727716145e-08,
+      -4.3874496648538597e-07
+     ],
+     "unc_re": [
+      0.0,
+      0.0,
+      6.5057406972830666e-24,
+      9.952042280058745e-23,
+      6.290446455477734e-22
+     ],
+     "unc_im": [
+      0.0,
+      0.0,
+      0.0,
+      9.522950879368593e-23,
+      6.507424503985457e-22
+     ],
+     "round_re": [
+      0.0,
+      0.0,
+      5e-34,
+      5e-33,
+      5e-32
+     ],
+     "round_im": [
+      0.0,
+      0.0,
+      0.0,
+      5e-33,
+      5e-32
+     ]
+    }
+   }
+  },
+  "72784d84442fa855bef7dc0c47c80308": {
+   "name": "D038",
+   "stable_id": "72784d84442fa855bef7dc0c47c80308",
+   "cell": "qqbar-two_loop_born-1",
+   "family": "s-channel-gluon-two-loop-self-energy",
+   "package": "benchmarks/qqbar-light-gluon-polarization14",
+   "unc_model": "published per-component radius",
+   "im": "published",
+   "charts": {
+    "exp|mu2=1GeV2": {
+     "re": [
+      0.0,
+      0.0,
+      4.9623417428240715e-09,
+      -1.7215239719947523e-07,
+      2.2515255256899517e-06
+     ],
+     "im": [
+      0.0,
+      0.0,
+      0.0,
+      3.1179312727716145e-08,
+      -1.081665412679487e-06
+     ],
+     "unc_re": [
+      0.0,
+      0.0,
+      6.5057406972830666e-24,
+      2.290565105063496e-22,
+      3.247416603537978e-21
+     ],
+     "unc_im": [
+      0.0,
+      0.0,
+      0.0,
+      2.134053540830522e-22,
+      3.1175360402324975e-21
+     ],
+     "round_re": [
+      0.0,
+      0.0,
+      5e-34,
+      5e-32,
+      5e-31
+     ],
+     "round_im": [
+      0.0,
+      0.0,
+      0.0,
+      5e-33,
+      5e-31
+     ]
+    },
+    "exp|mu=mt": {
+     "re": [
+      0.0,
+      0.0,
+      4.9623417428240715e-09,
+      -6.982843017283713e-08,
+      -2.4330851480399476e-07
+     ],
+     "im": [
+      0.0,
+      0.0,
+      0.0,
+      3.1179312727716145e-08,
+      -4.3874496648538597e-07
+     ],
+     "unc_re": [
+      0.0,
+      0.0,
+      6.5057406972830666e-24,
+      9.952042280058745e-23,
+      6.290446455477734e-22
+     ],
+     "unc_im": [
+      0.0,
+      0.0,
+      0.0,
+      9.522950879368593e-23,
+      6.507424503985457e-22
+     ],
+     "round_re": [
+      0.0,
+      0.0,
+      5e-34,
+      5e-33,
+      5e-32
+     ],
+     "round_im": [
+      0.0,
+      0.0,
+      0.0,
+      5e-33,
+      5e-32
+     ]
+    }
+   }
+  },
+  "1df2413a8f3d1838e101463ea843a32b": {
+   "name": "D086",
+   "stable_id": "1df2413a8f3d1838e101463ea843a32b",
+   "cell": "qqbar-two_loop_born-1",
+   "family": "s-channel-gluon-two-loop-self-energy",
+   "package": "benchmarks/qqbar-light-gluon-polarization14",
+   "unc_model": "published per-component radius",
+   "im": "published",
+   "charts": {
+    "exp|mu2=1GeV2": {
+     "re": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "im": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "unc_re": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "unc_im": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "round_re": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "round_im": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "exp|mu=mt": {
+     "re": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "im": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "unc_re": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "unc_im": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "round_re": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "round_im": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   }
+  },
+  "99cae7bee4e2c49262d897b925581125": {
+   "name": "D087",
+   "stable_id": "99cae7bee4e2c49262d897b925581125",
+   "cell": "qqbar-two_loop_born-1",
+   "family": "s-channel-gluon-two-loop-self-energy",
+   "package": "benchmarks/qqbar-light-gluon-polarization14",
+   "unc_model": "published per-component radius",
+   "im": "published",
+   "charts": {
+    "exp|mu2=1GeV2": {
+     "re": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "im": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "unc_re": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "unc_im": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "round_re": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "round_im": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "exp|mu=mt": {
+     "re": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "im": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "unc_re": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "unc_im": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "round_re": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "round_im": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   }
+  },
+  "410e49c37a2fe94f307f0f631410c756": {
+   "name": "D091",
+   "stable_id": "410e49c37a2fe94f307f0f631410c756",
+   "cell": "qqbar-two_loop_born-1",
+   "family": "s-channel-gluon-two-loop-self-energy",
+   "package": "benchmarks/qqbar-light-gluon-polarization14",
+   "unc_model": "published per-component radius",
+   "im": "published",
+   "charts": {
+    "exp|mu2=1GeV2": {
+     "re": [
+      0.0,
+      0.0,
+      2.891831112667055e-08,
+      -6.031906375753153e-07,
+      5.845922137281697e-06
+     ],
+     "im": [
+      0.0,
+      0.0,
+      0.0,
+      1.8169910757954435e-07,
+      -3.789958551441508e-06
+     ],
+     "unc_re": [
+      0.0,
+      0.0,
+      3.7912550836615006e-23,
+      8.229233368287001e-22,
+      9.009384887027859e-21
+     ],
+     "unc_im": [
+      0.0,
+      0.0,
+      0.0,
+      7.761283767001212e-22,
+      8.781127075948792e-21
+     ],
+     "round_re": [
+      0.0,
+      0.0,
+      5e-33,
+      5e-32,
+      5e-31
+     ],
+     "round_im": [
+      0.0,
+      0.0,
+      0.0,
+      5e-32,
+      5e-31
+     ]
+    },
+    "exp|mu=mt": {
+     "re": [
+      0.0,
+      0.0,
+      2.891831112667055e-08,
+      -6.892263230079239e-09,
+      -4.440620940340794e-07
+     ],
+     "im": [
+      0.0,
+      0.0,
+      0.0,
+      1.8169910757954435e-07,
+      -4.3305367060447994e-08
+     ],
+     "unc_re": [
+      0.0,
+      0.0,
+      3.7912550836615006e-23,
+      2.1896093123915916e-22,
+      5.847032217462881e-22
+     ],
+     "unc_im": [
+      0.0,
+      0.0,
+      0.0,
+      2.3836838958504335e-22,
+      5.402102871903338e-22
+     ],
+     "round_re": [
+      0.0,
+      0.0,
+      5e-33,
+      5e-34,
+      5e-32
+     ],
+     "round_im": [
+      0.0,
+      0.0,
+      0.0,
+      5e-32,
+      5e-33
+     ]
+    }
+   }
+  },
+  "59a4b93ae0d1493537f31ec5148c8ad0": {
+   "name": "D092",
+   "stable_id": "59a4b93ae0d1493537f31ec5148c8ad0",
+   "cell": "qqbar-two_loop_born-1",
+   "family": "s-channel-gluon-two-loop-self-energy",
+   "package": "benchmarks/qqbar-light-gluon-polarization14",
+   "unc_model": "published per-component radius",
+   "im": "published",
+   "charts": {
+    "exp|mu2=1GeV2": {
+     "re": [
+      0.0,
+      0.0,
+      2.891831112667055e-08,
+      -6.031906375753153e-07,
+      5.845922137281697e-06
+     ],
+     "im": [
+      0.0,
+      0.0,
+      0.0,
+      1.8169910757954435e-07,
+      -3.789958551441508e-06
+     ],
+     "unc_re": [
+      0.0,
+      0.0,
+      3.7912550836615006e-23,
+      8.229233368287001e-22,
+      9.009384887027859e-21
+     ],
+     "unc_im": [
+      0.0,
+      0.0,
+      0.0,
+      7.761283767001212e-22,
+      8.781127075948792e-21
+     ],
+     "round_re": [
+      0.0,
+      0.0,
+      5e-33,
+      5e-32,
+      5e-31
+     ],
+     "round_im": [
+      0.0,
+      0.0,
+      0.0,
+      5e-32,
+      5e-31
+     ]
+    },
+    "exp|mu=mt": {
+     "re": [
+      0.0,
+      0.0,
+      2.891831112667055e-08,
+      -6.892263230079239e-09,
+      -4.440620940340794e-07
+     ],
+     "im": [
+      0.0,
+      0.0,
+      0.0,
+      1.8169910757954435e-07,
+      -4.3305367060447994e-08
+     ],
+     "unc_re": [
+      0.0,
+      0.0,
+      3.7912550836615006e-23,
+      2.1896093123915916e-22,
+      5.847032217462881e-22
+     ],
+     "unc_im": [
+      0.0,
+      0.0,
+      0.0,
+      2.3836838958504335e-22,
+      5.402102871903338e-22
+     ],
+     "round_re": [
+      0.0,
+      0.0,
+      5e-33,
+      5e-34,
+      5e-32
+     ],
+     "round_im": [
+      0.0,
+      0.0,
+      0.0,
+      5e-32,
+      5e-33
+     ]
+    }
+   }
+  },
+  "e210d68e707279af76684148dbf1f43a": {
+   "name": "D093",
+   "stable_id": "e210d68e707279af76684148dbf1f43a",
+   "cell": "qqbar-two_loop_born-1",
+   "family": "s-channel-gluon-two-loop-self-energy",
+   "package": "benchmarks/qqbar-light-gluon-polarization14",
+   "unc_model": "published per-component radius",
+   "im": "published",
+   "charts": {
+    "exp|mu2=1GeV2": {
+     "re": [
+      0.0,
+      0.0,
+      7.229577781667637e-09,
+      -1.3995329272132736e-07,
+      1.1870289064850116e-06
+     ],
+     "im": [
+      0.0,
+      0.0,
+      0.0,
+      4.5424776894886086e-08,
+      -8.793524725180479e-07
+     ],
+     "unc_re": [
+      0.0,
+      0.0,
+      9.478137709153752e-24,
+      1.9210656843526266e-22,
+      1.904499205480906e-21
+     ],
+     "unc_im": [
+      0.0,
+      0.0,
+      0.0,
+      1.816117949598468e-22,
+      1.8703402593684376e-21
+     ],
+     "round_re": [
+      0.0,
+      0.0,
+      5e-34,
+      5e-32,
+      5e-31
+     ],
+     "round_im": [
+      0.0,
+      0.0,
+      0.0,
+      5e-33,
+      5e-32
+     ]
+    },
+    "exp|mu=mt": {
+     "re": [
+      0.0,
+      0.0,
+      7.229577781667637e-09,
+      9.121300864981646e-09,
+      -1.618552609644691e-07
+     ],
+     "im": [
+      0.0,
+      0.0,
+      0.0,
+      4.5424776894886086e-08,
+      5.731082357721713e-08
+     ],
+     "unc_re": [
+      0.0,
+      0.0,
+      9.478137709153752e-24,
+      5.661047550512115e-23,
+      2.240122204857613e-22
+     ],
+     "unc_im": [
+      0.0,
+      0.0,
+      0.0,
+      6.06409710013539e-23,
+      2.124054563373803e-22
+     ],
+     "round_re": [
+      0.0,
+      0.0,
+      5e-34,
+      5e-34,
+      5e-32
+     ],
+     "round_im": [
+      0.0,
+      0.0,
+      0.0,
+      5e-33,
+      5e-33
+     ]
+    }
+   }
+  },
+  "329007c0634c005f53afa9eec7950d02": {
+   "name": "D099",
+   "stable_id": "329007c0634c005f53afa9eec7950d02",
+   "cell": "qqbar-two_loop_born-1",
+   "family": "s-channel-gluon-two-loop-self-energy",
+   "package": "benchmarks/qqbar-light-gluon-polarization14",
+   "unc_model": "published per-component radius",
+   "im": "published",
+   "charts": {
+    "exp|mu2=1GeV2": {
+     "re": [
+      0.0,
+      0.0,
+      2.6465822628395046e-08,
+      -5.520355720377364e-07,
+      5.35014433266866e-06
+     ],
+     "im": [
+      0.0,
+      0.0,
+      0.0,
+      1.6628966788115278e-07,
+      -3.468541795267984e-06
+     ],
+     "unc_re": [
+      0.0,
+      0.0,
+      3.4697283718843024e-23,
+      7.531332993090628e-22,
+      8.245321843539993e-21
+     ],
+     "unc_im": [
+      0.0,
+      0.0,
+      0.0,
+      7.10306900864114e-22,
+      8.036421997518458e-21
+     ],
+     "round_re": [
+      0.0,
+      0.0,
+      5e-33,
+      5e-32,
+      5e-31
+     ],
+     "round_im": [
+      0.0,
+      0.0,
+      0.0,
+      5e-32,
+      5e-31
+     ]
+    },
+    "exp|mu=mt": {
+     "re": [
+      0.0,
+      0.0,
+      2.6465822628395046e-08,
+      -6.307747895666534e-09,
+      -4.0640231600042005e-07
+     ],
+     "im": [
+      0.0,
+      0.0,
+      0.0,
+      1.6628966788115278e-07,
+      -3.963274889944492e-08
+     ],
+     "unc_re": [
+      0.0,
+      0.0,
+      3.4697283718843024e-23,
+      2.0039141094167289e-22,
+      5.3511602697698895e-22
+     ],
+     "unc_im": [
+      0.0,
+      0.0,
+      0.0,
+      2.1815297205083553e-22,
+      4.943964251642586e-22
+     ],
+     "round_re": [
+      0.0,
+      0.0,
+      5e-33,
+      5e-34,
+      5e-32
+     ],
+     "round_im": [
+      0.0,
+      0.0,
+      0.0,
+      5e-32,
+      5e-33
+     ]
+    }
+   }
+  },
+  "50a95e3e3fe6ced55a15be2895f9ff5c": {
+   "name": "D100",
+   "stable_id": "50a95e3e3fe6ced55a15be2895f9ff5c",
+   "cell": "qqbar-two_loop_born-1",
+   "family": "s-channel-gluon-two-loop-self-energy",
+   "package": "benchmarks/qqbar-light-gluon-polarization14",
+   "unc_model": "published per-component radius",
+   "im": "published",
+   "charts": {
+    "exp|mu2=1GeV2": {
+     "re": [
+      0.0,
+      0.0,
+      2.6465822628395046e-08,
+      -5.520355720377364e-07,
+      5.35014433266866e-06
+     ],
+     "im": [
+      0.0,
+      0.0,
+      0.0,
+      1.6628966788115278e-07,
+      -3.468541795267984e-06
+     ],
+     "unc_re": [
+      0.0,
+      0.0,
+      3.4697283718843024e-23,
+      7.531332993090628e-22,
+      8.245321843539993e-21
+     ],
+     "unc_im": [
+      0.0,
+      0.0,
+      0.0,
+      7.10306900864114e-22,
+      8.036421997518458e-21
+     ],
+     "round_re": [
+      0.0,
+      0.0,
+      5e-33,
+      5e-32,
+      5e-31
+     ],
+     "round_im": [
+      0.0,
+      0.0,
+      0.0,
+      5e-32,
+      5e-31
+     ]
+    },
+    "exp|mu=mt": {
+     "re": [
+      0.0,
+      0.0,
+      2.6465822628395046e-08,
+      -6.307747895666534e-09,
+      -4.0640231600042005e-07
+     ],
+     "im": [
+      0.0,
+      0.0,
+      0.0,
+      1.6628966788115278e-07,
+      -3.963274889944492e-08
+     ],
+     "unc_re": [
+      0.0,
+      0.0,
+      3.4697283718843024e-23,
+      2.0039141094167289e-22,
+      5.3511602697698895e-22
+     ],
+     "unc_im": [
+      0.0,
+      0.0,
+      0.0,
+      2.1815297205083553e-22,
+      4.943964251642586e-22
+     ],
+     "round_re": [
+      0.0,
+      0.0,
+      5e-33,
+      5e-34,
+      5e-32
+     ],
+     "round_im": [
+      0.0,
+      0.0,
+      0.0,
+      5e-32,
+      5e-33
+     ]
+    }
+   }
+  },
+  "cd515a2b764694bf161e389525c7cc96": {
+   "name": "D101",
+   "stable_id": "cd515a2b764694bf161e389525c7cc96",
+   "cell": "qqbar-two_loop_born-1",
+   "family": "s-channel-gluon-two-loop-self-energy",
+   "package": "benchmarks/qqbar-light-gluon-polarization14",
+   "unc_model": "published per-component radius",
+   "im": "published",
+   "charts": {
+    "exp|mu2=1GeV2": {
+     "re": [
+      0.0,
+      0.0,
+      6.6164556570987614e-09,
+      -1.2808420952378597e-07,
+      1.0863600006307501e-06
+     ],
+     "im": [
+      0.0,
+      0.0,
+      0.0,
+      4.1572416970288196e-08,
+      -8.047768233615636e-07
+     ],
+     "unc_re": [
+      0.0,
+      0.0,
+      8.674320929710756e-24,
+      1.7581449842235867e-22,
+      1.7429834663370305e-21
+     ],
+     "unc_im": [
+      0.0,
+      0.0,
+      0.0,
+      1.6620976002290982e-22,
+      1.711721453661895e-21
+     ],
+     "round_re": [
+      0.0,
+      0.0,
+      5e-34,
+      5e-32,
+      5e-31
+     ],
+     "round_im": [
+      0.0,
+      0.0,
+      0.0,
+      5e-33,
+      5e-32
+     ]
+    },
+    "exp|mu=mt": {
+     "re": [
+      0.0,
+      0.0,
+      6.6164556570987614e-09,
+      8.347746511731509e-09,
+      -1.4812872748324355e-07
+     ],
+     "im": [
+      0.0,
+      0.0,
+      0.0,
+      4.1572416970288196e-08,
+      5.245043823057106e-08
+     ],
+     "unc_re": [
+      0.0,
+      0.0,
+      8.674320929710756e-24,
+      5.1809484899201167e-23,
+      2.0501431318031701e-22
+     ],
+     "unc_im": [
+      0.0,
+      0.0,
+      0.0,
+      5.549816431206846e-23,
+      1.9439188921181074e-22
+     ],
+     "round_re": [
+      0.0,
+      0.0,
+      5e-34,
+      5e-34,
+      5e-32
+     ],
+     "round_im": [
+      0.0,
+      0.0,
+      0.0,
+      5e-33,
+      5e-33
+     ]
+    }
+   }
+  },
+  "e1e3dca2c30420d9f3c884d7a4910d4c": {
+   "name": "D128",
+   "stable_id": "e1e3dca2c30420d9f3c884d7a4910d4c",
+   "cell": "qqbar-two_loop_born-1",
+   "family": "top-line-dressed-gluon",
+   "package": "benchmarks/qqbar-topline-eight-bubble",
+   "unc_model": "published per-order delta",
+   "im": "published",
+   "charts": {
+    "exp|mu2=1GeV2": {
+     "re": [
+      0.0,
+      7.304469958395575e-24,
+      -7.939746788518361e-08,
+      1.3929140440511777e-06,
+      -1.4612307942825023e-05
+     ],
+     "im": [
+      0.0,
+      -2.7524699445645e-25,
+      1.586354272939986e-22,
+      2.8967588537478697e-07,
+      -5.5882177840871185e-06
+     ],
+     "unc_re": [
+      0.0,
+      1.1504377559720027e-23,
+      6.423845270151592e-21,
+      1.2634728357264998e-19,
+      1.209972098292613e-18
+     ],
+     "unc_im": [
+      0.0,
+      1.8994708012354335e-24,
+      6.990590447644307e-22,
+      2.429333251598956e-20,
+      1.800455609441191e-19
+     ],
+     "round_re": [
+      0.0,
+      5e-40,
+      5e-24,
+      5e-23,
+      5e-22
+     ],
+     "round_im": [
+      0.0,
+      5e-39,
+      5e-38,
+      5e-24,
+      5e-23
+     ]
+    },
+    "exp|mu=mt": {
+     "re": [
+      0.0,
+      1.2895079625657904e-22,
+      -7.93974678851822e-08,
+      -2.442694283749905e-07,
+      -2.769726368335706e-06
+     ],
+     "im": [
+      0.0,
+      -8.822941437049313e-25,
+      1.4670112214215353e-22,
+      2.8967588537479015e-07,
+      3.8492700916798844e-07
+     ],
+     "unc_re": [
+      0.0,
+      1.3360136233608033e-22,
+      7.919892470643665e-21,
+      2.6990572877609485e-19,
+      5.242351339756942e-18
+     ],
+     "unc_im": [
+      0.0,
+      7.111192667954102e-24,
+      7.919594211888049e-22,
+      3.948114141902988e-20,
+      8.342717933454071e-19
+     ],
+     "round_re": [
+      0.0,
+      5e-39,
+      5e-23,
+      5e-23,
+      5e-22
+     ],
+     "round_im": [
+      0.0,
+      5e-41,
+      5e-39,
+      5e-24,
+      5e-24
+     ]
+    }
+   }
+  },
+  "3f8ba536985535b540cbd9b7e5851cf0": {
+   "name": "D130",
+   "stable_id": "3f8ba536985535b540cbd9b7e5851cf0",
+   "cell": "qqbar-two_loop_born-1",
+   "family": "top-line-dressed-gluon",
+   "package": "benchmarks/qqbar-topline-eight-bubble",
+   "unc_model": "published per-order delta",
+   "im": "published",
+   "charts": {
+    "exp|mu2=1GeV2": {
+     "re": [
+      0.0,
+      9.401448929136171e-24,
+      -8.675493338001006e-08,
+      1.5327555507657778e-06,
+      -1.629378995220631e-05
+     ],
+     "im": [
+      0.0,
+      -3.0071101289855736e-25,
+      1.4422371447851071e-22,
+      3.416095101050347e-07,
+      -6.463747592873091e-06
+     ],
+     "unc_re": [
+      0.0,
+      1.3675611058684357e-23,
+      6.981704143051535e-21,
+      1.3327220496711897e-19,
+      1.2616409250133998e-18
+     ],
+     "unc_im": [
+      0.0,
+      3.0837431103261607e-24,
+      6.570307485171702e-22,
+      2.634393448915293e-20,
+      2.1039324432755083e-19
+     ],
+     "round_re": [
+      0.0,
+      5e-40,
+      5e-24,
+      5e-23,
+      5e-21
+     ],
+     "round_im": [
+      0.0,
+      5e-42,
+      5e-39,
+      5e-23,
+      5e-22
+     ]
+    },
+    "exp|mu=mt": {
+     "re": [
+      0.0,
+      1.418265636334878e-22,
+      -8.675493338000849e-08,
+      -2.561395722698864e-07,
+      -3.1318174340709815e-06
+     ],
+     "im": [
+      0.0,
+      -9.52176246238391e-25,
+      1.3130638620528045e-22,
+      3.416095101050376e-07,
+      5.802735688135491e-07
+     ],
+     "unc_re": [
+      0.0,
+      1.516483593906955e-22,
+      8.686202278980802e-21,
+      2.8992037749102746e-19,
+      5.564382528175436e-18
+     ],
+     "unc_im": [
+      0.0,
+      6.2089717456911515e-24,
+      7.528390883891765e-22,
+      4.076902649140126e-20,
+      8.989364037041148e-19
+     ],
+     "round_re": [
+      0.0,
+      5e-38,
+      5e-24,
+      5e-23,
+      5e-23
+     ],
+     "round_im": [
+      0.0,
+      5e-40,
+      5e-39,
+      5e-23,
+      5e-23
+     ]
+    }
+   }
+  },
+  "161c8e6c6008e05bc85b554c3924e05a": {
+   "name": "D131",
+   "stable_id": "161c8e6c6008e05bc85b554c3924e05a",
+   "cell": "qqbar-two_loop_born-1",
+   "family": "top-line-dressed-gluon",
+   "package": "benchmarks/qqbar-topline-eight-bubble",
+   "unc_model": "published per-order delta",
+   "im": "published",
+   "charts": {
+    "exp|mu2=1GeV2": {
+     "re": [
+      0.0,
+      -1.1779789074369155e-23,
+      1.0108814262152009e-08,
+      2.672801528907752e-07,
+      -4.383316194841666e-06
+     ],
+     "im": [
+      0.0,
+      1.4216239866792937e-24,
+      -7.373540021397595e-08,
+      1.0396741499529342e-06,
+      -7.006913296154427e-06
+     ],
+     "unc_re": [
+      0.0,
+      1.2482983690521148e-23,
+      5.14484978912815e-23,
+      3.104180377907342e-18,
+      6.660998288157758e-17
+     ],
+     "unc_im": [
+      0.0,
+      1.521485554945597e-24,
+      5.42447160138305e-23,
+      4.1359735117982484e-18,
+      3.6852293455040825e-17
+     ],
+     "round_re": [
+      0.0,
+      5e-40,
+      5e-25,
+      5e-23,
+      5e-22
+     ],
+     "round_im": [
+      0.0,
+      5e-41,
+      5e-24,
+      5e-23,
+      5e-22
+     ]
+    },
+    "exp|mu=mt": {
+     "re": [
+      0.0,
+      -5.573888629677748e-23,
+      1.0108814262151312e-08,
+      4.7572488137700007e-07,
+      3.2771016650309857e-06
+     ],
+     "im": [
+      0.0,
+      1.804729961967207e-24,
+      -7.373540021397591e-08,
+      -4.807569390790421e-07,
+      -1.2444498041163452e-06
+     ],
+     "unc_re": [
+      0.0,
+      6.088065050343302e-23,
+      8.078311167498076e-22,
+      3.1113247484757436e-18,
+      1.3066534109852504e-16
+     ],
+     "unc_im": [
+      0.0,
+      2.9548363075966173e-24,
+      1.0039581104126817e-22,
+      4.137517076107359e-18,
+      1.2215074655655543e-16
+     ],
+     "round_re": [
+      0.0,
+      5e-39,
+      5e-25,
+      5e-24,
+      5e-23
+     ],
+     "round_im": [
+      0.0,
+      5e-40,
+      5e-24,
+      5e-23,
+      5e-23
+     ]
+    }
+   }
+  },
+  "b50f3a92d5ec52c3d8c8490254d4aa32": {
+   "name": "D132",
+   "stable_id": "b50f3a92d5ec52c3d8c8490254d4aa32",
+   "cell": "qqbar-two_loop_born-1",
+   "family": "top-line-dressed-gluon",
+   "package": "benchmarks/qqbar-topline-eight-bubble",
+   "unc_model": "published per-order delta",
+   "im": "published",
+   "charts": {
+    "exp|mu2=1GeV2": {
+     "re": [
+      0.0,
+      -1.5845917825014679e-23,
+      1.104556015731008e-08,
+      2.962998330331172e-07,
+      -4.6801161987372736e-06
+     ],
+     "im": [
+      0.0,
+      8.612574092479102e-25,
+      -8.056818313856562e-08,
+      1.107238813288203e-06,
+      -7.337932907948028e-06
+     ],
+     "unc_re": [
+      0.0,
+      1.7382976676440157e-23,
+      7.55859093836849e-23,
+      3.4459125015024433e-18,
+      9.081217045335663e-17
+     ],
+     "unc_im": [
+      0.0,
+      1.1208908614043954e-24,
+      2.849295749274924e-23,
+      7.162538367680857e-18,
+      7.442050144355086e-17
+     ],
+     "round_re": [
+      0.0,
+      5e-40,
+      5e-24,
+      5e-23,
+      5e-23
+     ],
+     "round_im": [
+      0.0,
+      5e-41,
+      5e-24,
+      5e-22,
+      5e-22
+     ]
+    },
+    "exp|mu=mt": {
+     "re": [
+      0.0,
+      -7.877153695443043e-23,
+      1.1045560157309105e-08,
+      5.240603525422177e-07,
+      3.7778370145984435e-06
+     ],
+     "im": [
+      0.0,
+      -1.9737359492931945e-25,
+      -8.056818313856562e-08,
+      -5.540849209725962e-07,
+      -1.6348895091526967e-06
+     ],
+     "unc_re": [
+      0.0,
+      9.11606046475184e-23,
+      1.1946754856313267e-21,
+      3.4563948420435576e-18,
+      1.6193564120032794e-16
+     ],
+     "unc_im": [
+      0.0,
+      3.620015370036398e-24,
+      7.737193016767988e-23,
+      7.163541289901638e-18,
+      2.2212134410389997e-16
+     ],
+     "round_re": [
+      0.0,
+      5e-39,
+      5e-25,
+      5e-23,
+      5e-23
+     ],
+     "round_im": [
+      0.0,
+      5e-42,
+      5e-24,
+      5e-23,
+      5e-23
+     ]
+    }
+   }
+  },
+  "ff3ff5e96c91ce73289846f6cf22159a": {
+   "name": "D144",
+   "stable_id": "ff3ff5e96c91ce73289846f6cf22159a",
+   "cell": "qqbar-two_loop_born-1",
+   "family": "top-line-dressed-gluon",
+   "package": "benchmarks/qqbar-topline-eight-bubble",
+   "unc_model": "published per-order delta",
+   "im": "published",
+   "charts": {
+    "exp|mu2=1GeV2": {
+     "re": [
+      0.0,
+      1.2134313628850415e-24,
+      -1.0646954043173354e-07,
+      1.9873641588334957e-06,
+      -1.771657953290284e-05
+     ],
+     "im": [
+      0.0,
+      2.8791359048369834e-25,
+      2.7507496460159093e-24,
+      -4.644196548027722e-07,
+      8.449259620343488e-06
+     ],
+     "unc_re": [
+      0.0,
+      6.351207999702965e-24,
+      1.9572688628546484e-22,
+      2.9044943524728147e-21,
+      4.614043513944418e-20
+     ],
+     "unc_im": [
+      0.0,
+      6.885351918367817e-25,
+      1.8360590184202587e-23,
+      5.50168335266986e-22,
+      7.96401539138616e-21
+     ],
+     "round_re": [
+      0.0,
+      5e-41,
+      5e-24,
+      5e-23,
+      5e-21
+     ],
+     "round_im": [
+      0.0,
+      5e-42,
+      5e-41,
+      5e-23,
+      5e-22
+     ]
+    },
+    "exp|mu=mt": {
+     "re": [
+      0.0,
+      1.0985409862982546e-23,
+      -1.0646954043173341e-07,
+      -2.0804806972414686e-07,
+      6.282554530465008e-07
+     ],
+     "im": [
+      0.0,
+      1.5316199450415626e-24,
+      2.1510228450774012e-23,
+      -4.64419654802772e-07,
+      -1.1271186114219709e-06
+     ],
+     "unc_re": [
+      0.0,
+      4.6741127090020745e-23,
+      7.431114303814148e-22,
+      1.1152852436689537e-20,
+      1.716772313327518e-19
+     ],
+     "unc_im": [
+      0.0,
+      3.5442478482099726e-24,
+      6.200078816602993e-23,
+      1.277513379109084e-21,
+      2.5261226849026286e-20
+     ],
+     "round_re": [
+      0.0,
+      5e-40,
+      5e-24,
+      5e-24,
+      5e-23
+     ],
+     "round_im": [
+      0.0,
+      5e-41,
+      5e-40,
+      5e-22,
+      5e-23
+     ]
+    }
+   }
+  },
+  "77b16d954add33751750ce26f7ac97a8": {
+   "name": "D151",
+   "stable_id": "77b16d954add33751750ce26f7ac97a8",
+   "cell": "qqbar-two_loop_born-1",
+   "family": "top-line-dressed-gluon",
+   "package": "benchmarks/qqbar-topline-eight-bubble",
+   "unc_model": "published per-order delta",
+   "im": "published",
+   "charts": {
+    "exp|mu2=1GeV2": {
+     "re": [
+      0.0,
+      1.1944206789201932e-24,
+      -4.742502178637358e-23,
+      -4.5444379537082394e-08,
+      6.54601352759914e-07
+     ],
+     "im": [
+      0.0,
+      7.273822436730832e-26,
+      -9.301166678835821e-23,
+      2.865651923433237e-08,
+      -6.574598497523025e-07
+     ],
+     "unc_re": [
+      0.0,
+      1.5433789910894675e-24,
+      2.2572827004812805e-22,
+      1.0988833876285636e-20,
+      2.1271789938557712e-19
+     ],
+     "unc_im": [
+      0.0,
+      4.202394825367895e-25,
+      4.254492235335872e-22,
+      9.592069392677479e-21,
+      4.991350186036566e-20
+     ],
+     "round_re": [
+      0.0,
+      5e-41,
+      5e-39,
+      5e-25,
+      5e-22
+     ],
+     "round_im": [
+      0.0,
+      5e-42,
+      5e-39,
+      5e-24,
+      5e-23
+     ]
+    },
+    "exp|mu=mt": {
+     "re": [
+      0.0,
+      1.2550644178275931e-23,
+      9.429858983104515e-23,
+      -4.544437953708231e-08,
+      -2.8246615171472214e-07
+     ],
+     "im": [
+      0.0,
+      -9.012808396765007e-26,
+      -9.31909570823929e-23,
+      2.8656519234330456e-08,
+      -6.65596495651215e-08
+     ],
+     "unc_re": [
+      0.0,
+      1.6864899708397294e-23,
+      4.1551851427982473e-22,
+      1.7057241525752067e-20,
+      4.951495766377928e-19
+     ],
+     "unc_im": [
+      0.0,
+      8.187587643485902e-25,
+      4.382233554183667e-22,
+      1.848245499672732e-20,
+      3.3891058922228624e-19
+     ],
+     "round_re": [
+      0.0,
+      5e-40,
+      5e-39,
+      5e-24,
+      5e-24
+     ],
+     "round_im": [
+      0.0,
+      5e-42,
+      5e-38,
+      5e-25,
+      5e-23
+     ]
+    }
+   }
+  },
+  "0274f0565d6a30a1086e011c1f3dfb0c": {
+   "name": "D156",
+   "stable_id": "0274f0565d6a30a1086e011c1f3dfb0c",
+   "cell": "qqbar-two_loop_born-1",
+   "family": "top-line-dressed-gluon",
+   "package": "benchmarks/qqbar-topline-eight-bubble",
+   "unc_model": "published per-order delta",
+   "im": "published",
+   "charts": {
+    "exp|mu2=1GeV2": {
+     "re": [
+      0.0,
+      1.4757643154643361e-24,
+      -9.119260614031137e-08,
+      1.7196010452466315e-06,
+      -1.5453879164594284e-05
+     ],
+     "im": [
+      0.0,
+      1.884279459174762e-25,
+      -1.845465650472865e-26,
+      -4.087770547926223e-07,
+      7.550204134849952e-06
+     ],
+     "unc_re": [
+      0.0,
+      5.710755456466707e-24,
+      1.7305120838275128e-22,
+      2.4551802535963836e-21,
+      3.9989805927419835e-20
+     ],
+     "unc_im": [
+      0.0,
+      5.353640968674483e-25,
+      1.4067680706286266e-23,
+      4.041347480537705e-22,
+      8.927630436300654e-21
+     ],
+     "round_re": [
+      0.0,
+      5e-41,
+      5e-24,
+      5e-23,
+      5e-22
+     ],
+     "round_im": [
+      0.0,
+      5e-41,
+      5e-42,
+      5e-23,
+      5e-22
+     ]
+    },
+    "exp|mu=mt": {
+     "re": [
+      0.0,
+      6.391365621573995e-24,
+      -9.119260614031129e-08,
+      -1.6079931961498523e-07,
+      6.174420624506333e-07
+     ],
+     "im": [
+      0.0,
+      1.0915956557749728e-24,
+      1.3178650621693785e-23,
+      -4.0877705479262214e-07,
+      -8.788182992322202e-07
+     ],
+     "unc_re": [
+      0.0,
+      4.233068965953096e-23,
+      6.683608324196291e-22,
+      9.832648203039905e-21,
+      1.4912792010408535e-19
+     ],
+     "unc_im": [
+      0.0,
+      2.7777833109168115e-24,
+      4.822639081515262e-23,
+      9.669354218401133e-22,
+      2.1853106321469323e-20
+     ],
+     "round_re": [
+      0.0,
+      5e-40,
+      5e-24,
+      5e-24,
+      5e-23
+     ],
+     "round_im": [
+      0.0,
+      5e-41,
+      5e-40,
+      5e-24,
+      5e-23
+     ]
+    }
+   }
+  },
+  "230232a849c523e30fe372716f8bf2de": {
+   "name": "D160",
+   "stable_id": "230232a849c523e30fe372716f8bf2de",
+   "cell": "qqbar-two_loop_born-1",
+   "family": "top-line-dressed-gluon",
+   "package": "benchmarks/qqbar-topline-eight-bubble",
+   "unc_model": "published per-order delta",
+   "im": "published",
+   "charts": {
+    "exp|mu2=1GeV2": {
+     "re": [
+      0.0,
+      8.846641269915031e-25,
+      -4.6873568044671566e-23,
+      -3.7613130376589276e-08,
+      5.511599386700761e-07
+     ],
+     "im": [
+      0.0,
+      8.801699734220506e-26,
+      -8.067218490968556e-23,
+      2.3325676317527104e-08,
+      -5.421982919834107e-07
+     ],
+     "unc_re": [
+      0.0,
+      1.1426583951146898e-24,
+      2.1100596164607662e-22,
+      9.45447425645314e-21,
+      1.7382802526417406e-19
+     ],
+     "unc_im": [
+      0.0,
+      3.412657137255073e-25,
+      3.7022132087659106e-22,
+      8.182820819979418e-21,
+      5.145271771349665e-20
+     ],
+     "round_re": [
+      0.0,
+      5e-41,
+      5e-40,
+      5e-25,
+      5e-23
+     ],
+     "round_im": [
+      0.0,
+      5e-42,
+      5e-39,
+      5e-25,
+      5e-23
+     ]
+    },
+    "exp|mu=mt": {
+     "re": [
+      0.0,
+      1.0094013561931879e-23,
+      6.617444900424221e-23,
+      -3.76131303765894e-08,
+      -2.2442645015297126e-07
+     ],
+     "im": [
+      0.0,
+      -8.410307851178509e-26,
+      -8.063183221713593e-23,
+      2.3325676317525457e-08,
+      -6.122058869643854e-08
+     ],
+     "unc_re": [
+      0.0,
+      1.4047615560874373e-23,
+      3.6761842124198252e-22,
+      1.496286648068078e-20,
+      4.200228399211708e-19
+     ],
+     "unc_im": [
+      0.0,
+      9.61210301453639e-25,
+      3.8364991162438702e-22,
+      1.5933303605982813e-20,
+      2.9961532086578176e-19
+     ],
+     "round_re": [
+      0.0,
+      5e-40,
+      5e-39,
+      5e-23,
+      5e-24
+     ],
+     "round_im": [
+      0.0,
+      5e-42,
+      5e-39,
+      5e-25,
+      5e-24
+     ]
+    }
+   }
+  },
+  "8610e30e182b55f8ed8f05a5162604ab": {
+   "name": "D113",
+   "stable_id": "8610e30e182b55f8ed8f05a5162604ab",
+   "cell": "qqbar-two_loop_born-1",
+   "family": "light-bubble-boxes",
+   "package": "benchmarks/qqbar-crossline-dressed-boxes8",
+   "unc_model": "published allowance (estimate, not a bound)",
+   "im": "published",
+   "charts": {
+    "exp|mu2=1GeV2": {
+     "re": [
+      0.0,
+      1.4459155563323641e-08,
+      -3.2929743585269036e-07,
+      3.769472145294262e-06,
+      -2.9215293614795563e-05
+     ],
+     "im": [
+      0.0,
+      -1.1665544360921448e-22,
+      1.2951726513402316e-08,
+      -2.646760794939859e-07,
+      2.9210142137936837e-06
+     ],
+     "unc_re": [
+      0.0,
+      4.0107463852966064e-19,
+      1.0081275848045e-14,
+      9.456787223216602e-14,
+      3.4758821942066083e-13
+     ],
+     "unc_im": [
+      0.0,
+      3.049813855785698e-19,
+      3.2822101149386658e-15,
+      4.036858845754081e-14,
+      5.102900652730689e-13
+     ],
+     "round_re": [
+      0.0,
+      5e-25,
+      5e-24,
+      5e-22,
+      5e-22
+     ],
+     "round_im": [
+      0.0,
+      5e-39,
+      5e-25,
+      5e-23,
+      5e-23
+     ]
+    },
+    "exp|mu=mt": {
+     "re": [
+      0.0,
+      1.4459155563323641e-08,
+      -3.114824868031215e-08,
+      5.3259694551272855e-08,
+      -3.668744609173866e-07
+     ],
+     "im": [
+      0.0,
+      -1.1665544360921448e-22,
+      1.295172651339991e-08,
+      2.3897747696257993e-09,
+      2.1682971914824657e-07
+     ],
+     "unc_re": [
+      0.0,
+      4.0107463852966064e-19,
+      1.0089546045910246e-14,
+      3.0253002209436663e-13,
+      4.4413936941842664e-12
+     ],
+     "unc_im": [
+      0.0,
+      3.049813855785698e-19,
+      3.2884988606274946e-15,
+      1.08112915974859e-13,
+      2.0409187363636847e-12
+     ],
+     "round_re": [
+      0.0,
+      5e-25,
+      5e-24,
+      5e-25,
+      5e-23
+     ],
+     "round_im": [
+      0.0,
+      5e-39,
+      5e-24,
+      5e-26,
+      5e-24
+     ]
+    }
+   }
+  },
+  "251e2bf9346589b29b707169096d6701": {
+   "name": "D114",
+   "stable_id": "251e2bf9346589b29b707169096d6701",
+   "cell": "qqbar-two_loop_born-1",
+   "family": "light-bubble-boxes",
+   "package": "benchmarks/qqbar-crossline-dressed-boxes8",
+   "unc_model": "published allowance (estimate, not a bound)",
+   "im": "published",
+   "charts": {
+    "exp|mu2=1GeV2": {
+     "re": [
+      0.0,
+      5.06070444716162e-08,
+      -1.220744501302875e-06,
+      1.4753855358029385e-05,
+      -0.00011931173640125003
+     ],
+     "im": [
+      0.0,
+      -1.7821146752670226e-22,
+      2.5813922709735594e-08,
+      -7.789212368883947e-07,
+      1.1577593350168997e-05
+     ],
+     "unc_re": [
+      0.0,
+      1.2703023581165486e-19,
+      7.905410677297105e-17,
+      5.122001443973355e-15,
+      1.3829468966112364e-13
+     ],
+     "unc_im": [
+      0.0,
+      1.7066753725789513e-20,
+      8.252108166727246e-16,
+      3.508422965490387e-14,
+      7.144752064351508e-13
+     ],
+     "round_re": [
+      0.0,
+      5e-23,
+      5e-22,
+      5e-22,
+      5e-21
+     ],
+     "round_im": [
+      0.0,
+      5e-39,
+      5e-25,
+      5e-23,
+      5e-22
+     ]
+    },
+    "exp|mu=mt": {
+     "re": [
+      0.0,
+      5.06070444716162e-08,
+      -1.772223461998925e-07,
+      3.4074950784673065e-07,
+      -6.600886394512176e-07
+     ],
+     "im": [
+      0.0,
+      -1.7821146752670226e-22,
+      2.5813922709731918e-08,
+      -2.466356521644837e-07,
+      1.0040521938049726e-06
+     ],
+     "unc_re": [
+      0.0,
+      1.2703023581165486e-19,
+      8.167348253026835e-17,
+      6.779110667851204e-15,
+      2.609029207894119e-13
+     ],
+     "unc_im": [
+      0.0,
+      1.7066753725789513e-20,
+      8.255627347863884e-16,
+      5.21037848570633e-14,
+      1.6133753860903628e-12
+     ],
+     "round_re": [
+      0.0,
+      5e-23,
+      5e-23,
+      5e-24,
+      5e-23
+     ],
+     "round_im": [
+      0.0,
+      5e-39,
+      5e-25,
+      5e-23,
+      5e-23
+     ]
+    }
+   }
+  },
+  "989c7a7e6b33f3c889b86f241d3dee13": {
+   "name": "D115",
+   "stable_id": "989c7a7e6b33f3c889b86f241d3dee13",
+   "cell": "qqbar-two_loop_born-1",
+   "family": "light-bubble-boxes",
+   "package": "benchmarks/qqbar-crossline-dressed-boxes8",
+   "unc_model": "published allowance (estimate, not a bound)",
+   "im": "published",
+   "charts": {
+    "exp|mu2=1GeV2": {
+     "re": [
+      0.0,
+      1.2651761118678065e-08,
+      -3.7384206334271746e-07,
+      6.256809218957992e-06,
+      -6.92005269181135e-05
+     ],
+     "im": [
+      0.0,
+      -1.0952041628987935e-18,
+      -2.663455926581006e-07,
+      5.529523757367938e-06,
+      -5.4414950880125965e-05
+     ],
+     "unc_re": [
+      0.0,
+      3.934109462944993e-18,
+      1.0002559008733034e-14,
+      1.134557098666434e-13,
+      1.1259735908570967e-12
+     ],
+     "unc_im": [
+      0.0,
+      3.1617356348369164e-18,
+      1.2234961398101608e-13,
+      9.253197199588804e-13,
+      6.223212895972788e-12
+     ],
+     "round_re": [
+      0.0,
+      5e-25,
+      5e-24,
+      5e-22,
+      5e-20
+     ],
+     "round_im": [
+      0.0,
+      5e-35,
+      5e-23,
+      5e-22,
+      5e-22
+     ]
+    },
+    "exp|mu=mt": {
+     "re": [
+      0.0,
+      1.2651761118678065e-08,
+      -1.1296152455101155e-07,
+      1.2378406696719037e-06,
+      -1.1739385963131732e-06
+     ],
+     "im": [
+      0.0,
+      -1.0952041628987935e-18,
+      -2.663455926806838e-07,
+      3.7451857764491976e-08,
+      2.9808371178073513e-06
+     ],
+     "unc_re": [
+      0.0,
+      3.934109462944993e-18,
+      1.0083680726629165e-14,
+      3.2054581358052784e-13,
+      5.597675966029804e-12
+     ],
+     "unc_im": [
+      0.0,
+      3.1617356348369164e-18,
+      1.2241480927582095e-13,
+      3.4488527687300656e-12,
+      5.1318832912079065e-11
+     ],
+     "round_re": [
+      0.0,
+      5e-25,
+      5e-24,
+      5e-23,
+      5e-23
+     ],
+     "round_im": [
+      0.0,
+      5e-35,
+      5e-23,
+      5e-25,
+      5e-23
+     ]
+    }
+   }
+  },
+  "961b5651e6daebd678e330b99b75dbf5": {
+   "name": "D116",
+   "stable_id": "961b5651e6daebd678e330b99b75dbf5",
+   "cell": "qqbar-two_loop_born-1",
+   "family": "light-bubble-boxes",
+   "package": "benchmarks/qqbar-crossline-dressed-boxes8",
+   "unc_model": "published allowance (estimate, not a bound)",
+   "im": "published",
+   "charts": {
+    "exp|mu2=1GeV2": {
+     "re": [
+      0.0,
+      3.614788890922011e-09,
+      -8.839762754503089e-08,
+      1.3428449172525978e-06,
+      -1.4527549203089383e-05
+     ],
+     "im": [
+      0.0,
+      -2.562107735801197e-19,
+      -6.494610080070748e-08,
+      1.3895075945426921e-06,
+      -1.4165929196265249e-05
+     ],
+     "unc_re": [
+      0.0,
+      6.829250815009213e-19,
+      1.8008430752820295e-14,
+      1.70110722021567e-13,
+      6.965100183254182e-13
+     ],
+     "unc_im": [
+      0.0,
+      1.022936931274878e-18,
+      6.778696645757238e-14,
+      5.259087210453808e-13,
+      3.5393382474132983e-12
+     ],
+     "round_re": [
+      0.0,
+      5e-25,
+      5e-24,
+      5e-23,
+      5e-22
+     ],
+     "round_im": [
+      0.0,
+      5e-35,
+      5e-24,
+      5e-23,
+      5e-22
+     ]
+    },
+    "exp|mu=mt": {
+     "re": [
+      0.0,
+      3.614788890922011e-09,
+      -1.3860330750057825e-08,
+      2.8856041861554474e-07,
+      -3.487140185553533e-07
+     ],
+     "im": [
+      0.0,
+      -2.562107735801197e-19,
+      -6.494610080599057e-08,
+      5.031271004676439e-08,
+      6.786878221012547e-07
+     ],
+     "unc_re": [
+      0.0,
+      6.829250815009213e-19,
+      1.8022512734099034e-14,
+      5.415914930331196e-13,
+      8.033695339345813e-12
+     ],
+     "unc_im": [
+      0.0,
+      1.022936931274878e-18,
+      6.780805951610214e-14,
+      1.923900000744142e-12,
+      2.8796237346773308e-11
+     ],
+     "round_re": [
+      0.0,
+      5e-25,
+      5e-25,
+      5e-24,
+      5e-23
+     ],
+     "round_im": [
+      0.0,
+      5e-35,
+      5e-24,
+      5e-24,
+      5e-23
+     ]
+    }
+   }
+  },
+  "24f674765cfae34027514723ac2c0d93": {
+   "name": "D119",
+   "stable_id": "24f674765cfae34027514723ac2c0d93",
+   "cell": "qqbar-two_loop_born-1",
+   "family": "light-bubble-boxes",
+   "package": "benchmarks/qqbar-crossline-dressed-boxes8",
+   "unc_model": "published allowance (estimate, not a bound)",
+   "im": "published",
+   "charts": {
+    "exp|mu2=1GeV2": {
+     "re": [
+      0.0,
+      4.6315189599650753e-08,
+      -1.07350398063958e-06,
+      1.2477706641119738e-05,
+      -9.783200247955319e-05
+     ],
+     "im": [
+      0.0,
+      -7.959200785702945e-22,
+      3.966273712384579e-08,
+      -8.69860039657745e-07,
+      1.0182729787719144e-05
+     ],
+     "unc_re": [
+      0.0,
+      2.9627720812584124e-19,
+      3.0271450490929733e-16,
+      7.30329040716224e-15,
+      1.603038971736856e-13
+     ],
+     "unc_im": [
+      0.0,
+      2.775284831498468e-19,
+      1.1441571759715857e-15,
+      4.0733020067950995e-14,
+      8.176881765493788e-13
+     ],
+     "round_re": [
+      0.0,
+      5e-25,
+      5e-21,
+      5e-22,
+      5e-21
+     ],
+     "round_im": [
+      0.0,
+      5e-38,
+      5e-24,
+      5e-22,
+      5e-22
+     ]
+    },
+    "exp|mu=mt": {
+     "re": [
+      0.0,
+      4.6315189599650753e-08,
+      -1.1848028839179432e-07,
+      1.882911431833421e-07,
+      -1.0837013347915687e-06
+     ],
+     "im": [
+      0.0,
+      -7.959200785702945e-22,
+      3.9662737123829376e-08,
+      -5.201056133138796e-08,
+      6.781992790292695e-07
+     ],
+     "unc_re": [
+      0.0,
+      2.9627720812584124e-19,
+      3.0882376961660065e-16,
+      1.3608279611966954e-14,
+      3.7568673035093613e-13
+     ],
+     "unc_im": [
+      0.0,
+      2.775284831498468e-19,
+      1.1498798401552532e-15,
+      6.438465272056857e-14,
+      1.901253702473522e-12
+     ],
+     "round_re": [
+      0.0,
+      5e-25,
+      5e-24,
+      5e-23,
+      5e-23
+     ],
+     "round_im": [
+      0.0,
+      5e-38,
+      5e-25,
+      5e-24,
+      5e-23
+     ]
+    }
+   }
+  },
+  "be40f0e0a8ccd56a9ed0163aa0c4b611": {
+   "name": "D120",
+   "stable_id": "be40f0e0a8ccd56a9ed0163aa0c4b611",
+   "cell": "qqbar-two_loop_born-1",
+   "family": "light-bubble-boxes",
+   "package": "benchmarks/qqbar-crossline-dressed-boxes8",
+   "unc_model": "published allowance (estimate, not a bound)",
+   "im": "published",
+   "charts": {
+    "exp|mu2=1GeV2": {
+     "re": [
+      0.0,
+      1.3232911314184399e-08,
+      -3.1083679634672936e-07,
+      3.666672585051172e-06,
+      -2.914085943183708e-05
+     ],
+     "im": [
+      0.0,
+      2.06565380745881e-23,
+      7.955230966523435e-09,
+      -1.922512851779665e-07,
+      2.4903109535110094e-06
+     ],
+     "unc_re": [
+      0.0,
+      5.175485274830394e-20,
+      2.0429479484980745e-17,
+      1.5921341542611215e-15,
+      4.2171018085040043e-14
+     ],
+     "unc_im": [
+      0.0,
+      1.0092967746726669e-20,
+      2.626602713314441e-16,
+      1.0864901667109544e-14,
+      2.160510580280569e-13
+     ],
+     "round_re": [
+      0.0,
+      5e-25,
+      5e-24,
+      5e-22,
+      5e-21
+     ],
+     "round_im": [
+      0.0,
+      5e-38,
+      5e-25,
+      5e-23,
+      5e-23
+     ]
+    },
+    "exp|mu=mt": {
+     "re": [
+      0.0,
+      1.3232911314184399e-08,
+      -3.797288427596502e-08,
+      7.042789772975327e-08,
+      -2.7938659253254813e-07
+     ],
+     "im": [
+      0.0,
+      2.06565380745881e-23,
+      7.955230966523862e-09,
+      -2.8213652686214265e-08,
+      2.173067750738597e-07
+     ],
+     "unc_re": [
+      0.0,
+      5.175485274830394e-20,
+      2.1496669557841817e-17,
+      2.024394779843331e-15,
+      7.941979334273546e-14
+     ],
+     "unc_im": [
+      0.0,
+      1.0092967746726669e-20,
+      2.628683893032485e-16,
+      1.6283127590394574e-14,
+      4.959411793473946e-13
+     ],
+     "round_re": [
+      0.0,
+      5e-25,
+      5e-24,
+      5e-24,
+      5e-24
+     ],
+     "round_im": [
+      0.0,
+      5e-38,
+      5e-25,
+      5e-25,
+      5e-23
+     ]
+    }
+   }
+  },
+  "d4b1d06260d1755039d2ee72b389b7bb": {
+   "name": "D121",
+   "stable_id": "d4b1d06260d1755039d2ee72b389b7bb",
+   "cell": "qqbar-two_loop_born-1",
+   "family": "light-bubble-boxes",
+   "package": "benchmarks/qqbar-crossline-dressed-boxes8",
+   "unc_model": "published allowance (estimate, not a bound)",
+   "im": "published",
+   "charts": {
+    "exp|mu2=1GeV2": {
+     "re": [
+      0.0,
+      3.3082278286259106e-09,
+      -8.869981213866637e-08,
+      1.424006854683285e-06,
+      -1.570165147488493e-05
+     ],
+     "im": [
+      0.0,
+      -6.875101321476833e-20,
+      -6.723437194533248e-08,
+      1.424212648961894e-06,
+      -1.4371037767161182e-05
+     ],
+     "unc_re": [
+      0.0,
+      3.483970772966734e-19,
+      1.4183571810528903e-14,
+      6.375187904255608e-14,
+      1.381895028781007e-13
+     ],
+     "unc_im": [
+      0.0,
+      1.3993779932992741e-18,
+      2.894965289710024e-14,
+      2.518179279615645e-13,
+      1.78524799080938e-12
+     ],
+     "round_re": [
+      0.0,
+      5e-26,
+      5e-24,
+      5e-22,
+      5e-21
+     ],
+     "round_im": [
+      0.0,
+      5e-36,
+      5e-24,
+      5e-22,
+      5e-22
+     ]
+    },
+    "exp|mu=mt": {
+     "re": [
+      0.0,
+      3.3082278286259106e-09,
+      -2.048383411932957e-08,
+      2.9831817799077194e-07,
+      -3.6145053616682397e-07
+     ],
+     "im": [
+      0.0,
+      -6.875101321476833e-20,
+      -6.723437194675014e-08,
+      3.783339202901281e-08,
+      7.027276689472238e-07
+     ],
+     "unc_re": [
+      0.0,
+      3.483970772966734e-19,
+      1.419075579198303e-14,
+      3.562925697558631e-13,
+      4.4686135519270226e-12
+     ],
+     "unc_im": [
+      0.0,
+      1.3993779932992741e-18,
+      2.89785082067635e-14,
+      8.490600722855692e-13,
+      1.3134331036742387e-11
+     ],
+     "round_re": [
+      0.0,
+      5e-26,
+      5e-24,
+      5e-24,
+      5e-24
+     ],
+     "round_im": [
+      0.0,
+      5e-36,
+      5e-24,
+      5e-24,
+      5e-23
+     ]
+    }
+   }
+  },
+  "0de6c018fc47d6ae389c2dc6a7a33e45": {
+   "name": "D122",
+   "stable_id": "0de6c018fc47d6ae389c2dc6a7a33e45",
+   "cell": "qqbar-two_loop_born-1",
+   "family": "light-bubble-boxes",
+   "package": "benchmarks/qqbar-crossline-dressed-boxes8",
+   "unc_model": "published allowance (estimate, not a bound)",
+   "im": "published",
+   "charts": {
+    "exp|mu2=1GeV2": {
+     "re": [
+      0.0,
+      1.1578797400358451e-08,
+      -2.9659257022056393e-07,
+      4.5942314021545685e-06,
+      -4.9802704212443216e-05
+     ],
+     "im": [
+      0.0,
+      -4.101546173465847e-19,
+      -2.1168144429880297e-07,
+      4.515325417602226e-06,
+      -4.5888881135837666e-05
+     ],
+     "unc_re": [
+      0.0,
+      1.6421292458434492e-18,
+      5.791494957674602e-15,
+      7.796100678130339e-14,
+      8.476050876549413e-13
+     ],
+     "unc_im": [
+      0.0,
+      3.264745843874049e-18,
+      1.3148612328818198e-14,
+      2.5886966856243917e-13,
+      2.5146368448413976e-12
+     ],
+     "round_re": [
+      0.0,
+      5e-25,
+      5e-24,
+      5e-23,
+      5e-22
+     ],
+     "round_im": [
+      0.0,
+      5e-35,
+      5e-24,
+      5e-22,
+      5e-22
+     ]
+    },
+    "exp|mu=mt": {
+     "re": [
+      0.0,
+      1.1578797400358451e-08,
+      -5.783664714942583e-08,
+      9.400490190198015e-07,
+      -1.2036924882379814e-06
+     ],
+     "im": [
+      0.0,
+      -4.101546173465847e-19,
+      -2.116814443072604e-07,
+      1.5043354808584312e-07,
+      2.2153195928471237e-06
+     ],
+     "unc_re": [
+      0.0,
+      1.6421292458434492e-18,
+      5.8253558216604706e-15,
+      1.9773130049565544e-13,
+      3.688806346855964e-12
+     ],
+     "unc_im": [
+      0.0,
+      3.264745843874049e-18,
+      1.3215931704103467e-14,
+      5.306893934129237e-13,
+      1.0652643698547748e-11
+     ],
+     "round_re": [
+      0.0,
+      5e-25,
+      5e-24,
+      5e-23,
+      5e-23
+     ],
+     "round_im": [
+      0.0,
+      5e-35,
+      5e-23,
+      5e-24,
+      5e-23
+     ]
+    }
+   }
+  },
+  "e4b350e0fcd8d98cd4a6c4ad242b98c3": {
+   "name": "D111",
+   "stable_id": "e4b350e0fcd8d98cd4a6c4ad242b98c3",
+   "cell": "qqbar-two_loop_born-1",
+   "family": "light-triangle-to-top-line",
+   "package": "benchmarks/qqbar-nl1-light-triangle",
+   "unc_model": "published master error bound (applied to the reconstructed Im too)",
+   "im": "derived_not_published",
+   "charts": {
+    "exp|mu2=1GeV2": {
+     "re": [
+      0.0,
+      -8.361035815007778e-38,
+      2.170197703493235e-36,
+      1.3679998023798268e-07,
+      1.2338995419101338e-07
+     ],
+     "im": [
+      0.0,
+      1.007512018915155e-39,
+      -3.1060441797936666e-37,
+      -6.577976754692341e-07,
+      1.4770531820339756e-05
+     ],
+     "unc_re": [
+      0.0,
+      6.175981888752821e-33,
+      3.9091510558020515e-31,
+      1.353141800826074e-29,
+      3.3578223274435245e-28
+     ],
+     "unc_im": [
+      0.0,
+      6.175981888752821e-33,
+      3.9091510558020515e-31,
+      1.353141800826074e-29,
+      3.3578223274435245e-28
+     ],
+     "round_re": [
+      0.0,
+      5e-55,
+      5e-52,
+      5e-24,
+      5e-24
+     ],
+     "round_im": [
+      5e-18,
+      5e-57,
+      5e-55,
+      5e-25,
+      5e-23
+     ]
+    },
+    "exp|mu=mt": {
+     "re": [
+      0.0,
+      -8.361035815007778e-38,
+      4.461440260524083e-37,
+      1.3679998023798268e-07,
+      2.944218787142341e-06
+     ],
+     "im": [
+      0.0,
+      1.007512018915155e-39,
+      -2.89829422635385e-37,
+      -6.577976754692341e-07,
+      1.206680085975362e-06
+     ],
+     "unc_re": [
+      0.0,
+      6.175981888752821e-33,
+      2.6356576128006546e-31,
+      6.783688598348745e-30,
+      1.3084478908405486e-28
+     ],
+     "unc_im": [
+      0.0,
+      6.175981888752821e-33,
+      2.6356576128006546e-31,
+      6.783688598348745e-30,
+      1.3084478908405486e-28
+     ],
+     "round_re": [
+      0.0,
+      5e-55,
+      5e-54,
+      5e-24,
+      5e-23
+     ],
+     "round_im": [
+      5e-18,
+      5e-57,
+      5e-55,
+      5e-25,
+      5e-24
+     ]
+    }
+   }
+  },
+  "ccafbe7c9e18dedeb86f17acb1ed93d5": {
+   "name": "D112",
+   "stable_id": "ccafbe7c9e18dedeb86f17acb1ed93d5",
+   "cell": "qqbar-two_loop_born-1",
+   "family": "light-triangle-to-top-line",
+   "package": "benchmarks/qqbar-nl1-light-triangle",
+   "unc_model": "published master error bound (applied to the reconstructed Im too)",
+   "im": "derived_not_published",
+   "charts": {
+    "exp|mu2=1GeV2": {
+     "re": [
+      0.0,
+      -2.388867375716508e-38,
+      6.200564867123529e-37,
+      3.908570863942362e-08,
+      3.525427262600382e-08
+     ],
+     "im": [
+      0.0,
+      2.878605768329014e-40,
+      -8.874411919420235e-38,
+      -1.8794219299120975e-07,
+      4.220151948668502e-06
+     ],
+     "unc_re": [
+      0.0,
+      1.7645662539293775e-33,
+      1.116900301657729e-31,
+      3.86611943093164e-30,
+      9.59377807841007e-29
+     ],
+     "unc_im": [
+      0.0,
+      1.7645662539293775e-33,
+      1.116900301657729e-31,
+      3.86611943093164e-30,
+      9.59377807841007e-29
+     ],
+     "round_re": [
+      0.0,
+      5e-55,
+      5e-54,
+      5e-25,
+      5e-25
+     ],
+     "round_im": [
+      5e-18,
+      5e-58,
+      5e-56,
+      5e-25,
+      5e-24
+     ]
+    },
+    "exp|mu=mt": {
+     "re": [
+      0.0,
+      -2.388867375716508e-38,
+      1.274697217292595e-37,
+      3.908570863942362e-08,
+      8.412053677549546e-07
+     ],
+     "im": [
+      0.0,
+      2.878605768329014e-40,
+      -8.280840623877901e-38,
+      -1.8794219299120975e-07,
+      3.4476573885010337e-07
+     ],
+     "unc_re": [
+      0.0,
+      1.7645662539293775e-33,
+      7.530450322287585e-32,
+      1.9381967423853556e-30,
+      3.7384225452587096e-29
+     ],
+     "unc_im": [
+      0.0,
+      1.7645662539293775e-33,
+      7.530450322287585e-32,
+      1.9381967423853556e-30,
+      3.7384225452587096e-29
+     ],
+     "round_re": [
+      0.0,
+      5e-55,
+      5e-54,
+      5e-25,
+      5e-24
+     ],
+     "round_im": [
+      5e-18,
+      5e-58,
+      5e-56,
+      5e-25,
+      5e-25
+     ]
+    }
+   }
+  },
+  "a10c5ff829016442f9502d2d4ab34d51": {
+   "name": "D117",
+   "stable_id": "a10c5ff829016442f9502d2d4ab34d51",
+   "cell": "qqbar-two_loop_born-1",
+   "family": "light-triangle-to-top-line",
+   "package": "benchmarks/qqbar-nl1-light-triangle",
+   "unc_model": "published master error bound (applied to the reconstructed Im too)",
+   "im": "derived_not_published",
+   "charts": {
+    "exp|mu2=1GeV2": {
+     "re": [
+      0.0,
+      -2.4360461201117866e-40,
+      2.168873334500294e-08,
+      -3.566334792854042e-07,
+      2.6305592691744793e-06
+     ],
+     "im": [
+      0.0,
+      2.0628353271460379e-41,
+      -6.116231947455548e-39,
+      3.4248355621947376e-08,
+      -1.597176018201195e-07
+     ],
+     "unc_re": [
+      0.0,
+      1.8218049929997735e-34,
+      9.932145735803694e-33,
+      2.474354160715092e-31,
+      3.9374416929919394e-30
+     ],
+     "unc_im": [
+      0.0,
+      1.8218049929997735e-34,
+      9.932145735803694e-33,
+      2.474354160715092e-31,
+      3.9374416929919394e-30
+     ],
+     "round_re": [
+      0.0,
+      5e-57,
+      5e-25,
+      5e-24,
+      5e-23
+     ],
+     "round_im": [
+      5e-18,
+      5e-59,
+      5e-57,
+      5e-26,
+      5e-25
+     ]
+    },
+    "exp|mu=mt": {
+     "re": [
+      0.0,
+      -2.4360461201117866e-40,
+      2.168873334500294e-08,
+      9.05903014735234e-08,
+      -1.1235876881140476e-07
+     ],
+     "im": [
+      0.0,
+      2.0628353271460379e-41,
+      -5.6908733064439523e-39,
+      3.4248355621947376e-08,
+      5.464868058961349e-07
+     ],
+     "unc_re": [
+      0.0,
+      1.8218049929997735e-34,
+      6.1755662075549e-33,
+      8.136412642784039e-32,
+      6.806069986783554e-31
+     ],
+     "unc_im": [
+      0.0,
+      1.8218049929997735e-34,
+      6.1755662075549e-33,
+      8.136412642784039e-32,
+      6.806069986783554e-31
+     ],
+     "round_re": [
+      0.0,
+      5e-57,
+      5e-25,
+      5e-25,
+      5e-24
+     ],
+     "round_im": [
+      5e-18,
+      5e-59,
+      5e-57,
+      5e-26,
+      5e-25
+     ]
+    }
+   }
+  },
+  "6a6fa2669e2e523414004540b8898b1b": {
+   "name": "D118",
+   "stable_id": "6a6fa2669e2e523414004540b8898b1b",
+   "cell": "qqbar-two_loop_born-1",
+   "family": "light-triangle-to-top-line",
+   "package": "benchmarks/qqbar-nl1-light-triangle",
+   "unc_model": "published master error bound (applied to the reconstructed Im too)",
+   "im": "derived_not_published",
+   "charts": {
+    "exp|mu2=1GeV2": {
+     "re": [
+      0.0,
+      -8.526161420391254e-40,
+      7.591056670751029e-08,
+      -1.2482171774989146e-06,
+      9.206957442110677e-06
+     ],
+     "im": [
+      0.0,
+      7.219923645011133e-41,
+      -2.1406811961486862e-38,
+      1.198692446768158e-07,
+      -5.590116063704182e-07
+     ],
+     "unc_re": [
+      0.0,
+      6.3763174754992075e-34,
+      3.476251007531293e-32,
+      8.660239562502823e-31,
+      1.378104592547179e-29
+     ],
+     "unc_im": [
+      0.0,
+      6.3763174754992075e-34,
+      3.476251007531293e-32,
+      8.660239562502823e-31,
+      1.378104592547179e-29
+     ],
+     "round_re": [
+      0.0,
+      5e-57,
+      5e-25,
+      5e-23,
+      5e-23
+     ],
+     "round_im": [
+      5e-18,
+      5e-59,
+      5e-56,
+      5e-25,
+      5e-25
+     ]
+    },
+    "exp|mu=mt": {
+     "re": [
+      0.0,
+      -8.526161420391254e-40,
+      7.591056670751029e-08,
+      3.170660551573319e-07,
+      -3.932556908399166e-07
+     ],
+     "im": [
+      0.0,
+      7.219923645011133e-41,
+      -1.9918056717946283e-38,
+      1.198692446768158e-07,
+      1.912703820636472e-06
+     ],
+     "unc_re": [
+      0.0,
+      6.3763174754992075e-34,
+      2.161448172644215e-32,
+      2.8477444249744133e-31,
+      2.3821244953742438e-30
+     ],
+     "unc_im": [
+      0.0,
+      6.3763174754992075e-34,
+      2.161448172644215e-32,
+      2.8477444249744133e-31,
+      2.3821244953742438e-30
+     ],
+     "round_re": [
+      0.0,
+      5e-57,
+      5e-25,
+      5e-24,
+      5e-24
+     ],
+     "round_im": [
+      5e-18,
+      5e-59,
+      5e-56,
+      5e-25,
+      5e-24
+     ]
+    }
+   }
+  },
+  "3dec48897c188aba855943396c3f5921": {
+   "name": "D123",
+   "stable_id": "3dec48897c188aba855943396c3f5921",
+   "cell": "qqbar-two_loop_born-1",
+   "family": "light-triangle-to-top-line",
+   "package": "benchmarks/qqbar-nl1-light-triangle",
+   "unc_model": "published master error bound (applied to the reconstructed Im too)",
+   "im": "derived_not_published",
+   "charts": {
+    "exp|mu2=1GeV2": {
+     "re": [
+      0.0,
+      8.44629742921169e-38,
+      6.947278439953705e-08,
+      -1.1561560307202192e-06,
+      8.65513589214101e-06
+     ],
+     "im": [
+      0.0,
+      -1.0797112553652662e-39,
+      3.076514106883955e-37,
+      1.2239091566725662e-07,
+      -8.539948876078761e-07
+     ],
+     "unc_re": [
+      0.0,
+      5.5967041751598204e-33,
+      2.9802081642250723e-31,
+      7.281622798760094e-30,
+      1.134711049659453e-28
+     ],
+     "unc_im": [
+      0.0,
+      5.5967041751598204e-33,
+      2.9802081642250723e-31,
+      7.281622798760094e-30,
+      1.134711049659453e-28
+     ],
+     "round_re": [
+      0.0,
+      5e-55,
+      5e-25,
+      5e-23,
+      5e-23
+     ],
+     "round_im": [
+      5e-18,
+      5e-57,
+      5e-55,
+      5e-25,
+      5e-25
+     ]
+    },
+    "exp|mu=mt": {
+     "re": [
+      0.0,
+      8.44629742921169e-38,
+      6.947278439953705e-08,
+      2.7637950765271554e-07,
+      -4.154026361000809e-07
+     ],
+     "im": [
+      0.0,
+      -1.0797112553652662e-39,
+      2.8538766010087328e-37,
+      1.2239091566725662e-07,
+      1.669717639286587e-06
+     ],
+     "unc_re": [
+      0.0,
+      5.5967041751598204e-33,
+      1.8261623464314138e-31,
+      2.3262315425914645e-30,
+      1.8502719124338395e-29
+     ],
+     "unc_im": [
+      0.0,
+      5.5967041751598204e-33,
+      1.8261623464314138e-31,
+      2.3262315425914645e-30,
+      1.8502719124338395e-29
+     ],
+     "round_re": [
+      0.0,
+      5e-55,
+      5e-25,
+      5e-24,
+      5e-23
+     ],
+     "round_im": [
+      5e-18,
+      5e-57,
+      5e-55,
+      5e-25,
+      5e-24
+     ]
+    }
+   }
+  },
+  "d6e6b5b4abb2ea7cb0cb1546a6a4f0c3": {
+   "name": "D124",
+   "stable_id": "d6e6b5b4abb2ea7cb0cb1546a6a4f0c3",
+   "cell": "qqbar-two_loop_born-1",
+   "family": "light-triangle-to-top-line",
+   "package": "benchmarks/qqbar-nl1-light-triangle",
+   "unc_model": "published master error bound (applied to the reconstructed Im too)",
+   "im": "derived_not_published",
+   "charts": {
+    "exp|mu2=1GeV2": {
+     "re": [
+      0.0,
+      2.413227836917626e-38,
+      1.9849366971296302e-08,
+      -3.3033029449149116e-07,
+      2.4728959691831456e-06
+     ],
+     "im": [
+      0.0,
+      -3.084889301043618e-40,
+      8.790040307459763e-38,
+      3.4968833047787604e-08,
+      -2.4399853931653606e-07
+     ],
+     "unc_re": [
+      0.0,
+      1.5990583357599485e-33,
+      8.514880469214492e-32,
+      2.0804636567885983e-30,
+      3.24203157045558e-29
+     ],
+     "unc_im": [
+      0.0,
+      1.5990583357599485e-33,
+      8.514880469214492e-32,
+      2.0804636567885983e-30,
+      3.24203157045558e-29
+     ],
+     "round_re": [
+      0.0,
+      5e-55,
+      5e-25,
+      5e-24,
+      5e-23
+     ],
+     "round_im": [
+      5e-18,
+      5e-58,
+      5e-56,
+      5e-26,
+      5e-25
+     ]
+    },
+    "exp|mu=mt": {
+     "re": [
+      0.0,
+      2.413227836917626e-38,
+      1.9849366971296302e-08,
+      7.896557361506157e-08,
+      -1.1868646745716596e-07
+     ],
+     "im": [
+      0.0,
+      -3.084889301043618e-40,
+      8.153933147816271e-38,
+      3.4968833047787604e-08,
+      4.770621826533106e-07
+     ],
+     "unc_re": [
+      0.0,
+      1.5990583357599485e-33,
+      5.217606704089753e-32,
+      6.646375835975613e-31,
+      5.286491178382398e-30
+     ],
+     "unc_im": [
+      0.0,
+      1.5990583357599485e-33,
+      5.217606704089753e-32,
+      6.646375835975613e-31,
+      5.286491178382398e-30
+     ],
+     "round_re": [
+      0.0,
+      5e-55,
+      5e-25,
+      5e-25,
+      5e-24
+     ],
+     "round_im": [
+      5e-18,
+      5e-58,
+      5e-56,
+      5e-26,
+      5e-25
+     ]
+    }
+   }
+  },
+  "abee8f5975eabd9c2559adc3b37a0e43": {
+   "name": "D040",
+   "stable_id": "abee8f5975eabd9c2559adc3b37a0e43",
+   "cell": "qqbar-two_loop_born-1",
+   "family": "nonabelian-top-vertex-light-bubble",
+   "package": "benchmarks/qqbar-topside-three-gluon-six",
+   "unc_model": "released precision (rel x graph scale; a tolerance, not a 1-sigma)",
+   "im": "published",
+   "charts": {
+    "exp|mu2=1GeV2": {
+     "re": [
+      0.0,
+      0.0,
+      0.0,
+      -1.872945840039262e-07,
+      -5.502376004926126e-07
+     ],
+     "im": [
+      0.0,
+      0.0,
+      0.0,
+      8.987971828347427e-07,
+      -1.7805127441506265e-05
+     ],
+     "unc_re": [
+      0.0,
+      0.0,
+      0.0,
+      1.935201909595487e-12,
+      1.935201909595487e-12
+     ],
+     "unc_im": [
+      0.0,
+      0.0,
+      0.0,
+      1.935201909595487e-12,
+      1.935201909595487e-12
+     ],
+     "round_re": [
+      0.0,
+      0.0,
+      0.0,
+      5e-23,
+      5e-23
+     ],
+     "round_im": [
+      0.0,
+      0.0,
+      0.0,
+      5e-23,
+      5e-22
+     ]
+    },
+    "exp|mu=mt": {
+     "re": [
+      0.0,
+      0.0,
+      0.0,
+      -1.87294584003918e-07,
+      -4.412270050313125e-06
+     ],
+     "im": [
+      0.0,
+      0.0,
+      0.0,
+      8.987971828347447e-07,
+      7.28157460326835e-07
+     ],
+     "unc_re": [
+      0.0,
+      0.0,
+      0.0,
+      1.935201909595487e-12,
+      1.935201909595487e-12
+     ],
+     "unc_im": [
+      0.0,
+      0.0,
+      0.0,
+      1.935201909595487e-12,
+      1.935201909595487e-12
+     ],
+     "round_re": [
+      0.0,
+      0.0,
+      0.0,
+      5e-22,
+      5e-22
+     ],
+     "round_im": [
+      0.0,
+      0.0,
+      0.0,
+      5e-23,
+      5e-22
+     ]
+    }
+   }
+  },
+  "56a279035d7a6d6e2c4db4e560260ee5": {
+   "name": "D041",
+   "stable_id": "56a279035d7a6d6e2c4db4e560260ee5",
+   "cell": "qqbar-two_loop_born-1",
+   "family": "nonabelian-top-vertex-light-bubble",
+   "package": "benchmarks/qqbar-topside-three-gluon-six",
+   "unc_model": "released precision (rel x graph scale; a tolerance, not a 1-sigma)",
+   "im": "published",
+   "charts": {
+    "exp|mu2=1GeV2": {
+     "re": [
+      0.0,
+      0.0,
+      0.0,
+      -1.8688453191263026e-07,
+      -5.379697573155617e-07
+     ],
+     "im": [
+      0.0,
+      0.0,
+      0.0,
+      8.937492723501856e-07,
+      -1.7755928835257858e-05
+     ],
+     "unc_re": [
+      0.0,
+      0.0,
+      0.0,
+      1.933168684477449e-12,
+      1.933168684477449e-12
+     ],
+     "unc_im": [
+      0.0,
+      0.0,
+      0.0,
+      1.933168684477449e-12,
+      1.933168684477449e-12
+     ],
+     "round_re": [
+      0.0,
+      0.0,
+      0.0,
+      5e-24,
+      5e-23
+     ],
+     "round_im": [
+      0.0,
+      0.0,
+      0.0,
+      5e-23,
+      5e-22
+     ]
+    },
+    "exp|mu=mt": {
+     "re": [
+      0.0,
+      0.0,
+      0.0,
+      -1.8688453191262235e-07,
+      -4.391546893325888e-06
+     ],
+     "im": [
+      0.0,
+      0.0,
+      0.0,
+      8.937492723501873e-07,
+      6.73267663812135e-07
+     ],
+     "unc_re": [
+      0.0,
+      0.0,
+      0.0,
+      1.933168684477449e-12,
+      1.933168684477449e-12
+     ],
+     "unc_im": [
+      0.0,
+      0.0,
+      0.0,
+      1.933168684477449e-12,
+      1.933168684477449e-12
+     ],
+     "round_re": [
+      0.0,
+      0.0,
+      0.0,
+      5e-24,
+      5e-22
+     ],
+     "round_im": [
+      0.0,
+      0.0,
+      0.0,
+      5e-23,
+      5e-22
+     ]
+    }
+   }
+  },
+  "e92aad2763f290924a031643da01c2d1": {
+   "name": "D043",
+   "stable_id": "e92aad2763f290924a031643da01c2d1",
+   "cell": "qqbar-two_loop_born-1",
+   "family": "nonabelian-top-vertex-light-bubble",
+   "package": "benchmarks/qqbar-topside-three-gluon-six",
+   "unc_model": "released precision (rel x graph scale; a tolerance, not a 1-sigma)",
+   "im": "published",
+   "charts": {
+    "exp|mu2=1GeV2": {
+     "re": [
+      0.0,
+      0.0,
+      -7.319947503938495e-08,
+      9.373096937447879e-07,
+      -5.225730543533945e-06
+     ],
+     "im": [
+      0.0,
+      0.0,
+      -3.2776736410096063e-23,
+      -8.089782785302845e-10,
+      -1.869579161712364e-06
+     ],
+     "unc_re": [
+      0.0,
+      0.0,
+      8.146674604095591e-13,
+      8.146674604095591e-13,
+      8.146674604095591e-13
+     ],
+     "unc_im": [
+      0.0,
+      0.0,
+      8.146674604095591e-13,
+      8.146674604095591e-13,
+      8.146674604095591e-13
+     ],
+     "round_re": [
+      0.0,
+      0.0,
+      5e-24,
+      5e-23,
+      5e-22
+     ],
+     "round_im": [
+      0.0,
+      0.0,
+      5e-40,
+      5e-26,
+      5e-22
+     ]
+    },
+    "exp|mu=mt": {
+     "re": [
+      0.0,
+      0.0,
+      -7.319947503938343e-08,
+      -5.720705663165829e-07,
+      -1.4600974645702642e-06
+     ],
+     "im": [
+      0.0,
+      0.0,
+      -2.310139031262916e-22,
+      -8.089782785325609e-10,
+      -1.8862603721141632e-06
+     ],
+     "unc_re": [
+      0.0,
+      0.0,
+      8.146674604095591e-13,
+      8.146674604095591e-13,
+      8.146674604095591e-13
+     ],
+     "unc_im": [
+      0.0,
+      0.0,
+      8.146674604095591e-13,
+      8.146674604095591e-13,
+      8.146674604095591e-13
+     ],
+     "round_re": [
+      0.0,
+      0.0,
+      5e-24,
+      5e-23,
+      5e-23
+     ],
+     "round_im": [
+      0.0,
+      0.0,
+      5e-38,
+      5e-26,
+      5e-23
+     ]
+    }
+   }
+  },
+  "d9e56c9498318744e164080416c66aab": {
+   "name": "D044",
+   "stable_id": "d9e56c9498318744e164080416c66aab",
+   "cell": "qqbar-two_loop_born-1",
+   "family": "nonabelian-top-vertex-light-bubble",
+   "package": "benchmarks/qqbar-topside-three-gluon-six",
+   "unc_model": "released precision (rel x graph scale; a tolerance, not a 1-sigma)",
+   "im": "published",
+   "charts": {
+    "exp|mu2=1GeV2": {
+     "re": [
+      0.0,
+      0.0,
+      -7.319947503938458e-08,
+      9.487185888702087e-07,
+      -4.9314097269988795e-06
+     ],
+     "im": [
+      0.0,
+      0.0,
+      -9.278347476919743e-23,
+      -5.386629265262831e-08,
+      -1.7043971620121014e-06
+     ],
+     "unc_re": [
+      0.0,
+      0.0,
+      9.178623058308305e-13,
+      9.178623058308305e-13,
+      9.178623058308305e-13
+     ],
+     "unc_im": [
+      0.0,
+      0.0,
+      9.178623058308305e-13,
+      9.178623058308305e-13,
+      9.178623058308305e-13
+     ],
+     "round_re": [
+      0.0,
+      0.0,
+      5e-24,
+      5e-23,
+      5e-23
+     ],
+     "round_im": [
+      0.0,
+      0.0,
+      5e-39,
+      5e-24,
+      5e-23
+     ]
+    },
+    "exp|mu=mt": {
+     "re": [
+      0.0,
+      0.0,
+      -7.319947503938315e-08,
+      -5.606616711911557e-07,
+      -9.305241263175118e-07
+     ],
+     "im": [
+      0.0,
+      0.0,
+      -8.471685927869759e-23,
+      -5.386629265263011e-08,
+      -2.8151253300600556e-06
+     ],
+     "unc_re": [
+      0.0,
+      0.0,
+      9.178623058308305e-13,
+      9.178623058308305e-13,
+      9.178623058308305e-13
+     ],
+     "unc_im": [
+      0.0,
+      0.0,
+      9.178623058308305e-13,
+      9.178623058308305e-13,
+      9.178623058308305e-13
+     ],
+     "round_re": [
+      0.0,
+      0.0,
+      5e-24,
+      5e-23,
+      5e-23
+     ],
+     "round_im": [
+      0.0,
+      0.0,
+      5e-39,
+      5e-24,
+      5e-23
+     ]
+    }
+   }
+  },
+  "501b542387e9d0cad60c2c4ffb8dcea1": {
+   "name": "D046",
+   "stable_id": "501b542387e9d0cad60c2c4ffb8dcea1",
+   "cell": "qqbar-two_loop_born-1",
+   "family": "nonabelian-top-vertex-light-bubble",
+   "package": "benchmarks/qqbar-topside-three-gluon-six",
+   "unc_model": "released precision (rel x graph scale; a tolerance, not a 1-sigma)",
+   "im": "published",
+   "charts": {
+    "exp|mu2=1GeV2": {
+     "re": [
+      0.0,
+      0.0,
+      -6.699161352812504e-08,
+      8.755578153272442e-07,
+      -5.045196945179781e-06
+     ],
+     "im": [
+      0.0,
+      0.0,
+      -2.9991066666613265e-23,
+      -1.705284144032835e-08,
+      -1.3201378916941217e-06
+     ],
+     "unc_re": [
+      0.0,
+      0.0,
+      6.471059139949576e-13,
+      6.471059139949576e-13,
+      6.471059139949576e-13
+     ],
+     "unc_im": [
+      0.0,
+      0.0,
+      6.471059139949576e-13,
+      6.471059139949576e-13,
+      6.471059139949576e-13
+     ],
+     "round_re": [
+      0.0,
+      0.0,
+      5e-24,
+      5e-23,
+      5e-22
+     ],
+     "round_im": [
+      0.0,
+      0.0,
+      5e-40,
+      5e-24,
+      5e-23
+     ]
+    },
+    "exp|mu=mt": {
+     "re": [
+      0.0,
+      0.0,
+      -6.699161352812369e-08,
+      -5.058157395323628e-07,
+      -1.233138250642487e-06
+     ],
+     "im": [
+      0.0,
+      0.0,
+      -2.1231126911030537e-22,
+      -1.705284144033044e-08,
+      -1.671769132685132e-06
+     ],
+     "unc_re": [
+      0.0,
+      0.0,
+      6.471059139949576e-13,
+      6.471059139949576e-13,
+      6.471059139949576e-13
+     ],
+     "unc_im": [
+      0.0,
+      0.0,
+      6.471059139949576e-13,
+      6.471059139949576e-13,
+      6.471059139949576e-13
+     ],
+     "round_re": [
+      0.0,
+      0.0,
+      5e-24,
+      5e-23,
+      5e-22
+     ],
+     "round_im": [
+      0.0,
+      0.0,
+      5e-39,
+      5e-24,
+      5e-22
+     ]
+    }
+   }
+  },
+  "e5633b11ca34b68c1b264982accc7393": {
+   "name": "D047",
+   "stable_id": "e5633b11ca34b68c1b264982accc7393",
+   "cell": "qqbar-two_loop_born-1",
+   "family": "nonabelian-top-vertex-light-bubble",
+   "package": "benchmarks/qqbar-topside-three-gluon-six",
+   "unc_model": "released precision (rel x graph scale; a tolerance, not a 1-sigma)",
+   "im": "published",
+   "charts": {
+    "exp|mu2=1GeV2": {
+     "re": [
+      0.0,
+      0.0,
+      -6.699161352812469e-08,
+      8.865566583614827e-07,
+      -4.7715752404521895e-06
+     ],
+     "im": [
+      0.0,
+      0.0,
+      -8.029826293439767e-23,
+      -6.50622453294287e-08,
+      -1.161807252079271e-06
+     ],
+     "unc_re": [
+      0.0,
+      0.0,
+      7.408579764655858e-13,
+      7.408579764655858e-13,
+      7.408579764655858e-13
+     ],
+     "unc_im": [
+      0.0,
+      0.0,
+      7.408579764655858e-13,
+      7.408579764655858e-13,
+      7.408579764655858e-13
+     ],
+     "round_re": [
+      0.0,
+      0.0,
+      5e-24,
+      5e-23,
+      5e-23
+     ],
+     "round_im": [
+      0.0,
+      0.0,
+      5e-39,
+      5e-23,
+      5e-22
+     ]
+    },
+    "exp|mu=mt": {
+     "re": [
+      0.0,
+      0.0,
+      -6.69916135281234e-08,
+      -4.94816896498118e-07,
+      -7.327193380050549e-07
+     ],
+     "im": [
+      0.0,
+      0.0,
+      -7.4080459710384e-23,
+      -6.506224532943032e-08,
+      -2.503397047944245e-06
+     ],
+     "unc_re": [
+      0.0,
+      0.0,
+      7.408579764655858e-13,
+      7.408579764655858e-13,
+      7.408579764655858e-13
+     ],
+     "unc_im": [
+      0.0,
+      0.0,
+      7.408579764655858e-13,
+      7.408579764655858e-13,
+      7.408579764655858e-13
+     ],
+     "round_re": [
+      0.0,
+      0.0,
+      5e-23,
+      5e-22,
+      5e-23
+     ],
+     "round_im": [
+      0.0,
+      0.0,
+      5e-37,
+      5e-24,
+      5e-22
+     ]
+    }
+   }
+  }
+ },
+ "nl_nh_sum": {
+  "members": [
+   {
+    "name": "D140",
+    "stable_id": "5c5cf82fff8e676fde9e154856b113de",
+    "cell": "qqbar-two_loop_born-1"
+   },
+   {
+    "name": "D141",
+    "stable_id": "58cd703ee5963c2a78dc91d51f7e2c13",
+    "cell": "qqbar-two_loop_born-1"
+   },
+   {
+    "name": "D142",
+    "stable_id": "165db975aae4cf30bb8f40d6230f45cd",
+    "cell": "qqbar-two_loop_born-1"
+   },
+   {
+    "name": "D149",
+    "stable_id": "3a3114020883ab2f9ff442804166c096",
+    "cell": "qqbar-two_loop_born-1"
+   },
+   {
+    "name": "D150",
+    "stable_id": "98ccdd2bed2d6cea41e5b120cbad816b",
+    "cell": "qqbar-two_loop_born-1"
+   },
+   {
+    "name": "D152",
+    "stable_id": "32b602c59352dd5af8a11f52c41c39bb",
+    "cell": "qqbar-two_loop_born-1"
+   },
+   {
+    "name": "D154",
+    "stable_id": "3bcdbdfb9b1d1d7f9355e9015b22bfca",
+    "cell": "qqbar-two_loop_born-1"
+   },
+   {
+    "name": "D159",
+    "stable_id": "2571979f0e57c63f1ec563b27e617542",
+    "cell": "qqbar-two_loop_born-1"
+   }
+  ],
+  "source": "benchmarks/two-loop-mixed-fermions.json (point 'archived': bare and UV-renormalised per-pair 8-graph sums, HV, exp measure inferred, mu^2 = 1 GeV^2; scalar absolute bounds)",
+  "bare": {
+   "re": [
+    0.0,
+    0.0,
+    1.1076826751013141e-07,
+    -2.041329709134304e-06,
+    1.8711571576603397e-05
+   ],
+   "im": [
+    0.0,
+    0.0,
+    4.1359030627651384e-25,
+    3.3892697429366575e-07,
+    -6.033457614961058e-06
+   ]
+  },
+  "ren": {
+   "re": [
+    0.0,
+    0.0,
+    0.0,
+    -2.1770646704383855e-21,
+    -3.039620046915255e-06
+   ],
+   "im": [
+    0.0,
+    0.0,
+    0.0,
+    6.572242369103848e-22,
+    9.03568314982493e-07
+   ]
+  },
+  "bound_bare": [
+   0.0,
+   0.0,
+   0.0,
+   8.643904795620106e-21,
+   2.3194821029279764e-19
+  ],
+  "bound_ren": [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   9.400459912558e-20
+  ]
+ },
+ "package_level_uncertainty": {
+  "benchmarks/qqbar-bridge-partners": {
+   "exp|mu=mt": {
+    "what": "total of the 12 (all_12)",
+    "unc_re": [
+     3.6504175594109335e-20,
+     3.6504175594109335e-20,
+     3.6504175594109335e-20,
+     3.6504175594109335e-20,
+     3.6504175594109335e-20
+    ],
+    "unc_im": [
+     3.6504175594109335e-20,
+     3.6504175594109335e-20,
+     3.6504175594109335e-20,
+     3.6504175594109335e-20,
+     3.6504175594109335e-20
+    ]
+   },
+   "exp|mu2=1GeV2": {
+    "what": "total of the 12 (all_12)",
+    "unc_re": [
+     3.612133656300289e-19,
+     3.612133656300289e-19,
+     3.612133656300289e-19,
+     3.612133656300289e-19,
+     3.612133656300289e-19
+    ],
+    "unc_im": [
+     3.612133656300289e-19,
+     3.612133656300289e-19,
+     3.612133656300289e-19,
+     3.612133656300289e-19,
+     3.612133656300289e-19
+    ]
+   }
+  },
+  "benchmarks/qqbar-bridge-top-current": {
+   "exp|mu=mt": {
+    "what": "total of the 11 (unit_nl_2B_M2)",
+    "unc_re": [
+     2.724289502239728e-31,
+     1.0657368258057838e-29,
+     1.5328666159763535e-19,
+     1.4383402229876225e-13,
+     1.2936933472150935e-12
+    ],
+    "unc_im": [
+     1.4568391200687162e-30,
+     4.369723548871038e-29,
+     3.1384280134520155e-20,
+     2.2448012788618254e-13,
+     4.062451845243532e-12
+    ]
+   },
+   "exp|mu2=1GeV2": {
+    "what": "total of the 11 (unit_nl_2B_M2)",
+    "unc_re": [
+     2.724326177663474e-31,
+     1.6274879579225972e-29,
+     1.5328666159763535e-19,
+     1.438347340342451e-13,
+     4.259572146289986e-12
+    ],
+    "unc_im": [
+     1.456840654088844e-30,
+     7.37373991474495e-29,
+     3.1384280134520155e-20,
+     2.2448024796426576e-13,
+     8.691255047000023e-12
+    ]
+   }
+  }
+ },
+ "one_loop": {
+  "note": "one-loop inputs, eps^-2..eps^0, bare HV, exp measure, mu^2 = 1 GeV^2, per unit n_l where stated; MadLoop oracle rows are in the (4 pi)^eps/Gamma(1-eps) convention and are converted with V0 -> V0 - (pi^2/12) V_-2",
+  "madloop_full_sum": {
+   "bare": [
+    [
+     -5.247547106491353e-05,
+     1.6391935406542443e-20
+    ],
+    [
+     0.0009108737065277355,
+     9.370700491618606e-05
+    ],
+    [
+     -0.006689141078351315,
+     -0.0010125072144803288
+    ]
+   ],
+   "ren": [
+    [
+     -5.247547106491353e-05,
+     1.6391935406542443e-20
+    ],
+    [
+     0.0005220585165842593,
+     9.370700491618606e-05
+    ],
+    [
+     -0.00457063961613451,
+     -0.0010125072144803288
+    ]
+   ],
+   "born": 0.0015537364205145251
+  },
+  "madloop_heavy_sum": {
+   "bare": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     -1.3118867766228378e-05,
+     -9.457346043235594e-22
+    ],
+    [
+     0.00010057293606227271,
+     1.0732367121580143e-06
+    ]
+   ],
+   "ren": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     1.0842021724855044e-19,
+     1.3552527156068805e-20
+    ],
+    [
+     -3.4683225474720254e-05,
+     1.0732367121577772e-06
+    ]
+   ],
+   "born": 0.0015537364205145251
+  },
+  "nonfermionic_bare_exp": [
+   [
+    -5.247547106491353e-05,
+    1.6391935406542443e-20
+   ],
+   [
+    0.0009895869131251059,
+    9.370700491618606e-05
+   ],
+   [
+    -0.007452516989968721,
+    -0.0008075097582034913
+   ]
+  ],
+  "heavy_bare_exp": [
+   [
+    0.0,
+    0.0
+   ],
+   [
+    -1.3118867766228378e-05,
+    -9.457346043235594e-22
+   ],
+   [
+    0.00010057293606227271,
+    1.0732367121580143e-06
+   ]
+  ],
+  "light_bare_exp_per_flavour": [
+   [
+    0.0,
+    0.0
+   ],
+   [
+    -1.3118867766228412e-05,
+    0.0
+   ],
+   [
+    0.00014119246411388518,
+    -4.121413859779912e-05
+   ]
+  ],
+  "golden_M1_gauge": [
+   [
+    -5.2475471064913735e-05,
+    4.532949756790592e-22
+   ],
+   [
+    0.0009895869131251102,
+    9.37070049161844e-05
+   ],
+   [
+    -0.007452516989969007,
+    -0.0008075097582034578
+   ],
+   [
+    0.03433485236635208,
+    0.00339345408599569
+   ],
+   [
+    -0.11347865114632671,
+    -0.009611991284982293
+   ]
+  ],
+  "golden_M1_gauge_abs_error_model": [
+   1.712999024964165e-17,
+   2.646619702063866e-16,
+   1.2994000611549467e-14,
+   1.750294112050648e-10,
+   1.6700094105241287e-06
+  ],
+  "golden_M1_heavy": [
+   [
+    0.0,
+    0.0
+   ],
+   [
+    -1.3118867766228535e-05,
+    -3.9042924912502906e-22
+   ],
+   [
+    0.0001005729360622724,
+    1.0732367121586022e-06
+   ],
+   [
+    -0.00041354654513423185,
+    -4.6900551656095115e-05
+   ],
+   [
+    0.001259080119435582,
+    0.00033721032413339884
+   ]
+  ],
+  "golden_M1_heavy_abs_error_model": [
+   0.0,
+   4.510256208670564e-18,
+   5.754643427834889e-17,
+   3.727141642662613e-16,
+   4.1586845718943976e-14
+  ],
+  "golden_source": "benchmarks/renormalization/qqbar-gauge-mass-insertion/golden.json events.archived_500gev (eps^-2..eps^2, exp measure, mu^2 = 1 GeV^2)",
+  "uv_input_sigma": [
+   0.0,
+   5.1648473361681676e-21,
+   1.2530897386966124e-19,
+   7.459772145667119e-18,
+   0.0
+  ],
+  "native_minus_madloop_bare_sum": {
+   "-2": 2.039e-19,
+   "-1": 4.947e-18,
+   "0": 2.945e-16
+  },
+  "native_minus_madloop_source": "benchmarks/qqbar-native-amf-8192/results/observables_archived.csv (helicity sum, scheme bare, abs_native_minus_madloop)"
+ }
+}

@@ -1,0 +1,4799 @@
+{
+ "schema": "qqbar-nl1-87-finite-remainder-release/1",
+ "package": "benchmarks/qqbar-nl1-87-finite-remainder",
+ "package_type": "channel_closure_and_finite_remainder",
+ "channel": "q qbar -> t tbar H (n_l^1, 87/87 graphs)",
+ "cell": "qqbar-two_loop_born-1",
+ "event": "archived (sqrt(s) = 500 GeV, m_t = 173.3 GeV)",
+ "event_note": "archived 500 GeV phase-space point only (m_H = 125 GeV, momenta in fixtures/public-inputs.json); no other event is released here",
+ "new_graphs": 0,
+ "precision_upgrades": [
+  "D107",
+  "D108",
+  "D109",
+  "D110"
+ ],
+ "decision": "release-with-label",
+ "release_items": {
+  "(a) D107-D110": {
+   "decision": "release-with-label",
+   "required_public_label": "Independently reproduced by a fresh-context review with its own pure-Rust Feynman-parameter engine: all 128 compared entries (4 charts, eps^-4..eps^0, Re/Im) agree with the producer within 0.26 x 3 sigma_comb and with the earlier public package within 0.25 x 2 sigma_pub. Review precision <= 4.5e-8 relative per entry (<= 7.9e-10 of the order scale); the 1e-8 stretch is not met. The producer's own two-route gate failed 3/144 entries with its pre-coded estimator and passes only with a robust estimator chosen after seeing the data; the independent agreement shows this change is harmless."
+  },
+  "(b) X": {
+   "decision": "release-with-label",
+   "required_public_label": "X = O(eps^1) of the non-fermionic one-loop 2<M0|M1>, exp measure, mu^2 = 1 GeV^2: independently reproduced to 3.7e-11 (Re) / 2.0e-11 (Im) relative to |X| (second setting <= 3.6e-10); agrees with the public golden M1_gauge eps^1 within 3.7e-11 (golden error model 1.75e-10). The 1e-11 stretch is not met. The OneLOop/CutTools, NinjaRS and TIRust library outputs used in this repository stop at eps^0 (or lower) for triangles, boxes and pentagons, so X comes from Feynman-parameter quadrature."
+  },
+  "(c) 87/87 closure and H^(2,n_l^1)": {
+   "decision": "release-with-label",
+   "required_public_label": "Independent first-principles UV (MSbar alpha_s with n_l light flavours + decoupling, on-shell top mass/Yukawa/wave function) and Becher-Neubert IR closure: all 8 pole components (eps^-4..eps^-1, Re/Im) below 1e-6 x B/(16 pi^2)^2 at mu^2 = 1 GeV^2 and mu = m_t (worst 6.3e-7 at eps^-1; the 1e-7 target is not met at eps^-1, limited by the 83 public inputs and within 0.005 sigma_lin). H reproduced to <= 4e-14 absolute (<= 0.002 sigma_comb) at both scales; RG evolution from mu^2 = 1 GeV^2 to mu = m_t matches the direct result within 0.02 sigma. sigma_lin is a linear sum of heterogeneous public tolerances and bounds (dominated by the topside-six tolerance), not a 1-sigma uncertainty."
+  }
+ },
+ "failed_or_unmet_first": [
+  "Pole TARGET |residual| < 1e-7 x B/(16 pi^2)^2 is NOT met at eps^-1: producer worst 5.95e-7 (mu^2 = 1 GeV^2) and 6.44e-7 (mu = m_t); review worst 5.84e-7 and 6.33e-7. The HARD gate 1e-6 is met on 8/8 pole components at both scales by both the producer and the independent review. The residual is <= 0.005 sigma_lin and is set by the 83 public inputs (sigma_lin at eps^-1 is dominated by the released tolerance of the nonabelian-top-vertex-light-bubble family, benchmarks/qqbar-topside-three-gluon-six).",
+  "D107-D110 own-precision STRETCH 1e-8 is NOT met: review precision <= 4.5e-8 relative per complex entry (<= 7.9e-10 of the order scale); producer mu = m_t charts at eps^0 1.4e-7 (raw) / 2.1e-7 (exp) relative to the cancellation-reduced coefficient itself (<= 1.2e-9 relative to the order scale). The 1e-7 target is met by the review.",
+  "The producer's pre-coded two-route gate failed 3 of 144 D107-D110 entries; they pass only with a robust estimator chosen after seeing the data. The independent review (own engine) agrees with the producer on 128/128 entries within 0.26 x 3 sigma_comb, so the change is harmless, but it is disclosed.",
+  "X STRETCH 1e-11 (relative to |X|) is NOT met: review vs producer 3.7e-11 (Re) / 2.0e-11 (Im); the hard tolerance 1e-8 is met.",
+  "D107-D110 |Im eps^-3|: absolute criterion <= 1e-14 met (<= 2.8e-20 with colour, all charts); the relative wording (<= 1e-14 x |Re eps^-3|) is not met on D107, D108, D109 (1.4e-14 .. 1.4e-13), every value being zero within quadrature noise.",
+  "sigma_lin of H is a LINEAR sum of heterogeneous public tolerances, bounds and modelled errors (the 11 top-current graphs carry no per-graph value; their package-level error model is used), not a 1-sigma uncertainty.",
+  "Two public conventions are inferred, not stated, by their packages (the light-triangle Im phase rule and the exp measure of the n_l n_h 8-graph sum); both are confirmed by the pole closure (flipping the light-triangle Im leaves 17.1 x B/(16 pi^2)^2 at eps^-1; reading the n_l n_h sum as raw leaves 2.05 x).",
+  "Producer and review share the 83 public inputs: their agreement tests D107-D110, X and the UV/IR assembly, not the 83 public values themselves.",
+  "Changes made after seeing data are disclosed by both producer and review (colour normalisation of the first Part C run, gluon roles in the longitudinal numerator, exact Ward-reduced longitudinal form, contour deformation forms, X anchors taken from the public golden record, quadrature settings).",
+  "An earlier closure record stated that X was not public; the public golden M1_gauge record carries eps^1 and agrees with the review's X within 3.7e-11 (golden error model 1.75e-10)."
+ ],
+ "conventions": {
+  "quantity": "2<M0|M2> = 2 sum_{h,c} B^* M2 (Re, Im), HV, Feynman gauge, g_s = y_t = 1, 16 helicities and colours summed (unaveraged), per light flavour (n_h = 1), (16 pi^2)^-2 included, GeV^-2",
+  "measure": "raw: (mu^2)^eps/(16 pi^2) d^Dk/(i pi^{D/2}) per loop; exp: raw x exp(gamma_E eps) per loop",
+  "charts": {
+   "raw|mu2=1GeV2": "raw, mu^2 = 1 GeV^2",
+   "exp|mu2=1GeV2": "raw x exp(2 gamma_E eps)",
+   "raw|mu=mt": "raw x (m_t^2)^(2 eps)",
+   "exp|mu=mt": "exp x (m_t^2)^(2 eps)"
+  },
+  "m_t": 173.3,
+  "m_H": 125.0,
+  "born_B": 0.001553736420514527,
+  "born_scale_B_over_16pi2_sq": 6.230715047444878e-08,
+  "uv": "MSbar alpha_s with n_l light flavours and zero-momentum top decoupling (n_h = 1); on-shell top mass, Yukawa (= mass) and top wave function, one loop and the two-loop n_l part, exact in eps",
+  "ir": "Becher-Neubert (massive Catani) Z factor, minimal subtraction: H = eps^0 of [A2_ren - a L_ren Z1 P0 - a^2 Z2_nl P0], P0 = 2B, a = 1/(16 pi^2)",
+  "keying": "every graph is keyed by (stable_id, cell) = '<stable_id>|qqbar-two_loop_born-1'"
+ },
+ "inputs": {
+  "producer_record": {
+   "file_sha256": "e796a9e96caf52ebfab23e824d57ffd4d9691b0b6347035f42b6458de16e1e04",
+   "content_sha256": "1bc7a04375ad29de4f9a5c6febbaa5ed9293b77d6cfac14be33a60204c75a1b6"
+  },
+  "independent_review": {
+   "file_sha256": "7b6212ffbe2cd876ecf8b7ccb4121a06a80a73afd897e637f3b29ffa7d0a96b9",
+   "content_sha256": "c6ba669316b810cd8e9ebb9314a3af60b18b3b3bffe2d64e81afb00d89cc9adb",
+   "verdict": "PASS-WITH-FINDINGS",
+   "binding_decision": "release-with-label (all three items)"
+  },
+  "content_sha256_rule": "sha256 of json.dumps(record without content_sha256, content_sha256_rule, privacy_scan; indent=1)",
+  "repository_base": "f1d35e63bff8b10c4da2954fce093e770ab6f599",
+  "public_inputs_extraction_commit": "ae48c717561c8d39402e1cef2111175ff8d2e65a",
+  "earlier_public_D107_D110": "benchmarks/qqbar-nl1-penta-bubbles (fixtures/release-values.json)"
+ },
+ "ledger_summary": {
+  "graphs": 87,
+  "pure_light": 79,
+  "nl_nh": 8,
+  "public_inputs_unchanged": 83,
+  "precision_upgrades": 4,
+  "new_graphs": 0,
+  "duplicates": 0,
+  "missing": 0
+ },
+ "ledger": [
+  {
+   "name": "D000",
+   "stable_id": "7fabd43c620d3009b026387be27f118c",
+   "cell": "qqbar-two_loop_born-1",
+   "key": "7fabd43c620d3009b026387be27f118c|qqbar-two_loop_born-1",
+   "family": "s-channel-bubble-chain-gluon-ghost",
+   "flavour": "n_l (pure light)",
+   "role": "public input (unchanged)",
+   "public_source": "benchmarks/qqbar-bridge-partners"
+  },
+  {
+   "name": "D001",
+   "stable_id": "5f2aeb5d0d853f934f53e6ca4eacbec6",
+   "cell": "qqbar-two_loop_born-1",
+   "key": "5f2aeb5d0d853f934f53e6ca4eacbec6|qqbar-two_loop_born-1",
+   "family": "s-channel-bubble-chain-gluon-ghost",
+   "flavour": "n_l (pure light)",
+   "role": "public input (unchanged)",
+   "public_source": "benchmarks/qqbar-bridge-partners"
+  },
+  {
+   "name": "D002",
+   "stable_id": "f9537b6011856bd92172d60092820248",
+   "cell": "qqbar-two_loop_born-1",
+   "key": "f9537b6011856bd92172d60092820248|qqbar-two_loop_born-1",
+   "family": "s-channel-bubble-chain-gluon-ghost",
+   "flavour": "n_l (pure light)",
+   "role": "public input (unchanged)",
+   "public_source": "benchmarks/qqbar-bridge-partners"
+  },
+  {
+   "name": "D003",
+   "stable_id": "8cdda415e6b1a41348bfa40d05b29372",
+   "cell": "qqbar-two_loop_born-1",
+   "key": "8cdda415e6b1a41348bfa40d05b29372|qqbar-two_loop_born-1",
+   "family": "s-channel-bubble-chain-gluon-ghost",
+   "flavour": "n_l (pure light)",
+   "role": "public input (unchanged)",
+   "public_source": "benchmarks/qqbar-bridge-partners"
+  },
+  {
+   "name": "D012",
+   "stable_id": "3468fcf6cc4a642beaef0b8cdb1afaee",
+   "cell": "qqbar-two_loop_born-1",
+   "key": "3468fcf6cc4a642beaef0b8cdb1afaee|qqbar-two_loop_born-1",
+   "family": "s-channel-bubble-chain-gluon-ghost",
+   "flavour": "n_l (pure light)",
+   "role": "public input (unchanged)",
+   "public_source": "benchmarks/qqbar-bridge-partners"
+  },
+  {
+   "name": "D013",
+   "stable_id": "73d5cb705f80d8abc9111fc4615e0836",
+   "cell": "qqbar-two_loop_born-1",
+   "key": "73d5cb705f80d8abc9111fc4615e0836|qqbar-two_loop_born-1",
+   "family": "s-channel-bubble-chain-gluon-ghost",
+   "flavour": "n_l (pure light)",
+   "role": "public input (unchanged)",
+   "public_source": "benchmarks/qqbar-bridge-partners"
+  },
+  {
+   "name": "D014",
+   "stable_id": "42c31d674c5d96cd54294e7b5db0b880",
+   "cell": "qqbar-two_loop_born-1",
+   "key": "42c31d674c5d96cd54294e7b5db0b880|qqbar-two_loop_born-1",
+   "family": "s-channel-gluon-two-loop-self-energy",
+   "flavour": "n_l (pure light)",
+   "role": "public input (unchanged)",
+   "public_source": "benchmarks/qqbar-light-gluon-polarization14"
+  },
+  {
+   "name": "D015",
+   "stable_id": "9e03a633f319ecab068cd130f21197da",
+   "cell": "qqbar-two_loop_born-1",
+   "key": "9e03a633f319ecab068cd130f21197da|qqbar-two_loop_born-1",
+   "family": "s-channel-bubble-chain-gluon-ghost",
+   "flavour": "n_l (pure light)",
+   "role": "public input (unchanged)",
+   "public_source": "benchmarks/qqbar-bridge-partners"
+  },
+  {
+   "name": "D016",
+   "stable_id": "dd7074ad8650612b108dd1cd20ea21e2",
+   "cell": "qqbar-two_loop_born-1",
+   "key": "dd7074ad8650612b108dd1cd20ea21e2|qqbar-two_loop_born-1",
+   "family": "s-channel-bubble-chain-gluon-ghost",
+   "flavour": "n_l (pure light)",
+   "role": "public input (unchanged)",
+   "public_source": "benchmarks/qqbar-bridge-partners"
+  },
+  {
+   "name": "D017",
+   "stable_id": "acd7e44e6c1e3c2d59ebbc7112596a8c",
+   "cell": "qqbar-two_loop_born-1",
+   "key": "acd7e44e6c1e3c2d59ebbc7112596a8c|qqbar-two_loop_born-1",
+   "family": "s-channel-gluon-two-loop-self-energy",
+   "flavour": "n_l (pure light)",
+   "role": "public input (unchanged)",
+   "public_source": "benchmarks/qqbar-light-gluon-polarization14"
+  },
+  {
+   "name": "D030",
+   "stable_id": "6be738a3ccac6fe96021576939fc57fc",
+   "cell": "qqbar-two_loop_born-1",
+   "key": "6be738a3ccac6fe96021576939fc57fc|qqbar-two_loop_born-1",
+   "family": "one-loop-incoming-vertex-x-light-bubble",
+   "flavour": "n_l (pure light)",
+   "role": "public input (unchanged)",
+   "public_source": "benchmarks/qqbar-bridge-partners"
+  },
+  {
+   "name": "D031",
+   "stable_id": "4384ebbbdea5a0052da9d239f4b9cd2c",
+   "cell": "qqbar-two_loop_born-1",
+   "key": "4384ebbbdea5a0052da9d239f4b9cd2c|qqbar-two_loop_born-1",
+   "family": "s-channel-gluon-two-loop-self-energy",
+   "flavour": "n_l (pure light)",
+   "role": "public input (unchanged)",
+   "public_source": "benchmarks/qqbar-light-gluon-polarization14"
+  },
+  {
+   "name": "D032",
+   "stable_id": "9a6b855d24011a097e77176684e4bc1c",
+   "cell": "qqbar-two_loop_born-1",
+   "key": "9a6b855d24011a097e77176684e4bc1c|qqbar-two_loop_born-1",
+   "family": "coupled-incoming-vertex-light-loop",
+   "flavour": "n_l (pure light)",
+   "role": "public input (unchanged)",
+   "public_source": "benchmarks/qqbar-incoming-nonabelian"
+  },
+  {
+   "name": "D033",
+   "stable_id": "7b73a880e51a22b531de68fe3c64be4c",
+   "cell": "qqbar-two_loop_born-1",
+   "key": "7b73a880e51a22b531de68fe3c64be4c|qqbar-two_loop_born-1",
+   "family": "s-channel-gluon-two-loop-self-energy",
+   "flavour": "n_l (pure light)",
+   "role": "public input (unchanged)",
+   "public_source": "benchmarks/qqbar-light-gluon-polarization14"
+  },
+  {
+   "name": "D034",
+   "stable_id": "b3433cc47ef3ba8522f2e8b864524230",
+   "cell": "qqbar-two_loop_born-1",
+   "key": "b3433cc47ef3ba8522f2e8b864524230|qqbar-two_loop_born-1",
+   "family": "coupled-incoming-vertex-light-loop",
+   "flavour": "n_l (pure light)",
+   "role": "public input (unchanged)",
+   "public_source": "benchmarks/qqbar-incoming-nonabelian"
+  },
+  {
+   "name": "D035",
+   "stable_id": "87255ca32989f3390dbf135fdeb866f8",
+   "cell": "qqbar-two_loop_born-1",
+   "key": "87255ca32989f3390dbf135fdeb866f8|qqbar-two_loop_born-1",
+   "family": "one-loop-incoming-vertex-x-light-bubble",
+   "flavour": "n_l (pure light)",
+   "role": "public input (unchanged)",
+   "public_source": "benchmarks/qqbar-bridge-partners"
+  },
+  {
+   "name": "D036",
+   "stable_id": "7fb2a23dc509fd257149a1cb3ed72468",
+   "cell": "qqbar-two_loop_born-1",
+   "key": "7fb2a23dc509fd257149a1cb3ed72468|qqbar-two_loop_born-1",
+   "family": "s-channel-gluon-two-loop-self-energy",
+   "flavour": "n_l (pure light)",
+   "role": "public input (unchanged)",
+   "public_source": "benchmarks/qqbar-light-gluon-polarization14"
+  },
+  {
+   "name": "D037",
+   "stable_id": "14132c80d37955d9958657d66a615018",
+   "cell": "qqbar-two_loop_born-1",
+   "key": "14132c80d37955d9958657d66a615018|qqbar-two_loop_born-1",
+   "family": "coupled-incoming-vertex-light-loop",
+   "flavour": "n_l (pure light)",
+   "role": "public input (unchanged)",
+   "public_source": "benchmarks/qqbar-incoming-nonabelian"
+  },
+  {
+   "name": "D038",
+   "stable_id": "72784d84442fa855bef7dc0c47c80308",
+   "cell": "qqbar-two_loop_born-1",
+   "key": "72784d84442fa855bef7dc0c47c80308|qqbar-two_loop_born-1",
+   "family": "s-channel-gluon-two-loop-self-energy",
+   "flavour": "n_l (pure light)",
+   "role": "public input (unchanged)",
+   "public_source": "benchmarks/qqbar-light-gluon-polarization14"
+  },
+  {
+   "name": "D039",
+   "stable_id": "ef70f346655817a5fa23fa4095d26b3c",
+   "cell": "qqbar-two_loop_born-1",
+   "key": "ef70f346655817a5fa23fa4095d26b3c|qqbar-two_loop_born-1",
+   "family": "coupled-incoming-vertex-light-loop",
+   "flavour": "n_l (pure light)",
+   "role": "public input (unchanged)",
+   "public_source": "benchmarks/qqbar-incoming-nonabelian"
+  },
+  {
+   "name": "D040",
+   "stable_id": "abee8f5975eabd9c2559adc3b37a0e43",
+   "cell": "qqbar-two_loop_born-1",
+   "key": "abee8f5975eabd9c2559adc3b37a0e43|qqbar-two_loop_born-1",
+   "family": "nonabelian-top-vertex-light-bubble",
+   "flavour": "n_l (pure light)",
+   "role": "public input (unchanged)",
+   "public_source": "benchmarks/qqbar-topside-three-gluon-six"
+  },
+  {
+   "name": "D041",
+   "stable_id": "56a279035d7a6d6e2c4db4e560260ee5",
+   "cell": "qqbar-two_loop_born-1",
+   "key": "56a279035d7a6d6e2c4db4e560260ee5|qqbar-two_loop_born-1",
+   "family": "nonabelian-top-vertex-light-bubble",
+   "flavour": "n_l (pure light)",
+   "role": "public input (unchanged)",
+   "public_source": "benchmarks/qqbar-topside-three-gluon-six"
+  },
+  {
+   "name": "D042",
+   "stable_id": "e0e82bb7a54bb704b208d7cdad52b92b",
+   "cell": "qqbar-two_loop_born-1",
+   "key": "e0e82bb7a54bb704b208d7cdad52b92b|qqbar-two_loop_born-1",
+   "family": "light-bubble-x-one-loop-top-current",
+   "flavour": "n_l (pure light)",
+   "role": "public input (unchanged)",
+   "public_source": "benchmarks/qqbar-bridge-top-current"
+  },
+  {
+   "name": "D043",
+   "stable_id": "e92aad2763f290924a031643da01c2d1",
+   "cell": "qqbar-two_loop_born-1",
+   "key": "e92aad2763f290924a031643da01c2d1|qqbar-two_loop_born-1",
+   "family": "nonabelian-top-vertex-light-bubble",
+   "flavour": "n_l (pure light)",
+   "role": "public input (unchanged)",
+   "public_source": "benchmarks/qqbar-topside-three-gluon-six"
+  },
+  {
+   "name": "D044",
+   "stable_id": "d9e56c9498318744e164080416c66aab",
+   "cell": "qqbar-two_loop_born-1",
+   "key": "d9e56c9498318744e164080416c66aab|qqbar-two_loop_born-1",
+   "family": "nonabelian-top-vertex-light-bubble",
+   "flavour": "n_l (pure light)",
+   "role": "public input (unchanged)",
+   "public_source": "benchmarks/qqbar-topside-three-gluon-six"
+  },
+  {
+   "name": "D045",
+   "stable_id": "2e8974bcfcd4823ab03670ce6480ef39",
+   "cell": "qqbar-two_loop_born-1",
+   "key": "2e8974bcfcd4823ab03670ce6480ef39|qqbar-two_loop_born-1",
+   "family": "light-bubble-x-one-loop-top-current",
+   "flavour": "n_l (pure light)",
+   "role": "public input (unchanged)",
+   "public_source": "benchmarks/qqbar-bridge-top-current"
+  },
+  {
+   "name": "D046",
+   "stable_id": "501b542387e9d0cad60c2c4ffb8dcea1",
+   "cell": "qqbar-two_loop_born-1",
+   "key": "501b542387e9d0cad60c2c4ffb8dcea1|qqbar-two_loop_born-1",
+   "family": "nonabelian-top-vertex-light-bubble",
+   "flavour": "n_l (pure light)",
+   "role": "public input (unchanged)",
+   "public_source": "benchmarks/qqbar-topside-three-gluon-six"
+  },
+  {
+   "name": "D047",
+   "stable_id": "e5633b11ca34b68c1b264982accc7393",
+   "cell": "qqbar-two_loop_born-1",
+   "key": "e5633b11ca34b68c1b264982accc7393|qqbar-two_loop_born-1",
+   "family": "nonabelian-top-vertex-light-bubble",
+   "flavour": "n_l (pure light)",
+   "role": "public input (unchanged)",
+   "public_source": "benchmarks/qqbar-topside-three-gluon-six"
+  },
+  {
+   "name": "D048",
+   "stable_id": "4bcea4e8af6cb872440b6ba5a425f069",
+   "cell": "qqbar-two_loop_born-1",
+   "key": "4bcea4e8af6cb872440b6ba5a425f069|qqbar-two_loop_born-1",
+   "family": "light-bubble-x-one-loop-top-current",
+   "flavour": "n_l (pure light)",
+   "role": "public input (unchanged)",
+   "public_source": "benchmarks/qqbar-bridge-top-current"
+  },
+  {
+   "name": "D086",
+   "stable_id": "1df2413a8f3d1838e101463ea843a32b",
+   "cell": "qqbar-two_loop_born-1",
+   "key": "1df2413a8f3d1838e101463ea843a32b|qqbar-two_loop_born-1",
+   "family": "s-channel-gluon-two-loop-self-energy",
+   "flavour": "n_l (pure light)",
+   "role": "public input (unchanged)",
+   "public_source": "benchmarks/qqbar-light-gluon-polarization14"
+  },
+  {
+   "name": "D087",
+   "stable_id": "99cae7bee4e2c49262d897b925581125",
+   "cell": "qqbar-two_loop_born-1",
+   "key": "99cae7bee4e2c49262d897b925581125|qqbar-two_loop_born-1",
+   "family": "s-channel-gluon-two-loop-self-energy",
+   "flavour": "n_l (pure light)",
+   "role": "public input (unchanged)",
+   "public_source": "benchmarks/qqbar-light-gluon-polarization14"
+  },
+  {
+   "name": "D091",
+   "stable_id": "410e49c37a2fe94f307f0f631410c756",
+   "cell": "qqbar-two_loop_born-1",
+   "key": "410e49c37a2fe94f307f0f631410c756|qqbar-two_loop_born-1",
+   "family": "s-channel-gluon-two-loop-self-energy",
+   "flavour": "n_l (pure light)",
+   "role": "public input (unchanged)",
+   "public_source": "benchmarks/qqbar-light-gluon-polarization14"
+  },
+  {
+   "name": "D092",
+   "stable_id": "59a4b93ae0d1493537f31ec5148c8ad0",
+   "cell": "qqbar-two_loop_born-1",
+   "key": "59a4b93ae0d1493537f31ec5148c8ad0|qqbar-two_loop_born-1",
+   "family": "s-channel-gluon-two-loop-self-energy",
+   "flavour": "n_l (pure light)",
+   "role": "public input (unchanged)",
+   "public_source": "benchmarks/qqbar-light-gluon-polarization14"
+  },
+  {
+   "name": "D093",
+   "stable_id": "e210d68e707279af76684148dbf1f43a",
+   "cell": "qqbar-two_loop_born-1",
+   "key": "e210d68e707279af76684148dbf1f43a|qqbar-two_loop_born-1",
+   "family": "s-channel-gluon-two-loop-self-energy",
+   "flavour": "n_l (pure light)",
+   "role": "public input (unchanged)",
+   "public_source": "benchmarks/qqbar-light-gluon-polarization14"
+  },
+  {
+   "name": "D094",
+   "stable_id": "a34433dc1e937f1ba8d4b3326018683e",
+   "cell": "qqbar-two_loop_born-1",
+   "key": "a34433dc1e937f1ba8d4b3326018683e|qqbar-two_loop_born-1",
+   "family": "one-loop-incoming-vertex-x-light-bubble",
+   "flavour": "n_l (pure light)",
+   "role": "public input (unchanged)",
+   "public_source": "benchmarks/qqbar-bridge-partners"
+  },
+  {
+   "name": "D096",
+   "stable_id": "116608dd2fe537eb953fb6fb521a3b42",
+   "cell": "qqbar-two_loop_born-1",
+   "key": "116608dd2fe537eb953fb6fb521a3b42|qqbar-two_loop_born-1",
+   "family": "coupled-incoming-vertex-light-loop",
+   "flavour": "n_l (pure light)",
+   "role": "public input (unchanged)",
+   "public_source": "benchmarks/qqbar-incoming-nonabelian"
+  },
+  {
+   "name": "D097",
+   "stable_id": "84a4d95ef0b6efd522588d1e59ad14d4",
+   "cell": "qqbar-two_loop_born-1",
+   "key": "84a4d95ef0b6efd522588d1e59ad14d4|qqbar-two_loop_born-1",
+   "family": "coupled-incoming-vertex-light-loop",
+   "flavour": "n_l (pure light)",
+   "role": "public input (unchanged)",
+   "public_source": "benchmarks/qqbar-incoming-nonabelian"
+  },
+  {
+   "name": "D098",
+   "stable_id": "7b8171dbccf7da2b6ad8b3c3cfff2c62",
+   "cell": "qqbar-two_loop_born-1",
+   "key": "7b8171dbccf7da2b6ad8b3c3cfff2c62|qqbar-two_loop_born-1",
+   "family": "coupled-incoming-vertex-light-loop",
+   "flavour": "n_l (pure light)",
+   "role": "public input (unchanged)",
+   "public_source": "benchmarks/qqbar-incoming-nonabelian"
+  },
+  {
+   "name": "D099",
+   "stable_id": "329007c0634c005f53afa9eec7950d02",
+   "cell": "qqbar-two_loop_born-1",
+   "key": "329007c0634c005f53afa9eec7950d02|qqbar-two_loop_born-1",
+   "family": "s-channel-gluon-two-loop-self-energy",
+   "flavour": "n_l (pure light)",
+   "role": "public input (unchanged)",
+   "public_source": "benchmarks/qqbar-light-gluon-polarization14"
+  },
+  {
+   "name": "D100",
+   "stable_id": "50a95e3e3fe6ced55a15be2895f9ff5c",
+   "cell": "qqbar-two_loop_born-1",
+   "key": "50a95e3e3fe6ced55a15be2895f9ff5c|qqbar-two_loop_born-1",
+   "family": "s-channel-gluon-two-loop-self-energy",
+   "flavour": "n_l (pure light)",
+   "role": "public input (unchanged)",
+   "public_source": "benchmarks/qqbar-light-gluon-polarization14"
+  },
+  {
+   "name": "D101",
+   "stable_id": "cd515a2b764694bf161e389525c7cc96",
+   "cell": "qqbar-two_loop_born-1",
+   "key": "cd515a2b764694bf161e389525c7cc96|qqbar-two_loop_born-1",
+   "family": "s-channel-gluon-two-loop-self-energy",
+   "flavour": "n_l (pure light)",
+   "role": "public input (unchanged)",
+   "public_source": "benchmarks/qqbar-light-gluon-polarization14"
+  },
+  {
+   "name": "D102",
+   "stable_id": "5afcf6afa5ab039b36f526d71ee38a2a",
+   "cell": "qqbar-two_loop_born-1",
+   "key": "5afcf6afa5ab039b36f526d71ee38a2a|qqbar-two_loop_born-1",
+   "family": "one-loop-incoming-vertex-x-light-bubble",
+   "flavour": "n_l (pure light)",
+   "role": "public input (unchanged)",
+   "public_source": "benchmarks/qqbar-bridge-partners"
+  },
+  {
+   "name": "D104",
+   "stable_id": "3a17e684ba3a9b6b9328df726910c63e",
+   "cell": "qqbar-two_loop_born-1",
+   "key": "3a17e684ba3a9b6b9328df726910c63e|qqbar-two_loop_born-1",
+   "family": "coupled-incoming-vertex-light-loop",
+   "flavour": "n_l (pure light)",
+   "role": "public input (unchanged)",
+   "public_source": "benchmarks/qqbar-incoming-nonabelian"
+  },
+  {
+   "name": "D105",
+   "stable_id": "985b6b15bf4829f5270421cee2ae8790",
+   "cell": "qqbar-two_loop_born-1",
+   "key": "985b6b15bf4829f5270421cee2ae8790|qqbar-two_loop_born-1",
+   "family": "coupled-incoming-vertex-light-loop",
+   "flavour": "n_l (pure light)",
+   "role": "public input (unchanged)",
+   "public_source": "benchmarks/qqbar-incoming-nonabelian"
+  },
+  {
+   "name": "D106",
+   "stable_id": "e51c1b18f3c762ab0e9d3a0ab5b970de",
+   "cell": "qqbar-two_loop_born-1",
+   "key": "e51c1b18f3c762ab0e9d3a0ab5b970de|qqbar-two_loop_born-1",
+   "family": "coupled-incoming-vertex-light-loop",
+   "flavour": "n_l (pure light)",
+   "role": "public input (unchanged)",
+   "public_source": "benchmarks/qqbar-incoming-nonabelian"
+  },
+  {
+   "name": "D107",
+   "stable_id": "e5f45ebef02eda123878b2865f85a8e5",
+   "cell": "qqbar-two_loop_born-1",
+   "key": "e5f45ebef02eda123878b2865f85a8e5|qqbar-two_loop_born-1",
+   "family": "penta-bubble",
+   "flavour": "n_l (pure light)",
+   "role": "precision upgrade (already public; superseded here)",
+   "public_source": "benchmarks/qqbar-nl1-penta-bubbles",
+   "released_here": "results.json D107_D110"
+  },
+  {
+   "name": "D108",
+   "stable_id": "5fc4953de640d93c3a63d5e6da35d5b3",
+   "cell": "qqbar-two_loop_born-1",
+   "key": "5fc4953de640d93c3a63d5e6da35d5b3|qqbar-two_loop_born-1",
+   "family": "penta-bubble",
+   "flavour": "n_l (pure light)",
+   "role": "precision upgrade (already public; superseded here)",
+   "public_source": "benchmarks/qqbar-nl1-penta-bubbles",
+   "released_here": "results.json D107_D110"
+  },
+  {
+   "name": "D109",
+   "stable_id": "e5b7ba44f2f025620a19cae1719f3aed",
+   "cell": "qqbar-two_loop_born-1",
+   "key": "e5b7ba44f2f025620a19cae1719f3aed|qqbar-two_loop_born-1",
+   "family": "penta-bubble",
+   "flavour": "n_l (pure light)",
+   "role": "precision upgrade (already public; superseded here)",
+   "public_source": "benchmarks/qqbar-nl1-penta-bubbles",
+   "released_here": "results.json D107_D110"
+  },
+  {
+   "name": "D110",
+   "stable_id": "78dbb31fe6c47400a8590f0c3b1b6547",
+   "cell": "qqbar-two_loop_born-1",
+   "key": "78dbb31fe6c47400a8590f0c3b1b6547|qqbar-two_loop_born-1",
+   "family": "penta-bubble",
+   "flavour": "n_l (pure light)",
+   "role": "precision upgrade (already public; superseded here)",
+   "public_source": "benchmarks/qqbar-nl1-penta-bubbles",
+   "released_here": "results.json D107_D110"
+  },
+  {
+   "name": "D111",
+   "stable_id": "e4b350e0fcd8d98cd4a6c4ad242b98c3",
+   "cell": "qqbar-two_loop_born-1",
+   "key": "e4b350e0fcd8d98cd4a6c4ad242b98c3|qqbar-two_loop_born-1",
+   "family": "light-triangle-to-top-line",
+   "flavour": "n_l (pure light)",
+   "role": "public input (unchanged)",
+   "public_source": "benchmarks/qqbar-nl1-light-triangle"
+  },
+  {
+   "name": "D112",
+   "stable_id": "ccafbe7c9e18dedeb86f17acb1ed93d5",
+   "cell": "qqbar-two_loop_born-1",
+   "key": "ccafbe7c9e18dedeb86f17acb1ed93d5|qqbar-two_loop_born-1",
+   "family": "light-triangle-to-top-line",
+   "flavour": "n_l (pure light)",
+   "role": "public input (unchanged)",
+   "public_source": "benchmarks/qqbar-nl1-light-triangle"
+  },
+  {
+   "name": "D113",
+   "stable_id": "8610e30e182b55f8ed8f05a5162604ab",
+   "cell": "qqbar-two_loop_born-1",
+   "key": "8610e30e182b55f8ed8f05a5162604ab|qqbar-two_loop_born-1",
+   "family": "light-bubble-boxes",
+   "flavour": "n_l (pure light)",
+   "role": "public input (unchanged)",
+   "public_source": "benchmarks/qqbar-crossline-dressed-boxes8"
+  },
+  {
+   "name": "D114",
+   "stable_id": "251e2bf9346589b29b707169096d6701",
+   "cell": "qqbar-two_loop_born-1",
+   "key": "251e2bf9346589b29b707169096d6701|qqbar-two_loop_born-1",
+   "family": "light-bubble-boxes",
+   "flavour": "n_l (pure light)",
+   "role": "public input (unchanged)",
+   "public_source": "benchmarks/qqbar-crossline-dressed-boxes8"
+  },
+  {
+   "name": "D115",
+   "stable_id": "989c7a7e6b33f3c889b86f241d3dee13",
+   "cell": "qqbar-two_loop_born-1",
+   "key": "989c7a7e6b33f3c889b86f241d3dee13|qqbar-two_loop_born-1",
+   "family": "light-bubble-boxes",
+   "flavour": "n_l (pure light)",
+   "role": "public input (unchanged)",
+   "public_source": "benchmarks/qqbar-crossline-dressed-boxes8"
+  },
+  {
+   "name": "D116",
+   "stable_id": "961b5651e6daebd678e330b99b75dbf5",
+   "cell": "qqbar-two_loop_born-1",
+   "key": "961b5651e6daebd678e330b99b75dbf5|qqbar-two_loop_born-1",
+   "family": "light-bubble-boxes",
+   "flavour": "n_l (pure light)",
+   "role": "public input (unchanged)",
+   "public_source": "benchmarks/qqbar-crossline-dressed-boxes8"
+  },
+  {
+   "name": "D117",
+   "stable_id": "a10c5ff829016442f9502d2d4ab34d51",
+   "cell": "qqbar-two_loop_born-1",
+   "key": "a10c5ff829016442f9502d2d4ab34d51|qqbar-two_loop_born-1",
+   "family": "light-triangle-to-top-line",
+   "flavour": "n_l (pure light)",
+   "role": "public input (unchanged)",
+   "public_source": "benchmarks/qqbar-nl1-light-triangle"
+  },
+  {
+   "name": "D118",
+   "stable_id": "6a6fa2669e2e523414004540b8898b1b",
+   "cell": "qqbar-two_loop_born-1",
+   "key": "6a6fa2669e2e523414004540b8898b1b|qqbar-two_loop_born-1",
+   "family": "light-triangle-to-top-line",
+   "flavour": "n_l (pure light)",
+   "role": "public input (unchanged)",
+   "public_source": "benchmarks/qqbar-nl1-light-triangle"
+  },
+  {
+   "name": "D119",
+   "stable_id": "24f674765cfae34027514723ac2c0d93",
+   "cell": "qqbar-two_loop_born-1",
+   "key": "24f674765cfae34027514723ac2c0d93|qqbar-two_loop_born-1",
+   "family": "light-bubble-boxes",
+   "flavour": "n_l (pure light)",
+   "role": "public input (unchanged)",
+   "public_source": "benchmarks/qqbar-crossline-dressed-boxes8"
+  },
+  {
+   "name": "D120",
+   "stable_id": "be40f0e0a8ccd56a9ed0163aa0c4b611",
+   "cell": "qqbar-two_loop_born-1",
+   "key": "be40f0e0a8ccd56a9ed0163aa0c4b611|qqbar-two_loop_born-1",
+   "family": "light-bubble-boxes",
+   "flavour": "n_l (pure light)",
+   "role": "public input (unchanged)",
+   "public_source": "benchmarks/qqbar-crossline-dressed-boxes8"
+  },
+  {
+   "name": "D121",
+   "stable_id": "d4b1d06260d1755039d2ee72b389b7bb",
+   "cell": "qqbar-two_loop_born-1",
+   "key": "d4b1d06260d1755039d2ee72b389b7bb|qqbar-two_loop_born-1",
+   "family": "light-bubble-boxes",
+   "flavour": "n_l (pure light)",
+   "role": "public input (unchanged)",
+   "public_source": "benchmarks/qqbar-crossline-dressed-boxes8"
+  },
+  {
+   "name": "D122",
+   "stable_id": "0de6c018fc47d6ae389c2dc6a7a33e45",
+   "cell": "qqbar-two_loop_born-1",
+   "key": "0de6c018fc47d6ae389c2dc6a7a33e45|qqbar-two_loop_born-1",
+   "family": "light-bubble-boxes",
+   "flavour": "n_l (pure light)",
+   "role": "public input (unchanged)",
+   "public_source": "benchmarks/qqbar-crossline-dressed-boxes8"
+  },
+  {
+   "name": "D123",
+   "stable_id": "3dec48897c188aba855943396c3f5921",
+   "cell": "qqbar-two_loop_born-1",
+   "key": "3dec48897c188aba855943396c3f5921|qqbar-two_loop_born-1",
+   "family": "light-triangle-to-top-line",
+   "flavour": "n_l (pure light)",
+   "role": "public input (unchanged)",
+   "public_source": "benchmarks/qqbar-nl1-light-triangle"
+  },
+  {
+   "name": "D124",
+   "stable_id": "d6e6b5b4abb2ea7cb0cb1546a6a4f0c3",
+   "cell": "qqbar-two_loop_born-1",
+   "key": "d6e6b5b4abb2ea7cb0cb1546a6a4f0c3|qqbar-two_loop_born-1",
+   "family": "light-triangle-to-top-line",
+   "flavour": "n_l (pure light)",
+   "role": "public input (unchanged)",
+   "public_source": "benchmarks/qqbar-nl1-light-triangle"
+  },
+  {
+   "name": "D125",
+   "stable_id": "b91370a43765c42d2602d982e5751b48",
+   "cell": "qqbar-two_loop_born-1",
+   "key": "b91370a43765c42d2602d982e5751b48|qqbar-two_loop_born-1",
+   "family": "light-bubble-x-one-loop-top-current",
+   "flavour": "n_l (pure light)",
+   "role": "public input (unchanged)",
+   "public_source": "benchmarks/qqbar-bridge-top-current"
+  },
+  {
+   "name": "D126",
+   "stable_id": "7180ebeaeea5a7590ece0c6991011a5c",
+   "cell": "qqbar-two_loop_born-1",
+   "key": "7180ebeaeea5a7590ece0c6991011a5c|qqbar-two_loop_born-1",
+   "family": "light-bubble-x-one-loop-top-current",
+   "flavour": "n_l (pure light)",
+   "role": "public input (unchanged)",
+   "public_source": "benchmarks/qqbar-bridge-top-current"
+  },
+  {
+   "name": "D127",
+   "stable_id": "15458ecb913b40674af08aca18765146",
+   "cell": "qqbar-two_loop_born-1",
+   "key": "15458ecb913b40674af08aca18765146|qqbar-two_loop_born-1",
+   "family": "light-bubble-x-one-loop-top-current",
+   "flavour": "n_l (pure light)",
+   "role": "public input (unchanged)",
+   "public_source": "benchmarks/qqbar-bridge-top-current"
+  },
+  {
+   "name": "D128",
+   "stable_id": "e1e3dca2c30420d9f3c884d7a4910d4c",
+   "cell": "qqbar-two_loop_born-1",
+   "key": "e1e3dca2c30420d9f3c884d7a4910d4c|qqbar-two_loop_born-1",
+   "family": "top-line-dressed-gluon",
+   "flavour": "n_l (pure light)",
+   "role": "public input (unchanged)",
+   "public_source": "benchmarks/qqbar-topline-eight-bubble"
+  },
+  {
+   "name": "D129",
+   "stable_id": "f37f94d36ead9dc1968e2b5d9add8d7c",
+   "cell": "qqbar-two_loop_born-1",
+   "key": "f37f94d36ead9dc1968e2b5d9add8d7c|qqbar-two_loop_born-1",
+   "family": "light-bubble-x-one-loop-top-current",
+   "flavour": "n_l (pure light)",
+   "role": "public input (unchanged)",
+   "public_source": "benchmarks/qqbar-bridge-top-current"
+  },
+  {
+   "name": "D130",
+   "stable_id": "3f8ba536985535b540cbd9b7e5851cf0",
+   "cell": "qqbar-two_loop_born-1",
+   "key": "3f8ba536985535b540cbd9b7e5851cf0|qqbar-two_loop_born-1",
+   "family": "top-line-dressed-gluon",
+   "flavour": "n_l (pure light)",
+   "role": "public input (unchanged)",
+   "public_source": "benchmarks/qqbar-topline-eight-bubble"
+  },
+  {
+   "name": "D131",
+   "stable_id": "161c8e6c6008e05bc85b554c3924e05a",
+   "cell": "qqbar-two_loop_born-1",
+   "key": "161c8e6c6008e05bc85b554c3924e05a|qqbar-two_loop_born-1",
+   "family": "top-line-dressed-gluon",
+   "flavour": "n_l (pure light)",
+   "role": "public input (unchanged)",
+   "public_source": "benchmarks/qqbar-topline-eight-bubble"
+  },
+  {
+   "name": "D132",
+   "stable_id": "b50f3a92d5ec52c3d8c8490254d4aa32",
+   "cell": "qqbar-two_loop_born-1",
+   "key": "b50f3a92d5ec52c3d8c8490254d4aa32|qqbar-two_loop_born-1",
+   "family": "top-line-dressed-gluon",
+   "flavour": "n_l (pure light)",
+   "role": "public input (unchanged)",
+   "public_source": "benchmarks/qqbar-topline-eight-bubble"
+  },
+  {
+   "name": "D140",
+   "stable_id": "5c5cf82fff8e676fde9e154856b113de",
+   "cell": "qqbar-two_loop_born-1",
+   "key": "5c5cf82fff8e676fde9e154856b113de|qqbar-two_loop_born-1",
+   "family": "mixed-light-top-nl-nh",
+   "flavour": "n_l n_h",
+   "role": "public input (member of the published 8-graph n_l n_h sum)",
+   "public_source": "benchmarks/two-loop-mixed-fermions.json"
+  },
+  {
+   "name": "D141",
+   "stable_id": "58cd703ee5963c2a78dc91d51f7e2c13",
+   "cell": "qqbar-two_loop_born-1",
+   "key": "58cd703ee5963c2a78dc91d51f7e2c13|qqbar-two_loop_born-1",
+   "family": "mixed-light-top-nl-nh",
+   "flavour": "n_l n_h",
+   "role": "public input (member of the published 8-graph n_l n_h sum)",
+   "public_source": "benchmarks/two-loop-mixed-fermions.json"
+  },
+  {
+   "name": "D142",
+   "stable_id": "165db975aae4cf30bb8f40d6230f45cd",
+   "cell": "qqbar-two_loop_born-1",
+   "key": "165db975aae4cf30bb8f40d6230f45cd|qqbar-two_loop_born-1",
+   "family": "mixed-light-top-nl-nh",
+   "flavour": "n_l n_h",
+   "role": "public input (member of the published 8-graph n_l n_h sum)",
+   "public_source": "benchmarks/two-loop-mixed-fermions.json"
+  },
+  {
+   "name": "D143",
+   "stable_id": "eed3f16c13ab07755b83445bb8229b1c",
+   "cell": "qqbar-two_loop_born-1",
+   "key": "eed3f16c13ab07755b83445bb8229b1c|qqbar-two_loop_born-1",
+   "family": "light-bubble-x-one-loop-top-current",
+   "flavour": "n_l (pure light)",
+   "role": "public input (unchanged)",
+   "public_source": "benchmarks/qqbar-bridge-top-current"
+  },
+  {
+   "name": "D144",
+   "stable_id": "ff3ff5e96c91ce73289846f6cf22159a",
+   "cell": "qqbar-two_loop_born-1",
+   "key": "ff3ff5e96c91ce73289846f6cf22159a|qqbar-two_loop_born-1",
+   "family": "top-line-dressed-gluon",
+   "flavour": "n_l (pure light)",
+   "role": "public input (unchanged)",
+   "public_source": "benchmarks/qqbar-topline-eight-bubble"
+  },
+  {
+   "name": "D148",
+   "stable_id": "e8d7d7fd54764ffba7b17fe588b2bd8a",
+   "cell": "qqbar-two_loop_born-1",
+   "key": "e8d7d7fd54764ffba7b17fe588b2bd8a|qqbar-two_loop_born-1",
+   "family": "light-bubble-x-one-loop-top-current",
+   "flavour": "n_l (pure light)",
+   "role": "public input (unchanged)",
+   "public_source": "benchmarks/qqbar-bridge-top-current"
+  },
+  {
+   "name": "D149",
+   "stable_id": "3a3114020883ab2f9ff442804166c096",
+   "cell": "qqbar-two_loop_born-1",
+   "key": "3a3114020883ab2f9ff442804166c096|qqbar-two_loop_born-1",
+   "family": "mixed-light-top-nl-nh",
+   "flavour": "n_l n_h",
+   "role": "public input (member of the published 8-graph n_l n_h sum)",
+   "public_source": "benchmarks/two-loop-mixed-fermions.json"
+  },
+  {
+   "name": "D150",
+   "stable_id": "98ccdd2bed2d6cea41e5b120cbad816b",
+   "cell": "qqbar-two_loop_born-1",
+   "key": "98ccdd2bed2d6cea41e5b120cbad816b|qqbar-two_loop_born-1",
+   "family": "mixed-light-top-nl-nh",
+   "flavour": "n_l n_h",
+   "role": "public input (member of the published 8-graph n_l n_h sum)",
+   "public_source": "benchmarks/two-loop-mixed-fermions.json"
+  },
+  {
+   "name": "D151",
+   "stable_id": "77b16d954add33751750ce26f7ac97a8",
+   "cell": "qqbar-two_loop_born-1",
+   "key": "77b16d954add33751750ce26f7ac97a8|qqbar-two_loop_born-1",
+   "family": "top-line-dressed-gluon",
+   "flavour": "n_l (pure light)",
+   "role": "public input (unchanged)",
+   "public_source": "benchmarks/qqbar-topline-eight-bubble"
+  },
+  {
+   "name": "D152",
+   "stable_id": "32b602c59352dd5af8a11f52c41c39bb",
+   "cell": "qqbar-two_loop_born-1",
+   "key": "32b602c59352dd5af8a11f52c41c39bb|qqbar-two_loop_born-1",
+   "family": "mixed-light-top-nl-nh",
+   "flavour": "n_l n_h",
+   "role": "public input (member of the published 8-graph n_l n_h sum)",
+   "public_source": "benchmarks/two-loop-mixed-fermions.json"
+  },
+  {
+   "name": "D154",
+   "stable_id": "3bcdbdfb9b1d1d7f9355e9015b22bfca",
+   "cell": "qqbar-two_loop_born-1",
+   "key": "3bcdbdfb9b1d1d7f9355e9015b22bfca|qqbar-two_loop_born-1",
+   "family": "mixed-light-top-nl-nh",
+   "flavour": "n_l n_h",
+   "role": "public input (member of the published 8-graph n_l n_h sum)",
+   "public_source": "benchmarks/two-loop-mixed-fermions.json"
+  },
+  {
+   "name": "D155",
+   "stable_id": "cd99b46ae47570ddbda81e059b2c5268",
+   "cell": "qqbar-two_loop_born-1",
+   "key": "cd99b46ae47570ddbda81e059b2c5268|qqbar-two_loop_born-1",
+   "family": "light-bubble-x-one-loop-top-current",
+   "flavour": "n_l (pure light)",
+   "role": "public input (unchanged)",
+   "public_source": "benchmarks/qqbar-bridge-top-current"
+  },
+  {
+   "name": "D156",
+   "stable_id": "0274f0565d6a30a1086e011c1f3dfb0c",
+   "cell": "qqbar-two_loop_born-1",
+   "key": "0274f0565d6a30a1086e011c1f3dfb0c|qqbar-two_loop_born-1",
+   "family": "top-line-dressed-gluon",
+   "flavour": "n_l (pure light)",
+   "role": "public input (unchanged)",
+   "public_source": "benchmarks/qqbar-topline-eight-bubble"
+  },
+  {
+   "name": "D158",
+   "stable_id": "983bf3b4472a0fe93adba95cc5fc3b7c",
+   "cell": "qqbar-two_loop_born-1",
+   "key": "983bf3b4472a0fe93adba95cc5fc3b7c|qqbar-two_loop_born-1",
+   "family": "light-bubble-x-one-loop-top-current",
+   "flavour": "n_l (pure light)",
+   "role": "public input (unchanged)",
+   "public_source": "benchmarks/qqbar-bridge-top-current"
+  },
+  {
+   "name": "D159",
+   "stable_id": "2571979f0e57c63f1ec563b27e617542",
+   "cell": "qqbar-two_loop_born-1",
+   "key": "2571979f0e57c63f1ec563b27e617542|qqbar-two_loop_born-1",
+   "family": "mixed-light-top-nl-nh",
+   "flavour": "n_l n_h",
+   "role": "public input (member of the published 8-graph n_l n_h sum)",
+   "public_source": "benchmarks/two-loop-mixed-fermions.json"
+  },
+  {
+   "name": "D160",
+   "stable_id": "230232a849c523e30fe372716f8bf2de",
+   "cell": "qqbar-two_loop_born-1",
+   "key": "230232a849c523e30fe372716f8bf2de|qqbar-two_loop_born-1",
+   "family": "top-line-dressed-gluon",
+   "flavour": "n_l (pure light)",
+   "role": "public input (unchanged)",
+   "public_source": "benchmarks/qqbar-topline-eight-bubble"
+  }
+ ],
+ "D107_D110": {
+  "D107": {
+   "stable_id": "e5f45ebef02eda123878b2865f85a8e5",
+   "cell": "qqbar-two_loop_born-1",
+   "key": "e5f45ebef02eda123878b2865f85a8e5|qqbar-two_loop_born-1",
+   "colour": "7/6",
+   "colour_float": 1.1666666666666667,
+   "producer_graph_identification": "IV-2|p1(l-P) (bubble on the gluon with that momentum)",
+   "charts": {
+    "raw|mu2=1GeV2": {
+     "re": [
+      0.0,
+      6.218584187165675e-08,
+      -1.498981822309497e-06,
+      1.6526938070811734e-05,
+      -0.00010999670207734923
+     ],
+     "im": [
+      0.0,
+      1.4083773057672743e-20,
+      5.311730339276894e-07,
+      -1.2157720851434744e-05,
+      0.00013648299992763087
+     ],
+     "sigma": [
+      0.0,
+      5.1180545434081684e-20,
+      1.3671146036317272e-16,
+      3.5349567548003984e-15,
+      4.43225691072624e-14
+     ],
+     "route2_re": [
+      0.0,
+      6.218584187161518e-08,
+      -1.498981822309412e-06,
+      1.6526938070675057e-05,
+      -0.00010999670207943157
+     ],
+     "route2_im": [
+      0.0,
+      5.251339828184251e-21,
+      5.311730339174266e-07,
+      -1.2157720851103767e-05,
+      0.00013648299991952318
+     ]
+    },
+    "exp|mu2=1GeV2": {
+     "re": [
+      0.0,
+      6.218584187165675e-08,
+      -1.4271925381826772e-06,
+      1.4837904391702426e-05,
+      -9.190039654902963e-05
+     ],
+     "im": [
+      0.0,
+      1.4083773057672743e-20,
+      5.311730339277057e-07,
+      -1.1544518059522063e-05,
+      0.00012280169633498795
+     ],
+     "sigma": [
+      0.0,
+      5.1180545434081684e-20,
+      1.3673050166897077e-16,
+      3.378872995848739e-15,
+      4.034502995374384e-14
+     ],
+     "route2_re": [
+      0.0,
+      6.218584187161518e-08,
+      -1.4271925381826401e-06,
+      1.483790439156582e-05,
+      -9.190039655126971e-05
+     ],
+     "route2_im": [
+      0.0,
+      5.251339828184251e-21,
+      5.311730339174326e-07,
+      -1.154451805920294e-05,
+      0.0001228016963272555
+     ]
+    },
+    "raw|mu=mt": {
+     "re": [
+      0.0,
+      6.218584187165675e-08,
+      -2.167037441419316e-07,
+      -1.1618631472343724e-06,
+      2.9838178275717452e-06
+     ],
+     "im": [
+      0.0,
+      1.4083773057672743e-20,
+      5.311730339279799e-07,
+      -1.2048814812587831e-06,
+      -1.286076784785589e-06
+     ],
+     "sigma": [
+      0.0,
+      5.1180545434081684e-20,
+      1.370561008125277e-16,
+      8.539199232030537e-16,
+      6.0440511327546446e-15
+     ],
+     "route2_re": [
+      0.0,
+      6.218584187161518e-08,
+      -2.1670374414270367e-07,
+      -1.1618631473781342e-06,
+      2.983817822628461e-06
+     ],
+     "route2_im": [
+      0.0,
+      5.251339828184251e-21,
+      5.311730339175349e-07,
+      -1.2048814811413064e-06,
+      -1.286076788263303e-06
+     ]
+    },
+    "exp|mu=mt": {
+     "re": [
+      0.0,
+      6.218584187165675e-08,
+      -1.4491446001511152e-07,
+      -1.3705948393873775e-06,
+      1.5140705387764117e-06
+     ],
+     "im": [
+      0.0,
+      1.4083773057672743e-20,
+      5.311730339279961e-07,
+      -5.916786893457663e-07,
+      -2.323079458196761e-06
+     ],
+     "sigma": [
+      0.0,
+      5.1180545434081684e-20,
+      1.3707574644458916e-16,
+      7.360895436147638e-16,
+      6.109514452570537e-15
+     ],
+     "route2_re": [
+      0.0,
+      6.218584187161518e-08,
+      -1.4491446001593165e-07,
+      -1.370594839532054e-06,
+      1.514070533666594e-06
+     ],
+     "route2_im": [
+      0.0,
+      5.251339828184251e-21,
+      5.311730339175409e-07,
+      -5.916786892403531e-07,
+      -2.3230794615457804e-06
+     ]
+    }
+   },
+   "partC_input_unc_3sigma": {
+    "exp|mu2=1GeV2": {
+     "unc_re": [
+      0.0,
+      1.5354163630224505e-19,
+      4.101915050069123e-16,
+      1.0136618987546216e-14,
+      1.210350898612315e-13
+     ],
+     "unc_im": [
+      0.0,
+      1.5354163630224505e-19,
+      4.101915050069123e-16,
+      1.0136618987546216e-14,
+      1.210350898612315e-13
+     ]
+    },
+    "exp|mu=mt": {
+     "unc_re": [
+      0.0,
+      1.5354163630224505e-19,
+      4.112272393337675e-16,
+      2.208268630844291e-15,
+      1.8328543357711612e-14
+     ],
+     "unc_im": [
+      0.0,
+      1.5354163630224505e-19,
+      4.112272393337675e-16,
+      2.208268630844291e-15,
+      1.8328543357711612e-14
+     ]
+    }
+   },
+   "review": {
+    "raw|mu2=1GeV2": {
+     "re": [
+      0.0,
+      6.218584187159396e-08,
+      -1.4989818223092624e-06,
+      1.652693807077604e-05,
+      -0.00010999670207727015
+     ],
+     "im": [
+      0.0,
+      -8.504804541410619e-22,
+      5.311730339300856e-07,
+      -1.2157720851467092e-05,
+      0.00013648299992790778
+     ],
+     "sigma_rev": [
+      0.0,
+      1.717490160952629e-19,
+      7.432341140737219e-16,
+      1.379300360179444e-14,
+      1.327381268548123e-13
+     ]
+    },
+    "exp|mu2=1GeV2": {
+     "re": [
+      0.0,
+      6.218584187159396e-08,
+      -1.4271925381825152e-06,
+      1.4837904391666959e-05,
+      -9.190039654899161e-05
+     ],
+     "im": [
+      0.0,
+      -8.504804541410619e-22,
+      5.311730339300846e-07,
+      -1.1544518059551654e-05,
+      0.00012280169633522913
+     ],
+     "sigma_rev": [
+      0.0,
+      1.717490160952629e-19,
+      7.434093577608974e-16,
+      1.3202181337958778e-14,
+      1.2076721393705926e-13
+     ]
+    },
+    "raw|mu=mt": {
+     "re": [
+      0.0,
+      6.218584187159396e-08,
+      -2.16703744142992e-07,
+      -1.161863147278581e-06,
+      2.983817826872906e-06
+     ],
+     "im": [
+      0.0,
+      -8.504804541410619e-22,
+      5.31173033930068e-07,
+      -1.204881481244898e-06,
+      -1.2860767846881615e-06
+     ],
+     "sigma_rev": [
+      0.0,
+      1.717490160952629e-19,
+      7.463634189621245e-16,
+      1.1276747221942752e-14,
+      7.521856750750624e-14
+     ]
+    },
+    "exp|mu=mt": {
+     "re": [
+      0.0,
+      6.218584187159396e-08,
+      -1.4491446001624466e-07,
+      -1.370594839432854e-06,
+      1.5140705380257364e-06
+     ],
+     "im": [
+      0.0,
+      -8.504804541410619e-22,
+      5.311730339300671e-07,
+      -5.916786893294802e-07,
+      -2.3230794580818586e-06
+     ],
+     "sigma_rev": [
+      0.0,
+      1.717490160952629e-19,
+      7.465388448352373e-16,
+      1.1729562075074642e-14,
+      8.369335877309528e-14
+     ]
+    }
+   },
+   "colour_stripped_raw_mu2=1GeV2": {
+    "metric": [
+     {
+      "order": -3,
+      "producer": [
+       5.3302150175705786e-08,
+       1.2071805478005209e-20
+      ],
+      "producer_sigma": 4.387368369125272e-20,
+      "review": [
+       5.330215017565196e-08,
+       -7.289832464066244e-22
+      ],
+      "review_sigma": 1.4721393761539263e-19
+     },
+     {
+      "order": -2,
+      "producer": [
+       -1.2649921950082725e-06,
+       4.5529117193801944e-07
+      ],
+      "producer_sigma": 1.1718118067277632e-16,
+      "review": [
+       -1.2649921950080715e-06,
+       4.5529117194007333e-07
+      ],
+      "review_sigma": 6.370579153386367e-16
+     },
+     {
+      "order": -1,
+      "producer": [
+       1.3716445984875377e-05,
+       -1.024513611259042e-05
+      ],
+      "producer_sigma": 3.0299618921052285e-15,
+      "review": [
+       1.3716445984844782e-05,
+       -1.0245136112618146e-05
+      ],
+      "review_sigma": 1.1822575839312805e-14
+     },
+     {
+      "order": 0,
+      "producer": [
+       -8.996056807676002e-05,
+       0.00011317442976092773
+      ],
+      "producer_sigma": 3.799078134309437e-14,
+      "review": [
+       -8.996056807669224e-05,
+       0.0001131744297611651
+      ],
+      "review_sigma": 1.1377554711252145e-13
+     }
+    ],
+    "longW": [
+     {
+      "order": -3,
+      "producer": [
+       0.0,
+       0.0
+      ],
+      "producer_sigma": 0.0,
+      "review": [
+       0.0,
+       0.0
+      ],
+      "review_sigma": 0.0
+     },
+     {
+      "order": -2,
+      "producer": [
+       -1.9849366971296322e-08,
+       8.47185972940321e-24
+      ],
+      "producer_sigma": 1.9849366971296322e-22,
+      "review": [
+       -1.9849366971296293e-08,
+       -3.079700593666157e-24
+      ],
+      "review_sigma": 3.3530599518193673e-23
+     },
+     {
+      "order": -1,
+      "producer": [
+       4.495009329632511e-07,
+       -1.7576747435364747e-07
+      ],
+      "producer_sigma": 4.8264406530640495e-21,
+      "review": [
+       4.4950093296325036e-07,
+       -1.7576747435364736e-07
+      ],
+      "review_sigma": 4.826440653064042e-22
+     },
+     {
+      "order": 0,
+      "producer": [
+       -4.322319418110747e-06,
+       3.8109987484701394e-06
+      ],
+      "producer_sigma": 5.762478339483646e-20,
+      "review": [
+       -4.322319418110736e-06,
+       3.81099874847013e-06
+      ],
+      "review_sigma": 9.850741903915915e-21
+     }
+    ],
+    "total": [
+     {
+      "order": -3,
+      "producer": [
+       5.3302150175705786e-08,
+       1.2071805478005209e-20
+      ],
+      "producer_sigma": 4.387368369125272e-20,
+      "review": [
+       5.330215017565196e-08,
+       -7.289832464066244e-22
+      ],
+      "review_sigma": 1.4721393761539263e-19
+     },
+     {
+      "order": -2,
+      "producer": [
+       -1.2848415619795689e-06,
+       4.5529117193801944e-07
+      ],
+      "producer_sigma": 1.1718118067277632e-16,
+      "review": [
+       -1.2848415619793677e-06,
+       4.5529117194007333e-07
+      ],
+      "review_sigma": 6.370578501572286e-16
+     },
+     {
+      "order": -1,
+      "producer": [
+       1.4165946917838629e-05,
+       -1.0420903586944066e-05
+      ],
+      "producer_sigma": 3.0299618921052285e-15,
+      "review": [
+       1.4165946917808032e-05,
+       -1.0420903586971793e-05
+      ],
+      "review_sigma": 1.1822575839312805e-14
+     },
+     {
+      "order": 0,
+      "producer": [
+       -9.428288749487077e-05,
+       0.00011698542850939787
+      ],
+      "producer_sigma": 3.799078134309437e-14,
+      "review": [
+       -9.428288749480298e-05,
+       0.00011698542850963524
+      ],
+      "review_sigma": 1.1377554711252145e-13
+     }
+    ]
+   },
+   "earlier_public_raw_mu2=1GeV2": {
+    "-3": {
+     "metric": [
+      5.3302139853900205e-08,
+      3.1581360675080295e-14,
+      9.848124020268073e-12,
+      1.2198812177750567e-11
+     ],
+     "longW": [
+      -4.03250548619601e-23,
+      -6.617444900424221e-23,
+      8.06501097239202e-23,
+      1.3234889800848443e-22
+     ],
+     "total": [
+      5.3302139853900165e-08,
+      3.1581360608905846e-14,
+      9.848124020269314e-12,
+      1.219881217775129e-11
+     ],
+     "total_with_colour": [
+      6.21858298295502e-08,
+      3.6844920710390155e-14,
+      1.1489478023647534e-11,
+      1.423194754070984e-11
+     ]
+    },
+    "-2": {
+     "metric": [
+      -1.2649924074066682e-06,
+      4.5529121106589254e-07,
+      1.508697380797126e-10,
+      1.4906035620222133e-10
+     ],
+     "longW": [
+      -1.9849366973839476e-08,
+      -1.1818942983522354e-17,
+      4.212768576341167e-15,
+      1.8399085427003677e-15
+     ],
+     "total": [
+      -1.2848417743805076e-06,
+      4.5529121105407357e-07,
+      1.5087395084828895e-10,
+      1.4906219611076403e-10
+     ],
+     "total_with_colour": [
+      -1.4989820701105924e-06,
+      5.311730795630859e-07,
+      1.760196093230038e-10,
+      1.7390589546255804e-10
+     ]
+    },
+    "-1": {
+     "metric": [
+      1.3716445222336146e-05,
+      -1.024513583396228e-05,
+      5.302236616834146e-10,
+      6.471477031223699e-10
+     ],
+     "longW": [
+      4.4950093056316884e-07,
+      -1.7576746508021998e-07,
+      6.156431742000935e-13,
+      7.330837655882882e-14
+     ],
+     "total": [
+      1.4165946152899315e-05,
+      -1.04209032990425e-05,
+      5.308393048576147e-10,
+      6.472210114989287e-10
+     ],
+     "total_with_colour": [
+      1.6526937178382534e-05,
+      -1.2157720515549585e-05,
+      6.193125223338839e-10,
+      7.550911800820835e-10
+     ]
+    },
+    "0": {
+     "metric": [
+      -8.996057686112705e-05,
+      0.00011317443286226488,
+      2.916403624730912e-09,
+      1.0208486406425382e-09
+     ],
+     "longW": [
+      -4.322319401898979e-06,
+      3.810998599326974e-06,
+      9.299613612646473e-12,
+      3.072154944481142e-13
+     ],
+     "total": [
+      -9.428289626302602e-05,
+      0.00011698543146159186,
+      2.9257032383435583e-09,
+      1.0211558561369863e-09
+     ],
+     "total_with_colour": [
+      -0.0001099967123068637,
+      0.00013648300337185717,
+      3.4133204447341518e-09,
+      1.191348498826484e-09
+     ]
+    }
+   }
+  },
+  "D108": {
+   "stable_id": "5fc4953de640d93c3a63d5e6da35d5b3",
+   "cell": "qqbar-two_loop_born-1",
+   "key": "5fc4953de640d93c3a63d5e6da35d5b3|qqbar-two_loop_born-1",
+   "colour": "-1/3",
+   "colour_float": -0.3333333333333333,
+   "producer_graph_identification": "IV-5|p0(l) (bubble on the gluon with that momentum)",
+   "charts": {
+    "raw|mu2=1GeV2": {
+     "re": [
+      0.0,
+      1.776738339190378e-08,
+      -4.3542490099355425e-07,
+      4.940487014320978e-06,
+      -3.447412837144582e-05
+     ],
+     "im": [
+      0.0,
+      7.853067680124774e-21,
+      1.4398806364476298e-07,
+      -3.3101630661460985e-06,
+      3.765756618718135e-05
+     ],
+     "sigma": [
+      0.0,
+      1.4479024941411258e-20,
+      7.219073195635131e-18,
+      5.677615491640525e-16,
+      3.2087110002940967e-15
+     ],
+     "route2_re": [
+      0.0,
+      1.7767383391890327e-08,
+      -4.3542490099318854e-07,
+      4.940487014169256e-06,
+      -3.447412837383868e-05
+     ],
+     "route2_im": [
+      0.0,
+      2.5003290250339785e-21,
+      1.4398806364429656e-07,
+      -3.3101630655989847e-06,
+      3.765756618667904e-05
+     ]
+    },
+    "exp|mu2=1GeV2": {
+     "re": [
+      0.0,
+      1.776738339190378e-08,
+      -4.1491367695731785e-07,
+      4.449658266657641e-06,
+      -2.905626738191014e-05
+     ],
+     "im": [
+      0.0,
+      7.853067680124774e-21,
+      1.4398806364477204e-07,
+      -3.143938734356901e-06,
+      3.393215752506183e-05
+     ],
+     "sigma": [
+      0.0,
+      1.4479024941411258e-20,
+      7.22411187963777e-18,
+      5.671287596655899e-16,
+      3.296324269925275e-15
+     ],
+     "route2_re": [
+      0.0,
+      1.7767383391890327e-08,
+      -4.149136769569677e-07,
+      4.4496582665063325e-06,
+      -2.9056267384477912e-05
+     ],
+     "route2_im": [
+      0.0,
+      2.5003290250339785e-21,
+      1.4398806364429945e-07,
+      -3.143938733810329e-06,
+      3.393215752519081e-05
+     ]
+    },
+    "raw|mu=mt": {
+     "re": [
+      0.0,
+      1.776738339190378e-08,
+      -6.90597358027831e-08,
+      -2.607740047978367e-07,
+      7.927546167214882e-07
+     ],
+     "im": [
+      0.0,
+      7.853067680124774e-21,
+      1.4398806364492493e-07,
+      -3.411152576330798e-07,
+      1.2709971082405043e-08
+     ],
+     "sigma": [
+      0.0,
+      1.4479024941411258e-20,
+      7.313130153790647e-18,
+      5.561486615688903e-16,
+      1.1989343110103675e-14
+     ],
+     "route2_re": [
+      0.0,
+      1.7767383391890327e-08,
+      -6.90597358026948e-08,
+      -2.607740049448782e-07,
+      7.927546112581935e-07
+     ],
+     "route2_im": [
+      0.0,
+      2.5003290250339785e-21,
+      1.4398806364434812e-07,
+      -3.411152570967216e-07,
+      1.2709981754647484e-08
+     ]
+    },
+    "exp|mu=mt": {
+     "re": [
+      0.0,
+      1.776738339190378e-08,
+      -4.8548511766546705e-08,
+      -3.286593276164717e-07,
+      4.502465014904545e-07
+     ],
+     "im": [
+      0.0,
+      7.853067680124774e-21,
+      1.4398806364493398e-07,
+      -1.7489092584369502e-07,
+      -2.8513688120645103e-07
+     ],
+     "sigma": [
+      0.0,
+      1.4479024941411258e-20,
+      7.318667830797917e-18,
+      5.554780572588186e-16,
+      1.2618175758068213e-14
+     ],
+     "route2_re": [
+      0.0,
+      1.7767383391890327e-08,
+      -4.854851176647391e-08,
+      -3.2865932776341923e-07,
+      4.5024649585746854e-07
+     ],
+     "route2_im": [
+      0.0,
+      2.5003290250339785e-21,
+      1.43988063644351e-07,
+      -1.748909253080064e-07,
+      -2.851368699154002e-07
+     ]
+    }
+   },
+   "partC_input_unc_3sigma": {
+    "exp|mu2=1GeV2": {
+     "unc_re": [
+      0.0,
+      4.3437074824233775e-20,
+      2.1672335638913307e-17,
+      1.7013862789967696e-15,
+      9.888972809775824e-15
+     ],
+     "unc_im": [
+      0.0,
+      4.3437074824233775e-20,
+      2.1672335638913307e-17,
+      1.7013862789967696e-15,
+      9.888972809775824e-15
+     ]
+    },
+    "exp|mu=mt": {
+     "unc_re": [
+      0.0,
+      4.3437074824233775e-20,
+      2.195600349239375e-17,
+      1.6664341717764558e-15,
+      3.785452727420464e-14
+     ],
+     "unc_im": [
+      0.0,
+      4.3437074824233775e-20,
+      2.195600349239375e-17,
+      1.6664341717764558e-15,
+      3.785452727420464e-14
+     ]
+    }
+   },
+   "review": {
+    "raw|mu2=1GeV2": {
+     "re": [
+      -0.0,
+      1.776738339188382e-08,
+      -4.3542490099316085e-07,
+      4.940487014285602e-06,
+      -3.447412837161608e-05
+     ],
+     "im": [
+      -0.0,
+      6.415439040609657e-22,
+      1.4398806364489443e-07,
+      -3.3101630661153195e-06,
+      3.765756618716457e-05
+     ],
+     "sigma_rev": [
+      0.0,
+      6.452426429372444e-20,
+      2.1235058657342147e-16,
+      3.98407164742016e-15,
+      3.864809645493302e-14
+     ]
+    },
+    "exp|mu2=1GeV2": {
+     "re": [
+      -0.0,
+      1.776738339188382e-08,
+      -4.1491367695694754e-07,
+      4.449658266622706e-06,
+      -2.9056267382120982e-05
+     ],
+     "im": [
+      -0.0,
+      6.415439040609657e-22,
+      1.4398806364489517e-07,
+      -3.1439387343259753e-06,
+      3.393215752508067e-05
+     ],
+     "sigma_rev": [
+      0.0,
+      6.452426429372444e-20,
+      2.1230532105090484e-16,
+      3.813940257602782e-15,
+      3.5164319946364865e-14
+     ]
+    },
+    "raw|mu=mt": {
+     "re": [
+      -0.0,
+      1.776738339188382e-08,
+      -6.905973580280139e-08,
+      -2.607740048293453e-07,
+      7.927546158762055e-07
+     ],
+     "im": [
+      -0.0,
+      6.415439040609657e-22,
+      1.4398806364490767e-07,
+      -3.411152576011234e-07,
+      1.270997171770107e-08
+     ],
+     "sigma_rev": [
+      0.0,
+      6.452426429372444e-20,
+      2.1154473234362474e-16,
+      3.2101447181296996e-15,
+      2.1365498973236e-14
+     ]
+    },
+    "exp|mu=mt": {
+     "re": [
+      -0.0,
+      1.776738339188382e-08,
+      -4.854851176658808e-08,
+      -3.286593276480152e-07,
+      4.5024650060877926e-07
+     ],
+     "im": [
+      -0.0,
+      6.415439040609657e-22,
+      1.439880636449084e-07,
+      -1.7489092581176328e-07,
+      -2.8513688053426527e-07
+     ],
+     "sigma_rev": [
+      0.0,
+      6.452426429372444e-20,
+      2.1149978846565728e-16,
+      3.335324653297606e-15,
+      2.3763751472968783e-14
+     ]
+    }
+   },
+   "colour_stripped_raw_mu2=1GeV2": {
+    "metric": [
+     {
+      "order": -3,
+      "producer": [
+       -5.330215017571134e-08,
+       -2.3559203040374325e-20
+      ],
+      "producer_sigma": 4.0153523396809395e-20,
+      "review": [
+       -5.330215017565146e-08,
+       -1.9246317121828972e-21
+      ],
+      "review_sigma": 1.9357658874923772e-19
+     },
+     {
+      "order": -2,
+      "producer": [
+       1.2864253360093666e-06,
+       -4.31964190934289e-07
+      ],
+      "producer_sigma": 2.1657037933518582e-17,
+      "review": [
+       1.2864253360081864e-06,
+       -4.3196419093468335e-07
+      ],
+      "review_sigma": 6.370518556334247e-16
+     },
+     {
+      "order": -1,
+      "producer": [
+       -1.4371960109999684e-05,
+       9.754721724084649e-06
+      ],
+      "producer_sigma": 3.193854526129454e-16,
+      "review": [
+       -1.4371960109893556e-05,
+       9.754721723992312e-06
+      ],
+      "review_sigma": 1.195221570592309e-14
+     },
+     {
+      "order": 0,
+      "producer": [
+       9.910006569622673e-05,
+       -0.00010916169981307393
+      ],
+      "producer_sigma": 9.626122551189069e-15,
+      "review": [
+       9.910006569673752e-05,
+       -0.00010916169981302359
+      ],
+      "review_sigma": 1.1594429216881045e-13
+     }
+    ],
+    "longW": [
+     {
+      "order": -3,
+      "producer": [
+       0.0,
+       0.0
+      ],
+      "producer_sigma": 0.0,
+      "review": [
+       0.0,
+       0.0
+      ],
+      "review_sigma": 0.0
+     },
+     {
+      "order": -2,
+      "producer": [
+       1.9849366971296293e-08,
+       -2.6393054590949664e-23
+      ],
+      "producer_sigma": 1.9849366971296294e-22,
+      "review": [
+       1.9849366971296286e-08,
+       2.173906301411405e-24
+      ],
+      "review_sigma": 3.674771671330521e-23
+     },
+     {
+      "order": -1,
+      "producer": [
+       -4.495009329632504e-07,
+       1.7576747435364778e-07
+      ],
+      "producer_sigma": 4.826440653064044e-21,
+      "review": [
+       -4.4950093296325025e-07,
+       1.7576747435364725e-07
+      ],
+      "review_sigma": 4.826440653064041e-22
+     },
+     {
+      "order": 0,
+      "producer": [
+       4.322319418110741e-06,
+       -3.8109987484701407e-06
+      ],
+      "producer_sigma": 5.762478339483642e-20,
+      "review": [
+       4.3223194181107335e-06,
+       -3.810998748470132e-06
+      ],
+      "review_sigma": 9.657661507086476e-21
+     }
+    ],
+    "total": [
+     {
+      "order": -3,
+      "producer": [
+       -5.330215017571134e-08,
+       -2.3559203040374325e-20
+      ],
+      "producer_sigma": 4.0153523396809395e-20,
+      "review": [
+       -5.330215017565146e-08,
+       -1.9246317121828972e-21
+      ],
+      "review_sigma": 1.9357658874923772e-19
+     },
+     {
+      "order": -2,
+      "producer": [
+       1.3062747029806628e-06,
+       -4.31964190934289e-07
+      ],
+      "producer_sigma": 2.16571804259022e-17,
+      "review": [
+       1.3062747029794827e-06,
+       -4.3196419093468335e-07
+      ],
+      "review_sigma": 6.370517916913018e-16
+     },
+     {
+      "order": -1,
+      "producer": [
+       -1.4821461042962934e-05,
+       9.930489198438297e-06
+      ],
+      "producer_sigma": 3.1938708598709384e-16,
+      "review": [
+       -1.4821461042856806e-05,
+       9.930489198345959e-06
+      ],
+      "review_sigma": 1.195221570592309e-14
+     },
+     {
+      "order": 0,
+      "producer": [
+       0.00010342238511433747,
+       -0.00011297269856154406
+      ],
+      "producer_sigma": 9.62613300088229e-15,
+      "review": [
+       0.00010342238511484826,
+       -0.00011297269856149373
+      ],
+      "review_sigma": 1.1594429216881045e-13
+     }
+    ]
+   },
+   "earlier_public_raw_mu2=1GeV2": {
+    "-3": {
+     "metric": [
+      -5.330045573286987e-08,
+      -4.0873171552150867e-13,
+      2.443542568280738e-11,
+      8.580520182238763e-11
+     ],
+     "longW": [
+      4.0531850015098356e-23,
+      6.624338072195496e-23,
+      8.106370003019671e-23,
+      1.3248676144390992e-22
+     ],
+     "total": [
+      -5.330045573286983e-08,
+      -4.087317154552653e-13,
+      2.443542568280821e-11,
+      8.580520182238805e-11
+     ],
+     "total_with_colour": [
+      1.7766818577623277e-08,
+      1.3624390515175508e-13,
+      8.145141894269402e-12,
+      2.8601733940796014e-11
+     ]
+    },
+    "-2": {
+     "metric": [
+      1.2864372791853692e-06,
+      -4.320322337404775e-07,
+      9.363842664288684e-10,
+      7.804306965474e-10
+     ],
+     "longW": [
+      1.984936697383947e-08,
+      1.1818941604888e-17,
+      4.212768576341167e-15,
+      1.8399085410460065e-15
+     ],
+     "total": [
+      1.3062866461592087e-06,
+      -4.320322337286586e-07,
+      9.363884791974447e-10,
+      7.804325364559411e-10
+     ],
+     "total_with_colour": [
+      -4.354288820530695e-07,
+      1.4401074457621952e-07,
+      3.121294930658149e-10,
+      2.60144178818647e-10
+     ]
+    },
+    "-1": {
+     "metric": [
+      -1.4371659272020699e-05,
+      9.755243507896997e-06,
+      7.554098486364299e-09,
+      4.890392962379452e-09
+     ],
+     "longW": [
+      -4.495009305631687e-07,
+      1.7576746508021998e-07,
+      6.156431742000935e-13,
+      7.330837679705684e-14
+     ],
+     "total": [
+      -1.4821160202583867e-05,
+      9.931010972977217e-06,
+      7.5547141295385e-09,
+      4.890466270756249e-09
+     ],
+     "total_with_colour": [
+      4.9403867341946225e-06,
+      -3.3103369909924054e-06,
+      2.5182380431794996e-09,
+      1.6301554235854162e-09
+     ]
+    },
+    "0": {
+     "metric": [
+      9.909861874385e-05,
+      -0.0001091632583057199,
+      4.040651507405679e-08,
+      2.9294022201742265e-08
+     ],
+     "longW": [
+      4.322319401898978e-06,
+      -3.8109985993269735e-06,
+      9.29961361772867e-12,
+      3.072154906364659e-13
+     ],
+     "total": [
+      0.00010342093814574897,
+      -0.00011297425690504687,
+      4.041581468767452e-08,
+      2.9294329417232902e-08
+     ],
+     "total_with_colour": [
+      -3.447364604858299e-05,
+      3.7658085635015624e-05,
+      1.347193822922484e-08,
+      9.764776472410967e-09
+     ]
+    }
+   }
+  },
+  "D109": {
+   "stable_id": "e5b7ba44f2f025620a19cae1719f3aed",
+   "cell": "qqbar-two_loop_born-1",
+   "key": "e5b7ba44f2f025620a19cae1719f3aed|qqbar-two_loop_born-1",
+   "colour": "-1/3",
+   "colour_float": -0.3333333333333333,
+   "producer_graph_identification": "IV-5|p1(l-P) (bubble on the gluon with that momentum)",
+   "charts": {
+    "raw|mu2=1GeV2": {
+     "re": [
+      0.0,
+      1.6847700205048204e-08,
+      -4.0783412133110363e-07,
+      4.545173772407459e-06,
+      -3.090947147879616e-05
+     ],
+     "im": [
+      0.0,
+      4.331361194129704e-21,
+      1.412798393037275e-07,
+      -3.2205201135143586e-06,
+      3.614713824874316e-05
+     ],
+     "sigma": [
+      0.0,
+      1.1420420314917012e-20,
+      1.2137936470754508e-16,
+      3.1104779458923358e-15,
+      4.01463286665037e-14
+     ],
+     "route2_re": [
+      0.0,
+      1.684770020503714e-08,
+      -4.0783412133235454e-07,
+      4.545173772477276e-06,
+      -3.0909471480471836e-05
+     ],
+     "route2_im": [
+      0.0,
+      1.501915359867359e-21,
+      1.412798392947411e-07,
+      -3.220520113285603e-06,
+      3.614713824611263e-05
+     ]
+    },
+    "exp|mu2=1GeV2": {
+     "re": [
+      0.0,
+      1.6847700205048204e-08,
+      -3.8838460837926644e-07,
+      4.085583848930634e-06,
+      -2.5929823029239645e-05
+     ],
+     "im": [
+      0.0,
+      4.331361194129704e-21,
+      1.412798393037325e-07,
+      -3.05742224075259e-06,
+      3.2523411578511466e-05
+     ],
+     "sigma": [
+      0.0,
+      1.1420420314917012e-20,
+      1.213810384603783e-16,
+      2.971603296235497e-15,
+      3.6666255845322087e-14
+     ],
+     "route2_re": [
+      0.0,
+      1.684770020503714e-08,
+      -3.883846083805301e-07,
+      4.085583848998999e-06,
+      -2.5929823030835557e-05
+     ],
+     "route2_im": [
+      0.0,
+      1.501915359867359e-21,
+      1.4127983929474285e-07,
+      -3.0574222405342105e-06,
+      3.252341157613903e-05
+     ]
+    },
+    "raw|mu=mt": {
+     "re": [
+      0.0,
+      1.6847700205048204e-08,
+      -6.043291246656644e-08,
+      -2.8268200710058465e-07,
+      7.277781312987024e-07
+     ],
+     "im": [
+      0.0,
+      4.331361194129704e-21,
+      1.412798393038168e-07,
+      -3.073161530348419e-07,
+      -2.250243835259723e-07
+     ],
+     "sigma": [
+      0.0,
+      1.1420420314917012e-20,
+      1.2140947489463876e-16,
+      7.094568277116825e-16,
+      2.1926960969688077e-15
+     ],
+     "route2_re": [
+      0.0,
+      1.684770020503714e-08,
+      -6.043291246804552e-08,
+      -2.82682007058914e-07,
+      7.277781307805757e-07
+     ],
+     "route2_im": [
+      0.0,
+      1.501915359867359e-21,
+      1.4127983929477207e-07,
+      -3.0731615299198754e-07,
+      -2.250243833541195e-07
+     ]
+    },
+    "exp|mu=mt": {
+     "re": [
+      0.0,
+      1.6847700205048204e-08,
+      -4.098339951472925e-08,
+      -3.4122109105273095e-07,
+      3.6549144021591506e-07
+     ],
+     "im": [
+      0.0,
+      4.331361194129704e-21,
+      1.412798393038218e-07,
+      -1.4421828027296998e-07,
+      -4.856571316736808e-07
+     ],
+     "sigma": [
+      0.0,
+      1.1420420314917012e-20,
+      1.21411172230496e-16,
+      6.003121281339644e-16,
+      1.5336512094603327e-15
+     ],
+     "route2_re": [
+      0.0,
+      1.684770020503714e-08,
+      -4.098339951622109e-08,
+      -3.4122109101277386e-07,
+      3.65491439744897e-07
+     ],
+     "route2_im": [
+      0.0,
+      1.501915359867359e-21,
+      1.4127983929477382e-07,
+      -1.4421828024055912e-07,
+      -4.856571314583853e-07
+     ]
+    }
+   },
+   "partC_input_unc_3sigma": {
+    "exp|mu2=1GeV2": {
+     "unc_re": [
+      0.0,
+      3.4261260944751035e-20,
+      3.6414311538113486e-16,
+      8.914809888706492e-15,
+      1.0999876753596626e-13
+     ],
+     "unc_im": [
+      0.0,
+      3.4261260944751035e-20,
+      3.6414311538113486e-16,
+      8.914809888706492e-15,
+      1.0999876753596626e-13
+     ]
+    },
+    "exp|mu=mt": {
+     "unc_re": [
+      0.0,
+      3.4261260944751035e-20,
+      3.64233516691488e-16,
+      1.800936384401893e-15,
+      4.600953628380998e-15
+     ],
+     "unc_im": [
+      0.0,
+      3.4261260944751035e-20,
+      3.64233516691488e-16,
+      1.800936384401893e-15,
+      4.600953628380998e-15
+     ]
+    }
+   },
+   "review": {
+    "raw|mu2=1GeV2": {
+     "re": [
+      -0.0,
+      1.684770020503031e-08,
+      -4.0783412133102666e-07,
+      4.545173772410226e-06,
+      -3.090947147884571e-05
+     ],
+     "im": [
+      -0.0,
+      2.2990266863148616e-21,
+      1.4127983930377707e-07,
+      -3.220520113516348e-06,
+      3.6147138248780084e-05
+     ],
+     "sigma_rev": [
+      0.0,
+      2.1375315081271188e-19,
+      2.0733303386521718e-16,
+      3.872857866581139e-15,
+      3.735871932328655e-14
+     ]
+    },
+    "exp|mu2=1GeV2": {
+     "re": [
+      -0.0,
+      1.684770020503031e-08,
+      -3.8838460837921017e-07,
+      4.085583848933478e-06,
+      -2.592982302928595e-05
+     ],
+     "im": [
+      -0.0,
+      2.2990266863148616e-21,
+      1.4127983930377971e-07,
+      -3.0574222407545238e-06,
+      3.252341157854613e-05
+     ],
+     "sigma_rev": [
+      0.0,
+      2.1375315081271188e-19,
+      2.071537157968622e-16,
+      3.707449068034619e-15,
+      3.3961414006258664e-14
+     ]
+    },
+    "raw|mu=mt": {
+     "re": [
+      -0.0,
+      1.684770020503031e-08,
+      -6.043291246685848e-08,
+      -2.8268200710003524e-07,
+      7.277781312964269e-07
+     ],
+     "im": [
+      -0.0,
+      2.2990266863148616e-21,
+      1.4127983930382447e-07,
+      -3.0731615303624083e-07,
+      -2.250243835224972e-07
+     ],
+     "sigma_rev": [
+      0.0,
+      2.1375315081271188e-19,
+      2.0415068067128378e-16,
+      3.1480247920718337e-15,
+      2.1186385493607456e-14
+     ]
+    },
+    "exp|mu=mt": {
+     "re": [
+      -0.0,
+      1.684770020503031e-08,
+      -4.098339951504198e-08,
+      -3.4122109105252946e-07,
+      3.654914402140609e-07
+     ],
+     "im": [
+      -0.0,
+      2.2990266863148616e-21,
+      1.4127983930382712e-07,
+      -1.4421828027436203e-07,
+      -4.856571316718161e-07
+     ],
+     "sigma_rev": [
+      0.0,
+      2.1375315081271188e-19,
+      2.0397388566417982e-16,
+      3.269950496341886e-15,
+      2.3598632666054635e-14
+     ]
+    }
+   },
+   "colour_stripped_raw_mu2=1GeV2": {
+    "metric": [
+     {
+      "order": -3,
+      "producer": [
+       -5.054310061514461e-08,
+       -1.2994083582389113e-20
+      ],
+      "producer_sigma": 3.318507803062928e-20,
+      "review": [
+       -5.054310061509093e-08,
+       -6.897080058944585e-21
+      ],
+      "review_sigma": 6.412594524381357e-19
+     },
+     {
+      "order": -2,
+      "producer": [
+       1.2018136306483078e-06,
+       -4.2383951791118247e-07
+      ],
+      "producer_sigma": 3.641382899853384e-16,
+      "review": [
+       1.2018136306480772e-06,
+       -4.2383951791133123e-07
+      ],
+      "review_sigma": 6.21999157706615e-16
+     },
+     {
+      "order": -1,
+      "producer": [
+       -1.3148286608543976e-05,
+       9.467154178945677e-06
+      ],
+      "producer_sigma": 9.331434243138324e-15,
+      "review": [
+       -1.3148286608552277e-05,
+       9.467154178951645e-06
+      ],
+      "review_sigma": 1.1618573575329166e-14
+     },
+     {
+      "order": 0,
+      "producer": [
+       8.810689220543635e-05,
+       -0.00010426434673728723
+      ],
+      "producer_sigma": 1.2043901605753335e-13,
+      "review": [
+       8.810689220558502e-05,
+       -0.00010426434673739803
+      ],
+      "review_sigma": 1.1207616617282817e-13
+     }
+    ],
+    "longW": [
+     {
+      "order": -3,
+      "producer": [
+       0.0,
+       0.0
+      ],
+      "producer_sigma": 0.0,
+      "review": [
+       0.0,
+       0.0
+      ],
+      "review_sigma": 0.0
+     },
+     {
+      "order": -2,
+      "producer": [
+       2.1688733345002936e-08,
+       -1.423999681759767e-23
+      ],
+      "producer_sigma": 2.1688733345002935e-22,
+      "review": [
+       2.168873334500291e-08,
+       3.6231771690190084e-25
+      ],
+      "review_sigma": 3.971128138045086e-23
+     },
+     {
+      "order": -1,
+      "producer": [
+       -4.872347086784021e-07,
+       1.9440616159739958e-07
+      ],
+      "producer_sigma": 5.245869012927807e-21,
+      "review": [
+       -4.872347086784014e-07,
+       1.9440616159739948e-07
+      ],
+      "review_sigma": 5.2458690129278e-22
+     },
+     {
+      "order": 0,
+      "producer": [
+       4.621522230952132e-06,
+       -4.177068008942237e-06
+      ],
+      "producer_sigma": 6.229475490160743e-20,
+      "review": [
+       4.621522230952107e-06,
+       -4.177068008942227e-06
+      ],
+      "review_sigma": 2.3041787304013262e-20
+     }
+    ],
+    "total": [
+     {
+      "order": -3,
+      "producer": [
+       -5.054310061514461e-08,
+       -1.2994083582389113e-20
+      ],
+      "producer_sigma": 3.318507803062928e-20,
+      "review": [
+       -5.054310061509093e-08,
+       -6.897080058944585e-21
+      ],
+      "review_sigma": 6.412594524381357e-19
+     },
+     {
+      "order": -2,
+      "producer": [
+       1.2235023639933107e-06,
+       -4.2383951791118247e-07
+      ],
+      "producer_sigma": 3.641382899853384e-16,
+      "review": [
+       1.22350236399308e-06,
+       -4.2383951791133123e-07
+      ],
+      "review_sigma": 6.21999157706615e-16
+     },
+     {
+      "order": -1,
+      "producer": [
+       -1.3635521317222378e-05,
+       9.661560340543076e-06
+      ],
+      "producer_sigma": 9.331434243138324e-15,
+      "review": [
+       -1.3635521317230679e-05,
+       9.661560340549044e-06
+      ],
+      "review_sigma": 1.1618573575329166e-14
+     },
+     {
+      "order": 0,
+      "producer": [
+       9.272841443638848e-05,
+       -0.00010844141474622947
+      ],
+      "producer_sigma": 1.2043901384686698e-13,
+      "review": [
+       9.272841443653713e-05,
+       -0.00010844141474634026
+      ],
+      "review_sigma": 1.1207617310438027e-13
+     }
+    ]
+   },
+   "earlier_public_raw_mu2=1GeV2": {
+    "-3": {
+     "metric": [
+      -5.0543198813360934e-08,
+      -5.941274713709283e-13,
+      2.6150231243805093e-11,
+      6.658554562385456e-11
+     ],
+     "longW": [
+      4.33580504413212e-23,
+      6.50370756619818e-23,
+      8.67161008826424e-23,
+      1.300741513239636e-22
+     ],
+     "total": [
+      -5.054319881336089e-08,
+      -5.941274713058912e-13,
+      2.615023124380985e-11,
+      6.658554562385621e-11
+     ],
+     "total_with_colour": [
+      1.6847732937786963e-08,
+      1.9804249043529706e-13,
+      8.716743747936617e-12,
+      2.2195181874618737e-11
+     ]
+    },
+    "-2": {
+     "metric": [
+      1.2018145964280624e-06,
+      -4.2384954982891357e-07,
+      1.4231271106013667e-09,
+      5.295274623623362e-10
+     ],
+     "longW": [
+      2.1688733368168906e-08,
+      6.759837976884066e-18,
+      7.285651788633051e-15,
+      3.545181849839397e-15
+     ],
+     "total": [
+      1.2235033297962312e-06,
+      -4.238495498221537e-07,
+      1.4231343962531553e-09,
+      5.29531007544186e-10
+     ],
+     "total_with_colour": [
+      -4.078344432654104e-07,
+      1.4128318327405122e-07,
+      4.74378132084385e-10,
+      1.76510335848062e-10
+     ]
+    },
+    "-1": {
+     "metric": [
+      -1.3148259959821905e-05,
+      9.467102798031774e-06,
+      6.411382340633741e-09,
+      5.612897916130538e-09
+     ],
+     "longW": [
+      -4.872347102221801e-07,
+      1.9440615224238962e-07,
+      6.355726253749226e-13,
+      1.674989143407899e-13
+     ],
+     "total": [
+      -1.3635494670044085e-05,
+      9.661508950274164e-06,
+      6.412017913259116e-09,
+      5.613065415044879e-09
+     ],
+     "total_with_colour": [
+      4.545164890014695e-06,
+      -3.220502983424721e-06,
+      2.137339304419705e-09,
+      1.8710218050149597e-09
+     ]
+    },
+    "0": {
+     "metric": [
+      8.810707034110028e-05,
+      -0.00010426453084792743,
+      2.3053467582655755e-08,
+      2.0118306832205444e-08
+     ],
+     "longW": [
+      4.621522273258792e-06,
+      -4.177067867309741e-06,
+      8.873032491653961e-12,
+      3.3368354517086243e-12
+     ],
+     "total": [
+      9.272859261435907e-05,
+      -0.00010844159871523717,
+      2.306234061514741e-08,
+      2.0121643667657152e-08
+     ],
+     "total_with_colour": [
+      -3.0909530871453024e-05,
+      3.614719957174572e-05,
+      7.687446871715803e-09,
+      6.7072145558857175e-09
+     ]
+    }
+   }
+  },
+  "D110": {
+   "stable_id": "78dbb31fe6c47400a8590f0c3b1b6547",
+   "cell": "qqbar-two_loop_born-1",
+   "key": "78dbb31fe6c47400a8590f0c3b1b6547|qqbar-two_loop_born-1",
+   "colour": "7/6",
+   "colour_float": 1.1666666666666667,
+   "producer_graph_identification": "IV-2|p0(l) (bubble on the gluon with that momentum)",
+   "charts": {
+    "raw|mu2=1GeV2": {
+     "re": [
+      0.0,
+      5.8966950717664055e-08,
+      -1.4544881925980247e-06,
+      1.6541657273851512e-05,
+      -0.00011499066793609037
+     ],
+     "im": [
+      0.0,
+      2.821359810331401e-20,
+      4.903577000168746e-07,
+      -1.1370895936805024e-05,
+      0.00013014880451521407
+     ],
+     "sigma": [
+      0.0,
+      5.2535568278910074e-20,
+      2.779503749168495e-17,
+      2.3238605530153352e-14,
+      1.101937668452688e-13
+     ],
+     "route2_re": [
+      0.0,
+      5.8966950717615324e-08,
+      -1.4544881925966919e-06,
+      1.6541657256936955e-05,
+      -0.00011499066795668091
+     ],
+     "route2_im": [
+      0.0,
+      8.584823201263139e-21,
+      4.903577000151211e-07,
+      -1.1370895920869825e-05,
+      0.00013014880440696114
+     ]
+    },
+    "exp|mu2=1GeV2": {
+     "re": [
+      0.0,
+      5.8966950717664055e-08,
+      -1.3864148972666e-06,
+      1.4901843507914484e-05,
+      -9.684854689857987e-05
+     ],
+     "im": [
+      0.0,
+      2.821359810331401e-20,
+      4.903577000169072e-07,
+      -1.0804811645095351e-05,
+      0.00011734863871866547
+     ],
+     "sigma": [
+      0.0,
+      5.2535568278910074e-20,
+      2.7807165704775514e-17,
+      2.323611187990665e-14,
+      9.840621080683376e-14
+     ],
+     "route2_re": [
+      0.0,
+      5.8966950717615324e-08,
+      -1.3864148972653234e-06,
+      1.4901843491001433e-05,
+      -9.684854693869623e-05
+     ],
+     "route2_im": [
+      0.0,
+      8.584823201263139e-21,
+      4.90357700015131e-07,
+      -1.080481162916219e-05,
+      0.00011734863862880747
+     ]
+    },
+    "raw|mu=mt": {
+     "re": [
+      0.0,
+      5.8966950717664055e-08,
+      -2.385839615722407e-07,
+      -9.139985692349155e-07,
+      3.0488859006715216e-06
+     ],
+     "im": [
+      0.0,
+      2.821359810331401e-20,
+      4.903577000174564e-07,
+      -1.2596727022561422e-06,
+      -7.29693902321981e-08
+     ],
+     "sigma": [
+      0.0,
+      5.2535568278910074e-20,
+      2.802627091622502e-17,
+      2.319849545439426e-14,
+      4.2970618694839005e-13
+     ],
+     "route2_re": [
+      0.0,
+      5.8966950717615324e-08,
+      -2.385839615719127e-07,
+      -9.139985861323521e-07,
+      3.048885531513313e-06
+     ],
+     "route2_im": [
+      0.0,
+      8.584823201263139e-21,
+      4.903577000152981e-07,
+      -1.2596726863612742e-06,
+      -7.296917030124531e-08
+     ]
+    },
+    "exp|mu=mt": {
+     "re": [
+      0.0,
+      5.8966950717664055e-08,
+      -1.7051066624081575e-07,
+      -1.1501343968356751e-06,
+      1.849875845147522e-06
+     ],
+     "im": [
+      0.0,
+      2.821359810331401e-20,
+      4.903577000174889e-07,
+      -6.935884105457972e-07,
+      -1.200422302184462e-06
+     ],
+     "sigma": [
+      0.0,
+      5.2535568278910074e-20,
+      2.804017975036665e-17,
+      2.319652577456774e-14,
+      4.558918050539861e-13
+     ],
+     "route2_re": [
+      0.0,
+      5.8966950717615324e-08,
+      -1.7051066624054406e-07,
+      -1.1501344137327627e-06,
+      1.8498754564825646e-06
+     ],
+     "route2_im": [
+      0.0,
+      8.584823201263139e-21,
+      4.903577000153081e-07,
+      -6.93588394653433e-07,
+      -1.2004220639054474e-06
+     ]
+    }
+   },
+   "partC_input_unc_3sigma": {
+    "exp|mu2=1GeV2": {
+     "unc_re": [
+      0.0,
+      1.5760670483673022e-19,
+      8.342149711432654e-17,
+      6.970833563971995e-14,
+      2.952186324205013e-13
+     ],
+     "unc_im": [
+      0.0,
+      1.5760670483673022e-19,
+      8.342149711432654e-17,
+      6.970833563971995e-14,
+      2.952186324205013e-13
+     ]
+    },
+    "exp|mu=mt": {
+     "unc_re": [
+      0.0,
+      1.5760670483673022e-19,
+      8.412053925109995e-17,
+      6.958957732370322e-14,
+      1.3676754151619584e-12
+     ],
+     "unc_im": [
+      0.0,
+      1.5760670483673022e-19,
+      8.412053925109995e-17,
+      6.958957732370322e-14,
+      1.3676754151619584e-12
+     ]
+    }
+   },
+   "review": {
+    "raw|mu2=1GeV2": {
+     "re": [
+      0.0,
+      5.896695071760835e-08,
+      -1.4544881925973051e-06,
+      1.6541657275941664e-05,
+      -0.00011499066793831607
+     ],
+     "im": [
+      0.0,
+      5.9178560427310475e-22,
+      4.903577000184131e-07,
+      -1.137089593623973e-05,
+      0.00013014880452322247
+     ],
+     "sigma_rev": [
+      0.0,
+      5.017298948189701e-20,
+      7.217240835469612e-16,
+      1.3335265402728818e-14,
+      1.2770799750674043e-13
+     ]
+    },
+    "exp|mu2=1GeV2": {
+     "re": [
+      0.0,
+      5.896695071760835e-08,
+      -1.3864148972659447e-06,
+      1.4901843510005428e-05,
+      -9.684854689839217e-05
+     ],
+     "im": [
+      0.0,
+      5.9178560427310475e-22,
+      4.903577000184138e-07,
+      -1.0804811644528298e-05,
+      0.00011734863872732747
+     ],
+     "sigma_rev": [
+      0.0,
+      5.017298948189701e-20,
+      7.217727536183347e-16,
+      1.2768499722384603e-14,
+      1.1611548779722806e-13
+     ]
+    },
+    "raw|mu=mt": {
+     "re": [
+      0.0,
+      5.896695071760835e-08,
+      -2.3858396157266974e-07,
+      -9.139985671417709e-07,
+      3.048885941616515e-06
+     ],
+     "im": [
+      0.0,
+      5.9178560427310475e-22,
+      4.903577000184254e-07,
+      -1.2596727016649947e-06,
+      -7.296937028064196e-08
+     ],
+     "sigma_rev": [
+      0.0,
+      5.017298948189701e-20,
+      7.225925081460516e-16,
+      1.1074725683530454e-14,
+      7.471932439138235e-14
+     ]
+    },
+    "exp|mu=mt": {
+     "re": [
+      0.0,
+      5.896695071760835e-08,
+      -1.7051066624130925e-07,
+      -1.150134394743062e-06,
+      1.849875888508533e-06
+     ],
+     "im": [
+      0.0,
+      5.9178560427310475e-22,
+      4.90357700018426e-07,
+      -6.935884099535506e-07,
+      -1.2004222815498428e-06
+     ],
+     "sigma_rev": [
+      0.0,
+      5.017298948189701e-20,
+      7.226410777888723e-16,
+      1.1518237298636935e-14,
+      8.32729783168087e-14
+     ]
+    }
+   },
+   "colour_stripped_raw_mu2=1GeV2": {
+    "metric": [
+     {
+      "order": -3,
+      "producer": [
+       5.0543100615140615e-08,
+       2.4183084088554862e-20
+      ],
+      "producer_sigma": 3.789557734973367e-20,
+      "review": [
+       5.054310061509287e-08,
+       5.072448036626612e-22
+      ],
+      "review_sigma": 4.300566669037406e-20
+     },
+     {
+      "order": -2,
+      "producer": [
+       -1.2250154317390181e-06,
+       4.203066000144639e-07
+      ],
+      "producer_sigma": 2.3824177410124767e-17,
+      "review": [
+       -1.2250154317384015e-06,
+       4.2030660001578264e-07
+      ],
+      "review_sigma": 6.186207016284144e-16
+     },
+     {
+      "order": -1,
+      "producer": [
+       1.3691328668908605e-05,
+       -9.552076069949764e-06
+      ],
+      "producer_sigma": 8.264808637168439e-15,
+      "review": [
+       1.3691328670700166e-05,
+       -9.552076069465225e-06
+      ],
+      "review_sigma": 1.1430227501759838e-14
+     },
+     {
+      "order": 0,
+      "producer": [
+       -9.39419074285539e-05,
+       0.00010737905014695555
+      ],
+      "producer_sigma": 3.1667153390770435e-14,
+      "review": [
+       -9.394190743046166e-05,
+       0.00010737905015381988
+      ],
+      "review_sigma": 1.0946398718540312e-13
+     }
+    ],
+    "longW": [
+     {
+      "order": -3,
+      "producer": [
+       0.0,
+       0.0
+      ],
+      "producer_sigma": 0.0,
+      "review": [
+       0.0,
+       0.0
+      ],
+      "review_sigma": 0.0
+     },
+     {
+      "order": -2,
+      "producer": [
+       -2.1688733345002942e-08,
+       -4.749245807221834e-23
+      ],
+      "producer_sigma": 2.1688733345002944e-22,
+      "review": [
+       -2.1688733345002906e-08,
+       0.0
+      ],
+      "review_sigma": 3.971500013427295e-23
+     },
+     {
+      "order": -1,
+      "producer": [
+       4.872347086784019e-07,
+       -1.9440616159739855e-07
+      ],
+      "producer_sigma": 5.2458690129278e-21,
+      "review": [
+       4.872347086784014e-07,
+       -1.9440616159739937e-07
+      ],
+      "review_sigma": 5.2458690129278e-22
+     },
+     {
+      "order": 0,
+      "producer": [
+       -4.621522230952129e-06,
+       4.177068008942229e-06
+      ],
+      "producer_sigma": 6.229475490160736e-20,
+      "review": [
+       -4.621522230952105e-06,
+       4.177068008942228e-06
+      ],
+      "review_sigma": 2.325872888950871e-20
+     }
+    ],
+    "total": [
+     {
+      "order": -3,
+      "producer": [
+       5.0543100615140615e-08,
+       2.4183084088554862e-20
+      ],
+      "producer_sigma": 3.789557734973367e-20,
+      "review": [
+       5.054310061509287e-08,
+       5.072448036626612e-22
+      ],
+      "review_sigma": 4.300566669037406e-20
+     },
+     {
+      "order": -2,
+      "producer": [
+       -1.246704165084021e-06,
+       4.2030660001446387e-07
+      ],
+      "producer_sigma": 2.3824357471721086e-17,
+      "review": [
+       -1.2467041650834044e-06,
+       4.2030660001578264e-07
+      ],
+      "review_sigma": 6.186207016284144e-16
+     },
+     {
+      "order": -1,
+      "producer": [
+       1.4178563377587007e-05,
+       -9.746482231547162e-06
+      ],
+      "producer_sigma": 8.264806254620015e-15,
+      "review": [
+       1.4178563379378568e-05,
+       -9.746482231062624e-06
+      ],
+      "review_sigma": 1.1430227501759838e-14
+     },
+     {
+      "order": 0,
+      "producer": [
+       -9.856342965950602e-05,
+       0.00011155611815589777
+      ],
+      "producer_sigma": 3.166715150091482e-14,
+      "review": [
+       -9.856342966141377e-05,
+       0.0001115561181627621
+      ],
+      "review_sigma": 1.0946399430382753e-13
+     }
+    ]
+   },
+   "earlier_public_raw_mu2=1GeV2": {
+    "-3": {
+     "metric": [
+      5.0543120858830214e-08,
+      1.0162341496229771e-13,
+      1.628134379855262e-11,
+      3.349085562471915e-11
+     ],
+     "longW": [
+      -4.34959138767467e-23,
+      -6.57608586979657e-23,
+      8.69918277534934e-23,
+      1.315217173959314e-22
+     ],
+     "total": [
+      5.054312085883017e-08,
+      1.0162341489653685e-13,
+      1.6281343798558823e-11,
+      3.3490855624719874e-11
+     ],
+     "total_with_colour": [
+      5.896697433530186e-08,
+      1.1856065071262634e-13,
+      1.899490109831863e-11,
+      3.907266489550652e-11
+     ]
+    },
+    "-2": {
+     "metric": [
+      -1.2250164409551125e-06,
+      4.203060732336472e-07,
+      4.1671125382344845e-10,
+      2.3280696254838136e-10
+     ],
+     "longW": [
+      -2.1688733368168893e-08,
+      -6.759838528337808e-18,
+      7.285651808485386e-15,
+      3.5451818370180973e-15
+     ],
+     "total": [
+      -1.2467051743232813e-06,
+      4.2030607322688734e-07,
+      4.1671853947525693e-10,
+      2.3281050773021838e-10
+     ],
+     "total_with_colour": [
+      -1.4544893700438282e-06,
+      4.903570854313685e-07,
+      4.861716293877998e-10,
+      2.7161225901858814e-10
+     ]
+    },
+    "-1": {
+     "metric": [
+      1.3691333728556303e-05,
+      -9.552077383616699e-06,
+      2.2767958145975228e-09,
+      1.7984762130802937e-09
+     ],
+     "longW": [
+      4.8723471022218e-07,
+      -1.9440615224238967e-07,
+      6.355726250572853e-13,
+      1.6749891402315255e-13
+     ],
+     "total": [
+      1.4178568438778484e-05,
+      -9.746483535859088e-06,
+      2.27743138722258e-09,
+      1.7986437119943168e-09
+     ],
+     "total_with_colour": [
+      1.6541663178574898e-05,
+      -1.137089745850227e-05,
+      2.65700328509301e-09,
+      2.0984176639933697e-09
+     ]
+    },
+    "0": {
+     "metric": [
+      -9.394192815155545e-05,
+      0.00010737906249256637,
+      6.450712199730154e-09,
+      1.3153418547086178e-08
+     ],
+     "longW": [
+      -4.621522273258791e-06,
+      4.177067867309739e-06,
+      8.873032491653961e-12,
+      3.336835454249723e-12
+     ],
+     "total": [
+      -9.856345042481424e-05,
+      0.0001115561303598761,
+      6.459585232221808e-09,
+      1.3156755382540427e-08
+     ],
+     "total_with_colour": [
+      -0.00011499069216228328,
+      0.0001301488187531888,
+      7.536182770925443e-09,
+      1.5349547946297165e-08
+     ]
+    }
+   }
+  }
+ },
+ "D107_D110_summary": {
+  "charts": [
+   "raw|mu2=1GeV2",
+   "exp|mu2=1GeV2",
+   "raw|mu=mt",
+   "exp|mu=mt"
+  ],
+  "producer_sigma": "1 sigma = max(|route1 - ladder| (robust), |route1 - route2|, 1e-14 |route1|) per entry; Part C input uncertainty = 3 sigma (partC_input_unc_3sigma)",
+  "review_agreement_vs_producer": {
+   "entries": 128,
+   "rule": "|producer - review| <= 0.26 x 3 sqrt(sigma_prod^2 + sigma_rev^2), 4 graphs x 4 charts x eps^-3..eps^0 x Re/Im",
+   "worst_ratio_stored": 0.25560626809979964
+  },
+  "review_agreement_vs_earlier_public": {
+   "entries": 96,
+   "rule": "|review - public| <= 0.25 x 2 allowance_pub, colour stripped raw mu^2 = 1 GeV^2, metric/longW/total x eps^-3..eps^0 x Re/Im",
+   "worst_ratio_stored": 0.25
+  },
+  "review_precision": {
+   "worst_rel_per_entry": 4.458992627123869e-08,
+   "worst_rel_vs_order_scale": 7.854971628690194e-10
+  },
+  "producer_gates": {
+   "max_positive_ImF_rel_over_all_direct_points": 0.0,
+   "worst_rel_precision_total": 8.42653791818485e-10,
+   "rel_target": 1e-08,
+   "rel_hard": 1e-07,
+   "worst_two_route_ratio_to_3s1_3s2_literal": 1000000000.0,
+   "worst_two_route_ratio_to_3s1_3s2_robust": 0.8565111332360336,
+   "worst_R1_minus_pub_over_allowance": 0.5,
+   "worst_abs_Im_eps_m3_total_with_colour_all_charts": 2.821359810331401e-20,
+   "lambda1": 3.0,
+   "lambda2": 2.0,
+   "worst_rel_sigma_per_chart_vs_coefficient": {
+    "raw|mu2=1GeV2": {
+     "rel": 1.1577069951154718e-09,
+     "graph": "D110",
+     "order": -1
+    },
+    "exp|mu2=1GeV2": {
+     "rel": 1.2623682334638798e-09,
+     "graph": "D110",
+     "order": -1
+    },
+    "raw|mu=mt": {
+     "rel": 1.4089840913893918e-07,
+     "graph": "D110",
+     "order": 0
+    },
+    "exp|mu=mt": {
+     "rel": 2.067317705092121e-07,
+     "graph": "D110",
+     "order": 0
+    }
+   },
+   "worst_rel_sigma_per_chart_vs_order_scale(max transported term)": {
+    "raw|mu2=1GeV2": {
+     "rel": 1.1577069951154718e-09,
+     "graph": "D110",
+     "order": -1
+    },
+    "exp|mu2=1GeV2": {
+     "rel": 1.157582765788104e-09,
+     "graph": "D110",
+     "order": -1
+    },
+    "raw|mu=mt": {
+     "rel": 1.0381724521811976e-09,
+     "graph": "D110",
+     "order": 0
+    },
+    "exp|mu=mt": {
+     "rel": 1.0430415929382878e-09,
+     "graph": "D110",
+     "order": 0
+    }
+   }
+  },
+  "supersedes": "the D107-D110 values of benchmarks/qqbar-nl1-penta-bubbles (allowance-level precision ~1e-5 relative), precision upgrade only; the graphs are not new"
+ },
+ "X": {
+  "definition": "X = O(eps^1) coefficient of the non-fermionic one-loop bare HV interference 2<M0|M1> (21 Feynman-gauge gluon and ghost loop graphs, closed quark loops excluded), exp measure, mu^2 = 1 GeV^2, GeV^-2",
+  "producer_route_A": [
+   0.0343348523663513,
+   0.0033934540859962537
+  ],
+  "producer_route_B": [
+   0.03433485236635003,
+   0.003393454085996499
+  ],
+  "review_setting_A": [
+   0.03433485236763203,
+   0.003393454086694431
+  ],
+  "review_setting_Bprime": [
+   0.0343348523788898,
+   0.0033934540882372046
+  ],
+  "public_golden_M1_gauge_eps1": [
+   0.03433485236635208,
+   0.00339345408599569
+  ],
+  "public_golden_abs_err_model": 1.750294112050648e-10,
+  "stored_agreement": {
+   "review_A_vs_producer_rel_re": 3.712017720859408e-11,
+   "review_A_vs_producer_rel_im": 2.023576528597644e-11,
+   "review_Bprime_vs_producer_rel_re": 3.634121902228019e-10,
+   "review_Bprime_vs_producer_rel_im": 6.495107139984709e-11,
+   "review_A_vs_golden_rel_re": 3.7097652341076224e-11,
+   "review_A_vs_golden_rel_im": 2.0252105870670326e-11
+  },
+  "review_series_eps^-2..eps^2_setting_A": [
+   [
+    -5.2475471064912326e-05,
+    -9.382102669041097e-19
+   ],
+   [
+    0.0009895869131251612,
+    9.370700491545273e-05
+   ],
+   [
+    -0.007452516990130655,
+    -0.0008075097583653595
+   ],
+   [
+    0.03433485236763203,
+    0.003393454086694431
+   ],
+   [
+    -0.11347865115079597,
+    -0.009611991285969583
+   ]
+  ],
+  "producer_anchor_gate_vs_one_loop_eps^-2..eps^0": [
+   {
+    "anchor": [
+     -5.247547106491353e-05,
+     1.639e-20
+    ],
+    "mine": [
+     -5.247547106491029e-05,
+     5.39674046885191e-23
+    ],
+    "order": -2,
+    "rel": 6.172589057996952e-14,
+    "rel_im": 3.113079742553122e-16,
+    "rel_re": 6.172510555062288e-14
+   },
+   {
+    "anchor": [
+     0.0009895869131251059,
+     9.370700491618606e-05
+    ],
+    "mine": [
+     0.000989586913125064,
+     9.370700491619227e-05
+    ],
+    "order": -1,
+    "rel": 4.256279620291211e-14,
+    "rel_im": 6.244438438860879e-15,
+    "rel_re": 4.2102239954590376e-14
+   },
+   {
+    "anchor": [
+     -0.007452516989968721,
+     -0.0008075097582034913
+    ],
+    "mine": [
+     -0.007452516989968766,
+     -0.00080750975820356
+    ],
+    "order": 0,
+    "rel": 1.0967589001236885e-14,
+    "rel_im": 9.169844502220418e-15,
+    "rel_re": 6.016806487261347e-15
+   }
+  ],
+  "review_anchors_vs_golden": [
+   {
+    "order": -2,
+    "setting": "A",
+    "rel_modulus": 3.2270715841184997e-14,
+    "rel_re": 2.6859460155919476e-14,
+    "rel_im": 1.7887663375496596e-14,
+    "golden_abs_err_model": 1.712999024964165e-17
+   },
+   {
+    "order": -2,
+    "setting": "Bprime",
+    "rel_modulus": 3.1085546283771886e-13,
+    "rel_re": 2.922257612156047e-13,
+    "rel_im": 1.0599633605937906e-13,
+    "golden_abs_err_model": 1.712999024964165e-17
+   },
+   {
+    "order": -1,
+    "setting": "A",
+    "rel_modulus": 7.378632209838101e-13,
+    "rel_re": 5.126438543693626e-14,
+    "rel_im": 7.360802236620518e-13,
+    "golden_abs_err_model": 2.646619702063866e-16
+   },
+   {
+    "order": -1,
+    "setting": "Bprime",
+    "rel_modulus": 2.9886805724296666e-10,
+    "rel_re": 9.108743262963238e-11,
+    "rel_im": 2.846492495284809e-10,
+    "golden_abs_err_model": 2.646619702063866e-16
+   },
+   {
+    "order": 0,
+    "setting": "A",
+    "rel_modulus": 3.052025121128791e-11,
+    "rel_re": 2.1564118742526797e-11,
+    "rel_im": 2.1598021132926173e-11,
+    "golden_abs_err_model": 1.2994000611549467e-14
+   },
+   {
+    "order": 0,
+    "setting": "Bprime",
+    "rel_modulus": 3.600819369288682e-10,
+    "rel_re": 2.212967541076593e-10,
+    "rel_im": 2.840541285104999e-10,
+    "golden_abs_err_model": 1.2994000611549467e-14
+   }
+  ],
+  "used_in_H": "producer route A; X uncertainty in H: (4/3)/(16 pi^2) x [3 |X_A - X_B| + 1e-12 |X_A|] = 3.2408051696417126017e-16",
+  "H_dependence": "H^(2,n_l^1) depends on X affinely through the light alpha_s counterterm: dH = 2 (16 pi^2)^-1 z1l dX = (4/3)/(16 pi^2) dX; the poles do not depend on X",
+  "libraries_reach_eps1": "no. The OneLOop/CutTools, NinjaRS and TIRust library outputs used in this repository stop at eps^0 (or lower) for triangles, boxes and pentagons (only tadpoles and bubbles carry positive orders), so X is obtained by Feynman-parameter quadrature (producer: two routes, bank masters and own projective quadrature; review: own engine, two settings)",
+  "tolerances": {
+   "hard": 1e-08,
+   "stretch": 1e-11,
+   "stretch_met": false
+  }
+ },
+ "closure": {
+  "born_scale_B_over_16pi2_sq": 6.230715047444878e-08,
+  "gate_hard": 1e-06,
+  "target": 1e-07,
+  "stretch": 1e-08,
+  "mu2=1GeV2": {
+   "producer_rows": [
+    {
+     "order": -4,
+     "component": "re",
+     "residual": -1.4476e-22,
+     "over_born_scale": 2.323e-15,
+     "sigma_lin": 3.923e-18,
+     "over_sigma_lin": 3.69e-05,
+     "prediction": 0.0,
+     "sum87_plus_uv": -1.4476005506466016e-22
+    },
+    {
+     "order": -4,
+     "component": "im",
+     "residual": -8.26666e-23,
+     "over_born_scale": 1.327e-15,
+     "sigma_lin": 3.392e-17,
+     "over_sigma_lin": 2.437e-06,
+     "prediction": 0.0,
+     "sum87_plus_uv": -8.266659934423161e-23
+    },
+    {
+     "order": -3,
+     "component": "re",
+     "residual": 1.38963e-18,
+     "over_born_scale": 2.23e-11,
+     "sigma_lin": 1.18e-17,
+     "over_sigma_lin": 0.1177,
+     "prediction": -1.661524012651968e-07,
+     "sum87_plus_uv": -1.6615240126380716e-07
+    },
+    {
+     "order": -3,
+     "component": "im",
+     "residual": -1.77657e-18,
+     "over_born_scale": 2.851e-11,
+     "sigma_lin": 1.378e-17,
+     "over_sigma_lin": 0.1289,
+     "prediction": 0.0,
+     "sum87_plus_uv": -1.7765718844491376e-18
+    },
+    {
+     "order": -2,
+     "component": "re",
+     "residual": -1.60901e-16,
+     "over_born_scale": 2.582e-09,
+     "sigma_lin": 3.18e-12,
+     "over_sigma_lin": 5.06e-05,
+     "prediction": -1.1899996489977434e-06,
+     "sum87_plus_uv": -1.189999649158644e-06
+    },
+    {
+     "order": -2,
+     "component": "im",
+     "residual": -2.82816e-16,
+     "over_born_scale": 4.539e-09,
+     "sigma_lin": 3.359e-12,
+     "over_sigma_lin": 8.419e-05,
+     "prediction": 8.937797312065239e-07,
+     "sum87_plus_uv": 8.937797309237079e-07
+    },
+    {
+     "order": -1,
+     "component": "re",
+     "residual": -3.70712e-14,
+     "over_born_scale": 5.95e-07,
+     "sigma_lin": 7.757e-12,
+     "over_sigma_lin": 0.004779,
+     "prediction": 3.5259688607024404e-05,
+     "sum87_plus_uv": 3.525968856995325e-05
+    },
+    {
+     "order": -1,
+     "component": "im",
+     "residual": 1.29664e-14,
+     "over_born_scale": 2.081e-07,
+     "sigma_lin": 9.393e-12,
+     "over_sigma_lin": 0.00138,
+     "prediction": -1.0486467763967406e-05,
+     "sum87_plus_uv": -1.048646775100098e-05
+    }
+   ],
+   "review_rows": [
+    {
+     "order": -4,
+     "component": "re",
+     "residual": -1.4476005506466013e-22,
+     "over_born_scale": 2.3233297296114358e-15,
+     "over_sigma_lin": 3.396136425072322e-05
+    },
+    {
+     "order": -4,
+     "component": "im",
+     "residual": -8.266659934423165e-23,
+     "over_born_scale": 1.3267594283280852e-15,
+     "over_sigma_lin": 2.0344343090201455e-05
+    },
+    {
+     "order": -3,
+     "component": "re",
+     "residual": 1.2434178967897112e-18,
+     "over_born_scale": 1.9956263243006402e-11,
+     "over_sigma_lin": 1.779138459925508e-07
+    },
+    {
+     "order": -3,
+     "component": "im",
+     "residual": -1.8364319274976788e-18,
+     "over_born_scale": 2.947385514365276e-11,
+     "over_sigma_lin": 2.627649038673119e-07
+    },
+    {
+     "order": -2,
+     "component": "re",
+     "residual": -1.5915643199789897e-16,
+     "over_born_scale": 2.5543847020121167e-09,
+     "over_sigma_lin": 2.2577869755433823e-05
+    },
+    {
+     "order": -2,
+     "component": "im",
+     "residual": -2.8495141257700324e-16,
+     "over_born_scale": 4.573334046047532e-09,
+     "over_sigma_lin": 3.942053428732552e-05
+    },
+    {
+     "order": -1,
+     "component": "re",
+     "residual": -3.641439511816618e-14,
+     "over_born_scale": 5.844336459119435e-07,
+     "over_sigma_lin": 0.004819120802699363
+    },
+    {
+     "order": -1,
+     "component": "im",
+     "residual": 1.216593596841897e-14,
+     "over_born_scale": 1.9525746043237905e-07,
+     "over_sigma_lin": 0.0013352523226581353
+    }
+   ],
+   "producer_worst_over_born_scale": 5.95e-07,
+   "review_worst_over_born_scale": 5.844336459119435e-07,
+   "hard_pass": [
+    8,
+    8
+   ],
+   "producer_uv_renormalised_eps0": [
+    -0.000537003098608584,
+    0.00014716965566628824
+   ],
+   "producer_ir_subtraction_eps0": [
+    -0.0001686208752388085,
+    9.299420555227611e-05
+   ],
+   "review_uv_renormalised_eps0": [
+    -0.0005370030985978135,
+    0.00014716965568114396
+   ],
+   "review_ir_subtraction_eps0": [
+    -0.00016862087523880848,
+    9.299420555227602e-05
+   ],
+   "producer_sigma_eps0": {
+    "lin": [
+     1.528e-11,
+     3.254e-11
+    ],
+    "rss": [
+     3.568e-12,
+     8.504e-12
+    ],
+    "hybrid": [
+     8.916e-12,
+     1.977e-11
+    ]
+   },
+   "producer_sigma_eps0_by_package_lin": {
+    "benchmarks/qqbar-bridge-partners": [
+     3.79e-19,
+     3.79e-19
+    ],
+    "benchmarks/qqbar-bridge-top-current": [
+     4.26e-12,
+     8.69e-12
+    ],
+    "benchmarks/qqbar-incoming-nonabelian": [
+     3.58e-18,
+     3.57e-18
+    ],
+    "benchmarks/qqbar-light-gluon-polarization14": [
+     2.02e-19,
+     1.97e-19
+    ],
+    "benchmarks/qqbar-topline-eight-bubble": [
+     1.6e-16,
+     1.12e-16
+    ],
+    "benchmarks/qqbar-crossline-dressed-boxes8": [
+     3.5e-12,
+     1.63e-11
+    ],
+    "benchmarks/qqbar-nl1-light-triangle": [
+     2.06e-22,
+     5.7e-23
+    ],
+    "benchmarks/qqbar-nl1-penta-bubbles": [
+     5.36e-13,
+     5.36e-13
+    ],
+    "benchmarks/qqbar-topside-three-gluon-six": [
+     6.99e-12,
+     6.99e-12
+    ]
+   },
+   "producer_sigma_eps0_from_X": 3.24e-16
+  },
+  "mu=mt": {
+   "producer_rows": [
+    {
+     "order": -4,
+     "component": "re",
+     "residual": 1.38503e-22,
+     "over_born_scale": 2.223e-15,
+     "sigma_lin": 2.439e-19,
+     "over_sigma_lin": 0.0005678,
+     "prediction": 0.0,
+     "sum87_plus_uv": 1.3850302521643982e-22
+    },
+    {
+     "order": -4,
+     "component": "im",
+     "residual": 2.52207e-22,
+     "over_born_scale": 4.048e-15,
+     "sigma_lin": 3.024e-17,
+     "over_sigma_lin": 8.339e-06,
+     "prediction": 0.0,
+     "sum87_plus_uv": 2.522070501936995e-22
+    },
+    {
+     "order": -3,
+     "component": "re",
+     "residual": 1.38998e-18,
+     "over_born_scale": 2.231e-11,
+     "sigma_lin": 8.124e-18,
+     "over_sigma_lin": 0.1711,
+     "prediction": -1.661524012651968e-07,
+     "sum87_plus_uv": -1.661524012638068e-07
+    },
+    {
+     "order": -3,
+     "component": "im",
+     "residual": -1.7745e-18,
+     "over_born_scale": 2.848e-11,
+     "sigma_lin": 1.01e-17,
+     "over_sigma_lin": 0.1757,
+     "prediction": 0.0,
+     "sum87_plus_uv": -1.774497035708907e-18
+    },
+    {
+     "order": -2,
+     "component": "re",
+     "residual": -1.32256e-16,
+     "over_born_scale": 2.123e-09,
+     "sigma_lin": 3.18e-12,
+     "over_sigma_lin": 4.159e-05,
+     "prediction": -4.7973450510437506e-08,
+     "sum87_plus_uv": -4.7973450642693045e-08
+    },
+    {
+     "order": -2,
+     "component": "im",
+     "residual": -3.19441e-16,
+     "over_born_scale": 5.127e-09,
+     "sigma_lin": 3.359e-12,
+     "over_sigma_lin": 9.509e-05,
+     "prediction": 8.937797312065239e-07,
+     "sum87_plus_uv": 8.937797308870827e-07
+    },
+    {
+     "order": -1,
+     "component": "re",
+     "residual": -4.00935e-14,
+     "over_born_scale": 6.435e-07,
+     "sigma_lin": 8.949e-12,
+     "over_sigma_lin": 0.00448,
+     "prediction": 5.984784517866335e-07,
+     "sum87_plus_uv": 5.984784116931363e-07
+    },
+    {
+     "order": -1,
+     "component": "im",
+     "residual": 6.75695e-15,
+     "over_born_scale": 1.084e-07,
+     "sigma_lin": 1.428e-11,
+     "over_sigma_lin": 0.0004731,
+     "prediction": -2.1404340460470075e-07,
+     "sum87_plus_uv": -2.140433978477506e-07
+    }
+   ],
+   "review_rows": [
+    {
+     "order": -4,
+     "component": "re",
+     "residual": 1.3850302521643982e-22,
+     "over_born_scale": 2.222907389629988e-15,
+     "over_sigma_lin": 0.0005347022464349457
+    },
+    {
+     "order": -4,
+     "component": "im",
+     "residual": 2.522070501936995e-22,
+     "over_born_scale": 4.047802672297232e-15,
+     "over_sigma_lin": 0.0011109458987218798
+    },
+    {
+     "order": -3,
+     "component": "re",
+     "residual": 1.2437355341449316e-18,
+     "over_born_scale": 1.9961361170817283e-11,
+     "over_sigma_lin": 1.7795939690801447e-07
+    },
+    {
+     "order": -3,
+     "component": "im",
+     "residual": -1.8343570787574483e-18,
+     "over_born_scale": 2.944055481256024e-11,
+     "over_sigma_lin": 2.6246816929213544e-07
+    },
+    {
+     "order": -2,
+     "component": "re",
+     "residual": -1.3363409183493052e-16,
+     "over_born_scale": 2.1447633348235343e-09,
+     "over_sigma_lin": 1.8956876202406084e-05
+    },
+    {
+     "order": -2,
+     "component": "im",
+     "residual": -3.227281291124794e-16,
+     "over_born_scale": 5.179632299904732e-09,
+     "over_sigma_lin": 4.4645431454378596e-05
+    },
+    {
+     "order": -1,
+     "component": "re",
+     "residual": -3.943962400538263e-14,
+     "over_born_scale": 6.329871243519028e-07,
+     "over_sigma_lin": 0.004502328707254178
+    },
+    {
+     "order": -1,
+     "component": "im",
+     "residual": 5.964825337503892e-15,
+     "over_born_scale": 9.57325971751826e-08,
+     "over_sigma_lin": 0.0004256905570158243
+    }
+   ],
+   "producer_worst_over_born_scale": 6.435e-07,
+   "review_worst_over_born_scale": 6.329871243519028e-07,
+   "hard_pass": [
+    8,
+    8
+   ],
+   "producer_uv_renormalised_eps0": [
+    5.790125957840514e-06,
+    5.798951130975197e-06
+   ],
+   "producer_ir_subtraction_eps0": [
+    -5.587605775963799e-07,
+    9.94581322058471e-07
+   ],
+   "review_uv_renormalised_eps0": [
+    5.790125996310851e-06,
+    5.79895114387217e-06
+   ],
+   "review_ir_subtraction_eps0": [
+    -5.587605775963816e-07,
+    9.945813220584762e-07
+   ],
+   "producer_sigma_eps0": {
+    "lin": [
+     3.666e-11,
+     1.224e-10
+    ],
+    "rss": [
+     1.27e-11,
+     6.141e-11
+    ],
+    "hybrid": [
+     2.79e-11,
+     1.103e-10
+    ]
+   },
+   "producer_sigma_eps0_by_package_lin": {
+    "benchmarks/qqbar-bridge-partners": [
+     3.78e-20,
+     3.74e-20
+    ],
+    "benchmarks/qqbar-bridge-top-current": [
+     1.29e-12,
+     4.06e-12
+    ],
+    "benchmarks/qqbar-incoming-nonabelian": [
+     2.08e-19,
+     2.08e-19
+    ],
+    "benchmarks/qqbar-light-gluon-polarization14": [
+     1.49e-20,
+     1.43e-20
+    ],
+    "benchmarks/qqbar-topline-eight-bubble": [
+     3.05e-16,
+     3.47e-16
+    ],
+    "benchmarks/qqbar-crossline-dressed-boxes8": [
+     2.69e-11,
+     1.1e-10
+    ],
+    "benchmarks/qqbar-nl1-light-triangle": [
+     1.2e-22,
+     1.65e-23
+    ],
+    "benchmarks/qqbar-nl1-penta-bubbles": [
+     1.43e-12,
+     1.43e-12
+    ],
+    "benchmarks/qqbar-topside-three-gluon-six": [
+     6.99e-12,
+     6.99e-12
+    ]
+   },
+   "producer_sigma_eps0_from_X": 3.24e-16
+  }
+ },
+ "H2_nl1": {
+  "mu2=1GeV2": {
+   "producer": [
+    -0.0003683822233697754,
+    5.417545011401213e-05
+   ],
+   "producer_string": "(-0.0003683822233697754 + 5.4175450114012133e-5j)",
+   "review": [
+    -0.000368382223359005,
+    5.417545012886794e-05
+   ],
+   "sigma_lin_producer": [
+    1.528e-11,
+    3.254e-11
+   ],
+   "sigma_lin_review": [
+    1.0887616425505406e-11,
+    2.3711872097125082e-11
+   ],
+   "sigma_comb": [
+    1.8762158495997606e-11,
+    4.0262941749832676e-11
+   ],
+   "abs_diff": [
+    1.0770410171362377e-14,
+    1.4855805930032162e-14
+   ],
+   "abs_diff_over_sigma_comb": [
+    0.0005740496315314653,
+    0.0003689697097230582
+   ]
+  },
+  "mu=mt": {
+   "producer": [
+    6.348886535436894e-06,
+    4.804369808916726e-06
+   ],
+   "producer_string": "(6.3488865354368938e-6 + 4.804369808916726e-6j)",
+   "review": [
+    6.348886573907232e-06,
+    4.8043698218136935e-06
+   ],
+   "sigma_lin_producer": [
+    3.666e-11,
+    1.224e-10
+   ],
+   "sigma_lin_review": [
+    3.4245635306217486e-11,
+    1.1725301696617861e-10
+   ],
+   "sigma_comb": [
+    5.016691277651486e-11,
+    1.6949935099483705e-10
+   ],
+   "abs_diff": [
+    3.8470338263455525e-14,
+    1.2896967700607234e-14
+   ],
+   "abs_diff_over_sigma_comb": [
+    0.000766846834582674,
+    7.608859635692692e-05
+   ]
+  }
+ },
+ "H2_nl1_note": "complete two-loop finite hard remainder H^(2,n_l^1) (per light flavour, exp measure) at sqrt(s) = 500 GeV: eps^0 of the UV-renormalised 87-graph sum minus the minimal Becher-Neubert IR subtraction; H = uv_renormalised_eps0 - ir_subtraction_eps0",
+ "rg_check": {
+  "method": "integrate dH/dln mu = a [G0 H1_nl + 4 beta0_l H1_non-nl + 4 beta0_pure H1_nl] + a^2 [G1_nl + 2 beta1_l] P0 from mu^2 = 1 GeV^2 to mu = m_t (Gauss-Legendre, 8/12/16 nodes) and compare with the direct H(mu = m_t)",
+  "review_stored": {
+   "8": {
+    "delta": [
+     0.0003747311107158732,
+     -4.937108049532036e-05
+    ],
+    "pred_mt": [
+     6.348887356868202e-06,
+     4.804369633547576e-06
+    ],
+    "direct_mt": [
+     6.348886573907232e-06,
+     4.8043698218136935e-06
+    ],
+    "mismatch": [
+     7.829609695504149e-13,
+     -1.8826611768168891e-13
+    ],
+    "sigma_comb": [
+     3.593471481666975e-11,
+     1.1962659765295254e-10
+    ],
+    "mismatch_over_sigma": [
+     0.021788428641910558,
+     0.0015737814280053818
+    ]
+   },
+   "12": {
+    "delta": [
+     0.0003747311107158731,
+     -4.937108049532036e-05
+    ],
+    "pred_mt": [
+     6.348887356868093e-06,
+     4.804369633547576e-06
+    ],
+    "direct_mt": [
+     6.348886573907232e-06,
+     4.8043698218136935e-06
+    ],
+    "mismatch": [
+     7.829608611301976e-13,
+     -1.8826611768168891e-13
+    ],
+    "sigma_comb": [
+     3.593471481666975e-11,
+     1.1962659765295254e-10
+    ],
+    "mismatch_over_sigma": [
+     0.021788425624766333,
+     0.0015737814280053818
+    ]
+   },
+   "16": {
+    "delta": [
+     0.00037473111071587294,
+     -4.937108049532035e-05
+    ],
+    "pred_mt": [
+     6.348887356867931e-06,
+     4.804369633547589e-06
+    ],
+    "direct_mt": [
+     6.348886573907232e-06,
+     4.8043698218136935e-06
+    ],
+    "mismatch": [
+     7.829606984998717e-13,
+     -1.8826610412916176e-13
+    ],
+    "sigma_comb": [
+     3.593471481666975e-11,
+     1.1962659765295254e-10
+    ],
+    "mismatch_over_sigma": [
+     0.021788421099049996,
+     0.0015737813147151318
+    ]
+   }
+  }
+ },
+ "sigma_attribution": {
+  "producer_mu2=1GeV2": {
+   "coupled-incoming-vertex-light-loop": {
+    "n": 10,
+    "sigma_lin_re": [
+     3.56e-18,
+     3.56e-18,
+     3.56e-18,
+     3.56e-18,
+     3.58e-18
+    ],
+    "sigma_lin_im": [
+     3.56e-18,
+     3.56e-18,
+     3.56e-18,
+     3.56e-18,
+     3.57e-18
+    ],
+    "share_of_sigma_lin_eps^-1": [
+     4.59e-07,
+     3.79e-07
+    ]
+   },
+   "light-bubble-boxes": {
+    "n": 8,
+    "sigma_lin_re": [
+     0.0,
+     7.48e-18,
+     5.85e-14,
+     5.34e-13,
+     3.5e-12
+    ],
+    "sigma_lin_im": [
+     0.0,
+     9.46e-18,
+     2.38e-13,
+     2.09e-12,
+     1.63e-11
+    ],
+    "share_of_sigma_lin_eps^-1": [
+     0.0688,
+     0.222
+    ]
+   },
+   "light-bubble-x-one-loop-top-current": {
+    "n": 11,
+    "sigma_lin_re": [
+     1.31e-38,
+     7.21e-38,
+     4.1e-23,
+     5.81e-21,
+     1.81e-20
+    ],
+    "sigma_lin_im": [
+     2.26e-39,
+     6.31e-38,
+     1e-23,
+     5.04e-20,
+     9.1e-21
+    ],
+    "share_of_sigma_lin_eps^-1": [
+     7.5e-10,
+     5.37e-09
+    ]
+   },
+   "light-triangle-to-top-line": {
+    "n": 6,
+    "sigma_lin_re": [
+     0.0,
+     1.6e-32,
+     2e-24,
+     1.16e-22,
+     2.06e-22
+    ],
+    "sigma_lin_im": [
+     3e-17,
+     1.6e-32,
+     9.3e-31,
+     2.1e-24,
+     5.7e-23
+    ],
+    "share_of_sigma_lin_eps^-1": [
+     1.49e-11,
+     2.24e-13
+    ]
+   },
+   "nonabelian-top-vertex-light-bubble": {
+    "n": 6,
+    "sigma_lin_re": [
+     0.0,
+     0.0,
+     3.12e-12,
+     6.99e-12,
+     6.99e-12
+    ],
+    "sigma_lin_im": [
+     0.0,
+     0.0,
+     3.12e-12,
+     6.99e-12,
+     6.99e-12
+    ],
+    "share_of_sigma_lin_eps^-1": [
+     0.901,
+     0.744
+    ]
+   },
+   "one-loop-incoming-vertex-x-light-bubble": {
+    "n": 4,
+    "sigma_lin_re": [
+     1.1e-39,
+     5.5e-24,
+     6.5e-23,
+     2e-22,
+     6.5e-21
+    ],
+    "sigma_lin_im": [
+     6.05e-39,
+     6.5e-39,
+     1e-23,
+     6.5e-22,
+     6.5e-21
+    ],
+    "share_of_sigma_lin_eps^-1": [
+     2.58e-11,
+     6.92e-11
+    ]
+   },
+   "penta-bubble": {
+    "n": 4,
+    "sigma_lin_re": [
+     0.0,
+     3.89e-19,
+     8.79e-16,
+     9.05e-14,
+     5.36e-13
+    ],
+    "sigma_lin_im": [
+     0.0,
+     3.89e-19,
+     8.79e-16,
+     9.05e-14,
+     5.36e-13
+    ],
+    "share_of_sigma_lin_eps^-1": [
+     0.0117,
+     0.00963
+    ]
+   },
+   "s-channel-bubble-chain-gluon-ghost": {
+    "n": 8,
+    "sigma_lin_re": [
+     2.11e-39,
+     1.12e-37,
+     1.12e-22,
+     2.02e-21,
+     1.12e-20
+    ],
+    "sigma_lin_im": [
+     2.2e-39,
+     2.11e-38,
+     2.02e-37,
+     3.1e-22,
+     1.12e-20
+    ],
+    "share_of_sigma_lin_eps^-1": [
+     2.6e-10,
+     3.3e-11
+    ]
+   },
+   "s-channel-gluon-two-loop-self-energy": {
+    "n": 14,
+    "sigma_lin_re": [
+     0.0,
+     0.0,
+     7.9e-22,
+     1.79e-20,
+     2.02e-19
+    ],
+    "sigma_lin_im": [
+     0.0,
+     0.0,
+     0.0,
+     1.68e-20,
+     1.97e-19
+    ],
+    "share_of_sigma_lin_eps^-1": [
+     2.3e-09,
+     1.79e-09
+    ]
+   },
+   "top-line-dressed-gluon": {
+    "n": 8,
+    "sigma_lin_re": [
+     0.0,
+     6.98e-23,
+     1.44e-20,
+     6.84e-18,
+     1.6e-16
+    ],
+    "sigma_lin_im": [
+     0.0,
+     9.61e-24,
+     2.28e-21,
+     1.14e-17,
+     1.12e-16
+    ],
+    "share_of_sigma_lin_eps^-1": [
+     8.81e-07,
+     1.21e-06
+    ]
+   }
+  },
+  "review": {
+   "mu2=1GeV2": {
+    "coupled-incoming-vertex-light-loop": {
+     "n": 10,
+     "share_of_sigma_lin_eps^-1": [
+      4.713820888755186e-07,
+      3.909274616057517e-07
+     ],
+     "sigma_lin_eps^-1": [
+      3.561872453233559e-18,
+      3.561872453233559e-18
+     ]
+    },
+    "light-bubble-boxes": {
+     "n": 8,
+     "share_of_sigma_lin_eps^-1": [
+      0.07065222608254997,
+      0.2292711180370582
+     ],
+     "sigma_lin_eps^-1": [
+      5.338646159496326e-13,
+      2.0889667773757704e-12
+     ]
+    },
+    "light-bubble-x-one-loop-top-current": {
+     "n": 11,
+     "share_of_sigma_lin_eps^-1": [
+      0.0,
+      0.0
+     ],
+     "sigma_lin_eps^-1": [
+      0.0,
+      0.0
+     ]
+    },
+    "light-triangle-to-top-line": {
+     "n": 6,
+     "share_of_sigma_lin_eps^-1": [
+      3.688754267969801e-18,
+      3.0591644792970195e-18
+     ],
+     "sigma_lin_eps^-1": [
+      2.787308326706286e-29,
+      2.787308326706286e-29
+     ]
+    },
+    "mixed-light-top-nl-nh": {
+     "n": 8,
+     "share_of_sigma_lin_eps^-1": [
+      1.1439437970052824e-09,
+      9.48697575356996e-10
+     ],
+     "sigma_lin_eps^-1": [
+      8.643904795620106e-21,
+      8.643904795620106e-21
+     ]
+    },
+    "nonabelian-top-vertex-light-bubble": {
+     "n": 6,
+     "share_of_sigma_lin_eps^-1": [
+      0.9249139245304697,
+      0.7670513183541727
+     ],
+     "sigma_lin_eps^-1": [
+      6.98886425077387e-12,
+      6.98886425077387e-12
+     ]
+    },
+    "one-loop-incoming-vertex-x-light-bubble": {
+     "n": 4,
+     "share_of_sigma_lin_eps^-1": [
+      2.493533965854352e-08,
+      1.8733741246534294e-08
+     ],
+     "sigma_lin_eps^-1": [
+      1.884172129952161e-19,
+      1.7068945890358002e-19
+     ]
+    },
+    "penta-bubbles(own D107-D110)": {
+     "n": 4,
+     "share_of_sigma_lin_eps^-1": [
+      0.00443237715740696,
+      0.0036758671827303935
+     ],
+     "sigma_lin_eps^-1": [
+      3.3492070385980784e-14,
+      3.3492070385980784e-14
+     ]
+    },
+    "s-channel-bubble-chain-gluon-ghost": {
+     "n": 8,
+     "share_of_sigma_lin_eps^-1": [
+      6.77854613575365e-08,
+      3.6307330575146854e-08
+     ],
+     "sigma_lin_eps^-1": [
+      5.122026764213709e-19,
+      3.3080838090745534e-19
+     ]
+    },
+    "s-channel-gluon-two-loop-self-energy": {
+     "n": 14,
+     "share_of_sigma_lin_eps^-1": [
+      2.3631761638951306e-09,
+      1.8459893094767235e-09
+     ],
+     "sigma_lin_eps^-1": [
+      1.7856707496875317e-20,
+      1.6819433568010153e-20
+     ]
+    },
+    "top-line-dressed-gluon": {
+     "n": 8,
+     "share_of_sigma_lin_eps^-1": [
+      9.046195636856711e-07,
+      1.2476628182401365e-06
+     ],
+     "sigma_lin_eps^-1": [
+      6.835515350688362e-18,
+      1.1367878339780227e-17
+     ]
+    }
+   },
+   "mu=mt": {
+    "coupled-incoming-vertex-light-loop": {
+     "n": 10,
+     "share_of_sigma_lin_eps^-1": [
+      2.3678314555738475e-08,
+      1.4802757959376979e-08
+     ],
+     "sigma_lin_eps^-1": [
+      2.074179572128657e-19,
+      2.074179572128657e-19
+     ]
+    },
+    "light-bubble-boxes": {
+     "n": 8,
+     "share_of_sigma_lin_eps^-1": [
+      0.19875995638715213,
+      0.4990957015920343
+     ],
+     "sigma_lin_eps^-1": [
+      1.741102984019194e-12,
+      6.993386716315585e-12
+     ]
+    },
+    "light-bubble-x-one-loop-top-current": {
+     "n": 11,
+     "share_of_sigma_lin_eps^-1": [
+      0.0,
+      0.0
+     ],
+     "sigma_lin_eps^-1": [
+      0.0,
+      0.0
+     ]
+    },
+    "light-triangle-to-top-line": {
+     "n": 6,
+     "share_of_sigma_lin_eps^-1": [
+      1.378896179632209e-18,
+      8.620320652534976e-19
+     ],
+     "sigma_lin_eps^-1": [
+      1.207889303584841e-29,
+      1.207889303584841e-29
+     ]
+    },
+    "mixed-light-top-nl-nh": {
+     "n": 8,
+     "share_of_sigma_lin_eps^-1": [
+      9.867665244166898e-10,
+      6.168879118896542e-10
+     ],
+     "sigma_lin_eps^-1": [
+      8.643904795620106e-21,
+      8.643904795620106e-21
+     ]
+    },
+    "nonabelian-top-vertex-light-bubble": {
+     "n": 6,
+     "share_of_sigma_lin_eps^-1": [
+      0.7978312405581561,
+      0.4987729476526301
+     ],
+     "sigma_lin_eps^-1": [
+      6.98886425077387e-12,
+      6.98886425077387e-12
+     ]
+    },
+    "one-loop-incoming-vertex-x-light-bubble": {
+     "n": 4,
+     "share_of_sigma_lin_eps^-1": [
+      9.149536507210382e-10,
+      2.813742785158873e-10
+     ],
+     "sigma_lin_eps^-1": [
+      8.014836390921187e-21,
+      3.942648945701306e-21
+     ]
+    },
+    "penta-bubbles(own D107-D110)": {
+     "n": 4,
+     "share_of_sigma_lin_eps^-1": [
+      0.0034079522261149884,
+      0.002130518699781113
+     ],
+     "sigma_lin_eps^-1": [
+      2.985307452335107e-14,
+      2.985307452335107e-14
+     ]
+    },
+    "s-channel-bubble-chain-gluon-ghost": {
+     "n": 8,
+     "share_of_sigma_lin_eps^-1": [
+      4.976756249338677e-09,
+      1.1175681981561447e-09
+     ],
+     "sigma_lin_eps^-1": [
+      4.3595527559794997e-20,
+      1.5659494895731363e-20
+     ]
+    },
+    "s-channel-gluon-two-loop-self-energy": {
+     "n": 14,
+     "share_of_sigma_lin_eps^-1": [
+      5.580313315967222e-10,
+      3.729594435993914e-10
+     ],
+     "sigma_lin_eps^-1": [
+      4.888258350825745e-21,
+      5.225950875298149e-21
+     ]
+    },
+    "top-line-dressed-gluon": {
+     "n": 8,
+     "share_of_sigma_lin_eps^-1": [
+      8.197137546734314e-07,
+      8.148640066495365e-07
+     ],
+     "sigma_lin_eps^-1": [
+      7.180551305432585e-18,
+      1.1417968741323088e-17
+     ]
+    }
+   }
+  }
+ },
+ "negative_controls_upstream": {
+  "producer": {
+   "N1_omit_D110": {
+    "failed_loudly": true,
+    "failing_components": [
+     "eps^-3 re",
+     "eps^-2 re",
+     "eps^-2 im",
+     "eps^-1 re",
+     "eps^-1 im"
+    ],
+    "worst_residual_over_born_scale": "239.2",
+    "worst_residual_over_sigma_lin": "4.996e+9"
+   },
+   "N2_flip_sign_D107": {
+    "failed_loudly": true,
+    "failing_components": [
+     "eps^-3 re",
+     "eps^-2 re",
+     "eps^-2 im",
+     "eps^-1 re",
+     "eps^-1 im"
+    ],
+    "worst_residual_over_born_scale": "476.3",
+    "worst_residual_over_sigma_lin": "1.054e+10"
+   },
+   "N4_alpha_s_counterterm_doubled": {
+    "failed_loudly": true,
+    "failing_components": [
+     "eps^-3 re",
+     "eps^-2 re",
+     "eps^-2 im",
+     "eps^-1 re",
+     "eps^-1 im"
+    ],
+    "worst_residual_over_born_scale": "1160.0",
+    "worst_residual_over_sigma_lin": "3.754e+10"
+   },
+   "N3_X_plus_1pct_routeA_only": {
+    "failed_loudly": true,
+    "two_route_rel": "0.009952",
+    "H_shift": "(2.89904e-6 + 2.86524e-7j)",
+    "H_shift_over_sigma_lin": [
+     "1.897e+5",
+     "8806.0"
+    ]
+   }
+  },
+  "review": {
+   "NC1_drop_largest_eps-1_public_graph": {
+    "mu2_1GeV2": {
+     "dropped_graph": "D114",
+     "worst_pole_residual_over_born_scale": 236.792330929884,
+     "worst_at": [
+      -1,
+      "re"
+     ],
+     "worst_over_sigma_lin": 1953865.759719061,
+     "pole_hard_gate_pass": false,
+     "H_shift": [
+      0.00011931173640125007,
+      -1.1577593350168994e-05
+     ],
+     "H_shift_over_sigma_lin": [
+      10958480.877572943,
+      488261.4625596224
+     ]
+    },
+    "mu_mt": {
+     "dropped_graph": "D014",
+     "worst_pole_residual_over_born_scale": 24.05851707358672,
+     "worst_at": [
+      -1,
+      "im"
+     ],
+     "worst_over_sigma_lin": 106980.10748353897,
+     "pole_hard_gate_pass": false,
+     "H_shift": [
+      -3.616224459062117e-06,
+      -1.3339019814887451e-06
+     ],
+     "H_shift_over_sigma_lin": [
+      105596.65273330675,
+      11376.270018480687
+     ]
+    },
+    "failed_loudly": true
+   },
+   "NC2_flip_sign_D107": {
+    "mu2_1GeV2": {
+     "dropped_graph": null,
+     "worst_pole_residual_over_born_scale": 476.2825549519861,
+     "worst_at": [
+      -1,
+      "re"
+     ],
+     "worst_over_sigma_lin": 3927328.9356063977,
+     "pole_hard_gate_pass": false,
+     "H_shift": [
+      0.00018380079309798312,
+      -0.00024560339267045827
+     ],
+     "H_shift_over_sigma_lin": [
+      16881637.441544145,
+      10357823.779769635
+     ]
+    },
+    "mu_mt": {
+     "dropped_graph": null,
+     "worst_pole_residual_over_born_scale": 43.99478420298173,
+     "worst_at": [
+      -1,
+      "re"
+     ],
+     "worst_over_sigma_lin": 312927.34443744743,
+     "pole_hard_gate_pass": false,
+     "H_shift": [
+      -3.028141076051475e-06,
+      4.646158916163718e-06
+     ],
+     "H_shift_over_sigma_lin": [
+      88424.14658027088,
+      39625.06924238796
+     ]
+    },
+    "failed_loudly": true
+   },
+   "NC3_X_times_1.01": {
+    "mu2_1GeV2": {
+     "dropped_graph": null,
+     "worst_pole_residual_over_born_scale": 5.844336459119435e-07,
+     "worst_at": [
+      -1,
+      "re"
+     ],
+     "worst_over_sigma_lin": 0.004819120802699363,
+     "pole_hard_gate_pass": true,
+     "H_shift": [
+      2.899039901727756e-06,
+      2.8652398724986075e-07
+     ],
+     "H_shift_over_sigma_lin": [
+      266269.47427505295,
+      12083.56666551858
+     ]
+    },
+    "mu_mt": {
+     "dropped_graph": null,
+     "worst_pole_residual_over_born_scale": 6.329871243519028e-07,
+     "worst_at": [
+      -1,
+      "re"
+     ],
+     "worst_over_sigma_lin": 0.004502328707254178,
+     "pole_hard_gate_pass": true,
+     "H_shift": [
+      2.8990399017278117e-06,
+      2.865239872498404e-07
+     ],
+     "H_shift_over_sigma_lin": [
+      84654.28881097367,
+      2443.6385063975595
+     ]
+    },
+    "X_gate": {
+     "rel_change_of_X": 0.01,
+     "X_tolerance": 1e-08,
+     "flagged": true
+    },
+    "failed_loudly": true
+   },
+   "NC4_beta0_light_doubled": {
+    "mu2_1GeV2": {
+     "dropped_graph": null,
+     "worst_pole_residual_over_born_scale": 709.1997659041601,
+     "worst_at": [
+      -1,
+      "re"
+     ],
+     "worst_over_sigma_lin": 5847916.814928216,
+     "pole_hard_gate_pass": false,
+     "H_shift": [
+      0.00020146736725870377,
+      2.825639710771113e-05
+     ],
+     "H_shift_over_sigma_lin": [
+      18504267.54443194,
+      1191656.1034055613
+     ]
+    },
+    "mu_mt": {
+     "dropped_graph": null,
+     "worst_pole_residual_over_born_scale": 55.32489678690187,
+     "worst_at": [
+      -1,
+      "re"
+     ],
+     "worst_over_sigma_lin": 393516.4894303019,
+     "pole_hard_gate_pass": false,
+     "H_shift": [
+      -3.6293405153385373e-06,
+      1.059254470080034e-07
+     ],
+     "H_shift_over_sigma_lin": [
+      105979.65208954994,
+      903.3920810631029
+     ]
+    },
+    "failed_loudly": true
+   },
+   "NC5_one_loop_UV_CT_doubled": {
+    "mu2_1GeV2": {
+     "dropped_graph": null,
+     "worst_pole_residual_over_born_scale": 346.0810564043671,
+     "worst_at": [
+      -1,
+      "re"
+     ],
+     "worst_over_sigma_lin": 2853713.898925226,
+     "pole_hard_gate_pass": false,
+     "H_shift": [
+      0.0002125289987807238,
+      -0.00012752595931425962
+     ],
+     "H_shift_over_sigma_lin": [
+      19520250.3904208,
+      5378148.076706325
+     ]
+    },
+    "mu_mt": {
+     "dropped_graph": null,
+     "worst_pole_residual_over_born_scale": 145.59637665788486,
+     "worst_at": [
+      -1,
+      "im"
+     ],
+     "worst_over_sigma_lin": 647417.9590632479,
+     "pole_hard_gate_pass": false,
+     "H_shift": [
+      -1.569375988871832e-05,
+      3.3488827570732407e-07
+     ],
+     "H_shift_over_sigma_lin": [
+      458270.3678406874,
+      2856.1164938205548
+     ]
+    },
+    "failed_loudly": true
+   }
+  },
+  "review_public_convention_tests": {
+   "T1_light_triangle_im_flipped": {
+    "exp|mu2=1GeV2": {
+     "worst_residual_over_born_scale": 17.14931661812071,
+     "at": [
+      -1,
+      "im"
+     ],
+     "hard_gate_pass": false,
+     "H": [
+      -0.000368382223359005,
+      1.98275278610813e-05
+     ]
+    },
+    "exp|mu=mt": {
+     "worst_residual_over_born_scale": 17.149316518595793,
+     "at": [
+      -1,
+      "im"
+     ],
+     "hard_gate_pass": false,
+     "H": [
+      6.348886573907232e-06,
+      -7.510462724782246e-06
+     ]
+    }
+   },
+   "T2_nlnh_sum_read_as_raw": {
+    "exp|mu2=1GeV2": {
+     "worst_residual_over_born_scale": 2.052322948527858,
+     "at": [
+      -1,
+      "re"
+     ],
+     "hard_gate_pass": false,
+     "H": [
+      -0.00036595183730553686,
+      5.378418221122801e-05
+     ]
+    },
+    "exp|mu=mt": {
+     "worst_residual_over_born_scale": 2.052322997081469,
+     "at": [
+      -1,
+      "re"
+     ],
+     "hard_gate_pass": false,
+     "H": [
+      6.142490981395971e-06,
+      4.413101904173728e-06
+     ]
+    }
+   }
+  }
+ },
+ "cpu_hours": {
+  "producer": {
+   "setup": 0.0,
+   "part_B": 1.153,
+   "part_A": 2.416,
+   "part_C": 0.002,
+   "total": 3.57
+  },
+  "review": {
+   "D": 0.8553,
+   "X_and_heavy_and_born": 0.8335,
+   "closure": 0.0005,
+   "engine_tests_and_trials": 0.1341,
+   "total_ledgered": 1.8235,
+   "wall_hours_ledgered": 0.2835,
+   "unledgered_estimate_max": 0.15,
+   "cap": 3.5
+  }
+ },
+ "budget_chf": 0
+}
