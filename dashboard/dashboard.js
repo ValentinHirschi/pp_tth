@@ -1151,6 +1151,18 @@ function integralFamilyLinks(graphs) {
   return counts.size ? list : null;
 }
 
+// Work that is not in a public commit is badged as internal research and development, never as a graph count.
+const internalBadge = "internal R&D / not yet public";
+
+function basisBadge(item, withCommit = false) {
+  const isPublic = item.basis === "public";
+  const commit = isPublic && withCommit && item.public?.[0]?.commit ? " · " + item.public[0].commit.slice(0, 7) : "";
+  const badge = element("span", "ifamily-state " + (isPublic ? "ifamily-public" : "ifamily-not-started basis-internal"),
+    isPublic ? "public" + commit : internalBadge);
+  badge.dataset.basis = item.basis;
+  return badge;
+}
+
 function strategyBlock(strategy) {
   const box = element("div", "master-audit pipeline-strategy");
   box.id = "pipeline-strategy";
@@ -1159,7 +1171,7 @@ function strategyBlock(strategy) {
   for (const item of strategy.items) {
     const entry = element("li");
     entry.dataset.strategy = item.id;
-    const basis = element("span", "ifamily-state " + (item.basis === "public" ? "ifamily-public" : "ifamily-not-started"), item.basis);
+    const basis = basisBadge(item);
     entry.append(element("strong", "", item.title + " "), basis, " ", element("span", "", item.text));
     if (item.public?.length) entry.append(workList(item.public, publicItem));
     list.append(entry);
@@ -1397,6 +1409,97 @@ function renderRemaining() {
   byId("remaining-nav").hidden = false;
 }
 
+function percent(part, whole) {
+  if (!whole) return "–";
+  // Rounded to 0.1%, but only a finished set shows 100% (and nothing unfinished rounds up to it).
+  return part === whole ? "100%" : Math.min(99.9, Math.round(1000 * part / whole) / 10).toFixed(1) + "%";
+}
+
+// Summary cards at the top of the coverage section: public graph progress (counted from the per-graph tables of the
+// public releases) next to the production approaches (strategy items with a headline; internal work is badged).
+function progressCard(remaining) {
+  const card = element("article", "summary-card summary-progress");
+  card.id = "summary-progress";
+  card.setAttribute("aria-labelledby", "summary-progress-title");
+  const title = element("h3", "summary-title", "Public graph progress");
+  title.id = "summary-progress-title";
+  const tally = Object.fromEntries(workStates.map(state => [state, remaining.cells.reduce((sum, cell) => sum + cell.tally[state], 0)]));
+  const total = remaining.cells.reduce((sum, cell) => sum + cell.total.count, 0);
+  const open = total - tally.complete;
+  const big = element("p", "summary-big");
+  big.append(element("span", "numeric summary-value", count(tally.complete) + " / " + count(total)),
+    element("span", "summary-unit", " Born × two-loop graphs complete · " + percent(tally.complete, total) + " · " + count(open) + " open"));
+  const rows = element("ul", "summary-rows");
+  const row = (label, part, whole, id) => {
+    const item = element("li");
+    if (id) item.dataset.summary = id;
+    item.append(element("span", "summary-label", label), element("span", "numeric", count(part) + " / " + count(whole)),
+      element("span", "summary-percent", percent(part, whole)));
+    rows.append(item);
+  };
+  const of = predicate => remaining.cells.filter(predicate);
+  const sum = (cells, key) => cells.reduce((acc, cell) => acc + (key === "total" ? cell.total.count : cell.tally[key]), 0);
+  const linear = of(cell => cell.flavour === "n_l^1");
+  if (linear.length > 1) row("All nₗ¹ cells", sum(linear, "complete"), sum(linear, "total"), "n_l^1");
+  for (const flavour of ["n_l^1", "n_l^0"]) {
+    for (const cell of of(item => item.flavour === flavour)) {
+      row((cell.channel === "gg" ? "gg " : "q q̄ ") + (flavour === "n_l^1" ? "nₗ¹" : "nₗ⁰"), cell.tally.complete, cell.total.count, cell.cell);
+    }
+  }
+  card.append(title, big, progressBar(tally, count(tally.complete) + " of " + count(total) + " graphs complete", true), rows);
+  const maximal = remaining.families?.maximal_families || [];
+  if (maximal.length) {
+    const states = {public: 0, partial: 0, "not started": 0};
+    for (const family of maximal) states[family.pipeline?.graph_values?.state || "not started"] += 1;
+    const families = element("p", "summary-families");
+    families.dataset.summary = "maximal-families";
+    families.append(element("span", "numeric", count(maximal.length)), " maximal integral families: ",
+      element("strong", "", count(states.public)), " with every graph public, ", element("strong", "", count(states.partial)),
+      " partial, ", element("strong", "", count(states["not started"])), " not started");
+    card.append(families);
+  }
+  const revision = snapshot.snapshot.revision ? " at " + String(snapshot.snapshot.revision).slice(0, 7) : "";
+  card.append(element("p", "summary-note", "Counted graph by graph from public releases on origin/main" + revision +
+    "; the nₗ² cells are complete and not counted in graphs. Graph counts are never contributions."));
+  return card;
+}
+
+function approachesCard(strategy) {
+  const items = (strategy?.items || []).filter(item => item.headline);
+  if (!items.length) return null;
+  const card = element("article", "summary-card summary-approaches");
+  card.id = "approach-strip";
+  card.setAttribute("aria-labelledby", "approach-strip-title");
+  const title = element("h3", "summary-title", "Production approaches: PreRed vs liveRed + shared RustRed");
+  title.id = "approach-strip-title";
+  const internal = items.filter(item => item.basis !== "public").length;
+  card.append(title, element("p", "summary-note", count(items.length - internal) + " public, " + count(internal) +
+    " marked " + internalBadge + ": measured engineering milestones that set no state and count no graph."));
+  const list = element("ul", "approach-items");
+  for (const item of items) {
+    const entry = element("li");
+    entry.dataset.strategy = item.id;
+    const head = element("span", "approach-head");
+    if (item.track) head.append(element("span", "approach-track", item.track));
+    head.append(basisBadge(item, true));
+    entry.append(head, element("span", "approach-text", item.headline));
+    list.append(entry);
+  }
+  const more = element("a", "summary-more", "Details and what is not measured yet");
+  more.href = "#pipeline-strategy";
+  card.append(list, more);
+  return card;
+}
+
+function renderSummaryCards() {
+  const remaining = snapshot.remaining;
+  const target = byId("summary-cards");
+  if (!remaining?.cells?.length || !target) return;
+  const cards = [progressCard(remaining), approachesCard(remaining.families?.pipeline?.strategy)].filter(Boolean);
+  target.replaceChildren(...cards);
+  target.hidden = false;
+}
+
 function renderSnapshot() {
   const metadata = snapshot.snapshot;
   const meta = byId("snapshot-meta");
@@ -1587,6 +1690,7 @@ async function start() {
     prepareRemaining();
     renderCoverage();
     renderRemaining();
+    renderSummaryCards();
     renderCampaigns(snapshot.campaigns || [], "Archived campaign observations. Checking for an update…");
     createRecords(snapshot.stages, "stage-filter", "timing-records", "stage", name => name,
       {all: "All stages", group: "Stage", record: "Workload"}, ["wall", "cpu"]);

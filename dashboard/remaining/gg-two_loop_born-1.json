@@ -2,8 +2,8 @@
  "schema": "pp-tth-remaining-inventory-v1",
  "cell": "gg-two_loop_born-1",
  "as_of": {
-  "origin_main": "f7a700e1df902dd269d1e6ea0e30acf25ac3ad88",
-  "utc": "2026-12-11T23:48:12Z"
+  "origin_main": "f6e4220216844c164e1367aeb412314a3ba573dd",
+  "utc": "2026-12-12T01:26:26Z"
  },
  "unit": "graphs",
  "total": {
@@ -973,12 +973,12 @@
    "title": "Light-dressed gluon exchanged on the top line",
    "description": "Abelian top-line one-loop corrections (vertex, box, pentagon, top self-energy) whose exchanged gluon carries a light-quark bubble, in graphs with no three- or four-gluon vertex anywhere. 20 have the Higgs vertex inside the loop. Integrating the bubble leaves a one-loop integral with one gluon propagator raised to 1 + eps. The same loops fed by a tree-level s-channel three-gluon vertex are counted in light-dressed-gluon-with-top-line-nonabelian; the two sets share 2 integral families.",
    "count": 48,
-   "status": "partial",
+   "status": "complete",
    "progress": {
-    "complete": 42,
+    "complete": 48,
     "partial": 0,
     "in_progress": 0,
-    "not_started": 6
+    "not_started": 0
    },
    "public": [
     {
@@ -1001,10 +1001,17 @@
      "path": "benchmarks/bubble-insertions-massive-boxes-stage1/README.md",
      "board_post": null,
      "scope": "archived 500 GeV and 1 TeV events, four charts (mu^2 = 1 and mu = m_t, raw and exp), metric, longitudinal and total parts; gauge-dependent building blocks: no sum of graphs, not even a gluon + ghost pair; label: route A central value; route B and the independent review agree within u; partly correlated methods (all x-space contour deformations); D1061: longitudinal and total parts reviewed at both events; D1050: longitudinal and total parts reviewed at 500 GeV only; D1040, D1043, D1052, D1058, D1062, D1068, D1075, D1081, D1088 and D1093: longitudinal and total parts not directly checked by the review (route A against route B only)"
+    },
+    {
+     "what": "GAUGE-DEPENDENT SUBSET: bare Born interference of the 6 light-quark soft five-point bubbles on the gluon joining the two top lines (WP3 stage 2, hosts D1032, D1033, D1034, D1035, D1036 and D1037), per graph and per light flavour, with an independent two-route review and a standard-library verifier",
+     "commit": "0c3a188c2b84c4a1242601d75bd35fe90cb878d1",
+     "path": "benchmarks/bubble-wp3-stage2-soft-fivepoint/README.md",
+     "board_post": null,
+     "scope": "archived 500 GeV and 1 TeV events, all four charts (mu^2 = 1 and mu = m_t, raw and exp), colour components c_AB, c_BA and c_d, metric + longitudinal = total; supported orders eps^-3 to eps^0 only (eps^1 informational, not supported); single Feynman-gauge graphs (not gauge invariant); all released with labels: both routes share one exact one-loop (1+eps)-IBP reduction (checked through the longitudinal part, the two released s-channel box anchors of the gg nₗ¹ cell and exact identities); allowances <= 7.7e-5 S in all 1,296 cells are estimates, not bounds"
     }
    ],
    "in_flight": [],
-   "remains": "6 graphs have no public Born projection: the light-quark graphs on the five-point soft families of the massive-box bubble insertions, whose second stage has not started production. 42 are complete (12 of the n_l top self-energy class of the 70, 18 with the public release benchmarks/gg-light-bubble-three-point26, and 12 bubble insertions on massive boxes with benchmarks/bubble-insertions-massive-boxes-stage1).",
+   "remains": "All 48 graphs are complete: 12 of the n_l top self-energy class of the 70, 18 with the public release benchmarks/gg-light-bubble-three-point26, 12 bubble insertions on massive boxes with benchmarks/bubble-insertions-massive-boxes-stage1, and the 6 light-quark soft five-point bubbles D1032, D1033, D1034, D1035, D1036 and D1037 with benchmarks/bubble-wp3-stage2-soft-fivepoint (12 Dec 2026; WP3 stage 2, a gauge-dependent subset, both events, eps^-3 to eps^0, all with labels).",
    "needs": [
     "One-loop tensor reduction with an eps-shifted gluon index for 30 integral families (5-7 lines incl. the bubble; up to four top propagators); method controls exist for D1032 (benchmarks/two-loop-bubble-insertion.md, reduction/TWO_LOOP_NF.md) but no physical values",
     "Masters of the eps-shifted one-loop families at the archived event (up to the pentagon with four massive lines)",
@@ -1128,6 +1135,12 @@
      "path": "benchmarks/bubble-insertions-massive-boxes-stage1/README.md",
      "commit": "f7ed3a4156b2ac7bd9922f0a83d21c3727d88284",
      "kind": "independent"
+    },
+    {
+     "what": "Independent two-route review (Claude Opus 5.5, fresh context): Route 1 (pure-Rust analytic-eps one-loop masters) against Route 2 (pySecDec one-loop masters) in all 1,296 cells at both events, verdict PASS-WITH-FINDINGS (0 release, 18 release with label, 0 withhold)",
+     "kind": "independent",
+     "commit": "0c3a188c2b84c4a1242601d75bd35fe90cb878d1",
+     "path": "benchmarks/bubble-wp3-stage2-soft-fivepoint/README.md"
     }
    ],
    "caveats": [
@@ -1143,10 +1156,10 @@
    "count": 86,
    "status": "partial",
    "progress": {
-    "complete": 66,
+    "complete": 70,
     "partial": 0,
     "in_progress": 0,
-    "not_started": 20
+    "not_started": 16
    },
    "public": [
     {
@@ -1218,10 +1231,17 @@
      "path": "benchmarks/gg-wp5-box-batch2/README.md",
      "board_post": null,
      "scope": "archived 500 GeV event for all, 1 TeV for D0492 and D0499 (D0156: 1 TeV withheld, not computed by the review); eps^-4 to eps^0, four charts (mu^2 = 1 and mu = m_t, raw and exp), graph, metric and longitudinal parts; single Feynman-gauge graphs (not gauge invariant); route A central value, metric part two-route except host D0492 at 1 TeV, longitudinal part single-route (independently confirmed by the review); D0492 released without a label, D0499 and D0156 with near-cancellation and route labels"
+    },
+    {
+     "what": "GAUGE-DEPENDENT SUBSET: bare Born interference of 4 light-quark insertions on one-loop box hosts that earlier WP5 releases had withheld (D0158, D0162, D0164 and D0468), per graph, with an independent review and a standard-library verifier",
+     "commit": "184bb9f8961548771d0164b28f2e55ba7dd50416",
+     "path": "benchmarks/gg-wp5-withheld-10-graphs/README.md",
+     "board_post": null,
+     "scope": "archived 500 GeV event only (no 1 TeV graph-event released), eps^-4 to eps^0, four charts (mu^2 = 1 and mu = m_t, raw and exp), graph, metric and longitudinal parts; single Feynman-gauge graphs (not gauge invariant); all released with labels: metric part two-route, longitudinal part single-route (independently confirmed by the review); D0468 carries the reduced-precision label (reviewer U/M 8.9e-4); 8 other reviewed graphs stay withheld"
     }
    ],
    "in_flight": [],
-   "remains": "20 graphs have no public Born projection; 66 are complete (2 in the 70, 8 with the public release benchmarks/gg-light-bubble-three-point26, the 6 three-gluon twins with benchmarks/qqbar-topside-three-gluon-six, D0843 and D0844 with benchmarks/bubble-insertions-massive-boxes-stage1, and 24 light-quark insertions on a massless gluon line of one-loop hosts with a three-gluon vertex in the loop with benchmarks/gg-crossline-bubbles-wp4, cross-line release of 11 Dec 2026: 3 without a label and 21 with one, and 6 light-quark insertions on a massless gluon line of one-loop box hosts with one three-gluon vertex, D0464, D0466, D0471, D0477, D0494 and D0505, with benchmarks/gg-wp5-box-batch1-one-ggg, 11 Dec 2026, with labels; D0494 and D0505 at both events, the other four at the archived event only, 4 light-quark insertions on one-loop box hosts with two three-gluon vertices, D0159, D0160, D0165 and D0166, with benchmarks/gg-wp5-box-batch1-two-ggg, 11 Dec 2026, with labels; D0159 and D0165 at both events, D0160 and D0166 at the archived event only, 9 light-quark insertions on one-loop box hosts that need third-order endpoint subtraction, D0155, D0157, D0161, D0163, D0462, D0474, D0487, D0490 and D0502, with benchmarks/gg-wp5-third-order-9hosts, 11 Dec 2026, with labels; D0163, D0490 and D0502 at both events, the other six at the archived event only, 3 light-quark insertions on one-loop box hosts, D0492, D0499 and D0156, with benchmarks/gg-wp5-box-batch2, 11 Dec 2026; D0499 and D0156 with labels, D0156 at the archived event only, and the s-channel boxes D0431 and D0432: metric part with benchmarks/bubble-insertions-massive-boxes-stage1, longitudinal and total parts with benchmarks/bubble-wp3-d0431-d0432-long-total (11 Dec 2026, with labels), each with an independent blind evaluation).",
+   "remains": "16 graphs have no public Born projection; 70 are complete (2 in the 70, 8 with the public release benchmarks/gg-light-bubble-three-point26, the 6 three-gluon twins with benchmarks/qqbar-topside-three-gluon-six, D0843 and D0844 with benchmarks/bubble-insertions-massive-boxes-stage1, and 24 light-quark insertions on a massless gluon line of one-loop hosts with a three-gluon vertex in the loop with benchmarks/gg-crossline-bubbles-wp4, cross-line release of 11 Dec 2026: 3 without a label and 21 with one, and 6 light-quark insertions on a massless gluon line of one-loop box hosts with one three-gluon vertex, D0464, D0466, D0471, D0477, D0494 and D0505, with benchmarks/gg-wp5-box-batch1-one-ggg, 11 Dec 2026, with labels; D0494 and D0505 at both events, the other four at the archived event only, 4 light-quark insertions on one-loop box hosts with two three-gluon vertices, D0159, D0160, D0165 and D0166, with benchmarks/gg-wp5-box-batch1-two-ggg, 11 Dec 2026, with labels; D0159 and D0165 at both events, D0160 and D0166 at the archived event only, 9 light-quark insertions on one-loop box hosts that need third-order endpoint subtraction, D0155, D0157, D0161, D0163, D0462, D0474, D0487, D0490 and D0502, with benchmarks/gg-wp5-third-order-9hosts, 11 Dec 2026, with labels; D0163, D0490 and D0502 at both events, the other six at the archived event only, 3 light-quark insertions on one-loop box hosts, D0492, D0499 and D0156, with benchmarks/gg-wp5-box-batch2, 11 Dec 2026; D0499 and D0156 with labels, D0156 at the archived event only, and the s-channel boxes D0431 and D0432: metric part with benchmarks/bubble-insertions-massive-boxes-stage1, longitudinal and total parts with benchmarks/bubble-wp3-d0431-d0432-long-total (11 Dec 2026, with labels), each with an independent blind evaluation) 4 more, D0158, D0162, D0164 and D0468, are complete with benchmarks/gg-wp5-withheld-10-graphs (12 Dec 2026; withheld WP5 graphs released after a new independent review, a gauge-dependent subset, archived 500 GeV only, all with labels); D0468 with the reduced-precision label.",
    "needs": [
     "Same eps-shifted one-loop reduction as the abelian class for 70 integral families (5-7 lines, 1-3 top propagators)",
     "Masters at the archived event, numerators and Born projection for 76 graphs"
@@ -1424,6 +1444,12 @@
      "kind": "independent",
      "commit": "027538a2c50c1d75aa01852cfeb0a6b563c4277e",
      "path": "benchmarks/gg-wp5-box-batch2/README.md"
+    },
+    {
+     "what": "Independent review (Claude Opus 5.5, fresh context, new evaluator of its own, no producer or prior-review code): all 60 of 60 entries pass for each of the 10 released graphs; binding release table 0 release, 10 release with label, 8 withhold",
+     "kind": "independent",
+     "commit": "184bb9f8961548771d0164b28f2e55ba7dd50416",
+     "path": "benchmarks/gg-wp5-withheld-10-graphs/README.md"
     }
    ],
    "caveats": [
@@ -1435,7 +1461,8 @@
     "Box-insertion release of 11 Dec 2026 (benchmarks/gg-wp5-box-batch1-one-ggg): D0464, D0466, D0471 and D0477 are complete on the archived 500 GeV event only; their 1 TeV events did not converge and are withheld. The review confirms the values only to about 1e-6 of the largest coefficient, coarser than the producer's u.",
     "Box insertions on hosts with two three-gluon vertices (11 Dec 2026, benchmarks/gg-wp5-box-batch1-two-ggg): D0160 and D0166 are complete on the archived 500 GeV event only; their 1 TeV events did not converge and are withheld.",
     "Box insertions on hosts that need third-order endpoint subtraction (11 Dec 2026, benchmarks/gg-wp5-third-order-9hosts): D0155, D0157, D0161, D0462, D0474 and D0487 are complete on the archived 500 GeV event only; their 1 TeV events are withheld (not converged, or above the review's precision gate). Numerator independence is not claimed: a bug common to the producer's exported numerator and its route A would not be detected.",
-    "Box insertions, batch 2 (11 Dec 2026, benchmarks/gg-wp5-box-batch2): D0156 is complete on the archived 500 GeV event only; its 1 TeV event is withheld (not computed by the review). On host D0156 the review's agreement rests on its uncertainty floor, and the same review route failed on sibling hosts, whose graphs stay withheld."
+    "Box insertions, batch 2 (11 Dec 2026, benchmarks/gg-wp5-box-batch2): D0156 is complete on the archived 500 GeV event only; its 1 TeV event is withheld (not computed by the review). On host D0156 the review's agreement rests on its uncertainty floor, and the same review route failed on sibling hosts, whose graphs stay withheld.",
+    "Withheld WP5 graphs released on 12 Dec 2026 (benchmarks/gg-wp5-withheld-10-graphs): D0158, D0162, D0164 and D0468 are complete on the archived 500 GeV event only; their 1 TeV events are not released. Display names are not unique across cells: identify these graphs by stable id and cell."
    ]
   },
   {
@@ -1443,12 +1470,12 @@
    "title": "Light triangle on one beam, both gluons to the top line",
    "description": "Light triangle carrying one beam gluon; its two other gluons attach to the open top line (no gluon self-coupling). 16 have the Higgs vertex inside the loop: 8 seven-line graphs with two top propagators and 8 eight-line graphs with three, in which the other beam also attaches inside the loop.",
    "count": 48,
-   "status": "partial",
+   "status": "complete",
    "progress": {
-    "complete": 32,
+    "complete": 48,
     "partial": 0,
     "in_progress": 0,
-    "not_started": 16
+    "not_started": 0
    },
    "public": [
     {
@@ -1464,10 +1491,17 @@
      "path": "benchmarks/mcd5435b3bd-16-gg-nl1/README.md",
      "board_post": null,
      "scope": "archived 500 GeV event only, eps^-4 to eps^0 (eps^-4 exactly 0), raw and exp measures, mu = m_t and mu^2 = 1 GeV^2; single Feynman-gauge graphs (not gauge invariant); exact master coefficients on the family's 50 master integrals in four crossing charts; boundary-level linear uncertainty bound (worst case over the 1-SD box of the 50 boundary values); all released with labels: boundaries from one integrator (second route missing for four boundaries), one degraded boundary, sector-180 and partial-run boundary uncertainties, numerators from one pipeline"
+    },
+    {
+     "what": "GAUGE-DEPENDENT SUBSET: bare Born interference of 16 graphs of this group in family M292c53ee32 (b46), batch A, T2 subset (D0981, D0982, D0984, D0987, D0988, D0990, D1001, D1003, D1020, D1021, D1022, D1023, D1024, D1025, D1026 and D1028), per graph, with an independent review and a standard-library verifier",
+     "commit": "f6e4220216844c164e1367aeb412314a3ba573dd",
+     "path": "benchmarks/m292c53ee32-b46-batchA-T2/README.md",
+     "board_post": null,
+     "scope": "archived 500 GeV event only (no two-loop planar master values at 1 TeV yet), eps^-4 to eps^0, four variants (mu = m_t and mu^2 = 1 GeV^2, raw and exp); single Feynman-gauge graphs (not gauge invariant); all released with labels: T2/ZT2 master rows from a single master route (direct-chart transport file) and T1 master rows from the direct-chart master file (neither publicly released); rules tables Laporta-verified at fresh primes (0 mismatches); numerators checked word by word at a fresh prime (5 graphs) or at 2 random rational points at 320 bit (91 graphs); D0 disclosure on the 14 graphs that use words of the exact-zero sector 01111111000"
     }
    ],
    "in_flight": [],
-   "remains": "16 graphs of family M292c53ee32 (b46), D0992, D0993, D0994, D0995, D0996, D0997, D0998, D1000, D1009, D1010, D1012, D1015, D1016, D1018, D1029 and D1031, are complete with benchmarks/m292c53ee32-b46-batchC (11 Dec 2026; batch C, a gauge-dependent subset, archived 500 GeV only, all with labels). The 16 graphs of family Mcd5435b3bd, D0976, D0977, D0978, D0979, D0985, D0991, D0999, D1002, D1004, D1005, D1006, D1007, D1013, D1019, D1027 and D1030, are complete with benchmarks/mcd5435b3bd-16-gg-nl1 (11 Dec 2026; a gauge-dependent subset, archived 500 GeV only, all with labels). No public Born projection for the other 16.",
+   "remains": "16 graphs of family M292c53ee32 (b46), D0992, D0993, D0994, D0995, D0996, D0997, D0998, D1000, D1009, D1010, D1012, D1015, D1016, D1018, D1029 and D1031, are complete with benchmarks/m292c53ee32-b46-batchC (11 Dec 2026; batch C, a gauge-dependent subset, archived 500 GeV only, all with labels). The 16 graphs of family Mcd5435b3bd, D0976, D0977, D0978, D0979, D0985, D0991, D0999, D1002, D1004, D1005, D1006, D1007, D1013, D1019, D1027 and D1030, are complete with benchmarks/mcd5435b3bd-16-gg-nl1 (11 Dec 2026; a gauge-dependent subset, archived 500 GeV only, all with labels). 16 graphs of family M292c53ee32 (b46), D0981, D0982, D0984, D0987, D0988, D0990, D1001, D1003, D1020, D1021, D1022, D1023, D1024, D1025, D1026 and D1028, are complete with benchmarks/m292c53ee32-b46-batchA-T2 (12 Dec 2026; batch A, T2 subset, a gauge-dependent subset, archived 500 GeV only, all with labels). All 48 graphs of this group are complete.",
    "needs": [
     "IBP reductions of 20 integral families (6-8 lines, 1-3 top lines; 4 eight-line three-top families are new, not in the T1 or D0409 banks)",
     "Masters with three internal top lines at the archived event (boundaries and transport)",
@@ -1577,11 +1611,18 @@
      "kind": "independent",
      "commit": "f7a700e1df902dd269d1e6ea0e30acf25ac3ad88",
      "path": "benchmarks/mcd5435b3bd-16-gg-nl1/README.md"
+    },
+    {
+     "what": "Independent supplement review (Claude Opus 5.5, fresh context, neither the producer nor the base reviewer): PASS-WITH-FINDINGS, 0 release, 96 release with label, 0 withhold; every rules-table target Laporta-verified at fresh primes (3,526 of 3,526 and 3,827 of 3,827, 0 mismatches)",
+     "kind": "independent",
+     "commit": "f6e4220216844c164e1367aeb412314a3ba573dd",
+     "path": "benchmarks/m292c53ee32-b46-batchA-T2/README.md"
     }
    ],
    "caveats": [
     "Family M292c53ee32 (b46) batch C (11 Dec 2026): every graph uses master rows reached only through the public T2 or ZT2 bank (no second T1 contraction route), and outside the 8 pre-registered graphs the second numerator prime was checked by a Schwartz-Zippel test at 4 points; archived 500 GeV only.",
-    "Family Mcd5435b3bd (11 Dec 2026, benchmarks/mcd5435b3bd-16-gg-nl1): archived 500 GeV only; the Euclidean boundaries come from one integrator (pySecDec), with no second route for four of them; one boundary is degraded (its eps^1 coefficient enters every eps^0 value); the sector-180 boundary uncertainty may be understated (quote the bound with it doubled, worst 2.27e-5); the exact numerators come from one pipeline. D0976, D0977, D0978, D0979 and D0985 of this cell are different graphs from the scaleless graphs of the same names in gg nₗ⁰."
+    "Family Mcd5435b3bd (11 Dec 2026, benchmarks/mcd5435b3bd-16-gg-nl1): archived 500 GeV only; the Euclidean boundaries come from one integrator (pySecDec), with no second route for four of them; one boundary is degraded (its eps^1 coefficient enters every eps^0 value); the sector-180 boundary uncertainty may be understated (quote the bound with it doubled, worst 2.27e-5); the exact numerators come from one pipeline. D0976, D0977, D0978, D0979 and D0985 of this cell are different graphs from the scaleless graphs of the same names in gg nₗ⁰.",
+    "Batch A, T2 subset (12 Dec 2026, benchmarks/m292c53ee32-b46-batchA-T2): archived 500 GeV event only; the T1 direct-chart and T2/ZT2 master rows used are not publicly released, so the values cannot be rebuilt from public inputs alone."
    ]
   },
   {
@@ -1589,12 +1630,12 @@
    "title": "Light triangle via a three-gluon vertex, top in the loop",
    "description": "Light triangle whose gluons close through a three-gluon vertex and the open top line: 24 with one beam on the triangle (including the charge-conjugate pair D0409/D0410), 6 with both beams at a tree three-gluon vertex.",
    "count": 30,
-   "status": "partial",
+   "status": "complete",
    "progress": {
-    "complete": 18,
+    "complete": 30,
     "partial": 0,
     "in_progress": 0,
-    "not_started": 12
+    "not_started": 0
    },
    "public": [
     {
@@ -1624,10 +1665,17 @@
      "path": "benchmarks/m292c53ee32-b46-batchC/README.md",
      "board_post": null,
      "scope": "archived 500 GeV event only (no two-loop planar master values at 1 TeV yet), eps^-4 to eps^0, raw and exp measures, mu = m_t and mu^2 = 1 GeV^2; single Feynman-gauge graphs (not gauge invariant); exact numerators and exact reduction cells on the public master bank (T1, T2 and ZT2 rows; charts m292_id and m292_beam_heavy); all released with labels: every graph uses master rows reached only through the public T2 or ZT2 bank, with no second T1 contraction route"
+    },
+    {
+     "what": "GAUGE-DEPENDENT SUBSET: bare Born interference of 12 graphs of this group in family M292c53ee32 (b46), batch A, T2 subset (D0397, D0398, D0403, D0404, D0405, D0406, D0411, D0412, D0413, D0414, D0419 and D0420; D0 disclosure on D0397, D0398, D0411 and D0412), per graph, with an independent review and a standard-library verifier",
+     "commit": "f6e4220216844c164e1367aeb412314a3ba573dd",
+     "path": "benchmarks/m292c53ee32-b46-batchA-T2/README.md",
+     "board_post": null,
+     "scope": "archived 500 GeV event only (no two-loop planar master values at 1 TeV yet), eps^-4 to eps^0, four variants (mu = m_t and mu^2 = 1 GeV^2, raw and exp); single Feynman-gauge graphs (not gauge invariant); all released with labels: T2/ZT2 master rows from a single master route (direct-chart transport file) and T1 master rows from the direct-chart master file (neither publicly released); rules tables Laporta-verified at fresh primes (0 mismatches); numerators checked word by word at a fresh prime (5 graphs) or at 2 random rational points at 320 bit (91 graphs); D0 disclosure on the 14 graphs that use words of the exact-zero sector 01111111000"
     }
    ],
    "in_flight": [],
-   "remains": "D0391, D0392, D0393, D0394, D0395 and D0396 are complete (benchmarks/t1-family-born-values, exact-numerator release of 11 Dec 2026; D0391 and D0392 with the independent rows-64/65 rotation check). 12 graphs of family M292c53ee32 (b46) are complete with benchmarks/m292c53ee32-b46-batchC (11 Dec 2026; batch C, a gauge-dependent subset, archived 500 GeV only, all with labels): D0399, D0400, D0401, D0402, D0407, D0408, D0409, D0410, D0415, D0416, D0417 and D0418; D0409 and D0410 were partial before (earlier face-level benchmark work, no released value). 12 other graphs have nothing public.",
+   "remains": "D0391, D0392, D0393, D0394, D0395 and D0396 are complete (benchmarks/t1-family-born-values, exact-numerator release of 11 Dec 2026; D0391 and D0392 with the independent rows-64/65 rotation check). 12 graphs of family M292c53ee32 (b46) are complete with benchmarks/m292c53ee32-b46-batchC (11 Dec 2026; batch C, a gauge-dependent subset, archived 500 GeV only, all with labels): D0399, D0400, D0401, D0402, D0407, D0408, D0409, D0410, D0415, D0416, D0417 and D0418; D0409 and D0410 were partial before (earlier face-level benchmark work, no released value). 12 graphs of family M292c53ee32 (b46), D0397, D0398, D0403, D0404, D0405, D0406, D0411, D0412, D0413, D0414, D0419 and D0420, are complete with benchmarks/m292c53ee32-b46-batchA-T2 (12 Dec 2026; batch A, T2 subset, a gauge-dependent subset, archived 500 GeV only, all with labels). All 30 graphs of this group are complete.",
    "needs": [
     "Complete reductions of 15 integral families (6-8 lines, 1-2 top lines), including the D0409 sector-215/95 families beyond the published faces",
     "All-helicity numerators (D0409/D0410 have one-helicity public fits) and Born projection for 30 graphs"
@@ -1725,11 +1773,18 @@
      "kind": "independent",
      "commit": "300789db6254e4f1347d3691a0cfc2545b03f89c",
      "path": "benchmarks/m292c53ee32-b46-batchC/README.md"
+    },
+    {
+     "what": "Independent supplement review (Claude Opus 5.5, fresh context, neither the producer nor the base reviewer): PASS-WITH-FINDINGS, 0 release, 96 release with label, 0 withhold; every rules-table target Laporta-verified at fresh primes (3,526 of 3,526 and 3,827 of 3,827, 0 mismatches)",
+     "kind": "independent",
+     "commit": "f6e4220216844c164e1367aeb412314a3ba573dd",
+     "path": "benchmarks/m292c53ee32-b46-batchA-T2/README.md"
     }
    ],
    "caveats": [
     "D0391, D0392, D0393, D0394, D0395 and D0396 (exact-numerator T1 release of 11 Dec 2026): the reviewer did not regenerate their numerators per graph; it re-assembled them from the producer's exact numerators with its own code, and its own numerators for an 18-graph sample are identical in every coefficient. V3 tests chart-dependent master values through only two graphs, the protocol minimum.",
-    "Family M292c53ee32 (b46) batch C (11 Dec 2026): every graph uses master rows reached only through the public T2 or ZT2 bank (no second T1 contraction route), and outside the 8 pre-registered graphs the second numerator prime was checked by a Schwartz-Zippel test at 4 points; archived 500 GeV only."
+    "Family M292c53ee32 (b46) batch C (11 Dec 2026): every graph uses master rows reached only through the public T2 or ZT2 bank (no second T1 contraction route), and outside the 8 pre-registered graphs the second numerator prime was checked by a Schwartz-Zippel test at 4 points; archived 500 GeV only.",
+    "Batch A, T2 subset (12 Dec 2026, benchmarks/m292c53ee32-b46-batchA-T2): archived 500 GeV event only; the T1 direct-chart and T2/ZT2 master rows used are not publicly released, so the values cannot be rebuilt from public inputs alone. D0 disclosure: D0397, D0398, D0411 and D0412 use rules-table words of the exact-zero sector 01111111000, on which the preregistered value controls are vacuous (under a strict-literal reading of the review these graphs would be withheld)."
    ]
   },
   {
@@ -1977,10 +2032,10 @@
   "unclassified": 0,
   "overlaps": [],
   "status_totals": {
-   "complete": 383,
+   "complete": 421,
    "partial": 2,
    "in_progress": 0,
-   "not_started": 58
+   "not_started": 20
   },
   "reconciliation": [
    {
@@ -2067,7 +2122,7 @@
   "Integral-family counts are distinct fixed-label denominator sets after loop-momentum relabelling (no crossings). Families recur across graph families, so per-family counts must not be summed: the 288 open graphs use 151 distinct sets.",
   "A graph is partial when a signed Born projection of part of it is public, or when its value is public without a documented independent check. Public scalar-reduction tests, master-bank witnesses, coverage maps and crossing embeddings (for example D1032, D0367, D0370, D0149, D0152, D0397, D0398, D0411, D0412, the eight-line three-top triangles and the A6-pinch graphs) leave a graph not started.",
   "Exact zeros: 30 complete graphs vanish identically in dimensional regularisation (exact_zero_items): 26 are inside the 101 release and D0839-D0842 are established from the graphs (two-loop massless insertion on an on-shell beam).",
-  "Statuses are per graph and describe the public state. The 72 massless graphs became complete with the public release benchmarks/gg-light-massless72, 26 light-bubble triangles with benchmarks/gg-light-bubble-three-point26 and the 6 three-gluon twins with benchmarks/qqbar-topside-three-gluon-six, all on 10 Dec 2026. The s-channel boxes D0431 and D0432, withheld from the light-bubble release, were partial from the massive-box release of 11 Dec 2026 (benchmarks/bubble-insertions-massive-boxes-stage1; metric part public with an independent blind evaluation) until their longitudinal and total parts were released later that day (see below). That release also made 14 light-quark bubble insertions on massive boxes complete. The T1-family release of 10 Dec 2026 (benchmarks/t1-family-born-values) made D0942 complete (recomputed independently from the exact numerators) and D0941, D0946 and D0950 partial; D0838, already complete as an exact zero in the opposite-beam reference, has a T1 value compatible with zero, and D0837 was withheld from that release. The exact-numerator T1 release of 11 Dec 2026 made D0941, D0946, D0950 and D0391 to D0396 complete and gave exact values for 21 graphs that were already complete (D0837 and D0838 exactly zero). The release of the five graphs held for new tables (11 Dec 2026) made D0934 and D0938 complete. The cross-line release of 11 Dec 2026 (benchmarks/gg-crossline-bubbles-wp4) made 24 light-quark insertions complete (3 without a label, 21 with one). The direct-chart T1 release of 11 Dec 2026 (benchmarks/t1-direct-chart-s253) made D0940 and D0944 complete. The box-insertion release of 11 Dec 2026 (benchmarks/gg-wp5-box-batch1-one-ggg) made 6 light-quark insertions complete (D0464, D0466, D0471 and D0477 at the archived event only), and the direct-chart T1 release of sectors 251 and 255 (benchmarks/t1-direct-chart-s251-s255) made D0947 and D0948 complete. The box-insertion release for hosts with two three-gluon vertices (benchmarks/gg-wp5-box-batch1-two-ggg) made D0159, D0160, D0165 and D0166 complete (D0160 and D0166 at the archived event only), the release of the longitudinal and total parts of D0431 and D0432 (benchmarks/bubble-wp3-d0431-d0432-long-total) made both complete, and batch C of family M292c53ee32 (benchmarks/m292c53ee32-b46-batchC) made 28 graphs complete, D0409 and D0410 among them (partial before). The box-insertion release for hosts that need third-order endpoint subtraction (benchmarks/gg-wp5-third-order-9hosts) made D0155, D0157, D0161, D0163, D0462, D0474, D0487, D0490 and D0502 complete (all but D0163, D0490 and D0502 at the archived event only). The direct-chart T1 release of sector 255 (benchmarks/t1-direct-chart-s255-final5) made D0935 and D0936 complete (partial before), and the box-insertion release batch 2 (benchmarks/gg-wp5-box-batch2) made D0492, D0499 and D0156 complete (D0156 at the archived event only). Family Mcd5435b3bd's release (benchmarks/mcd5435b3bd-16-gg-nl1) made its 16 graphs of this cell complete (archived event only)."
+  "Statuses are per graph and describe the public state. The 72 massless graphs became complete with the public release benchmarks/gg-light-massless72, 26 light-bubble triangles with benchmarks/gg-light-bubble-three-point26 and the 6 three-gluon twins with benchmarks/qqbar-topside-three-gluon-six, all on 10 Dec 2026. The s-channel boxes D0431 and D0432, withheld from the light-bubble release, were partial from the massive-box release of 11 Dec 2026 (benchmarks/bubble-insertions-massive-boxes-stage1; metric part public with an independent blind evaluation) until their longitudinal and total parts were released later that day (see below). That release also made 14 light-quark bubble insertions on massive boxes complete. The T1-family release of 10 Dec 2026 (benchmarks/t1-family-born-values) made D0942 complete (recomputed independently from the exact numerators) and D0941, D0946 and D0950 partial; D0838, already complete as an exact zero in the opposite-beam reference, has a T1 value compatible with zero, and D0837 was withheld from that release. The exact-numerator T1 release of 11 Dec 2026 made D0941, D0946, D0950 and D0391 to D0396 complete and gave exact values for 21 graphs that were already complete (D0837 and D0838 exactly zero). The release of the five graphs held for new tables (11 Dec 2026) made D0934 and D0938 complete. The cross-line release of 11 Dec 2026 (benchmarks/gg-crossline-bubbles-wp4) made 24 light-quark insertions complete (3 without a label, 21 with one). The direct-chart T1 release of 11 Dec 2026 (benchmarks/t1-direct-chart-s253) made D0940 and D0944 complete. The box-insertion release of 11 Dec 2026 (benchmarks/gg-wp5-box-batch1-one-ggg) made 6 light-quark insertions complete (D0464, D0466, D0471 and D0477 at the archived event only), and the direct-chart T1 release of sectors 251 and 255 (benchmarks/t1-direct-chart-s251-s255) made D0947 and D0948 complete. The box-insertion release for hosts with two three-gluon vertices (benchmarks/gg-wp5-box-batch1-two-ggg) made D0159, D0160, D0165 and D0166 complete (D0160 and D0166 at the archived event only), the release of the longitudinal and total parts of D0431 and D0432 (benchmarks/bubble-wp3-d0431-d0432-long-total) made both complete, and batch C of family M292c53ee32 (benchmarks/m292c53ee32-b46-batchC) made 28 graphs complete, D0409 and D0410 among them (partial before). The box-insertion release for hosts that need third-order endpoint subtraction (benchmarks/gg-wp5-third-order-9hosts) made D0155, D0157, D0161, D0163, D0462, D0474, D0487, D0490 and D0502 complete (all but D0163, D0490 and D0502 at the archived event only). The direct-chart T1 release of sector 255 (benchmarks/t1-direct-chart-s255-final5) made D0935 and D0936 complete (partial before), and the box-insertion release batch 2 (benchmarks/gg-wp5-box-batch2) made D0492, D0499 and D0156 complete (D0156 at the archived event only). Family Mcd5435b3bd's release (benchmarks/mcd5435b3bd-16-gg-nl1) made its 16 graphs of this cell complete (archived event only). On 12 Dec 2026 the WP3 stage-2 release (benchmarks/bubble-wp3-stage2-soft-fivepoint) made the soft five-point bubbles D1032 to D1037 complete (both events, eps^-3 to eps^0), the release of withheld WP5 graphs (benchmarks/gg-wp5-withheld-10-graphs) made D0158, D0162, D0164 and D0468 complete (archived event only; D0468 with reduced precision), and the T2 subset of batch A of family M292c53ee32 (benchmarks/m292c53ee32-b46-batchA-T2) made its last 28 graphs of this cell complete (archived event only; D0 disclosure on D0397, D0398, D0411 and D0412)."
  ],
  "unit_note": "graphs (directed labelled representatives at one representative light flavour, d; multiply by 5 for the labelled five-flavour count)",
  "graph_references": [

@@ -356,7 +356,8 @@ for (const width of [1280, 760, 390, 320]) {
         const want = spec.items[index];
         const chip = item.querySelector(".ifamily-state");
         const links = item.querySelectorAll("a[href*='github.com']").length;
-        return item.dataset.strategy === want.id && chip?.textContent === want.basis && item.textContent.includes(want.text) &&
+        const label = want.basis === "public" ? "public" : "internal R&D / not yet public";
+        return item.dataset.strategy === want.id && chip?.dataset.basis === want.basis && chip?.textContent === label && item.textContent.includes(want.text) &&
           (want.basis === "public" ? links >= want.public.length : links === 0);
       });
       const heading = document.querySelector("#remaining-families-block .block-heading")?.textContent || "";
@@ -369,6 +370,46 @@ for (const width of [1280, 760, 390, 320]) {
       check(strategy.heading === "Reductions by integral family and crossing chart", `${width}px: family block heading is ${strategy.heading}`);
       check(!strategy.wide, `${width}px: strategy block overflows`);
     }
+  }
+  // Summary cards above the coverage matrices: the progress card recounts every cell from the snapshot (total, nₗ¹ cells,
+  // each cell, maximal families by graph-value state); the approaches card lists every strategy item with a headline,
+  // in order, public items with the public chip and all others with the internal R&D chip; neither card overflows.
+  const summary = await evaluate(`(() => {
+    const remaining = snapshot.remaining;
+    if (!remaining?.cells?.length) return {skip: true};
+    const box = document.getElementById("summary-cards");
+    const progress = document.getElementById("summary-progress");
+    if (!box || box.hidden || !progress) return {present: false};
+    const firstMatrix = document.querySelector("#matrices > *");
+    const above = Boolean(firstMatrix) && Boolean(box.compareDocumentPosition(firstMatrix) & Node.DOCUMENT_POSITION_FOLLOWING);
+    const sum = (cells, key) => cells.reduce((acc, c) => acc + (key === "total" ? c.total.count : c.tally[key]), 0);
+    const fmt = v => Number(v).toLocaleString("en-GB");
+    const all = remaining.cells, linear = all.filter(c => c.flavour === "n_l^1");
+    const big = progress.querySelector(".summary-value")?.textContent;
+    const rowText = id => progress.querySelector("[data-summary='" + id + "'] .numeric")?.textContent;
+    const rows = [["n_l^1", linear], ...all.map(c => [c.cell, [c]])].every(([id, cells]) => rowText(id) === fmt(sum(cells, "complete")) + " / " + fmt(sum(cells, "total")));
+    const states = {public: 0, partial: 0, "not started": 0};
+    for (const f of remaining.families?.maximal_families || []) states[f.pipeline?.graph_values?.state || "not started"] += 1;
+    const famText = progress.querySelector("[data-summary='maximal-families']")?.textContent || "";
+    const families = !remaining.families || famText.includes(states.public + " with every graph public, " + states.partial + " partial, " + states["not started"] + " not started");
+    const spec = (remaining.families?.pipeline?.strategy?.items || []).filter(item => item.headline);
+    const strip = document.getElementById("approach-strip");
+    const items = strip ? Array.from(strip.querySelectorAll(".approach-items > li")) : [];
+    const approaches = !spec.length ? !strip : items.length === spec.length && items.every((li, i) => {
+      const want = spec[i], chip = li.querySelector(".ifamily-state");
+      const label = want.basis === "public" ? chip?.textContent.startsWith("public") : chip?.textContent === "internal R&D / not yet public";
+      return li.dataset.strategy === want.id && chip?.dataset.basis === want.basis && label && li.textContent.includes(want.headline);
+    }) && strip.querySelector("a[href='#pipeline-strategy']") !== null;
+    const wide = [progress, strip].filter(Boolean).some(card => card.getBoundingClientRect().right > window.innerWidth + 1);
+    return {present: true, above, big, expectBig: fmt(sum(all, "complete")) + " / " + fmt(sum(all, "total")), rows, families, approaches,
+            items: items.length, wide};
+  })()`);
+  report[width].summary = summary;
+  if (!summary.skip) {
+    check(summary.present && summary.above, `${width}px: summary cards missing or not above the coverage matrices`);
+    check(summary.big === summary.expectBig && summary.rows && summary.families, `${width}px: summary progress card disagrees with the snapshot (${summary.big})`);
+    check(summary.approaches, `${width}px: production-approaches card missing, out of order or mislabelled`);
+    check(!summary.wide, `${width}px: summary cards overflow`);
   }
   if (shots !== "-") {
     const shot = await page("Page.captureScreenshot", {format: "png", captureBeyondViewport: true});

@@ -850,6 +850,7 @@ PIPELINE_FILE = "family-pipeline.json"
 STRATEGY_BASES = ("public", "not yet public")
 STRATEGY_FORBIDDEN = re.compile("@|" + WAIT_FORBIDDEN.pattern[WAIT_FORBIDDEN.pattern.index(r"\b(?:"):], re.I)
 STRATEGY_LABELS = re.compile(r"\b([ACDEFGHIJLMNOPQ])\1\b")  # two-letter account labels (doubled capitals)
+STRATEGY_TRACK_LIMIT, STRATEGY_HEADLINE_LIMIT = 24, 200
 
 
 def plain_strategy_text(text):
@@ -872,13 +873,20 @@ def strategy_view(spec, head, pins, where):
         if basis not in STRATEGY_BASES:
             raise ValueError(f"{here}: basis must be one of {', '.join(STRATEGY_BASES)}")
         row = {"id": ident, "title": text_value(item, "title", here), "text": text_value(item, "text", here), "basis": basis}
+        # Optional one-line summary for the summary card at the top of the page: a short track tag and a headline.
+        for key, limit in (("track", STRATEGY_TRACK_LIMIT), ("headline", STRATEGY_HEADLINE_LIMIT)):
+            if item.get(key) is not None:
+                value = text_value(item, key, here)
+                if len(value) > limit:
+                    raise ValueError(f"{here}: {key} must be at most {limit} characters")
+                row[key] = value
         if basis == "public":
             row["public"] = public_list(item.get("public"), head, pins, here)
             if not row["public"]:
                 raise ValueError(f"{here}: a public item cites at least one public commit and path")
         elif item.get("public"):
             raise ValueError(f"{here}: an item that is not yet public cites no public record")
-        if not all(plain_strategy_text(text) for text in (row["title"], row["text"])):
+        if not all(plain_strategy_text(text) for text in (row["title"], row["text"], row.get("track", ""), row.get("headline", ""))):
             raise ValueError(f"{here}: plain prose, no account labels, scheduler words or e-mail-like strings")
         items.append(row)
     if not items:

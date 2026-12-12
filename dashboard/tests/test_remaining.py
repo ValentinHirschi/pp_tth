@@ -444,6 +444,39 @@ class RemainingSchema(unittest.TestCase):
         self.detail_families(lambda d: d.update(pipeline={"label": self.PIPELINE_LABEL, "records": [], "strategy": self.strategy(item)}))
         self.assertEqual(self.build()["families"]["pipeline"]["strategy"]["items"][0]["text"], item["text"])
 
+    def test_family_pipeline_strategy_summary_line_is_published(self):
+        # Optional track and headline feed the summary card at the top of the page; items without them stay valid.
+        item = dict(self.FLIGHT_ITEM, track="liveRed vs PreRed", headline="MPFR at 256 bits passes 24 of 24 random points.")
+        self.detail_families(lambda d: d.update(pipeline={"label": self.PIPELINE_LABEL, "records": [],
+                                                          "strategy": self.strategy(self.PUBLIC_ITEM, item)}))
+        view = self.build()["families"]
+        items = view["pipeline"]["strategy"]["items"]
+        self.assertNotIn("headline", items[0])
+        self.assertEqual((items[1]["track"], items[1]["headline"]), (item["track"], item["headline"]))
+        self.assertEqual(view["pipeline_file"]["strategy"]["items"][1]["headline"], item["headline"])
+
+    def test_family_pipeline_strategy_summary_line_is_short(self):
+        for key, text in (("track", "t" * 25), ("headline", "h" * 201)):
+            with self.subTest(key=key):
+                item = dict(self.FLIGHT_ITEM, **{key: text})
+                self.detail_families(lambda d: d.update(pipeline={"label": self.PIPELINE_LABEL, "records": [], "strategy": self.strategy(item)}))
+                self.rejects(f"{key} must be at most")
+
+    def test_family_pipeline_strategy_summary_line_is_plain(self):
+        # Assembled at run time, like the inputs above, so this file carries no scheduler word or label literal.
+        for key, text in (("headline", "Measured in " + "jo" + "b 4242 on the " + "clus" + "ter."), ("track", "M" * 2 + " track"),
+                          ("headline", "Write to someone" + chr(64) + "example.org.")):
+            with self.subTest(key=key, text=text):
+                item = dict(self.FLIGHT_ITEM, **{key: text})
+                self.detail_families(lambda d: d.update(pipeline={"label": self.PIPELINE_LABEL, "records": [], "strategy": self.strategy(item)}))
+                self.rejects("plain prose, no account labels")
+
+    def test_family_pipeline_strategy_summary_line_is_text(self):
+        item = dict(self.FLIGHT_ITEM, headline=42)
+        self.detail_families(lambda d: d.update(pipeline={"label": self.PIPELINE_LABEL, "records": [], "strategy": self.strategy(item)}))
+        with self.assertRaises(ValueError):
+            self.build()
+
     def test_ledger_key_not_published(self):
         self.edit("gg-two_loop_born-1.json", lambda d: d["families"][2]["in_flight"].append(
             {"what": "Fixture job running", "ledger_key": "secret-ledger-key"}))
