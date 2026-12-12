@@ -1,0 +1,53 @@
+{
+ "schema": "bubble-wp3-stage2-soft-fivepoint/provenance/v1",
+ "rule": "inputs are pinned by sha256 only; no raw record, preregistration or internal path is shipped",
+ "inputs_sha256": {
+  "independent two-route analytic-eps review (PASS-WITH-FINDINGS, 18/18 release with label, 0 withheld)": "1f4a437037715e508caa36680045f97144b7b95a21f182523bed7998d135b37b",
+  "independent review, canonical content sha256": "e2e676c5b3032860d46483e457a7d9b2bf3b115930725e5ae7f4b89bd8c52a05",
+  "producer record: one-loop (1+eps)-IBP reduction and pySecDec Route 2": "3169fdc403401f7da71f126460bd56478db93079afaaf9757e3f83095a753979",
+  "soft five-point record (longitudinal reference, anchors)": "aa344e46f754dddfc698486e0beffb27ca68d9f40a55c51c5965590a92ddfde1",
+  "longitudinal values file pinned by the soft five-point record": "e14f92c3cc9d555979ccf5e5e550c1a6cf703874c7c0ac516bb61631da7446bf",
+  "review two-route table": "8a7ac810d7573ac119b3fa2765e1606c38d991fcac9f6c11953ba961afb26be5",
+  "review values table": "2ac58a7dda65c14d309dd90fecb4682aa464d53de6bff3f6fbc71fdd92166f81",
+  "review identity table": "f915fe2cb1ca7358480e37e2a69f417e104ecf52192b4b883f65bf4a05810a98"
+ },
+ "derived_fixtures": {
+  "fixtures/two-route.json.gz": {
+   "from": [
+    "review two-route table",
+    "review values table",
+    "review identity table"
+   ],
+   "decompressed_sha256": "bf833aa287f494798c92f32f409185d4291e0f862b973f0ecc803db9c3655737",
+   "how": "every entry's R1, delta1, R2, delta2 and the review's allowance copied verbatim (binary64), re-keyed by (stable_id, cell), charts renamed"
+  },
+  "fixtures/longitudinal-reference.json.gz": {
+   "from": [
+    "longitudinal values file pinned by the soft five-point record"
+   ],
+   "decompressed_sha256": "c7cefe283f0620092aff32d53e4b62d699f0aa0902736a561330e1e429d4a900",
+   "how": "Re, Im and delta of the long part copied verbatim, re-keyed by (stable_id, cell), charts renamed"
+  },
+  "fixtures/events/archived-point.json": {
+   "copy_of": "benchmarks/qqbar-bridge-partners/fixtures/archived-point.json",
+   "sha256": "f249cecbe396fc8ea5c21a370212d905454248e3c20ebdad923048280001ff1b"
+  },
+  "fixtures/events/authors1tev-point.json": {
+   "copy_of": "benchmarks/qqbar-bridge-partners/fixtures/authors1tev-point.json",
+   "sha256": "12dc7cab48c4503f71704a456d2b8dc247d90baf7f985b815b3c431f66e0ffa7"
+  },
+  "fixtures/release-table.json": {
+   "from": [
+    "independent two-route analytic-eps review (PASS-WITH-FINDINGS, 18/18 release with label, 0 withheld)"
+   ],
+   "how": "the review's release-table rows and summary numbers; hosts re-keyed by (stable_id, cell)"
+  }
+ },
+ "labels_required": [
+  "GAUGE-DEPENDENT: bare Born interference of a single Feynman-gauge two-loop graph (not gauge invariant, not a physical observable on its own); HV scheme, g_s = |y_t| = 1, summed over the 16 helicities and the colours, no averaging; light-quark graphs per light flavour",
+  "SHARED REDUCTION: both routes (central Route 1 = pure-Rust analytic-eps one-loop masters; cross-check Route 2 = pySecDec one-loop masters) use the same exact one-loop (1+eps)-IBP reduction. It is verified independently through the longitudinal part (2,160/2,160 entries agree with direct, unreduced pySecDec values), the released D0431/D0432 [gg-two_loop_born-1] anchors (<= 8.3e-11 S; worst 8.24e-11 S), 48 exact structural IBP identities and 2 finite D = 4 numeric identities (<= 4.4e-13 relative); the metric part of the pentagon hosts has no reduction-free comparison",
+  "SUPPORTED ORDERS: eps^-3..eps^0 only, at both events (archived 500 GeV, authors 1 TeV) and in all 4 charts; allowance = max(delta1, delta2, |R1 - R2|) with delta = 3 sigma, transported across the charts, <= 7.7e-5 S in all 1,296 cells (release gate 1e-4 S); allowances are estimates, not bounds. eps^1 is NOT supported (132/1,296 mu = m_t cells exceed 1e-4 S, up to 2.9e-3 S) and is shipped only in informational_unsupported_eps1",
+  "CONTOUR: Im F <= 0 verified at every one of 6.3e9 contour-deformation points of the Route-1 master evaluation (0 violations)",
+  "IDENTITY: key strictly by (stable_id, cell). D0431-D0436 in this package are the gg-two_loop_born-0 ghost-loop partners; they are NOT the already-released gg-two_loop_born-1 anchors D0431/D0432 (nor the gg-two_loop_born-1 D0433-D0436), which carry the same display names and different stable ids"
+ ]
+}
