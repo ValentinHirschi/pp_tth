@@ -1,0 +1,769 @@
+{
+ "schema": "md5b063bf99-d0943-d0945/1",
+ "package": "md5b063bf99-d0943-d0945",
+ "title": "Md5b063bf99 gg n_l^1: D0943 and D0945 released with label (archived 500 GeV point only)",
+ "integral_family": "Md5b063bf99",
+ "cell": "gg-two_loop_born-1",
+ "event": {
+  "name": "archived",
+  "sqrt_s_GeV": 500.0,
+  "m_t_GeV": 173.3,
+  "m_t_exact": "binary64(173.3) = 3048725841497293/17592186044416",
+  "coverage": "archived event only (one phase-space point)"
+ },
+ "conventions": {
+  "value_2ImS_GeV-2": "2 Im S_n / [(16 pi^2)^2 m_t] in GeV^-2",
+  "second_component_minus2ReS_GeV-2": "-2 Re S_n / [(16 pi^2)^2 m_t] in GeV^-2 (signed; carried for every order and convention)",
+  "S": "S(eps) = Born-projected interference of the single bare Feynman-gauge two-loop graph, summed over helicities and colours, g_s = y_t = 1, no averaging; masters in raw normalisation d^Dk/(i pi^(D/2)) per loop, D = 4 - 2 eps, m_t = mu = 1",
+  "raw|mu=m_t": "as above",
+  "exp|mu=m_t": "x exp(2 gamma_E eps)",
+  "raw|mu^2=1GeV^2": "x exp(L eps), L = 2 ln(1 GeV^2 / m_t^2)",
+  "exp|mu^2=1GeV^2": "x exp((2 gamma_E + L) eps)",
+  "orders": "eps^-4 .. eps^0",
+  "table_layout": "values_GeV-2[convention][component][order]",
+  "zero_orders": "eps^-4, eps^-3, eps^-2 VERIFIED-ZERO in both components and all 4 conventions; value '0', shipped as '0 +- bound' (field bound, absolute, GeV^-2)",
+  "nonzero_orders": "eps^-1, eps^0: value with an absolute conservative uncertainty (field uncertainty, GeV^-2); review_value and rel_diff_review_vs_producer are the independent review's own value and its relative difference to the shipped value",
+  "uncertainty_rule": "eps^-1, eps^0: max(producer u_n, review u_n); eps^-4..eps^-2: shipped 0 with bound max(|v_producer| + u_producer, |v_review| + u_review)",
+  "field_rename": "the binding table names the relative-difference field after the producer's internal tag; it is renamed rel_diff_review_vs_producer here and nothing else is changed (verify.py re-derives the original digest)"
+ },
+ "inputs": {
+  "producer_record": {
+   "file_sha256": "97f2bcf5fcee2e67d54a9be90bf5803891b55aff5a264b78b9865656cea5ff76",
+   "content_sha256": "9af5d7b319bf931e3a75269d75d47d7a06ad075878630c74e5d9a4d870cf5b2f",
+   "content_sha256_rule": "sha256 of json.dumps(record without content_sha256, sort_keys=True, separators=(',', ':'), ensure_ascii=True)"
+  },
+  "first_independent_review": {
+   "file_sha256": "98ba550f68b5aa3b7fa17348cfd1e11160cc020e07bfc6bcc1a1129518682e7a",
+   "content_sha256": "e6dc0d50a2d151e26ec0ec28eb30dea411b82c02f3d5f3cb85d2ded21753e2d6",
+   "content_sha256_rule": "sha256 of json.dumps(record without content_sha256, sort_keys=True, separators=(',', ':'), ensure_ascii=True)"
+  },
+  "binding_review_supplement": {
+   "file_sha256": "422d90c2e655158c5e74d9fcda95b45c76406f02e000e00d66421982de1b6a25",
+   "content_sha256": "aaac1ab2ee20ef605db137805bf10a487d1016bc07f2ecfdab671d3b8847a46a",
+   "content_sha256_rule": "sha256 of json.dumps(record without content_sha256, sort_keys=True, separators=(',', ':'), ensure_ascii=True)"
+  }
+ },
+ "review_verdict": "PASS-WITH-FINDINGS",
+ "release_counts": {
+  "release": 0,
+  "release-with-label": 2,
+  "withhold": 0
+ },
+ "display_name_clashes": [
+  {
+   "display_name": "D0943",
+   "this_package": "e718a490bd0577776e247bc5fbbbf000|gg-two_loop_born-1",
+   "other_graph": "474651553e0512157178075437977864|gg-two_loop_born-0",
+   "note": "different graph (n_l^0 cell, planar two-loop pentagons); not part of this package"
+  },
+  {
+   "display_name": "D0945",
+   "this_package": "fd4cd0f5e010d5c5172f97a495f6451a|gg-two_loop_born-1",
+   "other_graph": "ec1f0e0f3aed6dc5e766eb5406d638b4|gg-two_loop_born-0",
+   "note": "different graph (n_l^0 cell, one-loop products); not part of this package"
+  }
+ ],
+ "graphs": [
+  {
+   "display_name": "D0943",
+   "stable_id": "e718a490bd0577776e247bc5fbbbf000",
+   "cell": "gg-two_loop_born-1",
+   "key": "e718a490bd0577776e247bc5fbbbf000|gg-two_loop_born-1",
+   "integral_family": "Md5b063bf99",
+   "dashboard_family": "light-box-both-beams-top-line",
+   "n_l_power": "n_l^1",
+   "decision": "release-with-label",
+   "labels_verbatim": [
+    "archived 500 GeV point only (P_arch)",
+    "bare single Feynman-gauge graph (not a gauge-invariant subset)",
+    "zero orders eps^-4..eps^-2 VERIFIED-ZERO (shipped as 0 +- bound)",
+    "D0945 = D0943 by direct computation",
+    "<= 1e-20 review agreement on eps^-1, eps^0 (all 4 conventions; max 5.29e-23)",
+    "certified AMFlow E-boundaries",
+    "native124 eps^-4 reference cells adjudicated as reference transport noise (supplement Item 1: ADJUDICATED-ZERO-OLD-REF-NOISE)",
+    "T1 bank cross-check by an independently derived canonical-to-native map (supplement Item 2): 15 of 19 embeddable native masters verified, 0 mismatches, 10 of them t14/t24-dependent"
+   ],
+   "values_GeV-2": {
+    "raw|mu=m_t": {
+     "value_2ImS_GeV-2": {
+      "-4": {
+       "value": "0",
+       "bound": 9.576e-33,
+       "class": "VERIFIED-ZERO",
+       "shipped_as": "0 +- bound"
+      },
+      "-3": {
+       "value": "0",
+       "bound": 1.432e-32,
+       "class": "VERIFIED-ZERO",
+       "shipped_as": "0 +- bound"
+      },
+      "-2": {
+       "value": "0",
+       "bound": 4.591e-31,
+       "class": "VERIFIED-ZERO",
+       "shipped_as": "0 +- bound"
+      },
+      "-1": {
+       "value": "0.00000008470735939297051692034634663204817448598",
+       "uncertainty": 2.045e-30,
+       "review_value": "8.47073593929705169203475533124693952e-8",
+       "rel_diff_review_vs_producer": 1.4245284351536687e-23
+      },
+      "0": {
+       "value": "-0.00002490066238101004963822668167979324370293",
+       "uncertainty": 1.191e-29,
+       "review_value": "-2.49006623810100496382266749973066522e-5",
+       "rel_diff_review_vs_producer": 2.683658165109352e-25
+      }
+     },
+     "second_component_minus2ReS_GeV-2": {
+      "-4": {
+       "value": "0",
+       "bound": 4.015e-33,
+       "class": "VERIFIED-ZERO",
+       "shipped_as": "0 +- bound"
+      },
+      "-3": {
+       "value": "0",
+       "bound": 1.199e-32,
+       "class": "VERIFIED-ZERO",
+       "shipped_as": "0 +- bound"
+      },
+      "-2": {
+       "value": "0",
+       "bound": 2.049e-31,
+       "class": "VERIFIED-ZERO",
+       "shipped_as": "0 +- bound"
+      },
+      "-1": {
+       "value": "-0.0000002718131546102619620880194226954926185242",
+       "uncertainty": 1.583e-30,
+       "review_value": "-2.71813154610261962088019559609597966e-7",
+       "rel_diff_review_vs_producer": 5.037066934609483e-25
+      },
+      "0": {
+       "value": "0.00002372926809980911687268894816140452195697",
+       "uncertainty": 9.154e-30,
+       "review_value": "2.37292680998091168726889469975061896e-5",
+       "rel_diff_review_vs_producer": 4.9049061584013314e-26
+      }
+     }
+    },
+    "exp|mu=m_t": {
+     "value_2ImS_GeV-2": {
+      "-4": {
+       "value": "0",
+       "bound": 9.576e-33,
+       "class": "VERIFIED-ZERO",
+       "shipped_as": "0 +- bound"
+      },
+      "-3": {
+       "value": "0",
+       "bound": 1.71e-32,
+       "class": "VERIFIED-ZERO",
+       "shipped_as": "0 +- bound"
+      },
+      "-2": {
+       "value": "0",
+       "bound": 4.772e-31,
+       "class": "VERIFIED-ZERO",
+       "shipped_as": "0 +- bound"
+      },
+      "-1": {
+       "value": "0.00000008470735939297051692034614875373386089952",
+       "uncertainty": 2.387e-30,
+       "review_value": "8.47073593929705169203475533122456435e-8",
+       "rel_diff_review_vs_producer": 1.658130440906071e-23
+      },
+      "0": {
+       "value": "-0.00002480287355146191647445754266699317763995",
+       "uncertainty": 1.447e-29,
+       "review_value": "-2.48028735514619164744575344779033711e-5",
+       "rel_diff_review_vs_producer": 3.301669780141472e-25
+      }
+     },
+     "second_component_minus2ReS_GeV-2": {
+      "-4": {
+       "value": "0",
+       "bound": 4.015e-33,
+       "class": "VERIFIED-ZERO",
+       "shipped_as": "0 +- bound"
+      },
+      "-3": {
+       "value": "0",
+       "bound": 7.853e-33,
+       "class": "VERIFIED-ZERO",
+       "shipped_as": "0 +- bound"
+      },
+      "-2": {
+       "value": "0",
+       "bound": 2.123e-31,
+       "class": "VERIFIED-ZERO",
+       "shipped_as": "0 +- bound"
+      },
+      "-1": {
+       "value": "-0.0000002718131546102619620880194201364676833418",
+       "uncertainty": 1.825e-30,
+       "review_value": "-2.71813154610261962088019559609596734e-7",
+       "rel_diff_review_vs_producer": 5.131213360554418e-25
+      },
+      "0": {
+       "value": "0.00002341547847827442585171525101497409905059",
+       "uncertainty": 1.112e-29,
+       "review_value": "2.34154784782744258517152496913261383e-5",
+       "rel_diff_review_vs_producer": 5.652875989821672e-26
+      }
+     }
+    },
+    "raw|mu^2=1GeV^2": {
+     "value_2ImS_GeV-2": {
+      "-4": {
+       "value": "0",
+       "bound": 9.576e-33,
+       "class": "VERIFIED-ZERO",
+       "shipped_as": "0 +- bound"
+      },
+      "-3": {
+       "value": "0",
+       "bound": 2.118e-31,
+       "class": "VERIFIED-ZERO",
+       "shipped_as": "0 +- bound"
+      },
+      "-2": {
+       "value": "0",
+       "bound": 2.454e-30,
+       "class": "VERIFIED-ZERO",
+       "shipped_as": "0 +- bound"
+      },
+      "-1": {
+       "value": "0.00000008470735939297051692034307254178522418177",
+       "uncertainty": 1.834e-29,
+       "review_value": "8.47073593929705169203475533161945766e-8",
+       "rel_diff_review_vs_producer": 5.289710883992284e-23
+      },
+      "0": {
+       "value": "-0.00002664733633025465911173312116517933119916",
+       "uncertainty": 1.717e-28,
+       "review_value": "-2.66473363302546591117331409655458042e-5",
+       "rel_diff_review_vs_producer": 7.430523721980577e-25
+      }
+     },
+     "second_component_minus2ReS_GeV-2": {
+      "-4": {
+       "value": "0",
+       "bound": 4.015e-33,
+       "class": "VERIFIED-ZERO",
+       "shipped_as": "0 +- bound"
+      },
+      "-3": {
+       "value": "0",
+       "bound": 9.477e-32,
+       "class": "VERIFIED-ZERO",
+       "shipped_as": "0 +- bound"
+      },
+      "-2": {
+       "value": "0",
+       "bound": 9.693e-31,
+       "class": "VERIFIED-ZERO",
+       "shipped_as": "0 +- bound"
+      },
+      "-1": {
+       "value": "-0.0000002718131546102619620880204132938768196395",
+       "uncertainty": 7.016e-30,
+       "review_value": "-2.71813154610261962088019559612106024e-7",
+       "rel_diff_review_vs_producer": 3.1406933634971168e-24
+      },
+      "0": {
+       "value": "0.00002933408165582159283168707344560608464847",
+       "uncertainty": 4.263e-29,
+       "review_value": "2.93340816558215928316870689687068661e-5",
+       "rel_diff_review_vs_producer": 1.5261767084192127e-25
+      }
+     }
+    },
+    "exp|mu^2=1GeV^2": {
+     "value_2ImS_GeV-2": {
+      "-4": {
+       "value": "0",
+       "bound": 9.576e-33,
+       "class": "VERIFIED-ZERO",
+       "shipped_as": "0 +- bound"
+      },
+      "-3": {
+       "value": "0",
+       "bound": 2.007e-31,
+       "class": "VERIFIED-ZERO",
+       "shipped_as": "0 +- bound"
+      },
+      "-2": {
+       "value": "0",
+       "bound": 2.216e-30,
+       "class": "VERIFIED-ZERO",
+       "shipped_as": "0 +- bound"
+      },
+      "-1": {
+       "value": "0.00000008470735939297051692034387311971232340999",
+       "uncertainty": 1.645e-29,
+       "review_value": "8.47073593929705169203475533157403691e-8",
+       "rel_diff_review_vs_producer": 4.3446001084423765e-23
+      },
+      "0": {
+       "value": "-0.00002654954750070652594796398534630134927809",
+       "uncertainty": 1.516e-28,
+       "review_value": "-2.65495475007065259479640004461383645e-5",
+       "rel_diff_review_vs_producer": 5.687417841992183e-25
+      }
+     },
+     "second_component_minus2ReS_GeV-2": {
+      "-4": {
+       "value": "0",
+       "bound": 4.015e-33,
+       "class": "VERIFIED-ZERO",
+       "shipped_as": "0 +- bound"
+      },
+      "-3": {
+       "value": "0",
+       "bound": 9.014e-32,
+       "class": "VERIFIED-ZERO",
+       "shipped_as": "0 +- bound"
+      },
+      "-2": {
+       "value": "0",
+       "bound": 8.626e-31,
+       "class": "VERIFIED-ZERO",
+       "shipped_as": "0 +- bound"
+      },
+      "-1": {
+       "value": "-0.0000002718131546102619620880202828337906115095",
+       "uncertainty": 5.959e-30,
+       "review_value": "-2.71813154610261962088019559611835363e-7",
+       "rel_diff_review_vs_producer": 2.6607319880669935e-24
+      },
+      "0": {
+       "value": "0.0000290202920342869018107133752303729144943",
+       "uncertainty": 3.515e-29,
+       "review_value": "2.90202920342869018107133716625240751e-5",
+       "rel_diff_review_vs_producer": 1.2294324382491772e-25
+      }
+     }
+    }
+   },
+   "values_source": "binding release table of the review supplement, copied unchanged (one field renamed, see conventions)"
+  },
+  {
+   "display_name": "D0945",
+   "stable_id": "fd4cd0f5e010d5c5172f97a495f6451a",
+   "cell": "gg-two_loop_born-1",
+   "key": "fd4cd0f5e010d5c5172f97a495f6451a|gg-two_loop_born-1",
+   "integral_family": "Md5b063bf99",
+   "dashboard_family": "light-box-both-beams-top-line",
+   "n_l_power": "n_l^1",
+   "decision": "release-with-label",
+   "labels_verbatim": [
+    "archived 500 GeV point only (P_arch)",
+    "bare single Feynman-gauge graph (not a gauge-invariant subset)",
+    "zero orders eps^-4..eps^-2 VERIFIED-ZERO (shipped as 0 +- bound)",
+    "D0945 = D0943 by direct computation",
+    "<= 1e-20 review agreement on eps^-1, eps^0 (all 4 conventions; max 5.29e-23)",
+    "certified AMFlow E-boundaries",
+    "native124 eps^-4 reference cells adjudicated as reference transport noise (supplement Item 1: ADJUDICATED-ZERO-OLD-REF-NOISE)",
+    "T1 bank cross-check by an independently derived canonical-to-native map (supplement Item 2): 15 of 19 embeddable native masters verified, 0 mismatches, 10 of them t14/t24-dependent"
+   ],
+   "values_GeV-2": {
+    "raw|mu=m_t": {
+     "value_2ImS_GeV-2": {
+      "-4": {
+       "value": "0",
+       "bound": 9.576e-33,
+       "class": "VERIFIED-ZERO",
+       "shipped_as": "0 +- bound"
+      },
+      "-3": {
+       "value": "0",
+       "bound": 1.432e-32,
+       "class": "VERIFIED-ZERO",
+       "shipped_as": "0 +- bound"
+      },
+      "-2": {
+       "value": "0",
+       "bound": 4.591e-31,
+       "class": "VERIFIED-ZERO",
+       "shipped_as": "0 +- bound"
+      },
+      "-1": {
+       "value": "0.00000008470735939297051692034634663204817448598",
+       "uncertainty": 2.045e-30,
+       "review_value": "8.47073593929705169203475533124693952e-8",
+       "rel_diff_review_vs_producer": 1.4245284351536687e-23
+      },
+      "0": {
+       "value": "-0.00002490066238101004963822668167979324370293",
+       "uncertainty": 1.191e-29,
+       "review_value": "-2.49006623810100496382266749973066522e-5",
+       "rel_diff_review_vs_producer": 2.683658165109352e-25
+      }
+     },
+     "second_component_minus2ReS_GeV-2": {
+      "-4": {
+       "value": "0",
+       "bound": 4.015e-33,
+       "class": "VERIFIED-ZERO",
+       "shipped_as": "0 +- bound"
+      },
+      "-3": {
+       "value": "0",
+       "bound": 1.199e-32,
+       "class": "VERIFIED-ZERO",
+       "shipped_as": "0 +- bound"
+      },
+      "-2": {
+       "value": "0",
+       "bound": 2.049e-31,
+       "class": "VERIFIED-ZERO",
+       "shipped_as": "0 +- bound"
+      },
+      "-1": {
+       "value": "-0.0000002718131546102619620880194226954926185242",
+       "uncertainty": 1.583e-30,
+       "review_value": "-2.71813154610261962088019559609597966e-7",
+       "rel_diff_review_vs_producer": 5.037066934609483e-25
+      },
+      "0": {
+       "value": "0.00002372926809980911687268894816140452195697",
+       "uncertainty": 9.154e-30,
+       "review_value": "2.37292680998091168726889469975061896e-5",
+       "rel_diff_review_vs_producer": 4.9049061584013314e-26
+      }
+     }
+    },
+    "exp|mu=m_t": {
+     "value_2ImS_GeV-2": {
+      "-4": {
+       "value": "0",
+       "bound": 9.576e-33,
+       "class": "VERIFIED-ZERO",
+       "shipped_as": "0 +- bound"
+      },
+      "-3": {
+       "value": "0",
+       "bound": 1.71e-32,
+       "class": "VERIFIED-ZERO",
+       "shipped_as": "0 +- bound"
+      },
+      "-2": {
+       "value": "0",
+       "bound": 4.772e-31,
+       "class": "VERIFIED-ZERO",
+       "shipped_as": "0 +- bound"
+      },
+      "-1": {
+       "value": "0.00000008470735939297051692034614875373386089952",
+       "uncertainty": 2.387e-30,
+       "review_value": "8.47073593929705169203475533122456435e-8",
+       "rel_diff_review_vs_producer": 1.658130440906071e-23
+      },
+      "0": {
+       "value": "-0.00002480287355146191647445754266699317763995",
+       "uncertainty": 1.447e-29,
+       "review_value": "-2.48028735514619164744575344779033711e-5",
+       "rel_diff_review_vs_producer": 3.301669780141472e-25
+      }
+     },
+     "second_component_minus2ReS_GeV-2": {
+      "-4": {
+       "value": "0",
+       "bound": 4.015e-33,
+       "class": "VERIFIED-ZERO",
+       "shipped_as": "0 +- bound"
+      },
+      "-3": {
+       "value": "0",
+       "bound": 7.853e-33,
+       "class": "VERIFIED-ZERO",
+       "shipped_as": "0 +- bound"
+      },
+      "-2": {
+       "value": "0",
+       "bound": 2.123e-31,
+       "class": "VERIFIED-ZERO",
+       "shipped_as": "0 +- bound"
+      },
+      "-1": {
+       "value": "-0.0000002718131546102619620880194201364676833418",
+       "uncertainty": 1.825e-30,
+       "review_value": "-2.71813154610261962088019559609596734e-7",
+       "rel_diff_review_vs_producer": 5.131213360554418e-25
+      },
+      "0": {
+       "value": "0.00002341547847827442585171525101497409905059",
+       "uncertainty": 1.112e-29,
+       "review_value": "2.34154784782744258517152496913261383e-5",
+       "rel_diff_review_vs_producer": 5.652875989821672e-26
+      }
+     }
+    },
+    "raw|mu^2=1GeV^2": {
+     "value_2ImS_GeV-2": {
+      "-4": {
+       "value": "0",
+       "bound": 9.576e-33,
+       "class": "VERIFIED-ZERO",
+       "shipped_as": "0 +- bound"
+      },
+      "-3": {
+       "value": "0",
+       "bound": 2.118e-31,
+       "class": "VERIFIED-ZERO",
+       "shipped_as": "0 +- bound"
+      },
+      "-2": {
+       "value": "0",
+       "bound": 2.454e-30,
+       "class": "VERIFIED-ZERO",
+       "shipped_as": "0 +- bound"
+      },
+      "-1": {
+       "value": "0.00000008470735939297051692034307254178522418177",
+       "uncertainty": 1.834e-29,
+       "review_value": "8.47073593929705169203475533161945766e-8",
+       "rel_diff_review_vs_producer": 5.289710883992284e-23
+      },
+      "0": {
+       "value": "-0.00002664733633025465911173312116517933119916",
+       "uncertainty": 1.717e-28,
+       "review_value": "-2.66473363302546591117331409655458042e-5",
+       "rel_diff_review_vs_producer": 7.430523721980577e-25
+      }
+     },
+     "second_component_minus2ReS_GeV-2": {
+      "-4": {
+       "value": "0",
+       "bound": 4.015e-33,
+       "class": "VERIFIED-ZERO",
+       "shipped_as": "0 +- bound"
+      },
+      "-3": {
+       "value": "0",
+       "bound": 9.477e-32,
+       "class": "VERIFIED-ZERO",
+       "shipped_as": "0 +- bound"
+      },
+      "-2": {
+       "value": "0",
+       "bound": 9.693e-31,
+       "class": "VERIFIED-ZERO",
+       "shipped_as": "0 +- bound"
+      },
+      "-1": {
+       "value": "-0.0000002718131546102619620880204132938768196395",
+       "uncertainty": 7.016e-30,
+       "review_value": "-2.71813154610261962088019559612106024e-7",
+       "rel_diff_review_vs_producer": 3.1406933634971168e-24
+      },
+      "0": {
+       "value": "0.00002933408165582159283168707344560608464847",
+       "uncertainty": 4.263e-29,
+       "review_value": "2.93340816558215928316870689687068661e-5",
+       "rel_diff_review_vs_producer": 1.5261767084192127e-25
+      }
+     }
+    },
+    "exp|mu^2=1GeV^2": {
+     "value_2ImS_GeV-2": {
+      "-4": {
+       "value": "0",
+       "bound": 9.576e-33,
+       "class": "VERIFIED-ZERO",
+       "shipped_as": "0 +- bound"
+      },
+      "-3": {
+       "value": "0",
+       "bound": 2.007e-31,
+       "class": "VERIFIED-ZERO",
+       "shipped_as": "0 +- bound"
+      },
+      "-2": {
+       "value": "0",
+       "bound": 2.216e-30,
+       "class": "VERIFIED-ZERO",
+       "shipped_as": "0 +- bound"
+      },
+      "-1": {
+       "value": "0.00000008470735939297051692034387311971232340999",
+       "uncertainty": 1.645e-29,
+       "review_value": "8.47073593929705169203475533157403691e-8",
+       "rel_diff_review_vs_producer": 4.3446001084423765e-23
+      },
+      "0": {
+       "value": "-0.00002654954750070652594796398534630134927809",
+       "uncertainty": 1.516e-28,
+       "review_value": "-2.65495475007065259479640004461383645e-5",
+       "rel_diff_review_vs_producer": 5.687417841992183e-25
+      }
+     },
+     "second_component_minus2ReS_GeV-2": {
+      "-4": {
+       "value": "0",
+       "bound": 4.015e-33,
+       "class": "VERIFIED-ZERO",
+       "shipped_as": "0 +- bound"
+      },
+      "-3": {
+       "value": "0",
+       "bound": 9.014e-32,
+       "class": "VERIFIED-ZERO",
+       "shipped_as": "0 +- bound"
+      },
+      "-2": {
+       "value": "0",
+       "bound": 8.626e-31,
+       "class": "VERIFIED-ZERO",
+       "shipped_as": "0 +- bound"
+      },
+      "-1": {
+       "value": "-0.0000002718131546102619620880202828337906115095",
+       "uncertainty": 5.959e-30,
+       "review_value": "-2.71813154610261962088019559611835363e-7",
+       "rel_diff_review_vs_producer": 2.6607319880669935e-24
+      },
+      "0": {
+       "value": "0.0000290202920342869018107133752303729144943",
+       "uncertainty": 3.515e-29,
+       "review_value": "2.90202920342869018107133716625240751e-5",
+       "rel_diff_review_vs_producer": 1.2294324382491772e-25
+      }
+     }
+    }
+   },
+   "values_source": "the binding release table states that D0945 is identical to D0943 in every convention, component and order and repeats the table; it is copied unchanged (one field renamed)",
+   "identical_to": "e718a490bd0577776e247bc5fbbbf000|gg-two_loop_born-1"
+  }
+ ],
+ "review_summary": {
+  "producer": {
+   "line_DE_reconstruction": {
+    "masters": 36,
+    "route": "exact E -> P_arch line differential equation over finite fields, lifted to the rationals",
+    "probes": 24624,
+    "bad_probes": 0,
+    "probe_entries_compared": "7,067,088",
+    "probe_mismatches": 0,
+    "primes_used_for_lift": 29,
+    "coefficients_reconstructed": 14020,
+    "unreconstructed": 0,
+    "check_probes": {
+     "points": 48,
+     "fresh_primes": 2,
+     "entries_compared": 13776,
+     "mismatches": 0
+    }
+   },
+   "transport": {
+    "precision_bits": 512,
+    "arcs": 2,
+    "two_arc_worst_rel_per_order_eps-3..eps2": "5.419e-28",
+    "worst_relative_taylor_tail": "5.491e-38"
+   },
+   "E_boundaries": {
+    "count": 36,
+    "precision_bits": 512,
+    "source": "certified auxiliary-mass-flow E boundaries of the family (as for D0949 / D0951)",
+    "second_amf_evaluation_max_rel_through_eps2": "7.2e-33",
+    "earlier_sd_pulls": "settled in favour of the auxiliary-mass-flow values by direct integration (0.026, 0.029, 0.129 sigma; AMF-CONFIRMED-BY-DIRECT-INTEGRATION)"
+   },
+   "D0945_equals_D0943": "coefficient tables identical (exact) and contraction outputs identical"
+  },
+  "first_independent_review": {
+   "verdict": "PARTIAL-CONFIRM",
+   "decision_then": "WITHHOLD for both graphs, all numerical release conditions met otherwise; unblocked by the supplement",
+   "third_arc_transport": {
+    "precision_bits": 320,
+    "taylor_order": 64,
+    "path": "piecewise-linear path distinct from both producer arcs and their mirror",
+    "cells_compared": 250,
+    "max_rel_nonzero_cells": "2.193e-27",
+    "threshold_rel": "1e-22"
+   },
+   "A_line_spot_check": {
+    "points": 6,
+    "fresh_primes": 2,
+    "entries_per_point": 1296,
+    "mismatches": 0
+   },
+   "coefficient_regeneration": {
+    "source": "clean archive of the public repository: numerators regenerated, own transverse tensor reduction and own IBP onto the 36 native masters",
+    "rows_per_point": 36,
+    "points": 6,
+    "fresh_primes": 2,
+    "mismatches": 0,
+    "kappa": "1"
+   },
+   "numerator_identity_D0945_D0943": {
+    "monomials_compared": 3474,
+    "colour_pivots": 3,
+    "primes": 2,
+    "mismatches_after_l_to_minus_l": 0,
+    "note": "D0945(k, l) = D0943(k, -l) monomial by monomial; the two graphs route the closed light-quark loop oppositely",
+    "reduced_rows_identical_per_pivot": true
+   },
+   "contraction": {
+    "max_rel_diff_vs_shipped_eps-1_eps0_all_4_conventions": "5.29e-23",
+    "D0943": "5.289710883992284e-23",
+    "D0945": "5.289710883992284e-23"
+   },
+   "negative_controls": "NC1..NC5 all loud"
+  },
+  "supplement_item1_native124_eps-4": {
+   "verdict": "ADJUDICATED-ZERO-OLD-REF-NOISE",
+   "argument": "exact gauge-weight (valuation) fixpoint of the line differential equation: no allowed boundary cell reaches eps^-4 of masters 20, 21 anywhere on the line, and the feeding sunsets 1..7 have exactly vanishing eps^-4, eps^-3; transport from allowed cells alone gives exactly 0",
+   "forbidden_boundary_cells_at_noise_floor": "3.9e-38",
+   "propagated_bound_M_-4_P": {
+    "20": "3.88e-37",
+    "21": "5.37e-38"
+   },
+   "old_reference_eps-4_cells": "1.26e-31 .. 2.12e-30",
+   "old_reference_eps-4_over_structural_max": {
+    "corner re": "3.2e4",
+    "corner im": "5.4e5",
+    "D3-dot re": "5.3e5",
+    "D3-dot im": "7.6e5"
+   },
+   "old_reference_eps-6_eps-5_noise_band": "3.6e-33 .. 9.3e-31 (impossible for a two-loop master)",
+   "negative_control_NC-S1": "loud"
+  },
+  "supplement_item2_T1_bank": {
+   "status": "MET",
+   "map": "independently derived canonical-to-native map; pt = tb confirmed exactly",
+   "embeddable_native_masters": 19,
+   "verified": 15,
+   "t14_t24_dependent_verified": 10,
+   "rational_prefactor": 14,
+   "compared_cells": 125,
+   "mismatches": 0,
+   "max_diff_over_tol": "3.97e-6",
+   "max_abs_diff": "5.1e-28",
+   "unverified_dotted_masters": 4,
+   "unverified_reason": "no public single-word canonical row and no public reduction row for their T1 words",
+   "negative_control_NC-S2": "loud"
+  }
+ },
+ "findings_carried": [
+  "producer record: the pre-registered native124 cross-check failed on 4 eps^-4 reference cells; the supplement adjudicates them as reference transport noise (ADJUDICATED-ZERO-OLD-REF-NOISE)",
+  "producer record: opposite-i0 mirror contraction complete through eps^-1 only; value unchanged, second component flips sign as expected",
+  "first review: PARTIAL-CONFIRM, both graphs WITHHOLD on two items (native124 eps^-4 adjudication, independent T1 bank check); the binding supplement settles both",
+  "first review: one step-3 prime replaced by the next fresh prime of the required residue class (disclosed deviation)",
+  "first review: own-code defects (a binary64 path step in a first transport run, a spread in a first contraction file) found and fixed before writing; values unchanged",
+  "first review: the old native124 record understates its own error on structurally zero cells by about 6 to 7 orders",
+  "supplement: 15 of 19 embeddable native masters verified against the public T1 bank; 4 dotted masters unverified",
+  "supplement: the two forbidden eps^-4 boundary cells of masters 20, 21 are certified numerically at the noise floor, not proven analytically zero",
+  "supplement: two own scripts re-run after crashes in their console output or a square-root rounding (disclosed; no criterion or threshold changed)",
+  "the private records carry internal paths and tags and are not shipped; this package is authored fresh and passes a 0-hit sha256 privacy scan"
+ ],
+ "coverage_after_release": {
+  "gg n_l^1": "441/443",
+  "all n_l^1": "528/530",
+  "note": "dashboard snapshot of the base (437/443, 524/530) plus D0949, D0951 (+2) and these 2 graphs; dashboard/ is not changed here"
+ },
+ "not_shipped": "producer and review records, their preregistrations, code, run outputs and logs (pinned by sha256 only)"
+}
