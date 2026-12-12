@@ -1,5 +1,5 @@
 {
-  "revision": "29ba1c320491ce4ea66ee9cb2d426a463605cfac",
+  "revision": "f01155a118720b1888703af76b4de468c0e8c856",
   "schema": "pp-tth-family-pipeline-v1",
   "label": "States come only from public commits on origin/main: a stage is \"not started\" unless a public record says otherwise, \"partial\" when part of it is public and \"public\" when it is public for the whole family at the points stated. Work in flight is listed with the family and does not set a state.",
   "stages": [
@@ -159,10 +159,18 @@
       {
         "id": "livered-vs-prered",
         "title": "liveRed against PreRed",
-        "text": "PreRed reconstructs the reduction once as functions of the kinematics; liveRed replays it numerically at each phase-space point. PreRed, kinematic gate on T1: the genuine two-dimensional numerators are 90.2% dense (total degree 32), so sparse reconstruction does not help; the projected cost for sector 191 of T1 alone is about 116,000 core-hours, with break-even against liveRed only after 3.0 to 26.9 million events: verdict NO-GO for T1 (a projection: the five-dimensional degree and density are extrapolated from the measured one- and two-dimensional slices). liveRed, compiled ordered rules with MPFR replay at 256 bits: a one-off compile of 132.7 CPU-s, then 24.34 CPU-s per point (median), 4.99 times faster than the uncached ordered trace and 10.5 times faster than 17 Zp64 primes with Thiele reconstruction; 11 of 11 fresh points between 480 and 3,000 GeV pass with 50.7 median and 38.6 worst agreeing digits and no silent error. End to end on T1 with compiled kinematic numerators (7.314 CPU-s per point): about 131.9 core-hours (0.26 CHF) for 15,000 points and 1,319 core-hours (2.64 CHF) for 150,000 points, 880 and 88 times cheaper than PreRed. Verdict CONDITIONAL, not GO: above the 15 CPU-s per point target, and one pre-registered corruption control was not detected (a post-hoc variant on an output-relevant term was). Next: direct MPFR replay of the compiled rules without the exact rational lift (17.77 of the 24.34 s), aiming at 8 to 10 CPU-s per point.",
+        "text": "PreRed reconstructs the reduction once as functions of the kinematics; liveRed replays it numerically at each phase-space point. PreRed, kinematic gate on T1: the genuine two-dimensional numerators are 90.2% dense (total degree 32), so sparse reconstruction does not help; the projected cost for sector 191 of T1 alone is about 116,000 core-hours, with break-even against liveRed only after 3.0 to 26.9 million events: verdict NO-GO for T1 (a projection: the five-dimensional degree and density are extrapolated from the measured one- and two-dimensional slices). liveRed reduction component (R1-D, compiled ordered rules with MPFR replay at 256 bits): a one-off compile of 132.7 CPU-s, then 24.34 CPU-s per point (median) for the reduction alone, 4.99 times faster than the uncached ordered trace and 10.5 times faster than 17 Zp64 primes with Thiele reconstruction; 11 of 11 fresh points between 480 and 3,000 GeV pass with 50.7 median and 38.6 worst agreeing digits and no silent error. Verdict CONDITIONAL, not GO (above the 15 CPU-s per point target; one pre-registered corruption control was not detected, a post-hoc variant was). Withdrawn: the earlier \"end to end\" cost on T1 (about 131.9 core-hours, 0.26 CHF, for 15,000 points) was a sum of separately measured components (24.34 CPU-s reduction plus 7.314 CPU-s numerators per point), not an integrated measurement; the genuine integrated chain costs about 6 times more (see the integrated item). Direct MPFR-256 replay of the compiled rules without the exact rational lift (R1-E): NO-GO. It fails loudly at 11 of 11 fresh points (58 to 68 large multi-row rules per point break the echelon guards, also at the template point itself) and produces no output, with 0 silent errors; the exact compiled rule replay R1-D stays the production route.",
         "basis": "not yet public",
         "track": "liveRed vs PreRed",
-        "headline": "PreRed NO-GO on T1 (90.2% dense, ~116,000 core-h for sector 191); liveRed compiled rules + MPFR-256: 24.34 CPU-s/pt, 11/11 points, 0.26 CHF for 15k points."
+        "headline": "PreRed NO-GO on T1 (90.2% dense, ~116,000 core-h for sector 191); liveRed compiled rules (R1-D) + MPFR-256: 24.34 CPU-s/pt for the reduction component only; direct MPFR replay NO-GO."
+      },
+      {
+        "id": "livered-integrated-t1-s255",
+        "title": "liveRed integrated end to end on T1 sector 255",
+        "text": "One process per phase-space point runs the whole chain for the two sector-255 T1 graphs D0935 and D0936: compiled numerators, the compiled R1-D reduction (36 of 36 sector-255 words, 5,824 rules, 373,246 nodes and 3.07 million edges), basis rotation, master differential equations and transport, and contraction. Measured at 7 points between 473 and 2,400 GeV: 192.97 CPU-s per point (median; 95th percentile 226.38), i.e. about 804 core-hours (1.61 CHF) for 15,000 points and 8,040 core-hours (16.1 CHF) for 150,000 points. Breakdown of the median: R1-D sector-255 reduction 139.44 s (72%: 108.12 s MPFR-256 push, dominated by heap allocation, and 30.11 s compiled rule evaluation), master differential equations and transport 35.21 s (18%; two transport routes agree end to end to 26.1–28.6 digits), basis rotation 11.78 s (6%), double-double numerators 6.66 s (3.5%), contraction 0.15 s (below 1%). At the archived event the chain reproduces the published exact coefficients (0 of 2,886 mismatches per graph modulo a prime). Open: 4 of 6 fresh points pass the 12-digit gate (760–2,400 GeV: 13.4–16.8 digits); the near-threshold point at 473 GeV (7.23 digits) and 480 GeV (11.70 digits) fail, only because of the double-double numerators: feeding 320-bit numerators into the same MPFR-256 reduction reproduces all 34 printed digits (post hoc, not pre-registered). On a second, non-planar master basis at 127 bits the archived-point master transport takes 315.3 CPU-s on 4 threads (at least 16.09 digits), but the R1-D compile stops at hard-coded case-intersection limits in sector 126. In flight (Track 1F): an allocation-free fixed-size 256-bit push, quad-double numerators and runtime limits. Timings are on a shared, heavily loaded node. Internal R&D; no graph count.",
+        "basis": "not yet public",
+        "track": "liveRed end to end",
+        "headline": "Genuine integrated T1 sector-255 chain (D0935 + D0936), 7 points 473–2,400 GeV: 192.97 CPU-s/pt p50, 804 core-h (~1.61 CHF) per 15k points; 4 of 6 fresh points reach ≥ 12 digits."
       },
       {
         "id": "qqbar-nl1-pole-check",
@@ -188,20 +196,56 @@
         ]
       },
       {
+        "id": "gg-nl1-pole-closure",
+        "title": "gg nₗ¹: signed pole closure of 441 graphs",
+        "text": "Internal audit, pending independent review of its last step. All 441 public gg nₗ¹ graphs are assembled with both signed components (the second component of 38 T1 graphs recovered), UV-renormalized and compared with the infrared poles of the massive Becher–Neubert / Catani prediction in the 3×3 colour space of gg → t t̄, at μ² = 1 GeV² and μ = m_t, against a gate of 1e-6 of the Born scale. The large longitudinal ε⁻³ pole of D0153 and D0154 (807.5 times the gate) cancels in the sum. After a precision upgrade of 8 WP5 box-bubble hosts (D0159 alone caused the earlier ε⁻² imaginary residual of 1.83 times the gate), the residuals are at most 6.8e-7 times the gate at ε⁻⁴, 1.9e-5 at ε⁻³, and 0.0077 (real) and 0.0185 (imaginary) at ε⁻² for μ² = 1 GeV² (0.0077 and 0.0189 at μ = m_t). Not certified by the propagated uncertainty: it stays dominated by the published 1.3e-3 bound of WP4 graph D0470. The ε⁻¹ residual is the blind prediction for the two open graphs: D0937 + D0939 = (1.186259e-7, 3.502126e-7) GeV⁻² at both scales (uncertainty 2.0e-8 at μ² = 1 GeV², 7.6e-10 at μ = m_t). Separately, an internal independent re-derivation of the numerators of all 21 WP6 pentagon graphs of set A (82b9dab) from the public engine agrees to at most 1.07e-12, including D = 4 − 2ε checks with (D−4)-dimensional loop momenta for D0153 and D0154: PASS. The public label of that release is unchanged until its owner updates it.",
+        "basis": "not yet public",
+        "track": "physics check",
+        "headline": "441 of 443 gg nₗ¹ graphs, both signed parts, cancel the Catani poles ε⁻⁴ to ε⁻² at ≤ 0.0189× the 1e-6 gate at both scales; blind ε⁻¹ prediction for D0937 + D0939 (pending review)."
+      },
+      {
         "id": "rust-amflow-boundaries",
         "title": "Pure-Rust auxiliary-mass-flow boundaries",
-        "text": "A pure-Rust auxiliary-mass-flow (η differential equation) boundary engine at 127 digits computed the 36 E-type boundaries of the D7 system for 189.65 core-hours (0.379 CHF). An independent review agrees with all 36 to at most 7.2e-33 and reproduces the ε⁻¹ and ε⁰ coefficients of D0949 to at most 3.3e-22 relative in all four conventions (verdict PARTIAL-CONFIRM, no numerical disagreement). D0949 and D0951 stay withheld until a review supplement closes the remaining items: regenerating the boundary coefficients from the public tree, a direct numerical check of D0951 = D0949, and a direct check of three sector-decomposition pulls. Not yet public; no graph count.",
-        "basis": "not yet public",
+        "text": "A pure-Rust auxiliary-mass-flow (η differential equation) engine computes the 36 boundary values of family Md5b063bf99 at a Euclidean point at 512 bits; an independent second evaluation reproduces all 36 to at most 7.2e-33 relative. Transported to the archived 500 GeV event and contracted with exact master coefficients, they give the bare Born interference of D0949 and D0951 (review agreement at most 3.3e-22 relative; the earlier 3.1–3.6σ sector-decomposition pulls were settled by direct integration in favour of the flow values) and, through an exact line differential equation, of D0943 and D0945 (review agreement at most 5.3e-23; pole orders verified zero). Both pairs are released with labels (gauge-dependent single graphs, archived event only); in each pair the two graphs are equal by direct computation. The boundary computation cost 189.65 core-hours (0.379 CHF, internal record); the boundary values themselves are not shipped, so no pipeline stage moves.",
+        "basis": "public",
         "track": "boundaries",
-        "headline": "Pure-Rust D7 η auxiliary-mass flow: 36 E-type boundaries independently certified to ≤ 7.2e-33 for 0.379 CHF; D0949 reproduced to ≤ 3.3e-22 relative."
+        "headline": "Pure-Rust auxiliary-mass flow closed the 4 non-planar Md5b063bf99 graphs D0949 = D0951 and D0943 = D0945: 36 boundaries reproduced to ≤ 7.2e-33; reviews agree to ≤ 3.3e-22 and ≤ 5.3e-23.",
+        "public": [
+          {
+            "what": "Md5b063bf99 gg nₗ¹ D0949 and D0951 released with labels",
+            "commit": "5a6bf16bbdb968be4d3e6b0bb48c16b2ac5d9d25",
+            "url": "https://github.com/ValentinHirschi/pp_tth/blob/5a6bf16bbdb968be4d3e6b0bb48c16b2ac5d9d25/benchmarks/md5b063bf99-d0949-d0951/README.md",
+            "paths": [
+              {
+                "path": "benchmarks/md5b063bf99-d0949-d0951/README.md",
+                "url": "https://github.com/ValentinHirschi/pp_tth/blob/5a6bf16bbdb968be4d3e6b0bb48c16b2ac5d9d25/benchmarks/md5b063bf99-d0949-d0951/README.md"
+              }
+            ],
+            "board_post": null,
+            "scope": "archived 500 GeV event only; gauge-dependent single graphs"
+          },
+          {
+            "what": "Md5b063bf99 gg nₗ¹ D0943 and D0945 released with labels",
+            "commit": "f01155a118720b1888703af76b4de468c0e8c856",
+            "url": "https://github.com/ValentinHirschi/pp_tth/blob/f01155a118720b1888703af76b4de468c0e8c856/benchmarks/md5b063bf99-d0943-d0945/README.md",
+            "paths": [
+              {
+                "path": "benchmarks/md5b063bf99-d0943-d0945/README.md",
+                "url": "https://github.com/ValentinHirschi/pp_tth/blob/f01155a118720b1888703af76b4de468c0e8c856/benchmarks/md5b063bf99-d0943-d0945/README.md"
+              }
+            ],
+            "board_post": null,
+            "scope": "archived 500 GeV event only; gauge-dependent single graphs"
+          }
+        ]
       },
       {
         "id": "priorities-and-hold",
         "title": "Priorities and hold",
-        "text": "Wave 2 of the blind per-family proxy tables (85 families, an estimated 2.4e4 core-hours) is held. Completing nₗ¹ is prioritised as an exact ground-truth benchmark: q q̄ nₗ¹ is complete (87 of 87, with its finite remainder) and gg nₗ¹ has 437 of 443 graphs complete on this page. The 6 open graphs, D0937 and D0939 (partial), D0943, D0945, D0949 and D0951, all lie in family Md5b063bf99. In flight, not yet public: the review supplement for D0949 = D0951, line differential-equation transport for D0943 = D0945, an eight-sector reduction and master pilot for D0937 = D0939, and direct MPFR replay of the liveRed compiled rules.",
+        "text": "Wave 2 of the blind per-family proxy tables (85 families, an estimated 2.4e4 core-hours) is held. Completing nₗ¹ is prioritised as an exact ground-truth benchmark: q q̄ nₗ¹ is complete (87 of 87, with its finite remainder) and gg nₗ¹ has 441 of 443 graphs complete on this page. The 2 open graphs, D0937 and D0939 (partial, equal up to the direction of the light-quark loop), lie in family Md5b063bf99. Closing path, in flight and not yet public: an exact reduction of the eight remaining outer sectors and demand-driven sizing of the master integrals by auxiliary mass flow. After nₗ¹, the nₗ⁰ cells are attacked family by family in the order of the family study, with numerator-coupled reductions per crossing chart.",
         "basis": "not yet public",
         "track": "plan",
-        "headline": "nₗ¹ first, as an exact ground truth: 524 of 530 nₗ¹ graphs complete; the 6 open gg nₗ¹ graphs are all in family Md5b063bf99. Wave 2 of the proxy tables is held."
+        "headline": "nₗ¹ first, as an exact ground truth: 528 of 530 nₗ¹ graphs complete; only D0937 = D0939 open. Then nₗ⁰ family by family. Wave 2 of the proxy tables is held."
       }
     ]
   },
@@ -3657,13 +3701,13 @@
       },
       "graph_values": {
         "state": "partial",
-        "complete": 14,
+        "complete": 18,
         "partial": 3
       }
     }
   ],
   "as_of": {
-    "origin_main": "29ba1c320491ce4ea66ee9cb2d426a463605cfac",
-    "utc": "2026-12-12T05:58:51Z"
+    "origin_main": "f01155a118720b1888703af76b4de468c0e8c856",
+    "utc": "2026-12-12T09:52:39Z"
   }
 }
