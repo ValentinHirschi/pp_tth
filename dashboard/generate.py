@@ -1377,7 +1377,167 @@ def split_drawings(data):
     return data, {"schema_version": 1, "revision": data["snapshot"]["revision"], "drawings": drawings}
 
 
-def build(catalogue, remaining=REMAINING):
+LIVERED_FILE = HERE / "livered.json"
+LIVERED_BAD_CAMEL = "live" + "Red"
+LIVERED_BAD_127 = re.compile(r"127[- ]bit", re.I)
+LIVERED_TRACK_STATUSES = ("baseline", "done", "in_flight", "planned")
+LIVERED_ASSET_STATUSES = ("verified", "in_flight", "planned")
+LIVERED_BAR_KINDS = ("measured", "component", "expected")
+
+
+def _walk_strings(value):
+    if isinstance(value, str):
+        yield value
+    elif isinstance(value, list):
+        for item in value:
+            yield from _walk_strings(item)
+    elif isinstance(value, dict):
+        for item in value.values():
+            yield from _walk_strings(item)
+
+
+def build_livered(document, drawing_ids=None):
+    """Validate the optional LiveRed + RustFlow dashboard block (dashboard/livered.json)."""
+    where = "livered.json"
+    if not isinstance(document, dict) or document.get("schema") != "pp-tth-livered-v1":
+        raise ValueError(f"{where}: expected schema 'pp-tth-livered-v1'")
+    if document.get("basis") not in STRATEGY_BASES:
+        raise ValueError(f"{where}: basis must be one of {', '.join(STRATEGY_BASES)}")
+    utc_time(text_value(document, "updated_utc", where))
+    text_value(document, "title", where)
+    text_value(document, "subtitle", where)
+    if not numeric(document.get("rate_chf_per_core_h")) or document["rate_chf_per_core_h"] <= 0:
+        raise ValueError(f"{where}: rate_chf_per_core_h must be a positive number")
+    for text in _walk_strings(document):
+        if LIVERED_BAD_CAMEL in text or LIVERED_BAD_127.search(text):
+            raise ValueError(f"{where}: forbidden terminology in {text[:60]!r}")
+        if not plain_strategy_text(text):
+            raise ValueError(f"{where}: plain prose required, no account labels or scheduler words in {text[:60]!r}")
+    known_drawings = set(drawing_ids) if drawing_ids is not None else None
+
+    def check_drawing(record, key, label, optional=False):
+        gid = text_value(record, key, label, optional=optional)
+        if gid is not None and known_drawings is not None and gid not in known_drawings:
+            raise ValueError(f"{label}: {key} {gid!r} is not in remaining drawings")
+
+    kpis = object_list(document.get("kpis"), f"{where} kpis")
+    if not kpis:
+        raise ValueError(f"{where}: at least one kpi")
+    for idx, kpi in enumerate(kpis):
+        lbl = f"{where} kpis[{idx}]"
+        for field_name in ("id", "kicker", "value", "secondary", "cost_15k", "kind", "kind_label", "expected", "note"):
+            text_value(kpi, field_name, lbl)
+
+    topologies = object_list(document.get("topologies"), f"{where} topologies")
+    if not topologies:
+        raise ValueError(f"{where}: at least one topology")
+    for idx, topo in enumerate(topologies):
+        lbl = f"{where} topologies[{idx}]"
+        for field_name in ("id", "title", "family_id", "drawing_id", "drawing_caption", "family_link",
+                           "review_badge", "review_tone", "scope", "current_measured", "current_kind",
+                           "baseline", "cost_15k", "expected_1j", "expected_sym", "accuracy"):
+            text_value(topo, field_name, lbl)
+        check_drawing(topo, "drawing_id", lbl)
+        if not text_list(topo.get("caveats"), f"{lbl} caveats"):
+            raise ValueError(f"{lbl}: at least one caveat")
+
+    rt = document.get("runtime_chart")
+    if not isinstance(rt, dict):
+        raise ValueError(f"{where}: missing runtime_chart")
+    text_value(rt, "title", f"{where} runtime_chart")
+    text_value(rt, "subtitle", f"{where} runtime_chart")
+    seg_ids = {text_value(s, "id", f"{where} runtime_chart.segments") for s in object_list(rt.get("segments"), f"{where} runtime_chart.segments")}
+    if not seg_ids:
+        raise ValueError(f"{where} runtime_chart: at least one segment")
+    for g_idx, grp in enumerate(object_list(rt.get("groups"), f"{where} runtime_chart.groups")):
+        glbl = f"{where} runtime_chart.groups[{g_idx}]"
+        text_value(grp, "id", glbl)
+        text_value(grp, "title", glbl)
+        if not numeric(grp.get("max_s")) or grp["max_s"] <= 0:
+            raise ValueError(f"{glbl}: max_s must be positive")
+        for b_idx, bar in enumerate(object_list(grp.get("bars"), f"{glbl}.bars")):
+            blbl = f"{glbl}.bars[{b_idx}]"
+            text_value(bar, "label", blbl)
+            text_value(bar, "tag", blbl)
+            if bar.get("kind") not in LIVERED_BAR_KINDS:
+                raise ValueError(f"{blbl}: kind must be one of {', '.join(LIVERED_BAR_KINDS)}")
+            if not numeric(bar.get("total")) or bar["total"] <= 0:
+                raise ValueError(f"{blbl}: total must be positive")
+            if bar["kind"] == "expected":
+                rng = bar.get("range")
+                if not isinstance(rng, list) or len(rng) != 2 or not all(numeric(v) and v > 0 for v in rng) or rng[0] > rng[1]:
+                    raise ValueError(f"{blbl}: expected bar needs [low, high] positive range")
+            else:
+                parts = bar.get("parts")
+                if not isinstance(parts, dict) or not parts or not set(parts) <= seg_ids:
+                    raise ValueError(f"{blbl}: parts must map known segment ids")
+                if any(not numeric(v) or v < 0 for v in parts.values()):
+                    raise ValueError(f"{blbl}: parts must be non-negative numbers")
+
+    sc = document.get("scaling_chart")
+    if not isinstance(sc, dict):
+        raise ValueError(f"{where}: missing scaling_chart")
+    text_value(sc, "title", f"{where} scaling_chart")
+    text_value(sc, "subtitle", f"{where} scaling_chart")
+    ticks = sc.get("points_ticks")
+    if not isinstance(ticks, list) or len(ticks) < 2 or not all(numeric(v) and v > 0 for v in ticks):
+        raise ValueError(f"{where} scaling_chart: points_ticks must be positive numbers")
+    if not object_list(sc.get("series"), f"{where} scaling_chart.series"):
+        raise ValueError(f"{where} scaling_chart: at least one series")
+
+    for idx, pill in enumerate(object_list(document.get("accuracy_strip"), f"{where} accuracy_strip")):
+        plbl = f"{where} accuracy_strip[{idx}]"
+        for field_name in ("label", "value", "detail", "status"):
+            text_value(pill, field_name, plbl)
+
+    for idx, asset in enumerate(object_list(document.get("one_off_assets"), f"{where} one_off_assets")):
+        albl = f"{where} one_off_assets[{idx}]"
+        for field_name in ("step", "title", "cost", "detail"):
+            text_value(asset, field_name, albl)
+        if asset.get("status") not in LIVERED_ASSET_STATUSES:
+            raise ValueError(f"{albl}: status must be one of {', '.join(LIVERED_ASSET_STATUSES)}")
+
+    stages = object_list(document.get("pipeline_stages"), f"{where} pipeline_stages")
+    if len(stages) != 6:
+        raise ValueError(f"{where}: expected 6 pipeline_stages")
+    for idx, st in enumerate(stages):
+        slbl = f"{where} pipeline_stages[{idx}]"
+        for field_name in ("step", "stage", "t1_current", "t1_share", "s127_current", "s127_share",
+                           "review", "review_tone", "lever", "expected"):
+            text_value(st, field_name, slbl)
+    text_value(document, "pipeline_footnote", where)
+
+    tracks = object_list(document.get("tracks"), f"{where} tracks")
+    if not tracks:
+        raise ValueError(f"{where}: at least one track")
+    for idx, tr in enumerate(tracks):
+        tlbl = f"{where} tracks[{idx}]"
+        for field_name in ("id", "name", "scope", "before_after", "accuracy", "review", "caveats"):
+            text_value(tr, field_name, tlbl)
+        if tr.get("status") not in LIVERED_TRACK_STATUSES:
+            raise ValueError(f"{tlbl}: status must be one of {', '.join(LIVERED_TRACK_STATUSES)}")
+
+    closing = document.get("closing_path")
+    if not isinstance(closing, dict):
+        raise ValueError(f"{where}: missing closing_path")
+    text_value(closing, "title", f"{where} closing_path")
+    text_value(closing, "subtitle", f"{where} closing_path")
+    cards = object_list(closing.get("cards"), f"{where} closing_path.cards")
+    if not cards:
+        raise ValueError(f"{where} closing_path: at least one card")
+    for idx, card in enumerate(cards):
+        clbl = f"{where} closing_path.cards[{idx}]"
+        for field_name in ("id", "kicker", "title", "badge", "badge_tone", "drawing_id", "drawing_caption", "family_link"):
+            text_value(card, field_name, clbl)
+        check_drawing(card, "drawing_id", clbl)
+        check_drawing(card, "secondary_drawing_id", clbl, optional=True)
+        for m_idx, metric in enumerate(object_list(card.get("metrics"), f"{clbl}.metrics")):
+            text_value(metric, "label", f"{clbl}.metrics[{m_idx}]")
+            text_value(metric, "value", f"{clbl}.metrics[{m_idx}]")
+    return deepcopy(document)
+
+
+def build(catalogue, remaining=REMAINING, livered=None):
     if catalogue["schema_version"] != 1:
         raise ValueError("unsupported dashboard schema")
     evidence = Evidence(catalogue)
@@ -1393,8 +1553,12 @@ def build(catalogue, remaining=REMAINING):
     if any(row["id"] != f"{row['channel']}-{row['observable']}-{row['flavour'][-1]}" for row in result["milestones"]):
         raise ValueError("milestone IDs must read <channel>-<observable>-<light power>")
     result["sources"] = list(evidence.sources.values())
+    drawing_ids = None
     if remaining is not None and Path(remaining).is_dir():
         result["remaining"] = build_remaining(Path(remaining), result["milestones"])
+        drawing_ids = set(result["remaining"].get("drawings", ()))
+    if livered is not None and Path(livered).is_file():
+        result["livered"] = build_livered(json.loads(Path(livered).read_bytes()), drawing_ids)
     return result
 
 
@@ -1404,13 +1568,18 @@ def main():
     parser.add_argument("--output", type=Path, default=HERE / "data.json")
     parser.add_argument("--remaining", type=Path, default=REMAINING,
                         help="directory of committed remaining-work inventories (omitted from the output if absent)")
+    parser.add_argument("--livered", type=Path, default=None,
+                        help="optional LiveRed + RustFlow dashboard JSON (default: livered.json when using default --remaining)")
     parser.add_argument("--drawings", type=Path, default=None,
                         help="the representative drawings, served separately so the page renders before they load "
                              "(default: drawings.json next to --output)")
     parser.add_argument("--check", action="store_true", help="compare with the output without writing")
     args = parser.parse_args()
+    livered_path = args.livered
+    if livered_path is None and args.remaining.resolve() == REMAINING.resolve() and LIVERED_FILE.is_file():
+        livered_path = LIVERED_FILE
     try:
-        data = build(json.loads(args.catalogue.read_bytes()), args.remaining)
+        data = build(json.loads(args.catalogue.read_bytes()), args.remaining, livered_path)
         drawings = None
         if data.get("remaining", {}).get("drawings"):
             drawings = {"schema_version": 1, "revision": data["snapshot"]["revision"], "drawings": data["remaining"]["drawings"]}

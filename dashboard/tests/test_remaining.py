@@ -698,6 +698,53 @@ class Drawings(unittest.TestCase):
         self.assertEqual(drawings["revision"], "a" * 40)
 
 
+class LiveRedSchema(unittest.TestCase):
+    """Schema, plain-prose, terminology and HEPKit drawing_id validation for dashboard/livered.json."""
+
+    def setUp(self):
+        self.raw = json.loads((HERE.parent / "livered.json").read_bytes())
+        self.drawings = set(json.loads((HERE.parent / "drawings.json").read_bytes())["drawings"])
+
+    def test_committed_livered_is_valid(self):
+        out = generate.build_livered(self.raw, self.drawings)
+        self.assertEqual(out["schema"], "pp-tth-livered-v1")
+        self.assertEqual(len(out["pipeline_stages"]), 6)
+        self.assertGreaterEqual(len(out["tracks"]), 7)
+        self.assertGreaterEqual(len(out["topologies"]), 2)
+
+    def test_rejects_forbidden_camel_livered(self):
+        bad = json.loads(json.dumps(self.raw))
+        bad["subtitle"] = "Comparison with live" + "Red timing."
+        with self.assertRaisesRegex(ValueError, "forbidden terminology"):
+            generate.build_livered(bad, self.drawings)
+
+    def test_rejects_127_bit_misnomer(self):
+        bad = json.loads(json.dumps(self.raw))
+        bad["topologies"][1]["title"] = "Non-planar 127" + "-bit benchmark"
+        with self.assertRaisesRegex(ValueError, "forbidden terminology"):
+            generate.build_livered(bad, self.drawings)
+
+    def test_rejects_scheduler_or_account_words(self):
+        for text in ("Measured in " + "jo" + "b 9999.", "Contact someone" + chr(64) + "example.org", "Ask " + "M" * 2 + " now"):
+            with self.subTest(text=text):
+                bad = json.loads(json.dumps(self.raw))
+                bad["pipeline_footnote"] = text
+                with self.assertRaisesRegex(ValueError, "plain prose required"):
+                    generate.build_livered(bad, self.drawings)
+
+    def test_rejects_unknown_drawing_id(self):
+        bad = json.loads(json.dumps(self.raw))
+        bad["topologies"][0]["drawing_id"] = "0" * 32
+        with self.assertRaisesRegex(ValueError, "not in remaining drawings"):
+            generate.build_livered(bad, self.drawings)
+
+    def test_rejects_invalid_track_status(self):
+        bad = json.loads(json.dumps(self.raw))
+        bad["tracks"][0]["status"] = "archived"
+        with self.assertRaisesRegex(ValueError, "status must be one of"):
+            generate.build_livered(bad, self.drawings)
+
+
 class GeneratorCommand(unittest.TestCase):
     """generate.py --check must exit non-zero when a committed inventory is broken."""
 

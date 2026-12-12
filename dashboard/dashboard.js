@@ -1386,10 +1386,12 @@ function renderRemaining() {
   if (remaining.families) familiesBlock(remaining.families);
   if (remaining.history_changes?.length) historyBlock(remaining.history_changes);
   const waits = remaining.double_virtual || [];
+  let hasLegacyRemaining = false;
   if (waits.length && remaining.ingredients) {
     const ingredientsById = new Map(remaining.ingredients.rows.map(item => [item.id, item]));
     byId("remaining-waits").replaceChildren(...waits.map(wait => waitCard(wait, ingredientsById)));
     byId("remaining-waits-block").hidden = false;
+    hasLegacyRemaining = true;
   }
   if (remaining.ingredients) {
     const method = byId("remaining-ingredients");
@@ -1397,6 +1399,10 @@ function renderRemaining() {
     method.append(ingredientTable(remaining.ingredients));
     for (const caveat of remaining.ingredients.caveats) method.append(element("p", "caveat", caveat));
     byId("remaining-method-block").hidden = false;
+    hasLegacyRemaining = true;
+  }
+  if (hasLegacyRemaining && byId("archive-legacy-remaining")) {
+    byId("archive-legacy-remaining").hidden = false;
   }
   const open = remaining.cells.reduce((sum, cell) => sum + cell.tally.partial + cell.tally.in_progress + cell.tally.not_started, 0);
   const pointer = byId("remaining-pointer");
@@ -1524,7 +1530,9 @@ function renderSnapshot() {
   const totals = snapshot.milestones.filter(row => row.observable === "double_virtual");
   const channelsHaveStatus = (power, status) => Array.from(channels.keys()).every(channel =>
     totals.some(row => row.channel === channel && row.flavour === power && row.status === status));
-  if (channelsHaveStatus("n_l^2", "complete") && channelsHaveStatus("n_l^1", "open") && channelsHaveStatus("n_l^0", "open")) {
+  if (snapshot.livered) {
+    byId("headline").textContent = "LiveRed + RustFlow per-point reduction & master transport, HEPKit topology benchmarks, and public two-loop finite-coefficient coverage.";
+  } else if (channelsHaveStatus("n_l^2", "complete") && channelsHaveStatus("n_l^1", "open") && channelsHaveStatus("n_l^0", "open")) {
     byId("headline").textContent = "The finite nₗ² coefficient is complete in both partonic channels. The linear and constant double-virtual coefficients remain open.";
   }
   byId("snapshot-scope").textContent = metadata.scope || "Project evidence and benchmark records for this calculation.";
@@ -1678,6 +1686,501 @@ function renderSources() {
   render();
 }
 
+const SVG_NS = "http://www.w3.org/2000/svg";
+
+function svgEl(tag, attrs = {}, text) {
+  const node = document.createElementNS(SVG_NS, tag);
+  for (const [k, v] of Object.entries(attrs)) {
+    if (v !== undefined && v !== null) node.setAttribute(k, String(v));
+  }
+  if (text !== undefined && text !== null) node.textContent = text;
+  return node;
+}
+
+function hepkitFigure(drawingId, captionText, altLabel) {
+  const figure = element("figure", "topo-figure");
+  const img = drawingImage({id: drawingId, name: altLabel}, {title: altLabel}, "topo-drawing");
+  img.loading = "eager";
+  figure.append(img, element("figcaption", "", captionText));
+  return figure;
+}
+
+function reviewBadge(label, tone) {
+  const cls = {pass: "rev-pass", partial: "rev-partial", in_flight: "rev-flight", planned: "rev-planned",
+    public: "rev-public", internal: "rev-partial"}[tone] || "rev-planned";
+  return element("span", "rev-badge " + cls, label);
+}
+
+function buildCoverageKpi(remaining) {
+  if (!remaining?.cells?.length) return null;
+  const card = element("article", "kpi-card");
+  card.id = "kpi-coverage";
+  const allComplete = remaining.cells.reduce((s, c) => s + c.tally.complete, 0);
+  const allTotal = remaining.cells.reduce((s, c) => s + c.total.count, 0);
+  const linear = remaining.cells.filter(c => c.flavour === "n_l^1");
+  const linComplete = linear.reduce((s, c) => s + c.tally.complete, 0);
+  const linTotal = linear.reduce((s, c) => s + c.total.count, 0);
+  const ggNl1 = remaining.cells.find(c => c.cell === "gg-two_loop_born-1");
+  const qqNl1 = remaining.cells.find(c => c.cell === "qqbar-two_loop_born-1");
+  card.append(element("span", "kpi-kicker", "Public Benchmark Coverage (origin/main)"));
+  const valRow = element("div", "kpi-value-row");
+  valRow.append(element("span", "numeric kpi-value", count(allComplete) + " / " + count(allTotal)),
+    element("span", "kpi-sub", "(" + percent(allComplete, allTotal) + ")"));
+  card.append(valRow);
+  const mini = element("ul", "kpi-mini-rows");
+  const addRow = (k, v) => {
+    const li = element("li");
+    li.append(element("span", "", k), element("span", "numeric", v));
+    mini.append(li);
+  };
+  addRow("All nₗ¹", count(linComplete) + " / " + count(linTotal) + " (" + percent(linComplete, linTotal) + ")");
+  if (ggNl1) addRow("gg nₗ¹", count(ggNl1.tally.complete) + " / " + count(ggNl1.total.count) + " (" + percent(ggNl1.tally.complete, ggNl1.total.count) + ")");
+  if (qqNl1) addRow("q q̄ nₗ¹", count(qqNl1.tally.complete) + " / " + count(qqNl1.total.count) + " (+ H^(2,nₗ¹))");
+  card.append(mini, element("p", "kpi-note", "Only D0937 = D0939 open in nₗ¹; nₗ² complete. Counted from public releases."));
+  return card;
+}
+
+function buildRuntimeChart(spec) {
+  const card = element("article", "chart-card");
+  card.id = "chart-runtime";
+  card.append(element("h3", "", spec.title), element("p", "chart-sub", spec.subtitle));
+  const legend = element("div", "chart-legend");
+  for (const seg of spec.segments) {
+    const item = element("span", "chart-legend-item");
+    const sw = element("span", "chart-swatch");
+    sw.style.background = seg.color;
+    item.append(sw, seg.label);
+    legend.append(item);
+  }
+  const expItem = element("span", "chart-legend-item");
+  expItem.append(element("span", "chart-swatch chart-swatch-expected"), "Expected target range");
+  legend.append(expItem);
+  card.append(legend);
+
+  const segColor = Object.fromEntries(spec.segments.map(s => [s.id, s.color]));
+  const segLabel = Object.fromEntries(spec.segments.map(s => [s.id, s.label]));
+  const W = 600, labelX = 124, trackX = 132, trackW = 342, valX = 482, rowH = 25, barH = 15;
+  let y = 12;
+  const totalHeight = spec.groups.reduce((acc, grp) => acc + 30 + grp.bars.length * rowH + 14, 16);
+  const svg = svgEl("svg", {class: "chart-svg", viewBox: `0 0 ${W} ${totalHeight}`, role: "img",
+    "aria-label": "Horizontal stacked per-point runtime chart in CPU-seconds per point"});
+  const defs = svgEl("defs");
+  const pat = svgEl("pattern", {id: "lr-hatch-teal", width: 8, height: 8, patternUnits: "userSpaceOnUse", patternTransform: "rotate(45)"});
+  pat.append(svgEl("rect", {width: 8, height: 8, fill: "#fdf6e8"}));
+  pat.append(svgEl("line", {x1: 0, y1: 0, x2: 0, y2: 8, stroke: "#b8873a", "stroke-width": 2.4}));
+  defs.append(pat);
+  svg.append(defs);
+
+  for (const grp of spec.groups) {
+    svg.append(svgEl("text", {x: 4, y: y + 11, "font-size": 11.5, "font-weight": 650}, grp.title));
+    y += 18;
+    const ticks = grp.max_s <= 250 ? [0, 50, 100, 150, 200] : [0, 100, 200, 300, 400];
+    const gridTop = y + 4;
+    const gridBottom = gridTop + grp.bars.length * rowH;
+    for (const t of ticks) {
+      const tx = trackX + (t / grp.max_s) * trackW;
+      svg.append(svgEl("line", {x1: tx, y1: gridTop - 2, x2: tx, y2: gridBottom, stroke: "#e4eae6", "stroke-width": 1}));
+      svg.append(svgEl("text", {x: tx, y: gridBottom + 11, "text-anchor": "middle", "font-size": 9, class: "svg-muted svg-mono"}, t + "s"));
+    }
+    y = gridTop;
+    for (const bar of grp.bars) {
+      const by = y + (rowH - barH) / 2;
+      const lbl = svgEl("text", {x: labelX, y: by + 11, "text-anchor": "end", "font-size": 10.5,
+        "font-weight": bar.kind === "expected" ? 600 : 500, class: bar.kind === "expected" ? "svg-muted" : ""}, bar.label);
+      svg.append(lbl);
+      svg.append(svgEl("rect", {x: trackX, y: by, width: trackW, height: barH, rx: 2.5, fill: "#f2f5f3"}));
+      if (bar.kind === "expected" && bar.range) {
+        const [lo, hi] = bar.range;
+        const xLo = trackX + (lo / grp.max_s) * trackW;
+        const xHi = trackX + (hi / grp.max_s) * trackW;
+        const rBase = svgEl("rect", {x: trackX, y: by, width: Math.max(4, xHi - trackX), height: barH, rx: 2.5,
+          fill: "url(#lr-hatch-teal)", stroke: "#9c6615", "stroke-width": 1.2, "stroke-dasharray": "4 2.5"});
+        rBase.append(svgEl("title", {}, `${bar.label}: expected ${lo}–${hi} CPU-s/pt (${bar.note || "target"})`));
+        svg.append(rBase);
+        svg.append(svgEl("rect", {x: xLo, y: by + 1, width: Math.max(3, xHi - xLo), height: barH - 2,
+          fill: "#c89d54", "fill-opacity": 0.35}));
+        svg.append(svgEl("line", {x1: xLo, y1: by - 1, x2: xLo, y2: by + barH + 1, stroke: "#77470d", "stroke-width": 1.6}));
+        svg.append(svgEl("line", {x1: xHi, y1: by - 1, x2: xHi, y2: by + barH + 1, stroke: "#77470d", "stroke-width": 1.6}));
+        svg.append(svgEl("text", {x: valX, y: by + 11, "font-size": 10.2, "font-weight": 620, fill: "#77470d", class: "svg-mono"},
+          `~${lo}–${hi} s`));
+        svg.append(svgEl("text", {x: W - 4, y: by + 11, "text-anchor": "end", "font-size": 8.8, fill: "#8a560f"}, "expected"));
+      } else {
+        let cx = trackX;
+        for (const seg of spec.segments) {
+          const val = bar.parts?.[seg.id] || 0;
+          if (val <= 0) continue;
+          const w = (val / grp.max_s) * trackW;
+          const rect = svgEl("rect", {x: cx, y: by, width: Math.max(1.5, w), height: barH, fill: segColor[seg.id]});
+          rect.append(svgEl("title", {}, `${bar.label} · ${segLabel[seg.id]}: ${val.toFixed(2)} CPU-s/pt`));
+          svg.append(rect);
+          cx += w;
+        }
+        const totalText = bar.total.toFixed(1) + " s";
+        svg.append(svgEl("text", {x: valX, y: by + 11, "font-size": 10.4, "font-weight": 620, class: "svg-mono"}, totalText));
+        svg.append(svgEl("text", {x: W - 4, y: by + 11, "text-anchor": "end", "font-size": 8.6, class: "svg-muted"}, bar.tag));
+      }
+      y += rowH;
+    }
+    y += 22;
+  }
+
+  const wrap = element("div", "chart-svg-wrap");
+  wrap.append(svg);
+  card.append(wrap);
+  return card;
+}
+
+function buildScalingChart(spec, rate) {
+  const card = element("article", "chart-card");
+  card.id = "chart-scaling";
+  card.append(element("h3", "", spec.title), element("p", "chart-sub", spec.subtitle));
+  const legend = element("div", "chart-legend");
+  for (const s of spec.series) {
+    const item = element("span", "chart-legend-item");
+    const sw = element("span", "chart-swatch");
+    if (s.kind === "band") {
+      sw.style.background = "rgba(168, 100, 15, 0.22)";
+      sw.style.border = "1px solid " + s.color;
+    } else if (s.dashed) {
+      sw.style.background = "repeating-linear-gradient(90deg, " + s.color + " 0 4px, transparent 4px 7px)";
+      sw.style.height = "0.22rem";
+    } else {
+      sw.style.background = s.color;
+      sw.style.height = "0.22rem";
+    }
+    item.append(sw, s.label);
+    legend.append(item);
+  }
+  card.append(legend);
+
+  const W = 600, H = 342, x0 = 58, x1 = 528, y0 = 24, y1 = 296;
+  const minLogX = Math.log10(10), maxLogX = Math.log10(150000);
+  const minLogY = 0, maxLogY = 6; // 1 to 1,000,000 core-h
+  const px = n => x0 + ((Math.log10(n) - minLogX) / (maxLogX - minLogX)) * (x1 - x0);
+  const py = ch => y1 - ((Math.log10(Math.max(1, ch)) - minLogY) / (maxLogY - minLogY)) * (y1 - y0);
+
+  const svg = svgEl("svg", {class: "chart-svg", viewBox: `0 0 ${W} ${H}`, role: "img",
+    "aria-label": "Log-log cumulative core-hours and CHF scaling chart from 10 to 150,000 phase-space points"});
+
+  // Vertical highlight at 15,000 points
+  const x15k = px(15000);
+  svg.append(svgEl("rect", {x: x15k - 14, y: y0, width: 28, height: y1 - y0, fill: "#e6f4ee", "fill-opacity": 0.7}));
+  svg.append(svgEl("line", {x1: x15k, y1: y0, x2: x15k, y2: y1, stroke: "#0e665b", "stroke-width": 1, "stroke-dasharray": "3 3"}));
+  svg.append(svgEl("text", {x: x15k, y: y0 - 7, "text-anchor": "middle", "font-size": 9.5, "font-weight": 650, fill: "#0e665b"}, "15k target"));
+
+  // Horizontal grid + Y labels (core-h left, CHF right)
+  const yLabels = ["1", "10", "100", "1k", "10k", "100k", "1M"];
+  const chfLabels = ["0.002", "0.02", "0.2", "2", "20", "200", "2k"];
+  for (let p = 0; p <= 6; p++) {
+    const yy = py(10 ** p);
+    svg.append(svgEl("line", {x1: x0, y1: yy, x2: x1, y2: yy, stroke: p === 0 ? "#9cb0ac" : "#e4eae6", "stroke-width": 1}));
+    svg.append(svgEl("text", {x: x0 - 6, y: yy + 3.5, "text-anchor": "end", "font-size": 9.5, class: "svg-muted svg-mono"}, yLabels[p]));
+    svg.append(svgEl("text", {x: x1 + 6, y: yy + 3.5, "text-anchor": "start", "font-size": 9.2, fill: "#0e665b", class: "svg-mono"}, chfLabels[p] + " CHF"));
+  }
+  svg.append(svgEl("text", {x: 8, y: y0 - 7, "font-size": 9.2, "font-weight": 600, class: "svg-muted"}, "core-h"));
+  svg.append(svgEl("text", {x: W - 6, y: y0 - 7, "text-anchor": "end", "font-size": 9.2, "font-weight": 600, fill: "#0e665b"}, "cost (CHF)"));
+
+  // X ticks
+  const tickLabel = n => n >= 1000 ? (n / 1000) + "k" : String(n);
+  for (const n of spec.points_ticks) {
+    const xx = px(n);
+    svg.append(svgEl("line", {x1: xx, y1: y1, x2: xx, y2: y1 + 5, stroke: "#7f9490", "stroke-width": 1}));
+    svg.append(svgEl("text", {x: xx, y: y1 + 17, "text-anchor": "middle", "font-size": 9.5,
+      "font-weight": n === 15000 ? 700 : 500, class: "svg-mono"}, tickLabel(n)));
+  }
+  svg.append(svgEl("text", {x: (x0 + x1) / 2, y: H - 6, "text-anchor": "middle", "font-size": 10, class: "svg-muted"},
+    "Phase-space points evaluated (log scale)"));
+
+  const samples = [10, 30, 100, 300, 1000, 3000, 15000, 50000, 150000];
+  for (const s of spec.series) {
+    if (s.kind === "band" && s.band_core_h) {
+      const [lo, hi] = s.band_core_h;
+      const yTop = py(hi), yBot = py(lo);
+      const band = svgEl("rect", {x: x0, y: yTop, width: x1 - x0, height: yBot - yTop, fill: s.color, "fill-opacity": 0.13});
+      band.append(svgEl("title", {}, `${s.label}: ${lo}–${hi} core-h`));
+      svg.append(band);
+      svg.append(svgEl("text", {x: x0 + 6, y: yTop + 12, "font-size": 9, fill: "#77470d", "font-weight": 600},
+        "PreRed deg ≤ 12 hybrid (20–478 core-h)"));
+      continue;
+    }
+    const evalY = (n, sp) => (s.upfront_core_h || 0) + (n * sp) / 3600;
+    if (s.per_point_range_s) {
+      const [loS, hiS] = s.per_point_range_s;
+      const topPts = samples.map(n => `${px(n).toFixed(1)},${py(evalY(n, hiS)).toFixed(1)}`);
+      const botPts = [...samples].reverse().map(n => `${px(n).toFixed(1)},${py(evalY(n, loS)).toFixed(1)}`);
+      svg.append(svgEl("polygon", {points: [...topPts, ...botPts].join(" "), fill: s.color, "fill-opacity": s.dashed ? 0.09 : 0.14}));
+    }
+    const pts = samples.map(n => `${px(n).toFixed(1)},${py(evalY(n, s.per_point_s)).toFixed(1)}`).join(" ");
+    const line = svgEl("polyline", {points: pts, fill: "none", stroke: s.color, "stroke-width": s.dashed ? 1.8 : 2.5,
+      "stroke-dasharray": s.dashed ? "6 4" : null});
+    const at15k = evalY(15000, s.per_point_s);
+    line.append(svgEl("title", {}, `${s.label} · 15k pts: ${at15k.toFixed(1)} core-h (${(at15k * rate).toFixed(2)} CHF)`));
+    svg.append(line);
+    if (!s.dashed || s.kind === "nogo") {
+      const dotY = py(at15k);
+      svg.append(svgEl("circle", {cx: x15k, cy: dotY, r: 3.8, fill: s.color, stroke: "#fff", "stroke-width": 1.4}));
+    }
+  }
+
+  // Direct callout for PreRed NO-GO & 319-369x gap at 15k
+  const yPre = py(115972);
+  const yT1 = py(339);
+  svg.append(svgEl("text", {x: x0 + 6, y: yPre - 6, "font-size": 9.8, "font-weight": 680, fill: "#9c2b21"},
+    "PreRed 5D T1 s191 (NO-GO): 115,972 core-h (232 CHF)"));
+  svg.append(svgEl("line", {x1: x15k - 22, y1: yPre + 5, x2: x15k - 22, y2: yT1 - 5, stroke: "#9c2b21", "stroke-width": 1.3}));
+  svg.append(svgEl("text", {x: x15k - 28, y: (yPre + yT1) / 2 + 3, "text-anchor": "end", "font-size": 9.5, "font-weight": 680, fill: "#9c2b21"},
+    "~319–369× cheaper"));
+  svg.append(svgEl("rect", {x: x15k - 122, y: yT1 - 24, width: 92, height: 15, rx: 2.5, fill: "#ffffff", "fill-opacity": 0.92, stroke: "#b7d5cc", "stroke-width": 0.8}));
+  svg.append(svgEl("text", {x: x15k - 76, y: yT1 - 13, "text-anchor": "middle", "font-size": 8.8, "font-weight": 650, fill: "#0e665b", class: "svg-mono"},
+    "314–364 core-h"));
+
+  const wrap = element("div", "chart-svg-wrap");
+  wrap.append(svg);
+  card.append(wrap);
+  const foot = element("p", "lr-footnote", "Note: sector-127 curves show per-point + 287.5 s compile (161–231 core-h at 15k pts); adding the one-off 189.7 core-h AMFlow boundary brings 15k total to 350–421 core-h (still > 275× below 5D PreRed).");
+  card.append(foot);
+  return card;
+}
+
+function renderLiveRed() {
+  const lr = snapshot.livered;
+  if (!lr) return;
+  byId("livered-heading").textContent = lr.title;
+  byId("livered-subtitle").textContent = lr.subtitle;
+  const basisBadgeNode = byId("livered-basis");
+  if (basisBadgeNode) basisBadgeNode.textContent = lr.basis === "public" ? "public" : internalBadge;
+
+  // 1. Executive KPI Strip (Coverage + 3 LiveRed/PreRed KPIs)
+  const kpiWrap = byId("kpi-strip");
+  const kpiNodes = [];
+  const covCard = buildCoverageKpi(snapshot.remaining);
+  if (covCard) kpiNodes.push(covCard);
+  for (const kpi of lr.kpis) {
+    const cls = kpi.kind === "verdict_nogo" ? "kpi-card kpi-nogo" : "kpi-card kpi-component";
+    const card = element("article", cls);
+    card.id = "kpi-" + kpi.id;
+    card.append(element("span", "kpi-kicker", kpi.kicker));
+    const vr = element("div", "kpi-value-row");
+    vr.append(element("span", "numeric kpi-value", kpi.value));
+    card.append(vr, element("span", "kpi-sub", kpi.secondary), element("span", "kpi-cost", kpi.cost_15k));
+    const tagRow = element("div", "kpi-tag-row");
+    const pillCls = kpi.kind === "verdict_nogo" ? "rev-badge rev-partial" : "mode-pill mode-component";
+    tagRow.append(element("span", pillCls, kpi.kind_label));
+    card.append(tagRow, element("div", "kpi-expected", kpi.expected), element("p", "kpi-note", kpi.note));
+    kpiNodes.push(card);
+  }
+  kpiWrap.replaceChildren(...kpiNodes);
+
+  // 2. HEPKit Topology Benchmark Cards
+  const topoWrap = byId("livered-topologies");
+  const topoCards = lr.topologies.map(topo => {
+    const card = element("article", "topo-card");
+    card.id = "topo-" + topo.id;
+    const head = element("div", "topo-head");
+    const tg = element("div", "topo-title-group");
+    const famLink = element("a", "topo-family-link", "Family " + topo.family_id + " ↓");
+    famLink.href = topo.family_link;
+    famLink.addEventListener("click", () => {
+      const el = byId(topo.family_link.slice(1));
+      if (el) reveal(el);
+    });
+    tg.append(element("h3", "topo-title", topo.title), famLink);
+    head.append(tg, reviewBadge(topo.review_badge, topo.review_tone));
+    card.append(head);
+
+    const visual = element("div", "topo-visual-row");
+    visual.append(hepkitFigure(topo.drawing_id, topo.drawing_caption, topo.title));
+    const metrics = element("div", "topo-metrics");
+    const addM = (label, value, isMono = false) => {
+      const block = element("div", "topo-metric-line");
+      block.append(element("span", "topo-metric-label", label),
+        element("span", isMono ? "topo-metric-value numeric" : "topo-metric-value", value));
+      metrics.append(block);
+    };
+    addM("Current (" + topo.current_kind + " model)", topo.current_measured, true);
+    addM("15k-point cost", topo.cost_15k, true);
+    addM("Baseline", topo.baseline);
+    addM("Topology & scale", topo.scope);
+    addM("Verified accuracy", topo.accuracy);
+    visual.append(metrics);
+    card.append(visual);
+
+    const expBox = element("div", "topo-expected-box");
+    expBox.append(element("strong", "", "Expected targets (not yet measured): "), topo.expected_1j + " → " + topo.expected_sym + ".");
+    card.append(expBox);
+
+    const cav = element("details", "topo-caveats");
+    cav.append(element("summary", "", "Disclosed caveats & review findings (" + topo.caveats.length + ")"));
+    const ul = element("ul");
+    for (const c of topo.caveats) ul.append(element("li", "", c));
+    cav.append(ul);
+    card.append(cav);
+    return card;
+  });
+  topoWrap.replaceChildren(...topoCards);
+
+  // 3. Pure SVG Charts (Runtime Progression + Log-Log Cost Scaling)
+  byId("livered-charts").replaceChildren(
+    buildRuntimeChart(lr.runtime_chart),
+    buildScalingChart(lr.scaling_chart, lr.rate_chf_per_core_h)
+  );
+
+  // 4. Accuracy & Verification Strip
+  byId("livered-accuracy").replaceChildren(...lr.accuracy_strip.map(item => {
+    const pill = element("div", "acc-pill" + (item.status === "partial" ? " acc-partial" : ""));
+    pill.append(element("span", "acc-label", item.label), element("span", "acc-value", item.value),
+      element("span", "acc-detail", item.detail));
+    return pill;
+  }));
+
+  // 5. 5-Asset One-Off Preparation Strip
+  const assetsBlock = byId("livered-assets");
+  const aHead = element("div", "livered-subhead");
+  aHead.append(element("h3", "", "One-off preparation assets (amortised across all phase-space points)"),
+    element("p", "", "Five reusable family assets built once before Monte Carlo evaluation; per-point replay pays only the 6-stage pipeline below."));
+  const aGrid = element("div", "assets-grid");
+  for (const a of lr.one_off_assets) {
+    const card = element("article", "asset-card" + (a.status === "planned" ? " asset-planned" : ""));
+    const top = element("div", "asset-top");
+    const badgeLabel = a.status === "verified" ? "verified" : a.status === "in_flight" ? "Track 1J" : "planned";
+    const badgeTone = a.status === "verified" ? "pass" : a.status === "in_flight" ? "in_flight" : "planned";
+    top.append(element("span", "asset-step", a.step), reviewBadge(badgeLabel, badgeTone));
+    card.append(top, element("h4", "asset-title", a.title), element("span", "asset-cost", a.cost),
+      element("p", "asset-detail", a.detail));
+    aGrid.append(card);
+  }
+  assetsBlock.replaceChildren(aHead, aGrid);
+
+  // 6. 6-Stage Per-Point Pipeline Matrix
+  const pipeBlock = byId("livered-pipeline");
+  const pHead = element("div", "livered-subhead");
+  pHead.append(element("h3", "", "6-stage per-point pipeline matrix (current measured vs expected targets)"),
+    element("p", "", "Stage-by-stage breakdown of current CPU-s/pt, bottleneck share, Claude Opus 5.5 review status, and active Track 1J / Symbolica optimization levers."));
+  const pWrap = element("div", "lr-table-wrap");
+  const pTable = element("table", "lr-table");
+  const pThead = pTable.createTHead().insertRow();
+  for (const col of ["Stage", "Planar T1 (1I current)", "Sector 127 (1H current)", "Review status", "Active lever (1J / Symbolica)", "Expected target"]) {
+    const th = element("th", "", col);
+    th.scope = "col";
+    pThead.append(th);
+  }
+  const pBody = pTable.createTBody();
+  for (const st of lr.pipeline_stages) {
+    const row = pBody.insertRow();
+    const c1 = row.insertCell();
+    c1.dataset.label = "Stage";
+    c1.append(element("span", "lr-stage-name", st.step + ". " + st.stage));
+    const c2 = row.insertCell();
+    c2.dataset.label = "Planar T1 (1I current)";
+    c2.append(element("span", "numeric", st.t1_current), element("span", "lr-share", st.t1_share));
+    const c3 = row.insertCell();
+    c3.dataset.label = "Sector 127 (1H current)";
+    c3.append(element("span", "numeric", st.s127_current));
+    if (st.s127_share !== "—") c3.append(element("span", "lr-share", st.s127_share));
+    const c4 = row.insertCell();
+    c4.dataset.label = "Review status";
+    c4.append(reviewBadge(st.review, st.review_tone));
+    const c5 = row.insertCell();
+    c5.dataset.label = "Active lever";
+    c5.textContent = st.lever;
+    const c6 = row.insertCell();
+    c6.dataset.label = "Expected target (not measured)";
+    c6.className = "lr-expected-cell numeric";
+    c6.textContent = st.expected;
+  }
+  pWrap.append(pTable);
+  pipeBlock.replaceChildren(pHead, pWrap, element("p", "lr-footnote", lr.pipeline_footnote));
+
+  // 7. Granular Track Progression (v16b -> 1F -> 1G -> 1H -> 1I -> 1J -> Symbolica)
+  const trBlock = byId("livered-tracks");
+  const tHead = element("div", "livered-subhead");
+  tHead.append(element("h3", "", "Development track progression (v16b → 1F–1I → 1J in flight → Symbolica)"),
+    element("p", "", "Complete track-by-track record with before/after timings, verified digits, independent Claude Opus 5.5 verdicts, and every disclosed caveat or hardening item."));
+  const tWrap = element("div", "lr-table-wrap");
+  const tTable = element("table", "lr-table");
+  const tThead = tTable.createTHead().insertRow();
+  for (const col of ["Track", "Scope", "Before → after timing", "Accuracy & controls", "Review / status"]) {
+    const th = element("th", "", col);
+    th.scope = "col";
+    tThead.append(th);
+  }
+  const tBody = tTable.createTBody();
+  for (const tr of lr.tracks) {
+    const row = tBody.insertRow();
+    if (tr.status === "in_flight") row.className = "track-row-flight";
+    else if (tr.status === "planned") row.className = "track-row-planned";
+    const c1 = row.insertCell();
+    c1.dataset.label = "Track";
+    c1.append(element("span", "lr-stage-name numeric", tr.name));
+    const c2 = row.insertCell();
+    c2.dataset.label = "Scope & caveats";
+    c2.append(element("span", "", tr.scope));
+    const cav = element("details", "track-caveat-details");
+    cav.append(element("summary", "", "Caveats & hardening"), element("p", "", tr.caveats));
+    c2.append(cav);
+    const c3 = row.insertCell();
+    c3.dataset.label = "Before → after timing";
+    c3.className = tr.status === "in_flight" || tr.status === "planned" ? "lr-expected-cell" : "";
+    c3.textContent = tr.before_after;
+    const c4 = row.insertCell();
+    c4.dataset.label = "Accuracy & controls";
+    c4.textContent = tr.accuracy;
+    const c5 = row.insertCell();
+    c5.dataset.label = "Review / status";
+    const tone = tr.review.includes("PASS") ? "pass" : tr.review.includes("PARTIAL") ? "partial" :
+      tr.status === "in_flight" ? "in_flight" : "planned";
+    c5.append(reviewBadge(tr.review, tone));
+  }
+  tWrap.append(tTable);
+  trBlock.replaceChildren(tHead, tWrap);
+
+  byId("livered").hidden = false;
+  if (byId("livered-nav")) byId("livered-nav").hidden = false;
+}
+
+function renderClosingPath() {
+  const cp = snapshot.livered?.closing_path;
+  if (!cp) return;
+  byId("closing-heading").textContent = cp.title;
+  byId("closing-subtitle").textContent = cp.subtitle;
+  const cards = cp.cards.map(card => {
+    const art = element("article", "closing-card");
+    art.id = "closing-" + card.id;
+    const head = element("div", "closing-head");
+    const tg = element("div");
+    tg.append(element("span", "closing-kicker", card.kicker), element("h3", "", card.title));
+    head.append(tg, reviewBadge(card.badge, card.badge_tone));
+    art.append(head);
+
+    const drawBox = element("div", "closing-drawings" + (card.secondary_drawing_id ? " two-up" : ""));
+    drawBox.append(hepkitFigure(card.drawing_id, card.drawing_caption, card.title));
+    if (card.secondary_drawing_id) {
+      drawBox.append(hepkitFigure(card.secondary_drawing_id, card.secondary_drawing_caption, card.title + " secondary"));
+    }
+    art.append(drawBox);
+
+    const dl = element("dl", "closing-metrics");
+    for (const m of card.metrics) {
+      const div = element("div");
+      div.append(element("dt", "", m.label), element("dd", "", m.value));
+      dl.append(div);
+    }
+    art.append(dl);
+
+    const link = element("a", "topo-family-link", "Inspect family / cell details ↑");
+    link.href = card.family_link;
+    link.addEventListener("click", () => {
+      const target = byId(card.family_link.slice(1));
+      if (target) reveal(target);
+    });
+    art.append(link);
+    return art;
+  });
+  byId("closing-cards").replaceChildren(...cards);
+  byId("closing-path").hidden = false;
+  if (byId("closing-nav")) byId("closing-nav").hidden = false;
+}
+
 async function start() {
   try {
     snapshot = await fetchJSON("data.json", 90000);
@@ -1688,8 +2191,10 @@ async function start() {
     sourceById = new Map(snapshot.sources.map(source => [source.id, source]));
     renderSnapshot();
     prepareRemaining();
+    renderLiveRed();
     renderCoverage();
     renderRemaining();
+    renderClosingPath();
     renderSummaryCards();
     renderCampaigns(snapshot.campaigns || [], "Archived campaign observations. Checking for an update…");
     createRecords(snapshot.stages, "stage-filter", "timing-records", "stage", name => name,
@@ -1703,16 +2208,17 @@ async function start() {
     void refreshCampaigns();
     window.setInterval(() => { if (!document.hidden) void refreshCampaigns(); }, 60000);
     void loadDrawings();
+    const scrollTarget = id => {
+      const target = byId(id);
+      if (!target) return;
+      if (/^(family|maximal|campaigns|timings|validation|sources)/.test(id)) reveal(target);
+      target.scrollIntoView();
+    };
     const hash = location.hash.slice(1);
-    if (/^(family|maximal)-/.test(hash) && byId(hash) && !byId("remaining").hidden) reveal(byId(hash));
-    if (["coverage", "campaigns", "timings", "validation", "sources"].includes(hash) ||
-        (/^(remaining|family|maximal)/.test(hash) && byId(hash) && !byId("remaining").hidden)) byId(hash).scrollIntoView();
+    if (hash) scrollTarget(hash);
     window.addEventListener("hashchange", () => {
-      const target = byId(location.hash.slice(1));
-      if (target && /^(family|maximal)-/.test(target.id)) {
-        reveal(target);
-        target.scrollIntoView();
-      }
+      const id = location.hash.slice(1);
+      if (id) scrollTarget(id);
     });
   } catch {
     const link = element("a", "", "Open the JSON snapshot");

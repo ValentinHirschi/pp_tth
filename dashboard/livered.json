@@ -1,0 +1,543 @@
+{
+  "schema": "pp-tth-livered-v1",
+  "updated_utc": "2026-12-12T20:25:00Z",
+  "basis": "not yet public",
+  "title": "LiveRed + RustFlow: per-point reduction & master transport",
+  "subtitle": "Live numerical replay of compiled ordered IBP rules coupled to single-vector master transport, contrasted against upfront 5D functional reconstruction (PreRed). All LiveRed metrics below are internal R&D milestones; they set no pipeline state and move no public graph count.",
+  "rate_chf_per_core_h": 0.002,
+  "kpis": [
+    {
+      "id": "livered-t1",
+      "kicker": "LiveRed · Planar T1 (D0935 + D0936)",
+      "value": "75.4 s/pt",
+      "secondary": "87.3 s/pt with 10% rescue",
+      "cost_15k": "314–364 core-h · 0.63–0.73 CHF / 15k pts",
+      "kind": "component",
+      "kind_label": "Component model (Track 1I)",
+      "expected": "Expected: ~45–60 s/pt post-1J · ~15–25 s/pt post-Symbolica + MC grid",
+      "note": "Genuine sector-255 words, 7 points (473–2,400 GeV); 155.7 s/pt pure F64x4."
+    },
+    {
+      "id": "livered-s127",
+      "kicker": "LiveRed · Non-planar sector 127",
+      "value": "38.6–55.5 s/pt",
+      "secondary": "109× master transport speedup (315.3 → 2.9 s)",
+      "cost_15k": "161–231 core-h · 0.32–0.46 CHF / 15k pts",
+      "kind": "component",
+      "kind_label": "Component model (Track 1H)",
+      "expected": "Expected: ~10–20 s/pt post-Sampled + Symbolica",
+      "note": "36 masters (1.1–1.8 s from intermediate anchors). Caveats: 26 surrogate seeds, archived E→P line only."
+    },
+    {
+      "id": "prered-verdict",
+      "kicker": "PreRed 5D T1 s191 vs LiveRed",
+      "value": "NO-GO",
+      "secondary": "115,972 core-h upfront lower bound",
+      "cost_15k": "~319–369× costlier than LiveRed at 15k pts",
+      "kind": "verdict_nogo",
+      "kind_label": "90.2% 2D monomial density · > 3M pts/slice",
+      "expected": "Low-degree (deg ≤ 12) PreRed hybrid: 20–478 core-h (CONDITIONAL)",
+      "note": "Break-even against LiveRed only after 3.0–26.9M events; full 5D PreRed ruled out on T1."
+    }
+  ],
+  "topologies": [
+    {
+      "id": "planar-t1-s255",
+      "title": "Planar T1 · sector 255 (D0935 + D0936)",
+      "family_id": "M50201ed2d8",
+      "drawing_id": "f8fce767abf4d63bd9fe92c28543fa48",
+      "drawing_caption": "HEPKit rendering of gg nₗ¹ D0934 (same planar 8-line M50201ed2d8 light-box topology as D0935 + D0936)",
+      "family_link": "#maximal-M50201ed2d8",
+      "review_badge": "1F / 1I: PASS-WITH-FINDINGS",
+      "review_tone": "pass",
+      "scope": "Genuine sector-255 Born-projected words (36/36), 5,824 rules, 373,246 nodes, 3.07M edges, 111 canonical masters across 7 points (473–2,400 GeV).",
+      "current_measured": "75.4 s/pt fast path · 87.3 s/pt (10% rescue) · 155.7 s/pt pure F64x4",
+      "current_kind": "component",
+      "baseline": "193.0 s/pt (v16b end-to-end p50; 804 core-h, 1.61 CHF / 15k pts)",
+      "cost_15k": "314.2–363.9 core-h (0.63–0.73 CHF) per 15k pts",
+      "expected_1j": "~45–60 s/pt post-Track 1J (compile-once T1 DE prep ≤ 5.0 s + Sampled eval)",
+      "expected_sym": "~15–25 s/pt post-Symbolica Reconstructor + live 5D MC anchor grid",
+      "accuracy": "G4 6/6 fresh points 26.8–53.0 digits (43.6 at 473 GeV); 0/2,886 mod-p fold mismatches (D0935 & D0936); masters ≥ 25.8 digits vs s0→s1, ≥ 27.3 vs s4.",
+      "caveats": [
+        "75.4 / 87.3 / 155.7 s/pt are component-model sums across runs (not a single Track-1I end-to-end process); Track 1F pure-F64x4 was measured end-to-end at 184.2 s/pt p50.",
+        "Track 1I Gate 1B (≤ 10 s/pt masters) unmet at 17.08 s/pt due to 15.16 s symbolic line-DE prep; 0.42 s offset (30.11 vs 29.69 s) in component baseline; R_pole > 1e-13 trigger is post-hoc on n=7 (8% margin above archived-500GeV)."
+      ]
+    },
+    {
+      "id": "nonplanar-s127",
+      "title": "Non-planar Md5b063bf99 · sector 127 (7-propagator)",
+      "family_id": "Md5b063bf99",
+      "drawing_id": "e718a490bd0577776e247bc5fbbbf000",
+      "drawing_caption": "HEPKit rendering of gg nₗ¹ D0943 (non-planar Md5b063bf99 light-box topology, 36-master sector 127 benchmark)",
+      "family_link": "#maximal-Md5b063bf99",
+      "review_badge": "1G / 1H: PARTIAL-CONFIRM",
+      "review_tone": "partial",
+      "scope": "Non-planar 7-propagator sector 127: 2,669 used rules across 53 sectors, 59,107 nodes, 534,451 edges, 36 masters; sector-126 Pell-type integer conic safely deferred (--case-defer).",
+      "current_measured": "38.6 s/pt (fresh 1.7 TeV) · 55.5 s/pt (archived 500 GeV)",
+      "current_kind": "component",
+      "baseline": "400.3–430.7 s/pt (v16/1G: 315.3 s matrix transport + 80.2–110.8 s rule eval)",
+      "cost_15k": "160.7–231.4 core-h (0.32–0.46 CHF) per 15k pts",
+      "expected_1j": "~18–30 s/pt post-Track 1J (Sampled eval + xport2 error control)",
+      "expected_sym": "~10–20 s/pt post-Symbolica Reconstructor (excluding future genuine numerators)",
+      "accuracy": "xport2 bit-identical at 17.41 digits full E→P (2.9 s) and 17.43 digits from intermediate anchors (1.8 s / 1.1 s) vs 512-bit ref; R1-D 54.9–60.4 digits, 0/1,080 Zp64 mismatches (producer record).",
+      "caveats": [
+        "26 surrogate seed words only (no genuine non-planar numerators or basis rotation in model); xport2 covers the archived E→P line only (per-point line-DE derivation not included).",
+        "Independent reviewer sector-127 bench re-run hit a 2,000 s compile cap under heavy host load (fresh-prime Zp64 and rule-eval timing read from SHA-pinned producer record); xport2 currently lacks enforced step/error control (hardened in Track 1J)."
+      ]
+    }
+  ],
+  "runtime_chart": {
+    "title": "Per-point runtime progression (CPU-s / point)",
+    "subtitle": "Solid bars show measured end-to-end or component-model CPU-s/pt; hatched dashed bars show expected targets (not yet measured).",
+    "segments": [
+      {"id": "numerators", "label": "Numerators", "color": "#2b7a78"},
+      {"id": "rule_eval", "label": "Rule eval", "color": "#1e6091"},
+      {"id": "push_zp", "label": "R1-D push + Zp64", "color": "#5c4d7d"},
+      {"id": "basis", "label": "Basis", "color": "#8f7a66"},
+      {"id": "de_prep", "label": "DE prep", "color": "#c97b2b"},
+      {"id": "transport", "label": "ODE transport", "color": "#c44536"},
+      {"id": "rescue", "label": "10% rescue", "color": "#a8640f"}
+    ],
+    "groups": [
+      {
+        "id": "t1",
+        "title": "Planar T1 · sector 255 (D0935 + D0936)",
+        "max_s": 210,
+        "bars": [
+          {
+            "label": "v16b baseline",
+            "tag": "measured e2e",
+            "total": 192.97,
+            "kind": "measured",
+            "parts": {"numerators": 6.66, "rule_eval": 30.11, "push_zp": 109.33, "basis": 11.78, "de_prep": 28.17, "transport": 7.04}
+          },
+          {
+            "label": "1F pure F64x4",
+            "tag": "measured e2e",
+            "total": 183.69,
+            "kind": "measured",
+            "note": "184.19 s measured p50",
+            "parts": {"numerators": 86.97, "rule_eval": 29.69, "push_zp": 27.72, "basis": 3.96, "de_prep": 28.17, "transport": 7.04}
+          },
+          {
+            "label": "1F fast path",
+            "tag": "component",
+            "total": 103.38,
+            "kind": "component",
+            "parts": {"numerators": 6.66, "rule_eval": 30.11, "push_zp": 27.30, "basis": 3.96, "de_prep": 28.17, "transport": 7.04}
+          },
+          {
+            "label": "1H factorized",
+            "tag": "component",
+            "total": 93.53,
+            "kind": "component",
+            "parts": {"numerators": 6.66, "rule_eval": 20.26, "push_zp": 27.30, "basis": 3.96, "de_prep": 28.17, "transport": 7.04}
+          },
+          {
+            "label": "1I + 10% rescue",
+            "tag": "component",
+            "total": 87.34,
+            "kind": "component",
+            "parts": {"numerators": 6.66, "rule_eval": 20.26, "push_zp": 27.30, "basis": 3.96, "de_prep": 15.16, "transport": 1.92, "rescue": 11.94}
+          },
+          {
+            "label": "1I fast path",
+            "tag": "component",
+            "total": 75.40,
+            "kind": "component",
+            "parts": {"numerators": 6.66, "rule_eval": 20.26, "push_zp": 27.30, "basis": 3.96, "de_prep": 15.16, "transport": 1.92}
+          },
+          {
+            "label": "Post-1J target",
+            "tag": "expected",
+            "total": 52.5,
+            "range": [45, 60],
+            "kind": "expected",
+            "note": "t1x ≤ 5 s + Sampled"
+          },
+          {
+            "label": "Symbolica + grid",
+            "tag": "expected",
+            "total": 20.0,
+            "range": [15, 25],
+            "kind": "expected",
+            "note": "Reconstructor + 5D MC grid"
+          }
+        ]
+      },
+      {
+        "id": "s127",
+        "title": "Non-planar sector 127 (Md5b063bf99 · surrogate seeds, archived E→P)",
+        "max_s": 450,
+        "bars": [
+          {
+            "label": "v16 / 1G (500 GeV)",
+            "tag": "component",
+            "total": 430.70,
+            "kind": "component",
+            "note": "400.3 s at 1.7 TeV",
+            "parts": {"rule_eval": 110.83, "push_zp": 4.57, "transport": 315.30}
+          },
+          {
+            "label": "1H (archived 500)",
+            "tag": "component",
+            "total": 55.53,
+            "kind": "component",
+            "parts": {"rule_eval": 50.37, "push_zp": 2.26, "transport": 2.90}
+          },
+          {
+            "label": "1H (fresh 1.7 TeV)",
+            "tag": "component",
+            "total": 38.57,
+            "kind": "component",
+            "parts": {"rule_eval": 33.61, "push_zp": 2.06, "transport": 2.90}
+          },
+          {
+            "label": "Sampled + Symbolica",
+            "tag": "expected",
+            "total": 15.0,
+            "range": [10, 20],
+            "kind": "expected",
+            "note": "Excl. genuine num/line DE"
+          }
+        ]
+      }
+    ]
+  },
+  "scaling_chart": {
+    "title": "Cumulative compute cost: 10 to 150,000 points (log–log)",
+    "subtitle": "Core-hours (left) and CHF at 0.002 CHF/core-h (right). LiveRed beats 5D PreRed by ~319–369× at 15,000 points.",
+    "points_ticks": [10, 100, 1000, 15000, 150000],
+    "series": [
+      {
+        "id": "prered-5d",
+        "label": "PreRed 5D T1 s191 (NO-GO)",
+        "kind": "nogo",
+        "color": "#b4372c",
+        "dashed": true,
+        "upfront_core_h": 115972,
+        "per_point_s": 0.05
+      },
+      {
+        "id": "prered-lowdeg",
+        "label": "PreRed deg ≤ 12 hybrid (CONDITIONAL)",
+        "kind": "band",
+        "color": "#a8640f",
+        "band_core_h": [20, 478]
+      },
+      {
+        "id": "livered-t1-now",
+        "label": "LiveRed T1 current (1I: 75.4–87.3 s/pt)",
+        "kind": "measured",
+        "color": "#0e665b",
+        "dashed": false,
+        "upfront_core_h": 0.06,
+        "per_point_s": 81.37,
+        "per_point_range_s": [75.40, 87.34]
+      },
+      {
+        "id": "livered-t1-exp",
+        "label": "LiveRed T1 expected (post-1J / Sym: 15–60 s/pt)",
+        "kind": "expected",
+        "color": "#0e665b",
+        "dashed": true,
+        "upfront_core_h": 0.06,
+        "per_point_s": 25.0,
+        "per_point_range_s": [15.0, 60.0]
+      },
+      {
+        "id": "livered-s127-now",
+        "label": "LiveRed sector 127 current (1H: 38.6–55.5 s/pt)",
+        "kind": "measured",
+        "color": "#1e6091",
+        "dashed": false,
+        "upfront_core_h": 0.08,
+        "per_point_s": 47.05,
+        "per_point_range_s": [38.57, 55.53],
+        "note": "Per-point + 287.5 s compile (excl. 189.7 core-h one-off AMFlow boundary)"
+      },
+      {
+        "id": "livered-s127-exp",
+        "label": "LiveRed sector 127 expected (10–20 s/pt)",
+        "kind": "expected",
+        "color": "#1e6091",
+        "dashed": true,
+        "upfront_core_h": 0.08,
+        "per_point_s": 15.0,
+        "per_point_range_s": [10.0, 20.0]
+      }
+    ]
+  },
+  "accuracy_strip": [
+    {
+      "label": "G4 fresh points (1F)",
+      "value": "6 / 6 pass",
+      "detail": "26.8–53.0 digits all orders · 43.6 at 473 GeV",
+      "status": "pass"
+    },
+    {
+      "label": "Exact mod-p fold (1F)",
+      "value": "0 / 2,886 × 2",
+      "detail": "D0935 & D0936 byte-identical vs public coefficients",
+      "status": "pass"
+    },
+    {
+      "label": "Sector-127 xport2 (1H)",
+      "value": "17.41–17.43 dig",
+      "detail": "vs 512-bit ref · full (2.9 s) & anchors (1.8 / 1.1 s)",
+      "status": "pass"
+    },
+    {
+      "label": "T1 s1-cached masters (1I)",
+      "value": "25.8–30.0 dig",
+      "detail": "vs s0→s1 (≥ 27.3 vs s4) · 29.28 dig s1 anchor",
+      "status": "pass"
+    },
+    {
+      "label": "Independent review NCs",
+      "value": "6 / 6 loud",
+      "detail": "Claude Opus 5.5 · PARTIAL-CONFIRM (1F–1I)",
+      "status": "partial"
+    }
+  ],
+  "one_off_assets": [
+    {
+      "step": "1",
+      "title": "Compiled kinematic numerators",
+      "cost": "3.5 CPU-s (8 T1 graphs)",
+      "status": "verified",
+      "detail": "Exact Born-projected words compiled once; 180× faster in Zp64, 95× in F64x2, 64-digit F64x4 rescue."
+    },
+    {
+      "step": "2",
+      "title": "Ordered-rule template compile",
+      "cost": "139.9–167.9 s (T1) · 287.5 s (s127)",
+      "status": "verified",
+      "detail": "Select-once / restore-only reduction DAG; --case-defer handles sector-126 Pell-type integer conic."
+    },
+    {
+      "step": "3",
+      "title": "Basis & master DE files",
+      "cost": "Parse once / process (Track 1J)",
+      "status": "in_flight",
+      "detail": "15 auxiliary T1 DE files hashed into an expression DAG once per process in lean Rust runner t1x."
+    },
+    {
+      "step": "4",
+      "title": "Reference boundary anchor",
+      "cost": "21.1 s (T1 s0→s1) · 189.7 core-h (s127)",
+      "status": "verified",
+      "detail": "T1 cached s1 table (29.28 digits vs DiffExp); Md5b063bf99 36 Euclidean boundaries at 512 bits."
+    },
+    {
+      "step": "5",
+      "title": "Live 5D k-d tree MC anchor grid",
+      "cost": "Amortised across MC events",
+      "status": "planned",
+      "detail": "Dynamically cache evaluated physical master states so new points transport from their nearest neighbour."
+    }
+  ],
+  "pipeline_stages": [
+    {
+      "step": "1",
+      "stage": "Compiled Numerators (F64x2 / F64x4)",
+      "t1_current": "6.66 s fast (86.97 s F64x4)",
+      "t1_share": "8.8%",
+      "s127_current": "Surrogate seeds (not in model)",
+      "s127_share": "—",
+      "review": "PASS-WITH-FINDINGS",
+      "review_tone": "pass",
+      "lever": "F64x2 fast path + adaptive F64x4 rescue; compile genuine non-planar numerators",
+      "expected": "~3–6 s fast (T1)"
+    },
+    {
+      "step": "2",
+      "stage": "Compiled Rule Eval (R1-D replay)",
+      "t1_current": "20.26 s (2-pt mean)",
+      "t1_share": "26.9%",
+      "s127_current": "33.61–50.37 s",
+      "s127_share": "87–91%",
+      "review": "PARTIAL-CONFIRM",
+      "review_tone": "partial",
+      "lever": "Track 1J: SymbolicExactBackend::Sampled (Zp64 + CRT + rat-recon); planned Symbolica Reconstructor",
+      "expected": "~5–10 s (T1) · ~8–16 s (s127)"
+    },
+    {
+      "step": "3",
+      "stage": "FixedFloat256 R1-D Push + Zp64 Forcing",
+      "t1_current": "23.15 + 5.23 s (27.30 s*)",
+      "t1_share": "36.2%*",
+      "s127_current": "1.19–1.24 + 0.87–1.02 s",
+      "s127_share": "4–5%",
+      "review": "PASS-WITH-FINDINGS",
+      "review_tone": "pass",
+      "lever": "Track 1J: FixedFloat256 exponent guard; planned branch-free Zp64 forcing & cache tuning",
+      "expected": "~8–14 s (T1) · ~1–2 s (s127)"
+    },
+    {
+      "step": "4",
+      "stage": "Master Basis Rotation",
+      "t1_current": "3.96 s (2.85 Rust + 1.10 SymPy)",
+      "t1_share": "5.3%",
+      "s127_current": "Not in model",
+      "s127_share": "—",
+      "review": "PASS-WITH-FINDINGS",
+      "review_tone": "pass",
+      "lever": "Move SymPy row evaluation (1.10 s) into compiled Rust alongside FixedFloat256 rotation",
+      "expected": "~1–2 s (T1)"
+    },
+    {
+      "step": "5",
+      "stage": "RustFlow Master DE Prep + Transport",
+      "t1_current": "17.08 s (15.16 prep + 1.99 xport)",
+      "t1_share": "22.7%",
+      "s127_current": "2.90 s full (1.1–1.8 s anchor)",
+      "s127_share": "5–7%",
+      "review": "1I PASS-W-F / 1H PARTIAL",
+      "review_tone": "partial",
+      "lever": "Track 1J: t1x compile-once DE DAG (≤ 5.0 s target, ≤ 3.5 s stretch) + SHA-256 anchor pin + xport2 error control; planned 5D MC anchor grid",
+      "expected": "~2–4 s (T1) · ~1–2 s (s127)"
+    },
+    {
+      "step": "6",
+      "stage": "Contraction & Adaptive R_pole Rescue",
+      "t1_current": "0.14 s (+11.94 s at 10% rescue)",
+      "t1_share": "0.2% (+13.7%)",
+      "s127_current": "Not in model",
+      "s127_share": "—",
+      "review": "PASS-WITH-FINDINGS",
+      "review_tone": "pass",
+      "lever": "Validate R_pole rescue threshold beyond n=7 (1e-13 has 8% margin above archived-500GeV); reduce F64x4 rescue overhead",
+      "expected": "~0.1 s + < 5% rescue"
+    }
+  ],
+  "pipeline_footnote": "*Component-model sum for Track 1I T1 fast path is 75.40 s/pt (6.66 + 20.26 + 27.30 + 3.96 + 17.08 + 0.14). As flagged by the independent review, 27.30 s equals v17 R1-D total 57.41 minus the 30.11 brief eval baseline (v17 own p50 eval was 29.69 s, a 0.42 s offset being unified in Track 1J H3).",
+  "tracks": [
+    {
+      "id": "v16b",
+      "name": "v16b",
+      "scope": "Integrated T1 s255 baseline",
+      "before_after": "192.97 s/pt p50 (p95 226.4 s) measured end-to-end",
+      "accuracy": "4/6 fresh ≥ 12 dig (473 GeV 7.23, 480 GeV 11.70 fail); 0/2,886 mod-p",
+      "status": "baseline",
+      "review": "Baseline (pinned)",
+      "caveats": "MPFR-256 push dominated by heap allocations (108.12 s); F64x2 numerators lose digits near threshold; sector 127 blocked at sector-126 case intersection."
+    },
+    {
+      "id": "track-1f",
+      "name": "Track 1F",
+      "scope": "FixedFloat256 push + F64x4 + R_pole rescue",
+      "before_after": "Push 108.12 → 23.15 s (28.3 s w/ Zp64, 3.82×); T1 fast 103.4 s / 10% rescue 115.3 s / pure F64x4 184.2 s",
+      "accuracy": "G4 6/6 fresh 26.8–53.0 dig (43.6 at 473 GeV); 142k/142k bitwise vs MPFR-256; 0/2,886 × 2 mod-p",
+      "status": "done",
+      "review": "PASS-WITH-FINDINGS",
+      "caveats": "A2 stretch (≤ 18 s) unmet; Zp64 forcing push mandatory in production (5.23 s); prereg R_pole > 1e-12 failed (1 FN: fresh-480GeV), post-hoc 1e-13 has 8% margin above archived-500GeV (9.21e-14); no exponent overflow guard (hardened in 1J); fast-path 103.4 s is a composite model."
+    },
+    {
+      "id": "track-1g",
+      "name": "Track 1G",
+      "scope": "Sector-126 Pell-conic diagnosis & --case-defer",
+      "before_after": "First complete non-planar sector-127 R1-D compile (287.5 s, 53 sectors, 1 deferred region)",
+      "accuracy": "54.9–60.4 dig vs MPFR-320; 0/1,080 Zp64 (2 primes, producer); NC_d 288/316 loud; 218-digit conic proved irreducible",
+      "status": "done",
+      "review": "PARTIAL-CONFIRM",
+      "caveats": "1 of 59,107 trace words (corner [0,1,1,1,1,1,1,0,0,0,0]) lies in deferred region (origin-only zero in |n| ≤ 60 proved independently); reviewer sector-127 re-run hit 2,000 s compile cap under heavy host load (fresh primes not exercised); unit test written but never compiled/run; surrogate seeds."
+    },
+    {
+      "id": "track-1h",
+      "name": "Track 1H",
+      "scope": "xport2 vector F64x2 transport + SparseFactorized eval",
+      "before_after": "s127 masters 315.3 → 2.9 s (109×; 1.8 / 1.1 s from anchors); s127 total 400–431 → 38.6–55.5 s; T1 eval 30.1 → 20.3 s (total 93.5 s)",
+      "accuracy": "xport2 bit-identical: 17.41 / 17.43 / 17.43 dig vs 512-bit ref; 0/117,406 T1 & 0/71,816 s127 differing terms",
+      "status": "done",
+      "review": "PARTIAL-CONFIRM",
+      "caveats": "Gate A2 (T1 eval ≤ 12 s) unmet and s127 ≥ 2.5× only partly met cross-run (3.46× same-process); F256 r1d push 1.19–1.24 s (narrowly > 1 s); xport2 lacks built-in step/error control (hardened in 1J) and covers archived E→P line only; surrogate seeds."
+    },
+    {
+      "id": "track-1i",
+      "name": "Track 1I",
+      "scope": "T1 s0→s1 anchor caching + no-GCD eval diagnosis",
+      "before_after": "T1 masters 35.21 → 17.08 s p50 (2.06×: 15.16 s DE prep + 1.99 s xport); T1 fast 75.4 s / 10% rescue 87.3 s",
+      "accuracy": "s1 anchor 29.28 dig vs DiffExp; T1 25.73–29.97 dig vs s0→s1 (25.83–29.97 review), 27.26–27.42 vs s4; 0 silent errors",
+      "status": "done",
+      "review": "PASS-WITH-FINDINGS",
+      "caveats": "Gate 1B (T1 masters ≤ 10 s) unmet (floor is 15.16 s symbolic line-DE prep); Subtask 2 no-GCD blocked (exact Q[d] GPLU replay required, warm bench read-only); 0.42 s baseline offset (30.11 vs 29.69 s); anchor SHA-256 must be pinned (corrupted anchor exits 0 internally); 67-chart points differ run-to-run at 26–29 digits."
+    },
+    {
+      "id": "track-1j",
+      "name": "Track 1J",
+      "scope": "Compile-once T1 DE prep (t1x) + Sampled eval + review hardening",
+      "before_after": "Target: T1 masters ≤ 5.0 s (stretch ≤ 3.5 s); T1 fast ~45–60 s/pt (expected); Sampled eval speedup on T1 & s127",
+      "accuracy": "Gates: ≥ 18 dig vs s0→s1 (7/7) & s4 (3/3), stretch ≥ 25; 0 differing terms / 0 Zp64 mismatches + fresh primes; 3/3 self-caught NCs",
+      "status": "in_flight",
+      "review": "PREREGISTERED (in flight)",
+      "caveats": "In flight (expected targets, not yet measured): G1 standalone lean Rust t1x runner with mandatory anchor SHA-256 pin; G2 SymbolicExactBackend::Sampled / SampledStrict benchmark; G3 xport2 enforced truncation + step-doubling + SHA-256 check, FixedFloat256 exponent guard, unified 29.69 s p50 baseline."
+    },
+    {
+      "id": "symbolica-grid",
+      "name": "Symbolica + MC Grid",
+      "scope": "Upstream Reconstructor, branch-free Zp64 & live 5D anchor grid",
+      "before_after": "Expected target: ~15–25 s/pt (T1) · ~10–20 s/pt (s127)",
+      "accuracy": "Exact rational reconstruction certificate + nearest-neighbour physical anchor verification",
+      "status": "planned",
+      "review": "PLANNED (projected)",
+      "caveats": "Projection only (not implemented or measured): depends on upstream Symbolica Reconstructor integration, genuine non-planar numerators, and per-point non-planar line-DE derivation."
+    }
+  ],
+  "closing_path": {
+    "title": "D0937 = D0939 closing path & nₗ¹ physics checks",
+    "subtitle": "528 of 530 nₗ¹ graphs are complete across both channels; only the non-planar pair D0937 = D0939 remains open before the full 443-graph gg nₗ¹ finite hard remainder.",
+    "cards": [
+      {
+        "id": "d0937-card",
+        "kicker": "Last 2 open gg nₗ¹ graphs · Md5b063bf99",
+        "title": "D0937 = D0939 closing path",
+        "badge": "internal R&D / in flight",
+        "badge_tone": "internal",
+        "drawing_id": "9c3ea7907140e0a1bf78134d2919657a",
+        "drawing_caption": "HEPKit rendering of gg nₗ¹ D0937 (non-planar 8-line light box, Higgs inside loop)",
+        "family_link": "#maximal-Md5b063bf99",
+        "metrics": [
+          {"label": "Exact reduction", "value": "Sector 247 closed (992 targets → 38 masters, 0/226,176 mism., 234/1,515 words); 7 sectors (223, 239, 251, 253, 254, 127, 191) in flight"},
+          {"label": "AMFlow s252", "value": "Closed 39/39 masters (≥ 28.48 dig radii, 52.41 contours; J25/J26 188 vs 189 agree 56.44 dig; 4/4 NCs loud)"},
+          {"label": "AMFlow s253", "value": "Exact over Q (217,056 coeffs, 130 primes, 0/2.17M fresh & 0/3.09M held-out) + integrated ≥ 28.0 dig (52.85 overlap w/ 252)"},
+          {"label": "Open: s254 & s255", "value": "s254 needs separate P_top campaign; s255 (126 masters, 15/34 η-indep. open): P_small transport NO-GO (≥ 24.5k core-h) → numerical elimination in flight"}
+        ]
+      },
+      {
+        "id": "gg-wp5-catani",
+        "kicker": "gg nₗ¹ 441 / 443 · Public 8-host upgrade (50829e8c)",
+        "title": "Signed Catani closure & WP5 / WP6",
+        "badge": "PARTIAL-CONFIRM · 50829e8c",
+        "badge_tone": "partial",
+        "drawing_id": "1068e6cf867611fa187b103aa0ec7909",
+        "drawing_caption": "HEPKit: gg nₗ¹ D0140 (non-Abelian dressed-gluon box-bubble class: WP5 D0159 et al. & WP6 D0149–D0154)",
+        "secondary_drawing_id": "fa4a7007a40e8c954e717b493305bcea",
+        "secondary_drawing_caption": "HEPKit: gg nₗ¹ D1032 (dressed-gluon pentagon across top line)",
+        "family_link": "#family-gg-two_loop_born-1-light-dressed-gluon-with-top-line-nonabelian",
+        "metrics": [
+          {"label": "WP5 release 50829e8c", "value": "24 already-public box-bubble graphs (8 hosts, 0 new graphs, release-with-label): 17/17 checks, 24/24 NCs, ≤ 9.9e-11 M vs review, 2,136/2,136 ≤ 1.68 u_old"},
+          {"label": "Catani ε⁻⁴..ε⁻²", "value": "Residuals ≤ 6.8e-7 (ε⁻⁴), 1.9e-5 (ε⁻³), 0.0077 / 0.0185 (μ²=1) & 0.0077 / 0.0189 (μ=m_t) × gate at ε⁻² (all 8 hosts required; D0159 alone leaves 0.296–0.359×)"},
+          {"label": "Blind ε⁻¹ prediction", "value": "D0937 + D0939 = (1.186259e-7, 3.502126e-7) GeV⁻² (reproduced within 0.001× gate)"},
+          {"label": "Caveats", "value": "Propagated u dominated by WP4 D0470 (1.84e5 / 6.43e3 × gate); WP6 pentagons (42/42 public, U/M ≤ 8.14e-5); review used producer 441-before sum"}
+        ]
+      },
+      {
+        "id": "qqbar-complete",
+        "kicker": "q q̄ nₗ¹ 87 / 87 · Public finite remainder (8d06f8e5)",
+        "title": "First complete physical finite remainder",
+        "badge": "public · 8d06f8e5",
+        "badge_tone": "public",
+        "drawing_id": "5fc4953de640d93c3a63d5e6da35d5b3",
+        "drawing_caption": "HEPKit rendering of q q̄ nₗ¹ D108 (penta-bubble pinch tightened alongside the 87/87 finite remainder)",
+        "family_link": "#remaining-qqbar-two_loop_born-1",
+        "metrics": [
+          {"label": "Pole closure", "value": "8/8 IR poles (ε⁻⁴..ε⁻¹, Re/Im) < 1e-6 of B/(16π²)² at μ²=1 and μ=m_t; RG evolution matches within 0.02σ"},
+          {"label": "H^(2,nₗ¹) at μ² = 1", "value": "-3.68382e-4 + 5.41755e-5 i GeV⁻² (exact 11-dig public; review ≤ 4e-14 abs)"},
+          {"label": "H^(2,nₗ¹) at μ = m_t", "value": "+6.34889e-6 + 4.80437e-6 i GeV⁻² (per light flavour, HV, 500 GeV)"},
+          {"label": "Labels", "value": "Archived 500 GeV event only (cell stays partial per schema); 1e-7 stretch at ε⁻¹ unmet; D107–D110 tightened"}
+        ]
+      }
+    ]
+  }
+}

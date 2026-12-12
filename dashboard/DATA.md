@@ -98,6 +98,10 @@ Drawings are embedded once in `data.json` (`remaining.drawings`, keyed by stable
 
 The tests in `dashboard/tests/` use synthetic fixtures written to a temporary directory (`remaining_fixtures.py`). Never copy fixtures into `dashboard/remaining/`. `render_check.mjs` drives a headless Chromium over the DevTools protocol against a local preview of the page, at four widths. It checks for horizontal scroll and external requests. It checks that every collapsed family row shows a drawing, or the declared placeholder, and that the overview's four numbers and bar segments add up to each total. It also checks keyboard access to families, drawing decoding, and that the per-graph lists cover every graph.
 
+## LiveRed + RustFlow telemetry block
+
+An optional [livered.json](livered.json) (`schema: "pp-tth-livered-v1"`) stores structured internal R&D metrics for the flagship **LiveRed + RustFlow** section, the pure-SVG per-point runtime and log–log cumulative scaling charts, the 5-asset preparation strip, the 6-stage per-point pipeline matrix, the granular track progression, and the `D0937 = D0939` closing-path cards. When `generate.py` runs against the default `dashboard/remaining/` directory (or when `--livered PATH` is passed), it validates `livered.json`—enforcing plain prose, rejecting forbidden terminology and unrendered HEPKit `drawing_id` references—and embeds the validated block as `data.json["livered"]`. It sets no pipeline state and moves no public graph count.
+
 ## Native campaign observations
 
 [observe_campaigns.py](observe_campaigns.py) reads the local campaigns separately. The host can call `observe()` during a dashboard request and cache the returned JSON for five minutes. A standalone invocation writes the same public shape atomically.

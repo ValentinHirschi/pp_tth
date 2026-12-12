@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="referrer" content="no-referrer">
   <meta name="theme-color" content="#102f35">
-  <meta name="description" content="Two-loop QCD double-virtual results for top-pair plus Higgs production, with calculation timings, stability tests and benchmark comparisons.">
+  <meta name="description" content="Two-loop QCD double-virtual dashboard for pp → tt̄H: LiveRed + RustFlow per-point pipeline, runtime performance, HEPKit topologies, and finite-coefficient coverage.">
   <title>Two-loop QCD double virtual · pp_tth</title>
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="./dashboard.css">
@@ -17,19 +17,18 @@
     <div class="container topbar">
       <a class="wordmark" href="#top" aria-label="pp_tth dashboard, top of page">pp<span>_</span>tth</a>
       <nav aria-label="Dashboard sections">
+        <a id="livered-nav" href="#livered" hidden>LiveRed &amp; Runtime</a>
         <a href="#coverage">Coverage</a>
-        <a id="remaining-nav" href="#remaining" hidden>Remaining</a>
-        <a href="#campaigns">Campaigns</a>
-        <a href="#timings">Timings</a>
-        <a href="#validation">Validation</a>
-        <a href="#sources">Sources</a>
+        <a id="remaining-nav" href="#remaining" hidden>Topologies &amp; Graphs</a>
+        <a id="closing-nav" href="#closing-path" hidden>D0937 Closing Path</a>
+        <a href="#archive">Archive &amp; Sources</a>
       </nav>
     </div>
     <div class="container hero">
       <div class="introduction">
         <p class="process"><span class="math" aria-label="p p to top, antitop, Higgs">pp <span class="arrow">→</span> t<span class="overbar">t</span>H</span><span class="process-name">Top-pair plus Higgs in QCD</span></p>
         <h1>Two-loop double virtual</h1>
-        <p id="headline" class="headline">Finite coefficients, calculation costs and numerical checks for the QCD double-virtual contribution.</p>
+        <p id="headline" class="headline">LiveRed + RustFlow per-point production progress, runtime benchmarks, and public two-loop finite-coefficient coverage.</p>
         <div id="snapshot-meta" class="snapshot-meta" hidden></div>
       </div>
       <figure class="definition">
@@ -52,6 +51,30 @@
     <p id="load-state" role="status">Loading the evidence snapshot…</p>
     <noscript><p>Enable JavaScript to explore the dashboard, or <a href="./data.json">open the evidence snapshot as JSON</a>.</p></noscript>
     <div id="results" hidden>
+      <section id="livered" class="section livered" aria-labelledby="livered-heading" hidden>
+        <div class="section-head">
+          <div>
+            <div class="section-eyebrow">
+              <span class="eyebrow-tag">Flagship R&amp;D Engine</span>
+              <span id="livered-basis" class="ifamily-state ifamily-not-started basis-internal">internal R&amp;D / not yet public</span>
+            </div>
+            <h2 id="livered-heading">LiveRed + RustFlow: per-point reduction &amp; master transport</h2>
+            <p id="livered-subtitle"></p>
+          </div>
+          <div class="mode-legend" aria-label="Metric provenance legend">
+            <span class="mode-pill mode-measured">Measured e2e</span>
+            <span class="mode-pill mode-component">Component model</span>
+            <span class="mode-pill mode-expected">Expected / target</span>
+          </div>
+        </div>
+        <div id="kpi-strip" class="kpi-strip"></div>
+        <div id="livered-topologies" class="topo-grid"></div>
+        <div id="livered-charts" class="chart-grid"></div>
+        <div id="livered-accuracy" class="accuracy-strip"></div>
+        <div id="livered-assets" class="assets-block"></div>
+        <div id="livered-pipeline" class="pipeline-block"></div>
+        <div id="livered-tracks" class="tracks-block"></div>
+      </section>
       <section id="coverage" class="section coverage" aria-labelledby="coverage-heading">
         <div class="section-head">
           <div>
@@ -85,62 +108,111 @@
           <p class="block-intro">A line is recorded for a cell when its graph counts or its inventory change (since 10 Dec 2026; earlier progress is not reconstructed). Each row shows the counts and what changed since the previous row of the same cell. The log itself is append-only and kept in full in the snapshot JSON.</p>
           <div id="remaining-history"></div>
         </div>
-        <div id="remaining-waits-block" class="remaining-block" hidden>
-          <h3 class="block-heading">Double-virtual cells waiting on these pieces</h3>
-          <div id="remaining-waits" class="wait-grid"></div>
-        </div>
-        <div id="remaining-method-block" class="remaining-block" hidden>
-          <h3 class="block-heading">Method view</h3>
-          <p class="block-intro">Reductions, boundaries, transport, numerators, renormalisation and assembly, counted in their own units. Costs are measured unless marked as an estimate.</p>
-          <div id="remaining-ingredients"></div>
-        </div>
       </section>
-      <section id="campaigns" class="section" aria-labelledby="campaigns-heading">
+      <section id="closing-path" class="section closing-path" aria-labelledby="closing-heading" hidden>
         <div class="section-head">
           <div>
-            <h2 id="campaigns-heading">Campaign checkpoints</h2>
-            <p id="campaign-provenance" role="status"></p>
+            <h2 id="closing-heading">D0937 = D0939 closing path &amp; nₗ¹ physics checks</h2>
+            <p id="closing-subtitle"></p>
           </div>
-          <button type="button" id="refresh-campaigns" class="secondary-button">Refresh observations</button>
         </div>
-        <div id="campaign-records" class="campaign-grid"></div>
+        <div id="closing-cards" class="closing-grid"></div>
       </section>
-      <section id="timings" class="section" aria-labelledby="timings-heading">
+      <section id="archive" class="section archive" aria-labelledby="archive-heading">
         <div class="section-head">
           <div>
-            <h2 id="timings-heading">Calculation timings</h2>
-            <p>Measured costs for IBP reduction, boundary determination, transport and amplitude evaluation.</p>
-          </div>
-          <label class="filter">Stage<select id="stage-filter"></select></label>
-        </div>
-        <div id="timing-records" class="records"></div>
-      </section>
-      <section id="validation" class="section" aria-labelledby="validation-heading">
-        <div class="section-head">
-          <div>
-            <h2 id="validation-heading">Validation &amp; stability</h2>
-            <p>Benchmark comparisons and numerical checks, with the error measure used in each test.</p>
-          </div>
-          <label class="filter">Comparison<select id="check-filter"></select></label>
-        </div>
-        <div id="check-records" class="records"></div>
-      </section>
-      <section id="sources" class="section sources" aria-labelledby="sources-heading">
-        <div class="section-head">
-          <div>
-            <h2 id="sources-heading">Sources &amp; snapshot</h2>
-            <p id="snapshot-scope"></p>
+            <h2 id="archive-heading">Legacy logs &amp; detailed archive</h2>
+            <p>Historical Dec 9–10 campaign checkpoints, raw per-stage timing and validation tables, and the full pinned source index are collapsed below to keep the main dashboard focused.</p>
           </div>
           <a class="json-link" href="./data.json">Snapshot JSON <span aria-hidden="true">↗</span></a>
         </div>
-        <details id="source-index" class="source-index">
-          <summary><span id="source-count">Source records</span><span class="disclosure" aria-hidden="true"></span></summary>
-          <div class="source-content">
-            <label class="source-search">Find a source<input id="source-search" type="search" placeholder="Search by title or filename" autocomplete="off"></label>
-            <p id="search-count" class="search-count" role="status"></p>
-            <ul id="source-list"></ul>
-          </div>
-        </details>
+        <div class="archive-stack">
+          <details id="archive-campaigns" class="archive-drawer">
+            <summary>
+              <span class="archive-summary-main">
+                <span class="archive-title">Legacy campaign checkpoints (Dec 9–10 supervisors)</span>
+                <span class="archive-meta">Live / archived campaign process snapshots</span>
+              </span>
+              <span class="disclosure" aria-hidden="true"></span>
+            </summary>
+            <div id="campaigns" class="archive-panel">
+              <div class="archive-panel-head">
+                <p id="campaign-provenance" class="archive-note" role="status"></p>
+                <button type="button" id="refresh-campaigns" class="secondary-button">Refresh observations</button>
+              </div>
+              <div id="campaign-records" class="campaign-grid"></div>
+            </div>
+          </details>
+          <details id="archive-timings" class="archive-drawer">
+            <summary>
+              <span class="archive-summary-main">
+                <span class="archive-title">Detailed calculation timings archive</span>
+                <span class="archive-meta">Historical per-stage IBP, boundary, transport &amp; amplitude timings</span>
+              </span>
+              <span class="disclosure" aria-hidden="true"></span>
+            </summary>
+            <div id="timings" class="archive-panel">
+              <div class="archive-panel-head">
+                <p class="archive-note">Measured costs from pinned repository receipts across earlier campaign stages.</p>
+                <label class="filter">Stage<select id="stage-filter"></select></label>
+              </div>
+              <div id="timing-records" class="records"></div>
+            </div>
+          </details>
+          <details id="archive-validation" class="archive-drawer">
+            <summary>
+              <span class="archive-summary-main">
+                <span class="archive-title">Detailed validation &amp; stability archive</span>
+                <span class="archive-meta">Historical benchmark comparisons &amp; numerical stability records</span>
+              </span>
+              <span class="disclosure" aria-hidden="true"></span>
+            </summary>
+            <div id="validation" class="archive-panel">
+              <div class="archive-panel-head">
+                <p class="archive-note">External, independent, and internal benchmark records with their stated error measures.</p>
+                <label class="filter">Comparison<select id="check-filter"></select></label>
+              </div>
+              <div id="check-records" class="records"></div>
+            </div>
+          </details>
+          <details id="archive-legacy-remaining" class="archive-drawer" hidden>
+            <summary>
+              <span class="archive-summary-main">
+                <span class="archive-title">Legacy method view &amp; double-virtual waits</span>
+                <span class="archive-meta">Optional ingredient breakdown when published</span>
+              </span>
+              <span class="disclosure" aria-hidden="true"></span>
+            </summary>
+            <div class="archive-panel">
+              <div id="remaining-waits-block" class="remaining-block" hidden>
+                <h3 class="block-heading">Double-virtual cells waiting on these pieces</h3>
+                <div id="remaining-waits" class="wait-grid"></div>
+              </div>
+              <div id="remaining-method-block" class="remaining-block" hidden>
+                <h3 class="block-heading">Method view</h3>
+                <p class="block-intro">Reductions, boundaries, transport, numerators, renormalisation and assembly, counted in their own units. Costs are measured unless marked as an estimate.</p>
+                <div id="remaining-ingredients"></div>
+              </div>
+            </div>
+          </details>
+          <details id="archive-sources" class="archive-drawer">
+            <summary>
+              <span class="archive-summary-main">
+                <span class="archive-title">Sources &amp; pinned snapshot index</span>
+                <span id="source-count" class="archive-meta">Source records</span>
+              </span>
+              <span class="disclosure" aria-hidden="true"></span>
+            </summary>
+            <div id="sources" class="archive-panel">
+              <p id="snapshot-scope" class="archive-note"></p>
+              <div id="source-index" class="source-content-flat">
+                <label class="source-search">Find a source<input id="source-search" type="search" placeholder="Search by title or filename" autocomplete="off"></label>
+                <p id="search-count" class="search-count" role="status"></p>
+                <ul id="source-list"></ul>
+              </div>
+            </div>
+          </details>
+        </div>
       </section>
     </div>
   </main>

@@ -198,9 +198,39 @@ for (const width of [1280, 760, 390, 320]) {
         const expected = Number((title.match(/([\d,]+) in progress/) || [0, "0"])[1].replace(/,/g, ""));
         return {id: node.id, shown, expected};
       }).filter(entry => entry.shown !== entry.expected),
-      wideElements: Array.from(document.querySelectorAll("#remaining *, #coverage *")).filter(node => node.getBoundingClientRect().right > window.innerWidth + 1)
+      wideElements: Array.from(document.querySelectorAll("#livered *, #remaining *, #coverage *, #closing-path *, #archive *")).filter(node => node.getBoundingClientRect().right > window.innerWidth + 1)
         .slice(0, 5).map(node => node.className || node.tagName),
-      navOverflow: Array.from(document.querySelectorAll(".topbar nav a")).some(node => node.getBoundingClientRect().right > window.innerWidth)
+      navOverflow: Array.from(document.querySelectorAll(".topbar nav a")).some(node => node.getBoundingClientRect().right > window.innerWidth),
+      livered: (() => {
+        const sec = document.getElementById("livered");
+        const cov = document.getElementById("coverage");
+        if (!sec || sec.hidden) return {present: false};
+        const imgs = Array.from(sec.querySelectorAll("img.topo-drawing[src^='data:image/svg+xml']"));
+        const closingImgs = Array.from(document.querySelectorAll("#closing-path img.topo-drawing[src^='data:image/svg+xml']"));
+        const charts = ["#chart-runtime svg", "#chart-scaling svg"].map(sel => {
+          const el = document.querySelector(sel);
+          const r = el?.getBoundingClientRect();
+          return r ? {w: Math.round(r.width), h: Math.round(r.height)} : null;
+        });
+        const archiveDrawers = Array.from(document.querySelectorAll("#archive details.archive-drawer:not([hidden])"));
+        const text = document.body.innerText || "";
+        return {
+          present: true,
+          beforeCoverage: Boolean(sec.compareDocumentPosition(cov) & Node.DOCUMENT_POSITION_FOLLOWING),
+          kpis: sec.querySelectorAll(".kpi-card").length,
+          topoDrawings: imgs.length,
+          topoDecoded: imgs.filter(img => img.complete && img.naturalWidth > 0).length,
+          closingDrawings: closingImgs.length,
+          closingDecoded: closingImgs.filter(img => img.complete && img.naturalWidth > 0).length,
+          charts,
+          pipelineRows: sec.querySelectorAll("#livered-pipeline tbody tr").length,
+          trackRows: sec.querySelectorAll("#livered-tracks tbody tr").length,
+          archiveDrawers: archiveDrawers.length,
+          archiveOpenOnLoad: archiveDrawers.filter(d => d.open).length,
+          badLiveRed: text.includes("live" + "Red"),
+          bad127Bit: /127[- ]bit/i.test(text)
+        };
+      })()
     };
   })()`);
   report[width] = state;
@@ -208,6 +238,21 @@ for (const width of [1280, 760, 390, 320]) {
   check(!state.navOverflow, `${width}px: navigation links overflow`);
   check(!state.wideElements.length, `${width}px: elements wider than the viewport: ${state.wideElements.join(", ")}`);
   check(!state.brokenLinks.length, `${width}px: in-page links without a target: ${state.brokenLinks.join(", ")}`);
+  if (state.livered?.present) {
+    check(state.livered.beforeCoverage, `${width}px: #livered must appear before #coverage`);
+    check(state.livered.kpis >= 4, `${width}px: expected >= 4 KPI cards, got ${state.livered.kpis}`);
+    check(state.livered.topoDrawings >= 2 && state.livered.topoDecoded === state.livered.topoDrawings,
+      `${width}px: #livered HEPKit drawings (${state.livered.topoDecoded}/${state.livered.topoDrawings})`);
+    check(state.livered.closingDrawings >= 4 && state.livered.closingDecoded === state.livered.closingDrawings,
+      `${width}px: #closing-path HEPKit drawings (${state.livered.closingDecoded}/${state.livered.closingDrawings})`);
+    check(state.livered.charts.every(c => c && c.w > 200 && c.h > 100),
+      `${width}px: charts did not render with non-zero boxes (${JSON.stringify(state.livered.charts)})`);
+    check(state.livered.pipelineRows === 6 && state.livered.trackRows >= 7,
+      `${width}px: pipeline (${state.livered.pipelineRows}) or tracks (${state.livered.trackRows}) missing`);
+    check(state.livered.archiveDrawers >= 4 && state.livered.archiveOpenOnLoad === 0,
+      `${width}px: legacy archive drawers not collapsed on load (${state.livered.archiveOpenOnLoad}/${state.livered.archiveDrawers})`);
+    check(!state.livered.badLiveRed && !state.livered.bad127Bit, `${width}px: forbidden terminology in rendered DOM`);
+  }
     check(state.cards.length === 2 && state.cards[1].top >= state.cards[0].bottom &&
       state.cards.every(card => Math.abs(card.width - state.matricesWidth) <= 1), `${width}px: the two coverage cards are not stacked at full width`);
   if (expect === "none") {
