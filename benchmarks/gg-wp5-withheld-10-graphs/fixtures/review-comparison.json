@@ -1,0 +1,635 @@
+{
+ "anchor_regression": {
+  "family_A_D0156": true,
+  "family_B_D0487": true,
+  "per_graph": {
+   "D0156": {
+    "gate_max_d_over_M_le_1e-5": true,
+    "max_d_over_Mprod": 5.6322057924438995e-08,
+    "max_d_over_s_prereg": 10.04541246974509,
+    "verdict": "PASS"
+   },
+   "D0265": {
+    "gate_max_d_over_M_le_1e-5": true,
+    "max_d_over_Mprod": 1.246654632048517e-07,
+    "max_d_over_s_prereg": 10.04541246974509,
+    "verdict": "PASS"
+   },
+   "D0377": {
+    "gate_max_d_over_M_le_1e-5": true,
+    "max_d_over_Mprod": 1.1713106034328081e-07,
+    "max_d_over_s_prereg": 0.1353724498273731,
+    "verdict": "PASS"
+   },
+   "D0487": {
+    "gate_max_d_over_M_le_1e-5": true,
+    "max_d_over_Mprod": 4.2233559760812313e-08,
+    "max_d_over_s_prereg": 0.1470716971415599,
+    "verdict": "PASS"
+   },
+   "D0547": {
+    "gate_max_d_over_M_le_1e-5": true,
+    "max_d_over_Mprod": 6.954825737403231e-08,
+    "max_d_over_s_prereg": 10.047959080961482,
+    "verdict": "PASS"
+   },
+   "D0869": {
+    "gate_max_d_over_M_le_1e-5": true,
+    "max_d_over_Mprod": 4.918193084573795e-08,
+    "max_d_over_s_prereg": 0.13502695408260446,
+    "verdict": "PASS"
+   }
+  },
+  "rule": "max Delta/M <= 1e-5 and all entries PASS"
+ },
+ "evaluator": {
+  "assembly": "graph = kappa c(D) G(eps) J_part with c = -2(D-2)/(D-1), G = Gamma(eps)Gamma(1-eps)^2/Gamma(2-2eps); ghost/gluon via colour factor ratios; 4 charts (mu2=1|raw, mu2=1|exp, mu=mt|raw, mu=mt|exp).",
+  "method": "One-loop host piece with the dressed line power 1+eps (metric) / 2+eps (longitudinal); Feynman parameters, exact Laplacian tensor reduction, Cheng-Wu primary sectors + iterated sector decomposition of F, contour deformation of every occurrence of the sector variables with exact Jacobian, endpoint subtraction with exact Taylor jets, eps by truncated series, adaptive GK15 / Genz-Malik 7(5). The longitudinal eps^-3 coefficient is computed, not imposed.",
+  "numerators": "Set A: prior-review v10 numerator fits (primary), producer export numerators (cross-check, see route_crosscheck). Set B and the third-order anchor: producer export numerators.",
+  "self_tests": {
+   "massless_box_s5_t-2_vs_analytic_(deformed_contour)": "agreement 3.3e-9 through eps^0",
+   "massless_bubbles_(1+eps,1),(2+eps,1),(3+eps,1),(1,1),rank-2": "rel dev 8e-15 .. 2.8e-12"
+  },
+  "settings": {
+   "error_weight_orders": "<= eps^1 of the host piece",
+   "lambda_alt": 1.0,
+   "lambda_c": 2.0,
+   "maxeval_per_integral": 300000,
+   "tol_rel": 1e-07
+  }
+ },
+ "key_renames": {
+  "route_crosscheck_set_A_longitudinal": "the review's per-order keys for the cross-check route (a doubled-letter abbreviation that the package privacy rule rejects) are renamed: converted value -> cross_route_converted, its estimate over M -> est_cross_route_over_M; 'ex' and the other keys are unchanged; numbers unchanged"
+ },
+ "negative_controls": {
+  "NC1_sign_flip": {
+   "bites_on_released": [
+    "D0158",
+    "D0266",
+    "D0548",
+    "D0162",
+    "D0271",
+    "D0561",
+    "D0164",
+    "D0272",
+    "D0562",
+    "D0468"
+   ],
+   "does_not_bite_on_released": []
+  },
+  "NC2_colour_swap": {
+   "bites_on_released": [
+    "D0266",
+    "D0548",
+    "D0271",
+    "D0561",
+    "D0272",
+    "D0562"
+   ],
+   "does_not_bite_on_released": [
+    "D0158",
+    "D0162",
+    "D0164",
+    "D0468"
+   ]
+  },
+  "NC3_wrong_host": {
+   "bites_on_released": [
+    "D0158",
+    "D0266",
+    "D0548",
+    "D0162",
+    "D0271",
+    "D0561",
+    "D0164",
+    "D0272",
+    "D0562",
+    "D0468"
+   ],
+   "does_not_bite_on_released": []
+  },
+  "NC4_long_dropped": {
+   "bites_on_released": [
+    "D0158",
+    "D0266",
+    "D0548",
+    "D0162",
+    "D0271",
+    "D0561",
+    "D0164",
+    "D0272",
+    "D0562",
+    "D0468"
+   ],
+   "does_not_bite_on_released": []
+  },
+  "expectation": "NC1 sign flip, NC3 wrong host and NC4 longitudinal dropped must bite (FAIL) on every graph; NC2 ghost/gluon swap must bite on ghost and gluon graphs and cannot bite on light-quark-bubble graphs."
+ },
+ "not_shipped": "the review's rows, statistics and supplementary numbers of the 8 withheld graphs, its optional 1 TeV comparison, its preregistration, code and workspace paths",
+ "per_graph": {
+  "D0158": {
+   "M_mine": 0.00021580556065909764,
+   "M_prod": 0.0002158055606315258,
+   "U_mine_over_M_lambda_rule": 4.580650078025794e-09,
+   "U_mine_over_M_prereg_rule": 2.465275155309178e-06,
+   "computed": "two lambda (lambda_c = 2, lambda_alt = 1)",
+   "entries_pass": "60/60",
+   "long_eps-3_clean": true,
+   "max_d_over_Mprod": 4.615603072261342e-10,
+   "max_d_over_s_prereg_u": 44.53722736313321,
+   "max_long_eps-3_over_M_long": 1.6651986276814827e-12,
+   "n_fail": 0,
+   "n_marginal": 0,
+   "producer_max_U_over_M": 8.955847782783217e-09,
+   "sign_confirmed": true,
+   "u_prod_understated_entries_lambda_rule": 11,
+   "u_prod_understated_entries_prereg_rule": 4,
+   "understated_entries_all_eps-3_roundoff": true,
+   "verdict": "PASS"
+  },
+  "D0162": {
+   "M_mine": 0.00024315283032952923,
+   "M_prod": 0.00024315283042158686,
+   "U_mine_over_M_lambda_rule": 7.426967215952875e-08,
+   "U_mine_over_M_prereg_rule": 7.666236888806037e-06,
+   "computed": "two lambda (lambda_c = 2, lambda_alt = 1)",
+   "entries_pass": "60/60",
+   "long_eps-3_clean": true,
+   "max_d_over_Mprod": 8.000705198587819e-10,
+   "max_d_over_s_prereg_u": 62.37731099184992,
+   "max_long_eps-3_over_M_long": 1.7961161070217308e-12,
+   "n_fail": 0,
+   "n_marginal": 0,
+   "producer_max_U_over_M": 1.2002948585889497e-08,
+   "sign_confirmed": true,
+   "u_prod_understated_entries_lambda_rule": 4,
+   "u_prod_understated_entries_prereg_rule": 4,
+   "understated_entries_all_eps-3_roundoff": true,
+   "verdict": "PASS"
+  },
+  "D0164": {
+   "M_mine": 0.0002415239638427056,
+   "M_prod": 0.00024152396375775833,
+   "U_mine_over_M_lambda_rule": 5.04131411311843e-09,
+   "U_mine_over_M_prereg_rule": 2.4272223758759496e-06,
+   "computed": "two lambda (lambda_c = 2, lambda_alt = 1)",
+   "entries_pass": "60/60",
+   "long_eps-3_clean": true,
+   "max_d_over_Mprod": 6.008272836540332e-10,
+   "max_d_over_s_prereg_u": 60.63956148346136,
+   "max_long_eps-3_over_M_long": 3.228325974235072e-12,
+   "n_fail": 0,
+   "n_marginal": 0,
+   "producer_max_U_over_M": 1.0799586429253796e-08,
+   "sign_confirmed": true,
+   "u_prod_understated_entries_lambda_rule": 12,
+   "u_prod_understated_entries_prereg_rule": 4,
+   "understated_entries_all_eps-3_roundoff": true,
+   "verdict": "PASS"
+  },
+  "D0266": {
+   "M_mine": 7.181324525036608e-05,
+   "M_prod": 7.181324523272457e-05,
+   "U_mine_over_M_lambda_rule": 8.049400997647115e-09,
+   "U_mine_over_M_prereg_rule": 3.3532567128432076e-06,
+   "computed": "two lambda (lambda_c = 2, lambda_alt = 1)",
+   "entries_pass": "60/60",
+   "long_eps-3_clean": true,
+   "max_d_over_Mprod": 6.113230732027636e-10,
+   "max_d_over_s_prereg_u": 44.53722736313321,
+   "max_long_eps-3_over_M_long": 1.6651986276814827e-12,
+   "n_fail": 0,
+   "n_marginal": 0,
+   "producer_max_U_over_M": 9.67042849401843e-09,
+   "sign_confirmed": true,
+   "u_prod_understated_entries_lambda_rule": 12,
+   "u_prod_understated_entries_prereg_rule": 4,
+   "understated_entries_all_eps-3_roundoff": true,
+   "verdict": "PASS"
+  },
+  "D0271": {
+   "M_mine": 8.071715243673152e-05,
+   "M_prod": 8.071715229235485e-05,
+   "U_mine_over_M_lambda_rule": 1.4766522279117618e-07,
+   "U_mine_over_M_prereg_rule": 1.394325495844977e-05,
+   "computed": "two lambda (lambda_c = 2, lambda_alt = 1)",
+   "entries_pass": "60/60",
+   "long_eps-3_clean": true,
+   "max_d_over_Mprod": 2.4068548670572047e-09,
+   "max_d_over_s_prereg_u": 62.37731099184992,
+   "max_long_eps-3_over_M_long": 1.7961161070217308e-12,
+   "n_fail": 0,
+   "n_marginal": 0,
+   "producer_max_U_over_M": 1.431229629465539e-08,
+   "sign_confirmed": true,
+   "u_prod_understated_entries_lambda_rule": 4,
+   "u_prod_understated_entries_prereg_rule": 4,
+   "understated_entries_all_eps-3_roundoff": true,
+   "verdict": "PASS"
+  },
+  "D0272": {
+   "M_mine": 8.065254042158949e-05,
+   "M_prod": 8.065254039942733e-05,
+   "U_mine_over_M_lambda_rule": 1.0017255434829722e-08,
+   "U_mine_over_M_prereg_rule": 3.3834007029085435e-06,
+   "computed": "two lambda (lambda_c = 2, lambda_alt = 1)",
+   "entries_pass": "60/60",
+   "long_eps-3_clean": true,
+   "max_d_over_Mprod": 6.312865699064524e-10,
+   "max_d_over_s_prereg_u": 60.63956148346135,
+   "max_long_eps-3_over_M_long": 3.2283259742350723e-12,
+   "n_fail": 0,
+   "n_marginal": 0,
+   "producer_max_U_over_M": 1.1553854708768265e-08,
+   "sign_confirmed": true,
+   "u_prod_understated_entries_lambda_rule": 12,
+   "u_prod_understated_entries_prereg_rule": 4,
+   "understated_entries_all_eps-3_roundoff": true,
+   "verdict": "PASS"
+  },
+  "D0468": {
+   "M_mine": 4.268228779456744e-05,
+   "M_prod": 4.268228648357134e-05,
+   "U_mine_over_M_lambda_rule": 4.336034927293084e-06,
+   "U_mine_over_M_prereg_rule": 0.0008899976742485124,
+   "computed": "two lambda (lambda_c = 2, lambda_alt = 1)",
+   "entries_pass": "60/60",
+   "long_eps-3_clean": true,
+   "max_d_over_Mprod": 3.927372805993475e-07,
+   "max_d_over_s_prereg_u": 0.00800551396691603,
+   "max_long_eps-3_over_M_long": 9.64578788365589e-16,
+   "n_fail": 0,
+   "n_marginal": 0,
+   "producer_max_U_over_M": 8.434369132913757e-05,
+   "sign_confirmed": true,
+   "u_prod_understated_entries_lambda_rule": 0,
+   "u_prod_understated_entries_prereg_rule": 0,
+   "understated_entries_all_eps-3_roundoff": true,
+   "verdict": "PASS"
+  },
+  "D0548": {
+   "M_mine": 0.0014752448619816314,
+   "M_prod": 0.0014752448617895797,
+   "U_mine_over_M_lambda_rule": 5.162584131253565e-09,
+   "U_mine_over_M_prereg_rule": 2.6106107372067395e-06,
+   "computed": "two lambda (lambda_c = 2, lambda_alt = 1)",
+   "entries_pass": "60/60",
+   "long_eps-3_clean": true,
+   "max_d_over_Mprod": 4.733934508555527e-10,
+   "max_d_over_s_prereg_u": 44.54434639508864,
+   "max_long_eps-3_over_M_long": 1.6588936739317682e-12,
+   "n_fail": 0,
+   "n_marginal": 0,
+   "producer_max_U_over_M": 9.174226487850437e-09,
+   "sign_confirmed": true,
+   "u_prod_understated_entries_lambda_rule": 9,
+   "u_prod_understated_entries_prereg_rule": 4,
+   "understated_entries_all_eps-3_roundoff": true,
+   "verdict": "PASS"
+  },
+  "D0561": {
+   "M_mine": 0.0016612534980511111,
+   "M_prod": 0.001661253498870831,
+   "U_mine_over_M_lambda_rule": 8.592686518702112e-08,
+   "U_mine_over_M_prereg_rule": 8.66363643126348e-06,
+   "computed": "two lambda (lambda_c = 2, lambda_alt = 1)",
+   "entries_pass": "60/60",
+   "long_eps-3_clean": true,
+   "max_d_over_Mprod": 9.514682241029564e-10,
+   "max_d_over_s_prereg_u": 62.135204226104555,
+   "max_long_eps-3_over_M_long": 1.7925593860579627e-12,
+   "n_fail": 0,
+   "n_marginal": 0,
+   "producer_max_U_over_M": 1.2300174280067935e-08,
+   "sign_confirmed": true,
+   "u_prod_understated_entries_lambda_rule": 5,
+   "u_prod_understated_entries_prereg_rule": 4,
+   "understated_entries_all_eps-3_roundoff": true,
+   "verdict": "PASS"
+  },
+  "D0562": {
+   "M_mine": 0.0016506205774245281,
+   "M_prod": 0.0016506205768172441,
+   "U_mine_over_M_lambda_rule": 5.830487510342824e-09,
+   "U_mine_over_M_prereg_rule": 2.5931836857091783e-06,
+   "computed": "two lambda (lambda_c = 2, lambda_alt = 1)",
+   "entries_pass": "60/60",
+   "long_eps-3_clean": true,
+   "max_d_over_Mprod": 6.176530537699773e-10,
+   "max_d_over_s_prereg_u": 60.762782039109126,
+   "max_long_eps-3_over_M_long": 3.2395528019886144e-12,
+   "n_fail": 0,
+   "n_marginal": 0,
+   "producer_max_U_over_M": 1.1063003107321166e-08,
+   "sign_confirmed": true,
+   "u_prod_understated_entries_lambda_rule": 12,
+   "u_prod_understated_entries_prereg_rule": 4,
+   "understated_entries_all_eps-3_roundoff": true,
+   "verdict": "PASS"
+  }
+ },
+ "record": {
+  "content_sha256": "bf42365d94307679297f2d5c4069b700e2d0576541909abfb61bce78d1e448d2",
+  "created_utc": "2026-12-12T00:39:17Z",
+  "file_sha256": "d8bdb8f33a421e2e4c944a05fc58d89bd766cbda9e29093fac650ff1a629973b",
+  "pins_verified": true,
+  "producer_records": {
+   "set A (X4d7f8148ea)": "1084356ee2ba64b29378367ae0360be40dbeb308c08a079568ebcda8c8a895be",
+   "set B (X9e7ebc6e72)": "20d97d732193da0e19c7653928139b6c010f6856fad43681b563c0562e8728f4"
+  },
+  "schema": "wp5-withheld-18-independent/1"
+ },
+ "reviewer": "fresh-context review sub-agent with its own new evaluator; no producer code, kernel or prior-review code used",
+ "route_crosscheck_set_A_longitudinal": {
+  "D0158": {
+   "max_d_over_M": 1.013525267089051e-07,
+   "orders": {
+    "-1": {
+     "cross_route_converted": [
+      -1.3852251313589099e-05,
+      8.99738030889422e-06
+     ],
+     "d_over_M": 5.704907959906358e-10,
+     "est_cross_route_over_M": 2.7812481028751187e-07,
+     "est_ex_over_M": 8.400043151706319e-07,
+     "ex": [
+      -1.3852251314264006e-05,
+      8.997380269176523e-06
+     ]
+    },
+    "-2": {
+     "cross_route_converted": [
+      3.478286538319207e-19,
+      5.065701048765175e-15
+     ],
+     "d_over_M": 2.3561616397252972e-11,
+     "est_cross_route_over_M": 1.0105491315031973e-17,
+     "est_ex_over_M": 3.05533955937235e-17,
+     "ex": [
+      -3.375476678455102e-23,
+      6.706302823105227e-15
+     ]
+    },
+    "-3": {
+     "cross_route_converted": [
+      0.0,
+      0.0
+     ],
+     "d_over_M": 0.0,
+     "est_cross_route_over_M": 0.0,
+     "est_ex_over_M": 0.0,
+     "ex": [
+      0.0,
+      0.0
+     ]
+    },
+    "-4": {
+     "cross_route_converted": [
+      0.0,
+      0.0
+     ],
+     "d_over_M": 0.0,
+     "est_cross_route_over_M": 0.0,
+     "est_ex_over_M": 0.0,
+     "ex": [
+      0.0,
+      0.0
+     ]
+    },
+    "-5": {
+     "cross_route_converted": [
+      0.0,
+      0.0
+     ],
+     "d_over_M": 0.0,
+     "est_cross_route_over_M": 0.0,
+     "est_ex_over_M": 0.0,
+     "ex": [
+      0.0,
+      0.0
+     ]
+    },
+    "0": {
+     "cross_route_converted": [
+      4.6397278903692386e-06,
+      -6.947552545852993e-05
+     ],
+     "d_over_M": 1.013525267089051e-07,
+     "est_cross_route_over_M": 0.00023499616428678452,
+     "est_ex_over_M": 0.0002730731731532468,
+     "ex": [
+      4.639733043012163e-06,
+      -6.947552063624806e-05
+     ]
+    }
+   }
+  },
+  "D0162": {
+   "max_d_over_M": 3.6714586803904216e-06,
+   "orders": {
+    "-1": {
+     "cross_route_converted": [
+      -1.1718121647028488e-05,
+      4.7523863231731675e-06
+     ],
+     "d_over_M": 3.2582192137030634e-09,
+     "est_cross_route_over_M": 1.137555045030577e-06,
+     "est_ex_over_M": 5.106904861501139e-06,
+     "ex": [
+      -1.1718121650328371e-05,
+      4.752386425398577e-06
+     ]
+    },
+    "-2": {
+     "cross_route_converted": [
+      3.853255700309879e-19,
+      4.595257126825342e-15
+     ],
+     "d_over_M": 1.51249628885336e-10,
+     "est_cross_route_over_M": 1.7866853633832073e-17,
+     "est_ex_over_M": 3.4152972292037245e-19,
+     "ex": [
+      1.461700506275635e-16,
+      -1.503764962732832e-16
+     ]
+    },
+    "-3": {
+     "cross_route_converted": [
+      0.0,
+      0.0
+     ],
+     "d_over_M": 0.0,
+     "est_cross_route_over_M": 0.0,
+     "est_ex_over_M": 0.0,
+     "ex": [
+      0.0,
+      0.0
+     ]
+    },
+    "-4": {
+     "cross_route_converted": [
+      0.0,
+      0.0
+     ],
+     "d_over_M": 0.0,
+     "est_cross_route_over_M": 0.0,
+     "est_ex_over_M": 0.0,
+     "ex": [
+      0.0,
+      0.0
+     ]
+    },
+    "-5": {
+     "cross_route_converted": [
+      0.0,
+      0.0
+     ],
+     "d_over_M": 0.0,
+     "est_cross_route_over_M": 0.0,
+     "est_ex_over_M": 0.0,
+     "ex": [
+      0.0,
+      0.0
+     ]
+    },
+    "0": {
+     "cross_route_converted": [
+      2.9931602653031826e-05,
+      9.45988602912745e-06
+     ],
+     "d_over_M": 3.6714586803904216e-06,
+     "est_cross_route_over_M": 0.003798840514836385,
+     "est_ex_over_M": 0.005643600534430696,
+     "ex": [
+      2.9931674822129405e-05,
+      9.45979617183938e-06
+     ]
+    }
+   }
+  },
+  "D0164": {
+   "max_d_over_M": 5.0114473930349665e-08,
+   "orders": {
+    "-1": {
+     "cross_route_converted": [
+      1.0721982773021181e-05,
+      1.1626178428993264e-05
+     ],
+     "d_over_M": 2.392654194540698e-10,
+     "est_cross_route_over_M": 1.7663624232179792e-08,
+     "est_ex_over_M": 1.1919983128618055e-07,
+     "ex": [
+      1.0721982796899606e-05,
+      1.1626178519011475e-05
+     ]
+    },
+    "-2": {
+     "cross_route_converted": [
+      2.432854237434148e-19,
+      5.118394774041021e-15
+     ],
+     "d_over_M": 1.0000852890835025e-11,
+     "est_cross_route_over_M": 1.2632853152123465e-18,
+     "est_ex_over_M": 4.81597957319842e-19,
+     "ex": [
+      -3.051157798273778e-17,
+      1.2257956816095006e-15
+     ]
+    },
+    "-3": {
+     "cross_route_converted": [
+      0.0,
+      0.0
+     ],
+     "d_over_M": 0.0,
+     "est_cross_route_over_M": 0.0,
+     "est_ex_over_M": 0.0,
+     "ex": [
+      0.0,
+      0.0
+     ]
+    },
+    "-4": {
+     "cross_route_converted": [
+      0.0,
+      0.0
+     ],
+     "d_over_M": 0.0,
+     "est_cross_route_over_M": 0.0,
+     "est_ex_over_M": 0.0,
+     "ex": [
+      0.0,
+      0.0
+     ]
+    },
+    "-5": {
+     "cross_route_converted": [
+      0.0,
+      0.0
+     ],
+     "d_over_M": 0.0,
+     "est_cross_route_over_M": 0.0,
+     "est_ex_over_M": 0.0,
+     "ex": [
+      0.0,
+      0.0
+     ]
+    },
+    "0": {
+     "cross_route_converted": [
+      -0.00038546950413904284,
+      -5.403834755881942e-05
+     ],
+     "d_over_M": 5.0114473930349665e-08,
+     "est_cross_route_over_M": 4.652882011480327e-05,
+     "est_ex_over_M": 6.631104639422781e-05,
+     "ex": [
+      -0.0003854695134944115,
+      -5.403836467549692e-05
+     ]
+    }
+   }
+  }
+ },
+ "schema": "gg-wp5-withheld-10-graphs/review-comparison/1",
+ "supplementary_after_first_comparison": {
+  "comparison": {
+   "D0468|archived": {
+    "U_mine_over_M_prereg_rule": 0.0002041297081565234,
+    "entries_pass": "60/60",
+    "long_eps-3_clean": true,
+    "max_d_over_Mprod": 3.1987336938045545e-07,
+    "max_d_over_s": 0.00800551396691603,
+    "max_long_eps-3_over_M_long": 8.732632379277732e-16,
+    "sign_flipped_biting_entries": 44,
+    "u_prod_understated": 0,
+    "verdict": "PASS"
+   }
+  },
+  "longitudinal_relative_cubature_estimates": {
+   "L1p0": {
+    "eps^0": 0.00036619103504414335,
+    "eps^1": 0.00023899363583741715,
+    "eps^2": 0.00020737815293708393
+   },
+   "L2p0": {
+    "eps^0": 5.287314906220432e-05,
+    "eps^1": 3.9686659477053633e-05,
+    "eps^2": 3.901665923462901e-05
+   }
+  },
+  "status": "made AFTER the first target comparison: disclosed deviation, informational only, does not change any release decision",
+  "what": "D0468 host longitudinal piece rerun with maxeval 1.2e6 per integral (4x) at lambda 2 and 1; metric unchanged."
+ },
+ "verdict": {
+  "overall": "PARTIAL-CONFIRM",
+  "release_table_counts": {
+   "release": 0,
+   "release-with-label": 10,
+   "withhold": 8
+  },
+  "set_A_target_met": true,
+  "set_B_target_met": false,
+  "summary_verbatim": "Set A: all 9 graphs independently confirmed (every entry PASS on 4 charts x 3 parts x eps^-4..eps^0, signs confirmed, longitudinal eps^-3 = 0 to round-off, my U/M <= 1.4e-05 under the preregistered rule) -> release-with-label. Set B: D0468 release-with-label (reduced precision); D0357, D0841 withhold on my precision (all entries PASS); D0459/D0496 host graphs withhold (producer-flagged). Counts: release 0, release-with-label 10, withhold 8."
+ }
+}

@@ -1,0 +1,388 @@
+{
+ "binding_table": {
+  "content_sha256": "bf42365d94307679297f2d5c4069b700e2d0576541909abfb61bce78d1e448d2",
+  "field": "release_table.rows (18 rows: release 0, release-with-label 10, withhold 8)",
+  "file_sha256": "d8bdb8f33a421e2e4c944a05fc58d89bd766cbda9e29093fac650ff1a629973b",
+  "record": "independent review of the 18 withheld archived WP5 graphs",
+  "rule": "preregistered release_table_rule"
+ },
+ "counts": {
+  "release": 0,
+  "release-with-label": 10,
+  "released_by_cell": {
+   "gg-two_loop_born-0": 6,
+   "gg-two_loop_born-1": 4
+  },
+  "released_by_set": {
+   "A": 9,
+   "B": 1
+  },
+  "withhold": 8
+ },
+ "event": "archived = sqrt(s) = 500 GeV, m_t = 173.3 GeV; no 1 TeV (authors1tev) graph-event is released",
+ "keying": "every row is keyed by stable_id|cell (stable_id = the dashboard graph_id); graph names are display names only",
+ "redaction": "binding labels are shipped verbatim (the redaction rule found nothing to replace in them); withheld rows carry the reason category only, without any number",
+ "release_wide_labels": [
+  "review deviation (independent review, verbatim): Deviation (disclosed in advance of target comparison): lambda_c = 2, lambda_alt = 1 chosen on the anchors after the planned default (0.5/0.25) proved unconverged on the third-order longitudinal anchor piece (lambda = 0.25 cubature estimate 26% at eps^0). The lambda-difference-only u rule ('lambda') was added to the assembler as a second reported rule; all release decisions use the preregistered rule.",
+  "review negative controls (independent review, verbatim): NC2 (ghost/gluon colour swap) does not bite on light-quark-bubble graphs by construction (the swap does not touch them); it bites on every ghost and gluon graph. NC3 (wrong host) for family B uses the 2-host cycle {D0487, D0468}.",
+  "set B target (independent review): Set B target (max U/M <= 1e-4) NOT met; D0468 is released with the reduced-precision label (1e-4 < reviewer U/M < 1e-3 under the preregistered u rule); the other Set B graphs stay withheld",
+  "mu=mt transport audit (release steward): every released mu=mt entry (archived, m_t = 173.3 GeV) was compared with the exact (m_t^2)^(2 eps) transport (times exp(2 gamma_E eps) for exp) of the producer's mu2=1 raw chart; the largest deviation is 7e-08 of the chart part's largest coefficient (D0468 mu=mt|exp longitudinal, eps^0) and 1e-09 M; the producer u covers the deviation at every entry of eps^-2..eps^0; at eps^-4 and eps^-3 (coefficients zero up to double-precision rounding) the deviation exceeds the producer u in 24 of 300 mu=mt entries (by up to 2x, at most 1e-15 M): those entries carry allowance_supported = max(u_producer, transport deviation) (fixtures/mu-mt-transport-audit.json.gz); central values unchanged"
+ ],
+ "released": [
+  {
+   "bubble": "light-quark loop",
+   "cell": "gg-two_loop_born-1",
+   "decision": "release-with-label",
+   "event": "archived",
+   "event_label": "archived (500 GeV)",
+   "family": "X4d7f8148ea",
+   "graph": "D0158",
+   "host": "D0158",
+   "key": "e4095d531a9803611b694e375fd0875a|gg-two_loop_born-1",
+   "labels_binding_verbatim": [
+    "metric two-route, longitudinal single-route (route A) (independently confirmed by this review)",
+    "u-audit note: the preregistered understatement test fires only on structurally-zero longitudinal eps^-3 entries where both values are double-precision round-off (|Delta| <= 4e-14 M); no understatement at any non-zero coefficient"
+   ],
+   "labels_steward": [
+    "archived only (release steward): the 500 GeV (archived) graph-event is released; the 1 TeV (authors1tev) event is withheld (the binding release table covers the archived event only)",
+    "mu=mt transport [archived]: max deviation from the exact transport 8.3e-12 of the chart part's largest coefficient; producer u covers the deviation at every order"
+   ],
+   "producer_status_head": "ok",
+   "reasons_binding_verbatim": [
+    "all entries PASS, sign confirmed, eps^-3 clean, anchor gate passed, producer status ok"
+   ],
+   "set": "A",
+   "stable_id": "e4095d531a9803611b694e375fd0875a",
+   "transport_label": "mu=mt transport [archived]: max deviation from the exact transport 8.3e-12 of the chart part's largest coefficient; producer u covers the deviation at every order"
+  },
+  {
+   "bubble": "ghost loop",
+   "cell": "gg-two_loop_born-0",
+   "decision": "release-with-label",
+   "event": "archived",
+   "event_label": "archived (500 GeV)",
+   "family": "X4d7f8148ea",
+   "graph": "D0266",
+   "host": "D0158",
+   "key": "30d0ad5cf303c1ef18297703d1af4a24|gg-two_loop_born-0",
+   "labels_binding_verbatim": [
+    "metric two-route, longitudinal single-route (route A) (independently confirmed by this review)",
+    "u-audit note: the preregistered understatement test fires only on structurally-zero longitudinal eps^-3 entries where both values are double-precision round-off (|Delta| <= 4e-14 M); no understatement at any non-zero coefficient"
+   ],
+   "labels_steward": [
+    "archived only (release steward): the 500 GeV (archived) graph-event is released; the 1 TeV (authors1tev) event is withheld (the binding release table covers the archived event only)",
+    "mu=mt transport [archived]: max deviation from the exact transport 8e-12 of the chart part's largest coefficient; producer u covers the deviation at every order"
+   ],
+   "producer_status_head": "ok",
+   "reasons_binding_verbatim": [
+    "all entries PASS, sign confirmed, eps^-3 clean, anchor gate passed, producer status ok"
+   ],
+   "set": "A",
+   "stable_id": "30d0ad5cf303c1ef18297703d1af4a24",
+   "transport_label": "mu=mt transport [archived]: max deviation from the exact transport 8e-12 of the chart part's largest coefficient; producer u covers the deviation at every order"
+  },
+  {
+   "bubble": "gluon loop",
+   "cell": "gg-two_loop_born-0",
+   "decision": "release-with-label",
+   "event": "archived",
+   "event_label": "archived (500 GeV)",
+   "family": "X4d7f8148ea",
+   "graph": "D0548",
+   "host": "D0158",
+   "key": "312785467c6b98db5fbd7de294544214|gg-two_loop_born-0",
+   "labels_binding_verbatim": [
+    "metric two-route, longitudinal single-route (route A) (independently confirmed by this review)",
+    "u-audit note: the preregistered understatement test fires only on structurally-zero longitudinal eps^-3 entries where both values are double-precision round-off (|Delta| <= 4e-14 M); no understatement at any non-zero coefficient"
+   ],
+   "labels_steward": [
+    "archived only (release steward): the 500 GeV (archived) graph-event is released; the 1 TeV (authors1tev) event is withheld (the binding release table covers the archived event only)",
+    "mu=mt transport [archived]: max deviation from the exact transport 8.6e-12 of the chart part's largest coefficient; producer u covers the deviation at every order"
+   ],
+   "producer_status_head": "ok",
+   "reasons_binding_verbatim": [
+    "all entries PASS, sign confirmed, eps^-3 clean, anchor gate passed, producer status ok"
+   ],
+   "set": "A",
+   "stable_id": "312785467c6b98db5fbd7de294544214",
+   "transport_label": "mu=mt transport [archived]: max deviation from the exact transport 8.6e-12 of the chart part's largest coefficient; producer u covers the deviation at every order"
+  },
+  {
+   "bubble": "light-quark loop",
+   "cell": "gg-two_loop_born-1",
+   "decision": "release-with-label",
+   "event": "archived",
+   "event_label": "archived (500 GeV)",
+   "family": "X4d7f8148ea",
+   "graph": "D0162",
+   "host": "D0162",
+   "key": "bdbf8972446b7a2b3d0d7e9a8cc75b28|gg-two_loop_born-1",
+   "labels_binding_verbatim": [
+    "metric two-route, longitudinal single-route (route A) (independently confirmed by this review)",
+    "u-audit note: the preregistered understatement test fires only on structurally-zero longitudinal eps^-3 entries where both values are double-precision round-off (|Delta| <= 4e-14 M); no understatement at any non-zero coefficient"
+   ],
+   "labels_steward": [
+    "archived only (release steward): the 500 GeV (archived) graph-event is released; the 1 TeV (authors1tev) event is withheld (the binding release table covers the archived event only)",
+    "mu=mt transport [archived]: max deviation from the exact transport 8.2e-12 of the chart part's largest coefficient; producer u covers the deviation at every order"
+   ],
+   "producer_status_head": "ok",
+   "reasons_binding_verbatim": [
+    "all entries PASS, sign confirmed, eps^-3 clean, anchor gate passed, producer status ok"
+   ],
+   "set": "A",
+   "stable_id": "bdbf8972446b7a2b3d0d7e9a8cc75b28",
+   "transport_label": "mu=mt transport [archived]: max deviation from the exact transport 8.2e-12 of the chart part's largest coefficient; producer u covers the deviation at every order"
+  },
+  {
+   "bubble": "ghost loop",
+   "cell": "gg-two_loop_born-0",
+   "decision": "release-with-label",
+   "event": "archived",
+   "event_label": "archived (500 GeV)",
+   "family": "X4d7f8148ea",
+   "graph": "D0271",
+   "host": "D0162",
+   "key": "06102cc44451e151d078a628278fd44e|gg-two_loop_born-0",
+   "labels_binding_verbatim": [
+    "metric two-route, longitudinal single-route (route A) (independently confirmed by this review)",
+    "u-audit note: the preregistered understatement test fires only on structurally-zero longitudinal eps^-3 entries where both values are double-precision round-off (|Delta| <= 4e-14 M); no understatement at any non-zero coefficient"
+   ],
+   "labels_steward": [
+    "archived only (release steward): the 500 GeV (archived) graph-event is released; the 1 TeV (authors1tev) event is withheld (the binding release table covers the archived event only)",
+    "mu=mt transport [archived]: max deviation from the exact transport 8.2e-12 of the chart part's largest coefficient; producer u covers the deviation at every order"
+   ],
+   "producer_status_head": "ok",
+   "reasons_binding_verbatim": [
+    "all entries PASS, sign confirmed, eps^-3 clean, anchor gate passed, producer status ok"
+   ],
+   "set": "A",
+   "stable_id": "06102cc44451e151d078a628278fd44e",
+   "transport_label": "mu=mt transport [archived]: max deviation from the exact transport 8.2e-12 of the chart part's largest coefficient; producer u covers the deviation at every order"
+  },
+  {
+   "bubble": "gluon loop",
+   "cell": "gg-two_loop_born-0",
+   "decision": "release-with-label",
+   "event": "archived",
+   "event_label": "archived (500 GeV)",
+   "family": "X4d7f8148ea",
+   "graph": "D0561",
+   "host": "D0162",
+   "key": "e7056cb68f086a4d5d9a65c4faba1cae|gg-two_loop_born-0",
+   "labels_binding_verbatim": [
+    "metric two-route, longitudinal single-route (route A) (independently confirmed by this review)",
+    "u-audit note: the preregistered understatement test fires only on structurally-zero longitudinal eps^-3 entries where both values are double-precision round-off (|Delta| <= 4e-14 M); no understatement at any non-zero coefficient"
+   ],
+   "labels_steward": [
+    "archived only (release steward): the 500 GeV (archived) graph-event is released; the 1 TeV (authors1tev) event is withheld (the binding release table covers the archived event only)",
+    "mu=mt transport [archived]: max deviation from the exact transport 8.6e-12 of the chart part's largest coefficient; producer u covers the deviation at every order"
+   ],
+   "producer_status_head": "ok",
+   "reasons_binding_verbatim": [
+    "all entries PASS, sign confirmed, eps^-3 clean, anchor gate passed, producer status ok"
+   ],
+   "set": "A",
+   "stable_id": "e7056cb68f086a4d5d9a65c4faba1cae",
+   "transport_label": "mu=mt transport [archived]: max deviation from the exact transport 8.6e-12 of the chart part's largest coefficient; producer u covers the deviation at every order"
+  },
+  {
+   "bubble": "light-quark loop",
+   "cell": "gg-two_loop_born-1",
+   "decision": "release-with-label",
+   "event": "archived",
+   "event_label": "archived (500 GeV)",
+   "family": "X4d7f8148ea",
+   "graph": "D0164",
+   "host": "D0164",
+   "key": "d623400919fa96f1b270dd95f31cbb12|gg-two_loop_born-1",
+   "labels_binding_verbatim": [
+    "metric two-route, longitudinal single-route (route A) (independently confirmed by this review)",
+    "u-audit note: the preregistered understatement test fires only on structurally-zero longitudinal eps^-3 entries where both values are double-precision round-off (|Delta| <= 4e-14 M); no understatement at any non-zero coefficient"
+   ],
+   "labels_steward": [
+    "archived only (release steward): the 500 GeV (archived) graph-event is released; the 1 TeV (authors1tev) event is withheld (the binding release table covers the archived event only)",
+    "mu=mt transport [archived]: max deviation from the exact transport 6.9e-12 of the chart part's largest coefficient; 8 eps^-4/eps^-3 entries carry allowance_supported > u_producer"
+   ],
+   "producer_status_head": "ok",
+   "reasons_binding_verbatim": [
+    "all entries PASS, sign confirmed, eps^-3 clean, anchor gate passed, producer status ok"
+   ],
+   "set": "A",
+   "stable_id": "d623400919fa96f1b270dd95f31cbb12",
+   "transport_label": "mu=mt transport [archived]: max deviation from the exact transport 6.9e-12 of the chart part's largest coefficient; 8 eps^-4/eps^-3 entries carry allowance_supported > u_producer"
+  },
+  {
+   "bubble": "ghost loop",
+   "cell": "gg-two_loop_born-0",
+   "decision": "release-with-label",
+   "event": "archived",
+   "event_label": "archived (500 GeV)",
+   "family": "X4d7f8148ea",
+   "graph": "D0272",
+   "host": "D0164",
+   "key": "6e56be5bf861a3672b220246ffd09d6c|gg-two_loop_born-0",
+   "labels_binding_verbatim": [
+    "metric two-route, longitudinal single-route (route A) (independently confirmed by this review)",
+    "u-audit note: the preregistered understatement test fires only on structurally-zero longitudinal eps^-3 entries where both values are double-precision round-off (|Delta| <= 4e-14 M); no understatement at any non-zero coefficient"
+   ],
+   "labels_steward": [
+    "archived only (release steward): the 500 GeV (archived) graph-event is released; the 1 TeV (authors1tev) event is withheld (the binding release table covers the archived event only)",
+    "mu=mt transport [archived]: max deviation from the exact transport 7.1e-12 of the chart part's largest coefficient; 8 eps^-4/eps^-3 entries carry allowance_supported > u_producer"
+   ],
+   "producer_status_head": "ok",
+   "reasons_binding_verbatim": [
+    "all entries PASS, sign confirmed, eps^-3 clean, anchor gate passed, producer status ok"
+   ],
+   "set": "A",
+   "stable_id": "6e56be5bf861a3672b220246ffd09d6c",
+   "transport_label": "mu=mt transport [archived]: max deviation from the exact transport 7.1e-12 of the chart part's largest coefficient; 8 eps^-4/eps^-3 entries carry allowance_supported > u_producer"
+  },
+  {
+   "bubble": "gluon loop",
+   "cell": "gg-two_loop_born-0",
+   "decision": "release-with-label",
+   "event": "archived",
+   "event_label": "archived (500 GeV)",
+   "family": "X4d7f8148ea",
+   "graph": "D0562",
+   "host": "D0164",
+   "key": "d2ae05045e8edc833aded7a6db9d915c|gg-two_loop_born-0",
+   "labels_binding_verbatim": [
+    "metric two-route, longitudinal single-route (route A) (independently confirmed by this review)",
+    "u-audit note: the preregistered understatement test fires only on structurally-zero longitudinal eps^-3 entries where both values are double-precision round-off (|Delta| <= 4e-14 M); no understatement at any non-zero coefficient"
+   ],
+   "labels_steward": [
+    "archived only (release steward): the 500 GeV (archived) graph-event is released; the 1 TeV (authors1tev) event is withheld (the binding release table covers the archived event only)",
+    "mu=mt transport [archived]: max deviation from the exact transport 7.2e-12 of the chart part's largest coefficient; 8 eps^-4/eps^-3 entries carry allowance_supported > u_producer"
+   ],
+   "producer_status_head": "ok",
+   "reasons_binding_verbatim": [
+    "all entries PASS, sign confirmed, eps^-3 clean, anchor gate passed, producer status ok"
+   ],
+   "set": "A",
+   "stable_id": "d2ae05045e8edc833aded7a6db9d915c",
+   "transport_label": "mu=mt transport [archived]: max deviation from the exact transport 7.2e-12 of the chart part's largest coefficient; 8 eps^-4/eps^-3 entries carry allowance_supported > u_producer"
+  },
+  {
+   "bubble": "light-quark loop",
+   "cell": "gg-two_loop_born-1",
+   "decision": "release-with-label",
+   "event": "archived",
+   "event_label": "archived (500 GeV)",
+   "family": "X9e7ebc6e72",
+   "graph": "D0468",
+   "host": "D0468",
+   "key": "2249c739942f42c0b2153f77e36b6a59|gg-two_loop_born-1",
+   "labels_binding_verbatim": [
+    "metric two-route, longitudinal single-route (route A) (independently confirmed by this review)",
+    "producer label (verbatim): ok, labelled near-cancellation: archived|mu=mt|exp graph: mu=mt eps^0 relative uncertainty 0.0041 is large only because of the near-cancellation (|c0|/M = 0.021, U/M = 8.4e-05); archived|mu=mt|exp longitudinal: mu=mt eps^0 relative uncertainty 0.0052 is large only because of the near-cancellation (|c0|/M = 0.014, U/M = 7.4e-05); archived|mu=mt|exp metric: mu=mt eps^0 relative uncertainty 0.0012 is large only because of the near-cancellation (|c0|/M = 0.0088, U/M = 1.1e-05); archived|mu=mt|raw graph: mu=mt eps^0 relative uncertainty 0.0051 is large only because of the near-cancellation (|c0|/M = 0.016, U/M = 8.2e-05); archived|mu=mt|raw longitudinal: mu=mt eps^0 relative uncertainty 0.005 is large only because of the near-cancellation (|c0|/M = 0.014, U/M = 7.2e-05); archived|mu=mt|raw metric: mu=mt eps^0 relative uncertainty 0.0013 is large only because of the near-cancellation (|c0|/M = 0.0081, U/M = 1e-05)",
+    "reduced precision: independent confirmation with my U/M = 0.00089 (1e-4 < U/M < 1e-3, preregistered u rule)"
+   ],
+   "labels_steward": [
+    "archived only (release steward): the 500 GeV (archived) graph-event is released; the 1 TeV (authors1tev) event is withheld (the binding release table covers the archived event only)",
+    "mu=mt transport [archived]: max deviation from the exact transport 7e-08 of the chart part's largest coefficient; producer u covers the deviation at every order",
+    "numerator independence not claimed for D0468 (release steward, from the review's evaluator record): the review integrated the producer-exported one-loop host numerators for Set B (evaluator, verbatim: 'Set A: prior-review v10 numerator fits (primary), producer export numerators (cross-check, see route_crosscheck). Set B and the third-order anchor: producer export numerators.'); a bug common to the export numerator and the producer's route A would not be detected (the producer's pySecDec route B checks the metric part with the same inputs). The assembly host -> graph (self-energy coefficients, G(eps), charts) is the reviewer's own.",
+    "host partners withheld (release steward): the ghost-loop and gluon-loop graphs of host D0468 (D0357 and D0841, gg-two_loop_born-0) stay withheld (reviewer U/M under the preregistered u rule >= 1e-3); no value of theirs ships and the bubble relation is checked in this package only on the three complete Set A hosts",
+    "supplementary run (independent review, made after the first target comparison; informational only, does not change any release decision): with 4x maxeval on the D0468-host longitudinal piece the reviewer's preregistered-rule U/M for D0468 is 0.0002, still above the Set B target 1e-4"
+   ],
+   "producer_status_head": "ok, labelled near-cancellation",
+   "reasons_binding_verbatim": [
+    "all entries PASS, sign confirmed, eps^-3 clean, anchor gate passed, producer status ok"
+   ],
+   "set": "B",
+   "stable_id": "2249c739942f42c0b2153f77e36b6a59",
+   "transport_label": "mu=mt transport [archived]: max deviation from the exact transport 7e-08 of the chart part's largest coefficient; producer u covers the deviation at every order"
+  }
+ ],
+ "schema": "gg-wp5-withheld-10-graphs/release-table/1",
+ "withheld": [
+  {
+   "bubble": "light-quark loop",
+   "cell": "gg-two_loop_born-1",
+   "decision": "withhold",
+   "graph": "D0459",
+   "host": "D0459",
+   "key": "27701b923d8c374eed939f2666ed4917|gg-two_loop_born-1",
+   "reason": "producer status flagged (binding rule of the prior review and of the preregistration); audit values only, not shipped",
+   "set": "B",
+   "stable_id": "27701b923d8c374eed939f2666ed4917"
+  },
+  {
+   "bubble": "ghost loop",
+   "cell": "gg-two_loop_born-0",
+   "decision": "withhold",
+   "graph": "D0349",
+   "host": "D0459",
+   "key": "7784963c3ac08410c74a2f4ad6696401|gg-two_loop_born-0",
+   "reason": "producer status flagged (binding rule of the prior review and of the preregistration); audit values only, not shipped",
+   "set": "B",
+   "stable_id": "7784963c3ac08410c74a2f4ad6696401"
+  },
+  {
+   "bubble": "gluon loop",
+   "cell": "gg-two_loop_born-0",
+   "decision": "withhold",
+   "graph": "D0827",
+   "host": "D0459",
+   "key": "8bb950a1ee950dde5ad4e5f1ffd5082f|gg-two_loop_born-0",
+   "reason": "producer status flagged (binding rule of the prior review and of the preregistration); audit values only, not shipped",
+   "set": "B",
+   "stable_id": "8bb950a1ee950dde5ad4e5f1ffd5082f"
+  },
+  {
+   "bubble": "ghost loop",
+   "cell": "gg-two_loop_born-0",
+   "decision": "withhold",
+   "graph": "D0357",
+   "host": "D0468",
+   "key": "687b403d2acf3eaaaa5a8b3b68492e03|gg-two_loop_born-0",
+   "reason": "reviewer U/M under the preregistered u rule >= 1e-3: not confirmed at the required precision (all entries PASS); not shipped",
+   "set": "B",
+   "stable_id": "687b403d2acf3eaaaa5a8b3b68492e03"
+  },
+  {
+   "bubble": "gluon loop",
+   "cell": "gg-two_loop_born-0",
+   "decision": "withhold",
+   "graph": "D0841",
+   "host": "D0468",
+   "key": "1824cc50f9200710dd0f3368164d1cd1|gg-two_loop_born-0",
+   "reason": "reviewer U/M under the preregistered u rule >= 1e-3: not confirmed at the required precision (all entries PASS); not shipped",
+   "set": "B",
+   "stable_id": "1824cc50f9200710dd0f3368164d1cd1"
+  },
+  {
+   "bubble": "light-quark loop",
+   "cell": "gg-two_loop_born-1",
+   "decision": "withhold",
+   "graph": "D0496",
+   "host": "D0496",
+   "key": "ed126a8880eef24a6a41ab2afc4974db|gg-two_loop_born-1",
+   "reason": "producer status flagged (binding rule of the prior review and of the preregistration); audit values only, not shipped",
+   "set": "B",
+   "stable_id": "ed126a8880eef24a6a41ab2afc4974db"
+  },
+  {
+   "bubble": "ghost loop",
+   "cell": "gg-two_loop_born-0",
+   "decision": "withhold",
+   "graph": "D0385",
+   "host": "D0496",
+   "key": "19a040876f7f40d8d0f69f7982ed456d|gg-two_loop_born-0",
+   "reason": "producer status flagged (binding rule of the prior review and of the preregistration); audit values only, not shipped",
+   "set": "B",
+   "stable_id": "19a040876f7f40d8d0f69f7982ed456d"
+  },
+  {
+   "bubble": "gluon loop",
+   "cell": "gg-two_loop_born-0",
+   "decision": "withhold",
+   "graph": "D0883",
+   "host": "D0496",
+   "key": "253e9732ae57e35e3b03e64e2c4f4e03|gg-two_loop_born-0",
+   "reason": "producer status flagged (binding rule of the prior review and of the preregistration); audit values only, not shipped",
+   "set": "B",
+   "stable_id": "253e9732ae57e35e3b03e64e2c4f4e03"
+  }
+ ]
+}

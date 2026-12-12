@@ -1,0 +1,663 @@
+{
+ "all_checks_pass": true,
+ "all_controls_fail_as_required": true,
+ "checks": {
+  "bubble_relation": {
+   "compared": 48,
+   "measured": {
+    "at": [
+     "D0548",
+     "mu=mt|exp",
+     "metric"
+    ],
+    "coefficients": "(C_A/T_F) c_X/c with c = -2(D-2)/(D-1); gluon c_g = (6D-5)/(4(D-1)), c_L = (7D-6)/(4(D-1)); ghost c_g = 1/(4(D-1)), c_L = -(D-2)/(4(D-1))",
+    "failures": [],
+    "host_groups": {
+     "D0158": [
+      "D0158",
+      "D0266",
+      "D0548"
+     ],
+     "D0162": [
+      "D0162",
+      "D0271",
+      "D0561"
+     ],
+     "D0164": [
+      "D0164",
+      "D0272",
+      "D0562"
+     ]
+    },
+    "not_checked": "host D0468 (its ghost-loop and gluon-loop partners are withheld)",
+    "tolerance": 1e-11,
+    "worst": 3.408146900842668e-14
+   },
+   "pass": true
+  },
+  "catalogue": {
+   "compared": 21,
+   "measured": {
+    "by_cell": {
+     "gg-two_loop_born-0": 6,
+     "gg-two_loop_born-1": 4
+    },
+    "by_family_after": {
+     "gg-two_loop_born-0|planar-two-loop-boxes": "129 / 558",
+     "gg-two_loop_born-1|light-dressed-gluon-with-top-line-nonabelian": "70 / 86"
+    },
+    "complete_after": "2038 / 4482",
+    "failures": [],
+    "moves": 10,
+    "rule": "every path a file of this package, unique ids, revision unset; 10 moves (4 + 6) not_started -> complete (release with label); 2,010 at the snapshot + 18 pending (WP3 stage 2) + 10 = 2,038 of 4,482",
+    "sources": 8
+   },
+   "pass": true
+  },
+  "central_values": {
+   "compared": 10,
+   "measured": {
+    "entries": 10,
+    "failures": [],
+    "rule": "sha256 of each shipped entry (central_run excluded: its directory name is redacted) equals the steward's digest of the pinned record's entry"
+   },
+   "pass": true
+  },
+  "chart_transport": {
+   "compared": 90,
+   "measured": {
+    "at": [
+     "D0468",
+     "archived|mu=mt|exp|longitudinal"
+    ],
+    "failures": [],
+    "m_t_GeV": 173.3,
+    "mu2=1_exp_worst_over_chart_part_max": 1.965918868699899e-13,
+    "mu_mt_worst_over_chart_part_max": 6.982779865554642e-08,
+    "tolerance_exp": 1e-11,
+    "tolerance_mu_mt": 1e-06
+   },
+   "pass": true
+  },
+  "identity": {
+   "compared": 22,
+   "measured": {
+    "display_name_clashes": [
+     "D0158",
+     "D0162",
+     "D0164",
+     "D0468"
+    ],
+    "failures": [],
+    "graphs": 18,
+    "rule": "key = stable_id|cell; cell from the bubble (light-quark loop -> gg-two_loop_born-1, ghost and gluon loop -> gg-two_loop_born-0); dashboard rows not_started at the snapshot; same display name in the other cell = another graph"
+   },
+   "pass": true
+  },
+  "manifest": {
+   "compared": 10,
+   "measured": {
+    "failures": [],
+    "files": 10,
+    "rule": "every shipped file except MANIFEST.sha256 and results.json (checked by regeneration) is listed with its sha256"
+   },
+   "pass": true
+  },
+  "mu_mt_allowance": {
+   "compared": 302,
+   "measured": {
+    "at": [
+     "D0468",
+     "mu=mt|exp",
+     "longitudinal",
+     0
+    ],
+    "failures": [],
+    "max_deviation_over_M": 9.9826097934254e-10,
+    "max_deviation_over_chart_part_max": 6.982779865554642e-08,
+    "max_raise_ratio": 1.9526723076998884,
+    "mu_mt_entries": 300,
+    "raised": 24,
+    "rule": "allowance_supported = max(u_producer, |exact transport - value|) per mu=mt entry"
+   },
+   "pass": true
+  },
+  "privacy": {
+   "compared": 11,
+   "measured": {
+    "failures": [],
+    "files": 11,
+    "files_with_private_strings": {},
+    "rule": "every file (decompressed .gz included): sha256-matched words (user, machine, cluster and scheduler words, run labels, batch identifiers, excluded record digests), sha256-matched private path roots, the at-sign and home-relative paths (sha256-matched characters), no doubled-letter label other than the physics 'gg', no batch-identifier-like number"
+   },
+   "pass": true
+  },
+  "producer_status": {
+   "compared": 70,
+   "measured": {
+    "failures": [],
+    "near_cancellation_labels": 6,
+    "rule": "status recomputed from the values (status bound, pole bound, pySecDec agreement, sign control, mu=mt near-cancellation labels)"
+   },
+   "pass": true
+  },
+  "provenance": {
+   "compared": 9,
+   "measured": {
+    "failures": [],
+    "pinned_inputs": 3,
+    "rule": "inputs by sha256 only; the review's canonical content sha256; the review pins both producer records; per-entry digests pinned"
+   },
+   "pass": true
+  },
+  "readme": {
+   "compared": 69,
+   "measured": {
+    "failures": [],
+    "rule": "README.md names every stable id, display name, binding label (verbatim) and required statement"
+   },
+   "pass": true
+  },
+  "release_labels": {
+   "compared": 42,
+   "measured": {
+    "binding_labels": 21,
+    "failures": [],
+    "rows": 10,
+    "rule": "binding labels verbatim (sha256 pinned); D0468 near-cancellation = producer status; reduced precision = review U/M; steward labels recomputed; release-wide labels pinned"
+   },
+   "pass": true
+  },
+  "review_rows": {
+   "compared": 58,
+   "measured": {
+    "failures": [],
+    "graphs": 10,
+    "largest_reviewer_U_over_M_set_A": 1.394325495844977e-05,
+    "reviewer_U_over_M_D0468": 0.0008899976742485124,
+    "rule": "PASS 60/60, sign confirmed, longitudinal eps^-3 clean; reviewer U/M (Set A <= 1.4e-5, D0468 in (1e-4, 1e-3)); NC1/NC3/NC4 bite on all 10, NC2 on the 6 n_l^0 graphs only; anchors PASS"
+   },
+   "pass": true
+  },
+  "selection": {
+   "compared": 18,
+   "measured": {
+    "event": "archived",
+    "failures": [],
+    "released": 10,
+    "released_by_cell": {
+     "gg-two_loop_born-0": 6,
+     "gg-two_loop_born-1": 4
+    },
+    "released_by_set": {
+     "A": 9,
+     "B": 1
+    },
+    "rule": "10 released keys (4 gg-two_loop_born-1, 6 gg-two_loop_born-0; Set A 9, Set B 1), archived only, 8 withheld keys, equal in every fixture",
+    "withheld": 8
+   },
+   "pass": true
+  },
+  "structure": {
+   "compared": 120,
+   "measured": {
+    "failures": [],
+    "largest_max_U_over_M": 8.434369132913757e-05,
+    "rule": "4 charts x 3 parts x eps^-4..eps^0 finite; U_abs, U_over_M, M, max_U_over_M consistent; max U/M <= 1e-3",
+    "tolerance": 1e-13,
+    "worst_graph_minus_parts_over_M": 6.336539648070163e-16
+   },
+   "pass": true
+  },
+  "withheld": {
+   "compared": 3701,
+   "measured": {
+    "digest_hits": [],
+    "failures": [],
+    "numbers_scanned": 3693,
+    "rule": "withheld rows carry only identity, decision and the pinned reason category (no number); no number of any file (decompressed) equals a withheld number (salted sha256 digests)",
+    "withheld_digests": 5471,
+    "withheld_graphs": 8
+   },
+   "pass": true
+  }
+ },
+ "counts": {
+  "checks": 16,
+  "checks_passed": 16,
+  "controls_as_required": 30,
+  "negative_controls": 30
+ },
+ "negative_controls": {
+  "alter_one_u": {
+   "expected": [
+    "central_values"
+   ],
+   "failed_checks": [
+    "central_values"
+   ],
+   "pass": true
+  },
+  "alter_one_value": {
+   "expected": [
+    "bubble_relation",
+    "central_values",
+    "chart_transport",
+    "structure"
+   ],
+   "failed_checks": [
+    "bubble_relation",
+    "central_values",
+    "chart_transport",
+    "structure"
+   ],
+   "pass": true
+  },
+  "directory_in_catalogue": {
+   "expected": [
+    "catalogue"
+   ],
+   "failed_checks": [
+    "catalogue"
+   ],
+   "pass": true
+  },
+  "drop_archived_only_label": {
+   "expected": [
+    "release_labels"
+   ],
+   "failed_checks": [
+    "release_labels"
+   ],
+   "pass": true
+  },
+  "drop_display_name_clash": {
+   "expected": [
+    "identity"
+   ],
+   "failed_checks": [
+    "identity"
+   ],
+   "pass": true
+  },
+  "drop_near_cancellation_label": {
+   "expected": [
+    "release_labels"
+   ],
+   "failed_checks": [
+    "release_labels"
+   ],
+   "pass": true
+  },
+  "drop_numerator_disclosure": {
+   "expected": [
+    "release_labels"
+   ],
+   "failed_checks": [
+    "release_labels"
+   ],
+   "pass": true
+  },
+  "drop_one_raised_entry": {
+   "expected": [
+    "mu_mt_allowance"
+   ],
+   "failed_checks": [
+    "mu_mt_allowance"
+   ],
+   "pass": true
+  },
+  "drop_reduced_precision_label": {
+   "expected": [
+    "release_labels"
+   ],
+   "failed_checks": [
+    "release_labels"
+   ],
+   "pass": true
+  },
+  "leak_a_1tev_chart": {
+   "expected": [
+    "central_values",
+    "selection",
+    "structure",
+    "withheld"
+   ],
+   "failed_checks": [
+    "central_values",
+    "selection",
+    "structure",
+    "withheld"
+   ],
+   "pass": true
+  },
+  "lower_one_allowance": {
+   "expected": [
+    "mu_mt_allowance"
+   ],
+   "failed_checks": [
+    "mu_mt_allowance"
+   ],
+   "pass": true
+  },
+  "manifest_tamper": {
+   "expected": [
+    "manifest"
+   ],
+   "failed_checks": [
+    "manifest"
+   ],
+   "pass": true
+  },
+  "nc2_bites_on_light_quark_graph": {
+   "expected": [
+    "review_rows"
+   ],
+   "failed_checks": [
+    "review_rows"
+   ],
+   "pass": true
+  },
+  "number_in_a_withheld_row": {
+   "expected": [
+    "withheld"
+   ],
+   "failed_checks": [
+    "withheld"
+   ],
+   "pass": true
+  },
+  "privacy_at_sign": {
+   "expected": [
+    "manifest",
+    "privacy"
+   ],
+   "failed_checks": [
+    "manifest",
+    "privacy"
+   ],
+   "pass": true
+  },
+  "privacy_batch_number_shape": {
+   "expected": [
+    "manifest",
+    "privacy"
+   ],
+   "failed_checks": [
+    "manifest",
+    "privacy"
+   ],
+   "pass": true
+  },
+  "privacy_doubled_letter_label": {
+   "expected": [
+    "manifest",
+    "privacy"
+   ],
+   "failed_checks": [
+    "manifest",
+    "privacy"
+   ],
+   "pass": true
+  },
+  "privacy_home_relative_path": {
+   "expected": [
+    "manifest",
+    "privacy"
+   ],
+   "failed_checks": [
+    "manifest",
+    "privacy"
+   ],
+   "pass": true
+  },
+  "privacy_path_root": {
+   "expected": [
+    "manifest",
+    "privacy"
+   ],
+   "failed_checks": [
+    "manifest",
+    "privacy"
+   ],
+   "pass": true
+  },
+  "privacy_word_inside_gzip": {
+   "expected": [
+    "manifest",
+    "privacy"
+   ],
+   "failed_checks": [
+    "manifest",
+    "privacy"
+   ],
+   "pass": true
+  },
+  "readme_missing_stable_id": {
+   "expected": [
+    "manifest",
+    "readme"
+   ],
+   "failed_checks": [
+    "manifest",
+    "readme"
+   ],
+   "pass": true
+  },
+  "release_a_withheld_row": {
+   "expected": [
+    "selection"
+   ],
+   "failed_checks": [
+    "selection"
+   ],
+   "pass": true
+  },
+  "review_verdict_fail": {
+   "expected": [
+    "review_rows"
+   ],
+   "failed_checks": [
+    "review_rows"
+   ],
+   "pass": true
+  },
+  "reviewer_precision_above_gate": {
+   "expected": [
+    "release_labels",
+    "review_rows"
+   ],
+   "failed_checks": [
+    "release_labels",
+    "review_rows"
+   ],
+   "pass": true
+  },
+  "ship_a_withheld_graph": {
+   "expected": [
+    "central_values",
+    "chart_transport",
+    "selection",
+    "withheld"
+   ],
+   "failed_checks": [
+    "central_values",
+    "chart_transport",
+    "selection",
+    "withheld"
+   ],
+   "pass": true
+  },
+  "swap_stable_ids": {
+   "expected": [
+    "identity"
+   ],
+   "failed_checks": [
+    "identity"
+   ],
+   "pass": true
+  },
+  "weaken_transport_label": {
+   "expected": [
+    "release_labels"
+   ],
+   "failed_checks": [
+    "release_labels"
+   ],
+   "pass": true
+  },
+  "withheld_number_in_a_file": {
+   "expected": [
+    "withheld"
+   ],
+   "failed_checks": [
+    "withheld"
+   ],
+   "pass": true
+  },
+  "wrong_cell": {
+   "expected": [
+    "identity"
+   ],
+   "failed_checks": [
+    "identity"
+   ],
+   "pass": true
+  },
+  "wrong_dashboard_count": {
+   "expected": [
+    "catalogue"
+   ],
+   "failed_checks": [
+    "catalogue"
+   ],
+   "pass": true
+  }
+ },
+ "package": "benchmarks/gg-wp5-withheld-10-graphs",
+ "released": [
+  {
+   "cell": "gg-two_loop_born-1",
+   "event": "archived",
+   "graph": "D0158",
+   "host": "D0158",
+   "set": "A",
+   "stable_id": "e4095d531a9803611b694e375fd0875a"
+  },
+  {
+   "cell": "gg-two_loop_born-0",
+   "event": "archived",
+   "graph": "D0266",
+   "host": "D0158",
+   "set": "A",
+   "stable_id": "30d0ad5cf303c1ef18297703d1af4a24"
+  },
+  {
+   "cell": "gg-two_loop_born-0",
+   "event": "archived",
+   "graph": "D0548",
+   "host": "D0158",
+   "set": "A",
+   "stable_id": "312785467c6b98db5fbd7de294544214"
+  },
+  {
+   "cell": "gg-two_loop_born-1",
+   "event": "archived",
+   "graph": "D0162",
+   "host": "D0162",
+   "set": "A",
+   "stable_id": "bdbf8972446b7a2b3d0d7e9a8cc75b28"
+  },
+  {
+   "cell": "gg-two_loop_born-0",
+   "event": "archived",
+   "graph": "D0271",
+   "host": "D0162",
+   "set": "A",
+   "stable_id": "06102cc44451e151d078a628278fd44e"
+  },
+  {
+   "cell": "gg-two_loop_born-0",
+   "event": "archived",
+   "graph": "D0561",
+   "host": "D0162",
+   "set": "A",
+   "stable_id": "e7056cb68f086a4d5d9a65c4faba1cae"
+  },
+  {
+   "cell": "gg-two_loop_born-1",
+   "event": "archived",
+   "graph": "D0164",
+   "host": "D0164",
+   "set": "A",
+   "stable_id": "d623400919fa96f1b270dd95f31cbb12"
+  },
+  {
+   "cell": "gg-two_loop_born-0",
+   "event": "archived",
+   "graph": "D0272",
+   "host": "D0164",
+   "set": "A",
+   "stable_id": "6e56be5bf861a3672b220246ffd09d6c"
+  },
+  {
+   "cell": "gg-two_loop_born-0",
+   "event": "archived",
+   "graph": "D0562",
+   "host": "D0164",
+   "set": "A",
+   "stable_id": "d2ae05045e8edc833aded7a6db9d915c"
+  },
+  {
+   "cell": "gg-two_loop_born-1",
+   "event": "archived",
+   "graph": "D0468",
+   "host": "D0468",
+   "set": "B",
+   "stable_id": "2249c739942f42c0b2153f77e36b6a59"
+  }
+ ],
+ "schema": "gg-wp5-withheld-10-graphs/results/1",
+ "withheld": [
+  {
+   "cell": "gg-two_loop_born-1",
+   "graph": "D0459",
+   "stable_id": "27701b923d8c374eed939f2666ed4917"
+  },
+  {
+   "cell": "gg-two_loop_born-0",
+   "graph": "D0349",
+   "stable_id": "7784963c3ac08410c74a2f4ad6696401"
+  },
+  {
+   "cell": "gg-two_loop_born-0",
+   "graph": "D0827",
+   "stable_id": "8bb950a1ee950dde5ad4e5f1ffd5082f"
+  },
+  {
+   "cell": "gg-two_loop_born-0",
+   "graph": "D0357",
+   "stable_id": "687b403d2acf3eaaaa5a8b3b68492e03"
+  },
+  {
+   "cell": "gg-two_loop_born-0",
+   "graph": "D0841",
+   "stable_id": "1824cc50f9200710dd0f3368164d1cd1"
+  },
+  {
+   "cell": "gg-two_loop_born-1",
+   "graph": "D0496",
+   "stable_id": "ed126a8880eef24a6a41ab2afc4974db"
+  },
+  {
+   "cell": "gg-two_loop_born-0",
+   "graph": "D0385",
+   "stable_id": "19a040876f7f40d8d0f69f7982ed456d"
+  },
+  {
+   "cell": "gg-two_loop_born-0",
+   "graph": "D0883",
+   "stable_id": "253e9732ae57e35e3b03e64e2c4f4e03"
+  }
+ ]
+}

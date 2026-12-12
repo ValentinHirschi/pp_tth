@@ -1,0 +1,61 @@
+{
+ "dashboard_snapshot": {
+  "commit": "0c3a188c2b84c4a1242601d75bd35fe90cb878d1",
+  "items_sha256": {
+   "dashboard/remaining/gg-two_loop_born-0-items.jsonl": "b9d0747442e10fe5cd4bc62acbcb81cb9a0d3796968249263709c9d646e9211b",
+   "dashboard/remaining/gg-two_loop_born-1-items.jsonl": "0f8022c8c846799bad1f8b6763fd25ed5252819a30c1bea0d45b9e3a6742cfa8"
+  }
+ },
+ "inputs_sha256": {
+  "independent review (binding release table)": "d8bdb8f33a421e2e4c944a05fc58d89bd766cbda9e29093fac650ff1a629973b",
+  "producer record, set A (X4d7f8148ea, box batch 2)": "1084356ee2ba64b29378367ae0360be40dbeb308c08a079568ebcda8c8a895be",
+  "producer record, set B (X9e7ebc6e72, third-order lane)": "20d97d732193da0e19c7653928139b6c010f6856fad43681b563c0562e8728f4"
+ },
+ "not_shipped": [
+  "the producer and review records themselves (only the released per-graph entries and the review rows and statistics of the 10 released graphs are copied)",
+  "the review's preregistration",
+  "every value, u, M and host-piece number of the 8 withheld graphs and of every 1 TeV event",
+  "code, run files, logs and quota receipts (internal)"
+ ],
+ "producer_entry_sha256": {
+  "entries": {
+   "06102cc44451e151d078a628278fd44e|gg-two_loop_born-0": "16e45ed0a90189522a9248a1bde9411da8bfad595054d87acbf78a57779a1429",
+   "2249c739942f42c0b2153f77e36b6a59|gg-two_loop_born-1": "34130a962dcda082d7e3ebd4978aba258daab60dc85edc50080f13a42e55870d",
+   "30d0ad5cf303c1ef18297703d1af4a24|gg-two_loop_born-0": "9479e74b702ba221c1fb6465912a60b142f9aab954bfd23bfb118448a0831d8a",
+   "312785467c6b98db5fbd7de294544214|gg-two_loop_born-0": "483463006adcfa968b7def54602ae5ffcffb2357bafc3c1a47db21b85188dba0",
+   "6e56be5bf861a3672b220246ffd09d6c|gg-two_loop_born-0": "7e023e5d82bd113f256b3f6c3f0333dea9a592d2223c97a2b21cb7b0183a0295",
+   "bdbf8972446b7a2b3d0d7e9a8cc75b28|gg-two_loop_born-1": "4a6f7506eaf6b8604fa9ea27ac9c5d0787ea94d44475bec609563d2d943a60da",
+   "d2ae05045e8edc833aded7a6db9d915c|gg-two_loop_born-0": "7c6b3eddcc685dd1d92eb50167aff5f592d47775967f73794c1250da0cbc8fc9",
+   "d623400919fa96f1b270dd95f31cbb12|gg-two_loop_born-1": "5ba3cf24b93b19a4c9b90aa6444cbae46722e2dd3a9ac306b7ec270cfea2bf33",
+   "e4095d531a9803611b694e375fd0875a|gg-two_loop_born-1": "ab8d9ab0cf47522d45f446b128d71cb2e0ecc1968d6a3a1bb36b05e6c1de64f2",
+   "e7056cb68f086a4d5d9a65c4faba1cae|gg-two_loop_born-0": "c8409d93b1a8d5d192f9764824e8f16dc0e3930921a183046b3c7f7c57bfc897"
+  },
+  "rule": "sha256 of json.dumps(entry without central_run, sort_keys=True, separators=(',',':'), ensure_ascii=False), computed by the release steward from the pinned records; verify.py recomputes it from the shipped entries"
+ },
+ "producer_record_content_sha256": {
+  "set A": "none stated (pinned by file sha256)",
+  "set B": {
+   "note": "does not reproduce from the file (documented integer-key defect of the pySecDec per_order_d keys); pinned by file sha256",
+   "stated": "8296941c430af41795f4dc2d74fc7c34a77354b81766c5d325fc790748e66e49"
+  }
+ },
+ "record_chain": {
+  "review pins set A producer record": "1084356ee2ba64b29378367ae0360be40dbeb308c08a079568ebcda8c8a895be",
+  "review pins set B producer record": "20d97d732193da0e19c7653928139b6c010f6856fad43681b563c0562e8728f4"
+ },
+ "review_content_sha256": {
+  "reproduced": true,
+  "rule": "sha256 of json.dumps(record without content_sha256 and content_sha256_rule, sort_keys=True, separators=(',',':'), ensure_ascii=False) in UTF-8",
+  "stated": "bf42365d94307679297f2d5c4069b700e2d0576541909abfb61bce78d1e448d2"
+ },
+ "schema": "gg-wp5-withheld-10-graphs/provenance/1",
+ "withheld_value_scan": {
+  "excluded_shared_with_released": 24,
+  "sources": {
+   "review rows, statistics and strings of withheld graphs and 1 TeV": 58,
+   "set A 1 TeV entries and host sections": 1869,
+   "set B withheld entries and host sections": 3568
+  },
+  "withheld_numbers": 5471
+ }
+}
