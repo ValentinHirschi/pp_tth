@@ -1,0 +1,3525 @@
+{
+ "schema": "m292c53ee32-b46-batchA-T2/identity/v1",
+ "key": "(stable_id, cell)",
+ "rule": "every graph is identified by the pair (stable_id, cell); stable_id is the dashboard graph_id and equals the producer's and both reviewers' graph id; display names are not unique across cells (20 of the 96 also name a different graph in another cell) and generator labels differ from the display name for 44 graphs: neither is ever used as a key",
+ "dashboard_snapshot": {
+  "commit": "ae48c717561c8d39402e1cef2111175ff8d2e65a",
+  "note": "dashboard/ is byte-identical at the snapshot and at the release base 184bb9f8961548771d0164b28f2e55ba7dd50416; the releases at 0c3a188 (+18) and 184bb9f (+10) are not yet recounted in dashboard/",
+  "items_sha256": {
+   "dashboard/remaining/gg-two_loop_born-0-items.jsonl": "b9d0747442e10fe5cd4bc62acbcb81cb9a0d3796968249263709c9d646e9211b",
+   "dashboard/remaining/gg-two_loop_born-1-items.jsonl": "0f8022c8c846799bad1f8b6763fd25ed5252819a30c1bea0d45b9e3a6742cfa8",
+   "dashboard/remaining/qqbar-two_loop_born-0-items.jsonl": "310230ef74d78de3af60eb0665f382386c7bfd852c6ff9e2c1a809c5e1fb789e",
+   "dashboard/remaining/qqbar-two_loop_born-1-items.jsonl": "e0bba70d4c22c5dd9a59ed80aef9eff4edc8a9f0d458f05ac2d948da7ec30190"
+  },
+  "by_cell": {
+   "gg-two_loop_born-0": {
+    "complete": 1224,
+    "of": 3313
+   },
+   "gg-two_loop_born-1": {
+    "complete": 383,
+    "of": 443
+   },
+   "qqbar-two_loop_born-0": {
+    "complete": 316,
+    "of": 639
+   },
+   "qqbar-two_loop_born-1": {
+    "complete": 87,
+    "of": 87
+   }
+  },
+  "all_cells": {
+   "complete": 2010,
+   "of": 4482
+  },
+  "m292c53ee32_rows": [
+   "0050fdce775053ad75ce1a1e82f8bd4a|gg-two_loop_born-0|complete",
+   "0135b626090c2d791473aac0553ab0e6|gg-two_loop_born-0|complete",
+   "0188cabc0ca6b189b6a6d3db06aecd30|gg-two_loop_born-0|complete",
+   "020a7b681802b4e698e8c751ff20cd77|gg-two_loop_born-1|complete",
+   "038a1383058b0b41c5bb43b078cca2da|gg-two_loop_born-0|not_started",
+   "03a6169d09bd95176b895a4625f53744|gg-two_loop_born-0|complete",
+   "03d24d5e579365973675dfdb14728450|gg-two_loop_born-1|complete",
+   "047a1aa5dd8e340dd31e01326f52f882|gg-two_loop_born-0|complete",
+   "0637f1643c96185161c1bc31a873497e|gg-two_loop_born-0|complete",
+   "06955e736b67acddb944082f2fcbc262|gg-two_loop_born-0|not_started",
+   "06edf1c5a6241eb0f73c2e499e7d809f|qqbar-two_loop_born-0|complete",
+   "072c5d22c31c60543a734665b2059171|gg-two_loop_born-0|not_started",
+   "089a394d0c69eccf28371a03d91889e2|qqbar-two_loop_born-0|complete",
+   "091b4724e5a0ef77cf30d9ba8e6849b0|gg-two_loop_born-0|not_started",
+   "0995fe13c65245011cd63f24590b874e|gg-two_loop_born-1|not_started",
+   "09d61eb8e4f5d5d7225f895b9c4d5ddc|gg-two_loop_born-1|complete",
+   "0a60794adc7726831ea161d932f4ae90|gg-two_loop_born-0|complete",
+   "0aa3a6ba443c65d3ac77a6526addcbc4|gg-two_loop_born-0|not_started",
+   "0abb6b44d66fb13a5b3e92cd1e84fe5b|gg-two_loop_born-1|complete",
+   "0afa07c534aea5b6158c5a2ebfdf0f0f|gg-two_loop_born-0|complete",
+   "0b135249ab39ec8aa3659bf27a8ee787|gg-two_loop_born-0|complete",
+   "0b773f7c1be1a52c0ef4d2d7eb187241|qqbar-two_loop_born-0|complete",
+   "0bcfcd9868976817f9cbb4358dd70798|gg-two_loop_born-0|complete",
+   "0bdde422ec0eeadf1a0dce6292d82890|gg-two_loop_born-1|not_started",
+   "0cf5a2e55da99411791d240a820ec366|gg-two_loop_born-1|complete",
+   "0e9a987e7069806845047e85c835872d|gg-two_loop_born-0|complete",
+   "0f54ca02e21a08f01fe280a5bca11a15|gg-two_loop_born-0|complete",
+   "0fb7d6bd940a1238631d79784bb2a64b|qqbar-two_loop_born-0|not_started",
+   "10b5e8dbe0f33e4970937e5ed2b01cae|gg-two_loop_born-1|not_started",
+   "11976cbfb5586612b4ddd6f2387e988f|gg-two_loop_born-1|complete",
+   "123a871026cd8256a813d3e0ef13c6bb|gg-two_loop_born-0|complete",
+   "13d3fa2f34cc78ba80cf6143e224aaab|gg-two_loop_born-0|complete",
+   "13fd4a90bb36f2da3b15ac74576ae16d|qqbar-two_loop_born-0|not_started",
+   "143bbcb9f2ad0e53fb245c9052af7f12|gg-two_loop_born-0|complete",
+   "14abbbefe833170bdb887165bd2cba00|gg-two_loop_born-1|not_started",
+   "14b9d966f4376ebd7e01b0fb09c058e2|gg-two_loop_born-0|not_started",
+   "176d9a421b223f6440c25022c82f5f9d|gg-two_loop_born-0|complete",
+   "1892707460ebc024fef9b92b44e072ff|qqbar-two_loop_born-0|complete",
+   "1abb89cf63c431b2f1d87239e752250f|gg-two_loop_born-1|not_started",
+   "1adbef3e128a16e050c7914f860cc459|gg-two_loop_born-1|complete",
+   "1b0448edf3b5115152c3de42197e0318|gg-two_loop_born-0|not_started",
+   "1b282a0dcd219342cf73dfd7ae2dedc5|qqbar-two_loop_born-0|complete",
+   "1b6137bcd9bb257dc81f8e35ed53a3e8|gg-two_loop_born-0|complete",
+   "1c9eb51a012c969b875de5f0c020fc56|gg-two_loop_born-0|complete",
+   "1ca4c9c863a6f277ed70034539a70b74|gg-two_loop_born-0|not_started",
+   "1cd50842a6a065774a58b77dc272b95e|gg-two_loop_born-0|complete",
+   "1d7a9452aeae845d5be49364fbf7f680|gg-two_loop_born-0|complete",
+   "1d921f1e9e3d40b9bd05b859b3f777f0|gg-two_loop_born-0|complete",
+   "1e035d8143826d9cbde433dc9516c001|gg-two_loop_born-1|complete",
+   "1ff185e37dd80b0f925171ecd6e488a6|gg-two_loop_born-0|complete",
+   "2078a7461389c646d5751e8afc0a73fd|qqbar-two_loop_born-0|complete",
+   "219ba88b0905cf29a79aab47f293679e|gg-two_loop_born-0|complete",
+   "22c82945011b92eef3d8bc67e0161997|gg-two_loop_born-1|not_started",
+   "2306f4293c799f4ffaa27bcc22258cf6|gg-two_loop_born-0|complete",
+   "2418012aa0f351e7fa6e9c2e86bc74e6|qqbar-two_loop_born-0|complete",
+   "25685d28425fcc0c3342871881a77c85|gg-two_loop_born-0|complete",
+   "26bddc16b30eba54bd8e9230e3718fab|gg-two_loop_born-0|complete",
+   "26ea5488c79f23e6c323fcc62bd4207f|gg-two_loop_born-1|complete",
+   "276de598aa60f6e4d4e0abf757fbab8d|gg-two_loop_born-1|complete",
+   "2774d34ca716e25ec336d4cce9bbe4fd|qqbar-two_loop_born-0|not_started",
+   "27e1c0eb778df17b2d1fb986facdb848|gg-two_loop_born-0|not_started",
+   "29431cdd9e90af955229cfc58bda0d0a|gg-two_loop_born-0|complete",
+   "295d294a3706316d0e7a6ff9fdb27eb0|qqbar-two_loop_born-0|complete",
+   "2bfaf6a16ff7fa6905f6b9a62f6a27e8|gg-two_loop_born-0|not_started",
+   "2c1e5862b809dd2a08100cd4bb985489|qqbar-two_loop_born-0|not_started",
+   "2c67a2af12656535378dc9bf326bcac2|gg-two_loop_born-0|complete",
+   "2d1b45d187ba1f1844db847302cc0d65|gg-two_loop_born-0|not_started",
+   "2e59d1f9fbbe9129ff22dd513b4d3318|gg-two_loop_born-0|not_started",
+   "2e89dfaaf6918d76ac1aeaa1ddb4ca2d|qqbar-two_loop_born-0|complete",
+   "2ff5410a7c2a1b55ae06f0ea565aaefe|gg-two_loop_born-1|complete",
+   "30307056e9cca8aea2e83710f65c1b43|gg-two_loop_born-0|complete",
+   "30e69415e14f406af6c06d53078f117f|gg-two_loop_born-0|not_started",
+   "30f196247e3cd90aaf3cca2af026d4c7|gg-two_loop_born-1|complete",
+   "3122da10418757cd435f14845c4af5ac|qqbar-two_loop_born-0|complete",
+   "326b7cd41c9f67d04b16e3d630315ebd|gg-two_loop_born-0|complete",
+   "326ee1bc679f9be0b85a5cb95c943ad9|gg-two_loop_born-1|complete",
+   "3322ce2991f3e150997331dbe0025e65|gg-two_loop_born-0|not_started",
+   "341bd69c30349cffdec9f1f79e81b67e|gg-two_loop_born-0|complete",
+   "34885a8d9769873903ca7d16d3d36cb4|gg-two_loop_born-0|complete",
+   "348fc8565020f93ff54a8623dabc06ea|gg-two_loop_born-0|complete",
+   "35129df128ff0198eecd466a7a860971|gg-two_loop_born-1|complete",
+   "3523207edd8c88cce3b4cc053bcf1cad|gg-two_loop_born-1|complete",
+   "3561c82b87603d2c3de0603a6ade6fb1|gg-two_loop_born-0|not_started",
+   "356b219bda51c8023c1881f6becb113b|gg-two_loop_born-0|complete",
+   "366051e6b386b87c6d6aa6cc829403b5|gg-two_loop_born-1|complete",
+   "367ab0d638ad6d3fd7e996c0d6fde570|gg-two_loop_born-0|complete",
+   "36f1ace6717b7fff2ed628fc134a025a|qqbar-two_loop_born-0|complete",
+   "36f34396a63901cce94bce5607067f2d|gg-two_loop_born-0|complete",
+   "37f2c1448d2e1dd51ba755828c0a9c66|gg-two_loop_born-0|complete",
+   "38cfc677025b59b0c0f19bb92902cad9|gg-two_loop_born-0|not_started",
+   "399c4228d2b13a00d14c1878b090af51|gg-two_loop_born-0|not_started",
+   "39a9b8b3f0a9e8b5bdce6631967cb1d2|gg-two_loop_born-0|complete",
+   "3b1586da21d4cc680631ddb5c962f725|gg-two_loop_born-0|complete",
+   "3cc32dbe990666ee043aa66f47b4eba3|qqbar-two_loop_born-0|complete",
+   "3e6901896ad19e079d91051970e2d688|gg-two_loop_born-1|complete",
+   "3fb9f7cd7d4c0036cbc1c11eae96b53b|gg-two_loop_born-1|complete",
+   "422f1255cb66dc4377a8495ada4c8ffc|gg-two_loop_born-0|complete",
+   "436f6ab752754ad20a7c6c7560b7639b|gg-two_loop_born-0|complete",
+   "43d168c537e56f196ff32a5df40a619c|gg-two_loop_born-0|complete",
+   "43e62a4bc7d7d53e13d802f6ab809cab|gg-two_loop_born-1|complete",
+   "4446f10ae2b0e5cad63510b60bcceaf7|gg-two_loop_born-0|complete",
+   "451f6d342ccecee615b6b2f8d0c3b387|gg-two_loop_born-0|complete",
+   "45fd01d4b0e14a42aa3d59b984b1142b|gg-two_loop_born-1|complete",
+   "467a7871bb92e8387a979858872794bd|gg-two_loop_born-1|complete",
+   "470731b8e2726f869a472e5847f9bae5|qqbar-two_loop_born-0|complete",
+   "47791f2318a6e233e234c0b5306ec5ca|gg-two_loop_born-0|not_started",
+   "49edafceb7a7f55a8216fa0f2df1fdcf|gg-two_loop_born-0|complete",
+   "4a487697625b50ee29084ec2e0c3d2ab|gg-two_loop_born-0|not_started",
+   "4a7b0ce513a987cfb897815740120220|gg-two_loop_born-0|not_started",
+   "4aae3a66b2047f793af075200b2ec492|gg-two_loop_born-0|not_started",
+   "4ab443a9142a815cdfdfb36c044d4d81|gg-two_loop_born-1|complete",
+   "4b06bc04937732e4e58b1ecc719ce77d|gg-two_loop_born-1|not_started",
+   "4c619d8ce016ecff12487ecd2edea366|gg-two_loop_born-0|not_started",
+   "4f629cce512e6fa09ed94b59f279ee65|gg-two_loop_born-1|complete",
+   "5007df9aaa6a6bb103987dbcf1806380|qqbar-two_loop_born-0|complete",
+   "517b6db616c55cf16bec8db2e6c1582c|gg-two_loop_born-0|not_started",
+   "52ada98544617065600bc953229d8826|gg-two_loop_born-0|complete",
+   "55486e678a8fddb7b27f55d2eadba8d0|gg-two_loop_born-0|not_started",
+   "5688f0954400443b4c21167113f46760|gg-two_loop_born-0|not_started",
+   "5780e71ad5ecc9ef13386357fc53656e|qqbar-two_loop_born-0|complete",
+   "58cfb3b1694c31b7f3cc85c0385d6ff4|gg-two_loop_born-0|complete",
+   "58fb800407e00c9ef76cc1524f040d93|gg-two_loop_born-0|not_started",
+   "590be7038fd7b2c12071c71c9c33bf48|gg-two_loop_born-0|complete",
+   "598012cb797431561376e33ff18457d7|gg-two_loop_born-0|not_started",
+   "59ee82416b8d5df2ab1bea1e9bb29b3f|gg-two_loop_born-1|complete",
+   "5a4163bb8f7b6acda5d1fbc10fde635e|gg-two_loop_born-1|complete",
+   "5a95f52fc14620689fdc9b3eee23878f|qqbar-two_loop_born-0|complete",
+   "5b650464947801f56a72a54bd12c66ee|gg-two_loop_born-0|not_started",
+   "5d265982cec1ca6fbe349f55f0f5eb7e|gg-two_loop_born-0|not_started",
+   "5e3ad84704d569fee716e8283608fd51|qqbar-two_loop_born-0|complete",
+   "5e3c21fa377e9c2ef300b1b7b72fb3a7|gg-two_loop_born-1|not_started",
+   "5ecc13adac67b30f91a17a7992074108|gg-two_loop_born-0|complete",
+   "5ecf1af6a0f9088c65faf22040c2a217|qqbar-two_loop_born-0|not_started",
+   "5f50c8484edec76f84b74b4ae2121e14|gg-two_loop_born-0|not_started",
+   "5f70a7d2ccd11d00ba321410513666b1|gg-two_loop_born-0|not_started",
+   "61174e046728eea77a5961d64458b43e|gg-two_loop_born-0|not_started",
+   "612173df2e76a5f46ff84b79186f27d5|gg-two_loop_born-1|complete",
+   "6319cf7ad41815ba874289eaa9de2beb|gg-two_loop_born-0|complete",
+   "6533448fafa56ff3e25f81e5dc364eba|gg-two_loop_born-0|not_started",
+   "65a766f0930399b7626c98fa6428bf08|gg-two_loop_born-0|not_started",
+   "65d50a704b934126f3c88ddfcfbf0df9|qqbar-two_loop_born-0|complete",
+   "679ed3d7bb3643381bb8b88a0eabbd8d|gg-two_loop_born-0|complete",
+   "68730718beaacc3c28d7d9d2d2ff062d|gg-two_loop_born-1|complete",
+   "6945cded0676bd0869e0f90f4cb3e369|gg-two_loop_born-0|not_started",
+   "6a5a5d6365192ede3f65e3ab6085fda5|gg-two_loop_born-0|complete",
+   "6a61936370167ec1406d6870c88e9d1e|gg-two_loop_born-0|complete",
+   "6b0a63109bf8f5ad90aeee37e94dc216|gg-two_loop_born-0|complete",
+   "6d2fd510b85c2b58c582daceb53dfcb5|gg-two_loop_born-1|complete",
+   "6d4b3b15c4feb145e402535b4c3463a6|gg-two_loop_born-1|not_started",
+   "6ef0243ef925c839e4eb82e36490b0fa|gg-two_loop_born-1|complete",
+   "6fa4ce61e6d9f725cffdcbb39027e988|gg-two_loop_born-0|not_started",
+   "70ab0773bfa6749e67f1057df7765267|gg-two_loop_born-0|complete",
+   "72c5d60c796c917f8901e88bc83161cc|gg-two_loop_born-0|not_started",
+   "72d3710f7a02581e3a3c815e8b7cac67|gg-two_loop_born-0|not_started",
+   "73a370e71554a3383b4b497bbf3543f3|gg-two_loop_born-0|complete",
+   "754125e2c9ef9edd8cfec5f9088018ca|gg-two_loop_born-0|not_started",
+   "7548bb4fd602b3c5bf60709c6307604e|gg-two_loop_born-0|not_started",
+   "75937bb49a627c752a1066e22cc3d37e|gg-two_loop_born-0|not_started",
+   "764a8f5c1b1f9b1ae6a6c6031c65bb0b|gg-two_loop_born-0|not_started",
+   "76ae41ce0280700f83ac30b9488de1be|qqbar-two_loop_born-0|complete",
+   "7737bd44edc99165a44af29eda70ec86|gg-two_loop_born-0|complete",
+   "77acb7e5984fbe5bc31032c2d77798ca|gg-two_loop_born-0|complete",
+   "77cccb9e99a4b5fdace7081f5f590e76|gg-two_loop_born-1|not_started",
+   "79184a1242c504bfb0eedb3fd727f914|gg-two_loop_born-1|not_started",
+   "79f68d579f65cf54ede3d5074cc8fa0d|gg-two_loop_born-0|complete",
+   "7ae241360a364ddc35ac63e13ec58051|gg-two_loop_born-0|complete",
+   "7ae8fc185926534e42ee80e6bc2a90d3|gg-two_loop_born-0|complete",
+   "7c8a6976756f24d8028d6bcde7b5ce25|gg-two_loop_born-0|not_started",
+   "7cec7d283c944b3e8bcec869ce9d4bb7|gg-two_loop_born-0|complete",
+   "7d0bb2ac6da0b462d974bb9b7722374f|gg-two_loop_born-0|complete",
+   "7d5a7cc65d620c4d7dc58755c1b287d2|gg-two_loop_born-0|complete",
+   "7e80cf11a7603857e5f272ddb51558a6|gg-two_loop_born-0|complete",
+   "7e8ba7f02370729d0d371e4ddcddbcb2|qqbar-two_loop_born-0|complete",
+   "803c9cb0b969a0e058991dc05b7194a9|gg-two_loop_born-0|not_started",
+   "80f7f9dae47bf780db247ac84fa17cb3|qqbar-two_loop_born-0|complete",
+   "8144f3084ec0904e99ebc2567c42ac67|gg-two_loop_born-0|complete",
+   "815342b5bca08db16da9082e78e9d312|gg-two_loop_born-0|not_started",
+   "82264d3ba800107dbfbee8814a9c007e|gg-two_loop_born-0|not_started",
+   "83d7034efdfcfdb8666ffd5ab4aad6e1|gg-two_loop_born-1|complete",
+   "8476e0a45a8a523f8d9604b04c6d6894|gg-two_loop_born-0|not_started",
+   "84c75a7c543ce518703b3d4facf87fd9|gg-two_loop_born-0|not_started",
+   "84f467a1f5d5f7ff85c30842319756c2|qqbar-two_loop_born-0|complete",
+   "854daf71b40294725dc381ddc35f1cc3|gg-two_loop_born-0|complete",
+   "857db4b8360b229ebe59345ff003592d|qqbar-two_loop_born-0|not_started",
+   "8736a9d63cd819e25fc66f347e4dffbb|gg-two_loop_born-1|complete",
+   "8836358b80826d1d519a7e28a1773bfa|gg-two_loop_born-0|not_started",
+   "8b522aa984916c9793c2e96393cd2ed2|qqbar-two_loop_born-0|complete",
+   "8b59a2f01d463affcb8dd80177a83444|gg-two_loop_born-0|complete",
+   "8be1f22efcfcbfc677398d2aefbe26c3|gg-two_loop_born-0|complete",
+   "8d001ab408bb8918a584c1b397486b7d|gg-two_loop_born-0|complete",
+   "8d4e900363417670b21ae4fd0072168f|qqbar-two_loop_born-0|not_started",
+   "8d663e13a9015a78d7df2f0a0eb7a72d|gg-two_loop_born-1|complete",
+   "8d6b2ebc862a5621095aebb2a629158c|qqbar-two_loop_born-0|complete",
+   "8ddd2a3968ddfc0546bc5cbb2e7bc070|gg-two_loop_born-0|not_started",
+   "8ec1529b8cb4c00f913e1cbc2d1e3140|gg-two_loop_born-0|complete",
+   "910fa6ab76185c66e021b5310d854d7f|gg-two_loop_born-1|not_started",
+   "91d2c34171041adf7c68e83fb86ac832|gg-two_loop_born-0|complete",
+   "922b554f523c15ae183a93925e9cbfdb|gg-two_loop_born-0|complete",
+   "929635f35ba0665dd667e7adb71fe07c|qqbar-two_loop_born-0|complete",
+   "93d20ccff5ef115ddf462be774862d82|gg-two_loop_born-1|not_started",
+   "9427fa51f5f309065639654bdc4a2d0f|gg-two_loop_born-1|not_started",
+   "94c61a7a16830f70be00e4dd6fbffc05|gg-two_loop_born-1|complete",
+   "95f730afd898a111cc54d551dd910a90|gg-two_loop_born-0|complete",
+   "96648b9fdd07eded2af237e638f11520|qqbar-two_loop_born-0|complete",
+   "96b4faacf262bcc86f703d9a680bd9a5|gg-two_loop_born-0|complete",
+   "9727449e957033df970bb73605b08cbc|gg-two_loop_born-0|complete",
+   "976c142f631ca28204c60af614821d43|gg-two_loop_born-0|not_started",
+   "97861c40d5271c26e5c1594de7a7372d|qqbar-two_loop_born-0|complete",
+   "98493ad597bfa66f4dc21cc186ab14c2|gg-two_loop_born-0|not_started",
+   "9863fa92ef3b83c9ecb0be6d79f99fb6|gg-two_loop_born-0|complete",
+   "99924bca273df84fba6a74353ab7a8bc|gg-two_loop_born-0|complete",
+   "9aa165d4569e5df1185310f34e87021a|gg-two_loop_born-0|not_started",
+   "9af43cc231a1dd5200559b73de62e285|qqbar-two_loop_born-0|complete",
+   "9b36f5edf36ebc34b3812d2768e73f8d|gg-two_loop_born-1|complete",
+   "9cd6d947543ca8e75fd8a50f295b6d5c|gg-two_loop_born-0|complete",
+   "9f30a3620db45eddbbed5557e9cb9d02|gg-two_loop_born-0|not_started",
+   "9f56aad182bf5eb5bcb61bf8faa90f10|qqbar-two_loop_born-0|complete",
+   "9fe19e2a0b1e72d7e51bb4657475b712|qqbar-two_loop_born-0|complete",
+   "a0849c5fc08a904ec2352f48e7cee81b|gg-two_loop_born-0|complete",
+   "a0d0b3c510d3823172c0f73b5d5b9732|gg-two_loop_born-0|not_started",
+   "a111f7f30198e28484ff4fd1f52c18fb|qqbar-two_loop_born-0|complete",
+   "a21cf1c14167f7916e9a9cba4067f894|gg-two_loop_born-0|not_started",
+   "a2dde3e7d866eb5a2a004d4066da2757|gg-two_loop_born-0|complete",
+   "a448d0ab3bf5350d7c9db9a7863fe51a|gg-two_loop_born-0|not_started",
+   "a4b875b9b28acbda23d28002b33496ff|gg-two_loop_born-0|complete",
+   "a4eddb4c96058ff12276c787a4e06ada|gg-two_loop_born-0|complete",
+   "a60689a32d69604e5e90ac431f88c86b|gg-two_loop_born-0|complete",
+   "a62b38ef298233c7e26289ecd3eda508|gg-two_loop_born-1|complete",
+   "a779f30aeed82003ba5ecabefdd465ca|gg-two_loop_born-0|not_started",
+   "a8896291971ab3b3574182bd83db2e98|gg-two_loop_born-1|complete",
+   "a894a6817c1ff5329539bccf0ce94057|gg-two_loop_born-1|not_started",
+   "a8a428c61d0dcdbd504c680e8fbf99ee|gg-two_loop_born-0|not_started",
+   "a8e62a925dfc98eefc12c5e0cb810783|gg-two_loop_born-1|complete",
+   "a9acab6c03d7de08baa4b9e9517e434d|gg-two_loop_born-1|complete",
+   "a9d1534c23950c5b188496d37d9d22b2|gg-two_loop_born-0|complete",
+   "aa71629120458996bcfdca45928d7fdb|gg-two_loop_born-1|complete",
+   "ab04d9ef4e832692146a18aa4bf64e9d|qqbar-two_loop_born-0|complete",
+   "abb00f12ff8441317b2342832a353f3e|gg-two_loop_born-0|complete",
+   "ac5c397bfd4315f27c8a94c7b1a6e183|gg-two_loop_born-1|complete",
+   "ac99cd1d55d8da0c0d2b91db40e71261|gg-two_loop_born-0|complete",
+   "ad8757cbf4ed85175357e935c15a8d5e|gg-two_loop_born-0|not_started",
+   "aee1c9558bf6ffed8396036ecc75d182|gg-two_loop_born-0|complete",
+   "b02f41da39cbcf367398b80c170e14df|gg-two_loop_born-0|complete",
+   "b0b9f57dbe1f075e907d5eb977e37c87|gg-two_loop_born-1|not_started",
+   "b1c05dec4cdd5f0b496bae8a1b28bed2|gg-two_loop_born-0|complete",
+   "b2d3f89696a2fc61bac49797bc686662|gg-two_loop_born-0|not_started",
+   "b35515d6d5cb238878f3a675b959a235|gg-two_loop_born-1|complete",
+   "b3f9d7a8177543d73aa2a4aa9f8a566a|gg-two_loop_born-0|complete",
+   "b441106da67812bfb1332c97dea13ae4|qqbar-two_loop_born-0|complete",
+   "b4dd3ac9e27368954fab471e8af5a142|qqbar-two_loop_born-0|complete",
+   "b57aeb2152f8f87b047714eb3600f4dc|gg-two_loop_born-0|complete",
+   "b808129f2038b9ba921de5cc655957d5|qqbar-two_loop_born-0|not_started",
+   "b8c436766b357b0a0719066bb91f328b|gg-two_loop_born-0|complete",
+   "b8e1bb8164e0e9efa4c6b08ad1f4c414|gg-two_loop_born-0|complete",
+   "b8e99375519bd3ba3cc18973d993dc21|qqbar-two_loop_born-0|complete",
+   "b934c76dbab84b689fc2c5fe55a4fad5|gg-two_loop_born-1|complete",
+   "b93e182617a78710cf20ed576dadb119|gg-two_loop_born-0|not_started",
+   "b99eb07968f106e6db46fd1913f6d9e3|gg-two_loop_born-1|not_started",
+   "bb1078d5761cc5d8f847f37b96fbdb75|qqbar-two_loop_born-0|complete",
+   "bb152079de2b3082218c4e15bc158ef7|gg-two_loop_born-1|not_started",
+   "bc201cf01a21b5d1e3e53dd6dcb9e3d6|gg-two_loop_born-0|not_started",
+   "bc55a1a8add1da666ad3077122c88f0b|gg-two_loop_born-0|complete",
+   "be278c87d9a1f6a1b291a188030532fa|gg-two_loop_born-0|complete",
+   "beba4d6f80895e3ca6cf4cb21a8930c1|gg-two_loop_born-0|complete",
+   "bee20ab400eb679bd523a72ae0abd100|gg-two_loop_born-0|complete",
+   "c023de9a24b6ff9da88c6dbe908318aa|gg-two_loop_born-0|complete",
+   "c063788603d45f0de63c85fc7986191c|gg-two_loop_born-0|complete",
+   "c06a7057365d551642207c9981e0fc97|gg-two_loop_born-0|not_started",
+   "c06f2651d599ffdfd8f31da42a0da168|gg-two_loop_born-1|not_started",
+   "c1b7547d3ec0aa14cbd9ec042b0e3f2d|gg-two_loop_born-0|complete",
+   "c2ed35ff2d09dd9cfa385af716ccaf53|qqbar-two_loop_born-0|not_started",
+   "c34172bc46e231fc3ef5ccea78f5b8c5|gg-two_loop_born-0|not_started",
+   "c40a35d6e2b4cd24d71fea2bd6948889|gg-two_loop_born-1|complete",
+   "c41b77ba9b859b4de5ab81822f32a7bc|qqbar-two_loop_born-0|complete",
+   "c634f0f00299eea22cd0b5ccc3b5b18f|gg-two_loop_born-0|complete",
+   "c637baf1c28f3d365a98a7f6f579dad9|gg-two_loop_born-0|complete",
+   "c727b096d421a7192166d6f9859a1cee|gg-two_loop_born-0|not_started",
+   "c76f7fc41bbd0550e9c7f353b00b9001|gg-two_loop_born-0|not_started",
+   "c77290882594c18696b26f50e6dc4277|gg-two_loop_born-0|complete",
+   "c81d521167b6904236497ddfba4418c5|gg-two_loop_born-0|complete",
+   "c845a6c3695311216816747b191a96f0|gg-two_loop_born-0|complete",
+   "c85968df7075ae715e0913c090549e62|gg-two_loop_born-0|complete",
+   "c8c842a0db3099830fdd6e799c195cd8|qqbar-two_loop_born-0|complete",
+   "c90f264fa36db64b3baedcf14a860fb2|gg-two_loop_born-0|complete",
+   "c9f1f2566a678144f9771604f1ce77dd|gg-two_loop_born-0|complete",
+   "ca3931967681a4d0d73f919ee27266c1|gg-two_loop_born-0|complete",
+   "ca4e53c64b29b14596b5bc0cb63c2c14|gg-two_loop_born-0|not_started",
+   "cbad55e6c13118e56a81ebb64217b2be|gg-two_loop_born-0|not_started",
+   "ce3820a8a14fb5d074b94285afa1b20d|gg-two_loop_born-0|complete",
+   "ce52cf0e11b05319f8c81497bd4331d6|gg-two_loop_born-1|complete",
+   "ce9d578fb0e86e8add18d72fc774efb7|gg-two_loop_born-0|complete",
+   "cead084798089a74fd856c2426f8e89d|gg-two_loop_born-1|not_started",
+   "cf30928079bbbf035c488984e282a8c4|gg-two_loop_born-0|complete",
+   "d02681b29dec9a9cdbd2f10a92558a5f|qqbar-two_loop_born-0|complete",
+   "d06e3cce447f300f127de8a0fb265c4a|gg-two_loop_born-0|not_started",
+   "d080d2f74d2a3b3302d188755659ada0|gg-two_loop_born-0|not_started",
+   "d0fcf97adaefd300d477b1592f3c11d1|gg-two_loop_born-1|complete",
+   "d1caccc817e25ba12319bf94f3927c1e|gg-two_loop_born-0|complete",
+   "d2dca556d9195d367d3db3d461f9e7bf|gg-two_loop_born-1|not_started",
+   "d4fe57b0aacdee7bdf4673db121a5d72|gg-two_loop_born-0|complete",
+   "d51a5b2bd2064f6637998bdabd90d1ff|gg-two_loop_born-1|not_started",
+   "d59e98ebff3521b331c897c026bdd5ac|gg-two_loop_born-0|complete",
+   "d5e9ce8aecb3039aa0e81fad4d768f97|gg-two_loop_born-0|complete",
+   "d5eded39201a8c937e0f3fc986237f2c|gg-two_loop_born-0|complete",
+   "d602dcb31427f5fa6e114b6ff6196827|gg-two_loop_born-0|complete",
+   "d6063f404b3710774a2503d32bae47a0|gg-two_loop_born-0|complete",
+   "d6353f3b909a07a7d94cea67299d5464|gg-two_loop_born-0|not_started",
+   "d6bf67708f98850cf8055d8300e0eec1|gg-two_loop_born-1|complete",
+   "d6cd5b903b280283116c532c3ad49dc0|gg-two_loop_born-0|complete",
+   "d8764ba2080594797c3a79a9c15f301e|gg-two_loop_born-0|complete",
+   "da64cb2983870ca7f69714e61dff0aa6|qqbar-two_loop_born-0|complete",
+   "dab0bc9e2bf2e5c614956daec7f3357f|gg-two_loop_born-1|not_started",
+   "dac0379559034cdd92fde881b483578c|gg-two_loop_born-0|complete",
+   "db6356373fb82bedd37e3ba6491b3546|gg-two_loop_born-0|complete",
+   "de35b51c58a3e320bfb2f22cff0ceb7d|gg-two_loop_born-0|complete",
+   "df09943b515e9a9486114012831f75b1|gg-two_loop_born-0|not_started",
+   "e2f0cf2ba8bbcdfc05fccf67a189a5a1|qqbar-two_loop_born-0|complete",
+   "e30b11e2f635930bc6db9a1c8356978c|gg-two_loop_born-0|not_started",
+   "e3fe0ddd5842c778646f4bcfe1a98955|gg-two_loop_born-1|complete",
+   "e40e7b82fd85c099004db6f7815f5b3e|gg-two_loop_born-0|complete",
+   "e5dd38ef3130c471103e95619919f2a2|gg-two_loop_born-1|not_started",
+   "e6ed90754709ffb9c1e05a3bbedebf0e|gg-two_loop_born-0|not_started",
+   "e7893be74f0935308341a08848e453d1|gg-two_loop_born-0|complete",
+   "e834aa0ee0c3948512ec8acab31532d2|gg-two_loop_born-1|not_started",
+   "e9a6bfceefb2be280392184b05f9914b|gg-two_loop_born-0|complete",
+   "eb1c4729087048debd2d00879dfac6f5|qqbar-two_loop_born-0|not_started",
+   "eb2a2da7e371c63f32f6f88b3704af9e|gg-two_loop_born-0|complete",
+   "ec798e8c81166f5f9915af3886176464|gg-two_loop_born-0|complete",
+   "ecbdb13e420d57338f729ad92278e1f8|gg-two_loop_born-0|not_started",
+   "ecc3843b6e08e92c7fb0a9d8f9fe66d5|gg-two_loop_born-1|complete",
+   "ecde2f175c03b41cc506a4e311bfcc7b|qqbar-two_loop_born-0|complete",
+   "ed4cce8abbcb61c2a113197c3eb285bf|qqbar-two_loop_born-0|complete",
+   "f045a1d594bf907439aeaa7562bf16b7|qqbar-two_loop_born-0|complete",
+   "f0f9a9bfea98b8ca92270bab22f2cfdb|gg-two_loop_born-0|complete",
+   "f1446a27e01d61adab6164a333dfe3ec|gg-two_loop_born-0|complete",
+   "f1f3d250850e82632153bbf25a0fb72c|gg-two_loop_born-0|not_started",
+   "f2273fbfa486f6bb360082d6ba671eba|gg-two_loop_born-0|not_started",
+   "f29c0a938ca4db1f45d95b4eaf39e186|gg-two_loop_born-0|complete",
+   "f4f2673c5f8b062d9926f0ae0db34dca|gg-two_loop_born-1|complete",
+   "f56093aae4605b95ce043609657ce90a|gg-two_loop_born-1|complete",
+   "f63da6ca65adf396ee894b3c9cfe02c3|gg-two_loop_born-1|not_started",
+   "f762bc5072371a13de8451515a632a68|gg-two_loop_born-0|complete",
+   "f7e8afd040e723c079a0051e1c0e774d|gg-two_loop_born-1|complete",
+   "f88b77d98831f1b09ce1f33a8e282837|qqbar-two_loop_born-0|not_started",
+   "f9bba4915f5af2df0a8b6a080de8fdf4|gg-two_loop_born-0|complete",
+   "fa1bf749f58603dfcbfba04abed2ce5e|qqbar-two_loop_born-0|complete",
+   "fb071898d92cd37eac94e4c4878d4f33|gg-two_loop_born-1|not_started",
+   "fb353f812dc7395c76856810331790d5|gg-two_loop_born-0|complete",
+   "fb6f452e31184380a72d55fc3b5e212d|qqbar-two_loop_born-0|complete",
+   "fbbc2c7c8ee3c5b7a23b3b34f8216b32|gg-two_loop_born-0|complete",
+   "fd5261e7527de7e141c9a399e9997812|gg-two_loop_born-0|complete",
+   "fd72e2241aba690f9397eb5c37333b80|gg-two_loop_born-1|not_started",
+   "fdf81570bb59c99a79f9cb0ad2a5415b|gg-two_loop_born-0|complete",
+   "fe4d75c6fb2b89f291810b1b5ebfbab3|gg-two_loop_born-0|not_started",
+   "fe791035d566558a938cec76eeb61b07|gg-two_loop_born-1|complete",
+   "ffbcc0f1f72c0d3823680db513ca7cd7|qqbar-two_loop_born-0|not_started"
+  ]
+ },
+ "graphs": [
+  {
+   "key": "c06f2651d599ffdfd8f31da42a0da168|gg-two_loop_born-1",
+   "stable_id": "c06f2651d599ffdfd8f31da42a0da168",
+   "cell": "gg-two_loop_born-1",
+   "display_name": "D0397",
+   "chart": "m292_beam",
+   "dashboard_row_at_snapshot": {
+    "name": "D0397",
+    "family": "light-triangle-with-three-gluon-vertex-top-loop",
+    "group": "two-loop-families",
+    "integral_family": "M292c53ee32",
+    "status": "not_started"
+   },
+   "generator_label": "D0397",
+   "generator_label_differs_from_display_name": false,
+   "display_name_clashes": [
+    {
+     "stable_id": "4b4812b3eee8a1eb80ab6171fc7f0256",
+     "cell": "gg-two_loop_born-0",
+     "family": "two-loop-vertex-top-line",
+     "status_at_snapshot": "complete"
+    }
+   ]
+  },
+  {
+   "key": "79184a1242c504bfb0eedb3fd727f914|gg-two_loop_born-1",
+   "stable_id": "79184a1242c504bfb0eedb3fd727f914",
+   "cell": "gg-two_loop_born-1",
+   "display_name": "D0398",
+   "chart": "m292_beam",
+   "dashboard_row_at_snapshot": {
+    "name": "D0398",
+    "family": "light-triangle-with-three-gluon-vertex-top-loop",
+    "group": "two-loop-families",
+    "integral_family": "M292c53ee32",
+    "status": "not_started"
+   },
+   "generator_label": "D0398",
+   "generator_label_differs_from_display_name": false,
+   "display_name_clashes": [
+    {
+     "stable_id": "5ddeb4b6b86da215e0566e370403043c",
+     "cell": "gg-two_loop_born-0",
+     "family": "two-loop-vertex-top-line",
+     "status_at_snapshot": "complete"
+    }
+   ]
+  },
+  {
+   "key": "fd72e2241aba690f9397eb5c37333b80|gg-two_loop_born-1",
+   "stable_id": "fd72e2241aba690f9397eb5c37333b80",
+   "cell": "gg-two_loop_born-1",
+   "display_name": "D0403",
+   "chart": "m292_beam",
+   "dashboard_row_at_snapshot": {
+    "name": "D0403",
+    "family": "light-triangle-with-three-gluon-vertex-top-loop",
+    "group": "two-loop-families",
+    "integral_family": "M292c53ee32",
+    "status": "not_started"
+   },
+   "generator_label": "D0403",
+   "generator_label_differs_from_display_name": false,
+   "display_name_clashes": [
+    {
+     "stable_id": "7eda21a9ee11167334dfb08efe615aee",
+     "cell": "gg-two_loop_born-0",
+     "family": "scaleless",
+     "status_at_snapshot": "complete"
+    }
+   ]
+  },
+  {
+   "key": "0995fe13c65245011cd63f24590b874e|gg-two_loop_born-1",
+   "stable_id": "0995fe13c65245011cd63f24590b874e",
+   "cell": "gg-two_loop_born-1",
+   "display_name": "D0404",
+   "chart": "m292_beam",
+   "dashboard_row_at_snapshot": {
+    "name": "D0404",
+    "family": "light-triangle-with-three-gluon-vertex-top-loop",
+    "group": "two-loop-families",
+    "integral_family": "M292c53ee32",
+    "status": "not_started"
+   },
+   "generator_label": "D0404",
+   "generator_label_differs_from_display_name": false,
+   "display_name_clashes": [
+    {
+     "stable_id": "c5a9d2d9f6719555a731f74566c2c1e8",
+     "cell": "gg-two_loop_born-0",
+     "family": "scaleless",
+     "status_at_snapshot": "complete"
+    }
+   ]
+  },
+  {
+   "key": "77cccb9e99a4b5fdace7081f5f590e76|gg-two_loop_born-1",
+   "stable_id": "77cccb9e99a4b5fdace7081f5f590e76",
+   "cell": "gg-two_loop_born-1",
+   "display_name": "D0405",
+   "chart": "m292_beam",
+   "dashboard_row_at_snapshot": {
+    "name": "D0405",
+    "family": "light-triangle-with-three-gluon-vertex-top-loop",
+    "group": "two-loop-families",
+    "integral_family": "M292c53ee32",
+    "status": "not_started"
+   },
+   "generator_label": "D0405",
+   "generator_label_differs_from_display_name": false,
+   "display_name_clashes": [
+    {
+     "stable_id": "0cd7f0302f366435ed6c5d5ad5184134",
+     "cell": "gg-two_loop_born-0",
+     "family": "scaleless",
+     "status_at_snapshot": "complete"
+    }
+   ]
+  },
+  {
+   "key": "93d20ccff5ef115ddf462be774862d82|gg-two_loop_born-1",
+   "stable_id": "93d20ccff5ef115ddf462be774862d82",
+   "cell": "gg-two_loop_born-1",
+   "display_name": "D0406",
+   "chart": "m292_beam",
+   "dashboard_row_at_snapshot": {
+    "name": "D0406",
+    "family": "light-triangle-with-three-gluon-vertex-top-loop",
+    "group": "two-loop-families",
+    "integral_family": "M292c53ee32",
+    "status": "not_started"
+   },
+   "generator_label": "D0406",
+   "generator_label_differs_from_display_name": false,
+   "display_name_clashes": [
+    {
+     "stable_id": "d1a2cf193a48050f3c3d28b80ca028c2",
+     "cell": "gg-two_loop_born-0",
+     "family": "scaleless",
+     "status_at_snapshot": "complete"
+    }
+   ]
+  },
+  {
+   "key": "e5dd38ef3130c471103e95619919f2a2|gg-two_loop_born-1",
+   "stable_id": "e5dd38ef3130c471103e95619919f2a2",
+   "cell": "gg-two_loop_born-1",
+   "display_name": "D0411",
+   "chart": "m292_heavy",
+   "dashboard_row_at_snapshot": {
+    "name": "D0411",
+    "family": "light-triangle-with-three-gluon-vertex-top-loop",
+    "group": "two-loop-families",
+    "integral_family": "M292c53ee32",
+    "status": "not_started"
+   },
+   "generator_label": "D0411",
+   "generator_label_differs_from_display_name": false,
+   "display_name_clashes": []
+  },
+  {
+   "key": "14abbbefe833170bdb887165bd2cba00|gg-two_loop_born-1",
+   "stable_id": "14abbbefe833170bdb887165bd2cba00",
+   "cell": "gg-two_loop_born-1",
+   "display_name": "D0412",
+   "chart": "m292_heavy",
+   "dashboard_row_at_snapshot": {
+    "name": "D0412",
+    "family": "light-triangle-with-three-gluon-vertex-top-loop",
+    "group": "two-loop-families",
+    "integral_family": "M292c53ee32",
+    "status": "not_started"
+   },
+   "generator_label": "D0412",
+   "generator_label_differs_from_display_name": false,
+   "display_name_clashes": []
+  },
+  {
+   "key": "6d4b3b15c4feb145e402535b4c3463a6|gg-two_loop_born-1",
+   "stable_id": "6d4b3b15c4feb145e402535b4c3463a6",
+   "cell": "gg-two_loop_born-1",
+   "display_name": "D0413",
+   "chart": "m292_heavy",
+   "dashboard_row_at_snapshot": {
+    "name": "D0413",
+    "family": "light-triangle-with-three-gluon-vertex-top-loop",
+    "group": "two-loop-families",
+    "integral_family": "M292c53ee32",
+    "status": "not_started"
+   },
+   "generator_label": "D0413",
+   "generator_label_differs_from_display_name": false,
+   "display_name_clashes": []
+  },
+  {
+   "key": "e834aa0ee0c3948512ec8acab31532d2|gg-two_loop_born-1",
+   "stable_id": "e834aa0ee0c3948512ec8acab31532d2",
+   "cell": "gg-two_loop_born-1",
+   "display_name": "D0414",
+   "chart": "m292_heavy",
+   "dashboard_row_at_snapshot": {
+    "name": "D0414",
+    "family": "light-triangle-with-three-gluon-vertex-top-loop",
+    "group": "two-loop-families",
+    "integral_family": "M292c53ee32",
+    "status": "not_started"
+   },
+   "generator_label": "D0414",
+   "generator_label_differs_from_display_name": false,
+   "display_name_clashes": []
+  },
+  {
+   "key": "0bdde422ec0eeadf1a0dce6292d82890|gg-two_loop_born-1",
+   "stable_id": "0bdde422ec0eeadf1a0dce6292d82890",
+   "cell": "gg-two_loop_born-1",
+   "display_name": "D0419",
+   "chart": "m292_heavy",
+   "dashboard_row_at_snapshot": {
+    "name": "D0419",
+    "family": "light-triangle-with-three-gluon-vertex-top-loop",
+    "group": "two-loop-families",
+    "integral_family": "M292c53ee32",
+    "status": "not_started"
+   },
+   "generator_label": "D0419",
+   "generator_label_differs_from_display_name": false,
+   "display_name_clashes": []
+  },
+  {
+   "key": "10b5e8dbe0f33e4970937e5ed2b01cae|gg-two_loop_born-1",
+   "stable_id": "10b5e8dbe0f33e4970937e5ed2b01cae",
+   "cell": "gg-two_loop_born-1",
+   "display_name": "D0420",
+   "chart": "m292_heavy",
+   "dashboard_row_at_snapshot": {
+    "name": "D0420",
+    "family": "light-triangle-with-three-gluon-vertex-top-loop",
+    "group": "two-loop-families",
+    "integral_family": "M292c53ee32",
+    "status": "not_started"
+   },
+   "generator_label": "D0420",
+   "generator_label_differs_from_display_name": false,
+   "display_name_clashes": []
+  },
+  {
+   "key": "5e3c21fa377e9c2ef300b1b7b72fb3a7|gg-two_loop_born-1",
+   "stable_id": "5e3c21fa377e9c2ef300b1b7b72fb3a7",
+   "cell": "gg-two_loop_born-1",
+   "display_name": "D0981",
+   "chart": "m292_heavy",
+   "dashboard_row_at_snapshot": {
+    "name": "D0981",
+    "family": "light-triangle-one-beam-top-line",
+    "group": "two-loop-families",
+    "integral_family": "M292c53ee32",
+    "status": "not_started"
+   },
+   "generator_label": "D0981",
+   "generator_label_differs_from_display_name": false,
+   "display_name_clashes": [
+    {
+     "stable_id": "7173f1e1801b6505f9dc5f38631c61ec",
+     "cell": "gg-two_loop_born-0",
+     "family": "scaleless",
+     "status_at_snapshot": "complete"
+    }
+   ]
+  },
+  {
+   "key": "dab0bc9e2bf2e5c614956daec7f3357f|gg-two_loop_born-1",
+   "stable_id": "dab0bc9e2bf2e5c614956daec7f3357f",
+   "cell": "gg-two_loop_born-1",
+   "display_name": "D0982",
+   "chart": "m292_heavy",
+   "dashboard_row_at_snapshot": {
+    "name": "D0982",
+    "family": "light-triangle-one-beam-top-line",
+    "group": "two-loop-families",
+    "integral_family": "M292c53ee32",
+    "status": "not_started"
+   },
+   "generator_label": "D0982",
+   "generator_label_differs_from_display_name": false,
+   "display_name_clashes": [
+    {
+     "stable_id": "aa62f908f3a2b69f588d817fecba10fa",
+     "cell": "gg-two_loop_born-0",
+     "family": "scaleless",
+     "status_at_snapshot": "complete"
+    }
+   ]
+  },
+  {
+   "key": "b0b9f57dbe1f075e907d5eb977e37c87|gg-two_loop_born-1",
+   "stable_id": "b0b9f57dbe1f075e907d5eb977e37c87",
+   "cell": "gg-two_loop_born-1",
+   "display_name": "D0984",
+   "chart": "m292_heavy",
+   "dashboard_row_at_snapshot": {
+    "name": "D0984",
+    "family": "light-triangle-one-beam-top-line",
+    "group": "two-loop-families",
+    "integral_family": "M292c53ee32",
+    "status": "not_started"
+   },
+   "generator_label": "D0984",
+   "generator_label_differs_from_display_name": false,
+   "display_name_clashes": [
+    {
+     "stable_id": "b9b99fb34eeb280d6281d1740f4f81d8",
+     "cell": "gg-two_loop_born-0",
+     "family": "scaleless",
+     "status_at_snapshot": "complete"
+    }
+   ]
+  },
+  {
+   "key": "d2dca556d9195d367d3db3d461f9e7bf|gg-two_loop_born-1",
+   "stable_id": "d2dca556d9195d367d3db3d461f9e7bf",
+   "cell": "gg-two_loop_born-1",
+   "display_name": "D0987",
+   "chart": "m292_heavy",
+   "dashboard_row_at_snapshot": {
+    "name": "D0987",
+    "family": "light-triangle-one-beam-top-line",
+    "group": "two-loop-families",
+    "integral_family": "M292c53ee32",
+    "status": "not_started"
+   },
+   "generator_label": "D0987",
+   "generator_label_differs_from_display_name": false,
+   "display_name_clashes": []
+  },
+  {
+   "key": "22c82945011b92eef3d8bc67e0161997|gg-two_loop_born-1",
+   "stable_id": "22c82945011b92eef3d8bc67e0161997",
+   "cell": "gg-two_loop_born-1",
+   "display_name": "D0988",
+   "chart": "m292_heavy",
+   "dashboard_row_at_snapshot": {
+    "name": "D0988",
+    "family": "light-triangle-one-beam-top-line",
+    "group": "two-loop-families",
+    "integral_family": "M292c53ee32",
+    "status": "not_started"
+   },
+   "generator_label": "D0988",
+   "generator_label_differs_from_display_name": false,
+   "display_name_clashes": []
+  },
+  {
+   "key": "d51a5b2bd2064f6637998bdabd90d1ff|gg-two_loop_born-1",
+   "stable_id": "d51a5b2bd2064f6637998bdabd90d1ff",
+   "cell": "gg-two_loop_born-1",
+   "display_name": "D0990",
+   "chart": "m292_heavy",
+   "dashboard_row_at_snapshot": {
+    "name": "D0990",
+    "family": "light-triangle-one-beam-top-line",
+    "group": "two-loop-families",
+    "integral_family": "M292c53ee32",
+    "status": "not_started"
+   },
+   "generator_label": "D0990",
+   "generator_label_differs_from_display_name": false,
+   "display_name_clashes": []
+  },
+  {
+   "key": "9427fa51f5f309065639654bdc4a2d0f|gg-two_loop_born-1",
+   "stable_id": "9427fa51f5f309065639654bdc4a2d0f",
+   "cell": "gg-two_loop_born-1",
+   "display_name": "D1001",
+   "chart": "m292_heavy",
+   "dashboard_row_at_snapshot": {
+    "name": "D1001",
+    "family": "light-triangle-one-beam-top-line",
+    "group": "two-loop-families",
+    "integral_family": "M292c53ee32",
+    "status": "not_started"
+   },
+   "generator_label": "D1001",
+   "generator_label_differs_from_display_name": false,
+   "display_name_clashes": []
+  },
+  {
+   "key": "1abb89cf63c431b2f1d87239e752250f|gg-two_loop_born-1",
+   "stable_id": "1abb89cf63c431b2f1d87239e752250f",
+   "cell": "gg-two_loop_born-1",
+   "display_name": "D1003",
+   "chart": "m292_heavy",
+   "dashboard_row_at_snapshot": {
+    "name": "D1003",
+    "family": "light-triangle-one-beam-top-line",
+    "group": "two-loop-families",
+    "integral_family": "M292c53ee32",
+    "status": "not_started"
+   },
+   "generator_label": "D1003",
+   "generator_label_differs_from_display_name": false,
+   "display_name_clashes": []
+  },
+  {
+   "key": "b99eb07968f106e6db46fd1913f6d9e3|gg-two_loop_born-1",
+   "stable_id": "b99eb07968f106e6db46fd1913f6d9e3",
+   "cell": "gg-two_loop_born-1",
+   "display_name": "D1020",
+   "chart": "m292_beam",
+   "dashboard_row_at_snapshot": {
+    "name": "D1020",
+    "family": "light-triangle-one-beam-top-line",
+    "group": "two-loop-families",
+    "integral_family": "M292c53ee32",
+    "status": "not_started"
+   },
+   "generator_label": "D1020",
+   "generator_label_differs_from_display_name": false,
+   "display_name_clashes": []
+  },
+  {
+   "key": "bb152079de2b3082218c4e15bc158ef7|gg-two_loop_born-1",
+   "stable_id": "bb152079de2b3082218c4e15bc158ef7",
+   "cell": "gg-two_loop_born-1",
+   "display_name": "D1021",
+   "chart": "m292_beam",
+   "dashboard_row_at_snapshot": {
+    "name": "D1021",
+    "family": "light-triangle-one-beam-top-line",
+    "group": "two-loop-families",
+    "integral_family": "M292c53ee32",
+    "status": "not_started"
+   },
+   "generator_label": "D1021",
+   "generator_label_differs_from_display_name": false,
+   "display_name_clashes": []
+  },
+  {
+   "key": "f63da6ca65adf396ee894b3c9cfe02c3|gg-two_loop_born-1",
+   "stable_id": "f63da6ca65adf396ee894b3c9cfe02c3",
+   "cell": "gg-two_loop_born-1",
+   "display_name": "D1022",
+   "chart": "m292_beam",
+   "dashboard_row_at_snapshot": {
+    "name": "D1022",
+    "family": "light-triangle-one-beam-top-line",
+    "group": "two-loop-families",
+    "integral_family": "M292c53ee32",
+    "status": "not_started"
+   },
+   "generator_label": "D1022",
+   "generator_label_differs_from_display_name": false,
+   "display_name_clashes": []
+  },
+  {
+   "key": "910fa6ab76185c66e021b5310d854d7f|gg-two_loop_born-1",
+   "stable_id": "910fa6ab76185c66e021b5310d854d7f",
+   "cell": "gg-two_loop_born-1",
+   "display_name": "D1023",
+   "chart": "m292_beam",
+   "dashboard_row_at_snapshot": {
+    "name": "D1023",
+    "family": "light-triangle-one-beam-top-line",
+    "group": "two-loop-families",
+    "integral_family": "M292c53ee32",
+    "status": "not_started"
+   },
+   "generator_label": "D1023",
+   "generator_label_differs_from_display_name": false,
+   "display_name_clashes": []
+  },
+  {
+   "key": "a894a6817c1ff5329539bccf0ce94057|gg-two_loop_born-1",
+   "stable_id": "a894a6817c1ff5329539bccf0ce94057",
+   "cell": "gg-two_loop_born-1",
+   "display_name": "D1024",
+   "chart": "m292_beam",
+   "dashboard_row_at_snapshot": {
+    "name": "D1024",
+    "family": "light-triangle-one-beam-top-line",
+    "group": "two-loop-families",
+    "integral_family": "M292c53ee32",
+    "status": "not_started"
+   },
+   "generator_label": "D1024",
+   "generator_label_differs_from_display_name": false,
+   "display_name_clashes": []
+  },
+  {
+   "key": "fb071898d92cd37eac94e4c4878d4f33|gg-two_loop_born-1",
+   "stable_id": "fb071898d92cd37eac94e4c4878d4f33",
+   "cell": "gg-two_loop_born-1",
+   "display_name": "D1025",
+   "chart": "m292_beam",
+   "dashboard_row_at_snapshot": {
+    "name": "D1025",
+    "family": "light-triangle-one-beam-top-line",
+    "group": "two-loop-families",
+    "integral_family": "M292c53ee32",
+    "status": "not_started"
+   },
+   "generator_label": "D1025",
+   "generator_label_differs_from_display_name": false,
+   "display_name_clashes": []
+  },
+  {
+   "key": "cead084798089a74fd856c2426f8e89d|gg-two_loop_born-1",
+   "stable_id": "cead084798089a74fd856c2426f8e89d",
+   "cell": "gg-two_loop_born-1",
+   "display_name": "D1026",
+   "chart": "m292_beam",
+   "dashboard_row_at_snapshot": {
+    "name": "D1026",
+    "family": "light-triangle-one-beam-top-line",
+    "group": "two-loop-families",
+    "integral_family": "M292c53ee32",
+    "status": "not_started"
+   },
+   "generator_label": "D1026",
+   "generator_label_differs_from_display_name": false,
+   "display_name_clashes": []
+  },
+  {
+   "key": "4b06bc04937732e4e58b1ecc719ce77d|gg-two_loop_born-1",
+   "stable_id": "4b06bc04937732e4e58b1ecc719ce77d",
+   "cell": "gg-two_loop_born-1",
+   "display_name": "D1028",
+   "chart": "m292_beam",
+   "dashboard_row_at_snapshot": {
+    "name": "D1028",
+    "family": "light-triangle-one-beam-top-line",
+    "group": "two-loop-families",
+    "integral_family": "M292c53ee32",
+    "status": "not_started"
+   },
+   "generator_label": "D1028",
+   "generator_label_differs_from_display_name": false,
+   "display_name_clashes": []
+  },
+  {
+   "key": "55486e678a8fddb7b27f55d2eadba8d0|gg-two_loop_born-0",
+   "stable_id": "55486e678a8fddb7b27f55d2eadba8d0",
+   "cell": "gg-two_loop_born-0",
+   "display_name": "D0098",
+   "chart": "m292_heavy",
+   "dashboard_row_at_snapshot": {
+    "name": "D0098",
+    "family": "planar-two-loop-pentagons",
+    "group": "two-loop-families",
+    "integral_family": "M292c53ee32",
+    "status": "not_started"
+   },
+   "generator_label": "D0098",
+   "generator_label_differs_from_display_name": false,
+   "display_name_clashes": []
+  },
+  {
+   "key": "f1f3d250850e82632153bbf25a0fb72c|gg-two_loop_born-0",
+   "stable_id": "f1f3d250850e82632153bbf25a0fb72c",
+   "cell": "gg-two_loop_born-0",
+   "display_name": "D0100",
+   "chart": "m292_heavy",
+   "dashboard_row_at_snapshot": {
+    "name": "D0100",
+    "family": "planar-two-loop-pentagons",
+    "group": "two-loop-families",
+    "integral_family": "M292c53ee32",
+    "status": "not_started"
+   },
+   "generator_label": "D0100",
+   "generator_label_differs_from_display_name": false,
+   "display_name_clashes": []
+  },
+  {
+   "key": "7548bb4fd602b3c5bf60709c6307604e|gg-two_loop_born-0",
+   "stable_id": "7548bb4fd602b3c5bf60709c6307604e",
+   "cell": "gg-two_loop_born-0",
+   "display_name": "D0103",
+   "chart": "m292_heavy",
+   "dashboard_row_at_snapshot": {
+    "name": "D0103",
+    "family": "planar-two-loop-boxes",
+    "group": "two-loop-families",
+    "integral_family": "M292c53ee32",
+    "status": "not_started"
+   },
+   "generator_label": "D0103",
+   "generator_label_differs_from_display_name": false,
+   "display_name_clashes": []
+  },
+  {
+   "key": "754125e2c9ef9edd8cfec5f9088018ca|gg-two_loop_born-0",
+   "stable_id": "754125e2c9ef9edd8cfec5f9088018ca",
+   "cell": "gg-two_loop_born-0",
+   "display_name": "D0105",
+   "chart": "m292_heavy",
+   "dashboard_row_at_snapshot": {
+    "name": "D0105",
+    "family": "planar-two-loop-boxes",
+    "group": "two-loop-families",
+    "integral_family": "M292c53ee32",
+    "status": "not_started"
+   },
+   "generator_label": "D0105",
+   "generator_label_differs_from_display_name": false,
+   "display_name_clashes": []
+  },
+  {
+   "key": "75937bb49a627c752a1066e22cc3d37e|gg-two_loop_born-0",
+   "stable_id": "75937bb49a627c752a1066e22cc3d37e",
+   "cell": "gg-two_loop_born-0",
+   "display_name": "D0106",
+   "chart": "m292_heavy",
+   "dashboard_row_at_snapshot": {
+    "name": "D0106",
+    "family": "planar-two-loop-boxes",
+    "group": "two-loop-families",
+    "integral_family": "M292c53ee32",
+    "status": "not_started"
+   },
+   "generator_label": "D0106",
+   "generator_label_differs_from_display_name": false,
+   "display_name_clashes": []
+  },
+  {
+   "key": "038a1383058b0b41c5bb43b078cca2da|gg-two_loop_born-0",
+   "stable_id": "038a1383058b0b41c5bb43b078cca2da",
+   "cell": "gg-two_loop_born-0",
+   "display_name": "D0108",
+   "chart": "m292_heavy",
+   "dashboard_row_at_snapshot": {
+    "name": "D0108",
+    "family": "planar-two-loop-boxes",
+    "group": "two-loop-families",
+    "integral_family": "M292c53ee32",
+    "status": "not_started"
+   },
+   "generator_label": "D0108",
+   "generator_label_differs_from_display_name": false,
+   "display_name_clashes": []
+  },
+  {
+   "key": "0aa3a6ba443c65d3ac77a6526addcbc4|gg-two_loop_born-0",
+   "stable_id": "0aa3a6ba443c65d3ac77a6526addcbc4",
+   "cell": "gg-two_loop_born-0",
+   "display_name": "D0117",
+   "chart": "m292_beam",
+   "dashboard_row_at_snapshot": {
+    "name": "D0117",
+    "family": "planar-two-loop-pentagons",
+    "group": "two-loop-families",
+    "integral_family": "M292c53ee32",
+    "status": "not_started"
+   },
+   "generator_label": "D0117",
+   "generator_label_differs_from_display_name": false,
+   "display_name_clashes": []
+  },
+  {
+   "key": "5688f0954400443b4c21167113f46760|gg-two_loop_born-0",
+   "stable_id": "5688f0954400443b4c21167113f46760",
+   "cell": "gg-two_loop_born-0",
+   "display_name": "D0119",
+   "chart": "m292_beam",
+   "dashboard_row_at_snapshot": {
+    "name": "D0119",
+    "family": "planar-two-loop-pentagons",
+    "group": "two-loop-families",
+    "integral_family": "M292c53ee32",
+    "status": "not_started"
+   },
+   "generator_label": "D0119",
+   "generator_label_differs_from_display_name": false,
+   "display_name_clashes": []
+  },
+  {
+   "key": "b2d3f89696a2fc61bac49797bc686662|gg-two_loop_born-0",
+   "stable_id": "b2d3f89696a2fc61bac49797bc686662",
+   "cell": "gg-two_loop_born-0",
+   "display_name": "D0120",
+   "chart": "m292_beam",
+   "dashboard_row_at_snapshot": {
+    "name": "D0120",
+    "family": "planar-two-loop-boxes",
+    "group": "two-loop-families",
+    "integral_family": "M292c53ee32",
+    "status": "not_started"
+   },
+   "generator_label": "D0120",
+   "generator_label_differs_from_display_name": false,
+   "display_name_clashes": [
+    {
+     "stable_id": "ea66bc4c561e4e51094a6b0d4c1c4e18",
+     "cell": "gg-two_loop_born-1",
+     "family": "massless-light-triangle-or-box-with-gluon-self-coupling",
+     "status_at_snapshot": "complete"
+    }
+   ]
+  },
+  {
+   "key": "82264d3ba800107dbfbee8814a9c007e|gg-two_loop_born-0",
+   "stable_id": "82264d3ba800107dbfbee8814a9c007e",
+   "cell": "gg-two_loop_born-0",
+   "display_name": "D0122",
+   "chart": "m292_beam",
+   "dashboard_row_at_snapshot": {
+    "name": "D0122",
+    "family": "planar-two-loop-boxes",
+    "group": "two-loop-families",
+    "integral_family": "M292c53ee32",
+    "status": "not_started"
+   },
+   "generator_label": "D0122",
+   "generator_label_differs_from_display_name": false,
+   "display_name_clashes": [
+    {
+     "stable_id": "0df4687627c32b41463c42afadc84644",
+     "cell": "gg-two_loop_born-1",
+     "family": "massless-light-triangle-or-box-with-gluon-self-coupling",
+     "status_at_snapshot": "complete"
+    }
+   ]
+  },
+  {
+   "key": "a0d0b3c510d3823172c0f73b5d5b9732|gg-two_loop_born-0",
+   "stable_id": "a0d0b3c510d3823172c0f73b5d5b9732",
+   "cell": "gg-two_loop_born-0",
+   "display_name": "D0125",
+   "chart": "m292_beam",
+   "dashboard_row_at_snapshot": {
+    "name": "D0125",
+    "family": "planar-two-loop-boxes",
+    "group": "two-loop-families",
+    "integral_family": "M292c53ee32",
+    "status": "not_started"
+   },
+   "generator_label": "D0125",
+   "generator_label_differs_from_display_name": false,
+   "display_name_clashes": [
+    {
+     "stable_id": "6dbe159487ef32662a9dbbb56c34481f",
+     "cell": "gg-two_loop_born-1",
+     "family": "massless-light-triangle-or-box-with-gluon-self-coupling",
+     "status_at_snapshot": "complete"
+    }
+   ]
+  },
+  {
+   "key": "e6ed90754709ffb9c1e05a3bbedebf0e|gg-two_loop_born-0",
+   "stable_id": "e6ed90754709ffb9c1e05a3bbedebf0e",
+   "cell": "gg-two_loop_born-0",
+   "display_name": "D0127",
+   "chart": "m292_beam",
+   "dashboard_row_at_snapshot": {
+    "name": "D0127",
+    "family": "planar-two-loop-boxes",
+    "group": "two-loop-families",
+    "integral_family": "M292c53ee32",
+    "status": "not_started"
+   },
+   "generator_label": "D0127",
+   "generator_label_differs_from_display_name": false,
+   "display_name_clashes": [
+    {
+     "stable_id": "586b2dcb75a87492267a72ca2536efaf",
+     "cell": "gg-two_loop_born-1",
+     "family": "massless-light-triangle-or-box-with-gluon-self-coupling",
+     "status_at_snapshot": "complete"
+    }
+   ]
+  },
+  {
+   "key": "c76f7fc41bbd0550e9c7f353b00b9001|gg-two_loop_born-0",
+   "stable_id": "c76f7fc41bbd0550e9c7f353b00b9001",
+   "cell": "gg-two_loop_born-0",
+   "display_name": "D0183",
+   "chart": "m292_heavy",
+   "dashboard_row_at_snapshot": {
+    "name": "D0183",
+    "family": "two-loop-vertex-top-line",
+    "group": "two-loop-families",
+    "integral_family": "M292c53ee32",
+    "status": "not_started"
+   },
+   "generator_label": "D0167",
+   "generator_label_differs_from_display_name": true,
+   "display_name_clashes": []
+  },
+  {
+   "key": "38cfc677025b59b0c0f19bb92902cad9|gg-two_loop_born-0",
+   "stable_id": "38cfc677025b59b0c0f19bb92902cad9",
+   "cell": "gg-two_loop_born-0",
+   "display_name": "D0184",
+   "chart": "m292_heavy",
+   "dashboard_row_at_snapshot": {
+    "name": "D0184",
+    "family": "planar-two-loop-boxes",
+    "group": "two-loop-families",
+    "integral_family": "M292c53ee32",
+    "status": "not_started"
+   },
+   "generator_label": "D0168",
+   "generator_label_differs_from_display_name": true,
+   "display_name_clashes": []
+  },
+  {
+   "key": "84c75a7c543ce518703b3d4facf87fd9|gg-two_loop_born-0",
+   "stable_id": "84c75a7c543ce518703b3d4facf87fd9",
+   "cell": "gg-two_loop_born-0",
+   "display_name": "D0186",
+   "chart": "m292_heavy",
+   "dashboard_row_at_snapshot": {
+    "name": "D0186",
+    "family": "two-loop-vertex-top-line",
+    "group": "two-loop-families",
+    "integral_family": "M292c53ee32",
+    "status": "not_started"
+   },
+   "generator_label": "D0170",
+   "generator_label_differs_from_display_name": true,
+   "display_name_clashes": []
+  },
+  {
+   "key": "399c4228d2b13a00d14c1878b090af51|gg-two_loop_born-0",
+   "stable_id": "399c4228d2b13a00d14c1878b090af51",
+   "cell": "gg-two_loop_born-0",
+   "display_name": "D0189",
+   "chart": "m292_heavy",
+   "dashboard_row_at_snapshot": {
+    "name": "D0189",
+    "family": "two-loop-vertex-top-line",
+    "group": "two-loop-families",
+    "integral_family": "M292c53ee32",
+    "status": "not_started"
+   },
+   "generator_label": "D0173",
+   "generator_label_differs_from_display_name": true,
+   "display_name_clashes": []
+  },
+  {
+   "key": "803c9cb0b969a0e058991dc05b7194a9|gg-two_loop_born-0",
+   "stable_id": "803c9cb0b969a0e058991dc05b7194a9",
+   "cell": "gg-two_loop_born-0",
+   "display_name": "D0190",
+   "chart": "m292_heavy",
+   "dashboard_row_at_snapshot": {
+    "name": "D0190",
+    "family": "planar-two-loop-boxes",
+    "group": "two-loop-families",
+    "integral_family": "M292c53ee32",
+    "status": "not_started"
+   },
+   "generator_label": "D0174",
+   "generator_label_differs_from_display_name": true,
+   "display_name_clashes": []
+  },
+  {
+   "key": "6945cded0676bd0869e0f90f4cb3e369|gg-two_loop_born-0",
+   "stable_id": "6945cded0676bd0869e0f90f4cb3e369",
+   "cell": "gg-two_loop_born-0",
+   "display_name": "D0192",
+   "chart": "m292_heavy",
+   "dashboard_row_at_snapshot": {
+    "name": "D0192",
+    "family": "two-loop-vertex-top-line",
+    "group": "two-loop-families",
+    "integral_family": "M292c53ee32",
+    "status": "not_started"
+   },
+   "generator_label": "D0176",
+   "generator_label_differs_from_display_name": true,
+   "display_name_clashes": []
+  },
+  {
+   "key": "5f70a7d2ccd11d00ba321410513666b1|gg-two_loop_born-0",
+   "stable_id": "5f70a7d2ccd11d00ba321410513666b1",
+   "cell": "gg-two_loop_born-0",
+   "display_name": "D0203",
+   "chart": "m292_heavy",
+   "dashboard_row_at_snapshot": {
+    "name": "D0203",
+    "family": "two-loop-vertex-top-line",
+    "group": "two-loop-families",
+    "integral_family": "M292c53ee32",
+    "status": "not_started"
+   },
+   "generator_label": "D0187",
+   "generator_label_differs_from_display_name": true,
+   "display_name_clashes": []
+  },
+  {
+   "key": "3561c82b87603d2c3de0603a6ade6fb1|gg-two_loop_born-0",
+   "stable_id": "3561c82b87603d2c3de0603a6ade6fb1",
+   "cell": "gg-two_loop_born-0",
+   "display_name": "D0205",
+   "chart": "m292_heavy",
+   "dashboard_row_at_snapshot": {
+    "name": "D0205",
+    "family": "two-loop-vertex-top-line",
+    "group": "two-loop-families",
+    "integral_family": "M292c53ee32",
+    "status": "not_started"
+   },
+   "generator_label": "D0189",
+   "generator_label_differs_from_display_name": true,
+   "display_name_clashes": []
+  },
+  {
+   "key": "7c8a6976756f24d8028d6bcde7b5ce25|gg-two_loop_born-0",
+   "stable_id": "7c8a6976756f24d8028d6bcde7b5ce25",
+   "cell": "gg-two_loop_born-0",
+   "display_name": "D0222",
+   "chart": "m292_beam",
+   "dashboard_row_at_snapshot": {
+    "name": "D0222",
+    "family": "two-loop-vertex-top-line",
+    "group": "two-loop-families",
+    "integral_family": "M292c53ee32",
+    "status": "not_started"
+   },
+   "generator_label": "D0206",
+   "generator_label_differs_from_display_name": true,
+   "display_name_clashes": []
+  },
+  {
+   "key": "072c5d22c31c60543a734665b2059171|gg-two_loop_born-0",
+   "stable_id": "072c5d22c31c60543a734665b2059171",
+   "cell": "gg-two_loop_born-0",
+   "display_name": "D0223",
+   "chart": "m292_beam",
+   "dashboard_row_at_snapshot": {
+    "name": "D0223",
+    "family": "planar-two-loop-boxes",
+    "group": "two-loop-families",
+    "integral_family": "M292c53ee32",
+    "status": "not_started"
+   },
+   "generator_label": "D0207",
+   "generator_label_differs_from_display_name": true,
+   "display_name_clashes": []
+  },
+  {
+   "key": "2d1b45d187ba1f1844db847302cc0d65|gg-two_loop_born-0",
+   "stable_id": "2d1b45d187ba1f1844db847302cc0d65",
+   "cell": "gg-two_loop_born-0",
+   "display_name": "D0224",
+   "chart": "m292_beam",
+   "dashboard_row_at_snapshot": {
+    "name": "D0224",
+    "family": "two-loop-vertex-top-line",
+    "group": "two-loop-families",
+    "integral_family": "M292c53ee32",
+    "status": "not_started"
+   },
+   "generator_label": "D0208",
+   "generator_label_differs_from_display_name": true,
+   "display_name_clashes": []
+  },
+  {
+   "key": "b93e182617a78710cf20ed576dadb119|gg-two_loop_born-0",
+   "stable_id": "b93e182617a78710cf20ed576dadb119",
+   "cell": "gg-two_loop_born-0",
+   "display_name": "D0225",
+   "chart": "m292_beam",
+   "dashboard_row_at_snapshot": {
+    "name": "D0225",
+    "family": "two-loop-vertex-top-line",
+    "group": "two-loop-families",
+    "integral_family": "M292c53ee32",
+    "status": "not_started"
+   },
+   "generator_label": "D0209",
+   "generator_label_differs_from_display_name": true,
+   "display_name_clashes": []
+  },
+  {
+   "key": "df09943b515e9a9486114012831f75b1|gg-two_loop_born-0",
+   "stable_id": "df09943b515e9a9486114012831f75b1",
+   "cell": "gg-two_loop_born-0",
+   "display_name": "D0226",
+   "chart": "m292_beam",
+   "dashboard_row_at_snapshot": {
+    "name": "D0226",
+    "family": "planar-two-loop-boxes",
+    "group": "two-loop-families",
+    "integral_family": "M292c53ee32",
+    "status": "not_started"
+   },
+   "generator_label": "D0210",
+   "generator_label_differs_from_display_name": true,
+   "display_name_clashes": []
+  },
+  {
+   "key": "3322ce2991f3e150997331dbe0025e65|gg-two_loop_born-0",
+   "stable_id": "3322ce2991f3e150997331dbe0025e65",
+   "cell": "gg-two_loop_born-0",
+   "display_name": "D0227",
+   "chart": "m292_beam",
+   "dashboard_row_at_snapshot": {
+    "name": "D0227",
+    "family": "two-loop-vertex-top-line",
+    "group": "two-loop-families",
+    "integral_family": "M292c53ee32",
+    "status": "not_started"
+   },
+   "generator_label": "D0211",
+   "generator_label_differs_from_display_name": true,
+   "display_name_clashes": []
+  },
+  {
+   "key": "c06a7057365d551642207c9981e0fc97|gg-two_loop_born-0",
+   "stable_id": "c06a7057365d551642207c9981e0fc97",
+   "cell": "gg-two_loop_born-0",
+   "display_name": "D0228",
+   "chart": "m292_beam",
+   "dashboard_row_at_snapshot": {
+    "name": "D0228",
+    "family": "two-loop-vertex-top-line",
+    "group": "two-loop-families",
+    "integral_family": "M292c53ee32",
+    "status": "not_started"
+   },
+   "generator_label": "D0212",
+   "generator_label_differs_from_display_name": true,
+   "display_name_clashes": []
+  },
+  {
+   "key": "598012cb797431561376e33ff18457d7|gg-two_loop_born-0",
+   "stable_id": "598012cb797431561376e33ff18457d7",
+   "cell": "gg-two_loop_born-0",
+   "display_name": "D0230",
+   "chart": "m292_beam",
+   "dashboard_row_at_snapshot": {
+    "name": "D0230",
+    "family": "two-loop-vertex-top-line",
+    "group": "two-loop-families",
+    "integral_family": "M292c53ee32",
+    "status": "not_started"
+   },
+   "generator_label": "D0214",
+   "generator_label_differs_from_display_name": true,
+   "display_name_clashes": []
+  },
+  {
+   "key": "72c5d60c796c917f8901e88bc83161cc|gg-two_loop_born-0",
+   "stable_id": "72c5d60c796c917f8901e88bc83161cc",
+   "cell": "gg-two_loop_born-0",
+   "display_name": "D0538",
+   "chart": "m292_beam",
+   "dashboard_row_at_snapshot": {
+    "name": "D0538",
+    "family": "planar-two-loop-pentagons",
+    "group": "two-loop-families",
+    "integral_family": "M292c53ee32",
+    "status": "not_started"
+   },
+   "generator_label": "D0490",
+   "generator_label_differs_from_display_name": true,
+   "display_name_clashes": []
+  },
+  {
+   "key": "8476e0a45a8a523f8d9604b04c6d6894|gg-two_loop_born-0",
+   "stable_id": "8476e0a45a8a523f8d9604b04c6d6894",
+   "cell": "gg-two_loop_born-0",
+   "display_name": "D0539",
+   "chart": "m292_heavy",
+   "dashboard_row_at_snapshot": {
+    "name": "D0539",
+    "family": "planar-two-loop-pentagons",
+    "group": "two-loop-families",
+    "integral_family": "M292c53ee32",
+    "status": "not_started"
+   },
+   "generator_label": "D0491",
+   "generator_label_differs_from_display_name": true,
+   "display_name_clashes": []
+  },
+  {
+   "key": "5f50c8484edec76f84b74b4ae2121e14|gg-two_loop_born-0",
+   "stable_id": "5f50c8484edec76f84b74b4ae2121e14",
+   "cell": "gg-two_loop_born-0",
+   "display_name": "D0551",
+   "chart": "m292_beam",
+   "dashboard_row_at_snapshot": {
+    "name": "D0551",
+    "family": "planar-two-loop-boxes",
+    "group": "two-loop-families",
+    "integral_family": "M292c53ee32",
+    "status": "not_started"
+   },
+   "generator_label": "D0503",
+   "generator_label_differs_from_display_name": true,
+   "display_name_clashes": []
+  },
+  {
+   "key": "1ca4c9c863a6f277ed70034539a70b74|gg-two_loop_born-0",
+   "stable_id": "1ca4c9c863a6f277ed70034539a70b74",
+   "cell": "gg-two_loop_born-0",
+   "display_name": "D0555",
+   "chart": "m292_heavy",
+   "dashboard_row_at_snapshot": {
+    "name": "D0555",
+    "family": "planar-two-loop-boxes",
+    "group": "two-loop-families",
+    "integral_family": "M292c53ee32",
+    "status": "not_started"
+   },
+   "generator_label": "D0507",
+   "generator_label_differs_from_display_name": true,
+   "display_name_clashes": []
+  },
+  {
+   "key": "8836358b80826d1d519a7e28a1773bfa|gg-two_loop_born-0",
+   "stable_id": "8836358b80826d1d519a7e28a1773bfa",
+   "cell": "gg-two_loop_born-0",
+   "display_name": "D0566",
+   "chart": "m292_beam",
+   "dashboard_row_at_snapshot": {
+    "name": "D0566",
+    "family": "planar-two-loop-boxes",
+    "group": "two-loop-families",
+    "integral_family": "M292c53ee32",
+    "status": "not_started"
+   },
+   "generator_label": "D0518",
+   "generator_label_differs_from_display_name": true,
+   "display_name_clashes": []
+  },
+  {
+   "key": "9f30a3620db45eddbbed5557e9cb9d02|gg-two_loop_born-0",
+   "stable_id": "9f30a3620db45eddbbed5557e9cb9d02",
+   "cell": "gg-two_loop_born-0",
+   "display_name": "D0567",
+   "chart": "m292_heavy",
+   "dashboard_row_at_snapshot": {
+    "name": "D0567",
+    "family": "planar-two-loop-boxes",
+    "group": "two-loop-families",
+    "integral_family": "M292c53ee32",
+    "status": "not_started"
+   },
+   "generator_label": "D0519",
+   "generator_label_differs_from_display_name": true,
+   "display_name_clashes": []
+  },
+  {
+   "key": "976c142f631ca28204c60af614821d43|gg-two_loop_born-0",
+   "stable_id": "976c142f631ca28204c60af614821d43",
+   "cell": "gg-two_loop_born-0",
+   "display_name": "D0832",
+   "chart": "m292_heavy",
+   "dashboard_row_at_snapshot": {
+    "name": "D0832",
+    "family": "two-loop-vertex-top-line",
+    "group": "two-loop-families",
+    "integral_family": "M292c53ee32",
+    "status": "not_started"
+   },
+   "generator_label": "D0728",
+   "generator_label_differs_from_display_name": true,
+   "display_name_clashes": []
+  },
+  {
+   "key": "764a8f5c1b1f9b1ae6a6c6031c65bb0b|gg-two_loop_born-0",
+   "stable_id": "764a8f5c1b1f9b1ae6a6c6031c65bb0b",
+   "cell": "gg-two_loop_born-0",
+   "display_name": "D0833",
+   "chart": "m292_heavy",
+   "dashboard_row_at_snapshot": {
+    "name": "D0833",
+    "family": "planar-two-loop-boxes",
+    "group": "two-loop-families",
+    "integral_family": "M292c53ee32",
+    "status": "not_started"
+   },
+   "generator_label": "D0729",
+   "generator_label_differs_from_display_name": true,
+   "display_name_clashes": []
+  },
+  {
+   "key": "fe4d75c6fb2b89f291810b1b5ebfbab3|gg-two_loop_born-0",
+   "stable_id": "fe4d75c6fb2b89f291810b1b5ebfbab3",
+   "cell": "gg-two_loop_born-0",
+   "display_name": "D0835",
+   "chart": "m292_heavy",
+   "dashboard_row_at_snapshot": {
+    "name": "D0835",
+    "family": "two-loop-vertex-top-line",
+    "group": "two-loop-families",
+    "integral_family": "M292c53ee32",
+    "status": "not_started"
+   },
+   "generator_label": "D0731",
+   "generator_label_differs_from_display_name": true,
+   "display_name_clashes": []
+  },
+  {
+   "key": "58fb800407e00c9ef76cc1524f040d93|gg-two_loop_born-0",
+   "stable_id": "58fb800407e00c9ef76cc1524f040d93",
+   "cell": "gg-two_loop_born-0",
+   "display_name": "D0854",
+   "chart": "m292_heavy",
+   "dashboard_row_at_snapshot": {
+    "name": "D0854",
+    "family": "two-loop-vertex-top-line",
+    "group": "two-loop-families",
+    "integral_family": "M292c53ee32",
+    "status": "not_started"
+   },
+   "generator_label": "D0750",
+   "generator_label_differs_from_display_name": true,
+   "display_name_clashes": [
+    {
+     "stable_id": "b34095a734ea831f43200365608a34da",
+     "cell": "gg-two_loop_born-1",
+     "family": "massless-light-bubble-in-gluon-loop",
+     "status_at_snapshot": "complete"
+    }
+   ]
+  },
+  {
+   "key": "4a487697625b50ee29084ec2e0c3d2ab|gg-two_loop_born-0",
+   "stable_id": "4a487697625b50ee29084ec2e0c3d2ab",
+   "cell": "gg-two_loop_born-0",
+   "display_name": "D0885",
+   "chart": "m292_beam",
+   "dashboard_row_at_snapshot": {
+    "name": "D0885",
+    "family": "two-loop-vertex-top-line",
+    "group": "two-loop-families",
+    "integral_family": "M292c53ee32",
+    "status": "not_started"
+   },
+   "generator_label": "D0781",
+   "generator_label_differs_from_display_name": true,
+   "display_name_clashes": []
+  },
+  {
+   "key": "72d3710f7a02581e3a3c815e8b7cac67|gg-two_loop_born-0",
+   "stable_id": "72d3710f7a02581e3a3c815e8b7cac67",
+   "cell": "gg-two_loop_born-0",
+   "display_name": "D0886",
+   "chart": "m292_beam",
+   "dashboard_row_at_snapshot": {
+    "name": "D0886",
+    "family": "two-loop-vertex-top-line",
+    "group": "two-loop-families",
+    "integral_family": "M292c53ee32",
+    "status": "not_started"
+   },
+   "generator_label": "D0782",
+   "generator_label_differs_from_display_name": true,
+   "display_name_clashes": []
+  },
+  {
+   "key": "30e69415e14f406af6c06d53078f117f|gg-two_loop_born-0",
+   "stable_id": "30e69415e14f406af6c06d53078f117f",
+   "cell": "gg-two_loop_born-0",
+   "display_name": "D0887",
+   "chart": "m292_beam",
+   "dashboard_row_at_snapshot": {
+    "name": "D0887",
+    "family": "planar-two-loop-boxes",
+    "group": "two-loop-families",
+    "integral_family": "M292c53ee32",
+    "status": "not_started"
+   },
+   "generator_label": "D0783",
+   "generator_label_differs_from_display_name": true,
+   "display_name_clashes": []
+  },
+  {
+   "key": "c34172bc46e231fc3ef5ccea78f5b8c5|gg-two_loop_born-0",
+   "stable_id": "c34172bc46e231fc3ef5ccea78f5b8c5",
+   "cell": "gg-two_loop_born-0",
+   "display_name": "D0894",
+   "chart": "m292_beam",
+   "dashboard_row_at_snapshot": {
+    "name": "D0894",
+    "family": "two-loop-vertex-top-line",
+    "group": "two-loop-families",
+    "integral_family": "M292c53ee32",
+    "status": "not_started"
+   },
+   "generator_label": "D0790",
+   "generator_label_differs_from_display_name": true,
+   "display_name_clashes": []
+  },
+  {
+   "key": "2bfaf6a16ff7fa6905f6b9a62f6a27e8|gg-two_loop_born-0",
+   "stable_id": "2bfaf6a16ff7fa6905f6b9a62f6a27e8",
+   "cell": "gg-two_loop_born-0",
+   "display_name": "D0926",
+   "chart": "m292_beam",
+   "dashboard_row_at_snapshot": {
+    "name": "D0926",
+    "family": "planar-two-loop-pentagons",
+    "group": "two-loop-families",
+    "integral_family": "M292c53ee32",
+    "status": "not_started"
+   },
+   "generator_label": "D0822",
+   "generator_label_differs_from_display_name": true,
+   "display_name_clashes": [
+    {
+     "stable_id": "43e62a4bc7d7d53e13d802f6ab809cab",
+     "cell": "gg-two_loop_born-1",
+     "family": "massless-two-loop-light-subgraph",
+     "status_at_snapshot": "complete"
+    }
+   ]
+  },
+  {
+   "key": "61174e046728eea77a5961d64458b43e|gg-two_loop_born-0",
+   "stable_id": "61174e046728eea77a5961d64458b43e",
+   "cell": "gg-two_loop_born-0",
+   "display_name": "D0932",
+   "chart": "m292_beam",
+   "dashboard_row_at_snapshot": {
+    "name": "D0932",
+    "family": "planar-two-loop-boxes",
+    "group": "two-loop-families",
+    "integral_family": "M292c53ee32",
+    "status": "not_started"
+   },
+   "generator_label": "D0828",
+   "generator_label_differs_from_display_name": true,
+   "display_name_clashes": [
+    {
+     "stable_id": "9e34118f67dc742e3747cbc8ab168ff7",
+     "cell": "gg-two_loop_born-1",
+     "family": "massless-two-loop-light-subgraph",
+     "status_at_snapshot": "complete"
+    }
+   ]
+  },
+  {
+   "key": "47791f2318a6e233e234c0b5306ec5ca|gg-two_loop_born-0",
+   "stable_id": "47791f2318a6e233e234c0b5306ec5ca",
+   "cell": "gg-two_loop_born-0",
+   "display_name": "D0940",
+   "chart": "m292_beam",
+   "dashboard_row_at_snapshot": {
+    "name": "D0940",
+    "family": "planar-two-loop-boxes",
+    "group": "two-loop-families",
+    "integral_family": "M292c53ee32",
+    "status": "not_started"
+   },
+   "generator_label": "D0836",
+   "generator_label_differs_from_display_name": true,
+   "display_name_clashes": [
+    {
+     "stable_id": "3ad7f165573015c917fa94c494825cbe",
+     "cell": "gg-two_loop_born-1",
+     "family": "light-box-both-beams-top-line",
+     "status_at_snapshot": "complete"
+    }
+   ]
+  },
+  {
+   "key": "2e59d1f9fbbe9129ff22dd513b4d3318|gg-two_loop_born-0",
+   "stable_id": "2e59d1f9fbbe9129ff22dd513b4d3318",
+   "cell": "gg-two_loop_born-0",
+   "display_name": "D0958",
+   "chart": "m292_heavy",
+   "dashboard_row_at_snapshot": {
+    "name": "D0958",
+    "family": "planar-two-loop-pentagons",
+    "group": "two-loop-families",
+    "integral_family": "M292c53ee32",
+    "status": "not_started"
+   },
+   "generator_label": "D0854",
+   "generator_label_differs_from_display_name": true,
+   "display_name_clashes": [
+    {
+     "stable_id": "83566ac9876d0752416a084f8a4cc97b",
+     "cell": "gg-two_loop_born-1",
+     "family": "factorised-light-triangle",
+     "status_at_snapshot": "complete"
+    }
+   ]
+  },
+  {
+   "key": "ad8757cbf4ed85175357e935c15a8d5e|gg-two_loop_born-0",
+   "stable_id": "ad8757cbf4ed85175357e935c15a8d5e",
+   "cell": "gg-two_loop_born-0",
+   "display_name": "D0966",
+   "chart": "m292_heavy",
+   "dashboard_row_at_snapshot": {
+    "name": "D0966",
+    "family": "planar-two-loop-boxes",
+    "group": "two-loop-families",
+    "integral_family": "M292c53ee32",
+    "status": "not_started"
+   },
+   "generator_label": "D0862",
+   "generator_label_differs_from_display_name": true,
+   "display_name_clashes": [
+    {
+     "stable_id": "5c3698f2089adc0fe833149cda0e7c0e",
+     "cell": "gg-two_loop_born-1",
+     "family": "nlnh-closed-top-and-light-loop",
+     "status_at_snapshot": "complete"
+    }
+   ]
+  },
+  {
+   "key": "6533448fafa56ff3e25f81e5dc364eba|gg-two_loop_born-0",
+   "stable_id": "6533448fafa56ff3e25f81e5dc364eba",
+   "cell": "gg-two_loop_born-0",
+   "display_name": "D0972",
+   "chart": "m292_heavy",
+   "dashboard_row_at_snapshot": {
+    "name": "D0972",
+    "family": "planar-two-loop-boxes",
+    "group": "two-loop-families",
+    "integral_family": "M292c53ee32",
+    "status": "not_started"
+   },
+   "generator_label": "D0868",
+   "generator_label_differs_from_display_name": true,
+   "display_name_clashes": [
+    {
+     "stable_id": "0292ecf5f17ab4c6aac922d3fb9da84f",
+     "cell": "gg-two_loop_born-1",
+     "family": "factorised-light-triangle",
+     "status_at_snapshot": "complete"
+    }
+   ]
+  },
+  {
+   "key": "9aa165d4569e5df1185310f34e87021a|gg-two_loop_born-0",
+   "stable_id": "9aa165d4569e5df1185310f34e87021a",
+   "cell": "gg-two_loop_born-0",
+   "display_name": "D1875",
+   "chart": "m292_heavy",
+   "dashboard_row_at_snapshot": {
+    "name": "D1875",
+    "family": "two-loop-vertex-top-line",
+    "group": "two-loop-families",
+    "integral_family": "M292c53ee32",
+    "status": "not_started"
+   },
+   "generator_label": "D1511",
+   "generator_label_differs_from_display_name": true,
+   "display_name_clashes": []
+  },
+  {
+   "key": "bc201cf01a21b5d1e3e53dd6dcb9e3d6|gg-two_loop_born-0",
+   "stable_id": "bc201cf01a21b5d1e3e53dd6dcb9e3d6",
+   "cell": "gg-two_loop_born-0",
+   "display_name": "D1876",
+   "chart": "m292_heavy",
+   "dashboard_row_at_snapshot": {
+    "name": "D1876",
+    "family": "planar-two-loop-boxes",
+    "group": "two-loop-families",
+    "integral_family": "M292c53ee32",
+    "status": "not_started"
+   },
+   "generator_label": "D1512",
+   "generator_label_differs_from_display_name": true,
+   "display_name_clashes": []
+  },
+  {
+   "key": "14b9d966f4376ebd7e01b0fb09c058e2|gg-two_loop_born-0",
+   "stable_id": "14b9d966f4376ebd7e01b0fb09c058e2",
+   "cell": "gg-two_loop_born-0",
+   "display_name": "D1878",
+   "chart": "m292_heavy",
+   "dashboard_row_at_snapshot": {
+    "name": "D1878",
+    "family": "two-loop-vertex-top-line",
+    "group": "two-loop-families",
+    "integral_family": "M292c53ee32",
+    "status": "not_started"
+   },
+   "generator_label": "D1514",
+   "generator_label_differs_from_display_name": true,
+   "display_name_clashes": []
+  },
+  {
+   "key": "c727b096d421a7192166d6f9859a1cee|gg-two_loop_born-0",
+   "stable_id": "c727b096d421a7192166d6f9859a1cee",
+   "cell": "gg-two_loop_born-0",
+   "display_name": "D1891",
+   "chart": "m292_heavy",
+   "dashboard_row_at_snapshot": {
+    "name": "D1891",
+    "family": "two-loop-vertex-top-line",
+    "group": "two-loop-families",
+    "integral_family": "M292c53ee32",
+    "status": "not_started"
+   },
+   "generator_label": "D1527",
+   "generator_label_differs_from_display_name": true,
+   "display_name_clashes": []
+  },
+  {
+   "key": "815342b5bca08db16da9082e78e9d312|gg-two_loop_born-0",
+   "stable_id": "815342b5bca08db16da9082e78e9d312",
+   "cell": "gg-two_loop_born-0",
+   "display_name": "D1924",
+   "chart": "m292_beam",
+   "dashboard_row_at_snapshot": {
+    "name": "D1924",
+    "family": "two-loop-vertex-top-line",
+    "group": "two-loop-families",
+    "integral_family": "M292c53ee32",
+    "status": "not_started"
+   },
+   "generator_label": "D1560",
+   "generator_label_differs_from_display_name": true,
+   "display_name_clashes": []
+  },
+  {
+   "key": "65a766f0930399b7626c98fa6428bf08|gg-two_loop_born-0",
+   "stable_id": "65a766f0930399b7626c98fa6428bf08",
+   "cell": "gg-two_loop_born-0",
+   "display_name": "D1925",
+   "chart": "m292_beam",
+   "dashboard_row_at_snapshot": {
+    "name": "D1925",
+    "family": "two-loop-vertex-top-line",
+    "group": "two-loop-families",
+    "integral_family": "M292c53ee32",
+    "status": "not_started"
+   },
+   "generator_label": "D1561",
+   "generator_label_differs_from_display_name": true,
+   "display_name_clashes": []
+  },
+  {
+   "key": "a448d0ab3bf5350d7c9db9a7863fe51a|gg-two_loop_born-0",
+   "stable_id": "a448d0ab3bf5350d7c9db9a7863fe51a",
+   "cell": "gg-two_loop_born-0",
+   "display_name": "D1926",
+   "chart": "m292_beam",
+   "dashboard_row_at_snapshot": {
+    "name": "D1926",
+    "family": "planar-two-loop-boxes",
+    "group": "two-loop-families",
+    "integral_family": "M292c53ee32",
+    "status": "not_started"
+   },
+   "generator_label": "D1562",
+   "generator_label_differs_from_display_name": true,
+   "display_name_clashes": []
+  },
+  {
+   "key": "a8a428c61d0dcdbd504c680e8fbf99ee|gg-two_loop_born-0",
+   "stable_id": "a8a428c61d0dcdbd504c680e8fbf99ee",
+   "cell": "gg-two_loop_born-0",
+   "display_name": "D1930",
+   "chart": "m292_beam",
+   "dashboard_row_at_snapshot": {
+    "name": "D1930",
+    "family": "two-loop-vertex-top-line",
+    "group": "two-loop-families",
+    "integral_family": "M292c53ee32",
+    "status": "not_started"
+   },
+   "generator_label": "D1566",
+   "generator_label_differs_from_display_name": true,
+   "display_name_clashes": []
+  },
+  {
+   "key": "2c1e5862b809dd2a08100cd4bb985489|qqbar-two_loop_born-0",
+   "stable_id": "2c1e5862b809dd2a08100cd4bb985489",
+   "cell": "qqbar-two_loop_born-0",
+   "display_name": "D238",
+   "chart": "m292_beam",
+   "dashboard_row_at_snapshot": {
+    "name": "D238",
+    "family": "gauge-cross-line-planar",
+    "group": "two-loop-families",
+    "integral_family": "M292c53ee32",
+    "status": "not_started"
+   },
+   "generator_label": "D238",
+   "generator_label_differs_from_display_name": false,
+   "display_name_clashes": []
+  },
+  {
+   "key": "5ecf1af6a0f9088c65faf22040c2a217|qqbar-two_loop_born-0",
+   "stable_id": "5ecf1af6a0f9088c65faf22040c2a217",
+   "cell": "qqbar-two_loop_born-0",
+   "display_name": "D239",
+   "chart": "m292_heavy",
+   "dashboard_row_at_snapshot": {
+    "name": "D239",
+    "family": "gauge-cross-line-planar",
+    "group": "two-loop-families",
+    "integral_family": "M292c53ee32",
+    "status": "not_started"
+   },
+   "generator_label": "D239",
+   "generator_label_differs_from_display_name": false,
+   "display_name_clashes": []
+  },
+  {
+   "key": "c2ed35ff2d09dd9cfa385af716ccaf53|qqbar-two_loop_born-0",
+   "stable_id": "c2ed35ff2d09dd9cfa385af716ccaf53",
+   "cell": "qqbar-two_loop_born-0",
+   "display_name": "D247",
+   "chart": "m292_beam",
+   "dashboard_row_at_snapshot": {
+    "name": "D247",
+    "family": "gauge-cross-line-planar",
+    "group": "two-loop-families",
+    "integral_family": "M292c53ee32",
+    "status": "not_started"
+   },
+   "generator_label": "D247",
+   "generator_label_differs_from_display_name": false,
+   "display_name_clashes": []
+  },
+  {
+   "key": "2774d34ca716e25ec336d4cce9bbe4fd|qqbar-two_loop_born-0",
+   "stable_id": "2774d34ca716e25ec336d4cce9bbe4fd",
+   "cell": "qqbar-two_loop_born-0",
+   "display_name": "D250",
+   "chart": "m292_heavy",
+   "dashboard_row_at_snapshot": {
+    "name": "D250",
+    "family": "gauge-cross-line-planar",
+    "group": "two-loop-families",
+    "integral_family": "M292c53ee32",
+    "status": "not_started"
+   },
+   "generator_label": "D250",
+   "generator_label_differs_from_display_name": false,
+   "display_name_clashes": []
+  },
+  {
+   "key": "ffbcc0f1f72c0d3823680db513ca7cd7|qqbar-two_loop_born-0",
+   "stable_id": "ffbcc0f1f72c0d3823680db513ca7cd7",
+   "cell": "qqbar-two_loop_born-0",
+   "display_name": "D258",
+   "chart": "m292_beam",
+   "dashboard_row_at_snapshot": {
+    "name": "D258",
+    "family": "gauge-cross-line-planar",
+    "group": "two-loop-families",
+    "integral_family": "M292c53ee32",
+    "status": "not_started"
+   },
+   "generator_label": "D258",
+   "generator_label_differs_from_display_name": false,
+   "display_name_clashes": []
+  },
+  {
+   "key": "b808129f2038b9ba921de5cc655957d5|qqbar-two_loop_born-0",
+   "stable_id": "b808129f2038b9ba921de5cc655957d5",
+   "cell": "qqbar-two_loop_born-0",
+   "display_name": "D259",
+   "chart": "m292_heavy",
+   "dashboard_row_at_snapshot": {
+    "name": "D259",
+    "family": "gauge-cross-line-planar",
+    "group": "two-loop-families",
+    "integral_family": "M292c53ee32",
+    "status": "not_started"
+   },
+   "generator_label": "D259",
+   "generator_label_differs_from_display_name": false,
+   "display_name_clashes": []
+  },
+  {
+   "key": "f88b77d98831f1b09ce1f33a8e282837|qqbar-two_loop_born-0",
+   "stable_id": "f88b77d98831f1b09ce1f33a8e282837",
+   "cell": "qqbar-two_loop_born-0",
+   "display_name": "D426",
+   "chart": "m292_heavy",
+   "dashboard_row_at_snapshot": {
+    "name": "D426",
+    "family": "gauge-cross-line-planar",
+    "group": "two-loop-families",
+    "integral_family": "M292c53ee32",
+    "status": "not_started"
+   },
+   "generator_label": "D426",
+   "generator_label_differs_from_display_name": false,
+   "display_name_clashes": []
+  },
+  {
+   "key": "8d4e900363417670b21ae4fd0072168f|qqbar-two_loop_born-0",
+   "stable_id": "8d4e900363417670b21ae4fd0072168f",
+   "cell": "qqbar-two_loop_born-0",
+   "display_name": "D431",
+   "chart": "m292_beam",
+   "dashboard_row_at_snapshot": {
+    "name": "D431",
+    "family": "gauge-cross-line-planar",
+    "group": "two-loop-families",
+    "integral_family": "M292c53ee32",
+    "status": "not_started"
+   },
+   "generator_label": "D431",
+   "generator_label_differs_from_display_name": false,
+   "display_name_clashes": []
+  },
+  {
+   "key": "13fd4a90bb36f2da3b15ac74576ae16d|qqbar-two_loop_born-0",
+   "stable_id": "13fd4a90bb36f2da3b15ac74576ae16d",
+   "cell": "qqbar-two_loop_born-0",
+   "display_name": "D441",
+   "chart": "m292_heavy",
+   "dashboard_row_at_snapshot": {
+    "name": "D441",
+    "family": "gauge-cross-line-planar",
+    "group": "two-loop-families",
+    "integral_family": "M292c53ee32",
+    "status": "not_started"
+   },
+   "generator_label": "D441",
+   "generator_label_differs_from_display_name": false,
+   "display_name_clashes": []
+  },
+  {
+   "key": "0fb7d6bd940a1238631d79784bb2a64b|qqbar-two_loop_born-0",
+   "stable_id": "0fb7d6bd940a1238631d79784bb2a64b",
+   "cell": "qqbar-two_loop_born-0",
+   "display_name": "D442",
+   "chart": "m292_beam",
+   "dashboard_row_at_snapshot": {
+    "name": "D442",
+    "family": "gauge-cross-line-planar",
+    "group": "two-loop-families",
+    "integral_family": "M292c53ee32",
+    "status": "not_started"
+   },
+   "generator_label": "D442",
+   "generator_label_differs_from_display_name": false,
+   "display_name_clashes": []
+  },
+  {
+   "key": "eb1c4729087048debd2d00879dfac6f5|qqbar-two_loop_born-0",
+   "stable_id": "eb1c4729087048debd2d00879dfac6f5",
+   "cell": "qqbar-two_loop_born-0",
+   "display_name": "D454",
+   "chart": "m292_heavy",
+   "dashboard_row_at_snapshot": {
+    "name": "D454",
+    "family": "gauge-cross-line-planar",
+    "group": "two-loop-families",
+    "integral_family": "M292c53ee32",
+    "status": "not_started"
+   },
+   "generator_label": "D454",
+   "generator_label_differs_from_display_name": false,
+   "display_name_clashes": []
+  },
+  {
+   "key": "857db4b8360b229ebe59345ff003592d|qqbar-two_loop_born-0",
+   "stable_id": "857db4b8360b229ebe59345ff003592d",
+   "cell": "qqbar-two_loop_born-0",
+   "display_name": "D459",
+   "chart": "m292_beam",
+   "dashboard_row_at_snapshot": {
+    "name": "D459",
+    "family": "gauge-cross-line-planar",
+    "group": "two-loop-families",
+    "integral_family": "M292c53ee32",
+    "status": "not_started"
+   },
+   "generator_label": "D459",
+   "generator_label_differs_from_display_name": false,
+   "display_name_clashes": []
+  }
+ ],
+ "display_name_clashes": [
+  {
+   "display_name": "D0397",
+   "released": {
+    "stable_id": "c06f2651d599ffdfd8f31da42a0da168",
+    "cell": "gg-two_loop_born-1"
+   },
+   "other": {
+    "stable_id": "4b4812b3eee8a1eb80ab6171fc7f0256",
+    "cell": "gg-two_loop_born-0",
+    "family": "two-loop-vertex-top-line",
+    "status_at_snapshot": "complete"
+   }
+  },
+  {
+   "display_name": "D0398",
+   "released": {
+    "stable_id": "79184a1242c504bfb0eedb3fd727f914",
+    "cell": "gg-two_loop_born-1"
+   },
+   "other": {
+    "stable_id": "5ddeb4b6b86da215e0566e370403043c",
+    "cell": "gg-two_loop_born-0",
+    "family": "two-loop-vertex-top-line",
+    "status_at_snapshot": "complete"
+   }
+  },
+  {
+   "display_name": "D0403",
+   "released": {
+    "stable_id": "fd72e2241aba690f9397eb5c37333b80",
+    "cell": "gg-two_loop_born-1"
+   },
+   "other": {
+    "stable_id": "7eda21a9ee11167334dfb08efe615aee",
+    "cell": "gg-two_loop_born-0",
+    "family": "scaleless",
+    "status_at_snapshot": "complete"
+   }
+  },
+  {
+   "display_name": "D0404",
+   "released": {
+    "stable_id": "0995fe13c65245011cd63f24590b874e",
+    "cell": "gg-two_loop_born-1"
+   },
+   "other": {
+    "stable_id": "c5a9d2d9f6719555a731f74566c2c1e8",
+    "cell": "gg-two_loop_born-0",
+    "family": "scaleless",
+    "status_at_snapshot": "complete"
+   }
+  },
+  {
+   "display_name": "D0405",
+   "released": {
+    "stable_id": "77cccb9e99a4b5fdace7081f5f590e76",
+    "cell": "gg-two_loop_born-1"
+   },
+   "other": {
+    "stable_id": "0cd7f0302f366435ed6c5d5ad5184134",
+    "cell": "gg-two_loop_born-0",
+    "family": "scaleless",
+    "status_at_snapshot": "complete"
+   }
+  },
+  {
+   "display_name": "D0406",
+   "released": {
+    "stable_id": "93d20ccff5ef115ddf462be774862d82",
+    "cell": "gg-two_loop_born-1"
+   },
+   "other": {
+    "stable_id": "d1a2cf193a48050f3c3d28b80ca028c2",
+    "cell": "gg-two_loop_born-0",
+    "family": "scaleless",
+    "status_at_snapshot": "complete"
+   }
+  },
+  {
+   "display_name": "D0981",
+   "released": {
+    "stable_id": "5e3c21fa377e9c2ef300b1b7b72fb3a7",
+    "cell": "gg-two_loop_born-1"
+   },
+   "other": {
+    "stable_id": "7173f1e1801b6505f9dc5f38631c61ec",
+    "cell": "gg-two_loop_born-0",
+    "family": "scaleless",
+    "status_at_snapshot": "complete"
+   }
+  },
+  {
+   "display_name": "D0982",
+   "released": {
+    "stable_id": "dab0bc9e2bf2e5c614956daec7f3357f",
+    "cell": "gg-two_loop_born-1"
+   },
+   "other": {
+    "stable_id": "aa62f908f3a2b69f588d817fecba10fa",
+    "cell": "gg-two_loop_born-0",
+    "family": "scaleless",
+    "status_at_snapshot": "complete"
+   }
+  },
+  {
+   "display_name": "D0984",
+   "released": {
+    "stable_id": "b0b9f57dbe1f075e907d5eb977e37c87",
+    "cell": "gg-two_loop_born-1"
+   },
+   "other": {
+    "stable_id": "b9b99fb34eeb280d6281d1740f4f81d8",
+    "cell": "gg-two_loop_born-0",
+    "family": "scaleless",
+    "status_at_snapshot": "complete"
+   }
+  },
+  {
+   "display_name": "D0120",
+   "released": {
+    "stable_id": "b2d3f89696a2fc61bac49797bc686662",
+    "cell": "gg-two_loop_born-0"
+   },
+   "other": {
+    "stable_id": "ea66bc4c561e4e51094a6b0d4c1c4e18",
+    "cell": "gg-two_loop_born-1",
+    "family": "massless-light-triangle-or-box-with-gluon-self-coupling",
+    "status_at_snapshot": "complete"
+   }
+  },
+  {
+   "display_name": "D0122",
+   "released": {
+    "stable_id": "82264d3ba800107dbfbee8814a9c007e",
+    "cell": "gg-two_loop_born-0"
+   },
+   "other": {
+    "stable_id": "0df4687627c32b41463c42afadc84644",
+    "cell": "gg-two_loop_born-1",
+    "family": "massless-light-triangle-or-box-with-gluon-self-coupling",
+    "status_at_snapshot": "complete"
+   }
+  },
+  {
+   "display_name": "D0125",
+   "released": {
+    "stable_id": "a0d0b3c510d3823172c0f73b5d5b9732",
+    "cell": "gg-two_loop_born-0"
+   },
+   "other": {
+    "stable_id": "6dbe159487ef32662a9dbbb56c34481f",
+    "cell": "gg-two_loop_born-1",
+    "family": "massless-light-triangle-or-box-with-gluon-self-coupling",
+    "status_at_snapshot": "complete"
+   }
+  },
+  {
+   "display_name": "D0127",
+   "released": {
+    "stable_id": "e6ed90754709ffb9c1e05a3bbedebf0e",
+    "cell": "gg-two_loop_born-0"
+   },
+   "other": {
+    "stable_id": "586b2dcb75a87492267a72ca2536efaf",
+    "cell": "gg-two_loop_born-1",
+    "family": "massless-light-triangle-or-box-with-gluon-self-coupling",
+    "status_at_snapshot": "complete"
+   }
+  },
+  {
+   "display_name": "D0854",
+   "released": {
+    "stable_id": "58fb800407e00c9ef76cc1524f040d93",
+    "cell": "gg-two_loop_born-0"
+   },
+   "other": {
+    "stable_id": "b34095a734ea831f43200365608a34da",
+    "cell": "gg-two_loop_born-1",
+    "family": "massless-light-bubble-in-gluon-loop",
+    "status_at_snapshot": "complete"
+   }
+  },
+  {
+   "display_name": "D0926",
+   "released": {
+    "stable_id": "2bfaf6a16ff7fa6905f6b9a62f6a27e8",
+    "cell": "gg-two_loop_born-0"
+   },
+   "other": {
+    "stable_id": "43e62a4bc7d7d53e13d802f6ab809cab",
+    "cell": "gg-two_loop_born-1",
+    "family": "massless-two-loop-light-subgraph",
+    "status_at_snapshot": "complete"
+   }
+  },
+  {
+   "display_name": "D0932",
+   "released": {
+    "stable_id": "61174e046728eea77a5961d64458b43e",
+    "cell": "gg-two_loop_born-0"
+   },
+   "other": {
+    "stable_id": "9e34118f67dc742e3747cbc8ab168ff7",
+    "cell": "gg-two_loop_born-1",
+    "family": "massless-two-loop-light-subgraph",
+    "status_at_snapshot": "complete"
+   }
+  },
+  {
+   "display_name": "D0940",
+   "released": {
+    "stable_id": "47791f2318a6e233e234c0b5306ec5ca",
+    "cell": "gg-two_loop_born-0"
+   },
+   "other": {
+    "stable_id": "3ad7f165573015c917fa94c494825cbe",
+    "cell": "gg-two_loop_born-1",
+    "family": "light-box-both-beams-top-line",
+    "status_at_snapshot": "complete"
+   }
+  },
+  {
+   "display_name": "D0958",
+   "released": {
+    "stable_id": "2e59d1f9fbbe9129ff22dd513b4d3318",
+    "cell": "gg-two_loop_born-0"
+   },
+   "other": {
+    "stable_id": "83566ac9876d0752416a084f8a4cc97b",
+    "cell": "gg-two_loop_born-1",
+    "family": "factorised-light-triangle",
+    "status_at_snapshot": "complete"
+   }
+  },
+  {
+   "display_name": "D0966",
+   "released": {
+    "stable_id": "ad8757cbf4ed85175357e935c15a8d5e",
+    "cell": "gg-two_loop_born-0"
+   },
+   "other": {
+    "stable_id": "5c3698f2089adc0fe833149cda0e7c0e",
+    "cell": "gg-two_loop_born-1",
+    "family": "nlnh-closed-top-and-light-loop",
+    "status_at_snapshot": "complete"
+   }
+  },
+  {
+   "display_name": "D0972",
+   "released": {
+    "stable_id": "6533448fafa56ff3e25f81e5dc364eba",
+    "cell": "gg-two_loop_born-0"
+   },
+   "other": {
+    "stable_id": "0292ecf5f17ab4c6aac922d3fb9da84f",
+    "cell": "gg-two_loop_born-1",
+    "family": "factorised-light-triangle",
+    "status_at_snapshot": "complete"
+   }
+  }
+ ],
+ "dashboard_rows_sharing_a_released_display_name": [
+  {
+   "display_name": "D0098",
+   "stable_id": "55486e678a8fddb7b27f55d2eadba8d0",
+   "cell": "gg-two_loop_born-0",
+   "status": "not_started",
+   "family": "planar-two-loop-pentagons"
+  },
+  {
+   "display_name": "D0100",
+   "stable_id": "f1f3d250850e82632153bbf25a0fb72c",
+   "cell": "gg-two_loop_born-0",
+   "status": "not_started",
+   "family": "planar-two-loop-pentagons"
+  },
+  {
+   "display_name": "D0103",
+   "stable_id": "7548bb4fd602b3c5bf60709c6307604e",
+   "cell": "gg-two_loop_born-0",
+   "status": "not_started",
+   "family": "planar-two-loop-boxes"
+  },
+  {
+   "display_name": "D0105",
+   "stable_id": "754125e2c9ef9edd8cfec5f9088018ca",
+   "cell": "gg-two_loop_born-0",
+   "status": "not_started",
+   "family": "planar-two-loop-boxes"
+  },
+  {
+   "display_name": "D0106",
+   "stable_id": "75937bb49a627c752a1066e22cc3d37e",
+   "cell": "gg-two_loop_born-0",
+   "status": "not_started",
+   "family": "planar-two-loop-boxes"
+  },
+  {
+   "display_name": "D0108",
+   "stable_id": "038a1383058b0b41c5bb43b078cca2da",
+   "cell": "gg-two_loop_born-0",
+   "status": "not_started",
+   "family": "planar-two-loop-boxes"
+  },
+  {
+   "display_name": "D0117",
+   "stable_id": "0aa3a6ba443c65d3ac77a6526addcbc4",
+   "cell": "gg-two_loop_born-0",
+   "status": "not_started",
+   "family": "planar-two-loop-pentagons"
+  },
+  {
+   "display_name": "D0119",
+   "stable_id": "5688f0954400443b4c21167113f46760",
+   "cell": "gg-two_loop_born-0",
+   "status": "not_started",
+   "family": "planar-two-loop-pentagons"
+  },
+  {
+   "display_name": "D0120",
+   "stable_id": "b2d3f89696a2fc61bac49797bc686662",
+   "cell": "gg-two_loop_born-0",
+   "status": "not_started",
+   "family": "planar-two-loop-boxes"
+  },
+  {
+   "display_name": "D0120",
+   "stable_id": "ea66bc4c561e4e51094a6b0d4c1c4e18",
+   "cell": "gg-two_loop_born-1",
+   "status": "complete",
+   "family": "massless-light-triangle-or-box-with-gluon-self-coupling"
+  },
+  {
+   "display_name": "D0122",
+   "stable_id": "82264d3ba800107dbfbee8814a9c007e",
+   "cell": "gg-two_loop_born-0",
+   "status": "not_started",
+   "family": "planar-two-loop-boxes"
+  },
+  {
+   "display_name": "D0122",
+   "stable_id": "0df4687627c32b41463c42afadc84644",
+   "cell": "gg-two_loop_born-1",
+   "status": "complete",
+   "family": "massless-light-triangle-or-box-with-gluon-self-coupling"
+  },
+  {
+   "display_name": "D0125",
+   "stable_id": "a0d0b3c510d3823172c0f73b5d5b9732",
+   "cell": "gg-two_loop_born-0",
+   "status": "not_started",
+   "family": "planar-two-loop-boxes"
+  },
+  {
+   "display_name": "D0125",
+   "stable_id": "6dbe159487ef32662a9dbbb56c34481f",
+   "cell": "gg-two_loop_born-1",
+   "status": "complete",
+   "family": "massless-light-triangle-or-box-with-gluon-self-coupling"
+  },
+  {
+   "display_name": "D0127",
+   "stable_id": "e6ed90754709ffb9c1e05a3bbedebf0e",
+   "cell": "gg-two_loop_born-0",
+   "status": "not_started",
+   "family": "planar-two-loop-boxes"
+  },
+  {
+   "display_name": "D0127",
+   "stable_id": "586b2dcb75a87492267a72ca2536efaf",
+   "cell": "gg-two_loop_born-1",
+   "status": "complete",
+   "family": "massless-light-triangle-or-box-with-gluon-self-coupling"
+  },
+  {
+   "display_name": "D0183",
+   "stable_id": "c76f7fc41bbd0550e9c7f353b00b9001",
+   "cell": "gg-two_loop_born-0",
+   "status": "not_started",
+   "family": "two-loop-vertex-top-line"
+  },
+  {
+   "display_name": "D0184",
+   "stable_id": "38cfc677025b59b0c0f19bb92902cad9",
+   "cell": "gg-two_loop_born-0",
+   "status": "not_started",
+   "family": "planar-two-loop-boxes"
+  },
+  {
+   "display_name": "D0186",
+   "stable_id": "84c75a7c543ce518703b3d4facf87fd9",
+   "cell": "gg-two_loop_born-0",
+   "status": "not_started",
+   "family": "two-loop-vertex-top-line"
+  },
+  {
+   "display_name": "D0189",
+   "stable_id": "399c4228d2b13a00d14c1878b090af51",
+   "cell": "gg-two_loop_born-0",
+   "status": "not_started",
+   "family": "two-loop-vertex-top-line"
+  },
+  {
+   "display_name": "D0190",
+   "stable_id": "803c9cb0b969a0e058991dc05b7194a9",
+   "cell": "gg-two_loop_born-0",
+   "status": "not_started",
+   "family": "planar-two-loop-boxes"
+  },
+  {
+   "display_name": "D0192",
+   "stable_id": "6945cded0676bd0869e0f90f4cb3e369",
+   "cell": "gg-two_loop_born-0",
+   "status": "not_started",
+   "family": "two-loop-vertex-top-line"
+  },
+  {
+   "display_name": "D0203",
+   "stable_id": "5f70a7d2ccd11d00ba321410513666b1",
+   "cell": "gg-two_loop_born-0",
+   "status": "not_started",
+   "family": "two-loop-vertex-top-line"
+  },
+  {
+   "display_name": "D0205",
+   "stable_id": "3561c82b87603d2c3de0603a6ade6fb1",
+   "cell": "gg-two_loop_born-0",
+   "status": "not_started",
+   "family": "two-loop-vertex-top-line"
+  },
+  {
+   "display_name": "D0222",
+   "stable_id": "7c8a6976756f24d8028d6bcde7b5ce25",
+   "cell": "gg-two_loop_born-0",
+   "status": "not_started",
+   "family": "two-loop-vertex-top-line"
+  },
+  {
+   "display_name": "D0223",
+   "stable_id": "072c5d22c31c60543a734665b2059171",
+   "cell": "gg-two_loop_born-0",
+   "status": "not_started",
+   "family": "planar-two-loop-boxes"
+  },
+  {
+   "display_name": "D0224",
+   "stable_id": "2d1b45d187ba1f1844db847302cc0d65",
+   "cell": "gg-two_loop_born-0",
+   "status": "not_started",
+   "family": "two-loop-vertex-top-line"
+  },
+  {
+   "display_name": "D0225",
+   "stable_id": "b93e182617a78710cf20ed576dadb119",
+   "cell": "gg-two_loop_born-0",
+   "status": "not_started",
+   "family": "two-loop-vertex-top-line"
+  },
+  {
+   "display_name": "D0226",
+   "stable_id": "df09943b515e9a9486114012831f75b1",
+   "cell": "gg-two_loop_born-0",
+   "status": "not_started",
+   "family": "planar-two-loop-boxes"
+  },
+  {
+   "display_name": "D0227",
+   "stable_id": "3322ce2991f3e150997331dbe0025e65",
+   "cell": "gg-two_loop_born-0",
+   "status": "not_started",
+   "family": "two-loop-vertex-top-line"
+  },
+  {
+   "display_name": "D0228",
+   "stable_id": "c06a7057365d551642207c9981e0fc97",
+   "cell": "gg-two_loop_born-0",
+   "status": "not_started",
+   "family": "two-loop-vertex-top-line"
+  },
+  {
+   "display_name": "D0230",
+   "stable_id": "598012cb797431561376e33ff18457d7",
+   "cell": "gg-two_loop_born-0",
+   "status": "not_started",
+   "family": "two-loop-vertex-top-line"
+  },
+  {
+   "display_name": "D0397",
+   "stable_id": "4b4812b3eee8a1eb80ab6171fc7f0256",
+   "cell": "gg-two_loop_born-0",
+   "status": "complete",
+   "family": "two-loop-vertex-top-line"
+  },
+  {
+   "display_name": "D0397",
+   "stable_id": "c06f2651d599ffdfd8f31da42a0da168",
+   "cell": "gg-two_loop_born-1",
+   "status": "not_started",
+   "family": "light-triangle-with-three-gluon-vertex-top-loop"
+  },
+  {
+   "display_name": "D0398",
+   "stable_id": "5ddeb4b6b86da215e0566e370403043c",
+   "cell": "gg-two_loop_born-0",
+   "status": "complete",
+   "family": "two-loop-vertex-top-line"
+  },
+  {
+   "display_name": "D0398",
+   "stable_id": "79184a1242c504bfb0eedb3fd727f914",
+   "cell": "gg-two_loop_born-1",
+   "status": "not_started",
+   "family": "light-triangle-with-three-gluon-vertex-top-loop"
+  },
+  {
+   "display_name": "D0403",
+   "stable_id": "7eda21a9ee11167334dfb08efe615aee",
+   "cell": "gg-two_loop_born-0",
+   "status": "complete",
+   "family": "scaleless"
+  },
+  {
+   "display_name": "D0403",
+   "stable_id": "fd72e2241aba690f9397eb5c37333b80",
+   "cell": "gg-two_loop_born-1",
+   "status": "not_started",
+   "family": "light-triangle-with-three-gluon-vertex-top-loop"
+  },
+  {
+   "display_name": "D0404",
+   "stable_id": "c5a9d2d9f6719555a731f74566c2c1e8",
+   "cell": "gg-two_loop_born-0",
+   "status": "complete",
+   "family": "scaleless"
+  },
+  {
+   "display_name": "D0404",
+   "stable_id": "0995fe13c65245011cd63f24590b874e",
+   "cell": "gg-two_loop_born-1",
+   "status": "not_started",
+   "family": "light-triangle-with-three-gluon-vertex-top-loop"
+  },
+  {
+   "display_name": "D0405",
+   "stable_id": "0cd7f0302f366435ed6c5d5ad5184134",
+   "cell": "gg-two_loop_born-0",
+   "status": "complete",
+   "family": "scaleless"
+  },
+  {
+   "display_name": "D0405",
+   "stable_id": "77cccb9e99a4b5fdace7081f5f590e76",
+   "cell": "gg-two_loop_born-1",
+   "status": "not_started",
+   "family": "light-triangle-with-three-gluon-vertex-top-loop"
+  },
+  {
+   "display_name": "D0406",
+   "stable_id": "d1a2cf193a48050f3c3d28b80ca028c2",
+   "cell": "gg-two_loop_born-0",
+   "status": "complete",
+   "family": "scaleless"
+  },
+  {
+   "display_name": "D0406",
+   "stable_id": "93d20ccff5ef115ddf462be774862d82",
+   "cell": "gg-two_loop_born-1",
+   "status": "not_started",
+   "family": "light-triangle-with-three-gluon-vertex-top-loop"
+  },
+  {
+   "display_name": "D0411",
+   "stable_id": "e5dd38ef3130c471103e95619919f2a2",
+   "cell": "gg-two_loop_born-1",
+   "status": "not_started",
+   "family": "light-triangle-with-three-gluon-vertex-top-loop"
+  },
+  {
+   "display_name": "D0412",
+   "stable_id": "14abbbefe833170bdb887165bd2cba00",
+   "cell": "gg-two_loop_born-1",
+   "status": "not_started",
+   "family": "light-triangle-with-three-gluon-vertex-top-loop"
+  },
+  {
+   "display_name": "D0413",
+   "stable_id": "6d4b3b15c4feb145e402535b4c3463a6",
+   "cell": "gg-two_loop_born-1",
+   "status": "not_started",
+   "family": "light-triangle-with-three-gluon-vertex-top-loop"
+  },
+  {
+   "display_name": "D0414",
+   "stable_id": "e834aa0ee0c3948512ec8acab31532d2",
+   "cell": "gg-two_loop_born-1",
+   "status": "not_started",
+   "family": "light-triangle-with-three-gluon-vertex-top-loop"
+  },
+  {
+   "display_name": "D0419",
+   "stable_id": "0bdde422ec0eeadf1a0dce6292d82890",
+   "cell": "gg-two_loop_born-1",
+   "status": "not_started",
+   "family": "light-triangle-with-three-gluon-vertex-top-loop"
+  },
+  {
+   "display_name": "D0420",
+   "stable_id": "10b5e8dbe0f33e4970937e5ed2b01cae",
+   "cell": "gg-two_loop_born-1",
+   "status": "not_started",
+   "family": "light-triangle-with-three-gluon-vertex-top-loop"
+  },
+  {
+   "display_name": "D0538",
+   "stable_id": "72c5d60c796c917f8901e88bc83161cc",
+   "cell": "gg-two_loop_born-0",
+   "status": "not_started",
+   "family": "planar-two-loop-pentagons"
+  },
+  {
+   "display_name": "D0539",
+   "stable_id": "8476e0a45a8a523f8d9604b04c6d6894",
+   "cell": "gg-two_loop_born-0",
+   "status": "not_started",
+   "family": "planar-two-loop-pentagons"
+  },
+  {
+   "display_name": "D0551",
+   "stable_id": "5f50c8484edec76f84b74b4ae2121e14",
+   "cell": "gg-two_loop_born-0",
+   "status": "not_started",
+   "family": "planar-two-loop-boxes"
+  },
+  {
+   "display_name": "D0555",
+   "stable_id": "1ca4c9c863a6f277ed70034539a70b74",
+   "cell": "gg-two_loop_born-0",
+   "status": "not_started",
+   "family": "planar-two-loop-boxes"
+  },
+  {
+   "display_name": "D0566",
+   "stable_id": "8836358b80826d1d519a7e28a1773bfa",
+   "cell": "gg-two_loop_born-0",
+   "status": "not_started",
+   "family": "planar-two-loop-boxes"
+  },
+  {
+   "display_name": "D0567",
+   "stable_id": "9f30a3620db45eddbbed5557e9cb9d02",
+   "cell": "gg-two_loop_born-0",
+   "status": "not_started",
+   "family": "planar-two-loop-boxes"
+  },
+  {
+   "display_name": "D0832",
+   "stable_id": "976c142f631ca28204c60af614821d43",
+   "cell": "gg-two_loop_born-0",
+   "status": "not_started",
+   "family": "two-loop-vertex-top-line"
+  },
+  {
+   "display_name": "D0833",
+   "stable_id": "764a8f5c1b1f9b1ae6a6c6031c65bb0b",
+   "cell": "gg-two_loop_born-0",
+   "status": "not_started",
+   "family": "planar-two-loop-boxes"
+  },
+  {
+   "display_name": "D0835",
+   "stable_id": "fe4d75c6fb2b89f291810b1b5ebfbab3",
+   "cell": "gg-two_loop_born-0",
+   "status": "not_started",
+   "family": "two-loop-vertex-top-line"
+  },
+  {
+   "display_name": "D0854",
+   "stable_id": "58fb800407e00c9ef76cc1524f040d93",
+   "cell": "gg-two_loop_born-0",
+   "status": "not_started",
+   "family": "two-loop-vertex-top-line"
+  },
+  {
+   "display_name": "D0854",
+   "stable_id": "b34095a734ea831f43200365608a34da",
+   "cell": "gg-two_loop_born-1",
+   "status": "complete",
+   "family": "massless-light-bubble-in-gluon-loop"
+  },
+  {
+   "display_name": "D0885",
+   "stable_id": "4a487697625b50ee29084ec2e0c3d2ab",
+   "cell": "gg-two_loop_born-0",
+   "status": "not_started",
+   "family": "two-loop-vertex-top-line"
+  },
+  {
+   "display_name": "D0886",
+   "stable_id": "72d3710f7a02581e3a3c815e8b7cac67",
+   "cell": "gg-two_loop_born-0",
+   "status": "not_started",
+   "family": "two-loop-vertex-top-line"
+  },
+  {
+   "display_name": "D0887",
+   "stable_id": "30e69415e14f406af6c06d53078f117f",
+   "cell": "gg-two_loop_born-0",
+   "status": "not_started",
+   "family": "planar-two-loop-boxes"
+  },
+  {
+   "display_name": "D0894",
+   "stable_id": "c34172bc46e231fc3ef5ccea78f5b8c5",
+   "cell": "gg-two_loop_born-0",
+   "status": "not_started",
+   "family": "two-loop-vertex-top-line"
+  },
+  {
+   "display_name": "D0926",
+   "stable_id": "2bfaf6a16ff7fa6905f6b9a62f6a27e8",
+   "cell": "gg-two_loop_born-0",
+   "status": "not_started",
+   "family": "planar-two-loop-pentagons"
+  },
+  {
+   "display_name": "D0926",
+   "stable_id": "43e62a4bc7d7d53e13d802f6ab809cab",
+   "cell": "gg-two_loop_born-1",
+   "status": "complete",
+   "family": "massless-two-loop-light-subgraph"
+  },
+  {
+   "display_name": "D0932",
+   "stable_id": "61174e046728eea77a5961d64458b43e",
+   "cell": "gg-two_loop_born-0",
+   "status": "not_started",
+   "family": "planar-two-loop-boxes"
+  },
+  {
+   "display_name": "D0932",
+   "stable_id": "9e34118f67dc742e3747cbc8ab168ff7",
+   "cell": "gg-two_loop_born-1",
+   "status": "complete",
+   "family": "massless-two-loop-light-subgraph"
+  },
+  {
+   "display_name": "D0940",
+   "stable_id": "47791f2318a6e233e234c0b5306ec5ca",
+   "cell": "gg-two_loop_born-0",
+   "status": "not_started",
+   "family": "planar-two-loop-boxes"
+  },
+  {
+   "display_name": "D0940",
+   "stable_id": "3ad7f165573015c917fa94c494825cbe",
+   "cell": "gg-two_loop_born-1",
+   "status": "complete",
+   "family": "light-box-both-beams-top-line"
+  },
+  {
+   "display_name": "D0958",
+   "stable_id": "2e59d1f9fbbe9129ff22dd513b4d3318",
+   "cell": "gg-two_loop_born-0",
+   "status": "not_started",
+   "family": "planar-two-loop-pentagons"
+  },
+  {
+   "display_name": "D0958",
+   "stable_id": "83566ac9876d0752416a084f8a4cc97b",
+   "cell": "gg-two_loop_born-1",
+   "status": "complete",
+   "family": "factorised-light-triangle"
+  },
+  {
+   "display_name": "D0966",
+   "stable_id": "ad8757cbf4ed85175357e935c15a8d5e",
+   "cell": "gg-two_loop_born-0",
+   "status": "not_started",
+   "family": "planar-two-loop-boxes"
+  },
+  {
+   "display_name": "D0966",
+   "stable_id": "5c3698f2089adc0fe833149cda0e7c0e",
+   "cell": "gg-two_loop_born-1",
+   "status": "complete",
+   "family": "nlnh-closed-top-and-light-loop"
+  },
+  {
+   "display_name": "D0972",
+   "stable_id": "6533448fafa56ff3e25f81e5dc364eba",
+   "cell": "gg-two_loop_born-0",
+   "status": "not_started",
+   "family": "planar-two-loop-boxes"
+  },
+  {
+   "display_name": "D0972",
+   "stable_id": "0292ecf5f17ab4c6aac922d3fb9da84f",
+   "cell": "gg-two_loop_born-1",
+   "status": "complete",
+   "family": "factorised-light-triangle"
+  },
+  {
+   "display_name": "D0981",
+   "stable_id": "7173f1e1801b6505f9dc5f38631c61ec",
+   "cell": "gg-two_loop_born-0",
+   "status": "complete",
+   "family": "scaleless"
+  },
+  {
+   "display_name": "D0981",
+   "stable_id": "5e3c21fa377e9c2ef300b1b7b72fb3a7",
+   "cell": "gg-two_loop_born-1",
+   "status": "not_started",
+   "family": "light-triangle-one-beam-top-line"
+  },
+  {
+   "display_name": "D0982",
+   "stable_id": "aa62f908f3a2b69f588d817fecba10fa",
+   "cell": "gg-two_loop_born-0",
+   "status": "complete",
+   "family": "scaleless"
+  },
+  {
+   "display_name": "D0982",
+   "stable_id": "dab0bc9e2bf2e5c614956daec7f3357f",
+   "cell": "gg-two_loop_born-1",
+   "status": "not_started",
+   "family": "light-triangle-one-beam-top-line"
+  },
+  {
+   "display_name": "D0984",
+   "stable_id": "b9b99fb34eeb280d6281d1740f4f81d8",
+   "cell": "gg-two_loop_born-0",
+   "status": "complete",
+   "family": "scaleless"
+  },
+  {
+   "display_name": "D0984",
+   "stable_id": "b0b9f57dbe1f075e907d5eb977e37c87",
+   "cell": "gg-two_loop_born-1",
+   "status": "not_started",
+   "family": "light-triangle-one-beam-top-line"
+  },
+  {
+   "display_name": "D0987",
+   "stable_id": "d2dca556d9195d367d3db3d461f9e7bf",
+   "cell": "gg-two_loop_born-1",
+   "status": "not_started",
+   "family": "light-triangle-one-beam-top-line"
+  },
+  {
+   "display_name": "D0988",
+   "stable_id": "22c82945011b92eef3d8bc67e0161997",
+   "cell": "gg-two_loop_born-1",
+   "status": "not_started",
+   "family": "light-triangle-one-beam-top-line"
+  },
+  {
+   "display_name": "D0990",
+   "stable_id": "d51a5b2bd2064f6637998bdabd90d1ff",
+   "cell": "gg-two_loop_born-1",
+   "status": "not_started",
+   "family": "light-triangle-one-beam-top-line"
+  },
+  {
+   "display_name": "D1001",
+   "stable_id": "9427fa51f5f309065639654bdc4a2d0f",
+   "cell": "gg-two_loop_born-1",
+   "status": "not_started",
+   "family": "light-triangle-one-beam-top-line"
+  },
+  {
+   "display_name": "D1003",
+   "stable_id": "1abb89cf63c431b2f1d87239e752250f",
+   "cell": "gg-two_loop_born-1",
+   "status": "not_started",
+   "family": "light-triangle-one-beam-top-line"
+  },
+  {
+   "display_name": "D1020",
+   "stable_id": "b99eb07968f106e6db46fd1913f6d9e3",
+   "cell": "gg-two_loop_born-1",
+   "status": "not_started",
+   "family": "light-triangle-one-beam-top-line"
+  },
+  {
+   "display_name": "D1021",
+   "stable_id": "bb152079de2b3082218c4e15bc158ef7",
+   "cell": "gg-two_loop_born-1",
+   "status": "not_started",
+   "family": "light-triangle-one-beam-top-line"
+  },
+  {
+   "display_name": "D1022",
+   "stable_id": "f63da6ca65adf396ee894b3c9cfe02c3",
+   "cell": "gg-two_loop_born-1",
+   "status": "not_started",
+   "family": "light-triangle-one-beam-top-line"
+  },
+  {
+   "display_name": "D1023",
+   "stable_id": "910fa6ab76185c66e021b5310d854d7f",
+   "cell": "gg-two_loop_born-1",
+   "status": "not_started",
+   "family": "light-triangle-one-beam-top-line"
+  },
+  {
+   "display_name": "D1024",
+   "stable_id": "a894a6817c1ff5329539bccf0ce94057",
+   "cell": "gg-two_loop_born-1",
+   "status": "not_started",
+   "family": "light-triangle-one-beam-top-line"
+  },
+  {
+   "display_name": "D1025",
+   "stable_id": "fb071898d92cd37eac94e4c4878d4f33",
+   "cell": "gg-two_loop_born-1",
+   "status": "not_started",
+   "family": "light-triangle-one-beam-top-line"
+  },
+  {
+   "display_name": "D1026",
+   "stable_id": "cead084798089a74fd856c2426f8e89d",
+   "cell": "gg-two_loop_born-1",
+   "status": "not_started",
+   "family": "light-triangle-one-beam-top-line"
+  },
+  {
+   "display_name": "D1028",
+   "stable_id": "4b06bc04937732e4e58b1ecc719ce77d",
+   "cell": "gg-two_loop_born-1",
+   "status": "not_started",
+   "family": "light-triangle-one-beam-top-line"
+  },
+  {
+   "display_name": "D1875",
+   "stable_id": "9aa165d4569e5df1185310f34e87021a",
+   "cell": "gg-two_loop_born-0",
+   "status": "not_started",
+   "family": "two-loop-vertex-top-line"
+  },
+  {
+   "display_name": "D1876",
+   "stable_id": "bc201cf01a21b5d1e3e53dd6dcb9e3d6",
+   "cell": "gg-two_loop_born-0",
+   "status": "not_started",
+   "family": "planar-two-loop-boxes"
+  },
+  {
+   "display_name": "D1878",
+   "stable_id": "14b9d966f4376ebd7e01b0fb09c058e2",
+   "cell": "gg-two_loop_born-0",
+   "status": "not_started",
+   "family": "two-loop-vertex-top-line"
+  },
+  {
+   "display_name": "D1891",
+   "stable_id": "c727b096d421a7192166d6f9859a1cee",
+   "cell": "gg-two_loop_born-0",
+   "status": "not_started",
+   "family": "two-loop-vertex-top-line"
+  },
+  {
+   "display_name": "D1924",
+   "stable_id": "815342b5bca08db16da9082e78e9d312",
+   "cell": "gg-two_loop_born-0",
+   "status": "not_started",
+   "family": "two-loop-vertex-top-line"
+  },
+  {
+   "display_name": "D1925",
+   "stable_id": "65a766f0930399b7626c98fa6428bf08",
+   "cell": "gg-two_loop_born-0",
+   "status": "not_started",
+   "family": "two-loop-vertex-top-line"
+  },
+  {
+   "display_name": "D1926",
+   "stable_id": "a448d0ab3bf5350d7c9db9a7863fe51a",
+   "cell": "gg-two_loop_born-0",
+   "status": "not_started",
+   "family": "planar-two-loop-boxes"
+  },
+  {
+   "display_name": "D1930",
+   "stable_id": "a8a428c61d0dcdbd504c680e8fbf99ee",
+   "cell": "gg-two_loop_born-0",
+   "status": "not_started",
+   "family": "two-loop-vertex-top-line"
+  },
+  {
+   "display_name": "D238",
+   "stable_id": "2c1e5862b809dd2a08100cd4bb985489",
+   "cell": "qqbar-two_loop_born-0",
+   "status": "not_started",
+   "family": "gauge-cross-line-planar"
+  },
+  {
+   "display_name": "D239",
+   "stable_id": "5ecf1af6a0f9088c65faf22040c2a217",
+   "cell": "qqbar-two_loop_born-0",
+   "status": "not_started",
+   "family": "gauge-cross-line-planar"
+  },
+  {
+   "display_name": "D247",
+   "stable_id": "c2ed35ff2d09dd9cfa385af716ccaf53",
+   "cell": "qqbar-two_loop_born-0",
+   "status": "not_started",
+   "family": "gauge-cross-line-planar"
+  },
+  {
+   "display_name": "D250",
+   "stable_id": "2774d34ca716e25ec336d4cce9bbe4fd",
+   "cell": "qqbar-two_loop_born-0",
+   "status": "not_started",
+   "family": "gauge-cross-line-planar"
+  },
+  {
+   "display_name": "D258",
+   "stable_id": "ffbcc0f1f72c0d3823680db513ca7cd7",
+   "cell": "qqbar-two_loop_born-0",
+   "status": "not_started",
+   "family": "gauge-cross-line-planar"
+  },
+  {
+   "display_name": "D259",
+   "stable_id": "b808129f2038b9ba921de5cc655957d5",
+   "cell": "qqbar-two_loop_born-0",
+   "status": "not_started",
+   "family": "gauge-cross-line-planar"
+  },
+  {
+   "display_name": "D426",
+   "stable_id": "f88b77d98831f1b09ce1f33a8e282837",
+   "cell": "qqbar-two_loop_born-0",
+   "status": "not_started",
+   "family": "gauge-cross-line-planar"
+  },
+  {
+   "display_name": "D431",
+   "stable_id": "8d4e900363417670b21ae4fd0072168f",
+   "cell": "qqbar-two_loop_born-0",
+   "status": "not_started",
+   "family": "gauge-cross-line-planar"
+  },
+  {
+   "display_name": "D441",
+   "stable_id": "13fd4a90bb36f2da3b15ac74576ae16d",
+   "cell": "qqbar-two_loop_born-0",
+   "status": "not_started",
+   "family": "gauge-cross-line-planar"
+  },
+  {
+   "display_name": "D442",
+   "stable_id": "0fb7d6bd940a1238631d79784bb2a64b",
+   "cell": "qqbar-two_loop_born-0",
+   "status": "not_started",
+   "family": "gauge-cross-line-planar"
+  },
+  {
+   "display_name": "D454",
+   "stable_id": "eb1c4729087048debd2d00879dfac6f5",
+   "cell": "qqbar-two_loop_born-0",
+   "status": "not_started",
+   "family": "gauge-cross-line-planar"
+  },
+  {
+   "display_name": "D459",
+   "stable_id": "857db4b8360b229ebe59345ff003592d",
+   "cell": "qqbar-two_loop_born-0",
+   "status": "not_started",
+   "family": "gauge-cross-line-planar"
+  }
+ ],
+ "generator_name_notes": [
+  {
+   "key": "c76f7fc41bbd0550e9c7f353b00b9001|gg-two_loop_born-0",
+   "display_name": "D0183",
+   "generator_label": "D0167"
+  },
+  {
+   "key": "38cfc677025b59b0c0f19bb92902cad9|gg-two_loop_born-0",
+   "display_name": "D0184",
+   "generator_label": "D0168"
+  },
+  {
+   "key": "84c75a7c543ce518703b3d4facf87fd9|gg-two_loop_born-0",
+   "display_name": "D0186",
+   "generator_label": "D0170"
+  },
+  {
+   "key": "399c4228d2b13a00d14c1878b090af51|gg-two_loop_born-0",
+   "display_name": "D0189",
+   "generator_label": "D0173"
+  },
+  {
+   "key": "803c9cb0b969a0e058991dc05b7194a9|gg-two_loop_born-0",
+   "display_name": "D0190",
+   "generator_label": "D0174"
+  },
+  {
+   "key": "6945cded0676bd0869e0f90f4cb3e369|gg-two_loop_born-0",
+   "display_name": "D0192",
+   "generator_label": "D0176"
+  },
+  {
+   "key": "5f70a7d2ccd11d00ba321410513666b1|gg-two_loop_born-0",
+   "display_name": "D0203",
+   "generator_label": "D0187"
+  },
+  {
+   "key": "3561c82b87603d2c3de0603a6ade6fb1|gg-two_loop_born-0",
+   "display_name": "D0205",
+   "generator_label": "D0189"
+  },
+  {
+   "key": "7c8a6976756f24d8028d6bcde7b5ce25|gg-two_loop_born-0",
+   "display_name": "D0222",
+   "generator_label": "D0206"
+  },
+  {
+   "key": "072c5d22c31c60543a734665b2059171|gg-two_loop_born-0",
+   "display_name": "D0223",
+   "generator_label": "D0207"
+  },
+  {
+   "key": "2d1b45d187ba1f1844db847302cc0d65|gg-two_loop_born-0",
+   "display_name": "D0224",
+   "generator_label": "D0208"
+  },
+  {
+   "key": "b93e182617a78710cf20ed576dadb119|gg-two_loop_born-0",
+   "display_name": "D0225",
+   "generator_label": "D0209"
+  },
+  {
+   "key": "df09943b515e9a9486114012831f75b1|gg-two_loop_born-0",
+   "display_name": "D0226",
+   "generator_label": "D0210"
+  },
+  {
+   "key": "3322ce2991f3e150997331dbe0025e65|gg-two_loop_born-0",
+   "display_name": "D0227",
+   "generator_label": "D0211"
+  },
+  {
+   "key": "c06a7057365d551642207c9981e0fc97|gg-two_loop_born-0",
+   "display_name": "D0228",
+   "generator_label": "D0212"
+  },
+  {
+   "key": "598012cb797431561376e33ff18457d7|gg-two_loop_born-0",
+   "display_name": "D0230",
+   "generator_label": "D0214"
+  },
+  {
+   "key": "72c5d60c796c917f8901e88bc83161cc|gg-two_loop_born-0",
+   "display_name": "D0538",
+   "generator_label": "D0490"
+  },
+  {
+   "key": "8476e0a45a8a523f8d9604b04c6d6894|gg-two_loop_born-0",
+   "display_name": "D0539",
+   "generator_label": "D0491"
+  },
+  {
+   "key": "5f50c8484edec76f84b74b4ae2121e14|gg-two_loop_born-0",
+   "display_name": "D0551",
+   "generator_label": "D0503"
+  },
+  {
+   "key": "1ca4c9c863a6f277ed70034539a70b74|gg-two_loop_born-0",
+   "display_name": "D0555",
+   "generator_label": "D0507"
+  },
+  {
+   "key": "8836358b80826d1d519a7e28a1773bfa|gg-two_loop_born-0",
+   "display_name": "D0566",
+   "generator_label": "D0518"
+  },
+  {
+   "key": "9f30a3620db45eddbbed5557e9cb9d02|gg-two_loop_born-0",
+   "display_name": "D0567",
+   "generator_label": "D0519"
+  },
+  {
+   "key": "976c142f631ca28204c60af614821d43|gg-two_loop_born-0",
+   "display_name": "D0832",
+   "generator_label": "D0728"
+  },
+  {
+   "key": "764a8f5c1b1f9b1ae6a6c6031c65bb0b|gg-two_loop_born-0",
+   "display_name": "D0833",
+   "generator_label": "D0729"
+  },
+  {
+   "key": "fe4d75c6fb2b89f291810b1b5ebfbab3|gg-two_loop_born-0",
+   "display_name": "D0835",
+   "generator_label": "D0731"
+  },
+  {
+   "key": "58fb800407e00c9ef76cc1524f040d93|gg-two_loop_born-0",
+   "display_name": "D0854",
+   "generator_label": "D0750"
+  },
+  {
+   "key": "4a487697625b50ee29084ec2e0c3d2ab|gg-two_loop_born-0",
+   "display_name": "D0885",
+   "generator_label": "D0781"
+  },
+  {
+   "key": "72d3710f7a02581e3a3c815e8b7cac67|gg-two_loop_born-0",
+   "display_name": "D0886",
+   "generator_label": "D0782"
+  },
+  {
+   "key": "30e69415e14f406af6c06d53078f117f|gg-two_loop_born-0",
+   "display_name": "D0887",
+   "generator_label": "D0783"
+  },
+  {
+   "key": "c34172bc46e231fc3ef5ccea78f5b8c5|gg-two_loop_born-0",
+   "display_name": "D0894",
+   "generator_label": "D0790"
+  },
+  {
+   "key": "2bfaf6a16ff7fa6905f6b9a62f6a27e8|gg-two_loop_born-0",
+   "display_name": "D0926",
+   "generator_label": "D0822"
+  },
+  {
+   "key": "61174e046728eea77a5961d64458b43e|gg-two_loop_born-0",
+   "display_name": "D0932",
+   "generator_label": "D0828"
+  },
+  {
+   "key": "47791f2318a6e233e234c0b5306ec5ca|gg-two_loop_born-0",
+   "display_name": "D0940",
+   "generator_label": "D0836"
+  },
+  {
+   "key": "2e59d1f9fbbe9129ff22dd513b4d3318|gg-two_loop_born-0",
+   "display_name": "D0958",
+   "generator_label": "D0854"
+  },
+  {
+   "key": "ad8757cbf4ed85175357e935c15a8d5e|gg-two_loop_born-0",
+   "display_name": "D0966",
+   "generator_label": "D0862"
+  },
+  {
+   "key": "6533448fafa56ff3e25f81e5dc364eba|gg-two_loop_born-0",
+   "display_name": "D0972",
+   "generator_label": "D0868"
+  },
+  {
+   "key": "9aa165d4569e5df1185310f34e87021a|gg-two_loop_born-0",
+   "display_name": "D1875",
+   "generator_label": "D1511"
+  },
+  {
+   "key": "bc201cf01a21b5d1e3e53dd6dcb9e3d6|gg-two_loop_born-0",
+   "display_name": "D1876",
+   "generator_label": "D1512"
+  },
+  {
+   "key": "14b9d966f4376ebd7e01b0fb09c058e2|gg-two_loop_born-0",
+   "display_name": "D1878",
+   "generator_label": "D1514"
+  },
+  {
+   "key": "c727b096d421a7192166d6f9859a1cee|gg-two_loop_born-0",
+   "display_name": "D1891",
+   "generator_label": "D1527"
+  },
+  {
+   "key": "815342b5bca08db16da9082e78e9d312|gg-two_loop_born-0",
+   "display_name": "D1924",
+   "generator_label": "D1560"
+  },
+  {
+   "key": "65a766f0930399b7626c98fa6428bf08|gg-two_loop_born-0",
+   "display_name": "D1925",
+   "generator_label": "D1561"
+  },
+  {
+   "key": "a448d0ab3bf5350d7c9db9a7863fe51a|gg-two_loop_born-0",
+   "display_name": "D1926",
+   "generator_label": "D1562"
+  },
+  {
+   "key": "a8a428c61d0dcdbd504c680e8fbf99ee|gg-two_loop_born-0",
+   "display_name": "D1930",
+   "generator_label": "D1566"
+  }
+ ],
+ "strict_literal_list_resolution": [
+  {
+   "review_entry": "D0098|gg-two_loop_born-0",
+   "key": "55486e678a8fddb7b27f55d2eadba8d0|gg-two_loop_born-0"
+  },
+  {
+   "review_entry": "D0100|gg-two_loop_born-0",
+   "key": "f1f3d250850e82632153bbf25a0fb72c|gg-two_loop_born-0"
+  },
+  {
+   "review_entry": "D0117|gg-two_loop_born-0",
+   "key": "0aa3a6ba443c65d3ac77a6526addcbc4|gg-two_loop_born-0"
+  },
+  {
+   "review_entry": "D0119|gg-two_loop_born-0",
+   "key": "5688f0954400443b4c21167113f46760|gg-two_loop_born-0"
+  },
+  {
+   "review_entry": "D0397|gg-two_loop_born-1",
+   "key": "c06f2651d599ffdfd8f31da42a0da168|gg-two_loop_born-1"
+  },
+  {
+   "review_entry": "D0398|gg-two_loop_born-1",
+   "key": "79184a1242c504bfb0eedb3fd727f914|gg-two_loop_born-1"
+  },
+  {
+   "review_entry": "D0411|gg-two_loop_born-1",
+   "key": "e5dd38ef3130c471103e95619919f2a2|gg-two_loop_born-1"
+  },
+  {
+   "review_entry": "D0412|gg-two_loop_born-1",
+   "key": "14abbbefe833170bdb887165bd2cba00|gg-two_loop_born-1"
+  },
+  {
+   "review_entry": "D0538|gg-two_loop_born-0",
+   "key": "72c5d60c796c917f8901e88bc83161cc|gg-two_loop_born-0"
+  },
+  {
+   "review_entry": "D0539|gg-two_loop_born-0",
+   "key": "8476e0a45a8a523f8d9604b04c6d6894|gg-two_loop_born-0"
+  },
+  {
+   "review_entry": "D238|qqbar-two_loop_born-0",
+   "key": "2c1e5862b809dd2a08100cd4bb985489|qqbar-two_loop_born-0"
+  },
+  {
+   "review_entry": "D239|qqbar-two_loop_born-0",
+   "key": "5ecf1af6a0f9088c65faf22040c2a217|qqbar-two_loop_born-0"
+  },
+  {
+   "review_entry": "D426|qqbar-two_loop_born-0",
+   "key": "f88b77d98831f1b09ce1f33a8e282837|qqbar-two_loop_born-0"
+  },
+  {
+   "review_entry": "D431|qqbar-two_loop_born-0",
+   "key": "8d4e900363417670b21ae4fd0072168f|qqbar-two_loop_born-0"
+  }
+ ]
+}

@@ -1,0 +1,2174 @@
+{
+ "schema": "m292c53ee32-b46-batchA-T2/review-summary/v1",
+ "note": "steward extract of the two independent review records (verbatim text after redaction: at-sign written ' at '); the full records are pinned by sha256 in fixtures/provenance.json and are not shipped (they cite private directories)",
+ "supplement_review": {
+  "milestone": "m292c53ee32-b46-batchA-T2-independent-supplement",
+  "written_utc": "2026-12-12T00:54:31Z",
+  "reviewer": {
+   "label": "fresh-context independent reviewer, supplement dispatch v18",
+   "model": "claude-opus-5-5",
+   "role": "not the producer and not the base reviewer; producer and base-review files read as data only; producer code never run"
+  },
+  "file_sha256": "c98ae779c2c85dd3d50a0c253af35b2152657960ac275106b069979462dc7e5e",
+  "content_sha256": "b18b0d188a33b842a4af241ab922bbff88caae5dbede21a6e057f12e1e28b3e9",
+  "failed_or_unmet_first": [
+   {
+    "id": "D0",
+    "kind": "deviation-from-prereg",
+    "severity": "controls",
+    "text": "the preregistered value controls are structurally vacuous on 5 all-zero dumps (P1-01111111000-m292_beam, P1-01111111000-m292_heavy, P3-01111100000-m292_beam, P3-01111100000-m292_heavy, P3-11111000000-m292_beam: Laporta marks every word a zero-sector integral, the table has no terms for any of them; 0 mismatches) and eps+1 is vacuous on 2 dumps whose table cells are eps-independent constants (P3-10110111000-m292_beam, P3-10110111000-m292_heavy). Under the literal prereg rule these controls count as failed. Supplementary controls chosen after seeing the data were applied and all caught: perturbed zero cell (+1), nonzero-table injection (5 words), Laporta zero classification; for the eps-independent dumps degree 0 in eps was verified and the other 4 controls caught. Words in these dumps are counted as verified on that basis: 15 graph-used words per chart (sector mask 01111111000, used by the 14 graphs in verdict.strict_literal_withhold_graphs: gg n_l^1, gg n_l^0 and qqbar); the others are used by no graph. Strict-literal reading (those words unverified): 14 graphs would move back to withhold and the overall verdict would be FAIL; the coordinator may choose that reading"
+   },
+   {
+    "id": "N1",
+    "kind": "coverage-note",
+    "text": "numerator word-by-word check at a fresh prime: base review 1 graph plus 4 graphs here (2 per chart, gg n_l^1); the other 91 graphs keep the label that their numerators were checked at 2 random rational rho points (320 bit) and by the producer only"
+   },
+   {
+    "id": "N2",
+    "kind": "standing-label",
+    "text": "every graph keeps the base-review labels: bare Feynman-gauge single graph (not gauge invariant); T2/ZT2 rows from a single master route (masters-t2direct.json); T1 rows from the non-public direct-chart master file. These are why the best verdict is release-with-label, not release"
+   },
+   {
+    "id": "D4",
+    "kind": "deviation-from-prereg",
+    "text": "none in method; execution note: batches ran with 1 worker each, 6 to 7 in parallel (the 4-worker pilot used about 1.1 cores per job); P3 (table words used by no graph) was run because budget allowed, so P1 is closed for the full tables, not only for the graph words"
+   },
+   {
+    "id": "F5",
+    "kind": "finding-fixed",
+    "text": "the base review timing wrapper logged exit=0 for signal-killed jobs; the supplement wrapper records the signal and a null exit, verified by self-tests (SIGKILL, SIGXCPU)"
+   }
+  ],
+  "verdict": {
+   "overall": "PASS-WITH-FINDINGS",
+   "summary": "0 release, 96 release-with-label, 0 withhold of 96 (28/28 gg n_l^1, 68/68 n_l^0)",
+   "P1": "closed: every target of both producer rules tables is Laporta-verified (heavy 3526/3526, beam 3827/3827) with 0 mismatches",
+   "prereg_literal_rule_outcome": "FAIL: preregistered controls structurally vacuous on 5 all-zero and 2 eps-independent dumps (see D0); strict-literal counts would be 82 release-with-label, 14 withhold",
+   "strict_literal_withhold_graphs": [
+    "D0098|gg-two_loop_born-0",
+    "D0100|gg-two_loop_born-0",
+    "D0117|gg-two_loop_born-0",
+    "D0119|gg-two_loop_born-0",
+    "D0397|gg-two_loop_born-1",
+    "D0398|gg-two_loop_born-1",
+    "D0411|gg-two_loop_born-1",
+    "D0412|gg-two_loop_born-1",
+    "D0538|gg-two_loop_born-0",
+    "D0539|gg-two_loop_born-0",
+    "D238|qqbar-two_loop_born-0",
+    "D239|qqbar-two_loop_born-0",
+    "D426|qqbar-two_loop_born-0",
+    "D431|qqbar-two_loop_born-0"
+   ],
+   "reading": "with-findings: standing labels (gauge, single master route, non-public T1 file, numerator check depth) remain; no value error found anywhere",
+   "release_instruction": "release by (stable_id, cell) with the per-graph labels; never by display name"
+  },
+  "counts": {
+   "graphs": 96,
+   "verdicts": {
+    "release": 0,
+    "release-with-label": 96,
+    "withhold": 0
+   },
+   "by_cell_chart": {
+    "gg-two_loop_born-0|m292_beam": {
+     "release-with-label": 28,
+     "withhold": 0
+    },
+    "gg-two_loop_born-0|m292_heavy": {
+     "release-with-label": 28,
+     "withhold": 0
+    },
+    "gg-two_loop_born-1|m292_beam": {
+     "release-with-label": 14,
+     "withhold": 0
+    },
+    "gg-two_loop_born-1|m292_heavy": {
+     "release-with-label": 14,
+     "withhold": 0
+    },
+    "qqbar-two_loop_born-0|m292_beam": {
+     "release-with-label": 6,
+     "withhold": 0
+    },
+    "qqbar-two_loop_born-0|m292_heavy": {
+     "release-with-label": 6,
+     "withhold": 0
+    }
+   },
+   "gg_nl1_cleared": "28 of 28",
+   "nl0_cleared": "68 of 68"
+  },
+  "public_release_labels": [
+   "bare Feynman-gauge single graph (not gauge invariant)",
+   "T2/ZT2 master rows from a single master route (direct-chart transport file)",
+   "T1 master rows from the direct-chart master file (not publicly released)",
+   "numerator: word by word at a fresh prime (5 graphs) or 2 random rational rho points at 320 bit (91 graphs)",
+   "all rules-table cells Laporta-verified at fresh primes, 0 mismatches",
+   "identify by (stable_id, cell); never by display name"
+  ],
+  "privacy_scrub_notes": [
+   "release by (stable_id, cell) with the per-graph labels",
+   "display names and generator labels are not identifiers",
+   "no user names, host names, absolute or cache paths, scheduler names, job ids, account tags or at-signs in this record (self-scan below)",
+   "directory names of other reviews are cited by glob only"
+  ],
+  "laporta_P1": {
+   "tool": "Laporta table dump at fresh primes (prebuilt reviewer binary, sha256 pinned in the review record)",
+   "primes": [
+    1297036692682702759,
+    1297036692682702669
+   ],
+   "eps_rational": [
+    "1618033989/2718281829",
+    "-577215665/1414213562",
+    "314159/2653589"
+   ],
+   "split": "one fresh session per maximal line mask (sector batch), extra seed rank 0; the 46 basis words are in every session",
+   "controls": "per batch: eps+1, wrong prime, perturbed cell, non-vacuous row swap (rows chosen with unequal values), shifted cell; all must be caught; supplementary controls for structurally vacuous cases (see failed_or_unmet_first)",
+   "P1_closed": true,
+   "per_chart": {
+    "m292_heavy": {
+     "table_targets": 3526,
+     "verified_base_review": 131,
+     "verified_total": 3526,
+     "not_verified": 0,
+     "supplement_batches": 18,
+     "supplement_cells_compared": 937020,
+     "supplement_mismatches": 0,
+     "all_preregistered_controls_caught": false,
+     "all_controls_effective": true,
+     "recon_sha256": "f0654e4fab25239d516cf1b2a7b0384c2f76cf5c6cc035d60e3f1a2c91f3f000",
+     "runs": [
+      {
+       "batch": "P1-11111110000-m292_heavy",
+       "priority": "P1",
+       "top_mask": "11111110000",
+       "words": 1159,
+       "cells_compared": 319884,
+       "mismatches": 0,
+       "nonzero_dump_cells": 23916,
+       "preregistered_controls_caught": {
+        "eps_plus_1": true,
+        "wrong_prime": true,
+        "perturbed_cell": true,
+        "row_swap": true,
+        "shifted_cell": true
+       },
+       "pass_preregistered": true,
+       "supplementary_controls": null,
+       "pass_effective": true,
+       "dump_sha256": "d27a9710860dcce2f7005a985644f7f749aa9168642a1e816195348af74ef1fb"
+      },
+      {
+       "batch": "P1-11111101000-m292_heavy",
+       "priority": "P1",
+       "top_mask": "11111101000",
+       "words": 826,
+       "cells_compared": 227976,
+       "mismatches": 0,
+       "nonzero_dump_cells": 21720,
+       "preregistered_controls_caught": {
+        "eps_plus_1": true,
+        "wrong_prime": true,
+        "perturbed_cell": true,
+        "row_swap": true,
+        "shifted_cell": true
+       },
+       "pass_preregistered": true,
+       "supplementary_controls": null,
+       "pass_effective": true,
+       "dump_sha256": "1cbf957749d29904afa490e3c9317a89064c1781fb048c99f1a3c270603ee7a2"
+      },
+      {
+       "batch": "P1-11111011000-m292_heavy",
+       "priority": "P1",
+       "top_mask": "11111011000",
+       "words": 392,
+       "cells_compared": 108192,
+       "mismatches": 0,
+       "nonzero_dump_cells": 20298,
+       "preregistered_controls_caught": {
+        "eps_plus_1": true,
+        "wrong_prime": true,
+        "perturbed_cell": true,
+        "row_swap": true,
+        "shifted_cell": true
+       },
+       "pass_preregistered": true,
+       "supplementary_controls": null,
+       "pass_effective": true,
+       "dump_sha256": "4be4e2cd7d0a6bdee49d3a11925b7effda507527069fc421757f32c8fe23ec3a"
+      },
+      {
+       "batch": "P1-11110111000-m292_heavy",
+       "priority": "P1",
+       "top_mask": "11110111000",
+       "words": 248,
+       "cells_compared": 68448,
+       "mismatches": 0,
+       "nonzero_dump_cells": 20628,
+       "preregistered_controls_caught": {
+        "eps_plus_1": true,
+        "wrong_prime": true,
+        "perturbed_cell": true,
+        "row_swap": true,
+        "shifted_cell": true
+       },
+       "pass_preregistered": true,
+       "supplementary_controls": null,
+       "pass_effective": true,
+       "dump_sha256": "ca8be3b812d20ed0ea097871c71476f84a9ee6fbef49e2b5b07244988fe4a5a8"
+      },
+      {
+       "batch": "P1-11101111000-m292_heavy",
+       "priority": "P1",
+       "top_mask": "11101111000",
+       "words": 166,
+       "cells_compared": 45816,
+       "mismatches": 0,
+       "nonzero_dump_cells": 14646,
+       "preregistered_controls_caught": {
+        "eps_plus_1": true,
+        "wrong_prime": true,
+        "perturbed_cell": true,
+        "row_swap": true,
+        "shifted_cell": true
+       },
+       "pass_preregistered": true,
+       "supplementary_controls": null,
+       "pass_effective": true,
+       "dump_sha256": "047487f1a1235da2517d6942780693c4016e13091ad6f8b15db0fa2c1813622b"
+      },
+      {
+       "batch": "P1-11011111000-m292_heavy",
+       "priority": "P1",
+       "top_mask": "11011111000",
+       "words": 27,
+       "cells_compared": 7452,
+       "mismatches": 0,
+       "nonzero_dump_cells": 1008,
+       "preregistered_controls_caught": {
+        "eps_plus_1": true,
+        "wrong_prime": true,
+        "perturbed_cell": true,
+        "row_swap": true,
+        "shifted_cell": true
+       },
+       "pass_preregistered": true,
+       "supplementary_controls": null,
+       "pass_effective": true,
+       "dump_sha256": "4a89885e7813000ab452e441da546ebdf07d7ad20320f906528870df986fcc3b"
+      },
+      {
+       "batch": "P1-10111111000-m292_heavy",
+       "priority": "P1",
+       "top_mask": "10111111000",
+       "words": 21,
+       "cells_compared": 5796,
+       "mismatches": 0,
+       "nonzero_dump_cells": 852,
+       "preregistered_controls_caught": {
+        "eps_plus_1": true,
+        "wrong_prime": true,
+        "perturbed_cell": true,
+        "row_swap": true,
+        "shifted_cell": true
+       },
+       "pass_preregistered": true,
+       "supplementary_controls": null,
+       "pass_effective": true,
+       "dump_sha256": "dec4c455ea9cba8d97ef422fb299bcb8905e69a5afe16d8c2a62566f53915a6f"
+      },
+      {
+       "batch": "P1-01111111000-m292_heavy",
+       "priority": "P1",
+       "top_mask": "01111111000",
+       "words": 15,
+       "cells_compared": 4140,
+       "mismatches": 0,
+       "nonzero_dump_cells": 0,
+       "preregistered_controls_caught": {
+        "eps_plus_1": false,
+        "wrong_prime": false,
+        "perturbed_cell": false,
+        "row_swap": false,
+        "shifted_cell": false
+       },
+       "pass_preregistered": false,
+       "supplementary_controls": {
+        "chart": "m292_heavy",
+        "targets": 15,
+        "controls_caught_as_preregistered": {
+         "eps_plus_1": false,
+         "wrong_prime": false,
+         "perturbed_cell": false,
+         "row_swap": false,
+         "shifted_cell": false
+        },
+        "kind": "all-zero",
+        "laporta_zero_targets_equals_targets": true,
+        "table_words_with_terms": 0,
+        "perturbed_zero_cell": {
+         "mismatches": 1
+        },
+        "nonzero_table_injection": {
+         "words": [
+          [
+           1,
+           0,
+           1,
+           0,
+           0,
+           0,
+           0,
+           1,
+           0,
+           0,
+           0
+          ],
+          [
+           1,
+           0,
+           1,
+           0,
+           0,
+           0,
+           1,
+           0,
+           0,
+           0,
+           0
+          ],
+          [
+           1,
+           0,
+           1,
+           0,
+           0,
+           0,
+           1,
+           1,
+           0,
+           0,
+           0
+          ],
+          [
+           1,
+           0,
+           1,
+           0,
+           0,
+           1,
+           0,
+           1,
+           0,
+           0,
+           0
+          ],
+          [
+           1,
+           0,
+           1,
+           0,
+           0,
+           1,
+           1,
+           1,
+           0,
+           0,
+           0
+          ]
+         ],
+         "mismatches": [
+          2,
+          2,
+          6,
+          3,
+          1
+         ]
+        },
+        "pass": true
+       },
+       "pass_effective": true,
+       "dump_sha256": "9310e810534ff9030fd476f4eb707f4a8e9f8f38590f456e4d4d2380b55a0163"
+      },
+      {
+       "batch": "P2-11111100000-m292_heavy",
+       "priority": "P2",
+       "top_mask": "11111100000",
+       "words": 10,
+       "cells_compared": 2760,
+       "mismatches": 0,
+       "nonzero_dump_cells": 48,
+       "preregistered_controls_caught": {
+        "eps_plus_1": true,
+        "wrong_prime": true,
+        "perturbed_cell": true,
+        "row_swap": true,
+        "shifted_cell": true
+       },
+       "pass_preregistered": true,
+       "supplementary_controls": null,
+       "pass_effective": true,
+       "dump_sha256": "fef43d6ee9051a27767bc08db93589ab111084be05784feabedad704546fb772"
+      },
+      {
+       "batch": "P2-11110111000-m292_heavy",
+       "priority": "P2",
+       "top_mask": "11110111000",
+       "words": 6,
+       "cells_compared": 1656,
+       "mismatches": 0,
+       "nonzero_dump_cells": 486,
+       "preregistered_controls_caught": {
+        "eps_plus_1": true,
+        "wrong_prime": true,
+        "perturbed_cell": true,
+        "row_swap": true,
+        "shifted_cell": true
+       },
+       "pass_preregistered": true,
+       "supplementary_controls": null,
+       "pass_effective": true,
+       "dump_sha256": "ff609bd6abbee621b0d3f40c91613aad286789990b9c64c8952d128822991c55"
+      },
+      {
+       "batch": "P3-11110100000-m292_heavy",
+       "priority": "P3",
+       "top_mask": "11110100000",
+       "words": 229,
+       "cells_compared": 63204,
+       "mismatches": 0,
+       "nonzero_dump_cells": 978,
+       "preregistered_controls_caught": {
+        "eps_plus_1": true,
+        "wrong_prime": true,
+        "perturbed_cell": true,
+        "row_swap": true,
+        "shifted_cell": true
+       },
+       "pass_preregistered": true,
+       "supplementary_controls": null,
+       "pass_effective": true,
+       "dump_sha256": "08113388cec31af0523d6302c022d8057519f6be143edc1816e4ca8dedf7d8ae"
+      },
+      {
+       "batch": "P3-11101100000-m292_heavy",
+       "priority": "P3",
+       "top_mask": "11101100000",
+       "words": 164,
+       "cells_compared": 45264,
+       "mismatches": 0,
+       "nonzero_dump_cells": 384,
+       "preregistered_controls_caught": {
+        "eps_plus_1": true,
+        "wrong_prime": true,
+        "perturbed_cell": true,
+        "row_swap": true,
+        "shifted_cell": true
+       },
+       "pass_preregistered": true,
+       "supplementary_controls": null,
+       "pass_effective": true,
+       "dump_sha256": "ec79fca59659efbb54f6d7f3e5659060a7bebf6f392fa177ffd5247476806db0"
+      },
+      {
+       "batch": "P3-10111100000-m292_heavy",
+       "priority": "P3",
+       "top_mask": "10111100000",
+       "words": 40,
+       "cells_compared": 11040,
+       "mismatches": 0,
+       "nonzero_dump_cells": 96,
+       "preregistered_controls_caught": {
+        "eps_plus_1": true,
+        "wrong_prime": true,
+        "perturbed_cell": true,
+        "row_swap": true,
+        "shifted_cell": true
+       },
+       "pass_preregistered": true,
+       "supplementary_controls": null,
+       "pass_effective": true,
+       "dump_sha256": "e0ca7048bc5502559975faed836778a683bdde2fbe1d4207024b01a87a4f6889"
+      },
+      {
+       "batch": "P3-11011100000-m292_heavy",
+       "priority": "P3",
+       "top_mask": "11011100000",
+       "words": 40,
+       "cells_compared": 11040,
+       "mismatches": 0,
+       "nonzero_dump_cells": 96,
+       "preregistered_controls_caught": {
+        "eps_plus_1": true,
+        "wrong_prime": true,
+        "perturbed_cell": true,
+        "row_swap": true,
+        "shifted_cell": true
+       },
+       "pass_preregistered": true,
+       "supplementary_controls": null,
+       "pass_effective": true,
+       "dump_sha256": "17309991cc04fd50fcbaf8f7e69a861e91a64720bb189d66d125ae08b13f68d9"
+      },
+      {
+       "batch": "P3-01111100000-m292_heavy",
+       "priority": "P3",
+       "top_mask": "01111100000",
+       "words": 34,
+       "cells_compared": 9384,
+       "mismatches": 0,
+       "nonzero_dump_cells": 0,
+       "preregistered_controls_caught": {
+        "eps_plus_1": false,
+        "wrong_prime": false,
+        "perturbed_cell": false,
+        "row_swap": false,
+        "shifted_cell": false
+       },
+       "pass_preregistered": false,
+       "supplementary_controls": {
+        "chart": "m292_heavy",
+        "targets": 34,
+        "controls_caught_as_preregistered": {
+         "eps_plus_1": false,
+         "wrong_prime": false,
+         "perturbed_cell": false,
+         "row_swap": false,
+         "shifted_cell": false
+        },
+        "kind": "all-zero",
+        "laporta_zero_targets_equals_targets": true,
+        "table_words_with_terms": 0,
+        "perturbed_zero_cell": {
+         "mismatches": 1
+        },
+        "nonzero_table_injection": {
+         "words": [
+          [
+           1,
+           0,
+           1,
+           0,
+           0,
+           0,
+           0,
+           1,
+           0,
+           0,
+           0
+          ],
+          [
+           1,
+           0,
+           1,
+           0,
+           0,
+           0,
+           1,
+           0,
+           0,
+           0,
+           0
+          ],
+          [
+           1,
+           0,
+           1,
+           0,
+           0,
+           0,
+           1,
+           1,
+           0,
+           0,
+           0
+          ],
+          [
+           1,
+           0,
+           1,
+           0,
+           0,
+           1,
+           0,
+           1,
+           0,
+           0,
+           0
+          ],
+          [
+           1,
+           0,
+           1,
+           0,
+           0,
+           1,
+           1,
+           1,
+           0,
+           0,
+           0
+          ]
+         ],
+         "mismatches": [
+          2,
+          2,
+          6,
+          3,
+          1
+         ]
+        },
+        "pass": true
+       },
+       "pass_effective": true,
+       "dump_sha256": "d91123103c44edfdd1a9287a48a02db50740cc4b9cc6d8696392bda414d63b33"
+      },
+      {
+       "batch": "P3-11100111000-m292_heavy",
+       "priority": "P3",
+       "top_mask": "11100111000",
+       "words": 12,
+       "cells_compared": 3312,
+       "mismatches": 0,
+       "nonzero_dump_cells": 126,
+       "preregistered_controls_caught": {
+        "eps_plus_1": true,
+        "wrong_prime": true,
+        "perturbed_cell": true,
+        "row_swap": true,
+        "shifted_cell": true
+       },
+       "pass_preregistered": true,
+       "supplementary_controls": null,
+       "pass_effective": true,
+       "dump_sha256": "84f1b427c62cbac7550b63e55b0996a3e857576df4d2fbd215055628e2670a79"
+      },
+      {
+       "batch": "P3-10110111000-m292_heavy",
+       "priority": "P3",
+       "top_mask": "10110111000",
+       "words": 4,
+       "cells_compared": 1104,
+       "mismatches": 0,
+       "nonzero_dump_cells": 54,
+       "preregistered_controls_caught": {
+        "eps_plus_1": false,
+        "wrong_prime": true,
+        "perturbed_cell": true,
+        "row_swap": true,
+        "shifted_cell": true
+       },
+       "pass_preregistered": false,
+       "supplementary_controls": {
+        "chart": "m292_heavy",
+        "targets": 4,
+        "controls_caught_as_preregistered": {
+         "eps_plus_1": false,
+         "wrong_prime": true,
+         "perturbed_cell": true,
+         "row_swap": true,
+         "shifted_cell": true
+        },
+        "kind": "eps-independent",
+        "all_table_cells_degree_0_in_eps": true,
+        "table_cells_with_terms": 9,
+        "dump_values_equal_across_eps_points": true,
+        "pass": true
+       },
+       "pass_effective": true,
+       "dump_sha256": "8d0083f0f9ff039d04d8ac6d9a1d4a19416d83a6d06d74d83fc6b9d91cbccfb8"
+      },
+      {
+       "batch": "P3-11001111000-m292_heavy",
+       "priority": "P3",
+       "top_mask": "11001111000",
+       "words": 2,
+       "cells_compared": 552,
+       "mismatches": 0,
+       "nonzero_dump_cells": 84,
+       "preregistered_controls_caught": {
+        "eps_plus_1": true,
+        "wrong_prime": true,
+        "perturbed_cell": true,
+        "row_swap": true,
+        "shifted_cell": true
+       },
+       "pass_preregistered": true,
+       "supplementary_controls": null,
+       "pass_effective": true,
+       "dump_sha256": "985311707e3460236eadadf2a7c103119124e2840382da18a61536780638fb9c"
+      }
+     ]
+    },
+    "m292_beam": {
+     "table_targets": 3827,
+     "verified_base_review": 131,
+     "verified_total": 3827,
+     "not_verified": 0,
+     "supplement_batches": 19,
+     "supplement_cells_compared": 1020096,
+     "supplement_mismatches": 0,
+     "all_preregistered_controls_caught": false,
+     "all_controls_effective": true,
+     "recon_sha256": "25e508176b0fbede3d1a0426d246a13d6f27f8c6a826deb4865ad0a19057ec7b",
+     "runs": [
+      {
+       "batch": "P1-11111110000-m292_beam",
+       "priority": "P1",
+       "top_mask": "11111110000",
+       "words": 1159,
+       "cells_compared": 319884,
+       "mismatches": 0,
+       "nonzero_dump_cells": 23916,
+       "preregistered_controls_caught": {
+        "eps_plus_1": true,
+        "wrong_prime": true,
+        "perturbed_cell": true,
+        "row_swap": true,
+        "shifted_cell": true
+       },
+       "pass_preregistered": true,
+       "supplementary_controls": null,
+       "pass_effective": true,
+       "dump_sha256": "8952cff92bb81212478f64536b18c71e77e0872d5d0927ab095b343feda10459"
+      },
+      {
+       "batch": "P1-11111101000-m292_beam",
+       "priority": "P1",
+       "top_mask": "11111101000",
+       "words": 826,
+       "cells_compared": 227976,
+       "mismatches": 0,
+       "nonzero_dump_cells": 21720,
+       "preregistered_controls_caught": {
+        "eps_plus_1": true,
+        "wrong_prime": true,
+        "perturbed_cell": true,
+        "row_swap": true,
+        "shifted_cell": true
+       },
+       "pass_preregistered": true,
+       "supplementary_controls": null,
+       "pass_effective": true,
+       "dump_sha256": "25a6d66d9bcaa3a4396bff445f76588132662fc0989da53cac792948f74d992e"
+      },
+      {
+       "batch": "P1-11111011000-m292_beam",
+       "priority": "P1",
+       "top_mask": "11111011000",
+       "words": 392,
+       "cells_compared": 108192,
+       "mismatches": 0,
+       "nonzero_dump_cells": 20298,
+       "preregistered_controls_caught": {
+        "eps_plus_1": true,
+        "wrong_prime": true,
+        "perturbed_cell": true,
+        "row_swap": true,
+        "shifted_cell": true
+       },
+       "pass_preregistered": true,
+       "supplementary_controls": null,
+       "pass_effective": true,
+       "dump_sha256": "86d7a8f77534b3a7783ee3458e7753084ca30e3eacffda5d3bc728c437a8ea97"
+      },
+      {
+       "batch": "P1-11110111000-m292_beam",
+       "priority": "P1",
+       "top_mask": "11110111000",
+       "words": 248,
+       "cells_compared": 68448,
+       "mismatches": 0,
+       "nonzero_dump_cells": 20628,
+       "preregistered_controls_caught": {
+        "eps_plus_1": true,
+        "wrong_prime": true,
+        "perturbed_cell": true,
+        "row_swap": true,
+        "shifted_cell": true
+       },
+       "pass_preregistered": true,
+       "supplementary_controls": null,
+       "pass_effective": true,
+       "dump_sha256": "1cff6183d787a710e9ecea6b18e7c9d5698a8d0611cefe450e145af45516396e"
+      },
+      {
+       "batch": "P1-11101111000-m292_beam",
+       "priority": "P1",
+       "top_mask": "11101111000",
+       "words": 166,
+       "cells_compared": 45816,
+       "mismatches": 0,
+       "nonzero_dump_cells": 14646,
+       "preregistered_controls_caught": {
+        "eps_plus_1": true,
+        "wrong_prime": true,
+        "perturbed_cell": true,
+        "row_swap": true,
+        "shifted_cell": true
+       },
+       "pass_preregistered": true,
+       "supplementary_controls": null,
+       "pass_effective": true,
+       "dump_sha256": "30ee416a5e294e53f39ba04980595685dfd0ab9fe24a3694435e2cd983cea738"
+      },
+      {
+       "batch": "P1-11011111000-m292_beam",
+       "priority": "P1",
+       "top_mask": "11011111000",
+       "words": 27,
+       "cells_compared": 7452,
+       "mismatches": 0,
+       "nonzero_dump_cells": 1008,
+       "preregistered_controls_caught": {
+        "eps_plus_1": true,
+        "wrong_prime": true,
+        "perturbed_cell": true,
+        "row_swap": true,
+        "shifted_cell": true
+       },
+       "pass_preregistered": true,
+       "supplementary_controls": null,
+       "pass_effective": true,
+       "dump_sha256": "121133340b9624f67bcb9ebc6a4ebc75ae53c8583bfabc10eb8ad1c417eacdbc"
+      },
+      {
+       "batch": "P1-10111111000-m292_beam",
+       "priority": "P1",
+       "top_mask": "10111111000",
+       "words": 21,
+       "cells_compared": 5796,
+       "mismatches": 0,
+       "nonzero_dump_cells": 852,
+       "preregistered_controls_caught": {
+        "eps_plus_1": true,
+        "wrong_prime": true,
+        "perturbed_cell": true,
+        "row_swap": true,
+        "shifted_cell": true
+       },
+       "pass_preregistered": true,
+       "supplementary_controls": null,
+       "pass_effective": true,
+       "dump_sha256": "f96e72ca55d6eb4b02a3c562a0a40934d7008b8ee85d78c31953cc09b72c5a8e"
+      },
+      {
+       "batch": "P1-01111111000-m292_beam",
+       "priority": "P1",
+       "top_mask": "01111111000",
+       "words": 15,
+       "cells_compared": 4140,
+       "mismatches": 0,
+       "nonzero_dump_cells": 0,
+       "preregistered_controls_caught": {
+        "eps_plus_1": false,
+        "wrong_prime": false,
+        "perturbed_cell": false,
+        "row_swap": false,
+        "shifted_cell": false
+       },
+       "pass_preregistered": false,
+       "supplementary_controls": {
+        "chart": "m292_beam",
+        "targets": 15,
+        "controls_caught_as_preregistered": {
+         "eps_plus_1": false,
+         "wrong_prime": false,
+         "perturbed_cell": false,
+         "row_swap": false,
+         "shifted_cell": false
+        },
+        "kind": "all-zero",
+        "laporta_zero_targets_equals_targets": true,
+        "table_words_with_terms": 0,
+        "perturbed_zero_cell": {
+         "mismatches": 1
+        },
+        "nonzero_table_injection": {
+         "words": [
+          [
+           1,
+           0,
+           1,
+           0,
+           0,
+           0,
+           0,
+           1,
+           0,
+           0,
+           0
+          ],
+          [
+           1,
+           0,
+           1,
+           0,
+           0,
+           0,
+           1,
+           0,
+           0,
+           0,
+           0
+          ],
+          [
+           1,
+           0,
+           1,
+           0,
+           0,
+           0,
+           1,
+           1,
+           0,
+           0,
+           0
+          ],
+          [
+           1,
+           0,
+           1,
+           0,
+           0,
+           1,
+           0,
+           1,
+           0,
+           0,
+           0
+          ],
+          [
+           1,
+           0,
+           1,
+           0,
+           0,
+           1,
+           1,
+           1,
+           0,
+           0,
+           0
+          ]
+         ],
+         "mismatches": [
+          2,
+          2,
+          6,
+          3,
+          1
+         ]
+        },
+        "pass": true
+       },
+       "pass_effective": true,
+       "dump_sha256": "0a8f11cbdc51fda901c0c26f9a5bc3d3a6562bfed4988971507c6e31ef183f53"
+      },
+      {
+       "batch": "P2-11111100000-m292_beam",
+       "priority": "P2",
+       "top_mask": "11111100000",
+       "words": 10,
+       "cells_compared": 2760,
+       "mismatches": 0,
+       "nonzero_dump_cells": 48,
+       "preregistered_controls_caught": {
+        "eps_plus_1": true,
+        "wrong_prime": true,
+        "perturbed_cell": true,
+        "row_swap": true,
+        "shifted_cell": true
+       },
+       "pass_preregistered": true,
+       "supplementary_controls": null,
+       "pass_effective": true,
+       "dump_sha256": "d75b97d789c7ba12c839711d8807f46c02095dc572181befaac47ecd1c9863f0"
+      },
+      {
+       "batch": "P2-11110111000-m292_beam",
+       "priority": "P2",
+       "top_mask": "11110111000",
+       "words": 6,
+       "cells_compared": 1656,
+       "mismatches": 0,
+       "nonzero_dump_cells": 486,
+       "preregistered_controls_caught": {
+        "eps_plus_1": true,
+        "wrong_prime": true,
+        "perturbed_cell": true,
+        "row_swap": true,
+        "shifted_cell": true
+       },
+       "pass_preregistered": true,
+       "supplementary_controls": null,
+       "pass_effective": true,
+       "dump_sha256": "082cb3acc9faf928701ce52ffd1ed5caa7e83c4ca43af745b7d566c95c03a59c"
+      },
+      {
+       "batch": "P3-11111000000-m292_beam",
+       "priority": "P3",
+       "top_mask": "11111000000",
+       "words": 276,
+       "cells_compared": 76176,
+       "mismatches": 0,
+       "nonzero_dump_cells": 0,
+       "preregistered_controls_caught": {
+        "eps_plus_1": false,
+        "wrong_prime": false,
+        "perturbed_cell": false,
+        "row_swap": false,
+        "shifted_cell": false
+       },
+       "pass_preregistered": false,
+       "supplementary_controls": {
+        "chart": "m292_beam",
+        "targets": 276,
+        "controls_caught_as_preregistered": {
+         "eps_plus_1": false,
+         "wrong_prime": false,
+         "perturbed_cell": false,
+         "row_swap": false,
+         "shifted_cell": false
+        },
+        "kind": "all-zero",
+        "laporta_zero_targets_equals_targets": true,
+        "table_words_with_terms": 0,
+        "perturbed_zero_cell": {
+         "mismatches": 1
+        },
+        "nonzero_table_injection": {
+         "words": [
+          [
+           1,
+           0,
+           1,
+           0,
+           0,
+           0,
+           0,
+           1,
+           0,
+           0,
+           0
+          ],
+          [
+           1,
+           0,
+           1,
+           0,
+           0,
+           0,
+           1,
+           0,
+           0,
+           0,
+           0
+          ],
+          [
+           1,
+           0,
+           1,
+           0,
+           0,
+           0,
+           1,
+           1,
+           0,
+           0,
+           0
+          ],
+          [
+           1,
+           0,
+           1,
+           0,
+           0,
+           1,
+           0,
+           1,
+           0,
+           0,
+           0
+          ],
+          [
+           1,
+           0,
+           1,
+           0,
+           0,
+           1,
+           1,
+           1,
+           0,
+           0,
+           0
+          ]
+         ],
+         "mismatches": [
+          2,
+          2,
+          6,
+          3,
+          1
+         ]
+        },
+        "pass": true
+       },
+       "pass_effective": true,
+       "dump_sha256": "5da9b116b066d1dd6a16638c081e40e7afd84c85f03731229f18618634ce6105"
+      },
+      {
+       "batch": "P3-11110100000-m292_beam",
+       "priority": "P3",
+       "top_mask": "11110100000",
+       "words": 218,
+       "cells_compared": 60168,
+       "mismatches": 0,
+       "nonzero_dump_cells": 1206,
+       "preregistered_controls_caught": {
+        "eps_plus_1": true,
+        "wrong_prime": true,
+        "perturbed_cell": true,
+        "row_swap": true,
+        "shifted_cell": true
+       },
+       "pass_preregistered": true,
+       "supplementary_controls": null,
+       "pass_effective": true,
+       "dump_sha256": "6aaac2c2ead9332207c8fe53b587eee9c7ade6c2c5dd6809c753f2142f808e2a"
+      },
+      {
+       "batch": "P3-11101100000-m292_beam",
+       "priority": "P3",
+       "top_mask": "11101100000",
+       "words": 165,
+       "cells_compared": 45540,
+       "mismatches": 0,
+       "nonzero_dump_cells": 504,
+       "preregistered_controls_caught": {
+        "eps_plus_1": true,
+        "wrong_prime": true,
+        "perturbed_cell": true,
+        "row_swap": true,
+        "shifted_cell": true
+       },
+       "pass_preregistered": true,
+       "supplementary_controls": null,
+       "pass_effective": true,
+       "dump_sha256": "9d23193165a9709a0cf3371599d91f8f2fceab5fb17b6ef38cb10f00460017c0"
+      },
+      {
+       "batch": "P3-11011100000-m292_beam",
+       "priority": "P3",
+       "top_mask": "11011100000",
+       "words": 64,
+       "cells_compared": 17664,
+       "mismatches": 0,
+       "nonzero_dump_cells": 216,
+       "preregistered_controls_caught": {
+        "eps_plus_1": true,
+        "wrong_prime": true,
+        "perturbed_cell": true,
+        "row_swap": true,
+        "shifted_cell": true
+       },
+       "pass_preregistered": true,
+       "supplementary_controls": null,
+       "pass_effective": true,
+       "dump_sha256": "5c8cbac6f5abc5c950fdea59f240bc20e1637804dbce916d6c98632b7ebc5eaf"
+      },
+      {
+       "batch": "P3-10111100000-m292_beam",
+       "priority": "P3",
+       "top_mask": "10111100000",
+       "words": 49,
+       "cells_compared": 13524,
+       "mismatches": 0,
+       "nonzero_dump_cells": 216,
+       "preregistered_controls_caught": {
+        "eps_plus_1": true,
+        "wrong_prime": true,
+        "perturbed_cell": true,
+        "row_swap": true,
+        "shifted_cell": true
+       },
+       "pass_preregistered": true,
+       "supplementary_controls": null,
+       "pass_effective": true,
+       "dump_sha256": "904333d906ccbc4e44f3853506d8d0d00838772c2ef65d487b2fec200fd284e0"
+      },
+      {
+       "batch": "P3-01111100000-m292_beam",
+       "priority": "P3",
+       "top_mask": "01111100000",
+       "words": 36,
+       "cells_compared": 9936,
+       "mismatches": 0,
+       "nonzero_dump_cells": 0,
+       "preregistered_controls_caught": {
+        "eps_plus_1": false,
+        "wrong_prime": false,
+        "perturbed_cell": false,
+        "row_swap": false,
+        "shifted_cell": false
+       },
+       "pass_preregistered": false,
+       "supplementary_controls": {
+        "chart": "m292_beam",
+        "targets": 36,
+        "controls_caught_as_preregistered": {
+         "eps_plus_1": false,
+         "wrong_prime": false,
+         "perturbed_cell": false,
+         "row_swap": false,
+         "shifted_cell": false
+        },
+        "kind": "all-zero",
+        "laporta_zero_targets_equals_targets": true,
+        "table_words_with_terms": 0,
+        "perturbed_zero_cell": {
+         "mismatches": 1
+        },
+        "nonzero_table_injection": {
+         "words": [
+          [
+           1,
+           0,
+           1,
+           0,
+           0,
+           0,
+           0,
+           1,
+           0,
+           0,
+           0
+          ],
+          [
+           1,
+           0,
+           1,
+           0,
+           0,
+           0,
+           1,
+           0,
+           0,
+           0,
+           0
+          ],
+          [
+           1,
+           0,
+           1,
+           0,
+           0,
+           0,
+           1,
+           1,
+           0,
+           0,
+           0
+          ],
+          [
+           1,
+           0,
+           1,
+           0,
+           0,
+           1,
+           0,
+           1,
+           0,
+           0,
+           0
+          ],
+          [
+           1,
+           0,
+           1,
+           0,
+           0,
+           1,
+           1,
+           1,
+           0,
+           0,
+           0
+          ]
+         ],
+         "mismatches": [
+          2,
+          2,
+          6,
+          3,
+          1
+         ]
+        },
+        "pass": true
+       },
+       "pass_effective": true,
+       "dump_sha256": "4131d53a457b86e04294e2ee3c62b6919a51f8eecd5ff559f275ac03d941fcbc"
+      },
+      {
+       "batch": "P3-11100111000-m292_beam",
+       "priority": "P3",
+       "top_mask": "11100111000",
+       "words": 12,
+       "cells_compared": 3312,
+       "mismatches": 0,
+       "nonzero_dump_cells": 126,
+       "preregistered_controls_caught": {
+        "eps_plus_1": true,
+        "wrong_prime": true,
+        "perturbed_cell": true,
+        "row_swap": true,
+        "shifted_cell": true
+       },
+       "pass_preregistered": true,
+       "supplementary_controls": null,
+       "pass_effective": true,
+       "dump_sha256": "037a4f62b315cfd7a49cd16f35b04c487ed73f794d6298376186d1f3f455981c"
+      },
+      {
+       "batch": "P3-10110111000-m292_beam",
+       "priority": "P3",
+       "top_mask": "10110111000",
+       "words": 4,
+       "cells_compared": 1104,
+       "mismatches": 0,
+       "nonzero_dump_cells": 54,
+       "preregistered_controls_caught": {
+        "eps_plus_1": false,
+        "wrong_prime": true,
+        "perturbed_cell": true,
+        "row_swap": true,
+        "shifted_cell": true
+       },
+       "pass_preregistered": false,
+       "supplementary_controls": {
+        "chart": "m292_beam",
+        "targets": 4,
+        "controls_caught_as_preregistered": {
+         "eps_plus_1": false,
+         "wrong_prime": true,
+         "perturbed_cell": true,
+         "row_swap": true,
+         "shifted_cell": true
+        },
+        "kind": "eps-independent",
+        "all_table_cells_degree_0_in_eps": true,
+        "table_cells_with_terms": 9,
+        "dump_values_equal_across_eps_points": true,
+        "pass": true
+       },
+       "pass_effective": true,
+       "dump_sha256": "8378ff4c764acf1c24cb1964abe9b88aa927a2fb98ed28428e09c6a0ccf785ed"
+      },
+      {
+       "batch": "P3-11001111000-m292_beam",
+       "priority": "P3",
+       "top_mask": "11001111000",
+       "words": 2,
+       "cells_compared": 552,
+       "mismatches": 0,
+       "nonzero_dump_cells": 84,
+       "preregistered_controls_caught": {
+        "eps_plus_1": true,
+        "wrong_prime": true,
+        "perturbed_cell": true,
+        "row_swap": true,
+        "shifted_cell": true
+       },
+       "pass_preregistered": true,
+       "supplementary_controls": null,
+       "pass_effective": true,
+       "dump_sha256": "f1f8b4166a7dbb15bcced5e47b3f2420ffbde0fd881f9b4feaacf5ae3e600401"
+      }
+     ]
+    }
+   },
+   "d0_sector_usage": {
+    "m292_heavy": {
+     "01111111000": {
+      "n": 15,
+      "n_used_by_graphs": 15,
+      "lines": 7,
+      "max_r": 7,
+      "max_s": 2,
+      "max_d": 0
+     }
+    },
+    "m292_beam": {
+     "01111111000": {
+      "n": 15,
+      "n_used_by_graphs": 15,
+      "lines": 7,
+      "max_r": 7,
+      "max_s": 2,
+      "max_d": 0
+     }
+    }
+   }
+  },
+  "numerator_sample_fresh_prime": {
+   "prime": 1008806316530990567,
+   "graphs": [
+    "D0982|gg-two_loop_born-1",
+    "D0984|gg-two_loop_born-1",
+    "D1020|gg-two_loop_born-1",
+    "D1021|gg-two_loop_born-1"
+   ],
+   "entries": 7506,
+   "mismatches": 0,
+   "all_equal": true,
+   "controls_all_caught": true,
+   "ward_ok": true,
+   "per_graph": {
+    "D1020|gg-two_loop_born-1": {
+     "stable_id": "b99eb07968f106e6db46fd1913f6d9e3",
+     "chart": "m292_beam",
+     "entries": 969,
+     "value_mismatches": 0,
+     "only_mine": 0,
+     "only_producer": 0,
+     "equal": true,
+     "powers_equal": true,
+     "controls": {
+      "flipped_sign_caught": true,
+      "dropped_word_caught": true,
+      "eps_shift_caught": true,
+      "other_graph_caught": true
+     },
+     "seconds": 26.0
+    },
+    "D0984|gg-two_loop_born-1": {
+     "stable_id": "b0b9f57dbe1f075e907d5eb977e37c87",
+     "chart": "m292_heavy",
+     "entries": 969,
+     "value_mismatches": 0,
+     "only_mine": 0,
+     "only_producer": 0,
+     "equal": true,
+     "powers_equal": true,
+     "controls": {
+      "flipped_sign_caught": true,
+      "dropped_word_caught": true,
+      "eps_shift_caught": true,
+      "other_graph_caught": true
+     },
+     "seconds": 25.6
+    },
+    "D1021|gg-two_loop_born-1": {
+     "stable_id": "bb152079de2b3082218c4e15bc158ef7",
+     "chart": "m292_beam",
+     "entries": 2784,
+     "value_mismatches": 0,
+     "only_mine": 0,
+     "only_producer": 0,
+     "equal": true,
+     "powers_equal": true,
+     "controls": {
+      "flipped_sign_caught": true,
+      "dropped_word_caught": true,
+      "eps_shift_caught": true,
+      "other_graph_caught": true
+     },
+     "seconds": 142.0
+    },
+    "D0982|gg-two_loop_born-1": {
+     "stable_id": "dab0bc9e2bf2e5c614956daec7f3357f",
+     "chart": "m292_heavy",
+     "entries": 2784,
+     "value_mismatches": 0,
+     "only_mine": 0,
+     "only_producer": 0,
+     "equal": true,
+     "powers_equal": true,
+     "controls": {
+      "flipped_sign_caught": true,
+      "dropped_word_caught": true,
+      "eps_shift_caught": true,
+      "other_graph_caught": true
+     },
+     "seconds": 151.0
+    }
+   }
+  },
+  "cpu": {
+   "total_cpu_h_upper_bound": 1.945,
+   "cluster": "0 jobs, 0 CHF"
+  },
+  "privacy_self_scan_total": 0
+ },
+ "base_review": {
+  "milestone": "m292c53ee32-b46-batchA-T2-independent",
+  "written_utc": "2026-12-12T00:19:42Z",
+  "reviewer": {
+   "label": "fresh-context independent reviewer, dispatch v17",
+   "model": "claude-opus-5-5",
+   "role": "not the producer and not a previous b46 reviewer; producer binaries and scripts never run; producer files read as data only"
+  },
+  "file_sha256": "eb3edeed6a407223e30418ab5eefea8ccb5fb6fbd86ecf5a83dfd51cce86b2c5",
+  "content_sha256": "233769f4e2d757c10dc5acec0e53d07e0cb5bf3014de2a2e013927b7f071ce79",
+  "failed_or_unmet_first": [
+   {
+    "id": "U1",
+    "kind": "unmet",
+    "severity": "blocking-for-release",
+    "text": "P1 (Laporta verification of both rules tables) is only partly closed. Verified with 0 mismatches: all 20 eight-line words per chart (J2) and the complete word sets of 14 graphs (J4, 111 targets per chart). The full reductions of the words with at most 7 lines (J1: r=7, s=4, 2700 CPU-s cap per chart; J3: all targets, r=8, s=3) hit their CPU caps during row selection and wrote no dump. 82 of 96 graphs therefore use unverified table cells and are withheld under the pre-registered rule. Closing P1 needs about 2-3 more CPU-h per chart for the 7-line reduction (or a smaller-box split by sector) in a fresh budget."
+   },
+   {
+    "id": "U2",
+    "kind": "unmet",
+    "severity": "coverage",
+    "text": "Numerator word-by-word check at a fresh prime covers 1 graph (D0398, gg n_l^1, rank 6; 8637 entries, 0 mismatches, Born Ward identity ok, controls caught). The pre-registered 68-graph run (gg n_l^0 plus qqbar) cost about 3.3x the producer first-prime CPU, writes only at the end, and was paused and then stopped at 3484 CPU-s to protect the Laporta budget; it produced no output. All 96 numerators pass the 2-point 320-bit random rational rho check (worst relative difference 4.3e-40) with sign controls caught; graphs without the word-by-word check carry a label."
+   },
+   {
+    "id": "D1",
+    "kind": "deviation-from-prereg",
+    "text": "Laporta jobs J3 (all targets in one box, launched in parallel with J1 as a race) and J4 (targeted: full word sets of the 7 smallest graphs per chart, r=7, s=3, extra_s=0, 270 CPU-s cap) were not in the prereg; both were added after J1 stalled. Graph selection for J4 was by word-set size only, before any comparison."
+   },
+   {
+    "id": "D2",
+    "kind": "deviation-from-prereg",
+    "text": "Contraction comparison thresholds were adjusted after first results: (a) a rounding bound of 1e-100 times the largest entry was added to the combined uncertainty because an order -4 entry was 1e-123 against an exact 0; (b) row coefficients below 1e-100 of their word-level L1 norm (observed 1e-120..1e-126, the 120-digit floor) are treated as exact cancellations when comparing rows_used. Neither change moves any value comparison across the 1e-15 u criterion; worst deviation 4.3e-18 u."
+   },
+   {
+    "id": "D3",
+    "kind": "deviation-from-prereg",
+    "text": "The generic swapped-rows control of the table check is vacuous for J4 (T1 rows 1 and 2 are zero on all 111 J4 targets), so the J4 check files say pass=false. A supplementary swap of rows 1 and 20 changes 86 cells per chart and is caught; the record uses that supplement."
+   },
+   {
+    "id": "F1",
+    "kind": "finding",
+    "severity": "tooling",
+    "text": "The timing wrapper reports exit=0 for jobs killed by a signal (SIGXCPU for J1 and J3, SIGTERM for the stopped numerator run); only the preceding signal line in the ledger shows the kill. prlimit could not raise the hard CPU limit of a running job. CPU figures come from rusage and are correct."
+   },
+   {
+    "id": "F2",
+    "kind": "finding",
+    "severity": "release-steward",
+    "text": "Privacy hits in producer files (see C5): user name and absolute home and build-directory paths in contraction configs, outputs and the stage archive; scheduler and cluster names and job ids in the producer record and the cluster jobs file; at-signs in route labels; two-letter worker tags. These must be scrubbed before any public release; this record carries none of them."
+   },
+   {
+    "id": "F3",
+    "kind": "finding",
+    "severity": "naming",
+    "text": "44 graphs have a generator label different from the dashboard display name, and 20 graphs share their display name with a different graph in another cell. All 96 match the dashboard by (stable_id, cell), name and integral family. Release by (stable_id, cell) only."
+   },
+   {
+    "id": "F4",
+    "kind": "finding",
+    "severity": "label",
+    "text": "82 graphs read T1 master rows from the direct-chart T1 file (not publicly released; 22 exact aliases checked against it), and all 96 read T2/ZT2 rows only from the single-route t2direct transport file (sha equals the record pin). The crossing hypothesis I tested (direct chart = bank chart up to relabelling) does not apply: the charts differ in v34 and v15. This is not a producer claim."
+   },
+   {
+    "id": "F5",
+    "kind": "finding",
+    "severity": "integrity-minor",
+    "text": "Some files listed in reviewer_locations are hash-correct but absent from the sha256 manifest (archived bank masters, direct T1 masters, fetched .sha256 files). No hash mismatch anywhere (101 manifest files, 70 reviewer locations)."
+   },
+   {
+    "id": "F6",
+    "kind": "finding",
+    "severity": "independence",
+    "text": "This review reused the numerator binary and the Laporta table binary built by the previous independent batch-A-bank review (hashes pinned; sources read before use; no new build). The numerator checks share the P library Feynman-rule network and chart maps with the producer; independence there is in the sampler and the comparison only."
+   },
+   {
+    "id": "F7",
+    "kind": "finding",
+    "severity": "self-privacy",
+    "text": "My own prereg (written O_EXCL, not edited afterwards) contains two two-letter uppercase tags in free text (a worker tag in the verdict rule and the reviewer tag). It has no other privacy hits. This record contains none."
+   }
+  ],
+  "verdict": {
+   "overall": "FAIL",
+   "summary": "0 release, 14 release-with-label, 82 withhold of 96",
+   "P1_gap": "NOT closed. Laporta-verified with 0 mismatches at 2 fresh primes x 3 rational eps: heavy 131 of 3526 targets, beam 131 of 3827 (all 8-line words plus the full word sets of 14 graphs). The full reductions of the 7-line and lower words (J1, J3) did not finish inside the CPU cap. No table error was found, but 82 graphs use cells that remain unverified.",
+   "rule": "pre-registered verdict_rule: withhold if any table cell the graph uses is not Laporta-verified; overall FAIL unless 0 withhold. Every graph also uses single-route T2/ZT2 rows (release-with-label at best)",
+   "reading": "FAIL here means incomplete verification (P1 open), not a detected value error: numerators, contraction, masters and all verified table cells agree; 0 mismatches anywhere",
+   "release_instruction": "release by (stable_id, cell) with the per-graph labels; never by display name"
+  },
+  "counts": {
+   "graphs": 96,
+   "verdicts": {
+    "release": 0,
+    "release-with-label": 14,
+    "withhold": 82
+   },
+   "per_cell": {
+    "gg-two_loop_born-0": 56,
+    "gg-two_loop_born-1": 28,
+    "qqbar-two_loop_born-0": 12
+   },
+   "per_cell_chart": {
+    "gg-two_loop_born-0|m292_beam": 28,
+    "gg-two_loop_born-0|m292_heavy": 28,
+    "gg-two_loop_born-1|m292_beam": 14,
+    "gg-two_loop_born-1|m292_heavy": 14,
+    "qqbar-two_loop_born-0|m292_beam": 6,
+    "qqbar-two_loop_born-0|m292_heavy": 6
+   }
+  },
+  "C2_numerators": {
+   "sampler": "single-stage exact interpolation on the full total-degree simplex in the 11 chart rho (not the library two-stage sampler)",
+   "N1_word_by_word": {
+    "prime": 1873497444986126279,
+    "graphs": 1,
+    "complex_entries_compared": 8637,
+    "mismatches": 0,
+    "all_equal": true,
+    "born_ward": {
+     "1873497444986126279": {
+      "checked": 128,
+      "nonzero": 0,
+      "physical_nonzero": 64
+     }
+    },
+    "controls_flip_drop_shift_all_caught": true,
+    "graphs_list": [
+     "D0398|gg-two_loop_born-1"
+    ]
+   },
+   "N2_random_points": {
+    "graphs": 96,
+    "points": 192,
+    "bits": 320,
+    "seed": 77031213,
+    "worst_rel_to_max_entry": "4.293e-40",
+    "all_pass_1e-30_and_sign_controls": true
+   },
+   "chart_map_and_powers_equal_all_96": true
+  },
+  "C3_reduction_tables_P1": {
+   "tool": "sector220_rank5_table dump (Laporta, sector-box session) from the previous independent batch-A-bank review build, sha256 d856ba73b571522ff7f97e4a42ccbc817e085cf0374edeaacfc77fa7dd73494c; my manifests, primes and eps",
+   "manifest_prechecks": {
+    "primes": [
+     1585267068834414551,
+     1585267068834414533
+    ],
+    "eps_rational": [
+     "987654323/1234567891",
+     "-374527107/1047197551",
+     "271828183/314159265"
+    ],
+    "eps_residues": {
+     "1585267068834414551": [
+      1197780641878736428,
+      179201910529080648,
+      1515461297998381639
+     ],
+     "1585267068834414533": [
+      867610900359494061,
+      546789136163504160,
+      1245108807812512135
+     ]
+    },
+    "m292_heavy": {
+     "source_lines_equal_mine": true,
+     "gram_equal_archived_event": true,
+     "basis_equal_basis_manifest_and_source": true,
+     "targets_equal_rules_table_targets": true,
+     "targets": 3526,
+     "basis_rows": 46,
+     "producer_manifest_sha256": "bac60641354f5dd36fdef38d8cef7b77790430100da0cf71892ddaf167ee7038",
+     "J1": {
+      "targets": 3506,
+      "max_lines": 7,
+      "manifest_sha256": "07b6c5ea609f53e81e2867ff114a1b1e511c59948ebdca2474479e56ce5f1ecb"
+     },
+     "J2": {
+      "targets": 20,
+      "max_lines": 8,
+      "manifest_sha256": "01b337a852541b444157f553c62a5e91896b8c973b001d89494c2393af671581"
+     }
+    },
+    "m292_beam": {
+     "source_lines_equal_mine": true,
+     "gram_equal_archived_event": true,
+     "basis_equal_basis_manifest_and_source": true,
+     "targets_equal_rules_table_targets": true,
+     "targets": 3827,
+     "basis_rows": 46,
+     "producer_manifest_sha256": "8a3d8e20e33600704acc33a50f258e9506fe9374a77ef1cf2cd2cfcb702802d5",
+     "J1": {
+      "targets": 3807,
+      "max_lines": 7,
+      "manifest_sha256": "e35ddda3cd86dba40f80523528fa7e66c7e7cf2fd2a3f92236da1308a93709a0"
+     },
+     "J2": {
+      "targets": 20,
+      "max_lines": 8,
+      "manifest_sha256": "7b49d618ca262af8db162e4511c30436a0583b9f907ddeb7ee242c52573ee65c"
+     }
+    }
+   },
+   "per_chart": {
+    "m292_heavy": {
+     "runs": {
+      "J2": {
+       "targets": 20,
+       "kira_box": {
+        "d": 2,
+        "extra_s": 0,
+        "r": 8,
+        "s": 3,
+        "truncate": null
+       },
+       "rustred_master_count": 46,
+       "selection_seconds": 319.4,
+       "points": [
+        [
+         1585267068834414551,
+         1197780641878736428
+        ],
+        [
+         1585267068834414551,
+         179201910529080648
+        ],
+        [
+         1585267068834414551,
+         1515461297998381639
+        ],
+        [
+         1585267068834414533,
+         867610900359494061
+        ],
+        [
+         1585267068834414533,
+         546789136163504160
+        ],
+        [
+         1585267068834414533,
+         1245108807812512135
+        ]
+       ],
+       "cells_compared": 5520,
+       "mismatches": 0,
+       "cells_skipped_table_pole_at_point": 0,
+       "control_eps_plus_1": {
+        "cells": 5520,
+        "mismatches": 5496,
+        "caught": true
+       },
+       "control_perturbed_cell": {
+        "word": [
+         1,
+         1,
+         1,
+         1,
+         1,
+         1,
+         1,
+         1,
+         0,
+         0,
+         0
+        ],
+        "row": 1,
+        "mismatches": 1,
+        "caught": true
+       },
+       "control_swapped_rows": {
+        "rows": [
+         1,
+         2
+        ],
+        "mismatches": 40,
+        "caught": true
+       },
+       "pass_as_written": true,
+       "swap_control_supplement": null,
+       "pass": true
+      },
+      "J4": {
+       "targets": 111,
+       "kira_box": {
+        "d": 2,
+        "extra_s": 0,
+        "r": 7,
+        "s": 3,
+        "truncate": null
+       },
+       "rustred_master_count": 46,
+       "selection_seconds": 105.3,
+       "points": [
+        [
+         1585267068834414551,
+         1197780641878736428
+        ],
+        [
+         1585267068834414551,
+         179201910529080648
+        ],
+        [
+         1585267068834414551,
+         1515461297998381639
+        ],
+        [
+         1585267068834414533,
+         867610900359494061
+        ],
+        [
+         1585267068834414533,
+         546789136163504160
+        ],
+        [
+         1585267068834414533,
+         1245108807812512135
+        ]
+       ],
+       "cells_compared": 30636,
+       "mismatches": 0,
+       "cells_skipped_table_pole_at_point": 0,
+       "control_eps_plus_1": {
+        "cells": 30636,
+        "mismatches": 2268,
+        "caught": true
+       },
+       "control_perturbed_cell": {
+        "word": [
+         1,
+         1,
+         0,
+         0,
+         0,
+         0,
+         0,
+         1,
+         0,
+         0,
+         0
+        ],
+        "row": 20,
+        "mismatches": 1,
+        "caught": true
+       },
+       "control_swapped_rows": {
+        "rows": [
+         1,
+         2
+        ],
+        "mismatches": 0,
+        "caught": false
+       },
+       "pass_as_written": false,
+       "swap_control_supplement": {
+        "targets_with_row1_or_row2_nonzero": 0,
+        "swap_rows": [
+         1,
+         20
+        ],
+        "cells_changed_by_swap": 86,
+        "caught": true
+       },
+       "pass": true
+      }
+     },
+     "table_targets": 3526,
+     "targets_laporta_verified": 131,
+     "graph_words": 3001,
+     "graph_words_laporta_verified": 131,
+     "mismatches_total": 0,
+     "graph_words_not_laporta_verified": 2870,
+     "pass": false
+    },
+    "m292_beam": {
+     "runs": {
+      "J2": {
+       "targets": 20,
+       "kira_box": {
+        "d": 2,
+        "extra_s": 0,
+        "r": 8,
+        "s": 3,
+        "truncate": null
+       },
+       "rustred_master_count": 46,
+       "selection_seconds": 324.0,
+       "points": [
+        [
+         1585267068834414551,
+         1197780641878736428
+        ],
+        [
+         1585267068834414551,
+         179201910529080648
+        ],
+        [
+         1585267068834414551,
+         1515461297998381639
+        ],
+        [
+         1585267068834414533,
+         867610900359494061
+        ],
+        [
+         1585267068834414533,
+         546789136163504160
+        ],
+        [
+         1585267068834414533,
+         1245108807812512135
+        ]
+       ],
+       "cells_compared": 5520,
+       "mismatches": 0,
+       "cells_skipped_table_pole_at_point": 0,
+       "control_eps_plus_1": {
+        "cells": 5520,
+        "mismatches": 5496,
+        "caught": true
+       },
+       "control_perturbed_cell": {
+        "word": [
+         1,
+         1,
+         1,
+         1,
+         1,
+         1,
+         1,
+         1,
+         0,
+         0,
+         0
+        ],
+        "row": 1,
+        "mismatches": 1,
+        "caught": true
+       },
+       "control_swapped_rows": {
+        "rows": [
+         1,
+         2
+        ],
+        "mismatches": 40,
+        "caught": true
+       },
+       "pass_as_written": true,
+       "swap_control_supplement": null,
+       "pass": true
+      },
+      "J4": {
+       "targets": 111,
+       "kira_box": {
+        "d": 2,
+        "extra_s": 0,
+        "r": 7,
+        "s": 3,
+        "truncate": null
+       },
+       "rustred_master_count": 46,
+       "selection_seconds": 108.4,
+       "points": [
+        [
+         1585267068834414551,
+         1197780641878736428
+        ],
+        [
+         1585267068834414551,
+         179201910529080648
+        ],
+        [
+         1585267068834414551,
+         1515461297998381639
+        ],
+        [
+         1585267068834414533,
+         867610900359494061
+        ],
+        [
+         1585267068834414533,
+         546789136163504160
+        ],
+        [
+         1585267068834414533,
+         1245108807812512135
+        ]
+       ],
+       "cells_compared": 30636,
+       "mismatches": 0,
+       "cells_skipped_table_pole_at_point": 0,
+       "control_eps_plus_1": {
+        "cells": 30636,
+        "mismatches": 2268,
+        "caught": true
+       },
+       "control_perturbed_cell": {
+        "word": [
+         1,
+         1,
+         0,
+         0,
+         0,
+         0,
+         0,
+         1,
+         0,
+         0,
+         0
+        ],
+        "row": 20,
+        "mismatches": 1,
+        "caught": true
+       },
+       "control_swapped_rows": {
+        "rows": [
+         1,
+         2
+        ],
+        "mismatches": 0,
+        "caught": false
+       },
+       "pass_as_written": false,
+       "swap_control_supplement": {
+        "targets_with_row1_or_row2_nonzero": 0,
+        "swap_rows": [
+         1,
+         20
+        ],
+        "cells_changed_by_swap": 86,
+        "caught": true
+       },
+       "pass": true
+      }
+     },
+     "table_targets": 3827,
+     "targets_laporta_verified": 131,
+     "graph_words": 3001,
+     "graph_words_laporta_verified": 131,
+     "mismatches_total": 0,
+     "graph_words_not_laporta_verified": 2870,
+     "pass": false
+    }
+   },
+   "attempted_without_output": {
+    "J1": "all words with at most 7 lines (heavy 3506, beam 3807 targets), kira box r=7, s=4; CPU cap 2700 s per chart reached during selection, no dump (rusage: heavy 2861 s, beam 2867 s)",
+    "J3": "all table targets, r=8, s=3; CPU cap reached (SIGXCPU) at about 1590 s per chart, no dump; the timing wrapper logs exit=0 for a signal death, the signal line precedes it in the ledger"
+   },
+   "J4_selection": {
+    "m292_heavy": {
+     "graphs": [
+      "D1875|gg-two_loop_born-0",
+      "D1876|gg-two_loop_born-0",
+      "D1878|gg-two_loop_born-0",
+      "D1891|gg-two_loop_born-0",
+      "D0958|gg-two_loop_born-0",
+      "D0966|gg-two_loop_born-0",
+      "D0972|gg-two_loop_born-0"
+     ],
+     "targets": 111,
+     "sha256": "7934cef19f844ebd4b82aacd4701b571ae78358d0aa61b7e1d5829d707148f31"
+    },
+    "m292_beam": {
+     "graphs": [
+      "D1924|gg-two_loop_born-0",
+      "D1925|gg-two_loop_born-0",
+      "D1926|gg-two_loop_born-0",
+      "D1930|gg-two_loop_born-0",
+      "D0926|gg-two_loop_born-0",
+      "D0932|gg-two_loop_born-0",
+      "D0940|gg-two_loop_born-0"
+     ],
+     "targets": 111,
+     "sha256": "42e6d33708b6a53f0317afd91cc7bebcbf0f77de9d47ea0f5c22b12c8d4706c1"
+    }
+   },
+   "P1_closed": false
+  },
+  "C4_contraction_masters": {
+   "method": "own Python: exact rational table series, Decimal 120 digits; S_n = sum_r sum_o C_r[o] g_r[n-o]/root_r; value = 2 Im S scale, second = -2 Re S scale, scale = 1/((16 pi^2)^2 m_t); u = master bound",
+   "base": {
+    "graphs": 96,
+    "all_pass": true,
+    "all_detected": false,
+    "worst": {
+     "value_over_u": "4.297e-18",
+     "second_over_u": "1.377e-18",
+     "u_rel": "4.880e-6",
+     "low_orders_over_u": "0.000e+3",
+     "rel_value": "9.530e+37"
+    },
+    "detected_count": 0
+   },
+   "orders_compared": [
+    -4,
+    -3,
+    -2,
+    -1,
+    0
+   ],
+   "orders_below_-4_vanish": "0.000e+3",
+   "variants": [
+    "raw|mu=m_t",
+    "exp|mu=m_t",
+    "raw|mu^2=1GeV^2",
+    "exp|mu^2=1GeV^2"
+   ],
+   "variant_relations": "exp = exp(2 gamma_E eps) raw; mu^2=1GeV^2 = exp(L eps) (mu=m_t) with L = 2 ln(1/m_t^2) = -20.62009678688624; exp|mu^2 = exp((L + 2 gamma_E) eps) raw; recomputed independently and compared in all 4 variants",
+   "exact_zero_graphs": 0,
+   "numerically_zero_row_orders": "row coefficients below 1e-100 of their word-level L1 (observed 1e-120..1e-126, the 120-digit floor) are treated as exact cancellations; with that, rows_used equal the producer for all 96",
+   "controls": {
+    "negate": {
+     "graphs": 96,
+     "detected": 96,
+     "all_detected": true,
+     "min_dev_over_combined_u": "2.394e+24"
+    },
+    "drop_word": {
+     "graphs": 96,
+     "detected": 96,
+     "all_detected": true,
+     "min_dev_over_combined_u": "1.551e+21"
+    },
+    "shift_eps": {
+     "graphs": 96,
+     "detected": 96,
+     "all_detected": true,
+     "min_dev_over_combined_u": "2.301e+24"
+    },
+    "wrong_chart": {
+     "graphs": 96,
+     "detected": 96,
+     "all_detected": true,
+     "min_dev_over_combined_u": "2.339e+23"
+    },
+    "perturb_master": {
+     "graphs": 96,
+     "detected": 96,
+     "all_detected": true,
+     "min_dev_over_combined_u": "1.743e+08"
+    }
+   },
+   "masters": {
+    "sha256": {
+     "bank-archived": "f6bdb827a16feaa4f166b7bafd62a43517d8f66741522cf51cd5c495a6b725a3",
+     "masters-direct": "699dbc61896c9c798e7e7a0cbaf5f30498a0610f9460665927dacb31a0b47da3",
+     "masters-t2direct": "4864aade7192ca47f05aec8b5222b44c95586492596d33a4a2629a6fb81423d9"
+    },
+    "t2direct_equals_record_pin": true,
+    "aliases_vs_direct_T1": {
+     "count": 22,
+     "all_pass": true,
+     "sign_control_caught_all": true
+    },
+    "direct_and_t2direct_same_chart": true,
+    "crossing_vs_public_bank": "not applicable: the direct chart differs from the bank chart in v34 and v15, not only by a relabelling (my hypothesis, tested and rejected; no producer claim involved)",
+    "graphs_reading_direct_chart_T1_file": 82,
+    "graphs_reading_t2direct_T2_ZT2": 96
+   },
+   "pass": true
+  },
+  "cpu": {
+   "total_cpu_h_upper_bound": 4.266,
+   "cluster": "0 jobs, 0 CHF"
+  },
+  "privacy_self_scan_total": 0
+ }
+}

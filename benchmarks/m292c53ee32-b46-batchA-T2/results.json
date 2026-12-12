@@ -1,0 +1,590 @@
+{
+ "schema": "m292c53ee32-b46-batchA-T2/results/v1",
+ "package": "M292c53ee32 (b46) batch A, T2 subset: 96 graphs in gg-two_loop_born-1 (28), gg-two_loop_born-0 (56), qqbar-two_loop_born-0 (12); GAUGE-DEPENDENT SUBSET; all release-with-label; keyed by (stable_id, cell)",
+ "checks": {
+  "manifest": {
+   "pass": true,
+   "compared": 11,
+   "measured": {
+    "files": 11,
+    "differing_lines": [],
+    "rule": "sha256 of every file but MANIFEST.sha256 and results.json"
+   }
+  },
+  "pins": {
+   "pass": true,
+   "compared": 6,
+   "measured": {
+    "producer": true,
+    "base_review": true,
+    "supplement_review": true,
+    "supplement_content": true,
+    "quota_receipt": true,
+    "snapshot": true
+   }
+  },
+  "values_unchanged": {
+   "pass": true,
+   "compared": 96,
+   "measured": {
+    "graphs_with_digest_mismatch": [],
+    "digest_set_pinned_in_verify_py": true,
+    "rule": "sha256 of each shipped values_GeV-2 entry = the producer record's (fixtures/provenance.json), and the digest map = ENTRY_SET_SHA"
+   }
+  },
+  "value_structure": {
+   "pass": true,
+   "compared": 1920,
+   "measured": {
+    "bad": [],
+    "graphs_reading_direct_chart_T1": 82,
+    "graphs_reading_t2direct": 96,
+    "rule": "4 variants x eps^-4..eps^0 complete; compatible_with_zero = (|value| <= u and |second| <= u); producer controls; no missing word or row; routes bank/direct/t2direct; rows_used = the review's"
+   }
+  },
+  "variant_relations": {
+   "pass": true,
+   "compared": 3840,
+   "measured": {
+    "bad": [],
+    "worst_dev_over_tolerance": "1.759e-18",
+    "rule": "exp = exp(2 gamma_E eps) raw; mu^2 = 1 GeV^2 = exp(-4 ln(m_t) eps) x (mu = m_t), m_t = binary64(173.3); |lhs - series| <= u(lhs) + sum |c_j| u(rhs_j), value and second, eps^-4..eps^0"
+   }
+  },
+  "reviewer_agreement": {
+   "pass": true,
+   "compared": 3840,
+   "measured": {
+    "bad": [],
+    "worst_dev_over_combined_u": "4.297e-18",
+    "rule": "|producer - base reviewer| <= u_producer + master_bound_reviewer + 1e-100 x max entry, and worst ratio <= 1e-15"
+   }
+  },
+  "identity": {
+   "pass": true,
+   "compared": 96,
+   "measured": {
+    "bad": [],
+    "per_cell": {
+     "gg-two_loop_born-1": 28,
+     "gg-two_loop_born-0": 56,
+     "qqbar-two_loop_born-0": 12
+    },
+    "per_cell_chart": {
+     "gg-two_loop_born-1|m292_beam": 14,
+     "gg-two_loop_born-1|m292_heavy": 14,
+     "gg-two_loop_born-0|m292_heavy": 28,
+     "gg-two_loop_born-0|m292_beam": 28,
+     "qqbar-two_loop_born-0|m292_beam": 6,
+     "qqbar-two_loop_born-0|m292_heavy": 6
+    },
+    "generator_name_notes": 44
+   }
+  },
+  "display_name_clashes": {
+   "pass": true,
+   "compared": 96,
+   "measured": {
+    "bad": [],
+    "cross_cell_clashes": 20,
+    "all_other_graphs_complete": true
+   }
+  },
+  "overlap": {
+   "pass": true,
+   "compared": 5,
+   "measured": {
+    "packages": {
+     "m292c53ee32-b46-batchA-bank": {
+      "sha256_ok": true,
+      "graphs": 94,
+      "overlap": 0
+     },
+     "gg-nl0-m292-b46-batchB": {
+      "sha256_ok": true,
+      "graphs": 23,
+      "overlap": 0
+     },
+     "m292c53ee32-b46-batchC": {
+      "sha256_ok": true,
+      "graphs": 96,
+      "overlap": 0
+     },
+     "bubble-wp3-stage2-soft-fivepoint": {
+      "sha256_ok": true,
+      "graphs": 18,
+      "overlap": 0
+     },
+     "gg-wp5-withheld-10-graphs": {
+      "sha256_ok": true,
+      "graphs": 10,
+      "overlap": 0
+     }
+    },
+    "rule": "no (stable_id, cell) of this package is in batchA-bank, batchB, batchC, or the WP3 stage-2 and WP5 releases not yet recounted"
+   }
+  },
+  "labels": {
+   "pass": true,
+   "compared": 576,
+   "measured": {
+    "bad": [],
+    "standing_labels": 6,
+    "numerator_word_by_word_graphs": 5
+   }
+  },
+  "d0_disclosure": {
+   "pass": true,
+   "compared": 96,
+   "measured": {
+    "bad": [],
+    "d0_graphs": 14,
+    "rule": "the D0 label is on exactly the graphs whose base-unverified sectors include 01111111000 = the review's strict-literal list; both 01111111000 dumps are all-zero with Laporta zero classification and caught supplementary controls"
+   }
+  },
+  "laporta_p1": {
+   "pass": true,
+   "compared": 1957116,
+   "measured": {
+    "bad": [],
+    "cells_compared": 1957116,
+    "batches_with_vacuous_preregistered_controls": 7,
+    "targets_verified": {
+     "m292_heavy": 3526,
+     "m292_beam": 3827
+    }
+   }
+  },
+  "release_table": {
+   "pass": true,
+   "compared": 96,
+   "measured": {
+    "bad": [],
+    "decisions": {
+     "release-with-label": 96
+    },
+    "base_review_verdicts": {
+     "release-with-label": 14,
+     "withhold": 82
+    }
+   }
+  },
+  "dashboard_moves": {
+   "pass": true,
+   "compared": 106,
+   "measured": {
+    "bad": [],
+    "counts": {
+     "snapshot": 2010,
+     "after_pending": 2038,
+     "after": 2134,
+     "of": 4482,
+     "gg1_after": 421,
+     "gg1_of": 443,
+     "gg1_percent": "95.0%",
+     "m292_snapshot": 237,
+     "m292_after": 333,
+     "m292_of": 356
+    },
+    "by_cell_after": {
+     "gg-two_loop_born-0": 1298,
+     "gg-two_loop_born-1": 421,
+     "qqbar-two_loop_born-0": 328,
+     "qqbar-two_loop_born-1": 87
+    }
+   }
+  },
+  "catalogue": {
+   "pass": true,
+   "compared": 6,
+   "measured": {
+    "bad": [],
+    "sources": 6
+   }
+  },
+  "public_inputs": {
+   "pass": true,
+   "compared": 22,
+   "measured": {
+    "public_bank_sha256_ok": true,
+    "bank_rows_used": [
+     "T1[10]",
+     "T1[12]",
+     "T1[13]",
+     "T1[14]",
+     "T1[15]",
+     "T1[16]",
+     "T1[1]",
+     "T1[20]",
+     "T1[22]",
+     "T1[23]",
+     "T1[24]",
+     "T1[25]",
+     "T1[26]",
+     "T1[2]",
+     "T1[37]",
+     "T1[38]",
+     "T1[3]",
+     "T1[4]",
+     "T1[53]",
+     "T1[54]",
+     "T1[9]"
+    ],
+    "all_bank_rows_are_public_T1_rows": true,
+    "note": "rows ' at direct' and ' at t2direct' come from non-public direct-chart files (labelled)"
+   }
+  },
+  "privacy": {
+   "pass": true,
+   "compared": 12,
+   "measured": {
+    "files_with_private_strings": {},
+    "rule": "no user, host, cluster, scheduler or job word and no private file-system root (all matched by sha256, so none appears in this file), no at-sign, no home-relative path, no doubled-letter account label, in every file but results.json (gzip files decompressed; this file included)"
+   }
+  },
+  "readme": {
+   "pass": true,
+   "compared": 158,
+   "measured": {
+    "stable_ids_missing": [],
+    "clash_ids_missing": [],
+    "statements_missing": [],
+    "labels_missing": [],
+    "bare_display_names": []
+   }
+  }
+ },
+ "controls": {
+  "value_last_digit": {
+   "change": "eps^0 raw|mu=m_t value of the first graph: last printed digit +1 (far below u)",
+   "checks_that_must_fail": [
+    "values_unchanged"
+   ],
+   "failed_checks": [
+    "values_unchanged"
+   ],
+   "failed_for_stated_reason": true
+  },
+  "value_sign_flip": {
+   "change": "eps^0 raw|mu=m_t value of the first graph negated",
+   "checks_that_must_fail": [
+    "reviewer_agreement",
+    "values_unchanged",
+    "variant_relations"
+   ],
+   "failed_checks": [
+    "reviewer_agreement",
+    "values_unchanged",
+    "variant_relations"
+   ],
+   "failed_for_stated_reason": true
+  },
+  "forged_value_redigested": {
+   "change": "exp|mu=m_t eps^-1 second of the first graph x (1 + 1e-12), provenance digests recomputed to match",
+   "checks_that_must_fail": [
+    "reviewer_agreement",
+    "values_unchanged",
+    "variant_relations"
+   ],
+   "failed_checks": [
+    "reviewer_agreement",
+    "values_unchanged",
+    "variant_relations"
+   ],
+   "failed_for_stated_reason": true
+  },
+  "uncertainty_inflated": {
+   "change": "u of the first graph's eps^0 raw|mu=m_t entry set to 1 (compatible_with_zero flag left false)",
+   "checks_that_must_fail": [
+    "value_structure",
+    "values_unchanged"
+   ],
+   "failed_checks": [
+    "value_structure",
+    "values_unchanged"
+   ],
+   "failed_for_stated_reason": true
+  },
+  "rows_used_dropped": {
+   "change": "one master row removed from the first graph's rows_used in the values",
+   "checks_that_must_fail": [
+    "value_structure"
+   ],
+   "failed_checks": [
+    "value_structure"
+   ],
+   "failed_for_stated_reason": true
+  },
+  "reviewer_shift": {
+   "change": "reviewer eps^0 exp|mu^2=1GeV^2 value of the first graph x (1 + 1e-15)",
+   "checks_that_must_fail": [
+    "reviewer_agreement"
+   ],
+   "failed_checks": [
+    "reviewer_agreement"
+   ],
+   "failed_for_stated_reason": true
+  },
+  "reviewer_swap": {
+   "change": "reviewer values of the first two graphs swapped",
+   "checks_that_must_fail": [
+    "reviewer_agreement"
+   ],
+   "failed_checks": [
+    "reviewer_agreement"
+   ],
+   "failed_for_stated_reason": true
+  },
+  "standing_label_dropped": {
+   "change": "the 'identify by (stable_id, cell)' standing label removed from one graph",
+   "checks_that_must_fail": [
+    "labels"
+   ],
+   "failed_checks": [
+    "labels"
+   ],
+   "failed_for_stated_reason": true
+  },
+  "standing_label_edited": {
+   "change": "one standing label of one graph edited (Feynman -> Landau)",
+   "checks_that_must_fail": [
+    "labels"
+   ],
+   "failed_checks": [
+    "labels"
+   ],
+   "failed_for_stated_reason": true
+  },
+  "review_label_dropped": {
+   "change": "the last review label of one graph removed",
+   "checks_that_must_fail": [
+    "labels"
+   ],
+   "failed_checks": [
+    "labels"
+   ],
+   "failed_for_stated_reason": true
+  },
+  "numerator_flag_flipped": {
+   "change": "word-by-word numerator flag set on a graph that had only the random-point check",
+   "checks_that_must_fail": [
+    "labels"
+   ],
+   "failed_checks": [
+    "labels"
+   ],
+   "failed_for_stated_reason": true
+  },
+  "d0_label_removed": {
+   "change": "D0 disclosure removed from one of the 14 graphs",
+   "checks_that_must_fail": [
+    "d0_disclosure"
+   ],
+   "failed_checks": [
+    "d0_disclosure"
+   ],
+   "failed_for_stated_reason": true
+  },
+  "d0_label_added": {
+   "change": "D0 disclosure added to a graph outside sector 01111111000",
+   "checks_that_must_fail": [
+    "d0_disclosure"
+   ],
+   "failed_checks": [
+    "d0_disclosure"
+   ],
+   "failed_for_stated_reason": true
+  },
+  "d0_sector_removed": {
+   "change": "sector 01111111000 removed from one D0 graph's base-unverified sectors",
+   "checks_that_must_fail": [
+    "d0_disclosure"
+   ],
+   "failed_checks": [
+    "d0_disclosure"
+   ],
+   "failed_for_stated_reason": true
+  },
+  "d0_text_softened": {
+   "change": "the D0 label loses 'would be withheld' (everywhere it appears in the release table)",
+   "checks_that_must_fail": [
+    "d0_disclosure",
+    "readme"
+   ],
+   "failed_checks": [
+    "d0_disclosure",
+    "readme"
+   ],
+   "failed_for_stated_reason": true
+  },
+  "decision_withhold": {
+   "change": "one graph's decision set to withhold",
+   "checks_that_must_fail": [
+    "release_table"
+   ],
+   "failed_checks": [
+    "release_table"
+   ],
+   "failed_for_stated_reason": true
+  },
+  "laporta_mismatch": {
+   "change": "one Laporta batch reports 1 mismatch",
+   "checks_that_must_fail": [
+    "laporta_p1"
+   ],
+   "failed_checks": [
+    "laporta_p1"
+   ],
+   "failed_for_stated_reason": true
+  },
+  "d0_dump_nonzero": {
+   "change": "the beam-chart sector 01111111000 dump reports nonzero cells",
+   "checks_that_must_fail": [
+    "d0_disclosure"
+   ],
+   "failed_checks": [
+    "d0_disclosure"
+   ],
+   "failed_for_stated_reason": true
+  },
+  "clash_dropped": {
+   "change": "one cross-cell display-name clash removed from the global list",
+   "checks_that_must_fail": [
+    "display_name_clashes"
+   ],
+   "failed_checks": [
+    "display_name_clashes"
+   ],
+   "failed_for_stated_reason": true
+  },
+  "snapshot_count": {
+   "change": "gg-two_loop_born-1 complete count at the snapshot +1",
+   "checks_that_must_fail": [
+    "dashboard_moves"
+   ],
+   "failed_checks": [
+    "dashboard_moves"
+   ],
+   "failed_for_stated_reason": true
+  },
+  "keyed_by_display_name": {
+   "change": "the first clashing graph's dashboard move given its clash partner's stable_id (matched by display name)",
+   "checks_that_must_fail": [
+    "dashboard_moves",
+    "identity"
+   ],
+   "failed_checks": [
+    "dashboard_moves",
+    "identity"
+   ],
+   "failed_for_stated_reason": true
+  },
+  "move_string": {
+   "change": "one move written 'complete' without the label",
+   "checks_that_must_fail": [
+    "dashboard_moves"
+   ],
+   "failed_checks": [
+    "dashboard_moves"
+   ],
+   "failed_for_stated_reason": true
+  },
+  "overlap_injected": {
+   "change": "one key of this package added to the released batch C key set",
+   "checks_that_must_fail": [
+    "overlap"
+   ],
+   "failed_checks": [
+    "overlap"
+   ],
+   "failed_for_stated_reason": true
+  },
+  "privacy_at_sign": {
+   "change": "an at-sign added to the release-table note",
+   "checks_that_must_fail": [
+    "privacy"
+   ],
+   "failed_checks": [
+    "privacy"
+   ],
+   "failed_for_stated_reason": true
+  },
+  "privacy_word": {
+   "change": "a banned word (control canary) added to the producer summary note",
+   "checks_that_must_fail": [
+    "privacy"
+   ],
+   "failed_checks": [
+    "privacy"
+   ],
+   "failed_for_stated_reason": true
+  },
+  "privacy_root": {
+   "change": "a private-root path (control canary root) added to the identity note",
+   "checks_that_must_fail": [
+    "privacy"
+   ],
+   "failed_checks": [
+    "privacy"
+   ],
+   "failed_for_stated_reason": true
+  },
+  "privacy_account_tag": {
+   "change": "a two-letter account label added to the catalogue note",
+   "checks_that_must_fail": [
+    "privacy"
+   ],
+   "failed_checks": [
+    "privacy"
+   ],
+   "failed_for_stated_reason": true
+  },
+  "privacy_home_path": {
+   "change": "a home-relative path added to the review summary note",
+   "checks_that_must_fail": [
+    "privacy"
+   ],
+   "failed_checks": [
+    "privacy"
+   ],
+   "failed_for_stated_reason": true
+  },
+  "manifest_tamper": {
+   "change": "README.md gets a trailing space, MANIFEST.sha256 not updated",
+   "checks_that_must_fail": [
+    "manifest"
+   ],
+   "failed_checks": [
+    "manifest"
+   ],
+   "failed_for_stated_reason": true
+  },
+  "readme_bare_name": {
+   "change": "a display name in README.md written without its cell",
+   "checks_that_must_fail": [
+    "readme"
+   ],
+   "failed_checks": [
+    "readme"
+   ],
+   "failed_for_stated_reason": true
+  },
+  "public_bank_pin": {
+   "change": "the public-bank sha256 in the producer summary replaced",
+   "checks_that_must_fail": [
+    "public_inputs"
+   ],
+   "failed_checks": [
+    "public_inputs"
+   ],
+   "failed_for_stated_reason": true
+  }
+ },
+ "summary": {
+  "checks": 18,
+  "checks_passed": 18,
+  "items_compared": 1968098,
+  "controls": 31,
+  "controls_failed_for_stated_reason": 31
+ }
+}

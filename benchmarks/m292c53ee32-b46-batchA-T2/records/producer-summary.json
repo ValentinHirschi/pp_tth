@@ -1,0 +1,100 @@
+{
+ "schema": "m292c53ee32-b46-batchA-T2/producer-summary/v1",
+ "note": "steward extract of the producer record (pinned by sha256 in fixtures/provenance.json, not shipped: it cites private directories, remote-execution details and account tags). Numbers are the producer's; texts are steward summaries.",
+ "milestone": "m292c53ee32-b46-batchA-T2",
+ "family": "M292c53ee32 (b46)",
+ "written_utc": "2026-12-11T23:16:05Z",
+ "stage": "2a batch A, T2 subset: 96 graphs in charts m292_heavy and m292_beam, archived 500 GeV event; new T2/ZT2 masters at the direct chart",
+ "file_sha256": "4d5379a1d134affe3a47a1b43b06795e482ed8995021473b3ad69e7ae11abd69",
+ "content_sha256": "a261fde43a26d4c3f8aa4fd8a336b35a21ccbe8be1ad9ed61c6de085211d7360",
+ "failed_or_unmet_first": [
+  {
+   "item": "P1 (full Laporta dump vs exact rules tables, both charts)",
+   "status": "UNMET at the producer (two lost local dump attempts on one chart; the other chart never started); closed afterwards by the independent supplement review (heavy 3526/3526, beam 3827/3827, 0 mismatches)"
+  },
+  {
+   "item": "82 of 96 graphs read T1 master rows from the direct-chart master file",
+   "status": "NOTE: the file is not publicly released (sha256 699dbc61896c9c798e7e7a0cbaf5f30498a0610f9460665927dacb31a0b47da3); 22 exact aliases checked against the new T2/ZT2 masters"
+  },
+  {
+   "item": "remote staging: two refused closure attempts before the used one",
+   "status": "NOTE (no effect on values)"
+  },
+  {
+   "item": "plan text corrections (shared residual rows per chart 11, not 12; job sizes)",
+   "status": "NOTE"
+  },
+  {
+   "item": "A-direct (23 graphs) not produced",
+   "status": "OPEN, out of scope of this package"
+  },
+  {
+   "item": "Laporta dump memory cap and cores differ from the preregistration text",
+   "status": "NOTE (deviation)"
+  },
+  {
+   "item": "waiting loops on local steps hit their tool time limit",
+   "status": "NOTE"
+  },
+  {
+   "item": "Python bytecode left in place, all Python run with -B",
+   "status": "NOTE"
+  }
+ ],
+ "counts": {
+  "graphs": 96,
+  "per_cell_chart": {
+   "gg-two_loop_born-0|m292_beam": 28,
+   "gg-two_loop_born-0|m292_heavy": 28,
+   "gg-two_loop_born-1|m292_beam": 14,
+   "gg-two_loop_born-1|m292_heavy": 14,
+   "qqbar-two_loop_born-0|m292_beam": 6,
+   "qqbar-two_loop_born-0|m292_heavy": 6
+  },
+  "scope": {
+   "gg_nl1": 28,
+   "gg_nl0": 56,
+   "qqbar_nl0": 12
+  },
+  "graphs_reading_masters": {
+   "t2direct": 96,
+   "direct_chart_T1": 82,
+   "bank": 96
+  },
+  "exact_zero_graphs": 0,
+  "gates_passed": 8,
+  "gates_total": 9,
+  "rules_targets_per_chart": {
+   "m292_heavy": 3526,
+   "m292_beam": 3827
+  }
+ },
+ "gates": {
+  "V1-V7": true,
+  "P1": false,
+  "P2": true,
+  "P3": true,
+  "P4": true,
+  "P5": true,
+  "P6": true,
+  "P7": true,
+  "P8": true
+ },
+ "values": {
+  "value_columns": "[value = 2 Im S scale (release \"2Re\"), second = -2 Re S scale (release \"2Im\"), uncertainty = master + rounding bound, complete, compatible_with_zero]; GeV^-2; scale = 1/((16 pi^2)^2 m_t)",
+  "variants": [
+   "raw|mu=m_t",
+   "exp|mu=m_t",
+   "raw|mu^2=1GeV^2",
+   "exp|mu^2=1GeV^2"
+  ],
+  "P4_all": true,
+  "P3_negated_all": true
+ },
+ "masters_sha256": {
+  "public bank (decompressed benchmarks/oracle/native_planar/bank-archived.json.gz)": "f6bdb827a16feaa4f166b7bafd62a43517d8f66741522cf51cd5c495a6b725a3",
+  "direct-chart T1 master file (not public)": "699dbc61896c9c798e7e7a0cbaf5f30498a0610f9460665927dacb31a0b47da3",
+  "direct-chart T2/ZT2 transport file masters-t2direct.json (not public)": "4864aade7192ca47f05aec8b5222b44c95586492596d33a4a2629a6fb81423d9"
+ },
+ "transport_V1_V7_all_pass": true
+}
