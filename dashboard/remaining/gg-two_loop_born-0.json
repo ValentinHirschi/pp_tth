@@ -2,8 +2,8 @@
  "schema": "pp-tth-remaining-inventory-v1",
  "cell": "gg-two_loop_born-0",
  "as_of": {
-  "origin_main": "f6e4220216844c164e1367aeb412314a3ba573dd",
-  "utc": "2026-12-12T01:26:26Z"
+  "origin_main": "29ba1c320491ce4ea66ee9cb2d426a463605cfac",
+  "utc": "2026-12-12T05:58:51Z"
  },
  "unit": "graphs",
  "unit_note": "One graph = one labelled directed route with a stable 32-hex id (fixed beam, top and flavour labels; both orientations of a closed fermion or ghost loop are separate graphs). Public text calls the same unit \"directed routes\" or \"directed IDs\". \"Representatives\" (SCOUTING.md 3,652) are symmetry-merged GammaLoop representatives over all n_l powers and are a different unit.",
@@ -1247,10 +1247,10 @@
    "count": 558,
    "status": "partial",
    "progress": {
-    "complete": 153,
+    "complete": 159,
     "partial": 0,
     "in_progress": 0,
-    "not_started": 405
+    "not_started": 399
    },
    "public": [
     {
@@ -1350,10 +1350,17 @@
      "path": "benchmarks/m292c53ee32-b46-batchA-T2/README.md",
      "board_post": null,
      "scope": "archived 500 GeV event only (no two-loop planar master values at 1 TeV yet), eps^-4 to eps^0, four variants (mu = m_t and mu^2 = 1 GeV^2, raw and exp); single Feynman-gauge graphs (not gauge invariant); all released with labels: T2/ZT2 master rows from a single master route (direct-chart transport file) and T1 master rows from the direct-chart master file (neither publicly released); rules tables Laporta-verified at fresh primes (0 mismatches); numerators checked word by word at a fresh prime (5 graphs) or at 2 random rational points at 320 bit (91 graphs); D0 disclosure on the 14 graphs that use words of the exact-zero sector 01111111000"
+    },
+    {
+     "what": "GAUGE-DEPENDENT SUBSET: bare Born interference of 6 ghost-loop and gluon-loop partners of the last WP5 box hosts, family X9e7ebc6e72 (D0349, D0827, D0357, D0841, D0385 and D0883), per graph, by the exact partner relation, with an independent review and a standard-library verifier",
+     "commit": "f1d35e63bff8b10c4da2954fce093e770ab6f599",
+     "path": "benchmarks/gg-wp5-x9e7ebc6e72-3hosts/README.md",
+     "board_post": null,
+     "scope": "archived 500 GeV event only, eps^-4 to eps^0, four charts (mu^2 = 1 and mu = m_t, raw and exp), graph, metric and longitudinal parts; single Feynman-gauge graphs (not gauge invariant); all released with labels; producer U/M at most 8.6e-8"
     }
    ],
    "in_flight": [],
-   "remains": "11 of the 558 graphs are complete through the T1-family release (benchmarks/t1-family-born-values): D0061, D0066, D0070 and D0952 since 10 Dec 2026, and D0062, D0110, D0111, D0522, D0554, D0570 and D0948 with the exact-numerator release of 11 Dec 2026. 24 more are complete with benchmarks/bubble-insertions-massive-boxes-stage1 (ghost-loop and gluon-loop partners of gg nₗ¹ light-quark bubble insertions on massive boxes, by the exact relation; gauge-dependent building blocks). D0064, D0060 and D0556 are complete with the direct-chart T1 release benchmarks/t1-direct-chart-s253 (11 Dec 2026; sector 253, a gauge-dependent subset, archived 500 GeV only, all with labels). 12 graphs of family M292c53ee32 (b46), D0929, D0931, D0935, D0937, D0961, D0963, D0969, D0971, D1881, D1912, D3500 and D3501, are complete with benchmarks/gg-nl0-m292-b46-batchB (11 Dec 2026; a gauge-dependent subset, archived 500 GeV only, without labels). D0067, D0068 and D0568 are complete with the direct-chart T1 release benchmarks/t1-direct-chart-s251-s255 (11 Dec 2026; sector 251, a gauge-dependent subset, archived 500 GeV only, with labels). 12 ghost-loop and gluon-loop insertions on a massless gluon line of one-loop box hosts with one three-gluon vertex, D0344, D0821, D0346, D0824, D0354, D0838, D0360, D0847, D0374, D0866, D0388 and D0889, are complete with benchmarks/gg-wp5-box-batch1-one-ggg (11 Dec 2026; gauge-dependent single graphs, with labels; D0374, D0866, D0388 and D0889 at both events, the other 8 at the archived event only). 24 graphs of family M292c53ee32 (b46), D0102, D0104, D0107, D0109, D0121, D0123, D0124, D0126, D0195, D0198, D0212, D0218, D0552, D0553, D0565, D0569, D0845, D0875, D0933, D0939, D0965, D0973, D1884 and D1918, are complete with benchmarks/m292c53ee32-b46-batchC (11 Dec 2026; batch C, a gauge-dependent subset, archived 500 GeV only, all with labels). 8 ghost-loop and gluon-loop insertions on a massless gluon line of one-loop box hosts with two three-gluon vertices, D0263, D0545, D0264, D0546, D0269, D0559, D0270 and D0560, are complete with benchmarks/gg-wp5-box-batch1-two-ggg (11 Dec 2026; gauge-dependent single graphs, with labels; D0263, D0545, D0269 and D0559 at both events, the other 4 at the archived event only). 18 ghost-loop and gluon-loop insertions on a massless gluon line of one-loop box hosts that need third-order endpoint subtraction, D0274, D0564, D0380, D0872, D0391, D0892, D0267, D0549, D0268, D0550, D0273, D0563, D0352, D0830, D0363, D0850, D0377 and D0869, are complete with benchmarks/gg-wp5-third-order-9hosts (11 Dec 2026; gauge-dependent single graphs, with labels; D0274, D0564, D0380, D0872, D0391 and D0892 at both events, the other 12 at the archived event only). 6 ghost-loop and gluon-loop insertions on one-loop box hosts, D0372, D0863, D0382, D0880, D0265 and D0547, are complete with benchmarks/gg-wp5-box-batch2 (11 Dec 2026; gauge-dependent single graphs, D0382, D0880, D0265 and D0547 with labels; D0265 and D0547 at the archived event only). D0898 and D0899, graphs of family M292c53ee32 (b46), are complete with benchmarks/m292c53ee32-b46-batchA-bank (11 Dec 2026; batch A on the public bank, a gauge-dependent subset, archived 500 GeV only). 6 ghost-loop and gluon-loop insertions on one-loop box hosts, D0266, D0271, D0272, D0548, D0561 and D0562, are complete with benchmarks/gg-wp5-withheld-10-graphs (12 Dec 2026; withheld WP5 graphs released after a new independent review, a gauge-dependent subset, archived 500 GeV only, all with labels). 24 graphs of family M292c53ee32 (b46), D0103, D0105, D0106, D0108, D0120, D0122, D0125, D0127, D0184, D0190, D0223, D0226, D0551, D0555, D0566, D0567, D0833, D0887, D0932, D0940, D0966, D0972, D1876 and D1926, are complete with benchmarks/m292c53ee32-b46-batchA-T2 (12 Dec 2026; batch A, T2 subset, a gauge-dependent subset, archived 500 GeV only, all with labels). The other 405 have no public graph-level value; 8 of them belong to the second stage of the massive-box bubble insertions.",
+   "remains": "11 of the 558 graphs are complete through the T1-family release (benchmarks/t1-family-born-values): D0061, D0066, D0070 and D0952 since 10 Dec 2026, and D0062, D0110, D0111, D0522, D0554, D0570 and D0948 with the exact-numerator release of 11 Dec 2026. 24 more are complete with benchmarks/bubble-insertions-massive-boxes-stage1 (ghost-loop and gluon-loop partners of gg nₗ¹ light-quark bubble insertions on massive boxes, by the exact relation; gauge-dependent building blocks). D0064, D0060 and D0556 are complete with the direct-chart T1 release benchmarks/t1-direct-chart-s253 (11 Dec 2026; sector 253, a gauge-dependent subset, archived 500 GeV only, all with labels). 12 graphs of family M292c53ee32 (b46), D0929, D0931, D0935, D0937, D0961, D0963, D0969, D0971, D1881, D1912, D3500 and D3501, are complete with benchmarks/gg-nl0-m292-b46-batchB (11 Dec 2026; a gauge-dependent subset, archived 500 GeV only, without labels). D0067, D0068 and D0568 are complete with the direct-chart T1 release benchmarks/t1-direct-chart-s251-s255 (11 Dec 2026; sector 251, a gauge-dependent subset, archived 500 GeV only, with labels). 12 ghost-loop and gluon-loop insertions on a massless gluon line of one-loop box hosts with one three-gluon vertex, D0344, D0821, D0346, D0824, D0354, D0838, D0360, D0847, D0374, D0866, D0388 and D0889, are complete with benchmarks/gg-wp5-box-batch1-one-ggg (11 Dec 2026; gauge-dependent single graphs, with labels; D0374, D0866, D0388 and D0889 at both events, the other 8 at the archived event only). 24 graphs of family M292c53ee32 (b46), D0102, D0104, D0107, D0109, D0121, D0123, D0124, D0126, D0195, D0198, D0212, D0218, D0552, D0553, D0565, D0569, D0845, D0875, D0933, D0939, D0965, D0973, D1884 and D1918, are complete with benchmarks/m292c53ee32-b46-batchC (11 Dec 2026; batch C, a gauge-dependent subset, archived 500 GeV only, all with labels). 8 ghost-loop and gluon-loop insertions on a massless gluon line of one-loop box hosts with two three-gluon vertices, D0263, D0545, D0264, D0546, D0269, D0559, D0270 and D0560, are complete with benchmarks/gg-wp5-box-batch1-two-ggg (11 Dec 2026; gauge-dependent single graphs, with labels; D0263, D0545, D0269 and D0559 at both events, the other 4 at the archived event only). 18 ghost-loop and gluon-loop insertions on a massless gluon line of one-loop box hosts that need third-order endpoint subtraction, D0274, D0564, D0380, D0872, D0391, D0892, D0267, D0549, D0268, D0550, D0273, D0563, D0352, D0830, D0363, D0850, D0377 and D0869, are complete with benchmarks/gg-wp5-third-order-9hosts (11 Dec 2026; gauge-dependent single graphs, with labels; D0274, D0564, D0380, D0872, D0391 and D0892 at both events, the other 12 at the archived event only). 6 ghost-loop and gluon-loop insertions on one-loop box hosts, D0372, D0863, D0382, D0880, D0265 and D0547, are complete with benchmarks/gg-wp5-box-batch2 (11 Dec 2026; gauge-dependent single graphs, D0382, D0880, D0265 and D0547 with labels; D0265 and D0547 at the archived event only). D0898 and D0899, graphs of family M292c53ee32 (b46), are complete with benchmarks/m292c53ee32-b46-batchA-bank (11 Dec 2026; batch A on the public bank, a gauge-dependent subset, archived 500 GeV only). 6 ghost-loop and gluon-loop insertions on one-loop box hosts, D0266, D0271, D0272, D0548, D0561 and D0562, are complete with benchmarks/gg-wp5-withheld-10-graphs (12 Dec 2026; withheld WP5 graphs released after a new independent review, a gauge-dependent subset, archived 500 GeV only, all with labels). 24 graphs of family M292c53ee32 (b46), D0103, D0105, D0106, D0108, D0120, D0122, D0125, D0127, D0184, D0190, D0223, D0226, D0551, D0555, D0566, D0567, D0833, D0887, D0932, D0940, D0966, D0972, D1876 and D1926, are complete with benchmarks/m292c53ee32-b46-batchA-T2 (12 Dec 2026; batch A, T2 subset, a gauge-dependent subset, archived 500 GeV only, all with labels). The other 405 have no public graph-level value; 8 of them belong to the second stage of the massive-box bubble insertions. 6 ghost-loop and gluon-loop partners of the last WP5 box hosts (family X9e7ebc6e72), D0349, D0827, D0357, D0841, D0385 and D0883, are complete with benchmarks/gg-wp5-x9e7ebc6e72-3hosts (12 Dec 2026; gauge-dependent single graphs, archived 500 GeV only, with labels).",
    "needs": [
     "planar two-loop four-point families with two to five massive lines and one off-shell leg",
     "IBP reduction (up to the numerator rank of these graphs), masters, boundaries and transport"
@@ -1469,6 +1476,12 @@
      "kind": "independent",
      "commit": "f6e4220216844c164e1367aeb412314a3ba573dd",
      "path": "benchmarks/m292c53ee32-b46-batchA-T2/README.md"
+    },
+    {
+     "what": "Independent review (Claude Opus 5.5, fresh context) of the WP5 X9e7ebc6e72 graphs: 540 of 540 entries agree, reviewer U/M at most 5.7e-11, verdict PASS-WITH-FINDINGS (9 release with label, 0 withhold)",
+     "kind": "independent",
+     "commit": "f1d35e63bff8b10c4da2954fce093e770ab6f599",
+     "path": "benchmarks/gg-wp5-x9e7ebc6e72-3hosts/README.md"
     }
    ],
    "caveats": [
@@ -1494,10 +1507,10 @@
    "count": 360,
    "status": "partial",
    "progress": {
-    "complete": 44,
+    "complete": 72,
     "partial": 0,
     "in_progress": 0,
-    "not_started": 316
+    "not_started": 288
    },
    "public": [
     {
@@ -1562,10 +1575,24 @@
      "path": "benchmarks/m292c53ee32-b46-batchA-T2/README.md",
      "board_post": null,
      "scope": "archived 500 GeV event only (no two-loop planar master values at 1 TeV yet), eps^-4 to eps^0, four variants (mu = m_t and mu^2 = 1 GeV^2, raw and exp); single Feynman-gauge graphs (not gauge invariant); all released with labels: T2/ZT2 master rows from a single master route (direct-chart transport file) and T1 master rows from the direct-chart master file (neither publicly released); rules tables Laporta-verified at fresh primes (0 mismatches); numerators checked word by word at a fresh prime (5 graphs) or at 2 random rational points at 320 bit (91 graphs); D0 disclosure on the 14 graphs that use words of the exact-zero sector 01111111000"
+    },
+    {
+     "what": "GAUGE-DEPENDENT SUBSET: bare Born interference of 14 ghost-loop and gluon-loop partners of the WP6 pentagon hosts of batch A (D0257, D0258, D0259, D0260, D0261, D0262, D0368, D0531, D0532, D0533, D0534, D0535, D0536 and D0858), per graph, with an independent review and a standard-library verifier",
+     "commit": "82b9dab12e6d2bf8eaa273cd7cadc0b6024b74bc",
+     "path": "benchmarks/gg-wp6-pentagons-batchA/README.md",
+     "board_post": null,
+     "scope": "archived 500 GeV event only, eps^-4 to eps^0, four charts (mu^2 = 1 and mu = m_t, raw and exp), graph, metric and longitudinal parts; single Feynman-gauge graphs (not gauge invariant); all released with labels; producer U/M at most 8.14e-5; numerators not re-derived by the review"
+    },
+    {
+     "what": "GAUGE-DEPENDENT SUBSET: bare Born interference of 14 ghost-loop and gluon-loop partners of the three-top WP6 pentagon hosts of batch B (D0337, D0338, D0339, D0340, D0365, D0366, D0367, D0813, D0814, D0815, D0816, D0855, D0856 and D0857), per graph, with an independent review and a standard-library verifier",
+     "commit": "29ba1c320491ce4ea66ee9cb2d426a463605cfac",
+     "path": "benchmarks/gg-wp6-pentagons-batchB/README.md",
+     "board_post": null,
+     "scope": "archived 500 GeV event only, eps^-4 to eps^0, four charts (mu^2 = 1 and mu = m_t, raw and exp), graph, metric and longitudinal parts; single Feynman-gauge graphs (not gauge invariant); all released with labels; producer U/M at most 6.41e-5; numerators re-derived independently"
     }
    ],
    "in_flight": [],
-   "remains": "D0944, D0054, D0058 and D0542 are complete (T1-family release benchmarks/t1-family-born-values, 11 Dec 2026, D0944 after an independent rotation check that also recomputed it from the exact numerators; the other three, held earlier for new reduction tables, after independent checks of those tables and of the assembly). Four more are complete with benchmarks/bubble-insertions-massive-boxes-stage1 (ghost-loop and gluon-loop partners of gg nₗ¹ light-quark bubble insertions on massive boxes, by the exact relation; gauge-dependent building blocks). Five graphs of family M292c53ee32 (b46), D0921, D0923, D0955, D0957 and D3497, are complete with benchmarks/gg-nl0-m292-b46-batchB (11 Dec 2026; a gauge-dependent subset, archived 500 GeV only). 8 more graphs of family M292c53ee32 (b46), D0099, D0101, D0116, D0118, D0537, D0541, D0925 and D0959, are complete with benchmarks/m292c53ee32-b46-batchC (11 Dec 2026; batch C, a gauge-dependent subset, archived 500 GeV only, all with labels). D0055, D0056 and D0540 are complete with the direct-chart T1 release benchmarks/t1-direct-chart-s255-final5 (11 Dec 2026; sector 255, a gauge-dependent subset, archived 500 GeV only, with labels); with them every T1-family graph of this group is complete. The 12 ghost-loop and gluon-loop partners of the gg nₗ¹ soft five-point bubbles, D0431, D0432, D0433, D0434, D0435, D0436, D1577, D1578, D1579, D1580, D1581 and D1582 (the gg nₗ⁰ graphs of these names), are complete with benchmarks/bubble-wp3-stage2-soft-fivepoint (12 Dec 2026; WP3 stage 2, a gauge-dependent subset, both events, eps^-3 to eps^0, all with labels). 8 graphs of family M292c53ee32 (b46), D0098, D0100, D0117, D0119, D0538, D0539, D0926 and D0958, are complete with benchmarks/m292c53ee32-b46-batchA-T2 (12 Dec 2026; batch A, T2 subset, a gauge-dependent subset, archived 500 GeV only, all with labels). The other 316 have no public graph-level value.",
+   "remains": "D0944, D0054, D0058 and D0542 are complete (T1-family release benchmarks/t1-family-born-values, 11 Dec 2026, D0944 after an independent rotation check that also recomputed it from the exact numerators; the other three, held earlier for new reduction tables, after independent checks of those tables and of the assembly). Four more are complete with benchmarks/bubble-insertions-massive-boxes-stage1 (ghost-loop and gluon-loop partners of gg nₗ¹ light-quark bubble insertions on massive boxes, by the exact relation; gauge-dependent building blocks). Five graphs of family M292c53ee32 (b46), D0921, D0923, D0955, D0957 and D3497, are complete with benchmarks/gg-nl0-m292-b46-batchB (11 Dec 2026; a gauge-dependent subset, archived 500 GeV only). 8 more graphs of family M292c53ee32 (b46), D0099, D0101, D0116, D0118, D0537, D0541, D0925 and D0959, are complete with benchmarks/m292c53ee32-b46-batchC (11 Dec 2026; batch C, a gauge-dependent subset, archived 500 GeV only, all with labels). D0055, D0056 and D0540 are complete with the direct-chart T1 release benchmarks/t1-direct-chart-s255-final5 (11 Dec 2026; sector 255, a gauge-dependent subset, archived 500 GeV only, with labels); with them every T1-family graph of this group is complete. The 12 ghost-loop and gluon-loop partners of the gg nₗ¹ soft five-point bubbles, D0431, D0432, D0433, D0434, D0435, D0436, D1577, D1578, D1579, D1580, D1581 and D1582 (the gg nₗ⁰ graphs of these names), are complete with benchmarks/bubble-wp3-stage2-soft-fivepoint (12 Dec 2026; WP3 stage 2, a gauge-dependent subset, both events, eps^-3 to eps^0, all with labels). 8 graphs of family M292c53ee32 (b46), D0098, D0100, D0117, D0119, D0538, D0539, D0926 and D0958, are complete with benchmarks/m292c53ee32-b46-batchA-T2 (12 Dec 2026; batch A, T2 subset, a gauge-dependent subset, archived 500 GeV only, all with labels). 28 ghost-loop and gluon-loop partners of the WP6 pentagon hosts are complete since 12 Dec 2026: D0257, D0258, D0259, D0260, D0261, D0262, D0368, D0531, D0532, D0533, D0534, D0535, D0536 and D0858 with benchmarks/gg-wp6-pentagons-batchA, and D0337, D0338, D0339, D0340, D0365, D0366, D0367, D0813, D0814, D0815, D0816, D0855, D0856 and D0857 with benchmarks/gg-wp6-pentagons-batchB (gauge-dependent single graphs, archived 500 GeV only, all with labels). The other 288 have no public graph-level value.",
    "needs": [
     "planar five-point two-loop families with massive internal and external lines",
     "IBP reduction and masters; for 116 of the 360 a public exact triangle identity proves that the eight-line sector needs no master (76 by the full triangle rule, 40 by the on-shell rule); their seven-line daughters still need reduction"
@@ -1661,6 +1688,18 @@
      "kind": "independent",
      "commit": "f6e4220216844c164e1367aeb412314a3ba573dd",
      "path": "benchmarks/m292c53ee32-b46-batchA-T2/README.md"
+    },
+    {
+     "what": "Independent review (Claude Opus 5.5, fresh context) of WP6 pentagons batch A: 1,260 of 1,260 entries agree (max pull 0.10), exact reduction 0 mismatches, verdict PASS-WITH-FINDINGS (21 release with label)",
+     "kind": "independent",
+     "commit": "82b9dab12e6d2bf8eaa273cd7cadc0b6024b74bc",
+     "path": "benchmarks/gg-wp6-pentagons-batchA/README.md"
+    },
+    {
+     "what": "Independent review (Claude Opus 5.5, fresh context) of WP6 pentagons batch B: 1,260 of 1,260 entries agree (max pull 0.23), 21 of 21 numerators re-derived from the generic engine, verdict PASS-WITH-FINDINGS (21 released with label)",
+     "kind": "independent",
+     "commit": "29ba1c320491ce4ea66ee9cb2d426a463605cfac",
+     "path": "benchmarks/gg-wp6-pentagons-batchB/README.md"
     }
    ],
    "caveats": [
@@ -1921,10 +1960,10 @@
   },
   "overlaps": [],
   "status_totals": {
-   "complete": 1298,
+   "complete": 1332,
    "partial": 2,
    "in_progress": 0,
-   "not_started": 2013
+   "not_started": 1979
   }
  },
  "unreconciled": [

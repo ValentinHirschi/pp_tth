@@ -1,5 +1,5 @@
 {
-  "revision": "f6e4220216844c164e1367aeb412314a3ba573dd",
+  "revision": "29ba1c320491ce4ea66ee9cb2d426a463605cfac",
   "schema": "pp-tth-family-pipeline-v1",
   "label": "States come only from public commits on origin/main: a stage is \"not started\" unless a public record says otherwise, \"partial\" when part of it is public and \"public\" when it is public for the whole family at the points stated. Work in flight is listed with the family and does not set a state.",
   "stages": [
@@ -73,10 +73,10 @@
       {
         "id": "one-loop-analytic-eps-ibp",
         "title": "One-loop analytic-ε IBP",
-        "text": "Pure-Rust one-loop master integrals in analytic ε, with an exact one-loop (1+ε) IBP reduction and a second master route as cross-check, closed all 18 graphs of the WP3 stage 2 soft five-point bubbles: 1,296 of 1,296 cells at the archived 500 GeV and the 1 TeV events within an allowance of at most 7.7e-5 of the scale S (release gate 1e-4 S), public with labels. The run cost 3.35 CPU-hours in total (internal record; the cost is not part of the release). The same method is now applied, not yet public, to the last WP5 family X9e7ebc6e72, the 14 WP6 pentagons and the tightening of the q q̄ nₗ¹ penta-bubbles D107 to D110.",
+        "text": "Pure-Rust one-loop master integrals in analytic ε with an exact one-loop (1+ε) IBP reduction and built-in scalar masters at m_t = 1, cross-checked by a second master route. Public with labels: all 18 graphs of the WP3 stage 2 soft five-point bubbles (1,296 of 1,296 cells at 500 GeV and 1 TeV within 7.7e-5 of the scale S; 3.35 CPU-hours, internal record); the last WP5 family X9e7ebc6e72 (8 new graphs, producer U/M at most 8.6e-8, and D0468 tightened to 9.0e-9), which completes every WP5 gg nₗ¹ graph; and the 42 WP6 pentagon graphs in two batches of 21 (producer U/M at most 8.14e-5 and 6.41e-5; independent reviews 1,260 of 1,260 entries each, max pulls 0.10 and 0.23). All are bare single Feynman-gauge graphs at the archived 500 GeV event, except the WP3 stage 2 graphs at both events.",
         "basis": "public",
         "track": "one-loop",
-        "headline": "Closed all 18 WP3 stage 2 graphs: 1,296 of 1,296 cells at 500 GeV and 1 TeV within 7.7e-5 S (gate 1e-4 S); cost 3.35 CPU-hours (internal record).",
+        "headline": "Pure-Rust one-loop (1+ε) IBP with built-in m_t = 1 scalar masters closed every WP5 gg nₗ¹ graph (U/M ≤ 8.6e-8) and all 42 WP6 pentagon graphs (U/M ≤ 8.14e-5).",
         "public": [
           {
             "what": "WP3 stage 2 soft five-point bubbles: 18 graphs released with labels, two master routes over one exact one-loop (1+ε) IBP reduction",
@@ -90,6 +90,45 @@
             ],
             "board_post": null,
             "scope": "archived 500 GeV and 1 TeV events, four charts, eps^-3 to eps^0; single Feynman-gauge graphs (not gauge invariant)"
+          },
+          {
+            "what": "WP5 X9e7ebc6e72, 3 hosts: 9 graphs released with labels (8 new, D0468 precision upgrade)",
+            "commit": "f1d35e63bff8b10c4da2954fce093e770ab6f599",
+            "url": "https://github.com/ValentinHirschi/pp_tth/blob/f1d35e63bff8b10c4da2954fce093e770ab6f599/benchmarks/gg-wp5-x9e7ebc6e72-3hosts/README.md",
+            "paths": [
+              {
+                "path": "benchmarks/gg-wp5-x9e7ebc6e72-3hosts/README.md",
+                "url": "https://github.com/ValentinHirschi/pp_tth/blob/f1d35e63bff8b10c4da2954fce093e770ab6f599/benchmarks/gg-wp5-x9e7ebc6e72-3hosts/README.md"
+              }
+            ],
+            "board_post": null,
+            "scope": "archived 500 GeV event only; gauge-dependent single graphs"
+          },
+          {
+            "what": "WP6 pentagons batch A: 21 graphs released with labels",
+            "commit": "82b9dab12e6d2bf8eaa273cd7cadc0b6024b74bc",
+            "url": "https://github.com/ValentinHirschi/pp_tth/blob/82b9dab12e6d2bf8eaa273cd7cadc0b6024b74bc/benchmarks/gg-wp6-pentagons-batchA/README.md",
+            "paths": [
+              {
+                "path": "benchmarks/gg-wp6-pentagons-batchA/README.md",
+                "url": "https://github.com/ValentinHirschi/pp_tth/blob/82b9dab12e6d2bf8eaa273cd7cadc0b6024b74bc/benchmarks/gg-wp6-pentagons-batchA/README.md"
+              }
+            ],
+            "board_post": null,
+            "scope": "archived 500 GeV event only; gauge-dependent single graphs; numerators not re-derived by the review"
+          },
+          {
+            "what": "WP6 pentagons batch B: 21 graphs released with labels",
+            "commit": "29ba1c320491ce4ea66ee9cb2d426a463605cfac",
+            "url": "https://github.com/ValentinHirschi/pp_tth/blob/29ba1c320491ce4ea66ee9cb2d426a463605cfac/benchmarks/gg-wp6-pentagons-batchB/README.md",
+            "paths": [
+              {
+                "path": "benchmarks/gg-wp6-pentagons-batchB/README.md",
+                "url": "https://github.com/ValentinHirschi/pp_tth/blob/29ba1c320491ce4ea66ee9cb2d426a463605cfac/benchmarks/gg-wp6-pentagons-batchB/README.md"
+              }
+            ],
+            "board_post": null,
+            "scope": "archived 500 GeV event only; gauge-dependent single graphs; numerators re-derived independently"
           }
         ]
       },
@@ -112,42 +151,57 @@
       {
         "id": "rustred-shared-core",
         "title": "Shared RustRed core: R2, R3 and R1-S",
-        "text": "R2, contracted adjoint: bit for bit equal to the released values and exact (39.4–39.9 agreeing digits in the master coefficients of the first-tier graphs); fixed-kinematics flat-monomial numerators evaluate in 3–6 µs per point. It gives no speedup of the sector-box rational reconstruction: forward elimination takes 73–98% of the kernel, and contraction cuts the reconstructed functions 5–32× but raises their degree, so 1.3–3.8× more probe points are needed; its new unit tests have not been run yet. R3, static-union bytecode: ruled out on T1, 8.6× slower than the dynamic kernel with a 24.9 GiB peak, because replaying the structural fill (99.3 million entries) loses the dynamic skip of zero columns. R1-S, floating-point Laurent expansion around ε = 0 with ε-aware unit pivots: in progress; the modular series arithmetic agrees on 689,700 of 689,700 entries, and the T1 top sector needs expansion order 20 to certify ε⁰.",
+        "text": "R2, contracted adjoint: bit for bit equal to the released values and exact (39.4–39.9 agreeing digits in the master coefficients of the first-tier graphs); fixed-kinematics numerators evaluate in 3–6 µs per point, but it gives no speedup of the rational reconstruction, and its new unit tests have not been run yet. Ruled out on T1: R3, static-union bytecode (8.6 times slower than the dynamic kernel, 24.9 GiB peak); R1-C, Cauchy-circle contour extraction in double-double complex arithmetic (formal NO-GO: about 32.8 CPU-s per point and its pole-enclosure control failed with silent coefficients); R1-S, floating-point Laurent elimination around ε = 0 without a modular shadow (exact leading cancellations at the pivots become rounding noise). The surviving live route is the compiled ordered rules of liveRed.",
         "basis": "not yet public",
         "track": "RustRed",
-        "headline": "R2 exact (39.4–39.9 digits) with 3–6 µs per point numerators, no reconstruction speedup; R3 ruled out on T1 (8.6× slower, 24.9 GiB); R1-S in progress."
+        "headline": "R2 exact (39.4–39.9 digits), no reconstruction speedup; ruled out on T1: R3 bytecode (8.6× slower, 24.9 GiB), R1-C Cauchy circles (NO-GO, 32.8 s/pt), R1-S floating Laurent."
       },
       {
         "id": "livered-vs-prered",
         "title": "liveRed against PreRed",
-        "text": "liveRed replays the recorded reduction numerically at each phase-space point; PreRed reconstructs the reduction once as functions of the kinematics and then evaluates them. liveRed, ordered trace (R1-T), at 24 random T1 phase-space points: no f64 point and 16.7% of the F64x2 points reach 10 digits, while MPFR at 256 bits passes 24 of 24 with 50.4 median digits (the scorecard as a whole is not passed yet: one unit test and the F64x2 precision check fail). PreRed: on a frozen-numerator one-dimensional slice of sector 191 the coefficient degree is at least 34 (a lower bound); the genuine kinematic one- and two-dimensional sparse reconstruction gate on T1 and the break-even against liveRed at 15 thousand and 150 thousand phase-space points are in progress. Not measured yet: the sparsity of the full four- and five-dimensional kinematic PreRed reconstruction, the precision of the floating-point Laurent route and the cost for all 99 families.",
+        "text": "PreRed reconstructs the reduction once as functions of the kinematics; liveRed replays it numerically at each phase-space point. PreRed, kinematic gate on T1: the genuine two-dimensional numerators are 90.2% dense (total degree 32), so sparse reconstruction does not help; the projected cost for sector 191 of T1 alone is about 116,000 core-hours, with break-even against liveRed only after 3.0 to 26.9 million events: verdict NO-GO for T1 (a projection: the five-dimensional degree and density are extrapolated from the measured one- and two-dimensional slices). liveRed, compiled ordered rules with MPFR replay at 256 bits: a one-off compile of 132.7 CPU-s, then 24.34 CPU-s per point (median), 4.99 times faster than the uncached ordered trace and 10.5 times faster than 17 Zp64 primes with Thiele reconstruction; 11 of 11 fresh points between 480 and 3,000 GeV pass with 50.7 median and 38.6 worst agreeing digits and no silent error. End to end on T1 with compiled kinematic numerators (7.314 CPU-s per point): about 131.9 core-hours (0.26 CHF) for 15,000 points and 1,319 core-hours (2.64 CHF) for 150,000 points, 880 and 88 times cheaper than PreRed. Verdict CONDITIONAL, not GO: above the 15 CPU-s per point target, and one pre-registered corruption control was not detected (a post-hoc variant on an output-relevant term was). Next: direct MPFR replay of the compiled rules without the exact rational lift (17.77 of the 24.34 s), aiming at 8 to 10 CPU-s per point.",
         "basis": "not yet public",
         "track": "liveRed vs PreRed",
-        "headline": "liveRed on random T1 points: f64 0% and F64x2 17% reach 10 digits, MPFR at 256 bits 24 of 24 (50.4 median digits). PreRed sparse-reconstruction gate in progress."
+        "headline": "PreRed NO-GO on T1 (90.2% dense, ~116,000 core-h for sector 191); liveRed compiled rules + MPFR-256: 24.34 CPU-s/pt, 11/11 points, 0.26 CHF for 15k points."
       },
       {
         "id": "qqbar-nl1-pole-check",
-        "title": "End-to-end pole check of q q̄ nₗ¹",
-        "text": "The sum of all 87 public graphs of the q q̄ nₗ¹ cell plus the UV counterterms reproduces the infrared poles predicted by Catani and by Becher and Neubert at ε⁻³, ε⁻² and ε⁻¹ within 0.026 of the linearised uncertainty, with no sign, colour or normalisation defect (a wrong colour or symmetry factor, scale or counterterm, or a missing graph, breaks the poles by 30 to 2,000 times the Born scale). The pre-registered relative criterion of 1e-6 is not met: the residual is limited by the numerical precision of the four penta-bubbles D107 to D110. Tightening them, and the O(ε¹) term of the one-loop interference that the finite remainder needs, are in flight, aiming at closure below 1e-8 and the complete finite hard remainder at nₗ¹.",
-        "basis": "not yet public",
+        "title": "q q̄ nₗ¹: pole closure and finite remainder",
+        "text": "The UV-renormalized sum of all 87 public graphs of the q q̄ nₗ¹ cell reproduces the infrared poles predicted by Catani and by Becher and Neubert: all 8 pole components (ε⁻⁴ to ε⁻¹, real and imaginary) lie below 1e-6 of the Born scale B/(16π²)² at μ² = 1 GeV² and at μ = m_t (worst 5.84e-7 and 6.33e-7 in the independent review, 5.95e-7 and 6.44e-7 for the producer), and renormalization-group evolution from μ² = 1 GeV² to μ = m_t matches the direct result within 0.02σ. This gives the first complete two-loop finite hard remainder of a physical channel, H^(2,nₗ¹) per light flavour at the archived 500 GeV event: -3.6838222337e-4 + 5.417545011e-5 i at μ² = 1 GeV² and +6.34888654e-6 + 4.8043698e-6 i at μ = m_t, independently reproduced to at most 4e-14 absolute. The package also tightens the penta-bubbles D107 to D110 (no count change) and releases the O(ε¹) one-loop input X. Labels: the 1e-7 target is not met at ε⁻¹ (limited by the public inputs); the 1e-8 stretch for D107 to D110 is not met; σ_lin is a linear sum of heterogeneous public tolerances, not a 1σ uncertainty; one kinematic point only.",
+        "basis": "public",
         "track": "physics check",
-        "headline": "All 87 public q q̄ nₗ¹ graphs plus UV counterterms reproduce the Catani IR poles within 0.026 σ; precision limited by the penta-bubbles D107 to D110."
+        "headline": "All 87 q q̄ nₗ¹ graphs + UV counterterms close the Catani/Becher–Neubert poles (8 of 8 below 1e-6 B/(16π²)², RG 0.02σ); first complete finite remainder H^(2,nₗ¹) at 500 GeV.",
+        "public": [
+          {
+            "what": "q q̄ nₗ¹ 87/87: UV-renormalized IR pole closure and finite hard remainder H^(2,nₗ¹) at 500 GeV, released with labels (0 new graphs; D107 to D110 precision upgrade; O(ε¹) input X)",
+            "commit": "8d06f8e589c21fccb3736cc4283f4b6786fff411",
+            "url": "https://github.com/ValentinHirschi/pp_tth/blob/8d06f8e589c21fccb3736cc4283f4b6786fff411/benchmarks/qqbar-nl1-87-finite-remainder/README.md",
+            "paths": [
+              {
+                "path": "benchmarks/qqbar-nl1-87-finite-remainder/README.md",
+                "url": "https://github.com/ValentinHirschi/pp_tth/blob/8d06f8e589c21fccb3736cc4283f4b6786fff411/benchmarks/qqbar-nl1-87-finite-remainder/README.md"
+              }
+            ],
+            "board_post": null,
+            "scope": "archived 500 GeV event only; HV, Feynman gauge, per light flavour; MSbar alpha_s with top decoupling, on-shell top; Becher-Neubert minimal IR subtraction"
+          }
+        ]
       },
       {
         "id": "rust-amflow-boundaries",
         "title": "Pure-Rust auxiliary-mass-flow boundaries",
-        "text": "A pure-Rust auxiliary-mass-flow (η differential equation) boundary engine: the 512-bit prototype reproduces the exact Gamma-function closed form of master c8 to at most 1.9e-38. A full local projection exceeded its budget, so a gated reconstruction of the D7 η system is running for the E-type boundaries needed to close the relation D0949 = D0951 (closed through ε⁻¹ only so far).",
+        "text": "A pure-Rust auxiliary-mass-flow (η differential equation) boundary engine at 127 digits computed the 36 E-type boundaries of the D7 system for 189.65 core-hours (0.379 CHF). An independent review agrees with all 36 to at most 7.2e-33 and reproduces the ε⁻¹ and ε⁰ coefficients of D0949 to at most 3.3e-22 relative in all four conventions (verdict PARTIAL-CONFIRM, no numerical disagreement). D0949 and D0951 stay withheld until a review supplement closes the remaining items: regenerating the boundary coefficients from the public tree, a direct numerical check of D0951 = D0949, and a direct check of three sector-decomposition pulls. Not yet public; no graph count.",
         "basis": "not yet public",
         "track": "boundaries",
-        "headline": "512-bit η-flow prototype equals the exact closed form to 1.9e-38 on master c8; a gated reconstruction for the remaining E-type boundaries is running."
+        "headline": "Pure-Rust D7 η auxiliary-mass flow: 36 E-type boundaries independently certified to ≤ 7.2e-33 for 0.379 CHF; D0949 reproduced to ≤ 3.3e-22 relative."
       },
       {
         "id": "priorities-and-hold",
         "title": "Priorities and hold",
-        "text": "Wave 2 of the blind per-family proxy tables (85 families, an estimated 2.4e4 core-hours) is held while the wave-1 measurements finish. Completing nₗ¹ is prioritised as an exact ground-truth benchmark: q q̄ nₗ¹ is complete (87 of 87) and gg nₗ¹ has 421 of 443 graphs complete on this page (22 open).",
+        "text": "Wave 2 of the blind per-family proxy tables (85 families, an estimated 2.4e4 core-hours) is held. Completing nₗ¹ is prioritised as an exact ground-truth benchmark: q q̄ nₗ¹ is complete (87 of 87, with its finite remainder) and gg nₗ¹ has 437 of 443 graphs complete on this page. The 6 open graphs, D0937 and D0939 (partial), D0943, D0945, D0949 and D0951, all lie in family Md5b063bf99. In flight, not yet public: the review supplement for D0949 = D0951, line differential-equation transport for D0943 = D0945, an eight-sector reduction and master pilot for D0937 = D0939, and direct MPFR replay of the liveRed compiled rules.",
         "basis": "not yet public",
         "track": "plan",
-        "headline": "nₗ¹ first, as an exact ground truth: 508 of 530 nₗ¹ graphs complete; wave 2 of the blind proxy tables (85 families) is held."
+        "headline": "nₗ¹ first, as an exact ground truth: 524 of 530 nₗ¹ graphs complete; the 6 open gg nₗ¹ graphs are all in family Md5b063bf99. Wave 2 of the proxy tables is held."
       }
     ]
   },
@@ -3609,7 +3663,7 @@
     }
   ],
   "as_of": {
-    "origin_main": "f6e4220216844c164e1367aeb412314a3ba573dd",
-    "utc": "2026-12-12T01:26:26Z"
+    "origin_main": "29ba1c320491ce4ea66ee9cb2d426a463605cfac",
+    "utc": "2026-12-12T05:58:51Z"
   }
 }

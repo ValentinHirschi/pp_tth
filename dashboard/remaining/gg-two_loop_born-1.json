@@ -2,8 +2,8 @@
  "schema": "pp-tth-remaining-inventory-v1",
  "cell": "gg-two_loop_born-1",
  "as_of": {
-  "origin_main": "f6e4220216844c164e1367aeb412314a3ba573dd",
-  "utc": "2026-12-12T01:26:26Z"
+  "origin_main": "29ba1c320491ce4ea66ee9cb2d426a463605cfac",
+  "utc": "2026-12-12T05:58:51Z"
  },
  "unit": "graphs",
  "total": {
@@ -1154,12 +1154,12 @@
    "title": "Light-dressed gluon in top-line loops of graphs with a gluon self-coupling",
    "description": "Light bubble on a loop gluon of a one-loop correction containing the open top line, in graphs with a three- or four-gluon vertex. In 78 the self-coupling is inside the loop; in 8 (D0431, D0432, D0433, D0434, D0443, D0444, D0449, D0450) it is the tree-level s-channel vertex and the loop itself is an abelian top-line vertex or self-energy. 30 have the Higgs vertex inside the loop.",
    "count": 86,
-   "status": "partial",
+   "status": "complete",
    "progress": {
-    "complete": 70,
+    "complete": 86,
     "partial": 0,
     "in_progress": 0,
-    "not_started": 16
+    "not_started": 0
    },
    "public": [
     {
@@ -1238,10 +1238,31 @@
      "path": "benchmarks/gg-wp5-withheld-10-graphs/README.md",
      "board_post": null,
      "scope": "archived 500 GeV event only (no 1 TeV graph-event released), eps^-4 to eps^0, four charts (mu^2 = 1 and mu = m_t, raw and exp), graph, metric and longitudinal parts; single Feynman-gauge graphs (not gauge invariant); all released with labels: metric part two-route, longitudinal part single-route (independently confirmed by the review); D0468 carries the reduced-precision label (reviewer U/M 8.9e-4); 8 other reviewed graphs stay withheld"
+    },
+    {
+     "what": "GAUGE-DEPENDENT SUBSET: bare Born interference of the light-quark insertions on the last WP5 box hosts D0459 and D0496 (family X9e7ebc6e72), per graph, from a pure-Rust one-loop (1+eps) IBP reduction with native one-loop masters, with an independent review and a standard-library verifier; also a precision upgrade of D0468",
+     "commit": "f1d35e63bff8b10c4da2954fce093e770ab6f599",
+     "path": "benchmarks/gg-wp5-x9e7ebc6e72-3hosts/README.md",
+     "board_post": null,
+     "scope": "archived 500 GeV event only, eps^-4 to eps^0, four charts (mu^2 = 1 and mu = m_t, raw and exp), graph, metric and longitudinal parts; single Feynman-gauge graphs (not gauge invariant); all released with labels; producer U/M at most 8.6e-8; D0468 tightened to U/M 9.0e-9 (no count change)"
+    },
+    {
+     "what": "GAUGE-DEPENDENT SUBSET: bare Born interference of the light-quark insertions on the WP6 pentagon hosts D0149, D0150, D0151, D0152, D0153, D0154 and D0480 (batch A), per graph, with an independent review and a standard-library verifier",
+     "commit": "82b9dab12e6d2bf8eaa273cd7cadc0b6024b74bc",
+     "path": "benchmarks/gg-wp6-pentagons-batchA/README.md",
+     "board_post": null,
+     "scope": "archived 500 GeV event only, eps^-4 to eps^0, four charts (mu^2 = 1 and mu = m_t, raw and exp), graph, metric and longitudinal parts; single Feynman-gauge graphs (not gauge invariant); all released with labels; producer U/M at most 8.14e-5; review 1,260 of 1,260 entries agree (max pull 0.10); D0153 and D0154 carry a genuine longitudinal eps^-3 pole, confirmed by the review; numerators not re-derived by the review"
+    },
+    {
+     "what": "GAUGE-DEPENDENT SUBSET: bare Born interference of the light-quark insertions on the three-top WP6 pentagon hosts D0451, D0452, D0453, D0454, D0479, D0481 and D0482 (batch B), per graph, with an independent review and a standard-library verifier",
+     "commit": "29ba1c320491ce4ea66ee9cb2d426a463605cfac",
+     "path": "benchmarks/gg-wp6-pentagons-batchB/README.md",
+     "board_post": null,
+     "scope": "archived 500 GeV event only, eps^-4 to eps^0, four charts (mu^2 = 1 and mu = m_t, raw and exp), graph, metric and longitudinal parts; single Feynman-gauge graphs (not gauge invariant); all released with labels; producer U/M at most 6.41e-5; review 1,260 of 1,260 entries agree (max pull 0.23); all 21 numerators of the batch re-derived independently from the generic engine (relative residual at most 9.5e-11)"
     }
    ],
    "in_flight": [],
-   "remains": "16 graphs have no public Born projection; 70 are complete (2 in the 70, 8 with the public release benchmarks/gg-light-bubble-three-point26, the 6 three-gluon twins with benchmarks/qqbar-topside-three-gluon-six, D0843 and D0844 with benchmarks/bubble-insertions-massive-boxes-stage1, and 24 light-quark insertions on a massless gluon line of one-loop hosts with a three-gluon vertex in the loop with benchmarks/gg-crossline-bubbles-wp4, cross-line release of 11 Dec 2026: 3 without a label and 21 with one, and 6 light-quark insertions on a massless gluon line of one-loop box hosts with one three-gluon vertex, D0464, D0466, D0471, D0477, D0494 and D0505, with benchmarks/gg-wp5-box-batch1-one-ggg, 11 Dec 2026, with labels; D0494 and D0505 at both events, the other four at the archived event only, 4 light-quark insertions on one-loop box hosts with two three-gluon vertices, D0159, D0160, D0165 and D0166, with benchmarks/gg-wp5-box-batch1-two-ggg, 11 Dec 2026, with labels; D0159 and D0165 at both events, D0160 and D0166 at the archived event only, 9 light-quark insertions on one-loop box hosts that need third-order endpoint subtraction, D0155, D0157, D0161, D0163, D0462, D0474, D0487, D0490 and D0502, with benchmarks/gg-wp5-third-order-9hosts, 11 Dec 2026, with labels; D0163, D0490 and D0502 at both events, the other six at the archived event only, 3 light-quark insertions on one-loop box hosts, D0492, D0499 and D0156, with benchmarks/gg-wp5-box-batch2, 11 Dec 2026; D0499 and D0156 with labels, D0156 at the archived event only, and the s-channel boxes D0431 and D0432: metric part with benchmarks/bubble-insertions-massive-boxes-stage1, longitudinal and total parts with benchmarks/bubble-wp3-d0431-d0432-long-total (11 Dec 2026, with labels), each with an independent blind evaluation) 4 more, D0158, D0162, D0164 and D0468, are complete with benchmarks/gg-wp5-withheld-10-graphs (12 Dec 2026; withheld WP5 graphs released after a new independent review, a gauge-dependent subset, archived 500 GeV only, all with labels); D0468 with the reduced-precision label.",
+   "remains": "All 86 graphs are complete (2 in the 70, 8 with the public release benchmarks/gg-light-bubble-three-point26, the 6 three-gluon twins with benchmarks/qqbar-topside-three-gluon-six, D0843 and D0844 with benchmarks/bubble-insertions-massive-boxes-stage1, and 24 light-quark insertions on a massless gluon line of one-loop hosts with a three-gluon vertex in the loop with benchmarks/gg-crossline-bubbles-wp4, cross-line release of 11 Dec 2026: 3 without a label and 21 with one, and 6 light-quark insertions on a massless gluon line of one-loop box hosts with one three-gluon vertex, D0464, D0466, D0471, D0477, D0494 and D0505, with benchmarks/gg-wp5-box-batch1-one-ggg, 11 Dec 2026, with labels; D0494 and D0505 at both events, the other four at the archived event only, 4 light-quark insertions on one-loop box hosts with two three-gluon vertices, D0159, D0160, D0165 and D0166, with benchmarks/gg-wp5-box-batch1-two-ggg, 11 Dec 2026, with labels; D0159 and D0165 at both events, D0160 and D0166 at the archived event only, 9 light-quark insertions on one-loop box hosts that need third-order endpoint subtraction, D0155, D0157, D0161, D0163, D0462, D0474, D0487, D0490 and D0502, with benchmarks/gg-wp5-third-order-9hosts, 11 Dec 2026, with labels; D0163, D0490 and D0502 at both events, the other six at the archived event only, 3 light-quark insertions on one-loop box hosts, D0492, D0499 and D0156, with benchmarks/gg-wp5-box-batch2, 11 Dec 2026; D0499 and D0156 with labels, D0156 at the archived event only, and the s-channel boxes D0431 and D0432: metric part with benchmarks/bubble-insertions-massive-boxes-stage1, longitudinal and total parts with benchmarks/bubble-wp3-d0431-d0432-long-total (11 Dec 2026, with labels), each with an independent blind evaluation) 4 more, D0158, D0162, D0164 and D0468, are complete with benchmarks/gg-wp5-withheld-10-graphs (12 Dec 2026; withheld WP5 graphs released after a new independent review, a gauge-dependent subset, archived 500 GeV only, all with labels); D0468 with the reduced-precision label. The last 16 are complete since 12 Dec 2026: D0459 and D0496, the last two hosts of WP5 family X9e7ebc6e72, with benchmarks/gg-wp5-x9e7ebc6e72-3hosts (the same package tightens D0468 from the reduced-precision label to 9.0e-9 of the largest coefficient), and the light-quark insertions on the 14 WP6 pentagon hosts D0149, D0150, D0151, D0152, D0153, D0154 and D0480 with benchmarks/gg-wp6-pentagons-batchA and D0451, D0452, D0453, D0454, D0479, D0481 and D0482 with benchmarks/gg-wp6-pentagons-batchB (archived 500 GeV only, a gauge-dependent subset, all with labels).",
    "needs": [
     "Same eps-shifted one-loop reduction as the abelian class for 70 integral families (5-7 lines, 1-3 top propagators)",
     "Masters at the archived event, numerators and Born projection for 76 graphs"
@@ -1450,6 +1471,24 @@
      "kind": "independent",
      "commit": "184bb9f8961548771d0164b28f2e55ba7dd50416",
      "path": "benchmarks/gg-wp5-withheld-10-graphs/README.md"
+    },
+    {
+     "what": "Independent review (Claude Opus 5.5, fresh context) of the WP5 X9e7ebc6e72 graphs: 540 of 540 entries agree, reviewer U/M at most 5.7e-11, verdict PASS-WITH-FINDINGS (9 release with label, 0 withhold)",
+     "kind": "independent",
+     "commit": "f1d35e63bff8b10c4da2954fce093e770ab6f599",
+     "path": "benchmarks/gg-wp5-x9e7ebc6e72-3hosts/README.md"
+    },
+    {
+     "what": "Independent review (Claude Opus 5.5, fresh context) of WP6 pentagons batch A: 1,260 of 1,260 entries agree (max pull 0.10), exact reduction 0 mismatches, verdict PASS-WITH-FINDINGS (21 release with label)",
+     "kind": "independent",
+     "commit": "82b9dab12e6d2bf8eaa273cd7cadc0b6024b74bc",
+     "path": "benchmarks/gg-wp6-pentagons-batchA/README.md"
+    },
+    {
+     "what": "Independent review (Claude Opus 5.5, fresh context) of WP6 pentagons batch B: 1,260 of 1,260 entries agree (max pull 0.23), 21 of 21 numerators re-derived from the generic engine, verdict PASS-WITH-FINDINGS (21 released with label)",
+     "kind": "independent",
+     "commit": "29ba1c320491ce4ea66ee9cb2d426a463605cfac",
+     "path": "benchmarks/gg-wp6-pentagons-batchB/README.md"
     }
    ],
    "caveats": [
@@ -1462,7 +1501,8 @@
     "Box insertions on hosts with two three-gluon vertices (11 Dec 2026, benchmarks/gg-wp5-box-batch1-two-ggg): D0160 and D0166 are complete on the archived 500 GeV event only; their 1 TeV events did not converge and are withheld.",
     "Box insertions on hosts that need third-order endpoint subtraction (11 Dec 2026, benchmarks/gg-wp5-third-order-9hosts): D0155, D0157, D0161, D0462, D0474 and D0487 are complete on the archived 500 GeV event only; their 1 TeV events are withheld (not converged, or above the review's precision gate). Numerator independence is not claimed: a bug common to the producer's exported numerator and its route A would not be detected.",
     "Box insertions, batch 2 (11 Dec 2026, benchmarks/gg-wp5-box-batch2): D0156 is complete on the archived 500 GeV event only; its 1 TeV event is withheld (not computed by the review). On host D0156 the review's agreement rests on its uncertainty floor, and the same review route failed on sibling hosts, whose graphs stay withheld.",
-    "Withheld WP5 graphs released on 12 Dec 2026 (benchmarks/gg-wp5-withheld-10-graphs): D0158, D0162, D0164 and D0468 are complete on the archived 500 GeV event only; their 1 TeV events are not released. Display names are not unique across cells: identify these graphs by stable id and cell."
+    "Withheld WP5 graphs released on 12 Dec 2026 (benchmarks/gg-wp5-withheld-10-graphs): D0158, D0162, D0164 and D0468 are complete on the archived 500 GeV event only; their 1 TeV events are not released. Display names are not unique across cells: identify these graphs by stable id and cell.",
+    "WP5 X9e7ebc6e72 and WP6 pentagon releases of 12 Dec 2026 (benchmarks/gg-wp5-x9e7ebc6e72-3hosts, benchmarks/gg-wp6-pentagons-batchA, benchmarks/gg-wp6-pentagons-batchB): D0459, D0496, D0149, D0150, D0151, D0152, D0153, D0154, D0480, D0451, D0452, D0453, D0454, D0479, D0481 and D0482 are complete on the archived 500 GeV event only; their 1 TeV events were not computed. Display names are not unique across cells: identify these graphs by stable id and cell."
    ]
   },
   {
@@ -2032,10 +2072,10 @@
   "unclassified": 0,
   "overlaps": [],
   "status_totals": {
-   "complete": 421,
+   "complete": 437,
    "partial": 2,
    "in_progress": 0,
-   "not_started": 20
+   "not_started": 4
   },
   "reconciliation": [
    {
