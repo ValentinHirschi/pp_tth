@@ -446,7 +446,7 @@ class RemainingSchema(unittest.TestCase):
 
     def test_family_pipeline_strategy_summary_line_is_published(self):
         # Optional track and headline feed the summary card at the top of the page; items without them stay valid.
-        item = dict(self.FLIGHT_ITEM, track="liveRed vs PreRed", headline="MPFR at 256 bits passes 24 of 24 random points.")
+        item = dict(self.FLIGHT_ITEM, track="LiveRed vs PreRed", headline="MPFR at 256 bits passes 24 of 24 random points.")
         self.detail_families(lambda d: d.update(pipeline={"label": self.PIPELINE_LABEL, "records": [],
                                                           "strategy": self.strategy(self.PUBLIC_ITEM, item)}))
         view = self.build()["families"]

@@ -1470,7 +1470,7 @@ function approachesCard(strategy) {
   const card = element("article", "summary-card summary-approaches");
   card.id = "approach-strip";
   card.setAttribute("aria-labelledby", "approach-strip-title");
-  const title = element("h3", "summary-title", "Production approaches: PreRed vs liveRed + shared RustRed");
+  const title = element("h3", "summary-title", "Production approaches: PreRed vs LiveRed + shared RustRed");
   title.id = "approach-strip-title";
   const internal = items.filter(item => item.basis !== "public").length;
   card.append(title, element("p", "summary-note", count(items.length - internal) + " public, " + count(internal) +
