@@ -1,9 +1,305 @@
 {
- "schema": "md5b063bf99-d0943-d0945/1",
+ "schema": "md5b063bf99-d0943-d0945/2",
  "package": "md5b063bf99-d0943-d0945",
- "title": "Md5b063bf99 gg n_l^1: D0943 and D0945 released with label (archived 500 GeV point only)",
+ "version": "v2",
+ "title": "Md5b063bf99 gg n_l^1: D0943 and D0945, errata v2 in the physical 1/((16 pi^2)^2 m_t^2) normalisation (archived 500 GeV point only)",
  "integral_family": "Md5b063bf99",
  "cell": "gg-two_loop_born-1",
+ "required_labels_verbatim": [
+  "archived500 only; physically normalised 1/((16 pi^2)^2 m_t^2) (GeV^-2, 't Hooft-Veltman / exp and raw charts); exact v2 unit-fix erratum dividing public v1 by exact rational m_t = binary64(173.3) = 3048725841497293/17592186044416 GeV, superseding the 1/m_t-normalised v1 tables discovered by full-amplitude 443/443 blind Catani closure.",
+  "archived500 kinematic point only; physically normalised 1/((16 pi^2)^2 m_t^2) (GeV^-2, 't Hooft-Veltman / exp and raw charts); exact errata v2 dividing public v1 values and uncertainties by exact rational binary64(173.3) = 3048725841497293/17592186044416 GeV, superseding the 1/m_t-normalised public v1 tables (0 discrepancies, 0 outward-rounding/zero-floor/chart-transport shortfalls across all 160 cells)."
+ ],
+ "erratum": {
+  "version": "v1 -> v2",
+  "summary": "v1 divided 2 Im S_n and -2 Re S_n by (16 pi^2)^2 m_t, one power of m_t too few. v2 divides every v1 value, uncertainty and bound once more by the exact rational m_t = binary64(173.3) = 3048725841497293/17592186044416 GeV, which puts these two graphs in the same 1/((16 pi^2)^2 m_t^2) GeV^-2 normalisation as every other public gg n_l^1 graph. Values are rounded to 46 significant digits; each uncertainty and bound is enlarged by the rounding and rounded outward (u_abs_35d, then u_abs as the 18-digit ceiling of the smallest binary64 >= u_abs_35d).",
+  "discovered_by": "the full-amplitude 443/443 blind Catani pole closure of gg n_l^1 at the archived 500 GeV point, which needs all 443 graphs in one normalisation; the unit mismatch of the four earlier Md5b063bf99 graphs was traced to the missing factor 1/m_t and certified independently",
+  "exact_factor": {
+   "m_t_GeV": "3048725841497293/17592186044416",
+   "m_t_binary64": "173.3",
+   "rule": "v2 = v1 / m_t to half-ULP of the 46-digit v2 value; u_v2 >= u_v1 / m_t + rounding; bound_v2 >= bound_v1 / m_t; zero classes unchanged"
+  },
+  "superseded_v1": {
+   "results_json_sha256": "361e30e663eb062a1c912b0640793b5d180038485530bebbe0a9f43821390890",
+   "MANIFEST_sha256_file_sha256": "49b6e376114a1f42f449eea94ed4b684547c75a0724b04dc9886f4ede0f710a4",
+   "MANIFEST_sha256_lines": [
+    "967b05c15dccc3362ebbfa1bf88646aff67c1e5f47a5239139cb33a065f344a6  README.md",
+    "361e30e663eb062a1c912b0640793b5d180038485530bebbe0a9f43821390890  results.json",
+    "40eb84adc4cf472daa4d1d4e47dd6e7a013e7a7148ee41ba0571b42d0b4e9bae  verify.py"
+   ],
+   "README_md_sha256": "967b05c15dccc3362ebbfa1bf88646aff67c1e5f47a5239139cb33a065f344a6",
+   "verify_py_sha256": "40eb84adc4cf472daa4d1d4e47dd6e7a013e7a7148ee41ba0571b42d0b4e9bae",
+   "schema": "md5b063bf99-d0943-d0945/1",
+   "status": "superseded by v2; the v1 tables must not be used"
+  },
+  "superseded_v1_values_GeV-2_verbatim": {
+   "raw|mu=m_t": {
+    "value_2ImS_GeV-2": {
+     "-4": {
+      "value": "0",
+      "bound": 9.576e-33,
+      "class": "VERIFIED-ZERO",
+      "shipped_as": "0 +- bound"
+     },
+     "-3": {
+      "value": "0",
+      "bound": 1.432e-32,
+      "class": "VERIFIED-ZERO",
+      "shipped_as": "0 +- bound"
+     },
+     "-2": {
+      "value": "0",
+      "bound": 4.591e-31,
+      "class": "VERIFIED-ZERO",
+      "shipped_as": "0 +- bound"
+     },
+     "-1": {
+      "value": "0.00000008470735939297051692034634663204817448598",
+      "uncertainty": 2.045e-30,
+      "review_value": "8.47073593929705169203475533124693952e-8",
+      "rel_diff_review_vs_producer": 1.4245284351536687e-23
+     },
+     "0": {
+      "value": "-0.00002490066238101004963822668167979324370293",
+      "uncertainty": 1.191e-29,
+      "review_value": "-2.49006623810100496382266749973066522e-5",
+      "rel_diff_review_vs_producer": 2.683658165109352e-25
+     }
+    },
+    "second_component_minus2ReS_GeV-2": {
+     "-4": {
+      "value": "0",
+      "bound": 4.015e-33,
+      "class": "VERIFIED-ZERO",
+      "shipped_as": "0 +- bound"
+     },
+     "-3": {
+      "value": "0",
+      "bound": 1.199e-32,
+      "class": "VERIFIED-ZERO",
+      "shipped_as": "0 +- bound"
+     },
+     "-2": {
+      "value": "0",
+      "bound": 2.049e-31,
+      "class": "VERIFIED-ZERO",
+      "shipped_as": "0 +- bound"
+     },
+     "-1": {
+      "value": "-0.0000002718131546102619620880194226954926185242",
+      "uncertainty": 1.583e-30,
+      "review_value": "-2.71813154610261962088019559609597966e-7",
+      "rel_diff_review_vs_producer": 5.037066934609483e-25
+     },
+     "0": {
+      "value": "0.00002372926809980911687268894816140452195697",
+      "uncertainty": 9.154e-30,
+      "review_value": "2.37292680998091168726889469975061896e-5",
+      "rel_diff_review_vs_producer": 4.9049061584013314e-26
+     }
+    }
+   },
+   "exp|mu=m_t": {
+    "value_2ImS_GeV-2": {
+     "-4": {
+      "value": "0",
+      "bound": 9.576e-33,
+      "class": "VERIFIED-ZERO",
+      "shipped_as": "0 +- bound"
+     },
+     "-3": {
+      "value": "0",
+      "bound": 1.71e-32,
+      "class": "VERIFIED-ZERO",
+      "shipped_as": "0 +- bound"
+     },
+     "-2": {
+      "value": "0",
+      "bound": 4.772e-31,
+      "class": "VERIFIED-ZERO",
+      "shipped_as": "0 +- bound"
+     },
+     "-1": {
+      "value": "0.00000008470735939297051692034614875373386089952",
+      "uncertainty": 2.387e-30,
+      "review_value": "8.47073593929705169203475533122456435e-8",
+      "rel_diff_review_vs_producer": 1.658130440906071e-23
+     },
+     "0": {
+      "value": "-0.00002480287355146191647445754266699317763995",
+      "uncertainty": 1.447e-29,
+      "review_value": "-2.48028735514619164744575344779033711e-5",
+      "rel_diff_review_vs_producer": 3.301669780141472e-25
+     }
+    },
+    "second_component_minus2ReS_GeV-2": {
+     "-4": {
+      "value": "0",
+      "bound": 4.015e-33,
+      "class": "VERIFIED-ZERO",
+      "shipped_as": "0 +- bound"
+     },
+     "-3": {
+      "value": "0",
+      "bound": 7.853e-33,
+      "class": "VERIFIED-ZERO",
+      "shipped_as": "0 +- bound"
+     },
+     "-2": {
+      "value": "0",
+      "bound": 2.123e-31,
+      "class": "VERIFIED-ZERO",
+      "shipped_as": "0 +- bound"
+     },
+     "-1": {
+      "value": "-0.0000002718131546102619620880194201364676833418",
+      "uncertainty": 1.825e-30,
+      "review_value": "-2.71813154610261962088019559609596734e-7",
+      "rel_diff_review_vs_producer": 5.131213360554418e-25
+     },
+     "0": {
+      "value": "0.00002341547847827442585171525101497409905059",
+      "uncertainty": 1.112e-29,
+      "review_value": "2.34154784782744258517152496913261383e-5",
+      "rel_diff_review_vs_producer": 5.652875989821672e-26
+     }
+    }
+   },
+   "raw|mu^2=1GeV^2": {
+    "value_2ImS_GeV-2": {
+     "-4": {
+      "value": "0",
+      "bound": 9.576e-33,
+      "class": "VERIFIED-ZERO",
+      "shipped_as": "0 +- bound"
+     },
+     "-3": {
+      "value": "0",
+      "bound": 2.118e-31,
+      "class": "VERIFIED-ZERO",
+      "shipped_as": "0 +- bound"
+     },
+     "-2": {
+      "value": "0",
+      "bound": 2.454e-30,
+      "class": "VERIFIED-ZERO",
+      "shipped_as": "0 +- bound"
+     },
+     "-1": {
+      "value": "0.00000008470735939297051692034307254178522418177",
+      "uncertainty": 1.834e-29,
+      "review_value": "8.47073593929705169203475533161945766e-8",
+      "rel_diff_review_vs_producer": 5.289710883992284e-23
+     },
+     "0": {
+      "value": "-0.00002664733633025465911173312116517933119916",
+      "uncertainty": 1.717e-28,
+      "review_value": "-2.66473363302546591117331409655458042e-5",
+      "rel_diff_review_vs_producer": 7.430523721980577e-25
+     }
+    },
+    "second_component_minus2ReS_GeV-2": {
+     "-4": {
+      "value": "0",
+      "bound": 4.015e-33,
+      "class": "VERIFIED-ZERO",
+      "shipped_as": "0 +- bound"
+     },
+     "-3": {
+      "value": "0",
+      "bound": 9.477e-32,
+      "class": "VERIFIED-ZERO",
+      "shipped_as": "0 +- bound"
+     },
+     "-2": {
+      "value": "0",
+      "bound": 9.693e-31,
+      "class": "VERIFIED-ZERO",
+      "shipped_as": "0 +- bound"
+     },
+     "-1": {
+      "value": "-0.0000002718131546102619620880204132938768196395",
+      "uncertainty": 7.016e-30,
+      "review_value": "-2.71813154610261962088019559612106024e-7",
+      "rel_diff_review_vs_producer": 3.1406933634971168e-24
+     },
+     "0": {
+      "value": "0.00002933408165582159283168707344560608464847",
+      "uncertainty": 4.263e-29,
+      "review_value": "2.93340816558215928316870689687068661e-5",
+      "rel_diff_review_vs_producer": 1.5261767084192127e-25
+     }
+    }
+   },
+   "exp|mu^2=1GeV^2": {
+    "value_2ImS_GeV-2": {
+     "-4": {
+      "value": "0",
+      "bound": 9.576e-33,
+      "class": "VERIFIED-ZERO",
+      "shipped_as": "0 +- bound"
+     },
+     "-3": {
+      "value": "0",
+      "bound": 2.007e-31,
+      "class": "VERIFIED-ZERO",
+      "shipped_as": "0 +- bound"
+     },
+     "-2": {
+      "value": "0",
+      "bound": 2.216e-30,
+      "class": "VERIFIED-ZERO",
+      "shipped_as": "0 +- bound"
+     },
+     "-1": {
+      "value": "0.00000008470735939297051692034387311971232340999",
+      "uncertainty": 1.645e-29,
+      "review_value": "8.47073593929705169203475533157403691e-8",
+      "rel_diff_review_vs_producer": 4.3446001084423765e-23
+     },
+     "0": {
+      "value": "-0.00002654954750070652594796398534630134927809",
+      "uncertainty": 1.516e-28,
+      "review_value": "-2.65495475007065259479640004461383645e-5",
+      "rel_diff_review_vs_producer": 5.687417841992183e-25
+     }
+    },
+    "second_component_minus2ReS_GeV-2": {
+     "-4": {
+      "value": "0",
+      "bound": 4.015e-33,
+      "class": "VERIFIED-ZERO",
+      "shipped_as": "0 +- bound"
+     },
+     "-3": {
+      "value": "0",
+      "bound": 9.014e-32,
+      "class": "VERIFIED-ZERO",
+      "shipped_as": "0 +- bound"
+     },
+     "-2": {
+      "value": "0",
+      "bound": 8.626e-31,
+      "class": "VERIFIED-ZERO",
+      "shipped_as": "0 +- bound"
+     },
+     "-1": {
+      "value": "-0.0000002718131546102619620880202828337906115095",
+      "uncertainty": 5.959e-30,
+      "review_value": "-2.71813154610261962088019559611835363e-7",
+      "rel_diff_review_vs_producer": 2.6607319880669935e-24
+     },
+     "0": {
+      "value": "0.0000290202920342869018107133752303729144943",
+      "uncertainty": 3.515e-29,
+      "review_value": "2.90202920342869018107133716625240751e-5",
+      "rel_diff_review_vs_producer": 1.2294324382491772e-25
+     }
+    }
+   }
+  },
+  "superseded_v1_values_note": "the v1 value table (identical for both graphs), verbatim in its v1 layout, so that verify.py re-derives v2 = v1 / m_t exactly without the v1 files",
+  "counts_unchanged": "the erratum changes units only; both graphs stay counted once in gg n_l^1"
+ },
  "event": {
   "name": "archived",
   "sqrt_s_GeV": 500.0,
@@ -12,37 +308,41 @@
   "coverage": "archived event only (one phase-space point)"
  },
  "conventions": {
-  "value_2ImS_GeV-2": "2 Im S_n / [(16 pi^2)^2 m_t] in GeV^-2",
-  "second_component_minus2ReS_GeV-2": "-2 Re S_n / [(16 pi^2)^2 m_t] in GeV^-2 (signed; carried for every order and convention)",
+  "value_2ImS_GeV-2": "2 Im S_n / [(16 pi^2)^2 m_t^2] in GeV^-2, m_t = binary64(173.3) = 3048725841497293/17592186044416 GeV (v2)",
+  "second_component_minus2ReS_GeV-2": "-2 Re S_n / [(16 pi^2)^2 m_t^2] in GeV^-2, m_t = binary64(173.3) = 3048725841497293/17592186044416 GeV (v2; signed; carried for every order and convention)",
   "S": "S(eps) = Born-projected interference of the single bare Feynman-gauge two-loop graph, summed over helicities and colours, g_s = y_t = 1, no averaging; masters in raw normalisation d^Dk/(i pi^(D/2)) per loop, D = 4 - 2 eps, m_t = mu = 1",
+  "scheme": "'t Hooft-Veltman",
   "raw|mu=m_t": "as above",
   "exp|mu=m_t": "x exp(2 gamma_E eps)",
   "raw|mu^2=1GeV^2": "x exp(L eps), L = 2 ln(1 GeV^2 / m_t^2)",
   "exp|mu^2=1GeV^2": "x exp((2 gamma_E + L) eps)",
   "orders": "eps^-4 .. eps^0",
   "table_layout": "values_GeV-2[convention][component][order]",
-  "zero_orders": "eps^-4, eps^-3, eps^-2 VERIFIED-ZERO in both components and all 4 conventions; value '0', shipped as '0 +- bound' (field bound, absolute, GeV^-2)",
-  "nonzero_orders": "eps^-1, eps^0: value with an absolute conservative uncertainty (field uncertainty, GeV^-2); review_value and rel_diff_review_vs_producer are the independent review's own value and its relative difference to the shipped value",
-  "uncertainty_rule": "eps^-1, eps^0: max(producer u_n, review u_n); eps^-4..eps^-2: shipped 0 with bound max(|v_producer| + u_producer, |v_review| + u_review)",
-  "field_rename": "the binding table names the relative-difference field after the producer's internal tag; it is renamed rel_diff_review_vs_producer here and nothing else is changed (verify.py re-derives the original digest)"
+  "zero_orders": "shipped as value '0' with bound (printed, outward-rounded), bound_35d and bound_total = v1 bound / m_t rounded up; class unchanged from v1",
+  "nonzero_orders": "value (46 significant digits) with u_total = u_v1 / m_t + rounding, u_abs_35d = ceil35(u_total), u_abs = 18-digit ceiling of the smallest binary64 >= u_abs_35d; public_value = superseded v1 value"
  },
- "inputs": {
-  "producer_record": {
-   "file_sha256": "97f2bcf5fcee2e67d54a9be90bf5803891b55aff5a264b78b9865656cea5ff76",
-   "content_sha256": "9af5d7b319bf931e3a75269d75d47d7a06ad075878630c74e5d9a4d870cf5b2f",
-   "content_sha256_rule": "sha256 of json.dumps(record without content_sha256, sort_keys=True, separators=(',', ':'), ensure_ascii=True)"
+ "certified_table": {
+  "file_sha256": "5fe36405fa36d81a9e30208a5bb2bcb45fe4f5c05eb14acdaa4602585dea6b69",
+  "values_digest_rule": "sha256 of json.dumps(values_GeV-2, sort_keys=True, separators=(',', ':'), ensure_ascii=True)",
+  "certification": "Gemini 4 Neon, independent clean-room review: PASS-WITH-FINDINGS, release-with-label (0 discrepancies, 0 outward-rounding / zero-floor / chart-transport shortfalls); unit erratum also certified independently by GPT 6.3 Astra (CERTIFIED-READY)"
+ },
+ "certification_chain": [
+  {
+   "step": "122 -> 126 basis bridge T(eps) (57 rows, fresh-prime IBP), D0937 = D0939 to all orders in eps from raw diagrams and colour/Dirac traces, and the 1/binary64(173.3) unit erratum of the four earlier Md5b063bf99 graphs",
+   "producer": "Claude Opus 5.5",
+   "independent_certifier": "GPT 6.3 Astra",
+   "verdict": "CERTIFIED-READY (all four algebra/unit items)",
+   "record_file_sha256": "9711b54dd523df8f16bdf39589e3cf9bde9eb39b4b2b5b9afdd95b0e7a678e30"
   },
-  "first_independent_review": {
-   "file_sha256": "98ba550f68b5aa3b7fa17348cfd1e11160cc020e07bfc6bcc1a1129518682e7a",
-   "content_sha256": "e6dc0d50a2d151e26ec0ec28eb30dea411b82c02f3d5f3cb85d2ded21753e2d6",
-   "content_sha256_rule": "sha256 of json.dumps(record without content_sha256, sort_keys=True, separators=(',', ':'), ensure_ascii=True)"
-  },
-  "binding_review_supplement": {
-   "file_sha256": "422d90c2e655158c5e74d9fcda95b45c76406f02e000e00d66421982de1b6a25",
-   "content_sha256": "aaac1ab2ee20ef605db137805bf10a487d1016bc07f2ecfdab671d3b8847a46a",
-   "content_sha256_rule": "sha256 of json.dumps(record without content_sha256, sort_keys=True, separators=(',', ':'), ensure_ascii=True)"
+  {
+   "step": "final serialised 1/m_t^2 tables of all six Md5b063bf99 graphs and the 443/443 gg n_l^1 blind Catani and Becher-Neubert pole closure",
+   "producer": "Claude Opus 5.5",
+   "independent_certifier": "Gemini 4 Neon",
+   "verdict": "PASS-WITH-FINDINGS; release-with-label for all three deliverables",
+   "record_file_sha256": "2492e92b9b8d73ecc7022884d68569e4401df231e19012c41eb9ed54d362856a"
   }
- },
+ ],
+ "credits": "Producer of the 1/m_t^2 tables and of Phase 4C: Claude Opus 5.5. Stage 3 exact reduction: GPT 6.3 Astra. Independent certifications: Claude Opus 5.5 (Stage 3), Gemini 4 Neon (Phase 4C and the final tables), GPT 6.3 Astra (basis bridge, D0937 = D0939, unit erratum). Release steward: Claude Opus 5.5.",
  "review_verdict": "PASS-WITH-FINDINGS",
  "release_counts": {
   "release": 0,
@@ -73,7 +373,11 @@
    "dashboard_family": "light-box-both-beams-top-line",
    "n_l_power": "n_l^1",
    "decision": "release-with-label",
-   "labels_verbatim": [
+   "required_labels_verbatim": [
+    "archived500 only; physically normalised 1/((16 pi^2)^2 m_t^2) (GeV^-2, 't Hooft-Veltman / exp and raw charts); exact v2 unit-fix erratum dividing public v1 by exact rational m_t = binary64(173.3) = 3048725841497293/17592186044416 GeV, superseding the 1/m_t-normalised v1 tables discovered by full-amplitude 443/443 blind Catani closure.",
+    "archived500 kinematic point only; physically normalised 1/((16 pi^2)^2 m_t^2) (GeV^-2, 't Hooft-Veltman / exp and raw charts); exact errata v2 dividing public v1 values and uncertainties by exact rational binary64(173.3) = 3048725841497293/17592186044416 GeV, superseding the 1/m_t-normalised public v1 tables (0 discrepancies, 0 outward-rounding/zero-floor/chart-transport shortfalls across all 160 cells)."
+   ],
+   "labels_verbatim_v1": [
     "archived 500 GeV point only (P_arch)",
     "bare single Feynman-gauge graph (not a gauge-invariant subset)",
     "zero orders eps^-4..eps^-2 VERIFIED-ZERO (shipped as 0 +- bound)",
@@ -88,65 +392,81 @@
      "value_2ImS_GeV-2": {
       "-4": {
        "value": "0",
-       "bound": 9.576e-33,
+       "bound_total": "5.525678015002884807734068209155019924293898710e-35",
+       "bound_35d": "5.5256780150028848077340682091550200e-35",
+       "bound": "5.52567801500288545e-35",
        "class": "VERIFIED-ZERO",
-       "shipped_as": "0 +- bound"
+       "public_value": "0"
       },
       "-3": {
        "value": "0",
-       "bound": 1.432e-32,
+       "bound_total": "8.263127524523946370796977522462394038835487629e-35",
+       "bound_35d": "8.2631275245239463707969775224623941e-35",
+       "bound": "8.26312752452394648e-35",
        "class": "VERIFIED-ZERO",
-       "shipped_as": "0 +- bound"
+       "public_value": "0"
       },
       "-2": {
        "value": "0",
-       "bound": 4.591e-31,
+       "bound_total": "2.649163300634737275721293561845310826277494672e-33",
+       "bound_35d": "2.6491633006347372757212935618453109e-33",
+       "bound": "2.64916330063473760e-33",
        "class": "VERIFIED-ZERO",
-       "shipped_as": "0 +- bound"
+       "public_value": "0"
       },
       "-1": {
-       "value": "0.00000008470735939297051692034634663204817448598",
-       "uncertainty": 2.045e-30,
-       "review_value": "8.47073593929705169203475533124693952e-8",
-       "rel_diff_review_vs_producer": 1.4245284351536687e-23
+       "value": "4.887903023252770419125445389307976699530173020e-10",
+       "u_total": "1.180034622042700441918986776077904735294593031e-32",
+       "u_abs_35d": "1.1800346220427004419189867760779048e-32",
+       "u_abs": "1.18003462204270053e-32",
+       "public_value": "0.00000008470735939297051692034634663204817448598"
       },
       "0": {
-       "value": "-0.00002490066238101004963822668167979324370293",
-       "uncertainty": 1.191e-29,
-       "review_value": "-2.49006623810100496382266749973066522e-5",
-       "rel_diff_review_vs_producer": 2.683658165109352e-25
+       "value": "-1.436852993710908713486090618666513385754181277e-7",
+       "u_total": "6.872475476053086681303324182439044204087336429e-32",
+       "u_abs_35d": "6.8724754760530866813033241824390443e-32",
+       "u_abs": "6.87247547605308759e-32",
+       "public_value": "-0.00002490066238101004963822668167979324370293"
       }
      },
      "second_component_minus2ReS_GeV-2": {
       "-4": {
        "value": "0",
-       "bound": 4.015e-33,
+       "bound_total": "2.316791690709751723376387203399896093989139862e-35",
+       "bound_35d": "2.3167916907097517233763872033998961e-35",
+       "bound": "2.31679169070975189e-35",
        "class": "VERIFIED-ZERO",
-       "shipped_as": "0 +- bound"
+       "public_value": "0"
       },
       "-3": {
        "value": "0",
-       "bound": 1.199e-32,
+       "bound_total": "6.918638199653779119124005621112018472460719041e-35",
+       "bound_35d": "6.9186381996537791191240056211120185e-35",
+       "bound": "6.91863819965377988e-35",
        "class": "VERIFIED-ZERO",
-       "shipped_as": "0 +- bound"
+       "public_value": "0"
       },
       "-2": {
        "value": "0",
-       "bound": 2.049e-31,
+       "bound_total": "1.182342758222735063810265848011553448713262161e-33",
+       "bound_35d": "1.1823427582227350638102658480115535e-33",
+       "bound": "1.18234275822273512e-33",
        "class": "VERIFIED-ZERO",
-       "shipped_as": "0 +- bound"
+       "public_value": "0"
       },
       "-1": {
-       "value": "-0.0000002718131546102619620880194226954926185242",
-       "uncertainty": 1.583e-30,
-       "review_value": "-2.71813154610261962088019559609597966e-7",
-       "rel_diff_review_vs_producer": 5.037066934609483e-25
+       "value": "-1.568454440913225298654107749050827486425677228e-9",
+       "u_total": "9.134448932487016134757214677414783354383084439e-33",
+       "u_abs_35d": "9.1344489324870161347572146774147834e-33",
+       "u_abs": "9.13444893248701725e-33",
+       "public_value": "-0.0000002718131546102619620880194226954926185242"
       },
       "0": {
-       "value": "0.00002372926809980911687268894816140452195697",
-       "uncertainty": 9.154e-30,
-       "review_value": "2.37292680998091168726889469975061896e-5",
-       "rel_diff_review_vs_producer": 4.9049061584013314e-26
+       "value": "1.369259555672770647202600064395906544430670991e-7",
+       "u_total": "5.282169648009232198208598620155080658624305430e-32",
+       "u_abs_35d": "5.2821696480092321982085986201550807e-32",
+       "u_abs": "5.28216964800923275e-32",
+       "public_value": "0.00002372926809980911687268894816140452195697"
       }
      }
     },
@@ -154,65 +474,81 @@
      "value_2ImS_GeV-2": {
       "-4": {
        "value": "0",
-       "bound": 9.576e-33,
+       "bound_total": "5.525678015002884807734068209155019924293898710e-35",
+       "bound_35d": "5.5256780150028848077340682091550200e-35",
+       "bound": "5.52567801500288545e-35",
        "class": "VERIFIED-ZERO",
-       "shipped_as": "0 +- bound"
+       "public_value": "0"
       },
       "-3": {
        "value": "0",
-       "bound": 1.71e-32,
+       "bound_total": "9.867282169648008585239407516348249864810533411e-35",
+       "bound_35d": "9.8672821696480085852394075163482499e-35",
+       "bound": "9.86728216964800989e-35",
        "class": "VERIFIED-ZERO",
-       "shipped_as": "0 +- bound"
+       "public_value": "0"
       },
       "-2": {
        "value": "0",
-       "bound": 4.772e-31,
+       "bound_total": "2.753606462781303916301897816842915108472272833e-33",
+       "bound_35d": "2.7536064627813039163018978168429152e-33",
+       "bound": "2.75360646278130415e-33",
        "class": "VERIFIED-ZERO",
-       "shipped_as": "0 +- bound"
+       "public_value": "0"
       },
       "-1": {
-       "value": "0.00000008470735939297051692034614875373386089952",
-       "uncertainty": 2.387e-30,
-       "review_value": "8.47073593929705169203475533122456435e-8",
-       "rel_diff_review_vs_producer": 1.658130440906071e-23
+       "value": "4.887903023252770419125433971055563913237788776e-10",
+       "u_total": "1.377380265435660613623774926404869732590803699e-32",
+       "u_abs_35d": "1.3773802654356606136237749264048698e-32",
+       "u_abs": "1.37738026543566086e-32",
+       "public_value": "0.00000008470735939297051692034614875373386089952"
       },
       "0": {
-       "value": "-0.00002480287355146191647445754266699317763995",
-       "uncertainty": 1.447e-29,
-       "review_value": "-2.48028735514619164744575344779033711e-5",
-       "rel_diff_review_vs_producer": 3.301669780141472e-25
+       "value": "-1.431210245323826592461619942905468423336270393e-7",
+       "u_total": "8.349682631275244691725130219974220792035580027e-32",
+       "u_abs_35d": "8.3496826312752446917251302199742208e-32",
+       "u_abs": "8.34968263127524534e-32",
+       "public_value": "-0.00002480287355146191647445754266699317763995"
       }
      },
      "second_component_minus2ReS_GeV-2": {
       "-4": {
        "value": "0",
-       "bound": 4.015e-33,
+       "bound_total": "2.316791690709751723376387203399896093989139862e-35",
+       "bound_35d": "2.3167916907097517233763872033998961e-35",
+       "bound": "2.31679169070975189e-35",
        "class": "VERIFIED-ZERO",
-       "shipped_as": "0 +- bound"
+       "public_value": "0"
       },
       "-3": {
        "value": "0",
-       "bound": 7.853e-33,
+       "bound_total": "4.531448355452971428063454223735836619202170695e-35",
+       "bound_35d": "4.5314483554529714280634542237358367e-35",
+       "bound": "4.53144835545297158e-35",
        "class": "VERIFIED-ZERO",
-       "shipped_as": "0 +- bound"
+       "public_value": "0"
       },
       "-2": {
        "value": "0",
-       "bound": 2.123e-31,
+       "bound_total": "1.225043277553375568799021178784054646958641078e-33",
+       "bound_35d": "1.2250432775533755687990211787840547e-33",
+       "bound": "1.22504327755337565e-33",
        "class": "VERIFIED-ZERO",
-       "shipped_as": "0 +- bound"
+       "public_value": "0"
       },
       "-1": {
-       "value": "-0.0000002718131546102619620880194201364676833418",
-       "uncertainty": 1.825e-30,
-       "review_value": "-2.71813154610261962088019559609596734e-7",
-       "rel_diff_review_vs_producer": 5.131213360554418e-25
+       "value": "-1.568454440913225298654107734284382390162550673e-9",
+       "u_total": "1.053087132140796237898407819727225497267790847e-32",
+       "u_abs_35d": "1.0530871321407962378984078197272255e-32",
+       "u_abs": "1.05308713214079637e-32",
+       "public_value": "-0.0000002718131546102619620880194201364676833418"
       },
       "0": {
-       "value": "0.00002341547847827442585171525101497409905059",
-       "uncertainty": 1.112e-29,
-       "review_value": "2.34154784782744258517152496913261383e-5",
-       "rel_diff_review_vs_producer": 5.652875989821672e-26
+       "value": "1.351152826213180860682765730350058927870631998e-7",
+       "u_total": "6.416618580496248857774719975543423303900183131e-32",
+       "u_abs_35d": "6.4166185804962488577747199755434234e-32",
+       "u_abs": "6.41661858049624983e-32",
+       "public_value": "0.00002341547847827442585171525101497409905059"
       }
      }
     },
@@ -220,65 +556,81 @@
      "value_2ImS_GeV-2": {
       "-4": {
        "value": "0",
-       "bound": 9.576e-33,
+       "bound_total": "5.525678015002884807734068209155019924293898710e-35",
+       "bound_35d": "5.5256780150028848077340682091550200e-35",
+       "bound": "5.52567801500288545e-35",
        "class": "VERIFIED-ZERO",
-       "shipped_as": "0 +- bound"
+       "public_value": "0"
       },
       "-3": {
        "value": "0",
-       "bound": 2.118e-31,
+       "bound_total": "1.222158107328332291434916088866993755185304665e-33",
+       "bound_35d": "1.2221581073283322914349160888669938e-33",
+       "bound": "1.22215810732833245e-33",
        "class": "VERIFIED-ZERO",
-       "shipped_as": "0 +- bound"
+       "public_value": "0"
       },
       "-2": {
        "value": "0",
-       "bound": 2.454e-30,
+       "bound_total": "1.416041546451240530302778131293485682353511637e-32",
+       "bound_35d": "1.4160415464512405303027781312934857e-32",
+       "bound": "1.41604154645124063e-32",
        "class": "VERIFIED-ZERO",
-       "shipped_as": "0 +- bound"
+       "public_value": "0"
       },
       "-1": {
-       "value": "0.00000008470735939297051692034307254178522418177",
-       "uncertainty": 1.834e-29,
-       "review_value": "8.47073593929705169203475533161945766e-8",
-       "rel_diff_review_vs_producer": 5.289710883992284e-23
+       "value": "4.887903023252770419125256463153161332883016885e-10",
+       "u_total": "1.058280438545874137153747481577935102459796390e-31",
+       "u_abs_35d": "1.0582804385458741371537474815779352e-31",
+       "u_abs": "1.05828043854587420e-31",
+       "public_value": "0.00000008470735939297051692034307254178522418177"
       },
       "0": {
-       "value": "-0.00002664733633025465911173312116517933119916",
-       "uncertainty": 1.717e-28,
-       "review_value": "-2.66473363302546591117331409655458042e-5",
-       "rel_diff_review_vs_producer": 7.430523721980577e-25
+       "value": "-1.537642027135294712269851415840145087910158240e-7",
+       "u_total": "9.907674552798614468337378775187102349637243197e-31",
+       "u_abs_35d": "9.9076745527986144683373787751871024e-31",
+       "u_abs": "9.90767455279861595e-31",
+       "public_value": "-0.00002664733633025465911173312116517933119916"
       }
      },
      "second_component_minus2ReS_GeV-2": {
       "-4": {
        "value": "0",
-       "bound": 4.015e-33,
+       "bound_total": "2.316791690709751723376387203399896093989139862e-35",
+       "bound_35d": "2.3167916907097517233763872033998961e-35",
+       "bound": "2.31679169070975189e-35",
        "class": "VERIFIED-ZERO",
-       "shipped_as": "0 +- bound"
+       "public_value": "0"
       },
       "-3": {
        "value": "0",
-       "bound": 9.477e-32,
+       "bound_total": "5.468551644547027915924787428797214267181837727e-34",
+       "bound_35d": "5.4685516445470279159247874287972143e-34",
+       "bound": "5.46855164454702835e-34",
        "class": "VERIFIED-ZERO",
-       "shipped_as": "0 +- bound"
+       "public_value": "0"
       },
       "-2": {
        "value": "0",
-       "bound": 9.693e-31,
+       "bound_total": "5.593190998268897498054127313214244791789970781e-33",
+       "bound_35d": "5.5931909982688974980541273132142448e-33",
+       "bound": "5.59319099826889813e-33",
        "class": "VERIFIED-ZERO",
-       "shipped_as": "0 +- bound"
+       "public_value": "0"
       },
       "-1": {
-       "value": "-0.0000002718131546102619620880204132938768196395",
-       "uncertainty": 7.016e-30,
-       "review_value": "-2.71813154610261962088019559612106024e-7",
-       "rel_diff_review_vs_producer": 3.1406933634971168e-24
+       "value": "-1.568454440913225298654113465140753632503201842e-9",
+       "u_total": "4.048470859780726797312312171619843336345655112e-32",
+       "u_abs_35d": "4.0484708597807267973123121716198434e-32",
+       "u_abs": "4.04847085978072701e-32",
+       "public_value": "-0.0000002718131546102619620880204132938768196395"
       },
       "0": {
-       "value": "0.00002933408165582159283168707344560608464847",
-       "uncertainty": 4.263e-29,
-       "review_value": "2.93340816558215928316870689687068661e-5",
-       "rel_diff_review_vs_producer": 1.5261767084192127e-25
+       "value": "1.692676379447293185651288216459105254538067624e-7",
+       "u_total": "2.459896133871898280636499663286116325946625961e-31",
+       "u_abs_35d": "2.4598961338718982806364996632861164e-31",
+       "u_abs": "2.45989613387189849e-31",
+       "public_value": "0.00002933408165582159283168707344560608464847"
       }
      }
     },
@@ -286,70 +638,86 @@
      "value_2ImS_GeV-2": {
       "-4": {
        "value": "0",
-       "bound": 9.576e-33,
+       "bound_total": "5.525678015002884807734068209155019924293898710e-35",
+       "bound_35d": "5.5256780150028848077340682091550200e-35",
+       "bound": "5.52567801500288545e-35",
        "class": "VERIFIED-ZERO",
-       "shipped_as": "0 +- bound"
+       "public_value": "0"
       },
       "-3": {
        "value": "0",
-       "bound": 2.007e-31,
+       "bound_total": "1.158107328332371533951783092708241957817236290e-33",
+       "bound_35d": "1.1581073283323715339517830927082420e-33",
+       "bound": "1.15810732833237166e-33",
        "class": "VERIFIED-ZERO",
-       "shipped_as": "0 +- bound"
+       "public_value": "0"
       },
       "-2": {
        "value": "0",
-       "bound": 2.216e-30,
+       "bound_total": "1.278707443739180527771375851241387233942698365e-32",
+       "bound_35d": "1.2787074437391805277713758512413873e-32",
+       "bound": "1.27870744373918069e-32",
        "class": "VERIFIED-ZERO",
-       "shipped_as": "0 +- bound"
+       "public_value": "0"
       },
       "-1": {
-       "value": "0.00000008470735939297051692034387311971232340999",
-       "uncertainty": 1.645e-29,
-       "review_value": "8.47073593929705169203475533157403691e-8",
-       "rel_diff_review_vs_producer": 4.3446001084423765e-23
+       "value": "4.887903023252770419125302659225123204098682271e-10",
+       "u_total": "9.492210040392382527905750827130333934276799685e-32",
+       "u_abs_35d": "9.4922100403923825279057508271303340e-32",
+       "u_abs": "9.49221004039238309e-32",
+       "public_value": "0.00000008470735939297051692034387311971232340999"
       },
       "0": {
-       "value": "-0.00002654954750070652594796398534630134927809",
-       "uncertainty": 1.516e-28,
-       "review_value": "-2.65495475007065259479640004461383645e-5",
-       "rel_diff_review_vs_producer": 5.687417841992183e-25
+       "value": "-1.531999278748212591245380924379278090980406068e-7",
+       "u_total": "8.747836122331216967967132628528623856756005059e-31",
+       "u_abs_35d": "8.7478361223312169679671326285286239e-31",
+       "u_abs": "8.74783612233121843e-31",
+       "public_value": "-0.00002654954750070652594796398534630134927809"
       }
      },
      "second_component_minus2ReS_GeV-2": {
       "-4": {
        "value": "0",
-       "bound": 4.015e-33,
+       "bound_total": "2.316791690709751723376387203399896093989139862e-35",
+       "bound_35d": "2.3167916907097517233763872033998961e-35",
+       "bound": "2.31679169070975189e-35",
        "class": "VERIFIED-ZERO",
-       "shipped_as": "0 +- bound"
+       "public_value": "0"
       },
       "-3": {
        "value": "0",
-       "bound": 9.014e-32,
+       "bound_total": "5.201384881708020432008656102477375688970885858e-34",
+       "bound_35d": "5.2013848817080204320086561024773757e-34",
+       "bound": "5.20138488170802102e-34",
        "class": "VERIFIED-ZERO",
-       "shipped_as": "0 +- bound"
+       "public_value": "0"
       },
       "-2": {
        "value": "0",
-       "bound": 8.626e-31,
+       "bound_total": "4.977495672244662108554101124913450487359980187e-33",
+       "bound_35d": "4.9774956722446621085541011249134505e-33",
+       "bound": "4.97749567224466213e-33",
        "class": "VERIFIED-ZERO",
-       "shipped_as": "0 +- bound"
+       "public_value": "0"
       },
       "-1": {
-       "value": "-0.0000002718131546102619620880202828337906115095",
-       "uncertainty": 5.959e-30,
-       "review_value": "-2.71813154610261962088019559611835363e-7",
-       "rel_diff_review_vs_producer": 2.6607319880669935e-24
+       "value": "-1.568454440913225298654112712341641063951606680e-9",
+       "u_total": "3.438545874206577962540496163153170815462337345e-32",
+       "u_abs_35d": "3.4385458742065779625404961631531709e-32",
+       "u_abs": "3.43854587420657836e-32",
+       "public_value": "-0.0000002718131546102619620880202828337906115095"
       },
       "0": {
-       "value": "0.0000290202920342869018107133752303729144943",
-       "uncertainty": 3.515e-29,
-       "review_value": "2.90202920342869018107133716625240751e-5",
-       "rel_diff_review_vs_producer": 1.2294324382491772e-25
+       "value": "1.674569649987703399131453820739700381902441217e-7",
+       "u_total": "2.028274668205423986966378211693806916655498535e-31",
+       "u_abs_35d": "2.0282746682054239869663782116938070e-31",
+       "u_abs": "2.02827466820542428e-31",
+       "public_value": "0.0000290202920342869018107133752303729144943"
       }
      }
     }
    },
-   "values_source": "binding release table of the review supplement, copied unchanged (one field renamed, see conventions)"
+   "values_source": "certified errata v2 table, copied verbatim (sha256 of its canonical JSON pinned in verify.py); public_value is the superseded v1 value of the same cell"
   },
   {
    "display_name": "D0945",
@@ -360,7 +728,11 @@
    "dashboard_family": "light-box-both-beams-top-line",
    "n_l_power": "n_l^1",
    "decision": "release-with-label",
-   "labels_verbatim": [
+   "required_labels_verbatim": [
+    "archived500 only; physically normalised 1/((16 pi^2)^2 m_t^2) (GeV^-2, 't Hooft-Veltman / exp and raw charts); exact v2 unit-fix erratum dividing public v1 by exact rational m_t = binary64(173.3) = 3048725841497293/17592186044416 GeV, superseding the 1/m_t-normalised v1 tables discovered by full-amplitude 443/443 blind Catani closure.",
+    "archived500 kinematic point only; physically normalised 1/((16 pi^2)^2 m_t^2) (GeV^-2, 't Hooft-Veltman / exp and raw charts); exact errata v2 dividing public v1 values and uncertainties by exact rational binary64(173.3) = 3048725841497293/17592186044416 GeV, superseding the 1/m_t-normalised public v1 tables (0 discrepancies, 0 outward-rounding/zero-floor/chart-transport shortfalls across all 160 cells)."
+   ],
+   "labels_verbatim_v1": [
     "archived 500 GeV point only (P_arch)",
     "bare single Feynman-gauge graph (not a gauge-invariant subset)",
     "zero orders eps^-4..eps^-2 VERIFIED-ZERO (shipped as 0 +- bound)",
@@ -375,65 +747,81 @@
      "value_2ImS_GeV-2": {
       "-4": {
        "value": "0",
-       "bound": 9.576e-33,
+       "bound_total": "5.525678015002884807734068209155019924293898710e-35",
+       "bound_35d": "5.5256780150028848077340682091550200e-35",
+       "bound": "5.52567801500288545e-35",
        "class": "VERIFIED-ZERO",
-       "shipped_as": "0 +- bound"
+       "public_value": "0"
       },
       "-3": {
        "value": "0",
-       "bound": 1.432e-32,
+       "bound_total": "8.263127524523946370796977522462394038835487629e-35",
+       "bound_35d": "8.2631275245239463707969775224623941e-35",
+       "bound": "8.26312752452394648e-35",
        "class": "VERIFIED-ZERO",
-       "shipped_as": "0 +- bound"
+       "public_value": "0"
       },
       "-2": {
        "value": "0",
-       "bound": 4.591e-31,
+       "bound_total": "2.649163300634737275721293561845310826277494672e-33",
+       "bound_35d": "2.6491633006347372757212935618453109e-33",
+       "bound": "2.64916330063473760e-33",
        "class": "VERIFIED-ZERO",
-       "shipped_as": "0 +- bound"
+       "public_value": "0"
       },
       "-1": {
-       "value": "0.00000008470735939297051692034634663204817448598",
-       "uncertainty": 2.045e-30,
-       "review_value": "8.47073593929705169203475533124693952e-8",
-       "rel_diff_review_vs_producer": 1.4245284351536687e-23
+       "value": "4.887903023252770419125445389307976699530173020e-10",
+       "u_total": "1.180034622042700441918986776077904735294593031e-32",
+       "u_abs_35d": "1.1800346220427004419189867760779048e-32",
+       "u_abs": "1.18003462204270053e-32",
+       "public_value": "0.00000008470735939297051692034634663204817448598"
       },
       "0": {
-       "value": "-0.00002490066238101004963822668167979324370293",
-       "uncertainty": 1.191e-29,
-       "review_value": "-2.49006623810100496382266749973066522e-5",
-       "rel_diff_review_vs_producer": 2.683658165109352e-25
+       "value": "-1.436852993710908713486090618666513385754181277e-7",
+       "u_total": "6.872475476053086681303324182439044204087336429e-32",
+       "u_abs_35d": "6.8724754760530866813033241824390443e-32",
+       "u_abs": "6.87247547605308759e-32",
+       "public_value": "-0.00002490066238101004963822668167979324370293"
       }
      },
      "second_component_minus2ReS_GeV-2": {
       "-4": {
        "value": "0",
-       "bound": 4.015e-33,
+       "bound_total": "2.316791690709751723376387203399896093989139862e-35",
+       "bound_35d": "2.3167916907097517233763872033998961e-35",
+       "bound": "2.31679169070975189e-35",
        "class": "VERIFIED-ZERO",
-       "shipped_as": "0 +- bound"
+       "public_value": "0"
       },
       "-3": {
        "value": "0",
-       "bound": 1.199e-32,
+       "bound_total": "6.918638199653779119124005621112018472460719041e-35",
+       "bound_35d": "6.9186381996537791191240056211120185e-35",
+       "bound": "6.91863819965377988e-35",
        "class": "VERIFIED-ZERO",
-       "shipped_as": "0 +- bound"
+       "public_value": "0"
       },
       "-2": {
        "value": "0",
-       "bound": 2.049e-31,
+       "bound_total": "1.182342758222735063810265848011553448713262161e-33",
+       "bound_35d": "1.1823427582227350638102658480115535e-33",
+       "bound": "1.18234275822273512e-33",
        "class": "VERIFIED-ZERO",
-       "shipped_as": "0 +- bound"
+       "public_value": "0"
       },
       "-1": {
-       "value": "-0.0000002718131546102619620880194226954926185242",
-       "uncertainty": 1.583e-30,
-       "review_value": "-2.71813154610261962088019559609597966e-7",
-       "rel_diff_review_vs_producer": 5.037066934609483e-25
+       "value": "-1.568454440913225298654107749050827486425677228e-9",
+       "u_total": "9.134448932487016134757214677414783354383084439e-33",
+       "u_abs_35d": "9.1344489324870161347572146774147834e-33",
+       "u_abs": "9.13444893248701725e-33",
+       "public_value": "-0.0000002718131546102619620880194226954926185242"
       },
       "0": {
-       "value": "0.00002372926809980911687268894816140452195697",
-       "uncertainty": 9.154e-30,
-       "review_value": "2.37292680998091168726889469975061896e-5",
-       "rel_diff_review_vs_producer": 4.9049061584013314e-26
+       "value": "1.369259555672770647202600064395906544430670991e-7",
+       "u_total": "5.282169648009232198208598620155080658624305430e-32",
+       "u_abs_35d": "5.2821696480092321982085986201550807e-32",
+       "u_abs": "5.28216964800923275e-32",
+       "public_value": "0.00002372926809980911687268894816140452195697"
       }
      }
     },
@@ -441,65 +829,81 @@
      "value_2ImS_GeV-2": {
       "-4": {
        "value": "0",
-       "bound": 9.576e-33,
+       "bound_total": "5.525678015002884807734068209155019924293898710e-35",
+       "bound_35d": "5.5256780150028848077340682091550200e-35",
+       "bound": "5.52567801500288545e-35",
        "class": "VERIFIED-ZERO",
-       "shipped_as": "0 +- bound"
+       "public_value": "0"
       },
       "-3": {
        "value": "0",
-       "bound": 1.71e-32,
+       "bound_total": "9.867282169648008585239407516348249864810533411e-35",
+       "bound_35d": "9.8672821696480085852394075163482499e-35",
+       "bound": "9.86728216964800989e-35",
        "class": "VERIFIED-ZERO",
-       "shipped_as": "0 +- bound"
+       "public_value": "0"
       },
       "-2": {
        "value": "0",
-       "bound": 4.772e-31,
+       "bound_total": "2.753606462781303916301897816842915108472272833e-33",
+       "bound_35d": "2.7536064627813039163018978168429152e-33",
+       "bound": "2.75360646278130415e-33",
        "class": "VERIFIED-ZERO",
-       "shipped_as": "0 +- bound"
+       "public_value": "0"
       },
       "-1": {
-       "value": "0.00000008470735939297051692034614875373386089952",
-       "uncertainty": 2.387e-30,
-       "review_value": "8.47073593929705169203475533122456435e-8",
-       "rel_diff_review_vs_producer": 1.658130440906071e-23
+       "value": "4.887903023252770419125433971055563913237788776e-10",
+       "u_total": "1.377380265435660613623774926404869732590803699e-32",
+       "u_abs_35d": "1.3773802654356606136237749264048698e-32",
+       "u_abs": "1.37738026543566086e-32",
+       "public_value": "0.00000008470735939297051692034614875373386089952"
       },
       "0": {
-       "value": "-0.00002480287355146191647445754266699317763995",
-       "uncertainty": 1.447e-29,
-       "review_value": "-2.48028735514619164744575344779033711e-5",
-       "rel_diff_review_vs_producer": 3.301669780141472e-25
+       "value": "-1.431210245323826592461619942905468423336270393e-7",
+       "u_total": "8.349682631275244691725130219974220792035580027e-32",
+       "u_abs_35d": "8.3496826312752446917251302199742208e-32",
+       "u_abs": "8.34968263127524534e-32",
+       "public_value": "-0.00002480287355146191647445754266699317763995"
       }
      },
      "second_component_minus2ReS_GeV-2": {
       "-4": {
        "value": "0",
-       "bound": 4.015e-33,
+       "bound_total": "2.316791690709751723376387203399896093989139862e-35",
+       "bound_35d": "2.3167916907097517233763872033998961e-35",
+       "bound": "2.31679169070975189e-35",
        "class": "VERIFIED-ZERO",
-       "shipped_as": "0 +- bound"
+       "public_value": "0"
       },
       "-3": {
        "value": "0",
-       "bound": 7.853e-33,
+       "bound_total": "4.531448355452971428063454223735836619202170695e-35",
+       "bound_35d": "4.5314483554529714280634542237358367e-35",
+       "bound": "4.53144835545297158e-35",
        "class": "VERIFIED-ZERO",
-       "shipped_as": "0 +- bound"
+       "public_value": "0"
       },
       "-2": {
        "value": "0",
-       "bound": 2.123e-31,
+       "bound_total": "1.225043277553375568799021178784054646958641078e-33",
+       "bound_35d": "1.2250432775533755687990211787840547e-33",
+       "bound": "1.22504327755337565e-33",
        "class": "VERIFIED-ZERO",
-       "shipped_as": "0 +- bound"
+       "public_value": "0"
       },
       "-1": {
-       "value": "-0.0000002718131546102619620880194201364676833418",
-       "uncertainty": 1.825e-30,
-       "review_value": "-2.71813154610261962088019559609596734e-7",
-       "rel_diff_review_vs_producer": 5.131213360554418e-25
+       "value": "-1.568454440913225298654107734284382390162550673e-9",
+       "u_total": "1.053087132140796237898407819727225497267790847e-32",
+       "u_abs_35d": "1.0530871321407962378984078197272255e-32",
+       "u_abs": "1.05308713214079637e-32",
+       "public_value": "-0.0000002718131546102619620880194201364676833418"
       },
       "0": {
-       "value": "0.00002341547847827442585171525101497409905059",
-       "uncertainty": 1.112e-29,
-       "review_value": "2.34154784782744258517152496913261383e-5",
-       "rel_diff_review_vs_producer": 5.652875989821672e-26
+       "value": "1.351152826213180860682765730350058927870631998e-7",
+       "u_total": "6.416618580496248857774719975543423303900183131e-32",
+       "u_abs_35d": "6.4166185804962488577747199755434234e-32",
+       "u_abs": "6.41661858049624983e-32",
+       "public_value": "0.00002341547847827442585171525101497409905059"
       }
      }
     },
@@ -507,65 +911,81 @@
      "value_2ImS_GeV-2": {
       "-4": {
        "value": "0",
-       "bound": 9.576e-33,
+       "bound_total": "5.525678015002884807734068209155019924293898710e-35",
+       "bound_35d": "5.5256780150028848077340682091550200e-35",
+       "bound": "5.52567801500288545e-35",
        "class": "VERIFIED-ZERO",
-       "shipped_as": "0 +- bound"
+       "public_value": "0"
       },
       "-3": {
        "value": "0",
-       "bound": 2.118e-31,
+       "bound_total": "1.222158107328332291434916088866993755185304665e-33",
+       "bound_35d": "1.2221581073283322914349160888669938e-33",
+       "bound": "1.22215810732833245e-33",
        "class": "VERIFIED-ZERO",
-       "shipped_as": "0 +- bound"
+       "public_value": "0"
       },
       "-2": {
        "value": "0",
-       "bound": 2.454e-30,
+       "bound_total": "1.416041546451240530302778131293485682353511637e-32",
+       "bound_35d": "1.4160415464512405303027781312934857e-32",
+       "bound": "1.41604154645124063e-32",
        "class": "VERIFIED-ZERO",
-       "shipped_as": "0 +- bound"
+       "public_value": "0"
       },
       "-1": {
-       "value": "0.00000008470735939297051692034307254178522418177",
-       "uncertainty": 1.834e-29,
-       "review_value": "8.47073593929705169203475533161945766e-8",
-       "rel_diff_review_vs_producer": 5.289710883992284e-23
+       "value": "4.887903023252770419125256463153161332883016885e-10",
+       "u_total": "1.058280438545874137153747481577935102459796390e-31",
+       "u_abs_35d": "1.0582804385458741371537474815779352e-31",
+       "u_abs": "1.05828043854587420e-31",
+       "public_value": "0.00000008470735939297051692034307254178522418177"
       },
       "0": {
-       "value": "-0.00002664733633025465911173312116517933119916",
-       "uncertainty": 1.717e-28,
-       "review_value": "-2.66473363302546591117331409655458042e-5",
-       "rel_diff_review_vs_producer": 7.430523721980577e-25
+       "value": "-1.537642027135294712269851415840145087910158240e-7",
+       "u_total": "9.907674552798614468337378775187102349637243197e-31",
+       "u_abs_35d": "9.9076745527986144683373787751871024e-31",
+       "u_abs": "9.90767455279861595e-31",
+       "public_value": "-0.00002664733633025465911173312116517933119916"
       }
      },
      "second_component_minus2ReS_GeV-2": {
       "-4": {
        "value": "0",
-       "bound": 4.015e-33,
+       "bound_total": "2.316791690709751723376387203399896093989139862e-35",
+       "bound_35d": "2.3167916907097517233763872033998961e-35",
+       "bound": "2.31679169070975189e-35",
        "class": "VERIFIED-ZERO",
-       "shipped_as": "0 +- bound"
+       "public_value": "0"
       },
       "-3": {
        "value": "0",
-       "bound": 9.477e-32,
+       "bound_total": "5.468551644547027915924787428797214267181837727e-34",
+       "bound_35d": "5.4685516445470279159247874287972143e-34",
+       "bound": "5.46855164454702835e-34",
        "class": "VERIFIED-ZERO",
-       "shipped_as": "0 +- bound"
+       "public_value": "0"
       },
       "-2": {
        "value": "0",
-       "bound": 9.693e-31,
+       "bound_total": "5.593190998268897498054127313214244791789970781e-33",
+       "bound_35d": "5.5931909982688974980541273132142448e-33",
+       "bound": "5.59319099826889813e-33",
        "class": "VERIFIED-ZERO",
-       "shipped_as": "0 +- bound"
+       "public_value": "0"
       },
       "-1": {
-       "value": "-0.0000002718131546102619620880204132938768196395",
-       "uncertainty": 7.016e-30,
-       "review_value": "-2.71813154610261962088019559612106024e-7",
-       "rel_diff_review_vs_producer": 3.1406933634971168e-24
+       "value": "-1.568454440913225298654113465140753632503201842e-9",
+       "u_total": "4.048470859780726797312312171619843336345655112e-32",
+       "u_abs_35d": "4.0484708597807267973123121716198434e-32",
+       "u_abs": "4.04847085978072701e-32",
+       "public_value": "-0.0000002718131546102619620880204132938768196395"
       },
       "0": {
-       "value": "0.00002933408165582159283168707344560608464847",
-       "uncertainty": 4.263e-29,
-       "review_value": "2.93340816558215928316870689687068661e-5",
-       "rel_diff_review_vs_producer": 1.5261767084192127e-25
+       "value": "1.692676379447293185651288216459105254538067624e-7",
+       "u_total": "2.459896133871898280636499663286116325946625961e-31",
+       "u_abs_35d": "2.4598961338718982806364996632861164e-31",
+       "u_abs": "2.45989613387189849e-31",
+       "public_value": "0.00002933408165582159283168707344560608464847"
       }
      }
     },
@@ -573,74 +993,89 @@
      "value_2ImS_GeV-2": {
       "-4": {
        "value": "0",
-       "bound": 9.576e-33,
+       "bound_total": "5.525678015002884807734068209155019924293898710e-35",
+       "bound_35d": "5.5256780150028848077340682091550200e-35",
+       "bound": "5.52567801500288545e-35",
        "class": "VERIFIED-ZERO",
-       "shipped_as": "0 +- bound"
+       "public_value": "0"
       },
       "-3": {
        "value": "0",
-       "bound": 2.007e-31,
+       "bound_total": "1.158107328332371533951783092708241957817236290e-33",
+       "bound_35d": "1.1581073283323715339517830927082420e-33",
+       "bound": "1.15810732833237166e-33",
        "class": "VERIFIED-ZERO",
-       "shipped_as": "0 +- bound"
+       "public_value": "0"
       },
       "-2": {
        "value": "0",
-       "bound": 2.216e-30,
+       "bound_total": "1.278707443739180527771375851241387233942698365e-32",
+       "bound_35d": "1.2787074437391805277713758512413873e-32",
+       "bound": "1.27870744373918069e-32",
        "class": "VERIFIED-ZERO",
-       "shipped_as": "0 +- bound"
+       "public_value": "0"
       },
       "-1": {
-       "value": "0.00000008470735939297051692034387311971232340999",
-       "uncertainty": 1.645e-29,
-       "review_value": "8.47073593929705169203475533157403691e-8",
-       "rel_diff_review_vs_producer": 4.3446001084423765e-23
+       "value": "4.887903023252770419125302659225123204098682271e-10",
+       "u_total": "9.492210040392382527905750827130333934276799685e-32",
+       "u_abs_35d": "9.4922100403923825279057508271303340e-32",
+       "u_abs": "9.49221004039238309e-32",
+       "public_value": "0.00000008470735939297051692034387311971232340999"
       },
       "0": {
-       "value": "-0.00002654954750070652594796398534630134927809",
-       "uncertainty": 1.516e-28,
-       "review_value": "-2.65495475007065259479640004461383645e-5",
-       "rel_diff_review_vs_producer": 5.687417841992183e-25
+       "value": "-1.531999278748212591245380924379278090980406068e-7",
+       "u_total": "8.747836122331216967967132628528623856756005059e-31",
+       "u_abs_35d": "8.7478361223312169679671326285286239e-31",
+       "u_abs": "8.74783612233121843e-31",
+       "public_value": "-0.00002654954750070652594796398534630134927809"
       }
      },
      "second_component_minus2ReS_GeV-2": {
       "-4": {
        "value": "0",
-       "bound": 4.015e-33,
+       "bound_total": "2.316791690709751723376387203399896093989139862e-35",
+       "bound_35d": "2.3167916907097517233763872033998961e-35",
+       "bound": "2.31679169070975189e-35",
        "class": "VERIFIED-ZERO",
-       "shipped_as": "0 +- bound"
+       "public_value": "0"
       },
       "-3": {
        "value": "0",
-       "bound": 9.014e-32,
+       "bound_total": "5.201384881708020432008656102477375688970885858e-34",
+       "bound_35d": "5.2013848817080204320086561024773757e-34",
+       "bound": "5.20138488170802102e-34",
        "class": "VERIFIED-ZERO",
-       "shipped_as": "0 +- bound"
+       "public_value": "0"
       },
       "-2": {
        "value": "0",
-       "bound": 8.626e-31,
+       "bound_total": "4.977495672244662108554101124913450487359980187e-33",
+       "bound_35d": "4.9774956722446621085541011249134505e-33",
+       "bound": "4.97749567224466213e-33",
        "class": "VERIFIED-ZERO",
-       "shipped_as": "0 +- bound"
+       "public_value": "0"
       },
       "-1": {
-       "value": "-0.0000002718131546102619620880202828337906115095",
-       "uncertainty": 5.959e-30,
-       "review_value": "-2.71813154610261962088019559611835363e-7",
-       "rel_diff_review_vs_producer": 2.6607319880669935e-24
+       "value": "-1.568454440913225298654112712341641063951606680e-9",
+       "u_total": "3.438545874206577962540496163153170815462337345e-32",
+       "u_abs_35d": "3.4385458742065779625404961631531709e-32",
+       "u_abs": "3.43854587420657836e-32",
+       "public_value": "-0.0000002718131546102619620880202828337906115095"
       },
       "0": {
-       "value": "0.0000290202920342869018107133752303729144943",
-       "uncertainty": 3.515e-29,
-       "review_value": "2.90202920342869018107133716625240751e-5",
-       "rel_diff_review_vs_producer": 1.2294324382491772e-25
+       "value": "1.674569649987703399131453820739700381902441217e-7",
+       "u_total": "2.028274668205423986966378211693806916655498535e-31",
+       "u_abs_35d": "2.0282746682054239869663782116938070e-31",
+       "u_abs": "2.02827466820542428e-31",
+       "public_value": "0.0000290202920342869018107133752303729144943"
       }
      }
     }
    },
-   "values_source": "the binding release table states that D0945 is identical to D0943 in every convention, component and order and repeats the table; it is copied unchanged (one field renamed)",
-   "identical_to": "e718a490bd0577776e247bc5fbbbf000|gg-two_loop_born-1"
+   "values_source": "certified errata v2 table, copied verbatim (sha256 of its canonical JSON pinned in verify.py); public_value is the superseded v1 value of the same cell"
   }
  ],
- "review_summary": {
+ "v1_review_summary": {
   "producer": {
    "line_DE_reconstruction": {
     "masters": 36,
@@ -748,6 +1183,24 @@
    "negative_control_NC-S2": "loud"
   }
  },
+ "v1_review_summary_note": "the v1 review record, unchanged; its relative statements (agreements, relative uncertainties) carry over to v2, its absolute GeV^-2 numbers are in the superseded v1 units",
+ "v1_inputs": {
+  "producer_record": {
+   "file_sha256": "97f2bcf5fcee2e67d54a9be90bf5803891b55aff5a264b78b9865656cea5ff76",
+   "content_sha256": "9af5d7b319bf931e3a75269d75d47d7a06ad075878630c74e5d9a4d870cf5b2f",
+   "content_sha256_rule": "sha256 of json.dumps(record without content_sha256, sort_keys=True, separators=(',', ':'), ensure_ascii=True)"
+  },
+  "first_independent_review": {
+   "file_sha256": "98ba550f68b5aa3b7fa17348cfd1e11160cc020e07bfc6bcc1a1129518682e7a",
+   "content_sha256": "e6dc0d50a2d151e26ec0ec28eb30dea411b82c02f3d5f3cb85d2ded21753e2d6",
+   "content_sha256_rule": "sha256 of json.dumps(record without content_sha256, sort_keys=True, separators=(',', ':'), ensure_ascii=True)"
+  },
+  "binding_review_supplement": {
+   "file_sha256": "422d90c2e655158c5e74d9fcda95b45c76406f02e000e00d66421982de1b6a25",
+   "content_sha256": "aaac1ab2ee20ef605db137805bf10a487d1016bc07f2ecfdab671d3b8847a46a",
+   "content_sha256_rule": "sha256 of json.dumps(record without content_sha256, sort_keys=True, separators=(',', ':'), ensure_ascii=True)"
+  }
+ },
  "findings_carried": [
   "producer record: the pre-registered native124 cross-check failed on 4 eps^-4 reference cells; the supplement adjudicates them as reference transport noise (ADJUDICATED-ZERO-OLD-REF-NOISE)",
   "producer record: opposite-i0 mirror contraction complete through eps^-1 only; value unchanged, second component flips sign as expected",
@@ -758,12 +1211,14 @@
   "supplement: 15 of 19 embeddable native masters verified against the public T1 bank; 4 dotted masters unverified",
   "supplement: the two forbidden eps^-4 boundary cells of masters 20, 21 are certified numerically at the noise floor, not proven analytically zero",
   "supplement: two own scripts re-run after crashes in their console output or a square-root rounding (disclosed; no criterion or threshold changed)",
-  "the private records carry internal paths and tags and are not shipped; this package is authored fresh and passes a 0-hit sha256 privacy scan"
+  "the private records carry internal paths and tags and are not shipped; this package is authored fresh and passes a 0-hit sha256 privacy scan",
+  "errata v2: the v1 tables were normalised with 1/m_t instead of 1/m_t^2; corrected here by exact division by binary64(173.3)",
+  "errata v2: v2 values agree with independent one-loop x box ultraviolet-pole evaluations divided by binary64(173.3) to 21.6-30.2 digits at eps^-1"
  ],
  "coverage_after_release": {
-  "gg n_l^1": "441/443",
-  "all n_l^1": "528/530",
-  "note": "dashboard snapshot of the base (437/443, 524/530) plus D0949, D0951 (+2) and these 2 graphs; dashboard/ is not changed here"
+  "gg n_l^1": "443/443",
+  "all n_l^1": "530/530",
+  "note": "with the new package md5b063bf99-d0937-d0939 released in the same commit; the erratum itself moves no count; dashboard/ is not changed here"
  },
- "not_shipped": "producer and review records, their preregistrations, code, run outputs and logs (pinned by sha256 only)"
+ "not_shipped": "producer, review and certification records, their preregistrations, code, run outputs and logs (pinned by sha256 only)"
 }

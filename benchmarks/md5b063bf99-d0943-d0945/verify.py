@@ -1,67 +1,146 @@
 #!/usr/bin/env python3
-"""Standard-library verifier of benchmarks/md5b063bf99-d0943-d0945: two gg n_l^1 graphs of the non-planar integral family
-Md5b063bf99 (D0943 and D0945, cell gg-two_loop_born-1), both released with label, archived 500 GeV point only.
+"""Standard-library verifier of benchmarks/md5b063bf99-d0943-d0945 (errata v2): two gg n_l^1 graphs of the non-planar integral family
+Md5b063bf99 (D0943 and D0945, cell gg-two_loop_born-1), release-with-label, archived 500 GeV point only, in the physical
+1/((16 pi^2)^2 m_t^2) GeV^-2 normalisation ('t Hooft-Veltman, exp and raw charts).
 
-Run from a checkout, a `git archive` extraction or a sparse clone (no network, no third-party module, writes nothing):
-    python3 -B verify.py               # all checks + negative controls; exit 0 = PASS
-    python3 -B verify.py --json        # same, machine-readable report on stdout
-    python3 -B verify.py --scan FILE   # privacy scan of one extra text file (e.g. a commit message); exit 0 = clean
+Run from a checkout, a `git archive` extraction, an extracted tarball or a sparse clone (standard library only, no network,
+writes nothing):
+    python3 -B verify.py                       # all checks; exit 0 = PASS
+    python3 -B verify.py --negative-controls   # all checks, then every negative control must fail loudly
+    python3 -B verify.py --json [...]          # machine-readable report
+    python3 -B verify.py --scan FILE...        # privacy scan of extra text files (e.g. a commit message)
 
-The privacy rule compares sha256 digests only; this file holds no private word, path root, tag or label in plain text.
+Checks (common):
+  manifest              sha256 of every shipped file against MANIFEST.sha256; no unlisted or missing file
+  inventory             exactly the 2 expected (stable_id, cell) keys, release-with-label, 0 withheld, no n_l^0 clash graph
+  certified_invariance  sha256 of the canonical JSON of every shipped value table equals the digest of the certified table
+                        (zero numerical regeneration: every value, u_total, u_abs_35d, u_abs and bound bit for bit)
+  pair_identity         the second graph's tables equal the first graph's exactly
+  outward_rounding      u_total > 0 and >= half-ULP of the 46-digit value; u_abs_35d = ceil35(u_total); u_abs (<= 18 digits)
+                        and its binary64 >= u_abs_35d
+  zero_floor            zero orders shipped as '0'; bound_total >= |computed residual|; bound chain outward-rounded as above
+  chart_transport       raw <-> exp and mu=m_t <-> mu^2=1GeV^2, all 12 ordered chart pairs, both components, 120 digits:
+                        |transported - shipped| <= u_target + sum |c_k| u_source
+  labels                required labels verbatim (sha256 pinned) at top level, in every graph and in README.md
+  prose                 no bare two-letter scheme abbreviation ('t Hooft-Veltman is written out); no redundant factor 2 in
+                        front of NORM_phys; conventions strings exactly as pinned
+  disjoint              no (stable_id, cell) of this package in any sibling benchmarks/*/results.json present
+  privacy               sha256-matched private words and path roots, e-mail / at-sign, home paths, doubled-letter labels other
+                        than 'gg', job-identifier-like numbers, over every shipped file name and content
+  readme                README names both graphs and states the required facts
 
-Checks:
-  manifest       sha256 of every shipped file against MANIFEST.sha256; no unlisted or missing file
-  pins           the 3 pinned input records (file and canonical-content sha256), verdict, event, conventions, findings, and the
-                 sha256 of each graph's value table; the table also re-hashes, after undoing the one documented field rename, to
-                 the canonical digest of the binding release table of the review supplement
-  inventory      exactly the 2 expected (stable_id, cell) keys; unique keys and stable ids; cell gg-two_loop_born-1; both
-                 release-with-label; 0 withheld; the two gg-two_loop_born-0 graphs with the same display names are absent
-  identity       D0945 == D0943 exactly: every value, bound, class, uncertainty and review value, 4 conventions x 2 signed
-                 components (value_2ImS, second_component_minus2ReS) x 5 orders
-  chart_transport  raw <-> exp and mu=m_t <-> mu^2=1GeV^2 between all 12 ordered convention pairs, both components, in 80-digit
-                 decimal arithmetic: eps^-1, eps^0 <= 1e-13 relative; zero orders: transported value inside the target's bound;
-                 the eps^-4 bound is convention independent (as the leading order must be)
-  zero_orders    eps^-4, eps^-3, eps^-2 VERIFIED-ZERO in both components and all conventions: value exactly 0, shipped as
-                 '0 +- bound', 0 < bound <= 2.5e-30 GeV^-2 and <= 1e-22 |eps^0|
-  precision      eps^-1, eps^0: uncertainty / |value| <= 1e-20; |value - review_value| / |value| <= 1e-20 and equal to the stated
-                 relative difference
-  labels         every binding label verbatim (sha256 of each label and of the ordered list pinned per graph)
-  review_summary the summarised review numbers (reconstruction, transports, regeneration, identity, Items 1 and 2)
-  disjoint       no (stable_id, cell) key and no stable id of this package in any JSON record of another benchmarks/* package
-                 directory present (records with stable_id/graph_id and cell, or a key field); plain mentions without a cell
-                 (graph-generation inventories) are reported, not counted as releases
-  privacy        sha256-matched words, path roots and digest prefixes, at-sign, home-relative paths, doubled-letter labels other
-                 than 'gg', job-identifier-like numbers; over every shipped file name and content
-  readme         README names both graphs and states the required facts
-Negative controls then mutate an in-memory copy; each must make exactly its stated checks fail.
+Checks (errata):
+  erratum_exact         v2 = v1 / m_t (exact rational binary64(173.3)) to half-ULP of each 46-digit v2 value; u_total >= u_v1 / m_t
+                        + rounding; bound_total >= bound_v1 / m_t; public_value = v1 value; the embedded v1 table is the verbatim
+                        v1 table (sha256 pinned)
+  erratum_record        superseded v1 results.json and MANIFEST.sha256 sha256 (and README.md, verify.py) recorded in results.json
+                        and README.md; version v1 -> v2
+Negative controls (--negative-controls): central-value shift, 1-ULP u_abs drop, zero-floor breach, chart corruption, pair
+break, manifest tamper, bare scheme abbreviation, dropped label, privacy canary, simulated overlap, missing 1/m_t factor,
+superseded-v1 hash tamper, v1 table tamper. Each must make at least its stated checks fail.
 """
 import copy
-import gzip
 import hashlib
 import json
+import math
 import re
 import sys
 from decimal import Decimal as Dec, getcontext
 from fractions import Fraction
 from pathlib import Path
 
-getcontext().prec = 80
+getcontext().prec = 120
+HERE = Path(__file__).resolve().parent
 
 CONFIG = json.loads(r"""{
- "banned_root_sha": [
-  "00640895490c231d9d848f6fde7e8ce7a87c60472cf08f04fea0dc88c124c0e1",
-  "02025a5828b4c16e257a23f10e8015960c50f557e3228778454fd559b6533c59",
-  "2267685ed3f6359657ec3e27b316d87c6a278799a36f4001f897a53ea2f81f07",
-  "49a25f9feefaffecad0fcd30c50dc9331cff8b55ece53def6285c09e17e6f5d7",
-  "4ea140588150773ce3aace786aeef7f4049ce100fa649c94fbbddb960f1da942",
-  "5a9cb6b54ea56d52a69891af8c21afb73d3841611bbabb5d7c61312d81e6e041",
-  "7dfb4cf67742cb0660305e56ef816c53fcec892cae7f6ee39b75f34e659d672c",
-  "92a5dc04bd6f9fb8f29f8066fed8a5c1e81bc59ad48a11283b63736867e4f2a8",
-  "a0745f7ed88cfac6058d1d4cfb57bc71127a28ad7c6756004142a90aab5ee99f",
-  "a4d26868017c0ccffe2efe50944ef4211834660cca834c6e9f86dec6a88246fa",
-  "c86872dc97dd35aabbbd845130a5fcd6262d80a5c0da34e11e6411efd1e837e9",
-  "cf10d3eb4b80f1fdd74306ab6e6152f1822b19451b959eba448ba2d0b2beb22b"
+ "package": "md5b063bf99-d0943-d0945",
+ "schema": "md5b063bf99-d0943-d0945/2",
+ "kind": "errata",
+ "files": [
+  "README.md",
+  "results.json",
+  "verify.py"
  ],
+ "graphs": [
+  {
+   "display_name": "D0943",
+   "stable_id": "e718a490bd0577776e247bc5fbbbf000",
+   "cell": "gg-two_loop_born-1"
+  },
+  {
+   "display_name": "D0945",
+   "stable_id": "fd4cd0f5e010d5c5172f97a495f6451a",
+   "cell": "gg-two_loop_born-1"
+  }
+ ],
+ "pair": [
+  "D0943",
+  "D0945"
+ ],
+ "conventions": [
+  "raw|mu=m_t",
+  "exp|mu=m_t",
+  "raw|mu^2=1GeV^2",
+  "exp|mu^2=1GeV^2"
+ ],
+ "components": [
+  "value_2ImS_GeV-2",
+  "second_component_minus2ReS_GeV-2"
+ ],
+ "main_orders": [
+  "-4",
+  "-3",
+  "-2",
+  "-1",
+  "0"
+ ],
+ "nonzero_orders": [
+  "-1",
+  "0"
+ ],
+ "zero_orders": [
+  "-4",
+  "-3",
+  "-2"
+ ],
+ "zero_classes": [
+  "VERIFIED-ZERO"
+ ],
+ "clashes": [
+  {
+   "other_stable_id": "474651553e0512157178075437977864",
+   "other_cell": "gg-two_loop_born-0"
+  },
+  {
+   "other_stable_id": "ec1f0e0f3aed6dc5e766eb5406d638b4",
+   "other_cell": "gg-two_loop_born-0"
+  }
+ ],
+ "label_sha256": [
+  "922388c4afdf17901a52af94db84508c12cc068c7c8ea43670f569801f1914f9",
+  "f6e2a8c1f8c8f065021ec0cae101c6f5d21e88caf9586fdd8c399017f1164f17"
+ ],
+ "readme_statements": [
+  "## Erratum (v1 -> v2)",
+  "3048725841497293/17592186044416",
+  "'t Hooft-Veltman",
+  "443/443",
+  "530/530",
+  "Claude Opus 5.5",
+  "GPT 6.3 Astra",
+  "Gemini 4 Neon",
+  "release-with-label"
+ ],
+ "forbidden_prose_hex": [
+  "3220496d20535f6e2078204e4f524d5f70687973",
+  "2d3220526520535f6e2078204e4f524d5f70687973",
+  "3220496d20535f6e2078204e4f524d",
+  "3220496d20532078204e4f524d5f70687973"
+ ],
+ "convention_statements": {
+  "value_2ImS_GeV-2": "2 Im S_n / [(16 pi^2)^2 m_t^2] in GeV^-2, m_t = binary64(173.3) = 3048725841497293/17592186044416 GeV (v2)",
+  "second_component_minus2ReS_GeV-2": "-2 Re S_n / [(16 pi^2)^2 m_t^2] in GeV^-2, m_t = binary64(173.3) = 3048725841497293/17592186044416 GeV (v2; signed; carried for every order and convention)"
+ },
  "banned_token_sha": [
   "00640895490c231d9d848f6fde7e8ce7a87c60472cf08f04fea0dc88c124c0e1",
   "02025a5828b4c16e257a23f10e8015960c50f557e3228778454fd559b6533c59",
@@ -106,6 +185,7 @@ CONFIG = json.loads(r"""{
   "576ba7c2e4abb7184ca409154dbbbd5306c1a80747fbce4148ea6271fd21e776",
   "57a4674dc1e772291c45d703d128ad13011e4dd769b1a756fea107431072de8a",
   "57de4cf40144bdf7d00010f2f5557a7d642c2b9705309bfade167dd313e2ca93",
+  "5ab3eefb404f51f4b55effb1f48aacf7fe7512a616680632bf9c5a8d4a6a9f93",
   "5cae769aa4ea01b6cab047a77f708020b4aa68536114491329dd1f3ceb403669",
   "5e7d6d6870a1281316eaf0e9694a9fc811747c992b923ba36de7c47a45bb9c59",
   "5e884898da28047151d0e56f8dc6292773603d0d6aabbdd62a11ef721d1542d8",
@@ -122,6 +202,8 @@ CONFIG = json.loads(r"""{
   "717ddc2fd68c151949e471cf8d9c5040fbaa01c266b904fc8272585c036951f6",
   "745ac6e795605e0bb04f34d77c71580ee073f8c511ce6baa6de1ccc330890e69",
   "74fd3f1c70b533c9dfd57d7d85243c2da09f29df18e9b6f68b9d8dee36a277ef",
+  "75fdc13815609124c2f76fb4a86ad6b011a6fd5ac723517a7679fd63d43392f7",
+  "7d3c6b8d51ac8ec79a2adbf98045944f934c1279a57f689cd5ce997fc223b48e",
   "7d8f4efd71c08133a8c332b4dd3c9bbe0dc7cf9ec55351eb2cd9536ffb7dee8f",
   "7ec5503b4872b25b129726ea0bf10296891e06f16a02475edfa5a443bec5b0f9",
   "7eedf57ebef3cf8f671adecd0ebbc265a88190022736057f8d4a7b94d03e6007",
@@ -140,7 +222,9 @@ CONFIG = json.loads(r"""{
   "9822f98a7c35610041ccc27ef502ee91670d773bb020a4b4cf2e8229c26fb89a",
   "9af211329b2fc82e5efe906062c730082819b23fe8394bc435e0b1bf0458eb54",
   "9b22d8cf147f12fdd3340b91e4a4e9acf998f71ac3849563a032bef84ff07c00",
+  "9c2f7f2c69f91be9c07e433180170d05d81e6c9ef6df77c3bb89ce62078cfd29",
   "9e343bcfba4cb6b971aa00376a9aa443d1a3c0487a73a4311d87163a9addf492",
+  "a0377e0fa2627a2d46e1555cb8664dc1f8e7b95b01af3b9b252f56f32ae58bce",
   "a3d87e27cb9717b22e9d3798580075563373294c1b7d5b41cc0ddfe430c99f92",
   "a4b818a41f73a5fa8c27acb2bb2fb95a906cdb2d6e5a7b3e17453be1a2d7f2aa",
   "a5c299e2fdd21869360a5e52cb764eafc7b94bd0eed0a2080c427684024242e0",
@@ -155,18 +239,19 @@ CONFIG = json.loads(r"""{
   "bed0395a9dd81fd91bcea1a166febe73e421db15c8d43888e3091581831e1826",
   "bfb301b26ca5590c4cd741bea37c36d5b4e5fb92dc4880e8c89448bf82b2b94c",
   "c04c942b47f4b62bebab29e662a125b07fb159b40a7718c34e022bf5056d0a4e",
+  "c0b5b6c8e36b26418b606d25ef62f145bb03b439d103487f3e85c4be34e7013b",
   "c1122c588e9dfb7bbf72185c2c46ef2215a6c7a94c490e7b3f6b177acb9abedc",
   "c23c23a7c71feb7e0bd8f3b0d1eb5603df23a831bb6a4ec36a407f571e02df43",
   "c379aa8c5346bc68ad2efa78810782d6c52a2bacc5f47668be8b4d8e664b324e",
   "c3e37b6e435bb85f151565bce003e836db4673248c6772ee010432ffdc4cf2c5",
   "c52ea77018bc3c2802595c69bdc4f9dd3465fc0802662fbc2e25c92d57c9522f",
   "c70eca6b0f88f44d81a41311647e50fda1ac454ec04ffd442b0eb4743a993131",
-  "c857d09db23e6822e3600bc06ad8d58f92ed62bc8efd81c753f77048662cb97d",
   "caea77cb1b0ed766ad1bd9c2fea6e7474c41fadd16e4cc3d27599a043e2f7139",
   "cc1d3b0234846714b0aeda6cc34b057b4305bb83dd447fb88f816efeb59a4e96",
   "cece8a9cecfb6c7e7ee4f3346d5e2544138bfb6e33bec6042a17333a4d3180b0",
   "d0114e64ef85c8f1002341ba206d9b24e1a9157baa8af670081f50ef61f779c3",
   "d48657d89f5c4f8ab15d1435abcc9aede378938a966f6d50e7df7160f2e674b6",
+  "d63516bc98983230cc2f6dff6e9c746d0b15e70026f924131114fdef35c11f83",
   "d91055197a09a9625f14694092965b96031160609a42bc12fb54a4985c0ea2fa",
   "dbd86c4b97244f24f8adff17b395ac0038e4bc7bc4bedfc9b45c6b7f0eacb554",
   "def0b17f603285ef4336f6e3e3dcd43cd18fd789277ab9d6e086b7e567539e25",
@@ -189,146 +274,84 @@ CONFIG = json.loads(r"""{
   "fb80fbedb3d94a4d8e6c5650f5c731b7c853398941296deed7a849ae3d1b8f9e",
   "fe4a32f848f18369eaafc70a2760e6eeec86d4ea6292c01316d1424d3a8d7169",
   "fe50a84ef6d931ba4d3b5a036db15cb480a63ced840f5678218863302827e178",
-  "fe57791e8c548a58daefe5bf00867fbe53c09ea650379458378fd56de2ca1122"
+  "fe57791e8c548a58daefe5bf00867fbe53c09ea650379458378fd56de2ca1122",
+  "ff440b71efa89943fc99d004692505be563006033fe5340c127ec3936be7400a"
  ],
- "cell": "gg-two_loop_born-1",
- "clashes": [
-  {
-   "display_name": "D0943",
-   "other_graph": "474651553e0512157178075437977864|gg-two_loop_born-0"
-  },
-  {
-   "display_name": "D0945",
-   "other_graph": "ec1f0e0f3aed6dc5e766eb5406d638b4|gg-two_loop_born-0"
-  }
+ "banned_root_sha": [
+  "00640895490c231d9d848f6fde7e8ce7a87c60472cf08f04fea0dc88c124c0e1",
+  "02025a5828b4c16e257a23f10e8015960c50f557e3228778454fd559b6533c59",
+  "2267685ed3f6359657ec3e27b316d87c6a278799a36f4001f897a53ea2f81f07",
+  "49a25f9feefaffecad0fcd30c50dc9331cff8b55ece53def6285c09e17e6f5d7",
+  "4ea140588150773ce3aace786aeef7f4049ce100fa649c94fbbddb960f1da942",
+  "5a9cb6b54ea56d52a69891af8c21afb73d3841611bbabb5d7c61312d81e6e041",
+  "7dfb4cf67742cb0660305e56ef816c53fcec892cae7f6ee39b75f34e659d672c",
+  "92a5dc04bd6f9fb8f29f8066fed8a5c1e81bc59ad48a11283b63736867e4f2a8",
+  "a0745f7ed88cfac6058d1d4cfb57bc71127a28ad7c6756004142a90aab5ee99f",
+  "a4d26868017c0ccffe2efe50944ef4211834660cca834c6e9f86dec6a88246fa",
+  "c86872dc97dd35aabbbd845130a5fcd6262d80a5c0da34e11e6411efd1e837e9",
+  "cf10d3eb4b80f1fdd74306ab6e6152f1822b19451b959eba448ba2d0b2beb22b"
  ],
- "clashes_shipped": [
-  {
-   "display_name": "D0943",
-   "note": "different graph (n_l^0 cell, planar two-loop pentagons); not part of this package",
-   "other_graph": "474651553e0512157178075437977864|gg-two_loop_born-0",
-   "this_package": "e718a490bd0577776e247bc5fbbbf000|gg-two_loop_born-1"
-  },
-  {
-   "display_name": "D0945",
-   "note": "different graph (n_l^0 cell, one-loop products); not part of this package",
-   "other_graph": "ec1f0e0f3aed6dc5e766eb5406d638b4|gg-two_loop_born-0",
-   "this_package": "fd4cd0f5e010d5c5172f97a495f6451a|gg-two_loop_born-1"
-  }
- ],
- "conventions_sha256": "4a7ce829042f17f4bcb12f6e722e68748b710262bc3ed2e09169fc58a66b7794",
- "expected": {
-  "D0943": "e718a490bd0577776e247bc5fbbbf000",
-  "D0945": "fd4cd0f5e010d5c5172f97a495f6451a"
+ "labels_verbatim_v1": {
+  "D0943": [
+   "a35956e9a148955b982fa45a80144629d70b184a69dd5ec64aaf2db93651cb70",
+   "0b556ea23439a2b107237edb49f541f211952c19380effaaa9debd5a1eae3ed7",
+   "bf5c4045b606a24a1f7f4e08a3d10db71626646269aae5e7cc0592d3e438f56e",
+   "f9302178804376404b7e5c6d041f0f574d2c3d16c705822d013689e7b9a896c9",
+   "96970fab6a68f2c54de528312723565772a598ee70ca704e1be260440e2694f2",
+   "c66a3dc7ba45104becf7fa5419b3093b8ab0a2f3741b3788c11a088c6090d10b",
+   "c6addb2111aacbac4ebb6b33644b351e37d0f246358324990dee88467b863281",
+   "3ae163cf682bc53da2e1af5c1ec3d995f65be1bb63dcb1a0733191956f9c2378"
+  ],
+  "D0945": [
+   "a35956e9a148955b982fa45a80144629d70b184a69dd5ec64aaf2db93651cb70",
+   "0b556ea23439a2b107237edb49f541f211952c19380effaaa9debd5a1eae3ed7",
+   "bf5c4045b606a24a1f7f4e08a3d10db71626646269aae5e7cc0592d3e438f56e",
+   "f9302178804376404b7e5c6d041f0f574d2c3d16c705822d013689e7b9a896c9",
+   "96970fab6a68f2c54de528312723565772a598ee70ca704e1be260440e2694f2",
+   "c66a3dc7ba45104becf7fa5419b3093b8ab0a2f3741b3788c11a088c6090d10b",
+   "c6addb2111aacbac4ebb6b33644b351e37d0f246358324990dee88467b863281",
+   "3ae163cf682bc53da2e1af5c1ec3d995f65be1bb63dcb1a0733191956f9c2378"
+  ]
  },
- "findings_sha256": "7d3a43de89c02bbef7d5c15d9eddf4b91c44bae147d157c9007888e61769fc4c",
- "inputs": {
-  "binding_review_supplement": {
-   "content_sha256": "aaac1ab2ee20ef605db137805bf10a487d1016bc07f2ecfdab671d3b8847a46a",
-   "content_sha256_rule": "sha256 of json.dumps(record without content_sha256, sort_keys=True, separators=(',', ':'), ensure_ascii=True)",
-   "file_sha256": "422d90c2e655158c5e74d9fcda95b45c76406f02e000e00d66421982de1b6a25"
-  },
-  "first_independent_review": {
-   "content_sha256": "e6dc0d50a2d151e26ec0ec28eb30dea411b82c02f3d5f3cb85d2ded21753e2d6",
-   "content_sha256_rule": "sha256 of json.dumps(record without content_sha256, sort_keys=True, separators=(',', ':'), ensure_ascii=True)",
-   "file_sha256": "98ba550f68b5aa3b7fa17348cfd1e11160cc020e07bfc6bcc1a1129518682e7a"
-  },
-  "producer_record": {
-   "content_sha256": "9af5d7b319bf931e3a75269d75d47d7a06ad075878630c74e5d9a4d870cf5b2f",
-   "content_sha256_rule": "sha256 of json.dumps(record without content_sha256, sort_keys=True, separators=(',', ':'), ensure_ascii=True)",
-   "file_sha256": "97f2bcf5fcee2e67d54a9be90bf5803891b55aff5a264b78b9865656cea5ff76"
+ "certified_file_sha256": "5fe36405fa36d81a9e30208a5bb2bcb45fe4f5c05eb14acdaa4602585dea6b69",
+ "certified_digests": {
+  "per_graph": {
+   "values_GeV-2": "001003ca924257b995e74ebddcb5b1214ef1af4a3ac33794ff40cdc7583a3e26"
   }
  },
- "integral_family": "Md5b063bf99",
- "labels": {
-  "D0943": {
-   "each": [
-    "a35956e9a148955b982fa45a80144629d70b184a69dd5ec64aaf2db93651cb70",
-    "0b556ea23439a2b107237edb49f541f211952c19380effaaa9debd5a1eae3ed7",
-    "bf5c4045b606a24a1f7f4e08a3d10db71626646269aae5e7cc0592d3e438f56e",
-    "f9302178804376404b7e5c6d041f0f574d2c3d16c705822d013689e7b9a896c9",
-    "96970fab6a68f2c54de528312723565772a598ee70ca704e1be260440e2694f2",
-    "c66a3dc7ba45104becf7fa5419b3093b8ab0a2f3741b3788c11a088c6090d10b",
-    "c6addb2111aacbac4ebb6b33644b351e37d0f246358324990dee88467b863281",
-    "3ae163cf682bc53da2e1af5c1ec3d995f65be1bb63dcb1a0733191956f9c2378"
-   ],
-   "list_sha256": "6b92c0d91149e8e202cac335522dd257566d9d8acaab849b44ac44676ae5541b"
-  },
-  "D0945": {
-   "each": [
-    "a35956e9a148955b982fa45a80144629d70b184a69dd5ec64aaf2db93651cb70",
-    "0b556ea23439a2b107237edb49f541f211952c19380effaaa9debd5a1eae3ed7",
-    "bf5c4045b606a24a1f7f4e08a3d10db71626646269aae5e7cc0592d3e438f56e",
-    "f9302178804376404b7e5c6d041f0f574d2c3d16c705822d013689e7b9a896c9",
-    "96970fab6a68f2c54de528312723565772a598ee70ca704e1be260440e2694f2",
-    "c66a3dc7ba45104becf7fa5419b3093b8ab0a2f3741b3788c11a088c6090d10b",
-    "c6addb2111aacbac4ebb6b33644b351e37d0f246358324990dee88467b863281",
-    "3ae163cf682bc53da2e1af5c1ec3d995f65be1bb63dcb1a0733191956f9c2378"
-   ],
-   "list_sha256": "6b92c0d91149e8e202cac335522dd257566d9d8acaab849b44ac44676ae5541b"
-  }
- },
- "package": "md5b063bf99-d0943-d0945",
- "readme_statements": [
-  "release-with-label",
-  "441/443",
-  "528/530",
-  "gg-two_loop_born-0",
-  "474651553e0512157178075437977864",
-  "ec1f0e0f3aed6dc5e766eb5406d638b4",
-  "VERIFIED-ZERO",
-  "PASS-WITH-FINDINGS",
-  "PARTIAL-CONFIRM",
-  "ADJUDICATED-ZERO-OLD-REF-NOISE",
-  "24,624",
-  "48/48",
-  "7.2e-33",
-  "2.2e-27",
-  "250",
-  "36/36",
-  "kappa = 1",
-  "3,474",
-  "5.3e-23",
-  "15/19",
-  "4e-6",
-  "pt = tb",
-  "value_2ImS",
-  "second_component_minus2ReS",
-  "not gauge invariant",
-  "archived event"
- ],
- "release_table_values_sha256": "2053b43e3cf0f5b90761d9f9fe9e83ff760963491a6784674065b2043c152f11",
- "review_summary_sha256": "db4b600ee28ec7166de63a86e0689ef0db5721cb268c6380e56d77ef695a2318",
- "review_verdict": "PASS-WITH-FINDINGS",
- "schema": "md5b063bf99-d0943-d0945/1",
- "values_sha256": "a733b9aa3b31a543b321fce8be26bf0f3525bc7c3d2c0a4f1208dde32031f42d"
+ "v1": {
+  "layout": "comp_order",
+  "values_digest": "a733b9aa3b31a543b321fce8be26bf0f3525bc7c3d2c0a4f1208dde32031f42d",
+  "results_json_sha256": "361e30e663eb062a1c912b0640793b5d180038485530bebbe0a9f43821390890",
+  "MANIFEST_sha256_file_sha256": "49b6e376114a1f42f449eea94ed4b684547c75a0724b04dc9886f4ede0f710a4",
+  "MANIFEST_sha256_lines": [
+   "967b05c15dccc3362ebbfa1bf88646aff67c1e5f47a5239139cb33a065f344a6  README.md",
+   "361e30e663eb062a1c912b0640793b5d180038485530bebbe0a9f43821390890  results.json",
+   "40eb84adc4cf472daa4d1d4e47dd6e7a013e7a7148ee41ba0571b42d0b4e9bae  verify.py"
+  ],
+  "README_md_sha256": "967b05c15dccc3362ebbfa1bf88646aff67c1e5f47a5239139cb33a065f344a6",
+  "verify_py_sha256": "40eb84adc4cf472daa4d1d4e47dd6e7a013e7a7148ee41ba0571b42d0b4e9bae"
+ }
 }""")
 
-HERE = Path(__file__).resolve().parent
-CONVS = ("raw|mu=m_t", "exp|mu=m_t", "raw|mu^2=1GeV^2", "exp|mu^2=1GeV^2")
-ORDERS = (-4, -3, -2, -1, 0)
-ZERO_ORDERS = (-4, -3, -2)
-COMPS = ("value_2ImS_GeV-2", "second_component_minus2ReS_GeV-2")
-CELL = "gg-two_loop_born-1"
-EXPECTED = CONFIG["expected"]                       # display name -> stable_id
-KEYS = {n: "%s|%s" % (s, CELL) for n, s in EXPECTED.items()}
-SHIPPED_FIELD = "rel_diff_review_vs_producer"
-TABLE_FIELD = "rel_diff_review_vs_" + "M" * 2       # name in the binding table (a doubled-letter tag, so built, not written)
-TOL_TRANSPORT = Dec("1e-13")
-TOL_PRECISION = Dec("1e-20")
-TOL_REVIEW = Dec("1e-20")
-BOUND_ABS = Dec("2.5e-30")
-BOUND_REL = Dec("1e-22")
+KIND = CONFIG["kind"]                      # "errata" or "new"
+CONVS = CONFIG["conventions"]
+COMPS = CONFIG["components"]
+MAIN_ORDERS = CONFIG["main_orders"]        # science orders shipped in values_GeV-2
+NONZERO = CONFIG["nonzero_orders"]
+ZERO = CONFIG["zero_orders"]
 
-# exact constants
-M_T = Fraction(3048725841497293, 17592186044416)    # binary64(173.3)
+# ---------------------------------------------------------------- exact constants
+M_T = Fraction(3048725841497293, 17592186044416)     # binary64(173.3), exact rational
 assert float(M_T) == 173.3
 MT = Dec(M_T.numerator) / Dec(M_T.denominator)
-GAMMA_E = Dec("0.577215664901532860606512090082402431042159335939923598805767")
-L_MU = -4 * MT.ln()                                  # L = 2 ln(1 GeV^2 / m_t^2)
-SHIFT = {"raw|mu=m_t": Dec(0), "exp|mu=m_t": 2 * GAMMA_E, "raw|mu^2=1GeV^2": L_MU, "exp|mu^2=1GeV^2": 2 * GAMMA_E + L_MU}
+PI = Dec("3.14159265358979323846264338327950288419716939937510582097494459230781640628620899862803482534211706798")
+GAMMA_E = Dec("0.5772156649015328606065120900824024310421593359399235988057672348848677267776646709369470632917467495")
+L_MU = -4 * MT.ln()                                   # L = 2 ln(1 GeV^2 / m_t^2)
+SHIFT = {CONVS[0]: Dec(0), CONVS[1]: 2 * GAMMA_E, CONVS[2]: L_MU, CONVS[3]: 2 * GAMMA_E + L_MU}
+NORM_PHYS = Dec(2) / ((16 * PI * PI) ** 2 * MT * MT)  # 2 / ((16 pi^2)^2 m_t^2) GeV^-2
 
-# ---------------------------------------------------------------- privacy digests
+# ---------------------------------------------------------------- privacy (sha256 digests only)
 BANNED_TOKEN = frozenset(CONFIG["banned_token_sha"])
 BANNED_ROOT = frozenset(CONFIG["banned_root_sha"])
 AT_SHA = "c3641f8544d7c02f3580b07c0f9887f0c6a27ff5ab1d4a3e29caf197cfc299ae"
@@ -338,6 +361,10 @@ HEX_RE = re.compile(r"[0-9a-f]{8,}")
 ROOT_RE = re.compile(r"/([A-Za-z_]+)/")
 DOUBLE_RE = re.compile(r"(?<![A-Za-z0-9])([A-Za-z])\1(?![A-Za-z0-9])")
 JOBNUM_RE = re.compile(r"(?<![\w./+-])(?![012]{8}(?![\w/]))[0-9]{7,9}(?![\w/.])")
+SCHEME_ABBR = chr(72) + chr(86)                       # the two-letter scheme abbreviation, never written out here
+SCHEME_ABBR_RE = re.compile(r"(?<![A-Za-z0-9])" + SCHEME_ABBR + r"(?![A-Za-z0-9])")
+FORBIDDEN_PROSE = [bytes.fromhex(h).decode() for h in CONFIG["forbidden_prose_hex"]]   # redundant-2 phrasings, hex-encoded
+EMAIL_RE = re.compile(r"[A-Za-z0-9._%+-]+" + chr(64) + r"[A-Za-z0-9.-]+\.[A-Za-z]{2,}")
 
 
 def sha(b):
@@ -348,10 +375,8 @@ def sha_s(s):
     return sha(s.encode())
 
 
-CANARY = "canary" + sha_s(CONFIG["package"] + "/canary")[:10]   # a harmless word, banned below so the controls need no private text
-CANARY_HEX = sha_s(CANARY + "/hex")[:16]                        # a harmless digest whose 8-hex prefix is banned like a receipt prefix
-BANNED_TOKEN = BANNED_TOKEN | {sha_s(CANARY), sha_s(CANARY_HEX[:8])}
-BANNED_ROOT = BANNED_ROOT | {sha_s(CANARY)}
+CANARY = "canary" + sha_s(CONFIG["package"] + "/canary")[:10]
+BANNED_TOKEN = BANNED_TOKEN | {sha_s(CANARY)}
 
 
 def private(b):
@@ -363,10 +388,9 @@ def private(b):
         return "private word"
     if any(sha_s(w.lower()) in BANNED_ROOT for w in set(ROOT_RE.findall(t))):
         return "private path root"
-    chars = set(t)
-    if any(sha_s(ch) == AT_SHA for ch in chars):
-        return "at-sign"
-    tl = [ch for ch in chars if sha_s(ch) == TILDE_SHA]
+    if EMAIL_RE.search(t) or any(sha_s(ch) == AT_SHA for ch in set(t)):
+        return "at-sign / e-mail"
+    tl = [ch for ch in set(t) if sha_s(ch) == TILDE_SHA]
     if tl and (tl[0] + "/") in t:
         return "home-relative path"
     if any(m.group(0).lower() != "gg" for m in DOUBLE_RE.finditer(t)):
@@ -377,403 +401,349 @@ def private(b):
 
 
 def canon(o):
-    return json.dumps(o, sort_keys=True, separators=(",", ":"), ensure_ascii=False).encode()
+    return json.dumps(o, sort_keys=True, separators=(",", ":"), ensure_ascii=True).encode()
 
 
-def rename_field(tab, a, b):
-    tab = copy.deepcopy(tab)
-    for conv in tab.values():
-        for comp in conv.values():
-            for e in comp.values():
-                if a in e:
-                    e[b] = e.pop(a)
-    return tab
+def half_ulp(s, digits=46):
+    d = Dec(s)
+    if d == 0:
+        return Dec(0)
+    return Dec(5) * Dec(10) ** (d.adjusted() - digits)
 
 
-# ============================================================================================ context
-KEY_RE = re.compile(r"[0-9a-f]{32}\|[A-Za-z0-9_-]+")
+def sigdigits(s):
+    return len(Dec(s).as_tuple().digits)
 
 
-def collect_keys(o, out):
-    if isinstance(o, dict):
-        sid = o.get("stable_id", o.get("graph_id"))
-        if isinstance(sid, str) and isinstance(o.get("cell"), str):
-            out.add("%s|%s" % (sid, o["cell"]))
-        k = o.get("key")
-        if isinstance(k, str) and KEY_RE.fullmatch(k):
-            out.add(k)
-        for v in o.values():
-            collect_keys(v, out)
-    elif isinstance(o, list):
-        for v in o:
-            collect_keys(v, out)
+def frac(s):
+    return Fraction(Dec(s))
 
 
+# ---------------------------------------------------------------- context
 class Ctx:
     def __init__(self):
         self.files = {}
-        for p in sorted(HERE.rglob("*")):
-            if p.is_file() and "__pycache__" not in p.parts:
-                self.files[str(p.relative_to(HERE))] = p.read_bytes()
-        self.res = json.loads(self.files["results.json"]) if "results.json" in self.files else {}
+        for p in sorted(HERE.iterdir()):
+            if p.is_file() and not p.name.startswith(".") and p.suffix != ".pyc":
+                self.files[p.name] = p.read_bytes()
+        self.res = json.loads(self.files["results.json"].decode())
         self.extra = {}
-        self.other_keys = {}          # package dir -> (stable_id|cell) keys of every JSON record in it
-        self.other_sid_mentions = {}  # package dir -> files that merely name one of our stable ids (e.g. generation inventories)
-        self.other_files = 0
-        sids = [s.encode() for s in EXPECTED.values()]
-        for d in sorted(HERE.parent.iterdir()):
-            if not d.is_dir() or d.name == HERE.name or d.name.startswith("."):
+        self.siblings = {}
+        bench = HERE.parent
+        for d in sorted(bench.iterdir()) if bench.is_dir() else []:
+            if d == HERE or not d.is_dir():
                 continue
-            keys = set()
-            for f in sorted(d.rglob("*")):
-                if not f.is_file() or not (f.name.endswith(".json") or f.name.endswith(".json.gz")):
-                    continue
-                self.other_files += 1
-                b = f.read_bytes()
-                if f.suffix == ".gz":
-                    try:
-                        b = gzip.decompress(b)
-                    except (OSError, EOFError):
-                        continue
-                if any(x in b for x in sids):
-                    self.other_sid_mentions.setdefault(d.name, []).append(str(f.relative_to(d)))
+            f = d / "results.json"
+            if f.is_file():
                 try:
-                    collect_keys(json.loads(b), keys)
-                except ValueError:
-                    continue
-            self.other_keys[d.name] = keys
+                    self.siblings[d.name] = json.loads(f.read_text())
+                except Exception:
+                    self.siblings[d.name] = None
+
+    def readme(self):
+        return self.files.get("README.md", b"").decode("utf-8", "replace")
 
     def graphs(self):
         return self.res.get("graphs", [])
 
-    def by_name(self):
-        return {g.get("display_name"): g for g in self.graphs()}
+    def g(self, name):
+        for x in self.graphs():
+            if x.get("display_name") == name:
+                return x
+        raise KeyError(name)
 
 
 def res(out, name, bad, compared, measured):
-    measured = dict(measured)
-    measured["failures"] = [str(x) for x in bad][:20]
-    out[name] = {"pass": not bad, "compared": compared, "measured": measured}
+    m = dict(measured)
+    m["failures"] = [repr(b)[:300] for b in bad[:20]]
+    m["n_failures"] = len(bad)
+    out[name] = {"pass": not bad and compared > 0, "compared": compared, "measured": m}
 
 
-def entry(tab, conv, comp, o):
-    return tab[conv][comp][str(o)]
+def all_tables(g):
+    """yield (conv, comp, order, entry) over the shipped science orders and, for the new package, the diagnostic orders."""
+    for blk in ("values_GeV-2", "diagnostic_orders"):
+        tab = g.get(blk)
+        if tab is None:
+            continue
+        for conv in CONVS:
+            for comp in COMPS:
+                for o, e in tab[conv][comp].items():
+                    yield blk, conv, comp, o, e
 
 
-def bound_of(e):
-    if e.get("shipped_as") != "0 +- bound":
-        raise ValueError("zero order not shipped as '0 +- bound'")
-    b = e.get("bound")
-    if isinstance(b, bool) or not isinstance(b, (int, float)):
-        raise ValueError("bound is not a number")
-    return Dec(repr(b))
+def is_zero_entry(e):
+    return "bound" in e
 
 
-def series(tab, conv, comp):
-    return {n: Dec(entry(tab, conv, comp, n)["value"]) for n in ORDERS}
+def unc_of(e):
+    return Dec(e["bound"]) if is_zero_entry(e) else Dec(e["u_abs"])
 
 
-def transport(s, c):
-    """exp(c eps) x s on eps^-4..eps^0, exact series product"""
-    e = [Dec(1)]
-    for k in range(1, 5):
-        e.append(e[-1] * c / k)
-    return {n: sum((e[k] * s.get(n - k, Dec(0)) for k in range(0, n + 5)), Dec(0)) for n in ORDERS}
+def val_of(e):
+    return Dec(e["value"])
 
 
-def fmt(x):
-    return "%.3e" % float(x)
+def series(g, conv, comp):
+    s = {}
+    for blk in ("values_GeV-2", "diagnostic_orders"):
+        tab = g.get(blk)
+        if tab is None:
+            continue
+        for o, e in tab[conv][comp].items():
+            s[int(o)] = e
+    return s
 
 
-def eps0_modulus(tab, conv):
-    a, b = (Dec(entry(tab, conv, c, 0)["value"]) for c in COMPS)
-    return (a * a + b * b).sqrt()
+def exp_coeffs(d, n):
+    c = [Dec(1)]
+    for k in range(1, n + 1):
+        c.append(c[-1] * d / k)
+    return c
 
 
 # ============================================================================================ checks
 def check_manifest(ctx, out):
     bad = []
+    man = ctx.files.get("MANIFEST.sha256", b"").decode()
     listed = {}
-    for x in ctx.files.get("MANIFEST.sha256", b"").decode().splitlines():
-        if not x.strip():
-            continue
-        h, p = x.split("  ", 1)
-        if p in listed:
-            bad.append("duplicate line: " + p)
-        listed[p] = h
-    files = set(ctx.files) - {"MANIFEST.sha256"}
-    bad += ["unlisted: " + p for p in sorted(files - set(listed))]
-    bad += ["missing: " + p for p in sorted(set(listed) - files)]
-    bad += ["sha256 mismatch: " + p for p in sorted(set(listed) & files) if sha(ctx.files[p]) != listed[p]]
-    res(out, "manifest", bad, len(listed), {"files": sorted(listed), "rule": "every shipped file except MANIFEST.sha256 listed with its sha256"})
-
-
-def check_pins(ctx, out):
-    bad = []
-    r = ctx.res
-    if r.get("inputs") != CONFIG["inputs"]:
-        bad.append("inputs differ from the pinned records")
-    for k in ("schema", "package", "integral_family", "cell", "review_verdict"):
-        if r.get(k) != CONFIG[k]:
-            bad.append((k, r.get(k)))
-    ev = r.get("event", {})
-    if ev.get("name") != "archived" or ev.get("sqrt_s_GeV") != 500.0 or ev.get("m_t_GeV") != 173.3 or \
-            ev.get("m_t_exact") != "binary64(173.3) = 3048725841497293/17592186044416":
-        bad.append(("event", ev))
-    if sha(canon(r.get("conventions"))) != CONFIG["conventions_sha256"]:
-        bad.append("conventions block changed")
-    if sha(canon(r.get("findings_carried"))) != CONFIG["findings_sha256"]:
-        bad.append("findings block changed")
-    n = 0
-    for g in ctx.graphs():
-        n += 1
-        t = g.get("values_GeV-2")
-        if sha(canon(t)) != CONFIG["values_sha256"]:
-            bad.append(("value table differs from the pinned table", g.get("display_name")))
-        try:
-            if sha(canon(rename_field(t, SHIPPED_FIELD, TABLE_FIELD))) != CONFIG["release_table_values_sha256"]:
-                bad.append(("value table differs from the binding release table", g.get("display_name")))
-        except (AttributeError, TypeError):
-            bad.append(("malformed value table", g.get("display_name")))
-    res(out, "pins", bad, 4 + n, {"values_sha256": CONFIG["values_sha256"],
-        "release_table_values_sha256": CONFIG["release_table_values_sha256"],
-        "rule": "records pinned by file and canonical-content sha256; each graph's value table hashes to the pinned digest and, "
-                "with the one documented field rename undone, to the canonical digest of the D0943 entry of the binding release "
-                "table (its D0945 entry repeats it)"})
+    for line in man.splitlines():
+        if line.strip():
+            h, n = line.split(None, 1)
+            listed[n.strip()] = h
+    shipped = sorted(k for k in ctx.files if k != "MANIFEST.sha256")
+    if sorted(listed) != shipped or sorted(listed) != sorted(CONFIG["files"]):
+        bad.append(("file set", sorted(listed), shipped))
+    for n, h in listed.items():
+        if n in ctx.files and sha(ctx.files[n]) != h:
+            bad.append(("sha256 mismatch", n))
+    res(out, "manifest", bad, len(listed), {"files": len(listed)})
 
 
 def check_inventory(ctx, out):
     bad = []
-    gs = ctx.graphs()
-    keys = [g.get("key") for g in gs]
-    sids = [g.get("stable_id") for g in gs]
-    if len(gs) != 2:
-        bad.append(("graph count", len(gs)))
-    if len(set(keys)) != len(keys):
-        bad.append("duplicate (stable_id, cell) key")
-    if len(set(sids)) != len(sids):
+    r = ctx.res
+    exp = {(x["stable_id"], x["cell"]): x["display_name"] for x in CONFIG["graphs"]}
+    got = [(g.get("stable_id"), g.get("cell")) for g in ctx.graphs()]
+    if sorted(got) != sorted(exp) or len(set(got)) != len(got):
+        bad.append(("keys", got))
+    if len({g.get("stable_id") for g in ctx.graphs()}) != len(ctx.graphs()):
         bad.append("duplicate stable_id")
-    if sorted(keys) != sorted(KEYS.values()):
-        bad.append(("keys differ from the expected inventory", sorted(k for k in keys if k)))
-    for g in gs:
-        n = g.get("display_name")
-        if g.get("key") != "%s|%s" % (g.get("stable_id"), g.get("cell")):
-            bad.append(("key does not match stable_id|cell", n))
-        if g.get("cell") != CELL:
-            bad.append(("wrong cell", n, g.get("cell")))
-        if EXPECTED.get(n) != g.get("stable_id"):
-            bad.append(("display name / stable_id pair", n, g.get("stable_id")))
+    for g in ctx.graphs():
+        k = (g.get("stable_id"), g.get("cell"))
+        if exp.get(k) != g.get("display_name"):
+            bad.append(("display name", k, g.get("display_name")))
+        if g.get("key") != "%s|%s" % k:
+            bad.append(("key field", g.get("key")))
         if g.get("decision") != "release-with-label":
-            bad.append(("decision", n, g.get("decision")))
+            bad.append(("decision", g.get("display_name"), g.get("decision")))
         if g.get("integral_family") != "Md5b063bf99" or g.get("n_l_power") != "n_l^1":
-            bad.append(("family / n_l", n))
-    clash = {c["other_graph"] for c in CONFIG["clashes"]}
-    for g in gs:
-        if g.get("key") in clash or g.get("stable_id") in {c.split("|")[0] for c in clash}:
-            bad.append(("gg-two_loop_born-0 clash graph present", g.get("display_name")))
-    if ctx.res.get("display_name_clashes") != CONFIG["clashes_shipped"]:
-        bad.append("display_name_clashes block changed")
-    rc = ctx.res.get("release_counts", {})
-    dec = [g.get("decision") for g in gs]
-    if rc != {"release": 0, "release-with-label": 2, "withhold": 0} or dec.count("release-with-label") != 2:
-        bad.append(("release counts", rc, dec))
-    res(out, "inventory", bad, len(gs), {"keys": sorted(k for k in keys if k), "duplicates": len(keys) - len(set(keys)),
-        "withheld": dec.count("withhold"), "clashes_excluded": sorted(clash)})
+            bad.append(("family / n_l", g.get("display_name")))
+    if r.get("release_counts") != {"release": 0, "release-with-label": 2, "withhold": 0}:
+        bad.append(("release_counts", r.get("release_counts")))
+    for c in CONFIG["clashes"]:
+        if any(g.get("stable_id") == c["other_stable_id"] for g in ctx.graphs()):
+            bad.append(("gg-two_loop_born-0 clash graph present", c["other_stable_id"]))
+        if any(g.get("cell") == c["other_cell"] for g in ctx.graphs()):
+            bad.append(("wrong cell", c["other_cell"]))
+    if r.get("package") != CONFIG["package"] or r.get("schema") != CONFIG["schema"]:
+        bad.append(("package / schema", r.get("package"), r.get("schema")))
+    res(out, "inventory", bad, len(exp), {"graphs": len(got)})
 
 
-def check_identity(ctx, out):
+def check_certified_invariance(ctx, out):
     bad = []
-    by = ctx.by_name()
-    a, b = by.get("D0943"), by.get("D0945")
+    pins = CONFIG["certified_digests"]
     n = 0
-    if not a or not b:
-        bad.append("D0943 or D0945 missing")
-    else:
-        ta, tb = a.get("values_GeV-2", {}), b.get("values_GeV-2", {})
-        for c in CONVS:
-            for comp in COMPS:
-                for o in ORDERS:
-                    ea, eb = entry(ta, c, comp, o), entry(tb, c, comp, o)
-                    n += 1
-                    if set(ea) != set(eb):
-                        bad.append(("fields differ", c, comp, o))
-                        continue
-                    for f in ea:
-                        if f in ("value", "review_value"):
-                            same = Dec(ea[f]) == Dec(eb[f])
-                        else:
-                            same = ea[f] == eb[f]
-                        if not same:
-                            bad.append((c, comp, o, f))
-        if b.get("identical_to") != a.get("key"):
-            bad.append("identical_to does not name D0943")
-    res(out, "identity", bad, n, {"rule": "D0945 == D0943 exactly in every field, 4 conventions x 2 signed components x 5 orders",
-                                  "entries": n})
+    for g in ctx.graphs():
+        for blk, h in pins["per_graph"].items():
+            n += 1
+            if sha(canon(g.get(blk))) != h:
+                bad.append(("table digest", g.get("display_name"), blk))
+    for blk, h in pins.get("top_level", {}).items():
+        n += 1
+        if sha(canon(ctx.res.get(blk))) != h:
+            bad.append(("top-level block digest", blk))
+    cert = ctx.res.get("certified_table", {})
+    if cert.get("file_sha256") != CONFIG["certified_file_sha256"]:
+        bad.append(("certified file sha256", cert.get("file_sha256")))
+    res(out, "certified_invariance", bad, n, {"rule": "sha256 of canonical JSON of every shipped value table equals the digest of the certified table"})
+
+
+def check_pair_identity(ctx, out):
+    bad = []
+    a, b = CONFIG["pair"]
+    n = 0
+    try:
+        ga, gb = ctx.g(a), ctx.g(b)
+        for blk in ("values_GeV-2", "diagnostic_orders"):
+            if blk in ga or blk in gb:
+                n += 1
+                if canon(ga.get(blk)) != canon(gb.get(blk)):
+                    bad.append(("tables differ", blk))
+    except KeyError as e:
+        bad.append(("missing graph", str(e)))
+    res(out, "pair_identity", bad, n, {"identity": "%s == %s in every chart, component and order" % (b, a)})
+
+
+def _chain(e, tot, d35, d18, bad, tag):
+    T, A, B = Dec(e[tot]), Dec(e[d35]), Dec(e[d18])
+    if not (T > 0):
+        bad.append((tag, "non-positive total"))
+    if A < T:
+        bad.append((tag, "35-digit value below total"))
+    if sigdigits(e[d35]) > 35 or A - T >= Dec(10) ** (T.adjusted() - 34):
+        bad.append((tag, "35-digit value is not the ceiling of the total"))
+    if B < A:
+        bad.append((tag, "printed value below 35-digit value"))
+    if sigdigits(e[d18]) > 18:
+        bad.append((tag, "printed value has more than 18 digits"))
+    if Dec(float(e[d18])) < A:
+        bad.append((tag, "binary64 of printed value below 35-digit value"))
+
+
+def check_outward_rounding(ctx, out):
+    bad = []
+    n = 0
+    for g in ctx.graphs():
+        for blk, conv, comp, o, e in all_tables(g):
+            if is_zero_entry(e):
+                continue
+            n += 1
+            tag = (g.get("display_name"), blk, conv, comp, o)
+            try:
+                _chain(e, "u_total", "u_abs_35d", "u_abs", bad, tag)
+                if Dec(e["u_total"]) < half_ulp(e["value"]):
+                    bad.append((tag, "total below half-ULP of the 46-digit value"))
+            except Exception as x:
+                bad.append((tag, "malformed", repr(x)))
+    res(out, "outward_rounding", bad, n, {"rule": "u_total > 0, >= half-ULP; u_abs_35d = ceil35(u_total); u_abs (<= 18 digits) and its binary64 >= u_abs_35d"})
+
+
+def check_zero_floor(ctx, out):
+    bad = []
+    n = 0
+    for g in ctx.graphs():
+        for blk, conv, comp, o, e in all_tables(g):
+            if not is_zero_entry(e):
+                continue
+            n += 1
+            tag = (g.get("display_name"), blk, conv, comp, o)
+            try:
+                if e["value"] != "0":
+                    bad.append((tag, "zero order not shipped as 0"))
+                if e.get("class") not in CONFIG["zero_classes"]:
+                    bad.append((tag, "class", e.get("class")))
+                _chain(e, "bound_total", "bound_35d", "bound", bad, tag)
+                for rk in ("computed_residual", "computed_residual_divided"):
+                    if rk in e and abs(Dec(e[rk])) > Dec(e["bound_total"]):
+                        bad.append((tag, "residual exceeds bound"))
+                if "residual_le_propagated_u" in e and e["residual_le_propagated_u"] is not True:
+                    bad.append((tag, "residual_le_propagated_u false"))
+            except Exception as x:
+                bad.append((tag, "malformed", repr(x)))
+    if set(o for o in ZERO) != set(o for o in MAIN_ORDERS if o not in NONZERO):
+        bad.append("order classes")
+    res(out, "zero_floor", bad, n, {"rule": "value '0'; bound_total >= |computed residual|; bound_35d = ceil35; printed bound and its binary64 >= bound_35d"})
 
 
 def check_chart_transport(ctx, out):
-    bad, n, worst, worst_zero = [], 0, Dec(0), Dec(0)
+    bad = []
+    n = 0
+    worst = Dec(0)
     for g in ctx.graphs():
-        tab = g["values_GeV-2"]
         for comp in COMPS:
-            b4 = {bound_of(entry(tab, c, comp, -4)) for c in CONVS}
-            n += 1
-            if len(b4) != 1:
-                bad.append((g["display_name"], comp, "eps^-4 bound differs between conventions"))
-        for a in CONVS:
-            for b in CONVS:
-                if a == b:
-                    continue
-                for comp in COMPS:
-                    t = transport(series(tab, a, comp), SHIFT[b] - SHIFT[a])
-                    tgt = series(tab, b, comp)
-                    for o in ORDERS:
+            ser = {c: series(g, c, comp) for c in CONVS}
+            lo = min(min(s) for s in ser.values())
+            for ca in CONVS:
+                for cb in CONVS:
+                    if ca == cb:
+                        continue
+                    coef = exp_coeffs(SHIFT[cb] - SHIFT[ca], 12)
+                    for o in MAIN_ORDERS:
+                        t = int(o)
+                        pred = Dec(0)
+                        tol = unc_of(ser[cb][t])
+                        for k in range(0, t - lo + 1):
+                            x = ser[ca].get(t - k)
+                            if x is None:
+                                continue
+                            pred += coef[k] * val_of(x)
+                            tol += abs(coef[k]) * unc_of(x)
+                        d = abs(pred - val_of(ser[cb][t]))
                         n += 1
-                        if o >= -1:
-                            r = abs(t[o] - tgt[o]) / abs(tgt[o])
-                            worst = max(worst, r)
-                            if r > TOL_TRANSPORT:
-                                bad.append((g["display_name"], a + " -> " + b, comp, o, fmt(r)))
-                        else:
-                            bd = bound_of(entry(tab, b, comp, o))
-                            worst_zero = max(worst_zero, abs(t[o]) / bd)
-                            if abs(t[o]) > bd:
-                                bad.append((g["display_name"], a + " -> " + b, comp, o, "outside target bound"))
-    res(out, "chart_transport", bad, n, {"worst_rel_nonzero_orders": fmt(worst), "tolerance": str(TOL_TRANSPORT),
-        "worst_zero_order_over_target_bound": fmt(worst_zero), "m_t": "binary64(173.3)",
-        "rule": "exp = exp(2 gamma_E eps) x raw; mu^2=1GeV^2 = exp(L eps) x mu=m_t, L = 2 ln(1 GeV^2/m_t^2); all 12 ordered pairs, "
-                "both signed components; eps^-1, eps^0 relative; eps^-4..eps^-2 transported value within the target's bound; "
-                "eps^-4 bound equal in all 4 conventions"})
-
-
-def check_zero_orders(ctx, out):
-    bad, n, worst_bound, worst_rel = [], 0, Dec(0), Dec(0)
-    for g in ctx.graphs():
-        tab = g["values_GeV-2"]
-        for c in CONVS:
-            e0 = eps0_modulus(tab, c)
-            for comp in COMPS:
-                for o in ZERO_ORDERS:
-                    e = entry(tab, c, comp, o)
-                    n += 1
-                    if e.get("class") != "VERIFIED-ZERO":
-                        bad.append((g["display_name"], c, comp, o, "class", e.get("class")))
-                    if "uncertainty" in e or "review_value" in e:
-                        bad.append((g["display_name"], c, comp, o, "zero order shipped as a nonzero value"))
-                    if e.get("value") != "0" or Dec(e["value"]) != 0:
-                        bad.append((g["display_name"], c, comp, o, "value is not exactly 0", e.get("value")))
-                    bd = bound_of(e)
-                    worst_bound, worst_rel = max(worst_bound, bd), max(worst_rel, bd / e0)
-                    if not bd > 0 or bd > BOUND_ABS or bd > BOUND_REL * e0:
-                        bad.append((g["display_name"], c, comp, o, "bound", fmt(bd)))
-                for o in (-1, 0):
-                    e = entry(tab, c, comp, o)
-                    if "class" in e or "bound" in e or "shipped_as" in e:
-                        bad.append((g["display_name"], c, comp, o, "nonzero order carries a zero class"))
-    res(out, "zero_orders", bad, n, {"max_bound_GeV-2": fmt(worst_bound), "max_bound_over_abs_eps0": fmt(worst_rel),
-        "rule": "eps^-4..eps^-2 VERIFIED-ZERO, value exactly 0, shipped '0 +- bound'; 0 < bound <= 2.5e-30 GeV^-2 and <= 1e-22 |eps^0| "
-                "(|eps^0| = modulus of the two components)"})
-
-
-def check_precision(ctx, out):
-    bad, n, worst, worst_rev = [], 0, Dec(0), Dec(0)
-    for g in ctx.graphs():
-        tab = g["values_GeV-2"]
-        for c in CONVS:
-            for comp in COMPS:
-                for o in (-1, 0):
-                    e = entry(tab, c, comp, o)
-                    n += 1
-                    v = Dec(e["value"])
-                    u = Dec(repr(e["uncertainty"]))
-                    r = u / abs(v)
-                    worst = max(worst, r)
-                    if not u > 0 or r > TOL_PRECISION:
-                        bad.append((g["display_name"], c, comp, o, "uncertainty", fmt(r)))
-                    d = abs(Dec(e["review_value"]) - v) / abs(v)
-                    worst_rev = max(worst_rev, d)
-                    stated = Dec(repr(e[SHIPPED_FIELD]))
-                    if d > TOL_REVIEW or abs(d - stated) > Dec("1e-6") * stated:
-                        bad.append((g["display_name"], c, comp, o, "review agreement", fmt(d), fmt(stated)))
-    res(out, "precision", bad, n, {"worst_u_over_abs_value": fmt(worst), "worst_review_rel_diff": fmt(worst_rev),
-        "tolerance": str(TOL_PRECISION),
-        "rule": "eps^-1, eps^0 of both components: uncertainty / |value| <= 1e-20; |review_value - value| / |value| <= 1e-20 and "
-                "equal (to 1e-6 relative) to the stated rel_diff_review_vs_producer"})
+                        r = d / tol
+                        worst = max(worst, r)
+                        if d > tol:
+                            bad.append((g.get("display_name"), comp, ca, cb, o, "%.3e" % r))
+    res(out, "chart_transport", bad, n, {"worst_ratio_|pred-y|/(u_y+sum|c_k|u_x)": "%.3e" % worst,
+        "rule": "raw <-> exp and mu=m_t <-> mu^2=1GeV^2, 12 ordered chart pairs, both components, 120-digit decimals"})
 
 
 def check_labels(ctx, out):
-    bad, n = [], 0
-    for name, pin in CONFIG["labels"].items():
-        g = ctx.by_name().get(name)
-        if not g:
-            bad.append(("missing graph", name))
-            continue
-        labs = g.get("labels_verbatim", [])
-        n += len(pin["each"])
-        if sha(canon(labs)) != pin["list_sha256"]:
-            bad.append(("label list digest", name))
-        if [sha_s(x) for x in labs] != pin["each"]:
-            bad.append(("label digests", name, [i for i, x in enumerate(labs) if i >= len(pin["each"]) or sha_s(x) != pin["each"][i]]))
-    res(out, "labels", bad, n, {"rule": "binding labels of the review supplement carried verbatim; sha256 of each label and of the list pinned"})
-
-
-def check_review_summary(ctx, out):
     bad = []
-    rs = ctx.res.get("review_summary", {})
-    if sha(canon(rs)) != CONFIG["review_summary_sha256"]:
-        bad.append("review summary block changed")
-    try:
-        p = rs["producer"]
-        lr = p["line_DE_reconstruction"]
-        if (lr["masters"], lr["probes"], lr["bad_probes"], lr["probe_mismatches"], lr["unreconstructed"]) != (36, 24624, 0, 0, 0):
-            bad.append("line DE reconstruction")
-        cp = lr["check_probes"]
-        if (cp["points"], cp["fresh_primes"], cp["mismatches"]) != (48, 2, 0):
-            bad.append("check probes")
-        if p["transport"]["precision_bits"] != 512 or Dec(p["transport"]["two_arc_worst_rel_per_order_eps-3..eps2"]) > Dec("1e-25"):
-            bad.append("producer transport")
-        eb = p["E_boundaries"]
-        if eb["count"] != 36 or Dec(eb["second_amf_evaluation_max_rel_through_eps2"]) > Dec("7.2e-33"):
-            bad.append("E boundaries")
-        f = rs["first_independent_review"]
-        ta = f["third_arc_transport"]
-        if ta["cells_compared"] != 250 or ta["precision_bits"] != 320 or Dec(ta["max_rel_nonzero_cells"]) > Dec("2.2e-27"):
-            bad.append("third-arc transport")
-        cr = f["coefficient_regeneration"]
-        if (cr["rows_per_point"], cr["mismatches"], cr["kappa"]) != (36, 0, "1"):
-            bad.append("coefficient regeneration")
-        ni = f["numerator_identity_D0945_D0943"]
-        if ni["monomials_compared"] != 3474 or ni["mismatches_after_l_to_minus_l"] != 0 or ni["reduced_rows_identical_per_pivot"] is not True:
-            bad.append("numerator identity")
-        if Dec(f["contraction"]["max_rel_diff_vs_shipped_eps-1_eps0_all_4_conventions"]) > Dec("5.3e-23"):
-            bad.append("contraction agreement")
-        i1 = rs["supplement_item1_native124_eps-4"]
-        if i1["verdict"] != "ADJUDICATED-ZERO-OLD-REF-NOISE" or i1["negative_control_NC-S1"] != "loud":
-            bad.append("Item 1")
-        i2 = rs["supplement_item2_T1_bank"]
-        if (i2["status"], i2["embeddable_native_masters"], i2["verified"], i2["t14_t24_dependent_verified"], i2["mismatches"],
-                i2["unverified_dotted_masters"]) != ("MET", 19, 15, 10, 0, 4) or Dec(i2["max_diff_over_tol"]) > Dec("1e-5"):
-            bad.append("Item 2")
-    except (KeyError, TypeError, ValueError, ArithmeticError) as e:
-        bad.append(("malformed review summary", repr(e)))
-    res(out, "review_summary", bad, 12, {})
+    want = CONFIG["label_sha256"]
+    top = ctx.res.get("required_labels_verbatim", [])
+    if [sha_s(x) for x in top] != want:
+        bad.append("top-level required_labels_verbatim")
+    for g in ctx.graphs():
+        if [sha_s(x) for x in g.get("required_labels_verbatim", [])] != want:
+            bad.append(("graph labels", g.get("display_name")))
+        if "labels_verbatim_v1" in CONFIG and [sha_s(x) for x in g.get("labels_verbatim_v1", [])] != CONFIG["labels_verbatim_v1"].get(g.get("display_name")):
+            bad.append(("v1 labels", g.get("display_name")))
+    t = ctx.readme()
+    for x in top:
+        if sha_s(x) in want and ("> " + x) not in t:
+            bad.append(("README missing label", x[:60]))
+    res(out, "labels", bad, len(want) * (1 + len(ctx.graphs())), {"labels": len(want)})
+
+
+def check_prose(ctx, out):
+    bad = []
+    texts = {"README.md": ctx.readme(), "results.json": ctx.files.get("results.json", b"").decode("utf-8", "replace")}
+    texts["results.json(parsed)"] = json.dumps(ctx.res, ensure_ascii=False)
+    for k, t in list(texts.items()) + list({n: b.decode("utf-8", "replace") for n, b in ctx.extra.items()}.items()):
+        if SCHEME_ABBR_RE.search(t):
+            bad.append((k, "bare scheme abbreviation"))
+        for pat in FORBIDDEN_PROSE:
+            if pat in t:
+                bad.append((k, "redundant factor 2 in front of NORM_phys"))
+    for k in ("README.md", "results.json(parsed)"):
+        if "'t Hooft-Veltman" not in texts[k]:
+            bad.append((k, "scheme not named as 't Hooft-Veltman"))
+    conv = ctx.res.get("conventions", {})
+    for comp, s in CONFIG["convention_statements"].items():
+        if conv.get(comp) != s:
+            bad.append(("conventions", comp))
+    res(out, "prose", bad, len(texts) + len(CONFIG["convention_statements"]), {})
 
 
 def check_disjoint(ctx, out):
     bad = []
-    mine = {g.get("key") for g in ctx.graphs()}
-    my_sids = {g.get("stable_id") for g in ctx.graphs()}
-    for name, ks in sorted(ctx.other_keys.items()):
-        if mine & ks:
-            bad.append(("(stable_id, cell) shared with benchmarks/" + name, sorted(mine & ks)))
-        elif my_sids & {k.split("|", 1)[0] for k in ks}:
-            bad.append(("stable_id released under another cell in benchmarks/" + name))
-    res(out, "disjoint", bad, len(ctx.other_keys), {"packages_scanned": len(ctx.other_keys),
-        "keys_scanned": sum(len(v) for v in ctx.other_keys.values()), "package_json_files_scanned": ctx.other_files,
-        "plain_stable_id_mentions_without_cell": {k: v[:3] for k, v in sorted(ctx.other_sid_mentions.items())},
-        "rule": "no (stable_id, cell) key, and no stable_id under any cell, of this package in any JSON record (stable_id or graph_id "
-                "with cell, or a 'key' field) of another benchmarks/* package directory present; plain mentions without a cell "
-                "(graph-generation inventories) are listed, not releases; a sparse checkout of this package alone scans nothing"})
+    mine = {g.get("stable_id"): g.get("cell") for g in ctx.graphs()}
+    scanned = 0
+
+    def walk(o, pkg):
+        if isinstance(o, dict):
+            sid = o.get("stable_id", o.get("graph_id"))
+            if sid in mine and o.get("cell") == mine[sid]:
+                bad.append(("(stable_id, cell) released in benchmarks/" + pkg, sid))
+            k = o.get("key")
+            if isinstance(k, str) and k in {"%s|%s" % kv for kv in mine.items()}:
+                bad.append(("key released in benchmarks/" + pkg, k))
+            for v in o.values():
+                walk(v, pkg)
+        elif isinstance(o, list):
+            for v in o:
+                walk(v, pkg)
+
+    for name, d in sorted(ctx.siblings.items()):
+        if d is None:
+            continue
+        scanned += 1
+        walk(d, name)
+    res(out, "disjoint", bad, max(scanned, 1), {"sibling_packages_scanned": scanned,
+        "rule": "no (stable_id, cell) of this package in the results.json of any other benchmarks/* package present (0 scanned when shipped alone)"})
 
 
 def check_privacy(ctx, out):
@@ -788,18 +758,158 @@ def check_privacy(ctx, out):
 
 def check_readme(ctx, out):
     bad = []
-    t = ctx.files.get("README.md", b"").decode("utf-8", "replace")
-    for n, s in EXPECTED.items():
-        if n not in t or s not in t:
-            bad.append(("README missing graph", n))
+    t = ctx.readme()
+    for x in CONFIG["graphs"]:
+        if x["display_name"] not in t or x["stable_id"] not in t:
+            bad.append(("README missing graph", x["display_name"]))
     for st in CONFIG["readme_statements"]:
         if st not in t:
-            bad.append(("README missing statement", st))
-    res(out, "readme", bad, len(EXPECTED) + len(CONFIG["readme_statements"]), {})
+            bad.append(("README missing statement", st[:80]))
+    res(out, "readme", bad, len(CONFIG["graphs"]) + len(CONFIG["readme_statements"]), {})
 
 
-CHECKS = [check_manifest, check_pins, check_inventory, check_identity, check_chart_transport, check_zero_orders, check_precision,
-          check_labels, check_review_summary, check_disjoint, check_privacy, check_readme]
+# ---------------------------------------------------------------- errata-only checks
+def check_erratum_exact(ctx, out):
+    """v2 = v1 / m_t exactly (to half-ULP of the 46-digit v2 value); u_v2 and bounds cover u_v1 / m_t and the rounding."""
+    bad = []
+    n = 0
+    worst = Fraction(0)
+    er = ctx.res.get("erratum", {})
+    v1 = er.get("superseded_v1_values_GeV-2_verbatim")
+    if sha(canon(v1)) != CONFIG["v1"]["values_digest"]:
+        bad.append("superseded v1 table is not the verbatim v1 table")
+    for g in ctx.graphs():
+        for conv in CONVS:
+            for comp in COMPS:
+                for o in MAIN_ORDERS:
+                    n += 1
+                    tag = (g.get("display_name"), conv, comp, o)
+                    try:
+                        e = g["values_GeV-2"][conv][comp][o]
+                        val1, u1, kind1 = v1_cell(v1, conv, comp, o)
+                        if Dec(e["public_value"]) != Dec(val1):
+                            bad.append((tag, "public_value differs from v1"))
+                        q = frac(val1) / M_T
+                        if is_zero_entry(e):
+                            qb = u1 / M_T
+                            if frac(e["bound_35d"]) < qb:
+                                bad.append((tag, "outward bound below v1 bound / m_t"))
+                            if abs(frac(e["bound_total"]) - qb) > frac(half_ulp(e["bound_total"])):
+                                bad.append((tag, "bound_total is not v1 bound / m_t"))
+                            if "computed_residual_divided" in e:
+                                d = abs(frac(e["computed_residual_divided"]) - q)
+                                if d > frac(half_ulp(e["computed_residual_divided"])):
+                                    bad.append((tag, "residual is not v1 residual / m_t"))
+                        else:
+                            d = abs(frac(e["value"]) - q)
+                            if q != 0:
+                                worst = max(worst, d / abs(q))
+                            if d > frac(half_ulp(e["value"])):
+                                bad.append((tag, "value is not v1 / m_t"))
+                            if frac(e["u_total"]) < u1 / M_T + d:
+                                bad.append((tag, "u_total below u_v1 / m_t + rounding"))
+                    except Exception as x:
+                        bad.append((tag, "malformed", repr(x)))
+    res(out, "erratum_exact", bad, n, {"max_rel_|v2 - v1/m_t|": "%.3e" % float(worst), "m_t": "3048725841497293/17592186044416"})
+
+
+def check_erratum_record(ctx, out):
+    bad = []
+    er = ctx.res.get("erratum", {})
+    sv = er.get("superseded_v1", {})
+    v = CONFIG["v1"]
+    for k in ("results_json_sha256", "MANIFEST_sha256_file_sha256", "README_md_sha256", "verify_py_sha256"):
+        if sv.get(k) != v[k]:
+            bad.append(("superseded v1", k))
+    if sv.get("MANIFEST_sha256_lines") != v["MANIFEST_sha256_lines"]:
+        bad.append("superseded v1 manifest lines")
+    if er.get("version") != "v1 -> v2" or ctx.res.get("version") != "v2":
+        bad.append("version")
+    t = ctx.readme()
+    if "## Erratum (v1 -> v2)" not in t:
+        bad.append("README erratum section")
+    for k in ("results_json_sha256", "MANIFEST_sha256_file_sha256"):
+        if v[k] not in t:
+            bad.append(("README missing superseded sha256", k))
+    res(out, "erratum_record", bad, 8, {})
+
+
+def v1_cell(v1, conv, comp, o):
+    """(value string, uncertainty-or-bound Fraction, kind) of the superseded v1 cell, read from its native v1 layout."""
+    if CONFIG["v1"]["layout"] == "comp_order":
+        e = v1[conv][comp][o]
+        if "bound" in e:
+            return e["value"], frac(repr(e["bound"])), "bound"
+        return e["value"], frac(repr(e["uncertainty"])), "u"
+    e = v1[conv][o]
+    s = e["value"] if comp == COMPS[0] else e["second_component"]
+    if "shipped_as" in e:
+        return s, frac(e["shipped_as"].split("+-")[1].strip()), "bound"
+    return s, frac(e["shipped_uncertainty_abs"]), "u"
+
+
+# ---------------------------------------------------------------- new-package-only checks
+def check_normalisation(ctx, out):
+    bad = []
+    n = 0
+    conv = ctx.res.get("conventions", {})
+    try:
+        nv = conv["NORM_phys_value"]
+        n += 1
+        if abs(Dec(nv) - NORM_PHYS) > half_ulp(nv):
+            bad.append(("NORM_phys_value is not 2/((16 pi^2)^2 m_t^2)", nv))
+        comps = ctx.res["bare_uncertainty_components"]
+        part = {COMPS[0]: "Im", COMPS[1]: "Re"}
+        g = ctx.graphs()[0]
+        for comp in COMPS:
+            ser = series(g, CONVS[0], comp)
+            for o, blk in comps.items():
+                c = blk[part[comp]]
+                n += 1
+                tot = Dec(c["total_10x_sum"])
+                s = sum(Dec(c[k]) for k in c if k not in ("total_10x_sum", "total_over_route_only", "true_relative_digits"))
+                if abs(tot - 10 * s) > tot * Dec("1e-40"):
+                    bad.append(("10x rule", comp, o))
+                e = ser[int(o)]
+                floor = tot * Dec(nv)
+                if is_zero_entry(e):
+                    if Dec(e["bound_35d"]) < floor + abs(Dec(e["computed_residual"])):
+                        bad.append(("bound below 10x bare model x NORM_phys", comp, o))
+                elif Dec(e["u_abs_35d"]) < floor:
+                    bad.append(("u below 10x bare model x NORM_phys", comp, o))
+        for o, want in CONFIG["digits_labels"].items():
+            n += 1
+            if "%.2f" % comps[o]["Im"]["true_relative_digits"] != want:
+                bad.append(("digits label", o))
+        n += 1
+        if Dec(comps["-1"]["Im"]["total_over_route_only"]) < Dec("1e17"):
+            bad.append("model width vs route spread at eps^-1")
+        # route consistency: the central (lower) route is the shipped value; |lower - quadlow| <= u
+        rmap = CONFIG["route_chart_keys"]
+        routes = ctx.res["routes_GeV-2_both"]
+        for gg_ in ctx.graphs():
+            for cv in CONVS:
+                for comp in COMPS:
+                    for t, e in series(gg_, cv, comp).items():
+                        lo = routes["lower"][rmap[cv]][comp].get(str(t))
+                        ql = routes["quadlow"][rmap[cv]][comp].get(str(t))
+                        if lo is None:
+                            continue
+                        n += 1
+                        shipped = e.get("computed_residual") if is_zero_entry(e) else e["value"]
+                        if shipped != lo:
+                            bad.append(("central value is not the lower route", gg_.get("display_name"), cv, comp, t))
+                        if abs(Dec(lo) - Dec(ql)) > unc_of(e):
+                            bad.append(("route spread exceeds u", cv, comp, t))
+    except Exception as x:
+        bad.append(("malformed", repr(x)))
+    res(out, "normalisation", bad, n, {"NORM_phys": "%.40e" % NORM_PHYS,
+        "rule": "NORM_phys exact; u >= 10x bare model x NORM_phys; central = lower route; |lower - quadlow| <= u; digit labels"})
+
+
+COMMON = [check_manifest, check_inventory, check_certified_invariance, check_pair_identity, check_outward_rounding,
+          check_zero_floor, check_chart_transport, check_labels, check_prose, check_disjoint, check_privacy, check_readme]
+CHECKS = COMMON + ([check_erratum_exact, check_erratum_record] if KIND == "errata" else [check_normalisation])
 
 
 def run_checks(ctx):
@@ -807,181 +917,140 @@ def run_checks(ctx):
     for f in CHECKS:
         try:
             f(ctx, out)
-        except Exception as e:   # malformed input fails that check, never crashes the run
+        except Exception as e:
             out[f.__name__[6:]] = {"pass": False, "compared": 0, "measured": {"failures": ["exception: %r" % (e,)]}}
     return out
 
 
 # ============================================================================================ negative controls
-V, SC = COMPS
+def _cell(ctx, name, conv, comp, o):
+    return ctx.g(name)["values_GeV-2"][conv][comp][o]
 
 
-def _g(ctx, name):
-    return next(g for g in ctx.graphs() if g["display_name"] == name)
+def _shift(s, k):
+    d = Dec(s)
+    return "%.45e" % (d + k * half_ulp(s) * 2)
 
 
-def _t(ctx, name):
-    return _g(ctx, name)["values_GeV-2"]
+A, B = CONFIG["pair"]
 
 
-def _scale(e, f, k):
-    e[f] = str(Dec(e[f]) * Dec(k))
+def ctl_central_shift(ctx):
+    e = _cell(ctx, A, CONVS[0], COMPS[0], "0")
+    e["value"] = "%.45e" % (Dec(e["value"]) + 100 * Dec(e["u_abs"]))
+    ctx.g(B)["values_GeV-2"] = copy.deepcopy(ctx.g(A)["values_GeV-2"])
 
 
-def ctl_perturbed_eps0(ctx):
-    _scale(_t(ctx, "D0943")["raw|mu=m_t"][V]["0"], "value", "1.000000001")
+def ctl_u_abs_one_ulp(ctx):
+    for g in ctx.graphs():
+        for o in NONZERO:
+            e = g["values_GeV-2"][CONVS[0]][COMPS[0]][o]
+            e["u_abs"] = "%.17e" % math.nextafter(float(Dec(e["u_abs_35d"])), 0.0)
 
 
-def ctl_broken_identity(ctx):
-    for c in CONVS:   # D0945 alone, consistently in all conventions: transport stays exact, identity must catch it
-        for comp in COMPS:
-            for o in (-1, 0):
-                _scale(_t(ctx, "D0945")[c][comp][str(o)], "value", "1.0000001")
+def ctl_zero_floor_breach(ctx):
+    for g in ctx.graphs():
+        e = g["values_GeV-2"][CONVS[0]][COMPS[0]][ZERO[-1]]
+        for k in ("bound_total", "bound_35d", "bound"):
+            e[k] = "%.17e" % (float(Dec(e[k])) * 1e-12)
 
 
-def ctl_flipped_second_component(ctx):
-    for c in CONVS:   # sign of -2 Re S flipped in D0945 everywhere (the opposite-i0 signature): only identity and pins see it
-        for o in (-1, 0):
-            _scale(_t(ctx, "D0945")[c][SC][str(o)], "value", "-1")
+def ctl_chart_corruption(ctx):
+    for g in ctx.graphs():
+        e = g["values_GeV-2"][CONVS[1]][COMPS[1]]["0"]
+        e["value"] = "%.45e" % (Dec(e["value"]) + 1000 * Dec(e["u_abs"]))
 
 
-def ctl_bad_mu_transport(ctx):
-    for name in ("D0943", "D0945"):
-        t = _t(ctx, name)
-        t["raw|mu^2=1GeV^2"][V]["0"]["value"] = t["raw|mu=m_t"][V]["0"]["value"]
+def ctl_pair_break(ctx):
+    e = _cell(ctx, B, CONVS[2], COMPS[1], "-1")
+    e["value"] = "%.45e" % (-Dec(e["value"]))
 
 
-def ctl_bad_raw_exp_transport(ctx):
-    for name in ("D0943", "D0945"):
-        t = _t(ctx, name)
-        t["exp|mu=m_t"][SC]["0"]["value"] = t["raw|mu=m_t"][SC]["0"]["value"]
+def ctl_manifest_tamper(ctx):
+    ctx.files["MANIFEST.sha256"] = ctx.files["MANIFEST.sha256"].replace(b"0", b"1", 1)
 
 
-def ctl_tampered_manifest(ctx):
-    ctx.files["README.md"] = ctx.files["README.md"] + b"\n"
+def ctl_bare_scheme_abbreviation(ctx):
+    ctx.extra["README.md+extra"] = ("scheme: " + SCHEME_ABBR).encode()
 
 
-def ctl_duplicate_stable_id(ctx):
-    g = _g(ctx, "D0945")
-    g["stable_id"] = EXPECTED["D0943"]
-    g["key"] = KEYS["D0943"]
+def ctl_label_drop(ctx):
+    ctx.res["required_labels_verbatim"] = ctx.res["required_labels_verbatim"][:-1]
+    for g in ctx.graphs():
+        g["required_labels_verbatim"] = g["required_labels_verbatim"][:-1]
 
 
-def ctl_withheld_decision(ctx):
-    _g(ctx, "D0945")["decision"] = "withhold"
-
-
-def ctl_altered_label(ctx):
-    labs = _g(ctx, "D0943")["labels_verbatim"]
-    i = next(i for i, x in enumerate(labs) if "5.29e-23" in x)
-    labs[i] = labs[i].replace("5.29e-23", "5.29e-24")
-
-
-def ctl_dropped_label(ctx):
-    _g(ctx, "D0945")["labels_verbatim"].pop()
-
-
-def ctl_wrong_born0_cell(ctx):
-    ctx.other_keys = {}   # isolate the inventory check from what the checkout happens to contain
-    g = _g(ctx, "D0945")
-    g["cell"] = "gg-two_loop_born-0"
-    g["key"] = g["stable_id"] + "|gg-two_loop_born-0"
-
-
-def ctl_born0_clash_graph(ctx):
-    ctx.other_keys = {}
-    g = _g(ctx, "D0943")
-    c = next(x for x in CONFIG["clashes"] if x["display_name"] == "D0943")["other_graph"]
-    g["stable_id"], g["cell"] = c.split("|")
-    g["key"] = c
-
-
-def ctl_zero_class(ctx):
-    _t(ctx, "D0943")["exp|mu=m_t"][V]["-3"]["class"] = "CONSISTENT-WITH-ZERO"
-
-
-def ctl_zero_residual(ctx):
-    _t(ctx, "D0943")["raw|mu=m_t"][SC]["-2"]["value"] = "1.0e-29"
-
-
-def ctl_oversized_bound(ctx):
-    for name in ("D0943", "D0945"):
-        _t(ctx, name)["raw|mu^2=1GeV^2"][V]["-2"]["bound"] = 2.454e-29
-
-
-def ctl_inflated_uncertainty(ctx):
-    _t(ctx, "D0943")["raw|mu=m_t"][V]["-1"]["uncertainty"] = 2.045e-24
-
-
-def ctl_review_disagreement(ctx):
-    _t(ctx, "D0943")["exp|mu^2=1GeV^2"][SC]["0"]["review_value"] = "2.90202920342869018107e-5"
-
-
-def ctl_review_summary(ctx):
-    ctx.res["review_summary"]["supplement_item2_T1_bank"]["mismatches"] = 1
+def ctl_privacy_canary(ctx):
+    ctx.extra["README.md+extra"] = ("note " + CANARY + " and someone" + chr(64) + "example.org").encode()
 
 
 def ctl_overlap(ctx):
-    ctx.other_keys = dict(ctx.other_keys)
-    ctx.other_keys["simulated-overlap"] = {KEYS["D0945"]}
+    g = ctx.graphs()[0]
+    ctx.siblings["simulated-sibling"] = {"graphs": [{"stable_id": g["stable_id"], "cell": g["cell"]}]}
 
 
-def ctl_private_word(ctx):
-    ctx.extra["README.md+extra"] = ("see run " + CANARY + " for details").encode()
+def ctl_missing_mt_factor(ctx):
+    if KIND == "errata":
+        for g in ctx.graphs():
+            for o in NONZERO:
+                e = g["values_GeV-2"][CONVS[0]][COMPS[0]][o]
+                e["value"] = "%.45e" % Dec(e["public_value"])
+    else:
+        ctx.res["conventions"]["NORM_phys_value"] = "%.45e" % (Dec(ctx.res["conventions"]["NORM_phys_value"]) * MT)
+        for g in ctx.graphs():
+            for blk, conv, comp, o, e in all_tables(g):
+                if not is_zero_entry(e):
+                    e["value"] = "%.45e" % (Dec(e["value"]) * MT)
 
 
-def ctl_private_root(ctx):
-    ctx.extra["README.md+extra"] = ("files under /" + CANARY + "/x").encode()
+def ctl_superseded_v1_hash(ctx):
+    sv = ctx.res["erratum"]["superseded_v1"]
+    sv["results_json_sha256"] = sv["results_json_sha256"][::-1]
 
 
-def ctl_at_sign(ctx):
-    ctx.extra["README.md+extra"] = ("contact x" + chr(64) + "example.org").encode()
+def ctl_v1_table_tamper(ctx):
+    v1 = ctx.res["erratum"]["superseded_v1_values_GeV-2_verbatim"]
+    e = v1[CONVS[0]][COMPS[0]]["0"] if CONFIG["v1"]["layout"] == "comp_order" else v1[CONVS[0]]["0"]
+    e["value"] = "%.45e" % (Dec(e["value"]) * 2)
 
 
-def ctl_job_number(ctx):
-    ctx.extra["README.md+extra"] = ("task %d finished" % (6183 * 10000 + 4502)).encode()
+def ctl_redundant_two(ctx):
+    ctx.res["conventions"][COMPS[0]] = FORBIDDEN_PROSE[0] + " (GeV^-2)"
 
 
-def ctl_two_letter_label(ctx):
-    ctx.extra["README.md+extra"] = ("ran under label " + "w" * 2 + " today").encode()
+def ctl_d0937_ne_d0939(ctx):
+    e = ctx.g(B)["diagnostic_orders"][CONVS[0]][COMPS[0]]["1"]
+    e["value"] = _shift(e["value"], 3)
 
 
-def ctl_digest_prefix(ctx):
-    ctx.extra["README.md+extra"] = ("receipt " + CANARY_HEX + " attached").encode()
+def ctl_digits_label(ctx):
+    ctx.res["bare_uncertainty_components"]["0"]["Im"]["true_relative_digits"] += 0.5
 
 
-def ctl_home_path(ctx):
-    ctx.extra["README.md+extra"] = ("see " + chr(126) + "/notes.txt").encode()
-
-
-CTL_MUST = [
-    (ctl_perturbed_eps0, ["pins", "identity", "chart_transport", "precision"]),
-    (ctl_broken_identity, ["pins", "identity", "precision"]),
-    (ctl_flipped_second_component, ["pins", "identity", "precision"]),
-    (ctl_bad_mu_transport, ["pins", "chart_transport", "precision"]),
-    (ctl_bad_raw_exp_transport, ["pins", "chart_transport", "precision"]),
-    (ctl_tampered_manifest, ["manifest"]),
-    (ctl_duplicate_stable_id, ["inventory"]),
-    (ctl_withheld_decision, ["inventory"]),
-    (ctl_altered_label, ["labels"]),
-    (ctl_dropped_label, ["labels"]),
-    (ctl_wrong_born0_cell, ["inventory"]),
-    (ctl_born0_clash_graph, ["inventory", "identity"]),
-    (ctl_zero_class, ["pins", "identity", "zero_orders"]),
-    (ctl_zero_residual, ["pins", "identity", "chart_transport", "zero_orders"]),
-    (ctl_oversized_bound, ["pins", "zero_orders"]),
-    (ctl_inflated_uncertainty, ["pins", "identity", "precision"]),
-    (ctl_review_disagreement, ["pins", "identity", "precision"]),
-    (ctl_review_summary, ["review_summary"]),
+CTL_COMMON = [
+    (ctl_central_shift, ["certified_invariance", "chart_transport"]),
+    (ctl_u_abs_one_ulp, ["certified_invariance", "outward_rounding"]),
+    (ctl_zero_floor_breach, ["certified_invariance", "erratum_exact" if KIND == "errata" else "zero_floor"]),
+    (ctl_chart_corruption, ["certified_invariance", "chart_transport"]),
+    (ctl_pair_break, ["certified_invariance", "pair_identity"]),
+    (ctl_manifest_tamper, ["manifest"]),
+    (ctl_bare_scheme_abbreviation, ["prose"]),
+    (ctl_label_drop, ["labels"]),
+    (ctl_privacy_canary, ["privacy"]),
     (ctl_overlap, ["disjoint"]),
-    (ctl_private_word, ["privacy"]),
-    (ctl_private_root, ["privacy"]),
-    (ctl_at_sign, ["privacy"]),
-    (ctl_job_number, ["privacy"]),
-    (ctl_two_letter_label, ["privacy"]),
-    (ctl_digest_prefix, ["privacy"]),
-    (ctl_home_path, ["privacy"]),
 ]
+CTL_ERRATA = [
+    (ctl_missing_mt_factor, ["certified_invariance", "erratum_exact"]),
+    (ctl_superseded_v1_hash, ["erratum_record"]),
+    (ctl_v1_table_tamper, ["erratum_exact"]),
+]
+CTL_NEW = [
+    (ctl_missing_mt_factor, ["certified_invariance", "normalisation"]),
+    (ctl_d0937_ne_d0939, ["certified_invariance", "pair_identity"]),
+    (ctl_redundant_two, ["prose"]),
+    (ctl_digits_label, ["certified_invariance", "normalisation"]),
+]
+CTL_MUST = CTL_COMMON + (CTL_ERRATA if KIND == "errata" else CTL_NEW)
 
 
 def run_controls(base):
@@ -991,8 +1060,8 @@ def run_controls(base):
         fn(ctx)
         r = run_checks(ctx)
         failed = sorted(k for k, v in r.items() if not v["pass"])
-        must = sorted(must)
-        out.append({"control": fn.__name__[4:], "must_fail": must, "failed_checks": failed, "ok": failed == must and bool(must)})
+        out.append({"control": fn.__name__[4:], "must_fail": sorted(must), "failed_checks": failed,
+                    "loud": bool(failed) and set(must) <= set(failed)})
     return out
 
 
@@ -1005,23 +1074,24 @@ def main():
         sys.exit(1 if any(hits.values()) or not hits else 0)
     base = Ctx()
     checks = run_checks(base)
-    controls = run_controls(base)
     ok_c = all(v["pass"] for v in checks.values())
-    ok_n = all(c["ok"] for c in controls) and len(controls) == len(CTL_MUST)
-    report = {"package": "benchmarks/" + HERE.name, "all_checks_pass": ok_c, "all_controls_fail_as_required": ok_n,
-              "checks": checks, "negative_controls": controls, "verdict": "PASS" if ok_c and ok_n else "FAIL"}
+    controls = run_controls(base) if "--negative-controls" in args else []
+    ok_n = all(c["loud"] for c in controls) and (len(controls) == len(CTL_MUST) or "--negative-controls" not in args)
+    report = {"package": "benchmarks/" + CONFIG["package"], "all_checks_pass": ok_c, "checks": checks,
+              "negative_controls": controls, "negative_controls_loud": sum(c["loud"] for c in controls),
+              "negative_controls_run": len(controls), "verdict": "PASS" if ok_c and ok_n else "FAIL"}
     if "--json" in args:
         print(json.dumps(report, indent=1, sort_keys=True))
     else:
         for k, v in checks.items():
             m = v["measured"]
-            extra = {x: m[x] for x in m if x.startswith(("worst", "max", "hits", "packages", "keys_scanned"))}
-            print("%-16s %s  %s%s" % (k, "PASS" if v["pass"] else "FAIL", "; ".join(m.get("failures", [])[:3]),
-                                      (" " + json.dumps(extra)) if extra else ""))
+            extra = {x: m[x] for x in m if x.startswith(("worst", "max", "hits", "sibling"))}
+            print("%-22s %s  n=%d %s%s" % (k, "PASS" if v["pass"] else "FAIL", v["compared"], "; ".join(m.get("failures", [])[:3]),
+                                          (" " + json.dumps(extra)) if extra else ""))
         for c in controls:
-            print("control %-28s %s  failed=%s" % (c["control"], "ok" if c["ok"] else "NOT AS REQUIRED", ",".join(c["failed_checks"])))
-        print("checks: %d/%d pass; negative controls: %d/%d fail as required" % (sum(v["pass"] for v in checks.values()), len(checks),
-                                                                               sum(c["ok"] for c in controls), len(controls)))
+            print("negative control %-24s %s  failed=%s" % (c["control"], "LOUD" if c["loud"] else "NOT LOUD", ",".join(c["failed_checks"])))
+        print("checks: %d/%d pass; negative controls: %d/%d loud" % (sum(v["pass"] for v in checks.values()), len(checks),
+                                                                   sum(c["loud"] for c in controls), len(controls)))
         print("VERDICT:", report["verdict"])
     sys.exit(0 if report["verdict"] == "PASS" else 1)
 

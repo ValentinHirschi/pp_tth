@@ -1,9 +1,161 @@
 {
- "schema": "md5b063bf99-d0949-d0951/1",
+ "schema": "md5b063bf99-d0949-d0951/2",
  "package": "md5b063bf99-d0949-d0951",
- "title": "Md5b063bf99 gg n_l^1: D0949 and D0951 released with label (archived 500 GeV point only)",
+ "version": "v2",
+ "title": "Md5b063bf99 gg n_l^1: D0949 and D0951, errata v2 in the physical 1/((16 pi^2)^2 m_t^2) normalisation (archived 500 GeV point only)",
  "integral_family": "Md5b063bf99",
  "cell": "gg-two_loop_born-1",
+ "required_labels_verbatim": [
+  "archived500 only; physically normalised 1/((16 pi^2)^2 m_t^2) (GeV^-2, 't Hooft-Veltman / exp and raw charts); exact v2 unit-fix erratum dividing public v1 by exact rational m_t = binary64(173.3) = 3048725841497293/17592186044416 GeV, superseding the 1/m_t-normalised v1 tables discovered by full-amplitude 443/443 blind Catani closure.",
+  "archived500 kinematic point only; physically normalised 1/((16 pi^2)^2 m_t^2) (GeV^-2, 't Hooft-Veltman / exp and raw charts); exact errata v2 dividing public v1 values and uncertainties by exact rational binary64(173.3) = 3048725841497293/17592186044416 GeV, superseding the 1/m_t-normalised public v1 tables (0 discrepancies, 0 outward-rounding/zero-floor/chart-transport shortfalls across all 160 cells)."
+ ],
+ "erratum": {
+  "version": "v1 -> v2",
+  "summary": "v1 divided 2 Im S_n and -2 Re S_n by (16 pi^2)^2 m_t, one power of m_t too few. v2 divides every v1 value, uncertainty and bound once more by the exact rational m_t = binary64(173.3) = 3048725841497293/17592186044416 GeV, which puts these two graphs in the same 1/((16 pi^2)^2 m_t^2) GeV^-2 normalisation as every other public gg n_l^1 graph. Values are rounded to 46 significant digits; each uncertainty and bound is enlarged by the rounding and rounded outward (u_abs_35d, then u_abs as the 18-digit ceiling of the smallest binary64 >= u_abs_35d).",
+  "discovered_by": "the full-amplitude 443/443 blind Catani pole closure of gg n_l^1 at the archived 500 GeV point, which needs all 443 graphs in one normalisation; the unit mismatch of the four earlier Md5b063bf99 graphs was traced to the missing factor 1/m_t and certified independently",
+  "exact_factor": {
+   "m_t_GeV": "3048725841497293/17592186044416",
+   "m_t_binary64": "173.3",
+   "rule": "v2 = v1 / m_t to half-ULP of the 46-digit v2 value; u_v2 >= u_v1 / m_t + rounding; bound_v2 >= bound_v1 / m_t; zero classes unchanged"
+  },
+  "superseded_v1": {
+   "results_json_sha256": "a599f9f7a475374fe387744accf917a92f24f7fd9826108385e2c7933112ab75",
+   "MANIFEST_sha256_file_sha256": "7f0a5cf0fc3be8618e02ed3f6e3fd6b84ca6c46c43d3e84cb045d974f8af54ed",
+   "MANIFEST_sha256_lines": [
+    "0cfb03ad9793e0c97454726f18e352dcace72695e9519687cc0c8a076e5349e3  README.md",
+    "a599f9f7a475374fe387744accf917a92f24f7fd9826108385e2c7933112ab75  results.json",
+    "369bc54d5f73e438bc04c43aa20e8630cf233fb5d461b0a06bff14b960644ee4  verify.py"
+   ],
+   "README_md_sha256": "0cfb03ad9793e0c97454726f18e352dcace72695e9519687cc0c8a076e5349e3",
+   "verify_py_sha256": "369bc54d5f73e438bc04c43aa20e8630cf233fb5d461b0a06bff14b960644ee4",
+   "schema": "md5b063bf99-d0949-d0951/1",
+   "status": "superseded by v2; the v1 tables must not be used"
+  },
+  "superseded_v1_values_GeV-2_verbatim": {
+   "raw|mu=m_t": {
+    "-4": {
+     "value": "-9.800235539213713543660280246917e-32",
+     "second_component": "-1.682139501243808277983400029437e-32",
+     "shipped_as": "0 +- 9.800e-31",
+     "zero_class": "VERIFIED-ZERO"
+    },
+    "-3": {
+     "value": "-1.137958237010911969174317151184e-30",
+     "second_component": "-2.411888693324113303153866590613e-31",
+     "shipped_as": "0 +- 2.808e-29",
+     "zero_class": "CONSISTENT-WITH-ZERO"
+    },
+    "-2": {
+     "value": "-7.080158703201927346907966355735e-30",
+     "second_component": "-1.629917223119459912032076847409e-30",
+     "shipped_as": "0 +- 2.828e-28",
+     "zero_class": "CONSISTENT-WITH-ZERO"
+    },
+    "-1": {
+     "value": "-1.439876920946580497816250732200e-7",
+     "second_component": "9.425302608328853168081249029487e-8",
+     "shipped_uncertainty_abs": "1.636e-19"
+    },
+    "0": {
+     "value": "-2.388435210664685710404656110303e-5",
+     "second_component": "2.036753895701477626445891105479e-5",
+     "shipped_uncertainty_abs": "8.659e-19"
+    }
+   },
+   "exp|mu=m_t": {
+    "-4": {
+     "value": "-9.800235539213713543660280246917e-32",
+     "second_component": "-1.682139501243808277983400029437e-32",
+     "shipped_as": "0 +- 9.800e-31",
+     "zero_class": "VERIFIED-ZERO"
+    },
+    "-3": {
+     "value": "-1.251095226470089490800209237495e-30",
+     "second_component": "-2.606080147457628834665951952177e-31",
+     "shipped_as": "0 +- 2.859e-29",
+     "zero_class": "CONSISTENT-WITH-ZERO"
+    },
+    "-2": {
+     "value": "-8.459157786610423559086054639592e-30",
+     "second_component": "-1.919562245208160649094352194150e-30",
+     "shipped_as": "0 +- 3.155e-28",
+     "zero_class": "CONSISTENT-WITH-ZERO"
+    },
+    "-1": {
+     "value": "-1.439876920946580497816340301920e-7",
+     "second_component": "9.425302608328853168081044363639e-8",
+     "shipped_uncertainty_abs": "2.020e-19"
+    },
+    "0": {
+     "value": "-2.405057600950696757005431114010e-5",
+     "second_component": "2.047634760325407008314573495692e-5",
+     "shipped_uncertainty_abs": "1.076e-18"
+    }
+   },
+   "raw|mu^2=1GeV^2": {
+    "-4": {
+     "value": "-9.800235539213713543660280246917e-32",
+     "second_component": "-1.682139501243808277983400029437e-32",
+     "shipped_as": "0 +- 9.800e-31",
+     "zero_class": "VERIFIED-ZERO"
+    },
+    "-3": {
+     "value": "8.828598165177785352755147387926e-31",
+     "second_component": "1.056699239145074346064272611793e-31",
+     "shipped_as": "0 +- 3.728e-29",
+     "zero_class": "CONSISTENT-WITH-ZERO"
+    },
+    "-2": {
+     "value": "-4.450081642826819271650895768323e-30",
+     "second_component": "-2.327103376324938584669229802663e-31",
+     "shipped_as": "0 +- 9.567e-28",
+     "zero_class": "CONSISTENT-WITH-ZERO"
+    },
+    "-1": {
+     "value": "-1.439876920946580497815777982488e-7",
+     "second_component": "9.425302608328853168081940404746e-8",
+     "shipped_uncertainty_abs": "8.235e-20"
+    },
+    "0": {
+     "value": "-2.091531195953463312592217512944e-5",
+     "second_component": "1.842403243672045326820252968203e-5",
+     "shipped_uncertainty_abs": "1.354e-19"
+    }
+   },
+   "exp|mu^2=1GeV^2": {
+    "-4": {
+     "value": "-9.800235539213713543660280246917e-32",
+     "second_component": "-1.682139501243808277983400029437e-32",
+     "shipped_as": "0 +- 9.800e-31",
+     "zero_class": "VERIFIED-ZERO"
+    },
+    "-3": {
+     "value": "7.697228270586010136496226524811e-31",
+     "second_component": "8.625077850115588145521872502288e-32",
+     "shipped_as": "0 +- 3.677e-29",
+     "zero_class": "CONSISTENT-WITH-ZERO"
+    },
+    "-2": {
+     "value": "-3.496185053410146457549966666350e-30",
+     "second_component": "-1.219307017792675336275540429294e-31",
+     "shipped_as": "0 +- 9.139e-28",
+     "zero_class": "CONSISTENT-WITH-ZERO"
+    },
+    "-1": {
+     "value": "-1.439876920946580497815823723935e-7",
+     "second_component": "9.425302608328853168081920149977e-8",
+     "shipped_uncertainty_abs": "5.395e-20"
+    },
+    "0": {
+     "value": "-2.108153586239474359192986832006e-5",
+     "second_component": "1.853284108295974708688936258559e-5",
+     "shipped_uncertainty_abs": "5.733e-20"
+    }
+   }
+  },
+  "superseded_v1_values_note": "the v1 value table (identical for both graphs), verbatim in its v1 layout, so that verify.py re-derives v2 = v1 / m_t exactly without the v1 files",
+  "counts_unchanged": "the erratum changes units only; both graphs stay counted once in gg n_l^1"
+ },
  "event": {
   "name": "archived",
   "sqrt_s_GeV": 500.0,
@@ -12,330 +164,47 @@
   "coverage": "archived event only (one phase-space point)"
  },
  "conventions": {
-  "value": "value_n = 2 Im S_n / [(16 pi^2)^2 m_t] in GeV^-2; second_component = -2 Re S_n / [(16 pi^2)^2 m_t]",
+  "value_2ImS_GeV-2": "2 Im S_n / [(16 pi^2)^2 m_t^2] in GeV^-2, m_t = binary64(173.3) = 3048725841497293/17592186044416 GeV (v2)",
+  "second_component_minus2ReS_GeV-2": "-2 Re S_n / [(16 pi^2)^2 m_t^2] in GeV^-2, m_t = binary64(173.3) = 3048725841497293/17592186044416 GeV (v2; signed; carried for every order and convention)",
   "S": "S(eps) = Born-projected interference of the single bare Feynman-gauge two-loop graph, summed over helicities and colours, g_s = y_t = 1, no averaging; masters in raw normalisation d^Dk/(i pi^(D/2)) per loop, D = 4 - 2 eps, m_t = mu = 1",
+  "scheme": "'t Hooft-Veltman",
   "raw|mu=m_t": "as above",
   "exp|mu=m_t": "x exp(2 gamma_E eps)",
-  "raw|mu^2=1GeV^2": "x exp(L eps), L = 2 ln(1/m_t^2)",
+  "raw|mu^2=1GeV^2": "x exp(L eps), L = 2 ln(1 GeV^2 / m_t^2)",
   "exp|mu^2=1GeV^2": "x exp((2 gamma_E + L) eps)",
   "orders": "eps^-4 .. eps^0",
-  "zero_orders": "eps^-4 VERIFIED-ZERO; eps^-3, eps^-2 CONSISTENT-WITH-ZERO; shipped as '0 +- bound' (field shipped_as); the computed residual values are kept in value / second_component for transparency",
-  "nonzero_orders": "eps^-1, eps^0 shipped with an absolute conservative uncertainty (field shipped_uncertainty_abs)",
-  "uncertainty_rule": "conservative: 10 x the largest of (producer bound plus transport-arc difference, |review - producer|, review's own bound); zero orders 0 +- 10 x the largest of (review bound, |review value|, |producer value|); the supplement found no reason to enlarge them"
+  "table_layout": "values_GeV-2[convention][component][order]",
+  "zero_orders": "shipped as value '0' with bound (printed, outward-rounded), bound_35d and bound_total = v1 bound / m_t rounded up; class unchanged from v1",
+  "nonzero_orders": "value (46 significant digits) with u_total = u_v1 / m_t + rounding, u_abs_35d = ceil35(u_total), u_abs = 18-digit ceiling of the smallest binary64 >= u_abs_35d; public_value = superseded v1 value"
  },
- "inputs": {
-  "producer_record": {
-   "file_sha256": "3a12e79478085f2ef2ec9cdbe716b0c0d88d432d3b4b2cb9301d34265e2cfff7",
-   "content_sha256": "074f6be62850d3f18e578e8c82c6222a8b538c3759e158f41b911d69eeeb67ac",
-   "content_sha256_rule": "sha256 of json.dumps(record without content_sha256, indent=1, ensure_ascii=True)"
+ "certified_table": {
+  "file_sha256": "e9efe936115e1ef79d915f4337731405f248596f147e4ce391048edbe43c8d15",
+  "values_digest_rule": "sha256 of json.dumps(values_GeV-2, sort_keys=True, separators=(',', ':'), ensure_ascii=True)",
+  "certification": "Gemini 4 Neon, independent clean-room review: PASS-WITH-FINDINGS, release-with-label (0 discrepancies, 0 outward-rounding / zero-floor / chart-transport shortfalls); unit erratum also certified independently by GPT 6.3 Astra (CERTIFIED-READY)"
+ },
+ "certification_chain": [
+  {
+   "step": "122 -> 126 basis bridge T(eps) (57 rows, fresh-prime IBP), D0937 = D0939 to all orders in eps from raw diagrams and colour/Dirac traces, and the 1/binary64(173.3) unit erratum of the four earlier Md5b063bf99 graphs",
+   "producer": "Claude Opus 5.5",
+   "independent_certifier": "GPT 6.3 Astra",
+   "verdict": "CERTIFIED-READY (all four algebra/unit items)",
+   "record_file_sha256": "9711b54dd523df8f16bdf39589e3cf9bde9eb39b4b2b5b9afdd95b0e7a678e30"
   },
-  "first_independent_review": {
-   "file_sha256": "1e98cf17000585c66c6a90c5b30db943422343c4718a2c6ff3553f8b7881a1ed",
-   "content_sha256": "72f09fb2668c3be04f2116761004acb1c401303d2710adfad1f94f4261aa1144",
-   "content_sha256_rule": "sha256 of json.dumps(record without content_sha256, indent=1, sort_keys=True, ensure_ascii=True)"
-  },
-  "binding_review_supplement": {
-   "file_sha256": "a18125cbef8157bd6cb45387b4866a7f7fb3f18196d88dc191158a1ac88ed4c1",
-   "content_sha256": "a3bed57856536a09e6dddfdb1c66feea2685ee3d0da846195df393e9815e023a",
-   "content_sha256_rule": "sha256 of json.dumps(record without content_sha256, indent=1, sort_keys=True, ensure_ascii=True)"
+  {
+   "step": "final serialised 1/m_t^2 tables of all six Md5b063bf99 graphs and the 443/443 gg n_l^1 blind Catani and Becher-Neubert pole closure",
+   "producer": "Claude Opus 5.5",
+   "independent_certifier": "Gemini 4 Neon",
+   "verdict": "PASS-WITH-FINDINGS; release-with-label for all three deliverables",
+   "record_file_sha256": "2492e92b9b8d73ecc7022884d68569e4401df231e19012c41eb9ed54d362856a"
   }
- },
+ ],
+ "credits": "Producer of the 1/m_t^2 tables and of Phase 4C: Claude Opus 5.5. Stage 3 exact reduction: GPT 6.3 Astra. Independent certifications: Claude Opus 5.5 (Stage 3), Gemini 4 Neon (Phase 4C and the final tables), GPT 6.3 Astra (basis bridge, D0937 = D0939, unit erratum). Release steward: Claude Opus 5.5.",
  "review_verdict": "PASS-WITH-FINDINGS",
  "release_counts": {
   "release": 0,
   "release-with-label": 2,
   "withhold": 0
  },
- "graphs": [
-  {
-   "display_name": "D0949",
-   "stable_id": "64062692809c7d4f781d9583356b8b08",
-   "cell": "gg-two_loop_born-1",
-   "key": "64062692809c7d4f781d9583356b8b08|gg-two_loop_born-1",
-   "integral_family": "Md5b063bf99",
-   "dashboard_family": "light-box-both-beams-top-line",
-   "n_l_power": "n_l^1",
-   "decision": "release-with-label",
-   "labels_verbatim": [
-    "archived 500 GeV phase-space point only",
-    "single bare Feynman-gauge graph (not gauge invariant alone)",
-    "zero orders eps^-4..eps^-2 with the prior review classes and bounds (eps^-4 VERIFIED-ZERO; eps^-3, eps^-2 CONSISTENT-WITH-ZERO)",
-    "eps^-1, eps^0 independent agreement as in the prior review (<= 3.289e-22 relative, 4 conventions)",
-    "coefficient rows independently regenerated from clean P origin/main (this supplement): 34 observable cells (32 c_j + sums c20+c21, c27+c28) x 6 probes, 0 mismatches, kappa = 1",
-    "per-cell pull classification from Check C: c22 eps^0, c24 eps^0, c33 eps^-4 AMF-CONFIRMED-BY-DIRECT-INTEGRATION (v15 / followup SD references off by 3.1-3.6 sigma_SD)",
-    "NON-PRODUCTION history and its resolution: pulls resolved in favour of AMF by own direct integration; coefficient rows regenerated; zero orders by prior own bounds",
-    "public package: fresh authoring + 0-hit privacy scan (binding, Check D)"
-   ],
-   "values_GeV-2": {
-    "raw|mu=m_t": {
-     "-4": {
-      "value": "-9.800235539213713543660280246917e-32",
-      "second_component": "-1.682139501243808277983400029437e-32",
-      "shipped_as": "0 +- 9.800e-31",
-      "zero_class": "VERIFIED-ZERO"
-     },
-     "-3": {
-      "value": "-1.137958237010911969174317151184e-30",
-      "second_component": "-2.411888693324113303153866590613e-31",
-      "shipped_as": "0 +- 2.808e-29",
-      "zero_class": "CONSISTENT-WITH-ZERO"
-     },
-     "-2": {
-      "value": "-7.080158703201927346907966355735e-30",
-      "second_component": "-1.629917223119459912032076847409e-30",
-      "shipped_as": "0 +- 2.828e-28",
-      "zero_class": "CONSISTENT-WITH-ZERO"
-     },
-     "-1": {
-      "value": "-1.439876920946580497816250732200e-7",
-      "second_component": "9.425302608328853168081249029487e-8",
-      "shipped_uncertainty_abs": "1.636e-19"
-     },
-     "0": {
-      "value": "-2.388435210664685710404656110303e-5",
-      "second_component": "2.036753895701477626445891105479e-5",
-      "shipped_uncertainty_abs": "8.659e-19"
-     }
-    },
-    "exp|mu=m_t": {
-     "-4": {
-      "value": "-9.800235539213713543660280246917e-32",
-      "second_component": "-1.682139501243808277983400029437e-32",
-      "shipped_as": "0 +- 9.800e-31",
-      "zero_class": "VERIFIED-ZERO"
-     },
-     "-3": {
-      "value": "-1.251095226470089490800209237495e-30",
-      "second_component": "-2.606080147457628834665951952177e-31",
-      "shipped_as": "0 +- 2.859e-29",
-      "zero_class": "CONSISTENT-WITH-ZERO"
-     },
-     "-2": {
-      "value": "-8.459157786610423559086054639592e-30",
-      "second_component": "-1.919562245208160649094352194150e-30",
-      "shipped_as": "0 +- 3.155e-28",
-      "zero_class": "CONSISTENT-WITH-ZERO"
-     },
-     "-1": {
-      "value": "-1.439876920946580497816340301920e-7",
-      "second_component": "9.425302608328853168081044363639e-8",
-      "shipped_uncertainty_abs": "2.020e-19"
-     },
-     "0": {
-      "value": "-2.405057600950696757005431114010e-5",
-      "second_component": "2.047634760325407008314573495692e-5",
-      "shipped_uncertainty_abs": "1.076e-18"
-     }
-    },
-    "raw|mu^2=1GeV^2": {
-     "-4": {
-      "value": "-9.800235539213713543660280246917e-32",
-      "second_component": "-1.682139501243808277983400029437e-32",
-      "shipped_as": "0 +- 9.800e-31",
-      "zero_class": "VERIFIED-ZERO"
-     },
-     "-3": {
-      "value": "8.828598165177785352755147387926e-31",
-      "second_component": "1.056699239145074346064272611793e-31",
-      "shipped_as": "0 +- 3.728e-29",
-      "zero_class": "CONSISTENT-WITH-ZERO"
-     },
-     "-2": {
-      "value": "-4.450081642826819271650895768323e-30",
-      "second_component": "-2.327103376324938584669229802663e-31",
-      "shipped_as": "0 +- 9.567e-28",
-      "zero_class": "CONSISTENT-WITH-ZERO"
-     },
-     "-1": {
-      "value": "-1.439876920946580497815777982488e-7",
-      "second_component": "9.425302608328853168081940404746e-8",
-      "shipped_uncertainty_abs": "8.235e-20"
-     },
-     "0": {
-      "value": "-2.091531195953463312592217512944e-5",
-      "second_component": "1.842403243672045326820252968203e-5",
-      "shipped_uncertainty_abs": "1.354e-19"
-     }
-    },
-    "exp|mu^2=1GeV^2": {
-     "-4": {
-      "value": "-9.800235539213713543660280246917e-32",
-      "second_component": "-1.682139501243808277983400029437e-32",
-      "shipped_as": "0 +- 9.800e-31",
-      "zero_class": "VERIFIED-ZERO"
-     },
-     "-3": {
-      "value": "7.697228270586010136496226524811e-31",
-      "second_component": "8.625077850115588145521872502288e-32",
-      "shipped_as": "0 +- 3.677e-29",
-      "zero_class": "CONSISTENT-WITH-ZERO"
-     },
-     "-2": {
-      "value": "-3.496185053410146457549966666350e-30",
-      "second_component": "-1.219307017792675336275540429294e-31",
-      "shipped_as": "0 +- 9.139e-28",
-      "zero_class": "CONSISTENT-WITH-ZERO"
-     },
-     "-1": {
-      "value": "-1.439876920946580497815823723935e-7",
-      "second_component": "9.425302608328853168081920149977e-8",
-      "shipped_uncertainty_abs": "5.395e-20"
-     },
-     "0": {
-      "value": "-2.108153586239474359192986832006e-5",
-      "second_component": "1.853284108295974708688936258559e-5",
-      "shipped_uncertainty_abs": "5.733e-20"
-     }
-    }
-   },
-   "values_source": "binding release table of the review supplement, copied unchanged"
-  },
-  {
-   "display_name": "D0951",
-   "stable_id": "bff6d6ea973c3fd55748a9f99fb351d2",
-   "cell": "gg-two_loop_born-1",
-   "key": "bff6d6ea973c3fd55748a9f99fb351d2|gg-two_loop_born-1",
-   "integral_family": "Md5b063bf99",
-   "dashboard_family": "light-box-both-beams-top-line",
-   "n_l_power": "n_l^1",
-   "decision": "release-with-label",
-   "labels_verbatim": [
-    "archived 500 GeV phase-space point only",
-    "single bare Feynman-gauge graph (not gauge invariant alone)",
-    "zero orders eps^-4..eps^-2 with the prior review classes and bounds (eps^-4 VERIFIED-ZERO; eps^-3, eps^-2 CONSISTENT-WITH-ZERO)",
-    "eps^-1, eps^0 independent agreement as in the prior review (<= 3.289e-22 relative, 4 conventions)",
-    "coefficient rows independently regenerated from clean P origin/main (this supplement): 34 observable cells (32 c_j + sums c20+c21, c27+c28) x 6 probes, 0 mismatches, kappa = 1",
-    "per-cell pull classification from Check C: c22 eps^0, c24 eps^0, c33 eps^-4 AMF-CONFIRMED-BY-DIRECT-INTEGRATION (v15 / followup SD references off by 3.1-3.6 sigma_SD)",
-    "NON-PRODUCTION history and its resolution: pulls resolved in favour of AMF by own direct integration; coefficient rows regenerated; zero orders by prior own bounds",
-    "public package: fresh authoring + 0-hit privacy scan (binding, Check D)",
-    "D0951 = D0949 by direct computation (exact numerator polynomial, colour pivots and coefficient rows identical at 2 fresh primes; light-quark loop orientation reversed)"
-   ],
-   "values_GeV-2": {
-    "raw|mu=m_t": {
-     "-4": {
-      "value": "-9.800235539213713543660280246917e-32",
-      "second_component": "-1.682139501243808277983400029437e-32",
-      "shipped_as": "0 +- 9.800e-31",
-      "zero_class": "VERIFIED-ZERO"
-     },
-     "-3": {
-      "value": "-1.137958237010911969174317151184e-30",
-      "second_component": "-2.411888693324113303153866590613e-31",
-      "shipped_as": "0 +- 2.808e-29",
-      "zero_class": "CONSISTENT-WITH-ZERO"
-     },
-     "-2": {
-      "value": "-7.080158703201927346907966355735e-30",
-      "second_component": "-1.629917223119459912032076847409e-30",
-      "shipped_as": "0 +- 2.828e-28",
-      "zero_class": "CONSISTENT-WITH-ZERO"
-     },
-     "-1": {
-      "value": "-1.439876920946580497816250732200e-7",
-      "second_component": "9.425302608328853168081249029487e-8",
-      "shipped_uncertainty_abs": "1.636e-19"
-     },
-     "0": {
-      "value": "-2.388435210664685710404656110303e-5",
-      "second_component": "2.036753895701477626445891105479e-5",
-      "shipped_uncertainty_abs": "8.659e-19"
-     }
-    },
-    "exp|mu=m_t": {
-     "-4": {
-      "value": "-9.800235539213713543660280246917e-32",
-      "second_component": "-1.682139501243808277983400029437e-32",
-      "shipped_as": "0 +- 9.800e-31",
-      "zero_class": "VERIFIED-ZERO"
-     },
-     "-3": {
-      "value": "-1.251095226470089490800209237495e-30",
-      "second_component": "-2.606080147457628834665951952177e-31",
-      "shipped_as": "0 +- 2.859e-29",
-      "zero_class": "CONSISTENT-WITH-ZERO"
-     },
-     "-2": {
-      "value": "-8.459157786610423559086054639592e-30",
-      "second_component": "-1.919562245208160649094352194150e-30",
-      "shipped_as": "0 +- 3.155e-28",
-      "zero_class": "CONSISTENT-WITH-ZERO"
-     },
-     "-1": {
-      "value": "-1.439876920946580497816340301920e-7",
-      "second_component": "9.425302608328853168081044363639e-8",
-      "shipped_uncertainty_abs": "2.020e-19"
-     },
-     "0": {
-      "value": "-2.405057600950696757005431114010e-5",
-      "second_component": "2.047634760325407008314573495692e-5",
-      "shipped_uncertainty_abs": "1.076e-18"
-     }
-    },
-    "raw|mu^2=1GeV^2": {
-     "-4": {
-      "value": "-9.800235539213713543660280246917e-32",
-      "second_component": "-1.682139501243808277983400029437e-32",
-      "shipped_as": "0 +- 9.800e-31",
-      "zero_class": "VERIFIED-ZERO"
-     },
-     "-3": {
-      "value": "8.828598165177785352755147387926e-31",
-      "second_component": "1.056699239145074346064272611793e-31",
-      "shipped_as": "0 +- 3.728e-29",
-      "zero_class": "CONSISTENT-WITH-ZERO"
-     },
-     "-2": {
-      "value": "-4.450081642826819271650895768323e-30",
-      "second_component": "-2.327103376324938584669229802663e-31",
-      "shipped_as": "0 +- 9.567e-28",
-      "zero_class": "CONSISTENT-WITH-ZERO"
-     },
-     "-1": {
-      "value": "-1.439876920946580497815777982488e-7",
-      "second_component": "9.425302608328853168081940404746e-8",
-      "shipped_uncertainty_abs": "8.235e-20"
-     },
-     "0": {
-      "value": "-2.091531195953463312592217512944e-5",
-      "second_component": "1.842403243672045326820252968203e-5",
-      "shipped_uncertainty_abs": "1.354e-19"
-     }
-    },
-    "exp|mu^2=1GeV^2": {
-     "-4": {
-      "value": "-9.800235539213713543660280246917e-32",
-      "second_component": "-1.682139501243808277983400029437e-32",
-      "shipped_as": "0 +- 9.800e-31",
-      "zero_class": "VERIFIED-ZERO"
-     },
-     "-3": {
-      "value": "7.697228270586010136496226524811e-31",
-      "second_component": "8.625077850115588145521872502288e-32",
-      "shipped_as": "0 +- 3.677e-29",
-      "zero_class": "CONSISTENT-WITH-ZERO"
-     },
-     "-2": {
-      "value": "-3.496185053410146457549966666350e-30",
-      "second_component": "-1.219307017792675336275540429294e-31",
-      "shipped_as": "0 +- 9.139e-28",
-      "zero_class": "CONSISTENT-WITH-ZERO"
-     },
-     "-1": {
-      "value": "-1.439876920946580497815823723935e-7",
-      "second_component": "9.425302608328853168081920149977e-8",
-      "shipped_uncertainty_abs": "5.395e-20"
-     },
-     "0": {
-      "value": "-2.108153586239474359192986832006e-5",
-      "second_component": "1.853284108295974708688936258559e-5",
-      "shipped_uncertainty_abs": "5.733e-20"
-     }
-    }
-   },
-   "values_source": "the binding release table states that D0951 has the same values and shipped uncertainties as D0949 in all 4 conventions; the D0949 entries are repeated here unchanged",
-   "identical_to": "64062692809c7d4f781d9583356b8b08|gg-two_loop_born-1"
-  }
- ],
  "display_name_clashes": [
   {
    "display_name": "D0949",
@@ -350,7 +219,768 @@
    "note": "different graph (n_l^0 cell, massless-bubble-insertions group); not part of this package"
   }
  ],
- "review_summary": {
+ "graphs": [
+  {
+   "display_name": "D0949",
+   "stable_id": "64062692809c7d4f781d9583356b8b08",
+   "cell": "gg-two_loop_born-1",
+   "key": "64062692809c7d4f781d9583356b8b08|gg-two_loop_born-1",
+   "integral_family": "Md5b063bf99",
+   "dashboard_family": "light-box-both-beams-top-line",
+   "n_l_power": "n_l^1",
+   "decision": "release-with-label",
+   "required_labels_verbatim": [
+    "archived500 only; physically normalised 1/((16 pi^2)^2 m_t^2) (GeV^-2, 't Hooft-Veltman / exp and raw charts); exact v2 unit-fix erratum dividing public v1 by exact rational m_t = binary64(173.3) = 3048725841497293/17592186044416 GeV, superseding the 1/m_t-normalised v1 tables discovered by full-amplitude 443/443 blind Catani closure.",
+    "archived500 kinematic point only; physically normalised 1/((16 pi^2)^2 m_t^2) (GeV^-2, 't Hooft-Veltman / exp and raw charts); exact errata v2 dividing public v1 values and uncertainties by exact rational binary64(173.3) = 3048725841497293/17592186044416 GeV, superseding the 1/m_t-normalised public v1 tables (0 discrepancies, 0 outward-rounding/zero-floor/chart-transport shortfalls across all 160 cells)."
+   ],
+   "labels_verbatim_v1": [
+    "archived 500 GeV phase-space point only",
+    "single bare Feynman-gauge graph (not gauge invariant alone)",
+    "zero orders eps^-4..eps^-2 with the prior review classes and bounds (eps^-4 VERIFIED-ZERO; eps^-3, eps^-2 CONSISTENT-WITH-ZERO)",
+    "eps^-1, eps^0 independent agreement as in the prior review (<= 3.289e-22 relative, 4 conventions)",
+    "coefficient rows independently regenerated from clean P origin/main (this supplement): 34 observable cells (32 c_j + sums c20+c21, c27+c28) x 6 probes, 0 mismatches, kappa = 1",
+    "per-cell pull classification from Check C: c22 eps^0, c24 eps^0, c33 eps^-4 AMF-CONFIRMED-BY-DIRECT-INTEGRATION (v15 / followup SD references off by 3.1-3.6 sigma_SD)",
+    "NON-PRODUCTION history and its resolution: pulls resolved in favour of AMF by own direct integration; coefficient rows regenerated; zero orders by prior own bounds",
+    "public package: fresh authoring + 0-hit privacy scan (binding, Check D)"
+   ],
+   "values_GeV-2": {
+    "raw|mu=m_t": {
+     "value_2ImS_GeV-2": {
+      "-4": {
+       "value": "0",
+       "bound_total": "5.654933641084823633645976237439347875739370025e-33",
+       "bound_35d": "5.6549336410848236336459762374393479e-33",
+       "bound": "5.65493364108482416e-33",
+       "class": "VERIFIED-ZERO",
+       "computed_residual_divided": "-5.655069555230070917918814435674893081915027004e-34",
+       "public_value": "-9.800235539213713543660280246917e-32"
+      },
+      "-3": {
+       "value": "0",
+       "bound_total": "1.620311598384304567681418497421396819905729697e-31",
+       "bound_35d": "1.6203115983843045676814184974213969e-31",
+       "bound": "1.62031159838430463e-31",
+       "class": "CONSISTENT-WITH-ZERO",
+       "computed_residual_divided": "-6.566406445533248093034730250622098722344882916e-33",
+       "public_value": "-1.137958237010911969174317151184e-30"
+      },
+      "-2": {
+       "value": "0",
+       "bound_total": "1.631852279284477677137838857089640386999075350e-30",
+       "bound_35d": "1.6318522792844776771378388570896404e-30",
+       "bound": "1.63185227928447774e-30",
+       "class": "CONSISTENT-WITH-ZERO",
+       "computed_residual_divided": "-4.085492615811844710006480282211902384583938201e-32",
+       "public_value": "-7.080158703201927346907966355735e-30"
+      },
+      "-1": {
+       "value": "-8.308580040084133891278890137274704396209252463e-10",
+       "u_total": "9.440276976341603535351854208623238382356744246e-22",
+       "u_abs_35d": "9.4402769763416035353518542086232384e-22",
+       "u_abs": "9.44027697634160516e-22",
+       "public_value": "-1.439876920946580497816250732200e-7"
+      },
+      "0": {
+       "value": "-1.378208430850943770179167850887875521913884194e-7",
+       "u_total": "4.996537795729947739157194718366102373064000515e-21",
+       "u_abs_35d": "4.9965377957299477391571947183661024e-21",
+       "u_abs": "4.99653779572994788e-21",
+       "public_value": "-2.388435210664685710404656110303e-5"
+      }
+     },
+     "second_component_minus2ReS_GeV-2": {
+      "-4": {
+       "value": "0",
+       "bound_total": "5.654933641084823633645976237439347875739370025e-33",
+       "bound_35d": "5.6549336410848236336459762374393479e-33",
+       "bound": "5.65493364108482416e-33",
+       "class": "VERIFIED-ZERO",
+       "computed_residual_divided": "-9.706517606715569345834222906917636736567418912e-35",
+       "public_value": "-1.682139501243808277983400029437e-32"
+      },
+      "-3": {
+       "value": "0",
+       "bound_total": "1.620311598384304567681418497421396819905729697e-31",
+       "bound_35d": "1.6203115983843045676814184974213969e-31",
+       "bound": "1.62031159838430463e-31",
+       "class": "CONSISTENT-WITH-ZERO",
+       "computed_residual_divided": "-1.391741888819453632389574336999651606225596673e-33",
+       "public_value": "-2.411888693324113303153866590613e-31"
+      },
+      "-2": {
+       "value": "0",
+       "bound_total": "1.631852279284477677137838857089640386999075350e-30",
+       "bound_35d": "1.6318522792844776771378388570896404e-30",
+       "bound": "1.63185227928447774e-30",
+       "class": "CONSISTENT-WITH-ZERO",
+       "computed_residual_divided": "-9.405177282858971754804330625892956879547752616e-33",
+       "public_value": "-1.629917223119459912032076847409e-30"
+      },
+      "-1": {
+       "value": "5.438720489514629284345248312065346179718213305e-10",
+       "u_total": "9.440276976341603535351854208623238382356744246e-22",
+       "u_abs_35d": "9.4402769763416035353518542086232384e-22",
+       "u_abs": "9.44027697634160516e-22",
+       "public_value": "9.425302608328853168081249029487e-8"
+      },
+      "0": {
+       "value": "1.175276339123760815252418154334123303110168777e-7",
+       "u_total": "4.996537795729947739157194718366102373064000515e-21",
+       "u_abs_35d": "4.9965377957299477391571947183661024e-21",
+       "u_abs": "4.99653779572994788e-21",
+       "public_value": "2.036753895701477626445891105479e-5"
+      }
+     }
+    },
+    "exp|mu=m_t": {
+     "value_2ImS_GeV-2": {
+      "-4": {
+       "value": "0",
+       "bound_total": "5.654933641084823633645976237439347875739370025e-33",
+       "bound_35d": "5.6549336410848236336459762374393479e-33",
+       "bound": "5.65493364108482416e-33",
+       "class": "VERIFIED-ZERO",
+       "computed_residual_divided": "-5.655069555230070917918814435674893081915027004e-34",
+       "public_value": "-9.800235539213713543660280246917e-32"
+      },
+      "-3": {
+       "value": "0",
+       "bound_total": "1.649740334679745996795290414575417915993761112e-31",
+       "bound_35d": "1.6497403346797459967952904145754180e-31",
+       "bound": "1.64974033467974607e-31",
+       "class": "CONSISTENT-WITH-ZERO",
+       "computed_residual_divided": "-7.219245392210556311176522214762964414690970285e-33",
+       "public_value": "-1.251095226470089490800209237495e-30"
+      },
+      "-2": {
+       "value": "0",
+       "bound_total": "1.820542412002308016750311737665422708975276779e-30",
+       "bound_35d": "1.8205424120023080167503117376654228e-30",
+       "bound": "1.82054241200230829e-30",
+       "class": "CONSISTENT-WITH-ZERO",
+       "computed_residual_divided": "-4.881222034974277555773431775126914696775989445e-32",
+       "public_value": "-8.459157786610423559086054639592e-30"
+      },
+      "-1": {
+       "value": "-8.308580040084133891279406985053123322892022925e-10",
+       "u_total": "1.165608770917484055098456326492600326427910964e-21",
+       "u_abs_35d": "1.1656087709174840550984563264926004e-21",
+       "u_abs": "1.16560877091748409e-21",
+       "public_value": "-1.439876920946580497816340301920e-7"
+      },
+      "0": {
+       "value": "-1.387800115955393305961237473369470402026382783e-7",
+       "u_total": "6.208886324293132887554153501515089096219961375e-21",
+       "u_abs_35d": "6.2088863242931328875541535015150891e-21",
+       "u_abs": "6.20888632429313346e-21",
+       "public_value": "-2.405057600950696757005431114010e-5"
+      }
+     },
+     "second_component_minus2ReS_GeV-2": {
+      "-4": {
+       "value": "0",
+       "bound_total": "5.654933641084823633645976237439347875739370025e-33",
+       "bound_35d": "5.6549336410848236336459762374393479e-33",
+       "bound": "5.65493364108482416e-33",
+       "class": "VERIFIED-ZERO",
+       "computed_residual_divided": "-9.706517606715569345834222906917636736567418912e-35",
+       "public_value": "-1.682139501243808277983400029437e-32"
+      },
+      "-3": {
+       "value": "0",
+       "bound_total": "1.649740334679745996795290414575417915993761112e-31",
+       "bound_35d": "1.6497403346797459967952904145754180e-31",
+       "bound": "1.64974033467974607e-31",
+       "class": "CONSISTENT-WITH-ZERO",
+       "computed_residual_divided": "-1.503796969104228888461644523581359473550648532e-33",
+       "public_value": "-2.606080147457628834665951952177e-31"
+      },
+      "-2": {
+       "value": "0",
+       "bound_total": "1.820542412002308016750311737665422708975276779e-30",
+       "bound_35d": "1.8205424120023080167503117376654228e-30",
+       "bound": "1.82054241200230829e-30",
+       "class": "CONSISTENT-WITH-ZERO",
+       "computed_residual_divided": "-1.107652766998361525198391125509695306695354340e-32",
+       "public_value": "-1.919562245208160649094352194150e-30"
+      },
+      "-1": {
+       "value": "5.438720489514629284345130212903199613078528551e-10",
+       "u_total": "1.165608770917484055098456326492600326427910964e-21",
+       "u_abs_35d": "1.1656087709174840550984563264926004e-21",
+       "u_abs": "1.16560877091748409e-21",
+       "public_value": "9.425302608328853168081044363639e-8"
+      },
+      "0": {
+       "value": "1.181554968450898369294475209605060204314861513e-7",
+       "u_total": "6.208886324293132887554153501515089096219961375e-21",
+       "u_abs_35d": "6.2088863242931328875541535015150891e-21",
+       "u_abs": "6.20888632429313346e-21",
+       "public_value": "2.047634760325407008314573495692e-5"
+      }
+     }
+    },
+    "raw|mu^2=1GeV^2": {
+     "value_2ImS_GeV-2": {
+      "-4": {
+       "value": "0",
+       "bound_total": "5.654933641084823633645976237439347875739370025e-33",
+       "bound_35d": "5.6549336410848236336459762374393479e-33",
+       "bound": "5.65493364108482416e-33",
+       "class": "VERIFIED-ZERO",
+       "computed_residual_divided": "-5.655069555230070917918814435674893081915027004e-34",
+       "public_value": "-9.800235539213713543660280246917e-32"
+      },
+      "-3": {
+       "value": "0",
+       "bound_total": "2.151182919792267602676755042160600906199629740e-31",
+       "bound_35d": "2.1511829197922676026767550421606010e-31",
+       "bound": "2.15118291979226794e-31",
+       "class": "CONSISTENT-WITH-ZERO",
+       "computed_residual_divided": "5.094401711008531317708440149899629474209611346e-33",
+       "public_value": "8.828598165177785352755147387926e-31"
+      },
+      "-2": {
+       "value": "0",
+       "bound_total": "5.520484708597806908478679047304310319101893166e-30",
+       "bound_35d": "5.5204847085978069084786790473043104e-30",
+       "bound": "5.52048470859780748e-30",
+       "class": "CONSISTENT-WITH-ZERO",
+       "computed_residual_divided": "-2.567848610979122319515468804536867185024422308e-32",
+       "public_value": "-4.450081642826819271650895768323e-30"
+      },
+      "-1": {
+       "value": "-8.308580040084133891276162210488784027086418862e-10",
+       "u_total": "4.751875360646277818681083093399289250685072669e-22",
+       "u_abs_35d": "4.7518753606462778186810830933992893e-22",
+       "u_abs": "4.75187536064627789e-22",
+       "public_value": "-1.439876920946580497815777982488e-7"
+      },
+      "0": {
+       "value": "-1.206884706262817758445073146764459462433549813e-7",
+       "u_total": "7.813040969417195101996583495401394922195007157e-22",
+       "u_abs_35d": "7.8130409694171951019965834954013950e-22",
+       "u_abs": "7.81304096941719553e-22",
+       "public_value": "-2.091531195953463312592217512944e-5"
+      }
+     },
+     "second_component_minus2ReS_GeV-2": {
+      "-4": {
+       "value": "0",
+       "bound_total": "5.654933641084823633645976237439347875739370025e-33",
+       "bound_35d": "5.6549336410848236336459762374393479e-33",
+       "bound": "5.65493364108482416e-33",
+       "class": "VERIFIED-ZERO",
+       "computed_residual_divided": "-9.706517606715569345834222906917636736567418912e-35",
+       "public_value": "-1.682139501243808277983400029437e-32"
+      },
+      "-3": {
+       "value": "0",
+       "bound_total": "2.151182919792267602676755042160600906199629740e-31",
+       "bound_35d": "2.1511829197922676026767550421606010e-31",
+       "bound": "2.15118291979226794e-31",
+       "class": "CONSISTENT-WITH-ZERO",
+       "computed_residual_divided": "6.097514363214508232796076285019792522364604551e-34",
+       "public_value": "1.056699239145074346064272611793e-31"
+      },
+      "-2": {
+       "value": "0",
+       "bound_total": "5.520484708597806908478679047304310319101893166e-30",
+       "bound_35d": "5.5204847085978069084786790473043104e-30",
+       "bound": "5.52048470859780748e-30",
+       "class": "CONSISTENT-WITH-ZERO",
+       "computed_residual_divided": "-1.342817874394078725913740350108479479831812373e-33",
+       "public_value": "-2.327103376324938584669229802663e-31"
+      },
+      "-1": {
+       "value": "5.438720489514629284345647259127665856552976704e-10",
+       "u_total": "4.751875360646277818681083093399289250685072669e-22",
+       "u_abs_35d": "4.7518753606462778186810830933992893e-22",
+       "u_abs": "4.75187536064627789e-22",
+       "public_value": "9.425302608328853168081940404746e-8"
+      },
+      "0": {
+       "value": "1.063129396233147839559396319426135925055146140e-7",
+       "u_total": "7.813040969417195101996583495401394922195007157e-22",
+       "u_abs_35d": "7.8130409694171951019965834954013950e-22",
+       "u_abs": "7.81304096941719553e-22",
+       "public_value": "1.842403243672045326820252968203e-5"
+      }
+     }
+    },
+    "exp|mu^2=1GeV^2": {
+     "value_2ImS_GeV-2": {
+      "-4": {
+       "value": "0",
+       "bound_total": "5.654933641084823633645976237439347875739370025e-33",
+       "bound_35d": "5.6549336410848236336459762374393479e-33",
+       "bound": "5.65493364108482416e-33",
+       "class": "VERIFIED-ZERO",
+       "computed_residual_divided": "-5.655069555230070917918814435674893081915027004e-34",
+       "public_value": "-9.800235539213713543660280246917e-32"
+      },
+      "-3": {
+       "value": "0",
+       "bound_total": "2.121754183496826173562883125006579810111598325e-31",
+       "bound_35d": "2.1217541834968261735628831250065799e-31",
+       "bound": "2.12175418349682628e-31",
+       "class": "CONSISTENT-WITH-ZERO",
+       "computed_residual_divided": "4.441562764331223099566648185755878611638480699e-33",
+       "public_value": "7.697228270586010136496226524811e-31"
+      },
+      "-2": {
+       "value": "0",
+       "bound_total": "5.273514137334102366111283350403897983304296190e-30",
+       "bound_35d": "5.2735141373341023661112833504038980e-30",
+       "bound": "5.27351413733410304e-30",
+       "class": "CONSISTENT-WITH-ZERO",
+       "computed_residual_divided": "-2.017417803468058989149518884464926330070734422e-32",
+       "public_value": "-3.496185053410146457549966666350e-30"
+      },
+      "-1": {
+       "value": "-8.308580040084133891276426154210653617374931887e-10",
+       "u_total": "3.113098672821696275869392020508702723429989927e-22",
+       "u_abs_35d": "3.1130986728216962758693920205087028e-22",
+       "u_abs": "3.11309867282169636e-22",
+       "public_value": "-1.439876920946580497815823723935e-7"
+      },
+      "0": {
+       "value": "-1.216476391367267294227139489012355554317758108e-7",
+       "u_total": "3.308136180034621825682896098902518507307531465e-22",
+       "u_abs_35d": "3.3081361800346218256828960989025186e-22",
+       "u_abs": "3.30813618003462193e-22",
+       "public_value": "-2.108153586239474359192986832006e-5"
+      }
+     },
+     "second_component_minus2ReS_GeV-2": {
+      "-4": {
+       "value": "0",
+       "bound_total": "5.654933641084823633645976237439347875739370025e-33",
+       "bound_35d": "5.6549336410848236336459762374393479e-33",
+       "bound": "5.65493364108482416e-33",
+       "class": "VERIFIED-ZERO",
+       "computed_residual_divided": "-9.706517606715569345834222906917636736567418912e-35",
+       "public_value": "-1.682139501243808277983400029437e-32"
+      },
+      "-3": {
+       "value": "0",
+       "bound_total": "2.121754183496826173562883125006579810111598325e-31",
+       "bound_35d": "2.1217541834968261735628831250065799e-31",
+       "bound": "2.12175418349682628e-31",
+       "class": "CONSISTENT-WITH-ZERO",
+       "computed_residual_divided": "4.976963560366755672075374419201559781024068649e-34",
+       "public_value": "8.625077850115588145521872502288e-32"
+      },
+      "-2": {
+       "value": "0",
+       "bound_total": "5.273514137334102366111283350403897983304296190e-30",
+       "bound_35d": "5.2735141373341023661112833504038980e-30",
+       "bound": "5.27351413733410304e-30",
+       "class": "CONSISTENT-WITH-ZERO",
+       "computed_residual_divided": "-7.035816605843480994157913205632362158914691905e-34",
+       "public_value": "-1.219307017792675336275540429294e-31"
+      },
+      "-1": {
+       "value": "5.438720489514629284345635571436379070633374129e-10",
+       "u_total": "3.113098672821696275869392020508702723429989927e-22",
+       "u_abs_35d": "3.1130986728216962758693920205087028e-22",
+       "u_abs": "3.11309867282169636e-22",
+       "public_value": "9.425302608328853168081920149977e-8"
+      },
+      "0": {
+       "value": "1.069408025560285393601453894110229202486002148e-7",
+       "u_total": "3.308136180034621825682896098902518507307531465e-22",
+       "u_abs_35d": "3.3081361800346218256828960989025186e-22",
+       "u_abs": "3.30813618003462193e-22",
+       "public_value": "1.853284108295974708688936258559e-5"
+      }
+     }
+    }
+   },
+   "values_source": "certified errata v2 table, copied verbatim (sha256 of its canonical JSON pinned in verify.py); public_value is the superseded v1 value of the same cell"
+  },
+  {
+   "display_name": "D0951",
+   "stable_id": "bff6d6ea973c3fd55748a9f99fb351d2",
+   "cell": "gg-two_loop_born-1",
+   "key": "bff6d6ea973c3fd55748a9f99fb351d2|gg-two_loop_born-1",
+   "integral_family": "Md5b063bf99",
+   "dashboard_family": "light-box-both-beams-top-line",
+   "n_l_power": "n_l^1",
+   "decision": "release-with-label",
+   "required_labels_verbatim": [
+    "archived500 only; physically normalised 1/((16 pi^2)^2 m_t^2) (GeV^-2, 't Hooft-Veltman / exp and raw charts); exact v2 unit-fix erratum dividing public v1 by exact rational m_t = binary64(173.3) = 3048725841497293/17592186044416 GeV, superseding the 1/m_t-normalised v1 tables discovered by full-amplitude 443/443 blind Catani closure.",
+    "archived500 kinematic point only; physically normalised 1/((16 pi^2)^2 m_t^2) (GeV^-2, 't Hooft-Veltman / exp and raw charts); exact errata v2 dividing public v1 values and uncertainties by exact rational binary64(173.3) = 3048725841497293/17592186044416 GeV, superseding the 1/m_t-normalised public v1 tables (0 discrepancies, 0 outward-rounding/zero-floor/chart-transport shortfalls across all 160 cells)."
+   ],
+   "labels_verbatim_v1": [
+    "archived 500 GeV phase-space point only",
+    "single bare Feynman-gauge graph (not gauge invariant alone)",
+    "zero orders eps^-4..eps^-2 with the prior review classes and bounds (eps^-4 VERIFIED-ZERO; eps^-3, eps^-2 CONSISTENT-WITH-ZERO)",
+    "eps^-1, eps^0 independent agreement as in the prior review (<= 3.289e-22 relative, 4 conventions)",
+    "coefficient rows independently regenerated from clean P origin/main (this supplement): 34 observable cells (32 c_j + sums c20+c21, c27+c28) x 6 probes, 0 mismatches, kappa = 1",
+    "per-cell pull classification from Check C: c22 eps^0, c24 eps^0, c33 eps^-4 AMF-CONFIRMED-BY-DIRECT-INTEGRATION (v15 / followup SD references off by 3.1-3.6 sigma_SD)",
+    "NON-PRODUCTION history and its resolution: pulls resolved in favour of AMF by own direct integration; coefficient rows regenerated; zero orders by prior own bounds",
+    "public package: fresh authoring + 0-hit privacy scan (binding, Check D)",
+    "D0951 = D0949 by direct computation (exact numerator polynomial, colour pivots and coefficient rows identical at 2 fresh primes; light-quark loop orientation reversed)"
+   ],
+   "values_GeV-2": {
+    "raw|mu=m_t": {
+     "value_2ImS_GeV-2": {
+      "-4": {
+       "value": "0",
+       "bound_total": "5.654933641084823633645976237439347875739370025e-33",
+       "bound_35d": "5.6549336410848236336459762374393479e-33",
+       "bound": "5.65493364108482416e-33",
+       "class": "VERIFIED-ZERO",
+       "computed_residual_divided": "-5.655069555230070917918814435674893081915027004e-34",
+       "public_value": "-9.800235539213713543660280246917e-32"
+      },
+      "-3": {
+       "value": "0",
+       "bound_total": "1.620311598384304567681418497421396819905729697e-31",
+       "bound_35d": "1.6203115983843045676814184974213969e-31",
+       "bound": "1.62031159838430463e-31",
+       "class": "CONSISTENT-WITH-ZERO",
+       "computed_residual_divided": "-6.566406445533248093034730250622098722344882916e-33",
+       "public_value": "-1.137958237010911969174317151184e-30"
+      },
+      "-2": {
+       "value": "0",
+       "bound_total": "1.631852279284477677137838857089640386999075350e-30",
+       "bound_35d": "1.6318522792844776771378388570896404e-30",
+       "bound": "1.63185227928447774e-30",
+       "class": "CONSISTENT-WITH-ZERO",
+       "computed_residual_divided": "-4.085492615811844710006480282211902384583938201e-32",
+       "public_value": "-7.080158703201927346907966355735e-30"
+      },
+      "-1": {
+       "value": "-8.308580040084133891278890137274704396209252463e-10",
+       "u_total": "9.440276976341603535351854208623238382356744246e-22",
+       "u_abs_35d": "9.4402769763416035353518542086232384e-22",
+       "u_abs": "9.44027697634160516e-22",
+       "public_value": "-1.439876920946580497816250732200e-7"
+      },
+      "0": {
+       "value": "-1.378208430850943770179167850887875521913884194e-7",
+       "u_total": "4.996537795729947739157194718366102373064000515e-21",
+       "u_abs_35d": "4.9965377957299477391571947183661024e-21",
+       "u_abs": "4.99653779572994788e-21",
+       "public_value": "-2.388435210664685710404656110303e-5"
+      }
+     },
+     "second_component_minus2ReS_GeV-2": {
+      "-4": {
+       "value": "0",
+       "bound_total": "5.654933641084823633645976237439347875739370025e-33",
+       "bound_35d": "5.6549336410848236336459762374393479e-33",
+       "bound": "5.65493364108482416e-33",
+       "class": "VERIFIED-ZERO",
+       "computed_residual_divided": "-9.706517606715569345834222906917636736567418912e-35",
+       "public_value": "-1.682139501243808277983400029437e-32"
+      },
+      "-3": {
+       "value": "0",
+       "bound_total": "1.620311598384304567681418497421396819905729697e-31",
+       "bound_35d": "1.6203115983843045676814184974213969e-31",
+       "bound": "1.62031159838430463e-31",
+       "class": "CONSISTENT-WITH-ZERO",
+       "computed_residual_divided": "-1.391741888819453632389574336999651606225596673e-33",
+       "public_value": "-2.411888693324113303153866590613e-31"
+      },
+      "-2": {
+       "value": "0",
+       "bound_total": "1.631852279284477677137838857089640386999075350e-30",
+       "bound_35d": "1.6318522792844776771378388570896404e-30",
+       "bound": "1.63185227928447774e-30",
+       "class": "CONSISTENT-WITH-ZERO",
+       "computed_residual_divided": "-9.405177282858971754804330625892956879547752616e-33",
+       "public_value": "-1.629917223119459912032076847409e-30"
+      },
+      "-1": {
+       "value": "5.438720489514629284345248312065346179718213305e-10",
+       "u_total": "9.440276976341603535351854208623238382356744246e-22",
+       "u_abs_35d": "9.4402769763416035353518542086232384e-22",
+       "u_abs": "9.44027697634160516e-22",
+       "public_value": "9.425302608328853168081249029487e-8"
+      },
+      "0": {
+       "value": "1.175276339123760815252418154334123303110168777e-7",
+       "u_total": "4.996537795729947739157194718366102373064000515e-21",
+       "u_abs_35d": "4.9965377957299477391571947183661024e-21",
+       "u_abs": "4.99653779572994788e-21",
+       "public_value": "2.036753895701477626445891105479e-5"
+      }
+     }
+    },
+    "exp|mu=m_t": {
+     "value_2ImS_GeV-2": {
+      "-4": {
+       "value": "0",
+       "bound_total": "5.654933641084823633645976237439347875739370025e-33",
+       "bound_35d": "5.6549336410848236336459762374393479e-33",
+       "bound": "5.65493364108482416e-33",
+       "class": "VERIFIED-ZERO",
+       "computed_residual_divided": "-5.655069555230070917918814435674893081915027004e-34",
+       "public_value": "-9.800235539213713543660280246917e-32"
+      },
+      "-3": {
+       "value": "0",
+       "bound_total": "1.649740334679745996795290414575417915993761112e-31",
+       "bound_35d": "1.6497403346797459967952904145754180e-31",
+       "bound": "1.64974033467974607e-31",
+       "class": "CONSISTENT-WITH-ZERO",
+       "computed_residual_divided": "-7.219245392210556311176522214762964414690970285e-33",
+       "public_value": "-1.251095226470089490800209237495e-30"
+      },
+      "-2": {
+       "value": "0",
+       "bound_total": "1.820542412002308016750311737665422708975276779e-30",
+       "bound_35d": "1.8205424120023080167503117376654228e-30",
+       "bound": "1.82054241200230829e-30",
+       "class": "CONSISTENT-WITH-ZERO",
+       "computed_residual_divided": "-4.881222034974277555773431775126914696775989445e-32",
+       "public_value": "-8.459157786610423559086054639592e-30"
+      },
+      "-1": {
+       "value": "-8.308580040084133891279406985053123322892022925e-10",
+       "u_total": "1.165608770917484055098456326492600326427910964e-21",
+       "u_abs_35d": "1.1656087709174840550984563264926004e-21",
+       "u_abs": "1.16560877091748409e-21",
+       "public_value": "-1.439876920946580497816340301920e-7"
+      },
+      "0": {
+       "value": "-1.387800115955393305961237473369470402026382783e-7",
+       "u_total": "6.208886324293132887554153501515089096219961375e-21",
+       "u_abs_35d": "6.2088863242931328875541535015150891e-21",
+       "u_abs": "6.20888632429313346e-21",
+       "public_value": "-2.405057600950696757005431114010e-5"
+      }
+     },
+     "second_component_minus2ReS_GeV-2": {
+      "-4": {
+       "value": "0",
+       "bound_total": "5.654933641084823633645976237439347875739370025e-33",
+       "bound_35d": "5.6549336410848236336459762374393479e-33",
+       "bound": "5.65493364108482416e-33",
+       "class": "VERIFIED-ZERO",
+       "computed_residual_divided": "-9.706517606715569345834222906917636736567418912e-35",
+       "public_value": "-1.682139501243808277983400029437e-32"
+      },
+      "-3": {
+       "value": "0",
+       "bound_total": "1.649740334679745996795290414575417915993761112e-31",
+       "bound_35d": "1.6497403346797459967952904145754180e-31",
+       "bound": "1.64974033467974607e-31",
+       "class": "CONSISTENT-WITH-ZERO",
+       "computed_residual_divided": "-1.503796969104228888461644523581359473550648532e-33",
+       "public_value": "-2.606080147457628834665951952177e-31"
+      },
+      "-2": {
+       "value": "0",
+       "bound_total": "1.820542412002308016750311737665422708975276779e-30",
+       "bound_35d": "1.8205424120023080167503117376654228e-30",
+       "bound": "1.82054241200230829e-30",
+       "class": "CONSISTENT-WITH-ZERO",
+       "computed_residual_divided": "-1.107652766998361525198391125509695306695354340e-32",
+       "public_value": "-1.919562245208160649094352194150e-30"
+      },
+      "-1": {
+       "value": "5.438720489514629284345130212903199613078528551e-10",
+       "u_total": "1.165608770917484055098456326492600326427910964e-21",
+       "u_abs_35d": "1.1656087709174840550984563264926004e-21",
+       "u_abs": "1.16560877091748409e-21",
+       "public_value": "9.425302608328853168081044363639e-8"
+      },
+      "0": {
+       "value": "1.181554968450898369294475209605060204314861513e-7",
+       "u_total": "6.208886324293132887554153501515089096219961375e-21",
+       "u_abs_35d": "6.2088863242931328875541535015150891e-21",
+       "u_abs": "6.20888632429313346e-21",
+       "public_value": "2.047634760325407008314573495692e-5"
+      }
+     }
+    },
+    "raw|mu^2=1GeV^2": {
+     "value_2ImS_GeV-2": {
+      "-4": {
+       "value": "0",
+       "bound_total": "5.654933641084823633645976237439347875739370025e-33",
+       "bound_35d": "5.6549336410848236336459762374393479e-33",
+       "bound": "5.65493364108482416e-33",
+       "class": "VERIFIED-ZERO",
+       "computed_residual_divided": "-5.655069555230070917918814435674893081915027004e-34",
+       "public_value": "-9.800235539213713543660280246917e-32"
+      },
+      "-3": {
+       "value": "0",
+       "bound_total": "2.151182919792267602676755042160600906199629740e-31",
+       "bound_35d": "2.1511829197922676026767550421606010e-31",
+       "bound": "2.15118291979226794e-31",
+       "class": "CONSISTENT-WITH-ZERO",
+       "computed_residual_divided": "5.094401711008531317708440149899629474209611346e-33",
+       "public_value": "8.828598165177785352755147387926e-31"
+      },
+      "-2": {
+       "value": "0",
+       "bound_total": "5.520484708597806908478679047304310319101893166e-30",
+       "bound_35d": "5.5204847085978069084786790473043104e-30",
+       "bound": "5.52048470859780748e-30",
+       "class": "CONSISTENT-WITH-ZERO",
+       "computed_residual_divided": "-2.567848610979122319515468804536867185024422308e-32",
+       "public_value": "-4.450081642826819271650895768323e-30"
+      },
+      "-1": {
+       "value": "-8.308580040084133891276162210488784027086418862e-10",
+       "u_total": "4.751875360646277818681083093399289250685072669e-22",
+       "u_abs_35d": "4.7518753606462778186810830933992893e-22",
+       "u_abs": "4.75187536064627789e-22",
+       "public_value": "-1.439876920946580497815777982488e-7"
+      },
+      "0": {
+       "value": "-1.206884706262817758445073146764459462433549813e-7",
+       "u_total": "7.813040969417195101996583495401394922195007157e-22",
+       "u_abs_35d": "7.8130409694171951019965834954013950e-22",
+       "u_abs": "7.81304096941719553e-22",
+       "public_value": "-2.091531195953463312592217512944e-5"
+      }
+     },
+     "second_component_minus2ReS_GeV-2": {
+      "-4": {
+       "value": "0",
+       "bound_total": "5.654933641084823633645976237439347875739370025e-33",
+       "bound_35d": "5.6549336410848236336459762374393479e-33",
+       "bound": "5.65493364108482416e-33",
+       "class": "VERIFIED-ZERO",
+       "computed_residual_divided": "-9.706517606715569345834222906917636736567418912e-35",
+       "public_value": "-1.682139501243808277983400029437e-32"
+      },
+      "-3": {
+       "value": "0",
+       "bound_total": "2.151182919792267602676755042160600906199629740e-31",
+       "bound_35d": "2.1511829197922676026767550421606010e-31",
+       "bound": "2.15118291979226794e-31",
+       "class": "CONSISTENT-WITH-ZERO",
+       "computed_residual_divided": "6.097514363214508232796076285019792522364604551e-34",
+       "public_value": "1.056699239145074346064272611793e-31"
+      },
+      "-2": {
+       "value": "0",
+       "bound_total": "5.520484708597806908478679047304310319101893166e-30",
+       "bound_35d": "5.5204847085978069084786790473043104e-30",
+       "bound": "5.52048470859780748e-30",
+       "class": "CONSISTENT-WITH-ZERO",
+       "computed_residual_divided": "-1.342817874394078725913740350108479479831812373e-33",
+       "public_value": "-2.327103376324938584669229802663e-31"
+      },
+      "-1": {
+       "value": "5.438720489514629284345647259127665856552976704e-10",
+       "u_total": "4.751875360646277818681083093399289250685072669e-22",
+       "u_abs_35d": "4.7518753606462778186810830933992893e-22",
+       "u_abs": "4.75187536064627789e-22",
+       "public_value": "9.425302608328853168081940404746e-8"
+      },
+      "0": {
+       "value": "1.063129396233147839559396319426135925055146140e-7",
+       "u_total": "7.813040969417195101996583495401394922195007157e-22",
+       "u_abs_35d": "7.8130409694171951019965834954013950e-22",
+       "u_abs": "7.81304096941719553e-22",
+       "public_value": "1.842403243672045326820252968203e-5"
+      }
+     }
+    },
+    "exp|mu^2=1GeV^2": {
+     "value_2ImS_GeV-2": {
+      "-4": {
+       "value": "0",
+       "bound_total": "5.654933641084823633645976237439347875739370025e-33",
+       "bound_35d": "5.6549336410848236336459762374393479e-33",
+       "bound": "5.65493364108482416e-33",
+       "class": "VERIFIED-ZERO",
+       "computed_residual_divided": "-5.655069555230070917918814435674893081915027004e-34",
+       "public_value": "-9.800235539213713543660280246917e-32"
+      },
+      "-3": {
+       "value": "0",
+       "bound_total": "2.121754183496826173562883125006579810111598325e-31",
+       "bound_35d": "2.1217541834968261735628831250065799e-31",
+       "bound": "2.12175418349682628e-31",
+       "class": "CONSISTENT-WITH-ZERO",
+       "computed_residual_divided": "4.441562764331223099566648185755878611638480699e-33",
+       "public_value": "7.697228270586010136496226524811e-31"
+      },
+      "-2": {
+       "value": "0",
+       "bound_total": "5.273514137334102366111283350403897983304296190e-30",
+       "bound_35d": "5.2735141373341023661112833504038980e-30",
+       "bound": "5.27351413733410304e-30",
+       "class": "CONSISTENT-WITH-ZERO",
+       "computed_residual_divided": "-2.017417803468058989149518884464926330070734422e-32",
+       "public_value": "-3.496185053410146457549966666350e-30"
+      },
+      "-1": {
+       "value": "-8.308580040084133891276426154210653617374931887e-10",
+       "u_total": "3.113098672821696275869392020508702723429989927e-22",
+       "u_abs_35d": "3.1130986728216962758693920205087028e-22",
+       "u_abs": "3.11309867282169636e-22",
+       "public_value": "-1.439876920946580497815823723935e-7"
+      },
+      "0": {
+       "value": "-1.216476391367267294227139489012355554317758108e-7",
+       "u_total": "3.308136180034621825682896098902518507307531465e-22",
+       "u_abs_35d": "3.3081361800346218256828960989025186e-22",
+       "u_abs": "3.30813618003462193e-22",
+       "public_value": "-2.108153586239474359192986832006e-5"
+      }
+     },
+     "second_component_minus2ReS_GeV-2": {
+      "-4": {
+       "value": "0",
+       "bound_total": "5.654933641084823633645976237439347875739370025e-33",
+       "bound_35d": "5.6549336410848236336459762374393479e-33",
+       "bound": "5.65493364108482416e-33",
+       "class": "VERIFIED-ZERO",
+       "computed_residual_divided": "-9.706517606715569345834222906917636736567418912e-35",
+       "public_value": "-1.682139501243808277983400029437e-32"
+      },
+      "-3": {
+       "value": "0",
+       "bound_total": "2.121754183496826173562883125006579810111598325e-31",
+       "bound_35d": "2.1217541834968261735628831250065799e-31",
+       "bound": "2.12175418349682628e-31",
+       "class": "CONSISTENT-WITH-ZERO",
+       "computed_residual_divided": "4.976963560366755672075374419201559781024068649e-34",
+       "public_value": "8.625077850115588145521872502288e-32"
+      },
+      "-2": {
+       "value": "0",
+       "bound_total": "5.273514137334102366111283350403897983304296190e-30",
+       "bound_35d": "5.2735141373341023661112833504038980e-30",
+       "bound": "5.27351413733410304e-30",
+       "class": "CONSISTENT-WITH-ZERO",
+       "computed_residual_divided": "-7.035816605843480994157913205632362158914691905e-34",
+       "public_value": "-1.219307017792675336275540429294e-31"
+      },
+      "-1": {
+       "value": "5.438720489514629284345635571436379070633374129e-10",
+       "u_total": "3.113098672821696275869392020508702723429989927e-22",
+       "u_abs_35d": "3.1130986728216962758693920205087028e-22",
+       "u_abs": "3.11309867282169636e-22",
+       "public_value": "9.425302608328853168081920149977e-8"
+      },
+      "0": {
+       "value": "1.069408025560285393601453894110229202486002148e-7",
+       "u_total": "3.308136180034621825682896098902518507307531465e-22",
+       "u_abs_35d": "3.3081361800346218256828960989025186e-22",
+       "u_abs": "3.30813618003462193e-22",
+       "public_value": "1.853284108295974708688936258559e-5"
+      }
+     }
+    }
+   },
+   "values_source": "certified errata v2 table, copied verbatim (sha256 of its canonical JSON pinned in verify.py); public_value is the superseded v1 value of the same cell"
+  }
+ ],
+ "v1_review_summary": {
   "E_boundaries": {
    "count": 36,
    "precision_bits": 512,
@@ -440,6 +1070,24 @@
   },
   "negative_controls_of_review": "all caught"
  },
+ "v1_review_summary_note": "the v1 review record, unchanged; its relative statements (agreements, relative uncertainties) carry over to v2, its absolute GeV^-2 numbers are in the superseded v1 units",
+ "v1_inputs": {
+  "producer_record": {
+   "file_sha256": "3a12e79478085f2ef2ec9cdbe716b0c0d88d432d3b4b2cb9301d34265e2cfff7",
+   "content_sha256": "074f6be62850d3f18e578e8c82c6222a8b538c3759e158f41b911d69eeeb67ac",
+   "content_sha256_rule": "sha256 of json.dumps(record without content_sha256, indent=1, ensure_ascii=True)"
+  },
+  "first_independent_review": {
+   "file_sha256": "1e98cf17000585c66c6a90c5b30db943422343c4718a2c6ff3553f8b7881a1ed",
+   "content_sha256": "72f09fb2668c3be04f2116761004acb1c401303d2710adfad1f94f4261aa1144",
+   "content_sha256_rule": "sha256 of json.dumps(record without content_sha256, indent=1, sort_keys=True, ensure_ascii=True)"
+  },
+  "binding_review_supplement": {
+   "file_sha256": "a18125cbef8157bd6cb45387b4866a7f7fb3f18196d88dc191158a1ac88ed4c1",
+   "content_sha256": "a3bed57856536a09e6dddfdb1c66feea2685ee3d0da846195df393e9815e023a",
+   "content_sha256_rule": "sha256 of json.dumps(record without content_sha256, indent=1, sort_keys=True, ensure_ascii=True)"
+  }
+ },
  "findings_carried": [
   "Check A gate met only after merging the two identical master pairs (34 masters, 204 checks per graph instead of the pre-registered 36 masters and 216 checks); the split inside each pair is not observable and not verified",
   "the reviewer's first direct-integration code had a defect in iterated sector decomposition; it was found and fixed before adjudication and all quoted direct values come from the corrected code",
@@ -447,12 +1095,14 @@
   "for c33 eps^-4 only the magnitude of the earlier reference offset was available; the sign is irrelevant at the quoted digits",
   "the reviewer's two own eps-node sets agree to 2.7e-28 (pre-registered 1e-28)",
   "the crossed-vertex master c32 is taken from the same published series expansion that the producer used",
-  "the private producer record failed a privacy scan; this package is authored fresh and passes a 0-hit sha256 scan"
+  "the private producer record failed a privacy scan; this package is authored fresh and passes a 0-hit sha256 scan",
+  "errata v2: the v1 tables were normalised with 1/m_t instead of 1/m_t^2; corrected here by exact division by binary64(173.3)",
+  "errata v2: v2 values agree with independent one-loop x box ultraviolet-pole evaluations divided by binary64(173.3) to 21.6-30.2 digits at eps^-1"
  ],
  "coverage_after_release": {
-  "gg n_l^1": "439/443",
-  "all n_l^1": "526/530",
-  "note": "counts from the dashboard snapshot of the base commit plus these 2 graphs; dashboard/ is not changed here"
+  "gg n_l^1": "443/443",
+  "all n_l^1": "530/530",
+  "note": "with the new package md5b063bf99-d0937-d0939 released in the same commit; the erratum itself moves no count; dashboard/ is not changed here"
  },
- "not_shipped": "producer and review records, their preregistrations, code, run outputs and logs (pinned by sha256 only)"
+ "not_shipped": "producer, review and certification records, their preregistrations, code, run outputs and logs (pinned by sha256 only)"
 }

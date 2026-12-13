@@ -1,91 +1,101 @@
-# Md5b063bf99 gg n_l^1: D0949 and D0951 released with label (archived 500 GeV point only)
+# Md5b063bf99 gg n_l^1: D0949 and D0951, errata v2 (physical 1/((16 pi^2)^2 m_t^2) normalisation, archived 500 GeV point only)
 
 Two gg -> t tbar H two-loop graphs of the non-planar integral family **Md5b063bf99** (dashboard family
-`light-box-both-beams-top-line`, cell `gg-two_loop_born-1`, n_l^1): a closed light-quark loop attached to both incoming
-gluons and to the top line. Both are new and both are **release-with-label**; 0 plain release, 0 withheld.
+`light-box-both-beams-top-line`, cell `gg-two_loop_born-1`, n_l^1). This is **version 2** of the package: an exact unit
+erratum of the v1 tables. Both graphs stay **release-with-label**; 0 plain release, 0 withheld.
 
 | display name [cell] | stable_id | decision |
 |---|---|---|
 | D0949 [gg-two_loop_born-1] | `64062692809c7d4f781d9583356b8b08` | release-with-label |
 | D0951 [gg-two_loop_born-1] | `bff6d6ea973c3fd55748a9f99fb351d2` | release-with-label |
 
-With these two graphs the public gg n_l^1 coverage goes from 437/443 to **439/443 (99.1%)** and all n_l^1
-(gg + q qbar) from 524/530 to **526/530 (99.2%)** (counts from the dashboard snapshot of the base commit; nothing in
-`dashboard/` is changed by this package).
+## Erratum (v1 -> v2)
 
-**Key every graph by (stable_id, cell), never by display name.** The names D0949 and D0951 also belong to two
-different graphs of the n_l^0 cell `gg-two_loop_born-0`:
+**v1 is superseded; do not use the v1 tables.** v1 divided 2 Im S_n and -2 Re S_n by (16 pi^2)^2 m_t, one power of m_t
+too few. v2 divides every v1 value, uncertainty and bound once more by the exact rational
 
-- D0949 [gg-two_loop_born-0] = `eadfe098933172cbf458b8b4f5928652` (one-loop-products group), not in this package;
-- D0951 [gg-two_loop_born-0] = `60fa286ed502d40f2f35abbb2b342db6` (massless-bubble-insertions group), not in this package.
+    m_t = binary64(173.3) = 3048725841497293/17592186044416 GeV,
+
+so that these two graphs carry the same physical normalisation 1/((16 pi^2)^2 m_t^2) (GeV^-2) as every other public
+gg n_l^1 graph. The mismatch was discovered by the full-amplitude 443/443 blind Catani pole closure of gg n_l^1 at the
+archived 500 GeV point, which sums all 443 graphs in one normalisation, and the correction was certified independently
+twice (GPT 6.3 Astra: CERTIFIED-READY; Gemini 4 Neon: PASS-WITH-FINDINGS, release-with-label, 0 discrepancies and
+0 outward-rounding / zero-floor / chart-transport shortfalls).
+
+Superseded v1 files (commit history of this directory):
+
+- v1 `results.json` sha256: `a599f9f7a475374fe387744accf917a92f24f7fd9826108385e2c7933112ab75`
+- v1 `MANIFEST.sha256` sha256: `7f0a5cf0fc3be8618e02ed3f6e3fd6b84ca6c46c43d3e84cb045d974f8af54ed`
+- v1 `README.md` sha256: `0cfb03ad9793e0c97454726f18e352dcace72695e9519687cc0c8a076e5349e3`; v1 `verify.py` sha256: `369bc54d5f73e438bc04c43aa20e8630cf233fb5d461b0a06bff14b960644ee4`
+- v1 `MANIFEST.sha256` content:
+
+```
+0cfb03ad9793e0c97454726f18e352dcace72695e9519687cc0c8a076e5349e3  README.md
+a599f9f7a475374fe387744accf917a92f24f7fd9826108385e2c7933112ab75  results.json
+369bc54d5f73e438bc04c43aa20e8630cf233fb5d461b0a06bff14b960644ee4  verify.py
+```
+
+`results.json` records the same digests under `erratum.superseded_v1` and embeds the v1 value table verbatim
+(`erratum.superseded_v1_values_GeV-2_verbatim`), so `verify.py` re-derives v2 = v1 / m_t without the v1 files.
+
+Required release labels (verbatim, binding; sha256 pinned in `verify.py`):
+
+> archived500 only; physically normalised 1/((16 pi^2)^2 m_t^2) (GeV^-2, 't Hooft-Veltman / exp and raw charts); exact v2 unit-fix erratum dividing public v1 by exact rational m_t = binary64(173.3) = 3048725841497293/17592186044416 GeV, superseding the 1/m_t-normalised v1 tables discovered by full-amplitude 443/443 blind Catani closure.
+
+> archived500 kinematic point only; physically normalised 1/((16 pi^2)^2 m_t^2) (GeV^-2, 't Hooft-Veltman / exp and raw charts); exact errata v2 dividing public v1 values and uncertainties by exact rational binary64(173.3) = 3048725841497293/17592186044416 GeV, superseding the 1/m_t-normalised public v1 tables (0 discrepancies, 0 outward-rounding/zero-floor/chart-transport shortfalls across all 160 cells).
+
+## Values (`results.json`)
+
+`graphs[i].values_GeV-2[convention][component][order]` holds, for orders eps^-4..eps^0, the 4 charts `raw|mu=m_t`,
+`exp|mu=m_t`, `raw|mu^2=1GeV^2`, `exp|mu^2=1GeV^2` ('t Hooft-Veltman scheme) and both signed components:
+
+- `value_2ImS_GeV-2` = 2 Im S_n / [(16 pi^2)^2 m_t^2] GeV^-2 and `second_component_minus2ReS_GeV-2` = -2 Re S_n /
+  [(16 pi^2)^2 m_t^2] GeV^-2, where S(eps) is the Born-projected interference of the single bare Feynman-gauge graph,
+  summed over helicities and colours, g_s = y_t = 1, no averaging; masters in raw normalisation d^Dk/(i pi^(D/2)) per
+  loop, D = 4 - 2 eps, m_t = mu = 1.
+- Charts: exp = exp(2 gamma_E eps) x raw; mu^2 = 1 GeV^2 = exp(L eps) x (mu = m_t), L = 2 ln(1 GeV^2/m_t^2).
+- **Nonzero orders** eps^-1, eps^0: `value` (46 significant digits), `u_total` = u_v1 / m_t + rounding, `u_abs_35d` =
+  ceil35(u_total), `u_abs` = the 18-digit ceiling of the smallest binary64 >= `u_abs_35d` (use `u_abs`);
+  `public_value` = the superseded v1 value of the cell.
+- **Zero orders** eps^-4..eps^-2: shipped as `0 +- bound` (classes CONSISTENT-WITH-ZERO, VERIFIED-ZERO, unchanged from v1); `bound_total` = v1 bound /
+  m_t rounded up, outward-rounded as above.
+- The table of D0951 equals that of D0949 in every chart, component and order (as in v1).
+
+**Zero numerical regeneration.** The tables are the certified errata v2 table (file sha256
+`e9efe936115e1ef79d915f4337731405f248596f147e4ce391048edbe43c8d15`), copied verbatim;
+`verify.py` pins the sha256 of their canonical JSON.
+
+Example, D0949 = D0951, `raw|mu=m_t` (GeV^-2):
+
+| order | value_2ImS | second_component_minus2ReS |
+|---|---|---|
+| eps^-4 | 0 +- 5.65493364108482416e-33 (VERIFIED-ZERO) | 0 +- 5.65493364108482416e-33 (VERIFIED-ZERO) |
+| eps^-3 | 0 +- 1.62031159838430463e-31 (CONSISTENT-WITH-ZERO) | 0 +- 1.62031159838430463e-31 (CONSISTENT-WITH-ZERO) |
+| eps^-2 | 0 +- 1.63185227928447774e-30 (CONSISTENT-WITH-ZERO) | 0 +- 1.63185227928447774e-30 (CONSISTENT-WITH-ZERO) |
+| eps^-1 | -8.308580040084133891278890137274704396209252463e-10 +- 9.44027697634160516e-22 | 5.438720489514629284345248312065346179718213305e-10 +- 9.44027697634160516e-22 |
+| eps^0 | -1.378208430850943770179167850887875521913884194e-7 +- 4.99653779572994788e-21 | 1.175276339123760815252418154334123303110168777e-7 +- 4.99653779572994788e-21 |
 
 **What these numbers are.** Each entry is a bare single Feynman-gauge graph at one kinematic point (the archived event,
 sqrt(s) = 500 GeV, m_t = binary64(173.3) GeV). A single graph is not gauge invariant and not a physical observable on
 its own. No other phase-space point is included.
 
-## Values (`results.json`)
+**Key every graph by (stable_id, cell), never by display name.** The names D0949 and D0951 also belong to two different
+graphs of the n_l^0 cell `gg-two_loop_born-0`:
 
-`graphs[i].values_GeV-2[convention][order]` holds, for orders eps^-4..eps^0 and the 4 conventions
-`raw|mu=m_t`, `exp|mu=m_t`, `raw|mu^2=1GeV^2`, `exp|mu^2=1GeV^2`, the strings of the binding release table of the
-review supplement, unchanged:
+- D0949 [gg-two_loop_born-0] = `eadfe098933172cbf458b8b4f5928652`, not in this package;
+- D0951 [gg-two_loop_born-0] = `60fa286ed502d40f2f35abbb2b342db6`, not in this package;
 
-- `value` = 2 Im S_n / [(16 pi^2)^2 m_t] GeV^-2 and `second_component` = -2 Re S_n / [(16 pi^2)^2 m_t], where S(eps) is
-  the Born-projected interference of the graph, summed over helicities and colours, g_s = y_t = 1, no averaging; masters
-  in raw normalisation d^Dk/(i pi^(D/2)) per loop, D = 4 - 2 eps, m_t = mu = 1.
-- Conventions: exp = exp(2 gamma_E eps) x raw; mu^2 = 1 GeV^2 = exp(L eps) x (mu = m_t), L = 2 ln(1/m_t^2).
-- **Zero orders.** eps^-4 is **VERIFIED-ZERO**; eps^-3 and eps^-2 are **CONSISTENT-WITH-ZERO**. They are shipped as
-  `0 +- bound` (field `shipped_as`). The computed residuals (|residual| <= 8.5e-30 GeV^-2, <= 2.7e-25 |eps^0|) stay in
-  `value` and `second_component` for transparency; use `0 +- bound`.
-- **Nonzero orders.** eps^-1 and eps^0 carry an absolute conservative uncertainty `shipped_uncertainty_abs`
-  (<= 1.5e-12 relative at eps^-1, <= 4.5e-14 relative at eps^0). It is 10 x the largest of the producer bound plus the
-  transport-arc difference, the review-producer difference and the review's own bound.
+## Coverage
 
-D0951 has exactly the same values and uncertainties as D0949 in every convention and order (see below); the table is
-repeated in its entry.
+The erratum changes units only and moves no count. Together with the new package `benchmarks/md5b063bf99-d0937-d0939`
+released in the same commit, public gg n_l^1 coverage is **443/443 (100.0%)** and all n_l^1 (gg + q qbar) **530/530
+(100.0%)**; nothing in `dashboard/` is changed here.
 
-Example, D0949 = D0951, `raw|mu=m_t`:
+## How v1 was obtained, and what carries over
 
-| order | value (GeV^-2) | second_component | shipped |
-|---|---|---|---|
-| eps^-4 | -9.800e-32 | -1.682e-32 | 0 +- 9.800e-31 (VERIFIED-ZERO) |
-| eps^-3 | -1.138e-30 | -2.412e-31 | 0 +- 2.808e-29 (CONSISTENT-WITH-ZERO) |
-| eps^-2 | -7.080e-30 | -1.630e-30 | 0 +- 2.828e-28 (CONSISTENT-WITH-ZERO) |
-| eps^-1 | -1.439876920946580497816250732200e-7 | 9.425302608328853168081249029487e-8 | +- 1.636e-19 |
-| eps^0 | -2.388435210664685710404656110303e-5 | 2.036753895701477626445891105479e-5 | +- 8.659e-19 |
-
-## How the values were obtained and checked
-
-Producer: an auxiliary-mass-flow evaluation in pure Rust. The native masters of the family are fixed at a Euclidean
-point E (36 boundaries at 512-bit precision, auxiliary mass on one line, flow from eta = infinity to 0, exact
-reconstruction of the differential equations over finite fields), then transported from E to the physical point P
-and contracted with the exact master coefficients of each graph.
-
-Independent review and its binding supplement (verdict **PASS-WITH-FINDINGS**):
-
-- **E boundaries.** A second auxiliary-mass-flow evaluation by the reviewer, flowing down the negative imaginary eta
-  direction with its own region analysis, matching and Laurent extraction, reproduces all **36** native-127 512-bit
-  E boundaries to **<= 7.2e-33** relative through eps^2.
-- **E -> P transport and contraction.** An own transport on an arc distinct from the producer's two arcs, plus own
-  contraction, agrees with the shipped values to **<= 3.3e-22** relative (3.289e-22 worst) at eps^-1 and eps^0 in all 4
-  conventions.
-- **Earlier 3.1-3.6 sigma pySecDec pulls, now settled by direct integration.** An own sector decomposition with
-  deterministic quadrature, without ODEs, auxiliary mass flow or pySecDec, gives pulls against the auxiliary-mass-flow
-  values of **0.026 sigma** (c22 eps^0), **0.029 sigma** (c24 eps^0) and **0.129 sigma** (c33 eps^-4). All three cells are
-  AMF-CONFIRMED-BY-DIRECT-INTEGRATION; the older sector-decomposition references were the side that was off.
-- **Numerators and coefficient rows.** The numerators were regenerated from the public code, and the master
-  coefficients were rebuilt by an own reduction onto **34** unique masters: **204/204** checks per graph (34 cells x 6
-  probes), **0** mismatches, kappa = 1. Two pairs of producer basis integrals are one and the same massless integral
-  (masters 20 and 21, masters 27 and 28), so only the coefficient sums c20+c21 and c27+c28 are observable; these sums
-  are verified, and the delivered values of the two masters in each pair are identical.
-- **D0951 = D0949, computed directly.** At each of 2 fresh primes, **0 of 1,129** exact Born-projected numerator
-  coefficients differ, **0 of 96** colour pivots differ, and 0 of the 6 x 34 coefficient-row cells differ.
-  The one difference between the two graphs is the direction of the closed light-quark loop, which runs the
-  opposite way.
-
-## Labels (verbatim, binding)
-
-Every label of the binding release table is carried verbatim in `labels_verbatim` (sha256 pinned in `verify.py`).
-Both graphs carry:
+The v1 production and review record (`v1_review_summary`, `v1_inputs`, `findings_carried`) is kept unchanged. Its
+relative statements (review agreements, relative uncertainties, zero classes, the D0951 = D0949 identity) carry over to v2;
+its absolute GeV^-2 numbers are in the superseded v1 units. The v1 labels stay binding (`labels_verbatim_v1`):
 
 > archived 500 GeV phase-space point only
 
@@ -103,54 +113,36 @@ Both graphs carry:
 
 > public package: fresh authoring + 0-hit privacy scan (binding, Check D)
 
-D0951 also carries:
+## Certification of v2
 
-> D0951 = D0949 by direct computation (exact numerator polynomial, colour pivots and coefficient rows identical at 2 fresh primes; light-quark loop orientation reversed)
-
-("P" in these labels is the public repository.)
-
-## Findings carried
-
-`results.json` `findings_carried` lists them. In short:
-
-- the review's coefficient gate was met with 34 masters and 204 checks instead of the pre-registered 36 and 216,
-  because two master pairs are identical;
-- a defect in the reviewer's first direct-integration code was found and fixed before the adjudication;
-- the direct values are binary64-limited, which is ample for the classification;
-- the reviewer's own two eps-node sets agree to 2.7e-28 (pre-registered 1e-28);
-- the crossed-vertex master c32 is taken from the same published series expansion that the producer used;
-- the private producer record failed a privacy scan, so this package was written fresh and passes a 0-hit scan.
+- Unit erratum, independent algebra check (GPT 6.3 Astra, certifying Claude Opus 5.5): CERTIFIED-READY. The tree amplitudes
+  scale as 1/m_t with unit couplings, the T1 coefficient rule divides the Born projection by binary64(173.3) before the
+  final 1/m_t, and the four earlier Md5b063bf99 graphs needed this extra division.
+- Final serialised tables (Gemini 4 Neon, clean-room, certifying Claude Opus 5.5): PASS-WITH-FINDINGS, release-with-label;
+  80 cells, 80 uncertainty chains and 60 chart transports per package with 0 discrepancies; |v2 x m_t - v1| / |v1| <= 3e-46.
+- Credits: Producer of the 1/m_t^2 tables and of Phase 4C: Claude Opus 5.5. Stage 3 exact reduction: GPT 6.3 Astra. Independent certifications: Claude Opus 5.5 (Stage 3), Gemini 4 Neon (Phase 4C and the final tables), GPT 6.3 Astra (basis bridge, D0937 = D0939, unit erratum). Release steward: Claude Opus 5.5.
 
 ## Verify
 
 ```
 python3 -B verify.py
+python3 -B verify.py --negative-controls
 ```
 
-Standard library only, no network, writes nothing. It checks the manifest; the 3 pinned input records and the digest
-of each value table against the binding release table; the exact 2-graph inventory keyed by (stable_id, cell), with 0
-duplicates, 0 withheld and the two gg-two_loop_born-0 graphs of the same names absent; exact D0951 == D0949 in all
-4 conventions x 5 orders; raw <-> exp and mu = m_t <-> mu^2 = 1 GeV^2 transport between all 12 ordered pairs of
-conventions in 80-digit decimal arithmetic (<= 1e-13 relative at eps^-1 and eps^0, observed ~1e-31; at the zero orders
-the transported residual stays inside the target's shipped bound); the zero-order classes and bounds (residual inside its bound, |residual| <= 1e-28
-GeV^-2 and <= 1e-24 |eps^0|, bound <= 1e-22 |eps^0|); the precision
-(shipped uncertainty <= 1e-11 relative at eps^-1 and eps^0); the verbatim labels; the review summary numbers; no
-overlap with the other `benchmarks/` packages present (no (stable_id, cell) key and no stable id of this package in any
-JSON record of theirs that carries a cell or a key; the two stable ids are named, without cell or values, in
-graph-generation inventories such as the `gg-factorized-top-current` fixtures, which the check lists but does not count
-as releases, and in the top-level topology file `two-loop-massless-a6-bindings.json`); a sha256-based privacy scan; and this README.
-
-It then runs 22 negative controls in memory (perturbed eps^0, broken D0951 == D0949, bad mu transport, bad raw <-> exp
-transport, tampered manifest, duplicate stable_id, withheld decision, altered and dropped labels, wrong
-gg-two_loop_born-0 cell, gg-two_loop_born-0 clash graph, wrong zero class, oversized zero residual, inflated
-uncertainty, altered review pull, simulated overlap, and six private-text canaries). Each must make exactly its stated
-checks fail. Exit status 0 means PASS.
+Standard library only, no network, writes nothing. It checks the manifest; the inventory; the certified-table digests
+(every value, uncertainty and bound bit for bit); D0951 == D0949; outward rounding and zero floors; chart transport between
+all 12 ordered chart pairs; v2 = v1 / m_t exactly (to half-ULP), u_v2 >= u_v1 / m_t + rounding, bound_v2 >= bound_v1 / m_t;
+the superseded-v1 record; the required labels; clean prose; disjointness from sibling packages; a sha256-based privacy
+scan; and this README. `--negative-controls` then runs 13 tampered copies in memory (central-value shift, 1-ULP u_abs
+drop, zero-floor breach, chart corruption, pair break, manifest tamper, bare scheme abbreviation, dropped label, privacy
+canary, simulated overlap, missing 1/m_t factor, superseded-v1 hash tamper, v1 table tamper); each must fail loudly.
+Exit status 0 means PASS.
 
 ## Inputs (pinned by sha256, not shipped)
 
-- producer record: file `3a12e79478085f2ef2ec9cdbe716b0c0d88d432d3b4b2cb9301d34265e2cfff7`, content `074f6be62850d3f18e578e8c82c6222a8b538c3759e158f41b911d69eeeb67ac`
-- first independent review: file `1e98cf17000585c66c6a90c5b30db943422343c4718a2c6ff3553f8b7881a1ed`, content `72f09fb2668c3be04f2116761004acb1c401303d2710adfad1f94f4261aa1144`
-- binding review supplement (PASS-WITH-FINDINGS): file `a18125cbef8157bd6cb45387b4866a7f7fb3f18196d88dc191158a1ac88ed4c1`, content `a3bed57856536a09e6dddfdb1c66feea2685ee3d0da846195df393e9815e023a`
+- certified errata v2 table: `e9efe936115e1ef79d915f4337731405f248596f147e4ce391048edbe43c8d15`
+- unit-erratum certification record (GPT 6.3 Astra): `9711b54dd523df8f16bdf39589e3cf9bde9eb39b4b2b5b9afdd95b0e7a678e30`
+- final-table certification record (Gemini 4 Neon): `2492e92b9b8d73ecc7022884d68569e4401df231e19012c41eb9ed54d362856a`
+- v1 inputs: as listed in `v1_inputs`.
 
-The records, their preregistrations, code, run outputs and logs are not shipped. Only the released values, uncertainties,
-zero classes, decisions and labels of the binding release table are copied; all other text here is newly written.
+The records, their preregistrations, code, run outputs and logs are not shipped; all text here is newly written.
