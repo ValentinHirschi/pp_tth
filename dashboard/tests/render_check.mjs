@@ -75,7 +75,7 @@ const key = async (code, shift = false) => {
 };
 
 const report = {};
-for (const width of [1280, 760, 390, 320]) {
+for (const width of [1440, 1024, 375, 320]) {
   await page("Emulation.setDeviceMetricsOverride", {width, height: 900, deviceScaleFactor: 1, mobile: width < 500});
   await page("Page.navigate", {url: pageURL});
   check(await waitFor("location.href !== 'about:blank' && document.readyState === 'complete' && !document.getElementById('results').hidden"), `${width}px: page did not render`);
