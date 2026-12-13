@@ -1,30 +1,30 @@
 {
   "schema": "pp-tth-livered-v1",
-  "updated_utc": "2026-12-13T19:20:00Z",
+  "updated_utc": "2026-12-13T20:20:00Z",
   "basis": "not yet public",
   "title": "LiveRed + RustFlow: per-point reduction & master transport",
   "subtitle": "Live numerical replay of compiled ordered IBP rules coupled to single-vector master transport, contrasted against upfront 5D functional reconstruction (PreRed). All LiveRed metrics below are internal R&D milestones; they set no pipeline state and move no public graph count.",
   "rate_chf_per_core_h": 0.002,
   "programme_progress": {
     "title": "Programme progress across all four active pillars",
-    "subtitle": "Public graph count 2,293 / 4,482 = 51.2% (unchanged at daedaf45). New in v51: D0937 = D0939 Phase 4C (all 126 masters) independently CERTIFIED-READY by Gemini 4 Neon; the first full 126 / 126 contraction fails the blind Catani ε⁻¹ check (transparent diagnostic, forensic isolation active; the pair stays open and uncounted). The v50 critical-path panel is kept.",
+    "subtitle": "Public graph count 2,322 / 4,482 = 51.8% at 818e6458 (+29: 6574fa2e + 818e6458). The one-loop-products and massless-bubble-insertions groups are closed at 100.0%, so every open graph now sits inside the 96 open audited maximal 8-propagator families. D0937 = D0939: all three mathematical links independently certified (three models), the 1 / binary64(173.3) unit erratum closes the 443-graph blind Catani check; final tables in Gemini 4 Neon certification, pair still open and uncounted.",
     "pillars": [
       {
         "id": "public-graphs",
         "kicker": "Public Two-Loop Graphs",
         "status": "public",
-        "status_label": "Public · daedaf45",
-        "metric": "2,293 / 4,482",
-        "percent_text": "51.2%",
-        "progress_pct": 51.2,
+        "status_label": "Public · 818e6458",
+        "metric": "2,322 / 4,482",
+        "percent_text": "51.8%",
+        "progress_pct": 51.8,
         "bar_label": "Public graphs",
-        "bar_value": "2,293 / 4,482",
+        "bar_value": "2,322 / 4,482",
         "delta": "nₗ¹: 528 / 530 (99.6%) · q q̄ nₗ¹ 87 / 87 (100%)",
         "details": [
-          "gg nₗ¹: 441 / 443 complete — only non-planar pair D0937 = D0939 remains open (partial, never imputed).",
-          "+42 at daedaf45: the final 42 gg nₗ⁰ two-loop top self-energy insertion graphs released with label at ε⁻³…ε⁰ (gg nₗ⁰ 1,395 → 1,437), closing family two-loop-self-energy-insertions at 70 / 70 (100%); ε¹ kept separate (41 released with label, D5662 withheld at ε¹ only).",
-          "+23 at ef490969 (M292c53ee32 closed at 356 / 356, past 50%); +0 at 30278e50 and 83494de0 (precision upgrades in place, counts unchanged).",
-          "nₗ² complete in both channels; 2,187 open nₗ⁰ graphs follow family by family."
+          "gg nₗ¹: 441 / 443 complete — only the non-planar pair D0937 = D0939 remains open (partial, never imputed; all three mathematical links certified, final tables in Gemini 4 Neon certification).",
+          "+29 at 6574fa2e + 818e6458: the final 17 one-loop-products graphs (gg 9 incl. D3310 partial → complete, q q̄ 8; GPT 6.3 Astra review) and the final 12 massless-bubble-insertions graphs (gg 8, q q̄ 4; Gemini 4 Neon clean-room review), all released with label (gg nₗ⁰ 1,437 → 1,454, q q̄ nₗ⁰ 328 → 340). Groups closed at 100.0%: one-loop-products gg 297 / 297 and q q̄ 129 / 129, massless-bubble-insertions gg 296 / 296 and q q̄ 84 / 84 — 0 open graphs remain outside the 96 open audited maximal 8-propagator families.",
+          "+42 at daedaf45 (two-loop-self-energy-insertions 70 / 70); +23 at ef490969 (M292c53ee32 closed at 356 / 356, past 50%); +0 at 30278e50 and 83494de0 (precision upgrades in place, counts unchanged).",
+          "nₗ² complete in both channels; 2,158 open nₗ⁰ graphs (gg 1,859 incl. 1 partial, q q̄ 299) follow family by family."
         ],
         "link": "#coverage",
         "link_label": "Coverage & graphs ↓"
@@ -33,19 +33,21 @@
         "id": "d0937-closure",
         "kicker": "D0937 = D0939 Final-nₗ¹ Closure",
         "status": "active",
-        "status_label": "4C certified · ε⁻¹ forensics",
-        "metric": "126 / 126 masters",
-        "percent_text": "≥ 52.15 digits",
+        "status_label": "3 / 3 links certified · final review",
+        "metric": "3 / 3 links certified",
+        "percent_text": "4/4 poles pass",
         "progress_pct": 100.0,
-        "bar_label": "Phase 4C masters (certified)",
-        "bar_value": "126 / 126",
-        "delta": "Phase 4C CERTIFIED-READY (Gemini 4 Neon, PASS-WITH-FINDINGS): A_255(η, ε) + all 126 masters (≥ 52.15 pointwise, ≥ 32.53 true Laurent digits) · Stage 3 exact reduction 4,775 / 4,775 independently CERTIFIED · 126 / 126 contraction: ε⁻⁸…ε⁻² cancel, blind Catani ε⁻¹ FAILS (+9.434%) → forensic isolation active; pair OPEN, not counted",
+        "bar_label": "Mathematical links certified (3 models)",
+        "bar_value": "3 / 3",
+        "delta": "ALL THREE MATHEMATICAL LINKS independently CERTIFIED-READY: Stage 3 exact reduction (Claude Opus 5.5) · Phase 4C 126 masters (Gemini 4 Neon) · T(ε) all 57 rows fresh-prime IBP + all-orders D0937 == D0939 + 6-graph 1 / binary64(173.3) erratum (GPT 6.3 Astra) · blind Catani 443-graph closure: all 4 poles pass (ε⁻¹ −1.42e-4× / +1.78e-5× gate_B; RGE 1.12e-12 PASS) · final tables in Gemini 4 Neon clean-room certification; pair OPEN, not counted",
         "details": [
           "Stage 4A 100% CERTIFIED-READY (L3): two-pass independent certification by Claude Opus 5.5 verified all 4 subsectors below 255 (s254 74/74, s215 20/20, s235 20/20, s191 40/40) and all 34/34 255-boundary inputs: s254 at 16/16 samples with own inputs, direct |ε| = 1/1024 aliasing floor ≥ 32.74 dig; mask 63 ≥ 68.17 pts / ≥ 58.03 Laurent dig, recovering ζ(5,3) at ε⁴ to 22 dig; the top-swap map z → p1·p2 − z is required when applying s254 at P.",
           "Stage 4B PASS: exact Pm(255) = 142 primes (4,387 bits), 42,081 / 42,081 coefficients verified against 38 fresh primes + 1,826,100 held-out η checks (0 mismatches).",
           "Phase 4C CERTIFIED-READY (Claude Opus 5.5 produced; Gemini 4 Neon independent review, PASS-WITH-FINDINGS), not counted in public totals: conn255.json (A_255(η, ε)) 0 mismatches across 9 fresh-prime/point cases (18,261 nonzero + 124,623 zero entries; 921 / 921 S253 == conn254); sector_255_complete.json (126 / 126 masters) ≥ 52.15 pointwise digits across 4 independent contours (54.66 matched), ≥ 32.53 true Laurent digits globally after the exact 16-mode Cauchy-aliasing bound (top S255 masters 123 / 124 / 125: 33.28 / 33.30 / 33.07 true Laurent digits). The earlier S253 28.00-digit overlap is resolved: 100% caused by r = 1/256 Cauchy aliasing in the earlier S253 run, matching the 2¹⁶ law to 0.003%. Producer run: all 18 ε-slices exact (0 mismatches across 4,460,586 fresh-prime coefficient checks); 16.81 CHF new / 28.77 CHF cumulative under the 65 CHF cap.",
           "Stage 3 exact reduction independently CERTIFIED (Claude Opus 5.5, PASS-WITH-FINDINGS): 4,775 / 4,775 words across all 8 sectors (0 open), 122 surviving masters (GPT 6.3 Astra; 2,244,564 producer dump cells); 0 mismatches across 9,204 fresh-prime cut rows and every table overlap, 12/12 modular + 6/6 exact rational contractions. Finding: 57 masters in ≤ 7-line sectors are not directly in the 126-master basis, so the exact Q(ε) 122→126 map is required (now active). Not yet published or counted.",
-          "Contraction diagnostic (UNREVIEWED_CANDIDATE, Claude Opus 5.5), not counted: the exact 122 → 126 Q(ε) bridge is mapped 122 / 122 (0 open); the first full 126 / 126 contraction cancels ε⁻⁸…ε⁻² to ~1e-36…1e-42 (43 digits between routes), but the blind Catani ε⁻¹ check fails loudly by +1.119e-8 GeV⁻² (1.017e5 × gate_B, +9.434% excess; 1.5e7× cancellation across 120 terms). With all 126 masters independently certified, forensic isolation is active (1-loop host × UV-bubble split, F_D0937 / 628-scaleless audit, 56 un-IBP-checked T(ε) relations, D0939 / 441-graph check). D0937 = D0939 stay strictly OPEN; no 443 / 443 H⁽²⁾ is claimed."
+          "T(ε) bridge, D0937 == D0939 and unit erratum CERTIFIED-READY (GPT 6.3 Astra independent review; 5 / 5 verdicts, forensic RGE estimate PASS-WITH-FINDINGS), not counted in public totals: all 57 reduced rows of T(ε) re-derived by fresh-prime IBP (2 fresh 64-bit primes, 81,511 pivots per case, 0 mismatches; 56 / 56 table relations agree coefficient by coefficient) and the rotated contraction proved by exact rational interpolation at 39 regular points; D0937 == D0939 proved to all orders in ε (loop reflection + charge conjugation, exact SU(3) completeness); the 6-graph 1 / binary64(173.3) physical-unit erratum confirmed (D0937 / D0939 to 6.78e-32, corrected D0943 / D0945 / D0949 / D0951 to 2.67e-22, unchanged D0935 / D0936 to 6.33e-27).",
+          "Public erratum, found by the blind Catani closure: the already-public D0943 / D0945 (benchmarks/md5b063bf99-d0943-d0945) and D0949 / D0951 (benchmarks/md5b063bf99-d0949-d0951), and the candidate D0937 / D0939, carried 1/m_t instead of 1/m_t² in the physical normalisation 2 / ((16π²)² m_t²), i.e. a factor binary64(173.3) too large. Dividing these 6 graphs by binary64(173.3) closes all 4 blind Catani poles of the 443-graph gg nₗ¹ sum (ε⁻⁴…ε⁻¹ ≤ 1.42e-4× gate_B; ε⁻¹ −1.42e-4× at μ² = 1 and +1.78e-5× at μ = m_t, down from 1.017e5×: the v51 +9.434% ε⁻¹ failure is fully explained) with direct RGE evolution PASS (1.12e-12 relative); the two-loop M⁽²⁾(ε⁰) u_lin is 0.428× gate_B (0.42770× / 0.42760×). The public packages stay unchanged until the corrected v2 errata are published.",
+          "Now: the final 6-graph errata v2, the D0937 = D0939 table and the 443-graph H⁽²,gg,nₗ¹⁾ serialized tables (Claude Opus 5.5 candidate) are in final clean-room Gemini 4 Neon certification; D0937 = D0939 stay OPEN in the public totals (gg nₗ¹ 441 / 443, nₗ¹ 528 / 530) until published. In parallel, Claude Opus 5.5 is upgrading the legacy one-loop M1(ε¹) master integrals to ≥ 28 digits: the binary64 M1(ε¹) error 2.836e-9 contributes 108.77× gate_B (99.6%) of the current H⁽²,gg,nₗ¹⁾ total u_lin 109.2× gate_B; the target total is ≈ 0.43× gate_B (the preregistration discloses a ~5.9e-14 amplitude-coefficient floor from binary64 IBP weights, ~0.002× gate_B)."
         ],
         "link": "#closing-path",
         "link_label": "D0937 closing path ↓"
@@ -66,7 +68,8 @@
           "ε⁰ allowance: 99.95% (0.4275×) of the remaining finite-order allowance is the pooled 31-graph stability diagnostic (benchmarks/gg-factorized-top-current/summary.json), booked once on the D0955 row and never attributed to D0955 alone.",
           "ε⁻¹: the open pair D0937 = D0939 is never imputed; signed residual −(D0937 + D0939) = −1.18625616e-7 GeV⁻², with the inferred +(D0937 + D0939) reported separately. Blind Catani ε⁻² |residual| 1.177e-5× / 3.429e-6× gate_B; 100% of the 28 WP5 box hosts clean.",
           "GPT 6.3 Astra 256-bit review (PASS-WITH-FINDINGS): 0 / 5,184 physical-zero failures, 0 / 12,960 allowance shortfalls, 0 / 7,776 pulls above the 0.15σ empirical threshold (historical maximum 0.124116σ disclosed); +0 new graphs.",
-          "Earlier upgrades: 30278e50 Catani ε⁻² 2.377e-4× → 1.177e-5× (20.15× / 20.19×) & 2.814e-5× → 3.429e-6× (8.20× / 8.207×), 240 structural & 696 physical ε⁻³ entries disclosed; 179b5d90 ε⁻¹ u_lin 0.092580× / 0.092513×. Errata: gg-wp5-8hosts superseded (6912e854); topside6 / threepoint26 partially superseded; do not average."
+          "Earlier upgrades: 30278e50 Catani ε⁻² 2.377e-4× → 1.177e-5× (20.15× / 20.19×) & 2.814e-5× → 3.429e-6× (8.20× / 8.207×), 240 structural & 696 physical ε⁻³ entries disclosed; 179b5d90 ε⁻¹ u_lin 0.092580× / 0.092513×. Errata: gg-wp5-8hosts superseded (6912e854); topside6 / threepoint26 partially superseded; do not average.",
+          "Pending erratum (disclosed, not yet republished): 4 of the 441 public graphs, D0943 / D0945 / D0949 / D0951, carry an extra factor binary64(173.3) (1/m_t instead of 1/m_t²); corrected v2 tables are in final Gemini 4 Neon certification. The 83494de0 figures above keep the published bookkeeping."
         ],
         "link": "#closing-gg-wp5-catani",
         "link_label": "Flagship precision ↓",
@@ -124,8 +127,60 @@
   },
   "recent_milestones": {
     "title": "Recent milestones & active workstreams",
-    "subtitle": "Dated trajectory of public releases and precision upgrades, independent certifications, upstream Symbolica PRs, D0937 closures, and the 3 active or in-review workstreams (not counted in public totals) behind the 2,293 / 4,482 graph count.",
+    "subtitle": "Dated trajectory of public releases and precision upgrades, independent certifications, upstream Symbolica PRs, D0937 closures, and the 2 active or in-review workstreams (not counted in public totals) behind the 2,322 / 4,482 graph count.",
     "items": [
+      {
+        "id": "active-gg-1loop-m1-eps1-hp",
+        "status": "active",
+        "utc": "2026-12-13T20:07:09Z",
+        "stream": "gg nₗ¹ One-Loop ε¹",
+        "summary": "Active, not counted in public totals: upgrade of the legacy one-loop M1(ε¹) master integrals to ≥ 28 digits at the archived 500 GeV event. The binary64 M1(ε¹) error 2.836e-9 is 108.77× gate_B, 99.6% of the H⁽²,gg,nₗ¹⁾ total u_lin 109.2× gate_B; target total ≈ 0.43× gate_B (disclosed amplitude-coefficient floor ~5.9e-14 from binary64 IBP weights).",
+        "models": "Claude Opus 5.5"
+      },
+      {
+        "id": "review-d0937-443-final-certification",
+        "status": "review",
+        "utc": "2026-12-13T19:59:26Z",
+        "stream": "D0937 + 443 H⁽²⁾",
+        "summary": "In review, not counted in public totals: final 6-graph errata v2 (D0943 / D0945 / D0949 / D0951 ÷ binary64(173.3)), the D0937 = D0939 table and the 443-graph H⁽²,gg,nₗ¹⁾ serialized tables (Claude Opus 5.5 candidate: all 4 blind Catani poles ≤ 1.42e-4× gate_B, M⁽²⁾(ε⁰) u_lin 0.42770× / 0.42760× gate_B) in final Gemini 4 Neon clean-room certification; D0937 = D0939 stay OPEN (441 / 443, 528 / 530) until published.",
+        "models": "Claude Opus 5.5 → Gemini 4 Neon (clean-room certification)"
+      },
+      {
+        "id": "public-818e6458-massless-bubble-final12",
+        "status": "public",
+        "utc": "2026-12-13T19:59:06Z",
+        "stream": "nₗ⁰ Massless Bubbles",
+        "summary": "+12 new graphs: the final 12 massless-bubble-insertions graphs released with label (gg 8 → 296 / 296, q q̄ 4 → 84 / 84, group 100.0%); 2,310 → 2,322 / 4,482 = 51.8%; 0 graphs left outside the maximal families.",
+        "models": "Claude Opus 5.5 → Gemini 4 Neon (clean-room review)",
+        "links": [
+          {
+            "label": "818e6458",
+            "url": "https://github.com/ValentinHirschi/pp_tth/commit/818e64585f0e8fd0d21a44348e886d6600144aac"
+          }
+        ]
+      },
+      {
+        "id": "certified-d0937-tbridge-erratum",
+        "status": "certified",
+        "utc": "2026-12-13T19:50:26Z",
+        "stream": "D0937 Bridge + Erratum",
+        "summary": "CERTIFIED-READY (GPT 6.3 Astra independent review), not counted in public totals: all 57 reduced rows of T(ε) by fresh-prime IBP (0 mismatches), all-orders D0937 == D0939, and the 6-graph 1 / binary64(173.3) physical-unit erratum; corrected blind Catani ε⁻¹ residuals −1.42191e-4× / +1.78241e-5× gate_B (from 1.017e5×), direct RGE 1.12e-12 PASS. All three mathematical links of D0937 = D0939 are now independently certified by three models.",
+        "models": "Claude Opus 5.5 → GPT 6.3 Astra (CERTIFIED-READY)"
+      },
+      {
+        "id": "public-6574fa2e-one-loop-products-final17",
+        "status": "public",
+        "utc": "2026-12-13T19:46:03Z",
+        "stream": "nₗ⁰ One-Loop Products",
+        "summary": "+17 graphs (16 new + D3310 partial → complete): the final 17 one-loop-products graphs released with label (gg 9 → 297 / 297, q q̄ 8 → 129 / 129, group 100.0%); 2,293 → 2,310 / 4,482 = 51.5%; v2 allowances 0 / 1,248 shortfalls.",
+        "models": "Claude Opus 5.5 → GPT 6.3 Astra (re-review)",
+        "links": [
+          {
+            "label": "6574fa2e",
+            "url": "https://github.com/ValentinHirschi/pp_tth/commit/6574fa2ea2d386b058b398ec4f55100567c79eba"
+          }
+        ]
+      },
       {
         "id": "certified-d0937-phase4c-a255",
         "status": "certified",
@@ -133,22 +188,6 @@
         "stream": "D0937 Masters",
         "summary": "Phase 4C CERTIFIED-READY (Claude Opus 5.5 produced; Gemini 4 Neon independent review, PASS-WITH-FINDINGS), not counted in public totals: conn255.json (A_255(η, ε)) 0 mismatches across 9 fresh-prime/point cases (18,261 nonzero + 124,623 zero entries; 921 / 921 S253 == conn254); sector_255_complete.json (126 / 126 masters) ≥ 52.15 pointwise digits across 4 independent contours (54.66 matched), ≥ 32.53 true Laurent digits globally after the exact 16-mode Cauchy-aliasing bound (top S255 masters 123 / 124 / 125: 33.28 / 33.30 / 33.07 true Laurent digits). The earlier S253 28.00-digit overlap is resolved: 100% caused by r = 1/256 Cauchy aliasing in the earlier S253 run, matching the 2¹⁶ law to 0.003%.",
         "models": "Claude Opus 5.5 → Gemini 4 Neon (PASS-WITH-FINDINGS)"
-      },
-      {
-        "id": "active-d0937-contraction-forensics",
-        "status": "active",
-        "utc": "2026-12-13T19:06:29Z",
-        "stream": "D0937 Contraction",
-        "summary": "Active, not counted in public totals: Contraction diagnostic (UNREVIEWED_CANDIDATE, Claude Opus 5.5), not counted: the exact 122 → 126 Q(ε) bridge is mapped 122 / 122 (0 open); the first full 126 / 126 contraction cancels ε⁻⁸…ε⁻² to ~1e-36…1e-42 (43 digits between routes), but the blind Catani ε⁻¹ check fails loudly by +1.119e-8 GeV⁻² (1.017e5 × gate_B, +9.434% excess; 1.5e7× cancellation across 120 terms). With all 126 masters independently certified, forensic isolation is active (1-loop host × UV-bubble split, F_D0937 / 628-scaleless audit, 56 un-IBP-checked T(ε) relations, D0939 / 441-graph check). D0937 = D0939 stay strictly OPEN; no 443 / 443 H⁽²⁾ is claimed.",
-        "models": "Claude Opus 5.5"
-      },
-      {
-        "id": "review-massless-bubble-final12",
-        "status": "review",
-        "utc": "2026-12-13T18:02:17Z",
-        "stream": "nₗ⁰ Massless Bubbles",
-        "summary": "In review, not counted in public totals: the final 12 massless-bubble-insertions graphs (gg 8 → 296 / 296, q q̄ 4 → 84 / 84; +12 new), in Gemini 4 Neon clean-room review.",
-        "models": "Claude Opus 5.5 → Gemini 4 Neon (clean-room review)"
       },
       {
         "id": "public-daedaf45-gg-nl0-self-energy-42",
@@ -173,14 +212,6 @@
         "models": "GPT 6.3 Astra → Claude Opus 5.5 (independent review)"
       },
       {
-        "id": "review-one-loop-products-final17",
-        "status": "review",
-        "utc": "2026-12-13T17:33:19Z",
-        "stream": "nₗ⁰ One-Loop Products",
-        "summary": "In review, not counted in public totals: the final 17 one-loop-products graphs (gg 9 → 297 / 297, q q̄ 8 → 129 / 129; +16 new + D3310). v1 central values verified to 4.2e-30 by GPT 6.3 Astra, withheld for a decimal-serialization allowance fix; patched v2 (0 / 1,248 shortfalls, Claude Opus 5.5) is in fresh GPT 6.3 Astra re-review.",
-        "models": "Claude Opus 5.5 → GPT 6.3 Astra (re-review)"
-      },
-      {
         "id": "public-83494de0-bubble-boxes-stage1",
         "status": "public",
         "utc": "2026-12-13T17:25:35Z",
@@ -191,34 +222,6 @@
           {
             "label": "83494de0",
             "url": "https://github.com/ValentinHirschi/pp_tth/commit/83494de01b59466a011052199c40a21ab39ed4ac"
-          }
-        ]
-      },
-      {
-        "id": "public-30278e50-wp5-top6-next7",
-        "status": "public",
-        "utc": "2026-12-13T15:50:48Z",
-        "stream": "gg nₗ¹ Precision",
-        "summary": "WP5 top6 + next7 13-host remediation (39 graphs, +0 count, release-with-label at both events): blind Catani ε⁻² |residual| 1.177e-5× (μ² = 1) & 3.429e-6× (μ = m_t) gate_B, 20.2× / 8.2× tighter; 100% of the 28 WP5 box hosts free of 6912e854; 24 D0492 / D0372 / D0863 authors1tev columns un-withheld.",
-        "models": "Claude Opus 5.5 → GPT 6.3 Astra (256-bit review)",
-        "links": [
-          {
-            "label": "30278e50",
-            "url": "https://github.com/ValentinHirschi/pp_tth/commit/30278e509745ee61329411874d129212841cdf5f"
-          }
-        ]
-      },
-      {
-        "id": "public-ef490969-m292c53ee32-final23",
-        "status": "public",
-        "utc": "2026-12-13T15:16:19Z",
-        "stream": "gg nₗ⁰ M292c53ee32",
-        "summary": "+23 new graphs: the final 23 M292c53ee32 gg nₗ⁰ graphs released with label (2,228 → 2,251 / 4,482 = 50.2%, past halfway); family M292c53ee32 356 / 356 (100%) complete.",
-        "models": "Claude Opus 5.5 → Gemini 4 Neon (review)",
-        "links": [
-          {
-            "label": "ef490969",
-            "url": "https://github.com/ValentinHirschi/pp_tth/commit/ef490969ff04188a47034422f4e7bcf244fae980"
           }
         ]
       },
@@ -1056,13 +1059,13 @@
   ],
   "closing_path": {
     "title": "D0937 = D0939 closing path & nₗ¹ physics checks",
-    "subtitle": "528 of 530 nₗ¹ graphs are complete across both channels; only the non-planar pair D0937 = D0939 remains open before the full 443-graph gg nₗ¹ finite hard remainder.",
+    "subtitle": "528 of 530 nₗ¹ graphs are complete across both channels; only the non-planar pair D0937 = D0939 remains open before the full 443-graph gg nₗ¹ finite hard remainder. ALL THREE mathematical links are independently CERTIFIED-READY by three models: Stage 3 exact reduction (certified by Claude Opus 5.5), Phase 4C 126 masters (certified by Gemini 4 Neon), and the T(ε) 122 → 126 bridge with all 57 reduced rows re-derived by fresh-prime IBP, all-orders D0937 == D0939 and the 6-graph 1 / binary64(173.3) unit erratum (certified by GPT 6.3 Astra).",
     "cards": [
       {
         "id": "d0937-card",
         "kicker": "Last 2 open gg nₗ¹ graphs · Md5b063bf99",
         "title": "D0937 = D0939 closing path",
-        "badge": "S3 + 4C certified · ε⁻¹ forensics",
+        "badge": "3 / 3 links certified · final review",
         "badge_tone": "pass",
         "drawing_id": "9c3ea7907140e0a1bf78134d2919657a",
         "drawing_caption": "HEPKit rendering of gg nₗ¹ D0937 (non-planar 8-line light box, Higgs inside loop)",
@@ -1073,8 +1076,16 @@
             "value": "CERTIFIED (Claude Opus 5.5, PASS-WITH-FINDINGS): 4,775 / 4,775 words closed across all 8 sectors (0 open; D0939 == D0937 across all 3,641 shared words), 122 surviving masters (GPT 6.3 Astra); 0 mismatches across 9,204 fresh-prime cut rows and every table overlap, 12/12 modular + 6/6 exact rational contractions; not yet published or counted"
           },
           {
-            "label": "126 / 126 contraction (diagnostic, forensics active)",
-            "value": "Contraction diagnostic (UNREVIEWED_CANDIDATE, Claude Opus 5.5), not counted: the exact 122 → 126 Q(ε) bridge is mapped 122 / 122 (0 open); the first full 126 / 126 contraction cancels ε⁻⁸…ε⁻² to ~1e-36…1e-42 (43 digits between routes), but the blind Catani ε⁻¹ check fails loudly by +1.119e-8 GeV⁻² (1.017e5 × gate_B, +9.434% excess; 1.5e7× cancellation across 120 terms). With all 126 masters independently certified, forensic isolation is active (1-loop host × UV-bubble split, F_D0937 / 628-scaleless audit, 56 un-IBP-checked T(ε) relations, D0939 / 441-graph check). D0937 = D0939 stay strictly OPEN; no 443 / 443 H⁽²⁾ is claimed."
+            "label": "T(ε) bridge + D0937 == D0939 + unit erratum: CERTIFIED-READY (GPT 6.3 Astra)",
+            "value": "T(ε) bridge, D0937 == D0939 and unit erratum CERTIFIED-READY (GPT 6.3 Astra independent review; 5 / 5 verdicts, forensic RGE estimate PASS-WITH-FINDINGS), not counted in public totals: all 57 reduced rows of T(ε) re-derived by fresh-prime IBP (2 fresh 64-bit primes, 81,511 pivots per case, 0 mismatches; 56 / 56 table relations agree coefficient by coefficient) and the rotated contraction proved by exact rational interpolation at 39 regular points; D0937 == D0939 proved to all orders in ε (loop reflection + charge conjugation, exact SU(3) completeness); the 6-graph 1 / binary64(173.3) physical-unit erratum confirmed (D0937 / D0939 to 6.78e-32, corrected D0943 / D0945 / D0949 / D0951 to 2.67e-22, unchanged D0935 / D0936 to 6.33e-27)."
+          },
+          {
+            "label": "443-graph blind Catani closure (public erratum)",
+            "value": "Public erratum, found by the blind Catani closure: the already-public D0943 / D0945 (benchmarks/md5b063bf99-d0943-d0945) and D0949 / D0951 (benchmarks/md5b063bf99-d0949-d0951), and the candidate D0937 / D0939, carried 1/m_t instead of 1/m_t² in the physical normalisation 2 / ((16π²)² m_t²), i.e. a factor binary64(173.3) too large. Dividing these 6 graphs by binary64(173.3) closes all 4 blind Catani poles of the 443-graph gg nₗ¹ sum (ε⁻⁴…ε⁻¹ ≤ 1.42e-4× gate_B; ε⁻¹ −1.42e-4× at μ² = 1 and +1.78e-5× at μ = m_t, down from 1.017e5×: the v51 +9.434% ε⁻¹ failure is fully explained) with direct RGE evolution PASS (1.12e-12 relative); the two-loop M⁽²⁾(ε⁰) u_lin is 0.428× gate_B (0.42770× / 0.42760×). The public packages stay unchanged until the corrected v2 errata are published."
+          },
+          {
+            "label": "Now: final certification + one-loop ε¹ upgrade",
+            "value": "Now: the final 6-graph errata v2, the D0937 = D0939 table and the 443-graph H⁽²,gg,nₗ¹⁾ serialized tables (Claude Opus 5.5 candidate) are in final clean-room Gemini 4 Neon certification; D0937 = D0939 stay OPEN in the public totals (gg nₗ¹ 441 / 443, nₗ¹ 528 / 530) until published. In parallel, Claude Opus 5.5 is upgrading the legacy one-loop M1(ε¹) master integrals to ≥ 28 digits: the binary64 M1(ε¹) error 2.836e-9 contributes 108.77× gate_B (99.6%) of the current H⁽²,gg,nₗ¹⁾ total u_lin 109.2× gate_B; the target total is ≈ 0.43× gate_B (the preregistration discloses a ~5.9e-14 amplitude-coefficient floor from binary64 IBP weights, ~0.002× gate_B)."
           },
           {
             "label": "AMFlow s252 & s253",
@@ -1235,7 +1246,7 @@
       {
         "id": "double-virtual-nl1",
         "title": "nₗ¹ double virtual",
-        "scope": "Last pair D0937 = D0939: Stage 3 reduction and Phase 4C 126-master solve independently certified (Gemini 4 Neon, PASS-WITH-FINDINGS); blind Catani ε⁻¹ check of the first contraction fails, forensic isolation active",
+        "scope": "Last pair D0937 = D0939: all three mathematical links independently certified (Stage 3, Phase 4C, T(ε) bridge + 1 / binary64(173.3) erratum); 443-graph blind Catani closure passes; final tables in Gemini 4 Neon clean-room certification",
         "cells": [
           "qqbar-two_loop_born-1",
           "gg-two_loop_born-1"
@@ -1243,7 +1254,7 @@
         "state": "final",
         "eta": "~3–8 hours",
         "cost": "~0 CHF",
-        "note": "Forensic root-cause isolation of the ε⁻¹ Catani failure, then UV / IR assembly and review."
+        "note": "Final clean-room certification and publication of the 6-graph tables and the 443-graph H⁽²⁾; the one-loop M1(ε¹) precision upgrade runs in parallel."
       },
       {
         "id": "double-virtual-qqbar-nl0",
@@ -1280,7 +1291,7 @@
         "note": "Applied automatically once each bare channel sum lands."
       }
     ],
-    "tiers_title": "Why 51.2% of graphs is not 51.2% of the remaining compute",
+    "tiers_title": "Why 51.8% of graphs is not 51.8% of the remaining compute",
     "tiers_subtitle": "Open graphs grouped by the audited 8-propagator maximal integral families they need. Cost grows with the number of massive top lines and with non-planarity, not with the graph count.",
     "non_family": {
       "title": "Non-family remainder (one-loop products + massless bubble insertions)",
@@ -1288,8 +1299,8 @@
         "one-loop-products",
         "massless-bubble-insertions"
       ],
-      "difficulty": "In production now (~hours)",
-      "note": "No two-loop family reduction needed."
+      "difficulty": "Complete · 0 open",
+      "note": "Both groups closed at 100.0% (6574fa2e and 818e6458); no two-loop family reduction needed. Every open graph now needs one of the audited maximal families below."
     },
     "tiers": [
       {
@@ -1326,7 +1337,7 @@
         ],
         "tone": "hard",
         "difficulty": "Hard",
-        "note": "The 2-top family Md5b063bf99 (D0937) is already solved at ~34 CHF / ~1 day (in review)."
+        "note": "The 2-top family Md5b063bf99 (D0937) is already solved at ~34 CHF / ~1 day (all links certified; final tables in certification)."
       },
       {
         "id": "nonplanar-4",

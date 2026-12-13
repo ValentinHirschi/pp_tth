@@ -2,8 +2,8 @@
  "schema": "pp-tth-remaining-inventory-v1",
  "view": "families",
  "as_of": {
-  "origin_main": "daedaf455e531539b9faac57096de3740dd95978",
-  "utc": "2026-12-13T18:10:00Z"
+  "origin_main": "818e64585f0e8fd0d21a44348e886d6600144aac",
+  "utc": "2026-12-13T20:15:00Z"
  },
  "unit": "graphs",
  "unit_note": "Each graph of the four two-loop cells is counted once: in one treatment group, and, if it needs a two-loop integral family, in the one maximal family it is assigned to. Family, sector and master counts are given in their own units, each with a label saying whether it is counted, an upper count, a bound or an unaudited producer count.",
@@ -31,10 +31,10 @@
   "gg-two_loop_born-0": {
    "graphs": 3313,
    "progress": {
-    "complete": 1437,
-    "partial": 2,
+    "complete": 1454,
+    "partial": 1,
     "in_progress": 0,
-    "not_started": 1874
+    "not_started": 1858
    }
   },
   "qqbar-two_loop_born-1": {
@@ -49,17 +49,17 @@
   "qqbar-two_loop_born-0": {
    "graphs": 639,
    "progress": {
-    "complete": 328,
+    "complete": 340,
     "partial": 0,
     "in_progress": 0,
-    "not_started": 311
+    "not_started": 299
    }
   }
  },
  "totals": {
   "graphs": {
    "all": 4482,
-   "open_now": 2189,
+   "open_now": 2160,
    "open_at_scoping": 3803,
    "label": "counted: per-graph table joined with the per-graph statuses of the final graph views"
   },
@@ -178,30 +178,30 @@
    "unit": "graphs",
    "count": 426,
    "count_label": "counted (audited)",
-   "status": "partial",
+   "status": "complete",
    "progress": {
-    "complete": 409,
-    "partial": 1,
+    "complete": 426,
+    "partial": 0,
     "in_progress": 0,
-    "not_started": 16
+    "not_started": 0
    },
    "by_cell": {
     "gg-two_loop_born-0": {
      "graphs": 297,
      "progress": {
-      "complete": 288,
-      "partial": 1,
+      "complete": 297,
+      "partial": 0,
       "in_progress": 0,
-      "not_started": 8
+      "not_started": 0
      }
     },
     "qqbar-two_loop_born-0": {
      "graphs": 129,
      "progress": {
-      "complete": 121,
+      "complete": 129,
       "partial": 0,
       "in_progress": 0,
-      "not_started": 8
+      "not_started": 0
      }
     }
    }
@@ -213,12 +213,12 @@
    "unit": "graphs",
    "count": 548,
    "count_label": "counted (audited)",
-   "status": "partial",
+   "status": "complete",
    "progress": {
-    "complete": 536,
+    "complete": 548,
     "partial": 0,
     "in_progress": 0,
-    "not_started": 12
+    "not_started": 0
    },
    "by_cell": {
     "gg-two_loop_born-1": {
@@ -233,10 +233,10 @@
     "gg-two_loop_born-0": {
      "graphs": 296,
      "progress": {
-      "complete": 288,
+      "complete": 296,
       "partial": 0,
       "in_progress": 0,
-      "not_started": 8
+      "not_started": 0
      }
     },
     "qqbar-two_loop_born-1": {
@@ -251,10 +251,10 @@
     "qqbar-two_loop_born-0": {
      "graphs": 84,
      "progress": {
-      "complete": 80,
+      "complete": 84,
       "partial": 0,
       "in_progress": 0,
-      "not_started": 4
+      "not_started": 0
      }
     }
    }
@@ -7492,10 +7492,10 @@
     {
      "id": "d0937-closing-path",
      "title": "Closing D0937 = D0939 (family Md5b063bf99)",
-     "text": "Internal, in flight; both graphs stay partial on this page and are never imputed. Exact 8-sector reduction: the Stage 3 exact reduction (GPT 6.3 Astra) is independently CERTIFIED by Claude Opus 5.5 (PASS-WITH-FINDINGS): 4,775 of 4,775 words closed across all 8 sectors (0 open; the final S253 sector closed its 253 mask-253 words at prime index 196), 122 surviving masters, and 2,244,564 producer dump cells with 0 mismatches; D0939 == D0937 is confirmed word by word across all 3,641 shared requests. The independent review found 0 mismatches across 9,204 fresh-prime cut rows and every table overlap, and 12 of 12 modular plus 6 of 6 exact rational contractions agree. Its bridge finding: 57 of the 122 masters (46 dotted daughters plus the differing sector 253 and 254 tops, all in sectors of at most 7 lines) are not directly in the 126-master Phase 4C basis, so an exact Q(ε) 122→126 basis-change map is required; it is now mapped 122 / 122 (Claude Opus 5.5). The result is not yet published or counted. Master integrals: sectors 252 (39 of 39) and 253 (74 of 74) are CERTIFIED-READY. Stage 4A 100% CERTIFIED-READY (L3): a two-pass independent cross-model certification by Claude Opus 5.5 verified all 4 subsectors below 255 (254: 74 of 74, 215: 20 of 20, 235: 20 of 20, 191: 40 of 40) and all 34 of 34 sector-255 boundary inputs; sector 254 at 16 of 16 samples with own inputs, with a direct |ε| = 1/1024 aliasing floor of at least 32.74 digits; mask 63 at least 68.17 point and 58.03 Laurent digits, recovering ζ(5,3) at ε⁴ to 22 digits; the top-swap map z → p1·p2 − z is required when applying sector 254 at P. Stage 4B PASS: exact Pm(255) = 142 primes (4,387 bits), 42,081 of 42,081 coefficients verified against 38 fresh primes and 1,826,100 held-out η checks with 0 mismatches. Phase 4C is CERTIFIED-READY: Phase 4C CERTIFIED-READY (Claude Opus 5.5 produced; Gemini 4 Neon independent review, PASS-WITH-FINDINGS), not counted in public totals: conn255.json (A_255(η, ε)) 0 mismatches across 9 fresh-prime/point cases (18,261 nonzero + 124,623 zero entries; 921 / 921 S253 == conn254); sector_255_complete.json (126 / 126 masters) ≥ 52.15 pointwise digits across 4 independent contours (54.66 matched), ≥ 32.53 true Laurent digits globally after the exact 16-mode Cauchy-aliasing bound (top S255 masters 123 / 124 / 125: 33.28 / 33.30 / 33.07 true Laurent digits). The earlier S253 28.00-digit overlap is resolved: 100% caused by r = 1/256 Cauchy aliasing in the earlier S253 run, matching the 2¹⁶ law to 0.003%. Contraction diagnostic (UNREVIEWED_CANDIDATE, Claude Opus 5.5), not counted: the exact 122 → 126 Q(ε) bridge is mapped 122 / 122 (0 open); the first full 126 / 126 contraction cancels ε⁻⁸…ε⁻² to ~1e-36…1e-42 (43 digits between routes), but the blind Catani ε⁻¹ check fails loudly by +1.119e-8 GeV⁻² (1.017e5 × gate_B, +9.434% excess; 1.5e7× cancellation across 120 terms). With all 126 masters independently certified, forensic isolation is active (1-loop host × UV-bubble split, F_D0937 / 628-scaleless audit, 56 un-IBP-checked T(ε) relations, D0939 / 441-graph check). D0937 = D0939 stay strictly OPEN; no 443 / 443 H⁽²⁾ is claimed.",
+     "text": "Internal, in flight; both graphs stay partial on this page and are never imputed. Exact 8-sector reduction: the Stage 3 exact reduction (GPT 6.3 Astra) is independently CERTIFIED by Claude Opus 5.5 (PASS-WITH-FINDINGS): 4,775 of 4,775 words closed across all 8 sectors (0 open; the final S253 sector closed its 253 mask-253 words at prime index 196), 122 surviving masters, and 2,244,564 producer dump cells with 0 mismatches; D0939 == D0937 is confirmed word by word across all 3,641 shared requests. The independent review found 0 mismatches across 9,204 fresh-prime cut rows and every table overlap, and 12 of 12 modular plus 6 of 6 exact rational contractions agree. Its bridge finding: 57 of the 122 masters (46 dotted daughters plus the differing sector 253 and 254 tops, all in sectors of at most 7 lines) are not directly in the 126-master Phase 4C basis, so an exact Q(ε) 122→126 basis-change map is required; it is now mapped 122 / 122 (Claude Opus 5.5). The result is not yet published or counted. Master integrals: sectors 252 (39 of 39) and 253 (74 of 74) are CERTIFIED-READY. Stage 4A 100% CERTIFIED-READY (L3): a two-pass independent cross-model certification by Claude Opus 5.5 verified all 4 subsectors below 255 (254: 74 of 74, 215: 20 of 20, 235: 20 of 20, 191: 40 of 40) and all 34 of 34 sector-255 boundary inputs; sector 254 at 16 of 16 samples with own inputs, with a direct |ε| = 1/1024 aliasing floor of at least 32.74 digits; mask 63 at least 68.17 point and 58.03 Laurent digits, recovering ζ(5,3) at ε⁴ to 22 digits; the top-swap map z → p1·p2 − z is required when applying sector 254 at P. Stage 4B PASS: exact Pm(255) = 142 primes (4,387 bits), 42,081 of 42,081 coefficients verified against 38 fresh primes and 1,826,100 held-out η checks with 0 mismatches. Phase 4C is CERTIFIED-READY: Phase 4C CERTIFIED-READY (Claude Opus 5.5 produced; Gemini 4 Neon independent review, PASS-WITH-FINDINGS), not counted in public totals: conn255.json (A_255(η, ε)) 0 mismatches across 9 fresh-prime/point cases (18,261 nonzero + 124,623 zero entries; 921 / 921 S253 == conn254); sector_255_complete.json (126 / 126 masters) ≥ 52.15 pointwise digits across 4 independent contours (54.66 matched), ≥ 32.53 true Laurent digits globally after the exact 16-mode Cauchy-aliasing bound (top S255 masters 123 / 124 / 125: 33.28 / 33.30 / 33.07 true Laurent digits). The earlier S253 28.00-digit overlap is resolved: 100% caused by r = 1/256 Cauchy aliasing in the earlier S253 run, matching the 2¹⁶ law to 0.003%. T(ε) bridge, D0937 == D0939 and unit erratum CERTIFIED-READY (GPT 6.3 Astra independent review; 5 / 5 verdicts, forensic RGE estimate PASS-WITH-FINDINGS), not counted in public totals: all 57 reduced rows of T(ε) re-derived by fresh-prime IBP (2 fresh 64-bit primes, 81,511 pivots per case, 0 mismatches; 56 / 56 table relations agree coefficient by coefficient) and the rotated contraction proved by exact rational interpolation at 39 regular points; D0937 == D0939 proved to all orders in ε (loop reflection + charge conjugation, exact SU(3) completeness); the 6-graph 1 / binary64(173.3) physical-unit erratum confirmed (D0937 / D0939 to 6.78e-32, corrected D0943 / D0945 / D0949 / D0951 to 2.67e-22, unchanged D0935 / D0936 to 6.33e-27). Public erratum, found by the blind Catani closure: the already-public D0943 / D0945 (benchmarks/md5b063bf99-d0943-d0945) and D0949 / D0951 (benchmarks/md5b063bf99-d0949-d0951), and the candidate D0937 / D0939, carried 1/m_t instead of 1/m_t² in the physical normalisation 2 / ((16π²)² m_t²), i.e. a factor binary64(173.3) too large. Dividing these 6 graphs by binary64(173.3) closes all 4 blind Catani poles of the 443-graph gg nₗ¹ sum (ε⁻⁴…ε⁻¹ ≤ 1.42e-4× gate_B; ε⁻¹ −1.42e-4× at μ² = 1 and +1.78e-5× at μ = m_t, down from 1.017e5×: the v51 +9.434% ε⁻¹ failure is fully explained) with direct RGE evolution PASS (1.12e-12 relative); the two-loop M⁽²⁾(ε⁰) u_lin is 0.428× gate_B (0.42770× / 0.42760×). The public packages stay unchanged until the corrected v2 errata are published. Now: the final 6-graph errata v2, the D0937 = D0939 table and the 443-graph H⁽²,gg,nₗ¹⁾ serialized tables (Claude Opus 5.5 candidate) are in final clean-room Gemini 4 Neon certification; D0937 = D0939 stay OPEN in the public totals (gg nₗ¹ 441 / 443, nₗ¹ 528 / 530) until published. In parallel, Claude Opus 5.5 is upgrading the legacy one-loop M1(ε¹) master integrals to ≥ 28 digits: the binary64 M1(ε¹) error 2.836e-9 contributes 108.77× gate_B (99.6%) of the current H⁽²,gg,nₗ¹⁾ total u_lin 109.2× gate_B; the target total is ≈ 0.43× gate_B (the preregistration discloses a ~5.9e-14 amplitude-coefficient floor from binary64 IBP weights, ~0.002× gate_B).",
      "basis": "not yet public",
      "track": "closing path",
-     "headline": "D0937 = D0939: Stage 3 reduction and Phase 4C (126 masters) independently CERTIFIED; first 126/126 contraction fails blind Catani ε⁻¹ (+9.434%), forensic isolation active; pair open."
+     "headline": "D0937 = D0939: all three links independently CERTIFIED (Stage 3, Phase 4C, T(ε) bridge + 1 / binary64(173.3) erratum); blind Catani 443-graph closure passes; final tables in certification; pair open."
     },
     {
      "id": "priorities-and-hold",
@@ -7503,7 +7503,7 @@
      "basis": "not yet public",
      "track": "plan",
      "headline": "nₗ¹ first, as an exact ground truth: 528 of 530 nₗ¹ graphs complete; only D0937 = D0939 open. Then nₗ⁰ family by family. Wave 2 of the proxy tables is held.",
-     "text": "Wave 2 of the blind per-family proxy tables (85 families, an estimated 2.4e4 core-hours) is held. Completing nₗ¹ is prioritised as an exact ground-truth benchmark: q q̄ nₗ¹ is complete (87 of 87, with its finite remainder) and gg nₗ¹ has 441 of 443 graphs complete on this page (with assemble_443.py v3 CERTIFIED-READY and conservative linear u_lin_441(ε⁻²) at 0.025452× / 0.025387× gate_B and ε⁻¹ u_quad below 1× gate_B at both μ² = 1 and μ = m_t at af9c6947; ε⁻¹ u_lin below 0.1× gate_B at 179b5d90; blind Catani ε⁻² residual 1.177e-5× / 3.429e-6× gate_B at 30278e50; all three orders ε⁻², ε⁻¹ and ε⁰ below 0.43× gate_B at both scales at 83494de0). The 2 open graphs, D0937 and D0939 (partial, equal word by word across all 3,641 shared requests), lie in family Md5b063bf99. Closing path, in flight and not yet public: the Stage 3 exact reduction is complete (4,775 of 4,775 words across all 8 sectors, 0 open, 122 surviving masters) and independently certified, with its exact 122→126 Q(ε) basis bridge active, while master-integral sectors 252 and 253 are independently certified ready, Stage 4A is 100% CERTIFIED-READY (L3) for every subsector below 255 (254, 215, 235, 191) and the 34 sector-255 boundary inputs, Stage 4B fixed the exact height Pm(255) = 142 primes, and Phase 4C has produced the exact A_255(η, ε) and all 126 masters to at least 52.15 digits, now in clean-room Gemini 4 Neon review (see the previous item). Public at daedaf45: the final 42 gg nₗ⁰ two-loop self-energy insertion graphs (Claude Opus 5.5, independent review Gemini 4 Neon PASS-WITH-FINDINGS) close family two-loop-self-energy-insertions at 70 of 70 and bring the public count to 2,293 of 4,482 (51.2%). Active and not counted: the final 17 one-loop-products graphs (gg 297 of 297, q q̄ 129 of 129) and the final 12 massless-bubble-insertions graphs (gg 296 of 296, q q̄ 84 of 84), both Claude Opus 5.5. After nₗ¹, the nₗ⁰ cells are attacked family by family in the order of the family study, with numerator-coupled reductions per crossing chart."
+     "text": "Wave 2 of the blind per-family proxy tables (85 families, an estimated 2.4e4 core-hours) is held. Completing nₗ¹ is prioritised as an exact ground-truth benchmark: q q̄ nₗ¹ is complete (87 of 87, with its finite remainder) and gg nₗ¹ has 441 of 443 graphs complete on this page (with assemble_443.py v3 CERTIFIED-READY and conservative linear u_lin_441(ε⁻²) at 0.025452× / 0.025387× gate_B and ε⁻¹ u_quad below 1× gate_B at both μ² = 1 and μ = m_t at af9c6947; ε⁻¹ u_lin below 0.1× gate_B at 179b5d90; blind Catani ε⁻² residual 1.177e-5× / 3.429e-6× gate_B at 30278e50; all three orders ε⁻², ε⁻¹ and ε⁰ below 0.43× gate_B at both scales at 83494de0). The 2 open graphs, D0937 and D0939 (partial, equal word by word across all 3,641 shared requests), lie in family Md5b063bf99. Closing path, in flight and not yet public: the Stage 3 exact reduction is complete (4,775 of 4,775 words across all 8 sectors, 0 open, 122 surviving masters) and independently certified, with its exact 122→126 Q(ε) basis bridge T(ε) now independently certified (all 57 reduced rows by fresh-prime IBP, D0937 == D0939 to all orders), while master-integral sectors 252 and 253 are independently certified ready, Stage 4A is 100% CERTIFIED-READY (L3) for every subsector below 255 (254, 215, 235, 191) and the 34 sector-255 boundary inputs, Stage 4B fixed the exact height Pm(255) = 142 primes, and Phase 4C has produced the exact A_255(η, ε) and all 126 masters to at least 52.15 digits, independently CERTIFIED-READY by Gemini 4 Neon (see the previous item); the 1 / binary64(173.3) unit erratum of 6 graphs closes the blind Catani check of the 443-graph sum, and the final tables are in clean-room certification. Public at 6574fa2e and 818e6458: the final 17 one-loop-products graphs (independent review GPT 6.3 Astra) and the final 12 massless-bubble-insertions graphs (independent review Gemini 4 Neon), both Claude Opus 5.5, close both groups at 100% (gg 297 of 297 and 296 of 296, q q̄ 129 of 129 and 84 of 84) and bring the public count to 2,322 of 4,482 (51.8%); every open graph now lies inside the audited maximal families. Earlier, at daedaf45, the final 42 gg nₗ⁰ two-loop self-energy insertion graphs closed family two-loop-self-energy-insertions at 70 of 70. After nₗ¹, the nₗ⁰ cells are attacked family by family in the order of the family study, with numerator-coupled reductions per crossing chart."
     }
    ]
   }
