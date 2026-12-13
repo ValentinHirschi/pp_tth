@@ -822,12 +822,13 @@ class LiveRedSchema(unittest.TestCase):
             generate.build_livered(bad, self.drawings)
 
 
-class DashboardV45(unittest.TestCase):
-    """Dashboard v45: science revision 7e646f20 (+40 Mcd5435b3bd gg n_l^0), 179b5d90 eps^-1 u_lin < 0.1x gate_B, Stage 4A L3."""
+class DashboardV46(unittest.TestCase):
+    """Dashboard v46: science revision ef490969 (+23 M292c53ee32 gg n_l^0, 356/356, 2,251 / 4,482 = 50.2%), 179b5d90 eps^-1 u_lin < 0.1x gate_B, Stage 4A L3."""
 
-    REVISION = "7e646f20126504b96db485bb41dff9579aa98cf5"
+    REVISION = "ef490969ff04188a47034422f4e7bcf244fae980"
+    PREVIOUS = "7e646f20126504b96db485bb41dff9579aa98cf5"
     WP5 = "179b5d90735f8e4786558971b92add175983835a"
-    CELLS = {"gg-two_loop_born-1": [441, 2, 0, 0], "gg-two_loop_born-0": [1372, 2, 0, 1939],
+    CELLS = {"gg-two_loop_born-1": [441, 2, 0, 0], "gg-two_loop_born-0": [1395, 2, 0, 1916],
              "qqbar-two_loop_born-1": [87, 0, 0, 0], "qqbar-two_loop_born-0": [328, 0, 0, 311]}
 
     def setUp(self):
@@ -838,14 +839,14 @@ class DashboardV45(unittest.TestCase):
         self.families = json.loads((ROOT / "remaining" / "families.json").read_bytes())
         self.strategy = {item["id"]: item for item in self.families["pipeline"]["strategy"]["items"]}
 
-    def test_science_revision_7e646f20(self):
+    def test_science_revision_ef490969(self):
         self.assertEqual(json.loads((self.root / "catalogue.json").read_bytes())["revision"], self.REVISION)
         self.assertEqual(self.data["snapshot"]["revision"], self.REVISION)
         self.assertEqual(json.loads((self.root / "family-pipeline.json").read_bytes())["revision"], self.REVISION)
         self.assertEqual(json.loads((self.root / "drawings.json").read_bytes())["revision"], self.REVISION)
         self.assertEqual(self.families["as_of"]["origin_main"], self.REVISION)
         pillars = {p["id"]: p for p in self.livered["programme_progress"]["pillars"]}
-        self.assertEqual(pillars["public-graphs"]["status_label"], "Public · 7e646f20")
+        self.assertEqual(pillars["public-graphs"]["status_label"], "Public · ef490969")
         self.assertEqual(pillars["gg-nl1-precision"]["status_label"], "Public · 179b5d90")
         self.assertEqual(pillars["gg-nl1-precision"]["external_links"][0]["url"],
                          "https://github.com/ValentinHirschi/pp_tth/commit/" + self.WP5)
@@ -853,7 +854,9 @@ class DashboardV45(unittest.TestCase):
         self.assertEqual((public["commit"], public["path"]),
                          (self.WP5, "benchmarks/gg-wp5-final15-amflow-upgrade/README.md"))
         sources = {s.get("path"): s.get("revision") for s in json.loads((self.root / "catalogue.json").read_bytes())["sources"]}
-        self.assertEqual(sources["benchmarks/mcd5435b3bd-40-gg-nl0/README.md"], self.REVISION)
+        self.assertEqual(sources["benchmarks/mcd5435b3bd-40-gg-nl0/README.md"], self.PREVIOUS)
+        self.assertEqual(sources["benchmarks/m292c53ee32-final23-gg-nl0/README.md"], self.REVISION)
+        self.assertEqual(sources["benchmarks/m292c53ee32-final23-gg-nl0/identity.json"], self.REVISION)
 
     def test_partial_441_precision_metrics(self):
         pillars = {p["id"]: p for p in self.livered["programme_progress"]["pillars"]}
@@ -894,9 +897,15 @@ class DashboardV45(unittest.TestCase):
             self.assertIn(value, self.strategy["d0937-closing-path"]["text"])
         active = sorted(item["id"] for item in self.livered["recent_milestones"]["items"] if item["status"] == "active")
         self.assertEqual(active, ["active-d0937-phase4c-a255", "active-d0937-s253-reduction",
-                                  "active-livered-track1q", "active-m292c53ee32-final23"])
+                                  "active-livered-track1q", "active-wp5-top6-next7-remediation"])
         self.assertIn("2,188 → 2,228 / 4,482", items["public-7e646f20-mcd5435b3bd-gg-nl0-40"]["summary"])
-        self.assertIn("2,251 / 4,482 (50.2%)", items["active-m292c53ee32-final23"]["summary"])
+        self.assertIn("2,228 → 2,251 / 4,482 = 50.2%", items["public-ef490969-m292c53ee32-final23"]["summary"])
+        self.assertIn("356 / 356", items["public-ef490969-m292c53ee32-final23"]["summary"])
+        self.assertEqual(items["public-ef490969-m292c53ee32-final23"]["status"], "public")
+        self.assertNotIn("active-m292c53ee32-final23", items)
+        self.assertIn("independent review active", items["active-wp5-top6-next7-remediation"]["summary"])
+        self.assertIn("public-symbolica-prs-and-early-upgrades", items)
+        self.assertLessEqual(len(self.livered["recent_milestones"]["items"]), 12)
         self.assertEqual(items["public-179b5d90-wp5-final15"]["status"], "public")
 
     def test_strict_count_invariance(self):
@@ -905,17 +914,34 @@ class DashboardV45(unittest.TestCase):
         self.assertEqual(cells, self.CELLS)
         complete = sum(v[0] for v in cells.values())
         total = sum(c["total"]["count"] for c in self.data["remaining"]["cells"])
-        self.assertEqual((complete, total), (2228, 4482))
-        self.assertEqual(f"{complete / total:.1%}", "49.7%")
+        self.assertEqual((complete, total), (2251, 4482))
+        self.assertEqual(f"{complete / total:.1%}", "50.2%")
         nl1 = [sum(cells[c]) for c in ("gg-two_loop_born-1", "qqbar-two_loop_born-1")]
         self.assertEqual((cells["gg-two_loop_born-1"][0] + cells["qqbar-two_loop_born-1"][0], sum(nl1)), (528, 530))
         pillars = {p["id"]: p for p in self.livered["programme_progress"]["pillars"]}
-        self.assertEqual(pillars["public-graphs"]["metric"], "2,228 / 4,482")
+        self.assertEqual(pillars["public-graphs"]["metric"], "2,251 / 4,482")
+        self.assertEqual(pillars["public-graphs"]["percent_text"], "50.2%")
         mcd = next(m for m in self.families["maximal_families"] if m["id"] == "Mcd5435b3bd")
         self.assertEqual((mcd["progress"]["complete"], mcd["graphs_assigned"], mcd["status"]), (56, 56, "complete"))
+        m292 = next(m for m in self.families["maximal_families"] if m["id"] == "M292c53ee32")
+        self.assertEqual((m292["progress"]["complete"], m292["graphs_assigned"], m292["status"]), (356, 356, "complete"))
+        self.assertEqual({c: v["progress"]["complete"] for c, v in m292["by_cell"].items()},
+                         {"gg-two_loop_born-1": 80, "gg-two_loop_born-0": 218, "qqbar-two_loop_born-0": 58})
+        self.assertEqual(self.families["totals"]["graphs"]["open_now"], 2231)
         history = [json.loads(line) for line in (self.root / "remaining" / "history.jsonl").read_text().splitlines()]
-        self.assertEqual((history[-1]["origin_main"], history[-1]["complete"]), (self.REVISION, 1372))
+        self.assertEqual((history[-1]["origin_main"], history[-1]["complete"]), (self.REVISION, 1395))
         self.assertIn("528 / 530 (99.6%)", pillars["public-graphs"]["delta"])
+
+    def test_recount_by_stable_id(self):
+        identity = json.loads((self.root.parent / "benchmarks" / "m292c53ee32-final23-gg-nl0" / "identity.json").read_bytes())
+        ids = {g["stable_id"] for g in identity["graphs"] if g["cell"] == "gg-two_loop_born-0"}
+        self.assertEqual(len(ids), 23)
+        rows = [json.loads(line) for line in (self.root / "remaining" / "gg-two_loop_born-0-items.jsonl").read_text().splitlines()]
+        moved = [r for r in rows if r["graph_id"] in ids]
+        self.assertEqual(len(moved), 23)
+        self.assertTrue(all(r["status"] == "complete" and r["integral_family"] == "M292c53ee32" for r in moved))
+        nl1 = [json.loads(line) for line in (self.root / "remaining" / "gg-two_loop_born-1-items.jsonl").read_text().splitlines()]
+        self.assertEqual(sorted(r["name"] for r in nl1 if r["status"] == "partial"), ["D0937", "D0939"])
 
     def test_vocabulary(self):
         text = json.dumps([self.livered, self.families["pipeline"]["strategy"]], ensure_ascii=False)

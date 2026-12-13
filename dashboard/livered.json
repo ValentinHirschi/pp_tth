@@ -1,29 +1,29 @@
 {
   "schema": "pp-tth-livered-v1",
-  "updated_utc": "2026-12-13T14:40:00Z",
+  "updated_utc": "2026-12-13T15:30:00Z",
   "basis": "not yet public",
   "title": "LiveRed + RustFlow: per-point reduction & master transport",
   "subtitle": "Live numerical replay of compiled ordered IBP rules coupled to single-vector master transport, contrasted against upfront 5D functional reconstruction (PreRed). All LiveRed metrics below are internal R&D milestones; they set no pipeline state and move no public graph count.",
   "rate_chf_per_core_h": 0.002,
   "programme_progress": {
     "title": "Programme progress across all four active pillars",
-    "subtitle": "Public graph count 2,228 / 4,482 (+40 at 7e646f20, family Mcd5435b3bd 56 / 56 complete); precision upgrades, exact 8-sector reductions, master closures and engine optimization continue across every pillar.",
+    "subtitle": "Public graph count 2,251 / 4,482 = 50.2%, past the halfway mark (+23 at ef490969, family M292c53ee32 356 / 356 complete); precision upgrades, exact 8-sector reductions, master closures and engine optimization continue across every pillar.",
     "pillars": [
       {
         "id": "public-graphs",
         "kicker": "Public Two-Loop Graphs",
         "status": "public",
-        "status_label": "Public · 7e646f20",
-        "metric": "2,228 / 4,482",
-        "percent_text": "49.7%",
-        "progress_pct": 49.7,
+        "status_label": "Public · ef490969",
+        "metric": "2,251 / 4,482",
+        "percent_text": "50.2%",
+        "progress_pct": 50.2,
         "bar_label": "Public graphs",
-        "bar_value": "2,228 / 4,482",
+        "bar_value": "2,251 / 4,482",
         "delta": "nₗ¹: 528 / 530 (99.6%) · q q̄ nₗ¹ 87 / 87 (100%)",
         "details": [
           "gg nₗ¹: 441 / 443 complete — only non-planar pair D0937 = D0939 remains open (partial, never imputed).",
-          "+40 at 7e646f20: all 40 Mcd5435b3bd gg nₗ⁰ graphs complete (gg nₗ⁰ 1,332 → 1,372), closing family Mcd5435b3bd at 56 / 56 (100%).",
-          "nₗ² complete in both channels; 2,252 open nₗ⁰ graphs follow family by family."
+          "+23 at ef490969: the final 23 M292c53ee32 gg nₗ⁰ graphs released with label (gg nₗ⁰ 1,372 → 1,395), closing family M292c53ee32 at 356 / 356 (100%) and crossing 50% of all graphs.",
+          "nₗ² complete in both channels; 2,229 open nₗ⁰ graphs follow family by family."
         ],
         "link": "#coverage",
         "link_label": "Coverage & graphs ↓"
@@ -116,7 +116,7 @@
   },
   "recent_milestones": {
     "title": "Recent milestones & active workstreams",
-    "subtitle": "Dated trajectory of public releases and precision upgrades, independent certifications, upstream Symbolica PRs, D0937 closures, and the 4 active workstreams behind the 2,228 / 4,482 graph count.",
+    "subtitle": "Dated trajectory of public releases and precision upgrades, independent certifications, upstream Symbolica PRs, D0937 closures, and the 4 active workstreams behind the 2,251 / 4,482 graph count.",
     "items": [
       {
         "id": "active-livered-track1q",
@@ -127,12 +127,26 @@
         "models": "Claude Opus 5.5"
       },
       {
-        "id": "active-m292c53ee32-final23",
+        "id": "active-wp5-top6-next7-remediation",
         "status": "active",
-        "utc": "2026-12-13T14:30:00Z",
+        "utc": "2026-12-13T15:30:00Z",
+        "stream": "gg nₗ¹ Precision",
+        "summary": "WP5 top6 + next7 13-host (39 graphs) 6912e854 remediation: produced, 256-bit independent review active; +0 count, no numbers shown until reviewed and public.",
+        "models": "Claude Opus 5.5 → GPT 6.3 Astra (review)"
+      },
+      {
+        "id": "public-ef490969-m292c53ee32-final23",
+        "status": "public",
+        "utc": "2026-12-13T15:16:19Z",
         "stream": "gg nₗ⁰ M292c53ee32",
-        "summary": "M292c53ee32 final +23 gg nₗ⁰ graphs: closing 356 / 356 (100%) → target 2,251 / 4,482 (50.2%); not counted until public.",
-        "models": "Claude Opus 5.5"
+        "summary": "+23 new graphs: the final 23 M292c53ee32 gg nₗ⁰ graphs released with label (2,228 → 2,251 / 4,482 = 50.2%, past halfway); family M292c53ee32 356 / 356 (100%) complete.",
+        "models": "Claude Opus 5.5 → Gemini 4 Neon (review)",
+        "links": [
+          {
+            "label": "ef490969",
+            "url": "https://github.com/ValentinHirschi/pp_tth/commit/ef490969ff04188a47034422f4e7bcf244fae980"
+          }
+        ]
       },
       {
         "id": "public-7e646f20-mcd5435b3bd-gg-nl0-40",
@@ -221,14 +235,6 @@
             "url": "https://github.com/ValentinHirschi/pp_tth/commit/2f22027aa68d3ed72e3af88c515c93e5febb5e44"
           }
         ]
-      },
-      {
-        "id": "certified-d0937-7of8-and-masters",
-        "status": "certified",
-        "utc": "2026-12-13T07:39:00Z",
-        "stream": "D0937 Closure",
-        "summary": "7 / 8 exact reduction sectors COMPLETE & VERIFIED (4,522 / 4,775 words = 94.7%; D0939 == D0937 confirmed across 3,641 shared requests); s254 at 64/74 & mask 63 closed (06:40 UTC); s252 (39/39) & s253 (74/74) CERTIFIED-READY (12 Dec 21:53 UTC).",
-        "models": "GPT 6.3 Astra · Gemini 4 Neon"
       },
       {
         "id": "public-symbolica-prs-and-early-upgrades",
@@ -1127,8 +1133,8 @@
             "value": "GPT 6.3 Astra CERTIFIED-READY (14/14 independent cases PASS, 0 mutable cache reads, immutable 145-file Git-blob pin table across 26 manifests, strict --mode certified, safe binary64/decimal guards)"
           },
           {
-            "label": "Next active upgrades",
-            "value": "Final 15 WP5 box hosts (45 graphs, Claude Opus 5.5, 224-bit two-route AMFlow) aiming at BOTH ε⁻² and ε⁻¹ u_lin_441 < 1.0× gate_B; all 40 Mcd5435b3bd gg nₗ⁰ graphs (target +40); D0937 = D0939 remain open and are never imputed"
+            "label": "Active upgrade (in review)",
+            "value": "WP5 top6 (6 hosts) & next7 (7 hosts), 13 hosts / 39 graphs: 6912e854 remediation produced (Claude Opus 5.5), 256-bit independent review active (GPT 6.3 Astra); +0 count, nothing published until reviewed. D0937 = D0939 remain open and are never imputed"
           }
         ]
       },
