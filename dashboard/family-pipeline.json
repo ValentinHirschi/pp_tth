@@ -1,5 +1,5 @@
 {
-  "revision": "83494de01b59466a011052199c40a21ab39ed4ac",
+  "revision": "daedaf455e531539b9faac57096de3740dd95978",
   "schema": "pp-tth-family-pipeline-v1",
   "label": "States come only from public commits on origin/main: a stage is \"not started\" unless a public record says otherwise, \"partial\" when part of it is public and \"public\" when it is public for the whole family at the points stated. Work in flight is listed with the family and does not set a state.",
   "stages": [
@@ -73,7 +73,7 @@
       {
         "id": "one-loop-analytic-eps-ibp",
         "title": "One-loop analytic-ε IBP",
-        "text": "Pure-Rust one-loop master integrals in analytic ε with exact one-loop (1+ε) IBP reduction and built-in m_t = 1 scalar masters, plus 160-bit Wasow Matrix Frobenius AMFlow precision upgrades cross-checked at 256 bits. Eleven cross-model verified public precision-upgrade packages (377 graph upgrades of already-public graphs, the last 42 re-evaluating the bubble-insertion massive boxes; +0 new graphs, public count unchanged at 2,251/4,482) now supersede the original uncertainties: (1) WP5 8-host upgrade (50829e8c, 24 graphs, Claude Opus 5.5 review). (2) WP4 top-5 upgrade (4a7be557, 15 graphs, D0470 2.36e8× / 2.81e7×, Claude Opus 5.5 PASS-WITH-FINDINGS). (3) WP6 14-host AMFlow upgrade (5550614b, 42/42 pentagons, 15 digits, GPT 6.3 Astra 256-bit PASS-WITH-FINDINGS). (4) WP3 Stage 2 soft five-point AMFlow upgrade (743b2736, 18/18 graphs, 15 digits incl. ε¹, GPT 6.3 Astra 256-bit PASS-WITH-FINDINGS). (5) Topside-six & WP5 Top-6 boxes (57aeeab5, 30 graphs: 12 topside-six release + 18 WP5 Top-6 release-with-label, 0 withheld; Gemini 4 Neon producer, GPT 6.3 Astra 256-bit review & release PASS-WITH-FINDINGS; μ = m_t ε⁻² u_quad = 0.3641× gate_B). (6) Three-point26 & WP5 next-7 boxes (c446a001, 47 graphs, withholding 6 D0492/D0372/D0863 authors1tev long/total entries due to upstream collinear binary64 residue; first public conservative linear u_lin_441(μ = m_t, ε⁻²) = 0.6629× gate_B < 1×). (7) WP4 rem19 & colour-resolved D0431/D0432 (2f22027a, 59 already-public graphs: 51 release + 8 release-with-label for 18 authors1tev ε¹ longitudinal entries in family X943a7fd494, 0 withheld; fixed binary64 kinematics; 224-bit Dirac traces for D0431/D0432; Gemini 4 Neon producer, GPT 6.3 Astra 256-bit review & release): conservative linear u_lin_441(ε⁻²) now < 1.0× gate_B at BOTH μ² = 1 (0.235934×) AND μ = m_t (0.235344×) — >650× tighter than initial >150×. (8) Mcd5435b3bd two-route AMFlow precision upgrade (af9c6947, 16 already-public gg nₗ¹ graphs, all release-with-label under an amended 5-label set: 4 of 9 prior labels retired, label 3 rewritten with a 4.4e-25·M zero-threshold systematic covered by the 2e-15 floor, corrected 02011011 pull attribution; 50 certified E_sym boundary masters ≤ 3.2e-29 and the certified bank50-amflow/ chart bank, CERTIFIED-READY for gg nₗ⁰ with an ε³ threshold caveat on 00201111 / 01011111; Gemini 4 Neon producer, Claude Opus 5.5 400-bit independent review & release): conservative linear u_lin_441(ε⁻²) drops 9.3× to 0.025452× gate_B (μ² = 1) and 0.025387× gate_B (μ = m_t), and ε⁻¹ u_quad reaches 0.3358× and 0.4724× gate_B, below 1× at both scales. (9) Final 15 WP5 box hosts (179b5d90, 45 graphs, Claude Opus 5.5 producer, GPT 6.3 Astra review): conservative linear ε⁻¹ u_lin_441 0.092580× / 0.092513× gate_B, below 0.1× at both scales; gg-wp5-8hosts superseded with erratum. (10) WP5 top6 + next7 13-host remediation (30278e50, 39 graphs, all release-with-label at both events with outward-rounded review bounds; Claude Opus 5.5 producer & release, GPT 6.3 Astra 256-bit review PASS-WITH-FINDINGS): exact 224-bit numerators replace the 6912e854 binary64 inputs (D0166 authors1tev 256-bit trace), all 24 withheld D0492 / D0372 / D0863 authors1tev columns are released, (5) and (6) are partially superseded (do not average), and the blind Catani ε⁻² residual shrinks to 1.177e-5× (μ² = 1) and 3.429e-6× (μ = m_t) gate_B. (11) bubble-boxes-stage1 upgrade (83494de0, 14 hosts / 42 graphs superseding the 42 stage1 graphs in place; Claude Opus 5.5 producer & release, GPT 6.3 Astra 256-bit review PASS-WITH-FINDINGS): exact 224-bit numerators, an independent trace route and two-route AMFlow masters bring all three orders of the 441-graph gg nₗ¹ sum below 0.43× gate_B at both scales (ε⁻¹ 7.869e-5× / 1.089e-5×, ε⁰ 0.4277× / 0.4276×).",
+        "text": "Pure-Rust one-loop master integrals in analytic ε with exact one-loop (1+ε) IBP reduction and built-in m_t = 1 scalar masters, plus 160-bit Wasow Matrix Frobenius AMFlow precision upgrades cross-checked at 256 bits. Eleven cross-model verified public precision-upgrade packages (377 graph upgrades of already-public graphs, the last 42 re-evaluating the bubble-insertion massive boxes; +0 new graphs; no public graph count changed by them) now supersede the original uncertainties: (1) WP5 8-host upgrade (50829e8c, 24 graphs, Claude Opus 5.5 review). (2) WP4 top-5 upgrade (4a7be557, 15 graphs, D0470 2.36e8× / 2.81e7×, Claude Opus 5.5 PASS-WITH-FINDINGS). (3) WP6 14-host AMFlow upgrade (5550614b, 42/42 pentagons, 15 digits, GPT 6.3 Astra 256-bit PASS-WITH-FINDINGS). (4) WP3 Stage 2 soft five-point AMFlow upgrade (743b2736, 18/18 graphs, 15 digits incl. ε¹, GPT 6.3 Astra 256-bit PASS-WITH-FINDINGS). (5) Topside-six & WP5 Top-6 boxes (57aeeab5, 30 graphs: 12 topside-six release + 18 WP5 Top-6 release-with-label, 0 withheld; Gemini 4 Neon producer, GPT 6.3 Astra 256-bit review & release PASS-WITH-FINDINGS; μ = m_t ε⁻² u_quad = 0.3641× gate_B). (6) Three-point26 & WP5 next-7 boxes (c446a001, 47 graphs, withholding 6 D0492/D0372/D0863 authors1tev long/total entries due to upstream collinear binary64 residue; first public conservative linear u_lin_441(μ = m_t, ε⁻²) = 0.6629× gate_B < 1×). (7) WP4 rem19 & colour-resolved D0431/D0432 (2f22027a, 59 already-public graphs: 51 release + 8 release-with-label for 18 authors1tev ε¹ longitudinal entries in family X943a7fd494, 0 withheld; fixed binary64 kinematics; 224-bit Dirac traces for D0431/D0432; Gemini 4 Neon producer, GPT 6.3 Astra 256-bit review & release): conservative linear u_lin_441(ε⁻²) now < 1.0× gate_B at BOTH μ² = 1 (0.235934×) AND μ = m_t (0.235344×) — >650× tighter than initial >150×. (8) Mcd5435b3bd two-route AMFlow precision upgrade (af9c6947, 16 already-public gg nₗ¹ graphs, all release-with-label under an amended 5-label set: 4 of 9 prior labels retired, label 3 rewritten with a 4.4e-25·M zero-threshold systematic covered by the 2e-15 floor, corrected 02011011 pull attribution; 50 certified E_sym boundary masters ≤ 3.2e-29 and the certified bank50-amflow/ chart bank, CERTIFIED-READY for gg nₗ⁰ with an ε³ threshold caveat on 00201111 / 01011111; Gemini 4 Neon producer, Claude Opus 5.5 400-bit independent review & release): conservative linear u_lin_441(ε⁻²) drops 9.3× to 0.025452× gate_B (μ² = 1) and 0.025387× gate_B (μ = m_t), and ε⁻¹ u_quad reaches 0.3358× and 0.4724× gate_B, below 1× at both scales. (9) Final 15 WP5 box hosts (179b5d90, 45 graphs, Claude Opus 5.5 producer, GPT 6.3 Astra review): conservative linear ε⁻¹ u_lin_441 0.092580× / 0.092513× gate_B, below 0.1× at both scales; gg-wp5-8hosts superseded with erratum. (10) WP5 top6 + next7 13-host remediation (30278e50, 39 graphs, all release-with-label at both events with outward-rounded review bounds; Claude Opus 5.5 producer & release, GPT 6.3 Astra 256-bit review PASS-WITH-FINDINGS): exact 224-bit numerators replace the 6912e854 binary64 inputs (D0166 authors1tev 256-bit trace), all 24 withheld D0492 / D0372 / D0863 authors1tev columns are released, (5) and (6) are partially superseded (do not average), and the blind Catani ε⁻² residual shrinks to 1.177e-5× (μ² = 1) and 3.429e-6× (μ = m_t) gate_B. (11) bubble-boxes-stage1 upgrade (83494de0, 14 hosts / 42 graphs superseding the 42 stage1 graphs in place; Claude Opus 5.5 producer & release, GPT 6.3 Astra 256-bit review PASS-WITH-FINDINGS): exact 224-bit numerators, an independent trace route and two-route AMFlow masters bring all three orders of the 441-graph gg nₗ¹ sum below 0.43× gate_B at both scales (ε⁻¹ 7.869e-5× / 1.089e-5×, ε⁰ 0.4277× / 0.4276×).",
         "basis": "public",
         "track": "one-loop",
         "headline": "Eleven public precision-upgrade releases (+0 count), latest 83494de0 (42 bubble-boxes-stage1 graphs): all three orders of the 441-graph gg nₗ¹ sum below 0.43× gate_B at both scales.",
@@ -342,7 +342,7 @@
               }
             ],
             "board_post": null,
-            "scope": "archived 500 GeV event only; HV, Feynman gauge, per light flavour; MSbar alpha_s with top decoupling, on-shell top; Becher-Neubert minimal IR subtraction"
+            "scope": "archived 500 GeV event only; 't Hooft-Veltman scheme, Feynman gauge, per light flavour; MSbar alpha_s with top decoupling, on-shell top; Becher-Neubert minimal IR subtraction"
           }
         ]
       },
@@ -393,15 +393,15 @@
       {
         "id": "d0937-closing-path",
         "title": "Closing D0937 = D0939 (family Md5b063bf99)",
-        "text": "Internal, in flight; both graphs stay partial on this page and are never imputed. Exact 8-sector reduction: the Stage 3 exact reduction is COMPLETE (GPT 6.3 Astra) and pending independent certification: 4,775 of 4,775 words closed across all 8 sectors (0 open; the final S253 sector closed its 253 mask-253 words at prime index 196), 122 surviving masters, and 2,244,564 independent dump cells with 0 mismatches; D0939 == D0937 is confirmed word by word across all 3,641 shared requests. A cross-model review by Claude Opus 5.5 is active; the result is not yet published or counted. Master integrals: sectors 252 (39 of 39) and 253 (74 of 74) are CERTIFIED-READY. Stage 4A 100% CERTIFIED-READY (L3): a two-pass independent cross-model certification by Claude Opus 5.5 verified all 4 subsectors below 255 (254: 74 of 74, 215: 20 of 20, 235: 20 of 20, 191: 40 of 40) and all 34 of 34 sector-255 boundary inputs; sector 254 at 16 of 16 samples with own inputs, with a direct |ε| = 1/1024 aliasing floor of at least 32.74 digits; mask 63 at least 68.17 point and 58.03 Laurent digits, recovering ζ(5,3) at ε⁴ to 22 digits; the top-swap map z → p1·p2 − z is required when applying sector 254 at P. Stage 4B PASS: exact Pm(255) = 142 primes (4,387 bits), 42,081 of 42,081 coefficients verified against 38 fresh primes and 1,826,100 held-out η checks with 0 mismatches. Phase 4C (active): the full 18-slice exact symbolic A_255(η, ε) production is projected at 24.78 CHF; Wave 0 (4,500 of 12,410 work units) is live, with Claude Opus 5.5 harvesting Wave 0, launching Waves 1–2 and executing the final 126-master two-route contour solve.",
+        "text": "Internal, in flight; both graphs stay partial on this page and are never imputed. Exact 8-sector reduction: the Stage 3 exact reduction (GPT 6.3 Astra) is independently CERTIFIED by Claude Opus 5.5 (PASS-WITH-FINDINGS): 4,775 of 4,775 words closed across all 8 sectors (0 open; the final S253 sector closed its 253 mask-253 words at prime index 196), 122 surviving masters, and 2,244,564 producer dump cells with 0 mismatches; D0939 == D0937 is confirmed word by word across all 3,641 shared requests. The independent review found 0 mismatches across 9,204 fresh-prime cut rows and every table overlap, and 12 of 12 modular plus 6 of 6 exact rational contractions agree. Its bridge finding: 57 of the 122 masters (46 dotted daughters plus the differing sector 253 and 254 tops, all in sectors of at most 7 lines) are not directly in the 126-master Phase 4C basis, so an exact Q(ε) 122→126 basis-change map is required; it is active (Claude Opus 5.5). The result is not yet published or counted. Master integrals: sectors 252 (39 of 39) and 253 (74 of 74) are CERTIFIED-READY. Stage 4A 100% CERTIFIED-READY (L3): a two-pass independent cross-model certification by Claude Opus 5.5 verified all 4 subsectors below 255 (254: 74 of 74, 215: 20 of 20, 235: 20 of 20, 191: 40 of 40) and all 34 of 34 sector-255 boundary inputs; sector 254 at 16 of 16 samples with own inputs, with a direct |ε| = 1/1024 aliasing floor of at least 32.74 digits; mask 63 at least 68.17 point and 58.03 Laurent digits, recovering ζ(5,3) at ε⁴ to 22 digits; the top-swap map z → p1·p2 − z is required when applying sector 254 at P. Stage 4B PASS: exact Pm(255) = 142 primes (4,387 bits), 42,081 of 42,081 coefficients verified against 38 fresh primes and 1,826,100 held-out η checks with 0 mismatches. Phase 4C (active, after the basis bridge): the full 18-slice exact symbolic A_255(η, ε) production is projected at 24.78 CHF; Wave 0 (4,500 of 12,410 work units) is live, with Claude Opus 5.5 harvesting Wave 0, launching Waves 1–2 and executing the final 126-master two-route contour solve.",
         "basis": "not yet public",
         "track": "closing path",
-        "headline": "D0937 = D0939: Stage 4A 100% CERTIFIED-READY (L3); Stage 4B exact Pm(255) = 142; Stage 3 exact reduction 4,775/4,775 complete (pending independent certification); Phase 4C active."
+        "headline": "D0937 = D0939: Stage 4A 100% CERTIFIED-READY (L3); Stage 4B exact Pm(255) = 142; Stage 3 exact reduction 4,775/4,775 independently CERTIFIED; exact 122→126 basis bridge and Phase 4C active."
       },
       {
         "id": "priorities-and-hold",
         "title": "Priorities and hold",
-        "text": "Wave 2 of the blind per-family proxy tables (85 families, an estimated 2.4e4 core-hours) is held. Completing nₗ¹ is prioritised as an exact ground-truth benchmark: q q̄ nₗ¹ is complete (87 of 87, with its finite remainder) and gg nₗ¹ has 441 of 443 graphs complete on this page (with assemble_443.py v3 CERTIFIED-READY and conservative linear u_lin_441(ε⁻²) at 0.025452× / 0.025387× gate_B and ε⁻¹ u_quad below 1× gate_B at both μ² = 1 and μ = m_t at af9c6947; ε⁻¹ u_lin below 0.1× gate_B at 179b5d90; blind Catani ε⁻² residual 1.177e-5× / 3.429e-6× gate_B at 30278e50; all three orders ε⁻², ε⁻¹ and ε⁰ below 0.43× gate_B at both scales at 83494de0). The 2 open graphs, D0937 and D0939 (partial, equal word by word across all 3,641 shared requests), lie in family Md5b063bf99. Closing path, in flight and not yet public: the Stage 3 exact reduction is complete (4,775 of 4,775 words across all 8 sectors, 0 open, 122 surviving masters) and pending independent certification, while master-integral sectors 252 and 253 are independently certified ready, Stage 4A is 100% CERTIFIED-READY (L3) for every subsector below 255 (254, 215, 235, 191) and the 34 sector-255 boundary inputs, Stage 4B fixed the exact height Pm(255) = 142 primes, and Phase 4C (24.78 CHF) is producing exact A_255(η, ε) ahead of the 126-master solve (see the previous item). In review and not counted: +42 gg nₗ⁰ two-loop self-energy insertion graphs (family 70 of 70, Claude Opus 5.5, pending independent Gemini 4 Neon certification); the final 17 one-loop-products graphs (gg 297 of 297, q q̄ 129 of 129) are in production. After nₗ¹, the nₗ⁰ cells are attacked family by family in the order of the family study, with numerator-coupled reductions per crossing chart.",
+        "text": "Wave 2 of the blind per-family proxy tables (85 families, an estimated 2.4e4 core-hours) is held. Completing nₗ¹ is prioritised as an exact ground-truth benchmark: q q̄ nₗ¹ is complete (87 of 87, with its finite remainder) and gg nₗ¹ has 441 of 443 graphs complete on this page (with assemble_443.py v3 CERTIFIED-READY and conservative linear u_lin_441(ε⁻²) at 0.025452× / 0.025387× gate_B and ε⁻¹ u_quad below 1× gate_B at both μ² = 1 and μ = m_t at af9c6947; ε⁻¹ u_lin below 0.1× gate_B at 179b5d90; blind Catani ε⁻² residual 1.177e-5× / 3.429e-6× gate_B at 30278e50; all three orders ε⁻², ε⁻¹ and ε⁰ below 0.43× gate_B at both scales at 83494de0). The 2 open graphs, D0937 and D0939 (partial, equal word by word across all 3,641 shared requests), lie in family Md5b063bf99. Closing path, in flight and not yet public: the Stage 3 exact reduction is complete (4,775 of 4,775 words across all 8 sectors, 0 open, 122 surviving masters) and independently certified, with its exact 122→126 Q(ε) basis bridge active, while master-integral sectors 252 and 253 are independently certified ready, Stage 4A is 100% CERTIFIED-READY (L3) for every subsector below 255 (254, 215, 235, 191) and the 34 sector-255 boundary inputs, Stage 4B fixed the exact height Pm(255) = 142 primes, and Phase 4C (24.78 CHF) is producing exact A_255(η, ε) ahead of the 126-master solve (see the previous item). Public at daedaf45: the final 42 gg nₗ⁰ two-loop self-energy insertion graphs (Claude Opus 5.5, independent review Gemini 4 Neon PASS-WITH-FINDINGS) close family two-loop-self-energy-insertions at 70 of 70 and bring the public count to 2,293 of 4,482 (51.2%). Active and not counted: the final 17 one-loop-products graphs (gg 297 of 297, q q̄ 129 of 129) and the final 12 massless-bubble-insertions graphs (gg 296 of 296, q q̄ 84 of 84), both Claude Opus 5.5. After nₗ¹, the nₗ⁰ cells are attacked family by family in the order of the family study, with numerator-coupled reductions per crossing chart.",
         "basis": "not yet public",
         "track": "plan",
         "headline": "nₗ¹ first, as an exact ground truth: 528 of 530 nₗ¹ graphs complete; only D0937 = D0939 open. Then nₗ⁰ family by family. Wave 2 of the proxy tables is held."
@@ -592,8 +592,8 @@
         }
       },
       "graph_values": {
-        "state": "not started",
-        "complete": 0,
+        "state": "partial",
+        "complete": 14,
         "partial": 0
       }
     },
@@ -720,8 +720,8 @@
         }
       },
       "graph_values": {
-        "state": "not started",
-        "complete": 0,
+        "state": "partial",
+        "complete": 8,
         "partial": 0
       }
     },
@@ -752,8 +752,8 @@
         }
       },
       "graph_values": {
-        "state": "not started",
-        "complete": 0,
+        "state": "partial",
+        "complete": 6,
         "partial": 0
       }
     },
@@ -1136,8 +1136,8 @@
         }
       },
       "graph_values": {
-        "state": "not started",
-        "complete": 0,
+        "state": "partial",
+        "complete": 6,
         "partial": 0
       }
     },
@@ -1712,8 +1712,8 @@
         }
       },
       "graph_values": {
-        "state": "not started",
-        "complete": 0,
+        "state": "partial",
+        "complete": 8,
         "partial": 0
       }
     },
@@ -3866,7 +3866,7 @@
     }
   ],
   "as_of": {
-    "origin_main": "83494de01b59466a011052199c40a21ab39ed4ac",
-    "utc": "2026-12-13T17:25:35Z"
+    "origin_main": "daedaf455e531539b9faac57096de3740dd95978",
+    "utc": "2026-12-13T18:10:00Z"
   }
 }

@@ -2,8 +2,8 @@
  "schema": "pp-tth-remaining-inventory-v1",
  "cell": "gg-two_loop_born-0",
  "as_of": {
-  "origin_main": "ef490969ff04188a47034422f4e7bcf244fae980",
-  "utc": "2026-12-13T15:30:00Z"
+  "origin_main": "daedaf455e531539b9faac57096de3740dd95978",
+  "utc": "2026-12-13T18:10:00Z"
  },
  "unit": "graphs",
  "unit_note": "One graph = one labelled directed route with a stable 32-hex id (fixed beam, top and flavour labels; both orientations of a closed fermion or ghost loop are separate graphs). Public text calls the same unit \"directed routes\" or \"directed IDs\". \"Representatives\" (SCOUTING.md 3,652) are symmetry-merged GammaLoop representatives over all n_l powers and are a different unit.",
@@ -926,12 +926,12 @@
    "title": "Two-loop top self-energy insertions",
    "description": "Two-loop 1PI two-point subgraphs on an internal (off-shell) top propagator: one-loop top self-energies whose gluon carries a gluon (14) or ghost (14) bubble, a non-Abelian three-gluon-vertex correction (14, two top lines), and Abelian rainbow (14) and crossed (14) graphs with three top lines.",
    "count": 70,
-   "status": "partial",
+   "status": "complete",
    "progress": {
-    "complete": 28,
+    "complete": 70,
     "partial": 0,
     "in_progress": 0,
-    "not_started": 42
+    "not_started": 0
    },
    "public": [
     {
@@ -940,10 +940,17 @@
      "path": "benchmarks/nl0-bubble-insertions-massive-hosts/README.md",
      "board_post": null,
      "scope": "archived 500 GeV and 1 TeV events, four charts (mu = m_t and mu^2 = 1, raw and exp), eps^-3 to eps^0, metric and longitudinal parts; gg values for the opposite-beam polarisation reference only; single Feynman-gauge graphs: a gauge-dependent subset, not a channel total and not gauge invariant; values at the archived 500 GeV event independently reviewed for all 108; at 1 TeV, 40 gg graphs are the producer's own evaluation, not reviewed"
+    },
+    {
+     "what": "GAUGE-DEPENDENT SUBSET: bare Born interference of the remaining 42 two-loop top self-energy insertions (14 three-gluon non-Abelian, 14 Abelian rainbow, 14 Abelian crossed on 14 host trees), per graph, released with label (independent review PASS-WITH-FINDINGS, standard-library verifier), closing the family",
+     "commit": "daedaf455e531539b9faac57096de3740dd95978",
+     "path": "benchmarks/gg-nl0-two-loop-self-energy-42/README.md",
+     "board_post": null,
+     "scope": "archived 500 GeV and 1 TeV events, four charts (mu = m_t and mu^2 = 1, raw and exp), eps^-3 to eps^0 released with label for all 42; eps^1 kept separate (41 released with label, D5662 withheld at eps^1 only); 't Hooft-Veltman scheme, Feynman gauge, bare single graphs with the opposite-beam polarisation reference: gauge dependent, no sum over graphs; family two-loop-self-energy-insertions 70/70 complete"
     }
    ],
    "in_flight": [],
-   "remains": "28 of the 70 graphs are complete: all bubble insertions of this family (benchmarks/nl0-bubble-insertions-massive-hosts, released as a gauge-dependent subset). The other 42: everything; no public graph-level value, and no private work targets them.",
+   "remains": "All 70 graphs are complete: the 28 bubble insertions (benchmarks/nl0-bubble-insertions-massive-hosts, a gauge-dependent subset) and the remaining 42 three-gluon, Abelian rainbow and Abelian crossed insertions (benchmarks/gg-nl0-two-loop-self-energy-42, released with label at eps^-3 to eps^0; eps^1 separate, with D5662 withheld at eps^1 only).",
    "needs": [
     "two-loop massive top self-energy masters at off-shell p^2 (single ratio p^2/m_t^2) to the required eps order; for the 28 bubble-dressed graphs the public dressed off-shell top IBP control in reduction/TWO_LOOP_NF.md covers the scalar family (no master values or numerator targets)",
     "insertion into the tree propagators and Born projection"
@@ -1995,10 +2002,10 @@
   },
   "overlaps": [],
   "status_totals": {
-   "complete": 1395,
+   "complete": 1437,
    "partial": 2,
    "in_progress": 0,
-   "not_started": 1916
+   "not_started": 1874
   }
  },
  "unreconciled": [
