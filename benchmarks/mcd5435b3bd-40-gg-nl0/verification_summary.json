@@ -1,0 +1,469 @@
+{
+ "schema": "mcd5435b3bd-40-gg-nl0/verification-summary/v1",
+ "package": "benchmarks/mcd5435b3bd-40-gg-nl0",
+ "verifier": "verify.py (Python standard library only, offline)",
+ "scope": "40 gg n_l^0 graphs, cell gg-two_loop_born-0, key (stable_id, cell), 800 entries (4 conventions x eps^-4..eps^0)",
+ "new_graph_count": 40,
+ "post_dashboard_counts": [
+  2228,
+  4482
+ ],
+ "checks": {
+  "manifest_and_pins": {
+   "pass": true,
+   "compared": 185,
+   "measured": {
+    "files_listed": 48,
+    "input_pins": 5,
+    "bank_pins": 4,
+    "coefficient_content_pins": 40,
+    "failures": []
+   }
+  },
+  "identity_and_counts": {
+   "pass": true,
+   "compared": 228,
+   "measured": {
+    "keys": 40,
+    "cell": "gg-two_loop_born-0",
+    "graphs_per_chart": {
+     "fam_beam": 10,
+     "fam_beam_heavy": 10,
+     "fam_heavy": 10,
+     "fam_id": 10
+    },
+    "display_name_clashes_with_gg-two_loop_born-1": [
+     "D0853",
+     "D0859",
+     "D0860"
+    ],
+    "new_graph_count": 40,
+    "public_counts": "2188 -> 2228 / 4482",
+    "gg-two_loop_born-0": "1332 -> 1372 / 3313",
+    "family_closure": "16 + 40 = 56/56",
+    "failures": []
+   }
+  },
+  "exact_coefficients": {
+   "pass": true,
+   "compared": 4056,
+   "measured": {
+    "graphs": 40,
+    "rows": 1016,
+    "laurent_orders_rederived_exactly": 4056,
+    "rule": "exact series division over Q of every R_r(eps) (contraction input) equals the dumped Laurent coefficients at every order through eps^(-kmin) of its master; R_re = 0; row word = bank word",
+    "failures": []
+   }
+  },
+  "central_values": {
+   "pass": true,
+   "compared": 1600,
+   "measured": {
+    "entries": 800,
+    "exact_zero_entries": 128,
+    "tolerance_rel": "1e-35",
+    "max_rel_value": "4.6315e-40",
+    "max_rel_value_at": [
+     "D1929",
+     "raw|mu=m_t",
+     0
+    ],
+    "max_rel_second_component": "4.6175e-40",
+    "rule": "exact contraction over Q(i) of the shipped coefficients with the shipped bank, 90-digit conventions",
+    "failures": []
+   }
+  },
+  "convention_transforms": {
+   "pass": true,
+   "compared": 320,
+   "measured": {
+    "max_rel_recomputed": "1.4592e-89",
+    "tolerance_recomputed": "1e-50",
+    "max_rel_published_of_largest_order": "1.1859e-39",
+    "tolerance_published": "1e-35",
+    "transforms": [
+     "exp = raw x exp(2 gamma_E eps)",
+     "mu^2=1GeV^2 = mu=m_t x exp(L eps), L = 2 ln(1/m_t^2)"
+    ],
+    "failures": []
+   }
+  },
+  "eps3_independence": {
+   "pass": true,
+   "compared": 80,
+   "measured": {
+    "deleted": [
+     "00201111 eps^3 (all 4 charts)",
+     "01011111 eps^3 (all 4 charts)"
+    ],
+    "graphs_shifted": 0,
+    "max_abs_shift_GeV-2": "0.0",
+    "max_master_order_needed": {
+     "00201111": 1,
+     "01011111": 2
+    },
+    "global_max_master_order_needed": 2,
+    "failures": []
+   }
+  },
+  "uncertainty_and_disclosures": {
+   "pass": true,
+   "compared": 3219,
+   "measured": {
+    "eps_m4": {
+     "graphs_nonzero": 8,
+     "graphs_exact_zero": 32,
+     "exact_zero_entries": 128,
+     "graphs_with_nonzero_eps_m4": [
+      "D0817",
+      "D0818",
+      "D0836",
+      "D0853",
+      "D0859",
+      "D0860",
+      "D0878",
+      "D0895"
+     ]
+    },
+    "compatible_with_zero_eps_m3": {
+     "graphs": [
+      "D1879",
+      "D1890",
+      "D1921",
+      "D1932"
+     ],
+     "entries": 16,
+     "abs_value_range_GeV-2": [
+      "3.85e-37",
+      "6.59e-37"
+     ],
+     "max_abs_value_over_u_pre": "0.0795",
+     "u_pre_range_GeV-2": [
+      "5.16e-36",
+      "9.20e-36"
+     ],
+     "min_u_pre_over_abs_value": "12.6"
+    },
+    "pre_floor_relative_target_1e-22": {
+     "genuinely_nonzero_entries": 656,
+     "exceeding": 162,
+     "exceeding_counting_compatible_with_zero_eps_m3": 178,
+     "worst_relative": "1.231e-19",
+     "worst_relative_at": {
+      "graph": "D0207",
+      "convention": "exp|mu=m_t",
+      "order": 0
+     },
+     "max_abs_master_bound_GeV-2": "1.3842e-24",
+     "max_abs_at": {
+      "graph": "D0859",
+      "convention": "raw|mu^2=1GeV^2",
+      "order": 0
+     }
+    },
+    "published_floor": {
+     "relative_floor": "2.00e-15",
+     "floor_dominated_nonzero_entries": 656
+    },
+    "max_rel_master_bound_vs_published_6_digits": "4.3542e-06",
+    "failures": []
+   }
+  },
+  "release_labels": {
+   "pass": true,
+   "compared": 15,
+   "measured": {
+    "labels": 5,
+    "verbatim_in": [
+     "results.json",
+     "fixtures/release-table.json",
+     "README.md"
+    ],
+    "names": [
+     "1 GAUGE-DEPENDENT",
+     "2 SINGLE POINT",
+     "3 UNCERTAINTY MODEL",
+     "4 EXACT INPUTS",
+     "5 IDENTITY"
+    ],
+    "rule": "sha256 of each label equals the review's label, in order",
+    "failures": []
+   }
+  },
+  "release_table": {
+   "pass": true,
+   "compared": 166,
+   "measured": {
+    "release": 0,
+    "release-with-label": 40,
+    "withhold": 0,
+    "verdict": "PASS-WITH-FINDINGS",
+    "dashboard_moves": {
+     "cell": "gg-two_loop_born-0",
+     "not_started -> complete (release with label)": 40
+    },
+    "failures": []
+   }
+  },
+  "catalogue_entries": {
+   "pass": true,
+   "compared": 46,
+   "measured": {
+    "sources": 6,
+    "moves": 40,
+    "rule": "every path is a file of this package, unique ids, revision left to the dashboard steward",
+    "failures": []
+   }
+  },
+  "privacy": {
+   "pass": true,
+   "compared": 50,
+   "measured": {
+    "files": 50,
+    "files_with_private_strings": {},
+    "rule": "scanner 1: sha256-matched words (user, host, cluster and batch-system words, run labels, batch numbers), sha256-matched private path roots, the at-sign and home-relative paths (sha256-matched characters), no doubled-letter label other than the physics 'gg', no batch-number-like number; scanner 2: the public af9c6947 line rule; every file, decompressed .gz files included; the generated summary text is scanned before it is written or compared"
+   }
+  }
+ },
+ "negative_controls": {
+  "coefficient_file_byte_flip": {
+   "target": "fixtures/coefficients/<first>.json.gz",
+   "change": "one byte of the gzip stream flipped",
+   "check": "manifest_and_pins",
+   "detected": true,
+   "failures_reported": 1
+  },
+  "master_value_perturbed_1e-25": {
+   "target": "fixtures/masters-bank.json.gz",
+   "change": "fam_id master 00011001 eps^0 real part x (1 + 1e-25)",
+   "check": "central_values",
+   "detected": true,
+   "failures_reported": 72
+  },
+  "laurent_sign_flip": {
+   "target": "fixtures/coefficients/<first>.json.gz",
+   "change": "sign of one dumped Laurent coefficient",
+   "check": "exact_coefficients",
+   "detected": true,
+   "failures_reported": 1
+  },
+  "rational_numerator_doubled": {
+   "target": "fixtures/coefficients/<first>.json.gz",
+   "change": "one numerator coefficient of R_im doubled",
+   "check": "exact_coefficients + central_values",
+   "detected": true,
+   "failures_reported": 20
+  },
+  "chart_bank_swap": {
+   "target": "fixtures/masters-bank.json.gz",
+   "change": "fam_id and fam_heavy bank files swapped",
+   "check": "central_values",
+   "detected": true,
+   "failures_reported": 336
+  },
+  "convention_blocks_swapped": {
+   "target": "results.json",
+   "change": "raw and exp (mu = m_t) blocks of one graph swapped",
+   "check": "convention_transforms",
+   "detected": true,
+   "failures_reported": 3
+  },
+  "convention_scale_log_negated": {
+   "target": "verify.py constants",
+   "change": "L = 2 ln(1/m_t^2) replaced by -L in the mu^2 = 1 GeV^2 conventions",
+   "check": "convention_transforms",
+   "detected": true,
+   "failures_reported": 80
+  },
+  "cross_cell_key_swap_D0853": {
+   "target": "identity.json",
+   "change": "D0853: stable_id replaced by the stable_id of the gg-two_loop_born-1 graph of the same name",
+   "check": "identity_and_counts",
+   "detected": true,
+   "failures_reported": 5
+  },
+  "cross_cell_key_swap_D0859": {
+   "target": "identity.json",
+   "change": "D0859: stable_id replaced by the stable_id of the gg-two_loop_born-1 graph of the same name",
+   "check": "identity_and_counts",
+   "detected": true,
+   "failures_reported": 5
+  },
+  "cross_cell_key_swap_D0860": {
+   "target": "identity.json",
+   "change": "D0860: stable_id replaced by the stable_id of the gg-two_loop_born-1 graph of the same name",
+   "check": "identity_and_counts",
+   "detected": true,
+   "failures_reported": 5
+  },
+  "cross_cell_cell_swap_D0859": {
+   "target": "results.json",
+   "change": "D0859 keyed in gg-two_loop_born-1",
+   "check": "identity_and_counts",
+   "detected": true,
+   "failures_reported": 1
+  },
+  "new_graph_count_41": {
+   "target": "manifest.json",
+   "change": "new_graph_count set to 41",
+   "check": "identity_and_counts",
+   "detected": true,
+   "failures_reported": 1
+  },
+  "post_dashboard_counts_wrong": {
+   "target": "results.json",
+   "change": "public counts after set to 2229 / 4482",
+   "check": "identity_and_counts",
+   "detected": true,
+   "failures_reported": 1
+  },
+  "label_reworded": {
+   "target": "results.json",
+   "change": "label 3 reworded",
+   "check": "release_labels",
+   "detected": true,
+   "failures_reported": 2
+  },
+  "readme_label_truncated": {
+   "target": "README.md",
+   "change": "label 5 truncated",
+   "check": "release_labels",
+   "detected": true,
+   "failures_reported": 1
+  },
+  "bank_00201111_eps3_tampered": {
+   "target": "fixtures/masters-bank.json.gz",
+   "change": "fam_id 00201111 eps^3 replaced (x 7 +- 1)",
+   "check": "manifest_and_pins",
+   "detected": true,
+   "failures_reported": 2,
+   "values_unchanged_within_1e-35": true
+  },
+  "eps3_dependence_injected": {
+   "target": "fixtures/coefficients/<a 00201111 graph>.json.gz",
+   "change": "R_im of a 00201111 row divided by eps^2 (its entries then need the master eps^3 order)",
+   "check": "eps3_independence",
+   "detected": true,
+   "failures_reported": 3
+  },
+  "value_shift_1e-30": {
+   "target": "results.json",
+   "change": "one raw eps^0 value x (1 + 1e-30)",
+   "check": "central_values",
+   "detected": true,
+   "failures_reported": 1
+  },
+  "exact_zero_eps_m4_replaced": {
+   "target": "results.json",
+   "change": "an exact-zero eps^-4 value set to 1e-60",
+   "check": "central_values",
+   "detected": true,
+   "failures_reported": 1
+  },
+  "published_uncertainty_halved": {
+   "target": "results.json",
+   "change": "one published uncertainty halved",
+   "check": "uncertainty_and_disclosures",
+   "detected": true,
+   "failures_reported": 3
+  },
+  "disclosure_162_to_161": {
+   "target": "results.json",
+   "change": "disclosed count of entries above 1e-22 set to 161",
+   "check": "uncertainty_and_disclosures",
+   "detected": true,
+   "failures_reported": 1
+  },
+  "compatible_with_zero_flag_cleared": {
+   "target": "results.json",
+   "change": "D1890 raw eps^-3 compatible_with_zero set false",
+   "check": "uncertainty_and_disclosures",
+   "detected": true,
+   "failures_reported": 8
+  },
+  "master_errors_doubled": {
+   "target": "fixtures/masters-bank.json.gz",
+   "change": "every fam_id master error doubled",
+   "check": "uncertainty_and_disclosures",
+   "detected": true,
+   "failures_reported": 168
+  },
+  "decision_withhold": {
+   "target": "fixtures/release-table.json",
+   "change": "one decision set to withhold",
+   "check": "release_table",
+   "detected": true,
+   "failures_reported": 1
+  },
+  "duplicate_key": {
+   "target": "identity.json",
+   "change": "second graph given the first graph's stable_id",
+   "check": "identity_and_counts",
+   "detected": true,
+   "failures_reported": 7
+  },
+  "clash_removed": {
+   "target": "identity.json",
+   "change": "the D0859 display-name clash removed",
+   "check": "identity_and_counts",
+   "detected": true,
+   "failures_reported": 1
+  },
+  "family_key_overlap": {
+   "target": "identity.json",
+   "change": "one of the 16 gg-two_loop_born-1 family keys replaced by a key of this package",
+   "check": "identity_and_counts",
+   "detected": true,
+   "failures_reported": 1
+  },
+  "catalogue_missing_file": {
+   "target": "catalogue_entries.json",
+   "change": "a source path to a missing file",
+   "check": "catalogue_entries",
+   "detected": true,
+   "failures_reported": 1
+  },
+  "manifest_byte_appended": {
+   "target": "identity.json",
+   "change": "one space appended",
+   "check": "manifest_and_pins",
+   "detected": true,
+   "failures_reported": 1
+  },
+  "privacy_at_sign": {
+   "target": "README.md",
+   "change": "an at-sign appended",
+   "check": "privacy",
+   "detected": true,
+   "failures_reported": 1
+  },
+  "privacy_two_letter_label": {
+   "target": "identity.json",
+   "change": "a doubled capital-letter label added to a key",
+   "check": "privacy",
+   "detected": true,
+   "failures_reported": 1
+  },
+  "privacy_word_inside_gzip": {
+   "target": "fixtures/coefficients/<first>.json.gz",
+   "change": "a digest-matched word inside a compressed fixture",
+   "check": "privacy",
+   "detected": true,
+   "failures_reported": 1
+  },
+  "privacy_public_rule_word": {
+   "target": "manifest.json",
+   "change": "a word of the public af9c6947 rule added",
+   "check": "privacy",
+   "detected": true,
+   "failures_reported": 1
+  }
+ },
+ "summary": {
+  "checks": 11,
+  "checks_passed": 11,
+  "controls": 33,
+  "controls_detected": 33,
+  "all_pass": true
+ }
+}

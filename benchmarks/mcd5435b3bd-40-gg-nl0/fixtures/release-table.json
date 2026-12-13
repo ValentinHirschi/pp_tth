@@ -1,0 +1,740 @@
+{
+ "schema": "mcd5435b3bd-40-gg-nl0/release-table/v1",
+ "verdict": "PASS-WITH-FINDINGS",
+ "verdict_basis": "every gate of the independent review passes for all 40 graphs (numerators and unions, exact IBP on fresh primes, 200-digit contraction, identity and coverage, negative controls); findings are labels and disclosures",
+ "release_summary": {
+  "release": 0,
+  "release-with-label": 40,
+  "withhold": 0,
+  "why_not_plain_release": "bare single Feynman-gauge graphs at one fixed binary64 phase-space point always require labels"
+ },
+ "labels_required": [
+  "1 GAUGE-DEPENDENT: bare Born interference of a single Feynman-gauge two-loop gg -> t tbar H (n_l^0) graph (not gauge invariant, not a physical observable on its own); g_s = y_t = 1, summed over the 16 helicities and colours, no averaging.",
+  "2 SINGLE POINT: archived 500 GeV event only with fixed binary64 external kinematics (m_t = binary64(173.3) = 3048725841497293/17592186044416 GeV); bounds exclude upstream kinematic rounding. Orders eps^-4..eps^0 (8 graphs have nonzero eps^-4; 32 have exact zero eps^-4; 4 graphs D1879, D1890, D1921, D1932 have compatible-with-zero eps^-3 poles); 4 conventions raw/exp x (mu = m_t, mu^2 = 1 GeV^2); value_n = 2 Im S_n / [(16 pi^2)^2 m_t] GeV^-2.",
+  "3 UNCERTAINTY MODEL: published bound = max(uncertainty_pre_floor, 2.00e-15 x |value|), where uncertainty_pre_floor is the linear worst-case propagation of the two-route 224-bit AMFlow bank50-amflow master errors plus 512-bit rounding bound (not a confidence interval). Floor-dominated on all 656 genuinely nonzero entries (max published U/M = 2.00e-15). Pre-floor relative bound reaches 1.231e-19 (D0207, exp|mu=m_t, eps^0; max abs 1.384e-24 GeV^-2 on D0859) and omits a transport zero-threshold systematic (thr 1e-25 vs 1e-40) of up to 8.56e-24 relative (2.09e-29 GeV^-2, up to 0.545x of u_pre, 0/800 exceed u_pre). The published 2.00e-15 floor covers u_pre + threshold systematic + independent 400-bit E_sym shift + arc015-vs-arc03 difference by >= 1.625e4x on every nonzero entry. On the 16 compatible-with-zero eps^-3 entries (D1879, D1890, D1921, D1932), published_uncertainty equals u_pre (5.16e-36..9.20e-36 GeV^-2), covering the numerical residual from zero by >= 12.6x. Bank eps^3 of 00201111 and 01011111 never enters any entry (max master order needed <= 2 everywhere).",
+  "4 EXACT INPUTS: exact rational Born-projected numerators over Q(i)(eps) (38 from prior verified Mcd5435b3bd gg-two_loop_born-0 builds + 2 newly built D0860, D0859; independently cross-checked against unpatched P network at 2 fresh primes + C2 binary64 helicity + exact Born Ward); exact Q(eps) IBP tables onto the 50 masters across all 4 charts (3,211 reused verbatim from verified n_l^1 tables + 4 new words/chart independently verified against exact k-subloop IBP linear relations on 3 fresh primes); exact rational master coefficients R_r(eps) verified on a fresh prime across all 40 graphs and contracted at 512-bit / 664-bit precision against public af9c6947 bank50-amflow/.",
+  "5 IDENTITY: key strictly by composite (stable_id, cell) with cell = gg-two_loop_born-0; display names are NOT unique across cells. Three display names (D0853, D0859, D0860) also name distinct already-complete graphs in gg-two_loop_born-1 with disjoint stable_ids. Adds +40 new graphs (2,188 -> 2,228 / 4,482), closing 16 + 40 = 56/56 (100%) of family Mcd5435b3bd; D0937 and D0939 remain untouched and open."
+ ],
+ "graphs": [
+  {
+   "stable_id": "a527e232c3ba7358f6f16b02ae4f1b99",
+   "cell": "gg-two_loop_born-0",
+   "display_name": "D0178",
+   "chart": "fam_beam",
+   "lines": 8,
+   "decision": "release-with-label",
+   "review_columns": {
+    "nonzero_eps_m4": false,
+    "compatible_with_zero_entries": 0,
+    "max_rel_pre_floor_nonzero_entries": "4.3095e-22",
+    "entries_above_1e-22_pre_floor": 1,
+    "max_rel_published": "2.00e-15"
+   },
+   "graph_specific_note": "eps^-4 exactly 0",
+   "labels": "all 5 labels_required",
+   "dashboard_move": "not_started -> complete (release with label)"
+  },
+  {
+   "stable_id": "3549633e980c4e226add49b0f9fd1abb",
+   "cell": "gg-two_loop_born-0",
+   "display_name": "D0179",
+   "chart": "fam_beam_heavy",
+   "lines": 8,
+   "decision": "release-with-label",
+   "review_columns": {
+    "nonzero_eps_m4": false,
+    "compatible_with_zero_entries": 0,
+    "max_rel_pre_floor_nonzero_entries": "1.3072e-22",
+    "entries_above_1e-22_pre_floor": 5,
+    "max_rel_published": "2.00e-15"
+   },
+   "graph_specific_note": "eps^-4 exactly 0",
+   "labels": "all 5 labels_required",
+   "dashboard_move": "not_started -> complete (release with label)"
+  },
+  {
+   "stable_id": "90320f90b721a24807234adb24502729",
+   "cell": "gg-two_loop_born-0",
+   "display_name": "D0180",
+   "chart": "fam_beam",
+   "lines": 8,
+   "decision": "release-with-label",
+   "review_columns": {
+    "nonzero_eps_m4": false,
+    "compatible_with_zero_entries": 0,
+    "max_rel_pre_floor_nonzero_entries": "3.8847e-23",
+    "entries_above_1e-22_pre_floor": 0,
+    "max_rel_published": "2.00e-15"
+   },
+   "graph_specific_note": "eps^-4 exactly 0",
+   "labels": "all 5 labels_required",
+   "dashboard_move": "not_started -> complete (release with label)"
+  },
+  {
+   "stable_id": "ee994183fdfd0f1267b1bea9ded2154b",
+   "cell": "gg-two_loop_born-0",
+   "display_name": "D0181",
+   "chart": "fam_beam_heavy",
+   "lines": 8,
+   "decision": "release-with-label",
+   "review_columns": {
+    "nonzero_eps_m4": false,
+    "compatible_with_zero_entries": 0,
+    "max_rel_pre_floor_nonzero_entries": "4.0110e-23",
+    "entries_above_1e-22_pre_floor": 0,
+    "max_rel_published": "2.00e-15"
+   },
+   "graph_specific_note": "eps^-4 exactly 0",
+   "labels": "all 5 labels_required",
+   "dashboard_move": "not_started -> complete (release with label)"
+  },
+  {
+   "stable_id": "433d6381112be342086ce0f464bcfc13",
+   "cell": "gg-two_loop_born-0",
+   "display_name": "D0187",
+   "chart": "fam_beam",
+   "lines": 7,
+   "decision": "release-with-label",
+   "review_columns": {
+    "nonzero_eps_m4": false,
+    "compatible_with_zero_entries": 0,
+    "max_rel_pre_floor_nonzero_entries": "3.5502e-25",
+    "entries_above_1e-22_pre_floor": 0,
+    "max_rel_published": "2.00e-15"
+   },
+   "graph_specific_note": "eps^-4 exactly 0",
+   "labels": "all 5 labels_required",
+   "dashboard_move": "not_started -> complete (release with label)"
+  },
+  {
+   "stable_id": "dfa01326c9c1a7b2f0a69f772deb80e3",
+   "cell": "gg-two_loop_born-0",
+   "display_name": "D0193",
+   "chart": "fam_beam",
+   "lines": 7,
+   "decision": "release-with-label",
+   "review_columns": {
+    "nonzero_eps_m4": false,
+    "compatible_with_zero_entries": 0,
+    "max_rel_pre_floor_nonzero_entries": "2.5330e-26",
+    "entries_above_1e-22_pre_floor": 0,
+    "max_rel_published": "2.00e-15"
+   },
+   "graph_specific_note": "eps^-4 exactly 0",
+   "labels": "all 5 labels_required",
+   "dashboard_move": "not_started -> complete (release with label)"
+  },
+  {
+   "stable_id": "6f5130b1148649fe56c8cff8e81b37c3",
+   "cell": "gg-two_loop_born-0",
+   "display_name": "D0201",
+   "chart": "fam_beam_heavy",
+   "lines": 7,
+   "decision": "release-with-label",
+   "review_columns": {
+    "nonzero_eps_m4": false,
+    "compatible_with_zero_entries": 0,
+    "max_rel_pre_floor_nonzero_entries": "2.7743e-24",
+    "entries_above_1e-22_pre_floor": 0,
+    "max_rel_published": "2.00e-15"
+   },
+   "graph_specific_note": "eps^-4 exactly 0",
+   "labels": "all 5 labels_required",
+   "dashboard_move": "not_started -> complete (release with label)"
+  },
+  {
+   "stable_id": "c8fd2b5f67a63e2e8697df13fe334ed3",
+   "cell": "gg-two_loop_born-0",
+   "display_name": "D0204",
+   "chart": "fam_beam_heavy",
+   "lines": 7,
+   "decision": "release-with-label",
+   "review_columns": {
+    "nonzero_eps_m4": false,
+    "compatible_with_zero_entries": 0,
+    "max_rel_pre_floor_nonzero_entries": "4.7494e-26",
+    "entries_above_1e-22_pre_floor": 0,
+    "max_rel_published": "2.00e-15"
+   },
+   "graph_specific_note": "eps^-4 exactly 0",
+   "labels": "all 5 labels_required",
+   "dashboard_move": "not_started -> complete (release with label)"
+  },
+  {
+   "stable_id": "6fec95580431d15a6dbfaf02733b78cf",
+   "cell": "gg-two_loop_born-0",
+   "display_name": "D0206",
+   "chart": "fam_id",
+   "lines": 8,
+   "decision": "release-with-label",
+   "review_columns": {
+    "nonzero_eps_m4": false,
+    "compatible_with_zero_entries": 0,
+    "max_rel_pre_floor_nonzero_entries": "7.7751e-22",
+    "entries_above_1e-22_pre_floor": 16,
+    "max_rel_published": "2.00e-15"
+   },
+   "graph_specific_note": "eps^-4 exactly 0",
+   "labels": "all 5 labels_required",
+   "dashboard_move": "not_started -> complete (release with label)"
+  },
+  {
+   "stable_id": "295bbc04f3804364d672ea37a41191b1",
+   "cell": "gg-two_loop_born-0",
+   "display_name": "D0207",
+   "chart": "fam_heavy",
+   "lines": 8,
+   "decision": "release-with-label",
+   "review_columns": {
+    "nonzero_eps_m4": false,
+    "compatible_with_zero_entries": 0,
+    "max_rel_pre_floor_nonzero_entries": "1.2311e-19",
+    "entries_above_1e-22_pre_floor": 16,
+    "max_rel_published": "2.00e-15"
+   },
+   "graph_specific_note": "eps^-4 exactly 0",
+   "labels": "all 5 labels_required",
+   "dashboard_move": "not_started -> complete (release with label)"
+  },
+  {
+   "stable_id": "3e75ed3f7fb02b9afc911d52d7ca580f",
+   "cell": "gg-two_loop_born-0",
+   "display_name": "D0208",
+   "chart": "fam_id",
+   "lines": 8,
+   "decision": "release-with-label",
+   "review_columns": {
+    "nonzero_eps_m4": false,
+    "compatible_with_zero_entries": 0,
+    "max_rel_pre_floor_nonzero_entries": "1.2168e-21",
+    "entries_above_1e-22_pre_floor": 16,
+    "max_rel_published": "2.00e-15"
+   },
+   "graph_specific_note": "eps^-4 exactly 0",
+   "labels": "all 5 labels_required",
+   "dashboard_move": "not_started -> complete (release with label)"
+  },
+  {
+   "stable_id": "073c3de1f26511a41a6b3cf7066ea5f1",
+   "cell": "gg-two_loop_born-0",
+   "display_name": "D0209",
+   "chart": "fam_heavy",
+   "lines": 8,
+   "decision": "release-with-label",
+   "review_columns": {
+    "nonzero_eps_m4": false,
+    "compatible_with_zero_entries": 0,
+    "max_rel_pre_floor_nonzero_entries": "2.9916e-20",
+    "entries_above_1e-22_pre_floor": 16,
+    "max_rel_published": "2.00e-15"
+   },
+   "graph_specific_note": "eps^-4 exactly 0",
+   "labels": "all 5 labels_required",
+   "dashboard_move": "not_started -> complete (release with label)"
+  },
+  {
+   "stable_id": "5b89b74ba54ba45c63b8460d2870e651",
+   "cell": "gg-two_loop_born-0",
+   "display_name": "D0215",
+   "chart": "fam_id",
+   "lines": 7,
+   "decision": "release-with-label",
+   "review_columns": {
+    "nonzero_eps_m4": false,
+    "compatible_with_zero_entries": 0,
+    "max_rel_pre_floor_nonzero_entries": "4.1545e-24",
+    "entries_above_1e-22_pre_floor": 0,
+    "max_rel_published": "2.00e-15"
+   },
+   "graph_specific_note": "eps^-4 exactly 0",
+   "labels": "all 5 labels_required",
+   "dashboard_move": "not_started -> complete (release with label)"
+  },
+  {
+   "stable_id": "9a4288b8e25f809cdc35b06f2c6d6c91",
+   "cell": "gg-two_loop_born-0",
+   "display_name": "D0221",
+   "chart": "fam_id",
+   "lines": 7,
+   "decision": "release-with-label",
+   "review_columns": {
+    "nonzero_eps_m4": false,
+    "compatible_with_zero_entries": 0,
+    "max_rel_pre_floor_nonzero_entries": "3.6926e-26",
+    "entries_above_1e-22_pre_floor": 0,
+    "max_rel_published": "2.00e-15"
+   },
+   "graph_specific_note": "eps^-4 exactly 0",
+   "labels": "all 5 labels_required",
+   "dashboard_move": "not_started -> complete (release with label)"
+  },
+  {
+   "stable_id": "7f9a09898ba177b07e371d7af5a77d31",
+   "cell": "gg-two_loop_born-0",
+   "display_name": "D0229",
+   "chart": "fam_heavy",
+   "lines": 7,
+   "decision": "release-with-label",
+   "review_columns": {
+    "nonzero_eps_m4": false,
+    "compatible_with_zero_entries": 0,
+    "max_rel_pre_floor_nonzero_entries": "1.6669e-24",
+    "entries_above_1e-22_pre_floor": 0,
+    "max_rel_published": "2.00e-15"
+   },
+   "graph_specific_note": "eps^-4 exactly 0",
+   "labels": "all 5 labels_required",
+   "dashboard_move": "not_started -> complete (release with label)"
+  },
+  {
+   "stable_id": "5d6ad8200e8456f029121ce81a9d0071",
+   "cell": "gg-two_loop_born-0",
+   "display_name": "D0232",
+   "chart": "fam_heavy",
+   "lines": 7,
+   "decision": "release-with-label",
+   "review_columns": {
+    "nonzero_eps_m4": false,
+    "compatible_with_zero_entries": 0,
+    "max_rel_pre_floor_nonzero_entries": "6.3486e-26",
+    "entries_above_1e-22_pre_floor": 0,
+    "max_rel_published": "2.00e-15"
+   },
+   "graph_specific_note": "eps^-4 exactly 0",
+   "labels": "all 5 labels_required",
+   "dashboard_move": "not_started -> complete (release with label)"
+  },
+  {
+   "stable_id": "5c9306a2683208f8bb31ad9d84e3be39",
+   "cell": "gg-two_loop_born-0",
+   "display_name": "D0817",
+   "chart": "fam_beam_heavy",
+   "lines": 8,
+   "decision": "release-with-label",
+   "review_columns": {
+    "nonzero_eps_m4": true,
+    "compatible_with_zero_entries": 0,
+    "max_rel_pre_floor_nonzero_entries": "2.1859e-21",
+    "entries_above_1e-22_pre_floor": 12,
+    "max_rel_published": "2.00e-15"
+   },
+   "graph_specific_note": "nonzero eps^-4",
+   "labels": "all 5 labels_required",
+   "dashboard_move": "not_started -> complete (release with label)"
+  },
+  {
+   "stable_id": "02c628b5ca4d4bf27aa676cf5da4bedb",
+   "cell": "gg-two_loop_born-0",
+   "display_name": "D0818",
+   "chart": "fam_beam",
+   "lines": 8,
+   "decision": "release-with-label",
+   "review_columns": {
+    "nonzero_eps_m4": true,
+    "compatible_with_zero_entries": 0,
+    "max_rel_pre_floor_nonzero_entries": "3.1404e-23",
+    "entries_above_1e-22_pre_floor": 0,
+    "max_rel_published": "2.00e-15"
+   },
+   "graph_specific_note": "nonzero eps^-4",
+   "labels": "all 5 labels_required",
+   "dashboard_move": "not_started -> complete (release with label)"
+  },
+  {
+   "stable_id": "fb33f2e64dedeed48aea63b6cfa6a9cd",
+   "cell": "gg-two_loop_born-0",
+   "display_name": "D0836",
+   "chart": "fam_beam",
+   "lines": 7,
+   "decision": "release-with-label",
+   "review_columns": {
+    "nonzero_eps_m4": true,
+    "compatible_with_zero_entries": 0,
+    "max_rel_pre_floor_nonzero_entries": "5.7726e-25",
+    "entries_above_1e-22_pre_floor": 0,
+    "max_rel_published": "2.00e-15"
+   },
+   "graph_specific_note": "nonzero eps^-4",
+   "labels": "all 5 labels_required",
+   "dashboard_move": "not_started -> complete (release with label)"
+  },
+  {
+   "stable_id": "874c7461518379c8b72110d22ffe9a1d",
+   "cell": "gg-two_loop_born-0",
+   "display_name": "D0853",
+   "chart": "fam_beam_heavy",
+   "lines": 7,
+   "decision": "release-with-label",
+   "review_columns": {
+    "nonzero_eps_m4": true,
+    "compatible_with_zero_entries": 0,
+    "max_rel_pre_floor_nonzero_entries": "3.9049e-25",
+    "entries_above_1e-22_pre_floor": 0,
+    "max_rel_published": "2.00e-15"
+   },
+   "graph_specific_note": "nonzero eps^-4; display name also names a different, already complete gg-two_loop_born-1 graph (stable_id 6e19b1dd1f84c14d29c63147c47b9530): key by (stable_id, cell)",
+   "labels": "all 5 labels_required",
+   "dashboard_move": "not_started -> complete (release with label)"
+  },
+  {
+   "stable_id": "078e33a5231d4906152393523a1a7973",
+   "cell": "gg-two_loop_born-0",
+   "display_name": "D0859",
+   "chart": "fam_heavy",
+   "lines": 8,
+   "decision": "release-with-label",
+   "review_columns": {
+    "nonzero_eps_m4": true,
+    "compatible_with_zero_entries": 0,
+    "max_rel_pre_floor_nonzero_entries": "1.1074e-19",
+    "entries_above_1e-22_pre_floor": 20,
+    "max_rel_published": "2.00e-15"
+   },
+   "graph_specific_note": "nonzero eps^-4; display name also names a different, already complete gg-two_loop_born-1 graph (stable_id f7df72ad5b5ce5755304e8e4c8ed74d8): key by (stable_id, cell); exact numerator newly built in this batch (38 of 40 reuse verified prior builds)",
+   "labels": "all 5 labels_required",
+   "dashboard_move": "not_started -> complete (release with label)"
+  },
+  {
+   "stable_id": "03f1b67272c6b7f876d315c5c630949d",
+   "cell": "gg-two_loop_born-0",
+   "display_name": "D0860",
+   "chart": "fam_id",
+   "lines": 8,
+   "decision": "release-with-label",
+   "review_columns": {
+    "nonzero_eps_m4": true,
+    "compatible_with_zero_entries": 0,
+    "max_rel_pre_floor_nonzero_entries": "4.6831e-20",
+    "entries_above_1e-22_pre_floor": 20,
+    "max_rel_published": "2.00e-15"
+   },
+   "graph_specific_note": "nonzero eps^-4; display name also names a different, already complete gg-two_loop_born-1 graph (stable_id 7cc9374e62b9a9279bb32334b03af3e2): key by (stable_id, cell); exact numerator newly built in this batch (38 of 40 reuse verified prior builds)",
+   "labels": "all 5 labels_required",
+   "dashboard_move": "not_started -> complete (release with label)"
+  },
+  {
+   "stable_id": "eb4818bfd18c92622b6e45f5b550e0f7",
+   "cell": "gg-two_loop_born-0",
+   "display_name": "D0878",
+   "chart": "fam_id",
+   "lines": 7,
+   "decision": "release-with-label",
+   "review_columns": {
+    "nonzero_eps_m4": true,
+    "compatible_with_zero_entries": 0,
+    "max_rel_pre_floor_nonzero_entries": "1.2432e-25",
+    "entries_above_1e-22_pre_floor": 0,
+    "max_rel_published": "2.00e-15"
+   },
+   "graph_specific_note": "nonzero eps^-4",
+   "labels": "all 5 labels_required",
+   "dashboard_move": "not_started -> complete (release with label)"
+  },
+  {
+   "stable_id": "a29560c99ef9701e737b0b4aa8fe4867",
+   "cell": "gg-two_loop_born-0",
+   "display_name": "D0895",
+   "chart": "fam_heavy",
+   "lines": 7,
+   "decision": "release-with-label",
+   "review_columns": {
+    "nonzero_eps_m4": true,
+    "compatible_with_zero_entries": 0,
+    "max_rel_pre_floor_nonzero_entries": "3.4621e-25",
+    "entries_above_1e-22_pre_floor": 0,
+    "max_rel_published": "2.00e-15"
+   },
+   "graph_specific_note": "nonzero eps^-4",
+   "labels": "all 5 labels_required",
+   "dashboard_move": "not_started -> complete (release with label)"
+  },
+  {
+   "stable_id": "1e86aa48a275a3bdd41efc872dbb0cd6",
+   "cell": "gg-two_loop_born-0",
+   "display_name": "D1864",
+   "chart": "fam_beam",
+   "lines": 7,
+   "decision": "release-with-label",
+   "review_columns": {
+    "nonzero_eps_m4": false,
+    "compatible_with_zero_entries": 0,
+    "max_rel_pre_floor_nonzero_entries": "4.9482e-24",
+    "entries_above_1e-22_pre_floor": 0,
+    "max_rel_published": "2.00e-15"
+   },
+   "graph_specific_note": "eps^-4 exactly 0",
+   "labels": "all 5 labels_required",
+   "dashboard_move": "not_started -> complete (release with label)"
+  },
+  {
+   "stable_id": "d6aff2ded1dfd071a436a78669e1aa76",
+   "cell": "gg-two_loop_born-0",
+   "display_name": "D1865",
+   "chart": "fam_beam_heavy",
+   "lines": 7,
+   "decision": "release-with-label",
+   "review_columns": {
+    "nonzero_eps_m4": false,
+    "compatible_with_zero_entries": 0,
+    "max_rel_pre_floor_nonzero_entries": "5.2682e-24",
+    "entries_above_1e-22_pre_floor": 0,
+    "max_rel_published": "2.00e-15"
+   },
+   "graph_specific_note": "eps^-4 exactly 0",
+   "labels": "all 5 labels_required",
+   "dashboard_move": "not_started -> complete (release with label)"
+  },
+  {
+   "stable_id": "8c2dce964958527f5d58b96258c9cc60",
+   "cell": "gg-two_loop_born-0",
+   "display_name": "D1866",
+   "chart": "fam_beam",
+   "lines": 7,
+   "decision": "release-with-label",
+   "review_columns": {
+    "nonzero_eps_m4": false,
+    "compatible_with_zero_entries": 0,
+    "max_rel_pre_floor_nonzero_entries": "7.5323e-24",
+    "entries_above_1e-22_pre_floor": 0,
+    "max_rel_published": "2.00e-15"
+   },
+   "graph_specific_note": "eps^-4 exactly 0",
+   "labels": "all 5 labels_required",
+   "dashboard_move": "not_started -> complete (release with label)"
+  },
+  {
+   "stable_id": "e35668c0d65b39b3dedf7282315715e0",
+   "cell": "gg-two_loop_born-0",
+   "display_name": "D1867",
+   "chart": "fam_beam_heavy",
+   "lines": 7,
+   "decision": "release-with-label",
+   "review_columns": {
+    "nonzero_eps_m4": false,
+    "compatible_with_zero_entries": 0,
+    "max_rel_pre_floor_nonzero_entries": "8.2886e-24",
+    "entries_above_1e-22_pre_floor": 0,
+    "max_rel_published": "2.00e-15"
+   },
+   "graph_specific_note": "eps^-4 exactly 0",
+   "labels": "all 5 labels_required",
+   "dashboard_move": "not_started -> complete (release with label)"
+  },
+  {
+   "stable_id": "fdabd9ca351a079d6dd85f2107a3dd06",
+   "cell": "gg-two_loop_born-0",
+   "display_name": "D1873",
+   "chart": "fam_beam",
+   "lines": 6,
+   "decision": "release-with-label",
+   "review_columns": {
+    "nonzero_eps_m4": false,
+    "compatible_with_zero_entries": 0,
+    "max_rel_pre_floor_nonzero_entries": "1.1105e-25",
+    "entries_above_1e-22_pre_floor": 0,
+    "max_rel_published": "2.00e-15"
+   },
+   "graph_specific_note": "eps^-4 exactly 0",
+   "labels": "all 5 labels_required",
+   "dashboard_move": "not_started -> complete (release with label)"
+  },
+  {
+   "stable_id": "59f4df2b7c84c847340cf7221c39cfb0",
+   "cell": "gg-two_loop_born-0",
+   "display_name": "D1879",
+   "chart": "fam_beam",
+   "lines": 6,
+   "decision": "release-with-label",
+   "review_columns": {
+    "nonzero_eps_m4": false,
+    "compatible_with_zero_entries": 4,
+    "max_rel_pre_floor_nonzero_entries": "1.6437e-26",
+    "entries_above_1e-22_pre_floor": 0,
+    "max_rel_published": "2.00e-15"
+   },
+   "graph_specific_note": "eps^-4 exactly 0; eps^-3 compatible with zero in all 4 conventions (one of 4 crossed copies of one box topology; published uncertainty = u_pre there)",
+   "labels": "all 5 labels_required",
+   "dashboard_move": "not_started -> complete (release with label)"
+  },
+  {
+   "stable_id": "50d5dfc06a264ba751242de734aebf70",
+   "cell": "gg-two_loop_born-0",
+   "display_name": "D1887",
+   "chart": "fam_beam_heavy",
+   "lines": 6,
+   "decision": "release-with-label",
+   "review_columns": {
+    "nonzero_eps_m4": false,
+    "compatible_with_zero_entries": 0,
+    "max_rel_pre_floor_nonzero_entries": "1.5599e-24",
+    "entries_above_1e-22_pre_floor": 0,
+    "max_rel_published": "2.00e-15"
+   },
+   "graph_specific_note": "eps^-4 exactly 0",
+   "labels": "all 5 labels_required",
+   "dashboard_move": "not_started -> complete (release with label)"
+  },
+  {
+   "stable_id": "0f405e34780b68e9681f7a4642402312",
+   "cell": "gg-two_loop_born-0",
+   "display_name": "D1890",
+   "chart": "fam_beam_heavy",
+   "lines": 6,
+   "decision": "release-with-label",
+   "review_columns": {
+    "nonzero_eps_m4": false,
+    "compatible_with_zero_entries": 4,
+    "max_rel_pre_floor_nonzero_entries": "2.1776e-26",
+    "entries_above_1e-22_pre_floor": 0,
+    "max_rel_published": "2.00e-15"
+   },
+   "graph_specific_note": "eps^-4 exactly 0; eps^-3 compatible with zero in all 4 conventions (one of 4 crossed copies of one box topology; published uncertainty = u_pre there)",
+   "labels": "all 5 labels_required",
+   "dashboard_move": "not_started -> complete (release with label)"
+  },
+  {
+   "stable_id": "8a2e55a40713060974b1d6b0cb0a58b2",
+   "cell": "gg-two_loop_born-0",
+   "display_name": "D1906",
+   "chart": "fam_id",
+   "lines": 7,
+   "decision": "release-with-label",
+   "review_columns": {
+    "nonzero_eps_m4": false,
+    "compatible_with_zero_entries": 0,
+    "max_rel_pre_floor_nonzero_entries": "4.8831e-23",
+    "entries_above_1e-22_pre_floor": 0,
+    "max_rel_published": "2.00e-15"
+   },
+   "graph_specific_note": "eps^-4 exactly 0",
+   "labels": "all 5 labels_required",
+   "dashboard_move": "not_started -> complete (release with label)"
+  },
+  {
+   "stable_id": "be1720db4e8e694d2236f0d8a4f99c42",
+   "cell": "gg-two_loop_born-0",
+   "display_name": "D1907",
+   "chart": "fam_heavy",
+   "lines": 7,
+   "decision": "release-with-label",
+   "review_columns": {
+    "nonzero_eps_m4": false,
+    "compatible_with_zero_entries": 0,
+    "max_rel_pre_floor_nonzero_entries": "2.1159e-20",
+    "entries_above_1e-22_pre_floor": 16,
+    "max_rel_published": "2.00e-15"
+   },
+   "graph_specific_note": "eps^-4 exactly 0",
+   "labels": "all 5 labels_required",
+   "dashboard_move": "not_started -> complete (release with label)"
+  },
+  {
+   "stable_id": "7f5a10aa98ae723b11d54d2e3e46ec6c",
+   "cell": "gg-two_loop_born-0",
+   "display_name": "D1908",
+   "chart": "fam_id",
+   "lines": 7,
+   "decision": "release-with-label",
+   "review_columns": {
+    "nonzero_eps_m4": false,
+    "compatible_with_zero_entries": 0,
+    "max_rel_pre_floor_nonzero_entries": "5.4314e-22",
+    "entries_above_1e-22_pre_floor": 8,
+    "max_rel_published": "2.00e-15"
+   },
+   "graph_specific_note": "eps^-4 exactly 0",
+   "labels": "all 5 labels_required",
+   "dashboard_move": "not_started -> complete (release with label)"
+  },
+  {
+   "stable_id": "7577b544d07324cf1104c7858734843c",
+   "cell": "gg-two_loop_born-0",
+   "display_name": "D1909",
+   "chart": "fam_heavy",
+   "lines": 7,
+   "decision": "release-with-label",
+   "review_columns": {
+    "nonzero_eps_m4": false,
+    "compatible_with_zero_entries": 0,
+    "max_rel_pre_floor_nonzero_entries": "7.5066e-22",
+    "entries_above_1e-22_pre_floor": 16,
+    "max_rel_published": "2.00e-15"
+   },
+   "graph_specific_note": "eps^-4 exactly 0",
+   "labels": "all 5 labels_required",
+   "dashboard_move": "not_started -> complete (release with label)"
+  },
+  {
+   "stable_id": "2d9215e15e3df8a9642e34829b8c3002",
+   "cell": "gg-two_loop_born-0",
+   "display_name": "D1915",
+   "chart": "fam_id",
+   "lines": 6,
+   "decision": "release-with-label",
+   "review_columns": {
+    "nonzero_eps_m4": false,
+    "compatible_with_zero_entries": 0,
+    "max_rel_pre_floor_nonzero_entries": "5.1980e-26",
+    "entries_above_1e-22_pre_floor": 0,
+    "max_rel_published": "2.00e-15"
+   },
+   "graph_specific_note": "eps^-4 exactly 0",
+   "labels": "all 5 labels_required",
+   "dashboard_move": "not_started -> complete (release with label)"
+  },
+  {
+   "stable_id": "dd72864e3bf12983f3b77f7eddf8242c",
+   "cell": "gg-two_loop_born-0",
+   "display_name": "D1921",
+   "chart": "fam_id",
+   "lines": 6,
+   "decision": "release-with-label",
+   "review_columns": {
+    "nonzero_eps_m4": false,
+    "compatible_with_zero_entries": 4,
+    "max_rel_pre_floor_nonzero_entries": "1.7422e-26",
+    "entries_above_1e-22_pre_floor": 0,
+    "max_rel_published": "2.00e-15"
+   },
+   "graph_specific_note": "eps^-4 exactly 0; eps^-3 compatible with zero in all 4 conventions (one of 4 crossed copies of one box topology; published uncertainty = u_pre there)",
+   "labels": "all 5 labels_required",
+   "dashboard_move": "not_started -> complete (release with label)"
+  },
+  {
+   "stable_id": "4e0bbf6e7996932325db2da7a2caed0c",
+   "cell": "gg-two_loop_born-0",
+   "display_name": "D1929",
+   "chart": "fam_heavy",
+   "lines": 6,
+   "decision": "release-with-label",
+   "review_columns": {
+    "nonzero_eps_m4": false,
+    "compatible_with_zero_entries": 0,
+    "max_rel_pre_floor_nonzero_entries": "3.4160e-25",
+    "entries_above_1e-22_pre_floor": 0,
+    "max_rel_published": "2.00e-15"
+   },
+   "graph_specific_note": "eps^-4 exactly 0",
+   "labels": "all 5 labels_required",
+   "dashboard_move": "not_started -> complete (release with label)"
+  },
+  {
+   "stable_id": "fd046c9c47b48105b45ff554f216acae",
+   "cell": "gg-two_loop_born-0",
+   "display_name": "D1932",
+   "chart": "fam_heavy",
+   "lines": 6,
+   "decision": "release-with-label",
+   "review_columns": {
+    "nonzero_eps_m4": false,
+    "compatible_with_zero_entries": 4,
+    "max_rel_pre_floor_nonzero_entries": "2.3074e-26",
+    "entries_above_1e-22_pre_floor": 0,
+    "max_rel_published": "2.00e-15"
+   },
+   "graph_specific_note": "eps^-4 exactly 0; eps^-3 compatible with zero in all 4 conventions (one of 4 crossed copies of one box topology; published uncertainty = u_pre there)",
+   "labels": "all 5 labels_required",
+   "dashboard_move": "not_started -> complete (release with label)"
+  }
+ ]
+}
