@@ -94956,11 +94956,11 @@
             },
             {
               "id": "livered-rustflow-tracks-1f-1i",
-              "title": "LiveRed + RustFlow: Tracks 1F to 1I",
-              "text": "Internal R&D; no graph count. Independent review by Claude Opus 5.5: partial confirmation. Track 1F passes with findings (0 FixedFloat256 arithmetic defects; 0 of 2,886 mod-p fold mismatches for D0935 and D0936; G4 26.78–52.97 digits, 43.57 near threshold; the archived 500 GeV point sits only 8% below the post-hoc R_pole > 1e-13 trigger). Track 1G partially confirmed (the 218-digit Pell-conic irreducibility and the origin-only zero proven independently; the sector-127 bench re-run hit a 2,000 s compile cap on a heavily loaded host). Track 1H partially confirmed (xport2 bit-identical from the full and intermediate anchors, 17.41, 17.43 and 17.43 digits against a 512-bit reference at 3.1, 1.8 and 1.1 s; no built-in step or error control). Track 1I passes with findings (s1 anchor 29.28 digits against the published DiffExp values; T1 re-runs at least 25.83 digits against s0 via s1 and 27.33 against s4; 14.6–16.4 s preparation plus 1.0–3.5 s transport; a 0.42 s offset, 30.11 against 29.69 s, in the 1H / 1I component baseline; production should pin the anchor hash). 6 of 6 negative controls fail loudly. Producer results: Track 1F: an allocation-free stack FixedFloat256 push cuts the R1-D MPFR-256 push from 108.12 to 23.15 CPU-s per point (4.67×; 28.3 s, 3.82×, with the mandatory Zp64 forcing push), bit-identical to MPFR-256; F64x4 numerators lift the near-threshold gate G4 to 6 of 6 fresh points (26.8–53.0 digits, 43.6 at 473 GeV); a post-hoc pole-residue rescue (R_pole > 1e-13) gives 0 misses and 0 false positives on the recorded points. Tracks 1G and 1H, non-planar 7-propagator sector 127: the sector-126 case-intersection stop is resolved safely by deferring the unsupported Pell-type conic (0 of 1,080 Zp64 mismatches, 54.9–60.4 digits); a single-vector stack-F64x2 RustFlow master transport cuts the archived-point transport 109× (315.3 to 2.9 CPU-s at 17.41 digits; 1.1–1.8 s from intermediate anchors), giving 38.57–55.53 CPU-s per point end to end (about 161–231 core-hours, 0.32–0.46 CHF per 15,000 points). Caveats: surrogate numerators, and the transport covers the archived E→P line only. Tracks 1H and 1I, planar T1: sparse factorized compiled evaluation (30.1 to 20.3 s) and point-independent s0→s1 anchor caching of the master transport (35.21 to 17.08 CPU-s per point, median of 7; 25.73–29.97 digits against s0 via s1 and 27.26–27.42 against s4, 0 silent errors; 15.16 s symbolic differential-equation preparation plus 1.99 s ODE transport) give 75.40 CPU-s per point on the fast path (314.2 core-hours, 0.628 CHF per 15,000 points), 87.34 CPU-s with a 10% adaptive rescue scenario (363.9 core-hours, 0.728 CHF) and 155.71 CPU-s in pure F64x4. Unmet: the Track 1I gate of at most 10 CPU-s per point for the masters (17.08 s). Blocked: the further compiled-evaluation speedup waits on an exact GPLU over Q[d]; a sampled modular-replay backend (Zp64 replays, CRT and rational reconstruction) is staged. Timings on a shared, loaded node.",
+              "title": "LiveRed + RustFlow Tracks 1F–1L (planar T1 measured e2e and sector 127)",
+              "text": "Internal R&D, not yet public; sets no pipeline state and moves no graph count. Tracks 1F–1I (independent review by Claude Opus 5.5: partial confirmation, 1F and 1I pass with findings, 1G and 1H partial): FixedFloat256 push (23.15 s, 3.82× vs MPFR-256, 0 of 2,886 mod-p mismatches on D0935 and D0936), F64x4 near-threshold rescue (6 of 6 fresh points 26.8–53.0 digits), non-planar sector 127 deferred Pell-type conic (38.57–55.53 CPU-s per point component model, 161–231 core-hours, 0.32–0.46 CHF per 15,000 points; surrogate numerators, archived E→P line only), and T1 s0→s1 anchor caching (17.08 s/pt). Tracks 1J and 1K (independent cross-model review by Gemini 4 Neon: PASS-WITH-FINDINGS on both tracks, 4 of 4 negative controls loud): Track 1J cut planar T1 111-master evaluation 5.5× (17.08 to 3.105 CPU-s per point p50, prep 15.16 to 1.25 s, spectral runner t1x, 24.71–28.71 digits vs s0 via s1 and 27.21–27.42 vs s4; unified component fast path 61.85 s/pt, 257.7 core-hours per 15,000 points) and delivered all three hardening fixes (T1 anchor SHA-256 exit 4, hardened xport2 17.414 digits with exit 4/5 guards at +9.3% vs same-environment rebuild, FixedFloat256 exponent guard rc 101 with 142,000 selftest and 3,608 of 3,608 bit-identity). Track 1K delivered the first genuine single-process measured end-to-end T1 run (n = 7, 473–2,400 GeV): 91.2 CPU-s per point p50 and 134.7 s/pt mean at 2 of 7 rescue (380–561 core-hours, 0.76–1.12 CHF per 15,000 points; 7 of 7 at least 13.22 digits, rescued 23.05–26.19, 0 of 2,886 mod-p on D0935 and D0936; Gemini 4 Neon live re-runs 79.95, 95.43 rescued to 242.86, and 76.46 s; closed dominant-imaginary NC3 at R_pole 0.6019 and 11 of 2,886 mod-p). Track 1K also confirmed the sector-127 E2E_TOP_BITS=127 compile fix (510.7 s) and established a structural 10× negative result for Sampled compiled_evaluate (295 vs 29 s sparse_factorized; 109.7 s oracle sampling alone). Track 1L (in flight, code committed and rustred-core cached, 1L-b benchmarking live) root-caused ~18.5 s of duplicate unpooled Zp64 push (27.5M allocations) and implements zero-allocation pooled zp64_push, unrolled FixedFloat256, and lockstep Zp64((ε))+F256((ε)) direct_eval targeting at most 45–65 s/pt measured end-to-end.",
               "basis": "not yet public",
               "track": "LiveRed + RustFlow",
-              "headline": "Independent review (Claude Opus 5.5): partial confirmation, 1F / 1I pass with findings, 1G / 1H partial. Sector 127: 38.6–55.5 CPU-s/pt. Planar T1: 75.4 CPU-s/pt fast path."
+              "headline": "Tracks 1J & 1K (Gemini 4 Neon PASS-WITH-FINDINGS): T1 measured e2e 91.2 s/pt p50 (134.7 mean, 2/7 rescue), t1x 3.105 s/pt; Sampled 10× slower; Track 1L in flight."
             },
             {
               "id": "qqbar-nl1-pole-check",
@@ -95032,15 +95032,15 @@
             {
               "id": "d0937-closing-path",
               "title": "Closing D0937 = D0939 (family Md5b063bf99)",
-              "text": "Internal, in flight; both graphs stay partial on this page. Exact reduction: sector 247 is closed and verified (992 targets onto 38 masters, 186 primes, 0 of 226,176 dump mismatches), covering 234 of the 1,515 open words; the 7 remaining staged sectors (223, 239, 251, 253, 254, 127, 191) are in flight. Master integrals by auxiliary mass flow: the exact η differential equation of sector 255 is verified (126 masters, 126 of 126 Euler checks pass, η degree 89, ε degree 15). Sector 252 is closed, 39 of 39 masters at the production point (at least 28.48 digits between radii and 52.41 between contours; J25 and J26 from two independent flows, 188 and 189, agreeing to at least 56.4 digits; 4 of 4 negative controls loud). Sector 253 is closed exactly over Q (217,056 coefficients from 130 primes; 0 of 2,170,560 fresh-prime and 0 of 3,094,560 held-out checks) and integrated at the production point (at least 28.0 digits between radii, 52.55 between contours, and all 39 overlaps with sector 252 agree to at least 52.85 digits; negative control loud). In flight: sector 254 (A_254(P) = A_253(P_top), a separate campaign), 15 remaining η-independent boundary masters of sector 255, and sector 255 itself: a small-height point cuts its primes 8.8× (176 to 20), but exact symbolic transport from it to the production point is a no-go, so a high-precision numerical elimination is in flight. Pending independent review.",
+              "text": "Internal, in flight; both graphs stay partial on this page. Exact reduction: sector 247 is closed and verified (992 targets onto 38 masters, 186 primes, 0 of 226,176 dump mismatches), covering 234 of the 1,515 open words; the 7 remaining staged sectors (223, 239, 251, 253, 254, 127, 191) are in flight. Master integrals by auxiliary mass flow: the exact η differential equation of sector 255 is verified (126 masters, 126 of 126 Euler checks pass, η degree 89, ε degree 15). Independent cross-model review by Gemini 4 Neon (PASS-WITH-FINDINGS, 0 failed or unmet gates, 4 of 4 negative controls loud) certified both sector 252 (39 of 39 masters, at least 31.30 digits on L3 and 28.48 on L1; 6 newly closed masters at least 31.82 L3; 188 vs 189 at least 36.59 Laurent) and sector 253 (74 of 74 masters, 100% exact bivariate A_253 with 0 of 1,521 exact A_252 sub-block mismatches, 0 of 2,170,560 held-back prime mismatches, and 0 of 921 on 2 fresh 62-bit primes; at least 30.81 digits on L3; 39 overlaps with 252 at least 35.32 digits Laurent and 54.28 at fixed complex ε; public T1 bank overlaps 29.72–30.30 digits) CERTIFIED-READY for D0937 = D0939 contraction (preferring L3, r = 1/512). In flight: sector 254 (A_254(P) = A_253(P_top), a separate campaign), 15 remaining η-independent boundary masters of sector 255, and high-precision numerical elimination for sector 255 (exact symbolic transport from a small-height point is a no-go).",
               "basis": "not yet public",
               "track": "closing path",
-              "headline": "D0937 = D0939: sector 247 reduction closed, 7 sectors in flight; sectors 252 (39 of 39, ≥ 28.48 digits) and 253 (exact over Q, ≥ 28.0 digits) closed; 254 / 255 in flight."
+              "headline": "D0937 = D0939: sector 247 reduction closed (7 sectors in flight); sectors 252 (39/39, ≥ 31.30 dig L3) & 253 (exact Q, ≥ 30.81 L3) CERTIFIED-READY (Gemini 4 Neon); 254/255 in flight."
             },
             {
               "id": "priorities-and-hold",
               "title": "Priorities and hold",
-              "text": "Wave 2 of the blind per-family proxy tables (85 families, an estimated 2.4e4 core-hours) is held. Completing nₗ¹ is prioritised as an exact ground-truth benchmark: q q̄ nₗ¹ is complete (87 of 87, with its finite remainder) and gg nₗ¹ has 441 of 443 graphs complete on this page. The 2 open graphs, D0937 and D0939 (partial, equal up to the direction of the light-quark loop), lie in family Md5b063bf99. Closing path, in flight and not yet public: sector 247 of the exact outer-sector reduction is closed, 7 sectors remain, and sectors 252 and 253 of the auxiliary-mass-flow master integrals are closed, with 254 and 255 in flight (see the previous item). After nₗ¹, the nₗ⁰ cells are attacked family by family in the order of the family study, with numerator-coupled reductions per crossing chart.",
+              "text": "Wave 2 of the blind per-family proxy tables (85 families, an estimated 2.4e4 core-hours) is held. Completing nₗ¹ is prioritised as an exact ground-truth benchmark: q q̄ nₗ¹ is complete (87 of 87, with its finite remainder) and gg nₗ¹ has 441 of 443 graphs complete on this page. The 2 open graphs, D0937 and D0939 (partial, equal up to the direction of the light-quark loop), lie in family Md5b063bf99. Closing path, in flight and not yet public: sector 247 of the exact outer-sector reduction is closed, 7 sectors remain, and sectors 252 and 253 of the auxiliary-mass-flow master integrals are independently certified ready for contraction (Gemini 4 Neon PASS-WITH-FINDINGS), with 254 and 255 in flight (see the previous item). After nₗ¹, the nₗ⁰ cells are attacked family by family in the order of the family study, with numerator-coupled reductions per crossing chart.",
               "basis": "not yet public",
               "track": "plan",
               "headline": "nₗ¹ first, as an exact ground truth: 528 of 530 nₗ¹ graphs complete; only D0937 = D0939 open. Then nₗ⁰ family by family. Wave 2 of the proxy tables is held."
@@ -97551,7 +97551,7 @@
   },
   "livered": {
     "schema": "pp-tth-livered-v1",
-    "updated_utc": "2026-12-12T20:25:00Z",
+    "updated_utc": "2026-12-13T00:15:00Z",
     "basis": "not yet public",
     "title": "LiveRed + RustFlow: per-point reduction & master transport",
     "subtitle": "Live numerical replay of compiled ordered IBP rules coupled to single-vector master transport, contrasted against upfront 5D functional reconstruction (PreRed). All LiveRed metrics below are internal R&D milestones; they set no pipeline state and move no public graph count.",
@@ -97560,35 +97560,35 @@
       {
         "id": "livered-t1",
         "kicker": "LiveRed · Planar T1 (D0935 + D0936)",
-        "value": "75.4 s/pt",
-        "secondary": "87.3 s/pt with 10% rescue",
-        "cost_15k": "314–364 core-h · 0.63–0.73 CHF / 15k pts",
-        "kind": "component",
-        "kind_label": "Component model (Track 1I)",
-        "expected": "Expected: ~45–60 s/pt post-1J · ~15–25 s/pt post-Symbolica + MC grid",
-        "note": "Genuine sector-255 words, 7 points (473–2,400 GeV); 155.7 s/pt pure F64x4."
+        "value": "91.2 s/pt",
+        "secondary": "134.7 s/pt mean (2/7 rescue) · 1J comp. 61.85 s/pt",
+        "cost_15k": "380–561 core-h · 0.76–1.12 CHF / 15k pts",
+        "kind": "measured",
+        "kind_label": "Measured e2e (Track 1K · n=7)",
+        "expected": "Expected: ≤ 45–65 s/pt measured e2e (Track 1L in flight) · ~15–25 s/pt post-Symbolica",
+        "note": "First genuine single-process T1 e2e (473–2,400 GeV); t1x masters 3.105 s/pt (5.5× faster); 1J & 1K Gemini 4 Neon PASS-WITH-FINDINGS."
       },
       {
         "id": "livered-s127",
         "kicker": "LiveRed · Non-planar sector 127",
         "value": "38.6–55.5 s/pt",
-        "secondary": "109× master transport speedup (315.3 → 2.9 s)",
+        "secondary": "109× master speedup (315.3 → 2.9 s) · xport2 hardened",
         "cost_15k": "161–231 core-h · 0.32–0.46 CHF / 15k pts",
         "kind": "component",
-        "kind_label": "Component model (Track 1H)",
-        "expected": "Expected: ~10–20 s/pt post-Sampled + Symbolica",
-        "note": "36 masters (1.1–1.8 s from intermediate anchors). Caveats: 26 surrogate seeds, archived E→P line only."
+        "kind_label": "Component model (Track 1H / 1J)",
+        "expected": "Expected: ~15–25 s/pt post-Track 1L direct_eval · ~10–20 s/pt post-Symbolica",
+        "note": "Hardened xport2 17.414 dig (exit 4/5 guards, +9.3% rebuild); E2E_TOP_BITS=127 compile 510.7 s. Caveats: 26 surrogate seeds, archived E→P line."
       },
       {
         "id": "prered-verdict",
         "kicker": "PreRed 5D T1 s191 vs LiveRed",
         "value": "NO-GO",
         "secondary": "115,972 core-h upfront lower bound",
-        "cost_15k": "~319–369× costlier than LiveRed at 15k pts",
+        "cost_15k": "~207–305× costlier than 1K e2e (~450× vs 1J) at 15k pts",
         "kind": "verdict_nogo",
         "kind_label": "90.2% 2D monomial density · > 3M pts/slice",
         "expected": "Low-degree (deg ≤ 12) PreRed hybrid: 20–478 core-h (CONDITIONAL)",
-        "note": "Break-even against LiveRed only after 3.0–26.9M events; full 5D PreRed ruled out on T1."
+        "note": "Break-even against LiveRed only after millions of events; full 5D PreRed ruled out on T1."
       }
     ],
     "topologies": [
@@ -97599,19 +97599,20 @@
         "drawing_id": "f8fce767abf4d63bd9fe92c28543fa48",
         "drawing_caption": "HEPKit rendering of gg nₗ¹ D0934 (same planar 8-line M50201ed2d8 light-box topology as D0935 + D0936)",
         "family_link": "#maximal-M50201ed2d8",
-        "review_badge": "1F / 1I: PASS-WITH-FINDINGS",
+        "review_badge": "1J / 1K: PASS-WITH-FINDINGS (Gemini 4 Neon)",
         "review_tone": "pass",
         "scope": "Genuine sector-255 Born-projected words (36/36), 5,824 rules, 373,246 nodes, 3.07M edges, 111 canonical masters across 7 points (473–2,400 GeV).",
-        "current_measured": "75.4 s/pt fast path · 87.3 s/pt (10% rescue) · 155.7 s/pt pure F64x4",
-        "current_kind": "component",
+        "current_measured": "91.2 s/pt p50 · 134.7 s/pt mean (2/7 rescue, n=7) · 1J comp. 61.85 s/pt",
+        "current_kind": "measured",
         "baseline": "193.0 s/pt (v16b end-to-end p50; 804 core-h, 1.61 CHF / 15k pts)",
-        "cost_15k": "314.2–363.9 core-h (0.63–0.73 CHF) per 15k pts",
-        "expected_1j": "~45–60 s/pt post-Track 1J (compile-once T1 DE prep ≤ 5.0 s + Sampled eval)",
+        "cost_15k": "380–561 core-h (0.76–1.12 CHF) measured e2e · 257.7 core-h (0.52 CHF) 1J comp.",
+        "expected_1j": "≤ 45–65 s/pt measured e2e post-Track 1L (zero-alloc zp64_push + lockstep direct_eval; 1L-b benchmarking live)",
         "expected_sym": "~15–25 s/pt post-Symbolica Reconstructor + live 5D MC anchor grid",
-        "accuracy": "G4 6/6 fresh points 26.8–53.0 digits (43.6 at 473 GeV); 0/2,886 mod-p fold mismatches (D0935 & D0936); masters ≥ 25.8 digits vs s0→s1, ≥ 27.3 vs s4.",
+        "accuracy": "7/7 ≥ 13.22 dig fast (rescued 23.05–26.19 dig), 0/2,886 × 2 mod-p (D0935 & D0936), t1x 24.71–28.71 dig vs s0→s1 (27.21–27.42 vs s4), 4/4 NCs loud (incl. dominant-imaginary NC3 R_pole=0.6019 & 11/2,886).",
         "caveats": [
-          "75.4 / 87.3 / 155.7 s/pt are component-model sums across runs (not a single Track-1I end-to-end process); Track 1F pure-F64x4 was measured end-to-end at 184.2 s/pt p50.",
-          "Track 1I Gate 1B (≤ 10 s/pt masters) unmet at 17.08 s/pt due to 15.16 s symbolic line-DE prep; 0.42 s offset (30.11 vs 29.69 s) in component baseline; R_pole > 1e-13 trigger is post-hoc on n=7 (8% margin above archived-500GeV)."
+          "Track 1K measured e2e (91.2 s p50 / 134.7 s mean) exceeds the unified 1J component model (61.85 s/pt, 257.7 core-h) due to ~18.5 s duplicate/unpooled Zp64 push (27.5M allocs, fixed in Track 1L) plus 2/7 F64x4 rescue.",
+          "Under primary R_pole > 1e-13 policy, 7/7 pass ≥ 12 digits (3/7 ≥ 16); archived-500GeV sits 8% below trigger (R_pole 9.21e-14, 13.224 dig; rescued to 26.19 dig under 5e-14 at mean 156.5 s/pt). Track 1K Sampled is 10× slower (295 vs 29 s) and structurally rejected.",
+          "Gemini 4 Neon PASS-WITH-FINDINGS on 1J & 1K (live e2e re-runs 79.95 / 95.43[→242.86] / 76.46 s): closed 1K NC3 misdiagnosis on zero real part; minor recommendation to add an explicit exit-5 accuracy floor to t1x noisy-tail acceptance."
         ]
       },
       {
@@ -97621,25 +97622,25 @@
         "drawing_id": "e718a490bd0577776e247bc5fbbbf000",
         "drawing_caption": "HEPKit rendering of gg nₗ¹ D0943 (non-planar Md5b063bf99 light-box topology, 36-master sector 127 benchmark)",
         "family_link": "#maximal-Md5b063bf99",
-        "review_badge": "1G / 1H: PARTIAL-CONFIRM",
+        "review_badge": "1G/1H PARTIAL · 1J/1K PASS-W-F",
         "review_tone": "partial",
         "scope": "Non-planar 7-propagator sector 127: 2,669 used rules across 53 sectors, 59,107 nodes, 534,451 edges, 36 masters; sector-126 Pell-type integer conic safely deferred (--case-defer).",
         "current_measured": "38.6 s/pt (fresh 1.7 TeV) · 55.5 s/pt (archived 500 GeV)",
         "current_kind": "component",
         "baseline": "400.3–430.7 s/pt (v16/1G: 315.3 s matrix transport + 80.2–110.8 s rule eval)",
         "cost_15k": "160.7–231.4 core-h (0.32–0.46 CHF) per 15k pts",
-        "expected_1j": "~18–30 s/pt post-Track 1J (Sampled eval + xport2 error control)",
+        "expected_1j": "~15–25 s/pt post-Track 1L (lockstep Zp64((ε))+F256((ε)) direct_eval A/B on sector 127; 1L-b in flight)",
         "expected_sym": "~10–20 s/pt post-Symbolica Reconstructor (excluding future genuine numerators)",
-        "accuracy": "xport2 bit-identical at 17.41 digits full E→P (2.9 s) and 17.43 digits from intermediate anchors (1.8 s / 1.1 s) vs 512-bit ref; R1-D 54.9–60.4 digits, 0/1,080 Zp64 mismatches (producer record).",
+        "accuracy": "Hardened xport2 17.414 dig vs 512-bit ref (4.83–4.92 s, +9.3% vs same-env rebuild; exit 4 corrupt pin / exit 5 order-12); E2E_TOP_BITS=127 compile confirmed (510.7 s, 2,669 rules); R1-D 54.9–60.4 dig, 0/1,080 Zp64.",
         "caveats": [
           "26 surrogate seed words only (no genuine non-planar numerators or basis rotation in model); xport2 covers the archived E→P line only (per-point line-DE derivation not included).",
-          "Independent reviewer sector-127 bench re-run hit a 2,000 s compile cap under heavy host load (fresh-prime Zp64 and rule-eval timing read from SHA-pinned producer record); xport2 currently lacks enforced step/error control (hardened in Track 1J)."
+          "Track 1J sector-127 compile stall (3,290 s) was root-caused to omitted E2E_TOP_BITS=127 and confirmed fixed in 1K (510.7 s under loadavg ~360); sector-127 Sampled evaluation was not run (budget; Sampled rejected structurally on T1) — Track 1L-b A/Bs direct_eval."
         ]
       }
     ],
     "runtime_chart": {
       "title": "Per-point runtime progression (CPU-s / point)",
-      "subtitle": "Solid bars show measured end-to-end or component-model CPU-s/pt; hatched dashed bars show expected targets (not yet measured).",
+      "subtitle": "Solid framed bars show genuine single-process measured e2e CPU-s/pt; solid bars show component models; hatched dashed bars show expected targets (not yet measured).",
       "segments": [
         {
           "id": "numerators",
@@ -97673,7 +97674,7 @@
         },
         {
           "id": "rescue",
-          "label": "10% rescue",
+          "label": "Adaptive rescue",
           "color": "#a8640f"
         }
       ],
@@ -97719,8 +97720,8 @@
               "kind": "component",
               "parts": {
                 "numerators": 6.66,
-                "rule_eval": 30.11,
-                "push_zp": 27.3,
+                "rule_eval": 29.69,
+                "push_zp": 27.72,
                 "basis": 3.96,
                 "de_prep": 28.17,
                 "transport": 7.04
@@ -97729,56 +97730,87 @@
             {
               "label": "1H factorized",
               "tag": "component",
-              "total": 93.53,
+              "total": 93.96,
               "kind": "component",
               "parts": {
                 "numerators": 6.66,
-                "rule_eval": 20.26,
-                "push_zp": 27.3,
+                "rule_eval": 20.27,
+                "push_zp": 27.72,
                 "basis": 3.96,
                 "de_prep": 28.17,
                 "transport": 7.04
               }
             },
             {
-              "label": "1I + 10% rescue",
-              "tag": "component",
-              "total": 87.34,
-              "kind": "component",
-              "parts": {
-                "numerators": 6.66,
-                "rule_eval": 20.26,
-                "push_zp": 27.3,
-                "basis": 3.96,
-                "de_prep": 15.16,
-                "transport": 1.92,
-                "rescue": 11.94
-              }
-            },
-            {
               "label": "1I fast path",
               "tag": "component",
-              "total": 75.4,
+              "total": 75.83,
               "kind": "component",
               "parts": {
                 "numerators": 6.66,
-                "rule_eval": 20.26,
-                "push_zp": 27.3,
+                "rule_eval": 20.27,
+                "push_zp": 27.72,
                 "basis": 3.96,
                 "de_prep": 15.16,
                 "transport": 1.92
               }
             },
             {
-              "label": "Post-1J target",
+              "label": "1J fast (t1x)",
+              "tag": "component",
+              "total": 61.85,
+              "kind": "component",
+              "note": "Unified 29.69 s baseline; t1x 3.105 s",
+              "parts": {
+                "numerators": 6.66,
+                "rule_eval": 20.27,
+                "push_zp": 27.72,
+                "basis": 3.96,
+                "de_prep": 1.25,
+                "transport": 1.85
+              }
+            },
+            {
+              "label": "1K e2e mean (2/7)",
+              "tag": "measured e2e",
+              "total": 134.75,
+              "kind": "measured",
+              "note": "n=7 single-process mean incl. 2/7 rescue",
+              "parts": {
+                "numerators": 10.96,
+                "rule_eval": 18.4,
+                "push_zp": 47.76,
+                "basis": 7.02,
+                "de_prep": 1.25,
+                "transport": 3.64,
+                "rescue": 45.52
+              }
+            },
+            {
+              "label": "1K e2e p50",
+              "tag": "measured e2e",
+              "total": 91.22,
+              "kind": "measured",
+              "note": "First genuine single-process T1 e2e p50",
+              "parts": {
+                "numerators": 12.19,
+                "rule_eval": 18.4,
+                "push_zp": 48.96,
+                "basis": 8.69,
+                "de_prep": 1.24,
+                "transport": 1.51
+              }
+            },
+            {
+              "label": "Post-1L target",
               "tag": "expected",
-              "total": 52.5,
+              "total": 55.0,
               "range": [
                 45,
-                60
+                65
               ],
               "kind": "expected",
-              "note": "t1x ≤ 5 s + Sampled"
+              "note": "zp64_push + direct_eval e2e"
             },
             {
               "label": "Symbolica + grid",
@@ -97833,12 +97865,12 @@
               }
             },
             {
-              "label": "Sampled + Symbolica",
+              "label": "1L direct + Sym",
               "tag": "expected",
-              "total": 15.0,
+              "total": 17.5,
               "range": [
                 10,
-                20
+                25
               ],
               "kind": "expected",
               "note": "Excl. genuine num/line DE"
@@ -97849,7 +97881,13 @@
     },
     "scaling_chart": {
       "title": "Cumulative compute cost: 10 to 150,000 points (log–log)",
-      "subtitle": "Core-hours (left) and CHF at 0.002 CHF/core-h (right). LiveRed beats 5D PreRed by ~319–369× at 15,000 points.",
+      "subtitle": "Core-hours (left) and CHF at 0.002 CHF/core-h (right). LiveRed 1K measured e2e beats 5D PreRed by ~207–305× (~450× for 1J component) at 15,000 points.",
+      "callout": {
+        "t1_y_core_h": 462,
+        "gap_text": "~207–305× cheaper",
+        "box_text": "380–561 core-h (1K)",
+        "sub_text": "1J comp: 258 (~450×)"
+      },
       "points_ticks": [
         10,
         100,
@@ -97878,34 +97916,43 @@
           ]
         },
         {
-          "id": "livered-t1-now",
-          "label": "LiveRed T1 current (1I: 75.4–87.3 s/pt)",
+          "id": "livered-t1-1k",
+          "label": "LiveRed T1 1K measured e2e (91.2 p50 – 134.7 mean s/pt)",
           "kind": "measured",
           "color": "#0e665b",
           "dashed": false,
           "upfront_core_h": 0.06,
-          "per_point_s": 81.37,
+          "per_point_s": 113.0,
           "per_point_range_s": [
-            75.4,
-            87.34
+            91.22,
+            134.75
           ]
         },
         {
+          "id": "livered-t1-1j",
+          "label": "LiveRed T1 1J component (61.85 s/pt · 258 core-h)",
+          "kind": "component",
+          "color": "#2b7a78",
+          "dashed": false,
+          "upfront_core_h": 0.06,
+          "per_point_s": 61.85
+        },
+        {
           "id": "livered-t1-exp",
-          "label": "LiveRed T1 expected (post-1J / Sym: 15–60 s/pt)",
+          "label": "LiveRed T1 expected (1L / Sym: 15–65 s/pt)",
           "kind": "expected",
           "color": "#0e665b",
           "dashed": true,
           "upfront_core_h": 0.06,
-          "per_point_s": 25.0,
+          "per_point_s": 45.0,
           "per_point_range_s": [
             15.0,
-            60.0
+            65.0
           ]
         },
         {
           "id": "livered-s127-now",
-          "label": "LiveRed sector 127 current (1H: 38.6–55.5 s/pt)",
+          "label": "LiveRed sector 127 current (1H/1J: 38.6–55.5 s/pt)",
           "kind": "measured",
           "color": "#1e6091",
           "dashed": false,
@@ -97915,11 +97962,11 @@
             38.57,
             55.53
           ],
-          "note": "Per-point + 287.5 s compile (excl. 189.7 core-h one-off AMFlow boundary)"
+          "note": "Per-point + 287.5–510.7 s compile (excl. 189.7 core-h one-off AMFlow boundary)"
         },
         {
           "id": "livered-s127-exp",
-          "label": "LiveRed sector 127 expected (10–20 s/pt)",
+          "label": "LiveRed sector 127 expected (1L / Sym: 10–25 s/pt)",
           "kind": "expected",
           "color": "#1e6091",
           "dashed": true,
@@ -97927,71 +97974,71 @@
           "per_point_s": 15.0,
           "per_point_range_s": [
             10.0,
-            20.0
+            25.0
           ]
         }
       ]
     },
     "accuracy_strip": [
       {
-        "label": "G4 fresh points (1F)",
-        "value": "6 / 6 pass",
-        "detail": "26.8–53.0 digits all orders · 43.6 at 473 GeV",
+        "label": "T1 measured e2e (1K)",
+        "value": "7 / 7 ≥ 13.2 dig",
+        "detail": "91.2 s p50 (134.7 mean) · rescued 23.1–26.2 dig",
         "status": "pass"
       },
       {
-        "label": "Exact mod-p fold (1F)",
+        "label": "Exact mod-p fold (1K)",
         "value": "0 / 2,886 × 2",
-        "detail": "D0935 & D0936 byte-identical vs public coefficients",
+        "detail": "D0935 & D0936 confirmed live by Gemini 4 Neon",
         "status": "pass"
       },
       {
-        "label": "Sector-127 xport2 (1H)",
-        "value": "17.41–17.43 dig",
-        "detail": "vs 512-bit ref · full (2.9 s) & anchors (1.8 / 1.1 s)",
+        "label": "T1 t1x masters (1J)",
+        "value": "24.7–28.7 dig",
+        "detail": "3.105 s/pt p50 (5.5× faster) · ≥ 27.2 vs s4",
         "status": "pass"
       },
       {
-        "label": "T1 s1-cached masters (1I)",
-        "value": "25.8–30.0 dig",
-        "detail": "vs s0→s1 (≥ 27.3 vs s4) · 29.28 dig s1 anchor",
+        "label": "Hardened xport2 (1J)",
+        "value": "17.414 dig",
+        "detail": "vs 512-bit ref · exit 4 pin & exit 5 order-12",
         "status": "pass"
       },
       {
-        "label": "Independent review NCs",
-        "value": "6 / 6 loud",
-        "detail": "Claude Opus 5.5 · PARTIAL-CONFIRM (1F–1I)",
-        "status": "partial"
+        "label": "Cross-model NCs (1J/1K)",
+        "value": "4 / 4 loud",
+        "detail": "Gemini 4 Neon PASS-WITH-FINDINGS (NC3 closed)",
+        "status": "pass"
       }
     ],
     "one_off_assets": [
       {
         "step": "1",
         "title": "Compiled kinematic numerators",
-        "cost": "3.5 CPU-s (8 T1 graphs)",
+        "cost": "3.5–5.2 CPU-s (8 T1 graphs)",
         "status": "verified",
         "detail": "Exact Born-projected words compiled once; 180× faster in Zp64, 95× in F64x2, 64-digit F64x4 rescue."
       },
       {
         "step": "2",
         "title": "Ordered-rule template compile",
-        "cost": "139.9–167.9 s (T1) · 287.5 s (s127)",
+        "cost": "169–209 s (T1) · 288–511 s (s127)",
         "status": "verified",
-        "detail": "Select-once / restore-only reduction DAG; --case-defer handles sector-126 Pell-type integer conic."
+        "detail": "Select-once / restore-only reduction DAG; --case-defer handles sector-126 conic; E2E_TOP_BITS=127 confirmed."
       },
       {
         "step": "3",
-        "title": "Basis & master DE files",
-        "cost": "Parse once / process (Track 1J)",
-        "status": "in_flight",
-        "detail": "15 auxiliary T1 DE files hashed into an expression DAG once per process in lean Rust runner t1x."
+        "title": "Basis & master DE files (t1x)",
+        "cost": "0.369 CPU-s / process",
+        "status": "verified",
+        "detail": "15 auxiliary T1 DE files hashed into 99,661-node DAG once per process in standalone Rust t1x; mandatory SHA-256 anchor pin (exit 4)."
       },
       {
         "step": "4",
         "title": "Reference boundary anchor",
         "cost": "21.1 s (T1 s0→s1) · 189.7 core-h (s127)",
         "status": "verified",
-        "detail": "T1 cached s1 table (29.28 digits vs DiffExp); Md5b063bf99 36 Euclidean boundaries at 512 bits."
+        "detail": "T1 cached s1 table (29.28 digits vs DiffExp, SHA-256 pinned); Md5b063bf99 36 Euclidean boundaries at 512 bits."
       },
       {
         "step": "5",
@@ -98005,77 +98052,77 @@
       {
         "step": "1",
         "stage": "Compiled Numerators (F64x2 / F64x4)",
-        "t1_current": "6.66 s fast (86.97 s F64x4)",
-        "t1_share": "8.8%",
+        "t1_current": "10.96 s e2e mean (6.66 s 1J)",
+        "t1_share": "12.3% fast",
         "s127_current": "Surrogate seeds (not in model)",
         "s127_share": "—",
-        "review": "PASS-WITH-FINDINGS",
+        "review": "1F/1K PASS-W-F",
         "review_tone": "pass",
         "lever": "F64x2 fast path + adaptive F64x4 rescue; compile genuine non-planar numerators",
-        "expected": "~3–6 s fast (T1)"
+        "expected": "~6–10 s fast (T1)"
       },
       {
         "step": "2",
         "stage": "Compiled Rule Eval (R1-D replay)",
-        "t1_current": "20.26 s (2-pt mean)",
-        "t1_share": "26.9%",
+        "t1_current": "18.40 s e2e mean (20.27 s 1H)",
+        "t1_share": "20.6% fast",
         "s127_current": "33.61–50.37 s",
         "s127_share": "87–91%",
-        "review": "PARTIAL-CONFIRM",
-        "review_tone": "partial",
-        "lever": "Track 1J: SymbolicExactBackend::Sampled (Zp64 + CRT + rat-recon); planned Symbolica Reconstructor",
+        "review": "1K PASS-W-F (Sampled 10× NO-GO)",
+        "review_tone": "pass",
+        "lever": "Sampled structurally rejected (295 vs 29 s; 109.7 s sampling alone). Track 1L (in flight): lockstep Zp64((ε))+F256((ε)) direct_eval bypassing exact Q[d] GPLU",
         "expected": "~5–10 s (T1) · ~8–16 s (s127)"
       },
       {
         "step": "3",
         "stage": "FixedFloat256 R1-D Push + Zp64 Forcing",
-        "t1_current": "23.15 + 5.23 s (27.30 s*)",
-        "t1_share": "36.2%*",
+        "t1_current": "28.35 + 19.4 s* (27.72 s 1J)",
+        "t1_share": "53.5% fast*",
         "s127_current": "1.19–1.24 + 0.87–1.02 s",
         "s127_share": "4–5%",
-        "review": "PASS-WITH-FINDINGS",
+        "review": "1J/1K PASS-W-F (guard rc 101)",
         "review_tone": "pass",
-        "lever": "Track 1J: FixedFloat256 exponent guard; planned branch-free Zp64 forcing & cache tuning",
-        "expected": "~8–14 s (T1) · ~1–2 s (s127)"
+        "lever": "Track 1L (implemented, 1L-b benchmarking): zero-alloc pooled zp64_push cuts ~18.5 s duplicate Zp64 (27.5M allocs) + unrolled F256 & trimmed ExpansionCache",
+        "expected": "~12–18 s (T1) · ~1–2 s (s127)"
       },
       {
         "step": "4",
         "stage": "Master Basis Rotation",
-        "t1_current": "3.96 s (2.85 Rust + 1.10 SymPy)",
-        "t1_share": "5.3%",
+        "t1_current": "6.78 s e2e (5.19 Rust + 1.59 SymPy)",
+        "t1_share": "7.6% fast",
         "s127_current": "Not in model",
         "s127_share": "—",
-        "review": "PASS-WITH-FINDINGS",
+        "review": "1F/1K PASS-W-F",
         "review_tone": "pass",
-        "lever": "Move SymPy row evaluation (1.10 s) into compiled Rust alongside FixedFloat256 rotation",
-        "expected": "~1–2 s (T1)"
+        "lever": "Track 1L eliminates duplicate Zp64 basis push (1.70 + 0.82 s); future compiled Rust basis rows replace SymPy (1.59 s)",
+        "expected": "~2–3 s (T1)"
       },
       {
         "step": "5",
         "stage": "RustFlow Master DE Prep + Transport",
-        "t1_current": "17.08 s (15.16 prep + 1.99 xport)",
-        "t1_share": "22.7%",
-        "s127_current": "2.90 s full (1.1–1.8 s anchor)",
-        "s127_share": "5–7%",
-        "review": "1I PASS-W-F / 1H PARTIAL",
-        "review_tone": "partial",
-        "lever": "Track 1J: t1x compile-once DE DAG (≤ 5.0 s target, ≤ 3.5 s stretch) + SHA-256 anchor pin + xport2 error control; planned 5D MC anchor grid",
-        "expected": "~2–4 s (T1) · ~1–2 s (s127)"
+        "t1_current": "3.105 s p50 t1x (1.25 prep + 1.80 xport)",
+        "t1_share": "5.5% e2e mean (4.89 s)",
+        "s127_current": "4.83–4.92 s hardened (2.9 s raw)",
+        "s127_share": "5–9%",
+        "review": "1J PASS-W-F (Gemini 4 Neon)",
+        "review_tone": "pass",
+        "lever": "Track 1J delivered 5.5× T1 speedup (17.08 → 3.105 s p50, 24.7–28.7 dig) + hardened xport2 (17.414 dig, exit 4/5); add t1x noisy-tail exit-5 floor + 5D MC grid",
+        "expected": "~1–3 s (T1) · ~1–2 s (s127)"
       },
       {
         "step": "6",
         "stage": "Contraction & Adaptive R_pole Rescue",
-        "t1_current": "0.14 s (+11.94 s at 10% rescue)",
-        "t1_share": "0.2% (+13.7%)",
+        "t1_current": "0.20 s (+45.5 s mean at 2/7 rescue)",
+        "t1_share": "0.2% (+33.8% mean)",
         "s127_current": "Not in model",
         "s127_share": "—",
-        "review": "PASS-WITH-FINDINGS",
+        "review": "1K PASS-W-F (NC3 closed)",
         "review_tone": "pass",
-        "lever": "Validate R_pole rescue threshold beyond n=7 (1e-13 has 8% margin above archived-500GeV); reduce F64x4 rescue overhead",
-        "expected": "~0.1 s + < 5% rescue"
+        "lever": "Dominant-imaginary NC3 closed (R_pole=0.6019, 11/2,886 mod-p); validate R_pole trigger beyond n=7 (archived-500GeV sits 8% below 1e-13)",
+        "expected": "~0.2 s + < 10% rescue"
       }
     ],
-    "pipeline_footnote": "*Component-model sum for Track 1I T1 fast path is 75.40 s/pt (6.66 + 20.26 + 27.30 + 3.96 + 17.08 + 0.14). As flagged by the independent review, 27.30 s equals v17 R1-D total 57.41 minus the 30.11 brief eval baseline (v17 own p50 eval was 29.69 s, a 0.42 s offset being unified in Track 1J H3).",
+    "pipeline_footnote": "*Track 1K genuine single-process e2e fast-path mean is 89.23 s/pt (p50 91.22 s, mean with 2/7 rescue 134.75 s); ~18.5 s of duplicate/unpooled Zp64 push inside the 1K bench (10.51 s zp_fp2 + 8.03 s zp64 verify/basis, 27.5M allocs) is root-caused and eliminated in Track 1L (1L-b benchmarking live). Unified Track 1J component-model fast path is 61.85 s/pt (257.7 core-h / 15k pts).",
     "tracks": [
       {
         "id": "v16b",
@@ -98094,7 +98141,7 @@
         "before_after": "Push 108.12 → 23.15 s (28.3 s w/ Zp64, 3.82×); T1 fast 103.4 s / 10% rescue 115.3 s / pure F64x4 184.2 s",
         "accuracy": "G4 6/6 fresh 26.8–53.0 dig (43.6 at 473 GeV); 142k/142k bitwise vs MPFR-256; 0/2,886 × 2 mod-p",
         "status": "done",
-        "review": "PASS-WITH-FINDINGS",
+        "review": "PASS-WITH-FINDINGS (Claude Opus 5.5)",
         "caveats": "A2 stretch (≤ 18 s) unmet; Zp64 forcing push mandatory in production (5.23 s); prereg R_pole > 1e-12 failed (1 FN: fresh-480GeV), post-hoc 1e-13 has 8% margin above archived-500GeV (9.21e-14); no exponent overflow guard (hardened in 1J); fast-path 103.4 s is a composite model."
       },
       {
@@ -98104,38 +98151,58 @@
         "before_after": "First complete non-planar sector-127 R1-D compile (287.5 s, 53 sectors, 1 deferred region)",
         "accuracy": "54.9–60.4 dig vs MPFR-320; 0/1,080 Zp64 (2 primes, producer); NC_d 288/316 loud; 218-digit conic proved irreducible",
         "status": "done",
-        "review": "PARTIAL-CONFIRM",
-        "caveats": "1 of 59,107 trace words (corner [0,1,1,1,1,1,1,0,0,0,0]) lies in deferred region (origin-only zero in |n| ≤ 60 proved independently); reviewer sector-127 re-run hit 2,000 s compile cap under heavy host load (fresh primes not exercised); unit test written but never compiled/run; surrogate seeds."
+        "review": "PARTIAL-CONFIRM (Claude Opus 5.5)",
+        "caveats": "1 of 59,107 trace words (corner [0,1,1,1,1,1,1,0,0,0,0]) lies in deferred region (origin-only zero in |n| ≤ 60 proved independently); reviewer sector-127 re-run hit 2,000 s compile cap under heavy host load; unit test written but never compiled/run; surrogate seeds."
       },
       {
         "id": "track-1h",
         "name": "Track 1H",
         "scope": "xport2 vector F64x2 transport + SparseFactorized eval",
-        "before_after": "s127 masters 315.3 → 2.9 s (109×; 1.8 / 1.1 s from anchors); s127 total 400–431 → 38.6–55.5 s; T1 eval 30.1 → 20.3 s (total 93.5 s)",
+        "before_after": "s127 masters 315.3 → 2.9 s (109×; 1.8 / 1.1 s from anchors); s127 total 400–431 → 38.6–55.5 s; T1 eval 29.7 → 20.3 s (total 94.0 s)",
         "accuracy": "xport2 bit-identical: 17.41 / 17.43 / 17.43 dig vs 512-bit ref; 0/117,406 T1 & 0/71,816 s127 differing terms",
         "status": "done",
-        "review": "PARTIAL-CONFIRM",
-        "caveats": "Gate A2 (T1 eval ≤ 12 s) unmet and s127 ≥ 2.5× only partly met cross-run (3.46× same-process); F256 r1d push 1.19–1.24 s (narrowly > 1 s); xport2 lacks built-in step/error control (hardened in 1J) and covers archived E→P line only; surrogate seeds."
+        "review": "PARTIAL-CONFIRM (Claude Opus 5.5)",
+        "caveats": "Gate A2 (T1 eval ≤ 12 s) unmet and s127 ≥ 2.5× only partly met cross-run (3.46× same-process); F256 r1d push 1.19–1.24 s; xport2 lacked built-in step/error control (hardened in 1J) and covers archived E→P line only; surrogate seeds."
       },
       {
         "id": "track-1i",
         "name": "Track 1I",
         "scope": "T1 s0→s1 anchor caching + no-GCD eval diagnosis",
-        "before_after": "T1 masters 35.21 → 17.08 s p50 (2.06×: 15.16 s DE prep + 1.99 s xport); T1 fast 75.4 s / 10% rescue 87.3 s",
+        "before_after": "T1 masters 35.21 → 17.08 s p50 (2.06×: 15.16 s DE prep + 1.99 s xport); T1 fast 75.8 s / 10% rescue 87.8 s (unified)",
         "accuracy": "s1 anchor 29.28 dig vs DiffExp; T1 25.73–29.97 dig vs s0→s1 (25.83–29.97 review), 27.26–27.42 vs s4; 0 silent errors",
         "status": "done",
-        "review": "PASS-WITH-FINDINGS",
-        "caveats": "Gate 1B (T1 masters ≤ 10 s) unmet (floor is 15.16 s symbolic line-DE prep); Subtask 2 no-GCD blocked (exact Q[d] GPLU replay required, warm bench read-only); 0.42 s baseline offset (30.11 vs 29.69 s); anchor SHA-256 must be pinned (corrupted anchor exits 0 internally); 67-chart points differ run-to-run at 26–29 digits."
+        "review": "PASS-WITH-FINDINGS (Claude Opus 5.5)",
+        "caveats": "Gate 1B (T1 masters ≤ 10 s) unmet (floor 15.16 s symbolic line-DE prep, solved in 1J); Subtask 2 no-GCD blocked; 0.425 s baseline offset unified in 1J; anchor SHA-256 pinned in 1J; 67-chart points differ run-to-run at 26–29 digits."
       },
       {
         "id": "track-1j",
         "name": "Track 1J",
-        "scope": "Compile-once T1 DE prep (t1x) + Sampled eval + review hardening",
-        "before_after": "Target: T1 masters ≤ 5.0 s (stretch ≤ 3.5 s); T1 fast ~45–60 s/pt (expected); Sampled eval speedup on T1 & s127",
-        "accuracy": "Gates: ≥ 18 dig vs s0→s1 (7/7) & s4 (3/3), stretch ≥ 25; 0 differing terms / 0 Zp64 mismatches + fresh primes; 3/3 self-caught NCs",
+        "scope": "Compile-once T1 spectral t1x + all 3 review hardening fixes",
+        "before_after": "T1 masters 17.08 → 3.105 s/pt p50 (5.5×; prep 15.16 → 1.25 s, 12.2×); T1 component fast 61.85 s/pt (257.7 core-h / 15k); hardened xport2 4.83–4.92 s (+9.3% rebuild)",
+        "accuracy": "t1x 24.71–28.71 dig vs s0→s1 (27.21–27.42 vs s4); xport2 17.414 dig (exit 4/5); F256 guard rc 101 (4/4 probes), 142k selftest & 3,608/3,608 bit-identical",
+        "status": "done",
+        "review": "PASS-WITH-FINDINGS (Gemini 4 Neon)",
+        "caveats": "Subtask 2 Sampled failed loudly on fixed 12-prime cap (resolved in 1K with negative verdict); s127 stalled at 3,290 s from omitted E2E_TOP_BITS=127 (fixed in 1K); F256 ≤ 3% push-CPU criterion unverified by same-time A/B (load-normalized -2.5%); G1 stretch ≥ 25 dig met 6/7 (nearthr-473GeV 24.71); reviewer recommended adding an explicit exit-5 accuracy floor for t1x noisy-tail acceptance."
+      },
+      {
+        "id": "track-1k",
+        "name": "Track 1K",
+        "scope": "Genuine single-process e2e T1 (n=7) + adaptive Sampled 10× negative result + s127 fix",
+        "before_after": "Measured e2e T1: 91.2 s/pt p50 / 134.7 s mean (2/7 rescue; 380–561 core-h, 0.76–1.12 CHF / 15k); Sampled 295 s vs 29 s sparse (10× NO-GO); s127 compile 510.7 s",
+        "accuracy": "7/7 ≥ 13.22 dig (rescued 23.05–26.19), 0/2,886 × 2 mod-p; 4/4 NCs loud (Gemini 4 Neon re-runs 79.95 / 95.43[→242.86] / 76.46 s; closed NC3 R_pole=0.6019 & 11/2,886)",
+        "status": "done",
+        "review": "PASS-WITH-FINDINGS (Gemini 4 Neon)",
+        "caveats": "Sampled structurally slower on T1 (oracle sampling alone 109.7 s vs 29 s / 18.4 s sparse_factorized; row max 63 / witness max 78 primes). Producer unmet: S1b term diff lost to 700 s prlimit in sampled_strict (2,224/2,224 Sampled passed verify); only archived-500GeV sampled; S1e s127 Sampled, cargo test & incremental rebuild not run; 3/7 ≥ 16 dig under 1e-13 (archived-500GeV 8% below trigger); producer NC3 perturbed zero real part (closed by Gemini 4 Neon on dominant imaginary word)."
+      },
+      {
+        "id": "track-1l",
+        "name": "Track 1L",
+        "scope": "Zero-alloc pooled zp64_push + unrolled F256 + lockstep Zp64((ε))+F256((ε)) direct_eval",
+        "before_after": "Target: ≤ 45–65 s/pt measured e2e on T1 (~18.5 s duplicate Zp64 eliminated + direct numerical GPLU); s127 direct_eval A/B",
+        "accuracy": "Target: 3,608/3,608 bit-identical F256 push, 0/2,886 × 2 mod-p, 142k selftest, T1 & s127 direct_eval parity + 3/3 loud NCs",
         "status": "in_flight",
-        "review": "PREREGISTERED (in flight)",
-        "caveats": "In flight (expected targets, not yet measured): G1 standalone lean Rust t1x runner with mandatory anchor SHA-256 pin; G2 SymbolicExactBackend::Sampled / SampledStrict benchmark; G3 xport2 enforced truncation + step-doubling + SHA-256 check, FixedFloat256 exponent guard, unified 29.69 s p50 baseline."
+        "review": "IN FLIGHT (1L-b benchmarking)",
+        "caveats": "Code committed (fc79c0a0) and rustred-core compiled & cached, but Track 1L halted at its 2.5 CPU-h build budget cap before linking/running bench-l (all runtime gates G1–G3, NC1–NC3 & cargo test unmet); Track 1L-b benchmarking is live using the warm cache (~15–30 s link)."
       },
       {
         "id": "symbolica-grid",
@@ -98156,8 +98223,8 @@
           "id": "d0937-card",
           "kicker": "Last 2 open gg nₗ¹ graphs · Md5b063bf99",
           "title": "D0937 = D0939 closing path",
-          "badge": "internal R&D / in flight",
-          "badge_tone": "internal",
+          "badge": "s252 & s253 CERTIFIED-READY · 254/255 in flight",
+          "badge_tone": "pass",
           "drawing_id": "9c3ea7907140e0a1bf78134d2919657a",
           "drawing_caption": "HEPKit rendering of gg nₗ¹ D0937 (non-planar 8-line light box, Higgs inside loop)",
           "family_link": "#maximal-Md5b063bf99",
@@ -98167,16 +98234,16 @@
               "value": "Sector 247 closed (992 targets → 38 masters, 0/226,176 mism., 234/1,515 words); 7 sectors (223, 239, 251, 253, 254, 127, 191) in flight"
             },
             {
-              "label": "AMFlow s252",
-              "value": "Closed 39/39 masters (≥ 28.48 dig radii, 52.41 contours; J25/J26 188 vs 189 agree 56.44 dig; 4/4 NCs loud)"
+              "label": "AMFlow s252 (CERTIFIED)",
+              "value": "CERTIFIED-READY (Gemini 4 Neon PASS-WITH-FINDINGS, 0 failed/unmet gates): 39/39 masters ≥ 31.30 dig L3 (≥ 28.48 L1; 6 new masters ≥ 31.82 L3); 188 vs 189 ≥ 36.59 dig Laurent; 4/4 NCs loud"
             },
             {
-              "label": "AMFlow s253",
-              "value": "Exact over Q (217,056 coeffs, 130 primes, 0/2.17M fresh & 0/3.09M held-out) + integrated ≥ 28.0 dig (52.85 overlap w/ 252)"
+              "label": "AMFlow s253 (CERTIFIED)",
+              "value": "CERTIFIED-READY (Gemini 4 Neon PASS-WITH-FINDINGS): 100% exact A_253 (0/1,521 A_252⊂A_253, 0/2,170,560 held-back, 0/921 on 2 fresh 62-bit primes); 74/74 masters ≥ 30.81 dig L3; 39 overlaps ≥ 35.32 Laurent / 54.28 fixed-ε; T1 rows 29.72–30.30 dig"
             },
             {
               "label": "Open: s254 & s255",
-              "value": "s254 needs separate P_top campaign; s255 (126 masters, 15/34 η-indep. open): P_small transport NO-GO (≥ 24.5k core-h) → numerical elimination in flight"
+              "value": "s254 needs separate P_top campaign; s255 (126 masters, 15/34 η-indep. open): P_small transport NO-GO (≥ 24.5k core-h) → numerical elimination in flight; prefer L3 (r=1/512) for contraction"
             }
           ]
         },

@@ -1786,7 +1786,9 @@ function buildRuntimeChart(spec) {
     for (const bar of grp.bars) {
       const by = y + (rowH - barH) / 2;
       const lbl = svgEl("text", {x: labelX, y: by + 11, "text-anchor": "end", "font-size": 10.5,
-        "font-weight": bar.kind === "expected" ? 600 : 500, class: bar.kind === "expected" ? "svg-muted" : ""}, bar.label);
+        "font-weight": bar.kind === "measured" ? 680 : bar.kind === "expected" ? 600 : 500,
+        fill: bar.kind === "measured" ? "#114b3c" : null,
+        class: bar.kind === "expected" ? "svg-muted" : ""}, bar.label);
       svg.append(lbl);
       svg.append(svgEl("rect", {x: trackX, y: by, width: trackW, height: barH, rx: 2.5, fill: "#f2f5f3"}));
       if (bar.kind === "expected" && bar.range) {
@@ -1815,9 +1817,16 @@ function buildRuntimeChart(spec) {
           svg.append(rect);
           cx += w;
         }
+        if (bar.kind === "measured") {
+          svg.append(svgEl("rect", {x: trackX, y: by, width: Math.max(2, cx - trackX), height: barH, rx: 1.5,
+            fill: "none", stroke: "#114b3c", "stroke-width": 1.3}));
+        }
         const totalText = bar.total.toFixed(1) + " s";
-        svg.append(svgEl("text", {x: valX, y: by + 11, "font-size": 10.4, "font-weight": 620, class: "svg-mono"}, totalText));
-        svg.append(svgEl("text", {x: W - 4, y: by + 11, "text-anchor": "end", "font-size": 8.6, class: "svg-muted"}, bar.tag));
+        svg.append(svgEl("text", {x: valX, y: by + 11, "font-size": 10.4, "font-weight": bar.kind === "measured" ? 700 : 620,
+          fill: bar.kind === "measured" ? "#114b3c" : null, class: "svg-mono"}, totalText));
+        svg.append(svgEl("text", {x: W - 4, y: by + 11, "text-anchor": "end", "font-size": 8.6,
+          "font-weight": bar.kind === "measured" ? 650 : 400, fill: bar.kind === "measured" ? "#114b3c" : null,
+          class: bar.kind === "measured" ? "" : "svg-muted"}, bar.tag));
       }
       y += rowH;
     }
@@ -1922,17 +1931,24 @@ function buildScalingChart(spec, rate) {
     }
   }
 
-  // Direct callout for PreRed NO-GO & 319-369x gap at 15k
+  // Direct callout for PreRed NO-GO vs LiveRed at 15k (data-driven via spec.callout with fallback)
+  const co = spec.callout || {t1_y_core_h: 339, gap_text: "~319–369× cheaper", box_text: "314–364 core-h"};
   const yPre = py(115972);
-  const yT1 = py(339);
+  const yT1 = py(co.t1_y_core_h);
   svg.append(svgEl("text", {x: x0 + 6, y: yPre - 6, "font-size": 9.8, "font-weight": 680, fill: "#9c2b21"},
     "PreRed 5D T1 s191 (NO-GO): 115,972 core-h (232 CHF)"));
   svg.append(svgEl("line", {x1: x15k - 22, y1: yPre + 5, x2: x15k - 22, y2: yT1 - 5, stroke: "#9c2b21", "stroke-width": 1.3}));
   svg.append(svgEl("text", {x: x15k - 28, y: (yPre + yT1) / 2 + 3, "text-anchor": "end", "font-size": 9.5, "font-weight": 680, fill: "#9c2b21"},
-    "~319–369× cheaper"));
-  svg.append(svgEl("rect", {x: x15k - 122, y: yT1 - 24, width: 92, height: 15, rx: 2.5, fill: "#ffffff", "fill-opacity": 0.92, stroke: "#b7d5cc", "stroke-width": 0.8}));
-  svg.append(svgEl("text", {x: x15k - 76, y: yT1 - 13, "text-anchor": "middle", "font-size": 8.8, "font-weight": 650, fill: "#0e665b", class: "svg-mono"},
-    "314–364 core-h"));
+    co.gap_text));
+  const boxH = co.sub_text ? 26 : 15;
+  const boxW = co.sub_text ? 116 : 92;
+  svg.append(svgEl("rect", {x: x15k - boxW - 26, y: yT1 - boxH - 8, width: boxW, height: boxH, rx: 2.5, fill: "#ffffff", "fill-opacity": 0.94, stroke: "#b7d5cc", "stroke-width": 0.8}));
+  svg.append(svgEl("text", {x: x15k - boxW / 2 - 26, y: yT1 - boxH + 3, "text-anchor": "middle", "font-size": 8.6, "font-weight": 660, fill: "#0e665b", class: "svg-mono"},
+    co.box_text));
+  if (co.sub_text) {
+    svg.append(svgEl("text", {x: x15k - boxW / 2 - 26, y: yT1 - boxH + 14, "text-anchor": "middle", "font-size": 8.1, "font-weight": 580, fill: "#2b7a78", class: "svg-mono"},
+      co.sub_text));
+  }
 
   const wrap = element("div", "chart-svg-wrap");
   wrap.append(svg);
@@ -1956,7 +1972,7 @@ function renderLiveRed() {
   const covCard = buildCoverageKpi(snapshot.remaining);
   if (covCard) kpiNodes.push(covCard);
   for (const kpi of lr.kpis) {
-    const cls = kpi.kind === "verdict_nogo" ? "kpi-card kpi-nogo" : "kpi-card kpi-component";
+    const cls = kpi.kind === "verdict_nogo" ? "kpi-card kpi-nogo" : kpi.kind === "measured" ? "kpi-card" : "kpi-card kpi-component";
     const card = element("article", cls);
     card.id = "kpi-" + kpi.id;
     card.append(element("span", "kpi-kicker", kpi.kicker));
@@ -1964,7 +1980,7 @@ function renderLiveRed() {
     vr.append(element("span", "numeric kpi-value", kpi.value));
     card.append(vr, element("span", "kpi-sub", kpi.secondary), element("span", "kpi-cost", kpi.cost_15k));
     const tagRow = element("div", "kpi-tag-row");
-    const pillCls = kpi.kind === "verdict_nogo" ? "rev-badge rev-partial" : "mode-pill mode-component";
+    const pillCls = kpi.kind === "verdict_nogo" ? "rev-badge rev-partial" : kpi.kind === "measured" ? "mode-pill mode-measured" : "mode-pill mode-component";
     tagRow.append(element("span", pillCls, kpi.kind_label));
     card.append(tagRow, element("div", "kpi-expected", kpi.expected), element("p", "kpi-note", kpi.note));
     kpiNodes.push(card);
@@ -1997,7 +2013,7 @@ function renderLiveRed() {
         element("span", isMono ? "topo-metric-value numeric" : "topo-metric-value", value));
       metrics.append(block);
     };
-    addM("Current (" + topo.current_kind + " model)", topo.current_measured, true);
+    addM(topo.current_kind === "measured" ? "Current (measured e2e)" : "Current (" + topo.current_kind + " model)", topo.current_measured, true);
     addM("15k-point cost", topo.cost_15k, true);
     addM("Baseline", topo.baseline);
     addM("Topology & scale", topo.scope);
@@ -2055,11 +2071,11 @@ function renderLiveRed() {
   const pipeBlock = byId("livered-pipeline");
   const pHead = element("div", "livered-subhead");
   pHead.append(element("h3", "", "6-stage per-point pipeline matrix (current measured vs expected targets)"),
-    element("p", "", "Stage-by-stage breakdown of current CPU-s/pt, bottleneck share, Claude Opus 5.5 review status, and active Track 1J / Symbolica optimization levers."));
+    element("p", "", "Stage-by-stage breakdown of current CPU-s/pt, bottleneck share, independent review status (Claude Opus 5.5 / Gemini 4 Neon), and active Track 1L / Symbolica optimization levers."));
   const pWrap = element("div", "lr-table-wrap");
   const pTable = element("table", "lr-table");
   const pThead = pTable.createTHead().insertRow();
-  for (const col of ["Stage", "Planar T1 (1I current)", "Sector 127 (1H current)", "Review status", "Active lever (1J / Symbolica)", "Expected target"]) {
+  for (const col of ["Stage", "Planar T1 (1K e2e / 1J)", "Sector 127 (1H / 1J)", "Review status", "Active lever (1L / Symbolica)", "Expected target"]) {
     const th = element("th", "", col);
     th.scope = "col";
     pThead.append(th);
@@ -2071,10 +2087,10 @@ function renderLiveRed() {
     c1.dataset.label = "Stage";
     c1.append(element("span", "lr-stage-name", st.step + ". " + st.stage));
     const c2 = row.insertCell();
-    c2.dataset.label = "Planar T1 (1I current)";
+    c2.dataset.label = "Planar T1 (1K e2e / 1J)";
     c2.append(element("span", "numeric", st.t1_current), element("span", "lr-share", st.t1_share));
     const c3 = row.insertCell();
-    c3.dataset.label = "Sector 127 (1H current)";
+    c3.dataset.label = "Sector 127 (1H / 1J)";
     c3.append(element("span", "numeric", st.s127_current));
     if (st.s127_share !== "—") c3.append(element("span", "lr-share", st.s127_share));
     const c4 = row.insertCell();
@@ -2091,11 +2107,11 @@ function renderLiveRed() {
   pWrap.append(pTable);
   pipeBlock.replaceChildren(pHead, pWrap, element("p", "lr-footnote", lr.pipeline_footnote));
 
-  // 7. Granular Track Progression (v16b -> 1F -> 1G -> 1H -> 1I -> 1J -> Symbolica)
+  // 7. Granular Track Progression (v16b -> 1F -> 1G -> 1H -> 1I -> 1J -> 1K -> 1L -> Symbolica)
   const trBlock = byId("livered-tracks");
   const tHead = element("div", "livered-subhead");
-  tHead.append(element("h3", "", "Development track progression (v16b → 1F–1I → 1J in flight → Symbolica)"),
-    element("p", "", "Complete track-by-track record with before/after timings, verified digits, independent Claude Opus 5.5 verdicts, and every disclosed caveat or hardening item."));
+  tHead.append(element("h3", "", "Development track progression (v16b → 1F–1K → 1L in flight → Symbolica)"),
+    element("p", "", "Complete track-by-track record with before/after timings, verified digits, independent cross-model verdicts (Claude Opus 5.5 / Gemini 4 Neon), and every disclosed caveat or hardening item."));
   const tWrap = element("div", "lr-table-wrap");
   const tTable = element("table", "lr-table");
   const tThead = tTable.createTHead().insertRow();
