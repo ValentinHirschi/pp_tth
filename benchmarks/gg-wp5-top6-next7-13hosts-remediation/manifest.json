@@ -1,0 +1,391 @@
+{
+ "schema": "gg-wp5-top6-next7-13hosts-remediation/manifest/1",
+ "producer_model": "Claude Opus 5.5",
+ "reviewer_model": "GPT 6.3 Astra",
+ "release_steward_model": "Claude Opus 5.5",
+ "science_revision_prior": "c2247385fb0ce159ea146f4bf06e2f5692d3d77a",
+ "baseline_441_revision": "179b5d90735f8e4786558971b92add175983835a",
+ "new_graph_count": 0,
+ "public_counts": [
+  2251,
+  4482
+ ],
+ "dispositions": {
+  "release": 0,
+  "release-with-label": 39,
+  "withheld": 0
+ },
+ "release_label": "Bare full-colour Feynman-gauge contributions at fixed binary64 event kinematics. Use the outward-rounded release_u_abs values from the independent review. They are empirical absolute allowances for numerical and numerator sensitivity, excluding common kinematic and model errors. Orders -4 through 0 are supported. Order +1 is separately reviewed. Only identified structural zeros may be treated as zero. Retain physical third poles. D0166 at authors1tev uses a 256-bit trace replacement.",
+ "erratum": "At archived500 and authors1tev this release supersedes only the values and uncertainties for the 18 WP5 box graphs in gg-topside6-wp5-top6-precision-upgrade and the 21 WP5 box graphs in gg-threepoint26-wp5-next7-precision-upgrade. The 12 topside6 graphs and 26 threepoint26 graphs remain unchanged. Do not average versions. The old fixed 6912e854 binary64 numerator inputs understated uncertainty after cancellation, especially in longitudinal terms. Retain physical eps^-3 poles. Only explicitly identified structural zeros may be treated as zero. With the revised release allowances this release closes the authors1tev withholding of all 24 longitudinal and total chart columns for D0492, D0372 and D0863, including separately reviewed eps^1. All 39 graphs were already public. The count is unchanged.",
+ "supersedes": {
+  "gg-topside6-wp5-top6-precision-upgrade": {
+   "superseded_graphs": 18,
+   "unchanged_graphs": 12
+  },
+  "gg-threepoint26-wp5-next7-precision-upgrade": {
+   "superseded_graphs": 21,
+   "unchanged_graphs": 26
+  }
+ },
+ "inputs": {
+  "producer_milestone": "30d5193e5f64854bc263b62536a35b4a62ac82933cdce5111de034ae2e965d5a",
+  "producer_milestone_content": "ddae90d967628495f2c77c1a69bf81861a509ec86c7bde7e1b2dfd5f5de87a19",
+  "producer_results": "e18451771ed99b9517c991b54eee8b354a19cf09caf07e9150a0f75903d017e0",
+  "producer_results_content": "22f55e4f7e8b7a2322ec1d0d74c44c36f16e095e9e89fba3e04d0439a192421c",
+  "review_milestone": "158d02a74d747e464db76e671f94c049b1107bc2cb3e1e8bb40a2f5ed5bdc6c2",
+  "review_milestone_content": "79b09f114704d841a07463c5efd4bae896b1d5ae4a4942034a0866f150b84e7d",
+  "review_impact": "abc605034e72858661fcd987ebec5707340f5f756e0f6b3b02ae5e930376a8b0",
+  "review_bounds_files": {
+   "bounds-D0158-archived.json": "b83ffa9a7fbb1d086ab7149b3e52b5f6c247c2942490f3a4c536a5677be422da",
+   "bounds-D0158-authors1tev.json": "6f415aff5d4a03936f01f4db445da1551ea9d4a972a9ba83668abc8bba7465b3",
+   "bounds-D0160-archived.json": "5bd01eb6bc89cabbbbe4c87c39a396ceda605672eb65c2a6653c38fd64443bf0",
+   "bounds-D0160-authors1tev.json": "38e0ab94e47df746735819e6501d687acfa72c71c4eff57ec7ba6f20c3454f32",
+   "bounds-D0161-archived.json": "cffb1598176f1497f350d3c6669daf39cf9abb248ea290d4f3c4116ba439a695",
+   "bounds-D0161-authors1tev.json": "44ee6ddee67db177c9511d853e0107fd1b411f125d50a5cdbfe4d0d9a00d7244",
+   "bounds-D0162-archived.json": "10c83c2ba8853bc071fd70b6d854ae1e70b3a158bd6111288365b9d8c37ba761",
+   "bounds-D0162-authors1tev.json": "9329c2435bde9d6165dcdbe61009001fbf80b7b509c6113c53f83ad6e455d7ca",
+   "bounds-D0163-archived.json": "d6bb48edc5bc6f0808c4c19ea648d078b5a4bcf2ae56aa35366967d327d288d1",
+   "bounds-D0163-authors1tev.json": "6708b782fdcfdbba67fe158e425f7bfa39892256be863caa43091b966d9ff518",
+   "bounds-D0164-archived.json": "fc2320dbfaa8810ee8e4083dc934ce9f0984fd8254c68870ab553e3085a38e57",
+   "bounds-D0164-authors1tev.json": "6186e2ce2a4ae8f2a39d05b011d213f0f72b2297bf3a28537b46a57a762337e0",
+   "bounds-D0165-archived.json": "ae0b06567c0a7271ff03ceed25c22271ad9026bc73499415e79d991143af39b7",
+   "bounds-D0165-authors1tev.json": "7455ce3c7bbd8cd07dc17e52c3e8dc13c6f36048182386d8b99b16a10c2ccbdd",
+   "bounds-D0166-archived.json": "6fe2f24d42b3c0476d7c10345910756cc53abed16b1388e583f8a9234160860e",
+   "bounds-D0166-authors1tev.json": "db8bc3a64566d1b1c0b9222cfd6ae6cca821944f0d57a8d70eafcbc6fbb02794",
+   "bounds-D0459-archived.json": "4f9fe5e9bc81fd94d47a2993db0f9f6d3dfe9f446cf751d3bfbc1889a3d1b7bc",
+   "bounds-D0459-authors1tev.json": "5bc199018c0003bcfafb0d3fba197ff26a71774c8d7aa5ab94b040e15f2fc152",
+   "bounds-D0462-archived.json": "40a797825fa6ad98409b26fb059531ceae33138e05c33ab13765353f0bcfec89",
+   "bounds-D0462-authors1tev.json": "a4342f5a59980f9bad45f3ffff73ffaf46f3eda6489af1accff879b3d30f2ed9",
+   "bounds-D0466-archived.json": "2bd24846bf0e3004f34d1f62407689b687420dc3dc3b1a6473fbec4a751dfbb4",
+   "bounds-D0466-authors1tev.json": "21c855872f32a590dd55c9b5fff04c08d2ba1645891fbcb33c0ca6aaf24521ec",
+   "bounds-D0471-archived.json": "23932e57767f16106958cfe37cad1bc476e3fab1aab07e3d0291ab14fb5b7222",
+   "bounds-D0471-authors1tev.json": "3a9dfed579fbef4ae749c384340397925864de98e1558489e4c6be31f181d12d",
+   "bounds-D0492-archived.json": "3ee97b4d767c11a722f090c92980f0a20c4fbcc0cd83f643c5a7be7c941f4673",
+   "bounds-D0492-authors1tev.json": "374a121821244ba34626950589d80826f4fe3462a88190819551f77c8504e313"
+  }
+ },
+ "prior_sha256": {
+  "benchmarks/gg-wp5-final15-amflow-upgrade/impact_441.json": "b187899a7d7e3bdcf203426012328c36a627b2fb7948ba551656c781e5917737",
+  "benchmarks/gg-wp5-final15-amflow-upgrade/results.json": "0051bec781e7b4cdccea95a4a106b1e5770856637aef018fd693af7a7c044959",
+  "benchmarks/gg-topside6-wp5-top6-precision-upgrade/results.json": "a42d4b24a239fd1c106bc7ae52aa437b44355d8a61026f7b501959fd1fbdadee",
+  "benchmarks/gg-threepoint26-wp5-next7-precision-upgrade/results.json": "acb9cddff64c89a29b2f1bb0546e1ba0116660abeb771fb13b62d1b95df041a7"
+ },
+ "payload_sha256": {
+  "results.json": "285848860055067c5ff02ac0f524f7ed4f9ad95dcf53a9c920251e95f7b89611",
+  "impact_441.json": "15afbeff7bbca1e1426873991a3deda4220d438d9d30f560d0165387133950f8"
+ },
+ "graphs": [
+  {
+   "host": "D0158",
+   "display_name": "D0158",
+   "stable_id": "e4095d531a9803611b694e375fd0875a",
+   "cell": "gg-two_loop_born-1",
+   "bubble": "light-quark loop",
+   "previous_public_package": "gg-threepoint26-wp5-next7-precision-upgrade"
+  },
+  {
+   "host": "D0158",
+   "display_name": "D0266",
+   "stable_id": "30d0ad5cf303c1ef18297703d1af4a24",
+   "cell": "gg-two_loop_born-0",
+   "bubble": "ghost loop",
+   "previous_public_package": "gg-threepoint26-wp5-next7-precision-upgrade"
+  },
+  {
+   "host": "D0158",
+   "display_name": "D0548",
+   "stable_id": "312785467c6b98db5fbd7de294544214",
+   "cell": "gg-two_loop_born-0",
+   "bubble": "gluon loop",
+   "previous_public_package": "gg-threepoint26-wp5-next7-precision-upgrade"
+  },
+  {
+   "host": "D0160",
+   "display_name": "D0160",
+   "stable_id": "2f558d968a164bd3756dd218700ae668",
+   "cell": "gg-two_loop_born-1",
+   "bubble": "light-quark loop",
+   "previous_public_package": "gg-threepoint26-wp5-next7-precision-upgrade"
+  },
+  {
+   "host": "D0160",
+   "display_name": "D0264",
+   "stable_id": "34c9d1c62e8a38c13ef99e1834b0bb4e",
+   "cell": "gg-two_loop_born-0",
+   "bubble": "ghost loop",
+   "previous_public_package": "gg-threepoint26-wp5-next7-precision-upgrade"
+  },
+  {
+   "host": "D0160",
+   "display_name": "D0546",
+   "stable_id": "ee78544ecc18bce3be0850c6679463cc",
+   "cell": "gg-two_loop_born-0",
+   "bubble": "gluon loop",
+   "previous_public_package": "gg-threepoint26-wp5-next7-precision-upgrade"
+  },
+  {
+   "host": "D0161",
+   "display_name": "D0161",
+   "stable_id": "40bf46a12db68fbb1f92c44009ef11d0",
+   "cell": "gg-two_loop_born-1",
+   "bubble": "light-quark loop",
+   "previous_public_package": "gg-threepoint26-wp5-next7-precision-upgrade"
+  },
+  {
+   "host": "D0161",
+   "display_name": "D0273",
+   "stable_id": "1c65ecb2cb246cdd608fe8d51b46ef0e",
+   "cell": "gg-two_loop_born-0",
+   "bubble": "ghost loop",
+   "previous_public_package": "gg-threepoint26-wp5-next7-precision-upgrade"
+  },
+  {
+   "host": "D0161",
+   "display_name": "D0563",
+   "stable_id": "ac22480316915f33142d571a2e84eab8",
+   "cell": "gg-two_loop_born-0",
+   "bubble": "gluon loop",
+   "previous_public_package": "gg-threepoint26-wp5-next7-precision-upgrade"
+  },
+  {
+   "host": "D0162",
+   "display_name": "D0162",
+   "stable_id": "bdbf8972446b7a2b3d0d7e9a8cc75b28",
+   "cell": "gg-two_loop_born-1",
+   "bubble": "light-quark loop",
+   "previous_public_package": "gg-threepoint26-wp5-next7-precision-upgrade"
+  },
+  {
+   "host": "D0162",
+   "display_name": "D0271",
+   "stable_id": "06102cc44451e151d078a628278fd44e",
+   "cell": "gg-two_loop_born-0",
+   "bubble": "ghost loop",
+   "previous_public_package": "gg-threepoint26-wp5-next7-precision-upgrade"
+  },
+  {
+   "host": "D0162",
+   "display_name": "D0561",
+   "stable_id": "e7056cb68f086a4d5d9a65c4faba1cae",
+   "cell": "gg-two_loop_born-0",
+   "bubble": "gluon loop",
+   "previous_public_package": "gg-threepoint26-wp5-next7-precision-upgrade"
+  },
+  {
+   "host": "D0163",
+   "display_name": "D0163",
+   "stable_id": "5b6fe7d3f7737961fcf5cddc36b8beaa",
+   "cell": "gg-two_loop_born-1",
+   "bubble": "light-quark loop",
+   "previous_public_package": "gg-threepoint26-wp5-next7-precision-upgrade"
+  },
+  {
+   "host": "D0163",
+   "display_name": "D0274",
+   "stable_id": "33fefae8bf57b8978da6ecbd0f1507e0",
+   "cell": "gg-two_loop_born-0",
+   "bubble": "ghost loop",
+   "previous_public_package": "gg-threepoint26-wp5-next7-precision-upgrade"
+  },
+  {
+   "host": "D0163",
+   "display_name": "D0564",
+   "stable_id": "f684863522ebeae5d09d61a900885892",
+   "cell": "gg-two_loop_born-0",
+   "bubble": "gluon loop",
+   "previous_public_package": "gg-threepoint26-wp5-next7-precision-upgrade"
+  },
+  {
+   "host": "D0164",
+   "display_name": "D0164",
+   "stable_id": "d623400919fa96f1b270dd95f31cbb12",
+   "cell": "gg-two_loop_born-1",
+   "bubble": "light-quark loop",
+   "previous_public_package": "gg-threepoint26-wp5-next7-precision-upgrade"
+  },
+  {
+   "host": "D0164",
+   "display_name": "D0272",
+   "stable_id": "6e56be5bf861a3672b220246ffd09d6c",
+   "cell": "gg-two_loop_born-0",
+   "bubble": "ghost loop",
+   "previous_public_package": "gg-threepoint26-wp5-next7-precision-upgrade"
+  },
+  {
+   "host": "D0164",
+   "display_name": "D0562",
+   "stable_id": "d2ae05045e8edc833aded7a6db9d915c",
+   "cell": "gg-two_loop_born-0",
+   "bubble": "gluon loop",
+   "previous_public_package": "gg-threepoint26-wp5-next7-precision-upgrade"
+  },
+  {
+   "host": "D0165",
+   "display_name": "D0165",
+   "stable_id": "14f2ed9500b35dbdd8877177afa9f5ca",
+   "cell": "gg-two_loop_born-1",
+   "bubble": "light-quark loop",
+   "previous_public_package": "gg-topside6-wp5-top6-precision-upgrade"
+  },
+  {
+   "host": "D0165",
+   "display_name": "D0269",
+   "stable_id": "ca598f69ec757f4b3fbfa3ad29645268",
+   "cell": "gg-two_loop_born-0",
+   "bubble": "ghost loop",
+   "previous_public_package": "gg-topside6-wp5-top6-precision-upgrade"
+  },
+  {
+   "host": "D0165",
+   "display_name": "D0559",
+   "stable_id": "7daf00e768b97eed93da84258ab6a57e",
+   "cell": "gg-two_loop_born-0",
+   "bubble": "gluon loop",
+   "previous_public_package": "gg-topside6-wp5-top6-precision-upgrade"
+  },
+  {
+   "host": "D0166",
+   "display_name": "D0166",
+   "stable_id": "ba1c82716875b57b61d3dc2b47018df0",
+   "cell": "gg-two_loop_born-1",
+   "bubble": "light-quark loop",
+   "previous_public_package": "gg-topside6-wp5-top6-precision-upgrade"
+  },
+  {
+   "host": "D0166",
+   "display_name": "D0270",
+   "stable_id": "59001093329d6cd19b4082fe5db3f766",
+   "cell": "gg-two_loop_born-0",
+   "bubble": "ghost loop",
+   "previous_public_package": "gg-topside6-wp5-top6-precision-upgrade"
+  },
+  {
+   "host": "D0166",
+   "display_name": "D0560",
+   "stable_id": "3dd43c84bfae160b1aa83cc8b73feb74",
+   "cell": "gg-two_loop_born-0",
+   "bubble": "gluon loop",
+   "previous_public_package": "gg-topside6-wp5-top6-precision-upgrade"
+  },
+  {
+   "host": "D0459",
+   "display_name": "D0459",
+   "stable_id": "27701b923d8c374eed939f2666ed4917",
+   "cell": "gg-two_loop_born-1",
+   "bubble": "light-quark loop",
+   "previous_public_package": "gg-topside6-wp5-top6-precision-upgrade"
+  },
+  {
+   "host": "D0459",
+   "display_name": "D0349",
+   "stable_id": "7784963c3ac08410c74a2f4ad6696401",
+   "cell": "gg-two_loop_born-0",
+   "bubble": "ghost loop",
+   "previous_public_package": "gg-topside6-wp5-top6-precision-upgrade"
+  },
+  {
+   "host": "D0459",
+   "display_name": "D0827",
+   "stable_id": "8bb950a1ee950dde5ad4e5f1ffd5082f",
+   "cell": "gg-two_loop_born-0",
+   "bubble": "gluon loop",
+   "previous_public_package": "gg-topside6-wp5-top6-precision-upgrade"
+  },
+  {
+   "host": "D0462",
+   "display_name": "D0462",
+   "stable_id": "e69139045c8a9698d1f8a1a408e462b9",
+   "cell": "gg-two_loop_born-1",
+   "bubble": "light-quark loop",
+   "previous_public_package": "gg-topside6-wp5-top6-precision-upgrade"
+  },
+  {
+   "host": "D0462",
+   "display_name": "D0352",
+   "stable_id": "931126b1ac3805a246df749528f4dc3b",
+   "cell": "gg-two_loop_born-0",
+   "bubble": "ghost loop",
+   "previous_public_package": "gg-topside6-wp5-top6-precision-upgrade"
+  },
+  {
+   "host": "D0462",
+   "display_name": "D0830",
+   "stable_id": "8dd5b804c8cb9768e8c85a818dd28531",
+   "cell": "gg-two_loop_born-0",
+   "bubble": "gluon loop",
+   "previous_public_package": "gg-topside6-wp5-top6-precision-upgrade"
+  },
+  {
+   "host": "D0466",
+   "display_name": "D0466",
+   "stable_id": "5c012e92824408943567052b5df8450d",
+   "cell": "gg-two_loop_born-1",
+   "bubble": "light-quark loop",
+   "previous_public_package": "gg-topside6-wp5-top6-precision-upgrade"
+  },
+  {
+   "host": "D0466",
+   "display_name": "D0346",
+   "stable_id": "63b409e9c0dab714c2e3200624757f41",
+   "cell": "gg-two_loop_born-0",
+   "bubble": "ghost loop",
+   "previous_public_package": "gg-topside6-wp5-top6-precision-upgrade"
+  },
+  {
+   "host": "D0466",
+   "display_name": "D0824",
+   "stable_id": "b170de53b67b792cd591dd8d19618c55",
+   "cell": "gg-two_loop_born-0",
+   "bubble": "gluon loop",
+   "previous_public_package": "gg-topside6-wp5-top6-precision-upgrade"
+  },
+  {
+   "host": "D0471",
+   "display_name": "D0471",
+   "stable_id": "c1ad002f1bc4368ccd10a33885d9936d",
+   "cell": "gg-two_loop_born-1",
+   "bubble": "light-quark loop",
+   "previous_public_package": "gg-topside6-wp5-top6-precision-upgrade"
+  },
+  {
+   "host": "D0471",
+   "display_name": "D0354",
+   "stable_id": "c95fdb865a5ae50c861b1609a1be4461",
+   "cell": "gg-two_loop_born-0",
+   "bubble": "ghost loop",
+   "previous_public_package": "gg-topside6-wp5-top6-precision-upgrade"
+  },
+  {
+   "host": "D0471",
+   "display_name": "D0838",
+   "stable_id": "36f06b0857d176e41e49982aad9322b5",
+   "cell": "gg-two_loop_born-0",
+   "bubble": "gluon loop",
+   "previous_public_package": "gg-topside6-wp5-top6-precision-upgrade"
+  },
+  {
+   "host": "D0492",
+   "display_name": "D0492",
+   "stable_id": "97caed2736b03a7c043d5ca6c2eba7ed",
+   "cell": "gg-two_loop_born-1",
+   "bubble": "light-quark loop",
+   "previous_public_package": "gg-threepoint26-wp5-next7-precision-upgrade"
+  },
+  {
+   "host": "D0492",
+   "display_name": "D0372",
+   "stable_id": "291e7477f963e5a8ad4537dacd326871",
+   "cell": "gg-two_loop_born-0",
+   "bubble": "ghost loop",
+   "previous_public_package": "gg-threepoint26-wp5-next7-precision-upgrade"
+  },
+  {
+   "host": "D0492",
+   "display_name": "D0863",
+   "stable_id": "92c671c53082b740fcd304a65547730d",
+   "cell": "gg-two_loop_born-0",
+   "bubble": "gluon loop",
+   "previous_public_package": "gg-threepoint26-wp5-next7-precision-upgrade"
+  }
+ ]
+}

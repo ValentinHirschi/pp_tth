@@ -1,0 +1,467 @@
+{
+ "schema": "gg-wp5-top6-next7-13hosts-remediation/verification_summary/1",
+ "producer": "Claude Opus 5.5",
+ "independent_reviewer": "GPT 6.3 Astra",
+ "release_steward": "Claude Opus 5.5",
+ "review_verdict": "PASS-WITH-FINDINGS",
+ "review_precision_bits": 256,
+ "review_method_verbatim": "Adapted prior Astra final15 review code independently of producer scripts. The producer also reused the earlier Astra evaluator. This review shares routing and Born conventions, uses left Clifford multiplication on ordered tuples, a new signed Newton grid, fresh direct probes in dimensions 4, 6 and 8, and an independent mass-shell test. No claim of wholly disjoint implementations. Exact rational tensor maps and Laurent factors, modular integration by parts tests and 256-bit complex contractions. Large mass Feynman parameter moments, Taylor continuation down the negative imaginary axis, two Frobenius projections and a 22-point Laurent contour per system.",
+ "new_graph_count": 0,
+ "public_counts": [
+  2251,
+  4482
+ ],
+ "dispositions": {
+  "release": 0,
+  "release-with-label": 39,
+  "withheld": 0,
+  "events": [
+   "archived500",
+   "authors1tev"
+  ]
+ },
+ "release_label": "Bare full-colour Feynman-gauge contributions at fixed binary64 event kinematics. Use the outward-rounded release_u_abs values from the independent review. They are empirical absolute allowances for numerical and numerator sensitivity, excluding common kinematic and model errors. Orders -4 through 0 are supported. Order +1 is separately reviewed. Only identified structural zeros may be treated as zero. Retain physical third poles. D0166 at authors1tev uses a 256-bit trace replacement.",
+ "erratum_verbatim": "At archived500 and authors1tev this release supersedes only the values and uncertainties for the 18 WP5 box graphs in gg-topside6-wp5-top6-precision-upgrade and the 21 WP5 box graphs in gg-threepoint26-wp5-next7-precision-upgrade. The 12 topside6 graphs and 26 threepoint26 graphs remain unchanged. Do not average versions. The old fixed 6912e854 binary64 numerator inputs understated uncertainty after cancellation, especially in longitudinal terms. Retain physical eps^-3 poles. Only explicitly identified structural zeros may be treated as zero. With the revised release allowances this release closes the authors1tev withholding of all 24 longitudinal and total chart columns for D0492, D0372 and D0863, including separately reviewed eps^1. All 39 graphs were already public. The count is unchanged.",
+ "uncertainty_model": "Each entry keeps the producer central value, u_abs_fixed_input and u_abs_producer for provenance, and publishes u_abs = the outward-rounded release_u_abs of the independent review for orders -4..+1, with u_rel = u_abs/|value|. eps^1 is labelled as a separately reviewed positive order.",
+ "release_u_abs": {
+  "entries": 5616,
+  "raised_above_producer": 5616,
+  "files": 26,
+  "rule": "suggested_u_abs = max(fixed, abs(trace-central) + 2e-15 abs(central)) with shared masters. full_review_u_abs applies the same rule with fresh masters. release_u_abs rounds the maximum of both and producer u_abs upward at 18 significant digits, also covering the magnitudes of all three values for structural zeros.",
+  "six_shifts": [
+   {
+    "graph": "D0492",
+    "event": "authors1tev",
+    "chart": "raw|mu2=1",
+    "part": "long",
+    "order": -3,
+    "independent_shift_over_producer_u_abs": 1.0000000000216567,
+    "release_u_abs_over_independent_shift": 1.0000000000000016
+   },
+   {
+    "graph": "D0492",
+    "event": "authors1tev",
+    "chart": "exp|mu2=1",
+    "part": "long",
+    "order": -3,
+    "independent_shift_over_producer_u_abs": 1.0000000000066174,
+    "release_u_abs_over_independent_shift": 1.0000000000000016
+   },
+   {
+    "graph": "D0372",
+    "event": "authors1tev",
+    "chart": "raw|mu2=1",
+    "part": "long",
+    "order": -3,
+    "independent_shift_over_producer_u_abs": 1.0000000000216567,
+    "release_u_abs_over_independent_shift": 1.0000000000000016
+   },
+   {
+    "graph": "D0372",
+    "event": "authors1tev",
+    "chart": "exp|mu2=1",
+    "part": "long",
+    "order": -3,
+    "independent_shift_over_producer_u_abs": 1.0000000000066174,
+    "release_u_abs_over_independent_shift": 1.0000000000000016
+   },
+   {
+    "graph": "D0863",
+    "event": "authors1tev",
+    "chart": "raw|mu2=1",
+    "part": "long",
+    "order": -3,
+    "independent_shift_over_producer_u_abs": 1.0000000000169194,
+    "release_u_abs_over_independent_shift": 1.0000000000000016
+   },
+   {
+    "graph": "D0863",
+    "event": "authors1tev",
+    "chart": "exp|mu2=1",
+    "part": "long",
+    "order": -3,
+    "independent_shift_over_producer_u_abs": 1.00000000000188,
+    "release_u_abs_over_independent_shift": 1.0000000000000016
+   }
+  ],
+  "six_shifts_note": "Six full independent shifts exceed the printed allowances by at most 2.17e-11 fractionally, all at order -3, longitudinal, authors1tev, both mu2=1 charts of D0492, D0372 and D0863. Use release_u_abs for every entry. No remaining withholding with this change.",
+  "structural_central_above_producer": 45,
+  "structural_trace_above_producer": 36,
+  "structural_note": "The producer bound needs outward rounding. At 45 of 120 longitudinal residues the decimal central magnitude marginally exceeds the printed bound (peak ratio 1.0000000000000002). At 36 the alternative trace magnitude exceeds that same radius about zero (maximum 1.6203). These are distinct from shifts about the central value.",
+  "max_U_over_M": {
+   "archived500|supported": 4.369302296900073e-15,
+   "archived500|eps1": 3.241594966122022e-15,
+   "authors1tev|supported": 3.0552839747733105e-14,
+   "authors1tev|eps1": 1.7783663964766958e-14
+  },
+  "review_by_event": {
+   "archived": {
+    "supported_published": 4.369302296900073e-15,
+    "supported_review": 4.369302296900068e-15,
+    "release_supported": 4.369302296900073e-15,
+    "release_eps1": 3.241594966122022e-15
+   },
+   "authors1tev": {
+    "supported_published": 3.055283974718708e-14,
+    "supported_review": 3.055283974718713e-14,
+    "release_supported": 3.0552839747733105e-14,
+    "release_eps1": 1.7783663964766958e-14
+   }
+  }
+ },
+ "third_poles": {
+  "entries": 936,
+  "structural": 240,
+  "physical": 696,
+  "structural_clean_zero": 120,
+  "structural_with_residue": 120,
+  "prior_entries": 912,
+  "prior_structural": 228,
+  "prior_physical": 684,
+  "restored_structural": 12,
+  "restored_physical": 12,
+  "retain_physical": true,
+  "structural_parts": "longitudinal eps^-3 only, never on hosts D0160, D0165, D0166 or their partners",
+  "physical_parts": "every metric and total eps^-3, and the longitudinal eps^-3 of D0160, D0165, D0166 and their partners",
+  "diagnosis_verbatim": "Of 912 prior entries, 228 structural (120 clean, 108 residues) and 684 physical. The 24 restored columns add 12 structural residues and 12 physical totals. All 936 comprise 240 structural and 696 physical. Every metric and total is physical. Longitudinal poles are physical only for D0160, D0165, D0166 and partners. Residues peak at 3.010e-17 of chart scale, smallest physical 4.6517e-5. Rebuilding external vectors from off-diagonal Gram products, exact top mass and momentum conservation suppresses all five suspect hosts at both events below 3.5e-28 while D0166 survives. This isolates inconsistent rounded kinematics as a sufficient explanation.",
+  "note": "The preregistered 1e-20 classification test fails on the 120 structural residues; exact mass-shell reconstruction resolves the classification numerically. This is empirical evidence, not a symbolic proof."
+ },
+ "previously_withheld_columns_released": {
+  "event": "authors1tev",
+  "graphs": [
+   "D0492",
+   "D0372",
+   "D0863"
+  ],
+  "parts": [
+   "long",
+   "total"
+  ],
+  "charts": [
+   "raw|mu2=1",
+   "exp|mu2=1",
+   "raw|mu=mt",
+   "exp|mu=mt"
+  ],
+  "orders": "-4..+1 (eps^1 separately reviewed)",
+  "columns": [
+   {
+    "graph": "D0492",
+    "key": "97caed2736b03a7c043d5ca6c2eba7ed|gg-two_loop_born-1",
+    "chart": "raw|mu2=1",
+    "part": "total",
+    "previous_status": "withheld_pending_higher_precision_longitudinal_reexport"
+   },
+   {
+    "graph": "D0492",
+    "key": "97caed2736b03a7c043d5ca6c2eba7ed|gg-two_loop_born-1",
+    "chart": "raw|mu2=1",
+    "part": "long",
+    "previous_status": "withheld_pending_higher_precision_longitudinal_reexport"
+   },
+   {
+    "graph": "D0492",
+    "key": "97caed2736b03a7c043d5ca6c2eba7ed|gg-two_loop_born-1",
+    "chart": "exp|mu2=1",
+    "part": "total",
+    "previous_status": "withheld_pending_higher_precision_longitudinal_reexport"
+   },
+   {
+    "graph": "D0492",
+    "key": "97caed2736b03a7c043d5ca6c2eba7ed|gg-two_loop_born-1",
+    "chart": "exp|mu2=1",
+    "part": "long",
+    "previous_status": "withheld_pending_higher_precision_longitudinal_reexport"
+   },
+   {
+    "graph": "D0492",
+    "key": "97caed2736b03a7c043d5ca6c2eba7ed|gg-two_loop_born-1",
+    "chart": "raw|mu=mt",
+    "part": "total",
+    "previous_status": "withheld_pending_higher_precision_longitudinal_reexport"
+   },
+   {
+    "graph": "D0492",
+    "key": "97caed2736b03a7c043d5ca6c2eba7ed|gg-two_loop_born-1",
+    "chart": "raw|mu=mt",
+    "part": "long",
+    "previous_status": "withheld_pending_higher_precision_longitudinal_reexport"
+   },
+   {
+    "graph": "D0492",
+    "key": "97caed2736b03a7c043d5ca6c2eba7ed|gg-two_loop_born-1",
+    "chart": "exp|mu=mt",
+    "part": "total",
+    "previous_status": "withheld_pending_higher_precision_longitudinal_reexport"
+   },
+   {
+    "graph": "D0492",
+    "key": "97caed2736b03a7c043d5ca6c2eba7ed|gg-two_loop_born-1",
+    "chart": "exp|mu=mt",
+    "part": "long",
+    "previous_status": "withheld_pending_higher_precision_longitudinal_reexport"
+   },
+   {
+    "graph": "D0372",
+    "key": "291e7477f963e5a8ad4537dacd326871|gg-two_loop_born-0",
+    "chart": "raw|mu2=1",
+    "part": "total",
+    "previous_status": "withheld_pending_higher_precision_longitudinal_reexport"
+   },
+   {
+    "graph": "D0372",
+    "key": "291e7477f963e5a8ad4537dacd326871|gg-two_loop_born-0",
+    "chart": "raw|mu2=1",
+    "part": "long",
+    "previous_status": "withheld_pending_higher_precision_longitudinal_reexport"
+   },
+   {
+    "graph": "D0372",
+    "key": "291e7477f963e5a8ad4537dacd326871|gg-two_loop_born-0",
+    "chart": "exp|mu2=1",
+    "part": "total",
+    "previous_status": "withheld_pending_higher_precision_longitudinal_reexport"
+   },
+   {
+    "graph": "D0372",
+    "key": "291e7477f963e5a8ad4537dacd326871|gg-two_loop_born-0",
+    "chart": "exp|mu2=1",
+    "part": "long",
+    "previous_status": "withheld_pending_higher_precision_longitudinal_reexport"
+   },
+   {
+    "graph": "D0372",
+    "key": "291e7477f963e5a8ad4537dacd326871|gg-two_loop_born-0",
+    "chart": "raw|mu=mt",
+    "part": "total",
+    "previous_status": "withheld_pending_higher_precision_longitudinal_reexport"
+   },
+   {
+    "graph": "D0372",
+    "key": "291e7477f963e5a8ad4537dacd326871|gg-two_loop_born-0",
+    "chart": "raw|mu=mt",
+    "part": "long",
+    "previous_status": "withheld_pending_higher_precision_longitudinal_reexport"
+   },
+   {
+    "graph": "D0372",
+    "key": "291e7477f963e5a8ad4537dacd326871|gg-two_loop_born-0",
+    "chart": "exp|mu=mt",
+    "part": "total",
+    "previous_status": "withheld_pending_higher_precision_longitudinal_reexport"
+   },
+   {
+    "graph": "D0372",
+    "key": "291e7477f963e5a8ad4537dacd326871|gg-two_loop_born-0",
+    "chart": "exp|mu=mt",
+    "part": "long",
+    "previous_status": "withheld_pending_higher_precision_longitudinal_reexport"
+   },
+   {
+    "graph": "D0863",
+    "key": "92c671c53082b740fcd304a65547730d|gg-two_loop_born-0",
+    "chart": "raw|mu2=1",
+    "part": "total",
+    "previous_status": "withheld_pending_higher_precision_longitudinal_reexport"
+   },
+   {
+    "graph": "D0863",
+    "key": "92c671c53082b740fcd304a65547730d|gg-two_loop_born-0",
+    "chart": "raw|mu2=1",
+    "part": "long",
+    "previous_status": "withheld_pending_higher_precision_longitudinal_reexport"
+   },
+   {
+    "graph": "D0863",
+    "key": "92c671c53082b740fcd304a65547730d|gg-two_loop_born-0",
+    "chart": "exp|mu2=1",
+    "part": "total",
+    "previous_status": "withheld_pending_higher_precision_longitudinal_reexport"
+   },
+   {
+    "graph": "D0863",
+    "key": "92c671c53082b740fcd304a65547730d|gg-two_loop_born-0",
+    "chart": "exp|mu2=1",
+    "part": "long",
+    "previous_status": "withheld_pending_higher_precision_longitudinal_reexport"
+   },
+   {
+    "graph": "D0863",
+    "key": "92c671c53082b740fcd304a65547730d|gg-two_loop_born-0",
+    "chart": "raw|mu=mt",
+    "part": "total",
+    "previous_status": "withheld_pending_higher_precision_longitudinal_reexport"
+   },
+   {
+    "graph": "D0863",
+    "key": "92c671c53082b740fcd304a65547730d|gg-two_loop_born-0",
+    "chart": "raw|mu=mt",
+    "part": "long",
+    "previous_status": "withheld_pending_higher_precision_longitudinal_reexport"
+   },
+   {
+    "graph": "D0863",
+    "key": "92c671c53082b740fcd304a65547730d|gg-two_loop_born-0",
+    "chart": "exp|mu=mt",
+    "part": "total",
+    "previous_status": "withheld_pending_higher_precision_longitudinal_reexport"
+   },
+   {
+    "graph": "D0863",
+    "key": "92c671c53082b740fcd304a65547730d|gg-two_loop_born-0",
+    "chart": "exp|mu=mt",
+    "part": "long",
+    "previous_status": "withheld_pending_higher_precision_longitudinal_reexport"
+   }
+  ],
+  "remaining_withheld": 0,
+  "previous_package": "gg-threepoint26-wp5-next7-precision-upgrade"
+ },
+ "D0166_authors1tev_trace_replacement": {
+  "graphs": [
+   "D0166",
+   "D0270",
+   "D0560"
+  ],
+  "event": "authors1tev",
+  "numerator": "independent 256-bit trace bank",
+  "reason": "G1(a) native 224-bit export of D0166 authors1tev long_direct: UNMET (1 of 52 pieces; replaced, not withheld)"
+ },
+ "supersession": {
+  "events": [
+   "archived500",
+   "authors1tev"
+  ],
+  "average_versions": false,
+  "packages": {
+   "gg-topside6-wp5-top6-precision-upgrade": {
+    "superseded_keys": [
+     "14f2ed9500b35dbdd8877177afa9f5ca|gg-two_loop_born-1",
+     "27701b923d8c374eed939f2666ed4917|gg-two_loop_born-1",
+     "36f06b0857d176e41e49982aad9322b5|gg-two_loop_born-0",
+     "3dd43c84bfae160b1aa83cc8b73feb74|gg-two_loop_born-0",
+     "59001093329d6cd19b4082fe5db3f766|gg-two_loop_born-0",
+     "5c012e92824408943567052b5df8450d|gg-two_loop_born-1",
+     "63b409e9c0dab714c2e3200624757f41|gg-two_loop_born-0",
+     "7784963c3ac08410c74a2f4ad6696401|gg-two_loop_born-0",
+     "7daf00e768b97eed93da84258ab6a57e|gg-two_loop_born-0",
+     "8bb950a1ee950dde5ad4e5f1ffd5082f|gg-two_loop_born-0",
+     "8dd5b804c8cb9768e8c85a818dd28531|gg-two_loop_born-0",
+     "931126b1ac3805a246df749528f4dc3b|gg-two_loop_born-0",
+     "b170de53b67b792cd591dd8d19618c55|gg-two_loop_born-0",
+     "ba1c82716875b57b61d3dc2b47018df0|gg-two_loop_born-1",
+     "c1ad002f1bc4368ccd10a33885d9936d|gg-two_loop_born-1",
+     "c95fdb865a5ae50c861b1609a1be4461|gg-two_loop_born-0",
+     "ca598f69ec757f4b3fbfa3ad29645268|gg-two_loop_born-0",
+     "e69139045c8a9698d1f8a1a408e462b9|gg-two_loop_born-1"
+    ],
+    "superseded_graphs": 18,
+    "unchanged_graphs": 12,
+    "superseded_subset": "the 18 WP5 box graphs (6 box hosts x 3 bubbles)"
+   },
+   "gg-threepoint26-wp5-next7-precision-upgrade": {
+    "superseded_keys": [
+     "06102cc44451e151d078a628278fd44e|gg-two_loop_born-0",
+     "1c65ecb2cb246cdd608fe8d51b46ef0e|gg-two_loop_born-0",
+     "291e7477f963e5a8ad4537dacd326871|gg-two_loop_born-0",
+     "2f558d968a164bd3756dd218700ae668|gg-two_loop_born-1",
+     "30d0ad5cf303c1ef18297703d1af4a24|gg-two_loop_born-0",
+     "312785467c6b98db5fbd7de294544214|gg-two_loop_born-0",
+     "33fefae8bf57b8978da6ecbd0f1507e0|gg-two_loop_born-0",
+     "34c9d1c62e8a38c13ef99e1834b0bb4e|gg-two_loop_born-0",
+     "40bf46a12db68fbb1f92c44009ef11d0|gg-two_loop_born-1",
+     "5b6fe7d3f7737961fcf5cddc36b8beaa|gg-two_loop_born-1",
+     "6e56be5bf861a3672b220246ffd09d6c|gg-two_loop_born-0",
+     "92c671c53082b740fcd304a65547730d|gg-two_loop_born-0",
+     "97caed2736b03a7c043d5ca6c2eba7ed|gg-two_loop_born-1",
+     "ac22480316915f33142d571a2e84eab8|gg-two_loop_born-0",
+     "bdbf8972446b7a2b3d0d7e9a8cc75b28|gg-two_loop_born-1",
+     "d2ae05045e8edc833aded7a6db9d915c|gg-two_loop_born-0",
+     "d623400919fa96f1b270dd95f31cbb12|gg-two_loop_born-1",
+     "e4095d531a9803611b694e375fd0875a|gg-two_loop_born-1",
+     "e7056cb68f086a4d5d9a65c4faba1cae|gg-two_loop_born-0",
+     "ee78544ecc18bce3be0850c6679463cc|gg-two_loop_born-0",
+     "f684863522ebeae5d09d61a900885892|gg-two_loop_born-0"
+    ],
+    "superseded_graphs": 21,
+    "unchanged_graphs": 26,
+    "superseded_subset": "the 21 WP5 box graphs (7 box hosts x 3 bubbles)"
+   }
+  },
+  "cause": "The old fixed 6912e854 binary64 numerator inputs understated the uncertainty after cancellation, especially in longitudinal terms. Physical pulls against the old allowances reach 6.533e+09 (2724 of 2736 physical entries above 1).",
+  "replay_interpretation_verbatim": "The six replays reproduce the earlier physical values within 1.79e-9 old allowances. Replacing the numerator explains the shift. The 1.0651e-6 chart-scale maximum applies to the replay subset. Across the full audit the maximum is 8.5116e-6. Pulls divide by old empirical allowances and have no Gaussian interpretation."
+ },
+ "wp5_6912e854_coverage": {
+  "box_hosts": 28,
+  "graphs": 84,
+  "remaining_on_6912e854": 0,
+  "packages": {
+   "gg-wp5-final15-amflow-upgrade": {
+    "hosts": 15,
+    "graphs": 45,
+    "supersedes": "gg-wp5-8hosts-precision-upgrade (archived500)"
+   },
+   "gg-wp5-top6-next7-13hosts-remediation": {
+    "hosts": 13,
+    "graphs": 39,
+    "supersedes": "the WP5 box subsets of gg-topside6-wp5-top6-precision-upgrade and gg-threepoint26-wp5-next7-precision-upgrade"
+   }
+  },
+  "statement": "With gg-wp5-final15-amflow-upgrade (179b5d90) and this release, all 28 WP5 box hosts (84 graphs) are published from numerators free of the 6912e854 binary64 rounding. This covers the WP5 box hosts only; no blanket clearance of other binary64 sources is implied."
+ },
+ "impact_441_headline": {
+  "exp|mu2=1": {
+   "eps-2_catani_abs_residual_before": 0.00023770439545318397,
+   "eps-2_catani_abs_residual": 1.1770761078325534e-05,
+   "eps-2_shrink_central": 20.194479683296652,
+   "eps-2_shrink_independent_flow": 20.151871777889795,
+   "eps-2_independent_flow_abs_residual": 1.179564846745344e-05,
+   "eps-2_u_lin_fixed_input": 6.09246597422156e-05,
+   "eps-2_u_quad_fixed_input": 1.148311922336863e-05,
+   "eps-2_u_lin_review_release": 6.0967073110044515e-05,
+   "eps-1_u_lin_fixed_input": 0.09258008451281018,
+   "eps-1_u_lin_review_release": 0.09258059523593085,
+   "eps-1_inferred_missing_pair_plus_D0937_D0939": 1.1862561590685102e-07,
+   "eps-1_signed_residual_minus_D0937_D0939": -1.1862561590685102e-07,
+   "eps0_u_lin_fixed_input": 1.6181591019569237,
+   "eps0_u_lin_review_release": 1.618163217614926,
+   "units": "multiples of gate_B except the shrink factors (ratios) and the pair and residual (GeV^-2)"
+  },
+  "exp|mu=mt": {
+   "eps-2_catani_abs_residual_before": 2.8143223636187617e-05,
+   "eps-2_catani_abs_residual": 3.429126646516858e-06,
+   "eps-2_shrink_central": 8.207111179394365,
+   "eps-2_shrink_independent_flow": 8.202638786304698,
+   "eps-2_independent_flow_abs_residual": 3.430996337809748e-06,
+   "eps-2_u_lin_fixed_input": 1.1830202534367842e-06,
+   "eps-2_u_quad_fixed_input": 2.025975790139193e-07,
+   "eps-2_u_lin_review_release": 1.1945350285650821e-06,
+   "eps-1_u_lin_fixed_input": 0.09251279544625375,
+   "eps-1_u_lin_review_release": 0.09251283861820299,
+   "eps-1_inferred_missing_pair_plus_D0937_D0939": 1.1862561588924118e-07,
+   "eps-1_signed_residual_minus_D0937_D0939": -1.1862561588924118e-07,
+   "eps0_u_lin_fixed_input": 3.5254673151800326,
+   "eps0_u_lin_review_release": 3.525467430071496,
+   "units": "multiples of gate_B except the shrink factors (ratios) and the pair and residual (GeV^-2)"
+  }
+ },
+ "impact_441_note": "Partial sums starting from public 179b5d90 (gg-wp5-final15-amflow-upgrade impact_441 after-state). The 13 top6/next7 cell-1 hosts are replaced once each; D0937 and D0939 are never imputed. Reproduces the independent review impact field by field (88/88 string-identical). shrink uses producer central values; the independent-flow shrink uses the review values.",
+ "review_failed_or_unmet_first_verbatim": [
+  "The producer bound needs outward rounding. At 45 of 120 longitudinal residues the decimal central magnitude marginally exceeds the printed bound (peak ratio 1.0000000000000002). At 36 the alternative trace magnitude exceeds that same radius about zero (maximum 1.6203). These are distinct from shifts about the central value.",
+  "Six full independent shifts exceed the printed allowances by at most 2.17e-11 fractionally, all at order -3, longitudinal, authors1tev, both mu2=1 charts of D0492, D0372 and D0863. Use release_u_abs for every entry. No remaining withholding with this change.",
+  "The preregistered producer 1e-20 test fails on 120 structural residues. Exact mass-shell reconstruction resolves the classification numerically. This is empirical evidence, not a symbolic proof.",
+  "Only 51 native exports exist. D0166 authors1tev uses a trace replacement. Binary64 diagnostics are unreliable under cancellation. An additional D0462 authors1tev metric binary64 sample reached 2.45e-12. Use high precision coefficients.",
+  "The independent residual ratios differ slightly from the producer central ratios. The producer envelope sum starts from the previous fixed linear sum. Preserve the previous review allowances as well when quoting cumulative review uncertainty."
+ ],
+ "producer_disclosures": [
+  "G3 explicit eps^-3 classification rule (preregistered 1e-20 threshold): UNMET for 120 entries (diagnosed, not physical)",
+  "G1(a) native 224-bit export of D0166 authors1tev long_direct: UNMET (1 of 52 pieces; replaced, not withheld)",
+  "G3 fixed-input uncertainty vs independent trace: DISCLOSED (envelope applied, original claim not made)",
+  "G4 pull audit vs current public top6 / next7 (physical eps^-2..eps^0): FAILED (reported, not masked)",
+  "G4 eps^-3 historical pulls: REPORTED",
+  "G1(c) round trip with the binary64-rounded check input: UNMET by the check tool, PASS on the production input",
+  "Post-preregistration changes: DISCLOSED",
+  "Systemic scope: OPEN"
+ ],
+ "review_controls_rejected": 5
+}
