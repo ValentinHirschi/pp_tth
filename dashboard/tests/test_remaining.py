@@ -761,7 +761,7 @@ class LiveRedSchema(unittest.TestCase):
         self.assertGreaterEqual(len(ms["items"]), 6)
         self.assertLessEqual(len(ms["items"]), 12)
         self.assertEqual({item["status"] for item in ms["items"]}, {"public", "certified", "active"})
-        self.assertEqual(sum(1 for item in ms["items"] if item["status"] in ("active", "review")), 1)
+        self.assertEqual(sum(1 for item in ms["items"] if item["status"] in ("active", "review")), 4)
 
     def test_committed_livered_headline_is_certified_track_1pd(self):
         out = generate.build_livered(self.raw, self.drawings)
@@ -825,19 +825,20 @@ class LiveRedSchema(unittest.TestCase):
             generate.build_livered(bad, self.drawings)
 
 
-class DashboardV53(unittest.TestCase):
-    """Dashboard v53: recount of bdcc0db0 (D0937 = D0939 partial -> complete: gg n_l^1 443 / 443, all n_l^1 530 / 530,
-    2,324 / 4,482 = 51.9%) at science revision ebfed050 (flagship gg n_l^1 443-graph finite remainder), the critical-path
-    n_l^1 row complete, the post-n_l^1 pilot calibration, and LiveRed Track 1P-d kept."""
+class DashboardV54(unittest.TestCase):
+    """Dashboard v54: recount of 1d93372a (+25 M0d83a1568c n_l^0 graphs, gg 17 and q q-bar 8, not started -> complete:
+    2,349 / 4,482 = 52.4%), the compiled GF(p) modular IBP engine and the second zero-eight-line q q-bar family
+    M8fe7e9b8b1 on the critical path and timeline (internal R&D, not counted), four active n_l^0 lanes, and every
+    certified headline (n_l^1 530 / 530, flagship H^(2,gg,n_l^1), LiveRed Track 1P-d) unchanged."""
 
-    REVISION = "ebfed0500028f42483dae9ad7231e69522d76a8f"
-    RELEASE = "bdcc0db053ada5532ddfd99e667ec2aeeace93b6"
-    PREVIOUS_COUNT = "818e64585f0e8fd0d21a44348e886d6600144aac"
-    PRECISION = "83494de01b59466a011052199c40a21ab39ed4ac"
-    PKG = "benchmarks/md5b063bf99-d0937-d0939"
+    REVISION = "1d93372a592cf61c06cc110e2a746315df993dc0"
+    PREVIOUS = "ebfed0500028f42483dae9ad7231e69522d76a8f"
+    D0937 = "bdcc0db053ada5532ddfd99e667ec2aeeace93b6"
+    PKG = "benchmarks/m0d83a1568c-batchA-25graphs"
     FLAGSHIP = "benchmarks/gg-nl1-443-finite-remainder"
-    CELLS = {"gg-two_loop_born-1": [443, 0, 0, 0], "gg-two_loop_born-0": [1454, 1, 0, 1858],
-             "qqbar-two_loop_born-1": [87, 0, 0, 0], "qqbar-two_loop_born-0": [340, 0, 0, 299]}
+    CELLS = {"gg-two_loop_born-1": [443, 0, 0, 0], "gg-two_loop_born-0": [1471, 1, 0, 1841],
+             "qqbar-two_loop_born-1": [87, 0, 0, 0], "qqbar-two_loop_born-0": [348, 0, 0, 291]}
+    COMMIT = "https://github.com/ValentinHirschi/pp_tth/commit/"
 
     def setUp(self):
         ROOT = HERE.parents[0]
@@ -849,156 +850,159 @@ class DashboardV53(unittest.TestCase):
         self.items = {item["id"]: item for item in self.livered["recent_milestones"]["items"]}
         self.pillars = {p["id"]: p for p in self.livered["programme_progress"]["pillars"]}
         self.cards = {c["id"]: c for c in self.livered["closing_path"]["cards"]}
+        self.moves = json.loads((HERE.parents[1] / self.PKG / "catalogue_entries.json").read_bytes())["dashboard_moves"]
 
-    def test_science_revision_ebfed050(self):
+    def test_science_revision_1d93372a(self):
         catalogue = json.loads((self.root / "catalogue.json").read_bytes())
         self.assertEqual(catalogue["revision"], self.REVISION)
         self.assertEqual(self.data["snapshot"]["revision"], self.REVISION)
         self.assertEqual(json.loads((self.root / "family-pipeline.json").read_bytes())["revision"], self.REVISION)
         self.assertEqual(json.loads((self.root / "drawings.json").read_bytes())["revision"], self.REVISION)
         self.assertEqual(self.families["as_of"]["origin_main"], self.REVISION)
-        self.assertEqual(self.pillars["public-graphs"]["status_label"], "Public · ebfed050")
+        self.assertEqual(self.pillars["public-graphs"]["status_label"], "Public · 1d93372a")
         sources = {s.get("path"): s.get("revision") for s in catalogue["sources"]}
+        for name in ("README.md", "results.json", "identity.json", "verification_summary.json", "verify.py", "manifest.json"):
+            self.assertEqual(sources[f"{self.PKG}/{name}"], self.REVISION)
+            self.assertTrue((HERE.parents[1] / self.PKG / name).is_file())
         for name in ("README.md", "results.json", "verify.py", "MANIFEST.sha256"):
-            self.assertEqual(sources[f"{self.PKG}/{name}"], self.RELEASE)
-            self.assertEqual(sources[f"{self.FLAGSHIP}/{name}"], self.REVISION)
-            self.assertTrue((HERE.parents[1] / self.PKG / name).is_file() and (HERE.parents[1] / self.FLAGSHIP / name).is_file())
-        for stem in ("md5b063bf99-d0943-d0945", "md5b063bf99-d0949-d0951"):
-            for name in ("README.md", "results.json", "verify.py"):
-                self.assertEqual(sources[f"benchmarks/{stem}/{name}"], self.RELEASE)
-        view = json.loads((self.root / "remaining" / "gg-two_loop_born-1.json").read_bytes())
-        self.assertEqual(view["as_of"]["origin_main"], self.REVISION)
+            self.assertEqual(sources[f"{self.FLAGSHIP}/{name}"], self.PREVIOUS)
+        for cell in ("gg-two_loop_born-0", "qqbar-two_loop_born-0"):
+            view = json.loads((self.root / "remaining" / f"{cell}.json").read_bytes())
+            self.assertEqual(view["as_of"]["origin_main"], self.REVISION)
         milestones = {m["id"]: m for m in catalogue["milestones"]}
-        self.assertEqual(milestones["gg-two_loop_born-1"]["status"], "partial")
-        self.assertIn("all 443 graphs of the cell are complete", milestones["gg-two_loop_born-1"]["summary"])
+        for mid in ("gg-two_loop_born-0", "qqbar-two_loop_born-0"):
+            self.assertEqual(milestones[mid]["status"], "partial")
+            self.assertIn("m0d83a1568c-batchA-25graphs-readme", milestones[mid]["source_ids"])
+            self.assertIn("M0d83a1568c", milestones[mid]["summary"])
         self.assertEqual(milestones["gg-double_virtual-1"]["status"], "open")
-        self.assertIn("gg-nl1-443-finite-remainder-readme", milestones["gg-double_virtual-1"]["source_ids"])
 
-    def test_count_2324_and_nl1_530(self):
+    def test_count_2349_and_nl1_530(self):
         cells = {c["cell"]: [c["tally"][k] for k in ("complete", "partial", "in_progress", "not_started")]
                  for c in self.data["remaining"]["cells"]}
         self.assertEqual(cells, self.CELLS)
         complete = sum(v[0] for v in cells.values())
         total = sum(c["total"]["count"] for c in self.data["remaining"]["cells"])
-        self.assertEqual((complete, total, total - complete), (2324, 4482, 2158))
-        self.assertEqual(f"{complete / total:.1%}", "51.9%")
+        self.assertEqual((complete, total, total - complete), (2349, 4482, 2133))
+        self.assertEqual(f"{complete / total:.1%}", "52.4%")
         self.assertEqual((cells["gg-two_loop_born-1"][0] + cells["qqbar-two_loop_born-1"][0],
                           sum(cells["gg-two_loop_born-1"]) + sum(cells["qqbar-two_loop_born-1"])), (530, 530))
-        self.assertEqual((cells["gg-two_loop_born-0"][0], sum(cells["gg-two_loop_born-0"])), (1454, 3313))
-        self.assertEqual((cells["qqbar-two_loop_born-0"][0], sum(cells["qqbar-two_loop_born-0"])), (340, 639))
-        self.assertEqual(self.families["totals"]["graphs"]["open_now"], 2158)
-        mx = next(f for f in self.families["maximal_families"] if f["id"] == "Md5b063bf99")
-        self.assertEqual(mx["by_cell"]["gg-two_loop_born-1"]["progress"], {"complete": 12, "partial": 0, "in_progress": 0, "not_started": 0})
-        self.assertEqual(mx["progress"], {"complete": 20, "partial": 1, "in_progress": 0, "not_started": 10})
-        self.assertEqual(mx["status"], "partial")
+        self.assertEqual((cells["gg-two_loop_born-0"][0], sum(cells["gg-two_loop_born-0"])), (1471, 3313))
+        self.assertEqual((cells["qqbar-two_loop_born-0"][0], sum(cells["qqbar-two_loop_born-0"])), (348, 639))
+        self.assertEqual(self.families["totals"]["graphs"]["open_now"], 2133)
         g = self.pillars["public-graphs"]
         self.assertEqual((g["metric"], g["percent_text"], g["progress_pct"], g["bar_value"]),
-                         ("2,324 / 4,482", "51.9%", 51.9, "2,324 / 4,482"))
+                         ("2,349 / 4,482", "52.4%", 52.4, "2,349 / 4,482"))
         self.assertIn("530 / 530 (100.0%) COMPLETE", g["delta"])
-        self.assertIn("443 / 443", g["details"][0])
-        self.assertIn("2,158 open nₗ⁰", g["details"][3])
+        self.assertIn("1,454 → 1,471", g["delta"])
+        self.assertIn("340 → 348", g["delta"])
+        self.assertIn("150 → 125", g["details"][0])
+        self.assertIn("443 / 443", g["details"][1])
+        self.assertIn("2,133 open nₗ⁰", g["details"][3])
+        self.assertEqual(g["external_links"][0]["url"], self.COMMIT + self.REVISION)
         history = [json.loads(line) for line in (self.root / "remaining" / "history.jsonl").read_text().splitlines()]
-        self.assertEqual((history[-1]["origin_main"], history[-1]["cell"], history[-1]["complete"], history[-1]["partial"]),
-                         (self.REVISION, "gg-two_loop_born-1", 443, 0))
-        self.assertEqual((history[-2]["origin_main"], history[-2]["cell"]), (self.PREVIOUS_COUNT, "qqbar-two_loop_born-0"))
+        self.assertEqual([(h["origin_main"], h["cell"], h["complete"], h["not_started"]) for h in history[-2:]],
+                         [(self.REVISION, "gg-two_loop_born-0", 1471, 1841), (self.REVISION, "qqbar-two_loop_born-0", 348, 291)])
+        self.assertEqual((history[-3]["origin_main"], history[-3]["cell"]), (self.PREVIOUS, "gg-two_loop_born-1"))
 
     def test_recount_by_stable_id(self):
+        moves = self.moves
+        self.assertEqual((moves["integral_family"], moves["new_graph_count"]), ("M0d83a1568c", 25))
+        self.assertEqual((moves["public_two_loop"]["complete_before"], moves["public_two_loop"]["complete_after"]), (2324, 2349))
+        keys = {(g["cell"], g["stable_id"]): g["display_name"] for g in moves["graphs"]}
+        self.assertEqual(len(keys), 25)
         rel = json.loads((HERE.parents[1] / self.PKG / "results.json").read_bytes())
-        keys = {(g["cell"], g["stable_id"]) for g in rel["graphs"]}
-        self.assertEqual(len(keys), 2)
-        rows = [json.loads(line) for line in (self.root / "remaining" / "gg-two_loop_born-1-items.jsonl").read_text().splitlines()]
-        moved = [r for r in rows if ("gg-two_loop_born-1", r["graph_id"]) in keys]
-        self.assertEqual(sorted(r["name"] for r in moved), ["D0937", "D0939"])
-        self.assertTrue(all(r["status"] == "complete" and "waits_on" not in r for r in moved))
-        self.assertTrue(all(r["status"] == "complete" for r in rows))
-        view = json.loads((self.root / "remaining" / "gg-two_loop_born-1.json").read_bytes())
-        fam = next(f for f in view["families"] if f["id"] == "light-box-both-beams-top-line")
-        self.assertEqual((fam["status"], fam["progress"]["complete"], fam["in_flight"]), ("complete", 18, []))
-        self.assertEqual([(p["commit"], p["path"]) for p in fam["public"][-2:]],
-                         [(self.RELEASE, f"{self.PKG}/README.md"), (self.REVISION, f"{self.FLAGSHIP}/README.md")])
-        self.assertEqual(view["consistency"]["status_totals"], {"complete": 443, "partial": 0, "in_progress": 0, "not_started": 0})
+        self.assertIn("graphs", rel)
+        for cell, expected in (("gg-two_loop_born-0", 17), ("qqbar-two_loop_born-0", 8)):
+            rows = [json.loads(line) for line in (self.root / "remaining" / f"{cell}-items.jsonl").read_text().splitlines()]
+            moved = [r for r in rows if (cell, r["graph_id"]) in keys]
+            self.assertEqual(len(moved), expected)
+            self.assertEqual(moves["cells"][cell]["new"], expected)
+            self.assertTrue(all(r["status"] == "complete" and r["integral_family"] == "M0d83a1568c" and "waits_on" not in r
+                                and r["name"] == keys[(cell, r["graph_id"])] for r in moved))
+            view = json.loads((self.root / "remaining" / f"{cell}.json").read_bytes())
+            touched = [f for f in view["families"] if f.get("public") and f["public"][-1]["commit"] == self.REVISION]
+            self.assertEqual(sum(1 for r in moved), expected)
+            self.assertTrue(touched and all(f["public"][-1]["path"] == f"{self.PKG}/README.md" for f in touched))
+            self.assertEqual(view["consistency"]["status_totals"]["complete"], moves["cells"][cell]["complete_after"])
+        mx = next(f for f in self.families["maximal_families"] if f["id"] == "M0d83a1568c")
+        self.assertEqual(mx["progress"], {"complete": 39, "partial": 0, "in_progress": 0, "not_started": 125})
+        self.assertEqual((mx["by_cell"]["gg-two_loop_born-0"]["progress"]["not_started"],
+                          mx["by_cell"]["qqbar-two_loop_born-0"]["progress"]["not_started"]), (95, 30))
+        self.assertEqual((mx["completed"][-1]["commit"], mx["completed"][-1]["path"]), (self.REVISION, f"{self.PKG}/README.md"))
 
-    def test_nl1_complete_and_flagship(self):
-        d = self.pillars["d0937-closure"]
-        self.assertEqual((d["status"], d["status_label"], d["metric"], d["percent_text"], d["progress_pct"]),
-                         ("public", "COMPLETE · bdcc0db0", "443 / 443", "100.0%", 100.0))
-        for value in ("COMPLETE", "530 / 530 (100.0%)", "Claude Opus 5.5, GPT 6.3 Astra, Gemini 4 Neon", "1/m_t → 1/m_t²",
-                      "blind Catani closure"):
-            self.assertIn(value, d["delta"])
-        self.assertIn("binary64(173.3)", d["details"][1])
-        p = self.pillars["gg-nl1-precision"]
-        self.assertEqual((p["status_label"], p["metric"], p["percent_text"]), ("Public · ebfed050", "< 0.50× gate_B", "16 / 16 poles pass"))
-        self.assertEqual([link["url"] for link in p["external_links"]][:2],
-                         ["https://github.com/ValentinHirschi/pp_tth/commit/" + self.REVISION,
-                          "https://github.com/ValentinHirschi/pp_tth/commit/" + self.RELEASE])
-        text = json.dumps(p, ensure_ascii=False) + json.dumps(self.cards["gg-nl1-443-flagship"], ensure_ascii=False)
-        for value in ("−1.0254736313103583e-4", "−9.5591893715227302e-6", "−1.0570881547103221e-4", "−8.9868186469425883e-6",
-                      "0.42770× / 0.427604×", "0.48162× / 0.42988×", "109.20×", "1.422e-4×", "1.119e-12", "1.135e-12",
-                      "16 / 16", "58-digit", "82 / 82", "4.45e-51", "12 / 12 pentagon", "5.94e-14"):
-            self.assertIn(value, text)
-        card = self.cards["d0937-card"]
-        self.assertEqual(card["badge"], "COMPLETE · public bdcc0db0")
-        labels = [m["label"] for m in card["metrics"]]
-        for label in ("Public at bdcc0db0: D0937 = D0939 COMPLETE", "Certified errata v2 (1/m_t → 1/m_t²)",
-                      "Stage 3: exact reduction 8/8 (independently certified)", "Phase 4C: CERTIFIED-READY (Gemini 4 Neon)",
-                      "Stage 4B: exact Pm(255) = 142"):
-            self.assertIn(label, labels)
-        self.assertEqual(self.livered["closing_path"]["cards"][0]["id"], "gg-nl1-443-flagship")
-        self.assertIn("ALL 530 of 530", self.livered["closing_path"]["subtitle"])
-        stale = json.dumps([self.livered, self.families["pipeline"]["strategy"]], ensure_ascii=False)
-        for old in ("528 / 530", "441 / 443 complete", "pair OPEN", "stay OPEN", "final review", "Why 51.8%", "UNREVIEWED_CANDIDATE"):
-            self.assertNotIn(old, stale)
-        self.assertEqual((self.strategy["d0937-closing-path"]["basis"], self.strategy["gg-nl1-pole-closure"]["basis"]), ("public", "public"))
-        self.assertIn("2,324 of 4,482 (51.9%)", self.strategy["priorities-and-hold"]["text"])
-
-    def test_critical_path_nl1_complete_and_pilot(self):
+    def test_modular_ibp_engine_surfaced(self):
         cp = self.data["livered"]["critical_path"]
-        nl1 = next(c for c in cp["components"] if c["id"] == "double-virtual-nl1")
-        self.assertEqual((nl1["state"], nl1["complete"], nl1["graphs"], nl1["open"], nl1["eta"]), ("complete", 530, 530, 0, "Done"))
-        self.assertTrue(all(c["partial_names"] == [] for c in nl1["cells"]))
-        for value in ("bdcc0db0", "ebfed050", "530 / 530"):
-            self.assertIn(value, nl1["scope"] + nl1["note"])
         text = json.dumps(cp["calibration"], ensure_ascii=False)
-        for value in ("M0d83a1568c", "150 open graphs = 38 q q̄ + 112 gg", "0 eight-line", "3 seven-line", "mask 251", "94 masters",
-                      "65 are new", "Stage 1", "Mca74e01615 304–306", "M4f54f6aaec 185", "1–7%"):
+        for value in ("GF(p)", "modibp_c", "libmodibp.so", "51–78×", "289–356×", "9.85 s", "109 masters", "0.040 s per slice",
+                      "3,478 CPU-h (6.95 CHF)", "10.4 CPU-h", "0.021 CHF", "~1.3 wall-h", "0.00 CHF", "19 five-line", "(231, 183)",
+                      "A(η, ε)", "fresh-prime verified", "108 of 150"):
             self.assertIn(value, text)
+        row = self.items["active-m0d83a1568c-six-line-and-mask-251"]
+        for value in ("5 six-line blocks", "mask 251", "10.4 CPU-h", "51–78×", "289–356×"):
+            self.assertIn(value, row["summary"])
+        self.assertIn("10.4 CPU-h", self.livered["programme_progress"]["subtitle"])
 
-    def test_figures_match_source_milestones(self):
-        source = os.environ.get("PP_TTH_V53_MILESTONES", "-")
-        fr, pilot = (Path(source) / "gg-nl1-443-finite-remainder-release.json", Path(source) / "post-nl1-double-pilot-m0d83-np56.json")
-        if not (fr.is_file() and pilot.is_file()):
-            self.skipTest("set PP_TTH_V53_MILESTONES to the milestone directory to cross-check the v53 figures")
-        f = json.loads(fr.read_bytes())
-        self.assertEqual(f["commit"], self.REVISION)
-        h = f["headline"]["scales"]
-        self.assertTrue(h["exp|mu2=1"]["H2_Catani_upgraded_M1_eps1"].startswith("-1.0254736313103583"))
-        self.assertTrue(h["exp|mu=mt"]["H2_Catani_upgraded_M1_eps1"].startswith("-9.5591893715227302"))
-        b = f["budgets_over_gate_B"]
-        self.assertEqual((f"{float(b['exp|mu2=1']['A_with_binary64_floor']):.5f}", f"{float(b['exp|mu=mt']['A_with_binary64_floor']):.5f}"),
-                         ("0.48162", "0.42988"))
-        self.assertEqual(f"{float(b['exp|mu2=1']['B_legacy']):.2f}", "109.20")
-        p = json.loads(pilot.read_bytes())["headline"]
-        self.assertEqual((p["M0d83a1568c"]["open"], p["M0d83a1568c"]["masters_mod_crossings"], p["M0d83a1568c"]["masters_new"],
-                          p["M0d83a1568c"]["top_8line_masters"], p["M0d83a1568c"]["seven_line_masters"], p["M4f54f6aaec"]["masters_mod_crossings"]),
-                         (150, 94, 65, 0, 3, 185))
+    def test_m8fe7e9b8b1_surfaced_and_counts_match(self):
+        open_ = {"gg": 0, "qq": 0}
+        for cell in ("gg-two_loop_born-0", "qqbar-two_loop_born-0"):
+            for line in (self.root / "remaining" / f"{cell}-items.jsonl").read_text().splitlines():
+                r = json.loads(line)
+                if r.get("integral_family") == "M8fe7e9b8b1" and r["status"] != "complete":
+                    open_[cell[:2]] += 1
+        self.assertEqual((open_["qq"], open_["gg"]), (42, 98))
+        text = json.dumps(self.data["livered"]["critical_path"]["calibration"], ensure_ascii=False)
+        row = self.items["active-m8fe7e9b8b1-lot-a"]["summary"]
+        for value in ("M8fe7e9b8b1", "140 open = 42 q q̄ + 98 gg", "0 eight-line masters", "2 seven-line masters",
+                      "11 known + 99 new", "31", "87 FamId", "68.7 true Laurent digits", "53.7-digit", "33 masters / 42 pairs", "5×"):
+            self.assertIn(value, text + row)
+        self.assertIn("66 graphs", row)
 
-    def test_timeline_twelve_rows_v53(self):
+    def test_active_lanes_and_timeline(self):
         items = self.livered["recent_milestones"]["items"]
         self.assertEqual(len(items), 12)
         self.assertEqual([i["utc"] for i in items], sorted((i["utc"] for i in items), reverse=True))
-        self.assertEqual([i["id"] for i in items if i["status"] == "active"], ["active-m0d83a1568c-stage1"])
+        self.assertEqual([i["id"] for i in items if i["status"] == "active"],
+                         ["active-m0d83a1568c-six-line-and-mask-251", "active-m0d83a1568c-lot-b",
+                          "active-m0d83a1568c-lot-a-crossed", "active-m8fe7e9b8b1-lot-a"])
         self.assertEqual([i["id"] for i in items if i["status"] == "review"], [])
-        for key, rev, values in (("public-bdcc0db0-d0937-d0939-errata-v2", self.RELEASE, ("443 / 443", "530 / 530", "2,322 → 2,324 / 4,482 = 51.9%")),
-                                 ("public-ebfed050-gg-nl1-443-finite-remainder", self.REVISION, ("16 / 16", "0.48162× / 0.42988×", "109.20×"))):
-            row = self.items[key]
-            self.assertEqual((row["status"], row["links"][0]["url"]), ("public", "https://github.com/ValentinHirschi/pp_tth/commit/" + rev))
-            for value in values:
-                self.assertIn(value, row["summary"])
-        for gone in ("active-gg-1loop-m1-eps1-hp", "review-d0937-443-final-certification", "public-symbolica-prs-and-early-upgrades"):
+        self.assertIn("19 graphs", self.items["active-m0d83a1568c-lot-a-crossed"]["summary"])
+        self.assertIn("Five-line".lower(), self.items["active-m0d83a1568c-lot-b"]["summary"].lower())
+        row = self.items["public-1d93372a-m0d83a1568c-25"]
+        self.assertEqual((row["status"], row["links"][0]["url"]), ("public", self.COMMIT + self.REVISION))
+        for value in ("2,324 → 2,349 / 4,482 = 52.4%", "1,454 → 1,471", "340 → 348", "15 / 15"):
+            self.assertIn(value, row["summary"])
+        for gone in ("active-m0d83a1568c-stage1", "certified-d0937-stage4a-l3"):
             self.assertNotIn(gone, self.items)
-        for key in ("public-818e6458-massless-bubble-final12", "public-6574fa2e-one-loop-products-final17", "certified-livered-track1pd"):
+        for key in ("public-ebfed050-gg-nl1-443-finite-remainder", "public-bdcc0db0-d0937-d0939-errata-v2", "certified-livered-track1pd"):
             self.assertIn(key, self.items)
-        self.assertIn("2,324 / 4,482", self.livered["recent_milestones"]["subtitle"])
+        self.assertIn("2,349 / 4,482", self.livered["recent_milestones"]["subtitle"])
+
+    def test_critical_path_notes(self):
+        cp = self.data["livered"]["critical_path"]
+        comps = {c["id"]: c for c in cp["components"]}
+        self.assertIn("M8fe7e9b8b1", comps["double-virtual-qqbar-nl0"]["note"])
+        self.assertIn("95 open gg", comps["double-virtual-gg-nl0"]["note"])
+        self.assertEqual(cp["tiers_title"], "Why 52.4% of graphs is not 52.4% of the remaining compute")
+        self.assertIn("2,349 of 4,482 (52.4%)", self.strategy["priorities-and-hold"]["text"])
+        stale = json.dumps([self.livered["programme_progress"], self.livered["critical_path"]["components"],
+                            self.livered["recent_milestones"]["subtitle"]], ensure_ascii=False)
+        for old in ("2,324 / 4,482 = 51.9% at", "2,158 open", "Why 51.9%", "Stage 1 active"):
+            self.assertNotIn(old, stale)
+
+    def test_nl1_and_flagship_untouched(self):
+        d = self.pillars["d0937-closure"]
+        self.assertEqual((d["status"], d["status_label"], d["metric"], d["percent_text"], d["progress_pct"]),
+                         ("public", "COMPLETE · bdcc0db0", "443 / 443", "100.0%", 100.0))
+        p = self.pillars["gg-nl1-precision"]
+        self.assertEqual((p["status_label"], p["metric"], p["percent_text"]), ("Public · ebfed050", "< 0.50× gate_B", "16 / 16 poles pass"))
+        self.assertEqual([link["url"] for link in p["external_links"]][:2], [self.COMMIT + self.PREVIOUS, self.COMMIT + self.D0937])
+        text = json.dumps(p, ensure_ascii=False) + json.dumps(self.cards["gg-nl1-443-flagship"], ensure_ascii=False)
+        for value in ("−1.0254736313103583e-4", "−9.5591893715227302e-6", "−1.0570881547103221e-4", "−8.9868186469425883e-6",
+                      "0.42770× / 0.427604×", "0.48162× / 0.42988×", "109.20×", "1.422e-4×", "1.119e-12", "1.135e-12"):
+            self.assertIn(value, text)
+        nl1 = next(c for c in self.data["livered"]["critical_path"]["components"] if c["id"] == "double-virtual-nl1")
+        self.assertEqual((nl1["state"], nl1["complete"], nl1["graphs"], nl1["open"], nl1["eta"]), ("complete", 530, 530, 0, "Done"))
+        self.assertEqual(self.livered["closing_path"]["cards"][0]["id"], "gg-nl1-443-flagship")
 
     def test_livered_track_1pd_unchanged(self):
         l = self.pillars["livered-symbolica"]
@@ -1015,7 +1019,9 @@ class DashboardV53(unittest.TestCase):
         text = json.dumps([self.livered, self.families["pipeline"]["strategy"], self.data["livered"]["critical_path"]], ensure_ascii=False)
         self.assertIn("LiveRed", json.dumps(self.livered["critical_path"], ensure_ascii=False))
         self.assertNotIn("live" + "Red", text)
-        self.assertIsNone(re.search(r"\b(?:" + "pa" + "rent|" + "nat" + "ive" + r")\b|127[- ]bit|\bH" + r"V\b", text, re.I))
+        self.assertIsNone(re.search(r"\b(?:" + "pa" + "rent|" + "nat" + r"ive)\b|127[- ]bit|\bH" + r"V\b", text, re.I))
+        lanes = json.dumps([i for i in self.livered["recent_milestones"]["items"] if i["status"] == "active"], ensure_ascii=False)
+        self.assertIsNone(re.search(r"\bba" + r"tch\b", lanes, re.I))
 
 
 class CriticalPathV50(unittest.TestCase):
@@ -1030,12 +1036,12 @@ class CriticalPathV50(unittest.TestCase):
 
     def test_count_invariance(self):
         s = self.cp["summary"]
-        self.assertEqual((s["complete"], s["graphs"], s["open"], s["percent"]), (2324, 4482, 2158, 51.9))
+        self.assertEqual((s["complete"], s["graphs"], s["open"], s["percent"]), (2349, 4482, 2133, 52.4))
         cells = [c["tally"]["complete"] for c in self.data["remaining"]["cells"]]
-        self.assertEqual((sum(cells), sum(c["total"]["count"] for c in self.data["remaining"]["cells"])), (2324, 4482))
+        self.assertEqual((sum(cells), sum(c["total"]["count"] for c in self.data["remaining"]["cells"])), (2349, 4482))
         pillar = next(p for p in self.data["livered"]["programme_progress"]["pillars"] if p["id"] == "public-graphs")
-        self.assertEqual((pillar["metric"], pillar["percent_text"]), ("2,324 / 4,482", "51.9%"))
-        self.assertEqual(self.data["snapshot"]["revision"], DashboardV53.REVISION)
+        self.assertEqual((pillar["metric"], pillar["percent_text"]), ("2,349 / 4,482", "52.4%"))
+        self.assertEqual(self.data["snapshot"]["revision"], DashboardV54.REVISION)
 
     def test_six_components(self):
         comps = {c["id"]: c for c in self.cp["components"]}
@@ -1049,10 +1055,10 @@ class CriticalPathV50(unittest.TestCase):
         self.assertEqual(nl1["cells"][1]["partial_names"], [])
         self.assertEqual((nl1["eta"], nl1["cost"]), ("Done", "—"))
         q = comps["double-virtual-qqbar-nl0"]
-        self.assertEqual((q["complete"], q["graphs"], q["open"], q["nonplanar_open"]), (340, 639, 299, 37))
+        self.assertEqual((q["complete"], q["graphs"], q["open"], q["nonplanar_open"]), (348, 639, 291, 37))
         self.assertEqual((q["eta"], q["cost"]), ("~2–4 days", "~150–400 CHF pay-as-you-go"))
         g = comps["double-virtual-gg-nl0"]
-        self.assertEqual((g["complete"], g["graphs"], g["open"]), (1454, 3313, 1859))
+        self.assertEqual((g["complete"], g["graphs"], g["open"]), (1471, 3313, 1842))
         self.assertIn("~2.5–4 weeks", g["eta"])
         self.assertIn("10–14 days", g["eta"])
         self.assertIn("~1,500–3,000 CHF", g["cost"])
@@ -1063,7 +1069,7 @@ class CriticalPathV50(unittest.TestCase):
         s = self.cp["summary"]
         self.assertEqual((s["maximal_families"], s["maximal_closed"], s["maximal_open"]), (99, 3, 96))
         tiers = {t["id"]: (t["families"], t["graphs_open"]) for t in self.cp["tiers"]}
-        self.assertEqual(tiers, {"planar-3-4": (17, 787), "planar-5-6": (44, 1018), "nonplanar-2-3": (4, 63),
+        self.assertEqual(tiers, {"planar-3-4": (17, 762), "planar-5-6": (44, 1018), "nonplanar-2-3": (4, 63),
                                  "nonplanar-4": (7, 64), "nonplanar-5-6": (24, 226)})
         split = {t["id"]: [(b["top_lines"], b["families"]) for b in t["by_top_lines"]] for t in self.cp["tiers"]}
         self.assertEqual(split["planar-3-4"], [(3, 3), (4, 14)])
@@ -1075,10 +1081,10 @@ class CriticalPathV50(unittest.TestCase):
         self.assertEqual((nf["open"], nf["not_started"], nf["partial"], nf["partial_names"]), (0, 0, 0, []))
         self.assertEqual([(b["id"], b["count"], b["complete"], b["open"]) for b in nf["by_group"]],
                          [("one-loop-products", 426, 426, 0), ("massless-bubble-insertions", 548, 548, 0)])
-        self.assertEqual(self.cp["tiers_title"], "Why 51.9% of graphs is not 51.9% of the remaining compute")
+        self.assertEqual(self.cp["tiers_title"], "Why 52.4% of graphs is not 52.4% of the remaining compute")
         self.assertEqual(nf["open"] + sum(t["graphs_open"] for t in self.cp["tiers"]), s["open"])
         self.assertEqual((s["masters_estimate"], s["masters_new_upper"], s["masters_not_in_published_upper"],
-                          s["elliptic_flag_classes"], s["gg_closed_top_loop_open"]), ("about 3,106–3,189", 3228, 2648, 343, 744))
+                          s["elliptic_flag_classes"], s["gg_closed_top_loop_open"]), ("about 3,106–3,189", 3228, 2648, 343, 742))
         self.assertEqual((s["hardest_families"], s["hardest_graphs_open"]), (24, 226))
 
     def test_tiers_follow_a_recount(self):

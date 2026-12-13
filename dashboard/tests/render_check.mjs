@@ -75,7 +75,7 @@ const key = async (code, shift = false) => {
 };
 
 const report = {};
-for (const width of [1440, 1280, 1024, 768, 375, 320]) {
+for (const width of [1920, 1440, 1024, 768, 375, 320]) {
   await page("Emulation.setDeviceMetricsOverride", {width, height: 900, deviceScaleFactor: 1, mobile: width < 500});
   await page("Page.navigate", {url: pageURL});
   check(await waitFor("location.href !== 'about:blank' && document.readyState === 'complete' && !document.getElementById('results').hidden"), `${width}px: page did not render`);
@@ -285,7 +285,7 @@ for (const width of [1440, 1280, 1024, 768, 375, 320]) {
   if (state.programme?.present) {
     check(state.programme.beforeLiveRed, `${width}px: #programme-progress must appear before #livered`);
     check(state.programme.pillars === 4 && state.programme.barsOk, `${width}px: expected 4 pillar cards with valid bars, got ${state.programme.pillars}`);
-    check(state.programme.timelineRows >= 6 && state.programme.activeRows === 1 && state.programme.hasAllStatuses,
+    check(state.programme.timelineRows >= 6 && state.programme.activeRows === 4 && state.programme.hasAllStatuses,
       `${width}px: milestone timeline rows (${state.programme.timelineRows}) or statuses incomplete`);
     check(state.programme.extLinksSafe, `${width}px: external milestone/PR links missing or unsafe rel`);
     const cp = state.programme.critical;
@@ -550,7 +550,12 @@ if (expect !== "none") {
   check(reached, "Tab never reached a family summary");
   if (reached) {
     await key("Enter");
-    await new Promise(resolve => setTimeout(resolve, 400));
+    // Lazily decoded data: images can take longer than a fixed delay on a loaded host; wait (bounded) for them.
+    await waitFor(`(() => { const node = document.getElementById(${JSON.stringify(reached)});
+      const images = Array.from(node.querySelectorAll("img.graph-drawing"));
+      const pending = images.find(image => !(image.complete && image.naturalWidth > 0));
+      if (pending) pending.scrollIntoView({block: "center"});  // new-headless Chromium never loads off-screen lazy images
+      return node.open && images.length > 0 && !pending; })()`, 8000);
     const opened = await evaluate(`(() => { const node = document.getElementById(${JSON.stringify(reached)});
       const images = Array.from(node.querySelectorAll("img.graph-drawing"));
       return {open: node.open, images: images.length, figures: node.querySelectorAll(".graph-figure").length,

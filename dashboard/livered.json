@@ -1,33 +1,39 @@
 {
   "schema": "pp-tth-livered-v1",
-  "updated_utc": "2026-12-13T21:40:00Z",
+  "updated_utc": "2026-12-13T23:20:00Z",
   "basis": "not yet public",
   "title": "LiveRed + RustFlow: per-point reduction & master transport",
   "subtitle": "Live numerical replay of compiled ordered IBP rules coupled to single-vector master transport, contrasted against upfront 5D functional reconstruction (PreRed). All LiveRed metrics below are internal R&D milestones; they set no pipeline state and move no public graph count.",
   "rate_chf_per_core_h": 0.002,
   "programme_progress": {
     "title": "Programme progress across all four active pillars",
-    "subtitle": "Public graph count 2,324 / 4,482 = 51.9% at ebfed050 (+2: D0937 = D0939 at bdcc0db0). ALL 530 / 530 nₗ¹ two-loop graphs are COMPLETE (gg 443 / 443, q q̄ 87 / 87), and the flagship 443-graph finite remainder H⁽²,gg,nₗ¹⁾ is public below 0.50× gate_B at every order and both scales. Every open graph sits inside the 96 open audited maximal 8-propagator families of nₗ⁰.",
+    "subtitle": "Public graph count 2,349 / 4,482 = 52.4% at 1d93372a (+25: the first 25 graphs of the 3-top planar family M0d83a1568c, gg 17 + q q̄ 8, release with label). ALL 530 / 530 nₗ¹ two-loop graphs stay COMPLETE (gg 443 / 443, q q̄ 87 / 87) with the flagship 443-graph finite remainder H⁽²,gg,nₗ¹⁾ public below 0.50× gate_B at every order and both scales. Every one of the 2,133 open graphs sits inside the 96 open audited maximal 8-propagator families of nₗ⁰; the compiled GF(p) modular IBP engine cuts the remaining M0d83a1568c differential-equation reconstruction from 3,478 to 10.4 CPU-h (internal R&D, not counted).",
     "pillars": [
       {
         "id": "public-graphs",
         "kicker": "Public Two-Loop Graphs",
         "status": "public",
-        "status_label": "Public · ebfed050",
-        "metric": "2,324 / 4,482",
-        "percent_text": "51.9%",
-        "progress_pct": 51.9,
+        "status_label": "Public · 1d93372a",
+        "metric": "2,349 / 4,482",
+        "percent_text": "52.4%",
+        "progress_pct": 52.4,
         "bar_label": "Public graphs",
-        "bar_value": "2,324 / 4,482",
-        "delta": "nₗ¹: 530 / 530 (100.0%) COMPLETE · gg 443 / 443 + q q̄ 87 / 87",
+        "bar_value": "2,349 / 4,482",
+        "delta": "+25 at 1d93372a (M0d83a1568c: gg nₗ⁰ 1,454 → 1,471, q q̄ nₗ⁰ 340 → 348) · nₗ¹ 530 / 530 (100.0%) COMPLETE",
         "details": [
+          "+25 at 1d93372a: the first 25 graphs of the 3-top planar family M0d83a1568c released with label (gg nₗ⁰ 17: 1,454 → 1,471 / 3,313; q q̄ nₗ⁰ 8: 340 → 348 / 639; producer Claude Opus 5.5, independent cross-model review GPT 6.3 Astra, PASS-WITH-FINDINGS, 6 standing labels); M0d83a1568c open 150 → 125 (gg 112 → 95, q q̄ 38 → 30); 19 crossed-kinematics graphs of the same release stay open.",
           "ALL nₗ¹ COMPLETE: 530 / 530 (100.0%) — gg nₗ¹ 443 / 443 since bdcc0db0 (D0937 = D0939, partial → complete), q q̄ nₗ¹ 87 / 87; finite remainders public in both channels at 500 GeV (q q̄ 8d06f8e5, gg ebfed050).",
           "+2 at bdcc0db0 (D0937 = D0939, three-model certification chain, with errata v2 of D0943 / D0945 and D0949 / D0951); +0 at ebfed050 (443-graph pole closure and finite remainder). Earlier today: +29 at 6574fa2e + 818e6458 closed one-loop-products (gg 297 / 297, q q̄ 129 / 129) and massless-bubble-insertions (gg 296 / 296, q q̄ 84 / 84) — 0 open graphs remain outside the 96 open audited maximal 8-propagator families.",
-          "+42 at daedaf45 (two-loop-self-energy-insertions 70 / 70); +23 at ef490969 (M292c53ee32 closed at 356 / 356, past 50%); +0 at 30278e50 and 83494de0 (precision upgrades in place, counts unchanged).",
-          "nₗ² complete in both channels; 2,158 open nₗ⁰ graphs (gg 1,859 incl. 1 partial, q q̄ 299) follow family by family."
+          "nₗ² complete in both channels; 2,133 open nₗ⁰ graphs (gg 1,842 incl. 1 partial, q q̄ 291) follow family by family."
         ],
         "link": "#coverage",
-        "link_label": "Coverage & graphs ↓"
+        "link_label": "Coverage & graphs ↓",
+        "external_links": [
+          {
+            "label": "1d93372a",
+            "url": "https://github.com/ValentinHirschi/pp_tth/commit/1d93372a592cf61c06cc110e2a746315df993dc0"
+          }
+        ]
       },
       {
         "id": "d0937-closure",
@@ -128,8 +134,54 @@
   },
   "recent_milestones": {
     "title": "Recent milestones & active workstreams",
-    "subtitle": "Dated trajectory of public releases and precision upgrades, independent certifications, the D0937 = D0939 closure, and the 1 active workstream (not counted in public totals) behind the 2,324 / 4,482 graph count.",
+    "subtitle": "Dated trajectory of public releases and precision upgrades, independent certifications, the D0937 = D0939 closure, and the 4 active nₗ⁰ lanes (not counted in public totals) behind the 2,349 / 4,482 graph count.",
     "items": [
+      {
+        "id": "active-m0d83a1568c-six-line-and-mask-251",
+        "status": "active",
+        "utc": "2026-12-13T23:20:00Z",
+        "stream": "nₗ⁰ M0d83a1568c · modular IBP",
+        "summary": "Active, not counted in public totals: the remaining 5 six-line blocks of M0d83a1568c and the seven-line mask 251 checkpoint, on the new compiled GF(p) modular IBP engine modibp_c (libmodibp.so, Claude Opus 5.5, 0.00 CHF): 51–78× one-core slice speedup and 289–356× eight-core wall throughput against the one-core Python reference; first real seven-line mask 251 probe 9.85 s learn, 109 masters (4 top-sector), 0.040 s per slice. Remaining M0d83a1568c differential-equation reconstruction 3,478 CPU-h (6.95 CHF) → 10.4 CPU-h (0.021 CHF pay-as-you-go, ~1.3 wall-h locally at 0.00 CHF). All 19 five-line and 2 six-line (231, 183) exact A(η, ε) blocks already reconstructed and fresh-prime verified (108 of the 150 graphs open before 1d93372a covered).",
+        "models": "Claude Opus 5.5"
+      },
+      {
+        "id": "active-m0d83a1568c-lot-b",
+        "status": "active",
+        "utc": "2026-12-13T23:20:00Z",
+        "stream": "nₗ⁰ M0d83a1568c · Lot B",
+        "summary": "Active, not counted in public totals: M0d83a1568c Lot B, five-line auxiliary-mass-flow masters and the harvest of the remaining FamId-chart graphs, after the 25 graphs released at 1d93372a.",
+        "models": "Claude Opus 5.5"
+      },
+      {
+        "id": "active-m0d83a1568c-lot-a-crossed",
+        "status": "active",
+        "utc": "2026-12-13T23:20:00Z",
+        "stream": "nₗ⁰ M0d83a1568c · Lot A-crossed",
+        "summary": "Active, not counted in public totals: the 19 graphs of Lot A with at most four lines that need master integrals at crossed kinematics (gg 17, q q̄ 2; FamHeavy, FamBeamHeavy and FamBeam charts), excluded from the 1d93372a release and still open.",
+        "models": "Claude Opus 5.5"
+      },
+      {
+        "id": "active-m8fe7e9b8b1-lot-a",
+        "status": "active",
+        "utc": "2026-12-13T23:20:00Z",
+        "stream": "nₗ⁰ M8fe7e9b8b1 · Lot A",
+        "summary": "Active, not counted in public totals: the second zero-eight-line q q̄ family M8fe7e9b8b1 (the #1 open q q̄ family, 140 open = 42 q q̄ + 98 gg): 0 eight-line masters and only 2 seven-line masters, 110 in total (11 known + 99 new, 31 of the new ones shared with M0d83a1568c). All 87 FamId masters with at most four lines are already solved to 68.7 true Laurent digits (53.7-digit cross-family overlap with M0d83a1568c across 33 masters / 42 pairs; 5× per-row LCM transport speedup). Lot A: 66 graphs with at most four lines across the FamId and crossed charts.",
+        "models": "Claude Opus 5.5"
+      },
+      {
+        "id": "public-1d93372a-m0d83a1568c-25",
+        "status": "public",
+        "utc": "2026-12-13T23:07:02Z",
+        "stream": "nₗ⁰ M0d83a1568c · 25 graphs",
+        "summary": "+25 graphs: the first 25 graphs of the 3-top planar family M0d83a1568c released with label (gg nₗ⁰ 17: 1,454 → 1,471 / 3,313; q q̄ nₗ⁰ 8: 340 → 348 / 639); 2,324 → 2,349 / 4,482 = 52.4%. Archived 500 GeV event, ε⁻⁴…ε⁰ in 4 charts, 6 standing labels; verifier 15 / 15 negative controls detected.",
+        "models": "Claude Opus 5.5 → GPT 6.3 Astra (independent cross-model review, PASS-WITH-FINDINGS)",
+        "links": [
+          {
+            "label": "1d93372a",
+            "url": "https://github.com/ValentinHirschi/pp_tth/commit/1d93372a592cf61c06cc110e2a746315df993dc0"
+          }
+        ]
+      },
       {
         "id": "public-ebfed050-gg-nl1-443-finite-remainder",
         "status": "public",
@@ -143,14 +195,6 @@
             "url": "https://github.com/ValentinHirschi/pp_tth/commit/ebfed0500028f42483dae9ad7231e69522d76a8f"
           }
         ]
-      },
-      {
-        "id": "active-m0d83a1568c-stage1",
-        "status": "active",
-        "utc": "2026-12-13T21:06:19Z",
-        "stream": "nₗ⁰ M0d83a1568c Stage 1",
-        "summary": "Active, not counted in public totals: Stage 1 of the 3-top planar family M0d83a1568c (150 open graphs = 38 q q̄ + 112 gg; numerators of the ≤ 4-line sectors and auxiliary-mass-flow masters). The post-nₗ¹ pilot measured 0 eight-line top masters, only 3 seven-line masters (mask 251) and 94 masters in total (65 new); first empirical non-planar 5–6-top counts Mca74e01615 304–306 and M4f54f6aaec 185 (within 1–7% of families.json).",
-        "models": "Claude Opus 5.5"
       },
       {
         "id": "public-bdcc0db0-d0937-d0939-errata-v2",
@@ -209,50 +253,6 @@
         "stream": "D0937 Masters",
         "summary": "Phase 4C CERTIFIED-READY (Claude Opus 5.5 produced; Gemini 4 Neon independent review, PASS-WITH-FINDINGS), not counted in public totals: conn255.json (A_255(η, ε)) 0 mismatches across 9 fresh-prime/point cases (18,261 nonzero + 124,623 zero entries; 921 / 921 S253 == conn254); sector_255_complete.json (126 / 126 masters) ≥ 52.15 pointwise digits across 4 independent contours (54.66 matched), ≥ 32.53 true Laurent digits globally after the exact 16-mode Cauchy-aliasing bound (top S255 masters 123 / 124 / 125: 33.28 / 33.30 / 33.07 true Laurent digits). The earlier S253 28.00-digit overlap is resolved: 100% caused by r = 1/256 Cauchy aliasing in the earlier S253 run, matching the 2¹⁶ law to 0.003%.",
         "models": "Claude Opus 5.5 → Gemini 4 Neon (PASS-WITH-FINDINGS)"
-      },
-      {
-        "id": "public-daedaf45-gg-nl0-self-energy-42",
-        "status": "public",
-        "utc": "2026-12-13T18:01:50Z",
-        "stream": "gg nₗ⁰ Self-Energy",
-        "summary": "+42 new graphs: the final 42 gg nₗ⁰ two-loop top self-energy insertions released with label at ε⁻³…ε⁰ (2,251 → 2,293 / 4,482 = 51.2%); family two-loop-self-energy-insertions 70 / 70 (100%) closed; ε¹ separate, D5662 withheld at ε¹ only.",
-        "models": "Claude Opus 5.5 → Gemini 4 Neon (PASS-WITH-FINDINGS)",
-        "links": [
-          {
-            "label": "daedaf45",
-            "url": "https://github.com/ValentinHirschi/pp_tth/commit/daedaf455e531539b9faac57096de3740dd95978"
-          }
-        ]
-      },
-      {
-        "id": "certified-d0937-stage3",
-        "status": "certified",
-        "utc": "2026-12-13T17:56:08Z",
-        "stream": "D0937 Reduction",
-        "summary": "Stage 3 exact reduction independently CERTIFIED (PASS-WITH-FINDINGS): 4,775 / 4,775 words, 8 / 8 sectors, 0 open, 122 masters; 0 mismatches across 9,204 fresh-prime cut rows, 12/12 modular + 6/6 rational contractions; finding: 57 masters need the exact 122→126 basis bridge (now active); not counted in public totals.",
-        "models": "GPT 6.3 Astra → Claude Opus 5.5 (independent review)"
-      },
-      {
-        "id": "public-83494de0-bubble-boxes-stage1",
-        "status": "public",
-        "utc": "2026-12-13T17:25:35Z",
-        "stream": "gg nₗ¹ Precision",
-        "summary": "bubble-boxes-stage1 upgrade (14 hosts / 42 graphs, +0 count): ALL 3 orders of the 441-graph gg nₗ¹ sum < 0.43× gate_B at both scales — ε⁻¹ 7.869e-5× / 1.089e-5× (1,177× / 8,495× tighter), ε⁰ 0.4277× / 0.4276× (99.95% = pooled 31-graph stability diagnostic booked once on D0955); 0 / 12,960 allowance shortfalls.",
-        "models": "Claude Opus 5.5 → GPT 6.3 Astra (256-bit review)",
-        "links": [
-          {
-            "label": "83494de0",
-            "url": "https://github.com/ValentinHirschi/pp_tth/commit/83494de01b59466a011052199c40a21ab39ed4ac"
-          }
-        ]
-      },
-      {
-        "id": "certified-d0937-stage4a-l3",
-        "status": "certified",
-        "utc": "2026-12-13T12:51:25Z",
-        "stream": "D0937 Closure",
-        "summary": "Stage 4A 100% CERTIFIED-READY (L3): two-pass independent certification of s254 (74/74, 16/16 samples), s215, s235, s191 and 34/34 255-boundary inputs (aliasing floor ≥ 32.74 dig; mask 63 ≥ 68.17 / 58.03 dig, ζ(5,3) to 22 dig); Stage 4B exact Pm(255) = 142 (42,081 coeffs, 0 / 1,826,100 holdout mismatches); Stage 4C GO at 24.78 CHF.",
-        "models": "GPT 6.3 Astra → Claude Opus 5.5"
       },
       {
         "id": "certified-livered-track1pd",
@@ -1282,7 +1282,7 @@
         "state": "open",
         "eta": "~2–4 days",
         "cost": "~150–400 CHF pay-as-you-go",
-        "note": "Few non-planar graphs; most families are reduced together with their gg counterparts. Next: M0d83a1568c (38 of the open q q̄ graphs), Stage 1 active."
+        "note": "Few non-planar graphs; most families are reduced together with their gg counterparts. M0d83a1568c: 8 graphs public at 1d93372a (30 of the open q q̄ graphs left); next: M8fe7e9b8b1, the #1 open q q̄ family (42 q q̄ + 98 gg open) and the second with no eight-line masters, its Lot A of 66 graphs with at most four lines active."
       },
       {
         "id": "double-virtual-gg-nl0",
@@ -1294,7 +1294,7 @@
         "state": "bottleneck",
         "eta": "~2.5–4 weeks (optimistic 10–14 days)",
         "cost": "~1,500–3,000 CHF (optimistic ~800–1,500 CHF)",
-        "note": "Family by family in the order of attack below (M0d83a1568c Stage 1 active, 112 open gg graphs); the non-planar 5–6-top tier carries the largest uncertainty."
+        "note": "Family by family in the order of attack below (M0d83a1568c: 17 graphs public at 1d93372a, 95 open gg graphs left, with the compiled GF(p) modular IBP engine on its remaining six- and seven-line blocks); the non-planar 5–6-top tier carries the largest uncertainty."
       },
       {
         "id": "uv-ir",
@@ -1306,7 +1306,7 @@
         "note": "Applied automatically once each bare channel sum lands."
       }
     ],
-    "tiers_title": "Why 51.9% of graphs is not 51.9% of the remaining compute",
+    "tiers_title": "Why 52.4% of graphs is not 52.4% of the remaining compute",
     "tiers_subtitle": "Open graphs grouped by the audited 8-propagator maximal integral families they need. Cost grows with the number of massive top lines and with non-planarity, not with the graph count.",
     "non_family": {
       "title": "Non-family remainder (one-loop products + massless bubble insertions)",
@@ -1387,7 +1387,15 @@
         },
         {
           "label": "Post-nₗ¹ calibration (13 Dec 2026)",
-          "text": "Post-nₗ¹ double benchmark pilot (Claude Opus 5.5, 13 Dec 2026, seed-level measurements): the 3-top planar family M0d83a1568c (150 open graphs = 38 q q̄ + 112 gg) has 0 eight-line top masters and only 3 seven-line masters (all in mask 251), 94 masters in total of which 65 are new; its Stage 1 (numerators of the ≤ 4-line sectors and auxiliary-mass-flow masters) is active. The first empirical non-planar 5–6-top master counts, Mca74e01615 304–306 and M4f54f6aaec 185, match the families.json producer estimates within 1–7%."
+          "text": "Post-nₗ¹ double benchmark pilot (Claude Opus 5.5, 13 Dec 2026, seed-level measurements): the 3-top planar family M0d83a1568c (then 150 open graphs = 38 q q̄ + 112 gg) has 0 eight-line top masters and only 3 seven-line masters (all in mask 251), 94 masters in total of which 65 are new; its first 25 graphs are public at 1d93372a (125 open = 30 q q̄ + 95 gg). The first empirical non-planar 5–6-top master counts, Mca74e01615 304–306 and M4f54f6aaec 185, match the families.json producer estimates within 1–7%."
+        },
+        {
+          "label": "Compiled modular IBP engine (13 Dec 2026)",
+          "text": "Compiled GF(p) modular IBP engine modibp_c (libmodibp.so; Claude Opus 5.5, internal R&D at 0.00 CHF): 51–78× one-core slice speedup and 289–356× eight-core wall throughput against the one-core Python reference. The first real seven-line mask 251 probe took 9.85 s to learn (109 masters, 4 top-sector) and 0.040 s per slice, which cuts the remaining M0d83a1568c differential-equation reconstruction from 3,478 CPU-h (6.95 CHF) to 10.4 CPU-h (0.021 CHF pay-as-you-go, ~1.3 wall-h locally at 0.00 CHF). All 19 five-line and 2 six-line (231, 183) exact A(η, ε) blocks are already reconstructed and fresh-prime verified (108 of 150 graphs covered). The ETA and cost ranges above are not yet rescaled for it."
+        },
+        {
+          "label": "Second zero-eight-line q q̄ family (13 Dec 2026)",
+          "text": "M8fe7e9b8b1, the #1 open q q̄ family (140 open = 42 q q̄ + 98 gg), has 0 eight-line masters and only 2 seven-line masters, 110 in total (11 known + 99 new, 31 new masters shared with M0d83a1568c). All 87 FamId masters with at most four lines are solved to 68.7 true Laurent digits, with a 53.7-digit cross-family overlap with M0d83a1568c across 33 masters / 42 pairs and a 5× per-row LCM transport speedup."
         },
         {
           "label": "Largest unmeasured risk",

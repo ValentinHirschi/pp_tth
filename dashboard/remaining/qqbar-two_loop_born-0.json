@@ -2,8 +2,8 @@
  "schema": "pp-tth-remaining-inventory-v1",
  "cell": "qqbar-two_loop_born-0",
  "as_of": {
-  "origin_main": "818e64585f0e8fd0d21a44348e886d6600144aac",
-  "utc": "2026-12-13T20:15:00Z"
+  "origin_main": "1d93372a592cf61c06cc110e2a746315df993dc0",
+  "utc": "2026-12-13T23:20:00Z"
  },
  "unit": "graphs",
  "unit_note": "directed fixed-label native routes (same unit as the n_l^1 inventory); n_l^0 graphs are independent of the number of active light flavours",
@@ -549,19 +549,27 @@
    "title": "Top loop in the s-channel gluon self-energy or on the incoming vertex (open Higgs)",
    "description": "Higgs on the open top line; a closed top loop inside the two-loop s-channel gluon polarisation (14: top loop with gluon exchange, top triangle with g g g, gluon loop with top bubble) or on the incoming q qbar g vertex (10: top triangle, top bubble on the exchanged gluon).",
    "count": 24,
-   "status": "not_started",
+   "status": "partial",
    "progress": {
-    "complete": 0,
+    "complete": 2,
     "partial": 0,
     "in_progress": 0,
-    "not_started": 24
+    "not_started": 22
    },
-   "public": [],
+   "public": [
+    {
+     "what": "GAUGE-DEPENDENT SUBSET: bare Born interference of 2 graphs of the 3-top planar family M0d83a1568c in this group (batch A of the family, q q̄ nₗ⁰), per graph, released with label (producer Claude Opus 5.5; independent cross-model review by GPT 6.3 Astra, PASS-WITH-FINDINGS; standard-library verifier with 15 negative controls)",
+     "commit": "1d93372a592cf61c06cc110e2a746315df993dc0",
+     "path": "benchmarks/m0d83a1568c-batchA-25graphs/README.md",
+     "board_post": null,
+     "scope": "archived 500 GeV event only, eps^-4 to eps^0, four charts (mu = m_t and mu^2 = 1 GeV^2, raw and exp); 't Hooft-Veltman scheme, Feynman gauge, bare single graphs: gauge dependent, no sum over graphs; 6 standing labels; 19 crossed-kinematics graphs of the same batch stay open"
+    }
+   ],
    "independent_check": [],
    "exact_zero_members": [],
    "caveats": [],
    "in_flight": [],
-   "remains": "Finite Born interference of all 24 graphs.",
+   "remains": "2 of the 24 graphs, of family M0d83a1568c, are complete with benchmarks/m0d83a1568c-batchA-25graphs (13 Dec 2026; a gauge-dependent subset, archived 500 GeV only, all with labels). Finite Born interference of the other 22.",
    "needs": [
     "two-loop massive gluon polarisation (massive analogue of the released 14 s-channel gluon self-energy routes)",
     "massive-bubble insertion in the massless one-loop incoming vertex (analogue of q q̄ nₗ¹ graphs D098/D106) and top triangle on the incoming vertex (analogue of the light triangles of the coupled incoming-vertex release)"
@@ -1306,10 +1314,10 @@
    "count": 145,
    "status": "partial",
    "progress": {
-    "complete": 58,
+    "complete": 64,
     "partial": 0,
     "in_progress": 0,
-    "not_started": 87
+    "not_started": 81
    },
    "public": [
     {
@@ -1360,6 +1368,13 @@
      "path": "benchmarks/massless-bubble-insertions-final12-gg8-qqbar4/README.md",
      "board_post": null,
      "scope": "archived 500 GeV and 1 TeV events, four charts (mu = m_t and mu^2 = 1 GeV^2, raw and exp), eps^-4 to eps^0, eps^1 kept separate and labelled; 't Hooft-Veltman scheme, Feynman gauge with ghosts, bare single graphs: gauge dependent, no sum over graphs; dispositions 0 release, all release with label, 0 withheld; zero numerical regeneration (the verifier rebuilds the independently reviewed tables byte for byte)"
+    },
+    {
+     "what": "GAUGE-DEPENDENT SUBSET: bare Born interference of 6 graphs of the 3-top planar family M0d83a1568c in this group (batch A of the family, q q̄ nₗ⁰), per graph, released with label (producer Claude Opus 5.5; independent cross-model review by GPT 6.3 Astra, PASS-WITH-FINDINGS; standard-library verifier with 15 negative controls)",
+     "commit": "1d93372a592cf61c06cc110e2a746315df993dc0",
+     "path": "benchmarks/m0d83a1568c-batchA-25graphs/README.md",
+     "board_post": null,
+     "scope": "archived 500 GeV event only, eps^-4 to eps^0, four charts (mu = m_t and mu^2 = 1 GeV^2, raw and exp); 't Hooft-Veltman scheme, Feynman gauge, bare single graphs: gauge dependent, no sum over graphs; 6 standing labels; 19 crossed-kinematics graphs of the same batch stay open"
     }
    ],
    "independent_check": [
@@ -1401,7 +1416,7 @@
     "Family M292c53ee32 (b46) batch A on the public bank (11 Dec 2026): the review verified the producer's exact numerators and reduction tables modulo fresh primes, not by an independent exact lift; the pre-registered library numerator sampler is not valid on these charts and was replaced by the reviewer's own interpolation; archived 500 GeV only."
    ],
    "in_flight": [],
-   "remains": "58 of the 145 graphs are complete: the bubble insertions D071, D072, D166 and D167 (benchmarks/bubble-insertions-massive-boxes-stage1, by the exact relation from public q q̄ nₗ¹ values), 15 one-loop products (benchmarks/qqbar-nl0-one-loop-products-stage2; 12 of them with the review's label), 20 bubble insertions on massive one-loop hosts (benchmarks/nl0-bubble-insertions-massive-hosts, released as a gauge-dependent subset) and 9 T1-family graphs (benchmarks/t1-family-born-values: D021 since 10 Dec 2026, and D016, D017, D018, D019, D020, D106, D110 and D114 with the exact-numerator release of 11 Dec 2026; D016, D017 and D106 with the independent rows-64/65 rotation check). D207, D208, D210, D211, D213 and D214, graphs of family M292c53ee32 (b46), are complete with benchmarks/m292c53ee32-b46-batchA-bank (11 Dec 2026; batch A on the public bank, a gauge-dependent subset, archived 500 GeV only). Numerator projection, reduction and finite Born interference D035, D036, D104 and D105, the final massless ghost-loop and gluon-loop bubble insertions of this group, are complete with benchmarks/massless-bubble-insertions-final12-gg8-qqbar4 (13 Dec 2026, 818e6458; gauge-dependent single graphs, all with labels). Numerator projection, reduction and finite Born interference of the other 87.",
+   "remains": "64 of the 145 graphs are complete: the bubble insertions D071, D072, D166 and D167 (benchmarks/bubble-insertions-massive-boxes-stage1, by the exact relation from public q q̄ nₗ¹ values), 15 one-loop products (benchmarks/qqbar-nl0-one-loop-products-stage2; 12 of them with the review's label), 20 bubble insertions on massive one-loop hosts (benchmarks/nl0-bubble-insertions-massive-hosts, released as a gauge-dependent subset) and 9 T1-family graphs (benchmarks/t1-family-born-values: D021 since 10 Dec 2026, and D016, D017, D018, D019, D020, D106, D110 and D114 with the exact-numerator release of 11 Dec 2026; D016, D017 and D106 with the independent rows-64/65 rotation check). D207, D208, D210, D211, D213 and D214, graphs of family M292c53ee32 (b46), are complete with benchmarks/m292c53ee32-b46-batchA-bank (11 Dec 2026; batch A on the public bank, a gauge-dependent subset, archived 500 GeV only). Numerator projection, reduction and finite Born interference D035, D036, D104 and D105, the final massless ghost-loop and gluon-loop bubble insertions of this group, are complete with benchmarks/massless-bubble-insertions-final12-gg8-qqbar4 (13 Dec 2026, 818e6458; gauge-dependent single graphs, all with labels). 6 graphs of family M0d83a1568c are complete with benchmarks/m0d83a1568c-batchA-25graphs (13 Dec 2026; a gauge-dependent subset, archived 500 GeV only, all with labels). Numerator projection, reduction and finite Born interference of the other 81.",
    "needs": [
     "for the 12 factorised members only one-loop massive vertex and self-energy integrals with off-shell top legs, through eps^1",
     "massive two-loop three- to five-point sectors with one massive line (4-7 lines)",
@@ -2161,10 +2176,10 @@
    }
   ],
   "status_totals": {
-   "complete": 340,
+   "complete": 348,
    "partial": 0,
    "in_progress": 0,
-   "not_started": 299
+   "not_started": 291
   }
  },
  "caveats": [
