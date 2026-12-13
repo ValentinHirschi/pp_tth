@@ -2071,11 +2071,11 @@ function renderLiveRed() {
   const pipeBlock = byId("livered-pipeline");
   const pHead = element("div", "livered-subhead");
   pHead.append(element("h3", "", "6-stage per-point pipeline matrix (current measured vs expected targets)"),
-    element("p", "", "Stage-by-stage breakdown of current CPU-s/pt, bottleneck share, independent review status (Claude Opus 5.5 / Gemini 4 Neon / GPT 6.3 Astra), and active Track 1O / Symbolica optimization levers."));
+    element("p", "", "Stage-by-stage breakdown of certified sf_eval CPU-s/pt, bottleneck share, independent review status (Claude Opus 5.5 / Gemini 4 Neon / GPT 6.3 Astra), and active Track 1P / Symbolica optimization levers."));
   const pWrap = element("div", "lr-table-wrap");
   const pTable = element("table", "lr-table");
   const pThead = pTable.createTHead().insertRow();
-  for (const col of ["Stage", "Planar T1 (1K e2e / 1J)", "Sector 127 (1H / 1J)", "Review status", "Active lever (1O / Symbolica)", "Expected target"]) {
+  for (const col of ["Stage", "Planar T1 (1O-c sf_eval)", "Sector 127 (1O-c sf / 1H)", "Review status", "Active lever (1P / Symbolica)", "Expected target"]) {
     const th = element("th", "", col);
     th.scope = "col";
     pThead.append(th);
@@ -2087,10 +2087,10 @@ function renderLiveRed() {
     c1.dataset.label = "Stage";
     c1.append(element("span", "lr-stage-name", st.step + ". " + st.stage));
     const c2 = row.insertCell();
-    c2.dataset.label = "Planar T1 (1K e2e / 1J)";
+    c2.dataset.label = "Planar T1 (1O-c sf_eval)";
     c2.append(element("span", "numeric", st.t1_current), element("span", "lr-share", st.t1_share));
     const c3 = row.insertCell();
-    c3.dataset.label = "Sector 127 (1H / 1J)";
+    c3.dataset.label = "Sector 127 (1O-c sf / 1H)";
     c3.append(element("span", "numeric", st.s127_current));
     if (st.s127_share !== "—") c3.append(element("span", "lr-share", st.s127_share));
     const c4 = row.insertCell();
@@ -2110,7 +2110,7 @@ function renderLiveRed() {
   // 7. Granular Track Progression (v16b -> 1F -> 1G -> 1H -> 1I -> 1J -> 1K -> 1L -> Symbolica)
   const trBlock = byId("livered-tracks");
   const tHead = element("div", "livered-subhead");
-  tHead.append(element("h3", "", "Development track progression (v16b → 1F–1K → 1L-b/1M held → 1O rebase → Symbolica)"),
+  tHead.append(element("h3", "", "Development track progression (v16b → 1F–1K → 1L-b/1M held → 1O-c sf_eval certified → 1P → Symbolica)"),
     element("p", "", "Complete track-by-track record with before/after timings, verified digits, independent cross-model verdicts (Claude Opus 5.5 / Gemini 4 Neon / GPT 6.3 Astra), and every disclosed caveat or hardening item."));
   const tWrap = element("div", "lr-table-wrap");
   const tTable = element("table", "lr-table");
@@ -2143,7 +2143,7 @@ function renderLiveRed() {
     c4.textContent = tr.accuracy;
     const c5 = row.insertCell();
     c5.dataset.label = "Review / status";
-    const tone = tr.review.includes("PASS") ? "pass" : (tr.review.includes("PARTIAL") || tr.review.includes("FAIL")) ? "partial" :
+    const tone = (tr.review.includes("PASS") || tr.review.includes("CERTIFIED")) ? "pass" : (tr.review.includes("PARTIAL") || tr.review.includes("FAIL")) ? "partial" :
       tr.status === "in_flight" ? "in_flight" : "planned";
     c5.append(reviewBadge(tr.review, tone));
   }
