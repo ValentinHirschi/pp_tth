@@ -1,0 +1,130 @@
+{
+ "schema": "m0d83a1568c-batchB-5line-9graphs/catalogue-entries/v1",
+ "note": "Source rows in the schema of dashboard/catalogue.json 'sources' and the 9 status moves, for the dashboard steward to apply at the next recount. Every path is a FILE. 'revision' is the release commit, recorded in the release receipt (a file cannot name its own commit). Not applied to dashboard/ by this release.",
+ "sources": [
+  {
+   "id": "m0d83a1568c-batchB-5line-9graphs-readme",
+   "title": "M0d83a1568c batch B, 9 n_l^0 graphs with 5-line masters (gg 6, qqbar 3, release with label) · README: gauge-dependent single-graph values, archived 500 GeV event, 6 standing labels, findings, identity and dashboard move",
+   "path": "benchmarks/m0d83a1568c-batchB-5line-9graphs/README.md",
+   "revision": null
+  },
+  {
+   "id": "m0d83a1568c-batchB-5line-9graphs-results",
+   "title": "M0d83a1568c batch B, 9 n_l^0 graphs with 5-line masters (gg 6, qqbar 3, release with label) · results: values, uncertainties, labels, findings, dispositions",
+   "path": "benchmarks/m0d83a1568c-batchB-5line-9graphs/results.json",
+   "revision": null
+  },
+  {
+   "id": "m0d83a1568c-batchB-5line-9graphs-identity",
+   "title": "M0d83a1568c batch B, 9 n_l^0 graphs with 5-line masters (gg 6, qqbar 3, release with label) · identity: (stable_id, cell), dashboard snapshot, 55 open graphs",
+   "path": "benchmarks/m0d83a1568c-batchB-5line-9graphs/identity.json",
+   "revision": null
+  },
+  {
+   "id": "m0d83a1568c-batchB-5line-9graphs-verification",
+   "title": "M0d83a1568c batch B, 9 n_l^0 graphs with 5-line masters (gg 6, qqbar 3, release with label) · verification summary written by verify.py: checks and negative controls",
+   "path": "benchmarks/m0d83a1568c-batchB-5line-9graphs/verification_summary.json",
+   "revision": null
+  },
+  {
+   "id": "m0d83a1568c-batchB-5line-9graphs-verify",
+   "title": "M0d83a1568c batch B, 9 n_l^0 graphs with 5-line masters (gg 6, qqbar 3, release with label) · standard-library verifier: pins, counts, labels, outward rounding, zero floor, chart transport",
+   "path": "benchmarks/m0d83a1568c-batchB-5line-9graphs/verify.py",
+   "revision": null
+  },
+  {
+   "id": "m0d83a1568c-batchB-5line-9graphs-manifest",
+   "title": "M0d83a1568c batch B, 9 n_l^0 graphs with 5-line masters (gg 6, qqbar 3, release with label) · manifest: input pins and per-graph value digests",
+   "path": "benchmarks/m0d83a1568c-batchB-5line-9graphs/manifest.json",
+   "revision": null
+  }
+ ],
+ "dashboard_moves": {
+  "integral_family": "M0d83a1568c",
+  "new_graph_count": 9,
+  "cells": {
+   "gg-two_loop_born-0": {
+    "new": 6,
+    "complete_before": 1471,
+    "complete_after": 1477,
+    "total": 3313
+   },
+   "qqbar-two_loop_born-0": {
+    "new": 3,
+    "complete_before": 348,
+    "complete_after": 351,
+    "total": 639
+   }
+  },
+  "public_two_loop": {
+   "complete_before": 2349,
+   "complete_after": 2358,
+   "total": 4482
+  },
+  "graphs": [
+   {
+    "stable_id": "5afea0a20e59ef937e9a32d33d7d6d8c",
+    "cell": "gg-two_loop_born-0",
+    "display_name": "D1759",
+    "from": "not_started",
+    "to": "complete (release with label)"
+   },
+   {
+    "stable_id": "bccdde9babd8b54bc488aec32876bd6e",
+    "cell": "gg-two_loop_born-0",
+    "display_name": "D3685",
+    "from": "not_started",
+    "to": "complete (release with label)"
+   },
+   {
+    "stable_id": "2be3944c87e567618ee2ac1c9a630450",
+    "cell": "gg-two_loop_born-0",
+    "display_name": "D3693",
+    "from": "not_started",
+    "to": "complete (release with label)"
+   },
+   {
+    "stable_id": "80f6ba1dfa07e78a748bdd9716971605",
+    "cell": "qqbar-two_loop_born-0",
+    "display_name": "D391",
+    "from": "not_started",
+    "to": "complete (release with label)"
+   },
+   {
+    "stable_id": "542cce1f042f773511b7ebbcbdf3e93a",
+    "cell": "gg-two_loop_born-0",
+    "display_name": "D1831",
+    "from": "not_started",
+    "to": "complete (release with label)"
+   },
+   {
+    "stable_id": "7ae7c0aab6c9a17214693186b471e7fd",
+    "cell": "qqbar-two_loop_born-0",
+    "display_name": "D601",
+    "from": "not_started",
+    "to": "complete (release with label)"
+   },
+   {
+    "stable_id": "69c6a00a240726773adb8090dcdc52ca",
+    "cell": "qqbar-two_loop_born-0",
+    "display_name": "D198",
+    "from": "not_started",
+    "to": "complete (release with label)"
+   },
+   {
+    "stable_id": "7f6346e185837905dbb8e199d80fab52",
+    "cell": "gg-two_loop_born-0",
+    "display_name": "D1469",
+    "from": "not_started",
+    "to": "complete (release with label)"
+   },
+   {
+    "stable_id": "1315c0aa70e98475483c3fce976a0b7a",
+    "cell": "gg-two_loop_born-0",
+    "display_name": "D1483",
+    "from": "not_started",
+    "to": "complete (release with label)"
+   }
+  ]
+ }
+}
