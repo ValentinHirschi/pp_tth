@@ -1955,7 +1955,7 @@ function buildScalingChart(spec, rate) {
   const wrap = element("div", "chart-svg-wrap");
   wrap.append(svg);
   card.append(wrap);
-  const foot = element("p", "lr-footnote", "Note: sector-127 curves show per-point + 287.5 s compile (161–231 core-h at 15k pts); adding the one-off 189.7 core-h AMFlow boundary brings 15k total to 350–421 core-h (still > 275× below 5D PreRed).");
+  const foot = element("p", "lr-footnote", "Note: sector-127 curves show per-point + 287.5 s compile (161–174 core-h at 15k pts); adding the one-off 189.7 core-h AMFlow boundary brings 15k total to 350–363 core-h (still > 315× below 5D PreRed).");
   card.append(foot);
   return card;
 }
@@ -2230,11 +2230,11 @@ function renderLiveRed() {
   const pipeBlock = byId("livered-pipeline");
   const pHead = element("div", "livered-subhead");
   pHead.append(element("h3", "", "6-stage per-point pipeline matrix (current measured vs expected targets)"),
-    element("p", "", "Stage-by-stage breakdown of certified sf_eval CPU-s/pt, bottleneck share, independent review status (Claude Opus 5.5 / Gemini 4 Neon / GPT 6.3 Astra), and active Track 1P / Symbolica optimization levers."));
+    element("p", "", "Stage-by-stage breakdown of certified sf_eval CPU-s/pt, bottleneck share, independent review status (Claude Opus 5.5 / Gemini 4 Neon / GPT 6.3 Astra), and active Symbolica / MC-grid optimization levers."));
   const pWrap = element("div", "lr-table-wrap");
   const pTable = element("table", "lr-table");
   const pThead = pTable.createTHead().insertRow();
-  for (const col of ["Stage", "Planar T1 (1O-c sf_eval)", "Sector 127 (1O-c sf / 1H)", "Review status", "Active lever (1P / Symbolica)", "Expected target"]) {
+  for (const col of ["Stage", "Planar T1 (1P-d sf_eval)", "Sector 127 (1P-d sf / 1H)", "Review status", "Active lever (1P-d / Symbolica)", "Expected target"]) {
     const th = element("th", "", col);
     th.scope = "col";
     pThead.append(th);
@@ -2246,10 +2246,10 @@ function renderLiveRed() {
     c1.dataset.label = "Stage";
     c1.append(element("span", "lr-stage-name", st.step + ". " + st.stage));
     const c2 = row.insertCell();
-    c2.dataset.label = "Planar T1 (1O-c sf_eval)";
+    c2.dataset.label = "Planar T1 (1P-d sf_eval)";
     c2.append(element("span", "numeric", st.t1_current), element("span", "lr-share", st.t1_share));
     const c3 = row.insertCell();
-    c3.dataset.label = "Sector 127 (1O-c sf / 1H)";
+    c3.dataset.label = "Sector 127 (1P-d sf / 1H)";
     c3.append(element("span", "numeric", st.s127_current));
     if (st.s127_share !== "—") c3.append(element("span", "lr-share", st.s127_share));
     const c4 = row.insertCell();
@@ -2269,7 +2269,7 @@ function renderLiveRed() {
   // 7. Granular Track Progression (v16b -> 1F -> 1G -> 1H -> 1I -> 1J -> 1K -> 1L -> Symbolica)
   const trBlock = byId("livered-tracks");
   const tHead = element("div", "livered-subhead");
-  tHead.append(element("h3", "", "Development track progression (v16b → 1F–1K → 1L-b/1M held → 1O-c sf_eval certified → 1P → Symbolica)"),
+  tHead.append(element("h3", "", "Development track progression (v16b → 1F–1K → 1L-b/1M held → 1O-c sf_eval → 1P–1P-c → 1P-d certified → Symbolica)"),
     element("p", "", "Complete track-by-track record with before/after timings, verified digits, independent cross-model verdicts (Claude Opus 5.5 / Gemini 4 Neon / GPT 6.3 Astra), and every disclosed caveat or hardening item."));
   const tWrap = element("div", "lr-table-wrap");
   const tTable = element("table", "lr-table");

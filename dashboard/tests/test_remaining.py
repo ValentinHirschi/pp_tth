@@ -759,6 +759,24 @@ class LiveRedSchema(unittest.TestCase):
         self.assertEqual({item["status"] for item in ms["items"]}, {"public", "certified", "active"})
         self.assertEqual(sum(1 for item in ms["items"] if item["status"] == "active"), 4)
 
+    def test_committed_livered_headline_is_certified_track_1pd(self):
+        out = generate.build_livered(self.raw, self.drawings)
+        kpi = {k["id"]: k for k in out["kpis"]}
+        self.assertEqual(kpi["livered-t1"]["value"], "47.025 s/pt")
+        self.assertIn("60.406 s/pt mean", kpi["livered-t1"]["secondary"])
+        self.assertIn("251.69 core-h", kpi["livered-t1"]["cost_15k"])
+        self.assertEqual(kpi["livered-s127"]["value"], "41.64 s/pt")
+        tracks = {t["id"]: t for t in out["tracks"]}
+        self.assertIn("PROMOTED", tracks["track-1p-d"]["review"])
+        self.assertIn("PROMOTE_TRACK_1PD", out["accuracy_strip"][0]["detail"])
+        self.assertEqual(tracks["track-1p-d"]["status"], "done")
+        text = json.dumps(out, ensure_ascii=False)
+        for unpromoted in ("53.615", "79.102", "329.59", "0.6592", "51.131", "63.734"):
+            self.assertNotIn(unpromoted, text)
+        card = next(c for c in out["closing_path"]["cards"] if c["id"] == "d0937-card")
+        labels = [m["label"] for m in card["metrics"]]
+        self.assertIn("Stage 4B: exact Pm(255) = 142", labels)
+
     def test_programme_progress_rejects_bad_status(self):
         bad = json.loads(json.dumps(self.raw))
         bad["programme_progress"]["pillars"][0]["status"] = "draft"

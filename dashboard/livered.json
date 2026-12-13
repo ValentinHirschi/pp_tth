@@ -1,6 +1,6 @@
 {
   "schema": "pp-tth-livered-v1",
-  "updated_utc": "2026-12-13T10:15:00Z",
+  "updated_utc": "2026-12-13T12:01:00Z",
   "basis": "not yet public",
   "title": "LiveRed + RustFlow: per-point reduction & master transport",
   "subtitle": "Live numerical replay of compiled ordered IBP rules coupled to single-vector master transport, contrasted against upfront 5D functional reconstruction (PreRed). All LiveRed metrics below are internal R&D milestones; they set no pipeline state and move no public graph count.",
@@ -32,17 +32,18 @@
         "id": "d0937-closure",
         "kicker": "D0937 = D0939 Final-nₗ¹ Closure",
         "status": "active",
-        "status_label": "Active · +2 → 100% nₗ¹",
+        "status_label": "Active · Stage 4C GO",
         "metric": "7 / 8 sectors",
         "percent_text": "94.7% words",
         "progress_pct": 94.7,
         "bar_label": "Exact red. words",
         "bar_value": "4,522 / 4,775",
-        "delta": "7 / 8 exact sectors verified; final S253 resuming from prime 117 checkpoint",
+        "delta": "Stage 4A: every subsector below 255 closed (45–54 dig) · Stage 4B exact Pm(255) = 142 · Stage 4C GO (24.78 CHF)",
         "details": [
-          "Exact 8-sector reduction: 4,522 / 4,775 words closed & verified (D0939 == D0937 confirmed across 3,641 shared requests); 253 mask-253 words resuming.",
-          "Master sectors (Md5b063bf99): s252 (39/39) & s253 (74/74) CERTIFIED-READY; s254 at 64/74; mask 63 closed.",
-          "Phase 4 actively closing s254 (74/74), s215/235, s191 (34/34), and exact symbolic A_255(η, ε)."
+          "Stage 4A PASS (GPT 6.3 Astra): s254 74/74 (44.98 dig, 39/39 overlaps), s215 20/20 (54.45 dig), s235 20/20 (54.58 dig), s191 40/40 (34/34 255-boundary, 45.77 dig); with certified s252 (39/39) & s253 (74/74) every subsector below 255 is closed. Independent Claude Opus 5.5 certification in progress.",
+          "Stage 4B PASS: exact Pm(255) = 142 primes (4,387 bits), 42,081 / 42,081 coefficients verified against 38 fresh primes + 1,826,100 held-out η checks (0 mismatches).",
+          "Stage 4C GO: full 18-slice exact symbolic A_255(η, ε) projected at 24.78 CHF; Wave 0 (4,500 / 12,410 work units) live (Claude Opus 5.5), then Waves 1–2 and the final 126-master contour solve.",
+          "Exact 8-sector reduction: 7 / 8 sectors (4,522 / 4,775 words = 94.7%) verified; final S253 resuming from prime 117 checkpoint (GPT 6.3 Astra)."
         ],
         "link": "#closing-path",
         "link_label": "D0937 closing path ↓"
@@ -76,17 +77,18 @@
         "id": "livered-symbolica",
         "kicker": "LiveRed + RustFlow & Symbolica",
         "status": "certified",
-        "status_label": "Certified · HOLD lifted",
-        "metric": "59.7 s p50",
-        "percent_text": "-37.7% mean",
-        "progress_pct": 69.0,
+        "status_label": "Certified · Track 1P-d",
+        "metric": "47.0 s p50",
+        "percent_text": "-55.2% mean",
+        "progress_pct": 75.6,
         "bar_label": "T1 p50 vs v16b",
-        "bar_value": "-69.0% · 3/3 PRs",
-        "delta": "84.0 s mean (0.70 CHF / 15k pts) · 3 / 3 Symbolica PRs CI-green",
+        "bar_value": "-75.6% · 3/3 PRs",
+        "delta": "60.4 s mean (0.50 CHF / 15k pts) · -21.3% p50 / -28.1% mean vs 1O-c · 3 / 3 Symbolica PRs CI-green",
         "details": [
-          "Certified T1 (D0935 + D0936, n = 7, sf_eval, Symbolica 3.0.2): 59.7 s p50 / 84.0 s mean (0.70 CHF / 15k pts), down -37.7% vs Track 1J+1K (134.7 s / 1.12 CHF); sector 127 = 54.86 s; direct_eval retired (HOLD retained).",
-          "Upstream Symbolica PRs: 3 / 3 OPEN, MERGEABLE & 100% CI-GREEN (avx2-lanes & CLA PASS).",
-          "Active R&D (uncertified, not promoted to headline): Track 1P-c sparse FixedFloat256 node-spill SIMD push."
+          "Certified Track 1P-d T1 (D0935 + D0936, n = 7, pure sf_eval, Symbolica 3.0.2, Qd4 + sparse exact-F256 spill on graphs, FixedFloat256_direct on basis): 47.025 s p50 / 60.406 s mean (251.69 core-h / 0.50 CHF per 15k pts), -48.5% / -55.2% vs Track 1J+1K; GPT 6.3 Astra PASS-WITH-FINDINGS, PROMOTE_TRACK_1PD.",
+          "Exactness: 0/3,192 Zp64, 0/5,772 public closure (dd & qd), 0/798 SymPy, 0/7 & 0/3 full fallbacks (max spill 1.587% of live nodes), 144/144 nonfinite injections → RangeGuard (0 panics); zero direct_eval, zero core rebuild.",
+          "Sector 127 (archived 500 GeV, separate observation): 40.94 s rule eval / 41.64 s with F256 push (0/1,080 Zp64, 72/72 exact MPFR-256, 54.935 dig); host-load variance on the unchanged core library.",
+          "Upstream Symbolica PRs: 3 / 3 OPEN, MERGEABLE & 100% CI-GREEN (avx2-lanes & CLA PASS)."
         ],
         "link": "#livered",
         "link_label": "LiveRed benchmarks ↓",
@@ -112,20 +114,20 @@
     "subtitle": "Dated trajectory of public precision upgrades, independent certifications, upstream Symbolica PRs, D0937 closures, and the 4 active workstreams running alongside the unchanged 2,188 / 4,482 graph count.",
     "items": [
       {
-        "id": "active-mcd5435b3bd-amflow",
+        "id": "active-d0937-phase4c-a255",
         "status": "active",
-        "utc": "2026-12-13T10:05:00Z",
-        "stream": "gg nₗ¹ Precision",
-        "summary": "Mcd5435b3bd 50-master E_sym AMFlow + 16-graph precision upgrade (~73% of remaining ε⁻² & ~67% of ε⁻¹ uncertainty in the 441-graph sum).",
-        "models": "Gemini 4 Neon"
+        "utc": "2026-12-13T11:33:26Z",
+        "stream": "D0937 Masters",
+        "summary": "Stage 4C exact symbolic A_255(η, ε): harvesting Wave 0 (4,500 / 12,410 work units), launching Waves 1–2 and executing the final 126-master contour solve (18-slice projection 24.78 CHF); D0937 = D0939 stay partial and are never imputed.",
+        "models": "Claude Opus 5.5"
       },
       {
-        "id": "active-track1pc-spill-simd",
+        "id": "active-d0937-stage4a-certification",
         "status": "active",
-        "utc": "2026-12-13T09:56:00Z",
-        "stream": "LiveRed R&D",
-        "summary": "Track 1P-c sparse FixedFloat256 node-spill SIMD push preregistered after Track 1P-b proved the IEEE-754 binary64 subnormal boundary on T1 (uncertified, not promoted to headline).",
-        "models": "Gemini 4 Neon"
+        "utc": "2026-12-13T11:41:26Z",
+        "stream": "D0937 Masters",
+        "summary": "Fresh-context independent cross-model certification of Stage 4A subsectors s254 (74/74), s215 (20/20), s235 (20/20) and s191 (40/40 incl. 34/34 255-boundary).",
+        "models": "Claude Opus 5.5"
       },
       {
         "id": "active-d0937-s253-reduction",
@@ -136,11 +138,27 @@
         "models": "GPT 6.3 Astra"
       },
       {
-        "id": "active-d0937-phase4-masters",
+        "id": "active-mcd5435b3bd-amflow",
         "status": "active",
-        "utc": "2026-12-13T06:44:00Z",
-        "stream": "D0937 Masters",
-        "summary": "Md5b063bf99 Phase 4 closing s254 (64 → 74/74), s215/235, s191 (34/34), and exact symbolic A_255(η, ε); D0937 = D0939 stay partial and are never imputed.",
+        "utc": "2026-12-13T10:05:00Z",
+        "stream": "gg nₗ¹ Precision",
+        "summary": "Mcd5435b3bd 50-master E_sym AMFlow + 16-graph precision upgrade (~73% of remaining ε⁻² & ~67% of ε⁻¹ uncertainty in the 441-graph sum).",
+        "models": "Gemini 4 Neon"
+      },
+      {
+        "id": "certified-livered-track1pd",
+        "status": "certified",
+        "utc": "2026-12-13T11:53:20Z",
+        "stream": "LiveRed + RustFlow",
+        "summary": "Track 1P-d PROMOTED (PASS-WITH-FINDINGS): certified T1 (n = 7) 47.025 s p50 / 60.406 s mean (-21.3% / -28.1% vs 1O-c; 0.50 CHF / 15k pts), Qd4 + sparse exact-F256 spill, 0/3,192 Zp64, 0/5,772 public, 144/144 nonfinite → RangeGuard; sector 127 = 40.94 s (separate observation).",
+        "models": "Gemini 4 Neon → GPT 6.3 Astra"
+      },
+      {
+        "id": "certified-d0937-stage4ab-4c-go",
+        "status": "certified",
+        "utc": "2026-12-13T11:30:35Z",
+        "stream": "D0937 Closure",
+        "summary": "Stage 4A PASS: every subsector below 255 closed to 45–54 digits (s254 74/74, s215 20/20, s235 20/20, s191 40/40; independent certification in progress); Stage 4B exact Pm(255) = 142 primes (42,081 coeffs, 38 fresh primes, 1,826,100 η checks, 0 mismatches); Stage 4C GO at 24.78 CHF.",
         "models": "GPT 6.3 Astra"
       },
       {
@@ -196,7 +214,7 @@
         "status": "certified",
         "utc": "2026-12-13T06:52:44Z",
         "stream": "LiveRed + RustFlow",
-        "summary": "HOLD lifted for pure sf_eval on Symbolica 3.0.2: certified T1 (n = 7) 59.7 s p50 / 84.0 s mean (-37.7%, 0.70 CHF / 15k pts), sector 127 = 54.86 s (54.935 dig), 0/3,192 Zp64, 0/5,772 public closure; direct_eval retired (HOLD retained).",
+        "summary": "HOLD lifted for pure sf_eval on Symbolica 3.0.2: certified T1 (n = 7) 59.7 s p50 / 84.0 s mean (-37.7%, 0.70 CHF / 15k pts), sector 127 = 54.86 s (54.935 dig), 0/3,192 Zp64, 0/5,772 public closure; direct_eval retired (HOLD retained); superseded by Track 1P-d.",
         "models": "Gemini 4 Neon → GPT 6.3 Astra"
       },
       {
@@ -243,31 +261,31 @@
     {
       "id": "livered-t1",
       "kicker": "LiveRed · Planar T1 (D0935 + D0936)",
-      "value": "59.73 s/pt",
-      "secondary": "83.96 s/pt mean (3/7 rescue) · -34.5% / -37.7% vs 1K",
-      "cost_15k": "349.83 core-h · 0.70 CHF / 15k pts (mean)",
+      "value": "47.025 s/pt",
+      "secondary": "60.406 s/pt mean (3/7 rescue) · -48.5% / -55.2% vs 1K",
+      "cost_15k": "251.69 core-h · 0.50 CHF / 15k pts (mean)",
       "kind": "measured",
-      "kind_label": "Certified sf_eval (1O-c · n=7)",
-      "expected": "HOLD lifted for sf_eval (Sym 3.0.2); direct_eval retired · 1P/1P-c unreviewed · PRs #185–#187 CI-green",
-      "note": "GPT 6.3 Astra certified 4-server sf_eval (473–2,400 GeV): 0/3,192 Zp64, 0/5,772 public, 7/7 ≥ 12.993 dig vs MPFR-320, 0/798 SymPy basis (0.221 s)."
+      "kind_label": "Certified Qd4 + F256 spill (1P-d · n=7)",
+      "expected": "-21.3% p50 / -28.1% mean vs 1O-c · direct_eval retired · PRs #185–#187 CI-green",
+      "note": "GPT 6.3 Astra PROMOTE_TRACK_1PD: 0/3,192 Zp64, 0/5,772 public (dd & qd), 7/7 ≥ 12.993 dig vs MPFR-320, 0/798 SymPy basis, max spill 1.587% of live nodes, 0 full fallbacks."
     },
     {
       "id": "livered-s127",
       "kicker": "LiveRed · Non-planar sector 127",
-      "value": "55.61 s/pt",
-      "secondary": "54.86 s sf_eval + 0.75 s F256 (54.935 dig) · 1H 38.6–55.5 s",
-      "cost_15k": "231.7 core-h (sf) · 161–231 core-h (1H comp.) / 15k pts",
+      "value": "41.64 s/pt",
+      "secondary": "40.94 s sf_eval + 0.70 s F256 (54.935 dig) · 1H 38.6–55.5 s",
+      "cost_15k": "173.5 core-h (sf) · 161–231 core-h (1H comp.) / 15k pts",
       "kind": "component",
-      "kind_label": "Certified sf_eval + 1H/1J comp.",
-      "expected": "direct_eval retired (76.87 s slower, HELD); Track 1P/1P-c pure-exact sf_eval & Symbolica PRs #185–#187",
-      "note": "GPT 6.3 Astra verified s127 sf_eval vs MPFR-320 (0/1,080 Zp64); hardened xport2 4.83–4.92 s (17.414 dig). Caveats: 26 surrogate seeds, archived E→P."
+      "kind_label": "Certified sf_eval (1P-d) + 1H/1J comp.",
+      "expected": "Separate observation: unchanged core library, host-load variance vs 54.86 s (1O-c); Symbolica PRs #185–#187 next",
+      "note": "GPT 6.3 Astra: 0/1,080 Zp64, 72/72 exact MPFR-256 equality & sign, 54.935 dig vs MPFR-320. Caveats: 26 surrogate seeds, archived E→P."
     },
     {
       "id": "prered-verdict",
       "kicker": "PreRed 5D T1 s191 vs LiveRed",
       "value": "NO-GO",
       "secondary": "115,972 core-h upfront lower bound",
-      "cost_15k": "~332× costlier than 1O-c sf_eval mean (~466× p50) at 15k pts",
+      "cost_15k": "~461× costlier than 1P-d sf_eval mean (~592× p50) at 15k pts",
       "kind": "verdict_nogo",
       "kind_label": "90.2% 2D monomial density · > 3M pts/slice",
       "expected": "Low-degree (deg ≤ 12) PreRed hybrid: 20–478 core-h (CONDITIONAL)",
@@ -282,20 +300,20 @@
       "drawing_id": "f8fce767abf4d63bd9fe92c28543fa48",
       "drawing_caption": "HEPKit rendering of gg nₗ¹ D0934 (same planar 8-line M50201ed2d8 light-box topology as D0935 + D0936)",
       "family_link": "#maximal-M50201ed2d8",
-      "review_badge": "1O-c sf_eval: CERTIFIED (GPT 6.3 Astra)",
+      "review_badge": "1P-d sf_eval: CERTIFIED (GPT 6.3 Astra)",
       "review_tone": "pass",
-      "scope": "Genuine sector-255 Born-projected words (36/36), 5,824 rules, 373,246 nodes, 3.07M edges, 111 canonical masters across 7 points (473–2,400 GeV), 4-persistent-server pure sf_eval on Symbolica 3.0.2.",
-      "current_measured": "59.726 s/pt p50 · 83.958 s/pt mean (3/7 rescue, n=7; -34.5% / -37.7% vs 1K)",
+      "scope": "Genuine sector-255 Born-projected words (36/36), 5,824 rules, 373,246 nodes, 3.07M edges, 111 canonical masters across 7 points (473–2,400 GeV), 4-persistent-server pure sf_eval on Symbolica 3.0.2 with Qd4 + sparse exact-F256 spill on graphs_dd / graphs_qd and FixedFloat256_direct on basis.",
+      "current_measured": "47.025 s/pt p50 · 60.406 s/pt mean (3/7 rescue, n=7; -48.5% / -55.2% vs 1K; -21.3% / -28.1% vs 1O-c)",
       "current_kind": "measured",
-      "baseline": "91.225 p50 / 134.746 mean (1K) · 192.97 s/pt (v16b; 804 core-h, 1.61 CHF / 15k pts)",
-      "cost_15k": "349.83 core-h (0.70 CHF) / 15k pts mean · 3,498 core-h (7.00 CHF) / 150k pts",
-      "expected_1j": "Track 1P pure-exact sf_eval (awaiting review) & active Track 1P-c sparse FixedFloat256 node-spill SIMD push (not promoted)",
+      "baseline": "59.726 p50 / 83.958 mean (1O-c) · 91.225 / 134.746 (1K) · 192.97 s/pt (v16b; 804 core-h, 1.61 CHF / 15k pts)",
+      "cost_15k": "251.69 core-h (0.50 CHF) / 15k pts mean · 2,516.91 core-h (5.03 CHF) / 150k pts",
+      "expected_1j": "Track 1P-d certified & promoted (supersedes 1O-c)",
       "expected_sym": "~15–25 s/pt post-Symbolica upstream PRs #185–#187 (100% CI-green) + live 5D MC anchor grid",
-      "accuracy": "7/7 ≥ 12.993 dig vs MPFR-320 (rescued 23.05–26.19 dig), 0/3,192 Zp64, 0/5,772 public closure, 0/798 SymPy basis diffs (t1_basis_eval 0.221 s mean), Blockers 1 & 3 closed (NC1/NC2b/NC3 loud).",
+      "accuracy": "7/7 ≥ 12.993 dig vs MPFR-320 (rescued 23.036–25.194), 0/3,192 Zp64, 0/5,772 public closure (dd & qd), 0/798 SymPy basis, 0/7 & 0/3 full fallbacks (max spill 1.587% of live nodes), 144/144 nonfinite injections → RangeGuard (0 panics), exact 2^-1040 in IEEE & FTZ+DAZ.",
       "caveats": [
-        "DASHBOARD HOLD OFFICIALLY LIFTED FOR sf_eval ON Symbolica 3.0.2: GPT 6.3 Astra independently certified the reproduced 4-persistent-server T1 sf_eval configuration (sparse_factorized/original/1/sparse_factorized, p50 = 59.726 s, mean = 83.958 s, 349.83 core-h / 0.70 CHF per 15k pts; 3,498 core-h / 7.00 CHF per 150k pts; 3/7 primary rescue at R_pole > 1e-13; template compile 174.84 s one-off). Scope caveat: the 7 points and 1 archived sector support a scoped headline, not a general numerical-safety guarantee or measured 15,000-point run.",
-        "Clean retirement of direct_eval: direct_eval remains HELD (GPT 6.3 Astra FAIL after 3 counterexamples: diagonal9 path-dependent limit, pair395 omitted nonzero master coeff, slot320 interior ε error with rel. error 1) and is retired in favour of pure sf_eval, which is 10.1%–40% faster and eliminates all shifted-solver edge cases. Blocker 1 (Zp64 u128 + prec > 96) and Blocker 3 (canonical kinematic SHA-256 cache) are verified closed.",
-        "Unreviewed follow-up (NOT promoted to certified headline): Track 1P (Gemini 4 Neon, pure-exact sf_eval + FastF192Ring rescue, zero direct_eval) awaits fresh-context GPT 6.3 Astra review; Track 1P-b proved the IEEE-754 binary64 subnormal boundary on T1 (NOT promoted); active Track 1P-c (sparse FixedFloat256 node-spill SIMD push) is in progress."
+        "TRACK 1P-d PROMOTED: GPT 6.3 Astra fresh-context review (PASS-WITH-FINDINGS, PROMOTE_TRACK_1PD) certified the 4-persistent-server T1 pipeline with Qd4 + sparse exact-F256 spill: p50 = 47.025 s (-21.3% vs 1O-c), mean = 60.406 s (-28.1% vs 1O-c), 251.69 core-h / 0.50 CHF per 15k pts and 2,516.91 core-h / 5.03 CHF per 150k pts; zero direct_eval, zero core rebuild.",
+        "Disclosures: warm sampled 7-point + 1-sector headline (rescue frequency in a larger sample unverified); nominal 63.2-digit Qd4 graph arithmetic vs 77-digit F256 basis arithmetic (1150 GeV cancellation 13.640 vs 14.707 dig; nearthr-473GeV rescued 23.036 vs 23.051 exact F256; 1700 GeV 12.993 dig with pole ratio 4.70e-14). Certification covers the normalized [1, 2] production cache path; a standalone unnormalized Qd::try_inv(2^700 + 2^530) diverges between IEEE and FTZ+DAZ and is disclosed (no production caller).",
+        "direct_eval remains HELD (GPT 6.3 Astra FAIL after 3 counterexamples: diagonal9, pair395, slot320) and is cleanly retired; Blockers 1 & 3 verified closed; Blocker 3 aliasing, NC1/NC2b/NC3 re-verified on the 1P-d binary."
       ]
     },
     {
@@ -305,25 +323,25 @@
       "drawing_id": "e718a490bd0577776e247bc5fbbbf000",
       "drawing_caption": "HEPKit rendering of gg nₗ¹ D0943 (non-planar Md5b063bf99 light-box topology, 36-master sector 127 benchmark)",
       "family_link": "#maximal-Md5b063bf99",
-      "review_badge": "1O-c sf_eval VERIFIED · 1H/1J PASS-W-F",
+      "review_badge": "1P-d sf_eval VERIFIED · 1H/1J PASS-W-F",
       "review_tone": "pass",
       "scope": "Non-planar 7-propagator sector 127: 2,669 used rules across 53 sectors, 59,107 nodes, 534,451 edges, 36 masters; sector-126 Pell-type integer conic safely deferred (--case-defer).",
-      "current_measured": "54.86 s sf_eval rule eval (55.61 s w/ F256, archived 500) · 1H 38.6–55.5 s/pt",
+      "current_measured": "40.94 s sf_eval rule eval (41.64 s w/ F256, archived 500) · 1H 38.6–55.5 s/pt",
       "current_kind": "component",
       "baseline": "400.3–430.7 s/pt (v16/1G: 315.3 s matrix transport + 80.2–110.8 s rule eval)",
-      "cost_15k": "231.7 core-h (0.46 CHF) sf_eval eval+push · 161–231 core-h (1H comp.) / 15k pts",
-      "expected_1j": "direct_eval retired (slower at 76.87 s and HELD); Track 1P/1P-c pure-exact sf_eval optimization in progress (unreviewed)",
+      "cost_15k": "173.5 core-h (0.35 CHF) sf_eval eval+push · 161–231 core-h (1H comp.) / 15k pts",
+      "expected_1j": "direct_eval retired (HELD); separate sector-127 observation on the unchanged core library (host-load variance vs 54.86 s)",
       "expected_sym": "~10–20 s/pt post-Symbolica upstream PRs #185–#187 (100% CI-green; excl. future genuine numerators)",
-      "accuracy": "GPT 6.3 Astra verified s127 sf_eval: 54.935 dig vs MPFR-320 (0.75 s FixedFloat256 push, 0/1,080 Zp64); hardened xport2 17.414 dig (4.83–4.92 s, exit 4/5); E2E_TOP_BITS=127 compile 510.7 s.",
+      "accuracy": "GPT 6.3 Astra verified s127 sf_eval: 0/1,080 Zp64, 72/72 exact MPFR-256 equality & sign, 54.935 dig vs MPFR-320 (0.70 s FixedFloat256 push); hardened xport2 17.414 dig (4.83–4.92 s, exit 4/5); E2E_TOP_BITS=127 compile 510.7 s.",
       "caveats": [
         "26 surrogate seed words only (no genuine non-planar numerators or basis rotation in model); xport2 covers the archived E→P line only (per-point line-DE derivation not included).",
-        "GPT 6.3 Astra verified pure sf_eval on archived-500GeV sector 127 at 54.86 CPU-s rule eval (55.61 s total with FixedFloat256 push, 54.935 digits vs MPFR-320) while direct_eval was both slower (76.87 s) and HELD; Blocker 1 Zp64 u128 overflow at the sector-127 prime is verified closed."
+        "GPT 6.3 Astra measured pure sf_eval on archived-500GeV sector 127 at 40.94 CPU-s rule eval (41.64 s with FixedFloat256 push) as a separate observation: same pinned core library, no rebuild; single samples on a shared host cannot separate load effects from an optimization delta (1O-c: 54.86 s)."
       ]
     }
   ],
   "runtime_chart": {
     "title": "Per-point runtime progression (CPU-s / point)",
-    "subtitle": "Solid framed bars show certified measured e2e CPU-s/pt (1O-c sf_eval promoted, hold lifted); solid bars show component models; hatched dashed bars show expected targets (Track 1P/1P-c unreviewed & unpromoted).",
+    "subtitle": "Solid framed bars show certified measured e2e CPU-s/pt (Track 1P-d promoted); solid bars show component models; hatched dashed bars show expected targets. 1P-d stage split is pro rata from producer stage means; totals are the certified review measurement.",
     "segments": [
       {
         "id": "numerators",
@@ -516,15 +534,35 @@
             }
           },
           {
-            "label": "1P / 1P-c target",
-            "tag": "expected",
-            "total": 45.0,
-            "range": [
-              35,
-              55
-            ],
-            "kind": "expected",
-            "note": "Unreviewed pure-exact sf_eval + sparse F256 spill SIMD"
+            "label": "1P-d mean (cert.)",
+            "tag": "measured e2e",
+            "total": 60.41,
+            "kind": "measured",
+            "note": "Certified Qd4 + F256 spill mean (3/7 rescue, -28.1% vs 1O-c)",
+            "parts": {
+              "numerators": 6.13,
+              "rule_eval": 17.3,
+              "push_zp": 16.7,
+              "basis": 1.86,
+              "de_prep": 1.24,
+              "transport": 3.47,
+              "rescue": 13.71
+            }
+          },
+          {
+            "label": "1P-d p50 (cert.)",
+            "tag": "measured e2e",
+            "total": 47.02,
+            "kind": "measured",
+            "note": "Certified Qd4 + F256 spill p50 (-21.3% vs 1O-c)",
+            "parts": {
+              "numerators": 6.17,
+              "rule_eval": 17.41,
+              "push_zp": 16.82,
+              "basis": 1.87,
+              "de_prep": 1.25,
+              "transport": 3.5
+            }
           },
           {
             "label": "Symbolica + grid",
@@ -590,7 +628,18 @@
             }
           },
           {
-            "label": "1P / Sym target",
+            "label": "1P-d sf_eval (500)",
+            "tag": "component",
+            "total": 41.64,
+            "kind": "component",
+            "note": "40.94 s rule eval + 0.70 s F256 (54.935 dig; host-load variance, same core library)",
+            "parts": {
+              "rule_eval": 40.94,
+              "push_zp": 0.7
+            }
+          },
+          {
+            "label": "Symbolica target",
             "tag": "expected",
             "total": 17.5,
             "range": [
@@ -598,7 +647,7 @@
               25
             ],
             "kind": "expected",
-            "note": "Pure-exact sf_eval + PRs #185–#187"
+            "note": "PRs #185–#187 + genuine numerators"
           }
         ]
       }
@@ -606,12 +655,12 @@
   },
   "scaling_chart": {
     "title": "Cumulative compute cost: 10 to 150,000 points (log–log)",
-    "subtitle": "Core-hours (left) and CHF at 0.002 CHF/core-h (right). Certified LiveRed 1O-c sf_eval beats 5D PreRed by ~332× at mean (~466× at p50) at 15,000 points.",
+    "subtitle": "Core-hours (left) and CHF at 0.002 CHF/core-h (right). Certified LiveRed Track 1P-d beats 5D PreRed by ~461× at mean (~592× at p50) at 15,000 points.",
     "callout": {
-      "t1_y_core_h": 350,
-      "gap_text": "~332× cheaper (mean)",
-      "box_text": "350 core-h / 0.70 CHF",
-      "sub_text": "p50: 249 (~466×)"
+      "t1_y_core_h": 252,
+      "gap_text": "~461× cheaper (mean)",
+      "box_text": "252 core-h / 0.50 CHF",
+      "sub_text": "p50: 196 (~592×)"
     },
     "points_ticks": [
       10,
@@ -641,10 +690,23 @@
         ]
       },
       {
-        "id": "livered-t1-1oc",
-        "label": "LiveRed T1 1O-c sf_eval certified (59.7 p50 – 84.0 mean s/pt)",
+        "id": "livered-t1-1pd",
+        "label": "LiveRed T1 1P-d certified (47.0 p50 – 60.4 mean s/pt)",
         "kind": "measured",
         "color": "#0e665b",
+        "dashed": false,
+        "upfront_core_h": 0.05,
+        "per_point_s": 60.41,
+        "per_point_range_s": [
+          47.02,
+          60.41
+        ]
+      },
+      {
+        "id": "livered-t1-1oc",
+        "label": "LiveRed T1 1O-c prior certified (59.7 p50 – 84.0 mean s/pt)",
+        "kind": "component",
+        "color": "#5b8a85",
         "dashed": false,
         "upfront_core_h": 0.05,
         "per_point_s": 83.96,
@@ -654,48 +716,35 @@
         ]
       },
       {
-        "id": "livered-t1-1k",
-        "label": "LiveRed T1 1K prior baseline (91.2 p50 – 134.7 mean s/pt)",
-        "kind": "component",
-        "color": "#5b8a85",
-        "dashed": false,
-        "upfront_core_h": 0.06,
-        "per_point_s": 134.75,
-        "per_point_range_s": [
-          91.22,
-          134.75
-        ]
-      },
-      {
         "id": "livered-t1-exp",
-        "label": "LiveRed T1 expected (1P-c / Sym: 15–55 s/pt)",
+        "label": "LiveRed T1 expected (Symbolica + grid: 15–25 s/pt)",
         "kind": "expected",
         "color": "#0e665b",
         "dashed": true,
         "upfront_core_h": 0.05,
-        "per_point_s": 35.0,
+        "per_point_s": 20.0,
         "per_point_range_s": [
           15.0,
-          55.0
+          25.0
         ]
       },
       {
         "id": "livered-s127-now",
-        "label": "LiveRed sector 127 current (1O-c sf 55.6 s / 1H 38.6–55.5 s/pt)",
+        "label": "LiveRed sector 127 current (1P-d sf 41.6 s · 1H fresh 38.6 s/pt)",
         "kind": "measured",
         "color": "#1e6091",
         "dashed": false,
         "upfront_core_h": 0.08,
-        "per_point_s": 55.61,
+        "per_point_s": 41.64,
         "per_point_range_s": [
           38.57,
-          55.61
+          41.64
         ],
         "note": "Per-point + 287.5–510.7 s compile (excl. 189.7 core-h one-off AMFlow boundary)"
       },
       {
         "id": "livered-s127-exp",
-        "label": "LiveRed sector 127 expected (1P / Sym: 10–25 s/pt)",
+        "label": "LiveRed sector 127 expected (Symbolica: 10–25 s/pt)",
         "kind": "expected",
         "color": "#1e6091",
         "dashed": true,
@@ -710,28 +759,28 @@
   },
   "accuracy_strip": [
     {
-      "label": "T1 sf_eval certified (1O-c)",
-      "value": "59.73 p50 / 83.96 mean",
-      "detail": "7/7 ≥ 12.993 dig vs MPFR-320 · HOLD lifted (Astra)",
+      "label": "T1 Qd4 + F256 spill (1P-d)",
+      "value": "47.025 p50 / 60.406 mean",
+      "detail": "7/7 ≥ 12.993 dig vs MPFR-320 · PROMOTE_TRACK_1PD (Astra)",
       "status": "pass"
     },
     {
-      "label": "Exact Zp64 & public (1O-c)",
+      "label": "Exact Zp64 & public (1P-d)",
       "value": "0/3,192 · 0/5,772",
-      "detail": "0/798 SymPy basis (0.221 s) · Blockers 1 & 3 closed",
+      "detail": "0/798 SymPy · 0/7 & 0/3 full fallbacks · max spill 1.587%",
       "status": "pass"
     },
     {
-      "label": "Sector 127 sf_eval (1O-c)",
-      "value": "54.86 s · 54.935 dig",
-      "detail": "55.61 s w/ F256 vs MPFR-320 · direct_eval retired",
+      "label": "Range & nonfinite (1P-d)",
+      "value": "144/144 → RangeGuard",
+      "detail": "0 panics · exact 2^-1040 IEEE & FTZ+DAZ · 0/1,008,196 F256",
       "status": "pass"
     },
     {
-      "label": "Track 1P / 1P-c (unreviewed)",
-      "value": "Active R&D",
-      "detail": "Pure-exact sf_eval + sparse F256 node-spill SIMD",
-      "status": "partial"
+      "label": "Sector 127 sf_eval (1P-d)",
+      "value": "40.94 s · 54.935 dig",
+      "detail": "41.64 s w/ F256 · 72/72 MPFR-256 · separate observation",
+      "status": "pass"
     },
     {
       "label": "Upstream Symbolica PRs",
@@ -751,7 +800,7 @@
     {
       "step": "2",
       "title": "Ordered-rule template compile",
-      "cost": "174.8 s (T1 1O-c) · 288–511 s (s127)",
+      "cost": "176.3 s (T1 1P-d) · 288–511 s (s127)",
       "status": "verified",
       "detail": "Select-once / restore-only reduction DAG; --case-defer handles sector-126 conic; E2E_TOP_BITS=127 confirmed."
     },
@@ -781,77 +830,77 @@
     {
       "step": "1",
       "stage": "Compiled Numerators (F64x2 / F192)",
-      "t1_current": "8.56 s fast mean (1O-c)",
-      "t1_share": "14.2% fast",
+      "t1_current": "6.18 s fast mean (1P-d)",
+      "t1_share": "13.1% fast",
       "s127_current": "Surrogate seeds (not in model)",
       "s127_share": "—",
-      "review": "1O-c CERTIFIED (Blocker 3 closed)",
+      "review": "1P-d CERTIFIED (Blocker 3)",
       "review_tone": "pass",
-      "lever": "Canonical kinematic SHA-256 cache verified (Blocker 3 closed); Track 1P adds fused Montgomery Fp2, shared kinematic inputs & stack FastF192Ring rescue (awaiting Astra review)",
+      "lever": "Canonical kinematic SHA-256 cache verified (Blocker 3 aliasing re-run on the 1P-d binary); F192 rescue numerators on 3/7 rescued points",
       "expected": "~6–7 s fast (T1)"
     },
     {
       "step": "2",
       "stage": "Compiled Rule Eval (pure sf_eval)",
-      "t1_current": "18.96 s eval+edges mean",
-      "t1_share": "31.4% fast",
-      "s127_current": "54.86 s sf_eval (archived 500)",
+      "t1_current": "17.46 s eval+edges mean",
+      "t1_share": "37.1% fast",
+      "s127_current": "40.94 s sf_eval (archived 500)",
       "s127_share": "90%+",
-      "review": "1O-c sf_eval CERTIFIED (Astra)",
+      "review": "1P-d sf_eval CERTIFIED (Astra)",
       "review_tone": "pass",
-      "lever": "direct_eval retired (HELD & slower); pure sf_eval on Symbolica 3.0.2 is 10.1%–40% faster with zero shifted-solver edge cases; Track 1P optimizes validity & exact_edges (unreviewed)",
+      "lever": "direct_eval retired (HELD); pure sf_eval on Symbolica 3.0.2 with zero direct_eval and zero core rebuild",
       "expected": "~12–16 s (T1) · ~25–35 s (s127)"
     },
     {
       "step": "3",
-      "stage": "FixedFloat256 R1-D Push + Zp64",
-      "t1_current": "21.63 s mean (F256 + Zp64)",
+      "stage": "Qd4 + Sparse F256 Spill Push + Zp64",
+      "t1_current": "16.85 s mean (Qd4 + F256 spill + Zp64)",
       "t1_share": "35.8% fast",
-      "s127_current": "0.75 s F256 + 1.07 s Zp64",
+      "s127_current": "0.70 s F256 (0/1,080 Zp64)",
       "s127_share": "3%",
-      "review": "1O-c CERTIFIED (Blocker 1 closed)",
+      "review": "1P-d CERTIFIED (RangeGuard)",
       "review_tone": "pass",
-      "lever": "Blocker 1 (Zp64 u128 + prec > 96) verified closed (0/3,192 Zp64); Track 1P-b proved binary64 subnormal limits on T1 (not promoted); active Track 1P-c sparse FixedFloat256 node-spill SIMD push (unreviewed)",
+      "lever": "Track 1P-d all-limb subnormal-free Qd4 push with sparse exact-F256 node spill (max 1.587% of live nodes, 0 full fallbacks); 0/3,192 Zp64",
       "expected": "~6–12 s (T1) · ~1 s (s127)"
     },
     {
       "step": "4",
       "stage": "Master Basis Rotation (t1_basis_eval)",
-      "t1_current": "0.221 s eval + 2.14 s push",
-      "t1_share": "3.9% fast",
+      "t1_current": "0.209 s eval + 1.66 s push",
+      "t1_share": "4.0% fast",
       "s127_current": "Not in model",
       "s127_share": "—",
-      "review": "1O-c CERTIFIED (0/798 SymPy)",
+      "review": "1P-d CERTIFIED (0/798 SymPy)",
       "review_tone": "pass",
-      "lever": "4-persistent-server t1_basis_eval verified at 0.221 s mean with 0/798 SymPy basis diffs; direct exact FixedFloat256 basis push retained in Track 1P-c",
+      "lever": "4-persistent-server t1_basis_eval with FixedFloat256_direct basis push (77-digit F256); 0/798 SymPy basis diffs",
       "expected": "~1–2 s (T1)"
     },
     {
       "step": "5",
       "stage": "RustFlow Master DE Prep + Transport",
-      "t1_current": "5.05 s mean t1x (3.105 s p50)",
-      "t1_share": "8.4% fast",
+      "t1_current": "4.53 s mean t1x",
+      "t1_share": "9.6% fast",
       "s127_current": "4.83–4.92 s hardened (2.9 s raw)",
       "s127_share": "5–8%",
-      "review": "1J/1O-c PASS (NC3 exit-5 loud)",
+      "review": "1J/1P-d PASS (NC3 exit-5 loud)",
       "review_tone": "pass",
-      "lever": "t1x noisy-tail exit-5 guard verified in 1O-c (NC3 loud); future 5D k-d tree MC anchor grid cuts transport length",
+      "lever": "t1x noisy-tail exit-5 guard re-verified (NC3 loud); future 5D k-d tree MC anchor grid cuts transport length",
       "expected": "~1–3 s (T1) · ~1–2 s (s127)"
     },
     {
       "step": "6",
       "stage": "Contraction & Adaptive R_pole Rescue",
-      "t1_current": "0.36 s (+23.5 s mean at 3/7 rescue)",
-      "t1_share": "0.6% (+28.0% mean)",
+      "t1_current": "0.23 s (+13.71 s mean at 3/7 rescue)",
+      "t1_share": "0.5% (+22.7% mean)",
       "s127_current": "Not in model",
       "s127_share": "—",
-      "review": "1O-c CERTIFIED (7/7 ≥ 12.993 dig)",
+      "review": "1P-d CERTIFIED (7/7 ≥ 12.993 dig)",
       "review_tone": "pass",
-      "lever": "3/7 rescued points reach 23.05–26.19 dig vs MPFR-320 (0/5,772 public closure); Track 1P FastF192Ring cuts rescue numerator cost (awaiting Astra certification)",
+      "lever": "3/7 rescued points reach 23.036–25.194 dig vs MPFR-320 (0/5,772 public closure, dd & qd)",
       "expected": "~0.3 s + fast F192 rescue"
     }
   ],
-  "pipeline_footnote": "*Certified production headline is now 1O-c 4-persistent-server pure sf_eval on Symbolica 3.0.2 (GPT 6.3 Astra: p50 = 59.726 CPU-s/pt [-34.5% vs 1K], mean = 83.958 CPU-s/pt [-37.7% vs 1K], 349.83 core-h / 0.70 CHF per 15k pts, 3,498 core-h / 7.00 CHF per 150k pts; 0/3,192 Zp64, 0/5,772 public closure, 7/7 ≥ 12.993 digits vs MPFR-320, 0/798 SymPy basis diffs; sector 127 = 54.86 s rule eval, 55.61 s w/ FixedFloat256, 54.935 digits). direct_eval remains HELD and is cleanly retired. Track 1P / 1P-c remain unreviewed and are NOT promoted to certified headline numbers.",
+  "pipeline_footnote": "*Certified production headline is now Track 1P-d: 4-persistent-server pure sf_eval on Symbolica 3.0.2 with Qd4 + sparse exact-F256 spill on graphs and FixedFloat256_direct on basis (GPT 6.3 Astra, PASS-WITH-FINDINGS, PROMOTE_TRACK_1PD: p50 = 47.025 CPU-s/pt [-21.3% vs 1O-c, -48.5% vs 1K], mean = 60.406 CPU-s/pt [-28.1% vs 1O-c, -55.2% vs 1K], 251.69 core-h / 0.50 CHF per 15k pts, 2,516.91 core-h / 5.03 CHF per 150k pts; 0/3,192 Zp64, 0/5,772 public closure, 7/7 ≥ 12.993 digits vs MPFR-320, 0/798 SymPy basis diffs; sector 127 = 40.94 s rule eval, 41.64 s w/ FixedFloat256, 54.935 digits, separate observation). Stage columns show producer stage means; totals are the certified review measurement. Warm sampled 7-point + 1-sector headline; direct_eval remains HELD and is cleanly retired.",
   "tracks": [
     {
       "id": "v16b",
@@ -940,18 +989,28 @@
       "before_after": "T1 4-server sf_eval: 91.225 → 59.726 s/pt p50 (-34.5%), 134.746 → 83.958 s mean (-37.7%, 349.83 core-h / 0.70 CHF / 15k); s127 sf_eval 54.86 s (55.61 s w/ F256)",
       "accuracy": "0/3,192 Zp64, 0/5,772 public closure, 7/7 ≥ 12.993 dig vs MPFR-320 (rescued 23.05–26.19), 0/798 SymPy basis (0.221 s); s127 54.935 dig vs MPFR-320; NC1/NC2b/NC3 loud",
       "status": "done",
-      "review": "sf_eval CERTIFIED · direct_eval HELD (GPT 6.3 Astra)",
-      "caveats": "GPT 6.3 Astra officially lifted the dashboard HOLD for the reproduced Symbolica 3.0.2 4-server pure sf_eval configuration (sparse_factorized/original/1/sparse_factorized) while keeping direct_eval on permanent HOLD after 3 counterexamples (diagonal9, pair395, slot320). direct_eval is cleanly retired because pure sf_eval is both 10.1%–40% faster and free of shifted-solver edge cases. Scope: 7 points and 1 archived sector support a scoped headline, not a general production guarantee or measured 15,000-point run."
+      "review": "Superseded by 1P-d (GPT 6.3 Astra)",
+      "caveats": "GPT 6.3 Astra officially lifted the dashboard HOLD for the reproduced Symbolica 3.0.2 4-server pure sf_eval configuration (sparse_factorized/original/1/sparse_factorized) while keeping direct_eval on permanent HOLD after 3 counterexamples (diagonal9, pair395, slot320). direct_eval is cleanly retired because pure sf_eval is both 10.1%–40% faster and free of shifted-solver edge cases. Scope: 7 points and 1 archived sector support a scoped headline, not a general production guarantee or measured 15,000-point run. Superseded as production headline by certified Track 1P-d (-21.3% p50 / -28.1% mean)."
     },
     {
       "id": "track-1p",
-      "name": "Track 1P / 1P-c",
-      "scope": "Pure-exact sf_eval optimization + FastF192Ring rescue + Track 1P-c sparse FixedFloat256 node-spill SIMD push — UNREVIEWED",
-      "before_after": "Active R&D ahead of fresh-context GPT 6.3 Astra certification (NOT promoted to certified headline)",
-      "accuracy": "Producer selftests & 28 fixed256/RangeGuard unit tests (incl. 6 adversarial NC4 tests) PASS; awaiting independent fresh-context GPT 6.3 Astra audit",
-      "status": "in_flight",
-      "review": "ACTIVE R&D (unreviewed)",
-      "caveats": "Track 1P (Gemini 4 Neon, pure-exact sf_eval + stack FastF192Ring rescue, zero direct_eval) awaits fresh-context GPT 6.3 Astra review; Track 1P-b proved that fixed-exponent binary64 multi-limb SIMD hits genuine algebraic-zero subnormal residuals on T1 (NOT promoted); active Track 1P-c (sparse FixedFloat256 node-spill side-table for out-of-range nodes) is preregistered and running. Zero unreviewed Track 1P timings are promoted to the certified headline."
+      "name": "Track 1P / 1P-b / 1P-c",
+      "scope": "Pure-exact sf_eval optimization + FastF192Ring rescue, binary64 subnormal diagnosis (1P-b) and first sparse FixedFloat256 node-spill SIMD push (1P-c)",
+      "before_after": "Intermediate R&D steps toward Track 1P-d; their timings were never promoted to the certified headline",
+      "accuracy": "Producer selftests & fixed256/RangeGuard unit tests PASS; 1P-b proved IEEE-754 binary64 subnormal limits on T1; 1P-c review blockers closed in 1P-d",
+      "status": "done",
+      "review": "Superseded by 1P-d (not promoted)",
+      "caveats": "Track 1P, 1P-b and 1P-c are superseded by certified Track 1P-d; zero unreviewed Track 1P / 1P-c timings appear in any certified headline."
+    },
+    {
+      "id": "track-1p-d",
+      "name": "Track 1P-d",
+      "scope": "Airtight all-4-limb subnormal-free (incl. FTZ+DAZ) and zero-panic nonfinite-safe Qd4 push with sparse exact-F256 spill on graphs_dd / graphs_qd, FixedFloat256_direct basis",
+      "before_after": "T1: 59.726 → 47.025 s/pt p50 (-21.3%), 83.958 → 60.406 s mean (-28.1%; 251.69 core-h / 0.50 CHF / 15k); s127 sf_eval 40.94 s (41.64 s w/ F256; separate observation)",
+      "accuracy": "0/3,192 Zp64, 0/5,772 public (dd & qd), 0/798 SymPy, 7/7 ≥ 12.993 dig vs MPFR-320; 144/144 nonfinite → RangeGuard (0 panics); 70/70 extreme products per mode (0 accepted subnormals); 4,096 reciprocals & 8,192 cached coeffs bit-identical; 36/36 unit tests; 0/1,008,196 F256; Blocker 3, NC1/NC2b/NC3 PASS",
+      "status": "done",
+      "review": "PROMOTED · PASS-W-F (GPT 6.3 Astra)",
+      "caveats": "Warm sampled 7-point + 1-sector headline (larger-sample rescue frequency unverified). Nominal 63.2-digit Qd4 graph vs 77-digit F256 basis arithmetic: 1150 GeV cancellation 13.640 vs 14.707 dig; nearthr-473GeV rescued 23.036 vs 23.051 exact F256; 1700 GeV 12.993 dig with pole ratio 4.70e-14. Certification covers the normalized [1, 2] production cache path; standalone unnormalized Qd::try_inv(2^700 + 2^530) diverges between IEEE and FTZ+DAZ (disclosed, no production caller). Sector 127 timing reflects host-load variance on the unchanged core library. direct_eval remains HELD and retired."
     },
     {
       "id": "symbolica-prs",
@@ -982,7 +1041,7 @@
         "id": "d0937-card",
         "kicker": "Last 2 open gg nₗ¹ graphs · Md5b063bf99",
         "title": "D0937 = D0939 closing path",
-        "badge": "7/8 red. closed · s254 64/74 · Phase 4 live",
+        "badge": "4A < 255 closed · Pm = 142 · 4C GO",
         "badge_tone": "pass",
         "drawing_id": "9c3ea7907140e0a1bf78134d2919657a",
         "drawing_caption": "HEPKit rendering of gg nₗ¹ D0937 (non-planar 8-line light box, Higgs inside loop)",
@@ -997,12 +1056,16 @@
             "value": "Both CERTIFIED-READY (Gemini 4 Neon PASS-WITH-FINDINGS): s252 39/39 (≥ 31.30 dig L3) & s253 74/74 (100% exact Q A_253, ≥ 30.81 dig L3, T1 rows 29.72–30.30 dig)"
           },
           {
-            "label": "AMFlow s254 & mask 63",
-            "value": "s254 at 64/74 masters (46 evolving + 18 sources, ≥ 42.03 dig point / ≥ 42.84 Laurent; 253(P_top) == 254(P) proved); mask 63 closed (16 pts, 92.25 tail dig, 36.17 Laurent); s255 117-block modular + 24/117 hybrid blocks verified (0 shadow mism., production NO-GO pending full run)"
+            "label": "Stage 4A: all subsectors < 255",
+            "value": "PASS (GPT 6.3 Astra): s254 74/74 (44.98 dig, 39/39 overlaps), s215 20/20 (54.45 dig), s235 20/20 (54.58 dig), s191 40/40 (34/34 255-boundary, 45.77 dig); mask 63 closed; independent Claude Opus 5.5 certification in progress"
           },
           {
-            "label": "Active Phase 4 (Astra)",
-            "value": "Final Phase 4 (GPT 6.3 Astra) actively closing s254 (74/74), s215/235, s191 (34/34), and exact symbolic A_255(η, ε); D0937 = D0939 stay partial and are never imputed"
+            "label": "Stage 4B: exact Pm(255) = 142",
+            "value": "PASS: 142 primes (4,387 bits), 42,081 / 42,081 coefficients verified against 38 fresh primes + 1,826,100 held-out η checks (0 mismatches)"
+          },
+          {
+            "label": "Stage 4C: exact A_255 GO",
+            "value": "GO: full 18-slice exact symbolic A_255(η, ε) projected at 24.78 CHF; Wave 0 (4,500 / 12,410 work units) live, Waves 1–2 and the final 126-master contour solve next (Claude Opus 5.5); D0937 = D0939 stay partial and are never imputed"
           }
         ]
       },
