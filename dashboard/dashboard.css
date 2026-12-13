@@ -821,3 +821,82 @@ details[open] > summary > .disclosure { transform: translateY(0.12rem) rotate(22
   .pillar-metric { font-size: 1.24rem; }
 }
 
+
+/* ==========================================================================
+   Dashboard v50: Critical Path to the First Full Double-Virtual ME (500 GeV)
+   ========================================================================== */
+
+.prov-review { color: #6b4a07; background: #fbf3e0; border-color: #dcb66a; }
+.prov-review::before { background: #b7791f; }
+.pillar-card.pillar-review { border-top-color: #b7791f; }
+.pillar-card.pillar-review .pillar-pct-chip { background: #fbf3e0; color: #6b4a07; }
+.pillar-card.pillar-review .pillar-delta { background: #fdf8ec; border-left-color: #b7791f; }
+.pillar-fill-review { background: #b7791f; }
+.timeline-table tbody tr.timeline-row-review { background: #fdf9ef; }
+.timeline-table tbody tr.timeline-row-review td:first-child { box-shadow: inset 3px 0 0 #b7791f; }
+
+.critical-path { margin: 0 0 1.45rem; padding: 1rem 1.05rem 1.1rem; border: 1px solid var(--line); border-top: 3px solid #b7791f; border-radius: 0.55rem; background: var(--paper); display: grid; gap: 1rem; min-width: 0; }
+.cp-head { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 0.8rem 1.2rem; align-items: start; }
+.cp-title h3 { font-size: 1.16rem; font-weight: 660; letter-spacing: -0.02em; line-height: 1.25; }
+.cp-title p { margin-top: 0.28rem; color: var(--muted); font-size: 0.8rem; line-height: 1.45; }
+.cp-kpis { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.45rem; }
+.cp-kpi { display: grid; gap: 0.08rem; padding: 0.45rem 0.6rem; border: 1px solid #e2e8e4; border-radius: 0.4rem; background: #f6f9f7; min-width: 0; }
+.cp-kpi-value { font-size: 1.05rem; font-weight: 660; letter-spacing: -0.02em; color: var(--ink); overflow-wrap: anywhere; }
+.cp-kpi-label { font-size: 0.68rem; color: var(--muted); line-height: 1.3; }
+.cp-block { display: grid; gap: 0.55rem; min-width: 0; }
+.cp-block-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.3rem 0.8rem; }
+.cp-block-head h4 { font-size: 0.95rem; font-weight: 640; letter-spacing: -0.01em; }
+.cp-block-sub { color: var(--muted); font-size: 0.77rem; line-height: 1.45; }
+.cp-formula { font: 560 0.76rem/1.35 var(--mono); padding: 0.12rem 0.45rem; border-radius: 0.28rem; background: #eef3f0; color: var(--ink); overflow-wrap: anywhere; max-width: 100%; }
+.cp-components { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.65rem; }
+.cp-comp { display: flex; flex-direction: column; gap: 0.36rem; min-width: 0; padding: 0.7rem 0.8rem; border: 1px solid var(--line); border-left: 3px solid var(--accent); border-radius: 0.45rem; background: var(--paper); }
+.cp-comp.cp-state-complete, .cp-comp.cp-state-ready { border-left-color: #0e665b; background: #f6fbf8; }
+.cp-comp.cp-state-final { border-left-color: #b7791f; }
+.cp-comp.cp-state-open { border-left-color: #1e6091; }
+.cp-comp.cp-state-bottleneck { border-left-color: #b3261e; background: #fdf6f5; }
+.cp-comp-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.3rem; }
+.cp-comp-title { font-size: 0.84rem; font-weight: 650; color: var(--ink); line-height: 1.3; }
+.cp-chip { display: inline-flex; align-items: center; padding: 0.08rem 0.42rem; border-radius: 999px; font-size: 0.66rem; font-weight: 640; white-space: nowrap; border: 1px solid transparent; }
+.cp-chip-complete, .cp-chip-ready, .cp-tone-chip-now { color: #0e594c; background: #e3f4ec; border-color: #6bc0a4; }
+.cp-chip-final { color: #6b4a07; background: #fbf3e0; border-color: #dcb66a; }
+.cp-chip-open, .cp-tone-chip-moderate { color: #194d75; background: #e8f2fa; border-color: #7fb2d9; }
+.cp-tone-chip-hard { color: #7a3d0a; background: #fcefe3; border-color: #e0a774; }
+.cp-chip-bottleneck, .cp-tone-chip-hardest { color: #8a1c15; background: #fbeae8; border-color: #e09a94; }
+.cp-comp-count { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.2rem 0.5rem; }
+.cp-comp-num { font-size: 1.08rem; font-weight: 660; letter-spacing: -0.02em; color: var(--ink); }
+.cp-comp-open { font-size: 0.72rem; color: var(--muted); font-weight: 600; }
+.cp-track { height: 0.44rem; }
+.cp-fill-final { background: #b7791f; }
+.cp-fill-open { background: #1e6091; }
+.cp-fill-bottleneck { background: #b3261e; }
+.cp-comp-cells, .cp-comp-scope, .cp-comp-note { font-size: 0.72rem; line-height: 1.4; color: var(--muted); overflow-wrap: anywhere; }
+.cp-comp-scope { color: var(--ink); }
+.cp-eta { display: grid; gap: 0.18rem; margin: 0.1rem 0 0; padding: 0.38rem 0.5rem; border-radius: 0.32rem; background: #f3f6f4; }
+.cp-eta > div { display: flex; flex-wrap: wrap; gap: 0.1rem 0.45rem; align-items: baseline; }
+.cp-eta dt { font-size: 0.64rem; font-weight: 650; text-transform: uppercase; letter-spacing: 0.03em; color: var(--muted); min-width: 2.6rem; }
+.cp-eta dd { margin: 0; font-size: 0.78rem; font-weight: 640; color: var(--ink); overflow-wrap: anywhere; min-width: 0; }
+.cp-tier-table td.cp-tier-title { font-weight: 620; color: var(--ink); }
+.cp-tier-table td.cp-tier-graphs { font-weight: 640; }
+.cp-tier-table tbody tr.cp-tone-hardest { background: #fdf6f5; }
+.cp-tier-table tbody tr.cp-tone-hardest td:first-child { box-shadow: inset 3px 0 0 #b3261e; }
+.cp-tier-table tbody tr.cp-tone-now td:first-child { box-shadow: inset 3px 0 0 #0e665b; }
+.cp-tier-note { display: block; margin-top: 0.22rem; color: var(--muted); font-size: 0.7rem; line-height: 1.38; }
+.cp-calibration { padding: 0.65rem 0.8rem; border-radius: 0.45rem; background: #fbf8f1; border: 1px solid #eadfc4; }
+.cp-cal-list { margin: 0; padding-left: 1.05rem; display: grid; gap: 0.35rem; font-size: 0.76rem; line-height: 1.45; color: var(--ink); }
+.cp-cal-list li { overflow-wrap: anywhere; }
+
+@media (max-width: 68rem) {
+  .cp-components { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .cp-head { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 56rem) {
+  .timeline-table tbody tr.timeline-row-review td:first-child, .cp-tier-table tbody tr.cp-tier td:first-child { box-shadow: none; }
+  .timeline-table tbody tr.timeline-row-review { box-shadow: inset 3px 0 0 #b7791f; }
+  .cp-tier-table tbody tr.cp-tone-hardest { box-shadow: inset 3px 0 0 #b3261e; }
+  .cp-tier-table tbody tr.cp-tone-now { box-shadow: inset 3px 0 0 #0e665b; }
+}
+@media (max-width: 41rem) {
+  .critical-path { padding: 0.8rem 0.75rem 0.9rem; }
+  .cp-components, .cp-kpis { grid-template-columns: minmax(0, 1fr); }
+  .cp-title h3 { font-size: 1.05rem; }
+}

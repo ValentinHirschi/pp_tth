@@ -75,7 +75,7 @@ const key = async (code, shift = false) => {
 };
 
 const report = {};
-for (const width of [1440, 1024, 375, 320]) {
+for (const width of [1440, 1280, 1024, 768, 375, 320]) {
   await page("Emulation.setDeviceMetricsOverride", {width, height: 900, deviceScaleFactor: 1, mobile: width < 500});
   await page("Page.navigate", {url: pageURL});
   check(await waitFor("location.href !== 'about:blank' && document.readyState === 'complete' && !document.getElementById('results').hidden"), `${width}px: page did not render`);
@@ -221,9 +221,28 @@ for (const width of [1440, 1024, 375, 320]) {
           pillars: pillars.length,
           barsOk,
           timelineRows: rows.length,
-          activeRows: rows.filter(r => r.dataset.status === "active").length,
+          activeRows: rows.filter(r => r.dataset.status === "active" || r.dataset.status === "review").length,
           hasAllStatuses: ["public", "certified", "active"].every(s => statuses.has(s)),
-          extLinksSafe: extLinks.length >= 4 && extLinks.every(a => a.rel === "noreferrer")
+          extLinksSafe: extLinks.length >= 4 && extLinks.every(a => a.rel === "noreferrer"),
+          critical: (() => {
+            const cp = document.getElementById("critical-path");
+            const strip = document.getElementById("pillar-strip");
+            const timeline = document.getElementById("milestone-timeline");
+            if (!cp || cp.hidden) return {present: false};
+            const box = cp.getBoundingClientRect();
+            const text = cp.innerText || "";
+            return {
+              present: true,
+              afterPillars: Boolean(strip.compareDocumentPosition(cp) & Node.DOCUMENT_POSITION_FOLLOWING),
+              beforeTimeline: Boolean(cp.compareDocumentPosition(timeline) & Node.DOCUMENT_POSITION_FOLLOWING),
+              components: cp.querySelectorAll(".cp-comp").length,
+              tierRows: cp.querySelectorAll(".cp-tier-table tbody tr").length,
+              calibration: cp.querySelectorAll(".cp-cal-list li").length,
+              fits: box.left >= -1 && box.right <= window.innerWidth + 1,
+              wide: Array.from(cp.querySelectorAll("*")).filter(node => node.getBoundingClientRect().right > box.right + 1).length,
+              bareScheme: /\\bHV\\b/.test(text)
+            };
+          })()
         };
       })(),
       livered: (() => {
@@ -269,6 +288,14 @@ for (const width of [1440, 1024, 375, 320]) {
     check(state.programme.timelineRows >= 6 && state.programme.activeRows === 4 && state.programme.hasAllStatuses,
       `${width}px: milestone timeline rows (${state.programme.timelineRows}) or statuses incomplete`);
     check(state.programme.extLinksSafe, `${width}px: external milestone/PR links missing or unsafe rel`);
+    const cp = state.programme.critical;
+    check(cp?.present && cp.afterPillars && cp.beforeTimeline, `${width}px: critical-path panel missing or not between the pillars and the timeline`);
+    if (cp?.present) {
+      check(cp.components === 6 && cp.tierRows >= 6 && cp.calibration >= 3,
+        `${width}px: critical-path blocks incomplete (${cp.components} components, ${cp.tierRows} tier rows, ${cp.calibration} notes)`);
+      check(cp.fits && cp.wide === 0, `${width}px: critical-path panel overflows (${cp.wide} wide nodes)`);
+      check(!cp.bareScheme, `${width}px: bare scheme abbreviation in the critical-path panel`);
+    }
   }
   if (state.livered?.present) {
     check(state.livered.beforeCoverage, `${width}px: #livered must appear before #coverage`);

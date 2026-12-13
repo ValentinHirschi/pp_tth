@@ -18,6 +18,7 @@
       <a class="wordmark" href="#top" aria-label="pp_tth dashboard, top of page">pp<span>_</span>tth</a>
       <nav aria-label="Dashboard sections">
         <a id="progress-nav" href="#programme-progress" hidden>Live Progress</a>
+        <a id="critical-nav" href="#critical-path" hidden>Critical Path</a>
         <a id="livered-nav" href="#livered" hidden>LiveRed &amp; Runtime</a>
         <a href="#coverage">Coverage</a>
         <a id="remaining-nav" href="#remaining" hidden>Topologies &amp; Graphs</a>
@@ -65,10 +66,12 @@
           <div class="prov-legend" aria-label="Status provenance legend">
             <span class="prov-pill prov-public">Public</span>
             <span class="prov-pill prov-certified">Certified</span>
+            <span class="prov-pill prov-review">In review</span>
             <span class="prov-pill prov-active">Active</span>
           </div>
         </div>
         <div id="pillar-strip" class="pillar-grid"></div>
+        <div id="critical-path" class="critical-path" aria-labelledby="critical-path-heading" hidden></div>
         <div id="milestone-timeline" class="timeline-block" hidden></div>
       </section>
       <section id="livered" class="section livered" aria-labelledby="livered-heading" hidden>

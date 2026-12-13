@@ -1,13 +1,13 @@
 {
   "schema": "pp-tth-livered-v1",
-  "updated_utc": "2026-12-13T18:15:00Z",
+  "updated_utc": "2026-12-13T19:00:00Z",
   "basis": "not yet public",
   "title": "LiveRed + RustFlow: per-point reduction & master transport",
   "subtitle": "Live numerical replay of compiled ordered IBP rules coupled to single-vector master transport, contrasted against upfront 5D functional reconstruction (PreRed). All LiveRed metrics below are internal R&D milestones; they set no pipeline state and move no public graph count.",
   "rate_chf_per_core_h": 0.002,
   "programme_progress": {
     "title": "Programme progress across all four active pillars",
-    "subtitle": "Public graph count 2,293 / 4,482 = 51.2% (+42 at daedaf45): the final 42 gg nₗ⁰ two-loop self-energy insertion graphs close family two-loop-self-energy-insertions at 70 / 70; the D0937 = D0939 Stage 3 exact reduction (4,775 / 4,775 words) is independently certified and its exact 122→126 Q(ε) basis bridge is active; all three orders of the 441-graph gg nₗ¹ sum stay below 0.43× gate_B (83494de0).",
+    "subtitle": "Public graph count 2,293 / 4,482 = 51.2% (unchanged at daedaf45). New in v50: a critical-path panel with what is missing for the first full double-virtual matrix element at 500 GeV and how long it is estimated to take; D0937 = D0939 Phase 4C is complete (126 masters to ≥ 52.15 digits) and in clean-room Gemini 4 Neon review, not yet counted.",
     "pillars": [
       {
         "id": "public-graphs",
@@ -32,19 +32,20 @@
       {
         "id": "d0937-closure",
         "kicker": "D0937 = D0939 Final-nₗ¹ Closure",
-        "status": "active",
-        "status_label": "Active · S3 certified · 4C",
-        "metric": "8 / 8 sectors",
-        "percent_text": "100% words",
+        "status": "review",
+        "status_label": "In review · 4C complete",
+        "metric": "126 / 126 masters",
+        "percent_text": "≥ 52.15 digits",
         "progress_pct": 100.0,
-        "bar_label": "Exact red. (certified)",
-        "bar_value": "4,775 / 4,775",
-        "delta": "Stage 4A 100% CERTIFIED-READY (L3) · Stage 3 exact reduction 4,775 / 4,775 words independently CERTIFIED · exact 122→126 Q(ε) basis bridge & Phase 4C A_255 + 126-master solve active",
+        "bar_label": "Phase 4C solve (in review)",
+        "bar_value": "126 / 126",
+        "delta": "Phase 4C COMPLETE: exact A_255(η, ε) + all 126 masters to ≥ 52.15 digits (in clean-room Gemini 4 Neon review, not counted) · Stage 3 exact reduction 4,775 / 4,775 words independently CERTIFIED · exact 122→126 Q(ε) basis bridge active",
         "details": [
           "Stage 4A 100% CERTIFIED-READY (L3): two-pass independent certification by Claude Opus 5.5 verified all 4 subsectors below 255 (s254 74/74, s215 20/20, s235 20/20, s191 40/40) and all 34/34 255-boundary inputs: s254 at 16/16 samples with own inputs, direct |ε| = 1/1024 aliasing floor ≥ 32.74 dig; mask 63 ≥ 68.17 pts / ≥ 58.03 Laurent dig, recovering ζ(5,3) at ε⁴ to 22 dig; the top-swap map z → p1·p2 − z is required when applying s254 at P.",
           "Stage 4B PASS: exact Pm(255) = 142 primes (4,387 bits), 42,081 / 42,081 coefficients verified against 38 fresh primes + 1,826,100 held-out η checks (0 mismatches).",
-          "Active (Claude Opus 5.5): the exact 122→126 Q(ε) basis-change map onto the Phase 4C basis, and Phase 4C: full 18-slice exact symbolic A_255(η, ε) (projected 24.78 CHF; Wave 0 4,500 / 12,410 work units, then Waves 1–2), followed by the final 126-master two-route contour solve.",
-          "Stage 3 exact reduction independently CERTIFIED (Claude Opus 5.5, PASS-WITH-FINDINGS): 4,775 / 4,775 words across all 8 sectors (0 open), 122 surviving masters (GPT 6.3 Astra; 2,244,564 producer dump cells); 0 mismatches across 9,204 fresh-prime cut rows and every table overlap, 12/12 modular + 6/6 exact rational contractions. Finding: 57 masters in ≤ 7-line sectors are not directly in the 126-master basis, so the exact Q(ε) 122→126 map is required (now active). Not yet published or counted."
+          "Phase 4C COMPLETE (Claude Opus 5.5), in clean-room Gemini 4 Neon review, not counted in public totals: all 18 ε-slices of A_255 exact (0 mismatches across 4,460,586 fresh-prime coefficient checks, 168,324 per 4-prime slice); bivariate A_255(η, ε) exact (2,029 entries, 42,081 coefficients; 84,162 held-out + 24,348 fresh replay checks, 0 mismatches); all 126 masters solved by two-route contour flow to ≥ 52.15 digits (Laurent ≥ 43.81 digits); 16.81 CHF new / 28.77 CHF cumulative under the 65 CHF cap. Findings disclosed: the 253 overlap with an earlier independent flow agrees to 28.00 digits minimum, bounded by that flow's boundary inputs.",
+          "Stage 3 exact reduction independently CERTIFIED (Claude Opus 5.5, PASS-WITH-FINDINGS): 4,775 / 4,775 words across all 8 sectors (0 open), 122 surviving masters (GPT 6.3 Astra; 2,244,564 producer dump cells); 0 mismatches across 9,204 fresh-prime cut rows and every table overlap, 12/12 modular + 6/6 exact rational contractions. Finding: 57 masters in ≤ 7-line sectors are not directly in the 126-master basis, so the exact Q(ε) 122→126 map is required (now active). Not yet published or counted.",
+          "Remaining before D0937 = D0939 count: the exact 122→126 Q(ε) basis bridge (active, Claude Opus 5.5), the Phase 4C review verdict, then contraction with the certified Stage 3 reduction and UV / IR assembly (estimated ~3–8 hours, ~0 CHF)."
         ],
         "link": "#closing-path",
         "link_label": "D0937 closing path ↓"
@@ -123,7 +124,7 @@
   },
   "recent_milestones": {
     "title": "Recent milestones & active workstreams",
-    "subtitle": "Dated trajectory of public releases and precision upgrades, independent certifications, upstream Symbolica PRs, D0937 closures, and the 4 active workstreams (not counted in public totals) behind the 2,293 / 4,482 graph count.",
+    "subtitle": "Dated trajectory of public releases and precision upgrades, independent certifications, upstream Symbolica PRs, D0937 closures, and the 4 active or in-review workstreams (not counted in public totals) behind the 2,293 / 4,482 graph count.",
     "items": [
       {
         "id": "active-d0937-basis-bridge-122to126",
@@ -132,6 +133,14 @@
         "stream": "D0937 Basis Bridge",
         "summary": "Active, not counted in public totals: exact Q(ε) basis-change map from the 122 certified Stage 3 masters onto the 126-master Phase 4C basis (57 not directly present: 46 dotted daughters and the differing sector 253 / 254 tops), required before D0937 = D0939 are evaluated.",
         "models": "Claude Opus 5.5"
+      },
+      {
+        "id": "review-d0937-phase4c-a255",
+        "status": "review",
+        "utc": "2026-12-13T18:06:56Z",
+        "stream": "D0937 Masters",
+        "summary": "In review (clean-room Gemini 4 Neon), not counted in public totals: Phase 4C COMPLETE: exact A_255(η, ε) from 18 exact ε-slices (0 fresh-prime mismatches; 2,029 entries, 42,081 coefficients, 84,162 + 24,348 held-out / fresh checks, 0 mismatches) and all 126 masters solved by two-route contour flow to ≥ 52.15 digits (Laurent ≥ 43.81); 16.81 CHF new, 28.77 CHF cumulative (65 CHF cap).",
+        "models": "Claude Opus 5.5 → Gemini 4 Neon (clean-room review)"
       },
       {
         "id": "public-daedaf45-gg-nl0-self-energy-42",
@@ -212,14 +221,6 @@
             "url": "https://github.com/ValentinHirschi/pp_tth/commit/ef490969ff04188a47034422f4e7bcf244fae980"
           }
         ]
-      },
-      {
-        "id": "active-d0937-phase4c-a255",
-        "status": "active",
-        "utc": "2026-12-13T11:33:26Z",
-        "stream": "D0937 Masters",
-        "summary": "Active, not counted in public totals: Phase 4C exact symbolic A_255(η, ε): Wave 0 (4,500 / 12,410 work units) + Waves 1–2 → exact bivariate A_255(η, ε), then the 126-master two-route contour solve (18-slice projection 24.78 CHF); D0937 = D0939 stay partial and are never imputed.",
-        "models": "Claude Opus 5.5"
       },
       {
         "id": "certified-d0937-stage4a-l3",
@@ -1061,7 +1062,7 @@
         "id": "d0937-card",
         "kicker": "Last 2 open gg nₗ¹ graphs · Md5b063bf99",
         "title": "D0937 = D0939 closing path",
-        "badge": "4A L3 · S3 cert · 4C",
+        "badge": "S3 cert · 4C done (review)",
         "badge_tone": "pass",
         "drawing_id": "9c3ea7907140e0a1bf78134d2919657a",
         "drawing_caption": "HEPKit rendering of gg nₗ¹ D0937 (non-planar 8-line light box, Higgs inside loop)",
@@ -1088,8 +1089,8 @@
             "value": "PASS: 142 primes (4,387 bits), 42,081 / 42,081 coefficients verified against 38 fresh primes + 1,826,100 held-out η checks (0 mismatches)"
           },
           {
-            "label": "Phase 4C: exact A_255 active",
-            "value": "Active (Claude Opus 5.5): full 18-slice exact symbolic A_255(η, ε) projected at 24.78 CHF (Wave 0 4,500 / 12,410 work units, then Waves 1–2) → exact bivariate A_255(η, ε) and the 126-master two-route contour solve; D0937 = D0939 stay partial and are never imputed"
+            "label": "Phase 4C: complete (in review)",
+            "value": "Phase 4C COMPLETE (Claude Opus 5.5), in clean-room Gemini 4 Neon review, not counted in public totals: all 18 ε-slices of A_255 exact (0 mismatches across 4,460,586 fresh-prime coefficient checks, 168,324 per 4-prime slice); bivariate A_255(η, ε) exact (2,029 entries, 42,081 coefficients; 84,162 held-out + 24,348 fresh replay checks, 0 mismatches); all 126 masters solved by two-route contour flow to ≥ 52.15 digits (Laurent ≥ 43.81 digits); 16.81 CHF new / 28.77 CHF cumulative under the 65 CHF cap. D0937 = D0939 stay partial and are never imputed."
           }
         ]
       },
@@ -1192,5 +1193,181 @@
         ]
       }
     ]
+  },
+  "critical_path": {
+    "title": "Critical path to the first full double-virtual matrix element (500 GeV)",
+    "subtitle": "What is still missing for the first complete pp → tt̄H double-virtual matrix element at the archived 500 GeV benchmark point, and how long it is estimated to take. Graph, family and master counts are computed from the public inventories on every regeneration; wall-time and cost ranges are estimates anchored to measured costs (see the calibration note), not guarantees.",
+    "formula": "H⁽²⁾ = 2 Re(M⁽⁰⁾* M⁽²⁾) + |M⁽¹⁾|² + UV + IR",
+    "point": "500 GeV",
+    "eta_headline": "~2.5–4 weeks",
+    "eta_headline_label": "estimated to the first full ME at 500 GeV (optimistic 10–14 days)",
+    "components": [
+      {
+        "id": "one-loop-squared",
+        "title": "One-loop squared |M⁽¹⁾|²",
+        "scope": "nₗ², nₗ¹ and nₗ⁰ in q q̄ and gg",
+        "milestones": [
+          "gg-one_loop_square-2",
+          "gg-one_loop_square-1",
+          "gg-one_loop_square-0",
+          "qqbar-one_loop_square-2",
+          "qqbar-one_loop_square-1",
+          "qqbar-one_loop_square-0"
+        ],
+        "state": "complete",
+        "eta": "Done",
+        "cost": "—",
+        "note": "All six channel × flavour-power coefficients are public."
+      },
+      {
+        "id": "double-virtual-nl2",
+        "title": "nₗ² double virtual",
+        "scope": "q q̄ and gg: bare two-loop × Born, UV counterterms and Catani IR subtraction",
+        "milestones": [
+          "gg-double_virtual-2",
+          "qqbar-double_virtual-2"
+        ],
+        "state": "complete",
+        "eta": "Done",
+        "cost": "—",
+        "note": "Both channels complete and public."
+      },
+      {
+        "id": "double-virtual-nl1",
+        "title": "nₗ¹ double virtual",
+        "scope": "Last pair D0937 = D0939: Stage 3 reduction certified; Phase 4C 126-master solve complete, in clean-room Gemini 4 Neon review",
+        "cells": [
+          "qqbar-two_loop_born-1",
+          "gg-two_loop_born-1"
+        ],
+        "state": "final",
+        "eta": "~3–8 hours",
+        "cost": "~0 CHF",
+        "note": "Local certification, contraction with the certified reduction, then UV / IR assembly."
+      },
+      {
+        "id": "double-virtual-qqbar-nl0",
+        "title": "q q̄ nₗ⁰ double virtual",
+        "scope": "Mostly planar families shared with gg",
+        "cells": [
+          "qqbar-two_loop_born-0"
+        ],
+        "nonplanar_inventory": "nonplanar",
+        "state": "open",
+        "eta": "~2–4 days",
+        "cost": "~150–400 CHF pay-as-you-go",
+        "note": "Few non-planar graphs; most families are reduced together with their gg counterparts."
+      },
+      {
+        "id": "double-virtual-gg-nl0",
+        "title": "gg nₗ⁰ double virtual",
+        "scope": "Completes the first full five-flavour pp → tt̄H double-virtual matrix element at 500 GeV",
+        "cells": [
+          "gg-two_loop_born-0"
+        ],
+        "state": "bottleneck",
+        "eta": "~2.5–4 weeks (optimistic 10–14 days)",
+        "cost": "~1,500–3,000 CHF (optimistic ~800–1,500 CHF)",
+        "note": "Family by family in the order of attack below; the non-planar 5–6-top tier carries the largest uncertainty."
+      },
+      {
+        "id": "uv-ir",
+        "title": "UV counterterms + Catani IR subtraction",
+        "scope": "Verified on nₗ² and on the 441-graph gg nₗ¹ sum",
+        "state": "ready",
+        "eta": "Automatic",
+        "cost": "~0 CHF",
+        "note": "Applied automatically once each bare channel sum lands."
+      }
+    ],
+    "tiers_title": "Why 51.2% of graphs is not 51.2% of the remaining compute",
+    "tiers_subtitle": "Open graphs grouped by the audited 8-propagator maximal integral families they need. Cost grows with the number of massive top lines and with non-planarity, not with the graph count.",
+    "non_family": {
+      "title": "Non-family remainder (one-loop products + massless bubble insertions)",
+      "groups": [
+        "one-loop-products",
+        "massless-bubble-insertions"
+      ],
+      "difficulty": "In production now (~hours)",
+      "note": "No two-loop family reduction needed."
+    },
+    "tiers": [
+      {
+        "id": "planar-3-4",
+        "title": "Planar 8-line, 3–4 massive top lines",
+        "planar": true,
+        "top_lines": [
+          3,
+          4
+        ],
+        "tone": "moderate",
+        "difficulty": "Moderate",
+        "note": "High subsector sharing between families."
+      },
+      {
+        "id": "planar-5-6",
+        "title": "Planar 8-line, 5–6 massive top lines",
+        "planar": true,
+        "top_lines": [
+          5,
+          6
+        ],
+        "tone": "moderate",
+        "difficulty": "Moderate–hard",
+        "note": "Closed top loops raise numerator rank."
+      },
+      {
+        "id": "nonplanar-2-3",
+        "title": "Non-planar 8-line, 2–3 massive top lines",
+        "planar": false,
+        "top_lines": [
+          2,
+          3
+        ],
+        "tone": "hard",
+        "difficulty": "Hard",
+        "note": "The 2-top family Md5b063bf99 (D0937) is already solved at ~34 CHF / ~1 day (in review)."
+      },
+      {
+        "id": "nonplanar-4",
+        "title": "Non-planar 8-line, 4 massive top lines",
+        "planar": false,
+        "top_lines": [
+          4
+        ],
+        "tone": "hard",
+        "difficulty": "Hard",
+        "note": "Not yet benchmarked at full rank."
+      },
+      {
+        "id": "nonplanar-5-6",
+        "title": "Non-planar 8-line, 5–6 massive top lines",
+        "planar": false,
+        "top_lines": [
+          5,
+          6
+        ],
+        "tone": "hardest",
+        "difficulty": "Hardest · highest risk",
+        "note": "No family in this tier has been reduced at full rank yet."
+      }
+    ],
+    "calibration": {
+      "title": "Calibration basis and unmeasured risks",
+      "items": [
+        {
+          "label": "Estimates, not guarantees",
+          "text": "Wall-time and CHF ranges are empirical estimates anchored to measured costs: non-planar 2-top family Md5b063bf99 (D0937 = D0939) 5.45 CHF IBP + 28.77 CHF Phase 4 A_255 and 126-master AMFlow solve ≈ 34 CHF / ~1 day; planar 8-line families ~2–8 CHF and hours each."
+        },
+        {
+          "label": "Largest unmeasured risk",
+          "text": "No non-planar 8-line top sector with 5–6 massive top lines has been reduced at full rank yet: IBP / differential-equation reduction memory and prime height on those families, and the closed-top-loop numerator rank of the open gg graphs, are unmeasured. AMFlow evaluates elliptic sectors numerically, without polylogarithms."
+        },
+        {
+          "label": "Scope of these ETAs",
+          "text": "They cover the first complete benchmark point (500 GeV). Scaling to a 15k-point phenomenological grid additionally needs LiveRed compiled and optimised across all maximal families."
+        }
+      ]
+    }
   }
 }

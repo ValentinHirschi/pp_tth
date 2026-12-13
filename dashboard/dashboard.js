@@ -1960,10 +1960,10 @@ function buildScalingChart(spec, rate) {
   return card;
 }
 
-const provenanceLabels = {public: "Public", certified: "Certified", active: "Active"};
+const provenanceLabels = {public: "Public", certified: "Certified", review: "In review", active: "Active"};
 
 function provenancePill(status, label) {
-  const cls = {public: "prov-public", certified: "prov-certified", active: "prov-active"}[status] || "prov-active";
+  const cls = {public: "prov-public", certified: "prov-certified", review: "prov-review", active: "prov-active"}[status] || "prov-active";
   const pill = element("span", "prov-pill " + cls, label || provenanceLabels[status] || status);
   pill.dataset.status = status;
   return pill;
@@ -2055,8 +2055,9 @@ function renderProgrammeProgress() {
     const activeCount = ms.items.filter(item => item.status === "active").length;
     const publicCount = ms.items.filter(item => item.status === "public").length;
     const certCount = ms.items.filter(item => item.status === "certified").length;
+    const reviewCount = ms.items.filter(item => item.status === "review").length;
     const counts = element("span", "timeline-counts numeric",
-      activeCount + " active · " + publicCount + " public · " + certCount + " certified");
+      activeCount + " active · " + (reviewCount ? reviewCount + " in review · " : "") + publicCount + " public · " + certCount + " certified");
     head.append(titleGroup, counts);
 
     const wrap = element("div", "timeline-wrap");
@@ -2073,7 +2074,7 @@ function renderProgrammeProgress() {
       const row = tbody.insertRow();
       row.id = "milestone-" + item.id;
       row.dataset.status = item.status;
-      if (item.status === "active") row.className = "timeline-row-active";
+      if (item.status === "active" || item.status === "review") row.className = "timeline-row-" + item.status;
 
       const cStatus = row.insertCell();
       cStatus.dataset.label = "Status";
@@ -2113,8 +2114,150 @@ function renderProgrammeProgress() {
     tlBlock.hidden = false;
   }
 
+  renderCriticalPath();
   section.hidden = false;
   if (byId("progress-nav")) byId("progress-nav").hidden = false;
+}
+
+// Critical path to the first full double-virtual matrix element. Every count comes from data.json, which
+// generate.py computes from the remaining-work inventories; only the estimate ranges are written by hand.
+function renderCriticalPath() {
+  const cp = snapshot.livered?.critical_path;
+  const block = byId("critical-path");
+  if (!cp || !block) return;
+  const sum = cp.summary;
+  const head = element("div", "cp-head");
+  const titleGroup = element("div", "cp-title");
+  const h3 = element("h3", "", cp.title);
+  h3.id = "critical-path-heading";
+  titleGroup.append(h3, element("p", "", cp.subtitle));
+  const kpis = element("div", "cp-kpis");
+  const kpi = (value, label) => {
+    const box = element("div", "cp-kpi");
+    box.append(element("span", "numeric cp-kpi-value", value), element("span", "cp-kpi-label", label));
+    return box;
+  };
+  kpis.append(
+    kpi(count(sum.complete) + " / " + count(sum.graphs), "graphs public (" + sum.percent.toFixed(1) + "%)"),
+    kpi(count(sum.open), "graphs open"),
+    kpi(count(sum.maximal_open) + " / " + count(sum.maximal_families), "maximal families still open"),
+    kpi(cp.eta_headline, cp.eta_headline_label));
+  head.append(titleGroup, kpis);
+
+  // 1. Six-component completion matrix
+  const matrix = element("div", "cp-block");
+  const mHead = element("div", "cp-block-head");
+  mHead.append(element("h4", "", "1 · Six-component physical completion"), element("code", "cp-formula", cp.formula));
+  const grid = element("div", "cp-components");
+  const stateLabel = {complete: "100% complete", final: "Final pair", open: "Open", bottleneck: "Main bottleneck", ready: "Verified · ready"};
+  for (const comp of cp.components) {
+    const card = element("article", "cp-comp cp-state-" + comp.state);
+    card.id = "cp-" + comp.id;
+    const top = element("div", "cp-comp-top");
+    top.append(element("span", "cp-comp-title", comp.title), element("span", "cp-chip cp-chip-" + comp.state, stateLabel[comp.state] || comp.state));
+    card.append(top);
+    if (comp.cells?.length) {
+      const pct = comp.graphs ? 100 * comp.complete / comp.graphs : 0;
+      const meta = element("div", "cp-comp-count");
+      meta.append(element("span", "numeric cp-comp-num", count(comp.complete) + " / " + count(comp.graphs)),
+        element("span", "numeric cp-comp-open", count(comp.open) + " open"));
+      const track = element("div", "pillar-bar-track cp-track");
+      track.setAttribute("role", "progressbar");
+      track.setAttribute("aria-label", comp.title + ": " + count(comp.complete) + " of " + count(comp.graphs) + " graphs");
+      track.setAttribute("aria-valuemin", "0");
+      track.setAttribute("aria-valuemax", "100");
+      track.setAttribute("aria-valuenow", pct.toFixed(1));
+      const fill = element("span", "pillar-bar-fill cp-fill-" + comp.state);
+      fill.style.width = pct.toFixed(2) + "%";
+      track.append(fill);
+      card.append(meta, track);
+      const parts = comp.cells.map(c => (c.cell.startsWith("gg") ? "gg" : "q q̄") + " " + count(c.complete) + " / " + count(c.graphs) +
+        (c.cell.endsWith("-1") && c.partial_names.length ? " (open: " + c.partial_names.join(" = ") + ")" : ""));
+      if (comp.nonplanar_open != null) parts.push("only " + count(comp.nonplanar_open) + " open non-planar graphs");
+      card.append(element("p", "cp-comp-cells numeric", parts.join(" · ")));
+    } else {
+      const meta = element("div", "cp-comp-count");
+      meta.append(element("span", "numeric cp-comp-num", comp.state === "complete" ? "100%" : "Ready"),
+        element("span", "cp-comp-open", comp.milestones.length ? comp.milestones.length + " public coefficients" : ""));
+      card.append(meta);
+    }
+    card.append(element("p", "cp-comp-scope", comp.scope));
+    const eta = element("dl", "cp-eta");
+    const pair = (k, v) => { const row = element("div"); row.append(element("dt", "", k), element("dd", "numeric", v)); return row; };
+    eta.append(pair("ETA", comp.eta), pair("Cost", comp.cost));
+    card.append(eta, element("p", "cp-comp-note", comp.note));
+    grid.append(card);
+  }
+  matrix.append(mHead, grid);
+
+  // 2. Tier table: why graph share is not compute share
+  const tiersBlock = element("div", "cp-block");
+  const tHead = element("div", "cp-block-head");
+  tHead.append(element("h4", "", "2 · " + cp.tiers_title));
+  tiersBlock.append(tHead);
+  tiersBlock.append(element("p", "cp-block-sub",
+    cp.tiers_subtitle + " Audited " + count(sum.maximal_families) + " maximal 8-propagator families: " + count(sum.maximal_closed) +
+    " closed, " + count(sum.maximal_open) + " open; new genuine masters " + sum.masters_estimate.replace(/^about /, "~") +
+    " estimated (upper count " + count(sum.masters_new_upper) + ", ≤ " + count(sum.masters_not_in_published_upper) +
+    " outside published literature)."));
+  const wrap = element("div", "timeline-wrap cp-tier-wrap");
+  const table = element("table", "timeline-table cp-tier-table");
+  table.append(element("caption", "sr-only", cp.tiers_title));
+  const thead = table.createTHead().insertRow();
+  for (const col of ["Tier", "Open families", "Open graphs", "New masters (upper)", "Difficulty"]) {
+    const th = element("th", "", col);
+    th.scope = "col";
+    thead.append(th);
+  }
+  const tbody = table.createTBody();
+  const addRow = (tone, title, families, graphs, masters, difficulty, note) => {
+    const row = tbody.insertRow();
+    row.className = "cp-tier cp-tone-" + tone;
+    const cells = [["Tier", title, "cp-tier-title"], ["Open families", families, "numeric"], ["Open graphs", graphs, "numeric cp-tier-graphs"],
+      ["New masters (upper)", masters, "numeric"]];
+    for (const [label, text, cls] of cells) {
+      const td = row.insertCell();
+      td.dataset.label = label;
+      td.className = cls;
+      td.textContent = text;
+    }
+    const td = row.insertCell();
+    td.dataset.label = "Difficulty";
+    td.append(element("span", "cp-chip cp-tone-chip-" + tone, difficulty), element("span", "cp-tier-note", note));
+  };
+  const nf = cp.non_family;
+  addRow("now", nf.title, "—", count(nf.open) + " (" + count(nf.not_started) + " not started + " + count(nf.partial) + " partial" +
+    (nf.partial_names.length ? " " + nf.partial_names.join(", ") : "") + ")", "—", nf.difficulty, nf.note);
+  for (const tier of cp.tiers) {
+    const split = tier.by_top_lines.length > 1
+      ? " (" + tier.by_top_lines.map(b => count(b.families) + " " + b.top_lines + "-top").join(" + ") + ")" : "";
+    let note = tier.note;
+    if (tier.tone === "hardest") note += " " + count(sum.elliptic_flag_classes) + " sector classes across the " + count(sum.maximal_open) + " open families carry an elliptic-sunrise flag.";
+    addRow(tier.tone, tier.title, count(tier.families) + split, count(tier.graphs_open), "≤ " + count(tier.masters_new_upper), tier.difficulty, note);
+  }
+  wrap.append(table);
+  tiersBlock.append(wrap);
+
+  // 3. Calibration basis and unmeasured risks
+  const cal = element("div", "cp-block cp-calibration");
+  const cHead = element("div", "cp-block-head");
+  cHead.append(element("h4", "", "3 · " + cp.calibration.title));
+  const list = element("ul", "cp-cal-list");
+  for (const item of cp.calibration.items) {
+    const li = element("li");
+    let text = item.text;
+    if (/unmeasured risk/i.test(item.label)) {
+      text += " Scope of that risk: " + count(sum.hardest_families) + " open non-planar 5–6-top families (" + count(sum.hardest_graphs_open) +
+        " open graphs) and " + count(sum.gg_closed_top_loop_open) + " open gg nₗ⁰ closed-top-loop graphs.";
+    }
+    li.append(element("strong", "", item.label + ": "), document.createTextNode(text));
+    list.append(li);
+  }
+  cal.append(cHead, list);
+
+  block.replaceChildren(head, matrix, tiersBlock, cal);
+  block.hidden = false;
+  if (byId("critical-nav")) byId("critical-nav").hidden = false;
 }
 
 function renderLiveRed() {

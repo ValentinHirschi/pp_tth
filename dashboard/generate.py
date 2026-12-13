@@ -2,6 +2,7 @@
 """Build the static scientific dashboard from the catalogue and pinned Git objects."""
 
 import argparse
+from collections import Counter
 from copy import deepcopy
 from datetime import datetime, timezone
 import gzip
@@ -1383,7 +1384,178 @@ LIVERED_BAD_127 = re.compile(r"127[- ]bit", re.I)
 LIVERED_TRACK_STATUSES = ("baseline", "done", "in_flight", "planned")
 LIVERED_ASSET_STATUSES = ("verified", "in_flight", "planned")
 LIVERED_BAR_KINDS = ("measured", "component", "expected")
-PROGRAMME_STATUSES = ("public", "certified", "active")
+PROGRAMME_STATUSES = ("public", "certified", "review", "active")
+CRITICAL_STATES = ("complete", "final", "open", "bottleneck", "ready")
+CRITICAL_TONES = ("now", "moderate", "hard", "hardest")
+OPEN_STATES = ("partial", "in_progress", "not_started")
+
+
+def _open_count(progress):
+    return sum(progress[state] for state in OPEN_STATES)
+
+
+def critical_path_view(spec, directory, milestone_rows):
+    """The "critical path to the first full double-virtual ME" panel (livered.json critical_path).
+
+    Every graph, family and master count is computed here from remaining/families.json, the per-cell graph views and
+    their *-items.jsonl tables, and the catalogue milestones, so a recount keeps the panel in sync. The spec carries
+    only titles, the estimated wall time and cost ranges and their calibration notes."""
+    where = "livered.json critical_path"
+    if not isinstance(spec, dict):
+        raise ValueError(f"{where}: expected an object")
+    for key in ("title", "subtitle", "formula", "point", "eta_headline", "eta_headline_label", "tiers_title",
+                "tiers_subtitle"):
+        text_value(spec, key, where)
+    directory = Path(directory)
+    families = json.loads((directory / "families.json").read_bytes())
+    milestones = {row["id"]: row for row in milestone_rows}
+    cells = {name: families["cells"][name] for name in families["cells"]}
+    items = {}
+    for name in cells:
+        path = directory / f"{name}-items.jsonl"
+        items[name] = [json.loads(line) for line in path.read_text().splitlines() if line.strip()] if path.is_file() else []
+        tally = Counter(row["status"] for row in items[name])
+        if items[name] and dict(tally) != {k: v for k, v in cells[name]["progress"].items() if v}:
+            raise ValueError(f"{where}: {path.name} disagrees with families.json cell progress")
+
+    def cell_summary(name):
+        progress = cells[name]["progress"]
+        return {"cell": name, "graphs": cells[name]["graphs"], "complete": progress["complete"],
+                "partial": progress["partial"], "open": _open_count(progress),
+                "partial_names": sorted(row["name"] for row in items[name] if row["status"] == "partial")}
+
+    components = []
+    seen = set()
+    for idx, comp in enumerate(object_list(spec.get("components"), f"{where}.components")):
+        lbl = f"{where}.components[{idx}]"
+        cid = text_value(comp, "id", lbl)
+        if not kebab(cid) or cid in seen:
+            raise ValueError(f"{lbl}: id must be unique kebab-case")
+        seen.add(cid)
+        for key in ("title", "scope", "eta", "cost", "note"):
+            text_value(comp, key, lbl)
+        state = comp.get("state")
+        if state not in CRITICAL_STATES:
+            raise ValueError(f"{lbl}: state must be one of {', '.join(CRITICAL_STATES)}")
+        out = deepcopy(comp)
+        ids = comp.get("milestones") or []
+        unknown = [m for m in ids if m not in milestones]
+        if unknown:
+            raise ValueError(f"{lbl}: unknown milestones {unknown}")
+        out["milestones"] = [{"id": m, "status": milestones[m]["status"]} for m in ids]
+        if state == "complete" and (not ids or any(milestones[m]["status"] != "complete" for m in ids)):
+            raise ValueError(f"{lbl}: state complete needs every listed milestone complete")
+        names = comp.get("cells") or []
+        if any(name not in cells for name in names):
+            raise ValueError(f"{lbl}: unknown cells {[n for n in names if n not in cells]}")
+        out["cells"] = [cell_summary(name) for name in names]
+        if state != "complete" and state != "ready" and not names:
+            raise ValueError(f"{lbl}: an unfinished component needs graph cells")
+        if names:
+            out["graphs"] = sum(c["graphs"] for c in out["cells"])
+            out["complete"] = sum(c["complete"] for c in out["cells"])
+            out["open"] = sum(c["open"] for c in out["cells"])
+            if state == "complete" and out["open"]:
+                raise ValueError(f"{lbl}: state complete with open graphs")
+        nonplanar = comp.get("nonplanar_inventory")
+        if nonplanar is not None:
+            rows = [row for name in names for row in items[name]]
+            out["nonplanar_open"] = sum(1 for row in rows if row["status"] != "complete" and nonplanar in row["family"])
+        components.append(out)
+
+    groups = {group["id"]: group for group in families["groups"]}
+    nf = spec.get("non_family")
+    if not isinstance(nf, dict):
+        raise ValueError(f"{where}: missing non_family")
+    for key in ("title", "difficulty", "note"):
+        text_value(nf, key, f"{where}.non_family")
+    nf_groups = text_list(nf.get("groups"), f"{where}.non_family.groups")
+    if not nf_groups or any(g not in groups for g in nf_groups):
+        raise ValueError(f"{where}.non_family: groups must name families.json groups")
+    non_family = deepcopy(nf)
+    non_family["by_group"] = [{"id": g, "count": groups[g]["count"], "complete": groups[g]["progress"]["complete"],
+                               "open": _open_count(groups[g]["progress"]),
+                               "partial": groups[g]["progress"]["partial"] + groups[g]["progress"]["in_progress"],
+                               "not_started": groups[g]["progress"]["not_started"]} for g in nf_groups]
+    non_family["open"] = sum(g["open"] for g in non_family["by_group"])
+    non_family["not_started"] = sum(g["not_started"] for g in non_family["by_group"])
+    non_family["partial"] = sum(g["partial"] for g in non_family["by_group"])
+    non_family["partial_names"] = sorted(row["name"] for rows in items.values() for row in rows
+                                         if row.get("group") in nf_groups and row["status"] != "complete"
+                                         and row["status"] != "not_started")
+
+    maximal = families["maximal_families"]
+    open_families = [f for f in maximal if _open_count(f["progress"])]
+    tiers, claimed = [], set()
+    for idx, tier in enumerate(object_list(spec.get("tiers"), f"{where}.tiers")):
+        lbl = f"{where}.tiers[{idx}]"
+        tid = text_value(tier, "id", lbl)
+        for key in ("title", "difficulty", "note"):
+            text_value(tier, key, lbl)
+        if tier.get("tone") not in CRITICAL_TONES:
+            raise ValueError(f"{lbl}: tone must be one of {', '.join(CRITICAL_TONES)}")
+        tops = tier.get("top_lines")
+        if not isinstance(tier.get("planar"), bool) or not isinstance(tops, list) or not tops or \
+                not all(isinstance(t, int) and not isinstance(t, bool) for t in tops):
+            raise ValueError(f"{lbl}: planar must be a boolean and top_lines a list of integers")
+        members = [f for f in open_families if f["planar"] is tier["planar"] and f["n_top_lines"] in tops
+                   and f["n_lines"] == tier.get("lines", 8)]
+        if any(f["id"] in claimed for f in members):
+            raise ValueError(f"{lbl}: overlaps an earlier tier")
+        claimed.update(f["id"] for f in members)
+        out = deepcopy(tier)
+        out["families"] = len(members)
+        out["graphs_open"] = sum(_open_count(f["progress"]) for f in members)
+        out["graphs_assigned"] = sum(f["graphs_assigned"] for f in members)
+        out["by_top_lines"] = [{"top_lines": t, "families": sum(1 for f in members if f["n_top_lines"] == t),
+                                "graphs_open": sum(_open_count(f["progress"]) for f in members if f["n_top_lines"] == t)}
+                               for t in tops]
+        out["started"] = sum(1 for f in members if f["progress"]["complete"] or f["progress"]["partial"])
+        out["masters_new_upper"] = sum((f.get("masters") or {}).get("counts", {}).get("new_genuine_masters", 0) or 0
+                                       for f in members)
+        tiers.append(out)
+    if claimed != {f["id"] for f in open_families}:
+        raise ValueError(f"{where}: tiers must cover every open maximal family "
+                         f"(missing {sorted({f['id'] for f in open_families} - claimed)})")
+    two_loop_open = _open_count(groups["two-loop-families"]["progress"])
+    if sum(t["graphs_open"] for t in tiers) != two_loop_open:
+        raise ValueError(f"{where}: tier graphs do not add up to the open two-loop-families group")
+
+    audit = families["totals"]["masters"]["audit"]
+    gg0 = "gg-two_loop_born-0"
+    closed_top = sum(1 for row in items.get(gg0, []) if row["status"] != "complete"
+                     and row["family"].startswith("coupled-top-loop"))
+    all_graphs = sum(c["graphs"] for c in cells.values())
+    complete = sum(c["progress"]["complete"] for c in cells.values())
+    if all_graphs - complete != families["totals"]["graphs"]["open_now"]:
+        raise ValueError(f"{where}: open graphs disagree with families.json totals")
+    if non_family["open"] + two_loop_open != families["totals"]["graphs"]["open_now"]:
+        raise ValueError(f"{where}: non-family remainder plus tiers must equal every open graph")
+    hardest = [t for t in tiers if t["tone"] == "hardest"]
+    summary = {
+        "graphs": all_graphs, "complete": complete, "open": all_graphs - complete,
+        "percent": round(100 * complete / all_graphs, 1),
+        "maximal_families": len(maximal), "maximal_closed": len(maximal) - len(open_families),
+        "maximal_open": len(open_families),
+        "masters_estimate": audit["estimate"], "masters_new_upper": audit["new_genuine_upper"],
+        "masters_not_in_published_upper": audit["not_in_published_upper"],
+        "elliptic_flag_classes": audit["elliptic_flag_classes"],
+        "gg_closed_top_loop_open": closed_top,
+        "hardest_families": sum(t["families"] for t in hardest),
+        "hardest_graphs_open": sum(t["graphs_open"] for t in hardest),
+    }
+
+    calibration = spec.get("calibration")
+    if not isinstance(calibration, dict):
+        raise ValueError(f"{where}: missing calibration")
+    text_value(calibration, "title", f"{where}.calibration")
+    for idx, note in enumerate(object_list(calibration.get("items"), f"{where}.calibration.items")):
+        for key in ("label", "text"):
+            text_value(note, key, f"{where}.calibration.items[{idx}]")
+    result = {key: deepcopy(spec[key]) for key in ("title", "subtitle", "formula", "point", "eta_headline",
+                                                     "eta_headline_label", "tiers_title", "tiers_subtitle", "calibration")}
+    result.update({"components": components, "non_family": non_family, "tiers": tiers, "summary": summary})
+    return result
 
 
 def _check_https_links(items, label):
@@ -1628,6 +1800,11 @@ def build(catalogue, remaining=REMAINING, livered=None):
         drawing_ids = set(result["remaining"].get("drawings", ()))
     if livered is not None and Path(livered).is_file():
         result["livered"] = build_livered(json.loads(Path(livered).read_bytes()), drawing_ids)
+        if "critical_path" in result["livered"]:
+            if "remaining" not in result:
+                raise ValueError("livered.json critical_path needs the remaining-work inventories")
+            result["livered"]["critical_path"] = critical_path_view(result["livered"]["critical_path"], Path(remaining),
+                                                                    result["milestones"])
     return result
 
 
