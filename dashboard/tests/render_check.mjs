@@ -285,7 +285,7 @@ for (const width of [1440, 1280, 1024, 768, 375, 320]) {
   if (state.programme?.present) {
     check(state.programme.beforeLiveRed, `${width}px: #programme-progress must appear before #livered`);
     check(state.programme.pillars === 4 && state.programme.barsOk, `${width}px: expected 4 pillar cards with valid bars, got ${state.programme.pillars}`);
-    check(state.programme.timelineRows >= 6 && state.programme.activeRows === 2 && state.programme.hasAllStatuses,
+    check(state.programme.timelineRows >= 6 && state.programme.activeRows === 1 && state.programme.hasAllStatuses,
       `${width}px: milestone timeline rows (${state.programme.timelineRows}) or statuses incomplete`);
     check(state.programme.extLinksSafe, `${width}px: external milestone/PR links missing or unsafe rel`);
     const cp = state.programme.critical;

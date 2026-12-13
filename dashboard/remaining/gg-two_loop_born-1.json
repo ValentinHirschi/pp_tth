@@ -2,8 +2,8 @@
  "schema": "pp-tth-remaining-inventory-v1",
  "cell": "gg-two_loop_born-1",
  "as_of": {
-  "origin_main": "f01155a118720b1888703af76b4de468c0e8c856",
-  "utc": "2026-12-12T09:52:39Z"
+  "origin_main": "ebfed0500028f42483dae9ad7231e69522d76a8f",
+  "utc": "2026-12-13T21:40:00Z"
  },
  "unit": "graphs",
  "total": {
@@ -1832,10 +1832,10 @@
    "title": "Light box on both beams, two gluons to the top line",
    "description": "Light-quark box carrying both beams; its two other gluons attach to the open top line. Six have the Higgs between them (D0934-D0939; 8-line two-top families: two planar pairs and the non-planar T1 pair D0937/D0939); 12 have the Higgs outside the loop (7-line one-top families; 4 non-planar).",
    "count": 18,
-   "status": "partial",
+   "status": "complete",
    "progress": {
-    "complete": 16,
-    "partial": 2,
+    "complete": 18,
+    "partial": 0,
     "in_progress": 0,
     "not_started": 0
    },
@@ -1891,7 +1891,7 @@
      "scope": "archived 500 GeV event"
     },
     {
-     "what": "The last two directions of the main seven-line sector in the T1 basis (T1[7], T1[8]): all 36 of its directions are now public, projected at the archived event for both flavour sectors through eps^0, exact in eps, with an independent review (one parent row at one point, not an amplitude)",
+     "what": "The last two directions of the main seven-line sector in the T1 basis (T1[7], T1[8]): all 36 of its directions are now public, projected at the archived event for both flavour sectors through eps^0, exact in eps, with an independent review (one row of the enclosing sector at one point, not an amplitude)",
      "commit": "4bf88e375fd03fdc06d2a3a75fcc5da51d9294eb",
      "path": "reduction/sector247_common_native148/README.md",
      "board_post": null,
@@ -1952,18 +1952,28 @@
      "path": "benchmarks/md5b063bf99-d0943-d0945/README.md",
      "board_post": null,
      "scope": "archived 500 GeV event only, eps^-4 to eps^0, four charts (mu^2 = 1 and mu = m_t, raw and exp), both signed components; single Feynman-gauge graphs (not gauge invariant); all released with labels; eps^-4 to eps^-2 VERIFIED-ZERO (shipped as 0 +- bound); D0945 = D0943 computed directly"
-    }
-   ],
-   "in_flight": [
+    },
     {
-     "what": "Reduction tables at numerator rank four, in five kinematic invariants, for two five-line sectors (135 integrals each): reviewed privately; a public release is prepared but not pushed, pending a decision on where its data are hosted"
+     "what": "GAUGE-DEPENDENT SUBSET: bare Born interference of the last 2 open graphs of the cell, the non-planar Md5b063bf99 pair D0937 and D0939 (stable ids 9c3ea7907140e0a1bf78134d2919657a and 93d3e33e72a58a17083dcf44f8afdd64; D0939 = D0937 identically to all orders in eps), per graph, from the certified Stage 3 exact reduction, the Phase 4C 126 masters and the exact T(eps) basis bridge, three-model certification chain (Claude Opus 5.5, GPT 6.3 Astra, Gemini 4 Neon), with errata v2 of D0943 / D0945 and D0949 / D0951 (1/m_t -> 1/m_t^2) and a standard-library verifier",
+     "commit": "bdcc0db053ada5532ddfd99e667ec2aeeace93b6",
+     "path": "benchmarks/md5b063bf99-d0937-d0939/README.md",
+     "board_post": null,
+     "scope": "archived 500 GeV event only, eps^-4 to eps^0, four charts (mu^2 = 1 and mu = m_t, raw and exp), physically normalised 1/((16 pi^2)^2 m_t^2) in GeV^-2; single Feynman-gauge graphs (not gauge invariant); both released with labels; uncertainties (25.71 digits at eps^-1, 27.62 digits at eps^0) from a conservative 10x Cauchy-aliasing growth model, not a formal remainder proof"
+    },
+    {
+     "what": "Channel closure: the complete 443-graph gg n_l^1 two-loop sum re-assembled from the live public packages; all 16 blind Catani and Becher-Neubert pole components pass, 4D RGE passes, and the finite remainder H^(2,gg,n_l^1) is public with labels (0 new graphs)",
+     "commit": "ebfed0500028f42483dae9ad7231e69522d76a8f",
+     "path": "benchmarks/gg-nl1-443-finite-remainder/README.md",
+     "board_post": null,
+     "scope": "archived 500 GeV event only; new_graphs = 0; upgraded 58-digit one-loop M1(eps^1) masters, binary64 one-loop coefficients (floor disclosed); legacy budget kept side by side"
     }
    ],
-   "remains": "Six boxes: 10,672 integrals that are not scaleless, and every contribution of higher sectors produced by the reduction, for all other seven-line sectors (the main seven-line sector is public in all 36 directions). Of the 12 boxes with the Higgs outside the loop, four are public through the T1-family release (benchmarks/t1-family-born-values): all four are complete (D0942 since 10 Dec 2026; D0941, D0946 and D0950 with the exact-numerator release of 11 Dec 2026); D0940 and D0944 are complete with the direct-chart T1 release benchmarks/t1-direct-chart-s253 (11 Dec 2026; sector 253, a gauge-dependent subset, archived 500 GeV only, with labels); D0947 and D0948 are complete with the direct-chart T1 release benchmarks/t1-direct-chart-s251-s255 (11 Dec 2026; sector 251, a gauge-dependent subset, archived 500 GeV only, with labels); the last four, the non-planar Md5b063bf99 graphs D0949 and D0951 (benchmarks/md5b063bf99-d0949-d0951) and D0943 and D0945 (benchmarks/md5b063bf99-d0943-d0945), are complete since 12 Dec 2026 (pure-Rust auxiliary-mass-flow masters, a gauge-dependent subset, archived 500 GeV only, with labels), so all 12 Higgs-outside boxes are complete. The T1-family graphs D0934 and D0938 are complete with the release of the five graphs held for new tables (11 Dec 2026), and D0935 and D0936 with the direct-chart T1 release benchmarks/t1-direct-chart-s255-final5 (11 Dec 2026; sector 255, a gauge-dependent subset, archived 500 GeV only, with labels); of the six boxes with the Higgs between the gluons only D0937 and D0939 remain, partial. D0937 and D0939 are the last two open graphs of the whole gg nₗ¹ cell.",
+   "in_flight": [],
+   "remains": "Six boxes: 10,672 integrals that are not scaleless, and every contribution of higher sectors produced by the reduction, for all other seven-line sectors (the main seven-line sector is public in all 36 directions). Of the 12 boxes with the Higgs outside the loop, four are public through the T1-family release (benchmarks/t1-family-born-values): all four are complete (D0942 since 10 Dec 2026; D0941, D0946 and D0950 with the exact-numerator release of 11 Dec 2026); D0940 and D0944 are complete with the direct-chart T1 release benchmarks/t1-direct-chart-s253 (11 Dec 2026; sector 253, a gauge-dependent subset, archived 500 GeV only, with labels); D0947 and D0948 are complete with the direct-chart T1 release benchmarks/t1-direct-chart-s251-s255 (11 Dec 2026; sector 251, a gauge-dependent subset, archived 500 GeV only, with labels); the last four, the non-planar Md5b063bf99 graphs D0949 and D0951 (benchmarks/md5b063bf99-d0949-d0951) and D0943 and D0945 (benchmarks/md5b063bf99-d0943-d0945), are complete since 12 Dec 2026 (pure-Rust auxiliary-mass-flow masters, a gauge-dependent subset, archived 500 GeV only, with labels), so all 12 Higgs-outside boxes are complete. The T1-family graphs D0934 and D0938 are complete with the release of the five graphs held for new tables (11 Dec 2026), and D0935 and D0936 with the direct-chart T1 release benchmarks/t1-direct-chart-s255-final5 (11 Dec 2026; sector 255, a gauge-dependent subset, archived 500 GeV only, with labels); D0937 and D0939, the last two open graphs of the whole gg nₗ¹ cell, are complete with benchmarks/md5b063bf99-d0937-d0939 (13 Dec 2026, bdcc0db0; non-planar Md5b063bf99, a gauge-dependent subset, archived 500 GeV only, with labels), so all 18 graphs of this group and all 443 graphs of the cell are complete. The same release ships errata v2 of D0943 / D0945 and D0949 / D0951 (1/m_t -> 1/m_t^2, found by the blind Catani closure), and benchmarks/gg-nl1-443-finite-remainder (ebfed050) publishes the 443-graph pole closure and finite remainder.",
    "needs": [
     "Full reduction of the three 8-line two-top families (the non-planar T1 family and two planar orientations), including the main seven-line sector and all other seven-line sectors",
     "Reduction and masters of 6 seven-line one-top families for the 12 Higgs-outside boxes",
-    "Native numerators and Born projection for the 12 Higgs-outside boxes"
+    "Numerators generated from the Feynman rules and Born projection for the 12 Higgs-outside boxes"
    ],
    "representative_graphs": [
     {
@@ -2089,7 +2099,8 @@
     "D0940 and D0944 (direct-chart T1 release, sector 253, 11 Dec 2026): 22 of the 31 master rows used are not independently checked (producer two-route cross-check only); archived 500 GeV only. The release cites them by stable id (3ad7f165573015c917fa94c494825cbe and 13e3111fc50ed2435aa3eb880c62bfc4), because the same display names are used for other graphs elsewhere.",
     "D0947 and D0948 (direct-chart T1 release, sector 251, 11 Dec 2026): the master integrals are not re-derived by the reviewer and the reduction tables are verified modularly; archived 500 GeV only. The release cites them by stable id (484133521377e4d3f533e4ddd88c22f8 and f83bd048829d2a651285f64a4f993b2e), because the same display names are used for other graphs elsewhere.",
     "D0935 and D0936 (direct-chart T1 release, sector 255, 11 Dec 2026; partial before): the master integrals are not re-derived by the reviewer, the reduction tables are verified modularly at fresh primes and the numerators were not checked against Feynman rules; both reach rows 64/65 through a rotation; archived 500 GeV only. The release cites them by stable id (e26bb2660b441d25e5fef862ae66dfea and 4dbcee7904ba33e77d7ae9513a15d880), because the same display names are used for other graphs elsewhere.",
-    "Md5b063bf99 releases of 12 Dec 2026 (benchmarks/md5b063bf99-d0949-d0951 and benchmarks/md5b063bf99-d0943-d0945): D0949, D0951, D0943 and D0945 are complete on the archived 500 GeV event only (single Feynman-gauge graphs, not gauge invariant); in each pair the two graphs have identical values. Only the coefficient sums of two pairs of identical massless masters are observable for D0949 and D0951; 4 of 19 embeddable masters of D0943 and D0945 are not verified against the public T1 basis. Display names are not unique across cells: identify these graphs by stable id and cell."
+    "Md5b063bf99 releases of 12 Dec 2026 (benchmarks/md5b063bf99-d0949-d0951 and benchmarks/md5b063bf99-d0943-d0945): D0949, D0951, D0943 and D0945 are complete on the archived 500 GeV event only (single Feynman-gauge graphs, not gauge invariant); in each pair the two graphs have identical values. Only the coefficient sums of two pairs of identical massless masters are observable for D0949 and D0951; 4 of 19 embeddable masters of D0943 and D0945 are not verified against the public T1 basis. Display names are not unique across cells: identify these graphs by stable id and cell.",
+    "D0937 and D0939 (benchmarks/md5b063bf99-d0937-d0939, 13 Dec 2026): archived 500 GeV only; D0939 = D0937 identically; uncertainties use a conservative 10x Cauchy-aliasing geometric-growth model on the r = 1/512, N = 16 contour, not a formal analytic remainder proof. Errata v2 of the same release divide the earlier public D0943 / D0945 and D0949 / D0951 values by binary64(173.3) (1/m_t -> 1/m_t^2); the earlier versions are superseded. Identify these graphs by stable id and cell."
    ]
   }
  ],
@@ -2099,8 +2110,8 @@
   "unclassified": 0,
   "overlaps": [],
   "status_totals": {
-   "complete": 441,
-   "partial": 2,
+   "complete": 443,
+   "partial": 0,
    "in_progress": 0,
    "not_started": 0
   },

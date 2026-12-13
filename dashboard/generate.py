@@ -1443,9 +1443,11 @@ def critical_path_view(spec, directory, milestone_rows):
         if unknown:
             raise ValueError(f"{lbl}: unknown milestones {unknown}")
         out["milestones"] = [{"id": m, "status": milestones[m]["status"]} for m in ids]
-        if state == "complete" and (not ids or any(milestones[m]["status"] != "complete" for m in ids)):
-            raise ValueError(f"{lbl}: state complete needs every listed milestone complete")
         names = comp.get("cells") or []
+        # A component is complete when every listed milestone is complete or, for a component without milestones,
+        # when every graph of its cells is complete (checked below); one of the two must be given.
+        if state == "complete" and ((not ids and not names) or any(milestones[m]["status"] != "complete" for m in ids)):
+            raise ValueError(f"{lbl}: state complete needs every listed milestone complete")
         if any(name not in cells for name in names):
             raise ValueError(f"{lbl}: unknown cells {[n for n in names if n not in cells]}")
         out["cells"] = [cell_summary(name) for name in names]
