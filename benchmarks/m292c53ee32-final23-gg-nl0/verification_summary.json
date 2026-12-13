@@ -1,0 +1,441 @@
+{
+ "schema": "m292c53ee32-final23-gg-nl0/verification-summary/v1",
+ "package": "benchmarks/m292c53ee32-final23-gg-nl0",
+ "verifier": "verify.py (Python standard library only, offline)",
+ "scope": "23 gg n_l^0 graphs, cell gg-two_loop_born-0, key (stable_id, cell), 460 entries (4 charts x eps^-4..eps^0), 1,022 exact Laurent coefficients",
+ "new_graph_count": 23,
+ "post_dashboard_counts": [
+  2251,
+  4482
+ ],
+ "non_public_direct_t1_master_file": {
+  "sha256": "699dbc61896c9c798e7e7a0cbaf5f30498a0610f9460665927dacb31a0b47da3",
+  "shipped": false,
+  "consequence": "values cannot be rebuilt offline from public inputs alone; verify.py checks every relation that does not need its numbers"
+ },
+ "checks": {
+  "manifest_and_pins": {
+   "pass": true,
+   "compared": 132,
+   "measured": {
+    "files_listed": 30,
+    "input_pins": 5,
+    "master_pins": 5,
+    "coefficient_content_pins": 23,
+    "values_digests": 23,
+    "non_public_direct_t1_master_file": {
+     "sha256": "699dbc61896c9c798e7e7a0cbaf5f30498a0610f9460665927dacb31a0b47da3",
+     "shipped": false
+    },
+    "failures": []
+   }
+  },
+  "identity_and_counts": {
+   "pass": true,
+   "compared": 517,
+   "measured": {
+    "keys": 23,
+    "cell": "gg-two_loop_born-0",
+    "graphs_per_chart": {
+     "m292_beam": 3,
+     "m292_heavy": 20
+    },
+    "display_name_clashes_with_gg-two_loop_born-1": [
+     "D0922",
+     "D0928",
+     "D0930",
+     "D0936",
+     "D0938",
+     "D0954",
+     "D0956",
+     "D0962",
+     "D0964",
+     "D0968",
+     "D0970"
+    ],
+    "generator_label_offsets": 23,
+    "new_graph_count": 23,
+    "public_counts": "2228 -> 2251 / 4482 (50.2%)",
+    "gg-two_loop_born-0": "1372 -> 1395 / 3313",
+    "family_closure": "333 + 23 = 356/356",
+    "untouched": [
+     "D0937",
+     "D0939"
+    ],
+    "failures": []
+   }
+  },
+  "exact_coefficients": {
+   "pass": true,
+   "compared": 1096,
+   "measured": {
+    "graphs": 23,
+    "laurent_entries": 1022,
+    "root_rows": 74,
+    "distinct_root_radicands_by_route": 16,
+    "nonzero_real_parts": 0,
+    "t2_zt2_rows": 0,
+    "rule": "every C[row][order] a reduced exact rational, orders in eps^-4..eps^0, rows = results.json rows_used, routes bank/direct only; radicands recomputed exactly from the public root formulas at the archived chart (bank) or its t <-> tbar relabelling (direct); structurally zero orders print exactly 0 and are not numerical cancellations",
+    "failures": []
+   }
+  },
+  "value_structure": {
+   "pass": true,
+   "compared": 460,
+   "measured": {
+    "entries": 460,
+    "rule": "4 charts x eps^-4..eps^0, all 9 fields, complete, no missing word or row",
+    "failures": []
+   }
+  },
+  "convention_transforms": {
+   "pass": true,
+   "compared": 1035,
+   "measured": {
+    "entries": 690,
+    "max_dev_over_print_rounding_bound": "9.531e-01",
+    "max_dev_over_largest_entry": "5.221e-45",
+    "max_rel_master_bound_vs_series": "5.312e-06",
+    "transform_constants_accuracy": "4.650e-102",
+    "producer_internal_chart_transform_max_rel_le_1e-50": true,
+    "rule": "exp = exp(2 gamma_E eps) raw; mu^2 = 1 GeV^2 = exp(2 ln(1/m_t^2) eps) x (mu = m_t); the published 45-digit decimals of every chart equal the series transform of raw|mu=mt within the rigorous print-rounding bound (constants to 1e-95); master_bound(chart) = |c|^k/k! series of the raw bound within 6-digit print rounding; the producer's own 200-digit transform residual (results.json) is <= 1e-50 on every graph",
+    "failures": []
+   }
+  },
+  "uncertainty_and_disclosures": {
+   "pass": true,
+   "compared": 1850,
+   "measured": {
+    "genuinely_nonzero_entries": 328,
+    "compatible_with_zero_entries": 132,
+    "exact_zero_entries": 92,
+    "numerical_cancellation_entries": 40,
+    "entries": 460,
+    "max_u_propagated_over_abs_value_on_nonzero": "7.72e-22",
+    "max_u_propagated_over_abs_value_at": {
+     "graph": "D0968",
+     "chart": "raw|mu=mt",
+     "order": -2
+    },
+    "min_binary64_floor_margin_on_nonzero": "2.591e6",
+    "max_abs_value_over_u_propagated_on_numerical_cancellations": "1.24e-05",
+    "exact_zero_graphs": [],
+    "failures": []
+   }
+  },
+  "release_labels": {
+   "pass": true,
+   "compared": 24,
+   "measured": {
+    "labels": 6,
+    "verbatim_in": [
+     "results.json",
+     "fixtures/release-table.json",
+     "README.md"
+    ],
+    "names": [
+     "1 GAUGE-DEPENDENT",
+     "2 SINGLE POINT AND BINARY64 FLOOR",
+     "3 NON-PUBLIC DIRECT-CHART T1 MASTERS (ZERO T2/ZT2 ROWS)",
+     "4 IDENTITY (CROSS-CELL DISPLAY-NAME CLASHES AND GENERATOR OFFSETS)",
+     "5 NUMERATOR AND REDUCTION VERIFICATION DEPTH (ZERO D0 OVERLAP)",
+     "6 PRODUCER CPU BUDGET OVERRUN DISCLOSURE"
+    ],
+    "rule": "sha256 of each label equals the review's label, in order; the label set equals the review's",
+    "failures": []
+   }
+  },
+  "release_table": {
+   "pass": true,
+   "compared": 98,
+   "measured": {
+    "release": 0,
+    "release-with-label": 23,
+    "withhold": 0,
+    "verdict": "PASS-WITH-FINDINGS",
+    "dashboard_moves": {
+     "cell": "gg-two_loop_born-0",
+     "not_started -> complete (release with label)": 23
+    },
+    "failures": []
+   }
+  },
+  "d0_and_t2_exposure": {
+   "pass": true,
+   "compared": 72,
+   "measured": {
+    "d0_vacuous_sector_words": 0,
+    "t2_zt2_rows": 0,
+    "d0_disclosure_required": false,
+    "failures": []
+   }
+  },
+  "catalogue_entries": {
+   "pass": true,
+   "compared": 29,
+   "measured": {
+    "sources": 6,
+    "moves": 23,
+    "rule": "every path is a file of this package, unique ids, revision left to the dashboard steward",
+    "failures": []
+   }
+  },
+  "privacy": {
+   "pass": true,
+   "compared": 31,
+   "measured": {
+    "files": 31,
+    "files_with_private_strings": {},
+    "rule": "scanner 1: sha256-matched words (user, host, cluster and batch-system words, run labels, batch numbers), sha256-matched private path roots, the at-sign and home-relative paths (sha256-matched characters), no doubled-letter label other than the physics 'gg', no batch-number-like number; scanner 2: the public af9c6947 line rule; every file, decompressed .gz files included; the generated summary text is scanned before it is written or compared",
+    "failures": []
+   }
+  }
+ },
+ "negative_controls": {
+  "coefficient_file_byte_flip": {
+   "target": "fixtures/coefficients/<first>.json.gz",
+   "change": "one byte of the gzip stream flipped",
+   "check": "manifest_and_pins",
+   "detected": true,
+   "failures_reported": 1
+  },
+  "file_hash_tamper": {
+   "target": "identity.json",
+   "change": "one space appended",
+   "check": "manifest_and_pins",
+   "detected": true,
+   "failures_reported": 1
+  },
+  "direct_t1_pin_tamper": {
+   "target": "manifest.json",
+   "change": "sha256 of the non-public direct-chart T1 master file replaced",
+   "check": "manifest_and_pins",
+   "detected": true,
+   "failures_reported": 2
+  },
+  "value_shift_1e-30": {
+   "target": "results.json",
+   "change": "one raw|mu=mt eps^0 value x (1 + 1e-30)",
+   "check": "manifest_and_pins + convention_transforms",
+   "detected": true,
+   "failures_reported": 5
+  },
+  "convention_blocks_swapped": {
+   "target": "results.json",
+   "change": "exp|mu=mt and raw|mu2=1 blocks of D0922 swapped",
+   "check": "convention_transforms",
+   "detected": true,
+   "failures_reported": 16
+  },
+  "convention_scale_log_negated": {
+   "target": "verify.py constants",
+   "change": "2 ln(1/m_t^2) replaced by its negative",
+   "check": "convention_transforms",
+   "detected": true,
+   "failures_reported": 310
+  },
+  "label_reworded": {
+   "target": "results.json",
+   "change": "label 3 reworded",
+   "check": "release_labels",
+   "detected": true,
+   "failures_reported": 3
+  },
+  "readme_label_truncated": {
+   "target": "README.md",
+   "change": "label 6 truncated",
+   "check": "release_labels",
+   "detected": true,
+   "failures_reported": 1
+  },
+  "new_graph_count_24": {
+   "target": "manifest.json",
+   "change": "new_graph_count set to 24",
+   "check": "identity_and_counts",
+   "detected": true,
+   "failures_reported": 1
+  },
+  "post_dashboard_counts_wrong": {
+   "target": "results.json",
+   "change": "public counts after set to 2252 / 4482",
+   "check": "identity_and_counts",
+   "detected": true,
+   "failures_reported": 1
+  },
+  "cross_cell_key_swap_D0922": {
+   "target": "identity.json",
+   "change": "D0922: stable_id replaced by that of the gg-two_loop_born-1 graph of the same name",
+   "check": "identity_and_counts",
+   "detected": true,
+   "failures_reported": 2
+  },
+  "cross_cell_key_swap_D0928": {
+   "target": "identity.json",
+   "change": "D0928: stable_id replaced by that of the gg-two_loop_born-1 graph of the same name",
+   "check": "identity_and_counts",
+   "detected": true,
+   "failures_reported": 2
+  },
+  "cross_cell_key_swap_D0936": {
+   "target": "identity.json",
+   "change": "D0936: stable_id replaced by that of the gg-two_loop_born-1 graph of the same name",
+   "check": "identity_and_counts",
+   "detected": true,
+   "failures_reported": 2
+  },
+  "cross_cell_cell_swap_D0928": {
+   "target": "results.json",
+   "change": "D0928 keyed in gg-two_loop_born-1",
+   "check": "identity_and_counts",
+   "detected": true,
+   "failures_reported": 1
+  },
+  "clash_disclosure_removed_D0954": {
+   "target": "identity.json",
+   "change": "the D0954 display-name clash removed",
+   "check": "identity_and_counts",
+   "detected": true,
+   "failures_reported": 1
+  },
+  "generator_offset_hidden": {
+   "target": "identity.json",
+   "change": "first generator label set equal to its display name",
+   "check": "identity_and_counts",
+   "detected": true,
+   "failures_reported": 1
+  },
+  "duplicate_key": {
+   "target": "identity.json",
+   "change": "second graph given the first graph's stable_id",
+   "check": "identity_and_counts",
+   "detected": true,
+   "failures_reported": 3
+  },
+  "t2_row_injection": {
+   "target": "fixtures/coefficients/<D0924>.json.gz + results.json",
+   "change": "a T2 row (route t2direct) added consistently",
+   "check": "exact_coefficients + d0_and_t2_exposure",
+   "detected": true,
+   "failures_reported": 4
+  },
+  "d0_sector_injection": {
+   "target": "fixtures/release-table.json",
+   "change": "one graph marked as using 1 D0 vacuous-sector word",
+   "check": "d0_and_t2_exposure",
+   "detected": true,
+   "failures_reported": 1
+  },
+  "root_radicand_tampered": {
+   "target": "fixtures/coefficients/<a graph with roots>.json.gz",
+   "change": "one radicand + 1",
+   "check": "exact_coefficients",
+   "detected": true,
+   "failures_reported": 2
+  },
+  "direct_radicand_at_archived_chart": {
+   "target": "fixtures/coefficients/<a direct sqrtG1 graph>.json.gz",
+   "change": "direct-route sqrtG1 radicand replaced by the archived-chart one",
+   "check": "exact_coefficients",
+   "detected": true,
+   "failures_reported": 2
+  },
+  "laurent_coefficient_tampered": {
+   "target": "fixtures/coefficients/<first>.json.gz",
+   "change": "one coefficient unreduced and a real part set to 1/3",
+   "check": "exact_coefficients",
+   "detected": true,
+   "failures_reported": 1
+  },
+  "numerical_cancellation_hidden": {
+   "target": "results.json",
+   "change": "one numerical cancellation removed from the disclosure",
+   "check": "uncertainty_and_disclosures",
+   "detected": true,
+   "failures_reported": 1
+  },
+  "u_release_halved": {
+   "target": "results.json",
+   "change": "one released uncertainty halved",
+   "check": "uncertainty_and_disclosures",
+   "detected": true,
+   "failures_reported": 1
+  },
+  "compatible_with_zero_flag_cleared": {
+   "target": "results.json",
+   "change": "D3502 raw|mu2=1 eps^-2 compatible_with_zero set false",
+   "check": "uncertainty_and_disclosures",
+   "detected": true,
+   "failures_reported": 1
+  },
+  "floor_margin_disclosure": {
+   "target": "results.json",
+   "change": "disclosed floor margin set to 2.592e6",
+   "check": "uncertainty_and_disclosures",
+   "detected": true,
+   "failures_reported": 1
+  },
+  "decision_withhold": {
+   "target": "fixtures/release-table.json",
+   "change": "one decision set to withhold",
+   "check": "release_table",
+   "detected": true,
+   "failures_reported": 1
+  },
+  "catalogue_missing_file": {
+   "target": "catalogue_entries.json",
+   "change": "a source path to a missing file",
+   "check": "catalogue_entries",
+   "detected": true,
+   "failures_reported": 1
+  },
+  "prior_key_overlap": {
+   "target": "prior packages / snapshot rows",
+   "change": "one key of this package injected into the batchA-T2 key set",
+   "check": "priors and family closure",
+   "detected": true,
+   "failures_reported": 1
+  },
+  "family_row_flipped": {
+   "target": "identity.json",
+   "change": "one complete M292c53ee32 snapshot row set to not_started (closure 332 + 23)",
+   "check": "identity_and_counts",
+   "detected": true,
+   "failures_reported": 1
+  },
+  "privacy_at_sign": {
+   "target": "README.md",
+   "change": "an at-sign appended",
+   "check": "privacy",
+   "detected": true,
+   "failures_reported": 1
+  },
+  "privacy_word": {
+   "target": "identity.json",
+   "change": "a digest-matched word added as a key",
+   "check": "privacy",
+   "detected": true,
+   "failures_reported": 1
+  },
+  "privacy_two_letter_label_inside_gzip": {
+   "target": "fixtures/coefficients/<first>.json.gz",
+   "change": "a doubled capital-letter label inside a compressed fixture",
+   "check": "privacy",
+   "detected": true,
+   "failures_reported": 1
+  },
+  "privacy_public_rule_word": {
+   "target": "manifest.json",
+   "change": "a word of the public af9c6947 rule added",
+   "check": "privacy",
+   "detected": true,
+   "failures_reported": 1
+  }
+ },
+ "summary": {
+  "checks": 11,
+  "checks_passed": 11,
+  "controls": 34,
+  "controls_detected": 34,
+  "all_pass": true
+ }
+}

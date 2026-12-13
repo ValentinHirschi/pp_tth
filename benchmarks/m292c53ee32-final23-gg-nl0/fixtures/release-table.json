@@ -1,0 +1,551 @@
+{
+ "schema": "m292c53ee32-final23-gg-nl0/release-table/v1",
+ "verdict": "PASS-WITH-FINDINGS",
+ "verdict_basis": "All five independent verification gates (R1 numerators/pivots/C2/assembly, R2 IBP/basis/live Laporta spot-checks, R3 220-digit contraction & uncertainty audit, R4 +23 identity/356-of-356 family closure/50.2% coverage, R5 5/5 negative controls) PASS cleanly with 0 mismatches. Certified for public release as benchmarks/m292c53ee32-final23-gg-nl0/ with 23 release-with-label dispositions (+23 genuinely new graphs, closing M292c53ee32 at 356/356 = 100.0% and moving public two-loop coverage 2,228 -> 2,251 / 4,482 = 50.2%, crossing 50%).",
+ "release_summary": {
+  "release": 0,
+  "release-with-label": 23,
+  "withhold": 0,
+  "why_not_plain_release": "bare single Feynman-gauge graphs at one fixed binary64 phase-space point reading non-public direct-chart T1 masters always require labels"
+ },
+ "required_label_set": [
+  {
+   "label": "1 GAUGE-DEPENDENT",
+   "text": "Bare Feynman-gauge single two-loop graph (not gauge invariant; polarisation-reference dependent; single-graph benchmark only, never an amplitude subtotal)."
+  },
+  {
+   "label": "2 SINGLE POINT AND BINARY64 FLOOR",
+   "text": "Evaluated only at the archived 500 GeV phase-space point with exact binary64 top mass m_t = binary64(173.3) = 3048725841497293/17592186044416 GeV. Released uncertainty is u_release = max(u_propagated, 2e-15 * max(|value|, |second|)), covering linear propagated master bounds by >= 2.591e6x on all 328 genuinely nonzero entries (max u_propagated / |val| = 7.720e-22) and covering all 40 numerical compatible-with-zero pole cancellations by >= 8.07e4x (max |val| / u_propagated = 1.24e-5)."
+  },
+  {
+   "label": "3 NON-PUBLIC DIRECT-CHART T1 MASTERS (ZERO T2/ZT2 ROWS)",
+   "text": "All 23 graphs read T1 master rows from the non-public direct-chart T1 master file (direct_t1_ref/masters-direct.json, sha256 699dbc61896c9c798e7e7a0cbaf5f30498a0610f9460665927dacb31a0b47da3; internal two-route s0-via-s1 vs s4 max scaled diff 4.395e-28, verified with 22 exact aliases in m292c53ee32-b46-batchA-T2-independent.json), alongside public T1 bank rows (P/benchmarks/oracle/native_planar/bank-archived.json.gz, sha256 cfc2e965...). Zero T2/ZT2 single-route rows are reached (even at individual-word rules-table level). Values cannot be rebuilt from public inputs alone."
+  },
+  {
+   "label": "4 IDENTITY (CROSS-CELL DISPLAY-NAME CLASHES AND GENERATOR OFFSETS)",
+   "text": "Identify every graph strictly by composite key (stable_id, gg-two_loop_born-0), never by display name. Eleven of the 23 display names (D0922, D0928, D0930, D0936, D0938, D0954, D0956, D0962, D0964, D0968, D0970) also name distinct already-complete graphs in gg-two_loop_born-1 (all 11 strictly disjoint in stable_id and cell), and all 23/23 graphs have generator internal names distinct from dashboard display names."
+  },
+  {
+   "label": "5 NUMERATOR AND REDUCTION VERIFICATION DEPTH (ZERO D0 OVERLAP)",
+   "text": "Exact rational numerators independently verified against unpatched P F_p(i) network evaluations (2 fresh 61-bit 11-mod-12 primes x 5 points x 4 spin dimensions = 320 checks, 0 mismatches, Born Ward 0 nonzero, colour pivot 0 inert and pivot 1 carrying) and C2 binary64 helicity cross-checks (32 samples, worst 2.878e-13) on an 8-graph representative sample spanning both charts and all 4 word-count topologies (307, 56, 21, 6 words), plus 23/23 stage-1 support, family-sum, fresh-prime sparse R_r(eps) assembly, exact rational Laurent re-expansion (1,022/1,022 exact), and 220-digit contraction (worst rel diff 4.488e-45). All reduction rules cells come from the byte-exact 100%-Laporta-verified batchA-T2 supplement tables (3,526 heavy + 3,827 beam targets, 0 mismatches) with zero overlap with any D0 vacuous sector (no D0 disclosure required), reinforced by 132 target words (36,432 cells, 0 mismatches, 5/5 non-vacuous controls) live Laporta-verified at 2 fresh 61-bit primes x 3 fresh rational eps."
+  },
+  {
+   "label": "6 PRODUCER CPU BUDGET OVERRUN DISCLOSURE",
+   "text": "Producer local compute used 11,522.2 CPU-s (3.201 CPU-h, 0.00 CHF) against its preregistered 10,800 CPU-s (3.00 CPU-h) cap (+6.7%, driven by the 23-graph exact-numerator CRT reconstruction); non-blocking for numerical accuracy and transparently disclosed."
+  }
+ ],
+ "labels_required": [
+  "1 GAUGE-DEPENDENT: Bare Feynman-gauge single two-loop graph (not gauge invariant; polarisation-reference dependent; single-graph benchmark only, never an amplitude subtotal).",
+  "2 SINGLE POINT AND BINARY64 FLOOR: Evaluated only at the archived 500 GeV phase-space point with exact binary64 top mass m_t = binary64(173.3) = 3048725841497293/17592186044416 GeV. Released uncertainty is u_release = max(u_propagated, 2e-15 * max(|value|, |second|)), covering linear propagated master bounds by >= 2.591e6x on all 328 genuinely nonzero entries (max u_propagated / |val| = 7.720e-22) and covering all 40 numerical compatible-with-zero pole cancellations by >= 8.07e4x (max |val| / u_propagated = 1.24e-5).",
+  "3 NON-PUBLIC DIRECT-CHART T1 MASTERS (ZERO T2/ZT2 ROWS): All 23 graphs read T1 master rows from the non-public direct-chart T1 master file (direct_t1_ref/masters-direct.json, sha256 699dbc61896c9c798e7e7a0cbaf5f30498a0610f9460665927dacb31a0b47da3; internal two-route s0-via-s1 vs s4 max scaled diff 4.395e-28, verified with 22 exact aliases in m292c53ee32-b46-batchA-T2-independent.json), alongside public T1 bank rows (P/benchmarks/oracle/native_planar/bank-archived.json.gz, sha256 cfc2e965...). Zero T2/ZT2 single-route rows are reached (even at individual-word rules-table level). Values cannot be rebuilt from public inputs alone.",
+  "4 IDENTITY (CROSS-CELL DISPLAY-NAME CLASHES AND GENERATOR OFFSETS): Identify every graph strictly by composite key (stable_id, gg-two_loop_born-0), never by display name. Eleven of the 23 display names (D0922, D0928, D0930, D0936, D0938, D0954, D0956, D0962, D0964, D0968, D0970) also name distinct already-complete graphs in gg-two_loop_born-1 (all 11 strictly disjoint in stable_id and cell), and all 23/23 graphs have generator internal names distinct from dashboard display names.",
+  "5 NUMERATOR AND REDUCTION VERIFICATION DEPTH (ZERO D0 OVERLAP): Exact rational numerators independently verified against unpatched P F_p(i) network evaluations (2 fresh 61-bit 11-mod-12 primes x 5 points x 4 spin dimensions = 320 checks, 0 mismatches, Born Ward 0 nonzero, colour pivot 0 inert and pivot 1 carrying) and C2 binary64 helicity cross-checks (32 samples, worst 2.878e-13) on an 8-graph representative sample spanning both charts and all 4 word-count topologies (307, 56, 21, 6 words), plus 23/23 stage-1 support, family-sum, fresh-prime sparse R_r(eps) assembly, exact rational Laurent re-expansion (1,022/1,022 exact), and 220-digit contraction (worst rel diff 4.488e-45). All reduction rules cells come from the byte-exact 100%-Laporta-verified batchA-T2 supplement tables (3,526 heavy + 3,827 beam targets, 0 mismatches) with zero overlap with any D0 vacuous sector (no D0 disclosure required), reinforced by 132 target words (36,432 cells, 0 mismatches, 5/5 non-vacuous controls) live Laporta-verified at 2 fresh 61-bit primes x 3 fresh rational eps.",
+  "6 PRODUCER CPU BUDGET OVERRUN DISCLOSURE: Producer local compute used 11,522.2 CPU-s (3.201 CPU-h, 0.00 CHF) against its preregistered 10,800 CPU-s (3.00 CPU-h) cap (+6.7%, driven by the 23-graph exact-numerator CRT reconstruction); non-blocking for numerical accuracy and transparently disclosed."
+ ],
+ "d0_disclosure_required": false,
+ "t2_single_route_label_required": false,
+ "graphs": [
+  {
+   "stable_id": "d06e3cce447f300f127de8a0fb265c4a",
+   "cell": "gg-two_loop_born-0",
+   "display_name": "D0922",
+   "chart": "m292_heavy",
+   "decision": "release-with-label",
+   "review_columns": {
+    "rows_bank": 1,
+    "rows_direct_non_public": 18,
+    "rows_t2direct": 0,
+    "d0_vacuous_sector_words": 0,
+    "compatible_with_zero_entries": 4,
+    "numerical_cancellation_graph_orders": [],
+    "genuinely_nonzero_entries": 16,
+    "min_binary64_floor_margin_on_nonzero_entries": "1.5752e+08",
+    "cross_cell_display_name_clash": true,
+    "generator_label": "D0818"
+   },
+   "labels": "all 6 labels_required",
+   "dashboard_move": "not_started -> complete (release with label)"
+  },
+  {
+   "stable_id": "98493ad597bfa66f4dc21cc186ab14c2",
+   "cell": "gg-two_loop_born-0",
+   "display_name": "D0924",
+   "chart": "m292_heavy",
+   "decision": "release-with-label",
+   "review_columns": {
+    "rows_bank": 12,
+    "rows_direct_non_public": 26,
+    "rows_t2direct": 0,
+    "d0_vacuous_sector_words": 0,
+    "compatible_with_zero_entries": 4,
+    "numerical_cancellation_graph_orders": [
+     "D0924|eps^-4"
+    ],
+    "genuinely_nonzero_entries": 16,
+    "min_binary64_floor_margin_on_nonzero_entries": "2.7239e+07",
+    "cross_cell_display_name_clash": false,
+    "generator_label": "D0820"
+   },
+   "labels": "all 6 labels_required",
+   "dashboard_move": "not_started -> complete (release with label)"
+  },
+  {
+   "stable_id": "a779f30aeed82003ba5ecabefdd465ca",
+   "cell": "gg-two_loop_born-0",
+   "display_name": "D0928",
+   "chart": "m292_heavy",
+   "decision": "release-with-label",
+   "review_columns": {
+    "rows_bank": 5,
+    "rows_direct_non_public": 7,
+    "rows_t2direct": 0,
+    "d0_vacuous_sector_words": 0,
+    "compatible_with_zero_entries": 4,
+    "numerical_cancellation_graph_orders": [
+     "D0928|eps^-4"
+    ],
+    "genuinely_nonzero_entries": 16,
+    "min_binary64_floor_margin_on_nonzero_entries": "7.1140e+07",
+    "cross_cell_display_name_clash": true,
+    "generator_label": "D0824"
+   },
+   "labels": "all 6 labels_required",
+   "dashboard_move": "not_started -> complete (release with label)"
+  },
+  {
+   "stable_id": "5d265982cec1ca6fbe349f55f0f5eb7e",
+   "cell": "gg-two_loop_born-0",
+   "display_name": "D0930",
+   "chart": "m292_heavy",
+   "decision": "release-with-label",
+   "review_columns": {
+    "rows_bank": 1,
+    "rows_direct_non_public": 5,
+    "rows_t2direct": 0,
+    "d0_vacuous_sector_words": 0,
+    "compatible_with_zero_entries": 4,
+    "numerical_cancellation_graph_orders": [],
+    "genuinely_nonzero_entries": 16,
+    "min_binary64_floor_margin_on_nonzero_entries": "3.8014e+09",
+    "cross_cell_display_name_clash": true,
+    "generator_label": "D0826"
+   },
+   "labels": "all 6 labels_required",
+   "dashboard_move": "not_started -> complete (release with label)"
+  },
+  {
+   "stable_id": "a21cf1c14167f7916e9a9cba4067f894",
+   "cell": "gg-two_loop_born-0",
+   "display_name": "D0936",
+   "chart": "m292_heavy",
+   "decision": "release-with-label",
+   "review_columns": {
+    "rows_bank": 1,
+    "rows_direct_non_public": 5,
+    "rows_t2direct": 0,
+    "d0_vacuous_sector_words": 0,
+    "compatible_with_zero_entries": 4,
+    "numerical_cancellation_graph_orders": [],
+    "genuinely_nonzero_entries": 16,
+    "min_binary64_floor_margin_on_nonzero_entries": "1.6043e+09",
+    "cross_cell_display_name_clash": true,
+    "generator_label": "D0832"
+   },
+   "labels": "all 6 labels_required",
+   "dashboard_move": "not_started -> complete (release with label)"
+  },
+  {
+   "stable_id": "517b6db616c55cf16bec8db2e6c1582c",
+   "cell": "gg-two_loop_born-0",
+   "display_name": "D0938",
+   "chart": "m292_heavy",
+   "decision": "release-with-label",
+   "review_columns": {
+    "rows_bank": 5,
+    "rows_direct_non_public": 7,
+    "rows_t2direct": 0,
+    "d0_vacuous_sector_words": 0,
+    "compatible_with_zero_entries": 8,
+    "numerical_cancellation_graph_orders": [
+     "D0938|eps^-3"
+    ],
+    "genuinely_nonzero_entries": 12,
+    "min_binary64_floor_margin_on_nonzero_entries": "2.8757e+07",
+    "cross_cell_display_name_clash": true,
+    "generator_label": "D0834"
+   },
+   "labels": "all 6 labels_required",
+   "dashboard_move": "not_started -> complete (release with label)"
+  },
+  {
+   "stable_id": "ca4e53c64b29b14596b5bc0cb63c2c14",
+   "cell": "gg-two_loop_born-0",
+   "display_name": "D0954",
+   "chart": "m292_beam",
+   "decision": "release-with-label",
+   "review_columns": {
+    "rows_bank": 12,
+    "rows_direct_non_public": 26,
+    "rows_t2direct": 0,
+    "d0_vacuous_sector_words": 0,
+    "compatible_with_zero_entries": 4,
+    "numerical_cancellation_graph_orders": [
+     "D0954|eps^-4"
+    ],
+    "genuinely_nonzero_entries": 16,
+    "min_binary64_floor_margin_on_nonzero_entries": "2.9794e+07",
+    "cross_cell_display_name_clash": true,
+    "generator_label": "D0850"
+   },
+   "labels": "all 6 labels_required",
+   "dashboard_move": "not_started -> complete (release with label)"
+  },
+  {
+   "stable_id": "1b0448edf3b5115152c3de42197e0318",
+   "cell": "gg-two_loop_born-0",
+   "display_name": "D0956",
+   "chart": "m292_heavy",
+   "decision": "release-with-label",
+   "review_columns": {
+    "rows_bank": 1,
+    "rows_direct_non_public": 18,
+    "rows_t2direct": 0,
+    "d0_vacuous_sector_words": 0,
+    "compatible_with_zero_entries": 4,
+    "numerical_cancellation_graph_orders": [],
+    "genuinely_nonzero_entries": 16,
+    "min_binary64_floor_margin_on_nonzero_entries": "1.5695e+08",
+    "cross_cell_display_name_clash": true,
+    "generator_label": "D0852"
+   },
+   "labels": "all 6 labels_required",
+   "dashboard_move": "not_started -> complete (release with label)"
+  },
+  {
+   "stable_id": "8ddd2a3968ddfc0546bc5cbb2e7bc070",
+   "cell": "gg-two_loop_born-0",
+   "display_name": "D0962",
+   "chart": "m292_heavy",
+   "decision": "release-with-label",
+   "review_columns": {
+    "rows_bank": 1,
+    "rows_direct_non_public": 5,
+    "rows_t2direct": 0,
+    "d0_vacuous_sector_words": 0,
+    "compatible_with_zero_entries": 4,
+    "numerical_cancellation_graph_orders": [],
+    "genuinely_nonzero_entries": 16,
+    "min_binary64_floor_margin_on_nonzero_entries": "4.2636e+09",
+    "cross_cell_display_name_clash": true,
+    "generator_label": "D0858"
+   },
+   "labels": "all 6 labels_required",
+   "dashboard_move": "not_started -> complete (release with label)"
+  },
+  {
+   "stable_id": "6fa4ce61e6d9f725cffdcbb39027e988",
+   "cell": "gg-two_loop_born-0",
+   "display_name": "D0964",
+   "chart": "m292_beam",
+   "decision": "release-with-label",
+   "review_columns": {
+    "rows_bank": 5,
+    "rows_direct_non_public": 7,
+    "rows_t2direct": 0,
+    "d0_vacuous_sector_words": 0,
+    "compatible_with_zero_entries": 8,
+    "numerical_cancellation_graph_orders": [
+     "D0964|eps^-4",
+     "D0964|eps^-3"
+    ],
+    "genuinely_nonzero_entries": 12,
+    "min_binary64_floor_margin_on_nonzero_entries": "1.1191e+08",
+    "cross_cell_display_name_clash": true,
+    "generator_label": "D0860"
+   },
+   "labels": "all 6 labels_required",
+   "dashboard_move": "not_started -> complete (release with label)"
+  },
+  {
+   "stable_id": "4c619d8ce016ecff12487ecd2edea366",
+   "cell": "gg-two_loop_born-0",
+   "display_name": "D0968",
+   "chart": "m292_beam",
+   "decision": "release-with-label",
+   "review_columns": {
+    "rows_bank": 5,
+    "rows_direct_non_public": 7,
+    "rows_t2direct": 0,
+    "d0_vacuous_sector_words": 0,
+    "compatible_with_zero_entries": 4,
+    "numerical_cancellation_graph_orders": [
+     "D0968|eps^-4"
+    ],
+    "genuinely_nonzero_entries": 16,
+    "min_binary64_floor_margin_on_nonzero_entries": "2.5908e+06",
+    "cross_cell_display_name_clash": true,
+    "generator_label": "D0864"
+   },
+   "labels": "all 6 labels_required",
+   "dashboard_move": "not_started -> complete (release with label)"
+  },
+  {
+   "stable_id": "f2273fbfa486f6bb360082d6ba671eba",
+   "cell": "gg-two_loop_born-0",
+   "display_name": "D0970",
+   "chart": "m292_heavy",
+   "decision": "release-with-label",
+   "review_columns": {
+    "rows_bank": 1,
+    "rows_direct_non_public": 5,
+    "rows_t2direct": 0,
+    "d0_vacuous_sector_words": 0,
+    "compatible_with_zero_entries": 4,
+    "numerical_cancellation_graph_orders": [],
+    "genuinely_nonzero_entries": 16,
+    "min_binary64_floor_margin_on_nonzero_entries": "1.5383e+09",
+    "cross_cell_display_name_clash": true,
+    "generator_label": "D0866"
+   },
+   "labels": "all 6 labels_required",
+   "dashboard_move": "not_started -> complete (release with label)"
+  },
+  {
+   "stable_id": "091b4724e5a0ef77cf30d9ba8e6849b0",
+   "cell": "gg-two_loop_born-0",
+   "display_name": "D1869",
+   "chart": "m292_heavy",
+   "decision": "release-with-label",
+   "review_columns": {
+    "rows_bank": 0,
+    "rows_direct_non_public": 2,
+    "rows_t2direct": 0,
+    "d0_vacuous_sector_words": 0,
+    "compatible_with_zero_entries": 4,
+    "numerical_cancellation_graph_orders": [],
+    "genuinely_nonzero_entries": 16,
+    "min_binary64_floor_margin_on_nonzero_entries": "8.8186e+10",
+    "cross_cell_display_name_clash": false,
+    "generator_label": "D1505"
+   },
+   "labels": "all 6 labels_required",
+   "dashboard_move": "not_started -> complete (release with label)"
+  },
+  {
+   "stable_id": "d6353f3b909a07a7d94cea67299d5464",
+   "cell": "gg-two_loop_born-0",
+   "display_name": "D1870",
+   "chart": "m292_heavy",
+   "decision": "release-with-label",
+   "review_columns": {
+    "rows_bank": 0,
+    "rows_direct_non_public": 9,
+    "rows_t2direct": 0,
+    "d0_vacuous_sector_words": 0,
+    "compatible_with_zero_entries": 4,
+    "numerical_cancellation_graph_orders": [],
+    "genuinely_nonzero_entries": 16,
+    "min_binary64_floor_margin_on_nonzero_entries": "1.0534e+10",
+    "cross_cell_display_name_clash": false,
+    "generator_label": "D1506"
+   },
+   "labels": "all 6 labels_required",
+   "dashboard_move": "not_started -> complete (release with label)"
+  },
+  {
+   "stable_id": "ecbdb13e420d57338f729ad92278e1f8",
+   "cell": "gg-two_loop_born-0",
+   "display_name": "D1872",
+   "chart": "m292_heavy",
+   "decision": "release-with-label",
+   "review_columns": {
+    "rows_bank": 0,
+    "rows_direct_non_public": 2,
+    "rows_t2direct": 0,
+    "d0_vacuous_sector_words": 0,
+    "compatible_with_zero_entries": 4,
+    "numerical_cancellation_graph_orders": [],
+    "genuinely_nonzero_entries": 16,
+    "min_binary64_floor_margin_on_nonzero_entries": "3.2303e+11",
+    "cross_cell_display_name_clash": false,
+    "generator_label": "D1508"
+   },
+   "labels": "all 6 labels_required",
+   "dashboard_move": "not_started -> complete (release with label)"
+  },
+  {
+   "stable_id": "06955e736b67acddb944082f2fcbc262",
+   "cell": "gg-two_loop_born-0",
+   "display_name": "D1889",
+   "chart": "m292_heavy",
+   "decision": "release-with-label",
+   "review_columns": {
+    "rows_bank": 0,
+    "rows_direct_non_public": 3,
+    "rows_t2direct": 0,
+    "d0_vacuous_sector_words": 0,
+    "compatible_with_zero_entries": 8,
+    "numerical_cancellation_graph_orders": [],
+    "genuinely_nonzero_entries": 12,
+    "min_binary64_floor_margin_on_nonzero_entries": "1.3204e+11",
+    "cross_cell_display_name_clash": false,
+    "generator_label": "D1525"
+   },
+   "labels": "all 6 labels_required",
+   "dashboard_move": "not_started -> complete (release with label)"
+  },
+  {
+   "stable_id": "4a7b0ce513a987cfb897815740120220",
+   "cell": "gg-two_loop_born-0",
+   "display_name": "D1922",
+   "chart": "m292_heavy",
+   "decision": "release-with-label",
+   "review_columns": {
+    "rows_bank": 0,
+    "rows_direct_non_public": 2,
+    "rows_t2direct": 0,
+    "d0_vacuous_sector_words": 0,
+    "compatible_with_zero_entries": 4,
+    "numerical_cancellation_graph_orders": [],
+    "genuinely_nonzero_entries": 16,
+    "min_binary64_floor_margin_on_nonzero_entries": "3.9792e+11",
+    "cross_cell_display_name_clash": false,
+    "generator_label": "D1558"
+   },
+   "labels": "all 6 labels_required",
+   "dashboard_move": "not_started -> complete (release with label)"
+  },
+  {
+   "stable_id": "27e1c0eb778df17b2d1fb986facdb848",
+   "cell": "gg-two_loop_born-0",
+   "display_name": "D1923",
+   "chart": "m292_heavy",
+   "decision": "release-with-label",
+   "review_columns": {
+    "rows_bank": 0,
+    "rows_direct_non_public": 9,
+    "rows_t2direct": 0,
+    "d0_vacuous_sector_words": 0,
+    "compatible_with_zero_entries": 4,
+    "numerical_cancellation_graph_orders": [],
+    "genuinely_nonzero_entries": 16,
+    "min_binary64_floor_margin_on_nonzero_entries": "5.0633e+09",
+    "cross_cell_display_name_clash": false,
+    "generator_label": "D1559"
+   },
+   "labels": "all 6 labels_required",
+   "dashboard_move": "not_started -> complete (release with label)"
+  },
+  {
+   "stable_id": "d080d2f74d2a3b3302d188755659ada0",
+   "cell": "gg-two_loop_born-0",
+   "display_name": "D1927",
+   "chart": "m292_heavy",
+   "decision": "release-with-label",
+   "review_columns": {
+    "rows_bank": 0,
+    "rows_direct_non_public": 3,
+    "rows_t2direct": 0,
+    "d0_vacuous_sector_words": 0,
+    "compatible_with_zero_entries": 8,
+    "numerical_cancellation_graph_orders": [],
+    "genuinely_nonzero_entries": 12,
+    "min_binary64_floor_margin_on_nonzero_entries": "1.3323e+11",
+    "cross_cell_display_name_clash": false,
+    "generator_label": "D1563"
+   },
+   "labels": "all 6 labels_required",
+   "dashboard_move": "not_started -> complete (release with label)"
+  },
+  {
+   "stable_id": "e30b11e2f635930bc6db9a1c8356978c",
+   "cell": "gg-two_loop_born-0",
+   "display_name": "D1928",
+   "chart": "m292_heavy",
+   "decision": "release-with-label",
+   "review_columns": {
+    "rows_bank": 0,
+    "rows_direct_non_public": 2,
+    "rows_t2direct": 0,
+    "d0_vacuous_sector_words": 0,
+    "compatible_with_zero_entries": 4,
+    "numerical_cancellation_graph_orders": [],
+    "genuinely_nonzero_entries": 16,
+    "min_binary64_floor_margin_on_nonzero_entries": "3.4941e+10",
+    "cross_cell_display_name_clash": false,
+    "generator_label": "D1564"
+   },
+   "labels": "all 6 labels_required",
+   "dashboard_move": "not_started -> complete (release with label)"
+  },
+  {
+   "stable_id": "5b650464947801f56a72a54bd12c66ee",
+   "cell": "gg-two_loop_born-0",
+   "display_name": "D3498",
+   "chart": "m292_heavy",
+   "decision": "release-with-label",
+   "review_columns": {
+    "rows_bank": 0,
+    "rows_direct_non_public": 6,
+    "rows_t2direct": 0,
+    "d0_vacuous_sector_words": 0,
+    "compatible_with_zero_entries": 12,
+    "numerical_cancellation_graph_orders": [
+     "D3498|eps^-2"
+    ],
+    "genuinely_nonzero_entries": 8,
+    "min_binary64_floor_margin_on_nonzero_entries": "7.4959e+07",
+    "cross_cell_display_name_clash": false,
+    "generator_label": "D2526"
+   },
+   "labels": "all 6 labels_required",
+   "dashboard_move": "not_started -> complete (release with label)"
+  },
+  {
+   "stable_id": "cbad55e6c13118e56a81ebb64217b2be",
+   "cell": "gg-two_loop_born-0",
+   "display_name": "D3499",
+   "chart": "m292_heavy",
+   "decision": "release-with-label",
+   "review_columns": {
+    "rows_bank": 1,
+    "rows_direct_non_public": 5,
+    "rows_t2direct": 0,
+    "d0_vacuous_sector_words": 0,
+    "compatible_with_zero_entries": 12,
+    "numerical_cancellation_graph_orders": [
+     "D3499|eps^-2"
+    ],
+    "genuinely_nonzero_entries": 8,
+    "min_binary64_floor_margin_on_nonzero_entries": "3.7493e+08",
+    "cross_cell_display_name_clash": false,
+    "generator_label": "D2527"
+   },
+   "labels": "all 6 labels_required",
+   "dashboard_move": "not_started -> complete (release with label)"
+  },
+  {
+   "stable_id": "4aae3a66b2047f793af075200b2ec492",
+   "cell": "gg-two_loop_born-0",
+   "display_name": "D3502",
+   "chart": "m292_heavy",
+   "decision": "release-with-label",
+   "review_columns": {
+    "rows_bank": 1,
+    "rows_direct_non_public": 5,
+    "rows_t2direct": 0,
+    "d0_vacuous_sector_words": 0,
+    "compatible_with_zero_entries": 12,
+    "numerical_cancellation_graph_orders": [
+     "D3502|eps^-2"
+    ],
+    "genuinely_nonzero_entries": 8,
+    "min_binary64_floor_margin_on_nonzero_entries": "1.1653e+08",
+    "cross_cell_display_name_clash": false,
+    "generator_label": "D2530"
+   },
+   "labels": "all 6 labels_required",
+   "dashboard_move": "not_started -> complete (release with label)"
+  }
+ ]
+}
