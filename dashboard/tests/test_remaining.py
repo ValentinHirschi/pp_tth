@@ -761,7 +761,7 @@ class LiveRedSchema(unittest.TestCase):
         self.assertGreaterEqual(len(ms["items"]), 6)
         self.assertLessEqual(len(ms["items"]), 12)
         self.assertEqual({item["status"] for item in ms["items"]}, {"public", "certified", "review", "active"})
-        self.assertEqual(sum(1 for item in ms["items"] if item["status"] in ("active", "review")), 4)
+        self.assertEqual(sum(1 for item in ms["items"] if item["status"] in ("active", "review")), 3)
 
     def test_committed_livered_headline_is_certified_track_1pd(self):
         out = generate.build_livered(self.raw, self.drawings)
@@ -825,8 +825,8 @@ class LiveRedSchema(unittest.TestCase):
             generate.build_livered(bad, self.drawings)
 
 
-class DashboardV50(unittest.TestCase):
-    """Dashboard v50: counts unchanged at daedaf45 (2,293 / 4,482), a critical-path panel computed from the inventories, D0937 Phase 4C complete and in clean-room review (not counted), 83494de0 precision kept."""
+class DashboardV51(unittest.TestCase):
+    """Dashboard v51: counts unchanged at daedaf45 (2,293 / 4,482), v50 critical-path panel kept, D0937 Phase 4C CERTIFIED-READY (Gemini 4 Neon), 126/126 contraction diagnostic surfaced (pair open, not counted), 83494de0 precision kept."""
 
     REVISION = "daedaf455e531539b9faac57096de3740dd95978"
     PRECISION = "83494de01b59466a011052199c40a21ab39ed4ac"
@@ -906,40 +906,52 @@ class DashboardV50(unittest.TestCase):
         nl1 = [json.loads(line) for line in (self.root / "remaining" / "gg-two_loop_born-1-items.jsonl").read_text().splitlines()]
         self.assertEqual(sorted(r["name"] for r in nl1 if r["status"] == "partial"), ["D0937", "D0939"])
 
-    def test_d0937_stage3_certified_and_phase4c_in_review(self):
+    def test_d0937_phase4c_certified_and_contraction_diagnostic(self):
         d = self.pillars["d0937-closure"]
         self.assertEqual((d["status"], d["status_label"], d["metric"], d["percent_text"], d["bar_value"]),
-                         ("review", "In review · 4C complete", "126 / 126 masters", "≥ 52.15 digits", "126 / 126"))
-        for value in ("Phase 4C COMPLETE", "≥ 52.15 digits", "clean-room Gemini 4 Neon review, not counted", "independently CERTIFIED", "122→126"):
+                         ("active", "4C certified · ε⁻¹ forensics", "126 / 126 masters", "≥ 52.15 digits", "126 / 126"))
+        for value in ("Phase 4C CERTIFIED-READY (Gemini 4 Neon, PASS-WITH-FINDINGS)", "≥ 52.15 pointwise", "≥ 32.53 true Laurent",
+                      "independently CERTIFIED", "blind Catani ε⁻¹ FAILS (+9.434%)", "forensic isolation active", "pair OPEN, not counted"):
             self.assertIn(value, d["delta"])
         self.assertTrue(d["details"][0].startswith("Stage 4A 100% CERTIFIED-READY (L3)"))
-        for value in ("Phase 4C COMPLETE (Claude Opus 5.5)", "clean-room Gemini 4 Neon review", "not counted in public totals",
-                      "all 18 ε-slices", "4,460,586", "168,324", "2,029 entries", "42,081 coefficients", "84,162", "24,348",
-                      "all 126 masters", "≥ 52.15 digits", "≥ 43.81 digits", "16.81 CHF new", "28.77 CHF cumulative", "65 CHF cap",
-                      "28.00 digits"):
+        for value in ("Phase 4C CERTIFIED-READY", "Gemini 4 Neon independent review, PASS-WITH-FINDINGS", "not counted in public totals",
+                      "conn255.json", "0 mismatches across 9 fresh-prime/point cases", "18,261 nonzero + 124,623 zero entries",
+                      "921 / 921 S253 == conn254", "sector_255_complete.json", "126 / 126 masters", "≥ 52.15 pointwise digits across 4 independent contours",
+                      "54.66 matched", "≥ 32.53 true Laurent digits", "16-mode Cauchy-aliasing bound", "33.28 / 33.30 / 33.07",
+                      "28.00-digit overlap is resolved", "r = 1/256 Cauchy aliasing", "2¹⁶ law to 0.003%", "4,460,586", "16.81 CHF new",
+                      "28.77 CHF cumulative", "65 CHF cap"):
             self.assertIn(value, d["details"][2])
         for value in ("independently CERTIFIED", "Claude Opus 5.5", "PASS-WITH-FINDINGS", "4,775 / 4,775", "122 surviving masters",
                       "9,204", "12/12 modular", "6/6 exact rational", "57 masters", "122→126", "Not yet published or counted"):
             self.assertIn(value, d["details"][3])
+        contraction = ("UNREVIEWED_CANDIDATE", "122 → 126 Q(ε) bridge is mapped 122 / 122 (0 open)", "126 / 126 contraction",
+                       "ε⁻⁸…ε⁻² to ~1e-36…1e-42", "43 digits between routes", "+1.119e-8 GeV⁻²", "1.017e5 × gate_B", "+9.434% excess",
+                       "1.5e7× cancellation across 120 terms", "1-loop host × UV-bubble split", "F_D0937 / 628-scaleless audit",
+                       "56 un-IBP-checked T(ε) relations", "D0939 / 441-graph check", "strictly OPEN", "no 443 / 443 H⁽²⁾ is claimed")
+        for value in contraction:
+            self.assertIn(value, d["details"][4])
         text = json.dumps([self.livered, self.families["pipeline"]["strategy"]], ensure_ascii=False)
         for stale in ("pending independent certification", "certification in progress", "Wave 0 4,500 / 12,410", "Phase 4C active",
-                      "Phase 4C: exact A_255 active", "projected at 24.78 CHF"):
+                      "Phase 4C: exact A_255 active", "projected at 24.78 CHF", "In review · 4C complete", "Phase 4C: complete (in review)",
+                      "Phase 4C is COMPLETE", "443 / 443 complete"):
             self.assertNotIn(stale, text)
         card = next(c for c in self.livered["closing_path"]["cards"] if c["id"] == "d0937-card")
+        self.assertEqual(card["badge"], "S3 + 4C certified · ε⁻¹ forensics")
         labels = {m["label"]: m["value"] for m in card["metrics"]}
-        for label in ("Stage 3: exact reduction 8/8 (independently certified)", "Exact 122→126 Q(ε) basis bridge (active)",
-                      "Stage 4A: 100% CERTIFIED-READY (L3)", "Stage 4B: exact Pm(255) = 142", "Phase 4C: complete (in review)"):
+        for label in ("Stage 3: exact reduction 8/8 (independently certified)", "126 / 126 contraction (diagnostic, forensics active)",
+                      "Stage 4A: 100% CERTIFIED-READY (L3)", "Stage 4B: exact Pm(255) = 142", "Phase 4C: CERTIFIED-READY (Gemini 4 Neon)"):
             self.assertIn(label, labels)
-        self.assertIn("≥ 52.15 digits", labels["Phase 4C: complete (in review)"])
+        self.assertIn("≥ 32.53 true Laurent digits", labels["Phase 4C: CERTIFIED-READY (Gemini 4 Neon)"])
+        self.assertIn("+9.434% excess", labels["126 / 126 contraction (diagnostic, forensics active)"])
         cert = self.items["certified-d0937-stage3"]
         self.assertEqual(cert["status"], "certified")
         for value in ("4,775 / 4,775", "9,204", "57 masters", "122→126", "not counted in public totals"):
             self.assertIn(value, cert["summary"])
         strategy = self.strategy["d0937-closing-path"]
-        self.assertIn("independently CERTIFIED", strategy["headline"])
-        self.assertIn("Phase 4C complete", strategy["headline"])
+        for value in ("Phase 4C (126 masters) independently CERTIFIED", "fails blind Catani ε⁻¹ (+9.434%)", "pair open"):
+            self.assertIn(value, strategy["headline"])
         for value in ("32.74", "68.17", "58.03", "ζ(5,3)", "z → p1·p2 − z", "4,775 of 4,775", "122 surviving masters", "9,204",
-                      "122→126", "not yet published or counted", "Phase 4C is COMPLETE", "at least 52.15 digits", "Gemini 4 Neon review"):
+                      "mapped 122 / 122", "Phase 4C is CERTIFIED-READY", "≥ 32.53 true Laurent digits", "+1.119e-8 GeV⁻²", "strictly OPEN"):
             self.assertIn(value, strategy["text"])
 
     def test_phase4c_figures_match_milestone(self):
@@ -959,26 +971,30 @@ class DashboardV50(unittest.TestCase):
         self.assertEqual(f"{spend['phase4c_new']['actual_chf']:.2f}", "16.81")
         self.assertEqual(f"{spend['cumulative_phase4']['actual_chf']:.2f}", "28.77")
 
-    def test_timeline_twelve_rows_four_active(self):
+    def test_timeline_twelve_rows_v51(self):
         items = self.livered["recent_milestones"]["items"]
         self.assertEqual(len(items), 12)
-        active = sorted(i["id"] for i in items if i["status"] == "active")
-        self.assertEqual(active, ["active-d0937-basis-bridge-122to126", "active-massless-bubble-final12",
-                                  "active-one-loop-products-final17"])
-        for key in active:
-            self.assertIn("not counted in public totals", self.items[key]["summary"])
-            self.assertEqual(self.items[key]["models"], "Claude Opus 5.5")
-        review = [i for i in items if i["status"] == "review"]
-        self.assertEqual([i["id"] for i in review], ["review-d0937-phase4c-a255"])
-        for value in ("In review (clean-room Gemini 4 Neon), not counted in public totals", "Phase 4C COMPLETE", "126 masters",
-                      "≥ 52.15 digits", "Laurent ≥ 43.81"):
-            self.assertIn(value, review[0]["summary"])
-        self.assertEqual(review[0]["models"], "Claude Opus 5.5 → Gemini 4 Neon (clean-room review)")
-        self.assertEqual([i["id"] for i in items[:2]], ["active-d0937-basis-bridge-122to126", "review-d0937-phase4c-a255"])
-        for value in ("17", "297 / 297", "129 / 129"):
-            self.assertIn(value, self.items["active-one-loop-products-final17"]["summary"])
-        for value in ("12", "296 / 296", "84 / 84"):
-            self.assertIn(value, self.items["active-massless-bubble-final12"]["summary"])
+        active = [i for i in items if i["status"] == "active"]
+        self.assertEqual([i["id"] for i in active], ["active-d0937-contraction-forensics"])
+        self.assertEqual(active[0]["models"], "Claude Opus 5.5")
+        for value in ("not counted in public totals", "UNREVIEWED_CANDIDATE", "+9.434% excess", "strictly OPEN"):
+            self.assertIn(value, active[0]["summary"])
+        review = sorted(i["id"] for i in items if i["status"] == "review")
+        self.assertEqual(review, ["review-massless-bubble-final12", "review-one-loop-products-final17"])
+        olp = self.items["review-one-loop-products-final17"]
+        for value in ("17", "297 / 297", "129 / 129", "+16 new + D3310", "4.2e-30", "GPT 6.3 Astra", "v2 (0 / 1,248 shortfalls",
+                      "fresh GPT 6.3 Astra re-review", "not counted in public totals"):
+            self.assertIn(value, olp["summary"])
+        self.assertEqual(olp["models"], "Claude Opus 5.5 → GPT 6.3 Astra (re-review)")
+        mb = self.items["review-massless-bubble-final12"]
+        for value in ("12", "296 / 296", "84 / 84", "+12 new", "Gemini 4 Neon clean-room review", "not counted in public totals"):
+            self.assertIn(value, mb["summary"])
+        self.assertEqual(mb["models"], "Claude Opus 5.5 → Gemini 4 Neon (clean-room review)")
+        p4c = self.items["certified-d0937-phase4c-a255"]
+        self.assertEqual((p4c["status"], p4c["models"]), ("certified", "Claude Opus 5.5 → Gemini 4 Neon (PASS-WITH-FINDINGS)"))
+        for value in ("CERTIFIED-READY", "conn255.json", "126 / 126 masters", "≥ 52.15 pointwise", "≥ 32.53 true Laurent"):
+            self.assertIn(value, p4c["summary"])
+        self.assertEqual([i["id"] for i in items[:2]], ["certified-d0937-phase4c-a255", "active-d0937-contraction-forensics"])
         se = self.items["public-daedaf45-gg-nl0-self-energy-42"]
         self.assertEqual(se["status"], "public")
         self.assertEqual(se["links"][0]["url"], "https://github.com/ValentinHirschi/pp_tth/commit/" + self.REVISION)
@@ -989,7 +1005,9 @@ class DashboardV50(unittest.TestCase):
                     "certified-d0937-stage4a-l3", "certified-livered-track1pd", "public-symbolica-prs-and-early-upgrades"):
             self.assertIn(key, self.items)
         for gone in ("active-d0937-phase4c-a255", "active-d0937-stage3-review", "active-gg-nl0-self-energy-42", "public-7e646f20-mcd5435b3bd-gg-nl0-40",
-                     "public-179b5d90-wp5-final15", "active-bubble-boxes-stage1", "active-livered-track1r"):
+                     "public-179b5d90-wp5-final15", "active-bubble-boxes-stage1", "active-livered-track1r",
+                     "active-d0937-basis-bridge-122to126", "review-d0937-phase4c-a255", "active-one-loop-products-final17",
+                     "active-massless-bubble-final12"):
             self.assertNotIn(gone, self.items)
         self.assertIn("2,293 / 4,482", self.livered["recent_milestones"]["subtitle"])
 
@@ -1044,7 +1062,7 @@ class CriticalPathV50(unittest.TestCase):
         self.assertEqual((sum(cells), sum(c["total"]["count"] for c in self.data["remaining"]["cells"])), (2293, 4482))
         pillar = next(p for p in self.data["livered"]["programme_progress"]["pillars"] if p["id"] == "public-graphs")
         self.assertEqual((pillar["metric"], pillar["percent_text"]), ("2,293 / 4,482", "51.2%"))
-        self.assertEqual(self.data["snapshot"]["revision"], DashboardV50.REVISION)
+        self.assertEqual(self.data["snapshot"]["revision"], DashboardV51.REVISION)
 
     def test_six_components(self):
         comps = {c["id"]: c for c in self.cp["components"]}
