@@ -2071,11 +2071,11 @@ function renderLiveRed() {
   const pipeBlock = byId("livered-pipeline");
   const pHead = element("div", "livered-subhead");
   pHead.append(element("h3", "", "6-stage per-point pipeline matrix (current measured vs expected targets)"),
-    element("p", "", "Stage-by-stage breakdown of current CPU-s/pt, bottleneck share, independent review status (Claude Opus 5.5 / Gemini 4 Neon), and active Track 1L / Symbolica optimization levers."));
+    element("p", "", "Stage-by-stage breakdown of current CPU-s/pt, bottleneck share, independent review status (Claude Opus 5.5 / Gemini 4 Neon / GPT 6.3 Astra), and active Track 1O / Symbolica optimization levers."));
   const pWrap = element("div", "lr-table-wrap");
   const pTable = element("table", "lr-table");
   const pThead = pTable.createTHead().insertRow();
-  for (const col of ["Stage", "Planar T1 (1K e2e / 1J)", "Sector 127 (1H / 1J)", "Review status", "Active lever (1L / Symbolica)", "Expected target"]) {
+  for (const col of ["Stage", "Planar T1 (1K e2e / 1J)", "Sector 127 (1H / 1J)", "Review status", "Active lever (1O / Symbolica)", "Expected target"]) {
     const th = element("th", "", col);
     th.scope = "col";
     pThead.append(th);
@@ -2110,8 +2110,8 @@ function renderLiveRed() {
   // 7. Granular Track Progression (v16b -> 1F -> 1G -> 1H -> 1I -> 1J -> 1K -> 1L -> Symbolica)
   const trBlock = byId("livered-tracks");
   const tHead = element("div", "livered-subhead");
-  tHead.append(element("h3", "", "Development track progression (v16b → 1F–1K → 1L in flight → Symbolica)"),
-    element("p", "", "Complete track-by-track record with before/after timings, verified digits, independent cross-model verdicts (Claude Opus 5.5 / Gemini 4 Neon), and every disclosed caveat or hardening item."));
+  tHead.append(element("h3", "", "Development track progression (v16b → 1F–1K → 1L-b/1M held → 1O rebase → Symbolica)"),
+    element("p", "", "Complete track-by-track record with before/after timings, verified digits, independent cross-model verdicts (Claude Opus 5.5 / Gemini 4 Neon / GPT 6.3 Astra), and every disclosed caveat or hardening item."));
   const tWrap = element("div", "lr-table-wrap");
   const tTable = element("table", "lr-table");
   const tThead = tTable.createTHead().insertRow();
@@ -2143,7 +2143,7 @@ function renderLiveRed() {
     c4.textContent = tr.accuracy;
     const c5 = row.insertCell();
     c5.dataset.label = "Review / status";
-    const tone = tr.review.includes("PASS") ? "pass" : tr.review.includes("PARTIAL") ? "partial" :
+    const tone = tr.review.includes("PASS") ? "pass" : (tr.review.includes("PARTIAL") || tr.review.includes("FAIL")) ? "partial" :
       tr.status === "in_flight" ? "in_flight" : "planned";
     c5.append(reviewBadge(tr.review, tone));
   }

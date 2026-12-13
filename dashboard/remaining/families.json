@@ -2,8 +2,8 @@
  "schema": "pp-tth-remaining-inventory-v1",
  "view": "families",
  "as_of": {
-  "origin_main": "f01155a118720b1888703af76b4de468c0e8c856",
-  "utc": "2026-12-12T09:52:39Z"
+  "origin_main": "743b2736b570fb746bdd3c34006a8b894848cdd2",
+  "utc": "2026-12-13T04:50:16Z"
  },
  "unit": "graphs",
  "unit_note": "Each graph of the four two-loop cells is counted once: in one treatment group, and, if it needs a two-loop integral family, in the one maximal family it is assigned to. Family, sector and master counts are given in their own units, each with a label saying whether it is counted, an upper count, a bound or an unaudited producer count.",
@@ -7282,8 +7282,8 @@
      "title": "One-loop analytic-ε IBP",
      "basis": "public",
      "track": "one-loop",
-     "headline": "Pure-Rust one-loop (1+ε) IBP with built-in m_t = 1 scalar masters closed every WP5 gg nₗ¹ graph (U/M ≤ 8.6e-8) and all 42 WP6 pentagon graphs (U/M ≤ 8.14e-5).",
-     "text": "Pure-Rust one-loop master integrals in analytic ε with an exact one-loop (1+ε) IBP reduction and built-in scalar masters at m_t = 1, cross-checked by a second master route. Public with labels: all 18 graphs of the WP3 stage 2 soft five-point bubbles (1,296 of 1,296 cells at 500 GeV and 1 TeV within 7.7e-5 of the scale S; 3.35 CPU-hours, internal record); the last WP5 family X9e7ebc6e72 (8 new graphs, producer U/M at most 8.6e-8, and D0468 tightened to 9.0e-9), which completes every WP5 gg nₗ¹ graph; and the 42 WP6 pentagon graphs in two batches of 21 (producer U/M at most 8.14e-5 and 6.41e-5; independent reviews 1,260 of 1,260 entries each, max pulls 0.10 and 0.23). Precision upgrade, public with labels (50829e8): 24 already-public WP5 box-bubble graphs on 8 hosts (8 gg nₗ¹ and 16 gg nₗ⁰, 0 new graphs, all release-with-label); 17 of 17 checks pass and 24 of 24 negative controls fail as required in 3 verification environments; the new values agree with the previous public ones (2,136 of 2,136 components within 1.7 of the old uncertainty) and with an independent pure-Rust Feynman-parameter evaluator by Claude Opus 5.5 (1,440 of 1,440 entries within 9.9e-11 of M). ninjars, oneloopmaster and TIRust do not cover the non-integer (1+ε) propagator powers, so that evaluator is the second route. All are bare single Feynman-gauge graphs at the archived 500 GeV event, except the WP3 stage 2 graphs at both events.",
+     "headline": "Public precision upgrades (+0 new graphs): WP5 (50829e8), WP4 top-5 (4a7be557, D0470 2.36e8×), WP6 42/42 pentagons (5550614b, 15 dig) & WP3 18/18 soft 5-pt (743b2736, 15 dig).",
+     "text": "Pure-Rust one-loop master integrals in analytic ε with exact one-loop (1+ε) IBP reduction and built-in m_t = 1 scalar masters, plus 160-bit Wasow Matrix Frobenius AMFlow precision upgrades cross-checked at 256 bits. Initial public releases with labels closed all 18 WP3 stage 2 soft five-point bubbles (0c3a188), the last WP5 family X9e7ebc6e72 (f1d35e6, completing every WP5 gg nₗ¹ graph), and all 42 WP6 pentagon graphs in two 21-graph sets (82b9dab, 29ba1c3). Four cross-model verified public precision upgrades (+0 new graphs, public count unchanged at 2,188/4,482) now supersede the original uncertainties: (1) WP5 8-host upgrade (50829e8): 24 already-public box-bubble graphs (all release-with-label, Claude Opus 5.5 Feynman-parameter review ≤ 9.9e-11 M). (2) WP4 top-5 upgrade (4a7be557): 15 already-public cross-line hosts and partners (D0470, D0472, D0463, D0458, D0478 + 10 nₗ⁰ partners across 500 GeV & 1 TeV; 9 release, 6 release-with-label, 0 withheld; 1,800 entries ≤ 7.07e-11, U/M_chart ≤ 5.11e-11; D0470 tightened 2.36e8× at 500 GeV / 2.81e7× at 1 TeV; Gemini 4 Neon producer, Claude Opus 5.5 review PASS-WITH-FINDINGS). (3) WP6 14-host AMFlow upgrade (5550614b): all 42 of 42 WP6 pentagons (both 21-graph sets A & B; 42 release-with-label, 0 withheld, 2,520 entries) at 15 digits (U/M ≤ 3.50e-15 / 2.62e-15) via 160-bit Wasow AMFlow (Gemini 4 Neon producer, GPT 6.3 Astra 256-bit independent review PASS-WITH-FINDINGS). (4) WP3 Stage 2 soft five-point AMFlow upgrade (743b2736): all 18 of 18 graphs (D1032–D1037 in gg-two_loop_born-1 plus D0431–D0436 and D1577–D1582 in gg-two_loop_born-0, keyed strictly by (stable_id, cell); 18 release-with-label, 0 withheld, 8,640 entries) at 15 digits (U/M ≤ 1.13e-14 on ε⁻³..ε⁰ and ≤ 1.03e-14 on separately certified ε¹; Gemini 4 Neon producer, GPT 6.3 Astra 256-bit independent review PASS-WITH-FINDINGS).",
      "public": [
       {
        "what": "WP3 stage 2 soft five-point bubbles: 18 graphs released with labels, two master routes over one exact one-loop (1+ε) IBP reduction",
@@ -7312,6 +7312,34 @@
        "path": "benchmarks/gg-wp6-pentagons-batchB/README.md",
        "board_post": null,
        "scope": "archived 500 GeV event only; gauge-dependent single graphs; numerators re-derived independently"
+      },
+      {
+       "what": "WP5 8-host box-bubble precision upgrade: 24 already-public graphs (release with label, 0 new graphs)",
+       "commit": "50829e8cfbefb9c38607fa8bc431919eba27d6e9",
+       "path": "benchmarks/gg-wp5-8hosts-precision-upgrade/README.md",
+       "board_post": null,
+       "scope": "archived 500 GeV event, 4 charts; 8 gg n_l^1 hosts + 16 n_l^0 partners; Claude Opus 5.5 review"
+      },
+      {
+       "what": "WP4 top-5 cross-line precision upgrade: 15 already-public graphs (9 release, 6 release-with-label, 0 new graphs)",
+       "commit": "4a7be5578d804099606d195270341ffa4fdd001d",
+       "path": "benchmarks/gg-wp4-top5-precision-upgrade/README.md",
+       "board_post": null,
+       "scope": "archived 500 GeV & 1 TeV events; D0470 tightened 2.36e8x / 2.81e7x; Gemini 4 Neon producer, Claude Opus 5.5 PASS-WITH-FINDINGS"
+      },
+      {
+       "what": "WP6 14-host pentagons AMFlow upgrade: all 42 already-public graphs at 15 digits (release with label, 0 new graphs)",
+       "commit": "5550614be78f7011be2bf0193a8a69716f37286b",
+       "path": "benchmarks/gg-wp6-14hosts-amflow-upgrade/README.md",
+       "board_post": null,
+       "scope": "archived 500 GeV event, 160-bit Wasow AMFlow (U/M <= 3.50e-15 / 2.62e-15); Gemini 4 Neon producer, GPT 6.3 Astra 256-bit PASS-WITH-FINDINGS"
+      },
+      {
+       "what": "WP3 Stage 2 soft five-point AMFlow upgrade: all 18 already-public graphs at 15 digits (release with label, 0 new graphs)",
+       "commit": "743b2736b570fb746bdd3c34006a8b894848cdd2",
+       "path": "benchmarks/wp3-soft-fivepoint-amflow-upgrade/README.md",
+       "board_post": null,
+       "scope": "archived 500 GeV & 1 TeV events, strict (stable_id, cell) keys; U/M <= 1.13e-14 (eps^-3..0) & <= 1.03e-14 (eps^1); Gemini 4 Neon producer, GPT 6.3 Astra 256-bit PASS-WITH-FINDINGS"
       }
      ]
     },
@@ -7357,11 +7385,11 @@
     },
     {
      "id": "livered-rustflow-tracks-1f-1i",
-     "title": "LiveRed + RustFlow Tracks 1F–1L (planar T1 measured e2e and sector 127)",
-     "text": "Internal R&D, not yet public; sets no pipeline state and moves no graph count. Tracks 1F–1I (independent review by Claude Opus 5.5: partial confirmation, 1F and 1I pass with findings, 1G and 1H partial): FixedFloat256 push (23.15 s, 3.82× vs MPFR-256, 0 of 2,886 mod-p mismatches on D0935 and D0936), F64x4 near-threshold rescue (6 of 6 fresh points 26.8–53.0 digits), non-planar sector 127 deferred Pell-type conic (38.57–55.53 CPU-s per point component model, 161–231 core-hours, 0.32–0.46 CHF per 15,000 points; surrogate numerators, archived E→P line only), and T1 s0→s1 anchor caching (17.08 s/pt). Tracks 1J and 1K (independent cross-model review by Gemini 4 Neon: PASS-WITH-FINDINGS on both tracks, 4 of 4 negative controls loud): Track 1J cut planar T1 111-master evaluation 5.5× (17.08 to 3.105 CPU-s per point p50, prep 15.16 to 1.25 s, spectral runner t1x, 24.71–28.71 digits vs s0 via s1 and 27.21–27.42 vs s4; unified component fast path 61.85 s/pt, 257.7 core-hours per 15,000 points) and delivered all three hardening fixes (T1 anchor SHA-256 exit 4, hardened xport2 17.414 digits with exit 4/5 guards at +9.3% vs same-environment rebuild, FixedFloat256 exponent guard rc 101 with 142,000 selftest and 3,608 of 3,608 bit-identity). Track 1K delivered the first genuine single-process measured end-to-end T1 run (n = 7, 473–2,400 GeV): 91.2 CPU-s per point p50 and 134.7 s/pt mean at 2 of 7 rescue (380–561 core-hours, 0.76–1.12 CHF per 15,000 points; 7 of 7 at least 13.22 digits, rescued 23.05–26.19, 0 of 2,886 mod-p on D0935 and D0936; Gemini 4 Neon live re-runs 79.95, 95.43 rescued to 242.86, and 76.46 s; closed dominant-imaginary NC3 at R_pole 0.6019 and 11 of 2,886 mod-p). Track 1K also confirmed the sector-127 E2E_TOP_BITS=127 compile fix (510.7 s) and established a structural 10× negative result for Sampled compiled_evaluate (295 vs 29 s sparse_factorized; 109.7 s oracle sampling alone). Track 1L (in flight, code committed and rustred-core cached, 1L-b benchmarking live) root-caused ~18.5 s of duplicate unpooled Zp64 push (27.5M allocations) and implements zero-allocation pooled zp64_push, unrolled FixedFloat256, and lockstep Zp64((ε))+F256((ε)) direct_eval targeting at most 45–65 s/pt measured end-to-end.",
+     "title": "LiveRed + RustFlow Tracks 1F–1O & upstream Symbolica PRs #185–#187",
+     "text": "Internal R&D, not yet public; sets no pipeline state and moves no graph count. Verified production baseline remains Tracks 1J and 1K (independent cross-model review by Gemini 4 Neon: PASS-WITH-FINDINGS on both tracks, 4 of 4 negative controls loud; preceding Tracks 1F–1I reviewed by Claude Opus 5.5): planar T1 (D0935 + D0936, n = 7, 473–2,400 GeV) measured end-to-end p50 = 91.2 CPU-s/pt and mean = 134.7 CPU-s/pt with 2 of 7 rescue (380–561 core-hours / 0.76–1.12 CHF per 15,000 points; t1x masters 3.105 s/pt p50; 0 of 2,886 mod-p on D0935 and D0936; 7 of 7 at least 13.22 digits fast, rescued 23.05–26.19; Sampled structurally 10× slower and rejected), and non-planar sector 127 component model 38.6–55.5 s/pt (161–231 core-hours, 0.32–0.46 CHF per 15,000 points; hardened xport2 17.414 digits, surrogate seeds, archived E→P line only). Strict hold on Track 1L-b and Track 1M speedups: independent review by GPT 6.3 Astra returned FAIL on both heads after catching 3 silent-wrong-answer blockers (Zp64 u128 accumulation overflow at the sector-127 prime, direct_eval shifted-solver truncation soundness, and label-keyed numerator cache aliasing across distinct kinematics) plus reporting clarifications (multi-process serial pipeline rather than single OS process; basis timing gate unmet). No unverified 1L-b or 1M timing is promoted. Track 1O (Gemini 4 Neon) rebased onto Symbolica 3.0.2 (numerica 3.1.0, graphica 3.0.1) and remediated all 3 blockers in release builds (12 of 12 fixed256 release unit tests and 142,000 of 142,000 selftest cases PASS); full 7-point parity and timing (Track 1O-b) are running now ahead of fresh-context GPT 6.3 Astra re-verification. All 3 top-ranked upstream Symbolica pull requests are now open: PR #185 (community base, GPT 6.3 Astra: Reconstructor multi-prime confirmation, bad-prime recovery, interrupt hook, public streaming ThieleInterpolator and NewtonInterpolator), PR #186 (community base, Gemini 4 Neon: VandermondeMatrix batched solvers, Cauchy EEA rational_reconstruct_mod, and PadeApproximant diagnostics), and PR #187 (main base, Gemini 4 Neon: numerica::domains::float::Float256, 4.5–7.1× faster than MPFR-256 and 22–42× faster than Astro, bit-exact across over 24,000 cases).",
      "basis": "not yet public",
      "track": "LiveRed + RustFlow",
-     "headline": "Tracks 1J & 1K (Gemini 4 Neon PASS-WITH-FINDINGS): T1 measured e2e 91.2 s/pt p50 (134.7 mean, 2/7 rescue), t1x 3.105 s/pt; Sampled 10× slower; Track 1L in flight."
+     "headline": "Verified baseline stays Track 1J+1K (91.2 s/pt p50, 134.7 mean); 1L-b/1M HELD (GPT 6.3 Astra FAIL); 3 blockers fixed on Symbolica 3.0.2 rebase (1O-b live); PRs #185–#187 open."
     },
     {
      "id": "qqbar-nl1-pole-check",
@@ -7382,11 +7410,11 @@
     },
     {
      "id": "gg-nl1-pole-closure",
-     "title": "gg nₗ¹: signed pole closure of 441 graphs",
+     "title": "gg nₗ¹: 441-graph from-scratch UV/IR extraction & H^(2) precision leap",
      "basis": "not yet public",
      "track": "physics check",
-     "headline": "441 of 443 gg nₗ¹ graphs cancel the Catani poles ε⁻⁴ to ε⁻² at ≤ 0.0189× the 1e-6 gate at both scales after the public 8-host upgrade (50829e8); independent review partial confirmation.",
-     "text": "Internal audit; independent review by Claude Opus 5.5: partial confirmation. All 441 public gg nₗ¹ graphs are assembled with both signed components (the second component of 38 T1 graphs recovered), UV-renormalized and compared with the infrared poles of the massive Becher–Neubert / Catani prediction in the 3×3 colour space of gg → t t̄, at μ² = 1 GeV² and μ = m_t, against a gate of 1e-6 of the Born scale. The large longitudinal ε⁻³ pole of D0153 and D0154 (807.5 times the gate) cancels in the sum. After the public precision upgrade of 8 WP5 box-bubble hosts (50829e8), the residuals are at most 6.8e-7 times the gate at ε⁻⁴, 1.9e-5 at ε⁻³, and 0.0077 (real) and 0.0185 (imaginary) at ε⁻² for μ² = 1 GeV² (0.0077 and 0.0189 at μ = m_t). All 8 upgraded hosts are needed: swapping D0159 alone leaves the ε⁻² residual at 0.296–0.359 times the gate (0.359 and 0.296 at μ² = 1 GeV², 0.335 and 0.350 at μ = m_t). Not certified by the propagated uncertainty: it stays dominated by WP4 graph D0470 (1.84e5 and 6.43e3 times the gate). The ε⁻¹ residual is the blind prediction for the two open graphs: D0937 + D0939 = (1.186259e-7, 3.502126e-7) GeV⁻² at both scales, reproduced by the review within 0.001 times the gate. The review took the pole prediction and the 441-graph sum before the upgrade from the producer, so a full from-scratch 443-graph Catani check waits for D0937 = D0939. Separately, an internal independent re-derivation of the numerators of all 21 WP6 pentagon graphs of set A (82b9dab) from the public engine agrees to at most 1.07e-12, including D = 4 − 2ε checks with (D−4)-dimensional loop momenta for D0153 and D0154: PASS. The public label of that release is unchanged until its owner updates it."
+     "headline": "441-graph from-scratch H^(2) & UV/IR confirmed ≤ 6.76e-16 rel. (GPT 6.3 Astra); WP5+4+6+3 slash ε⁻² u_lin/gate >7,400× / ~940× & ε⁰ u_lin 7.69× (u_quad 15.93×); D0937=D0939 open.",
+     "text": "Internal audit; independent cross-model review by GPT 6.3 Astra: PARTIAL-CONFIRM (central physics confirmed; harness and uncertainty-scale fixes queued before the flagship 443-graph release). Gemini 4 Neon performed a full from-scratch extraction of all 441 public gg nₗ¹ graphs at archived 500 GeV and first-principles Dirac/SU(3) UV and massive Catani / Becher–Neubert IR subtraction at μ² = 1 GeV² and μ = m_t. GPT 6.3 Astra independently confirmed all central physics to at most 6.76e-16 relative (partial H^(2,gg,nₗ¹)_441 in BN and Catani schemes, 4D RGE residual 2.58e-17 GeV⁻²). Combined impact of the four public precision upgrades (WP5 50829e8 + WP4 4a7be557 + WP6 5550614b + WP3 743b2736): at ε⁻², Catani closure reaches |resid|/gate = 0.00424 (μ² = 1) and 0.00417 (μ = m_t) while conservative linear uncertainty u_lin_441 / gate is slashed over 7,400× at μ² = 1 and about 940× at μ = m_t (from 1.84e5× / 6.43e3× pre-WP4, though linear pole uncertainty still exceeds 1× gate). At ε⁰, replacing the six WP3 soft-fivepoint light hosts slashes partial H^(2,gg,nₗ¹)_441 u_lin by 7.69× (3.049e-10 → 3.963e-11 GeV⁻², 1.97e-7 relative) and u_quad by 15.93× (1.390e-10 → 8.727e-12 GeV⁻², 4.35e-8 relative) at μ² = 1, and by 4.04× / 3.50× at μ = m_t (4.476e-10 → 1.108e-10 / 1.716e-10 → 4.897e-11). Transparent disclosures: GPT 6.3 Astra flagged assemble_443.py candidate-validation hardening (must reject incomplete finite inputs and verify cache pins) and topside-six uncertainty-scale normalization fixes, both queued before the flagship 443-graph release; D0937 = D0939 remain open and are never imputed."
     },
     {
      "id": "rust-amflow-boundaries",
@@ -7415,10 +7443,10 @@
     {
      "id": "d0937-closing-path",
      "title": "Closing D0937 = D0939 (family Md5b063bf99)",
-     "text": "Internal, in flight; both graphs stay partial on this page. Exact reduction: sector 247 is closed and verified (992 targets onto 38 masters, 186 primes, 0 of 226,176 dump mismatches), covering 234 of the 1,515 open words; the 7 remaining staged sectors (223, 239, 251, 253, 254, 127, 191) are in flight. Master integrals by auxiliary mass flow: the exact η differential equation of sector 255 is verified (126 masters, 126 of 126 Euler checks pass, η degree 89, ε degree 15). Independent cross-model review by Gemini 4 Neon (PASS-WITH-FINDINGS, 0 failed or unmet gates, 4 of 4 negative controls loud) certified both sector 252 (39 of 39 masters, at least 31.30 digits on L3 and 28.48 on L1; 6 newly closed masters at least 31.82 L3; 188 vs 189 at least 36.59 Laurent) and sector 253 (74 of 74 masters, 100% exact bivariate A_253 with 0 of 1,521 exact A_252 sub-block mismatches, 0 of 2,170,560 held-back prime mismatches, and 0 of 921 on 2 fresh 62-bit primes; at least 30.81 digits on L3; 39 overlaps with 252 at least 35.32 digits Laurent and 54.28 at fixed complex ε; public T1 bank overlaps 29.72–30.30 digits) CERTIFIED-READY for D0937 = D0939 contraction (preferring L3, r = 1/512). In flight: sector 254 (A_254(P) = A_253(P_top), a separate campaign), 15 remaining η-independent boundary masters of sector 255, and high-precision numerical elimination for sector 255 (exact symbolic transport from a small-height point is a no-go).",
+     "text": "Internal, in flight; both graphs stay partial on this page. Exact reduction: sector 247 is closed and verified (992 targets onto 38 masters, 186 primes, 0 of 226,176 dump mismatches), covering 234 of the 1,515 open words; the 7 remaining staged sectors (223, 239, 251, 253, 254, 127, 191) are in flight. Master integrals by auxiliary mass flow: the exact η differential equation of sector 255 is verified (126 masters, 126 of 126 Euler checks pass, η degree 89, ε degree 15). Independent cross-model review by Gemini 4 Neon (PASS-WITH-FINDINGS, 0 failed or unmet gates, 4 of 4 negative controls loud) certified both sector 252 (39 of 39 masters, at least 31.30 digits on L3 and 28.48 on L1; 6 newly closed masters at least 31.82 L3; 188 vs 189 at least 36.59 Laurent) and sector 253 (74 of 74 masters, 100% exact bivariate A_253 with 0 of 1,521 exact A_252 sub-block mismatches, 0 of 2,170,560 held-back prime mismatches, and 0 of 921 on 2 fresh 62-bit primes; at least 30.81 digits on L3; 39 overlaps with 252 at least 35.32 digits Laurent and 54.28 at fixed complex ε; public T1 bank overlaps 29.72–30.30 digits) CERTIFIED-READY for D0937 = D0939 contraction (preferring L3, r = 1/512). Actively in flight: final sector 254 runs (A_254(P) = A_253(P_top)), 15 remaining η-independent boundary masters of sector 255, and final high-precision numerical elimination runs for sector 255 (exact symbolic transport from a small-height point is a no-go).",
      "basis": "not yet public",
      "track": "closing path",
-     "headline": "D0937 = D0939: sector 247 reduction closed (7 sectors in flight); sectors 252 (39/39, ≥ 31.30 dig L3) & 253 (exact Q, ≥ 30.81 L3) CERTIFIED-READY (Gemini 4 Neon); 254/255 in flight."
+     "headline": "D0937 = D0939: sector 247 reduction closed (7 sectors in flight); sectors 252 (39/39, ≥ 31.30 dig L3) & 253 (exact Q, ≥ 30.81 L3) CERTIFIED-READY; final 254 & 255 runs actively in flight."
     },
     {
      "id": "priorities-and-hold",
