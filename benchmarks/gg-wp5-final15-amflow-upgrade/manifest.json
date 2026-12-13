@@ -1,0 +1,446 @@
+{
+ "schema": "gg-wp5-final15-amflow-upgrade/manifest/1",
+ "producer_model": "Claude Opus 5.5",
+ "reviewer_model": "GPT 6.3 Astra",
+ "release_steward_model": "Claude Opus 5.5",
+ "science_revision_prior": "af9c6947bb65bae4bd091baa92b1c445ad27459e",
+ "new_graph_count": 0,
+ "public_counts": [
+  2188,
+  4482
+ ],
+ "dispositions": {
+  "release": 0,
+  "release-with-label": 45,
+  "withheld": 0
+ },
+ "release_label": "Bare full-colour Feynman-gauge contributions at fixed binary64 event kinematics. Retain central values. Publish original fixed-input u_abs separately. For orders -3 through +1 use max(original u_abs, absolute complex shift to independent trace plus 2e-15 times its magnitude) from the review files. This empirical envelope covers the two implementations. It does not certify common kinematic or model errors. Keep structural allowances and label the positive order separately. Withhold if these conditions cannot be met.",
+ "strict_2e-15_fixed_input_claim": {
+  "target": "U/M <= 2e-15 at fixed input",
+  "met": false,
+  "advertised": false,
+  "detail": "Strict published U/M <= 2e-15 fails for 1080/1080 supported and 1002/1080 positive-order groups (serialization floor). The producer fixed-input gate U/M <= 1e-14 passes. After the review envelope the published maximum U/M is 3.937e-15 (archived500) and 1.68e-12 (authors1tev)."
+ },
+ "supersedes": {
+  "package": "gg-wp5-8hosts-precision-upgrade",
+  "event": "archived500",
+  "graphs": 24
+ },
+ "upgrades_archived500_entries_of": [
+  "gg-wp5-8hosts-precision-upgrade",
+  "gg-wp5-box-batch1-one-ggg",
+  "gg-wp5-third-order-9hosts",
+  "gg-wp5-x9e7ebc6e72-3hosts"
+ ],
+ "inputs": {
+  "producer_milestone": "7a995677440042f21c17d84b1ccea14fc7ae42b626d2172c1fbf274e4170c441",
+  "producer_milestone_content": "94830b3c842b1136642529673bd70000ab76d4693ef0847cae58e39a55492c04",
+  "producer_results": "d59b693d762cfa75098bade7f3f11357f792612f0b539d3b00f3591c59da3ba4",
+  "producer_results_content": "23ab01cc0caae53913fead75996e0b8cc1c9a2dd0d1fd942f4372af8ae75694e",
+  "review_milestone": "428b5c681c086f1c9730a681285fbcfed65e25cfbb5930cb9028436b3046eddb",
+  "review_milestone_content": "ffed1d187e3ef06ee5cf216d2689e3d54934baa2993e8c7c4f79aa342c1e3747",
+  "review_impact": "7aaca553929e44595ad572bac76dabbe4efb42a030ce5489abdce9d414fb0413",
+  "review_envelope_files": {
+   "bounds-D0155-archived.json": "e76441cc2182338e121da17f3b281686e1ff409ceaac41957ef56f649a1f8f4b",
+   "bounds-D0155-authors1tev.json": "51b199b9fb73c78a1700bcf910323dadcb3778c7cf623bbc978c78ecf0846539",
+   "bounds-D0156-archived.json": "ed359f7a455c88f4339659314a735061a45b705926eb355deff45ce25ef4db4a",
+   "bounds-D0156-authors1tev.json": "36eaab5375aea9528983559e46df569431f9a6efee162ac4a7a60d114bdb980a",
+   "bounds-D0157-archived.json": "2f0f85f85ce60e35403ab3fa67328e0d84d3f79ff644bcb2d67a05ddd09d0a68",
+   "bounds-D0157-authors1tev.json": "ccbcf4ad820a94523845120b3b03735a4f0092b2ce80f089fcc5539eafe2e312",
+   "bounds-D0159-archived.json": "f4348fdf0f2db2ba4a6911a08771a0afbb3396661d405ddc2d11d299e71bc8a9",
+   "bounds-D0159-authors1tev.json": "68174e955cb0ddb3cba09a08125e843f7586aeab79a7fbe35cf8eebdd7235d5e",
+   "bounds-D0464-archived.json": "dee1e1ca1f06757fa1acf543459dba7716800c5071c2dc831739d0ba52d4b931",
+   "bounds-D0464-authors1tev.json": "098cdbe202eafeb182b3117bc9c9dd69cbfca2c859d396f762a1f8942534b6ff",
+   "bounds-D0468-archived.json": "aa0988001bba2ba8eb5f92f869a6ad57f414c676e34da36b4d8336c193eaed2d",
+   "bounds-D0468-authors1tev.json": "17efdb990f5bed24ac9f7f6b13118a415717d6c933ed59420d81a9b9995e2e73",
+   "bounds-D0474-archived.json": "38f897e59c1c5f25eac0c23f6ede74c9cb5583c8ad0a7bec5c679839b680dbfc",
+   "bounds-D0474-authors1tev.json": "6064c99b3e270e114bd9688a1d38cbfcc3d7240b475d794c293f6bd58d9ad811",
+   "bounds-D0477-archived.json": "54cf85512e9ff146932d4066b3587aa6bebb84f01a8dc48675775eaac46852df",
+   "bounds-D0477-authors1tev.json": "7b47b3fb41c799ff7e1cd7b4159f48802310ebe4597eed2f539a914024090652",
+   "bounds-D0487-archived.json": "9a6ead52baf8f85507ca2633742df43caf1fcbbfc56bc9f740cf250dc52be728",
+   "bounds-D0487-authors1tev.json": "ae82e31f090286a2257f3d8e44fb64ef5a2b3a5d7c1c69b03f345edfc06202e3",
+   "bounds-D0490-archived.json": "66cf13fc709062c8b3fe1c83f1c62571b7b9bcc7d2e774ae0043bc7c0ca1f12a",
+   "bounds-D0490-authors1tev.json": "40bb71ab6bbd6e9d1e84df125e549c195a2e7c2a9500962cd71ba83e8b7cff5c",
+   "bounds-D0494-archived.json": "f9e42b33226807f81c59f2c7bba98ffc1b7a2bbb750dad96aef6db12895a57f6",
+   "bounds-D0494-authors1tev.json": "f7e8ba9ab7a31b4f895f53d3ffa935ff80a6bf9edac961eb47290befdff8801c",
+   "bounds-D0496-archived.json": "64e72431279cf7dd9d8a7355abd18745d80715d59a361fb981a3560f34110383",
+   "bounds-D0496-authors1tev.json": "6f3d2401407c22504b673dc084214862fb047e0947503e2083c5740e4f63269b",
+   "bounds-D0499-archived.json": "41082367f89acf6f8b6bdc4936be52eb079ca5157ce7bdc95d5226e296168c93",
+   "bounds-D0499-authors1tev.json": "73151b0425d78edbb4bd1d90e1dd93cd4e1a9cc73ff38bcea50ca5733620a430",
+   "bounds-D0502-archived.json": "9edd84d160c102461a13e0dc3fc4d223857a7b1a624eeed1ca2e84592324bf7a",
+   "bounds-D0502-authors1tev.json": "8d3520c8baa4718babc76a00c87e6d373ea2094016cb78aff1bf46709364623f",
+   "bounds-D0505-archived.json": "d1f474aee67558547f5f0576a92cba49d5e31cfe73b3ff9db5c8b88800182cc4",
+   "bounds-D0505-authors1tev.json": "1bc39910945548287fdc061dacb5e051cfee8aa54a5fea89fb21c65bce75b202"
+  }
+ },
+ "prior_sha256": {
+  "benchmarks/mcd5435b3bd-amflow-precision-upgrade/impact_441.json": "4234d2d8b61a2515ea4963648b36a6111b295d16561f51c7ed82ef64cab218bb",
+  "benchmarks/gg-wp5-8hosts-precision-upgrade/results.json": "1d9dd5b26cb5d77954d2268d0c2a2bd44ebf16772c6a4b26d9bab145f7f25aaf"
+ },
+ "payload_sha256": {
+  "results.json": "0051bec781e7b4cdccea95a4a106b1e5770856637aef018fd693af7a7c044959",
+  "impact_441.json": "b187899a7d7e3bdcf203426012328c36a627b2fb7948ba551656c781e5917737"
+ },
+ "graphs": [
+  {
+   "host": "D0155",
+   "display_name": "D0155",
+   "stable_id": "90a4c752976ac613e37d6e5c14519048",
+   "cell": "gg-two_loop_born-1",
+   "bubble": "light-quark loop",
+   "previous_archived500_package": "gg-wp5-third-order-9hosts"
+  },
+  {
+   "host": "D0155",
+   "display_name": "D0267",
+   "stable_id": "7d86471f34c061ad8b604d06d661cfb6",
+   "cell": "gg-two_loop_born-0",
+   "bubble": "ghost loop",
+   "previous_archived500_package": "gg-wp5-third-order-9hosts"
+  },
+  {
+   "host": "D0155",
+   "display_name": "D0549",
+   "stable_id": "341b46b312a288cb1b5e87eddd7cfc30",
+   "cell": "gg-two_loop_born-0",
+   "bubble": "gluon loop",
+   "previous_archived500_package": "gg-wp5-third-order-9hosts"
+  },
+  {
+   "host": "D0156",
+   "display_name": "D0156",
+   "stable_id": "9e6e434858c95c8337c889f35605e620",
+   "cell": "gg-two_loop_born-1",
+   "bubble": "light-quark loop",
+   "previous_archived500_package": "gg-wp5-8hosts-precision-upgrade"
+  },
+  {
+   "host": "D0156",
+   "display_name": "D0265",
+   "stable_id": "e1d9edf7403ead41428295a9f8144ef6",
+   "cell": "gg-two_loop_born-0",
+   "bubble": "ghost loop",
+   "previous_archived500_package": "gg-wp5-8hosts-precision-upgrade"
+  },
+  {
+   "host": "D0156",
+   "display_name": "D0547",
+   "stable_id": "7f6502b647e2441de5cefbfde54d31d6",
+   "cell": "gg-two_loop_born-0",
+   "bubble": "gluon loop",
+   "previous_archived500_package": "gg-wp5-8hosts-precision-upgrade"
+  },
+  {
+   "host": "D0157",
+   "display_name": "D0157",
+   "stable_id": "e7857598a5341b91ac7522d93bd344f2",
+   "cell": "gg-two_loop_born-1",
+   "bubble": "light-quark loop",
+   "previous_archived500_package": "gg-wp5-8hosts-precision-upgrade"
+  },
+  {
+   "host": "D0157",
+   "display_name": "D0268",
+   "stable_id": "e372c061a48b8d5f79d044ec0e744a98",
+   "cell": "gg-two_loop_born-0",
+   "bubble": "ghost loop",
+   "previous_archived500_package": "gg-wp5-8hosts-precision-upgrade"
+  },
+  {
+   "host": "D0157",
+   "display_name": "D0550",
+   "stable_id": "5dff63653d4c04953995d24a6d3c24da",
+   "cell": "gg-two_loop_born-0",
+   "bubble": "gluon loop",
+   "previous_archived500_package": "gg-wp5-8hosts-precision-upgrade"
+  },
+  {
+   "host": "D0159",
+   "display_name": "D0159",
+   "stable_id": "83887e34207aa68d7196ca7b8bb2b592",
+   "cell": "gg-two_loop_born-1",
+   "bubble": "light-quark loop",
+   "previous_archived500_package": "gg-wp5-8hosts-precision-upgrade"
+  },
+  {
+   "host": "D0159",
+   "display_name": "D0263",
+   "stable_id": "53bc0c98d14c98232774ab6886f57c60",
+   "cell": "gg-two_loop_born-0",
+   "bubble": "ghost loop",
+   "previous_archived500_package": "gg-wp5-8hosts-precision-upgrade"
+  },
+  {
+   "host": "D0159",
+   "display_name": "D0545",
+   "stable_id": "e305b40fd60990bdc9d5e69680905a26",
+   "cell": "gg-two_loop_born-0",
+   "bubble": "gluon loop",
+   "previous_archived500_package": "gg-wp5-8hosts-precision-upgrade"
+  },
+  {
+   "host": "D0464",
+   "display_name": "D0464",
+   "stable_id": "e191a7a934c4b0da78dca4867568a84b",
+   "cell": "gg-two_loop_born-1",
+   "bubble": "light-quark loop",
+   "previous_archived500_package": "gg-wp5-8hosts-precision-upgrade"
+  },
+  {
+   "host": "D0464",
+   "display_name": "D0344",
+   "stable_id": "e9448300735b5f5a3440865db506a2ff",
+   "cell": "gg-two_loop_born-0",
+   "bubble": "ghost loop",
+   "previous_archived500_package": "gg-wp5-8hosts-precision-upgrade"
+  },
+  {
+   "host": "D0464",
+   "display_name": "D0821",
+   "stable_id": "755315b9d56aaa72f199b80d3bb3d7d3",
+   "cell": "gg-two_loop_born-0",
+   "bubble": "gluon loop",
+   "previous_archived500_package": "gg-wp5-8hosts-precision-upgrade"
+  },
+  {
+   "host": "D0468",
+   "display_name": "D0468",
+   "stable_id": "2249c739942f42c0b2153f77e36b6a59",
+   "cell": "gg-two_loop_born-1",
+   "bubble": "light-quark loop",
+   "previous_archived500_package": "gg-wp5-x9e7ebc6e72-3hosts"
+  },
+  {
+   "host": "D0468",
+   "display_name": "D0357",
+   "stable_id": "687b403d2acf3eaaaa5a8b3b68492e03",
+   "cell": "gg-two_loop_born-0",
+   "bubble": "ghost loop",
+   "previous_archived500_package": "gg-wp5-x9e7ebc6e72-3hosts"
+  },
+  {
+   "host": "D0468",
+   "display_name": "D0841",
+   "stable_id": "1824cc50f9200710dd0f3368164d1cd1",
+   "cell": "gg-two_loop_born-0",
+   "bubble": "gluon loop",
+   "previous_archived500_package": "gg-wp5-x9e7ebc6e72-3hosts"
+  },
+  {
+   "host": "D0474",
+   "display_name": "D0474",
+   "stable_id": "c88b346063e9e85c2b07c99de051b699",
+   "cell": "gg-two_loop_born-1",
+   "bubble": "light-quark loop",
+   "previous_archived500_package": "gg-wp5-third-order-9hosts"
+  },
+  {
+   "host": "D0474",
+   "display_name": "D0363",
+   "stable_id": "959fb69622b4b75e89e09542b0794c2b",
+   "cell": "gg-two_loop_born-0",
+   "bubble": "ghost loop",
+   "previous_archived500_package": "gg-wp5-third-order-9hosts"
+  },
+  {
+   "host": "D0474",
+   "display_name": "D0850",
+   "stable_id": "49de2b7440a0346c596c37686b2f9791",
+   "cell": "gg-two_loop_born-0",
+   "bubble": "gluon loop",
+   "previous_archived500_package": "gg-wp5-third-order-9hosts"
+  },
+  {
+   "host": "D0477",
+   "display_name": "D0477",
+   "stable_id": "8d041971662e3188af49e51eb475fa5d",
+   "cell": "gg-two_loop_born-1",
+   "bubble": "light-quark loop",
+   "previous_archived500_package": "gg-wp5-box-batch1-one-ggg"
+  },
+  {
+   "host": "D0477",
+   "display_name": "D0360",
+   "stable_id": "94b6f4c8a4c4e00872ac61ea39c0b421",
+   "cell": "gg-two_loop_born-0",
+   "bubble": "ghost loop",
+   "previous_archived500_package": "gg-wp5-box-batch1-one-ggg"
+  },
+  {
+   "host": "D0477",
+   "display_name": "D0847",
+   "stable_id": "82ecffc216c0e8c0312873b1c517b4e5",
+   "cell": "gg-two_loop_born-0",
+   "bubble": "gluon loop",
+   "previous_archived500_package": "gg-wp5-box-batch1-one-ggg"
+  },
+  {
+   "host": "D0487",
+   "display_name": "D0487",
+   "stable_id": "34e8873f98b19330990c3b3902596fd9",
+   "cell": "gg-two_loop_born-1",
+   "bubble": "light-quark loop",
+   "previous_archived500_package": "gg-wp5-8hosts-precision-upgrade"
+  },
+  {
+   "host": "D0487",
+   "display_name": "D0377",
+   "stable_id": "810a4c52e87308e67cc2a0c7727c5a4b",
+   "cell": "gg-two_loop_born-0",
+   "bubble": "ghost loop",
+   "previous_archived500_package": "gg-wp5-8hosts-precision-upgrade"
+  },
+  {
+   "host": "D0487",
+   "display_name": "D0869",
+   "stable_id": "c62db446534873e457f38a5d9a6f8401",
+   "cell": "gg-two_loop_born-0",
+   "bubble": "gluon loop",
+   "previous_archived500_package": "gg-wp5-8hosts-precision-upgrade"
+  },
+  {
+   "host": "D0490",
+   "display_name": "D0490",
+   "stable_id": "3f562449a7821cc2e08780743e13a113",
+   "cell": "gg-two_loop_born-1",
+   "bubble": "light-quark loop",
+   "previous_archived500_package": "gg-wp5-8hosts-precision-upgrade"
+  },
+  {
+   "host": "D0490",
+   "display_name": "D0380",
+   "stable_id": "c1643052a238d970394d016c5b0bf70d",
+   "cell": "gg-two_loop_born-0",
+   "bubble": "ghost loop",
+   "previous_archived500_package": "gg-wp5-8hosts-precision-upgrade"
+  },
+  {
+   "host": "D0490",
+   "display_name": "D0872",
+   "stable_id": "8a7b6f1c42c31976d788cfa7ecfafc3b",
+   "cell": "gg-two_loop_born-0",
+   "bubble": "gluon loop",
+   "previous_archived500_package": "gg-wp5-8hosts-precision-upgrade"
+  },
+  {
+   "host": "D0494",
+   "display_name": "D0494",
+   "stable_id": "eea3f44139ef6b4e6347d47113d9e327",
+   "cell": "gg-two_loop_born-1",
+   "bubble": "light-quark loop",
+   "previous_archived500_package": "gg-wp5-8hosts-precision-upgrade"
+  },
+  {
+   "host": "D0494",
+   "display_name": "D0374",
+   "stable_id": "16ba8e151feebd1a6a2faefe067de62b",
+   "cell": "gg-two_loop_born-0",
+   "bubble": "ghost loop",
+   "previous_archived500_package": "gg-wp5-8hosts-precision-upgrade"
+  },
+  {
+   "host": "D0494",
+   "display_name": "D0866",
+   "stable_id": "d57dafb0b74c221228c726732b6f0647",
+   "cell": "gg-two_loop_born-0",
+   "bubble": "gluon loop",
+   "previous_archived500_package": "gg-wp5-8hosts-precision-upgrade"
+  },
+  {
+   "host": "D0496",
+   "display_name": "D0496",
+   "stable_id": "ed126a8880eef24a6a41ab2afc4974db",
+   "cell": "gg-two_loop_born-1",
+   "bubble": "light-quark loop",
+   "previous_archived500_package": "gg-wp5-x9e7ebc6e72-3hosts"
+  },
+  {
+   "host": "D0496",
+   "display_name": "D0385",
+   "stable_id": "19a040876f7f40d8d0f69f7982ed456d",
+   "cell": "gg-two_loop_born-0",
+   "bubble": "ghost loop",
+   "previous_archived500_package": "gg-wp5-x9e7ebc6e72-3hosts"
+  },
+  {
+   "host": "D0496",
+   "display_name": "D0883",
+   "stable_id": "253e9732ae57e35e3b03e64e2c4f4e03",
+   "cell": "gg-two_loop_born-0",
+   "bubble": "gluon loop",
+   "previous_archived500_package": "gg-wp5-x9e7ebc6e72-3hosts"
+  },
+  {
+   "host": "D0499",
+   "display_name": "D0499",
+   "stable_id": "b756ebbabf81e476c05a515f362469af",
+   "cell": "gg-two_loop_born-1",
+   "bubble": "light-quark loop",
+   "previous_archived500_package": "gg-wp5-8hosts-precision-upgrade"
+  },
+  {
+   "host": "D0499",
+   "display_name": "D0382",
+   "stable_id": "ae3f3eb897500ec2c21033a7aac116b3",
+   "cell": "gg-two_loop_born-0",
+   "bubble": "ghost loop",
+   "previous_archived500_package": "gg-wp5-8hosts-precision-upgrade"
+  },
+  {
+   "host": "D0499",
+   "display_name": "D0880",
+   "stable_id": "a1702fe442506b1a3e8e9925ecc535cf",
+   "cell": "gg-two_loop_born-0",
+   "bubble": "gluon loop",
+   "previous_archived500_package": "gg-wp5-8hosts-precision-upgrade"
+  },
+  {
+   "host": "D0502",
+   "display_name": "D0502",
+   "stable_id": "6b69f179aadc837e2ee36f78c171dcc3",
+   "cell": "gg-two_loop_born-1",
+   "bubble": "light-quark loop",
+   "previous_archived500_package": "gg-wp5-third-order-9hosts"
+  },
+  {
+   "host": "D0502",
+   "display_name": "D0391",
+   "stable_id": "201949d35aee7f54b32fe15fb189ac5d",
+   "cell": "gg-two_loop_born-0",
+   "bubble": "ghost loop",
+   "previous_archived500_package": "gg-wp5-third-order-9hosts"
+  },
+  {
+   "host": "D0502",
+   "display_name": "D0892",
+   "stable_id": "4cc6ea36a211fc121a89f055747f6c2b",
+   "cell": "gg-two_loop_born-0",
+   "bubble": "gluon loop",
+   "previous_archived500_package": "gg-wp5-third-order-9hosts"
+  },
+  {
+   "host": "D0505",
+   "display_name": "D0505",
+   "stable_id": "083f9e6c1782f4ca643aed3fd13aecd7",
+   "cell": "gg-two_loop_born-1",
+   "bubble": "light-quark loop",
+   "previous_archived500_package": "gg-wp5-box-batch1-one-ggg"
+  },
+  {
+   "host": "D0505",
+   "display_name": "D0388",
+   "stable_id": "92528a5cb9eb8ab65cc6f8c19ff9b3db",
+   "cell": "gg-two_loop_born-0",
+   "bubble": "ghost loop",
+   "previous_archived500_package": "gg-wp5-box-batch1-one-ggg"
+  },
+  {
+   "host": "D0505",
+   "display_name": "D0889",
+   "stable_id": "b70a01f3db8f478efb4a3843174d3c77",
+   "cell": "gg-two_loop_born-0",
+   "bubble": "gluon loop",
+   "previous_archived500_package": "gg-wp5-box-batch1-one-ggg"
+  }
+ ]
+}

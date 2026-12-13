@@ -1,0 +1,239 @@
+{
+ "schema": "gg-wp5-final15-amflow-upgrade/verification_summary/1",
+ "producer": "Claude Opus 5.5",
+ "independent_reviewer": "GPT 6.3 Astra",
+ "release_steward": "Claude Opus 5.5",
+ "review_verdict": "PASS-WITH-FINDINGS",
+ "review_scope_of_verdict": "Independent reduction, master transport and fixed-input assembly pass. Release recommendations require the uncertainty correction and erratum. The strict threshold is unmet and must not be advertised.",
+ "review_precision": "256-bit independent trace and transport (own reduction checks, own master transport, own assembly)",
+ "new_graph_count": 0,
+ "public_counts": [
+  2188,
+  4482
+ ],
+ "dispositions": {
+  "release": 0,
+  "release-with-label": 45,
+  "withheld": 0,
+  "events": [
+   "archived500",
+   "authors1tev"
+  ]
+ },
+ "release_label": "Bare full-colour Feynman-gauge contributions at fixed binary64 event kinematics. Retain central values. Publish original fixed-input u_abs separately. For orders -3 through +1 use max(original u_abs, absolute complex shift to independent trace plus 2e-15 times its magnitude) from the review files. This empirical envelope covers the two implementations. It does not certify common kinematic or model errors. Keep structural allowances and label the positive order separately. Withhold if these conditions cannot be met.",
+ "strict_2e-15_fixed_input_claim": {
+  "target": "U/M <= 2e-15 at fixed input",
+  "met": false,
+  "advertised": false,
+  "detail": "Strict published U/M <= 2e-15 fails for 1080/1080 supported and 1002/1080 positive-order groups (serialization floor). The producer fixed-input gate U/M <= 1e-14 passes. After the review envelope the published maximum U/M is 3.937e-15 (archived500) and 1.68e-12 (authors1tev)."
+ },
+ "uncertainty_model": "Each entry carries u_abs_fixed_input (producer, provenance) and u_abs (published). For orders -3..+1 u_abs is the per-entry review envelope from the review files; eps^-4 keeps the structural fixed-input allowance; eps^1 is labelled as a positive order.",
+ "upstream_trace_shift": {
+  "archived500": {
+   "entries": 2700,
+   "above_fixed_input_u_abs": 120,
+   "graphs_above_fixed_input_u_abs": 27,
+   "max_shift_supported_over_M": 1.936559221720961e-15,
+   "max_shift_positive_order_over_M": 1.3072861225569482e-15,
+   "peak": "D0499 (host D0499), raw|mu2=1, long part, eps^0",
+   "max_published_U_over_M_supported": 3.936559221720955e-15,
+   "max_fixed_input_U_over_M_supported": 2.000006226574594e-15
+  },
+  "authors1tev": {
+   "entries": 2700,
+   "above_fixed_input_u_abs": 2193,
+   "graphs_above_fixed_input_u_abs": 45,
+   "max_shift_supported_over_M": 1.677690795100687e-12,
+   "max_shift_positive_order_over_M": 3.536356382888032e-13,
+   "peak": "D0545 (host D0159), raw|mu2=1, long part, eps^0",
+   "max_published_U_over_M_supported": 1.6796122018887918e-12,
+   "max_fixed_input_U_over_M_supported": 2.0000272757204087e-15
+  }
+ },
+ "supersession": {
+  "package": "gg-wp5-8hosts-precision-upgrade",
+  "superseded_by": "gg-wp5-final15-amflow-upgrade",
+  "event": "archived500",
+  "graphs": 24,
+  "superseded_keys": [
+   "16ba8e151feebd1a6a2faefe067de62b|gg-two_loop_born-0",
+   "34e8873f98b19330990c3b3902596fd9|gg-two_loop_born-1",
+   "3f562449a7821cc2e08780743e13a113|gg-two_loop_born-1",
+   "53bc0c98d14c98232774ab6886f57c60|gg-two_loop_born-0",
+   "5dff63653d4c04953995d24a6d3c24da|gg-two_loop_born-0",
+   "755315b9d56aaa72f199b80d3bb3d7d3|gg-two_loop_born-0",
+   "7f6502b647e2441de5cefbfde54d31d6|gg-two_loop_born-0",
+   "810a4c52e87308e67cc2a0c7727c5a4b|gg-two_loop_born-0",
+   "83887e34207aa68d7196ca7b8bb2b592|gg-two_loop_born-1",
+   "8a7b6f1c42c31976d788cfa7ecfafc3b|gg-two_loop_born-0",
+   "9e6e434858c95c8337c889f35605e620|gg-two_loop_born-1",
+   "a1702fe442506b1a3e8e9925ecc535cf|gg-two_loop_born-0",
+   "ae3f3eb897500ec2c21033a7aac116b3|gg-two_loop_born-0",
+   "b756ebbabf81e476c05a515f362469af|gg-two_loop_born-1",
+   "c1643052a238d970394d016c5b0bf70d|gg-two_loop_born-0",
+   "c62db446534873e457f38a5d9a6f8401|gg-two_loop_born-0",
+   "d57dafb0b74c221228c726732b6f0647|gg-two_loop_born-0",
+   "e191a7a934c4b0da78dca4867568a84b|gg-two_loop_born-1",
+   "e1d9edf7403ead41428295a9f8144ef6|gg-two_loop_born-0",
+   "e305b40fd60990bdc9d5e69680905a26|gg-two_loop_born-0",
+   "e372c061a48b8d5f79d044ec0e744a98|gg-two_loop_born-0",
+   "e7857598a5341b91ac7522d93bd344f2|gg-two_loop_born-1",
+   "e9448300735b5f5a3440865db506a2ff|gg-two_loop_born-0",
+   "eea3f44139ef6b4e6347d47113d9e327|gg-two_loop_born-1"
+  ],
+  "average_versions": false,
+  "authors1tev_published_by_8hosts": false,
+  "hosts": [
+   "D0156",
+   "D0157",
+   "D0159",
+   "D0464",
+   "D0487",
+   "D0490",
+   "D0494",
+   "D0499"
+  ],
+  "historical_physical_pulls_above_1": 247,
+  "historical_physical_max_pull": 174446.60310346406,
+  "D0157_replay_residual_in_old_allowances": 708.9936065745499,
+  "eps_m3_pulls_above_3": 288,
+  "structural_zero_eps_m3_pulls_above_3": 96,
+  "nonstructural_eps_m3_pulls_above_3": 192,
+  "retain_physical_third_poles": true,
+  "cause": "The 8hosts uncertainties measured downstream evaluation with fixed 6912e854 binary64 numerator exports and understated the physical uncertainty (pulls up to 1.74e+05 old allowances). Replaying the old inputs explains the dominant shift; a residual of 709 old allowances on the D0157 replay remains unattributed and is disclosed."
+ },
+ "erratum_verbatim": "The archived500 values and u_abs for all 24 graphs in gg-wp5-8hosts-precision-upgrade are superseded by the final15 release with revised allowances. Do not average the versions. The previous uncertainties measured downstream evaluation with fixed 6912e854 binary64 numerator exports and understated the uncertainty of the physical coefficients. Cancellation amplifies input errors, especially in longitudinal terms. Replaying those inputs explains the dominant shift, with residual differences still exceeding some old allowances. Only identified structural zeros may be treated as zero. Retain the physical third poles, including D0159 and its partners. No authors1tev result was published in that eight-host package.",
+ "program_wide_6912e854_audit": {
+  "scope": "Which public packages take numerators from the 6912e854 binary64 exports (independent review, program-wide)",
+  "packages": [
+   {
+    "package": "gg-wp5-8hosts-precision-upgrade",
+    "uses_6912e854": "yes",
+    "evidence": "24 archived graphs. Confirmed missing numerator allowance. Supersede.",
+    "manifest_rows_verified": 3
+   },
+   {
+    "package": "gg-wp4-top5-precision-upgrade",
+    "uses_6912e854": "no",
+    "evidence": "Native gg_crossline a2668428, independent D-dimensional Clifford verification. Do not infer 224-bit upstream precision.",
+    "manifest_rows_verified": 3
+   },
+   {
+    "package": "gg-wp6-14hosts-amflow-upgrade",
+    "uses_6912e854": "no",
+    "evidence": "Separate pentagon export-v3, fixed binary64 inputs with prior numerator reviews. D0481 roundoff caveat remains.",
+    "manifest_rows_verified": 3
+   },
+   {
+    "package": "wp3-soft-fivepoint-amflow-upgrade",
+    "uses_6912e854": "no",
+    "evidence": "Separate five-point union exports. All 48 hashes verified against its registration. Fixed binary64 coefficients.",
+    "manifest_rows_verified": 3
+   },
+   {
+    "package": "gg-topside6-wp5-top6-precision-upgrade",
+    "uses_6912e854": "WP5 only",
+    "evidence": "Six box triplets share the source. Separate topside inputs. Re-export and recontract before claiming full precision.",
+    "manifest_rows_verified": 3
+   },
+   {
+    "package": "gg-threepoint26-wp5-next7-precision-upgrade",
+    "uses_6912e854": "WP5 only",
+    "evidence": "Seven box triplets share the source. Separate binary64 triangle tables. Retain existing withholding and revisit all seven.",
+    "manifest_rows_verified": 3
+   },
+   {
+    "package": "gg-wp4-rem19-d0431-d0432-precision-upgrade",
+    "uses_6912e854": "no",
+    "evidence": "Native-five routes with Clifford verification. Explicit 224-bit trace upgrade for D0431 and D0432.",
+    "manifest_rows_verified": 6
+   },
+   {
+    "package": "mcd5435b3bd-amflow-precision-upgrade",
+    "uses_6912e854": "no",
+    "evidence": "Separate exact numerator pipeline. Public and workspace values and primary bounds identical for all 16 keys.",
+    "manifest_rows_verified": 11
+   }
+  ],
+  "spot_checks_other_WP5_hosts": {
+   "hosts": [
+    "D0158",
+    "D0160",
+    "D0161",
+    "D0162",
+    "D0163",
+    "D0164",
+    "D0165",
+    "D0166",
+    "D0459",
+    "D0462",
+    "D0466",
+    "D0471",
+    "D0492"
+   ],
+   "max_longitudinal_relative_authors1tev": 2.6908375936238697e-10,
+   "max_longitudinal_relative_archived500": 1.5673133130544257e-13
+  },
+  "queued": "The WP5 box subsets of gg-topside6-wp5-top6-precision-upgrade (6 box triplets) and gg-threepoint26-wp5-next7-precision-upgrade (7 box triplets) share the 6912e854 export provenance and are queued for a separate 224-bit native re-export and recontraction. No blanket clearance of other binary64 sources.",
+  "limit": "Direct old-export versus independent numerator at six loop momenta. Both additional WP5 subsets show longitudinal errors above 1e-11 on some 1 TeV hosts. Downstream shifts in these other subsets require their own reductions and contractions. No blanket clearance of other binary64 sources."
+ },
+ "impact_441_headline": {
+  "exp|mu2=1": {
+   "eps-2_u_lin_fixed_input": 6.092465974221611e-05,
+   "eps-2_u_lin_review_envelope": 6.093962279004894e-05,
+   "eps-2_catani_abs_residual": 0.00023770439545318397,
+   "eps-2_catani_abs_residual_before": 0.0007845786202652865,
+   "eps-2_catani_abs_residual_only_8hosts_replaced": 0.0007938687081522018,
+   "eps-1_u_lin_fixed_input": 0.09258008451281018,
+   "eps-1_u_lin_review_envelope": 0.09258027094507892,
+   "eps-1_inferred_missing_pair_plus_D0937_D0939": 1.1862561558684593e-07,
+   "eps-1_signed_residual_minus_D0937_D0939": -1.1862561558684593e-07,
+   "eps0_u_lin_fixed_input": 1.6181591019569237,
+   "eps0_u_lin_review_envelope": 1.6181606288923305,
+   "units": "multiples of gate_B except the pair and residual, which are in GeV^-2"
+  },
+  "exp|mu=mt": {
+   "eps-2_u_lin_fixed_input": 1.1830202534368723e-06,
+   "eps-2_u_lin_review_envelope": 1.1873651875009421e-06,
+   "eps-2_catani_abs_residual": 2.8143223636187617e-05,
+   "eps-2_catani_abs_residual_before": 0.000557344683491335,
+   "eps-2_catani_abs_residual_only_8hosts_replaced": 0.0005795335701534964,
+   "eps-1_u_lin_fixed_input": 0.09251279544625375,
+   "eps-1_u_lin_review_envelope": 0.09251281273398135,
+   "eps-1_inferred_missing_pair_plus_D0937_D0939": 1.1862561588820987e-07,
+   "eps-1_signed_residual_minus_D0937_D0939": -1.1862561588820987e-07,
+   "eps0_u_lin_fixed_input": 3.5254673151800326,
+   "eps0_u_lin_review_envelope": 3.5254673652928274,
+   "units": "multiples of gate_B except the pair and residual, which are in GeV^-2"
+  }
+ },
+ "impact_441_note": "Partial sums starting from public af9c6947 (mcd5435b3bd impact_441 after-state), 15 final15 cell-1 hosts replaced once each, D0937 and D0939 never imputed. Replacing only the 8 8hosts hosts slightly worsens both eps^-2 Catani residuals; replacing all 15 together improves both. Reproduces the independent review impact to 4.0e-76 relative (62 fields).",
+ "sign_label_correction": "residual = blind 441 sum minus the Catani prediction. At eps^-1 the residual equals -(D0937+D0939): \"signed_residual_minus_D0937_D0939\" is that negative number and \"inferred_missing_pair_D0937_plus_D0939\" is the positive inferred pair +(D0937+D0939). The producer milestone field blind_minus_D0937_D0939_eps_m1 held the positive pair under a negative-looking name; this package corrects the label.",
+ "review_failed_or_unmet_first_verbatim": [
+  "Strict published U/M <= 2e-15 fails for 1080/1080 supported and 1002/1080 positive-order groups. Adding the serialization floor explains the small excess. The producer 1e-14 fixed-input gate passes.",
+  "A fresh upstream trace changes 120 archived and 2193 authors1tev entries beyond the proposed fixed-input u_abs. D0159 authors1tev longitudinal reaches 1.678e-12 of chart scale. Withhold the original uncertainty claim at both events. Use the per-entry review envelopes for labelled release.",
+  "247 physical historical pulls exceed one old allowance. The largest is about 174447. Old inputs explain the dominant shift, yet the D0157 replay still misses by 709 old allowances.",
+  "Of 288 third-pole pulls above three, only 96 are structural zeros. The other 192 are nonstructural. D0159 longitudinal is nonzero.",
+  "The eight replacements alone slightly worsen both double-pole residuals. The fifteen together improve both. The producer field labelled blind_minus_D0937_D0939_eps_m1 contains the positive inferred pair. The signed negative pair is the residual.",
+  "The producer D0487 authors1tev metric binary64 check missed 1e-12 at 1.137e-12. Independent higher-precision tests pass. The two other WP5 upgrade subsets share the old input risk."
+ ],
+ "producer_disclosures": [
+  "G4 historical pull audit vs current public (physical orders eps^-2..eps^0): FAILED (reported, not masked)",
+  "G4 historical pull audit, eps^-3 structural zeros: FAILED (non-physical, reported)",
+  "Systemic risk outside scope: OPEN",
+  "authors1tev collinear audit: FLAGGED (recommend withholding)",
+  "G1(a) export self-check sub-criterion: UNMET (1 of 60 pieces)",
+  "Post-preregistration tooling changes: DISCLOSED",
+  "Serving checkout advanced during the run: DISCLOSED",
+  "eps^0 441 u_lin (not a gate): REPORTED",
+  "Process incident (pre-preregistration): AWAITING COORDINATOR APPROVAL",
+  "CPU before preregistration: DISCLOSED"
+ ],
+ "producer_gates": {
+  "G1_D0487_authors1tev_metric_binary64_selfcheck": "1.137e-12 > 1e-12 (unmet; independent higher-precision tests pass)",
+  "G2_G3": "pass",
+  "G4_fixed_input_U_over_M_le_1e-14": "pass",
+  "G5_combined_target": "pass"
+ },
+ "review_controls_rejected": 5
+}
