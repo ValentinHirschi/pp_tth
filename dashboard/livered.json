@@ -1,19 +1,19 @@
 {
   "schema": "pp-tth-livered-v1",
-  "updated_utc": "2026-12-13T16:10:00Z",
+  "updated_utc": "2026-12-13T17:45:00Z",
   "basis": "not yet public",
   "title": "LiveRed + RustFlow: per-point reduction & master transport",
   "subtitle": "Live numerical replay of compiled ordered IBP rules coupled to single-vector master transport, contrasted against upfront 5D functional reconstruction (PreRed). All LiveRed metrics below are internal R&D milestones; they set no pipeline state and move no public graph count.",
   "rate_chf_per_core_h": 0.002,
   "programme_progress": {
     "title": "Programme progress across all four active pillars",
-    "subtitle": "Public graph count 2,251 / 4,482 = 50.2% (strictly unchanged at 30278e50, +0); the 30278e50 WP5 top6 + next7 remediation leaves all 28 WP5 box hosts free of the 6912e854 numerator defect and shrinks the blind Catani ε⁻² residual to 1.177e-5× / 3.429e-6× gate_B; exact 8-sector reductions, master closures and engine optimization continue across every pillar.",
+    "subtitle": "Public graph count 2,251 / 4,482 = 50.2% (strictly unchanged at 83494de0, +0); the 83494de0 bubble-boxes-stage1 upgrade brings ALL THREE orders (ε⁻², ε⁻¹ and the ε⁰ finite remainder) of the 441-graph gg nₗ¹ sum below 0.43× gate_B at both scales; the D0937 = D0939 Stage 3 exact reduction is complete and pending independent certification.",
     "pillars": [
       {
         "id": "public-graphs",
         "kicker": "Public Two-Loop Graphs",
         "status": "public",
-        "status_label": "Public · 30278e50",
+        "status_label": "Public · 83494de0",
         "metric": "2,251 / 4,482",
         "percent_text": "50.2%",
         "progress_pct": 50.2,
@@ -23,7 +23,7 @@
         "details": [
           "gg nₗ¹: 441 / 443 complete — only non-planar pair D0937 = D0939 remains open (partial, never imputed).",
           "+23 at ef490969: the final 23 M292c53ee32 gg nₗ⁰ graphs released with label (gg nₗ⁰ 1,372 → 1,395), closing family M292c53ee32 at 356 / 356 (100%) and crossing 50% of all graphs.",
-          "+0 at 30278e50: 39 already-public WP5 box graphs remediated (precision only); every cell count is unchanged.",
+          "+0 at 30278e50 and 83494de0: 39 WP5 box graphs and 42 bubble-insertion massive-box graphs upgraded in place (precision only); every cell count is unchanged.",
           "nₗ² complete in both channels; 2,229 open nₗ⁰ graphs follow family by family."
         ],
         "link": "#coverage",
@@ -33,18 +33,18 @@
         "id": "d0937-closure",
         "kicker": "D0937 = D0939 Final-nₗ¹ Closure",
         "status": "active",
-        "status_label": "Active · 4A L3 · 4C GO",
-        "metric": "7 / 8 sectors",
-        "percent_text": "94.7% words",
-        "progress_pct": 94.7,
-        "bar_label": "Exact red. words",
-        "bar_value": "4,522 / 4,775",
-        "delta": "Stage 4A 100% CERTIFIED-READY (L3) · Stage 4B exact Pm(255) = 142 · Stage 4C GO (24.78 CHF)",
+        "status_label": "Active · S3 review · 4C",
+        "metric": "8 / 8 sectors",
+        "percent_text": "100% words",
+        "progress_pct": 100.0,
+        "bar_label": "Exact red. (review)",
+        "bar_value": "4,775 / 4,775",
+        "delta": "Stage 4A 100% CERTIFIED-READY (L3) · Stage 3 exact reduction 4,775 / 4,775 words, pending independent certification · Phase 4C A_255 + 126-master solve active",
         "details": [
           "Stage 4A 100% CERTIFIED-READY (L3): two-pass independent certification by Claude Opus 5.5 verified all 4 subsectors below 255 (s254 74/74, s215 20/20, s235 20/20, s191 40/40) and all 34/34 255-boundary inputs: s254 at 16/16 samples with own inputs, direct |ε| = 1/1024 aliasing floor ≥ 32.74 dig; mask 63 ≥ 68.17 pts / ≥ 58.03 Laurent dig, recovering ζ(5,3) at ε⁴ to 22 dig; the top-swap map z → p1·p2 − z is required when applying s254 at P.",
           "Stage 4B PASS: exact Pm(255) = 142 primes (4,387 bits), 42,081 / 42,081 coefficients verified against 38 fresh primes + 1,826,100 held-out η checks (0 mismatches).",
-          "Stage 4C GO: full 18-slice exact symbolic A_255(η, ε) projected at 24.78 CHF; Wave 0 (4,500 / 12,410 work units) live (Claude Opus 5.5), then Waves 1–2 and the final 126-master contour solve.",
-          "Exact 8-sector reduction: 7 / 8 sectors (4,522 / 4,775 words = 94.7%) verified; final S253 resuming from prime 117 checkpoint (GPT 6.3 Astra)."
+          "Phase 4C active (Claude Opus 5.5): full 18-slice exact symbolic A_255(η, ε) (projected 24.78 CHF; Wave 0 4,500 / 12,410 work units, then Waves 1–2), followed by the final 126-master two-route contour solve.",
+          "Stage 3 exact reduction COMPLETE, pending independent certification: 4,775 / 4,775 words closed across all 8 sectors (0 open), 122 surviving masters, 2,244,564 independent dump cells with 0 mismatches (GPT 6.3 Astra); cross-model review by Claude Opus 5.5 active; not yet published or counted."
         ],
         "link": "#closing-path",
         "link_label": "D0937 closing path ↓"
@@ -53,23 +53,27 @@
         "id": "gg-nl1-precision",
         "kicker": "gg nₗ¹ 441-Graph Flagship Precision",
         "status": "public",
-        "status_label": "Public · 30278e50",
-        "metric": "0.0926× gate_B",
-        "percent_text": "ε⁻¹ < 0.1×",
+        "status_label": "Public · 83494de0",
+        "metric": "0.4277× gate_B",
+        "percent_text": "3 / 3 orders < 0.43×",
         "progress_pct": 100.0,
-        "bar_label": "Single-pole gate",
-        "bar_value": "2 / 2 scales",
-        "delta": "Catani ε⁻² |residual| 1.177e-5× (μ² = 1) & 3.429e-6× (μ = m_t) gate_B · ε⁻¹ u_lin 0.092580× & 0.092513× · ε⁻² u_lin 6.092e-5× & 1.183e-6× gate_B",
+        "bar_label": "All-order gate",
+        "bar_value": "6 / 6 ratios < 0.43×",
+        "delta": "Review linear, μ² = 1 & μ = m_t: ε⁰ 0.4277× & 0.4276× · ε⁻¹ 7.869e-5× & 1.089e-5× · ε⁻² 6.097e-5× & 1.195e-6× gate_B · Catani ε⁻² |residual| 1.177e-5× & 3.429e-6×",
         "details": [
-          "At 30278e50 (WP5 top6 + next7, 13 hosts / 39 graphs, +0 count): blind Catani ε⁻² |residual|/gate_B 2.377e-4× → 1.177e-5× (μ² = 1, 20.15× reviewer / 20.19× producer shrinkage) & 2.814e-5× → 3.429e-6× (μ = m_t, 8.20× / 8.207×); 100% of the 28 WP5 box hosts (84 graphs) now free of the 6912e854 binary64 numerator rounding (with 179b5d90).",
-          "At 179b5d90 (final 15 WP5 box hosts, 45 graphs): conservative linear ε⁻¹ u_lin_441 1.061× → 0.092580× gate_B (μ² = 1) & 1.442× → 0.092513× gate_B (μ = m_t), both below 0.1× gate_B; unchanged by 30278e50 (0.0926× / 0.0925×).",
-          "ε⁻² u_lin 6.092e-5× (6.094e-5× review envelope, μ² = 1) & 1.183e-6× (μ = m_t), u_quad 1.15e-5× / 2.03e-7×; ε⁰ u_lin 1.6182× / 3.5255×. D0937 = D0939 open and never imputed.",
-          "GPT 6.3 Astra 256-bit review (PASS-WITH-FINDINGS): all 39 graphs release-with-label at both events with outward-rounded review bounds; all 24 withheld D0492 / D0372 / D0863 authors1tev columns released; 240 structural & 696 physical ε⁻³ entries disclosed; D0166 authors1tev 256-bit trace replacement.",
-          "Errata: gg-wp5-8hosts (24 graphs) superseded at 179b5d90 (6912e854 binary64 numerator defect; physical ε⁻³ poles incl. D0159 retained); topside6 / threepoint26 packages partially superseded at 30278e50 (18 top6 + 21 next7 graphs; 12 + 26 graphs unchanged); do not average."
+          "At 83494de0 (bubble-boxes-stage1, 14 hosts / 42 graphs, +0 count, superseding the 42 existing stage1 graphs in place): ALL THREE orders of the partial 441-graph gg nₗ¹ sum are below 0.43× gate_B at BOTH scales (review linear, μ² = 1 / μ = m_t): ε⁻² 6.097e-5× / 1.195e-6×, ε⁻¹ 7.869e-5× / 1.089e-5× (1,177× / 8,495× below 0.0926× / 0.0925×), ε⁰ finite remainder 0.4277× / 0.4276× (from 1.618× / 3.525×).",
+          "ε⁰ allowance: 99.95% (0.4275×) of the remaining finite-order allowance is the pooled 31-graph stability diagnostic (benchmarks/gg-factorized-top-current/summary.json), booked once on the D0955 row and never attributed to D0955 alone.",
+          "ε⁻¹: the open pair D0937 = D0939 is never imputed; signed residual −(D0937 + D0939) = −1.18625616e-7 GeV⁻², with the inferred +(D0937 + D0939) reported separately. Blind Catani ε⁻² |residual| 1.177e-5× / 3.429e-6× gate_B; 100% of the 28 WP5 box hosts clean.",
+          "GPT 6.3 Astra 256-bit review (PASS-WITH-FINDINGS): 0 / 5,184 physical-zero failures, 0 / 12,960 allowance shortfalls, 0 / 7,776 pulls above the 0.15σ empirical threshold (historical maximum 0.124116σ disclosed); +0 new graphs.",
+          "Earlier upgrades: 30278e50 Catani ε⁻² 2.377e-4× → 1.177e-5× (20.15× / 20.19×) & 2.814e-5× → 3.429e-6× (8.20× / 8.207×), 240 structural & 696 physical ε⁻³ entries disclosed; 179b5d90 ε⁻¹ u_lin 0.092580× / 0.092513×. Errata: gg-wp5-8hosts superseded (6912e854); topside6 / threepoint26 partially superseded; do not average."
         ],
         "link": "#closing-gg-wp5-catani",
         "link_label": "Flagship precision ↓",
         "external_links": [
+          {
+            "label": "83494de0",
+            "url": "https://github.com/ValentinHirschi/pp_tth/commit/83494de01b59466a011052199c40a21ab39ed4ac"
+          },
           {
             "label": "30278e50",
             "url": "https://github.com/ValentinHirschi/pp_tth/commit/30278e509745ee61329411874d129212841cdf5f"
@@ -77,10 +81,6 @@
           {
             "label": "179b5d90",
             "url": "https://github.com/ValentinHirschi/pp_tth/commit/179b5d90735f8e4786558971b92add175983835a"
-          },
-          {
-            "label": "af9c6947",
-            "url": "https://github.com/ValentinHirschi/pp_tth/commit/af9c6947bb65bae4bd091baa92b1c445ad27459e"
           }
         ]
       },
@@ -99,7 +99,8 @@
           "Certified Track 1P-d T1 (D0935 + D0936, n = 7, pure sf_eval, Symbolica 3.0.2, Qd4 + sparse exact-F256 spill on graphs, FixedFloat256_direct on basis): 47.025 s p50 / 60.406 s mean (251.69 core-h / 0.50 CHF per 15k pts), -48.5% / -55.2% vs Track 1J+1K; GPT 6.3 Astra PASS-WITH-FINDINGS, PROMOTE_TRACK_1PD.",
           "Exactness: 0/3,192 Zp64, 0/5,772 public closure (dd & qd), 0/798 SymPy, 0/7 & 0/3 full fallbacks (max spill 1.587% of live nodes), 144/144 nonfinite injections → RangeGuard (0 panics); zero direct_eval, zero core rebuild.",
           "Sector 127 (archived 500 GeV, separate observation): 40.94 s rule eval / 41.64 s with F256 push (0/1,080 Zp64, 72/72 exact MPFR-256, 54.935 dig); host-load variance on the unchanged core library.",
-          "Upstream Symbolica PRs: 3 / 3 OPEN, MERGEABLE & 100% CI-GREEN (avx2-lanes & CLA PASS)."
+          "Tracks 1Q / 1R / 1S (diagnostics, NO-PROMOTE): exactness kept at 100%; the remaining replay bottleneck is isolated to symbolic (d, ν) parametric case-trace rules (~98% of sector 127, ~40% of T1). The certified Track 1P-d headline is unchanged.",
+          "Upstream Symbolica PRs #185 & #186 (community) and #187 (main): 3 / 3 OPEN, MERGEABLE & 100% CI-GREEN (avx2-lanes & CLA PASS)."
         ],
         "link": "#livered",
         "link_label": "LiveRed benchmarks ↓",
@@ -122,23 +123,45 @@
   },
   "recent_milestones": {
     "title": "Recent milestones & active workstreams",
-    "subtitle": "Dated trajectory of public releases and precision upgrades, independent certifications, upstream Symbolica PRs, D0937 closures, and the 4 active workstreams behind the 2,251 / 4,482 graph count.",
+    "subtitle": "Dated trajectory of public releases and precision upgrades, independent certifications, upstream Symbolica PRs, D0937 closures, and the 4 active or in-review workstreams (not counted) behind the 2,251 / 4,482 graph count.",
     "items": [
       {
-        "id": "active-bubble-boxes-stage1",
+        "id": "active-one-loop-products-final17",
         "status": "active",
-        "utc": "2026-12-13T16:00:00Z",
-        "stream": "gg nₗ¹ Precision",
-        "summary": "bubble-boxes-stage1, 14 hosts / 42 graphs: 224-bit Clifford + AMFlow upgrade targeting 98% of the remaining ε⁻¹ (→ ~0.002× gate_B) and 66%–83% of the remaining ε⁰ finite remainder (→ < 0.6× gate_B at both scales); +0 count.",
-        "models": "Claude Opus 5.5"
+        "utc": "2026-12-13T17:33:19Z",
+        "stream": "nₗ⁰ One-Loop Products",
+        "summary": "In production, not counted: the final 17 one-loop-products graphs (9 gg + 8 q q̄) toward gg 297 / 297 and q q̄ 129 / 129.",
+        "models": "in production (not yet reviewed)"
       },
       {
-        "id": "active-livered-track1r",
+        "id": "active-d0937-stage3-review",
         "status": "active",
-        "utc": "2026-12-13T16:00:00Z",
-        "stream": "LiveRed + RustFlow",
-        "summary": "LiveRed Track 1R: warm-incremental librustred replay (19.8 s T1 / 40.1 s sector 127) + push (16.4 s) + matched-flag speedup, after Track 1Q proved the zero-core-rebuild ceiling (exact, not promoted); certified headline stays Track 1P-d 47.025 s p50 / 60.406 s mean.",
-        "models": "Claude Opus 5.5"
+        "utc": "2026-12-13T17:26:56Z",
+        "stream": "D0937 Reduction",
+        "summary": "D0937 = D0939 Stage 3 exact reduction COMPLETE, pending independent certification: 4,775 / 4,775 words closed across all 8 sectors (0 open), 122 surviving masters, 2,244,564 independent dump cells with 0 mismatches; not yet published or counted.",
+        "models": "GPT 6.3 Astra → Claude Opus 5.5 (review active)"
+      },
+      {
+        "id": "public-83494de0-bubble-boxes-stage1",
+        "status": "public",
+        "utc": "2026-12-13T17:25:35Z",
+        "stream": "gg nₗ¹ Precision",
+        "summary": "bubble-boxes-stage1 upgrade (14 hosts / 42 graphs, +0 count): ALL 3 orders of the 441-graph gg nₗ¹ sum < 0.43× gate_B at both scales — ε⁻¹ 7.869e-5× / 1.089e-5× (1,177× / 8,495× tighter), ε⁰ 0.4277× / 0.4276× (99.95% = pooled 31-graph stability diagnostic booked once on D0955); 0 / 12,960 allowance shortfalls.",
+        "models": "Claude Opus 5.5 → GPT 6.3 Astra (256-bit review)",
+        "links": [
+          {
+            "label": "83494de0",
+            "url": "https://github.com/ValentinHirschi/pp_tth/commit/83494de01b59466a011052199c40a21ab39ed4ac"
+          }
+        ]
+      },
+      {
+        "id": "active-gg-nl0-self-energy-42",
+        "status": "active",
+        "utc": "2026-12-13T17:16:41Z",
+        "stream": "gg nₗ⁰ Self-Energy",
+        "summary": "In review, not counted: +42 gg nₗ⁰ two-loop top self-energy insertion graphs computed (family 70 / 70), pending independent Gemini 4 Neon certification; the public count stays 2,251 / 4,482.",
+        "models": "Claude Opus 5.5 → Gemini 4 Neon (review active)"
       },
       {
         "id": "public-30278e50-wp5-top6-next7",
@@ -203,28 +226,6 @@
         "stream": "D0937 Masters",
         "summary": "Phase 4C exact symbolic A_255(η, ε): Wave 0 (4,500 / 12,410 work units) + Waves 1–2 → exact bivariate A_255(η, ε), then the 126-master two-route contour solve (18-slice projection 24.78 CHF); D0937 = D0939 stay partial and are never imputed.",
         "models": "Claude Opus 5.5"
-      },
-      {
-        "id": "active-d0937-s253-reduction",
-        "status": "active",
-        "utc": "2026-12-13T07:42:00Z",
-        "stream": "D0937 Reduction",
-        "summary": "D0937 = D0939 Stage 3: final S253 exact reduction resuming from its checkpoint (→ ~250 primes) to close the last 253 mask-253 words (4,522 → 4,775 / 4,775 words, 0 open).",
-        "models": "GPT 6.3 Astra"
-      },
-      {
-        "id": "public-af9c6947-mcd5435b3bd-amflow",
-        "status": "public",
-        "utc": "2026-12-13T13:18:29Z",
-        "stream": "gg nₗ¹ Precision",
-        "summary": "16 Mcd5435b3bd graphs upgraded (+0 count) with 50 certified E_sym masters & certified bank50-amflow/: ε⁻² u_lin_441 0.235934 → 0.025452× gate_B (μ² = 1) & 0.235344 → 0.025387× gate_B (μ = m_t), 9.3× tighter; ε⁻¹ u_quad 0.3358× (μ² = 1) & 0.4724× (μ = m_t) gate_B, < 1× at BOTH scales.",
-        "models": "Gemini 4 Neon → Claude Opus 5.5 (400-bit review & release)",
-        "links": [
-          {
-            "label": "af9c6947",
-            "url": "https://github.com/ValentinHirschi/pp_tth/commit/af9c6947bb65bae4bd091baa92b1c445ad27459e"
-          }
-        ]
       },
       {
         "id": "certified-d0937-stage4a-l3",
@@ -1066,15 +1067,15 @@
         "id": "d0937-card",
         "kicker": "Last 2 open gg nₗ¹ graphs · Md5b063bf99",
         "title": "D0937 = D0939 closing path",
-        "badge": "4A L3 · Pm = 142 · 4C GO",
+        "badge": "4A L3 · S3 in review · 4C",
         "badge_tone": "pass",
         "drawing_id": "9c3ea7907140e0a1bf78134d2919657a",
         "drawing_caption": "HEPKit rendering of gg nₗ¹ D0937 (non-planar 8-line light box, Higgs inside loop)",
         "family_link": "#maximal-Md5b063bf99",
         "metrics": [
           {
-            "label": "Exact reduction (7/8)",
-            "value": "7/8 sectors (247, 223, 239, 251, 254, 127, 191) COMPLETE & VERIFIED (4,522/4,775 words closed; D0939 == D0937 confirmed across all 3,641 shared words); final S253 checkpoint actively resuming (GPT 6.3 Astra) to reach 4,775/4,775"
+            "label": "Stage 3: exact reduction 8/8 (pending independent certification)",
+            "value": "COMPLETE: 4,775 / 4,775 words closed across all 8 sectors (0 open; D0939 == D0937 across all 3,641 shared words), 122 surviving masters, 2,244,564 independent dump cells with 0 mismatches (GPT 6.3 Astra); cross-model review by Claude Opus 5.5 active; not yet published or counted"
           },
           {
             "label": "AMFlow s252 & s253",
@@ -1089,16 +1090,16 @@
             "value": "PASS: 142 primes (4,387 bits), 42,081 / 42,081 coefficients verified against 38 fresh primes + 1,826,100 held-out η checks (0 mismatches)"
           },
           {
-            "label": "Stage 4C: exact A_255 GO",
-            "value": "GO: full 18-slice exact symbolic A_255(η, ε) projected at 24.78 CHF; Wave 0 (4,500 / 12,410 work units) live; Waves 1–2 → exact bivariate A_255(η, ε) and the 126-master two-route contour solve next (Claude Opus 5.5); D0937 = D0939 stay partial and are never imputed"
+            "label": "Phase 4C: exact A_255 active",
+            "value": "Active (Claude Opus 5.5): full 18-slice exact symbolic A_255(η, ε) projected at 24.78 CHF (Wave 0 4,500 / 12,410 work units, then Waves 1–2) → exact bivariate A_255(η, ε) and the 126-master two-route contour solve; D0937 = D0939 stay partial and are never imputed"
           }
         ]
       },
       {
         "id": "gg-wp5-catani",
-        "kicker": "gg nₗ¹ 441 / 443 · Public upgrades af9c6947 + 179b5d90 + 30278e50 (+0 count)",
-        "title": "Catani ε⁻² 1.177e-5× & ε⁻¹ u_lin < 0.1× gate_B at BOTH scales",
-        "badge": "Catani 1.2e-5× · WP5 100% clean",
+        "kicker": "gg nₗ¹ 441 / 443 · Public upgrades 179b5d90 + 30278e50 + 83494de0 (+0 count)",
+        "title": "ALL 3 orders (ε⁻², ε⁻¹, ε⁰) < 0.43× gate_B at BOTH scales",
+        "badge": "3 / 3 orders < 0.43×",
         "badge_tone": "public",
         "drawing_id": "1068e6cf867611fa187b103aa0ec7909",
         "drawing_caption": "HEPKit: gg nₗ¹ D0140 (non-Abelian dressed-gluon box-bubble class: WP5 D0159 et al. & WP6 D0149–D0154)",
@@ -1107,16 +1108,32 @@
         "family_link": "#family-gg-two_loop_born-1-light-dressed-gluon-with-top-line-nonabelian",
         "metrics": [
           {
+            "label": "Latest public 83494de0",
+            "value": "benchmarks/gg-bubble-boxes-stage1-14hosts-upgrade/: bubble-boxes-stage1, 14 hosts / 42 already-public graphs (D0843 & D0844 with quartic vertices, D1040–D1093) re-evaluated with exact 224-bit numerators, an independent trace route and two-route AMFlow masters at both events, superseding the 42 stage1 graphs in place (+0 new graphs); Claude Opus 5.5 producer & release, GPT 6.3 Astra 256-bit review (PASS-WITH-FINDINGS)"
+          },
+          {
+            "label": "All 3 orders < 0.43× gate_B",
+            "value": "review linear (μ² = 1 / μ = m_t): ε⁻² 6.097e-5× / 1.195e-6×; ε⁻¹ 7.869e-5× / 1.089e-5× (down 1,177× from 0.0926× and 8,495× from 0.0925×); ε⁰ finite remainder 0.4277× / 0.4276× (down from 1.618× / 3.525×); blind Catani ε⁻² residual 1.177e-5× / 3.429e-6×"
+          },
+          {
+            "label": "ε⁰ allowance booking",
+            "value": "99.95% (0.4275×) of the remaining ε⁰ allowance is the pooled 31-graph stability diagnostic (benchmarks/gg-factorized-top-current/summary.json), booked once on the D0955 row and never attributed to D0955 alone"
+          },
+          {
+            "label": "Open pair at ε⁻¹",
+            "value": "D0937 = D0939 never imputed: signed residual −(D0937 + D0939) = −1.18625616e-7 GeV⁻²; inferred +(D0937 + D0939) reported separately; 0 / 5,184 physical-zero failures, 0 / 12,960 allowance shortfalls, 0 / 7,776 pulls > 0.15σ (historical 0.124116σ disclosed)"
+          },
+          {
             "label": "Latest public 30278e50",
             "value": "benchmarks/gg-wp5-top6-next7-13hosts-remediation/: WP5 top6 (6 hosts) & next7 (7 hosts), 13 hosts / 39 already-public graphs re-evaluated with exact 224-bit numerators (D0166 authors1tev 256-bit trace), release-with-label at both events with outward-rounded review bounds; Claude Opus 5.5 producer & release, GPT 6.3 Astra 256-bit review (PASS-WITH-FINDINGS)"
           },
           {
             "label": "Catani ε⁻² after 30278e50",
-            "value": "blind Catani ε⁻² |residual|/gate_B 2.377e-4× → 1.177e-5× (μ² = 1; 20.15× reviewer / 20.19× producer) & 2.814e-5× → 3.429e-6× (μ = m_t; 8.20× / 8.207×); ε⁻² u_quad 1.15e-5× / 2.03e-7×"
+            "value": "blind Catani ε⁻² |residual|/gate_B 2.377e-4× → 1.177e-5× (μ² = 1; 20.15× reviewer / 20.19× producer) & 2.814e-5× → 3.429e-6× (μ = m_t; 8.20× / 8.207×); ε⁻² u_quad 1.15e-5× / 2.03e-7×; unchanged at 83494de0"
           },
           {
-            "label": "ε⁻¹ u_lin < 0.1× gate_B",
-            "value": "conservative linear ε⁻¹ u_lin_441 0.092580× (μ² = 1) & 0.092513× (μ = m_t) gate_B (was 1.061× / 1.442× at af9c6947; unchanged at 30278e50); ε⁰ u_lin 1.6182× / 3.5255×"
+            "label": "ε⁻¹ u_lin < 0.1× (179b5d90)",
+            "value": "conservative linear ε⁻¹ u_lin_441 0.092580× (μ² = 1) & 0.092513× (μ = m_t) gate_B (was 1.061× / 1.442× at af9c6947; now 7.869e-5× / 1.089e-5× at 83494de0); ε⁰ u_lin 1.6182× / 3.5255× then"
           },
           {
             "label": "ε⁻² after 179b5d90",
@@ -1145,10 +1162,6 @@
           {
             "label": "assemble_443 v3 CERTIFIED",
             "value": "GPT 6.3 Astra CERTIFIED-READY (14/14 independent cases PASS, 0 mutable cache reads, immutable 145-file Git-blob pin table across 26 manifests, strict --mode certified, safe binary64/decimal guards)"
-          },
-          {
-            "label": "Active upgrade",
-            "value": "bubble-boxes-stage1, 14 hosts / 42 graphs: 224-bit Clifford + AMFlow (Claude Opus 5.5) targeting 98% of the remaining ε⁻¹ (→ ~0.002× gate_B) and 66%–83% of the remaining ε⁰ finite remainder (→ < 0.6× gate_B at both scales); +0 count. D0937 = D0939 remain open and are never imputed"
           }
         ]
       },

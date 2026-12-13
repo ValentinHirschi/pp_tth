@@ -822,10 +822,11 @@ class LiveRedSchema(unittest.TestCase):
             generate.build_livered(bad, self.drawings)
 
 
-class DashboardV47(unittest.TestCase):
-    """Dashboard v47: science revision 30278e50 (+0, WP5 top6 + next7 remediation, Catani 1.177e-5x / 3.429e-6x gate_B, 100% WP5 clean), strict 2,251 / 4,482 invariance, Stage 4A L3."""
+class DashboardV48(unittest.TestCase):
+    """Dashboard v48: science revision 83494de0 (+0, bubble-boxes-stage1: all three orders of the 441-graph gg n_l^1 sum below 0.43x gate_B), D0937 Stage 3 pending independent certification, strict 2,251 / 4,482 invariance."""
 
-    REVISION = "30278e509745ee61329411874d129212841cdf5f"
+    REVISION = "83494de01b59466a011052199c40a21ab39ed4ac"
+    WP5_REM = "30278e509745ee61329411874d129212841cdf5f"
     COUNT_REVISION = "ef490969ff04188a47034422f4e7bcf244fae980"
     PREVIOUS = "7e646f20126504b96db485bb41dff9579aa98cf5"
     WP5 = "179b5d90735f8e4786558971b92add175983835a"
@@ -840,108 +841,128 @@ class DashboardV47(unittest.TestCase):
         self.families = json.loads((ROOT / "remaining" / "families.json").read_bytes())
         self.strategy = {item["id"]: item for item in self.families["pipeline"]["strategy"]["items"]}
 
-    def test_science_revision_30278e50(self):
+    def test_science_revision_83494de0(self):
         self.assertEqual(json.loads((self.root / "catalogue.json").read_bytes())["revision"], self.REVISION)
         self.assertEqual(self.data["snapshot"]["revision"], self.REVISION)
         self.assertEqual(json.loads((self.root / "family-pipeline.json").read_bytes())["revision"], self.REVISION)
         self.assertEqual(json.loads((self.root / "drawings.json").read_bytes())["revision"], self.REVISION)
         self.assertEqual(self.families["as_of"]["origin_main"], self.REVISION)
         pillars = {p["id"]: p for p in self.livered["programme_progress"]["pillars"]}
-        self.assertEqual(pillars["public-graphs"]["status_label"], "Public · 30278e50")
-        self.assertEqual(pillars["gg-nl1-precision"]["status_label"], "Public · 30278e50")
-        self.assertEqual([l["label"] for l in pillars["gg-nl1-precision"]["external_links"]], ["30278e50", "179b5d90", "af9c6947"])
+        self.assertEqual(pillars["public-graphs"]["status_label"], "Public · 83494de0")
+        self.assertEqual(pillars["gg-nl1-precision"]["status_label"], "Public · 83494de0")
+        self.assertEqual([l["label"] for l in pillars["gg-nl1-precision"]["external_links"]], ["83494de0", "30278e50", "179b5d90"])
         self.assertEqual(pillars["gg-nl1-precision"]["external_links"][0]["url"],
                          "https://github.com/ValentinHirschi/pp_tth/commit/" + self.REVISION)
         public = self.strategy["one-loop-analytic-eps-ibp"]["public"]
         self.assertEqual((public[-2]["commit"], public[-2]["path"]),
-                         (self.WP5, "benchmarks/gg-wp5-final15-amflow-upgrade/README.md"))
+                         (self.WP5_REM, "benchmarks/gg-wp5-top6-next7-13hosts-remediation/README.md"))
         self.assertEqual((public[-1]["commit"], public[-1]["path"]),
-                         (self.REVISION, "benchmarks/gg-wp5-top6-next7-13hosts-remediation/README.md"))
-        self.assertTrue((self.root.parent / "benchmarks" / "gg-wp5-top6-next7-13hosts-remediation" / "impact_441.json").exists())
+                         (self.REVISION, "benchmarks/gg-bubble-boxes-stage1-14hosts-upgrade/README.md"))
+        self.assertTrue((self.root.parent / "benchmarks" / "gg-bubble-boxes-stage1-14hosts-upgrade" / "impact_441.json").exists())
         sources = {s.get("path"): s.get("revision") for s in json.loads((self.root / "catalogue.json").read_bytes())["sources"]}
         self.assertEqual(sources["benchmarks/mcd5435b3bd-40-gg-nl0/README.md"], self.PREVIOUS)
         self.assertEqual(sources["benchmarks/m292c53ee32-final23-gg-nl0/README.md"], self.COUNT_REVISION)
         self.assertEqual(sources["benchmarks/m292c53ee32-final23-gg-nl0/identity.json"], self.COUNT_REVISION)
 
-    def test_partial_441_precision_metrics(self):
+    def test_all_three_orders_below_043_gate(self):
+        impact = json.loads((self.root.parent / "benchmarks" / "gg-bubble-boxes-stage1-14hosts-upgrade" / "impact_441.json").read_bytes())
+        self.assertTrue(impact["all_six_below_0p43"])
+        six = {k: float(v) for k, v in impact["six_review_linear_over_gate"].items()}
+        shown = {"exp|mu2=1|-2": "6.097e-5", "exp|mu=mt|-2": "1.195e-6", "exp|mu2=1|-1": "7.869e-5",
+                 "exp|mu=mt|-1": "1.089e-5", "exp|mu2=1|0": "0.4277", "exp|mu=mt|0": "0.4276"}
+        for key, text in shown.items():
+            self.assertLess(six[key], 0.43)
+            self.assertEqual(f"{six[key]:.4g}" if six[key] < 0.01 else f"{six[key]:.4f}", text.replace("e-5", "e-05").replace("e-6", "e-06"))
         pillars = {p["id"]: p for p in self.livered["programme_progress"]["pillars"]}
         precision = json.dumps(pillars["gg-nl1-precision"], ensure_ascii=False)
         closing = json.dumps(next(c for c in self.livered["closing_path"]["cards"] if c["id"] == "gg-wp5-catani"), ensure_ascii=False)
         strategy = self.strategy["gg-nl1-pole-closure"]["text"]
         for text in (precision, closing, strategy):
-            for value in ("0.092580×", "0.092513×", "6.092e-5×", "1.183e-6×", "2.377e-4×", "2.814e-5×",
-                          "1.6182×", "3.5255×", "6912e854", "D0159", "top6", "next7",
-                          "1.177e-5×", "3.429e-6×", "20.15×", "8.20×", "D0492", "D0166", "do not average"):
+            for value in ("6.097e-5×", "1.195e-6×", "7.869e-5×", "1.089e-5×", "0.4277×", "0.4276×", "1.177e-5×", "3.429e-6×",
+                          "1,177×", "8,495×", "1.618×", "3.525×", "99.95%", "0.4275×", "31-graph", "D0955",
+                          "benchmarks/gg-factorized-top-current/summary.json", "never attributed to D0955 alone",
+                          "−1.18625616e-7", "0 / 5,184" if text is not strategy else "0 of 5,184", "0.124116σ", "20.15×", "8.20×"):
                 self.assertIn(value, text)
-        for value in ("0.025452×", "0.025387×", "0.3358×", "0.4724×", "6.094e-5×"):
+        self.assertEqual(pillars["gg-nl1-precision"]["metric"], "0.4277× gate_B")
+        self.assertEqual(pillars["gg-nl1-precision"]["percent_text"], "3 / 3 orders < 0.43×")
+        for value in ("0.4277×", "0.4276×", "7.869e-5×", "1.089e-5×", "6.097e-5×", "1.195e-6×"):
+            self.assertIn(value, pillars["gg-nl1-precision"]["delta"])
+        for value in ("0.092580×", "0.092513×", "0.025452×", "0.3358×", "6.094e-5×", "240 structural", "696 physical", "do not average"):
             self.assertIn(value, closing)
-            self.assertIn(value, strategy)
-        self.assertEqual(pillars["gg-nl1-precision"]["metric"], "0.0926× gate_B")
-        self.assertIn("1.177e-5×", pillars["gg-nl1-precision"]["delta"])
-        self.assertIn("3.429e-6×", pillars["gg-nl1-precision"]["delta"])
-        for text in (precision, closing, strategy):
-            self.assertTrue("100% of the 28 WP5 box hosts" in text or "All 28 WP5 box hosts" in text)
-            self.assertIn("240 structural", text)
-            self.assertIn("696 physical", text)
-        for value in ("20.19×", "8.207×", "1.15e-5×", "2.03e-7×", "0.0926×", "0.0925×", "1.618×", "3.525×", "bubble-boxes-stage1"):
-            self.assertIn(value, strategy)
-        self.assertNotIn("Active upgrade (in review)", closing)
-        self.assertEqual(pillars["gg-nl1-precision"]["percent_text"], "ε⁻¹ < 0.1×")
+        self.assertNotIn("Active upgrade", closing)
+        self.assertNotIn("active-bubble-boxes-stage1", json.dumps(self.livered["recent_milestones"]))
         for field in ("metric", "delta", "status_label"):
-            self.assertNotIn("1.061", pillars["gg-nl1-precision"][field])
-            self.assertNotIn("1.442", pillars["gg-nl1-precision"][field])
+            self.assertNotIn("0.0926", pillars["gg-nl1-precision"][field])
 
-    def test_stage4a_certified_ready_l3(self):
+    def test_stage4a_l3_and_stage3_pending_certification(self):
         livered = json.dumps(self.livered, ensure_ascii=False)
         strategy = json.dumps(self.families["pipeline"]["strategy"], ensure_ascii=False)
         for text in (livered, strategy):
             self.assertNotIn("certification in progress", text)
             self.assertNotIn("certification is in progress", text)
         pillars = {p["id"]: p for p in self.livered["programme_progress"]["pillars"]}
-        self.assertIn("Stage 4A 100% CERTIFIED-READY (L3)", pillars["d0937-closure"]["delta"])
-        self.assertTrue(pillars["d0937-closure"]["details"][0].startswith("Stage 4A 100% CERTIFIED-READY (L3)"))
+        d = pillars["d0937-closure"]
+        self.assertIn("Stage 4A 100% CERTIFIED-READY (L3)", d["delta"])
+        self.assertIn("pending independent certification", d["delta"])
+        self.assertTrue(d["details"][0].startswith("Stage 4A 100% CERTIFIED-READY (L3)"))
+        self.assertEqual((d["metric"], d["bar_value"]), ("8 / 8 sectors", "4,775 / 4,775"))
+        for value in ("4,775 / 4,775", "122 surviving masters", "2,244,564", "0 mismatches", "pending independent certification",
+                      "Claude Opus 5.5", "not yet published or counted"):
+            self.assertIn(value, d["details"][3])
         card = next(c for c in self.livered["closing_path"]["cards"] if c["id"] == "d0937-card")
         labels = [m["label"] for m in card["metrics"]]
         self.assertIn("Stage 4A: 100% CERTIFIED-READY (L3)", labels)
         self.assertIn("Stage 4B: exact Pm(255) = 142", labels)
+        self.assertIn("Stage 3: exact reduction 8/8 (pending independent certification)", labels)
         items = {item["id"]: item for item in self.livered["recent_milestones"]["items"]}
         self.assertEqual(items["certified-d0937-stage4a-l3"]["status"], "certified")
         self.assertIn("34/34 255-boundary", items["certified-d0937-stage4a-l3"]["summary"])
         self.assertIn("Stage 4A 100% CERTIFIED-READY (L3)", self.strategy["d0937-closing-path"]["headline"])
-        for value in ("32.74", "68.17", "58.03", "ζ(5,3)", "z → p1·p2 − z"):
+        self.assertIn("pending independent certification", self.strategy["d0937-closing-path"]["headline"])
+        for value in ("32.74", "68.17", "58.03", "ζ(5,3)", "z → p1·p2 − z", "4,775 of 4,775", "122 surviving masters", "2,244,564"):
             self.assertIn(value, self.strategy["d0937-closing-path"]["text"])
         active = sorted(item["id"] for item in self.livered["recent_milestones"]["items"] if item["status"] == "active")
-        self.assertEqual(active, ["active-bubble-boxes-stage1", "active-d0937-phase4c-a255",
-                                  "active-d0937-s253-reduction", "active-livered-track1r"])
+        self.assertEqual(active, ["active-d0937-phase4c-a255", "active-d0937-stage3-review",
+                                  "active-gg-nl0-self-energy-42", "active-one-loop-products-final17"])
+        stage3 = items["active-d0937-stage3-review"]
+        for value in ("4,775 / 4,775", "pending independent certification", "not yet published or counted", "122 surviving masters"):
+            self.assertIn(value, stage3["summary"])
+        self.assertIn("Claude Opus 5.5 (review active)", stage3["models"])
+        se = items["active-gg-nl0-self-energy-42"]
+        for value in ("not counted", "+42", "70 / 70", "Gemini 4 Neon", "2,251 / 4,482"):
+            self.assertIn(value, se["summary"] + se["models"])
+        olp = items["active-one-loop-products-final17"]
+        for value in ("not counted", "17", "297 / 297", "129 / 129"):
+            self.assertIn(value, olp["summary"])
+        bb = items["public-83494de0-bubble-boxes-stage1"]
+        self.assertEqual(bb["status"], "public")
+        self.assertEqual(bb["links"][0]["url"], "https://github.com/ValentinHirschi/pp_tth/commit/" + self.REVISION)
+        for value in ("ALL 3 orders", "0.43×", "7.869e-5×", "1.089e-5×", "0.4277×", "0.4276×", "D0955", "+0 count"):
+            self.assertIn(value, bb["summary"])
         self.assertIn("2,188 → 2,228 / 4,482", items["public-7e646f20-mcd5435b3bd-gg-nl0-40"]["summary"])
         self.assertIn("2,228 → 2,251 / 4,482 = 50.2%", items["public-ef490969-m292c53ee32-final23"]["summary"])
-        self.assertIn("356 / 356", items["public-ef490969-m292c53ee32-final23"]["summary"])
-        self.assertEqual(items["public-ef490969-m292c53ee32-final23"]["status"], "public")
-        self.assertNotIn("active-m292c53ee32-final23", items)
-        self.assertNotIn("active-wp5-top6-next7-remediation", items)
-        self.assertNotIn("active-livered-track1q", items)
-        wp5 = items["public-30278e50-wp5-top6-next7"]
-        self.assertEqual(wp5["status"], "public")
-        self.assertEqual(wp5["links"][0]["url"], "https://github.com/ValentinHirschi/pp_tth/commit/" + self.REVISION)
-        for value in ("1.177e-5×", "3.429e-6×", "100%", "28 WP5 box hosts", "24 D0492", "+0 count"):
-            self.assertIn(value, wp5["summary"])
-        self.assertIn("42 graphs", items["active-bubble-boxes-stage1"]["summary"])
-        self.assertIn("Track 1P-d 47.025 s p50 / 60.406 s mean", items["active-livered-track1r"]["summary"])
-        self.assertIn("Track 1Q", items["active-livered-track1r"]["summary"])
-        self.assertEqual(items["active-d0937-s253-reduction"]["models"], "GPT 6.3 Astra")
-        self.assertIn("4,775 / 4,775", items["active-d0937-s253-reduction"]["summary"])
+        self.assertEqual(items["public-30278e50-wp5-top6-next7"]["status"], "public")
+        self.assertEqual(items["public-179b5d90-wp5-final15"]["status"], "public")
+        for gone in ("active-bubble-boxes-stage1", "active-livered-track1r", "active-d0937-s253-reduction",
+                     "public-af9c6947-mcd5435b3bd-amflow"):
+            self.assertNotIn(gone, items)
         self.assertIn("126-master", items["active-d0937-phase4c-a255"]["summary"])
         self.assertEqual(items["certified-livered-track1pd"]["status"], "certified")
         self.assertIn("47.025 s p50 / 60.406 s mean", items["certified-livered-track1pd"]["summary"])
         self.assertIn("sector 127 = 40.94 s", items["certified-livered-track1pd"]["summary"])
-        pillars = {p["id"]: p for p in self.livered["programme_progress"]["pillars"]}
         self.assertEqual(pillars["livered-symbolica"]["status_label"], "Certified · Track 1P-d")
+        self.assertEqual((pillars["livered-symbolica"]["metric"], pillars["livered-symbolica"]["percent_text"]), ("47.0 s p50", "-55.2% mean"))
         self.assertIn("251.69 core-h / 0.50 CHF per 15k pts", pillars["livered-symbolica"]["details"][0])
-        self.assertIn("Track 1Q", self.strategy["livered-rustflow-tracks-1f-1i"]["text"])
+        self.assertIn("47.025 s p50 / 60.406 s mean", pillars["livered-symbolica"]["details"][0])
+        self.assertIn("40.94 s", pillars["livered-symbolica"]["details"][2])
+        for value in ("1Q / 1R / 1S", "NO-PROMOTE", "(d, ν)", "~98% of sector 127", "~40% of T1"):
+            self.assertIn(value, pillars["livered-symbolica"]["details"][3])
+        for value in ("Track 1Q", "1S", "(d, ν)", "#187 against main"):
+            self.assertIn(value, self.strategy["livered-rustflow-tracks-1f-1i"]["text"])
+        self.assertNotIn("Active Track 1R", self.strategy["livered-rustflow-tracks-1f-1i"]["text"])
         self.assertIn("Track 1P-d certified", self.strategy["livered-rustflow-tracks-1f-1i"]["headline"])
         self.assertIn("public-symbolica-prs-and-early-upgrades", items)
         self.assertLessEqual(len(self.livered["recent_milestones"]["items"]), 12)
-        self.assertEqual(items["public-179b5d90-wp5-final15"]["status"], "public")
 
     def test_strict_count_invariance(self):
         cells = {c["cell"]: [c["tally"][k] for k in ("complete", "partial", "in_progress", "not_started")]
