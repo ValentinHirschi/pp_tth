@@ -1,0 +1,152 @@
+{
+ "schema": "mcd5435b3bd-amflow-precision-upgrade/manifest/1",
+ "producer_model": "Gemini 4 Neon",
+ "reviewer_model": "Claude Opus 5.5",
+ "release_steward_model": "Claude Opus 5.5",
+ "science_revision_prior": "2f22027aa68d3ed72e3af88c515c93e5febb5e44",
+ "upgrades": "benchmarks/mcd5435b3bd-16-gg-nl1",
+ "inputs": {
+  "producer_milestone": "58cb92def5af291d85aa196ee34245389ca6351390ce43b8b2c057528af8b4c2",
+  "producer_milestone_content": "bbf8424e87a057a0067d4c8f560b4493c7eddc27faac04d55f191388f1ee056f",
+  "review_milestone": "49e499f5c4e9abb8580082bb0d4faa0eed5bfac4fb7b5a84322b7a62e1c17a88",
+  "review_milestone_content": "2276c4807256f0dc72d748cdd785ff81ce8dc128f20f0b685c337bb4ea663886",
+  "producer_results": "ef3e172c54ea51892c9844da52271003b553e14a420a2367bf25b379a0b0a585",
+  "producer_E-amflow50": "7c0a8b80cd1a47b46959808b450494517f9c8be95328060b822fa4290aa53729",
+  "review_g5": "6cd63b8b80498d07bc449e3d359ba7b593aa15be23eda1a7cc87dfef46c2488d",
+  "review_trace_pulls": "4049e773e77539977e43ad5cf7e6cd353badd83a4aae52e654de46fd951a2058",
+  "review_threshold_sensitivity": "18f3fd5c986a88bddebd6f7e5522e55e321a18c741631975bca35db9decc7dcb"
+ },
+ "prior_sha256": {
+  "benchmarks/mcd5435b3bd-16-gg-nl1/results.json": "0072d2b287b0e7c9393daf79e64020bb3b39b5ea000e9f1e28a83d56aef39fd8",
+  "benchmarks/gg-wp4-rem19-d0431-d0432-precision-upgrade/impact_441.json": "ba91824bdd3e606770b739fb153cad3ae5daedf703c6ed9bebb0cd90fae3ab90"
+ },
+ "new_graph_count": 0,
+ "public_counts": [
+  2188,
+  4482
+ ],
+ "graphs": [
+  {
+   "stable_id": "318bd75dbc89db302dbfb07959740e95",
+   "cell": "gg-two_loop_born-1",
+   "display_name": "D1004",
+   "chart": "fam_id",
+   "lines": 8
+  },
+  {
+   "stable_id": "77b65c83b5baf460162135639bba8675",
+   "cell": "gg-two_loop_born-1",
+   "display_name": "D1006",
+   "chart": "fam_id",
+   "lines": 8
+  },
+  {
+   "stable_id": "ac9a11d848f1f9da9995319740a6800f",
+   "cell": "gg-two_loop_born-1",
+   "display_name": "D1013",
+   "chart": "fam_id",
+   "lines": 7
+  },
+  {
+   "stable_id": "6a4bd809e58e260a7b84c8e3914a79ef",
+   "cell": "gg-two_loop_born-1",
+   "display_name": "D1019",
+   "chart": "fam_id",
+   "lines": 7
+  },
+  {
+   "stable_id": "36f53c40d97a2efefc37e99a24ad1c3f",
+   "cell": "gg-two_loop_born-1",
+   "display_name": "D0976",
+   "chart": "fam_beam",
+   "lines": 8
+  },
+  {
+   "stable_id": "db0c17c4ef5c0ba646e555c6b752af17",
+   "cell": "gg-two_loop_born-1",
+   "display_name": "D0978",
+   "chart": "fam_beam",
+   "lines": 8
+  },
+  {
+   "stable_id": "bddf29735dbf3150a3380757376211c1",
+   "cell": "gg-two_loop_born-1",
+   "display_name": "D0985",
+   "chart": "fam_beam",
+   "lines": 7
+  },
+  {
+   "stable_id": "7f6f0aeebd0288b8d83dbee5820d3339",
+   "cell": "gg-two_loop_born-1",
+   "display_name": "D0991",
+   "chart": "fam_beam",
+   "lines": 7
+  },
+  {
+   "stable_id": "e19300909b75781ab2cf6b52d55b3227",
+   "cell": "gg-two_loop_born-1",
+   "display_name": "D1005",
+   "chart": "fam_heavy",
+   "lines": 8
+  },
+  {
+   "stable_id": "13dbe30252ce2a0a2cfbe05676cb3e87",
+   "cell": "gg-two_loop_born-1",
+   "display_name": "D1007",
+   "chart": "fam_heavy",
+   "lines": 8
+  },
+  {
+   "stable_id": "257d3b2362c773767f06bddd4d0e2c7f",
+   "cell": "gg-two_loop_born-1",
+   "display_name": "D1027",
+   "chart": "fam_heavy",
+   "lines": 7
+  },
+  {
+   "stable_id": "4b75da0645726ea63277af7fc74e7e5f",
+   "cell": "gg-two_loop_born-1",
+   "display_name": "D1030",
+   "chart": "fam_heavy",
+   "lines": 7
+  },
+  {
+   "stable_id": "4cfd14b4e72af038269ec2bf8052cda1",
+   "cell": "gg-two_loop_born-1",
+   "display_name": "D0977",
+   "chart": "fam_beam_heavy",
+   "lines": 8
+  },
+  {
+   "stable_id": "5fa0d175bc774860e266c08654a49c19",
+   "cell": "gg-two_loop_born-1",
+   "display_name": "D0979",
+   "chart": "fam_beam_heavy",
+   "lines": 8
+  },
+  {
+   "stable_id": "7402a8c2f66706b45301493b4cad46a1",
+   "cell": "gg-two_loop_born-1",
+   "display_name": "D0999",
+   "chart": "fam_beam_heavy",
+   "lines": 7
+  },
+  {
+   "stable_id": "03ca99604fe3097c314ce6df597a8719",
+   "cell": "gg-two_loop_born-1",
+   "display_name": "D1002",
+   "chart": "fam_beam_heavy",
+   "lines": 7
+  }
+ ],
+ "files_sha256": {
+  "results.json": "8e06056677273f8fa505f5d3a5ea07f628bb5d3973aa0df8150ea798ccfb375d",
+  "impact_441.json": "4234d2d8b61a2515ea4963648b36a6111b295d16561f51c7ed82ef64cab218bb",
+  "verification_summary.json": "88e6743f139b84e8125577ea8f3396a1beb0f6ad19f9f9c05c2bb6383f572344",
+  "E-amflow50.json": "7c0a8b80cd1a47b46959808b450494517f9c8be95328060b822fa4290aa53729",
+  "bank50-amflow/Mcd5435b3bd-fam_id.json": "26995fd88f871636695b0e65d9777f75fa739ad6029b9dbe649626d3983e2526",
+  "bank50-amflow/Mcd5435b3bd-fam_beam.json": "549c07d55a2f5cb9f9d09fe004fcc211a3f8dc5edae138de8ac7d7fbbbdaa090",
+  "bank50-amflow/Mcd5435b3bd-fam_heavy.json": "e17a029e43f7db972f95fe7baa22ea542dfc9540775a94ad9fe1799c6c69f6bf",
+  "bank50-amflow/Mcd5435b3bd-fam_beam_heavy.json": "61107be04b5b3420887dc23bd016c4a2907d561455cf40fe0c93a14b01694dcf"
+ }
+}

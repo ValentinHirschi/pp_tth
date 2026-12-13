@@ -1,0 +1,139 @@
+{
+ "producer": "Gemini 4 Neon",
+ "independent_reviewer": "Claude Opus 5.5",
+ "release_steward": "Claude Opus 5.5",
+ "review_verdict": "PASS-WITH-FINDINGS",
+ "review_method": "independent 400-bit fixed-point integrator: own eta->inf boundary, own Frobenius at eta=0, own transport on the lower half plane, own eps extraction from 24 dyadic nodes; shared inputs are the producer eta-DE matrices (verified exactly), the pinned arc03/arc015 transports and the public graph fixtures",
+ "scope": {
+  "already_public": 16,
+  "new_graph_count": 0,
+  "public_counts": [
+   2188,
+   4482
+  ],
+  "cell": "gg-two_loop_born-1",
+  "untouched_partial": [
+   "D0937",
+   "D0939"
+  ]
+ },
+ "dispositions": {
+  "release": 0,
+  "release-with-label": 16,
+  "withheld": 0
+ },
+ "external_kinematics": "Fixed binary64 external kinematics (archived 500 GeV event, m_t = binary64(173.3) = 3048725841497293/17592186044416 GeV) for all 16 graphs; bounds exclude upstream kinematic rounding.",
+ "reviewer_gates": {
+  "masters_50_max_rel_entry_vs_producer": 3.156900776511425e-29,
+  "bank_200_max_rel_vs_producer": 4.2032468155101964e-27,
+  "graphs_320_entries_pass": 320,
+  "graphs_max_absdiff_over_M": 1.476025945744845e-26,
+  "laurent_exact_mismatches": 0,
+  "impact_441_reproduced": true
+ },
+ "findings": {
+  "preregistered_gates_superseded_or_met_differently": [
+   "Two-node-set eps-extraction self-consistency (preregistered <= 1e-28) met only at 1.84e-27 (20-node sub-fit is intrinsically less accurate); the production fit agrees with E-amflow50 to 3.16e-29, so the <= 1e-24 release gate is unaffected.",
+   "Loop closure at eta = 0 (preregistered <= 1e-40) superseded: the on-shell tops have non-analytic soft classes at eta = 0, so a closed loop is not a valid certificate; replaced by an exact-over-Q Frobenius decomposition (overdetermined residual 0, last term <= 3.2e-46)."
+  ],
+  "partial_checks": [
+   "3-line Route-2 DE: structural checks pass but the exact eta->inf series check was not performed; the 10 3-line master values are independently confirmed through Route 1 (<= 3.2e-29)."
+  ],
+  "historical_pull_attribution_corrected": "80 pulls > 1 sigma, maximum 2.2306 sigma on D0985/D0991 eps^-2; ~88% of that shift comes from the 02011011 eps^-1 boundary (prior pySecDec value 2.668 sigma off) and ~10% from 10101001 eps^-1; 00101101 does not enter the Jacobian of any 7-line graph (producer misattribution refuted).",
+  "label_accounting_corrected": "Of the 9 public labels 4 retire (4, 5, 6, 7), label 3 is rewritten and 1, 2, 8, 9 remain verbatim; CROSSING-COPY 01011110 was never a public label.",
+  "pre_floor_systematic": "The pre-floor exact bound (<= 3.0018e-25 M) omits a transport zero-threshold systematic of up to 4.39e-25 M (82/320 entries above it, maximum 18.6x at eps^-3); the published 2e-15 floor covers it by >= 8.7e7x.",
+  "producer_pull_audit": "16 bank rows > 3 sigma (maximum 3.19) against the prior pySecDec bank on 00101101, 00201101, 10101110, 20101110 at eps^-1: propagated E_sym boundary deviations of the old bank.",
+  "producer_cpu_overrun": "5.83 CPU-h ledgered (about 6.08 effective) against a 1.20 CPU-h cap, including 2.21 CPU-h of one-time cold builds; 0 CHF.",
+  "reviewer_ledger": "two manual CPU-ledger entries (240 s development estimate, 2460 s pool workers charged conservatively by wall time); reviewer total 0.91 CPU-h within its 1.5 CPU-h cap."
+ },
+ "historical": {
+  "n_comparisons": 320,
+  "n_gt_1_sigma": 80,
+  "max_pull": 2.230640399889022,
+  "max_pull_graphs": [
+   "D0985",
+   "D0991"
+  ],
+  "max_pull_order": "-2"
+ },
+ "labels": {
+  "retained_verbatim": [
+   "1 GAUGE-DEPENDENT",
+   "2 SINGLE POINT",
+   "8 EXACT INPUTS",
+   "9 IDENTITY"
+  ],
+  "rewritten": [
+   "3 UNCERTAINTY MODEL"
+  ],
+  "retired": [
+   "4 SINGLE-ROUTE BOUNDARIES",
+   "5 DEGRADED 02011011",
+   "6 SECTOR-180 SD",
+   "7 PARTIAL-RUN SD"
+  ],
+  "retired_count": 4
+ },
+ "bank50_amflow_readiness": [
+  "Keep the 2e-15 binary64 floor as the published bound, or add the transport zero-threshold systematic (bank level <= 1.3e-28 relative; contraction level observed up to 4.4e-25 x the graph max |value|) to any exact pre-floor uncertainty.",
+  "Do not rely on the eps^3 coefficients of 00201111 and 01011111 (8 master x chart entries): their eps^3 range depends on the zero threshold (highest order 3 at 1e-25, 2 at 1e-40)."
+ ],
+ "impact_441_headline": {
+  "exp|mu2=1": {
+   "eps-2": {
+    "linear_over_gate": [
+     0.23593387376205552,
+     0.025451815933007636
+    ],
+    "quadrature_over_gate": [
+     0.08432805954435253,
+     0.00994784203363586
+    ],
+    "catani_absolute_residual_over_gate": [
+     0.001110652672437623,
+     0.0007845786202652865
+    ],
+    "catani_residual_change": "-29.4%"
+   },
+   "eps-1": {
+    "linear_over_gate": [
+     6.438388972521667,
+     1.0609845238490054
+    ],
+    "quadrature_over_gate": [
+     2.105123811069535,
+     0.3358251857163549
+    ],
+    "quadrature_below_gate": true
+   }
+  },
+  "exp|mu=mt": {
+   "eps-2": {
+    "linear_over_gate": [
+     0.23534434134486756,
+     0.025387029844696866
+    ],
+    "quadrature_over_gate": [
+     0.08411673195901616,
+     0.009944753652436291
+    ],
+    "catani_absolute_residual_over_gate": [
+     0.0008833781671565089,
+     0.000557344683491335
+    ],
+    "catani_residual_change": "-36.9%"
+   },
+   "eps-1": {
+    "linear_over_gate": [
+     4.769157231064377,
+     1.4421179508868094
+    ],
+    "quadrature_over_gate": [
+     1.360354194309752,
+     0.47238914710309204
+    ],
+    "quadrature_below_gate": true
+   }
+  }
+ }
+}
