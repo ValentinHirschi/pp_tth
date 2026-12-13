@@ -744,6 +744,64 @@ class LiveRedSchema(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "status must be one of"):
             generate.build_livered(bad, self.drawings)
 
+    def test_committed_programme_progress_and_milestones(self):
+        out = generate.build_livered(self.raw, self.drawings)
+        prog = out["programme_progress"]
+        self.assertEqual(len(prog["pillars"]), 4)
+        self.assertEqual({p["status"] for p in prog["pillars"]}, {"public", "certified", "active"})
+        data = json.loads((HERE.parent / "data.json").read_bytes())
+        complete = sum(c["tally"]["complete"] for c in data["remaining"]["cells"])
+        total = sum(c["total"]["count"] for c in data["remaining"]["cells"])
+        self.assertEqual(prog["pillars"][0]["metric"], f"{complete:,} / {total:,}")
+        ms = out["recent_milestones"]
+        self.assertGreaterEqual(len(ms["items"]), 6)
+        self.assertLessEqual(len(ms["items"]), 12)
+        self.assertEqual({item["status"] for item in ms["items"]}, {"public", "certified", "active"})
+        self.assertEqual(sum(1 for item in ms["items"] if item["status"] == "active"), 4)
+
+    def test_programme_progress_rejects_bad_status(self):
+        bad = json.loads(json.dumps(self.raw))
+        bad["programme_progress"]["pillars"][0]["status"] = "draft"
+        with self.assertRaisesRegex(ValueError, "status must be one of"):
+            generate.build_livered(bad, self.drawings)
+
+    def test_programme_progress_rejects_out_of_range_pct(self):
+        bad = json.loads(json.dumps(self.raw))
+        bad["programme_progress"]["pillars"][0]["progress_pct"] = 105.0
+        with self.assertRaisesRegex(ValueError, "progress_pct must be between 0 and 100"):
+            generate.build_livered(bad, self.drawings)
+
+    def test_programme_progress_rejects_non_https_external_link(self):
+        bad = json.loads(json.dumps(self.raw))
+        bad["programme_progress"]["pillars"][3]["external_links"][0]["url"] = "http://example.org/pr"
+        with self.assertRaisesRegex(ValueError, "expected public HTTPS URL"):
+            generate.build_livered(bad, self.drawings)
+
+    def test_programme_progress_rejects_forbidden_prose(self):
+        bad = json.loads(json.dumps(self.raw))
+        bad["programme_progress"]["pillars"][3]["delta"] = "127" + "-bit speedup on live" + "Red"
+        with self.assertRaisesRegex(ValueError, "forbidden terminology"):
+            generate.build_livered(bad, self.drawings)
+
+    def test_recent_milestones_rejects_bad_status(self):
+        bad = json.loads(json.dumps(self.raw))
+        bad["recent_milestones"]["items"][0]["status"] = "pending"
+        with self.assertRaisesRegex(ValueError, "status must be one of"):
+            generate.build_livered(bad, self.drawings)
+
+    def test_recent_milestones_rejects_bad_utc(self):
+        bad = json.loads(json.dumps(self.raw))
+        bad["recent_milestones"]["items"][0]["utc"] = "2026-12-13 10:00:00"
+        with self.assertRaisesRegex(ValueError, "UTC offset"):
+            generate.build_livered(bad, self.drawings)
+
+    def test_recent_milestones_rejects_non_https_link(self):
+        bad = json.loads(json.dumps(self.raw))
+        linked = next(item for item in bad["recent_milestones"]["items"] if item.get("links"))
+        linked["links"][0]["url"] = "javascript:alert(1)"
+        with self.assertRaisesRegex(ValueError, "expected public HTTPS URL"):
+            generate.build_livered(bad, self.drawings)
+
 
 class GeneratorCommand(unittest.TestCase):
     """generate.py --check must exit non-zero when a committed inventory is broken."""

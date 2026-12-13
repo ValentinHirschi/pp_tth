@@ -198,9 +198,34 @@ for (const width of [1280, 760, 390, 320]) {
         const expected = Number((title.match(/([\d,]+) in progress/) || [0, "0"])[1].replace(/,/g, ""));
         return {id: node.id, shown, expected};
       }).filter(entry => entry.shown !== entry.expected),
-      wideElements: Array.from(document.querySelectorAll("#livered *, #remaining *, #coverage *, #closing-path *, #archive *")).filter(node => node.getBoundingClientRect().right > window.innerWidth + 1)
+      wideElements: Array.from(document.querySelectorAll("#programme-progress *, #livered *, #remaining *, #coverage *, #closing-path *, #archive *")).filter(node => node.getBoundingClientRect().right > window.innerWidth + 1)
         .slice(0, 5).map(node => node.className || node.tagName),
       navOverflow: Array.from(document.querySelectorAll(".topbar nav a")).some(node => node.getBoundingClientRect().right > window.innerWidth),
+      programme: (() => {
+        const sec = document.getElementById("programme-progress");
+        const lr = document.getElementById("livered");
+        if (!sec || sec.hidden) return {present: false};
+        const pillars = Array.from(sec.querySelectorAll(".pillar-card"));
+        const barsOk = pillars.every(card => {
+          const track = card.querySelector(".pillar-bar-track");
+          const fill = card.querySelector(".pillar-bar-fill");
+          const val = Number(track?.getAttribute("aria-valuenow"));
+          return track && fill && Number.isFinite(val) && val >= 0 && val <= 100;
+        });
+        const rows = Array.from(sec.querySelectorAll("#milestone-timeline tbody tr"));
+        const statuses = new Set(rows.map(r => r.dataset.status));
+        const extLinks = Array.from(sec.querySelectorAll("a[href^='https://']"));
+        return {
+          present: true,
+          beforeLiveRed: Boolean(lr) && Boolean(sec.compareDocumentPosition(lr) & Node.DOCUMENT_POSITION_FOLLOWING),
+          pillars: pillars.length,
+          barsOk,
+          timelineRows: rows.length,
+          activeRows: rows.filter(r => r.dataset.status === "active").length,
+          hasAllStatuses: ["public", "certified", "active"].every(s => statuses.has(s)),
+          extLinksSafe: extLinks.length >= 4 && extLinks.every(a => a.rel === "noreferrer")
+        };
+      })(),
       livered: (() => {
         const sec = document.getElementById("livered");
         const cov = document.getElementById("coverage");
@@ -238,6 +263,13 @@ for (const width of [1280, 760, 390, 320]) {
   check(!state.navOverflow, `${width}px: navigation links overflow`);
   check(!state.wideElements.length, `${width}px: elements wider than the viewport: ${state.wideElements.join(", ")}`);
   check(!state.brokenLinks.length, `${width}px: in-page links without a target: ${state.brokenLinks.join(", ")}`);
+  if (state.programme?.present) {
+    check(state.programme.beforeLiveRed, `${width}px: #programme-progress must appear before #livered`);
+    check(state.programme.pillars === 4 && state.programme.barsOk, `${width}px: expected 4 pillar cards with valid bars, got ${state.programme.pillars}`);
+    check(state.programme.timelineRows >= 6 && state.programme.activeRows === 4 && state.programme.hasAllStatuses,
+      `${width}px: milestone timeline rows (${state.programme.timelineRows}) or statuses incomplete`);
+    check(state.programme.extLinksSafe, `${width}px: external milestone/PR links missing or unsafe rel`);
+  }
   if (state.livered?.present) {
     check(state.livered.beforeCoverage, `${width}px: #livered must appear before #coverage`);
     check(state.livered.kpis >= 4, `${width}px: expected >= 4 KPI cards, got ${state.livered.kpis}`);

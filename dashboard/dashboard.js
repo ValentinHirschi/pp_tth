@@ -1530,7 +1530,9 @@ function renderSnapshot() {
   const totals = snapshot.milestones.filter(row => row.observable === "double_virtual");
   const channelsHaveStatus = (power, status) => Array.from(channels.keys()).every(channel =>
     totals.some(row => row.channel === channel && row.flavour === power && row.status === status));
-  if (snapshot.livered) {
+  if (snapshot.livered?.programme_progress) {
+    byId("headline").textContent = "Live four-pillar programme progress, recent releases & active workstreams, LiveRed + RustFlow per-point benchmarks, and public two-loop finite-coefficient coverage.";
+  } else if (snapshot.livered) {
     byId("headline").textContent = "LiveRed + RustFlow per-point reduction & master transport, HEPKit topology benchmarks, and public two-loop finite-coefficient coverage.";
   } else if (channelsHaveStatus("n_l^2", "complete") && channelsHaveStatus("n_l^1", "open") && channelsHaveStatus("n_l^0", "open")) {
     byId("headline").textContent = "The finite nₗ² coefficient is complete in both partonic channels. The linear and constant double-virtual coefficients remain open.";
@@ -1958,6 +1960,163 @@ function buildScalingChart(spec, rate) {
   return card;
 }
 
+const provenanceLabels = {public: "Public", certified: "Certified", active: "Active"};
+
+function provenancePill(status, label) {
+  const cls = {public: "prov-public", certified: "prov-certified", active: "prov-active"}[status] || "prov-active";
+  const pill = element("span", "prov-pill " + cls, label || provenanceLabels[status] || status);
+  pill.dataset.status = status;
+  return pill;
+}
+
+function renderProgrammeProgress() {
+  const lr = snapshot.livered;
+  const prog = lr?.programme_progress;
+  const section = byId("programme-progress");
+  if (!prog || !section) return;
+
+  byId("programme-progress-heading").textContent = prog.title;
+  byId("programme-progress-subtitle").textContent = prog.subtitle;
+  const revPill = byId("programme-rev-pill");
+  if (revPill && snapshot.snapshot?.revision) {
+    revPill.textContent = "Public HEAD · " + String(snapshot.snapshot.revision).slice(0, 8);
+    revPill.hidden = false;
+  }
+
+  // 1. 4-Pillar Programme Progress Strip
+  const strip = byId("pillar-strip");
+  const cards = prog.pillars.map(pillar => {
+    const card = element("article", "pillar-card pillar-" + pillar.status);
+    card.id = "pillar-" + pillar.id;
+    card.dataset.pillar = pillar.id;
+    card.dataset.status = pillar.status;
+
+    const top = element("div", "pillar-top");
+    top.append(element("span", "pillar-kicker", pillar.kicker), provenancePill(pillar.status, pillar.status_label));
+    card.append(top);
+
+    const metricRow = element("div", "pillar-metric-row");
+    metricRow.append(
+      element("span", "numeric pillar-metric", pillar.metric),
+      element("span", "numeric pillar-pct-chip", pillar.percent_text)
+    );
+    card.append(metricRow);
+
+    const barWrap = element("div", "pillar-bar-wrap");
+    const barMeta = element("div", "pillar-bar-meta");
+    barMeta.append(element("span", "pillar-bar-label", pillar.bar_label), element("span", "numeric pillar-bar-val", pillar.bar_value));
+    const track = element("div", "pillar-bar-track");
+    track.setAttribute("role", "progressbar");
+    track.setAttribute("aria-label", pillar.kicker + ": " + pillar.bar_label + " " + pillar.bar_value);
+    track.setAttribute("aria-valuemin", "0");
+    track.setAttribute("aria-valuemax", "100");
+    track.setAttribute("aria-valuenow", String(pillar.progress_pct));
+    const fill = element("span", "pillar-bar-fill pillar-fill-" + pillar.status);
+    fill.style.width = Math.max(0, Math.min(100, Number(pillar.progress_pct))) + "%";
+    track.append(fill);
+    barWrap.append(barMeta, track);
+    card.append(barWrap);
+
+    card.append(element("p", "pillar-delta", pillar.delta));
+
+    const ul = element("ul", "pillar-bullets");
+    for (const line of pillar.details) ul.append(element("li", "", line));
+    card.append(ul);
+
+    const foot = element("div", "pillar-footer");
+    const jump = element("a", "pillar-jump", pillar.link_label);
+    jump.href = pillar.link;
+    jump.addEventListener("click", () => {
+      const target = byId(pillar.link.slice(1));
+      if (target) reveal(target);
+    });
+    foot.append(jump);
+    if (pillar.external_links?.length) {
+      const ext = element("span", "pillar-ext-links");
+      for (const item of pillar.external_links) {
+        const a = sourceLink(item.label, item.url);
+        a.classList.add("pillar-ext-chip");
+        ext.append(a);
+      }
+      foot.append(ext);
+    }
+    card.append(foot);
+    return card;
+  });
+  strip.replaceChildren(...cards);
+
+  // 2. Compact Recent Milestones & Active Workstreams Timeline
+  const ms = lr.recent_milestones;
+  const tlBlock = byId("milestone-timeline");
+  if (ms && tlBlock) {
+    const head = element("div", "timeline-head");
+    const titleGroup = element("div");
+    titleGroup.append(element("h3", "", ms.title), element("p", "", ms.subtitle));
+    const activeCount = ms.items.filter(item => item.status === "active").length;
+    const publicCount = ms.items.filter(item => item.status === "public").length;
+    const certCount = ms.items.filter(item => item.status === "certified").length;
+    const counts = element("span", "timeline-counts numeric",
+      activeCount + " active · " + publicCount + " public · " + certCount + " certified");
+    head.append(titleGroup, counts);
+
+    const wrap = element("div", "timeline-wrap");
+    const table = element("table", "timeline-table");
+    table.append(element("caption", "sr-only", ms.title));
+    const thead = table.createTHead().insertRow();
+    for (const col of ["Status", "Timestamp (UTC)", "Workstream", "Milestone & measured delta", "Models & links"]) {
+      const th = element("th", "", col);
+      th.scope = "col";
+      thead.append(th);
+    }
+    const tbody = table.createTBody();
+    for (const item of ms.items) {
+      const row = tbody.insertRow();
+      row.id = "milestone-" + item.id;
+      row.dataset.status = item.status;
+      if (item.status === "active") row.className = "timeline-row-active";
+
+      const cStatus = row.insertCell();
+      cStatus.dataset.label = "Status";
+      cStatus.append(provenancePill(item.status));
+
+      const cTime = row.insertCell();
+      cTime.dataset.label = "Timestamp (UTC)";
+      cTime.className = "timeline-time numeric";
+      cTime.append(timeElement(item.utc, true) || item.utc);
+
+      const cStream = row.insertCell();
+      cStream.dataset.label = "Workstream";
+      cStream.className = "timeline-stream";
+      cStream.textContent = item.stream;
+
+      const cSummary = row.insertCell();
+      cSummary.dataset.label = "Milestone & measured delta";
+      cSummary.className = "timeline-summary";
+      cSummary.textContent = item.summary;
+
+      const cMeta = row.insertCell();
+      cMeta.dataset.label = "Models & links";
+      cMeta.className = "timeline-meta";
+      cMeta.append(element("span", "timeline-models", item.models));
+      if (item.links?.length) {
+        const linkWrap = element("span", "timeline-links");
+        for (const l of item.links) {
+          const a = sourceLink(l.label, l.url);
+          a.classList.add("timeline-link-chip");
+          linkWrap.append(a);
+        }
+        cMeta.append(linkWrap);
+      }
+    }
+    wrap.append(table);
+    tlBlock.replaceChildren(head, wrap);
+    tlBlock.hidden = false;
+  }
+
+  section.hidden = false;
+  if (byId("progress-nav")) byId("progress-nav").hidden = false;
+}
+
 function renderLiveRed() {
   const lr = snapshot.livered;
   if (!lr) return;
@@ -2207,6 +2366,7 @@ async function start() {
     sourceById = new Map(snapshot.sources.map(source => [source.id, source]));
     renderSnapshot();
     prepareRemaining();
+    renderProgrammeProgress();
     renderLiveRed();
     renderCoverage();
     renderRemaining();

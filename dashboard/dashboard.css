@@ -416,6 +416,11 @@ details[open] > summary > .disclosure { transform: translateY(0.12rem) rotate(22
   .section-head { align-items: start; }
   .flavours { align-self: end; justify-content: end; }
 }
+@media (max-width: 60rem) {
+  .topbar { gap: 0.5rem 1rem; padding-block: 0.45rem; }
+  .topbar nav { flex-wrap: wrap; justify-content: flex-end; gap: 0.1rem 1rem; }
+  .topbar nav a { min-height: 2.15rem; font-size: 0.81rem; }
+}
 @media (max-width: 53rem) {
   .container { width: min(100% - 2.5rem, 78rem); }
   .hero { grid-template-columns: minmax(0, 1.3fr) minmax(13rem, 0.77fr); gap: 1.5rem; }
@@ -724,5 +729,95 @@ details[open] > summary > .disclosure { transform: translateY(0.12rem) rotate(22
   .closing-drawings.two-up { grid-template-columns: minmax(0, 1fr); }
   .chart-card, .topo-card, .closing-card, .kpi-card { padding: 0.85rem 0.9rem; }
   .archive-drawer > summary, .archive-panel { padding-inline: 0.85rem; }
+}
+
+/* ==========================================================================
+   Dashboard v42: Top-Level 4-Pillar Programme Progress Strip &
+   Recent Milestones / Active Workstreams Timeline
+   ========================================================================== */
+
+.programme-progress { padding-block: 2.05rem 2.35rem; }
+.prov-legend { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem; }
+.prov-pill { display: inline-flex; align-items: center; gap: 0.3rem; padding: 0.14rem 0.52rem; border-radius: 999px; font-size: 0.68rem; font-weight: 630; white-space: nowrap; border: 1px solid var(--line); background: var(--paper); }
+.prov-pill::before { content: ""; width: 0.45rem; height: 0.45rem; border-radius: 50%; flex: none; }
+.prov-public { color: #0e594c; background: #e3f4ec; border-color: #6bc0a4; }
+.prov-public::before { background: #0e665b; }
+.prov-certified { color: #145342; background: #eaf4ee; border-color: #84bfa4; }
+.prov-certified::before { background: #1a7a5e; }
+.prov-active { color: #194d75; background: #e8f2fa; border-color: #7fb2d9; }
+.prov-active::before { background: #1e6091; }
+
+/* 4-Pillar Grid */
+.pillar-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.9rem; margin-bottom: 1.45rem; }
+.pillar-card { display: flex; flex-direction: column; gap: 0.48rem; min-width: 0; padding: 0.95rem 1.05rem 0.9rem; border: 1px solid var(--line); border-top: 3px solid var(--accent); border-radius: 0.55rem; background: var(--paper); }
+.pillar-card.pillar-certified { border-top-color: #155d4b; }
+.pillar-card.pillar-active { border-top-color: #1e6091; }
+.pillar-top { display: flex; flex-direction: column; align-items: flex-start; gap: 0.28rem; }
+.pillar-kicker { color: var(--muted); font-size: 0.72rem; font-weight: 640; letter-spacing: 0.01em; line-height: 1.25; }
+.pillar-metric-row { display: flex; flex-wrap: nowrap; align-items: baseline; justify-content: space-between; gap: 0.35rem; margin-top: 0.06rem; }
+.pillar-metric { font-size: 1.26rem; font-weight: 660; letter-spacing: -0.035em; color: var(--ink); line-height: 1.15; white-space: nowrap; }
+.pillar-pct-chip { padding: 0.08rem 0.38rem; border-radius: 0.28rem; background: #edf4f1; color: #114b3c; font-size: 0.7rem; font-weight: 630; white-space: nowrap; }
+.pillar-card.pillar-active .pillar-pct-chip { background: #eaf2f9; color: #194d75; }
+.pillar-bar-wrap { display: grid; gap: 0.24rem; }
+.pillar-bar-meta { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.15rem 0.35rem; font-size: 0.67rem; color: var(--muted); }
+.pillar-bar-label { font-weight: 560; }
+.pillar-bar-val { color: var(--ink); font-weight: 600; white-space: nowrap; }
+.pillar-bar-track { height: 0.52rem; width: 100%; border-radius: 999px; background: #e6eeea; overflow: hidden; border: 1px solid #c9d7d2; }
+.pillar-bar-fill { display: block; height: 100%; border-radius: 999px; background: #0e665b; }
+.pillar-fill-certified { background: #1a7a5e; }
+.pillar-fill-active { background: #1e6091; }
+.pillar-delta { font-size: 0.76rem; font-weight: 600; color: var(--ink); line-height: 1.38; padding: 0.34rem 0.48rem; border-radius: 0.32rem; background: #f3f7f5; border-left: 2.5px solid var(--accent); overflow-wrap: anywhere; }
+.pillar-card.pillar-active .pillar-delta { background: #f1f6fb; border-left-color: #1e6091; }
+.pillar-bullets { margin: 0; padding-left: 1rem; color: var(--muted); font-size: 0.72rem; line-height: 1.42; display: grid; gap: 0.26rem; }
+.pillar-bullets li { overflow-wrap: anywhere; }
+.pillar-footer { margin-top: auto; padding-top: 0.48rem; border-top: 1px solid #e7ece9; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.35rem 0.5rem; }
+.pillar-jump { font-size: 0.74rem; font-weight: 620; text-decoration: none; }
+.pillar-jump:hover { text-decoration: underline; }
+.pillar-ext-links { display: flex; flex-wrap: wrap; gap: 0.28rem; }
+.pillar-ext-chip, .timeline-link-chip { display: inline-flex; align-items: center; padding: 0.06rem 0.38rem; border: 1px solid #bcd0c9; border-radius: 0.25rem; background: #f4f9f6; font: 560 0.67rem/1.35 var(--mono); color: #0e594c; text-decoration: none; white-space: nowrap; }
+.pillar-ext-chip:hover, .timeline-link-chip:hover { border-color: var(--accent); background: #e3f4ec; text-decoration: none; }
+
+/* Compact Recent Milestones & Active Workstreams Timeline */
+.timeline-block { margin-top: 0.2rem; }
+.timeline-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 0.4rem 1rem; margin-bottom: 0.6rem; }
+.timeline-head h3 { font-size: 1.04rem; font-weight: 625; letter-spacing: -0.02em; }
+.timeline-head p { margin-top: 0.16rem; color: var(--muted); font-size: 0.8rem; max-width: 58rem; }
+.timeline-counts { padding: 0.18rem 0.55rem; border: 1px solid var(--line); border-radius: 999px; background: var(--paper); color: var(--muted); font-size: 0.71rem; font-weight: 560; white-space: nowrap; }
+.timeline-wrap { border: 1px solid var(--line); border-radius: 0.55rem; background: var(--paper); overflow: clip; }
+.timeline-table { width: 100%; border-collapse: collapse; font-size: 0.77rem; }
+.timeline-table th, .timeline-table td { padding: 0.5rem 0.68rem; text-align: left; vertical-align: top; border-top: 1px solid #e4eae6; overflow-wrap: anywhere; }
+.timeline-table thead th { border-top: 0; background: #edf1ee; color: var(--muted); font-size: 0.68rem; font-weight: 600; white-space: nowrap; }
+.timeline-table tbody tr:hover { background: #f7faf8; }
+.timeline-table tbody tr.timeline-row-active { background: #f4f8fc; }
+.timeline-table tbody tr.timeline-row-active:hover { background: #ecf4fb; }
+.timeline-table tbody tr.timeline-row-active td:first-child { box-shadow: inset 3px 0 0 #1e6091; }
+.timeline-time { white-space: nowrap; color: var(--muted); font-size: 0.71rem; }
+.timeline-stream { font-weight: 620; color: var(--ink); white-space: nowrap; }
+.timeline-summary { color: var(--ink); line-height: 1.42; }
+.timeline-meta { min-width: 10.5rem; }
+.timeline-models { display: block; font-size: 0.71rem; font-weight: 560; color: var(--muted); line-height: 1.35; }
+.timeline-links { display: flex; flex-wrap: wrap; gap: 0.24rem; margin-top: 0.25rem; }
+
+@media (max-width: 68rem) {
+  .pillar-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 56rem) {
+  .timeline-table thead { display: none; }
+  .timeline-table, .timeline-table tbody, .timeline-table tr, .timeline-table td { display: block; width: 100%; }
+  .timeline-table tr { padding: 0.62rem 0.8rem; border-top: 1px solid var(--line); }
+  .timeline-table tr:first-child { border-top: 0; }
+  .timeline-table tbody tr.timeline-row-active td:first-child { box-shadow: none; }
+  .timeline-table tbody tr.timeline-row-active { box-shadow: inset 3px 0 0 #1e6091; }
+  .timeline-table td { padding: 0.16rem 0; border-top: 0; }
+  .timeline-table td::before { content: attr(data-label); display: block; color: var(--muted); font-size: 0.64rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.02em; }
+  .timeline-time, .timeline-stream { white-space: normal; }
+  .timeline-meta { min-width: 0; }
+}
+@media (max-width: 41rem) {
+  .programme-progress { padding-block: 1.55rem 1.75rem; }
+  .pillar-grid { grid-template-columns: minmax(0, 1fr); }
+  .pillar-card { padding: 0.85rem 0.9rem; }
+  .pillar-metric-row { flex-wrap: wrap; }
+  .pillar-metric { font-size: 1.24rem; }
 }
 

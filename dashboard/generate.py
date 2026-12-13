@@ -1383,6 +1383,17 @@ LIVERED_BAD_127 = re.compile(r"127[- ]bit", re.I)
 LIVERED_TRACK_STATUSES = ("baseline", "done", "in_flight", "planned")
 LIVERED_ASSET_STATUSES = ("verified", "in_flight", "planned")
 LIVERED_BAR_KINDS = ("measured", "component", "expected")
+PROGRAMME_STATUSES = ("public", "certified", "active")
+
+
+def _check_https_links(items, label):
+    for l_idx, link in enumerate(object_list(items, label)):
+        llbl = f"{label}[{l_idx}]"
+        text_value(link, "label", llbl)
+        raw_url = text_value(link, "url", llbl)
+        parsed = urlsplit(raw_url)
+        if parsed.scheme != "https" or not parsed.hostname or parsed.username or parsed.password:
+            raise ValueError(f"{llbl}: expected public HTTPS URL")
 
 
 def _walk_strings(value):
@@ -1534,6 +1545,64 @@ def build_livered(document, drawing_ids=None):
         for m_idx, metric in enumerate(object_list(card.get("metrics"), f"{clbl}.metrics")):
             text_value(metric, "label", f"{clbl}.metrics[{m_idx}]")
             text_value(metric, "value", f"{clbl}.metrics[{m_idx}]")
+
+    prog = document.get("programme_progress")
+    if prog is not None:
+        plbl = f"{where} programme_progress"
+        if not isinstance(prog, dict):
+            raise ValueError(f"{plbl}: expected an object")
+        text_value(prog, "title", plbl)
+        text_value(prog, "subtitle", plbl)
+        pillars = object_list(prog.get("pillars"), f"{plbl}.pillars")
+        if not pillars:
+            raise ValueError(f"{plbl}: at least one pillar")
+        seen_pillars = set()
+        for idx, pillar in enumerate(pillars):
+            ilbl = f"{plbl}.pillars[{idx}]"
+            pid = text_value(pillar, "id", ilbl)
+            if not kebab(pid) or pid in seen_pillars:
+                raise ValueError(f"{ilbl}: pillar id must be unique kebab-case")
+            seen_pillars.add(pid)
+            for field_name in ("kicker", "status_label", "metric", "percent_text", "bar_label", "bar_value", "delta", "link_label"):
+                text_value(pillar, field_name, ilbl)
+            if pillar.get("status") not in PROGRAMME_STATUSES:
+                raise ValueError(f"{ilbl}: status must be one of {', '.join(PROGRAMME_STATUSES)}")
+            pct = pillar.get("progress_pct")
+            if not numeric(pct) or not (0 <= pct <= 100):
+                raise ValueError(f"{ilbl}: progress_pct must be between 0 and 100")
+            href = text_value(pillar, "link", ilbl)
+            if not href.startswith("#") or len(href) < 2:
+                raise ValueError(f"{ilbl}: link must be an in-page anchor starting with '#'")
+            if not text_list(pillar.get("details"), f"{ilbl}.details"):
+                raise ValueError(f"{ilbl}: at least one detail line")
+            if pillar.get("external_links") is not None:
+                _check_https_links(pillar["external_links"], f"{ilbl}.external_links")
+
+    milestones = document.get("recent_milestones")
+    if milestones is not None:
+        mlbl = f"{where} recent_milestones"
+        if not isinstance(milestones, dict):
+            raise ValueError(f"{mlbl}: expected an object")
+        text_value(milestones, "title", mlbl)
+        text_value(milestones, "subtitle", mlbl)
+        items = object_list(milestones.get("items"), f"{mlbl}.items")
+        if not items:
+            raise ValueError(f"{mlbl}: at least one milestone item")
+        seen_items = set()
+        for idx, item in enumerate(items):
+            ilbl = f"{mlbl}.items[{idx}]"
+            mid = text_value(item, "id", ilbl)
+            if not kebab(mid) or mid in seen_items:
+                raise ValueError(f"{ilbl}: milestone id must be unique kebab-case")
+            seen_items.add(mid)
+            if item.get("status") not in PROGRAMME_STATUSES:
+                raise ValueError(f"{ilbl}: status must be one of {', '.join(PROGRAMME_STATUSES)}")
+            utc_time(text_value(item, "utc", ilbl))
+            for field_name in ("stream", "summary", "models"):
+                text_value(item, field_name, ilbl)
+            if item.get("links") is not None:
+                _check_https_links(item["links"], f"{ilbl}.links")
+
     return deepcopy(document)
 
 
