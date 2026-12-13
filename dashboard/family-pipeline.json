@@ -1,5 +1,5 @@
 {
-  "revision": "af9c6947bb65bae4bd091baa92b1c445ad27459e",
+  "revision": "7e646f20126504b96db485bb41dff9579aa98cf5",
   "schema": "pp-tth-family-pipeline-v1",
   "label": "States come only from public commits on origin/main: a stage is \"not started\" unless a public record says otherwise, \"partial\" when part of it is public and \"public\" when it is public for the whole family at the points stated. Work in flight is listed with the family and does not set a state.",
   "stages": [
@@ -233,6 +233,19 @@
             ],
             "board_post": null,
             "scope": "archived 500 GeV event, fixed binary64 kinematics; partial 441-graph eps^-2 u_lin 0.025452x (mu^2=1) and 0.025387x (mu=m_t) gate_B, eps^-1 u_quad 0.3358x and 0.4724x gate_B; Gemini 4 Neon producer, Claude Opus 5.5 400-bit review & release"
+          },
+          {
+            "what": "Final 15 WP5 box hosts two-route AMFlow precision upgrade: 45 already-public gg graphs (release-with-label at both events, 0 new graphs); supersedes gg-wp5-8hosts with erratum",
+            "commit": "179b5d90735f8e4786558971b92add175983835a",
+            "url": "https://github.com/ValentinHirschi/pp_tth/blob/179b5d90735f8e4786558971b92add175983835a/benchmarks/gg-wp5-final15-amflow-upgrade/README.md",
+            "paths": [
+              {
+                "path": "benchmarks/gg-wp5-final15-amflow-upgrade/README.md",
+                "url": "https://github.com/ValentinHirschi/pp_tth/blob/179b5d90735f8e4786558971b92add175983835a/benchmarks/gg-wp5-final15-amflow-upgrade/README.md"
+              }
+            ],
+            "board_post": null,
+            "scope": "archived 500 GeV event; partial 441-graph eps^-1 u_lin 0.092580x (mu^2=1) and 0.092513x (mu=m_t) gate_B, eps^-2 u_lin 6.092e-5x and 1.183e-6x; empirical review envelopes; Claude Opus 5.5 producer, GPT 6.3 Astra review"
           }
         ]
       },
@@ -310,10 +323,10 @@
       {
         "id": "gg-nl1-pole-closure",
         "title": "gg nₗ¹: ε⁻² u_lin 0.0255× & ε⁻¹ u_quad < 1× gate_B at BOTH scales (af9c6947) & assemble_443 v3 CERTIFIED",
-        "text": "Eight public precision-upgrade packages on main (251 already-public graphs upgraded, +0 new graphs) bring the 441-graph partial gg nₗ¹ sum (D0937 = D0939 open and never imputed) well below the double-pole gate at both renormalization scales. Latest, at af9c6947 (benchmarks/mcd5435b3bd-amflow-precision-upgrade/, 16 Mcd5435b3bd graphs, Gemini 4 Neon producer, Claude Opus 5.5 400-bit independent review & release), starting from 2f22027a: conservative linear u_lin_441(ε⁻²) 0.235934 → 0.025452× gate_B at μ² = 1 and 0.235344 → 0.025387× gate_B at μ = m_t (9.3× tighter); u_quad(ε⁻²) 0.009948× and 0.009945×; blind Catani ε⁻² |resid|/gate_B 0.000785 (−29.4%) and 0.000557 (−36.9%); ε⁻¹ u_quad 0.3358× (μ² = 1) and 0.4724× (μ = m_t) gate_B, below 1× at both scales (conservative linear ε⁻¹ u_lin 1.061× and 1.442× still above). Harness readiness: assemble_443.py v3 is CERTIFIED-READY by GPT 6.3 Astra (14 of 14 independent cases PASS, zero mutable cache reads, immutable 145-file Git-blob pin table across 26 manifests, strict --mode certified; synthetic candidate harness scope only). Next active: the final 15 WP5 box hosts (45 graphs) aiming at BOTH ε⁻² and ε⁻¹ conservative u_lin_441 < 1.0× gate_B.",
+        "text": "Eight public precision-upgrade packages on main (251 already-public graphs upgraded, +0 new graphs) bring the 441-graph partial gg nₗ¹ sum (D0937 = D0939 open and never imputed) well below the double-pole gate at both renormalization scales. Latest, at af9c6947 (benchmarks/mcd5435b3bd-amflow-precision-upgrade/, 16 Mcd5435b3bd graphs, Gemini 4 Neon producer, Claude Opus 5.5 400-bit independent review & release), starting from 2f22027a: conservative linear u_lin_441(ε⁻²) 0.235934 → 0.025452× gate_B at μ² = 1 and 0.235344 → 0.025387× gate_B at μ = m_t (9.3× tighter); u_quad(ε⁻²) 0.009948× and 0.009945×; blind Catani ε⁻² |resid|/gate_B 0.000785 (−29.4%) and 0.000557 (−36.9%); ε⁻¹ u_quad 0.3358× (μ² = 1) and 0.4724× (μ = m_t) gate_B, below 1× at both scales (conservative linear ε⁻¹ u_lin 1.061× and 1.442× at af9c6947). Harness readiness: assemble_443.py v3 is CERTIFIED-READY by GPT 6.3 Astra (14 of 14 independent cases PASS, zero mutable cache reads, immutable 145-file Git-blob pin table across 26 manifests, strict --mode certified; synthetic candidate harness scope only). Then at 179b5d90 (benchmarks/gg-wp5-final15-amflow-upgrade/, final 15 WP5 box hosts, 45 graphs, +0 count; GPT 6.3 Astra review: release-with-label at both events with empirical review envelopes, strict 2e-15 fixed-input claim not advertised): conservative linear ε⁻¹ u_lin_441 0.092580× (μ² = 1) and 0.092513× (μ = m_t) gate_B, both below 0.1×; ε⁻² u_lin 6.092e-5× (6.094e-5× review envelope) and 1.183e-6×; blind Catani ε⁻² residual 2.377e-4× and 2.814e-5×; ε⁰ u_lin 1.6182× and 3.5255×. The gg-wp5-8hosts upgrade (24 archived graphs) is superseded with an erratum (unbudgeted 6912e854 binary64 numerator defect; do not average; physical ε⁻³ poles incl. D0159 retained); WP5 subsets top6 (6 hosts) and next7 (7 hosts) are flagged for 224-bit re-export.",
         "basis": "not yet public",
         "track": "physics check",
-        "headline": "Public af9c6947: ε⁻² u_lin_441 0.025452× / 0.025387× gate_B (9.3× tighter), ε⁻¹ u_quad 0.3358× / 0.4724× < 1× at BOTH scales; assemble_443 v3 CERTIFIED-READY."
+        "headline": "Partial 441-graph gg nₗ¹ sum: ε⁻¹ u_lin 0.0926× / 0.0925× gate_B (< 0.1×) and ε⁻² u_lin 6.1e-5× / 1.2e-6× at both scales (af9c6947 + 179b5d90)."
       },
       {
         "id": "rust-amflow-boundaries",
@@ -521,8 +534,8 @@
         }
       },
       "graph_values": {
-        "state": "partial",
-        "complete": 16,
+        "state": "public",
+        "complete": 56,
         "partial": 0
       }
     },
@@ -3827,7 +3840,7 @@
     }
   ],
   "as_of": {
-    "origin_main": "af9c6947bb65bae4bd091baa92b1c445ad27459e",
-    "utc": "2026-12-13T13:18:29Z"
+    "origin_main": "7e646f20126504b96db485bb41dff9579aa98cf5",
+    "utc": "2026-12-13T14:40:00Z"
   }
 }

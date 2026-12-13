@@ -1,29 +1,29 @@
 {
   "schema": "pp-tth-livered-v1",
-  "updated_utc": "2026-12-13T14:00:00Z",
+  "updated_utc": "2026-12-13T14:40:00Z",
   "basis": "not yet public",
   "title": "LiveRed + RustFlow: per-point reduction & master transport",
   "subtitle": "Live numerical replay of compiled ordered IBP rules coupled to single-vector master transport, contrasted against upfront 5D functional reconstruction (PreRed). All LiveRed metrics below are internal R&D milestones; they set no pipeline state and move no public graph count.",
   "rate_chf_per_core_h": 0.002,
   "programme_progress": {
     "title": "Programme progress across all four active pillars",
-    "subtitle": "Public graph counts remain at 2,188 / 4,482 during precision upgrades, exact 8-sector reductions, master closures, and engine optimization; these four live metrics track real progress across every pillar.",
+    "subtitle": "Public graph count 2,228 / 4,482 (+40 at 7e646f20, family Mcd5435b3bd 56 / 56 complete); precision upgrades, exact 8-sector reductions, master closures and engine optimization continue across every pillar.",
     "pillars": [
       {
         "id": "public-graphs",
         "kicker": "Public Two-Loop Graphs",
         "status": "public",
-        "status_label": "Public · af9c6947",
-        "metric": "2,188 / 4,482",
-        "percent_text": "48.8%",
-        "progress_pct": 48.8,
+        "status_label": "Public · 7e646f20",
+        "metric": "2,228 / 4,482",
+        "percent_text": "49.7%",
+        "progress_pct": 49.7,
         "bar_label": "Public graphs",
-        "bar_value": "2,188 / 4,482",
+        "bar_value": "2,228 / 4,482",
         "delta": "nₗ¹: 528 / 530 (99.6%) · q q̄ nₗ¹ 87 / 87 (100%)",
         "details": [
           "gg nₗ¹: 441 / 443 complete — only non-planar pair D0937 = D0939 remains open (partial, never imputed).",
-          "251 already-public graphs upgraded to ~15-digit precision across 8 public releases (latest af9c6947: 16 Mcd5435b3bd graphs; +0 graph count).",
-          "nₗ² complete in both channels; 2,292 open nₗ⁰ graphs follow family by family after nₗ¹ closure."
+          "+40 at 7e646f20: all 40 Mcd5435b3bd gg nₗ⁰ graphs complete (gg nₗ⁰ 1,332 → 1,372), closing family Mcd5435b3bd at 56 / 56 (100%).",
+          "nₗ² complete in both channels; 2,252 open nₗ⁰ graphs follow family by family."
         ],
         "link": "#coverage",
         "link_label": "Coverage & graphs ↓"
@@ -52,22 +52,26 @@
         "id": "gg-nl1-precision",
         "kicker": "gg nₗ¹ 441-Graph Flagship Precision",
         "status": "public",
-        "status_label": "Public · af9c6947",
-        "metric": "0.0255× gate_B",
-        "percent_text": "9.3× tighter",
+        "status_label": "Public · 179b5d90",
+        "metric": "0.0926× gate_B",
+        "percent_text": "ε⁻¹ < 0.1×",
         "progress_pct": 100.0,
-        "bar_label": "Double-pole gate",
+        "bar_label": "Single-pole gate",
         "bar_value": "2 / 2 scales",
-        "delta": "ε⁻² u_lin 0.025452× (μ² = 1) & 0.025387× (μ = m_t) · ε⁻¹ u_quad 0.3358× & 0.4724× < 1× gate_B",
+        "delta": "ε⁻¹ u_lin 0.092580× (μ² = 1) & 0.092513× (μ = m_t) · ε⁻² u_lin 6.092e-5× & 1.183e-6× gate_B",
         "details": [
-          "At af9c6947: ε⁻² u_lin_441 0.235934 → 0.025452× gate_B (μ² = 1) & 0.235344 → 0.025387× gate_B (μ = m_t), 9.3× tighter; ε⁻² u_quad 0.009948× / 0.009945×; blind Catani ε⁻² |resid| 0.000785× (−29.4%) / 0.000557× (−36.9%) gate_B.",
-          "ε⁻¹ u_quad 0.3358× (μ² = 1) & 0.4724× (μ = m_t) gate_B, < 1× at BOTH scales (D0937 = D0939 open and never imputed).",
-          "251 already-public graphs upgraded across 8 public releases (50829e8c, 4a7be557, 5550614b, 743b2736, 57aeeab5, c446a001, 2f22027a, af9c6947); assemble_443.py v3 CERTIFIED-READY (GPT 6.3 Astra, 14/14 cases).",
-          "Next active: final 15 WP5 box hosts (45 graphs, 224-bit two-route AMFlow) aiming at BOTH ε⁻² and ε⁻¹ conservative u_lin_441 < 1.0× gate_B."
+          "At 179b5d90 (final 15 WP5 box hosts, 45 graphs): conservative linear ε⁻¹ u_lin_441 1.061× → 0.092580× gate_B (μ² = 1) & 1.442× → 0.092513× gate_B (μ = m_t), both below 0.1× gate_B.",
+          "ε⁻² u_lin 6.092e-5× (6.094e-5× review envelope, μ² = 1) & 1.183e-6× (μ = m_t); blind Catani ε⁻² residual 2.377e-4× / 2.814e-5× gate_B; ε⁰ u_lin 1.6182× / 3.5255×. D0937 = D0939 open and never imputed.",
+          "GPT 6.3 Astra review: all 45 graphs release-with-label at both events with empirical review envelopes (strict 2e-15 fixed-input claim not advertised); gg-wp5-8hosts precision upgrade (24 graphs) superseded with erratum (6912e854 binary64 numerator defect; do not average; physical ε⁻³ poles incl. D0159 retained).",
+          "Queued: WP5 subsets top6 (6 hosts) & next7 (7 hosts) flagged for 224-bit re-export."
         ],
         "link": "#closing-gg-wp5-catani",
         "link_label": "Flagship precision ↓",
         "external_links": [
+          {
+            "label": "179b5d90",
+            "url": "https://github.com/ValentinHirschi/pp_tth/commit/179b5d90735f8e4786558971b92add175983835a"
+          },
           {
             "label": "af9c6947",
             "url": "https://github.com/ValentinHirschi/pp_tth/commit/af9c6947bb65bae4bd091baa92b1c445ad27459e"
@@ -112,23 +116,51 @@
   },
   "recent_milestones": {
     "title": "Recent milestones & active workstreams",
-    "subtitle": "Dated trajectory of public precision upgrades, independent certifications, upstream Symbolica PRs, D0937 closures, and the 4 active workstreams running alongside the unchanged 2,188 / 4,482 graph count.",
+    "subtitle": "Dated trajectory of public releases and precision upgrades, independent certifications, upstream Symbolica PRs, D0937 closures, and the 4 active workstreams behind the 2,228 / 4,482 graph count.",
     "items": [
       {
-        "id": "active-mcd5435b3bd-gg-nl0-40",
+        "id": "active-livered-track1q",
         "status": "active",
-        "utc": "2026-12-13T12:25:49Z",
-        "stream": "gg nₗ⁰ Mcd5435b3bd",
-        "summary": "All 40 Mcd5435b3bd gg nₗ⁰ graphs: last exact numerators, exact 4-chart IBP and 512-bit contraction against the certified bank50-amflow/ → target +40 new graphs (2,188 → 2,228 / 4,482); not counted until public.",
+        "utc": "2026-12-13T14:30:00Z",
+        "stream": "LiveRed + RustFlow",
+        "summary": "LiveRed Track 1Q: zero-core-rebuild push and numerator speedup, targeting below the certified Track 1P-d 47.025 s p50 / 60.406 s mean.",
         "models": "Claude Opus 5.5"
       },
       {
-        "id": "active-wp5-final15-hosts",
+        "id": "active-m292c53ee32-final23",
         "status": "active",
-        "utc": "2026-12-13T13:10:24Z",
-        "stream": "gg nₗ¹ Precision",
-        "summary": "Final 15 WP5 box hosts (45 graphs): 224-bit two-route AMFlow → 100% of WP5 at 15 digits, aiming at BOTH ε⁻² and ε⁻¹ conservative u_lin_441 < 1.0× gate_B.",
+        "utc": "2026-12-13T14:30:00Z",
+        "stream": "gg nₗ⁰ M292c53ee32",
+        "summary": "M292c53ee32 final +23 gg nₗ⁰ graphs: closing 356 / 356 (100%) → target 2,251 / 4,482 (50.2%); not counted until public.",
         "models": "Claude Opus 5.5"
+      },
+      {
+        "id": "public-7e646f20-mcd5435b3bd-gg-nl0-40",
+        "status": "public",
+        "utc": "2026-12-13T14:20:00Z",
+        "stream": "gg nₗ⁰ Mcd5435b3bd",
+        "summary": "+40 new graphs: all 40 Mcd5435b3bd gg nₗ⁰ graphs released with label (2,188 → 2,228 / 4,482 = 49.7%); family Mcd5435b3bd 56 / 56 (100%) complete.",
+        "models": "Claude Opus 5.5",
+        "links": [
+          {
+            "label": "7e646f20",
+            "url": "https://github.com/ValentinHirschi/pp_tth/commit/7e646f20126504b96db485bb41dff9579aa98cf5"
+          }
+        ]
+      },
+      {
+        "id": "public-179b5d90-wp5-final15",
+        "status": "public",
+        "utc": "2026-12-13T14:00:00Z",
+        "stream": "gg nₗ¹ Precision",
+        "summary": "Final 15 WP5 box hosts (45 graphs, +0 count) upgraded: ε⁻¹ u_lin_441 0.092580× (μ² = 1) & 0.092513× (μ = m_t) gate_B, both below 0.1×; ε⁻² u_lin 6.092e-5× / 1.183e-6×; gg-wp5-8hosts superseded with erratum.",
+        "models": "Claude Opus 5.5 → GPT 6.3 Astra (review)",
+        "links": [
+          {
+            "label": "179b5d90",
+            "url": "https://github.com/ValentinHirschi/pp_tth/commit/179b5d90735f8e4786558971b92add175983835a"
+          }
+        ]
       },
       {
         "id": "active-d0937-phase4c-a255",
@@ -189,32 +221,6 @@
             "url": "https://github.com/ValentinHirschi/pp_tth/commit/2f22027aa68d3ed72e3af88c515c93e5febb5e44"
           }
         ]
-      },
-      {
-        "id": "public-c446a001-57aeeab5",
-        "status": "public",
-        "utc": "2026-12-13T08:38:05Z",
-        "stream": "gg nₗ¹ Precision",
-        "summary": "77 already-public graphs upgraded across 2 releases (+0 count): three-point26 & WP5 next-7 (47 graphs; 6 authors1tev entries withheld) achieved first public conservative u_lin_441(μ = m_t, ε⁻²) = 0.6629× gate_B < 1×, following topside-six & WP5 Top-6 (30 graphs, 06:53 UTC).",
-        "models": "Gemini 4 Neon → GPT 6.3 Astra",
-        "links": [
-          {
-            "label": "c446a001",
-            "url": "https://github.com/ValentinHirschi/pp_tth/commit/c446a00197b6258ec461ae869940241901099487"
-          },
-          {
-            "label": "57aeeab5",
-            "url": "https://github.com/ValentinHirschi/pp_tth/commit/57aeeab5826e7a5fe22fdb7a3b1ee2fc9856e3e6"
-          }
-        ]
-      },
-      {
-        "id": "certified-assemble443-v3",
-        "status": "certified",
-        "utc": "2026-12-13T07:42:11Z",
-        "stream": "gg nₗ¹ Closure",
-        "summary": "assemble_443.py v3 CERTIFIED-READY: 14/14 independent cases PASS, 145 immutable Git-blob pins across 26 manifests, 0 mutable cache reads, strict --mode certified (synthetic harness readiness scope; physical D0937 = D0939 pending).",
-        "models": "Gemini 4 Neon → GPT 6.3 Astra"
       },
       {
         "id": "certified-d0937-7of8-and-masters",
@@ -1078,9 +1084,9 @@
       },
       {
         "id": "gg-wp5-catani",
-        "kicker": "gg nₗ¹ 441 / 443 · Public upgrade af9c6947 (251 graphs across 8 releases, +0 count)",
-        "title": "ε⁻² u_lin 0.0255× & ε⁻¹ u_quad < 1× gate_B at BOTH scales",
-        "badge": "0.0255× gate_B · 2 scales",
+        "kicker": "gg nₗ¹ 441 / 443 · Public upgrades af9c6947 + 179b5d90 (+0 count)",
+        "title": "ε⁻¹ u_lin < 0.1× & ε⁻² u_lin 6.1e-5× gate_B at BOTH scales",
+        "badge": "ε⁻¹ 0.0926× · 2 scales",
         "badge_tone": "public",
         "drawing_id": "1068e6cf867611fa187b103aa0ec7909",
         "drawing_caption": "HEPKit: gg nₗ¹ D0140 (non-Abelian dressed-gluon box-bubble class: WP5 D0159 et al. & WP6 D0149–D0154)",
@@ -1088,6 +1094,22 @@
         "secondary_drawing_caption": "HEPKit: gg nₗ¹ D1032 (dressed-gluon pentagon across top line)",
         "family_link": "#family-gg-two_loop_born-1-light-dressed-gluon-with-top-line-nonabelian",
         "metrics": [
+          {
+            "label": "Latest public 179b5d90",
+            "value": "benchmarks/gg-wp5-final15-amflow-upgrade/: final 15 WP5 box hosts (45 graphs, release-with-label at both events with empirical review envelopes; strict 2e-15 fixed-input claim not advertised; GPT 6.3 Astra review)"
+          },
+          {
+            "label": "ε⁻¹ u_lin < 0.1× gate_B",
+            "value": "conservative linear ε⁻¹ u_lin_441 0.092580× (μ² = 1) & 0.092513× (μ = m_t) gate_B (was 1.061× / 1.442× at af9c6947); ε⁰ u_lin 1.6182× / 3.5255×"
+          },
+          {
+            "label": "ε⁻² after 179b5d90",
+            "value": "ε⁻² u_lin 6.092e-5× (6.094e-5× review envelope) at μ² = 1 & 1.183e-6× at μ = m_t; blind Catani ε⁻² residual 2.377e-4× / 2.814e-5× gate_B"
+          },
+          {
+            "label": "8hosts erratum",
+            "value": "gg-wp5-8hosts precision upgrade (24 archived graphs) superseded: unbudgeted 6912e854 binary64 numerator defect, do not average; physical ε⁻³ poles incl. D0159 retained. top6 (6 hosts) & next7 (7 hosts) queued for 224-bit re-export."
+          },
           {
             "label": "Latest public af9c6947",
             "value": "benchmarks/mcd5435b3bd-amflow-precision-upgrade/: 16 upgraded Mcd5435b3bd gg nₗ¹ graphs (amended 5-label set: 4 of 9 prior labels retired, label 3 rewritten with a 4.4e-25·M zero-threshold systematic covered by the 2e-15 floor; corrected 02011011 pull attribution), 50 certified E_sym masters (≤ 3.2e-29) and certified bank50-amflow/ (CERTIFIED-READY for gg nₗ⁰; 00201111 / 01011111 ε³ threshold caveat), +0 new graphs; Gemini 4 Neon → Claude Opus 5.5 (400-bit review & release)"
@@ -1097,8 +1119,8 @@
             "value": "ε⁻² u_lin_441 0.235934 → 0.025452× gate_B (μ² = 1) & 0.235344 → 0.025387× gate_B (μ = m_t), 9.3× tighter; ε⁻² u_quad 0.009948× / 0.009945×; blind Catani ε⁻² |resid| 0.000785× (−29.4%) / 0.000557× (−36.9%) gate_B (starting from 2f22027a)"
           },
           {
-            "label": "ε⁻¹ at BOTH scales",
-            "value": "ε⁻¹ u_quad 0.3358× (μ² = 1) & 0.4724× (μ = m_t) gate_B, < 1× at BOTH scales; conservative linear ε⁻¹ u_lin 1.061× / 1.442× gate_B still open"
+            "label": "ε⁻¹ at af9c6947",
+            "value": "ε⁻¹ u_quad 0.3358× (μ² = 1) & 0.4724× (μ = m_t) gate_B, < 1× at BOTH scales; conservative linear ε⁻¹ u_lin 1.061× / 1.442× gate_B then (closed at 179b5d90)"
           },
           {
             "label": "assemble_443 v3 CERTIFIED",
