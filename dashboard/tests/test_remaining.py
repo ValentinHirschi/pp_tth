@@ -825,13 +825,16 @@ class LiveRedSchema(unittest.TestCase):
             generate.build_livered(bad, self.drawings)
 
 
-class DashboardV64(unittest.TestCase):
-    """Dashboard v64: recount of bfee8d2e (+4 n_l^0 graphs in one release since aaf497a1, all not started -> complete:
-    2,928 / 4,482 = 65.3%, open 1,554; the Ma66432b2d7 bank8 graphs q q-bar D610 and D609 and gg D2686 and D2685), the q q-bar
-    leading N_c^2 figure 196 / 214 unchanged by stable-id join (D610 and D609 are not in the set), as_of stamps not ahead of the
-    commit, and every certified headline unchanged."""
+class DashboardV65(unittest.TestCase):
+    """Dashboard v65: science revision 8603879a adds the combined linear n_l^1 double virtual at the archived 500 GeV event (q q-bar and
+    gg separately, both scales) without graph moves, so 2,928 / 4,482 = 65.3% (open 1,554) and every inventory stamp stay at the
+    v64 count revision bfee8d2e; the v64 recount of bfee8d2e (Ma66432b2d7 bank8) is still checked; the q q-bar leading N_c^2 figure
+    196 / 214 is unchanged; the n_l^1 critical-path component is rescoped to the checked 500 GeV combination while the detailed
+    n_l^1 double-virtual cells stay open (they cover both events); every certified headline unchanged."""
 
-    REVISION = "bfee8d2e4cdb336afbb43ccd86118f0d82980b38"
+    REVISION = "8603879a5959237a2a2ed0b19e977650368f10c6"
+    COUNT_REVISION = "bfee8d2e4cdb336afbb43ccd86118f0d82980b38"
+    DV_PACKAGE = "benchmarks/nl1-archived500-double-virtual"
     V63 = "aaf497a15ed6b122324229153b9305d49d9714a9"
     RELEASES = [  # package, release commit, {integral family: (gg, q q-bar)}, negative controls
         ("benchmarks/bank8-ma664-4graphs", "bfee8d2e", {"Ma66432b2d7": (2, 2)}, 58),
@@ -860,10 +863,13 @@ class DashboardV64(unittest.TestCase):
         sources = {s.get("path"): s.get("revision") for s in catalogue["sources"]}
         for pkg, commit, *_ in self.RELEASES:
             self.assertTrue(sources[f"{pkg}/README.md"].startswith(commit))
+        for f in ("README.md", "results.json"):
+            self.assertEqual(sources[f"{self.DV_PACKAGE}/{f}"], self.REVISION)
         stamps = [self.families["as_of"], pipeline["as_of"]] + [
             json.loads((self.root / "remaining" / f"{c}.json").read_bytes())["as_of"] for c in ("gg-two_loop_born-0", "qqbar-two_loop_born-0")]
-        self.assertTrue(all(s["origin_main"] == self.REVISION for s in stamps))
-        self.assertEqual(len({s["utc"] for s in stamps} | {self.livered["updated_utc"]}), 1)
+        self.assertTrue(all(s["origin_main"] == self.COUNT_REVISION for s in stamps))
+        self.assertEqual(len({s["utc"] for s in stamps}), 1)
+        self.assertGreater(self.livered["updated_utc"], stamps[0]["utc"])
         science = subprocess.run(["git", "-C", str(self.root), "log", "-1", "--format=%cI", self.REVISION], capture_output=True, text=True)
         if science.returncode == 0:
             self.assertGreaterEqual(self.livered["updated_utc"], science.stdout.strip().replace("+00:00", "Z"))
@@ -885,7 +891,7 @@ class DashboardV64(unittest.TestCase):
         self.assertEqual(self.families["totals"]["graphs"]["open_now"], 1554)
         g = self.pillars["public-graphs"]
         self.assertEqual((g["metric"], g["percent_text"], g["progress_pct"]), ("2,928 / 4,482", "65.3%", 65.3))
-        self.assertEqual(g["external_links"][0]["url"], self.COMMIT + self.REVISION)
+        self.assertEqual(g["external_links"][0]["url"], self.COMMIT + self.COUNT_REVISION)
         for value in ("1,949 → 1,951", "445 → 447", "530 / 530 (100.0%) COMPLETE"):
             self.assertIn(value, g["delta"])
         for value in ("58 / 58", "196 / 214 = 91.6%", "8 → 12 / 36", "D610 (FamHeavy) and D609 (FamId)", "D2686 (FamHeavy) and D2685 (FamId)",
@@ -896,7 +902,7 @@ class DashboardV64(unittest.TestCase):
         self.assertTrue(g["details"][2].startswith("+14 at 7001575f … aaf497a1"))
         history = [json.loads(line) for line in (self.root / "remaining" / "history.jsonl").read_text().splitlines()]
         self.assertEqual([(h["origin_main"], h["cell"], h["complete"], h["not_started"]) for h in history[-2:]],
-                         [(self.REVISION, "gg-two_loop_born-0", 1951, 1361), (self.REVISION, "qqbar-two_loop_born-0", 447, 192)])
+                         [(self.COUNT_REVISION, "gg-two_loop_born-0", 1951, 1361), (self.COUNT_REVISION, "qqbar-two_loop_born-0", 447, 192)])
         self.assertEqual(history[-3]["origin_main"], self.V63)
         self.assertEqual(sum(r[3] for r in self.RELEASES), 58)
 
@@ -947,7 +953,8 @@ class DashboardV64(unittest.TestCase):
         self.assertEqual([i["id"] for i in items if i["status"] == "active"],
                          ["active-m0d83a1568c-remaining-38", "active-m8fe7e9b8b1-remaining-54-and-block-223"])
         linked = {link["label"] for i in items if i["status"] == "public" for link in i.get("links", [])}
-        self.assertEqual({c for _, c, *_ in self.RELEASES} - linked, set())
+        self.assertEqual(({c for _, c, *_ in self.RELEASES} | {"8603879a"}) - linked, set())
+        self.assertNotIn("public-40f9c45c-symanzik-wave5-zero-overlap-36", self.items)
         d = self.items["public-bfee8d2e-bank8-ma664-4"]
         self.assertIn("58 / 58 negative", d["summary"])
         self.assertIn("2,924 → 2,928 / 4,482 = 65.3%", d["summary"])
@@ -981,13 +988,39 @@ class DashboardV64(unittest.TestCase):
         self.assertIn("47.025 s p50 / 60.406 s mean", self.items["certified-livered-track1pd"]["summary"])
         nl1 = next(c for c in self.data["livered"]["critical_path"]["components"] if c["id"] == "double-virtual-nl1")
         self.assertEqual((nl1["complete"], nl1["graphs"], nl1["open"]), (530, 530, 0))
-        # the complete component is the 530 graphs and the two hard remainders (500 GeV), not the combined linear double virtual
-        self.assertEqual(nl1["title"], "nₗ¹ Born–two-loop graphs and hard remainders")
-        self.assertIn("NOT the combined linear nₗ¹ double virtual, which stays OPEN", nl1["scope"])
-        self.assertIn("500 GeV event only", nl1["scope"])
-        self.assertIn("is not released and stays open", nl1["note"])
+        # v65: the complete component is the archived 500 GeV event only (graphs, hard remainders, checked combination)
+        self.assertEqual(nl1["title"], "nₗ¹ double virtual at the archived 500 GeV event")
+        self.assertIn("COMPLETE at the archived 500 GeV event only", nl1["scope"])
+        self.assertIn("The 1 TeV event and every other phase-space point are NOT released", nl1["scope"])
+        self.assertIn("stay open because they cover both events", nl1["note"])
         status = {m["id"]: m["status"] for m in self.data["milestones"]}
         self.assertEqual((status["gg-double_virtual-1"], status["qqbar-double_virtual-1"]), ("open", "open"))
+
+    def test_nl1_double_virtual_500gev_combination(self):
+        comps = {c["id"]: c for c in self.livered["critical_path"]["components"]}
+        nl1 = comps["double-virtual-nl1"]
+        self.assertEqual((nl1["state"], nl1["eta"], nl1["cells"]), ("complete", "Done", ["qqbar-two_loop_born-1", "gg-two_loop_born-1"]))
+        for value in ("8603879a", "52 / 52 entries", "q q̄ and gg separately", "μ² = 1 GeV² and μ = mₜ"):
+            self.assertIn(value, nl1["scope"])
+        for value in ("budget A 0.4816 / 0.4299× gate_B", "budget B 109.20× gate_B", "not a 1-sigma", "pole-target miss",
+                      "linear-model exceedance", "unit Higgs–top vertex (y_t/√2 = 1)"):
+            self.assertIn(value, nl1["note"])
+        row = self.items["public-8603879a-nl1-archived500-double-virtual"]
+        for value in ("archived 500 GeV event only", "52 / 52 entries", "2,928 / 4,482 unchanged", "the 1 TeV event stays open"):
+            self.assertIn(value, row["summary"])
+        self.assertTrue(row["models"].startswith("Claude Opus 5.5") and "Gemini 4 Neon" in row["models"])
+        ms = {m["id"]: m for m in self.data["milestones"]}
+        for cell, ch in (("gg-double_virtual-1", "gg"), ("qqbar-double_virtual-1", "qqbar")):
+            m = ms[cell]
+            self.assertEqual(m["status"], "open")
+            self.assertIn("public at the archived 500 GeV event only (8603879a", m["summary"])
+            self.assertIn("not released at the 1 TeV event", m["summary"])
+            vals = [x["value"] for x in m["measurements"] if x["label"].startswith("500 GeV · combined nₗ¹ minimal hard")]
+            self.assertEqual(len(vals), 2)
+            res = json.loads((HERE.parents[1] / self.DV_PACKAGE / "results.json").read_bytes()) \
+                if (HERE.parents[1] / self.DV_PACKAGE / "results.json").is_file() else None
+            if res is not None:
+                self.assertEqual(vals, [res["headline"][f"{ch}/mu2=1GeV2"]["hard_BN_nl1"], res["headline"][f"{ch}/mu=mt"]["hard_BN_nl1"]])
 
     def test_vocabulary(self):
         text = json.dumps([self.livered, self.families["pipeline"]["strategy"], self.data["livered"]["critical_path"]], ensure_ascii=False)
@@ -1016,7 +1049,7 @@ class CriticalPathV50(unittest.TestCase):
         self.assertEqual((sum(cells), sum(c["total"]["count"] for c in self.data["remaining"]["cells"])), (2928, 4482))
         pillar = next(p for p in self.data["livered"]["programme_progress"]["pillars"] if p["id"] == "public-graphs")
         self.assertEqual((pillar["metric"], pillar["percent_text"]), ("2,928 / 4,482", "65.3%"))
-        self.assertEqual(self.data["snapshot"]["revision"], DashboardV64.REVISION)
+        self.assertEqual(self.data["snapshot"]["revision"], DashboardV65.REVISION)
 
     def test_six_components(self):
         comps = {c["id"]: c for c in self.cp["components"]}

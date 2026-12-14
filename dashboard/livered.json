@@ -1,6 +1,6 @@
 {
   "schema": "pp-tth-livered-v1",
-  "updated_utc": "2026-12-14T21:44:00Z",
+  "updated_utc": "2026-12-14T22:39:06Z",
   "basis": "not yet public",
   "title": "LiveRed + RustFlow: per-point reduction & master transport",
   "subtitle": "Live numerical replay of compiled ordered IBP rules coupled to single-vector master transport, contrasted against upfront 5D functional reconstruction (PreRed). All LiveRed metrics below are internal R&D milestones; they set no pipeline state and move no public graph count.",
@@ -140,7 +140,7 @@
       {
         "id": "active-m0d83a1568c-remaining-38",
         "status": "active",
-        "utc": "2026-12-14T21:44:00Z",
+        "utc": "2026-12-14T22:39:06Z",
         "stream": "nₗ⁰ M0d83a1568c · 6- and 7-line blocks",
         "summary": "Internal R&D, verified, not counted in public totals: 126 / 164 graphs of M0d83a1568c are public (all 99 of its ≤ 5-line-master lots, Block 249 closed at 5 / 5, and its FamId census on ≤ 6-line master blocks closed at 13 / 13 with D1479 and D0811), 38 open (gg 26, q q̄ 12); exact A(η, ε) is closed for every graph of the family at 0.00 CHF.",
         "models": "Claude Opus 5.5 → GPT 6.3 Astra and Gemini 4 Neon (independent reviews)"
@@ -148,10 +148,24 @@
       {
         "id": "active-m8fe7e9b8b1-remaining-54-and-block-223",
         "status": "active",
-        "utc": "2026-12-14T21:44:00Z",
+        "utc": "2026-12-14T22:39:06Z",
         "stream": "nₗ⁰ M8fe7e9b8b1 · seven-line block 223",
         "summary": "Internal R&D, verified, not counted in public totals: 88 / 140 graphs of M8fe7e9b8b1 are public (66 / 66 Lot A, 15 / 15 FamId 5-line, 5 crossed FamHeavy 5-line, 2 FamHeavy bank-5), 52 open (gg 32, q q̄ 20); exact A(η, ε) is closed for 132 / 140 graphs, 100% of those on ≤ 6-line blocks. Seven-line block 223: 14 construction checkpoints independently verified (Gemini 4 Neon, GO: 0 mismatches, 0 CRT contradictions, 238 / 238 exact on a fresh 62-bit prime); 16 checkpoints now, 32.4% of its 182,359 coefficients stabilized, 0 contradictions, ~12.9 core-h projected to finish locally at 0.00 CHF.",
         "models": "Claude Opus 5.5 → Gemini 4 Neon (independent fresh-prime review)"
+      },
+      {
+        "id": "public-8603879a-nl1-archived500-double-virtual",
+        "status": "public",
+        "utc": "2026-12-14T22:38:50Z",
+        "stream": "nₗ¹ double virtual · 500 GeV",
+        "summary": "Combined linear nₗ¹ double virtual at the archived 500 GeV event only: two-loop Born interference plus one-loop square, q q̄ and gg separately, μ² = 1 GeV² and μ = mₜ, per light flavour, unit Higgs–top vertex. Minimal Becher–Neubert hard coefficient −5.954754611400e−4 / +3.451052194077e−6 (q q̄) and −9.931358324488e−5 / −9.542749673788e−6 GeV⁻² (gg), plus bare and UV-renormalized Laurent sums ε⁻⁴…ε⁰. 52 / 52 entries agree with an independent holdout to ≤ 2.34e−17 GeV⁻²; 41 / 41 checks, 27 / 27 negative tests. gg budget A beside the legacy budget B. No new graphs: 2,928 / 4,482 unchanged; the 1 TeV event stays open.",
+        "models": "Claude Opus 5.5 (assembly from public outputs, release) → Gemini 4 Neon (independent holdout reconstruction, frozen before comparison, PASS-WITH-FINDINGS; 3 findings resolved in the release)",
+        "links": [
+          {
+            "label": "8603879a",
+            "url": "https://github.com/ValentinHirschi/pp_tth/commit/8603879a5959237a2a2ed0b19e977650368f10c6"
+          }
+        ]
       },
       {
         "id": "public-bfee8d2e-bank8-ma664-4",
@@ -268,20 +282,6 @@
           {
             "label": "d8bb35ae",
             "url": "https://github.com/ValentinHirschi/pp_tth/commit/d8bb35ae18d5d63f1bed2f5ff765477c35e9e9df"
-          }
-        ]
-      },
-      {
-        "id": "public-40f9c45c-symanzik-wave5-zero-overlap-36",
-        "status": "public",
-        "utc": "2026-12-14T15:35:44Z",
-        "stream": "nₗ⁰ Symanzik wave 5 · 36 zero-overlap",
-        "summary": "+36 graphs (gg 26, q q̄ 10) with zero repository overlap at every order (orientation-mirror pairs disclosed): Mdb2f06aa16 10, M9ffb3040ab 10, M4d183e662a 8, M1419379e1b 4 and M88403c7bc0 4 (its first public graphs); 2,842 → 2,878 / 4,482. No leading-colour graph; master banks not shipped; verifier 59 / 59 negative controls detected.",
-        "models": "HEPKit-only producers → independent cross-model certification (credits per package README)",
-        "links": [
-          {
-            "label": "40f9c45c",
-            "url": "https://github.com/ValentinHirschi/pp_tth/commit/40f9c45c399b83ad8d125a2cbc1a164881cde405"
           }
         ]
       },
@@ -1305,8 +1305,8 @@
       },
       {
         "id": "double-virtual-nl1",
-        "title": "nₗ¹ Born–two-loop graphs and hard remainders",
-        "scope": "COMPLETE for the graphs and the two hard two-loop remainders only: all 530 / 530 nₗ¹ Born–two-loop graphs public (gg 443 / 443 at bdcc0db0, q q̄ 87 / 87); hard two-loop remainders H⁽²,nₗ¹⁾ (q q̄ 8d06f8e5) and H⁽²,gg,nₗ¹⁾ (gg ebfed050) public at the archived 500 GeV event only (< 0.50× gate_B at every order and both scales). NOT the combined linear nₗ¹ double virtual, which stays OPEN",
+        "title": "nₗ¹ double virtual at the archived 500 GeV event",
+        "scope": "COMPLETE at the archived 500 GeV event only: all 530 / 530 nₗ¹ Born–two-loop graphs public (gg 443 / 443 at bdcc0db0, q q̄ 87 / 87); hard two-loop remainders H⁽²,nₗ¹⁾ (q q̄ 8d06f8e5) and H⁽²,gg,nₗ¹⁾ (gg ebfed050); and the combined linear nₗ¹ double virtual (Born–two-loop plus one-loop square, 8603879a: q q̄ and gg separately, μ² = 1 GeV² and μ = mₜ, 52 / 52 entries checked against an independent holdout). The 1 TeV event and every other phase-space point are NOT released",
         "cells": [
           "qqbar-two_loop_born-1",
           "gg-two_loop_born-1"
@@ -1314,7 +1314,7 @@
         "state": "complete",
         "eta": "Done",
         "cost": "—",
-        "note": "Graphs and remainders closed by bdcc0db0 (D0937 = D0939, three-model certification) and ebfed050 (16 / 16 poles, RGE PASS, H⁽²,gg,nₗ¹⁾). The combined linear nₗ¹ double-virtual coefficient (Born–two-loop plus one-loop square, at both events) is not released and stays open, as in the detailed status cells gg double virtual nₗ¹ and q q̄ double virtual nₗ¹."
+        "note": "Combination 8603879a (release with label): minimal Becher–Neubert hard coefficient plus bare and UV-renormalized Laurent sums ε⁻⁴…ε⁰ with the un-subtracted one-loop square, per light flavour with nₕ = 1, g_s = 1 and a unit Higgs–top vertex (y_t/√2 = 1). gg uncertainty: budget A 0.4816 / 0.4299× gate_B shown beside the legacy budget B 109.20× gate_B; q q̄ σ_lin is a linear envelope, not a 1-sigma; the inherited q q̄ ε⁻¹ pole-target miss and the gg ε⁻¹ linear-model exceedance are disclosed. Graphs and remainders closed by bdcc0db0 and ebfed050. The detailed status cells gg double virtual nₗ¹ and q q̄ double virtual nₗ¹ stay open because they cover both events."
       },
       {
         "id": "double-virtual-qqbar-nl0",

@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "revision": "bfee8d2e4cdb336afbb43ccd86118f0d82980b38",
+  "revision": "8603879a5959237a2a2ed0b19e977650368f10c6",
   "scope": "Finite NNLO double-virtual QCD contribution to gg and qq̄ → tt̄H, resolved by nₗ with one massive top. The physical five-flavour result weights the constant, linear and quadratic coefficients by 1, 5 and 25. Coverage refers to the stated events and schemes.",
   "sources": [
     {
@@ -6713,6 +6713,18 @@
       "title": "Ma66432b2d7 bank8: q qbar D610 and D609, gg D2686 and D2685 (FamHeavy and FamId, zero overlap) · README",
       "path": "benchmarks/bank8-ma664-4graphs/README.md",
       "revision": "bfee8d2e4cdb336afbb43ccd86118f0d82980b38"
+    },
+    {
+      "id": "nl1-archived500-dv-readme",
+      "title": "Combined nₗ¹ double virtual at the archived 500 GeV event (q q̄ and gg separately, both scales; release with label; 0 new graphs) · README: hard coefficient, Laurent sums with the one-loop square, gg budgets A and B, independent holdout",
+      "path": "benchmarks/nl1-archived500-double-virtual/README.md",
+      "revision": "8603879a5959237a2a2ed0b19e977650368f10c6"
+    },
+    {
+      "id": "nl1-archived500-dv-results",
+      "title": "Combined nₗ¹ double virtual at the archived 500 GeV event · machine-readable results",
+      "path": "benchmarks/nl1-archived500-double-virtual/results.json",
+      "revision": "8603879a5959237a2a2ed0b19e977650368f10c6"
     }
   ],
   "milestones": [
@@ -7724,7 +7736,7 @@
       "flavour": "n_l^1",
       "observable": "double_virtual",
       "status": "open",
-      "summary": "The nₗnₕ subcoefficient is complete through finite order in 't Hooft-Veltman and CDR at both events, with its Born interference and one-loop cross tabulated separately. All 443 single-light Born–two-loop graphs are public and their finite hard remainder H^(2,gg,nₗ¹) is public at the archived 500 GeV event only; no combined double-virtual linear coefficient (Born–two-loop plus one-loop square, at both events) is released yet, so the full linear coefficient stays open.",
+      "summary": "The nₗnₕ subcoefficient is complete through finite order in 't Hooft-Veltman and CDR at both events, with its Born interference and one-loop cross tabulated separately. All 443 single-light Born–two-loop graphs are public and their finite hard remainder H^(2,gg,nₗ¹) is public at the archived 500 GeV event only; the combined linear coefficient (Born–two-loop plus one-loop square) is public at the archived 500 GeV event only (8603879a: minimal Becher–Neubert hard coefficient and bare and UV-renormalized Laurent sums ε⁻⁴…ε⁰ at μ² = 1 GeV² and μ = mₜ, per light flavour with a unit Higgs–top vertex, checked against an independent holdout). It is not released at the 1 TeV event, so the full linear coefficient stays open.",
       "scope": "One massive top. For nₗ = 5 and nₕ = 1 the mixed term has weight 5 inside the homogeneous quadratic flavour sum. The full fixed-flavour one-loop square already contains its light–heavy cross. The separately tabulated HV gg light–heavy one-loop cross reaches ε¹ in bare, five-flavour UV and minimal-hard schemes at both events. Release 40f257e adds the same isolated cross at ε¹ in CDR, bare = minimal hard and five-flavour UV, at both events and both scales; at that release its primary-scale radii were conditional on the then-unmeasured HV ε² numerator holdout. Release c0dc098 measured that holdout (coherent c V₂ shift 5.7 × 10⁻⁶ and 1.6 × 10⁻⁹ of the HV UV radius) and keeps the released radii. The complete mixed double virtual remains known through ε⁰. The full CDR one-loop square |M₁|² at ε¹ is not part of the CDR cross release.",
       "measurements": [
         {
@@ -7756,6 +7768,28 @@
             "0",
             0
           ]
+        },
+        {
+          "label": "500 GeV · combined nₗ¹ minimal hard, μ² = 1 GeV²",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "nl1-archived500-dv-results",
+            "headline",
+            "gg/mu2=1GeV2",
+            "hard_BN_nl1"
+          ]
+        },
+        {
+          "label": "500 GeV · combined nₗ¹ minimal hard, μ = mₜ",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "nl1-archived500-dv-results",
+            "headline",
+            "gg/mu=mt",
+            "hard_BN_nl1"
+          ]
         }
       ],
       "source_ids": [
@@ -7773,7 +7807,9 @@
         "cdrx-product",
         "v2h-readme",
         "v2h-product",
-        "gg-nl1-443-finite-remainder-readme"
+        "gg-nl1-443-finite-remainder-readme",
+        "nl1-archived500-dv-readme",
+        "nl1-archived500-dv-results"
       ]
     },
     {
@@ -8466,7 +8502,7 @@
       "flavour": "n_l^1",
       "observable": "double_virtual",
       "status": "open",
-      "summary": "The nₗnₕ subcoefficient is complete through finite order in HV and CDR at both events, with its Born interference and one-loop cross tabulated separately. All 87 single-light Born–two-loop graphs are public and their finite hard remainder H^(2,nₗ¹) is public at the archived 500 GeV event only; no combined double-virtual linear coefficient (Born–two-loop plus one-loop square, at both events) is released yet, so the full linear coefficient stays open.",
+      "summary": "The nₗnₕ subcoefficient is complete through finite order in 't Hooft-Veltman and CDR at both events, with its Born interference and one-loop cross tabulated separately. All 87 single-light Born–two-loop graphs are public and their finite hard remainder H^(2,nₗ¹) is public at the archived 500 GeV event only; the combined linear coefficient (Born–two-loop plus one-loop square) is public at the archived 500 GeV event only (8603879a: minimal Becher–Neubert hard coefficient and bare and UV-renormalized Laurent sums ε⁻⁴…ε⁰ at μ² = 1 GeV² and μ = mₜ, per light flavour with a unit Higgs–top vertex, checked against an independent holdout). It is not released at the 1 TeV event, so the full linear coefficient stays open.",
       "scope": "One massive top. For nₗ = 5 and nₕ = 1 the mixed term has weight 5 inside the homogeneous quadratic flavour sum. The full fixed-flavour one-loop square already contains its light–heavy cross.",
       "measurements": [
         {
@@ -8498,6 +8534,28 @@
             "0",
             0
           ]
+        },
+        {
+          "label": "500 GeV · combined nₗ¹ minimal hard, μ² = 1 GeV²",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "nl1-archived500-dv-results",
+            "headline",
+            "qqbar/mu2=1GeV2",
+            "hard_BN_nl1"
+          ]
+        },
+        {
+          "label": "500 GeV · combined nₗ¹ minimal hard, μ = mₜ",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "ref": [
+            "nl1-archived500-dv-results",
+            "headline",
+            "qqbar/mu=mt",
+            "hard_BN_nl1"
+          ]
         }
       ],
       "source_ids": [
@@ -8508,7 +8566,9 @@
         "lh-hv",
         "lh-cdr",
         "lh-monomials",
-        "qqbar-nl1-87-finite-remainder-readme"
+        "qqbar-nl1-87-finite-remainder-readme",
+        "nl1-archived500-dv-readme",
+        "nl1-archived500-dv-results"
       ]
     },
     {
