@@ -1,0 +1,1881 @@
+{
+ "schema": "m0d83a1568c-batchC2-6line-2graphs/results/v1",
+ "package": "benchmarks/m0d83a1568c-batchC2-6line-2graphs",
+ "producer_model": "Claude Opus 5.5",
+ "independent_reviewer_model": "GPT 6.3 Astra",
+ "release_steward_model": "Claude Opus 5.5",
+ "verdict": "PASS-WITH-FINDINGS",
+ "dispositions": {
+  "release-with-label": 2,
+  "release": 0,
+  "withhold": 0
+ },
+ "review_failed_or_unmet_first": [
+  "No unmet science gate. Eight imaginary components differ by over half a printed ULP between 100 and 160 digits. Seven exceed half a ULP comparing serialized values with 160 digits. All fit u_abs.",
+  "Master 102 is uniquely determined within the physical region expansion. Its first free hard and soft solves are square 7 by 7 at gauge orders 7 and 4. The broader recursion is constrained. Full rank follows from the exact indicial determinant. Direct tensor and soft symmetry checks agree within 4e-189 scaled. No mixed region survives the scaleless massless subintegral.",
+  "Unused +4 diagnostics for 104 and 105 exceed the extrapolated allowance in both fits. These masters enter D386 only through +2. The stand-alone closure also has two unused +15 excesses against the batch C1 master bank (benchmarks/m0d83a1568c-batchC1-6line-2graphs). No tail certification.",
+  "Single exporter implementation. Shared family and seed generation, pole planning and scalar Frobenius routines. Independent sparse elimination, Taylor kernel, numerator boundary calculation and contraction.",
+  "The producer changed the sensitivity rule after its original boundary perturbation threshold failed. Independent controls below test the equations directly."
+ ],
+ "review_text_adaptations": [
+  {
+   "item": 3,
+   "review_wording": "against the internal alias of the batch C1 master bank",
+   "public_text": "against the batch C1 master bank (benchmarks/m0d83a1568c-batchC1-6line-2graphs)."
+  }
+ ],
+ "scope": "2 bare single-graph two-loop n_l^0 Born interferences of family M0d83a1568c (chart FamId, batch C2: a 7-line top on 6-line master blocks 183/231 and the 6-line top 249), archived 500 GeV event; D1314 closes 22 of 22 batch B FamId graphs and D386 is the first block-249 graph",
+ "family": "M0d83a1568c",
+ "cells": {
+  "gg-two_loop_born-0": 1,
+  "qqbar-two_loop_born-0": 1
+ },
+ "family_census": {
+  "dashboard_n_l0_graphs_of_family": 164,
+  "per_cell": {
+   "gg-two_loop_born-0": {
+    "graphs": 126,
+    "public_after": 64,
+    "open_after": 62
+   },
+   "qqbar-two_loop_born-0": {
+    "graphs": 38,
+    "public_after": 17,
+    "open_after": 21
+   }
+  },
+  "public_before_this_package": 79,
+  "this_package": 2,
+  "public_after": 81,
+  "open_after": 83
+ },
+ "key": "(stable_id, cell); display names are per cell",
+ "point": "archived 500 GeV event, m_t = binary64(173.3) GeV",
+ "m_t_GeV_exact": "3048725841497293/17592186044416",
+ "quantity": "signed Re and Im of 2 sum_{spins,colours} B^* M_G in GeV^-2, unaveraged, bare, 't Hooft-Veltman (D_s = D = 4 - 2 eps), Feynman gauge, g_s = y_t = 1; gg: physical polarisation sums as in the exporter (calibrated against the public opposite-beam-reference values)",
+ "normalisation": "X = K (Im S, -Re S), K = 2/((16 pi^2)^2 m_t^2), S = sum_r R_r M_r in exp|mu=mt master units (e^{eps gamma_E} d^Dk/(i pi^{D/2}) per loop, m_t = 1)",
+ "conventions": {
+  "raw|mu=mt": "S e^{-2 gamma_E eps}",
+  "exp|mu=mt": "S",
+  "raw|mu2=1": "S e^{(2L - 2 gamma_E) eps}",
+  "exp|mu2=1": "S e^{2 L eps}",
+  "L": "ln(1/m_t^2)"
+ },
+ "chart_names": {
+  "raw": "plain loop measure d^Dk/(i pi^{D/2}) per loop",
+  "exp": "exponential measure e^{eps gamma_E} d^Dk/(i pi^{D/2}) per loop",
+  "mu=mt": "scale mu = m_t",
+  "mu2=1": "scale mu^2 = 1 GeV^2"
+ },
+ "producer_chart_labels": {
+  "raw|mu=mt": "raw|mu=mt",
+  "exp|mu=mt": "exp|mu=mt",
+  "raw|mu2=1": "raw|mu2=1",
+  "exp|mu2=1": "exp|mu2=1",
+  "note": "the producer results file already uses the public chart keys; the numbers are copied verbatim. The producer field needed_5line_blocks is published as needed_master_blocks because it includes the 6-line blocks 183, 231 and 249."
+ },
+ "orders": "science orders eps^-4..eps^0 in values; eps^-8..eps^-5 in vanishing_orders_m8_to_m5 as |value| and u_abs (the producer serializes only these at the high poles; all vanish within u_abs); eps^1 in eps1_beyond_science_orders (supplementary, informational)",
+ "units": "GeV^-2",
+ "uncertainty": "u_abs_35d = ceil35(10 x aliasing bound + |route A - route B| + propagated master |A - B| + master serialization + half-ULP of the 46-digit Re and Im + |Decimal - mpmath| + 1e-95 rel); on numerical zeros (re^2 + im^2 <= u^2) u_abs_35d^2 >= re^2 + im^2 exactly; printed u_abs satisfies Decimal(printed) >= Decimal.from_float(float(printed)) >= Decimal(u_abs_35d); excludes upstream binary64 kinematic rounding",
+ "standing_labels": [
+  "No certification of unused high-order master tails.",
+  "Archived 500 GeV point only. Gauge-dependent individual graph in Feynman gauge. No amplitude completion claim.",
+  "Bare signed complex unaveraged Born interference in GeV^-2 with unit couplings and factor two included. Fixed t Hooft-Veltman scheme. Raw and exponential measures at top mass and one GeV.",
+  "Empirical allowances include tenfold alias estimates and exclude upstream binary64 kinematic rounding. Numerical zeros are consistent with zero within allowance.",
+  "Single numerator implementation. No independent second exporter.",
+  "Science orders -4 through 0. Order +1 is supplementary. Digits beyond the allowance are informational."
+ ],
+ "label_rule": "Every graph inherits all 6 standing labels plus its per-graph additional_labels. Both graphs are cleared for release-with-label (GPT 6.3 Astra, PASS-WITH-FINDINGS, 2 of 2) using verbatim producer values from the pinned producer results file results_batchC2_6line.json.",
+ "additional_labels_by_graph": {
+  "D1314": [
+   "Seven-line graph using six-line sectors 183 and 231. Completes Batch B at 22 of 22.",
+   "2 imaginary 100 versus 160 digit differences above half a printed ULP, maximum 5.6494 ULP. 2 serialized differences above half a ULP."
+  ],
+  "D386": [
+   "Six-line top 249. Master 102 enters the differential system only. The graph has no direct 102 coefficient. Its finite term is insensitive to a chart swap within allowance, so the chart control uses +1.",
+   "6 imaginary 100 versus 160 digit differences above half a printed ULP, maximum 14.9216 ULP. 5 serialized differences above half a ULP."
+  ]
+ },
+ "concurrent_release_scope_note": "Scope note: with benchmarks/m0d83a1568c-batchB-5line-9graphs (9), benchmarks/m0d83a1568c-batchB2-5line-10graphs (10) and benchmarks/m0d83a1568c-batchC1-6line-2graphs (2), D1314 closes all 22 FamId graphs of M0d83a1568c batch B (22 of 22 = 100.0%). D386 is the first published graph with the 6-line top 249; the other 4 FamId graphs needing block 249, the 3 needing block 219, the 2 needing block 250, the 3 FamId graphs with the 7-line top mask 251 and the crossed-chart graphs remain open; after this package 81 of the 164 n_l^0 graphs of M0d83a1568c on the dashboard are public and 83 remain open.",
+ "findings": {
+  "a_graph_tops_and_master_blocks": {
+   "statement": "D1314 (gg) has a 7-line top (mask 247) whose largest required master blocks have 6 lines (183/231, the blocks first published with D557); it is the last open FamId graph of M0d83a1568c batch B. D386 (qqbar) has the 6-line top 249 and needs the master blocks 121, 185, 217, 248 and 249; it is the first graph with block 249 published. The merged master bank adds 17 masters to the bank of the earlier batch C1 release: 26 and 51 (sector 57), 36 (169), 94 and 95 (121), 96-102 (185), 103 (233) and 104-107 (the four 6-line masters of 249). Only the master orders used by these two graphs are certified; the blocks 219 and 250 and the 7-line top 251 needed by other open FamId graphs are not part of this package.",
+   "per_graph": {
+    "D1314": {
+     "top_lines": 7,
+     "top_mask": 247,
+     "largest_master_block_lines": 6,
+     "needed_master_blocks": [
+      151,
+      167,
+      179,
+      181,
+      182,
+      183,
+      199,
+      227,
+      229,
+      230,
+      231
+     ]
+    },
+    "D386": {
+     "top_lines": 6,
+     "top_mask": 249,
+     "largest_master_block_lines": 6,
+     "needed_master_blocks": [
+      121,
+      185,
+      217,
+      248,
+      249
+     ]
+    }
+   },
+   "new_master_indices_by_sector": {
+    "57": [
+     26,
+     51
+    ],
+    "121": [
+     94,
+     95
+    ],
+    "169": [
+     36
+    ],
+    "185": [
+     96,
+     97,
+     98,
+     99,
+     100,
+     101,
+     102
+    ],
+    "233": [
+     103
+    ],
+    "249": [
+     104,
+     105,
+     106,
+     107
+    ]
+   },
+   "first_block_249_graph": "D386",
+   "batchB_famid_closing_graph": "D1314",
+   "review_labels": {
+    "D1314": "Seven-line graph using six-line sectors 183 and 231. Completes Batch B at 22 of 22.",
+    "D386": "Six-line top 249. Master 102 enters the differential system only. The graph has no direct 102 coefficient. Its finite term is insensitive to a chart swap within allowance, so the chart control uses +1."
+   }
+  },
+  "b_print_digits_vs_160_digit_recomputation": {
+   "statement": "Eight imaginary components (2 of D1314, 6 of D386) differ by more than half a printed ULP between the producer's 100-digit contraction and the reviewer's 160-digit recomputation: D1314 at eps^-3 in exp|mu=mt and raw|mu=mt by 5.649 ULP each; D386 by 0.628 to 14.922 ULP (maximum exp|mu=mt eps^-1). Seven serialized 46-digit components differ from the 160-digit values by more than half a ULP: D1314 6.124 and 5.236 ULP (at most 1.233e-53 of u_abs), D386 0.546 to 15.250 ULP (at most 2.538e-51 of u_abs). Every difference is a tiny fraction of u_abs: 0 component, modulus, zero-floor, high-pole or transport shortfalls. The two D1314 components are imaginary parts of about 2e-59 next to a real part of about -1.95e-7 (eps^-3); every D386 entry concerned (eps^-3..eps^-1) is a numerical zero, consistent with zero within u_abs.",
+   "rows_100_vs_160_digits": [
+    {
+     "graph": "D1314",
+     "chart": "exp|mu=mt",
+     "order": -3,
+     "component": "im",
+     "ulp": 5.649,
+     "fraction_of_u_abs": 1.1367e-53,
+     "printed": "-2.503247240207466798557137121973048209605788197e-59",
+     "value_100_digits": "-2.503247240207466798557137121973048209605788197474938595381766135997114425233797303762595071361453111E-59",
+     "value_160_digits": "-2.5032472402074667985571371219730482096057882031243377591959156655e-59"
+    },
+    {
+     "graph": "D1314",
+     "chart": "raw|mu=mt",
+     "order": -3,
+     "component": "im",
+     "ulp": 5.649,
+     "fraction_of_u_abs": 8.9673e-54,
+     "printed": "-1.806424562174090478276040747811920927993088704e-59",
+     "value_100_digits": "-1.806424562174090478276040747811920927993088703586750599536175826136163050539719896666418627235668188E-59",
+     "value_160_digits": "-1.8064245621740904782760407478119209279930887092361497633503253556e-59"
+    },
+    {
+     "graph": "D386",
+     "chart": "exp|mu=mt",
+     "order": -3,
+     "component": "im",
+     "ulp": 0.628,
+     "fraction_of_u_abs": 1.7453e-51,
+     "printed": "1.603657447757902433715477465277051671085526823e-58",
+     "value_100_digits": "1.603657447757902433715477465277051671085526822670210844538164283089209371178874015821616311228119972E-58",
+     "value_160_digits": "1.6036574477579024337154774652770516710855268232985189634675625165e-58"
+    },
+    {
+     "graph": "D386",
+     "chart": "exp|mu=mt",
+     "order": -2,
+     "component": "im",
+     "ulp": 1.532,
+     "fraction_of_u_abs": 1.0353e-51,
+     "printed": "-2.864092822059951522912985602891990706692711808e-58",
+     "value_100_digits": "-2.864092822059951522912985602891990706692711808282115569117779109440133133626337797999982369579299226E-58",
+     "value_160_digits": "-2.8640928220599515229129856028919907066927118067498430476604752146e-58"
+    },
+    {
+     "graph": "D386",
+     "chart": "exp|mu=mt",
+     "order": -1,
+     "component": "im",
+     "ulp": 14.922,
+     "fraction_of_u_abs": 2.4828e-51,
+     "printed": "8.546104948364270031896045595922908606121897491e-58",
+     "value_100_digits": "8.546104948364270031896045595922908606121897490671303693353832756491626287193663190811119933050444348E-58",
+     "value_160_digits": "8.546104948364270031896045595922908606121897475749700290743267437e-58"
+    },
+    {
+     "graph": "D386",
+     "chart": "raw|mu=mt",
+     "order": -3,
+     "component": "im",
+     "ulp": 0.628,
+     "fraction_of_u_abs": 1.3512e-51,
+     "printed": "2.877254035790555342359508679222960918475188690e-58",
+     "value_100_digits": "2.877254035790555342359508679222960918475188689679785887744616798296826267599971593108049061432725573E-58",
+     "value_160_digits": "2.8772540357905553423595086792229609184751886903080940066740150317e-58"
+    },
+    {
+     "graph": "D386",
+     "chart": "raw|mu=mt",
+     "order": -2,
+     "component": "im",
+     "ulp": 0.807,
+     "fraction_of_u_abs": 4.117e-52,
+     "printed": "-5.416290929367096651510361778836807539668892998e-58",
+     "value_100_digits": "-5.416290929367096651510361778836807539668892998260741887782729351568951094272661162512405660114971145E-58",
+     "value_160_digits": "-5.4162909293670966515103617788368075396688929974538079435871534291e-58"
+    },
+    {
+     "graph": "D386",
+     "chart": "raw|mu=mt",
+     "order": -1,
+     "component": "im",
+     "ulp": 1.627,
+     "fraction_of_u_abs": 2.0442e-51,
+     "printed": "1.318429549805793732500948954269405956002900130e-57",
+     "value_100_digits": "1.318429549805793732500948954269405956002900129612951182477865527162201308223884133651627183522311995E-57",
+     "value_160_digits": "1.3184295498057937325009489542694059560029001279857681806754298238e-57"
+    }
+   ],
+   "rows_serialized_vs_160_digits": [
+    {
+     "graph": "D1314",
+     "chart": "exp|mu=mt",
+     "order": -3,
+     "component": "im",
+     "ulp": 6.124,
+     "fraction_of_u_abs": 1.2323e-53,
+     "printed": "-2.503247240207466798557137121973048209605788197e-59",
+     "recomputed_160_digits": "-2.5032472402074667985571371219730482096057882031243377591959156655e-59"
+    },
+    {
+     "graph": "D1314",
+     "chart": "raw|mu=mt",
+     "order": -3,
+     "component": "im",
+     "ulp": 5.236,
+     "fraction_of_u_abs": 8.3113e-54,
+     "printed": "-1.806424562174090478276040747811920927993088704e-59",
+     "recomputed_160_digits": "-1.8064245621740904782760407478119209279930887092361497633503253556e-59"
+    },
+    {
+     "graph": "D386",
+     "chart": "exp|mu=mt",
+     "order": -2,
+     "component": "im",
+     "ulp": 1.25,
+     "fraction_of_u_abs": 8.447e-52,
+     "printed": "-2.864092822059951522912985602891990706692711808e-58",
+     "recomputed_160_digits": "-2.8640928220599515229129856028919907066927118067498430476604752146e-58"
+    },
+    {
+     "graph": "D386",
+     "chart": "exp|mu=mt",
+     "order": -1,
+     "component": "im",
+     "ulp": 15.25,
+     "fraction_of_u_abs": 2.5375e-51,
+     "printed": "8.546104948364270031896045595922908606121897491e-58",
+     "recomputed_160_digits": "8.546104948364270031896045595922908606121897475749700290743267437e-58"
+    },
+    {
+     "graph": "D386",
+     "chart": "raw|mu=mt",
+     "order": -2,
+     "component": "im",
+     "ulp": 0.546,
+     "fraction_of_u_abs": 2.7867e-52,
+     "printed": "-5.416290929367096651510361778836807539668892998e-58",
+     "recomputed_160_digits": "-5.4162909293670966515103617788368075396688929974538079435871534291e-58"
+    },
+    {
+     "graph": "D386",
+     "chart": "raw|mu=mt",
+     "order": -1,
+     "component": "im",
+     "ulp": 2.014,
+     "fraction_of_u_abs": 2.5304e-51,
+     "printed": "1.318429549805793732500948954269405956002900130e-57",
+     "recomputed_160_digits": "1.3184295498057937325009489542694059560029001279857681806754298238e-57"
+    },
+    {
+     "graph": "D386",
+     "chart": "raw|mu2=1",
+     "order": -2,
+     "component": "im",
+     "ulp": 0.589,
+     "fraction_of_u_abs": 9.988e-52,
+     "printed": "-9.233146580510160079247777935510915697671155755e-56",
+     "recomputed_160_digits": null
+    }
+   ],
+   "component_shortfalls": 0,
+   "modulus_shortfalls": 0,
+   "review_labels": {
+    "D1314": "2 imaginary 100 versus 160 digit differences above half a printed ULP, maximum 5.6494 ULP. 2 serialized differences above half a ULP.",
+    "D386": "6 imaginary 100 versus 160 digit differences above half a printed ULP, maximum 14.9216 ULP. 5 serialized differences above half a ULP."
+   }
+  },
+  "c_master_102_boundary": {
+   "statement": "Master 102 (sector 185, numerator k.tb) is the first numerator master in a flowed system. The scalar region data of the producer's boundary tool gave inconsistent eta -> infinity blocks in sector 185, so its region coefficients were solved from the over-determined block recursion (full column rank); all 40 flows then have worst boundary residual <= 2^-583.3, and freeing the scalar masters 94, 96 and 104 as a control reproduces their boundary values to <= 2^-596 absolute. GPT 6.3 Astra independently proved the boundary unique: Master 102 is uniquely determined within the physical region expansion. Its first free hard and soft solves are square 7 by 7 at gauge orders 7 and 4. The broader recursion is constrained. Full rank follows from the exact indicial determinant. Direct tensor and soft symmetry checks agree within 4e-189 scaled. No mixed region survives the scaleless massless subintegral. The first free hard and soft systems are square 7 x 7 (masters 96-102) at gauge orders 7 and 4, 4,256 and 4,368 equations in 608 and 624 systems, with minimum singular-value ratios 0.4624 and 0.5938; the independent large-mass (direct tensor) and soft-symmetry calculations agree with the solved coefficients within 1.284e-191 and 3.916e-189 scaled, so no free parameter remains. A direct perturbation of the solved 102 coefficient by 1e-6 is rejected (normalized residual at least 4.554e-21, threshold 1e-100). Master 102 enters D386 only through the differential system: D386 has no direct 102 coefficient.",
+   "indicial": {
+    "gauge": [
+     -1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     -2
+    ],
+    "det": "(-4*e + z - 1)*(-3*e + z - 1)**6",
+    "hard": "(-2*e + z - 5)*(-e + z - 5)**6",
+    "soft": "(-4*e + z - 1)*(-3*e + z - 1)**6"
+   },
+   "regions": {
+    "hard_gauge_order_7": {
+     "k": 7,
+     "free": [
+      96,
+      97,
+      98,
+      99,
+      100,
+      101,
+      102
+     ],
+     "shape": [
+      7,
+      7
+     ],
+     "equations_checked": 4256,
+     "systems": 608,
+     "min_singular_value_ratio": 0.46240808245755183,
+     "max_relative_residual": 2.2991477612390713e-210,
+     "max_direct_scaled_error": 1.2842209348900762e-191,
+     "min_mutation_residual": 4.5541123660106255e-21
+    },
+    "soft_gauge_order_4": {
+     "k": 4,
+     "free": [
+      96,
+      97,
+      98,
+      99,
+      100,
+      101,
+      102
+     ],
+     "shape": [
+      7,
+      7
+     ],
+     "equations_checked": 4368,
+     "systems": 624,
+     "min_singular_value_ratio": 0.5938495164973113,
+     "max_relative_residual": 2.4761590614127927e-210,
+     "max_direct_scaled_error": 3.916037572463841e-189,
+     "min_mutation_residual": 9.341892656935396e-15
+    }
+   },
+   "max_direct_scaled_error": 3.916037572463841e-189,
+   "uniquely_determined": true,
+   "hidden_free_parameter": false,
+   "review_assessment": "Master 102 is uniquely determined within the physical region expansion. Its first free hard and soft solves are square 7 by 7 at gauge orders 7 and 4. The broader recursion is constrained. Full rank follows from the exact indicial determinant. Direct tensor and soft symmetry checks agree within 4e-189 scaled. No mixed region survives the scaleless massless subintegral.",
+   "review_label": "Six-line top 249. Master 102 enters the differential system only. The graph has no direct 102 coefficient. Its finite term is insensitive to a chart swap within allowance, so the chart control uses +1."
+  },
+  "d_shared_bank_and_unused_master_tails": {
+   "statement": "Merged master bank versus the bank of the earlier batch C1 release: all 88 shared masters identical, 0 allowance excesses in 3,520 comparisons. The separate stand-alone block-249 closure versus that bank: 2 excesses in 1,600 comparisons, both at the unused order +15 (masters 76 and 78, maximum ratio 1.1447); none through +4. The independent ODE found unused +4 excesses for masters 104 (ratio 166.2) and 105 (ratio 827.1) in both fits; these masters enter D386 only through +2. High-order master tails are not used and not certified (standing label 1).",
+   "merged_vs_batchC1_bank": {
+    "shared_masters": 88,
+    "identical": 88,
+    "checks": 3520,
+    "shortfalls": 0
+   },
+   "standalone_block249_closure_vs_batchC1_bank": {
+    "checks": 1600,
+    "shortfalls": 2,
+    "order": 15,
+    "masters": [
+     76,
+     78
+    ],
+    "maximum_ratio": 1.1447,
+    "through_plus_four_shortfalls": 0
+   },
+   "unused_plus_four_excesses": [
+    {
+     "master": 104,
+     "order": 4,
+     "ratio": 166.16
+    },
+    {
+     "master": 105,
+     "order": 4,
+     "ratio": 827.1
+    }
+   ],
+   "highest_order_used_by_masters_104_105": 2,
+   "certification": "No certification of unused high-order master tails."
+  },
+  "e_single_implementation_numerator_exporter": {
+   "statement": "Numerators come from one exporter implementation (standing label 5). Producer checks: the modular Feynman-rule check 0 failures, the binary64 check worst scaled error 3.388e-14 (D1314) and 3.606e-16 (D386), 8 of 8 exporter negative controls detected per graph. The reviewer audited the exporter records and replayed the modular check on graph and family samples with 0 mismatches; 128 Born Ward-identity amplitudes per graph vanish. The reviewer's checks share family and seed generation, pole planning and the scalar Frobenius routines with the producer; sparse elimination, Taylor kernel, the numerator boundary calculation and the contraction are independent.",
+   "per_graph": {
+    "D1314": {
+     "modular_feynman_rule_check_failures": 0,
+     "binary64_check_worst_scaled_error": "3.388e-14",
+     "exporter_negative_controls_detected": "8/8",
+     "review_modular_replay_graph_mismatches": 0,
+     "review_modular_replay_family_mismatches": 0,
+     "born_ward_amplitudes_checked": 128,
+     "born_ward_nonzero": 0
+    },
+    "D386": {
+     "modular_feynman_rule_check_failures": 0,
+     "binary64_check_worst_scaled_error": "3.606e-16",
+     "exporter_negative_controls_detected": "8/8",
+     "review_modular_replay_graph_mismatches": 0,
+     "review_modular_replay_family_mismatches": 0,
+     "born_ward_amplitudes_checked": 128,
+     "born_ward_nonzero": 0
+    }
+   }
+  },
+  "f_independent_cross_model_verification": {
+   "statement": "GPT 6.3 Astra verified the two graphs with code independent of the producer's compiled modular IBP engine: an unpruned C++ sparse GF(p) elimination of all twelve operators checked all 180 reduction coefficients (2 fresh primes per graph, disjoint from the producer's pools; 0 mismatches; no reported master a pivot); exact row-LCM verification of the 14 new rows performed 436 exact divisions (14 monic, 0 mismatches) and 114 differential-matrix checks matched; an independent 704-bit GMP Taylor integration on two radii (2^-25, 2^-24; degree 280) compared all 17 new masters at orders -4..+3 in 272 comparisons with 0 shortfalls (worst error 0.4376 of the allowance, master 95) plus 1,020 leave-one-out fit checks (maximum ratio 0.4825); a 160-digit contraction (170-digit cross-check) reproduced all 80 graph/chart/order rows with 0 component, modulus, zero-floor, high-pole or transport violations (max transport ratio 0.0199), and 6 of 6 negative-control types were rejected (perturbed master 93 or 104, doubled normalisation, swapped chart, a printed allowance lowered by one last-place unit, an extra IBP term, and the direct master-102 boundary perturbation). For D386 the chart-swap control uses order +1 because its finite term is insensitive to a chart swap within allowance.",
+   "ibp_coefficient_checks": {
+    "count": 180,
+    "failures": 0,
+    "primes_per_graph": 2,
+    "method": "unpruned sparse finite-field elimination, not the producer's compiled IBP engine"
+   },
+   "exact_lcm_divisions": {
+    "count": 436,
+    "failures": 0,
+    "monic": 14,
+    "rows": "94-107"
+   },
+   "differential_matrix_checks": {
+    "count": 114,
+    "failures": 0
+   },
+   "ode_master_comparisons": {
+    "count": 272,
+    "failures": 0,
+    "masters": 17,
+    "orders": "-4..+3",
+    "fractional_bits": 704,
+    "radii": [
+     "2^-25",
+     "2^-24"
+    ],
+    "degree": 280,
+    "max_error_over_allowance": 0.4376,
+    "shared_component": "scalar boundary recursion"
+   },
+   "ode_leave_one_out_fit_checks": {
+    "count": 1020,
+    "failures": 0,
+    "max_ratio": 0.4825
+   },
+   "contraction_chart_order_rows": {
+    "count": 80,
+    "failures": 0,
+    "decimal_digits": 160,
+    "crosscheck_digits": 170
+   },
+   "contraction_transport_checks": {
+    "count": 240,
+    "failures": 0,
+    "max_ratio": 0.0199
+   },
+   "negative_control_types": {
+    "count": 6,
+    "failures": 0,
+    "all_rejected": true
+   }
+  },
+  "g_scope_batchB_closure_block249_and_open_targets": {
+   "statement": "With benchmarks/m0d83a1568c-batchB-5line-9graphs (9), benchmarks/m0d83a1568c-batchB2-5line-10graphs (10) and benchmarks/m0d83a1568c-batchC1-6line-2graphs (2), D1314 closes all 22 FamId graphs of M0d83a1568c batch B (22 of 22 = 100.0%). D386 is 1 of the 5 FamId graphs needing block 249; the other 4 (D0707, D1754, D1811 gg; D170 qqbar) stay open, as do the 3 FamId graphs needing block 219 (D0811, D1861 gg; D309 qqbar), the 2 needing block 250 (D1479, D3687 gg), the 3 FamId graphs with the 7-line top mask 251 and the crossed-chart graphs.",
+   "batchB_famid_closure": "22 of 22",
+   "batchB_famid_open": [],
+   "block249_published": [
+    "D386"
+   ],
+   "block249_open": [
+    "D0707",
+    "D170",
+    "D1754",
+    "D1811"
+   ],
+   "open_famid_targets": [
+    "D0707",
+    "D0811",
+    "D1479",
+    "D170",
+    "D1754",
+    "D1811",
+    "D1861",
+    "D309",
+    "D3687"
+   ],
+   "open_famid_needing_mask_251": [
+    "D0761",
+    "D1839",
+    "D279"
+   ],
+   "family_after": "81 of 164 n_l^0 graphs of M0d83a1568c public, 83 open"
+  }
+ },
+ "producer_disclosures": [
+  "Scope: the producer run harvested 1 of the 5 block-249 FamId graphs (D386 qqbar) plus D1314; D170 (qqbar), D0707, D1754 and D1811 (gg) were not harvested because the remaining production budget after the master flows was needed for the D1314 reduction and verification. D386 was exported before D170 because its expected cost fit. Block 219 (D0811, D1861, D309) was not attempted.",
+  "Budget efficiency: the first D1314 reduction was stopped by its own CPU limit (450 CPU-s) without output because the reducer had no checkpointing; the rerun with per-prime checkpoints needed 143 + 1 construction primes (699.8 CPU-s).",
+  "Flow cost: 640-bit flows of the 57-master block-249 closure cost 122.6 CPU-s each on average (40 flows, 4,904 CPU-s, 61% of the run), above the about 70 CPU-s of the 183/231 system.",
+  "Boundary method change: master 102 (sector 185, numerator k.tb) has its boundary region coefficients solved from the over-determined block recursion because the scalar region data gave inconsistent blocks (worst residual 2^-19.5); the flow tool therefore differs from the one pinned by the earlier batch C1 release (the change is opt-in). See finding (c) for the independent uniqueness proof.",
+  "Producer boundary perturbation control: imposing the scalar region data on master 102 shifts exactly the 11 predicted masters (sectors 185 and 249) and leaves the other 46 unchanged to <= 1e-181.3 relative, but the smallest shift is 1e-13.5 relative, not above the preset 1e-6; it fires only under a separation rule adopted afterwards. The independent review tested the equations directly (finding (f)).",
+  "Gate caps were reallocated during production (master flows 3,200 -> 5,800 CPU-s, D1314 2,500 -> 2,650 CPU-s); every production step stayed within the 8,000 CPU-s production stop.",
+  "D1314 used 144 construction primes: all 120 preregistered construction primes and 24 of the 44 preregistered spare primes, all fresh and disjoint from the 12 verification primes.",
+  "The producer's fresh-prime verifier (4 primes x 2 fresh eps points per graph, 0 mismatches) runs on the same compiled modular IBP engine as the construction and is not independent; to fit the budget it reused the reduction's seeds. The independent review supplied a separate GF(p) elimination (finding (f)).",
+  "Corrupted-master control: the contraction now aborts when a used master's route A and route B agree to fewer than 60 digits; a 1e-30 relative corruption of master 104 aborts the D386 contraction. A first 100-digit guard tripped on a genuine older 5-line master (97.9 digits) and was replaced by the 60-digit acceptance of the master gate.",
+  "D1314 was contracted with the batch C1 master bank (it needs no new master); the contraction with the merged bank gives identical results.",
+  "The two stable ids appear in earlier benchmark files only in non-value listings (see existing_benchmark_mentions); 0 value-bearing hits.",
+  "Uncertainties exclude upstream binary64 rounding of the archived kinematics (m_t = binary64(173.3) GeV)."
+ ],
+ "producer_negative_controls": {
+  "boundary_perturbation": "fires under the post-hoc separation rule only (preset threshold not met)",
+  "exporter_and_injected_verifier_fault": true,
+  "dropped_and_corrupted_master_abort": true,
+  "printed_allowance_minus_one_ulp": true
+ },
+ "open_famid_targets": {
+  "note": "open FamId targets of the producer census, not released here",
+  "graphs": [
+   {
+    "stable_id": "64c46be5821af3a9d22806635ac909ec",
+    "cell": "gg-two_loop_born-0",
+    "display_name": "D0707",
+    "integral_chart": "FamId",
+    "census_group": "6-line block 249"
+   },
+   {
+    "stable_id": "9901889ae7603fa653c8ad4a821150b3",
+    "cell": "gg-two_loop_born-0",
+    "display_name": "D0811",
+    "integral_chart": "FamId",
+    "census_group": "6-line block 219"
+   },
+   {
+    "stable_id": "bd7e30ac1189d68b4cf28fb9b058617c",
+    "cell": "gg-two_loop_born-0",
+    "display_name": "D1479",
+    "integral_chart": "FamId",
+    "census_group": "6-line block 250"
+   },
+   {
+    "stable_id": "d599980655123d8b80c77ef26af6f206",
+    "cell": "qqbar-two_loop_born-0",
+    "display_name": "D170",
+    "integral_chart": "FamId",
+    "census_group": "6-line block 249"
+   },
+   {
+    "stable_id": "c17c8285216c14399db6a787c0658df2",
+    "cell": "gg-two_loop_born-0",
+    "display_name": "D1754",
+    "integral_chart": "FamId",
+    "census_group": "6-line block 249"
+   },
+   {
+    "stable_id": "28c3f5988b8ef7a9b7f03b9728936afe",
+    "cell": "gg-two_loop_born-0",
+    "display_name": "D1811",
+    "integral_chart": "FamId",
+    "census_group": "6-line block 249"
+   },
+   {
+    "stable_id": "dd1f603f936f66f5f2db5baf6b72388a",
+    "cell": "gg-two_loop_born-0",
+    "display_name": "D1861",
+    "integral_chart": "FamId",
+    "census_group": "6-line block 219"
+   },
+   {
+    "stable_id": "251dd25f9c5204b56a0020f8f29fe140",
+    "cell": "qqbar-two_loop_born-0",
+    "display_name": "D309",
+    "integral_chart": "FamId",
+    "census_group": "6-line block 219"
+   },
+   {
+    "stable_id": "7fa4f5f2b2f7ba439782fe0bf7b8fd0a",
+    "cell": "gg-two_loop_born-0",
+    "display_name": "D3687",
+    "integral_chart": "FamId",
+    "census_group": "6-line block 250"
+   }
+  ],
+  "further_open_famid_needing_mask_251": [
+   "D0761",
+   "D1839",
+   "D279"
+  ]
+ },
+ "existing_benchmark_mentions": [
+  {
+   "file": "benchmarks/gg-factorized-top-current/fixtures/native-five.json.gz",
+   "graphs": [
+    "D1314"
+   ],
+   "kind": "graph-topology/routing fixture (graph definition: edges, propagators, vertices; no values)"
+  },
+  {
+   "file": "benchmarks/m0d83a1568c-batchB-5line-9graphs/identity.json",
+   "graphs": [
+    "D1314"
+   ],
+   "kind": "open (not_started) listing without values"
+  },
+  {
+   "file": "benchmarks/m0d83a1568c-batchB-5line-9graphs/results.json",
+   "graphs": [
+    "D1314"
+   ],
+   "kind": "open (not_started) listing without values"
+  },
+  {
+   "file": "benchmarks/m0d83a1568c-batchB2-5line-10graphs/identity.json",
+   "graphs": [
+    "D1314"
+   ],
+   "kind": "open (not_started) listing without values"
+  },
+  {
+   "file": "benchmarks/m0d83a1568c-batchB2-5line-10graphs/results.json",
+   "graphs": [
+    "D1314"
+   ],
+   "kind": "open (not_started) listing without values"
+  },
+  {
+   "file": "benchmarks/m0d83a1568c-batchC1-6line-2graphs/identity.json",
+   "graphs": [
+    "D1314",
+    "D386"
+   ],
+   "kind": "open FamId target listing of the earlier batch C1 package (no values)"
+  },
+  {
+   "file": "benchmarks/m0d83a1568c-batchC1-6line-2graphs/results.json",
+   "graphs": [
+    "D1314",
+    "D386"
+   ],
+   "kind": "open FamId target listing of the earlier batch C1 package (no values)"
+  }
+ ],
+ "zero_overlap": {
+  "scope": "every file under benchmarks/ at the base revision (gzip members decompressed); the in-tree verifier repeats the scan on every file outside this package",
+  "files_scanned": 3944,
+  "gzip_files": 1139,
+  "nonzero_component_values": 56,
+  "rule": "every Re and Im component of every non-zero entry (eps^-4..eps^1, 4 charts) of the 2 graphs is compared, by significant-digit run, with every decimal run of 16 or more characters in every file; an overlap is agreement in 25 or more significant digits",
+  "value_overlaps_25_digits": 0,
+  "full_complex_value_overlaps": 0,
+  "max_common_significant_digits_anywhere": 0,
+  "near_coincidences_15_to_24_digits": 0,
+  "dashboard_key_collisions": 0,
+  "internal_duplicate_values_between_graphs": 0,
+  "stable_id_mention_files": [
+   "benchmarks/gg-factorized-top-current/fixtures/native-five.json.gz",
+   "benchmarks/m0d83a1568c-batchB-5line-9graphs/identity.json",
+   "benchmarks/m0d83a1568c-batchB-5line-9graphs/results.json",
+   "benchmarks/m0d83a1568c-batchB2-5line-10graphs/identity.json",
+   "benchmarks/m0d83a1568c-batchB2-5line-10graphs/results.json",
+   "benchmarks/m0d83a1568c-batchC1-6line-2graphs/identity.json",
+   "benchmarks/m0d83a1568c-batchC1-6line-2graphs/results.json"
+  ],
+  "stable_id_mentions": {
+   "benchmarks/gg-factorized-top-current/fixtures/native-five.json.gz": {
+    "graphs": [
+     "D1314"
+    ],
+    "kind": "graph-topology/routing fixture (graph definition: edges, propagators, vertices; no values)"
+   },
+   "benchmarks/m0d83a1568c-batchB-5line-9graphs/identity.json": {
+    "graphs": [
+     "D1314"
+    ],
+    "kind": "open (not_started) listing without values"
+   },
+   "benchmarks/m0d83a1568c-batchB-5line-9graphs/results.json": {
+    "graphs": [
+     "D1314"
+    ],
+    "kind": "open (not_started) listing without values"
+   },
+   "benchmarks/m0d83a1568c-batchB2-5line-10graphs/identity.json": {
+    "graphs": [
+     "D1314"
+    ],
+    "kind": "open (not_started) listing without values"
+   },
+   "benchmarks/m0d83a1568c-batchB2-5line-10graphs/results.json": {
+    "graphs": [
+     "D1314"
+    ],
+    "kind": "open (not_started) listing without values"
+   },
+   "benchmarks/m0d83a1568c-batchC1-6line-2graphs/identity.json": {
+    "graphs": [
+     "D1314",
+     "D386"
+    ],
+    "kind": "open FamId target listing of the earlier batch C1 package (no values)"
+   },
+   "benchmarks/m0d83a1568c-batchC1-6line-2graphs/results.json": {
+    "graphs": [
+     "D1314",
+     "D386"
+    ],
+    "kind": "open FamId target listing of the earlier batch C1 package (no values)"
+   }
+  },
+  "stable_id_mentions_note": "the two stable ids occur only in non-value listings: open (not_started) listings of the earlier batch B, batch B2 and batch C1 packages and graph-topology/routing fixtures (graph definitions); none of these files carries a value of either graph"
+ },
+ "dashboard_move": {
+  "graphs": 2,
+  "from": "not_started",
+  "to": "complete (release with label)",
+  "public_two_loop": "2,437 -> 2,439 / 4,482 (54.4% -> 54.4%)",
+  "gg-two_loop_born-0": "1,539 -> 1,540 / 3,313",
+  "qqbar-two_loop_born-0": "368 -> 369 / 639",
+  "family_M0d83a1568c": "79 -> 81 / 164 public, 83 open",
+  "baseline": "dashboard tables at the base revision (v55 recount, 2,420) plus the pending moves of benchmarks/m8fe7e9b8b1-batchA-crossed17"
+ },
+ "producer_summary": {
+  "graphs": 2,
+  "gg": 1,
+  "qqbar": 1,
+  "printed_u_shortfalls": 0,
+  "zero_floor_violations": 0,
+  "componentwise_or_print_violations": 0,
+  "transport_violations": 0,
+  "max_u_rel_science_orders": "3.642e-43",
+  "dec_vs_mpmath_abs_max": "6.623e-101",
+  "max_abs_orders_m8_to_m5": "9.106e-54",
+  "orders_m8_to_m5_exceeding_u": 0
+ },
+ "graphs": [
+  {
+   "key": {
+    "stable_id": "f8b31209ce0943154c5e94d31599e8b2",
+    "cell": "gg-two_loop_born-0"
+   },
+   "display_name": "D1314",
+   "integral_family": "M0d83a1568c",
+   "integral_chart": "FamId",
+   "inventory_family": "planar-two-loop-pentagons",
+   "lines": 7,
+   "top_mask": 247,
+   "needed_master_blocks": [
+    151,
+    167,
+    179,
+    181,
+    182,
+    183,
+    199,
+    227,
+    229,
+    230,
+    231
+   ],
+   "largest_master_block_lines": 6,
+   "words": 548,
+   "reduction": {
+    "masters": 50,
+    "construction_primes_used": 143,
+    "max_eps_degree": 14,
+    "nonzero_master_coefficients": 50,
+    "fresh_prime_checks": 8,
+    "fresh_prime_mismatches": 0
+   },
+   "disposition": "release-with-label",
+   "labels": [
+    "No certification of unused high-order master tails.",
+    "Archived 500 GeV point only. Gauge-dependent individual graph in Feynman gauge. No amplitude completion claim.",
+    "Bare signed complex unaveraged Born interference in GeV^-2 with unit couplings and factor two included. Fixed t Hooft-Veltman scheme. Raw and exponential measures at top mass and one GeV.",
+    "Empirical allowances include tenfold alias estimates and exclude upstream binary64 kinematic rounding. Numerical zeros are consistent with zero within allowance.",
+    "Single numerator implementation. No independent second exporter.",
+    "Science orders -4 through 0. Order +1 is supplementary. Digits beyond the allowance are informational."
+   ],
+   "additional_labels": [
+    "Seven-line graph using six-line sectors 183 and 231. Completes Batch B at 22 of 22.",
+    "2 imaginary 100 versus 160 digit differences above half a printed ULP, maximum 5.6494 ULP. 2 serialized differences above half a ULP."
+   ],
+   "independent_review": {
+    "im_components_beyond_half_ulp_100_vs_160_digits": 2,
+    "im_components_beyond_half_ulp_serialized_vs_160_digits": 2,
+    "max_component_error_over_u_abs": 0.011007,
+    "max_modulus_error_over_u_abs": 0.01484,
+    "max_high_pole_over_u_abs": 0.050033,
+    "transport_checks": 120,
+    "component_checks": 48,
+    "ibp_coefficient_checks": 100,
+    "ibp_mismatches": 0
+   },
+   "exporter_numerator_checks": {
+    "modular_feynman_rule_check_failures": 0,
+    "binary64_check_worst_scaled_error": "3.388e-14",
+    "exporter_negative_controls_detected": "8/8",
+    "review_modular_replay_graph_mismatches": 0,
+    "review_modular_replay_family_mismatches": 0,
+    "born_ward_amplitudes_checked": 128,
+    "born_ward_nonzero": 0
+   },
+   "dashboard_move": "not_started -> complete (release with label)",
+   "values": {
+    "raw|mu=mt": {
+     "-4": {
+      "re": "3.238646135190616404399741920581733766868780793e-54",
+      "im": "-4.280525013952732935438969341250152635679310578e-59",
+      "u_abs_35d": "1.2599144726924931526365350808421624e-51",
+      "u_abs": "1.27e-51",
+      "u_rel": null,
+      "numerical_zero": true,
+      "parts": {
+       "10x_alias": "1.260e-51",
+       "route_AB": "5.333e-115",
+       "master_AB": "3.027e-114",
+       "master_ser": "2.717e-64",
+       "half_ulp": "5.000e-99",
+       "dec_vs_mp": "6.623e-101"
+      }
+     },
+     "-3": {
+      "re": "-1.946680419969174078370025754394515870029089660e-7",
+      "im": "-1.806424562174090478276040747811920927993088704e-59",
+      "u_abs_35d": "6.2999608309868267730356308085826038e-51",
+      "u_abs": "6.30e-51",
+      "u_rel": "3.236e-44",
+      "numerical_zero": false,
+      "parts": {
+       "10x_alias": "5.800e-51",
+       "route_AB": "6.154e-115",
+       "master_AB": "1.479e-110",
+       "master_ser": "6.290e-63",
+       "half_ulp": "5.000e-52",
+       "dec_vs_mp": "6.623e-101"
+      }
+     },
+     "-2": {
+      "re": "1.380957754463999951144870789568140760607359492e-6",
+      "im": "2.899488973315013061295079466723286373714214816e-6",
+      "u_abs_35d": "3.4962313212572329818518839220301523e-50",
+      "u_abs": "3.50e-50",
+      "u_rel": "1.089e-44",
+      "numerical_zero": false,
+      "parts": {
+       "10x_alias": "2.496e-50",
+       "route_AB": "0.000e+3",
+       "master_AB": "6.156e-108",
+       "master_ser": "5.115e-62",
+       "half_ulp": "1.000e-50",
+       "dec_vs_mp": "6.623e-101"
+      }
+     },
+     "-1": {
+      "re": "-5.497814424060917218719577559337377421213463859e-6",
+      "im": "-1.225720063618962898421956330522479487622808959e-6",
+      "u_abs_35d": "1.1574883628311120768657316186880312e-49",
+      "u_abs": "1.17e-49",
+      "u_rel": "2.055e-44",
+      "numerical_zero": false,
+      "parts": {
+       "10x_alias": "1.057e-49",
+       "route_AB": "0.000e+3",
+       "master_AB": "4.481e-105",
+       "master_ser": "2.095e-61",
+       "half_ulp": "1.000e-50",
+       "dec_vs_mp": "6.623e-101"
+      }
+     },
+     "0": {
+      "re": "1.271449126345681160550400998043541264039179766e-5",
+      "im": "-3.704128011223709830800432547813762394007314943e-6",
+      "u_abs_35d": "5.0480336167045604269216092670173740e-49",
+      "u_abs": "5.05e-49",
+      "u_rel": "3.812e-44",
+      "numerical_zero": false,
+      "parts": {
+       "10x_alias": "4.498e-49",
+       "route_AB": "0.000e+3",
+       "master_AB": "4.980e-102",
+       "master_ser": "7.069e-61",
+       "half_ulp": "5.500e-50",
+       "dec_vs_mp": "6.623e-101"
+      }
+     }
+    },
+    "exp|mu=mt": {
+     "-4": {
+      "re": "1.375037554407639347831387364114417159624600339e-53",
+      "im": "3.073311280153170854453397231620606176236265696e-59",
+      "u_abs_35d": "1.0502494103585309092801498843726887e-51",
+      "u_abs": "1.07e-51",
+      "u_rel": null,
+      "numerical_zero": true,
+      "parts": {
+       "10x_alias": "1.050e-51",
+       "route_AB": "5.330e-115",
+       "master_AB": "3.023e-114",
+       "master_ser": "2.717e-64",
+       "half_ulp": "5.000e-98",
+       "dec_vs_mp": "6.623e-101"
+      }
+     },
+     "-3": {
+      "re": "-1.946680419969174078370025754394515870029089660e-7",
+      "im": "-2.503247240207466798557137121973048209605788197e-59",
+      "u_abs_35d": "4.9664980492000229192995768100965752e-51",
+      "u_abs": "4.97e-51",
+      "u_rel": "2.551e-44",
+      "numerical_zero": false,
+      "parts": {
+       "10x_alias": "4.466e-51",
+       "route_AB": "0.000e+3",
+       "master_AB": "1.479e-110",
+       "master_ser": "5.976e-63",
+       "half_ulp": "5.000e-52",
+       "dec_vs_mp": "6.623e-101"
+      }
+     },
+     "-2": {
+      "re": "1.156226867871339542568983133074397249122562711e-6",
+      "im": "2.899488973315013061295079466723286373714214816e-6",
+      "u_abs_35d": "2.9059637580582179373002453489883549e-50",
+      "u_abs": "2.91e-50",
+      "u_rel": "9.309e-45",
+      "numerical_zero": false,
+      "parts": {
+       "10x_alias": "1.906e-50",
+       "route_AB": "0.000e+3",
+       "master_AB": "6.139e-108",
+       "master_ser": "4.407e-62",
+       "half_ulp": "1.000e-50",
+       "dec_vs_mp": "6.623e-101"
+      }
+     },
+     "-1": {
+      "re": "-4.033311715301679691729279900323919842704676009e-6",
+      "im": "2.121540847594413369085712705038167881161971708e-6",
+      "u_abs_35d": "9.0486770139481496556681365765001981e-50",
+      "u_abs": "9.07e-50",
+      "u_rel": "1.986e-44",
+      "numerical_zero": false,
+      "parts": {
+       "10x_alias": "8.049e-50",
+       "route_AB": "0.000e+3",
+       "master_AB": "4.474e-105",
+       "master_ser": "1.545e-61",
+       "half_ulp": "1.000e-50",
+       "dec_vs_mp": "6.623e-101"
+      }
+     },
+     "0": {
+      "re": "7.237934408401053771777414589158445794248290738e-6",
+      "im": "-3.187046221768707753708983722729407472821725396e-6",
+      "u_abs_35d": "3.5296028214265866318001774325375709e-49",
+      "u_abs": "3.55e-49",
+      "u_rel": "4.463e-44",
+      "numerical_zero": false,
+      "parts": {
+       "10x_alias": "3.430e-49",
+       "route_AB": "0.000e+3",
+       "master_AB": "4.975e-102",
+       "master_ser": "4.976e-61",
+       "half_ulp": "1.000e-50",
+       "dec_vs_mp": "6.623e-101"
+      }
+     }
+    },
+    "raw|mu2=1": {
+     "-4": {
+      "re": "-1.845186263963501459315421738970621190347156300e-52",
+      "im": "-1.356324835278023857786082953835647771141015062e-57",
+      "u_abs_35d": "5.0048872281463424287563362914713464e-51",
+      "u_abs": "5.01e-51",
+      "u_rel": null,
+      "numerical_zero": true,
+      "parts": {
+       "10x_alias": "5.005e-51",
+       "route_AB": "5.393e-115",
+       "master_AB": "3.107e-114",
+       "master_ser": "2.717e-64",
+       "half_ulp": "5.000e-97",
+       "dec_vs_mp": "6.623e-101"
+      }
+     },
+     "-3": {
+      "re": "-1.946680419969174078370025754394515870029089641e-7",
+      "im": "1.440703464375541926108891606895516320442096419e-56",
+      "u_abs_35d": "7.0890369541959995023284743289923740e-50",
+      "u_abs": "7.10e-50",
+      "u_rel": "3.642e-43",
+      "numerical_zero": false,
+      "parts": {
+       "10x_alias": "7.039e-50",
+       "route_AB": "1.167e-113",
+       "master_AB": "1.486e-110",
+       "master_ser": "1.189e-62",
+       "half_ulp": "5.000e-52",
+       "dec_vs_mp": "6.623e-101"
+      }
+     },
+     "-2": {
+      "re": "5.395031621754072579302986130529085661166519034e-6",
+      "im": "2.899488973315013061295079466723286373714214816e-6",
+      "u_abs_35d": "6.8779506129467096249075082796907254e-49",
+      "u_abs": "6.88e-49",
+      "u_rel": "1.123e-43",
+      "numerical_zero": false,
+      "parts": {
+       "10x_alias": "6.778e-49",
+       "route_AB": "0.000e+3",
+       "master_AB": "6.462e-108",
+       "master_ser": "2.386e-61",
+       "half_ulp": "1.000e-50",
+       "dec_vs_mp": "6.623e-101"
+      }
+     },
+     "-1": {
+      "re": "-7.535859280632571099569835828353397626099414333e-5",
+      "im": "-6.101346332588395194956148127833202601525676789e-5",
+      "u_abs_35d": "5.1626203774533037080155474002789918e-48",
+      "u_abs": "5.17e-48",
+      "u_rel": "5.324e-44",
+      "numerical_zero": false,
+      "parts": {
+       "10x_alias": "5.063e-48",
+       "route_AB": "0.000e+3",
+       "master_AB": "4.611e-105",
+       "master_ser": "2.998e-60",
+       "half_ulp": "1.000e-49",
+       "dec_vs_mp": "6.623e-101"
+      }
+     },
+     "0": {
+      "re": "7.041198284788969198590204367933694320667627169e-4",
+      "im": "6.379848647029325948590812321750425313508771750e-4",
+      "u_abs_35d": "3.2544858355466820805274281672790906e-47",
+      "u_abs": "3.32e-47",
+      "u_rel": "3.425e-44",
+      "numerical_zero": false,
+      "parts": {
+       "10x_alias": "3.154e-47",
+       "route_AB": "0.000e+3",
+       "master_AB": "5.074e-102",
+       "master_ser": "2.714e-59",
+       "half_ulp": "1.000e-48",
+       "dec_vs_mp": "6.623e-101"
+      }
+     }
+    },
+    "exp|mu2=1": {
+     "-4": {
+      "re": "-1.740068969874643688576280421764996812053384074e-52",
+      "im": "-1.282786472336964819887159288106940183021859300e-57",
+      "u_abs_35d": "4.7952221658123801853999510950018727e-51",
+      "u_abs": "4.81e-51",
+      "u_rel": null,
+      "numerical_zero": true,
+      "parts": {
+       "10x_alias": "4.795e-51",
+       "route_AB": "5.390e-115",
+       "master_AB": "3.103e-114",
+       "master_ser": "2.717e-64",
+       "half_ulp": "5.000e-97",
+       "dec_vs_mp": "6.623e-101"
+      }
+     },
+     "-3": {
+      "re": "-1.946680419969174078370025754394515870029089643e-7",
+      "im": "1.288369825558127974854014013664737853896886428e-56",
+      "u_abs_35d": "6.5233592882018352704770347314512691e-50",
+      "u_abs": "6.53e-50",
+      "u_rel": "3.351e-43",
+      "numerical_zero": false,
+      "parts": {
+       "10x_alias": "6.473e-50",
+       "route_AB": "1.105e-113",
+       "master_AB": "1.485e-110",
+       "master_ser": "1.158e-62",
+       "half_ulp": "5.000e-52",
+       "dec_vs_mp": "6.623e-101"
+      }
+     },
+     "-2": {
+      "re": "5.170300735161412170727098474035342149681722255e-6",
+      "im": "2.899488973315013061295079466723286373714214816e-6",
+      "u_abs_35d": "6.0982267873670570709096962435838551e-49",
+      "u_abs": "6.10e-49",
+      "u_rel": "1.029e-43",
+      "numerical_zero": false,
+      "parts": {
+       "10x_alias": "5.998e-49",
+       "route_AB": "0.000e+3",
+       "master_AB": "6.445e-108",
+       "master_ser": "2.251e-61",
+       "half_ulp": "1.000e-50",
+       "dec_vs_mp": "6.623e-101"
+      }
+     },
+     "-1": {
+      "re": "-6.926011746502306017083930942334508969169827450e-5",
+      "im": "-5.766620241467057568205381224277137864647198723e-5",
+      "u_abs_35d": "4.4257876418520999728612368312432807e-48",
+      "u_abs": "4.47e-48",
+      "u_rel": "4.911e-44",
+      "numerical_zero": false,
+      "parts": {
+       "10x_alias": "4.326e-48",
+       "route_AB": "0.000e+3",
+       "master_AB": "4.604e-105",
+       "master_ser": "2.731e-60",
+       "half_ulp": "1.000e-49",
+       "dec_vs_mp": "6.623e-101"
+      }
+     },
+     "0": {
+      "re": "6.206686019291550026583134665986512234629059058e-4",
+      "im": "5.694811025322067429130852697324401523434705875e-4",
+      "u_abs_35d": "2.7134381219872671097302600730203669e-47",
+      "u_abs": "2.79e-47",
+      "u_rel": "3.221e-44",
+      "numerical_zero": false,
+      "parts": {
+       "10x_alias": "2.613e-47",
+       "route_AB": "0.000e+3",
+       "master_AB": "5.068e-102",
+       "master_ser": "2.383e-59",
+       "half_ulp": "1.000e-48",
+       "dec_vs_mp": "6.623e-101"
+      }
+     }
+    }
+   },
+   "eps1_beyond_science_orders": {
+    "raw|mu=mt": {
+     "re": "2.757287729535015312813887283260307122736935811e-5",
+     "im": "4.510803405348788049469446717447345286625684911e-6",
+     "u_abs_35d": "1.9614648518232022876032711572988677e-48",
+     "u_abs": "1.99e-48",
+     "u_rel": "7.020e-44",
+     "numerical_zero": false,
+     "parts": {
+      "10x_alias": "1.906e-48",
+      "route_AB": "2.403e-100",
+      "master_AB": "6.494e-99",
+      "master_ser": "2.215e-60",
+      "half_ulp": "5.500e-50",
+      "dec_vs_mp": "6.623e-101"
+     }
+    },
+    "exp|mu=mt": {
+     "re": "3.892708328862494344657748909732488131413070194e-5",
+     "im": "1.613652082194905871111316328157650276001241686e-7",
+     "u_abs_35d": "1.5021715562015002878312437954244351e-48",
+     "u_abs": "1.51e-48",
+     "u_rel": "3.859e-44",
+     "numerical_zero": false,
+     "parts": {
+      "10x_alias": "1.452e-48",
+      "route_AB": "2.403e-100",
+      "master_AB": "6.489e-99",
+      "master_ser": "1.526e-60",
+      "half_ulp": "5.050e-50",
+      "dec_vs_mp": "6.623e-101"
+     }
+    },
+    "raw|mu2=1": {
+     "re": "-4.887690983551529362285589038292307103477485233e-3",
+     "im": "-4.416533087820700756915554495206183894905776510e-3",
+     "u_abs_35d": "1.8235732779198156838950919565854767e-46",
+     "u_abs": "1.84e-46",
+     "u_rel": "2.768e-44",
+     "numerical_zero": false,
+     "parts": {
+      "10x_alias": "1.724e-46",
+      "route_AB": "2.400e-100",
+      "master_AB": "6.598e-99",
+      "master_ser": "1.919e-58",
+      "half_ulp": "1.000e-47",
+      "dec_vs_mp": "6.623e-101"
+     }
+    },
+    "exp|mu2=1": {
+     "re": "-4.123679641290556839430507733903765061734147955e-3",
+     "im": "-3.719936561177377580824511855105024011337031338e-3",
+     "u_abs_35d": "1.4914578534883870746711259684056192e-46",
+     "u_abs": "1.50e-46",
+     "u_rel": "2.686e-44",
+     "numerical_zero": false,
+     "parts": {
+      "10x_alias": "1.391e-46",
+      "route_AB": "2.400e-100",
+      "master_AB": "6.592e-99",
+      "master_ser": "1.625e-58",
+      "half_ulp": "1.000e-47",
+      "dec_vs_mp": "6.623e-101"
+     }
+    }
+   },
+   "vanishing_orders_m8_to_m5": {
+    "raw|mu=mt": {
+     "-8": {
+      "abs": "0.000e+3",
+      "u_abs": "6.68e-101"
+     },
+     "-7": {
+      "abs": "0.000e+3",
+      "u_abs": "6.68e-101"
+     },
+     "-6": {
+      "abs": "0.000e+3",
+      "u_abs": "6.68e-101"
+     },
+     "-5": {
+      "abs": "9.106e-54",
+      "u_abs": "1.82e-52"
+     }
+    },
+    "exp|mu=mt": {
+     "-8": {
+      "abs": "0.000e+3",
+      "u_abs": "6.68e-101"
+     },
+     "-7": {
+      "abs": "0.000e+3",
+      "u_abs": "6.68e-101"
+     },
+     "-6": {
+      "abs": "0.000e+3",
+      "u_abs": "6.68e-101"
+     },
+     "-5": {
+      "abs": "9.106e-54",
+      "u_abs": "1.82e-52"
+     }
+    },
+    "raw|mu2=1": {
+     "-8": {
+      "abs": "0.000e+3",
+      "u_abs": "6.68e-101"
+     },
+     "-7": {
+      "abs": "0.000e+3",
+      "u_abs": "6.68e-101"
+     },
+     "-6": {
+      "abs": "0.000e+3",
+      "u_abs": "6.68e-101"
+     },
+     "-5": {
+      "abs": "9.106e-54",
+      "u_abs": "1.82e-52"
+     }
+    },
+    "exp|mu2=1": {
+     "-8": {
+      "abs": "0.000e+3",
+      "u_abs": "6.68e-101"
+     },
+     "-7": {
+      "abs": "0.000e+3",
+      "u_abs": "6.68e-101"
+     },
+     "-6": {
+      "abs": "0.000e+3",
+      "u_abs": "6.68e-101"
+     },
+     "-5": {
+      "abs": "9.106e-54",
+      "u_abs": "1.82e-52"
+     }
+    }
+   },
+   "producer_checks": {
+    "dec_vs_mpmath_abs_max": "6.623e-101",
+    "printed_shortfalls": 0,
+    "R_pole_order_max": 1,
+    "transport_violations": 0,
+    "transport_worst_ratio": "2.742e-3"
+   }
+  },
+  {
+   "key": {
+    "stable_id": "d6e802d3d3dabef00c0bf079f1a9dcdb",
+    "cell": "qqbar-two_loop_born-0"
+   },
+   "display_name": "D386",
+   "integral_family": "M0d83a1568c",
+   "integral_chart": "FamId",
+   "inventory_family": "gauge-top-line",
+   "lines": 6,
+   "top_mask": 249,
+   "needed_master_blocks": [
+    121,
+    185,
+    217,
+    248,
+    249
+   ],
+   "largest_master_block_lines": 6,
+   "words": 56,
+   "reduction": {
+    "masters": 40,
+    "construction_primes_used": 57,
+    "max_eps_degree": 10,
+    "nonzero_master_coefficients": 40,
+    "fresh_prime_checks": 8,
+    "fresh_prime_mismatches": 0
+   },
+   "disposition": "release-with-label",
+   "labels": [
+    "No certification of unused high-order master tails.",
+    "Archived 500 GeV point only. Gauge-dependent individual graph in Feynman gauge. No amplitude completion claim.",
+    "Bare signed complex unaveraged Born interference in GeV^-2 with unit couplings and factor two included. Fixed t Hooft-Veltman scheme. Raw and exponential measures at top mass and one GeV.",
+    "Empirical allowances include tenfold alias estimates and exclude upstream binary64 kinematic rounding. Numerical zeros are consistent with zero within allowance.",
+    "Single numerator implementation. No independent second exporter.",
+    "Science orders -4 through 0. Order +1 is supplementary. Digits beyond the allowance are informational."
+   ],
+   "additional_labels": [
+    "Six-line top 249. Master 102 enters the differential system only. The graph has no direct 102 coefficient. Its finite term is insensitive to a chart swap within allowance, so the chart control uses +1.",
+    "6 imaginary 100 versus 160 digit differences above half a printed ULP, maximum 14.9216 ULP. 5 serialized differences above half a ULP."
+   ],
+   "independent_review": {
+    "im_components_beyond_half_ulp_100_vs_160_digits": 6,
+    "im_components_beyond_half_ulp_serialized_vs_160_digits": 5,
+    "max_component_error_over_u_abs": 0.031278,
+    "max_modulus_error_over_u_abs": 0.032095,
+    "max_high_pole_over_u_abs": 0.085424,
+    "transport_checks": 120,
+    "component_checks": 48,
+    "ibp_coefficient_checks": 80,
+    "ibp_mismatches": 0
+   },
+   "exporter_numerator_checks": {
+    "modular_feynman_rule_check_failures": 0,
+    "binary64_check_worst_scaled_error": "3.606e-16",
+    "exporter_negative_controls_detected": "8/8",
+    "review_modular_replay_graph_mismatches": 0,
+    "review_modular_replay_family_mismatches": 0,
+    "born_ward_amplitudes_checked": 128,
+    "born_ward_nonzero": 0
+   },
+   "dashboard_move": "not_started -> complete (release with label)",
+   "values": {
+    "raw|mu=mt": {
+     "-4": {
+      "re": "-9.025501704518549127510478745370868069174159515e-56",
+      "im": "-1.260095483743549887115730620276594770490390948e-58",
+      "u_abs_35d": "9.7324520436364292667380425093462223e-54",
+      "u_abs": "9.74e-54",
+      "u_rel": null,
+      "numerical_zero": true,
+      "parts": {
+       "10x_alias": "9.732e-54",
+       "route_AB": "2.118e-76",
+       "master_AB": "2.120e-76",
+       "master_ser": "2.537e-65",
+       "half_ulp": "5.050e-101",
+       "dec_vs_mp": "7.344e-102"
+      }
+     },
+     "-3": {
+      "re": "1.154066515676387140445433694271989594550963364e-55",
+      "im": "2.877254035790555342359508679222960918475188690e-58",
+      "u_abs_35d": "4.6382911292252031567587416647519522e-53",
+      "u_abs": "4.65e-53",
+      "u_rel": null,
+      "numerical_zero": true,
+      "parts": {
+       "10x_alias": "4.638e-53",
+       "route_AB": "6.980e-76",
+       "master_AB": "1.864e-75",
+       "master_ser": "3.621e-64",
+       "half_ulp": "5.005e-100",
+       "dec_vs_mp": "7.344e-102"
+      }
+     },
+     "-2": {
+      "re": "1.939471361724784656761255149260922180564636508e-55",
+      "im": "-5.416290929367096651510361778836807539668892998e-58",
+      "u_abs_35d": "1.9450193799812809979927421407783452e-52",
+      "u_abs": "1.96e-52",
+      "u_rel": null,
+      "numerical_zero": true,
+      "parts": {
+       "10x_alias": "1.945e-52",
+       "route_AB": "6.331e-75",
+       "master_AB": "1.406e-74",
+       "master_ser": "2.941e-63",
+       "half_ulp": "5.005e-100",
+       "dec_vs_mp": "7.344e-102"
+      }
+     },
+     "-1": {
+      "re": "-1.167505016743920473665910871783367592638557758e-56",
+      "im": "1.318429549805793732500948954269405956002900130e-57",
+      "u_abs_35d": "7.9585370811572952242121367055921385e-52",
+      "u_abs": "7.96e-52",
+      "u_rel": null,
+      "numerical_zero": true,
+      "parts": {
+       "10x_alias": "7.959e-52",
+       "route_AB": "1.600e-74",
+       "master_AB": "9.310e-74",
+       "master_ser": "1.646e-62",
+       "half_ulp": "5.500e-101",
+       "dec_vs_mp": "7.344e-102"
+      }
+     },
+     "0": {
+      "re": "2.486000227328705841263820146033026311990242601e-6",
+      "im": "2.299070118756968819942254302224438231326204717e-6",
+      "u_abs_35d": "1.3257703202187830356142026763929608e-50",
+      "u_abs": "1.33e-50",
+      "u_rel": "3.915e-45",
+      "numerical_zero": false,
+      "parts": {
+       "10x_alias": "3.258e-51",
+       "route_AB": "3.559e-74",
+       "master_AB": "4.046e-73",
+       "master_ser": "6.814e-62",
+       "half_ulp": "1.000e-50",
+       "dec_vs_mp": "7.344e-102"
+      }
+     }
+    },
+    "exp|mu=mt": {
+     "-4": {
+      "re": "-3.061640587036358770061133602203297818257017761e-56",
+      "im": "-9.516639387641987557358997786668144939934984148e-59",
+      "u_abs_35d": "8.2995935702126166990444175661833252e-54",
+      "u_abs": "8.31e-54",
+      "u_rel": null,
+      "numerical_zero": true,
+      "parts": {
+       "10x_alias": "8.300e-54",
+       "route_AB": "2.118e-76",
+       "master_AB": "2.120e-76",
+       "master_ser": "2.537e-65",
+       "half_ulp": "5.005e-101",
+       "dec_vs_mp": "7.344e-102"
+      }
+     },
+     "-3": {
+      "re": "4.563889285679463693820754752808635699029736307e-56",
+      "im": "1.603657447757902433715477465277051671085526823e-58",
+      "u_abs_35d": "3.5987733992834859608882551790799714e-53",
+      "u_abs": "3.60e-53",
+      "u_rel": null,
+      "numerical_zero": true,
+      "parts": {
+       "10x_alias": "3.599e-53",
+       "route_AB": "4.534e-76",
+       "master_AB": "1.619e-75",
+       "master_ser": "3.328e-64",
+       "half_ulp": "5.050e-101",
+       "dec_vs_mp": "7.344e-102"
+      }
+     },
+     "-2": {
+      "re": "2.802817252374103026777060686268276726829728962e-55",
+      "im": "-2.864092822059951522912985602891990706692711808e-58",
+      "u_abs_35d": "1.4711544347090945223506043543987357e-52",
+      "u_abs": "1.48e-52",
+      "u_rel": null,
+      "numerical_zero": true,
+      "parts": {
+       "10x_alias": "1.471e-52",
+       "route_AB": "6.995e-75",
+       "master_AB": "1.205e-74",
+       "master_ser": "2.540e-63",
+       "half_ulp": "5.005e-100",
+       "dec_vs_mp": "7.344e-102"
+      }
+     },
+     "-1": {
+      "re": "2.698056115073709960107940246463936232677888872e-55",
+      "im": "8.546104948364270031896045595922908606121897491e-58",
+      "u_abs_35d": "5.9982099208714689415069088394125215e-52",
+      "u_abs": "6.01e-52",
+      "u_rel": null,
+      "numerical_zero": true,
+      "parts": {
+       "10x_alias": "5.998e-52",
+       "route_AB": "2.372e-74",
+       "master_AB": "7.806e-74",
+       "master_ser": "1.330e-62",
+       "half_ulp": "5.005e-100",
+       "dec_vs_mp": "7.344e-102"
+      }
+     },
+     "0": {
+      "re": "2.486000227328705841263820146033026311990242601e-6",
+      "im": "2.299070118756968819942254302224438231326204717e-6",
+      "u_abs_35d": "1.2457357078788066752996837596514142e-50",
+      "u_abs": "1.25e-50",
+      "u_rel": "3.679e-45",
+      "numerical_zero": false,
+      "parts": {
+       "10x_alias": "2.457e-51",
+       "route_AB": "5.844e-74",
+       "master_AB": "3.060e-73",
+       "master_ser": "5.100e-62",
+       "half_ulp": "1.000e-50",
+       "dec_vs_mp": "7.344e-102"
+      }
+     }
+    },
+    "raw|mu2=1": {
+     "-4": {
+      "re": "-1.157988452631576153123048116758894506751500860e-54",
+      "im": "-1.213701170418019897800701179049290691260232720e-57",
+      "u_abs_35d": "5.8448420468549561203521532457266911e-53",
+      "u_abs": "5.87e-53",
+      "u_rel": null,
+      "numerical_zero": true,
+      "parts": {
+       "10x_alias": "5.845e-53",
+       "route_AB": "2.118e-76",
+       "master_AB": "2.120e-76",
+       "master_ser": "2.537e-65",
+       "half_ulp": "5.005e-99",
+       "dec_vs_mp": "7.344e-102"
+      }
+     },
+     "-3": {
+      "re": "1.297583814141250760203769573504284795946212324e-53",
+      "im": "1.235327666549347408628116528559205228402202999e-56",
+      "u_abs_35d": "6.7406787372955760831564163573243201e-52",
+      "u_abs": "6.75e-52",
+      "u_rel": null,
+      "numerical_zero": true,
+      "parts": {
+       "10x_alias": "6.741e-52",
+       "route_AB": "5.066e-75",
+       "master_AB": "6.236e-75",
+       "master_ser": "8.853e-64",
+       "half_ulp": "5.005e-98",
+       "dec_vs_mp": "7.344e-102"
+      }
+     },
+     "-2": {
+      "re": "-9.694681443712663279389547695710642623688530587e-53",
+      "im": "-9.233146580510160079247777935510915697671155755e-56",
+      "u_abs_35d": "5.8962824605706546311331010763570648e-51",
+      "u_abs": "5.90e-51",
+      "u_rel": null,
+      "numerical_zero": true,
+      "parts": {
+       "10x_alias": "5.896e-51",
+       "route_AB": "5.310e-74",
+       "master_AB": "9.757e-74",
+       "master_ser": "1.580e-62",
+       "half_ulp": "5.005e-98",
+       "dec_vs_mp": "7.344e-102"
+      }
+     },
+     "-1": {
+      "re": "5.419034676308897732612885438964379092324184194e-52",
+      "im": "5.437130848763233564732522931334141937349535542e-55",
+      "u_abs_35d": "4.1885122487728914345389216075481081e-50",
+      "u_abs": "4.19e-50",
+      "u_rel": null,
+      "numerical_zero": true,
+      "parts": {
+       "10x_alias": "4.189e-50",
+       "route_AB": "3.434e-73",
+       "master_AB": "1.089e-72",
+       "master_ser": "1.912e-61",
+       "half_ulp": "5.005e-97",
+       "dec_vs_mp": "7.344e-102"
+      }
+     },
+     "0": {
+      "re": "2.486000227328705841263820146033026311990242599e-6",
+      "im": "2.299070118756968819942254302224438231326204717e-6",
+      "u_abs_35d": "2.6350497326702557991282619774048474e-49",
+      "u_abs": "2.64e-49",
+      "u_rel": "7.782e-44",
+      "numerical_zero": false,
+      "parts": {
+       "10x_alias": "2.535e-49",
+       "route_AB": "1.564e-72",
+       "master_AB": "9.634e-72",
+       "master_ser": "1.753e-60",
+       "half_ulp": "1.000e-50",
+       "dec_vs_mp": "7.344e-102"
+      }
+     }
+    },
+    "exp|mu2=1": {
+     "-4": {
+      "re": "-1.098060542280007134613149695376360935776137659e-54",
+      "im": "-1.125940740384889509730260577935280708551986427e-57",
+      "u_abs_35d": "5.4563447174814163097276155484488036e-53",
+      "u_abs": "5.48e-53",
+      "u_rel": null,
+      "numerical_zero": true,
+      "parts": {
+       "10x_alias": "5.456e-53",
+       "route_AB": "2.118e-76",
+       "master_AB": "2.120e-76",
+       "master_ser": "2.537e-65",
+       "half_ulp": "5.005e-99",
+       "dec_vs_mp": "7.344e-102"
+      }
+     },
+     "-3": {
+      "re": "1.167361331704500009663058361888772614242292245e-53",
+      "im": "1.100310525450226816965090752105982087580183819e-56",
+      "u_abs_35d": "6.0884886556090578281710101679752711e-52",
+      "u_abs": "6.10e-52",
+      "u_rel": null,
+      "numerical_zero": true,
+      "parts": {
+       "10x_alias": "6.088e-52",
+       "route_AB": "4.822e-75",
+       "master_AB": "5.992e-75",
+       "master_ser": "8.560e-64",
+       "half_ulp": "5.005e-98",
+       "dec_vs_mp": "7.344e-102"
+      }
+     },
+     "-2": {
+      "re": "-8.272542047538082635596087603326981692858820826e-53",
+      "im": "-7.885954289809107301217765203674120204507522743e-56",
+      "u_abs_35d": "5.1561942843221075968961584168080412e-51",
+      "u_abs": "5.16e-51",
+      "u_rel": null,
+      "numerical_zero": true,
+      "parts": {
+       "10x_alias": "5.156e-51",
+       "route_AB": "4.739e-74",
+       "master_AB": "9.051e-74",
+       "master_ser": "1.480e-62",
+       "half_ulp": "5.005e-98",
+       "dec_vs_mp": "7.344e-102"
+      }
+     },
+     "-1": {
+      "re": "4.383384632349524736313360413221213671936880835e-52",
+      "im": "4.450488952559951627398622595938996096608830539e-55",
+      "u_abs_35d": "3.5512702659061830314247481463434482e-50",
+      "u_abs": "3.57e-50",
+      "u_rel": null,
+      "numerical_zero": true,
+      "parts": {
+       "10x_alias": "3.551e-50",
+       "route_AB": "2.854e-73",
+       "master_AB": "9.805e-73",
+       "master_ser": "1.735e-61",
+       "half_ulp": "5.005e-97",
+       "dec_vs_mp": "7.344e-102"
+      }
+     },
+     "0": {
+      "re": "2.486000227328705841263820146033026311990242600e-6",
+      "im": "2.299070118756968819942254302224438231326204717e-6",
+      "u_abs_35d": "2.1891192026007012501001979777970448e-49",
+      "u_abs": "2.20e-49",
+      "u_rel": "6.465e-44",
+      "numerical_zero": false,
+      "parts": {
+       "10x_alias": "2.089e-49",
+       "route_AB": "1.202e-72",
+       "master_AB": "8.440e-72",
+       "master_ser": "1.543e-60",
+       "half_ulp": "1.000e-50",
+       "dec_vs_mp": "7.344e-102"
+      }
+     }
+    }
+   },
+   "eps1_beyond_science_orders": {
+    "raw|mu=mt": {
+     "re": "-5.499954297616692379935786238534540808436898085e-6",
+     "im": "8.771810355638793866849253966740752938584399265e-6",
+     "u_abs_35d": "2.3395154651737226818338723094592394e-50",
+     "u_abs": "2.34e-50",
+     "u_rel": "2.260e-45",
+     "numerical_zero": false,
+     "parts": {
+      "10x_alias": "1.340e-50",
+      "route_AB": "8.547e-74",
+      "master_AB": "1.626e-72",
+      "master_ser": "2.223e-61",
+      "half_ulp": "1.000e-50",
+      "dec_vs_mp": "7.344e-102"
+     }
+    },
+    "exp|mu=mt": {
+     "re": "-2.630037749290890810260062087005002811502768436e-6",
+     "im": "1.142592893014589361270563062046472828783162637e-5",
+     "u_abs_35d": "6.5118077955604593139344026277936999e-50",
+     "u_abs": "6.53e-50",
+     "u_rel": "5.554e-45",
+     "numerical_zero": false,
+     "parts": {
+      "10x_alias": "1.012e-50",
+      "route_AB": "1.389e-73",
+      "master_AB": "1.218e-72",
+      "master_ser": "1.539e-61",
+      "half_ulp": "5.500e-50",
+      "dec_vs_mp": "7.344e-102"
+     }
+    },
+    "raw|mu2=1": {
+     "re": "-5.676151959735580649372657022156149166018312766e-5",
+     "im": "-3.863523801296794935864413608942332795723369870e-5",
+     "u_abs_35d": "1.4569471164490291520185501842548433e-48",
+     "u_abs": "1.49e-48",
+     "u_rel": "2.122e-44",
+     "numerical_zero": false,
+     "parts": {
+      "10x_alias": "1.357e-48",
+      "route_AB": "5.340e-72",
+      "master_AB": "7.093e-71",
+      "master_ser": "1.294e-59",
+      "half_ulp": "1.000e-49",
+      "dec_vs_mp": "7.344e-102"
+     }
+    },
+    "exp|mu2=1": {
+     "re": "-5.389160304903000492405084607003195366324899802e-5",
+     "im": "-3.598111943846084961278775943569935260798647160e-5",
+     "u_abs_35d": "1.1907403974509809243300660908086635e-48",
+     "u_abs": "1.20e-48",
+     "u_rel": "1.838e-44",
+     "numerical_zero": false,
+     "parts": {
+      "10x_alias": "1.091e-48",
+      "route_AB": "3.750e-72",
+      "master_AB": "6.051e-71",
+      "master_ser": "1.104e-59",
+      "half_ulp": "1.000e-49",
+      "dec_vs_mp": "7.344e-102"
+     }
+    }
+   },
+   "vanishing_orders_m8_to_m5": {
+    "raw|mu=mt": {
+     "-8": {
+      "abs": "0.000e+3",
+      "u_abs": "7.38e-102"
+     },
+     "-7": {
+      "abs": "3.314e-61",
+      "u_abs": "3.88e-60"
+     },
+     "-6": {
+      "abs": "9.242e-60",
+      "u_abs": "1.04e-55"
+     },
+     "-5": {
+      "abs": "5.167e-56",
+      "u_abs": "1.31e-54"
+     }
+    },
+    "exp|mu=mt": {
+     "-8": {
+      "abs": "0.000e+3",
+      "u_abs": "7.38e-102"
+     },
+     "-7": {
+      "abs": "3.314e-61",
+      "u_abs": "3.88e-60"
+     },
+     "-6": {
+      "abs": "8.873e-60",
+      "u_abs": "1.04e-55"
+     },
+     "-5": {
+      "abs": "5.166e-56",
+      "u_abs": "1.21e-54"
+     }
+    },
+    "raw|mu2=1": {
+     "-8": {
+      "abs": "0.000e+3",
+      "u_abs": "7.38e-102"
+     },
+     "-7": {
+      "abs": "3.314e-61",
+      "u_abs": "3.88e-60"
+     },
+     "-6": {
+      "abs": "1.594e-59",
+      "u_abs": "1.04e-55"
+     },
+     "-5": {
+      "abs": "5.192e-56",
+      "u_abs": "3.43e-54"
+     }
+    },
+    "exp|mu2=1": {
+     "-8": {
+      "abs": "0.000e+3",
+      "u_abs": "7.38e-102"
+     },
+     "-7": {
+      "abs": "3.314e-61",
+      "u_abs": "3.88e-60"
+     },
+     "-6": {
+      "abs": "1.556e-59",
+      "u_abs": "1.04e-55"
+     },
+     "-5": {
+      "abs": "5.190e-56",
+      "u_abs": "3.33e-54"
+     }
+    }
+   },
+   "producer_checks": {
+    "dec_vs_mpmath_abs_max": "7.344e-102",
+    "printed_shortfalls": 0,
+    "R_pole_order_max": 3,
+    "transport_violations": 0,
+    "transport_worst_ratio": "1.919e-2"
+   }
+  }
+ ]
+}

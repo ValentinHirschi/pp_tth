@@ -1,0 +1,1158 @@
+{
+ "schema": "m0d83a1568c-batchC2-6line-2graphs/verification-summary/v1",
+ "package": "benchmarks/m0d83a1568c-batchC2-6line-2graphs",
+ "verifier": "verify.py (Python 3 standard library only, offline, writes nothing unless --write-summary)",
+ "scope": "2 n_l^0 graphs (1 gg-two_loop_born-0 + 1 qqbar-two_loop_born-0) of family M0d83a1568c, chart FamId, batch C2 (7-line top on 6-line blocks 183/231; 6-line top 249), archived 500 GeV point, key (stable_id, cell), 4 charts x eps^-4..eps^0 (40 science entries) + eps^1 (8, supplementary) + eps^-8..eps^-5 (32 bounded entries)",
+ "producer_model": "Claude Opus 5.5",
+ "independent_reviewer_model": "GPT 6.3 Astra",
+ "verdict": "PASS-WITH-FINDINGS",
+ "dispositions": {
+  "release-with-label": 2,
+  "release": 0,
+  "withhold": 0
+ },
+ "post_dashboard_counts": [
+  2439,
+  4482
+ ],
+ "review_failed_or_unmet_first": [
+  "No unmet science gate. Eight imaginary components differ by over half a printed ULP between 100 and 160 digits. Seven exceed half a ULP comparing serialized values with 160 digits. All fit u_abs.",
+  "Master 102 is uniquely determined within the physical region expansion. Its first free hard and soft solves are square 7 by 7 at gauge orders 7 and 4. The broader recursion is constrained. Full rank follows from the exact indicial determinant. Direct tensor and soft symmetry checks agree within 4e-189 scaled. No mixed region survives the scaleless massless subintegral.",
+  "Unused +4 diagnostics for 104 and 105 exceed the extrapolated allowance in both fits. These masters enter D386 only through +2. The stand-alone closure also has two unused +15 excesses against the batch C1 master bank (benchmarks/m0d83a1568c-batchC1-6line-2graphs). No tail certification.",
+  "Single exporter implementation. Shared family and seed generation, pole planning and scalar Frobenius routines. Independent sparse elimination, Taylor kernel, numerator boundary calculation and contraction.",
+  "The producer changed the sensitivity rule after its original boundary perturbation threshold failed. Independent controls below test the equations directly."
+ ],
+ "standing_labels": [
+  "No certification of unused high-order master tails.",
+  "Archived 500 GeV point only. Gauge-dependent individual graph in Feynman gauge. No amplitude completion claim.",
+  "Bare signed complex unaveraged Born interference in GeV^-2 with unit couplings and factor two included. Fixed t Hooft-Veltman scheme. Raw and exponential measures at top mass and one GeV.",
+  "Empirical allowances include tenfold alias estimates and exclude upstream binary64 kinematic rounding. Numerical zeros are consistent with zero within allowance.",
+  "Single numerator implementation. No independent second exporter.",
+  "Science orders -4 through 0. Order +1 is supplementary. Digits beyond the allowance are informational."
+ ],
+ "label_rule": "Every graph inherits all 6 standing labels plus its per-graph additional_labels. Both graphs are cleared for release-with-label (GPT 6.3 Astra, PASS-WITH-FINDINGS, 2 of 2) using verbatim producer values from the pinned producer results file results_batchC2_6line.json.",
+ "additional_labels_by_graph": {
+  "D1314": [
+   "Seven-line graph using six-line sectors 183 and 231. Completes Batch B at 22 of 22.",
+   "2 imaginary 100 versus 160 digit differences above half a printed ULP, maximum 5.6494 ULP. 2 serialized differences above half a ULP."
+  ],
+  "D386": [
+   "Six-line top 249. Master 102 enters the differential system only. The graph has no direct 102 coefficient. Its finite term is insensitive to a chart swap within allowance, so the chart control uses +1.",
+   "6 imaginary 100 versus 160 digit differences above half a printed ULP, maximum 14.9216 ULP. 5 serialized differences above half a ULP."
+  ]
+ },
+ "concurrent_release_scope_note": "Scope note: with benchmarks/m0d83a1568c-batchB-5line-9graphs (9), benchmarks/m0d83a1568c-batchB2-5line-10graphs (10) and benchmarks/m0d83a1568c-batchC1-6line-2graphs (2), D1314 closes all 22 FamId graphs of M0d83a1568c batch B (22 of 22 = 100.0%). D386 is the first published graph with the 6-line top 249; the other 4 FamId graphs needing block 249, the 3 needing block 219, the 2 needing block 250, the 3 FamId graphs with the 7-line top mask 251 and the crossed-chart graphs remain open; after this package 81 of the 164 n_l^0 graphs of M0d83a1568c on the dashboard are public and 83 remain open.",
+ "findings": {
+  "a_graph_tops_and_master_blocks": {
+   "statement": "D1314 (gg) has a 7-line top (mask 247) whose largest required master blocks have 6 lines (183/231, the blocks first published with D557); it is the last open FamId graph of M0d83a1568c batch B. D386 (qqbar) has the 6-line top 249 and needs the master blocks 121, 185, 217, 248 and 249; it is the first graph with block 249 published. The merged master bank adds 17 masters to the bank of the earlier batch C1 release: 26 and 51 (sector 57), 36 (169), 94 and 95 (121), 96-102 (185), 103 (233) and 104-107 (the four 6-line masters of 249). Only the master orders used by these two graphs are certified; the blocks 219 and 250 and the 7-line top 251 needed by other open FamId graphs are not part of this package.",
+   "per_graph": {
+    "D1314": {
+     "top_lines": 7,
+     "top_mask": 247,
+     "largest_master_block_lines": 6,
+     "needed_master_blocks": [
+      151,
+      167,
+      179,
+      181,
+      182,
+      183,
+      199,
+      227,
+      229,
+      230,
+      231
+     ]
+    },
+    "D386": {
+     "top_lines": 6,
+     "top_mask": 249,
+     "largest_master_block_lines": 6,
+     "needed_master_blocks": [
+      121,
+      185,
+      217,
+      248,
+      249
+     ]
+    }
+   },
+   "new_master_indices_by_sector": {
+    "57": [
+     26,
+     51
+    ],
+    "121": [
+     94,
+     95
+    ],
+    "169": [
+     36
+    ],
+    "185": [
+     96,
+     97,
+     98,
+     99,
+     100,
+     101,
+     102
+    ],
+    "233": [
+     103
+    ],
+    "249": [
+     104,
+     105,
+     106,
+     107
+    ]
+   },
+   "first_block_249_graph": "D386",
+   "batchB_famid_closing_graph": "D1314",
+   "review_labels": {
+    "D1314": "Seven-line graph using six-line sectors 183 and 231. Completes Batch B at 22 of 22.",
+    "D386": "Six-line top 249. Master 102 enters the differential system only. The graph has no direct 102 coefficient. Its finite term is insensitive to a chart swap within allowance, so the chart control uses +1."
+   }
+  },
+  "b_print_digits_vs_160_digit_recomputation": {
+   "statement": "Eight imaginary components (2 of D1314, 6 of D386) differ by more than half a printed ULP between the producer's 100-digit contraction and the reviewer's 160-digit recomputation: D1314 at eps^-3 in exp|mu=mt and raw|mu=mt by 5.649 ULP each; D386 by 0.628 to 14.922 ULP (maximum exp|mu=mt eps^-1). Seven serialized 46-digit components differ from the 160-digit values by more than half a ULP: D1314 6.124 and 5.236 ULP (at most 1.233e-53 of u_abs), D386 0.546 to 15.250 ULP (at most 2.538e-51 of u_abs). Every difference is a tiny fraction of u_abs: 0 component, modulus, zero-floor, high-pole or transport shortfalls. The two D1314 components are imaginary parts of about 2e-59 next to a real part of about -1.95e-7 (eps^-3); every D386 entry concerned (eps^-3..eps^-1) is a numerical zero, consistent with zero within u_abs.",
+   "rows_100_vs_160_digits": [
+    {
+     "graph": "D1314",
+     "chart": "exp|mu=mt",
+     "order": -3,
+     "component": "im",
+     "ulp": 5.649,
+     "fraction_of_u_abs": 1.1367e-53,
+     "printed": "-2.503247240207466798557137121973048209605788197e-59",
+     "value_100_digits": "-2.503247240207466798557137121973048209605788197474938595381766135997114425233797303762595071361453111E-59",
+     "value_160_digits": "-2.5032472402074667985571371219730482096057882031243377591959156655e-59"
+    },
+    {
+     "graph": "D1314",
+     "chart": "raw|mu=mt",
+     "order": -3,
+     "component": "im",
+     "ulp": 5.649,
+     "fraction_of_u_abs": 8.9673e-54,
+     "printed": "-1.806424562174090478276040747811920927993088704e-59",
+     "value_100_digits": "-1.806424562174090478276040747811920927993088703586750599536175826136163050539719896666418627235668188E-59",
+     "value_160_digits": "-1.8064245621740904782760407478119209279930887092361497633503253556e-59"
+    },
+    {
+     "graph": "D386",
+     "chart": "exp|mu=mt",
+     "order": -3,
+     "component": "im",
+     "ulp": 0.628,
+     "fraction_of_u_abs": 1.7453e-51,
+     "printed": "1.603657447757902433715477465277051671085526823e-58",
+     "value_100_digits": "1.603657447757902433715477465277051671085526822670210844538164283089209371178874015821616311228119972E-58",
+     "value_160_digits": "1.6036574477579024337154774652770516710855268232985189634675625165e-58"
+    },
+    {
+     "graph": "D386",
+     "chart": "exp|mu=mt",
+     "order": -2,
+     "component": "im",
+     "ulp": 1.532,
+     "fraction_of_u_abs": 1.0353e-51,
+     "printed": "-2.864092822059951522912985602891990706692711808e-58",
+     "value_100_digits": "-2.864092822059951522912985602891990706692711808282115569117779109440133133626337797999982369579299226E-58",
+     "value_160_digits": "-2.8640928220599515229129856028919907066927118067498430476604752146e-58"
+    },
+    {
+     "graph": "D386",
+     "chart": "exp|mu=mt",
+     "order": -1,
+     "component": "im",
+     "ulp": 14.922,
+     "fraction_of_u_abs": 2.4828e-51,
+     "printed": "8.546104948364270031896045595922908606121897491e-58",
+     "value_100_digits": "8.546104948364270031896045595922908606121897490671303693353832756491626287193663190811119933050444348E-58",
+     "value_160_digits": "8.546104948364270031896045595922908606121897475749700290743267437e-58"
+    },
+    {
+     "graph": "D386",
+     "chart": "raw|mu=mt",
+     "order": -3,
+     "component": "im",
+     "ulp": 0.628,
+     "fraction_of_u_abs": 1.3512e-51,
+     "printed": "2.877254035790555342359508679222960918475188690e-58",
+     "value_100_digits": "2.877254035790555342359508679222960918475188689679785887744616798296826267599971593108049061432725573E-58",
+     "value_160_digits": "2.8772540357905553423595086792229609184751886903080940066740150317e-58"
+    },
+    {
+     "graph": "D386",
+     "chart": "raw|mu=mt",
+     "order": -2,
+     "component": "im",
+     "ulp": 0.807,
+     "fraction_of_u_abs": 4.117e-52,
+     "printed": "-5.416290929367096651510361778836807539668892998e-58",
+     "value_100_digits": "-5.416290929367096651510361778836807539668892998260741887782729351568951094272661162512405660114971145E-58",
+     "value_160_digits": "-5.4162909293670966515103617788368075396688929974538079435871534291e-58"
+    },
+    {
+     "graph": "D386",
+     "chart": "raw|mu=mt",
+     "order": -1,
+     "component": "im",
+     "ulp": 1.627,
+     "fraction_of_u_abs": 2.0442e-51,
+     "printed": "1.318429549805793732500948954269405956002900130e-57",
+     "value_100_digits": "1.318429549805793732500948954269405956002900129612951182477865527162201308223884133651627183522311995E-57",
+     "value_160_digits": "1.3184295498057937325009489542694059560029001279857681806754298238e-57"
+    }
+   ],
+   "rows_serialized_vs_160_digits": [
+    {
+     "graph": "D1314",
+     "chart": "exp|mu=mt",
+     "order": -3,
+     "component": "im",
+     "ulp": 6.124,
+     "fraction_of_u_abs": 1.2323e-53,
+     "printed": "-2.503247240207466798557137121973048209605788197e-59",
+     "recomputed_160_digits": "-2.5032472402074667985571371219730482096057882031243377591959156655e-59"
+    },
+    {
+     "graph": "D1314",
+     "chart": "raw|mu=mt",
+     "order": -3,
+     "component": "im",
+     "ulp": 5.236,
+     "fraction_of_u_abs": 8.3113e-54,
+     "printed": "-1.806424562174090478276040747811920927993088704e-59",
+     "recomputed_160_digits": "-1.8064245621740904782760407478119209279930887092361497633503253556e-59"
+    },
+    {
+     "graph": "D386",
+     "chart": "exp|mu=mt",
+     "order": -2,
+     "component": "im",
+     "ulp": 1.25,
+     "fraction_of_u_abs": 8.447e-52,
+     "printed": "-2.864092822059951522912985602891990706692711808e-58",
+     "recomputed_160_digits": "-2.8640928220599515229129856028919907066927118067498430476604752146e-58"
+    },
+    {
+     "graph": "D386",
+     "chart": "exp|mu=mt",
+     "order": -1,
+     "component": "im",
+     "ulp": 15.25,
+     "fraction_of_u_abs": 2.5375e-51,
+     "printed": "8.546104948364270031896045595922908606121897491e-58",
+     "recomputed_160_digits": "8.546104948364270031896045595922908606121897475749700290743267437e-58"
+    },
+    {
+     "graph": "D386",
+     "chart": "raw|mu=mt",
+     "order": -2,
+     "component": "im",
+     "ulp": 0.546,
+     "fraction_of_u_abs": 2.7867e-52,
+     "printed": "-5.416290929367096651510361778836807539668892998e-58",
+     "recomputed_160_digits": "-5.4162909293670966515103617788368075396688929974538079435871534291e-58"
+    },
+    {
+     "graph": "D386",
+     "chart": "raw|mu=mt",
+     "order": -1,
+     "component": "im",
+     "ulp": 2.014,
+     "fraction_of_u_abs": 2.5304e-51,
+     "printed": "1.318429549805793732500948954269405956002900130e-57",
+     "recomputed_160_digits": "1.3184295498057937325009489542694059560029001279857681806754298238e-57"
+    },
+    {
+     "graph": "D386",
+     "chart": "raw|mu2=1",
+     "order": -2,
+     "component": "im",
+     "ulp": 0.589,
+     "fraction_of_u_abs": 9.988e-52,
+     "printed": "-9.233146580510160079247777935510915697671155755e-56",
+     "recomputed_160_digits": null
+    }
+   ],
+   "component_shortfalls": 0,
+   "modulus_shortfalls": 0,
+   "review_labels": {
+    "D1314": "2 imaginary 100 versus 160 digit differences above half a printed ULP, maximum 5.6494 ULP. 2 serialized differences above half a ULP.",
+    "D386": "6 imaginary 100 versus 160 digit differences above half a printed ULP, maximum 14.9216 ULP. 5 serialized differences above half a ULP."
+   }
+  },
+  "c_master_102_boundary": {
+   "statement": "Master 102 (sector 185, numerator k.tb) is the first numerator master in a flowed system. The scalar region data of the producer's boundary tool gave inconsistent eta -> infinity blocks in sector 185, so its region coefficients were solved from the over-determined block recursion (full column rank); all 40 flows then have worst boundary residual <= 2^-583.3, and freeing the scalar masters 94, 96 and 104 as a control reproduces their boundary values to <= 2^-596 absolute. GPT 6.3 Astra independently proved the boundary unique: Master 102 is uniquely determined within the physical region expansion. Its first free hard and soft solves are square 7 by 7 at gauge orders 7 and 4. The broader recursion is constrained. Full rank follows from the exact indicial determinant. Direct tensor and soft symmetry checks agree within 4e-189 scaled. No mixed region survives the scaleless massless subintegral. The first free hard and soft systems are square 7 x 7 (masters 96-102) at gauge orders 7 and 4, 4,256 and 4,368 equations in 608 and 624 systems, with minimum singular-value ratios 0.4624 and 0.5938; the independent large-mass (direct tensor) and soft-symmetry calculations agree with the solved coefficients within 1.284e-191 and 3.916e-189 scaled, so no free parameter remains. A direct perturbation of the solved 102 coefficient by 1e-6 is rejected (normalized residual at least 4.554e-21, threshold 1e-100). Master 102 enters D386 only through the differential system: D386 has no direct 102 coefficient.",
+   "indicial": {
+    "gauge": [
+     -1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     -2
+    ],
+    "det": "(-4*e + z - 1)*(-3*e + z - 1)**6",
+    "hard": "(-2*e + z - 5)*(-e + z - 5)**6",
+    "soft": "(-4*e + z - 1)*(-3*e + z - 1)**6"
+   },
+   "regions": {
+    "hard_gauge_order_7": {
+     "k": 7,
+     "free": [
+      96,
+      97,
+      98,
+      99,
+      100,
+      101,
+      102
+     ],
+     "shape": [
+      7,
+      7
+     ],
+     "equations_checked": 4256,
+     "systems": 608,
+     "min_singular_value_ratio": 0.46240808245755183,
+     "max_relative_residual": 2.2991477612390713e-210,
+     "max_direct_scaled_error": 1.2842209348900762e-191,
+     "min_mutation_residual": 4.5541123660106255e-21
+    },
+    "soft_gauge_order_4": {
+     "k": 4,
+     "free": [
+      96,
+      97,
+      98,
+      99,
+      100,
+      101,
+      102
+     ],
+     "shape": [
+      7,
+      7
+     ],
+     "equations_checked": 4368,
+     "systems": 624,
+     "min_singular_value_ratio": 0.5938495164973113,
+     "max_relative_residual": 2.4761590614127927e-210,
+     "max_direct_scaled_error": 3.916037572463841e-189,
+     "min_mutation_residual": 9.341892656935396e-15
+    }
+   },
+   "max_direct_scaled_error": 3.916037572463841e-189,
+   "uniquely_determined": true,
+   "hidden_free_parameter": false,
+   "review_assessment": "Master 102 is uniquely determined within the physical region expansion. Its first free hard and soft solves are square 7 by 7 at gauge orders 7 and 4. The broader recursion is constrained. Full rank follows from the exact indicial determinant. Direct tensor and soft symmetry checks agree within 4e-189 scaled. No mixed region survives the scaleless massless subintegral.",
+   "review_label": "Six-line top 249. Master 102 enters the differential system only. The graph has no direct 102 coefficient. Its finite term is insensitive to a chart swap within allowance, so the chart control uses +1."
+  },
+  "d_shared_bank_and_unused_master_tails": {
+   "statement": "Merged master bank versus the bank of the earlier batch C1 release: all 88 shared masters identical, 0 allowance excesses in 3,520 comparisons. The separate stand-alone block-249 closure versus that bank: 2 excesses in 1,600 comparisons, both at the unused order +15 (masters 76 and 78, maximum ratio 1.1447); none through +4. The independent ODE found unused +4 excesses for masters 104 (ratio 166.2) and 105 (ratio 827.1) in both fits; these masters enter D386 only through +2. High-order master tails are not used and not certified (standing label 1).",
+   "merged_vs_batchC1_bank": {
+    "shared_masters": 88,
+    "identical": 88,
+    "checks": 3520,
+    "shortfalls": 0
+   },
+   "standalone_block249_closure_vs_batchC1_bank": {
+    "checks": 1600,
+    "shortfalls": 2,
+    "order": 15,
+    "masters": [
+     76,
+     78
+    ],
+    "maximum_ratio": 1.1447,
+    "through_plus_four_shortfalls": 0
+   },
+   "unused_plus_four_excesses": [
+    {
+     "master": 104,
+     "order": 4,
+     "ratio": 166.16
+    },
+    {
+     "master": 105,
+     "order": 4,
+     "ratio": 827.1
+    }
+   ],
+   "highest_order_used_by_masters_104_105": 2,
+   "certification": "No certification of unused high-order master tails."
+  },
+  "e_single_implementation_numerator_exporter": {
+   "statement": "Numerators come from one exporter implementation (standing label 5). Producer checks: the modular Feynman-rule check 0 failures, the binary64 check worst scaled error 3.388e-14 (D1314) and 3.606e-16 (D386), 8 of 8 exporter negative controls detected per graph. The reviewer audited the exporter records and replayed the modular check on graph and family samples with 0 mismatches; 128 Born Ward-identity amplitudes per graph vanish. The reviewer's checks share family and seed generation, pole planning and the scalar Frobenius routines with the producer; sparse elimination, Taylor kernel, the numerator boundary calculation and the contraction are independent.",
+   "per_graph": {
+    "D1314": {
+     "modular_feynman_rule_check_failures": 0,
+     "binary64_check_worst_scaled_error": "3.388e-14",
+     "exporter_negative_controls_detected": "8/8",
+     "review_modular_replay_graph_mismatches": 0,
+     "review_modular_replay_family_mismatches": 0,
+     "born_ward_amplitudes_checked": 128,
+     "born_ward_nonzero": 0
+    },
+    "D386": {
+     "modular_feynman_rule_check_failures": 0,
+     "binary64_check_worst_scaled_error": "3.606e-16",
+     "exporter_negative_controls_detected": "8/8",
+     "review_modular_replay_graph_mismatches": 0,
+     "review_modular_replay_family_mismatches": 0,
+     "born_ward_amplitudes_checked": 128,
+     "born_ward_nonzero": 0
+    }
+   }
+  },
+  "f_independent_cross_model_verification": {
+   "statement": "GPT 6.3 Astra verified the two graphs with code independent of the producer's compiled modular IBP engine: an unpruned C++ sparse GF(p) elimination of all twelve operators checked all 180 reduction coefficients (2 fresh primes per graph, disjoint from the producer's pools; 0 mismatches; no reported master a pivot); exact row-LCM verification of the 14 new rows performed 436 exact divisions (14 monic, 0 mismatches) and 114 differential-matrix checks matched; an independent 704-bit GMP Taylor integration on two radii (2^-25, 2^-24; degree 280) compared all 17 new masters at orders -4..+3 in 272 comparisons with 0 shortfalls (worst error 0.4376 of the allowance, master 95) plus 1,020 leave-one-out fit checks (maximum ratio 0.4825); a 160-digit contraction (170-digit cross-check) reproduced all 80 graph/chart/order rows with 0 component, modulus, zero-floor, high-pole or transport violations (max transport ratio 0.0199), and 6 of 6 negative-control types were rejected (perturbed master 93 or 104, doubled normalisation, swapped chart, a printed allowance lowered by one last-place unit, an extra IBP term, and the direct master-102 boundary perturbation). For D386 the chart-swap control uses order +1 because its finite term is insensitive to a chart swap within allowance.",
+   "ibp_coefficient_checks": {
+    "count": 180,
+    "failures": 0,
+    "primes_per_graph": 2,
+    "method": "unpruned sparse finite-field elimination, not the producer's compiled IBP engine"
+   },
+   "exact_lcm_divisions": {
+    "count": 436,
+    "failures": 0,
+    "monic": 14,
+    "rows": "94-107"
+   },
+   "differential_matrix_checks": {
+    "count": 114,
+    "failures": 0
+   },
+   "ode_master_comparisons": {
+    "count": 272,
+    "failures": 0,
+    "masters": 17,
+    "orders": "-4..+3",
+    "fractional_bits": 704,
+    "radii": [
+     "2^-25",
+     "2^-24"
+    ],
+    "degree": 280,
+    "max_error_over_allowance": 0.4376,
+    "shared_component": "scalar boundary recursion"
+   },
+   "ode_leave_one_out_fit_checks": {
+    "count": 1020,
+    "failures": 0,
+    "max_ratio": 0.4825
+   },
+   "contraction_chart_order_rows": {
+    "count": 80,
+    "failures": 0,
+    "decimal_digits": 160,
+    "crosscheck_digits": 170
+   },
+   "contraction_transport_checks": {
+    "count": 240,
+    "failures": 0,
+    "max_ratio": 0.0199
+   },
+   "negative_control_types": {
+    "count": 6,
+    "failures": 0,
+    "all_rejected": true
+   }
+  },
+  "g_scope_batchB_closure_block249_and_open_targets": {
+   "statement": "With benchmarks/m0d83a1568c-batchB-5line-9graphs (9), benchmarks/m0d83a1568c-batchB2-5line-10graphs (10) and benchmarks/m0d83a1568c-batchC1-6line-2graphs (2), D1314 closes all 22 FamId graphs of M0d83a1568c batch B (22 of 22 = 100.0%). D386 is 1 of the 5 FamId graphs needing block 249; the other 4 (D0707, D1754, D1811 gg; D170 qqbar) stay open, as do the 3 FamId graphs needing block 219 (D0811, D1861 gg; D309 qqbar), the 2 needing block 250 (D1479, D3687 gg), the 3 FamId graphs with the 7-line top mask 251 and the crossed-chart graphs.",
+   "batchB_famid_closure": "22 of 22",
+   "batchB_famid_open": [],
+   "block249_published": [
+    "D386"
+   ],
+   "block249_open": [
+    "D0707",
+    "D170",
+    "D1754",
+    "D1811"
+   ],
+   "open_famid_targets": [
+    "D0707",
+    "D0811",
+    "D1479",
+    "D170",
+    "D1754",
+    "D1811",
+    "D1861",
+    "D309",
+    "D3687"
+   ],
+   "open_famid_needing_mask_251": [
+    "D0761",
+    "D1839",
+    "D279"
+   ],
+   "family_after": "81 of 164 n_l^0 graphs of M0d83a1568c public, 83 open"
+  }
+ },
+ "checks": {
+  "manifest_and_pins": {
+   "pass": true,
+   "compared": 7,
+   "measured": {
+    "manifest_lines": 7,
+    "manifest_json_file_pins": 5,
+    "input_pins": 5,
+    "input_content_pins": 4
+   }
+  },
+  "schema": {
+   "pass": true,
+   "compared": 91,
+   "measured": {
+    "json_files": 4,
+    "charts": [
+     "raw|mu=mt",
+     "exp|mu=mt",
+     "raw|mu2=1",
+     "exp|mu2=1"
+    ],
+    "producer_chart_labels": {
+     "raw|mu=mt": "raw|mu=mt",
+     "exp|mu=mt": "exp|mu=mt",
+     "raw|mu2=1": "raw|mu2=1",
+     "exp|mu2=1": "exp|mu2=1"
+    },
+    "science_orders": "eps^-4..eps^0",
+    "kept_orders": "eps^-8..eps^-5 (|value| and u_abs, as serialized by the producer), eps^-4..eps^0, eps^1 (supplementary)"
+   }
+  },
+  "identity_and_counts": {
+   "pass": true,
+   "compared": 37,
+   "measured": {
+    "graphs": 2,
+    "per_cell": {
+     "gg-two_loop_born-0": 1,
+     "qqbar-two_loop_born-0": 1
+    },
+    "duplicates": 0,
+    "public_two_loop_counts": "2437 -> 2439 / 4482 (54.4%)",
+    "gg-two_loop_born-0": "1539 -> 1540 / 3313",
+    "qqbar-two_loop_born-0": "368 -> 369 / 639",
+    "family_M0d83a1568c_public": "79 -> 81 / 164 (83 open)",
+    "open_famid_targets_not_released": 9
+   }
+  },
+  "labels_credits_findings": {
+   "pass": true,
+   "compared": 66,
+   "measured": {
+    "standing_labels": 6,
+    "additional_labels": 4,
+    "review_failed_or_unmet_first_items": 5,
+    "producer": "Claude Opus 5.5",
+    "independent_reviewer": "GPT 6.3 Astra",
+    "verdict": "PASS-WITH-FINDINGS",
+    "findings": 7
+   }
+  },
+  "findings_content": {
+   "pass": true,
+   "compared": 107,
+   "measured": {
+    "new_master_indices": 17,
+    "rounding_rows_100_vs_160": 8,
+    "rounding_rows_serialized_vs_160": 7,
+    "max_rounding_fraction_of_u_abs": 2.5375e-51,
+    "master_102_direct_agreement_scaled": 3.916037572463841e-189,
+    "independent_counts": {
+     "ibp_coefficient_checks": 180,
+     "exact_lcm_divisions": 436,
+     "differential_matrix_checks": 114,
+     "ode_master_comparisons": 272,
+     "ode_leave_one_out_fit_checks": 1020,
+     "contraction_chart_order_rows": 80,
+     "contraction_transport_checks": 240,
+     "negative_control_types": 6
+    }
+   }
+  },
+  "values_verbatim_digests": {
+   "pass": true,
+   "compared": 5,
+   "measured": {
+    "graph_digests": 2,
+    "rule": "sha256 of compact sorted ASCII JSON of {values, eps1_beyond_science_orders, vanishing_orders_m8_to_m5}; equal graph by graph to the digest of the same block in the producer results file, pinned in this verifier"
+   }
+  },
+  "value_format": {
+   "pass": true,
+   "compared": 336,
+   "measured": {
+    "entries": 48,
+    "exact_zero_components": 0,
+    "rule": "re, im with 46 significant digits (exact zeros print as 0.000...e-N); u_abs_35d, u_abs, u_rel, numerical_zero, parts present"
+   }
+  },
+  "outward_rounded_uncertainty": {
+   "pass": true,
+   "compared": 144,
+   "measured": {
+    "entries": 48,
+    "rule": "Decimal(u_abs) >= Decimal.from_float(float(u_abs)) >= Decimal(u_abs_35d) > 0; sum of printed parts <= u_abs_35d within 4-digit print rounding; u_rel = u_abs_35d/|z| within print rounding",
+    "worst_u_rel_print_deviation": "3.293e-4"
+   }
+  },
+  "zero_floor": {
+   "pass": true,
+   "compared": 68,
+   "measured": {
+    "numerical_zeros": 20,
+    "rule": "numerical_zero <=> re^2 + im^2 <= u_abs_35d^2 (exact Decimal); on zeros u_abs^2 >= re^2 + im^2"
+   }
+  },
+  "vanishing_orders_m8_to_m5": {
+   "pass": true,
+   "compared": 32,
+   "measured": {
+    "entries": 32,
+    "max_abs": "9.106e-54",
+    "rule": "|value| <= u_abs for eps^-8..eps^-5 in all 4 charts (the producer serializes only |value| and u_abs at these orders)"
+   }
+  },
+  "constants": {
+   "pass": true,
+   "compared": 3,
+   "measured": {
+    "gamma_E_digits_checked": 50,
+    "L": "ln(1/m_t^2) = -1.031004839344312092303681578468e+1",
+    "m_t": "3048725841497293/17592186044416 = binary64(173.3)",
+    "decimal_precision": 120
+   }
+  },
+  "chart_transport": {
+   "pass": true,
+   "compared": 288,
+   "measured": {
+    "graphs": 2,
+    "ordered_chart_pairs": 12,
+    "complex_identities": 144,
+    "target_orders": "eps^-4..eps^1",
+    "worst_deviation_over_allowance": "1.941e-2",
+    "rule": "series of exp((c_b - c_a) eps) times chart a equals chart b order by order; c(raw|mu=mt) = -2 gamma_E, c(exp|mu=mt) = 0, c(raw|mu2=1) = 2L - 2 gamma_E, c(exp|mu2=1) = 2L, L = ln(1/m_t^2); allowance = u(b) + sum_k |g_k| u(a) + sum over eps^-8..eps^-5 of |g_k| (|value| + u); 120-digit Decimal"
+   }
+  },
+  "zero_overlap": {
+   "pass": true,
+   "compared": 10,
+   "measured": {
+    "internal_duplicates": 0,
+    "recorded_census": {
+     "files_scanned": 3944,
+     "value_overlaps_25_digits": 0,
+     "max_common_significant_digits_anywhere": 0,
+     "dashboard_key_collisions": 0
+    },
+    "tree_scan": {
+     "files_scanned": 3944,
+     "unreadable": 0,
+     "value_overlaps_25_digits": 0,
+     "max_common_significant_digits": 0,
+     "near_coincidences_15_to_24_digits": 0,
+     "dashboard_key_collisions": 0
+    }
+   }
+  },
+  "public_text_hygiene": {
+   "pass": true,
+   "compared": 95,
+   "measured": {
+    "files": 5,
+    "patterns": 19
+   }
+  },
+  "summary_consistency": {
+   "pass": true,
+   "compared": 0,
+   "measured": {
+    "skipped": "write mode or negative control"
+   }
+  }
+ },
+ "negative_controls": [
+  {
+   "mode": "manifest_tamper",
+   "mutation": "README.md changed without re-pinning",
+   "detected": true,
+   "caught_by": [
+    "manifest_and_pins"
+   ]
+  },
+  {
+   "mode": "value_tamper",
+   "mutation": "last digit of one D1314 Re changed, MANIFEST re-pinned, value digests not",
+   "detected": true,
+   "caught_by": [
+    "values_verbatim_digests"
+   ]
+  },
+  {
+   "mode": "value_tamper_resigned",
+   "mutation": "last digit of one D386 Re changed and every digest re-pinned (producer digests pinned in the verifier)",
+   "detected": true,
+   "caught_by": [
+    "values_verbatim_digests"
+   ]
+  },
+  {
+   "mode": "u_abs_minus_1ulp",
+   "mutation": "printed u_abs of D1314 raw|mu=mt eps^0 lowered by one unit in the last place",
+   "detected": true,
+   "caught_by": [
+    "values_verbatim_digests",
+    "outward_rounded_uncertainty"
+   ]
+  },
+  {
+   "mode": "zero_floor_breach",
+   "mutation": "numerical zero moved to twice its allowance",
+   "detected": true,
+   "caught_by": [
+    "values_verbatim_digests",
+    "zero_floor"
+   ]
+  },
+  {
+   "mode": "zero_flag_flip",
+   "mutation": "numerical_zero flag cleared on a numerical zero",
+   "detected": true,
+   "caught_by": [
+    "values_verbatim_digests",
+    "outward_rounded_uncertainty",
+    "zero_floor"
+   ]
+  },
+  {
+   "mode": "zero_flag_set",
+   "mutation": "numerical_zero flag set on the nonzero D386 exp|mu=mt eps^0 entry",
+   "detected": true,
+   "caught_by": [
+    "values_verbatim_digests",
+    "zero_floor"
+   ]
+  },
+  {
+   "mode": "chart_transport_break",
+   "mutation": "D1314 exp|mu2=1 eps^0 Im shifted by 50 u_abs, all digests re-pinned",
+   "detected": true,
+   "caught_by": [
+    "values_verbatim_digests",
+    "chart_transport"
+   ]
+  },
+  {
+   "mode": "qqbar_transport_break",
+   "mutation": "D386 raw|mu=mt eps^-1 Re shifted by 50 u_abs",
+   "detected": true,
+   "caught_by": [
+    "values_verbatim_digests",
+    "zero_floor",
+    "chart_transport"
+   ]
+  },
+  {
+   "mode": "eps1_transport_break",
+   "mutation": "D386 raw|mu2=1 eps^1 Re shifted by 50 u_abs",
+   "detected": true,
+   "caught_by": [
+    "values_verbatim_digests",
+    "chart_transport"
+   ]
+  },
+  {
+   "mode": "missing_graph",
+   "mutation": "last graph removed",
+   "detected": true,
+   "caught_by": [
+    "identity_and_counts",
+    "findings_content",
+    "values_verbatim_digests"
+   ]
+  },
+  {
+   "mode": "duplicate_graph",
+   "mutation": "last graph replaced by a copy of the first",
+   "detected": true,
+   "caught_by": [
+    "identity_and_counts",
+    "findings_content",
+    "values_verbatim_digests"
+   ]
+  },
+  {
+   "mode": "cell_count_swap",
+   "mutation": "the qqbar graph relabelled as gg (2 + 0)",
+   "detected": true,
+   "caught_by": [
+    "identity_and_counts",
+    "values_verbatim_digests"
+   ]
+  },
+  {
+   "mode": "open_target_released",
+   "mutation": "D386 listed among the open FamId targets",
+   "detected": true,
+   "caught_by": [
+    "identity_and_counts"
+   ]
+  },
+  {
+   "mode": "internal_duplicate_value",
+   "mutation": "D386 raw|mu=mt eps^0 Re replaced by the D1314 value",
+   "detected": true,
+   "caught_by": [
+    "values_verbatim_digests",
+    "outward_rounded_uncertainty",
+    "chart_transport",
+    "zero_overlap"
+   ]
+  },
+  {
+   "mode": "overlap_census_altered",
+   "mutation": "recorded overlap census set to one overlap",
+   "detected": true,
+   "caught_by": [
+    "zero_overlap"
+   ]
+  },
+  {
+   "mode": "mention_files_altered",
+   "mutation": "one recorded stable-id mention file removed",
+   "detected": true,
+   "caught_by": [
+    "zero_overlap"
+   ]
+  },
+  {
+   "mode": "missing_standing_label",
+   "mutation": "sixth standing label removed from results.json",
+   "detected": true,
+   "caught_by": [
+    "labels_credits_findings"
+   ]
+  },
+  {
+   "mode": "graph_label_dropped",
+   "mutation": "D1314 drops its first standing label",
+   "detected": true,
+   "caught_by": [
+    "labels_credits_findings"
+   ]
+  },
+  {
+   "mode": "additional_label_dropped",
+   "mutation": "D386 drops its rounding label",
+   "detected": true,
+   "caught_by": [
+    "labels_credits_findings"
+   ]
+  },
+  {
+   "mode": "additional_label_altered",
+   "mutation": "D1314 closure label changed from 22 of 22 to 21 of 22",
+   "detected": true,
+   "caught_by": [
+    "labels_credits_findings"
+   ]
+  },
+  {
+   "mode": "readme_label_missing",
+   "mutation": "fifth standing label removed from README.md",
+   "detected": true,
+   "caught_by": [
+    "labels_credits_findings"
+   ]
+  },
+  {
+   "mode": "readme_additional_label_missing",
+   "mutation": "block-249 label removed from the README section of D386",
+   "detected": true,
+   "caught_by": [
+    "labels_credits_findings"
+   ]
+  },
+  {
+   "mode": "readme_scope_note_missing",
+   "mutation": "concurrent-release scope note removed from README.md",
+   "detected": true,
+   "caught_by": [
+    "labels_credits_findings"
+   ]
+  },
+  {
+   "mode": "review_unmet_item_dropped",
+   "mutation": "last review failed_or_unmet_first item removed from results.json",
+   "detected": true,
+   "caught_by": [
+    "labels_credits_findings"
+   ]
+  },
+  {
+   "mode": "reviewer_credit_missing",
+   "mutation": "independent reviewer credit removed from README.md",
+   "detected": true,
+   "caught_by": [
+    "labels_credits_findings"
+   ]
+  },
+  {
+   "mode": "producer_credit_changed",
+   "mutation": "producer credit changed in results.json",
+   "detected": true,
+   "caught_by": [
+    "labels_credits_findings"
+   ]
+  },
+  {
+   "mode": "verdict_changed",
+   "mutation": "verdict changed to PASS in results.json",
+   "detected": true,
+   "caught_by": [
+    "labels_credits_findings"
+   ]
+  },
+  {
+   "mode": "eps_m5_breach",
+   "mutation": "eps^-5 |value| of D386 set to three times its allowance",
+   "detected": true,
+   "caught_by": [
+    "values_verbatim_digests",
+    "vanishing_orders_m8_to_m5"
+   ]
+  },
+  {
+   "mode": "science_order_missing",
+   "mutation": "eps^-4 removed from one chart of D1314",
+   "detected": true,
+   "caught_by": [
+    "schema",
+    "values_verbatim_digests",
+    "value_format",
+    "outward_rounded_uncertainty",
+    "zero_floor",
+    "chart_transport",
+    "zero_overlap"
+   ]
+  },
+  {
+   "mode": "eps1_dropped",
+   "mutation": "D386 supplementary eps^1 set to null",
+   "detected": true,
+   "caught_by": [
+    "schema",
+    "values_verbatim_digests",
+    "value_format",
+    "outward_rounded_uncertainty",
+    "zero_floor",
+    "chart_transport",
+    "zero_overlap"
+   ]
+  },
+  {
+   "mode": "bad_schema",
+   "mutation": "results.json schema version changed",
+   "detected": true,
+   "caught_by": [
+    "schema"
+   ]
+  },
+  {
+   "mode": "finding_dropped",
+   "mutation": "finding (c) master-102 boundary removed from results.json",
+   "detected": true,
+   "caught_by": [
+    "labels_credits_findings",
+    "findings_content"
+   ]
+  },
+  {
+   "mode": "precision_row_dropped",
+   "mutation": "one 100-vs-160-digit rounding row removed from finding (b)",
+   "detected": true,
+   "caught_by": [
+    "findings_content"
+   ]
+  },
+  {
+   "mode": "serialized_row_dropped",
+   "mutation": "one serialized-vs-160-digit rounding row removed from finding (b)",
+   "detected": true,
+   "caught_by": [
+    "findings_content"
+   ]
+  },
+  {
+   "mode": "precision_reference_moved",
+   "mutation": "D386 exp|mu=mt eps^-1 160-digit reference moved by 2 ULPs",
+   "detected": true,
+   "caught_by": [
+    "findings_content"
+   ]
+  },
+  {
+   "mode": "serialized_reference_moved",
+   "mutation": "D1314 exp|mu=mt eps^-3 160-digit reference moved beyond 1.24e-53 of u_abs",
+   "detected": true,
+   "caught_by": [
+    "findings_content"
+   ]
+  },
+  {
+   "mode": "master102_shape_altered",
+   "mutation": "master-102 soft system made non-square (8 x 7)",
+   "detected": true,
+   "caught_by": [
+    "findings_content"
+   ]
+  },
+  {
+   "mode": "master102_free_parameter",
+   "mutation": "master-102 finding claims a hidden free parameter",
+   "detected": true,
+   "caught_by": [
+    "findings_content"
+   ]
+  },
+  {
+   "mode": "master102_agreement_altered",
+   "mutation": "master-102 direct agreement weakened to 3.9e-150 scaled",
+   "detected": true,
+   "caught_by": [
+    "findings_content"
+   ]
+  },
+  {
+   "mode": "tail_count_altered",
+   "mutation": "stand-alone closure +15 excess count changed from 2 to 1",
+   "detected": true,
+   "caught_by": [
+    "findings_content"
+   ]
+  },
+  {
+   "mode": "plus_four_excess_dropped",
+   "mutation": "unused +4 excess of master 105 removed from finding (d)",
+   "detected": true,
+   "caught_by": [
+    "findings_content"
+   ]
+  },
+  {
+   "mode": "independent_count_altered",
+   "mutation": "independent IBP coefficient checks changed from 180 to 179",
+   "detected": true,
+   "caught_by": [
+    "findings_content"
+   ]
+  },
+  {
+   "mode": "ode_failures_altered",
+   "mutation": "independent ODE comparisons given one failure",
+   "detected": true,
+   "caught_by": [
+    "findings_content"
+   ]
+  },
+  {
+   "mode": "binary64_value_changed",
+   "mutation": "D1314 exporter binary64 check changed to 9.000e-15",
+   "detected": true,
+   "caught_by": [
+    "findings_content"
+   ]
+  },
+  {
+   "mode": "top_lines_altered",
+   "mutation": "D1314 top given 6 lines",
+   "detected": true,
+   "caught_by": [
+    "identity_and_counts"
+   ]
+  },
+  {
+   "mode": "block249_dropped",
+   "mutation": "six-line block 249 removed from D386",
+   "detected": true,
+   "caught_by": [
+    "identity_and_counts"
+   ]
+  },
+  {
+   "mode": "first_block249_graph_altered",
+   "mutation": "D1314 named as the first block-249 graph",
+   "detected": true,
+   "caught_by": [
+    "findings_content"
+   ]
+  },
+  {
+   "mode": "batchB_closure_altered",
+   "mutation": "finding (g) claims 21 of 22 batch B graphs closed",
+   "detected": true,
+   "caught_by": [
+    "findings_content"
+   ]
+  },
+  {
+   "mode": "recount_altered",
+   "mutation": "identity.json post-release total changed to 2,440",
+   "detected": true,
+   "caught_by": [
+    "identity_and_counts"
+   ]
+  },
+  {
+   "mode": "family_census_altered",
+   "mutation": "identity.json family open count changed to 82",
+   "detected": true,
+   "caught_by": [
+    "identity_and_counts"
+   ]
+  },
+  {
+   "mode": "internal_tag_leak",
+   "mutation": "internal reviewer task tag inserted into README.md",
+   "detected": true,
+   "caught_by": [
+    "public_text_hygiene"
+   ]
+  },
+  {
+   "mode": "internal_alias_leak",
+   "mutation": "internal bank alias inserted into README.md",
+   "detected": true,
+   "caught_by": [
+    "public_text_hygiene"
+   ]
+  },
+  {
+   "mode": "local_path_leak",
+   "mutation": "local filesystem path inserted into results.json",
+   "detected": true,
+   "caught_by": [
+    "public_text_hygiene"
+   ]
+  },
+  {
+   "mode": "input_pin_altered",
+   "mutation": "one input pin in manifest.json zeroed, MANIFEST re-pinned",
+   "detected": true,
+   "caught_by": [
+    "manifest_and_pins"
+   ]
+  }
+ ]
+}

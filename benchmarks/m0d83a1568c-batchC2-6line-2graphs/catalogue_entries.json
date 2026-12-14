@@ -1,0 +1,90 @@
+{
+ "schema": "m0d83a1568c-batchC2-6line-2graphs/catalogue-entries/v1",
+ "note": "Source rows in the schema of dashboard/catalogue.json 'sources' and the 2 status moves, for the dashboard steward to apply at the next recount, after the moves of benchmarks/m8fe7e9b8b1-batchA-crossed17 (17). Every path is a FILE. 'revision' is the release commit, recorded in the release receipt (a file cannot name its own commit). Not applied to dashboard/ by this release.",
+ "sources": [
+  {
+   "id": "m0d83a1568c-batchC2-6line-2graphs-readme",
+   "title": "M0d83a1568c batch C2, 2 n_l^0 graphs with 6-line master blocks (gg D1314 closes batch B, qqbar D386 first block 249; release with label) · README: gauge-dependent single-graph values, archived 500 GeV event, 6 standing labels and per-graph labels, review findings, identity and dashboard move",
+   "path": "benchmarks/m0d83a1568c-batchC2-6line-2graphs/README.md",
+   "revision": null
+  },
+  {
+   "id": "m0d83a1568c-batchC2-6line-2graphs-results",
+   "title": "M0d83a1568c batch C2, 2 n_l^0 graphs with 6-line master blocks (gg D1314 closes batch B, qqbar D386 first block 249; release with label) · results: values, uncertainties, labels, findings, dispositions",
+   "path": "benchmarks/m0d83a1568c-batchC2-6line-2graphs/results.json",
+   "revision": null
+  },
+  {
+   "id": "m0d83a1568c-batchC2-6line-2graphs-identity",
+   "title": "M0d83a1568c batch C2, 2 n_l^0 graphs with 6-line master blocks (gg D1314 closes batch B, qqbar D386 first block 249; release with label) · identity: (stable_id, cell), dashboard snapshot, pending moves, open FamId targets",
+   "path": "benchmarks/m0d83a1568c-batchC2-6line-2graphs/identity.json",
+   "revision": null
+  },
+  {
+   "id": "m0d83a1568c-batchC2-6line-2graphs-verification",
+   "title": "M0d83a1568c batch C2, 2 n_l^0 graphs with 6-line master blocks (gg D1314 closes batch B, qqbar D386 first block 249; release with label) · verification summary written by verify.py: checks and negative controls",
+   "path": "benchmarks/m0d83a1568c-batchC2-6line-2graphs/verification_summary.json",
+   "revision": null
+  },
+  {
+   "id": "m0d83a1568c-batchC2-6line-2graphs-verify",
+   "title": "M0d83a1568c batch C2, 2 n_l^0 graphs with 6-line master blocks (gg D1314 closes batch B, qqbar D386 first block 249; release with label) · standard-library verifier: pins, counts, labels, findings, outward rounding, zero floor, chart transport, zero overlap",
+   "path": "benchmarks/m0d83a1568c-batchC2-6line-2graphs/verify.py",
+   "revision": null
+  },
+  {
+   "id": "m0d83a1568c-batchC2-6line-2graphs-manifest",
+   "title": "M0d83a1568c batch C2, 2 n_l^0 graphs with 6-line master blocks (gg D1314 closes batch B, qqbar D386 first block 249; release with label) · manifest: input pins and per-graph value digests",
+   "path": "benchmarks/m0d83a1568c-batchC2-6line-2graphs/manifest.json",
+   "revision": null
+  }
+ ],
+ "dashboard_moves": {
+  "integral_family": "M0d83a1568c",
+  "new_graph_count": 2,
+  "applies_after": [
+   "benchmarks/m8fe7e9b8b1-batchA-crossed17"
+  ],
+  "cells": {
+   "gg-two_loop_born-0": {
+    "new": 1,
+    "complete_before": 1539,
+    "complete_after": 1540,
+    "total": 3313
+   },
+   "qqbar-two_loop_born-0": {
+    "new": 1,
+    "complete_before": 368,
+    "complete_after": 369,
+    "total": 639
+   }
+  },
+  "public_two_loop": {
+   "complete_before": 2437,
+   "complete_after": 2439,
+   "total": 4482
+  },
+  "family_M0d83a1568c": {
+   "public_before": 79,
+   "public_after": 81,
+   "total": 164,
+   "open_after": 83
+  },
+  "graphs": [
+   {
+    "stable_id": "f8b31209ce0943154c5e94d31599e8b2",
+    "cell": "gg-two_loop_born-0",
+    "display_name": "D1314",
+    "from": "not_started",
+    "to": "complete (release with label)"
+   },
+   {
+    "stable_id": "d6e802d3d3dabef00c0bf079f1a9dcdb",
+    "cell": "qqbar-two_loop_born-0",
+    "display_name": "D386",
+    "from": "not_started",
+    "to": "complete (release with label)"
+   }
+  ]
+ }
+}
