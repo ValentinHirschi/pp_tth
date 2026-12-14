@@ -1,0 +1,341 @@
+{
+ "schema": "frontC-wave1-15graphs-m5a08-m477/identity/v1",
+ "failed_or_unmet_first": [
+  "D3447 HELD from this release (release-steward decision, precision only): the 16th graph certified by Claude Opus 5.5 (release-with-label, exact outward u_abs) has worst u_abs/|X| = 1.87e-02 in exp|mu=mt and 1.85e-01 (a 19% relative error) in raw|mu2=1, from a 7.0e6 x reduction-coefficient cancellation in chart FamBeam (all masters well determined). It is held pending a higher-digit master refresh; no value, u_abs or stable id of D3447 is printed in this package (its eps^-2 and eps^-1 Re coincide with the shared poles printed for D3427), and it stays not_started in the dashboard. Its crossing partner D3427 carries the same eps^-2 and eps^-1 Re at 5.99e-06 relative precision (exp|mu=mt) and is released.",
+  "D3460 LOW PRECISION (release label): worst u_abs/|X| = 1.0e-3 in exp|mu=mt (9.92e-04) and 1.5e-3 in raw|mu2=1 (1.52e-03), from a 4.0e5 x reduction-coefficient cancellation in chart FamBeamHeavy; u_abs is exact and outward. The other 14 graphs have u_abs/|X| <= 1.1e-04 in every chart.",
+  "Within-set shared poles D3460/D3467 (label, never deduplicate): identical eps^-2 Re and eps^-1 Re. The certification states <= 1.8e-40 relative; the release recomputation from the printed values finds <= 2.8e-39 relative (largest at eps^-1, exp|mu=mt), still <= 1.5e-34 of the combined u_abs. The pair is clearly distinct at eps^0 and eps^+1 Re: up to 2.3e+04 x combined uncertainty (exp|mu=mt eps^+1), but only 9.05 x at the weakest (raw|mu2=1 eps^0; the mu2=1 charts give 9 to 59 x).",
+  "Analytic-check precision (honest scope): the double tadpoles agree with their closed forms to <= 1.96e-48, and 32 / 35 analytic checks pass <= 4e-48. The other 3 are unused tadpole x on-shell-bubble masters of the M5a08cd7164 FamId bank, which differ by 1.735e-44 at eps^+3 (1.9e-36 of the allowance). They have zero effect on any of the 15 graphs. The producer's worst-case 1.96e-48 is not a bound for every bank master.",
+  "Standing labels on every graph: single numerator exporter (no second numerator export, no clean-room numerator check); single-route RustFlow master uncertainty (A/B fits of one engine, empirical, verified_digits 10); archived500 only; same-checkpoint fresh-prime check (stored RustRed points at primes 900/901, 189,288 residues with 0 mismatches over the 16 certified graphs; no independent IBP reduction); 300 / 300 licensed Symbolica Q*L == P witnesses; bare per-graph gauge-dependent Born interference; master banks not shipped; transitive rug symbols in the hkc/RustFlow binaries (no direct rug calls).",
+  "Front tag: these are Front C gluon graphs (cell gg-two_loop_born-0). The certification run was dispatched as Front D Wave 3; the published record keeps the producer's front tag C.",
+  "Dashboard not updated by this commit (by design): 15 pending moves for the dashboard steward; public two-loop 2,586 -> 2,601 / 4,482 = 58.0%; gg-two_loop_born-0 1,658 -> 1,673 / 3,313."
+ ],
+ "key": "(stable_id, cell); display names are per cell",
+ "families": [
+  "M5a08cd7164"
+ ],
+ "base_revision": "119a12f123fe8d3920ac582f08705c569e7c8565",
+ "new_graph_count": 15,
+ "family_census": {
+  "by_family": {
+   "M5a08cd7164": {
+    "dashboard_n_l0_graphs_of_family": 48,
+    "public_before_this_package": 8,
+    "this_package": 15,
+    "public_after": 23,
+    "open_after": 25
+   }
+  },
+  "note": "n_l^0 graphs per integral family in the dashboard tables at the base revision (cells gg-two_loop_born-0 and qqbar-two_loop_born-0); no pending package moves (the dashboard tables at the base revision already count every earlier package)"
+ },
+ "dashboard_snapshot_by_cell": {
+  "gg-two_loop_born-0": {
+   "total": 3313,
+   "complete": 1658
+  },
+  "gg-two_loop_born-1": {
+   "total": 443,
+   "complete": 443
+  },
+  "qqbar-two_loop_born-0": {
+   "total": 639,
+   "complete": 398
+  },
+  "qqbar-two_loop_born-1": {
+   "total": 87,
+   "complete": 87
+  }
+ },
+ "dashboard_snapshot_total_complete": 2586,
+ "pending_moves_of_previous_packages": [],
+ "dashboard_counts": {
+  "before": {
+   "dashboard_complete": 2586,
+   "pending_moves": 0,
+   "total_complete": 2586,
+   "total_graphs": 4482,
+   "cells": {
+    "gg-two_loop_born-0": [
+     1658,
+     3313
+    ],
+    "qqbar-two_loop_born-0": [
+     398,
+     639
+    ]
+   }
+  },
+  "after": {
+   "total_complete": 2601,
+   "total_graphs": 4482,
+   "cells": {
+    "gg-two_loop_born-0": [
+     1673,
+     3313
+    ],
+    "qqbar-two_loop_born-0": [
+     398,
+     639
+    ]
+   }
+  }
+ },
+ "held_from_release": [
+  {
+   "display_name": "D3447",
+   "cell": "gg-two_loop_born-0",
+   "integral_family": "M5a08cd7164",
+   "integral_chart": "FamBeam",
+   "certification_disposition": "release-with-label (exact outward u_abs)",
+   "status": "held from this release; not_started in the dashboard",
+   "reason": "precision: max u_abs/|X| 1.87e-02 in exp|mu=mt and 1.85e-01 (19% relative error) in raw|mu2=1 from a 7.0e6 x reduction-coefficient cancellation in chart FamBeam; pending a higher-digit master refresh"
+  }
+ ],
+ "previously_published_keys": {
+  "graphs": 0,
+  "note": "0 of the 15 keys carries values in any benchmark result table at the base revision; all are not_started in the dashboard tables"
+ },
+ "zero_overlap": {
+  "base_revision": "119a12f123fe8d3920ac582f08705c569e7c8565",
+  "files_scanned": 6287,
+  "plain_files": 4596,
+  "gzip_files": 1682,
+  "xz_files": 9,
+  "read_errors": 0,
+  "bytes_scanned_decompressed": 2630945427,
+  "components_scanned": 936,
+  "signed_matches_ge16_digits": 0,
+  "unsigned_matches_ge16_digits": 0,
+  "allow_listed_matches_ge16_digits": 0,
+  "unexplained_matches_ge16_digits": 0,
+  "hits_at_12_digits": 0,
+  "hits_at_12_digits_by_order_part": {},
+  "finite_order_hits_at_12_digits": 0,
+  "allow_listed_tags": 0,
+  "explained_coincidence_tags_below_16_digits": 0,
+  "positive_controls": "real control (D2928|exp|mu=mt|0|re, a published value) found 2 times in 2 files; in-worker injections (signed and unsigned, plain, gzip, xz) fire in 8 / 8 workers",
+  "stable_id_metadata_mentions": 45,
+  "value_bearing_stable_id_mentions": 0,
+  "graph_id_overlap": 0,
+  "dashboard_key_collisions": 0,
+  "exception_records": 0,
+  "repository_guard_allow_listed_tables": 0,
+  "repository_guard_tables_simulated": 138,
+  "certification_scan": "0 numeric hits (>= 16 and 12-16 significant-figure classes) over 992 components of the 16 certified graphs in all 6287 tracked files at 119a12f1, plus HEAD blobs of 40 modified files, plain/.gz/.xz"
+ },
+ "graphs": [
+  {
+   "stable_id": "cf408d680e9a4215751edc2d1871554e",
+   "cell": "gg-two_loop_born-0",
+   "display_name": "D1435",
+   "front": "C",
+   "inventory_family": "two-loop-vertex-top-line",
+   "group": "two-loop-families",
+   "integral_family": "M5a08cd7164",
+   "integral_chart": "FamId",
+   "lines": 6,
+   "status_at_base_revision": "not_started"
+  },
+  {
+   "stable_id": "cb16c54c60a4e58db9a49663d33c2c7e",
+   "cell": "gg-two_loop_born-0",
+   "display_name": "D1438",
+   "front": "C",
+   "inventory_family": "two-loop-vertex-top-line",
+   "group": "two-loop-families",
+   "integral_family": "M5a08cd7164",
+   "integral_chart": "FamId",
+   "lines": 6,
+   "status_at_base_revision": "not_started"
+  },
+  {
+   "stable_id": "72fdd4cac8d9ffadd68de9eed9fef002",
+   "cell": "gg-two_loop_born-0",
+   "display_name": "D1466",
+   "front": "C",
+   "inventory_family": "two-loop-vertex-top-line",
+   "group": "two-loop-families",
+   "integral_family": "M5a08cd7164",
+   "integral_chart": "FamHeavy",
+   "lines": 6,
+   "status_at_base_revision": "not_started"
+  },
+  {
+   "stable_id": "edae48892c5f9223b6c9346dad6ad45c",
+   "cell": "gg-two_loop_born-0",
+   "display_name": "D1478",
+   "front": "C",
+   "inventory_family": "two-loop-vertex-top-line",
+   "group": "two-loop-families",
+   "integral_family": "M5a08cd7164",
+   "integral_chart": "FamBeam",
+   "lines": 6,
+   "status_at_base_revision": "not_started"
+  },
+  {
+   "stable_id": "c88f04026b2fd25f70b6bf4214833e20",
+   "cell": "gg-two_loop_born-0",
+   "display_name": "D1480",
+   "front": "C",
+   "inventory_family": "two-loop-vertex-top-line",
+   "group": "two-loop-families",
+   "integral_family": "M5a08cd7164",
+   "integral_chart": "FamHeavy",
+   "lines": 6,
+   "status_at_base_revision": "not_started"
+  },
+  {
+   "stable_id": "e7c00a5c09c923c73d8997541be903e4",
+   "cell": "gg-two_loop_born-0",
+   "display_name": "D1484",
+   "front": "C",
+   "inventory_family": "two-loop-vertex-top-line",
+   "group": "two-loop-families",
+   "integral_family": "M5a08cd7164",
+   "integral_chart": "FamBeamHeavy",
+   "lines": 6,
+   "status_at_base_revision": "not_started"
+  },
+  {
+   "stable_id": "4dacb061473f84759fcb1b30e4dd884e",
+   "cell": "gg-two_loop_born-0",
+   "display_name": "D1518",
+   "front": "C",
+   "inventory_family": "two-loop-vertex-top-line",
+   "group": "two-loop-families",
+   "integral_family": "M5a08cd7164",
+   "integral_chart": "FamBeam",
+   "lines": 6,
+   "status_at_base_revision": "not_started"
+  },
+  {
+   "stable_id": "08ea63db97c38c6de450d5679fa85f7e",
+   "cell": "gg-two_loop_born-0",
+   "display_name": "D1521",
+   "front": "C",
+   "inventory_family": "two-loop-vertex-top-line",
+   "group": "two-loop-families",
+   "integral_family": "M5a08cd7164",
+   "integral_chart": "FamBeam",
+   "lines": 6,
+   "status_at_base_revision": "not_started"
+  },
+  {
+   "stable_id": "b7c710f59e58ba0d013a28f2a66b2302",
+   "cell": "gg-two_loop_born-0",
+   "display_name": "D1549",
+   "front": "C",
+   "inventory_family": "two-loop-vertex-top-line",
+   "group": "two-loop-families",
+   "integral_family": "M5a08cd7164",
+   "integral_chart": "FamBeamHeavy",
+   "lines": 6,
+   "status_at_base_revision": "not_started"
+  },
+  {
+   "stable_id": "31cca1fdccbb5883e175737179d7075c",
+   "cell": "gg-two_loop_born-0",
+   "display_name": "D1561",
+   "front": "C",
+   "inventory_family": "two-loop-vertex-top-line",
+   "group": "two-loop-families",
+   "integral_family": "M5a08cd7164",
+   "integral_chart": "FamId",
+   "lines": 6,
+   "status_at_base_revision": "not_started"
+  },
+  {
+   "stable_id": "839fd228b0c12abf9b62fe45e0ef7120",
+   "cell": "gg-two_loop_born-0",
+   "display_name": "D1563",
+   "front": "C",
+   "inventory_family": "two-loop-vertex-top-line",
+   "group": "two-loop-families",
+   "integral_family": "M5a08cd7164",
+   "integral_chart": "FamBeamHeavy",
+   "lines": 6,
+   "status_at_base_revision": "not_started"
+  },
+  {
+   "stable_id": "f4837701572312276835d657e85536e4",
+   "cell": "gg-two_loop_born-0",
+   "display_name": "D1567",
+   "front": "C",
+   "inventory_family": "two-loop-vertex-top-line",
+   "group": "two-loop-families",
+   "integral_family": "M5a08cd7164",
+   "integral_chart": "FamHeavy",
+   "lines": 6,
+   "status_at_base_revision": "not_started"
+  },
+  {
+   "stable_id": "f5a725d581894f040c8f87f744f74c11",
+   "cell": "gg-two_loop_born-0",
+   "display_name": "D3427",
+   "front": "C",
+   "inventory_family": "two-loop-vertex-top-line",
+   "group": "two-loop-families",
+   "integral_family": "M5a08cd7164",
+   "integral_chart": "FamHeavy",
+   "lines": 6,
+   "status_at_base_revision": "not_started"
+  },
+  {
+   "stable_id": "5ead0bf2cd4dd82e60a7556fcb57d38b",
+   "cell": "gg-two_loop_born-0",
+   "display_name": "D3460",
+   "front": "C",
+   "inventory_family": "two-loop-vertex-top-line",
+   "group": "two-loop-families",
+   "integral_family": "M5a08cd7164",
+   "integral_chart": "FamBeamHeavy",
+   "lines": 6,
+   "status_at_base_revision": "not_started"
+  },
+  {
+   "stable_id": "0913928c67ff8d36fd1248aee33518cf",
+   "cell": "gg-two_loop_born-0",
+   "display_name": "D3467",
+   "front": "C",
+   "inventory_family": "two-loop-vertex-top-line",
+   "group": "two-loop-families",
+   "integral_family": "M5a08cd7164",
+   "integral_chart": "FamId",
+   "lines": 6,
+   "status_at_base_revision": "not_started"
+  }
+ ],
+ "overlap_exceptions": {
+  "note": "no match at 16 or more significant digits and no hit at 12 significant digits; the repository guard of verify.py allow-lists nothing",
+  "results_sha256": "dafb737dfba0a15a63d25493d2d5775a259336b7dc17ab22dd59252fce6ed39a",
+  "records": [],
+  "repository_guard_allow": {},
+  "certified_allow_list": [],
+  "certified_allow_list_note": "none (the certification: allow-list needed: none)"
+ },
+ "explained_coincidences_below_16_digits": [],
+ "shared_value_pairs": [
+  {
+   "kind": "crossing",
+   "graphs": [
+    "D3460",
+    "D3467"
+   ],
+   "shared_orders": [
+    "-2",
+    "-1"
+   ],
+   "separated_orders": [
+    "0",
+    "1"
+   ],
+   "min_separation_over_u": "5",
+   "min_separation_observed_over_u": "9.05",
+   "min_separation_at": "raw|mu2=1 eps^0 Re",
+   "max_separation_observed_over_u": "2.30e+04",
+   "max_separation_at": "exp|mu=mt eps^+1 Re",
+   "shared_max_rel": "2.85e-39",
+   "shared_max_over_combined_u": "1.52e-34",
+   "statement": "within-set crossing pair D3460 / D3467: identical eps^-2 Re and eps^-1 Re (shared poles, max relative difference 2.8e-39, at most 1.5e-34 of the combined u_abs, all 4 charts); clearly distinct at eps^0 and eps^+1 Re (9.05 x combined u_abs at the weakest, raw|mu2=1 eps^0; up to 2.3e+04 x, exp|mu=mt eps^+1); distinct stable IDs and propagator sets; never sum or deduplicate as one graph"
+  }
+ ]
+}
