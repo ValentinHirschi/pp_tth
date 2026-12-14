@@ -1,0 +1,308 @@
+{
+ "failed_or_unmet_first": [
+  "Release with label, not zero overlap: D3447 is release_shared_pole_allowlist at eps^-2 Re (28.13 digits) and eps^-1 Re (27.62-28.08 digits) ONLY (0 eps^0, 0 eps^+1, 0 Im matches). Both poles are shared, same exponent and same sign, with its same-family crossing partner D3427 (f5a725d581894f040c8f87f744f74c11) in benchmarks/frontC-wave1-15graphs-m5a08-m477/results.json: 2 certified allow-list links, 8 per-chart entries. The finite orders are cleanly separated in all four charts (eps^0 by 1.027e+2-2.791e+5 x the combined u_abs; eps^+1 by 5.803e+2-4.766e+5). Finite orders are never allow-listed.",
+  "Precision rescue of a previously held graph: D3447 was held from benchmarks/frontC-wave1-15graphs-m5a08-m477 for precision (eps^0 u_rel 1.87e-2 in exp|mu=mt and 1.85e-1 in raw|mu2=1). The rescued values reach eps^0 u_rel 2.0313e-05 (worst chart raw|mu2=1; exp|mu=mt 5.5362e-06). That package's record of the earlier hold is historical and is left unchanged; this package supersedes the hold.",
+  "Cross-check: the rescued values agree with GPT 6.3 Astra's earlier contraction of D3447 to 4.863e-32 max abs diff (max |Delta| / (u_A + u_B) = 2.730e-24, at least 25.50 agreeing digits at every genuine order). The producer milestone labelled 2.73e-24 as the max abs diff; the independent re-check by Gemini 4 Neon shows 2.730e-24 is the uncertainty-normalised ratio and 4.863e-32 the raw max abs diff (no impact on any published value).",
+  "M5a08cd7164 on-shell masters: D3447 (FamBeam) consumes 0 of the 3 M5a08cd7164 FamId tadpole x on-shell bubble(0, m_t; q^2 = m_t^2) masters flagged in the earlier M5a08cd7164 certification (exact propagated impact 0).",
+  "Pin correction acknowledged: the Batch B producer milestone has SHA-256 1b858f67a1bb56a0c3d1bf0304ca5df638a2c8ac1c2bd393717f3e7265a61608 (canonical content_sha256 83a1d48d6c615bab3dabf1ae9bb7cc53ec83179d8bcd62be956be66d9419910a); an earlier brief carried a transcription typo in hex digits 16-18. The certification resolved it, the release coordinator acknowledged the corrected value, and this package pins the corrected value.",
+  "Overlap scan: the certification scanned all 6,407 tracked blobs at 72118403 (0 read errors; positive controls fired): 40 resolved token matches, all D3447 eps^-2 / eps^-1 Re against D3427 and inside the certified allow-list; 0 finite matches; 0 cross-graph collisions with D3656 or D1276. The base of this commit (c6166a22) differs from the certification scan only by benchmarks/m8fe7-d3656-d1276-2graphs (D3656 and D1276, audited against D3447 in the certification), so no release-time allow-list addition was needed; the verifier's repository guard re-checks every benchmark value table at 12 digits.",
+  "Precision: all 40 chart x order entries (eps^-8..+1) carry the certified strict three-significant-digit outward u_abs and zero flags (0 shortfalls, 0 tightness diffs, 0 zero-floor violations; 12 exact-zero entries carry u_abs = 0).",
+  "Scope: single archived 500 GeV point; single numerator exporter; fresh primes 900 and 901 share the RustRed reduction checkpoint (no independent IBP solver); single RustFlow engine; no master bank shipped.",
+  "Certifier strings carried with worker tags, internal role codes and internal workspace directory names removed (meaning unchanged): 3 strings reworded; the certified allow-list block is carried with that rewording only, and its SHA-256 is pinned in verify.py.",
+  "Dashboard not updated by this commit (by design): 1 pending move for the dashboard steward after the move of benchmarks/m8fe7-d3656-d1276-2graphs; public two-loop 2,907 -> 2,908 / 4,482 (64.9%), open 1,575 -> 1,574."
+ ],
+ "schema": "m5a08-d3447-rescue-1graph/manifest/v1",
+ "producer_model": "Claude Opus 5.5",
+ "independent_producer_models": [
+  "GPT 6.3 Astra"
+ ],
+ "reviewer_models": [
+  "Gemini 4 Neon"
+ ],
+ "release_steward_model": "Claude Opus 5.5",
+ "base_revision": "c6166a2233f1444e4035405090ad8753ad7e8ff0",
+ "overlap_scan_revision": "c6166a2233f1444e4035405090ad8753ad7e8ff0",
+ "certification_scan_revision": "721184038676aedee266d9fa9310616e1c63f383",
+ "verdict": "1/1 release_shared_pole_allowlist (D3447), 0 withhold",
+ "inputs_sha256": {
+  "certification_milestone": "4a62377c9839efe30bd37fd11e25f922616ccc2898494898c2567d926d19de97",
+  "certified_release_manifest": "20e6cb3c11d721cc3c9c8d33d18b7bc811af55f5200bde0b8941621491420bba",
+  "certification_overlap_scan": "3bfb99b4290aa2e781f9b5b63f5ed9c64de5981490f39c870456b95e4b0fc0bc",
+  "certification_hkc_recheck": "ec24e5ef5cf8960de0c42183460916b5dfa46e0784a33e42e34fbf44f3477d7c",
+  "producer_batch_B_milestone": "1b858f67a1bb56a0c3d1bf0304ca5df638a2c8ac1c2bd393717f3e7265a61608",
+  "producer_results_D3447": "a89f40dc3b113bf9f51f2535bdd6b3d0deaa56831fe15bef258bcd65bc5111ad"
+ },
+ "inputs_note": "none of the pinned inputs is shipped; central values, route_AB, u_abs and zero flags are verbatim from the certified manifest (exact parity with the producer result files); the diagnostic u_abs is the outward six-significant-digit print of the certified diagnostic; master banks are not shipped",
+ "certifier_string_rewording": {
+  "count": 3,
+  "rule": "worker tags, internal role codes and internal workspace directory names removed from certifier strings; meaning unchanged"
+ },
+ "standing_labels": [
+  "Cross-model provenance & credits: produced by Claude Opus 5.5 (Batch A M8fe7e9b8b1 D3656/D1276 and Batch B M5a08cd7164 D3447 precision rescue; D3447 additionally cross-checked against GPT 6.3 Astra's earlier D3447 contraction to 4.863e-32 max abs diff, max |Delta|/(u_A+u_B) = 2.730e-24, >= 25.50 genuine agreeing digits) and independently certified in fresh context by Gemini 4 Neon (pure HEPKit hkc_v2 + 220-digit Python Decimal arithmetic audit, zero Cargo builds, zero bespoke physics solvers).",
+  "Bare, gauge-dependent single-graph full SU(3) Born interference 2 sum_{spins,colours} B^* M_G in GeV^-2 at archived500 only (m_t = binary64(173.3) GeV, unit couplings g_s = y_t = 1, 't Hooft-Veltman D_s = D = 4 - 2 eps, Feynman gauge). No channel totals, counterterms, or other kinematic points; uncertainties exclude upstream binary64 kinematic rounding.",
+  "One numerator exporter; stored fresh primes 900 and 901 (D3656: 14,500; D1276: 13,200; D3447: 19,380; 47,080 total checked, 0 mismatches) share the RustRed reduction checkpoint; no independent IBP solver.",
+  "Single pure-HEPKit RustFlow engine (0 binary64-corrupted bank files consumed; 84/84 masters verified under exact rational canonical Symanzik (U,F) identities across 34 SHA-verified upstream files; 22/22 factorizable T1xT1, T1xB, and BxB masters independently verified analytically in 140-digit Decimal within stored alias bounds). Fits A and B are two regulator fits of one engine; pre-built hkc_v2 links Symbolica with transitive rug symbols (zero direct rug calls). No master bank is shipped in public benchmark packages (provenance digests only).",
+  "Published orders eps^-8..+1 in all four charts (exp|mu=mt, raw|mu=mt, exp|mu2=1, raw|mu2=1). Master reads are restricted to the certified window eps^-4..+3 (max master order used at eps^+1 is +3 for D3656/D1276 with R valuation -2, and +2 for D3447 with R valuation -1). Keep strict three-significant-digit outward-rounded u_abs and numerical_zero flags across all 120 chart x order entries (0/120 shortfalls, 0/120 tightness diffs, 0/120 zero-floor violations). Digits beyond u_abs are informational; entries flagged numerical_zero carry no physical precision."
+ ],
+ "graph_standing_labels": {
+  "D3447": [
+   "Disposition: release_shared_pole_allowlist (eps^-2 Re and eps^-1 Re ONLY; 0 eps^0, 0 eps^+1, 0 Im hits). Disclose both allowlist links (8 per-chart entries) matching same-family crossing partner D3427 (f5a725d581894f040c8f87f744f74c11) in benchmarks/frontC-wave1-15graphs-m5a08-m477/results.json at eps^-2 Re (28.13 digits) and eps^-1 Re (27.62-28.08 digits). Finite orders are cleanly separated across all four charts (eps^0 by 1.027e+2-2.791e+5 combined u_abs; eps^+1 by 5.803e+2-4.766e+5 combined u_abs). Finite orders (eps^0, eps^+1) are never allow-listed.",
+   "Precision rescue of previously withheld D3447: eps^0 u_rel improved 1,370x-3,376x vs GPT 6.3 Astra's earlier contraction (exp|mu=mt: 1.869e-2 -> 5.536e-6; raw|mu2=1: 2.783e-2 -> 2.031e-5; worst overall raw|mu2=1 eps^-2: 1.850e-1 -> 1.597e-4), agreeing in value to 4.863e-32 max abs diff (max |Delta|/(u_prod+u_astra) = 2.730e-24, >= 25.50 genuine agreeing digits).",
+   "Does not consume any of the 3 M5a08cd7164 FamId tadpole x on-shell bubble(0, m_t; q^2=m_t^2) masters flagged in earlier M5a08 certification (0 propagated impact). Stable ID 937fb6a300d5686a46dc457280e00dab appears without numeric values only in dashboard/ (not_started), benchmarks/gg-factorized-top-current/fixtures/<routing-fixture>.json.gz, and benchmarks/frontC-wave1-15graphs-m5a08-m477/verify.py (withholding exclusion assertion)."
+  ]
+ },
+ "P4_allow_list": {
+  "D3447": {
+   "disposition": "release_shared_pole_allowlist",
+   "allowed_orders": [
+    -2,
+    -1
+   ],
+   "allowed_parts": [
+    "re"
+   ],
+   "finite_overlap_allowed": false,
+   "links": [
+    {
+     "graph": "D3447",
+     "graph_stable_id": "937fb6a300d5686a46dc457280e00dab",
+     "order": -2,
+     "component": "re",
+     "charts_matched": [
+      "exp|mu2=1",
+      "exp|mu=mt",
+      "raw|mu2=1",
+      "raw|mu=mt"
+     ],
+     "partner_file": "benchmarks/frontC-wave1-15graphs-m5a08-m477/results.json",
+     "partner_graph": "D3427",
+     "partner_stable_id": "f5a725d581894f040c8f87f744f74c11",
+     "partner_family": "M5a08cd7164",
+     "partner_cell": "gg-two_loop_born-0",
+     "partner_orders_matched": [
+      -2
+     ],
+     "same_exponent": true,
+     "same_sign": true,
+     "min_matching_digits": 28.13,
+     "max_matching_digits": 28.13,
+     "reaches_16_digits": true,
+     "min_eps0_sep_over_combined_u": "1.027e+2",
+     "eps0_sep_by_chart": {
+      "exp|mu=mt": "2.791e+5",
+      "raw|mu=mt": "1.391e+5",
+      "exp|mu2=1": "1.288e+2",
+      "raw|mu2=1": "1.027e+2"
+     },
+     "min_eps0_rel_diff": "2.639e-3",
+     "min_eps_p1_sep_over_combined_u": "5.803e+2",
+     "eps_p1_sep_by_chart": {
+      "exp|mu=mt": "4.766e+5",
+      "raw|mu=mt": "3.406e+5",
+      "exp|mu2=1": "7.281e+2",
+      "raw|mu2=1": "5.803e+2"
+     },
+     "sample_json_paths": [
+      "graphs/[12]/values/raw|mu=mt/-2/re",
+      "graphs/[12]/values/exp|mu=mt/-2/re"
+     ]
+    },
+    {
+     "graph": "D3447",
+     "graph_stable_id": "937fb6a300d5686a46dc457280e00dab",
+     "order": -1,
+     "component": "re",
+     "charts_matched": [
+      "exp|mu2=1",
+      "exp|mu=mt",
+      "raw|mu2=1",
+      "raw|mu=mt"
+     ],
+     "partner_file": "benchmarks/frontC-wave1-15graphs-m5a08-m477/results.json",
+     "partner_graph": "D3427",
+     "partner_stable_id": "f5a725d581894f040c8f87f744f74c11",
+     "partner_family": "M5a08cd7164",
+     "partner_cell": "gg-two_loop_born-0",
+     "partner_orders_matched": [
+      -1
+     ],
+     "same_exponent": true,
+     "same_sign": true,
+     "min_matching_digits": 27.62,
+     "max_matching_digits": 28.08,
+     "reaches_16_digits": true,
+     "min_eps0_sep_over_combined_u": "1.027e+2",
+     "eps0_sep_by_chart": {
+      "exp|mu=mt": "2.791e+5",
+      "raw|mu=mt": "1.391e+5",
+      "exp|mu2=1": "1.288e+2",
+      "raw|mu2=1": "1.027e+2"
+     },
+     "min_eps0_rel_diff": "2.639e-3",
+     "min_eps_p1_sep_over_combined_u": "5.803e+2",
+     "eps_p1_sep_by_chart": {
+      "exp|mu=mt": "4.766e+5",
+      "raw|mu=mt": "3.406e+5",
+      "exp|mu2=1": "7.281e+2",
+      "raw|mu2=1": "5.803e+2"
+     },
+     "sample_json_paths": [
+      "graphs/[12]/values/raw|mu=mt/-1/re",
+      "graphs/[12]/values/exp|mu=mt/-1/re"
+     ]
+    }
+   ],
+   "per_chart_entries": [
+    {
+     "graph": "D3447",
+     "chart": "exp|mu2=1",
+     "order": -2,
+     "component": "re",
+     "partner_file": "benchmarks/frontC-wave1-15graphs-m5a08-m477/results.json",
+     "partner_graph": "D3427",
+     "partner_stable_id": "f5a725d581894f040c8f87f744f74c11",
+     "partner_family": "M5a08cd7164",
+     "partner_cell": "gg-two_loop_born-0",
+     "same_exponent": true,
+     "same_sign": true,
+     "matching_digits": 28.13,
+     "reaches_16_digits": true
+    },
+    {
+     "graph": "D3447",
+     "chart": "exp|mu=mt",
+     "order": -2,
+     "component": "re",
+     "partner_file": "benchmarks/frontC-wave1-15graphs-m5a08-m477/results.json",
+     "partner_graph": "D3427",
+     "partner_stable_id": "f5a725d581894f040c8f87f744f74c11",
+     "partner_family": "M5a08cd7164",
+     "partner_cell": "gg-two_loop_born-0",
+     "same_exponent": true,
+     "same_sign": true,
+     "matching_digits": 28.13,
+     "reaches_16_digits": true
+    },
+    {
+     "graph": "D3447",
+     "chart": "raw|mu2=1",
+     "order": -2,
+     "component": "re",
+     "partner_file": "benchmarks/frontC-wave1-15graphs-m5a08-m477/results.json",
+     "partner_graph": "D3427",
+     "partner_stable_id": "f5a725d581894f040c8f87f744f74c11",
+     "partner_family": "M5a08cd7164",
+     "partner_cell": "gg-two_loop_born-0",
+     "same_exponent": true,
+     "same_sign": true,
+     "matching_digits": 28.13,
+     "reaches_16_digits": true
+    },
+    {
+     "graph": "D3447",
+     "chart": "raw|mu=mt",
+     "order": -2,
+     "component": "re",
+     "partner_file": "benchmarks/frontC-wave1-15graphs-m5a08-m477/results.json",
+     "partner_graph": "D3427",
+     "partner_stable_id": "f5a725d581894f040c8f87f744f74c11",
+     "partner_family": "M5a08cd7164",
+     "partner_cell": "gg-two_loop_born-0",
+     "same_exponent": true,
+     "same_sign": true,
+     "matching_digits": 28.13,
+     "reaches_16_digits": true
+    },
+    {
+     "graph": "D3447",
+     "chart": "exp|mu2=1",
+     "order": -1,
+     "component": "re",
+     "partner_file": "benchmarks/frontC-wave1-15graphs-m5a08-m477/results.json",
+     "partner_graph": "D3427",
+     "partner_stable_id": "f5a725d581894f040c8f87f744f74c11",
+     "partner_family": "M5a08cd7164",
+     "partner_cell": "gg-two_loop_born-0",
+     "same_exponent": true,
+     "same_sign": true,
+     "matching_digits": 28.07,
+     "reaches_16_digits": true
+    },
+    {
+     "graph": "D3447",
+     "chart": "exp|mu=mt",
+     "order": -1,
+     "component": "re",
+     "partner_file": "benchmarks/frontC-wave1-15graphs-m5a08-m477/results.json",
+     "partner_graph": "D3427",
+     "partner_stable_id": "f5a725d581894f040c8f87f744f74c11",
+     "partner_family": "M5a08cd7164",
+     "partner_cell": "gg-two_loop_born-0",
+     "same_exponent": true,
+     "same_sign": true,
+     "matching_digits": 27.62,
+     "reaches_16_digits": true
+    },
+    {
+     "graph": "D3447",
+     "chart": "raw|mu2=1",
+     "order": -1,
+     "component": "re",
+     "partner_file": "benchmarks/frontC-wave1-15graphs-m5a08-m477/results.json",
+     "partner_graph": "D3427",
+     "partner_stable_id": "f5a725d581894f040c8f87f744f74c11",
+     "partner_family": "M5a08cd7164",
+     "partner_cell": "gg-two_loop_born-0",
+     "same_exponent": true,
+     "same_sign": true,
+     "matching_digits": 28.08,
+     "reaches_16_digits": true
+    },
+    {
+     "graph": "D3447",
+     "chart": "raw|mu=mt",
+     "order": -1,
+     "component": "re",
+     "partner_file": "benchmarks/frontC-wave1-15graphs-m5a08-m477/results.json",
+     "partner_graph": "D3427",
+     "partner_stable_id": "f5a725d581894f040c8f87f744f74c11",
+     "partner_family": "M5a08cd7164",
+     "partner_cell": "gg-two_loop_born-0",
+     "same_exponent": true,
+     "same_sign": true,
+     "matching_digits": 27.78,
+     "reaches_16_digits": true
+    }
+   ]
+  }
+ },
+ "P4_allow_list_release_time_additions": [],
+ "guard_allow_list_normalised": {
+  "D3447": [
+   [
+    -2,
+    "re",
+    "benchmarks/frontC-wave1-15graphs-m5a08-m477/results.json"
+   ],
+   [
+    -1,
+    "re",
+    "benchmarks/frontC-wave1-15graphs-m5a08-m477/results.json"
+   ]
+  ]
+ },
+ "release_allow_list_note": "binding: the only tolerated repository matches of this package's values are the pole-order matches listed in guard_allow_list_normalised (graph, order, part, file), which is the certified P4_allow_list reduced to its files; finite orders (eps^0, eps^+1) are never allow-listed",
+ "intra_batch_disclosures": [],
+ "graph_values_sha256": {
+  "937fb6a300d5686a46dc457280e00dab": {
+   "gg-two_loop_born-0": "cfe6689dfb8445757cb16671cc7b0b4c33a690650859378f5794a5a03e8328f4"
+  }
+ },
+ "files_sha256": {
+  "README.md": "ada7aab48ddde8ff4738ed9e82b7132965e431167bbdacd488b4b9f04c2d1fcb",
+  "results.json": "be8efa5058ce2f62c97fc5a2fa970587660c439dcdd4d9c1805beb5bdf257852",
+  "identity.json": "0b032620128a5fce6903310d3c12fed08bbce9f247f61b316cc8998da78bc302",
+  "catalogue_entries.json": "f907f237abaa5496971d0119f2a3c6e642ba29fa7a2c97c3531a21dd6ab3ec9f",
+  "verify.py": "be847be37b62030e0d4e63f455a382f08ea07e6550f705ec13905b42272def1b"
+ }
+}

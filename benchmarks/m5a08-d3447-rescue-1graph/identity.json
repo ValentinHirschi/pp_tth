@@ -1,0 +1,107 @@
+{
+ "failed_or_unmet_first": [
+  "Release with label, not zero overlap: D3447 is release_shared_pole_allowlist at eps^-2 Re (28.13 digits) and eps^-1 Re (27.62-28.08 digits) ONLY (0 eps^0, 0 eps^+1, 0 Im matches). Both poles are shared, same exponent and same sign, with its same-family crossing partner D3427 (f5a725d581894f040c8f87f744f74c11) in benchmarks/frontC-wave1-15graphs-m5a08-m477/results.json: 2 certified allow-list links, 8 per-chart entries. The finite orders are cleanly separated in all four charts (eps^0 by 1.027e+2-2.791e+5 x the combined u_abs; eps^+1 by 5.803e+2-4.766e+5). Finite orders are never allow-listed.",
+  "Precision rescue of a previously held graph: D3447 was held from benchmarks/frontC-wave1-15graphs-m5a08-m477 for precision (eps^0 u_rel 1.87e-2 in exp|mu=mt and 1.85e-1 in raw|mu2=1). The rescued values reach eps^0 u_rel 2.0313e-05 (worst chart raw|mu2=1; exp|mu=mt 5.5362e-06). That package's record of the earlier hold is historical and is left unchanged; this package supersedes the hold.",
+  "Cross-check: the rescued values agree with GPT 6.3 Astra's earlier contraction of D3447 to 4.863e-32 max abs diff (max |Delta| / (u_A + u_B) = 2.730e-24, at least 25.50 agreeing digits at every genuine order). The producer milestone labelled 2.73e-24 as the max abs diff; the independent re-check by Gemini 4 Neon shows 2.730e-24 is the uncertainty-normalised ratio and 4.863e-32 the raw max abs diff (no impact on any published value).",
+  "M5a08cd7164 on-shell masters: D3447 (FamBeam) consumes 0 of the 3 M5a08cd7164 FamId tadpole x on-shell bubble(0, m_t; q^2 = m_t^2) masters flagged in the earlier M5a08cd7164 certification (exact propagated impact 0).",
+  "Pin correction acknowledged: the Batch B producer milestone has SHA-256 1b858f67a1bb56a0c3d1bf0304ca5df638a2c8ac1c2bd393717f3e7265a61608 (canonical content_sha256 83a1d48d6c615bab3dabf1ae9bb7cc53ec83179d8bcd62be956be66d9419910a); an earlier brief carried a transcription typo in hex digits 16-18. The certification resolved it, the release coordinator acknowledged the corrected value, and this package pins the corrected value.",
+  "Overlap scan: the certification scanned all 6,407 tracked blobs at 72118403 (0 read errors; positive controls fired): 40 resolved token matches, all D3447 eps^-2 / eps^-1 Re against D3427 and inside the certified allow-list; 0 finite matches; 0 cross-graph collisions with D3656 or D1276. The base of this commit (c6166a22) differs from the certification scan only by benchmarks/m8fe7-d3656-d1276-2graphs (D3656 and D1276, audited against D3447 in the certification), so no release-time allow-list addition was needed; the verifier's repository guard re-checks every benchmark value table at 12 digits.",
+  "Precision: all 40 chart x order entries (eps^-8..+1) carry the certified strict three-significant-digit outward u_abs and zero flags (0 shortfalls, 0 tightness diffs, 0 zero-floor violations; 12 exact-zero entries carry u_abs = 0).",
+  "Scope: single archived 500 GeV point; single numerator exporter; fresh primes 900 and 901 share the RustRed reduction checkpoint (no independent IBP solver); single RustFlow engine; no master bank shipped.",
+  "Certifier strings carried with worker tags, internal role codes and internal workspace directory names removed (meaning unchanged): 3 strings reworded; the certified allow-list block is carried with that rewording only, and its SHA-256 is pinned in verify.py.",
+  "Dashboard not updated by this commit (by design): 1 pending move for the dashboard steward after the move of benchmarks/m8fe7-d3656-d1276-2graphs; public two-loop 2,907 -> 2,908 / 4,482 (64.9%), open 1,575 -> 1,574."
+ ],
+ "schema": "m5a08-d3447-rescue-1graph/identity/v1",
+ "key": "(stable_id, cell); display names are per cell",
+ "families": [
+  "M5a08cd7164"
+ ],
+ "base_revision": "c6166a2233f1444e4035405090ad8753ad7e8ff0",
+ "overlap_scan_revision": "c6166a2233f1444e4035405090ad8753ad7e8ff0",
+ "certification_scan_revision": "721184038676aedee266d9fa9310616e1c63f383",
+ "new_graph_count": 1,
+ "family_census": {
+  "gg-two_loop_born-0/M5a08cd7164": {
+   "dashboard_n_l0_graphs_of_family_in_cell": 40,
+   "public_before_this_package": 23,
+   "this_package": 1,
+   "public_after": 24,
+   "open_after": 16
+  }
+ },
+ "dashboard_counts": {
+  "dashboard_snapshot_complete": 2905,
+  "pending_moves_of_previous_packages": [
+   {
+    "package": "benchmarks/m8fe7-d3656-d1276-2graphs",
+    "graphs": 2,
+    "cells": {
+     "gg-two_loop_born-0": 2
+    }
+   }
+  ],
+  "before": {
+   "total_complete": 2907,
+   "total_graphs": 4482,
+   "open": 1575,
+   "cells": {
+    "gg-two_loop_born-0": [
+     1934,
+     3313
+    ],
+    "qqbar-two_loop_born-0": [
+     443,
+     639
+    ]
+   }
+  },
+  "after": {
+   "total_complete": 2908,
+   "total_graphs": 4482,
+   "open": 1574,
+   "cells": {
+    "gg-two_loop_born-0": [
+     1935,
+     3313
+    ],
+    "qqbar-two_loop_born-0": [
+     443,
+     639
+    ]
+   }
+  },
+  "public_two_loop": {
+   "complete_before": 2907,
+   "complete_after": 2908,
+   "total": 4482
+  },
+  "cells": {
+   "gg-two_loop_born-0": {
+    "new": 1,
+    "complete_before": 1934,
+    "complete_after": 1935,
+    "total": 3313
+   }
+  },
+  "unchanged": {
+   "n_l^1 (gg-two_loop_born-1 + qqbar-two_loop_born-1)": [
+    530,
+    530
+   ]
+  }
+ },
+ "previously_published_keys": {
+  "graphs": 0,
+  "note": "every key is not_started in the dashboard tables at the base revision, not in any pending package, and no tracked value table holds a record under these keys"
+ },
+ "graphs": [
+  {
+   "display_name": "D3447",
+   "stable_id": "937fb6a300d5686a46dc457280e00dab",
+   "cell": "gg-two_loop_born-0",
+   "integral_family": "M5a08cd7164",
+   "integral_chart": "FamBeam",
+   "status_at_base_revision": "not_started"
+  }
+ ]
+}
