@@ -75,7 +75,7 @@ const key = async (code, shift = false) => {
 };
 
 const report = {};
-for (const width of [1920, 1440, 1024, 768, 375, 320]) {
+for (const width of [1920, 1440, 1280, 1024, 768, 390]) {
   await page("Emulation.setDeviceMetricsOverride", {width, height: 900, deviceScaleFactor: 1, mobile: width < 500});
   await page("Page.navigate", {url: pageURL});
   check(await waitFor("location.href !== 'about:blank' && document.readyState === 'complete' && !document.getElementById('results').hidden"), `${width}px: page did not render`);
@@ -285,7 +285,7 @@ for (const width of [1920, 1440, 1024, 768, 375, 320]) {
   if (state.programme?.present) {
     check(state.programme.beforeLiveRed, `${width}px: #programme-progress must appear before #livered`);
     check(state.programme.pillars === 4 && state.programme.barsOk, `${width}px: expected 4 pillar cards with valid bars, got ${state.programme.pillars}`);
-    check(state.programme.timelineRows >= 6 && state.programme.activeRows === 4 && state.programme.hasAllStatuses,
+    check(state.programme.timelineRows >= 6 && state.programme.activeRows === 2 && state.programme.hasAllStatuses,
       `${width}px: milestone timeline rows (${state.programme.timelineRows}) or statuses incomplete`);
     check(state.programme.extLinksSafe, `${width}px: external milestone/PR links missing or unsafe rel`);
     const cp = state.programme.critical;
