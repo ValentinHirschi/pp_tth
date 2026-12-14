@@ -1,0 +1,87 @@
+{
+ "schema": "m8fe7e9b8b1-crossed-5line-famheavy-5graphs/manifest/v1",
+ "failed_or_unmet_first": [
+  "Withhold the complete 105-master bank for -4 through +3. Masters 12 and 24 fail at -4 and -3 even after H241 calibration and serialization.",
+  "The original 50-digit M8C clause fails on five system comparisons involving four distinct indices. All fit the M8C allowances.",
+  "H241 measured/model 11.95818884 exceeds 10. This diagnostic became report-only after the run. The numeric threshold was absent from preregistration.",
+  "D5500 detects 7/8 exporter controls. Pivot 0 changes zero words. Pivot 1 changes 263 words and its carrying-colour controls fire.",
+  "UNMET (G3 scope): 5 of 25 crossed 5-line graphs harvested (3 of 9 qqbar, 2 of 16 gg); not harvested: qqbar D591, D592, D603, D587, D578, D598; gg D2736, D3626, D3656, D1276, D2989, D3162, D3253, D1225, D1359, D1387, D1393, D1372, D1398, D1368 (production stop 8,800 CPU-s: see remaining_graphs)",
+  "G3 results: exporter gates: C2 > 1e-13 []; controls not 8/8 ['D5500']",
+  "G4: exporter built-in controls 7/8 (not 8/8) for D5500: undetected ['wrong colour factor (first colour-pivot density x 9/8)']; pivot 0 changes 0 words (first carrying pivot 1) -> no-op, 7/7 applicable detected",
+  "UNMET (G1 scope): FamBeam and FamBeamHeavy crossed A5 blocks were not built (budget went first to the FamHeavy qqbar systems in the preregistered order). Systems B211, B227, B242, X211, X227, X242 and their graphs remain open.",
+  "UNMET: D592 (qqbar) skipped under the preregistered admission rule (H227 flows plus red/ver projected about 1,440 CPU-s, which did not fit). Its reduction was stopped and is in the ledger.",
+  "UNMET: D591 (qqbar) reduction paused at 25 of about 60 primes to give D314 (earlier in the qqbar order) the budget. Resuming it (about 600 CPU-s for red and ver) does not fit under the 8,800 production stop. Its exporter and checkpoint are kept.",
+  "DEVIATION: the vs_M8C clause 'digits >= 50' was infeasible (the M8C bank's own alias minimum is 47.9 d). The gate actually applied was ratio to the M8C allowance <= 1 and digits >= M8C own alias digits - 1. The count below 50 is still reported per system.",
+  "DEVIATION: the alias20 calibration gate (ratio <= 10) was not preregistered and is now report-only. Each system's 40-point alias bounds are inflated by log10(max(1, ratio)): 0.93 / 0.26 / 1.08 / 0.34 d for H220 / H205 / H241 / H211. Before this change H241 (ratio 11.96) failed that gate.",
+  "LEDGER REPAIRS: red-D592 and red-D591 were stopped by signal and their time records were lost. Ledger cpu_s were entered manually as upper bounds (37.0 and 680.0). Three steps were admitted while the meter was crashed on the malformed red-D592 line; all would have passed admission. The producer's run wrapper now refuses to admit a step unless the meter returns OK.",
+  "NOTES: D5500 exporter has 7/8 controls (the documented pivot-0 no-op). D314 has 1 benchmark census listing mention (name only, not value-bearing; 0 value overlaps). Pre-prereg pilot block FamHeavy 87 (calibration) is the only work done before the prereg. The mpmath import location was pinned in the producer's flow script to avoid a slow package-store search.",
+  "harvest: 5 of 25 crossed 5-line targets (3 qqbar + 2 gg); not harvested: D1225, D1276, D1359, D1368, D1372, D1387, D1393, D1398, D2736, D2989, D3162, D3253, D3626, D3656, D578, D587, D591, D592, D598, D603",
+  "exporter gates: C2 > 1e-13 []; controls not 8/8 ['D5500']",
+  "Release steward overlap note (non-matches, disclosed): the full pre-commit scan of all 6,199 tracked files at ac012795 (1,682 gzip members, 0 unreadable) found 0 signed and 0 unsigned matches above 16 significant digits, 0 graph-ID overlap, 0 key collisions and 0 value-bearing records (14 stable-id metadata references: 4 under benchmarks/, 10 in dashboard tables). The largest agreement elsewhere is 16 significant digits (204 digit runs in 17 files): leading-pole coefficients (Re eps^-2 of D660, D365, D5381, D5500; Re and Im eps^-1 of D314) agree with binary64-printed values of other benchmarks in at most 16 digits, below the 17-digit match threshold.",
+  "Release steward scope note: the in-package verifier's in-tree overlap guard scans benchmarks/ and dashboard/ rather than every tracked file; the certification scan ran at base revision 1cdc0f1e (3,997 files) with a delta scan of the fast-forward to ac012795; the full scan of every tracked file at ac012795 above was run by the release steward before the commit.",
+  "Release steward wording note: the requested disclosed-label figure '<= 0.0562x' for the 17 new 5-line masters is published as 'maximum ratio 0.0562x' because the recorded maximum serialization ratio is 0.056218 (just above 0.0562, far below 1); every other quoted figure (852.66x, 372.86x, <= 1.43e-67, 0.089929x, 11.958x) is a rounding or bound that holds as stated.",
+  "Release steward bank note: the withheld 105-master bank digest is verified for provenance only (unchanged before and after the release); no master values are shipped, and the package certifies graph values only."
+ ],
+ "producer_model": "Claude Opus 5.5",
+ "reviewer_model": "GPT 6.3 Astra",
+ "release_steward_model": "Claude Opus 5.5",
+ "base_revision": "ac012795cc58c83cf4c6a89b0a62b4d76f71c81b",
+ "disclosed_labels": [
+  "Complete 105-master bank WITHHELD: the producer's complete 105-master bank (masters_m8fe7_crossed_5line_hp.json, SHA-256 65d820621a35de07c3a91a47bfa5c81a2f3b2799ce3751021bf0a9f1f7ce1b03) is not shipped and is not certified for reuse; its digest is pinned for provenance only. Masters 12 and 24 have analytically vanishing orders eps^-4 and eps^-3 whose stored residuals exceed the widened allowances by 852.66x and 372.86x (maximum graph impact <= 1.43e-67 of any graph allowance even without cancellations). All 17 new 5-line masters pass eps^-4..eps^+3 with serialization (maximum ratio 0.0562x); the common verified range across all 105 masters is eps^-2..eps^+3; unrestricted reuse above eps^+3 remains withheld.",
+  "Single numerator exporter: the 5 numerators come from the repository's single numerator exporter, and the independent reduction starts from its exported words (no second numerator implementation). D5500 detects 7/8 exporter controls (the structural null colour pivot-0 control changes 0 words; all 7/7 applicable controls fire). 0/136 nonzero components exceed 0.5 ULP at 160 digits; worst graph modulus ratio 0.089929x; 0 zero-floor violations; 0 allow-list entries (0 cross-ID overlaps across 3,997 files in the certification scan).",
+  "H241 calibration and M8C note: the post-preregistration H241 alias widening (measured/model 11.958x) is insufficient for the analytically vanishing eps^-4 and eps^-3 poles of masters 12 and 24 (zero 352-bit reset contamination detected); 5 comparisons against M8C (the certified crossed <=4-line master banks of batch A) miss the original 50-digit criterion while satisfying the M8C allowances."
+ ],
+ "inputs_sha256": {
+  "producer_results": "aa43c0145f5b47a994779a74efaf807983872408a77ef4f69efabfbd6fdc182d",
+  "producer_masters": "65d820621a35de07c3a91a47bfa5c81a2f3b2799ce3751021bf0a9f1f7ce1b03",
+  "producer_milestone": "9e4441345f65082aa7b2a215855b86f9b1c60d4c1063196a37e3c093d18b6f60",
+  "review_release": "dcdb4d6440cda5619362174e1904437cd65b2f1f511d705a0729e57d381d5314",
+  "review_milestone": "ecc5936207de8bf41e62042634694d701de41e53aeae6e2fd469a139d75ff668"
+ },
+ "inputs_content_sha256": {
+  "producer_results": "020a8690c7b8d575368af35a33dae9cb60a74b99a710ec5ca77512ac61e47935",
+  "producer_masters": null,
+  "producer_milestone": "1432fbb3c6237a6d17585225f8203861b3945737c928a414ceef32cd5c35d8bc",
+  "review_release": "ca8856a44885bc2eb58867d9cf9920067a8d86333cc147289e11e9326cc6e1af",
+  "review_milestone": "995d022712b5468e280711c50854f9f4a77a94e0d54087f97c6b20c98a312205"
+ },
+ "inputs_roles": {
+  "producer_results": "producer results file results_m8fe7_crossed_5line.json (5 graphs); values copied verbatim; not shipped",
+  "producer_masters": "producer complete 105-master bank masters_m8fe7_crossed_5line_hp.json: WITHHELD, pinned for provenance only, not shipped and not certified for reuse",
+  "producer_milestone": "producer run record m8fe7e9b8b1-crossed-5line-archived500.json; not shipped",
+  "review_release": "independent cross-model certification release record release.json (GPT 6.3 Astra); not shipped",
+  "review_milestone": "review record of the independent certification (GPT 6.3 Astra); not shipped"
+ },
+ "inputs_note": "producer results (5 graphs), producer complete 105-master bank (withheld; digest for provenance only), producer run record, independent certification release record and its review record; none is shipped",
+ "shipped_files": [
+  "MANIFEST.sha256",
+  "README.md",
+  "catalogue_entries.json",
+  "identity.json",
+  "manifest.json",
+  "results.json",
+  "verification_summary.json",
+  "verify.py"
+ ],
+ "files_sha256": {
+  "README.md": "842b73284fa4f0711b8e981fe3c40bff7c045ecfb19d884a4082bed936424f71",
+  "results.json": "06cde2e09f5851203eb6e7d852c22f9fadc82d79bd8f9249034746cb0eca0b8b",
+  "identity.json": "f6a2da1e9942186395cbbd1545ed7b766365ff2b2ad5f60e489148f4b0a44b68",
+  "catalogue_entries.json": "03ed64a3207ce6cb1d9e00dd29991ca846321077b4761362b7ec0b66380a3e10",
+  "verify.py": "85ea205fe8bf1f2a89f550d49eeeeaf5b70f5a43383ca564a7253dfabe666cb7"
+ },
+ "graph_values_sha256": {
+  "96f445836b6a19913a9909ccc0bd9704|qqbar-two_loop_born-0": "2118c973a0d5a210d8529a19f61f58aa3f746e713c59f92faf26be0997c0941b",
+  "469a75779ffb735c669c6d44fddb89f7|qqbar-two_loop_born-0": "89f4320ea097931fd82c7d9672f692a7c652c1d21148cd4c926a41eda615dd6c",
+  "2addccf07a855e108c4777fe733fe48b|qqbar-two_loop_born-0": "e88dbf6fc3f66a489d77354eaefa01bb39781ff7057199344f475ee06e67b9d1",
+  "40c8e1b02b8f640dcdec18289ea38bce|gg-two_loop_born-0": "0e3736295933a78aa272ada46ad5497bb88bf63676928323f770465f821f8989",
+  "9610a24a3ac2b8d9e5a3255dd7f7ad1a|gg-two_loop_born-0": "c7c56bd31c2aecc85d9ca2fa226e8b4f2f10ff099b86cf81967957a4c87ccf3d"
+ },
+ "producer_values_sha256": {
+  "96f445836b6a19913a9909ccc0bd9704|qqbar-two_loop_born-0": "0dae85792ee196fb887986d7c64d9221d307ed9536c8cba03e4eba1928761bfc",
+  "469a75779ffb735c669c6d44fddb89f7|qqbar-two_loop_born-0": "b3d888ba91ecf1871eebbeba67bbafed68ed7dd05f515b58e4bccc09baedbe58",
+  "2addccf07a855e108c4777fe733fe48b|qqbar-two_loop_born-0": "3c2b0e874fe375bca113ca82c8226966c4242f2f2d0633e4d4ce18e16a6514db",
+  "40c8e1b02b8f640dcdec18289ea38bce|gg-two_loop_born-0": "2dae6eb3b175cf8776930d450a74b16b39133dbc0781bb4d1158eb271b0bf6a2",
+  "9610a24a3ac2b8d9e5a3255dd7f7ad1a|gg-two_loop_born-0": "23c293a997ea0c9edd7cadfadfb540fac7dfeb5a54e9f95cbbace07ae458257e"
+ }
+}

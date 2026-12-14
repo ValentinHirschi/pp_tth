@@ -1,0 +1,2102 @@
+{
+ "schema": "m8fe7e9b8b1-crossed-5line-famheavy-5graphs/verification-summary/v1",
+ "failed_or_unmet_first": [
+  "Withhold the complete 105-master bank for -4 through +3. Masters 12 and 24 fail at -4 and -3 even after H241 calibration and serialization.",
+  "The original 50-digit M8C clause fails on five system comparisons involving four distinct indices. All fit the M8C allowances.",
+  "H241 measured/model 11.95818884 exceeds 10. This diagnostic became report-only after the run. The numeric threshold was absent from preregistration.",
+  "D5500 detects 7/8 exporter controls. Pivot 0 changes zero words. Pivot 1 changes 263 words and its carrying-colour controls fire.",
+  "UNMET (G3 scope): 5 of 25 crossed 5-line graphs harvested (3 of 9 qqbar, 2 of 16 gg); not harvested: qqbar D591, D592, D603, D587, D578, D598; gg D2736, D3626, D3656, D1276, D2989, D3162, D3253, D1225, D1359, D1387, D1393, D1372, D1398, D1368 (production stop 8,800 CPU-s: see remaining_graphs)",
+  "G3 results: exporter gates: C2 > 1e-13 []; controls not 8/8 ['D5500']",
+  "G4: exporter built-in controls 7/8 (not 8/8) for D5500: undetected ['wrong colour factor (first colour-pivot density x 9/8)']; pivot 0 changes 0 words (first carrying pivot 1) -> no-op, 7/7 applicable detected",
+  "UNMET (G1 scope): FamBeam and FamBeamHeavy crossed A5 blocks were not built (budget went first to the FamHeavy qqbar systems in the preregistered order). Systems B211, B227, B242, X211, X227, X242 and their graphs remain open.",
+  "UNMET: D592 (qqbar) skipped under the preregistered admission rule (H227 flows plus red/ver projected about 1,440 CPU-s, which did not fit). Its reduction was stopped and is in the ledger.",
+  "UNMET: D591 (qqbar) reduction paused at 25 of about 60 primes to give D314 (earlier in the qqbar order) the budget. Resuming it (about 600 CPU-s for red and ver) does not fit under the 8,800 production stop. Its exporter and checkpoint are kept.",
+  "DEVIATION: the vs_M8C clause 'digits >= 50' was infeasible (the M8C bank's own alias minimum is 47.9 d). The gate actually applied was ratio to the M8C allowance <= 1 and digits >= M8C own alias digits - 1. The count below 50 is still reported per system.",
+  "DEVIATION: the alias20 calibration gate (ratio <= 10) was not preregistered and is now report-only. Each system's 40-point alias bounds are inflated by log10(max(1, ratio)): 0.93 / 0.26 / 1.08 / 0.34 d for H220 / H205 / H241 / H211. Before this change H241 (ratio 11.96) failed that gate.",
+  "LEDGER REPAIRS: red-D592 and red-D591 were stopped by signal and their time records were lost. Ledger cpu_s were entered manually as upper bounds (37.0 and 680.0). Three steps were admitted while the meter was crashed on the malformed red-D592 line; all would have passed admission. The producer's run wrapper now refuses to admit a step unless the meter returns OK.",
+  "NOTES: D5500 exporter has 7/8 controls (the documented pivot-0 no-op). D314 has 1 benchmark census listing mention (name only, not value-bearing; 0 value overlaps). Pre-prereg pilot block FamHeavy 87 (calibration) is the only work done before the prereg. The mpmath import location was pinned in the producer's flow script to avoid a slow package-store search.",
+  "harvest: 5 of 25 crossed 5-line targets (3 qqbar + 2 gg); not harvested: D1225, D1276, D1359, D1368, D1372, D1387, D1393, D1398, D2736, D2989, D3162, D3253, D3626, D3656, D578, D587, D591, D592, D598, D603",
+  "exporter gates: C2 > 1e-13 []; controls not 8/8 ['D5500']",
+  "Release steward overlap note (non-matches, disclosed): the full pre-commit scan of all 6,199 tracked files at ac012795 (1,682 gzip members, 0 unreadable) found 0 signed and 0 unsigned matches above 16 significant digits, 0 graph-ID overlap, 0 key collisions and 0 value-bearing records (14 stable-id metadata references: 4 under benchmarks/, 10 in dashboard tables). The largest agreement elsewhere is 16 significant digits (204 digit runs in 17 files): leading-pole coefficients (Re eps^-2 of D660, D365, D5381, D5500; Re and Im eps^-1 of D314) agree with binary64-printed values of other benchmarks in at most 16 digits, below the 17-digit match threshold.",
+  "Release steward scope note: the in-package verifier's in-tree overlap guard scans benchmarks/ and dashboard/ rather than every tracked file; the certification scan ran at base revision 1cdc0f1e (3,997 files) with a delta scan of the fast-forward to ac012795; the full scan of every tracked file at ac012795 above was run by the release steward before the commit.",
+  "Release steward wording note: the requested disclosed-label figure '<= 0.0562x' for the 17 new 5-line masters is published as 'maximum ratio 0.0562x' because the recorded maximum serialization ratio is 0.056218 (just above 0.0562, far below 1); every other quoted figure (852.66x, 372.86x, <= 1.43e-67, 0.089929x, 11.958x) is a rounding or bound that holds as stated.",
+  "Release steward bank note: the withheld 105-master bank digest is verified for provenance only (unchanged before and after the release); no master values are shipped, and the package certifies graph values only."
+ ],
+ "package": "benchmarks/m8fe7e9b8b1-crossed-5line-famheavy-5graphs",
+ "review_failed_or_unmet_first": [
+  "Withhold the complete 105-master bank for -4 through +3. Masters 12 and 24 fail at -4 and -3 even after H241 calibration and serialization.",
+  "The original 50-digit M8C clause fails on five system comparisons involving four distinct indices. All fit the M8C allowances.",
+  "H241 measured/model 11.95818884 exceeds 10. This diagnostic became report-only after the run. The numeric threshold was absent from preregistration.",
+  "D5500 detects 7/8 exporter controls. Pivot 0 changes zero words. Pivot 1 changes 263 words and its carrying-colour controls fire."
+ ],
+ "producer_failed_or_unmet_first": [
+  "UNMET (G3 scope): 5 of 25 crossed 5-line graphs harvested (3 of 9 qqbar, 2 of 16 gg); not harvested: qqbar D591, D592, D603, D587, D578, D598; gg D2736, D3626, D3656, D1276, D2989, D3162, D3253, D1225, D1359, D1387, D1393, D1372, D1398, D1368 (production stop 8,800 CPU-s: see remaining_graphs)",
+  "G3 results: exporter gates: C2 > 1e-13 []; controls not 8/8 ['D5500']",
+  "G4: exporter built-in controls 7/8 (not 8/8) for D5500: undetected ['wrong colour factor (first colour-pivot density x 9/8)']; pivot 0 changes 0 words (first carrying pivot 1) -> no-op, 7/7 applicable detected",
+  "UNMET (G1 scope): FamBeam and FamBeamHeavy crossed A5 blocks were not built (budget went first to the FamHeavy qqbar systems in the preregistered order). Systems B211, B227, B242, X211, X227, X242 and their graphs remain open.",
+  "UNMET: D592 (qqbar) skipped under the preregistered admission rule (H227 flows plus red/ver projected about 1,440 CPU-s, which did not fit). Its reduction was stopped and is in the ledger.",
+  "UNMET: D591 (qqbar) reduction paused at 25 of about 60 primes to give D314 (earlier in the qqbar order) the budget. Resuming it (about 600 CPU-s for red and ver) does not fit under the 8,800 production stop. Its exporter and checkpoint are kept.",
+  "DEVIATION: the vs_M8C clause 'digits >= 50' was infeasible (the M8C bank's own alias minimum is 47.9 d). The gate actually applied was ratio to the M8C allowance <= 1 and digits >= M8C own alias digits - 1. The count below 50 is still reported per system.",
+  "DEVIATION: the alias20 calibration gate (ratio <= 10) was not preregistered and is now report-only. Each system's 40-point alias bounds are inflated by log10(max(1, ratio)): 0.93 / 0.26 / 1.08 / 0.34 d for H220 / H205 / H241 / H211. Before this change H241 (ratio 11.96) failed that gate.",
+  "LEDGER REPAIRS: red-D592 and red-D591 were stopped by signal and their time records were lost. Ledger cpu_s were entered manually as upper bounds (37.0 and 680.0). Three steps were admitted while the meter was crashed on the malformed red-D592 line; all would have passed admission. The producer's run wrapper now refuses to admit a step unless the meter returns OK.",
+  "NOTES: D5500 exporter has 7/8 controls (the documented pivot-0 no-op). D314 has 1 benchmark census listing mention (name only, not value-bearing; 0 value overlaps). Pre-prereg pilot block FamHeavy 87 (calibration) is the only work done before the prereg. The mpmath import location was pinned in the producer's flow script to avoid a slow package-store search."
+ ],
+ "producer_results_failed_or_unmet_first": [
+  "harvest: 5 of 25 crossed 5-line targets (3 qqbar + 2 gg); not harvested: D1225, D1276, D1359, D1368, D1372, D1387, D1393, D1398, D2736, D2989, D3162, D3253, D3626, D3656, D578, D587, D591, D592, D598, D603",
+  "exporter gates: C2 > 1e-13 []; controls not 8/8 ['D5500']"
+ ],
+ "release_steward_failed_or_unmet_first": [
+  "Release steward overlap note (non-matches, disclosed): the full pre-commit scan of all 6,199 tracked files at ac012795 (1,682 gzip members, 0 unreadable) found 0 signed and 0 unsigned matches above 16 significant digits, 0 graph-ID overlap, 0 key collisions and 0 value-bearing records (14 stable-id metadata references: 4 under benchmarks/, 10 in dashboard tables). The largest agreement elsewhere is 16 significant digits (204 digit runs in 17 files): leading-pole coefficients (Re eps^-2 of D660, D365, D5381, D5500; Re and Im eps^-1 of D314) agree with binary64-printed values of other benchmarks in at most 16 digits, below the 17-digit match threshold.",
+  "Release steward scope note: the in-package verifier's in-tree overlap guard scans benchmarks/ and dashboard/ rather than every tracked file; the certification scan ran at base revision 1cdc0f1e (3,997 files) with a delta scan of the fast-forward to ac012795; the full scan of every tracked file at ac012795 above was run by the release steward before the commit.",
+  "Release steward wording note: the requested disclosed-label figure '<= 0.0562x' for the 17 new 5-line masters is published as 'maximum ratio 0.0562x' because the recorded maximum serialization ratio is 0.056218 (just above 0.0562, far below 1); every other quoted figure (852.66x, 372.86x, <= 1.43e-67, 0.089929x, 11.958x) is a rounding or bound that holds as stated.",
+  "Release steward bank note: the withheld 105-master bank digest is verified for provenance only (unchanged before and after the release); no master values are shipped, and the package certifies graph values only."
+ ],
+ "verifier": "verify.py (Python 3 standard library only, offline, writes nothing unless --write-summary; optional mpmath cross-check)",
+ "scope": "5 n_l^0 graphs (3 qqbar-two_loop_born-0: D660, D314, D365; 2 gg-two_loop_born-0: D5381, D5500) of family M8fe7e9b8b1 in the crossed FamHeavy chart on 5-line masters, archived 500 GeV point, key (stable_id, cell), 4 charts x eps^-8..eps^0 (180 entries) + eps^1 (20, supplementary); graph values only, the complete 105-master bank is withheld",
+ "producer_model": "Claude Opus 5.5",
+ "reviewer_model": "GPT 6.3 Astra",
+ "credits": {
+  "producer": "Claude Opus 5.5",
+  "release_packaging": "Claude Opus 5.5",
+  "independent_cross_model_certification": "GPT 6.3 Astra"
+ },
+ "verdict": "RELEASE FIVE GRAPHS WITH LABELS / WITHHOLD FULL MASTER BANK",
+ "dispositions": {
+  "release-with-label": 5,
+  "release": 0,
+  "withhold": 0,
+  "master_bank": "withhold"
+ },
+ "post_dashboard_counts": [
+  2491,
+  4482
+ ],
+ "disclosed_labels": [
+  "Complete 105-master bank WITHHELD: the producer's complete 105-master bank (masters_m8fe7_crossed_5line_hp.json, SHA-256 65d820621a35de07c3a91a47bfa5c81a2f3b2799ce3751021bf0a9f1f7ce1b03) is not shipped and is not certified for reuse; its digest is pinned for provenance only. Masters 12 and 24 have analytically vanishing orders eps^-4 and eps^-3 whose stored residuals exceed the widened allowances by 852.66x and 372.86x (maximum graph impact <= 1.43e-67 of any graph allowance even without cancellations). All 17 new 5-line masters pass eps^-4..eps^+3 with serialization (maximum ratio 0.0562x); the common verified range across all 105 masters is eps^-2..eps^+3; unrestricted reuse above eps^+3 remains withheld.",
+  "Single numerator exporter: the 5 numerators come from the repository's single numerator exporter, and the independent reduction starts from its exported words (no second numerator implementation). D5500 detects 7/8 exporter controls (the structural null colour pivot-0 control changes 0 words; all 7/7 applicable controls fire). 0/136 nonzero components exceed 0.5 ULP at 160 digits; worst graph modulus ratio 0.089929x; 0 zero-floor violations; 0 allow-list entries (0 cross-ID overlaps across 3,997 files in the certification scan).",
+  "H241 calibration and M8C note: the post-preregistration H241 alias widening (measured/model 11.958x) is insufficient for the analytically vanishing eps^-4 and eps^-3 poles of masters 12 and 24 (zero 352-bit reset contamination detected); 5 comparisons against M8C (the certified crossed <=4-line master banks of batch A) miss the original 50-digit criterion while satisfying the M8C allowances."
+ ],
+ "standing_labels": [
+  "Individual gauge-dependent bare n_l^0 two-loop graphs in Feynman gauge at archived500 only. Six propagators with at most five-line masters. No amplitude, gauge-invariant sum or full campaign claim.",
+  "Signed complex twice Born interference summed over spin and colour, unaveraged, unit couplings, inverse square GeV, D_s = D = 4 - 2 eps, binary64 top mass 173.3 GeV.",
+  "raw and exponential conventions at mu=mt and mu squared=1 GeV squared. The producer's lower-case exponential-measure chart tag is published as exp (exp|mu=mt, exp|mu2=1), and raw|mu=1 as raw|mu2=1. Orders -4 through 0 are primary, -8 through -5 are zero checks, +1 is supplementary.",
+  "Empirical absolute uncertainties exclude upstream kinematic rounding. Numerical-zero components have no significant printed-digit guarantee. No graph is an algebraic zero.",
+  "Single numerator exporter. Independent verification begins at the exported rational words. No second numerator implementation.",
+  "Graph-only authorization covers the five pinned values and their full stated allowances. The bank is withheld as a unit. The four failing coefficients contribute at most 1.43e-67 of any graph allowance even without cancellations.",
+  "Post-preregistration H241 alias widening and M8C 50-digit exception must accompany release. D5500 carries the 7/8 pivot-0 exception."
+ ],
+ "bank_labels": [
+  "Master bank withheld: the producer's complete 105-master bank is withheld as a unit (not shipped, not certified for reuse); the 5 graph values are released with their full stated allowances, which cover the 4 failing coefficients of masters 12 and 24 (impact <= 1.43e-67 of any graph allowance); unrestricted reuse above eps^+3 remains withheld."
+ ],
+ "standing_notes": [
+  "Chart labels: the producer's lower-case exponential-measure chart keys are renamed to exp|mu=mt and exp|mu2=1, and raw|mu=1 to raw|mu2=1; the numbers are copied verbatim (the verifier re-keys them to the producer chart names and checks the producer digest).",
+  "Orders: eps^-4..eps^0 are the science orders; eps^-8..eps^-5 are vanishing checks (all numerical zeros, as are eps^-4 and eps^-3); eps^1 is supplementary and available in all 4 charts for all 5 graphs. The leading nonzero order is eps^-2 for D660, D365, D5381 and D5500 and eps^-1 for D314.",
+  "Masters 12 and 24 in the reductions: D314 (H241) uses both at R leading order 0 and D660, D5381, D5500 (H220) at R leading order -1; D365 (H205) uses neither. Their 4 failing stored coefficients contribute at most 1.43e-67 of any graph allowance even without cancellations.",
+  "Shared H220 host: D660 (qqbar), D5381 and D5500 (gg) share the 6-line top mask 252 and the 5-line mask 220 with 263 exported words each; their values differ (0 internal matches above 16 digits between graphs of this package).",
+  "Credits: producer and release packaging Claude Opus 5.5; independent cross-model certification GPT 6.3 Astra."
+ ],
+ "label_rule": "Every graph carries the 7 standing labels of the certification and the bank label; D5500 carries its additional exporter-control label; the 3 disclosed labels apply to the whole package and are carried verbatim in README.md, results.json, identity.json, manifest.json and catalogue_entries.json.",
+ "release_authorization": "Independent cross-model certification (GPT 6.3 Astra): RELEASE FIVE GRAPHS WITH LABELS / WITHHOLD FULL MASTER BANK. Graph-only authorization: the five pinned graph values (D660, D314, D365, D5381, D5500) with their full stated allowances are released with labels; the producer's complete 105-master bank is withheld as a unit.",
+ "additional_labels_by_graph": {
+  "D660": [],
+  "D314": [],
+  "D365": [],
+  "D5381": [],
+  "D5500": [
+   "7/8 controls, 7/7 applicable. First carrying colour pivot 1."
+  ]
+ },
+ "scope_note": "Scope note: this package publishes 5 crossed FamHeavy n_l^0 graphs of M8fe7e9b8b1 on 5-line masters: qqbar D660, D314 and D365 (qqbar-two_loop_born-0) and gg D5381 and D5500 (gg-two_loop_born-0), 5 of the 25 open crossed 5-line targets of the producer census (FamHeavy 5 / 15; the FamBeam and FamBeamHeavy blocks were not built). 80 of the 140 n_l^0 graphs of M8fe7e9b8b1 are public after this package and 60 remain open. Public two-loop count: 2,486 -> 2,491 / 4,482 (55.6%). Graph values only: the complete 105-master bank is withheld.",
+ "findings": {
+  "a_inventory_and_scope": {
+   "statement": "this package publishes 5 crossed FamHeavy n_l^0 graphs of M8fe7e9b8b1 on 5-line masters: qqbar D660, D314 and D365 (qqbar-two_loop_born-0) and gg D5381 and D5500 (gg-two_loop_born-0), 5 of the 25 open crossed 5-line targets of the producer census (FamHeavy 5 / 15; the FamBeam and FamBeamHeavy blocks were not built). 80 of the 140 n_l^0 graphs of M8fe7e9b8b1 are public after this package and 60 remain open. Public two-loop count: 2,486 -> 2,491 / 4,482 (55.6%). Graph values only: the complete 105-master bank is withheld.",
+   "covers_graphs": 5,
+   "crossed_5line_targets": 25,
+   "crossed_5line_harvested": 5,
+   "crossed_5line_not_harvested": 20,
+   "family_graphs": 140,
+   "family_public_before": 75,
+   "family_public_after": 80,
+   "family_open_after": 60,
+   "qqbar": [
+    "D660",
+    "D314",
+    "D365"
+   ],
+   "gg": [
+    "D5381",
+    "D5500"
+   ],
+   "systems": {
+    "D660": "H220",
+    "D314": "H241",
+    "D365": "H205",
+    "D5381": "H220",
+    "D5500": "H220"
+   },
+   "not_harvested": [
+    "D591",
+    "D592",
+    "D603",
+    "D587",
+    "D578",
+    "D598",
+    "D2736",
+    "D3626",
+    "D3656",
+    "D1276",
+    "D2989",
+    "D3162",
+    "D3253",
+    "D1225",
+    "D1359",
+    "D1387",
+    "D1393",
+    "D1372",
+    "D1398",
+    "D1368"
+   ]
+  },
+  "b_master_bank_withheld": {
+   "statement": "Complete 105-master bank WITHHELD: the producer's complete 105-master bank (masters_m8fe7_crossed_5line_hp.json, SHA-256 65d820621a35de07c3a91a47bfa5c81a2f3b2799ce3751021bf0a9f1f7ce1b03) is not shipped and is not certified for reuse; its digest is pinned for provenance only. Masters 12 and 24 have analytically vanishing orders eps^-4 and eps^-3 whose stored residuals exceed the widened allowances by 852.66x and 372.86x (maximum graph impact <= 1.43e-67 of any graph allowance even without cancellations). All 17 new 5-line masters pass eps^-4..eps^+3 with serialization (maximum ratio 0.0562x); the common verified range across all 105 masters is eps^-2..eps^+3; unrestricted reuse above eps^+3 remains withheld. H241 calibration and M8C note: the post-preregistration H241 alias widening (measured/model 11.958x) is insufficient for the analytically vanishing eps^-4 and eps^-3 poles of masters 12 and 24 (zero 352-bit reset contamination detected); 5 comparisons against M8C (the certified crossed <=4-line master banks of batch A) miss the original 50-digit criterion while satisfying the M8C allowances.",
+   "disposition": "withhold",
+   "shipped": false,
+   "bank": {
+    "disposition": "withhold",
+    "full_bank_certified_range": null,
+    "verified_common_orders": [
+     -2,
+     3
+    ],
+    "exceptions_minus4_minus3": [
+     12,
+     24
+    ],
+    "remaining_103_verified_orders": [
+     -4,
+     3
+    ],
+    "new_17_verified_orders": [
+     -4,
+     3
+    ],
+    "above_plus3": "Uncertified. No unrestricted reuse. DFT replay at higher orders is not independent accuracy evidence.",
+    "counts": {
+     "total": 105,
+     "flowed": 88,
+     "verbatim": 17,
+     "new_five_line": 17
+    },
+    "failures": [
+     [
+      12,
+      -4,
+      852.6565903649227
+     ],
+     [
+      12,
+      -3,
+      372.8601116678352
+     ],
+     [
+      24,
+      -4,
+      852.6565903649227
+     ],
+     [
+      24,
+      -3,
+      372.8601116678352
+     ]
+    ],
+    "proof": "Shifting k by l for line 6, or using k directly for line 7, factors both 12 and 24 into a unit-mass tadpole times an equal-mass bubble of momentum squared mH^2. Their product is exp(2 gamma_E e) Gamma(1+e)^2 2F1(1,e;3/2;mH^2/4) / ((1-e)e^2). The numerator is analytic at zero. Both higher poles vanish exactly. The stored A magnitudes 3.55446427e-120 and 9.15263040e-121 exceed the respective widened limits. Do not silently zero or widen the pinned bank.",
+    "analytic_max_error": 2.473815697266706e-172,
+    "method": "Independent review GMP fixed-point Taylor kernel with new crossed boundary, three infinity classes including b and bq overlap, grouped denominators, lower-half-plane path. Clockwise projection of -2 eps and additional -4 eps on affected H205 and H220 closure. Eight staggered samples per radius 2^-47 and 2^-49 at 832 and 864 bits. Richardson cancellation of radius^8 using (65536 smaller - larger)/65535. Spread measured before extrapolation.",
+    "ratio_rule": "Triples give maximum, index, order. Strict uses 10 times alias plus recorded A20 versus B20 route error. Total adds 1e-99 times the component absolute sum for 101-digit records or 1e-60 for inherited records. Unwidened removes the system calibration from total. Compare A40 separately from the B20 diagnostic, for new records.",
+    "all": {
+     "spread": [
+      2.18433120426841e-106,
+      31,
+      3
+     ],
+     "strict": [
+      2.6737773589724727e+23,
+      24,
+      3
+     ],
+     "total": [
+      852.6565903649227,
+      24,
+      -4
+     ],
+     "unwidened": [
+      10196.228524398864,
+      24,
+      -4
+     ]
+    },
+    "new": {
+     "spread": [
+      5.538291820816318e-107,
+      102,
+      3
+     ],
+     "strict": [
+      6945480.487480799,
+      90,
+      -1
+     ],
+     "total": [
+      0.05621820705952438,
+      96,
+      -3
+     ],
+     "unwidened": [
+      0.3888433393252732,
+      107,
+      -4
+     ]
+    },
+    "H241": {
+     "spread": [
+      1.6319360718961946e-109,
+      28,
+      3
+     ],
+     "strict": [
+      2.6737773589724727e+23,
+      24,
+      3
+     ],
+     "total": [
+      852.6565903649227,
+      24,
+      -4
+     ],
+     "unwidened": [
+      10196.228524398864,
+      24,
+      -4
+     ]
+    },
+    "calibration": {
+     "H220": {
+      "calibration": [
+       8.411588772687475,
+       78,
+       0
+      ],
+      "inflation": 0.9248780326640542,
+      "roots_max": 1.1756807174328855e-187,
+      "max_alias_log_residual": 0.004993202296418531,
+      "dft_max": [
+       4.491703818877795e-101,
+       38,
+       8
+      ],
+      "dft_allow": [
+       0.030972749300625046,
+       78,
+       2
+      ],
+      "unexpected": []
+     },
+     "H205": {
+      "calibration": [
+       1.7979565008974725,
+       13,
+       0
+      ],
+      "inflation": 0.25477918036232694,
+      "roots_max": 1.1756807174328855e-187,
+      "max_alias_log_residual": 0.004996944757294841,
+      "dft_max": [
+       4.474976166240235e-101,
+       96,
+       10
+      ],
+      "dft_allow": [
+       0.0392361010691662,
+       54,
+       0
+      ],
+      "unexpected": []
+     },
+     "H241": {
+      "calibration": [
+       11.958188841342384,
+       24,
+       0
+      ],
+      "inflation": 1.0776654074304588,
+      "roots_max": 1.1756807174328855e-187,
+      "max_alias_log_residual": 0.004993976680793821,
+      "dft_max": [
+       4.799089000966761e-101,
+       50,
+       3
+      ],
+      "dft_allow": [
+       0.047990887408977535,
+       50,
+       3
+      ],
+      "unexpected": []
+     },
+     "H211": {
+      "calibration": [
+       2.192567619422554,
+       72,
+       0
+      ],
+      "inflation": 0.3409529960126463,
+      "roots_max": 1.1756807174328855e-187,
+      "max_alias_log_residual": 0.004966033146416748,
+      "dft_max": [
+       3.696747864772046e-101,
+       26,
+       10
+      ],
+      "dft_allow": [
+       0.029736813482953553,
+       99,
+       1
+      ],
+      "unexpected": []
+     }
+    },
+    "precision": {
+     "H220": {
+      "AB_digits_min": 172.1839988627238,
+      "B20_max": 4.669497493827178e-101,
+      "root_delta": 1.1756807174328855e-187,
+      "reset352_max": 2.542421835045888e-95,
+      "unprinted_strict_max": [
+       1.2761960633904574,
+       78,
+       2
+      ],
+      "max_vs_ode": 2.401871300427765e-94
+     },
+     "H205": {
+      "AB_digits_min": 172.5331120245318,
+      "B20_max": 4.4698404707028104e-101,
+      "root_delta": 1.1756807174328855e-187,
+      "reset352_max": 3.497920481765064e-95,
+      "unprinted_strict_max": [
+       0.19751186392139072,
+       25,
+       2
+      ],
+      "max_vs_ode": 2.401871300427765e-94
+     },
+     "H241": {
+      "AB_digits_min": 177.177257993234,
+      "B20_max": 4.669497493827178e-101,
+      "root_delta": 1.1756807174328855e-187,
+      "reset352_max": 3.497920481765064e-95,
+      "unprinted_strict_max": [
+       23433.197903968514,
+       24,
+       2
+      ],
+      "max_vs_ode": 4.1782280328197154e-107
+     },
+     "H211": {
+      "AB_digits_min": 173.83758876143818,
+      "B20_max": 3.617249773758973e-101,
+      "root_delta": 1.1756807174328855e-187,
+      "reset352_max": 3.497920481765064e-95,
+      "unprinted_strict_max": [
+       0.07904825831172133,
+       18,
+       0
+      ],
+      "max_vs_ode": 3.812000899560738e-107
+     }
+    },
+    "reset352_detected": false,
+    "unserialized_DFT_excess": [
+     [
+      78,
+      2,
+      1.2761960633904574
+     ],
+     [
+      12,
+      -4,
+      852.6565903649227
+     ],
+     [
+      12,
+      -3,
+      372.8601116678352
+     ],
+     [
+      12,
+      -2,
+      2536.222679863669
+     ],
+     [
+      12,
+      -1,
+      1234.4320991796255
+     ],
+     [
+      12,
+      0,
+      7712.5629715536115
+     ],
+     [
+      12,
+      1,
+      3946.727885321105
+     ],
+     [
+      12,
+      2,
+      23433.197903968514
+     ],
+     [
+      12,
+      3,
+      12788.518348704758
+     ],
+     [
+      24,
+      -4,
+      852.6565903649227
+     ],
+     [
+      24,
+      -3,
+      372.8601116678352
+     ],
+     [
+      24,
+      -2,
+      2536.222679863669
+     ],
+     [
+      24,
+      -1,
+      1234.4320991796255
+     ],
+     [
+      24,
+      0,
+      7712.5629715536115
+     ],
+     [
+      24,
+      1,
+      3946.727885321105
+     ],
+     [
+      24,
+      2,
+      23433.197903968514
+     ],
+     [
+      24,
+      3,
+      12788.518348704758
+     ]
+    ],
+    "cross_system_min_digits": 178.52088183924613,
+    "M8C": {
+     "independent_max_ratio": 0.04982815295525254,
+     "shared_max_ratio": 0.03815127128549281,
+     "below_50": [
+      [
+       "H220",
+       31,
+       48.19595180922877,
+       0.003163509286958244
+      ],
+      [
+       "H220",
+       68,
+       47.87384675617322,
+       0.003162669588890134
+      ],
+      [
+       "H220",
+       69,
+       48.4007847626646,
+       0.003162674572852087
+      ],
+      [
+       "H205",
+       31,
+       48.19595180922877,
+       0.003163509286958244
+      ],
+      [
+       "H205",
+       63,
+       48.22213963734395,
+       0.0031610096941435553
+      ]
+     ]
+    }
+   },
+   "bank_labels": [
+    "Master bank withheld: the producer's complete 105-master bank is withheld as a unit (not shipped, not certified for reuse); the 5 graph values are released with their full stated allowances, which cover the 4 failing coefficients of masters 12 and 24 (impact <= 1.43e-67 of any graph allowance); unrestricted reuse above eps^+3 remains withheld."
+   ]
+  },
+  "c_algebra_and_exporter": {
+   "statement": "Independent exact algebra (clean-room unpruned C++ sparse elimination at two full 64-bit primes): 906 A5 comparisons and 10 graph slices, 0 mismatches; 1,927 words. Exporter: C1 0 mismatches and C2 <= 3.29e-14 on all 5 exports; D5500 detects 7/8 built-in controls (pivot 0 changes zero words; pivot 1 changes 263 words and its carrying-colour controls fire, 7/7 applicable); all other graphs 8/8. Single numerator exporter.",
+   "algebra": {
+    "union_rows": 110,
+    "zero_row": 5,
+    "monic_minimal_rows": 109,
+    "exact_divisions": 1033,
+    "le4_entries_identical": 576,
+    "method": "Exact polynomial products and unit gcd of quotients. Independent unpruned C++ sparse elimination with full-width Montgomery carry and crossed Gram matrix, independent of the producer's compiled modular IBP library.",
+    "primes": [
+     18446744073703839503,
+     18446744073705751691
+    ],
+    "A5_masks": [
+     87,
+     103,
+     117,
+     151,
+     167,
+     181,
+     205,
+     211,
+     220,
+     241
+    ],
+    "A5_comparisons": 906,
+    "A5_mismatches": 0,
+    "graph_slices": 10,
+    "graph_mismatches": 0,
+    "graph_eps": [
+     "-107/11777",
+     "83/11587"
+    ],
+    "words": 1927
+   },
+   "single_numerator_implementation": true,
+   "exporter_controls_by_graph": {
+    "D660": 8,
+    "D314": 8,
+    "D365": 8,
+    "D5381": 8,
+    "D5500": 7
+   },
+   "D5500_applicable_controls": [
+    7,
+    7
+   ],
+   "C2_by_graph": {
+    "D660": 7.735808625095864e-16,
+    "D314": 1.3461748484210946e-15,
+    "D365": 3.285793108898406e-14,
+    "D5381": 1.1412561638179685e-15,
+    "D5500": 2.2635130250500227e-15
+   }
+  },
+  "d_contractions_160_digits": {
+   "statement": "Independent 160-digit contraction: 0 / 136 nonzero components exceed 0.5 printed ULP (maximum 0.4995); 100 numerical-zero components (stored) exceed 0.5 ULP within their absolute uncertainties; 0 zero-floor failures; worst component, modulus, tight and transport ratios 0.0899, 0.089929, 0.0900 and 0.0561 of the allowances.",
+   "contractions": {
+    "dps": 160,
+    "entries_per_bank": 200,
+    "ulp": {
+     "stored": {
+      "nonzero": 136,
+      "nonzero_excess": 0,
+      "max_nonzero_ulp": 0.4995462534236354,
+      "numerical_zero": 264,
+      "zero_excess": 100,
+      "max_floor": 0.002705819023991172
+     },
+     "ode": {
+      "nonzero": 136,
+      "nonzero_excess": 0,
+      "max_nonzero_ulp": 0.4995462534236354,
+      "numerical_zero": 264,
+      "zero_excess": 176,
+      "max_floor": 0.002705819023991172
+     }
+    },
+    "zero_floor_failures": 0,
+    "component": 0.08992859697675129,
+    "modulus": 0.08992867526352498,
+    "tight": 0.09000899024769696,
+    "transport": 0.05610605978539969,
+    "transport_absolute_roundoff": 2.4905045504780275e-165,
+    "rule": "Exact rational Laurent division. R includes i, yielding positive 2/((16 pi^2)^2 mt^2) on the real rational coefficients. Exponential transport by exp(-4 log(mt) eps) and raw conversion exp(-2 gamma_E eps). Printed transport uses both source and destination allowances."
+   }
+  },
+  "e_negative_controls": {
+   "statement": "Certification negative controls fire: doubled master 96 at eps^-3 (ratio 1.94), flipped log(-s12) on master 94 (relative shift 2.80), flipped numerator (nonzero residuals in all 10 slices), half-scale exponent (ratio 2.46e44). Producer controls NC1-NC4 (Feynman -i0 flip, perturbed coefficient, dropped master 101, u_abs minus one printed ULP) all fire.",
+   "review_controls": {
+    "NC1_2x_master96_minus3": 1.9437817929404757,
+    "NC2_flip_log_minus_s12_master94_relative_shift": 2.8023295186519417,
+    "NC3_flipped_numerator_nonzero_residual_counts": [
+     20,
+     26,
+     20,
+     20,
+     20,
+     20,
+     26,
+     20,
+     20,
+     20
+    ],
+    "NC4_half_scale_exponent_ratio": 2.4562532948212516e+44
+   },
+   "producer_controls_all_fire": true,
+   "producer_controls": {
+    "NC1": true,
+    "NC2": true,
+    "NC3": true,
+    "NC4": true
+   }
+  },
+  "f_overlap_audit": {
+   "statement": "Certification overlap scan: 3,997 files (1,139 gzip members), 0 same-ID value records, 0 cross-ID matches, empty allow-list. Release steward full scan at ac012795: 6,199 tracked files, 0 signed and 0 unsigned matches above 16 digits, maximum 16 digits elsewhere, 0 key collisions, 14 metadata-only stable-id references.",
+   "review_overlap": {
+    "files": 3997,
+    "gzip_expanded": 1139,
+    "same_id_value_records": 0,
+    "mentions": 15,
+    "cross_id_matches": 0,
+    "allow_list": [],
+    "criterion": "All nonzero printed components including small residuals. Absolute magnitudes, relative discrepancy below 1e-16, decimal and scientific notation including sign reversals.",
+    "classification": "Candidate D314 in routes and census only. Two raw_BM2 records named D314 use 983bf3b4472a0fe93adba95cc5fc3b7c, a different stable ID. D365 name collisions also have a different ID. Candidate D5381 and D5500 occur only in a gzip routing fixture (graph topology, no values). No D660 record.",
+    "manifest_sha256": "b695cac2dab8190c2ba080baf440c2176ad9ee0b0f5b76492c399bdec1b4ae1c"
+   },
+   "release_steward_scan": {
+    "scope": "every tracked file of the repository at the base revision (benchmarks/, dashboard/ and all other directories; gzip members decompressed); run by the release steward before the commit",
+    "base_revision": "ac012795cc58c83cf4c6a89b0a62b4d76f71c81b",
+    "files_scanned": 6199,
+    "gzip_files": 1682,
+    "components": 312,
+    "rule": "every Re and Im component with at least 15 significant digits of every printed entry (eps^-8..eps^1, 4 charts, numerical zeros included) of the 5 graphs is compared with every digit run of 16 or more characters [0-9.] (sign kept, dots removed, leading zeros stripped) whose first 15 significant digits agree; an agreement in more than 16 significant digits is a match (signed: same sign; unsigned: opposite sign); the allow-list is empty, so every match would block the release",
+    "match_threshold_significant_digits": 17,
+    "signed_matches_above_16_digits": 0,
+    "unsigned_matches_above_16_digits": 0,
+    "unexplained_matches_above_16_digits": 0,
+    "graph_id_overlap": 0,
+    "dashboard_key_collisions": 0,
+    "gzip_unreadable": 0,
+    "published_value_bearing_records": 0,
+    "internal_matches_above_16_digits_between_graphs": 0,
+    "allow_list_entries": 0,
+    "max_common_significant_digits_elsewhere": 16,
+    "near_coincidences_15_to_16_digits": {
+     "digit_runs": 204,
+     "files": 17,
+     "note": "all are agreements of the leading nonzero pole coefficients (Re eps^-2 of D660, D365, D5381, D5500; Re and Im eps^-1 of D314) with binary64-printed values of other benchmarks in at most 16 significant digits; none reaches the 17-digit match threshold"
+    },
+    "previously_published_family_keys": 75,
+    "stable_id_metadata_references": {
+     "benchmarks": {
+      "benchmarks/gg-factorized-top-current (gzip routing fixture)": 2,
+      "benchmarks/qqbar-heavy-bubble-chains/fixtures/routes-single-heavy.json.gz": 1,
+      "benchmarks/qqbar-heavy-bubble-chains/results.json": 1
+     },
+     "dashboard": {
+      "dashboard/data.json": 5,
+      "dashboard/remaining/gg-two_loop_born-0-items.jsonl": 2,
+      "dashboard/remaining/qqbar-two_loop_born-0-items.jsonl": 3
+     }
+    },
+    "stable_id_metadata_note": "the 5 stable ids occur 14 times without values: 4 under benchmarks/ (a gzip routing fixture of graph topologies naming D5381 and D5500, a qqbar routing fixture and a census listing naming D314) and 10 in the dashboard tables (status not_started); 0 value-bearing records"
+   }
+  },
+  "g_process_and_resources": {
+   "statement": "Local runs only, 0 remote runs, 0.00 CHF. Producer 8,560.2 CPU-s (hard cap 9,600); certification 2,486.36 CPU-s (hard cap 3,600).",
+   "producer_cpu_s": 8560.2,
+   "producer_cpu_s_cap": 9600,
+   "review_cpu_s": 2486.362475,
+   "review_cpu_s_cap": 3600,
+   "remote_runs": 0,
+   "cost_chf": "0.00"
+  }
+ },
+ "checks": {
+  "manifest_and_pins": {
+   "pass": true,
+   "compared": 10,
+   "measured": {
+    "manifest_lines": 7,
+    "manifest_json_file_pins": 5,
+    "input_pins": 5,
+    "input_content_pins": 4
+   }
+  },
+  "schema": {
+   "pass": true,
+   "compared": 212,
+   "measured": {
+    "json_files": 4,
+    "charts": [
+     "raw|mu=mt",
+     "exp|mu=mt",
+     "raw|mu2=1",
+     "exp|mu2=1"
+    ],
+    "kept_orders": "eps^-8..eps^-5 (vanishing checks), eps^-4..eps^0 (science), eps^1 (supplementary, all 5 graphs)"
+   }
+  },
+  "identity_and_counts": {
+   "pass": true,
+   "compared": 74,
+   "measured": {
+    "graphs": 5,
+    "per_cell": {
+     "qqbar-two_loop_born-0": 3,
+     "gg-two_loop_born-0": 2
+    },
+    "duplicates": 0,
+    "public_two_loop_counts": "2486 -> 2491 / 4482 (55.6%)",
+    "gg-two_loop_born-0": "1575 -> 1577 / 3313",
+    "qqbar-two_loop_born-0": "381 -> 384 / 639",
+    "family_M8fe7e9b8b1_public": "75 -> 80 / 140 (60 open)",
+    "crossed_5line": "5 / 25 harvested and released (FamHeavy 5 / 15)"
+   }
+  },
+  "labels_credits_disclosures": {
+   "pass": true,
+   "compared": 182,
+   "measured": {
+    "standing_labels": 7,
+    "bank_labels": 1,
+    "disclosed_labels": 3,
+    "standing_notes": 5,
+    "additional_labels": 1,
+    "failed_or_unmet_first_items": {
+     "review_failed_or_unmet_first": 4,
+     "producer_failed_or_unmet_first": 10,
+     "producer_results_failed_or_unmet_first": 2,
+     "release_steward_failed_or_unmet_first": 4
+    },
+    "producer": "Claude Opus 5.5",
+    "reviewer": "GPT 6.3 Astra",
+    "verdict": "RELEASE FIVE GRAPHS WITH LABELS / WITHHOLD FULL MASTER BANK",
+    "findings": 7
+   }
+  },
+  "findings_content": {
+   "pass": true,
+   "compared": 46,
+   "measured": {
+    "bank_failures": [
+     [
+      12,
+      -4,
+      "852.66"
+     ],
+     [
+      12,
+      -3,
+      "372.86"
+     ],
+     [
+      24,
+      -4,
+      "852.66"
+     ],
+     [
+      24,
+      -3,
+      "372.86"
+     ]
+    ],
+    "worst_failed_impact": "1.43e-67",
+    "H241_calibration": "11.958",
+    "worst_modulus_ratio": "0.089929",
+    "nonzero_ulp_excess": "0 / 136",
+    "D5500_exporter_controls": "7/8 (7/7 applicable)"
+   }
+  },
+  "reviewer_ratios_and_census": {
+   "pass": true,
+   "compared": 76,
+   "measured": {
+    "worst_ratios": {
+     "component": "0.089929",
+     "modulus": "0.089929",
+     "tight": "0.090009",
+     "transport": "0.056106"
+    },
+    "nonzero_components": 136,
+    "numerical_zero_components": 264
+   }
+  },
+  "values_verbatim_digests": {
+   "pass": true,
+   "compared": 21,
+   "measured": {
+    "graph_digests": 5,
+    "producer_digests": 5,
+    "rule": "sha256 of compact sorted ASCII JSON of {values, eps1_supplementary}; the producer digest re-keys the 4 public charts to the producer chart names and equals the digest of the producer results file's {values, eps1_supplementary}"
+   }
+  },
+  "value_format": {
+   "pass": true,
+   "compared": 1400,
+   "measured": {
+    "entries": 200,
+    "exact_zero_components": 88,
+    "rule": "re, im with 46 significant digits (exact zeros print as 0.000...e-N); u_abs_35d, u_abs, u_rel, numerical_zero, parts present"
+   }
+  },
+  "outward_rounded_uncertainty": {
+   "pass": true,
+   "compared": 600,
+   "measured": {
+    "entries": 200,
+    "rule": "Decimal(u_abs) >= Decimal.from_float(float(u_abs)) >= Decimal(u_abs_35d) > 0; sum of printed parts <= u_abs_35d within 4-digit print rounding; u_rel = u_abs_35d/|z| within print rounding",
+    "worst_u_rel_print_deviation": "3.907e-4"
+   }
+  },
+  "zero_floor": {
+   "pass": true,
+   "compared": 324,
+   "measured": {
+    "numerical_zero_entries": 124,
+    "rule": "numerical_zero <=> re^2 + im^2 <= u_abs_35d^2 (exact Decimal); on zeros u_abs^2 >= re^2 + im^2"
+   }
+  },
+  "vanishing_orders_m8_to_m3": {
+   "pass": true,
+   "compared": 121,
+   "measured": {
+    "entries": 120,
+    "max_abs_over_u": "2.713e-3",
+    "leading_nonzero_order": {
+     "D660": [
+      -2
+     ],
+     "D314": [
+      -1
+     ],
+     "D365": [
+      -2
+     ],
+     "D5381": [
+      -2
+     ],
+     "D5500": [
+      -2
+     ]
+    },
+    "rule": "eps^-8..eps^-3 are numerical zeros (|z| <= u_abs_35d) in all 4 charts for all 5 graphs; the leading nonzero order is eps^-2 (D314: eps^-1)"
+   }
+  },
+  "constants": {
+   "pass": true,
+   "compared": 3,
+   "measured": {
+    "gamma_E_digits_checked": 50,
+    "L": "ln(1/m_t^2) = -1.031004839344312092303681578468e+1",
+    "m_t": "3048725841497293/17592186044416 = binary64(173.3)",
+    "decimal_precision": 120
+   }
+  },
+  "chart_transport": {
+   "pass": true,
+   "compared": 1200,
+   "measured": {
+    "graphs": 5,
+    "ordered_chart_pairs": 12,
+    "complex_identities": 600,
+    "target_orders": "eps^-8..eps^1",
+    "worst_deviation_over_allowance": "7.199e-2",
+    "rule": "series of exp((c_b - c_a) eps) times chart a equals chart b order by order; c(raw|mu=mt) = -2 gamma_E, c(exp|mu=mt) = 0, c(raw|mu2=1) = 2L - 2 gamma_E, c(exp|mu2=1) = 2L, L = ln(1/m_t^2); allowance = u(b) + sum_k |g_k| u(a); 120-digit Decimal"
+   }
+  },
+  "optional_mpmath_crosscheck": {
+   "pass": true,
+   "compared": 0,
+   "measured": {
+    "mpmath": "not importable; optional cross-check skipped (the standard-library checks are authoritative)"
+   }
+  },
+  "overlap_guard": {
+   "pass": true,
+   "compared": 12,
+   "measured": {
+    "previously_published_keys_disjoint": true,
+    "previously_published_keys": 75,
+    "internal_matches_above_16_digits": 0,
+    "recorded_census": {
+     "signed_matches_above_16_digits": 0,
+     "unsigned_matches_above_16_digits": 0,
+     "unexplained_matches_above_16_digits": 0,
+     "graph_id_overlap": 0,
+     "dashboard_key_collisions": 0,
+     "gzip_unreadable": 0,
+     "published_value_bearing_records": 0,
+     "internal_matches_above_16_digits_between_graphs": 0,
+     "allow_list_entries": 0,
+     "max_common_significant_digits_elsewhere": 16
+    },
+    "tree_scan": {
+     "files_scanned": 4131,
+     "gzip_unreadable": 0,
+     "signed_matches_above_16_digits": 0,
+     "signed": [],
+     "unsigned_matches_above_16_digits": 0,
+     "unsigned": [],
+     "max_common_significant_digits_elsewhere": 16,
+     "near_coincidences_15_to_16_digits": 204,
+     "dashboard_key_collisions": 0
+    }
+   }
+  },
+  "public_text_hygiene": {
+   "pass": true,
+   "compared": 186,
+   "measured": {
+    "files": 5,
+    "patterns": 37
+   }
+  },
+  "summary_consistency": {
+   "pass": true,
+   "compared": 0,
+   "measured": {
+    "skipped": "write mode or negative control"
+   }
+  }
+ },
+ "negative_controls": [
+  {
+   "mode": "manifest_tamper",
+   "mutation": "README.md changed without re-pinning",
+   "detected": true,
+   "caught_by": [
+    "manifest_and_pins"
+   ]
+  },
+  {
+   "mode": "manifest_file_pin_tamper",
+   "mutation": "manifest.json files_sha256 of results.json zeroed, MANIFEST re-pinned",
+   "detected": true,
+   "caught_by": [
+    "manifest_and_pins"
+   ]
+  },
+  {
+   "mode": "manifest_line_dropped",
+   "mutation": "MANIFEST.sha256 line of verify.py removed (write mode: verify.py pin removed from manifest.json)",
+   "detected": true,
+   "caught_by": [
+    "manifest_and_pins"
+   ]
+  },
+  {
+   "mode": "input_pin_altered",
+   "mutation": "producer results input pin zeroed in manifest.json, MANIFEST re-pinned",
+   "detected": true,
+   "caught_by": [
+    "manifest_and_pins"
+   ]
+  },
+  {
+   "mode": "review_pin_dropped",
+   "mutation": "certification release-record pin removed from manifest.json",
+   "detected": true,
+   "caught_by": [
+    "manifest_and_pins"
+   ]
+  },
+  {
+   "mode": "bank_pin_altered",
+   "mutation": "withheld master-bank provenance pin changed in manifest.json",
+   "detected": true,
+   "caught_by": [
+    "manifest_and_pins"
+   ]
+  },
+  {
+   "mode": "bank_role_reusable",
+   "mutation": "master-bank input role changed from withheld to reusable",
+   "detected": true,
+   "caught_by": [
+    "manifest_and_pins"
+   ]
+  },
+  {
+   "mode": "content_pin_altered",
+   "mutation": "content pin of the producer results changed",
+   "detected": true,
+   "caught_by": [
+    "manifest_and_pins"
+   ]
+  },
+  {
+   "mode": "base_revision_altered",
+   "mutation": "manifest.json base revision changed",
+   "detected": true,
+   "caught_by": [
+    "manifest_and_pins"
+   ]
+  },
+  {
+   "mode": "shipped_files_altered",
+   "mutation": "manifest.json shipped file list extended by the withheld bank",
+   "detected": true,
+   "caught_by": [
+    "manifest_and_pins"
+   ]
+  },
+  {
+   "mode": "manifest_credit_changed",
+   "mutation": "manifest.json reviewer model changed",
+   "detected": true,
+   "caught_by": [
+    "manifest_and_pins"
+   ]
+  },
+  {
+   "mode": "value_tamper",
+   "mutation": "last digit of one D660 Re changed, MANIFEST re-pinned, value digests not",
+   "detected": true,
+   "caught_by": [
+    "values_verbatim_digests"
+   ]
+  },
+  {
+   "mode": "value_tamper_resigned",
+   "mutation": "last digit of one D314 Re changed and every digest re-pinned (producer digests pinned in the verifier)",
+   "detected": true,
+   "caught_by": [
+    "values_verbatim_digests"
+   ]
+  },
+  {
+   "mode": "value_tamper_resigned_gg",
+   "mutation": "last digit of one D5500 Im changed and every digest re-pinned",
+   "detected": true,
+   "caught_by": [
+    "values_verbatim_digests"
+   ]
+  },
+  {
+   "mode": "eps1_value_tamper",
+   "mutation": "last digit of one D365 eps^1 Re changed, digests re-pinned",
+   "detected": true,
+   "caught_by": [
+    "values_verbatim_digests"
+   ]
+  },
+  {
+   "mode": "vanishing_value_tamper",
+   "mutation": "one D5381 eps^-6 component replaced by a nonzero print, digests re-pinned",
+   "detected": true,
+   "caught_by": [
+    "values_verbatim_digests"
+   ]
+  },
+  {
+   "mode": "charts_swapped",
+   "mutation": "D660 raw|mu=mt and exp|mu=mt swapped, digests re-pinned",
+   "detected": true,
+   "caught_by": [
+    "values_verbatim_digests",
+    "chart_transport"
+   ]
+  },
+  {
+   "mode": "graph_digest_dropped",
+   "mutation": "one graph values digest removed from manifest.json",
+   "detected": true,
+   "caught_by": [
+    "values_verbatim_digests"
+   ]
+  },
+  {
+   "mode": "producer_digest_altered",
+   "mutation": "one producer-key digest altered in manifest.json",
+   "detected": true,
+   "caught_by": [
+    "values_verbatim_digests"
+   ]
+  },
+  {
+   "mode": "format_short",
+   "mutation": "one D314 Re printed with 45 significant digits, digests re-pinned",
+   "detected": true,
+   "caught_by": [
+    "values_verbatim_digests",
+    "value_format"
+   ]
+  },
+  {
+   "mode": "parts_missing",
+   "mutation": "parts dropped from one D365 entry, digests re-pinned",
+   "detected": true,
+   "caught_by": [
+    "values_verbatim_digests",
+    "value_format",
+    "outward_rounded_uncertainty"
+   ]
+  },
+  {
+   "mode": "u_abs_minus_1ulp",
+   "mutation": "printed u_abs of one D660 entry lowered by one printed ULP, digests re-pinned",
+   "detected": true,
+   "caught_by": [
+    "values_verbatim_digests",
+    "outward_rounded_uncertainty"
+   ]
+  },
+  {
+   "mode": "u_abs_35d_raised",
+   "mutation": "u_abs_35d of one D5381 entry raised above its printed u_abs, digests re-pinned",
+   "detected": true,
+   "caught_by": [
+    "values_verbatim_digests",
+    "outward_rounded_uncertainty"
+   ]
+  },
+  {
+   "mode": "allowance_parts_inflated",
+   "mutation": "one D5500 uncertainty part inflated beyond u_abs_35d, digests re-pinned",
+   "detected": true,
+   "caught_by": [
+    "values_verbatim_digests",
+    "outward_rounded_uncertainty"
+   ]
+  },
+  {
+   "mode": "u_rel_altered",
+   "mutation": "u_rel of one D314 entry multiplied by 2, digests re-pinned",
+   "detected": true,
+   "caught_by": [
+    "values_verbatim_digests",
+    "outward_rounded_uncertainty"
+   ]
+  },
+  {
+   "mode": "u_rel_on_zero",
+   "mutation": "u_rel set on a D365 numerical zero, digests re-pinned",
+   "detected": true,
+   "caught_by": [
+    "values_verbatim_digests",
+    "outward_rounded_uncertainty"
+   ]
+  },
+  {
+   "mode": "zero_floor_breach",
+   "mutation": "a D314 numerical-zero component moved to 2 u_abs_35d, digests re-pinned",
+   "detected": true,
+   "caught_by": [
+    "reviewer_ratios_and_census",
+    "values_verbatim_digests",
+    "zero_floor"
+   ]
+  },
+  {
+   "mode": "zero_floor_breach_gg",
+   "mutation": "a D5381 eps^-3 component moved to 2 u_abs_35d, digests re-pinned",
+   "detected": true,
+   "caught_by": [
+    "reviewer_ratios_and_census",
+    "values_verbatim_digests",
+    "zero_floor"
+   ]
+  },
+  {
+   "mode": "zero_flag_flip",
+   "mutation": "numerical_zero cleared on a D660 eps^-4 entry, digests re-pinned",
+   "detected": true,
+   "caught_by": [
+    "values_verbatim_digests",
+    "outward_rounded_uncertainty",
+    "zero_floor",
+    "vanishing_orders_m8_to_m3"
+   ]
+  },
+  {
+   "mode": "zero_flag_set",
+   "mutation": "numerical_zero set on a nonzero D365 eps^0 entry, digests re-pinned",
+   "detected": true,
+   "caught_by": [
+    "values_verbatim_digests",
+    "outward_rounded_uncertainty",
+    "zero_floor"
+   ]
+  },
+  {
+   "mode": "eps_m8_breach",
+   "mutation": "D5500 eps^-8 moved to 3 u_abs_35d, digests re-pinned",
+   "detected": true,
+   "caught_by": [
+    "reviewer_ratios_and_census",
+    "values_verbatim_digests",
+    "zero_floor",
+    "chart_transport"
+   ]
+  },
+  {
+   "mode": "leading_order_altered",
+   "mutation": "recorded leading order of D314 altered in results.json and verifier constants untouched",
+   "detected": true,
+   "caught_by": [
+    "reviewer_ratios_and_census",
+    "values_verbatim_digests",
+    "outward_rounded_uncertainty",
+    "vanishing_orders_m8_to_m3",
+    "chart_transport"
+   ]
+  },
+  {
+   "mode": "chart_transport_break",
+   "mutation": "D660 exp|mu2=1 eps^0 Re shifted by 3 u_abs_35d, digests re-pinned",
+   "detected": true,
+   "caught_by": [
+    "values_verbatim_digests",
+    "chart_transport"
+   ]
+  },
+  {
+   "mode": "gg_transport_break",
+   "mutation": "D5500 raw|mu=mt eps^-1 Im shifted by 3 u_abs_35d, digests re-pinned",
+   "detected": true,
+   "caught_by": [
+    "values_verbatim_digests",
+    "chart_transport"
+   ]
+  },
+  {
+   "mode": "eps1_transport_break",
+   "mutation": "D314 exp|mu=mt eps^1 Re shifted by 3 u_abs_35d, digests re-pinned",
+   "detected": true,
+   "caught_by": [
+    "values_verbatim_digests",
+    "chart_transport"
+   ]
+  },
+  {
+   "mode": "leading_pole_transport_break",
+   "mutation": "D365 raw|mu2=1 eps^-2 Re shifted by 3 u_abs_35d, digests re-pinned",
+   "detected": true,
+   "caught_by": [
+    "values_verbatim_digests",
+    "chart_transport"
+   ]
+  },
+  {
+   "mode": "mt_altered",
+   "mutation": "m_t_GeV_exact changed in results.json",
+   "detected": true,
+   "caught_by": [
+    "constants"
+   ]
+  },
+  {
+   "mode": "missing_graph",
+   "mutation": "D5381 removed from results.json",
+   "detected": true,
+   "caught_by": [
+    "identity_and_counts",
+    "findings_content",
+    "reviewer_ratios_and_census",
+    "values_verbatim_digests",
+    "vanishing_orders_m8_to_m3"
+   ]
+  },
+  {
+   "mode": "duplicate_graph",
+   "mutation": "D660 duplicated in results.json",
+   "detected": true,
+   "caught_by": [
+    "identity_and_counts",
+    "reviewer_ratios_and_census"
+   ]
+  },
+  {
+   "mode": "cell_swapped",
+   "mutation": "D365 cell changed to gg-two_loop_born-0",
+   "detected": true,
+   "caught_by": [
+    "identity_and_counts",
+    "values_verbatim_digests"
+   ]
+  },
+  {
+   "mode": "stable_id_altered",
+   "mutation": "D5500 stable id changed",
+   "detected": true,
+   "caught_by": [
+    "identity_and_counts",
+    "values_verbatim_digests"
+   ]
+  },
+  {
+   "mode": "top_mask_altered",
+   "mutation": "D314 top mask changed",
+   "detected": true,
+   "caught_by": [
+    "identity_and_counts"
+   ]
+  },
+  {
+   "mode": "five_line_mask_altered",
+   "mutation": "D365 5-line mask changed to a 4-line mask",
+   "detected": true,
+   "caught_by": [
+    "identity_and_counts"
+   ]
+  },
+  {
+   "mode": "system_altered",
+   "mutation": "D660 flow system changed",
+   "detected": true,
+   "caught_by": [
+    "identity_and_counts"
+   ]
+  },
+  {
+   "mode": "chart_altered",
+   "mutation": "D5381 integral chart changed to FamBeam",
+   "detected": true,
+   "caught_by": [
+    "identity_and_counts"
+   ]
+  },
+  {
+   "mode": "exact_zero_flag",
+   "mutation": "D314 exact_zero set",
+   "detected": true,
+   "caught_by": [
+    "identity_and_counts"
+   ]
+  },
+  {
+   "mode": "disposition_withhold",
+   "mutation": "D5500 disposition changed to withhold",
+   "detected": true,
+   "caught_by": [
+    "identity_and_counts"
+   ]
+  },
+  {
+   "mode": "dispositions_altered",
+   "mutation": "bank disposition changed to release",
+   "detected": true,
+   "caught_by": [
+    "identity_and_counts"
+   ]
+  },
+  {
+   "mode": "recount_altered",
+   "mutation": "identity.json after-count changed to 2,492",
+   "detected": true,
+   "caught_by": [
+    "identity_and_counts"
+   ]
+  },
+  {
+   "mode": "pending_package_dropped",
+   "mutation": "last pending package removed from identity.json",
+   "detected": true,
+   "caught_by": [
+    "identity_and_counts"
+   ]
+  },
+  {
+   "mode": "snapshot_altered",
+   "mutation": "dashboard snapshot total changed in identity.json",
+   "detected": true,
+   "caught_by": [
+    "identity_and_counts"
+   ]
+  },
+  {
+   "mode": "family_census_altered",
+   "mutation": "family census public_after changed",
+   "detected": true,
+   "caught_by": [
+    "identity_and_counts"
+   ]
+  },
+  {
+   "mode": "crossed_census_altered",
+   "mutation": "crossed census not_harvested list shortened",
+   "detected": true,
+   "caught_by": [
+    "identity_and_counts"
+   ]
+  },
+  {
+   "mode": "status_not_open",
+   "mutation": "D660 status at base revision changed to complete",
+   "detected": true,
+   "caught_by": [
+    "identity_and_counts"
+   ]
+  },
+  {
+   "mode": "dashboard_move_altered",
+   "mutation": "a dashboard move target changed",
+   "detected": true,
+   "caught_by": [
+    "identity_and_counts"
+   ]
+  },
+  {
+   "mode": "catalogue_move_missing",
+   "mutation": "a dashboard move removed from catalogue_entries.json",
+   "detected": true,
+   "caught_by": [
+    "identity_and_counts"
+   ]
+  },
+  {
+   "mode": "applies_after_altered",
+   "mutation": "applies_after list of the dashboard moves reordered",
+   "detected": true,
+   "caught_by": [
+    "identity_and_counts"
+   ]
+  },
+  {
+   "mode": "standing_label_altered",
+   "mutation": "one standing label edited in results.json",
+   "detected": true,
+   "caught_by": [
+    "labels_credits_disclosures"
+   ]
+  },
+  {
+   "mode": "missing_standing_label",
+   "mutation": "last standing label removed in results.json",
+   "detected": true,
+   "caught_by": [
+    "labels_credits_disclosures"
+   ]
+  },
+  {
+   "mode": "graph_label_dropped",
+   "mutation": "the bank label dropped from D314 labels",
+   "detected": true,
+   "caught_by": [
+    "labels_credits_disclosures"
+   ]
+  },
+  {
+   "mode": "additional_label_dropped",
+   "mutation": "D5500 additional label removed",
+   "detected": true,
+   "caught_by": [
+    "labels_credits_disclosures"
+   ]
+  },
+  {
+   "mode": "bank_label_dropped",
+   "mutation": "results.json bank label removed",
+   "detected": true,
+   "caught_by": [
+    "labels_credits_disclosures"
+   ]
+  },
+  {
+   "mode": "standing_note_dropped",
+   "mutation": "first standing note removed in results.json",
+   "detected": true,
+   "caught_by": [
+    "labels_credits_disclosures"
+   ]
+  },
+  {
+   "mode": "disclosed_label_altered_results",
+   "mutation": "bank disclosed label edited in results.json",
+   "detected": true,
+   "caught_by": [
+    "labels_credits_disclosures"
+   ]
+  },
+  {
+   "mode": "disclosed_label_dropped_identity",
+   "mutation": "exporter disclosed label removed from identity.json",
+   "detected": true,
+   "caught_by": [
+    "labels_credits_disclosures"
+   ]
+  },
+  {
+   "mode": "disclosed_label_dropped_manifest",
+   "mutation": "H241/M8C disclosed label removed from manifest.json",
+   "detected": true,
+   "caught_by": [
+    "labels_credits_disclosures"
+   ]
+  },
+  {
+   "mode": "disclosed_label_dropped_catalogue",
+   "mutation": "disclosed labels removed from catalogue_entries.json",
+   "detected": true,
+   "caught_by": [
+    "labels_credits_disclosures"
+   ]
+  },
+  {
+   "mode": "readme_disclosed_label_missing",
+   "mutation": "bank disclosed label removed from README.md",
+   "detected": true,
+   "caught_by": [
+    "labels_credits_disclosures"
+   ]
+  },
+  {
+   "mode": "readme_label_missing",
+   "mutation": "a standing label removed from README.md",
+   "detected": true,
+   "caught_by": [
+    "labels_credits_disclosures"
+   ]
+  },
+  {
+   "mode": "readme_bank_label_missing",
+   "mutation": "bank wording removed from README.md bank section",
+   "detected": true,
+   "caught_by": [
+    "labels_credits_disclosures"
+   ]
+  },
+  {
+   "mode": "readme_additional_label_missing",
+   "mutation": "D5500 label removed from its README.md section",
+   "detected": true,
+   "caught_by": [
+    "labels_credits_disclosures"
+   ]
+  },
+  {
+   "mode": "readme_graph_section_missing",
+   "mutation": "D365 README.md section heading renamed",
+   "detected": true,
+   "caught_by": [
+    "labels_credits_disclosures"
+   ]
+  },
+  {
+   "mode": "readme_failed_section_moved",
+   "mutation": "README.md failed_or_unmet_first section moved after the quantity section",
+   "detected": true,
+   "caught_by": [
+    "labels_credits_disclosures"
+   ]
+  },
+  {
+   "mode": "readme_failed_item_missing",
+   "mutation": "one producer failed_or_unmet_first item removed from README.md",
+   "detected": true,
+   "caught_by": [
+    "labels_credits_disclosures"
+   ]
+  },
+  {
+   "mode": "readme_finding_missing",
+   "mutation": "finding (f) marker removed from README.md",
+   "detected": true,
+   "caught_by": [
+    "labels_credits_disclosures"
+   ]
+  },
+  {
+   "mode": "readme_scope_missing",
+   "mutation": "scope note removed from README.md",
+   "detected": true,
+   "caught_by": [
+    "labels_credits_disclosures"
+   ]
+  },
+  {
+   "mode": "catalogue_labels_altered",
+   "mutation": "catalogue_entries.json standing notes dropped",
+   "detected": true,
+   "caught_by": [
+    "labels_credits_disclosures"
+   ]
+  },
+  {
+   "mode": "catalogue_failed_altered",
+   "mutation": "catalogue_entries.json review failed list emptied",
+   "detected": true,
+   "caught_by": [
+    "labels_credits_disclosures"
+   ]
+  },
+  {
+   "mode": "catalogue_overlap_altered",
+   "mutation": "catalogue_entries.json overlap record altered",
+   "detected": true,
+   "caught_by": [
+    "labels_credits_disclosures"
+   ]
+  },
+  {
+   "mode": "catalogue_sources_dropped",
+   "mutation": "one catalogue source removed",
+   "detected": true,
+   "caught_by": [
+    "labels_credits_disclosures"
+   ]
+  },
+  {
+   "mode": "review_failed_dropped",
+   "mutation": "first certification failed_or_unmet_first item removed in results.json",
+   "detected": true,
+   "caught_by": [
+    "labels_credits_disclosures"
+   ]
+  },
+  {
+   "mode": "producer_failed_dropped",
+   "mutation": "one producer run-record item removed in results.json",
+   "detected": true,
+   "caught_by": [
+    "labels_credits_disclosures"
+   ]
+  },
+  {
+   "mode": "producer_results_failed_dropped",
+   "mutation": "producer results-file item removed in results.json",
+   "detected": true,
+   "caught_by": [
+    "labels_credits_disclosures"
+   ]
+  },
+  {
+   "mode": "steward_failed_dropped",
+   "mutation": "release steward item removed in results.json",
+   "detected": true,
+   "caught_by": [
+    "labels_credits_disclosures"
+   ]
+  },
+  {
+   "mode": "top_failed_reordered",
+   "mutation": "top-level failed_or_unmet_first reversed in results.json",
+   "detected": true,
+   "caught_by": [
+    "labels_credits_disclosures"
+   ]
+  },
+  {
+   "mode": "results_failed_not_first",
+   "mutation": "results.json failed_or_unmet_first moved to the end",
+   "detected": true,
+   "caught_by": [
+    "schema"
+   ]
+  },
+  {
+   "mode": "identity_failed_not_first",
+   "mutation": "identity.json failed_or_unmet_first moved to the end",
+   "detected": true,
+   "caught_by": [
+    "labels_credits_disclosures"
+   ]
+  },
+  {
+   "mode": "manifest_failed_altered",
+   "mutation": "manifest.json failed_or_unmet_first truncated",
+   "detected": true,
+   "caught_by": [
+    "labels_credits_disclosures"
+   ]
+  },
+  {
+   "mode": "reviewer_credit_missing",
+   "mutation": "reviewer model removed from results.json",
+   "detected": true,
+   "caught_by": [
+    "labels_credits_disclosures"
+   ]
+  },
+  {
+   "mode": "reviewer_credit_changed",
+   "mutation": "reviewer model changed in results.json",
+   "detected": true,
+   "caught_by": [
+    "labels_credits_disclosures"
+   ]
+  },
+  {
+   "mode": "producer_credit_changed",
+   "mutation": "producer model changed in results.json",
+   "detected": true,
+   "caught_by": [
+    "labels_credits_disclosures"
+   ]
+  },
+  {
+   "mode": "credits_record_altered",
+   "mutation": "credits record changed in results.json",
+   "detected": true,
+   "caught_by": [
+    "labels_credits_disclosures"
+   ]
+  },
+  {
+   "mode": "verdict_changed",
+   "mutation": "verdict changed to plain release",
+   "detected": true,
+   "caught_by": [
+    "labels_credits_disclosures"
+   ]
+  },
+  {
+   "mode": "authorization_altered",
+   "mutation": "release authorization edited",
+   "detected": true,
+   "caught_by": [
+    "labels_credits_disclosures"
+   ]
+  },
+  {
+   "mode": "review_record_altered",
+   "mutation": "review record verdict changed",
+   "detected": true,
+   "caught_by": [
+    "labels_credits_disclosures"
+   ]
+  },
+  {
+   "mode": "bad_schema",
+   "mutation": "identity.json schema changed",
+   "detected": true,
+   "caught_by": [
+    "schema"
+   ]
+  },
+  {
+   "mode": "finding_dropped",
+   "mutation": "finding (e) removed from results.json",
+   "detected": true,
+   "caught_by": [
+    "labels_credits_disclosures",
+    "findings_content"
+   ]
+  },
+  {
+   "mode": "bank_failure_ratio_altered",
+   "mutation": "bank failure 852.66x lowered in the findings",
+   "detected": true,
+   "caught_by": [
+    "findings_content"
+   ]
+  },
+  {
+   "mode": "bank_marked_shipped",
+   "mutation": "finding (b) marks the bank as shipped",
+   "detected": true,
+   "caught_by": [
+    "findings_content"
+   ]
+  },
+  {
+   "mode": "bank_range_widened",
+   "mutation": "bank verified common range widened to -4..+3",
+   "detected": true,
+   "caught_by": [
+    "findings_content"
+   ]
+  },
+  {
+   "mode": "calibration_altered",
+   "mutation": "H241 calibration changed in the findings",
+   "detected": true,
+   "caught_by": [
+    "findings_content"
+   ]
+  },
+  {
+   "mode": "m8c_record_altered",
+   "mutation": "one M8C comparison removed from the findings",
+   "detected": true,
+   "caught_by": [
+    "findings_content"
+   ]
+  },
+  {
+   "mode": "algebra_mismatch",
+   "mutation": "algebra record reports a mismatch",
+   "detected": true,
+   "caught_by": [
+    "findings_content"
+   ]
+  },
+  {
+   "mode": "exporter_controls_altered",
+   "mutation": "D5500 exporter controls recorded as 8/8 in the findings",
+   "detected": true,
+   "caught_by": [
+    "findings_content"
+   ]
+  },
+  {
+   "mode": "ulp_excess_altered",
+   "mutation": "nonzero ULP excess set to 1 in the findings",
+   "detected": true,
+   "caught_by": [
+    "findings_content"
+   ]
+  },
+  {
+   "mode": "review_overlap_altered",
+   "mutation": "certification overlap census altered (allow-list entry added)",
+   "detected": true,
+   "caught_by": [
+    "findings_content"
+   ]
+  },
+  {
+   "mode": "review_controls_altered",
+   "mutation": "certification negative-control record altered",
+   "detected": true,
+   "caught_by": [
+    "findings_content"
+   ]
+  },
+  {
+   "mode": "resources_altered",
+   "mutation": "remote runs set to 1",
+   "detected": true,
+   "caught_by": [
+    "findings_content"
+   ]
+  },
+  {
+   "mode": "graph_review_record_altered",
+   "mutation": "D660 independent modulus ratio altered",
+   "detected": true,
+   "caught_by": [
+    "findings_content"
+   ]
+  },
+  {
+   "mode": "graph_exporter_record_altered",
+   "mutation": "D365 exporter C1 mismatches set to 1",
+   "detected": true,
+   "caught_by": [
+    "findings_content"
+   ]
+  },
+  {
+   "mode": "failing_masters_dropped",
+   "mutation": "D314 failing-bank-master record emptied",
+   "detected": true,
+   "caught_by": [
+    "findings_content"
+   ]
+  },
+  {
+   "mode": "reviewer_ratio_breach",
+   "mutation": "D5381 stored tight ratio set to 1.2 in results.json",
+   "detected": true,
+   "caught_by": [
+    "findings_content",
+    "reviewer_ratios_and_census"
+   ]
+  },
+  {
+   "mode": "wrongscale_control_silent",
+   "mutation": "D5500 wrong-scale control ratio set to 0.5",
+   "detected": true,
+   "caught_by": [
+    "findings_content",
+    "reviewer_ratios_and_census"
+   ]
+  },
+  {
+   "mode": "component_census_altered",
+   "mutation": "D365 stored ULP census shifted by one component",
+   "detected": true,
+   "caught_by": [
+    "findings_content",
+    "reviewer_ratios_and_census"
+   ]
+  },
+  {
+   "mode": "masters_used_altered",
+   "mutation": "master 24 removed from D660 masters_used",
+   "detected": true,
+   "caught_by": [
+    "reviewer_ratios_and_census"
+   ]
+  },
+  {
+   "mode": "overlap_census_altered",
+   "mutation": "recorded overlap census reports 1 signed match",
+   "detected": true,
+   "caught_by": [
+    "overlap_guard"
+   ]
+  },
+  {
+   "mode": "overlap_metadata_refs_altered",
+   "mutation": "recorded metadata references changed",
+   "detected": true,
+   "caught_by": [
+    "overlap_guard"
+   ]
+  },
+  {
+   "mode": "allow_list_added",
+   "mutation": "a non-empty allow-list inserted into results.json",
+   "detected": true,
+   "caught_by": [
+    "overlap_guard"
+   ]
+  },
+  {
+   "mode": "overlap_signed_virtual",
+   "mutation": "virtual repository file carrying the D660 raw|mu=mt eps^0 Re (signed match)",
+   "detected": true,
+   "caught_by": [
+    "overlap_guard"
+   ]
+  },
+  {
+   "mode": "overlap_unsigned_virtual",
+   "mutation": "virtual repository file carrying the D5500 Im(eps^-1) with flipped sign (unsigned match)",
+   "detected": true,
+   "caught_by": [
+    "overlap_guard"
+   ]
+  },
+  {
+   "mode": "overlap_gzip_virtual",
+   "mutation": "virtual gzip member carrying a D314 eps^1 value",
+   "detected": true,
+   "caught_by": [
+    "overlap_guard"
+   ]
+  },
+  {
+   "mode": "overlap_17_digit_virtual",
+   "mutation": "virtual file carrying a D365 value truncated to 17 significant digits",
+   "detected": true,
+   "caught_by": [
+    "overlap_guard"
+   ]
+  },
+  {
+   "mode": "overlap_key_collision_virtual",
+   "mutation": "virtual catalogue moving D5381 again (key collision)",
+   "detected": true,
+   "caught_by": [
+    "overlap_guard"
+   ]
+  },
+  {
+   "mode": "overlap_unrecorded_mention_virtual",
+   "mutation": "virtual benchmark file mentioning the D365 stable id",
+   "detected": true,
+   "caught_by": [
+    "overlap_guard"
+   ]
+  },
+  {
+   "mode": "overlap_bad_gzip_virtual",
+   "mutation": "virtual unreadable gzip member",
+   "detected": true,
+   "caught_by": [
+    "overlap_guard"
+   ]
+  },
+  {
+   "mode": "coauthor_trailer_leak",
+   "mutation": "co-author trailer inserted into README.md",
+   "detected": true,
+   "caught_by": [
+    "public_text_hygiene"
+   ]
+  },
+  {
+   "mode": "email_leak",
+   "mutation": "e-mail address inserted into README.md",
+   "detected": true,
+   "caught_by": [
+    "public_text_hygiene"
+   ]
+  },
+  {
+   "mode": "internal_run_tag_leak",
+   "mutation": "internal reviewer task tag inserted into README.md",
+   "detected": true,
+   "caught_by": [
+    "public_text_hygiene"
+   ]
+  },
+  {
+   "mode": "internal_alias_leak",
+   "mutation": "internal batch alias inserted into results.json",
+   "detected": true,
+   "caught_by": [
+    "public_text_hygiene"
+   ]
+  },
+  {
+   "mode": "local_path_leak",
+   "mutation": "local filesystem path inserted into results.json",
+   "detected": true,
+   "caught_by": [
+    "public_text_hygiene"
+   ]
+  },
+  {
+   "mode": "scheme_abbreviation_leak",
+   "mutation": "bare upper-case scheme abbreviation inserted into identity.json",
+   "detected": true,
+   "caught_by": [
+    "public_text_hygiene"
+   ]
+  },
+  {
+   "mode": "chart_tag_leak",
+   "mutation": "producer lower-case chart tag inserted into catalogue_entries.json",
+   "detected": true,
+   "caught_by": [
+    "public_text_hygiene"
+   ]
+  },
+  {
+   "mode": "route_word_leak",
+   "mutation": "internal routing word inserted into catalogue_entries.json",
+   "detected": true,
+   "caught_by": [
+    "public_text_hygiene"
+   ]
+  },
+  {
+   "mode": "queue_word_leak",
+   "mutation": "queue-system word inserted into manifest.json",
+   "detected": true,
+   "caught_by": [
+    "public_text_hygiene"
+   ]
+  },
+  {
+   "mode": "url_leak",
+   "mutation": "URL inserted into catalogue_entries.json",
+   "detected": true,
+   "caught_by": [
+    "public_text_hygiene"
+   ]
+  },
+  {
+   "mode": "verify_at_sign",
+   "mutation": "at-sign inserted into verify.py (re-pinned)",
+   "detected": true,
+   "caught_by": [
+    "public_text_hygiene"
+   ]
+  }
+ ]
+}

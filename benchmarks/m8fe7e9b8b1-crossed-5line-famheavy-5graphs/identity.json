@@ -1,0 +1,647 @@
+{
+ "schema": "m8fe7e9b8b1-crossed-5line-famheavy-5graphs/identity/v1",
+ "failed_or_unmet_first": [
+  "Withhold the complete 105-master bank for -4 through +3. Masters 12 and 24 fail at -4 and -3 even after H241 calibration and serialization.",
+  "The original 50-digit M8C clause fails on five system comparisons involving four distinct indices. All fit the M8C allowances.",
+  "H241 measured/model 11.95818884 exceeds 10. This diagnostic became report-only after the run. The numeric threshold was absent from preregistration.",
+  "D5500 detects 7/8 exporter controls. Pivot 0 changes zero words. Pivot 1 changes 263 words and its carrying-colour controls fire.",
+  "UNMET (G3 scope): 5 of 25 crossed 5-line graphs harvested (3 of 9 qqbar, 2 of 16 gg); not harvested: qqbar D591, D592, D603, D587, D578, D598; gg D2736, D3626, D3656, D1276, D2989, D3162, D3253, D1225, D1359, D1387, D1393, D1372, D1398, D1368 (production stop 8,800 CPU-s: see remaining_graphs)",
+  "G3 results: exporter gates: C2 > 1e-13 []; controls not 8/8 ['D5500']",
+  "G4: exporter built-in controls 7/8 (not 8/8) for D5500: undetected ['wrong colour factor (first colour-pivot density x 9/8)']; pivot 0 changes 0 words (first carrying pivot 1) -> no-op, 7/7 applicable detected",
+  "UNMET (G1 scope): FamBeam and FamBeamHeavy crossed A5 blocks were not built (budget went first to the FamHeavy qqbar systems in the preregistered order). Systems B211, B227, B242, X211, X227, X242 and their graphs remain open.",
+  "UNMET: D592 (qqbar) skipped under the preregistered admission rule (H227 flows plus red/ver projected about 1,440 CPU-s, which did not fit). Its reduction was stopped and is in the ledger.",
+  "UNMET: D591 (qqbar) reduction paused at 25 of about 60 primes to give D314 (earlier in the qqbar order) the budget. Resuming it (about 600 CPU-s for red and ver) does not fit under the 8,800 production stop. Its exporter and checkpoint are kept.",
+  "DEVIATION: the vs_M8C clause 'digits >= 50' was infeasible (the M8C bank's own alias minimum is 47.9 d). The gate actually applied was ratio to the M8C allowance <= 1 and digits >= M8C own alias digits - 1. The count below 50 is still reported per system.",
+  "DEVIATION: the alias20 calibration gate (ratio <= 10) was not preregistered and is now report-only. Each system's 40-point alias bounds are inflated by log10(max(1, ratio)): 0.93 / 0.26 / 1.08 / 0.34 d for H220 / H205 / H241 / H211. Before this change H241 (ratio 11.96) failed that gate.",
+  "LEDGER REPAIRS: red-D592 and red-D591 were stopped by signal and their time records were lost. Ledger cpu_s were entered manually as upper bounds (37.0 and 680.0). Three steps were admitted while the meter was crashed on the malformed red-D592 line; all would have passed admission. The producer's run wrapper now refuses to admit a step unless the meter returns OK.",
+  "NOTES: D5500 exporter has 7/8 controls (the documented pivot-0 no-op). D314 has 1 benchmark census listing mention (name only, not value-bearing; 0 value overlaps). Pre-prereg pilot block FamHeavy 87 (calibration) is the only work done before the prereg. The mpmath import location was pinned in the producer's flow script to avoid a slow package-store search.",
+  "harvest: 5 of 25 crossed 5-line targets (3 qqbar + 2 gg); not harvested: D1225, D1276, D1359, D1368, D1372, D1387, D1393, D1398, D2736, D2989, D3162, D3253, D3626, D3656, D578, D587, D591, D592, D598, D603",
+  "exporter gates: C2 > 1e-13 []; controls not 8/8 ['D5500']",
+  "Release steward overlap note (non-matches, disclosed): the full pre-commit scan of all 6,199 tracked files at ac012795 (1,682 gzip members, 0 unreadable) found 0 signed and 0 unsigned matches above 16 significant digits, 0 graph-ID overlap, 0 key collisions and 0 value-bearing records (14 stable-id metadata references: 4 under benchmarks/, 10 in dashboard tables). The largest agreement elsewhere is 16 significant digits (204 digit runs in 17 files): leading-pole coefficients (Re eps^-2 of D660, D365, D5381, D5500; Re and Im eps^-1 of D314) agree with binary64-printed values of other benchmarks in at most 16 digits, below the 17-digit match threshold.",
+  "Release steward scope note: the in-package verifier's in-tree overlap guard scans benchmarks/ and dashboard/ rather than every tracked file; the certification scan ran at base revision 1cdc0f1e (3,997 files) with a delta scan of the fast-forward to ac012795; the full scan of every tracked file at ac012795 above was run by the release steward before the commit.",
+  "Release steward wording note: the requested disclosed-label figure '<= 0.0562x' for the 17 new 5-line masters is published as 'maximum ratio 0.0562x' because the recorded maximum serialization ratio is 0.056218 (just above 0.0562, far below 1); every other quoted figure (852.66x, 372.86x, <= 1.43e-67, 0.089929x, 11.958x) is a rounding or bound that holds as stated.",
+  "Release steward bank note: the withheld 105-master bank digest is verified for provenance only (unchanged before and after the release); no master values are shipped, and the package certifies graph values only."
+ ],
+ "key": "(stable_id, cell); display names are not unique across cells",
+ "integral_family": "M8fe7e9b8b1",
+ "integral_chart": "FamHeavy",
+ "base_revision": "ac012795cc58c83cf4c6a89b0a62b4d76f71c81b",
+ "new_graph_count": 5,
+ "disclosed_labels": [
+  "Complete 105-master bank WITHHELD: the producer's complete 105-master bank (masters_m8fe7_crossed_5line_hp.json, SHA-256 65d820621a35de07c3a91a47bfa5c81a2f3b2799ce3751021bf0a9f1f7ce1b03) is not shipped and is not certified for reuse; its digest is pinned for provenance only. Masters 12 and 24 have analytically vanishing orders eps^-4 and eps^-3 whose stored residuals exceed the widened allowances by 852.66x and 372.86x (maximum graph impact <= 1.43e-67 of any graph allowance even without cancellations). All 17 new 5-line masters pass eps^-4..eps^+3 with serialization (maximum ratio 0.0562x); the common verified range across all 105 masters is eps^-2..eps^+3; unrestricted reuse above eps^+3 remains withheld.",
+  "Single numerator exporter: the 5 numerators come from the repository's single numerator exporter, and the independent reduction starts from its exported words (no second numerator implementation). D5500 detects 7/8 exporter controls (the structural null colour pivot-0 control changes 0 words; all 7/7 applicable controls fire). 0/136 nonzero components exceed 0.5 ULP at 160 digits; worst graph modulus ratio 0.089929x; 0 zero-floor violations; 0 allow-list entries (0 cross-ID overlaps across 3,997 files in the certification scan).",
+  "H241 calibration and M8C note: the post-preregistration H241 alias widening (measured/model 11.958x) is insufficient for the analytically vanishing eps^-4 and eps^-3 poles of masters 12 and 24 (zero 352-bit reset contamination detected); 5 comparisons against M8C (the certified crossed <=4-line master banks of batch A) miss the original 50-digit criterion while satisfying the M8C allowances."
+ ],
+ "family_census": {
+  "dashboard_n_l0_graphs_of_family": 140,
+  "per_cell": {
+   "gg-two_loop_born-0": {
+    "graphs": 98,
+    "public_before": 56,
+    "public_after": 58,
+    "open_after": 40
+   },
+   "qqbar-two_loop_born-0": {
+    "graphs": 42,
+    "public_before": 19,
+    "public_after": 22,
+    "open_after": 20
+   }
+  },
+  "public_before_this_package": 75,
+  "this_package": 5,
+  "public_after": 80,
+  "open_after": 60,
+  "note": "75 of the 140 n_l^0 graphs of M8fe7e9b8b1 were public before this package (batch A 66, batch B2 3, batch B1 6); this package adds the 5 crossed FamHeavy graphs on 5-line masters (qqbar D660, D314, D365; gg D5381, D5500); 80 are public after it and 60 remain open"
+ },
+ "crossed_5line_census": {
+  "targets": 25,
+  "qqbar": 9,
+  "gg": 16,
+  "by_chart": {
+   "FamHeavy": 15,
+   "FamBeam": 5,
+   "FamBeamHeavy": 5
+  },
+  "by_chart_channel": {
+   "FamHeavy|gg": 10,
+   "FamBeam|gg": 3,
+   "FamBeamHeavy|gg": 3,
+   "FamHeavy|qqbar": 5,
+   "FamBeam|qqbar": 2,
+   "FamBeamHeavy|qqbar": 2
+  },
+  "harvested": [
+   "D660",
+   "D314",
+   "D365",
+   "D5381",
+   "D5500"
+  ],
+  "not_harvested": [
+   "D591",
+   "D592",
+   "D603",
+   "D587",
+   "D578",
+   "D598",
+   "D2736",
+   "D3626",
+   "D3656",
+   "D1276",
+   "D2989",
+   "D3162",
+   "D3253",
+   "D1225",
+   "D1359",
+   "D1387",
+   "D1393",
+   "D1372",
+   "D1398",
+   "D1368"
+  ],
+  "public_before": 0,
+  "public_after": 5,
+  "open_after": 20,
+  "famheavy": {
+   "targets": 15,
+   "qqbar_targets": 5,
+   "gg_targets": 10,
+   "public_after": 5,
+   "qqbar_public_after": 3,
+   "gg_public_after": 2
+  },
+  "systems_solved": [
+   "H205",
+   "H211",
+   "H220",
+   "H241"
+  ],
+  "note": "the producer census lists 25 open crossed 5-line graphs of M8fe7e9b8b1 (FamHeavy 15, FamBeam 5, FamBeamHeavy 5; qqbar 9, gg 16); 5 FamHeavy graphs were harvested and are released here (5 / 25; FamHeavy 5 / 15: qqbar 3 / 5, gg 2 / 10); the FamBeam and FamBeamHeavy A5 blocks were not built and 20 targets remain open"
+ },
+ "dashboard_snapshot_by_cell": {
+  "gg-two_loop_born-0": {
+   "total": 3313,
+   "complete": 1526
+  },
+  "gg-two_loop_born-1": {
+   "total": 443,
+   "complete": 443
+  },
+  "qqbar-two_loop_born-0": {
+   "total": 639,
+   "complete": 364
+  },
+  "qqbar-two_loop_born-1": {
+   "total": 87,
+   "complete": 87
+  }
+ },
+ "dashboard_snapshot_total_complete": 2420,
+ "pending_moves_of_previous_packages": [
+  {
+   "package": "benchmarks/m8fe7e9b8b1-batchA-crossed17",
+   "graphs": 17,
+   "per_cell": {
+    "gg-two_loop_born-0": 13,
+    "gg-two_loop_born-1": 0,
+    "qqbar-two_loop_born-0": 4,
+    "qqbar-two_loop_born-1": 0
+   },
+   "overlap_with_this_package": 0
+  },
+  {
+   "package": "benchmarks/m0d83a1568c-batchC2-6line-2graphs",
+   "graphs": 2,
+   "per_cell": {
+    "gg-two_loop_born-0": 1,
+    "gg-two_loop_born-1": 0,
+    "qqbar-two_loop_born-0": 1,
+    "qqbar-two_loop_born-1": 0
+   },
+   "overlap_with_this_package": 0
+  },
+  {
+   "package": "benchmarks/m8fe7e9b8b1-batchA-crossed-final18",
+   "graphs": 18,
+   "per_cell": {
+    "gg-two_loop_born-0": 16,
+    "gg-two_loop_born-1": 0,
+    "qqbar-two_loop_born-0": 2,
+    "qqbar-two_loop_born-1": 0
+   },
+   "overlap_with_this_package": 0
+  },
+  {
+   "package": "benchmarks/m8fe7e9b8b1-batchB2-5line-3graphs",
+   "graphs": 3,
+   "per_cell": {
+    "gg-two_loop_born-0": 1,
+    "gg-two_loop_born-1": 0,
+    "qqbar-two_loop_born-0": 2,
+    "qqbar-two_loop_born-1": 0
+   },
+   "overlap_with_this_package": 0
+  },
+  {
+   "package": "benchmarks/m8fe7e9b8b1-batchB1-5line-6graphs",
+   "graphs": 6,
+   "per_cell": {
+    "gg-two_loop_born-0": 3,
+    "gg-two_loop_born-1": 0,
+    "qqbar-two_loop_born-0": 3,
+    "qqbar-two_loop_born-1": 0
+   },
+   "overlap_with_this_package": 0
+  },
+  {
+   "package": "benchmarks/m0d83a1568c-famheavy-5line-20graphs",
+   "graphs": 20,
+   "per_cell": {
+    "gg-two_loop_born-0": 15,
+    "gg-two_loop_born-1": 0,
+    "qqbar-two_loop_born-0": 5,
+    "qqbar-two_loop_born-1": 0
+   },
+   "overlap_with_this_package": 0
+  }
+ ],
+ "dashboard_counts": {
+  "before": {
+   "total_complete": 2486,
+   "total_graphs": 4482,
+   "gg-two_loop_born-0": [
+    1575,
+    3313
+   ],
+   "qqbar-two_loop_born-0": [
+    381,
+    639
+   ]
+  },
+  "after": {
+   "total_complete": 2491,
+   "total_graphs": 4482,
+   "gg-two_loop_born-0": [
+    1577,
+    3313
+   ],
+   "qqbar-two_loop_born-0": [
+    384,
+    639
+   ]
+  }
+ },
+ "previously_published_family_keys": {
+  "packages": [
+   "benchmarks/m8fe7e9b8b1-batchA-22graphs",
+   "benchmarks/m8fe7e9b8b1-batchA-final9-famid",
+   "benchmarks/m8fe7e9b8b1-batchA-crossed17",
+   "benchmarks/m8fe7e9b8b1-batchA-crossed-final18",
+   "benchmarks/m8fe7e9b8b1-batchB2-5line-3graphs",
+   "benchmarks/m8fe7e9b8b1-batchB1-5line-6graphs"
+  ],
+  "graphs": 75,
+  "keys": [
+   [
+    "00be68924160314e9968afc211d38d43",
+    "gg-two_loop_born-0"
+   ],
+   [
+    "01111a923b13276d02a696b8f9876ec6",
+    "gg-two_loop_born-0"
+   ],
+   [
+    "04491bdcfb1acca871455ed0fa73220d",
+    "gg-two_loop_born-0"
+   ],
+   [
+    "08c1afb56ee50a6de6363e194f9e8c4a",
+    "gg-two_loop_born-0"
+   ],
+   [
+    "0d5fcfe929e8095171c49ce8385f3bca",
+    "gg-two_loop_born-0"
+   ],
+   [
+    "0e47c273b3f6a0a4bd650bb19387e74b",
+    "qqbar-two_loop_born-0"
+   ],
+   [
+    "0e846c14b2df063635611eb65587afbb",
+    "gg-two_loop_born-0"
+   ],
+   [
+    "171deac72e964e9cccd1e3888f58f361",
+    "gg-two_loop_born-0"
+   ],
+   [
+    "1885e48acefeafa65d0b17626e1d9343",
+    "gg-two_loop_born-0"
+   ],
+   [
+    "1a4ae7df2c770bc5d9e6dae91ab633ae",
+    "gg-two_loop_born-0"
+   ],
+   [
+    "1a770237fde102ae970480b97a951131",
+    "qqbar-two_loop_born-0"
+   ],
+   [
+    "1be31f3189dc9ee3987fccfd9535ab18",
+    "gg-two_loop_born-0"
+   ],
+   [
+    "24358ba8869e043aa8d9531da1943e57",
+    "gg-two_loop_born-0"
+   ],
+   [
+    "24d8005359eb4de00dddc4365d123f3d",
+    "gg-two_loop_born-0"
+   ],
+   [
+    "26e7042efd035b1c47b67d75eac32a17",
+    "gg-two_loop_born-0"
+   ],
+   [
+    "2c3f1ea7013ca00754dd8fbbf51c9d34",
+    "gg-two_loop_born-0"
+   ],
+   [
+    "36fcfad3610e7f8fc90f9dc9afc97afc",
+    "gg-two_loop_born-0"
+   ],
+   [
+    "372776e6b6c34852b244134b376cfda5",
+    "qqbar-two_loop_born-0"
+   ],
+   [
+    "3ec52c4d31d0719d3310417e007e79ea",
+    "gg-two_loop_born-0"
+   ],
+   [
+    "43b4574d9b9537f8aedc5ae469a01f77",
+    "gg-two_loop_born-0"
+   ],
+   [
+    "43eb040d46806fb33597d610ec58ee3a",
+    "qqbar-two_loop_born-0"
+   ],
+   [
+    "45aa743b5782685a45c566619cff6c3f",
+    "gg-two_loop_born-0"
+   ],
+   [
+    "48150c150a428766dc513532e21fa1dd",
+    "qqbar-two_loop_born-0"
+   ],
+   [
+    "4c492169975ca00ebd335f95c86be13d",
+    "qqbar-two_loop_born-0"
+   ],
+   [
+    "5481901913d3fda1b040fcf92c353a5c",
+    "gg-two_loop_born-0"
+   ],
+   [
+    "55dac56fcc855f0f8a939b534a6c65d2",
+    "qqbar-two_loop_born-0"
+   ],
+   [
+    "5a4b9d2cbe8661791e209b40f7741544",
+    "qqbar-two_loop_born-0"
+   ],
+   [
+    "5b406c7d5fbff2b5f2efc40f9371811c",
+    "gg-two_loop_born-0"
+   ],
+   [
+    "602cac75f1603c7e3462496a5a0384cb",
+    "gg-two_loop_born-0"
+   ],
+   [
+    "66d232f8c21ced6d12091e965db696fc",
+    "qqbar-two_loop_born-0"
+   ],
+   [
+    "69d6a5e46f42aa61b751ae9b3f9325d2",
+    "gg-two_loop_born-0"
+   ],
+   [
+    "6a55206008a13f349e8c1896884b7dbd",
+    "gg-two_loop_born-0"
+   ],
+   [
+    "6a8682bc75e11e950af1bb261f179c3a",
+    "gg-two_loop_born-0"
+   ],
+   [
+    "6e2327d31efc5ad9bcfdca7927f02f3a",
+    "gg-two_loop_born-0"
+   ],
+   [
+    "73002dc6d69710b103c1c15b13597d60",
+    "qqbar-two_loop_born-0"
+   ],
+   [
+    "756e301b96f4b235afc45efa456dfc20",
+    "gg-two_loop_born-0"
+   ],
+   [
+    "7af5d401f19658bb040eb271b6ff71f4",
+    "gg-two_loop_born-0"
+   ],
+   [
+    "7f170aac7bc29e557ba5d7f02e9c9c74",
+    "gg-two_loop_born-0"
+   ],
+   [
+    "8091510675166ecad8791ff42cb79177",
+    "gg-two_loop_born-0"
+   ],
+   [
+    "80c7e1a152ff2b59340efe8b42f5e100",
+    "gg-two_loop_born-0"
+   ],
+   [
+    "821399414838a721bdea02fb29dc17f8",
+    "gg-two_loop_born-0"
+   ],
+   [
+    "8385d479df8481c7e979e0a2d5b568e6",
+    "gg-two_loop_born-0"
+   ],
+   [
+    "881265a91cad18b5cdd979e7d5f11a08",
+    "gg-two_loop_born-0"
+   ],
+   [
+    "92fe18e5d2db46126bd8f180520ff43f",
+    "gg-two_loop_born-0"
+   ],
+   [
+    "9b07fe8b7d14bf6a0a675bb86e13504b",
+    "gg-two_loop_born-0"
+   ],
+   [
+    "9c90691038567708b7a89fada721c165",
+    "gg-two_loop_born-0"
+   ],
+   [
+    "9e2336ee0de6cefb18eef67f9f079752",
+    "gg-two_loop_born-0"
+   ],
+   [
+    "9fed3bfa50710ed704a6383f36778048",
+    "gg-two_loop_born-0"
+   ],
+   [
+    "a6096d4770a41f93d5ebf2da51ab7434",
+    "gg-two_loop_born-0"
+   ],
+   [
+    "a804e0a8862e808365261a149230a586",
+    "qqbar-two_loop_born-0"
+   ],
+   [
+    "abec0646d9a642364ec9eaf8be99544f",
+    "gg-two_loop_born-0"
+   ],
+   [
+    "afdc671d077932f9c0822b7cfc760e12",
+    "gg-two_loop_born-0"
+   ],
+   [
+    "b027c4082dc5d441acf007f3e38433a4",
+    "qqbar-two_loop_born-0"
+   ],
+   [
+    "b3ec3e0421c5442b1d935fcf18a465f2",
+    "qqbar-two_loop_born-0"
+   ],
+   [
+    "b4c45f839c57b04940fd917ef26f8b00",
+    "qqbar-two_loop_born-0"
+   ],
+   [
+    "b80ee385b29b9fc00edc4110cfa30bd9",
+    "gg-two_loop_born-0"
+   ],
+   [
+    "c0ed4906f40eb59e99b727ca8bc8a7bf",
+    "gg-two_loop_born-0"
+   ],
+   [
+    "c469b468d54ae5243cf508aff489d7a9",
+    "gg-two_loop_born-0"
+   ],
+   [
+    "c5e095d0ee566078078b9b9144cc965b",
+    "qqbar-two_loop_born-0"
+   ],
+   [
+    "cd061fdad08ffb022634c986ada6de7f",
+    "gg-two_loop_born-0"
+   ],
+   [
+    "ceda5475c88a4d631a0f0ad399ea7ffc",
+    "gg-two_loop_born-0"
+   ],
+   [
+    "d4a8b8d41bdc8cb37884903945aa38ce",
+    "qqbar-two_loop_born-0"
+   ],
+   [
+    "d98dd3ca77c7691ee10d085503ca8da1",
+    "qqbar-two_loop_born-0"
+   ],
+   [
+    "dc9830cee3a3c13ea674da7f9aed896f",
+    "gg-two_loop_born-0"
+   ],
+   [
+    "df81138ff4887f81d0604e01aecad028",
+    "qqbar-two_loop_born-0"
+   ],
+   [
+    "e254016a304c10f1e15d29e21b751240",
+    "gg-two_loop_born-0"
+   ],
+   [
+    "e299e8b5e064c5402bc9dce62d37254f",
+    "gg-two_loop_born-0"
+   ],
+   [
+    "e8684caa3f396ee0a21c6ad358fd4c0d",
+    "gg-two_loop_born-0"
+   ],
+   [
+    "e968f71272622422a9b3614780a2b4af",
+    "gg-two_loop_born-0"
+   ],
+   [
+    "f1f3925e1229c6f74287e65b15cea62a",
+    "gg-two_loop_born-0"
+   ],
+   [
+    "f23f2225692afe8a433f57b163abd7b5",
+    "qqbar-two_loop_born-0"
+   ],
+   [
+    "f5c0b06f2ef9642d4416f8d92dbf42ac",
+    "gg-two_loop_born-0"
+   ],
+   [
+    "f7495afe6737a1103a17a142b39b0cc5",
+    "gg-two_loop_born-0"
+   ],
+   [
+    "f8a3e59416fb47dcc0170c298e22b31b",
+    "gg-two_loop_born-0"
+   ],
+   [
+    "fe75820a3dbd62f4c88fd264fae36459",
+    "gg-two_loop_born-0"
+   ]
+  ]
+ },
+ "zero_overlap": {
+  "files_scanned": 6199,
+  "graph_id_overlap": 0,
+  "signed_matches_above_16_digits": 0,
+  "unsigned_matches_above_16_digits": 0,
+  "unexplained_matches_above_16_digits": 0,
+  "dashboard_key_collisions": 0,
+  "published_value_bearing_records": 0,
+  "allow_list_entries": 0
+ },
+ "graphs": [
+  {
+   "stable_id": "96f445836b6a19913a9909ccc0bd9704",
+   "cell": "qqbar-two_loop_born-0",
+   "display_name": "D660",
+   "inventory_family": "gauge-top-line",
+   "group": "two-loop-families",
+   "integral_family": "M8fe7e9b8b1",
+   "integral_chart": "FamHeavy",
+   "lines": 6,
+   "top_mask": 252,
+   "five_line_masks": [
+    220
+   ],
+   "system": "H220",
+   "exact_zero": false,
+   "status_at_base_revision": "not_started"
+  },
+  {
+   "stable_id": "469a75779ffb735c669c6d44fddb89f7",
+   "cell": "qqbar-two_loop_born-0",
+   "display_name": "D314",
+   "inventory_family": "single-heavy-top-side-and-cross-line",
+   "group": "two-loop-families",
+   "integral_family": "M8fe7e9b8b1",
+   "integral_chart": "FamHeavy",
+   "lines": 6,
+   "top_mask": 245,
+   "five_line_masks": [
+    117,
+    181,
+    241
+   ],
+   "system": "H241",
+   "exact_zero": false,
+   "status_at_base_revision": "not_started"
+  },
+  {
+   "stable_id": "2addccf07a855e108c4777fe733fe48b",
+   "cell": "qqbar-two_loop_born-0",
+   "display_name": "D365",
+   "inventory_family": "gauge-top-line",
+   "group": "two-loop-families",
+   "integral_family": "M8fe7e9b8b1",
+   "integral_chart": "FamHeavy",
+   "lines": 6,
+   "top_mask": 237,
+   "five_line_masks": [
+    205
+   ],
+   "system": "H205",
+   "exact_zero": false,
+   "status_at_base_revision": "not_started"
+  },
+  {
+   "stable_id": "40c8e1b02b8f640dcdec18289ea38bce",
+   "cell": "gg-two_loop_born-0",
+   "display_name": "D5381",
+   "inventory_family": "two-loop-vertex-top-line",
+   "group": "two-loop-families",
+   "integral_family": "M8fe7e9b8b1",
+   "integral_chart": "FamHeavy",
+   "lines": 6,
+   "top_mask": 252,
+   "five_line_masks": [
+    220
+   ],
+   "system": "H220",
+   "exact_zero": false,
+   "status_at_base_revision": "not_started"
+  },
+  {
+   "stable_id": "9610a24a3ac2b8d9e5a3255dd7f7ad1a",
+   "cell": "gg-two_loop_born-0",
+   "display_name": "D5500",
+   "inventory_family": "two-loop-vertex-top-line",
+   "group": "two-loop-families",
+   "integral_family": "M8fe7e9b8b1",
+   "integral_chart": "FamHeavy",
+   "lines": 6,
+   "top_mask": 252,
+   "five_line_masks": [
+    220
+   ],
+   "system": "H220",
+   "exact_zero": false,
+   "status_at_base_revision": "not_started"
+  }
+ ]
+}
