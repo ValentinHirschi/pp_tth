@@ -1,0 +1,145 @@
+{
+ "schema": "m0d83a1568c-famid-le6-close-d1479-d0811/catalogue-entries/v1",
+ "failed_or_unmet_first": [
+  "Single numerator exporter: neither D1479 nor D0811 has an independent clean-room numerator check. Neither graph is covered by the clean-room numerator Waves 1-3 (Wave 3 certifies eight other graphs: D0707, D1232, D1259, D1351, D1402, D1811, D1861, D3633); the certification corrected a dispatch statement that placed them in Wave 3. Both graphs carry the label 'single numerator exporter (no independent clean-room numerator check)'.",
+  "D0811 eps^+1 is genuinely omitted, not released: its exact R_r(eps) valuation is -3 on the master [1,0,0,1,1,0,0,0,0,0,0] (exact leading rational coefficient nonzero), so eps^+1 would need master order +4 > +3, beyond the certified master range eps^-4..eps^+3. D0811 is released for eps^-4..eps^0 only; D1479 (valuation -2) for the primary science orders eps^-4..eps^0 plus the supplementary eps^+1.",
+  "Scope: a single kinematic point archived500 (m_t = binary64(173.3) GeV); Feynman-gauge bare unaveraged signed doubled Born interference in GeV^-2; certified master orders eps^-4..eps^+3 only, unused master tails above eps^+3 uncertified; the empirical allowances exclude upstream binary64 kinematic rounding.",
+  "Fast-track certification scope: the certification independently verified the exact Laurent quotients and witnesses (Python Fraction and licensed Symbolica), a 250-digit contraction and all 148,068 (D1479) and 166,840 (D0811) stored fresh-prime residues; the upstream RustRed reductions and RustFlow master banks were audited by SHA-256 and provenance only, without re-running RustRed selection or RustFlow transport.",
+  "Carried producer disclosure: on 2 D0811 numerical-zero entries (Im eps^-3 in two charts) the parity with the 185-digit historical reference is 2.68e-150 x u_abs, above the preregistered 1e-150 x u_abs (absolute 2.7e-201, the 640-bit floor); the certification's independent 250-digit contraction confirms 0 violations. No released value is affected.",
+  "Printed u_abs is the producer's 6-significant-digit rounding of its allowance (copied verbatim, no outward adjustment); the certification's independent recomputation agrees within a ratio of 0.99999773 to 1.0000032 (D1479) and 0.99999808 to 1.0000037 (D0811), so a printed u_abs may lie up to 2.3e-6 relative below the recomputed allowance.",
+  "Master banks not shipped (provenance digests only): the Block 250 v3 bank (38 masters) plus 9 Batch C1 subsector masters for D1479, and the Block 219 v2 masters of the Batch C5 bank (32 nonzero) for D0811. The Batch C1 bank certification is PASS-WITH-FINDINGS and the Batch C5 bank certification is a qualified individual release (its literal C3 carry-forward fails).",
+  "The certification is PASS-WITH-FINDINGS; it also discloses harness reruns and a CPU-accounting caveat (metered 345.81 CPU-s, honest upper bound 920.12 CPU-s, below its 1,800 CPU-s cap). Producer deviations (post-preregistration compile and print-precision changes of the contraction binary, a literal transport-threshold miss on the D3687 control only, unrelated batch items) are disclosed below; none changes a released value.",
+  "The D1479 and D0811 stable ids already appear without values in open-target listings of two earlier M0d83a1568c packages (Batch C1, Batch C2), in one topology-route fixture of benchmarks/gg-factorized-top-current and in the dashboard tables (status not_started); none is value-bearing. This release's full overlap scan at 059a3f16 found 0 signed and 0 unsigned matches at 16 or more significant digits (0 hits even at 12 digits)."
+ ],
+ "note": "2 gg n_l^0 graphs of M0d83a1568c released with label as full SU(3) graph values (D1479, D0811), closing Block 250 (2 / 2), Block 219 (3 / 3) and the Batch C FamId census on <= 6-line master blocks (13 / 13); producer and release packaging Claude Opus 5.5, fast-track HEPKit-only certification Gemini 4 Neon; single numerator exporter on both graphs",
+ "sources": [
+  {
+   "id": "m0d83a1568c-famid-le6-close-d1479-d0811-readme",
+   "title": "M0d83a1568c FamId <= 6-line closure (gg D1479, D0811; release with label) · README",
+   "path": "benchmarks/m0d83a1568c-famid-le6-close-d1479-d0811/README.md",
+   "revision": null
+  },
+  {
+   "id": "m0d83a1568c-famid-le6-close-d1479-d0811-results",
+   "title": "M0d83a1568c FamId <= 6-line closure (gg D1479, D0811; release with label) · results: values, uncertainties, labels, disclosures, findings, dispositions, overlap",
+   "path": "benchmarks/m0d83a1568c-famid-le6-close-d1479-d0811/results.json",
+   "revision": null
+  },
+  {
+   "id": "m0d83a1568c-famid-le6-close-d1479-d0811-identity",
+   "title": "M0d83a1568c FamId <= 6-line closure (gg D1479, D0811; release with label) · identity, counts and overlap registry",
+   "path": "benchmarks/m0d83a1568c-famid-le6-close-d1479-d0811/identity.json",
+   "revision": null
+  },
+  {
+   "id": "m0d83a1568c-famid-le6-close-d1479-d0811-manifest",
+   "title": "M0d83a1568c FamId <= 6-line closure (gg D1479, D0811; release with label) · pins and digests",
+   "path": "benchmarks/m0d83a1568c-famid-le6-close-d1479-d0811/manifest.json",
+   "revision": null
+  },
+  {
+   "id": "m0d83a1568c-famid-le6-close-d1479-d0811-verify",
+   "title": "M0d83a1568c FamId <= 6-line closure (gg D1479, D0811; release with label) · offline verifier",
+   "path": "benchmarks/m0d83a1568c-famid-le6-close-d1479-d0811/verify.py",
+   "revision": null
+  },
+  {
+   "id": "m0d83a1568c-famid-le6-close-d1479-d0811-summary",
+   "title": "M0d83a1568c FamId <= 6-line closure (gg D1479, D0811; release with label) · verification summary",
+   "path": "benchmarks/m0d83a1568c-famid-le6-close-d1479-d0811/verification_summary.json",
+   "revision": null
+  }
+ ],
+ "disclosed_labels": [
+  "archived500 only: a single archived 500 GeV event (m_t = binary64(173.3) GeV); no other phase-space point. Uncertainties are empirical allowances that exclude upstream binary64 kinematic rounding.",
+  "Full SU(3) bare unaveraged signed doubled Born interference 2 sum_{spins,colours} B^* M_G of each individual graph, in GeV^-2, with unit couplings (g_s = y_t = 1), four-dimensional external states in the 't Hooft-Veltman scheme (D_s = D = 4 - 2 eps) and Feynman gauge; gauge dependent; no cell or amplitude completion; no leading-colour claim.",
+  "single numerator exporter (no independent clean-room numerator check): D1479 and D0811 are not covered by the clean-room numerator Waves 1-3; their numerators come from one exporter only.",
+  "Graph orders: D1479 eps^-4..eps^0 (primary science) plus supplementary eps^+1 (minimal R_r(eps) valuation -2); D0811 eps^-4..eps^0 only, eps^+1 genuinely omitted (R_r(eps) valuation -3 on [1,0,0,1,1,0,0,0,0,0,0] requires master order +4 > +3); eps^-8..eps^-5 printed as diagnostic numerical zeros.",
+  "Certified master orders eps^-4..eps^+3 only; unused master tails above eps^+3 are uncertified. Master banks not shipped (provenance digests only). Release covers graph values only.",
+  "HEPKit-only provenance: RustRed af92d53d exact reductions, licensed Symbolica (394f6e16) exact truncated Laurent quotients with exact witnesses, and a 640-bit Symbolica contraction against the certified master banks; no bespoke solver and no standalone rug code in production.",
+  "Fast-track certification scope (Gemini 4 Neon): exact Laurent quotients and witnesses, an independent 250-digit contraction and all 148,068 (D1479) and 166,840 (D0811) stored fresh-prime residues verified independently; upstream RustRed and RustFlow audited by SHA-256 and provenance without re-running.",
+  "Use the printed absolute uncertainties u_abs (the producer's 6-significant-digit rounding, within 2.3e-6 relative of the certification's recomputation); entries flagged numerical_zero (max(|Re|, |Im|) <= u_abs) are zero within u_abs and their residual digits carry no physical precision."
+ ],
+ "labels": {
+  "producer_model": "Claude Opus 5.5",
+  "reviewer_models": [
+   "Gemini 4 Neon"
+  ],
+  "credits": {
+   "producer": "Claude Opus 5.5",
+   "release_packaging": "Claude Opus 5.5",
+   "independent_cross_model_certification": "Gemini 4 Neon (fast-track HEPKit-only review of D1479 and D0811)",
+   "clean_room_numerator_checks": "none for D1479 and D0811 (single numerator exporter); Wave 3 scope by GPT 6.3 Astra cited for coverage only",
+   "colour_inventories": "GPT 6.3 Astra"
+  },
+  "verdict": "2/2 release-with-label",
+  "release_authorization": "AUTHORIZED for public benchmark release by the fast-track independent HEPKit-only cross-model certification of Gemini 4 Neon (PASS-WITH-FINDINGS; D1479 and D0811 release-with-label, D1479 orders eps^-4..eps^0 plus supplementary eps^+1, D0811 orders eps^-4..eps^0 with eps^+1 genuinely omitted), with the mandatory label single numerator exporter (no independent clean-room numerator check) on both graphs. Graph-only release: no master bank is shipped.",
+  "scope_note": "2 bare single-graph two-loop n_l^0 Born interferences of M0d83a1568c at the archived 500 GeV event: gg D1479 (7 lines, mask 254, Block 250) and D0811 (7 lines, mask 223, Block 219), the last two FamId graphs of the Batch C census on <= 6-line master blocks. Public two-loop count 2,528 -> 2,530 / 4,482 (56.4%).",
+  "standing_labels": [
+   "archived500 only: a single archived 500 GeV event (m_t = binary64(173.3) GeV); no other phase-space point. Uncertainties are empirical allowances that exclude upstream binary64 kinematic rounding.",
+   "Full SU(3) bare unaveraged signed doubled Born interference 2 sum_{spins,colours} B^* M_G of each individual graph, in GeV^-2, with unit couplings (g_s = y_t = 1), four-dimensional external states in the 't Hooft-Veltman scheme (D_s = D = 4 - 2 eps) and Feynman gauge; gauge dependent; no cell or amplitude completion; no leading-colour claim.",
+   "single numerator exporter (no independent clean-room numerator check): D1479 and D0811 are not covered by the clean-room numerator Waves 1-3; their numerators come from one exporter only.",
+   "Graph orders: D1479 eps^-4..eps^0 (primary science) plus supplementary eps^+1 (minimal R_r(eps) valuation -2); D0811 eps^-4..eps^0 only, eps^+1 genuinely omitted (R_r(eps) valuation -3 on [1,0,0,1,1,0,0,0,0,0,0] requires master order +4 > +3); eps^-8..eps^-5 printed as diagnostic numerical zeros.",
+   "Certified master orders eps^-4..eps^+3 only; unused master tails above eps^+3 are uncertified. Master banks not shipped (provenance digests only). Release covers graph values only.",
+   "HEPKit-only provenance: RustRed af92d53d exact reductions, licensed Symbolica (394f6e16) exact truncated Laurent quotients with exact witnesses, and a 640-bit Symbolica contraction against the certified master banks; no bespoke solver and no standalone rug code in production.",
+   "Fast-track certification scope (Gemini 4 Neon): exact Laurent quotients and witnesses, an independent 250-digit contraction and all 148,068 (D1479) and 166,840 (D0811) stored fresh-prime residues verified independently; upstream RustRed and RustFlow audited by SHA-256 and provenance without re-running.",
+   "Use the printed absolute uncertainties u_abs (the producer's 6-significant-digit rounding, within 2.3e-6 relative of the certification's recomputation); entries flagged numerical_zero (max(|Re|, |Im|) <= u_abs) are zero within u_abs and their residual digits carry no physical precision."
+  ],
+  "additional_labels_by_graph": {
+   "D1479": [
+    "Seven loop lines, top mask 254 (census group G3:250); reduces onto the certified 6-line Block 250 v3 masters (38) plus 9 Batch C1 subsector masters (<= 5 lines): 47 nonzero master coefficients, 0 outside the certified banks (844 exporter words, 81 RustRed masters).",
+    "eps^+1 released as a supplementary order: the minimal R_r(eps) valuation is -2, so eps^-4..eps^+1 need master orders only through eps^+3 (certified).",
+    "gg colour support (independent inventory): full, gauge, gauge_N1, gauge_N3; full SU(3) graph value, no leading-colour claim.",
+    "Certification (Gemini 4 Neon, fast-track HEPKit-only): PASS-WITH-FINDINGS, release-with-label; single numerator exporter (no independent clean-room numerator check).",
+    "Closes Block 250 of M0d83a1568c (2 / 2 = 100.0%, with D3687) and, together with D0811, completes every M0d83a1568c FamId graph of the Batch C census on <= 6-line master blocks (13 / 13)."
+   ],
+   "D0811": [
+    "Seven loop lines, top mask 223 (census group G3:219); reduces onto the certified Block 219 v2 masters of the Batch C5 bank: 32 nonzero master coefficients, 32 / 32 in the bank, 0 outside (886 exporter words, 86 RustRed masters).",
+    "eps^+1 genuinely omitted: the exact R_r(eps) valuation is -3 on the master [1,0,0,1,1,0,0,0,0,0,0] (exact leading rational coefficient nonzero), so eps^+1 would need master order +4 > +3; producer and certification both reject that order by a loud guard.",
+    "gg colour support (independent inventory): full, gauge, gauge_N3; full SU(3) graph value, no leading-colour claim.",
+    "Certification (Gemini 4 Neon, fast-track HEPKit-only): PASS-WITH-FINDINGS, release-with-label; single numerator exporter (no independent clean-room numerator check).",
+    "Producer disclosure: on 2 numerical-zero entries (Im eps^-3, two charts) the parity with the 185-digit historical reference is 2.68e-150 x u_abs (preregistered 1e-150 x u_abs; absolute 2.7e-201); the certification's 250-digit contraction finds 0 violations.",
+    "Closes Block 219 of M0d83a1568c (3 / 3 = 100.0%, with D309 and D1861) and, together with D1479, completes every M0d83a1568c FamId graph of the Batch C census on <= 6-line master blocks (13 / 13)."
+   ]
+  }
+ },
+ "dashboard_moves": {
+  "integral_family": "M0d83a1568c",
+  "new_graph_count": 2,
+  "applies_after": [],
+  "cells": {
+   "gg-two_loop_born-0": {
+    "new": 2,
+    "complete_before": 1608,
+    "complete_after": 1610,
+    "total": 3313
+   }
+  },
+  "public_two_loop": {
+   "complete_before": 2528,
+   "complete_after": 2530,
+   "total": 4482
+  },
+  "family_M0d83a1568c": {
+   "public_before": 124,
+   "public_after": 126,
+   "total": 164
+  },
+  "graphs": [
+   {
+    "stable_id": "bd7e30ac1189d68b4cf28fb9b058617c",
+    "cell": "gg-two_loop_born-0",
+    "display_name": "D1479",
+    "from": "not_started",
+    "to": "complete (release with label)"
+   },
+   {
+    "stable_id": "9901889ae7603fa653c8ad4a821150b3",
+    "cell": "gg-two_loop_born-0",
+    "display_name": "D0811",
+    "from": "not_started",
+    "to": "complete (release with label)"
+   }
+  ]
+ }
+}

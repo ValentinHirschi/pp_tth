@@ -1,0 +1,60 @@
+{
+ "schema": "m0d83a1568c-famid-le6-close-d1479-d0811/manifest/v1",
+ "producer_model": "Claude Opus 5.5",
+ "reviewer_models": [
+  "Gemini 4 Neon"
+ ],
+ "release_steward_model": "Claude Opus 5.5",
+ "base_revision": "059a3f16c35d8896c07b3dfd4afaaa7195a6cde8",
+ "inputs_sha256": {
+  "producer_results_wave2": "7f6582b5e53f6a25eb6b61b696480aaff04975ce6a2d3453748acc5239633636",
+  "producer_milestone_wave2": "7951cb389e3bf556ac855770c21bbb626f327ad143101d200ee2cdb02876a3c5",
+  "certification_fast_neon": "fb21049d7f866b60fa71a670d12ab7e62283e5ad37b4668454d9d8ec4dc9be29",
+  "masters_S250_v3_hp": "d56522a9d39decf3a956fce7da2f70d7239fad63d4f963a7cabab4ebe2254ed9",
+  "masters_batchC_hp": "0c4fbb8512f0451670414cb9d53c4f9274decdc73ff48130ee7d1af9991d43e2",
+  "masters_batchC5_hp": "d13f400df797f5bc83f940a6b8b640adb96a5cb8a5b2560e93bf5f512493a679",
+  "exporter_numerators_d1479": "edb41dd8cd4d1b3037a86c9d6cb488d6833f37e1f2ff7690b3032ed029fdfe48",
+  "exporter_numerators_d0811": "7ab5982ce677eb8c17f3167a6b6c579f2f55970b9d516d7250db70492859761b",
+  "numerator_wave3_astra": "a801f7765c5f54bb3972807789ae6301eb2f85cf88f22bead5d027ef8da69d28",
+  "colour_inventory_gg": "7ca631463c1a23c8dfa46369d7fb3a0c6c2697e92a7c4ef97f4c935a871c55b0",
+  "batchC_census": "85f221d04daffd5dfee85b9c74e7331954d33b3e2c9ce7d068473fc9611cc755"
+ },
+ "inputs_content_sha256": {
+  "producer_results_wave2": "fe9f99d498c6a9100b3107f1c5e06ca1e367fc1af245832377fac68c2f458f18",
+  "producer_milestone_wave2": "bdacd7e4002b8a3a76f62587eac475fdcd4e148bcc1dfb78383d940e2d3bb599",
+  "certification_fast_neon": "ad4fbf489c4b7d7196e6f02a49e17f828717a4209e040b36ee3a3a4b37371f63",
+  "numerator_wave3_astra": "9bb1c7fb99eeec769dd4f7265f0649cf6c4339db4955734e30bdbfd4ce431b03",
+  "colour_inventory_gg": "7ec244a687f8b9d8bce7ff2f83bce9cc161c02a7ee6934302adabce41d233464"
+ },
+ "inputs_roles": {
+  "producer_results_wave2": "producer results (D1479, D0811 and the D3687 control): values copied verbatim; not shipped",
+  "producer_milestone_wave2": "producer milestone of the batch; not shipped",
+  "certification_fast_neon": "fast-track independent HEPKit-only cross-model certification of D1479 and D0811 (Gemini 4 Neon); not shipped",
+  "masters_S250_v3_hp": "Block 250 v3 master bank (certified eps^-4..eps^+3): provenance digest only, not shipped",
+  "masters_batchC_hp": "Batch C1 master bank (D1479 subsector masters): provenance digest only, not shipped",
+  "masters_batchC5_hp": "Batch C5 master bank (Block 219 v2): provenance digest only, not shipped",
+  "exporter_numerators_d1479": "single-exporter numerator input of D1479: provenance digest only, not shipped",
+  "exporter_numerators_d0811": "single-exporter numerator input of D0811: provenance digest only, not shipped",
+  "numerator_wave3_astra": "clean-room numerator check Wave 3 (GPT 6.3 Astra): pinned to document that it does not cover D1479 or D0811; not shipped",
+  "colour_inventory_gg": "independent gg n_l^0 colour inventory (3,313 graphs; GPT 6.3 Astra); not shipped",
+  "batchC_census": "Batch C census of open FamId graphs on <= 6-line master blocks; not shipped"
+ },
+ "inputs_note": "none of the pinned inputs is shipped; master banks, numerator inputs and producer records are pinned for provenance only",
+ "graph_values_sha256": {
+  "bd7e30ac1189d68b4cf28fb9b058617c|gg-two_loop_born-0": "1d2fab905f99bfc57b8d9dc64f07432993973245dfaf686d076af65876c4a2fe",
+  "9901889ae7603fa653c8ad4a821150b3|gg-two_loop_born-0": "5101c44aa7c7ab3a3a4d1698707ef3b651962f2a54e8c40552babbe0eba0a105"
+ },
+ "producer_record_sha256": {
+  "bd7e30ac1189d68b4cf28fb9b058617c|gg-two_loop_born-0": "202afb270ab252e4d932152d982278b1da89d047237e66ceb51bd85c087a7c8a",
+  "9901889ae7603fa653c8ad4a821150b3|gg-two_loop_born-0": "0f015e0f6619d93c4961d5c5a371213a4ad3e98d85addbe47f6e2df2da723b49"
+ },
+ "producer_record_note": "SHA-256 of the compact sorted ASCII JSON of each complete producer graph record in the producer results",
+ "exception_registry_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+ "files_sha256": {
+  "README.md": "35570b09d8a36b51a37a0ce7424d6d3661b63e1070f237a896479ff4606d2ad6",
+  "results.json": "c8d5b64483b0c426fd7644661a2668d3df13adaf04f71f7c50ab4af42a2171f9",
+  "identity.json": "da75bcfc79c671467e27fce88c0f7192475e1219899cf423e123653d5daf711d",
+  "catalogue_entries.json": "20d0159b8569de495f0603a81f8c72151e80a27c305a073dc40a5d08c6b1d516",
+  "verify.py": "1cf31607aa0355d4ddde3b86dc8b232f52f65e9f55cebd81255aeb46fa416f40"
+ }
+}

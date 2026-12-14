@@ -1,0 +1,206 @@
+{
+ "schema": "m0d83a1568c-famid-le6-close-d1479-d0811/identity/v1",
+ "failed_or_unmet_first": [
+  "Single numerator exporter: neither D1479 nor D0811 has an independent clean-room numerator check. Neither graph is covered by the clean-room numerator Waves 1-3 (Wave 3 certifies eight other graphs: D0707, D1232, D1259, D1351, D1402, D1811, D1861, D3633); the certification corrected a dispatch statement that placed them in Wave 3. Both graphs carry the label 'single numerator exporter (no independent clean-room numerator check)'.",
+  "D0811 eps^+1 is genuinely omitted, not released: its exact R_r(eps) valuation is -3 on the master [1,0,0,1,1,0,0,0,0,0,0] (exact leading rational coefficient nonzero), so eps^+1 would need master order +4 > +3, beyond the certified master range eps^-4..eps^+3. D0811 is released for eps^-4..eps^0 only; D1479 (valuation -2) for the primary science orders eps^-4..eps^0 plus the supplementary eps^+1.",
+  "Scope: a single kinematic point archived500 (m_t = binary64(173.3) GeV); Feynman-gauge bare unaveraged signed doubled Born interference in GeV^-2; certified master orders eps^-4..eps^+3 only, unused master tails above eps^+3 uncertified; the empirical allowances exclude upstream binary64 kinematic rounding.",
+  "Fast-track certification scope: the certification independently verified the exact Laurent quotients and witnesses (Python Fraction and licensed Symbolica), a 250-digit contraction and all 148,068 (D1479) and 166,840 (D0811) stored fresh-prime residues; the upstream RustRed reductions and RustFlow master banks were audited by SHA-256 and provenance only, without re-running RustRed selection or RustFlow transport.",
+  "Carried producer disclosure: on 2 D0811 numerical-zero entries (Im eps^-3 in two charts) the parity with the 185-digit historical reference is 2.68e-150 x u_abs, above the preregistered 1e-150 x u_abs (absolute 2.7e-201, the 640-bit floor); the certification's independent 250-digit contraction confirms 0 violations. No released value is affected.",
+  "Printed u_abs is the producer's 6-significant-digit rounding of its allowance (copied verbatim, no outward adjustment); the certification's independent recomputation agrees within a ratio of 0.99999773 to 1.0000032 (D1479) and 0.99999808 to 1.0000037 (D0811), so a printed u_abs may lie up to 2.3e-6 relative below the recomputed allowance.",
+  "Master banks not shipped (provenance digests only): the Block 250 v3 bank (38 masters) plus 9 Batch C1 subsector masters for D1479, and the Block 219 v2 masters of the Batch C5 bank (32 nonzero) for D0811. The Batch C1 bank certification is PASS-WITH-FINDINGS and the Batch C5 bank certification is a qualified individual release (its literal C3 carry-forward fails).",
+  "The certification is PASS-WITH-FINDINGS; it also discloses harness reruns and a CPU-accounting caveat (metered 345.81 CPU-s, honest upper bound 920.12 CPU-s, below its 1,800 CPU-s cap). Producer deviations (post-preregistration compile and print-precision changes of the contraction binary, a literal transport-threshold miss on the D3687 control only, unrelated batch items) are disclosed below; none changes a released value.",
+  "The D1479 and D0811 stable ids already appear without values in open-target listings of two earlier M0d83a1568c packages (Batch C1, Batch C2), in one topology-route fixture of benchmarks/gg-factorized-top-current and in the dashboard tables (status not_started); none is value-bearing. This release's full overlap scan at 059a3f16 found 0 signed and 0 unsigned matches at 16 or more significant digits (0 hits even at 12 digits)."
+ ],
+ "key": "(stable_id, cell); display names are per cell",
+ "integral_family": "M0d83a1568c",
+ "integral_chart": "FamId",
+ "base_revision": "059a3f16c35d8896c07b3dfd4afaaa7195a6cde8",
+ "new_graph_count": 2,
+ "family_census": {
+  "integral_family": "M0d83a1568c",
+  "dashboard_n_l0_graphs_of_family": 164,
+  "public_before_this_package": 124,
+  "this_package": 2,
+  "public_after": 126,
+  "open_after": 38,
+  "per_cell_graphs": {
+   "gg-two_loop_born-0": 126,
+   "qqbar-two_loop_born-0": 38
+  },
+  "note": "n_l^0 graphs of M0d83a1568c in the dashboard tables at the base revision (gg 98 and q qbar 26 complete = 124); 126 public after this package, 38 open"
+ },
+ "block_closures": {
+  "Block 250": {
+   "census_group": "G3:250",
+   "graphs_total": 2,
+   "published_before": 1,
+   "this_package": 1,
+   "closed_after": "2 / 2 = 100.0%",
+   "graphs": [
+    {
+     "display_name": "D3687",
+     "stable_id": "7fa4f5f2b2f7ba439782fe0bf7b8fd0a",
+     "cell": "gg-two_loop_born-0",
+     "published_in": "benchmarks/m0d83a1568c-6line-5graphs"
+    },
+    {
+     "display_name": "D1479",
+     "stable_id": "bd7e30ac1189d68b4cf28fb9b058617c",
+     "cell": "gg-two_loop_born-0",
+     "published_in": "benchmarks/m0d83a1568c-famid-le6-close-d1479-d0811"
+    }
+   ]
+  },
+  "Block 219": {
+   "census_group": "G3:219",
+   "graphs_total": 3,
+   "published_before": 2,
+   "this_package": 1,
+   "closed_after": "3 / 3 = 100.0%",
+   "graphs": [
+    {
+     "display_name": "D309",
+     "stable_id": "251dd25f9c5204b56a0020f8f29fe140",
+     "cell": "qqbar-two_loop_born-0",
+     "published_in": "benchmarks/m0d83a1568c-6line-5graphs"
+    },
+    {
+     "display_name": "D1861",
+     "stable_id": "dd1f603f936f66f5f2db5baf6b72388a",
+     "cell": "gg-two_loop_born-0",
+     "published_in": "benchmarks/m0d83a1568c-6line-5graphs"
+    },
+    {
+     "display_name": "D0811",
+     "stable_id": "9901889ae7603fa653c8ad4a821150b3",
+     "cell": "gg-two_loop_born-0",
+     "published_in": "benchmarks/m0d83a1568c-famid-le6-close-d1479-d0811"
+    }
+   ]
+  }
+ },
+ "famid_le6_closure": {
+  "census": "Batch C census of the open M0d83a1568c FamId graphs whose needed master sectors are all <= 4-line, one of the 5-line A5 blocks or one of the 6-line blocks 123, 187, 219, 249, 250 (FamId chart only, after the earlier FamId lots)",
+  "census_sha256": "85f221d04daffd5dfee85b9c74e7331954d33b3e2c9ce7d068473fc9611cc755",
+  "targets": 13,
+  "published_before": 11,
+  "this_package": 2,
+  "closed_after": "13 / 13 = 100.0%",
+  "statement": "With all <= 5-line FamId lots published earlier and the 13 Batch C targets public after this package, every M0d83a1568c FamId graph of the census on <= 6-line master blocks is public; the certification records famid_le6_line_closure 100.0%. The 3 FamId graphs outside the census blocks (D0761, D1839, D279) need larger masters and stay open.",
+  "uncovered_open_famid_graphs": [
+   "D0761",
+   "D1839",
+   "D279"
+  ]
+ },
+ "dashboard_snapshot_by_cell": {
+  "gg-two_loop_born-0": {
+   "total": 3313,
+   "complete": 1608
+  },
+  "gg-two_loop_born-1": {
+   "total": 443,
+   "complete": 443
+  },
+  "qqbar-two_loop_born-0": {
+   "total": 639,
+   "complete": 390
+  },
+  "qqbar-two_loop_born-1": {
+   "total": 87,
+   "complete": 87
+  }
+ },
+ "dashboard_snapshot_total_complete": 2528,
+ "pending_moves_of_previous_packages": [],
+ "dashboard_counts": {
+  "before": {
+   "dashboard_complete": 2528,
+   "pending_moves": 0,
+   "total_complete": 2528,
+   "total_graphs": 4482,
+   "cells": {
+    "gg-two_loop_born-0": [
+     1608,
+     3313
+    ],
+    "qqbar-two_loop_born-0": [
+     390,
+     639
+    ]
+   }
+  },
+  "after": {
+   "total_complete": 2530,
+   "total_graphs": 4482,
+   "cells": {
+    "gg-two_loop_born-0": [
+     1610,
+     3313
+    ],
+    "qqbar-two_loop_born-0": [
+     390,
+     639
+    ]
+   }
+  }
+ },
+ "previously_published_keys": {
+  "graphs": 0,
+  "note": "0 of the 2 keys carries values in any benchmark result table at the base revision; both are not_started in the dashboard tables"
+ },
+ "zero_overlap": {
+  "base_revision": "059a3f16c35d8896c07b3dfd4afaaa7195a6cde8",
+  "files_scanned": 6247,
+  "plain_files": 4556,
+  "gzip_files": 1682,
+  "xz_files": 9,
+  "read_errors": 0,
+  "bytes_scanned_decompressed": 2627379346,
+  "components_scanned": 128,
+  "signed_matches_ge16_digits": 0,
+  "unsigned_matches_ge16_digits": 0,
+  "unexplained_matches_ge16_digits": 0,
+  "hits_at_12_digits": 0,
+  "positive_controls": "real control (published D3687 exp|mu=mt eps^0 Re) found 5 times in 2 files; in-worker injections (signed and unsigned, plain, gzip, xz) fire in 8 / 8 workers",
+  "stable_id_metadata_mentions": 14,
+  "value_bearing_stable_id_mentions": 0,
+  "graph_id_overlap": 0,
+  "dashboard_key_collisions": 0,
+  "exception_records": 0
+ },
+ "graphs": [
+  {
+   "stable_id": "bd7e30ac1189d68b4cf28fb9b058617c",
+   "cell": "gg-two_loop_born-0",
+   "display_name": "D1479",
+   "inventory_family": "planar-two-loop-boxes",
+   "group": "two-loop-families",
+   "census_group": "G3:250",
+   "integral_family": "M0d83a1568c",
+   "integral_chart": "FamId",
+   "lines": 7,
+   "top_mask": 254,
+   "status_at_base_revision": "not_started"
+  },
+  {
+   "stable_id": "9901889ae7603fa653c8ad4a821150b3",
+   "cell": "gg-two_loop_born-0",
+   "display_name": "D0811",
+   "inventory_family": "planar-two-loop-boxes",
+   "group": "two-loop-families",
+   "census_group": "G3:219",
+   "integral_family": "M0d83a1568c",
+   "integral_chart": "FamId",
+   "lines": 7,
+   "top_mask": 223,
+   "status_at_base_revision": "not_started"
+  }
+ ],
+ "overlap_exceptions": {
+  "note": "reciprocal overlap exceptions (forward: this package -> earlier file; inverse: earlier file -> this package); none: the full scan at the base revision found 0 matches at 16 or more significant digits",
+  "results_sha256": "c8d5b64483b0c426fd7644661a2668d3df13adaf04f71f7c50ab4af42a2171f9",
+  "records": []
+ },
+ "explained_coincidences_below_16_digits": []
+}
