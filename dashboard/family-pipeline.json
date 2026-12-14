@@ -1,5 +1,5 @@
 {
-  "revision": "a1db282a8c3877164df7f43f2ba65b36276e4dde",
+  "revision": "e224c0f3df30639c7e85b70284143b7bf3d0f8b3",
   "schema": "pp-tth-family-pipeline-v1",
   "label": "States come only from public commits on origin/main: a stage is \"not started\" unless a public record says otherwise, \"partial\" when part of it is public and \"public\" when it is public for the whole family at the points stated. Work in flight is listed with the family and does not set a state.",
   "stages": [
@@ -431,7 +431,7 @@
       {
         "id": "priorities-and-hold",
         "title": "Priorities and hold",
-        "text": "Wave 2 of the blind per-family proxy tables (85 families, an estimated 2.4e4 core-hours) is held. nₗ¹ was completed first as an exact ground-truth benchmark: q q̄ nₗ¹ 87 of 87 with its finite remainder (8d06f8e5), and gg nₗ¹ 443 of 443 since bdcc0db0 (D0937 = D0939, three-model certification, with certified errata v2 of D0943 / D0945 and D0949 / D0951), with the 443-graph pole closure and finite remainder public at ebfed050 (16 of 16 poles, RGE PASS, below 0.50× gate_B at every order and both scales). The public count is 2,513 of 4,482 (56.1%) since a1db282a (117 graphs of M0d83a1568c and 86 of M8fe7e9b8b1); every open graph lies inside the audited maximal families. Post-nₗ¹ double benchmark pilot (Claude Opus 5.5, 13 Dec 2026, seed-level measurements): the 3-top planar family M0d83a1568c (then 150 open graphs = 38 q q̄ + 112 gg, now 47 = 14 q q̄ + 33 gg) has 0 eight-line top masters and only 3 seven-line masters (all in mask 251), 94 masters in total of which 65 are new; 117 of its graphs are public, including all 99 of its lots with at most 5-line masters, and a compiled GF(p) modular IBP engine has closed its exact A(η, ε) for every graph (internal, not yet public). The second family without eight-line masters, M8fe7e9b8b1 (140 graphs = 42 q q̄ + 98 gg), has 86 graphs public (66 of 66 Lot A ≤ 4-line graphs, 15 of 15 FamId 5-line targets and 5 crossed FamHeavy 5-line graphs) and 54 open. The first empirical non-planar 5–6-top master counts, Mca74e01615 304–306 and M4f54f6aaec 185, match the families.json producer estimates within 1–7%. After nₗ¹, the nₗ⁰ cells are attacked family by family in the order of the family study, with numerator-coupled reductions per crossing chart.",
+        "text": "Wave 2 of the blind per-family proxy tables (85 families, an estimated 2.4e4 core-hours) is held. nₗ¹ was completed first as an exact ground-truth benchmark: q q̄ nₗ¹ 87 of 87 with its finite remainder (8d06f8e5), and gg nₗ¹ 443 of 443 since bdcc0db0 (D0937 = D0939, three-model certification, with certified errata v2 of D0943 / D0945 and D0949 / D0951), with the 443-graph pole closure and finite remainder public at ebfed050 (16 of 16 poles, RGE PASS, below 0.50× gate_B at every order and both scales). The public count is 2,528 of 4,482 (56.4%) since e224c0f3 (124 graphs of M0d83a1568c, 86 of M8fe7e9b8b1 and the first 8 of Meac331a29c); every open graph lies inside the audited maximal families. Post-nₗ¹ double benchmark pilot (Claude Opus 5.5, 13 Dec 2026, seed-level measurements): the 3-top planar family M0d83a1568c (then 150 open graphs = 38 q q̄ + 112 gg, now 40 = 12 q q̄ + 28 gg) has 0 eight-line top masters and only 3 seven-line masters (all in mask 251), 94 masters in total of which 65 are new; 124 of its graphs are public, including all 99 of its lots with at most 5-line masters and all 5 of Block 249, and a compiled GF(p) modular IBP engine has closed its exact A(η, ε) for every graph (internal, not yet public). The second family without eight-line masters, M8fe7e9b8b1 (140 graphs = 42 q q̄ + 98 gg), has 86 graphs public (66 of 66 Lot A ≤ 4-line graphs, 15 of 15 FamId 5-line targets and 5 crossed FamHeavy 5-line graphs) and 54 open. The first empirical non-planar 5–6-top master counts, Mca74e01615 304–306 and M4f54f6aaec 185, match the families.json producer estimates within 1–7%. After nₗ¹, the nₗ⁰ cells are attacked family by family in the order of the family study, with numerator-coupled reductions per crossing chart.",
         "basis": "not yet public",
         "track": "plan",
         "headline": "nₗ¹ is COMPLETE as an exact ground truth: 530 of 530 graphs and both finite remainders public. Now nₗ⁰ family by family. Wave 2 of the proxy tables is held."
@@ -623,7 +623,7 @@
       },
       "graph_values": {
         "state": "partial",
-        "complete": 117,
+        "complete": 124,
         "partial": 0
       }
     },
@@ -1582,8 +1582,8 @@
         }
       },
       "graph_values": {
-        "state": "not started",
-        "complete": 0,
+        "state": "partial",
+        "complete": 8,
         "partial": 0
       }
     },
@@ -3896,7 +3896,7 @@
     }
   ],
   "as_of": {
-    "origin_main": "a1db282a8c3877164df7f43f2ba65b36276e4dde",
-    "utc": "2026-12-14T07:40:00Z"
+    "origin_main": "e224c0f3df30639c7e85b70284143b7bf3d0f8b3",
+    "utc": "2026-12-14T09:31:56Z"
   }
 }
