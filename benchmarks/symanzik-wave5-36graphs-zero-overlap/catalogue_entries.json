@@ -1,0 +1,436 @@
+{
+ "failed_or_unmet_first": [
+  "Zero overlap with the repository at every order, but not within the batch: 11 closed-top-loop orientation-mirror pairs carry identical values (eps^-1..+1; D494/D496 eps^0..+1) and 8 further pairs share an eps^-1 pole; every pair keeps two distinct stable IDs (two distinct labelled graphs, proven from the generator records to differ only by the fermion-flow orientation of the closed top loop). All are disclosed in intra_batch_disclosures.",
+  "Release-time overlap re-scan at a547f750 (the base of this release; it includes benchmarks/frontF-wave4-12graphs-m196db-m7eb6): one linear pass over 6,359 tracked files (4668 plain, 1682 gz, 9 xz; 2,638,321,640 bytes decoded, 0 read errors), tuple keys (decimal exponent, 11-digit prefix), Re and Im separately, every chart and order eps^-8..+1, all 59 graphs of the release at once; synthetic (plain, gzip, xz, bzip2, x10 mantissa) and real-container (plain, gzip, xz) positive controls fired. This package: 0 token matches at 12 or more digits (0 at 16 or more), all at pole orders and all inside the normalised allow-list; 0 eps^0 / eps^+1 matches; 0 numerical-zero-order matches; 0 undocumented matches.",
+  "Within-u_abs agreements between graphs of this package: 22 pairs; 19 are disclosed intra-batch pairs; the others are chance agreements of individual entries, listed in within_u_abs_coincidences (not shared values).",
+  "Precision: worst eps^0 u_rel (max over the four charts) is 2.1309e-04 (D5627); every graph is at or below the 1e-3 release cut. Outward u_abs: all 1,440 chart x order entries carry the certified three-significant-digit outward u_abs and zero flags (value parity with the producer: 0 differences; 0 shortfalls; 0 zero-floor violations).",
+  "Certifier strings carried with worker tags or internal role codes removed (meaning unchanged): 7 strings reworded; the certified allow-list block is carried with that rewording only, and its SHA-256 is pinned in verify.py.",
+  "Dashboard not updated by this commit (by design): 36 pending moves for the dashboard steward after the moves of frontF-wave3-mc49b-4graphs, frontF-wave4-12graphs-m196db-m7eb6, frontF-m1f895-d3402-d3408-2graphs, frontJE-qqbar-md5b-d403-d417-eps0-2graphs, frontF-part3-m9eb-4graphs; public two-loop 2,842 -> 2,878 / 4,482 (64.2%), open 1,640 -> 1,604."
+ ],
+ "schema": "symanzik-wave5-36graphs-zero-overlap/catalogue-entries/v1",
+ "note": "36 bare single-graph two-loop n_l^0 Born interferences at the archived 500 GeV event (26 gg, 10 q qbar), Symanzik wave 5 set 1 (zero repository overlap).",
+ "sources": [
+  {
+   "id": "symanzik-wave5-36graphs-zero-overlap-readme",
+   "title": "Symanzik wave 5: 36 zero-overlap graphs (26 gg + 10 q qbar) \u00b7 README",
+   "path": "benchmarks/symanzik-wave5-36graphs-zero-overlap/README.md",
+   "revision": null
+  }
+ ],
+ "labels": {
+  "producer_model": "GPT 6.3 Astra",
+  "reviewer_models": [
+   "Claude Opus 5.5"
+  ],
+  "credits": {
+   "producer": "GPT 6.3 Astra (Symanzik wave 5 global harvest: RustRed reductions, exact Symanzik (U, F) master reuse from RustFlow banks, hkc contraction)",
+   "independent_cross_model_certification": "Claude Opus 5.5 (independent fresh-context cross-model certification at fc30cbbc: 36/36 release_zero_overlap, 0 withhold)",
+   "release_packaging": "Claude Opus 5.5",
+   "clean_room_numerator_checks": "none (single numerator exporter)"
+  },
+  "verdict": "36/36 release_zero_overlap, 0 withhold",
+  "release_authorization": "AUTHORIZED for public benchmark release by the independent cross-model certification of Claude Opus 5.5 (36/36 release_zero_overlap, 0 withhold), with the certified allow-list and all 9 required standing labels carried verbatim (worker tags removed), re-scanned at a547f750 by the release steward.",
+  "standing_labels": [
+   "Bare, gauge-dependent single-graph Born interference at archived500 only (4 charts exp|raw x mu=mt|mu2=1, eps^-8..+1). No channel totals or counterterms.",
+   "One numerator exporter. Stored RustRed fresh primes 900 and 901 re-verified twice (Python big-int re-evaluation of ff.json and the pinned hkc_v2 probe), 742,764 residues, 0 mismatches; they share the reduction checkpoint. No independent IBP reduction.",
+   "Single RustFlow engine family. Fits A and B do not provide independent solver validation. Master reuse relies on exact Symanzik (U,F) identities (2170 bank masters, 226 keys incl. 61 new Wave-5 keys, 0 failures); 11 one-loop-product keys match closed forms.",
+   "Keep three-significant-digit outward u_abs and zero flags in all four charts, eps^-8 through +1, from u_abs_outward_3sig_eps_m8_p1 in this manifest. Master reads are restricted to -4 through +3. Digits beyond u_abs are informational.",
+   "Keep distinct stable IDs for the 17 intra-batch closed-top-loop orientation-mirror pairs (identical values) and disclose every intra-batch shared-pole pair listed in intra_batch_pairs. Only the listed pole partners (eps^-2, eps^-1) are allowed, never eps^0 or eps^+1.",
+   "Shared-pole graphs: every eps^-1/eps^-2 partner is a different graph (distinct stable ID, structural discriminator, and our finite parts appear nowhere at fc30cbbc). Shared poles are expected from common sub-divergence / IR structure.",
+   "D196 and D331 (Md553a7978f, qqbar leading-Nc^2): Md553a7978f <=6-line qqbar leading-Nc^2 graph: with D355, D371 (released) and D184, D333 (Wave 4 released) this closes 6/6 Md553a7978f <=6-line and moves qqbar leading-Nc^2 from 194 to 196 / 214 (91.6%) once the release publishes it.",
+   "Empirical uncertainties. Values (re, im) are the GPT 6.3 Astra producer values pinned in input_sha256; the independent 210-digit re-contraction agrees to >= 184.6 digits of scale and the pinned hkc_v2 rerun reproduces them bit for bit.",
+   "Excluded here and certified elsewhere: the 12 Front F graphs M196db5ca9a (8) + M7eb61ca3e7 (4) were certified separately and are published in benchmarks/frontF-wave4-12graphs-m196db-m7eb6; they are not part of this release."
+  ]
+ },
+ "dashboard_moves": {
+  "families": [
+   "M1419379e1b",
+   "M4d183e662a",
+   "M88403c7bc0",
+   "M9ffb3040ab",
+   "Mdb2f06aa16"
+  ],
+  "new_graph_count": 36,
+  "applies_after": [
+   "benchmarks/frontF-wave3-mc49b-4graphs",
+   "benchmarks/frontF-wave4-12graphs-m196db-m7eb6",
+   "benchmarks/frontF-m1f895-d3402-d3408-2graphs",
+   "benchmarks/frontJE-qqbar-md5b-d403-d417-eps0-2graphs",
+   "benchmarks/frontF-part3-m9eb-4graphs"
+  ],
+  "cells": {
+   "gg-two_loop_born-0": {
+    "new": 26,
+    "complete_before": 1885,
+    "complete_after": 1911,
+    "total": 3313
+   },
+   "qqbar-two_loop_born-0": {
+    "new": 10,
+    "complete_before": 427,
+    "complete_after": 437,
+    "total": 639
+   }
+  },
+  "public_two_loop": {
+   "complete_before": 2842,
+   "complete_after": 2878,
+   "total": 4482
+  },
+  "family_after": {
+   "gg-two_loop_born-0/M1419379e1b": {
+    "dashboard_n_l0_graphs_of_family_in_cell": 24,
+    "public_before_this_package": 2,
+    "this_package": 2,
+    "public_after": 4,
+    "open_after": 20
+   },
+   "gg-two_loop_born-0/M4d183e662a": {
+    "dashboard_n_l0_graphs_of_family_in_cell": 24,
+    "public_before_this_package": 2,
+    "this_package": 4,
+    "public_after": 6,
+    "open_after": 18
+   },
+   "gg-two_loop_born-0/M88403c7bc0": {
+    "dashboard_n_l0_graphs_of_family_in_cell": 12,
+    "public_before_this_package": 0,
+    "this_package": 2,
+    "public_after": 2,
+    "open_after": 10
+   },
+   "gg-two_loop_born-0/M9ffb3040ab": {
+    "dashboard_n_l0_graphs_of_family_in_cell": 67,
+    "public_before_this_package": 7,
+    "this_package": 8,
+    "public_after": 15,
+    "open_after": 52
+   },
+   "gg-two_loop_born-0/Mdb2f06aa16": {
+    "dashboard_n_l0_graphs_of_family_in_cell": 102,
+    "public_before_this_package": 48,
+    "this_package": 10,
+    "public_after": 58,
+    "open_after": 44
+   },
+   "qqbar-two_loop_born-0/M1419379e1b": {
+    "dashboard_n_l0_graphs_of_family_in_cell": 8,
+    "public_before_this_package": 2,
+    "this_package": 2,
+    "public_after": 4,
+    "open_after": 4
+   },
+   "qqbar-two_loop_born-0/M4d183e662a": {
+    "dashboard_n_l0_graphs_of_family_in_cell": 8,
+    "public_before_this_package": 2,
+    "this_package": 4,
+    "public_after": 6,
+    "open_after": 2
+   },
+   "qqbar-two_loop_born-0/M88403c7bc0": {
+    "dashboard_n_l0_graphs_of_family_in_cell": 4,
+    "public_before_this_package": 0,
+    "this_package": 2,
+    "public_after": 2,
+    "open_after": 2
+   },
+   "qqbar-two_loop_born-0/M9ffb3040ab": {
+    "dashboard_n_l0_graphs_of_family_in_cell": 27,
+    "public_before_this_package": 1,
+    "this_package": 2,
+    "public_after": 3,
+    "open_after": 24
+   }
+  },
+  "graphs": [
+   {
+    "display_name": "D0769",
+    "stable_id": "faa2d2ae5d1a9cd5427200f343d638f0",
+    "cell": "gg-two_loop_born-0",
+    "integral_family": "M9ffb3040ab",
+    "from": "not_started",
+    "to": "complete (release with label)"
+   },
+   {
+    "display_name": "D0771",
+    "stable_id": "979fc3172a3eee75167cdb2be17fb598",
+    "cell": "gg-two_loop_born-0",
+    "integral_family": "M9ffb3040ab",
+    "from": "not_started",
+    "to": "complete (release with label)"
+   },
+   {
+    "display_name": "D1450",
+    "stable_id": "d5ff7d6bf382d658b6eb1161604ee887",
+    "cell": "gg-two_loop_born-0",
+    "integral_family": "M9ffb3040ab",
+    "from": "not_started",
+    "to": "complete (release with label)"
+   },
+   {
+    "display_name": "D1461",
+    "stable_id": "35ed448b69a5b5ac86c30d3670deca1f",
+    "cell": "gg-two_loop_born-0",
+    "integral_family": "M9ffb3040ab",
+    "from": "not_started",
+    "to": "complete (release with label)"
+   },
+   {
+    "display_name": "D1472",
+    "stable_id": "38871e9fdbaba95e18aa681c67aa4045",
+    "cell": "gg-two_loop_born-0",
+    "integral_family": "M9ffb3040ab",
+    "from": "not_started",
+    "to": "complete (release with label)"
+   },
+   {
+    "display_name": "D1477",
+    "stable_id": "c5a3c8700395bdeea1b0e358c20e5f39",
+    "cell": "gg-two_loop_born-0",
+    "integral_family": "M9ffb3040ab",
+    "from": "not_started",
+    "to": "complete (release with label)"
+   },
+   {
+    "display_name": "D1776",
+    "stable_id": "251158cfaa429a7ce2bb731de74015f7",
+    "cell": "gg-two_loop_born-0",
+    "integral_family": "M9ffb3040ab",
+    "from": "not_started",
+    "to": "complete (release with label)"
+   },
+   {
+    "display_name": "D1778",
+    "stable_id": "8101f6c23d7f3718d1d974efc9c202fb",
+    "cell": "gg-two_loop_born-0",
+    "integral_family": "M9ffb3040ab",
+    "from": "not_started",
+    "to": "complete (release with label)"
+   },
+   {
+    "display_name": "D2755",
+    "stable_id": "4fbe47108ea6183a85de3ff66a27fa73",
+    "cell": "gg-two_loop_born-0",
+    "integral_family": "M88403c7bc0",
+    "from": "not_started",
+    "to": "complete (release with label)"
+   },
+   {
+    "display_name": "D2760",
+    "stable_id": "a5597b94f47af7843eef280ad102c8b9",
+    "cell": "gg-two_loop_born-0",
+    "integral_family": "M4d183e662a",
+    "from": "not_started",
+    "to": "complete (release with label)"
+   },
+   {
+    "display_name": "D2761",
+    "stable_id": "836164ada16232054e235c94a69f41c4",
+    "cell": "gg-two_loop_born-0",
+    "integral_family": "M4d183e662a",
+    "from": "not_started",
+    "to": "complete (release with label)"
+   },
+   {
+    "display_name": "D2763",
+    "stable_id": "f62b55a67481fdf0082824de79ed3c61",
+    "cell": "gg-two_loop_born-0",
+    "integral_family": "M1419379e1b",
+    "from": "not_started",
+    "to": "complete (release with label)"
+   },
+   {
+    "display_name": "D2767",
+    "stable_id": "f6c5986345c74feaa1ab4bd579150b73",
+    "cell": "gg-two_loop_born-0",
+    "integral_family": "M88403c7bc0",
+    "from": "not_started",
+    "to": "complete (release with label)"
+   },
+   {
+    "display_name": "D2771",
+    "stable_id": "ac33a5e446e4e10077d5729568fcc359",
+    "cell": "gg-two_loop_born-0",
+    "integral_family": "M1419379e1b",
+    "from": "not_started",
+    "to": "complete (release with label)"
+   },
+   {
+    "display_name": "D2774",
+    "stable_id": "0e5ab8d7b79cddece1ec69c55ed19549",
+    "cell": "gg-two_loop_born-0",
+    "integral_family": "M4d183e662a",
+    "from": "not_started",
+    "to": "complete (release with label)"
+   },
+   {
+    "display_name": "D2796",
+    "stable_id": "54ee2aa88305fec9cdde20d06f25af24",
+    "cell": "gg-two_loop_born-0",
+    "integral_family": "M4d183e662a",
+    "from": "not_started",
+    "to": "complete (release with label)"
+   },
+   {
+    "display_name": "D494",
+    "stable_id": "45fb12ee237689a0aa79a4683fc2a4a5",
+    "cell": "qqbar-two_loop_born-0",
+    "integral_family": "M9ffb3040ab",
+    "from": "not_started",
+    "to": "complete (release with label)"
+   },
+   {
+    "display_name": "D496",
+    "stable_id": "e1124899cadea748c110f45bcf7fe585",
+    "cell": "qqbar-two_loop_born-0",
+    "integral_family": "M9ffb3040ab",
+    "from": "not_started",
+    "to": "complete (release with label)"
+   },
+   {
+    "display_name": "D5327",
+    "stable_id": "5d8a4b569e8b8b5e9c122f6fca57d8ad",
+    "cell": "gg-two_loop_born-0",
+    "integral_family": "Mdb2f06aa16",
+    "from": "not_started",
+    "to": "complete (release with label)"
+   },
+   {
+    "display_name": "D5335",
+    "stable_id": "fe9fc478e0af3362ae2a4378883b2c51",
+    "cell": "gg-two_loop_born-0",
+    "integral_family": "Mdb2f06aa16",
+    "from": "not_started",
+    "to": "complete (release with label)"
+   },
+   {
+    "display_name": "D5389",
+    "stable_id": "b1308008001434684682b7aae90d0c33",
+    "cell": "gg-two_loop_born-0",
+    "integral_family": "Mdb2f06aa16",
+    "from": "not_started",
+    "to": "complete (release with label)"
+   },
+   {
+    "display_name": "D5405",
+    "stable_id": "ad2bd4cd5e60c9183e80b8a3239cd573",
+    "cell": "gg-two_loop_born-0",
+    "integral_family": "Mdb2f06aa16",
+    "from": "not_started",
+    "to": "complete (release with label)"
+   },
+   {
+    "display_name": "D5445",
+    "stable_id": "1348543287b09a7429aa8078ab3c7877",
+    "cell": "gg-two_loop_born-0",
+    "integral_family": "Mdb2f06aa16",
+    "from": "not_started",
+    "to": "complete (release with label)"
+   },
+   {
+    "display_name": "D5453",
+    "stable_id": "e25a827de7a8b21aff17308525433b75",
+    "cell": "gg-two_loop_born-0",
+    "integral_family": "Mdb2f06aa16",
+    "from": "not_started",
+    "to": "complete (release with label)"
+   },
+   {
+    "display_name": "D5508",
+    "stable_id": "02a9a749ad083210f0f81f5a04b68ac7",
+    "cell": "gg-two_loop_born-0",
+    "integral_family": "Mdb2f06aa16",
+    "from": "not_started",
+    "to": "complete (release with label)"
+   },
+   {
+    "display_name": "D5524",
+    "stable_id": "6ec3dc0c97d8874e97f859876c2da55d",
+    "cell": "gg-two_loop_born-0",
+    "integral_family": "Mdb2f06aa16",
+    "from": "not_started",
+    "to": "complete (release with label)"
+   },
+   {
+    "display_name": "D5627",
+    "stable_id": "c1c926c7de5db616c1e7092804a4d445",
+    "cell": "gg-two_loop_born-0",
+    "integral_family": "Mdb2f06aa16",
+    "from": "not_started",
+    "to": "complete (release with label)"
+   },
+   {
+    "display_name": "D5643",
+    "stable_id": "9dcce9602cfe3fc612d69bae88f91785",
+    "cell": "gg-two_loop_born-0",
+    "integral_family": "Mdb2f06aa16",
+    "from": "not_started",
+    "to": "complete (release with label)"
+   },
+   {
+    "display_name": "D679",
+    "stable_id": "e7997b1d7db95b0003daa015df1f3c49",
+    "cell": "qqbar-two_loop_born-0",
+    "integral_family": "M88403c7bc0",
+    "from": "not_started",
+    "to": "complete (release with label)"
+   },
+   {
+    "display_name": "D684",
+    "stable_id": "9971cce65ba74102b92e4732c5735237",
+    "cell": "qqbar-two_loop_born-0",
+    "integral_family": "M4d183e662a",
+    "from": "not_started",
+    "to": "complete (release with label)"
+   },
+   {
+    "display_name": "D685",
+    "stable_id": "ab67b580d7ff9cd7760dbe875c51b9c6",
+    "cell": "qqbar-two_loop_born-0",
+    "integral_family": "M4d183e662a",
+    "from": "not_started",
+    "to": "complete (release with label)"
+   },
+   {
+    "display_name": "D687",
+    "stable_id": "a159bb95da48d126d433c4a72d9610af",
+    "cell": "qqbar-two_loop_born-0",
+    "integral_family": "M1419379e1b",
+    "from": "not_started",
+    "to": "complete (release with label)"
+   },
+   {
+    "display_name": "D691",
+    "stable_id": "f86e2bf3abca4fc036e108eddbe96949",
+    "cell": "qqbar-two_loop_born-0",
+    "integral_family": "M88403c7bc0",
+    "from": "not_started",
+    "to": "complete (release with label)"
+   },
+   {
+    "display_name": "D695",
+    "stable_id": "97d15b231baf3036c7ab95febec6cd9f",
+    "cell": "qqbar-two_loop_born-0",
+    "integral_family": "M1419379e1b",
+    "from": "not_started",
+    "to": "complete (release with label)"
+   },
+   {
+    "display_name": "D698",
+    "stable_id": "9302355d9a510b0ae44a36cc6e42c1a7",
+    "cell": "qqbar-two_loop_born-0",
+    "integral_family": "M4d183e662a",
+    "from": "not_started",
+    "to": "complete (release with label)"
+   },
+   {
+    "display_name": "D720",
+    "stable_id": "c536cc86e0762583b1e88dbaedfae4a6",
+    "cell": "qqbar-two_loop_born-0",
+    "integral_family": "M4d183e662a",
+    "from": "not_started",
+    "to": "complete (release with label)"
+   }
+  ]
+ }
+}

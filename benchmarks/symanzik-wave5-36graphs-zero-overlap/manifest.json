@@ -1,0 +1,634 @@
+{
+ "failed_or_unmet_first": [
+  "Zero overlap with the repository at every order, but not within the batch: 11 closed-top-loop orientation-mirror pairs carry identical values (eps^-1..+1; D494/D496 eps^0..+1) and 8 further pairs share an eps^-1 pole; every pair keeps two distinct stable IDs (two distinct labelled graphs, proven from the generator records to differ only by the fermion-flow orientation of the closed top loop). All are disclosed in intra_batch_disclosures.",
+  "Release-time overlap re-scan at a547f750 (the base of this release; it includes benchmarks/frontF-wave4-12graphs-m196db-m7eb6): one linear pass over 6,359 tracked files (4668 plain, 1682 gz, 9 xz; 2,638,321,640 bytes decoded, 0 read errors), tuple keys (decimal exponent, 11-digit prefix), Re and Im separately, every chart and order eps^-8..+1, all 59 graphs of the release at once; synthetic (plain, gzip, xz, bzip2, x10 mantissa) and real-container (plain, gzip, xz) positive controls fired. This package: 0 token matches at 12 or more digits (0 at 16 or more), all at pole orders and all inside the normalised allow-list; 0 eps^0 / eps^+1 matches; 0 numerical-zero-order matches; 0 undocumented matches.",
+  "Within-u_abs agreements between graphs of this package: 22 pairs; 19 are disclosed intra-batch pairs; the others are chance agreements of individual entries, listed in within_u_abs_coincidences (not shared values).",
+  "Precision: worst eps^0 u_rel (max over the four charts) is 2.1309e-04 (D5627); every graph is at or below the 1e-3 release cut. Outward u_abs: all 1,440 chart x order entries carry the certified three-significant-digit outward u_abs and zero flags (value parity with the producer: 0 differences; 0 shortfalls; 0 zero-floor violations).",
+  "Certifier strings carried with worker tags or internal role codes removed (meaning unchanged): 7 strings reworded; the certified allow-list block is carried with that rewording only, and its SHA-256 is pinned in verify.py.",
+  "Dashboard not updated by this commit (by design): 36 pending moves for the dashboard steward after the moves of frontF-wave3-mc49b-4graphs, frontF-wave4-12graphs-m196db-m7eb6, frontF-m1f895-d3402-d3408-2graphs, frontJE-qqbar-md5b-d403-d417-eps0-2graphs, frontF-part3-m9eb-4graphs; public two-loop 2,842 -> 2,878 / 4,482 (64.2%), open 1,640 -> 1,604."
+ ],
+ "schema": "symanzik-wave5-36graphs-zero-overlap/manifest/v1",
+ "producer_model": "GPT 6.3 Astra",
+ "reviewer_models": [
+  "Claude Opus 5.5"
+ ],
+ "release_steward_model": "Claude Opus 5.5",
+ "base_revision": "de703c5cf3dbdb20a1a92c81771a84200a07f73f",
+ "overlap_scan_revision": "a547f750490d63b2e21df82af1408b047878b777",
+ "verdict": "36/36 release_zero_overlap, 0 withhold",
+ "inputs_sha256": {
+  "certification_release_manifest": "a60642e56a3150d1cb980ab751f1e4a84442f224494d338d2f7cf986f9870fa5",
+  "certification_milestone": "413ecea8e0d2f4bef826e5e3070f836c37c2e43f69c6eeceb799c993cb65975a",
+  "producer_results_zero_overlap": "07fe2e0a9d31a0e6cd7cd85ae82bc6dbf18ff701f73070a704cf6121beabbbdd"
+ },
+ "inputs_note": "none of the pinned inputs is shipped; central values and route_AB are verbatim from the producer results; every u_abs and zero flag is the certified outward value (equal to the producer's); master banks are not shipped",
+ "certifier_string_rewording": {
+  "count": 7,
+  "rule": "worker tags and internal role codes removed from certifier strings; meaning unchanged"
+ },
+ "standing_labels": [
+  "Bare, gauge-dependent single-graph Born interference at archived500 only (4 charts exp|raw x mu=mt|mu2=1, eps^-8..+1). No channel totals or counterterms.",
+  "One numerator exporter. Stored RustRed fresh primes 900 and 901 re-verified twice (Python big-int re-evaluation of ff.json and the pinned hkc_v2 probe), 742,764 residues, 0 mismatches; they share the reduction checkpoint. No independent IBP reduction.",
+  "Single RustFlow engine family. Fits A and B do not provide independent solver validation. Master reuse relies on exact Symanzik (U,F) identities (2170 bank masters, 226 keys incl. 61 new Wave-5 keys, 0 failures); 11 one-loop-product keys match closed forms.",
+  "Keep three-significant-digit outward u_abs and zero flags in all four charts, eps^-8 through +1, from u_abs_outward_3sig_eps_m8_p1 in this manifest. Master reads are restricted to -4 through +3. Digits beyond u_abs are informational.",
+  "Keep distinct stable IDs for the 17 intra-batch closed-top-loop orientation-mirror pairs (identical values) and disclose every intra-batch shared-pole pair listed in intra_batch_pairs. Only the listed pole partners (eps^-2, eps^-1) are allowed, never eps^0 or eps^+1.",
+  "Shared-pole graphs: every eps^-1/eps^-2 partner is a different graph (distinct stable ID, structural discriminator, and our finite parts appear nowhere at fc30cbbc). Shared poles are expected from common sub-divergence / IR structure.",
+  "D196 and D331 (Md553a7978f, qqbar leading-Nc^2): Md553a7978f <=6-line qqbar leading-Nc^2 graph: with D355, D371 (released) and D184, D333 (Wave 4 released) this closes 6/6 Md553a7978f <=6-line and moves qqbar leading-Nc^2 from 194 to 196 / 214 (91.6%) once the release publishes it.",
+  "Empirical uncertainties. Values (re, im) are the GPT 6.3 Astra producer values pinned in input_sha256; the independent 210-digit re-contraction agrees to >= 184.6 digits of scale and the pinned hkc_v2 rerun reproduces them bit for bit.",
+  "Excluded here and certified elsewhere: the 12 Front F graphs M196db5ca9a (8) + M7eb61ca3e7 (4) were certified separately and are published in benchmarks/frontF-wave4-12graphs-m196db-m7eb6; they are not part of this release."
+ ],
+ "P4_allow_list": null,
+ "P4_allow_list_release_time_additions": [],
+ "guard_allow_list_normalised": {},
+ "release_allow_list_note": "binding: no repository match of this package's values is tolerated at any order (no allow-list)",
+ "intra_batch_disclosures": [
+  {
+   "pair": [
+    "D0769",
+    "D0771"
+   ],
+   "kind": "orientation_mirror_identical_value",
+   "orders": [
+    -1,
+    0,
+    1
+   ],
+   "stable_ids": [
+    "faa2d2ae5d1a9cd5427200f343d638f0",
+    "979fc3172a3eee75167cdb2be17fb598"
+   ],
+   "stable_ids_distinct": true,
+   "certification_record": {
+    "orders_identical": [
+     -1,
+     0,
+     1
+    ],
+    "closed_top_loop_edges_reversed": 3,
+    "other_edges_identical": 5
+   },
+   "statement": "two distinct labelled graphs that differ only by the fermion-flow orientation of the closed top loop; identical values at the listed orders; distinct stable IDs kept (Wave-4 identical-orientation precedent)"
+  },
+  {
+   "pair": [
+    "D1450",
+    "D1461"
+   ],
+   "kind": "orientation_mirror_identical_value",
+   "orders": [
+    -1,
+    0,
+    1
+   ],
+   "stable_ids": [
+    "d5ff7d6bf382d658b6eb1161604ee887",
+    "35ed448b69a5b5ac86c30d3670deca1f"
+   ],
+   "stable_ids_distinct": true,
+   "certification_record": {
+    "orders_identical": [
+     -1,
+     0,
+     1
+    ],
+    "closed_top_loop_edges_reversed": 3,
+    "other_edges_identical": 5
+   },
+   "statement": "two distinct labelled graphs that differ only by the fermion-flow orientation of the closed top loop; identical values at the listed orders; distinct stable IDs kept (Wave-4 identical-orientation precedent)"
+  },
+  {
+   "pair": [
+    "D1472",
+    "D1477"
+   ],
+   "kind": "orientation_mirror_identical_value",
+   "orders": [
+    -1,
+    0,
+    1
+   ],
+   "stable_ids": [
+    "38871e9fdbaba95e18aa681c67aa4045",
+    "c5a3c8700395bdeea1b0e358c20e5f39"
+   ],
+   "stable_ids_distinct": true,
+   "certification_record": {
+    "orders_identical": [
+     -1,
+     0,
+     1
+    ],
+    "closed_top_loop_edges_reversed": 3,
+    "other_edges_identical": 5
+   },
+   "statement": "two distinct labelled graphs that differ only by the fermion-flow orientation of the closed top loop; identical values at the listed orders; distinct stable IDs kept (Wave-4 identical-orientation precedent)"
+  },
+  {
+   "pair": [
+    "D1776",
+    "D1778"
+   ],
+   "kind": "orientation_mirror_identical_value",
+   "orders": [
+    -1,
+    0,
+    1
+   ],
+   "stable_ids": [
+    "251158cfaa429a7ce2bb731de74015f7",
+    "8101f6c23d7f3718d1d974efc9c202fb"
+   ],
+   "stable_ids_distinct": true,
+   "certification_record": {
+    "orders_identical": [
+     -1,
+     0,
+     1
+    ],
+    "closed_top_loop_edges_reversed": 3,
+    "other_edges_identical": 4
+   },
+   "statement": "two distinct labelled graphs that differ only by the fermion-flow orientation of the closed top loop; identical values at the listed orders; distinct stable IDs kept (Wave-4 identical-orientation precedent)"
+  },
+  {
+   "pair": [
+    "D2755",
+    "D2767"
+   ],
+   "kind": "orientation_mirror_identical_value",
+   "orders": [
+    -1,
+    0,
+    1
+   ],
+   "stable_ids": [
+    "4fbe47108ea6183a85de3ff66a27fa73",
+    "f6c5986345c74feaa1ab4bd579150b73"
+   ],
+   "stable_ids_distinct": true,
+   "certification_record": {
+    "orders_identical": [
+     -1,
+     0,
+     1
+    ],
+    "closed_top_loop_edges_reversed": 5,
+    "other_edges_identical": 3
+   },
+   "statement": "two distinct labelled graphs that differ only by the fermion-flow orientation of the closed top loop; identical values at the listed orders; distinct stable IDs kept (Wave-4 identical-orientation precedent)"
+  },
+  {
+   "pair": [
+    "D2760",
+    "D2774"
+   ],
+   "kind": "orientation_mirror_identical_value",
+   "orders": [
+    -1,
+    0,
+    1
+   ],
+   "stable_ids": [
+    "a5597b94f47af7843eef280ad102c8b9",
+    "0e5ab8d7b79cddece1ec69c55ed19549"
+   ],
+   "stable_ids_distinct": true,
+   "certification_record": {
+    "orders_identical": [
+     -1,
+     0,
+     1
+    ],
+    "closed_top_loop_edges_reversed": 5,
+    "other_edges_identical": 3
+   },
+   "statement": "two distinct labelled graphs that differ only by the fermion-flow orientation of the closed top loop; identical values at the listed orders; distinct stable IDs kept (Wave-4 identical-orientation precedent)"
+  },
+  {
+   "pair": [
+    "D2763",
+    "D2771"
+   ],
+   "kind": "orientation_mirror_identical_value",
+   "orders": [
+    -1,
+    0,
+    1
+   ],
+   "stable_ids": [
+    "f62b55a67481fdf0082824de79ed3c61",
+    "ac33a5e446e4e10077d5729568fcc359"
+   ],
+   "stable_ids_distinct": true,
+   "certification_record": {
+    "orders_identical": [
+     -1,
+     0,
+     1
+    ],
+    "closed_top_loop_edges_reversed": 5,
+    "other_edges_identical": 3
+   },
+   "statement": "two distinct labelled graphs that differ only by the fermion-flow orientation of the closed top loop; identical values at the listed orders; distinct stable IDs kept (Wave-4 identical-orientation precedent)"
+  },
+  {
+   "pair": [
+    "D494",
+    "D496"
+   ],
+   "kind": "orientation_mirror_identical_value",
+   "orders": [
+    0,
+    1
+   ],
+   "stable_ids": [
+    "45fb12ee237689a0aa79a4683fc2a4a5",
+    "e1124899cadea748c110f45bcf7fe585"
+   ],
+   "stable_ids_distinct": true,
+   "certification_record": {
+    "orders_identical": [
+     0,
+     1
+    ],
+    "closed_top_loop_edges_reversed": 3,
+    "other_edges_identical": 5
+   },
+   "statement": "two distinct labelled graphs that differ only by the fermion-flow orientation of the closed top loop; identical values at the listed orders; distinct stable IDs kept (Wave-4 identical-orientation precedent)"
+  },
+  {
+   "pair": [
+    "D679",
+    "D691"
+   ],
+   "kind": "orientation_mirror_identical_value",
+   "orders": [
+    -1,
+    0,
+    1
+   ],
+   "stable_ids": [
+    "e7997b1d7db95b0003daa015df1f3c49",
+    "f86e2bf3abca4fc036e108eddbe96949"
+   ],
+   "stable_ids_distinct": true,
+   "certification_record": {
+    "orders_identical": [
+     -1,
+     0,
+     1
+    ],
+    "closed_top_loop_edges_reversed": 5,
+    "other_edges_identical": 3
+   },
+   "statement": "two distinct labelled graphs that differ only by the fermion-flow orientation of the closed top loop; identical values at the listed orders; distinct stable IDs kept (Wave-4 identical-orientation precedent)"
+  },
+  {
+   "pair": [
+    "D684",
+    "D698"
+   ],
+   "kind": "orientation_mirror_identical_value",
+   "orders": [
+    -1,
+    0,
+    1
+   ],
+   "stable_ids": [
+    "9971cce65ba74102b92e4732c5735237",
+    "9302355d9a510b0ae44a36cc6e42c1a7"
+   ],
+   "stable_ids_distinct": true,
+   "certification_record": {
+    "orders_identical": [
+     -1,
+     0,
+     1
+    ],
+    "closed_top_loop_edges_reversed": 5,
+    "other_edges_identical": 3
+   },
+   "statement": "two distinct labelled graphs that differ only by the fermion-flow orientation of the closed top loop; identical values at the listed orders; distinct stable IDs kept (Wave-4 identical-orientation precedent)"
+  },
+  {
+   "pair": [
+    "D687",
+    "D695"
+   ],
+   "kind": "orientation_mirror_identical_value",
+   "orders": [
+    -1,
+    0,
+    1
+   ],
+   "stable_ids": [
+    "a159bb95da48d126d433c4a72d9610af",
+    "97d15b231baf3036c7ab95febec6cd9f"
+   ],
+   "stable_ids_distinct": true,
+   "certification_record": {
+    "orders_identical": [
+     -1,
+     0,
+     1
+    ],
+    "closed_top_loop_edges_reversed": 5,
+    "other_edges_identical": 3
+   },
+   "statement": "two distinct labelled graphs that differ only by the fermion-flow orientation of the closed top loop; identical values at the listed orders; distinct stable IDs kept (Wave-4 identical-orientation precedent)"
+  },
+  {
+   "pair": [
+    "D2755",
+    "D2760"
+   ],
+   "kind": "intra_batch_shared_pole_verified_distinct",
+   "orders": [
+    -1
+   ],
+   "stable_ids": [
+    "4fbe47108ea6183a85de3ff66a27fa73",
+    "a5597b94f47af7843eef280ad102c8b9"
+   ],
+   "stable_ids_distinct": true,
+   "certification_record": {
+    "orders": [
+     -1
+    ],
+    "max_matching_digits": 38
+   },
+   "statement": "shared pole at the listed orders only; finite orders differ beyond the combined u_abs; distinct stable IDs kept"
+  },
+  {
+   "pair": [
+    "D2755",
+    "D2774"
+   ],
+   "kind": "intra_batch_shared_pole_verified_distinct",
+   "orders": [
+    -1
+   ],
+   "stable_ids": [
+    "4fbe47108ea6183a85de3ff66a27fa73",
+    "0e5ab8d7b79cddece1ec69c55ed19549"
+   ],
+   "stable_ids_distinct": true,
+   "certification_record": {
+    "orders": [
+     -1
+    ],
+    "max_matching_digits": 38
+   },
+   "statement": "shared pole at the listed orders only; finite orders differ beyond the combined u_abs; distinct stable IDs kept"
+  },
+  {
+   "pair": [
+    "D2760",
+    "D2767"
+   ],
+   "kind": "intra_batch_shared_pole_verified_distinct",
+   "orders": [
+    -1
+   ],
+   "stable_ids": [
+    "a5597b94f47af7843eef280ad102c8b9",
+    "f6c5986345c74feaa1ab4bd579150b73"
+   ],
+   "stable_ids_distinct": true,
+   "certification_record": {
+    "orders": [
+     -1
+    ],
+    "max_matching_digits": 38
+   },
+   "statement": "shared pole at the listed orders only; finite orders differ beyond the combined u_abs; distinct stable IDs kept"
+  },
+  {
+   "pair": [
+    "D2767",
+    "D2774"
+   ],
+   "kind": "intra_batch_shared_pole_verified_distinct",
+   "orders": [
+    -1
+   ],
+   "stable_ids": [
+    "f6c5986345c74feaa1ab4bd579150b73",
+    "0e5ab8d7b79cddece1ec69c55ed19549"
+   ],
+   "stable_ids_distinct": true,
+   "certification_record": {
+    "orders": [
+     -1
+    ],
+    "max_matching_digits": 38
+   },
+   "statement": "shared pole at the listed orders only; finite orders differ beyond the combined u_abs; distinct stable IDs kept"
+  },
+  {
+   "pair": [
+    "D679",
+    "D684"
+   ],
+   "kind": "intra_batch_shared_pole_verified_distinct",
+   "orders": [
+    -1
+   ],
+   "stable_ids": [
+    "e7997b1d7db95b0003daa015df1f3c49",
+    "9971cce65ba74102b92e4732c5735237"
+   ],
+   "stable_ids_distinct": true,
+   "certification_record": {
+    "orders": [
+     -1
+    ],
+    "max_matching_digits": 38
+   },
+   "statement": "shared pole at the listed orders only; finite orders differ beyond the combined u_abs; distinct stable IDs kept"
+  },
+  {
+   "pair": [
+    "D679",
+    "D698"
+   ],
+   "kind": "intra_batch_shared_pole_verified_distinct",
+   "orders": [
+    -1
+   ],
+   "stable_ids": [
+    "e7997b1d7db95b0003daa015df1f3c49",
+    "9302355d9a510b0ae44a36cc6e42c1a7"
+   ],
+   "stable_ids_distinct": true,
+   "certification_record": {
+    "orders": [
+     -1
+    ],
+    "max_matching_digits": 38
+   },
+   "statement": "shared pole at the listed orders only; finite orders differ beyond the combined u_abs; distinct stable IDs kept"
+  },
+  {
+   "pair": [
+    "D684",
+    "D691"
+   ],
+   "kind": "intra_batch_shared_pole_verified_distinct",
+   "orders": [
+    -1
+   ],
+   "stable_ids": [
+    "9971cce65ba74102b92e4732c5735237",
+    "f86e2bf3abca4fc036e108eddbe96949"
+   ],
+   "stable_ids_distinct": true,
+   "certification_record": {
+    "orders": [
+     -1
+    ],
+    "max_matching_digits": 38
+   },
+   "statement": "shared pole at the listed orders only; finite orders differ beyond the combined u_abs; distinct stable IDs kept"
+  },
+  {
+   "pair": [
+    "D691",
+    "D698"
+   ],
+   "kind": "intra_batch_shared_pole_verified_distinct",
+   "orders": [
+    -1
+   ],
+   "stable_ids": [
+    "f86e2bf3abca4fc036e108eddbe96949",
+    "9302355d9a510b0ae44a36cc6e42c1a7"
+   ],
+   "stable_ids_distinct": true,
+   "certification_record": {
+    "orders": [
+     -1
+    ],
+    "max_matching_digits": 38
+   },
+   "statement": "shared pole at the listed orders only; finite orders differ beyond the combined u_abs; distinct stable IDs kept"
+  }
+ ],
+ "graph_values_sha256": {
+  "faa2d2ae5d1a9cd5427200f343d638f0": {
+   "gg-two_loop_born-0": "56ea6273acc7c625fc2db586af0366edcc707776cf46dd46c78565776f7a3a37"
+  },
+  "979fc3172a3eee75167cdb2be17fb598": {
+   "gg-two_loop_born-0": "56ea6273acc7c625fc2db586af0366edcc707776cf46dd46c78565776f7a3a37"
+  },
+  "d5ff7d6bf382d658b6eb1161604ee887": {
+   "gg-two_loop_born-0": "37de1a367a18a1a31f422a242fea17cee2e1ddfeaf485ff08295585f060c04c5"
+  },
+  "35ed448b69a5b5ac86c30d3670deca1f": {
+   "gg-two_loop_born-0": "37de1a367a18a1a31f422a242fea17cee2e1ddfeaf485ff08295585f060c04c5"
+  },
+  "38871e9fdbaba95e18aa681c67aa4045": {
+   "gg-two_loop_born-0": "cc2b8bc971958d36cb8e9351b713dc81fb5e6fe1ac2dc2c0431cd84ce738912e"
+  },
+  "c5a3c8700395bdeea1b0e358c20e5f39": {
+   "gg-two_loop_born-0": "cc2b8bc971958d36cb8e9351b713dc81fb5e6fe1ac2dc2c0431cd84ce738912e"
+  },
+  "251158cfaa429a7ce2bb731de74015f7": {
+   "gg-two_loop_born-0": "282a905db82af68a92e935fac0622bad8d885a664d2b5fbb8a6614c766dc3917"
+  },
+  "8101f6c23d7f3718d1d974efc9c202fb": {
+   "gg-two_loop_born-0": "282a905db82af68a92e935fac0622bad8d885a664d2b5fbb8a6614c766dc3917"
+  },
+  "4fbe47108ea6183a85de3ff66a27fa73": {
+   "gg-two_loop_born-0": "bc53a29f5be7908cba250457b1203c869638d78cd7baf0816992dc862772a17d"
+  },
+  "a5597b94f47af7843eef280ad102c8b9": {
+   "gg-two_loop_born-0": "33791ade1ef983c1b7a6fac2abb5cc19c01a2831ceae8456c79e665e40b6c27f"
+  },
+  "836164ada16232054e235c94a69f41c4": {
+   "gg-two_loop_born-0": "d25a12ca3847fb31536132fffa276ad10998bbf1ddf1b69f0182fdad6e629116"
+  },
+  "f62b55a67481fdf0082824de79ed3c61": {
+   "gg-two_loop_born-0": "aee1007ac5d27ead9c49c3dd5845fb7662d3fd90d7b9e51391bac51c89ccdb12"
+  },
+  "f6c5986345c74feaa1ab4bd579150b73": {
+   "gg-two_loop_born-0": "bc53a29f5be7908cba250457b1203c869638d78cd7baf0816992dc862772a17d"
+  },
+  "ac33a5e446e4e10077d5729568fcc359": {
+   "gg-two_loop_born-0": "aee1007ac5d27ead9c49c3dd5845fb7662d3fd90d7b9e51391bac51c89ccdb12"
+  },
+  "0e5ab8d7b79cddece1ec69c55ed19549": {
+   "gg-two_loop_born-0": "33791ade1ef983c1b7a6fac2abb5cc19c01a2831ceae8456c79e665e40b6c27f"
+  },
+  "54ee2aa88305fec9cdde20d06f25af24": {
+   "gg-two_loop_born-0": "9da75f8c0bafb97c81dbce1770ef7c9e54d22ffee958939116d059e8cf8cd17c"
+  },
+  "45fb12ee237689a0aa79a4683fc2a4a5": {
+   "qqbar-two_loop_born-0": "4b138b94bc86151ac2a245721801d209e486d0c9c72b859a29bf6a7d896087f6"
+  },
+  "e1124899cadea748c110f45bcf7fe585": {
+   "qqbar-two_loop_born-0": "4b138b94bc86151ac2a245721801d209e486d0c9c72b859a29bf6a7d896087f6"
+  },
+  "5d8a4b569e8b8b5e9c122f6fca57d8ad": {
+   "gg-two_loop_born-0": "0398e0583d68243ae4d3741cdc805a7162bb8d115e1a7e188b643fafab40fd1b"
+  },
+  "fe9fc478e0af3362ae2a4378883b2c51": {
+   "gg-two_loop_born-0": "63ce121adb484db5b68eb048646021a98d4591bc5c0b8f828fb0e93d8457cc89"
+  },
+  "b1308008001434684682b7aae90d0c33": {
+   "gg-two_loop_born-0": "515cb55d8808e5827b151256772b1b1ae0a3e0af9027985e56923e2dda9c1881"
+  },
+  "ad2bd4cd5e60c9183e80b8a3239cd573": {
+   "gg-two_loop_born-0": "d4f96556ee0065a545119a5aa110df4ea255365d8d42602037735f9deae4da95"
+  },
+  "1348543287b09a7429aa8078ab3c7877": {
+   "gg-two_loop_born-0": "9874e83059925463a55f704f8cba6c17231aecd7e31e35bc47298fa06ea3de72"
+  },
+  "e25a827de7a8b21aff17308525433b75": {
+   "gg-two_loop_born-0": "79dc918ea8b3214d84f5e535e35f6bfbc7a87be5d160c7afa04a6ffae35a3cab"
+  },
+  "02a9a749ad083210f0f81f5a04b68ac7": {
+   "gg-two_loop_born-0": "72217625847b321c38d4e284c9c05b498beee57376b73161d6367b01dd9c7629"
+  },
+  "6ec3dc0c97d8874e97f859876c2da55d": {
+   "gg-two_loop_born-0": "0158948010c2a3d3db341eed41377efcb678110a941eedbb30f787c50d3bac54"
+  },
+  "c1c926c7de5db616c1e7092804a4d445": {
+   "gg-two_loop_born-0": "023035e9cc806bc5e1aea1d6cce5db56fe5d9aa72b622824c8b1fbfac2fd1012"
+  },
+  "9dcce9602cfe3fc612d69bae88f91785": {
+   "gg-two_loop_born-0": "9969be897fd2260afc69a942a0b685bd4900de68fb820e6b61785fde1b135f97"
+  },
+  "e7997b1d7db95b0003daa015df1f3c49": {
+   "qqbar-two_loop_born-0": "bce8d8d08e78e365962992a6b1667bc8d9178fbde297f2e0626a13c0eab642b1"
+  },
+  "9971cce65ba74102b92e4732c5735237": {
+   "qqbar-two_loop_born-0": "186608934694b2366032b5debdc466d83a205681bfc1726983134c28384993a5"
+  },
+  "ab67b580d7ff9cd7760dbe875c51b9c6": {
+   "qqbar-two_loop_born-0": "c7d9e0a5e78a3bafab9c7e43ab050ca20c80c548b34cfd487d0190812900204f"
+  },
+  "a159bb95da48d126d433c4a72d9610af": {
+   "qqbar-two_loop_born-0": "f083173241d6a6d143cfa94cb6040bd04235d570ed5eb0f9cc7625c0d305fae4"
+  },
+  "f86e2bf3abca4fc036e108eddbe96949": {
+   "qqbar-two_loop_born-0": "bce8d8d08e78e365962992a6b1667bc8d9178fbde297f2e0626a13c0eab642b1"
+  },
+  "97d15b231baf3036c7ab95febec6cd9f": {
+   "qqbar-two_loop_born-0": "f083173241d6a6d143cfa94cb6040bd04235d570ed5eb0f9cc7625c0d305fae4"
+  },
+  "9302355d9a510b0ae44a36cc6e42c1a7": {
+   "qqbar-two_loop_born-0": "186608934694b2366032b5debdc466d83a205681bfc1726983134c28384993a5"
+  },
+  "c536cc86e0762583b1e88dbaedfae4a6": {
+   "qqbar-two_loop_born-0": "aad0d05909941e8087dc2759edb7caf1e8a83834b7ee0ba000ec727c772e7ee5"
+  }
+ },
+ "files_sha256": {
+  "README.md": "d1c8bc15bee8519b0506e602034afa71dc5eed1933e49ea73034a917a33e0c72",
+  "results.json": "52a7fee07dce9cff968b0cdc379d2522d187910c2c30cfc1f0e9c59060d4f971",
+  "identity.json": "6ef9dd3a56768cd82bdf60f4a1d3831e8b341ac9e912319ffff0870126e8adc8",
+  "catalogue_entries.json": "ee975a0d4b5f4be2d53683c4cf8e9dc55e8d37e6454810cf65479df1cd1f2702",
+  "verify.py": "007abf98f672244e1ad9df99f44b3a105a82a851bebbae92a580f0246a2ba92c"
+ }
+}
