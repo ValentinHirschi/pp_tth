@@ -1,0 +1,2077 @@
+{
+ "schema": "frontD-wave2-partB-14graphs/identity/v1",
+ "failed_or_unmet_first": [
+  "u_abs adjusted at release by outward ceiling rounding: the producer printed u_abs round-to-nearest at 6 significant digits, below the exact propagated u_abs on 189 / 560 chart x order entries (max 3.98e-06 relative; certification: 189/560, max 3.98e-06). The exact u_abs is recomputed from the pinned exact Laurent rationals and master banks with the certifications' formulas (licensed Symbolica 1400-bit) and published with ROUND_CEILING to 6 digits: u_abs >= exact on 560 / 560 entries; central values bit-identical; verify.py checks it entry by entry.",
+  "Standing labels on every graph: single numerator exporter (no second numerator export, no clean-room numerator check); single-route RustFlow master uncertainty (A/B fits of one engine, empirical, verified_digits 10); archived500 only; same-checkpoint fresh-prime check (stored RustRed points at primes 900/901, no independent IBP reduction); bare per-graph gauge-dependent Born interference; master banks not shipped; transitive rug symbols in the hkc/RustFlow binaries (no direct rug calls).",
+  "SHARED eps^-2 POLE on all 14 graphs: the eps^-2 Re equals existing graph records (named per graph) to up to 22.19 significant digits (276 tokens at >= 16 digits), all inside the certification's partner files; eps^-1, eps^0 and eps^+1 completely distinct. Not duplicates; allow-listed record by record in identity.json (56 records).",
+  "6 within-set crossing pairs (D2938/D3261, D2997/D3202, D5061/D5086, D5134/D5159, D5591/D5598, D5615/D5622) share eps^-2 Re; never sum or deduplicate as one graph. The weakest separation is D5061/D5086 at eps^-1 Re (17 x combined u by the certification; at least 17.4 x combined published u_abs here).",
+  "u_abs formula documentation (certification finding): the declared digits term uses the decimal-string length of the bank values; under the verified_digits reading u_abs would be up to 4.3% larger, a term the bank comparison allowances already cover 10x; the release ceiling follows the code-faithful reading (as the certification did) and does not add the verified_digits reading.",
+  "Dashboard not updated by this commit (by design): 14 pending moves for the dashboard steward; public two-loop 2,586 / 4,482 = 57.7% after they are applied."
+ ],
+ "key": "(stable_id, cell); display names are per cell",
+ "families": [
+  "M349fbd42d0",
+  "M91e9140ee4"
+ ],
+ "base_revision": "5140d92b14d2ce624c4a0ef5bfdf516fc63d98e1",
+ "new_graph_count": 14,
+ "family_census": {
+  "by_family": {
+   "M349fbd42d0": {
+    "dashboard_n_l0_graphs_of_family": 52,
+    "public_before_this_package": 10,
+    "this_package": 6,
+    "public_after": 16,
+    "open_after": 36
+   },
+   "M91e9140ee4": {
+    "dashboard_n_l0_graphs_of_family": 40,
+    "public_before_this_package": 12,
+    "this_package": 8,
+    "public_after": 20,
+    "open_after": 20
+   }
+  },
+  "note": "n_l^0 graphs per integral family in the dashboard tables at the base revision (cells gg-two_loop_born-0 and qqbar-two_loop_born-0), plus the pending package moves of the earlier packages listed in identity.json"
+ },
+ "dashboard_snapshot_by_cell": {
+  "gg-two_loop_born-0": {
+   "total": 3313,
+   "complete": 1608
+  },
+  "gg-two_loop_born-1": {
+   "total": 443,
+   "complete": 443
+  },
+  "qqbar-two_loop_born-0": {
+   "total": 639,
+   "complete": 390
+  },
+  "qqbar-two_loop_born-1": {
+   "total": 87,
+   "complete": 87
+  }
+ },
+ "dashboard_snapshot_total_complete": 2528,
+ "pending_moves_of_previous_packages": [
+  {
+   "package": "benchmarks/m0d83a1568c-famid-le6-close-d1479-d0811",
+   "graphs": 2,
+   "cells": {
+    "gg-two_loop_born-0": 2
+   }
+  },
+  {
+   "package": "benchmarks/md553a7978f-le6-first2-qqbar-d355-d371",
+   "graphs": 2,
+   "cells": {
+    "qqbar-two_loop_born-0": 2
+   }
+  },
+  {
+   "package": "benchmarks/frontD-wave1-10graphs-m0025-m349",
+   "graphs": 10,
+   "cells": {
+    "gg-two_loop_born-0": 10
+   }
+  },
+  {
+   "package": "benchmarks/frontD-wave2-partA-30graphs",
+   "graphs": 30,
+   "cells": {
+    "qqbar-two_loop_born-0": 6,
+    "gg-two_loop_born-0": 24
+   }
+  }
+ ],
+ "dashboard_counts": {
+  "before": {
+   "dashboard_complete": 2528,
+   "pending_moves": 44,
+   "total_complete": 2572,
+   "total_graphs": 4482,
+   "cells": {
+    "gg-two_loop_born-0": [
+     1644,
+     3313
+    ],
+    "qqbar-two_loop_born-0": [
+     398,
+     639
+    ]
+   }
+  },
+  "after": {
+   "total_complete": 2586,
+   "total_graphs": 4482,
+   "cells": {
+    "gg-two_loop_born-0": [
+     1658,
+     3313
+    ],
+    "qqbar-two_loop_born-0": [
+     398,
+     639
+    ]
+   }
+  }
+ },
+ "previously_published_keys": {
+  "graphs": 0,
+  "note": "0 of the 14 keys carries values in any benchmark result table at the base revision; all are not_started in the dashboard tables"
+ },
+ "zero_overlap": {
+  "base_revision": "5140d92b14d2ce624c4a0ef5bfdf516fc63d98e1",
+  "files_scanned": 6279,
+  "plain_files": 4588,
+  "gzip_files": 1682,
+  "xz_files": 9,
+  "read_errors": 0,
+  "bytes_scanned_decompressed": 2629953723,
+  "components_scanned": 832,
+  "signed_matches_ge16_digits": 200,
+  "unsigned_matches_ge16_digits": 276,
+  "allow_listed_matches_ge16_digits": 276,
+  "unexplained_matches_ge16_digits": 0,
+  "hits_at_12_digits": 2928,
+  "hits_at_12_digits_by_order_part": {
+   "eps^-2 re": 2928
+  },
+  "finite_order_hits_at_12_digits": 0,
+  "allow_listed_tags": 56,
+  "explained_coincidence_tags_below_16_digits": 0,
+  "positive_controls": "real control (D703|exp|mu=mt|0|re (published at 5140d92b)) found 2 times in 2 files; in-worker injections (signed and unsigned, plain, gzip, xz) fire in 8 / 8 workers",
+  "stable_id_metadata_mentions": 50,
+  "value_bearing_stable_id_mentions": 0,
+  "graph_id_overlap": 0,
+  "dashboard_key_collisions": 0,
+  "exception_records": 56,
+  "repository_guard_allow_listed_tables": 1
+ },
+ "graphs": [
+  {
+   "stable_id": "87321099c17aec36032852b01e73af43",
+   "cell": "gg-two_loop_born-0",
+   "display_name": "D2928",
+   "inventory_family": "two-loop-vertex-top-line",
+   "group": "two-loop-families",
+   "integral_family": "M349fbd42d0",
+   "integral_chart": "FamId",
+   "lines": 6,
+   "status_at_base_revision": "not_started"
+  },
+  {
+   "stable_id": "e6f55cdcead064a2d0d9f764981f9aa7",
+   "cell": "gg-two_loop_born-0",
+   "display_name": "D2938",
+   "inventory_family": "two-loop-vertex-top-line",
+   "group": "two-loop-families",
+   "integral_family": "M349fbd42d0",
+   "integral_chart": "FamId",
+   "lines": 6,
+   "status_at_base_revision": "not_started"
+  },
+  {
+   "stable_id": "6690daee098289e63b33bef9b0e861c3",
+   "cell": "gg-two_loop_born-0",
+   "display_name": "D2997",
+   "inventory_family": "two-loop-vertex-top-line",
+   "group": "two-loop-families",
+   "integral_family": "M349fbd42d0",
+   "integral_chart": "FamHeavy",
+   "lines": 6,
+   "status_at_base_revision": "not_started"
+  },
+  {
+   "stable_id": "50796bbfdb9733e828389d3c7a9c3a9d",
+   "cell": "gg-two_loop_born-0",
+   "display_name": "D3192",
+   "inventory_family": "two-loop-vertex-top-line",
+   "group": "two-loop-families",
+   "integral_family": "M349fbd42d0",
+   "integral_chart": "FamBeam",
+   "lines": 6,
+   "status_at_base_revision": "not_started"
+  },
+  {
+   "stable_id": "3784e2e63034923c8df43c88682a9ef9",
+   "cell": "gg-two_loop_born-0",
+   "display_name": "D3202",
+   "inventory_family": "two-loop-vertex-top-line",
+   "group": "two-loop-families",
+   "integral_family": "M349fbd42d0",
+   "integral_chart": "FamBeam",
+   "lines": 6,
+   "status_at_base_revision": "not_started"
+  },
+  {
+   "stable_id": "30b0519013777868be18d71a911ffddd",
+   "cell": "gg-two_loop_born-0",
+   "display_name": "D3261",
+   "inventory_family": "two-loop-vertex-top-line",
+   "group": "two-loop-families",
+   "integral_family": "M349fbd42d0",
+   "integral_chart": "FamBeamHeavy",
+   "lines": 6,
+   "status_at_base_revision": "not_started"
+  },
+  {
+   "stable_id": "8f79f9e68f0640d251ee2c44697049f5",
+   "cell": "gg-two_loop_born-0",
+   "display_name": "D5061",
+   "inventory_family": "coupled-top-loop-higgs-on-open-line",
+   "group": "two-loop-families",
+   "integral_family": "M91e9140ee4",
+   "integral_chart": "FamBeam",
+   "lines": 6,
+   "status_at_base_revision": "not_started"
+  },
+  {
+   "stable_id": "ab34321bf0a87d367ccd1ef1b649e901",
+   "cell": "gg-two_loop_born-0",
+   "display_name": "D5086",
+   "inventory_family": "coupled-top-loop-higgs-on-open-line",
+   "group": "two-loop-families",
+   "integral_family": "M91e9140ee4",
+   "integral_chart": "FamId",
+   "lines": 6,
+   "status_at_base_revision": "not_started"
+  },
+  {
+   "stable_id": "f2510c9d0230b926bfbd3739711fe359",
+   "cell": "gg-two_loop_born-0",
+   "display_name": "D5134",
+   "inventory_family": "coupled-top-loop-higgs-on-open-line",
+   "group": "two-loop-families",
+   "integral_family": "M91e9140ee4",
+   "integral_chart": "FamId",
+   "lines": 6,
+   "status_at_base_revision": "not_started"
+  },
+  {
+   "stable_id": "5ef4b9fcd95e7fd27cb9fcd484a5ed29",
+   "cell": "gg-two_loop_born-0",
+   "display_name": "D5159",
+   "inventory_family": "coupled-top-loop-higgs-on-open-line",
+   "group": "two-loop-families",
+   "integral_family": "M91e9140ee4",
+   "integral_chart": "FamBeam",
+   "lines": 6,
+   "status_at_base_revision": "not_started"
+  },
+  {
+   "stable_id": "076464f030a6e87430a4a33e07bfe09f",
+   "cell": "gg-two_loop_born-0",
+   "display_name": "D5591",
+   "inventory_family": "coupled-top-loop-higgs-on-open-line",
+   "group": "two-loop-families",
+   "integral_family": "M91e9140ee4",
+   "integral_chart": "FamBeam",
+   "lines": 6,
+   "status_at_base_revision": "not_started"
+  },
+  {
+   "stable_id": "004fe84c33afdb3c18f91d0fdd745a37",
+   "cell": "gg-two_loop_born-0",
+   "display_name": "D5598",
+   "inventory_family": "coupled-top-loop-higgs-on-open-line",
+   "group": "two-loop-families",
+   "integral_family": "M91e9140ee4",
+   "integral_chart": "FamId",
+   "lines": 6,
+   "status_at_base_revision": "not_started"
+  },
+  {
+   "stable_id": "68435703c1b7c918a44e66f3b08517f3",
+   "cell": "gg-two_loop_born-0",
+   "display_name": "D5615",
+   "inventory_family": "coupled-top-loop-higgs-on-open-line",
+   "group": "two-loop-families",
+   "integral_family": "M91e9140ee4",
+   "integral_chart": "FamId",
+   "lines": 6,
+   "status_at_base_revision": "not_started"
+  },
+  {
+   "stable_id": "44d73db5be3eaa68b855a8fcae1cc82f",
+   "cell": "gg-two_loop_born-0",
+   "display_name": "D5622",
+   "inventory_family": "coupled-top-loop-higgs-on-open-line",
+   "group": "two-loop-families",
+   "integral_family": "M91e9140ee4",
+   "integral_chart": "FamBeam",
+   "lines": 6,
+   "status_at_base_revision": "not_started"
+  }
+ ],
+ "overlap_exceptions": {
+  "note": "allow-listed matches at 16 or more significant digits (scanner rule: agreement to one unit in the 16th significant digit), certified and documented record by record; the repository guard of verify.py skips exactly these components in exactly the listed value tables",
+  "results_sha256": "13f029f619be65c0654c1ec536282bf8f814d29844aad93172abf4e9bded0d80",
+  "records": [
+   {
+    "tag": "D2928|exp|mu2=1|-2|re",
+    "graph": "D2928",
+    "chart": "exp|mu2=1",
+    "order": -2,
+    "part": "re",
+    "files": [
+     "benchmarks/gg-crossline-bubbles-wp4/fixtures/values.json",
+     "benchmarks/gg-crossline-bubbles-wp4/producer/runs/summary-final.json.gz",
+     "benchmarks/gg-crossline-bubbles-wp4/review/out/c2/c2-core.json.gz",
+     "benchmarks/gg-wp4-top5-precision-upgrade/results.json",
+     "benchmarks/nl0-bubble-insertions-massive-hosts/results-pilot.json"
+    ],
+    "partners": [
+     "D0343"
+    ],
+    "hits_at_12_digits": 36,
+    "matches_ge16_digits": 1,
+    "max_agreement_digits": 15.77,
+    "classification": "certified SHARED eps^-2 POLE (universal leading double pole); eps^-1, eps^0 and eps^+1 distinct; not a duplicate"
+   },
+   {
+    "tag": "D2928|exp|mu=mt|-2|re",
+    "graph": "D2928",
+    "chart": "exp|mu=mt",
+    "order": -2,
+    "part": "re",
+    "files": [
+     "benchmarks/gg-crossline-bubbles-wp4/fixtures/values.json",
+     "benchmarks/gg-crossline-bubbles-wp4/producer/runs/summary-final.json.gz",
+     "benchmarks/gg-crossline-bubbles-wp4/review/out/c2/c2-core.json.gz",
+     "benchmarks/gg-wp4-top5-precision-upgrade/results.json",
+     "benchmarks/nl0-bubble-insertions-massive-hosts/results-pilot.json"
+    ],
+    "partners": [
+     "D0343"
+    ],
+    "hits_at_12_digits": 36,
+    "matches_ge16_digits": 1,
+    "max_agreement_digits": 15.77,
+    "classification": "certified SHARED eps^-2 POLE (universal leading double pole); eps^-1, eps^0 and eps^+1 distinct; not a duplicate"
+   },
+   {
+    "tag": "D2928|raw|mu2=1|-2|re",
+    "graph": "D2928",
+    "chart": "raw|mu2=1",
+    "order": -2,
+    "part": "re",
+    "files": [
+     "benchmarks/gg-crossline-bubbles-wp4/fixtures/values.json",
+     "benchmarks/gg-crossline-bubbles-wp4/producer/runs/summary-final.json.gz",
+     "benchmarks/gg-crossline-bubbles-wp4/review/out/c2/c2-core.json.gz",
+     "benchmarks/gg-wp4-top5-precision-upgrade/results.json",
+     "benchmarks/nl0-bubble-insertions-massive-hosts/results-pilot.json"
+    ],
+    "partners": [
+     "D0343"
+    ],
+    "hits_at_12_digits": 36,
+    "matches_ge16_digits": 1,
+    "max_agreement_digits": 15.77,
+    "classification": "certified SHARED eps^-2 POLE (universal leading double pole); eps^-1, eps^0 and eps^+1 distinct; not a duplicate"
+   },
+   {
+    "tag": "D2928|raw|mu=mt|-2|re",
+    "graph": "D2928",
+    "chart": "raw|mu=mt",
+    "order": -2,
+    "part": "re",
+    "files": [
+     "benchmarks/gg-crossline-bubbles-wp4/fixtures/values.json",
+     "benchmarks/gg-crossline-bubbles-wp4/producer/runs/summary-final.json.gz",
+     "benchmarks/gg-crossline-bubbles-wp4/review/out/c2/c2-core.json.gz",
+     "benchmarks/gg-wp4-top5-precision-upgrade/results.json",
+     "benchmarks/nl0-bubble-insertions-massive-hosts/results-pilot.json"
+    ],
+    "partners": [
+     "D0343"
+    ],
+    "hits_at_12_digits": 36,
+    "matches_ge16_digits": 1,
+    "max_agreement_digits": 15.77,
+    "classification": "certified SHARED eps^-2 POLE (universal leading double pole); eps^-1, eps^0 and eps^+1 distinct; not a duplicate"
+   },
+   {
+    "tag": "D2938|exp|mu2=1|-2|re",
+    "graph": "D2938",
+    "chart": "exp|mu2=1",
+    "order": -2,
+    "part": "re",
+    "files": [
+     "benchmarks/gg-crossline-bubbles-wp4/fixtures/values.json",
+     "benchmarks/gg-crossline-bubbles-wp4/producer/runs/summary-final.json.gz",
+     "benchmarks/gg-crossline-bubbles-wp4/review/out/c2/c2-core.json.gz",
+     "benchmarks/gg-wp4-rem19-d0431-d0432-precision-upgrade/results.json",
+     "benchmarks/nl0-bubble-insertions-massive-hosts/results-pilot.json"
+    ],
+    "partners": [
+     "D0345",
+     "D0381"
+    ],
+    "hits_at_12_digits": 56,
+    "matches_ge16_digits": 4,
+    "max_agreement_digits": 16.43,
+    "classification": "certified SHARED eps^-2 POLE (universal leading double pole); eps^-1, eps^0 and eps^+1 distinct; not a duplicate"
+   },
+   {
+    "tag": "D2938|exp|mu=mt|-2|re",
+    "graph": "D2938",
+    "chart": "exp|mu=mt",
+    "order": -2,
+    "part": "re",
+    "files": [
+     "benchmarks/gg-crossline-bubbles-wp4/fixtures/values.json",
+     "benchmarks/gg-crossline-bubbles-wp4/producer/runs/summary-final.json.gz",
+     "benchmarks/gg-crossline-bubbles-wp4/review/out/c2/c2-core.json.gz",
+     "benchmarks/gg-wp4-rem19-d0431-d0432-precision-upgrade/results.json",
+     "benchmarks/nl0-bubble-insertions-massive-hosts/results-pilot.json"
+    ],
+    "partners": [
+     "D0345",
+     "D0381"
+    ],
+    "hits_at_12_digits": 56,
+    "matches_ge16_digits": 4,
+    "max_agreement_digits": 16.43,
+    "classification": "certified SHARED eps^-2 POLE (universal leading double pole); eps^-1, eps^0 and eps^+1 distinct; not a duplicate"
+   },
+   {
+    "tag": "D2938|raw|mu2=1|-2|re",
+    "graph": "D2938",
+    "chart": "raw|mu2=1",
+    "order": -2,
+    "part": "re",
+    "files": [
+     "benchmarks/gg-crossline-bubbles-wp4/fixtures/values.json",
+     "benchmarks/gg-crossline-bubbles-wp4/producer/runs/summary-final.json.gz",
+     "benchmarks/gg-crossline-bubbles-wp4/review/out/c2/c2-core.json.gz",
+     "benchmarks/gg-wp4-rem19-d0431-d0432-precision-upgrade/results.json",
+     "benchmarks/nl0-bubble-insertions-massive-hosts/results-pilot.json"
+    ],
+    "partners": [
+     "D0345",
+     "D0381"
+    ],
+    "hits_at_12_digits": 56,
+    "matches_ge16_digits": 4,
+    "max_agreement_digits": 16.43,
+    "classification": "certified SHARED eps^-2 POLE (universal leading double pole); eps^-1, eps^0 and eps^+1 distinct; not a duplicate"
+   },
+   {
+    "tag": "D2938|raw|mu=mt|-2|re",
+    "graph": "D2938",
+    "chart": "raw|mu=mt",
+    "order": -2,
+    "part": "re",
+    "files": [
+     "benchmarks/gg-crossline-bubbles-wp4/fixtures/values.json",
+     "benchmarks/gg-crossline-bubbles-wp4/producer/runs/summary-final.json.gz",
+     "benchmarks/gg-crossline-bubbles-wp4/review/out/c2/c2-core.json.gz",
+     "benchmarks/gg-wp4-rem19-d0431-d0432-precision-upgrade/results.json",
+     "benchmarks/nl0-bubble-insertions-massive-hosts/results-pilot.json"
+    ],
+    "partners": [
+     "D0345",
+     "D0381"
+    ],
+    "hits_at_12_digits": 56,
+    "matches_ge16_digits": 4,
+    "max_agreement_digits": 16.43,
+    "classification": "certified SHARED eps^-2 POLE (universal leading double pole); eps^-1, eps^0 and eps^+1 distinct; not a duplicate"
+   },
+   {
+    "tag": "D2997|exp|mu2=1|-2|re",
+    "graph": "D2997",
+    "chart": "exp|mu2=1",
+    "order": -2,
+    "part": "re",
+    "files": [
+     "benchmarks/gg-crossline-bubbles-wp4/fixtures/values.json",
+     "benchmarks/gg-crossline-bubbles-wp4/producer/runs/summary-final.json.gz",
+     "benchmarks/gg-wp4-rem19-d0431-d0432-precision-upgrade/results.json",
+     "benchmarks/nl0-bubble-insertions-massive-hosts/results-pilot.json"
+    ],
+    "partners": [
+     "D0353",
+     "D0373"
+    ],
+    "hits_at_12_digits": 48,
+    "matches_ge16_digits": 2,
+    "max_agreement_digits": 15.85,
+    "classification": "certified SHARED eps^-2 POLE (universal leading double pole); eps^-1, eps^0 and eps^+1 distinct; not a duplicate"
+   },
+   {
+    "tag": "D2997|exp|mu=mt|-2|re",
+    "graph": "D2997",
+    "chart": "exp|mu=mt",
+    "order": -2,
+    "part": "re",
+    "files": [
+     "benchmarks/gg-crossline-bubbles-wp4/fixtures/values.json",
+     "benchmarks/gg-crossline-bubbles-wp4/producer/runs/summary-final.json.gz",
+     "benchmarks/gg-wp4-rem19-d0431-d0432-precision-upgrade/results.json",
+     "benchmarks/nl0-bubble-insertions-massive-hosts/results-pilot.json"
+    ],
+    "partners": [
+     "D0353",
+     "D0373"
+    ],
+    "hits_at_12_digits": 48,
+    "matches_ge16_digits": 2,
+    "max_agreement_digits": 15.85,
+    "classification": "certified SHARED eps^-2 POLE (universal leading double pole); eps^-1, eps^0 and eps^+1 distinct; not a duplicate"
+   },
+   {
+    "tag": "D2997|raw|mu2=1|-2|re",
+    "graph": "D2997",
+    "chart": "raw|mu2=1",
+    "order": -2,
+    "part": "re",
+    "files": [
+     "benchmarks/gg-crossline-bubbles-wp4/fixtures/values.json",
+     "benchmarks/gg-crossline-bubbles-wp4/producer/runs/summary-final.json.gz",
+     "benchmarks/gg-wp4-rem19-d0431-d0432-precision-upgrade/results.json",
+     "benchmarks/nl0-bubble-insertions-massive-hosts/results-pilot.json"
+    ],
+    "partners": [
+     "D0353",
+     "D0373"
+    ],
+    "hits_at_12_digits": 48,
+    "matches_ge16_digits": 2,
+    "max_agreement_digits": 15.85,
+    "classification": "certified SHARED eps^-2 POLE (universal leading double pole); eps^-1, eps^0 and eps^+1 distinct; not a duplicate"
+   },
+   {
+    "tag": "D2997|raw|mu=mt|-2|re",
+    "graph": "D2997",
+    "chart": "raw|mu=mt",
+    "order": -2,
+    "part": "re",
+    "files": [
+     "benchmarks/gg-crossline-bubbles-wp4/fixtures/values.json",
+     "benchmarks/gg-crossline-bubbles-wp4/producer/runs/summary-final.json.gz",
+     "benchmarks/gg-wp4-rem19-d0431-d0432-precision-upgrade/results.json",
+     "benchmarks/nl0-bubble-insertions-massive-hosts/results-pilot.json"
+    ],
+    "partners": [
+     "D0353",
+     "D0373"
+    ],
+    "hits_at_12_digits": 48,
+    "matches_ge16_digits": 2,
+    "max_agreement_digits": 15.85,
+    "classification": "certified SHARED eps^-2 POLE (universal leading double pole); eps^-1, eps^0 and eps^+1 distinct; not a duplicate"
+   },
+   {
+    "tag": "D3192|exp|mu2=1|-2|re",
+    "graph": "D3192",
+    "chart": "exp|mu2=1",
+    "order": -2,
+    "part": "re",
+    "files": [
+     "benchmarks/gg-crossline-bubbles-wp4/fixtures/values.json",
+     "benchmarks/gg-crossline-bubbles-wp4/producer/runs/summary-final.json.gz",
+     "benchmarks/gg-crossline-bubbles-wp4/review/out/c2/c2-ext.json.gz",
+     "benchmarks/gg-wp4-rem19-d0431-d0432-precision-upgrade/results.json",
+     "benchmarks/nl0-bubble-insertions-massive-hosts/results-pilot.json"
+    ],
+    "partners": [
+     "D0371"
+    ],
+    "hits_at_12_digits": 36,
+    "matches_ge16_digits": 6,
+    "max_agreement_digits": 15.54,
+    "classification": "certified SHARED eps^-2 POLE (universal leading double pole); eps^-1, eps^0 and eps^+1 distinct; not a duplicate"
+   },
+   {
+    "tag": "D3192|exp|mu=mt|-2|re",
+    "graph": "D3192",
+    "chart": "exp|mu=mt",
+    "order": -2,
+    "part": "re",
+    "files": [
+     "benchmarks/gg-crossline-bubbles-wp4/fixtures/values.json",
+     "benchmarks/gg-crossline-bubbles-wp4/producer/runs/summary-final.json.gz",
+     "benchmarks/gg-crossline-bubbles-wp4/review/out/c2/c2-ext.json.gz",
+     "benchmarks/gg-wp4-rem19-d0431-d0432-precision-upgrade/results.json",
+     "benchmarks/nl0-bubble-insertions-massive-hosts/results-pilot.json"
+    ],
+    "partners": [
+     "D0371"
+    ],
+    "hits_at_12_digits": 36,
+    "matches_ge16_digits": 6,
+    "max_agreement_digits": 15.54,
+    "classification": "certified SHARED eps^-2 POLE (universal leading double pole); eps^-1, eps^0 and eps^+1 distinct; not a duplicate"
+   },
+   {
+    "tag": "D3192|raw|mu2=1|-2|re",
+    "graph": "D3192",
+    "chart": "raw|mu2=1",
+    "order": -2,
+    "part": "re",
+    "files": [
+     "benchmarks/gg-crossline-bubbles-wp4/fixtures/values.json",
+     "benchmarks/gg-crossline-bubbles-wp4/producer/runs/summary-final.json.gz",
+     "benchmarks/gg-crossline-bubbles-wp4/review/out/c2/c2-ext.json.gz",
+     "benchmarks/gg-wp4-rem19-d0431-d0432-precision-upgrade/results.json",
+     "benchmarks/nl0-bubble-insertions-massive-hosts/results-pilot.json"
+    ],
+    "partners": [
+     "D0371"
+    ],
+    "hits_at_12_digits": 36,
+    "matches_ge16_digits": 6,
+    "max_agreement_digits": 15.54,
+    "classification": "certified SHARED eps^-2 POLE (universal leading double pole); eps^-1, eps^0 and eps^+1 distinct; not a duplicate"
+   },
+   {
+    "tag": "D3192|raw|mu=mt|-2|re",
+    "graph": "D3192",
+    "chart": "raw|mu=mt",
+    "order": -2,
+    "part": "re",
+    "files": [
+     "benchmarks/gg-crossline-bubbles-wp4/fixtures/values.json",
+     "benchmarks/gg-crossline-bubbles-wp4/producer/runs/summary-final.json.gz",
+     "benchmarks/gg-crossline-bubbles-wp4/review/out/c2/c2-ext.json.gz",
+     "benchmarks/gg-wp4-rem19-d0431-d0432-precision-upgrade/results.json",
+     "benchmarks/nl0-bubble-insertions-massive-hosts/results-pilot.json"
+    ],
+    "partners": [
+     "D0371"
+    ],
+    "hits_at_12_digits": 36,
+    "matches_ge16_digits": 6,
+    "max_agreement_digits": 15.54,
+    "classification": "certified SHARED eps^-2 POLE (universal leading double pole); eps^-1, eps^0 and eps^+1 distinct; not a duplicate"
+   },
+   {
+    "tag": "D3202|exp|mu2=1|-2|re",
+    "graph": "D3202",
+    "chart": "exp|mu2=1",
+    "order": -2,
+    "part": "re",
+    "files": [
+     "benchmarks/gg-crossline-bubbles-wp4/fixtures/values.json",
+     "benchmarks/gg-crossline-bubbles-wp4/producer/runs/summary-final.json.gz",
+     "benchmarks/gg-wp4-rem19-d0431-d0432-precision-upgrade/results.json",
+     "benchmarks/nl0-bubble-insertions-massive-hosts/results-pilot.json"
+    ],
+    "partners": [
+     "D0353",
+     "D0373"
+    ],
+    "hits_at_12_digits": 48,
+    "matches_ge16_digits": 2,
+    "max_agreement_digits": 15.85,
+    "classification": "certified SHARED eps^-2 POLE (universal leading double pole); eps^-1, eps^0 and eps^+1 distinct; not a duplicate"
+   },
+   {
+    "tag": "D3202|exp|mu=mt|-2|re",
+    "graph": "D3202",
+    "chart": "exp|mu=mt",
+    "order": -2,
+    "part": "re",
+    "files": [
+     "benchmarks/gg-crossline-bubbles-wp4/fixtures/values.json",
+     "benchmarks/gg-crossline-bubbles-wp4/producer/runs/summary-final.json.gz",
+     "benchmarks/gg-wp4-rem19-d0431-d0432-precision-upgrade/results.json",
+     "benchmarks/nl0-bubble-insertions-massive-hosts/results-pilot.json"
+    ],
+    "partners": [
+     "D0353",
+     "D0373"
+    ],
+    "hits_at_12_digits": 48,
+    "matches_ge16_digits": 2,
+    "max_agreement_digits": 15.85,
+    "classification": "certified SHARED eps^-2 POLE (universal leading double pole); eps^-1, eps^0 and eps^+1 distinct; not a duplicate"
+   },
+   {
+    "tag": "D3202|raw|mu2=1|-2|re",
+    "graph": "D3202",
+    "chart": "raw|mu2=1",
+    "order": -2,
+    "part": "re",
+    "files": [
+     "benchmarks/gg-crossline-bubbles-wp4/fixtures/values.json",
+     "benchmarks/gg-crossline-bubbles-wp4/producer/runs/summary-final.json.gz",
+     "benchmarks/gg-wp4-rem19-d0431-d0432-precision-upgrade/results.json",
+     "benchmarks/nl0-bubble-insertions-massive-hosts/results-pilot.json"
+    ],
+    "partners": [
+     "D0353",
+     "D0373"
+    ],
+    "hits_at_12_digits": 48,
+    "matches_ge16_digits": 2,
+    "max_agreement_digits": 15.85,
+    "classification": "certified SHARED eps^-2 POLE (universal leading double pole); eps^-1, eps^0 and eps^+1 distinct; not a duplicate"
+   },
+   {
+    "tag": "D3202|raw|mu=mt|-2|re",
+    "graph": "D3202",
+    "chart": "raw|mu=mt",
+    "order": -2,
+    "part": "re",
+    "files": [
+     "benchmarks/gg-crossline-bubbles-wp4/fixtures/values.json",
+     "benchmarks/gg-crossline-bubbles-wp4/producer/runs/summary-final.json.gz",
+     "benchmarks/gg-wp4-rem19-d0431-d0432-precision-upgrade/results.json",
+     "benchmarks/nl0-bubble-insertions-massive-hosts/results-pilot.json"
+    ],
+    "partners": [
+     "D0353",
+     "D0373"
+    ],
+    "hits_at_12_digits": 48,
+    "matches_ge16_digits": 2,
+    "max_agreement_digits": 15.85,
+    "classification": "certified SHARED eps^-2 POLE (universal leading double pole); eps^-1, eps^0 and eps^+1 distinct; not a duplicate"
+   },
+   {
+    "tag": "D3261|exp|mu2=1|-2|re",
+    "graph": "D3261",
+    "chart": "exp|mu2=1",
+    "order": -2,
+    "part": "re",
+    "files": [
+     "benchmarks/gg-crossline-bubbles-wp4/fixtures/values.json",
+     "benchmarks/gg-crossline-bubbles-wp4/producer/runs/summary-final.json.gz",
+     "benchmarks/gg-crossline-bubbles-wp4/review/out/c2/c2-core.json.gz",
+     "benchmarks/gg-wp4-rem19-d0431-d0432-precision-upgrade/results.json",
+     "benchmarks/nl0-bubble-insertions-massive-hosts/results-pilot.json"
+    ],
+    "partners": [
+     "D0345",
+     "D0381"
+    ],
+    "hits_at_12_digits": 56,
+    "matches_ge16_digits": 4,
+    "max_agreement_digits": 16.43,
+    "classification": "certified SHARED eps^-2 POLE (universal leading double pole); eps^-1, eps^0 and eps^+1 distinct; not a duplicate"
+   },
+   {
+    "tag": "D3261|exp|mu=mt|-2|re",
+    "graph": "D3261",
+    "chart": "exp|mu=mt",
+    "order": -2,
+    "part": "re",
+    "files": [
+     "benchmarks/gg-crossline-bubbles-wp4/fixtures/values.json",
+     "benchmarks/gg-crossline-bubbles-wp4/producer/runs/summary-final.json.gz",
+     "benchmarks/gg-crossline-bubbles-wp4/review/out/c2/c2-core.json.gz",
+     "benchmarks/gg-wp4-rem19-d0431-d0432-precision-upgrade/results.json",
+     "benchmarks/nl0-bubble-insertions-massive-hosts/results-pilot.json"
+    ],
+    "partners": [
+     "D0345",
+     "D0381"
+    ],
+    "hits_at_12_digits": 56,
+    "matches_ge16_digits": 4,
+    "max_agreement_digits": 16.43,
+    "classification": "certified SHARED eps^-2 POLE (universal leading double pole); eps^-1, eps^0 and eps^+1 distinct; not a duplicate"
+   },
+   {
+    "tag": "D3261|raw|mu2=1|-2|re",
+    "graph": "D3261",
+    "chart": "raw|mu2=1",
+    "order": -2,
+    "part": "re",
+    "files": [
+     "benchmarks/gg-crossline-bubbles-wp4/fixtures/values.json",
+     "benchmarks/gg-crossline-bubbles-wp4/producer/runs/summary-final.json.gz",
+     "benchmarks/gg-crossline-bubbles-wp4/review/out/c2/c2-core.json.gz",
+     "benchmarks/gg-wp4-rem19-d0431-d0432-precision-upgrade/results.json",
+     "benchmarks/nl0-bubble-insertions-massive-hosts/results-pilot.json"
+    ],
+    "partners": [
+     "D0345",
+     "D0381"
+    ],
+    "hits_at_12_digits": 56,
+    "matches_ge16_digits": 4,
+    "max_agreement_digits": 16.43,
+    "classification": "certified SHARED eps^-2 POLE (universal leading double pole); eps^-1, eps^0 and eps^+1 distinct; not a duplicate"
+   },
+   {
+    "tag": "D3261|raw|mu=mt|-2|re",
+    "graph": "D3261",
+    "chart": "raw|mu=mt",
+    "order": -2,
+    "part": "re",
+    "files": [
+     "benchmarks/gg-crossline-bubbles-wp4/fixtures/values.json",
+     "benchmarks/gg-crossline-bubbles-wp4/producer/runs/summary-final.json.gz",
+     "benchmarks/gg-crossline-bubbles-wp4/review/out/c2/c2-core.json.gz",
+     "benchmarks/gg-wp4-rem19-d0431-d0432-precision-upgrade/results.json",
+     "benchmarks/nl0-bubble-insertions-massive-hosts/results-pilot.json"
+    ],
+    "partners": [
+     "D0345",
+     "D0381"
+    ],
+    "hits_at_12_digits": 56,
+    "matches_ge16_digits": 4,
+    "max_agreement_digits": 16.43,
+    "classification": "certified SHARED eps^-2 POLE (universal leading double pole); eps^-1, eps^0 and eps^+1 distinct; not a duplicate"
+   },
+   {
+    "tag": "D5061|exp|mu2=1|-2|re",
+    "graph": "D5061",
+    "chart": "exp|mu2=1",
+    "order": -2,
+    "part": "re",
+    "files": [
+     "benchmarks/gg-factorized-top-current/fixtures/archived-helicity-grid.json.gz",
+     "benchmarks/gg-factorized-top-current/fixtures/archived-weights.json.gz",
+     "benchmarks/gg-factorized-top-current/fixtures/archived_mu1-helicity-grid.json.gz",
+     "benchmarks/gg-factorized-top-current/fixtures/archived_mu1-weights.json.gz",
+     "benchmarks/gg-factorized-top-current/fixtures/collier-triplets.json.gz",
+     "benchmarks/gg-factorized-top-current/fixtures/external-ward.json.gz",
+     "benchmarks/gg-factorized-top-current/fixtures/production.json.gz",
+     "benchmarks/gg-factorized-top-current/fixtures/refinements.json.gz",
+     "benchmarks/gg-factorized-top-current/summary.json",
+     "benchmarks/gg-light-massless72/fixtures/values.json.gz",
+     "benchmarks/gg-nl0-m292-b46-batchB/records/stage1-record.json.gz",
+     "benchmarks/gg-nl1-443-finite-remainder/results.json",
+     "benchmarks/gg-single-heavy-open-current/fixtures/campaign.json.gz",
+     "benchmarks/gg-single-heavy-open-current/fixtures/closed-checks.json.gz",
+     "benchmarks/t1-family-born-values/fixtures/graphs/D0914.json.gz"
+    ],
+    "partners": [
+     "D0911",
+     "D0912",
+     "D0914"
+    ],
+    "hits_at_12_digits": 58,
+    "matches_ge16_digits": 7,
+    "max_agreement_digits": 22.19,
+    "classification": "certified SHARED eps^-2 POLE (universal leading double pole); eps^-1, eps^0 and eps^+1 distinct; not a duplicate"
+   },
+   {
+    "tag": "D5061|exp|mu=mt|-2|re",
+    "graph": "D5061",
+    "chart": "exp|mu=mt",
+    "order": -2,
+    "part": "re",
+    "files": [
+     "benchmarks/gg-factorized-top-current/fixtures/archived-helicity-grid.json.gz",
+     "benchmarks/gg-factorized-top-current/fixtures/archived-weights.json.gz",
+     "benchmarks/gg-factorized-top-current/fixtures/archived_mu1-helicity-grid.json.gz",
+     "benchmarks/gg-factorized-top-current/fixtures/archived_mu1-weights.json.gz",
+     "benchmarks/gg-factorized-top-current/fixtures/collier-triplets.json.gz",
+     "benchmarks/gg-factorized-top-current/fixtures/external-ward.json.gz",
+     "benchmarks/gg-factorized-top-current/fixtures/production.json.gz",
+     "benchmarks/gg-factorized-top-current/fixtures/refinements.json.gz",
+     "benchmarks/gg-factorized-top-current/summary.json",
+     "benchmarks/gg-light-massless72/fixtures/values.json.gz",
+     "benchmarks/gg-nl0-m292-b46-batchB/records/stage1-record.json.gz",
+     "benchmarks/gg-nl1-443-finite-remainder/results.json",
+     "benchmarks/gg-single-heavy-open-current/fixtures/campaign.json.gz",
+     "benchmarks/gg-single-heavy-open-current/fixtures/closed-checks.json.gz",
+     "benchmarks/t1-family-born-values/fixtures/graphs/D0914.json.gz"
+    ],
+    "partners": [
+     "D0911",
+     "D0912",
+     "D0914"
+    ],
+    "hits_at_12_digits": 58,
+    "matches_ge16_digits": 7,
+    "max_agreement_digits": 22.19,
+    "classification": "certified SHARED eps^-2 POLE (universal leading double pole); eps^-1, eps^0 and eps^+1 distinct; not a duplicate"
+   },
+   {
+    "tag": "D5061|raw|mu2=1|-2|re",
+    "graph": "D5061",
+    "chart": "raw|mu2=1",
+    "order": -2,
+    "part": "re",
+    "files": [
+     "benchmarks/gg-factorized-top-current/fixtures/archived-helicity-grid.json.gz",
+     "benchmarks/gg-factorized-top-current/fixtures/archived-weights.json.gz",
+     "benchmarks/gg-factorized-top-current/fixtures/archived_mu1-helicity-grid.json.gz",
+     "benchmarks/gg-factorized-top-current/fixtures/archived_mu1-weights.json.gz",
+     "benchmarks/gg-factorized-top-current/fixtures/collier-triplets.json.gz",
+     "benchmarks/gg-factorized-top-current/fixtures/external-ward.json.gz",
+     "benchmarks/gg-factorized-top-current/fixtures/production.json.gz",
+     "benchmarks/gg-factorized-top-current/fixtures/refinements.json.gz",
+     "benchmarks/gg-factorized-top-current/summary.json",
+     "benchmarks/gg-light-massless72/fixtures/values.json.gz",
+     "benchmarks/gg-nl0-m292-b46-batchB/records/stage1-record.json.gz",
+     "benchmarks/gg-nl1-443-finite-remainder/results.json",
+     "benchmarks/gg-single-heavy-open-current/fixtures/campaign.json.gz",
+     "benchmarks/gg-single-heavy-open-current/fixtures/closed-checks.json.gz",
+     "benchmarks/t1-family-born-values/fixtures/graphs/D0914.json.gz"
+    ],
+    "partners": [
+     "D0911",
+     "D0912",
+     "D0914"
+    ],
+    "hits_at_12_digits": 58,
+    "matches_ge16_digits": 7,
+    "max_agreement_digits": 22.19,
+    "classification": "certified SHARED eps^-2 POLE (universal leading double pole); eps^-1, eps^0 and eps^+1 distinct; not a duplicate"
+   },
+   {
+    "tag": "D5061|raw|mu=mt|-2|re",
+    "graph": "D5061",
+    "chart": "raw|mu=mt",
+    "order": -2,
+    "part": "re",
+    "files": [
+     "benchmarks/gg-factorized-top-current/fixtures/archived-helicity-grid.json.gz",
+     "benchmarks/gg-factorized-top-current/fixtures/archived-weights.json.gz",
+     "benchmarks/gg-factorized-top-current/fixtures/archived_mu1-helicity-grid.json.gz",
+     "benchmarks/gg-factorized-top-current/fixtures/archived_mu1-weights.json.gz",
+     "benchmarks/gg-factorized-top-current/fixtures/collier-triplets.json.gz",
+     "benchmarks/gg-factorized-top-current/fixtures/external-ward.json.gz",
+     "benchmarks/gg-factorized-top-current/fixtures/production.json.gz",
+     "benchmarks/gg-factorized-top-current/fixtures/refinements.json.gz",
+     "benchmarks/gg-factorized-top-current/summary.json",
+     "benchmarks/gg-light-massless72/fixtures/values.json.gz",
+     "benchmarks/gg-nl0-m292-b46-batchB/records/stage1-record.json.gz",
+     "benchmarks/gg-nl1-443-finite-remainder/results.json",
+     "benchmarks/gg-single-heavy-open-current/fixtures/campaign.json.gz",
+     "benchmarks/gg-single-heavy-open-current/fixtures/closed-checks.json.gz",
+     "benchmarks/t1-family-born-values/fixtures/graphs/D0914.json.gz"
+    ],
+    "partners": [
+     "D0911",
+     "D0912",
+     "D0914"
+    ],
+    "hits_at_12_digits": 58,
+    "matches_ge16_digits": 7,
+    "max_agreement_digits": 22.19,
+    "classification": "certified SHARED eps^-2 POLE (universal leading double pole); eps^-1, eps^0 and eps^+1 distinct; not a duplicate"
+   },
+   {
+    "tag": "D5086|exp|mu2=1|-2|re",
+    "graph": "D5086",
+    "chart": "exp|mu2=1",
+    "order": -2,
+    "part": "re",
+    "files": [
+     "benchmarks/gg-factorized-top-current/fixtures/archived-helicity-grid.json.gz",
+     "benchmarks/gg-factorized-top-current/fixtures/archived-weights.json.gz",
+     "benchmarks/gg-factorized-top-current/fixtures/archived_mu1-helicity-grid.json.gz",
+     "benchmarks/gg-factorized-top-current/fixtures/archived_mu1-weights.json.gz",
+     "benchmarks/gg-factorized-top-current/fixtures/collier-triplets.json.gz",
+     "benchmarks/gg-factorized-top-current/fixtures/external-ward.json.gz",
+     "benchmarks/gg-factorized-top-current/fixtures/production.json.gz",
+     "benchmarks/gg-factorized-top-current/fixtures/refinements.json.gz",
+     "benchmarks/gg-factorized-top-current/summary.json",
+     "benchmarks/gg-light-massless72/fixtures/values.json.gz",
+     "benchmarks/gg-nl0-m292-b46-batchB/records/stage1-record.json.gz",
+     "benchmarks/gg-nl1-443-finite-remainder/results.json",
+     "benchmarks/gg-single-heavy-open-current/fixtures/campaign.json.gz",
+     "benchmarks/gg-single-heavy-open-current/fixtures/closed-checks.json.gz",
+     "benchmarks/t1-family-born-values/fixtures/graphs/D0914.json.gz"
+    ],
+    "partners": [
+     "D0911",
+     "D0912",
+     "D0914"
+    ],
+    "hits_at_12_digits": 58,
+    "matches_ge16_digits": 7,
+    "max_agreement_digits": 22.19,
+    "classification": "certified SHARED eps^-2 POLE (universal leading double pole); eps^-1, eps^0 and eps^+1 distinct; not a duplicate"
+   },
+   {
+    "tag": "D5086|exp|mu=mt|-2|re",
+    "graph": "D5086",
+    "chart": "exp|mu=mt",
+    "order": -2,
+    "part": "re",
+    "files": [
+     "benchmarks/gg-factorized-top-current/fixtures/archived-helicity-grid.json.gz",
+     "benchmarks/gg-factorized-top-current/fixtures/archived-weights.json.gz",
+     "benchmarks/gg-factorized-top-current/fixtures/archived_mu1-helicity-grid.json.gz",
+     "benchmarks/gg-factorized-top-current/fixtures/archived_mu1-weights.json.gz",
+     "benchmarks/gg-factorized-top-current/fixtures/collier-triplets.json.gz",
+     "benchmarks/gg-factorized-top-current/fixtures/external-ward.json.gz",
+     "benchmarks/gg-factorized-top-current/fixtures/production.json.gz",
+     "benchmarks/gg-factorized-top-current/fixtures/refinements.json.gz",
+     "benchmarks/gg-factorized-top-current/summary.json",
+     "benchmarks/gg-light-massless72/fixtures/values.json.gz",
+     "benchmarks/gg-nl0-m292-b46-batchB/records/stage1-record.json.gz",
+     "benchmarks/gg-nl1-443-finite-remainder/results.json",
+     "benchmarks/gg-single-heavy-open-current/fixtures/campaign.json.gz",
+     "benchmarks/gg-single-heavy-open-current/fixtures/closed-checks.json.gz",
+     "benchmarks/t1-family-born-values/fixtures/graphs/D0914.json.gz"
+    ],
+    "partners": [
+     "D0911",
+     "D0912",
+     "D0914"
+    ],
+    "hits_at_12_digits": 58,
+    "matches_ge16_digits": 7,
+    "max_agreement_digits": 22.19,
+    "classification": "certified SHARED eps^-2 POLE (universal leading double pole); eps^-1, eps^0 and eps^+1 distinct; not a duplicate"
+   },
+   {
+    "tag": "D5086|raw|mu2=1|-2|re",
+    "graph": "D5086",
+    "chart": "raw|mu2=1",
+    "order": -2,
+    "part": "re",
+    "files": [
+     "benchmarks/gg-factorized-top-current/fixtures/archived-helicity-grid.json.gz",
+     "benchmarks/gg-factorized-top-current/fixtures/archived-weights.json.gz",
+     "benchmarks/gg-factorized-top-current/fixtures/archived_mu1-helicity-grid.json.gz",
+     "benchmarks/gg-factorized-top-current/fixtures/archived_mu1-weights.json.gz",
+     "benchmarks/gg-factorized-top-current/fixtures/collier-triplets.json.gz",
+     "benchmarks/gg-factorized-top-current/fixtures/external-ward.json.gz",
+     "benchmarks/gg-factorized-top-current/fixtures/production.json.gz",
+     "benchmarks/gg-factorized-top-current/fixtures/refinements.json.gz",
+     "benchmarks/gg-factorized-top-current/summary.json",
+     "benchmarks/gg-light-massless72/fixtures/values.json.gz",
+     "benchmarks/gg-nl0-m292-b46-batchB/records/stage1-record.json.gz",
+     "benchmarks/gg-nl1-443-finite-remainder/results.json",
+     "benchmarks/gg-single-heavy-open-current/fixtures/campaign.json.gz",
+     "benchmarks/gg-single-heavy-open-current/fixtures/closed-checks.json.gz",
+     "benchmarks/t1-family-born-values/fixtures/graphs/D0914.json.gz"
+    ],
+    "partners": [
+     "D0911",
+     "D0912",
+     "D0914"
+    ],
+    "hits_at_12_digits": 58,
+    "matches_ge16_digits": 7,
+    "max_agreement_digits": 22.19,
+    "classification": "certified SHARED eps^-2 POLE (universal leading double pole); eps^-1, eps^0 and eps^+1 distinct; not a duplicate"
+   },
+   {
+    "tag": "D5086|raw|mu=mt|-2|re",
+    "graph": "D5086",
+    "chart": "raw|mu=mt",
+    "order": -2,
+    "part": "re",
+    "files": [
+     "benchmarks/gg-factorized-top-current/fixtures/archived-helicity-grid.json.gz",
+     "benchmarks/gg-factorized-top-current/fixtures/archived-weights.json.gz",
+     "benchmarks/gg-factorized-top-current/fixtures/archived_mu1-helicity-grid.json.gz",
+     "benchmarks/gg-factorized-top-current/fixtures/archived_mu1-weights.json.gz",
+     "benchmarks/gg-factorized-top-current/fixtures/collier-triplets.json.gz",
+     "benchmarks/gg-factorized-top-current/fixtures/external-ward.json.gz",
+     "benchmarks/gg-factorized-top-current/fixtures/production.json.gz",
+     "benchmarks/gg-factorized-top-current/fixtures/refinements.json.gz",
+     "benchmarks/gg-factorized-top-current/summary.json",
+     "benchmarks/gg-light-massless72/fixtures/values.json.gz",
+     "benchmarks/gg-nl0-m292-b46-batchB/records/stage1-record.json.gz",
+     "benchmarks/gg-nl1-443-finite-remainder/results.json",
+     "benchmarks/gg-single-heavy-open-current/fixtures/campaign.json.gz",
+     "benchmarks/gg-single-heavy-open-current/fixtures/closed-checks.json.gz",
+     "benchmarks/t1-family-born-values/fixtures/graphs/D0914.json.gz"
+    ],
+    "partners": [
+     "D0911",
+     "D0912",
+     "D0914"
+    ],
+    "hits_at_12_digits": 58,
+    "matches_ge16_digits": 7,
+    "max_agreement_digits": 22.19,
+    "classification": "certified SHARED eps^-2 POLE (universal leading double pole); eps^-1, eps^0 and eps^+1 distinct; not a duplicate"
+   },
+   {
+    "tag": "D5134|exp|mu2=1|-2|re",
+    "graph": "D5134",
+    "chart": "exp|mu2=1",
+    "order": -2,
+    "part": "re",
+    "files": [
+     "benchmarks/gg-factorized-top-current/fixtures/archived-helicity-grid.json.gz",
+     "benchmarks/gg-factorized-top-current/fixtures/archived-weights.json.gz",
+     "benchmarks/gg-factorized-top-current/fixtures/archived_mu1-helicity-grid.json.gz",
+     "benchmarks/gg-factorized-top-current/fixtures/archived_mu1-weights.json.gz",
+     "benchmarks/gg-factorized-top-current/fixtures/collier-triplets.json.gz",
+     "benchmarks/gg-factorized-top-current/fixtures/external-ward.json.gz",
+     "benchmarks/gg-factorized-top-current/fixtures/production.json.gz",
+     "benchmarks/gg-factorized-top-current/fixtures/refinements.json.gz",
+     "benchmarks/gg-factorized-top-current/summary.json",
+     "benchmarks/gg-light-massless72/fixtures/values.json.gz",
+     "benchmarks/gg-nl1-443-finite-remainder/results.json",
+     "benchmarks/gg-single-heavy-open-current/fixtures/campaign.json.gz",
+     "benchmarks/gg-single-heavy-open-current/fixtures/closed-checks.json.gz",
+     "benchmarks/t1-family-born-values/fixtures/graphs/D0909.json.gz"
+    ],
+    "partners": [
+     "D0909",
+     "D0916",
+     "D0917"
+    ],
+    "hits_at_12_digits": 56,
+    "matches_ge16_digits": 6,
+    "max_agreement_digits": 17.46,
+    "classification": "certified SHARED eps^-2 POLE (universal leading double pole); eps^-1, eps^0 and eps^+1 distinct; not a duplicate"
+   },
+   {
+    "tag": "D5134|exp|mu=mt|-2|re",
+    "graph": "D5134",
+    "chart": "exp|mu=mt",
+    "order": -2,
+    "part": "re",
+    "files": [
+     "benchmarks/gg-factorized-top-current/fixtures/archived-helicity-grid.json.gz",
+     "benchmarks/gg-factorized-top-current/fixtures/archived-weights.json.gz",
+     "benchmarks/gg-factorized-top-current/fixtures/archived_mu1-helicity-grid.json.gz",
+     "benchmarks/gg-factorized-top-current/fixtures/archived_mu1-weights.json.gz",
+     "benchmarks/gg-factorized-top-current/fixtures/collier-triplets.json.gz",
+     "benchmarks/gg-factorized-top-current/fixtures/external-ward.json.gz",
+     "benchmarks/gg-factorized-top-current/fixtures/production.json.gz",
+     "benchmarks/gg-factorized-top-current/fixtures/refinements.json.gz",
+     "benchmarks/gg-factorized-top-current/summary.json",
+     "benchmarks/gg-light-massless72/fixtures/values.json.gz",
+     "benchmarks/gg-nl1-443-finite-remainder/results.json",
+     "benchmarks/gg-single-heavy-open-current/fixtures/campaign.json.gz",
+     "benchmarks/gg-single-heavy-open-current/fixtures/closed-checks.json.gz",
+     "benchmarks/t1-family-born-values/fixtures/graphs/D0909.json.gz"
+    ],
+    "partners": [
+     "D0909",
+     "D0916",
+     "D0917"
+    ],
+    "hits_at_12_digits": 56,
+    "matches_ge16_digits": 6,
+    "max_agreement_digits": 17.46,
+    "classification": "certified SHARED eps^-2 POLE (universal leading double pole); eps^-1, eps^0 and eps^+1 distinct; not a duplicate"
+   },
+   {
+    "tag": "D5134|raw|mu2=1|-2|re",
+    "graph": "D5134",
+    "chart": "raw|mu2=1",
+    "order": -2,
+    "part": "re",
+    "files": [
+     "benchmarks/gg-factorized-top-current/fixtures/archived-helicity-grid.json.gz",
+     "benchmarks/gg-factorized-top-current/fixtures/archived-weights.json.gz",
+     "benchmarks/gg-factorized-top-current/fixtures/archived_mu1-helicity-grid.json.gz",
+     "benchmarks/gg-factorized-top-current/fixtures/archived_mu1-weights.json.gz",
+     "benchmarks/gg-factorized-top-current/fixtures/collier-triplets.json.gz",
+     "benchmarks/gg-factorized-top-current/fixtures/external-ward.json.gz",
+     "benchmarks/gg-factorized-top-current/fixtures/production.json.gz",
+     "benchmarks/gg-factorized-top-current/fixtures/refinements.json.gz",
+     "benchmarks/gg-factorized-top-current/summary.json",
+     "benchmarks/gg-light-massless72/fixtures/values.json.gz",
+     "benchmarks/gg-nl1-443-finite-remainder/results.json",
+     "benchmarks/gg-single-heavy-open-current/fixtures/campaign.json.gz",
+     "benchmarks/gg-single-heavy-open-current/fixtures/closed-checks.json.gz",
+     "benchmarks/t1-family-born-values/fixtures/graphs/D0909.json.gz"
+    ],
+    "partners": [
+     "D0909",
+     "D0916",
+     "D0917"
+    ],
+    "hits_at_12_digits": 56,
+    "matches_ge16_digits": 6,
+    "max_agreement_digits": 17.46,
+    "classification": "certified SHARED eps^-2 POLE (universal leading double pole); eps^-1, eps^0 and eps^+1 distinct; not a duplicate"
+   },
+   {
+    "tag": "D5134|raw|mu=mt|-2|re",
+    "graph": "D5134",
+    "chart": "raw|mu=mt",
+    "order": -2,
+    "part": "re",
+    "files": [
+     "benchmarks/gg-factorized-top-current/fixtures/archived-helicity-grid.json.gz",
+     "benchmarks/gg-factorized-top-current/fixtures/archived-weights.json.gz",
+     "benchmarks/gg-factorized-top-current/fixtures/archived_mu1-helicity-grid.json.gz",
+     "benchmarks/gg-factorized-top-current/fixtures/archived_mu1-weights.json.gz",
+     "benchmarks/gg-factorized-top-current/fixtures/collier-triplets.json.gz",
+     "benchmarks/gg-factorized-top-current/fixtures/external-ward.json.gz",
+     "benchmarks/gg-factorized-top-current/fixtures/production.json.gz",
+     "benchmarks/gg-factorized-top-current/fixtures/refinements.json.gz",
+     "benchmarks/gg-factorized-top-current/summary.json",
+     "benchmarks/gg-light-massless72/fixtures/values.json.gz",
+     "benchmarks/gg-nl1-443-finite-remainder/results.json",
+     "benchmarks/gg-single-heavy-open-current/fixtures/campaign.json.gz",
+     "benchmarks/gg-single-heavy-open-current/fixtures/closed-checks.json.gz",
+     "benchmarks/t1-family-born-values/fixtures/graphs/D0909.json.gz"
+    ],
+    "partners": [
+     "D0909",
+     "D0916",
+     "D0917"
+    ],
+    "hits_at_12_digits": 56,
+    "matches_ge16_digits": 6,
+    "max_agreement_digits": 17.46,
+    "classification": "certified SHARED eps^-2 POLE (universal leading double pole); eps^-1, eps^0 and eps^+1 distinct; not a duplicate"
+   },
+   {
+    "tag": "D5159|exp|mu2=1|-2|re",
+    "graph": "D5159",
+    "chart": "exp|mu2=1",
+    "order": -2,
+    "part": "re",
+    "files": [
+     "benchmarks/gg-factorized-top-current/fixtures/archived-helicity-grid.json.gz",
+     "benchmarks/gg-factorized-top-current/fixtures/archived-weights.json.gz",
+     "benchmarks/gg-factorized-top-current/fixtures/archived_mu1-helicity-grid.json.gz",
+     "benchmarks/gg-factorized-top-current/fixtures/archived_mu1-weights.json.gz",
+     "benchmarks/gg-factorized-top-current/fixtures/collier-triplets.json.gz",
+     "benchmarks/gg-factorized-top-current/fixtures/external-ward.json.gz",
+     "benchmarks/gg-factorized-top-current/fixtures/production.json.gz",
+     "benchmarks/gg-factorized-top-current/fixtures/refinements.json.gz",
+     "benchmarks/gg-factorized-top-current/summary.json",
+     "benchmarks/gg-light-massless72/fixtures/values.json.gz",
+     "benchmarks/gg-nl1-443-finite-remainder/results.json",
+     "benchmarks/gg-single-heavy-open-current/fixtures/campaign.json.gz",
+     "benchmarks/gg-single-heavy-open-current/fixtures/closed-checks.json.gz",
+     "benchmarks/t1-family-born-values/fixtures/graphs/D0909.json.gz"
+    ],
+    "partners": [
+     "D0909",
+     "D0916",
+     "D0917"
+    ],
+    "hits_at_12_digits": 56,
+    "matches_ge16_digits": 6,
+    "max_agreement_digits": 17.46,
+    "classification": "certified SHARED eps^-2 POLE (universal leading double pole); eps^-1, eps^0 and eps^+1 distinct; not a duplicate"
+   },
+   {
+    "tag": "D5159|exp|mu=mt|-2|re",
+    "graph": "D5159",
+    "chart": "exp|mu=mt",
+    "order": -2,
+    "part": "re",
+    "files": [
+     "benchmarks/gg-factorized-top-current/fixtures/archived-helicity-grid.json.gz",
+     "benchmarks/gg-factorized-top-current/fixtures/archived-weights.json.gz",
+     "benchmarks/gg-factorized-top-current/fixtures/archived_mu1-helicity-grid.json.gz",
+     "benchmarks/gg-factorized-top-current/fixtures/archived_mu1-weights.json.gz",
+     "benchmarks/gg-factorized-top-current/fixtures/collier-triplets.json.gz",
+     "benchmarks/gg-factorized-top-current/fixtures/external-ward.json.gz",
+     "benchmarks/gg-factorized-top-current/fixtures/production.json.gz",
+     "benchmarks/gg-factorized-top-current/fixtures/refinements.json.gz",
+     "benchmarks/gg-factorized-top-current/summary.json",
+     "benchmarks/gg-light-massless72/fixtures/values.json.gz",
+     "benchmarks/gg-nl1-443-finite-remainder/results.json",
+     "benchmarks/gg-single-heavy-open-current/fixtures/campaign.json.gz",
+     "benchmarks/gg-single-heavy-open-current/fixtures/closed-checks.json.gz",
+     "benchmarks/t1-family-born-values/fixtures/graphs/D0909.json.gz"
+    ],
+    "partners": [
+     "D0909",
+     "D0916",
+     "D0917"
+    ],
+    "hits_at_12_digits": 56,
+    "matches_ge16_digits": 6,
+    "max_agreement_digits": 17.46,
+    "classification": "certified SHARED eps^-2 POLE (universal leading double pole); eps^-1, eps^0 and eps^+1 distinct; not a duplicate"
+   },
+   {
+    "tag": "D5159|raw|mu2=1|-2|re",
+    "graph": "D5159",
+    "chart": "raw|mu2=1",
+    "order": -2,
+    "part": "re",
+    "files": [
+     "benchmarks/gg-factorized-top-current/fixtures/archived-helicity-grid.json.gz",
+     "benchmarks/gg-factorized-top-current/fixtures/archived-weights.json.gz",
+     "benchmarks/gg-factorized-top-current/fixtures/archived_mu1-helicity-grid.json.gz",
+     "benchmarks/gg-factorized-top-current/fixtures/archived_mu1-weights.json.gz",
+     "benchmarks/gg-factorized-top-current/fixtures/collier-triplets.json.gz",
+     "benchmarks/gg-factorized-top-current/fixtures/external-ward.json.gz",
+     "benchmarks/gg-factorized-top-current/fixtures/production.json.gz",
+     "benchmarks/gg-factorized-top-current/fixtures/refinements.json.gz",
+     "benchmarks/gg-factorized-top-current/summary.json",
+     "benchmarks/gg-light-massless72/fixtures/values.json.gz",
+     "benchmarks/gg-nl1-443-finite-remainder/results.json",
+     "benchmarks/gg-single-heavy-open-current/fixtures/campaign.json.gz",
+     "benchmarks/gg-single-heavy-open-current/fixtures/closed-checks.json.gz",
+     "benchmarks/t1-family-born-values/fixtures/graphs/D0909.json.gz"
+    ],
+    "partners": [
+     "D0909",
+     "D0916",
+     "D0917"
+    ],
+    "hits_at_12_digits": 56,
+    "matches_ge16_digits": 6,
+    "max_agreement_digits": 17.46,
+    "classification": "certified SHARED eps^-2 POLE (universal leading double pole); eps^-1, eps^0 and eps^+1 distinct; not a duplicate"
+   },
+   {
+    "tag": "D5159|raw|mu=mt|-2|re",
+    "graph": "D5159",
+    "chart": "raw|mu=mt",
+    "order": -2,
+    "part": "re",
+    "files": [
+     "benchmarks/gg-factorized-top-current/fixtures/archived-helicity-grid.json.gz",
+     "benchmarks/gg-factorized-top-current/fixtures/archived-weights.json.gz",
+     "benchmarks/gg-factorized-top-current/fixtures/archived_mu1-helicity-grid.json.gz",
+     "benchmarks/gg-factorized-top-current/fixtures/archived_mu1-weights.json.gz",
+     "benchmarks/gg-factorized-top-current/fixtures/collier-triplets.json.gz",
+     "benchmarks/gg-factorized-top-current/fixtures/external-ward.json.gz",
+     "benchmarks/gg-factorized-top-current/fixtures/production.json.gz",
+     "benchmarks/gg-factorized-top-current/fixtures/refinements.json.gz",
+     "benchmarks/gg-factorized-top-current/summary.json",
+     "benchmarks/gg-light-massless72/fixtures/values.json.gz",
+     "benchmarks/gg-nl1-443-finite-remainder/results.json",
+     "benchmarks/gg-single-heavy-open-current/fixtures/campaign.json.gz",
+     "benchmarks/gg-single-heavy-open-current/fixtures/closed-checks.json.gz",
+     "benchmarks/t1-family-born-values/fixtures/graphs/D0909.json.gz"
+    ],
+    "partners": [
+     "D0909",
+     "D0916",
+     "D0917"
+    ],
+    "hits_at_12_digits": 56,
+    "matches_ge16_digits": 6,
+    "max_agreement_digits": 17.46,
+    "classification": "certified SHARED eps^-2 POLE (universal leading double pole); eps^-1, eps^0 and eps^+1 distinct; not a duplicate"
+   },
+   {
+    "tag": "D5591|exp|mu2=1|-2|re",
+    "graph": "D5591",
+    "chart": "exp|mu2=1",
+    "order": -2,
+    "part": "re",
+    "files": [
+     "benchmarks/gg-factorized-top-current/fixtures/archived-helicity-grid.json.gz",
+     "benchmarks/gg-factorized-top-current/fixtures/archived-weights.json.gz",
+     "benchmarks/gg-factorized-top-current/fixtures/archived_mu1-helicity-grid.json.gz",
+     "benchmarks/gg-factorized-top-current/fixtures/archived_mu1-weights.json.gz",
+     "benchmarks/gg-factorized-top-current/fixtures/collier-triplets.json.gz",
+     "benchmarks/gg-factorized-top-current/fixtures/external-ward.json.gz",
+     "benchmarks/gg-factorized-top-current/fixtures/production.json.gz",
+     "benchmarks/gg-factorized-top-current/fixtures/refinements.json.gz",
+     "benchmarks/gg-factorized-top-current/summary.json",
+     "benchmarks/gg-light-massless72/fixtures/values.json.gz",
+     "benchmarks/gg-nl1-443-finite-remainder/results.json",
+     "benchmarks/gg-single-heavy-open-current/fixtures/campaign.json.gz",
+     "benchmarks/gg-single-heavy-open-current/fixtures/closed-checks.json.gz",
+     "benchmarks/t1-family-born-values/fixtures/graphs/D0928.json.gz"
+    ],
+    "partners": [
+     "D0925",
+     "D0926",
+     "D0928"
+    ],
+    "hits_at_12_digits": 56,
+    "matches_ge16_digits": 6,
+    "max_agreement_digits": 17.07,
+    "classification": "certified SHARED eps^-2 POLE (universal leading double pole); eps^-1, eps^0 and eps^+1 distinct; not a duplicate"
+   },
+   {
+    "tag": "D5591|exp|mu=mt|-2|re",
+    "graph": "D5591",
+    "chart": "exp|mu=mt",
+    "order": -2,
+    "part": "re",
+    "files": [
+     "benchmarks/gg-factorized-top-current/fixtures/archived-helicity-grid.json.gz",
+     "benchmarks/gg-factorized-top-current/fixtures/archived-weights.json.gz",
+     "benchmarks/gg-factorized-top-current/fixtures/archived_mu1-helicity-grid.json.gz",
+     "benchmarks/gg-factorized-top-current/fixtures/archived_mu1-weights.json.gz",
+     "benchmarks/gg-factorized-top-current/fixtures/collier-triplets.json.gz",
+     "benchmarks/gg-factorized-top-current/fixtures/external-ward.json.gz",
+     "benchmarks/gg-factorized-top-current/fixtures/production.json.gz",
+     "benchmarks/gg-factorized-top-current/fixtures/refinements.json.gz",
+     "benchmarks/gg-factorized-top-current/summary.json",
+     "benchmarks/gg-light-massless72/fixtures/values.json.gz",
+     "benchmarks/gg-nl1-443-finite-remainder/results.json",
+     "benchmarks/gg-single-heavy-open-current/fixtures/campaign.json.gz",
+     "benchmarks/gg-single-heavy-open-current/fixtures/closed-checks.json.gz",
+     "benchmarks/t1-family-born-values/fixtures/graphs/D0928.json.gz"
+    ],
+    "partners": [
+     "D0925",
+     "D0926",
+     "D0928"
+    ],
+    "hits_at_12_digits": 56,
+    "matches_ge16_digits": 6,
+    "max_agreement_digits": 17.07,
+    "classification": "certified SHARED eps^-2 POLE (universal leading double pole); eps^-1, eps^0 and eps^+1 distinct; not a duplicate"
+   },
+   {
+    "tag": "D5591|raw|mu2=1|-2|re",
+    "graph": "D5591",
+    "chart": "raw|mu2=1",
+    "order": -2,
+    "part": "re",
+    "files": [
+     "benchmarks/gg-factorized-top-current/fixtures/archived-helicity-grid.json.gz",
+     "benchmarks/gg-factorized-top-current/fixtures/archived-weights.json.gz",
+     "benchmarks/gg-factorized-top-current/fixtures/archived_mu1-helicity-grid.json.gz",
+     "benchmarks/gg-factorized-top-current/fixtures/archived_mu1-weights.json.gz",
+     "benchmarks/gg-factorized-top-current/fixtures/collier-triplets.json.gz",
+     "benchmarks/gg-factorized-top-current/fixtures/external-ward.json.gz",
+     "benchmarks/gg-factorized-top-current/fixtures/production.json.gz",
+     "benchmarks/gg-factorized-top-current/fixtures/refinements.json.gz",
+     "benchmarks/gg-factorized-top-current/summary.json",
+     "benchmarks/gg-light-massless72/fixtures/values.json.gz",
+     "benchmarks/gg-nl1-443-finite-remainder/results.json",
+     "benchmarks/gg-single-heavy-open-current/fixtures/campaign.json.gz",
+     "benchmarks/gg-single-heavy-open-current/fixtures/closed-checks.json.gz",
+     "benchmarks/t1-family-born-values/fixtures/graphs/D0928.json.gz"
+    ],
+    "partners": [
+     "D0925",
+     "D0926",
+     "D0928"
+    ],
+    "hits_at_12_digits": 56,
+    "matches_ge16_digits": 6,
+    "max_agreement_digits": 17.07,
+    "classification": "certified SHARED eps^-2 POLE (universal leading double pole); eps^-1, eps^0 and eps^+1 distinct; not a duplicate"
+   },
+   {
+    "tag": "D5591|raw|mu=mt|-2|re",
+    "graph": "D5591",
+    "chart": "raw|mu=mt",
+    "order": -2,
+    "part": "re",
+    "files": [
+     "benchmarks/gg-factorized-top-current/fixtures/archived-helicity-grid.json.gz",
+     "benchmarks/gg-factorized-top-current/fixtures/archived-weights.json.gz",
+     "benchmarks/gg-factorized-top-current/fixtures/archived_mu1-helicity-grid.json.gz",
+     "benchmarks/gg-factorized-top-current/fixtures/archived_mu1-weights.json.gz",
+     "benchmarks/gg-factorized-top-current/fixtures/collier-triplets.json.gz",
+     "benchmarks/gg-factorized-top-current/fixtures/external-ward.json.gz",
+     "benchmarks/gg-factorized-top-current/fixtures/production.json.gz",
+     "benchmarks/gg-factorized-top-current/fixtures/refinements.json.gz",
+     "benchmarks/gg-factorized-top-current/summary.json",
+     "benchmarks/gg-light-massless72/fixtures/values.json.gz",
+     "benchmarks/gg-nl1-443-finite-remainder/results.json",
+     "benchmarks/gg-single-heavy-open-current/fixtures/campaign.json.gz",
+     "benchmarks/gg-single-heavy-open-current/fixtures/closed-checks.json.gz",
+     "benchmarks/t1-family-born-values/fixtures/graphs/D0928.json.gz"
+    ],
+    "partners": [
+     "D0925",
+     "D0926",
+     "D0928"
+    ],
+    "hits_at_12_digits": 56,
+    "matches_ge16_digits": 6,
+    "max_agreement_digits": 17.07,
+    "classification": "certified SHARED eps^-2 POLE (universal leading double pole); eps^-1, eps^0 and eps^+1 distinct; not a duplicate"
+   },
+   {
+    "tag": "D5598|exp|mu2=1|-2|re",
+    "graph": "D5598",
+    "chart": "exp|mu2=1",
+    "order": -2,
+    "part": "re",
+    "files": [
+     "benchmarks/gg-factorized-top-current/fixtures/archived-helicity-grid.json.gz",
+     "benchmarks/gg-factorized-top-current/fixtures/archived-weights.json.gz",
+     "benchmarks/gg-factorized-top-current/fixtures/archived_mu1-helicity-grid.json.gz",
+     "benchmarks/gg-factorized-top-current/fixtures/archived_mu1-weights.json.gz",
+     "benchmarks/gg-factorized-top-current/fixtures/collier-triplets.json.gz",
+     "benchmarks/gg-factorized-top-current/fixtures/external-ward.json.gz",
+     "benchmarks/gg-factorized-top-current/fixtures/production.json.gz",
+     "benchmarks/gg-factorized-top-current/fixtures/refinements.json.gz",
+     "benchmarks/gg-factorized-top-current/summary.json",
+     "benchmarks/gg-light-massless72/fixtures/values.json.gz",
+     "benchmarks/gg-nl1-443-finite-remainder/results.json",
+     "benchmarks/gg-single-heavy-open-current/fixtures/campaign.json.gz",
+     "benchmarks/gg-single-heavy-open-current/fixtures/closed-checks.json.gz",
+     "benchmarks/t1-family-born-values/fixtures/graphs/D0928.json.gz"
+    ],
+    "partners": [
+     "D0925",
+     "D0926",
+     "D0928"
+    ],
+    "hits_at_12_digits": 56,
+    "matches_ge16_digits": 6,
+    "max_agreement_digits": 17.07,
+    "classification": "certified SHARED eps^-2 POLE (universal leading double pole); eps^-1, eps^0 and eps^+1 distinct; not a duplicate"
+   },
+   {
+    "tag": "D5598|exp|mu=mt|-2|re",
+    "graph": "D5598",
+    "chart": "exp|mu=mt",
+    "order": -2,
+    "part": "re",
+    "files": [
+     "benchmarks/gg-factorized-top-current/fixtures/archived-helicity-grid.json.gz",
+     "benchmarks/gg-factorized-top-current/fixtures/archived-weights.json.gz",
+     "benchmarks/gg-factorized-top-current/fixtures/archived_mu1-helicity-grid.json.gz",
+     "benchmarks/gg-factorized-top-current/fixtures/archived_mu1-weights.json.gz",
+     "benchmarks/gg-factorized-top-current/fixtures/collier-triplets.json.gz",
+     "benchmarks/gg-factorized-top-current/fixtures/external-ward.json.gz",
+     "benchmarks/gg-factorized-top-current/fixtures/production.json.gz",
+     "benchmarks/gg-factorized-top-current/fixtures/refinements.json.gz",
+     "benchmarks/gg-factorized-top-current/summary.json",
+     "benchmarks/gg-light-massless72/fixtures/values.json.gz",
+     "benchmarks/gg-nl1-443-finite-remainder/results.json",
+     "benchmarks/gg-single-heavy-open-current/fixtures/campaign.json.gz",
+     "benchmarks/gg-single-heavy-open-current/fixtures/closed-checks.json.gz",
+     "benchmarks/t1-family-born-values/fixtures/graphs/D0928.json.gz"
+    ],
+    "partners": [
+     "D0925",
+     "D0926",
+     "D0928"
+    ],
+    "hits_at_12_digits": 56,
+    "matches_ge16_digits": 6,
+    "max_agreement_digits": 17.07,
+    "classification": "certified SHARED eps^-2 POLE (universal leading double pole); eps^-1, eps^0 and eps^+1 distinct; not a duplicate"
+   },
+   {
+    "tag": "D5598|raw|mu2=1|-2|re",
+    "graph": "D5598",
+    "chart": "raw|mu2=1",
+    "order": -2,
+    "part": "re",
+    "files": [
+     "benchmarks/gg-factorized-top-current/fixtures/archived-helicity-grid.json.gz",
+     "benchmarks/gg-factorized-top-current/fixtures/archived-weights.json.gz",
+     "benchmarks/gg-factorized-top-current/fixtures/archived_mu1-helicity-grid.json.gz",
+     "benchmarks/gg-factorized-top-current/fixtures/archived_mu1-weights.json.gz",
+     "benchmarks/gg-factorized-top-current/fixtures/collier-triplets.json.gz",
+     "benchmarks/gg-factorized-top-current/fixtures/external-ward.json.gz",
+     "benchmarks/gg-factorized-top-current/fixtures/production.json.gz",
+     "benchmarks/gg-factorized-top-current/fixtures/refinements.json.gz",
+     "benchmarks/gg-factorized-top-current/summary.json",
+     "benchmarks/gg-light-massless72/fixtures/values.json.gz",
+     "benchmarks/gg-nl1-443-finite-remainder/results.json",
+     "benchmarks/gg-single-heavy-open-current/fixtures/campaign.json.gz",
+     "benchmarks/gg-single-heavy-open-current/fixtures/closed-checks.json.gz",
+     "benchmarks/t1-family-born-values/fixtures/graphs/D0928.json.gz"
+    ],
+    "partners": [
+     "D0925",
+     "D0926",
+     "D0928"
+    ],
+    "hits_at_12_digits": 56,
+    "matches_ge16_digits": 6,
+    "max_agreement_digits": 17.07,
+    "classification": "certified SHARED eps^-2 POLE (universal leading double pole); eps^-1, eps^0 and eps^+1 distinct; not a duplicate"
+   },
+   {
+    "tag": "D5598|raw|mu=mt|-2|re",
+    "graph": "D5598",
+    "chart": "raw|mu=mt",
+    "order": -2,
+    "part": "re",
+    "files": [
+     "benchmarks/gg-factorized-top-current/fixtures/archived-helicity-grid.json.gz",
+     "benchmarks/gg-factorized-top-current/fixtures/archived-weights.json.gz",
+     "benchmarks/gg-factorized-top-current/fixtures/archived_mu1-helicity-grid.json.gz",
+     "benchmarks/gg-factorized-top-current/fixtures/archived_mu1-weights.json.gz",
+     "benchmarks/gg-factorized-top-current/fixtures/collier-triplets.json.gz",
+     "benchmarks/gg-factorized-top-current/fixtures/external-ward.json.gz",
+     "benchmarks/gg-factorized-top-current/fixtures/production.json.gz",
+     "benchmarks/gg-factorized-top-current/fixtures/refinements.json.gz",
+     "benchmarks/gg-factorized-top-current/summary.json",
+     "benchmarks/gg-light-massless72/fixtures/values.json.gz",
+     "benchmarks/gg-nl1-443-finite-remainder/results.json",
+     "benchmarks/gg-single-heavy-open-current/fixtures/campaign.json.gz",
+     "benchmarks/gg-single-heavy-open-current/fixtures/closed-checks.json.gz",
+     "benchmarks/t1-family-born-values/fixtures/graphs/D0928.json.gz"
+    ],
+    "partners": [
+     "D0925",
+     "D0926",
+     "D0928"
+    ],
+    "hits_at_12_digits": 56,
+    "matches_ge16_digits": 6,
+    "max_agreement_digits": 17.07,
+    "classification": "certified SHARED eps^-2 POLE (universal leading double pole); eps^-1, eps^0 and eps^+1 distinct; not a duplicate"
+   },
+   {
+    "tag": "D5615|exp|mu2=1|-2|re",
+    "graph": "D5615",
+    "chart": "exp|mu2=1",
+    "order": -2,
+    "part": "re",
+    "files": [
+     "benchmarks/gg-factorized-top-current/fixtures/archived-helicity-grid.json.gz",
+     "benchmarks/gg-factorized-top-current/fixtures/archived-weights.json.gz",
+     "benchmarks/gg-factorized-top-current/fixtures/archived_mu1-helicity-grid.json.gz",
+     "benchmarks/gg-factorized-top-current/fixtures/archived_mu1-weights.json.gz",
+     "benchmarks/gg-factorized-top-current/fixtures/collier-triplets.json.gz",
+     "benchmarks/gg-factorized-top-current/fixtures/external-ward.json.gz",
+     "benchmarks/gg-factorized-top-current/fixtures/production.json.gz",
+     "benchmarks/gg-factorized-top-current/fixtures/refinements.json.gz",
+     "benchmarks/gg-factorized-top-current/summary.json",
+     "benchmarks/gg-light-massless72/fixtures/values.json.gz",
+     "benchmarks/gg-nl1-443-finite-remainder/results.json",
+     "benchmarks/gg-single-heavy-open-current/fixtures/campaign.json.gz",
+     "benchmarks/gg-single-heavy-open-current/fixtures/closed-checks.json.gz",
+     "benchmarks/t1-family-born-values/fixtures/graphs/D0923.json.gz"
+    ],
+    "partners": [
+     "D0923",
+     "D0930",
+     "D0931"
+    ],
+    "hits_at_12_digits": 56,
+    "matches_ge16_digits": 6,
+    "max_agreement_digits": 18.38,
+    "classification": "certified SHARED eps^-2 POLE (universal leading double pole); eps^-1, eps^0 and eps^+1 distinct; not a duplicate"
+   },
+   {
+    "tag": "D5615|exp|mu=mt|-2|re",
+    "graph": "D5615",
+    "chart": "exp|mu=mt",
+    "order": -2,
+    "part": "re",
+    "files": [
+     "benchmarks/gg-factorized-top-current/fixtures/archived-helicity-grid.json.gz",
+     "benchmarks/gg-factorized-top-current/fixtures/archived-weights.json.gz",
+     "benchmarks/gg-factorized-top-current/fixtures/archived_mu1-helicity-grid.json.gz",
+     "benchmarks/gg-factorized-top-current/fixtures/archived_mu1-weights.json.gz",
+     "benchmarks/gg-factorized-top-current/fixtures/collier-triplets.json.gz",
+     "benchmarks/gg-factorized-top-current/fixtures/external-ward.json.gz",
+     "benchmarks/gg-factorized-top-current/fixtures/production.json.gz",
+     "benchmarks/gg-factorized-top-current/fixtures/refinements.json.gz",
+     "benchmarks/gg-factorized-top-current/summary.json",
+     "benchmarks/gg-light-massless72/fixtures/values.json.gz",
+     "benchmarks/gg-nl1-443-finite-remainder/results.json",
+     "benchmarks/gg-single-heavy-open-current/fixtures/campaign.json.gz",
+     "benchmarks/gg-single-heavy-open-current/fixtures/closed-checks.json.gz",
+     "benchmarks/t1-family-born-values/fixtures/graphs/D0923.json.gz"
+    ],
+    "partners": [
+     "D0923",
+     "D0930",
+     "D0931"
+    ],
+    "hits_at_12_digits": 56,
+    "matches_ge16_digits": 6,
+    "max_agreement_digits": 18.38,
+    "classification": "certified SHARED eps^-2 POLE (universal leading double pole); eps^-1, eps^0 and eps^+1 distinct; not a duplicate"
+   },
+   {
+    "tag": "D5615|raw|mu2=1|-2|re",
+    "graph": "D5615",
+    "chart": "raw|mu2=1",
+    "order": -2,
+    "part": "re",
+    "files": [
+     "benchmarks/gg-factorized-top-current/fixtures/archived-helicity-grid.json.gz",
+     "benchmarks/gg-factorized-top-current/fixtures/archived-weights.json.gz",
+     "benchmarks/gg-factorized-top-current/fixtures/archived_mu1-helicity-grid.json.gz",
+     "benchmarks/gg-factorized-top-current/fixtures/archived_mu1-weights.json.gz",
+     "benchmarks/gg-factorized-top-current/fixtures/collier-triplets.json.gz",
+     "benchmarks/gg-factorized-top-current/fixtures/external-ward.json.gz",
+     "benchmarks/gg-factorized-top-current/fixtures/production.json.gz",
+     "benchmarks/gg-factorized-top-current/fixtures/refinements.json.gz",
+     "benchmarks/gg-factorized-top-current/summary.json",
+     "benchmarks/gg-light-massless72/fixtures/values.json.gz",
+     "benchmarks/gg-nl1-443-finite-remainder/results.json",
+     "benchmarks/gg-single-heavy-open-current/fixtures/campaign.json.gz",
+     "benchmarks/gg-single-heavy-open-current/fixtures/closed-checks.json.gz",
+     "benchmarks/t1-family-born-values/fixtures/graphs/D0923.json.gz"
+    ],
+    "partners": [
+     "D0923",
+     "D0930",
+     "D0931"
+    ],
+    "hits_at_12_digits": 56,
+    "matches_ge16_digits": 6,
+    "max_agreement_digits": 18.38,
+    "classification": "certified SHARED eps^-2 POLE (universal leading double pole); eps^-1, eps^0 and eps^+1 distinct; not a duplicate"
+   },
+   {
+    "tag": "D5615|raw|mu=mt|-2|re",
+    "graph": "D5615",
+    "chart": "raw|mu=mt",
+    "order": -2,
+    "part": "re",
+    "files": [
+     "benchmarks/gg-factorized-top-current/fixtures/archived-helicity-grid.json.gz",
+     "benchmarks/gg-factorized-top-current/fixtures/archived-weights.json.gz",
+     "benchmarks/gg-factorized-top-current/fixtures/archived_mu1-helicity-grid.json.gz",
+     "benchmarks/gg-factorized-top-current/fixtures/archived_mu1-weights.json.gz",
+     "benchmarks/gg-factorized-top-current/fixtures/collier-triplets.json.gz",
+     "benchmarks/gg-factorized-top-current/fixtures/external-ward.json.gz",
+     "benchmarks/gg-factorized-top-current/fixtures/production.json.gz",
+     "benchmarks/gg-factorized-top-current/fixtures/refinements.json.gz",
+     "benchmarks/gg-factorized-top-current/summary.json",
+     "benchmarks/gg-light-massless72/fixtures/values.json.gz",
+     "benchmarks/gg-nl1-443-finite-remainder/results.json",
+     "benchmarks/gg-single-heavy-open-current/fixtures/campaign.json.gz",
+     "benchmarks/gg-single-heavy-open-current/fixtures/closed-checks.json.gz",
+     "benchmarks/t1-family-born-values/fixtures/graphs/D0923.json.gz"
+    ],
+    "partners": [
+     "D0923",
+     "D0930",
+     "D0931"
+    ],
+    "hits_at_12_digits": 56,
+    "matches_ge16_digits": 6,
+    "max_agreement_digits": 18.38,
+    "classification": "certified SHARED eps^-2 POLE (universal leading double pole); eps^-1, eps^0 and eps^+1 distinct; not a duplicate"
+   },
+   {
+    "tag": "D5622|exp|mu2=1|-2|re",
+    "graph": "D5622",
+    "chart": "exp|mu2=1",
+    "order": -2,
+    "part": "re",
+    "files": [
+     "benchmarks/gg-factorized-top-current/fixtures/archived-helicity-grid.json.gz",
+     "benchmarks/gg-factorized-top-current/fixtures/archived-weights.json.gz",
+     "benchmarks/gg-factorized-top-current/fixtures/archived_mu1-helicity-grid.json.gz",
+     "benchmarks/gg-factorized-top-current/fixtures/archived_mu1-weights.json.gz",
+     "benchmarks/gg-factorized-top-current/fixtures/collier-triplets.json.gz",
+     "benchmarks/gg-factorized-top-current/fixtures/external-ward.json.gz",
+     "benchmarks/gg-factorized-top-current/fixtures/production.json.gz",
+     "benchmarks/gg-factorized-top-current/fixtures/refinements.json.gz",
+     "benchmarks/gg-factorized-top-current/summary.json",
+     "benchmarks/gg-light-massless72/fixtures/values.json.gz",
+     "benchmarks/gg-nl1-443-finite-remainder/results.json",
+     "benchmarks/gg-single-heavy-open-current/fixtures/campaign.json.gz",
+     "benchmarks/gg-single-heavy-open-current/fixtures/closed-checks.json.gz",
+     "benchmarks/t1-family-born-values/fixtures/graphs/D0923.json.gz"
+    ],
+    "partners": [
+     "D0923",
+     "D0930",
+     "D0931"
+    ],
+    "hits_at_12_digits": 56,
+    "matches_ge16_digits": 6,
+    "max_agreement_digits": 18.38,
+    "classification": "certified SHARED eps^-2 POLE (universal leading double pole); eps^-1, eps^0 and eps^+1 distinct; not a duplicate"
+   },
+   {
+    "tag": "D5622|exp|mu=mt|-2|re",
+    "graph": "D5622",
+    "chart": "exp|mu=mt",
+    "order": -2,
+    "part": "re",
+    "files": [
+     "benchmarks/gg-factorized-top-current/fixtures/archived-helicity-grid.json.gz",
+     "benchmarks/gg-factorized-top-current/fixtures/archived-weights.json.gz",
+     "benchmarks/gg-factorized-top-current/fixtures/archived_mu1-helicity-grid.json.gz",
+     "benchmarks/gg-factorized-top-current/fixtures/archived_mu1-weights.json.gz",
+     "benchmarks/gg-factorized-top-current/fixtures/collier-triplets.json.gz",
+     "benchmarks/gg-factorized-top-current/fixtures/external-ward.json.gz",
+     "benchmarks/gg-factorized-top-current/fixtures/production.json.gz",
+     "benchmarks/gg-factorized-top-current/fixtures/refinements.json.gz",
+     "benchmarks/gg-factorized-top-current/summary.json",
+     "benchmarks/gg-light-massless72/fixtures/values.json.gz",
+     "benchmarks/gg-nl1-443-finite-remainder/results.json",
+     "benchmarks/gg-single-heavy-open-current/fixtures/campaign.json.gz",
+     "benchmarks/gg-single-heavy-open-current/fixtures/closed-checks.json.gz",
+     "benchmarks/t1-family-born-values/fixtures/graphs/D0923.json.gz"
+    ],
+    "partners": [
+     "D0923",
+     "D0930",
+     "D0931"
+    ],
+    "hits_at_12_digits": 56,
+    "matches_ge16_digits": 6,
+    "max_agreement_digits": 18.38,
+    "classification": "certified SHARED eps^-2 POLE (universal leading double pole); eps^-1, eps^0 and eps^+1 distinct; not a duplicate"
+   },
+   {
+    "tag": "D5622|raw|mu2=1|-2|re",
+    "graph": "D5622",
+    "chart": "raw|mu2=1",
+    "order": -2,
+    "part": "re",
+    "files": [
+     "benchmarks/gg-factorized-top-current/fixtures/archived-helicity-grid.json.gz",
+     "benchmarks/gg-factorized-top-current/fixtures/archived-weights.json.gz",
+     "benchmarks/gg-factorized-top-current/fixtures/archived_mu1-helicity-grid.json.gz",
+     "benchmarks/gg-factorized-top-current/fixtures/archived_mu1-weights.json.gz",
+     "benchmarks/gg-factorized-top-current/fixtures/collier-triplets.json.gz",
+     "benchmarks/gg-factorized-top-current/fixtures/external-ward.json.gz",
+     "benchmarks/gg-factorized-top-current/fixtures/production.json.gz",
+     "benchmarks/gg-factorized-top-current/fixtures/refinements.json.gz",
+     "benchmarks/gg-factorized-top-current/summary.json",
+     "benchmarks/gg-light-massless72/fixtures/values.json.gz",
+     "benchmarks/gg-nl1-443-finite-remainder/results.json",
+     "benchmarks/gg-single-heavy-open-current/fixtures/campaign.json.gz",
+     "benchmarks/gg-single-heavy-open-current/fixtures/closed-checks.json.gz",
+     "benchmarks/t1-family-born-values/fixtures/graphs/D0923.json.gz"
+    ],
+    "partners": [
+     "D0923",
+     "D0930",
+     "D0931"
+    ],
+    "hits_at_12_digits": 56,
+    "matches_ge16_digits": 6,
+    "max_agreement_digits": 18.38,
+    "classification": "certified SHARED eps^-2 POLE (universal leading double pole); eps^-1, eps^0 and eps^+1 distinct; not a duplicate"
+   },
+   {
+    "tag": "D5622|raw|mu=mt|-2|re",
+    "graph": "D5622",
+    "chart": "raw|mu=mt",
+    "order": -2,
+    "part": "re",
+    "files": [
+     "benchmarks/gg-factorized-top-current/fixtures/archived-helicity-grid.json.gz",
+     "benchmarks/gg-factorized-top-current/fixtures/archived-weights.json.gz",
+     "benchmarks/gg-factorized-top-current/fixtures/archived_mu1-helicity-grid.json.gz",
+     "benchmarks/gg-factorized-top-current/fixtures/archived_mu1-weights.json.gz",
+     "benchmarks/gg-factorized-top-current/fixtures/collier-triplets.json.gz",
+     "benchmarks/gg-factorized-top-current/fixtures/external-ward.json.gz",
+     "benchmarks/gg-factorized-top-current/fixtures/production.json.gz",
+     "benchmarks/gg-factorized-top-current/fixtures/refinements.json.gz",
+     "benchmarks/gg-factorized-top-current/summary.json",
+     "benchmarks/gg-light-massless72/fixtures/values.json.gz",
+     "benchmarks/gg-nl1-443-finite-remainder/results.json",
+     "benchmarks/gg-single-heavy-open-current/fixtures/campaign.json.gz",
+     "benchmarks/gg-single-heavy-open-current/fixtures/closed-checks.json.gz",
+     "benchmarks/t1-family-born-values/fixtures/graphs/D0923.json.gz"
+    ],
+    "partners": [
+     "D0923",
+     "D0930",
+     "D0931"
+    ],
+    "hits_at_12_digits": 56,
+    "matches_ge16_digits": 6,
+    "max_agreement_digits": 18.38,
+    "classification": "certified SHARED eps^-2 POLE (universal leading double pole); eps^-1, eps^0 and eps^+1 distinct; not a duplicate"
+   }
+  ],
+  "repository_guard_allow": {
+   "benchmarks/gg-nl1-443-finite-remainder/results.json": [
+    "D5134|exp|mu2=1|-2|re",
+    "D5134|exp|mu=mt|-2|re",
+    "D5134|raw|mu2=1|-2|re",
+    "D5134|raw|mu=mt|-2|re",
+    "D5159|exp|mu2=1|-2|re",
+    "D5159|exp|mu=mt|-2|re",
+    "D5159|raw|mu2=1|-2|re",
+    "D5159|raw|mu=mt|-2|re",
+    "D5591|exp|mu2=1|-2|re",
+    "D5591|exp|mu=mt|-2|re",
+    "D5591|raw|mu2=1|-2|re",
+    "D5591|raw|mu=mt|-2|re",
+    "D5598|exp|mu2=1|-2|re",
+    "D5598|exp|mu=mt|-2|re",
+    "D5598|raw|mu2=1|-2|re",
+    "D5598|raw|mu=mt|-2|re",
+    "D5615|exp|mu2=1|-2|re",
+    "D5615|exp|mu=mt|-2|re",
+    "D5615|raw|mu2=1|-2|re",
+    "D5615|raw|mu=mt|-2|re",
+    "D5622|exp|mu2=1|-2|re",
+    "D5622|exp|mu=mt|-2|re",
+    "D5622|raw|mu2=1|-2|re",
+    "D5622|raw|mu=mt|-2|re"
+   ]
+  },
+  "certified_allow_list": [
+   {
+    "name": "D2928",
+    "stable_id": "87321099c17aec36032852b01e73af43",
+    "tag": "D-M349fb-gg-D2928",
+    "family": "M349fbd42d0",
+    "chart": "FamId",
+    "bank_sha256": "7211422b9c27db39076201a95e412518d982745af8f4cb7a24abec80e8244feb",
+    "contract_sha256": "1b0a53033516be2d04b8b1fe22b809e475c0a685fa17ea68732110900c752f92"
+   },
+   {
+    "name": "D2938",
+    "stable_id": "e6f55cdcead064a2d0d9f764981f9aa7",
+    "tag": "D-M349fb-gg-D2938",
+    "family": "M349fbd42d0",
+    "chart": "FamId",
+    "bank_sha256": "7211422b9c27db39076201a95e412518d982745af8f4cb7a24abec80e8244feb",
+    "contract_sha256": "63b6d8ebe1e54741ceb4eb80129fd724e0595061a19a876f5dc8a12748a9d562"
+   },
+   {
+    "name": "D2997",
+    "stable_id": "6690daee098289e63b33bef9b0e861c3",
+    "tag": "D-M349fb-gg-D2997",
+    "family": "M349fbd42d0",
+    "chart": "FamHeavy",
+    "bank_sha256": "3e7dc9a0d8a58f26788b99ae78ecc46e61b7129b74126995e4b134552b3931ce",
+    "contract_sha256": "5d539ece5b649f953ed801ffb4fc7b98e936bd5526eb05b975a5e474d3da62cb"
+   },
+   {
+    "name": "D3192",
+    "stable_id": "50796bbfdb9733e828389d3c7a9c3a9d",
+    "tag": "D-M349fb-gg-D3192",
+    "family": "M349fbd42d0",
+    "chart": "FamBeam",
+    "bank_sha256": "f3285475d262898a318535925e8e71073bf2fd3f2ff20b4ba86c2da6bed1c277",
+    "contract_sha256": "82bf7fd8367c1b79c7d2cda882aede853bd8e480a9ce90244e677f8bc52bc44b"
+   },
+   {
+    "name": "D3202",
+    "stable_id": "3784e2e63034923c8df43c88682a9ef9",
+    "tag": "D-M349fb-gg-D3202",
+    "family": "M349fbd42d0",
+    "chart": "FamBeam",
+    "bank_sha256": "f3285475d262898a318535925e8e71073bf2fd3f2ff20b4ba86c2da6bed1c277",
+    "contract_sha256": "65d4f60f7e959670961325100080966c2e04f07a06b4ac3fe49d1f1da94a3bcc"
+   },
+   {
+    "name": "D3261",
+    "stable_id": "30b0519013777868be18d71a911ffddd",
+    "tag": "D-M349fb-gg-D3261",
+    "family": "M349fbd42d0",
+    "chart": "FamBeamHeavy",
+    "bank_sha256": "1510b5189ee4567d2c7a275d5fe0d3fb696e3ebb805c098bb6380fc08659b89b",
+    "contract_sha256": "46a6d2ef9e279fa3491b977ed629dbd99c4f619738f580e2de578f976114d71d"
+   },
+   {
+    "name": "D5061",
+    "stable_id": "8f79f9e68f0640d251ee2c44697049f5",
+    "tag": "D-M91e91-gg-D5061",
+    "family": "M91e9140ee4",
+    "chart": "FamBeam",
+    "bank_sha256": "ed0432b90ca59ccbe1c8728d583c1b874394dc3643fa706a645d9c1249ef77c0",
+    "contract_sha256": "f4518c2186932c9bb7e6045f023b929d199e5aed826703395fa4cec4a7f3825d"
+   },
+   {
+    "name": "D5086",
+    "stable_id": "ab34321bf0a87d367ccd1ef1b649e901",
+    "tag": "D-M91e91-gg-D5086",
+    "family": "M91e9140ee4",
+    "chart": "FamId",
+    "bank_sha256": "e14c743a4c9099e3d06594d604783307409e255af8abf9e73f840a59b38652a2",
+    "contract_sha256": "a4a24f0e9276f362010092cd3e02c46521e5279c60997944de00878b9fc14754"
+   },
+   {
+    "name": "D5134",
+    "stable_id": "f2510c9d0230b926bfbd3739711fe359",
+    "tag": "D-M91e91-gg-D5134",
+    "family": "M91e9140ee4",
+    "chart": "FamId",
+    "bank_sha256": "e14c743a4c9099e3d06594d604783307409e255af8abf9e73f840a59b38652a2",
+    "contract_sha256": "8a4ecd75bb9d414c88ddf8f0a5d39d4e11ebddeab7e5da2111430efdb3be23e8"
+   },
+   {
+    "name": "D5159",
+    "stable_id": "5ef4b9fcd95e7fd27cb9fcd484a5ed29",
+    "tag": "D-M91e91-gg-D5159",
+    "family": "M91e9140ee4",
+    "chart": "FamBeam",
+    "bank_sha256": "ed0432b90ca59ccbe1c8728d583c1b874394dc3643fa706a645d9c1249ef77c0",
+    "contract_sha256": "4ab4cb420b4ddecbe44f92aa20d73bf1a42be332a7862cad77df22afa7bc8dd0"
+   },
+   {
+    "name": "D5591",
+    "stable_id": "076464f030a6e87430a4a33e07bfe09f",
+    "tag": "D-M91e91-gg-D5591",
+    "family": "M91e9140ee4",
+    "chart": "FamBeam",
+    "bank_sha256": "ed0432b90ca59ccbe1c8728d583c1b874394dc3643fa706a645d9c1249ef77c0",
+    "contract_sha256": "2949d1a8c29e5182cb8b2b85d874796a257f3256e6fe305657a88a1871358fb3"
+   },
+   {
+    "name": "D5598",
+    "stable_id": "004fe84c33afdb3c18f91d0fdd745a37",
+    "tag": "D-M91e91-gg-D5598",
+    "family": "M91e9140ee4",
+    "chart": "FamId",
+    "bank_sha256": "e14c743a4c9099e3d06594d604783307409e255af8abf9e73f840a59b38652a2",
+    "contract_sha256": "1db2d05e409a74f1dea85df67c0fb1527f681522591f81c8da7d482880c3cd04"
+   },
+   {
+    "name": "D5615",
+    "stable_id": "68435703c1b7c918a44e66f3b08517f3",
+    "tag": "D-M91e91-gg-D5615",
+    "family": "M91e9140ee4",
+    "chart": "FamId",
+    "bank_sha256": "e14c743a4c9099e3d06594d604783307409e255af8abf9e73f840a59b38652a2",
+    "contract_sha256": "fa1aade941363f8bef85e9cbd5a192135540b40e1366b243cce2468d538ffa43"
+   },
+   {
+    "name": "D5622",
+    "stable_id": "44d73db5be3eaa68b855a8fcae1cc82f",
+    "tag": "D-M91e91-gg-D5622",
+    "family": "M91e9140ee4",
+    "chart": "FamBeam",
+    "bank_sha256": "ed0432b90ca59ccbe1c8728d583c1b874394dc3643fa706a645d9c1249ef77c0",
+    "contract_sha256": "8867e4b828fdbcbfd762f54e14029de52bcdf62ce8cee433d3d60f77d4710ac0"
+   }
+  ],
+  "certified_allow_list_note": "the certification's allow-list of the 14 graphs, verbatim (name, stable_id, producer tag, family, chart, bank_sha256, contract_sha256); each entry equals the pinned producer record"
+ },
+ "explained_coincidences_below_16_digits": [],
+ "shared_value_pairs": [
+  {
+   "kind": "crossing",
+   "graphs": [
+    "D2938",
+    "D3261"
+   ],
+   "min_separation_over_u": "10",
+   "min_separation_observed_over_u": "73.3",
+   "statement": "within-set crossing pair D2938 / D3261: identical eps^-2 Re (shared double pole), distinct eps^-1 Re and eps^0 Re (at least 73.3 x combined u_abs over the 4 charts); distinct stable IDs and propagator sets; never sum or deduplicate as one graph"
+  },
+  {
+   "kind": "crossing",
+   "graphs": [
+    "D2997",
+    "D3202"
+   ],
+   "min_separation_over_u": "10",
+   "min_separation_observed_over_u": "1204.9",
+   "statement": "within-set crossing pair D2997 / D3202: identical eps^-2 Re (shared double pole), distinct eps^-1 Re and eps^0 Re (at least 1204.9 x combined u_abs over the 4 charts); distinct stable IDs and propagator sets; never sum or deduplicate as one graph"
+  },
+  {
+   "kind": "crossing",
+   "graphs": [
+    "D5061",
+    "D5086"
+   ],
+   "min_separation_over_u": "10",
+   "min_separation_observed_over_u": "17.4",
+   "statement": "within-set crossing pair D5061 / D5086: identical eps^-2 Re (shared double pole), distinct eps^-1 Re and eps^0 Re (at least 17.4 x combined u_abs over the 4 charts); distinct stable IDs and propagator sets; never sum or deduplicate as one graph"
+  },
+  {
+   "kind": "crossing",
+   "graphs": [
+    "D5134",
+    "D5159"
+   ],
+   "min_separation_over_u": "10",
+   "min_separation_observed_over_u": "59.2",
+   "statement": "within-set crossing pair D5134 / D5159: identical eps^-2 Re (shared double pole), distinct eps^-1 Re and eps^0 Re (at least 59.2 x combined u_abs over the 4 charts); distinct stable IDs and propagator sets; never sum or deduplicate as one graph"
+  },
+  {
+   "kind": "crossing",
+   "graphs": [
+    "D5591",
+    "D5598"
+   ],
+   "min_separation_over_u": "10",
+   "min_separation_observed_over_u": "18.9",
+   "statement": "within-set crossing pair D5591 / D5598: identical eps^-2 Re (shared double pole), distinct eps^-1 Re and eps^0 Re (at least 18.9 x combined u_abs over the 4 charts); distinct stable IDs and propagator sets; never sum or deduplicate as one graph"
+  },
+  {
+   "kind": "crossing",
+   "graphs": [
+    "D5615",
+    "D5622"
+   ],
+   "min_separation_over_u": "10",
+   "min_separation_observed_over_u": "63.3",
+   "statement": "within-set crossing pair D5615 / D5622: identical eps^-2 Re (shared double pole), distinct eps^-1 Re and eps^0 Re (at least 63.3 x combined u_abs over the 4 charts); distinct stable IDs and propagator sets; never sum or deduplicate as one graph"
+  }
+ ]
+}

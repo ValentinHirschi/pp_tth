@@ -1,0 +1,803 @@
+{
+ "schema": "frontD-wave2-partB-14graphs/verification-summary/v1",
+ "package": "benchmarks/frontD-wave2-partB-14graphs",
+ "failed_or_unmet_first": [
+  "u_abs adjusted at release by outward ceiling rounding: the producer printed u_abs round-to-nearest at 6 significant digits, below the exact propagated u_abs on 189 / 560 chart x order entries (max 3.98e-06 relative; certification: 189/560, max 3.98e-06). The exact u_abs is recomputed from the pinned exact Laurent rationals and master banks with the certifications' formulas (licensed Symbolica 1400-bit) and published with ROUND_CEILING to 6 digits: u_abs >= exact on 560 / 560 entries; central values bit-identical; verify.py checks it entry by entry.",
+  "Standing labels on every graph: single numerator exporter (no second numerator export, no clean-room numerator check); single-route RustFlow master uncertainty (A/B fits of one engine, empirical, verified_digits 10); archived500 only; same-checkpoint fresh-prime check (stored RustRed points at primes 900/901, no independent IBP reduction); bare per-graph gauge-dependent Born interference; master banks not shipped; transitive rug symbols in the hkc/RustFlow binaries (no direct rug calls).",
+  "SHARED eps^-2 POLE on all 14 graphs: the eps^-2 Re equals existing graph records (named per graph) to up to 22.19 significant digits (276 tokens at >= 16 digits), all inside the certification's partner files; eps^-1, eps^0 and eps^+1 completely distinct. Not duplicates; allow-listed record by record in identity.json (56 records).",
+  "6 within-set crossing pairs (D2938/D3261, D2997/D3202, D5061/D5086, D5134/D5159, D5591/D5598, D5615/D5622) share eps^-2 Re; never sum or deduplicate as one graph. The weakest separation is D5061/D5086 at eps^-1 Re (17 x combined u by the certification; at least 17.4 x combined published u_abs here).",
+  "u_abs formula documentation (certification finding): the declared digits term uses the decimal-string length of the bank values; under the verified_digits reading u_abs would be up to 4.3% larger, a term the bank comparison allowances already cover 10x; the release ceiling follows the code-faithful reading (as the certification did) and does not add the verified_digits reading.",
+  "Dashboard not updated by this commit (by design): 14 pending moves for the dashboard steward; public two-loop 2,586 / 4,482 = 57.7% after they are applied."
+ ],
+ "verifier": "verify.py (Python 3 standard library only, offline, writes nothing unless --write-summary)",
+ "producer_model": "GPT 6.3 Astra",
+ "reviewer_models": [
+  "Claude Opus 5.5"
+ ],
+ "verdict": "14/14 release-with-label",
+ "repository_guard": "value-bearing benchmark result tables only (results.json, release-table.json, gzip forms); metadata citations are information only; built-in self-test",
+ "checks": [
+  {
+   "name": "manifest_and_pins",
+   "result": "pass"
+  },
+  {
+   "name": "schema",
+   "result": "pass"
+  },
+  {
+   "name": "identity_and_counts",
+   "result": "pass"
+  },
+  {
+   "name": "labels_and_disclosures",
+   "result": "pass"
+  },
+  {
+   "name": "findings",
+   "result": "pass"
+  },
+  {
+   "name": "value_digests",
+   "result": "pass"
+  },
+  {
+   "name": "value_format",
+   "result": "pass"
+  },
+  {
+   "name": "uncertainty_flags",
+   "result": "pass"
+  },
+  {
+   "name": "zero_floors_and_high_poles",
+   "result": "pass"
+  },
+  {
+   "name": "constants",
+   "result": "pass"
+  },
+  {
+   "name": "chart_transport",
+   "result": "pass"
+  },
+  {
+   "name": "u_abs_rounding",
+   "result": "pass"
+  },
+  {
+   "name": "overlap_registry",
+   "result": "pass"
+  },
+  {
+   "name": "repository_guard",
+   "result": "pass"
+  },
+  {
+   "name": "hygiene",
+   "result": "pass"
+  },
+  {
+   "name": "summary_consistency",
+   "result": "pass"
+  }
+ ],
+ "negative_controls_detected": [
+  69,
+  69
+ ],
+ "negative_controls": [
+  {
+   "mode": "manifest_tamper",
+   "mutation": "README.md changed without re-pinning",
+   "predicted": "manifest_and_pins:MANIFEST digest mismatch: README.md",
+   "detected": true,
+   "caught_by": [
+    "manifest_and_pins",
+    "summary_consistency"
+   ]
+  },
+  {
+   "mode": "manifest_file_pin_tamper",
+   "mutation": "manifest files_sha256 of results.json zeroed, MANIFEST re-pinned",
+   "predicted": "manifest_and_pins:manifest files_sha256 mismatch: results.json",
+   "detected": true,
+   "caught_by": [
+    "manifest_and_pins",
+    "summary_consistency"
+   ]
+  },
+  {
+   "mode": "input_pin_tamper",
+   "mutation": "one producer input pin changed in manifest.json, re-pinned",
+   "predicted": "manifest_and_pins:manifest input pin mismatch",
+   "detected": true,
+   "caught_by": [
+    "manifest_and_pins",
+    "summary_consistency"
+   ]
+  },
+  {
+   "mode": "base_revision_tamper",
+   "mutation": "identity base revision changed, re-pinned",
+   "predicted": "identity_and_counts:identity base revision mismatch",
+   "detected": true,
+   "caught_by": [
+    "identity_and_counts",
+    "summary_consistency"
+   ]
+  },
+  {
+   "mode": "value_digit_flip",
+   "mutation": "last digit of a nonzero science Re changed, re-pinned",
+   "predicted": "value_digests:value digest mismatch",
+   "detected": true,
+   "caught_by": [
+    "value_digests",
+    "summary_consistency"
+   ]
+  },
+  {
+   "mode": "value_digit_flip_mid",
+   "mutation": "16th significant digit of a nonzero science Im changed, re-pinned",
+   "predicted": "value_digests:value digest mismatch",
+   "detected": true,
+   "caught_by": [
+    "value_digests",
+    "chart_transport",
+    "summary_consistency"
+   ]
+  },
+  {
+   "mode": "value_sign_flip",
+   "mutation": "sign of a nonzero science Re flipped, re-pinned",
+   "predicted": "value_digests:value digest mismatch",
+   "detected": true,
+   "caught_by": [
+    "value_digests",
+    "chart_transport",
+    "summary_consistency"
+   ]
+  },
+  {
+   "mode": "schema_string_tamper",
+   "mutation": "results schema string changed, re-pinned",
+   "predicted": "schema:schema string mismatch: results",
+   "detected": true,
+   "caught_by": [
+    "schema",
+    "summary_consistency"
+   ]
+  },
+  {
+   "mode": "schema_key_drop",
+   "mutation": "results.json loses its standing_labels key, re-pinned",
+   "predicted": "schema:key set or key order mismatch: results",
+   "detected": true,
+   "caught_by": [
+    "schema",
+    "labels_and_disclosures",
+    "summary_consistency"
+   ]
+  },
+  {
+   "mode": "entry_key_drop",
+   "mutation": "one value entry loses u_rel, re-pinned",
+   "predicted": "schema:entry keys mismatch",
+   "detected": true,
+   "caught_by": [
+    "schema",
+    "value_digests",
+    "uncertainty_flags",
+    "summary_consistency"
+   ]
+  },
+  {
+   "mode": "graph_order_swap",
+   "mutation": "graph records reordered, re-pinned",
+   "predicted": "identity_and_counts:graph order mismatch",
+   "detected": true,
+   "caught_by": [
+    "identity_and_counts",
+    "summary_consistency"
+   ]
+  },
+  {
+   "mode": "stable_id_tamper",
+   "mutation": "stable id of the first graph changed, re-pinned",
+   "predicted": "identity_and_counts:graph key mismatch",
+   "detected": true,
+   "caught_by": [
+    "identity_and_counts",
+    "value_digests",
+    "summary_consistency"
+   ]
+  },
+  {
+   "mode": "cell_tamper",
+   "mutation": "cell of the last graph changed, re-pinned",
+   "predicted": "identity_and_counts:graph key mismatch",
+   "detected": true,
+   "caught_by": [
+    "identity_and_counts",
+    "value_digests",
+    "summary_consistency"
+   ]
+  },
+  {
+   "mode": "lines_tamper",
+   "mutation": "loop-line count of the first graph changed, re-pinned",
+   "predicted": "identity_and_counts:graph field mismatch: D2928 lines",
+   "detected": true,
+   "caught_by": [
+    "identity_and_counts",
+    "summary_consistency"
+   ]
+  },
+  {
+   "mode": "chart_tamper",
+   "mutation": "integral chart of the last graph changed, re-pinned",
+   "predicted": "identity_and_counts:graph field mismatch: D5622 integral_chart",
+   "detected": true,
+   "caught_by": [
+    "identity_and_counts",
+    "summary_consistency"
+   ]
+  },
+  {
+   "mode": "family_tamper",
+   "mutation": "integral family of the first graph changed, re-pinned",
+   "predicted": "identity_and_counts:graph field mismatch: D2928 integral_family",
+   "detected": true,
+   "caught_by": [
+    "identity_and_counts",
+    "summary_consistency"
+   ]
+  },
+  {
+   "mode": "disposition_tamper",
+   "mutation": "first graph marked release, re-pinned",
+   "predicted": "identity_and_counts:disposition mismatch: D2928",
+   "detected": true,
+   "caught_by": [
+    "identity_and_counts",
+    "summary_consistency"
+   ]
+  },
+  {
+   "mode": "count_after_tamper",
+   "mutation": "dashboard after-count off by one, re-pinned",
+   "predicted": "identity_and_counts:dashboard counts mismatch",
+   "detected": true,
+   "caught_by": [
+    "identity_and_counts",
+    "summary_consistency"
+   ]
+  },
+  {
+   "mode": "snapshot_tamper",
+   "mutation": "dashboard snapshot of one cell off by one, re-pinned",
+   "predicted": "identity_and_counts:dashboard snapshot sum mismatch",
+   "detected": true,
+   "caught_by": [
+    "identity_and_counts",
+    "summary_consistency"
+   ]
+  },
+  {
+   "mode": "family_census_tamper",
+   "mutation": "one family public_after off by one in results, re-pinned",
+   "predicted": "identity_and_counts:family census mismatch",
+   "detected": true,
+   "caught_by": [
+    "identity_and_counts",
+    "summary_consistency"
+   ]
+  },
+  {
+   "mode": "dashboard_move_tamper",
+   "mutation": "catalogue dashboard move target changed, re-pinned",
+   "predicted": "identity_and_counts:dashboard move list mismatch",
+   "detected": true,
+   "caught_by": [
+    "identity_and_counts",
+    "summary_consistency"
+   ]
+  },
+  {
+   "mode": "unmet_drop_results",
+   "mutation": "first failed_or_unmet_first item dropped from results, re-pinned",
+   "predicted": "labels_and_disclosures:failed_or_unmet_first mismatch: results",
+   "detected": true,
+   "caught_by": [
+    "labels_and_disclosures",
+    "summary_consistency"
+   ]
+  },
+  {
+   "mode": "unmet_drop_catalogue",
+   "mutation": "last failed_or_unmet_first item dropped from the catalogue, re-pinned",
+   "predicted": "labels_and_disclosures:failed_or_unmet_first mismatch: catalogue",
+   "detected": true,
+   "caught_by": [
+    "labels_and_disclosures",
+    "summary_consistency"
+   ]
+  },
+  {
+   "mode": "readme_unmet_missing",
+   "mutation": "one failed_or_unmet_first item removed from README, re-pinned",
+   "predicted": "labels_and_disclosures:README misses failed_or_unmet_first item",
+   "detected": true,
+   "caught_by": [
+    "labels_and_disclosures",
+    "summary_consistency"
+   ]
+  },
+  {
+   "mode": "readme_order",
+   "mutation": "failed_or_unmet_first section moved after the credits, re-pinned",
+   "predicted": "labels_and_disclosures:README failed_or_unmet_first is not first",
+   "detected": true,
+   "caught_by": [
+    "labels_and_disclosures",
+    "summary_consistency"
+   ]
+  },
+  {
+   "mode": "standing_label_drop",
+   "mutation": "one standing label dropped from a graph record, re-pinned",
+   "predicted": "labels_and_disclosures:graph standing labels mismatch",
+   "detected": true,
+   "caught_by": [
+    "labels_and_disclosures",
+    "summary_consistency"
+   ]
+  },
+  {
+   "mode": "standing_label_edit",
+   "mutation": "standing label text edited in results and catalogue, re-pinned",
+   "predicted": "labels_and_disclosures:standing labels mismatch",
+   "detected": true,
+   "caught_by": [
+    "labels_and_disclosures",
+    "summary_consistency"
+   ]
+  },
+  {
+   "mode": "additional_label_drop",
+   "mutation": "one additional label dropped from the last graph, re-pinned",
+   "predicted": "labels_and_disclosures:graph additional labels mismatch: D5622",
+   "detected": true,
+   "caught_by": [
+    "labels_and_disclosures",
+    "summary_consistency"
+   ]
+  },
+  {
+   "mode": "cert_label_drop",
+   "mutation": "one certification label dropped from the first graph, re-pinned",
+   "predicted": "labels_and_disclosures:certification labels mismatch: D2928",
+   "detected": true,
+   "caught_by": [
+    "labels_and_disclosures",
+    "summary_consistency"
+   ]
+  },
+  {
+   "mode": "numerator_record_tamper",
+   "mutation": "clean-room numerator status of the first graph changed, re-pinned",
+   "predicted": "labels_and_disclosures:clean-room numerator record mismatch: D2928",
+   "detected": true,
+   "caught_by": [
+    "labels_and_disclosures",
+    "summary_consistency"
+   ]
+  },
+  {
+   "mode": "cert_failed_edit",
+   "mutation": "a certification failed_or_unmet_first item edited, re-pinned",
+   "predicted": "labels_and_disclosures:certification failed_or_unmet_first mismatch",
+   "detected": true,
+   "caught_by": [
+    "labels_and_disclosures",
+    "summary_consistency"
+   ]
+  },
+  {
+   "mode": "producer_disclosure_drop",
+   "mutation": "one producer disclosure dropped, re-pinned",
+   "predicted": "labels_and_disclosures:producer disclosures mismatch",
+   "detected": true,
+   "caught_by": [
+    "labels_and_disclosures",
+    "summary_consistency"
+   ]
+  },
+  {
+   "mode": "credits_tamper",
+   "mutation": "producer credit changed, re-pinned",
+   "predicted": "labels_and_disclosures:credits mismatch",
+   "detected": true,
+   "caught_by": [
+    "labels_and_disclosures",
+    "summary_consistency"
+   ]
+  },
+  {
+   "mode": "verdict_tamper",
+   "mutation": "verdict changed in results, re-pinned",
+   "predicted": "labels_and_disclosures:verdict mismatch",
+   "detected": true,
+   "caught_by": [
+    "labels_and_disclosures",
+    "summary_consistency"
+   ]
+  },
+  {
+   "mode": "bank_shipped",
+   "mutation": "master bank marked shipped, re-pinned",
+   "predicted": "labels_and_disclosures:master bank record mismatch",
+   "detected": true,
+   "caught_by": [
+    "labels_and_disclosures",
+    "summary_consistency"
+   ]
+  },
+  {
+   "mode": "overlap_unexplained_tamper",
+   "mutation": "zero-overlap record reports one unexplained match, re-pinned",
+   "predicted": "findings:zero-overlap record mismatch",
+   "detected": true,
+   "caught_by": [
+    "findings",
+    "summary_consistency"
+   ]
+  },
+  {
+   "mode": "findings_tamper",
+   "mutation": "findings withheld count changed, re-pinned",
+   "predicted": "findings:findings inventory mismatch",
+   "detected": true,
+   "caught_by": [
+    "findings",
+    "summary_consistency"
+   ]
+  },
+  {
+   "mode": "overlap_record_tamper",
+   "mutation": "zero-overlap record reports one signed match, re-pinned",
+   "predicted": "findings:zero-overlap record mismatch",
+   "detected": true,
+   "caught_by": [
+    "findings",
+    "summary_consistency"
+   ]
+  },
+  {
+   "mode": "value_digest_pin_tamper",
+   "mutation": "manifest graph value digest of the first graph zeroed, re-pinned",
+   "predicted": "manifest_and_pins:manifest graph value digests mismatch",
+   "detected": true,
+   "caught_by": [
+    "manifest_and_pins",
+    "summary_consistency"
+   ]
+  },
+  {
+   "mode": "order_missing",
+   "mutation": "science order eps^-2 dropped from one chart, value digests re-signed",
+   "predicted": "value_format:science orders mismatch",
+   "detected": true,
+   "caught_by": [
+    "value_format",
+    "uncertainty_flags",
+    "summary_consistency"
+   ]
+  },
+  {
+   "mode": "non_numeric_value",
+   "mutation": "a value replaced by text, value digests re-signed",
+   "predicted": "value_format:non-numeric re",
+   "detected": true,
+   "caught_by": [
+    "value_format",
+    "uncertainty_flags",
+    "chart_transport",
+    "repository_guard",
+    "summary_consistency"
+   ]
+  },
+  {
+   "mode": "value_truncated",
+   "mutation": "a nonzero value truncated to 12 digits, value digests re-signed",
+   "predicted": "value_format:value digits below",
+   "detected": true,
+   "caught_by": [
+    "value_format",
+    "chart_transport",
+    "summary_consistency"
+   ]
+  },
+  {
+   "mode": "zero_flag_flip",
+   "mutation": "numerical_zero flag of a nonzero entry flipped, value digests re-signed",
+   "predicted": "uncertainty_flags:numerical_zero flag mismatch",
+   "detected": true,
+   "caught_by": [
+    "uncertainty_flags",
+    "summary_consistency"
+   ]
+  },
+  {
+   "mode": "u_rel_tamper",
+   "mutation": "u_rel of a nonzero entry multiplied by 3, value digests re-signed",
+   "predicted": "uncertainty_flags:u_rel mismatch",
+   "detected": true,
+   "caught_by": [
+    "uncertainty_flags",
+    "summary_consistency"
+   ]
+  },
+  {
+   "mode": "transport_break",
+   "mutation": "raw|mu2=1 eps^0 Re of the last graph shifted in its 30th digit, value digests re-signed",
+   "predicted": "chart_transport:chart transport violation: D5622 raw|mu2=1 0 re",
+   "detected": true,
+   "caught_by": [
+    "chart_transport",
+    "summary_consistency"
+   ]
+  },
+  {
+   "mode": "m_t_tamper",
+   "mutation": "m_t exact string changed, re-pinned",
+   "predicted": "constants:m_t exact string mismatch",
+   "detected": true,
+   "caught_by": [
+    "constants",
+    "summary_consistency"
+   ]
+  },
+  {
+   "mode": "conventions_tamper",
+   "mutation": "exp|mu2=1 convention changed, re-pinned",
+   "predicted": "constants:chart conventions mismatch",
+   "detected": true,
+   "caught_by": [
+    "constants",
+    "summary_consistency"
+   ]
+  },
+  {
+   "mode": "exception_injected",
+   "mutation": "one overlap exception record injected into identity.json, re-pinned",
+   "predicted": "overlap_registry:overlap exception records mismatch",
+   "detected": true,
+   "caught_by": [
+    "overlap_registry",
+    "summary_consistency"
+   ]
+  },
+  {
+   "mode": "registry_results_pin",
+   "mutation": "overlap registry results pin zeroed, re-pinned",
+   "predicted": "overlap_registry:overlap registry results pin mismatch",
+   "detected": true,
+   "caught_by": [
+    "overlap_registry",
+    "summary_consistency"
+   ]
+  },
+  {
+   "mode": "guard_value_bearing_key",
+   "mutation": "virtual later table carries values under a key of this package",
+   "predicted": "repository_guard:value-bearing record under a key of this package",
+   "detected": true,
+   "caught_by": [
+    "repository_guard"
+   ]
+  },
+  {
+   "mode": "guard_uncited_copy",
+   "mutation": "virtual later table prints a value of this package to 17+ digits without citation",
+   "predicted": "repository_guard:value of this package printed to more than 16 digits in an uncited table",
+   "detected": true,
+   "caught_by": [
+    "repository_guard"
+   ]
+  },
+  {
+   "mode": "hygiene_at",
+   "mutation": "an at-sign added to README, re-pinned",
+   "predicted": "hygiene:forbidden text in README.md",
+   "detected": true,
+   "caught_by": [
+    "hygiene",
+    "summary_consistency"
+   ]
+  },
+  {
+   "mode": "hygiene_path",
+   "mutation": "a private absolute path added to results, re-pinned",
+   "predicted": "hygiene:forbidden text in results.json",
+   "detected": true,
+   "caught_by": [
+    "labels_and_disclosures",
+    "hygiene",
+    "summary_consistency"
+   ]
+  },
+  {
+   "mode": "hygiene_trailer",
+   "mutation": "a co-author trailer added to the catalogue, re-pinned",
+   "predicted": "hygiene:forbidden text in catalogue_entries.json",
+   "detected": true,
+   "caught_by": [
+    "hygiene",
+    "summary_consistency"
+   ]
+  },
+  {
+   "mode": "hygiene_alias",
+   "mutation": "a workspace alias added to README, re-pinned",
+   "predicted": "hygiene:workspace alias or worker tag in README.md",
+   "detected": true,
+   "caught_by": [
+    "hygiene",
+    "summary_consistency"
+   ]
+  },
+  {
+   "mode": "hygiene_tag",
+   "mutation": "a worker tag added to identity, re-pinned",
+   "predicted": "hygiene:workspace alias or worker tag in identity.json",
+   "detected": true,
+   "caught_by": [
+    "hygiene",
+    "summary_consistency"
+   ]
+  },
+  {
+   "mode": "hygiene_word",
+   "mutation": "a forbidden word added to README, re-pinned",
+   "predicted": "hygiene:forbidden text in README.md",
+   "detected": true,
+   "caught_by": [
+    "hygiene",
+    "summary_consistency"
+   ]
+  },
+  {
+   "mode": "summary_check_tamper",
+   "mutation": "summary check list truncated, re-pinned",
+   "predicted": "summary_consistency:summary check list mismatch",
+   "detected": true,
+   "caught_by": [
+    "summary_consistency"
+   ]
+  },
+  {
+   "mode": "summary_digest_tamper",
+   "mutation": "summary results digest zeroed, re-pinned",
+   "predicted": "summary_consistency:summary file digest mismatch: results.json",
+   "detected": true,
+   "caught_by": [
+    "summary_consistency"
+   ]
+  },
+  {
+   "mode": "eps1_dropped",
+   "mutation": "eps^+1 removed from D2928, value digests re-signed",
+   "predicted": "value_format:eps^+1 missing: D2928",
+   "detected": true,
+   "caught_by": [
+    "value_format",
+    "u_abs_rounding",
+    "summary_consistency"
+   ]
+  },
+  {
+   "mode": "vanishing_nonzero",
+   "mutation": "eps^-6 Re of the first graph raised above u_abs, value digests re-signed",
+   "predicted": "zero_floors_and_high_poles:high pole",
+   "detected": true,
+   "caught_by": [
+    "value_format",
+    "uncertainty_flags",
+    "zero_floors_and_high_poles",
+    "chart_transport",
+    "summary_consistency"
+   ]
+  },
+  {
+   "mode": "u_abs_round_to_nearest",
+   "mutation": "published u_abs replaced by the producer's round-to-nearest value everywhere, value digests re-signed",
+   "predicted": "u_abs_rounding:published u_abs is not the outward ceiling",
+   "detected": true,
+   "caught_by": [
+    "u_abs_rounding",
+    "summary_consistency"
+   ]
+  },
+  {
+   "mode": "u_abs_over_ceiling",
+   "mutation": "one published u_abs raised by one unit in its last significant digit, value digests re-signed",
+   "predicted": "u_abs_rounding:published u_abs is not the outward ceiling",
+   "detected": true,
+   "caught_by": [
+    "u_abs_rounding",
+    "summary_consistency"
+   ]
+  },
+  {
+   "mode": "u_abs_below_exact",
+   "mutation": "one published u_abs lowered one unit below its exact value (round-down), value digests re-signed",
+   "predicted": "u_abs_rounding:published u_abs",
+   "detected": true,
+   "caught_by": [
+    "u_abs_rounding",
+    "summary_consistency"
+   ]
+  },
+  {
+   "mode": "u_abs_exact_tamper",
+   "mutation": "one exact u_abs lowered by 1%, value digests re-signed",
+   "predicted": "u_abs_rounding:",
+   "detected": true,
+   "caught_by": [
+    "u_abs_rounding",
+    "summary_consistency"
+   ]
+  },
+  {
+   "mode": "producer_rounding_tamper",
+   "mutation": "one producer u_abs replaced by its ceiling, value digests re-signed",
+   "predicted": "u_abs_rounding:producer u_abs is not the round-to-nearest",
+   "detected": true,
+   "caught_by": [
+    "u_abs_rounding",
+    "summary_consistency"
+   ]
+  },
+  {
+   "mode": "crossing_pair_merge",
+   "mutation": "eps^-1 Re of crossing partner D3261 set equal to D2938's, value digests re-signed",
+   "predicted": "overlap_registry:crossing pair not separated",
+   "detected": true,
+   "caught_by": [
+    "uncertainty_flags",
+    "chart_transport",
+    "overlap_registry",
+    "summary_consistency"
+   ]
+  },
+  {
+   "mode": "pair_registry_drop",
+   "mutation": "one shared-value pair dropped from identity, re-pinned",
+   "predicted": "overlap_registry:shared-value pair registry mismatch",
+   "detected": true,
+   "caught_by": [
+    "overlap_registry",
+    "summary_consistency"
+   ]
+  },
+  {
+   "mode": "guard_allow_outside_file",
+   "mutation": "virtual later table prints an allow-listed shared pole value without citation",
+   "predicted": "repository_guard:value of this package printed to more than 16 digits in an uncited table",
+   "detected": true,
+   "caught_by": [
+    "repository_guard"
+   ]
+  }
+ ],
+ "files_sha256": {
+  "README.md": "c07c8070527779143205e13f1533e8bedc5d75e904fac49d93550fc60d3856a2",
+  "results.json": "13f029f619be65c0654c1ec536282bf8f814d29844aad93172abf4e9bded0d80",
+  "identity.json": "a8ced43525c73aea84359f17d0a99a798f60043dacce029c30c6922bf8b55338",
+  "catalogue_entries.json": "76da8210372770cb5090ff74c89ce0e6e981ed0915fa0f7f75809f28fcb07982",
+  "verify.py": "3566013e8cdc34b5cd03a3011ca026a1177ab36d5a3c653dd6056c69c71e2871",
+  "manifest.json": "332d68ab42a3953c3f0250ca0ddf70882ce22568c6699c3039811abd9ff15712"
+ }
+}
