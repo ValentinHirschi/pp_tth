@@ -1,0 +1,41 @@
+{
+ "schema": "frontF-wave2-m1f895-6graphs/manifest/v1",
+ "producer_model": "Gemini 4 Neon",
+ "reviewer_models": [
+  "Claude Opus 5.5"
+ ],
+ "release_steward_model": "Claude Opus 5.5",
+ "base_revision": "ee6c2c8126167b577187bf749d57527c120cdb34",
+ "inputs_sha256": {
+  "producer_results": "9a05bbe5667733aa0e2f9dc136271a5ced107e4909e3a40a7fdd825595b0329f",
+  "producer_milestone": "d27dc479c7b39baded4261c804c70e840575394e9032868a8d313033e973baa7",
+  "certification_release_manifest": "9efe8ebb1d494a4d4ca4299d62d10f758ec13b6ad3b856c3abc085d3efefeec1",
+  "certification": "fefb2c275f5d669a863504af6d016a642a59198ad5addaba5d7674ae8ebf833f",
+  "producer_hkc_contract_D3385": "08249c958734dde08601479174a6485da707ef935344969f7abafc32d9c0311b",
+  "producer_hkc_contract_D3390": "c967257622077b2dab367c4f3db4213bce7e8302632f216adbe9c3f6f5cd4ba2",
+  "producer_hkc_contract_D3455": "67bb70c5a06780e68c1ee82b6169858cf601f7a81c1f6c3577e8dbb97c5645fa",
+  "producer_hkc_contract_D3480": "dc3603b49aadb315ad509432f03de51a40d3f9b1ee3ff559aff709f9ffa1ea1d",
+  "producer_hkc_contract_D3434": "39e80a07e4f377f1f2c1a5a824c58dfd55f7fc27a6829243bef0214f3209f530",
+  "producer_hkc_contract_D3483": "f9d8ed26806b10ef68dd9ef79fe5ca2b847c577660104ed29d72f9263766526c"
+ },
+ "inputs_content_sha256": {
+  "certification": "492a4f91265b8d8cb262c95829008b16d57f075cace17d43f18c7d9cdbeb3aeb",
+  "certification_release_manifest": "cb708344b32699d4e96719e728a4f8939623bd4001d6fc9cc9344075d9a0c744"
+ },
+ "inputs_note": "none of the pinned inputs is shipped; eps^-4..+1 central values are verbatim from the producer results, eps^-8..-5 from the producer's hkc contraction (pinned by the producer results), every u_abs from the certified outward values; master banks are pinned per graph by their SHA-256",
+ "graph_values_sha256": {
+  "1328ec923c577634a18bc3912584cbe9|gg-two_loop_born-0": "c1583ecc6b42e4dd644640a8317367d821c69b07dd582c9e46b532f642aa8585",
+  "94c7c0345ef0ffe419aebf0f49476d79|gg-two_loop_born-0": "027a30937970423dcd3c0f15ba1845521484cc590ec046ea78fa27208bc675c3",
+  "a46def6014353c721f700592f51388eb|gg-two_loop_born-0": "ff820264bc5f31e1e879793e4a33d0610c7b75d90efb7f0108c7f92585785976",
+  "4c8cb93cd7a3b33e5b52695fc63c68f7|gg-two_loop_born-0": "5982e4ad57d0eb77a1cda2b5cc40f941be728154a38d9917d29c4e53d9314d8b",
+  "8689dbaae9ad398edbfa1746cdd2158f|gg-two_loop_born-0": "cd891f0f36b88d1e11d3d58439030a68f39084623fc7272e3ee42e4db2172319",
+  "85a377b3f151f68615f5b02e09f06cb7|gg-two_loop_born-0": "d538af5765ccf46ce5d1d25eb0c5652b190cabc90cd76d4bba7a45834038d49f"
+ },
+ "files_sha256": {
+  "README.md": "f55662c89edb34ee11589f5b1931969fa1e99c740ea4e4456b72d8880ccfa5e6",
+  "results.json": "c63ccc0a55d7bd74c4d3d8fe3b64c0fd7147cbcfcb1e6beac8bb7061c91a9d25",
+  "identity.json": "e73af602906613fe92ca5d463591d9173c88a45e9bb8495486e56b32f5ef981c",
+  "catalogue_entries.json": "01cf4ed5c1810e16348e118f465e59b4be2912b0b5268d1f1ec3d900d7e55be7",
+  "verify.py": "c7bc482950fb3f47f982ef1380918eb88403ea8895d9970867ec10c66082bc70"
+ }
+}

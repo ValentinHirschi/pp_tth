@@ -1,0 +1,119 @@
+{
+ "failed_or_unmet_first": [
+  "Shared poles with already published graphs (allow-listed, never finite): 168 literal matches at 16 or more significant digits in 4 tracked files, all on eps^-2 Re of the 6 graphs and all in files of the certified real pole partners in `pole_partner_allow_list`. No eps^-1, eps^0 or eps^+1 literal match at 12 or more significant digits. 1184 further near matches at 12 to 16 digits (10 files) are on eps^-2 Re only.",
+  "2 of the 8 certified M1f895bd8b0 graphs are withheld and are not in this release: D3402 and D3408 (eps^0 relative uncertainty above the 1e-3 cut in all four charts). No value, u_abs or stable ID of a withheld graph is printed. D3455 shares its real leading eps^-2 double pole with the withheld D3408 (named by display label only, `shared_poles_with_withheld`).",
+  "Intra-batch shared pole: D3390 and D3434 (integral charts FamBeam and FamHeavy) share their real leading eps^-2 double pole (39.73 digits, same sign); every other order is clearly distinct. Both keep their own stable IDs (`shared_pole_pairs`).",
+  "Outward u_abs: all 240 chart x order entries (6 graphs x 4 charts x eps^-8..+1) carry the certified three-significant-digit outward u_abs; 0 outward-rounding shortfalls against the certified exact bound. This replaces the hkc 6-digit u_abs, which under-covers the exact bound at the 7th digit in some eps^-8..-5 entries (all numerical zeros).",
+  "Precision: worst certified relative uncertainty at eps^0 over the four charts is 1.550e-04 (D3483); 1 graph(s) exceed 1e-4 (D3483), none exceed the 1e-3 release cut. The limit is the 10 verified digits of the RustFlow masters (alias term, times 10 in the contraction).",
+  "Dashboard not updated by this commit (by design): 6 pending moves for the dashboard steward; public two-loop 2,700 -> 2,706 / 4,482 = 60.4%."
+ ],
+ "schema": "frontF-wave2-m1f895-6graphs/catalogue-entries/v1",
+ "note": "6 bare single-graph two-loop n_l^0 gg Born interferences of the new integral family M1f895bd8b0 (6 lines; charts FamBeam, FamBeamHeavy, FamHeavy) at the archived 500 GeV event, cell gg-two_loop_born-0.",
+ "sources": [
+  {
+   "id": "frontF-wave2-m1f895-6graphs-readme",
+   "title": "Front F wave 2: 6 M1f895bd8b0 shared-pole two-loop graphs with a certified pole-partner allow-list (release with label) \u00b7 README",
+   "path": "benchmarks/frontF-wave2-m1f895-6graphs/README.md",
+   "revision": null
+  }
+ ],
+ "labels": {
+  "producer_model": "Gemini 4 Neon",
+  "reviewer_models": [
+   "Claude Opus 5.5"
+  ],
+  "credits": {
+   "producer": "Gemini 4 Neon (Front F HEPKit closer: RustRed reductions, Symanzik (U, F) master reuse from the clean Front D wave 3 RustFlow banks, hkc contraction)",
+   "independent_cross_model_certification": "Claude Opus 5.5 (8-graph M1f895bd8b0 certification, fresh context, zero compile)",
+   "release_packaging": "Claude Opus 5.5",
+   "clean_room_numerator_checks": "none (single numerator exporter)"
+  },
+  "verdict": "6/6 release-with-label (certification verdict over 8 graphs: 6 release-with-label, 2 withhold)",
+  "release_authorization": "AUTHORIZED for public benchmark release by the independent cross-model certification of Claude Opus 5.5 (8 M1f895bd8b0 Front F graphs: 6 release-with-label, 2 withhold; this package is its shared-pole allow-list partition), with every required standing label carried.",
+  "standing_labels": [
+   "Bare, gauge-dependent single-graph Born interference at archived500 only. No channel totals or counterterms.",
+   "One numerator exporter. Stored fresh primes 900 and 901 share the reduction checkpoint. No independent IBP reduction.",
+   "Single RustFlow engine. Fits A and B do not provide independent solver validation. Master reuse relies on exact Symanzik identities.",
+   "Keep three-significant-digit outward u_abs and zero flags in all four charts, eps^-8 through +1, taken from u_abs_outward_3sig_eps_m8_p1 in this manifest (the hkc 6-digit u_abs for eps^-8..-5 is not outward). Master reads restricted to -4 through +3. Digits beyond u_abs are informational.",
+   "Retain the 12-key disagreement label: the double tadpole (disputed key 565bffb6683966ed, all four charts) and two tadpole x bubble masters (extra keys e2ab7235b69ad90b, 760650b4b8e33bef) are consumed from the clean Front D wave 3 bank; analytic agreement <= 1.934e-48 and the expanded rounding floor leaves every bound unchanged.",
+   "Keep distinct stable IDs for opposite loop orientations. Disclose shared poles and crossings, including the intra-batch eps^-2 pairs D3390/D3434 and D3455/D3408. Only listed real eps^-2 pole partners are allowed, never finite values."
+  ]
+ },
+ "dashboard_moves": {
+  "families": [
+   "M1f895bd8b0"
+  ],
+  "new_graph_count": 6,
+  "applies_after": [],
+  "cells": {
+   "gg-two_loop_born-0": {
+    "new": 6,
+    "complete_before": 1768,
+    "complete_after": 1774,
+    "total": 3313
+   }
+  },
+  "public_two_loop": {
+   "complete_before": 2700,
+   "complete_after": 2706,
+   "total": 4482
+  },
+  "family_after": {
+   "M1f895bd8b0": {
+    "public": 6,
+    "total": 28,
+    "open": 22
+   }
+  },
+  "graphs": [
+   {
+    "display_name": "D3385",
+    "stable_id": "1328ec923c577634a18bc3912584cbe9",
+    "cell": "gg-two_loop_born-0",
+    "integral_family": "M1f895bd8b0",
+    "from": "not_started",
+    "to": "complete (release with label)"
+   },
+   {
+    "display_name": "D3390",
+    "stable_id": "94c7c0345ef0ffe419aebf0f49476d79",
+    "cell": "gg-two_loop_born-0",
+    "integral_family": "M1f895bd8b0",
+    "from": "not_started",
+    "to": "complete (release with label)"
+   },
+   {
+    "display_name": "D3455",
+    "stable_id": "a46def6014353c721f700592f51388eb",
+    "cell": "gg-two_loop_born-0",
+    "integral_family": "M1f895bd8b0",
+    "from": "not_started",
+    "to": "complete (release with label)"
+   },
+   {
+    "display_name": "D3480",
+    "stable_id": "4c8cb93cd7a3b33e5b52695fc63c68f7",
+    "cell": "gg-two_loop_born-0",
+    "integral_family": "M1f895bd8b0",
+    "from": "not_started",
+    "to": "complete (release with label)"
+   },
+   {
+    "display_name": "D3434",
+    "stable_id": "8689dbaae9ad398edbfa1746cdd2158f",
+    "cell": "gg-two_loop_born-0",
+    "integral_family": "M1f895bd8b0",
+    "from": "not_started",
+    "to": "complete (release with label)"
+   },
+   {
+    "display_name": "D3483",
+    "stable_id": "85a377b3f151f68615f5b02e09f06cb7",
+    "cell": "gg-two_loop_born-0",
+    "integral_family": "M1f895bd8b0",
+    "from": "not_started",
+    "to": "complete (release with label)"
+   }
+  ]
+ }
+}

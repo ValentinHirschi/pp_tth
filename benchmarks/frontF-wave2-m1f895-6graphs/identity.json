@@ -1,0 +1,198 @@
+{
+ "failed_or_unmet_first": [
+  "Shared poles with already published graphs (allow-listed, never finite): 168 literal matches at 16 or more significant digits in 4 tracked files, all on eps^-2 Re of the 6 graphs and all in files of the certified real pole partners in `pole_partner_allow_list`. No eps^-1, eps^0 or eps^+1 literal match at 12 or more significant digits. 1184 further near matches at 12 to 16 digits (10 files) are on eps^-2 Re only.",
+  "2 of the 8 certified M1f895bd8b0 graphs are withheld and are not in this release: D3402 and D3408 (eps^0 relative uncertainty above the 1e-3 cut in all four charts). No value, u_abs or stable ID of a withheld graph is printed. D3455 shares its real leading eps^-2 double pole with the withheld D3408 (named by display label only, `shared_poles_with_withheld`).",
+  "Intra-batch shared pole: D3390 and D3434 (integral charts FamBeam and FamHeavy) share their real leading eps^-2 double pole (39.73 digits, same sign); every other order is clearly distinct. Both keep their own stable IDs (`shared_pole_pairs`).",
+  "Outward u_abs: all 240 chart x order entries (6 graphs x 4 charts x eps^-8..+1) carry the certified three-significant-digit outward u_abs; 0 outward-rounding shortfalls against the certified exact bound. This replaces the hkc 6-digit u_abs, which under-covers the exact bound at the 7th digit in some eps^-8..-5 entries (all numerical zeros).",
+  "Precision: worst certified relative uncertainty at eps^0 over the four charts is 1.550e-04 (D3483); 1 graph(s) exceed 1e-4 (D3483), none exceed the 1e-3 release cut. The limit is the 10 verified digits of the RustFlow masters (alias term, times 10 in the contraction).",
+  "Dashboard not updated by this commit (by design): 6 pending moves for the dashboard steward; public two-loop 2,700 -> 2,706 / 4,482 = 60.4%."
+ ],
+ "schema": "frontF-wave2-m1f895-6graphs/identity/v1",
+ "key": "(stable_id, cell); display names are per cell",
+ "families": [
+  "M1f895bd8b0"
+ ],
+ "base_revision": "ee6c2c8126167b577187bf749d57527c120cdb34",
+ "new_graph_count": 6,
+ "family_census": {
+  "by_family": {
+   "M1f895bd8b0": {
+    "dashboard_n_l0_graphs_of_family": 28,
+    "public_before_this_package": 0,
+    "this_package": 6,
+    "public_after": 6,
+    "open_after": 22
+   }
+  },
+  "note": "n_l^0 graphs per integral family in the dashboard tables at the base revision; the 2 withheld graphs of this family stay not started"
+ },
+ "dashboard_counts": {
+  "dashboard_snapshot_complete": 2700,
+  "pending_moves_of_previous_packages": [],
+  "before": {
+   "total_complete": 2700,
+   "total_graphs": 4482,
+   "cells": {
+    "gg-two_loop_born-0": [
+     1768,
+     3313
+    ]
+   }
+  },
+  "after": {
+   "total_complete": 2706,
+   "total_graphs": 4482,
+   "cells": {
+    "gg-two_loop_born-0": [
+     1774,
+     3313
+    ]
+   }
+  },
+  "cells": {
+   "gg-two_loop_born-0": {
+    "new": 6,
+    "complete_before": 1768,
+    "complete_after": 1774,
+    "total": 3313
+   }
+  },
+  "public_two_loop": {
+   "complete_before": 2700,
+   "complete_after": 2706,
+   "total": 4482
+  }
+ },
+ "previously_published_keys": {
+  "graphs": 0,
+  "note": "every key is not_started in the dashboard tables at the base revision; no earlier package is pending"
+ },
+ "zero_overlap": {
+  "base_revision": "ee6c2c8126167b577187bf749d57527c120cdb34",
+  "files_scanned": 6311,
+  "decoded": {
+   "plain": 4620,
+   "gz": 1682,
+   "xz": 9,
+   "bz2": 0
+  },
+  "bytes_scanned_decompressed": 2634259572,
+  "read_errors": 0,
+  "target_components": 384,
+  "method": "one linear pass over every tracked file (plain, gzip, xz, bzip2 decoded), numeric literals of 12 or more significant digits looked up in a hash set of the package's nonzero components (first 12 and 16 significant digits, truncated and rounded, exponent ignored; sign recorded); in-worker synthetic positive controls and three real positive controls (plain, gzip, xz) fired",
+  "matches_16_or_more_digits": 168,
+  "matches_16_by_order_part": {
+   "-2 re": 168
+  },
+  "files_with_16_digit_matches": 4,
+  "near_matches_12_to_16_digits": 1184,
+  "finite_or_eps_m1_matches_12_or_more_digits": 0,
+  "unexplained_16_digit_matches": 0,
+  "allow_listed_files_by_graph": {
+   "D3385": [
+    "benchmarks/frontD-wave2-partB-14graphs/results.json",
+    "benchmarks/gg-crossline-bubbles-wp4/fixtures/values.json",
+    "benchmarks/gg-crossline-bubbles-wp4/producer/runs/summary-final.json.gz",
+    "benchmarks/gg-crossline-bubbles-wp4/review/out/c2/c2-ext.json.gz",
+    "benchmarks/gg-wp4-rem19-d0431-d0432-precision-upgrade/results.json",
+    "benchmarks/nl0-bubble-insertions-massive-hosts/results-pilot.json"
+   ],
+   "D3390": [
+    "benchmarks/frontD-wave2-partB-14graphs/results.json",
+    "benchmarks/gg-crossline-bubbles-wp4/fixtures/values.json",
+    "benchmarks/gg-crossline-bubbles-wp4/producer/runs/summary-final.json.gz",
+    "benchmarks/gg-wp4-rem19-d0431-d0432-precision-upgrade/results.json",
+    "benchmarks/nl0-bubble-insertions-massive-hosts/results-pilot.json"
+   ],
+   "D3455": [
+    "benchmarks/frontD-wave2-partB-14graphs/results.json",
+    "benchmarks/gg-crossline-bubbles-wp4/fixtures/values.json",
+    "benchmarks/gg-crossline-bubbles-wp4/producer/runs/summary-final.json.gz",
+    "benchmarks/gg-crossline-bubbles-wp4/review/out/c2/c2-core.json.gz",
+    "benchmarks/gg-wp4-rem19-d0431-d0432-precision-upgrade/results.json",
+    "benchmarks/nl0-bubble-insertions-massive-hosts/results-pilot.json"
+   ],
+   "D3480": [
+    "benchmarks/frontD-wave2-partA-30graphs/identity.json",
+    "benchmarks/frontD-wave2-partA-30graphs/results.json",
+    "benchmarks/frontD-wave2-partA-30graphs/verify.py",
+    "benchmarks/gg-crossline-bubbles-wp4/fixtures/values.json",
+    "benchmarks/gg-crossline-bubbles-wp4/producer/runs/summary-final.json.gz",
+    "benchmarks/gg-wp4-rem19-d0431-d0432-precision-upgrade/results.json",
+    "benchmarks/nl0-bubble-insertions-massive-hosts/results-pilot.json"
+   ],
+   "D3434": [
+    "benchmarks/frontD-wave2-partB-14graphs/results.json",
+    "benchmarks/gg-crossline-bubbles-wp4/fixtures/values.json",
+    "benchmarks/gg-crossline-bubbles-wp4/producer/runs/summary-final.json.gz",
+    "benchmarks/gg-wp4-rem19-d0431-d0432-precision-upgrade/results.json",
+    "benchmarks/nl0-bubble-insertions-massive-hosts/results-pilot.json"
+   ],
+   "D3483": [
+    "benchmarks/frontD-wave2-partA-30graphs/identity.json",
+    "benchmarks/frontD-wave2-partA-30graphs/results.json",
+    "benchmarks/frontD-wave2-partA-30graphs/verify.py",
+    "benchmarks/gg-crossline-bubbles-wp4/fixtures/values.json",
+    "benchmarks/gg-crossline-bubbles-wp4/producer/runs/summary-final.json.gz",
+    "benchmarks/gg-wp4-rem19-d0431-d0432-precision-upgrade/results.json",
+    "benchmarks/nl0-bubble-insertions-massive-hosts/results-pilot.json"
+   ]
+  }
+ },
+ "graphs": [
+  {
+   "display_name": "D3385",
+   "stable_id": "1328ec923c577634a18bc3912584cbe9",
+   "cell": "gg-two_loop_born-0",
+   "integral_family": "M1f895bd8b0",
+   "integral_chart": "FamBeam",
+   "lines": 6,
+   "status_at_base_revision": "not_started"
+  },
+  {
+   "display_name": "D3390",
+   "stable_id": "94c7c0345ef0ffe419aebf0f49476d79",
+   "cell": "gg-two_loop_born-0",
+   "integral_family": "M1f895bd8b0",
+   "integral_chart": "FamBeam",
+   "lines": 6,
+   "status_at_base_revision": "not_started"
+  },
+  {
+   "display_name": "D3455",
+   "stable_id": "a46def6014353c721f700592f51388eb",
+   "cell": "gg-two_loop_born-0",
+   "integral_family": "M1f895bd8b0",
+   "integral_chart": "FamBeamHeavy",
+   "lines": 6,
+   "status_at_base_revision": "not_started"
+  },
+  {
+   "display_name": "D3480",
+   "stable_id": "4c8cb93cd7a3b33e5b52695fc63c68f7",
+   "cell": "gg-two_loop_born-0",
+   "integral_family": "M1f895bd8b0",
+   "integral_chart": "FamBeamHeavy",
+   "lines": 6,
+   "status_at_base_revision": "not_started"
+  },
+  {
+   "display_name": "D3434",
+   "stable_id": "8689dbaae9ad398edbfa1746cdd2158f",
+   "cell": "gg-two_loop_born-0",
+   "integral_family": "M1f895bd8b0",
+   "integral_chart": "FamHeavy",
+   "lines": 6,
+   "status_at_base_revision": "not_started"
+  },
+  {
+   "display_name": "D3483",
+   "stable_id": "85a377b3f151f68615f5b02e09f06cb7",
+   "cell": "gg-two_loop_born-0",
+   "integral_family": "M1f895bd8b0",
+   "integral_chart": "FamHeavy",
+   "lines": 6,
+   "status_at_base_revision": "not_started"
+  }
+ ]
+}
