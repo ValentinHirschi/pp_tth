@@ -1,0 +1,1967 @@
+{
+ "failed_or_unmet_first": [
+  "Excluded from this package (zero double publication): the 12 M4b7a9e1755 graphs D2954, D2974, D3218, D3238, D5035, D5108, D5182, D5186, D5344, D5368, D5465, D5487 of the same certification are being certified separately and carry no values here; the 12 M196db5ca9a / M7eb61ca3e7 graphs of the certification's excluded partition are already public in benchmarks/frontF-wave4-12graphs-m196db-m7eb6.",
+  "q qbar leading-N_c^2: D196 and D331 (Md553a7978f, FamHeavy) are q qbar leading-N_c^2 graphs; with D355 and D371 (benchmarks/md553a7978f-le6-first2-qqbar-d355-d371) and D184 and D333 (benchmarks/symanzik-wave4-66graphs-shared-pole) they close 6/6 Md553a7978f <=6-line q qbar leading-N_c^2 graphs and move the census 194 -> 196 / 214 (91.6%). The 194 baseline is 192 (recorded by benchmarks/md553a7978f-le6-first2-qqbar-d355-d371) plus D184 and D333; the census membership of the other q qbar graphs of this release is the certification's statement and was not recomputed here.",
+  "Release-time overlap re-scan at a547f750 (the base of this release; it includes benchmarks/frontF-wave4-12graphs-m196db-m7eb6): one linear pass over 6,359 tracked files (4668 plain, 1682 gz, 9 xz; 2,638,321,640 bytes decoded, 0 read errors), tuple keys (decimal exponent, 11-digit prefix), Re and Im separately, every chart and order eps^-8..+1, all 59 graphs of the release at once; synthetic (plain, gzip, xz, bzip2, x10 mantissa) and real-container (plain, gzip, xz) positive controls fired. This package: 3976 token matches at 12 or more digits (960 at 16 or more), all at pole orders and all inside the normalised allow-list; 0 eps^0 / eps^+1 matches; 0 numerical-zero-order matches; 0 undocumented matches.",
+  "Exponent-stripped (x10^k) mantissa-only relations at pole orders, informational and not value overlaps: D331 eps^-2 re x10^-16 (same sign, 15 digits) in benchmarks/qqbar-light-gluon-polarization14/results.json; D359 eps^-2 re x10^1 (opposite sign, 15 digits) in benchmarks/massless-host-bubble-insertions/results.json; D359 eps^-2 re x10^1 (opposite sign, 15 digits) in benchmarks/qqbar-nl0-wp6-pentagon-bubbles/producer/runs/v5/massless-host-results-c4f8872.json.gz; D361 eps^-2 re x10^1 (opposite sign, 15 digits) in benchmarks/massless-host-bubble-insertions/results.json; D361 eps^-2 re x10^1 (opposite sign, 15 digits) in benchmarks/qqbar-nl0-wp6-pentagon-bubbles/producer/runs/v5/massless-host-results-c4f8872.json.gz; D374 eps^-2 re x10^1 (opposite sign, 15 digits) in benchmarks/massless-host-bubble-insertions/results.json; D374 eps^-2 re x10^1 (opposite sign, 15 digits) in benchmarks/qqbar-nl0-wp6-pentagon-bubbles/producer/runs/v5/massless-host-results-c4f8872.json.gz; D375 eps^-2 re x10^1 (opposite sign, 15 digits) in benchmarks/massless-host-bubble-insertions/results.json; D375 eps^-2 re x10^1 (opposite sign, 15 digits) in benchmarks/qqbar-nl0-wp6-pentagon-bubbles/producer/runs/v5/massless-host-results-c4f8872.json.gz; 0 of them are the certified ones; new at release time: 9 (D331, D359, D361, D374, D375). 0 at eps^0 / eps^+1.",
+  "Within-u_abs agreements between graphs of this package: 5 pairs; 4 are disclosed intra-batch pairs; the others are chance agreements of individual entries, listed in within_u_abs_coincidences (not shared values).",
+  "Precision: worst eps^0 u_rel (max over the four charts) is 8.5739e-04 (D1829); every graph is at or below the 1e-3 release cut. Outward u_abs: all 600 chart x order entries carry the certified three-significant-digit outward u_abs and zero flags (value parity with the producer: 0 differences; 0 shortfalls; 0 zero-floor violations).",
+  "Certifier strings carried with worker tags or internal role codes removed (meaning unchanged): 7 strings reworded; the certified allow-list block is carried with that rewording only, and its SHA-256 is pinned in verify.py.",
+  "Dashboard not updated by this commit (by design): 15 pending moves for the dashboard steward after the moves of frontF-wave3-mc49b-4graphs, frontF-wave4-12graphs-m196db-m7eb6, frontF-m1f895-d3402-d3408-2graphs, frontJE-qqbar-md5b-d403-d417-eps0-2graphs, frontF-part3-m9eb-4graphs, symanzik-wave5-36graphs-zero-overlap; public two-loop 2,878 -> 2,893 / 4,482 (64.5%), open 1,604 -> 1,589."
+ ],
+ "schema": "symanzik-wave5-15graphs-shared-pole-incl-d196-d331/manifest/v1",
+ "producer_model": "GPT 6.3 Astra",
+ "reviewer_models": [
+  "Claude Opus 5.5"
+ ],
+ "release_steward_model": "Claude Opus 5.5",
+ "base_revision": "40f9c45c399b83ad8d125a2cbc1a164881cde405",
+ "overlap_scan_revision": "a547f750490d63b2e21df82af1408b047878b777",
+ "verdict": "15/15 release_shared_pole_allowlist, 0 withhold",
+ "inputs_sha256": {
+  "certification_release_manifest": "a60642e56a3150d1cb980ab751f1e4a84442f224494d338d2f7cf986f9870fa5",
+  "certification_milestone": "413ecea8e0d2f4bef826e5e3070f836c37c2e43f69c6eeceb799c993cb65975a",
+  "producer_results_pole_matches": "b5f8bfb3bfae49b820c8204a0c3b1eab1c37635e0500a4c2a6681f34baa96349",
+  "producer_results_overlap_hold": "2c38ecdc76db70300d566ed3ec91978766bc6dd84dafb29beb6a1e2a6326bd43"
+ },
+ "inputs_note": "none of the pinned inputs is shipped; central values and route_AB are verbatim from the producer results; every u_abs and zero flag is the certified outward value (equal to the producer's); master banks are not shipped",
+ "certifier_string_rewording": {
+  "count": 9,
+  "rule": "worker tags and internal role codes removed from certifier strings; meaning unchanged"
+ },
+ "standing_labels": [
+  "Bare, gauge-dependent single-graph Born interference at archived500 only (4 charts exp|raw x mu=mt|mu2=1, eps^-8..+1). No channel totals or counterterms.",
+  "One numerator exporter. Stored RustRed fresh primes 900 and 901 re-verified twice (Python big-int re-evaluation of ff.json and the pinned hkc_v2 probe), 742,764 residues, 0 mismatches; they share the reduction checkpoint. No independent IBP reduction.",
+  "Single RustFlow engine family. Fits A and B do not provide independent solver validation. Master reuse relies on exact Symanzik (U,F) identities (2170 bank masters, 226 keys incl. 61 new Wave-5 keys, 0 failures); 11 one-loop-product keys match closed forms.",
+  "Keep three-significant-digit outward u_abs and zero flags in all four charts, eps^-8 through +1, from u_abs_outward_3sig_eps_m8_p1 in this manifest. Master reads are restricted to -4 through +3. Digits beyond u_abs are informational.",
+  "Keep distinct stable IDs for the 17 intra-batch closed-top-loop orientation-mirror pairs (identical values) and disclose every intra-batch shared-pole pair listed in intra_batch_pairs. Only the listed pole partners (eps^-2, eps^-1) are allowed, never eps^0 or eps^+1.",
+  "Shared-pole graphs: every eps^-1/eps^-2 partner is a different graph (distinct stable ID, structural discriminator, and our finite parts appear nowhere at fc30cbbc). Shared poles are expected from common sub-divergence / IR structure.",
+  "D196 and D331 (Md553a7978f, qqbar leading-Nc^2): Md553a7978f <=6-line qqbar leading-Nc^2 graph: with D355, D371 (released) and D184, D333 (Wave 4 released) this closes 6/6 Md553a7978f <=6-line and moves qqbar leading-Nc^2 from 194 to 196 / 214 (91.6%) once the release publishes it.",
+  "Empirical uncertainties. Values (re, im) are the GPT 6.3 Astra producer values pinned in input_sha256; the independent 210-digit re-contraction agrees to >= 184.6 digits of scale and the pinned hkc_v2 rerun reproduces them bit for bit.",
+  "Excluded here and certified elsewhere: the 12 Front F graphs M196db5ca9a (8) + M7eb61ca3e7 (4) were certified separately and are published in benchmarks/frontF-wave4-12graphs-m196db-m7eb6; they are not part of this release."
+ ],
+ "P4_allow_list": {
+  "D1270": {
+   "tag": "eps_m1_shared_pole_verified_distinct",
+   "allowed_orders": [
+    -2,
+    -1
+   ],
+   "partners": [
+    {
+     "order": -2,
+     "partner_graph": "D0069",
+     "partner_stable_id": "3654cbff8756675009fd48aed2cafdad",
+     "file": "benchmarks/massless-host-bubble-insertions/results.json"
+    },
+    {
+     "order": -2,
+     "partner_graph": "D0069",
+     "partner_stable_id": "3654cbff8756675009fd48aed2cafdad",
+     "file": "benchmarks/qqbar-nl0-wp6-pentagon-bubbles/producer/runs/v5/massless-host-results-c4f8872.json.gz"
+    },
+    {
+     "order": -2,
+     "partner_graph": "D1259",
+     "partner_stable_id": "4804b6dc8805e57ab4b34042378c6315",
+     "file": "benchmarks/m8fe7e9b8b1-batchB3-5line-6graphs/results.json"
+    },
+    {
+     "order": -2,
+     "partner_graph": "D0768",
+     "partner_stable_id": "6c830ba1e8807520fbbb893749f978d9",
+     "file": "benchmarks/gg-nl0-one-loop-products-stage2/fixtures/values.json.gz"
+    },
+    {
+     "order": -2,
+     "partner_graph": "D0329",
+     "partner_stable_id": "7be30c1534485a97b152d60a467d1226",
+     "file": "benchmarks/nl0-bubble-insertions-massive-hosts/results-pilot.json"
+    },
+    {
+     "order": -2,
+     "partner_graph": "D0144",
+     "partner_stable_id": "8c964f741f4652786b4d062bd4ed12ff",
+     "file": "benchmarks/gg-topside6-wp5-top6-precision-upgrade/results.json"
+    },
+    {
+     "order": -2,
+     "partner_graph": "D0143",
+     "partner_stable_id": "bf154f4859189c8007a731af83d1a51f",
+     "file": "benchmarks/bubble-wp3-d0431-d0432-long-total/fixtures/inputs/nl0-evaluations.json.gz"
+    },
+    {
+     "order": -2,
+     "partner_graph": "D0143",
+     "partner_stable_id": "bf154f4859189c8007a731af83d1a51f",
+     "file": "benchmarks/nl0-bubble-insertions-massive-hosts/fixtures/evaluations.json"
+    },
+    {
+     "order": -2,
+     "partner_graph": "D0143",
+     "partner_stable_id": "bf154f4859189c8007a731af83d1a51f",
+     "file": "benchmarks/qqbar-topside-three-gluon-six/fixtures/gg-reference-dependence.json"
+    },
+    {
+     "order": -2,
+     "partner_graph": "D0143",
+     "partner_stable_id": "bf154f4859189c8007a731af83d1a51f",
+     "file": "benchmarks/qqbar-topside-three-gluon-six/fixtures/independent-values.json"
+    },
+    {
+     "order": -2,
+     "partner_graph": "D0143",
+     "partner_stable_id": "bf154f4859189c8007a731af83d1a51f",
+     "file": "benchmarks/qqbar-topside-three-gluon-six/fixtures/producer-values.json"
+    },
+    {
+     "order": -2,
+     "partner_graph": "D0143",
+     "partner_stable_id": "bf154f4859189c8007a731af83d1a51f",
+     "file": "benchmarks/qqbar-topside-three-gluon-six/results.json"
+    },
+    {
+     "order": -2,
+     "partner_graph": "D1272",
+     "partner_stable_id": "f9d8d9e50c95f0a8082ffeb1d194a5f7",
+     "file": "intra-batch"
+    },
+    {
+     "order": -1,
+     "partner_graph": "D1272",
+     "partner_stable_id": "f9d8d9e50c95f0a8082ffeb1d194a5f7",
+     "file": "intra-batch"
+    }
+   ]
+  },
+  "D1272": {
+   "tag": "eps_m1_shared_pole_verified_distinct",
+   "allowed_orders": [
+    -2,
+    -1
+   ],
+   "partners": [
+    {
+     "order": -2,
+     "partner_graph": "D0069",
+     "partner_stable_id": "3654cbff8756675009fd48aed2cafdad",
+     "file": "benchmarks/massless-host-bubble-insertions/results.json"
+    },
+    {
+     "order": -2,
+     "partner_graph": "D0069",
+     "partner_stable_id": "3654cbff8756675009fd48aed2cafdad",
+     "file": "benchmarks/qqbar-nl0-wp6-pentagon-bubbles/producer/runs/v5/massless-host-results-c4f8872.json.gz"
+    },
+    {
+     "order": -2,
+     "partner_graph": "D1259",
+     "partner_stable_id": "4804b6dc8805e57ab4b34042378c6315",
+     "file": "benchmarks/m8fe7e9b8b1-batchB3-5line-6graphs/results.json"
+    },
+    {
+     "order": -2,
+     "partner_graph": "D0768",
+     "partner_stable_id": "6c830ba1e8807520fbbb893749f978d9",
+     "file": "benchmarks/gg-nl0-one-loop-products-stage2/fixtures/values.json.gz"
+    },
+    {
+     "order": -2,
+     "partner_graph": "D0329",
+     "partner_stable_id": "7be30c1534485a97b152d60a467d1226",
+     "file": "benchmarks/nl0-bubble-insertions-massive-hosts/results-pilot.json"
+    },
+    {
+     "order": -2,
+     "partner_graph": "D0144",
+     "partner_stable_id": "8c964f741f4652786b4d062bd4ed12ff",
+     "file": "benchmarks/gg-topside6-wp5-top6-precision-upgrade/results.json"
+    },
+    {
+     "order": -2,
+     "partner_graph": "D0143",
+     "partner_stable_id": "bf154f4859189c8007a731af83d1a51f",
+     "file": "benchmarks/bubble-wp3-d0431-d0432-long-total/fixtures/inputs/nl0-evaluations.json.gz"
+    },
+    {
+     "order": -2,
+     "partner_graph": "D0143",
+     "partner_stable_id": "bf154f4859189c8007a731af83d1a51f",
+     "file": "benchmarks/nl0-bubble-insertions-massive-hosts/fixtures/evaluations.json"
+    },
+    {
+     "order": -2,
+     "partner_graph": "D0143",
+     "partner_stable_id": "bf154f4859189c8007a731af83d1a51f",
+     "file": "benchmarks/qqbar-topside-three-gluon-six/fixtures/gg-reference-dependence.json"
+    },
+    {
+     "order": -2,
+     "partner_graph": "D0143",
+     "partner_stable_id": "bf154f4859189c8007a731af83d1a51f",
+     "file": "benchmarks/qqbar-topside-three-gluon-six/fixtures/independent-values.json"
+    },
+    {
+     "order": -2,
+     "partner_graph": "D0143",
+     "partner_stable_id": "bf154f4859189c8007a731af83d1a51f",
+     "file": "benchmarks/qqbar-topside-three-gluon-six/fixtures/producer-values.json"
+    },
+    {
+     "order": -2,
+     "partner_graph": "D0143",
+     "partner_stable_id": "bf154f4859189c8007a731af83d1a51f",
+     "file": "benchmarks/qqbar-topside-three-gluon-six/results.json"
+    },
+    {
+     "order": -2,
+     "partner_graph": "D1270",
+     "partner_stable_id": "14818ac759a899a0c97b29349185ae3f",
+     "file": "intra-batch"
+    },
+    {
+     "order": -1,
+     "partner_graph": "D1270",
+     "partner_stable_id": "14818ac759a899a0c97b29349185ae3f",
+     "file": "intra-batch"
+    }
+   ]
+  },
+  "D1285": {
+   "tag": "eps_m1_shared_pole_verified_distinct",
+   "allowed_orders": [
+    -2,
+    -1
+   ],
+   "partners": [
+    {
+     "order": -2,
+     "partner_graph": "D0073",
+     "partner_stable_id": "58776b6308c3dbdcb2dc9f30575e708d",
+     "file": "benchmarks/massless-host-bubble-insertions/results.json"
+    },
+    {
+     "order": -2,
+     "partner_graph": "D0073",
+     "partner_stable_id": "58776b6308c3dbdcb2dc9f30575e708d",
+     "file": "benchmarks/qqbar-nl0-wp6-pentagon-bubbles/producer/runs/v5/massless-host-results-c4f8872.json.gz"
+    },
+    {
+     "order": -2,
+     "partner_graph": "D0336",
+     "partner_stable_id": "756b08840beba805e21bf27a338f89a4",
+     "file": "benchmarks/nl0-bubble-insertions-massive-hosts/results-pilot.json"
+    },
+    {
+     "order": -2,
+     "partner_graph": "D0796",
+     "partner_stable_id": "878c8a8be87d401c19241fd82b7bf3d1",
+     "file": "benchmarks/gg-nl0-one-loop-products-stage2/fixtures/values.json.gz"
+    },
+    {
+     "order": -2,
+     "partner_graph": "D0146",
+     "partner_stable_id": "c90e690592c8378833d3111af91ea157",
+     "file": "benchmarks/bubble-wp3-d0431-d0432-long-total/fixtures/inputs/nl0-evaluations.json.gz"
+    },
+    {
+     "order": -2,
+     "partner_graph": "D0146",
+     "partner_stable_id": "c90e690592c8378833d3111af91ea157",
+     "file": "benchmarks/gg-topside6-wp5-top6-precision-upgrade/results.json"
+    },
+    {
+     "order": -2,
+     "partner_graph": "D0146",
+     "partner_stable_id": "c90e690592c8378833d3111af91ea157",
+     "file": "benchmarks/nl0-bubble-insertions-massive-hosts/fixtures/evaluations.json"
+    },
+    {
+     "order": -2,
+     "partner_graph": "D0146",
+     "partner_stable_id": "c90e690592c8378833d3111af91ea157",
+     "file": "benchmarks/qqbar-topside-three-gluon-six/fixtures/gg-reference-dependence.json"
+    },
+    {
+     "order": -2,
+     "partner_graph": "D0146",
+     "partner_stable_id": "c90e690592c8378833d3111af91ea157",
+     "file": "benchmarks/qqbar-topside-three-gluon-six/fixtures/independent-values.json"
+    },
+    {
+     "order": -2,
+     "partner_graph": "D0146",
+     "partner_stable_id": "c90e690592c8378833d3111af91ea157",
+     "file": "benchmarks/qqbar-topside-three-gluon-six/fixtures/producer-values.json"
+    },
+    {
+     "order": -2,
+     "partner_graph": "D0146",
+     "partner_stable_id": "c90e690592c8378833d3111af91ea157",
+     "file": "benchmarks/qqbar-topside-three-gluon-six/results.json"
+    },
+    {
+     "order": -2,
+     "partner_graph": "D1286",
+     "partner_stable_id": "0408b79e8eaeb00c229cb9fd4d89b683",
+     "file": "intra-batch"
+    },
+    {
+     "order": -1,
+     "partner_graph": "D1286",
+     "partner_stable_id": "0408b79e8eaeb00c229cb9fd4d89b683",
+     "file": "intra-batch"
+    }
+   ]
+  },
+  "D1286": {
+   "tag": "eps_m1_shared_pole_verified_distinct",
+   "allowed_orders": [
+    -2,
+    -1
+   ],
+   "partners": [
+    {
+     "order": -2,
+     "partner_graph": "D0073",
+     "partner_stable_id": "58776b6308c3dbdcb2dc9f30575e708d",
+     "file": "benchmarks/massless-host-bubble-insertions/results.json"
+    },
+    {
+     "order": -2,
+     "partner_graph": "D0073",
+     "partner_stable_id": "58776b6308c3dbdcb2dc9f30575e708d",
+     "file": "benchmarks/qqbar-nl0-wp6-pentagon-bubbles/producer/runs/v5/massless-host-results-c4f8872.json.gz"
+    },
+    {
+     "order": -2,
+     "partner_graph": "D0336",
+     "partner_stable_id": "756b08840beba805e21bf27a338f89a4",
+     "file": "benchmarks/nl0-bubble-insertions-massive-hosts/results-pilot.json"
+    },
+    {
+     "order": -2,
+     "partner_graph": "D0796",
+     "partner_stable_id": "878c8a8be87d401c19241fd82b7bf3d1",
+     "file": "benchmarks/gg-nl0-one-loop-products-stage2/fixtures/values.json.gz"
+    },
+    {
+     "order": -2,
+     "partner_graph": "D0146",
+     "partner_stable_id": "c90e690592c8378833d3111af91ea157",
+     "file": "benchmarks/bubble-wp3-d0431-d0432-long-total/fixtures/inputs/nl0-evaluations.json.gz"
+    },
+    {
+     "order": -2,
+     "partner_graph": "D0146",
+     "partner_stable_id": "c90e690592c8378833d3111af91ea157",
+     "file": "benchmarks/gg-topside6-wp5-top6-precision-upgrade/results.json"
+    },
+    {
+     "order": -2,
+     "partner_graph": "D0146",
+     "partner_stable_id": "c90e690592c8378833d3111af91ea157",
+     "file": "benchmarks/nl0-bubble-insertions-massive-hosts/fixtures/evaluations.json"
+    },
+    {
+     "order": -2,
+     "partner_graph": "D0146",
+     "partner_stable_id": "c90e690592c8378833d3111af91ea157",
+     "file": "benchmarks/qqbar-topside-three-gluon-six/fixtures/gg-reference-dependence.json"
+    },
+    {
+     "order": -2,
+     "partner_graph": "D0146",
+     "partner_stable_id": "c90e690592c8378833d3111af91ea157",
+     "file": "benchmarks/qqbar-topside-three-gluon-six/fixtures/independent-values.json"
+    },
+    {
+     "order": -2,
+     "partner_graph": "D0146",
+     "partner_stable_id": "c90e690592c8378833d3111af91ea157",
+     "file": "benchmarks/qqbar-topside-three-gluon-six/fixtures/producer-values.json"
+    },
+    {
+     "order": -2,
+     "partner_graph": "D0146",
+     "partner_stable_id": "c90e690592c8378833d3111af91ea157",
+     "file": "benchmarks/qqbar-topside-three-gluon-six/results.json"
+    },
+    {
+     "order": -2,
+     "partner_graph": "D1285",
+     "partner_stable_id": "751cb8d8e8ecf1c4d8acab2936570247",
+     "file": "intra-batch"
+    },
+    {
+     "order": -1,
+     "partner_graph": "D1285",
+     "partner_stable_id": "751cb8d8e8ecf1c4d8acab2936570247",
+     "file": "intra-batch"
+    }
+   ]
+  },
+  "D359": {
+   "tag": "eps_m1_shared_pole_verified_distinct",
+   "allowed_orders": [
+    -2,
+    -1
+   ],
+   "partners": [
+    {
+     "order": -2,
+     "partner_graph": "D348",
+     "partner_stable_id": "0e47c273b3f6a0a4bd650bb19387e74b",
+     "file": "benchmarks/m8fe7e9b8b1-batchB1-5line-6graphs/results.json"
+    },
+    {
+     "order": -2,
+     "partner_graph": "D022",
+     "partner_stable_id": "2427145fd95520b308e869d489405fa6",
+     "file": "benchmarks/massless-host-bubble-insertions/results.json"
+    },
+    {
+     "order": -2,
+     "partner_graph": "D022",
+     "partner_stable_id": "2427145fd95520b308e869d489405fa6",
+     "file": "benchmarks/qqbar-nl0-wp6-pentagon-bubbles/producer/runs/v5/massless-host-results-c4f8872.json.gz"
+    },
+    {
+     "order": -2,
+     "partner_graph": "D081",
+     "partner_stable_id": "a82792e8f37df0454de33a2ea58b11f0",
+     "file": "benchmarks/nl0-bubble-insertions-massive-hosts/results.json"
+    },
+    {
+     "order": -2,
+     "partner_graph": "D072",
+     "partner_stable_id": "b6169f501e1d30d397345312038be3fa",
+     "file": "benchmarks/bubble-insertions-massive-boxes-stage1/fixtures/producer-R-public.json"
+    },
+    {
+     "order": -2,
+     "partner_graph": "D072",
+     "partner_stable_id": "b6169f501e1d30d397345312038be3fa",
+     "file": "benchmarks/bubble-insertions-massive-boxes-stage1/results.json"
+    },
+    {
+     "order": -2,
+     "partner_graph": "D072",
+     "partner_stable_id": "b6169f501e1d30d397345312038be3fa",
+     "file": "benchmarks/bubble-wp3-d0431-d0432-long-total/fixtures/inputs/released-stage1-results.json.gz"
+    },
+    {
+     "order": -2,
+     "partner_graph": "D043",
+     "partner_stable_id": "d618e83aa5cd231a1b5f4f3437954b51",
+     "file": "benchmarks/qqbar-topside-three-gluon-six/fixtures/independent-values.json"
+    },
+    {
+     "order": -2,
+     "partner_graph": "D043",
+     "partner_stable_id": "d618e83aa5cd231a1b5f4f3437954b51",
+     "file": "benchmarks/qqbar-topside-three-gluon-six/results.json"
+    },
+    {
+     "order": -2,
+     "partner_graph": "D044",
+     "partner_stable_id": "d9e56c9498318744e164080416c66aab",
+     "file": "benchmarks/gg-topside6-wp5-top6-precision-upgrade/results.json"
+    },
+    {
+     "order": -2,
+     "partner_graph": "D043",
+     "partner_stable_id": "e92aad2763f290924a031643da01c2d1",
+     "file": "benchmarks/bubble-wp3-d0431-d0432-long-total/fixtures/inputs/nl0-evaluations.json.gz"
+    },
+    {
+     "order": -2,
+     "partner_graph": "D043",
+     "partner_stable_id": "e92aad2763f290924a031643da01c2d1",
+     "file": "benchmarks/nl0-bubble-insertions-massive-hosts/fixtures/evaluations.json"
+    },
+    {
+     "order": -2,
+     "partner_graph": "D043",
+     "partner_stable_id": "e92aad2763f290924a031643da01c2d1",
+     "file": "benchmarks/qqbar-topside-three-gluon-six/fixtures/producer-values.json"
+    },
+    {
+     "order": -2,
+     "partner_graph": "D030",
+     "partner_stable_id": "f2c9c5138e88ebbd8607c4e300e8dc1c",
+     "file": "benchmarks/qqbar-nl0-one-loop-products38/fixtures/producer-table.json.gz"
+    },
+    {
+     "order": -2,
+     "partner_graph": "D030",
+     "partner_stable_id": "f2c9c5138e88ebbd8607c4e300e8dc1c",
+     "file": "benchmarks/qqbar-nl0-one-loop-products38/fixtures/values.json.gz"
+    },
+    {
+     "order": -2,
+     "partner_graph": "D361",
+     "partner_stable_id": "c98df983c23c1f3ee05f16ad63164149",
+     "file": "intra-batch"
+    },
+    {
+     "order": -1,
+     "partner_graph": "D361",
+     "partner_stable_id": "c98df983c23c1f3ee05f16ad63164149",
+     "file": "intra-batch"
+    }
+   ]
+  },
+  "D361": {
+   "tag": "eps_m1_shared_pole_verified_distinct",
+   "allowed_orders": [
+    -2,
+    -1
+   ],
+   "partners": [
+    {
+     "order": -2,
+     "partner_graph": "D348",
+     "partner_stable_id": "0e47c273b3f6a0a4bd650bb19387e74b",
+     "file": "benchmarks/m8fe7e9b8b1-batchB1-5line-6graphs/results.json"
+    },
+    {
+     "order": -2,
+     "partner_graph": "D022",
+     "partner_stable_id": "2427145fd95520b308e869d489405fa6",
+     "file": "benchmarks/massless-host-bubble-insertions/results.json"
+    },
+    {
+     "order": -2,
+     "partner_graph": "D022",
+     "partner_stable_id": "2427145fd95520b308e869d489405fa6",
+     "file": "benchmarks/qqbar-nl0-wp6-pentagon-bubbles/producer/runs/v5/massless-host-results-c4f8872.json.gz"
+    },
+    {
+     "order": -2,
+     "partner_graph": "D081",
+     "partner_stable_id": "a82792e8f37df0454de33a2ea58b11f0",
+     "file": "benchmarks/nl0-bubble-insertions-massive-hosts/results.json"
+    },
+    {
+     "order": -2,
+     "partner_graph": "D072",
+     "partner_stable_id": "b6169f501e1d30d397345312038be3fa",
+     "file": "benchmarks/bubble-insertions-massive-boxes-stage1/fixtures/producer-R-public.json"
+    },
+    {
+     "order": -2,
+     "partner_graph": "D072",
+     "partner_stable_id": "b6169f501e1d30d397345312038be3fa",
+     "file": "benchmarks/bubble-insertions-massive-boxes-stage1/results.json"
+    },
+    {
+     "order": -2,
+     "partner_graph": "D072",
+     "partner_stable_id": "b6169f501e1d30d397345312038be3fa",
+     "file": "benchmarks/bubble-wp3-d0431-d0432-long-total/fixtures/inputs/released-stage1-results.json.gz"
+    },
+    {
+     "order": -2,
+     "partner_graph": "D043",
+     "partner_stable_id": "d618e83aa5cd231a1b5f4f3437954b51",
+     "file": "benchmarks/qqbar-topside-three-gluon-six/fixtures/independent-values.json"
+    },
+    {
+     "order": -2,
+     "partner_graph": "D043",
+     "partner_stable_id": "d618e83aa5cd231a1b5f4f3437954b51",
+     "file": "benchmarks/qqbar-topside-three-gluon-six/results.json"
+    },
+    {
+     "order": -2,
+     "partner_graph": "D044",
+     "partner_stable_id": "d9e56c9498318744e164080416c66aab",
+     "file": "benchmarks/gg-topside6-wp5-top6-precision-upgrade/results.json"
+    },
+    {
+     "order": -2,
+     "partner_graph": "D043",
+     "partner_stable_id": "e92aad2763f290924a031643da01c2d1",
+     "file": "benchmarks/bubble-wp3-d0431-d0432-long-total/fixtures/inputs/nl0-evaluations.json.gz"
+    },
+    {
+     "order": -2,
+     "partner_graph": "D043",
+     "partner_stable_id": "e92aad2763f290924a031643da01c2d1",
+     "file": "benchmarks/nl0-bubble-insertions-massive-hosts/fixtures/evaluations.json"
+    },
+    {
+     "order": -2,
+     "partner_graph": "D043",
+     "partner_stable_id": "e92aad2763f290924a031643da01c2d1",
+     "file": "benchmarks/qqbar-topside-three-gluon-six/fixtures/producer-values.json"
+    },
+    {
+     "order": -2,
+     "partner_graph": "D030",
+     "partner_stable_id": "f2c9c5138e88ebbd8607c4e300e8dc1c",
+     "file": "benchmarks/qqbar-nl0-one-loop-products38/fixtures/producer-table.json.gz"
+    },
+    {
+     "order": -2,
+     "partner_graph": "D030",
+     "partner_stable_id": "f2c9c5138e88ebbd8607c4e300e8dc1c",
+     "file": "benchmarks/qqbar-nl0-one-loop-products38/fixtures/values.json.gz"
+    },
+    {
+     "order": -2,
+     "partner_graph": "D359",
+     "partner_stable_id": "5771e1202771064675358ac92e4209d1",
+     "file": "intra-batch"
+    },
+    {
+     "order": -1,
+     "partner_graph": "D359",
+     "partner_stable_id": "5771e1202771064675358ac92e4209d1",
+     "file": "intra-batch"
+    }
+   ]
+  },
+  "D374": {
+   "tag": "eps_m1_shared_pole_verified_distinct",
+   "allowed_orders": [
+    -2,
+    -1
+   ],
+   "partners": [
+    {
+     "order": -2,
+     "partner_graph": "D037",
+     "partner_stable_id": "14132c80d37955d9958657d66a615018",
+     "file": "benchmarks/massless-host-bubble-insertions/results.json"
+    },
+    {
+     "order": -2,
+     "partner_graph": "D037",
+     "partner_stable_id": "14132c80d37955d9958657d66a615018",
+     "file": "benchmarks/qqbar-nl0-wp6-pentagon-bubbles/producer/runs/v5/massless-host-results-c4f8872.json.gz"
+    },
+    {
+     "order": -2,
+     "partner_graph": "D365",
+     "partner_stable_id": "2addccf07a855e108c4777fe733fe48b",
+     "file": "benchmarks/m8fe7e9b8b1-crossed-5line-famheavy-5graphs/README.md"
+    },
+    {
+     "order": -2,
+     "partner_graph": "D365",
+     "partner_stable_id": "2addccf07a855e108c4777fe733fe48b",
+     "file": "benchmarks/m8fe7e9b8b1-crossed-5line-famheavy-5graphs/results.json"
+    },
+    {
+     "order": -2,
+     "partner_graph": "D046",
+     "partner_stable_id": "501b542387e9d0cad60c2c4ffb8dcea1",
+     "file": "benchmarks/bubble-wp3-d0431-d0432-long-total/fixtures/inputs/nl0-evaluations.json.gz"
+    },
+    {
+     "order": -2,
+     "partner_graph": "D046",
+     "partner_stable_id": "501b542387e9d0cad60c2c4ffb8dcea1",
+     "file": "benchmarks/gg-topside6-wp5-top6-precision-upgrade/results.json"
+    },
+    {
+     "order": -2,
+     "partner_graph": "D046",
+     "partner_stable_id": "501b542387e9d0cad60c2c4ffb8dcea1",
+     "file": "benchmarks/nl0-bubble-insertions-massive-hosts/fixtures/evaluations.json"
+    },
+    {
+     "order": -2,
+     "partner_graph": "D046",
+     "partner_stable_id": "501b542387e9d0cad60c2c4ffb8dcea1",
+     "file": "benchmarks/qqbar-topside-three-gluon-six/fixtures/independent-values.json"
+    },
+    {
+     "order": -2,
+     "partner_graph": "D046",
+     "partner_stable_id": "501b542387e9d0cad60c2c4ffb8dcea1",
+     "file": "benchmarks/qqbar-topside-three-gluon-six/fixtures/producer-values.json"
+    },
+    {
+     "order": -2,
+     "partner_graph": "D046",
+     "partner_stable_id": "501b542387e9d0cad60c2c4ffb8dcea1",
+     "file": "benchmarks/qqbar-topside-three-gluon-six/results.json"
+    },
+    {
+     "order": -2,
+     "partner_graph": "D071",
+     "partner_stable_id": "9432d686e045fc2b1d36f31ec12bbe82",
+     "file": "benchmarks/bubble-insertions-massive-boxes-stage1/fixtures/producer-R-public.json"
+    },
+    {
+     "order": -2,
+     "partner_graph": "D071",
+     "partner_stable_id": "9432d686e045fc2b1d36f31ec12bbe82",
+     "file": "benchmarks/bubble-insertions-massive-boxes-stage1/results.json"
+    },
+    {
+     "order": -2,
+     "partner_graph": "D071",
+     "partner_stable_id": "9432d686e045fc2b1d36f31ec12bbe82",
+     "file": "benchmarks/bubble-wp3-d0431-d0432-long-total/fixtures/inputs/released-stage1-results.json.gz"
+    },
+    {
+     "order": -2,
+     "partner_graph": "D033",
+     "partner_stable_id": "9c954a91858d921d9d170552e6657018",
+     "file": "benchmarks/qqbar-nl0-one-loop-products38/fixtures/producer-table.json.gz"
+    },
+    {
+     "order": -2,
+     "partner_graph": "D033",
+     "partner_stable_id": "9c954a91858d921d9d170552e6657018",
+     "file": "benchmarks/qqbar-nl0-one-loop-products38/fixtures/values.json.gz"
+    },
+    {
+     "order": -2,
+     "partner_graph": "D088",
+     "partner_stable_id": "f64392c8301e7f33396b1368fc4b0846",
+     "file": "benchmarks/nl0-bubble-insertions-massive-hosts/results.json"
+    },
+    {
+     "order": -2,
+     "partner_graph": "D375",
+     "partner_stable_id": "0b289f35394757c23f841e2efb955bfd",
+     "file": "intra-batch"
+    },
+    {
+     "order": -1,
+     "partner_graph": "D375",
+     "partner_stable_id": "0b289f35394757c23f841e2efb955bfd",
+     "file": "intra-batch"
+    }
+   ]
+  },
+  "D375": {
+   "tag": "eps_m1_shared_pole_verified_distinct",
+   "allowed_orders": [
+    -2,
+    -1
+   ],
+   "partners": [
+    {
+     "order": -2,
+     "partner_graph": "D037",
+     "partner_stable_id": "14132c80d37955d9958657d66a615018",
+     "file": "benchmarks/massless-host-bubble-insertions/results.json"
+    },
+    {
+     "order": -2,
+     "partner_graph": "D037",
+     "partner_stable_id": "14132c80d37955d9958657d66a615018",
+     "file": "benchmarks/qqbar-nl0-wp6-pentagon-bubbles/producer/runs/v5/massless-host-results-c4f8872.json.gz"
+    },
+    {
+     "order": -2,
+     "partner_graph": "D365",
+     "partner_stable_id": "2addccf07a855e108c4777fe733fe48b",
+     "file": "benchmarks/m8fe7e9b8b1-crossed-5line-famheavy-5graphs/README.md"
+    },
+    {
+     "order": -2,
+     "partner_graph": "D365",
+     "partner_stable_id": "2addccf07a855e108c4777fe733fe48b",
+     "file": "benchmarks/m8fe7e9b8b1-crossed-5line-famheavy-5graphs/results.json"
+    },
+    {
+     "order": -2,
+     "partner_graph": "D046",
+     "partner_stable_id": "501b542387e9d0cad60c2c4ffb8dcea1",
+     "file": "benchmarks/bubble-wp3-d0431-d0432-long-total/fixtures/inputs/nl0-evaluations.json.gz"
+    },
+    {
+     "order": -2,
+     "partner_graph": "D046",
+     "partner_stable_id": "501b542387e9d0cad60c2c4ffb8dcea1",
+     "file": "benchmarks/gg-topside6-wp5-top6-precision-upgrade/results.json"
+    },
+    {
+     "order": -2,
+     "partner_graph": "D046",
+     "partner_stable_id": "501b542387e9d0cad60c2c4ffb8dcea1",
+     "file": "benchmarks/nl0-bubble-insertions-massive-hosts/fixtures/evaluations.json"
+    },
+    {
+     "order": -2,
+     "partner_graph": "D046",
+     "partner_stable_id": "501b542387e9d0cad60c2c4ffb8dcea1",
+     "file": "benchmarks/qqbar-topside-three-gluon-six/fixtures/independent-values.json"
+    },
+    {
+     "order": -2,
+     "partner_graph": "D046",
+     "partner_stable_id": "501b542387e9d0cad60c2c4ffb8dcea1",
+     "file": "benchmarks/qqbar-topside-three-gluon-six/fixtures/producer-values.json"
+    },
+    {
+     "order": -2,
+     "partner_graph": "D046",
+     "partner_stable_id": "501b542387e9d0cad60c2c4ffb8dcea1",
+     "file": "benchmarks/qqbar-topside-three-gluon-six/results.json"
+    },
+    {
+     "order": -2,
+     "partner_graph": "D071",
+     "partner_stable_id": "9432d686e045fc2b1d36f31ec12bbe82",
+     "file": "benchmarks/bubble-insertions-massive-boxes-stage1/fixtures/producer-R-public.json"
+    },
+    {
+     "order": -2,
+     "partner_graph": "D071",
+     "partner_stable_id": "9432d686e045fc2b1d36f31ec12bbe82",
+     "file": "benchmarks/bubble-insertions-massive-boxes-stage1/results.json"
+    },
+    {
+     "order": -2,
+     "partner_graph": "D071",
+     "partner_stable_id": "9432d686e045fc2b1d36f31ec12bbe82",
+     "file": "benchmarks/bubble-wp3-d0431-d0432-long-total/fixtures/inputs/released-stage1-results.json.gz"
+    },
+    {
+     "order": -2,
+     "partner_graph": "D033",
+     "partner_stable_id": "9c954a91858d921d9d170552e6657018",
+     "file": "benchmarks/qqbar-nl0-one-loop-products38/fixtures/producer-table.json.gz"
+    },
+    {
+     "order": -2,
+     "partner_graph": "D033",
+     "partner_stable_id": "9c954a91858d921d9d170552e6657018",
+     "file": "benchmarks/qqbar-nl0-one-loop-products38/fixtures/values.json.gz"
+    },
+    {
+     "order": -2,
+     "partner_graph": "D088",
+     "partner_stable_id": "f64392c8301e7f33396b1368fc4b0846",
+     "file": "benchmarks/nl0-bubble-insertions-massive-hosts/results.json"
+    },
+    {
+     "order": -2,
+     "partner_graph": "D374",
+     "partner_stable_id": "79bbd5fc3658c79a622f45129e689801",
+     "file": "intra-batch"
+    },
+    {
+     "order": -1,
+     "partner_graph": "D374",
+     "partner_stable_id": "79bbd5fc3658c79a622f45129e689801",
+     "file": "intra-batch"
+    }
+   ]
+  },
+  "D0733": {
+   "tag": "eps_m1_shared_pole_verified_distinct",
+   "allowed_orders": [
+    -2,
+    -1
+   ],
+   "partners": [
+    {
+     "order": -2,
+     "partner_graph": "D0735",
+     "partner_stable_id": "0b9e127d19567a71bc7bf8d3537989f4",
+     "file": "benchmarks/m0d83a1568c-batchB2-5line-10graphs/results.json"
+    },
+    {
+     "order": -1,
+     "partner_graph": "D0735",
+     "partner_stable_id": "0b9e127d19567a71bc7bf8d3537989f4",
+     "file": "benchmarks/m0d83a1568c-batchB2-5line-10graphs/results.json"
+    },
+    {
+     "order": -2,
+     "partner_graph": "D0571",
+     "partner_stable_id": "81291ee9b1cc15b3d421571742022424",
+     "file": "benchmarks/gg-nl0-one-loop-products-stage2/fixtures/values.json.gz"
+    }
+   ]
+  },
+  "D1242": {
+   "tag": "eps_m1_shared_pole_verified_distinct",
+   "allowed_orders": [
+    -2,
+    -1
+   ],
+   "partners": [
+    {
+     "order": -2,
+     "partner_graph": "D1243",
+     "partner_stable_id": "1ab0b7f40b332118da3f02a0aa7f34cf",
+     "file": "benchmarks/m0d83a1568c-famheavy-5line-20graphs/results.json"
+    },
+    {
+     "order": -1,
+     "partner_graph": "D1243",
+     "partner_stable_id": "1ab0b7f40b332118da3f02a0aa7f34cf",
+     "file": "benchmarks/m0d83a1568c-famheavy-5line-20graphs/results.json"
+    },
+    {
+     "order": -2,
+     "partner_graph": "D0148",
+     "partner_stable_id": "7e0cddf10041a740b2f82d4005debeeb",
+     "file": "benchmarks/gg-factorized-top-current/fixtures/archived-weights.json.gz"
+    },
+    {
+     "order": -2,
+     "partner_graph": "D0148",
+     "partner_stable_id": "7e0cddf10041a740b2f82d4005debeeb",
+     "file": "benchmarks/gg-factorized-top-current/fixtures/archived_mu1-weights.json.gz"
+    },
+    {
+     "order": -2,
+     "partner_graph": "D1233",
+     "partner_stable_id": "9b5a24ceb4fae57411043f408a390b1f",
+     "file": "benchmarks/gg-nl0-one-loop-products-stage3-batchA-A2/fixtures/independent-sample.json.gz"
+    },
+    {
+     "order": -2,
+     "partner_graph": "D1233",
+     "partner_stable_id": "9b5a24ceb4fae57411043f408a390b1f",
+     "file": "benchmarks/gg-nl0-one-loop-products-stage3-batchA-A2/fixtures/producer-frozen/out/release/batchA-values.json.gz"
+    },
+    {
+     "order": -2,
+     "partner_graph": "D0744",
+     "partner_stable_id": "b46ede9f2b798ae48816c4bb05192fb5",
+     "file": "benchmarks/gg-nl0-one-loop-products-stage2/fixtures/values.json.gz"
+    }
+   ]
+  },
+  "D1829": {
+   "tag": "eps_m1_shared_pole_verified_distinct",
+   "allowed_orders": [
+    -1
+   ],
+   "partners": [
+    {
+     "order": -1,
+     "partner_graph": "D1831",
+     "partner_stable_id": "542cce1f042f773511b7ebbcbdf3e93a",
+     "file": "benchmarks/m0d83a1568c-batchB-5line-9graphs/results.json"
+    }
+   ]
+  },
+  "D196": {
+   "tag": "eps_m1_shared_pole_verified_distinct",
+   "allowed_orders": [
+    -2,
+    -1
+   ],
+   "partners": [
+    {
+     "order": -2,
+     "partner_graph": "D198",
+     "partner_stable_id": "69c6a00a240726773adb8090dcdc52ca",
+     "file": "benchmarks/m0d83a1568c-batchB-5line-9graphs/results.json"
+    },
+    {
+     "order": -1,
+     "partner_graph": "D198",
+     "partner_stable_id": "69c6a00a240726773adb8090dcdc52ca",
+     "file": "benchmarks/m0d83a1568c-batchB-5line-9graphs/results.json"
+    },
+    {
+     "order": -2,
+     "partner_graph": "D377",
+     "partner_stable_id": "9f56aad182bf5eb5bcb61bf8faa90f10",
+     "file": "benchmarks/m292c53ee32-b46-batchA-bank/fixtures/graphs/qqbar-two_loop_born-0/9f56aad182bf5eb5bcb61bf8faa90f10.json.gz"
+    },
+    {
+     "order": -2,
+     "partner_graph": "D377",
+     "partner_stable_id": "9f56aad182bf5eb5bcb61bf8faa90f10",
+     "file": "benchmarks/m292c53ee32-b46-batchA-bank/records/producer-record.json.gz"
+    },
+    {
+     "order": -2,
+     "partner_graph": "D377",
+     "partner_stable_id": "9f56aad182bf5eb5bcb61bf8faa90f10",
+     "file": "benchmarks/m292c53ee32-b46-batchA-bank/review/reviewer-values.json.gz"
+    }
+   ]
+  },
+  "D331": {
+   "tag": "eps_m1_shared_pole_verified_distinct",
+   "allowed_orders": [
+    -2,
+    -1
+   ],
+   "partners": [
+    {
+     "order": -2,
+     "partner_graph": "D332",
+     "partner_stable_id": "cc1dcf71c70549b60386e3c6e3ad9cf9",
+     "file": "benchmarks/m0d83a1568c-famheavy-5line-20graphs/results.json"
+    },
+    {
+     "order": -1,
+     "partner_graph": "D332",
+     "partner_stable_id": "cc1dcf71c70549b60386e3c6e3ad9cf9",
+     "file": "benchmarks/m0d83a1568c-famheavy-5line-20graphs/results.json"
+    },
+    {
+     "order": -2,
+     "partner_graph": "D101",
+     "partner_stable_id": "cd515a2b764694bf161e389525c7cc96",
+     "file": "benchmarks/qqbar-light-gluon-polarization14/results.json"
+    }
+   ]
+  },
+  "D3383": {
+   "tag": "eps_m1_shared_pole_verified_distinct",
+   "allowed_orders": [
+    -2,
+    -1
+   ],
+   "partners": [
+    {
+     "order": -2,
+     "partner_graph": "D3416",
+     "partner_stable_id": "399410554a043130f0dfdab19bbb7d85",
+     "file": "benchmarks/m0d83a1568c-famheavy-5line-20graphs/results.json"
+    },
+    {
+     "order": -1,
+     "partner_graph": "D3416",
+     "partner_stable_id": "399410554a043130f0dfdab19bbb7d85",
+     "file": "benchmarks/m0d83a1568c-famheavy-5line-20graphs/results.json"
+    }
+   ]
+  },
+  "D3398": {
+   "tag": "eps_m1_shared_pole_verified_distinct",
+   "allowed_orders": [
+    -2,
+    -1
+   ],
+   "partners": [
+    {
+     "order": -2,
+     "partner_graph": "D3420",
+     "partner_stable_id": "781e1246eff16598173953d0e0eb8ad1",
+     "file": "benchmarks/m0d83a1568c-famheavy-5line-20graphs/results.json"
+    },
+    {
+     "order": -1,
+     "partner_graph": "D3420",
+     "partner_stable_id": "781e1246eff16598173953d0e0eb8ad1",
+     "file": "benchmarks/m0d83a1568c-famheavy-5line-20graphs/results.json"
+    }
+   ]
+  }
+ },
+ "P4_allow_list_release_time_additions": [],
+ "guard_allow_list_normalised": {
+  "D1270": [
+   [
+    -2,
+    "re",
+    "benchmarks/bubble-wp3-d0431-d0432-long-total/fixtures/inputs/nl0-evaluations.json.gz"
+   ],
+   [
+    -2,
+    "re",
+    "benchmarks/gg-nl0-one-loop-products-stage2/fixtures/values.json.gz"
+   ],
+   [
+    -2,
+    "re",
+    "benchmarks/gg-topside6-wp5-top6-precision-upgrade/results.json"
+   ],
+   [
+    -2,
+    "re",
+    "benchmarks/m8fe7e9b8b1-batchB3-5line-6graphs/results.json"
+   ],
+   [
+    -2,
+    "re",
+    "benchmarks/massless-host-bubble-insertions/results.json"
+   ],
+   [
+    -2,
+    "re",
+    "benchmarks/nl0-bubble-insertions-massive-hosts/fixtures/evaluations.json"
+   ],
+   [
+    -2,
+    "re",
+    "benchmarks/nl0-bubble-insertions-massive-hosts/results-pilot.json"
+   ],
+   [
+    -2,
+    "re",
+    "benchmarks/qqbar-nl0-wp6-pentagon-bubbles/producer/runs/v5/massless-host-results-c4f8872.json.gz"
+   ],
+   [
+    -2,
+    "re",
+    "benchmarks/qqbar-topside-three-gluon-six/fixtures/gg-reference-dependence.json"
+   ],
+   [
+    -2,
+    "re",
+    "benchmarks/qqbar-topside-three-gluon-six/fixtures/independent-values.json"
+   ],
+   [
+    -2,
+    "re",
+    "benchmarks/qqbar-topside-three-gluon-six/fixtures/producer-values.json"
+   ],
+   [
+    -2,
+    "re",
+    "benchmarks/qqbar-topside-three-gluon-six/results.json"
+   ]
+  ],
+  "D1272": [
+   [
+    -2,
+    "re",
+    "benchmarks/bubble-wp3-d0431-d0432-long-total/fixtures/inputs/nl0-evaluations.json.gz"
+   ],
+   [
+    -2,
+    "re",
+    "benchmarks/gg-nl0-one-loop-products-stage2/fixtures/values.json.gz"
+   ],
+   [
+    -2,
+    "re",
+    "benchmarks/gg-topside6-wp5-top6-precision-upgrade/results.json"
+   ],
+   [
+    -2,
+    "re",
+    "benchmarks/m8fe7e9b8b1-batchB3-5line-6graphs/results.json"
+   ],
+   [
+    -2,
+    "re",
+    "benchmarks/massless-host-bubble-insertions/results.json"
+   ],
+   [
+    -2,
+    "re",
+    "benchmarks/nl0-bubble-insertions-massive-hosts/fixtures/evaluations.json"
+   ],
+   [
+    -2,
+    "re",
+    "benchmarks/nl0-bubble-insertions-massive-hosts/results-pilot.json"
+   ],
+   [
+    -2,
+    "re",
+    "benchmarks/qqbar-nl0-wp6-pentagon-bubbles/producer/runs/v5/massless-host-results-c4f8872.json.gz"
+   ],
+   [
+    -2,
+    "re",
+    "benchmarks/qqbar-topside-three-gluon-six/fixtures/gg-reference-dependence.json"
+   ],
+   [
+    -2,
+    "re",
+    "benchmarks/qqbar-topside-three-gluon-six/fixtures/independent-values.json"
+   ],
+   [
+    -2,
+    "re",
+    "benchmarks/qqbar-topside-three-gluon-six/fixtures/producer-values.json"
+   ],
+   [
+    -2,
+    "re",
+    "benchmarks/qqbar-topside-three-gluon-six/results.json"
+   ]
+  ],
+  "D1285": [
+   [
+    -2,
+    "re",
+    "benchmarks/bubble-wp3-d0431-d0432-long-total/fixtures/inputs/nl0-evaluations.json.gz"
+   ],
+   [
+    -2,
+    "re",
+    "benchmarks/gg-nl0-one-loop-products-stage2/fixtures/values.json.gz"
+   ],
+   [
+    -2,
+    "re",
+    "benchmarks/gg-topside6-wp5-top6-precision-upgrade/results.json"
+   ],
+   [
+    -2,
+    "re",
+    "benchmarks/massless-host-bubble-insertions/results.json"
+   ],
+   [
+    -2,
+    "re",
+    "benchmarks/nl0-bubble-insertions-massive-hosts/fixtures/evaluations.json"
+   ],
+   [
+    -2,
+    "re",
+    "benchmarks/nl0-bubble-insertions-massive-hosts/results-pilot.json"
+   ],
+   [
+    -2,
+    "re",
+    "benchmarks/qqbar-nl0-wp6-pentagon-bubbles/producer/runs/v5/massless-host-results-c4f8872.json.gz"
+   ],
+   [
+    -2,
+    "re",
+    "benchmarks/qqbar-topside-three-gluon-six/fixtures/gg-reference-dependence.json"
+   ],
+   [
+    -2,
+    "re",
+    "benchmarks/qqbar-topside-three-gluon-six/fixtures/independent-values.json"
+   ],
+   [
+    -2,
+    "re",
+    "benchmarks/qqbar-topside-three-gluon-six/fixtures/producer-values.json"
+   ],
+   [
+    -2,
+    "re",
+    "benchmarks/qqbar-topside-three-gluon-six/results.json"
+   ]
+  ],
+  "D1286": [
+   [
+    -2,
+    "re",
+    "benchmarks/bubble-wp3-d0431-d0432-long-total/fixtures/inputs/nl0-evaluations.json.gz"
+   ],
+   [
+    -2,
+    "re",
+    "benchmarks/gg-nl0-one-loop-products-stage2/fixtures/values.json.gz"
+   ],
+   [
+    -2,
+    "re",
+    "benchmarks/gg-topside6-wp5-top6-precision-upgrade/results.json"
+   ],
+   [
+    -2,
+    "re",
+    "benchmarks/massless-host-bubble-insertions/results.json"
+   ],
+   [
+    -2,
+    "re",
+    "benchmarks/nl0-bubble-insertions-massive-hosts/fixtures/evaluations.json"
+   ],
+   [
+    -2,
+    "re",
+    "benchmarks/nl0-bubble-insertions-massive-hosts/results-pilot.json"
+   ],
+   [
+    -2,
+    "re",
+    "benchmarks/qqbar-nl0-wp6-pentagon-bubbles/producer/runs/v5/massless-host-results-c4f8872.json.gz"
+   ],
+   [
+    -2,
+    "re",
+    "benchmarks/qqbar-topside-three-gluon-six/fixtures/gg-reference-dependence.json"
+   ],
+   [
+    -2,
+    "re",
+    "benchmarks/qqbar-topside-three-gluon-six/fixtures/independent-values.json"
+   ],
+   [
+    -2,
+    "re",
+    "benchmarks/qqbar-topside-three-gluon-six/fixtures/producer-values.json"
+   ],
+   [
+    -2,
+    "re",
+    "benchmarks/qqbar-topside-three-gluon-six/results.json"
+   ]
+  ],
+  "D359": [
+   [
+    -2,
+    "re",
+    "benchmarks/bubble-insertions-massive-boxes-stage1/fixtures/producer-R-public.json"
+   ],
+   [
+    -2,
+    "re",
+    "benchmarks/bubble-insertions-massive-boxes-stage1/results.json"
+   ],
+   [
+    -2,
+    "re",
+    "benchmarks/bubble-wp3-d0431-d0432-long-total/fixtures/inputs/nl0-evaluations.json.gz"
+   ],
+   [
+    -2,
+    "re",
+    "benchmarks/bubble-wp3-d0431-d0432-long-total/fixtures/inputs/released-stage1-results.json.gz"
+   ],
+   [
+    -2,
+    "re",
+    "benchmarks/gg-topside6-wp5-top6-precision-upgrade/results.json"
+   ],
+   [
+    -2,
+    "re",
+    "benchmarks/m8fe7e9b8b1-batchB1-5line-6graphs/results.json"
+   ],
+   [
+    -2,
+    "re",
+    "benchmarks/massless-host-bubble-insertions/results.json"
+   ],
+   [
+    -2,
+    "re",
+    "benchmarks/nl0-bubble-insertions-massive-hosts/fixtures/evaluations.json"
+   ],
+   [
+    -2,
+    "re",
+    "benchmarks/nl0-bubble-insertions-massive-hosts/results.json"
+   ],
+   [
+    -2,
+    "re",
+    "benchmarks/qqbar-nl0-one-loop-products38/fixtures/producer-table.json.gz"
+   ],
+   [
+    -2,
+    "re",
+    "benchmarks/qqbar-nl0-one-loop-products38/fixtures/values.json.gz"
+   ],
+   [
+    -2,
+    "re",
+    "benchmarks/qqbar-nl0-wp6-pentagon-bubbles/producer/runs/v5/massless-host-results-c4f8872.json.gz"
+   ],
+   [
+    -2,
+    "re",
+    "benchmarks/qqbar-topside-three-gluon-six/fixtures/independent-values.json"
+   ],
+   [
+    -2,
+    "re",
+    "benchmarks/qqbar-topside-three-gluon-six/fixtures/producer-values.json"
+   ],
+   [
+    -2,
+    "re",
+    "benchmarks/qqbar-topside-three-gluon-six/results.json"
+   ]
+  ],
+  "D361": [
+   [
+    -2,
+    "re",
+    "benchmarks/bubble-insertions-massive-boxes-stage1/fixtures/producer-R-public.json"
+   ],
+   [
+    -2,
+    "re",
+    "benchmarks/bubble-insertions-massive-boxes-stage1/results.json"
+   ],
+   [
+    -2,
+    "re",
+    "benchmarks/bubble-wp3-d0431-d0432-long-total/fixtures/inputs/nl0-evaluations.json.gz"
+   ],
+   [
+    -2,
+    "re",
+    "benchmarks/bubble-wp3-d0431-d0432-long-total/fixtures/inputs/released-stage1-results.json.gz"
+   ],
+   [
+    -2,
+    "re",
+    "benchmarks/gg-topside6-wp5-top6-precision-upgrade/results.json"
+   ],
+   [
+    -2,
+    "re",
+    "benchmarks/m8fe7e9b8b1-batchB1-5line-6graphs/results.json"
+   ],
+   [
+    -2,
+    "re",
+    "benchmarks/massless-host-bubble-insertions/results.json"
+   ],
+   [
+    -2,
+    "re",
+    "benchmarks/nl0-bubble-insertions-massive-hosts/fixtures/evaluations.json"
+   ],
+   [
+    -2,
+    "re",
+    "benchmarks/nl0-bubble-insertions-massive-hosts/results.json"
+   ],
+   [
+    -2,
+    "re",
+    "benchmarks/qqbar-nl0-one-loop-products38/fixtures/producer-table.json.gz"
+   ],
+   [
+    -2,
+    "re",
+    "benchmarks/qqbar-nl0-one-loop-products38/fixtures/values.json.gz"
+   ],
+   [
+    -2,
+    "re",
+    "benchmarks/qqbar-nl0-wp6-pentagon-bubbles/producer/runs/v5/massless-host-results-c4f8872.json.gz"
+   ],
+   [
+    -2,
+    "re",
+    "benchmarks/qqbar-topside-three-gluon-six/fixtures/independent-values.json"
+   ],
+   [
+    -2,
+    "re",
+    "benchmarks/qqbar-topside-three-gluon-six/fixtures/producer-values.json"
+   ],
+   [
+    -2,
+    "re",
+    "benchmarks/qqbar-topside-three-gluon-six/results.json"
+   ]
+  ],
+  "D374": [
+   [
+    -2,
+    "re",
+    "benchmarks/bubble-insertions-massive-boxes-stage1/fixtures/producer-R-public.json"
+   ],
+   [
+    -2,
+    "re",
+    "benchmarks/bubble-insertions-massive-boxes-stage1/results.json"
+   ],
+   [
+    -2,
+    "re",
+    "benchmarks/bubble-wp3-d0431-d0432-long-total/fixtures/inputs/nl0-evaluations.json.gz"
+   ],
+   [
+    -2,
+    "re",
+    "benchmarks/bubble-wp3-d0431-d0432-long-total/fixtures/inputs/released-stage1-results.json.gz"
+   ],
+   [
+    -2,
+    "re",
+    "benchmarks/gg-topside6-wp5-top6-precision-upgrade/results.json"
+   ],
+   [
+    -2,
+    "re",
+    "benchmarks/m8fe7e9b8b1-crossed-5line-famheavy-5graphs/README.md"
+   ],
+   [
+    -2,
+    "re",
+    "benchmarks/m8fe7e9b8b1-crossed-5line-famheavy-5graphs/results.json"
+   ],
+   [
+    -2,
+    "re",
+    "benchmarks/massless-host-bubble-insertions/results.json"
+   ],
+   [
+    -2,
+    "re",
+    "benchmarks/nl0-bubble-insertions-massive-hosts/fixtures/evaluations.json"
+   ],
+   [
+    -2,
+    "re",
+    "benchmarks/nl0-bubble-insertions-massive-hosts/results.json"
+   ],
+   [
+    -2,
+    "re",
+    "benchmarks/qqbar-nl0-one-loop-products38/fixtures/producer-table.json.gz"
+   ],
+   [
+    -2,
+    "re",
+    "benchmarks/qqbar-nl0-one-loop-products38/fixtures/values.json.gz"
+   ],
+   [
+    -2,
+    "re",
+    "benchmarks/qqbar-nl0-wp6-pentagon-bubbles/producer/runs/v5/massless-host-results-c4f8872.json.gz"
+   ],
+   [
+    -2,
+    "re",
+    "benchmarks/qqbar-topside-three-gluon-six/fixtures/independent-values.json"
+   ],
+   [
+    -2,
+    "re",
+    "benchmarks/qqbar-topside-three-gluon-six/fixtures/producer-values.json"
+   ],
+   [
+    -2,
+    "re",
+    "benchmarks/qqbar-topside-three-gluon-six/results.json"
+   ]
+  ],
+  "D375": [
+   [
+    -2,
+    "re",
+    "benchmarks/bubble-insertions-massive-boxes-stage1/fixtures/producer-R-public.json"
+   ],
+   [
+    -2,
+    "re",
+    "benchmarks/bubble-insertions-massive-boxes-stage1/results.json"
+   ],
+   [
+    -2,
+    "re",
+    "benchmarks/bubble-wp3-d0431-d0432-long-total/fixtures/inputs/nl0-evaluations.json.gz"
+   ],
+   [
+    -2,
+    "re",
+    "benchmarks/bubble-wp3-d0431-d0432-long-total/fixtures/inputs/released-stage1-results.json.gz"
+   ],
+   [
+    -2,
+    "re",
+    "benchmarks/gg-topside6-wp5-top6-precision-upgrade/results.json"
+   ],
+   [
+    -2,
+    "re",
+    "benchmarks/m8fe7e9b8b1-crossed-5line-famheavy-5graphs/README.md"
+   ],
+   [
+    -2,
+    "re",
+    "benchmarks/m8fe7e9b8b1-crossed-5line-famheavy-5graphs/results.json"
+   ],
+   [
+    -2,
+    "re",
+    "benchmarks/massless-host-bubble-insertions/results.json"
+   ],
+   [
+    -2,
+    "re",
+    "benchmarks/nl0-bubble-insertions-massive-hosts/fixtures/evaluations.json"
+   ],
+   [
+    -2,
+    "re",
+    "benchmarks/nl0-bubble-insertions-massive-hosts/results.json"
+   ],
+   [
+    -2,
+    "re",
+    "benchmarks/qqbar-nl0-one-loop-products38/fixtures/producer-table.json.gz"
+   ],
+   [
+    -2,
+    "re",
+    "benchmarks/qqbar-nl0-one-loop-products38/fixtures/values.json.gz"
+   ],
+   [
+    -2,
+    "re",
+    "benchmarks/qqbar-nl0-wp6-pentagon-bubbles/producer/runs/v5/massless-host-results-c4f8872.json.gz"
+   ],
+   [
+    -2,
+    "re",
+    "benchmarks/qqbar-topside-three-gluon-six/fixtures/independent-values.json"
+   ],
+   [
+    -2,
+    "re",
+    "benchmarks/qqbar-topside-three-gluon-six/fixtures/producer-values.json"
+   ],
+   [
+    -2,
+    "re",
+    "benchmarks/qqbar-topside-three-gluon-six/results.json"
+   ]
+  ],
+  "D0733": [
+   [
+    -2,
+    "im",
+    "benchmarks/m0d83a1568c-batchB2-5line-10graphs/results.json"
+   ],
+   [
+    -2,
+    "re",
+    "benchmarks/gg-nl0-one-loop-products-stage2/fixtures/values.json.gz"
+   ],
+   [
+    -2,
+    "re",
+    "benchmarks/m0d83a1568c-batchB2-5line-10graphs/results.json"
+   ],
+   [
+    -1,
+    "im",
+    "benchmarks/m0d83a1568c-batchB2-5line-10graphs/results.json"
+   ],
+   [
+    -1,
+    "re",
+    "benchmarks/m0d83a1568c-batchB2-5line-10graphs/results.json"
+   ]
+  ],
+  "D1242": [
+   [
+    -2,
+    "im",
+    "benchmarks/m0d83a1568c-famheavy-5line-20graphs/results.json"
+   ],
+   [
+    -2,
+    "re",
+    "benchmarks/gg-factorized-top-current/fixtures/archived-weights.json.gz"
+   ],
+   [
+    -2,
+    "re",
+    "benchmarks/gg-factorized-top-current/fixtures/archived_mu1-weights.json.gz"
+   ],
+   [
+    -2,
+    "re",
+    "benchmarks/gg-nl0-one-loop-products-stage2/fixtures/values.json.gz"
+   ],
+   [
+    -2,
+    "re",
+    "benchmarks/gg-nl0-one-loop-products-stage3-batchA-A2/fixtures/independent-sample.json.gz"
+   ],
+   [
+    -2,
+    "re",
+    "benchmarks/gg-nl0-one-loop-products-stage3-batchA-A2/fixtures/producer-frozen/out/release/batchA-values.json.gz"
+   ],
+   [
+    -2,
+    "re",
+    "benchmarks/m0d83a1568c-famheavy-5line-20graphs/results.json"
+   ],
+   [
+    -1,
+    "im",
+    "benchmarks/m0d83a1568c-famheavy-5line-20graphs/results.json"
+   ],
+   [
+    -1,
+    "re",
+    "benchmarks/m0d83a1568c-famheavy-5line-20graphs/results.json"
+   ]
+  ],
+  "D1829": [
+   [
+    -1,
+    "im",
+    "benchmarks/m0d83a1568c-batchB-5line-9graphs/results.json"
+   ],
+   [
+    -1,
+    "re",
+    "benchmarks/m0d83a1568c-batchB-5line-9graphs/results.json"
+   ]
+  ],
+  "D196": [
+   [
+    -2,
+    "im",
+    "benchmarks/m0d83a1568c-batchB-5line-9graphs/results.json"
+   ],
+   [
+    -2,
+    "re",
+    "benchmarks/m0d83a1568c-batchB-5line-9graphs/results.json"
+   ],
+   [
+    -2,
+    "re",
+    "benchmarks/m292c53ee32-b46-batchA-bank/fixtures/graphs/qqbar-two_loop_born-0/9f56aad182bf5eb5bcb61bf8faa90f10.json.gz"
+   ],
+   [
+    -2,
+    "re",
+    "benchmarks/m292c53ee32-b46-batchA-bank/records/producer-record.json.gz"
+   ],
+   [
+    -2,
+    "re",
+    "benchmarks/m292c53ee32-b46-batchA-bank/review/reviewer-values.json.gz"
+   ],
+   [
+    -1,
+    "im",
+    "benchmarks/m0d83a1568c-batchB-5line-9graphs/results.json"
+   ],
+   [
+    -1,
+    "re",
+    "benchmarks/m0d83a1568c-batchB-5line-9graphs/results.json"
+   ]
+  ],
+  "D331": [
+   [
+    -2,
+    "im",
+    "benchmarks/m0d83a1568c-famheavy-5line-20graphs/results.json"
+   ],
+   [
+    -2,
+    "re",
+    "benchmarks/m0d83a1568c-famheavy-5line-20graphs/results.json"
+   ],
+   [
+    -2,
+    "re",
+    "benchmarks/qqbar-light-gluon-polarization14/results.json"
+   ],
+   [
+    -1,
+    "im",
+    "benchmarks/m0d83a1568c-famheavy-5line-20graphs/results.json"
+   ],
+   [
+    -1,
+    "re",
+    "benchmarks/m0d83a1568c-famheavy-5line-20graphs/results.json"
+   ]
+  ],
+  "D3383": [
+   [
+    -2,
+    "im",
+    "benchmarks/m0d83a1568c-famheavy-5line-20graphs/results.json"
+   ],
+   [
+    -2,
+    "re",
+    "benchmarks/m0d83a1568c-famheavy-5line-20graphs/results.json"
+   ],
+   [
+    -1,
+    "im",
+    "benchmarks/m0d83a1568c-famheavy-5line-20graphs/results.json"
+   ],
+   [
+    -1,
+    "re",
+    "benchmarks/m0d83a1568c-famheavy-5line-20graphs/results.json"
+   ]
+  ],
+  "D3398": [
+   [
+    -2,
+    "im",
+    "benchmarks/m0d83a1568c-famheavy-5line-20graphs/results.json"
+   ],
+   [
+    -2,
+    "re",
+    "benchmarks/m0d83a1568c-famheavy-5line-20graphs/results.json"
+   ],
+   [
+    -1,
+    "im",
+    "benchmarks/m0d83a1568c-famheavy-5line-20graphs/results.json"
+   ],
+   [
+    -1,
+    "re",
+    "benchmarks/m0d83a1568c-famheavy-5line-20graphs/results.json"
+   ]
+  ]
+ },
+ "release_allow_list_note": "binding: the only tolerated repository matches of this package's values are the pole-order (eps^<0) matches listed in guard_allow_list_normalised (graph, order, part, file), which is the certified P4_allow_list reduced to exact-exponent matches plus the release-time additions; finite orders (eps^0, eps^+1) are never allow-listed",
+ "intra_batch_disclosures": [
+  {
+   "pair": [
+    "D1270",
+    "D1272"
+   ],
+   "kind": "intra_batch_shared_pole_verified_distinct",
+   "orders": [
+    -2,
+    -1
+   ],
+   "stable_ids": [
+    "14818ac759a899a0c97b29349185ae3f",
+    "f9d8d9e50c95f0a8082ffeb1d194a5f7"
+   ],
+   "stable_ids_distinct": true,
+   "certification_record": {
+    "orders": [
+     -2,
+     -1
+    ],
+    "max_matching_digits": 39
+   },
+   "statement": "shared pole at the listed orders only; finite orders differ beyond the combined u_abs; distinct stable IDs kept"
+  },
+  {
+   "pair": [
+    "D1285",
+    "D1286"
+   ],
+   "kind": "intra_batch_shared_pole_verified_distinct",
+   "orders": [
+    -2,
+    -1
+   ],
+   "stable_ids": [
+    "751cb8d8e8ecf1c4d8acab2936570247",
+    "0408b79e8eaeb00c229cb9fd4d89b683"
+   ],
+   "stable_ids_distinct": true,
+   "certification_record": {
+    "orders": [
+     -2,
+     -1
+    ],
+    "max_matching_digits": 39
+   },
+   "statement": "shared pole at the listed orders only; finite orders differ beyond the combined u_abs; distinct stable IDs kept"
+  },
+  {
+   "pair": [
+    "D359",
+    "D361"
+   ],
+   "kind": "intra_batch_shared_pole_verified_distinct",
+   "orders": [
+    -2,
+    -1
+   ],
+   "stable_ids": [
+    "5771e1202771064675358ac92e4209d1",
+    "c98df983c23c1f3ee05f16ad63164149"
+   ],
+   "stable_ids_distinct": true,
+   "certification_record": {
+    "orders": [
+     -2,
+     -1
+    ],
+    "max_matching_digits": 40
+   },
+   "statement": "shared pole at the listed orders only; finite orders differ beyond the combined u_abs; distinct stable IDs kept"
+  },
+  {
+   "pair": [
+    "D374",
+    "D375"
+   ],
+   "kind": "intra_batch_shared_pole_verified_distinct",
+   "orders": [
+    -2,
+    -1
+   ],
+   "stable_ids": [
+    "79bbd5fc3658c79a622f45129e689801",
+    "0b289f35394757c23f841e2efb955bfd"
+   ],
+   "stable_ids_distinct": true,
+   "certification_record": {
+    "orders": [
+     -2,
+     -1
+    ],
+    "max_matching_digits": 39
+   },
+   "statement": "shared pole at the listed orders only; finite orders differ beyond the combined u_abs; distinct stable IDs kept"
+  }
+ ],
+ "graph_values_sha256": {
+  "14818ac759a899a0c97b29349185ae3f": {
+   "gg-two_loop_born-0": "ec8decb0c52e26e41e70db85f24991ed199b425afec8d18604429e1c5f55e305"
+  },
+  "f9d8d9e50c95f0a8082ffeb1d194a5f7": {
+   "gg-two_loop_born-0": "d85229963070ab8c312f1d41944ee81ca8c910b0a4b811097ef61b6f54cfd381"
+  },
+  "751cb8d8e8ecf1c4d8acab2936570247": {
+   "gg-two_loop_born-0": "575af4bd0b93f4c53037b5569fba0387b69920b3b73d77d44cbdb9ee6c01714e"
+  },
+  "0408b79e8eaeb00c229cb9fd4d89b683": {
+   "gg-two_loop_born-0": "08d21c5db2a6becaa827334d5fa91772437aa36bf194720669f6cfcaca775878"
+  },
+  "5771e1202771064675358ac92e4209d1": {
+   "qqbar-two_loop_born-0": "ab35da0062def199a7ea53701dc3906f65afbd5212506cce9bd76a254f426588"
+  },
+  "c98df983c23c1f3ee05f16ad63164149": {
+   "qqbar-two_loop_born-0": "663c0c1f3d0da1ad720f2ef52ad847b99856dfe3be04f8f8227a0e2667b84c8f"
+  },
+  "79bbd5fc3658c79a622f45129e689801": {
+   "qqbar-two_loop_born-0": "2eb215ec3f9e1817836c0c47ab26746683a4e375bff5d05a36a2dad6b1b77076"
+  },
+  "0b289f35394757c23f841e2efb955bfd": {
+   "qqbar-two_loop_born-0": "b35aba877eefbdee4a1bc5d1112ab7fe437126fb4b0bdf51a4cde50a4a559ac6"
+  },
+  "ecb2fb9060a1afc1738154410d63afe0": {
+   "gg-two_loop_born-0": "423ee856c0a5f4cba838ace451356780404948fc21f7217d244d53c2e1dc6948"
+  },
+  "9cf3a154ef00c7aefde618c6e5110fcd": {
+   "gg-two_loop_born-0": "471abb60b87adadfe6003c696f7f4071b3d6b1ce7270c32478f91af4ab97892f"
+  },
+  "b02608e3b20cacd768b77e96e247d5c8": {
+   "gg-two_loop_born-0": "a7730e17ee3926ea3fbc6deb0345434ce26d46f66510e90ef480ede29b99b7b5"
+  },
+  "860b72da9e4a5a3b4a667418207e6ae6": {
+   "qqbar-two_loop_born-0": "4535ac34e37a3fd452cb9d676d2ecaeb2e855264eb418e2a16c6b70ac5306858"
+  },
+  "8a4c7f1971296e9cbf909cac3c2848a7": {
+   "qqbar-two_loop_born-0": "c42d0b3c82d33aa7d77c4ca23634e062c05331f69ebf8434bcb7e18f34004362"
+  },
+  "8c217adca388ccc6f6922770aac21b8f": {
+   "gg-two_loop_born-0": "2775de60d1c5cce5bda8c819d369e3e9aa3060ecc23f3c9678864a368386574b"
+  },
+  "1b9fa166e7fa974457a1f86a233fe6c5": {
+   "gg-two_loop_born-0": "3ae71c76dbffc4dc8fb88e10b985709ccf4548d8ee27c2f57c7528cee5aee731"
+  }
+ },
+ "files_sha256": {
+  "README.md": "8793ce795f82214e9d3452ef8a4c8d2384e936b52e0b0ece1e909b090fe2170e",
+  "results.json": "e9f833eae608b6ca780b22b574d793c94116b83b37385f0950199f9d9ad3b84f",
+  "identity.json": "8ef8c1e944ee38e85f2e065ab55d672aeb0eb4fb0bf1082f513520a51612af40",
+  "catalogue_entries.json": "13a62890729349177b73afffd9abdc89c5939ae33b4c99b589d351312dedaed5",
+  "verify.py": "0fa0a42d4760c73ef71630510f57289a18b440835f5c45e21a4075d86a120ce2"
+ }
+}

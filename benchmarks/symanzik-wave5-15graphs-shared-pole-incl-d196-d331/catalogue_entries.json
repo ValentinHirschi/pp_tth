@@ -1,0 +1,248 @@
+{
+ "failed_or_unmet_first": [
+  "Excluded from this package (zero double publication): the 12 M4b7a9e1755 graphs D2954, D2974, D3218, D3238, D5035, D5108, D5182, D5186, D5344, D5368, D5465, D5487 of the same certification are being certified separately and carry no values here; the 12 M196db5ca9a / M7eb61ca3e7 graphs of the certification's excluded partition are already public in benchmarks/frontF-wave4-12graphs-m196db-m7eb6.",
+  "q qbar leading-N_c^2: D196 and D331 (Md553a7978f, FamHeavy) are q qbar leading-N_c^2 graphs; with D355 and D371 (benchmarks/md553a7978f-le6-first2-qqbar-d355-d371) and D184 and D333 (benchmarks/symanzik-wave4-66graphs-shared-pole) they close 6/6 Md553a7978f <=6-line q qbar leading-N_c^2 graphs and move the census 194 -> 196 / 214 (91.6%). The 194 baseline is 192 (recorded by benchmarks/md553a7978f-le6-first2-qqbar-d355-d371) plus D184 and D333; the census membership of the other q qbar graphs of this release is the certification's statement and was not recomputed here.",
+  "Release-time overlap re-scan at a547f750 (the base of this release; it includes benchmarks/frontF-wave4-12graphs-m196db-m7eb6): one linear pass over 6,359 tracked files (4668 plain, 1682 gz, 9 xz; 2,638,321,640 bytes decoded, 0 read errors), tuple keys (decimal exponent, 11-digit prefix), Re and Im separately, every chart and order eps^-8..+1, all 59 graphs of the release at once; synthetic (plain, gzip, xz, bzip2, x10 mantissa) and real-container (plain, gzip, xz) positive controls fired. This package: 3976 token matches at 12 or more digits (960 at 16 or more), all at pole orders and all inside the normalised allow-list; 0 eps^0 / eps^+1 matches; 0 numerical-zero-order matches; 0 undocumented matches.",
+  "Exponent-stripped (x10^k) mantissa-only relations at pole orders, informational and not value overlaps: D331 eps^-2 re x10^-16 (same sign, 15 digits) in benchmarks/qqbar-light-gluon-polarization14/results.json; D359 eps^-2 re x10^1 (opposite sign, 15 digits) in benchmarks/massless-host-bubble-insertions/results.json; D359 eps^-2 re x10^1 (opposite sign, 15 digits) in benchmarks/qqbar-nl0-wp6-pentagon-bubbles/producer/runs/v5/massless-host-results-c4f8872.json.gz; D361 eps^-2 re x10^1 (opposite sign, 15 digits) in benchmarks/massless-host-bubble-insertions/results.json; D361 eps^-2 re x10^1 (opposite sign, 15 digits) in benchmarks/qqbar-nl0-wp6-pentagon-bubbles/producer/runs/v5/massless-host-results-c4f8872.json.gz; D374 eps^-2 re x10^1 (opposite sign, 15 digits) in benchmarks/massless-host-bubble-insertions/results.json; D374 eps^-2 re x10^1 (opposite sign, 15 digits) in benchmarks/qqbar-nl0-wp6-pentagon-bubbles/producer/runs/v5/massless-host-results-c4f8872.json.gz; D375 eps^-2 re x10^1 (opposite sign, 15 digits) in benchmarks/massless-host-bubble-insertions/results.json; D375 eps^-2 re x10^1 (opposite sign, 15 digits) in benchmarks/qqbar-nl0-wp6-pentagon-bubbles/producer/runs/v5/massless-host-results-c4f8872.json.gz; 0 of them are the certified ones; new at release time: 9 (D331, D359, D361, D374, D375). 0 at eps^0 / eps^+1.",
+  "Within-u_abs agreements between graphs of this package: 5 pairs; 4 are disclosed intra-batch pairs; the others are chance agreements of individual entries, listed in within_u_abs_coincidences (not shared values).",
+  "Precision: worst eps^0 u_rel (max over the four charts) is 8.5739e-04 (D1829); every graph is at or below the 1e-3 release cut. Outward u_abs: all 600 chart x order entries carry the certified three-significant-digit outward u_abs and zero flags (value parity with the producer: 0 differences; 0 shortfalls; 0 zero-floor violations).",
+  "Certifier strings carried with worker tags or internal role codes removed (meaning unchanged): 7 strings reworded; the certified allow-list block is carried with that rewording only, and its SHA-256 is pinned in verify.py.",
+  "Dashboard not updated by this commit (by design): 15 pending moves for the dashboard steward after the moves of frontF-wave3-mc49b-4graphs, frontF-wave4-12graphs-m196db-m7eb6, frontF-m1f895-d3402-d3408-2graphs, frontJE-qqbar-md5b-d403-d417-eps0-2graphs, frontF-part3-m9eb-4graphs, symanzik-wave5-36graphs-zero-overlap; public two-loop 2,878 -> 2,893 / 4,482 (64.5%), open 1,604 -> 1,589."
+ ],
+ "schema": "symanzik-wave5-15graphs-shared-pole-incl-d196-d331/catalogue-entries/v1",
+ "note": "15 bare single-graph two-loop n_l^0 Born interferences at the archived 500 GeV event (9 gg, 6 q qbar), Symanzik wave 5 sets 2 and 3 (shared poles), including the q qbar leading-N_c^2 graphs D196 and D331 of Md553a7978f.",
+ "sources": [
+  {
+   "id": "symanzik-wave5-15graphs-shared-pole-incl-d196-d331-readme",
+   "title": "Symanzik wave 5: 15 shared-pole graphs (9 gg + 6 q qbar) incl. the q qbar leading-N_c^2 graphs D196 and D331 \u00b7 README",
+   "path": "benchmarks/symanzik-wave5-15graphs-shared-pole-incl-d196-d331/README.md",
+   "revision": null
+  }
+ ],
+ "labels": {
+  "producer_model": "GPT 6.3 Astra",
+  "reviewer_models": [
+   "Claude Opus 5.5"
+  ],
+  "credits": {
+   "producer": "GPT 6.3 Astra (Symanzik wave 5 global harvest: RustRed reductions, exact Symanzik (U, F) master reuse from RustFlow banks, hkc contraction)",
+   "independent_cross_model_certification": "Claude Opus 5.5 (independent fresh-context cross-model certification at fc30cbbc: 15/15 release_shared_pole_allowlist, 0 withhold)",
+   "release_packaging": "Claude Opus 5.5",
+   "clean_room_numerator_checks": "none (single numerator exporter)"
+  },
+  "verdict": "15/15 release_shared_pole_allowlist, 0 withhold",
+  "release_authorization": "AUTHORIZED for public benchmark release by the independent cross-model certification of Claude Opus 5.5 (15/15 release_shared_pole_allowlist, 0 withhold), with the certified allow-list and all 9 required standing labels carried verbatim (worker tags removed), re-scanned at a547f750 by the release steward.",
+  "standing_labels": [
+   "Bare, gauge-dependent single-graph Born interference at archived500 only (4 charts exp|raw x mu=mt|mu2=1, eps^-8..+1). No channel totals or counterterms.",
+   "One numerator exporter. Stored RustRed fresh primes 900 and 901 re-verified twice (Python big-int re-evaluation of ff.json and the pinned hkc_v2 probe), 742,764 residues, 0 mismatches; they share the reduction checkpoint. No independent IBP reduction.",
+   "Single RustFlow engine family. Fits A and B do not provide independent solver validation. Master reuse relies on exact Symanzik (U,F) identities (2170 bank masters, 226 keys incl. 61 new Wave-5 keys, 0 failures); 11 one-loop-product keys match closed forms.",
+   "Keep three-significant-digit outward u_abs and zero flags in all four charts, eps^-8 through +1, from u_abs_outward_3sig_eps_m8_p1 in this manifest. Master reads are restricted to -4 through +3. Digits beyond u_abs are informational.",
+   "Keep distinct stable IDs for the 17 intra-batch closed-top-loop orientation-mirror pairs (identical values) and disclose every intra-batch shared-pole pair listed in intra_batch_pairs. Only the listed pole partners (eps^-2, eps^-1) are allowed, never eps^0 or eps^+1.",
+   "Shared-pole graphs: every eps^-1/eps^-2 partner is a different graph (distinct stable ID, structural discriminator, and our finite parts appear nowhere at fc30cbbc). Shared poles are expected from common sub-divergence / IR structure.",
+   "D196 and D331 (Md553a7978f, qqbar leading-Nc^2): Md553a7978f <=6-line qqbar leading-Nc^2 graph: with D355, D371 (released) and D184, D333 (Wave 4 released) this closes 6/6 Md553a7978f <=6-line and moves qqbar leading-Nc^2 from 194 to 196 / 214 (91.6%) once the release publishes it.",
+   "Empirical uncertainties. Values (re, im) are the GPT 6.3 Astra producer values pinned in input_sha256; the independent 210-digit re-contraction agrees to >= 184.6 digits of scale and the pinned hkc_v2 rerun reproduces them bit for bit.",
+   "Excluded here and certified elsewhere: the 12 Front F graphs M196db5ca9a (8) + M7eb61ca3e7 (4) were certified separately and are published in benchmarks/frontF-wave4-12graphs-m196db-m7eb6; they are not part of this release."
+  ]
+ },
+ "dashboard_moves": {
+  "families": [
+   "M18f5b86037",
+   "M6df38ffde1",
+   "Md553a7978f"
+  ],
+  "new_graph_count": 15,
+  "applies_after": [
+   "benchmarks/frontF-wave3-mc49b-4graphs",
+   "benchmarks/frontF-wave4-12graphs-m196db-m7eb6",
+   "benchmarks/frontF-m1f895-d3402-d3408-2graphs",
+   "benchmarks/frontJE-qqbar-md5b-d403-d417-eps0-2graphs",
+   "benchmarks/frontF-part3-m9eb-4graphs",
+   "benchmarks/symanzik-wave5-36graphs-zero-overlap"
+  ],
+  "cells": {
+   "gg-two_loop_born-0": {
+    "new": 9,
+    "complete_before": 1911,
+    "complete_after": 1920,
+    "total": 3313
+   },
+   "qqbar-two_loop_born-0": {
+    "new": 6,
+    "complete_before": 437,
+    "complete_after": 443,
+    "total": 639
+   }
+  },
+  "public_two_loop": {
+   "complete_before": 2878,
+   "complete_after": 2893,
+   "total": 4482
+  },
+  "family_after": {
+   "gg-two_loop_born-0/M18f5b86037": {
+    "dashboard_n_l0_graphs_of_family_in_cell": 12,
+    "public_before_this_package": 0,
+    "this_package": 2,
+    "public_after": 2,
+    "open_after": 10
+   },
+   "gg-two_loop_born-0/M6df38ffde1": {
+    "dashboard_n_l0_graphs_of_family_in_cell": 12,
+    "public_before_this_package": 0,
+    "this_package": 2,
+    "public_after": 2,
+    "open_after": 10
+   },
+   "gg-two_loop_born-0/Md553a7978f": {
+    "dashboard_n_l0_graphs_of_family_in_cell": 52,
+    "public_before_this_package": 19,
+    "this_package": 5,
+    "public_after": 24,
+    "open_after": 28
+   },
+   "qqbar-two_loop_born-0/M18f5b86037": {
+    "dashboard_n_l0_graphs_of_family_in_cell": 4,
+    "public_before_this_package": 0,
+    "this_package": 2,
+    "public_after": 2,
+    "open_after": 2
+   },
+   "qqbar-two_loop_born-0/M6df38ffde1": {
+    "dashboard_n_l0_graphs_of_family_in_cell": 4,
+    "public_before_this_package": 0,
+    "this_package": 2,
+    "public_after": 2,
+    "open_after": 2
+   },
+   "qqbar-two_loop_born-0/Md553a7978f": {
+    "dashboard_n_l0_graphs_of_family_in_cell": 16,
+    "public_before_this_package": 4,
+    "this_package": 2,
+    "public_after": 6,
+    "open_after": 10
+   }
+  },
+  "graphs": [
+   {
+    "display_name": "D1270",
+    "stable_id": "14818ac759a899a0c97b29349185ae3f",
+    "cell": "gg-two_loop_born-0",
+    "integral_family": "M18f5b86037",
+    "from": "not_started",
+    "to": "complete (release with label)"
+   },
+   {
+    "display_name": "D1272",
+    "stable_id": "f9d8d9e50c95f0a8082ffeb1d194a5f7",
+    "cell": "gg-two_loop_born-0",
+    "integral_family": "M6df38ffde1",
+    "from": "not_started",
+    "to": "complete (release with label)"
+   },
+   {
+    "display_name": "D1285",
+    "stable_id": "751cb8d8e8ecf1c4d8acab2936570247",
+    "cell": "gg-two_loop_born-0",
+    "integral_family": "M6df38ffde1",
+    "from": "not_started",
+    "to": "complete (release with label)"
+   },
+   {
+    "display_name": "D1286",
+    "stable_id": "0408b79e8eaeb00c229cb9fd4d89b683",
+    "cell": "gg-two_loop_born-0",
+    "integral_family": "M18f5b86037",
+    "from": "not_started",
+    "to": "complete (release with label)"
+   },
+   {
+    "display_name": "D359",
+    "stable_id": "5771e1202771064675358ac92e4209d1",
+    "cell": "qqbar-two_loop_born-0",
+    "integral_family": "M18f5b86037",
+    "from": "not_started",
+    "to": "complete (release with label)"
+   },
+   {
+    "display_name": "D361",
+    "stable_id": "c98df983c23c1f3ee05f16ad63164149",
+    "cell": "qqbar-two_loop_born-0",
+    "integral_family": "M6df38ffde1",
+    "from": "not_started",
+    "to": "complete (release with label)"
+   },
+   {
+    "display_name": "D374",
+    "stable_id": "79bbd5fc3658c79a622f45129e689801",
+    "cell": "qqbar-two_loop_born-0",
+    "integral_family": "M6df38ffde1",
+    "from": "not_started",
+    "to": "complete (release with label)"
+   },
+   {
+    "display_name": "D375",
+    "stable_id": "0b289f35394757c23f841e2efb955bfd",
+    "cell": "qqbar-two_loop_born-0",
+    "integral_family": "M18f5b86037",
+    "from": "not_started",
+    "to": "complete (release with label)"
+   },
+   {
+    "display_name": "D0733",
+    "stable_id": "ecb2fb9060a1afc1738154410d63afe0",
+    "cell": "gg-two_loop_born-0",
+    "integral_family": "Md553a7978f",
+    "from": "not_started",
+    "to": "complete (release with label)"
+   },
+   {
+    "display_name": "D1242",
+    "stable_id": "9cf3a154ef00c7aefde618c6e5110fcd",
+    "cell": "gg-two_loop_born-0",
+    "integral_family": "Md553a7978f",
+    "from": "not_started",
+    "to": "complete (release with label)"
+   },
+   {
+    "display_name": "D1829",
+    "stable_id": "b02608e3b20cacd768b77e96e247d5c8",
+    "cell": "gg-two_loop_born-0",
+    "integral_family": "Md553a7978f",
+    "from": "not_started",
+    "to": "complete (release with label)"
+   },
+   {
+    "display_name": "D196",
+    "stable_id": "860b72da9e4a5a3b4a667418207e6ae6",
+    "cell": "qqbar-two_loop_born-0",
+    "integral_family": "Md553a7978f",
+    "from": "not_started",
+    "to": "complete (release with label)"
+   },
+   {
+    "display_name": "D331",
+    "stable_id": "8a4c7f1971296e9cbf909cac3c2848a7",
+    "cell": "qqbar-two_loop_born-0",
+    "integral_family": "Md553a7978f",
+    "from": "not_started",
+    "to": "complete (release with label)"
+   },
+   {
+    "display_name": "D3383",
+    "stable_id": "8c217adca388ccc6f6922770aac21b8f",
+    "cell": "gg-two_loop_born-0",
+    "integral_family": "Md553a7978f",
+    "from": "not_started",
+    "to": "complete (release with label)"
+   },
+   {
+    "display_name": "D3398",
+    "stable_id": "1b9fa166e7fa974457a1f86a233fe6c5",
+    "cell": "gg-two_loop_born-0",
+    "integral_family": "Md553a7978f",
+    "from": "not_started",
+    "to": "complete (release with label)"
+   }
+  ]
+ }
+}
