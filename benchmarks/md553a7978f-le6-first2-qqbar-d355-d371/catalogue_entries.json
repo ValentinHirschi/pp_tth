@@ -1,0 +1,158 @@
+{
+ "schema": "md553a7978f-le6-first2-qqbar-d355-d371/catalogue-entries/v1",
+ "failed_or_unmet_first": [
+  "Published u_abs is adjusted at release by outward ceiling rounding. The producer formatted u_abs by round-to-nearest to 3 significant digits, which left the printed u_abs below the exact propagated u_abs on 12/20 chart x order entries of D355 (max 0.217%) and 8/20 of D371 (max 0.300%). This package recomputes the exact propagated u_abs from the pinned producer exact Laurent weights and the certified master-bank comparison errors (the producer's own propagation rule, licensed Symbolica at 1400 bits) and publishes it rounded up (ROUND_CEILING) to 3 significant digits, so the published u_abs is >= the exact propagated u_abs on 20/20 entries of each graph; every central value is identical to the certified producer value. The recomputation reproduces the certification's 12 / 8 shortfall counts, its maximal shortfalls and its 8 quoted exact u_abs samples; verify.py checks the ceiling, the bound and the producer's round-to-nearest relation entry by entry.",
+  "Printed central values carry 50 significant digits (as certified); their half-ULP print rounding (up to 5e-56 absolute on the eps^0 entries) exceeds u_abs on nonzero components, so the printed numbers are exact to 50 significant digits, not to u_abs; u_abs bounds the unrounded contraction. Each entry carries its half-ULP print bound half_ulp_print; use u_abs + half_ulp_print as the uncertainty of the printed number.",
+  "Clean-room numerator certification (GPT 6.3 Astra) is PASS-WITH-FINDINGS: the strict first-shot gate was unmet (a gamma-sandwich ordering bug in the check's own recurrence, fixed globally across all 10 graphs; 40/40 exact D = 4..7 and 80/80 modular matches after the fix, 0 unexplained mismatches); D355 lost blind eligibility through a pre-freeze schema inspection, D371 remained blind.",
+  "Public graph calibration was reached only on D1266 / D1282 (gg, mask 188, same 8-master banks) at 15.07 / 15.00 minimum digits, limited by the public delta (~2e-15); the >= 44-digit calibration on D351 / D368 was skipped because stock RustFlow stops on their line-0 masters (no convergence, then the Taylor step budget max_steps). The high-precision master claim rests on RustFlow's two-profile comparison, a 109-digit independent-route cross-check and the certification's independent 250-digit exact analytic Gauss 2F1 proof of all 8 masters per chart (master-bank contraction against the exact analytic masters: 112.54 / 110.25 minimum digits for D355 / D371; 0 ULP violations).",
+  "Explained physics coincidence below 16 digits: the published one-loop-product graphs D352 and D367 (benchmarks/qqbar-nl0-one-loop-products-stage2) share the exact UV 1/eps^2 double pole with D355 (14.41 digits) and D371 (15.48 digits), while their eps^-1 and eps^0 are completely distinct; this independently corroborates sign, colour, normalisation and chart. The release's full overlap scan finds 0 matches at 16 or more significant digits anywhere in the repository (all 112 hits at 12 digits are these eps^-2 coincidences).",
+  "Scope: single archived500 event; orders eps^-4..eps^0 only (eps^+1 not computed: it would need master order +2 beyond the bank's certified ceiling eps^+1; eps^-8..eps^-5 not printed); bare unaveraged signed doubled Born interference in GeV^-2; full SU(3) graph values (colour C_F C_A), isolated leading-colour coefficients withheld.",
+  "Master bank not shipped (provenance digest only): the 8 sector-188 masters per chart (FamId, FamHeavy), certified eps^-4..eps^+1 at archived500. The producer JSON artifacts compute content_sha256 by a two-key exclusion (content_sha256 and content_sha256_rule), matching their declared rule but not the canonical single-key rule; this release pins their file digests and their declared-rule content digests.",
+  "Producer harvest 2/6: the Md553a7978f q qbar leading-N_c^2 graphs D184, D196, D333 and D331 stay open; the producer's deviations (RustFlow failures on line-0 and 6-line masters, a stopped 6-line bank, an earlier measure label corrected) are disclosed below; none changes a released value.",
+  "The D355 and D371 stable ids appear before this package only without values in the dashboard tables (status not_started); the full overlap scan ran at the package-1 commit (the base revision of this package)."
+ ],
+ "note": "2 q qbar n_l^0 leading-N_c^2 graphs of Md553a7978f released with label as full SU(3) graph values (D355 FamId, D371 FamHeavy), the family's first public q qbar graphs; q qbar leading N_c^2 support 190 -> 192 / 214; producer and release packaging Claude Opus 5.5, fast-track HEPKit-only certification Gemini 4 Neon, clean-room numerators GPT 6.3 Astra; u_abs published with outward ceiling rounding",
+ "sources": [
+  {
+   "id": "md553a7978f-le6-first2-qqbar-d355-d371-readme",
+   "title": "Md553a7978f first q qbar leading-N_c^2 graphs (D355, D371; release with label) · README",
+   "path": "benchmarks/md553a7978f-le6-first2-qqbar-d355-d371/README.md",
+   "revision": null
+  },
+  {
+   "id": "md553a7978f-le6-first2-qqbar-d355-d371-results",
+   "title": "Md553a7978f first q qbar leading-N_c^2 graphs (D355, D371; release with label) · results: values, uncertainties, labels, disclosures, findings, dispositions, overlap",
+   "path": "benchmarks/md553a7978f-le6-first2-qqbar-d355-d371/results.json",
+   "revision": null
+  },
+  {
+   "id": "md553a7978f-le6-first2-qqbar-d355-d371-identity",
+   "title": "Md553a7978f first q qbar leading-N_c^2 graphs (D355, D371; release with label) · identity, counts, overlap registry and explained coincidences",
+   "path": "benchmarks/md553a7978f-le6-first2-qqbar-d355-d371/identity.json",
+   "revision": null
+  },
+  {
+   "id": "md553a7978f-le6-first2-qqbar-d355-d371-manifest",
+   "title": "Md553a7978f first q qbar leading-N_c^2 graphs (D355, D371; release with label) · pins and digests",
+   "path": "benchmarks/md553a7978f-le6-first2-qqbar-d355-d371/manifest.json",
+   "revision": null
+  },
+  {
+   "id": "md553a7978f-le6-first2-qqbar-d355-d371-verify",
+   "title": "Md553a7978f first q qbar leading-N_c^2 graphs (D355, D371; release with label) · offline verifier",
+   "path": "benchmarks/md553a7978f-le6-first2-qqbar-d355-d371/verify.py",
+   "revision": null
+  },
+  {
+   "id": "md553a7978f-le6-first2-qqbar-d355-d371-summary",
+   "title": "Md553a7978f first q qbar leading-N_c^2 graphs (D355, D371; release with label) · verification summary",
+   "path": "benchmarks/md553a7978f-le6-first2-qqbar-d355-d371/verification_summary.json",
+   "revision": null
+  }
+ ],
+ "disclosed_labels": [
+  "archived500 only: a single archived 500 GeV event (m_t = binary64(173.3) GeV); no other phase-space point. Uncertainties are empirical allowances (10 x the RustFlow two-profile comparison error, propagated linearly) that exclude upstream binary64 kinematic rounding.",
+  "Full SU(3) bare unaveraged signed doubled Born interference 2 sum_{spins,colours} B^* M_G of each individual graph, in GeV^-2, with unit couplings (g_s = y_t = 1), four-dimensional external states in the 't Hooft-Veltman scheme (D_s = D = 4 - 2 eps) and Feynman gauge; gauge dependent; no cell or amplitude completion; q qbar leading-N_c^2 graphs released as full SU(3) graph values (colour C_F C_A), isolated leading-colour coefficients withheld.",
+  "Graph orders: eps^-4..eps^0 in 4 charts; eps^-4 and eps^-3 printed as numerical zeros (true leading pole eps^-2); eps^+1 not computed (it would need master order +2 beyond the bank's certified ceiling eps^+1); eps^-8..eps^-5 not printed.",
+  "u_abs outward ceiling: every published u_abs is the exact propagated u_abs (pinned exact Laurent weights x certified master-bank comparison errors, the producer's rule) rounded up (ROUND_CEILING) to 3 significant digits, so u_abs >= the exact propagated u_abs on 20/20 entries of each graph; u_abs_exact_45d and the producer's round-to-nearest u_abs_producer are printed alongside; central values identical to the certified producer values.",
+  "Printed values carry 50 significant digits: use u_abs + half_ulp_print as the uncertainty of the printed number; entries flagged numerical_zero (max(|Re|, |Im|) <= u_abs) are zero within u_abs and their residual digits carry no physical precision; Im eps^-2 is a numerical-zero component of both graphs.",
+  "Clean-room numerator certification (GPT 6.3 Astra, licensed Symbolica): PASS-WITH-FINDINGS; global gamma-sandwich fix across 10 graphs (40/40 exact D = 4..7 and 80/80 modular matches after the fix); D355 non-blind (pre-freeze schema inspection), D371 blind; strict first-shot gate unmet.",
+  "Calibration and exact proof: public graph calibration passed on D1266 / D1282 (15.07 / 15.00 minimum digits, limited by the public delta); D351 / D368 skipped because stock RustFlow stops on their line-0 masters (Taylor step budget max_steps); plus the certification's independent 250-digit exact analytic Gauss 2F1 proof of all 8 masters per chart (master-bank contraction agreement 112.54 / 110.25 minimum digits for D355 / D371, published 50-digit values 49.34 / 49.61 digits, 0 ULP violations).",
+  "Explained physics coincidence below 16 significant digits: the published one-loop-product graphs D352 and D367 share the exact UV 1/eps^2 double pole with D355 (14.41 digits) and D371 (15.48 digits); their eps^-1 and eps^0 are completely distinct.",
+  "HEPKit-only provenance: RustRed exact reductions (fresh-prime probes 6,216 / 6,216 per bank, 0 mismatches), licensed Symbolica exact Laurent weights with exact witnesses, RustFlow master banks (8 sector-188 masters per chart, certified eps^-4..eps^+1) and a licensed Symbolica 1400-bit contraction; no bespoke solver; master bank not shipped (provenance digest only)."
+ ],
+ "labels": {
+  "producer_model": "Claude Opus 5.5",
+  "reviewer_models": [
+   "Gemini 4 Neon",
+   "GPT 6.3 Astra"
+  ],
+  "credits": {
+   "producer": "Claude Opus 5.5",
+   "release_packaging": "Claude Opus 5.5 (including the outward-ceiling u_abs recomputation)",
+   "independent_cross_model_certification": "Gemini 4 Neon (fast-track HEPKit-only review of D355 and D371, with the 250-digit exact analytic master proof)",
+   "clean_room_numerator_checks": "GPT 6.3 Astra (clean-room Symbolica numerator certification of 10 Md553a7978f graphs)",
+   "colour_inventories": "GPT 6.3 Astra"
+  },
+  "verdict": "2/2 release-with-label",
+  "release_authorization": "AUTHORIZED for public benchmark release by the fast-track independent HEPKit-only cross-model certification of Gemini 4 Neon (CERTIFIED: release-with-label for both D355 (FamId) and D371 (FamHeavy), orders eps^-4..eps^0) with the mandatory outward-ceiling u_abs formatting at release, and by the clean-room numerator certification of GPT 6.3 Astra cited with its exact status (PASS-WITH-FINDINGS; D355 non-blind, D371 blind). Graph-only release: no master bank is shipped.",
+  "scope_note": "2 bare single-graph two-loop n_l^0 Born interferences of Md553a7978f at the archived 500 GeV event: q qbar D355 (FamId) and D371 (FamHeavy), 5 lines, mask 188, leading N_c^2 support, the first public Md553a7978f q qbar graphs. Public two-loop count 2,530 -> 2,532 / 4,482 (56.5%) after the pending moves of the preceding package.",
+  "standing_labels": [
+   "archived500 only: a single archived 500 GeV event (m_t = binary64(173.3) GeV); no other phase-space point. Uncertainties are empirical allowances (10 x the RustFlow two-profile comparison error, propagated linearly) that exclude upstream binary64 kinematic rounding.",
+   "Full SU(3) bare unaveraged signed doubled Born interference 2 sum_{spins,colours} B^* M_G of each individual graph, in GeV^-2, with unit couplings (g_s = y_t = 1), four-dimensional external states in the 't Hooft-Veltman scheme (D_s = D = 4 - 2 eps) and Feynman gauge; gauge dependent; no cell or amplitude completion; q qbar leading-N_c^2 graphs released as full SU(3) graph values (colour C_F C_A), isolated leading-colour coefficients withheld.",
+   "Graph orders: eps^-4..eps^0 in 4 charts; eps^-4 and eps^-3 printed as numerical zeros (true leading pole eps^-2); eps^+1 not computed (it would need master order +2 beyond the bank's certified ceiling eps^+1); eps^-8..eps^-5 not printed.",
+   "u_abs outward ceiling: every published u_abs is the exact propagated u_abs (pinned exact Laurent weights x certified master-bank comparison errors, the producer's rule) rounded up (ROUND_CEILING) to 3 significant digits, so u_abs >= the exact propagated u_abs on 20/20 entries of each graph; u_abs_exact_45d and the producer's round-to-nearest u_abs_producer are printed alongside; central values identical to the certified producer values.",
+   "Printed values carry 50 significant digits: use u_abs + half_ulp_print as the uncertainty of the printed number; entries flagged numerical_zero (max(|Re|, |Im|) <= u_abs) are zero within u_abs and their residual digits carry no physical precision; Im eps^-2 is a numerical-zero component of both graphs.",
+   "Clean-room numerator certification (GPT 6.3 Astra, licensed Symbolica): PASS-WITH-FINDINGS; global gamma-sandwich fix across 10 graphs (40/40 exact D = 4..7 and 80/80 modular matches after the fix); D355 non-blind (pre-freeze schema inspection), D371 blind; strict first-shot gate unmet.",
+   "Calibration and exact proof: public graph calibration passed on D1266 / D1282 (15.07 / 15.00 minimum digits, limited by the public delta); D351 / D368 skipped because stock RustFlow stops on their line-0 masters (Taylor step budget max_steps); plus the certification's independent 250-digit exact analytic Gauss 2F1 proof of all 8 masters per chart (master-bank contraction agreement 112.54 / 110.25 minimum digits for D355 / D371, published 50-digit values 49.34 / 49.61 digits, 0 ULP violations).",
+   "Explained physics coincidence below 16 significant digits: the published one-loop-product graphs D352 and D367 share the exact UV 1/eps^2 double pole with D355 (14.41 digits) and D371 (15.48 digits); their eps^-1 and eps^0 are completely distinct.",
+   "HEPKit-only provenance: RustRed exact reductions (fresh-prime probes 6,216 / 6,216 per bank, 0 mismatches), licensed Symbolica exact Laurent weights with exact witnesses, RustFlow master banks (8 sector-188 masters per chart, certified eps^-4..eps^+1) and a licensed Symbolica 1400-bit contraction; no bespoke solver; master bank not shipped (provenance digest only)."
+  ],
+  "additional_labels_by_graph": {
+   "D355": [
+    "Five loop lines, top mask 188 (FamId chart); a q qbar leading-N_c^2 graph of Md553a7978f (gauge-top-line); reduces onto the 8 sector-188 masters of the FamId bank (66 exporter words, 14 RustRed masters, 8 nonzero coefficients; exact Laurent witnesses pass).",
+    "Colour (independent q qbar inventory): C_F C_A, imaginary colour weight with N basis N^2 coefficient -1/4 and N^0 coefficient +1/4 (SU(3) value -2); leading N_c^2 support; full SU(3) graph value, isolated leading-colour coefficient withheld.",
+    "Orders eps^-4..eps^0; eps^-4 and eps^-3 are numerical zeros (true leading pole eps^-2) and Im eps^-2 is a numerical-zero component within u_abs.",
+    "u_abs: outward ceiling of the exact propagated u_abs (12 / 20 entries were below it in the producer's round-to-nearest print, max 0.217%).",
+    "Clean-room numerator (GPT 6.3 Astra): PASS-WITH-FINDINGS; non-blind (pre-freeze schema inspection); strict first-shot unmet; corrected polynomials match exactly at D = 4..7 and modulo 1000000007 / 1000000009 (66 requests).",
+    "UV double pole shared with the published one-loop-product graph D352 at 14.41 digits (below 16; eps^-1 and eps^0 distinct).",
+    "Certification (Gemini 4 Neon, fast-track HEPKit-only): PASS-WITH-FINDINGS, release-with-label; q qbar leading N_c^2 support 190 -> 191 / 214."
+   ],
+   "D371": [
+    "Five loop lines, top mask 188 (FamHeavy chart); a q qbar leading-N_c^2 graph of Md553a7978f (gauge-top-line); reduces onto the 8 sector-188 masters of the FamHeavy bank (66 exporter words, 14 RustRed masters, 8 nonzero coefficients; exact Laurent witnesses pass).",
+    "Colour (independent q qbar inventory): C_F C_A, imaginary colour weight with N basis N^2 coefficient +1/4 and N^0 coefficient -1/4 (SU(3) value +2); leading N_c^2 support; full SU(3) graph value, isolated leading-colour coefficient withheld.",
+    "Orders eps^-4..eps^0; eps^-4 and eps^-3 are numerical zeros (true leading pole eps^-2) and Im eps^-2 is a numerical-zero component within u_abs.",
+    "u_abs: outward ceiling of the exact propagated u_abs (8 / 20 entries were below it in the producer's round-to-nearest print, max 0.300%).",
+    "Clean-room numerator (GPT 6.3 Astra): PASS-WITH-FINDINGS; blind; strict first-shot unmet; corrected polynomials match exactly at D = 4..7 and modulo 1000000007 / 1000000009 (66 requests).",
+    "UV double pole shared with the published one-loop-product graph D367 at 15.48 digits (below 16; eps^-1 and eps^0 distinct).",
+    "Certification (Gemini 4 Neon, fast-track HEPKit-only): PASS-WITH-FINDINGS, release-with-label; q qbar leading N_c^2 support 191 -> 192 / 214."
+   ]
+  }
+ },
+ "dashboard_moves": {
+  "integral_family": "Md553a7978f",
+  "new_graph_count": 2,
+  "applies_after": [
+   "benchmarks/m0d83a1568c-famid-le6-close-d1479-d0811"
+  ],
+  "cells": {
+   "qqbar-two_loop_born-0": {
+    "new": 2,
+    "complete_before": 390,
+    "complete_after": 392,
+    "total": 639
+   }
+  },
+  "public_two_loop": {
+   "complete_before": 2530,
+   "complete_after": 2532,
+   "total": 4482
+  },
+  "family_Md553a7978f": {
+   "public_before": 6,
+   "public_after": 8,
+   "total": 68
+  },
+  "qqbar_leading_N_c^2": {
+   "public_before": 190,
+   "public_after": 192,
+   "total": 214
+  },
+  "graphs": [
+   {
+    "stable_id": "91004b9e3b72e4668729b088ee96d5cd",
+    "cell": "qqbar-two_loop_born-0",
+    "display_name": "D355",
+    "from": "not_started",
+    "to": "complete (release with label)"
+   },
+   {
+    "stable_id": "9e71d372bd575962015beba2684e1c69",
+    "cell": "qqbar-two_loop_born-0",
+    "display_name": "D371",
+    "from": "not_started",
+    "to": "complete (release with label)"
+   }
+  ]
+ }
+}

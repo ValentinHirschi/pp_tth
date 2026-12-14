@@ -1,0 +1,63 @@
+{
+ "schema": "md553a7978f-le6-first2-qqbar-d355-d371/manifest/v1",
+ "producer_model": "Claude Opus 5.5",
+ "reviewer_models": [
+  "Gemini 4 Neon",
+  "GPT 6.3 Astra"
+ ],
+ "release_steward_model": "Claude Opus 5.5",
+ "base_revision": "defa9fbd515b19994588172f6747cac3493dbced",
+ "inputs_sha256": {
+  "producer_results_md553": "9fa0a8d386748f7d9372feabe862a2526c96422763f8543c362d79be67c2b879",
+  "producer_milestone_md553": "2c13cf03895487ca790d3c4552e05e2eeb5de5257f8d037d25ec5666941521fc",
+  "certification_fast_neon": "2491a651f9d02fc31a12b291eddae52ca9355edeaa1ac795766ac8867750de00",
+  "numerator_cert_astra": "c47e31966a9b516032a7cc8c73e51dc20b4f12690edf00f5e89edd5d8268982d",
+  "producer_exact_weights_d355": "e5c1c077f5ed590dce494f450445a15642ff39f270267c4f5430c204994291a9",
+  "producer_exact_weights_d371": "91dd53b667aa29f6eadef94eb30459580b0c2d1b292ddbb4350119065b035d02",
+  "rustflow_bank_output_famid": "99fb154695d0b641c1fbad1960746f37c19a5813da69b344ed93a7f8b842b6b2",
+  "rustflow_bank_output_famheavy": "9fcd6fef51bdac329ee27900a9b3b1be024e7a55b2f27acc4a1d8e578dc8d7b0",
+  "masters_md553a7978f_le6_rustflow": "dc68ab50eab018ff9d52e056f109cc469137decbce5e312559f76849002efd6c",
+  "colour_inventory_qqbar": "742997254034c220da8818dd05a4f7419980983fb429f3ae7d9894afe3e27603",
+  "release_exact_u_abs": "1e877d6610028c63abc5e2113378f8209d49ff4e01e4a13dc101910fe5a009fc",
+  "release_exact_u_abs_script": "e7b76cc4f7b9f01d1509beeb871d9dcea706bdf49abf903a12b3b1b3aee36739"
+ },
+ "inputs_content_sha256": {
+  "producer_results_md553": "4240e44f493e47bc2f69ec7d405ce54d1dc6906ed37acaa36943b7edd2ae078b",
+  "producer_milestone_md553": "65e27c7b731ef7bbb97445c8367b0e971218bb632b7e2df3c8809bcbb2b83aa7",
+  "masters_md553a7978f_le6_rustflow": "fa3aba11b30e266c6f085dbe715e953ce5910c955181efcdd0002d58f587652a",
+  "certification_fast_neon": "be6754cf9ef0973b4641ee252561901f3dc972277e252cc41e6384d760672559",
+  "numerator_cert_astra": "ef3efe012197412a1b63f3f3eb514dbc968e2eef1d3b66a7c2366fce54b9d509"
+ },
+ "inputs_roles": {
+  "producer_results_md553": "producer results (D355, D371 and the D1266 / D1282 calibration graphs): central values copied verbatim; not shipped",
+  "producer_milestone_md553": "producer milestone of the batch; not shipped",
+  "certification_fast_neon": "fast-track independent HEPKit-only cross-model certification of D355 and D371 (Gemini 4 Neon); not shipped",
+  "numerator_cert_astra": "clean-room Symbolica numerator certification of 10 Md553a7978f graphs (GPT 6.3 Astra); not shipped",
+  "producer_exact_weights_d355": "producer exact Laurent weights of D355 (input of the u_abs recomputation); not shipped",
+  "producer_exact_weights_d371": "producer exact Laurent weights of D371 (input of the u_abs recomputation); not shipped",
+  "rustflow_bank_output_famid": "certified RustFlow output of the 8 FamId sector-188 masters (comparison errors, input of the u_abs recomputation); not shipped",
+  "rustflow_bank_output_famheavy": "certified RustFlow output of the 8 FamHeavy sector-188 masters (comparison errors, input of the u_abs recomputation); not shipped",
+  "masters_md553a7978f_le6_rustflow": "producer master-bank record (both charts): provenance digest only, not shipped",
+  "colour_inventory_qqbar": "independent q qbar n_l^0 colour inventory (639 graphs; GPT 6.3 Astra); not shipped",
+  "release_exact_u_abs": "release-steward recomputation of the exact propagated u_abs (45 digits) for the outward-ceiling formatting; values reproduced in results.json",
+  "release_exact_u_abs_script": "release-steward recomputation script (licensed Symbolica, read-only on the pinned inputs); not shipped"
+ },
+ "inputs_note": "none of the pinned inputs is shipped; producer content digests follow each file's declared rule (two-key exclusion for the producer JSON artifacts, single-key exclusion for the certifications)",
+ "graph_values_sha256": {
+  "91004b9e3b72e4668729b088ee96d5cd|qqbar-two_loop_born-0": "60f92ef8af431a1864b06443a0348b847e8e3f61d0a532e9a0a7dab675d183e4",
+  "9e71d372bd575962015beba2684e1c69|qqbar-two_loop_born-0": "e4ea731fe143a7db17f45af7d2581234e4299809634f7535af0c2dcab6247a41"
+ },
+ "producer_record_sha256": {
+  "91004b9e3b72e4668729b088ee96d5cd|qqbar-two_loop_born-0": "804ea1571f3f1f38ec3209b6a6b1de2e987158d4c8442cc80e6a777fc640ce91",
+  "9e71d372bd575962015beba2684e1c69|qqbar-two_loop_born-0": "2eb46056c363c1141b4847bb6085de7cfd4cbb89f369aae958f20f9c464df83a"
+ },
+ "producer_record_note": "SHA-256 of the compact sorted ASCII JSON of each complete producer graph record in the producer results",
+ "exception_registry_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+ "files_sha256": {
+  "README.md": "1693426c827d3970aa2535a743f12acd8f6f00d8d4effb4968dc7b6024c6f2c6",
+  "results.json": "f15ca5f4bdb54b3e58cc00554faf146ffdfd26b296fc4fa069862c05ef066018",
+  "identity.json": "908f5f57625225f308fa2d8a60492ffa6640e8da597a8f2030e0ca062073187d",
+  "catalogue_entries.json": "8363ad26c6f7fbfecb7fccb086cda21693b5a3917e40112713575169b9f65516",
+  "verify.py": "25a94ed8c862939ce119750944df148381d340dd9a6baf68ceefee22a70494a5"
+ }
+}

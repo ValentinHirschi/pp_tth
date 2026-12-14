@@ -1,0 +1,218 @@
+{
+ "schema": "md553a7978f-le6-first2-qqbar-d355-d371/identity/v1",
+ "failed_or_unmet_first": [
+  "Published u_abs is adjusted at release by outward ceiling rounding. The producer formatted u_abs by round-to-nearest to 3 significant digits, which left the printed u_abs below the exact propagated u_abs on 12/20 chart x order entries of D355 (max 0.217%) and 8/20 of D371 (max 0.300%). This package recomputes the exact propagated u_abs from the pinned producer exact Laurent weights and the certified master-bank comparison errors (the producer's own propagation rule, licensed Symbolica at 1400 bits) and publishes it rounded up (ROUND_CEILING) to 3 significant digits, so the published u_abs is >= the exact propagated u_abs on 20/20 entries of each graph; every central value is identical to the certified producer value. The recomputation reproduces the certification's 12 / 8 shortfall counts, its maximal shortfalls and its 8 quoted exact u_abs samples; verify.py checks the ceiling, the bound and the producer's round-to-nearest relation entry by entry.",
+  "Printed central values carry 50 significant digits (as certified); their half-ULP print rounding (up to 5e-56 absolute on the eps^0 entries) exceeds u_abs on nonzero components, so the printed numbers are exact to 50 significant digits, not to u_abs; u_abs bounds the unrounded contraction. Each entry carries its half-ULP print bound half_ulp_print; use u_abs + half_ulp_print as the uncertainty of the printed number.",
+  "Clean-room numerator certification (GPT 6.3 Astra) is PASS-WITH-FINDINGS: the strict first-shot gate was unmet (a gamma-sandwich ordering bug in the check's own recurrence, fixed globally across all 10 graphs; 40/40 exact D = 4..7 and 80/80 modular matches after the fix, 0 unexplained mismatches); D355 lost blind eligibility through a pre-freeze schema inspection, D371 remained blind.",
+  "Public graph calibration was reached only on D1266 / D1282 (gg, mask 188, same 8-master banks) at 15.07 / 15.00 minimum digits, limited by the public delta (~2e-15); the >= 44-digit calibration on D351 / D368 was skipped because stock RustFlow stops on their line-0 masters (no convergence, then the Taylor step budget max_steps). The high-precision master claim rests on RustFlow's two-profile comparison, a 109-digit independent-route cross-check and the certification's independent 250-digit exact analytic Gauss 2F1 proof of all 8 masters per chart (master-bank contraction against the exact analytic masters: 112.54 / 110.25 minimum digits for D355 / D371; 0 ULP violations).",
+  "Explained physics coincidence below 16 digits: the published one-loop-product graphs D352 and D367 (benchmarks/qqbar-nl0-one-loop-products-stage2) share the exact UV 1/eps^2 double pole with D355 (14.41 digits) and D371 (15.48 digits), while their eps^-1 and eps^0 are completely distinct; this independently corroborates sign, colour, normalisation and chart. The release's full overlap scan finds 0 matches at 16 or more significant digits anywhere in the repository (all 112 hits at 12 digits are these eps^-2 coincidences).",
+  "Scope: single archived500 event; orders eps^-4..eps^0 only (eps^+1 not computed: it would need master order +2 beyond the bank's certified ceiling eps^+1; eps^-8..eps^-5 not printed); bare unaveraged signed doubled Born interference in GeV^-2; full SU(3) graph values (colour C_F C_A), isolated leading-colour coefficients withheld.",
+  "Master bank not shipped (provenance digest only): the 8 sector-188 masters per chart (FamId, FamHeavy), certified eps^-4..eps^+1 at archived500. The producer JSON artifacts compute content_sha256 by a two-key exclusion (content_sha256 and content_sha256_rule), matching their declared rule but not the canonical single-key rule; this release pins their file digests and their declared-rule content digests.",
+  "Producer harvest 2/6: the Md553a7978f q qbar leading-N_c^2 graphs D184, D196, D333 and D331 stay open; the producer's deviations (RustFlow failures on line-0 and 6-line masters, a stopped 6-line bank, an earlier measure label corrected) are disclosed below; none changes a released value.",
+  "The D355 and D371 stable ids appear before this package only without values in the dashboard tables (status not_started); the full overlap scan ran at the package-1 commit (the base revision of this package)."
+ ],
+ "key": "(stable_id, cell); display names are per cell",
+ "integral_family": "Md553a7978f",
+ "integral_charts": [
+  "FamId",
+  "FamHeavy"
+ ],
+ "base_revision": "defa9fbd515b19994588172f6747cac3493dbced",
+ "new_graph_count": 2,
+ "family_census": {
+  "integral_family": "Md553a7978f",
+  "dashboard_n_l0_graphs_of_family": 68,
+  "public_before_this_package": 6,
+  "this_package": 2,
+  "public_after": 8,
+  "open_after": 60,
+  "per_cell_graphs": {
+   "gg-two_loop_born-0": 52,
+   "qqbar-two_loop_born-0": 16
+  },
+  "note": "n_l^0 graphs of Md553a7978f in the dashboard tables (gg 6 complete, q qbar 0 complete at the base revision); D355 and D371 are the first public q qbar graphs of the family"
+ },
+ "qqbar_leading_colour_census": {
+  "supported": 214,
+  "public_before": 190,
+  "this_package": 2,
+  "public_after": 192,
+  "definition": "q qbar n_l^0 graphs whose independent colour inventory has a non-zero N^2 coefficient (leading N_c^2 support); the released numbers stay full SU(3) graph values",
+  "note": "190 public before (the count recorded by benchmarks/m0d83a1568c-6line-5graphs; the later releases are gg only); D355 and D371 bring 192 / 214"
+ },
+ "md553a7978f_qqbar_leading_nc2_batch": {
+  "targets": 6,
+  "released_here": [
+   "D355",
+   "D371"
+  ],
+  "open": [
+   "D184",
+   "D196",
+   "D333",
+   "D331"
+  ],
+  "note": "the producer batch's 6 Md553a7978f q qbar leading-N_c^2 graphs on 5- and 6-line tops (masks 188, 189, 252); 2 / 6 released here"
+ },
+ "dashboard_snapshot_by_cell": {
+  "gg-two_loop_born-0": {
+   "total": 3313,
+   "complete": 1608
+  },
+  "gg-two_loop_born-1": {
+   "total": 443,
+   "complete": 443
+  },
+  "qqbar-two_loop_born-0": {
+   "total": 639,
+   "complete": 390
+  },
+  "qqbar-two_loop_born-1": {
+   "total": 87,
+   "complete": 87
+  }
+ },
+ "dashboard_snapshot_total_complete": 2528,
+ "pending_moves_of_previous_packages": [
+  {
+   "package": "benchmarks/m0d83a1568c-famid-le6-close-d1479-d0811",
+   "graphs": 2,
+   "cells": {
+    "gg-two_loop_born-0": 2
+   },
+   "note": "published in the base revision; its dashboard moves (not_started -> complete) are not yet applied to the dashboard tables and are counted here first"
+  }
+ ],
+ "dashboard_counts": {
+  "before": {
+   "dashboard_complete": 2528,
+   "pending_moves": 2,
+   "total_complete": 2530,
+   "total_graphs": 4482,
+   "cells": {
+    "gg-two_loop_born-0": [
+     1610,
+     3313
+    ],
+    "qqbar-two_loop_born-0": [
+     390,
+     639
+    ]
+   }
+  },
+  "after": {
+   "total_complete": 2532,
+   "total_graphs": 4482,
+   "cells": {
+    "gg-two_loop_born-0": [
+     1610,
+     3313
+    ],
+    "qqbar-two_loop_born-0": [
+     392,
+     639
+    ]
+   }
+  }
+ },
+ "previously_published_keys": {
+  "graphs": 0,
+  "note": "0 of the 2 keys carries values in any benchmark result table at the base revision; both are not_started in the dashboard tables"
+ },
+ "zero_overlap": {
+  "base_revision": "defa9fbd515b19994588172f6747cac3493dbced",
+  "files_scanned": 6255,
+  "plain_files": 4564,
+  "gzip_files": 1682,
+  "xz_files": 9,
+  "read_errors": 0,
+  "bytes_scanned_decompressed": 2627635658,
+  "components_scanned": 80,
+  "signed_matches_ge16_digits": 0,
+  "unsigned_matches_ge16_digits": 0,
+  "unexplained_matches_ge16_digits": 0,
+  "hits_at_12_digits": 112,
+  "unexplained_hits_at_12_digits": 0,
+  "explained_hits_at_12_digits": {
+   "D355 eps^-2 Re vs D352": 56,
+   "D371 eps^-2 Re vs D367": 56
+  },
+  "positive_controls": "real controls (published D1266 raw|mu=mt eps^0 Re; package-1 D1479 exp|mu=mt eps^0 Re) found 5 times in 5 files; in-worker injections (signed and unsigned, plain, gzip, xz) fire in 8 / 8 workers",
+  "stable_id_metadata_mentions": 4,
+  "value_bearing_stable_id_mentions": 0,
+  "graph_id_overlap": 0,
+  "dashboard_key_collisions": 0,
+  "exception_records": 0
+ },
+ "graphs": [
+  {
+   "stable_id": "91004b9e3b72e4668729b088ee96d5cd",
+   "cell": "qqbar-two_loop_born-0",
+   "display_name": "D355",
+   "inventory_family": "gauge-top-line",
+   "group": "two-loop-families",
+   "census_group": "Md553a7978f q qbar leading-N_c^2 batch (sector 188)",
+   "integral_family": "Md553a7978f",
+   "integral_chart": "FamId",
+   "lines": 5,
+   "top_mask": 188,
+   "status_at_base_revision": "not_started"
+  },
+  {
+   "stable_id": "9e71d372bd575962015beba2684e1c69",
+   "cell": "qqbar-two_loop_born-0",
+   "display_name": "D371",
+   "inventory_family": "gauge-top-line",
+   "group": "two-loop-families",
+   "census_group": "Md553a7978f q qbar leading-N_c^2 batch (sector 188)",
+   "integral_family": "Md553a7978f",
+   "integral_chart": "FamHeavy",
+   "lines": 5,
+   "top_mask": 188,
+   "status_at_base_revision": "not_started"
+  }
+ ],
+ "overlap_exceptions": {
+  "note": "reciprocal overlap exceptions (forward: this package -> earlier file; inverse: earlier file -> this package); none: the full scan at the base revision found 0 matches at 16 or more significant digits",
+  "results_sha256": "f15ca5f4bdb54b3e58cc00554faf146ffdfd26b296fc4fa069862c05ef066018",
+  "records": []
+ },
+ "explained_coincidences_below_16_digits": [
+  {
+   "graph": "D355",
+   "tags": [
+    "D355|raw|mu=mt|-2|re",
+    "D355|exp|mu=mt|-2|re",
+    "D355|raw|mu2=1|-2|re",
+    "D355|exp|mu2=1|-2|re"
+   ],
+   "other_graph": "D352",
+   "other_stable_id": "dfb782fb97fa129e7d5bf65d8e91ec29",
+   "other_file": "benchmarks/qqbar-nl0-one-loop-products-stage2/fixtures/graphs/D352.json",
+   "other_value": "1.0469415956183454e-06",
+   "other_value_role": "published central value (route C), raw|mu=mt eps^-2 Re; identical in all four charts",
+   "digits": 14.41,
+   "hits_at_12_digits_in_scan": 56,
+   "other_orders_distinct": true,
+   "explanation": "distinct one-loop-product graph sharing the exact UV 1/eps^2 double pole; eps^-1 and eps^0 completely distinct (no hit at 12 digits); below 16 significant digits, so no overlap exception"
+  },
+  {
+   "graph": "D371",
+   "tags": [
+    "D371|raw|mu=mt|-2|re",
+    "D371|exp|mu=mt|-2|re",
+    "D371|raw|mu2=1|-2|re",
+    "D371|exp|mu2=1|-2|re"
+   ],
+   "other_graph": "D367",
+   "other_stable_id": "9f8916655f30e600af3aee83c96be0f3",
+   "other_file": "benchmarks/qqbar-nl0-one-loop-products-stage2/fixtures/graphs/D367.json",
+   "other_value": "8.738115774108692e-07",
+   "other_value_role": "published central value (route C), raw|mu=mt eps^-2 Re; identical in all four charts",
+   "digits": 15.48,
+   "hits_at_12_digits_in_scan": 56,
+   "other_orders_distinct": true,
+   "explanation": "distinct one-loop-product graph sharing the exact UV 1/eps^2 double pole; eps^-1 and eps^0 completely distinct (no hit at 12 digits); below 16 significant digits, so no overlap exception"
+  }
+ ]
+}
