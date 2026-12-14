@@ -1,0 +1,1550 @@
+{
+ "schema": "m8fe7e9b8b1-batchA-crossed17/verification-summary/v1",
+ "package": "benchmarks/m8fe7e9b8b1-batchA-crossed17",
+ "verifier": "verify.py (Python 3 standard library only, offline, writes nothing unless --write-summary)",
+ "scope": "17 n_l^0 graphs (13 gg-two_loop_born-0 + 4 qqbar-two_loop_born-0) of family M8fe7e9b8b1, crossed chart FamHeavy (perm [0,1,3,2], p3 <-> p4), batch A tops with at most 4-line masters, archived 500 GeV point, key (stable_id, cell), 4 charts x eps^-4..eps^0 (340 science entries) + eps^-8..eps^-5 (272) + eps^1 (68, supplementary)",
+ "producer_model": "Claude Opus 5.5",
+ "reviewer_model": "Gemini 4 Neon",
+ "verdict": "PASS-WITH-FINDINGS",
+ "master_bank_certification": {
+  "FamHeavy": "certified-with-label",
+  "FamBeam": "certified-with-label",
+  "FamBeamHeavy": "certified-with-label"
+ },
+ "dispositions": {
+  "release-with-label": 17,
+  "release": 0,
+  "withhold": 0
+ },
+ "post_dashboard_counts": [
+  2437,
+  4482
+ ],
+ "standing_labels": [
+  "Individual gauge-dependent two-loop n_l^0 graph in Feynman gauge (D_s = D = 4 - 2 eps, 't Hooft-Veltman) evaluated in the FamHeavy crossed chart (perm [0,1,3,2], swapping p3 <-> p4). No amplitude, cell sum, chart completion, or Batch A completion claim (certifies 17 of 35 crossed Batch A graphs: 17/19 FamHeavy; 2 FamHeavy top-238, 11 FamBeam, and 5 FamBeamHeavy graphs remain unharvested; total Batch A coverage with FamId 31 is 48/66).",
+  "Archived 500 GeV phase-space point only with m_t = binary64(173.3) GeV. Bare, unaveraged signed complex twice Born interference (2 sum_{spins,colours} B^* M_G) in inverse square GeV with unit couplings (g_s = y_t = 1).",
+  "Four chart conventions: raw|mu=mt, hv|mu=mt (exponential e^{eps gamma_E}-per-loop measure at mu=m_t), raw|mu=1 (mu^2 = 1 GeV^2), and hv|mu=1 (exponential measure at mu^2 = 1 GeV^2). Science orders are eps^-4..eps^0; eps^-8..-5 test vanishing high poles; eps^1 is supplementary.",
+  "Empirical absolute allowances u_abs include 10x the master aliasing estimate and exclude upstream binary64 kinematic rounding. Printed digits beyond stated u_abs carry no precision claim. Numerical zeros indicate consistency with zero within u_abs; none of the 17 harvested FamHeavy graphs is an algebraic zero.",
+  "All 3 crossed <=4-line master banks (FamHeavy, FamBeam, FamBeamHeavy; 87 masters per chart) in the pinned producer master bank masters_m8fe7_le4_crossed_hp.json are independently certified with 0 mismatches across 90,828 A_le4 entries recomputed by an independent solver that does not reuse the producer's compiled modular IBP engine and 0 shortfalls (even at 1x allowance) across 66 chart-masters verified by 704-bit C/MPFR Taylor ODE + 448-bit C/MPFR Frobenius extraction. Producer's FamBeam 47.9d (4/60 crossing-invariant masters: i = 31, 63, 68, 69) is definitively proven to be N=20 r=1/1024 Fourier aliasing (jumping to 70.15-70.76d vs the Stage 1 FamId bank at N=18, r=1/32768) and sits inside <= 0.0316 of combined uncertainty.",
+  "Single-implementation numerator disclosure: fresh independent exporter spot checks (D5521, D5493, D706, D659) reproduce identical exact rational numerator requests with C1 = 0 and max C2 = 9.891e-15 <= 1e-13, but execute the repository's single numerator exporter codebase (no independent second numerator implementation exists). All 6 FamHeavy reduction tables (36,244 terms) and all 17 graph linear combinations (5,916 coefficients) are independently verified with 0 mismatches by a clean-room unpruned C++17 GF(p) solver that does not reuse the producer's compiled modular IBP engine.",
+  "At 150 decimal digits, 18 numerical-zero components across 9 graphs (D3653, D1274, D363, D3654, D3025, D2735, D5374, D5493, D659) exceed 0.5 ULP relative to producer 100-digit prints due to deep cancellation in numerical zeros; all 18 lie at <= 8.453e-49 of stated u_abs, and exact 100-digit replay reproduces all 896 nonzero printed strings verbatim (0 mismatches) and all 464 zero strings as exact decimal 0.",
+  "Zero published value overlaps across 3,933 files scanned in benchmarks/ (1,139 .gz opened); stable IDs appear only in non-value census/routing/membership fixtures (gg-factorized-top-current, gg-single-heavy-open-current, qqbar-heavy-bubble-chains)."
+ ],
+ "label_rule": "Every graph inherits all 8 standing labels plus its per-graph additional_labels. All 17 harvested FamHeavy graphs are cleared for release-with-label using verbatim producer values from the pinned producer results file results_m8fe7_batchA_crossed35.json, and all 3 crossed <=4-line master banks in the pinned producer master bank masters_m8fe7_le4_crossed_hp.json are certified-with-label.",
+ "additional_labels_by_graph": {
+  "D2782": [
+   "Stable id appears only in non-value route/membership fixtures of gg-factorized-top-current and gg-single-heavy-open-current (0 published value overlap across benchmarks/)."
+  ],
+  "D5401": [
+   "Stable id appears only in non-value route/membership fixtures of gg-factorized-top-current and gg-single-heavy-open-current (0 published value overlap across benchmarks/)."
+  ],
+  "D5521": [
+   "Fresh independent exporter rerun verified identical exact numerator requests (63 words), C1 = 0, C2 = 9.891e-15 <= 1e-13.",
+   "Stable id appears only in non-value route/membership fixtures of gg-factorized-top-current and gg-single-heavy-open-current (0 published value overlap across benchmarks/)."
+  ],
+  "D706": [
+   "Fresh independent exporter rerun verified identical exact numerator requests (63 words), C1 = 0, C2 = 2.943e-15 <= 1e-13.",
+   "Stable id appears in non-value census/routing listings of qqbar-heavy-bubble-chains (0 published value overlap across benchmarks/)."
+  ],
+  "D1265": [
+   "Stable id appears only in non-value route/membership fixtures of gg-factorized-top-current and gg-single-heavy-open-current (0 published value overlap across benchmarks/)."
+  ],
+  "D354": [
+   "Stable id appears in non-value census/routing listings of qqbar-heavy-bubble-chains (0 published value overlap across benchmarks/)."
+  ],
+  "D3653": [
+   "Contains 2 numerical-zero component(s) exceeding 0.5 ULP between 100-digit print and 150-digit recomputation; all <= 8.453e-49 of stated u_abs and exact under 100-digit replay.",
+   "Stable id appears only in non-value route/membership fixtures of gg-factorized-top-current and gg-single-heavy-open-current (0 published value overlap across benchmarks/)."
+  ],
+  "D1274": [
+   "Directly tested under true -i0 upper-half-plane 704-bit C/MPFR ODE branch flip (NC1 caught loudly: max_rel_shift=14.937203, max_diff/u_abs=5.054e+45).",
+   "Contains 2 numerical-zero component(s) exceeding 0.5 ULP between 100-digit print and 150-digit recomputation; all <= 8.453e-49 of stated u_abs and exact under 100-digit replay.",
+   "Stable id appears only in non-value route/membership fixtures of gg-factorized-top-current and gg-single-heavy-open-current (0 published value overlap across benchmarks/)."
+  ],
+  "D363": [
+   "Directly tested under true -i0 upper-half-plane 704-bit C/MPFR ODE branch flip (NC1 caught loudly: max_rel_shift=9.360873, max_diff/u_abs=7.285e+45).",
+   "Contains 1 numerical-zero component(s) exceeding 0.5 ULP between 100-digit print and 150-digit recomputation; all <= 8.453e-49 of stated u_abs and exact under 100-digit replay.",
+   "Stable id appears in non-value census/routing listings of qqbar-heavy-bubble-chains (0 published value overlap across benchmarks/)."
+  ],
+  "D3654": [
+   "Directly tested under true -i0 upper-half-plane 704-bit C/MPFR ODE branch flip (NC1 caught loudly: max_rel_shift=24.908791, max_diff/u_abs=2.203e+46).",
+   "Contains 6 numerical-zero component(s) exceeding 0.5 ULP between 100-digit print and 150-digit recomputation; all <= 8.453e-49 of stated u_abs and exact under 100-digit replay.",
+   "Stable id appears only in non-value route/membership fixtures of gg-factorized-top-current and gg-single-heavy-open-current (0 published value overlap across benchmarks/)."
+  ],
+  "D2988": [
+   "Purely real within u_abs across all science orders (Im = 0 within allowance; NC1 branch-flip discrimination verified on cut-sensitive h229 graphs D1274, D363, D3654).",
+   "Stable id appears only in non-value route/membership fixtures of gg-factorized-top-current and gg-single-heavy-open-current (0 published value overlap across benchmarks/)."
+  ],
+  "D3028": [
+   "Purely real within u_abs across all science orders (Im = 0 within allowance; NC1 branch-flip discrimination verified on cut-sensitive h229 graphs D1274, D363, D3654).",
+   "Stable id appears only in non-value route/membership fixtures of gg-factorized-top-current and gg-single-heavy-open-current (0 published value overlap across benchmarks/)."
+  ],
+  "D3025": [
+   "Contains 1 numerical-zero component(s) exceeding 0.5 ULP between 100-digit print and 150-digit recomputation; all <= 8.453e-49 of stated u_abs and exact under 100-digit replay.",
+   "Stable id appears only in non-value route/membership fixtures of gg-factorized-top-current and gg-single-heavy-open-current (0 published value overlap across benchmarks/)."
+  ],
+  "D2735": [
+   "Contains 2 numerical-zero component(s) exceeding 0.5 ULP between 100-digit print and 150-digit recomputation; all <= 8.453e-49 of stated u_abs and exact under 100-digit replay.",
+   "Stable id appears only in non-value route/membership fixtures of gg-factorized-top-current and gg-single-heavy-open-current (0 published value overlap across benchmarks/)."
+  ],
+  "D5374": [
+   "Contains 2 numerical-zero component(s) exceeding 0.5 ULP between 100-digit print and 150-digit recomputation; all <= 8.453e-49 of stated u_abs and exact under 100-digit replay.",
+   "Stable id appears only in non-value route/membership fixtures of gg-factorized-top-current and gg-single-heavy-open-current (0 published value overlap across benchmarks/)."
+  ],
+  "D5493": [
+   "Fresh independent exporter rerun verified identical exact numerator requests (263 words), C1 = 0, C2 = 2.243e-15 <= 1e-13.",
+   "Contains 1 numerical-zero component(s) exceeding 0.5 ULP between 100-digit print and 150-digit recomputation; all <= 8.453e-49 of stated u_abs and exact under 100-digit replay.",
+   "Stable id appears only in non-value route/membership fixtures of gg-factorized-top-current and gg-single-heavy-open-current (0 published value overlap across benchmarks/)."
+  ],
+  "D659": [
+   "Fresh independent exporter rerun verified identical exact numerator requests (263 words), C1 = 0, C2 = 8.578e-16 <= 1e-13.",
+   "Contains 1 numerical-zero component(s) exceeding 0.5 ULP between 100-digit print and 150-digit recomputation; all <= 8.453e-49 of stated u_abs and exact under 100-digit replay.",
+   "Stable id appears in non-value census/routing listings of qqbar-heavy-bubble-chains (0 published value overlap across benchmarks/)."
+  ]
+ },
+ "scope_note": "Scope note: this package publishes the 17 harvested FamHeavy graphs only. The other 18 crossed-chart batch A graphs of M8fe7e9b8b1 (FamHeavy top-238 D2992 and D3032; FamBeam D1848, D1859, D0790, D0810, D297, D308, D3317, D3161, D3164, D3179, D3182; FamBeamHeavy D3289, D3252, D3292, D3256, D3296) remain open and are in active production. With the 31 FamId graphs of benchmarks/m8fe7e9b8b1-batchA-22graphs and benchmarks/m8fe7e9b8b1-batchA-final9-famid, 48 of the 66 batch A graphs are public; 48 of the 140 n_l^0 graphs of M8fe7e9b8b1 are public and 92 remain open.",
+ "findings": {
+  "a_crossed_chart_and_partial_batchA_scope": {
+   "statement": "All 17 graphs are evaluated in the FamHeavy crossed chart of M8fe7e9b8b1: the FamId propagator set with the external legs permuted by perm [0,1,3,2] (p3 <-> p4). This is a partial crossed batch A release: 17 of the 35 crossed-chart batch A graphs (FamHeavy 17 of 19). Together with the 31 FamId graphs already public, 48 of the 66 batch A graphs are public. Open and in active production: FamHeavy top-238 D2992 and D3032, all 11 FamBeam graphs and all 5 FamBeamHeavy graphs. After this package 48 of the 140 n_l^0 graphs of M8fe7e9b8b1 are public and 92 are open.",
+   "integral_chart": "FamHeavy",
+   "external_leg_perm": [
+    0,
+    1,
+    3,
+    2
+   ],
+   "swap": "p3 <-> p4",
+   "covers_graphs": 17,
+   "famheavy_graphs": 19,
+   "crossed_chart_graphs": 35,
+   "batchA_graphs": 66,
+   "famid_graphs_public_before": 31,
+   "batchA_public_after": 48,
+   "crossed_open": {
+    "FamHeavy": [
+     "D2992",
+     "D3032"
+    ],
+    "FamBeam": [
+     "D1848",
+     "D1859",
+     "D0790",
+     "D0810",
+     "D297",
+     "D308",
+     "D3317",
+     "D3161",
+     "D3164",
+     "D3179",
+     "D3182"
+    ],
+    "FamBeamHeavy": [
+     "D3289",
+     "D3252",
+     "D3292",
+     "D3256",
+     "D3296"
+    ]
+   },
+   "crossed_open_count": 18,
+   "family_graphs": 140,
+   "family_public_after": 48,
+   "family_graphs_open_after": 92,
+   "famid_packages": [
+    "benchmarks/m8fe7e9b8b1-batchA-22graphs",
+    "benchmarks/m8fe7e9b8b1-batchA-final9-famid"
+   ],
+   "note": "Scope note: this package publishes the 17 harvested FamHeavy graphs only. The other 18 crossed-chart batch A graphs of M8fe7e9b8b1 (FamHeavy top-238 D2992 and D3032; FamBeam D1848, D1859, D0790, D0810, D297, D308, D3317, D3161, D3164, D3179, D3182; FamBeamHeavy D3289, D3252, D3292, D3256, D3296) remain open and are in active production. With the 31 FamId graphs of benchmarks/m8fe7e9b8b1-batchA-22graphs and benchmarks/m8fe7e9b8b1-batchA-final9-famid, 48 of the 66 batch A graphs are public; 48 of the 140 n_l^0 graphs of M8fe7e9b8b1 are public and 92 remain open."
+  },
+  "b_crossed_master_banks_certified_and_FamBeam_aliasing_resolved": {
+   "statement": "Gemini 4 Neon independently certified all 3 crossed master banks with at most 4-line masters (FamHeavy, FamBeam, FamBeamHeavy; 87 masters each) as certified-with-label: 90,828 of 90,828 reduction-matrix entries recomputed by an independent C++17 GF(p) solver (unpruned, fresh 62-bit primes, not reusing the producer's compiled modular IBP engine) with 0 mismatches, and 137 independent 704-bit C/MPFR Taylor ODE runs (448-bit C/MPFR Frobenius extraction) verifying 66 chart-masters (FamHeavy 29, FamBeam 20, FamBeamHeavy 17) with 0 shortfalls at 10x and even at 1x the stated allowance. The producer's FamBeam floor of 47.9 digits (4 of 60 crossing-invariant masters, i = 31, 63, 68, 69) is resolved as pure Fourier aliasing of the producer's N = 20, r = 1/1024 decay-line circle: at N = 18, r = 1/32768 the same masters agree with the Stage 1 FamId bank to 70.15-70.76 digits; the producer differences sit at <= 0.0316 of the combined uncertainty; no crossing, branch or ODE defect. A true -i0 upper-half-plane flow on cone 81 flips the cut-sensitive FamHeavy masters and confirms the physical +i0 branch.",
+   "banks": {
+    "FamHeavy": {
+     "disposition": "certified-with-label",
+     "masters": 87,
+     "external_leg_perm": [
+      0,
+      1,
+      3,
+      2
+     ],
+     "basis_matches_stage1_FamId_bank": true,
+     "gram_matrix_exact_match": true,
+     "analytic_12_masters": {
+      "min_digits_m4_to_0": 54.0733,
+      "max_diff_over_stated_u": 0.057085,
+      "shortfalls": 0
+     },
+     "crossing_invariance_vs_FamId": {
+      "independent_direct_1to1_pairs": 32,
+      "producer_compared_masters": 29,
+      "min_digits_m4_to_0": 53.8771,
+      "max_diff_over_u_comb": 0.390749,
+      "outside_u_count": 0,
+      "below_50d_count": 0
+     },
+     "A_le4_independent_solver": {
+      "slices": 4,
+      "fresh_primes_62bit": [
+       4357723807192064539,
+       2822786764751555123
+      ],
+      "unpruned_rows_per_slice": 111240,
+      "rank_per_slice": 70719,
+      "comparisons": 30276,
+      "mismatches": 0
+     },
+     "ode_704bit": {
+      "cones_verified": [
+       "cone_81",
+       "cone_72",
+       "cone_71"
+      ],
+      "distinct_masters_verified": 29,
+      "master_indices": [
+       0,
+       1,
+       2,
+       3,
+       4,
+       6,
+       9,
+       17,
+       21,
+       25,
+       26,
+       27,
+       28,
+       34,
+       35,
+       36,
+       37,
+       38,
+       39,
+       55,
+       56,
+       59,
+       71,
+       72,
+       73,
+       74,
+       79,
+       80,
+       81
+      ],
+      "min_N1_vs_N2_digits": 109.86,
+      "max_log_c0": 0.0,
+      "min_digits_vs_producer_m4_to_0": 53.877,
+      "max_diff_over_10x_allowance": 0.007254,
+      "max_diff_over_1x_allowance": 0.072537,
+      "shortfalls_10x": 0,
+      "shortfalls_1x": 0
+     }
+    },
+    "FamBeam": {
+     "disposition": "certified-with-label",
+     "masters": 87,
+     "external_leg_perm": [
+      1,
+      0,
+      2,
+      3
+     ],
+     "basis_matches_stage1_FamId_bank": true,
+     "gram_matrix_exact_match": true,
+     "analytic_12_masters": {
+      "min_digits_m4_to_0": 54.0733,
+      "max_diff_over_stated_u": 0.057085,
+      "shortfalls": 0
+     },
+     "crossing_invariance_vs_FamId": {
+      "independent_direct_1to1_pairs": 67,
+      "producer_compared_masters": 60,
+      "min_digits_m4_to_0": 47.8763,
+      "max_diff_over_u_comb": 0.390749,
+      "outside_u_count": 0,
+      "below_50d_count": 4
+     },
+     "A_le4_independent_solver": {
+      "slices": 4,
+      "fresh_primes_62bit": [
+       3256561376203890221,
+       3249202208357472709
+      ],
+      "unpruned_rows_per_slice": 111240,
+      "rank_per_slice": 70719,
+      "comparisons": 30276,
+      "mismatches": 0
+     },
+     "ode_704bit": {
+      "cones_verified": [
+       "cone_68_63",
+       "cone_71"
+      ],
+      "distinct_masters_verified": 20,
+      "master_indices": [
+       2,
+       4,
+       13,
+       14,
+       16,
+       19,
+       20,
+       26,
+       29,
+       31,
+       32,
+       33,
+       45,
+       49,
+       55,
+       62,
+       63,
+       68,
+       69,
+       71
+      ],
+      "min_N1_vs_N2_digits": 109.93,
+      "max_log_c0": 0.0,
+      "min_digits_vs_producer_m4_to_0": 47.876,
+      "max_diff_over_10x_allowance": 0.005709,
+      "max_diff_over_1x_allowance": 0.057085,
+      "shortfalls_10x": 0,
+      "shortfalls_1x": 0
+     }
+    },
+    "FamBeamHeavy": {
+     "disposition": "certified-with-label",
+     "masters": 87,
+     "external_leg_perm": [
+      1,
+      0,
+      3,
+      2
+     ],
+     "basis_matches_stage1_FamId_bank": true,
+     "gram_matrix_exact_match": true,
+     "analytic_12_masters": {
+      "min_digits_m4_to_0": 54.0733,
+      "max_diff_over_stated_u": 0.057085,
+      "shortfalls": 0
+     },
+     "crossing_invariance_vs_FamId": {
+      "independent_direct_1to1_pairs": 37,
+      "producer_compared_masters": 34,
+      "min_digits_m4_to_0": 53.8771,
+      "max_diff_over_u_comb": 0.390749,
+      "outside_u_count": 0,
+      "below_50d_count": 0
+     },
+     "A_le4_independent_solver": {
+      "slices": 4,
+      "fresh_primes_62bit": [
+       2727869051972533003,
+       4393796518298782817
+      ],
+      "unpruned_rows_per_slice": 111240,
+      "rank_per_slice": 70719,
+      "comparisons": 30276,
+      "mismatches": 0
+     },
+     "ode_704bit": {
+      "cones_verified": [
+       "cone_81",
+       "cone_71"
+      ],
+      "distinct_masters_verified": 17,
+      "master_indices": [
+       1,
+       3,
+       4,
+       9,
+       21,
+       25,
+       26,
+       28,
+       34,
+       35,
+       39,
+       55,
+       59,
+       71,
+       79,
+       80,
+       81
+      ],
+      "min_N1_vs_N2_digits": 109.88,
+      "max_log_c0": 0.0,
+      "min_digits_vs_producer_m4_to_0": 53.877,
+      "max_diff_over_10x_allowance": 0.006582,
+      "max_diff_over_1x_allowance": 0.065822,
+      "shortfalls_10x": 0,
+      "shortfalls_1x": 0
+     }
+    }
+   },
+   "independent_matrix_entries": 90828,
+   "independent_matrix_mismatches": 0,
+   "ode_runs_704bit": 137,
+   "chart_masters_verified": 66,
+   "shortfalls_10x": 0,
+   "shortfalls_1x": 0,
+   "precision_bits": {
+    "ode": 704,
+    "tolerance": 480,
+    "frobenius_extraction": 448
+   },
+   "circle_plus_i0": {
+    "N": "16-18",
+    "r": "1/32768",
+    "phi0": "1/3",
+    "aliasing_scale_est": "2^-240..2^-270 (~10^-72.2..10^-81.3)"
+   },
+   "circle_minus_i0": {
+    "N": 12,
+    "r": "1/16384",
+    "phi0": "1/3",
+    "aliasing_scale_est": "2^-168 (~10^-50.57)"
+   },
+   "fambeam_47p9d_resolution": {
+    "affected_masters": [
+     31,
+     63,
+     68,
+     69
+    ],
+    "producer_digits_vs_stage1_FamId": {
+     "31": 48.196,
+     "63": 48.224,
+     "68": 47.876,
+     "69": 48.486
+    },
+    "producer_max_diff_over_u_comb": 0.031635,
+    "independent_N18_r32768_digits_vs_stage1_FamId": {
+     "68": 70.153,
+     "31": 70.472,
+     "63": 70.5,
+     "69": 70.762
+    },
+    "resolved_digits_range": "70.15-70.76",
+    "conclusion": "pure N = 20, r = 1/1024 Fourier aliasing on the decay-line circle (+22.2 digits at N = 18, r = 1/32768); no crossing, branch or ODE defect"
+   },
+   "true_minus_i0_branch_test": {
+    "cone": "cone_81",
+    "cut_sensitive_masters_flipped": [
+     9,
+     21,
+     25,
+     34,
+     35,
+     59,
+     79,
+     80,
+     81
+    ],
+    "max_rel_diff_across_cone": 1.994134,
+    "physical_plus_i0_confirmed": true
+   }
+  },
+  "c_reduction_tables_and_single_implementation_exporter": {
+   "statement": "All 6 FamHeavy reduction tables (36,244 table terms) and all 17 graph linear combinations (5,916 coefficients) were re-derived by a clean-room unpruned C++17 GF(p) Laporta solver (union of 50 non-scaleless sectors, 1,079,460 rows per slice, 4 slices with fresh 62-bit primes) that does not reuse the producer's compiled modular IBP engine: 0 mismatches; the linear-ISP basis transform was verified on all 919 expanded terms. Fresh exporter reruns of D5521, D5493, D706 and D659 (both channels, both word counts) reproduced the exact rational numerator requests identically with C1 = 0 and max C2 = 9.891e-15 <= 1e-13. Single-implementation disclosure: the reruns execute the repository's single numerator exporter; there is no independently written second numerator code. All 17 graphs have C1 = 0 mismatches and producer C2 <= 9.891e-15.",
+   "tables": 6,
+   "table_terms_checked": 36244,
+   "table_mismatches": 0,
+   "graph_coefficients_checked": 5916,
+   "graph_coefficient_mismatches": 0,
+   "unpruned_rows_per_slice": 1079460,
+   "slices": 4,
+   "fresh_primes_62bit": [
+    3380516103714820159,
+    4331758918158291979
+   ],
+   "eps_points": [
+    "71/4013",
+    "-97/6029"
+   ],
+   "per_table": {
+    "h212": {
+     "graphs": [
+      "D2782",
+      "D5401",
+      "D5521",
+      "D706"
+     ],
+     "table_terms_checked": 1192,
+     "table_mismatches": 0,
+     "graph_coefficients_checked": 1392,
+     "graph_mismatches": 0
+    },
+    "h213": {
+     "graphs": [
+      "D1265",
+      "D354",
+      "D3653"
+     ],
+     "table_terms_checked": 8904,
+     "table_mismatches": 0,
+     "graph_coefficients_checked": 1044,
+     "graph_mismatches": 0
+    },
+    "h229": {
+     "graphs": [
+      "D1274",
+      "D363",
+      "D3654"
+     ],
+     "table_terms_checked": 7724,
+     "table_mismatches": 0,
+     "graph_coefficients_checked": 1044,
+     "graph_mismatches": 0
+    },
+    "h230": {
+     "graphs": [
+      "D2988",
+      "D3028"
+     ],
+     "table_terms_checked": 4168,
+     "table_mismatches": 0,
+     "graph_coefficients_checked": 696,
+     "graph_mismatches": 0
+    },
+    "h214": {
+     "graphs": [
+      "D3025"
+     ],
+     "table_terms_checked": 6644,
+     "table_mismatches": 0,
+     "graph_coefficients_checked": 348,
+     "graph_mismatches": 0
+    },
+    "h244": {
+     "graphs": [
+      "D2735",
+      "D5374",
+      "D5493",
+      "D659"
+     ],
+     "table_terms_checked": 7612,
+     "table_mismatches": 0,
+     "graph_coefficients_checked": 1392,
+     "graph_mismatches": 0
+    }
+   },
+   "fresh_exporter_reruns": {
+    "D5521": {
+     "words": 63,
+     "requests_identical_to_producer": true,
+     "C1_graph_failures": 0,
+     "C2_worst_scaled_error": 9.891082079993648e-15
+    },
+    "D5493": {
+     "words": 263,
+     "requests_identical_to_producer": true,
+     "C1_graph_failures": 0,
+     "C2_worst_scaled_error": 2.243144381356968e-15
+    },
+    "D706": {
+     "words": 63,
+     "requests_identical_to_producer": true,
+     "C1_graph_failures": 0,
+     "C2_worst_scaled_error": 2.942515259624162e-15
+    },
+    "D659": {
+     "words": 263,
+     "requests_identical_to_producer": true,
+     "C1_graph_failures": 0,
+     "C2_worst_scaled_error": 8.577518927441411e-16
+    }
+   },
+   "fresh_rerun_max_C2": 9.891082079993648e-15,
+   "C1_mismatches_all_graphs": 0,
+   "C2_max_scaled_error_by_graph": {
+    "D2782": 2.6659609085358657e-15,
+    "D5401": 3.238779295171442e-15,
+    "D5521": 9.891082079993648e-15,
+    "D706": 2.942515259624162e-15,
+    "D1265": 1.2555949151844525e-15,
+    "D354": 5.398691718934538e-16,
+    "D3653": 4.222009761761741e-15,
+    "D1274": 1.7573391061655002e-15,
+    "D363": 6.182328845196196e-16,
+    "D3654": 7.923573275149244e-15,
+    "D2988": 1.411363038877932e-15,
+    "D3028": 2.4587022113765097e-15,
+    "D3025": 1.9458841296770423e-15,
+    "D2735": 3.4043337581923365e-16,
+    "D5374": 1.459663204195937e-15,
+    "D5493": 2.243144381356968e-15,
+    "D659": 8.577518927441411e-16
+   },
+   "second_independent_numerator_code": false
+  },
+  "d_150_digit_audit_transport_and_half_ulp_numerical_zeros": {
+   "statement": "The review re-contracted all 17 graphs at 150 decimal digits: 612 requested rows plus 68 supplementary eps^1 rows (680 rows) and 272 high-pole rows, 408 numerical zeros; 0 allowance shortfalls (componentwise and complex modulus), 0 outward-rounding, zero-floor, zero-flag or high-pole violations; 2,040 transport checks with 0 violations (worst 0.0838 of the allowance); worst complex error 0.0989 of the allowance. 18 numerical-zero components on 9 graphs (D3653 2, D1274 2, D363 1, D3654 6, D3025 1, D2735 2, D5374 2, D5493 1, D659 1) differ from the 100-digit producer prints by more than half a unit in the last printed place, from deep cancellation; every one lies at <= 8.453e-49 of its stated u_abs (largest 8.4527e-49), and an exact 100-digit replay reproduces all 896 nonzero printed strings verbatim and all 464 zero strings as exact decimal 0 (1,360 strings, 0 mismatches).",
+   "decimal_digits": 150,
+   "requested_rows": 612,
+   "supplementary_eps1_rows": 68,
+   "rows_total": 680,
+   "high_pole_rows": 272,
+   "numerical_zeros": 408,
+   "max_dec_vs_mp": "7.7851e-153",
+   "shortfalls": 0,
+   "violations": 0,
+   "transport_checks": 2040,
+   "transport_requested_checks": 1836,
+   "transport_violations": 0,
+   "worst_transport": 0.08383257416871985,
+   "worst_complex_error_over_allowance": 0.09885324763631516,
+   "half_ulp_components": 18,
+   "half_ulp_graphs": 9,
+   "per_graph": {
+    "D3653": 2,
+    "D1274": 2,
+    "D363": 1,
+    "D3654": 6,
+    "D3025": 1,
+    "D2735": 2,
+    "D5374": 2,
+    "D5493": 1,
+    "D659": 1
+   },
+   "max_fraction_of_allowance": 8.452683028073153e-49,
+   "label_bound": "8.453e-49",
+   "replay_100_digit_strings": 1360,
+   "replay_100_digit_mismatches": 0,
+   "replay_nonzero_strings": 896,
+   "replay_zero_strings": 464
+  },
+  "e_purely_real_graphs_and_negative_controls": {
+   "statement": "D2988 and D3028 (top 230) are purely real within u_abs at all science orders (Im = 0 within the allowance), so a conjugation of the masters cannot discriminate them; the producer's own branch control was a Schwarz-reflection proxy that is non-discriminating on exactly these two graphs. The review replaced it by a genuine control: a fresh 704-bit C/MPFR -i0 (upper-half-plane) ODE flow on cone 81, propagated into the cut-sensitive top-229 graphs D1274, D363 and D3654, is caught loudly (relative shifts 14.94, 9.36 and 24.91; 9.36x-24.91x). All 5 review negative controls are loud: NC1 true -i0 branch flip; NC2 wrong crossing map (FamId and FamBeam maps: 17 of 17 graphs caught each); NC3 tampered IBP coefficient (h212 and h230, rejected on 4 of 4 slices); NC4 u_abs lowered by one unit (680 of 680 flagged at 35 digits); NC5 dropped nonzero master (aborted).",
+   "purely_real_within_u": [
+    "D2988",
+    "D3028"
+   ],
+   "negative_controls": {
+    "count": 5,
+    "all_loud": true,
+    "NC1_true_minus_i0_branch_flip": {
+     "chart": "FamHeavy",
+     "cone": "cone_81",
+     "graphs": {
+      "D1274": {
+       "max_rel_shift": 14.937203,
+       "failed_chart_orders": 8,
+       "max_diff_over_u_abs": "5.054e+45"
+      },
+      "D363": {
+       "max_rel_shift": 9.360873,
+       "failed_chart_orders": 8,
+       "max_diff_over_u_abs": "7.285e+45"
+      },
+      "D3654": {
+       "max_rel_shift": 24.908791,
+       "failed_chart_orders": 10,
+       "max_diff_over_u_abs": "2.203e+46"
+      }
+     }
+    },
+    "NC2_wrong_crossing_map": {
+     "FamId": {
+      "caught_graphs": 17,
+      "total_graphs": 17
+     },
+     "FamBeam": {
+      "caught_graphs": 17,
+      "total_graphs": 17
+     }
+    },
+    "NC3_tampered_ibp_coefficient": {
+     "h212": "4/4",
+     "h230": "4/4"
+    },
+    "NC4_u_abs_minus_one_unit": {
+     "strict_35d_flagged": 680,
+     "strict_35d_total": 680
+    },
+    "NC5_dropped_nonzero_master": {
+     "graph": "D2782",
+     "caught": true
+    }
+   },
+   "producer_branch_control": "Schwarz-reflection proxy (conjugated masters), non-discriminating for D2988 and D3028"
+  },
+  "f_census_listings_and_crossing_partner_identities": {
+   "statement": "The 13 gg stable_ids appear without values in route and membership fixtures of benchmarks/gg-factorized-top-current (fixtures/native-five.json.gz, /routes) and benchmarks/gg-single-heavy-open-current (fixtures/membership.json.gz); the 4 qqbar stable_ids appear without values in census and routing listings of benchmarks/qqbar-heavy-bubble-chains (results.json census listing and fixtures/routes-single-heavy.json.gz). Published value overlap: 0 (no complex entry of the 17 graphs is printed anywhere in benchmarks/). Disclosed crossing-partner identities: the real part of the eps^-2 coefficient (the leading non-vanishing pole) of D363, D1274, D1265 and D354 equals, in all 46 printed digits and in all 4 charts, the real part of the eps^-2 coefficient of their p3 <-> p4 crossing partners D370 (benchmarks/m8fe7e9b8b1-batchA-22graphs), D1281, D1255 and D344 (benchmarks/m8fe7e9b8b1-batchA-final9-famid), which are different graphs (different stable_ids; tops 213 and 229 are exchanged by the crossing). The imaginary parts and all other orders differ. These 16 component identities (4 numbers x 4 charts) are a crossing symmetry of the real leading pole, not republished values.",
+   "stable_id_mentions_without_values": {
+    "benchmarks/gg-factorized-top-current/fixtures/native-five.json.gz": [
+     "D1265",
+     "D1274",
+     "D2735",
+     "D2782",
+     "D2988",
+     "D3025",
+     "D3028",
+     "D3653",
+     "D3654",
+     "D5374",
+     "D5401",
+     "D5493",
+     "D5521"
+    ],
+    "benchmarks/gg-single-heavy-open-current/fixtures/membership.json.gz": [
+     "D1265",
+     "D1274",
+     "D2735",
+     "D2782",
+     "D2988",
+     "D3025",
+     "D3028",
+     "D3653",
+     "D3654",
+     "D5374",
+     "D5401",
+     "D5493",
+     "D5521"
+    ],
+    "benchmarks/qqbar-heavy-bubble-chains/fixtures/routes-single-heavy.json.gz": [
+     "D354",
+     "D363",
+     "D659",
+     "D706"
+    ],
+    "benchmarks/qqbar-heavy-bubble-chains/results.json": [
+     "D354",
+     "D363",
+     "D659",
+     "D706"
+    ]
+   },
+   "census_graphs": [
+    "D2782",
+    "D5401",
+    "D5521",
+    "D706",
+    "D1265",
+    "D354",
+    "D3653",
+    "D1274",
+    "D363",
+    "D3654",
+    "D2988",
+    "D3028",
+    "D3025",
+    "D2735",
+    "D5374",
+    "D5493",
+    "D659"
+   ],
+   "published_value_overlap": 0,
+   "crossing_partner_identities": [
+    {
+     "graph": "D363",
+     "stable_id": "f23f2225692afe8a433f57b163abd7b5",
+     "cell": "qqbar-two_loop_born-0",
+     "top_mask": 229,
+     "famid_partner": "D370",
+     "famid_partner_stable_id": "1a770237fde102ae970480b97a951131",
+     "famid_partner_top_mask": 213,
+     "famid_partner_package": "benchmarks/m8fe7e9b8b1-batchA-22graphs",
+     "order": -2,
+     "component": "re",
+     "charts": 4,
+     "value": "-6.699161352812501735694781721038343462990295770e-8",
+     "im_equal": false,
+     "other_science_orders_equal": false
+    },
+    {
+     "graph": "D1274",
+     "stable_id": "e299e8b5e064c5402bc9dce62d37254f",
+     "cell": "gg-two_loop_born-0",
+     "top_mask": 229,
+     "famid_partner": "D1281",
+     "famid_partner_stable_id": "f8a3e59416fb47dcc0170c298e22b31b",
+     "famid_partner_top_mask": 213,
+     "famid_partner_package": "benchmarks/m8fe7e9b8b1-batchA-final9-famid",
+     "order": -2,
+     "component": "re",
+     "charts": 4,
+     "value": "-2.677013974869955745341300711798249847125490148e-8",
+     "im_equal": false,
+     "other_science_orders_equal": false
+    },
+    {
+     "graph": "D1265",
+     "stable_id": "26e7042efd035b1c47b67d75eac32a17",
+     "cell": "gg-two_loop_born-0",
+     "top_mask": 213,
+     "famid_partner": "D1255",
+     "famid_partner_stable_id": "43b4574d9b9537f8aedc5ae469a01f77",
+     "famid_partner_top_mask": 229,
+     "famid_partner_package": "benchmarks/m8fe7e9b8b1-batchA-final9-famid",
+     "order": -2,
+     "component": "re",
+     "charts": 4,
+     "value": "-2.884540689741158548766992437965037896512214399e-8",
+     "im_equal": false,
+     "other_science_orders_equal": false
+    },
+    {
+     "graph": "D354",
+     "stable_id": "48150c150a428766dc513532e21fa1dd",
+     "cell": "qqbar-two_loop_born-0",
+     "top_mask": 213,
+     "famid_partner": "D344",
+     "famid_partner_stable_id": "372776e6b6c34852b244134b376cfda5",
+     "famid_partner_top_mask": 229,
+     "famid_partner_package": "benchmarks/m8fe7e9b8b1-batchA-final9-famid",
+     "order": -2,
+     "component": "re",
+     "charts": 4,
+     "value": "-7.319947503938492002457166135389348366412768083e-8",
+     "im_equal": false,
+     "other_science_orders_equal": false
+    }
+   ],
+   "component_identities": 16,
+   "review_scan": {
+    "benchmark_files_scanned": 3933,
+    "compressed_gz_opened": 1139,
+    "published_value_overlaps": 0
+   }
+  },
+  "g_review_parameter_refinements_and_process": {
+   "statement": "Review parameter refinement: to cover all 3 crossed charts, the 3-way-distinct cone 71 and the true -i0 test on cone 81 within the CPU budget, the +i0 circles used N = 16-18 points at r = 1/32768 (aliasing about 10^-72.2 to 10^-81.3, 12-21 orders tighter than the producer's 2^-200) with 448-bit Frobenius extraction (N1 vs N2 109.86-117.19 digits); FamHeavy cone 72 used k = 0 on N2 and k = 1..15 on N1; FamHeavy cone 81 was bit-identical to FamBeamHeavy cone 81 and cross-checked at all 16 independent FamHeavy points. Review CPU: 2,526.03 CPU-s metered (about 2,528.53 with unmetered checks) against a 2,520 CPU-s cap, +8.53 CPU-s (+0.34%), from two failed intermediate attempts; successful runs used 730.41 CPU-s. Producer CPU: 6,480.7 CPU-s within the 7,920 CPU-s hard cap after a gate reallocation. Both runs were local, 0 remote submissions, 0.00 CHF.",
+   "review_cpu_s": {
+    "metered": 2526.03,
+    "estimated_total": 2528.53,
+    "cap": 2520.0,
+    "over_cap": 8.53,
+    "successful_only": 730.41
+   },
+   "producer_cpu_s": {
+    "total": 6480.7,
+    "hard_cap": 7920
+   },
+   "remote_submissions": 0,
+   "cost_chf": "0.00"
+  }
+ },
+ "checks": {
+  "manifest_and_pins": {
+   "pass": true,
+   "compared": 6,
+   "measured": {
+    "manifest_lines": 7,
+    "manifest_json_file_pins": 5,
+    "input_pins": 5
+   }
+  },
+  "schema": {
+   "pass": true,
+   "compared": 520,
+   "measured": {
+    "json_files": 4,
+    "charts": [
+     "raw|mu=mt",
+     "exp|mu=mt",
+     "raw|mu2=1",
+     "exp|mu2=1"
+    ],
+    "producer_chart_labels": {
+     "raw|mu=mt": "raw|mu=mt",
+     "exp|mu=mt": "hv|mu=mt",
+     "raw|mu2=1": "raw|mu=1",
+     "exp|mu2=1": "hv|mu=1"
+    },
+    "science_orders": "eps^-4..eps^0",
+    "kept_orders": "eps^-8..eps^1 (eps^1 supplementary, present on all 17)"
+   }
+  },
+  "identity_and_counts": {
+   "pass": true,
+   "compared": 186,
+   "measured": {
+    "graphs": 17,
+    "per_cell": {
+     "gg-two_loop_born-0": 13,
+     "qqbar-two_loop_born-0": 4
+    },
+    "duplicates": 0,
+    "public_two_loop_counts": "2420 -> 2437 / 4482 (54.4%)",
+    "gg-two_loop_born-0": "1526 -> 1539 / 3313",
+    "qqbar-two_loop_born-0": "364 -> 368 / 639",
+    "family_M8fe7e9b8b1_public": "31 -> 48 / 140 (92 open)"
+   }
+  },
+  "labels_credits_findings": {
+   "pass": true,
+   "compared": 198,
+   "measured": {
+    "standing_labels": 8,
+    "additional_labels": 35,
+    "graphs_with_additional_labels": 17,
+    "producer": "Claude Opus 5.5",
+    "reviewer": "Gemini 4 Neon",
+    "verdict": "PASS-WITH-FINDINGS",
+    "master_banks_certified_with_label": [
+     "FamHeavy",
+     "FamBeam",
+     "FamBeamHeavy"
+    ],
+    "findings": 7
+   }
+  },
+  "findings_content": {
+   "pass": true,
+   "compared": 139,
+   "measured": {
+    "crossing": {
+     "chart": "FamHeavy",
+     "perm": [
+      0,
+      1,
+      3,
+      2
+     ]
+    },
+    "crossed_open": 18,
+    "fambeam_resolved_digits": {
+     "68": 70.153,
+     "31": 70.472,
+     "63": 70.5,
+     "69": 70.762
+    },
+    "fresh_exporter_reruns": {
+     "D5521": 9.891082079993648e-15,
+     "D5493": 2.243144381356968e-15,
+     "D706": 2.942515259624162e-15,
+     "D659": 8.577518927441411e-16
+    },
+    "half_ulp_components": 18,
+    "half_ulp_graphs": 9,
+    "purely_real": [
+     "D2988",
+     "D3028"
+    ],
+    "nc1_shifts": {
+     "D1274": 14.937203,
+     "D363": 9.360873,
+     "D3654": 24.908791
+    },
+    "census_graphs": 17,
+    "crossing_partner_identities": {
+     "D363": [
+      "D370",
+      "1a770237fde102ae970480b97a951131",
+      "benchmarks/m8fe7e9b8b1-batchA-22graphs"
+     ],
+     "D1274": [
+      "D1281",
+      "f8a3e59416fb47dcc0170c298e22b31b",
+      "benchmarks/m8fe7e9b8b1-batchA-final9-famid"
+     ],
+     "D1265": [
+      "D1255",
+      "43b4574d9b9537f8aedc5ae469a01f77",
+      "benchmarks/m8fe7e9b8b1-batchA-final9-famid"
+     ],
+     "D354": [
+      "D344",
+      "372776e6b6c34852b244134b376cfda5",
+      "benchmarks/m8fe7e9b8b1-batchA-final9-famid"
+     ]
+    }
+   }
+  },
+  "values_verbatim_digests": {
+   "pass": true,
+   "compared": 36,
+   "measured": {
+    "graph_digests": 17,
+    "producer_layout_digests": 17,
+    "rule": "graph_values_sha256: sha256 of compact sorted ASCII JSON of {values, eps1_beyond_science_orders, vanishing_orders_m8_to_m5}; producer_block_sha256: the same numbers re-assembled as {values (eps^-8..eps^0), eps1_beyond_orders} under the producer's chart labels, equal graph by graph to the digests pinned in this verifier from the producer results file"
+   }
+  },
+  "value_format": {
+   "pass": true,
+   "compared": 4760,
+   "measured": {
+    "entries": 680,
+    "exact_zero_components": 464,
+    "rule": "re, im with 46 significant digits (exact zeros print as 0.000...e-N); u_abs_35d, u_abs, u_rel, numerical_zero, parts present"
+   }
+  },
+  "outward_rounded_uncertainty": {
+   "pass": true,
+   "compared": 2040,
+   "measured": {
+    "entries": 680,
+    "rule": "Decimal(u_abs) >= Decimal.from_float(float(u_abs)) >= Decimal(u_abs_35d) > 0; sum of printed parts <= u_abs_35d within 4-digit print rounding; u_rel = u_abs_35d/|z| within print rounding; none of the 17 graphs is an algebraic zero",
+    "worst_u_rel_print_deviation": "4.730e-4"
+   }
+  },
+  "zero_floor": {
+   "pass": true,
+   "compared": 1088,
+   "measured": {
+    "numerical_zeros": 408,
+    "rule": "numerical_zero <=> re^2 + im^2 <= u_abs_35d^2 (exact Decimal); on zeros u_abs^2 >= re^2 + im^2"
+   }
+  },
+  "vanishing_orders_m8_to_m5": {
+   "pass": true,
+   "compared": 272,
+   "measured": {
+    "entries": 272,
+    "max_abs": "6.409e-62",
+    "rule": "|value| <= u_abs_35d and numerical_zero for eps^-8..eps^-5 in all 4 charts"
+   }
+  },
+  "constants": {
+   "pass": true,
+   "compared": 3,
+   "measured": {
+    "gamma_E_digits_checked": 50,
+    "L": "ln(1/m_t^2) = -1.031004839344312092303681578468e+1",
+    "m_t": "3048725841497293/17592186044416 = binary64(173.3)",
+    "decimal_precision": 120
+   }
+  },
+  "chart_transport": {
+   "pass": true,
+   "compared": 4080,
+   "measured": {
+    "graphs": 17,
+    "ordered_chart_pairs": 12,
+    "complex_identities": 2040,
+    "target_orders": "eps^-8..eps^1",
+    "worst_deviation_over_allowance": "8.407e-2",
+    "rule": "series of exp((c_b - c_a) eps) times chart a equals chart b order by order (lower triangular); c(raw|mu=mt) = -2 gamma_E, c(exp|mu=mt) = 0, c(raw|mu2=1) = 2L - 2 gamma_E, c(exp|mu2=1) = 2L, L = ln(1/m_t^2); allowance = u(b) + sum_k |g_k| u(a); 120-digit Decimal"
+   }
+  },
+  "zero_overlap": {
+   "pass": true,
+   "compared": 13,
+   "measured": {
+    "famid_package_keys_disjoint": true,
+    "internal_duplicates": 0,
+    "recorded_census": {
+     "files_scanned": 3936,
+     "value_overlaps_25_digits": 0,
+     "max_common_significant_digits_outside_coincidences": 17,
+     "dashboard_key_collisions": 0
+    },
+    "pinned_crossing_partner_identities": 4,
+    "tree_scan": {
+     "files_scanned": 3936,
+     "unreadable": 0,
+     "value_overlaps_25_digits": 0,
+     "component_coincidences_25_digits": 16,
+     "coincidence_files": {
+      "benchmarks/m8fe7e9b8b1-batchA-22graphs/results.json": [
+       "D363"
+      ],
+      "benchmarks/m8fe7e9b8b1-batchA-final9-famid/results.json": [
+       "D1265",
+       "D1274",
+       "D354"
+      ]
+     },
+     "unexpected_coincidences": [],
+     "max_common_significant_digits_outside_coincidences": 17,
+     "near_coincidences_15_to_24_digits": 396,
+     "dashboard_key_collisions": 0
+    }
+   }
+  },
+  "public_text_hygiene": {
+   "pass": true,
+   "compared": 75,
+   "measured": {
+    "files": 5,
+    "patterns": 15
+   }
+  },
+  "summary_consistency": {
+   "pass": true,
+   "compared": 0,
+   "measured": {
+    "skipped": "write mode or negative control"
+   }
+  }
+ },
+ "negative_controls": [
+  {
+   "mode": "manifest_tamper",
+   "mutation": "README.md changed without re-pinning",
+   "detected": true,
+   "caught_by": [
+    "manifest_and_pins"
+   ]
+  },
+  {
+   "mode": "value_tamper",
+   "mutation": "last digit of one D2782 Re changed, MANIFEST re-pinned, value digests not",
+   "detected": true,
+   "caught_by": [
+    "values_verbatim_digests"
+   ]
+  },
+  {
+   "mode": "value_tamper_resigned",
+   "mutation": "last digit of one D659 Im changed and every digest re-pinned (producer digests pinned in the verifier)",
+   "detected": true,
+   "caught_by": [
+    "values_verbatim_digests"
+   ]
+  },
+  {
+   "mode": "u_abs_minus_1ulp",
+   "mutation": "printed u_abs of D2782 raw|mu=mt eps^-1 lowered by one unit in the last place",
+   "detected": true,
+   "caught_by": [
+    "values_verbatim_digests",
+    "outward_rounded_uncertainty"
+   ]
+  },
+  {
+   "mode": "zero_floor_breach",
+   "mutation": "numerical zero moved to twice its allowance",
+   "detected": true,
+   "caught_by": [
+    "values_verbatim_digests",
+    "zero_floor",
+    "chart_transport"
+   ]
+  },
+  {
+   "mode": "zero_flag_flip",
+   "mutation": "numerical_zero flag cleared on a numerical zero",
+   "detected": true,
+   "caught_by": [
+    "values_verbatim_digests",
+    "outward_rounded_uncertainty",
+    "zero_floor"
+   ]
+  },
+  {
+   "mode": "zero_flag_set",
+   "mutation": "numerical_zero flag set on the nonzero D2782 exp|mu=mt eps^0 entry",
+   "detected": true,
+   "caught_by": [
+    "values_verbatim_digests",
+    "zero_floor"
+   ]
+  },
+  {
+   "mode": "purely_real_broken",
+   "mutation": "D2988 exp|mu=mt eps^0 Im set to 40 u_abs, all digests re-pinned",
+   "detected": true,
+   "caught_by": [
+    "findings_content",
+    "values_verbatim_digests",
+    "chart_transport"
+   ]
+  },
+  {
+   "mode": "chart_transport_break",
+   "mutation": "D5493 exp|mu2=1 eps^0 Im shifted by 50 u_abs, all digests re-pinned",
+   "detected": true,
+   "caught_by": [
+    "values_verbatim_digests",
+    "chart_transport"
+   ]
+  },
+  {
+   "mode": "eps1_transport_break",
+   "mutation": "D3654 raw|mu2=1 eps^1 Re shifted by 50 u_abs",
+   "detected": true,
+   "caught_by": [
+    "values_verbatim_digests",
+    "chart_transport"
+   ]
+  },
+  {
+   "mode": "qqbar_transport_break",
+   "mutation": "D706 raw|mu=mt eps^-1 Re shifted by 50 u_abs",
+   "detected": true,
+   "caught_by": [
+    "values_verbatim_digests",
+    "chart_transport"
+   ]
+  },
+  {
+   "mode": "missing_graph",
+   "mutation": "last graph removed",
+   "detected": true,
+   "caught_by": [
+    "identity_and_counts",
+    "values_verbatim_digests"
+   ]
+  },
+  {
+   "mode": "duplicate_graph",
+   "mutation": "last graph replaced by a copy of the third",
+   "detected": true,
+   "caught_by": [
+    "identity_and_counts",
+    "values_verbatim_digests"
+   ]
+  },
+  {
+   "mode": "cell_count_swap",
+   "mutation": "one qqbar graph relabelled as gg (14 + 3)",
+   "detected": true,
+   "caught_by": [
+    "identity_and_counts",
+    "values_verbatim_digests"
+   ]
+  },
+  {
+   "mode": "famid_package_overlap",
+   "mutation": "D2735 rekeyed to a graph released by a FamId package",
+   "detected": true,
+   "caught_by": [
+    "identity_and_counts",
+    "values_verbatim_digests",
+    "zero_overlap"
+   ]
+  },
+  {
+   "mode": "internal_duplicate_value",
+   "mutation": "D5374 raw|mu=mt eps^0 Re replaced by the D2782 value",
+   "detected": true,
+   "caught_by": [
+    "values_verbatim_digests",
+    "outward_rounded_uncertainty",
+    "chart_transport",
+    "zero_overlap"
+   ]
+  },
+  {
+   "mode": "overlap_census_altered",
+   "mutation": "recorded overlap census set to one overlap",
+   "detected": true,
+   "caught_by": [
+    "zero_overlap"
+   ]
+  },
+  {
+   "mode": "coincidence_census_altered",
+   "mutation": "recorded component coincidence count changed from 16 to 15",
+   "detected": true,
+   "caught_by": [
+    "zero_overlap"
+   ]
+  },
+  {
+   "mode": "partner_identity_dropped",
+   "mutation": "one crossing-partner identity removed from the findings and the census",
+   "detected": true,
+   "caught_by": [
+    "findings_content",
+    "zero_overlap"
+   ]
+  },
+  {
+   "mode": "missing_standing_label",
+   "mutation": "eighth standing label removed from results.json",
+   "detected": true,
+   "caught_by": [
+    "labels_credits_findings"
+   ]
+  },
+  {
+   "mode": "graph_label_dropped",
+   "mutation": "one graph drops its first standing label",
+   "detected": true,
+   "caught_by": [
+    "labels_credits_findings"
+   ]
+  },
+  {
+   "mode": "additional_label_dropped",
+   "mutation": "D5521 drops its fresh exporter rerun label",
+   "detected": true,
+   "caught_by": [
+    "labels_credits_findings"
+   ]
+  },
+  {
+   "mode": "additional_label_altered",
+   "mutation": "D3654 half-ULP label bound changed to 8.453e-50",
+   "detected": true,
+   "caught_by": [
+    "labels_credits_findings"
+   ]
+  },
+  {
+   "mode": "readme_label_missing",
+   "mutation": "fifth standing label removed from README.md",
+   "detected": true,
+   "caught_by": [
+    "labels_credits_findings"
+   ]
+  },
+  {
+   "mode": "readme_additional_label_missing",
+   "mutation": "census label removed from the README section of D659",
+   "detected": true,
+   "caught_by": [
+    "labels_credits_findings"
+   ]
+  },
+  {
+   "mode": "readme_scope_note_missing",
+   "mutation": "scope note removed from README.md",
+   "detected": true,
+   "caught_by": [
+    "labels_credits_findings"
+   ]
+  },
+  {
+   "mode": "reviewer_credit_missing",
+   "mutation": "reviewer credit removed from README.md",
+   "detected": true,
+   "caught_by": [
+    "labels_credits_findings"
+   ]
+  },
+  {
+   "mode": "reviewer_credit_changed",
+   "mutation": "reviewer credit changed in results.json",
+   "detected": true,
+   "caught_by": [
+    "labels_credits_findings"
+   ]
+  },
+  {
+   "mode": "producer_credit_changed",
+   "mutation": "producer credit changed in results.json",
+   "detected": true,
+   "caught_by": [
+    "labels_credits_findings"
+   ]
+  },
+  {
+   "mode": "verdict_changed",
+   "mutation": "verdict changed to PASS in results.json",
+   "detected": true,
+   "caught_by": [
+    "labels_credits_findings"
+   ]
+  },
+  {
+   "mode": "bank_certification_dropped",
+   "mutation": "FamBeam bank certification removed",
+   "detected": true,
+   "caught_by": [
+    "identity_and_counts"
+   ]
+  },
+  {
+   "mode": "crossing_perm_changed",
+   "mutation": "crossing perm changed to the identity",
+   "detected": true,
+   "caught_by": [
+    "identity_and_counts"
+   ]
+  },
+  {
+   "mode": "graph_chart_changed",
+   "mutation": "D1265 integral chart changed to FamId",
+   "detected": true,
+   "caught_by": [
+    "identity_and_counts"
+   ]
+  },
+  {
+   "mode": "eps_m5_breach",
+   "mutation": "eps^-5 Re of D1265 set to three times its allowance",
+   "detected": true,
+   "caught_by": [
+    "values_verbatim_digests",
+    "zero_floor",
+    "vanishing_orders_m8_to_m5"
+   ]
+  },
+  {
+   "mode": "science_order_missing",
+   "mutation": "eps^-4 removed from one chart of D354",
+   "detected": true,
+   "caught_by": [
+    "schema",
+    "values_verbatim_digests",
+    "value_format",
+    "outward_rounded_uncertainty",
+    "zero_floor",
+    "chart_transport",
+    "zero_overlap"
+   ]
+  },
+  {
+   "mode": "eps1_dropped",
+   "mutation": "D363 supplementary eps^1 set to null",
+   "detected": true,
+   "caught_by": [
+    "schema",
+    "values_verbatim_digests",
+    "value_format",
+    "outward_rounded_uncertainty",
+    "zero_floor",
+    "chart_transport",
+    "zero_overlap"
+   ]
+  },
+  {
+   "mode": "bad_schema",
+   "mutation": "results.json schema version changed",
+   "detected": true,
+   "caught_by": [
+    "schema"
+   ]
+  },
+  {
+   "mode": "finding_dropped",
+   "mutation": "finding (d) removed from results.json",
+   "detected": true,
+   "caught_by": [
+    "labels_credits_findings",
+    "findings_content"
+   ]
+  },
+  {
+   "mode": "fambeam_resolution_altered",
+   "mutation": "FamBeam master 68 resolved digits set back to 47.876",
+   "detected": true,
+   "caught_by": [
+    "findings_content"
+   ]
+  },
+  {
+   "mode": "matrix_mismatch_altered",
+   "mutation": "finding (b) matrix mismatches set to 1",
+   "detected": true,
+   "caught_by": [
+    "findings_content"
+   ]
+  },
+  {
+   "mode": "table_count_altered",
+   "mutation": "finding (c) table terms changed to 36,243",
+   "detected": true,
+   "caught_by": [
+    "findings_content"
+   ]
+  },
+  {
+   "mode": "rerun_record_hidden",
+   "mutation": "D5521 fresh exporter rerun record removed",
+   "detected": true,
+   "caught_by": [
+    "findings_content"
+   ]
+  },
+  {
+   "mode": "c2_value_changed",
+   "mutation": "D2782 exporter C2 value rounded to 2.67e-15",
+   "detected": true,
+   "caught_by": [
+    "findings_content"
+   ]
+  },
+  {
+   "mode": "half_ulp_count_changed",
+   "mutation": "D3654 half-ULP component count changed from 6 to 4",
+   "detected": true,
+   "caught_by": [
+    "findings_content"
+   ]
+  },
+  {
+   "mode": "transport_audit_altered",
+   "mutation": "finding (d) transport checks changed to 2,039",
+   "detected": true,
+   "caught_by": [
+    "findings_content"
+   ]
+  },
+  {
+   "mode": "purely_real_flag_cleared",
+   "mutation": "D3028 purely_real flag cleared",
+   "detected": true,
+   "caught_by": [
+    "identity_and_counts"
+   ]
+  },
+  {
+   "mode": "nc1_record_dropped",
+   "mutation": "D363 removed from the true -i0 branch-flip record",
+   "detected": true,
+   "caught_by": [
+    "findings_content"
+   ]
+  },
+  {
+   "mode": "census_graph_dropped",
+   "mutation": "one census-listing graph removed from finding (f)",
+   "detected": true,
+   "caught_by": [
+    "findings_content"
+   ]
+  },
+  {
+   "mode": "scope_altered",
+   "mutation": "finding (a) claims no crossed-chart graph remains open",
+   "detected": true,
+   "caught_by": [
+    "findings_content"
+   ]
+  },
+  {
+   "mode": "process_disclosure_altered",
+   "mutation": "finding (g) CPU overrun hidden",
+   "detected": true,
+   "caught_by": [
+    "findings_content"
+   ]
+  },
+  {
+   "mode": "recount_altered",
+   "mutation": "identity.json post-release total changed to 2,438",
+   "detected": true,
+   "caught_by": [
+    "identity_and_counts"
+   ]
+  },
+  {
+   "mode": "internal_tag_leak",
+   "mutation": "internal reviewer task tag inserted into README.md",
+   "detected": true,
+   "caught_by": [
+    "public_text_hygiene"
+   ]
+  },
+  {
+   "mode": "internal_alias_leak",
+   "mutation": "internal producer directory alias inserted into README.md",
+   "detected": true,
+   "caught_by": [
+    "public_text_hygiene"
+   ]
+  },
+  {
+   "mode": "local_path_leak",
+   "mutation": "local filesystem path inserted into results.json",
+   "detected": true,
+   "caught_by": [
+    "public_text_hygiene"
+   ]
+  },
+  {
+   "mode": "input_pin_altered",
+   "mutation": "one input pin in manifest.json zeroed, MANIFEST re-pinned",
+   "detected": true,
+   "caught_by": [
+    "manifest_and_pins"
+   ]
+  }
+ ]
+}
