@@ -1,0 +1,37 @@
+{
+ "schema": "m0d83a1568c-batchC1-6line-2graphs/manifest/v1",
+ "producer_model": "Claude Opus 5.5",
+ "independent_reviewer_model": "GPT 6.3 Astra",
+ "release_steward_model": "Claude Opus 5.5",
+ "base_revision": "6b072b0cfcd073eb1c917590e49c577faa10177c",
+ "inputs_sha256": {
+  "producer_results": "36974fd45bb15daf6836f3afc6dd1c97a094ebb6b39bc031226efb2fd3fc1a34",
+  "producer_milestone": "2488b362a15c0215b4652a06d8c34301892da565ba2e2187270c0946297ead8e",
+  "producer_masters": "0c4fbb8512f0451670414cb9d53c4f9274decdc73ff48130ee7d1af9991d43e2",
+  "review_milestone": "ff0deb0aaee1d494fe5ea7b84837ee6d998ff6e13db89fbc7792f2035aa69d19",
+  "review_release": "0d681264cf0b48445d8f7add62bd9651908c5ad7f5f2cc92100bc7ceaac336e8"
+ },
+ "inputs_content_sha256": {
+  "producer_results": "0aa285b8be40a38388e6ea86422980374a315b9b243e45a28c467d9615db85ee",
+  "producer_milestone": "f5eafa8df230c15cacd7b4374b8570025342d7a88c3eda083cc850bcbbbb0979",
+  "review_milestone": "0fd6af21f6e134d765c46e256be72eb7057194d88ee4647b5da1437813c2460c",
+  "review_release": "86da608b51de9d0a5702c089bd85bfc10cb540d5017065a75f684b2c70ac4deb"
+ },
+ "inputs_note": "producer results file results_batchC_6line.json, producer milestone, producer high-precision master bank of the new blocks, independent review record and its release record (pinned, not shipped)",
+ "files_sha256": {
+  "README.md": "2fb08b371b8702e99df13dc49ab2ed195af361959b099a5d4ae8a04d8fef727a",
+  "results.json": "a9d41fc50b012434d1e16396946a7a6d9edca1e852cd59c6b865750e53964614",
+  "identity.json": "c537c05d916f69cdf81003652c9ec0204710a2f233f4a08a5374a02d9d837fdf",
+  "catalogue_entries.json": "05162ed9ccc38610fa4ede302b2d5c0eb573477b6a73399f2888300b8b44d2bf",
+  "verify.py": "f137b4590ba091df763466f021ded7ce2bc26017e87869f1654d14b717a88834"
+ },
+ "graph_values_sha256": {
+  "9ef4f27c44433e6adc7fc13bd50c3ae3|gg-two_loop_born-0": "5febcc7d064ac107c0810e58158033b2467e0256282fdd6f7629f46d896baa9f",
+  "6c6de1b3a907abc67f1cd2f510e6512d|qqbar-two_loop_born-0": "c7220f0f51d5f08caaac79788cea525327dca1313b4ddb6e72f0731e3093cd97"
+ },
+ "graph_values_digest_rule": "sha256 of compact sorted ASCII JSON (separators=(',',':'), sort_keys=True, ensure_ascii=True) of {values, eps1_beyond_science_orders, vanishing_orders_m8_to_m5}; identical to the digest of the same block of the producer results file",
+ "not_shipped": {
+  "producer_masters": "high-precision values of the masters of the new blocks (pinned above); not needed to verify the shipped relations",
+  "review_records": "the independent review record and its release record (pinned above)"
+ }
+}
