@@ -1,0 +1,144 @@
+{
+ "failed_or_unmet_first": [
+  "Shared poles with already published graphs (allow-listed, never finite): at base revision d7231472 the repository-wide scan finds 444 literal matches at 16 or more significant digits (2260 at 12 or more) in 14 tracked files, all on eps^-2 Re of the 8 graphs or on eps^-1 Re of the 6 certified same-chart M1f895bd8b0 partners, and every one in a file of a listed pole partner. 0 eps^0 or eps^+1 matches, 0 Im matches and 0 unlisted eps^-1 Re matches at 12 or more digits.",
+  "Six same-chart M1891882c8a <-> M1f895bd8b0 pairs (D3397/D3385, D3412/D3390, D3425/D3434, D3475/D3483, D3448/D3455, D3471/D3480) share BOTH the real eps^-2 double pole and the real eps^-1 single pole (36.67-38.02 digits, <= 2.2e-37 relative, all four charts) with the graphs of benchmarks/frontF-wave2-m1f895-6graphs. They are distinct, non-isomorphic two-loop graphs that share the 1-loop massive-top + gluon host vertex once the UV-divergent inner 3-line sub-diagram is contracted; Symanzik F has 24 vs 19 monomials, 17 vs 12 nonzero masters, all Im parts are numerically zero, and the finite parts separate cleanly (eps^0 by 2.62e2-8.84e4, eps^+1 by 4.73e1-5.33e4 combined u_abs). The v2 re-certification allow-lists these eps^-1 Re partners; finite orders are never allow-listed.",
+  "Release-time Wave 4 additions (eps^-2 Re only): the v2 re-certification scanned 5c702480, before Wave 4 (01391518, d7231472) landed. The release-time scan at d7231472 finds two new real eps^-2 double-pole partners in benchmarks/symanzik-wave4-66graphs-shared-pole/results.json: D3397/D3018 and D3471/D3066 (M57ae364f57, same integral chart, distinct stable IDs, 40.30 and 40.32 digits, same sign). eps^-1, eps^0 and eps^+1 Re separate by at least 3.118e+03, 1.182e+04 and 2.651e+04 combined u_abs. Both are recorded in `pole_partner_allow_list_release_additions` and merged into the effective allow-list; the certified v2 list is carried verbatim in `pole_partner_allow_list_certified_v2`.",
+  "Intra-batch shared poles: D3412/D3425 and D3413/D3448 (different integral charts) share their real leading eps^-2 double pole only; every other order is clearly distinct. All graphs keep their own stable IDs (`shared_pole_pairs`).",
+  "Outward u_abs: all 320 chart x order entries (8 graphs x 4 charts x eps^-8..+1) carry the certified three-significant-digit outward u_abs of the v2 re-certification (0 / 320 shortfalls), which corrects the 12 raw order -5 shortfalls of the hkc 6-digit print on D3382, D3475 and D3448.",
+  "Calibration: the producer reached 40.46 digits overall and 44.46 digits through order +2 on nonzero terms against an independent evaluation of a Symanzik-equivalent master; the 45-digit target was missed. The 10-digit master-bank allowances are kept.",
+  "Precision: worst certified relative uncertainty at eps^0 over the four charts is 8.344e-05 (D3412); 0 graph(s) exceed 1e-4 (none), none exceed the 1e-3 release cut.",
+  "Dashboard not updated by this commit (by design): 8 pending moves for the dashboard steward; public two-loop 2,810 -> 2,818 / 4,482 = 62.9% (gg-two_loop_born-0 1,855 -> 1,863 / 3,313), counting the 3 earlier packages still pending."
+ ],
+ "schema": "frontF-part2-m1891-8graphs/catalogue-entries/v1",
+ "note": "8 bare single-graph two-loop n_l^0 gg Born interferences of the integral family M1891882c8a (6 lines; charts FamId, FamBeam, FamHeavy, FamBeamHeavy) at the archived 500 GeV event, cell gg-two_loop_born-0.",
+ "sources": [
+  {
+   "id": "frontF-part2-m1891-8graphs-readme",
+   "title": "Front F part 2: 8 M1891882c8a shared-pole two-loop graphs with a certified pole-partner allow-list (release with label) \u00b7 README",
+   "path": "benchmarks/frontF-part2-m1891-8graphs/README.md",
+   "revision": null
+  }
+ ],
+ "labels": {
+  "producer_model": "Claude Opus 5.5",
+  "reviewer_models": [
+   "GPT 6.3 Astra",
+   "Gemini 4 Neon"
+  ],
+  "credits": {
+   "producer": "Claude Opus 5.5 (Front F part 2 HEPKit producer: RustRed reductions, compact+bank4 RustFlow master banks with exact Symanzik (U, F) reuse from the clean Front D wave 3 banks, hkc contraction)",
+   "independent_cross_model_certification": "GPT 6.3 Astra (initial 8-graph M1891882c8a certification at ee6c2c81: 8 release with standing labels, 0 withheld)",
+   "independent_cross_model_recertification_v2": "Gemini 4 Neon (v2 overlap and eps^-1 Re addendum at 5c702480: six M1891882c8a <-> M1f895bd8b0 pairs ruled non-isomorphic and distinct; 8/8 release-with-label, 0 withhold; 60-entry pole-partner allow-list)",
+   "release_packaging": "Claude Opus 5.5",
+   "clean_room_numerator_checks": "none (single numerator exporter)"
+  },
+  "verdict": "8/8 release-with-label, 0 withhold",
+  "release_authorization": "AUTHORIZED for public benchmark release by the independent cross-model certification of GPT 6.3 Astra and the v2 re-certification addendum of Gemini 4 Neon (8 M1891882c8a Front F graphs: 8 release-with-label, 0 withhold), with all seven required standing labels carried.",
+  "standing_labels": [
+   "Bare, gauge-dependent single-graph Born interference at archived500 only. No channel totals or counterterms.",
+   "One numerator exporter. Stored fresh primes 900 and 901 share the reduction checkpoint. No independent IBP reduction.",
+   "Single RustFlow engine. Fits A and B do not provide independent solver validation. Master reuse relies on exact Symanzik identities.",
+   "Keep three-significant-digit outward u_abs and zero flags in all four charts, eps^-8 through +1, taken from u_abs_outward_3sig_eps_m8_p1 in this manifest (the hkc 6-digit u_abs for eps^-8..-5 is not outward). Master reads restricted to -4 through +3. Digits beyond u_abs are informational.",
+   "Retain the 12-key disagreement label: the double tadpole (disputed key 565bffb6683966ed, all four charts) and four tadpole x bubble occurrences (extra keys e2ab7235b69ad90b, 760650b4b8e33bef) are consumed from the clean Front D wave 3 bank. Analytic agreement <= 1.934e-48 and the expanded rounding floor leaves every bound unchanged.",
+   "Keep distinct stable IDs for opposite loop orientations. Disclose shared poles and crossings, including the intra-batch eps^-2 Re pairs D3413/D3448 and D3412/D3425, the cross-chart M1f895bd8b0 eps^-2 Re partners (D3413/D3455, D3412/D3434, D3425/D3390), and the six verified same-chart M1891882c8a/M1f895bd8b0 pairs (D3397/D3385, D3412/D3390, D3425/D3434, D3475/D3483, D3448/D3455, D3471/D3480) that share both real eps^-2 and real eps^-1 poles while separating cleanly at eps^0 and eps^+1. Only listed real eps^-2 and eps^-1 pole partners are allowed, never finite (eps^0, eps^+1) values.",
+   "Producer calibration reached 40.46 digits overall and 44.46 through order +2 on nonzero terms. The 45-digit target was missed. Keep the 10-digit bank allowances."
+  ]
+ },
+ "dashboard_moves": {
+  "families": [
+   "M1891882c8a"
+  ],
+  "new_graph_count": 8,
+  "applies_after": [
+   "benchmarks/frontF-wave2-m1f895-6graphs",
+   "benchmarks/symanzik-wave4-38graphs-zero-overlap",
+   "benchmarks/symanzik-wave4-66graphs-shared-pole"
+  ],
+  "cells": {
+   "gg-two_loop_born-0": {
+    "new": 8,
+    "complete_before": 1855,
+    "complete_after": 1863,
+    "total": 3313
+   }
+  },
+  "public_two_loop": {
+   "complete_before": 2810,
+   "complete_after": 2818,
+   "total": 4482
+  },
+  "family_after": {
+   "M1891882c8a": {
+    "public": 8,
+    "total": 20,
+    "open": 12
+   }
+  },
+  "graphs": [
+   {
+    "display_name": "D3382",
+    "stable_id": "c45f61afd2bbeea09bb9154f5a8d9dc1",
+    "cell": "gg-two_loop_born-0",
+    "integral_family": "M1891882c8a",
+    "from": "not_started",
+    "to": "complete (release with label)"
+   },
+   {
+    "display_name": "D3413",
+    "stable_id": "b07771c05688b220e16f5210811b9f79",
+    "cell": "gg-two_loop_born-0",
+    "integral_family": "M1891882c8a",
+    "from": "not_started",
+    "to": "complete (release with label)"
+   },
+   {
+    "display_name": "D3397",
+    "stable_id": "5822f775a3e66bb0229806dc6a19e28d",
+    "cell": "gg-two_loop_born-0",
+    "integral_family": "M1891882c8a",
+    "from": "not_started",
+    "to": "complete (release with label)"
+   },
+   {
+    "display_name": "D3412",
+    "stable_id": "4d621e865b070e24764ec69013a90ea9",
+    "cell": "gg-two_loop_born-0",
+    "integral_family": "M1891882c8a",
+    "from": "not_started",
+    "to": "complete (release with label)"
+   },
+   {
+    "display_name": "D3425",
+    "stable_id": "423097c9cc2ec62eb51fc06746fca78b",
+    "cell": "gg-two_loop_born-0",
+    "integral_family": "M1891882c8a",
+    "from": "not_started",
+    "to": "complete (release with label)"
+   },
+   {
+    "display_name": "D3475",
+    "stable_id": "347ee4f50dbd938e7ea5a9cd584d0723",
+    "cell": "gg-two_loop_born-0",
+    "integral_family": "M1891882c8a",
+    "from": "not_started",
+    "to": "complete (release with label)"
+   },
+   {
+    "display_name": "D3448",
+    "stable_id": "26f55fd7d527a416109bc2abcf90f613",
+    "cell": "gg-two_loop_born-0",
+    "integral_family": "M1891882c8a",
+    "from": "not_started",
+    "to": "complete (release with label)"
+   },
+   {
+    "display_name": "D3471",
+    "stable_id": "93b7a675e68249b043929c925d0d99e1",
+    "cell": "gg-two_loop_born-0",
+    "integral_family": "M1891882c8a",
+    "from": "not_started",
+    "to": "complete (release with label)"
+   }
+  ]
+ }
+}
