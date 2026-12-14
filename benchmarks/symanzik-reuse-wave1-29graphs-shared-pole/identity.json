@@ -1,0 +1,548 @@
+{
+ "failed_or_unmet_first": [
+  "Shared poles with already published graphs (allow-listed, never finite): 2106 literal matches at 16 or more significant digits in 26 tracked files, all on eps^-2 or eps^-1 Re of the 29 graphs and all against the certified real pole partners in `pole_partner_allow_list`. No finite (eps^0, eps^+1) literal matches at 12 or more significant digits. 4150 further near matches at 12 to 16 digits are on eps^-2 or eps^-1 Re only.",
+  "25 of the 124 certified graphs are withheld and are not in this release or its companion: the 16 Wave 3 duplicates D1435, D1438, D1466, D1478, D1480, D1484, D1518, D1521, D1549, D1561, D1563, D1567, D3427, D3447, D3460, D3467 (covered by an earlier certification) and 9 low-precision graphs D3018, D3066, D3330, D5342, D5362, D5580, D5604, D5656, D5672. No value, u_abs or stable ID of a withheld graph is printed.",
+  "Bank integrity, 12-key disagreement label: 12 exact Symanzik master keys have independent HEPKit RustFlow entries that disagree beyond their claimed digits, consistent with binary64 contamination of some bank entries; they agree to 16.05 digits. Every entry of a conflicted key carries effective digits = min(claimed, minimum pairwise agreement), so every graph's u_abs carries a master allowance of at least 1e-16 relative. The keys are listed in `disclosures.conflicted_symanzik_keys`.",
+  "Eight additional master keys have understated standalone aliases from decimal formatting through binary64 (`disclosures.extra_rounding_floor`). The certification expanded those aliases for every affected contraction. All published u_abs still cover the propagated error, worst expanded / published ratio 0.9999912 over this package. On any recontraction apply the floor: For the eight extra keys use max(alias,1.12e-16*(1+abs(Re A)+abs(Im A))) before the factor of ten and propagate through the full chart convolution.",
+  "Precision: worst certified relative uncertainty at eps^0 over the four charts is 4.837e-04 (D3686); 5 graph(s) of this package exceed 1e-4 (D3282, D3686, D3692, D3721, D3727), none exceed the 1e-3 release cut.",
+  "Dashboard not updated by this commit (by design): 29 pending moves for the dashboard steward; public two-loop 2,671 -> 2,700 / 4,482 = 60.2%."
+ ],
+ "schema": "symanzik-reuse-wave1-29graphs-shared-pole/identity/v1",
+ "key": "(stable_id, cell); display names are per cell",
+ "families": [
+  "M57ae364f57",
+  "Md553a7978f",
+  "Mdb2f06aa16"
+ ],
+ "base_revision": "56209983cbfa07600c15f6de476d8331a95f88b6",
+ "new_graph_count": 29,
+ "family_census": {
+  "by_family": {
+   "M57ae364f57": {
+    "dashboard_n_l0_graphs_of_family": 144,
+    "public_before_this_package": 48,
+    "this_package": 21,
+    "public_after": 69,
+    "open_after": 75
+   },
+   "Md553a7978f": {
+    "dashboard_n_l0_graphs_of_family": 68,
+    "public_before_this_package": 12,
+    "this_package": 4,
+    "public_after": 16,
+    "open_after": 52
+   },
+   "Mdb2f06aa16": {
+    "dashboard_n_l0_graphs_of_family": 104,
+    "public_before_this_package": 6,
+    "this_package": 4,
+    "public_after": 10,
+    "open_after": 94
+   }
+  },
+  "note": "n_l^0 graphs per integral family in the dashboard tables of the base revision (cells gg-two_loop_born-0 and qqbar-two_loop_born-0), plus the pending moves of earlier packages"
+ },
+ "dashboard_counts": {
+  "dashboard_snapshot_complete": 2586,
+  "pending_moves_of_previous_packages": [
+   {
+    "package": "benchmarks/frontC-wave1-15graphs-m5a08-m477",
+    "graphs": 15,
+    "cells": {
+     "gg-two_loop_born-0": 15
+    }
+   },
+   {
+    "package": "benchmarks/symanzik-reuse-wave1-70graphs-zero-overlap",
+    "graphs": 70,
+    "cells": {
+     "gg-two_loop_born-0": 70
+    }
+   }
+  ],
+  "before": {
+   "total_complete": 2671,
+   "total_graphs": 4482,
+   "cells": {
+    "gg-two_loop_born-0": [
+     1743,
+     3313
+    ],
+    "qqbar-two_loop_born-0": [
+     398,
+     639
+    ]
+   }
+  },
+  "after": {
+   "total_complete": 2700,
+   "total_graphs": 4482,
+   "cells": {
+    "gg-two_loop_born-0": [
+     1768,
+     3313
+    ],
+    "qqbar-two_loop_born-0": [
+     402,
+     639
+    ]
+   }
+  },
+  "public_two_loop": {
+   "complete_before": 2671,
+   "complete_after": 2700,
+   "total": 4482
+  },
+  "cells": {
+   "gg-two_loop_born-0": {
+    "new": 25,
+    "complete_before": 1743,
+    "complete_after": 1768,
+    "total": 3313
+   },
+   "qqbar-two_loop_born-0": {
+    "new": 4,
+    "complete_before": 398,
+    "complete_after": 402,
+    "total": 639
+   }
+  }
+ },
+ "previously_published_keys": {
+  "graphs": 0,
+  "note": "every key is not_started in the dashboard tables at the base revision and absent from the pending package benchmarks/frontC-wave1-15graphs-m5a08-m477 and from benchmarks/symanzik-reuse-wave1-70graphs-zero-overlap"
+ },
+ "zero_overlap": {
+  "base_revision": "56209983cbfa07600c15f6de476d8331a95f88b6",
+  "files_scanned": 6303,
+  "decoded": {
+   ".gz": 1682,
+   ".xz": 9,
+   "plain": 4612
+  },
+  "bytes_scanned_decompressed": 2633459613,
+  "read_errors": 0,
+  "target_components": 1536,
+  "method": "one linear pass over every tracked file (plain, gzip, xz decoded), numeric literals of 12 or more significant digits looked up in a hash set of the package's nonzero components (unsigned key, sign recorded); >= 16 significant digits: printed literal of 16+ digits within 5e-16 relative; near: 12+ digits within 1e-11",
+  "matches_ge16_unsigned": 2106,
+  "matches_ge16_signed": 1130,
+  "near_matches_12_16": 4150,
+  "finite_order_hits_ge12": 0,
+  "unexplained_ge16": 0,
+  "by_order_part_class": {
+   "-2 re 12-16sf": 4128,
+   "-2 re >=16sf": 2032,
+   "-1 re >=16sf": 74,
+   "-1 re 12-16sf": 22
+  },
+  "in_worker_positive_controls": {
+   "chunks": 128,
+   "all_plain": true,
+   "all_gz": true,
+   "all_xz": true
+  },
+  "allow_listed_files_by_graph": {
+   "D2748": [
+    "benchmarks/gg-factorized-top-current/fixtures/archived_mu1-weights.json.gz",
+    "benchmarks/m8fe7e9b8b1-batchB1-5line-6graphs/results.json",
+    "benchmarks/m8fe7e9b8b1-batchB1-5line-6graphs/verification_summary.json"
+   ],
+   "D2752": [
+    "benchmarks/gg-factorized-top-current/fixtures/archived_mu1-weights.json.gz",
+    "benchmarks/m8fe7e9b8b1-batchB1-5line-6graphs/results.json",
+    "benchmarks/m8fe7e9b8b1-batchB1-5line-6graphs/verification_summary.json"
+   ],
+   "D2784": [
+    "benchmarks/gg-factorized-top-current/fixtures/archived_mu1-weights.json.gz",
+    "benchmarks/gg-light-massless72/fixtures/values.json.gz",
+    "benchmarks/gg-nl1-443-finite-remainder/results.json",
+    "benchmarks/m8fe7e9b8b1-batchB1-5line-6graphs/README.md",
+    "benchmarks/m8fe7e9b8b1-batchB1-5line-6graphs/catalogue_entries.json",
+    "benchmarks/m8fe7e9b8b1-batchB1-5line-6graphs/results.json",
+    "benchmarks/m8fe7e9b8b1-batchB1-5line-6graphs/verification_summary.json",
+    "benchmarks/m8fe7e9b8b1-batchB1-5line-6graphs/verify.py"
+   ],
+   "D2786": [
+    "benchmarks/gg-factorized-top-current/fixtures/archived_mu1-weights.json.gz",
+    "benchmarks/gg-light-massless72/fixtures/values.json.gz",
+    "benchmarks/gg-nl1-443-finite-remainder/results.json",
+    "benchmarks/m8fe7e9b8b1-batchB1-5line-6graphs/README.md",
+    "benchmarks/m8fe7e9b8b1-batchB1-5line-6graphs/catalogue_entries.json",
+    "benchmarks/m8fe7e9b8b1-batchB1-5line-6graphs/results.json",
+    "benchmarks/m8fe7e9b8b1-batchB1-5line-6graphs/verification_summary.json",
+    "benchmarks/m8fe7e9b8b1-batchB1-5line-6graphs/verify.py"
+   ],
+   "D2904": [
+    "benchmarks/gg-nl0-m292-b46-batchB/records/stage1-record.json.gz"
+   ],
+   "D3188": [
+    "benchmarks/gg-light-massless72/fixtures/values.json.gz",
+    "benchmarks/gg-nl1-443-finite-remainder/results.json"
+   ],
+   "D3282": [
+    "benchmarks/frontD-wave2-partB-14graphs/results.json",
+    "benchmarks/gg-crossline-bubbles-wp4/fixtures/values.json",
+    "benchmarks/gg-crossline-bubbles-wp4/producer/runs/summary-final.json.gz",
+    "benchmarks/gg-crossline-bubbles-wp4/review/out/c2/c2-core.json.gz",
+    "benchmarks/gg-wp4-top5-precision-upgrade/results.json"
+   ],
+   "D3294": [
+    "benchmarks/gg-light-massless72/fixtures/values.json.gz",
+    "benchmarks/gg-nl1-443-finite-remainder/results.json"
+   ],
+   "D3686": [
+    "benchmarks/m0d83a1568c-fambeam-5line-16graphs/results.json"
+   ],
+   "D3692": [
+    "benchmarks/m0d83a1568c-fambeam-5line-16graphs/results.json"
+   ],
+   "D3721": [
+    "benchmarks/m0d83a1568c-famheavy-5line-20graphs/results.json"
+   ],
+   "D3727": [
+    "benchmarks/m0d83a1568c-batchB-5line-9graphs/results.json"
+   ],
+   "D5007": [
+    "benchmarks/gg-factorized-top-current/fixtures/archived_mu1-weights.json.gz"
+   ],
+   "D5015": [
+    "benchmarks/gg-light-massless72/fixtures/values.json.gz",
+    "benchmarks/gg-nl1-443-finite-remainder/results.json"
+   ],
+   "D5031": [
+    "benchmarks/gg-factorized-top-current/fixtures/archived_mu1-weights.json.gz"
+   ],
+   "D5105": [
+    "benchmarks/gg-light-massless72/fixtures/values.json.gz",
+    "benchmarks/gg-nl1-443-finite-remainder/results.json"
+   ],
+   "D5253": [
+    "benchmarks/gg-factorized-top-current/fixtures/archived_mu1-weights.json.gz"
+   ],
+   "D5277": [
+    "benchmarks/gg-light-massless72/fixtures/values.json.gz",
+    "benchmarks/gg-nl1-443-finite-remainder/results.json"
+   ],
+   "D5400": [
+    "benchmarks/gg-factorized-top-current/fixtures/production.json.gz",
+    "benchmarks/gg-nl1-443-finite-remainder/results.json",
+    "benchmarks/two-loop-gg-short-light-union.json.gz"
+   ],
+   "D5514": [
+    "benchmarks/gg-factorized-top-current/fixtures/production.json.gz",
+    "benchmarks/gg-nl1-443-finite-remainder/results.json",
+    "benchmarks/two-loop-gg-short-light-union.json.gz"
+   ],
+   "D5520": [
+    "benchmarks/gg-factorized-top-current/fixtures/production.json.gz",
+    "benchmarks/gg-nl1-443-finite-remainder/results.json",
+    "benchmarks/two-loop-gg-short-light-union.json.gz"
+   ],
+   "D5559": [
+    "benchmarks/gg-factorized-top-current/fixtures/archived_mu1-weights.json.gz"
+   ],
+   "D5581": [
+    "benchmarks/gg-factorized-top-current/fixtures/archived_mu1-weights.json.gz"
+   ],
+   "D5641": [
+    "benchmarks/gg-factorized-top-current/fixtures/production.json.gz",
+    "benchmarks/gg-nl1-443-finite-remainder/results.json",
+    "benchmarks/two-loop-gg-short-light-union.json.gz"
+   ],
+   "D5653": [
+    "benchmarks/gg-factorized-top-current/fixtures/archived_mu1-weights.json.gz"
+   ],
+   "D672": [
+    "benchmarks/bubble-wp3-d0431-d0432-long-total/fixtures/inputs/nl0-evaluations.json.gz",
+    "benchmarks/m8fe7e9b8b1-crossed-5line-famheavy-5graphs/README.md",
+    "benchmarks/m8fe7e9b8b1-crossed-5line-famheavy-5graphs/results.json",
+    "benchmarks/nl0-bubble-insertions-massive-hosts/fixtures/evaluations.json",
+    "benchmarks/qqbar-topline-eight-bubble/independent-check/data/comparison-preregistered.json.gz",
+    "benchmarks/qqbar-topline-eight-bubble/results.json",
+    "benchmarks/qqbar-topline-nl.json"
+   ],
+   "D676": [
+    "benchmarks/bubble-wp3-d0431-d0432-long-total/fixtures/inputs/nl0-evaluations.json.gz",
+    "benchmarks/m8fe7e9b8b1-crossed-5line-famheavy-5graphs/README.md",
+    "benchmarks/m8fe7e9b8b1-crossed-5line-famheavy-5graphs/results.json",
+    "benchmarks/nl0-bubble-insertions-massive-hosts/fixtures/evaluations.json",
+    "benchmarks/qqbar-topline-eight-bubble/independent-check/data/comparison-preregistered.json.gz",
+    "benchmarks/qqbar-topline-eight-bubble/results.json",
+    "benchmarks/qqbar-topline-nl.json"
+   ],
+   "D708": [
+    "benchmarks/bubble-wp3-d0431-d0432-long-total/fixtures/inputs/nl0-evaluations.json.gz",
+    "benchmarks/m8fe7e9b8b1-batchB1-5line-6graphs/results.json",
+    "benchmarks/nl0-bubble-insertions-massive-hosts/fixtures/evaluations.json"
+   ],
+   "D710": [
+    "benchmarks/bubble-wp3-d0431-d0432-long-total/fixtures/inputs/nl0-evaluations.json.gz",
+    "benchmarks/m8fe7e9b8b1-batchB1-5line-6graphs/results.json",
+    "benchmarks/nl0-bubble-insertions-massive-hosts/fixtures/evaluations.json"
+   ]
+  }
+ },
+ "graphs": [
+  {
+   "display_name": "D2748",
+   "stable_id": "29d8536b7e699f4968c7bd7e81712ff4",
+   "cell": "gg-two_loop_born-0",
+   "integral_family": "M57ae364f57",
+   "integral_chart": "FamId",
+   "lines": 4,
+   "status_at_base_revision": "not_started"
+  },
+  {
+   "display_name": "D2752",
+   "stable_id": "f7485099179437a39bc53388c32555be",
+   "cell": "gg-two_loop_born-0",
+   "integral_family": "M57ae364f57",
+   "integral_chart": "FamId",
+   "lines": 4,
+   "status_at_base_revision": "not_started"
+  },
+  {
+   "display_name": "D2784",
+   "stable_id": "fe95951f1a1d1d19e43cbc3b45833e30",
+   "cell": "gg-two_loop_born-0",
+   "integral_family": "M57ae364f57",
+   "integral_chart": "FamId",
+   "lines": 4,
+   "status_at_base_revision": "not_started"
+  },
+  {
+   "display_name": "D2786",
+   "stable_id": "cdd2b5f246a3ac2329e5a72d81f077aa",
+   "cell": "gg-two_loop_born-0",
+   "integral_family": "M57ae364f57",
+   "integral_chart": "FamId",
+   "lines": 4,
+   "status_at_base_revision": "not_started"
+  },
+  {
+   "display_name": "D2904",
+   "stable_id": "c38f2bd761635042f5efdd600e9019c3",
+   "cell": "gg-two_loop_born-0",
+   "integral_family": "M57ae364f57",
+   "integral_chart": "FamBeam",
+   "lines": 6,
+   "status_at_base_revision": "not_started"
+  },
+  {
+   "display_name": "D3188",
+   "stable_id": "b30d56b5d621ebe66a70629a6ddab3ab",
+   "cell": "gg-two_loop_born-0",
+   "integral_family": "M57ae364f57",
+   "integral_chart": "FamId",
+   "lines": 6,
+   "status_at_base_revision": "not_started"
+  },
+  {
+   "display_name": "D3282",
+   "stable_id": "d62e2278eeefe2288d9c296cfe2e27ed",
+   "cell": "gg-two_loop_born-0",
+   "integral_family": "M57ae364f57",
+   "integral_chart": "FamId",
+   "lines": 6,
+   "status_at_base_revision": "not_started"
+  },
+  {
+   "display_name": "D3294",
+   "stable_id": "de331cd18e68d22ab2bb338f40295d9b",
+   "cell": "gg-two_loop_born-0",
+   "integral_family": "M57ae364f57",
+   "integral_chart": "FamId",
+   "lines": 6,
+   "status_at_base_revision": "not_started"
+  },
+  {
+   "display_name": "D3686",
+   "stable_id": "11e475a07b70dc03c1f3f12943f0d4da",
+   "cell": "gg-two_loop_born-0",
+   "integral_family": "Md553a7978f",
+   "integral_chart": "FamId",
+   "lines": 5,
+   "status_at_base_revision": "not_started"
+  },
+  {
+   "display_name": "D3692",
+   "stable_id": "6c1f2b49e1eb7389747976bba66e18a8",
+   "cell": "gg-two_loop_born-0",
+   "integral_family": "Md553a7978f",
+   "integral_chart": "FamHeavy",
+   "lines": 5,
+   "status_at_base_revision": "not_started"
+  },
+  {
+   "display_name": "D3721",
+   "stable_id": "8f0cde19120b84b36434e5fe1222885a",
+   "cell": "gg-two_loop_born-0",
+   "integral_family": "Md553a7978f",
+   "integral_chart": "FamBeam",
+   "lines": 5,
+   "status_at_base_revision": "not_started"
+  },
+  {
+   "display_name": "D3727",
+   "stable_id": "016297f2b6fe20b916ba6b90749fcc28",
+   "cell": "gg-two_loop_born-0",
+   "integral_family": "Md553a7978f",
+   "integral_chart": "FamBeamHeavy",
+   "lines": 5,
+   "status_at_base_revision": "not_started"
+  },
+  {
+   "display_name": "D5007",
+   "stable_id": "fd963c6a8a8920301f953b9f2632de27",
+   "cell": "gg-two_loop_born-0",
+   "integral_family": "M57ae364f57",
+   "integral_chart": "FamBeam",
+   "lines": 5,
+   "status_at_base_revision": "not_started"
+  },
+  {
+   "display_name": "D5015",
+   "stable_id": "13e31778060d47e2941fcb657ed1a3b9",
+   "cell": "gg-two_loop_born-0",
+   "integral_family": "M57ae364f57",
+   "integral_chart": "FamId",
+   "lines": 5,
+   "status_at_base_revision": "not_started"
+  },
+  {
+   "display_name": "D5031",
+   "stable_id": "3d3907e25340e7e2eab5b68b0e76f765",
+   "cell": "gg-two_loop_born-0",
+   "integral_family": "M57ae364f57",
+   "integral_chart": "FamId",
+   "lines": 5,
+   "status_at_base_revision": "not_started"
+  },
+  {
+   "display_name": "D5105",
+   "stable_id": "10d538d5764318c6f515957f5823aba5",
+   "cell": "gg-two_loop_born-0",
+   "integral_family": "M57ae364f57",
+   "integral_chart": "FamBeam",
+   "lines": 5,
+   "status_at_base_revision": "not_started"
+  },
+  {
+   "display_name": "D5253",
+   "stable_id": "e429be08dda8c8ee810fbe4c72b6e681",
+   "cell": "gg-two_loop_born-0",
+   "integral_family": "M57ae364f57",
+   "integral_chart": "FamId",
+   "lines": 5,
+   "status_at_base_revision": "not_started"
+  },
+  {
+   "display_name": "D5277",
+   "stable_id": "eefe747406f14eecceafb6dcf1cfbb0f",
+   "cell": "gg-two_loop_born-0",
+   "integral_family": "M57ae364f57",
+   "integral_chart": "FamId",
+   "lines": 5,
+   "status_at_base_revision": "not_started"
+  },
+  {
+   "display_name": "D5400",
+   "stable_id": "69aaba85b34edcbb6729570a8847d70c",
+   "cell": "gg-two_loop_born-0",
+   "integral_family": "Mdb2f06aa16",
+   "integral_chart": "FamId",
+   "lines": 4,
+   "status_at_base_revision": "not_started"
+  },
+  {
+   "display_name": "D5514",
+   "stable_id": "50d047bf57eb99912d3fa47fd667774a",
+   "cell": "gg-two_loop_born-0",
+   "integral_family": "Mdb2f06aa16",
+   "integral_chart": "FamHeavy",
+   "lines": 4,
+   "status_at_base_revision": "not_started"
+  },
+  {
+   "display_name": "D5520",
+   "stable_id": "ac0be0fe3e15c8abd4385b32ccda5740",
+   "cell": "gg-two_loop_born-0",
+   "integral_family": "Mdb2f06aa16",
+   "integral_chart": "FamHeavy",
+   "lines": 4,
+   "status_at_base_revision": "not_started"
+  },
+  {
+   "display_name": "D5559",
+   "stable_id": "1d5d81cd725b5e409b2260f8e291e2c3",
+   "cell": "gg-two_loop_born-0",
+   "integral_family": "M57ae364f57",
+   "integral_chart": "FamBeam",
+   "lines": 5,
+   "status_at_base_revision": "not_started"
+  },
+  {
+   "display_name": "D5581",
+   "stable_id": "8a93d8833def47fa456ac434c80fd511",
+   "cell": "gg-two_loop_born-0",
+   "integral_family": "M57ae364f57",
+   "integral_chart": "FamId",
+   "lines": 5,
+   "status_at_base_revision": "not_started"
+  },
+  {
+   "display_name": "D5641",
+   "stable_id": "b9fc6bb4b92c75bb2da0de7002aa4fb0",
+   "cell": "gg-two_loop_born-0",
+   "integral_family": "Mdb2f06aa16",
+   "integral_chart": "FamId",
+   "lines": 4,
+   "status_at_base_revision": "not_started"
+  },
+  {
+   "display_name": "D5653",
+   "stable_id": "518b6a565ac5ca541d3bbc6a99e157b7",
+   "cell": "gg-two_loop_born-0",
+   "integral_family": "M57ae364f57",
+   "integral_chart": "FamId",
+   "lines": 5,
+   "status_at_base_revision": "not_started"
+  },
+  {
+   "display_name": "D672",
+   "stable_id": "2833175abca33c735401262f7973f30e",
+   "cell": "qqbar-two_loop_born-0",
+   "integral_family": "M57ae364f57",
+   "integral_chart": "FamId",
+   "lines": 4,
+   "status_at_base_revision": "not_started"
+  },
+  {
+   "display_name": "D676",
+   "stable_id": "8d82b34b53aa7bcd65265d9afd008bf8",
+   "cell": "qqbar-two_loop_born-0",
+   "integral_family": "M57ae364f57",
+   "integral_chart": "FamId",
+   "lines": 4,
+   "status_at_base_revision": "not_started"
+  },
+  {
+   "display_name": "D708",
+   "stable_id": "026129a0494a887373cec852c4df397a",
+   "cell": "qqbar-two_loop_born-0",
+   "integral_family": "M57ae364f57",
+   "integral_chart": "FamId",
+   "lines": 4,
+   "status_at_base_revision": "not_started"
+  },
+  {
+   "display_name": "D710",
+   "stable_id": "f7977a32736b212dbd869e296bbd97a4",
+   "cell": "qqbar-two_loop_born-0",
+   "integral_family": "M57ae364f57",
+   "integral_chart": "FamId",
+   "lines": 4,
+   "status_at_base_revision": "not_started"
+  }
+ ]
+}

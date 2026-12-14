@@ -1,0 +1,323 @@
+{
+ "failed_or_unmet_first": [
+  "Shared poles with already published graphs (allow-listed, never finite): 2106 literal matches at 16 or more significant digits in 26 tracked files, all on eps^-2 or eps^-1 Re of the 29 graphs and all against the certified real pole partners in `pole_partner_allow_list`. No finite (eps^0, eps^+1) literal matches at 12 or more significant digits. 4150 further near matches at 12 to 16 digits are on eps^-2 or eps^-1 Re only.",
+  "25 of the 124 certified graphs are withheld and are not in this release or its companion: the 16 Wave 3 duplicates D1435, D1438, D1466, D1478, D1480, D1484, D1518, D1521, D1549, D1561, D1563, D1567, D3427, D3447, D3460, D3467 (covered by an earlier certification) and 9 low-precision graphs D3018, D3066, D3330, D5342, D5362, D5580, D5604, D5656, D5672. No value, u_abs or stable ID of a withheld graph is printed.",
+  "Bank integrity, 12-key disagreement label: 12 exact Symanzik master keys have independent HEPKit RustFlow entries that disagree beyond their claimed digits, consistent with binary64 contamination of some bank entries; they agree to 16.05 digits. Every entry of a conflicted key carries effective digits = min(claimed, minimum pairwise agreement), so every graph's u_abs carries a master allowance of at least 1e-16 relative. The keys are listed in `disclosures.conflicted_symanzik_keys`.",
+  "Eight additional master keys have understated standalone aliases from decimal formatting through binary64 (`disclosures.extra_rounding_floor`). The certification expanded those aliases for every affected contraction. All published u_abs still cover the propagated error, worst expanded / published ratio 0.9999912 over this package. On any recontraction apply the floor: For the eight extra keys use max(alias,1.12e-16*(1+abs(Re A)+abs(Im A))) before the factor of ten and propagate through the full chart convolution.",
+  "Precision: worst certified relative uncertainty at eps^0 over the four charts is 4.837e-04 (D3686); 5 graph(s) of this package exceed 1e-4 (D3282, D3686, D3692, D3721, D3727), none exceed the 1e-3 release cut.",
+  "Dashboard not updated by this commit (by design): 29 pending moves for the dashboard steward; public two-loop 2,671 -> 2,700 / 4,482 = 60.2%."
+ ],
+ "schema": "symanzik-reuse-wave1-29graphs-shared-pole/catalogue-entries/v1",
+ "note": "29 bare single-graph two-loop n_l^0 Born interferences at the archived 500 GeV event (17 M57ae364f57, 4 Md553a7978f, 4 Mdb2f06aa16, 4 M57ae364f57 (q qbar)), cells gg-two_loop_born-0, qqbar-two_loop_born-0, whose reductions are fully covered by exact Symanzik (U, F) reuse of HEPKit RustFlow master banks.",
+ "sources": [
+  {
+   "id": "symanzik-reuse-wave1-29graphs-shared-pole-readme",
+   "title": "Symanzik-reuse wave 1: 29 shared-pole two-loop graphs with a certified pole-partner allow-list (release with label) \u00b7 README",
+   "path": "benchmarks/symanzik-reuse-wave1-29graphs-shared-pole/README.md",
+   "revision": null
+  }
+ ],
+ "labels": {
+  "producer_model": "Claude Opus 5.5",
+  "reviewer_models": [
+   "GPT 6.3 Astra"
+  ],
+  "credits": {
+   "producer": "Claude Opus 5.5 (Symanzik-reuse harvest: exact master-key matching and hkc contraction)",
+   "independent_cross_model_certification": "GPT 6.3 Astra (124-graph Symanzik-reuse certification, HEPKit-only, fresh context)",
+   "release_packaging": "Claude Opus 5.5",
+   "clean_room_numerator_checks": "none (single numerator exporter)"
+  },
+  "verdict": "29/29 release-with-label (certification verdict over 124 graphs: 99 release-with-label, 25 withhold)",
+  "standing_labels": [
+   "Bare, gauge-dependent single-graph Born interference at archived500 only. No channel totals or counterterms.",
+   "One numerator exporter. Stored fresh primes 900 and 901 share the reduction checkpoint. No independent IBP reduction.",
+   "Single RustFlow engine. Fits A and B do not provide independent solver validation. Master reuse relies on exact Symanzik identities.",
+   "Keep the published three-significant-digit outward u_abs and zero flags in all four charts, eps^-8 through +1. Master reads restricted to -4 through +3. Digits beyond u_abs are informational.",
+   "Retain the 12-key disagreement label and apply the additional rounding floor to the eight named keys on recontraction.",
+   "Keep distinct stable IDs for opposite loop orientations. Disclose shared poles and crossings. Only listed real pole partners are allowed, never finite values."
+  ]
+ },
+ "dashboard_moves": {
+  "families": [
+   "M57ae364f57",
+   "Md553a7978f",
+   "Mdb2f06aa16"
+  ],
+  "new_graph_count": 29,
+  "applies_after": [
+   "benchmarks/frontC-wave1-15graphs-m5a08-m477",
+   "benchmarks/symanzik-reuse-wave1-70graphs-zero-overlap"
+  ],
+  "cells": {
+   "gg-two_loop_born-0": {
+    "new": 25,
+    "complete_before": 1743,
+    "complete_after": 1768,
+    "total": 3313
+   },
+   "qqbar-two_loop_born-0": {
+    "new": 4,
+    "complete_before": 398,
+    "complete_after": 402,
+    "total": 639
+   }
+  },
+  "public_two_loop": {
+   "complete_before": 2671,
+   "complete_after": 2700,
+   "total": 4482
+  },
+  "families_public": {
+   "M57ae364f57": {
+    "public_before": 48,
+    "public_after": 69,
+    "total": 144
+   },
+   "Md553a7978f": {
+    "public_before": 12,
+    "public_after": 16,
+    "total": 68
+   },
+   "Mdb2f06aa16": {
+    "public_before": 6,
+    "public_after": 10,
+    "total": 104
+   }
+  },
+  "graphs": [
+   {
+    "stable_id": "29d8536b7e699f4968c7bd7e81712ff4",
+    "cell": "gg-two_loop_born-0",
+    "display_name": "D2748",
+    "from": "not_started",
+    "to": "complete (release with label)",
+    "integral_family": "M57ae364f57"
+   },
+   {
+    "stable_id": "f7485099179437a39bc53388c32555be",
+    "cell": "gg-two_loop_born-0",
+    "display_name": "D2752",
+    "from": "not_started",
+    "to": "complete (release with label)",
+    "integral_family": "M57ae364f57"
+   },
+   {
+    "stable_id": "fe95951f1a1d1d19e43cbc3b45833e30",
+    "cell": "gg-two_loop_born-0",
+    "display_name": "D2784",
+    "from": "not_started",
+    "to": "complete (release with label)",
+    "integral_family": "M57ae364f57"
+   },
+   {
+    "stable_id": "cdd2b5f246a3ac2329e5a72d81f077aa",
+    "cell": "gg-two_loop_born-0",
+    "display_name": "D2786",
+    "from": "not_started",
+    "to": "complete (release with label)",
+    "integral_family": "M57ae364f57"
+   },
+   {
+    "stable_id": "c38f2bd761635042f5efdd600e9019c3",
+    "cell": "gg-two_loop_born-0",
+    "display_name": "D2904",
+    "from": "not_started",
+    "to": "complete (release with label)",
+    "integral_family": "M57ae364f57"
+   },
+   {
+    "stable_id": "b30d56b5d621ebe66a70629a6ddab3ab",
+    "cell": "gg-two_loop_born-0",
+    "display_name": "D3188",
+    "from": "not_started",
+    "to": "complete (release with label)",
+    "integral_family": "M57ae364f57"
+   },
+   {
+    "stable_id": "d62e2278eeefe2288d9c296cfe2e27ed",
+    "cell": "gg-two_loop_born-0",
+    "display_name": "D3282",
+    "from": "not_started",
+    "to": "complete (release with label)",
+    "integral_family": "M57ae364f57"
+   },
+   {
+    "stable_id": "de331cd18e68d22ab2bb338f40295d9b",
+    "cell": "gg-two_loop_born-0",
+    "display_name": "D3294",
+    "from": "not_started",
+    "to": "complete (release with label)",
+    "integral_family": "M57ae364f57"
+   },
+   {
+    "stable_id": "11e475a07b70dc03c1f3f12943f0d4da",
+    "cell": "gg-two_loop_born-0",
+    "display_name": "D3686",
+    "from": "not_started",
+    "to": "complete (release with label)",
+    "integral_family": "Md553a7978f"
+   },
+   {
+    "stable_id": "6c1f2b49e1eb7389747976bba66e18a8",
+    "cell": "gg-two_loop_born-0",
+    "display_name": "D3692",
+    "from": "not_started",
+    "to": "complete (release with label)",
+    "integral_family": "Md553a7978f"
+   },
+   {
+    "stable_id": "8f0cde19120b84b36434e5fe1222885a",
+    "cell": "gg-two_loop_born-0",
+    "display_name": "D3721",
+    "from": "not_started",
+    "to": "complete (release with label)",
+    "integral_family": "Md553a7978f"
+   },
+   {
+    "stable_id": "016297f2b6fe20b916ba6b90749fcc28",
+    "cell": "gg-two_loop_born-0",
+    "display_name": "D3727",
+    "from": "not_started",
+    "to": "complete (release with label)",
+    "integral_family": "Md553a7978f"
+   },
+   {
+    "stable_id": "fd963c6a8a8920301f953b9f2632de27",
+    "cell": "gg-two_loop_born-0",
+    "display_name": "D5007",
+    "from": "not_started",
+    "to": "complete (release with label)",
+    "integral_family": "M57ae364f57"
+   },
+   {
+    "stable_id": "13e31778060d47e2941fcb657ed1a3b9",
+    "cell": "gg-two_loop_born-0",
+    "display_name": "D5015",
+    "from": "not_started",
+    "to": "complete (release with label)",
+    "integral_family": "M57ae364f57"
+   },
+   {
+    "stable_id": "3d3907e25340e7e2eab5b68b0e76f765",
+    "cell": "gg-two_loop_born-0",
+    "display_name": "D5031",
+    "from": "not_started",
+    "to": "complete (release with label)",
+    "integral_family": "M57ae364f57"
+   },
+   {
+    "stable_id": "10d538d5764318c6f515957f5823aba5",
+    "cell": "gg-two_loop_born-0",
+    "display_name": "D5105",
+    "from": "not_started",
+    "to": "complete (release with label)",
+    "integral_family": "M57ae364f57"
+   },
+   {
+    "stable_id": "e429be08dda8c8ee810fbe4c72b6e681",
+    "cell": "gg-two_loop_born-0",
+    "display_name": "D5253",
+    "from": "not_started",
+    "to": "complete (release with label)",
+    "integral_family": "M57ae364f57"
+   },
+   {
+    "stable_id": "eefe747406f14eecceafb6dcf1cfbb0f",
+    "cell": "gg-two_loop_born-0",
+    "display_name": "D5277",
+    "from": "not_started",
+    "to": "complete (release with label)",
+    "integral_family": "M57ae364f57"
+   },
+   {
+    "stable_id": "69aaba85b34edcbb6729570a8847d70c",
+    "cell": "gg-two_loop_born-0",
+    "display_name": "D5400",
+    "from": "not_started",
+    "to": "complete (release with label)",
+    "integral_family": "Mdb2f06aa16"
+   },
+   {
+    "stable_id": "50d047bf57eb99912d3fa47fd667774a",
+    "cell": "gg-two_loop_born-0",
+    "display_name": "D5514",
+    "from": "not_started",
+    "to": "complete (release with label)",
+    "integral_family": "Mdb2f06aa16"
+   },
+   {
+    "stable_id": "ac0be0fe3e15c8abd4385b32ccda5740",
+    "cell": "gg-two_loop_born-0",
+    "display_name": "D5520",
+    "from": "not_started",
+    "to": "complete (release with label)",
+    "integral_family": "Mdb2f06aa16"
+   },
+   {
+    "stable_id": "1d5d81cd725b5e409b2260f8e291e2c3",
+    "cell": "gg-two_loop_born-0",
+    "display_name": "D5559",
+    "from": "not_started",
+    "to": "complete (release with label)",
+    "integral_family": "M57ae364f57"
+   },
+   {
+    "stable_id": "8a93d8833def47fa456ac434c80fd511",
+    "cell": "gg-two_loop_born-0",
+    "display_name": "D5581",
+    "from": "not_started",
+    "to": "complete (release with label)",
+    "integral_family": "M57ae364f57"
+   },
+   {
+    "stable_id": "b9fc6bb4b92c75bb2da0de7002aa4fb0",
+    "cell": "gg-two_loop_born-0",
+    "display_name": "D5641",
+    "from": "not_started",
+    "to": "complete (release with label)",
+    "integral_family": "Mdb2f06aa16"
+   },
+   {
+    "stable_id": "518b6a565ac5ca541d3bbc6a99e157b7",
+    "cell": "gg-two_loop_born-0",
+    "display_name": "D5653",
+    "from": "not_started",
+    "to": "complete (release with label)",
+    "integral_family": "M57ae364f57"
+   },
+   {
+    "stable_id": "2833175abca33c735401262f7973f30e",
+    "cell": "qqbar-two_loop_born-0",
+    "display_name": "D672",
+    "from": "not_started",
+    "to": "complete (release with label)",
+    "integral_family": "M57ae364f57"
+   },
+   {
+    "stable_id": "8d82b34b53aa7bcd65265d9afd008bf8",
+    "cell": "qqbar-two_loop_born-0",
+    "display_name": "D676",
+    "from": "not_started",
+    "to": "complete (release with label)",
+    "integral_family": "M57ae364f57"
+   },
+   {
+    "stable_id": "026129a0494a887373cec852c4df397a",
+    "cell": "qqbar-two_loop_born-0",
+    "display_name": "D708",
+    "from": "not_started",
+    "to": "complete (release with label)",
+    "integral_family": "M57ae364f57"
+   },
+   {
+    "stable_id": "f7977a32736b212dbd869e296bbd97a4",
+    "cell": "qqbar-two_loop_born-0",
+    "display_name": "D710",
+    "from": "not_started",
+    "to": "complete (release with label)",
+    "integral_family": "M57ae364f57"
+   }
+  ]
+ }
+}
