@@ -1,0 +1,2918 @@
+{
+ "failed_or_unmet_first": [
+  "Release with label, not zero overlap: all 4 graphs are release_shared_pole_allowlist at eps^-2 Re ONLY (0 eps^-1, 0 eps^0, 0 eps^+1 and 0 Im matches; 0 intra-batch coincidences; 0 matches against benchmarks/m9ffb-fambeam-10graphs). 9 certified allow-list links, 36 per-chart entries: (a) 4 same-sign partners at 44.47-44.54 digits in the M196db5ca9a Front F release benchmarks/frontF-wave4-12graphs-m196db-m7eb6/results.json (D5403/D5052, D5525/D5128, D5642/D5572, D5645/D5578); (b) 4 same-sign links at 12.88-13.02 digits in the compressed one-loop-product archive benchmarks/gg-nl0-one-loop-products-stage3-batchA-A2/fixtures/producer-frozen/out/release/batchA-values.json.gz (D5403/D5245, D5525/D5233, D5642/D5618, D5645/D5592); (c) 1 same-sign link at 14.66 digits, D5525/D5233, in the plain archived value file benchmarks/gg-nl0-one-loop-products-stage3-batchA-A2/review/addendum-20261211/factor-coverage/values/archived/D5233.json. The finite orders are cleanly separated in all four charts (eps^0 by 1.063e+5-1.103e+11 x the combined u_abs over the 9 links; eps^+1 by 4.491e+3-1.006e+11). Finite orders are never allow-listed.",
+  "Overlap scan: the certification scanned all 6,439 tracked blobs (4748 plain, 1682 gzip, 9 xz; 2,642,884,887 bytes decoded, 0 read errors; synthetic and real positive controls fired) at 7001575f, which is exactly the base of this commit, so no release-time re-scan or allow-list addition was needed: 208 resolved token matches, all eps^-2 Re and inside the certified allow-list; 0 finite matches; 0 numerical-zero-order matches; 0 cross-graph collisions. The producer's own scan read plain files only and missed the compressed links (b); the certification found them. The verifier's repository guard re-checks every benchmark value table and every allow-listed partner file (including the compressed one) at 12 digits.",
+  "Precision: eps^0 u_rel (max over the four charts) is D5403 2.2588e-09, D5525 8.8996e-11, D5642 3.2704e-08, D5645 1.2861e-05; far below the 1e-3 release cut (D5645 is the worst, 1.2861e-05, about 78x below the cut and above the 1e-10..1e-8 range of the other three). All 160 chart x order entries (eps^-8..+1) carry the certified strict three-significant-digit outward u_abs and zero flags (0/320 Re/Im component shortfalls, 0 tightness diffs, 0 zero-floor violations; 48 exact-zero entries at eps^-8..-6 carry Re = Im = u_abs = 0; 96 entries are numerical zeros).",
+  "Value precision and parity: re and im are published at the full precision of the hkc_v2 contraction (at least 185 significant digits), which the certification reproduced bit-exactly from the pinned Laurent series and master bank. The certified manifest carries their 41-significant-digit roundings: every one of the 224 nonzero components rounds (half-even) exactly to the certified string, and the exact zeros are published as \"0\" (the producer pole-match file prints them as 0.0000000000000000000000000000000000000000e+40). u_abs_diagnostic_6sf and route_AB are the contraction's own outward six-significant-digit u_abs and its route A / route B difference; every published u_abs is the three-significant-digit ceiling of that diagnostic (160/160).",
+  "The four graphs are pairwise distinct: no value of one lies within the combined u_abs of another at any chart, order or part (eps^0 separated by at least 5.758e+03 x the combined u_abs).",
+  "Scope: single archived 500 GeV point; single numerator exporter; fresh primes 900 and 901 share the RustRed reduction checkpoint (no independent IBP solver); single RustFlow engine (the dual regulator fit is one engine); single contraction engine (hkc_v2); no master bank shipped; one producer (Claude Opus 5.5) with fresh-context cross-model certification (Gemini 4 Neon), no second independent production of these graphs. The release packaging is a separate Claude Opus 5.5 session from the production.",
+  "Certifier strings carried with worker tags, internal role codes and internal workspace directory names removed (meaning unchanged): 3 strings reworded; the certified allow-list block is carried with that rewording only, and its SHA-256 is pinned in verify.py.",
+  "Dashboard not updated by this commit (by design): 4 pending moves for the dashboard steward after the move of benchmarks/m9ffb-fambeam-10graphs; public two-loop 2,920 -> 2,924 / 4,482 (65.2%), open 1,562 -> 1,558."
+ ],
+ "schema": "frontD-m91e9-4graphs/results/v1",
+ "package": "benchmarks/frontD-m91e9-4graphs",
+ "producer_model": "Claude Opus 5.5",
+ "independent_producer_models": [],
+ "reviewer_models": [
+  "Gemini 4 Neon"
+ ],
+ "release_steward_model": "Claude Opus 5.5",
+ "credits": {
+  "producer": "Claude Opus 5.5 (authoritative values: Front D bank-5 sector M91e9140ee4-227 with a dual regulator fit, RustRed reductions, RustFlow master banks with exact Symanzik (U,F) reuse, hkc_v2 contraction with licensed Symbolica)",
+  "independent_cross_model_certification": "Gemini 4 Neon (fresh-context cross-model certification at 7001575f: 4/4 certified: 0 release_zero_overlap, 4 release_shared_pole_allowlist (D5403, D5525, D5642, D5645 at eps^-2 Re only), 0 withhold)",
+  "release_packaging": "Claude Opus 5.5",
+  "clean_room_numerator_checks": "none (single numerator exporter)"
+ },
+ "verdict": "4/4 certified: 0 release_zero_overlap, 4 release_shared_pole_allowlist (D5403, D5525, D5642, D5645 at eps^-2 Re only), 0 withhold",
+ "release_authorization": "AUTHORIZED for public benchmark release by the fresh-context cross-model certification of Gemini 4 Neon (4/4 certified: 0 release_zero_overlap, 4 release_shared_pole_allowlist (D5403, D5525, D5642, D5645 at eps^-2 Re only), 0 withhold), with the certified allow-list and all 6 shared standing labels carried verbatim (up to the disclosed rewording) and 16 per-graph standing labels composed from the certified records.",
+ "certification_failed_or_unmet_first": {
+  "Gemini 4 Neon (fresh-context cross-model certification of D5403, D5525, D5642 and D5645)": [
+   "Shared-pole allowlist dispositions (0 release_zero_overlap, 4 release_shared_pole_allowlist, 0 withhold) and compressed .gz partners missed by producer plain-only scan: all 4 M91e9140ee4 graphs (D5403 FamId, D5525 FamBeam, D5642 FamHeavy, D5645 FamBeamHeavy) require a signed shared-pole allowlist at eps^-2 Re ONLY (0 eps^-1, 0 eps^0, 0 eps^+1, 0 Im hits, 0 intra-batch coincidences among {D5403, D5525, D5642, D5645}, and 0 hits against the M9ffb FamBeam 10-graph batch). Each graph has an exact >= 16-digit (44.47-44.54 digits) same-sign eps^-2 Re partner in benchmarks/frontF-wave4-12graphs-m196db-m7eb6/results.json (M196db5ca9a beam-swapped chart: D5403<->D5052 [a0b01a72ef5a6b3946939986ffcd8dc2], D5525<->D5128 [6680c46f5d0ba08d6cc6270332f292ca], D5642<->D5572 [d19179285b07c7c305dad0ab193ce3dc], D5645<->D5578 [0df9de03c6eaa3a5e4cf2bb05325e80a]; separated at eps^0 by 1.063e+5-1.539e+7 and at eps^+1 by 8.596e+3-3.705e+7 combined u_abs). Independent compressed-blob scanning across all 6,439 tracked blobs at live HEAD 7001575f (plain + .gz + .xz + .bz2; including the newly landed benchmarks/m9ffb-fambeam-10graphs commit 7001575f) additionally discovered 4 12-16-digit (12.88-13.02 digits) same-sign eps^-2 Re links in compressed benchmarks/gg-nl0-one-loop-products-stage3-batchA-A2/fixtures/producer-frozen/out/release/batchA-values.json.gz missed by the producer's plain-only scan (D5403<->D5245 [8b937b1c49d2abffb0f6d448fef13258, T23 x T16], D5525<->D5233 [37895d6f4a554583e2b367f5d4c9b494, T25 x T14], D5642<->D5618 [8733f358afe8a1d3c95a13397b510394, T15 x T24], D5645<->D5592 [48214f2e1c781cf7a0c4763ac8a70dfc, T13 x T26]; separated at eps^0 by 1.425e+5-6.778e+8 and at eps^+1 by 4.491e+3-1.230e+9 combined u_abs), alongside the 14.66-digit plain link D5525<->D5233 in benchmarks/gg-nl0-one-loop-products-stage3-batchA-A2/review/addendum-20261211/factor-coverage/values/archived/D5233.json (9 allowlist links / 36 per-chart entries total). Finite orders are never allow-listed.",
+   "Producer methodology, precision-range, and formatting disclosures (non-blocking): (a) Producer disclosed a DEVIATION from its automatic fallback rule: all 4 newly banked M91e9140ee4-227 sectors (FamId, FamBeam, FamHeavy, FamBeamHeavy) closed via pure-HEPKit bank5 --dual-fit --mass-mode mass --digits 14 --arithmetic-guard-digits 60 (working_bits=232, 14 primary + 12 validation samples, 1 refinement); independent raw-file audit confirms exact exp(+2 gE eps) normalization parity and dual-fit agreement (|A-B| ~ 1e-25..1e-17 on eps^0..+3) strictly within stored abs_AB_log10 and comparison_allowance. (b) D5645 (FamBeamHeavy) has eps^0 u_rel_max = 1.2861e-5 (exp|mu=mt; raw|mu=mt = 1.2620e-5, exp|mu2=1 = 4.9938e-7, raw|mu2=1 = 4.5624e-7), above the brief's expected range ~8.9e-11..3.3e-8 (which spans D5525 8.8996e-11, D5403 2.2588e-9, and D5642 3.2704e-8), yet still 77.8x below the 1e-3 precision cut across all 4 charts. (c) Producer results_op6v7_pole_matches.json serializes exact-zero eps^-8..-6 entries via Python Decimal .40e formatting as 0.0000000000000000000000000000000000000000e+40 (24 components per graph; mathematically equal to 0 with u_abs='0' and numerical_zero=true) and formats non-zero components cleanly to .40e (>= 40.38 agreeing digits vs bit-exact 190-digit hkc_v2 contractions).",
+   "Master-bank provenance & analytic closed-form verification (non-blocking): 0 binary64-corrupted bank files consumed and 0 binary64 truncation signatures across all 72/72 masters (72/72 exact rational canonical Symanzik (U,F) identities across 37 SHA-verified raw pure-HEPKit RustFlow files; 0 raw*exp(+2 gE eps) parity failures; 0 dual-fit failures; 0 short route-B serializations). All 12/12 factorizable T1xT1 (4) and T1xB (8, none on-shell q^2=1) masters verified analytically in 140-digit Decimal strictly within stored alias bounds (max_abs_diff 1.302e-118 for T1xT1 and 4.200e-85..2.279e-33 for T1xB); 4 additional T1xTri factorizable masters (master 10 per graph, verified_digits=16..20) noted explicitly.",
+   "Non-value-bearing stable-ID occurrences outside dashboard/: all 4 stable IDs appear in the compressed non-value-bearing propagator topology-routing fixture benchmarks/gg-factorized-top-current/fixtures/<routing-fixture>.json.gz (missed by producer's plain-only scan; verified to hold topology routing metadata only with zero amplitude values). All 4 graphs remain not_started in dashboard/remaining/gg-two_loop_born-0-items.jsonl and dashboard/data.json at live HEAD 7001575f (0 value-bearing prior publications in benchmarks/).",
+   "Scope and provenance limits: single archived500 phase-space point (m_t = binary64(173.3) GeV; uncertainties exclude upstream binary64 kinematic rounding); single numerator exporter; stored fresh primes 900 and 901 (36,000 residues checked, 0 mismatches) share the RustRed reduction checkpoint (no independent IBP solver); single pure-HEPKit RustFlow engine (fits A and B are two regulator fits of one engine; pre-built hkc_v2 links Symbolica with transitive rug symbols, zero direct rug calls); master reads restricted to certified window eps^-4..+3 (min R valuation -1; max master order read at eps^+1 is +2). Zero outward-rounding shortfalls (0/160 entries = 0/320 components), zero tightness diffs, zero zero-floor violations, and 20/20 primary (+8/8 supplementary) negative controls firing.",
+   "Certifier bookkeeping disclosure: zero Cargo builds, zero batch-scheduler commands, zero file deletions, 0.00 CHF, pinned strictly to cores 376-383, working-directory disk usage strictly <= 50 MiB. Two minor first-pass script adjustments (G1 .40e results-format check vs 190-digit hkc_v2 strings, and G3 100-sigma finite-separation assertion + exact one-loop-product factor label lookup) plus a full live-HEAD G3 re-scan after concurrent commit 7001575f (benchmarks/m9ffb-fambeam-10graphs, 6,431 -> 6,439 tracked blobs) are booked explicitly in total charged CPU (well below the 1,500 CPU-s cap)."
+  ]
+ },
+ "producer_failed_or_unmet_first_public": [
+  "Producer (Claude Opus 5.5, Front D bank-5 campaign), failed_or_unmet_first restated: yielded these 4 graphs only (all gg, one sector of M91e9140ee4), against a target of 15 to 40; 14 of 14 setup attempts on the other Front D five-line topologies produced no samples within the setup allowance, and the qqbar targets remain open. Disclosed deviation: the 4 graphs closed through an added retry with 60 arithmetic guard digits after plain mass-mode d14 ran out of working precision; the retry stayed inside the per-sector budget. The producer's overlap scan read plain files only (the certification added the compressed links)."
+ ],
+ "standing_labels": [
+  "Cross-model provenance & credits: produced by Claude Opus 5.5 (M91e9140ee4 Front D gg n_l^0 graphs D5403, D5525, D5642, D5645 via pure-HEPKit RustFlow bank5 mass d14 + arithmetic_guard_digits 60 and hkc_v2) and independently certified in fresh context by Gemini 4 Neon (pure-HEPKit hkc_v2 + 220-digit Python Decimal arithmetic audit, 140-digit Decimal factorizable analytic checks, zero Cargo builds, zero bespoke physics solvers).",
+  "Bare, gauge-dependent single-graph full SU(3) Born interference 2 sum_{spins,colours} B^* M_G in GeV^-2 at archived500 only (m_t = binary64(173.3) GeV, unit couplings g_s = y_t = 1, 't Hooft-Veltman D_s = D = 4 - 2 eps, Feynman gauge). No channel totals, counterterms, or other kinematic points; uncertainties exclude upstream binary64 kinematic rounding.",
+  "One numerator exporter; stored fresh primes 900 and 901 (9,000 per graph = 36,000 total checked, 0 mismatches) share the RustRed reduction checkpoint; no independent IBP solver.",
+  "Single pure-HEPKit RustFlow engine (0 binary64-corrupted bank files consumed; 72/72 masters verified under exact rational canonical Symanzik (U,F) identities across 37 SHA-verified raw upstream files with exact exp(+2 gE eps) raw-to-normalized parity; 12/12 factorizable T1xT1 and T1xB masters independently verified analytically in 140-digit Decimal within stored alias bounds). Fits A and B are two regulator fits of one engine; pre-built hkc_v2 links Symbolica with transitive rug symbols (zero direct rug calls). No master bank is shipped in public benchmark packages (provenance digests only).",
+  "Published orders eps^-8..+1 in all four charts (exp|mu=mt, raw|mu=mt, exp|mu2=1, raw|mu2=1). Master reads are restricted to the certified window eps^-4..+3 (max master order used at eps^+1 is +2 for all 4 graphs with min R valuation -1). Keep strict three-significant-digit outward-rounded u_abs and numerical_zero flags across all 160 chart x order entries (0/160 shortfalls, 0/160 tightness diffs, 0/160 zero-floor violations). Digits beyond u_abs are informational; entries flagged numerical_zero carry no physical precision.",
+  "Shared-pole allowlist scope: strictly eps^-2 Re ONLY across all 4 graphs (9 links / 36 per-chart entries across Front F M196db5ca9a results and compressed/plain stage-3 one-loop-product benchmarks); zero finite-order (eps^0, eps^+1), eps^-1, Im, intra-batch, or M9ffb FamBeam overlaps. Finite orders are never allow-listed."
+ ],
+ "P4_allow_list": {
+  "D5403": {
+   "disposition": "release_shared_pole_allowlist",
+   "allowed_orders": [
+    -2
+   ],
+   "allowed_parts": [
+    "re"
+   ],
+   "finite_overlap_allowed": false,
+   "links": [
+    {
+     "graph": "D5403",
+     "order": -2,
+     "component": "re",
+     "partner_file": "benchmarks/frontF-wave4-12graphs-m196db-m7eb6/results.json",
+     "partner_file_sha256": "2ce2d9c94857760dfe5d4cb030a69e3ed0a2870835eb20f99260d0f24b8f6c46",
+     "partner_graph": "D5052",
+     "partner_stable_id": "a0b01a72ef5a6b3946939986ffcd8dc2",
+     "partner_family": "M196db5ca9a",
+     "same_sign": true,
+     "max_k": 16,
+     "tier": "ge16",
+     "matching_digits": 44.54,
+     "partner_integral_chart": "FamBeam",
+     "physical_reason": "Shared leading 1/eps^2 UV/IR double pole (chart-invariant rational x K) between distinct two-loop topologies D5403 (M91e9140ee4, FamId) and D5052 (M196db5ca9a, FamBeam); cleanly separated at eps^-1, eps^0, and eps^+1 across all 4 charts.",
+     "separation_over_combined_u": {
+      "eps^-1": {
+       "min_4charts": "1.217e+5",
+       "max_4charts": "9.164e+6"
+      },
+      "eps^0": {
+       "min_4charts": "3.291e+5",
+       "max_4charts": "1.539e+7"
+      },
+      "eps^1": {
+       "min_4charts": "6.109e+5",
+       "max_4charts": "3.705e+7"
+      }
+     }
+    },
+    {
+     "graph": "D5403",
+     "order": -2,
+     "component": "re",
+     "partner_file": "benchmarks/gg-nl0-one-loop-products-stage3-batchA-A2/fixtures/producer-frozen/out/release/batchA-values.json.gz",
+     "partner_file_sha256": "60dcec199988665ab7f643bb3a84d1c5634ddb9e85038b937fb5e7685d1bb8a3",
+     "partner_graph": "D5245",
+     "partner_stable_id": "8b937b1c49d2abffb0f6d448fef13258",
+     "partner_family": "one-loop-products (T23 x T16)",
+     "same_sign": true,
+     "max_k": 12,
+     "tier": "12_to_16",
+     "matching_digits": 12.88,
+     "physical_reason": "Shared leading 1/eps^2 double pole (12.88-digit agreement within partner u=1.421e-18; compressed .gz release archive missed by producer plain-only scan) between two-loop D5403 (M91e9140ee4, FamId) and factorized one-loop-products (T23 x T16) graph D5245; cleanly separated at eps^-1, eps^0, and eps^+1 across all 4 charts.",
+     "separation_over_combined_u": {
+      "eps^-1": {
+       "min_4charts": "8.829e+7",
+       "max_4charts": "2.813e+8"
+      },
+      "eps^0": {
+       "min_4charts": "2.220e+8",
+       "max_4charts": "6.778e+8"
+      },
+      "eps^1": {
+       "min_4charts": "1.043e+8",
+       "max_4charts": "2.677e+8"
+      }
+     }
+    }
+   ],
+   "per_chart_entries": [
+    {
+     "graph": "D5403",
+     "chart": "exp|mu2=1",
+     "order": -2,
+     "component": "re",
+     "partner_file": "benchmarks/frontF-wave4-12graphs-m196db-m7eb6/results.json",
+     "partner_graph": "D5052",
+     "partner_stable_id": "a0b01a72ef5a6b3946939986ffcd8dc2",
+     "same_sign": true,
+     "max_k": 16,
+     "tier": "ge16",
+     "matching_digits": 44.54,
+     "physical_reason": "Shared leading 1/eps^2 UV/IR double pole (chart-invariant rational x K) between distinct two-loop topologies D5403 (M91e9140ee4, FamId) and D5052 (M196db5ca9a, FamBeam); cleanly separated at eps^-1, eps^0, and eps^+1 across all 4 charts."
+    },
+    {
+     "graph": "D5403",
+     "chart": "exp|mu2=1",
+     "order": -2,
+     "component": "re",
+     "partner_file": "benchmarks/gg-nl0-one-loop-products-stage3-batchA-A2/fixtures/producer-frozen/out/release/batchA-values.json.gz",
+     "partner_graph": "D5245",
+     "partner_stable_id": "8b937b1c49d2abffb0f6d448fef13258",
+     "same_sign": true,
+     "max_k": 12,
+     "tier": "12_to_16",
+     "matching_digits": 12.88,
+     "physical_reason": "Shared leading 1/eps^2 double pole (12.88-digit agreement within partner u=1.421e-18; compressed .gz release archive missed by producer plain-only scan) between two-loop D5403 (M91e9140ee4, FamId) and factorized one-loop-products (T23 x T16) graph D5245; cleanly separated at eps^-1, eps^0, and eps^+1 across all 4 charts."
+    },
+    {
+     "graph": "D5403",
+     "chart": "exp|mu=mt",
+     "order": -2,
+     "component": "re",
+     "partner_file": "benchmarks/frontF-wave4-12graphs-m196db-m7eb6/results.json",
+     "partner_graph": "D5052",
+     "partner_stable_id": "a0b01a72ef5a6b3946939986ffcd8dc2",
+     "same_sign": true,
+     "max_k": 16,
+     "tier": "ge16",
+     "matching_digits": 44.54,
+     "physical_reason": "Shared leading 1/eps^2 UV/IR double pole (chart-invariant rational x K) between distinct two-loop topologies D5403 (M91e9140ee4, FamId) and D5052 (M196db5ca9a, FamBeam); cleanly separated at eps^-1, eps^0, and eps^+1 across all 4 charts."
+    },
+    {
+     "graph": "D5403",
+     "chart": "exp|mu=mt",
+     "order": -2,
+     "component": "re",
+     "partner_file": "benchmarks/gg-nl0-one-loop-products-stage3-batchA-A2/fixtures/producer-frozen/out/release/batchA-values.json.gz",
+     "partner_graph": "D5245",
+     "partner_stable_id": "8b937b1c49d2abffb0f6d448fef13258",
+     "same_sign": true,
+     "max_k": 12,
+     "tier": "12_to_16",
+     "matching_digits": 12.88,
+     "physical_reason": "Shared leading 1/eps^2 double pole (12.88-digit agreement within partner u=1.421e-18; compressed .gz release archive missed by producer plain-only scan) between two-loop D5403 (M91e9140ee4, FamId) and factorized one-loop-products (T23 x T16) graph D5245; cleanly separated at eps^-1, eps^0, and eps^+1 across all 4 charts."
+    },
+    {
+     "graph": "D5403",
+     "chart": "raw|mu2=1",
+     "order": -2,
+     "component": "re",
+     "partner_file": "benchmarks/frontF-wave4-12graphs-m196db-m7eb6/results.json",
+     "partner_graph": "D5052",
+     "partner_stable_id": "a0b01a72ef5a6b3946939986ffcd8dc2",
+     "same_sign": true,
+     "max_k": 16,
+     "tier": "ge16",
+     "matching_digits": 44.54,
+     "physical_reason": "Shared leading 1/eps^2 UV/IR double pole (chart-invariant rational x K) between distinct two-loop topologies D5403 (M91e9140ee4, FamId) and D5052 (M196db5ca9a, FamBeam); cleanly separated at eps^-1, eps^0, and eps^+1 across all 4 charts."
+    },
+    {
+     "graph": "D5403",
+     "chart": "raw|mu2=1",
+     "order": -2,
+     "component": "re",
+     "partner_file": "benchmarks/gg-nl0-one-loop-products-stage3-batchA-A2/fixtures/producer-frozen/out/release/batchA-values.json.gz",
+     "partner_graph": "D5245",
+     "partner_stable_id": "8b937b1c49d2abffb0f6d448fef13258",
+     "same_sign": true,
+     "max_k": 12,
+     "tier": "12_to_16",
+     "matching_digits": 12.88,
+     "physical_reason": "Shared leading 1/eps^2 double pole (12.88-digit agreement within partner u=1.421e-18; compressed .gz release archive missed by producer plain-only scan) between two-loop D5403 (M91e9140ee4, FamId) and factorized one-loop-products (T23 x T16) graph D5245; cleanly separated at eps^-1, eps^0, and eps^+1 across all 4 charts."
+    },
+    {
+     "graph": "D5403",
+     "chart": "raw|mu=mt",
+     "order": -2,
+     "component": "re",
+     "partner_file": "benchmarks/frontF-wave4-12graphs-m196db-m7eb6/results.json",
+     "partner_graph": "D5052",
+     "partner_stable_id": "a0b01a72ef5a6b3946939986ffcd8dc2",
+     "same_sign": true,
+     "max_k": 16,
+     "tier": "ge16",
+     "matching_digits": 44.54,
+     "physical_reason": "Shared leading 1/eps^2 UV/IR double pole (chart-invariant rational x K) between distinct two-loop topologies D5403 (M91e9140ee4, FamId) and D5052 (M196db5ca9a, FamBeam); cleanly separated at eps^-1, eps^0, and eps^+1 across all 4 charts."
+    },
+    {
+     "graph": "D5403",
+     "chart": "raw|mu=mt",
+     "order": -2,
+     "component": "re",
+     "partner_file": "benchmarks/gg-nl0-one-loop-products-stage3-batchA-A2/fixtures/producer-frozen/out/release/batchA-values.json.gz",
+     "partner_graph": "D5245",
+     "partner_stable_id": "8b937b1c49d2abffb0f6d448fef13258",
+     "same_sign": true,
+     "max_k": 12,
+     "tier": "12_to_16",
+     "matching_digits": 12.88,
+     "physical_reason": "Shared leading 1/eps^2 double pole (12.88-digit agreement within partner u=1.421e-18; compressed .gz release archive missed by producer plain-only scan) between two-loop D5403 (M91e9140ee4, FamId) and factorized one-loop-products (T23 x T16) graph D5245; cleanly separated at eps^-1, eps^0, and eps^+1 across all 4 charts."
+    }
+   ]
+  },
+  "D5525": {
+   "disposition": "release_shared_pole_allowlist",
+   "allowed_orders": [
+    -2
+   ],
+   "allowed_parts": [
+    "re"
+   ],
+   "finite_overlap_allowed": false,
+   "links": [
+    {
+     "graph": "D5525",
+     "order": -2,
+     "component": "re",
+     "partner_file": "benchmarks/frontF-wave4-12graphs-m196db-m7eb6/results.json",
+     "partner_file_sha256": "2ce2d9c94857760dfe5d4cb030a69e3ed0a2870835eb20f99260d0f24b8f6c46",
+     "partner_graph": "D5128",
+     "partner_stable_id": "6680c46f5d0ba08d6cc6270332f292ca",
+     "partner_family": "M196db5ca9a",
+     "same_sign": true,
+     "max_k": 16,
+     "tier": "ge16",
+     "matching_digits": 44.47,
+     "partner_integral_chart": "FamId",
+     "physical_reason": "Shared leading 1/eps^2 UV/IR double pole (chart-invariant rational x K) between distinct two-loop topologies D5525 (M91e9140ee4, FamBeam) and D5128 (M196db5ca9a, FamId); cleanly separated at eps^-1, eps^0, and eps^+1 across all 4 charts.",
+     "separation_over_combined_u": {
+      "eps^-1": {
+       "min_4charts": "1.333e+5",
+       "max_4charts": "7.181e+6"
+      },
+      "eps^0": {
+       "min_4charts": "3.646e+5",
+       "max_4charts": "2.798e+6"
+      },
+      "eps^1": {
+       "min_4charts": "6.157e+5",
+       "max_4charts": "1.003e+6"
+      }
+     }
+    },
+    {
+     "graph": "D5525",
+     "order": -2,
+     "component": "re",
+     "partner_file": "benchmarks/gg-nl0-one-loop-products-stage3-batchA-A2/fixtures/producer-frozen/out/release/batchA-values.json.gz",
+     "partner_file_sha256": "60dcec199988665ab7f643bb3a84d1c5634ddb9e85038b937fb5e7685d1bb8a3",
+     "partner_graph": "D5233",
+     "partner_stable_id": "37895d6f4a554583e2b367f5d4c9b494",
+     "partner_family": "one-loop-products (T25 x T14)",
+     "same_sign": true,
+     "max_k": 12,
+     "tier": "12_to_16",
+     "matching_digits": 13.0,
+     "physical_reason": "Shared leading 1/eps^2 double pole (13.00-digit agreement within partner u=3.093e-16; compressed .gz release archive missed by producer plain-only scan) between two-loop D5525 (M91e9140ee4, FamBeam) and factorized one-loop-products (T25 x T14) graph D5233; cleanly separated at eps^-1, eps^0, and eps^+1 across all 4 charts.",
+     "separation_over_combined_u": {
+      "eps^-1": {
+       "min_4charts": "6.121e+6",
+       "max_4charts": "6.202e+6"
+      },
+      "eps^0": {
+       "min_4charts": "5.017e+7",
+       "max_4charts": "1.412e+8"
+      },
+      "eps^1": {
+       "min_4charts": "1.140e+8",
+       "max_4charts": "1.230e+9"
+      }
+     }
+    },
+    {
+     "graph": "D5525",
+     "order": -2,
+     "component": "re",
+     "partner_file": "benchmarks/gg-nl0-one-loop-products-stage3-batchA-A2/review/addendum-20261211/factor-coverage/values/archived/D5233.json",
+     "partner_file_sha256": "2e34b53dfb2292dcf91bc086e6c0e12f996039a29d22f0d2e5bd44253154007b",
+     "partner_graph": "D5233",
+     "partner_stable_id": "37895d6f4a554583e2b367f5d4c9b494",
+     "partner_family": "one-loop-products (T25 x T14)",
+     "same_sign": true,
+     "max_k": 12,
+     "tier": "12_to_16",
+     "matching_digits": 14.66,
+     "physical_reason": "Shared leading 1/eps^2 double pole (14.66-digit binary64-limited agreement) between two-loop D5525 (M91e9140ee4, FamBeam) and factorized one-loop product D5233 (T25 x T14); cleanly separated at eps^-1, eps^0, and eps^+1 across all 4 charts.",
+     "separation_over_combined_u": {
+      "eps^-1": {
+       "min_4charts": "4.597e+8",
+       "max_4charts": "3.554e+10"
+      },
+      "eps^0": {
+       "min_4charts": "1.640e+9",
+       "max_4charts": "1.103e+11"
+      },
+      "eps^1": {
+       "min_4charts": "3.529e+9",
+       "max_4charts": "1.006e+11"
+      }
+     }
+    }
+   ],
+   "per_chart_entries": [
+    {
+     "graph": "D5525",
+     "chart": "exp|mu2=1",
+     "order": -2,
+     "component": "re",
+     "partner_file": "benchmarks/frontF-wave4-12graphs-m196db-m7eb6/results.json",
+     "partner_graph": "D5128",
+     "partner_stable_id": "6680c46f5d0ba08d6cc6270332f292ca",
+     "same_sign": true,
+     "max_k": 16,
+     "tier": "ge16",
+     "matching_digits": 44.47,
+     "physical_reason": "Shared leading 1/eps^2 UV/IR double pole (chart-invariant rational x K) between distinct two-loop topologies D5525 (M91e9140ee4, FamBeam) and D5128 (M196db5ca9a, FamId); cleanly separated at eps^-1, eps^0, and eps^+1 across all 4 charts."
+    },
+    {
+     "graph": "D5525",
+     "chart": "exp|mu2=1",
+     "order": -2,
+     "component": "re",
+     "partner_file": "benchmarks/gg-nl0-one-loop-products-stage3-batchA-A2/fixtures/producer-frozen/out/release/batchA-values.json.gz",
+     "partner_graph": "D5233",
+     "partner_stable_id": "37895d6f4a554583e2b367f5d4c9b494",
+     "same_sign": true,
+     "max_k": 12,
+     "tier": "12_to_16",
+     "matching_digits": 13.0,
+     "physical_reason": "Shared leading 1/eps^2 double pole (13.00-digit agreement within partner u=3.093e-16; compressed .gz release archive missed by producer plain-only scan) between two-loop D5525 (M91e9140ee4, FamBeam) and factorized one-loop-products (T25 x T14) graph D5233; cleanly separated at eps^-1, eps^0, and eps^+1 across all 4 charts."
+    },
+    {
+     "graph": "D5525",
+     "chart": "exp|mu2=1",
+     "order": -2,
+     "component": "re",
+     "partner_file": "benchmarks/gg-nl0-one-loop-products-stage3-batchA-A2/review/addendum-20261211/factor-coverage/values/archived/D5233.json",
+     "partner_graph": "D5233",
+     "partner_stable_id": "37895d6f4a554583e2b367f5d4c9b494",
+     "same_sign": true,
+     "max_k": 12,
+     "tier": "12_to_16",
+     "matching_digits": 14.66,
+     "physical_reason": "Shared leading 1/eps^2 double pole (14.66-digit binary64-limited agreement) between two-loop D5525 (M91e9140ee4, FamBeam) and factorized one-loop product D5233 (T25 x T14); cleanly separated at eps^-1, eps^0, and eps^+1 across all 4 charts."
+    },
+    {
+     "graph": "D5525",
+     "chart": "exp|mu=mt",
+     "order": -2,
+     "component": "re",
+     "partner_file": "benchmarks/frontF-wave4-12graphs-m196db-m7eb6/results.json",
+     "partner_graph": "D5128",
+     "partner_stable_id": "6680c46f5d0ba08d6cc6270332f292ca",
+     "same_sign": true,
+     "max_k": 16,
+     "tier": "ge16",
+     "matching_digits": 44.47,
+     "physical_reason": "Shared leading 1/eps^2 UV/IR double pole (chart-invariant rational x K) between distinct two-loop topologies D5525 (M91e9140ee4, FamBeam) and D5128 (M196db5ca9a, FamId); cleanly separated at eps^-1, eps^0, and eps^+1 across all 4 charts."
+    },
+    {
+     "graph": "D5525",
+     "chart": "exp|mu=mt",
+     "order": -2,
+     "component": "re",
+     "partner_file": "benchmarks/gg-nl0-one-loop-products-stage3-batchA-A2/fixtures/producer-frozen/out/release/batchA-values.json.gz",
+     "partner_graph": "D5233",
+     "partner_stable_id": "37895d6f4a554583e2b367f5d4c9b494",
+     "same_sign": true,
+     "max_k": 12,
+     "tier": "12_to_16",
+     "matching_digits": 13.0,
+     "physical_reason": "Shared leading 1/eps^2 double pole (13.00-digit agreement within partner u=3.093e-16; compressed .gz release archive missed by producer plain-only scan) between two-loop D5525 (M91e9140ee4, FamBeam) and factorized one-loop-products (T25 x T14) graph D5233; cleanly separated at eps^-1, eps^0, and eps^+1 across all 4 charts."
+    },
+    {
+     "graph": "D5525",
+     "chart": "exp|mu=mt",
+     "order": -2,
+     "component": "re",
+     "partner_file": "benchmarks/gg-nl0-one-loop-products-stage3-batchA-A2/review/addendum-20261211/factor-coverage/values/archived/D5233.json",
+     "partner_graph": "D5233",
+     "partner_stable_id": "37895d6f4a554583e2b367f5d4c9b494",
+     "same_sign": true,
+     "max_k": 12,
+     "tier": "12_to_16",
+     "matching_digits": 14.66,
+     "physical_reason": "Shared leading 1/eps^2 double pole (14.66-digit binary64-limited agreement) between two-loop D5525 (M91e9140ee4, FamBeam) and factorized one-loop product D5233 (T25 x T14); cleanly separated at eps^-1, eps^0, and eps^+1 across all 4 charts."
+    },
+    {
+     "graph": "D5525",
+     "chart": "raw|mu2=1",
+     "order": -2,
+     "component": "re",
+     "partner_file": "benchmarks/frontF-wave4-12graphs-m196db-m7eb6/results.json",
+     "partner_graph": "D5128",
+     "partner_stable_id": "6680c46f5d0ba08d6cc6270332f292ca",
+     "same_sign": true,
+     "max_k": 16,
+     "tier": "ge16",
+     "matching_digits": 44.47,
+     "physical_reason": "Shared leading 1/eps^2 UV/IR double pole (chart-invariant rational x K) between distinct two-loop topologies D5525 (M91e9140ee4, FamBeam) and D5128 (M196db5ca9a, FamId); cleanly separated at eps^-1, eps^0, and eps^+1 across all 4 charts."
+    },
+    {
+     "graph": "D5525",
+     "chart": "raw|mu2=1",
+     "order": -2,
+     "component": "re",
+     "partner_file": "benchmarks/gg-nl0-one-loop-products-stage3-batchA-A2/fixtures/producer-frozen/out/release/batchA-values.json.gz",
+     "partner_graph": "D5233",
+     "partner_stable_id": "37895d6f4a554583e2b367f5d4c9b494",
+     "same_sign": true,
+     "max_k": 12,
+     "tier": "12_to_16",
+     "matching_digits": 13.0,
+     "physical_reason": "Shared leading 1/eps^2 double pole (13.00-digit agreement within partner u=3.093e-16; compressed .gz release archive missed by producer plain-only scan) between two-loop D5525 (M91e9140ee4, FamBeam) and factorized one-loop-products (T25 x T14) graph D5233; cleanly separated at eps^-1, eps^0, and eps^+1 across all 4 charts."
+    },
+    {
+     "graph": "D5525",
+     "chart": "raw|mu2=1",
+     "order": -2,
+     "component": "re",
+     "partner_file": "benchmarks/gg-nl0-one-loop-products-stage3-batchA-A2/review/addendum-20261211/factor-coverage/values/archived/D5233.json",
+     "partner_graph": "D5233",
+     "partner_stable_id": "37895d6f4a554583e2b367f5d4c9b494",
+     "same_sign": true,
+     "max_k": 12,
+     "tier": "12_to_16",
+     "matching_digits": 14.66,
+     "physical_reason": "Shared leading 1/eps^2 double pole (14.66-digit binary64-limited agreement) between two-loop D5525 (M91e9140ee4, FamBeam) and factorized one-loop product D5233 (T25 x T14); cleanly separated at eps^-1, eps^0, and eps^+1 across all 4 charts."
+    },
+    {
+     "graph": "D5525",
+     "chart": "raw|mu=mt",
+     "order": -2,
+     "component": "re",
+     "partner_file": "benchmarks/frontF-wave4-12graphs-m196db-m7eb6/results.json",
+     "partner_graph": "D5128",
+     "partner_stable_id": "6680c46f5d0ba08d6cc6270332f292ca",
+     "same_sign": true,
+     "max_k": 16,
+     "tier": "ge16",
+     "matching_digits": 44.47,
+     "physical_reason": "Shared leading 1/eps^2 UV/IR double pole (chart-invariant rational x K) between distinct two-loop topologies D5525 (M91e9140ee4, FamBeam) and D5128 (M196db5ca9a, FamId); cleanly separated at eps^-1, eps^0, and eps^+1 across all 4 charts."
+    },
+    {
+     "graph": "D5525",
+     "chart": "raw|mu=mt",
+     "order": -2,
+     "component": "re",
+     "partner_file": "benchmarks/gg-nl0-one-loop-products-stage3-batchA-A2/fixtures/producer-frozen/out/release/batchA-values.json.gz",
+     "partner_graph": "D5233",
+     "partner_stable_id": "37895d6f4a554583e2b367f5d4c9b494",
+     "same_sign": true,
+     "max_k": 12,
+     "tier": "12_to_16",
+     "matching_digits": 13.0,
+     "physical_reason": "Shared leading 1/eps^2 double pole (13.00-digit agreement within partner u=3.093e-16; compressed .gz release archive missed by producer plain-only scan) between two-loop D5525 (M91e9140ee4, FamBeam) and factorized one-loop-products (T25 x T14) graph D5233; cleanly separated at eps^-1, eps^0, and eps^+1 across all 4 charts."
+    },
+    {
+     "graph": "D5525",
+     "chart": "raw|mu=mt",
+     "order": -2,
+     "component": "re",
+     "partner_file": "benchmarks/gg-nl0-one-loop-products-stage3-batchA-A2/review/addendum-20261211/factor-coverage/values/archived/D5233.json",
+     "partner_graph": "D5233",
+     "partner_stable_id": "37895d6f4a554583e2b367f5d4c9b494",
+     "same_sign": true,
+     "max_k": 12,
+     "tier": "12_to_16",
+     "matching_digits": 14.66,
+     "physical_reason": "Shared leading 1/eps^2 double pole (14.66-digit binary64-limited agreement) between two-loop D5525 (M91e9140ee4, FamBeam) and factorized one-loop product D5233 (T25 x T14); cleanly separated at eps^-1, eps^0, and eps^+1 across all 4 charts."
+    }
+   ]
+  },
+  "D5642": {
+   "disposition": "release_shared_pole_allowlist",
+   "allowed_orders": [
+    -2
+   ],
+   "allowed_parts": [
+    "re"
+   ],
+   "finite_overlap_allowed": false,
+   "links": [
+    {
+     "graph": "D5642",
+     "order": -2,
+     "component": "re",
+     "partner_file": "benchmarks/frontF-wave4-12graphs-m196db-m7eb6/results.json",
+     "partner_file_sha256": "2ce2d9c94857760dfe5d4cb030a69e3ed0a2870835eb20f99260d0f24b8f6c46",
+     "partner_graph": "D5572",
+     "partner_stable_id": "d19179285b07c7c305dad0ab193ce3dc",
+     "partner_family": "M196db5ca9a",
+     "same_sign": true,
+     "max_k": 16,
+     "tier": "ge16",
+     "matching_digits": 44.48,
+     "partner_integral_chart": "FamBeamHeavy",
+     "physical_reason": "Shared leading 1/eps^2 UV/IR double pole (chart-invariant rational x K) between distinct two-loop topologies D5642 (M91e9140ee4, FamHeavy) and D5572 (M196db5ca9a, FamBeamHeavy); cleanly separated at eps^-1, eps^0, and eps^+1 across all 4 charts.",
+     "separation_over_combined_u": {
+      "eps^-1": {
+       "min_4charts": "1.287e+5",
+       "max_4charts": "1.107e+7"
+      },
+      "eps^0": {
+       "min_4charts": "3.632e+5",
+       "max_4charts": "1.403e+7"
+      },
+      "eps^1": {
+       "min_4charts": "6.952e+5",
+       "max_4charts": "9.526e+6"
+      }
+     }
+    },
+    {
+     "graph": "D5642",
+     "order": -2,
+     "component": "re",
+     "partner_file": "benchmarks/gg-nl0-one-loop-products-stage3-batchA-A2/fixtures/producer-frozen/out/release/batchA-values.json.gz",
+     "partner_file_sha256": "60dcec199988665ab7f643bb3a84d1c5634ddb9e85038b937fb5e7685d1bb8a3",
+     "partner_graph": "D5618",
+     "partner_stable_id": "8733f358afe8a1d3c95a13397b510394",
+     "partner_family": "one-loop-products (T15 x T24)",
+     "same_sign": true,
+     "max_k": 12,
+     "tier": "12_to_16",
+     "matching_digits": 12.99,
+     "physical_reason": "Shared leading 1/eps^2 double pole (12.99-digit agreement within partner u=2.041e-18; compressed .gz release archive missed by producer plain-only scan) between two-loop D5642 (M91e9140ee4, FamHeavy) and factorized one-loop-products (T15 x T24) graph D5618; cleanly separated at eps^-1, eps^0, and eps^+1 across all 4 charts.",
+     "separation_over_combined_u": {
+      "eps^-1": {
+       "min_4charts": "2.569e+7",
+       "max_4charts": "7.509e+7"
+      },
+      "eps^0": {
+       "min_4charts": "3.808e+7",
+       "max_4charts": "5.263e+7"
+      },
+      "eps^1": {
+       "min_4charts": "5.245e+6",
+       "max_4charts": "2.738e+7"
+      }
+     }
+    }
+   ],
+   "per_chart_entries": [
+    {
+     "graph": "D5642",
+     "chart": "exp|mu2=1",
+     "order": -2,
+     "component": "re",
+     "partner_file": "benchmarks/frontF-wave4-12graphs-m196db-m7eb6/results.json",
+     "partner_graph": "D5572",
+     "partner_stable_id": "d19179285b07c7c305dad0ab193ce3dc",
+     "same_sign": true,
+     "max_k": 16,
+     "tier": "ge16",
+     "matching_digits": 44.48,
+     "physical_reason": "Shared leading 1/eps^2 UV/IR double pole (chart-invariant rational x K) between distinct two-loop topologies D5642 (M91e9140ee4, FamHeavy) and D5572 (M196db5ca9a, FamBeamHeavy); cleanly separated at eps^-1, eps^0, and eps^+1 across all 4 charts."
+    },
+    {
+     "graph": "D5642",
+     "chart": "exp|mu2=1",
+     "order": -2,
+     "component": "re",
+     "partner_file": "benchmarks/gg-nl0-one-loop-products-stage3-batchA-A2/fixtures/producer-frozen/out/release/batchA-values.json.gz",
+     "partner_graph": "D5618",
+     "partner_stable_id": "8733f358afe8a1d3c95a13397b510394",
+     "same_sign": true,
+     "max_k": 12,
+     "tier": "12_to_16",
+     "matching_digits": 12.99,
+     "physical_reason": "Shared leading 1/eps^2 double pole (12.99-digit agreement within partner u=2.041e-18; compressed .gz release archive missed by producer plain-only scan) between two-loop D5642 (M91e9140ee4, FamHeavy) and factorized one-loop-products (T15 x T24) graph D5618; cleanly separated at eps^-1, eps^0, and eps^+1 across all 4 charts."
+    },
+    {
+     "graph": "D5642",
+     "chart": "exp|mu=mt",
+     "order": -2,
+     "component": "re",
+     "partner_file": "benchmarks/frontF-wave4-12graphs-m196db-m7eb6/results.json",
+     "partner_graph": "D5572",
+     "partner_stable_id": "d19179285b07c7c305dad0ab193ce3dc",
+     "same_sign": true,
+     "max_k": 16,
+     "tier": "ge16",
+     "matching_digits": 44.48,
+     "physical_reason": "Shared leading 1/eps^2 UV/IR double pole (chart-invariant rational x K) between distinct two-loop topologies D5642 (M91e9140ee4, FamHeavy) and D5572 (M196db5ca9a, FamBeamHeavy); cleanly separated at eps^-1, eps^0, and eps^+1 across all 4 charts."
+    },
+    {
+     "graph": "D5642",
+     "chart": "exp|mu=mt",
+     "order": -2,
+     "component": "re",
+     "partner_file": "benchmarks/gg-nl0-one-loop-products-stage3-batchA-A2/fixtures/producer-frozen/out/release/batchA-values.json.gz",
+     "partner_graph": "D5618",
+     "partner_stable_id": "8733f358afe8a1d3c95a13397b510394",
+     "same_sign": true,
+     "max_k": 12,
+     "tier": "12_to_16",
+     "matching_digits": 12.99,
+     "physical_reason": "Shared leading 1/eps^2 double pole (12.99-digit agreement within partner u=2.041e-18; compressed .gz release archive missed by producer plain-only scan) between two-loop D5642 (M91e9140ee4, FamHeavy) and factorized one-loop-products (T15 x T24) graph D5618; cleanly separated at eps^-1, eps^0, and eps^+1 across all 4 charts."
+    },
+    {
+     "graph": "D5642",
+     "chart": "raw|mu2=1",
+     "order": -2,
+     "component": "re",
+     "partner_file": "benchmarks/frontF-wave4-12graphs-m196db-m7eb6/results.json",
+     "partner_graph": "D5572",
+     "partner_stable_id": "d19179285b07c7c305dad0ab193ce3dc",
+     "same_sign": true,
+     "max_k": 16,
+     "tier": "ge16",
+     "matching_digits": 44.48,
+     "physical_reason": "Shared leading 1/eps^2 UV/IR double pole (chart-invariant rational x K) between distinct two-loop topologies D5642 (M91e9140ee4, FamHeavy) and D5572 (M196db5ca9a, FamBeamHeavy); cleanly separated at eps^-1, eps^0, and eps^+1 across all 4 charts."
+    },
+    {
+     "graph": "D5642",
+     "chart": "raw|mu2=1",
+     "order": -2,
+     "component": "re",
+     "partner_file": "benchmarks/gg-nl0-one-loop-products-stage3-batchA-A2/fixtures/producer-frozen/out/release/batchA-values.json.gz",
+     "partner_graph": "D5618",
+     "partner_stable_id": "8733f358afe8a1d3c95a13397b510394",
+     "same_sign": true,
+     "max_k": 12,
+     "tier": "12_to_16",
+     "matching_digits": 12.99,
+     "physical_reason": "Shared leading 1/eps^2 double pole (12.99-digit agreement within partner u=2.041e-18; compressed .gz release archive missed by producer plain-only scan) between two-loop D5642 (M91e9140ee4, FamHeavy) and factorized one-loop-products (T15 x T24) graph D5618; cleanly separated at eps^-1, eps^0, and eps^+1 across all 4 charts."
+    },
+    {
+     "graph": "D5642",
+     "chart": "raw|mu=mt",
+     "order": -2,
+     "component": "re",
+     "partner_file": "benchmarks/frontF-wave4-12graphs-m196db-m7eb6/results.json",
+     "partner_graph": "D5572",
+     "partner_stable_id": "d19179285b07c7c305dad0ab193ce3dc",
+     "same_sign": true,
+     "max_k": 16,
+     "tier": "ge16",
+     "matching_digits": 44.48,
+     "physical_reason": "Shared leading 1/eps^2 UV/IR double pole (chart-invariant rational x K) between distinct two-loop topologies D5642 (M91e9140ee4, FamHeavy) and D5572 (M196db5ca9a, FamBeamHeavy); cleanly separated at eps^-1, eps^0, and eps^+1 across all 4 charts."
+    },
+    {
+     "graph": "D5642",
+     "chart": "raw|mu=mt",
+     "order": -2,
+     "component": "re",
+     "partner_file": "benchmarks/gg-nl0-one-loop-products-stage3-batchA-A2/fixtures/producer-frozen/out/release/batchA-values.json.gz",
+     "partner_graph": "D5618",
+     "partner_stable_id": "8733f358afe8a1d3c95a13397b510394",
+     "same_sign": true,
+     "max_k": 12,
+     "tier": "12_to_16",
+     "matching_digits": 12.99,
+     "physical_reason": "Shared leading 1/eps^2 double pole (12.99-digit agreement within partner u=2.041e-18; compressed .gz release archive missed by producer plain-only scan) between two-loop D5642 (M91e9140ee4, FamHeavy) and factorized one-loop-products (T15 x T24) graph D5618; cleanly separated at eps^-1, eps^0, and eps^+1 across all 4 charts."
+    }
+   ]
+  },
+  "D5645": {
+   "disposition": "release_shared_pole_allowlist",
+   "allowed_orders": [
+    -2
+   ],
+   "allowed_parts": [
+    "re"
+   ],
+   "finite_overlap_allowed": false,
+   "links": [
+    {
+     "graph": "D5645",
+     "order": -2,
+     "component": "re",
+     "partner_file": "benchmarks/frontF-wave4-12graphs-m196db-m7eb6/results.json",
+     "partner_file_sha256": "2ce2d9c94857760dfe5d4cb030a69e3ed0a2870835eb20f99260d0f24b8f6c46",
+     "partner_graph": "D5578",
+     "partner_stable_id": "0df9de03c6eaa3a5e4cf2bb05325e80a",
+     "partner_family": "M196db5ca9a",
+     "same_sign": true,
+     "max_k": 16,
+     "tier": "ge16",
+     "matching_digits": 44.54,
+     "partner_integral_chart": "FamHeavy",
+     "physical_reason": "Shared leading 1/eps^2 UV/IR double pole (chart-invariant rational x K) between distinct two-loop topologies D5645 (M91e9140ee4, FamBeamHeavy) and D5578 (M196db5ca9a, FamHeavy); cleanly separated at eps^-1, eps^0, and eps^+1 across all 4 charts.",
+     "separation_over_combined_u": {
+      "eps^-1": {
+       "min_4charts": "1.464e+5",
+       "max_4charts": "2.266e+6"
+      },
+      "eps^0": {
+       "min_4charts": "1.063e+5",
+       "max_4charts": "2.583e+5"
+      },
+      "eps^1": {
+       "min_4charts": "8.596e+3",
+       "max_4charts": "8.038e+4"
+      }
+     }
+    },
+    {
+     "graph": "D5645",
+     "order": -2,
+     "component": "re",
+     "partner_file": "benchmarks/gg-nl0-one-loop-products-stage3-batchA-A2/fixtures/producer-frozen/out/release/batchA-values.json.gz",
+     "partner_file_sha256": "60dcec199988665ab7f643bb3a84d1c5634ddb9e85038b937fb5e7685d1bb8a3",
+     "partner_graph": "D5592",
+     "partner_stable_id": "48214f2e1c781cf7a0c4763ac8a70dfc",
+     "partner_family": "one-loop-products (T13 x T26)",
+     "same_sign": true,
+     "max_k": 12,
+     "tier": "12_to_16",
+     "matching_digits": 13.02,
+     "physical_reason": "Shared leading 1/eps^2 double pole (13.02-digit agreement within partner u=1.704e-18; compressed .gz release archive missed by producer plain-only scan) between two-loop D5645 (M91e9140ee4, FamBeamHeavy) and factorized one-loop-products (T13 x T26) graph D5592; cleanly separated at eps^-1, eps^0, and eps^+1 across all 4 charts.",
+     "separation_over_combined_u": {
+      "eps^-1": {
+       "min_4charts": "6.884e+5",
+       "max_4charts": "9.551e+5"
+      },
+      "eps^0": {
+       "min_4charts": "1.425e+5",
+       "max_4charts": "2.784e+5"
+      },
+      "eps^1": {
+       "min_4charts": "4.491e+3",
+       "max_4charts": "5.397e+4"
+      }
+     }
+    }
+   ],
+   "per_chart_entries": [
+    {
+     "graph": "D5645",
+     "chart": "exp|mu2=1",
+     "order": -2,
+     "component": "re",
+     "partner_file": "benchmarks/frontF-wave4-12graphs-m196db-m7eb6/results.json",
+     "partner_graph": "D5578",
+     "partner_stable_id": "0df9de03c6eaa3a5e4cf2bb05325e80a",
+     "same_sign": true,
+     "max_k": 16,
+     "tier": "ge16",
+     "matching_digits": 44.54,
+     "physical_reason": "Shared leading 1/eps^2 UV/IR double pole (chart-invariant rational x K) between distinct two-loop topologies D5645 (M91e9140ee4, FamBeamHeavy) and D5578 (M196db5ca9a, FamHeavy); cleanly separated at eps^-1, eps^0, and eps^+1 across all 4 charts."
+    },
+    {
+     "graph": "D5645",
+     "chart": "exp|mu2=1",
+     "order": -2,
+     "component": "re",
+     "partner_file": "benchmarks/gg-nl0-one-loop-products-stage3-batchA-A2/fixtures/producer-frozen/out/release/batchA-values.json.gz",
+     "partner_graph": "D5592",
+     "partner_stable_id": "48214f2e1c781cf7a0c4763ac8a70dfc",
+     "same_sign": true,
+     "max_k": 12,
+     "tier": "12_to_16",
+     "matching_digits": 13.02,
+     "physical_reason": "Shared leading 1/eps^2 double pole (13.02-digit agreement within partner u=1.704e-18; compressed .gz release archive missed by producer plain-only scan) between two-loop D5645 (M91e9140ee4, FamBeamHeavy) and factorized one-loop-products (T13 x T26) graph D5592; cleanly separated at eps^-1, eps^0, and eps^+1 across all 4 charts."
+    },
+    {
+     "graph": "D5645",
+     "chart": "exp|mu=mt",
+     "order": -2,
+     "component": "re",
+     "partner_file": "benchmarks/frontF-wave4-12graphs-m196db-m7eb6/results.json",
+     "partner_graph": "D5578",
+     "partner_stable_id": "0df9de03c6eaa3a5e4cf2bb05325e80a",
+     "same_sign": true,
+     "max_k": 16,
+     "tier": "ge16",
+     "matching_digits": 44.54,
+     "physical_reason": "Shared leading 1/eps^2 UV/IR double pole (chart-invariant rational x K) between distinct two-loop topologies D5645 (M91e9140ee4, FamBeamHeavy) and D5578 (M196db5ca9a, FamHeavy); cleanly separated at eps^-1, eps^0, and eps^+1 across all 4 charts."
+    },
+    {
+     "graph": "D5645",
+     "chart": "exp|mu=mt",
+     "order": -2,
+     "component": "re",
+     "partner_file": "benchmarks/gg-nl0-one-loop-products-stage3-batchA-A2/fixtures/producer-frozen/out/release/batchA-values.json.gz",
+     "partner_graph": "D5592",
+     "partner_stable_id": "48214f2e1c781cf7a0c4763ac8a70dfc",
+     "same_sign": true,
+     "max_k": 12,
+     "tier": "12_to_16",
+     "matching_digits": 13.02,
+     "physical_reason": "Shared leading 1/eps^2 double pole (13.02-digit agreement within partner u=1.704e-18; compressed .gz release archive missed by producer plain-only scan) between two-loop D5645 (M91e9140ee4, FamBeamHeavy) and factorized one-loop-products (T13 x T26) graph D5592; cleanly separated at eps^-1, eps^0, and eps^+1 across all 4 charts."
+    },
+    {
+     "graph": "D5645",
+     "chart": "raw|mu2=1",
+     "order": -2,
+     "component": "re",
+     "partner_file": "benchmarks/frontF-wave4-12graphs-m196db-m7eb6/results.json",
+     "partner_graph": "D5578",
+     "partner_stable_id": "0df9de03c6eaa3a5e4cf2bb05325e80a",
+     "same_sign": true,
+     "max_k": 16,
+     "tier": "ge16",
+     "matching_digits": 44.54,
+     "physical_reason": "Shared leading 1/eps^2 UV/IR double pole (chart-invariant rational x K) between distinct two-loop topologies D5645 (M91e9140ee4, FamBeamHeavy) and D5578 (M196db5ca9a, FamHeavy); cleanly separated at eps^-1, eps^0, and eps^+1 across all 4 charts."
+    },
+    {
+     "graph": "D5645",
+     "chart": "raw|mu2=1",
+     "order": -2,
+     "component": "re",
+     "partner_file": "benchmarks/gg-nl0-one-loop-products-stage3-batchA-A2/fixtures/producer-frozen/out/release/batchA-values.json.gz",
+     "partner_graph": "D5592",
+     "partner_stable_id": "48214f2e1c781cf7a0c4763ac8a70dfc",
+     "same_sign": true,
+     "max_k": 12,
+     "tier": "12_to_16",
+     "matching_digits": 13.02,
+     "physical_reason": "Shared leading 1/eps^2 double pole (13.02-digit agreement within partner u=1.704e-18; compressed .gz release archive missed by producer plain-only scan) between two-loop D5645 (M91e9140ee4, FamBeamHeavy) and factorized one-loop-products (T13 x T26) graph D5592; cleanly separated at eps^-1, eps^0, and eps^+1 across all 4 charts."
+    },
+    {
+     "graph": "D5645",
+     "chart": "raw|mu=mt",
+     "order": -2,
+     "component": "re",
+     "partner_file": "benchmarks/frontF-wave4-12graphs-m196db-m7eb6/results.json",
+     "partner_graph": "D5578",
+     "partner_stable_id": "0df9de03c6eaa3a5e4cf2bb05325e80a",
+     "same_sign": true,
+     "max_k": 16,
+     "tier": "ge16",
+     "matching_digits": 44.54,
+     "physical_reason": "Shared leading 1/eps^2 UV/IR double pole (chart-invariant rational x K) between distinct two-loop topologies D5645 (M91e9140ee4, FamBeamHeavy) and D5578 (M196db5ca9a, FamHeavy); cleanly separated at eps^-1, eps^0, and eps^+1 across all 4 charts."
+    },
+    {
+     "graph": "D5645",
+     "chart": "raw|mu=mt",
+     "order": -2,
+     "component": "re",
+     "partner_file": "benchmarks/gg-nl0-one-loop-products-stage3-batchA-A2/fixtures/producer-frozen/out/release/batchA-values.json.gz",
+     "partner_graph": "D5592",
+     "partner_stable_id": "48214f2e1c781cf7a0c4763ac8a70dfc",
+     "same_sign": true,
+     "max_k": 12,
+     "tier": "12_to_16",
+     "matching_digits": 13.02,
+     "physical_reason": "Shared leading 1/eps^2 double pole (13.02-digit agreement within partner u=1.704e-18; compressed .gz release archive missed by producer plain-only scan) between two-loop D5645 (M91e9140ee4, FamBeamHeavy) and factorized one-loop-products (T13 x T26) graph D5592; cleanly separated at eps^-1, eps^0, and eps^+1 across all 4 charts."
+    }
+   ]
+  }
+ },
+ "P4_allow_list_release_time_additions": [],
+ "guard_allow_list_normalised": {
+  "D5403": [
+   [
+    -2,
+    "re",
+    "benchmarks/frontF-wave4-12graphs-m196db-m7eb6/results.json"
+   ],
+   [
+    -2,
+    "re",
+    "benchmarks/gg-nl0-one-loop-products-stage3-batchA-A2/fixtures/producer-frozen/out/release/batchA-values.json.gz"
+   ]
+  ],
+  "D5525": [
+   [
+    -2,
+    "re",
+    "benchmarks/frontF-wave4-12graphs-m196db-m7eb6/results.json"
+   ],
+   [
+    -2,
+    "re",
+    "benchmarks/gg-nl0-one-loop-products-stage3-batchA-A2/fixtures/producer-frozen/out/release/batchA-values.json.gz"
+   ],
+   [
+    -2,
+    "re",
+    "benchmarks/gg-nl0-one-loop-products-stage3-batchA-A2/review/addendum-20261211/factor-coverage/values/archived/D5233.json"
+   ]
+  ],
+  "D5642": [
+   [
+    -2,
+    "re",
+    "benchmarks/frontF-wave4-12graphs-m196db-m7eb6/results.json"
+   ],
+   [
+    -2,
+    "re",
+    "benchmarks/gg-nl0-one-loop-products-stage3-batchA-A2/fixtures/producer-frozen/out/release/batchA-values.json.gz"
+   ]
+  ],
+  "D5645": [
+   [
+    -2,
+    "re",
+    "benchmarks/frontF-wave4-12graphs-m196db-m7eb6/results.json"
+   ],
+   [
+    -2,
+    "re",
+    "benchmarks/gg-nl0-one-loop-products-stage3-batchA-A2/fixtures/producer-frozen/out/release/batchA-values.json.gz"
+   ]
+  ]
+ },
+ "release_allow_list_note": "binding: the only tolerated repository matches of this package's values are the pole-order matches listed in guard_allow_list_normalised (graph, order, part, file), which is the certified P4_allow_list reduced to its files; finite orders (eps^0, eps^+1) are never allow-listed",
+ "intra_batch_disclosures": [],
+ "within_u_abs_coincidences": [],
+ "certified_partitions": {
+  "release_zero_overlap": [],
+  "release_shared_pole_allowlist": [
+   "D5403",
+   "D5525",
+   "D5642",
+   "D5645"
+  ],
+  "withhold": []
+ },
+ "excluded_from_this_package": {
+  "count": 0,
+  "display_names": [],
+  "statement": "none"
+ },
+ "withheld": {
+  "count": 0,
+  "display_names": [],
+  "statement": "no graph is withheld: the certification verdict for these graphs is 4/4 certified: 0 release_zero_overlap, 4 release_shared_pole_allowlist (D5403, D5525, D5642, D5645 at eps^-2 Re only), 0 withhold"
+ },
+ "disclosures": {
+  "outward_u_abs": {
+   "source": "certified manifest u_abs and zero flags (= producer pole-match results), all four charts, eps^-8..+1",
+   "entries": 160,
+   "components": 320,
+   "shortfalls": 0,
+   "zero_floor_violations": 0,
+   "tightness_diffs_vs_authoritative_source": 0,
+   "value_parity_with_certified_manifest": "every nonzero Re/Im rounds (half-even, 41 significant digits) exactly to the certified string (224/224); exact zeros '0' (96 components)",
+   "exact_zero_entries": 48,
+   "numerical_zero_entries": 96
+  },
+  "eps0_u_rel": {
+   "D5403": "2.2588e-09",
+   "D5525": "8.8996e-11",
+   "D5642": "3.2704e-08",
+   "D5645": "1.2861e-05"
+  },
+  "eps0_min_separation_over_combined_u_abs": "5.758e+03",
+  "certification_counts": {
+   "release_zero_overlap": 0,
+   "release_shared_pole_allowlist": 4,
+   "withhold": 0,
+   "total_certified": 4
+  },
+  "certification_partitions": {
+   "release_zero_overlap": [],
+   "release_shared_pole_allowlist": [
+    "D5403",
+    "D5525",
+    "D5642",
+    "D5645"
+   ],
+   "withhold": []
+  },
+  "fresh_prime_residues": {
+   "checked": 36000,
+   "mismatches": 0
+  },
+  "series_witness": {
+   "coefficients": 936,
+   "mismatches": 0
+  },
+  "non_value_bearing_stable_id_occurrences": "Non-value-bearing stable-ID occurrences outside dashboard/: all 4 stable IDs appear in the compressed non-value-bearing propagator topology-routing fixture benchmarks/gg-factorized-top-current/fixtures/<routing-fixture>.json.gz (missed by producer's plain-only scan; verified to hold topology routing metadata only with zero amplitude values). All 4 graphs remain not_started in dashboard/remaining/gg-two_loop_born-0-items.jsonl and dashboard/data.json at live HEAD 7001575f (0 value-bearing prior publications in benchmarks/)."
+ },
+ "scope_note": "4 bare single-graph two-loop n_l^0 gg Born interferences at the archived 500 GeV event, cell gg-two_loop_born-0: D5403 (FamId), D5525 (FamBeam), D5642 (FamHeavy) and D5645 (FamBeamHeavy) of the integral family M91e9140ee4.",
+ "key": "(stable_id, cell); display names are per cell",
+ "point": "archived 500 GeV event, m_t = binary64(173.3) GeV",
+ "m_t_GeV_exact": "3048725841497293/17592186044416",
+ "quantity": "signed Re and Im of 2 sum_{spins,colours} B^* M_G in GeV^-2, unaveraged, bare, 't Hooft-Veltman (D_s = D = 4 - 2 eps), Feynman gauge, g_s = y_t = 1; gauge dependent; not a channel total; no counterterms",
+ "normalisation": "X = K (Im S, -Re S), K = 2/((16 pi^2)^2 mt^2), mt = binary64(173.3) GeV; charts exp|mu=mt, raw|mu=mt, exp|mu2=1, raw|mu2=1",
+ "orders_published": [
+  -8,
+  1
+ ],
+ "u_abs_rule": "u_abs is the certified three-significant-digit outward bound, equal to the ceiling of u_abs_diagnostic_6sf, the hkc_v2 contraction's outward six-significant-digit u_abs (alias + |A-B| + digit floor per master, propagated, plus the route A / route B difference route_AB); numerical_zero = max(|Re|, |Im|) <= u_abs; u_rel = u_abs / max(|Re|, |Im|) on significant entries. Digits beyond u_abs are informational.",
+ "repository_overlap_scan": {
+  "certification_scan_revision": "7001575f2c22dda197471c9de3895d98df63ddfa",
+  "base_revision": "7001575f2c22dda197471c9de3895d98df63ddfa",
+  "tracked_blobs": 6439,
+  "decoded": {
+   "plain": 4748,
+   "gz": 1682,
+   "xz": 9,
+   "bz2": 0
+  },
+  "bytes_scanned_decompressed": 2642884887,
+  "read_errors": 0,
+  "synthetic_controls": {
+   "plain": true,
+   "gz": true,
+   "xz": true,
+   "bz2": true
+  },
+  "real_positive_controls": {
+   "CONTROL-plain": true,
+   "CONTROL-gz": true,
+   "CONTROL-xz": true
+  },
+  "k_min": 12,
+  "resolved_token_matches": 208,
+  "finite_eps0_eps_p1_matches": 0,
+  "numerical_zero_order_matches": 0,
+  "unresolved_matches": 0,
+  "intra_batch_coincidences": 0,
+  "m9ffb_fambeam_release_hits": 0,
+  "value_bearing_records_under_package_keys": 0,
+  "release_time_additions": 0,
+  "per_graph": {
+   "D5403": {
+    "token_matches_resolved": 48,
+    "allowlist_links": 2,
+    "allowlist_per_chart_entries": 8,
+    "orders_parts": [
+     "eps^-2 re"
+    ],
+    "max_matching_digits": 44.54,
+    "finite_eps0_eps_p1_matches": 0,
+    "im_matches": 0,
+    "intra_batch_matches": 0,
+    "files": [
+     "benchmarks/frontF-wave4-12graphs-m196db-m7eb6/results.json",
+     "benchmarks/gg-nl0-one-loop-products-stage3-batchA-A2/fixtures/producer-frozen/out/release/batchA-values.json.gz"
+    ]
+   },
+   "D5525": {
+    "token_matches_resolved": 64,
+    "allowlist_links": 3,
+    "allowlist_per_chart_entries": 12,
+    "orders_parts": [
+     "eps^-2 re"
+    ],
+    "max_matching_digits": 44.47,
+    "finite_eps0_eps_p1_matches": 0,
+    "im_matches": 0,
+    "intra_batch_matches": 0,
+    "files": [
+     "benchmarks/frontF-wave4-12graphs-m196db-m7eb6/results.json",
+     "benchmarks/gg-nl0-one-loop-products-stage3-batchA-A2/fixtures/producer-frozen/out/release/batchA-values.json.gz",
+     "benchmarks/gg-nl0-one-loop-products-stage3-batchA-A2/review/addendum-20261211/factor-coverage/values/archived/D5233.json"
+    ]
+   },
+   "D5642": {
+    "token_matches_resolved": 48,
+    "allowlist_links": 2,
+    "allowlist_per_chart_entries": 8,
+    "orders_parts": [
+     "eps^-2 re"
+    ],
+    "max_matching_digits": 44.48,
+    "finite_eps0_eps_p1_matches": 0,
+    "im_matches": 0,
+    "intra_batch_matches": 0,
+    "files": [
+     "benchmarks/frontF-wave4-12graphs-m196db-m7eb6/results.json",
+     "benchmarks/gg-nl0-one-loop-products-stage3-batchA-A2/fixtures/producer-frozen/out/release/batchA-values.json.gz"
+    ]
+   },
+   "D5645": {
+    "token_matches_resolved": 48,
+    "allowlist_links": 2,
+    "allowlist_per_chart_entries": 8,
+    "orders_parts": [
+     "eps^-2 re"
+    ],
+    "max_matching_digits": 44.54,
+    "finite_eps0_eps_p1_matches": 0,
+    "im_matches": 0,
+    "intra_batch_matches": 0,
+    "files": [
+     "benchmarks/frontF-wave4-12graphs-m196db-m7eb6/results.json",
+     "benchmarks/gg-nl0-one-loop-products-stage3-batchA-A2/fixtures/producer-frozen/out/release/batchA-values.json.gz"
+    ]
+   }
+  }
+ },
+ "graphs": [
+  {
+   "display_name": "D5403",
+   "stable_id": "8920d1cc152a91c122af2ba3d12b5cf6",
+   "cell": "gg-two_loop_born-0",
+   "process": "gg",
+   "integral_family": "M91e9140ee4",
+   "integral_chart": "FamId",
+   "nonzero_masters": 18,
+   "disposition": "release_shared_pole_allowlist",
+   "standing_labels": "all 6 standing_labels of this release apply",
+   "graph_standing_labels": [
+    "Disposition: release_shared_pole_allowlist at eps^-2 Re ONLY (2 certified links, 8 per-chart entries): D5052 (a0b01a72ef5a6b3946939986ffcd8dc2, M196db5ca9a) in benchmarks/frontF-wave4-12graphs-m196db-m7eb6/results.json at 44.54 digits, same sign; D5245 (8b937b1c49d2abffb0f6d448fef13258, one-loop-products (T23 x T16)) in benchmarks/gg-nl0-one-loop-products-stage3-batchA-A2/fixtures/producer-frozen/out/release/batchA-values.json.gz at 12.88 digits, same sign. 0 eps^-1, 0 eps^0, 0 eps^+1 and 0 Im matches; finite orders are never allow-listed.",
+    "Worst certified eps^0 u_rel is 2.2588e-9 (raw|mu=mt), passing the 1e-3 release cut across all four charts.",
+    "Chart FamId of M91e9140ee4, 18 masters (17 from the wave-5 bank, 1 newly banked in sector 227); minimum R valuation -1, maximum master order used at eps^+1 is +2.",
+    "Stable ID 8920d1cc152a91c122af2ba3d12b5cf6 appears without numeric values only in dashboard/ (not_started) and in a compressed topology-routing fixture."
+   ],
+   "leading_significant_order": -2,
+   "relative_u_eps0": {
+    "exp|mu=mt": "2.2349e-09",
+    "raw|mu=mt": "2.2588e-09",
+    "exp|mu2=1": "4.9322e-10",
+    "raw|mu2=1": "4.8815e-10"
+   },
+   "max_relative_u_eps0": "2.2588e-09",
+   "max_relative_u_orders_m4_to_0": "2.7975e-09",
+   "repository_overlap_at_certification_scan": {
+    "token_matches_resolved": 48,
+    "allowlist_links": 2,
+    "allowlist_per_chart_entries": 8,
+    "orders_parts": [
+     "eps^-2 re"
+    ],
+    "max_matching_digits": 44.54,
+    "finite_eps0_eps_p1_matches": 0,
+    "im_matches": 0,
+    "intra_batch_matches": 0,
+    "files": [
+     "benchmarks/frontF-wave4-12graphs-m196db-m7eb6/results.json",
+     "benchmarks/gg-nl0-one-loop-products-stage3-batchA-A2/fixtures/producer-frozen/out/release/batchA-values.json.gz"
+    ]
+   },
+   "release_time_allow_list_additions": [],
+   "certification_checks": {
+    "min_R_valuation": -1,
+    "max_master_order_used_eps_p1": 2,
+    "fresh_prime_probe_900_901": {
+     "checked": 9000,
+     "mismatches": 0,
+     "pass": true
+    },
+    "series_witness": {
+     "coefficients": 234,
+     "mismatches": 0
+    },
+    "decimal_220d_vs_hkc_min_digits": "184.39",
+    "chart_transport_genuine_max_rel": {
+     "raw|mu=mt": "3.845e-185",
+     "exp|mu2=1": "4.570e-185",
+     "raw|mu2=1": "3.040e-185"
+    },
+    "eps0_u_rel_by_chart_certified": {
+     "exp|mu=mt": "2.2349e-9",
+     "raw|mu=mt": "2.2588e-9",
+     "exp|mu2=1": "4.9322e-10",
+     "raw|mu2=1": "4.8815e-10"
+    },
+    "outward_shortfalls": 0,
+    "outward_tightness_diffs": 0,
+    "zero_floor_violations": 0,
+    "certifier_negative_controls_fired": "5/5",
+    "contraction_reproduced_bit_exact": true,
+    "allowlist_orders": [
+     -2
+    ],
+    "allowlist_parts": [
+     "re"
+    ],
+    "allowlist_links": 2,
+    "allowlist_per_chart_entries": 8
+   },
+   "values": {
+    "exp|mu=mt": {
+     "-8": {
+      "im": "0",
+      "numerical_zero": true,
+      "re": "0",
+      "route_AB": "0",
+      "u_abs": "0",
+      "u_abs_diagnostic_6sf": "0",
+      "u_rel": null
+     },
+     "-7": {
+      "im": "0",
+      "numerical_zero": true,
+      "re": "0",
+      "route_AB": "0",
+      "u_abs": "0",
+      "u_abs_diagnostic_6sf": "0",
+      "u_rel": null
+     },
+     "-6": {
+      "im": "0",
+      "numerical_zero": true,
+      "re": "0",
+      "route_AB": "0",
+      "u_abs": "0",
+      "u_abs_diagnostic_6sf": "0",
+      "u_rel": null
+     },
+     "-5": {
+      "im": "-6.0384538826032507949711262605629857527364933978559293830897219127302950215159225868800792637951734591307944340159511141810259034656661029819280409606251692901783844338513852636416926304e-72",
+      "numerical_zero": true,
+      "re": "2.8113741898860033142723303487754142630284972619842880490003779523390482527119013976295378033311068611144310816158783267887659755631974512886223796968405683023182497758978966995506480337e-69",
+      "route_AB": "3.214e-50",
+      "u_abs": "1.77e-24",
+      "u_abs_diagnostic_6sf": "1.76531e-24",
+      "u_rel": null
+     },
+     "-4": {
+      "im": "1.6201395711815008777657672460845601937482344023091023580637359832333687456755819261670984520188382483425234281464375298381795769638016252296311972145072546646638248171155539802110944630e-70",
+      "numerical_zero": true,
+      "re": "-5.8211255264750948950551437761180319000933012478407138448397693442002345014210656598162559818254363919005560220450133253567655309989854332297818285417327325623728852641023366933354867638e-67",
+      "route_AB": "6.586e-48",
+      "u_abs": "6.14e-22",
+      "u_abs_diagnostic_6sf": "6.13028e-22",
+      "u_rel": null
+     },
+     "-3": {
+      "im": "1.0064630984993281093262044953186674904349032785943302442799761722258237623101243662060082997948602359490825428700911855853178169839417335284775328931745830693859787748486634694450444844e-61",
+      "numerical_zero": true,
+      "re": "-4.6858763230116526838530354674615341085203277871620164953360970487338650388779814384556852803784804605728702435426668025952861778883602295111894550717716231589258936034120629516656181248e-59",
+      "route_AB": "6.903e-42",
+      "u_abs": "9.53e-21",
+      "u_abs_diagnostic_6sf": "9.52698e-21",
+      "u_rel": null
+     },
+     "-2": {
+      "im": "-2.7011418219083457331003822172474549285672561748692331502466264349242320171852410044794827729086561002172178410558636859029288799732511261334642918639796544933762920617909535062466264870e-60",
+      "numerical_zero": false,
+      "re": "6.8120256140538860409350641113430386449897309149886764533702347952871489227641407002473912127383280094394961707388063746988826671405288949952176184223327851999453816366417499119471605370e-10",
+      "route_AB": "1.414e-39",
+      "u_abs": "1.01e-19",
+      "u_abs_diagnostic_6sf": "1.00156e-19",
+      "u_rel": "1.4827e-10"
+     },
+     "-1": {
+      "im": "-3.9321246251212955749206895395733290759109191708090008004239975709295015134980790476081006012959289090506777997591438361517675920873133122547068932193440906708337427935400362014269350780e-10",
+      "numerical_zero": false,
+      "re": "-5.4757731028486196441110582173479121639131037363421661576816941515828777358395594859444839651782727535940295697500682137445041714463599933601680786826299612189871556289661304594443411375e-11",
+      "route_AB": "3.810e-34",
+      "u_abs": "1.10e-18",
+      "u_abs_diagnostic_6sf": "1.09631e-18",
+      "u_rel": "2.7975e-09"
+     },
+     "0": {
+      "im": "4.1116820171549052423752473166315273625169905599237398363322487408809784648321424835553748493750097310367531710757434547231552827765218102747315100735068608141337506189601879238417224053e-9",
+      "numerical_zero": false,
+      "re": "5.5037018210550282858971955820345106180108526209973587382388457822924451857964775561175357007022392747288741050705833266904375237259827855406944840871090982037934565063424776480798833933e-9",
+      "route_AB": "7.805e-32",
+      "u_abs": "1.23e-17",
+      "u_abs_diagnostic_6sf": "1.22044e-17",
+      "u_rel": "2.2349e-09"
+     },
+     "1": {
+      "im": "3.9262617762742028708011662349258354699655820443464523892986875008412560233695021079765834234569541790019359051349619411944373508007304462481814303466324662538070816135089360930565192195e-9",
+      "numerical_zero": false,
+      "re": "-8.7748655130222200053163297638508466475759610485216576018616424424889696724129948666762031096869102093775801228771818724002321242441118137843961978170730691867643230015642611067363101306e-9",
+      "route_AB": "8.235e-27",
+      "u_abs": "1.37e-16",
+      "u_abs_diagnostic_6sf": "1.36617e-16",
+      "u_rel": "1.5613e-08"
+     }
+    },
+    "raw|mu=mt": {
+     "-8": {
+      "im": "0",
+      "numerical_zero": true,
+      "re": "0",
+      "route_AB": "0",
+      "u_abs": "0",
+      "u_abs_diagnostic_6sf": "0",
+      "u_rel": null
+     },
+     "-7": {
+      "im": "0",
+      "numerical_zero": true,
+      "re": "0",
+      "route_AB": "0",
+      "u_abs": "0",
+      "u_abs_diagnostic_6sf": "0",
+      "u_rel": null
+     },
+     "-6": {
+      "im": "0",
+      "numerical_zero": true,
+      "re": "0",
+      "route_AB": "0",
+      "u_abs": "0",
+      "u_abs_diagnostic_6sf": "0",
+      "u_rel": null
+     },
+     "-5": {
+      "im": "-6.0384538826032507949711262605629857527364933978559293830897219127302950215159225868800792637951734591307944340159511141810259034656661029819280409606251692901783844338513852636416926304e-72",
+      "numerical_zero": true,
+      "re": "2.8113741898860033142723303487754142630284972619842880490003779523390482527119013976295378033311068611144310816158783267887659755631974512886223796968405683023182497758978966995506480337e-69",
+      "route_AB": "3.214e-50",
+      "u_abs": "1.77e-24",
+      "u_abs_diagnostic_6sf": "1.76531e-24",
+      "u_rel": null
+     },
+     "-4": {
+      "im": "1.6898493746379824389377991405847639831544216336536915789769657989092195799254046623967917751508242645583365263535225513979446056648846475374012432412128571539759300333037669734419495470e-70",
+      "numerical_zero": true,
+      "re": "-5.8535809109211360491150867344558848186654489934433509091520512621347756540715086632422637346610151669327116100294131081094026120938021481368850671556131157045103827518353867119505811863e-67",
+      "route_AB": "6.623e-48",
+      "u_abs": "6.16e-22",
+      "u_abs_diagnostic_6sf": "6.15066e-22",
+      "u_rel": null
+     },
+     "-3": {
+      "im": "1.0064630965887506391482876056301239754768138736261368696307928621739292633272163490458476337053105289671212112746593883682851608509871554885608374066179711727501541351434043558290007762e-61",
+      "numerical_zero": true,
+      "re": "-4.6858762556234182959343217996250123889609579954384855885509438199555228453609038345659489036915231670417673228284068793138606526689532250292893281595721538895455997616622392491710087168e-59",
+      "route_AB": "6.903e-42",
+      "u_abs": "1.03e-20",
+      "u_abs_diagnostic_6sf": "1.02359e-20",
+      "u_rel": null
+     },
+     "-2": {
+      "im": "-2.8173310751186677277664577663193031828116054562129166480739017485419841852753905251690888656567883059673491813263436338742508552981298017981124792511067564333980765452877591580081496208e-60",
+      "numerical_zero": false,
+      "re": "6.8120256140538860409350641113430386449897309149892174056098353495217241360383985603313508856341421781499122461158709771438040172989451401916293998566799285009954175127538590927183611089e-10",
+      "route_AB": "1.422e-39",
+      "u_abs": "1.12e-19",
+      "u_abs_diagnostic_6sf": "1.11563e-19",
+      "u_rel": "1.6442e-10"
+     },
+     "-1": {
+      "im": "-3.9321246251212955749206895395733290759109191708089689469339723733835120429988136354370954236377085975582460776464796530674058607274354598699260437613053372602572180422644065304850545531e-10",
+      "numerical_zero": false,
+      "re": "-8.4115930985696349669340981845035725605047216006416672725608474484048722761094940674780464810557127793803247411383146002759839012422452427833637488021899740342866313329547998211092565793e-10",
+      "route_AB": "3.810e-34",
+      "u_abs": "1.22e-18",
+      "u_abs_diagnostic_6sf": "1.21844e-18",
+      "u_rel": "1.4504e-09"
+     },
+     "0": {
+      "im": "4.5656188031479210958482509428981407713069280280667129506430113515218751305074535347090747885432520953450952804113500008572956016184278527770713688850249568529163415892429095386710244066e-9",
+      "numerical_zero": false,
+      "re": "6.0208391715063369311940149276477061746430000443210701529016417320866711550208320878391499273714966312005077711091076575151545505702331845559494060659451663600548176529788723289744994820e-9",
+      "route_AB": "7.849e-32",
+      "u_abs": "1.36e-17",
+      "u_abs_diagnostic_6sf": "1.35392e-17",
+      "u_rel": "2.2588e-09"
+     },
+     "1": {
+      "im": "-1.0824121862675095459640398449289962724980930533136070433374526766184914367305269980104695704066312016228204134869532552520759040112584956819174638596108701139638533220582580605258396635e-9",
+      "numerical_zero": false,
+      "re": "-1.5339673889624105204419022044332597951479920376483027934035928331906911752535448411942363747840667190106845241213209491410209233263731552051150825028300863186323729045345748900579156929e-8",
+      "route_AB": "8.235e-27",
+      "u_abs": "1.52e-16",
+      "u_abs_diagnostic_6sf": "1.51463e-16",
+      "u_rel": "9.9089e-09"
+     }
+    },
+    "exp|mu2=1": {
+     "-8": {
+      "im": "0",
+      "numerical_zero": true,
+      "re": "0",
+      "route_AB": "0",
+      "u_abs": "0",
+      "u_abs_diagnostic_6sf": "0",
+      "u_rel": null
+     },
+     "-7": {
+      "im": "0",
+      "numerical_zero": true,
+      "re": "0",
+      "route_AB": "0",
+      "u_abs": "0",
+      "u_abs_diagnostic_6sf": "0",
+      "u_rel": null
+     },
+     "-6": {
+      "im": "0",
+      "numerical_zero": true,
+      "re": "0",
+      "route_AB": "0",
+      "u_abs": "0",
+      "u_abs_diagnostic_6sf": "0",
+      "u_rel": null
+     },
+     "-5": {
+      "im": "-6.0384538826032507949711262605629857527364933978559293830897219127302950215159225868800792637951734591307944340159511141810259034656661029819280409606251692901783844338513852636416926304e-72",
+      "numerical_zero": true,
+      "re": "2.8113741898860033142723303487754142630284972619842880490003779523390482527119013976295378033311068611144310816158783267887659755631974512886223796968405683023182497758978966995506480337e-69",
+      "route_AB": "3.214e-50",
+      "u_abs": "1.77e-24",
+      "u_abs_diagnostic_6sf": "1.76531e-24",
+      "u_rel": null
+     },
+     "-4": {
+      "im": "2.8652746062057813132346158328273346787940063716917038078037246119588848650679976598807942488490263802590511208279156791254404631635228053500436613214644391643594855602602866502301913453e-70",
+      "numerical_zero": true,
+      "re": "-6.4008336054711277760457493656579003146938217176621361149689051551090053134809127904898011585678296388705940925780658308434461659749429685228827918827892166144381063473620882434042348440e-67",
+      "route_AB": "7.249e-48",
+      "u_abs": "6.50e-22",
+      "u_abs_diagnostic_6sf": "6.49429e-22",
+      "u_rel": null
+     },
+     "-3": {
+      "im": "1.0064630522544908758274579328713766098138276798554768648492061523664237936006329931254055003286230036719768428124356290715699027746832955461280843438030818183823935324979123463702193262e-61",
+      "numerical_zero": true,
+      "re": "-4.6858750629217515533566972227597254144666374830612369059575781028265154731921057285327933270282516747909098693066718879973109284090566058049685245953667049542232170534288770896295362560e-59",
+      "route_AB": "6.903e-42",
+      "u_abs": "2.26e-20",
+      "u_abs_diagnostic_6sf": "2.25430e-20",
+      "u_rel": null
+     },
+     "-2": {
+      "im": "-4.7764784289900594420007427985116189630747443507105363473446502549629850751972162819061533134877470163675914682188839844366027016199485198769434610724625005700052816168181955611455337258e-60",
+      "numerical_zero": false,
+      "re": "6.8120256140538860409350641113430386449897309149983387744228043277197126403898190905998275377422089293784472925945078683510146595457954006015772525692612844567429129338763014848292996406e-10",
+      "route_AB": "1.557e-39",
+      "u_abs": "4.30e-19",
+      "u_abs_diagnostic_6sf": "4.29509e-19",
+      "u_rel": "6.3124e-10"
+     },
+     "-1": {
+      "im": "-3.9321246251212955749206895395733290759109191708082298541558134784422633715265167799768066022782985174403886905451995087566654686560850114802308420377022793674761301013564714368807410446e-10",
+      "numerical_zero": false,
+      "re": "-1.4101220478682417610360646538364358527914391732405011680614704553124394513988837632160184389078607691126605329685045554421245284394916187834580546126228712617500200749499612110664764494e-8",
+      "route_AB": "3.810e-34",
+      "u_abs": "6.10e-18",
+      "u_abs_diagnostic_6sf": "6.09598e-18",
+      "u_rel": "4.3259e-10"
+     },
+     "0": {
+      "im": "1.2219761051964894755508968921748566955908946240602454375971314258602455062471965119315850039769455584343307648860482327715860270373289918245955617171294496986518456857638603804577265094e-8",
+      "numerical_zero": false,
+      "re": "1.5145252221970075920456738075597565365629784904600753453444758998363549975261799167988397531791016847712977863587567068933485091407590414939456506158620518140669530321256792308022575894e-7",
+      "route_AB": "8.591e-32",
+      "u_abs": "7.47e-17",
+      "u_abs_diagnostic_6sf": "7.46966e-17",
+      "u_rel": "4.9322e-10"
+     },
+     "1": {
+      "im": "-1.6445170660111218314917797425786360814709519931256923599294660177760503069582401944861002735728275793523090390500787807134350017876999795335914699243085697573638156993597611387418367791e-7",
+      "numerical_zero": false,
+      "re": "-1.1293017225296933339010157023007326788162745509638635982899036674348808332276458375619434060055225758497032942749300368457081404362112128678552859343750547115781200089117309736702487075e-6",
+      "route_AB": "8.234e-27",
+      "u_abs": "8.59e-16",
+      "u_abs_diagnostic_6sf": "8.58689e-16",
+      "u_rel": "7.6065e-10"
+     }
+    },
+    "raw|mu2=1": {
+     "-8": {
+      "im": "0",
+      "numerical_zero": true,
+      "re": "0",
+      "route_AB": "0",
+      "u_abs": "0",
+      "u_abs_diagnostic_6sf": "0",
+      "u_rel": null
+     },
+     "-7": {
+      "im": "0",
+      "numerical_zero": true,
+      "re": "0",
+      "route_AB": "0",
+      "u_abs": "0",
+      "u_abs_diagnostic_6sf": "0",
+      "u_rel": null
+     },
+     "-6": {
+      "im": "0",
+      "numerical_zero": true,
+      "re": "0",
+      "route_AB": "0",
+      "u_abs": "0",
+      "u_abs_diagnostic_6sf": "0",
+      "u_rel": null
+     },
+     "-5": {
+      "im": "-6.0384538826032507949711262605629857527364933978559293830897219127302950215159225868800792637951734591307944340159511141810259034656661029819280409606251692901783844338513852636416926304e-72",
+      "numerical_zero": true,
+      "re": "2.8113741898860033142723303487754142630284972619842880490003779523390482527119013976295378033311068611144310816158783267887659755631974512886223796968405683023182497758978966995506480337e-69",
+      "route_AB": "3.214e-50",
+      "u_abs": "1.77e-24",
+      "u_abs_diagnostic_6sf": "1.76531e-24",
+      "u_rel": null
+     },
+     "-4": {
+      "im": "2.9349844096622628744066477273275384682001936030362930287169544276347356993178203961104875719810123964748642190350007006852054918646058276578137073481700416536715907764484996434610464293e-70",
+      "numerical_zero": true,
+      "re": "-6.4332889899171689301056923239957532332659694632647731792811870730435464661313557939158089114034084139027496805624656135960832470697596834299860304966695997565756038350951382620193292666e-67",
+      "route_AB": "7.286e-48",
+      "u_abs": "6.52e-22",
+      "u_abs_diagnostic_6sf": "6.51467e-22",
+      "u_rel": null
+     },
+     "-3": {
+      "im": "1.0064630489064905113820741678864535923159975540368608743649361041171154084134682097612507743895018866076303287298018146615496948469815508954427210709153405005706449115505241761510308329e-61",
+      "numerical_zero": true,
+      "re": "-4.6858749888411854801082744441067078226791626705673640702007042601346569336390282674017426463692009940605243107486087426992749582198203231749570413259158074155599880015125140732240723968e-59",
+      "route_AB": "6.903e-42",
+      "u_abs": "2.33e-20",
+      "u_abs_diagnostic_6sf": "2.32939e-20",
+      "u_rel": null
+     },
+     "-2": {
+      "im": "-4.8926676767787622411014616936823433597806917474657647741630219474520764406024870485220131410689528919923697199382278970005292885081016218373610235811951398087187597424365329881494974934e-60",
+      "numerical_zero": false,
+      "re": "6.8120256140538860409350641113430386449897309149988797265165498640625896857174964809513198754168986087825802803686562676668063888712617940843860578176326283389782359169213798361664002602e-10",
+      "route_AB": "1.565e-39",
+      "u_abs": "4.56e-19",
+      "u_abs_diagnostic_6sf": "4.55966e-19",
+      "u_rel": "6.6940e-10"
+     },
+     "-1": {
+      "im": "-3.9321246251212955749206895395733290759109191708081740423298283924397932718716694193382852670516517523001315094705806313306609658191398042962607123206884976434665389469256860236146191045e-10",
+      "numerical_zero": false,
+      "re": "-1.4887622057510894910612945774641236662325732855106872194899731009094719981214771419338346677285556302436674417824747038959187752122814479731347968067553878301331002891229905269495120486e-8",
+      "route_AB": "3.810e-34",
+      "u_abs": "6.61e-18",
+      "u_abs_diagnostic_6sf": "6.60701e-18",
+      "u_rel": "4.4399e-10"
+     },
+     "0": {
+      "im": "1.2673697837957910608981972548015180364698883708745337106916835517707325608320790121912125066995387550021726564165909157134328589481896941191423832552929886457427911796350547670079919736e-8",
+      "numerical_zero": false,
+      "re": "1.6818533623895542026104676079499586450136500540432319119498794416000859838145506628248271304466549180750081188181098856760561677260978455231502959333308779500155922992503368321732955971e-7",
+      "route_AB": "8.635e-32",
+      "u_abs": "8.21e-17",
+      "u_abs_diagnostic_6sf": "8.20261e-17",
+      "u_rel": "4.8815e-10"
+     },
+     "1": {
+      "im": "-1.7882060102595794935980809074049872853707508836396093230342891042445449736417978854664605057830581554308542826410701213798123174891668309746958036202549809095102374574370133201228651411e-7",
+      "numerical_zero": false,
+      "re": "-1.3137143643125042152797070823206620307446188575181037709647575871201971685848382220072770296195984765005066989403466550699861622942512776772803080523108289764704086624476587350197095057e-6",
+      "route_AB": "8.234e-27",
+      "u_abs": "9.50e-16",
+      "u_abs_diagnostic_6sf": "9.49095e-16",
+      "u_rel": "7.2314e-10"
+     }
+    }
+   }
+  },
+  {
+   "display_name": "D5525",
+   "stable_id": "c1f9d4bea745b05d2e921e8cfc7e456a",
+   "cell": "gg-two_loop_born-0",
+   "process": "gg",
+   "integral_family": "M91e9140ee4",
+   "integral_chart": "FamBeam",
+   "nonzero_masters": 18,
+   "disposition": "release_shared_pole_allowlist",
+   "standing_labels": "all 6 standing_labels of this release apply",
+   "graph_standing_labels": [
+    "Disposition: release_shared_pole_allowlist at eps^-2 Re ONLY (3 certified links, 12 per-chart entries): D5128 (6680c46f5d0ba08d6cc6270332f292ca, M196db5ca9a) in benchmarks/frontF-wave4-12graphs-m196db-m7eb6/results.json at 44.47 digits, same sign; D5233 (37895d6f4a554583e2b367f5d4c9b494, one-loop-products (T25 x T14)) in benchmarks/gg-nl0-one-loop-products-stage3-batchA-A2/fixtures/producer-frozen/out/release/batchA-values.json.gz at 13.00 digits, same sign; D5233 (37895d6f4a554583e2b367f5d4c9b494, one-loop-products (T25 x T14)) in benchmarks/gg-nl0-one-loop-products-stage3-batchA-A2/review/addendum-20261211/factor-coverage/values/archived/D5233.json at 14.66 digits, same sign. 0 eps^-1, 0 eps^0, 0 eps^+1 and 0 Im matches; finite orders are never allow-listed.",
+    "Worst certified eps^0 u_rel is 8.8996e-11 (raw|mu2=1), passing the 1e-3 release cut across all four charts.",
+    "Chart FamBeam of M91e9140ee4, 18 masters (17 from the wave-5 bank, 1 newly banked in sector 227); minimum R valuation -1, maximum master order used at eps^+1 is +2.",
+    "Stable ID c1f9d4bea745b05d2e921e8cfc7e456a appears without numeric values only in dashboard/ (not_started) and in a compressed topology-routing fixture."
+   ],
+   "leading_significant_order": -2,
+   "relative_u_eps0": {
+    "exp|mu=mt": "1.6061e-11",
+    "raw|mu=mt": "2.3399e-11",
+    "exp|mu2=1": "8.3976e-11",
+    "raw|mu2=1": "8.8996e-11"
+   },
+   "max_relative_u_eps0": "8.8996e-11",
+   "max_relative_u_orders_m4_to_0": "3.1271e-10",
+   "repository_overlap_at_certification_scan": {
+    "token_matches_resolved": 64,
+    "allowlist_links": 3,
+    "allowlist_per_chart_entries": 12,
+    "orders_parts": [
+     "eps^-2 re"
+    ],
+    "max_matching_digits": 44.47,
+    "finite_eps0_eps_p1_matches": 0,
+    "im_matches": 0,
+    "intra_batch_matches": 0,
+    "files": [
+     "benchmarks/frontF-wave4-12graphs-m196db-m7eb6/results.json",
+     "benchmarks/gg-nl0-one-loop-products-stage3-batchA-A2/fixtures/producer-frozen/out/release/batchA-values.json.gz",
+     "benchmarks/gg-nl0-one-loop-products-stage3-batchA-A2/review/addendum-20261211/factor-coverage/values/archived/D5233.json"
+    ]
+   },
+   "release_time_allow_list_additions": [],
+   "certification_checks": {
+    "min_R_valuation": -1,
+    "max_master_order_used_eps_p1": 2,
+    "fresh_prime_probe_900_901": {
+     "checked": 9000,
+     "mismatches": 0,
+     "pass": true
+    },
+    "series_witness": {
+     "coefficients": 234,
+     "mismatches": 0
+    },
+    "decimal_220d_vs_hkc_min_digits": "184.50",
+    "chart_transport_genuine_max_rel": {
+     "raw|mu=mt": "8.456e-185",
+     "exp|mu2=1": "5.292e-185",
+     "raw|mu2=1": "5.453e-185"
+    },
+    "eps0_u_rel_by_chart_certified": {
+     "exp|mu=mt": "1.6061e-11",
+     "raw|mu=mt": "2.3399e-11",
+     "exp|mu2=1": "8.3976e-11",
+     "raw|mu2=1": "8.8996e-11"
+    },
+    "outward_shortfalls": 0,
+    "outward_tightness_diffs": 0,
+    "zero_floor_violations": 0,
+    "certifier_negative_controls_fired": "5/5",
+    "contraction_reproduced_bit_exact": true,
+    "allowlist_orders": [
+     -2
+    ],
+    "allowlist_parts": [
+     "re"
+    ],
+    "allowlist_links": 3,
+    "allowlist_per_chart_entries": 12
+   },
+   "values": {
+    "exp|mu=mt": {
+     "-8": {
+      "im": "0",
+      "numerical_zero": true,
+      "re": "0",
+      "route_AB": "0",
+      "u_abs": "0",
+      "u_abs_diagnostic_6sf": "0",
+      "u_rel": null
+     },
+     "-7": {
+      "im": "0",
+      "numerical_zero": true,
+      "re": "0",
+      "route_AB": "0",
+      "u_abs": "0",
+      "u_abs_diagnostic_6sf": "0",
+      "u_rel": null
+     },
+     "-6": {
+      "im": "0",
+      "numerical_zero": true,
+      "re": "0",
+      "route_AB": "0",
+      "u_abs": "0",
+      "u_abs_diagnostic_6sf": "0",
+      "u_rel": null
+     },
+     "-5": {
+      "im": "-1.6625508519983823356135335073049330626676071759240310585619713199803552520942333457789802544173186734421969896644105903088770513441257968783209617635178142780107447488160236756312355011e-71",
+      "numerical_zero": true,
+      "re": "5.3205311149984220564283621997202201372430876677954051388385917983265505344904115590215815689430621404543465187543772606216293902199369859491516045334523342091933091434274691538653591587e-69",
+      "route_AB": "6.132e-50",
+      "u_abs": "4.87e-24",
+      "u_abs_diagnostic_6sf": "4.86039e-24",
+      "u_rel": null
+     },
+     "-4": {
+      "im": "-6.0225856530127981819848408387593436862788576527277898405871077008255276684542917337916035515584824399071086524868473794255867366067838460560348162433710576317850591864941424049485688848e-70",
+      "numerical_zero": true,
+      "re": "1.1676744299465244605185074025445301512072390928334401481793346159894850763560368272830143981075918047192217897833803029651977806748271654254692972450192004447664692323252055320947617279e-66",
+      "route_AB": "1.327e-47",
+      "u_abs": "1.14e-21",
+      "u_abs_diagnostic_6sf": "1.13684e-21",
+      "u_rel": null
+     },
+     "-3": {
+      "im": "2.7710670026221539253578930323799551956588873968586711985360476028375176188872412761326379325925554896026060295515343307106678243472497665123530021534387458666747179137788561191590916065e-61",
+      "numerical_zero": true,
+      "re": "-8.8680280898743217185422466141762441314154635608748551653281192242377327993979452255068432745703345039433433170205174450368556534540150436119863174781688307574151735742969146767830941696e-59",
+      "route_AB": "1.317e-41",
+      "u_abs": "7.00e-21",
+      "u_abs_diagnostic_6sf": "6.99528e-21",
+      "u_rel": null
+     },
+     "-2": {
+      "im": "1.0040070469925025674657755898841562503174205820597266251094110739232564936930989453589393706311129375680163856339061857309874092048369727398514203503623829322283790263585789106685507046e-59",
+      "numerical_zero": false,
+      "re": "1.4422241381977325336564068815710228292297975262971383620491853194178319137710785440366305532623106231801291645675950671450593628726525399918720853994509975920810314901887178998432690405e-9",
+      "route_AB": "2.850e-39",
+      "u_abs": "2.06e-20",
+      "u_abs_diagnostic_6sf": "2.05990e-20",
+      "u_rel": "1.4283e-11"
+     },
+     "-1": {
+      "im": "-1.1301614321427471221823302183477465618038054250093673491732996178324495153575890119042277564667392602950623831328136059632717262208981048625445800014457915187486673099943537986993219596e-9",
+      "numerical_zero": false,
+      "re": "1.0855765215786261379185660121037016365027849618469650981788235975052639751446691173694814547549561364269382549446900699115166591603090621199989032530862520848234742401553884872367233451e-9",
+      "route_AB": "7.268e-34",
+      "u_abs": "5.39e-20",
+      "u_abs_diagnostic_6sf": "5.38291e-20",
+      "u_rel": "4.7692e-11"
+     },
+     "0": {
+      "im": "8.0120589847316402957263842485854646653542106530832723913262294188660283690604628024952800483175072557867567182697293173645637920132427627294149576789421100342996325444772647365072739879e-9",
+      "numerical_zero": false,
+      "re": "8.7169641558467087495116464793839892831937327831491952398459631981060697939937658455459621397404202998114551103244913857694056942419876899415983358639336501111937799525049070830624455483e-9",
+      "route_AB": "1.573e-31",
+      "u_abs": "1.40e-19",
+      "u_abs_diagnostic_6sf": "1.39812e-19",
+      "u_rel": "1.6061e-11"
+     },
+     "1": {
+      "im": "2.9850620681896914284278434495432438370852676742939770838644800706246006604987921647983600041870865085512005613359037132231782935229700234244763666138598646335108275800711399753546669101e-9",
+      "numerical_zero": false,
+      "re": "-2.4712540225583941496523374483876791493175628839348167466295510107600479223647225369943057796341377764560583477357321415458588087921930171389178756689965290150528744775003748496248977344e-8",
+      "route_AB": "1.571e-26",
+      "u_abs": "4.28e-19",
+      "u_abs_diagnostic_6sf": "4.27751e-19",
+      "u_rel": "1.7319e-11"
+     }
+    },
+    "raw|mu=mt": {
+     "-8": {
+      "im": "0",
+      "numerical_zero": true,
+      "re": "0",
+      "route_AB": "0",
+      "u_abs": "0",
+      "u_abs_diagnostic_6sf": "0",
+      "u_rel": null
+     },
+     "-7": {
+      "im": "0",
+      "numerical_zero": true,
+      "re": "0",
+      "route_AB": "0",
+      "u_abs": "0",
+      "u_abs_diagnostic_6sf": "0",
+      "u_rel": null
+     },
+     "-6": {
+      "im": "0",
+      "numerical_zero": true,
+      "re": "0",
+      "route_AB": "0",
+      "u_abs": "0",
+      "u_abs_diagnostic_6sf": "0",
+      "u_rel": null
+     },
+     "-5": {
+      "im": "-1.6625508519983823356135335073049330626676071759240310585619713199803552520942333457789802544173186734421969896644105903088770513441257968783209617635178142780107447488160236756312355011e-71",
+      "numerical_zero": true,
+      "re": "5.3205311149984220564283621997202201372430876677954051388385917983265505344904115590215815689430621404543465187543772606216293902199369859491516045334523342091933091434274691538653591587e-69",
+      "route_AB": "6.132e-50",
+      "u_abs": "4.87e-24",
+      "u_abs_diagnostic_6sf": "4.86039e-24",
+      "u_rel": null
+     },
+     "-4": {
+      "im": "-5.8306555739190269395282544136956972293353357975984686836480221853458649240825137439509794401719847131920211989781246188952656905487770539823820668624807551282177818994992344754604473693e-70",
+      "numerical_zero": true,
+      "re": "1.1615322421361782441538993518755919547147743213773718508990093609180552858647590787916104626778782914461429212900149632185649352786699797543462531051933719182378621776487032721003793177e-66",
+      "route_AB": "1.320e-47",
+      "u_abs": "1.15e-21",
+      "u_abs_diagnostic_6sf": "1.14245e-21",
+      "u_rel": null
+     },
+     "-3": {
+      "im": "2.7710670094640304413996076234009085941148411943020421009395573442969254479884586561754748392126256245863591028336611241173227172980934156697956456170116354243616900075047879497990911086e-61",
+      "numerical_zero": true,
+      "re": "-8.8680282243197795104726324760334741336657538774038708885570266862457369797676343757969662819170102376524724172681475646944490501867636831294810701671468369977860941424145385153739358208e-59",
+      "route_AB": "1.317e-41",
+      "u_abs": "8.32e-21",
+      "u_abs_diagnostic_6sf": "8.31092e-21",
+      "u_rel": null
+     },
+     "-2": {
+      "im": "9.7201698130469214260556267100622545262204405912412526239496710533604809454412280421494459935247823070348286679281342619768182677103096410811989611024860267439274019784334226585381074202e-60",
+      "numerical_zero": false,
+      "re": "1.4422241381977325336564068815710228292297975262972407373445672873484653695687134907805950036520709821707676294231046596304913650714004057608688911423205679014050592662499162740253381030e-9",
+      "route_AB": "2.834e-39",
+      "u_abs": "2.95e-20",
+      "u_abs_diagnostic_6sf": "2.94333e-20",
+      "u_rel": "2.0455e-11"
+     },
+     "-1": {
+      "im": "-1.1301614321427471221823302183477465618038054250093787550935332435241442916932119330960132935432859025033289078413475806221812333330723381830242595797090988475934110076159619567555505443e-9",
+      "numerical_zero": false,
+      "re": "-5.7937220815506266338953134591248321578433644440116785804584931656400224245905610578977103245604023293210705861146577117830414752457500781274859671100863974513884008431303519999480184719e-10",
+      "route_AB": "7.268e-34",
+      "u_abs": "8.26e-20",
+      "u_abs_diagnostic_6sf": "8.25624e-20",
+      "u_rel": "7.3087e-11"
+     },
+     "0": {
+      "im": "9.3167527497323290792891166080016324707176311285075050862644331441423121560825662145578289505129287350024587540729265885553999902101421970511237053887554234574392411933081336232102541129e-9",
+      "numerical_zero": false,
+      "re": "8.4247750964979026225831220405324560116447923336249566354537293596877979728911895435434911450579148127132623439281094732710432618671308347622607874856840884407000792449063479495186072917e-9",
+      "route_AB": "1.564e-31",
+      "u_abs": "2.18e-19",
+      "u_abs_diagnostic_6sf": "2.17558e-19",
+      "u_rel": "2.3399e-11"
+     },
+     "1": {
+      "im": "-7.0173995190724135523303905890085865510447283122397570373239896481700642134588924006005832889590029157048424877726823299170011948591194118926647453321420991724057689009744121976195193604e-9",
+      "numerical_zero": false,
+      "re": "-3.4422112592021751477513928331370526071412202950077165176942090275218753765599162112213301256212133709037720858841773006559621822385263368955973611904231394714955118944833955310881782885e-8",
+      "route_AB": "1.571e-26",
+      "u_abs": "6.31e-19",
+      "u_abs_diagnostic_6sf": "6.30843e-19",
+      "u_rel": "1.8331e-11"
+     }
+    },
+    "exp|mu2=1": {
+     "-8": {
+      "im": "0",
+      "numerical_zero": true,
+      "re": "0",
+      "route_AB": "0",
+      "u_abs": "0",
+      "u_abs_diagnostic_6sf": "0",
+      "u_rel": null
+     },
+     "-7": {
+      "im": "0",
+      "numerical_zero": true,
+      "re": "0",
+      "route_AB": "0",
+      "u_abs": "0",
+      "u_abs_diagnostic_6sf": "0",
+      "u_rel": null
+     },
+     "-6": {
+      "im": "0",
+      "numerical_zero": true,
+      "re": "0",
+      "route_AB": "0",
+      "u_abs": "0",
+      "u_abs_diagnostic_6sf": "0",
+      "u_rel": null
+     },
+     "-5": {
+      "im": "-1.6625508519983823356135335073049330626676071759240310585619713199803552520942333457789802544173186734421969896644105903088770513441257968783209617635178142780107447488160236756312355011e-71",
+      "numerical_zero": true,
+      "re": "5.3205311149984220564283621997202201372430876677954051388385917983265505344904115590215815689430621404543465187543772606216293902199369859491516045334523342091933091434274691538653591587e-69",
+      "route_AB": "6.132e-50",
+      "u_abs": "4.87e-24",
+      "u_abs_diagnostic_6sf": "4.86039e-24",
+      "u_rel": null
+     },
+     "-4": {
+      "im": "-2.5943897048801154407798277397004195107341087936304818312672926666195769323170191155463864660199458489691317635176345852065859311485330722828666392241719960914358054833102869016283385296e-70",
+      "numerical_zero": true,
+      "re": "1.0579645633976172241602290216046135688856655708721432273023341003822530472255915029313980697000123758712455570605973645213998815666391117591142309314801931775000206834798020705762373444e-66",
+      "route_AB": "1.200e-47",
+      "u_abs": "1.24e-21",
+      "u_abs_diagnostic_6sf": "1.23706e-21",
+      "u_rel": null
+     },
+     "-3": {
+      "im": "2.7710670914635868703406890692276386192491987588764010943935427825577805707276677983590502416497594438014139488144606946359801466198876795790001105389741791135462894958172711941238132465e-61",
+      "numerical_zero": true,
+      "re": "-8.8680303845188944897555343305467198299675464770550017787079241820684521237061438106426249761448843228462296141057978426883321390070808693071596778779959037435143987161749632622501298176e-59",
+      "route_AB": "1.317e-41",
+      "u_abs": "3.15e-20",
+      "u_abs_diagnostic_6sf": "3.14704e-20",
+      "u_rel": null
+     },
+     "-2": {
+      "im": "4.3261033864806125065034107593216757546666597863969166919457764011102260727694215264383887214864233779290435189889774402421814063293478917186956874344348434782812318053128075725731619781e-60",
+      "numerical_zero": false,
+      "re": "1.4422241381977325336564068815710228292297975262989669582648719098488444950390288578619879641945242437121580598690867656614439830413961431287948115524689824938750321678906119847949480489e-9",
+      "route_AB": "2.578e-39",
+      "u_abs": "4.14e-19",
+      "u_abs_diagnostic_6sf": "4.13631e-19",
+      "u_rel": "2.8706e-10"
+     },
+     "-1": {
+      "im": "-1.1301614321427471221823302183477465618038054250095154651213025635637924413818419655632881519690477514726294929001078800945559487339323829460017167768595376979733559028446346267268069751e-9",
+      "numerical_zero": false,
+      "re": "-2.8653224796442217694505857175198811572442699140451806216879884560206874250195459080764536596015729941931792963841027271410556488571566950175666124940124743175144797286557223453901940342e-8",
+      "route_AB": "7.268e-34",
+      "u_abs": "3.67e-18",
+      "u_abs_diagnostic_6sf": "3.66355e-18",
+      "u_rel": "1.2808e-10"
+     },
+     "0": {
+      "im": "3.1316097100321053677032408394885535701083635945383631245708867625764949368121743577172877298203300601901089220539818926484490325777191757906006080227640843937377637602186360386648663460e-8",
+      "numerical_zero": false,
+      "re": "2.9294075196310910492122465329239779139518308187183900598250384336270121533591800472650963365315393685770819067742625122241380700779147780250748600470092434207495862991658921074545242424e-7",
+      "route_AB": "1.423e-31",
+      "u_abs": "2.46e-17",
+      "u_abs_diagnostic_6sf": "2.45653e-17",
+      "u_rel": "8.3976e-11"
+     },
+     "1": {
+      "im": "-4.0249013039358813621147924560410155977595486377955721933412471407393296621463107075920846678261751456634445955100921868405905652348701778703985739815472377008325863921158355348794028365e-7",
+      "numerical_zero": false,
+      "re": "-2.0811021002038864793258557807322613469192304649537671359052364811610328434780771906307864258310820872883169418307660337631876285634902411862679574924566710018223423986670002255800741201e-6",
+      "route_AB": "1.571e-26",
+      "u_abs": "1.34e-16",
+      "u_abs_diagnostic_6sf": "1.33383e-16",
+      "u_rel": "6.4389e-11"
+     }
+    },
+    "raw|mu2=1": {
+     "-8": {
+      "im": "0",
+      "numerical_zero": true,
+      "re": "0",
+      "route_AB": "0",
+      "u_abs": "0",
+      "u_abs_diagnostic_6sf": "0",
+      "u_rel": null
+     },
+     "-7": {
+      "im": "0",
+      "numerical_zero": true,
+      "re": "0",
+      "route_AB": "0",
+      "u_abs": "0",
+      "u_abs_diagnostic_6sf": "0",
+      "u_rel": null
+     },
+     "-6": {
+      "im": "0",
+      "numerical_zero": true,
+      "re": "0",
+      "route_AB": "0",
+      "u_abs": "0",
+      "u_abs_diagnostic_6sf": "0",
+      "u_rel": null
+     },
+     "-5": {
+      "im": "-1.6625508519983823356135335073049330626676071759240310585619713199803552520942333457789802544173186734421969896644105903088770513441257968783209617635178142780107447488160236756312355011e-71",
+      "numerical_zero": true,
+      "re": "5.3205311149984220564283621997202201372430876677954051388385917983265505344904115590215815689430621404543465187543772606216293902199369859491516045334523342091933091434274691538653591587e-69",
+      "route_AB": "6.132e-50",
+      "u_abs": "4.87e-24",
+      "u_abs_diagnostic_6sf": "4.86039e-24",
+      "u_rel": null
+     },
+     "-4": {
+      "im": "-2.4024596257863441983232413146367730537905869385011606743282071511399141879452411257057623546334481222540443100089118246762648850905262802092138898432816935878685281963153789721402170141e-70",
+      "numerical_zero": true,
+      "re": "1.0518223755872710077956209709356753723932007994160749300220088453108232567343137544399941342702988625981666885672320247747670361704819260879911867916543646509714136288032998105818549342e-66",
+      "route_AB": "1.193e-47",
+      "u_abs": "1.25e-21",
+      "u_abs_diagnostic_6sf": "1.24268e-21",
+      "u_rel": null
+     },
+     "-3": {
+      "im": "2.7710670943478465791541090034371855837708191852498419144391578582938664421607586814744837985008191304916505648903128801008237475319011260989891692366766695793339666114063080910249157791e-61",
+      "numerical_zero": true,
+      "re": "-8.8680305062991015684287344452952240955992843001811278938647387589516314628684371117337769277753646287213363921633163896046170700930088108841815246138984108434057029735697516686282326016e-59",
+      "route_AB": "1.317e-41",
+      "u_abs": "3.30e-20",
+      "u_abs_diagnostic_6sf": "3.29017e-20",
+      "u_rel": null
+     },
+     "-2": {
+      "im": "4.0062027195748147419536194874232521466076301111432086226385965484890303697287246467561901442975678665280464822658963966200943330510310179755383012572265188954083677007864427501036632757e-60",
+      "numerical_zero": false,
+      "re": "1.4422241381977325336564068815710228292297975262990693335866708678240585709132770543227130367600403336488981331052076773228470494914803715076126318524101941954880508227524204472926747061e-9",
+      "route_AB": "2.563e-39",
+      "u_abs": "4.51e-19",
+      "u_abs_diagnostic_6sf": "4.50787e-19",
+      "u_rel": "3.1271e-10"
+     },
+     "-1": {
+      "im": "-1.1301614321427471221823302183477465618038054250095202746589117654818004212802512752726873840231231246110338448274197996114796492986704559819249018413177949251917455124565929298974533786e-9",
+      "numerical_zero": false,
+      "re": "-3.0318173526175906495813954533214996424729820546702050161880767764866721030952262071504125152101355306193292308055379051757518293845782050458831941382798558253633051680799955629990397257e-8",
+      "route_AB": "7.268e-34",
+      "u_abs": "4.17e-18",
+      "u_abs_diagnostic_6sf": "4.16234e-18",
+      "u_rel": "1.3754e-10"
+     },
+     "0": {
+      "im": "3.2620790865321742460595140754301703506447056420808031122802508045400247395322716900989988208278130374994351054105983688940438739971223453005326119375082757325302738203383642364716984289e-8",
+      "numerical_zero": false,
+      "re": "3.2697996685607226511793055202089204548747699181114348661783883074024070221343343744208671658269013945890233500066104147870913654737153410660081088866982749009264640026847435234388305981e-7",
+      "route_AB": "1.414e-31",
+      "u_abs": "2.91e-17",
+      "u_abs_diagnostic_6sf": "2.90784e-17",
+      "u_rel": "8.8996e-11"
+     },
+     "1": {
+      "im": "-4.3939550369241145747682059406470104059522942470648353681332330563890044622174074022050599109022378300819406242855785987100488775644301830842559608982401694797217044004144162426993092874e-7",
+      "numerical_zero": false,
+      "re": "-2.4387451420496634591028260224806368283833464883669873034292990172693404140956190718814056313995945764087244439988717180411793785094556493769197133705140669798418972283786497832065623197e-6",
+      "route_AB": "1.571e-26",
+      "u_abs": "1.65e-16",
+      "u_abs_diagnostic_6sf": "1.64291e-16",
+      "u_rel": "6.7658e-11"
+     }
+    }
+   }
+  },
+  {
+   "display_name": "D5642",
+   "stable_id": "6a9dc984dbfb7975c4e8ecbd244ffbda",
+   "cell": "gg-two_loop_born-0",
+   "process": "gg",
+   "integral_family": "M91e9140ee4",
+   "integral_chart": "FamHeavy",
+   "nonzero_masters": 18,
+   "disposition": "release_shared_pole_allowlist",
+   "standing_labels": "all 6 standing_labels of this release apply",
+   "graph_standing_labels": [
+    "Disposition: release_shared_pole_allowlist at eps^-2 Re ONLY (2 certified links, 8 per-chart entries): D5572 (d19179285b07c7c305dad0ab193ce3dc, M196db5ca9a) in benchmarks/frontF-wave4-12graphs-m196db-m7eb6/results.json at 44.48 digits, same sign; D5618 (8733f358afe8a1d3c95a13397b510394, one-loop-products (T15 x T24)) in benchmarks/gg-nl0-one-loop-products-stage3-batchA-A2/fixtures/producer-frozen/out/release/batchA-values.json.gz at 12.99 digits, same sign. 0 eps^-1, 0 eps^0, 0 eps^+1 and 0 Im matches; finite orders are never allow-listed.",
+    "Worst certified eps^0 u_rel is 3.2704e-8 (raw|mu=mt), passing the 1e-3 release cut across all four charts.",
+    "Chart FamHeavy of M91e9140ee4, 18 masters (17 from the wave-5 bank, 1 newly banked in sector 227); minimum R valuation -1, maximum master order used at eps^+1 is +2.",
+    "Stable ID 6a9dc984dbfb7975c4e8ecbd244ffbda appears without numeric values only in dashboard/ (not_started) and in a compressed topology-routing fixture."
+   ],
+   "leading_significant_order": -2,
+   "relative_u_eps0": {
+    "exp|mu=mt": "3.2543e-08",
+    "raw|mu=mt": "3.2704e-08",
+    "exp|mu2=1": "3.5085e-09",
+    "raw|mu2=1": "3.3570e-09"
+   },
+   "max_relative_u_eps0": "3.2704e-08",
+   "max_relative_u_orders_m4_to_0": "3.2704e-08",
+   "repository_overlap_at_certification_scan": {
+    "token_matches_resolved": 48,
+    "allowlist_links": 2,
+    "allowlist_per_chart_entries": 8,
+    "orders_parts": [
+     "eps^-2 re"
+    ],
+    "max_matching_digits": 44.48,
+    "finite_eps0_eps_p1_matches": 0,
+    "im_matches": 0,
+    "intra_batch_matches": 0,
+    "files": [
+     "benchmarks/frontF-wave4-12graphs-m196db-m7eb6/results.json",
+     "benchmarks/gg-nl0-one-loop-products-stage3-batchA-A2/fixtures/producer-frozen/out/release/batchA-values.json.gz"
+    ]
+   },
+   "release_time_allow_list_additions": [],
+   "certification_checks": {
+    "min_R_valuation": -1,
+    "max_master_order_used_eps_p1": 2,
+    "fresh_prime_probe_900_901": {
+     "checked": 9000,
+     "mismatches": 0,
+     "pass": true
+    },
+    "series_witness": {
+     "coefficients": 234,
+     "mismatches": 0
+    },
+    "decimal_220d_vs_hkc_min_digits": "184.66",
+    "chart_transport_genuine_max_rel": {
+     "raw|mu=mt": "2.420e-185",
+     "exp|mu2=1": "2.536e-185",
+     "raw|mu2=1": "2.098e-185"
+    },
+    "eps0_u_rel_by_chart_certified": {
+     "exp|mu=mt": "3.2543e-8",
+     "raw|mu=mt": "3.2704e-8",
+     "exp|mu2=1": "3.5085e-9",
+     "raw|mu2=1": "3.3570e-9"
+    },
+    "outward_shortfalls": 0,
+    "outward_tightness_diffs": 0,
+    "zero_floor_violations": 0,
+    "certifier_negative_controls_fired": "5/5",
+    "contraction_reproduced_bit_exact": true,
+    "allowlist_orders": [
+     -2
+    ],
+    "allowlist_parts": [
+     "re"
+    ],
+    "allowlist_links": 2,
+    "allowlist_per_chart_entries": 8
+   },
+   "values": {
+    "exp|mu=mt": {
+     "-8": {
+      "im": "0",
+      "numerical_zero": true,
+      "re": "0",
+      "route_AB": "0",
+      "u_abs": "0",
+      "u_abs_diagnostic_6sf": "0",
+      "u_rel": null
+     },
+     "-7": {
+      "im": "0",
+      "numerical_zero": true,
+      "re": "0",
+      "route_AB": "0",
+      "u_abs": "0",
+      "u_abs_diagnostic_6sf": "0",
+      "u_rel": null
+     },
+     "-6": {
+      "im": "0",
+      "numerical_zero": true,
+      "re": "0",
+      "route_AB": "0",
+      "u_abs": "0",
+      "u_abs_diagnostic_6sf": "0",
+      "u_rel": null
+     },
+     "-5": {
+      "im": "-9.1287252850186213771662178786450304855824176237666032917831884801056160648829706547707056424137583734229525608934286578244732229233255940656830496434899899826305684460553770457977983083e-72",
+      "numerical_zero": true,
+      "re": "3.8882705254075855105120868471322497763807693734089820919338320567875611731960900518191060733691484534762795212636356611183727212870448310642669212727106333225347904202847038945712707502e-69",
+      "route_AB": "4.450e-50",
+      "u_abs": "2.82e-24",
+      "u_abs_diagnostic_6sf": "2.81444e-24",
+      "u_rel": null
+     },
+     "-4": {
+      "im": "7.8861676411255450435431446541193107974339683029830130724616929126034944336455709293178045971272541550778579721814198011229411660493986856889263047818539327649537458365140680762685600555e-70",
+      "numerical_zero": true,
+      "re": "-2.1731652970804645897195557613226865041448713110511712240429391481575308257977453858989026844133770262026457835993800053324971121047888006688181331741971745744815455240185332577364390447e-66",
+      "route_AB": "2.466e-47",
+      "u_abs": "1.92e-21",
+      "u_abs_diagnostic_6sf": "1.91720e-21",
+      "u_rel": null
+     },
+     "-3": {
+      "im": "1.5215361619430547355290734057255279905842342530225450185471642409004670098369496877489126843570461319571854806563732985000495100159753606728221808094233172747267045939462591064420762083e-61",
+      "numerical_zero": true,
+      "re": "-6.4808038059425918833883512000185873953103939673223033616653182687842396646917258382340471461847501997910540728578088981429442140161297168016952818287794833821765697337516115332733861888e-59",
+      "route_AB": "9.558e-42",
+      "u_abs": "4.20e-20",
+      "u_abs_diagnostic_6sf": "4.19393e-20",
+      "u_rel": null
+     },
+     "-2": {
+      "im": "-1.3165724369488586269980778263545282158376715923031346153079758490874540641976701757155540731594975403879401829181950122018218355334017718723916001660289082947907433035716299106213525732e-59",
+      "numerical_zero": false,
+      "re": "9.8655409181814767363998252406085511930650284417300334819667881744675383858148487143335145460979958320464037977600989464970100346264239238243457206561642756138325003264925261927485475763e-10",
+      "route_AB": "5.296e-39",
+      "u_abs": "7.43e-19",
+      "u_abs_diagnostic_6sf": "7.42027e-19",
+      "u_rel": "7.5313e-10"
+     },
+     "-1": {
+      "im": "-7.4108141411443334755953729916771536828028062515926229630228297262188942496767330363348333417056995123061126479632104459997585164038148215948772426877899686926160823848477635309133806592e-10",
+      "numerical_zero": false,
+      "re": "2.0356995889411816230784792784005344256069728263536968553919028197118306852498158296039253293783544892845618371434760081221814202231879268597701841351435266247727670033958563386821017813e-10",
+      "route_AB": "5.276e-34",
+      "u_abs": "1.33e-17",
+      "u_abs_diagnostic_6sf": "1.32952e-17",
+      "u_rel": "1.7947e-08"
+     },
+     "0": {
+      "im": "6.4089415053166645123767292635227840431685877787462734984536824104467848904394327862196152622631827551417984026247076752237547941132687807850613565366342336880199250115721898204234991370e-9",
+      "numerical_zero": false,
+      "re": "7.3748565173488505128450465773654898684119630866299277917444007532470505320386990842838500128853609672947286271658200716243426379024988363534047739693729698296639200466973598027640542950e-9",
+      "route_AB": "2.923e-31",
+      "u_abs": "2.40e-16",
+      "u_abs_diagnostic_6sf": "2.39093e-16",
+      "u_rel": "3.2543e-08"
+     },
+     "1": {
+      "im": "4.1922119129429171559546587628912053864986179488269945724663604356442123215828568234228373734628609568732013510681985443729913963875790346984741295591890030456780676767257421484446738817e-9",
+      "numerical_zero": false,
+      "re": "-1.5031679606005673922111872932603570715534960157332049987973164283095200346081322170989756847418292372550436792442721093152947941745731933453385333533918000313131480131049888170481352023e-8",
+      "route_AB": "1.141e-26",
+      "u_abs": "4.31e-15",
+      "u_abs_diagnostic_6sf": "4.30309e-15",
+      "u_rel": "2.8673e-07"
+     }
+    },
+    "raw|mu=mt": {
+     "-8": {
+      "im": "0",
+      "numerical_zero": true,
+      "re": "0",
+      "route_AB": "0",
+      "u_abs": "0",
+      "u_abs_diagnostic_6sf": "0",
+      "u_rel": null
+     },
+     "-7": {
+      "im": "0",
+      "numerical_zero": true,
+      "re": "0",
+      "route_AB": "0",
+      "u_abs": "0",
+      "u_abs_diagnostic_6sf": "0",
+      "u_rel": null
+     },
+     "-6": {
+      "im": "0",
+      "numerical_zero": true,
+      "re": "0",
+      "route_AB": "0",
+      "u_abs": "0",
+      "u_abs_diagnostic_6sf": "0",
+      "u_rel": null
+     },
+     "-5": {
+      "im": "-9.1287252850186213771662178786450304855824176237666032917831884801056160648829706547707056424137583734229525608934286578244732229233255940656830496434899899826305684460553770457977983083e-72",
+      "numerical_zero": true,
+      "re": "3.8882705254075855105120868471322497763807693734089820919338320567875611731960900518191060733691484534762795212636356611183727212870448310642669212727106333225347904202847038945712707502e-69",
+      "route_AB": "4.450e-50",
+      "u_abs": "2.82e-24",
+      "u_abs_diagnostic_6sf": "2.81444e-24",
+      "u_rel": null
+     },
+     "-4": {
+      "im": "7.9915525058274542157527332146594964111887484876749300872745382518438993654644635289974405290124957233974246375232501980186995688081777583905328448236632354397224899496527086373186044281e-70",
+      "numerical_zero": true,
+      "re": "-2.1776540383937449337008951603299872751529284295091037639785018953345564140089892266439799898065178621938982294449330878987794237491479149703906800679311050036433583801242105154231733321e-66",
+      "route_AB": "2.471e-47",
+      "u_abs": "1.93e-21",
+      "u_abs_diagnostic_6sf": "1.92045e-21",
+      "u_rel": null
+     },
+     "-3": {
+      "im": "1.5215361527781859437851338974873627342113423676785409166448916749695755584639130283201793279314326226963695319052442890078108282217752835095333423566494274191140360819164894991988544137e-61",
+      "numerical_zero": true,
+      "re": "-6.4808035548064843241692305571738647414075715477334489987413761898704582895676607123960383976902878676113564832026415279781158415718674912875001236999428933970790647353736358568164065280e-59",
+      "route_AB": "9.558e-42",
+      "u_abs": "4.42e-20",
+      "u_abs_diagnostic_6sf": "4.41544e-20",
+      "u_rel": null
+     },
+     "-2": {
+      "im": "-1.3341375270438283427248577737596834964230689112379041054912384537871681098014271852599711415565116373708126560496750206194642512976656568344821989880131541402307759511295103168837164339e-59",
+      "numerical_zero": false,
+      "re": "9.8655409181814767363998252406085511930650284417307816462478858976848285970091230290395783318286104236746152496023975233307076241488230531564893061365776898599411933928107008303660575270e-10",
+      "route_AB": "5.307e-39",
+      "u_abs": "7.92e-19",
+      "u_abs_diagnostic_6sf": "7.91722e-19",
+      "u_rel": "8.0279e-10"
+     },
+     "-1": {
+      "im": "-7.4108141411443334755953729916771536828028062515924699598913959926712239868185572155336852053350248455170702153365754926906488397567495648910268027110096674585348424127280977017438907659e-10",
+      "numerical_zero": false,
+      "re": "-9.3533899324616185615221620396225379814596779797999871535065643248440715582926781447269356740976604698486717480940616556573695071431775172050879831938216989371342442516944406912283369412e-10",
+      "route_AB": "5.276e-34",
+      "u_abs": "1.42e-17",
+      "u_abs_diagnostic_6sf": "1.41802e-17",
+      "u_rel": "1.5182e-08"
+     },
+     "0": {
+      "im": "7.2644691077051262401851800678674851115235371024729396834559870506175428099185099004412177104747171664064600184909817997852374669004952908276750965931551368554876589838310226056914030056e-9",
+      "numerical_zero": false,
+      "re": "7.7972450670667180541870992891668181825847178564492474354950214927646518659906717418434136123270461774057160929755918998716189779602720548465282976346244070321004399916843026140198422643e-9",
+      "route_AB": "2.929e-31",
+      "u_abs": "2.55e-16",
+      "u_abs_diagnostic_6sf": "2.54946e-16",
+      "u_rel": "3.2704e-08"
+     },
+     "1": {
+      "im": "-3.7002948855241318239594005418724651133843269656915880643326585428698471030007218086657500990120282586947970721976308080607969352574733354564196898051310220640528054783106478041615803767e-9",
+      "numerical_zero": false,
+      "re": "-2.3662767869980998883885955621226956565094112897841131244335878856420468028509112851090697477382817674466393198502728110957857236273052954964550860059408737814368745091364066261308917383e-8",
+      "route_AB": "1.141e-26",
+      "u_abs": "4.59e-15",
+      "u_abs_diagnostic_6sf": "4.58816e-15",
+      "u_rel": "1.9398e-07"
+     }
+    },
+    "exp|mu2=1": {
+     "-8": {
+      "im": "0",
+      "numerical_zero": true,
+      "re": "0",
+      "route_AB": "0",
+      "u_abs": "0",
+      "u_abs_diagnostic_6sf": "0",
+      "u_rel": null
+     },
+     "-7": {
+      "im": "0",
+      "numerical_zero": true,
+      "re": "0",
+      "route_AB": "0",
+      "u_abs": "0",
+      "u_abs_diagnostic_6sf": "0",
+      "u_rel": null
+     },
+     "-6": {
+      "im": "0",
+      "numerical_zero": true,
+      "re": "0",
+      "route_AB": "0",
+      "u_abs": "0",
+      "u_abs_diagnostic_6sf": "0",
+      "u_rel": null
+     },
+     "-5": {
+      "im": "-9.1287252850186213771662178786450304855824176237666032917831884801056160648829706547707056424137583734229525608934286578244732229233255940656830496434899899826305684460553770457977983083e-72",
+      "numerical_zero": true,
+      "re": "3.8882705254075855105120868471322497763807693734089820919338320567875611731960900518191060733691484534762795212636356611183727212870448310642669212727106333225347904202847038945712707502e-69",
+      "route_AB": "4.450e-50",
+      "u_abs": "2.82e-24",
+      "u_abs_diagnostic_6sf": "2.81444e-24",
+      "u_rel": null
+     },
+     "-4": {
+      "im": "9.7685196303053417131266443000185583712806943018951367988433965485383832335196170035281497623773874745584173096378589002916003559430377201038894796958755485957184622696023633593226126929e-70",
+      "numerical_zero": true,
+      "re": "-2.2533418116479660230933571204795264438447397307998918045973594595811682887265220025836348175735993831649704415153169321099863891805328019361339818103041669987582450399727295306922958869e-66",
+      "route_AB": "2.558e-47",
+      "u_abs": "1.98e-21",
+      "u_abs_diagnostic_6sf": "1.97523e-21",
+      "u_rel": null
+     },
+     "-3": {
+      "im": "1.5215359799223745959723432699144111167917826693472399965430934054147457504181251369250471766957880615912446479625356436363177769721999962142398009157956903332940500943667386450210033862e-61",
+      "numerical_zero": true,
+      "re": "-6.4807992421923413923773283107639345180518646623172315438141367371123265596406873573607133585191368899873613166012103051734166057415893052433541877202431342213360787153328849181623713792e-59",
+      "route_AB": "9.558e-42",
+      "u_abs": "8.21e-20",
+      "u_abs_diagnostic_6sf": "8.20704e-20",
+      "u_rel": null
+     },
+     "-2": {
+      "im": "-1.6303146480895323388078258457156984093138481065835648337052641861051705250502621576842052415134967522873997732483018317300936217159934871251456401563862211245358052529060316095779117613e-59",
+      "numerical_zero": false,
+      "re": "9.8655409181814767363998252406085511930650284417433969574634837133191387518301038549061631532012964539859108658892084559505081027931861174089316915091727491169749863522262398731689530592e-10",
+      "route_AB": "5.493e-39",
+      "u_abs": "2.02e-18",
+      "u_abs_diagnostic_6sf": "2.01852e-18",
+      "u_rel": "2.0475e-09"
+     },
+     "-1": {
+      "im": "-7.4108141411443334755953729916771536828028062515895847081707044684236442653025279444630784123136755151422317057014992289321244795997300059570563765175010878354015356599572252841074622073e-10",
+      "numerical_zero": false,
+      "re": "-2.0139270899894743098973742854273381058295924904459782832505201212454476866599558509147240315562970522825202382932085883578097895431665343427602405985950907669636516159836544508514377485e-8",
+      "route_AB": "5.274e-34",
+      "u_abs": "4.04e-17",
+      "u_abs_diagnostic_6sf": "4.03346e-17",
+      "u_rel": "2.0060e-09"
+     },
+     "0": {
+      "im": "2.1690111991318803979135998122470732769844169272745089754680505886222663236360611378890450122036615582567808945776769243646865544278605519789042887374504865737747070234356350588728075101e-8",
+      "numerical_zero": false,
+      "re": "2.1291289797627485765547509728038385653678261850776185405589767439873635991754514551114475188801000608342183118362066122765980564252313464808086978617922855300037029039373548486863933323e-7",
+      "route_AB": "3.032e-31",
+      "u_abs": "7.47e-16",
+      "u_abs_diagnostic_6sf": "7.46803e-16",
+      "u_rel": "3.5085e-09"
+     },
+     "1": {
+      "im": "-2.8551038944731590419365824525791043389695606651257341661995620534013507229908415915737719620691641423417087606186589978179006976773658458515582243190730456724868196945246707818852614922e-7",
+      "numerical_zero": false,
+      "re": "-1.5654141069764974625953324271046273870664743567146246534828455985067204556450476783235952196950462611515315028647064888086083257225193839554019435849545497649387547509948729930333468953e-6",
+      "route_AB": "1.140e-26",
+      "u_abs": "1.36e-14",
+      "u_abs_diagnostic_6sf": "1.35197e-14",
+      "u_rel": "8.6878e-09"
+     }
+    },
+    "raw|mu2=1": {
+     "-8": {
+      "im": "0",
+      "numerical_zero": true,
+      "re": "0",
+      "route_AB": "0",
+      "u_abs": "0",
+      "u_abs_diagnostic_6sf": "0",
+      "u_rel": null
+     },
+     "-7": {
+      "im": "0",
+      "numerical_zero": true,
+      "re": "0",
+      "route_AB": "0",
+      "u_abs": "0",
+      "u_abs_diagnostic_6sf": "0",
+      "u_rel": null
+     },
+     "-6": {
+      "im": "0",
+      "numerical_zero": true,
+      "re": "0",
+      "route_AB": "0",
+      "u_abs": "0",
+      "u_abs_diagnostic_6sf": "0",
+      "u_rel": null
+     },
+     "-5": {
+      "im": "-9.1287252850186213771662178786450304855824176237666032917831884801056160648829706547707056424137583734229525608934286578244732229233255940656830496434899899826305684460553770457977983083e-72",
+      "numerical_zero": true,
+      "re": "3.8882705254075855105120868471322497763807693734089820919338320567875611731960900518191060733691484534762795212636356611183727212870448310642669212727106333225347904202847038945712707502e-69",
+      "route_AB": "4.450e-50",
+      "u_abs": "2.82e-24",
+      "u_abs_diagnostic_6sf": "2.81444e-24",
+      "u_rel": null
+     },
+     "-4": {
+      "im": "9.8739044950072508853362328605587439850354744865870538136562418877787881653385096032077856942626290428779839749796892971873587587018167928054960197376848512704872063827410039203726570655e-70",
+      "numerical_zero": true,
+      "re": "-2.2578305529612463670746965194868272148527968492578243445329222067581938769377658433287121229667402191562228873608700146762687008248919162377065287040380974279200578960784067883790301743e-66",
+      "route_AB": "2.563e-47",
+      "u_abs": "1.98e-21",
+      "u_abs_diagnostic_6sf": "1.97848e-21",
+      "u_rel": null
+     },
+     "-3": {
+      "im": "1.5215359685844596942021251146917483873633052763143351545143487425357709713888863146911224076451341183193395572514809685161156900527429329528094010272935183206731351367237216354805023225e-61",
+      "numerical_zero": true,
+      "re": "-6.4807989818004058000446526244572583762974593478240083963055455346037681616574009900891339377300476052309221750982877692558319234237823267492901813440827250911173026655930999213886799872e-59",
+      "route_AB": "9.557e-42",
+      "u_abs": "8.44e-20",
+      "u_abs_diagnostic_6sf": "8.43525e-20",
+      "u_rel": null
+     },
+     "-2": {
+      "im": "-1.6478797360706551337303312113607825586922472504068579904705041144568954686292691816445732858065358026668633903085860893103391265284379671335042944327393256967688849714148428672448631569e-59",
+      "numerical_zero": false,
+      "re": "9.8655409181814767363998252406085511930650284417441451212171935485868529598403619250748330868558877136899501614739178062165842909301528134026125252385482693039571820638074071538113703547e-10",
+      "route_AB": "5.505e-39",
+      "u_abs": "2.12e-18",
+      "u_abs_diagnostic_6sf": "2.11458e-18",
+      "u_rel": "2.1489e-09"
+     },
+     "-1": {
+      "im": "-7.4108141411443334755953729916771536828028062515893954856555902598771516653910015184257904963786437818446215601767560349558241368180533187934826535599246707313146656513298952692554723052e-10",
+      "numerical_zero": false,
+      "re": "-2.1278179852035023117433806986075688299002589985076693954843460642839490494597710557903424214295424195123307048009839041934717490716423918830734501689857428994385747979889282553107162491e-8",
+      "route_AB": "5.274e-34",
+      "u_abs": "4.28e-17",
+      "u_abs_diagnostic_6sf": "4.27200e-17",
+      "u_rel": "2.0115e-09"
+     },
+     "0": {
+      "im": "2.2545639593707265706944448926815433838199118596471403103384322876043665237390874862770470181676936179565147919259293673793685662662212178596008374757584817456957593933652449494148337985e-8",
+      "numerical_zero": false,
+      "re": "2.3681969935057648979886012613374120860145283216493200470354142074520422435276115135579354685563239719829066333790680205645213286440746788505296127933881441836786203149004987861247711957e-7",
+      "route_AB": "3.038e-31",
+      "u_abs": "7.95e-16",
+      "u_abs_diagnostic_6sf": "7.94733e-16",
+      "u_rel": "3.3570e-09"
+     },
+     "1": {
+      "im": "-3.1104395821088576313234704598773250459942741650146556962007049970921061776510638277243638488737540528194622444640913901475959527332115978493306516512541196936854107270155436244933570743e-7",
+      "numerical_zero": false,
+      "re": "-1.8248803207303825954781604825157156462157965302580397359707322914246161290051743785842970808603127455643065122196809983363530751697357613926250425401127838482990463011915596067253582036e-6",
+      "route_AB": "1.140e-26",
+      "u_abs": "1.45e-14",
+      "u_abs_diagnostic_6sf": "1.44093e-14",
+      "u_rel": "7.9457e-09"
+     }
+    }
+   }
+  },
+  {
+   "display_name": "D5645",
+   "stable_id": "a9c9a2781a875ed77c4ef60e7719b7cc",
+   "cell": "gg-two_loop_born-0",
+   "process": "gg",
+   "integral_family": "M91e9140ee4",
+   "integral_chart": "FamBeamHeavy",
+   "nonzero_masters": 18,
+   "disposition": "release_shared_pole_allowlist",
+   "standing_labels": "all 6 standing_labels of this release apply",
+   "graph_standing_labels": [
+    "Disposition: release_shared_pole_allowlist at eps^-2 Re ONLY (2 certified links, 8 per-chart entries): D5578 (0df9de03c6eaa3a5e4cf2bb05325e80a, M196db5ca9a) in benchmarks/frontF-wave4-12graphs-m196db-m7eb6/results.json at 44.54 digits, same sign; D5592 (48214f2e1c781cf7a0c4763ac8a70dfc, one-loop-products (T13 x T26)) in benchmarks/gg-nl0-one-loop-products-stage3-batchA-A2/fixtures/producer-frozen/out/release/batchA-values.json.gz at 13.02 digits, same sign. 0 eps^-1, 0 eps^0, 0 eps^+1 and 0 Im matches; finite orders are never allow-listed.",
+    "Worst certified eps^0 u_rel is 1.2861e-5 (exp|mu=mt), passing the 1e-3 release cut across all four charts.",
+    "Chart FamBeamHeavy of M91e9140ee4, 18 masters (17 from the wave-5 bank, 1 newly banked in sector 227); minimum R valuation -1, maximum master order used at eps^+1 is +2.",
+    "Stable ID a9c9a2781a875ed77c4ef60e7719b7cc appears without numeric values only in dashboard/ (not_started) and in a compressed topology-routing fixture."
+   ],
+   "leading_significant_order": -2,
+   "relative_u_eps0": {
+    "exp|mu=mt": "1.2861e-05",
+    "raw|mu=mt": "1.2620e-05",
+    "exp|mu2=1": "4.9938e-07",
+    "raw|mu2=1": "4.5624e-07"
+   },
+   "max_relative_u_eps0": "1.2861e-05",
+   "max_relative_u_orders_m4_to_0": "1.2861e-05",
+   "repository_overlap_at_certification_scan": {
+    "token_matches_resolved": 48,
+    "allowlist_links": 2,
+    "allowlist_per_chart_entries": 8,
+    "orders_parts": [
+     "eps^-2 re"
+    ],
+    "max_matching_digits": 44.54,
+    "finite_eps0_eps_p1_matches": 0,
+    "im_matches": 0,
+    "intra_batch_matches": 0,
+    "files": [
+     "benchmarks/frontF-wave4-12graphs-m196db-m7eb6/results.json",
+     "benchmarks/gg-nl0-one-loop-products-stage3-batchA-A2/fixtures/producer-frozen/out/release/batchA-values.json.gz"
+    ]
+   },
+   "release_time_allow_list_additions": [],
+   "certification_checks": {
+    "min_R_valuation": -1,
+    "max_master_order_used_eps_p1": 2,
+    "fresh_prime_probe_900_901": {
+     "checked": 9000,
+     "mismatches": 0,
+     "pass": true
+    },
+    "series_witness": {
+     "coefficients": 234,
+     "mismatches": 0
+    },
+    "decimal_220d_vs_hkc_min_digits": "184.22",
+    "chart_transport_genuine_max_rel": {
+     "raw|mu=mt": "2.377e-185",
+     "exp|mu2=1": "2.991e-185",
+     "raw|mu2=1": "2.370e-185"
+    },
+    "eps0_u_rel_by_chart_certified": {
+     "exp|mu=mt": "1.2861e-5",
+     "raw|mu=mt": "1.2620e-5",
+     "exp|mu2=1": "4.9938e-7",
+     "raw|mu2=1": "4.5624e-7"
+    },
+    "outward_shortfalls": 0,
+    "outward_tightness_diffs": 0,
+    "zero_floor_violations": 0,
+    "certifier_negative_controls_fired": "5/5",
+    "contraction_reproduced_bit_exact": true,
+    "allowlist_orders": [
+     -2
+    ],
+    "allowlist_parts": [
+     "re"
+    ],
+    "allowlist_links": 2,
+    "allowlist_per_chart_entries": 8
+   },
+   "values": {
+    "exp|mu=mt": {
+     "-8": {
+      "im": "0",
+      "numerical_zero": true,
+      "re": "0",
+      "route_AB": "0",
+      "u_abs": "0",
+      "u_abs_diagnostic_6sf": "0",
+      "u_rel": null
+     },
+     "-7": {
+      "im": "0",
+      "numerical_zero": true,
+      "re": "0",
+      "route_AB": "0",
+      "u_abs": "0",
+      "u_abs_diagnostic_6sf": "0",
+      "u_rel": null
+     },
+     "-6": {
+      "im": "0",
+      "numerical_zero": true,
+      "re": "0",
+      "route_AB": "0",
+      "u_abs": "0",
+      "u_abs_diagnostic_6sf": "0",
+      "u_rel": null
+     },
+     "-5": {
+      "im": "-8.3104688076801335005269901090233179434471706683239703937989036314374335239115936391266209451657585831348117635868306751380089824713956435200353903475994339278933445901211817163614570369e-72",
+      "numerical_zero": true,
+      "re": "3.2583588098199983561105837779632822123647167673804227008509019512237373172421418380905311521029921008577049908858672435951200571243299750192048305892762130692613538089832878754438115638e-69",
+      "route_AB": "3.735e-50",
+      "u_abs": "2.57e-24",
+      "u_abs_diagnostic_6sf": "2.56217e-24",
+      "u_rel": null
+     },
+     "-4": {
+      "im": "-4.4991859181349490264784134893947396229397114465961979441559950977063282483147672396784754991161754736471316707539388970292161176565585849250997451959711523981655408070684866804994194799e-69",
+      "numerical_zero": true,
+      "re": "1.0518236764146294397227645828032914457970017049538352027849423424474595149425857688713130821351782621875099956291043848463251114266219852649079827070475747616579800064488042558238048807e-65",
+      "route_AB": "1.195e-46",
+      "u_abs": "3.24e-21",
+      "u_abs_diagnostic_6sf": "3.23102e-21",
+      "u_rel": null
+     },
+     "-3": {
+      "im": "1.3851554291615369001456393764950258835720312244190282042528458735206027493228148884796545744931419047895765713117071933154149595395329016155758720587819483574660909428183723340073963048e-61",
+      "numerical_zero": true,
+      "re": "-5.4309565959218291056856932764187093918954751390099577711157965891028400418281518052948642781642360051813476633635167292656935993294544977335430706741866976403458911833057783793514971136e-59",
+      "route_AB": "8.030e-42",
+      "u_abs": "2.24e-19",
+      "u_abs_diagnostic_6sf": "2.23081e-19",
+      "u_rel": null
+     },
+     "-2": {
+      "im": "7.4990318651016409201260225525174029859057672866500036099726788063729212154838297637616549849569870687874360198818300672328864234270923721877735952371611348314211469194874523635642230219e-59",
+      "numerical_zero": false,
+      "re": "8.5300843154812876740322860283224967463819898055518163685905688839271805272923548707351073374013381698403804533668475789254865404628842835821698130069417245650383472764388441564963499108e-10",
+      "route_AB": "2.566e-38",
+      "u_abs": "1.48e-17",
+      "u_abs_diagnostic_6sf": "1.47864e-17",
+      "u_rel": "1.7350e-08"
+     },
+     "-1": {
+      "im": "-7.1339886383538251883511103706326504901612454061374933227990986079898487974852262861754056729083516760102831214897891405337722583607568845095614477738059228583408582751831095317821113213e-10",
+      "numerical_zero": false,
+      "re": "3.3205230830008547087492233179615733454521792223842614921937604378698484489838454381940233182090059091908317745370506283459408373369485881949468803370572411311619366059102176930125524183e-10",
+      "route_AB": "4.443e-34",
+      "u_abs": "9.87e-16",
+      "u_abs_diagnostic_6sf": "9.86538e-16",
+      "u_rel": "1.3835e-06"
+     },
+     "0": {
+      "im": "4.4026082982817366742217414865802704257646646551518950397282296062258024167969181049416360531047606410119221366668049033244391672797838306329878036590813660013931406159986800254926059582e-9",
+      "numerical_zero": false,
+      "re": "5.1241485574320828420541341063398535419638263431579210190404906109277966944466293062986168038963243237489568301736247440478607581223940663654946133879135020579012392925733786281508126298e-9",
+      "route_AB": "1.416e-30",
+      "u_abs": "6.59e-14",
+      "u_abs_diagnostic_6sf": "6.58408e-14",
+      "u_rel": "1.2861e-05"
+     },
+     "1": {
+      "im": "3.0256777784113195031602794684259783460639817022269747818112519032292191746647503842307717234635226281757058755469942282043536188048884812645936414484528535051809547414680087151400402561e-10",
+      "numerical_zero": false,
+      "re": "-1.3808154579475509814513124492550887274160587940749566697139211764861831693711599088434706856718296040990688193712874565862488874564919437690488169982037003133872780202256254023399643815e-8",
+      "route_AB": "9.659e-27",
+      "u_abs": "4.40e-12",
+      "u_abs_diagnostic_6sf": "4.39423e-12",
+      "u_rel": "3.1865e-04"
+     }
+    },
+    "raw|mu=mt": {
+     "-8": {
+      "im": "0",
+      "numerical_zero": true,
+      "re": "0",
+      "route_AB": "0",
+      "u_abs": "0",
+      "u_abs_diagnostic_6sf": "0",
+      "u_rel": null
+     },
+     "-7": {
+      "im": "0",
+      "numerical_zero": true,
+      "re": "0",
+      "route_AB": "0",
+      "u_abs": "0",
+      "u_abs_diagnostic_6sf": "0",
+      "u_rel": null
+     },
+     "-6": {
+      "im": "0",
+      "numerical_zero": true,
+      "re": "0",
+      "route_AB": "0",
+      "u_abs": "0",
+      "u_abs_diagnostic_6sf": "0",
+      "u_rel": null
+     },
+     "-5": {
+      "im": "-8.3104688076801335005269901090233179434471706683239703937989036314374335239115936391266209451657585831348117635868306751380089824713956435200353903475994339278933445901211817163614570369e-72",
+      "numerical_zero": true,
+      "re": "3.2583588098199983561105837779632822123647167673804227008509019512237373172421418380905311521029921008577049908858672435951200571243299750192048305892762130692613538089832878754438115638e-69",
+      "route_AB": "3.735e-50",
+      "u_abs": "2.57e-24",
+      "u_abs_diagnostic_6sf": "2.56217e-24",
+      "u_rel": null
+     },
+     "-4": {
+      "im": "-4.4895920525780119519278447064512917741154594548201070288944400128345844771575483582739568414621978482106227035937990446220173815203209076179083904962985575377484637742407370179990532363e-69",
+      "numerical_zero": true,
+      "re": "1.0514475212652498362007044363456941029983328387526584332478634533341829006176360830298987405430949742012313334945417764202260696373954253872595360562542362480903844741346256481078374339e-65",
+      "route_AB": "1.194e-46",
+      "u_abs": "3.24e-21",
+      "u_abs_diagnostic_6sf": "3.23398e-21",
+      "u_rel": null
+     },
+     "-3": {
+      "im": "1.3851554810461714303189697950001503886267828024404396738441185495451227717108298919709024788639754538657198264398906339422642490215899668089449639890896939673587995981560849966116649438e-61",
+      "numerical_zero": true,
+      "re": "-5.4309578099629119427205684440494306563614399858990983955903979197840313982038451152735852258058795323568277274366802914217990318184119386064326819748477564593831028344914679912187559936e-59",
+      "route_AB": "8.030e-42",
+      "u_abs": "2.27e-19",
+      "u_abs_diagnostic_6sf": "2.26813e-19",
+      "u_rel": null
+     },
+     "-2": {
+      "im": "7.4830411965613392407037397330441183441404497020568066441258486283016548228386303281231669691683893647224029855049961485652265369637326913934276767904563563651385373397266465274909230748e-59",
+      "numerical_zero": false,
+      "re": "8.5300843154812876740322860283224967463819898055524433353051626913880096129453504382975973521388356212038029010685756532844189769875322312909901451440323235762680965636051406773998795746e-10",
+      "route_AB": "2.565e-38",
+      "u_abs": "1.51e-17",
+      "u_abs_diagnostic_6sf": "1.50461e-17",
+      "u_rel": "1.7702e-08"
+     },
+     "-1": {
+      "im": "-7.1339886383538251883511103706326504901612454061383581115254934843837371228918728118360028172536486668857105863830027711615241706659760927195141079167270194875604942103023336759655766095e-10",
+      "numerical_zero": false,
+      "re": "-6.5268734966524818082350733966201109519701279645716883459701827452689116179114613015813059551494148007406950294653952736447521423938175342806724973843060981178961772233358139200234329047e-10",
+      "route_AB": "4.444e-34",
+      "u_abs": "1.01e-15",
+      "u_abs_diagnostic_6sf": "1.00376e-15",
+      "u_rel": "1.4158e-06"
+     },
+     "0": {
+      "im": "5.2261782973392135257624397488579338959005520555368004149146903129590528833479492939249553674464555897346119941840507473719121068382945452648682820390637227692171189559133945176644835013e-9",
+      "numerical_zero": false,
+      "re": "5.3092241260244057281977684788729282337265476435507720811317009958456331098548724277271556051926011803321567685176058550175145991008249847757054209216332771546144907256100798703503864322e-9",
+      "route_AB": "1.415e-30",
+      "u_abs": "6.70e-14",
+      "u_abs_diagnostic_6sf": "6.69896e-14",
+      "u_rel": "1.2620e-05"
+     },
+     "1": {
+      "im": "-5.2553186791451818353985682072439992448778444023482239313007151168351866028657843972970213767293256476089185171082543896095368991294565601877450873965852536427123835231384371041772814206e-9",
+      "numerical_zero": false,
+      "re": "-1.9721096225211666039738063702008071583030876191009944648374765527290278254618046732124563513249640867866020007500972403274178655506112590787349841361266041945828882538362501566377975341e-8",
+      "route_AB": "9.660e-27",
+      "u_abs": "4.48e-12",
+      "u_abs_diagnostic_6sf": "4.47090e-12",
+      "u_rel": "2.2717e-04"
+     }
+    },
+    "exp|mu2=1": {
+     "-8": {
+      "im": "0",
+      "numerical_zero": true,
+      "re": "0",
+      "route_AB": "0",
+      "u_abs": "0",
+      "u_abs_diagnostic_6sf": "0",
+      "u_rel": null
+     },
+     "-7": {
+      "im": "0",
+      "numerical_zero": true,
+      "re": "0",
+      "route_AB": "0",
+      "u_abs": "0",
+      "u_abs_diagnostic_6sf": "0",
+      "u_rel": null
+     },
+     "-6": {
+      "im": "0",
+      "numerical_zero": true,
+      "re": "0",
+      "route_AB": "0",
+      "u_abs": "0",
+      "u_abs_diagnostic_6sf": "0",
+      "u_rel": null
+     },
+     "-5": {
+      "im": "-8.3104688076801335005269901090233179434471706683239703937989036314374335239115936391266209451657585831348117635868306751380089824713956435200353903475994339278933445901211817163614570369e-72",
+      "numerical_zero": true,
+      "re": "3.2583588098199983561105837779632822123647167673804227008509019512237373172421418380905311521029921008577049908858672435951200571243299750192048305892762130692613538089832878754438115638e-69",
+      "route_AB": "3.735e-50",
+      "u_abs": "2.57e-24",
+      "u_abs_diagnostic_6sf": "2.56217e-24",
+      "u_rel": null
+     },
+     "-4": {
+      "im": "-4.3278232469761855683502901979899232828428781729688275138749493838958820927486566062483602290691377247286601131200524237023544862145625617271787713694083566368612301333239771394492564593e-69",
+      "numerical_zero": true,
+      "re": "1.0451049090121402569959499539668796635564569256540512686048459850414878235001577489200680322683725030104915872527678046690092298660050807963993972267231084318599052048081342018174810213e-65",
+      "route_AB": "1.187e-46",
+      "u_abs": "3.29e-21",
+      "u_abs_diagnostic_6sf": "3.28385e-21",
+      "u_rel": null
+     },
+     "-3": {
+      "im": "1.3851563392304535167632128236836377879568164216770071909514111167752521812601046382119437422941011714598659692081712624922088753319946809375379737519865934291356268579502233599473966037e-61",
+      "numerical_zero": true,
+      "re": "-5.4309782153570224499087544288935004576255835861591149510011343549389058091270350718940005461265457354623873522454902471696968099492381361190396021982132467538993581993448079548290695168e-59",
+      "route_AB": "8.032e-42",
+      "u_abs": "2.91e-19",
+      "u_abs_diagnostic_6sf": "2.90250e-19",
+      "u_rel": null
+     },
+     "-2": {
+      "im": "7.2134113805239983115174229176967481185395836771678167943502223225033780554920843167538671574755738638877982820970227051040687250676979526344634492664368751354562910347116476600068201737e-59",
+      "numerical_zero": false,
+      "re": "8.5300843154812876740322860283224967463819898055630150759694460097001215835761699055883996843451719322289430085095669769082460295310934934863933981869397309280757039051829178983822690366e-10",
+      "route_AB": "2.549e-38",
+      "u_abs": "2.01e-17",
+      "u_abs_diagnostic_6sf": "2.00770e-17",
+      "u_rel": "2.3564e-08"
+     },
+     "-1": {
+      "im": "-7.1339886383538251883511103706326504901612454061526619230161630746378480911422245288060133416703542032329544628270729201787026443816936571072721222366072617487609166399683624845511531382e-10",
+      "numerical_zero": false,
+      "re": "-1.7257064110252357297262119973652861591804825020358604291030313996728851950265637726088289542123122012580064300311490233259961936790503166411335254358391276611558788175864488746250508916e-8",
+      "route_AB": "4.449e-34",
+      "u_abs": "1.35e-15",
+      "u_abs_diagnostic_6sf": "1.34360e-15",
+      "u_rel": "7.8229e-08"
+     },
+     "0": {
+      "im": "1.9112961918222003310006499767416648842689702681395138942762051304387341037150347098231139306476680236408941363943962166073239888983234950372193851838917752487047271301178566057326697726e-8",
+      "numerical_zero": false,
+      "re": "1.7962183929515596410048672763343177407100117624120843459454106267411485749072264911364275761835735501776749151672082387156023346507185111272114465510400499332213661507996945709548740495e-7",
+      "route_AB": "1.407e-30",
+      "u_abs": "8.97e-14",
+      "u_abs_diagnostic_6sf": "8.96772e-14",
+      "u_rel": "4.9938e-07"
+     },
+     "1": {
+      "im": "-2.4214409915372215573264038740366929120363260755999605744320860177550295501158979465030158850086304109741050363751569504364029265944215215333067743486804062285167783821392887651802781381e-7",
+      "numerical_zero": false,
+      "re": "-1.2953242200074183209420726567281108605043661999630295763898950939594163177431388119396495627060571981769323313196405983282855664542706629518927707554502725253413418964705306384988844405e-6",
+      "route_AB": "9.688e-27",
+      "u_abs": "5.99e-12",
+      "u_abs_diagnostic_6sf": "5.98499e-12",
+      "u_rel": "4.6243e-06"
+     }
+    },
+    "raw|mu2=1": {
+     "-8": {
+      "im": "0",
+      "numerical_zero": true,
+      "re": "0",
+      "route_AB": "0",
+      "u_abs": "0",
+      "u_abs_diagnostic_6sf": "0",
+      "u_rel": null
+     },
+     "-7": {
+      "im": "0",
+      "numerical_zero": true,
+      "re": "0",
+      "route_AB": "0",
+      "u_abs": "0",
+      "u_abs_diagnostic_6sf": "0",
+      "u_rel": null
+     },
+     "-6": {
+      "im": "0",
+      "numerical_zero": true,
+      "re": "0",
+      "route_AB": "0",
+      "u_abs": "0",
+      "u_abs_diagnostic_6sf": "0",
+      "u_rel": null
+     },
+     "-5": {
+      "im": "-8.3104688076801335005269901090233179434471706683239703937989036314374335239115936391266209451657585831348117635868306751380089824713956435200353903475994339278933445901211817163614570369e-72",
+      "numerical_zero": true,
+      "re": "3.2583588098199983561105837779632822123647167673804227008509019512237373172421418380905311521029921008577049908858672435951200571243299750192048305892762130692613538089832878754438115638e-69",
+      "route_AB": "3.735e-50",
+      "u_abs": "2.57e-24",
+      "u_abs_diagnostic_6sf": "2.56217e-24",
+      "u_rel": null
+     },
+     "-4": {
+      "im": "-4.3182293814192484937997214150464754340186261811927365986133942990241383215914377248438415714151600992921511459599125712951557500783248844199874166697357617764441531004962274769488902157e-69",
+      "numerical_zero": true,
+      "re": "1.0447287538627606534738898075092823207577880594528744990677670959282112091752080630786536906762892150242129251182051962429101880767785209187509505759297699182923096724939555941015135745e-65",
+      "route_AB": "1.187e-46",
+      "u_abs": "3.29e-21",
+      "u_abs_diagnostic_6sf": "3.28681e-21",
+      "u_rel": null
+     },
+     "-3": {
+      "im": "1.3851563891368236834923756815228833122427911721360844051700774292729522723609092907919376578196406939001450448152944854114942766475773751111485902249563393149563832752957485448171998895e-61",
+      "numerical_zero": true,
+      "re": "-5.4309794216417496998505526833412331789875614855834332868024492070943933069271401521511771518254659021712750976467297174525869922756320229364977759213078473481338337481881489594652819456e-59",
+      "route_AB": "8.032e-42",
+      "u_abs": "2.95e-19",
+      "u_abs_diagnostic_6sf": "2.94043e-19",
+      "u_rel": null
+     },
+     "-2": {
+      "im": "7.1974207014889947876725328298274248676874084905268098054837003675840304217951438701159256479307110081968830660172780152401245332613145721949315240665129131419348930879280068921573609990e-59",
+      "numerical_zero": false,
+      "re": "8.5300843154812876740322860283224967463819898055636420451794074401505660741351010514435722862546141852723034316669641213490029110983069094037223843890960078991422095032384745740567850852e-10",
+      "route_AB": "2.548e-38",
+      "u_abs": "2.05e-17",
+      "u_abs_diagnostic_6sf": "2.04143e-17",
+      "u_rel": "2.4033e-08"
+     },
+     "-1": {
+      "im": "-7.1339886383538251883511103706326504901612454061534937388183689642986797632680729681395896790482165525752150986285046432827309776622314879063292692114848514844589176936454679985033098781e-10",
+      "numerical_zero": false,
+      "re": "-1.8241803768217690948960549645111030021547055739055492088855900709850497680817392539949867541515739814690477951270311394255106636224619943911441706871965740028199529480749598784892600529e-8",
+      "route_AB": "4.449e-34",
+      "u_abs": "1.37e-15",
+      "u_abs_diagnostic_6sf": "1.36697e-15",
+      "u_rel": "7.5102e-08"
+     },
+     "0": {
+      "im": "1.9936531917279480161547198029694312312825590081781793525431671397440925832741489129531235959743221924499171269437986762543579605352704765521789873554707913750801863798850561358946386424e-8",
+      "numerical_zero": false,
+      "re": "2.0011234192087872020981190894156423614271313341872500213593817911761686464790606895399872711129382565377348980245697709009575407607846595248603479384613887405255460656797844911386462500e-7",
+      "route_AB": "1.406e-30",
+      "u_abs": "9.13e-14",
+      "u_abs_diagnostic_6sf": "9.12417e-14",
+      "u_rel": "4.5624e-07"
+     },
+     "1": {
+      "im": "-2.6468407870204945317041429224046645990874034495153961445769972627660119410628624462088869837843600594668805927346185243238745132621426225168901172913360256502612925850720292022210519039e-7",
+      "numerical_zero": false,
+      "re": "-1.5144033733989602803939836721198914078552669460107700966808197721668424292655239550228052170381622962971287866912724281012808917728890809503399414456832988549462101636952239126976371168e-6",
+      "route_AB": "9.689e-27",
+      "u_abs": "6.09e-12",
+      "u_abs_diagnostic_6sf": "6.08942e-12",
+      "u_rel": "4.0214e-06"
+     }
+    }
+   }
+  }
+ ]
+}

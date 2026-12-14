@@ -1,0 +1,130 @@
+{
+ "failed_or_unmet_first": [
+  "Release with label, not zero overlap: all 4 graphs are release_shared_pole_allowlist at eps^-2 Re ONLY (0 eps^-1, 0 eps^0, 0 eps^+1 and 0 Im matches; 0 intra-batch coincidences; 0 matches against benchmarks/m9ffb-fambeam-10graphs). 9 certified allow-list links, 36 per-chart entries: (a) 4 same-sign partners at 44.47-44.54 digits in the M196db5ca9a Front F release benchmarks/frontF-wave4-12graphs-m196db-m7eb6/results.json (D5403/D5052, D5525/D5128, D5642/D5572, D5645/D5578); (b) 4 same-sign links at 12.88-13.02 digits in the compressed one-loop-product archive benchmarks/gg-nl0-one-loop-products-stage3-batchA-A2/fixtures/producer-frozen/out/release/batchA-values.json.gz (D5403/D5245, D5525/D5233, D5642/D5618, D5645/D5592); (c) 1 same-sign link at 14.66 digits, D5525/D5233, in the plain archived value file benchmarks/gg-nl0-one-loop-products-stage3-batchA-A2/review/addendum-20261211/factor-coverage/values/archived/D5233.json. The finite orders are cleanly separated in all four charts (eps^0 by 1.063e+5-1.103e+11 x the combined u_abs over the 9 links; eps^+1 by 4.491e+3-1.006e+11). Finite orders are never allow-listed.",
+  "Overlap scan: the certification scanned all 6,439 tracked blobs (4748 plain, 1682 gzip, 9 xz; 2,642,884,887 bytes decoded, 0 read errors; synthetic and real positive controls fired) at 7001575f, which is exactly the base of this commit, so no release-time re-scan or allow-list addition was needed: 208 resolved token matches, all eps^-2 Re and inside the certified allow-list; 0 finite matches; 0 numerical-zero-order matches; 0 cross-graph collisions. The producer's own scan read plain files only and missed the compressed links (b); the certification found them. The verifier's repository guard re-checks every benchmark value table and every allow-listed partner file (including the compressed one) at 12 digits.",
+  "Precision: eps^0 u_rel (max over the four charts) is D5403 2.2588e-09, D5525 8.8996e-11, D5642 3.2704e-08, D5645 1.2861e-05; far below the 1e-3 release cut (D5645 is the worst, 1.2861e-05, about 78x below the cut and above the 1e-10..1e-8 range of the other three). All 160 chart x order entries (eps^-8..+1) carry the certified strict three-significant-digit outward u_abs and zero flags (0/320 Re/Im component shortfalls, 0 tightness diffs, 0 zero-floor violations; 48 exact-zero entries at eps^-8..-6 carry Re = Im = u_abs = 0; 96 entries are numerical zeros).",
+  "Value precision and parity: re and im are published at the full precision of the hkc_v2 contraction (at least 185 significant digits), which the certification reproduced bit-exactly from the pinned Laurent series and master bank. The certified manifest carries their 41-significant-digit roundings: every one of the 224 nonzero components rounds (half-even) exactly to the certified string, and the exact zeros are published as \"0\" (the producer pole-match file prints them as 0.0000000000000000000000000000000000000000e+40). u_abs_diagnostic_6sf and route_AB are the contraction's own outward six-significant-digit u_abs and its route A / route B difference; every published u_abs is the three-significant-digit ceiling of that diagnostic (160/160).",
+  "The four graphs are pairwise distinct: no value of one lies within the combined u_abs of another at any chart, order or part (eps^0 separated by at least 5.758e+03 x the combined u_abs).",
+  "Scope: single archived 500 GeV point; single numerator exporter; fresh primes 900 and 901 share the RustRed reduction checkpoint (no independent IBP solver); single RustFlow engine (the dual regulator fit is one engine); single contraction engine (hkc_v2); no master bank shipped; one producer (Claude Opus 5.5) with fresh-context cross-model certification (Gemini 4 Neon), no second independent production of these graphs. The release packaging is a separate Claude Opus 5.5 session from the production.",
+  "Certifier strings carried with worker tags, internal role codes and internal workspace directory names removed (meaning unchanged): 3 strings reworded; the certified allow-list block is carried with that rewording only, and its SHA-256 is pinned in verify.py.",
+  "Dashboard not updated by this commit (by design): 4 pending moves for the dashboard steward after the move of benchmarks/m9ffb-fambeam-10graphs; public two-loop 2,920 -> 2,924 / 4,482 (65.2%), open 1,562 -> 1,558."
+ ],
+ "schema": "frontD-m91e9-4graphs/identity/v1",
+ "key": "(stable_id, cell); display names are per cell",
+ "families": [
+  "M91e9140ee4"
+ ],
+ "base_revision": "7001575f2c22dda197471c9de3895d98df63ddfa",
+ "overlap_scan_revision": "7001575f2c22dda197471c9de3895d98df63ddfa",
+ "certification_scan_revision": "7001575f2c22dda197471c9de3895d98df63ddfa",
+ "new_graph_count": 4,
+ "family_census": {
+  "gg-two_loop_born-0/M91e9140ee4": {
+   "dashboard_n_l0_graphs_of_family_in_cell": 40,
+   "public_before_this_package": 20,
+   "this_package": 4,
+   "public_after": 24,
+   "open_after": 16
+  }
+ },
+ "dashboard_counts": {
+  "dashboard_snapshot_complete": 2910,
+  "pending_moves_of_previous_packages": [
+   {
+    "package": "benchmarks/m9ffb-fambeam-10graphs",
+    "graphs": 10,
+    "cells": {
+     "gg-two_loop_born-0": 8,
+     "qqbar-two_loop_born-0": 2
+    }
+   }
+  ],
+  "before": {
+   "total_complete": 2920,
+   "total_graphs": 4482,
+   "open": 1562,
+   "cells": {
+    "gg-two_loop_born-0": [
+     1945,
+     3313
+    ],
+    "qqbar-two_loop_born-0": [
+     445,
+     639
+    ]
+   }
+  },
+  "after": {
+   "total_complete": 2924,
+   "total_graphs": 4482,
+   "open": 1558,
+   "cells": {
+    "gg-two_loop_born-0": [
+     1949,
+     3313
+    ],
+    "qqbar-two_loop_born-0": [
+     445,
+     639
+    ]
+   }
+  },
+  "public_two_loop": {
+   "complete_before": 2920,
+   "complete_after": 2924,
+   "total": 4482
+  },
+  "cells": {
+   "gg-two_loop_born-0": {
+    "new": 4,
+    "complete_before": 1945,
+    "complete_after": 1949,
+    "total": 3313
+   }
+  },
+  "unchanged": {
+   "n_l^1 (gg-two_loop_born-1 + qqbar-two_loop_born-1)": [
+    530,
+    530
+   ]
+  }
+ },
+ "previously_published_keys": {
+  "graphs": 0,
+  "note": "every key is not_started in the dashboard tables at the base revision, not in any pending package, and no tracked value table holds a record under these keys"
+ },
+ "graphs": [
+  {
+   "display_name": "D5403",
+   "stable_id": "8920d1cc152a91c122af2ba3d12b5cf6",
+   "cell": "gg-two_loop_born-0",
+   "integral_family": "M91e9140ee4",
+   "integral_chart": "FamId",
+   "status_at_base_revision": "not_started"
+  },
+  {
+   "display_name": "D5525",
+   "stable_id": "c1f9d4bea745b05d2e921e8cfc7e456a",
+   "cell": "gg-two_loop_born-0",
+   "integral_family": "M91e9140ee4",
+   "integral_chart": "FamBeam",
+   "status_at_base_revision": "not_started"
+  },
+  {
+   "display_name": "D5642",
+   "stable_id": "6a9dc984dbfb7975c4e8ecbd244ffbda",
+   "cell": "gg-two_loop_born-0",
+   "integral_family": "M91e9140ee4",
+   "integral_chart": "FamHeavy",
+   "status_at_base_revision": "not_started"
+  },
+  {
+   "display_name": "D5645",
+   "stable_id": "a9c9a2781a875ed77c4ef60e7719b7cc",
+   "cell": "gg-two_loop_born-0",
+   "integral_family": "M91e9140ee4",
+   "integral_chart": "FamBeamHeavy",
+   "status_at_base_revision": "not_started"
+  }
+ ]
+}
