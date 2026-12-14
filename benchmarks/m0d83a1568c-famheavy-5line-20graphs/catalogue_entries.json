@@ -1,0 +1,332 @@
+{
+ "schema": "m0d83a1568c-famheavy-5line-20graphs/catalogue-entries/v1",
+ "note": "Source rows in the schema of dashboard/catalogue.json 'sources', the standing and per-graph labels, the failed_or_unmet_first disclosures, and the 20 status moves, for the dashboard steward to apply at the next recount, after the pending moves of benchmarks/m8fe7e9b8b1-batchA-crossed17 (17), benchmarks/m0d83a1568c-batchC2-6line-2graphs (2), benchmarks/m8fe7e9b8b1-batchA-crossed-final18 (18), benchmarks/m8fe7e9b8b1-batchB2-5line-3graphs (3), benchmarks/m8fe7e9b8b1-batchB1-5line-6graphs (6). Every path is a FILE. 'revision' is the release commit, recorded in the release receipt (a file cannot name its own commit). Not applied to dashboard/ by this release.",
+ "sources": [
+  {
+   "id": "m0d83a1568c-famheavy-5line-20graphs-readme",
+   "title": "M0d83a1568c FamHeavy 5-line n_l^0 graphs, all 20 targets (qqbar 5, gg 15; release with label) · README: gauge-dependent single-graph values on 5-line masters, archived 500 GeV event, 11 standing labels, standing notes, per-graph labels, failed_or_unmet_first disclosures, D189/D376 magnitude coincidence, review findings, overlap audit, identity and dashboard move",
+   "path": "benchmarks/m0d83a1568c-famheavy-5line-20graphs/README.md",
+   "revision": null
+  },
+  {
+   "id": "m0d83a1568c-famheavy-5line-20graphs-results",
+   "title": "M0d83a1568c FamHeavy 5-line n_l^0 graphs, all 20 targets (qqbar 5, gg 15; release with label) · results: values, uncertainties, labels, disclosures, findings, dispositions, bank certification, overlap census",
+   "path": "benchmarks/m0d83a1568c-famheavy-5line-20graphs/results.json",
+   "revision": null
+  },
+  {
+   "id": "m0d83a1568c-famheavy-5line-20graphs-identity",
+   "title": "M0d83a1568c FamHeavy 5-line n_l^0 graphs, all 20 targets (qqbar 5, gg 15; release with label) · identity: (stable_id, cell), dashboard snapshot, pending moves, previously published M0d83a1568c keys",
+   "path": "benchmarks/m0d83a1568c-famheavy-5line-20graphs/identity.json",
+   "revision": null
+  },
+  {
+   "id": "m0d83a1568c-famheavy-5line-20graphs-verification",
+   "title": "M0d83a1568c FamHeavy 5-line n_l^0 graphs, all 20 targets (qqbar 5, gg 15; release with label) · verification summary written by verify.py: checks and negative controls",
+   "path": "benchmarks/m0d83a1568c-famheavy-5line-20graphs/verification_summary.json",
+   "revision": null
+  },
+  {
+   "id": "m0d83a1568c-famheavy-5line-20graphs-verify",
+   "title": "M0d83a1568c FamHeavy 5-line n_l^0 graphs, all 20 targets (qqbar 5, gg 15; release with label) · standard-library verifier: pins, counts, labels, outward rounding, zero floor, chart transport, producer-record digests, overlap guard",
+   "path": "benchmarks/m0d83a1568c-famheavy-5line-20graphs/verify.py",
+   "revision": null
+  },
+  {
+   "id": "m0d83a1568c-famheavy-5line-20graphs-manifest",
+   "title": "M0d83a1568c FamHeavy 5-line n_l^0 graphs, all 20 targets (qqbar 5, gg 15; release with label) · manifest: input pins and per-graph value and producer-record digests",
+   "path": "benchmarks/m0d83a1568c-famheavy-5line-20graphs/manifest.json",
+   "revision": null
+  }
+ ],
+ "labels": {
+  "producer_model": "Claude Opus 5.5",
+  "reviewer_model": "GPT 6.3 Astra",
+  "verdict": "PASS-WITH-FINDINGS",
+  "release_authorization": "AUTHORIZED for public benchmark release by the pin-reconciliation addendum of the independent certification (GPT 6.3 Astra, PASS-WITH-FINDINGS): 20 release-with-label (5 qqbar + 15 gg), 0 plain release, 0 withheld; the 84-master FamHeavy N = 40 bank is release-with-label. Addendum amendment: Supersedes prior withholding only for these exact pins. Prior scientific gates incorporated by reference, not rerun. Global labels apply to all releases.",
+  "scope_note": "Scope note: this package publishes all 20 FamHeavy 5-line targets of M0d83a1568c (qqbar D189, D388, D332, D329, D584 in qqbar-two_loop_born-0; gg D0726, D1756, D1825, D1243, D3416, D3420, D1240, D3641, D3672, D3675, D2972, D3283, D1365, D1453, D1460 in gg-two_loop_born-0): 20 / 20 = 100.0% of the FamHeavy 5-line targets. 17 graphs reuse the producer's first-run reductions byte for byte and 3 (D1365, D1453, D1460) were exported, reduced and verified in the v2 run; all 20 are contracted on the v2 N = 40 bank. 101 of the 164 n_l^0 graphs of M0d83a1568c are public after this package and 63 remain open.",
+  "standing_labels": [
+   "archived500 only",
+   "upstream binary64 kinematic rounding excluded",
+   "epsilon one beyond science orders",
+   "17 earlier reductions reused by producer and independently checked here",
+   "producer used 62-bit primes and shared construction engine",
+   "producer exporter admission used estimates with live CPU guard",
+   "serialization required for stored coefficients",
+   "numerical zero components may differ by more than half a printed unit",
+   "Single numerator exporter. No independent second numerator export.",
+   "188 numerical-zero components exceed 0.5 printed ULP and remain covered by absolute uncertainties.",
+   "Stored .99e coefficients require the 1e-99 serialization allowance. The unserialized N=40 alias estimate does not cover decimal rounding. 270 strict exceedances, zero with serialization."
+  ],
+  "standing_notes": [
+   "Pin reconciliation: the original independent certification record withheld the bank and all 20 graphs because the bank digest supplied with the review request (85b7ff63f587d0e190453e7b69158d26333c8f969a7756f58a40ccd81a6d655d) differed in 2 hex positions from the observed file and the producer's pin (85b7ff63f587d0e190453e7b76158d26333c8f969a7756f58a40ccd81a6d655d). The pin-reconciliation addendum (PASS-WITH-FINDINGS) re-checked all five file hashes, rejected the mistyped digest and a 1-hex-digit variant as SHA-256 mismatches, and supersedes the withholding only for these exact pins; the prior scientific gates are incorporated by reference and not rerun.",
+   "Single numerator exporter standing label: all 20 numerator exports come from the repository's single numerator exporter implementation (17 first-run exports reused byte for byte, 3 v2 exports); the reviewer's independent algebra starts from these exported words. No independent second numerator export exists.",
+   "Exporter controls: 8 graphs (D3420, D3672, D3675, D2972, D3283, D1365, D1453, D1460) detect 7 of 8 built-in exporter controls; in every case the single undetected control is the colour-pivot-0 density scaling, a structural null because colour pivot 0 carries 0 words (the table is unchanged when scaled). All non-vacuous controls, including those on the first word-carrying (active) colour pivot, are detected on all 20 graphs; the other 12 graphs detect 8 of 8.",
+   "Numerical-zero ULP note: 188 numerical-zero components (in 144 numerical-zero complex entries) differ from the reviewer's 160-digit recomputation by more than 0.5 printed ULP (per graph: D189 16, D388 16, D332 16, D329 8, D584 0, D0726 16, D1756 16, D1825 20, D1243 16, D3416 16, D3420 16, D1240 8, D3641 8, D3672 8, D3675 8, D2972 0, D3283 0, D1365 0, D1453 0, D1460 0); all are covered by their absolute uncertainties (maximum |component| / u_abs 3.016e-06) and 0 non-zero components miss by more than 0.5 ULP.",
+   "Serialization allowance (.99e): the stored master coefficients of the N = 40 bank are serialized with a 1e-99 relative allowance. Against the unserialized N = 40 alias estimate alone 270 coefficients exceed (worst ratio 1.258e+14 at master 18, eps^1); with the serialization allowance the worst master ratio is 0.411 (master 4, eps^1) and 0 coefficients exceed. The first-run (N = 20) comparison peaks at 0.704 and the batch A crossed-19 bank comparison at 0.7035 over 480 checks (0 exceedances).",
+   "D189/D376 magnitude coincidence (non-match): the D189 Re(eps^-2) coefficient 6.587952753544642802211449521850413529771491275e-7 (identical in all 4 charts, since eps^-2 is its leading non-vanishing order) agrees in all 45 printed significant digits in magnitude with the published eps^-1 value -6.58795275354464280221144952185041352977149127e-7 of D376 (qqbar-two_loop_born-0, family M292c53ee32, benchmarks/m292c53ee32-b46-batchA-bank), whose eps^-2 coefficient is exactly zero. The signs are opposite and the Laurent orders differ (eps^-2 vs eps^-1), so no published coefficient is equal to a coefficient of this package and no crossing claim is made: 16 printed occurrences x 4 charts = 64 unsigned component pairs, 0 signed matches. Reviewer explanation: Four charts times 16 printed occurrences. D189 at order minus two is positive. D376 at order minus one is negative and has exactly zero double pole. Crossing by external permutation preserves epsilon powers and cannot map these leading terms. No equal signed coefficient or crossing claim. Four-digit floor magnitudes cannot establish 16 significant digits.",
+   "Producer precision item: the producer recorded the independent confirmation of the N = 40 aliasing level as unmet pending cross-model certification; the independent certification then rechecked all 1680 stored route-A entries with its own fixed-point Taylor solver (no producer flow imports) and certified the bank with the serialization label.",
+   "Reuse: 17 graphs reuse the first-run reductions and fresh-prime verifications byte for byte (independently re-checked by the reviewer); D1365, D1453 and D1460 were exported, reduced and verified in the v2 run. The 17 reused graphs supersede their first-run (N = 20) values, which were never published.",
+   "Supplementary eps^1 is available for all 20 graphs in all 4 charts (eps1_beyond_science_orders); eps^-8..eps^-5 are kept as |value| and u_abs (vanishing_orders_m8_to_m5) and vanish within u_abs.",
+   "Metadata references: the 20 stable ids appear without values in 95 places under benchmarks/ (15 topology routes in a gzip routing fixture of benchmarks/gg-factorized-top-current and 80 inventory or deferred-status records in the identity and results files of benchmarks/m0d83a1568c-batchB-5line-9graphs and benchmarks/m0d83a1568c-batchB2-5line-10graphs) and in the dashboard's own status tables (40, not_started); 0 published value-bearing records exist for them.",
+   "Chart labels: the producer results file already uses the public chart names raw|mu=mt, exp|mu=mt, raw|mu2=1 and exp|mu2=1; the numbers and their layout are copied verbatim."
+  ],
+  "label_rule": "Every graph inherits all 11 standing labels of the pin-reconciliation addendum plus its per-graph additional_labels (D189: opposite sign at a different pole order from D376; D3420, D3672, D3675, D2972, D3283, D1365, D1453, D1460: 7 of 8 exporter controls); the master bank carries the serialization label. All 20 graphs are released with label; none is withheld.",
+  "bank_labels": [
+   "Stored .99e coefficients require the 1e-99 serialization allowance. The unserialized N=40 alias estimate does not cover decimal rounding. 270 strict exceedances, zero with serialization."
+  ],
+  "additional_labels_by_graph": {
+   "D189": [
+    "opposite sign at a different pole order from D376"
+   ],
+   "D388": [],
+   "D332": [],
+   "D329": [],
+   "D584": [],
+   "D0726": [],
+   "D1756": [],
+   "D1825": [],
+   "D1243": [],
+   "D3416": [],
+   "D3420": [
+    "7 of 8 exporter controls detected. Colour pivot 0 carries no words."
+   ],
+   "D1240": [],
+   "D3641": [],
+   "D3672": [
+    "7 of 8 exporter controls detected. Colour pivot 0 carries no words."
+   ],
+   "D3675": [
+    "7 of 8 exporter controls detected. Colour pivot 0 carries no words."
+   ],
+   "D2972": [
+    "7 of 8 exporter controls detected. Colour pivot 0 carries no words."
+   ],
+   "D3283": [
+    "7 of 8 exporter controls detected. Colour pivot 0 carries no words."
+   ],
+   "D1365": [
+    "7 of 8 exporter controls detected. Colour pivot 0 carries no words."
+   ],
+   "D1453": [
+    "7 of 8 exporter controls detected. Colour pivot 0 carries no words."
+   ],
+   "D1460": [
+    "7 of 8 exporter controls detected. Colour pivot 0 carries no words."
+   ]
+  },
+  "addendum_failed_or_unmet_first": [],
+  "review_failed_or_unmet_first": [
+   "Supplied bank digest differs from both the observed file and the pinned milestone. No release against that pin.",
+   "Literal identifier absence fails. All 95 references are metadata only. No published values for these identifiers."
+  ],
+  "producer_failed_or_unmet_first": [
+   "none unmet: G1 (140/140 flows, >= 80 d on all 24 crossed 5-line masters, 0 shortfalls against the batch A crossed-19 bank), G2 (3/3 exported, reduced, verified), G3 (20/20 contracted, 0 shortfalls), G4 (4/4 controls fire)",
+   "NOTE (v2 vs v1, question answered): no first-run N = 20 master exceeds its full first-run allowance (10 alias + AB + 1e-60 serialization; max ratio 0.704 over 672 checks). The 10 alias + AB part alone is exceeded at 2 coefficients of master 18 (3-line, mask 224, eps^0 and eps^2; ratios 1.247, 1.675) - the same master and orders found in the block-250 v2 reference run; no 5-line master is affected (max ratio to the first-run u 2.28e-01)",
+   "NOTE (G4/NC2 exporter built-in controls): 7/8 detected for D1365, D1453, D1460 (new) and D2972, D3283, D3420, D3672, D3675 (first-run exports); in every case the single undetected control is the colour-pivot-0 density scaling, vacuous because pivot 0 carries 0 words; no control was skipped; all non-vacuous controls detected",
+   "UNMET (independent precision check): the ~1e-84..1e-107 aliasing of the N = 40 bank is supported by producer diagnostics only (N = 20 odd vs even vs N = 40, calibration, synthetic 640-bit DFT test); the only external reference (the batch A crossed-19 bank) uses the same N = 20 odd circle and cannot confirm beyond ~1e-60; cross-model certification is pending",
+   "DEVIATION (admission): per-graph exporter caps of 2,000 CPU-s (x3 in parallel) exceed the 5,600 CPU-s hard cap if reserved, so steps were admitted on preregistered estimates + live CPU, with the hard cap enforced by a live-CPU guard (never triggered; no refusals)",
+   "NOTE (reuse): reductions and fresh-prime verifications of the 17 first-run graphs are reused byte for byte from the first (N = 20) run (not recomputed); only their contraction against the v2 bank is new",
+   "NOTE (primes): the task says 64-bit; the verification primes are 62-bit primes (fit 64-bit words), as in the first run",
+   "NOTE (verifier independence): the fresh-prime verifier runs the same compiled modular IBP engine as the construction, unpruned, at primes and eps points disjoint from construction",
+   "NOTE (cores): the producer's pinned CPU cores were shared with unrelated processes (wall times inflated; CPU accounting is per process)",
+   "EXCLUSION: uncertainties exclude upstream binary64 rounding of the archived500 kinematics (m_t = binary64(173.3))"
+  ],
+  "producer_results_failed_or_unmet_first": [
+   "none"
+  ],
+  "cross_id_overlap": {
+   "files_scanned": 6191,
+   "graph_id_overlap": 0,
+   "previously_published_family_keys": 67,
+   "signed_matches_above_16_digits": 0,
+   "unsigned_matches_above_16_digits": 64,
+   "unsigned_explained_by_D189_D376_coincidence": 64,
+   "unexplained_matches_above_16_digits": 0,
+   "max_common_significant_digits_elsewhere": 15,
+   "match_threshold_significant_digits": 17,
+   "published_value_bearing_records": 0,
+   "scope": "every git-tracked file of the repository at base revision 1cdc0f1e, gzip members decompressed"
+  },
+  "d189_d376_magnitude_coincidence": "D189/D376 magnitude coincidence (non-match): the D189 Re(eps^-2) coefficient 6.587952753544642802211449521850413529771491275e-7 (identical in all 4 charts, since eps^-2 is its leading non-vanishing order) agrees in all 45 printed significant digits in magnitude with the published eps^-1 value -6.58795275354464280221144952185041352977149127e-7 of D376 (qqbar-two_loop_born-0, family M292c53ee32, benchmarks/m292c53ee32-b46-batchA-bank), whose eps^-2 coefficient is exactly zero. The signs are opposite and the Laurent orders differ (eps^-2 vs eps^-1), so no published coefficient is equal to a coefficient of this package and no crossing claim is made: 16 printed occurrences x 4 charts = 64 unsigned component pairs, 0 signed matches. Reviewer explanation: Four charts times 16 printed occurrences. D189 at order minus two is positive. D376 at order minus one is negative and has exactly zero double pole. Crossing by external permutation preserves epsilon powers and cannot map these leading terms. No equal signed coefficient or crossing claim. Four-digit floor magnitudes cannot establish 16 significant digits."
+ },
+ "dashboard_moves": {
+  "integral_family": "M0d83a1568c",
+  "new_graph_count": 20,
+  "applies_after": [
+   "benchmarks/m8fe7e9b8b1-batchA-crossed17",
+   "benchmarks/m0d83a1568c-batchC2-6line-2graphs",
+   "benchmarks/m8fe7e9b8b1-batchA-crossed-final18",
+   "benchmarks/m8fe7e9b8b1-batchB2-5line-3graphs",
+   "benchmarks/m8fe7e9b8b1-batchB1-5line-6graphs"
+  ],
+  "cells": {
+   "gg-two_loop_born-0": {
+    "new": 15,
+    "complete_before": 1560,
+    "complete_after": 1575,
+    "total": 3313
+   },
+   "qqbar-two_loop_born-0": {
+    "new": 5,
+    "complete_before": 376,
+    "complete_after": 381,
+    "total": 639
+   }
+  },
+  "public_two_loop": {
+   "complete_before": 2466,
+   "complete_after": 2486,
+   "total": 4482
+  },
+  "family_M0d83a1568c": {
+   "public_before": 81,
+   "public_after": 101,
+   "total": 164,
+   "famheavy_5line_public_after": 20,
+   "famheavy_5line_total": 20
+  },
+  "graphs": [
+   {
+    "stable_id": "c7b77b66b50c59357e0ee7e826ed9ba0",
+    "cell": "qqbar-two_loop_born-0",
+    "display_name": "D189",
+    "from": "not_started",
+    "to": "complete (release with label)"
+   },
+   {
+    "stable_id": "91398352d25699888fa9fdd1b8544ea7",
+    "cell": "qqbar-two_loop_born-0",
+    "display_name": "D388",
+    "from": "not_started",
+    "to": "complete (release with label)"
+   },
+   {
+    "stable_id": "cc1dcf71c70549b60386e3c6e3ad9cf9",
+    "cell": "qqbar-two_loop_born-0",
+    "display_name": "D332",
+    "from": "not_started",
+    "to": "complete (release with label)"
+   },
+   {
+    "stable_id": "898bb8326641d44083a93d12b1d7608b",
+    "cell": "qqbar-two_loop_born-0",
+    "display_name": "D329",
+    "from": "not_started",
+    "to": "complete (release with label)"
+   },
+   {
+    "stable_id": "1b9d6769b546d2de95d80c63809db21d",
+    "cell": "qqbar-two_loop_born-0",
+    "display_name": "D584",
+    "from": "not_started",
+    "to": "complete (release with label)"
+   },
+   {
+    "stable_id": "f4becd0a161c51372d46de9e9b293f4a",
+    "cell": "gg-two_loop_born-0",
+    "display_name": "D0726",
+    "from": "not_started",
+    "to": "complete (release with label)"
+   },
+   {
+    "stable_id": "e494447df9544c9df1a098d5fa6cac8a",
+    "cell": "gg-two_loop_born-0",
+    "display_name": "D1756",
+    "from": "not_started",
+    "to": "complete (release with label)"
+   },
+   {
+    "stable_id": "472563274fcda24f9d0be352c1ddb55c",
+    "cell": "gg-two_loop_born-0",
+    "display_name": "D1825",
+    "from": "not_started",
+    "to": "complete (release with label)"
+   },
+   {
+    "stable_id": "1ab0b7f40b332118da3f02a0aa7f34cf",
+    "cell": "gg-two_loop_born-0",
+    "display_name": "D1243",
+    "from": "not_started",
+    "to": "complete (release with label)"
+   },
+   {
+    "stable_id": "399410554a043130f0dfdab19bbb7d85",
+    "cell": "gg-two_loop_born-0",
+    "display_name": "D3416",
+    "from": "not_started",
+    "to": "complete (release with label)"
+   },
+   {
+    "stable_id": "781e1246eff16598173953d0e0eb8ad1",
+    "cell": "gg-two_loop_born-0",
+    "display_name": "D3420",
+    "from": "not_started",
+    "to": "complete (release with label)"
+   },
+   {
+    "stable_id": "7473f2d4e30d2ee66d725ce6b0dd5705",
+    "cell": "gg-two_loop_born-0",
+    "display_name": "D1240",
+    "from": "not_started",
+    "to": "complete (release with label)"
+   },
+   {
+    "stable_id": "9065dde92d88a57b106a6cea7348fcc6",
+    "cell": "gg-two_loop_born-0",
+    "display_name": "D3641",
+    "from": "not_started",
+    "to": "complete (release with label)"
+   },
+   {
+    "stable_id": "ef5ff0dc5ec3cee11ca4cd78a8a4a274",
+    "cell": "gg-two_loop_born-0",
+    "display_name": "D3672",
+    "from": "not_started",
+    "to": "complete (release with label)"
+   },
+   {
+    "stable_id": "0e425adbef95652d248dd61c2ff6876c",
+    "cell": "gg-two_loop_born-0",
+    "display_name": "D3675",
+    "from": "not_started",
+    "to": "complete (release with label)"
+   },
+   {
+    "stable_id": "36b2e03ecd0881c472e96e593eec906d",
+    "cell": "gg-two_loop_born-0",
+    "display_name": "D2972",
+    "from": "not_started",
+    "to": "complete (release with label)"
+   },
+   {
+    "stable_id": "24d4f76800c7c7e0f63196a088769a21",
+    "cell": "gg-two_loop_born-0",
+    "display_name": "D3283",
+    "from": "not_started",
+    "to": "complete (release with label)"
+   },
+   {
+    "stable_id": "802baeb4d3bf2b45ff24dd60df9ec0ea",
+    "cell": "gg-two_loop_born-0",
+    "display_name": "D1365",
+    "from": "not_started",
+    "to": "complete (release with label)"
+   },
+   {
+    "stable_id": "0c4681a5f155b0814da30348cb1ba13a",
+    "cell": "gg-two_loop_born-0",
+    "display_name": "D1453",
+    "from": "not_started",
+    "to": "complete (release with label)"
+   },
+   {
+    "stable_id": "0609c2b96584f6b19c539e14d9a91dc2",
+    "cell": "gg-two_loop_born-0",
+    "display_name": "D1460",
+    "from": "not_started",
+    "to": "complete (release with label)"
+   }
+  ]
+ }
+}
