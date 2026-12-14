@@ -1,0 +1,681 @@
+{
+ "schema": "m0d83a1568c-batchB2-5line-10graphs/verification-summary/v1",
+ "package": "benchmarks/m0d83a1568c-batchB2-5line-10graphs",
+ "verifier": "verify.py (Python 3 standard library only, offline, writes nothing unless --write-summary)",
+ "scope": "10 n_l^0 graphs (8 gg-two_loop_born-0 + 2 qqbar-two_loop_born-0), family M0d83a1568c batch B2 (six-line tops reducing onto 5-line master blocks 248, 181/229, 179/227 and the earlier blocks 217, 151/199), archived 500 GeV point, key (stable_id, cell), 4 charts x eps^-4..eps^0 (200 science entries) + eps^1 (40) + eps^-8..eps^-5 (160)",
+ "producer_model": "Claude Opus 5.5",
+ "independent_reviewer_model": "GPT 6.3 Astra",
+ "verdict": "PASS-WITH-FINDINGS",
+ "dispositions": {
+  "release-with-label": 10,
+  "release": 0,
+  "withhold": 0
+ },
+ "post_dashboard_counts": [
+  2387,
+  4482
+ ],
+ "standing_labels": [
+  "Gauge-dependent single graph in Feynman gauge. No amplitude or cell completion claim.",
+  "Archived 500 GeV point only. Bare, unaveraged signed complex Born interference in inverse square GeV with unit couplings and the factor two included.",
+  "Dimensional scheme fixed to ’t Hooft–Veltman. Raw and exponential measures at top mass and one GeV.",
+  "Empirical numerical allowances include ten times the alias estimate and exclude upstream binary64 kinematic rounding. Numerical zeros are consistent with zero within allowance.",
+  "Exporter cross-checks share the numerator implementation. No second independent numerator code.",
+  "Printed digits beyond the stated allowance are informational. Science orders are minus four through zero."
+ ],
+ "findings": {
+  "a_shared_3line_master_18_exceeds_10x_alias_estimate": {
+   "statement": "The finite term of the shared three-line master 18 (mass squared 2343056035488559/4503599627370496) differs from its analytic value by 4.425e-60, which is 1.2471 times the tenfold alias estimate alone. Including the master serialization term the ratio is 0.70350, so the analytic value lies within the allowance. Substituting the analytic value changes no graph by more than 1.362e-15 of its printed u_abs (largest: D3642, exp|mu=mt, eps^0). Standing label 4.",
+   "master": 18,
+   "lines": 3,
+   "absolute_error": "4.4248e-60",
+   "alias_only_ratio": "1.2471",
+   "including_serialization_ratio": "0.70350",
+   "max_graph_effect_of_u_abs": "1.362e-15",
+   "max_graph_effect_at": {
+    "graph": "D3642",
+    "chart": "exp|mu=mt",
+    "order": 0
+   },
+   "independent_ode": {
+    "precision_fractional_bits": 672,
+    "radii": [
+     "1/1024",
+     "1/16384"
+    ],
+    "samples": [
+     20,
+     16
+    ],
+    "new_master_coefficients_checked": 110,
+    "max_new_fraction_of_10x_alias": "0.2346",
+    "matrix_checks": 376,
+    "row_quotient_checks": 1788,
+    "mismatches": 0,
+    "max_boundary_scaled_error": "6.194e-166",
+    "shared_with_earlier_reviews_max_scaled_difference": "7.675e-70",
+    "shared_component": "infinity-series solver"
+   }
+  },
+  "b_print_digits_vs_160_digit_recomputation": {
+   "statement": "21 imaginary components on 7 graphs (D0735 5, D334 3, D3437 4, D3459 3, D1245 3, D330 2, D3642 1) differ from the reviewer's 160-digit recomputation by more than half a printed ULP of the 46-digit print (0.52 to 243.793 ULP; the producer worked at 100 digits). All lie strictly within u_abs: the largest difference is 3.51621e-52 of its printed allowance. Printed digits beyond the allowance are informational (standing label 6).",
+   "components": 21,
+   "component": "im",
+   "graphs": 7,
+   "per_graph": {
+    "D0735": 5,
+    "D334": 3,
+    "D3437": 4,
+    "D3459": 3,
+    "D1245": 3,
+    "D330": 2,
+    "D3642": 1
+   },
+   "max_printed_ulps": "243.793",
+   "max_fraction_of_u_abs": "3.51621e-52",
+   "columns": [
+    "graph",
+    "chart",
+    "order",
+    "test",
+    "component",
+    "ULPs",
+    "absolute_component_difference_over_printed_u"
+   ],
+   "rows": [
+    [
+     "D0735",
+     "exp|mu=mt",
+     -3,
+     "rounding",
+     "im",
+     5.969551109929709,
+     2.7765353999673064e-53
+    ],
+    [
+     "D0735",
+     "exp|mu=mt",
+     -2,
+     "rounding",
+     "im",
+     237.27574154344785,
+     4.008036174720403e-53
+    ],
+    [
+     "D0735",
+     "raw|mu=mt",
+     -3,
+     "rounding",
+     "im",
+     5.469397501161132,
+     1.9961304748763256e-53
+    ],
+    [
+     "D0735",
+     "raw|mu=mt",
+     -2,
+     "rounding",
+     "im",
+     243.79289335323858,
+     3.932143441181267e-53
+    ],
+    [
+     "D0735",
+     "raw|mu2=1",
+     -2,
+     "rounding",
+     "im",
+     0.5234077034245675,
+     1.0972907828607285e-52
+    ],
+    [
+     "D334",
+     "exp|mu=mt",
+     -3,
+     "rounding",
+     "im",
+     2.5607730872632892,
+     1.718639655881402e-52
+    ],
+    [
+     "D334",
+     "raw|mu=mt",
+     -3,
+     "rounding",
+     "im",
+     2.165172668147273,
+     1.1640713269608995e-52
+    ],
+    [
+     "D334",
+     "raw|mu=mt",
+     -2,
+     "rounding",
+     "im",
+     3.351434113233017,
+     6.571439437711798e-55
+    ],
+    [
+     "D3437",
+     "exp|mu=mt",
+     -3,
+     "rounding",
+     "im",
+     5.555612085374351,
+     3.516210180616678e-52
+    ],
+    [
+     "D3437",
+     "exp|mu=mt",
+     -2,
+     "rounding",
+     "im",
+     13.049841567415886,
+     2.5587924641991932e-54
+    ],
+    [
+     "D3437",
+     "raw|mu=mt",
+     -3,
+     "rounding",
+     "im",
+     5.466202992283849,
+     2.832229529680751e-52
+    ],
+    [
+     "D3437",
+     "raw|mu=mt",
+     -2,
+     "rounding",
+     "im",
+     7.153377994448222,
+     1.4026231361663182e-54
+    ],
+    [
+     "D3459",
+     "exp|mu=mt",
+     -2,
+     "rounding",
+     "im",
+     2.786191746885912,
+     5.539148602158871e-55
+    ],
+    [
+     "D3459",
+     "raw|mu=mt",
+     -3,
+     "rounding",
+     "im",
+     4.391792177488522,
+     7.015642456051952e-53
+    ],
+    [
+     "D3459",
+     "raw|mu=mt",
+     -2,
+     "rounding",
+     "im",
+     2.1474724328637107,
+     4.227307938708092e-55
+    ],
+    [
+     "D1245",
+     "raw|mu=mt",
+     -3,
+     "rounding",
+     "im",
+     3.4569097998324687,
+     6.096842680480544e-53
+    ],
+    [
+     "D1245",
+     "raw|mu=mt",
+     -2,
+     "rounding",
+     "im",
+     0.8261419556635183,
+     1.6391705469514253e-55
+    ],
+    [
+     "D1245",
+     "exp|mu2=1",
+     -2,
+     "rounding",
+     "im",
+     0.5227359053298529,
+     9.538976374632353e-54
+    ],
+    [
+     "D330",
+     "exp|mu=mt",
+     -2,
+     "rounding",
+     "im",
+     0.8011757781437081,
+     9.594919498727043e-54
+    ],
+    [
+     "D330",
+     "raw|mu=mt",
+     -2,
+     "rounding",
+     "im",
+     5.009111676470945,
+     5.323179252360197e-54
+    ],
+    [
+     "D3642",
+     "raw|mu=mt",
+     -2,
+     "rounding",
+     "im",
+     0.7332224892419671,
+     7.25962860635611e-54
+    ]
+   ],
+   "review_scope": {
+    "decimal_digits": 170,
+    "mpmath_digits": 160,
+    "audited_entries": 400,
+    "science_entries": 200,
+    "vanishing_entries": 160,
+    "eps1_entries": 40,
+    "transport_checks": 1200,
+    "transport_max_ratio": "0.0644",
+    "component_shortfalls": 0,
+    "modulus_shortfalls": 0,
+    "zero_floor_violations": 0,
+    "transport_violations": 0,
+    "vanishing_exceedances": 0
+   }
+  },
+  "c_single_implementation_numerator_checks": {
+   "statement": "Numerators come from a single implementation (shared family operators, seed enumeration, fixed-point helpers, singularity locations and infinity-series solver). Exporter checks: C1 (modular direct Feynman-rule evaluation) 0 mismatches on 10 of 10 graphs; C2 (binary64) worst scaled error 5.878e-15 (D3642). The reviewer replayed the exporter on 4 graphs (D330, D334, D3459, D3642): exact requests equal, 0 C1 mismatches, C2 worst 5.925e-15. The colour-pivot control 'first colour-pivot density x 9/8' is not detected for D3459 because the first pivot does not carry that graph; the variant that perturbs the carrying pivot (index 1) is detected. Reductions were re-checked with a separate sparse C++ reducer that does not use the producer's compiled IBP engine: 40 of 40 graph-point checks, 0 mismatches. No second, independently written numerator code exists (standing label 5).",
+   "C1_mismatches": "0/10",
+   "C2_max_producer": "5.878e-15",
+   "C2_max_producer_graph": "D3642",
+   "C2_max_reviewer_replays": "5.925e-15",
+   "reviewer_exporter_replays": [
+    "D330",
+    "D334",
+    "D3459",
+    "D3642"
+   ],
+   "pivot_controls": {
+    "first_pivot_density_x_9_over_8_on_D3459": "not detected (pivot does not carry D3459)",
+    "carrying_pivot_index_1_x_9_over_8_on_D3459": "detected"
+   },
+   "independent_ibp_graph_point_checks": 40,
+   "independent_ibp_mismatches": 0
+  },
+  "d_six_line_tops_five_line_master_blocks": {
+   "statement": "All ten graph tops have six lines, while their highest required master blocks have five lines: block 248 (D334, D3437, D3459, D1245), blocks 181/229 (D330, D1241, D3642), blocks 179/227 (D3208); D0735 (block 217) and D1396 (blocks 151/199) use only blocks flowed for benchmarks/m0d83a1568c-batchB-5line-9graphs. Reduction onto these masters does not imply six-line master coverage.",
+   "graph_top_lines": 6,
+   "highest_master_block_lines": 5,
+   "blocks": {
+    "248": [
+     "D334",
+     "D3437",
+     "D3459",
+     "D1245"
+    ],
+    "181/229": [
+     "D330",
+     "D1241",
+     "D3642"
+    ],
+    "179/227": [
+     "D3208"
+    ],
+    "217 (earlier)": [
+     "D0735"
+    ],
+    "151/199 (earlier)": [
+     "D1396"
+    ]
+   }
+  },
+  "e_open_targets_excluded_and_binary64_rounding_excluded": {
+   "statement": "The remaining three FamId targets of the census, D3009 (gg, blocks 182/230 not flowed), D1314 (gg) and D557 (qqbar) (7-line tops needing the 6-line blocks 183/231, which did not converge within the producer's cap), stay open and are not in this package; so do the 42 crossed-chart graphs (22 FamHeavy, 10 FamBeamHeavy, 10 FamBeam) listed in deferred_graphs. u_abs excludes the upstream binary64 rounding of the archived kinematics (m_t = binary64(173.3) GeV and the archived momenta); the values are exact functions of those binary64 inputs (standing label 4).",
+   "open_famid_targets": [
+    "D1314",
+    "D3009",
+    "D557"
+   ],
+   "open_crossed_chart_graphs": 42,
+   "m_t_GeV_exact": "3048725841497293/17592186044416"
+  }
+ },
+ "checks": {
+  "manifest_and_pins": {
+   "pass": true,
+   "compared": 12,
+   "measured": {
+    "manifest_lines": 7,
+    "manifest_json_file_pins": 5,
+    "input_pins": 6
+   }
+  },
+  "schema": {
+   "pass": true,
+   "compared": 161,
+   "measured": {
+    "json_files": 4,
+    "charts": [
+     "raw|mu=mt",
+     "exp|mu=mt",
+     "raw|mu2=1",
+     "exp|mu2=1"
+    ],
+    "science_orders": "eps^-4..eps^0",
+    "kept_orders": "eps^-8..eps^1"
+   }
+  },
+  "identity_and_counts": {
+   "pass": true,
+   "compared": 55,
+   "measured": {
+    "graphs": 10,
+    "per_cell": {
+     "gg-two_loop_born-0": 8,
+     "qqbar-two_loop_born-0": 2
+    },
+    "duplicates": 0,
+    "public_two_loop_counts": "2377 -> 2387 / 4482 (53.3%)",
+    "gg-two_loop_born-0": "1494 -> 1502 / 3313",
+    "qqbar-two_loop_born-0": "353 -> 355 / 639",
+    "open_famid_targets": [
+     "D1314",
+     "D3009",
+     "D557"
+    ],
+    "deferred_open_excluded": {
+     "FamId": 3,
+     "FamHeavy": 22,
+     "FamBeamHeavy": 10,
+     "FamBeam": 10
+    }
+   }
+  },
+  "labels_credits_findings": {
+   "pass": true,
+   "compared": 38,
+   "measured": {
+    "standing_labels": 6,
+    "producer": "Claude Opus 5.5",
+    "independent_reviewer": "GPT 6.3 Astra",
+    "verdict": "PASS-WITH-FINDINGS",
+    "findings": 5
+   }
+  },
+  "findings_content": {
+   "pass": true,
+   "compared": 101,
+   "measured": {
+    "master_18": {
+     "alias_only_ratio": "1.2471",
+     "including_serialization_ratio": "0.70350",
+     "max_graph_effect_of_u_abs": "1.362e-15"
+    },
+    "rounding_components": 21,
+    "rounding_graphs": 7,
+    "max_rounding_fraction_of_u_abs": "3.51621e-52",
+    "graph_tops_six_lines": 10,
+    "open_famid_targets": [
+     "D1314",
+     "D3009",
+     "D557"
+    ]
+   }
+  },
+  "values_verbatim_digests": {
+   "pass": true,
+   "compared": 11,
+   "measured": {
+    "graph_digests": 10,
+    "rule": "sha256 of compact sorted ASCII JSON of {values, eps1_beyond_science_orders, vanishing_orders_m8_to_m5}; equal to the producer results file block by block"
+   }
+  },
+  "value_format": {
+   "pass": true,
+   "compared": 1680,
+   "measured": {
+    "entries": 240,
+    "exact_zero_components": 0,
+    "rule": "re, im with 46 significant digits (exact zeros print as 0.000...e-N); u_abs_35d, u_abs, u_rel, numerical_zero, parts present"
+   }
+  },
+  "outward_rounded_uncertainty": {
+   "pass": true,
+   "compared": 720,
+   "measured": {
+    "entries": 240,
+    "rule": "Decimal(u_abs) >= Decimal.from_float(float(u_abs)) >= Decimal(u_abs_35d) > 0; sum of printed parts <= u_abs_35d within 4-digit print rounding; u_rel = u_abs_35d/|z| within print rounding",
+    "worst_u_rel_print_deviation": "4.097e-4"
+   }
+  },
+  "zero_floor": {
+   "pass": true,
+   "compared": 312,
+   "measured": {
+    "numerical_zeros": 72,
+    "rule": "numerical_zero <=> re^2 + im^2 <= u_abs_35d^2 (exact Decimal); on zeros u_abs^2 >= re^2 + im^2"
+   }
+  },
+  "vanishing_orders_m8_to_m5": {
+   "pass": true,
+   "compared": 160,
+   "measured": {
+    "entries": 160,
+    "max_abs": "2.523e-55",
+    "rule": "|value| <= u_abs for eps^-8..eps^-5 in all 4 charts"
+   }
+  },
+  "constants": {
+   "pass": true,
+   "compared": 3,
+   "measured": {
+    "gamma_E_digits_checked": 50,
+    "L": "ln(1/m_t^2) = -1.031004839344312092303681578468e+1",
+    "m_t": "3048725841497293/17592186044416 = binary64(173.3)",
+    "decimal_precision": 120
+   }
+  },
+  "chart_transport": {
+   "pass": true,
+   "compared": 1440,
+   "measured": {
+    "ordered_chart_pairs": 12,
+    "target_orders": "eps^-4..eps^1",
+    "worst_deviation_over_allowance": "6.464e-2",
+    "rule": "series of exp((c_b - c_a) eps) times chart a equals chart b; c(raw|mu=mt) = -2 gamma_E, c(exp|mu=mt) = 0, c(raw|mu2=1) = 2L - 2 gamma_E, c(exp|mu2=1) = 2L, L = ln(1/m_t^2); allowance = u(b) + sum |g_k| u(a) + sum over eps^-8..eps^-5 of |g_k| (|value| + u)"
+   }
+  },
+  "summary_consistency": {
+   "pass": true,
+   "compared": 0,
+   "measured": {
+    "skipped": "write mode or negative control"
+   }
+  }
+ },
+ "negative_controls": [
+  {
+   "mode": "manifest_tamper",
+   "mutation": "README.md changed without re-pinning",
+   "detected": true,
+   "caught_by": [
+    "manifest_and_pins"
+   ]
+  },
+  {
+   "mode": "value_tamper",
+   "mutation": "last digit of one Re changed, MANIFEST re-pinned, value digest not",
+   "detected": true,
+   "caught_by": [
+    "values_verbatim_digests"
+   ]
+  },
+  {
+   "mode": "u_abs_minus_1ulp",
+   "mutation": "printed u_abs lowered by one unit in the last place",
+   "detected": true,
+   "caught_by": [
+    "outward_rounded_uncertainty"
+   ]
+  },
+  {
+   "mode": "zero_floor_breach",
+   "mutation": "numerical zero moved to twice its allowance",
+   "detected": true,
+   "caught_by": [
+    "zero_floor"
+   ]
+  },
+  {
+   "mode": "zero_flag_flip",
+   "mutation": "numerical_zero flag cleared on a numerical zero",
+   "detected": true,
+   "caught_by": [
+    "outward_rounded_uncertainty",
+    "zero_floor"
+   ]
+  },
+  {
+   "mode": "chart_transport_break",
+   "mutation": "one exp|mu2=1 eps^0 component shifted by 50 u_abs, all digests re-pinned",
+   "detected": true,
+   "caught_by": [
+    "chart_transport"
+   ]
+  },
+  {
+   "mode": "missing_graph",
+   "mutation": "last graph removed",
+   "detected": true,
+   "caught_by": [
+    "identity_and_counts"
+   ]
+  },
+  {
+   "mode": "duplicate_graph",
+   "mutation": "last graph replaced by a copy of the first",
+   "detected": true,
+   "caught_by": [
+    "identity_and_counts"
+   ]
+  },
+  {
+   "mode": "missing_standing_label",
+   "mutation": "sixth standing label removed from results.json",
+   "detected": true,
+   "caught_by": [
+    "labels_credits_findings"
+   ]
+  },
+  {
+   "mode": "graph_label_dropped",
+   "mutation": "one graph drops its first label",
+   "detected": true,
+   "caught_by": [
+    "labels_credits_findings"
+   ]
+  },
+  {
+   "mode": "readme_label_missing",
+   "mutation": "fifth standing label removed from README.md",
+   "detected": true,
+   "caught_by": [
+    "labels_credits_findings"
+   ]
+  },
+  {
+   "mode": "reviewer_credit_missing",
+   "mutation": "independent reviewer credit removed from README.md",
+   "detected": true,
+   "caught_by": [
+    "labels_credits_findings"
+   ]
+  },
+  {
+   "mode": "eps_m5_breach",
+   "mutation": "eps^-5 |value| set to three times its allowance",
+   "detected": true,
+   "caught_by": [
+    "vanishing_orders_m8_to_m5"
+   ]
+  },
+  {
+   "mode": "bad_schema",
+   "mutation": "results.json schema version changed",
+   "detected": true,
+   "caught_by": [
+    "schema"
+   ]
+  },
+  {
+   "mode": "cell_count_swap",
+   "mutation": "one qqbar graph relabelled as gg (9 + 1)",
+   "detected": true,
+   "caught_by": [
+    "identity_and_counts"
+   ]
+  },
+  {
+   "mode": "finding_dropped",
+   "mutation": "finding (c) removed from results.json",
+   "detected": true,
+   "caught_by": [
+    "labels_credits_findings"
+   ]
+  },
+  {
+   "mode": "verdict_changed",
+   "mutation": "review verdict changed to PASS in results.json",
+   "detected": true,
+   "caught_by": [
+    "labels_credits_findings"
+   ]
+  },
+  {
+   "mode": "deferred_overlap",
+   "mutation": "a released graph also listed as an open deferred graph",
+   "detected": true,
+   "caught_by": [
+    "identity_and_counts"
+   ]
+  },
+  {
+   "mode": "zero_flag_set",
+   "mutation": "numerical_zero flag set on a nonzero exp|mu=mt eps^0 entry",
+   "detected": true,
+   "caught_by": [
+    "zero_floor"
+   ]
+  },
+  {
+   "mode": "rounding_row_dropped",
+   "mutation": "one of the 21 finding (b) rounding rows removed",
+   "detected": true,
+   "caught_by": [
+    "findings_content"
+   ]
+  },
+  {
+   "mode": "master18_ratio_changed",
+   "mutation": "finding (a) master 18 alias-only ratio changed to 0.9000",
+   "detected": true,
+   "caught_by": [
+    "findings_content"
+   ]
+  },
+  {
+   "mode": "open_target_dropped",
+   "mutation": "open FamId target D557 removed from the deferred list",
+   "detected": true,
+   "caught_by": [
+    "identity_and_counts"
+   ]
+  }
+ ]
+}

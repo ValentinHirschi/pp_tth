@@ -1,0 +1,141 @@
+{
+ "schema": "m0d83a1568c-batchB2-5line-10graphs/catalogue-entries/v1",
+ "note": "Source rows in the schema of dashboard/catalogue.json 'sources' and the 10 status moves, for the dashboard steward to apply at the next recount, after the 9 moves of benchmarks/m0d83a1568c-batchB-5line-9graphs and the 19 moves of benchmarks/m0d83a1568c-batchA-crossed19. Every path is a FILE. 'revision' is the release commit, recorded in the release receipt (a file cannot name its own commit). Not applied to dashboard/ by this release.",
+ "sources": [
+  {
+   "id": "m0d83a1568c-batchB2-5line-10graphs-readme",
+   "title": "M0d83a1568c batch B2, 10 n_l^0 graphs with 5-line masters (gg 8, qqbar 2, release with label) · README: gauge-dependent single-graph values, archived 500 GeV event, 6 standing labels, findings, identity and dashboard move",
+   "path": "benchmarks/m0d83a1568c-batchB2-5line-10graphs/README.md",
+   "revision": null
+  },
+  {
+   "id": "m0d83a1568c-batchB2-5line-10graphs-results",
+   "title": "M0d83a1568c batch B2, 10 n_l^0 graphs with 5-line masters (gg 8, qqbar 2, release with label) · results: values, uncertainties, labels, findings, dispositions",
+   "path": "benchmarks/m0d83a1568c-batchB2-5line-10graphs/results.json",
+   "revision": null
+  },
+  {
+   "id": "m0d83a1568c-batchB2-5line-10graphs-identity",
+   "title": "M0d83a1568c batch B2, 10 n_l^0 graphs with 5-line masters (gg 8, qqbar 2, release with label) · identity: (stable_id, cell), dashboard snapshot, 45 open graphs",
+   "path": "benchmarks/m0d83a1568c-batchB2-5line-10graphs/identity.json",
+   "revision": null
+  },
+  {
+   "id": "m0d83a1568c-batchB2-5line-10graphs-verification",
+   "title": "M0d83a1568c batch B2, 10 n_l^0 graphs with 5-line masters (gg 8, qqbar 2, release with label) · verification summary written by verify.py: checks and negative controls",
+   "path": "benchmarks/m0d83a1568c-batchB2-5line-10graphs/verification_summary.json",
+   "revision": null
+  },
+  {
+   "id": "m0d83a1568c-batchB2-5line-10graphs-verify",
+   "title": "M0d83a1568c batch B2, 10 n_l^0 graphs with 5-line masters (gg 8, qqbar 2, release with label) · standard-library verifier: pins, counts, labels, outward rounding, zero floor, chart transport",
+   "path": "benchmarks/m0d83a1568c-batchB2-5line-10graphs/verify.py",
+   "revision": null
+  },
+  {
+   "id": "m0d83a1568c-batchB2-5line-10graphs-manifest",
+   "title": "M0d83a1568c batch B2, 10 n_l^0 graphs with 5-line masters (gg 8, qqbar 2, release with label) · manifest: input pins and per-graph value digests",
+   "path": "benchmarks/m0d83a1568c-batchB2-5line-10graphs/manifest.json",
+   "revision": null
+  }
+ ],
+ "dashboard_moves": {
+  "integral_family": "M0d83a1568c",
+  "new_graph_count": 10,
+  "applies_after": [
+   "benchmarks/m0d83a1568c-batchB-5line-9graphs",
+   "benchmarks/m0d83a1568c-batchA-crossed19"
+  ],
+  "cells": {
+   "gg-two_loop_born-0": {
+    "new": 8,
+    "complete_before": 1494,
+    "complete_after": 1502,
+    "total": 3313
+   },
+   "qqbar-two_loop_born-0": {
+    "new": 2,
+    "complete_before": 353,
+    "complete_after": 355,
+    "total": 639
+   }
+  },
+  "public_two_loop": {
+   "complete_before": 2377,
+   "complete_after": 2387,
+   "total": 4482
+  },
+  "graphs": [
+   {
+    "stable_id": "0b9e127d19567a71bc7bf8d3537989f4",
+    "cell": "gg-two_loop_born-0",
+    "display_name": "D0735",
+    "from": "not_started",
+    "to": "complete (release with label)"
+   },
+   {
+    "stable_id": "9a68c0570032aba5c12dd2aef571d5de",
+    "cell": "gg-two_loop_born-0",
+    "display_name": "D1396",
+    "from": "not_started",
+    "to": "complete (release with label)"
+   },
+   {
+    "stable_id": "7d6b361fc8655ae889c7541a7f4b846f",
+    "cell": "qqbar-two_loop_born-0",
+    "display_name": "D334",
+    "from": "not_started",
+    "to": "complete (release with label)"
+   },
+   {
+    "stable_id": "1023156366dd52ee3e6a731f244e206f",
+    "cell": "gg-two_loop_born-0",
+    "display_name": "D3437",
+    "from": "not_started",
+    "to": "complete (release with label)"
+   },
+   {
+    "stable_id": "cad7a9253cc0a5f44125e664da8050a1",
+    "cell": "gg-two_loop_born-0",
+    "display_name": "D3459",
+    "from": "not_started",
+    "to": "complete (release with label)"
+   },
+   {
+    "stable_id": "c6e79b46db4c52beae249fb79f33f861",
+    "cell": "gg-two_loop_born-0",
+    "display_name": "D1245",
+    "from": "not_started",
+    "to": "complete (release with label)"
+   },
+   {
+    "stable_id": "85d95b1b00515678aa448a07352aebc3",
+    "cell": "qqbar-two_loop_born-0",
+    "display_name": "D330",
+    "from": "not_started",
+    "to": "complete (release with label)"
+   },
+   {
+    "stable_id": "cb1e7d16641a7f0e6551d246b98b76d5",
+    "cell": "gg-two_loop_born-0",
+    "display_name": "D1241",
+    "from": "not_started",
+    "to": "complete (release with label)"
+   },
+   {
+    "stable_id": "423b31dc4f67e9692569efd7c3546874",
+    "cell": "gg-two_loop_born-0",
+    "display_name": "D3642",
+    "from": "not_started",
+    "to": "complete (release with label)"
+   },
+   {
+    "stable_id": "7058278f67002d0e8077a22d54825bf3",
+    "cell": "gg-two_loop_born-0",
+    "display_name": "D3208",
+    "from": "not_started",
+    "to": "complete (release with label)"
+   }
+  ]
+ }
+}
