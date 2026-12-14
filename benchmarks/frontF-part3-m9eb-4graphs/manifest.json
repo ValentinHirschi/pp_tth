@@ -1,0 +1,2368 @@
+{
+ "failed_or_unmet_first": [
+  "Release-time allow-list additions (disclosed, not hidden): the certification scanned fc30cbbc, before benchmarks/frontF-wave4-12graphs-m196db-m7eb6 (a547f750) and before this release. The re-scan finds new pole-order matches, each resolved to a distinct, non-isomorphic partner and added in P4_allow_list_release_time_additions: D3435/D3440 (M7eb61ca3e7, eps^-1 im, eps^-1 re, eps^-2 re); D3457/D3463 (M7eb61ca3e7, eps^-1 im, eps^-1 re, eps^-2 re); D3487/D3477 (M7eb61ca3e7, eps^-1 im, eps^-1 re, eps^-2 re); D3493/D3474 (M7eb61ca3e7, eps^-1 im, eps^-1 re, eps^-2 re); D3457/D3402 (M1f895bd8b0, eps^-2 re). Finite parts are never shared (eps^0 separated by at least 1.169e+2 x the combined u_abs).",
+  "Release-time overlap re-scan at a547f750 (the base of this release; it includes benchmarks/frontF-wave4-12graphs-m196db-m7eb6): one linear pass over 6,359 tracked files (4668 plain, 1682 gz, 9 xz; 2,638,321,640 bytes decoded, 0 read errors), tuple keys (decimal exponent, 11-digit prefix), Re and Im separately, every chart and order eps^-8..+1, all 59 graphs of the release at once; synthetic (plain, gzip, xz, bzip2, x10 mantissa) and real-container (plain, gzip, xz) positive controls fired. This package: 944 token matches at 12 or more digits (384 at 16 or more), all at pole orders and all inside the normalised allow-list; 0 eps^0 / eps^+1 matches; 0 numerical-zero-order matches; 0 undocumented matches.",
+  "Precision: worst eps^0 u_rel (max over the four charts) is 1.9926e-04 (D3487); every graph is at or below the 1e-3 release cut. Outward u_abs: all 160 chart x order entries carry the certified three-significant-digit outward u_abs and zero flags (value parity with the producer: 0 differences; 0 shortfalls; 0 zero-floor violations).",
+  "Dashboard not updated by this commit (by design): 4 pending moves for the dashboard steward after the moves of frontF-wave3-mc49b-4graphs, frontF-wave4-12graphs-m196db-m7eb6, frontF-m1f895-d3402-d3408-2graphs, frontJE-qqbar-md5b-d403-d417-eps0-2graphs; public two-loop 2,838 -> 2,842 / 4,482 (63.4%), open 1,644 -> 1,640."
+ ],
+ "schema": "frontF-part3-m9eb-4graphs/manifest/v1",
+ "producer_model": "Claude Opus 5.5",
+ "reviewer_models": [
+  "GPT 6.3 Astra"
+ ],
+ "release_steward_model": "Claude Opus 5.5",
+ "base_revision": "f71b74bc6b8864052a6154e845dd5a844eaf3660",
+ "overlap_scan_revision": "a547f750490d63b2e21df82af1408b047878b777",
+ "verdict": "4/4 release_shared_pole_allowlist, 0 withhold",
+ "inputs_sha256": {
+  "certification_release_manifest": "386ee2b2f288ea2831218060dce89e233e31ff16ef78accaca2fe7b05d5dc7cb",
+  "certification_milestone": "8c4ac0eb0fe56a01689d249bd89888e5391862cb9ab48e2d7807d35912581483",
+  "producer_results": "009b8db6219145ae064893063225444837c4245d36586ed38d4d49b20823ba61"
+ },
+ "inputs_note": "none of the pinned inputs is shipped; central values and route_AB are verbatim from the producer results; every u_abs and zero flag is the certified outward value (equal to the producer's); master banks are not shipped",
+ "certifier_string_rewording": {
+  "count": 0,
+  "rule": "worker tags and internal role codes removed from certifier strings; meaning unchanged"
+ },
+ "standing_labels": [
+  "Bare gauge-dependent single-graph doubled Born interference at archived500 only, in GeV^-2. Kinematic rounding is outside the allowances.",
+  "One numerator exporter. Fresh primes 900 and 901 use stored same-checkpoint residues. No independent IBP reduction.",
+  "Single RustFlow engine with two fits. Allowances are empirical. Exact Symanzik reuse includes the shared double tadpole. Closed forms check 32 product uses, including tadpoles, bubbles and triangles.",
+  "Retain the three-significant-digit outward bounds and numerical-zero flags in all four charts from eps^-8 through +1. The master window is -4 through +3. Extra digits are informational.",
+  "Allow only the listed real eps^-2 coincidences, including sign reversals and longitudinal components. No shared finite coefficients. Preserve distinct graph IDs."
+ ],
+ "P4_allow_list": {
+  "D3435": {
+   "-2": [
+    {
+     "order": -2,
+     "part": "re",
+     "label": "D0371",
+     "stable_id": "d870826eb5986b48bbfbe764c981f119",
+     "id": "d870826eb5986b48bbfbe764c981f119",
+     "cell": "gg-two_loop_born-0",
+     "integral_family": null,
+     "files": [
+      "benchmarks/gg-crossline-bubbles-wp4/fixtures/values.json",
+      "benchmarks/gg-crossline-bubbles-wp4/producer/runs/summary-final.json.gz",
+      "benchmarks/gg-crossline-bubbles-wp4/review/out/c2/c2-ext.json.gz",
+      "benchmarks/gg-wp4-rem19-d0431-d0432-precision-upgrade/results.json"
+     ],
+     "per_file": {
+      "benchmarks/gg-crossline-bubbles-wp4/fixtures/values.json": {
+       "max_agreement_digits": "14.06136",
+       "max_prefix_digits": 14,
+       "sign": [
+        "opposite"
+       ]
+      },
+      "benchmarks/gg-crossline-bubbles-wp4/producer/runs/summary-final.json.gz": {
+       "max_agreement_digits": "14.06136",
+       "max_prefix_digits": 14,
+       "sign": [
+        "opposite"
+       ]
+      },
+      "benchmarks/gg-crossline-bubbles-wp4/review/out/c2/c2-ext.json.gz": {
+       "max_agreement_digits": "15.37874",
+       "max_prefix_digits": 14,
+       "sign": [
+        "opposite"
+       ]
+      },
+      "benchmarks/gg-wp4-rem19-d0431-d0432-precision-upgrade/results.json": {
+       "max_agreement_digits": "15.53950",
+       "max_prefix_digits": 15,
+       "sign": [
+        "opposite"
+       ]
+      }
+     },
+     "max_agreement_digits": "15.53950",
+     "max_prefix_digits": 15,
+     "non_isomorphism": {
+      "target": {
+       "powers": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+       ],
+       "masses": [
+        0,
+        0,
+        0,
+        1,
+        1,
+        1
+       ],
+       "U_terms": 11,
+       "F_terms": 28,
+       "UF_digest": "35bd53b64e433dd8"
+      },
+      "partner": {
+       "powers": [
+        1,
+        1,
+        1,
+        1,
+        2
+       ],
+       "masses": [
+        0,
+        0,
+        0,
+        0,
+        1
+       ],
+       "U_terms": 7,
+       "F_terms": 5,
+       "UF_digest": "51fd5ab94e606f8e"
+      },
+      "exact_UF_permutation_exists": false,
+      "finite_Re_distinct": true,
+      "example_partner_eps0_Re": "3.788781880959446e-06"
+     }
+    },
+    {
+     "order": -2,
+     "part": "re",
+     "label": "D0448",
+     "stable_id": "73aa670347089c01e215fc008133bc4a",
+     "id": "73aa670347089c01e215fc008133bc4a",
+     "cell": "gg-two_loop_born-0",
+     "integral_family": null,
+     "files": [
+      "benchmarks/nl0-bubble-insertions-massive-hosts/results-pilot.json"
+     ],
+     "per_file": {
+      "benchmarks/nl0-bubble-insertions-massive-hosts/results-pilot.json": {
+       "max_agreement_digits": "13.81700",
+       "max_prefix_digits": 14,
+       "sign": [
+        "same"
+       ]
+      }
+     },
+     "max_agreement_digits": "13.81700",
+     "max_prefix_digits": 14,
+     "non_isomorphism": {
+      "target": {
+       "powers": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+       ],
+       "masses": [
+        0,
+        0,
+        0,
+        1,
+        1,
+        1
+       ],
+       "U_terms": 11,
+       "F_terms": 28,
+       "UF_digest": "35bd53b64e433dd8"
+      },
+      "partner": {
+       "powers": [
+        1,
+        1,
+        1,
+        1,
+        2
+       ],
+       "masses": [
+        0,
+        0,
+        0,
+        1,
+        1
+       ],
+       "U_terms": 7,
+       "F_terms": 9,
+       "UF_digest": "af7c1932e3c248c6"
+      },
+      "exact_UF_permutation_exists": false,
+      "finite_Re_distinct": true,
+      "example_partner_eps0_Re": "-3.7887818809616543e-06"
+     }
+    },
+    {
+     "order": -2,
+     "part": "re",
+     "label": "D0472",
+     "stable_id": "02ba534134f0c9a5ace3b3bd73655c3a",
+     "id": "02ba534134f0c9a5ace3b3bd73655c3a",
+     "cell": "gg-two_loop_born-0",
+     "integral_family": null,
+     "files": [
+      "benchmarks/nl0-bubble-insertions-massive-hosts/results-pilot.json"
+     ],
+     "per_file": {
+      "benchmarks/nl0-bubble-insertions-massive-hosts/results-pilot.json": {
+       "max_agreement_digits": "13.80178",
+       "max_prefix_digits": 14,
+       "sign": [
+        "same"
+       ]
+      }
+     },
+     "max_agreement_digits": "13.80178",
+     "max_prefix_digits": 14,
+     "non_isomorphism": {
+      "target": {
+       "powers": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+       ],
+       "masses": [
+        0,
+        0,
+        0,
+        1,
+        1,
+        1
+       ],
+       "U_terms": 11,
+       "F_terms": 28,
+       "UF_digest": "35bd53b64e433dd8"
+      },
+      "partner": {
+       "powers": [
+        1,
+        1,
+        1,
+        1,
+        2
+       ],
+       "masses": [
+        0,
+        0,
+        0,
+        1,
+        1
+       ],
+       "U_terms": 7,
+       "F_terms": 12,
+       "UF_digest": "0db0363611147467"
+      },
+      "exact_UF_permutation_exists": false,
+      "finite_Re_distinct": true,
+      "example_partner_eps0_Re": "-3.2001867489543496e-06"
+     }
+    },
+    {
+     "order": -2,
+     "part": "re",
+     "label": "D3018",
+     "stable_id": "8db0b166d5322616ce3b651bd7b314a3",
+     "id": "8db0b166d5322616ce3b651bd7b314a3",
+     "cell": "gg-two_loop_born-0",
+     "integral_family": "M57ae364f57",
+     "files": [
+      "benchmarks/symanzik-wave4-66graphs-shared-pole/results.json"
+     ],
+     "per_file": {
+      "benchmarks/symanzik-wave4-66graphs-shared-pole/results.json": {
+       "max_agreement_digits": "40.29816",
+       "max_prefix_digits": 40,
+       "sign": [
+        "same"
+       ]
+      }
+     },
+     "max_agreement_digits": "40.29816",
+     "max_prefix_digits": 40,
+     "non_isomorphism": {
+      "target": {
+       "powers": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+       ],
+       "masses": [
+        0,
+        0,
+        0,
+        1,
+        1,
+        1
+       ],
+       "U_terms": 11,
+       "F_terms": 28,
+       "UF_digest": "35bd53b64e433dd8"
+      },
+      "partner": {
+       "powers": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+       ],
+       "masses": [
+        0,
+        0,
+        0,
+        1,
+        1,
+        1
+       ],
+       "U_terms": 11,
+       "F_terms": 26,
+       "UF_digest": "3ec58e289dd3d653"
+      },
+      "exact_UF_permutation_exists": false,
+      "finite_Re_distinct": true,
+      "example_partner_eps0_Re": "-3.3459706129447184092743608719706614405072276797484559629564470088662876596443648397297250189307369330655453297286665826064521792348975442378189062625517167209546454222436285134850705868e-7"
+     }
+    },
+    {
+     "order": -2,
+     "part": "re",
+     "label": "D3192",
+     "stable_id": "50796bbfdb9733e828389d3c7a9c3a9d",
+     "id": "50796bbfdb9733e828389d3c7a9c3a9d",
+     "cell": "gg-two_loop_born-0",
+     "integral_family": "M349fbd42d0",
+     "files": [
+      "benchmarks/frontD-wave2-partB-14graphs/results.json"
+     ],
+     "per_file": {
+      "benchmarks/frontD-wave2-partB-14graphs/results.json": {
+       "max_agreement_digits": "39.74451",
+       "max_prefix_digits": 40,
+       "sign": [
+        "same"
+       ]
+      }
+     },
+     "max_agreement_digits": "39.74451",
+     "max_prefix_digits": 40,
+     "non_isomorphism": {
+      "target": {
+       "powers": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+       ],
+       "masses": [
+        0,
+        0,
+        0,
+        1,
+        1,
+        1
+       ],
+       "U_terms": 11,
+       "F_terms": 28,
+       "UF_digest": "35bd53b64e433dd8"
+      },
+      "partner": {
+       "powers": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+       ],
+       "masses": [
+        0,
+        0,
+        0,
+        1,
+        1,
+        1
+       ],
+       "U_terms": 11,
+       "F_terms": 22,
+       "UF_digest": "47aa460de852e078"
+      },
+      "exact_UF_permutation_exists": false,
+      "finite_Re_distinct": true,
+      "example_partner_eps0_Re": "-4.8975767490537106767682686601307939739283256668760898079978653689092372153060839962035981049123728205116096044691662122775463606908601703738484758684002241011458448776888306061386907386e-7"
+     }
+    },
+    {
+     "order": -2,
+     "part": "re",
+     "label": "D3385",
+     "stable_id": "1328ec923c577634a18bc3912584cbe9",
+     "id": "1328ec923c577634a18bc3912584cbe9",
+     "cell": "gg-two_loop_born-0",
+     "integral_family": "M1f895bd8b0",
+     "files": [
+      "benchmarks/frontF-wave2-m1f895-6graphs/results.json"
+     ],
+     "per_file": {
+      "benchmarks/frontF-wave2-m1f895-6graphs/results.json": {
+       "max_agreement_digits": "39.50887",
+       "max_prefix_digits": 39,
+       "sign": [
+        "same"
+       ]
+      }
+     },
+     "max_agreement_digits": "39.50887",
+     "max_prefix_digits": 39,
+     "non_isomorphism": {
+      "target": {
+       "powers": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+       ],
+       "masses": [
+        0,
+        0,
+        0,
+        1,
+        1,
+        1
+       ],
+       "U_terms": 11,
+       "F_terms": 28,
+       "UF_digest": "35bd53b64e433dd8"
+      },
+      "partner": {
+       "powers": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+       ],
+       "masses": [
+        0,
+        0,
+        0,
+        1,
+        1,
+        1
+       ],
+       "U_terms": 11,
+       "F_terms": 19,
+       "UF_digest": "8303f6c2c4d96f3d"
+      },
+      "exact_UF_permutation_exists": false,
+      "finite_Re_distinct": true,
+      "example_partner_eps0_Re": "-3.1199753041599147193901984239840975547524179129580177193755327289744711961021270863838384067115561424115499596500297670976447978530741388941217050966097815938372354951626638500445677239e-7"
+     }
+    },
+    {
+     "order": -2,
+     "part": "re",
+     "label": "D3397",
+     "stable_id": "5822f775a3e66bb0229806dc6a19e28d",
+     "id": "5822f775a3e66bb0229806dc6a19e28d",
+     "cell": "gg-two_loop_born-0",
+     "integral_family": "M1891882c8a",
+     "files": [
+      "benchmarks/frontF-part2-m1891-8graphs/results.json"
+     ],
+     "per_file": {
+      "benchmarks/frontF-part2-m1891-8graphs/results.json": {
+       "max_agreement_digits": "45.61759",
+       "max_prefix_digits": 46,
+       "sign": [
+        "same"
+       ]
+      }
+     },
+     "max_agreement_digits": "45.61759",
+     "max_prefix_digits": 46,
+     "non_isomorphism": {
+      "target": {
+       "powers": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+       ],
+       "masses": [
+        0,
+        0,
+        0,
+        1,
+        1,
+        1
+       ],
+       "U_terms": 11,
+       "F_terms": 28,
+       "UF_digest": "35bd53b64e433dd8"
+      },
+      "partner": {
+       "powers": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+       ],
+       "masses": [
+        0,
+        0,
+        0,
+        1,
+        1,
+        1
+       ],
+       "U_terms": 11,
+       "F_terms": 24,
+       "UF_digest": "069bf34cda870b76"
+      },
+      "exact_UF_permutation_exists": false,
+      "finite_Re_distinct": true,
+      "example_partner_eps0_Re": "-1.0338547389207038300069551423213939178884455591670716440796635962787906750017361755373452944842702370845594105427203981997727373912595305440760939027644176366419999143648738579221890050e-7"
+     }
+    }
+   ]
+  },
+  "D3457": {
+   "-2": [
+    {
+     "order": -2,
+     "part": "re",
+     "label": "D0343",
+     "stable_id": "0a7566118625d3c212abca66a4432127",
+     "id": "0a7566118625d3c212abca66a4432127",
+     "cell": "gg-two_loop_born-0",
+     "integral_family": null,
+     "files": [
+      "benchmarks/gg-crossline-bubbles-wp4/fixtures/values.json",
+      "benchmarks/gg-crossline-bubbles-wp4/producer/runs/summary-final.json.gz",
+      "benchmarks/gg-crossline-bubbles-wp4/review/out/c2/c2-core.json.gz",
+      "benchmarks/gg-wp4-top5-precision-upgrade/results.json"
+     ],
+     "per_file": {
+      "benchmarks/gg-crossline-bubbles-wp4/fixtures/values.json": {
+       "max_agreement_digits": "15.52627",
+       "max_prefix_digits": 15,
+       "sign": [
+        "opposite"
+       ]
+      },
+      "benchmarks/gg-crossline-bubbles-wp4/producer/runs/summary-final.json.gz": {
+       "max_agreement_digits": "15.52627",
+       "max_prefix_digits": 15,
+       "sign": [
+        "opposite"
+       ]
+      },
+      "benchmarks/gg-crossline-bubbles-wp4/review/out/c2/c2-core.json.gz": {
+       "max_agreement_digits": "15.52627",
+       "max_prefix_digits": 15,
+       "sign": [
+        "opposite"
+       ]
+      },
+      "benchmarks/gg-wp4-top5-precision-upgrade/results.json": {
+       "max_agreement_digits": "15.77143",
+       "max_prefix_digits": 15,
+       "sign": [
+        "opposite"
+       ]
+      }
+     },
+     "max_agreement_digits": "15.77143",
+     "max_prefix_digits": 15,
+     "non_isomorphism": {
+      "target": {
+       "powers": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+       ],
+       "masses": [
+        0,
+        0,
+        0,
+        1,
+        1,
+        1
+       ],
+       "U_terms": 11,
+       "F_terms": 28,
+       "UF_digest": "4c40509c7b0f5473"
+      },
+      "partner": {
+       "powers": [
+        1,
+        1,
+        1,
+        1,
+        2
+       ],
+       "masses": [
+        0,
+        0,
+        0,
+        0,
+        1
+       ],
+       "U_terms": 7,
+       "F_terms": 5,
+       "UF_digest": "807c1b2ee0962132"
+      },
+      "exact_UF_permutation_exists": false,
+      "finite_Re_distinct": true,
+      "example_partner_eps0_Re": "7.4837129078953184e-06"
+     }
+    },
+    {
+     "order": -2,
+     "part": "re",
+     "label": "D0441",
+     "stable_id": "d8bf16505c974847617de5aead98c678",
+     "id": "d8bf16505c974847617de5aead98c678",
+     "cell": "gg-two_loop_born-0",
+     "integral_family": null,
+     "files": [
+      "benchmarks/nl0-bubble-insertions-massive-hosts/results-pilot.json"
+     ],
+     "per_file": {
+      "benchmarks/nl0-bubble-insertions-massive-hosts/results-pilot.json": {
+       "max_agreement_digits": "13.71049",
+       "max_prefix_digits": 14,
+       "sign": [
+        "same"
+       ]
+      }
+     },
+     "max_agreement_digits": "13.71049",
+     "max_prefix_digits": 14,
+     "non_isomorphism": {
+      "target": {
+       "powers": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+       ],
+       "masses": [
+        0,
+        0,
+        0,
+        1,
+        1,
+        1
+       ],
+       "U_terms": 11,
+       "F_terms": 28,
+       "UF_digest": "4c40509c7b0f5473"
+      },
+      "partner": {
+       "powers": [
+        1,
+        1,
+        1,
+        1,
+        2
+       ],
+       "masses": [
+        0,
+        0,
+        0,
+        1,
+        1
+       ],
+       "U_terms": 7,
+       "F_terms": 9,
+       "UF_digest": "8a89e60c2b5e275a"
+      },
+      "exact_UF_permutation_exists": false,
+      "finite_Re_distinct": true,
+      "example_partner_eps0_Re": "-7.483712907900341e-06"
+     }
+    },
+    {
+     "order": -2,
+     "part": "re",
+     "label": "D0484",
+     "stable_id": "f57854bdb75d34838fb9fcce0090ab68",
+     "id": "f57854bdb75d34838fb9fcce0090ab68",
+     "cell": "gg-two_loop_born-0",
+     "integral_family": null,
+     "files": [
+      "benchmarks/nl0-bubble-insertions-massive-hosts/results-pilot.json"
+     ],
+     "per_file": {
+      "benchmarks/nl0-bubble-insertions-massive-hosts/results-pilot.json": {
+       "max_agreement_digits": "13.70143",
+       "max_prefix_digits": 14,
+       "sign": [
+        "same"
+       ]
+      }
+     },
+     "max_agreement_digits": "13.70143",
+     "max_prefix_digits": 14,
+     "non_isomorphism": {
+      "target": {
+       "powers": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+       ],
+       "masses": [
+        0,
+        0,
+        0,
+        1,
+        1,
+        1
+       ],
+       "U_terms": 11,
+       "F_terms": 28,
+       "UF_digest": "4c40509c7b0f5473"
+      },
+      "partner": {
+       "powers": [
+        1,
+        1,
+        1,
+        1,
+        2
+       ],
+       "masses": [
+        0,
+        0,
+        0,
+        1,
+        1
+       ],
+       "U_terms": 7,
+       "F_terms": 12,
+       "UF_digest": "08e8f6d8b55ade07"
+      },
+      "exact_UF_permutation_exists": false,
+      "finite_Re_distinct": true,
+      "example_partner_eps0_Re": "-6.289911196145811e-06"
+     }
+    },
+    {
+     "order": -2,
+     "part": "re",
+     "label": "D2928",
+     "stable_id": "87321099c17aec36032852b01e73af43",
+     "id": "87321099c17aec36032852b01e73af43",
+     "cell": "gg-two_loop_born-0",
+     "integral_family": "M349fbd42d0",
+     "files": [
+      "benchmarks/frontD-wave2-partB-14graphs/results.json"
+     ],
+     "per_file": {
+      "benchmarks/frontD-wave2-partB-14graphs/results.json": {
+       "max_agreement_digits": "39.32889",
+       "max_prefix_digits": 39,
+       "sign": [
+        "same"
+       ]
+      }
+     },
+     "max_agreement_digits": "39.32889",
+     "max_prefix_digits": 39,
+     "non_isomorphism": {
+      "target": {
+       "powers": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+       ],
+       "masses": [
+        0,
+        0,
+        0,
+        1,
+        1,
+        1
+       ],
+       "U_terms": 11,
+       "F_terms": 28,
+       "UF_digest": "4c40509c7b0f5473"
+      },
+      "partner": {
+       "powers": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+       ],
+       "masses": [
+        0,
+        0,
+        0,
+        1,
+        1,
+        1
+       ],
+       "U_terms": 11,
+       "F_terms": 22,
+       "UF_digest": "72ef6a4d8b69fb1a"
+      },
+      "exact_UF_permutation_exists": false,
+      "finite_Re_distinct": true,
+      "example_partner_eps0_Re": "-8.1392004023417878528164757216544274841247310697069316826752310267502124043829391494182305801604497680413913434049404985585491477522343892254756793780303085830259648407793063054803863170e-7"
+     }
+    },
+    {
+     "order": -2,
+     "part": "re",
+     "label": "D3282",
+     "stable_id": "d62e2278eeefe2288d9c296cfe2e27ed",
+     "id": "d62e2278eeefe2288d9c296cfe2e27ed",
+     "cell": "gg-two_loop_born-0",
+     "integral_family": "M57ae364f57",
+     "files": [
+      "benchmarks/symanzik-reuse-wave1-29graphs-shared-pole/results.json"
+     ],
+     "per_file": {
+      "benchmarks/symanzik-reuse-wave1-29graphs-shared-pole/results.json": {
+       "max_agreement_digits": "17.19355",
+       "max_prefix_digits": 17,
+       "sign": [
+        "same"
+       ]
+      }
+     },
+     "max_agreement_digits": "17.19355",
+     "max_prefix_digits": 17,
+     "non_isomorphism": {
+      "target": {
+       "powers": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+       ],
+       "masses": [
+        0,
+        0,
+        0,
+        1,
+        1,
+        1
+       ],
+       "U_terms": 11,
+       "F_terms": 28,
+       "UF_digest": "4c40509c7b0f5473"
+      },
+      "partner": {
+       "powers": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+       ],
+       "masses": [
+        0,
+        0,
+        0,
+        1,
+        1,
+        1
+       ],
+       "U_terms": 11,
+       "F_terms": 26,
+       "UF_digest": "66f3f6dcdc64a12f"
+      },
+      "exact_UF_permutation_exists": false,
+      "finite_Re_distinct": true,
+      "example_partner_eps0_Re": "-5.5626310916627568180444829456406667658194912191384334686753084474582241732548558424537134152802311357419455357625439262338256106849629141426721383641457045092830485900417721711405256112e-7"
+     }
+    },
+    {
+     "order": -2,
+     "part": "re",
+     "label": "D3382",
+     "stable_id": "c45f61afd2bbeea09bb9154f5a8d9dc1",
+     "id": "c45f61afd2bbeea09bb9154f5a8d9dc1",
+     "cell": "gg-two_loop_born-0",
+     "integral_family": "M1891882c8a",
+     "files": [
+      "benchmarks/frontF-part2-m1891-8graphs/results.json"
+     ],
+     "per_file": {
+      "benchmarks/frontF-part2-m1891-8graphs/results.json": {
+       "max_agreement_digits": "45.41189",
+       "max_prefix_digits": 45,
+       "sign": [
+        "same"
+       ]
+      }
+     },
+     "max_agreement_digits": "45.41189",
+     "max_prefix_digits": 45,
+     "non_isomorphism": {
+      "target": {
+       "powers": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+       ],
+       "masses": [
+        0,
+        0,
+        0,
+        1,
+        1,
+        1
+       ],
+       "U_terms": 11,
+       "F_terms": 28,
+       "UF_digest": "4c40509c7b0f5473"
+      },
+      "partner": {
+       "powers": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+       ],
+       "masses": [
+        0,
+        0,
+        0,
+        1,
+        1,
+        1
+       ],
+       "U_terms": 11,
+       "F_terms": 24,
+       "UF_digest": "4ba7a079241e1f97"
+      },
+      "exact_UF_permutation_exists": false,
+      "finite_Re_distinct": true,
+      "example_partner_eps0_Re": "-3.1339990029706028000384059781392646951643054288479061456508082353107702789722271596178400029485610841058312668497230879218928797224908416625875808466386225458678228545990155665590433028e-7"
+     }
+    }
+   ]
+  },
+  "D3487": {
+   "-2": [
+    {
+     "order": -2,
+     "part": "re",
+     "label": "D0359",
+     "stable_id": "ebb004e1b7c11a8ecee7e2d9dd3a4247",
+     "id": "ebb004e1b7c11a8ecee7e2d9dd3a4247",
+     "cell": "gg-two_loop_born-0",
+     "integral_family": null,
+     "files": [
+      "benchmarks/frontD-wave2-partA-30graphs/identity.json",
+      "benchmarks/frontD-wave2-partA-30graphs/verify.py",
+      "benchmarks/gg-crossline-bubbles-wp4/fixtures/values.json",
+      "benchmarks/gg-crossline-bubbles-wp4/producer/runs/summary-final.json.gz",
+      "benchmarks/gg-wp4-rem19-d0431-d0432-precision-upgrade/results.json"
+     ],
+     "per_file": {
+      "benchmarks/frontD-wave2-partA-30graphs/identity.json": {
+       "max_agreement_digits": "15.29339",
+       "max_prefix_digits": 15,
+       "sign": [
+        "same"
+       ]
+      },
+      "benchmarks/frontD-wave2-partA-30graphs/verify.py": {
+       "max_agreement_digits": "15.29339",
+       "max_prefix_digits": 15,
+       "sign": [
+        "same"
+       ]
+      },
+      "benchmarks/gg-crossline-bubbles-wp4/fixtures/values.json": {
+       "max_agreement_digits": "14.06068",
+       "max_prefix_digits": 14,
+       "sign": [
+        "opposite"
+       ]
+      },
+      "benchmarks/gg-crossline-bubbles-wp4/producer/runs/summary-final.json.gz": {
+       "max_agreement_digits": "14.06068",
+       "max_prefix_digits": 14,
+       "sign": [
+        "opposite"
+       ]
+      },
+      "benchmarks/gg-wp4-rem19-d0431-d0432-precision-upgrade/results.json": {
+       "max_agreement_digits": "15.29339",
+       "max_prefix_digits": 15,
+       "sign": [
+        "opposite"
+       ]
+      }
+     },
+     "max_agreement_digits": "15.29339",
+     "max_prefix_digits": 15,
+     "non_isomorphism": {
+      "target": {
+       "powers": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+       ],
+       "masses": [
+        0,
+        0,
+        0,
+        1,
+        1,
+        1
+       ],
+       "U_terms": 11,
+       "F_terms": 28,
+       "UF_digest": "096cd29ee29ce72c"
+      },
+      "partner": {
+       "powers": [
+        1,
+        1,
+        1,
+        1,
+        2
+       ],
+       "masses": [
+        0,
+        0,
+        0,
+        0,
+        1
+       ],
+       "U_terms": 7,
+       "F_terms": 5,
+       "UF_digest": "1b52a7779256f6f1"
+      },
+      "exact_UF_permutation_exists": false,
+      "finite_Re_distinct": true,
+      "example_partner_eps0_Re": "4.550722373049844e-06"
+     }
+    },
+    {
+     "order": -2,
+     "part": "re",
+     "label": "D0490",
+     "stable_id": "78a3c1b1fec64d7982d461ccd79aea62",
+     "id": "78a3c1b1fec64d7982d461ccd79aea62",
+     "cell": "gg-two_loop_born-0",
+     "integral_family": null,
+     "files": [
+      "benchmarks/nl0-bubble-insertions-massive-hosts/results-pilot.json"
+     ],
+     "per_file": {
+      "benchmarks/nl0-bubble-insertions-massive-hosts/results-pilot.json": {
+       "max_agreement_digits": "13.78400",
+       "max_prefix_digits": 14,
+       "sign": [
+        "same"
+       ]
+      }
+     },
+     "max_agreement_digits": "13.78400",
+     "max_prefix_digits": 14,
+     "non_isomorphism": {
+      "target": {
+       "powers": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+       ],
+       "masses": [
+        0,
+        0,
+        0,
+        1,
+        1,
+        1
+       ],
+       "U_terms": 11,
+       "F_terms": 28,
+       "UF_digest": "096cd29ee29ce72c"
+      },
+      "partner": {
+       "powers": [
+        1,
+        1,
+        1,
+        1,
+        2
+       ],
+       "masses": [
+        0,
+        0,
+        0,
+        1,
+        1
+       ],
+       "U_terms": 7,
+       "F_terms": 9,
+       "UF_digest": "b3ccaeb0748a64d8"
+      },
+      "exact_UF_permutation_exists": false,
+      "finite_Re_distinct": true,
+      "example_partner_eps0_Re": "-4.550722373052726e-06"
+     }
+    },
+    {
+     "order": -2,
+     "part": "re",
+     "label": "D0496",
+     "stable_id": "8603302572378bc16e11476dc0754f0a",
+     "id": "8603302572378bc16e11476dc0754f0a",
+     "cell": "gg-two_loop_born-0",
+     "integral_family": null,
+     "files": [
+      "benchmarks/nl0-bubble-insertions-massive-hosts/results-pilot.json"
+     ],
+     "per_file": {
+      "benchmarks/nl0-bubble-insertions-massive-hosts/results-pilot.json": {
+       "max_agreement_digits": "13.76934",
+       "max_prefix_digits": 14,
+       "sign": [
+        "same"
+       ]
+      }
+     },
+     "max_agreement_digits": "13.76934",
+     "max_prefix_digits": 14,
+     "non_isomorphism": {
+      "target": {
+       "powers": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+       ],
+       "masses": [
+        0,
+        0,
+        0,
+        1,
+        1,
+        1
+       ],
+       "U_terms": 11,
+       "F_terms": 28,
+       "UF_digest": "096cd29ee29ce72c"
+      },
+      "partner": {
+       "powers": [
+        1,
+        1,
+        1,
+        1,
+        2
+       ],
+       "masses": [
+        0,
+        0,
+        0,
+        1,
+        1
+       ],
+       "U_terms": 7,
+       "F_terms": 12,
+       "UF_digest": "e286f4231574cb4e"
+      },
+      "exact_UF_permutation_exists": false,
+      "finite_Re_distinct": true,
+      "example_partner_eps0_Re": "-3.7987291721629375e-06"
+     }
+    },
+    {
+     "order": -2,
+     "part": "re",
+     "label": "D3037",
+     "stable_id": "1c064982ee7c7ac84e889dc4f9ec61a9",
+     "id": "1c064982ee7c7ac84e889dc4f9ec61a9",
+     "cell": "gg-two_loop_born-0",
+     "integral_family": "M349fbd42d0",
+     "files": [
+      "benchmarks/frontD-wave2-partA-30graphs/results.json"
+     ],
+     "per_file": {
+      "benchmarks/frontD-wave2-partA-30graphs/results.json": {
+       "max_agreement_digits": "39.56083",
+       "max_prefix_digits": 40,
+       "sign": [
+        "same"
+       ]
+      }
+     },
+     "max_agreement_digits": "39.56083",
+     "max_prefix_digits": 40,
+     "non_isomorphism": {
+      "target": {
+       "powers": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+       ],
+       "masses": [
+        0,
+        0,
+        0,
+        1,
+        1,
+        1
+       ],
+       "U_terms": 11,
+       "F_terms": 28,
+       "UF_digest": "096cd29ee29ce72c"
+      },
+      "partner": {
+       "powers": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+       ],
+       "masses": [
+        0,
+        0,
+        0,
+        1,
+        1,
+        1
+       ],
+       "U_terms": 11,
+       "F_terms": 22,
+       "UF_digest": "8ef848d7f653eb96"
+      },
+      "exact_UF_permutation_exists": false,
+      "finite_Re_distinct": true,
+      "example_partner_eps0_Re": "-5.4905168329141423250374100203562689939992427584102390062458472837551244800765889051293835135328074941163395037683825816285056162962412693977605987956429229655336763044398765107060443913e-7"
+     }
+    },
+    {
+     "order": -2,
+     "part": "re",
+     "label": "D3475",
+     "stable_id": "347ee4f50dbd938e7ea5a9cd584d0723",
+     "id": "347ee4f50dbd938e7ea5a9cd584d0723",
+     "cell": "gg-two_loop_born-0",
+     "integral_family": "M1891882c8a",
+     "files": [
+      "benchmarks/frontF-part2-m1891-8graphs/results.json"
+     ],
+     "per_file": {
+      "benchmarks/frontF-part2-m1891-8graphs/results.json": {
+       "max_agreement_digits": "44.95528",
+       "max_prefix_digits": 45,
+       "sign": [
+        "same"
+       ]
+      }
+     },
+     "max_agreement_digits": "44.95528",
+     "max_prefix_digits": 45,
+     "non_isomorphism": {
+      "target": {
+       "powers": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+       ],
+       "masses": [
+        0,
+        0,
+        0,
+        1,
+        1,
+        1
+       ],
+       "U_terms": 11,
+       "F_terms": 28,
+       "UF_digest": "096cd29ee29ce72c"
+      },
+      "partner": {
+       "powers": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+       ],
+       "masses": [
+        0,
+        0,
+        0,
+        1,
+        1,
+        1
+       ],
+       "U_terms": 11,
+       "F_terms": 24,
+       "UF_digest": "24bc468cb4cf850b"
+      },
+      "exact_UF_permutation_exists": false,
+      "finite_Re_distinct": true,
+      "example_partner_eps0_Re": "-1.7934221002148156076815238745551521762119511436949439562798011808516176490570869627125578398555350072000969492616035641370581880862256059073559528676480641140906066441985930552290452302e-7"
+     }
+    },
+    {
+     "order": -2,
+     "part": "re",
+     "label": "D3483",
+     "stable_id": "85a377b3f151f68615f5b02e09f06cb7",
+     "id": "85a377b3f151f68615f5b02e09f06cb7",
+     "cell": "gg-two_loop_born-0",
+     "integral_family": "M1f895bd8b0",
+     "files": [
+      "benchmarks/frontF-wave2-m1f895-6graphs/results.json"
+     ],
+     "per_file": {
+      "benchmarks/frontF-wave2-m1f895-6graphs/results.json": {
+       "max_agreement_digits": "39.34551",
+       "max_prefix_digits": 39,
+       "sign": [
+        "same"
+       ]
+      }
+     },
+     "max_agreement_digits": "39.34551",
+     "max_prefix_digits": 39,
+     "non_isomorphism": {
+      "target": {
+       "powers": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+       ],
+       "masses": [
+        0,
+        0,
+        0,
+        1,
+        1,
+        1
+       ],
+       "U_terms": 11,
+       "F_terms": 28,
+       "UF_digest": "096cd29ee29ce72c"
+      },
+      "partner": {
+       "powers": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+       ],
+       "masses": [
+        0,
+        0,
+        0,
+        1,
+        1,
+        1
+       ],
+       "U_terms": 11,
+       "F_terms": 19,
+       "UF_digest": "c6ccc785b9e1805e"
+      },
+      "exact_UF_permutation_exists": false,
+      "finite_Re_distinct": true,
+      "example_partner_eps0_Re": "-3.5556248394431421180310892051208150847666903199075208860455893279377597263779093691451069006193170193443365094158883148999575694541561107808521996957046696815703768769772916634628439186e-7"
+     }
+    }
+   ]
+  },
+  "D3493": {
+   "-2": [
+    {
+     "order": -2,
+     "part": "re",
+     "label": "D0387",
+     "stable_id": "6b9f0a0f5c15d9b445767868921ecdc9",
+     "id": "6b9f0a0f5c15d9b445767868921ecdc9",
+     "cell": "gg-two_loop_born-0",
+     "integral_family": null,
+     "files": [
+      "benchmarks/frontD-wave2-partA-30graphs/identity.json",
+      "benchmarks/frontD-wave2-partA-30graphs/verify.py",
+      "benchmarks/gg-crossline-bubbles-wp4/fixtures/values.json",
+      "benchmarks/gg-crossline-bubbles-wp4/producer/runs/summary-final.json.gz",
+      "benchmarks/gg-wp4-rem19-d0431-d0432-precision-upgrade/results.json"
+     ],
+     "per_file": {
+      "benchmarks/frontD-wave2-partA-30graphs/identity.json": {
+       "max_agreement_digits": "15.14773",
+       "max_prefix_digits": 15,
+       "sign": [
+        "same"
+       ]
+      },
+      "benchmarks/frontD-wave2-partA-30graphs/verify.py": {
+       "max_agreement_digits": "15.14773",
+       "max_prefix_digits": 15,
+       "sign": [
+        "same"
+       ]
+      },
+      "benchmarks/gg-crossline-bubbles-wp4/fixtures/values.json": {
+       "max_agreement_digits": "14.22460",
+       "max_prefix_digits": 14,
+       "sign": [
+        "opposite"
+       ]
+      },
+      "benchmarks/gg-crossline-bubbles-wp4/producer/runs/summary-final.json.gz": {
+       "max_agreement_digits": "14.22460",
+       "max_prefix_digits": 14,
+       "sign": [
+        "opposite"
+       ]
+      },
+      "benchmarks/gg-wp4-rem19-d0431-d0432-precision-upgrade/results.json": {
+       "max_agreement_digits": "15.14773",
+       "max_prefix_digits": 15,
+       "sign": [
+        "opposite"
+       ]
+      }
+     },
+     "max_agreement_digits": "15.14773",
+     "max_prefix_digits": 15,
+     "non_isomorphism": {
+      "target": {
+       "powers": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+       ],
+       "masses": [
+        0,
+        0,
+        0,
+        1,
+        1,
+        1
+       ],
+       "U_terms": 11,
+       "F_terms": 28,
+       "UF_digest": "2dd2e19ae28e9b75"
+      },
+      "partner": {
+       "powers": [
+        1,
+        1,
+        1,
+        1,
+        2
+       ],
+       "masses": [
+        0,
+        0,
+        0,
+        0,
+        1
+       ],
+       "U_terms": 7,
+       "F_terms": 5,
+       "UF_digest": "f5ab24d7dcf1d455"
+      },
+      "exact_UF_permutation_exists": false,
+      "finite_Re_distinct": true,
+      "example_partner_eps0_Re": "5.312477140831676e-06"
+     }
+    },
+    {
+     "order": -2,
+     "part": "re",
+     "label": "D0485",
+     "stable_id": "2b35de665fcfa9e9b66d82429dfd334e",
+     "id": "2b35de665fcfa9e9b66d82429dfd334e",
+     "cell": "gg-two_loop_born-0",
+     "integral_family": null,
+     "files": [
+      "benchmarks/nl0-bubble-insertions-massive-hosts/results-pilot.json"
+     ],
+     "per_file": {
+      "benchmarks/nl0-bubble-insertions-massive-hosts/results-pilot.json": {
+       "max_agreement_digits": "13.74679",
+       "max_prefix_digits": 14,
+       "sign": [
+        "same"
+       ]
+      }
+     },
+     "max_agreement_digits": "13.74679",
+     "max_prefix_digits": 14,
+     "non_isomorphism": {
+      "target": {
+       "powers": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+       ],
+       "masses": [
+        0,
+        0,
+        0,
+        1,
+        1,
+        1
+       ],
+       "U_terms": 11,
+       "F_terms": 28,
+       "UF_digest": "2dd2e19ae28e9b75"
+      },
+      "partner": {
+       "powers": [
+        1,
+        1,
+        1,
+        1,
+        2
+       ],
+       "masses": [
+        0,
+        0,
+        0,
+        1,
+        1
+       ],
+       "U_terms": 7,
+       "F_terms": 9,
+       "UF_digest": "ba27fa686e59dd83"
+      },
+      "exact_UF_permutation_exists": false,
+      "finite_Re_distinct": true,
+      "example_partner_eps0_Re": "-5.3124771408350085e-06"
+     }
+    },
+    {
+     "order": -2,
+     "part": "re",
+     "label": "D0495",
+     "stable_id": "2157a3a24bb64f61ebd8baf238107952",
+     "id": "2157a3a24bb64f61ebd8baf238107952",
+     "cell": "gg-two_loop_born-0",
+     "integral_family": null,
+     "files": [
+      "benchmarks/nl0-bubble-insertions-massive-hosts/results-pilot.json"
+     ],
+     "per_file": {
+      "benchmarks/nl0-bubble-insertions-massive-hosts/results-pilot.json": {
+       "max_agreement_digits": "13.73779",
+       "max_prefix_digits": 14,
+       "sign": [
+        "same"
+       ]
+      }
+     },
+     "max_agreement_digits": "13.73779",
+     "max_prefix_digits": 14,
+     "non_isomorphism": {
+      "target": {
+       "powers": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+       ],
+       "masses": [
+        0,
+        0,
+        0,
+        1,
+        1,
+        1
+       ],
+       "U_terms": 11,
+       "F_terms": 28,
+       "UF_digest": "2dd2e19ae28e9b75"
+      },
+      "partner": {
+       "powers": [
+        1,
+        1,
+        1,
+        1,
+        2
+       ],
+       "masses": [
+        0,
+        0,
+        0,
+        1,
+        1
+       ],
+       "U_terms": 7,
+       "F_terms": 12,
+       "UF_digest": "4c18a74ff9b3df90"
+      },
+      "exact_UF_permutation_exists": false,
+      "finite_Re_distinct": true,
+      "example_partner_eps0_Re": "-4.462167636022295e-06"
+     }
+    },
+    {
+     "order": -2,
+     "part": "re",
+     "label": "D3066",
+     "stable_id": "91c5db13b28f22c4978986f802e032e5",
+     "id": "91c5db13b28f22c4978986f802e032e5",
+     "cell": "gg-two_loop_born-0",
+     "integral_family": "M57ae364f57",
+     "files": [
+      "benchmarks/symanzik-wave4-66graphs-shared-pole/results.json"
+     ],
+     "per_file": {
+      "benchmarks/symanzik-wave4-66graphs-shared-pole/results.json": {
+       "max_agreement_digits": "40.31817",
+       "max_prefix_digits": 40,
+       "sign": [
+        "same"
+       ]
+      }
+     },
+     "max_agreement_digits": "40.31817",
+     "max_prefix_digits": 40,
+     "non_isomorphism": {
+      "target": {
+       "powers": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+       ],
+       "masses": [
+        0,
+        0,
+        0,
+        1,
+        1,
+        1
+       ],
+       "U_terms": 11,
+       "F_terms": 28,
+       "UF_digest": "2dd2e19ae28e9b75"
+      },
+      "partner": {
+       "powers": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+       ],
+       "masses": [
+        0,
+        0,
+        0,
+        1,
+        1,
+        1
+       ],
+       "U_terms": 11,
+       "F_terms": 26,
+       "UF_digest": "bb1e2090a6041d51"
+      },
+      "exact_UF_permutation_exists": false,
+      "finite_Re_distinct": true,
+      "example_partner_eps0_Re": "-4.8320010829190908698267356737820736174838204315788590469011631030867975940027048679337622043633091058553068770454424600057030591948879656304261483701542253579574986566848241175557673307e-7"
+     }
+    },
+    {
+     "order": -2,
+     "part": "re",
+     "label": "D3301",
+     "stable_id": "3dc8ace2f9cce09afe69a94422a2f2cb",
+     "id": "3dc8ace2f9cce09afe69a94422a2f2cb",
+     "cell": "gg-two_loop_born-0",
+     "integral_family": "M349fbd42d0",
+     "files": [
+      "benchmarks/frontD-wave2-partA-30graphs/results.json"
+     ],
+     "per_file": {
+      "benchmarks/frontD-wave2-partA-30graphs/results.json": {
+       "max_agreement_digits": "39.63744",
+       "max_prefix_digits": 39,
+       "sign": [
+        "same"
+       ]
+      }
+     },
+     "max_agreement_digits": "39.63744",
+     "max_prefix_digits": 39,
+     "non_isomorphism": {
+      "target": {
+       "powers": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+       ],
+       "masses": [
+        0,
+        0,
+        0,
+        1,
+        1,
+        1
+       ],
+       "U_terms": 11,
+       "F_terms": 28,
+       "UF_digest": "2dd2e19ae28e9b75"
+      },
+      "partner": {
+       "powers": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+       ],
+       "masses": [
+        0,
+        0,
+        0,
+        1,
+        1,
+        1
+       ],
+       "U_terms": 11,
+       "F_terms": 22,
+       "UF_digest": "a22edad6ed38d444"
+      },
+      "exact_UF_permutation_exists": false,
+      "finite_Re_distinct": true,
+      "example_partner_eps0_Re": "-6.5447784838653376278482815460732114382705765624370350650681821172714133373935113538603855108152987109988838231453213075035649204564725876055571581688385971099629677842382121682316907938e-7"
+     }
+    },
+    {
+     "order": -2,
+     "part": "re",
+     "label": "D3471",
+     "stable_id": "93b7a675e68249b043929c925d0d99e1",
+     "id": "93b7a675e68249b043929c925d0d99e1",
+     "cell": "gg-two_loop_born-0",
+     "integral_family": "M1891882c8a",
+     "files": [
+      "benchmarks/frontF-part2-m1891-8graphs/results.json"
+     ],
+     "per_file": {
+      "benchmarks/frontF-part2-m1891-8graphs/results.json": {
+       "max_agreement_digits": "45.51720",
+       "max_prefix_digits": 45,
+       "sign": [
+        "same"
+       ]
+      }
+     },
+     "max_agreement_digits": "45.51720",
+     "max_prefix_digits": 45,
+     "non_isomorphism": {
+      "target": {
+       "powers": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+       ],
+       "masses": [
+        0,
+        0,
+        0,
+        1,
+        1,
+        1
+       ],
+       "U_terms": 11,
+       "F_terms": 28,
+       "UF_digest": "2dd2e19ae28e9b75"
+      },
+      "partner": {
+       "powers": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+       ],
+       "masses": [
+        0,
+        0,
+        0,
+        1,
+        1,
+        1
+       ],
+       "U_terms": 11,
+       "F_terms": 24,
+       "UF_digest": "dbb8b58e078a95e5"
+      },
+      "exact_UF_permutation_exists": false,
+      "finite_Re_distinct": true,
+      "example_partner_eps0_Re": "-1.7505083118935401139844949601774171996691070089359232271254074811644129771380034555604163899521982171083934282331613919116868752250984491920689479264334266671982185572391448284142739029e-7"
+     }
+    },
+    {
+     "order": -2,
+     "part": "re",
+     "label": "D3480",
+     "stable_id": "4c8cb93cd7a3b33e5b52695fc63c68f7",
+     "id": "4c8cb93cd7a3b33e5b52695fc63c68f7",
+     "cell": "gg-two_loop_born-0",
+     "integral_family": "M1f895bd8b0",
+     "files": [
+      "benchmarks/frontF-wave2-m1f895-6graphs/results.json"
+     ],
+     "per_file": {
+      "benchmarks/frontF-wave2-m1f895-6graphs/results.json": {
+       "max_agreement_digits": "39.38168",
+       "max_prefix_digits": 39,
+       "sign": [
+        "same"
+       ]
+      }
+     },
+     "max_agreement_digits": "39.38168",
+     "max_prefix_digits": 39,
+     "non_isomorphism": {
+      "target": {
+       "powers": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+       ],
+       "masses": [
+        0,
+        0,
+        0,
+        1,
+        1,
+        1
+       ],
+       "U_terms": 11,
+       "F_terms": 28,
+       "UF_digest": "2dd2e19ae28e9b75"
+      },
+      "partner": {
+       "powers": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+       ],
+       "masses": [
+        0,
+        0,
+        0,
+        1,
+        1,
+        1
+       ],
+       "U_terms": 11,
+       "F_terms": 19,
+       "UF_digest": "557a4112293e7086"
+      },
+      "exact_UF_permutation_exists": false,
+      "finite_Re_distinct": true,
+      "example_partner_eps0_Re": "-4.1654470606733084448957812338910716596118214873200704427068880171511194136924392277805774999332973942553009394411122987569832587775296483847087016316882199697134837130250399094050180980e-7"
+     }
+    }
+   ]
+  }
+ },
+ "P4_allow_list_release_time_additions": [
+  {
+   "graph": "D3435",
+   "graph_stable_id": "83fdf3c4ff06c1b40ea04cd0f73f3245",
+   "partner_label": "D3440",
+   "partner_stable_id": "42ab9c1bd69dcb06b1fad0f2e38b6703",
+   "partner_cell": "gg-two_loop_born-0",
+   "partner_integral_family": "M7eb61ca3e7",
+   "partner_integral_chart": "FamBeam",
+   "partner_status": "published in benchmarks/frontF-wave4-12graphs-m196db-m7eb6 at the overlap-scan revision (dashboard move pending)",
+   "files": [
+    "benchmarks/frontF-wave4-12graphs-m196db-m7eb6/results.json"
+   ],
+   "shared_order_parts": [
+    "-1 im",
+    "-1 re",
+    "-2 re"
+   ],
+   "eps0_min_sep_over_sum_u": "4.223e+02",
+   "finite_eps0_p1_max_agree_digits": 1.61,
+   "within_u_entries": [],
+   "non_isomorphic": true,
+   "proof": "distinct stable ID and integral family (M9eb936c31b vs M7eb61ca3e7); shared orders are poles only; eps^0 separated by at least 4.223e+02 x the combined u_abs in every chart and part"
+  },
+  {
+   "graph": "D3457",
+   "graph_stable_id": "ab1ea1cffb68864cb7cb8573da780a55",
+   "partner_label": "D3463",
+   "partner_stable_id": "8c1af918b4e3a39e1c5ba7bba57dd787",
+   "partner_cell": "gg-two_loop_born-0",
+   "partner_integral_family": "M7eb61ca3e7",
+   "partner_integral_chart": "FamId",
+   "partner_status": "published in benchmarks/frontF-wave4-12graphs-m196db-m7eb6 at the overlap-scan revision (dashboard move pending)",
+   "files": [
+    "benchmarks/frontF-wave4-12graphs-m196db-m7eb6/results.json"
+   ],
+   "shared_order_parts": [
+    "-1 im",
+    "-1 re",
+    "-2 re"
+   ],
+   "eps0_min_sep_over_sum_u": "4.809e+02",
+   "finite_eps0_p1_max_agree_digits": 1.73,
+   "within_u_entries": [],
+   "non_isomorphic": true,
+   "proof": "distinct stable ID and integral family (M9eb936c31b vs M7eb61ca3e7); shared orders are poles only; eps^0 separated by at least 4.809e+02 x the combined u_abs in every chart and part"
+  },
+  {
+   "graph": "D3487",
+   "graph_stable_id": "23f62843294fec6ae3d9a49887b485bb",
+   "partner_label": "D3477",
+   "partner_stable_id": "73b2675c4e15aab8f0958355e3b176f9",
+   "partner_cell": "gg-two_loop_born-0",
+   "partner_integral_family": "M7eb61ca3e7",
+   "partner_integral_chart": "FamHeavy",
+   "partner_status": "published in benchmarks/frontF-wave4-12graphs-m196db-m7eb6 at the overlap-scan revision (dashboard move pending)",
+   "files": [
+    "benchmarks/frontF-wave4-12graphs-m196db-m7eb6/results.json"
+   ],
+   "shared_order_parts": [
+    "-1 im",
+    "-1 re",
+    "-2 re"
+   ],
+   "eps0_min_sep_over_sum_u": "1.169e+02",
+   "finite_eps0_p1_max_agree_digits": 2.93,
+   "within_u_entries": [
+    {
+     "chart": "exp|mu2=1",
+     "order": 1,
+     "part": "im",
+     "values": [
+      "3.110829e-06",
+      "3.114524e-06"
+     ],
+     "u_abs": [
+      "5.52e-9",
+      "1.33e-09"
+     ],
+     "relative_difference": "1.186e-03"
+    }
+   ],
+   "non_isomorphic": true,
+   "proof": "distinct stable ID and integral family (M9eb936c31b vs M7eb61ca3e7); shared orders are poles only; eps^0 separated by at least 1.169e+02 x the combined u_abs in every chart and part"
+  },
+  {
+   "graph": "D3493",
+   "graph_stable_id": "aa5ba80022cc9ae8bffad4a41ceb26f1",
+   "partner_label": "D3474",
+   "partner_stable_id": "01bd64e7d2ec1238793b6d8abb25863d",
+   "partner_cell": "gg-two_loop_born-0",
+   "partner_integral_family": "M7eb61ca3e7",
+   "partner_integral_chart": "FamBeamHeavy",
+   "partner_status": "published in benchmarks/frontF-wave4-12graphs-m196db-m7eb6 at the overlap-scan revision (dashboard move pending)",
+   "files": [
+    "benchmarks/frontF-wave4-12graphs-m196db-m7eb6/results.json"
+   ],
+   "shared_order_parts": [
+    "-1 im",
+    "-1 re",
+    "-2 re"
+   ],
+   "eps0_min_sep_over_sum_u": "4.058e+02",
+   "finite_eps0_p1_max_agree_digits": 1.66,
+   "within_u_entries": [],
+   "non_isomorphic": true,
+   "proof": "distinct stable ID and integral family (M9eb936c31b vs M7eb61ca3e7); shared orders are poles only; eps^0 separated by at least 4.058e+02 x the combined u_abs in every chart and part"
+  },
+  {
+   "graph": "D3457",
+   "graph_stable_id": "ab1ea1cffb68864cb7cb8573da780a55",
+   "partner_label": "D3402",
+   "partner_stable_id": "6fc1ae59d68b2b8653da7ffdc7fe8cdf",
+   "partner_cell": "gg-two_loop_born-0",
+   "partner_integral_family": "M1f895bd8b0",
+   "partner_integral_chart": "FamId",
+   "partner_status": "published by this release in benchmarks/frontF-m1f895-d3402-d3408-2graphs (earlier commit)",
+   "files": [
+    "benchmarks/frontF-m1f895-d3402-d3408-2graphs/results.json"
+   ],
+   "shared_order_parts": [
+    "-2 re"
+   ],
+   "eps0_min_sep_over_sum_u": "9.197e+04",
+   "finite_eps0_p1_max_agree_digits": 1.24,
+   "within_u_entries": [],
+   "non_isomorphic": true,
+   "proof": "distinct stable ID and integral family (M9eb936c31b vs M1f895bd8b0); shared eps^-2 Re only (39.08 digits); eps^0 separated by at least 9.197e+04 x the combined u_abs"
+  }
+ ],
+ "guard_allow_list_normalised": {
+  "D3435": [
+   [
+    -2,
+    "re",
+    "benchmarks/frontD-wave2-partB-14graphs/results.json"
+   ],
+   [
+    -2,
+    "re",
+    "benchmarks/frontF-part2-m1891-8graphs/results.json"
+   ],
+   [
+    -2,
+    "re",
+    "benchmarks/frontF-wave2-m1f895-6graphs/results.json"
+   ],
+   [
+    -2,
+    "re",
+    "benchmarks/frontF-wave4-12graphs-m196db-m7eb6/results.json"
+   ],
+   [
+    -2,
+    "re",
+    "benchmarks/gg-crossline-bubbles-wp4/fixtures/values.json"
+   ],
+   [
+    -2,
+    "re",
+    "benchmarks/gg-crossline-bubbles-wp4/producer/runs/summary-final.json.gz"
+   ],
+   [
+    -2,
+    "re",
+    "benchmarks/gg-crossline-bubbles-wp4/review/out/c2/c2-ext.json.gz"
+   ],
+   [
+    -2,
+    "re",
+    "benchmarks/gg-wp4-rem19-d0431-d0432-precision-upgrade/results.json"
+   ],
+   [
+    -2,
+    "re",
+    "benchmarks/nl0-bubble-insertions-massive-hosts/results-pilot.json"
+   ],
+   [
+    -2,
+    "re",
+    "benchmarks/symanzik-wave4-66graphs-shared-pole/results.json"
+   ],
+   [
+    -1,
+    "im",
+    "benchmarks/frontF-wave4-12graphs-m196db-m7eb6/results.json"
+   ],
+   [
+    -1,
+    "re",
+    "benchmarks/frontF-wave4-12graphs-m196db-m7eb6/results.json"
+   ]
+  ],
+  "D3457": [
+   [
+    -2,
+    "re",
+    "benchmarks/frontD-wave2-partB-14graphs/results.json"
+   ],
+   [
+    -2,
+    "re",
+    "benchmarks/frontF-m1f895-d3402-d3408-2graphs/results.json"
+   ],
+   [
+    -2,
+    "re",
+    "benchmarks/frontF-part2-m1891-8graphs/results.json"
+   ],
+   [
+    -2,
+    "re",
+    "benchmarks/frontF-wave4-12graphs-m196db-m7eb6/results.json"
+   ],
+   [
+    -2,
+    "re",
+    "benchmarks/gg-crossline-bubbles-wp4/fixtures/values.json"
+   ],
+   [
+    -2,
+    "re",
+    "benchmarks/gg-crossline-bubbles-wp4/producer/runs/summary-final.json.gz"
+   ],
+   [
+    -2,
+    "re",
+    "benchmarks/gg-crossline-bubbles-wp4/review/out/c2/c2-core.json.gz"
+   ],
+   [
+    -2,
+    "re",
+    "benchmarks/gg-wp4-top5-precision-upgrade/results.json"
+   ],
+   [
+    -2,
+    "re",
+    "benchmarks/nl0-bubble-insertions-massive-hosts/results-pilot.json"
+   ],
+   [
+    -2,
+    "re",
+    "benchmarks/symanzik-reuse-wave1-29graphs-shared-pole/results.json"
+   ],
+   [
+    -1,
+    "im",
+    "benchmarks/frontF-wave4-12graphs-m196db-m7eb6/results.json"
+   ],
+   [
+    -1,
+    "re",
+    "benchmarks/frontF-wave4-12graphs-m196db-m7eb6/results.json"
+   ]
+  ],
+  "D3487": [
+   [
+    -2,
+    "re",
+    "benchmarks/frontD-wave2-partA-30graphs/identity.json"
+   ],
+   [
+    -2,
+    "re",
+    "benchmarks/frontD-wave2-partA-30graphs/results.json"
+   ],
+   [
+    -2,
+    "re",
+    "benchmarks/frontD-wave2-partA-30graphs/verify.py"
+   ],
+   [
+    -2,
+    "re",
+    "benchmarks/frontF-part2-m1891-8graphs/results.json"
+   ],
+   [
+    -2,
+    "re",
+    "benchmarks/frontF-wave2-m1f895-6graphs/results.json"
+   ],
+   [
+    -2,
+    "re",
+    "benchmarks/frontF-wave4-12graphs-m196db-m7eb6/results.json"
+   ],
+   [
+    -2,
+    "re",
+    "benchmarks/gg-crossline-bubbles-wp4/fixtures/values.json"
+   ],
+   [
+    -2,
+    "re",
+    "benchmarks/gg-crossline-bubbles-wp4/producer/runs/summary-final.json.gz"
+   ],
+   [
+    -2,
+    "re",
+    "benchmarks/gg-wp4-rem19-d0431-d0432-precision-upgrade/results.json"
+   ],
+   [
+    -2,
+    "re",
+    "benchmarks/nl0-bubble-insertions-massive-hosts/results-pilot.json"
+   ],
+   [
+    -1,
+    "im",
+    "benchmarks/frontF-wave4-12graphs-m196db-m7eb6/results.json"
+   ],
+   [
+    -1,
+    "re",
+    "benchmarks/frontF-wave4-12graphs-m196db-m7eb6/results.json"
+   ]
+  ],
+  "D3493": [
+   [
+    -2,
+    "re",
+    "benchmarks/frontD-wave2-partA-30graphs/identity.json"
+   ],
+   [
+    -2,
+    "re",
+    "benchmarks/frontD-wave2-partA-30graphs/results.json"
+   ],
+   [
+    -2,
+    "re",
+    "benchmarks/frontD-wave2-partA-30graphs/verify.py"
+   ],
+   [
+    -2,
+    "re",
+    "benchmarks/frontF-part2-m1891-8graphs/results.json"
+   ],
+   [
+    -2,
+    "re",
+    "benchmarks/frontF-wave2-m1f895-6graphs/results.json"
+   ],
+   [
+    -2,
+    "re",
+    "benchmarks/frontF-wave4-12graphs-m196db-m7eb6/results.json"
+   ],
+   [
+    -2,
+    "re",
+    "benchmarks/gg-crossline-bubbles-wp4/fixtures/values.json"
+   ],
+   [
+    -2,
+    "re",
+    "benchmarks/gg-crossline-bubbles-wp4/producer/runs/summary-final.json.gz"
+   ],
+   [
+    -2,
+    "re",
+    "benchmarks/gg-wp4-rem19-d0431-d0432-precision-upgrade/results.json"
+   ],
+   [
+    -2,
+    "re",
+    "benchmarks/nl0-bubble-insertions-massive-hosts/results-pilot.json"
+   ],
+   [
+    -2,
+    "re",
+    "benchmarks/symanzik-wave4-66graphs-shared-pole/results.json"
+   ],
+   [
+    -1,
+    "im",
+    "benchmarks/frontF-wave4-12graphs-m196db-m7eb6/results.json"
+   ],
+   [
+    -1,
+    "re",
+    "benchmarks/frontF-wave4-12graphs-m196db-m7eb6/results.json"
+   ]
+  ]
+ },
+ "release_allow_list_note": "binding: the only tolerated repository matches of this package's values are the pole-order (eps^<0) matches listed in guard_allow_list_normalised (graph, order, part, file), which is the certified P4_allow_list reduced to exact-exponent matches plus the release-time additions; finite orders (eps^0, eps^+1) are never allow-listed",
+ "intra_batch_disclosures": [],
+ "graph_values_sha256": {
+  "83fdf3c4ff06c1b40ea04cd0f73f3245": {
+   "gg-two_loop_born-0": "fa9b80abff473ba4801e5ee24d95b0c55ae8ede1bd9712fe8c49a9f910ef4894"
+  },
+  "ab1ea1cffb68864cb7cb8573da780a55": {
+   "gg-two_loop_born-0": "faf15ccf2fcf9c1550e93208dddb939a1a8c4cfeec1b5526708cd5fe5c66cc36"
+  },
+  "23f62843294fec6ae3d9a49887b485bb": {
+   "gg-two_loop_born-0": "6d419f2cfaf9d124bac5776c3814fcbae3037923bdd296e6cf26eb7e0e07426f"
+  },
+  "aa5ba80022cc9ae8bffad4a41ceb26f1": {
+   "gg-two_loop_born-0": "5a0aede5542677fba6c4560b34db3b2de24fd7347273a55a91f1e4569d55e4b5"
+  }
+ },
+ "files_sha256": {
+  "README.md": "8032a0b7ce99581bc7e1f642fec2eda131e54bb5432cc0b59fdc81dd9b66a9c5",
+  "results.json": "1e26f50bede9bd501b32bb9e65131d713493ffae606052f3079390682d258a41",
+  "identity.json": "a494a5ead19f549013e4a4e31414c48153752648c2c7c766b7c6e5d89433105a",
+  "catalogue_entries.json": "77bf4f113e890a7484c2d52fa05eb1f04f099d5e5292ee730988ce61747a9042",
+  "verify.py": "411a70284ce2d3ea4f1e0ffc79e22210c6a3db6e3133361dfe9ba1b55613b8f7"
+ }
+}
