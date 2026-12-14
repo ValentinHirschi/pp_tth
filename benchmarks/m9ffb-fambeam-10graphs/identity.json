@@ -1,0 +1,203 @@
+{
+ "failed_or_unmet_first": [
+  "Zero overlap: all 10 graphs are release_zero_overlap. The certification scanned all 6,431 tracked blobs (4740 plain, 1682 gzip, 9 xz; 2,642,457,751 bytes decoded; synthetic controls 4/4 and real plain / gzip / xz positive controls fired) at c1c53691, which is exactly the base of this commit: 0 strict (>= 16-digit) and 0 near (12-15-digit) matches at any chart, order or part, 0 matches against the Wave 6 release, and 0 value-bearing records under any of the 10 stable IDs. The verifier's repository guard re-checks every benchmark value table at 12 digits.",
+  "Orientation pairs (disclosed, intra-package only): the 10 graphs form 5 labelled fermion-arrow-reversed closed-top-triangle pairs (D0778/D0780, D1533/D1544, D1555/D1560, D1849/D1851, D490/D492). The directed graphs are non-isomorphic with external labels fixed, but their exact reduction coefficients and Laurent series agree with the same sign, so each pair publishes identical values at every chart, order and part: 10 graphs, 5 distinct value sets. Each directed graph is counted once with its own stable ID. verify.py allow-lists exactly these 5 intra-package identities (and requires them to be exact, same-sign identities); every other intra-package or repository coincidence at 12 digits is a failure. The 5 distinct value sets are separated at eps^0 by at least 1.208e+05 x the combined u_abs.",
+  "Precision: all 400 chart x order entries (eps^-8..+1) carry the strict three-significant-digit outward u_abs and zero flags (0/800 Re/Im component shortfalls, 0 zero-floor violations; 88 exact-zero entries carry u_abs = 0; 288 entries are numerical zeros). Max eps^0 u_rel 9.04408e-05 (D490/D492, qqbar), 3.0763e-06 for the gg graphs. qqbar D490/D492: eps^-2 and eps^-1 are numerically zero on all 4 charts; gg graphs: eps^-2 numerically zero, eps^-1 nonzero.",
+  "Independent checks by the certifier: cold from-scratch recomputation of the new bank sector (24/24 complex coefficients identical, max delta 0, cold cache); 123,240 fresh-prime residues (0 mismatches); 3,716 exact series-witness coefficients (0 mismatches); 26/26 masters with bank provenance (20 source-file hashes, 0 binary64 contamination); 50/50 negative controls fired (5 per graph).",
+  "Precision limits inherited by the bank: 3 of the 23 inherited masters carry about 10 verified digits (Symanzik reuse of earlier sectors); the published u_abs covers them.",
+  "Scope: single archived 500 GeV point; single numerator exporter; fresh primes 900 and 901 share the RustRed reduction checkpoint (no independent IBP solver); single RustFlow engine (the dual regulator fit is one engine); single contraction engine (hkc_v2; no cross-engine contraction for these graphs, its u_abs rule recomputed independently in 400-digit Decimal); no master bank shipped; one producer (Claude Opus 5.5) with fresh-context cross-model certification (GPT 6.3 Astra), no second independent production. The release packaging is a separate Claude Opus 5.5 session from the production.",
+  "Dashboard not updated by this commit (by design): 10 pending moves for the dashboard steward; public two-loop 2,910 -> 2,920 / 4,482 (65.1%), open 1,572 -> 1,562."
+ ],
+ "schema": "m9ffb-fambeam-10graphs/identity/v1",
+ "key": "(stable_id, cell); display names are per cell",
+ "families": [
+  "M9ffb3040ab"
+ ],
+ "base_revision": "c1c5369145bcaaa03328e8b9ad7cab8315cb4937",
+ "overlap_scan_revision": "c1c5369145bcaaa03328e8b9ad7cab8315cb4937",
+ "certification_scan_revision": "c1c5369145bcaaa03328e8b9ad7cab8315cb4937",
+ "new_graph_count": 10,
+ "family_census": {
+  "gg-two_loop_born-0/M9ffb3040ab": {
+   "dashboard_n_l0_graphs_of_family_in_cell": 67,
+   "public_before_this_package": 15,
+   "this_package": 8,
+   "public_after": 23,
+   "open_after": 44
+  },
+  "qqbar-two_loop_born-0/M9ffb3040ab": {
+   "dashboard_n_l0_graphs_of_family_in_cell": 27,
+   "public_before_this_package": 3,
+   "this_package": 2,
+   "public_after": 5,
+   "open_after": 22
+  }
+ },
+ "dashboard_counts": {
+  "dashboard_snapshot_complete": 2910,
+  "pending_moves_of_previous_packages": [],
+  "before": {
+   "total_complete": 2910,
+   "total_graphs": 4482,
+   "open": 1572,
+   "cells": {
+    "gg-two_loop_born-0": [
+     1937,
+     3313
+    ],
+    "qqbar-two_loop_born-0": [
+     443,
+     639
+    ]
+   }
+  },
+  "after": {
+   "total_complete": 2920,
+   "total_graphs": 4482,
+   "open": 1562,
+   "cells": {
+    "gg-two_loop_born-0": [
+     1945,
+     3313
+    ],
+    "qqbar-two_loop_born-0": [
+     445,
+     639
+    ]
+   }
+  },
+  "public_two_loop": {
+   "complete_before": 2910,
+   "complete_after": 2920,
+   "total": 4482
+  },
+  "cells": {
+   "gg-two_loop_born-0": {
+    "new": 8,
+    "complete_before": 1937,
+    "complete_after": 1945,
+    "total": 3313
+   },
+   "qqbar-two_loop_born-0": {
+    "new": 2,
+    "complete_before": 443,
+    "complete_after": 445,
+    "total": 639
+   }
+  },
+  "unchanged": {
+   "n_l^1 (gg-two_loop_born-1 + qqbar-two_loop_born-1)": [
+    530,
+    530
+   ]
+  }
+ },
+ "previously_published_keys": {
+  "graphs": 0,
+  "note": "every key is not_started in the dashboard tables at the base revision and no tracked value table holds a record under these keys"
+ },
+ "orientation_pairs": [
+  [
+   "D0778",
+   "D0780"
+  ],
+  [
+   "D1533",
+   "D1544"
+  ],
+  [
+   "D1555",
+   "D1560"
+  ],
+  [
+   "D1849",
+   "D1851"
+  ],
+  [
+   "D490",
+   "D492"
+  ]
+ ],
+ "graphs": [
+  {
+   "display_name": "D0778",
+   "stable_id": "f5e3307474a251e7e4647ea017749f8a",
+   "cell": "gg-two_loop_born-0",
+   "integral_family": "M9ffb3040ab",
+   "integral_chart": "FamBeam",
+   "status_at_base_revision": "not_started"
+  },
+  {
+   "display_name": "D0780",
+   "stable_id": "4dff29fe1fcc59872f0abd5764d622fa",
+   "cell": "gg-two_loop_born-0",
+   "integral_family": "M9ffb3040ab",
+   "integral_chart": "FamBeam",
+   "status_at_base_revision": "not_started"
+  },
+  {
+   "display_name": "D1533",
+   "stable_id": "0ccbf5653b6cc738e19750652cbb1b87",
+   "cell": "gg-two_loop_born-0",
+   "integral_family": "M9ffb3040ab",
+   "integral_chart": "FamBeam",
+   "status_at_base_revision": "not_started"
+  },
+  {
+   "display_name": "D1544",
+   "stable_id": "dc5395a7f84df90cb16f4c3a3d4afd1f",
+   "cell": "gg-two_loop_born-0",
+   "integral_family": "M9ffb3040ab",
+   "integral_chart": "FamBeam",
+   "status_at_base_revision": "not_started"
+  },
+  {
+   "display_name": "D1555",
+   "stable_id": "fa2858679c620cbe4356a72034167345",
+   "cell": "gg-two_loop_born-0",
+   "integral_family": "M9ffb3040ab",
+   "integral_chart": "FamBeam",
+   "status_at_base_revision": "not_started"
+  },
+  {
+   "display_name": "D1560",
+   "stable_id": "e99d7874f9b8724ecc5d225c8e7a9239",
+   "cell": "gg-two_loop_born-0",
+   "integral_family": "M9ffb3040ab",
+   "integral_chart": "FamBeam",
+   "status_at_base_revision": "not_started"
+  },
+  {
+   "display_name": "D1849",
+   "stable_id": "fc643fd17e83cf387c665ce27c0309bb",
+   "cell": "gg-two_loop_born-0",
+   "integral_family": "M9ffb3040ab",
+   "integral_chart": "FamBeam",
+   "status_at_base_revision": "not_started"
+  },
+  {
+   "display_name": "D1851",
+   "stable_id": "a091f5e39c96e1040be82a0b00aba0bf",
+   "cell": "gg-two_loop_born-0",
+   "integral_family": "M9ffb3040ab",
+   "integral_chart": "FamBeam",
+   "status_at_base_revision": "not_started"
+  },
+  {
+   "display_name": "D490",
+   "stable_id": "4e86e56e8c3ea3804e4532103d572109",
+   "cell": "qqbar-two_loop_born-0",
+   "integral_family": "M9ffb3040ab",
+   "integral_chart": "FamBeam",
+   "status_at_base_revision": "not_started"
+  },
+  {
+   "display_name": "D492",
+   "stable_id": "c89631b55805e6287b084699c87c9399",
+   "cell": "qqbar-two_loop_born-0",
+   "integral_family": "M9ffb3040ab",
+   "integral_chart": "FamBeam",
+   "status_at_base_revision": "not_started"
+  }
+ ]
+}
