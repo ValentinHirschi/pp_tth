@@ -1,0 +1,435 @@
+{
+ "failed_or_unmet_first": [
+  "Shared eps^-2 Re poles (allow-listed, binding): at base revision fc30cbbc the repository-wide re-scan (6,351 tracked files, 2,637,792,223 bytes decoded, 0 read errors, 672 nonzero target components) finds 976 token-level matches at 12 or more digits, all on the leading eps^-2 Re entry and all inside the binding P4_allow_list (31 distinct completed gg-two_loop_born-0 partners, 18 files): M196db5ca9a 12-15 digits, M7eb61ca3e7 45-46 digits with 240 token matches at 16 or more digits. 0 eps^0 / eps^+1, 0 eps^-1, 0 Im, 0 numerical-zero-order and 0 undocumented matches. No graph is release_zero_overlap.",
+  "The release-time re-scan reproduces the certification's (graph, file) hit set exactly (same files for every graph, same maximum digits per family); its token count (1,204) books each 16-or-more-digit token at both the 12- and the 16-digit threshold, the release count (976) books each token once.",
+  "Intra-batch: D5066/D5334 and D5139/D5452 share their eps^-2 Re pole (44.8 and more matching digits) and are non-isomorphic (finite orders separated by more than 1e4 x the combined u_abs); disclosed in intra_batch_shared_poles. One further within-u_abs coincidence, D3440/D3477 eps^+1 Im in exp|mu=mt only (relative difference 2.7e-02, about 1.6 digits, D3477's eps^+1 u_abs is large), is a chance agreement and not a shared value; disclosed in within_u_abs_coincidences.",
+  "Precision: D3477 has eps^0 u_rel = 1.6220e-04 (max over charts), about 19 x the next-worst graph (D3474, 8.4994e-06); it relies on the digits=17 FamHeavy s00110011 sector and stays below the 1e-3 cut by a factor of about 6. Its eps^+1 u_rel reaches 5.6e-03 (max over charts), the largest of the batch.",
+  "Outward u_abs: all 480 chart x order entries (12 graphs x 4 charts x eps^-8..+1) carry the certified three-significant-digit outward u_abs (0 / 480 shortfalls against the exact propagated bound, i.e. its 7-digit print plus half a unit). The contraction's 6-digit u_abs print falls below the exact bound in 179 entries (up to 4.7e-6 relative); the outward ceiling of the exact bound repairs every one, and the package carries the exact 7-digit bound, not the 6-digit print.",
+  "Analytic closed-form coverage is partial: 16 consumed one-loop-product masters are checked analytically (worst 2.280e-33); 4 tadpole x bubble masters with the bubble above threshold (M7eb61ca3e7) are not checked analytically and rest on the exact (U, F) identity to their source bank and the RustFlow raw-value check.",
+  "Dashboard not updated by this commit (by design): 12 pending moves for the dashboard steward on top of the 4 pending Front F wave 3 moves; public two-loop 2,822 -> 2,834 / 4,482 (63.2%), gg-two_loop_born-0 1,867 -> 1,879 / 3,313, open 1,660 -> 1,648."
+ ],
+ "schema": "frontF-wave4-12graphs-m196db-m7eb6/identity/v1",
+ "key": "(stable_id, cell); display names are per cell",
+ "families": [
+  "M196db5ca9a",
+  "M7eb61ca3e7"
+ ],
+ "base_revision": "fc30cbbc875cc19529e478be18a301c163dbafa2",
+ "new_graph_count": 12,
+ "family_census": {
+  "by_family": {
+   "M196db5ca9a": {
+    "dashboard_n_l0_graphs_of_family": 20,
+    "public_before_this_package": 0,
+    "this_package": 8,
+    "public_after": 8,
+    "open_after": 12
+   },
+   "M7eb61ca3e7": {
+    "dashboard_n_l0_graphs_of_family": 16,
+    "public_before_this_package": 0,
+    "this_package": 4,
+    "public_after": 4,
+    "open_after": 12
+   }
+  },
+  "note": "n_l^0 graphs per integral family in the dashboard tables at the base revision; no pending package carries these families"
+ },
+ "dashboard_counts": {
+  "dashboard_snapshot_complete": 2818,
+  "pending_moves_of_previous_packages": [
+   {
+    "package": "benchmarks/frontF-wave3-mc49b-4graphs",
+    "cell": "gg-two_loop_born-0",
+    "graphs": 4
+   }
+  ],
+  "before": {
+   "total_complete": 2822,
+   "total_graphs": 4482,
+   "open": 1660,
+   "cells": {
+    "gg-two_loop_born-0": [
+     1867,
+     3313
+    ]
+   }
+  },
+  "after": {
+   "total_complete": 2834,
+   "total_graphs": 4482,
+   "open": 1648,
+   "cells": {
+    "gg-two_loop_born-0": [
+     1879,
+     3313
+    ]
+   }
+  },
+  "public_two_loop": {
+   "complete_before": 2822,
+   "complete_after": 2834,
+   "total": 4482
+  },
+  "cells": {
+   "gg-two_loop_born-0": {
+    "new": 12,
+    "complete_before": 1867,
+    "complete_after": 1879,
+    "total": 3313
+   }
+  },
+  "unchanged_cells": {
+   "qqbar-two_loop_born-0": [
+    425,
+    639
+   ],
+   "n_l^1 (gg-two_loop_born-1 + qqbar-two_loop_born-1)": [
+    530,
+    530
+   ]
+  }
+ },
+ "previously_published_keys": {
+  "graphs": 0,
+  "note": "every key is not_started in the dashboard tables at the base revision; no tracked value table outside dashboard/ holds a record under these keys"
+ },
+ "overlap": {
+  "base_revision": "fc30cbbc875cc19529e478be18a301c163dbafa2",
+  "files_scanned": 6351,
+  "decoded": {
+   "plain": 4660,
+   "gz": 1682,
+   "xz": 9
+  },
+  "bytes_scanned_decompressed": 2637792223,
+  "read_errors": 0,
+  "target_components": 672,
+  "method": "one linear pass over every tracked file (plain, gzip, xz, bzip2 decoded); numeric literals of 12 or more significant digits looked up in a hash map keyed by the tuple (decimal exponent, 11-digit integer prefix) of the package's nonzero components with +-1 neighbours; agreement = largest k with round(token, k) == round(value, k), the exact print, or k equal leading digits; sign recorded; Re and Im, all 4 charts and eps^-8..+1 separately; synthetic (plain, gzip, xz, bzip2) and real-container (plain, gzip, xz) positive controls fired",
+  "matches_12_or_more_digits": 976,
+  "matches_16_or_more_digits": 240,
+  "max_matched_digits": 46,
+  "allow_listed_eps_m2_re_matches": 976,
+  "finite_eps0_eps_p1_matches": 0,
+  "eps_m1_matches": 0,
+  "im_matches": 0,
+  "numerical_zero_order_matches": 0,
+  "undocumented_matches": 0,
+  "intra_batch_12_digit_collisions": {
+   "allowed_eps_m2_re_pairs": [
+    [
+     "D5066",
+     "D5334"
+    ],
+    [
+     "D5139",
+     "D5452"
+    ]
+   ],
+   "other": 0
+  },
+  "per_graph": {
+   "D3440": {
+    "token_matches": 208,
+    "token_matches_16_or_more_digits": 76,
+    "orders": [
+     -2
+    ],
+    "parts": [
+     "re"
+    ],
+    "max_matched_digits": 46,
+    "files": [
+     "benchmarks/frontD-wave2-partB-14graphs/results.json",
+     "benchmarks/frontF-part2-m1891-8graphs/results.json",
+     "benchmarks/frontF-wave2-m1f895-6graphs/results.json",
+     "benchmarks/gg-crossline-bubbles-wp4/fixtures/values.json",
+     "benchmarks/gg-crossline-bubbles-wp4/producer/runs/summary-final.json.gz",
+     "benchmarks/gg-crossline-bubbles-wp4/review/out/c2/c2-ext.json.gz",
+     "benchmarks/gg-wp4-rem19-d0431-d0432-precision-upgrade/results.json",
+     "benchmarks/nl0-bubble-insertions-massive-hosts/results-pilot.json",
+     "benchmarks/symanzik-wave4-66graphs-shared-pole/results.json"
+    ]
+   },
+   "D3463": {
+    "token_matches": 192,
+    "token_matches_16_or_more_digits": 52,
+    "orders": [
+     -2
+    ],
+    "parts": [
+     "re"
+    ],
+    "max_matched_digits": 45,
+    "files": [
+     "benchmarks/frontD-wave2-partB-14graphs/results.json",
+     "benchmarks/frontF-part2-m1891-8graphs/results.json",
+     "benchmarks/gg-crossline-bubbles-wp4/fixtures/values.json",
+     "benchmarks/gg-crossline-bubbles-wp4/producer/runs/summary-final.json.gz",
+     "benchmarks/gg-crossline-bubbles-wp4/review/out/c2/c2-core.json.gz",
+     "benchmarks/gg-wp4-top5-precision-upgrade/results.json",
+     "benchmarks/nl0-bubble-insertions-massive-hosts/results-pilot.json",
+     "benchmarks/symanzik-reuse-wave1-29graphs-shared-pole/results.json"
+    ]
+   },
+   "D3474": {
+    "token_matches": 208,
+    "token_matches_16_or_more_digits": 64,
+    "orders": [
+     -2
+    ],
+    "parts": [
+     "re"
+    ],
+    "max_matched_digits": 46,
+    "files": [
+     "benchmarks/frontD-wave2-partA-30graphs/identity.json",
+     "benchmarks/frontD-wave2-partA-30graphs/results.json",
+     "benchmarks/frontD-wave2-partA-30graphs/verify.py",
+     "benchmarks/frontF-part2-m1891-8graphs/results.json",
+     "benchmarks/frontF-wave2-m1f895-6graphs/results.json",
+     "benchmarks/gg-crossline-bubbles-wp4/fixtures/values.json",
+     "benchmarks/gg-crossline-bubbles-wp4/producer/runs/summary-final.json.gz",
+     "benchmarks/gg-wp4-rem19-d0431-d0432-precision-upgrade/results.json",
+     "benchmarks/nl0-bubble-insertions-massive-hosts/results-pilot.json",
+     "benchmarks/symanzik-wave4-66graphs-shared-pole/results.json"
+    ]
+   },
+   "D3477": {
+    "token_matches": 192,
+    "token_matches_16_or_more_digits": 48,
+    "orders": [
+     -2
+    ],
+    "parts": [
+     "re"
+    ],
+    "max_matched_digits": 45,
+    "files": [
+     "benchmarks/frontD-wave2-partA-30graphs/identity.json",
+     "benchmarks/frontD-wave2-partA-30graphs/results.json",
+     "benchmarks/frontD-wave2-partA-30graphs/verify.py",
+     "benchmarks/frontF-part2-m1891-8graphs/results.json",
+     "benchmarks/frontF-wave2-m1f895-6graphs/results.json",
+     "benchmarks/gg-crossline-bubbles-wp4/fixtures/values.json",
+     "benchmarks/gg-crossline-bubbles-wp4/producer/runs/summary-final.json.gz",
+     "benchmarks/gg-wp4-rem19-d0431-d0432-precision-upgrade/results.json",
+     "benchmarks/nl0-bubble-insertions-massive-hosts/results-pilot.json"
+    ]
+   },
+   "D5052": {
+    "token_matches": 16,
+    "token_matches_16_or_more_digits": 0,
+    "orders": [
+     -2
+    ],
+    "parts": [
+     "re"
+    ],
+    "max_matched_digits": 12,
+    "files": [
+     "benchmarks/gg-nl0-one-loop-products-stage3-batchA-A2/fixtures/producer-frozen/out/release/batchA-values.json.gz"
+    ]
+   },
+   "D5066": {
+    "token_matches": 32,
+    "token_matches_16_or_more_digits": 0,
+    "orders": [
+     -2
+    ],
+    "parts": [
+     "re"
+    ],
+    "max_matched_digits": 14,
+    "files": [
+     "benchmarks/gg-nl0-one-loop-products-stage3-batchA-A2/fixtures/independent-sample.json.gz",
+     "benchmarks/gg-nl0-one-loop-products-stage3-batchA-A2/fixtures/producer-frozen/out/release/batchA-values.json.gz"
+    ]
+   },
+   "D5128": {
+    "token_matches": 32,
+    "token_matches_16_or_more_digits": 0,
+    "orders": [
+     -2
+    ],
+    "parts": [
+     "re"
+    ],
+    "max_matched_digits": 15,
+    "files": [
+     "benchmarks/gg-nl0-one-loop-products-stage3-batchA-A2/fixtures/producer-frozen/out/release/batchA-values.json.gz",
+     "benchmarks/gg-nl0-one-loop-products-stage3-batchA-A2/review/addendum-20261211/factor-coverage/values/archived/D5233.json"
+    ]
+   },
+   "D5139": {
+    "token_matches": 16,
+    "token_matches_16_or_more_digits": 0,
+    "orders": [
+     -2
+    ],
+    "parts": [
+     "re"
+    ],
+    "max_matched_digits": 12,
+    "files": [
+     "benchmarks/gg-nl0-one-loop-products-stage3-batchA-A2/fixtures/producer-frozen/out/release/batchA-values.json.gz"
+    ]
+   },
+   "D5334": {
+    "token_matches": 32,
+    "token_matches_16_or_more_digits": 0,
+    "orders": [
+     -2
+    ],
+    "parts": [
+     "re"
+    ],
+    "max_matched_digits": 14,
+    "files": [
+     "benchmarks/gg-nl0-one-loop-products-stage3-batchA-A2/fixtures/independent-sample.json.gz",
+     "benchmarks/gg-nl0-one-loop-products-stage3-batchA-A2/fixtures/producer-frozen/out/release/batchA-values.json.gz"
+    ]
+   },
+   "D5452": {
+    "token_matches": 16,
+    "token_matches_16_or_more_digits": 0,
+    "orders": [
+     -2
+    ],
+    "parts": [
+     "re"
+    ],
+    "max_matched_digits": 12,
+    "files": [
+     "benchmarks/gg-nl0-one-loop-products-stage3-batchA-A2/fixtures/producer-frozen/out/release/batchA-values.json.gz"
+    ]
+   },
+   "D5572": {
+    "token_matches": 16,
+    "token_matches_16_or_more_digits": 0,
+    "orders": [
+     -2
+    ],
+    "parts": [
+     "re"
+    ],
+    "max_matched_digits": 12,
+    "files": [
+     "benchmarks/gg-nl0-one-loop-products-stage3-batchA-A2/fixtures/producer-frozen/out/release/batchA-values.json.gz"
+    ]
+   },
+   "D5578": {
+    "token_matches": 16,
+    "token_matches_16_or_more_digits": 0,
+    "orders": [
+     -2
+    ],
+    "parts": [
+     "re"
+    ],
+    "max_matched_digits": 12,
+    "files": [
+     "benchmarks/gg-nl0-one-loop-products-stage3-batchA-A2/fixtures/producer-frozen/out/release/batchA-values.json.gz"
+    ]
+   }
+  }
+ },
+ "graphs": [
+  {
+   "display_name": "D5052",
+   "stable_id": "a0b01a72ef5a6b3946939986ffcd8dc2",
+   "cell": "gg-two_loop_born-0",
+   "integral_family": "M196db5ca9a",
+   "integral_chart": "FamBeam",
+   "status_at_base_revision": "not_started"
+  },
+  {
+   "display_name": "D5066",
+   "stable_id": "db76f9afd744c289591cf3142eeb0c0a",
+   "cell": "gg-two_loop_born-0",
+   "integral_family": "M196db5ca9a",
+   "integral_chart": "FamBeam",
+   "status_at_base_revision": "not_started"
+  },
+  {
+   "display_name": "D5128",
+   "stable_id": "6680c46f5d0ba08d6cc6270332f292ca",
+   "cell": "gg-two_loop_born-0",
+   "integral_family": "M196db5ca9a",
+   "integral_chart": "FamId",
+   "status_at_base_revision": "not_started"
+  },
+  {
+   "display_name": "D5139",
+   "stable_id": "c53ad14cca153b31df37b8a924a82ad6",
+   "cell": "gg-two_loop_born-0",
+   "integral_family": "M196db5ca9a",
+   "integral_chart": "FamId",
+   "status_at_base_revision": "not_started"
+  },
+  {
+   "display_name": "D5334",
+   "stable_id": "ff693f7252d8f829ea33a7e389109452",
+   "cell": "gg-two_loop_born-0",
+   "integral_family": "M196db5ca9a",
+   "integral_chart": "FamHeavy",
+   "status_at_base_revision": "not_started"
+  },
+  {
+   "display_name": "D5578",
+   "stable_id": "0df9de03c6eaa3a5e4cf2bb05325e80a",
+   "cell": "gg-two_loop_born-0",
+   "integral_family": "M196db5ca9a",
+   "integral_chart": "FamHeavy",
+   "status_at_base_revision": "not_started"
+  },
+  {
+   "display_name": "D5452",
+   "stable_id": "a3ee54a2ee5fcbe7552db76f908980a0",
+   "cell": "gg-two_loop_born-0",
+   "integral_family": "M196db5ca9a",
+   "integral_chart": "FamBeamHeavy",
+   "status_at_base_revision": "not_started"
+  },
+  {
+   "display_name": "D5572",
+   "stable_id": "d19179285b07c7c305dad0ab193ce3dc",
+   "cell": "gg-two_loop_born-0",
+   "integral_family": "M196db5ca9a",
+   "integral_chart": "FamBeamHeavy",
+   "status_at_base_revision": "not_started"
+  },
+  {
+   "display_name": "D3440",
+   "stable_id": "42ab9c1bd69dcb06b1fad0f2e38b6703",
+   "cell": "gg-two_loop_born-0",
+   "integral_family": "M7eb61ca3e7",
+   "integral_chart": "FamBeam",
+   "status_at_base_revision": "not_started"
+  },
+  {
+   "display_name": "D3463",
+   "stable_id": "8c1af918b4e3a39e1c5ba7bba57dd787",
+   "cell": "gg-two_loop_born-0",
+   "integral_family": "M7eb61ca3e7",
+   "integral_chart": "FamId",
+   "status_at_base_revision": "not_started"
+  },
+  {
+   "display_name": "D3474",
+   "stable_id": "01bd64e7d2ec1238793b6d8abb25863d",
+   "cell": "gg-two_loop_born-0",
+   "integral_family": "M7eb61ca3e7",
+   "integral_chart": "FamBeamHeavy",
+   "status_at_base_revision": "not_started"
+  },
+  {
+   "display_name": "D3477",
+   "stable_id": "73b2675c4e15aab8f0958355e3b176f9",
+   "cell": "gg-two_loop_born-0",
+   "integral_family": "M7eb61ca3e7",
+   "integral_chart": "FamHeavy",
+   "status_at_base_revision": "not_started"
+  }
+ ]
+}

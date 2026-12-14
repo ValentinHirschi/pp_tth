@@ -1,0 +1,1269 @@
+{
+ "failed_or_unmet_first": [
+  "Shared eps^-2 Re poles (allow-listed, binding): at base revision fc30cbbc the repository-wide re-scan (6,351 tracked files, 2,637,792,223 bytes decoded, 0 read errors, 672 nonzero target components) finds 976 token-level matches at 12 or more digits, all on the leading eps^-2 Re entry and all inside the binding P4_allow_list (31 distinct completed gg-two_loop_born-0 partners, 18 files): M196db5ca9a 12-15 digits, M7eb61ca3e7 45-46 digits with 240 token matches at 16 or more digits. 0 eps^0 / eps^+1, 0 eps^-1, 0 Im, 0 numerical-zero-order and 0 undocumented matches. No graph is release_zero_overlap.",
+  "The release-time re-scan reproduces the certification's (graph, file) hit set exactly (same files for every graph, same maximum digits per family); its token count (1,204) books each 16-or-more-digit token at both the 12- and the 16-digit threshold, the release count (976) books each token once.",
+  "Intra-batch: D5066/D5334 and D5139/D5452 share their eps^-2 Re pole (44.8 and more matching digits) and are non-isomorphic (finite orders separated by more than 1e4 x the combined u_abs); disclosed in intra_batch_shared_poles. One further within-u_abs coincidence, D3440/D3477 eps^+1 Im in exp|mu=mt only (relative difference 2.7e-02, about 1.6 digits, D3477's eps^+1 u_abs is large), is a chance agreement and not a shared value; disclosed in within_u_abs_coincidences.",
+  "Precision: D3477 has eps^0 u_rel = 1.6220e-04 (max over charts), about 19 x the next-worst graph (D3474, 8.4994e-06); it relies on the digits=17 FamHeavy s00110011 sector and stays below the 1e-3 cut by a factor of about 6. Its eps^+1 u_rel reaches 5.6e-03 (max over charts), the largest of the batch.",
+  "Outward u_abs: all 480 chart x order entries (12 graphs x 4 charts x eps^-8..+1) carry the certified three-significant-digit outward u_abs (0 / 480 shortfalls against the exact propagated bound, i.e. its 7-digit print plus half a unit). The contraction's 6-digit u_abs print falls below the exact bound in 179 entries (up to 4.7e-6 relative); the outward ceiling of the exact bound repairs every one, and the package carries the exact 7-digit bound, not the 6-digit print.",
+  "Analytic closed-form coverage is partial: 16 consumed one-loop-product masters are checked analytically (worst 2.280e-33); 4 tadpole x bubble masters with the bubble above threshold (M7eb61ca3e7) are not checked analytically and rest on the exact (U, F) identity to their source bank and the RustFlow raw-value check.",
+  "Dashboard not updated by this commit (by design): 12 pending moves for the dashboard steward on top of the 4 pending Front F wave 3 moves; public two-loop 2,822 -> 2,834 / 4,482 (63.2%), gg-two_loop_born-0 1,867 -> 1,879 / 3,313, open 1,660 -> 1,648."
+ ],
+ "schema": "frontF-wave4-12graphs-m196db-m7eb6/manifest/v1",
+ "producer_model": "Gemini 4 Neon",
+ "reviewer_models": [
+  "Claude Opus 5.5"
+ ],
+ "release_steward_model": "Claude Opus 5.5",
+ "base_revision": "fc30cbbc875cc19529e478be18a301c163dbafa2",
+ "verdict": "12/12 release_shared_pole_allowlist (M196db5ca9a 8/8, M7eb61ca3e7 4/4), 0 release_zero_overlap, 0 withhold",
+ "inputs_sha256": {
+  "certification_release_manifest": "28c34f7764d121052267f3e9ce14e34744d427034a9cc4f96e12ece78ceeb5f0",
+  "certification_milestone": "8a287d076c4513562f44e3c2ac154c0218f5d3a263d56e1d92ea7e87f5f00c28",
+  "producer_results": "a1d9220cb2b8466c955cd7de7971518983ad753bc20a6dc8503f6919857c91a6",
+  "producer_milestone": "d132d9a24fa64913b81f191f6bf7c7537c393300a5cc6ae5d94ed115cc59b2b6"
+ },
+ "inputs_note": "none of the pinned inputs is shipped; eps^-8..+1 central values and route_AB are verbatim from the producer results; every u_abs, exact 7-digit bound and zero flag from the certified outward table; master banks are pinned per graph by their SHA-256",
+ "standing_labels": [
+  "Bare, gauge-dependent single-graph Born interference at archived500 only. No channel totals or counterterms.",
+  "One numerator exporter. Stored fresh primes 900 and 901 share the reduction checkpoint. No independent IBP reduction.",
+  "Single RustFlow engine (bank4). Fits A and B do not provide independent solver validation. Master reuse relies on exact Symanzik (U,F) identities; 11 Wave-4 compact bank4 sectors were computed locally (M196db5ca9a s01101011 x4 charts; M7eb61ca3e7 s00110111 x4, s10110011 FamBeam/FamId, s00110011 FamHeavy at digits=17).",
+  "Keep three-significant-digit outward u_abs and numerical-zero flags in all four charts, eps^-8 through +1, from u_abs_outward_3sig_eps_m8_p1 in this manifest. Master reads restricted to orders -4..+3. Digits beyond u_abs are informational.",
+  "Disclose the shared real eps^-2 leading pole of every graph with its P4_allow_list partners (all non-isomorphic, all in gg-two_loop_born-0) and the intra-batch shared eps^-2 poles D5066/D5334 and D5139/D5452. Never share finite values: 0 eps^-1, eps^0, eps^+1 or Im matches anywhere in P.",
+  "D3477 (M7eb61ca3e7 FamHeavy): eps^0 u_rel = 1.622e-4 (max over charts), about 20x the next-worst graph in this batch; it relies on the digits=17 FamHeavy s00110011 sector and stays below the 1e-3 cut by a factor of about 6."
+ ],
+ "P4_allow_list": {
+  "D5052": {
+   "orders": [
+    "eps^-2"
+   ],
+   "parts": [
+    "re"
+   ],
+   "charts": [
+    "exp|mu=mt",
+    "raw|mu=mt",
+    "exp|mu2=1",
+    "raw|mu2=1"
+   ],
+   "partners": [
+    {
+     "partner_label": "D5245",
+     "partner_stable_id": "8b937b1c49d2abffb0f6d448fef13258",
+     "partner_cell": "gg-two_loop_born-0",
+     "partner_integral_family": null,
+     "files": [
+      "benchmarks/gg-nl0-one-loop-products-stage3-batchA-A2/fixtures/producer-frozen/out/release/batchA-values.json.gz"
+     ],
+     "orders": [
+      -2
+     ],
+     "parts": [
+      "re"
+     ],
+     "max_matched_leading_digits": 12,
+     "non_isomorphism_proof": {
+      "proven": true,
+      "value_proof_files": [
+       "benchmarks/gg-nl0-one-loop-products-stage3-batchA-A2/fixtures/producer-frozen/out/release/batchA-values.json.gz"
+      ],
+      "max_leading_digit_agreement_partner_record_vs_our_eps_m1_0_p1": 3,
+      "stable_id_differs": true,
+      "rule": "isomorphic graphs share every Laurent order; the partner's own record in P carries finite-order data and none of its >=12-digit numeric leaves agrees with any of this graph's eps^-1/eps^0/eps^+1 Re/Im (4 charts) to >= 8 digits"
+     }
+    }
+   ],
+   "intra_batch_partners": []
+  },
+  "D5066": {
+   "orders": [
+    "eps^-2"
+   ],
+   "parts": [
+    "re"
+   ],
+   "charts": [
+    "exp|mu=mt",
+    "raw|mu=mt",
+    "exp|mu2=1",
+    "raw|mu2=1"
+   ],
+   "partners": [
+    {
+     "partner_label": "D4972",
+     "partner_stable_id": "76d0894dfacf65b10454d253c3208d6e",
+     "partner_cell": "gg-two_loop_born-0",
+     "partner_integral_family": null,
+     "files": [
+      "benchmarks/gg-nl0-one-loop-products-stage3-batchA-A2/fixtures/independent-sample.json.gz",
+      "benchmarks/gg-nl0-one-loop-products-stage3-batchA-A2/fixtures/producer-frozen/out/release/batchA-values.json.gz"
+     ],
+     "orders": [
+      -2
+     ],
+     "parts": [
+      "re"
+     ],
+     "max_matched_leading_digits": 14,
+     "non_isomorphism_proof": {
+      "proven": true,
+      "value_proof_files": [
+       "benchmarks/gg-nl0-one-loop-products-stage3-batchA-A2/fixtures/producer-frozen/out/release/batchA-values.json.gz",
+       "benchmarks/gg-nl0-one-loop-products-stage3-batchA-A2/fixtures/independent-sample.json.gz"
+      ],
+      "max_leading_digit_agreement_partner_record_vs_our_eps_m1_0_p1": 3,
+      "stable_id_differs": true,
+      "rule": "isomorphic graphs share every Laurent order; the partner's own record in P carries finite-order data and none of its >=12-digit numeric leaves agrees with any of this graph's eps^-1/eps^0/eps^+1 Re/Im (4 charts) to >= 8 digits"
+     }
+    }
+   ],
+   "intra_batch_partners": [
+    {
+     "pair": [
+      "D5066",
+      "D5334"
+     ],
+     "stable_ids": [
+      "db76f9afd744c289591cf3142eeb0c0a",
+      "ff693f7252d8f829ea33a7e389109452"
+     ],
+     "eps_m2_re_rel_agreement_digits": {
+      "exp|mu=mt": "44.81",
+      "raw|mu=mt": "44.81",
+      "exp|mu2=1": "44.81",
+      "raw|mu2=1": "44.81"
+     },
+     "min_finite_separation_over_sum_u_abs_eps_m1_0_p1": "2.484e+4",
+     "non_isomorphic": true
+    }
+   ]
+  },
+  "D5128": {
+   "orders": [
+    "eps^-2"
+   ],
+   "parts": [
+    "re"
+   ],
+   "charts": [
+    "exp|mu=mt",
+    "raw|mu=mt",
+    "exp|mu2=1",
+    "raw|mu2=1"
+   ],
+   "partners": [
+    {
+     "partner_label": "D5233",
+     "partner_stable_id": "37895d6f4a554583e2b367f5d4c9b494",
+     "partner_cell": "gg-two_loop_born-0",
+     "partner_integral_family": null,
+     "files": [
+      "benchmarks/gg-nl0-one-loop-products-stage3-batchA-A2/fixtures/producer-frozen/out/release/batchA-values.json.gz",
+      "benchmarks/gg-nl0-one-loop-products-stage3-batchA-A2/review/addendum-20261211/factor-coverage/values/archived/D5233.json"
+     ],
+     "orders": [
+      -2
+     ],
+     "parts": [
+      "re"
+     ],
+     "max_matched_leading_digits": 14,
+     "non_isomorphism_proof": {
+      "proven": true,
+      "value_proof_files": [
+       "benchmarks/gg-nl0-one-loop-products-stage3-batchA-A2/fixtures/producer-frozen/out/release/batchA-values.json.gz",
+       "benchmarks/gg-nl0-one-loop-products-stage3-batchA-A2/review/addendum-20261211/factor-coverage/values/archived/D5233.json"
+      ],
+      "max_leading_digit_agreement_partner_record_vs_our_eps_m1_0_p1": 4,
+      "stable_id_differs": true,
+      "rule": "isomorphic graphs share every Laurent order; the partner's own record in P carries finite-order data and none of its >=12-digit numeric leaves agrees with any of this graph's eps^-1/eps^0/eps^+1 Re/Im (4 charts) to >= 8 digits"
+     }
+    }
+   ],
+   "intra_batch_partners": []
+  },
+  "D5139": {
+   "orders": [
+    "eps^-2"
+   ],
+   "parts": [
+    "re"
+   ],
+   "charts": [
+    "exp|mu=mt",
+    "raw|mu=mt",
+    "exp|mu2=1",
+    "raw|mu2=1"
+   ],
+   "partners": [
+    {
+     "partner_label": "D4947",
+     "partner_stable_id": "56cb598d2a43f29bcc2b11dd0e9d9990",
+     "partner_cell": "gg-two_loop_born-0",
+     "partner_integral_family": null,
+     "files": [
+      "benchmarks/gg-nl0-one-loop-products-stage3-batchA-A2/fixtures/producer-frozen/out/release/batchA-values.json.gz"
+     ],
+     "orders": [
+      -2
+     ],
+     "parts": [
+      "re"
+     ],
+     "max_matched_leading_digits": 12,
+     "non_isomorphism_proof": {
+      "proven": true,
+      "value_proof_files": [
+       "benchmarks/gg-nl0-one-loop-products-stage3-batchA-A2/fixtures/producer-frozen/out/release/batchA-values.json.gz"
+      ],
+      "max_leading_digit_agreement_partner_record_vs_our_eps_m1_0_p1": 4,
+      "stable_id_differs": true,
+      "rule": "isomorphic graphs share every Laurent order; the partner's own record in P carries finite-order data and none of its >=12-digit numeric leaves agrees with any of this graph's eps^-1/eps^0/eps^+1 Re/Im (4 charts) to >= 8 digits"
+     }
+    }
+   ],
+   "intra_batch_partners": [
+    {
+     "pair": [
+      "D5139",
+      "D5452"
+     ],
+     "stable_ids": [
+      "c53ad14cca153b31df37b8a924a82ad6",
+      "a3ee54a2ee5fcbe7552db76f908980a0"
+     ],
+     "eps_m2_re_rel_agreement_digits": {
+      "exp|mu=mt": "44.90",
+      "raw|mu=mt": "44.90",
+      "exp|mu2=1": "44.91",
+      "raw|mu2=1": "44.91"
+     },
+     "min_finite_separation_over_sum_u_abs_eps_m1_0_p1": "2.540e+4",
+     "non_isomorphic": true
+    }
+   ]
+  },
+  "D5334": {
+   "orders": [
+    "eps^-2"
+   ],
+   "parts": [
+    "re"
+   ],
+   "charts": [
+    "exp|mu=mt",
+    "raw|mu=mt",
+    "exp|mu2=1",
+    "raw|mu2=1"
+   ],
+   "partners": [
+    {
+     "partner_label": "D4972",
+     "partner_stable_id": "76d0894dfacf65b10454d253c3208d6e",
+     "partner_cell": "gg-two_loop_born-0",
+     "partner_integral_family": null,
+     "files": [
+      "benchmarks/gg-nl0-one-loop-products-stage3-batchA-A2/fixtures/independent-sample.json.gz",
+      "benchmarks/gg-nl0-one-loop-products-stage3-batchA-A2/fixtures/producer-frozen/out/release/batchA-values.json.gz"
+     ],
+     "orders": [
+      -2
+     ],
+     "parts": [
+      "re"
+     ],
+     "max_matched_leading_digits": 14,
+     "non_isomorphism_proof": {
+      "proven": true,
+      "value_proof_files": [
+       "benchmarks/gg-nl0-one-loop-products-stage3-batchA-A2/fixtures/producer-frozen/out/release/batchA-values.json.gz",
+       "benchmarks/gg-nl0-one-loop-products-stage3-batchA-A2/fixtures/independent-sample.json.gz"
+      ],
+      "max_leading_digit_agreement_partner_record_vs_our_eps_m1_0_p1": 4,
+      "stable_id_differs": true,
+      "rule": "isomorphic graphs share every Laurent order; the partner's own record in P carries finite-order data and none of its >=12-digit numeric leaves agrees with any of this graph's eps^-1/eps^0/eps^+1 Re/Im (4 charts) to >= 8 digits"
+     }
+    }
+   ],
+   "intra_batch_partners": [
+    {
+     "pair": [
+      "D5066",
+      "D5334"
+     ],
+     "stable_ids": [
+      "db76f9afd744c289591cf3142eeb0c0a",
+      "ff693f7252d8f829ea33a7e389109452"
+     ],
+     "eps_m2_re_rel_agreement_digits": {
+      "exp|mu=mt": "44.81",
+      "raw|mu=mt": "44.81",
+      "exp|mu2=1": "44.81",
+      "raw|mu2=1": "44.81"
+     },
+     "min_finite_separation_over_sum_u_abs_eps_m1_0_p1": "2.484e+4",
+     "non_isomorphic": true
+    }
+   ]
+  },
+  "D5578": {
+   "orders": [
+    "eps^-2"
+   ],
+   "parts": [
+    "re"
+   ],
+   "charts": [
+    "exp|mu=mt",
+    "raw|mu=mt",
+    "exp|mu2=1",
+    "raw|mu2=1"
+   ],
+   "partners": [
+    {
+     "partner_label": "D5592",
+     "partner_stable_id": "48214f2e1c781cf7a0c4763ac8a70dfc",
+     "partner_cell": "gg-two_loop_born-0",
+     "partner_integral_family": null,
+     "files": [
+      "benchmarks/gg-nl0-one-loop-products-stage3-batchA-A2/fixtures/producer-frozen/out/release/batchA-values.json.gz"
+     ],
+     "orders": [
+      -2
+     ],
+     "parts": [
+      "re"
+     ],
+     "max_matched_leading_digits": 12,
+     "non_isomorphism_proof": {
+      "proven": true,
+      "value_proof_files": [
+       "benchmarks/gg-nl0-one-loop-products-stage3-batchA-A2/fixtures/producer-frozen/out/release/batchA-values.json.gz"
+      ],
+      "max_leading_digit_agreement_partner_record_vs_our_eps_m1_0_p1": 3,
+      "stable_id_differs": true,
+      "rule": "isomorphic graphs share every Laurent order; the partner's own record in P carries finite-order data and none of its >=12-digit numeric leaves agrees with any of this graph's eps^-1/eps^0/eps^+1 Re/Im (4 charts) to >= 8 digits"
+     }
+    }
+   ],
+   "intra_batch_partners": []
+  },
+  "D5452": {
+   "orders": [
+    "eps^-2"
+   ],
+   "parts": [
+    "re"
+   ],
+   "charts": [
+    "exp|mu=mt",
+    "raw|mu=mt",
+    "exp|mu2=1",
+    "raw|mu2=1"
+   ],
+   "partners": [
+    {
+     "partner_label": "D4947",
+     "partner_stable_id": "56cb598d2a43f29bcc2b11dd0e9d9990",
+     "partner_cell": "gg-two_loop_born-0",
+     "partner_integral_family": null,
+     "files": [
+      "benchmarks/gg-nl0-one-loop-products-stage3-batchA-A2/fixtures/producer-frozen/out/release/batchA-values.json.gz"
+     ],
+     "orders": [
+      -2
+     ],
+     "parts": [
+      "re"
+     ],
+     "max_matched_leading_digits": 12,
+     "non_isomorphism_proof": {
+      "proven": true,
+      "value_proof_files": [
+       "benchmarks/gg-nl0-one-loop-products-stage3-batchA-A2/fixtures/producer-frozen/out/release/batchA-values.json.gz"
+      ],
+      "max_leading_digit_agreement_partner_record_vs_our_eps_m1_0_p1": 4,
+      "stable_id_differs": true,
+      "rule": "isomorphic graphs share every Laurent order; the partner's own record in P carries finite-order data and none of its >=12-digit numeric leaves agrees with any of this graph's eps^-1/eps^0/eps^+1 Re/Im (4 charts) to >= 8 digits"
+     }
+    }
+   ],
+   "intra_batch_partners": [
+    {
+     "pair": [
+      "D5139",
+      "D5452"
+     ],
+     "stable_ids": [
+      "c53ad14cca153b31df37b8a924a82ad6",
+      "a3ee54a2ee5fcbe7552db76f908980a0"
+     ],
+     "eps_m2_re_rel_agreement_digits": {
+      "exp|mu=mt": "44.90",
+      "raw|mu=mt": "44.90",
+      "exp|mu2=1": "44.91",
+      "raw|mu2=1": "44.91"
+     },
+     "min_finite_separation_over_sum_u_abs_eps_m1_0_p1": "2.540e+4",
+     "non_isomorphic": true
+    }
+   ]
+  },
+  "D5572": {
+   "orders": [
+    "eps^-2"
+   ],
+   "parts": [
+    "re"
+   ],
+   "charts": [
+    "exp|mu=mt",
+    "raw|mu=mt",
+    "exp|mu2=1",
+    "raw|mu2=1"
+   ],
+   "partners": [
+    {
+     "partner_label": "D5618",
+     "partner_stable_id": "8733f358afe8a1d3c95a13397b510394",
+     "partner_cell": "gg-two_loop_born-0",
+     "partner_integral_family": null,
+     "files": [
+      "benchmarks/gg-nl0-one-loop-products-stage3-batchA-A2/fixtures/producer-frozen/out/release/batchA-values.json.gz"
+     ],
+     "orders": [
+      -2
+     ],
+     "parts": [
+      "re"
+     ],
+     "max_matched_leading_digits": 12,
+     "non_isomorphism_proof": {
+      "proven": true,
+      "value_proof_files": [
+       "benchmarks/gg-nl0-one-loop-products-stage3-batchA-A2/fixtures/producer-frozen/out/release/batchA-values.json.gz"
+      ],
+      "max_leading_digit_agreement_partner_record_vs_our_eps_m1_0_p1": 3,
+      "stable_id_differs": true,
+      "rule": "isomorphic graphs share every Laurent order; the partner's own record in P carries finite-order data and none of its >=12-digit numeric leaves agrees with any of this graph's eps^-1/eps^0/eps^+1 Re/Im (4 charts) to >= 8 digits"
+     }
+    }
+   ],
+   "intra_batch_partners": []
+  },
+  "D3440": {
+   "orders": [
+    "eps^-2"
+   ],
+   "parts": [
+    "re"
+   ],
+   "charts": [
+    "exp|mu=mt",
+    "raw|mu=mt",
+    "exp|mu2=1",
+    "raw|mu2=1"
+   ],
+   "partners": [
+    {
+     "partner_label": "D3385",
+     "partner_stable_id": "1328ec923c577634a18bc3912584cbe9",
+     "partner_cell": "gg-two_loop_born-0",
+     "partner_integral_family": "M1f895bd8b0",
+     "files": [
+      "benchmarks/frontF-wave2-m1f895-6graphs/results.json"
+     ],
+     "orders": [
+      -2
+     ],
+     "parts": [
+      "re"
+     ],
+     "max_matched_leading_digits": 39,
+     "non_isomorphism_proof": {
+      "proven": true,
+      "value_proof_files": [
+       "benchmarks/frontF-wave2-m1f895-6graphs/results.json"
+      ],
+      "max_leading_digit_agreement_partner_record_vs_our_eps_m1_0_p1": 3,
+      "stable_id_differs": true,
+      "rule": "isomorphic graphs share every Laurent order; the partner's own record in P carries finite-order data and none of its >=12-digit numeric leaves agrees with any of this graph's eps^-1/eps^0/eps^+1 Re/Im (4 charts) to >= 8 digits"
+     }
+    },
+    {
+     "partner_label": "D3192",
+     "partner_stable_id": "50796bbfdb9733e828389d3c7a9c3a9d",
+     "partner_cell": "gg-two_loop_born-0",
+     "partner_integral_family": "M349fbd42d0",
+     "files": [
+      "benchmarks/frontD-wave2-partB-14graphs/results.json"
+     ],
+     "orders": [
+      -2
+     ],
+     "parts": [
+      "re"
+     ],
+     "max_matched_leading_digits": 40,
+     "non_isomorphism_proof": {
+      "proven": true,
+      "value_proof_files": [
+       "benchmarks/frontD-wave2-partB-14graphs/results.json"
+      ],
+      "max_leading_digit_agreement_partner_record_vs_our_eps_m1_0_p1": 3,
+      "stable_id_differs": true,
+      "rule": "isomorphic graphs share every Laurent order; the partner's own record in P carries finite-order data and none of its >=12-digit numeric leaves agrees with any of this graph's eps^-1/eps^0/eps^+1 Re/Im (4 charts) to >= 8 digits"
+     }
+    },
+    {
+     "partner_label": "D3397",
+     "partner_stable_id": "5822f775a3e66bb0229806dc6a19e28d",
+     "partner_cell": "gg-two_loop_born-0",
+     "partner_integral_family": "M1891882c8a",
+     "files": [
+      "benchmarks/frontF-part2-m1891-8graphs/results.json"
+     ],
+     "orders": [
+      -2
+     ],
+     "parts": [
+      "re"
+     ],
+     "max_matched_leading_digits": 46,
+     "non_isomorphism_proof": {
+      "proven": true,
+      "value_proof_files": [
+       "benchmarks/frontF-part2-m1891-8graphs/results.json"
+      ],
+      "max_leading_digit_agreement_partner_record_vs_our_eps_m1_0_p1": 3,
+      "stable_id_differs": true,
+      "rule": "isomorphic graphs share every Laurent order; the partner's own record in P carries finite-order data and none of its >=12-digit numeric leaves agrees with any of this graph's eps^-1/eps^0/eps^+1 Re/Im (4 charts) to >= 8 digits"
+     }
+    },
+    {
+     "partner_label": "D3018",
+     "partner_stable_id": "8db0b166d5322616ce3b651bd7b314a3",
+     "partner_cell": "gg-two_loop_born-0",
+     "partner_integral_family": "M57ae364f57",
+     "files": [
+      "benchmarks/symanzik-wave4-66graphs-shared-pole/results.json"
+     ],
+     "orders": [
+      -2
+     ],
+     "parts": [
+      "re"
+     ],
+     "max_matched_leading_digits": 40,
+     "non_isomorphism_proof": {
+      "proven": true,
+      "value_proof_files": [
+       "benchmarks/symanzik-wave4-66graphs-shared-pole/results.json"
+      ],
+      "max_leading_digit_agreement_partner_record_vs_our_eps_m1_0_p1": 3,
+      "stable_id_differs": true,
+      "rule": "isomorphic graphs share every Laurent order; the partner's own record in P carries finite-order data and none of its >=12-digit numeric leaves agrees with any of this graph's eps^-1/eps^0/eps^+1 Re/Im (4 charts) to >= 8 digits"
+     }
+    },
+    {
+     "partner_label": "D0371",
+     "partner_stable_id": "d870826eb5986b48bbfbe764c981f119",
+     "partner_cell": "gg-two_loop_born-0",
+     "partner_integral_family": null,
+     "files": [
+      "benchmarks/gg-crossline-bubbles-wp4/fixtures/values.json",
+      "benchmarks/gg-crossline-bubbles-wp4/producer/runs/summary-final.json.gz",
+      "benchmarks/gg-crossline-bubbles-wp4/review/out/c2/c2-ext.json.gz",
+      "benchmarks/gg-wp4-rem19-d0431-d0432-precision-upgrade/results.json"
+     ],
+     "orders": [
+      -2
+     ],
+     "parts": [
+      "re"
+     ],
+     "max_matched_leading_digits": 15,
+     "non_isomorphism_proof": {
+      "proven": true,
+      "value_proof_files": [
+       "benchmarks/gg-crossline-bubbles-wp4/fixtures/values.json",
+       "benchmarks/gg-crossline-bubbles-wp4/producer/runs/summary-final.json.gz",
+       "benchmarks/gg-crossline-bubbles-wp4/review/out/c2/c2-ext.json.gz",
+       "benchmarks/gg-wp4-rem19-d0431-d0432-precision-upgrade/results.json"
+      ],
+      "max_leading_digit_agreement_partner_record_vs_our_eps_m1_0_p1": 5,
+      "stable_id_differs": true,
+      "rule": "isomorphic graphs share every Laurent order; the partner's own record in P carries finite-order data and none of its >=12-digit numeric leaves agrees with any of this graph's eps^-1/eps^0/eps^+1 Re/Im (4 charts) to >= 8 digits"
+     }
+    },
+    {
+     "partner_label": "D0448",
+     "partner_stable_id": "73aa670347089c01e215fc008133bc4a",
+     "partner_cell": "gg-two_loop_born-0",
+     "partner_integral_family": null,
+     "files": [
+      "benchmarks/nl0-bubble-insertions-massive-hosts/results-pilot.json"
+     ],
+     "orders": [
+      -2
+     ],
+     "parts": [
+      "re"
+     ],
+     "max_matched_leading_digits": 14,
+     "non_isomorphism_proof": {
+      "proven": true,
+      "value_proof_files": [
+       "benchmarks/nl0-bubble-insertions-massive-hosts/results-pilot.json"
+      ],
+      "max_leading_digit_agreement_partner_record_vs_our_eps_m1_0_p1": 3,
+      "stable_id_differs": true,
+      "rule": "isomorphic graphs share every Laurent order; the partner's own record in P carries finite-order data and none of its >=12-digit numeric leaves agrees with any of this graph's eps^-1/eps^0/eps^+1 Re/Im (4 charts) to >= 8 digits"
+     }
+    },
+    {
+     "partner_label": "D0472",
+     "partner_stable_id": "02ba534134f0c9a5ace3b3bd73655c3a",
+     "partner_cell": "gg-two_loop_born-0",
+     "partner_integral_family": null,
+     "files": [
+      "benchmarks/nl0-bubble-insertions-massive-hosts/results-pilot.json"
+     ],
+     "orders": [
+      -2
+     ],
+     "parts": [
+      "re"
+     ],
+     "max_matched_leading_digits": 14,
+     "non_isomorphism_proof": {
+      "proven": true,
+      "value_proof_files": [
+       "benchmarks/nl0-bubble-insertions-massive-hosts/results-pilot.json"
+      ],
+      "max_leading_digit_agreement_partner_record_vs_our_eps_m1_0_p1": 3,
+      "stable_id_differs": true,
+      "rule": "isomorphic graphs share every Laurent order; the partner's own record in P carries finite-order data and none of its >=12-digit numeric leaves agrees with any of this graph's eps^-1/eps^0/eps^+1 Re/Im (4 charts) to >= 8 digits"
+     }
+    }
+   ],
+   "intra_batch_partners": []
+  },
+  "D3463": {
+   "orders": [
+    "eps^-2"
+   ],
+   "parts": [
+    "re"
+   ],
+   "charts": [
+    "exp|mu=mt",
+    "raw|mu=mt",
+    "exp|mu2=1",
+    "raw|mu2=1"
+   ],
+   "partners": [
+    {
+     "partner_label": "D0343",
+     "partner_stable_id": "0a7566118625d3c212abca66a4432127",
+     "partner_cell": "gg-two_loop_born-0",
+     "partner_integral_family": null,
+     "files": [
+      "benchmarks/gg-crossline-bubbles-wp4/fixtures/values.json",
+      "benchmarks/gg-crossline-bubbles-wp4/producer/runs/summary-final.json.gz",
+      "benchmarks/gg-crossline-bubbles-wp4/review/out/c2/c2-core.json.gz",
+      "benchmarks/gg-wp4-top5-precision-upgrade/results.json"
+     ],
+     "orders": [
+      -2
+     ],
+     "parts": [
+      "re"
+     ],
+     "max_matched_leading_digits": 15,
+     "non_isomorphism_proof": {
+      "proven": true,
+      "value_proof_files": [
+       "benchmarks/gg-wp4-top5-precision-upgrade/results.json",
+       "benchmarks/gg-crossline-bubbles-wp4/fixtures/values.json",
+       "benchmarks/gg-crossline-bubbles-wp4/producer/runs/summary-final.json.gz",
+       "benchmarks/gg-crossline-bubbles-wp4/review/out/c2/c2-core.json.gz"
+      ],
+      "max_leading_digit_agreement_partner_record_vs_our_eps_m1_0_p1": 4,
+      "stable_id_differs": true,
+      "rule": "isomorphic graphs share every Laurent order; the partner's own record in P carries finite-order data and none of its >=12-digit numeric leaves agrees with any of this graph's eps^-1/eps^0/eps^+1 Re/Im (4 charts) to >= 8 digits"
+     }
+    },
+    {
+     "partner_label": "D2928",
+     "partner_stable_id": "87321099c17aec36032852b01e73af43",
+     "partner_cell": "gg-two_loop_born-0",
+     "partner_integral_family": "M349fbd42d0",
+     "files": [
+      "benchmarks/frontD-wave2-partB-14graphs/results.json"
+     ],
+     "orders": [
+      -2
+     ],
+     "parts": [
+      "re"
+     ],
+     "max_matched_leading_digits": 39,
+     "non_isomorphism_proof": {
+      "proven": true,
+      "value_proof_files": [
+       "benchmarks/frontD-wave2-partB-14graphs/results.json"
+      ],
+      "max_leading_digit_agreement_partner_record_vs_our_eps_m1_0_p1": 3,
+      "stable_id_differs": true,
+      "rule": "isomorphic graphs share every Laurent order; the partner's own record in P carries finite-order data and none of its >=12-digit numeric leaves agrees with any of this graph's eps^-1/eps^0/eps^+1 Re/Im (4 charts) to >= 8 digits"
+     }
+    },
+    {
+     "partner_label": "D0441",
+     "partner_stable_id": "d8bf16505c974847617de5aead98c678",
+     "partner_cell": "gg-two_loop_born-0",
+     "partner_integral_family": null,
+     "files": [
+      "benchmarks/nl0-bubble-insertions-massive-hosts/results-pilot.json"
+     ],
+     "orders": [
+      -2
+     ],
+     "parts": [
+      "re"
+     ],
+     "max_matched_leading_digits": 14,
+     "non_isomorphism_proof": {
+      "proven": true,
+      "value_proof_files": [
+       "benchmarks/nl0-bubble-insertions-massive-hosts/results-pilot.json"
+      ],
+      "max_leading_digit_agreement_partner_record_vs_our_eps_m1_0_p1": 4,
+      "stable_id_differs": true,
+      "rule": "isomorphic graphs share every Laurent order; the partner's own record in P carries finite-order data and none of its >=12-digit numeric leaves agrees with any of this graph's eps^-1/eps^0/eps^+1 Re/Im (4 charts) to >= 8 digits"
+     }
+    },
+    {
+     "partner_label": "D0484",
+     "partner_stable_id": "f57854bdb75d34838fb9fcce0090ab68",
+     "partner_cell": "gg-two_loop_born-0",
+     "partner_integral_family": null,
+     "files": [
+      "benchmarks/nl0-bubble-insertions-massive-hosts/results-pilot.json"
+     ],
+     "orders": [
+      -2
+     ],
+     "parts": [
+      "re"
+     ],
+     "max_matched_leading_digits": 14,
+     "non_isomorphism_proof": {
+      "proven": true,
+      "value_proof_files": [
+       "benchmarks/nl0-bubble-insertions-massive-hosts/results-pilot.json"
+      ],
+      "max_leading_digit_agreement_partner_record_vs_our_eps_m1_0_p1": 3,
+      "stable_id_differs": true,
+      "rule": "isomorphic graphs share every Laurent order; the partner's own record in P carries finite-order data and none of its >=12-digit numeric leaves agrees with any of this graph's eps^-1/eps^0/eps^+1 Re/Im (4 charts) to >= 8 digits"
+     }
+    },
+    {
+     "partner_label": "D3382",
+     "partner_stable_id": "c45f61afd2bbeea09bb9154f5a8d9dc1",
+     "partner_cell": "gg-two_loop_born-0",
+     "partner_integral_family": "M1891882c8a",
+     "files": [
+      "benchmarks/frontF-part2-m1891-8graphs/results.json"
+     ],
+     "orders": [
+      -2
+     ],
+     "parts": [
+      "re"
+     ],
+     "max_matched_leading_digits": 45,
+     "non_isomorphism_proof": {
+      "proven": true,
+      "value_proof_files": [
+       "benchmarks/frontF-part2-m1891-8graphs/results.json"
+      ],
+      "max_leading_digit_agreement_partner_record_vs_our_eps_m1_0_p1": 3,
+      "stable_id_differs": true,
+      "rule": "isomorphic graphs share every Laurent order; the partner's own record in P carries finite-order data and none of its >=12-digit numeric leaves agrees with any of this graph's eps^-1/eps^0/eps^+1 Re/Im (4 charts) to >= 8 digits"
+     }
+    },
+    {
+     "partner_label": "D3282",
+     "partner_stable_id": "d62e2278eeefe2288d9c296cfe2e27ed",
+     "partner_cell": "gg-two_loop_born-0",
+     "partner_integral_family": "M57ae364f57",
+     "files": [
+      "benchmarks/symanzik-reuse-wave1-29graphs-shared-pole/results.json"
+     ],
+     "orders": [
+      -2
+     ],
+     "parts": [
+      "re"
+     ],
+     "max_matched_leading_digits": 17,
+     "non_isomorphism_proof": {
+      "proven": true,
+      "value_proof_files": [
+       "benchmarks/symanzik-reuse-wave1-29graphs-shared-pole/results.json"
+      ],
+      "max_leading_digit_agreement_partner_record_vs_our_eps_m1_0_p1": 2,
+      "stable_id_differs": true,
+      "rule": "isomorphic graphs share every Laurent order; the partner's own record in P carries finite-order data and none of its >=12-digit numeric leaves agrees with any of this graph's eps^-1/eps^0/eps^+1 Re/Im (4 charts) to >= 8 digits"
+     }
+    }
+   ],
+   "intra_batch_partners": []
+  },
+  "D3474": {
+   "orders": [
+    "eps^-2"
+   ],
+   "parts": [
+    "re"
+   ],
+   "charts": [
+    "exp|mu=mt",
+    "raw|mu=mt",
+    "exp|mu2=1",
+    "raw|mu2=1"
+   ],
+   "partners": [
+    {
+     "partner_label": "D3301",
+     "partner_stable_id": "3dc8ace2f9cce09afe69a94422a2f2cb",
+     "partner_cell": "gg-two_loop_born-0",
+     "partner_integral_family": "M349fbd42d0",
+     "files": [
+      "benchmarks/frontD-wave2-partA-30graphs/identity.json",
+      "benchmarks/frontD-wave2-partA-30graphs/results.json",
+      "benchmarks/frontD-wave2-partA-30graphs/verify.py"
+     ],
+     "orders": [
+      -2
+     ],
+     "parts": [
+      "re"
+     ],
+     "max_matched_leading_digits": 39,
+     "non_isomorphism_proof": {
+      "proven": true,
+      "value_proof_files": [
+       "benchmarks/frontD-wave2-partA-30graphs/results.json"
+      ],
+      "max_leading_digit_agreement_partner_record_vs_our_eps_m1_0_p1": 3,
+      "stable_id_differs": true,
+      "rule": "isomorphic graphs share every Laurent order; the partner's own record in P carries finite-order data and none of its >=12-digit numeric leaves agrees with any of this graph's eps^-1/eps^0/eps^+1 Re/Im (4 charts) to >= 8 digits"
+     }
+    },
+    {
+     "partner_label": "D3480",
+     "partner_stable_id": "4c8cb93cd7a3b33e5b52695fc63c68f7",
+     "partner_cell": "gg-two_loop_born-0",
+     "partner_integral_family": "M1f895bd8b0",
+     "files": [
+      "benchmarks/frontF-wave2-m1f895-6graphs/results.json"
+     ],
+     "orders": [
+      -2
+     ],
+     "parts": [
+      "re"
+     ],
+     "max_matched_leading_digits": 39,
+     "non_isomorphism_proof": {
+      "proven": true,
+      "value_proof_files": [
+       "benchmarks/frontF-wave2-m1f895-6graphs/results.json"
+      ],
+      "max_leading_digit_agreement_partner_record_vs_our_eps_m1_0_p1": 4,
+      "stable_id_differs": true,
+      "rule": "isomorphic graphs share every Laurent order; the partner's own record in P carries finite-order data and none of its >=12-digit numeric leaves agrees with any of this graph's eps^-1/eps^0/eps^+1 Re/Im (4 charts) to >= 8 digits"
+     }
+    },
+    {
+     "partner_label": "D0387",
+     "partner_stable_id": "6b9f0a0f5c15d9b445767868921ecdc9",
+     "partner_cell": "gg-two_loop_born-0",
+     "partner_integral_family": null,
+     "files": [
+      "benchmarks/gg-crossline-bubbles-wp4/fixtures/values.json",
+      "benchmarks/gg-crossline-bubbles-wp4/producer/runs/summary-final.json.gz",
+      "benchmarks/gg-wp4-rem19-d0431-d0432-precision-upgrade/results.json"
+     ],
+     "orders": [
+      -2
+     ],
+     "parts": [
+      "re"
+     ],
+     "max_matched_leading_digits": 15,
+     "non_isomorphism_proof": {
+      "proven": true,
+      "value_proof_files": [
+       "benchmarks/gg-wp4-rem19-d0431-d0432-precision-upgrade/results.json",
+       "benchmarks/gg-crossline-bubbles-wp4/fixtures/values.json",
+       "benchmarks/gg-crossline-bubbles-wp4/producer/runs/summary-final.json.gz"
+      ],
+      "max_leading_digit_agreement_partner_record_vs_our_eps_m1_0_p1": 4,
+      "stable_id_differs": true,
+      "rule": "isomorphic graphs share every Laurent order; the partner's own record in P carries finite-order data and none of its >=12-digit numeric leaves agrees with any of this graph's eps^-1/eps^0/eps^+1 Re/Im (4 charts) to >= 8 digits"
+     }
+    },
+    {
+     "partner_label": "D3066",
+     "partner_stable_id": "91c5db13b28f22c4978986f802e032e5",
+     "partner_cell": "gg-two_loop_born-0",
+     "partner_integral_family": "M57ae364f57",
+     "files": [
+      "benchmarks/symanzik-wave4-66graphs-shared-pole/results.json"
+     ],
+     "orders": [
+      -2
+     ],
+     "parts": [
+      "re"
+     ],
+     "max_matched_leading_digits": 40,
+     "non_isomorphism_proof": {
+      "proven": true,
+      "value_proof_files": [
+       "benchmarks/symanzik-wave4-66graphs-shared-pole/results.json"
+      ],
+      "max_leading_digit_agreement_partner_record_vs_our_eps_m1_0_p1": 2,
+      "stable_id_differs": true,
+      "rule": "isomorphic graphs share every Laurent order; the partner's own record in P carries finite-order data and none of its >=12-digit numeric leaves agrees with any of this graph's eps^-1/eps^0/eps^+1 Re/Im (4 charts) to >= 8 digits"
+     }
+    },
+    {
+     "partner_label": "D3471",
+     "partner_stable_id": "93b7a675e68249b043929c925d0d99e1",
+     "partner_cell": "gg-two_loop_born-0",
+     "partner_integral_family": "M1891882c8a",
+     "files": [
+      "benchmarks/frontF-part2-m1891-8graphs/results.json"
+     ],
+     "orders": [
+      -2
+     ],
+     "parts": [
+      "re"
+     ],
+     "max_matched_leading_digits": 46,
+     "non_isomorphism_proof": {
+      "proven": true,
+      "value_proof_files": [
+       "benchmarks/frontF-part2-m1891-8graphs/results.json"
+      ],
+      "max_leading_digit_agreement_partner_record_vs_our_eps_m1_0_p1": 2,
+      "stable_id_differs": true,
+      "rule": "isomorphic graphs share every Laurent order; the partner's own record in P carries finite-order data and none of its >=12-digit numeric leaves agrees with any of this graph's eps^-1/eps^0/eps^+1 Re/Im (4 charts) to >= 8 digits"
+     }
+    },
+    {
+     "partner_label": "D0485",
+     "partner_stable_id": "2b35de665fcfa9e9b66d82429dfd334e",
+     "partner_cell": "gg-two_loop_born-0",
+     "partner_integral_family": null,
+     "files": [
+      "benchmarks/nl0-bubble-insertions-massive-hosts/results-pilot.json"
+     ],
+     "orders": [
+      -2
+     ],
+     "parts": [
+      "re"
+     ],
+     "max_matched_leading_digits": 14,
+     "non_isomorphism_proof": {
+      "proven": true,
+      "value_proof_files": [
+       "benchmarks/nl0-bubble-insertions-massive-hosts/results-pilot.json"
+      ],
+      "max_leading_digit_agreement_partner_record_vs_our_eps_m1_0_p1": 3,
+      "stable_id_differs": true,
+      "rule": "isomorphic graphs share every Laurent order; the partner's own record in P carries finite-order data and none of its >=12-digit numeric leaves agrees with any of this graph's eps^-1/eps^0/eps^+1 Re/Im (4 charts) to >= 8 digits"
+     }
+    }
+   ],
+   "intra_batch_partners": []
+  },
+  "D3477": {
+   "orders": [
+    "eps^-2"
+   ],
+   "parts": [
+    "re"
+   ],
+   "charts": [
+    "exp|mu=mt",
+    "raw|mu=mt",
+    "exp|mu2=1",
+    "raw|mu2=1"
+   ],
+   "partners": [
+    {
+     "partner_label": "D3037",
+     "partner_stable_id": "1c064982ee7c7ac84e889dc4f9ec61a9",
+     "partner_cell": "gg-two_loop_born-0",
+     "partner_integral_family": "M349fbd42d0",
+     "files": [
+      "benchmarks/frontD-wave2-partA-30graphs/identity.json",
+      "benchmarks/frontD-wave2-partA-30graphs/results.json",
+      "benchmarks/frontD-wave2-partA-30graphs/verify.py"
+     ],
+     "orders": [
+      -2
+     ],
+     "parts": [
+      "re"
+     ],
+     "max_matched_leading_digits": 40,
+     "non_isomorphism_proof": {
+      "proven": true,
+      "value_proof_files": [
+       "benchmarks/frontD-wave2-partA-30graphs/results.json"
+      ],
+      "max_leading_digit_agreement_partner_record_vs_our_eps_m1_0_p1": 3,
+      "stable_id_differs": true,
+      "rule": "isomorphic graphs share every Laurent order; the partner's own record in P carries finite-order data and none of its >=12-digit numeric leaves agrees with any of this graph's eps^-1/eps^0/eps^+1 Re/Im (4 charts) to >= 8 digits"
+     }
+    },
+    {
+     "partner_label": "D3475",
+     "partner_stable_id": "347ee4f50dbd938e7ea5a9cd584d0723",
+     "partner_cell": "gg-two_loop_born-0",
+     "partner_integral_family": "M1891882c8a",
+     "files": [
+      "benchmarks/frontF-part2-m1891-8graphs/results.json"
+     ],
+     "orders": [
+      -2
+     ],
+     "parts": [
+      "re"
+     ],
+     "max_matched_leading_digits": 45,
+     "non_isomorphism_proof": {
+      "proven": true,
+      "value_proof_files": [
+       "benchmarks/frontF-part2-m1891-8graphs/results.json"
+      ],
+      "max_leading_digit_agreement_partner_record_vs_our_eps_m1_0_p1": 2,
+      "stable_id_differs": true,
+      "rule": "isomorphic graphs share every Laurent order; the partner's own record in P carries finite-order data and none of its >=12-digit numeric leaves agrees with any of this graph's eps^-1/eps^0/eps^+1 Re/Im (4 charts) to >= 8 digits"
+     }
+    },
+    {
+     "partner_label": "D3483",
+     "partner_stable_id": "85a377b3f151f68615f5b02e09f06cb7",
+     "partner_cell": "gg-two_loop_born-0",
+     "partner_integral_family": "M1f895bd8b0",
+     "files": [
+      "benchmarks/frontF-wave2-m1f895-6graphs/results.json"
+     ],
+     "orders": [
+      -2
+     ],
+     "parts": [
+      "re"
+     ],
+     "max_matched_leading_digits": 39,
+     "non_isomorphism_proof": {
+      "proven": true,
+      "value_proof_files": [
+       "benchmarks/frontF-wave2-m1f895-6graphs/results.json"
+      ],
+      "max_leading_digit_agreement_partner_record_vs_our_eps_m1_0_p1": 2,
+      "stable_id_differs": true,
+      "rule": "isomorphic graphs share every Laurent order; the partner's own record in P carries finite-order data and none of its >=12-digit numeric leaves agrees with any of this graph's eps^-1/eps^0/eps^+1 Re/Im (4 charts) to >= 8 digits"
+     }
+    },
+    {
+     "partner_label": "D0359",
+     "partner_stable_id": "ebb004e1b7c11a8ecee7e2d9dd3a4247",
+     "partner_cell": "gg-two_loop_born-0",
+     "partner_integral_family": null,
+     "files": [
+      "benchmarks/gg-crossline-bubbles-wp4/fixtures/values.json",
+      "benchmarks/gg-crossline-bubbles-wp4/producer/runs/summary-final.json.gz",
+      "benchmarks/gg-wp4-rem19-d0431-d0432-precision-upgrade/results.json"
+     ],
+     "orders": [
+      -2
+     ],
+     "parts": [
+      "re"
+     ],
+     "max_matched_leading_digits": 15,
+     "non_isomorphism_proof": {
+      "proven": true,
+      "value_proof_files": [
+       "benchmarks/gg-crossline-bubbles-wp4/fixtures/values.json",
+       "benchmarks/gg-crossline-bubbles-wp4/producer/runs/summary-final.json.gz",
+       "benchmarks/gg-wp4-rem19-d0431-d0432-precision-upgrade/results.json"
+      ],
+      "max_leading_digit_agreement_partner_record_vs_our_eps_m1_0_p1": 4,
+      "stable_id_differs": true,
+      "rule": "isomorphic graphs share every Laurent order; the partner's own record in P carries finite-order data and none of its >=12-digit numeric leaves agrees with any of this graph's eps^-1/eps^0/eps^+1 Re/Im (4 charts) to >= 8 digits"
+     }
+    },
+    {
+     "partner_label": "D0490",
+     "partner_stable_id": "78a3c1b1fec64d7982d461ccd79aea62",
+     "partner_cell": "gg-two_loop_born-0",
+     "partner_integral_family": null,
+     "files": [
+      "benchmarks/nl0-bubble-insertions-massive-hosts/results-pilot.json"
+     ],
+     "orders": [
+      -2
+     ],
+     "parts": [
+      "re"
+     ],
+     "max_matched_leading_digits": 14,
+     "non_isomorphism_proof": {
+      "proven": true,
+      "value_proof_files": [
+       "benchmarks/nl0-bubble-insertions-massive-hosts/results-pilot.json"
+      ],
+      "max_leading_digit_agreement_partner_record_vs_our_eps_m1_0_p1": 3,
+      "stable_id_differs": true,
+      "rule": "isomorphic graphs share every Laurent order; the partner's own record in P carries finite-order data and none of its >=12-digit numeric leaves agrees with any of this graph's eps^-1/eps^0/eps^+1 Re/Im (4 charts) to >= 8 digits"
+     }
+    },
+    {
+     "partner_label": "D0496",
+     "partner_stable_id": "8603302572378bc16e11476dc0754f0a",
+     "partner_cell": "gg-two_loop_born-0",
+     "partner_integral_family": null,
+     "files": [
+      "benchmarks/nl0-bubble-insertions-massive-hosts/results-pilot.json"
+     ],
+     "orders": [
+      -2
+     ],
+     "parts": [
+      "re"
+     ],
+     "max_matched_leading_digits": 14,
+     "non_isomorphism_proof": {
+      "proven": true,
+      "value_proof_files": [
+       "benchmarks/nl0-bubble-insertions-massive-hosts/results-pilot.json"
+      ],
+      "max_leading_digit_agreement_partner_record_vs_our_eps_m1_0_p1": 2,
+      "stable_id_differs": true,
+      "rule": "isomorphic graphs share every Laurent order; the partner's own record in P carries finite-order data and none of its >=12-digit numeric leaves agrees with any of this graph's eps^-1/eps^0/eps^+1 Re/Im (4 charts) to >= 8 digits"
+     }
+    }
+   ],
+   "intra_batch_partners": []
+  }
+ },
+ "release_allow_list_note": "binding: the only tolerated repository matches of this package's values are eps^-2 Re matches, in the listed files, of the listed completed gg-two_loop_born-0 partners (each proven non-isomorphic), plus the intra-batch eps^-2 Re pairs D5066/D5334 and D5139/D5452",
+ "intra_batch_shared_poles": [
+  {
+   "pair": [
+    "D5066",
+    "D5334"
+   ],
+   "stable_ids": [
+    "db76f9afd744c289591cf3142eeb0c0a",
+    "ff693f7252d8f829ea33a7e389109452"
+   ],
+   "orders": [
+    "eps^-2"
+   ],
+   "parts": [
+    "re"
+   ],
+   "finite_orders_shared": false,
+   "eps_m2_re_rel_agreement_digits": {
+    "exp|mu=mt": "44.81",
+    "raw|mu=mt": "44.81",
+    "exp|mu2=1": "44.81",
+    "raw|mu2=1": "44.81"
+   },
+   "min_finite_separation_over_sum_u_abs_eps_m1_0_p1": "2.484e+4",
+   "non_isomorphic": true
+  },
+  {
+   "pair": [
+    "D5139",
+    "D5452"
+   ],
+   "stable_ids": [
+    "c53ad14cca153b31df37b8a924a82ad6",
+    "a3ee54a2ee5fcbe7552db76f908980a0"
+   ],
+   "orders": [
+    "eps^-2"
+   ],
+   "parts": [
+    "re"
+   ],
+   "finite_orders_shared": false,
+   "eps_m2_re_rel_agreement_digits": {
+    "exp|mu=mt": "44.90",
+    "raw|mu=mt": "44.90",
+    "exp|mu2=1": "44.91",
+    "raw|mu2=1": "44.91"
+   },
+   "min_finite_separation_over_sum_u_abs_eps_m1_0_p1": "2.540e+4",
+   "non_isomorphic": true
+  }
+ ],
+ "graph_values_sha256": {
+  "a0b01a72ef5a6b3946939986ffcd8dc2": {
+   "gg-two_loop_born-0": "1535d55247a1ebb0538b616ab2a5d3a496dda3b4e301e13ebd26924b99cc62fc"
+  },
+  "db76f9afd744c289591cf3142eeb0c0a": {
+   "gg-two_loop_born-0": "5f63c79be7631f7c73453f2cf49a4f3d3c99314b0e0ea1d55840f8b3412ac526"
+  },
+  "6680c46f5d0ba08d6cc6270332f292ca": {
+   "gg-two_loop_born-0": "13503efdd8e5c7416ca34bff0c00f3065d82382eacd0e99532c22d56f1fcd717"
+  },
+  "c53ad14cca153b31df37b8a924a82ad6": {
+   "gg-two_loop_born-0": "16deac028de632823ef3e7bf78741ea104842611a21fb2f6c5ed468ab2e34fc8"
+  },
+  "ff693f7252d8f829ea33a7e389109452": {
+   "gg-two_loop_born-0": "ccbacbf8dc061d7e1890d7214d90b8b6fcd296a7e49453277aa2f67c302feeb2"
+  },
+  "0df9de03c6eaa3a5e4cf2bb05325e80a": {
+   "gg-two_loop_born-0": "76f675a7b4d1f187105004a7d13e4c6bca429df8b430fb588bbb4c0b18da5f8c"
+  },
+  "a3ee54a2ee5fcbe7552db76f908980a0": {
+   "gg-two_loop_born-0": "9af3b3959014f04e9636db26bbb869e9cf4e2c49a98fc532b338662cf10fb9b1"
+  },
+  "d19179285b07c7c305dad0ab193ce3dc": {
+   "gg-two_loop_born-0": "7e2591733b8f43764f7ba58722bf3679a14e373207a58f49de4d4bc697a0f630"
+  },
+  "42ab9c1bd69dcb06b1fad0f2e38b6703": {
+   "gg-two_loop_born-0": "08c53005c2338b6835723d171a925f7e9f624c9efdd18f4c5644b801615c6a8c"
+  },
+  "8c1af918b4e3a39e1c5ba7bba57dd787": {
+   "gg-two_loop_born-0": "f3970f47280903614fb8db049a5c4a482d1241cba5086e43ad8cd34a8333cb15"
+  },
+  "01bd64e7d2ec1238793b6d8abb25863d": {
+   "gg-two_loop_born-0": "7db94e509c648006b28175092d1e8f710fe47a2841a0c0a9ddef9673a8415e4b"
+  },
+  "73b2675c4e15aab8f0958355e3b176f9": {
+   "gg-two_loop_born-0": "770ee5704b130047f80152045249b4a7296e461312d16153324b16538cbbe508"
+  }
+ },
+ "files_sha256": {
+  "README.md": "00d3aa6740835ead70f7b8cd2b34bb7b98988fe6c0fbbac6be270e987743bfd1",
+  "results.json": "2ce2d9c94857760dfe5d4cb030a69e3ed0a2870835eb20f99260d0f24b8f6c46",
+  "identity.json": "6105c6799f11fe6c18ae00e25f3403464c55dd87ef401534aa00db8c0139ac47",
+  "catalogue_entries.json": "55f07bd231018387f1b6b29a99c916c2430c39dd22329ba2cd6364bbbc8422f1",
+  "verify.py": "1517b2715f4c16691ee7ed70627026081a2c617fcd6cebc1622980b72ff72fdf"
+ }
+}

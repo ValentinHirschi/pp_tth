@@ -1,0 +1,176 @@
+{
+ "failed_or_unmet_first": [
+  "Shared eps^-2 Re poles (allow-listed, binding): at base revision fc30cbbc the repository-wide re-scan (6,351 tracked files, 2,637,792,223 bytes decoded, 0 read errors, 672 nonzero target components) finds 976 token-level matches at 12 or more digits, all on the leading eps^-2 Re entry and all inside the binding P4_allow_list (31 distinct completed gg-two_loop_born-0 partners, 18 files): M196db5ca9a 12-15 digits, M7eb61ca3e7 45-46 digits with 240 token matches at 16 or more digits. 0 eps^0 / eps^+1, 0 eps^-1, 0 Im, 0 numerical-zero-order and 0 undocumented matches. No graph is release_zero_overlap.",
+  "The release-time re-scan reproduces the certification's (graph, file) hit set exactly (same files for every graph, same maximum digits per family); its token count (1,204) books each 16-or-more-digit token at both the 12- and the 16-digit threshold, the release count (976) books each token once.",
+  "Intra-batch: D5066/D5334 and D5139/D5452 share their eps^-2 Re pole (44.8 and more matching digits) and are non-isomorphic (finite orders separated by more than 1e4 x the combined u_abs); disclosed in intra_batch_shared_poles. One further within-u_abs coincidence, D3440/D3477 eps^+1 Im in exp|mu=mt only (relative difference 2.7e-02, about 1.6 digits, D3477's eps^+1 u_abs is large), is a chance agreement and not a shared value; disclosed in within_u_abs_coincidences.",
+  "Precision: D3477 has eps^0 u_rel = 1.6220e-04 (max over charts), about 19 x the next-worst graph (D3474, 8.4994e-06); it relies on the digits=17 FamHeavy s00110011 sector and stays below the 1e-3 cut by a factor of about 6. Its eps^+1 u_rel reaches 5.6e-03 (max over charts), the largest of the batch.",
+  "Outward u_abs: all 480 chart x order entries (12 graphs x 4 charts x eps^-8..+1) carry the certified three-significant-digit outward u_abs (0 / 480 shortfalls against the exact propagated bound, i.e. its 7-digit print plus half a unit). The contraction's 6-digit u_abs print falls below the exact bound in 179 entries (up to 4.7e-6 relative); the outward ceiling of the exact bound repairs every one, and the package carries the exact 7-digit bound, not the 6-digit print.",
+  "Analytic closed-form coverage is partial: 16 consumed one-loop-product masters are checked analytically (worst 2.280e-33); 4 tadpole x bubble masters with the bubble above threshold (M7eb61ca3e7) are not checked analytically and rest on the exact (U, F) identity to their source bank and the RustFlow raw-value check.",
+  "Dashboard not updated by this commit (by design): 12 pending moves for the dashboard steward on top of the 4 pending Front F wave 3 moves; public two-loop 2,822 -> 2,834 / 4,482 (63.2%), gg-two_loop_born-0 1,867 -> 1,879 / 3,313, open 1,660 -> 1,648."
+ ],
+ "schema": "frontF-wave4-12graphs-m196db-m7eb6/catalogue-entries/v1",
+ "note": "12 bare single-graph two-loop n_l^0 gg Born interferences at the archived 500 GeV event, cell gg-two_loop_born-0: 8 graphs of the integral family M196db5ca9a (two per chart FamBeam, FamId, FamHeavy, FamBeamHeavy) and 4 graphs of M7eb61ca3e7 (one per chart), all 6 lines.",
+ "sources": [
+  {
+   "id": "frontF-wave4-12graphs-m196db-m7eb6-readme",
+   "title": "Front F wave 4: 12 two-loop gg graphs of M196db5ca9a and M7eb61ca3e7 (shared eps^-2 Re poles allow-listed) \u00b7 README",
+   "path": "benchmarks/frontF-wave4-12graphs-m196db-m7eb6/README.md",
+   "revision": null
+  }
+ ],
+ "labels": {
+  "producer_model": "Gemini 4 Neon",
+  "reviewer_models": [
+   "Claude Opus 5.5"
+  ],
+  "credits": {
+   "producer": "Gemini 4 Neon (Front F wave 4 HEPKit producer: RustRed reductions, compact bank4 RustFlow master banks with exact Symanzik (U, F) reuse, hkc contraction with licensed Symbolica)",
+   "independent_cross_model_certification": "Claude Opus 5.5 (independent fresh-context certification at fc30cbbc: 12 release_shared_pole_allowlist, 0 release_zero_overlap, 0 withhold; binding P4_allow_list)",
+   "release_packaging": "Claude Opus 5.5",
+   "clean_room_numerator_checks": "none (single numerator exporter)"
+  },
+  "verdict": "12/12 release_shared_pole_allowlist (M196db5ca9a 8/8, M7eb61ca3e7 4/4), 0 release_zero_overlap, 0 withhold",
+  "release_authorization": "AUTHORIZED for public benchmark release by the independent cross-model certification of Claude Opus 5.5 (12 Front F wave 4 graphs: M196db5ca9a 8/8 and M7eb61ca3e7 4/4 release_shared_pole_allowlist, 0 withhold), with the binding P4_allow_list and all six required standing labels carried verbatim.",
+  "standing_labels": [
+   "Bare, gauge-dependent single-graph Born interference at archived500 only. No channel totals or counterterms.",
+   "One numerator exporter. Stored fresh primes 900 and 901 share the reduction checkpoint. No independent IBP reduction.",
+   "Single RustFlow engine (bank4). Fits A and B do not provide independent solver validation. Master reuse relies on exact Symanzik (U,F) identities; 11 Wave-4 compact bank4 sectors were computed locally (M196db5ca9a s01101011 x4 charts; M7eb61ca3e7 s00110111 x4, s10110011 FamBeam/FamId, s00110011 FamHeavy at digits=17).",
+   "Keep three-significant-digit outward u_abs and numerical-zero flags in all four charts, eps^-8 through +1, from u_abs_outward_3sig_eps_m8_p1 in this manifest. Master reads restricted to orders -4..+3. Digits beyond u_abs are informational.",
+   "Disclose the shared real eps^-2 leading pole of every graph with its P4_allow_list partners (all non-isomorphic, all in gg-two_loop_born-0) and the intra-batch shared eps^-2 poles D5066/D5334 and D5139/D5452. Never share finite values: 0 eps^-1, eps^0, eps^+1 or Im matches anywhere in P.",
+   "D3477 (M7eb61ca3e7 FamHeavy): eps^0 u_rel = 1.622e-4 (max over charts), about 20x the next-worst graph in this batch; it relies on the digits=17 FamHeavy s00110011 sector and stays below the 1e-3 cut by a factor of about 6."
+  ]
+ },
+ "dashboard_moves": {
+  "families": [
+   "M196db5ca9a",
+   "M7eb61ca3e7"
+  ],
+  "new_graph_count": 12,
+  "applies_after": [
+   "benchmarks/frontF-wave3-mc49b-4graphs"
+  ],
+  "cells": {
+   "gg-two_loop_born-0": {
+    "new": 12,
+    "complete_before": 1867,
+    "complete_after": 1879,
+    "total": 3313
+   }
+  },
+  "public_two_loop": {
+   "complete_before": 2822,
+   "complete_after": 2834,
+   "total": 4482
+  },
+  "family_after": {
+   "M196db5ca9a": {
+    "public": 8,
+    "total": 20,
+    "open": 12
+   },
+   "M7eb61ca3e7": {
+    "public": 4,
+    "total": 16,
+    "open": 12
+   }
+  },
+  "graphs": [
+   {
+    "display_name": "D5052",
+    "stable_id": "a0b01a72ef5a6b3946939986ffcd8dc2",
+    "cell": "gg-two_loop_born-0",
+    "integral_family": "M196db5ca9a",
+    "from": "not_started",
+    "to": "complete (release with label)"
+   },
+   {
+    "display_name": "D5066",
+    "stable_id": "db76f9afd744c289591cf3142eeb0c0a",
+    "cell": "gg-two_loop_born-0",
+    "integral_family": "M196db5ca9a",
+    "from": "not_started",
+    "to": "complete (release with label)"
+   },
+   {
+    "display_name": "D5128",
+    "stable_id": "6680c46f5d0ba08d6cc6270332f292ca",
+    "cell": "gg-two_loop_born-0",
+    "integral_family": "M196db5ca9a",
+    "from": "not_started",
+    "to": "complete (release with label)"
+   },
+   {
+    "display_name": "D5139",
+    "stable_id": "c53ad14cca153b31df37b8a924a82ad6",
+    "cell": "gg-two_loop_born-0",
+    "integral_family": "M196db5ca9a",
+    "from": "not_started",
+    "to": "complete (release with label)"
+   },
+   {
+    "display_name": "D5334",
+    "stable_id": "ff693f7252d8f829ea33a7e389109452",
+    "cell": "gg-two_loop_born-0",
+    "integral_family": "M196db5ca9a",
+    "from": "not_started",
+    "to": "complete (release with label)"
+   },
+   {
+    "display_name": "D5578",
+    "stable_id": "0df9de03c6eaa3a5e4cf2bb05325e80a",
+    "cell": "gg-two_loop_born-0",
+    "integral_family": "M196db5ca9a",
+    "from": "not_started",
+    "to": "complete (release with label)"
+   },
+   {
+    "display_name": "D5452",
+    "stable_id": "a3ee54a2ee5fcbe7552db76f908980a0",
+    "cell": "gg-two_loop_born-0",
+    "integral_family": "M196db5ca9a",
+    "from": "not_started",
+    "to": "complete (release with label)"
+   },
+   {
+    "display_name": "D5572",
+    "stable_id": "d19179285b07c7c305dad0ab193ce3dc",
+    "cell": "gg-two_loop_born-0",
+    "integral_family": "M196db5ca9a",
+    "from": "not_started",
+    "to": "complete (release with label)"
+   },
+   {
+    "display_name": "D3440",
+    "stable_id": "42ab9c1bd69dcb06b1fad0f2e38b6703",
+    "cell": "gg-two_loop_born-0",
+    "integral_family": "M7eb61ca3e7",
+    "from": "not_started",
+    "to": "complete (release with label)"
+   },
+   {
+    "display_name": "D3463",
+    "stable_id": "8c1af918b4e3a39e1c5ba7bba57dd787",
+    "cell": "gg-two_loop_born-0",
+    "integral_family": "M7eb61ca3e7",
+    "from": "not_started",
+    "to": "complete (release with label)"
+   },
+   {
+    "display_name": "D3474",
+    "stable_id": "01bd64e7d2ec1238793b6d8abb25863d",
+    "cell": "gg-two_loop_born-0",
+    "integral_family": "M7eb61ca3e7",
+    "from": "not_started",
+    "to": "complete (release with label)"
+   },
+   {
+    "display_name": "D3477",
+    "stable_id": "73b2675c4e15aab8f0958355e3b176f9",
+    "cell": "gg-two_loop_born-0",
+    "integral_family": "M7eb61ca3e7",
+    "from": "not_started",
+    "to": "complete (release with label)"
+   }
+  ]
+ }
+}
