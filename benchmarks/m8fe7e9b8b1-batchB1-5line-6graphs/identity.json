@@ -1,0 +1,580 @@
+{
+ "schema": "m8fe7e9b8b1-batchB1-5line-6graphs/identity/v1",
+ "key": "(stable_id, cell); display names are not unique across cells",
+ "integral_family": "M8fe7e9b8b1",
+ "integral_chart": "FamId",
+ "base_revision": "b0e0ebdd4ea32fd6b702f61cc02f987c85d6f5c9",
+ "new_graph_count": 6,
+ "family_census": {
+  "dashboard_n_l0_graphs_of_family": 140,
+  "per_cell": {
+   "gg-two_loop_born-0": {
+    "graphs": 98,
+    "public_before": 53,
+    "public_after": 56,
+    "open_after": 42
+   },
+   "qqbar-two_loop_born-0": {
+    "graphs": 42,
+    "public_before": 16,
+    "public_after": 19,
+    "open_after": 23
+   }
+  },
+  "public_before_this_package": 69,
+  "this_package": 6,
+  "public_after": 75,
+  "open_after": 65,
+  "batchA": {
+   "graphs": 66,
+   "public": 66,
+   "open": 0
+  },
+  "famid_5line": {
+   "targets": 15,
+   "this_package": [
+    "D348",
+    "D570",
+    "D667",
+    "D2743",
+    "D5070",
+    "D5143"
+   ],
+   "public_before": 3,
+   "public_after": 9,
+   "open_after": 6,
+   "published_before_by": {
+    "package": "benchmarks/m8fe7e9b8b1-batchB2-5line-3graphs",
+    "graphs": [
+     "D607",
+     "D321",
+     "D3647"
+    ]
+   },
+   "qqbar": {
+    "targets": 5,
+    "public_after": 5,
+    "graphs": [
+     "D348",
+     "D570",
+     "D667",
+     "D607",
+     "D321"
+    ]
+   },
+   "gg": {
+    "targets": 10,
+    "public_after": 4,
+    "graphs": [
+     "D2743",
+     "D5070",
+     "D5143",
+     "D3647"
+    ]
+   },
+   "not_harvested": [
+    "D1232",
+    "D1259",
+    "D1351",
+    "D1402",
+    "D2898",
+    "D3633"
+   ]
+  },
+  "note": "batch A (66 graphs, at most 4-line masters) and batch B2 (3 graphs on 5-line masters: qqbar D607, D321, gg D3647) are public; this package adds the 6 batch B1 graphs on 5-line masters (FamId: qqbar D348, D570, D667 and gg D2743, D5070, D5143); 75 of the 140 n_l^0 graphs of M8fe7e9b8b1 are public after it and 65 remain open. Of the 15 FamId 5-line targets, 9 are public after this package (qqbar 5 / 5 = 100.0%, gg 4 / 10); the 6 gg targets D1232, D1259, D1351, D1402, D2898 and D3633 were not harvested by the producer"
+ },
+ "dashboard_snapshot_by_cell": {
+  "gg-two_loop_born-0": {
+   "total": 3313,
+   "complete": 1526
+  },
+  "gg-two_loop_born-1": {
+   "total": 443,
+   "complete": 443
+  },
+  "qqbar-two_loop_born-0": {
+   "total": 639,
+   "complete": 364
+  },
+  "qqbar-two_loop_born-1": {
+   "total": 87,
+   "complete": 87
+  }
+ },
+ "dashboard_snapshot_total_complete": 2420,
+ "pending_moves_of_previous_packages": [
+  {
+   "package": "benchmarks/m8fe7e9b8b1-batchA-crossed17",
+   "graphs": 17,
+   "per_cell": {
+    "gg-two_loop_born-0": 13,
+    "gg-two_loop_born-1": 0,
+    "qqbar-two_loop_born-0": 4,
+    "qqbar-two_loop_born-1": 0
+   },
+   "overlap_with_this_package": 0
+  },
+  {
+   "package": "benchmarks/m0d83a1568c-batchC2-6line-2graphs",
+   "graphs": 2,
+   "per_cell": {
+    "gg-two_loop_born-0": 1,
+    "gg-two_loop_born-1": 0,
+    "qqbar-two_loop_born-0": 1,
+    "qqbar-two_loop_born-1": 0
+   },
+   "overlap_with_this_package": 0
+  },
+  {
+   "package": "benchmarks/m8fe7e9b8b1-batchA-crossed-final18",
+   "graphs": 18,
+   "per_cell": {
+    "gg-two_loop_born-0": 16,
+    "gg-two_loop_born-1": 0,
+    "qqbar-two_loop_born-0": 2,
+    "qqbar-two_loop_born-1": 0
+   },
+   "overlap_with_this_package": 0
+  },
+  {
+   "package": "benchmarks/m8fe7e9b8b1-batchB2-5line-3graphs",
+   "graphs": 3,
+   "per_cell": {
+    "gg-two_loop_born-0": 1,
+    "gg-two_loop_born-1": 0,
+    "qqbar-two_loop_born-0": 2,
+    "qqbar-two_loop_born-1": 0
+   },
+   "overlap_with_this_package": 0
+  }
+ ],
+ "dashboard_counts": {
+  "before": {
+   "total_complete": 2460,
+   "total_graphs": 4482,
+   "gg-two_loop_born-0": [
+    1557,
+    3313
+   ],
+   "qqbar-two_loop_born-0": [
+    373,
+    639
+   ]
+  },
+  "after": {
+   "total_complete": 2466,
+   "total_graphs": 4482,
+   "gg-two_loop_born-0": [
+    1560,
+    3313
+   ],
+   "qqbar-two_loop_born-0": [
+    376,
+    639
+   ]
+  }
+ },
+ "previously_published_family_keys": {
+  "packages": [
+   "benchmarks/m8fe7e9b8b1-batchA-22graphs",
+   "benchmarks/m8fe7e9b8b1-batchA-final9-famid",
+   "benchmarks/m8fe7e9b8b1-batchA-crossed17",
+   "benchmarks/m8fe7e9b8b1-batchA-crossed-final18",
+   "benchmarks/m8fe7e9b8b1-batchB2-5line-3graphs"
+  ],
+  "graphs": 69,
+  "keys": [
+   [
+    "00be68924160314e9968afc211d38d43",
+    "gg-two_loop_born-0"
+   ],
+   [
+    "01111a923b13276d02a696b8f9876ec6",
+    "gg-two_loop_born-0"
+   ],
+   [
+    "04491bdcfb1acca871455ed0fa73220d",
+    "gg-two_loop_born-0"
+   ],
+   [
+    "08c1afb56ee50a6de6363e194f9e8c4a",
+    "gg-two_loop_born-0"
+   ],
+   [
+    "0d5fcfe929e8095171c49ce8385f3bca",
+    "gg-two_loop_born-0"
+   ],
+   [
+    "0e846c14b2df063635611eb65587afbb",
+    "gg-two_loop_born-0"
+   ],
+   [
+    "171deac72e964e9cccd1e3888f58f361",
+    "gg-two_loop_born-0"
+   ],
+   [
+    "1885e48acefeafa65d0b17626e1d9343",
+    "gg-two_loop_born-0"
+   ],
+   [
+    "1a4ae7df2c770bc5d9e6dae91ab633ae",
+    "gg-two_loop_born-0"
+   ],
+   [
+    "1a770237fde102ae970480b97a951131",
+    "qqbar-two_loop_born-0"
+   ],
+   [
+    "1be31f3189dc9ee3987fccfd9535ab18",
+    "gg-two_loop_born-0"
+   ],
+   [
+    "24358ba8869e043aa8d9531da1943e57",
+    "gg-two_loop_born-0"
+   ],
+   [
+    "24d8005359eb4de00dddc4365d123f3d",
+    "gg-two_loop_born-0"
+   ],
+   [
+    "26e7042efd035b1c47b67d75eac32a17",
+    "gg-two_loop_born-0"
+   ],
+   [
+    "2c3f1ea7013ca00754dd8fbbf51c9d34",
+    "gg-two_loop_born-0"
+   ],
+   [
+    "36fcfad3610e7f8fc90f9dc9afc97afc",
+    "gg-two_loop_born-0"
+   ],
+   [
+    "372776e6b6c34852b244134b376cfda5",
+    "qqbar-two_loop_born-0"
+   ],
+   [
+    "43b4574d9b9537f8aedc5ae469a01f77",
+    "gg-two_loop_born-0"
+   ],
+   [
+    "43eb040d46806fb33597d610ec58ee3a",
+    "qqbar-two_loop_born-0"
+   ],
+   [
+    "45aa743b5782685a45c566619cff6c3f",
+    "gg-two_loop_born-0"
+   ],
+   [
+    "48150c150a428766dc513532e21fa1dd",
+    "qqbar-two_loop_born-0"
+   ],
+   [
+    "4c492169975ca00ebd335f95c86be13d",
+    "qqbar-two_loop_born-0"
+   ],
+   [
+    "55dac56fcc855f0f8a939b534a6c65d2",
+    "qqbar-two_loop_born-0"
+   ],
+   [
+    "5a4b9d2cbe8661791e209b40f7741544",
+    "qqbar-two_loop_born-0"
+   ],
+   [
+    "5b406c7d5fbff2b5f2efc40f9371811c",
+    "gg-two_loop_born-0"
+   ],
+   [
+    "602cac75f1603c7e3462496a5a0384cb",
+    "gg-two_loop_born-0"
+   ],
+   [
+    "66d232f8c21ced6d12091e965db696fc",
+    "qqbar-two_loop_born-0"
+   ],
+   [
+    "69d6a5e46f42aa61b751ae9b3f9325d2",
+    "gg-two_loop_born-0"
+   ],
+   [
+    "6a55206008a13f349e8c1896884b7dbd",
+    "gg-two_loop_born-0"
+   ],
+   [
+    "6e2327d31efc5ad9bcfdca7927f02f3a",
+    "gg-two_loop_born-0"
+   ],
+   [
+    "73002dc6d69710b103c1c15b13597d60",
+    "qqbar-two_loop_born-0"
+   ],
+   [
+    "756e301b96f4b235afc45efa456dfc20",
+    "gg-two_loop_born-0"
+   ],
+   [
+    "7af5d401f19658bb040eb271b6ff71f4",
+    "gg-two_loop_born-0"
+   ],
+   [
+    "7f170aac7bc29e557ba5d7f02e9c9c74",
+    "gg-two_loop_born-0"
+   ],
+   [
+    "8091510675166ecad8791ff42cb79177",
+    "gg-two_loop_born-0"
+   ],
+   [
+    "80c7e1a152ff2b59340efe8b42f5e100",
+    "gg-two_loop_born-0"
+   ],
+   [
+    "821399414838a721bdea02fb29dc17f8",
+    "gg-two_loop_born-0"
+   ],
+   [
+    "8385d479df8481c7e979e0a2d5b568e6",
+    "gg-two_loop_born-0"
+   ],
+   [
+    "881265a91cad18b5cdd979e7d5f11a08",
+    "gg-two_loop_born-0"
+   ],
+   [
+    "92fe18e5d2db46126bd8f180520ff43f",
+    "gg-two_loop_born-0"
+   ],
+   [
+    "9b07fe8b7d14bf6a0a675bb86e13504b",
+    "gg-two_loop_born-0"
+   ],
+   [
+    "9c90691038567708b7a89fada721c165",
+    "gg-two_loop_born-0"
+   ],
+   [
+    "9e2336ee0de6cefb18eef67f9f079752",
+    "gg-two_loop_born-0"
+   ],
+   [
+    "9fed3bfa50710ed704a6383f36778048",
+    "gg-two_loop_born-0"
+   ],
+   [
+    "a6096d4770a41f93d5ebf2da51ab7434",
+    "gg-two_loop_born-0"
+   ],
+   [
+    "a804e0a8862e808365261a149230a586",
+    "qqbar-two_loop_born-0"
+   ],
+   [
+    "abec0646d9a642364ec9eaf8be99544f",
+    "gg-two_loop_born-0"
+   ],
+   [
+    "afdc671d077932f9c0822b7cfc760e12",
+    "gg-two_loop_born-0"
+   ],
+   [
+    "b027c4082dc5d441acf007f3e38433a4",
+    "qqbar-two_loop_born-0"
+   ],
+   [
+    "b4c45f839c57b04940fd917ef26f8b00",
+    "qqbar-two_loop_born-0"
+   ],
+   [
+    "b80ee385b29b9fc00edc4110cfa30bd9",
+    "gg-two_loop_born-0"
+   ],
+   [
+    "c0ed4906f40eb59e99b727ca8bc8a7bf",
+    "gg-two_loop_born-0"
+   ],
+   [
+    "c469b468d54ae5243cf508aff489d7a9",
+    "gg-two_loop_born-0"
+   ],
+   [
+    "cd061fdad08ffb022634c986ada6de7f",
+    "gg-two_loop_born-0"
+   ],
+   [
+    "ceda5475c88a4d631a0f0ad399ea7ffc",
+    "gg-two_loop_born-0"
+   ],
+   [
+    "d4a8b8d41bdc8cb37884903945aa38ce",
+    "qqbar-two_loop_born-0"
+   ],
+   [
+    "d98dd3ca77c7691ee10d085503ca8da1",
+    "qqbar-two_loop_born-0"
+   ],
+   [
+    "dc9830cee3a3c13ea674da7f9aed896f",
+    "gg-two_loop_born-0"
+   ],
+   [
+    "df81138ff4887f81d0604e01aecad028",
+    "qqbar-two_loop_born-0"
+   ],
+   [
+    "e254016a304c10f1e15d29e21b751240",
+    "gg-two_loop_born-0"
+   ],
+   [
+    "e299e8b5e064c5402bc9dce62d37254f",
+    "gg-two_loop_born-0"
+   ],
+   [
+    "e8684caa3f396ee0a21c6ad358fd4c0d",
+    "gg-two_loop_born-0"
+   ],
+   [
+    "e968f71272622422a9b3614780a2b4af",
+    "gg-two_loop_born-0"
+   ],
+   [
+    "f1f3925e1229c6f74287e65b15cea62a",
+    "gg-two_loop_born-0"
+   ],
+   [
+    "f23f2225692afe8a433f57b163abd7b5",
+    "qqbar-two_loop_born-0"
+   ],
+   [
+    "f5c0b06f2ef9642d4416f8d92dbf42ac",
+    "gg-two_loop_born-0"
+   ],
+   [
+    "f7495afe6737a1103a17a142b39b0cc5",
+    "gg-two_loop_born-0"
+   ],
+   [
+    "f8a3e59416fb47dcc0170c298e22b31b",
+    "gg-two_loop_born-0"
+   ],
+   [
+    "fe75820a3dbd62f4c88fd264fae36459",
+    "gg-two_loop_born-0"
+   ]
+  ]
+ },
+ "zero_overlap": {
+  "files_scanned": 6183,
+  "graph_id_overlap": 0,
+  "graph_id_overlap_with_batchB2_package": 0,
+  "allow_listed_matches_above_16_digits": 4,
+  "unexplained_matches_above_16_digits": 0,
+  "max_common_significant_digits_elsewhere": 16,
+  "dashboard_key_collisions": 0
+ },
+ "graphs": [
+  {
+   "stable_id": "0e47c273b3f6a0a4bd650bb19387e74b",
+   "cell": "qqbar-two_loop_born-0",
+   "display_name": "D348",
+   "inventory_family": "gauge-top-line",
+   "group": "two-loop-families",
+   "integral_family": "M8fe7e9b8b1",
+   "integral_chart": "FamId",
+   "lines": 6,
+   "top_mask": 237,
+   "five_line_masks": [
+    205
+   ],
+   "block": "B205r",
+   "exact_zero": false,
+   "status_at_base_revision": "not_started"
+  },
+  {
+   "stable_id": "c5e095d0ee566078078b9b9144cc965b",
+   "cell": "qqbar-two_loop_born-0",
+   "display_name": "D570",
+   "inventory_family": "single-heavy-top-side-and-cross-line",
+   "group": "two-loop-families",
+   "integral_family": "M8fe7e9b8b1",
+   "integral_chart": "FamId",
+   "lines": 6,
+   "top_mask": 231,
+   "five_line_masks": [
+    103,
+    167,
+    227
+   ],
+   "block": "B227r",
+   "exact_zero": false,
+   "status_at_base_revision": "not_started"
+  },
+  {
+   "stable_id": "b3ec3e0421c5442b1d935fcf18a465f2",
+   "cell": "qqbar-two_loop_born-0",
+   "display_name": "D667",
+   "inventory_family": "gauge-top-line",
+   "group": "two-loop-families",
+   "integral_family": "M8fe7e9b8b1",
+   "integral_chart": "FamId",
+   "lines": 6,
+   "top_mask": 252,
+   "five_line_masks": [
+    220
+   ],
+   "block": "B220",
+   "exact_zero": false,
+   "status_at_base_revision": "not_started"
+  },
+  {
+   "stable_id": "5481901913d3fda1b040fcf92c353a5c",
+   "cell": "gg-two_loop_born-0",
+   "display_name": "D2743",
+   "inventory_family": "two-loop-vertex-top-line",
+   "group": "two-loop-families",
+   "integral_family": "M8fe7e9b8b1",
+   "integral_chart": "FamId",
+   "lines": 6,
+   "top_mask": 252,
+   "five_line_masks": [
+    220
+   ],
+   "block": "B220",
+   "exact_zero": false,
+   "status_at_base_revision": "not_started"
+  },
+  {
+   "stable_id": "3ec52c4d31d0719d3310417e007e79ea",
+   "cell": "gg-two_loop_born-0",
+   "display_name": "D5070",
+   "inventory_family": "two-loop-vertex-top-line",
+   "group": "two-loop-families",
+   "integral_family": "M8fe7e9b8b1",
+   "integral_chart": "FamId",
+   "lines": 6,
+   "top_mask": 252,
+   "five_line_masks": [
+    220
+   ],
+   "block": "B220",
+   "exact_zero": false,
+   "status_at_base_revision": "not_started"
+  },
+  {
+   "stable_id": "6a8682bc75e11e950af1bb261f179c3a",
+   "cell": "gg-two_loop_born-0",
+   "display_name": "D5143",
+   "inventory_family": "two-loop-vertex-top-line",
+   "group": "two-loop-families",
+   "integral_family": "M8fe7e9b8b1",
+   "integral_chart": "FamId",
+   "lines": 6,
+   "top_mask": 252,
+   "five_line_masks": [
+    220
+   ],
+   "block": "B220",
+   "exact_zero": false,
+   "status_at_base_revision": "not_started"
+  }
+ ]
+}

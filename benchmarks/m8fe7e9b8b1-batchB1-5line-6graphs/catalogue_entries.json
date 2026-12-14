@@ -1,0 +1,433 @@
+{
+ "schema": "m8fe7e9b8b1-batchB1-5line-6graphs/catalogue-entries/v1",
+ "note": "Source rows in the schema of dashboard/catalogue.json 'sources', the standing and per-graph labels, the failed_or_unmet_first disclosures, and the 6 status moves, for the dashboard steward to apply at the next recount, after the pending moves of benchmarks/m8fe7e9b8b1-batchA-crossed17 (17), benchmarks/m0d83a1568c-batchC2-6line-2graphs (2), benchmarks/m8fe7e9b8b1-batchA-crossed-final18 (18) and benchmarks/m8fe7e9b8b1-batchB2-5line-3graphs (3). Every path is a FILE. 'revision' is the release commit, recorded in the release receipt (a file cannot name its own commit). Not applied to dashboard/ by this release.",
+ "sources": [
+  {
+   "id": "m8fe7e9b8b1-batchB1-5line-6graphs-readme",
+   "title": "M8fe7e9b8b1 batch B1 FamId 5-line-master n_l^0 graphs (qqbar D348, D570, D667; gg D2743, D5070, D5143; release with label) · README: gauge-dependent single-graph values on 5-line masters, archived 500 GeV event, 9 standing labels, standing notes, per-graph labels, failed_or_unmet_first disclosures, UV double-pole identity and allow-list, review findings, overlap audit, identity and dashboard move",
+   "path": "benchmarks/m8fe7e9b8b1-batchB1-5line-6graphs/README.md",
+   "revision": null
+  },
+  {
+   "id": "m8fe7e9b8b1-batchB1-5line-6graphs-results",
+   "title": "M8fe7e9b8b1 batch B1 FamId 5-line-master n_l^0 graphs (qqbar D348, D570, D667; gg D2743, D5070, D5143; release with label) · results: values, uncertainties, labels, disclosures, findings, dispositions, master-bank and bnd8x certification, allow-list, overlap census",
+   "path": "benchmarks/m8fe7e9b8b1-batchB1-5line-6graphs/results.json",
+   "revision": null
+  },
+  {
+   "id": "m8fe7e9b8b1-batchB1-5line-6graphs-identity",
+   "title": "M8fe7e9b8b1 batch B1 FamId 5-line-master n_l^0 graphs (qqbar D348, D570, D667; gg D2743, D5070, D5143; release with label) · identity: (stable_id, cell), dashboard snapshot, pending moves, previously published M8fe7e9b8b1 keys",
+   "path": "benchmarks/m8fe7e9b8b1-batchB1-5line-6graphs/identity.json",
+   "revision": null
+  },
+  {
+   "id": "m8fe7e9b8b1-batchB1-5line-6graphs-verification",
+   "title": "M8fe7e9b8b1 batch B1 FamId 5-line-master n_l^0 graphs (qqbar D348, D570, D667; gg D2743, D5070, D5143; release with label) · verification summary written by verify.py: checks and negative controls",
+   "path": "benchmarks/m8fe7e9b8b1-batchB1-5line-6graphs/verification_summary.json",
+   "revision": null
+  },
+  {
+   "id": "m8fe7e9b8b1-batchB1-5line-6graphs-verify",
+   "title": "M8fe7e9b8b1 batch B1 FamId 5-line-master n_l^0 graphs (qqbar D348, D570, D667; gg D2743, D5070, D5143; release with label) · standard-library verifier: pins, counts, labels, outward rounding, zero floor, chart transport, UV double-pole identity, overlap guard with the 4-entry allow-list",
+   "path": "benchmarks/m8fe7e9b8b1-batchB1-5line-6graphs/verify.py",
+   "revision": null
+  },
+  {
+   "id": "m8fe7e9b8b1-batchB1-5line-6graphs-manifest",
+   "title": "M8fe7e9b8b1 batch B1 FamId 5-line-master n_l^0 graphs (qqbar D348, D570, D667; gg D2743, D5070, D5143; release with label) · manifest: input pins and per-graph value digests",
+   "path": "benchmarks/m8fe7e9b8b1-batchB1-5line-6graphs/manifest.json",
+   "revision": null
+  }
+ ],
+ "labels": {
+  "standing_labels": [
+   "Individual gauge-dependent two-loop n_l^0 5-line-master Feynman graph in Feynman gauge (D_s = D = 4 - 2 eps, 't Hooft-Veltman) evaluated in the FamId chart. No amplitude, cell sum, or Batch B completion claim (certifies 6 of 15 open FamId 5-line targets: 3/5 qqbar [D348, D570, D667] + 3/10 gg [D2743, D5070, D5143]; 9 unharvested targets remain out of scope).",
+   "Archived 500 GeV phase-space point only with m_t = binary64(173.3) GeV. Bare, unaveraged signed complex twice Born interference (2 sum_{spins,colours} B^* M_G) in inverse square GeV with unit couplings (g_s = y_t = 1).",
+   "Four chart conventions: raw|mu=mt, exp|mu=mt (exponential e^{eps gamma_E}-per-loop measure at mu=m_t), raw|mu2=1 (mu^2 = 1 GeV^2), and exp|mu2=1. Science orders are eps^-4..eps^0; eps^-8..-5 verify vanishing high poles; eps^1 is supplementary (available for D570 only; explicitly null/unavailable for D2743, D348, D5070, D5143, D667 because batch A <=4-line masters end at eps^2 while R_r(eps) has pole order >= 2).",
+   "Empirical absolute allowances u_abs include 10x the master aliasing estimate plus |route A - B| (N=40 vs N=20 circle), master serialization (1e-60), half-ULP of 46-digit prints, and |Decimal - mpmath|, and exclude upstream binary64 kinematic rounding. Printed digits beyond stated u_abs carry no precision claim. None of the 6 graphs is an algebraic zero.",
+   "All 99 masters in the pinned master bank masters_m8fe7_5line_hp.json (87 batch A <=4-line verbatim + 12 new across B220, B205r, B227r: 1 3-line massive sunset i=95 + 11 5-line masters) are independently certified: 20 unpruned clean-room A5 slices (6,256 comparisons, 0 mismatches), exact algebraic PARI/GP 2.17.3 + pure-Python Q(eps)[eta] rowlcm divisibility and minimality (115 rows / 1,175 entries, 0 failures), first-principles mathematical proof of bnd8x in sector 205 (160.35-160.88d direct k=4 match), and clean-room 704-bit C/MPFR ODE verification (96.45-120.06d agreement across all 12 new masters; dual-contour N1 vs N2 >= 181.64d; true -i0 branch flips verified on B220 and B205).",
+   "Master i=106 (sector 227) decay-line aliasing-estimator note: on exact-zero components at ~1e-120 (eps^-4, eps^-3, Im eps^-2), producer's N=40 decay-line 1x estimate (1.0e-121..1.17e-121) is slightly tighter than the actual N=40 residual in A_40 (1.12e-120 = 9.56x at eps^-4 [inside 10x]; 1.15e-120 = 11.48x at Im eps^-2 = 1.15x of 10x); all nonzero orders agree to 100.82-103.64d (<= 0.022 of 1x) and propagated graph allowances (|A-B| = 1.41e-60, D570 u_abs ~ 1e-45) are unaffected by > 60 orders of magnitude.",
+   "Single-implementation numerator exporter disclosure: fresh independent single-graph exporter reruns on D667 (qqbar) and D5143 (gg) reproduced bit-for-bit identical exact rational numerator requests with C1 = 0 and C2 <= 2.330e-14 <= 1e-13, but execute the repository's single numerator exporter binary (no independent second numerator codebase exists). All 4 reduction tables / 6 graphs (16 unpruned clean-room C++17 GF(p) slices, 672 master-coefficient comparisons) verified with 0 mismatches.",
+   "At 160 decimal digits, 60 deep numerical-zero components across 5 graphs (D2743, D348, D5070, D5143, D667: 12 each = 8 on numerical_zero=true eps^-4/-3 Re + 4 on purely-real eps^-2 Im; 0 on D570) exceed 0.5 ULP relative to producer 100-digit prints; all 60 satisfy |component|/u_abs <= 1.297e-28 and |diff|/u_abs <= 6.267e-51, 0 genuinely nonzero components exceed 0.5 ULP, and exact 100-digit replay reproduces all nonzero printed strings verbatim (0 mismatches).",
+   "Amended cross-ID and graph-ID overlap disclosure (supersedes prior standing label 9): 0 previously published graph-ID overlaps across 66 previously published M8fe7e9b8b1 stable IDs (0 dashboard catalogue collisions; all 6 Batch B1 graphs have status not_started in dashboard/data.json), 0 internal cross-graph matches >= 17 digits among the 6 Batch B1 graphs, and exactly 4 algebraically proven, allow-listed cross-ID >= 17-digit value matches (D2743 Re(eps^-2) vs opposite-sign published D0369 and D0370 Re(eps^-2) in benchmarks/gg-nl1-443-finite-remainder/results.json, exp|mu2=1 and exp|mu=mt; 17th digit is zero-padding of a 16-digit binary64 print) across 3,973 live (3,960 git-tracked) files in benchmarks/ (1,139 .gz archives expanded, 0 unreadable); 0 unexplained matches > 16 digits anywhere (max common significant digits elsewhere = 16; stable IDs appear only in non-value census/routing fixtures)."
+  ],
+  "standing_notes": [
+   "Batch B2 note: the review records list D607, D321 and D3647 among the targets not harvested by batch B1; these 3 graphs were since released in benchmarks/m8fe7e9b8b1-batchB2-5line-3graphs (on a 110-master bank that carries the 99 batch B1 masters verbatim). Together the two packages cover 5 / 5 = 100.0% of the FamId 5-line qqbar targets (D348, D570, D667, D607, D321) and 9 / 15 of the FamId 5-line targets (gg D2743, D5070, D5143, D3647 of 10); 0 graph-ID overlap between the two packages.",
+   "Amended labels: the overlap addendum of the independent certification supersedes standing label 9 and the routing-fixture label of D2743 of the original certification release record, and amends the rule and the authorization (4-entry allow-list); the superseded texts are recorded in results.json under superseded_labels and are not in force.",
+   "UV double-pole identity (allow-listed cross-ID match): D2743 (gg-two_loop_born-0, n_l^0) and the published n_l^1 graphs D0369 and D0370 (gg-two_loop_born-1, benchmarks/gg-nl1-443-finite-remainder) share the s-channel Born host T_s^(tbar). Their leading poles are fixed by single nested logarithmic UV subdivergences: Re(eps^-2)(D2743) = (1/2) xi (3+xi) C_F (C_F - C_A/2) I_s/(16 pi^2)^2 = -(4/9) I_s/(16 pi^2)^2 and Re(eps^-2)(D0369) = Re(eps^-2)(D0370) = (2/3) xi C_F T_F I_s/(16 pi^2)^2 = +(4/9) I_s/(16 pi^2)^2, so Re(eps^-2)(D2743) / Re(eps^-2)(D0369, D0370) = -3(3+xi)/(4 N_c) = -1 at N_c = 3, xi = 1 (T_F = 1/2), identically in all 4 charts because eps^-2 is the leading nonzero pole. The two are distinct physical graphs (n_l^0 with 6 massive-top/gluon loop propagators vs n_l^1 with 4 massless loop propagators) whose eps^-1 and eps^0 coefficients differ sharply (exp|mu=mt Re ratios 0.0627 at eps^-1 and 0.2769 at eps^0). The published D0369/D0370 value 1.057585767849859000000000000000000e-8 is a 16-digit binary64 print zero-padded to 34 digits; it agrees with -1.057585767849859059887921268858567840839699812e-8 of D2743 in 17 characters (16 meaningful digits plus one padding zero). Exactly these 4 entries of benchmarks/gg-nl1-443-finite-remainder/results.json (D0369 and D0370, charts exp|mu2=1 and exp|mu=mt) form the reviewed allow-list; 0 other matches above 16 digits exist anywhere in the tracked repository.",
+   "Supplementary eps^1 is unavailable (eps1_beyond_science_orders = null, with eps1_note) for 5 of the 6 graphs (D348, D667, D2743, D5070, D5143): their reduction coefficients need the batch A <=4-line masters 1, 3, 4 and 28 at eps^3 while the bank ends at eps^2. D570 carries eps^1 in all 4 charts. The science orders eps^-4..eps^0 and the vanishing orders eps^-8..eps^-5 are complete for all 6 graphs.",
+   "Deep numerical-zero ULP note: 60 components (12 each on D348, D667, D2743, D5070 and D5143: the real eps^-4 and eps^-3 coefficients and the imaginary eps^-2 coefficient in all 4 charts; 0 on D570) shift by more than 0.5 printed ULP between the 160-digit recomputation and the 100-digit producer prints. All 60 satisfy |component| / u_abs <= 1.297e-28 and |difference| / u_abs <= 6.267e-51; 0 genuinely nonzero components shift by more than 0.5 ULP, and the exact 100-digit replay reproduces every nonzero printed string.",
+   "D5143 exporter controls: 7/8 raw = 7/7 applicable + 1 vacuous control. The undetected control scales colour pivot 0, which carries 0 words for D5143 (its first carrying pivot is 1), so that control cannot change the table; all 7 applicable controls fire, C1 = 0 and C2 = 2.330e-14 <= 1e-13 in the producer run and in a fresh rerun.",
+   "Master i=106 alias-estimator note: on the exact-zero components of master i=106 (sector 227, ~1e-120) the producer's decay-line 1x alias estimate is slightly tighter than the actual N=40 residual (9.56x at eps^-4, 11.48x at Im eps^-2); all nonzero orders agree to 100.82-103.64 digits and the D570 allowances (u_abs ~ 1e-45) are unaffected by more than 60 orders of magnitude.",
+   "Single numerator exporter standing label: the 6 exports come from the repository's single numerator exporter implementation; the fresh reruns of D667 and D5143 repeat that implementation, and the clean-room modular IBP solves start from the exported words. No independent second numerator codebase exists.",
+   "Prior release attempt: the first release run of this package stopped before commit on the repository-wide cross-ID value scan (4 matches of exactly 17 characters, no allow-list); nothing was committed or pushed. The independent overlap addendum proved the UV double-pole identity and authorized the 4-entry allow-list; this package is the re-run against base revision b0e0ebdd with that allow-list.",
+   "Chart labels: the producer's lower-case exponential-measure chart keys are renamed to exp|mu=mt and exp|mu2=1, and raw|mu=1 to raw|mu2=1 (see producer_chart_labels in results.json); the numbers are copied verbatim."
+  ],
+  "label_rule": "Every graph inherits all 9 amended standing labels plus its per-graph additional_labels. The release scanner is authorized to adopt the 4-entry allow_list above for D2743 Re(eps^-2) against published D0369/D0370 Re(eps^-2) in benchmarks/gg-nl1-443-finite-remainder/results.json and proceed with release-with-label for all 6 graphs using verbatim producer values from the pinned producer results file results_m8fe7_batchB_5line.json.",
+  "additional_labels_by_graph": {
+   "D348": [
+    "Uses sector-205 bnd8x overlapping class-b masters (i=96, 98), independently proven exact from first principles and verified at 704-bit C/MPFR (97.29-109.25d vs bank, 0 shortfalls at 10x, dual-contour 182.15d, true -i0 flip max_rel=1.925).",
+    "Supplementary eps^1 order explicitly null/unavailable (batch A <=4-line masters 1, 3, 4, 28 require eps^3 beyond the eps^2 Stage-1 bank; science orders eps^-4..0 unaffected).",
+    "Contains 12 deep numerical-zero components exceeding 0.5 ULP between 160-digit recomputation and 100-digit prints (8 on eps^-4/-3 Re + 4 on purely-real eps^-2 Im); all |comp|/u_abs <= 1.297e-28, max |diff|/u_abs <= 6.267e-51, 0 nonzero components > 0.5 ULP, exact under 100-digit replay.",
+    "Zero stable-id mentions anywhere in benchmarks/ (0 published value overlap; D348 display-name mentions in 2 files belong to different stable IDs)."
+   ],
+   "D570": [
+    "Supplementary eps^1 order available and verified across all 4 charts at 160 digits (0 components > 0.5 ULP). Uses sector-227 master i=106 (see standing i=106 exact-zero 1e-120 alias-estimator note; D570 u_abs ~ 1e-45 unaffected by > 70 orders of magnitude).",
+    "Stable id appears only in non-value census/routing entries of qqbar-heavy-bubble-chains (results.json:/census_all_156 and fixtures/routes-single-heavy.json.gz:/routes); 0 published value overlap across benchmarks/."
+   ],
+   "D667": [
+    "Supplementary eps^1 order explicitly null/unavailable (batch A <=4-line masters 1, 3, 4, 28 require eps^3 beyond the eps^2 Stage-1 bank; science orders eps^-4..0 unaffected).",
+    "Contains 12 deep numerical-zero components exceeding 0.5 ULP between 160-digit recomputation and 100-digit prints (8 on eps^-4/-3 Re + 4 on purely-real eps^-2 Im); all |comp|/u_abs <= 1.297e-28, max |diff|/u_abs <= 6.267e-51, 0 nonzero components > 0.5 ULP, exact under 100-digit replay.",
+    "Fresh independent single-graph exporter rerun verified bit-for-bit identical exact rational numerator requests (263 words), C1 = 0, C2 = 1.387e-15 <= 1e-13, 8/8 negative controls detected.",
+    "Zero stable-id mentions anywhere in benchmarks/ (0 published value overlap; D348 display-name mentions in 2 files belong to different stable IDs)."
+   ],
+   "D2743": [
+    "Supplementary eps^1 order explicitly null/unavailable (batch A <=4-line masters 1, 3, 4, 28 require eps^3 beyond the eps^2 Stage-1 bank; science orders eps^-4..0 unaffected).",
+    "Contains 12 deep numerical-zero components exceeding 0.5 ULP between 160-digit recomputation and 100-digit prints (8 on eps^-4/-3 Re + 4 on purely-real eps^-2 Im); all |comp|/u_abs <= 1.297e-28, max |diff|/u_abs <= 6.267e-51, 0 nonzero components > 0.5 ULP, exact under 100-digit replay.",
+    "Stable id appears only in non-value routing fixture benchmarks/gg-factorized-top-current (gzip routing fixture, /routes) (0 published graph-ID overlap; 4 allow-listed cross-ID >= 17-digit pole matches with D0369/D0370 below, 0 unexplained matches > 16 digits).",
+    "Exact opposite-sign eps^-2 UV pole relation with published n_l^1 graphs D0369 (182c6267ddc86c0dcb308b42c364d744) and D0370 (0ad6dcfd70d5fae32b74ec984f41185a) (gg-two_loop_born-1): D2743 (n_l^0, 2-loop crossed t tbar H vertex on s-channel Born host T_s^(tbar)) and D0369/D0370 (n_l^1, 2-loop massless-quark vacuum polarization with 1-loop quark self-energy insertion on one quark leg, on the same s-channel Born host T_s^(tbar)) are both IR-finite and have single nested logarithmic UV subdivergences yielding Re(eps^-2)(D2743) = (1/2)*xi*(3+xi)*C_F*(C_F - C_A/2)*I_s/(16 pi^2)^2 = -(4/9)*I_s/(16 pi^2)^2 and Re(eps^-2)(D0369) = Re(eps^-2)(D0370) = +(2/3)*xi*C_F*T_F*I_s/(16 pi^2)^2 = +(4/9)*I_s/(16 pi^2)^2 in SU(3) (N_c=3, T_F=1/2) Feynman gauge (xi=1), so Re(eps^-2)(D2743) = -Re(eps^-2)(D0369) = -Re(eps^-2)(D0370) = -1.057585767849859059887921268858567840839699812e-8 GeV^-2 identically across all 4 charts (the 17th matching digit in benchmarks/gg-nl1-443-finite-remainder/results.json is zero-padding of a 16-digit binary64 print). D2743 and D0369/D0370 are completely distinct physical Feynman graphs (n_l^0 vs n_l^1; 6 massive-top/gluon loop propagators vs 4 massless loop propagators) and differ sharply in both Re and Im at eps^-1 and eps^0 in all charts."
+   ],
+   "D5070": [
+    "Supplementary eps^1 order explicitly null/unavailable (batch A <=4-line masters 1, 3, 4, 28 require eps^3 beyond the eps^2 Stage-1 bank; science orders eps^-4..0 unaffected).",
+    "Contains 12 deep numerical-zero components exceeding 0.5 ULP between 160-digit recomputation and 100-digit prints (8 on eps^-4/-3 Re + 4 on purely-real eps^-2 Im); all |comp|/u_abs <= 1.297e-28, max |diff|/u_abs <= 6.267e-51, 0 nonzero components > 0.5 ULP, exact under 100-digit replay.",
+    "Stable id appears only in non-value routing fixture benchmarks/gg-factorized-top-current (gzip routing fixture, /routes) (0 published value overlap across benchmarks/)."
+   ],
+   "D5143": [
+    "Supplementary eps^1 order explicitly null/unavailable (batch A <=4-line masters 1, 3, 4, 28 require eps^3 beyond the eps^2 Stage-1 bank; science orders eps^-4..0 unaffected).",
+    "Contains 12 deep numerical-zero components exceeding 0.5 ULP between 160-digit recomputation and 100-digit prints (8 on eps^-4/-3 Re + 4 on purely-real eps^-2 Im); all |comp|/u_abs <= 1.297e-28, max |diff|/u_abs <= 6.267e-51, 0 nonzero components > 0.5 ULP, exact under 100-digit replay.",
+    "Exporter built-in controls 7/8 raw = 7/7 applicable detected + 1 vacuous colour-pivot-0 control (colour_pivot_reports confirms pivot 0 carries 0 words / table_changes_when_scaled == false, first carrying pivot 1 carries 263 words with all 3 pivot-1 controls firing); re-confirmed verbatim by fresh independent single-graph exporter rerun (C1 = 0, C2 = 2.330e-14 <= 1e-13, bit-for-bit identical 263 requests).",
+    "Stable id appears only in non-value routing fixture benchmarks/gg-factorized-top-current (gzip routing fixture, /routes) (0 published value overlap across benchmarks/)."
+   ]
+  },
+  "addendum_failed_or_unmet_first": [
+   "Pre-commit literal zero cross-ID value overlap gate (threshold >= 17 significant digits, empty allow-list) failed on 4 entries in benchmarks/gg-nl1-443-finite-remainder/results.json (D0369 and D0370 Re(eps^-2) in exp|mu2=1 and exp|mu=mt matching -Re(eps^-2) of D2743 in 17 characters = 16 binary64 digits + 1 zero-padding digit). Prior review R1 (m8fe7e9b8b1-batchB1-6graphs-independent-neon) verified graph-ID disjointness (0/66) and set published_value_overlaps = 0 without a repo-wide cross-ID digit-run value scan; this addendum supersedes that standing label with 0 previously published graph-ID overlaps, 4 algebraically proven allow-listed pole matches on D2743, and 0 unexplained matches > 16 digits across all 3,973 live (3,960 git-tracked) files in benchmarks/ (1,139 .gz archives expanded, 0 unreadable).",
+   "The exact ratio Re(eps^-2)(D2743) / Re(eps^-2)(D0369, D0370) = -3*(3+xi)/(4*N_c) = -1 is specific to SU(3) QCD (N_c=3, T_F=1/2) and Feynman gauge (xi=1) at order eps^-2 only (proven to break loudly under N_c != 3, C_A=0, xi != 1, fermion-loop sign flip, wrong Born host, wrong polarization reference gauge, or top-mass shift). D2743 (n_l^0, 6 massive-top/gluon loop propagators) and D0369/D0370 (n_l^1, 4 massless loop propagators) are completely distinct physical Feynman graphs that differ sharply at eps^-1 and eps^0 in all 4 charts.",
+   "Non-blocking prior Batch B1 certification findings remain in force under disposition release-with-label for all 6 graphs (0 plain_release, 6 release-with-label, 0 withhold): eps^1 supplementary order unavailable/null for 5/6 graphs (available for D570 only); single numerator exporter implementation; master i=106 exact-zero 1e-120 alias-estimator note (no impact on D570); D5143 7/7 applicable + 1 vacuous colour-pivot-0 control; 60 deep numerical-zero components exceeding 0.5 ULP at 160d (all |comp|/u_abs <= 1.297e-28, 0 nonzero > 0.5 ULP); partial Batch B1 scope (6 of 15 open FamId 5-line targets)."
+  ],
+  "review_failed_or_unmet_first": [
+   "No scientific certification gate R1-R5 failed; all five gates PASS with zero algebraic matrix mismatches (6,256 comparisons), zero exact Q(eps)[eta] rowlcm failures (115 rows / 1,175 entries), zero unpruned clean-room IBP mismatches (672 comparisons across all 4 tables / 6 graphs), zero graph u_abs/zero-floor/transport/high-pole violations at 160 decimal digits, and 6/6 independent loud negative controls caught. Verdict is PASS-WITH-FINDINGS; all 6 harvested 5-line FamId graphs (D348, D570, D667, D2743, D5070, D5143) are authorized for release-with-label and the 99-master bank (87 batch A + 12 new) is certified-with-label subject to the disclosures below.",
+   "Critical bnd8x sector-205 audit (PASS — proven mathematically exact): the 3x3 sector-205 indicial matrix B0(eps) at y=1/eta=0 has exact eigenvalues {2*eps, 2*eps, 1+2*eps} (all class a), proving ((sigma_b+k)*I - B0) is invertible for every integer k and the class-b series has zero free constants (3-way overdetermined at k=3). Fixing k=3 via bnd8x satisfies the overdetermined DE to 7.33e-149 (160d) and -651.0 log2 (704-bit C/MPFR), whereas omitting region_bq on i=96 produces an O(1) residual (1.0) and a 1.49e+13 relative shift at eta=0. At k=4, independent first-principles expansion-by-regions (subleading region b + leading region bq, where bq supplies 73.3% of i=97 and 50.0% of i=98) matches the DE recursion to 160.88d (i=97) and 160.35d (i=98). Deviation 3 (flowbnd.py log2 stop) independently confirmed by 8 Rs vs 16 Rs invariance to 189.67d.",
+   "Subtle master-bank decay-line alias-estimator finding on i=106 (sector 227, exact-zero components at ~1e-120): producer's N=40 decay-line 1x alias estimate (1.175e-121 at eps^-4, 1.000e-121 at eps^-2) slightly underestimates the actual N=40 aliasing noise visible in A_40 itself (|A_40(-4)| = 1.123e-120 = 9.56x of 1x [inside 10x at 0.956]; |Im(A_40(-2))| = 1.148e-120 = 11.48x of 1x = 1.15x of 10x). Comparing our N=16 r=2^-25 circle (r^16 = 3.873e-121, own aliasing ~1e-120) against producer 10x alone yields |our - prod| = 2.102e-120 (119.68d, 1.79x of producer 10x, inside combined aliasing and 1.49e-60 of producer |A-B|=1.406e-60). All nonzero orders of i=106 agree to 100.82-103.64d (<= 0.022 of 1x), and D570 graph u_abs (~1e-45) is unaffected by > 70 orders of magnitude.",
+   "D5143 exporter built-in controls (7/8 raw = 7/7 applicable + 1 vacuous): audited in both producer logs and a fresh independent single-graph exporter rerun (C1=0, C2=2.330e-14 <= 1e-13, bit-for-bit identical 263 requests). colour_pivot_reports confirms pivot 0 carries 0 words (table_changes_when_scaled == false) while carrying pivot 1 carries 263 words and all 3 pivot-1 controls fire loudly; not a numerator defect.",
+   "Single-implementation numerator exporter disclosure: fresh independent single-graph exporter spot checks on D667 (qqbar, C1=0, C2=1.387e-15, 8/8 controls) and D5143 (gg, C1=0, C2=2.330e-14, 7/7 applicable controls) reproduced identical exact rational numerator requests verbatim, but execute the repository's single numerator exporter codebase (no second independent numerator implementation exists).",
+   "eps^1 supplementary order unavailable (explicitly null) for 5 of 6 graphs (D2743, D348, D5070, D5143, D667; available and verified for D570): independently confirmed blocked by batch A <=4-line masters (1, 3, 4, 28) needing eps^3 beyond the Stage-1 eps^2 cutoff; science orders eps^-4..0 unaffected.",
+   "160-digit ULP audit finding: 60 components across 5 graphs (12 each on D2743, D348, D5070, D5143, D667; 0 on D570: 40 on numerical_zero=true eps^-4/-3 Re + 20 on purely-real eps^-2 Im) exceed 0.5 ULP between 160-digit recomputation and producer 100-digit prints due to deep cancellation in numerical zeros; all 60 satisfy |component|/u_abs <= 1.297e-28 and |diff|/u_abs <= 6.267e-51, 0 genuinely nonzero components exceed 0.5 ULP, and exact 100-digit replay reproduces all nonzero printed strings verbatim (0 mismatches).",
+   "Partial Batch B1 scope: certifies 6 of 15 open FamId 5-line targets (3/5 qqbar + 3/10 gg); 9 unharvested targets (D1232, D1259, D1351, D1402, D2898, D321, D3633, D3647, D607) remain out of scope.",
+   "Minor R2b preregistration parameter refinement: after the smoke benchmark measured 9.5-30.5 CPU-s per 704-bit C/MPFR ODE evaluation, the full circle used uniform N=16 at r=2^-25 (aliasing 110.8-120.4d, 10^10-10^20x tighter than the 101-digit bank print, 0 negative-order wrap-around for eps^-4..10) with 2 N2 dual-contour points per block at r=2^-25 plus 1 N2 point per block at r=2^-20 in smoke (3 dual-contour points per block, N1 vs N2 >= 181.64d). This kept total CPU cleanly under 2,050 CPU-s (metered 2,036.86s, est. total 2,041.86s <= 2,520s cap, leaving > 475 CPU-s buffer).",
+   "External read-only repository advance observed: the repository HEAD fast-forwarded externally from 648b8806826a4aac9c220fd5646fd6993ffddbad to 29685ebc5d6fae42fb48fdfa6c9c86a5d4a0fc98 via two unrelated benchmark releases (m8fe7e9b8b1-batchA-crossed17 and m0d83a1568c-batchC2-6line-2graphs; 16 added files scanned with 0 stable-id overlap with our 6 Batch B1 graphs). This review made zero edits to the repository; its working-tree status was unchanged, and all 10 pinned files remained bit-for-bit unchanged."
+  ],
+  "producer_failed_or_unmet_first": [
+   "UNMET (scope): 6 of 15 open FamId 5-line graphs harvested (3 of 5 qqbar: D348, D570, D667; 3 of 10 gg: D2743, D5070, D5143). Not harvested: D1232, D1259, D1351, D1402, D2898, D321, D3633, D3647, D607",
+   "UNMET (G1): blocks not flowed (production stop 8000 CPU-s): B211 [87, 151, 211] (33 masters; qqbar ['D607'], gg ['D1402']); B241 [117, 181, 241] (52 masters; qqbar ['D321'], gg ['D1232', 'D3633']); B242 [118, 182, 242] (42 masters; qqbar [], gg ['D2898'])",
+   "DEVIATION 1 (G1): N = 20 Cauchy aliasing (decay-line bound and measured: 47.9 d on block B220) is below the G1-d 50 d gate for shared <= 4-line masters vs the batch A N = 32 bank. Route A is additionally flowed at the 20 interleaved points eps = r exp(i pi 2k/20) (uniform 40-point circle, r = 1/1024, 640 bits). G1-b (A vs B >= 150 d) stays on the preregistered N = 20 circle; the bank and G1-c/G1-d use route A on 40 points. Cost +50% per block.",
+   "DEVIATION 2 (G1): The batch A boundary routine bnd8.leading raises on masters where the class-b regions b (l soft) and bq (k-l soft) both contribute (sector 205 only: contains lines 0,2,6,7). bnd8x.py wraps bnd8 (read-only): equal leading powers -> coefficients summed; different powers -> lower power fixed, higher power from the DE recursion (block solve must stay determined, residual recorded). All other masters unchanged. The first B205 production attempt (40 flows) failed at the boundary for every point (38.46 CPU-s, ledger flows-B205).",
+   "DEVIATION 3 (G1): Boundary series stop test (batch A flow.py NumSys.boundary, same in C1) used binary64 ymag**(k-kmin), which underflows near k~160 for |y0|=1/113 and cut the eta=infinity series while terms were ~8^-161; diagnosed on B205 (boundary series inconsistent at 1e-147.5 at 8 Rs, 1e-171 at 16 Rs, unchanged at 768/896 bits; route A vs B 135.1 d). flowbnd.py applies the batch A source with the stop test in log2 space (4 asserted line replacements). B205 re-flowed (60 flows); B220 kept after a boundary replay old vs new code at all its 60 start points.",
+   "DEVIATION 4 (G2): red-D607 (cap 400) stopped deliberately after ~5 primes: measured 10.6 CPU-s per prime with ~30 primes needed would exceed its ulimit and produce no output; relaunched as red-D607b with cap 900 (the stopped step is in the ledger).",
+   "DEVIATION 5 (G2): exp-D3647 (gg, cap 400) stopped deliberately at ~12 of ~18 primes: measured 18.6 CPU-s per prime plus the control phase projects ~455 CPU-s > cap (no partial output would be written). D3647 not harvested in this run; its master block B205 is solved.",
+   "DEVIATION 6 (G1/G2): Budget triage: red-D607b stopped at prime 6 (D607 reduction ~10 CPU-s/prime, est. >450 CPU-s total) and block B211 [87,151,211] not flowed (est. ~700 CPU-s, cf. B227r 690). D607 contraction would need both (~1300 CPU-s for one graph); the remaining production budget goes to the B205 group (D348 qqbar + D1259 gg: reduction + verification only, block already solved).",
+   "DEVIATION 7 (G2): ver-D570 (cap 200) and exp-D1259 (cap 400) reached their ulimit CPU caps without output (ledger exit field records the wrapper, not the kill). ver-D570 relaunched once as ver-D570b with cap 550 (unpruned S=4 system, 740846 rows). D1259 not re-exported (remaining production budget); the B205 group (D348, D1259) is not reduced.",
+   "DEVIATION 8 (G2): Supersedes the last clause of deviation 7: with 825 production CPU-s left, D348 (qqbar, block B205) was reduced alone (red-D348 115 CPU-s, R=1 S=3) and verified (ver-D348 69 CPU-s, 0 mismatches) and harvested; D1259 (gg, B205) remains unexported. NC3 rerun as nc3-D667b with orders restricted to eps^-8..0 so the abort is caused by the dropped master (first run aborted on the eps^1 order).",
+   "results: eps^1 supplementary order unavailable for: D2743, D348, D5070, D5143, D667 (needed master order beyond the bank)",
+   "results: exporter gates: C2 > 1e-13 []; controls not 8/8 ['D5143']",
+   "exporter built-in controls not 8/8 for D5143 (7/8)",
+   "UNMET (G2 exporter controls, D5143): 7/8 negative controls detected. The undetected control is \"wrong colour factor (first colour-pivot density x 9/8)\"; the exporter scales pivot 0, but D5143 colour_pivot_reports shows pivot 0 carries no words (table_changes_when_scaled false, 0 words) and the first carrying pivot is 1 (263 words). The control is therefore vacuous for this graph, not a sign of a C1 defect (C1 0/3 + family 0/4 mismatches, C2 within 1e-13, fresh-prime verification 0 mismatches). D5143 values are published, flagged with exporter_controls_not_8_of_8."
+  ],
+  "producer_results_failed_or_unmet_first": [
+   "harvest: 6 of 15 FamId 5-line targets (3 qqbar + 3 gg); not yet harvested: D1232, D1259, D1351, D1402, D2898, D321, D3633, D3647, D607",
+   "eps^1 supplementary order unavailable for: D2743, D348, D5070, D5143, D667 (needed master order beyond the bank)",
+   "exporter gates: C2 > 1e-13 []; controls not 8/8 ['D5143']"
+  ],
+  "prior_release_attempt_failed_or_unmet_first": [
+   "HARD STOP before commit: the repo-wide cross-ID value scan found 4 unexplained matches above 16 significant digits (exactly 17); release NOT committed, NOT pushed, the repository untouched.",
+   "D2743 (gg-two_loop_born-0, 5481901913d3fda1b040fcf92c353a5c) Re(eps^-2) = -1.057585767849859059887921268858567840839699812e-8 (identical in all 4 charts) agrees in 17 characters with +1.057585767849859000000000000000000e-8 printed in benchmarks/gg-nl1-443-finite-remainder/results.json at ledger.graphs[94] (D0369, 182c6267ddc86c0dcb308b42c364d744, gg-two_loop_born-1) and ledger.graphs[95] (D0370, 0ad6dcfd70d5fae32b74ec984f41185a, gg-two_loop_born-1), charts exp|mu2=1 and exp|mu=mt, order index 2 (eps^-2), Re.",
+   "Nature: the 17th matching digit is a zero-padding artifact of a 16-significant-digit binary64 value, i.e. a FULL-PRECISION match of that published value with OPPOSITE SIGN. The same magnitude appears at binary64 precision (16 matching digits, below threshold) in benchmarks/gg-light-massless72/fixtures/values.json.gz (eps^-2 of D0369/D0370, all 4 charts) and as +/-1.0575857678498592e-08 in benchmarks/gg-factorized-top-current/fixtures/archived_mu1-weights.json.gz. Plausibly a genuine shared IR-pole quantity (eps^-2 of D2743 = -eps^-2 of the massless light-subgraph graphs D0369/D0370), but this is a scientific explanation that requires an independent review addendum (as was done for the final18 crossing pairs) before an allow-list can be adopted.",
+   "No graph-ID overlap (0 of 66 previously published M8fe7e9b8b1 keys, 0 dashboard key collisions), 0 internal matches between the 6 graphs, 0 unreadable gzip; maximum agreement elsewhere 16 digits."
+  ],
+  "cross_id_overlap": {
+   "graph_id_overlap": 0,
+   "graph_id_overlap_with_batchB2_package": 0,
+   "previously_published_family_keys": 69,
+   "allow_list_entries": 4,
+   "allow_listed_matches_above_16_digits": 4,
+   "unexplained_matches_above_16_digits": 0,
+   "max_common_significant_digits_elsewhere": 16,
+   "match_threshold_significant_digits": 17,
+   "files_scanned": 6183,
+   "scope": "every tracked file of the repository at the base revision, gzip members decompressed; allow-list of 4 reviewed entries (D2743 Re(eps^-2) vs D0369/D0370 in benchmarks/gg-nl1-443-finite-remainder/results.json)"
+  },
+  "allow_list": [
+   {
+    "file": "benchmarks/gg-nl1-443-finite-remainder/results.json",
+    "json_path": "ledger.graphs[94].v.exp|mu2=1[2][0]",
+    "published_graph": "D0369",
+    "published_stable_id": "182c6267ddc86c0dcb308b42c364d744",
+    "published_cell": "gg-two_loop_born-1",
+    "published_chart": "exp|mu2=1",
+    "published_order": -2,
+    "published_component": "Re",
+    "published_string": "1.057585767849859000000000000000000e-8",
+    "candidate_graph": "D2743",
+    "candidate_stable_id": "5481901913d3fda1b040fcf92c353a5c",
+    "candidate_cell": "gg-two_loop_born-0",
+    "candidate_charts": [
+     "raw|mu=mt",
+     "exp|mu=mt",
+     "raw|mu2=1",
+     "exp|mu2=1"
+    ],
+    "candidate_order": -2,
+    "candidate_component": "Re",
+    "candidate_string": "-1.057585767849859059887921268858567840839699812e-8",
+    "sign_relation": "opposite",
+    "exact_theoretical_ratio": "-1 (from -3*(3+xi)/(4*N_c) at N_c=3, xi=1, T_F=1/2)",
+    "common_significant_characters": 17,
+    "meaningful_common_digits": 16,
+    "zero_padding_note": "Published value is a 16-significant-digit binary64 print zero-padded to 34 digits; digit 17 matches '0' in D2743 by zero-padding coincidence.",
+    "justification": "Proven exact UV double-pole identity on shared s-channel Born host T_s^(tbar): D2743 carries -(4/9)*I_s/(16 pi^2)^2 and D0369 carries +(4/9)*I_s/(16 pi^2)^2; distinct physical graphs (n_l^0 vs n_l^1) differing sharply at eps^-1 and eps^0."
+   },
+   {
+    "file": "benchmarks/gg-nl1-443-finite-remainder/results.json",
+    "json_path": "ledger.graphs[94].v.exp|mu=mt[2][0]",
+    "published_graph": "D0369",
+    "published_stable_id": "182c6267ddc86c0dcb308b42c364d744",
+    "published_cell": "gg-two_loop_born-1",
+    "published_chart": "exp|mu=mt",
+    "published_order": -2,
+    "published_component": "Re",
+    "published_string": "1.057585767849859000000000000000000e-8",
+    "candidate_graph": "D2743",
+    "candidate_stable_id": "5481901913d3fda1b040fcf92c353a5c",
+    "candidate_cell": "gg-two_loop_born-0",
+    "candidate_charts": [
+     "raw|mu=mt",
+     "exp|mu=mt",
+     "raw|mu2=1",
+     "exp|mu2=1"
+    ],
+    "candidate_order": -2,
+    "candidate_component": "Re",
+    "candidate_string": "-1.057585767849859059887921268858567840839699812e-8",
+    "sign_relation": "opposite",
+    "exact_theoretical_ratio": "-1 (from -3*(3+xi)/(4*N_c) at N_c=3, xi=1, T_F=1/2)",
+    "common_significant_characters": 17,
+    "meaningful_common_digits": 16,
+    "zero_padding_note": "Published value is a 16-significant-digit binary64 print zero-padded to 34 digits; digit 17 matches '0' in D2743 by zero-padding coincidence.",
+    "justification": "Proven exact UV double-pole identity on shared s-channel Born host T_s^(tbar): D2743 carries -(4/9)*I_s/(16 pi^2)^2 and D0369 carries +(4/9)*I_s/(16 pi^2)^2; distinct physical graphs (n_l^0 vs n_l^1) differing sharply at eps^-1 and eps^0."
+   },
+   {
+    "file": "benchmarks/gg-nl1-443-finite-remainder/results.json",
+    "json_path": "ledger.graphs[95].v.exp|mu2=1[2][0]",
+    "published_graph": "D0370",
+    "published_stable_id": "0ad6dcfd70d5fae32b74ec984f41185a",
+    "published_cell": "gg-two_loop_born-1",
+    "published_chart": "exp|mu2=1",
+    "published_order": -2,
+    "published_component": "Re",
+    "published_string": "1.057585767849859000000000000000000e-8",
+    "candidate_graph": "D2743",
+    "candidate_stable_id": "5481901913d3fda1b040fcf92c353a5c",
+    "candidate_cell": "gg-two_loop_born-0",
+    "candidate_charts": [
+     "raw|mu=mt",
+     "exp|mu=mt",
+     "raw|mu2=1",
+     "exp|mu2=1"
+    ],
+    "candidate_order": -2,
+    "candidate_component": "Re",
+    "candidate_string": "-1.057585767849859059887921268858567840839699812e-8",
+    "sign_relation": "opposite",
+    "exact_theoretical_ratio": "-1 (from -3*(3+xi)/(4*N_c) at N_c=3, xi=1, T_F=1/2)",
+    "common_significant_characters": 17,
+    "meaningful_common_digits": 16,
+    "zero_padding_note": "Published value is a 16-significant-digit binary64 print zero-padded to 34 digits; digit 17 matches '0' in D2743 by zero-padding coincidence.",
+    "justification": "Proven exact UV double-pole identity on shared s-channel Born host T_s^(tbar): D0370 is the charge-conjugate (reversed light-quark loop orientation) twin of D0369, carrying +(4/9)*I_s/(16 pi^2)^2 vs D2743's -(4/9)*I_s/(16 pi^2)^2; distinct physical graphs (n_l^0 vs n_l^1) differing sharply at eps^-1 and eps^0."
+   },
+   {
+    "file": "benchmarks/gg-nl1-443-finite-remainder/results.json",
+    "json_path": "ledger.graphs[95].v.exp|mu=mt[2][0]",
+    "published_graph": "D0370",
+    "published_stable_id": "0ad6dcfd70d5fae32b74ec984f41185a",
+    "published_cell": "gg-two_loop_born-1",
+    "published_chart": "exp|mu=mt",
+    "published_order": -2,
+    "published_component": "Re",
+    "published_string": "1.057585767849859000000000000000000e-8",
+    "candidate_graph": "D2743",
+    "candidate_stable_id": "5481901913d3fda1b040fcf92c353a5c",
+    "candidate_cell": "gg-two_loop_born-0",
+    "candidate_charts": [
+     "raw|mu=mt",
+     "exp|mu=mt",
+     "raw|mu2=1",
+     "exp|mu2=1"
+    ],
+    "candidate_order": -2,
+    "candidate_component": "Re",
+    "candidate_string": "-1.057585767849859059887921268858567840839699812e-8",
+    "sign_relation": "opposite",
+    "exact_theoretical_ratio": "-1 (from -3*(3+xi)/(4*N_c) at N_c=3, xi=1, T_F=1/2)",
+    "common_significant_characters": 17,
+    "meaningful_common_digits": 16,
+    "zero_padding_note": "Published value is a 16-significant-digit binary64 print zero-padded to 34 digits; digit 17 matches '0' in D2743 by zero-padding coincidence.",
+    "justification": "Proven exact UV double-pole identity on shared s-channel Born host T_s^(tbar): D0370 is the charge-conjugate (reversed light-quark loop orientation) twin of D0369, carrying +(4/9)*I_s/(16 pi^2)^2 vs D2743's -(4/9)*I_s/(16 pi^2)^2; distinct physical graphs (n_l^0 vs n_l^1) differing sharply at eps^-1 and eps^0."
+   }
+  ],
+  "master_bank_certification": {
+   "disposition": "certified-with-label",
+   "total_masters": 99,
+   "batch_A_le4_masters": 87,
+   "new_masters": 12,
+   "new_masters_3line": 1,
+   "new_masters_5line": 11,
+   "blocks_certified": [
+    "B220",
+    "B205r",
+    "B227r"
+   ],
+   "batch_A_verbatim_mismatches": 0,
+   "analytic_i95_min_digits_m4_to_0": 102.33,
+   "R2a_clean_room_A5_slices": 20,
+   "R2a_A5_comparisons": 6256,
+   "R2a_A5_mismatches": 0,
+   "R2a_rowlcm_exact_gp_failures": 0,
+   "R2b_704bit_MPFR_ODE_min_digits_all_12_new_m4_to_0": 96.45,
+   "R2b_dual_contour_N1_vs_N2_min_digits": 181.64,
+   "R2b_shortfalls_against_propagated_allowance": 0,
+   "R2b_i106_exact_zero_alias_estimator_note": "On exact-zero components of i=106 at ~1e-120, producer N=40 decay-line 1x alias estimate (1.0e-121..1.17e-121) is slightly tighter than actual N=40 residual in A_40 (9.56x at eps^-4, inside 10x; 11.48x at Im eps^-2 = 1.15x of 10x); zero impact on D570 (propagated |A-B|=1.41e-60, graph u_abs~1e-45)."
+  },
+  "bnd8x_boundary_assessment": {
+   "verdict": "MATHEMATICALLY_VERIFIED_EXACT",
+   "scope": "the bnd8x.py class-b region overlap wrapper for sector 205 (masters i=96, 97, 98; lines {0,2,3,6,7}) plus Deviation 3 log2 boundary-series stopping test (flowbnd.py).",
+   "indicial_theorem": {
+    "fuchsian_gauge_shifts_g": {
+     "96": 0,
+     "97": 0,
+     "98": 0
+    },
+    "sector_205_B0_eigenvalues_in_eps": [
+     "2*eps",
+     "2*eps",
+     "1 + 2*eps"
+    ],
+    "max_err_from_exact_int_eps": 1.7790750528492286e-161,
+    "consequence": "All three indicial eigenvalues of the 3x3 sector-205 block belong to class a (eps-coefficient +2). Hence ((sigma_b + k)*I - B0(eps)) is invertible for every integer k at generic eps, so the class-b Frobenius series has ZERO free homogeneous constants, is uniquely determined by lower subsectors, and is 3-way overdetermined at k=3."
+   },
+   "equal_power_k3_check_i96": {
+    "rule": "k_b == k_bq == 3 -> sum leading coefficients c_b(3) + c_bq(3)",
+    "overdetermined_160d_rel_residual": "7.33185e-149",
+    "overdetermined_704bit_C_MPFR_res_log2": -651.0,
+    "tamper_omit_region_bq_160d_rel_residual": "1.0",
+    "tamper_omit_region_bq_704bit_res_log2": 0.0,
+    "tamper_omit_region_bq_eta0_rel_shift": 14921840000000.0
+   },
+   "unequal_power_k4_direct_expansion_check": {
+    "rule": "k_b=3 < k_bq=4 for i=97 and i=98 -> fix k=3 from region b, recover k=4 from non-resonant DE recursion",
+    "i97_frob_vs_direct_b_sub_plus_bq_lead_digits": 160.88,
+    "i97_region_bq_fraction_of_k4": "0.733341",
+    "i98_frob_vs_direct_b_sub_plus_bq_lead_digits": 160.35,
+    "i98_region_bq_fraction_of_k4": "0.5"
+   },
+   "deviation3_log2_stop_audit": {
+    "B205_8Rs_vs_16Rs_704bit_MPFR_min_digits": 189.67,
+    "B205_new_masters_8Rs_vs_16Rs_digits": {
+     "95": 201.91,
+     "96": 189.67,
+     "97": 195.72,
+     "98": 194.07
+    },
+    "conclusion": "Clean-room 704-bit MPFR exponent stopping test eliminates binary64 underflow completely and confirms start-radius invariance across 8 Rs vs 16 Rs to 189.67 digits."
+   },
+   "end_to_end_704bit_ODE_B205_vs_bank": {
+    "dual_contour_N1_vs_N2_min_digits": 182.15,
+    "i96_min_digits_m4_to_0": 100.96,
+    "i97_min_digits_m4_to_0": 101.19,
+    "i98_min_digits_m4_to_0": 97.29,
+    "shortfalls_10x": 0
+   }
+  },
+  "uv_double_pole_identity": "UV double-pole identity (allow-listed cross-ID match): D2743 (gg-two_loop_born-0, n_l^0) and the published n_l^1 graphs D0369 and D0370 (gg-two_loop_born-1, benchmarks/gg-nl1-443-finite-remainder) share the s-channel Born host T_s^(tbar). Their leading poles are fixed by single nested logarithmic UV subdivergences: Re(eps^-2)(D2743) = (1/2) xi (3+xi) C_F (C_F - C_A/2) I_s/(16 pi^2)^2 = -(4/9) I_s/(16 pi^2)^2 and Re(eps^-2)(D0369) = Re(eps^-2)(D0370) = (2/3) xi C_F T_F I_s/(16 pi^2)^2 = +(4/9) I_s/(16 pi^2)^2, so Re(eps^-2)(D2743) / Re(eps^-2)(D0369, D0370) = -3(3+xi)/(4 N_c) = -1 at N_c = 3, xi = 1 (T_F = 1/2), identically in all 4 charts because eps^-2 is the leading nonzero pole. The two are distinct physical graphs (n_l^0 with 6 massive-top/gluon loop propagators vs n_l^1 with 4 massless loop propagators) whose eps^-1 and eps^0 coefficients differ sharply (exp|mu=mt Re ratios 0.0627 at eps^-1 and 0.2769 at eps^0). The published D0369/D0370 value 1.057585767849859000000000000000000e-8 is a 16-digit binary64 print zero-padded to 34 digits; it agrees with -1.057585767849859059887921268858567840839699812e-8 of D2743 in 17 characters (16 meaningful digits plus one padding zero). Exactly these 4 entries of benchmarks/gg-nl1-443-finite-remainder/results.json (D0369 and D0370, charts exp|mu2=1 and exp|mu=mt) form the reviewed allow-list; 0 other matches above 16 digits exist anywhere in the tracked repository."
+ },
+ "dashboard_moves": {
+  "integral_family": "M8fe7e9b8b1",
+  "new_graph_count": 6,
+  "applies_after": [
+   "benchmarks/m8fe7e9b8b1-batchA-crossed17",
+   "benchmarks/m0d83a1568c-batchC2-6line-2graphs",
+   "benchmarks/m8fe7e9b8b1-batchA-crossed-final18",
+   "benchmarks/m8fe7e9b8b1-batchB2-5line-3graphs"
+  ],
+  "cells": {
+   "gg-two_loop_born-0": {
+    "new": 3,
+    "complete_before": 1557,
+    "complete_after": 1560,
+    "total": 3313
+   },
+   "qqbar-two_loop_born-0": {
+    "new": 3,
+    "complete_before": 373,
+    "complete_after": 376,
+    "total": 639
+   }
+  },
+  "public_two_loop": {
+   "complete_before": 2460,
+   "complete_after": 2466,
+   "total": 4482
+  },
+  "family_M8fe7e9b8b1": {
+   "public_before": 69,
+   "public_after": 75,
+   "total": 140,
+   "famid_5line_public_after": 9,
+   "famid_5line_total": 15,
+   "famid_5line_qqbar_public_after": 5,
+   "famid_5line_qqbar_total": 5
+  },
+  "graphs": [
+   {
+    "stable_id": "0e47c273b3f6a0a4bd650bb19387e74b",
+    "cell": "qqbar-two_loop_born-0",
+    "display_name": "D348",
+    "from": "not_started",
+    "to": "complete (release with label)"
+   },
+   {
+    "stable_id": "c5e095d0ee566078078b9b9144cc965b",
+    "cell": "qqbar-two_loop_born-0",
+    "display_name": "D570",
+    "from": "not_started",
+    "to": "complete (release with label)"
+   },
+   {
+    "stable_id": "b3ec3e0421c5442b1d935fcf18a465f2",
+    "cell": "qqbar-two_loop_born-0",
+    "display_name": "D667",
+    "from": "not_started",
+    "to": "complete (release with label)"
+   },
+   {
+    "stable_id": "5481901913d3fda1b040fcf92c353a5c",
+    "cell": "gg-two_loop_born-0",
+    "display_name": "D2743",
+    "from": "not_started",
+    "to": "complete (release with label)"
+   },
+   {
+    "stable_id": "3ec52c4d31d0719d3310417e007e79ea",
+    "cell": "gg-two_loop_born-0",
+    "display_name": "D5070",
+    "from": "not_started",
+    "to": "complete (release with label)"
+   },
+   {
+    "stable_id": "6a8682bc75e11e950af1bb261f179c3a",
+    "cell": "gg-two_loop_born-0",
+    "display_name": "D5143",
+    "from": "not_started",
+    "to": "complete (release with label)"
+   }
+  ]
+ }
+}
