@@ -1,0 +1,45 @@
+{
+ "schema": "m8fe7e9b8b1-batchB2-5line-3graphs/manifest/v1",
+ "producer_model": "Claude Opus 5.5",
+ "reviewer_model": "Gemini 4 Neon",
+ "release_steward_model": "Claude Opus 5.5",
+ "base_revision": "6fed9841f73c4ff76290f7fe1f75cb775a1049fc",
+ "inputs_sha256": {
+  "producer_results": "0ad5191889f6e6d2acdb699c17fafec455715f18a257ddc3054d8e61479d046b",
+  "producer_masters": "53f097deb4dd74fe9f13ca59f6139396d94789564a2887c2512aa044aa0d311b",
+  "producer_milestone": "532a75de094b30ba273689dd341cccba790e3d0667896608505a9f7af0b82cec",
+  "review_release": "ae84740863c852ae198be56d2fe4f36d1344eea2cd189a66e6629b64b7d44cae",
+  "review_milestone": "c1bf5f9639b37da92ea860904c23f36ac9a0072f1fbada55265a7444ff9d51bd"
+ },
+ "inputs_content_sha256": {
+  "producer_results": "70d6cf521fe9bac610b76c72976d74fa40760409c1ecbd6c64b3329e28e2d24e",
+  "producer_masters": null,
+  "producer_milestone": "56da500533adaf8bde89cc64bcd92360496e67a64d9df8e4da9dcd061747b2c7",
+  "review_release": "d423fc9e565d7c53c7f221cf60cb30babde05736e047d693034e26396e97bfef",
+  "review_milestone": "b1d3777436dc329faf64199670eb870edd7a0c1dc782c264bb0b1e400dc37498"
+ },
+ "inputs_note": "producer results (3 graphs), producer 110-master bank, producer run record, certification release record and its review record; none is shipped",
+ "files_sha256": {
+  "README.md": "c5dd9ab1292bde2b5d5c2be633279d939a926638f9af52fe0d2c8122979a5976",
+  "results.json": "d3c2cc4a82a894add01100d16b0960db50e3f5897b9ef4be577398c67d899374",
+  "identity.json": "3c49575444794eb6b683b65f59ac18c0fdbbbc7046ca4220420c2a9c2f5d92e0",
+  "catalogue_entries.json": "ec9cf62a465c97d497f775502994cebe8fcb7ea73031aca51dfd0ea3b2b369a1",
+  "verify.py": "7dcbef8932f63cdefe8f66256ab070ec0f91c377045bda5d6426c44df6d2159e"
+ },
+ "graph_values_sha256": {
+  "4c492169975ca00ebd335f95c86be13d|qqbar-two_loop_born-0": "0d0f11a25880e9e2d8b075ca271f37ecaa13f462369fb0d70fb1c5f180a3127d",
+  "d98dd3ca77c7691ee10d085503ca8da1|qqbar-two_loop_born-0": "e6112d52b8f56c664e7908b8743c87e166386b713fc22c1aaa6287abe7663465",
+  "8385d479df8481c7e979e0a2d5b568e6|gg-two_loop_born-0": "885e083beec30450972a6e3050899587af771968a39c0ba57abdc8016e378278"
+ },
+ "producer_block_sha256": {
+  "4c492169975ca00ebd335f95c86be13d|qqbar-two_loop_born-0": "be0ec6f9e4fa1184fa14ef16cf49674f14bc967d053073d6514cc7061ac27784",
+  "d98dd3ca77c7691ee10d085503ca8da1|qqbar-two_loop_born-0": "520b87f89595df43e0c778c64ca38e1ba759daae0b7f4755eabb8581ad815d46",
+  "8385d479df8481c7e979e0a2d5b568e6|gg-two_loop_born-0": "45035778cd2b36f279fd9f4dfef6943575dbf9b9772ed7f3f05ff8018fd36492"
+ },
+ "graph_values_digest_rule": "graph_values_sha256: sha256 of compact sorted ASCII JSON of {values, eps1_beyond_science_orders, vanishing_orders_m8_to_m5}; producer_block_sha256: sha256 of compact sorted ASCII JSON of {values (eps^-8..eps^0), eps1_supplementary} under the producer's chart labels, computed from the producer results file",
+ "not_shipped": {
+  "producer_masters": "high-precision values of the 110 FamId masters (pinned above); not needed to verify the shipped relations",
+  "producer_milestone": "the producer run record (pinned above); its disclosures are carried in results.json",
+  "review_records": "the certification release record and its review record (pinned above); their labels, findings and summaries are carried in results.json"
+ }
+}

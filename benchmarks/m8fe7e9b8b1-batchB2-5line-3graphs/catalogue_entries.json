@@ -1,0 +1,177 @@
+{
+ "schema": "m8fe7e9b8b1-batchB2-5line-3graphs/catalogue-entries/v1",
+ "note": "Source rows in the schema of dashboard/catalogue.json 'sources', the standing and per-graph labels, the failed_or_unmet_first disclosures, and the 3 status moves, for the dashboard steward to apply at the next recount, after the pending moves of benchmarks/m8fe7e9b8b1-batchA-crossed17 (17), benchmarks/m0d83a1568c-batchC2-6line-2graphs (2) and benchmarks/m8fe7e9b8b1-batchA-crossed-final18 (18). Every path is a FILE. 'revision' is the release commit, recorded in the release receipt (a file cannot name its own commit). Not applied to dashboard/ by this release.",
+ "sources": [
+  {
+   "id": "m8fe7e9b8b1-batchB2-5line-3graphs-readme",
+   "title": "M8fe7e9b8b1 batch B2 FamId 5-line-master n_l^0 graphs (qqbar D607, D321; gg D3647; release with label) · README: gauge-dependent single-graph values on 5-line masters, archived 500 GeV event, 9 standing labels, standing notes, per-graph labels, failed_or_unmet_first disclosures, review findings, overlap audit, identity and dashboard move",
+   "path": "benchmarks/m8fe7e9b8b1-batchB2-5line-3graphs/README.md",
+   "revision": null
+  },
+  {
+   "id": "m8fe7e9b8b1-batchB2-5line-3graphs-results",
+   "title": "M8fe7e9b8b1 batch B2 FamId 5-line-master n_l^0 graphs (qqbar D607, D321; gg D3647; release with label) · results: values, uncertainties, labels, disclosures, findings, dispositions, master-bank certification, overlap census",
+   "path": "benchmarks/m8fe7e9b8b1-batchB2-5line-3graphs/results.json",
+   "revision": null
+  },
+  {
+   "id": "m8fe7e9b8b1-batchB2-5line-3graphs-identity",
+   "title": "M8fe7e9b8b1 batch B2 FamId 5-line-master n_l^0 graphs (qqbar D607, D321; gg D3647; release with label) · identity: (stable_id, cell), dashboard snapshot, pending moves, previously published M8fe7e9b8b1 keys",
+   "path": "benchmarks/m8fe7e9b8b1-batchB2-5line-3graphs/identity.json",
+   "revision": null
+  },
+  {
+   "id": "m8fe7e9b8b1-batchB2-5line-3graphs-verification",
+   "title": "M8fe7e9b8b1 batch B2 FamId 5-line-master n_l^0 graphs (qqbar D607, D321; gg D3647; release with label) · verification summary written by verify.py: checks and negative controls",
+   "path": "benchmarks/m8fe7e9b8b1-batchB2-5line-3graphs/verification_summary.json",
+   "revision": null
+  },
+  {
+   "id": "m8fe7e9b8b1-batchB2-5line-3graphs-verify",
+   "title": "M8fe7e9b8b1 batch B2 FamId 5-line-master n_l^0 graphs (qqbar D607, D321; gg D3647; release with label) · standard-library verifier: pins, counts, labels, outward rounding, zero floor, chart transport, overlap guard",
+   "path": "benchmarks/m8fe7e9b8b1-batchB2-5line-3graphs/verify.py",
+   "revision": null
+  },
+  {
+   "id": "m8fe7e9b8b1-batchB2-5line-3graphs-manifest",
+   "title": "M8fe7e9b8b1 batch B2 FamId 5-line-master n_l^0 graphs (qqbar D607, D321; gg D3647; release with label) · manifest: input pins and per-graph value digests",
+   "path": "benchmarks/m8fe7e9b8b1-batchB2-5line-3graphs/manifest.json",
+   "revision": null
+  }
+ ],
+ "labels": {
+  "standing_labels": [
+   "Individual gauge-dependent two-loop n_l^0 5-line-master Feynman graph in Feynman gauge (D_s = D = 4 - 2 eps, 't Hooft-Veltman) evaluated in the FamId chart. No amplitude or full-cell sum claim. Together with certified Batch B1 qqbar graphs (D348, D570, D667), Batch B2 qqbar graphs (D607, D321) close 5/5 = 100.0% of M8fe7e9b8b1 FamId 5-line qqbar; overall FamId 5-line closure is 9/15 = 60.0% (6 open gg graphs D1232, D1259, D1351, D1402, D2898, D3633 remain out of scope).",
+   "Archived 500 GeV phase-space point only with m_t = binary64(173.3) GeV. Bare, unaveraged signed complex twice Born interference (2 sum_{spins,colours} B^* M_G) in inverse square GeV with unit couplings (g_s = y_t = 1).",
+   "Four chart conventions: raw|mu=mt, exp|mu=mt (exponential e^{eps gamma_E}-per-loop measure at mu=m_t), raw|mu2=1 (mu^2 = 1 GeV^2), and exp|mu2=1. Science orders are eps^-4..eps^0; eps^-8..-5 verify vanishing high poles; eps^1 is supplementary (available and verified for D607 and D321; explicitly null/unavailable for D3647 because batch A <=4-line masters [1, 3, 4, 28] end at eps^2 while R_r(eps) has pole order 2).",
+   "Empirical absolute allowances u_abs include 10x the master aliasing estimate plus |route A - B| (N=40 vs N=20 circle), master serialization, half-ULP of 46-digit prints, and |Decimal - mpmath|, and exclude upstream binary64 kinematic rounding. Printed digits beyond stated u_abs carry no precision claim. None of the 3 graphs is an algebraic zero.",
+   "All 110 masters in the pinned master bank masters_m8fe7_5line_all_hp.json (99 certified B1 masters verbatim in all coefficients/exponents + 11 newly solved 5-line masters across B211 [i=87,91,99,100,101] and B241 [i=89,93,108,109,110,111]) and the pinned exact row-LCM file rowlcm_gp.json are independently certified: 24 unpruned clean-room A5 slices (1,068 comparisons, 0 mismatches), exact algebraic PARI/GP 2.17.3 + pure-Python Q(eps)[eta] rowlcm divisibility and minimality (115 rows / 1,175 entries, 0 failures), and clean-room 704-bit C/MPFR Taylor ODE verification (N=16, r=2^-25, 100.49-101.62d agreement on nonzero orders across all 11 new masters, 0 shortfalls against unpadded 10x allowances [max ratio 0.343], dual-contour N1 vs N2 >= 158.97d, start-radius R128 vs R64 >= 158.97d, eta=0 symmetry self-checks 143.42d [87 vs 91] and 146.58d [89 vs 93], and true -i0 branch flips verified up to rel_shift 1.982).",
+   "Single-implementation numerator exporter disclosure: all 3 producer exporter summaries/logs pass (C1=0, C2<=1.118e-14<=1e-13, 8/8 controls), the reused B1 D607 export is verified bit-for-bit identical across all 3 files, and a fresh independent single-graph exporter spot rerun of D321 reproduced all 844 exact rational numerator requests bit-for-bit (C1=0, C2=8.868e-16, 8/8 controls), but executes the repository's single numerator exporter binary (no independent second numerator codebase exists). All 3 reduction tables verified by a clean-room clean-room C++17 unpruned GF(p) solver (10 unpruned slices: 4 D607, 4 D3647, 2 diagonal D321 covering both fresh 62-bit primes and both fresh eps points; 0 mismatches).",
+   "At 160 decimal digits (Decimal + mpmath, max diff 2.101e-161), 24 deep numerical-zero components across D321 (8: eps^-3,-2 Re) and D3647 (16: eps^-4,-3,-2 Re + purely-real eps^-2 Im; 0 on D607) exceed 0.5 ULP relative to producer 100-digit prints; all 24 satisfy |component|/u_abs <= 3.170e-27 and |diff|/u_abs <= 1.449e-46, 0 genuinely nonzero components exceed 0.5 ULP (max nonzero ULP diff 0.4978), and exact 100-digit replay reproduces all nonzero printed strings verbatim (0 mismatches).",
+   "Zero published same-ID value overlaps and zero >=20 significant-digit cross-ID numeric complex-value matches across 3,973 files scanned in benchmarks/ (3,965 initial incl. 1,139 .gz archives + 8 files in concurrent Batch-A commit 6fed9841f73c, benchmarks/m8fe7e9b8b1-batchA-crossed-final18); stable IDs appear only in 5 non-value census/routing entries (D607/D321 in qqbar-heavy-bubble-chains; D3647 in gg-factorized-top-current). Supplemental ~16-digit pole-only consistency checks surfaced no full-graph match (D321 eps^-1 single pole matches D041 [qqbar-two_loop_born-1] to 4.17e-17..2.11e-16 binary64 kinematic sensitivity while eps^0 differs completely; D607 eps^-3 matches published qqbar bridge/bubble leading eps^-3 poles up to sign to ~4.3e-16).",
+   "Minor producer metadata hygiene note (zero impact on physics/values): the pinned producer results file results_m8fe7_batchB2_5line.json records masters.path pointing at the batch B1 bank file name masters_m8fe7_5line_hp.json while masters.sha256='53f097de...' unambiguously pins the pinned master bank masters_m8fe7_5line_all_hp.json; the 12 B1-new masters inside masters_m8fe7_5line_all_hp.json update only the 'source' provenance string from the batch B1 run-local flow tag to a 'B1 flows' tag while all numeric fields match B1 verbatim."
+  ],
+  "standing_notes": [
+   "Batch B1 note: the standing and per-graph labels refer to the certified batch B1 graphs D348, D570 and D667 (qqbar) when they state the 5/5 = 100.0% FamId 5-line qqbar closure and the 9/15 = 60.0% FamId 5-line closure; those closure figures describe independent certification. The batch B1 graphs are not part of this repository release and are not counted in the dashboard move; this package is the first M8fe7e9b8b1 package on 5-line masters in the repository.",
+   "Supplementary eps^1 is explicitly null for D3647 (eps1_beyond_science_orders = null, with eps1_note): its reduction coefficients have pole order 2 on the batch A <=4-line masters 1, 3, 4 and 28, which would need master order eps^3 while the bank ends at eps^2. The science orders eps^-4..eps^0 and the vanishing orders eps^-8..eps^-5 are complete; D607 and D321 carry eps^1 in all 4 charts.",
+   "Deep numerical-zero ULP note: 24 numerical-zero components (D321: 8, the real eps^-3 and eps^-2 coefficients in all 4 charts; D3647: 16, the real eps^-4, eps^-3 and eps^-2 coefficients and the imaginary eps^-2 coefficient in all 4 charts; D607: 0) shift by more than 0.5 printed ULP between the 160-digit recomputation and the 100-digit producer prints. All 24 are numerical zeros with |component| / u_abs <= 3.170e-27 and |difference| / u_abs <= 1.449e-46; 0 nonzero components shift by more than 0.5 ULP (maximum 0.4978 ULP), and the exact 100-digit replay reproduces every nonzero printed string.",
+   "Single numerator exporter standing label: the 3 exports come from the repository's single numerator exporter implementation; the fresh spot rerun of D321 and the bit-for-bit check of the reused D607 export repeat that implementation, and the clean-room modular IBP solves start from the exported words. No independent second numerator codebase exists.",
+   "Producer metadata note: the producer results file records a master-bank path that names the batch B1 bank file while its SHA-256 pins the 110-master bank used here; the 12 batch B1 masters carried into that bank differ from batch B1 only in a source provenance tag. No value is affected.",
+   "Chart labels: the producer's lower-case exponential-measure chart keys are renamed to exp|mu=mt and exp|mu2=1, and raw|mu=1 to raw|mu2=1 (see producer_chart_labels in results.json); the numbers are copied verbatim."
+  ],
+  "label_rule": "Every graph inherits all 9 standing labels plus its per-graph additional_labels. All 3 harvested Batch B2 5-line FamId graphs (D607, D321, D3647) are cleared for release-with-label using verbatim producer values from the pinned producer results file results_m8fe7_batchB2_5line.json, and the 110-master bank the pinned master bank masters_m8fe7_5line_all_hp.json (incl. 11 new B211/B241 masters) + the pinned exact row-LCM file rowlcm_gp.json are certified-with-label.",
+  "additional_labels_by_graph": {
+   "D607": [
+    "Closes 4th of 5 M8fe7e9b8b1 FamId 5-line qqbar graphs (together with D321 and certified B1 graphs D348, D570, D667 -> 5/5 = 100.0% qqbar 5-line FamId closure).",
+    "Uses 4 newly certified B211 5-line masters (i=87, 91, 99, 100), independently verified at 704-bit C/MPFR (100.86-101.62d vs bank, 0 shortfalls at unpadded 10x, dual-contour 166.09d, eta=0 symmetry 87==91 to 143.42d, true -i0 flip 0.551 on i=100).",
+    "Reused B1 D607 export verified bit-for-bit identical across summary.json, graphs.json, and family_qqbar-two_loop_born-0_fam_id.json (C1=0, C2=7.582e-16 <= 1e-13, 8/8 controls). Verified by 4 unpruned clean-room GF(p) IBP slices (740,921 rows, 0 mismatches).",
+    "Supplementary eps^1 order available and verified across all 4 charts at 160 digits; 0 components exceed 0.5 ULP (even among numerical zeros).",
+    "Stable ID appears only in non-value census/routing entries of qqbar-heavy-bubble-chains (results.json:/census_all_156[101] and fixtures/routes-single-heavy.json.gz:/routes[101]); 0 same-ID value overlap and 0 >=20-digit cross-ID numeric overlap across benchmarks/."
+   ],
+   "D321": [
+    "Closes 5/5 = 100.0% of M8fe7e9b8b1 FamId 5-line qqbar graphs (together with D607 and certified B1 graphs D348, D570, D667).",
+    "Uses 5 newly certified B241 5-line masters (i=89, 93, 108, 109, 110), independently verified at 704-bit C/MPFR (100.49-101.40d vs bank, 0 shortfalls at unpadded 10x, dual-contour 158.97d, eta=0 symmetry 89==93 to 146.58d, true -i0 flip up to 1.982 on i=108).",
+    "Fresh independent single-graph exporter spot rerun reproduced all 844 exact rational numerator requests bit-for-bit (C1=0, C2=8.868e-16 <= 1e-13, 8/8 controls). Verified by 2 diagonal unpruned clean-room GF(p) IBP slices (p0,e0 and p1,e1 covering both fresh disjoint 62-bit primes and both fresh eps points; 887,475 rows each, 0 mismatches).",
+    "Supplementary eps^1 order available and verified across all 4 charts at 160 digits. Contains 8 deep numerical-zero components exceeding 0.5 ULP (eps^-3,-2 Re across 4 charts; all |comp|/u_abs <= 3.067e-33, max |diff|/u_abs <= 1.449e-46, 0 nonzero > 0.5 ULP, exact under 100-digit replay).",
+    "Stable ID appears only in non-value census/routing entries of qqbar-heavy-bubble-chains (results.json:/census_all_156[35] and fixtures/routes-single-heavy.json.gz:/routes[35]); 0 same-ID value overlap and 0 >=20-digit cross-ID numeric overlap across benchmarks/ (leading eps^-1 pole matches D041 [qqbar-two_loop_born-1] at ~16 digits due to shared UV/IR counterterm while eps^0 is distinct)."
+   ],
+   "D3647": [
+    "Uses certified Batch B1 sector-205 bnd8x overlapping class-b masters (i=96, 98), verified verbatim in the pinned master bank masters_m8fe7_5line_all_hp.json vs the batch B1 master bank masters_m8fe7_5line_hp.json (only the source provenance tag updated to name batch B1).",
+    "Verified by 4 unpruned clean-room GF(p) IBP slices (276,517 rows each, 0 mismatches). Producer exporter audit passed cleanly (C1=0, C2=1.118e-14 <= 1e-13, 8/8 controls, all 3 colour pivots active).",
+    "Supplementary eps^1 order explicitly null/unavailable (independently confirmed: batch A <=4-line masters 1, 3, 4, 28 have R_min_ord=-2 requiring master eps^3 beyond the batch A eps^2 bank; science orders eps^-4..0 unaffected).",
+    "Contains 16 deep numerical-zero components exceeding 0.5 ULP (eps^-4,-3,-2 Re and purely-real eps^-2 Im across 4 charts; all |comp|/u_abs <= 3.170e-27, max |diff|/u_abs <= 1.379e-49, 0 nonzero > 0.5 ULP, exact under 100-digit replay).",
+    "Stable ID appears only in a non-value gzip routing fixture of benchmarks/gg-factorized-top-current (/routes[3647]); 0 same-ID value overlap and 0 >=20-digit cross-ID numeric overlap across benchmarks/."
+   ]
+  },
+  "review_failed_or_unmet_first": [
+   "FINDING 1 (standing limitation, non-blocking): Single-implementation numerator exporter — fresh independent single-graph spot rerun on D321 reproduced all 844 exact rational numerator requests bit-for-bit (C1=0, C2=8.868e-16<=1e-13, 8/8 controls), and reused B1 D607 export matches bit-for-bit across all 3 files, but no independent second numerator codebase exists.",
+   "FINDING 2 (standing scope, non-blocking): Supplementary eps^1 order is explicitly null/unavailable on D3647 (independently confirmed: batch A <=4-line masters [1, 3, 4, 28] have R_min_ord=-2 requiring eps^3 beyond the batch A eps^2 bank; science orders eps^-4..0 unaffected). D607 and D321 both have eps^1 verified at 160 digits.",
+   "FINDING 3 (standing ULP note, non-blocking): 24 deep numerical-zero components exceed 0.5 ULP between 160-digit recomputation and producer 100-digit prints (D321: 8 on eps^-3,-2 Re; D3647: 16 on eps^-4,-3,-2 Re and purely-real eps^-2 Im; D607: 0); all 24 satisfy |comp|/u_abs <= 3.170e-27 and |diff|/u_abs <= 1.449e-46, 0 nonzero components exceed 0.5 ULP (max 0.4978 ULP), and exact 100-digit replay reproduces all nonzero strings verbatim.",
+   "FINDING 4 (minor producer metadata hygiene, zero physics impact): the pinned producer results file results_m8fe7_batchB2_5line.json records masters.path pointing at the batch B1 bank file name masters_m8fe7_5line_hp.json although masters.sha256='53f097deb4...' correctly pins the pinned master bank masters_m8fe7_5line_all_hp.json; inside masters_m8fe7_5line_all_hp.json, the 12 B1-new masters update only the 'source' provenance tag from the batch B1 run-local flow tag to a 'B1 flows' tag while all numeric values and exponents match B1 verbatim.",
+   "FINDING 5 (scope boundary, non-blocking): Batch B2 closes 5/5 = 100.0% of M8fe7e9b8b1 FamId 5-line qqbar (D607, D321 + B1 D348, D570, D667) and 9/15 = 60.0% of all FamId 5-line targets; 6 unharvested gg graphs (D1232, D1259, D1351, D1402, D2898, D3633) and block B242 remain out of scope.",
+   "REVIEWER EXECUTION NOTE 1 (budget discipline, hard cap respected): Total CPU remained strictly under the 2,520 CPU-s hard cap (2472.77 CPU-s metered / 2486.72 CPU-s conservative including 13.95 CPU-s of R2a forkserver C++ children), crossing the 2,220 CPU-s soft-stop buffer (300s target) to complete the mandatory D321 exporter spot rerun (180.32 CPU-s) and a second fresh-prime/second-eps D321 unpruned IBP slice. Consequently D321 IBP verification ran 2 diagonal unpruned slices [(p0,e0) and (p1,e1), covering both fresh disjoint 62-bit primes and both fresh eps points; 887,475 rows each, 0 mismatches] rather than 4 full-grid slices (10 total unpruned IBP slices across the 3 graphs vs 12 preregistered; 0 mismatches across all 10).",
+   "REVIEWER EXECUTION NOTE 2 (concurrent external commit on P, zero local edits): While this review ran, an unrelated concurrent campaign release advanced the repository HEAD by 1 commit (29685ebc5d6fae42fb48fdfa6c9c86a5d4a0fc98 -> 6fed9841f73c4ff76290f7fe1f75cb775a1049fc, adding only benchmarks/m8fe7e9b8b1-batchA-crossed-final18, 8 files). All 12 pinned read-only SHA-256s and the repository working-tree status remained 100% identical before and after (zero edits or git writes in the repository). A follow-up R1 delta scan over all 8 added files confirmed 0 stable-id, 0 display-name, 0 >=20-digit, and 0 >=12-digit numeric overlaps."
+  ],
+  "producer_failed_or_unmet_first": [
+   "UNMET (scope): batch B2 harvested 3 of 9 remaining FamId 5-line graphs (qqbar 2 of 2: D321, D607; gg 1 of 7: D3647); M8fe7e9b8b1 FamId 5-line closure 9 / 15 = 60.0% (not 100%). Open: D1232, D1259, D1351, D1402, D2898, D3633",
+   "UNMET (G1): block B242 [118, 182, 242] (42 masters; gg D2898) not flowed (production stop)",
+   "FAILED (G2, budget): exp-D1351 killed by its 1200 CPU-s cap (signal 9) in the exporter control phase: 1200 CPU-s without a deliverable",
+   "DEVIATION 1 (G2): exp-D1351 (gg, block B227 solved; cap 1200 CPU-s, preregistered <= 1200 for gg graphs other than D321/D3647/D1259) was killed by its own ulimit (signal 9) at 1200.03 CPU-s in the exporter control phase (reconstruction with 21 primes and C1 per-graph 0 failures had completed at 964 s; the exporter writes summary.json with C2 and the 8 controls only at the end). 1200 CPU-s spent without a deliverable; D1351 not harvested (no C2/control gate). The exporter has no checkpoint; the 1813-site gg exports cost ~45 CPU-s per prime (D321, a 1813-site qqbar graph, took 181 CPU-s), so the cap was set from the wrong analogue.",
+   "DEVIATION 2 (G2): exp-D1259 (cap 1600 per the brief) was refused by the run.sh admission rule (used 5251.7 + running caps 1600 + 1600 > 8000); after the D1351 kill the remaining production budget (~1100 CPU-s) is below the measured D1259 export cost (B1 partial run: ~40 CPU-s per prime, ~22 primes + controls, est. 1100-1200 CPU-s), so D1259 was not run. D3647 (same block B205) was therefore reduced alone (red-D3647, 133 CPU-s) instead of jointly with D1259.",
+   "DEVIATION 3 (G1/G2): Production stopped at 6800 CPU-s (G0+G1+G2; 6900 total): block B242 (tops 118,182,242; 42 masters; D2898) not flowed (est. >= 1300 CPU-s from B241: 26 CPU-s per flow x 60) and no export started for D1402 (B211 solved), D1232, D3633 (B241 solved) or D2898; each needs an export (est. 600-1250 CPU-s) + reduction (130-780) + verification (70-370) that does not fit the remaining ~1100 CPU-s.",
+   "DEVIATION 4 (G2): Preregistered order D607, D321, D1351, D3647/D1259: exports of D321, D1351 and D3647 were started together at t0 on separate cores (D607 needed none); D3647 finished first and was harvested before D1351, whose export then failed (deviation 1).",
+   "results: eps^1 supplementary order unavailable for: D3647 (needed master order beyond the bank)"
+  ],
+  "producer_results_failed_or_unmet_first": [
+   "harvest: 3 of 9 FamId 5-line targets (2 qqbar + 1 gg); not yet harvested: D1232, D1259, D1351, D1402, D2898, D3633",
+   "eps^1 supplementary order unavailable for: D3647 (needed master order beyond the bank)"
+  ],
+  "cross_id_overlap": {
+   "graph_id_overlap": 0,
+   "previously_published_family_keys": 66,
+   "unexplained_matches_above_16_digits": 0,
+   "max_common_significant_digits_elsewhere": 16,
+   "match_threshold_significant_digits": 17,
+   "files_scanned": 6175,
+   "scope": "every tracked file of the repository at the base revision, gzip members decompressed"
+  }
+ },
+ "dashboard_moves": {
+  "integral_family": "M8fe7e9b8b1",
+  "new_graph_count": 3,
+  "applies_after": [
+   "benchmarks/m8fe7e9b8b1-batchA-crossed17",
+   "benchmarks/m0d83a1568c-batchC2-6line-2graphs",
+   "benchmarks/m8fe7e9b8b1-batchA-crossed-final18"
+  ],
+  "cells": {
+   "gg-two_loop_born-0": {
+    "new": 1,
+    "complete_before": 1556,
+    "complete_after": 1557,
+    "total": 3313
+   },
+   "qqbar-two_loop_born-0": {
+    "new": 2,
+    "complete_before": 371,
+    "complete_after": 373,
+    "total": 639
+   }
+  },
+  "public_two_loop": {
+   "complete_before": 2457,
+   "complete_after": 2460,
+   "total": 4482
+  },
+  "family_M8fe7e9b8b1": {
+   "public_before": 66,
+   "public_after": 69,
+   "total": 140,
+   "famid_5line_public_after": 3,
+   "famid_5line_total": 15
+  },
+  "graphs": [
+   {
+    "stable_id": "4c492169975ca00ebd335f95c86be13d",
+    "cell": "qqbar-two_loop_born-0",
+    "display_name": "D607",
+    "from": "not_started",
+    "to": "complete (release with label)"
+   },
+   {
+    "stable_id": "d98dd3ca77c7691ee10d085503ca8da1",
+    "cell": "qqbar-two_loop_born-0",
+    "display_name": "D321",
+    "from": "not_started",
+    "to": "complete (release with label)"
+   },
+   {
+    "stable_id": "8385d479df8481c7e979e0a2d5b568e6",
+    "cell": "gg-two_loop_born-0",
+    "display_name": "D3647",
+    "from": "not_started",
+    "to": "complete (release with label)"
+   }
+  ]
+ }
+}
