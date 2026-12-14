@@ -1,0 +1,1774 @@
+{
+ "schema": "frontD-wave2-partA-30graphs/identity/v1",
+ "failed_or_unmet_first": [
+  "u_abs adjusted at release by outward ceiling rounding: the producer printed u_abs round-to-nearest at 6 significant digits, below the exact propagated u_abs on 393 / 1200 chart x order entries (max 4.59e-06 relative; certification: 393/1200, max 4.59e-06). The exact u_abs is recomputed from the pinned exact Laurent rationals and master banks with the certifications' formulas (licensed Symbolica 1400-bit) and published with ROUND_CEILING to 6 digits: u_abs >= exact on 1200 / 1200 entries; central values bit-identical; verify.py checks it entry by entry. The 393 raised entries are exactly the 393 rows of the certification's u_abs_outward_ceiling.json (a5c74dbc...), value for value.",
+  "Standing labels on every graph: single numerator exporter (no second numerator export, no clean-room numerator check); single-route RustFlow master uncertainty (A/B fits of one engine, empirical, verified_digits 10); archived500 only; same-checkpoint fresh-prime check (stored RustRed points at primes 900/901, no independent IBP reduction); bare per-graph gauge-dependent Born interference; master banks not shipped; transitive rug symbols in the hkc/RustFlow binaries (no direct rug calls).",
+  "8 bit-identical closed-top-loop orientation pairs (D2960 = D2984, D3224 = D3248, D5074 = D5232, D5146 = D5242, D5354 = D5385, D5472 = D5503, D2750 = D2753, D674 = D677): count both graphs; never present one as an independent check of the other; the orientation equality rests on the single numerator exporter.",
+  "UV/IR pole near-matches below 16 digits: D704, D724, D3037, D3301 (eps^-2 Re) and D5074, D5232, D5146, D5242 (eps^-1 Re), with distinct finite parts. Release-scan finding not in the certification: D5354, D5385, D5472 and D5503 also agree at eps^-1 Re with records of gg-closed-higgs-open-top-abelian-vertex (partners D4959, D4985, D5356, D5380 and D4934, D4987, D5477, D5499) at 14.7 to 15.3 digits (below 16; finite parts distinct). The certification's narrower scan (552 components) did not list them; they are registered as explained coincidences below 16 digits.",
+  "D3037 and D3301 use master order +3 at eps^+1 (window edge); eps^+2 is not published.",
+  "Dashboard not updated by this commit (by design): 30 pending moves for the dashboard steward; public two-loop 2,572 / 4,482 = 57.4% after they are applied."
+ ],
+ "key": "(stable_id, cell); display names are per cell",
+ "families": [
+  "M1c84cbdd25",
+  "M349fbd42d0",
+  "M91e9140ee4",
+  "Ma66432b2d7"
+ ],
+ "base_revision": "39f5eef11712e23feaaa560cf9ee90f10d0f6f90",
+ "new_graph_count": 30,
+ "family_census": {
+  "by_family": {
+   "M1c84cbdd25": {
+    "dashboard_n_l0_graphs_of_family": 52,
+    "public_before_this_package": 6,
+    "this_package": 2,
+    "public_after": 8,
+    "open_after": 44
+   },
+   "M349fbd42d0": {
+    "dashboard_n_l0_graphs_of_family": 52,
+    "public_before_this_package": 2,
+    "this_package": 8,
+    "public_after": 10,
+    "open_after": 42
+   },
+   "M91e9140ee4": {
+    "dashboard_n_l0_graphs_of_family": 40,
+    "public_before_this_package": 0,
+    "this_package": 12,
+    "public_after": 12,
+    "open_after": 28
+   },
+   "Ma66432b2d7": {
+    "dashboard_n_l0_graphs_of_family": 36,
+    "public_before_this_package": 0,
+    "this_package": 8,
+    "public_after": 8,
+    "open_after": 28
+   }
+  },
+  "note": "n_l^0 graphs per integral family in the dashboard tables at the base revision (cells gg-two_loop_born-0 and qqbar-two_loop_born-0), plus the pending package moves of the earlier packages listed in identity.json"
+ },
+ "dashboard_snapshot_by_cell": {
+  "gg-two_loop_born-0": {
+   "total": 3313,
+   "complete": 1608
+  },
+  "gg-two_loop_born-1": {
+   "total": 443,
+   "complete": 443
+  },
+  "qqbar-two_loop_born-0": {
+   "total": 639,
+   "complete": 390
+  },
+  "qqbar-two_loop_born-1": {
+   "total": 87,
+   "complete": 87
+  }
+ },
+ "dashboard_snapshot_total_complete": 2528,
+ "pending_moves_of_previous_packages": [
+  {
+   "package": "benchmarks/m0d83a1568c-famid-le6-close-d1479-d0811",
+   "graphs": 2,
+   "cells": {
+    "gg-two_loop_born-0": 2
+   }
+  },
+  {
+   "package": "benchmarks/md553a7978f-le6-first2-qqbar-d355-d371",
+   "graphs": 2,
+   "cells": {
+    "qqbar-two_loop_born-0": 2
+   }
+  },
+  {
+   "package": "benchmarks/frontD-wave1-10graphs-m0025-m349",
+   "graphs": 10,
+   "cells": {
+    "gg-two_loop_born-0": 10
+   }
+  }
+ ],
+ "dashboard_counts": {
+  "before": {
+   "dashboard_complete": 2528,
+   "pending_moves": 14,
+   "total_complete": 2542,
+   "total_graphs": 4482,
+   "cells": {
+    "gg-two_loop_born-0": [
+     1620,
+     3313
+    ],
+    "qqbar-two_loop_born-0": [
+     392,
+     639
+    ]
+   }
+  },
+  "after": {
+   "total_complete": 2572,
+   "total_graphs": 4482,
+   "cells": {
+    "gg-two_loop_born-0": [
+     1644,
+     3313
+    ],
+    "qqbar-two_loop_born-0": [
+     398,
+     639
+    ]
+   }
+  }
+ },
+ "previously_published_keys": {
+  "graphs": 0,
+  "note": "0 of the 30 keys carries values in any benchmark result table at the base revision; all are not_started in the dashboard tables"
+ },
+ "zero_overlap": {
+  "base_revision": "39f5eef11712e23feaaa560cf9ee90f10d0f6f90",
+  "files_scanned": 6271,
+  "plain_files": 4580,
+  "gzip_files": 1682,
+  "xz_files": 9,
+  "read_errors": 0,
+  "bytes_scanned_decompressed": 2628476515,
+  "components_scanned": 1568,
+  "signed_matches_ge16_digits": 0,
+  "unsigned_matches_ge16_digits": 0,
+  "allow_listed_matches_ge16_digits": 0,
+  "unexplained_matches_ge16_digits": 0,
+  "hits_at_12_digits": 5712,
+  "hits_at_12_digits_by_order_part": {
+   "eps^-1 re": 5376,
+   "eps^-2 re": 336
+  },
+  "finite_order_hits_at_12_digits": 0,
+  "allow_listed_tags": 0,
+  "explained_coincidence_tags_below_16_digits": 48,
+  "positive_controls": "real control (D5250|exp|mu=mt|0|re (published at 39f5eef1)) found 2 times in 2 files; in-worker injections (signed and unsigned, plain, gzip, xz) fire in 8 / 8 workers",
+  "stable_id_metadata_mentions": 102,
+  "value_bearing_stable_id_mentions": 0,
+  "graph_id_overlap": 0,
+  "dashboard_key_collisions": 0,
+  "exception_records": 0,
+  "repository_guard_allow_listed_tables": 0
+ },
+ "graphs": [
+  {
+   "stable_id": "a624b92c292685e67ca28239c4e36f87",
+   "cell": "qqbar-two_loop_born-0",
+   "display_name": "D674",
+   "inventory_family": "closed-higgs-coupled",
+   "group": "two-loop-families",
+   "integral_family": "Ma66432b2d7",
+   "integral_chart": "FamId",
+   "lines": 5,
+   "status_at_base_revision": "not_started"
+  },
+  {
+   "stable_id": "3326c8aa1e499004e8dc2f14706c8749",
+   "cell": "qqbar-two_loop_born-0",
+   "display_name": "D677",
+   "inventory_family": "closed-higgs-coupled",
+   "group": "two-loop-families",
+   "integral_family": "Ma66432b2d7",
+   "integral_chart": "FamId",
+   "lines": 5,
+   "status_at_base_revision": "not_started"
+  },
+  {
+   "stable_id": "327a8b99b3b614b9a331eb8526abff90",
+   "cell": "qqbar-two_loop_born-0",
+   "display_name": "D703",
+   "inventory_family": "gauge-top-line",
+   "group": "two-loop-families",
+   "integral_family": "Ma66432b2d7",
+   "integral_chart": "FamId",
+   "lines": 5,
+   "status_at_base_revision": "not_started"
+  },
+  {
+   "stable_id": "cffd848712795db154ce6719e14092d4",
+   "cell": "qqbar-two_loop_born-0",
+   "display_name": "D704",
+   "inventory_family": "gauge-top-line",
+   "group": "two-loop-families",
+   "integral_family": "M1c84cbdd25",
+   "integral_chart": "FamId",
+   "lines": 5,
+   "status_at_base_revision": "not_started"
+  },
+  {
+   "stable_id": "a18dbf678a0eff733cf257bb049bfb3e",
+   "cell": "qqbar-two_loop_born-0",
+   "display_name": "D723",
+   "inventory_family": "gauge-top-line",
+   "group": "two-loop-families",
+   "integral_family": "Ma66432b2d7",
+   "integral_chart": "FamHeavy",
+   "lines": 5,
+   "status_at_base_revision": "not_started"
+  },
+  {
+   "stable_id": "03a8ad3b60177e295d3a8370b0fe8dc4",
+   "cell": "qqbar-two_loop_born-0",
+   "display_name": "D724",
+   "inventory_family": "gauge-top-line",
+   "group": "two-loop-families",
+   "integral_family": "M1c84cbdd25",
+   "integral_chart": "FamHeavy",
+   "lines": 5,
+   "status_at_base_revision": "not_started"
+  },
+  {
+   "stable_id": "a3dedb53ca4fd5a071357e48e800a851",
+   "cell": "gg-two_loop_born-0",
+   "display_name": "D2750",
+   "inventory_family": "coupled-top-loop-higgs-on-loop",
+   "group": "two-loop-families",
+   "integral_family": "Ma66432b2d7",
+   "integral_chart": "FamId",
+   "lines": 5,
+   "status_at_base_revision": "not_started"
+  },
+  {
+   "stable_id": "9f1f1bc97e04aa0e114b494237074f73",
+   "cell": "gg-two_loop_born-0",
+   "display_name": "D2753",
+   "inventory_family": "coupled-top-loop-higgs-on-loop",
+   "group": "two-loop-families",
+   "integral_family": "Ma66432b2d7",
+   "integral_chart": "FamId",
+   "lines": 5,
+   "status_at_base_revision": "not_started"
+  },
+  {
+   "stable_id": "14325e6887c4a2dfdba9e22e934ecb6e",
+   "cell": "gg-two_loop_born-0",
+   "display_name": "D2779",
+   "inventory_family": "two-loop-vertex-top-line",
+   "group": "two-loop-families",
+   "integral_family": "Ma66432b2d7",
+   "integral_chart": "FamId",
+   "lines": 5,
+   "status_at_base_revision": "not_started"
+  },
+  {
+   "stable_id": "d12b8c6398b183f9f19053f108645d34",
+   "cell": "gg-two_loop_born-0",
+   "display_name": "D2799",
+   "inventory_family": "two-loop-vertex-top-line",
+   "group": "two-loop-families",
+   "integral_family": "Ma66432b2d7",
+   "integral_chart": "FamHeavy",
+   "lines": 5,
+   "status_at_base_revision": "not_started"
+  },
+  {
+   "stable_id": "a3fd64fd3e980923620a68232cd20d26",
+   "cell": "gg-two_loop_born-0",
+   "display_name": "D2960",
+   "inventory_family": "coupled-top-loop-higgs-on-loop",
+   "group": "two-loop-families",
+   "integral_family": "M91e9140ee4",
+   "integral_chart": "FamBeam",
+   "lines": 6,
+   "status_at_base_revision": "not_started"
+  },
+  {
+   "stable_id": "24d4ddf6eba0400117f38667fbdbd490",
+   "cell": "gg-two_loop_born-0",
+   "display_name": "D2984",
+   "inventory_family": "coupled-top-loop-higgs-on-loop",
+   "group": "two-loop-families",
+   "integral_family": "M91e9140ee4",
+   "integral_chart": "FamBeam",
+   "lines": 6,
+   "status_at_base_revision": "not_started"
+  },
+  {
+   "stable_id": "1c064982ee7c7ac84e889dc4f9ec61a9",
+   "cell": "gg-two_loop_born-0",
+   "display_name": "D3037",
+   "inventory_family": "two-loop-vertex-top-line",
+   "group": "two-loop-families",
+   "integral_family": "M349fbd42d0",
+   "integral_chart": "FamHeavy",
+   "lines": 6,
+   "status_at_base_revision": "not_started"
+  },
+  {
+   "stable_id": "97e9ccb5f174a2417b2e912dff699fe4",
+   "cell": "gg-two_loop_born-0",
+   "display_name": "D3224",
+   "inventory_family": "coupled-top-loop-higgs-on-loop",
+   "group": "two-loop-families",
+   "integral_family": "M91e9140ee4",
+   "integral_chart": "FamId",
+   "lines": 6,
+   "status_at_base_revision": "not_started"
+  },
+  {
+   "stable_id": "55bebfc26c55cae7d66ae0018d5cba7e",
+   "cell": "gg-two_loop_born-0",
+   "display_name": "D3248",
+   "inventory_family": "coupled-top-loop-higgs-on-loop",
+   "group": "two-loop-families",
+   "integral_family": "M91e9140ee4",
+   "integral_chart": "FamId",
+   "lines": 6,
+   "status_at_base_revision": "not_started"
+  },
+  {
+   "stable_id": "3dc8ace2f9cce09afe69a94422a2f2cb",
+   "cell": "gg-two_loop_born-0",
+   "display_name": "D3301",
+   "inventory_family": "two-loop-vertex-top-line",
+   "group": "two-loop-families",
+   "integral_family": "M349fbd42d0",
+   "integral_chart": "FamBeamHeavy",
+   "lines": 6,
+   "status_at_base_revision": "not_started"
+  },
+  {
+   "stable_id": "468db55561e24bc0f4b1f7ce74758137",
+   "cell": "gg-two_loop_born-0",
+   "display_name": "D5074",
+   "inventory_family": "coupled-top-loop-higgs-on-loop",
+   "group": "two-loop-families",
+   "integral_family": "M91e9140ee4",
+   "integral_chart": "FamBeam",
+   "lines": 6,
+   "status_at_base_revision": "not_started"
+  },
+  {
+   "stable_id": "8b8bf7506a10a5f47fb6d04ec325bc97",
+   "cell": "gg-two_loop_born-0",
+   "display_name": "D5146",
+   "inventory_family": "coupled-top-loop-higgs-on-loop",
+   "group": "two-loop-families",
+   "integral_family": "M91e9140ee4",
+   "integral_chart": "FamId",
+   "lines": 6,
+   "status_at_base_revision": "not_started"
+  },
+  {
+   "stable_id": "98954d041f46a3eafd6bbb18a61cf245",
+   "cell": "gg-two_loop_born-0",
+   "display_name": "D5232",
+   "inventory_family": "coupled-top-loop-higgs-on-loop",
+   "group": "two-loop-families",
+   "integral_family": "M91e9140ee4",
+   "integral_chart": "FamBeam",
+   "lines": 6,
+   "status_at_base_revision": "not_started"
+  },
+  {
+   "stable_id": "014c865afce02878e8ebe3031206fcfb",
+   "cell": "gg-two_loop_born-0",
+   "display_name": "D5242",
+   "inventory_family": "coupled-top-loop-higgs-on-loop",
+   "group": "two-loop-families",
+   "integral_family": "M91e9140ee4",
+   "integral_chart": "FamId",
+   "lines": 6,
+   "status_at_base_revision": "not_started"
+  },
+  {
+   "stable_id": "343cce1f530d69cf1950f19dffbb4478",
+   "cell": "gg-two_loop_born-0",
+   "display_name": "D5273",
+   "inventory_family": "two-loop-vertex-top-line",
+   "group": "two-loop-families",
+   "integral_family": "M349fbd42d0",
+   "integral_chart": "FamBeam",
+   "lines": 5,
+   "status_at_base_revision": "not_started"
+  },
+  {
+   "stable_id": "28573f8b6268d0931a4e6ac23b496dbc",
+   "cell": "gg-two_loop_born-0",
+   "display_name": "D5297",
+   "inventory_family": "two-loop-vertex-top-line",
+   "group": "two-loop-families",
+   "integral_family": "M349fbd42d0",
+   "integral_chart": "FamBeam",
+   "lines": 5,
+   "status_at_base_revision": "not_started"
+  },
+  {
+   "stable_id": "025cf71bff176c38388db99450ca12b7",
+   "cell": "gg-two_loop_born-0",
+   "display_name": "D5354",
+   "inventory_family": "coupled-top-loop-higgs-on-loop",
+   "group": "two-loop-families",
+   "integral_family": "M91e9140ee4",
+   "integral_chart": "FamId",
+   "lines": 6,
+   "status_at_base_revision": "not_started"
+  },
+  {
+   "stable_id": "b15b107ecf3c72f0011881dd09f7002f",
+   "cell": "gg-two_loop_born-0",
+   "display_name": "D5385",
+   "inventory_family": "coupled-top-loop-higgs-on-loop",
+   "group": "two-loop-families",
+   "integral_family": "M91e9140ee4",
+   "integral_chart": "FamId",
+   "lines": 6,
+   "status_at_base_revision": "not_started"
+  },
+  {
+   "stable_id": "587913bfd55fb179ebcb5defe986a936",
+   "cell": "gg-two_loop_born-0",
+   "display_name": "D5412",
+   "inventory_family": "two-loop-vertex-top-line",
+   "group": "two-loop-families",
+   "integral_family": "M349fbd42d0",
+   "integral_chart": "FamHeavy",
+   "lines": 5,
+   "status_at_base_revision": "not_started"
+  },
+  {
+   "stable_id": "f98f6a99f31febc483d0e1948a0f3def",
+   "cell": "gg-two_loop_born-0",
+   "display_name": "D5472",
+   "inventory_family": "coupled-top-loop-higgs-on-loop",
+   "group": "two-loop-families",
+   "integral_family": "M91e9140ee4",
+   "integral_chart": "FamBeam",
+   "lines": 6,
+   "status_at_base_revision": "not_started"
+  },
+  {
+   "stable_id": "263bbc5af3ff093afee8343eae7f92f1",
+   "cell": "gg-two_loop_born-0",
+   "display_name": "D5503",
+   "inventory_family": "coupled-top-loop-higgs-on-loop",
+   "group": "two-loop-families",
+   "integral_family": "M91e9140ee4",
+   "integral_chart": "FamBeam",
+   "lines": 6,
+   "status_at_base_revision": "not_started"
+  },
+  {
+   "stable_id": "5ef51da04a2a1cabbf4ceabb1309c3f8",
+   "cell": "gg-two_loop_born-0",
+   "display_name": "D5530",
+   "inventory_family": "two-loop-vertex-top-line",
+   "group": "two-loop-families",
+   "integral_family": "M349fbd42d0",
+   "integral_chart": "FamBeamHeavy",
+   "lines": 5,
+   "status_at_base_revision": "not_started"
+  },
+  {
+   "stable_id": "8009b98d11ab7c1dcdd4bd380a7293ce",
+   "cell": "gg-two_loop_born-0",
+   "display_name": "D5650",
+   "inventory_family": "two-loop-vertex-top-line",
+   "group": "two-loop-families",
+   "integral_family": "M349fbd42d0",
+   "integral_chart": "FamBeamHeavy",
+   "lines": 5,
+   "status_at_base_revision": "not_started"
+  },
+  {
+   "stable_id": "314f525399ecdf9d6c3c9282b0ff6b62",
+   "cell": "gg-two_loop_born-0",
+   "display_name": "D5663",
+   "inventory_family": "two-loop-vertex-top-line",
+   "group": "two-loop-families",
+   "integral_family": "M349fbd42d0",
+   "integral_chart": "FamHeavy",
+   "lines": 5,
+   "status_at_base_revision": "not_started"
+  }
+ ],
+ "overlap_exceptions": {
+  "note": "allow-listed matches at 16 or more significant digits (scanner rule: agreement to one unit in the 16th significant digit), certified and documented record by record; the repository guard of verify.py skips exactly these components in exactly the listed value tables",
+  "results_sha256": "dd7b4a7f3ae8981fae4a05ab460b0501510ef7e431a85055107ccdb1ec8a45e4",
+  "records": [],
+  "repository_guard_allow": {}
+ },
+ "explained_coincidences_below_16_digits": [
+  {
+   "graph": "D704",
+   "tags": [
+    "D704|exp|mu2=1|-2|re"
+   ],
+   "other_value": "-3.877561465253139e-08",
+   "other_sign": "same",
+   "digits": 14.74,
+   "partners": [
+    "D690"
+   ],
+   "files": [
+    "benchmarks/qqbar-nl0-one-loop-products-stage2/fixtures/graphs/D690.json"
+   ],
+   "hits_at_12_digits": 14,
+   "source": "certified",
+   "other_orders_distinct": true
+  },
+  {
+   "graph": "D704",
+   "tags": [
+    "D704|exp|mu=mt|-2|re"
+   ],
+   "other_value": "-3.877561465253139e-08",
+   "other_sign": "same",
+   "digits": 14.74,
+   "partners": [
+    "D690"
+   ],
+   "files": [
+    "benchmarks/qqbar-nl0-one-loop-products-stage2/fixtures/graphs/D690.json"
+   ],
+   "hits_at_12_digits": 14,
+   "source": "certified",
+   "other_orders_distinct": true
+  },
+  {
+   "graph": "D704",
+   "tags": [
+    "D704|raw|mu2=1|-2|re"
+   ],
+   "other_value": "-3.877561465253139e-08",
+   "other_sign": "same",
+   "digits": 14.74,
+   "partners": [
+    "D690"
+   ],
+   "files": [
+    "benchmarks/qqbar-nl0-one-loop-products-stage2/fixtures/graphs/D690.json"
+   ],
+   "hits_at_12_digits": 14,
+   "source": "certified",
+   "other_orders_distinct": true
+  },
+  {
+   "graph": "D704",
+   "tags": [
+    "D704|raw|mu=mt|-2|re"
+   ],
+   "other_value": "-3.877561465253139e-08",
+   "other_sign": "same",
+   "digits": 14.74,
+   "partners": [
+    "D690"
+   ],
+   "files": [
+    "benchmarks/qqbar-nl0-one-loop-products-stage2/fixtures/graphs/D690.json"
+   ],
+   "hits_at_12_digits": 14,
+   "source": "certified",
+   "other_orders_distinct": true
+  },
+  {
+   "graph": "D724",
+   "tags": [
+    "D724|exp|mu2=1|-2|re"
+   ],
+   "other_value": "-3.2363391755958064e-08",
+   "other_sign": "same",
+   "digits": 14.7,
+   "partners": [
+    "D709"
+   ],
+   "files": [
+    "benchmarks/qqbar-nl0-one-loop-products-stage2/fixtures/graphs/D709.json"
+   ],
+   "hits_at_12_digits": 14,
+   "source": "certified",
+   "other_orders_distinct": true
+  },
+  {
+   "graph": "D724",
+   "tags": [
+    "D724|exp|mu=mt|-2|re"
+   ],
+   "other_value": "-3.2363391755958064e-08",
+   "other_sign": "same",
+   "digits": 14.7,
+   "partners": [
+    "D709"
+   ],
+   "files": [
+    "benchmarks/qqbar-nl0-one-loop-products-stage2/fixtures/graphs/D709.json"
+   ],
+   "hits_at_12_digits": 14,
+   "source": "certified",
+   "other_orders_distinct": true
+  },
+  {
+   "graph": "D724",
+   "tags": [
+    "D724|raw|mu2=1|-2|re"
+   ],
+   "other_value": "-3.2363391755958064e-08",
+   "other_sign": "same",
+   "digits": 14.7,
+   "partners": [
+    "D709"
+   ],
+   "files": [
+    "benchmarks/qqbar-nl0-one-loop-products-stage2/fixtures/graphs/D709.json"
+   ],
+   "hits_at_12_digits": 14,
+   "source": "certified",
+   "other_orders_distinct": true
+  },
+  {
+   "graph": "D724",
+   "tags": [
+    "D724|raw|mu=mt|-2|re"
+   ],
+   "other_value": "-3.2363391755958064e-08",
+   "other_sign": "same",
+   "digits": 14.7,
+   "partners": [
+    "D709"
+   ],
+   "files": [
+    "benchmarks/qqbar-nl0-one-loop-products-stage2/fixtures/graphs/D709.json"
+   ],
+   "hits_at_12_digits": 14,
+   "source": "certified",
+   "other_orders_distinct": true
+  },
+  {
+   "graph": "D3037",
+   "tags": [
+    "D3037|exp|mu2=1|-2|re"
+   ],
+   "other_value": "-2.3031227651799465e-08",
+   "other_sign": "opposite",
+   "digits": 15.29,
+   "partners": [
+    "D0359"
+   ],
+   "files": [
+    "benchmarks/gg-crossline-bubbles-wp4/fixtures/values.json",
+    "benchmarks/gg-crossline-bubbles-wp4/producer/runs/summary-final.json.gz",
+    "benchmarks/gg-wp4-rem19-d0431-d0432-precision-upgrade/results.json",
+    "benchmarks/nl0-bubble-insertions-massive-hosts/results-pilot.json"
+   ],
+   "hits_at_12_digits": 28,
+   "source": "certified",
+   "other_orders_distinct": true
+  },
+  {
+   "graph": "D3037",
+   "tags": [
+    "D3037|exp|mu=mt|-2|re"
+   ],
+   "other_value": "-2.3031227651799465e-08",
+   "other_sign": "opposite",
+   "digits": 15.29,
+   "partners": [
+    "D0359"
+   ],
+   "files": [
+    "benchmarks/gg-crossline-bubbles-wp4/fixtures/values.json",
+    "benchmarks/gg-crossline-bubbles-wp4/producer/runs/summary-final.json.gz",
+    "benchmarks/gg-wp4-rem19-d0431-d0432-precision-upgrade/results.json",
+    "benchmarks/nl0-bubble-insertions-massive-hosts/results-pilot.json"
+   ],
+   "hits_at_12_digits": 28,
+   "source": "certified",
+   "other_orders_distinct": true
+  },
+  {
+   "graph": "D3037",
+   "tags": [
+    "D3037|raw|mu2=1|-2|re"
+   ],
+   "other_value": "-2.3031227651799465e-08",
+   "other_sign": "opposite",
+   "digits": 15.29,
+   "partners": [
+    "D0359"
+   ],
+   "files": [
+    "benchmarks/gg-crossline-bubbles-wp4/fixtures/values.json",
+    "benchmarks/gg-crossline-bubbles-wp4/producer/runs/summary-final.json.gz",
+    "benchmarks/gg-wp4-rem19-d0431-d0432-precision-upgrade/results.json",
+    "benchmarks/nl0-bubble-insertions-massive-hosts/results-pilot.json"
+   ],
+   "hits_at_12_digits": 28,
+   "source": "certified",
+   "other_orders_distinct": true
+  },
+  {
+   "graph": "D3037",
+   "tags": [
+    "D3037|raw|mu=mt|-2|re"
+   ],
+   "other_value": "-2.3031227651799465e-08",
+   "other_sign": "opposite",
+   "digits": 15.29,
+   "partners": [
+    "D0359"
+   ],
+   "files": [
+    "benchmarks/gg-crossline-bubbles-wp4/fixtures/values.json",
+    "benchmarks/gg-crossline-bubbles-wp4/producer/runs/summary-final.json.gz",
+    "benchmarks/gg-wp4-rem19-d0431-d0432-precision-upgrade/results.json",
+    "benchmarks/nl0-bubble-insertions-massive-hosts/results-pilot.json"
+   ],
+   "hits_at_12_digits": 28,
+   "source": "certified",
+   "other_orders_distinct": true
+  },
+  {
+   "graph": "D3301",
+   "tags": [
+    "D3301|exp|mu2=1|-2|re"
+   ],
+   "other_value": "-2.66369604790899682320692802066e-8",
+   "other_sign": "opposite",
+   "digits": 15.15,
+   "partners": [
+    "D0387"
+   ],
+   "files": [
+    "benchmarks/gg-crossline-bubbles-wp4/fixtures/values.json",
+    "benchmarks/gg-crossline-bubbles-wp4/producer/runs/summary-final.json.gz",
+    "benchmarks/gg-wp4-rem19-d0431-d0432-precision-upgrade/results.json",
+    "benchmarks/nl0-bubble-insertions-massive-hosts/results-pilot.json"
+   ],
+   "hits_at_12_digits": 28,
+   "source": "certified",
+   "other_orders_distinct": true
+  },
+  {
+   "graph": "D3301",
+   "tags": [
+    "D3301|exp|mu=mt|-2|re"
+   ],
+   "other_value": "-2.66369604790899682320692802066e-8",
+   "other_sign": "opposite",
+   "digits": 15.15,
+   "partners": [
+    "D0387"
+   ],
+   "files": [
+    "benchmarks/gg-crossline-bubbles-wp4/fixtures/values.json",
+    "benchmarks/gg-crossline-bubbles-wp4/producer/runs/summary-final.json.gz",
+    "benchmarks/gg-wp4-rem19-d0431-d0432-precision-upgrade/results.json",
+    "benchmarks/nl0-bubble-insertions-massive-hosts/results-pilot.json"
+   ],
+   "hits_at_12_digits": 28,
+   "source": "certified",
+   "other_orders_distinct": true
+  },
+  {
+   "graph": "D3301",
+   "tags": [
+    "D3301|raw|mu2=1|-2|re"
+   ],
+   "other_value": "-2.66369604790899682320692802066e-8",
+   "other_sign": "opposite",
+   "digits": 15.15,
+   "partners": [
+    "D0387"
+   ],
+   "files": [
+    "benchmarks/gg-crossline-bubbles-wp4/fixtures/values.json",
+    "benchmarks/gg-crossline-bubbles-wp4/producer/runs/summary-final.json.gz",
+    "benchmarks/gg-wp4-rem19-d0431-d0432-precision-upgrade/results.json",
+    "benchmarks/nl0-bubble-insertions-massive-hosts/results-pilot.json"
+   ],
+   "hits_at_12_digits": 28,
+   "source": "certified",
+   "other_orders_distinct": true
+  },
+  {
+   "graph": "D3301",
+   "tags": [
+    "D3301|raw|mu=mt|-2|re"
+   ],
+   "other_value": "-2.66369604790899682320692802066e-8",
+   "other_sign": "opposite",
+   "digits": 15.15,
+   "partners": [
+    "D0387"
+   ],
+   "files": [
+    "benchmarks/gg-crossline-bubbles-wp4/fixtures/values.json",
+    "benchmarks/gg-crossline-bubbles-wp4/producer/runs/summary-final.json.gz",
+    "benchmarks/gg-wp4-rem19-d0431-d0432-precision-upgrade/results.json",
+    "benchmarks/nl0-bubble-insertions-massive-hosts/results-pilot.json"
+   ],
+   "hits_at_12_digits": 28,
+   "source": "certified",
+   "other_orders_distinct": true
+  },
+  {
+   "graph": "D5074",
+   "tags": [
+    "D5074|exp|mu2=1|-1|re"
+   ],
+   "other_value": "-3.9244343591253167164e-9",
+   "other_sign": "same",
+   "digits": 14.47,
+   "partners": [
+    "D4882",
+    "D4919",
+    "D5056",
+    "D5218"
+   ],
+   "files": [
+    "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/producer/results/production/archived-mt.json.gz",
+    "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/producer/results/production/archived-mu1.json.gz",
+    "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/producer/results/summary.json.gz",
+    "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/producer/results/variations/archived-mt-quad_m48_m4_64.json.gz",
+    "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/producer/results/variations/archived-mu1-quad_m48_m4_64.json.gz",
+    "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/review/results/blinded_predictions.json.gz",
+    "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/review/results/post_unblind_audit.json.gz",
+    "benchmarks/gg-closed-higgs-open-top-abelian-vertex/results.json"
+   ],
+   "hits_at_12_digits": 168,
+   "source": "certified",
+   "other_orders_distinct": true
+  },
+  {
+   "graph": "D5074",
+   "tags": [
+    "D5074|exp|mu=mt|-1|re"
+   ],
+   "other_value": "-3.9244343591253167164e-9",
+   "other_sign": "same",
+   "digits": 14.47,
+   "partners": [
+    "D4882",
+    "D4919",
+    "D5056",
+    "D5218"
+   ],
+   "files": [
+    "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/producer/results/production/archived-mt.json.gz",
+    "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/producer/results/production/archived-mu1.json.gz",
+    "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/producer/results/summary.json.gz",
+    "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/producer/results/variations/archived-mt-quad_m48_m4_64.json.gz",
+    "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/producer/results/variations/archived-mu1-quad_m48_m4_64.json.gz",
+    "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/review/results/blinded_predictions.json.gz",
+    "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/review/results/post_unblind_audit.json.gz",
+    "benchmarks/gg-closed-higgs-open-top-abelian-vertex/results.json"
+   ],
+   "hits_at_12_digits": 168,
+   "source": "certified",
+   "other_orders_distinct": true
+  },
+  {
+   "graph": "D5074",
+   "tags": [
+    "D5074|raw|mu2=1|-1|re"
+   ],
+   "other_value": "-3.9244343591253167164e-9",
+   "other_sign": "same",
+   "digits": 14.47,
+   "partners": [
+    "D4882",
+    "D4919",
+    "D5056",
+    "D5218"
+   ],
+   "files": [
+    "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/producer/results/production/archived-mt.json.gz",
+    "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/producer/results/production/archived-mu1.json.gz",
+    "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/producer/results/summary.json.gz",
+    "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/producer/results/variations/archived-mt-quad_m48_m4_64.json.gz",
+    "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/producer/results/variations/archived-mu1-quad_m48_m4_64.json.gz",
+    "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/review/results/blinded_predictions.json.gz",
+    "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/review/results/post_unblind_audit.json.gz",
+    "benchmarks/gg-closed-higgs-open-top-abelian-vertex/results.json"
+   ],
+   "hits_at_12_digits": 168,
+   "source": "certified",
+   "other_orders_distinct": true
+  },
+  {
+   "graph": "D5074",
+   "tags": [
+    "D5074|raw|mu=mt|-1|re"
+   ],
+   "other_value": "-3.9244343591253167164e-9",
+   "other_sign": "same",
+   "digits": 14.47,
+   "partners": [
+    "D4882",
+    "D4919",
+    "D5056",
+    "D5218"
+   ],
+   "files": [
+    "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/producer/results/production/archived-mt.json.gz",
+    "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/producer/results/production/archived-mu1.json.gz",
+    "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/producer/results/summary.json.gz",
+    "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/producer/results/variations/archived-mt-quad_m48_m4_64.json.gz",
+    "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/producer/results/variations/archived-mu1-quad_m48_m4_64.json.gz",
+    "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/review/results/blinded_predictions.json.gz",
+    "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/review/results/post_unblind_audit.json.gz",
+    "benchmarks/gg-closed-higgs-open-top-abelian-vertex/results.json"
+   ],
+   "hits_at_12_digits": 168,
+   "source": "certified",
+   "other_orders_distinct": true
+  },
+  {
+   "graph": "D5146",
+   "tags": [
+    "D5146|exp|mu2=1|-1|re"
+   ],
+   "other_value": "-4.2739530765602995e-09",
+   "other_sign": "same",
+   "digits": 14.7,
+   "partners": [
+    "D4899",
+    "D4917",
+    "D5129",
+    "D5203"
+   ],
+   "files": [
+    "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/producer/results/production/archived-mt.json.gz",
+    "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/producer/results/production/archived-mu1.json.gz",
+    "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/producer/results/summary.json.gz",
+    "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/producer/results/variations/archived-mt-quad_m48_m4_64.json.gz",
+    "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/producer/results/variations/archived-mu1-quad_m48_m4_64.json.gz",
+    "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/review/results/blinded_predictions.json.gz",
+    "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/review/results/post_unblind_audit.json.gz",
+    "benchmarks/gg-closed-higgs-open-top-abelian-vertex/results.json"
+   ],
+   "hits_at_12_digits": 168,
+   "source": "certified",
+   "other_orders_distinct": true
+  },
+  {
+   "graph": "D5146",
+   "tags": [
+    "D5146|exp|mu=mt|-1|re"
+   ],
+   "other_value": "-4.2739530765602995e-09",
+   "other_sign": "same",
+   "digits": 14.7,
+   "partners": [
+    "D4899",
+    "D4917",
+    "D5129",
+    "D5203"
+   ],
+   "files": [
+    "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/producer/results/production/archived-mt.json.gz",
+    "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/producer/results/production/archived-mu1.json.gz",
+    "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/producer/results/summary.json.gz",
+    "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/producer/results/variations/archived-mt-quad_m48_m4_64.json.gz",
+    "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/producer/results/variations/archived-mu1-quad_m48_m4_64.json.gz",
+    "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/review/results/blinded_predictions.json.gz",
+    "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/review/results/post_unblind_audit.json.gz",
+    "benchmarks/gg-closed-higgs-open-top-abelian-vertex/results.json"
+   ],
+   "hits_at_12_digits": 168,
+   "source": "certified",
+   "other_orders_distinct": true
+  },
+  {
+   "graph": "D5146",
+   "tags": [
+    "D5146|raw|mu2=1|-1|re"
+   ],
+   "other_value": "-4.2739530765602995e-09",
+   "other_sign": "same",
+   "digits": 14.7,
+   "partners": [
+    "D4899",
+    "D4917",
+    "D5129",
+    "D5203"
+   ],
+   "files": [
+    "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/producer/results/production/archived-mt.json.gz",
+    "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/producer/results/production/archived-mu1.json.gz",
+    "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/producer/results/summary.json.gz",
+    "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/producer/results/variations/archived-mt-quad_m48_m4_64.json.gz",
+    "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/producer/results/variations/archived-mu1-quad_m48_m4_64.json.gz",
+    "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/review/results/blinded_predictions.json.gz",
+    "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/review/results/post_unblind_audit.json.gz",
+    "benchmarks/gg-closed-higgs-open-top-abelian-vertex/results.json"
+   ],
+   "hits_at_12_digits": 168,
+   "source": "certified",
+   "other_orders_distinct": true
+  },
+  {
+   "graph": "D5146",
+   "tags": [
+    "D5146|raw|mu=mt|-1|re"
+   ],
+   "other_value": "-4.2739530765602995e-09",
+   "other_sign": "same",
+   "digits": 14.7,
+   "partners": [
+    "D4899",
+    "D4917",
+    "D5129",
+    "D5203"
+   ],
+   "files": [
+    "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/producer/results/production/archived-mt.json.gz",
+    "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/producer/results/production/archived-mu1.json.gz",
+    "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/producer/results/summary.json.gz",
+    "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/producer/results/variations/archived-mt-quad_m48_m4_64.json.gz",
+    "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/producer/results/variations/archived-mu1-quad_m48_m4_64.json.gz",
+    "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/review/results/blinded_predictions.json.gz",
+    "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/review/results/post_unblind_audit.json.gz",
+    "benchmarks/gg-closed-higgs-open-top-abelian-vertex/results.json"
+   ],
+   "hits_at_12_digits": 168,
+   "source": "certified",
+   "other_orders_distinct": true
+  },
+  {
+   "graph": "D5232",
+   "tags": [
+    "D5232|exp|mu2=1|-1|re"
+   ],
+   "other_value": "-3.9244343591253167164e-9",
+   "other_sign": "same",
+   "digits": 14.47,
+   "partners": [
+    "D4882",
+    "D4919",
+    "D5056",
+    "D5218"
+   ],
+   "files": [
+    "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/producer/results/production/archived-mt.json.gz",
+    "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/producer/results/production/archived-mu1.json.gz",
+    "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/producer/results/summary.json.gz",
+    "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/producer/results/variations/archived-mt-quad_m48_m4_64.json.gz",
+    "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/producer/results/variations/archived-mu1-quad_m48_m4_64.json.gz",
+    "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/review/results/blinded_predictions.json.gz",
+    "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/review/results/post_unblind_audit.json.gz",
+    "benchmarks/gg-closed-higgs-open-top-abelian-vertex/results.json"
+   ],
+   "hits_at_12_digits": 168,
+   "source": "certified",
+   "other_orders_distinct": true
+  },
+  {
+   "graph": "D5232",
+   "tags": [
+    "D5232|exp|mu=mt|-1|re"
+   ],
+   "other_value": "-3.9244343591253167164e-9",
+   "other_sign": "same",
+   "digits": 14.47,
+   "partners": [
+    "D4882",
+    "D4919",
+    "D5056",
+    "D5218"
+   ],
+   "files": [
+    "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/producer/results/production/archived-mt.json.gz",
+    "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/producer/results/production/archived-mu1.json.gz",
+    "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/producer/results/summary.json.gz",
+    "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/producer/results/variations/archived-mt-quad_m48_m4_64.json.gz",
+    "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/producer/results/variations/archived-mu1-quad_m48_m4_64.json.gz",
+    "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/review/results/blinded_predictions.json.gz",
+    "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/review/results/post_unblind_audit.json.gz",
+    "benchmarks/gg-closed-higgs-open-top-abelian-vertex/results.json"
+   ],
+   "hits_at_12_digits": 168,
+   "source": "certified",
+   "other_orders_distinct": true
+  },
+  {
+   "graph": "D5232",
+   "tags": [
+    "D5232|raw|mu2=1|-1|re"
+   ],
+   "other_value": "-3.9244343591253167164e-9",
+   "other_sign": "same",
+   "digits": 14.47,
+   "partners": [
+    "D4882",
+    "D4919",
+    "D5056",
+    "D5218"
+   ],
+   "files": [
+    "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/producer/results/production/archived-mt.json.gz",
+    "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/producer/results/production/archived-mu1.json.gz",
+    "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/producer/results/summary.json.gz",
+    "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/producer/results/variations/archived-mt-quad_m48_m4_64.json.gz",
+    "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/producer/results/variations/archived-mu1-quad_m48_m4_64.json.gz",
+    "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/review/results/blinded_predictions.json.gz",
+    "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/review/results/post_unblind_audit.json.gz",
+    "benchmarks/gg-closed-higgs-open-top-abelian-vertex/results.json"
+   ],
+   "hits_at_12_digits": 168,
+   "source": "certified",
+   "other_orders_distinct": true
+  },
+  {
+   "graph": "D5232",
+   "tags": [
+    "D5232|raw|mu=mt|-1|re"
+   ],
+   "other_value": "-3.9244343591253167164e-9",
+   "other_sign": "same",
+   "digits": 14.47,
+   "partners": [
+    "D4882",
+    "D4919",
+    "D5056",
+    "D5218"
+   ],
+   "files": [
+    "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/producer/results/production/archived-mt.json.gz",
+    "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/producer/results/production/archived-mu1.json.gz",
+    "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/producer/results/summary.json.gz",
+    "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/producer/results/variations/archived-mt-quad_m48_m4_64.json.gz",
+    "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/producer/results/variations/archived-mu1-quad_m48_m4_64.json.gz",
+    "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/review/results/blinded_predictions.json.gz",
+    "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/review/results/post_unblind_audit.json.gz",
+    "benchmarks/gg-closed-higgs-open-top-abelian-vertex/results.json"
+   ],
+   "hits_at_12_digits": 168,
+   "source": "certified",
+   "other_orders_distinct": true
+  },
+  {
+   "graph": "D5242",
+   "tags": [
+    "D5242|exp|mu2=1|-1|re"
+   ],
+   "other_value": "-4.2739530765602995e-09",
+   "other_sign": "same",
+   "digits": 14.7,
+   "partners": [
+    "D4899",
+    "D4917",
+    "D5129",
+    "D5203"
+   ],
+   "files": [
+    "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/producer/results/production/archived-mt.json.gz",
+    "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/producer/results/production/archived-mu1.json.gz",
+    "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/producer/results/summary.json.gz",
+    "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/producer/results/variations/archived-mt-quad_m48_m4_64.json.gz",
+    "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/producer/results/variations/archived-mu1-quad_m48_m4_64.json.gz",
+    "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/review/results/blinded_predictions.json.gz",
+    "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/review/results/post_unblind_audit.json.gz",
+    "benchmarks/gg-closed-higgs-open-top-abelian-vertex/results.json"
+   ],
+   "hits_at_12_digits": 168,
+   "source": "certified",
+   "other_orders_distinct": true
+  },
+  {
+   "graph": "D5242",
+   "tags": [
+    "D5242|exp|mu=mt|-1|re"
+   ],
+   "other_value": "-4.2739530765602995e-09",
+   "other_sign": "same",
+   "digits": 14.7,
+   "partners": [
+    "D4899",
+    "D4917",
+    "D5129",
+    "D5203"
+   ],
+   "files": [
+    "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/producer/results/production/archived-mt.json.gz",
+    "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/producer/results/production/archived-mu1.json.gz",
+    "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/producer/results/summary.json.gz",
+    "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/producer/results/variations/archived-mt-quad_m48_m4_64.json.gz",
+    "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/producer/results/variations/archived-mu1-quad_m48_m4_64.json.gz",
+    "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/review/results/blinded_predictions.json.gz",
+    "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/review/results/post_unblind_audit.json.gz",
+    "benchmarks/gg-closed-higgs-open-top-abelian-vertex/results.json"
+   ],
+   "hits_at_12_digits": 168,
+   "source": "certified",
+   "other_orders_distinct": true
+  },
+  {
+   "graph": "D5242",
+   "tags": [
+    "D5242|raw|mu2=1|-1|re"
+   ],
+   "other_value": "-4.2739530765602995e-09",
+   "other_sign": "same",
+   "digits": 14.7,
+   "partners": [
+    "D4899",
+    "D4917",
+    "D5129",
+    "D5203"
+   ],
+   "files": [
+    "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/producer/results/production/archived-mt.json.gz",
+    "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/producer/results/production/archived-mu1.json.gz",
+    "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/producer/results/summary.json.gz",
+    "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/producer/results/variations/archived-mt-quad_m48_m4_64.json.gz",
+    "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/producer/results/variations/archived-mu1-quad_m48_m4_64.json.gz",
+    "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/review/results/blinded_predictions.json.gz",
+    "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/review/results/post_unblind_audit.json.gz",
+    "benchmarks/gg-closed-higgs-open-top-abelian-vertex/results.json"
+   ],
+   "hits_at_12_digits": 168,
+   "source": "certified",
+   "other_orders_distinct": true
+  },
+  {
+   "graph": "D5242",
+   "tags": [
+    "D5242|raw|mu=mt|-1|re"
+   ],
+   "other_value": "-4.2739530765602995e-09",
+   "other_sign": "same",
+   "digits": 14.7,
+   "partners": [
+    "D4899",
+    "D4917",
+    "D5129",
+    "D5203"
+   ],
+   "files": [
+    "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/producer/results/production/archived-mt.json.gz",
+    "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/producer/results/production/archived-mu1.json.gz",
+    "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/producer/results/summary.json.gz",
+    "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/producer/results/variations/archived-mt-quad_m48_m4_64.json.gz",
+    "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/producer/results/variations/archived-mu1-quad_m48_m4_64.json.gz",
+    "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/review/results/blinded_predictions.json.gz",
+    "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/review/results/post_unblind_audit.json.gz",
+    "benchmarks/gg-closed-higgs-open-top-abelian-vertex/results.json"
+   ],
+   "hits_at_12_digits": 168,
+   "source": "certified",
+   "other_orders_distinct": true
+  },
+  {
+   "graph": "D5354",
+   "tags": [
+    "D5354|exp|mu2=1|-1|re"
+   ],
+   "other_value": "-2.4836493515247750563e-9",
+   "other_sign": "same",
+   "digits": 15.27,
+   "partners": [
+    "D4959",
+    "D4985",
+    "D5356",
+    "D5380"
+   ],
+   "files": [
+    "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/producer/results/production/archived-mt.json.gz",
+    "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/producer/results/production/archived-mu1.json.gz",
+    "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/producer/results/summary.json.gz",
+    "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/producer/results/variations/archived-mt-quad_m48_m4_64.json.gz",
+    "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/producer/results/variations/archived-mu1-quad_m48_m4_64.json.gz",
+    "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/review/results/blinded_predictions.json.gz",
+    "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/review/results/post_unblind_audit.json.gz",
+    "benchmarks/gg-closed-higgs-open-top-abelian-vertex/results.json"
+   ],
+   "hits_at_12_digits": 168,
+   "source": "release scan (same mechanism, not listed by the certification)",
+   "other_orders_distinct": true
+  },
+  {
+   "graph": "D5354",
+   "tags": [
+    "D5354|exp|mu=mt|-1|re"
+   ],
+   "other_value": "-2.4836493515247750563e-9",
+   "other_sign": "same",
+   "digits": 15.27,
+   "partners": [
+    "D4959",
+    "D4985",
+    "D5356",
+    "D5380"
+   ],
+   "files": [
+    "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/producer/results/production/archived-mt.json.gz",
+    "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/producer/results/production/archived-mu1.json.gz",
+    "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/producer/results/summary.json.gz",
+    "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/producer/results/variations/archived-mt-quad_m48_m4_64.json.gz",
+    "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/producer/results/variations/archived-mu1-quad_m48_m4_64.json.gz",
+    "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/review/results/blinded_predictions.json.gz",
+    "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/review/results/post_unblind_audit.json.gz",
+    "benchmarks/gg-closed-higgs-open-top-abelian-vertex/results.json"
+   ],
+   "hits_at_12_digits": 168,
+   "source": "release scan (same mechanism, not listed by the certification)",
+   "other_orders_distinct": true
+  },
+  {
+   "graph": "D5354",
+   "tags": [
+    "D5354|raw|mu2=1|-1|re"
+   ],
+   "other_value": "-2.4836493515247750563e-9",
+   "other_sign": "same",
+   "digits": 15.27,
+   "partners": [
+    "D4959",
+    "D4985",
+    "D5356",
+    "D5380"
+   ],
+   "files": [
+    "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/producer/results/production/archived-mt.json.gz",
+    "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/producer/results/production/archived-mu1.json.gz",
+    "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/producer/results/summary.json.gz",
+    "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/producer/results/variations/archived-mt-quad_m48_m4_64.json.gz",
+    "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/producer/results/variations/archived-mu1-quad_m48_m4_64.json.gz",
+    "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/review/results/blinded_predictions.json.gz",
+    "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/review/results/post_unblind_audit.json.gz",
+    "benchmarks/gg-closed-higgs-open-top-abelian-vertex/results.json"
+   ],
+   "hits_at_12_digits": 168,
+   "source": "release scan (same mechanism, not listed by the certification)",
+   "other_orders_distinct": true
+  },
+  {
+   "graph": "D5354",
+   "tags": [
+    "D5354|raw|mu=mt|-1|re"
+   ],
+   "other_value": "-2.4836493515247750563e-9",
+   "other_sign": "same",
+   "digits": 15.27,
+   "partners": [
+    "D4959",
+    "D4985",
+    "D5356",
+    "D5380"
+   ],
+   "files": [
+    "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/producer/results/production/archived-mt.json.gz",
+    "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/producer/results/production/archived-mu1.json.gz",
+    "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/producer/results/summary.json.gz",
+    "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/producer/results/variations/archived-mt-quad_m48_m4_64.json.gz",
+    "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/producer/results/variations/archived-mu1-quad_m48_m4_64.json.gz",
+    "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/review/results/blinded_predictions.json.gz",
+    "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/review/results/post_unblind_audit.json.gz",
+    "benchmarks/gg-closed-higgs-open-top-abelian-vertex/results.json"
+   ],
+   "hits_at_12_digits": 168,
+   "source": "release scan (same mechanism, not listed by the certification)",
+   "other_orders_distinct": true
+  },
+  {
+   "graph": "D5385",
+   "tags": [
+    "D5385|exp|mu2=1|-1|re"
+   ],
+   "other_value": "-2.4836493515247750563e-9",
+   "other_sign": "same",
+   "digits": 15.27,
+   "partners": [
+    "D4959",
+    "D4985",
+    "D5356",
+    "D5380"
+   ],
+   "files": [
+    "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/producer/results/production/archived-mt.json.gz",
+    "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/producer/results/production/archived-mu1.json.gz",
+    "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/producer/results/summary.json.gz",
+    "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/producer/results/variations/archived-mt-quad_m48_m4_64.json.gz",
+    "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/producer/results/variations/archived-mu1-quad_m48_m4_64.json.gz",
+    "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/review/results/blinded_predictions.json.gz",
+    "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/review/results/post_unblind_audit.json.gz",
+    "benchmarks/gg-closed-higgs-open-top-abelian-vertex/results.json"
+   ],
+   "hits_at_12_digits": 168,
+   "source": "release scan (same mechanism, not listed by the certification)",
+   "other_orders_distinct": true
+  },
+  {
+   "graph": "D5385",
+   "tags": [
+    "D5385|exp|mu=mt|-1|re"
+   ],
+   "other_value": "-2.4836493515247750563e-9",
+   "other_sign": "same",
+   "digits": 15.27,
+   "partners": [
+    "D4959",
+    "D4985",
+    "D5356",
+    "D5380"
+   ],
+   "files": [
+    "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/producer/results/production/archived-mt.json.gz",
+    "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/producer/results/production/archived-mu1.json.gz",
+    "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/producer/results/summary.json.gz",
+    "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/producer/results/variations/archived-mt-quad_m48_m4_64.json.gz",
+    "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/producer/results/variations/archived-mu1-quad_m48_m4_64.json.gz",
+    "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/review/results/blinded_predictions.json.gz",
+    "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/review/results/post_unblind_audit.json.gz",
+    "benchmarks/gg-closed-higgs-open-top-abelian-vertex/results.json"
+   ],
+   "hits_at_12_digits": 168,
+   "source": "release scan (same mechanism, not listed by the certification)",
+   "other_orders_distinct": true
+  },
+  {
+   "graph": "D5385",
+   "tags": [
+    "D5385|raw|mu2=1|-1|re"
+   ],
+   "other_value": "-2.4836493515247750563e-9",
+   "other_sign": "same",
+   "digits": 15.27,
+   "partners": [
+    "D4959",
+    "D4985",
+    "D5356",
+    "D5380"
+   ],
+   "files": [
+    "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/producer/results/production/archived-mt.json.gz",
+    "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/producer/results/production/archived-mu1.json.gz",
+    "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/producer/results/summary.json.gz",
+    "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/producer/results/variations/archived-mt-quad_m48_m4_64.json.gz",
+    "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/producer/results/variations/archived-mu1-quad_m48_m4_64.json.gz",
+    "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/review/results/blinded_predictions.json.gz",
+    "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/review/results/post_unblind_audit.json.gz",
+    "benchmarks/gg-closed-higgs-open-top-abelian-vertex/results.json"
+   ],
+   "hits_at_12_digits": 168,
+   "source": "release scan (same mechanism, not listed by the certification)",
+   "other_orders_distinct": true
+  },
+  {
+   "graph": "D5385",
+   "tags": [
+    "D5385|raw|mu=mt|-1|re"
+   ],
+   "other_value": "-2.4836493515247750563e-9",
+   "other_sign": "same",
+   "digits": 15.27,
+   "partners": [
+    "D4959",
+    "D4985",
+    "D5356",
+    "D5380"
+   ],
+   "files": [
+    "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/producer/results/production/archived-mt.json.gz",
+    "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/producer/results/production/archived-mu1.json.gz",
+    "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/producer/results/summary.json.gz",
+    "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/producer/results/variations/archived-mt-quad_m48_m4_64.json.gz",
+    "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/producer/results/variations/archived-mu1-quad_m48_m4_64.json.gz",
+    "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/review/results/blinded_predictions.json.gz",
+    "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/review/results/post_unblind_audit.json.gz",
+    "benchmarks/gg-closed-higgs-open-top-abelian-vertex/results.json"
+   ],
+   "hits_at_12_digits": 168,
+   "source": "release scan (same mechanism, not listed by the certification)",
+   "other_orders_distinct": true
+  },
+  {
+   "graph": "D5472",
+   "tags": [
+    "D5472|exp|mu2=1|-1|re"
+   ],
+   "other_value": "-5.6269722418574262923e-9",
+   "other_sign": "same",
+   "digits": 14.71,
+   "partners": [
+    "D4934",
+    "D4987",
+    "D5477",
+    "D5499"
+   ],
+   "files": [
+    "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/producer/results/production/archived-mt.json.gz",
+    "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/producer/results/production/archived-mu1.json.gz",
+    "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/producer/results/summary.json.gz",
+    "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/producer/results/variations/archived-mt-quad_m48_m4_64.json.gz",
+    "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/producer/results/variations/archived-mu1-quad_m48_m4_64.json.gz",
+    "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/review/results/blinded_predictions.json.gz",
+    "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/review/results/post_unblind_audit.json.gz",
+    "benchmarks/gg-closed-higgs-open-top-abelian-vertex/results.json"
+   ],
+   "hits_at_12_digits": 168,
+   "source": "release scan (same mechanism, not listed by the certification)",
+   "other_orders_distinct": true
+  },
+  {
+   "graph": "D5472",
+   "tags": [
+    "D5472|exp|mu=mt|-1|re"
+   ],
+   "other_value": "-5.6269722418574262923e-9",
+   "other_sign": "same",
+   "digits": 14.71,
+   "partners": [
+    "D4934",
+    "D4987",
+    "D5477",
+    "D5499"
+   ],
+   "files": [
+    "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/producer/results/production/archived-mt.json.gz",
+    "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/producer/results/production/archived-mu1.json.gz",
+    "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/producer/results/summary.json.gz",
+    "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/producer/results/variations/archived-mt-quad_m48_m4_64.json.gz",
+    "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/producer/results/variations/archived-mu1-quad_m48_m4_64.json.gz",
+    "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/review/results/blinded_predictions.json.gz",
+    "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/review/results/post_unblind_audit.json.gz",
+    "benchmarks/gg-closed-higgs-open-top-abelian-vertex/results.json"
+   ],
+   "hits_at_12_digits": 168,
+   "source": "release scan (same mechanism, not listed by the certification)",
+   "other_orders_distinct": true
+  },
+  {
+   "graph": "D5472",
+   "tags": [
+    "D5472|raw|mu2=1|-1|re"
+   ],
+   "other_value": "-5.6269722418574262923e-9",
+   "other_sign": "same",
+   "digits": 14.71,
+   "partners": [
+    "D4934",
+    "D4987",
+    "D5477",
+    "D5499"
+   ],
+   "files": [
+    "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/producer/results/production/archived-mt.json.gz",
+    "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/producer/results/production/archived-mu1.json.gz",
+    "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/producer/results/summary.json.gz",
+    "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/producer/results/variations/archived-mt-quad_m48_m4_64.json.gz",
+    "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/producer/results/variations/archived-mu1-quad_m48_m4_64.json.gz",
+    "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/review/results/blinded_predictions.json.gz",
+    "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/review/results/post_unblind_audit.json.gz",
+    "benchmarks/gg-closed-higgs-open-top-abelian-vertex/results.json"
+   ],
+   "hits_at_12_digits": 168,
+   "source": "release scan (same mechanism, not listed by the certification)",
+   "other_orders_distinct": true
+  },
+  {
+   "graph": "D5472",
+   "tags": [
+    "D5472|raw|mu=mt|-1|re"
+   ],
+   "other_value": "-5.6269722418574262923e-9",
+   "other_sign": "same",
+   "digits": 14.71,
+   "partners": [
+    "D4934",
+    "D4987",
+    "D5477",
+    "D5499"
+   ],
+   "files": [
+    "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/producer/results/production/archived-mt.json.gz",
+    "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/producer/results/production/archived-mu1.json.gz",
+    "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/producer/results/summary.json.gz",
+    "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/producer/results/variations/archived-mt-quad_m48_m4_64.json.gz",
+    "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/producer/results/variations/archived-mu1-quad_m48_m4_64.json.gz",
+    "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/review/results/blinded_predictions.json.gz",
+    "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/review/results/post_unblind_audit.json.gz",
+    "benchmarks/gg-closed-higgs-open-top-abelian-vertex/results.json"
+   ],
+   "hits_at_12_digits": 168,
+   "source": "release scan (same mechanism, not listed by the certification)",
+   "other_orders_distinct": true
+  },
+  {
+   "graph": "D5503",
+   "tags": [
+    "D5503|exp|mu2=1|-1|re"
+   ],
+   "other_value": "-5.6269722418574262923e-9",
+   "other_sign": "same",
+   "digits": 14.71,
+   "partners": [
+    "D4934",
+    "D4987",
+    "D5477",
+    "D5499"
+   ],
+   "files": [
+    "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/producer/results/production/archived-mt.json.gz",
+    "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/producer/results/production/archived-mu1.json.gz",
+    "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/producer/results/summary.json.gz",
+    "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/producer/results/variations/archived-mt-quad_m48_m4_64.json.gz",
+    "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/producer/results/variations/archived-mu1-quad_m48_m4_64.json.gz",
+    "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/review/results/blinded_predictions.json.gz",
+    "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/review/results/post_unblind_audit.json.gz",
+    "benchmarks/gg-closed-higgs-open-top-abelian-vertex/results.json"
+   ],
+   "hits_at_12_digits": 168,
+   "source": "release scan (same mechanism, not listed by the certification)",
+   "other_orders_distinct": true
+  },
+  {
+   "graph": "D5503",
+   "tags": [
+    "D5503|exp|mu=mt|-1|re"
+   ],
+   "other_value": "-5.6269722418574262923e-9",
+   "other_sign": "same",
+   "digits": 14.71,
+   "partners": [
+    "D4934",
+    "D4987",
+    "D5477",
+    "D5499"
+   ],
+   "files": [
+    "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/producer/results/production/archived-mt.json.gz",
+    "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/producer/results/production/archived-mu1.json.gz",
+    "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/producer/results/summary.json.gz",
+    "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/producer/results/variations/archived-mt-quad_m48_m4_64.json.gz",
+    "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/producer/results/variations/archived-mu1-quad_m48_m4_64.json.gz",
+    "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/review/results/blinded_predictions.json.gz",
+    "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/review/results/post_unblind_audit.json.gz",
+    "benchmarks/gg-closed-higgs-open-top-abelian-vertex/results.json"
+   ],
+   "hits_at_12_digits": 168,
+   "source": "release scan (same mechanism, not listed by the certification)",
+   "other_orders_distinct": true
+  },
+  {
+   "graph": "D5503",
+   "tags": [
+    "D5503|raw|mu2=1|-1|re"
+   ],
+   "other_value": "-5.6269722418574262923e-9",
+   "other_sign": "same",
+   "digits": 14.71,
+   "partners": [
+    "D4934",
+    "D4987",
+    "D5477",
+    "D5499"
+   ],
+   "files": [
+    "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/producer/results/production/archived-mt.json.gz",
+    "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/producer/results/production/archived-mu1.json.gz",
+    "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/producer/results/summary.json.gz",
+    "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/producer/results/variations/archived-mt-quad_m48_m4_64.json.gz",
+    "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/producer/results/variations/archived-mu1-quad_m48_m4_64.json.gz",
+    "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/review/results/blinded_predictions.json.gz",
+    "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/review/results/post_unblind_audit.json.gz",
+    "benchmarks/gg-closed-higgs-open-top-abelian-vertex/results.json"
+   ],
+   "hits_at_12_digits": 168,
+   "source": "release scan (same mechanism, not listed by the certification)",
+   "other_orders_distinct": true
+  },
+  {
+   "graph": "D5503",
+   "tags": [
+    "D5503|raw|mu=mt|-1|re"
+   ],
+   "other_value": "-5.6269722418574262923e-9",
+   "other_sign": "same",
+   "digits": 14.71,
+   "partners": [
+    "D4934",
+    "D4987",
+    "D5477",
+    "D5499"
+   ],
+   "files": [
+    "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/producer/results/production/archived-mt.json.gz",
+    "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/producer/results/production/archived-mu1.json.gz",
+    "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/producer/results/summary.json.gz",
+    "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/producer/results/variations/archived-mt-quad_m48_m4_64.json.gz",
+    "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/producer/results/variations/archived-mu1-quad_m48_m4_64.json.gz",
+    "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/review/results/blinded_predictions.json.gz",
+    "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/review/results/post_unblind_audit.json.gz",
+    "benchmarks/gg-closed-higgs-open-top-abelian-vertex/results.json"
+   ],
+   "hits_at_12_digits": 168,
+   "source": "release scan (same mechanism, not listed by the certification)",
+   "other_orders_distinct": true
+  }
+ ],
+ "shared_value_pairs": [
+  {
+   "kind": "orientation",
+   "graphs": [
+    "D2960",
+    "D2984"
+   ],
+   "statement": "closed-top-loop orientation pair D2960 = D2984: bit-identical published values (distinct graph IDs, identical exported words, loop map = overall momentum reversal); count both graphs; never present one as an independent check of the other"
+  },
+  {
+   "kind": "orientation",
+   "graphs": [
+    "D3224",
+    "D3248"
+   ],
+   "statement": "closed-top-loop orientation pair D3224 = D3248: bit-identical published values (distinct graph IDs, identical exported words, loop map = overall momentum reversal); count both graphs; never present one as an independent check of the other"
+  },
+  {
+   "kind": "orientation",
+   "graphs": [
+    "D5074",
+    "D5232"
+   ],
+   "statement": "closed-top-loop orientation pair D5074 = D5232: bit-identical published values (distinct graph IDs, identical exported words, loop map = overall momentum reversal); count both graphs; never present one as an independent check of the other"
+  },
+  {
+   "kind": "orientation",
+   "graphs": [
+    "D5146",
+    "D5242"
+   ],
+   "statement": "closed-top-loop orientation pair D5146 = D5242: bit-identical published values (distinct graph IDs, identical exported words, loop map = overall momentum reversal); count both graphs; never present one as an independent check of the other"
+  },
+  {
+   "kind": "orientation",
+   "graphs": [
+    "D5354",
+    "D5385"
+   ],
+   "statement": "closed-top-loop orientation pair D5354 = D5385: bit-identical published values (distinct graph IDs, identical exported words, loop map = overall momentum reversal); count both graphs; never present one as an independent check of the other"
+  },
+  {
+   "kind": "orientation",
+   "graphs": [
+    "D5472",
+    "D5503"
+   ],
+   "statement": "closed-top-loop orientation pair D5472 = D5503: bit-identical published values (distinct graph IDs, identical exported words, loop map = overall momentum reversal); count both graphs; never present one as an independent check of the other"
+  },
+  {
+   "kind": "orientation",
+   "graphs": [
+    "D2750",
+    "D2753"
+   ],
+   "statement": "closed-top-loop orientation pair D2750 = D2753: bit-identical published values (distinct graph IDs, identical exported words, loop map = overall momentum reversal); count both graphs; never present one as an independent check of the other"
+  },
+  {
+   "kind": "orientation",
+   "graphs": [
+    "D674",
+    "D677"
+   ],
+   "statement": "closed-top-loop orientation pair D674 = D677: bit-identical published values (distinct graph IDs, identical exported words, loop map = overall momentum reversal); count both graphs; never present one as an independent check of the other"
+  }
+ ]
+}
