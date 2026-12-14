@@ -1,0 +1,90 @@
+{
+ "failed_or_unmet_first": [
+  "Zero overlap: D5628 and D5644 are both release_zero_overlap. The certification scanned all 6,423 tracked blobs (4732 plain, 1682 gzip, 9 xz, 0 bz2; 2,642,259,918 bytes decoded; synthetic controls 4/4 and real plain / gzip / xz positive controls fired) at 9638c682, which is exactly the base of this commit: 0 strict (>= 16-digit) and 0 near (>= 12-digit) matches at any chart, order or part, 0 pole-order matches (no allow-list entry needed), 0 matches against the concurrently released D3656, D1276 and D3447, and 0 intra-batch cross-graph coincidences. The verifier's repository guard re-checks every benchmark value table at 12 digits.",
+  "Precision rescue of the two Wave 5 holds: both graphs were held from benchmarks/symanzik-wave5-36graphs-zero-overlap for precision (eps^0 u_rel 8.464e-3 for D5628 and 8.503e-3 for D5644 in raw|mu=mt, above the 1e-3 cut). Wave 6 refitted two FamHeavy sunrise-type bank masters (alias errors near 1e-14.7, from 1e-8.7); the published values reach eps^0 u_rel 2.1950e-07 (D5628) and 2.1830e-07 (D5644), worst chart raw|mu=mt, on the published three-significant-digit u_abs, and agree with the Wave 5 values within 6.917e-44 (D5628) and 6.912e-44 (D5644) of the combined uncertainty. That package's record of the hold is historical and is left unchanged; this package supersedes it.",
+  "Precision: all 80 chart x order entries (eps^-8..+1) carry the certified strict three-significant-digit outward u_abs and zero flags (0/160 shortfalls, 0 zero-floor violations; 24 exact-zero entries carry u_abs = 0). The producer's eps^0 u_rel 2.1797e-7 was computed on the unrounded six-digit diagnostic; on the published u_abs the maximum is 2.1950e-07 (D5628) and 2.1830e-07 (D5644).",
+  "The two graphs share one numerator exporter and one RustRed reduction (21 masters each) but are pairwise distinct: no value of one lies within the combined u_abs of the other at any chart, order or part (eps^0 separated by at least 2.542e+06 x the combined u_abs).",
+  "Scope: single archived 500 GeV point; single numerator exporter; fresh primes 900 and 901 share the RustRed reduction checkpoint (no independent IBP solver); single RustFlow engine; no master bank shipped; one producer (GPT 6.3 Astra) with fresh-context cross-model certification (Claude Opus 5.5), no second independent production of these two graphs. The release packaging is a separate Claude Opus 5.5 session from the certification.",
+  "Certifier strings carried with internal workspace aliases and gate codes reworded (meaning unchanged): 1 strings reworded; the standing labels are verbatim and pinned in verify.py.",
+  "Dashboard not updated by this commit (by design): 2 pending moves for the dashboard steward after the moves of benchmarks/m8fe7-d3656-d1276-2graphs, benchmarks/m5a08-d3447-rescue-1graph; public two-loop 2,908 -> 2,910 / 4,482 (64.9%), open 1,574 -> 1,572."
+ ],
+ "schema": "wave6-mdb2f-d5628-d5644-2graphs/manifest/v1",
+ "producer_model": "GPT 6.3 Astra",
+ "independent_producer_models": [],
+ "reviewer_models": [
+  "Claude Opus 5.5"
+ ],
+ "release_steward_model": "Claude Opus 5.5",
+ "base_revision": "9638c682d67c330bf02cf9ff39e58194f0293bff",
+ "overlap_scan_revision": "9638c682d67c330bf02cf9ff39e58194f0293bff",
+ "certification_scan_revision": "9638c682d67c330bf02cf9ff39e58194f0293bff",
+ "verdict": "2/2 certified: 2 release_zero_overlap (D5628, D5644), 0 release_shared_pole_allowlist, 0 withhold",
+ "inputs_sha256": {
+  "certification_milestone": "aaaa1655536ea6d2dc919340e45f126ea2a6ad019642fb7683a2770f85d4c814",
+  "certified_release_manifest": "cfec2aa9115bfc46e385383cbe8b6184bff491f82832482591ca773b2db63acf",
+  "certification_overlap_scan": "215f8e31d40bf5bd875851c917e03cbaa3721e6a4d8155996c78e34c3b9154fe",
+  "certification_hkc_recheck": "9b6c646bb417b03f799de6ffaf1d96c86ea4d848cc9188abd76dd20dd71ed8f3",
+  "producer_wave6_milestone": "4c5a25b4b7f6de8bf6f2c6ddba14520db34d848d448d22b9ff77f810054d4133",
+  "producer_results_wave6_zero_overlap": "b8e36e3527756cf74780b5bdd57fa058f25d99747fc5bc208119e1605b2f2f19"
+ },
+ "inputs_note": "none of the pinned inputs is shipped; central values, route_AB, u_abs, the diagnostic u_abs and zero flags are verbatim from the certified manifest (exact parity with the producer result file); master banks are not shipped",
+ "certifier_string_rewording": {
+  "count": 1,
+  "rule": "internal workspace aliases and gate codes reworded in certifier strings; meaning unchanged"
+ },
+ "standing_labels": [
+  "Bare, gauge-dependent single-graph Born interference at archived500 only (4 charts exp|raw x mu=mt|mu2=1, eps^-8..+1). No channel totals or counterterms.",
+  "One numerator exporter and one RustRed reduction shared by both graphs; fresh primes 900/901 re-probed (14,532 residues, 0 mismatches). No independent IBP reduction.",
+  "Single RustFlow engine family for masters; fits A and B are not independent solvers. Master reuse relies on exact Symanzik (U,F) keys; 3 one-loop-product masters agree with closed forms to ~1e-68.",
+  "Keep three significant digits of u_abs; digits beyond u_abs are informational."
+ ],
+ "graph_standing_labels": {
+  "D5628": [
+   "Disposition: release_zero_overlap. Zero overlaps at >= 16 digits and at 12-16 digits across all 6423 tracked blobs at HEAD 9638c682 (including the D3656/D1276/D3447 packages).",
+   "Worst eps^0 u_rel on published three-significant-digit u_abs is 2.1950e-7, far below the 1e-3 release cut on all four charts.",
+   "Previously held in Wave 5 (eps^0 u_rel 8.46e-3); Wave 6 replaced two FamHeavy sunrise-type bank masters with alias errors near 1e-14.7 (from 1e-8.7). Values agree with Wave 5 within 7e-44 of the combined uncertainty."
+  ],
+  "D5644": [
+   "Disposition: release_zero_overlap. Zero overlaps at >= 16 digits and at 12-16 digits across all 6423 tracked blobs at HEAD 9638c682 (including the D3656/D1276/D3447 packages).",
+   "Worst eps^0 u_rel on published three-significant-digit u_abs is 2.1830e-7, far below the 1e-3 release cut on all four charts.",
+   "Previously held in Wave 5 (eps^0 u_rel 8.46e-3); Wave 6 replaced two FamHeavy sunrise-type bank masters with alias errors near 1e-14.7 (from 1e-8.7). Values agree with Wave 5 within 7e-44 of the combined uncertainty."
+  ]
+ },
+ "P4_allow_list": {
+  "D5628": {
+   "disposition": "release_zero_overlap",
+   "allowed_orders": [],
+   "allowed_parts": [],
+   "finite_overlap_allowed": false,
+   "links": [],
+   "per_chart_entries": []
+  },
+  "D5644": {
+   "disposition": "release_zero_overlap",
+   "allowed_orders": [],
+   "allowed_parts": [],
+   "finite_overlap_allowed": false,
+   "links": [],
+   "per_chart_entries": []
+  }
+ },
+ "P4_allow_list_release_time_additions": [],
+ "guard_allow_list_normalised": {},
+ "release_allow_list_note": "binding: this package has no allow-list; any repository match of its values at 12 or more significant digits, at any order or part, is a failure; finite orders (eps^0, eps^+1) are never allow-listed",
+ "intra_batch_disclosures": [],
+ "graph_values_sha256": {
+  "5bfca7a2f77d95ce9407fe8b261dcd71": {
+   "gg-two_loop_born-0": "65ba84512df60e5121a45a399e4116c8538b84ed20237e027d961faf307bdf84"
+  },
+  "9f291eb3882f81c420a48b18d3feae37": {
+   "gg-two_loop_born-0": "f885a75110fad9ed6cea8b057d7658f7c2cc3cf7bf49db7bd0d7b51617cea465"
+  }
+ },
+ "files_sha256": {
+  "README.md": "6d970b4cb68fd09b18e146f012baa7087c6551de6b04e8bd9158e62c832da354",
+  "results.json": "c25c6f74a3dc947999346cbe77071e611d83bdc2957a784dd3805400b8153aa8",
+  "identity.json": "2541d02142bf419e91e803b4389eae70143ceb5de4890e1ac09a1bcf73bea8bd",
+  "catalogue_entries.json": "5925469531f3873c2d856a9cc045af011e93a330cbd9e4f2d5625462395925d3",
+  "verify.py": "4cd51e0610adfacb14154223d80f6d5ad472f20c9cac48e099dd4bb4a2929593"
+ }
+}

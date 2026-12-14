@@ -1,0 +1,119 @@
+{
+ "failed_or_unmet_first": [
+  "Zero overlap: D5628 and D5644 are both release_zero_overlap. The certification scanned all 6,423 tracked blobs (4732 plain, 1682 gzip, 9 xz, 0 bz2; 2,642,259,918 bytes decoded; synthetic controls 4/4 and real plain / gzip / xz positive controls fired) at 9638c682, which is exactly the base of this commit: 0 strict (>= 16-digit) and 0 near (>= 12-digit) matches at any chart, order or part, 0 pole-order matches (no allow-list entry needed), 0 matches against the concurrently released D3656, D1276 and D3447, and 0 intra-batch cross-graph coincidences. The verifier's repository guard re-checks every benchmark value table at 12 digits.",
+  "Precision rescue of the two Wave 5 holds: both graphs were held from benchmarks/symanzik-wave5-36graphs-zero-overlap for precision (eps^0 u_rel 8.464e-3 for D5628 and 8.503e-3 for D5644 in raw|mu=mt, above the 1e-3 cut). Wave 6 refitted two FamHeavy sunrise-type bank masters (alias errors near 1e-14.7, from 1e-8.7); the published values reach eps^0 u_rel 2.1950e-07 (D5628) and 2.1830e-07 (D5644), worst chart raw|mu=mt, on the published three-significant-digit u_abs, and agree with the Wave 5 values within 6.917e-44 (D5628) and 6.912e-44 (D5644) of the combined uncertainty. That package's record of the hold is historical and is left unchanged; this package supersedes it.",
+  "Precision: all 80 chart x order entries (eps^-8..+1) carry the certified strict three-significant-digit outward u_abs and zero flags (0/160 shortfalls, 0 zero-floor violations; 24 exact-zero entries carry u_abs = 0). The producer's eps^0 u_rel 2.1797e-7 was computed on the unrounded six-digit diagnostic; on the published u_abs the maximum is 2.1950e-07 (D5628) and 2.1830e-07 (D5644).",
+  "The two graphs share one numerator exporter and one RustRed reduction (21 masters each) but are pairwise distinct: no value of one lies within the combined u_abs of the other at any chart, order or part (eps^0 separated by at least 2.542e+06 x the combined u_abs).",
+  "Scope: single archived 500 GeV point; single numerator exporter; fresh primes 900 and 901 share the RustRed reduction checkpoint (no independent IBP solver); single RustFlow engine; no master bank shipped; one producer (GPT 6.3 Astra) with fresh-context cross-model certification (Claude Opus 5.5), no second independent production of these two graphs. The release packaging is a separate Claude Opus 5.5 session from the certification.",
+  "Certifier strings carried with internal workspace aliases and gate codes reworded (meaning unchanged): 1 strings reworded; the standing labels are verbatim and pinned in verify.py.",
+  "Dashboard not updated by this commit (by design): 2 pending moves for the dashboard steward after the moves of benchmarks/m8fe7-d3656-d1276-2graphs, benchmarks/m5a08-d3447-rescue-1graph; public two-loop 2,908 -> 2,910 / 4,482 (64.9%), open 1,574 -> 1,572."
+ ],
+ "schema": "wave6-mdb2f-d5628-d5644-2graphs/identity/v1",
+ "key": "(stable_id, cell); display names are per cell",
+ "families": [
+  "Mdb2f06aa16"
+ ],
+ "base_revision": "9638c682d67c330bf02cf9ff39e58194f0293bff",
+ "overlap_scan_revision": "9638c682d67c330bf02cf9ff39e58194f0293bff",
+ "certification_scan_revision": "9638c682d67c330bf02cf9ff39e58194f0293bff",
+ "new_graph_count": 2,
+ "family_census": {
+  "gg-two_loop_born-0/Mdb2f06aa16": {
+   "dashboard_n_l0_graphs_of_family_in_cell": 102,
+   "public_before_this_package": 58,
+   "this_package": 2,
+   "public_after": 60,
+   "open_after": 42
+  }
+ },
+ "dashboard_counts": {
+  "dashboard_snapshot_complete": 2905,
+  "pending_moves_of_previous_packages": [
+   {
+    "package": "benchmarks/m8fe7-d3656-d1276-2graphs",
+    "graphs": 2,
+    "cells": {
+     "gg-two_loop_born-0": 2
+    }
+   },
+   {
+    "package": "benchmarks/m5a08-d3447-rescue-1graph",
+    "graphs": 1,
+    "cells": {
+     "gg-two_loop_born-0": 1
+    }
+   }
+  ],
+  "before": {
+   "total_complete": 2908,
+   "total_graphs": 4482,
+   "open": 1574,
+   "cells": {
+    "gg-two_loop_born-0": [
+     1935,
+     3313
+    ],
+    "qqbar-two_loop_born-0": [
+     443,
+     639
+    ]
+   }
+  },
+  "after": {
+   "total_complete": 2910,
+   "total_graphs": 4482,
+   "open": 1572,
+   "cells": {
+    "gg-two_loop_born-0": [
+     1937,
+     3313
+    ],
+    "qqbar-two_loop_born-0": [
+     443,
+     639
+    ]
+   }
+  },
+  "public_two_loop": {
+   "complete_before": 2908,
+   "complete_after": 2910,
+   "total": 4482
+  },
+  "cells": {
+   "gg-two_loop_born-0": {
+    "new": 2,
+    "complete_before": 1935,
+    "complete_after": 1937,
+    "total": 3313
+   }
+  },
+  "unchanged": {
+   "n_l^1 (gg-two_loop_born-1 + qqbar-two_loop_born-1)": [
+    530,
+    530
+   ]
+  }
+ },
+ "previously_published_keys": {
+  "graphs": 0,
+  "note": "every key is not_started in the dashboard tables at the base revision, not in any pending package, and no tracked value table holds a record under these keys"
+ },
+ "graphs": [
+  {
+   "display_name": "D5628",
+   "stable_id": "5bfca7a2f77d95ce9407fe8b261dcd71",
+   "cell": "gg-two_loop_born-0",
+   "integral_family": "Mdb2f06aa16",
+   "integral_chart": "FamBeamHeavy",
+   "status_at_base_revision": "not_started"
+  },
+  {
+   "display_name": "D5644",
+   "stable_id": "9f291eb3882f81c420a48b18d3feae37",
+   "cell": "gg-two_loop_born-0",
+   "integral_family": "Mdb2f06aa16",
+   "integral_chart": "FamBeamHeavy",
+   "status_at_base_revision": "not_started"
+  }
+ ]
+}
