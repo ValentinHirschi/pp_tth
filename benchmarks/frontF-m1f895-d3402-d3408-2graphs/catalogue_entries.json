@@ -1,0 +1,94 @@
+{
+ "failed_or_unmet_first": [
+  "Rescue of two graphs previously withheld at eps^0 u_rel > 1e-3 in benchmarks/frontF-wave2-m1f895-6graphs: D3402 and D3408 now certify at 8.1578e-07 and 4.3815e-07; this closes 8/8 of the 6-line M1f895bd8b0 Front F set.",
+  "Release-time allow-list additions (disclosed, not hidden): the certification scanned fc30cbbc, before benchmarks/frontF-wave4-12graphs-m196db-m7eb6 (a547f750) and before this release. The re-scan finds new pole-order matches, each resolved to a distinct, non-isomorphic partner and added in P4_allow_list_release_time_additions: D3402/D3463 (M7eb61ca3e7, eps^-2 re); D3402/D3457 (M9eb936c31b, eps^-2 re). Finite parts are never shared (eps^0 separated by at least 6.819e+4 x the combined u_abs).",
+  "Release-time overlap re-scan at a547f750 (the base of this release; it includes benchmarks/frontF-wave4-12graphs-m196db-m7eb6): one linear pass over 6,359 tracked files (4668 plain, 1682 gz, 9 xz; 2,638,321,640 bytes decoded, 0 read errors), tuple keys (decimal exponent, 11-digit prefix), Re and Im separately, every chart and order eps^-8..+1, all 59 graphs of the release at once; synthetic (plain, gzip, xz, bzip2, x10 mantissa) and real-container (plain, gzip, xz) positive controls fired. This package: 520 token matches at 12 or more digits (164 at 16 or more), all at pole orders and all inside the normalised allow-list; 0 eps^0 / eps^+1 matches; 0 numerical-zero-order matches; 0 undocumented matches.",
+  "Precision: worst eps^0 u_rel (max over the four charts) is 8.1578e-07 (D3402); every graph is at or below the 1e-3 release cut. Outward u_abs: all 80 chart x order entries carry the certified three-significant-digit outward u_abs and zero flags (value parity with the producer: 0 differences; 0 shortfalls; 0 zero-floor violations).",
+  "Dashboard not updated by this commit (by design): 2 pending moves for the dashboard steward after the moves of frontF-wave3-mc49b-4graphs, frontF-wave4-12graphs-m196db-m7eb6; public two-loop 2,834 -> 2,836 / 4,482 (63.3%), open 1,648 -> 1,646."
+ ],
+ "schema": "frontF-m1f895-d3402-d3408-2graphs/catalogue-entries/v1",
+ "note": "2 bare single-graph two-loop n_l^0 gg Born interferences at the archived 500 GeV event, cell gg-two_loop_born-0: D3402 and D3408 of M1f895bd8b0 (FamId), 6 lines.",
+ "sources": [
+  {
+   "id": "frontF-m1f895-d3402-d3408-2graphs-readme",
+   "title": "Front F M1f895bd8b0 rescue: D3402 and D3408 (gg, closes 8/8 of the 6-line set; shared eps^-2 / eps^-1 Re poles allow-listed) \u00b7 README",
+   "path": "benchmarks/frontF-m1f895-d3402-d3408-2graphs/README.md",
+   "revision": null
+  }
+ ],
+ "labels": {
+  "producer_model": "Claude Opus 5.5",
+  "reviewer_models": [
+   "Gemini 4 Neon"
+  ],
+  "credits": {
+   "producer": "Claude Opus 5.5 (Front D wave 4 precision rescue: RustRed reductions, RustFlow masters with exact Symanzik (U, F) reuse, hkc_v2 contraction)",
+   "independent_cross_model_certification": "Gemini 4 Neon (independent fresh-context cross-model certification at fc30cbbc: 2/2 release_shared_pole_allowlist, 0 withhold)",
+   "release_packaging": "Claude Opus 5.5",
+   "clean_room_numerator_checks": "none (single numerator exporter)"
+  },
+  "verdict": "2/2 release_shared_pole_allowlist, 0 withhold",
+  "release_authorization": "AUTHORIZED for public benchmark release by the independent cross-model certification of Gemini 4 Neon (2/2 release_shared_pole_allowlist, 0 withhold), with the certified allow-list and all 9 required standing labels carried verbatim (worker tags removed), re-scanned at a547f750 by the release steward.",
+  "standing_labels": [
+   "Bare, gauge-dependent single-graph full SU(3) Born interference 2 sum_{spins,colours} B^* M_G in GeV^-2 at archived500 only (m_t = binary64(173.3) GeV, unit couplings g_s = y_t = 1, 't Hooft-Veltman D_s = D = 4 - 2 eps, Feynman gauge). No channel totals, counterterms, or other kinematic points; uncertainties exclude upstream binary64 kinematic rounding.",
+   "One numerator exporter; stored fresh primes 900 and 901 share the RustRed reduction checkpoint; no independent IBP solver.",
+   "Single pure-HEPKit RustFlow engine (zero banned binary64 bank files consumed; all consumed masters verified from clean RustFlow sources under exact Symanzik (U, F) keys; 7/7 factorizable and massless Gamma masters verified analytically to 30-118 digits). Fits A and B do not constitute independent solver validation.",
+   "Master reads are restricted to the certified window eps^-4..+3. Keep three-significant-digit outward u_abs and numerical_zero flags in all four charts from u_abs_outward_3sig_eps_m8_p1 in this manifest (0/152 residual shortfalls). Digits beyond u_abs are informational; entries flagged numerical_zero carry no physical precision.",
+   "No master bank is shipped in the public benchmark packages (provenance digests only).",
+   "Published orders eps^-8..+1 in all four charts (eps^-8..-3 are diagnostic numerical zeros; genuine orders eps^-2..+1). Worst certified eps^0 u_rel is 8.1578e-7 (D3402) and 4.3815e-7 (D3408), well below the 1e-3 release cut, rescuing both graphs previously withheld at >1e-3 in benchmarks/frontF-wave2-m1f895-6graphs.",
+   "Closes 8/8 (100.0%) of the 6-line M1f895bd8b0 Front F wave-2+rescue set (D3385, D3390, D3434, D3455, D3480, D3483 + D3402, D3408; family census 6 -> 8 / 28 public in gg-two_loop_born-0).",
+   "Disclose listed real pole partners in P4_allow_list: D3402/D3382 and D3408/D3413 share both eps^-2 Re and eps^-1 Re with M1891882c8a FamId (non-isomorphic: 19 vs 24 Symanzik F monomials, 12 vs 17 nonzero masters, eps^0 and eps^+1 cleanly separated by >= 1.6e+3 combined u_abs), plus listed eps^-2 Re-only partners including D3408/D3455 (FamBeamHeavy) and D3408/D3448. Only listed negative-order real pole partners are allowed, never finite (eps^0, eps^+1) values.",
+   "D3402 and D3408 stable IDs appear without values in one non-value-bearing topology-routing fixture under benchmarks/gg-factorized-top-current/fixtures/ and in dashboard/ (status not_started)."
+  ]
+ },
+ "dashboard_moves": {
+  "families": [
+   "M1f895bd8b0"
+  ],
+  "new_graph_count": 2,
+  "applies_after": [
+   "benchmarks/frontF-wave3-mc49b-4graphs",
+   "benchmarks/frontF-wave4-12graphs-m196db-m7eb6"
+  ],
+  "cells": {
+   "gg-two_loop_born-0": {
+    "new": 2,
+    "complete_before": 1879,
+    "complete_after": 1881,
+    "total": 3313
+   }
+  },
+  "public_two_loop": {
+   "complete_before": 2834,
+   "complete_after": 2836,
+   "total": 4482
+  },
+  "family_after": {
+   "gg-two_loop_born-0/M1f895bd8b0": {
+    "dashboard_n_l0_graphs_of_family_in_cell": 28,
+    "public_before_this_package": 6,
+    "this_package": 2,
+    "public_after": 8,
+    "open_after": 20
+   }
+  },
+  "graphs": [
+   {
+    "display_name": "D3402",
+    "stable_id": "6fc1ae59d68b2b8653da7ffdc7fe8cdf",
+    "cell": "gg-two_loop_born-0",
+    "integral_family": "M1f895bd8b0",
+    "from": "not_started",
+    "to": "complete (release with label)"
+   },
+   {
+    "display_name": "D3408",
+    "stable_id": "eb2f4724924141dccac799f107f82edd",
+    "cell": "gg-two_loop_born-0",
+    "integral_family": "M1f895bd8b0",
+    "from": "not_started",
+    "to": "complete (release with label)"
+   }
+  ]
+ }
+}
