@@ -1,0 +1,421 @@
+{
+ "schema": "m0d83a1568c-batchA-crossed19/verification-summary/v1",
+ "package": "benchmarks/m0d83a1568c-batchA-crossed19",
+ "verifier": "verify.py (Python 3 standard library only, offline, writes nothing unless --write-summary)",
+ "scope": "19 n_l^0 graphs (17 gg-two_loop_born-0 + 2 qqbar-two_loop_born-0), family M0d83a1568c, crossed integral charts FamHeavy 11, FamBeam 4, FamBeamHeavy 4 (closes 44 / 44 <= 4-line graphs of the family), archived 500 GeV point, key (stable_id, cell), 4 charts x eps^-4..eps^0 (380 science entries) + eps^1 (76) + eps^-8..eps^-5 (304)",
+ "producer_model": "Claude Opus 5.5",
+ "independent_reviewer_model": "Gemini 4 Neon",
+ "verdict": "PASS-WITH-FINDINGS",
+ "dispositions": {
+  "release-with-label": 19,
+  "release": 0,
+  "withhold": 0
+ },
+ "post_dashboard_counts": [
+  2377,
+  4482
+ ],
+ "closure": {
+  "le4_line_graphs_of_family": 44,
+  "public_before_this_package": 25,
+  "this_package": 19,
+  "open_after": 0
+ },
+ "standing_labels": [
+  "Gauge-dependent single graph in Feynman gauge. No amplitude or cell completion claim.",
+  "Archived 500 GeV point only. Bare, unaveraged signed complex Born interference in inverse square GeV with unit couplings and the factor two included.",
+  "Dimensional scheme fixed to 't Hooft-Veltman. Raw and exponential measures at top mass and one GeV.",
+  "Empirical numerical allowances include ten times the alias estimate and exclude upstream binary64 kinematic rounding. Numerical zeros are consistent with zero within allowance.",
+  "Exporter cross-checks share the numerator implementation. No second independent numerator code.",
+  "Printed digits beyond the stated allowance are informational. Science orders are minus four through zero.",
+  "Crossed-chart master banks are calibrated by analytic closed forms, crossing-invariant scalar overlaps (>= 50 digits), and independent 672-bit MPFR ODE flows; end-to-end public benchmark probes exist only for FamHeavy (D2783, D5423), with no exporter-assigned public probes for FamBeam or FamBeamHeavy."
+ ],
+ "findings": {
+  "a_print_digits_vs_150_digit_recomputation": {
+   "statement": "15 printed components on 5 graphs (D1262 4, D3272 2, D351 4, D3650 4, D3008 1) differ from the reviewer's 150-digit recomputation by more than half a last printed unit (the producer computed at 100 digits). An exact 100-digit replay reproduces every printed string verbatim (0 mismatches). The largest absolute difference is 6.967e-106, at most 1.778e-48 of its u_abs; every printed value lies well within its allowance. Printed digits beyond the allowance are informational (standing label 6).",
+   "components": 15,
+   "graphs": 5,
+   "per_graph": {
+    "D1262": 4,
+    "D3272": 2,
+    "D351": 4,
+    "D3650": 4,
+    "D3008": 1
+   },
+   "max_abs_difference": "6.967e-106",
+   "max_fraction_of_u_abs": "1.778e-48",
+   "exact_100_digit_replay_mismatches": 0,
+   "review_scope": {
+    "decimal_digits": 150,
+    "science_rows": 380,
+    "eps1_rows": 76,
+    "high_pole_rows": 304,
+    "zero_flags": 128,
+    "allowance_shortfalls": 0,
+    "zero_floor_failures": 0,
+    "high_pole_failures": 0,
+    "transport_checks_all_12_pairs": 2736,
+    "transport_failures": 0,
+    "transport_worst_ratio": "9.1595e-2"
+   }
+  },
+  "b_analytic_aliasing_and_1x_alias_estimate": {
+   "statement": "Closed-form analytic masters reach 48.20 digits against an exact 96-point Laurent expansion, below the producer's 50-digit target (aliasing of the N = 20, r = 1/1024 Cauchy circle; disclosed by the producer). Raw flows agree pointwise to >= 183.40 digits and on the same circle to >= 179.06 digits. The uninflated 1x empirical alias estimate is exceeded on 265 of 450 independently integrated crossed master Laurent coefficients (max ratio 3.4094x; up to 1.8219x on an analytic master). All 450 of 450 pass the stated 10x alias allowance (independent 672-bit MPFR ODE on 90 crossed masters: max 0.3409x of the 10x allowance; analytic max 0.1822x). Standing label 4.",
+   "analytic_vs_exact_96_point_digits": 48.2,
+   "target_digits": 50,
+   "coefficients_exceeding_1x_alias": "265/450",
+   "coefficients_within_10x_alias": "450/450",
+   "max_ratio_over_1x_alias": "3.4094",
+   "max_ratio_over_10x_alias": "0.3409",
+   "independent_ode": {
+    "precision_bits": 672,
+    "engine": "C/MPFR Taylor transport",
+    "crossed_masters": 90,
+    "per_chart_masters": {
+     "FamHeavy": 30,
+     "FamBeam": 30,
+     "FamBeamHeavy": 30
+    }
+   },
+   "independent_matrix_checks": {
+    "entries_compared_unpruned": 50700,
+    "mismatches": 0
+   }
+  },
+  "c_single_implementation_numerator_checks": {
+   "statement": "Numerators come from a single implementation (one pinned exporter). Exporter checks: C1 (modular direct Feynman-rule evaluation) 0 mismatches on 19 of 19 graphs; C2 (binary64) worst scaled error 2.392e-14 (D1262). The reviewer re-ran the same pinned exporter on 6 graphs (D3650, D671, D3047, D5510, D5417, D3008; 2 per chart, gg and qqbar): 0 exact word differences, 0 C1 mismatches, C2 <= 5.507e-15. Reductions were re-checked by the reviewer with fresh primes on the full unpruned systems: 51216 table comparisons and 4940 graph-coefficient comparisons, 0 mismatches. No second, independently written numerator code exists (standing label 5).",
+   "C1_mismatches": "0/19",
+   "C2_max_producer": "2.392e-14",
+   "C2_max_reviewer_replays": "5.507e-15",
+   "reviewer_exporter_replays": [
+    "D3650",
+    "D671",
+    "D3047",
+    "D5510",
+    "D5417",
+    "D3008"
+   ],
+   "independent_ibp_table_comparisons": 51216,
+   "independent_ibp_mismatches": 0
+  },
+  "d_public_probes_famheavy_only": {
+   "statement": "End-to-end public benchmark probes exist only for FamHeavy: D2783 (14.37 digits vs scale) and D5423 (14.32 digits) of benchmarks/gg-nl0-two-loop-self-energy-42, both beam-crossing symmetric and also matching FamBeamHeavy at the same digits. No exporter-assigned public graph uses FamBeam or FamBeamHeavy. Those charts are calibrated by analytic closed forms, crossing-invariant scalar overlaps with the FamId bank (min 69.11 digits FamBeamHeavy, 93.17 FamBeam, 93.17 FamHeavy), exact crossing-operator equivalence (0 IBP-operator and 0 Symanzik mismatches) and the independent 672-bit MPFR ODE flows. Standing label 7.",
+   "public_probes": {
+    "D2783": 14.37,
+    "D5423": 14.32
+   },
+   "crossing_invariant_overlap_min_digits": {
+    "FamHeavy": 93.17,
+    "FamBeam": 93.17,
+    "FamBeamHeavy": 69.11
+   },
+   "crossing_operator_mismatches": 0
+  },
+  "e_producer_cap_reallocation_and_binary64_rounding_excluded": {
+   "statement": "The producer reallocated its preregistered gate caps with the total unchanged (G2 used 3,159.76 CPU-s against a preregistered 2,400; total 4,895.38 <= 5,760 CPU-s; two stopped numerator jobs wasted about 980 CPU-s). u_abs excludes the upstream binary64 rounding of the archived kinematics (m_t = binary64(173.3) GeV and the archived momenta); the values are exact functions of those binary64 inputs (standing label 4). The scheme is fixed to 't Hooft-Veltman (standing label 3).",
+   "producer_cpu_s_total": 4895.38,
+   "producer_cpu_s_cap": 5760,
+   "m_t_GeV_exact": "3048725841497293/17592186044416"
+  }
+ },
+ "checks": {
+  "manifest_and_pins": {
+   "pass": true,
+   "compared": 5,
+   "measured": {
+    "manifest_lines": 7,
+    "manifest_json_file_pins": 5,
+    "input_pins": 5
+   }
+  },
+  "schema": {
+   "pass": true,
+   "compared": 288,
+   "measured": {
+    "json_files": 4,
+    "charts": [
+     "raw|mu=mt",
+     "exp|mu=mt",
+     "raw|mu2=1",
+     "exp|mu2=1"
+    ],
+    "science_orders": "eps^-4..eps^0",
+    "kept_orders": "eps^-8..eps^1"
+   }
+  },
+  "identity_and_counts": {
+   "pass": true,
+   "compared": 111,
+   "measured": {
+    "graphs": 19,
+    "per_cell": {
+     "gg-two_loop_born-0": 17,
+     "qqbar-two_loop_born-0": 2
+    },
+    "per_chart": {
+     "FamHeavy": 11,
+     "FamBeam": 4,
+     "FamBeamHeavy": 4
+    },
+    "duplicates": 0,
+    "public_two_loop_counts": "2358 -> 2377 / 4482 (53.0%)",
+    "gg-two_loop_born-0": "1477 -> 1494 / 3313",
+    "qqbar-two_loop_born-0": "351 -> 353 / 639",
+    "m0d83a1568c_le4_closure": "44 / 44",
+    "deferred_open_excluded": {}
+   }
+  },
+  "labels_credits_findings": {
+   "pass": true,
+   "compared": 49,
+   "measured": {
+    "standing_labels": 7,
+    "producer": "Claude Opus 5.5",
+    "independent_reviewer": "Gemini 4 Neon",
+    "verdict": "PASS-WITH-FINDINGS",
+    "findings": 5
+   }
+  },
+  "values_verbatim_digests": {
+   "pass": true,
+   "compared": 20,
+   "measured": {
+    "graph_digests": 19,
+    "rule": "sha256 of compact sorted ASCII JSON of {values, eps1_beyond_science_orders, vanishing_orders_m8_to_m5}; equal to the producer results file block by block"
+   }
+  },
+  "value_format": {
+   "pass": true,
+   "compared": 3192,
+   "measured": {
+    "entries": 456,
+    "exact_zero_components": 0,
+    "rule": "re, im with 46 significant digits (exact zeros print as 0.000...e-N); u_abs_35d, u_abs, u_rel, numerical_zero, parts present"
+   }
+  },
+  "outward_rounded_uncertainty": {
+   "pass": true,
+   "compared": 1368,
+   "measured": {
+    "entries": 456,
+    "rule": "Decimal(u_abs) >= Decimal.from_float(float(u_abs)) >= Decimal(u_abs_35d) > 0; sum of printed parts <= u_abs_35d within 4-digit print rounding; u_rel = u_abs_35d/|z| within print rounding",
+    "worst_u_rel_print_deviation": "4.363e-4"
+   }
+  },
+  "zero_floor": {
+   "pass": true,
+   "compared": 1040,
+   "measured": {
+    "numerical_zeros": 128,
+    "rule": "numerical_zero <=> re^2 + im^2 <= u_abs_35d^2 (exact Decimal); on zeros u_abs^2 >= re^2 + im^2"
+   }
+  },
+  "vanishing_orders_m8_to_m5": {
+   "pass": true,
+   "compared": 304,
+   "measured": {
+    "entries": 304,
+    "max_abs": "9.470e-57",
+    "rule": "|value| <= u_abs for eps^-8..eps^-5 in all 4 charts"
+   }
+  },
+  "constants": {
+   "pass": true,
+   "compared": 3,
+   "measured": {
+    "gamma_E_digits_checked": 50,
+    "L": "ln(1/m_t^2) = -1.031004839344312092303681578468e+1",
+    "m_t": "3048725841497293/17592186044416 = binary64(173.3)",
+    "decimal_precision": 120
+   }
+  },
+  "chart_transport": {
+   "pass": true,
+   "compared": 2736,
+   "measured": {
+    "ordered_chart_pairs": 12,
+    "target_orders": "eps^-4..eps^1",
+    "worst_deviation_over_allowance": "9.160e-2",
+    "rule": "series of exp((c_b - c_a) eps) times chart a equals chart b; c(raw|mu=mt) = -2 gamma_E, c(exp|mu=mt) = 0, c(raw|mu2=1) = 2L - 2 gamma_E, c(exp|mu2=1) = 2L, L = ln(1/m_t^2); allowance = u(b) + sum |g_k| u(a) + sum over eps^-8..eps^-5 of |g_k| (|value| + u)"
+   }
+  },
+  "summary_consistency": {
+   "pass": true,
+   "compared": 0,
+   "measured": {
+    "skipped": "write mode or negative control"
+   }
+  }
+ },
+ "negative_controls": [
+  {
+   "mode": "manifest_tamper",
+   "mutation": "README.md changed without re-pinning",
+   "detected": true,
+   "caught_by": [
+    "manifest_and_pins"
+   ]
+  },
+  {
+   "mode": "value_tamper",
+   "mutation": "last digit of one Re changed, MANIFEST re-pinned, value digest not",
+   "detected": true,
+   "caught_by": [
+    "values_verbatim_digests"
+   ]
+  },
+  {
+   "mode": "u_abs_minus_1ulp",
+   "mutation": "printed u_abs lowered by one unit in the last place",
+   "detected": true,
+   "caught_by": [
+    "outward_rounded_uncertainty"
+   ]
+  },
+  {
+   "mode": "zero_floor_breach",
+   "mutation": "numerical zero moved to twice its allowance",
+   "detected": true,
+   "caught_by": [
+    "zero_floor"
+   ]
+  },
+  {
+   "mode": "zero_flag_flip",
+   "mutation": "numerical_zero flag cleared on a numerical zero",
+   "detected": true,
+   "caught_by": [
+    "outward_rounded_uncertainty",
+    "zero_floor"
+   ]
+  },
+  {
+   "mode": "chart_transport_break",
+   "mutation": "one exp|mu2=1 eps^0 component shifted by 50 u_abs, all digests re-pinned",
+   "detected": true,
+   "caught_by": [
+    "chart_transport"
+   ]
+  },
+  {
+   "mode": "missing_graph",
+   "mutation": "last graph removed",
+   "detected": true,
+   "caught_by": [
+    "identity_and_counts"
+   ]
+  },
+  {
+   "mode": "duplicate_graph",
+   "mutation": "last graph replaced by a copy of the first",
+   "detected": true,
+   "caught_by": [
+    "identity_and_counts"
+   ]
+  },
+  {
+   "mode": "missing_standing_label",
+   "mutation": "seventh standing label removed from results.json",
+   "detected": true,
+   "caught_by": [
+    "labels_credits_findings"
+   ]
+  },
+  {
+   "mode": "graph_label_dropped",
+   "mutation": "one graph drops its first label",
+   "detected": true,
+   "caught_by": [
+    "labels_credits_findings"
+   ]
+  },
+  {
+   "mode": "readme_label_missing",
+   "mutation": "seventh (crossed-chart) standing label removed from README.md",
+   "detected": true,
+   "caught_by": [
+    "labels_credits_findings"
+   ]
+  },
+  {
+   "mode": "reviewer_credit_missing",
+   "mutation": "independent reviewer credit removed from README.md",
+   "detected": true,
+   "caught_by": [
+    "labels_credits_findings"
+   ]
+  },
+  {
+   "mode": "eps_m5_breach",
+   "mutation": "eps^-5 |value| set to three times its allowance",
+   "detected": true,
+   "caught_by": [
+    "vanishing_orders_m8_to_m5"
+   ]
+  },
+  {
+   "mode": "bad_schema",
+   "mutation": "results.json schema version changed",
+   "detected": true,
+   "caught_by": [
+    "schema"
+   ]
+  },
+  {
+   "mode": "cell_count_swap",
+   "mutation": "one qqbar graph relabelled as gg (18 + 1)",
+   "detected": true,
+   "caught_by": [
+    "identity_and_counts"
+   ]
+  },
+  {
+   "mode": "chart_relabel",
+   "mutation": "one FamBeam graph relabelled as FamHeavy in results.json",
+   "detected": true,
+   "caught_by": [
+    "identity_and_counts"
+   ]
+  },
+  {
+   "mode": "closure_changed",
+   "mutation": "M0d83a1568c <= 4-line closure claims one open graph",
+   "detected": true,
+   "caught_by": [
+    "identity_and_counts"
+   ]
+  },
+  {
+   "mode": "zero_floor_flag_set",
+   "mutation": "one entry flags a zero-floor violation",
+   "detected": true,
+   "caught_by": [
+    "zero_floor"
+   ]
+  },
+  {
+   "mode": "finding_dropped",
+   "mutation": "finding (c) removed from results.json",
+   "detected": true,
+   "caught_by": [
+    "labels_credits_findings"
+   ]
+  },
+  {
+   "mode": "verdict_changed",
+   "mutation": "review verdict changed to PASS in results.json",
+   "detected": true,
+   "caught_by": [
+    "labels_credits_findings"
+   ]
+  },
+  {
+   "mode": "deferred_overlap",
+   "mutation": "a released graph also listed as an open deferred graph",
+   "detected": true,
+   "caught_by": [
+    "identity_and_counts"
+   ]
+  }
+ ]
+}
