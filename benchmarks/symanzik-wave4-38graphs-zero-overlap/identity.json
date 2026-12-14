@@ -1,0 +1,448 @@
+{
+ "failed_or_unmet_first": [
+  "Zero overlap at the base revision: the repository-wide scan of every tracked blob (plain, gzip, xz) finds no literal of any of the 38 graphs at 12 or more significant digits, at any order (0 matches at 16+ digits, 0 near matches, 0 finite-order matches).",
+  "5 of the 109 harvested graphs are withheld and are in neither this release nor its companion: D3330, D3447, D3644, D3655, D5672 (gg; eps^0 relative uncertainty above the 1e-3 release cut, two of them numerically zero at eps^0; D3447 is also held in the Front C wave 1 release). No value, u_abs or stable ID of a withheld graph is printed; `verify.py` proves this with SHA-256 digests of their keys and value components.",
+  "Intra-batch pairs: 5 identical-orientation pair(s) (bit-identical values in every chart and order, distinct stable IDs, never deduplicate) and 0 eps^-2 crossing pair(s) of the certification fall in this package; a per-component audit finds 8 further pair(s) sharing only single pole components (eps^-3..eps^-1).",
+  "14-digit label: 18 graph(s) of this package consume one of three 14-verified-digit tadpole x bubble master fits that agree with their closed forms to 3.9e-33, about 20 orders inside their own allowances; all bounds are unaffected.",
+  "Precision: worst certified relative uncertainty at eps^0 over the four charts is 4.656e-07 (D5082); 0 graph(s) of this package exceed 1e-4 (none), none reach the 1e-3 release cut.",
+  "Dashboard not updated by this commit (by design): 38 pending moves for the dashboard steward; public two-loop 2,706 -> 2,744 / 4,482 = 61.2%."
+ ],
+ "schema": "symanzik-wave4-38graphs-zero-overlap/identity/v1",
+ "key": "(stable_id, cell); display names are per cell",
+ "families": [
+  "M1419379e1b",
+  "M57ae364f57",
+  "M9ffb3040ab",
+  "Mdb2f06aa16"
+ ],
+ "base_revision": "5c7024801cd790641e18d220781590a879aa9a96",
+ "new_graph_count": 38,
+ "family_census": {
+  "by_family": {
+   "M1419379e1b": {
+    "dashboard_n_l0_graphs_of_family": 32,
+    "public_before_this_package": 0,
+    "this_package": 4,
+    "public_after": 4,
+    "open_after": 28
+   },
+   "M57ae364f57": {
+    "dashboard_n_l0_graphs_of_family": 144,
+    "public_before_this_package": 69,
+    "this_package": 6,
+    "public_after": 75,
+    "open_after": 69
+   },
+   "M9ffb3040ab": {
+    "dashboard_n_l0_graphs_of_family": 94,
+    "public_before_this_package": 0,
+    "this_package": 8,
+    "public_after": 8,
+    "open_after": 86
+   },
+   "Mdb2f06aa16": {
+    "dashboard_n_l0_graphs_of_family": 104,
+    "public_before_this_package": 10,
+    "this_package": 20,
+    "public_after": 30,
+    "open_after": 74
+   }
+  },
+  "note": "n_l^0 graphs per integral family in the dashboard tables of the base revision (cells gg-two_loop_born-0 and qqbar-two_loop_born-0), plus the pending moves of earlier packages"
+ },
+ "dashboard_counts": {
+  "dashboard_snapshot_complete": 2700,
+  "pending_moves_of_previous_packages": [
+   {
+    "package": "benchmarks/frontF-wave2-m1f895-6graphs",
+    "graphs": 6,
+    "cells": {
+     "gg-two_loop_born-0": 6
+    }
+   }
+  ],
+  "before": {
+   "total_complete": 2706,
+   "total_graphs": 4482,
+   "cells": {
+    "gg-two_loop_born-0": [
+     1774,
+     3313
+    ],
+    "qqbar-two_loop_born-0": [
+     402,
+     639
+    ]
+   }
+  },
+  "after": {
+   "total_complete": 2744,
+   "total_graphs": 4482,
+   "cells": {
+    "gg-two_loop_born-0": [
+     1807,
+     3313
+    ],
+    "qqbar-two_loop_born-0": [
+     407,
+     639
+    ]
+   }
+  },
+  "public_two_loop": {
+   "complete_before": 2706,
+   "complete_after": 2744,
+   "total": 4482
+  },
+  "cells": {
+   "gg-two_loop_born-0": {
+    "new": 33,
+    "complete_before": 1774,
+    "complete_after": 1807,
+    "total": 3313
+   },
+   "qqbar-two_loop_born-0": {
+    "new": 5,
+    "complete_before": 402,
+    "complete_after": 407,
+    "total": 639
+   }
+  }
+ },
+ "previously_published_keys": {
+  "graphs": 0,
+  "note": "every key is not_started in the dashboard tables at the base revision and absent from the pending package benchmarks/frontF-wave2-m1f895-6graphs"
+ },
+ "zero_overlap": {
+  "base_revision": "5c7024801cd790641e18d220781590a879aa9a96",
+  "files_scanned": 6319,
+  "decoded": {
+   ".gz": 1682,
+   ".xz": 9,
+   "plain": 4628
+  },
+  "bytes_scanned_decompressed": 2634528271,
+  "read_errors": 0,
+  "target_components": 1920,
+  "method": "one linear pass over every tracked file (plain, gzip, xz decoded), numeric literals of 12 or more significant digits looked up in a hash set of the package's nonzero components (unsigned key, sign recorded); >= 16 significant digits: printed literal of 16+ digits within 5e-16 relative; near: 12+ digits within 1e-11",
+  "matches_ge16_unsigned": 0,
+  "matches_ge16_signed": 0,
+  "near_matches_12_16": 0,
+  "finite_order_hits_ge12": 0,
+  "unexplained": 0,
+  "by_order_part_class": {},
+  "in_worker_positive_controls": {
+   "chunks": 128,
+   "all_plain": true,
+   "all_gz": true,
+   "all_xz": true
+  },
+  "allow_listed_table_files_by_graph": {}
+ },
+ "graphs": [
+  {
+   "display_name": "D0774",
+   "stable_id": "8ef319b351a6e91a44522820cf73ae7b",
+   "cell": "gg-two_loop_born-0",
+   "integral_family": "Mdb2f06aa16",
+   "integral_chart": "FamId",
+   "status_at_base_revision": "not_started"
+  },
+  {
+   "display_name": "D0800",
+   "stable_id": "c61ce1861cdbe0f6fae582f31db595fb",
+   "cell": "gg-two_loop_born-0",
+   "integral_family": "Mdb2f06aa16",
+   "integral_chart": "FamId",
+   "status_at_base_revision": "not_started"
+  },
+  {
+   "display_name": "D1757",
+   "stable_id": "563e6c2396e7c8b6e99b863c2f36dd0d",
+   "cell": "gg-two_loop_born-0",
+   "integral_family": "M9ffb3040ab",
+   "integral_chart": "FamId",
+   "status_at_base_revision": "not_started"
+  },
+  {
+   "display_name": "D1782",
+   "stable_id": "7f4ddebc3f923968e9a82f9c3a1ac92b",
+   "cell": "gg-two_loop_born-0",
+   "integral_family": "M9ffb3040ab",
+   "integral_chart": "FamId",
+   "status_at_base_revision": "not_started"
+  },
+  {
+   "display_name": "D1855",
+   "stable_id": "4ba0fb79092380d4bcf24fd3e60a0acf",
+   "cell": "gg-two_loop_born-0",
+   "integral_family": "M9ffb3040ab",
+   "integral_chart": "FamId",
+   "status_at_base_revision": "not_started"
+  },
+  {
+   "display_name": "D2749",
+   "stable_id": "1231936bfa13b5662940d736e58231eb",
+   "cell": "gg-two_loop_born-0",
+   "integral_family": "M1419379e1b",
+   "integral_chart": "FamId",
+   "status_at_base_revision": "not_started"
+  },
+  {
+   "display_name": "D2765",
+   "stable_id": "866b1256ebd28ce42ebceef662a9d161",
+   "cell": "gg-two_loop_born-0",
+   "integral_family": "M1419379e1b",
+   "integral_chart": "FamId",
+   "status_at_base_revision": "not_started"
+  },
+  {
+   "display_name": "D2777",
+   "stable_id": "3128bb3c51535b80e950107caa1567f1",
+   "cell": "gg-two_loop_born-0",
+   "integral_family": "M57ae364f57",
+   "integral_chart": "FamId",
+   "status_at_base_revision": "not_started"
+  },
+  {
+   "display_name": "D2778",
+   "stable_id": "e0ca9eb949ebc48e7370bb83d13ee74f",
+   "cell": "gg-two_loop_born-0",
+   "integral_family": "M57ae364f57",
+   "integral_chart": "FamId",
+   "status_at_base_revision": "not_started"
+  },
+  {
+   "display_name": "D2945",
+   "stable_id": "72c5503aa8f2c0a181bdb03b8b61e3a0",
+   "cell": "gg-two_loop_born-0",
+   "integral_family": "M57ae364f57",
+   "integral_chart": "FamId",
+   "status_at_base_revision": "not_started"
+  },
+  {
+   "display_name": "D2948",
+   "stable_id": "0563fcc423698c8be0dab1a97973c61e",
+   "cell": "gg-two_loop_born-0",
+   "integral_family": "M57ae364f57",
+   "integral_chart": "FamId",
+   "status_at_base_revision": "not_started"
+  },
+  {
+   "display_name": "D3013",
+   "stable_id": "7a98657ed9dcf51cca2a0164d0107985",
+   "cell": "gg-two_loop_born-0",
+   "integral_family": "Mdb2f06aa16",
+   "integral_chart": "FamId",
+   "status_at_base_revision": "not_started"
+  },
+  {
+   "display_name": "D3064",
+   "stable_id": "53c0cbe59dde3a7a28dfbd49244ba8c7",
+   "cell": "gg-two_loop_born-0",
+   "integral_family": "Mdb2f06aa16",
+   "integral_chart": "FamHeavy",
+   "status_at_base_revision": "not_started"
+  },
+  {
+   "display_name": "D3277",
+   "stable_id": "a91d8b1026b744c60b08a17807c30e2f",
+   "cell": "gg-two_loop_born-0",
+   "integral_family": "Mdb2f06aa16",
+   "integral_chart": "FamHeavy",
+   "status_at_base_revision": "not_started"
+  },
+  {
+   "display_name": "D3328",
+   "stable_id": "b44a4bacc969230ca695b22c6ebd1c41",
+   "cell": "gg-two_loop_born-0",
+   "integral_family": "Mdb2f06aa16",
+   "integral_chart": "FamId",
+   "status_at_base_revision": "not_started"
+  },
+  {
+   "display_name": "D3680",
+   "stable_id": "f672ac1e3a470aba859123acfd98ab9f",
+   "cell": "gg-two_loop_born-0",
+   "integral_family": "M9ffb3040ab",
+   "integral_chart": "FamId",
+   "status_at_base_revision": "not_started"
+  },
+  {
+   "display_name": "D3689",
+   "stable_id": "36d44b090065049a5eec33aaa62e38a3",
+   "cell": "gg-two_loop_born-0",
+   "integral_family": "M9ffb3040ab",
+   "integral_chart": "FamId",
+   "status_at_base_revision": "not_started"
+  },
+  {
+   "display_name": "D3713",
+   "stable_id": "f5487ba514ce849e4b0f8a8bb4d4888f",
+   "cell": "gg-two_loop_born-0",
+   "integral_family": "Mdb2f06aa16",
+   "integral_chart": "FamId",
+   "status_at_base_revision": "not_started"
+  },
+  {
+   "display_name": "D3715",
+   "stable_id": "0ef6c40018c9782a27d21881cbca5f1f",
+   "cell": "gg-two_loop_born-0",
+   "integral_family": "M9ffb3040ab",
+   "integral_chart": "FamId",
+   "status_at_base_revision": "not_started"
+  },
+  {
+   "display_name": "D3724",
+   "stable_id": "205fd4eed112d90a012d287f745fec23",
+   "cell": "gg-two_loop_born-0",
+   "integral_family": "M9ffb3040ab",
+   "integral_chart": "FamId",
+   "status_at_base_revision": "not_started"
+  },
+  {
+   "display_name": "D3730",
+   "stable_id": "151cdbc642d65492814c31efc8aebbe7",
+   "cell": "gg-two_loop_born-0",
+   "integral_family": "Mdb2f06aa16",
+   "integral_chart": "FamId",
+   "status_at_base_revision": "not_started"
+  },
+  {
+   "display_name": "D5054",
+   "stable_id": "15866e94307df3643445b8419a3f1917",
+   "cell": "gg-two_loop_born-0",
+   "integral_family": "Mdb2f06aa16",
+   "integral_chart": "FamHeavy",
+   "status_at_base_revision": "not_started"
+  },
+  {
+   "display_name": "D5082",
+   "stable_id": "e1c41cd6b5a00b40379bd7981c32655b",
+   "cell": "gg-two_loop_born-0",
+   "integral_family": "Mdb2f06aa16",
+   "integral_chart": "FamHeavy",
+   "status_at_base_revision": "not_started"
+  },
+  {
+   "display_name": "D5126",
+   "stable_id": "be64e3f1790c11ceeb8c2526a2d2e549",
+   "cell": "gg-two_loop_born-0",
+   "integral_family": "Mdb2f06aa16",
+   "integral_chart": "FamBeamHeavy",
+   "status_at_base_revision": "not_started"
+  },
+  {
+   "display_name": "D5154",
+   "stable_id": "023510cfe15188ca26d48ca9fa054681",
+   "cell": "gg-two_loop_born-0",
+   "integral_family": "Mdb2f06aa16",
+   "integral_chart": "FamBeamHeavy",
+   "status_at_base_revision": "not_started"
+  },
+  {
+   "display_name": "D5200",
+   "stable_id": "9e399b7492c444f250d4bdba2eb9356d",
+   "cell": "gg-two_loop_born-0",
+   "integral_family": "Mdb2f06aa16",
+   "integral_chart": "FamBeamHeavy",
+   "status_at_base_revision": "not_started"
+  },
+  {
+   "display_name": "D5213",
+   "stable_id": "525f0de5473d5628bfaeb604f342b90f",
+   "cell": "gg-two_loop_born-0",
+   "integral_family": "Mdb2f06aa16",
+   "integral_chart": "FamHeavy",
+   "status_at_base_revision": "not_started"
+  },
+  {
+   "display_name": "D5228",
+   "stable_id": "e0ae25dbf9c96f3e73ac06e0777158a5",
+   "cell": "gg-two_loop_born-0",
+   "integral_family": "Mdb2f06aa16",
+   "integral_chart": "FamBeamHeavy",
+   "status_at_base_revision": "not_started"
+  },
+  {
+   "display_name": "D5238",
+   "stable_id": "faaed13a6b71c22e08c9c575c0c45639",
+   "cell": "gg-two_loop_born-0",
+   "integral_family": "Mdb2f06aa16",
+   "integral_chart": "FamHeavy",
+   "status_at_base_revision": "not_started"
+  },
+  {
+   "display_name": "D5565",
+   "stable_id": "40525d158448a9420d4ad24f3acfb161",
+   "cell": "gg-two_loop_born-0",
+   "integral_family": "Mdb2f06aa16",
+   "integral_chart": "FamBeam",
+   "status_at_base_revision": "not_started"
+  },
+  {
+   "display_name": "D5568",
+   "stable_id": "d367ea381f787cc8dd3b1fa290272b6b",
+   "cell": "gg-two_loop_born-0",
+   "integral_family": "Mdb2f06aa16",
+   "integral_chart": "FamId",
+   "status_at_base_revision": "not_started"
+  },
+  {
+   "display_name": "D5573",
+   "stable_id": "a5010c2662bc6928d0867d81c0f80127",
+   "cell": "gg-two_loop_born-0",
+   "integral_family": "Mdb2f06aa16",
+   "integral_chart": "FamBeam",
+   "status_at_base_revision": "not_started"
+  },
+  {
+   "display_name": "D5576",
+   "stable_id": "fdd3db5becc24fc044d5d57c2e9c53e3",
+   "cell": "gg-two_loop_born-0",
+   "integral_family": "Mdb2f06aa16",
+   "integral_chart": "FamId",
+   "status_at_base_revision": "not_started"
+  },
+  {
+   "display_name": "D389",
+   "stable_id": "9a0388798f414fbff094e473ca127114",
+   "cell": "qqbar-two_loop_born-0",
+   "integral_family": "M9ffb3040ab",
+   "integral_chart": "FamId",
+   "status_at_base_revision": "not_started"
+  },
+  {
+   "display_name": "D673",
+   "stable_id": "b963537f404c66d4defac2ca877f2249",
+   "cell": "qqbar-two_loop_born-0",
+   "integral_family": "M1419379e1b",
+   "integral_chart": "FamId",
+   "status_at_base_revision": "not_started"
+  },
+  {
+   "display_name": "D689",
+   "stable_id": "40498139415194bae20b1c77e1478337",
+   "cell": "qqbar-two_loop_born-0",
+   "integral_family": "M1419379e1b",
+   "integral_chart": "FamId",
+   "status_at_base_revision": "not_started"
+  },
+  {
+   "display_name": "D701",
+   "stable_id": "f53ac48efba748361f938ade93869a5f",
+   "cell": "qqbar-two_loop_born-0",
+   "integral_family": "M57ae364f57",
+   "integral_chart": "FamId",
+   "status_at_base_revision": "not_started"
+  },
+  {
+   "display_name": "D702",
+   "stable_id": "25d3eaedb9f190ac359842131e73136d",
+   "cell": "qqbar-two_loop_born-0",
+   "integral_family": "M57ae364f57",
+   "integral_chart": "FamId",
+   "status_at_base_revision": "not_started"
+  }
+ ]
+}
