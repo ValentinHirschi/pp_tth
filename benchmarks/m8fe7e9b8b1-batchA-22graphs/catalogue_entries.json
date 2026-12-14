@@ -1,0 +1,232 @@
+{
+ "schema": "m8fe7e9b8b1-batchA-22graphs/catalogue-entries/v1",
+ "note": "Source rows in the schema of dashboard/catalogue.json 'sources' and the 22 status moves, for the dashboard steward to apply at the next recount, after the moves of benchmarks/m0d83a1568c-batchB-5line-9graphs (9), benchmarks/m0d83a1568c-batchA-crossed19 (19), benchmarks/m0d83a1568c-batchB2-5line-10graphs (10) and benchmarks/m8fe7e9b8b1-batchA-final9-famid (9). Every path is a FILE. 'revision' is the release commit, recorded in the release receipt (a file cannot name its own commit). Not applied to dashboard/ by this release.",
+ "sources": [
+  {
+   "id": "m8fe7e9b8b1-batchA-22graphs-readme",
+   "title": "M8fe7e9b8b1 batch A FamId, 22 n_l^0 graphs (gg 17, qqbar 5, release with label) · README: gauge-dependent single-graph values, archived 500 GeV event, 8 standing labels and per-graph labels, three-model review findings, identity and dashboard move",
+   "path": "benchmarks/m8fe7e9b8b1-batchA-22graphs/README.md",
+   "revision": null
+  },
+  {
+   "id": "m8fe7e9b8b1-batchA-22graphs-results",
+   "title": "M8fe7e9b8b1 batch A FamId, 22 n_l^0 graphs (gg 17, qqbar 5, release with label) · results: values, uncertainties, labels, findings, dispositions, zero-overlap census",
+   "path": "benchmarks/m8fe7e9b8b1-batchA-22graphs/results.json",
+   "revision": null
+  },
+  {
+   "id": "m8fe7e9b8b1-batchA-22graphs-identity",
+   "title": "M8fe7e9b8b1 batch A FamId, 22 n_l^0 graphs (gg 17, qqbar 5, release with label) · identity: (stable_id, cell), dashboard snapshot, pending moves, sister package keys",
+   "path": "benchmarks/m8fe7e9b8b1-batchA-22graphs/identity.json",
+   "revision": null
+  },
+  {
+   "id": "m8fe7e9b8b1-batchA-22graphs-verification",
+   "title": "M8fe7e9b8b1 batch A FamId, 22 n_l^0 graphs (gg 17, qqbar 5, release with label) · verification summary written by verify.py: checks and negative controls",
+   "path": "benchmarks/m8fe7e9b8b1-batchA-22graphs/verification_summary.json",
+   "revision": null
+  },
+  {
+   "id": "m8fe7e9b8b1-batchA-22graphs-verify",
+   "title": "M8fe7e9b8b1 batch A FamId, 22 n_l^0 graphs (gg 17, qqbar 5, release with label) · standard-library verifier: pins, counts, labels, outward rounding, zero floor, chart transport, zero overlap",
+   "path": "benchmarks/m8fe7e9b8b1-batchA-22graphs/verify.py",
+   "revision": null
+  },
+  {
+   "id": "m8fe7e9b8b1-batchA-22graphs-manifest",
+   "title": "M8fe7e9b8b1 batch A FamId, 22 n_l^0 graphs (gg 17, qqbar 5, release with label) · manifest: input pins and per-graph value digests",
+   "path": "benchmarks/m8fe7e9b8b1-batchA-22graphs/manifest.json",
+   "revision": null
+  }
+ ],
+ "dashboard_moves": {
+  "integral_family": "M8fe7e9b8b1",
+  "new_graph_count": 22,
+  "applies_after": [
+   "benchmarks/m0d83a1568c-batchB-5line-9graphs",
+   "benchmarks/m0d83a1568c-batchA-crossed19",
+   "benchmarks/m0d83a1568c-batchB2-5line-10graphs",
+   "benchmarks/m8fe7e9b8b1-batchA-final9-famid"
+  ],
+  "cells": {
+   "gg-two_loop_born-0": {
+    "new": 17,
+    "complete_before": 1508,
+    "complete_after": 1525,
+    "total": 3313
+   },
+   "qqbar-two_loop_born-0": {
+    "new": 5,
+    "complete_before": 358,
+    "complete_after": 363,
+    "total": 639
+   }
+  },
+  "public_two_loop": {
+   "complete_before": 2396,
+   "complete_after": 2418,
+   "total": 4482
+  },
+  "family_M8fe7e9b8b1": {
+   "public_before": 9,
+   "public_after": 31,
+   "total": 140
+  },
+  "graphs": [
+   {
+    "stable_id": "afdc671d077932f9c0822b7cfc760e12",
+    "cell": "gg-two_loop_born-0",
+    "display_name": "D1821",
+    "from": "not_started",
+    "to": "complete (release with label)"
+   },
+   {
+    "stable_id": "a6096d4770a41f93d5ebf2da51ab7434",
+    "cell": "gg-two_loop_born-0",
+    "display_name": "D1830",
+    "from": "not_started",
+    "to": "complete (release with label)"
+   },
+   {
+    "stable_id": "5b406c7d5fbff2b5f2efc40f9371811c",
+    "cell": "gg-two_loop_born-0",
+    "display_name": "D2802",
+    "from": "not_started",
+    "to": "complete (release with label)"
+   },
+   {
+    "stable_id": "ceda5475c88a4d631a0f0ad399ea7ffc",
+    "cell": "gg-two_loop_born-0",
+    "display_name": "D5635",
+    "from": "not_started",
+    "to": "complete (release with label)"
+   },
+   {
+    "stable_id": "08c1afb56ee50a6de6363e194f9e8c4a",
+    "cell": "gg-two_loop_born-0",
+    "display_name": "D5640",
+    "from": "not_started",
+    "to": "complete (release with label)"
+   },
+   {
+    "stable_id": "55dac56fcc855f0f8a939b534a6c65d2",
+    "cell": "qqbar-two_loop_born-0",
+    "display_name": "D726",
+    "from": "not_started",
+    "to": "complete (release with label)"
+   },
+   {
+    "stable_id": "881265a91cad18b5cdd979e7d5f11a08",
+    "cell": "gg-two_loop_born-0",
+    "display_name": "D0722",
+    "from": "not_started",
+    "to": "complete (release with label)"
+   },
+   {
+    "stable_id": "7f170aac7bc29e557ba5d7f02e9c9c74",
+    "cell": "gg-two_loop_born-0",
+    "display_name": "D0734",
+    "from": "not_started",
+    "to": "complete (release with label)"
+   },
+   {
+    "stable_id": "d4a8b8d41bdc8cb37884903945aa38ce",
+    "cell": "qqbar-two_loop_born-0",
+    "display_name": "D185",
+    "from": "not_started",
+    "to": "complete (release with label)"
+   },
+   {
+    "stable_id": "43eb040d46806fb33597d610ec58ee3a",
+    "cell": "qqbar-two_loop_born-0",
+    "display_name": "D197",
+    "from": "not_started",
+    "to": "complete (release with label)"
+   },
+   {
+    "stable_id": "69d6a5e46f42aa61b751ae9b3f9325d2",
+    "cell": "gg-two_loop_born-0",
+    "display_name": "D1775",
+    "from": "not_started",
+    "to": "complete (release with label)"
+   },
+   {
+    "stable_id": "7af5d401f19658bb040eb271b6ff71f4",
+    "cell": "gg-two_loop_born-0",
+    "display_name": "D1786",
+    "from": "not_started",
+    "to": "complete (release with label)"
+   },
+   {
+    "stable_id": "821399414838a721bdea02fb29dc17f8",
+    "cell": "gg-two_loop_born-0",
+    "display_name": "D3661",
+    "from": "not_started",
+    "to": "complete (release with label)"
+   },
+   {
+    "stable_id": "1a770237fde102ae970480b97a951131",
+    "cell": "qqbar-two_loop_born-0",
+    "display_name": "D370",
+    "from": "not_started",
+    "to": "complete (release with label)"
+   },
+   {
+    "stable_id": "00be68924160314e9968afc211d38d43",
+    "cell": "gg-two_loop_born-0",
+    "display_name": "D3053",
+    "from": "not_started",
+    "to": "complete (release with label)"
+   },
+   {
+    "stable_id": "80c7e1a152ff2b59340efe8b42f5e100",
+    "cell": "gg-two_loop_born-0",
+    "display_name": "D3643",
+    "from": "not_started",
+    "to": "complete (release with label)"
+   },
+   {
+    "stable_id": "92fe18e5d2db46126bd8f180520ff43f",
+    "cell": "gg-two_loop_born-0",
+    "display_name": "D2897",
+    "from": "not_started",
+    "to": "complete (release with label)"
+   },
+   {
+    "stable_id": "cd061fdad08ffb022634c986ada6de7f",
+    "cell": "gg-two_loop_born-0",
+    "display_name": "D2900",
+    "from": "not_started",
+    "to": "complete (release with label)"
+   },
+   {
+    "stable_id": "e254016a304c10f1e15d29e21b751240",
+    "cell": "gg-two_loop_born-0",
+    "display_name": "D2741",
+    "from": "not_started",
+    "to": "complete (release with label)"
+   },
+   {
+    "stable_id": "36fcfad3610e7f8fc90f9dc9afc97afc",
+    "cell": "gg-two_loop_born-0",
+    "display_name": "D5046",
+    "from": "not_started",
+    "to": "complete (release with label)"
+   },
+   {
+    "stable_id": "2c3f1ea7013ca00754dd8fbbf51c9d34",
+    "cell": "gg-two_loop_born-0",
+    "display_name": "D5119",
+    "from": "not_started",
+    "to": "complete (release with label)"
+   },
+   {
+    "stable_id": "a804e0a8862e808365261a149230a586",
+    "cell": "qqbar-two_loop_born-0",
+    "display_name": "D665",
+    "from": "not_started",
+    "to": "complete (release with label)"
+   }
+  ]
+ }
+}
