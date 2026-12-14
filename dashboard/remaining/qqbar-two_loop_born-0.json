@@ -2,8 +2,8 @@
  "schema": "pp-tth-remaining-inventory-v1",
  "cell": "qqbar-two_loop_born-0",
  "as_of": {
-  "origin_main": "60e9942ba28841e0d10503a091040c8bbd535d27",
-  "utc": "2026-12-14T11:02:04Z"
+  "origin_main": "116cc3b868701b360814e265a4eb1e525cb0beae",
+  "utc": "2026-12-14T12:11:25Z"
  },
  "unit": "graphs",
  "unit_note": "directed fixed-label native routes (same unit as the n_l^1 inventory); n_l^0 graphs are independent of the number of active light flavours",
@@ -559,10 +559,10 @@
    "count": 24,
    "status": "partial",
    "progress": {
-    "complete": 8,
+    "complete": 12,
     "partial": 0,
     "in_progress": 0,
-    "not_started": 16
+    "not_started": 12
    },
    "public": [
     {
@@ -592,13 +592,20 @@
      "path": "benchmarks/m8fe7e9b8b1-batchA-crossed-final18/README.md",
      "board_post": null,
      "scope": "archived 500 GeV event only, eps^-4 to eps^0, four charts (mu = m_t and mu^2 = 1 GeV^2, raw and exp); 't Hooft-Veltman scheme, Feynman gauge, bare single graphs: gauge dependent, no sum over graphs; 5 standing labels"
+    },
+    {
+     "what": "GAUGE-DEPENDENT SUBSET: bare Born interference of 4 graphs of the 5-top planar family M57ae364f57 in this group (Symanzik-reuse wave 1, shared-pole part: 4- to 6-line graphs whose eps^-2 and eps^-1 poles are shared with certified pole partners, finite orders distinct, q q̄ nₗ⁰), per graph, released with label (producer Claude Opus 5.5; independent HEPKit-only cross-model certification by GPT 6.3 Astra of the 124-graph Symanzik-reuse wave (99 release with label, 25 withheld), 29 of 29 release with label; standard-library verifier with 37 negative controls)",
+     "commit": "116cc3b868701b360814e265a4eb1e525cb0beae",
+     "path": "benchmarks/symanzik-reuse-wave1-29graphs-shared-pole/README.md",
+     "board_post": null,
+     "scope": "archived 500 GeV event only, eps^-4 to eps^+1, four charts (mu = m_t and mu^2 = 1 GeV^2, raw and exp); 't Hooft-Veltman scheme, Feynman gauge, bare single graphs, full SU(3) values: gauge dependent, no sum over graphs; 6 standing labels; single numerator exporter, single RustFlow engine, master reuse by exact Symanzik (U, F) identities; master banks not shipped"
     }
    ],
    "independent_check": [],
    "exact_zero_members": [],
    "caveats": [],
    "in_flight": [],
-   "remains": "2 of the 24 graphs, of family M0d83a1568c, are complete with benchmarks/m0d83a1568c-batchA-25graphs (13 Dec 2026; a gauge-dependent subset, archived 500 GeV only, all with labels). D291 and D304 (2 graphs of family M8fe7e9b8b1) are complete with benchmarks/m8fe7e9b8b1-batchA-final9-famid (14 Dec 2026, 125eaaed; a gauge-dependent subset, archived 500 GeV only, all with labels). D185 and D197 (2 graphs of family M8fe7e9b8b1) are complete with benchmarks/m8fe7e9b8b1-batchA-22graphs (14 Dec 2026, 6b072b0c; a gauge-dependent subset, archived 500 GeV only, all with labels). D297 and D308 (2 graphs of family M8fe7e9b8b1) are complete with benchmarks/m8fe7e9b8b1-batchA-crossed-final18 (14 Dec 2026, 6fed9841; a gauge-dependent subset, archived 500 GeV only, all with labels). Finite Born interference of the other 16.",
+   "remains": "2 of the 24 graphs, of family M0d83a1568c, are complete with benchmarks/m0d83a1568c-batchA-25graphs (13 Dec 2026; a gauge-dependent subset, archived 500 GeV only, all with labels). D291 and D304 (2 graphs of family M8fe7e9b8b1) are complete with benchmarks/m8fe7e9b8b1-batchA-final9-famid (14 Dec 2026, 125eaaed; a gauge-dependent subset, archived 500 GeV only, all with labels). D185 and D197 (2 graphs of family M8fe7e9b8b1) are complete with benchmarks/m8fe7e9b8b1-batchA-22graphs (14 Dec 2026, 6b072b0c; a gauge-dependent subset, archived 500 GeV only, all with labels). D297 and D308 (2 graphs of family M8fe7e9b8b1) are complete with benchmarks/m8fe7e9b8b1-batchA-crossed-final18 (14 Dec 2026, 6fed9841; a gauge-dependent subset, archived 500 GeV only, all with labels). D672, D676, D708 and D710 (4 graphs of family M57ae364f57) are complete with benchmarks/symanzik-reuse-wave1-29graphs-shared-pole (14 Dec 2026, 116cc3b8; a gauge-dependent subset, archived 500 GeV only, all with labels). Finite Born interference of the other 12.",
    "needs": [
     "two-loop massive gluon polarisation (massive analogue of the released 14 s-channel gluon self-energy routes)",
     "massive-bubble insertion in the massless one-loop incoming vertex (analogue of q q̄ nₗ¹ graphs D098/D106) and top triangle on the incoming vertex (analogue of the light triangles of the coupled incoming-vertex release)"
@@ -2367,10 +2374,10 @@
    }
   ],
   "status_totals": {
-   "complete": 398,
+   "complete": 402,
    "partial": 0,
    "in_progress": 0,
-   "not_started": 241
+   "not_started": 237
   }
  },
  "caveats": [
