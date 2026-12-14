@@ -1,0 +1,1181 @@
+{
+ "schema": "meac331a29c-le6-leading-nc-8graphs/verification-summary/v1",
+ "package": "benchmarks/meac331a29c-le6-leading-nc-8graphs",
+ "failed_or_unmet_first": [
+  "Full SU(3) values, not isolated leading-colour coefficients: the 8 graphs were selected for leading-colour support (q qbar N_c^2, gg N_c^3), but every printed number is the full SU(3) bare Born interference of the individual graph. Withhold them as isolated leading-power coefficients; the four ordered gg graphs (D5201, D5214, D5339, D5459) also carry a second, subleading Born projection (SU(3) weights 256/27 and -32/27).",
+  "Single archived500 event only. The clean-room numerators are verified as exact polynomials at archived500 and after a beam exchange; at an unrelated rational on-shell event only an independent self-check of the two calculations exists.",
+  "Master banks not shipped (provenance digests only), certified eps^-4..eps^+3. The 1e-118 analytic Laurent goal is missed for the on-shell bubble x tadpole masters (N = 40 aliasing: up to 1.906e-107 through eps^+2 and 3.812e-107 at eps^+3), covered by the reported alias uncertainties; the worst saved boundary point 2^-606.99031 (29 of 60 saved points per chart above 2^-608) passes the 2^-580 gate.",
+  "High poles eps^-8..eps^-3 and Im eps^-2 are numerical zeros within u_abs. With independently extracted masters 288 of the 640 printed components (residuals at orders -6..-3 and Im eps^-2) change beyond half a last digit, all within u_abs: residual digits carry no physical precision.",
+  "Exporter: D5214 and D5459 reach 7/8 built-in negative controls (documented zero-word pivot-0 no-op); the other 6 graphs 8/8.",
+  "The independent certification ran at a1db282a; this release's own full overlap scan ran at 3567e02b (the dashboard v56 commit; no benchmark file changed in between). The in-package verifier's repository guard reads value-bearing benchmark result tables only (results.json, release-table.json and their gzip forms) and counts stable-id mentions in metadata for information only, so later citations of this package keep it green; the full scan of every tracked file was run by the release steward before the commit.",
+  "Count correction: the producer's 'not covered' item (verbatim below) speaks of 54 non-leading open gg Meac331a29c graphs; the independent gg colour inventory gives 60 open gg graphs of the family, 12 with leading N_c^3 support and 48 without, so the non-leading count is 48 (54 is the number of gg graphs of the family still open after this package: the other 6 leading ones plus the 48 non-leading ones).",
+  "Producer process deviations (6 ledger lines reconstructed from GNU time files, early metering wrappers pinned after start, one 0.07 CPU-s import failure recorded post hoc, gg reductions on 38 + 1 primes) are disclosed below; none changes a value."
+ ],
+ "verifier": "verify.py (Python 3 standard library only, offline, writes nothing unless --write-summary; optional mpmath cross-check)",
+ "producer_model": "Claude Opus 5.5",
+ "reviewer_model": "GPT 6.3 Astra",
+ "verdict": "8/8 release-with-label",
+ "repository_guard": "value-bearing benchmark result tables only (results.json, release-table.json, gzip forms); metadata citations informational",
+ "checks": [
+  {
+   "name": "manifest_and_pins",
+   "result": "pass"
+  },
+  {
+   "name": "schema",
+   "result": "pass"
+  },
+  {
+   "name": "identity_and_counts",
+   "result": "pass"
+  },
+  {
+   "name": "labels_credits_disclosures",
+   "result": "pass"
+  },
+  {
+   "name": "findings_content",
+   "result": "pass"
+  },
+  {
+   "name": "values_verbatim_digests",
+   "result": "pass"
+  },
+  {
+   "name": "value_format",
+   "result": "pass"
+  },
+  {
+   "name": "uncertainty_consistency",
+   "result": "pass"
+  },
+  {
+   "name": "zero_floor_and_high_poles",
+   "result": "pass"
+  },
+  {
+   "name": "constants",
+   "result": "pass"
+  },
+  {
+   "name": "chart_transport",
+   "result": "pass"
+  },
+  {
+   "name": "optional_mpmath_crosscheck",
+   "result": "pass"
+  },
+  {
+   "name": "repository_guard",
+   "result": "pass"
+  },
+  {
+   "name": "public_text_hygiene",
+   "result": "pass"
+  },
+  {
+   "name": "summary_consistency",
+   "result": "pass"
+  }
+ ],
+ "negative_controls_detected": [
+  114,
+  114
+ ],
+ "negative_controls": [
+  {
+   "mode": "manifest_tamper",
+   "mutation": "README.md changed without re-pinning",
+   "detected": true,
+   "caught_by": [
+    "manifest_and_pins",
+    "summary_consistency"
+   ]
+  },
+  {
+   "mode": "manifest_file_pin_tamper",
+   "mutation": "manifest.json files_sha256 of results.json zeroed, MANIFEST re-pinned",
+   "detected": true,
+   "caught_by": [
+    "manifest_and_pins",
+    "summary_consistency"
+   ]
+  },
+  {
+   "mode": "input_pin_altered",
+   "mutation": "producer results input pin zeroed in manifest.json",
+   "detected": true,
+   "caught_by": [
+    "manifest_and_pins",
+    "summary_consistency"
+   ]
+  },
+  {
+   "mode": "bank_pin_altered",
+   "mutation": "combined master bank provenance pin changed in manifest.json",
+   "detected": true,
+   "caught_by": [
+    "manifest_and_pins",
+    "summary_consistency"
+   ]
+  },
+  {
+   "mode": "bank_famheavy_pin_dropped",
+   "mutation": "FamHeavy master bank pin removed from manifest.json",
+   "detected": true,
+   "caught_by": [
+    "manifest_and_pins",
+    "summary_consistency"
+   ]
+  },
+  {
+   "mode": "review_pin_dropped",
+   "mutation": "independent certification pin removed from manifest.json",
+   "detected": true,
+   "caught_by": [
+    "manifest_and_pins",
+    "summary_consistency"
+   ]
+  },
+  {
+   "mode": "producer_milestone_pin_altered",
+   "mutation": "producer run record pin changed",
+   "detected": true,
+   "caught_by": [
+    "manifest_and_pins",
+    "summary_consistency"
+   ]
+  },
+  {
+   "mode": "content_pin_altered",
+   "mutation": "content pin of the independent certification changed",
+   "detected": true,
+   "caught_by": [
+    "manifest_and_pins",
+    "summary_consistency"
+   ]
+  },
+  {
+   "mode": "base_revision_altered",
+   "mutation": "manifest.json base revision changed",
+   "detected": true,
+   "caught_by": [
+    "manifest_and_pins",
+    "summary_consistency"
+   ]
+  },
+  {
+   "mode": "record_digest_altered",
+   "mutation": "one producer record digest changed",
+   "detected": true,
+   "caught_by": [
+    "manifest_and_pins",
+    "summary_consistency"
+   ]
+  },
+  {
+   "mode": "value_tamper",
+   "mutation": "last digit of D5339 exp|mu=mt eps^0 Re changed, MANIFEST re-pinned, value digests not",
+   "detected": true,
+   "caught_by": [
+    "values_verbatim_digests",
+    "summary_consistency"
+   ]
+  },
+  {
+   "mode": "value_tamper_resigned",
+   "mutation": "last digit of D669 raw|mu2=1 eps^-1 Im changed, every package digest re-pinned",
+   "detected": true,
+   "caught_by": [
+    "manifest_and_pins",
+    "values_verbatim_digests",
+    "summary_consistency"
+   ]
+  },
+  {
+   "mode": "eps1_value_tamper",
+   "mutation": "last digit of D2745 eps^1 Re changed, digests re-pinned",
+   "detected": true,
+   "caught_by": [
+    "manifest_and_pins",
+    "values_verbatim_digests",
+    "summary_consistency"
+   ]
+  },
+  {
+   "mode": "vanishing_value_tamper",
+   "mutation": "D5201 eps^-6 Re raised to ten times its allowance, digests re-pinned",
+   "detected": true,
+   "caught_by": [
+    "manifest_and_pins",
+    "values_verbatim_digests",
+    "zero_floor_and_high_poles",
+    "chart_transport",
+    "summary_consistency"
+   ]
+  },
+  {
+   "mode": "value_digest_dropped",
+   "mutation": "one graph value digest removed from manifest.json",
+   "detected": true,
+   "caught_by": [
+    "manifest_and_pins",
+    "values_verbatim_digests",
+    "summary_consistency"
+   ]
+  },
+  {
+   "mode": "u_abs_below_print",
+   "mutation": "printed u_abs of D656 raw|mu=mt eps^0 lowered below the half-ULP of the print",
+   "detected": true,
+   "caught_by": [
+    "manifest_and_pins",
+    "values_verbatim_digests",
+    "uncertainty_consistency",
+    "summary_consistency"
+   ]
+  },
+  {
+   "mode": "allowance_part_inflated",
+   "mutation": "one allowance part of D5214 inflated beyond u_abs",
+   "detected": true,
+   "caught_by": [
+    "manifest_and_pins",
+    "values_verbatim_digests",
+    "uncertainty_consistency",
+    "summary_consistency"
+   ]
+  },
+  {
+   "mode": "u_rel_altered",
+   "mutation": "u_rel of D2732 raw|mu2=1 eps^-1 changed by 10%",
+   "detected": true,
+   "caught_by": [
+    "manifest_and_pins",
+    "values_verbatim_digests",
+    "uncertainty_consistency",
+    "summary_consistency"
+   ]
+  },
+  {
+   "mode": "u_rel_on_zero",
+   "mutation": "u_rel set on the numerical zero D5459 exp|mu=mt eps^-4",
+   "detected": true,
+   "caught_by": [
+    "manifest_and_pins",
+    "values_verbatim_digests",
+    "uncertainty_consistency",
+    "summary_consistency"
+   ]
+  },
+  {
+   "mode": "format_short",
+   "mutation": "D5459 Re printed with 30 digits",
+   "detected": true,
+   "caught_by": [
+    "manifest_and_pins",
+    "values_verbatim_digests",
+    "value_format",
+    "chart_transport",
+    "summary_consistency"
+   ]
+  },
+  {
+   "mode": "parts_missing",
+   "mutation": "parts removed from one D2745 entry",
+   "detected": true,
+   "caught_by": [
+    "manifest_and_pins",
+    "values_verbatim_digests",
+    "value_format",
+    "uncertainty_consistency",
+    "summary_consistency"
+   ]
+  },
+  {
+   "mode": "zero_floor_breach",
+   "mutation": "the D656 eps^-3 numerical zero moved to twice its allowance",
+   "detected": true,
+   "caught_by": [
+    "manifest_and_pins",
+    "values_verbatim_digests",
+    "zero_floor_and_high_poles",
+    "summary_consistency"
+   ]
+  },
+  {
+   "mode": "zero_flag_flip",
+   "mutation": "numerical_zero flag cleared on D669 raw|mu=mt eps^-4",
+   "detected": true,
+   "caught_by": [
+    "manifest_and_pins",
+    "values_verbatim_digests",
+    "uncertainty_consistency",
+    "zero_floor_and_high_poles",
+    "summary_consistency"
+   ]
+  },
+  {
+   "mode": "zero_flag_set",
+   "mutation": "numerical_zero flag set on the nonzero D5201 exp|mu=mt eps^0 entry",
+   "detected": true,
+   "caught_by": [
+    "manifest_and_pins",
+    "values_verbatim_digests",
+    "uncertainty_consistency",
+    "zero_floor_and_high_poles",
+    "summary_consistency"
+   ]
+  },
+  {
+   "mode": "double_pole_im_residual",
+   "mutation": "Im eps^-2 of D2732 raised to twice its allowance",
+   "detected": true,
+   "caught_by": [
+    "manifest_and_pins",
+    "values_verbatim_digests",
+    "zero_floor_and_high_poles",
+    "summary_consistency"
+   ]
+  },
+  {
+   "mode": "eps_m5_breach",
+   "mutation": "D5339 eps^-5 Re set to three times its allowance",
+   "detected": true,
+   "caught_by": [
+    "manifest_and_pins",
+    "values_verbatim_digests",
+    "zero_floor_and_high_poles",
+    "chart_transport",
+    "summary_consistency"
+   ]
+  },
+  {
+   "mode": "eps_m8_flag_cleared",
+   "mutation": "D5214 eps^-8 numerical_zero flag cleared",
+   "detected": true,
+   "caught_by": [
+    "manifest_and_pins",
+    "values_verbatim_digests",
+    "uncertainty_consistency",
+    "zero_floor_and_high_poles",
+    "summary_consistency"
+   ]
+  },
+  {
+   "mode": "chart_transport_break",
+   "mutation": "D656 exp|mu2=1 eps^0 Im shifted by 50 u_abs, all digests re-pinned",
+   "detected": true,
+   "caught_by": [
+    "manifest_and_pins",
+    "values_verbatim_digests",
+    "chart_transport",
+    "summary_consistency"
+   ]
+  },
+  {
+   "mode": "leading_pole_transport_break",
+   "mutation": "D5459 raw|mu=mt eps^-2 Re shifted by 50 u_abs",
+   "detected": true,
+   "caught_by": [
+    "manifest_and_pins",
+    "values_verbatim_digests",
+    "chart_transport",
+    "summary_consistency"
+   ]
+  },
+  {
+   "mode": "eps1_transport_break",
+   "mutation": "D669 raw|mu2=1 eps^1 Re shifted by 50 u_abs",
+   "detected": true,
+   "caught_by": [
+    "manifest_and_pins",
+    "values_verbatim_digests",
+    "chart_transport",
+    "summary_consistency"
+   ]
+  },
+  {
+   "mode": "science_order_missing",
+   "mutation": "eps^-4 removed from one chart of D5339",
+   "detected": true,
+   "caught_by": [
+    "manifest_and_pins",
+    "schema",
+    "values_verbatim_digests",
+    "value_format",
+    "uncertainty_consistency",
+    "zero_floor_and_high_poles",
+    "chart_transport",
+    "repository_guard",
+    "summary_consistency"
+   ]
+  },
+  {
+   "mode": "eps1_dropped",
+   "mutation": "D2745 supplementary eps^1 set to null",
+   "detected": true,
+   "caught_by": [
+    "manifest_and_pins",
+    "schema",
+    "values_verbatim_digests",
+    "value_format",
+    "uncertainty_consistency",
+    "zero_floor_and_high_poles",
+    "chart_transport",
+    "repository_guard",
+    "summary_consistency"
+   ]
+  },
+  {
+   "mode": "chart_renamed",
+   "mutation": "D2732 chart exp|mu2=1 renamed to a producer-internal style",
+   "detected": true,
+   "caught_by": [
+    "manifest_and_pins",
+    "schema",
+    "values_verbatim_digests",
+    "value_format",
+    "uncertainty_consistency",
+    "zero_floor_and_high_poles",
+    "chart_transport",
+    "repository_guard",
+    "summary_consistency"
+   ]
+  },
+  {
+   "mode": "mt_altered",
+   "mutation": "results.json m_t_GeV_exact changed",
+   "detected": true,
+   "caught_by": [
+    "constants",
+    "summary_consistency"
+   ]
+  },
+  {
+   "mode": "conventions_altered",
+   "mutation": "exp|mu2=1 chart convention changed",
+   "detected": true,
+   "caught_by": [
+    "constants",
+    "summary_consistency"
+   ]
+  },
+  {
+   "mode": "missing_graph",
+   "mutation": "last graph removed",
+   "detected": true,
+   "caught_by": [
+    "manifest_and_pins",
+    "identity_and_counts",
+    "summary_consistency"
+   ]
+  },
+  {
+   "mode": "duplicate_graph",
+   "mutation": "last graph replaced by a copy of the first",
+   "detected": true,
+   "caught_by": [
+    "manifest_and_pins",
+    "identity_and_counts",
+    "summary_consistency"
+   ]
+  },
+  {
+   "mode": "cell_swap",
+   "mutation": "D669 relabelled as gg",
+   "detected": true,
+   "caught_by": [
+    "manifest_and_pins",
+    "identity_and_counts",
+    "values_verbatim_digests",
+    "summary_consistency"
+   ]
+  },
+  {
+   "mode": "stable_id_altered",
+   "mutation": "D2732 stable id changed",
+   "detected": true,
+   "caught_by": [
+    "manifest_and_pins",
+    "identity_and_counts",
+    "values_verbatim_digests",
+    "summary_consistency"
+   ]
+  },
+  {
+   "mode": "chart_altered",
+   "mutation": "D656 integral chart renamed to FamHeavy",
+   "detected": true,
+   "caught_by": [
+    "identity_and_counts",
+    "summary_consistency"
+   ]
+  },
+  {
+   "mode": "top_mask_altered",
+   "mutation": "D5201 top mask changed to 239",
+   "detected": true,
+   "caught_by": [
+    "identity_and_counts",
+    "summary_consistency"
+   ]
+  },
+  {
+   "mode": "top_lines_altered",
+   "mutation": "D5214 top given 7 lines in identity.json",
+   "detected": true,
+   "caught_by": [
+    "identity_and_counts",
+    "summary_consistency"
+   ]
+  },
+  {
+   "mode": "colour_support_altered",
+   "mutation": "D2732 colour support relabelled as isolated leading coefficient",
+   "detected": true,
+   "caught_by": [
+    "identity_and_counts",
+    "summary_consistency"
+   ]
+  },
+  {
+   "mode": "su3_projection_altered",
+   "mutation": "D5339 SU(3) projection changed",
+   "detected": true,
+   "caught_by": [
+    "identity_and_counts",
+    "summary_consistency"
+   ]
+  },
+  {
+   "mode": "ordered_projection_dropped",
+   "mutation": "D5201 second Born projection dropped",
+   "detected": true,
+   "caught_by": [
+    "identity_and_counts",
+    "summary_consistency"
+   ]
+  },
+  {
+   "mode": "disposition_withhold",
+   "mutation": "D5459 disposition changed to withhold",
+   "detected": true,
+   "caught_by": [
+    "identity_and_counts",
+    "summary_consistency"
+   ]
+  },
+  {
+   "mode": "bank_released",
+   "mutation": "master bank disposition changed to shipped",
+   "detected": true,
+   "caught_by": [
+    "identity_and_counts",
+    "summary_consistency"
+   ]
+  },
+  {
+   "mode": "bank_range_widened",
+   "mutation": "certified master range widened to eps^+5",
+   "detected": true,
+   "caught_by": [
+    "identity_and_counts",
+    "summary_consistency"
+   ]
+  },
+  {
+   "mode": "recount_altered",
+   "mutation": "identity.json post-release total changed to 2,520",
+   "detected": true,
+   "caught_by": [
+    "identity_and_counts",
+    "summary_consistency"
+   ]
+  },
+  {
+   "mode": "qqbar_count_altered",
+   "mutation": "identity.json qqbar after-count changed to 387",
+   "detected": true,
+   "caught_by": [
+    "identity_and_counts",
+    "summary_consistency"
+   ]
+  },
+  {
+   "mode": "pending_invented",
+   "mutation": "a pending move invented in identity.json",
+   "detected": true,
+   "caught_by": [
+    "identity_and_counts",
+    "summary_consistency"
+   ]
+  },
+  {
+   "mode": "family_census_altered",
+   "mutation": "identity.json family open count changed to 53",
+   "detected": true,
+   "caught_by": [
+    "identity_and_counts",
+    "summary_consistency"
+   ]
+  },
+  {
+   "mode": "qqbar_closure_altered",
+   "mutation": "qqbar closure of the family claims 1 / 2",
+   "detected": true,
+   "caught_by": [
+    "identity_and_counts",
+    "summary_consistency"
+   ]
+  },
+  {
+   "mode": "status_not_open",
+   "mutation": "identity.json lists D5214 as complete at the base revision",
+   "detected": true,
+   "caught_by": [
+    "identity_and_counts",
+    "summary_consistency"
+   ]
+  },
+  {
+   "mode": "catalogue_move_missing",
+   "mutation": "one catalogue dashboard move removed",
+   "detected": true,
+   "caught_by": [
+    "identity_and_counts",
+    "summary_consistency"
+   ]
+  },
+  {
+   "mode": "catalogue_move_target",
+   "mutation": "catalogue move of D2745 targets partial",
+   "detected": true,
+   "caught_by": [
+    "identity_and_counts",
+    "summary_consistency"
+   ]
+  },
+  {
+   "mode": "catalogue_count_altered",
+   "mutation": "catalogue public count claims 2,522",
+   "detected": true,
+   "caught_by": [
+    "identity_and_counts",
+    "summary_consistency"
+   ]
+  },
+  {
+   "mode": "standing_label_dropped",
+   "mutation": "last standing label removed from results.json",
+   "detected": true,
+   "caught_by": [
+    "labels_credits_disclosures",
+    "summary_consistency"
+   ]
+  },
+  {
+   "mode": "su3_label_weakened",
+   "mutation": "isolated-coefficient withholding removed from the SU(3) label",
+   "detected": true,
+   "caught_by": [
+    "labels_credits_disclosures",
+    "summary_consistency"
+   ]
+  },
+  {
+   "mode": "bank_label_weakened",
+   "mutation": "master-bank range label widened to eps^+8",
+   "detected": true,
+   "caught_by": [
+    "labels_credits_disclosures",
+    "summary_consistency"
+   ]
+  },
+  {
+   "mode": "aliasing_label_dropped",
+   "mutation": "on-shell bubble x tadpole aliasing figure removed",
+   "detected": true,
+   "caught_by": [
+    "labels_credits_disclosures",
+    "summary_consistency"
+   ]
+  },
+  {
+   "mode": "clean_room_label_weakened",
+   "mutation": "unrelated-event self-check qualifier removed",
+   "detected": true,
+   "caught_by": [
+    "labels_credits_disclosures",
+    "summary_consistency"
+   ]
+  },
+  {
+   "mode": "zero_label_weakened",
+   "mutation": "imaginary double-pole residual note removed",
+   "detected": true,
+   "caught_by": [
+    "labels_credits_disclosures",
+    "summary_consistency"
+   ]
+  },
+  {
+   "mode": "graph_label_dropped",
+   "mutation": "D5339 drops its first standing label",
+   "detected": true,
+   "caught_by": [
+    "labels_credits_disclosures",
+    "summary_consistency"
+   ]
+  },
+  {
+   "mode": "required_label_dropped",
+   "mutation": "D656 drops its certification required label",
+   "detected": true,
+   "caught_by": [
+    "labels_credits_disclosures",
+    "summary_consistency"
+   ]
+  },
+  {
+   "mode": "ordered_label_dropped",
+   "mutation": "D5214 drops its ordered-pair label",
+   "detected": true,
+   "caught_by": [
+    "labels_credits_disclosures",
+    "summary_consistency"
+   ]
+  },
+  {
+   "mode": "readme_bank_label_missing",
+   "mutation": "master bank label removed from README.md",
+   "detected": true,
+   "caught_by": [
+    "labels_credits_disclosures",
+    "summary_consistency"
+   ]
+  },
+  {
+   "mode": "readme_failed_section_moved",
+   "mutation": "failed_or_unmet_first section moved after the credits section",
+   "detected": true,
+   "caught_by": [
+    "labels_credits_disclosures",
+    "summary_consistency"
+   ]
+  },
+  {
+   "mode": "readme_unmet_missing",
+   "mutation": "the release steward's first caveat removed from README.md",
+   "detected": true,
+   "caught_by": [
+    "labels_credits_disclosures",
+    "summary_consistency"
+   ]
+  },
+  {
+   "mode": "readme_review_failed_missing",
+   "mutation": "first certification failed_or_unmet_first item removed from README.md",
+   "detected": true,
+   "caught_by": [
+    "labels_credits_disclosures",
+    "summary_consistency"
+   ]
+  },
+  {
+   "mode": "readme_producer_failed_missing",
+   "mutation": "producer disclosure removed from README.md",
+   "detected": true,
+   "caught_by": [
+    "labels_credits_disclosures",
+    "summary_consistency"
+   ]
+  },
+  {
+   "mode": "readme_credit_missing",
+   "mutation": "independent reviewer credit removed from README.md",
+   "detected": true,
+   "caught_by": [
+    "labels_credits_disclosures",
+    "summary_consistency"
+   ]
+  },
+  {
+   "mode": "reviewer_credit_changed",
+   "mutation": "reviewer model changed in results.json",
+   "detected": true,
+   "caught_by": [
+    "labels_credits_disclosures",
+    "summary_consistency"
+   ]
+  },
+  {
+   "mode": "producer_credit_changed",
+   "mutation": "producer credit changed in results.json",
+   "detected": true,
+   "caught_by": [
+    "labels_credits_disclosures",
+    "summary_consistency"
+   ]
+  },
+  {
+   "mode": "clean_room_credit_changed",
+   "mutation": "clean-room numerator credit narrowed",
+   "detected": true,
+   "caught_by": [
+    "labels_credits_disclosures",
+    "summary_consistency"
+   ]
+  },
+  {
+   "mode": "verdict_changed",
+   "mutation": "verdict changed to plain release",
+   "detected": true,
+   "caught_by": [
+    "labels_credits_disclosures",
+    "summary_consistency"
+   ]
+  },
+  {
+   "mode": "authorization_altered",
+   "mutation": "release authorization drops the graph-only clause",
+   "detected": true,
+   "caught_by": [
+    "labels_credits_disclosures",
+    "summary_consistency"
+   ]
+  },
+  {
+   "mode": "top_failed_reordered",
+   "mutation": "top-level failed_or_unmet_first reversed",
+   "detected": true,
+   "caught_by": [
+    "labels_credits_disclosures",
+    "summary_consistency"
+   ]
+  },
+  {
+   "mode": "failed_not_first",
+   "mutation": "results.json failed_or_unmet_first moved to the end",
+   "detected": true,
+   "caught_by": [
+    "labels_credits_disclosures",
+    "summary_consistency"
+   ]
+  },
+  {
+   "mode": "catalogue_failed_altered",
+   "mutation": "catalogue failed_or_unmet_first truncated",
+   "detected": true,
+   "caught_by": [
+    "labels_credits_disclosures",
+    "summary_consistency"
+   ]
+  },
+  {
+   "mode": "review_failed_dropped",
+   "mutation": "certification failed_or_unmet_first item removed from results.json",
+   "detected": true,
+   "caught_by": [
+    "labels_credits_disclosures",
+    "summary_consistency"
+   ]
+  },
+  {
+   "mode": "producer_results_failed_dropped",
+   "mutation": "producer results failed_or_unmet_first item removed",
+   "detected": true,
+   "caught_by": [
+    "labels_credits_disclosures",
+    "summary_consistency"
+   ]
+  },
+  {
+   "mode": "bad_schema",
+   "mutation": "results.json schema version changed",
+   "detected": true,
+   "caught_by": [
+    "schema",
+    "summary_consistency"
+   ]
+  },
+  {
+   "mode": "finding_dropped",
+   "mutation": "finding (e) removed",
+   "detected": true,
+   "caught_by": [
+    "findings_content",
+    "summary_consistency"
+   ]
+  },
+  {
+   "mode": "finding_bank_altered",
+   "mutation": "finding (b) worst boundary changed",
+   "detected": true,
+   "caught_by": [
+    "findings_content",
+    "summary_consistency"
+   ]
+  },
+  {
+   "mode": "finding_clean_room_altered",
+   "mutation": "finding (e) D5201 dimensions narrowed",
+   "detected": true,
+   "caught_by": [
+    "findings_content",
+    "summary_consistency"
+   ]
+  },
+  {
+   "mode": "finding_ulp_altered",
+   "mutation": "finding (d) claims 0 components changing",
+   "detected": true,
+   "caught_by": [
+    "findings_content",
+    "summary_consistency"
+   ]
+  },
+  {
+   "mode": "finding_colour_altered",
+   "mutation": "finding (e) qqbar normalisation changed",
+   "detected": true,
+   "caught_by": [
+    "findings_content",
+    "summary_consistency"
+   ]
+  },
+  {
+   "mode": "overlap_census_altered",
+   "mutation": "recorded overlap census claims one signed match",
+   "detected": true,
+   "caught_by": [
+    "repository_guard",
+    "summary_consistency"
+   ]
+  },
+  {
+   "mode": "overlap_files_altered",
+   "mutation": "recorded overlap census file count changed",
+   "detected": true,
+   "caught_by": [
+    "repository_guard",
+    "summary_consistency"
+   ]
+  },
+  {
+   "mode": "identity_overlap_altered",
+   "mutation": "identity overlap record claims a duplicate key",
+   "detected": true,
+   "caught_by": [
+    "repository_guard",
+    "summary_consistency"
+   ]
+  },
+  {
+   "mode": "dup_key_results",
+   "mutation": "a later results.json carries a valued graph record under the D5339 key",
+   "detected": true,
+   "caught_by": [
+    "repository_guard"
+   ]
+  },
+  {
+   "mode": "dup_key_release_table_gzip",
+   "mutation": "a later gzip release-table.json carries a valued flat record under the D656 key",
+   "detected": true,
+   "caught_by": [
+    "repository_guard"
+   ]
+  },
+  {
+   "mode": "uncited_signed_copy",
+   "mutation": "uncited signed copy of a D5459 value in a later results.json",
+   "detected": true,
+   "caught_by": [
+    "repository_guard"
+   ]
+  },
+  {
+   "mode": "uncited_unsigned_copy",
+   "mutation": "uncited opposite-sign copy of a D2732 value",
+   "detected": true,
+   "caught_by": [
+    "repository_guard"
+   ]
+  },
+  {
+   "mode": "uncited_copy_gzip",
+   "mutation": "uncited copy of a D669 value in a gzip release table",
+   "detected": true,
+   "caught_by": [
+    "repository_guard"
+   ]
+  },
+  {
+   "mode": "uncited_17_digit_print",
+   "mutation": "17-significant-digit print of a D5214 component in a later results.json",
+   "detected": true,
+   "caught_by": [
+    "repository_guard"
+   ]
+  },
+  {
+   "mode": "uncited_eps1_copy",
+   "mutation": "uncited copy of a D2745 eps^1 value",
+   "detected": true,
+   "caught_by": [
+    "repository_guard"
+   ]
+  },
+  {
+   "mode": "value_table_gzip_unreadable",
+   "mutation": "an unreadable gzip value table in the tree",
+   "detected": true,
+   "caught_by": [
+    "repository_guard"
+   ]
+  },
+  {
+   "mode": "coauthor_trailer_leak",
+   "mutation": "co-author trailer inserted into README.md",
+   "detected": true,
+   "caught_by": [
+    "public_text_hygiene",
+    "summary_consistency"
+   ]
+  },
+  {
+   "mode": "at_sign_leak",
+   "mutation": "an at sign inserted into README.md",
+   "detected": true,
+   "caught_by": [
+    "public_text_hygiene",
+    "summary_consistency"
+   ]
+  },
+  {
+   "mode": "local_path_leak",
+   "mutation": "local filesystem path inserted into results.json",
+   "detected": true,
+   "caught_by": [
+    "public_text_hygiene",
+    "summary_consistency"
+   ]
+  },
+  {
+   "mode": "internal_alias_leak",
+   "mutation": "internal run alias inserted into results.json",
+   "detected": true,
+   "caught_by": [
+    "public_text_hygiene",
+    "summary_consistency"
+   ]
+  },
+  {
+   "mode": "workspace_path_leak",
+   "mutation": "workspace-relative path inserted into identity.json",
+   "detected": true,
+   "caught_by": [
+    "public_text_hygiene",
+    "summary_consistency"
+   ]
+  },
+  {
+   "mode": "scheme_abbreviation_leak",
+   "mutation": "bare upper-case scheme abbreviation inserted into identity.json",
+   "detected": true,
+   "caught_by": [
+    "public_text_hygiene",
+    "summary_consistency"
+   ]
+  },
+  {
+   "mode": "tool_version_leak",
+   "mutation": "producer tool version tag inserted into catalogue_entries.json",
+   "detected": true,
+   "caught_by": [
+    "public_text_hygiene",
+    "summary_consistency"
+   ]
+  },
+  {
+   "mode": "url_leak",
+   "mutation": "URL inserted into catalogue_entries.json",
+   "detected": true,
+   "caught_by": [
+    "public_text_hygiene",
+    "summary_consistency"
+   ]
+  },
+  {
+   "mode": "forbidden_word_leak",
+   "mutation": "forbidden internal word inserted into README.md",
+   "detected": true,
+   "caught_by": [
+    "public_text_hygiene",
+    "summary_consistency"
+   ]
+  },
+  {
+   "mode": "parent_word_leak",
+   "mutation": "forbidden internal word inserted into results.json",
+   "detected": true,
+   "caught_by": [
+    "public_text_hygiene",
+    "summary_consistency"
+   ]
+  },
+  {
+   "mode": "live_tag_leak",
+   "mutation": "internal live tag inserted into README.md",
+   "detected": true,
+   "caught_by": [
+    "public_text_hygiene",
+    "summary_consistency"
+   ]
+  },
+  {
+   "mode": "two_letter_tag_leak",
+   "mutation": "two-letter process tag inserted into README.md",
+   "detected": true,
+   "caught_by": [
+    "public_text_hygiene",
+    "summary_consistency"
+   ]
+  },
+  {
+   "mode": "affinity_leak",
+   "mutation": "process affinity detail inserted into README.md",
+   "detected": true,
+   "caught_by": [
+    "public_text_hygiene",
+    "summary_consistency"
+   ]
+  },
+  {
+   "mode": "verifier_at_sign",
+   "mutation": "an at sign inserted into verify.py",
+   "detected": true,
+   "caught_by": [
+    "public_text_hygiene",
+    "summary_consistency"
+   ]
+  },
+  {
+   "mode": "summary_altered",
+   "mutation": "verification summary drops one negative control",
+   "detected": true,
+   "caught_by": [
+    "summary_consistency"
+   ]
+  }
+ ],
+ "files_sha256": {
+  "README.md": "3169bb3c01b046450fab2e8414f33ddabd87d81d0440609a0475a6b95b5c431d",
+  "results.json": "271d5ed5529283545633d525519db6af793522d0ea7a4deddb0286165e80bf57",
+  "identity.json": "243fe2d276ea796312f2e8aac72e2e950dcb994750dae556d011d675b0cbf067",
+  "catalogue_entries.json": "7f8288970e23411c95e7796fdab836bc6b15bc9d8381ebbeee485280fec90c64",
+  "manifest.json": "d2756e8667f48266cf7af02a528d572f10597cb83d056dcd02c3e75ed3ea58de",
+  "verify.py": "7cac4784097152fd36b7d6bfd1f6e37f627a32557772f28241c0520c1c9b3e17"
+ }
+}
