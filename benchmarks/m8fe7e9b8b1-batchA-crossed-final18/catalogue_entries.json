@@ -1,0 +1,309 @@
+{
+ "schema": "m8fe7e9b8b1-batchA-crossed-final18/catalogue-entries/v1",
+ "note": "Source rows in the schema of dashboard/catalogue.json 'sources', the standing and per-graph labels, and the 18 status moves, for the dashboard steward to apply at the next recount, after the pending moves of benchmarks/m8fe7e9b8b1-batchA-crossed17 (17) and benchmarks/m0d83a1568c-batchC2-6line-2graphs (2). Every path is a FILE. 'revision' is the release commit, recorded in the release receipt (a file cannot name its own commit). Not applied to dashboard/ by this release.",
+ "sources": [
+  {
+   "id": "m8fe7e9b8b1-batchA-crossed-final18-readme",
+   "title": "M8fe7e9b8b1 batch A crossed final 18 n_l^0 graphs (FamHeavy 2, FamBeam 11, FamBeamHeavy 5; gg 16, qqbar 2; release with label) · README: gauge-dependent single-graph values in the 3 crossed charts, archived 500 GeV event, 5 standing labels, standing notes, per-graph and crossing-symmetry labels, review findings, cross-ID overlap audit, identity and dashboard move",
+   "path": "benchmarks/m8fe7e9b8b1-batchA-crossed-final18/README.md",
+   "revision": null
+  },
+  {
+   "id": "m8fe7e9b8b1-batchA-crossed-final18-results",
+   "title": "M8fe7e9b8b1 batch A crossed final 18 n_l^0 graphs (FamHeavy 2, FamBeam 11, FamBeamHeavy 5; gg 16, qqbar 2; release with label) · results: values, uncertainties, labels, findings, dispositions, master-bank certification, cross-ID overlap census",
+   "path": "benchmarks/m8fe7e9b8b1-batchA-crossed-final18/results.json",
+   "revision": null
+  },
+  {
+   "id": "m8fe7e9b8b1-batchA-crossed-final18-identity",
+   "title": "M8fe7e9b8b1 batch A crossed final 18 n_l^0 graphs (FamHeavy 2, FamBeam 11, FamBeamHeavy 5; gg 16, qqbar 2; release with label) · identity: (stable_id, cell), dashboard snapshot, pending moves, previously published batch A keys, crossing partners",
+   "path": "benchmarks/m8fe7e9b8b1-batchA-crossed-final18/identity.json",
+   "revision": null
+  },
+  {
+   "id": "m8fe7e9b8b1-batchA-crossed-final18-verification",
+   "title": "M8fe7e9b8b1 batch A crossed final 18 n_l^0 graphs (FamHeavy 2, FamBeam 11, FamBeamHeavy 5; gg 16, qqbar 2; release with label) · verification summary written by verify.py: checks and negative controls",
+   "path": "benchmarks/m8fe7e9b8b1-batchA-crossed-final18/verification_summary.json",
+   "revision": null
+  },
+  {
+   "id": "m8fe7e9b8b1-batchA-crossed-final18-verify",
+   "title": "M8fe7e9b8b1 batch A crossed final 18 n_l^0 graphs (FamHeavy 2, FamBeam 11, FamBeamHeavy 5; gg 16, qqbar 2; release with label) · standard-library verifier: pins, counts, labels, outward rounding, zero floor, chart transport, cross-ID overlap guard",
+   "path": "benchmarks/m8fe7e9b8b1-batchA-crossed-final18/verify.py",
+   "revision": null
+  },
+  {
+   "id": "m8fe7e9b8b1-batchA-crossed-final18-manifest",
+   "title": "M8fe7e9b8b1 batch A crossed final 18 n_l^0 graphs (FamHeavy 2, FamBeam 11, FamBeamHeavy 5; gg 16, qqbar 2; release with label) · manifest: input pins and per-graph value digests",
+   "path": "benchmarks/m8fe7e9b8b1-batchA-crossed-final18/manifest.json",
+   "revision": null
+  }
+ ],
+ "labels": {
+  "standing_labels": [
+   "Individual bare, unaveraged signed complex twice Born interference in GeV^-2 with unit couplings, binary64 mt = 173.3 GeV. No amplitude or cell sum claim.",
+   "Science orders -4 through 0. Orders -8 through -5 test high poles. Order +1 is supplementary. The source hv chart denotes the exponential loop measure. mu=1 denotes mu squared of 1 GeV squared.",
+   "Empirical u_abs includes ten times the alias estimate and excludes upstream binary64 kinematic rounding. Numerical zeros are consistent with zero within uncertainty.",
+   "Single numerator exporter. Independent modular solves start from exported words. Two field evaluations provide probabilistic evidence.",
+   "Certified crossed bank retained including the known FamBeam Fourier alias limitation. The four earlier 47.9-digit cases are inactive here."
+  ],
+  "standing_notes": [
+   "Seven numerical-zero components shift by more than 0.5 printed ULP when recomputed at higher precision: the real eps^-4 coefficients of D2992 (exp|mu=mt), D3032 (exp|mu=mt and raw|mu=mt), D3296 (exp|mu=mt and raw|mu=mt) and D3179 (exp|mu=mt and raw|mu=mt). All 7 are numerical zeros lying strictly inside u_abs (at most 1.718e-49 of the allowance).",
+   "D3289 colour-pivot note: 7/7 applicable exporter negative controls are detected; the first colour pivot does not carry D3289 (its density x 9/8 variant changes 0 words), and perturbing carrying pivot 1 is detected. The same 7 of 8 attempted controls (7/7 applicable) hold for D3252, D3256, D3292 and D3296.",
+   "FamBeam 47.9-digit standing note: the certified crossed FamBeam bank is retained with its known Fourier alias limitation; the 4 earlier 47.9-digit FamBeam cases (crossing-invariant masters i = 31, 63, 68 and 69) are inactive for the 11 FamBeam graphs here (none of these masters is active).",
+   "Single numerator exporter standing label: the 18 exports share one numerator implementation; the independent modular solves start from the exported words, and two field evaluations provide probabilistic evidence."
+  ],
+  "additional_labels_by_graph": {
+   "D1848": [
+    "Imaginary part consistent with zero at all tested orders.",
+    "Substitution of either other crossed bank is indistinguishable within allowance."
+   ],
+   "D1859": [
+    "Imaginary part consistent with zero at all tested orders.",
+    "Substitution of either other crossed bank is indistinguishable within allowance."
+   ],
+   "D0790": [
+    "Substitution of either other crossed bank is indistinguishable within allowance.",
+    "D0790 and D0784 are distinct gg beam partners. Re(epsilon^-3) and Im(epsilon^-2) match in all four charts. Complex orders -2 through +1 differ."
+   ],
+   "D0810": [
+    "Substitution of either other crossed bank is indistinguishable within allowance.",
+    "D0810 and D0806 are distinct gg beam partners. Re(epsilon^-3) and Im(epsilon^-2) match in all four charts. Complex orders -2 through +1 differ."
+   ],
+   "D297": [
+    "Substitution of either other crossed bank is indistinguishable within allowance.",
+    "D297 = D291 exactly at archived500 in Q(epsilon) times beam-invariant masters. Distinct qqbar beam partners. Retain both graph identities and their own numerical uncertainties."
+   ],
+   "D308": [
+    "Substitution of either other crossed bank is indistinguishable within allowance.",
+    "D308 = D304 exactly at archived500 in Q(epsilon) times beam-invariant masters. Distinct qqbar beam partners. Retain both graph identities and their own numerical uncertainties."
+   ],
+   "D3317": [],
+   "D3289": [
+    "7/7 applicable controls detected. The first colour pivot does not carry this graph. Perturbing carrying pivot 1 is detected."
+   ],
+   "D2992": [
+    "Imaginary part consistent with zero at all tested orders.",
+    "Higher precision shifts a numerical zero by over half a printed ULP. See component audit."
+   ],
+   "D3032": [
+    "Imaginary part consistent with zero at all tested orders.",
+    "Higher precision shifts a numerical zero by over half a printed ULP. See component audit."
+   ],
+   "D3252": [
+    "Imaginary part consistent with zero at all tested orders.",
+    "7/7 applicable controls detected. The first colour pivot does not carry this graph. Perturbing carrying pivot 1 is detected."
+   ],
+   "D3256": [
+    "Imaginary part consistent with zero at all tested orders.",
+    "7/7 applicable controls detected. The first colour pivot does not carry this graph. Perturbing carrying pivot 1 is detected."
+   ],
+   "D3292": [
+    "Imaginary part consistent with zero at all tested orders.",
+    "7/7 applicable controls detected. The first colour pivot does not carry this graph. Perturbing carrying pivot 1 is detected."
+   ],
+   "D3296": [
+    "Imaginary part consistent with zero at all tested orders.",
+    "Higher precision shifts a numerical zero by over half a printed ULP. See component audit.",
+    "7/7 applicable controls detected. The first colour pivot does not carry this graph. Perturbing carrying pivot 1 is detected."
+   ],
+   "D3161": [
+    "Imaginary part consistent with zero at all tested orders."
+   ],
+   "D3164": [
+    "Imaginary part consistent with zero at all tested orders."
+   ],
+   "D3179": [
+    "Imaginary part consistent with zero at all tested orders.",
+    "Higher precision shifts a numerical zero by over half a printed ULP. See component audit."
+   ],
+   "D3182": [
+    "Imaginary part consistent with zero at all tested orders."
+   ]
+  },
+  "symmetry_labels": {
+   "D297": "D297 = D291 exactly at archived500 in Q(epsilon) times beam-invariant masters. Distinct qqbar beam partners. Retain both graph identities and their own numerical uncertainties.",
+   "D308": "D308 = D304 exactly at archived500 in Q(epsilon) times beam-invariant masters. Distinct qqbar beam partners. Retain both graph identities and their own numerical uncertainties.",
+   "D0790": "D0790 and D0784 are distinct gg beam partners. Re(epsilon^-3) and Im(epsilon^-2) match in all four charts. Complex orders -2 through +1 differ.",
+   "D0810": "D0810 and D0806 are distinct gg beam partners. Re(epsilon^-3) and Im(epsilon^-2) match in all four charts. Complex orders -2 through +1 differ."
+  },
+  "cross_id_overlap": {
+   "graph_id_overlap": 0,
+   "disjoint_batchA_census": 66,
+   "explained_full_complex_matches": 24,
+   "explained_component_matches": 72,
+   "unexplained_matches_above_16_digits": 0,
+   "max_common_significant_digits_outside_explained": 16,
+   "match_threshold_significant_digits": 17,
+   "allow_listed_pairs": {
+    "D297": "D291",
+    "D308": "D304",
+    "D0790": "D0784",
+    "D0810": "D0806"
+   },
+   "partner_file": "benchmarks/m8fe7e9b8b1-batchA-final9-famid/results.json"
+  }
+ },
+ "dashboard_moves": {
+  "integral_family": "M8fe7e9b8b1",
+  "new_graph_count": 18,
+  "applies_after": [
+   "benchmarks/m8fe7e9b8b1-batchA-crossed17",
+   "benchmarks/m0d83a1568c-batchC2-6line-2graphs"
+  ],
+  "cells": {
+   "gg-two_loop_born-0": {
+    "new": 16,
+    "complete_before": 1540,
+    "complete_after": 1556,
+    "total": 3313
+   },
+   "qqbar-two_loop_born-0": {
+    "new": 2,
+    "complete_before": 369,
+    "complete_after": 371,
+    "total": 639
+   }
+  },
+  "public_two_loop": {
+   "complete_before": 2439,
+   "complete_after": 2457,
+   "total": 4482
+  },
+  "family_M8fe7e9b8b1": {
+   "public_before": 48,
+   "public_after": 66,
+   "total": 140,
+   "batchA_public_after": 66,
+   "batchA_total": 66
+  },
+  "graphs": [
+   {
+    "stable_id": "01111a923b13276d02a696b8f9876ec6",
+    "cell": "gg-two_loop_born-0",
+    "display_name": "D1848",
+    "from": "not_started",
+    "to": "complete (release with label)"
+   },
+   {
+    "stable_id": "9fed3bfa50710ed704a6383f36778048",
+    "cell": "gg-two_loop_born-0",
+    "display_name": "D1859",
+    "from": "not_started",
+    "to": "complete (release with label)"
+   },
+   {
+    "stable_id": "45aa743b5782685a45c566619cff6c3f",
+    "cell": "gg-two_loop_born-0",
+    "display_name": "D0790",
+    "from": "not_started",
+    "to": "complete (release with label)"
+   },
+   {
+    "stable_id": "abec0646d9a642364ec9eaf8be99544f",
+    "cell": "gg-two_loop_born-0",
+    "display_name": "D0810",
+    "from": "not_started",
+    "to": "complete (release with label)"
+   },
+   {
+    "stable_id": "5a4b9d2cbe8661791e209b40f7741544",
+    "cell": "qqbar-two_loop_born-0",
+    "display_name": "D297",
+    "from": "not_started",
+    "to": "complete (release with label)"
+   },
+   {
+    "stable_id": "b4c45f839c57b04940fd917ef26f8b00",
+    "cell": "qqbar-two_loop_born-0",
+    "display_name": "D308",
+    "from": "not_started",
+    "to": "complete (release with label)"
+   },
+   {
+    "stable_id": "9c90691038567708b7a89fada721c165",
+    "cell": "gg-two_loop_born-0",
+    "display_name": "D3317",
+    "from": "not_started",
+    "to": "complete (release with label)"
+   },
+   {
+    "stable_id": "0e846c14b2df063635611eb65587afbb",
+    "cell": "gg-two_loop_born-0",
+    "display_name": "D3289",
+    "from": "not_started",
+    "to": "complete (release with label)"
+   },
+   {
+    "stable_id": "1885e48acefeafa65d0b17626e1d9343",
+    "cell": "gg-two_loop_born-0",
+    "display_name": "D2992",
+    "from": "not_started",
+    "to": "complete (release with label)"
+   },
+   {
+    "stable_id": "6a55206008a13f349e8c1896884b7dbd",
+    "cell": "gg-two_loop_born-0",
+    "display_name": "D3032",
+    "from": "not_started",
+    "to": "complete (release with label)"
+   },
+   {
+    "stable_id": "e968f71272622422a9b3614780a2b4af",
+    "cell": "gg-two_loop_born-0",
+    "display_name": "D3252",
+    "from": "not_started",
+    "to": "complete (release with label)"
+   },
+   {
+    "stable_id": "24d8005359eb4de00dddc4365d123f3d",
+    "cell": "gg-two_loop_born-0",
+    "display_name": "D3256",
+    "from": "not_started",
+    "to": "complete (release with label)"
+   },
+   {
+    "stable_id": "b80ee385b29b9fc00edc4110cfa30bd9",
+    "cell": "gg-two_loop_born-0",
+    "display_name": "D3292",
+    "from": "not_started",
+    "to": "complete (release with label)"
+   },
+   {
+    "stable_id": "dc9830cee3a3c13ea674da7f9aed896f",
+    "cell": "gg-two_loop_born-0",
+    "display_name": "D3296",
+    "from": "not_started",
+    "to": "complete (release with label)"
+   },
+   {
+    "stable_id": "c469b468d54ae5243cf508aff489d7a9",
+    "cell": "gg-two_loop_born-0",
+    "display_name": "D3161",
+    "from": "not_started",
+    "to": "complete (release with label)"
+   },
+   {
+    "stable_id": "171deac72e964e9cccd1e3888f58f361",
+    "cell": "gg-two_loop_born-0",
+    "display_name": "D3164",
+    "from": "not_started",
+    "to": "complete (release with label)"
+   },
+   {
+    "stable_id": "24358ba8869e043aa8d9531da1943e57",
+    "cell": "gg-two_loop_born-0",
+    "display_name": "D3179",
+    "from": "not_started",
+    "to": "complete (release with label)"
+   },
+   {
+    "stable_id": "8091510675166ecad8791ff42cb79177",
+    "cell": "gg-two_loop_born-0",
+    "display_name": "D3182",
+    "from": "not_started",
+    "to": "complete (release with label)"
+   }
+  ]
+ }
+}
