@@ -1,0 +1,925 @@
+{
+ "schema": "frontD-wave1-10graphs-m0025-m349/identity/v1",
+ "failed_or_unmet_first": [
+  "u_abs adjusted at release by outward ceiling rounding: the producer printed u_abs round-to-nearest at 6 significant digits, below the exact propagated u_abs on 135 / 400 chart x order entries (max 4.12e-06 relative; certification: 135/400, max 4.12e-06). The exact u_abs is recomputed from the pinned exact Laurent rationals and master banks with the certifications' formulas (licensed Symbolica 1400-bit) and published with ROUND_CEILING to 6 digits: u_abs >= exact on 400 / 400 entries; central values bit-identical; verify.py checks it entry by entry.",
+  "Standing labels on every graph: single numerator exporter (no second numerator export, no clean-room numerator check); single-route RustFlow master uncertainty (A/B fits of one engine, empirical, verified_digits 10); archived500 only; same-checkpoint fresh-prime check (stored RustRed points at primes 900/901, no independent IBP reduction); bare per-graph gauge-dependent Born interference; master banks not shipped; transitive rug symbols in the hkc/RustFlow binaries (no direct rug calls).",
+  "greedy ISP basis for the 8 M0025aa4e94 graphs (not a reviewed choice). eps^-1 mass-independent UV-pole corroboration only for D5044, D5117, D5191 and D5350 (partners D1042, D1049, D1057, D1064, rel 1.2e-16..1.3e-15); those matches reach 16 digits by the scanner's unit-in-the-16th-digit rule on 112 tokens and are allow-listed per record in identity.json.",
+  "Release-scan finding not in the certification: the eps^-1 Re of the other four M0025aa4e94 graphs D5193, D5468, D5588 and D5612 also agrees with light-quark-loop partners (D1059, D1074, D1086, D1091) at 14.5 to 15.8 significant digits (below 16; same mass-independent fermion-loop UV pole; eps^0 and eps^+1 match nothing at 12 digits). The certification's narrower scan (128 components) did not list them; they are registered as explained coincidences below 16 digits.",
+  "Dashboard not updated by this commit (by design): 10 pending moves for the dashboard steward; public two-loop 2,542 / 4,482 = 56.7% after they are applied."
+ ],
+ "key": "(stable_id, cell); display names are per cell",
+ "families": [
+  "M0025aa4e94",
+  "M349fbd42d0"
+ ],
+ "base_revision": "0030ebbecce13a12c51bf379f11dcc8faebd7506",
+ "new_graph_count": 10,
+ "family_census": {
+  "by_family": {
+   "M0025aa4e94": {
+    "dashboard_n_l0_graphs_of_family": 36,
+    "public_before_this_package": 0,
+    "this_package": 8,
+    "public_after": 8,
+    "open_after": 28
+   },
+   "M349fbd42d0": {
+    "dashboard_n_l0_graphs_of_family": 52,
+    "public_before_this_package": 0,
+    "this_package": 2,
+    "public_after": 2,
+    "open_after": 50
+   }
+  },
+  "note": "n_l^0 graphs per integral family in the dashboard tables at the base revision (cells gg-two_loop_born-0 and qqbar-two_loop_born-0), plus the pending package moves of the earlier packages listed in identity.json"
+ },
+ "dashboard_snapshot_by_cell": {
+  "gg-two_loop_born-0": {
+   "total": 3313,
+   "complete": 1608
+  },
+  "gg-two_loop_born-1": {
+   "total": 443,
+   "complete": 443
+  },
+  "qqbar-two_loop_born-0": {
+   "total": 639,
+   "complete": 390
+  },
+  "qqbar-two_loop_born-1": {
+   "total": 87,
+   "complete": 87
+  }
+ },
+ "dashboard_snapshot_total_complete": 2528,
+ "pending_moves_of_previous_packages": [
+  {
+   "package": "benchmarks/m0d83a1568c-famid-le6-close-d1479-d0811",
+   "graphs": 2,
+   "cells": {
+    "gg-two_loop_born-0": 2
+   }
+  },
+  {
+   "package": "benchmarks/md553a7978f-le6-first2-qqbar-d355-d371",
+   "graphs": 2,
+   "cells": {
+    "qqbar-two_loop_born-0": 2
+   }
+  }
+ ],
+ "dashboard_counts": {
+  "before": {
+   "dashboard_complete": 2528,
+   "pending_moves": 4,
+   "total_complete": 2532,
+   "total_graphs": 4482,
+   "cells": {
+    "gg-two_loop_born-0": [
+     1610,
+     3313
+    ],
+    "qqbar-two_loop_born-0": [
+     392,
+     639
+    ]
+   }
+  },
+  "after": {
+   "total_complete": 2542,
+   "total_graphs": 4482,
+   "cells": {
+    "gg-two_loop_born-0": [
+     1620,
+     3313
+    ],
+    "qqbar-two_loop_born-0": [
+     392,
+     639
+    ]
+   }
+  }
+ },
+ "previously_published_keys": {
+  "graphs": 0,
+  "note": "0 of the 10 keys carries values in any benchmark result table at the base revision; all are not_started in the dashboard tables"
+ },
+ "zero_overlap": {
+  "base_revision": "0030ebbecce13a12c51bf379f11dcc8faebd7506",
+  "files_scanned": 6263,
+  "plain_files": 4572,
+  "gzip_files": 1682,
+  "xz_files": 9,
+  "read_errors": 0,
+  "bytes_scanned_decompressed": 2627893687,
+  "components_scanned": 544,
+  "signed_matches_ge16_digits": 112,
+  "unsigned_matches_ge16_digits": 112,
+  "allow_listed_matches_ge16_digits": 112,
+  "unexplained_matches_ge16_digits": 0,
+  "hits_at_12_digits": 708,
+  "hits_at_12_digits_by_order_part": {
+   "eps^-1 re": 708
+  },
+  "finite_order_hits_at_12_digits": 0,
+  "allow_listed_tags": 8,
+  "explained_coincidence_tags_below_16_digits": 24,
+  "positive_controls": "real control (D1479|exp|mu=mt|0|re (published at defa9fbd)) found 2 times in 2 files; in-worker injections (signed and unsigned, plain, gzip, xz) fire in 8 / 8 workers",
+  "stable_id_metadata_mentions": 38,
+  "value_bearing_stable_id_mentions": 0,
+  "graph_id_overlap": 0,
+  "dashboard_key_collisions": 0,
+  "exception_records": 8,
+  "repository_guard_allow_listed_tables": 0
+ },
+ "graphs": [
+  {
+   "stable_id": "bcdf363c0a5f59df2e92c51a2fca3108",
+   "cell": "gg-two_loop_born-0",
+   "display_name": "D5044",
+   "inventory_family": "coupled-top-loop-higgs-on-open-line",
+   "group": "two-loop-families",
+   "integral_family": "M0025aa4e94",
+   "integral_chart": "FamId",
+   "lines": 5,
+   "status_at_base_revision": "not_started"
+  },
+  {
+   "stable_id": "f3c27c7a13ea55ff8dc5a324e9678474",
+   "cell": "gg-two_loop_born-0",
+   "display_name": "D5117",
+   "inventory_family": "coupled-top-loop-higgs-on-open-line",
+   "group": "two-loop-families",
+   "integral_family": "M0025aa4e94",
+   "integral_chart": "FamBeam",
+   "lines": 5,
+   "status_at_base_revision": "not_started"
+  },
+  {
+   "stable_id": "2d12ebb0518071438751bfb10c325e88",
+   "cell": "gg-two_loop_born-0",
+   "display_name": "D5191",
+   "inventory_family": "coupled-top-loop-higgs-on-open-line",
+   "group": "two-loop-families",
+   "integral_family": "M0025aa4e94",
+   "integral_chart": "FamBeam",
+   "lines": 5,
+   "status_at_base_revision": "not_started"
+  },
+  {
+   "stable_id": "cc9a79da7ddcc0f976cc7dae53cb093a",
+   "cell": "gg-two_loop_born-0",
+   "display_name": "D5193",
+   "inventory_family": "coupled-top-loop-higgs-on-open-line",
+   "group": "two-loop-families",
+   "integral_family": "M0025aa4e94",
+   "integral_chart": "FamId",
+   "lines": 5,
+   "status_at_base_revision": "not_started"
+  },
+  {
+   "stable_id": "bb31a813382f8f9fde9bd5b7a292497c",
+   "cell": "gg-two_loop_born-0",
+   "display_name": "D5350",
+   "inventory_family": "coupled-top-loop-higgs-on-open-line",
+   "group": "two-loop-families",
+   "integral_family": "M0025aa4e94",
+   "integral_chart": "FamHeavy",
+   "lines": 5,
+   "status_at_base_revision": "not_started"
+  },
+  {
+   "stable_id": "d9af7c58cb3464db8cf1ff9b44ca5190",
+   "cell": "gg-two_loop_born-0",
+   "display_name": "D5468",
+   "inventory_family": "coupled-top-loop-higgs-on-open-line",
+   "group": "two-loop-families",
+   "integral_family": "M0025aa4e94",
+   "integral_chart": "FamBeamHeavy",
+   "lines": 5,
+   "status_at_base_revision": "not_started"
+  },
+  {
+   "stable_id": "5d9eb08ecf3ddd75825cb90b2948242e",
+   "cell": "gg-two_loop_born-0",
+   "display_name": "D5588",
+   "inventory_family": "coupled-top-loop-higgs-on-open-line",
+   "group": "two-loop-families",
+   "integral_family": "M0025aa4e94",
+   "integral_chart": "FamBeamHeavy",
+   "lines": 5,
+   "status_at_base_revision": "not_started"
+  },
+  {
+   "stable_id": "155bff715ddaa58bee441ddb1c2a7acc",
+   "cell": "gg-two_loop_born-0",
+   "display_name": "D5612",
+   "inventory_family": "coupled-top-loop-higgs-on-open-line",
+   "group": "two-loop-families",
+   "integral_family": "M0025aa4e94",
+   "integral_chart": "FamHeavy",
+   "lines": 5,
+   "status_at_base_revision": "not_started"
+  },
+  {
+   "stable_id": "39f9d946dd22a7fb923c090f814d1f34",
+   "cell": "gg-two_loop_born-0",
+   "display_name": "D5250",
+   "inventory_family": "two-loop-vertex-top-line",
+   "group": "two-loop-families",
+   "integral_family": "M349fbd42d0",
+   "integral_chart": "FamId",
+   "lines": 5,
+   "status_at_base_revision": "not_started"
+  },
+  {
+   "stable_id": "191b76d72471a383ea8e938d9864d6d4",
+   "cell": "gg-two_loop_born-0",
+   "display_name": "D5307",
+   "inventory_family": "two-loop-vertex-top-line",
+   "group": "two-loop-families",
+   "integral_family": "M349fbd42d0",
+   "integral_chart": "FamId",
+   "lines": 5,
+   "status_at_base_revision": "not_started"
+  }
+ ],
+ "overlap_exceptions": {
+  "note": "allow-listed matches at 16 or more significant digits (scanner rule: agreement to one unit in the 16th significant digit), certified and documented record by record; the repository guard of verify.py skips exactly these components in exactly the listed value tables",
+  "results_sha256": "ef7a21f2282c243859adaafeb697f81c314ba39ea09c816182d6239aa8e4c0d1",
+  "records": [
+   {
+    "tag": "D5191|exp|mu2=1|-1|re",
+    "graph": "D5191",
+    "chart": "exp|mu2=1",
+    "order": -1,
+    "part": "re",
+    "files": [
+     "benchmarks/bubble-wp3-d0431-d0432-long-total/fixtures/inputs/bub54-values.json.gz",
+     "benchmarks/gg-light-bubble-three-point26/fixtures/values.json.gz",
+     "benchmarks/gg-nl1-443-finite-remainder/results.json",
+     "benchmarks/gg-threepoint26-wp5-next7-precision-upgrade/results.json"
+    ],
+    "partners": [
+     "D1057"
+    ],
+    "hits_at_12_digits": 22,
+    "matches_ge16_digits": 14,
+    "max_agreement_digits": 15.91,
+    "classification": "certified eps^-1 corroboration: mass-independent fermion-loop UV pole shared with the light-quark partner; eps^0 and eps^+1 distinct"
+   },
+   {
+    "tag": "D5191|exp|mu=mt|-1|re",
+    "graph": "D5191",
+    "chart": "exp|mu=mt",
+    "order": -1,
+    "part": "re",
+    "files": [
+     "benchmarks/bubble-wp3-d0431-d0432-long-total/fixtures/inputs/bub54-values.json.gz",
+     "benchmarks/gg-light-bubble-three-point26/fixtures/values.json.gz",
+     "benchmarks/gg-nl1-443-finite-remainder/results.json",
+     "benchmarks/gg-threepoint26-wp5-next7-precision-upgrade/results.json"
+    ],
+    "partners": [
+     "D1057"
+    ],
+    "hits_at_12_digits": 22,
+    "matches_ge16_digits": 14,
+    "max_agreement_digits": 15.91,
+    "classification": "certified eps^-1 corroboration: mass-independent fermion-loop UV pole shared with the light-quark partner; eps^0 and eps^+1 distinct"
+   },
+   {
+    "tag": "D5191|raw|mu2=1|-1|re",
+    "graph": "D5191",
+    "chart": "raw|mu2=1",
+    "order": -1,
+    "part": "re",
+    "files": [
+     "benchmarks/bubble-wp3-d0431-d0432-long-total/fixtures/inputs/bub54-values.json.gz",
+     "benchmarks/gg-light-bubble-three-point26/fixtures/values.json.gz",
+     "benchmarks/gg-nl1-443-finite-remainder/results.json",
+     "benchmarks/gg-threepoint26-wp5-next7-precision-upgrade/results.json"
+    ],
+    "partners": [
+     "D1057"
+    ],
+    "hits_at_12_digits": 22,
+    "matches_ge16_digits": 14,
+    "max_agreement_digits": 15.91,
+    "classification": "certified eps^-1 corroboration: mass-independent fermion-loop UV pole shared with the light-quark partner; eps^0 and eps^+1 distinct"
+   },
+   {
+    "tag": "D5191|raw|mu=mt|-1|re",
+    "graph": "D5191",
+    "chart": "raw|mu=mt",
+    "order": -1,
+    "part": "re",
+    "files": [
+     "benchmarks/bubble-wp3-d0431-d0432-long-total/fixtures/inputs/bub54-values.json.gz",
+     "benchmarks/gg-light-bubble-three-point26/fixtures/values.json.gz",
+     "benchmarks/gg-nl1-443-finite-remainder/results.json",
+     "benchmarks/gg-threepoint26-wp5-next7-precision-upgrade/results.json"
+    ],
+    "partners": [
+     "D1057"
+    ],
+    "hits_at_12_digits": 22,
+    "matches_ge16_digits": 14,
+    "max_agreement_digits": 15.91,
+    "classification": "certified eps^-1 corroboration: mass-independent fermion-loop UV pole shared with the light-quark partner; eps^0 and eps^+1 distinct"
+   },
+   {
+    "tag": "D5350|exp|mu2=1|-1|re",
+    "graph": "D5350",
+    "chart": "exp|mu2=1",
+    "order": -1,
+    "part": "re",
+    "files": [
+     "benchmarks/bubble-wp3-d0431-d0432-long-total/fixtures/inputs/bub54-values.json.gz",
+     "benchmarks/gg-light-bubble-three-point26/fixtures/values.json.gz",
+     "benchmarks/gg-nl1-443-finite-remainder/results.json",
+     "benchmarks/gg-threepoint26-wp5-next7-precision-upgrade/results.json"
+    ],
+    "partners": [
+     "D1064"
+    ],
+    "hits_at_12_digits": 22,
+    "matches_ge16_digits": 14,
+    "max_agreement_digits": 15.28,
+    "classification": "certified eps^-1 corroboration: mass-independent fermion-loop UV pole shared with the light-quark partner; eps^0 and eps^+1 distinct"
+   },
+   {
+    "tag": "D5350|exp|mu=mt|-1|re",
+    "graph": "D5350",
+    "chart": "exp|mu=mt",
+    "order": -1,
+    "part": "re",
+    "files": [
+     "benchmarks/bubble-wp3-d0431-d0432-long-total/fixtures/inputs/bub54-values.json.gz",
+     "benchmarks/gg-light-bubble-three-point26/fixtures/values.json.gz",
+     "benchmarks/gg-nl1-443-finite-remainder/results.json",
+     "benchmarks/gg-threepoint26-wp5-next7-precision-upgrade/results.json"
+    ],
+    "partners": [
+     "D1064"
+    ],
+    "hits_at_12_digits": 22,
+    "matches_ge16_digits": 14,
+    "max_agreement_digits": 15.28,
+    "classification": "certified eps^-1 corroboration: mass-independent fermion-loop UV pole shared with the light-quark partner; eps^0 and eps^+1 distinct"
+   },
+   {
+    "tag": "D5350|raw|mu2=1|-1|re",
+    "graph": "D5350",
+    "chart": "raw|mu2=1",
+    "order": -1,
+    "part": "re",
+    "files": [
+     "benchmarks/bubble-wp3-d0431-d0432-long-total/fixtures/inputs/bub54-values.json.gz",
+     "benchmarks/gg-light-bubble-three-point26/fixtures/values.json.gz",
+     "benchmarks/gg-nl1-443-finite-remainder/results.json",
+     "benchmarks/gg-threepoint26-wp5-next7-precision-upgrade/results.json"
+    ],
+    "partners": [
+     "D1064"
+    ],
+    "hits_at_12_digits": 22,
+    "matches_ge16_digits": 14,
+    "max_agreement_digits": 15.28,
+    "classification": "certified eps^-1 corroboration: mass-independent fermion-loop UV pole shared with the light-quark partner; eps^0 and eps^+1 distinct"
+   },
+   {
+    "tag": "D5350|raw|mu=mt|-1|re",
+    "graph": "D5350",
+    "chart": "raw|mu=mt",
+    "order": -1,
+    "part": "re",
+    "files": [
+     "benchmarks/bubble-wp3-d0431-d0432-long-total/fixtures/inputs/bub54-values.json.gz",
+     "benchmarks/gg-light-bubble-three-point26/fixtures/values.json.gz",
+     "benchmarks/gg-nl1-443-finite-remainder/results.json",
+     "benchmarks/gg-threepoint26-wp5-next7-precision-upgrade/results.json"
+    ],
+    "partners": [
+     "D1064"
+    ],
+    "hits_at_12_digits": 22,
+    "matches_ge16_digits": 14,
+    "max_agreement_digits": 15.28,
+    "classification": "certified eps^-1 corroboration: mass-independent fermion-loop UV pole shared with the light-quark partner; eps^0 and eps^+1 distinct"
+   }
+  ],
+  "repository_guard_allow": {}
+ },
+ "explained_coincidences_below_16_digits": [
+  {
+   "graph": "D5044",
+   "tags": [
+    "D5044|exp|mu2=1|-1|re"
+   ],
+   "other_value": "8.956135490611706e-09",
+   "other_sign": "same",
+   "digits": 15.4,
+   "partners": [
+    "D1042"
+   ],
+   "files": [
+    "benchmarks/bubble-wp3-d0431-d0432-long-total/fixtures/inputs/bub54-values.json.gz",
+    "benchmarks/gg-light-bubble-three-point26/fixtures/values.json.gz",
+    "benchmarks/gg-light-bubble-three-point26/review/independent-review.json",
+    "benchmarks/gg-nl1-443-finite-remainder/results.json",
+    "benchmarks/gg-threepoint26-wp5-next7-precision-upgrade/results.json"
+   ],
+   "hits_at_12_digits": 23,
+   "source": "certified",
+   "other_orders_distinct": true
+  },
+  {
+   "graph": "D5044",
+   "tags": [
+    "D5044|exp|mu=mt|-1|re"
+   ],
+   "other_value": "8.956135490611706e-09",
+   "other_sign": "same",
+   "digits": 15.4,
+   "partners": [
+    "D1042"
+   ],
+   "files": [
+    "benchmarks/bubble-wp3-d0431-d0432-long-total/fixtures/inputs/bub54-values.json.gz",
+    "benchmarks/gg-light-bubble-three-point26/fixtures/values.json.gz",
+    "benchmarks/gg-light-bubble-three-point26/review/independent-review.json",
+    "benchmarks/gg-nl1-443-finite-remainder/results.json",
+    "benchmarks/gg-threepoint26-wp5-next7-precision-upgrade/results.json"
+   ],
+   "hits_at_12_digits": 23,
+   "source": "certified",
+   "other_orders_distinct": true
+  },
+  {
+   "graph": "D5044",
+   "tags": [
+    "D5044|raw|mu2=1|-1|re"
+   ],
+   "other_value": "8.956135490611706e-09",
+   "other_sign": "same",
+   "digits": 15.4,
+   "partners": [
+    "D1042"
+   ],
+   "files": [
+    "benchmarks/bubble-wp3-d0431-d0432-long-total/fixtures/inputs/bub54-values.json.gz",
+    "benchmarks/gg-light-bubble-three-point26/fixtures/values.json.gz",
+    "benchmarks/gg-light-bubble-three-point26/review/independent-review.json",
+    "benchmarks/gg-nl1-443-finite-remainder/results.json",
+    "benchmarks/gg-threepoint26-wp5-next7-precision-upgrade/results.json"
+   ],
+   "hits_at_12_digits": 23,
+   "source": "certified",
+   "other_orders_distinct": true
+  },
+  {
+   "graph": "D5044",
+   "tags": [
+    "D5044|raw|mu=mt|-1|re"
+   ],
+   "other_value": "8.956135490611706e-09",
+   "other_sign": "same",
+   "digits": 15.4,
+   "partners": [
+    "D1042"
+   ],
+   "files": [
+    "benchmarks/bubble-wp3-d0431-d0432-long-total/fixtures/inputs/bub54-values.json.gz",
+    "benchmarks/gg-light-bubble-three-point26/fixtures/values.json.gz",
+    "benchmarks/gg-light-bubble-three-point26/review/independent-review.json",
+    "benchmarks/gg-nl1-443-finite-remainder/results.json",
+    "benchmarks/gg-threepoint26-wp5-next7-precision-upgrade/results.json"
+   ],
+   "hits_at_12_digits": 23,
+   "source": "certified",
+   "other_orders_distinct": true
+  },
+  {
+   "graph": "D5117",
+   "tags": [
+    "D5117|exp|mu2=1|-1|re"
+   ],
+   "other_value": "5.403931603563484511288222330200000e-9",
+   "other_sign": "same",
+   "digits": 14.9,
+   "partners": [
+    "D1049"
+   ],
+   "files": [
+    "benchmarks/bubble-wp3-d0431-d0432-long-total/fixtures/inputs/bub54-values.json.gz",
+    "benchmarks/gg-light-bubble-three-point26/fixtures/values.json.gz",
+    "benchmarks/gg-nl1-443-finite-remainder/results.json",
+    "benchmarks/gg-threepoint26-wp5-next7-precision-upgrade/results.json"
+   ],
+   "hits_at_12_digits": 22,
+   "source": "certified",
+   "other_orders_distinct": true
+  },
+  {
+   "graph": "D5117",
+   "tags": [
+    "D5117|exp|mu=mt|-1|re"
+   ],
+   "other_value": "5.403931603563484511288222330200000e-9",
+   "other_sign": "same",
+   "digits": 14.9,
+   "partners": [
+    "D1049"
+   ],
+   "files": [
+    "benchmarks/bubble-wp3-d0431-d0432-long-total/fixtures/inputs/bub54-values.json.gz",
+    "benchmarks/gg-light-bubble-three-point26/fixtures/values.json.gz",
+    "benchmarks/gg-nl1-443-finite-remainder/results.json",
+    "benchmarks/gg-threepoint26-wp5-next7-precision-upgrade/results.json"
+   ],
+   "hits_at_12_digits": 22,
+   "source": "certified",
+   "other_orders_distinct": true
+  },
+  {
+   "graph": "D5117",
+   "tags": [
+    "D5117|raw|mu2=1|-1|re"
+   ],
+   "other_value": "5.403931603563484511288222330200000e-9",
+   "other_sign": "same",
+   "digits": 14.9,
+   "partners": [
+    "D1049"
+   ],
+   "files": [
+    "benchmarks/bubble-wp3-d0431-d0432-long-total/fixtures/inputs/bub54-values.json.gz",
+    "benchmarks/gg-light-bubble-three-point26/fixtures/values.json.gz",
+    "benchmarks/gg-nl1-443-finite-remainder/results.json",
+    "benchmarks/gg-threepoint26-wp5-next7-precision-upgrade/results.json"
+   ],
+   "hits_at_12_digits": 22,
+   "source": "certified",
+   "other_orders_distinct": true
+  },
+  {
+   "graph": "D5117",
+   "tags": [
+    "D5117|raw|mu=mt|-1|re"
+   ],
+   "other_value": "5.403931603563484511288222330200000e-9",
+   "other_sign": "same",
+   "digits": 14.9,
+   "partners": [
+    "D1049"
+   ],
+   "files": [
+    "benchmarks/bubble-wp3-d0431-d0432-long-total/fixtures/inputs/bub54-values.json.gz",
+    "benchmarks/gg-light-bubble-three-point26/fixtures/values.json.gz",
+    "benchmarks/gg-nl1-443-finite-remainder/results.json",
+    "benchmarks/gg-threepoint26-wp5-next7-precision-upgrade/results.json"
+   ],
+   "hits_at_12_digits": 22,
+   "source": "certified",
+   "other_orders_distinct": true
+  },
+  {
+   "graph": "D5193",
+   "tags": [
+    "D5193|exp|mu2=1|-1|re"
+   ],
+   "other_value": "-1.465338682735493077469771504580000e-8",
+   "other_sign": "same",
+   "digits": 14.72,
+   "partners": [
+    "D1059"
+   ],
+   "files": [
+    "benchmarks/bubble-wp3-d0431-d0432-long-total/fixtures/inputs/bub54-values.json.gz",
+    "benchmarks/gg-light-bubble-three-point26/fixtures/values.json.gz",
+    "benchmarks/gg-nl1-443-finite-remainder/results.json",
+    "benchmarks/gg-threepoint26-wp5-next7-precision-upgrade/results.json"
+   ],
+   "hits_at_12_digits": 22,
+   "source": "release scan (same mechanism, not listed by the certification)",
+   "other_orders_distinct": true
+  },
+  {
+   "graph": "D5193",
+   "tags": [
+    "D5193|exp|mu=mt|-1|re"
+   ],
+   "other_value": "-1.465338682735493077469771504580000e-8",
+   "other_sign": "same",
+   "digits": 14.72,
+   "partners": [
+    "D1059"
+   ],
+   "files": [
+    "benchmarks/bubble-wp3-d0431-d0432-long-total/fixtures/inputs/bub54-values.json.gz",
+    "benchmarks/gg-light-bubble-three-point26/fixtures/values.json.gz",
+    "benchmarks/gg-nl1-443-finite-remainder/results.json",
+    "benchmarks/gg-threepoint26-wp5-next7-precision-upgrade/results.json"
+   ],
+   "hits_at_12_digits": 22,
+   "source": "release scan (same mechanism, not listed by the certification)",
+   "other_orders_distinct": true
+  },
+  {
+   "graph": "D5193",
+   "tags": [
+    "D5193|raw|mu2=1|-1|re"
+   ],
+   "other_value": "-1.465338682735493077469771504580000e-8",
+   "other_sign": "same",
+   "digits": 14.72,
+   "partners": [
+    "D1059"
+   ],
+   "files": [
+    "benchmarks/bubble-wp3-d0431-d0432-long-total/fixtures/inputs/bub54-values.json.gz",
+    "benchmarks/gg-light-bubble-three-point26/fixtures/values.json.gz",
+    "benchmarks/gg-nl1-443-finite-remainder/results.json",
+    "benchmarks/gg-threepoint26-wp5-next7-precision-upgrade/results.json"
+   ],
+   "hits_at_12_digits": 22,
+   "source": "release scan (same mechanism, not listed by the certification)",
+   "other_orders_distinct": true
+  },
+  {
+   "graph": "D5193",
+   "tags": [
+    "D5193|raw|mu=mt|-1|re"
+   ],
+   "other_value": "-1.465338682735493077469771504580000e-8",
+   "other_sign": "same",
+   "digits": 14.72,
+   "partners": [
+    "D1059"
+   ],
+   "files": [
+    "benchmarks/bubble-wp3-d0431-d0432-long-total/fixtures/inputs/bub54-values.json.gz",
+    "benchmarks/gg-light-bubble-three-point26/fixtures/values.json.gz",
+    "benchmarks/gg-nl1-443-finite-remainder/results.json",
+    "benchmarks/gg-threepoint26-wp5-next7-precision-upgrade/results.json"
+   ],
+   "hits_at_12_digits": 22,
+   "source": "release scan (same mechanism, not listed by the certification)",
+   "other_orders_distinct": true
+  },
+  {
+   "graph": "D5468",
+   "tags": [
+    "D5468|exp|mu2=1|-1|re"
+   ],
+   "other_value": "-1.9497529027697778e-08",
+   "other_sign": "same",
+   "digits": 14.78,
+   "partners": [
+    "D1074"
+   ],
+   "files": [
+    "benchmarks/bubble-wp3-d0431-d0432-long-total/fixtures/inputs/bub54-values.json.gz",
+    "benchmarks/gg-light-bubble-three-point26/fixtures/values.json.gz",
+    "benchmarks/gg-nl1-443-finite-remainder/results.json",
+    "benchmarks/gg-threepoint26-wp5-next7-precision-upgrade/results.json"
+   ],
+   "hits_at_12_digits": 22,
+   "source": "release scan (same mechanism, not listed by the certification)",
+   "other_orders_distinct": true
+  },
+  {
+   "graph": "D5468",
+   "tags": [
+    "D5468|exp|mu=mt|-1|re"
+   ],
+   "other_value": "-1.9497529027697778e-08",
+   "other_sign": "same",
+   "digits": 14.78,
+   "partners": [
+    "D1074"
+   ],
+   "files": [
+    "benchmarks/bubble-wp3-d0431-d0432-long-total/fixtures/inputs/bub54-values.json.gz",
+    "benchmarks/gg-light-bubble-three-point26/fixtures/values.json.gz",
+    "benchmarks/gg-nl1-443-finite-remainder/results.json",
+    "benchmarks/gg-threepoint26-wp5-next7-precision-upgrade/results.json"
+   ],
+   "hits_at_12_digits": 22,
+   "source": "release scan (same mechanism, not listed by the certification)",
+   "other_orders_distinct": true
+  },
+  {
+   "graph": "D5468",
+   "tags": [
+    "D5468|raw|mu2=1|-1|re"
+   ],
+   "other_value": "-1.9497529027697778e-08",
+   "other_sign": "same",
+   "digits": 14.78,
+   "partners": [
+    "D1074"
+   ],
+   "files": [
+    "benchmarks/bubble-wp3-d0431-d0432-long-total/fixtures/inputs/bub54-values.json.gz",
+    "benchmarks/gg-light-bubble-three-point26/fixtures/values.json.gz",
+    "benchmarks/gg-nl1-443-finite-remainder/results.json",
+    "benchmarks/gg-threepoint26-wp5-next7-precision-upgrade/results.json"
+   ],
+   "hits_at_12_digits": 22,
+   "source": "release scan (same mechanism, not listed by the certification)",
+   "other_orders_distinct": true
+  },
+  {
+   "graph": "D5468",
+   "tags": [
+    "D5468|raw|mu=mt|-1|re"
+   ],
+   "other_value": "-1.9497529027697778e-08",
+   "other_sign": "same",
+   "digits": 14.78,
+   "partners": [
+    "D1074"
+   ],
+   "files": [
+    "benchmarks/bubble-wp3-d0431-d0432-long-total/fixtures/inputs/bub54-values.json.gz",
+    "benchmarks/gg-light-bubble-three-point26/fixtures/values.json.gz",
+    "benchmarks/gg-nl1-443-finite-remainder/results.json",
+    "benchmarks/gg-threepoint26-wp5-next7-precision-upgrade/results.json"
+   ],
+   "hits_at_12_digits": 22,
+   "source": "release scan (same mechanism, not listed by the certification)",
+   "other_orders_distinct": true
+  },
+  {
+   "graph": "D5588",
+   "tags": [
+    "D5588|exp|mu2=1|-1|re"
+   ],
+   "other_value": "6.7927721784380494e-09",
+   "other_sign": "same",
+   "digits": 15.82,
+   "partners": [
+    "D1086"
+   ],
+   "files": [
+    "benchmarks/bubble-wp3-d0431-d0432-long-total/fixtures/inputs/bub54-values.json.gz",
+    "benchmarks/gg-light-bubble-three-point26/fixtures/values.json.gz",
+    "benchmarks/gg-nl1-443-finite-remainder/results.json",
+    "benchmarks/gg-threepoint26-wp5-next7-precision-upgrade/results.json"
+   ],
+   "hits_at_12_digits": 22,
+   "source": "release scan (same mechanism, not listed by the certification)",
+   "other_orders_distinct": true
+  },
+  {
+   "graph": "D5588",
+   "tags": [
+    "D5588|exp|mu=mt|-1|re"
+   ],
+   "other_value": "6.7927721784380494e-09",
+   "other_sign": "same",
+   "digits": 15.82,
+   "partners": [
+    "D1086"
+   ],
+   "files": [
+    "benchmarks/bubble-wp3-d0431-d0432-long-total/fixtures/inputs/bub54-values.json.gz",
+    "benchmarks/gg-light-bubble-three-point26/fixtures/values.json.gz",
+    "benchmarks/gg-nl1-443-finite-remainder/results.json",
+    "benchmarks/gg-threepoint26-wp5-next7-precision-upgrade/results.json"
+   ],
+   "hits_at_12_digits": 22,
+   "source": "release scan (same mechanism, not listed by the certification)",
+   "other_orders_distinct": true
+  },
+  {
+   "graph": "D5588",
+   "tags": [
+    "D5588|raw|mu2=1|-1|re"
+   ],
+   "other_value": "6.7927721784380494e-09",
+   "other_sign": "same",
+   "digits": 15.82,
+   "partners": [
+    "D1086"
+   ],
+   "files": [
+    "benchmarks/bubble-wp3-d0431-d0432-long-total/fixtures/inputs/bub54-values.json.gz",
+    "benchmarks/gg-light-bubble-three-point26/fixtures/values.json.gz",
+    "benchmarks/gg-nl1-443-finite-remainder/results.json",
+    "benchmarks/gg-threepoint26-wp5-next7-precision-upgrade/results.json"
+   ],
+   "hits_at_12_digits": 22,
+   "source": "release scan (same mechanism, not listed by the certification)",
+   "other_orders_distinct": true
+  },
+  {
+   "graph": "D5588",
+   "tags": [
+    "D5588|raw|mu=mt|-1|re"
+   ],
+   "other_value": "6.7927721784380494e-09",
+   "other_sign": "same",
+   "digits": 15.82,
+   "partners": [
+    "D1086"
+   ],
+   "files": [
+    "benchmarks/bubble-wp3-d0431-d0432-long-total/fixtures/inputs/bub54-values.json.gz",
+    "benchmarks/gg-light-bubble-three-point26/fixtures/values.json.gz",
+    "benchmarks/gg-nl1-443-finite-remainder/results.json",
+    "benchmarks/gg-threepoint26-wp5-next7-precision-upgrade/results.json"
+   ],
+   "hits_at_12_digits": 22,
+   "source": "release scan (same mechanism, not listed by the certification)",
+   "other_orders_distinct": true
+  },
+  {
+   "graph": "D5612",
+   "tags": [
+    "D5612|exp|mu2=1|-1|re"
+   ],
+   "other_value": "6.712309747842283987849381560590000e-9",
+   "other_sign": "same",
+   "digits": 14.53,
+   "partners": [
+    "D1091"
+   ],
+   "files": [
+    "benchmarks/bubble-wp3-d0431-d0432-long-total/fixtures/inputs/bub54-values.json.gz",
+    "benchmarks/gg-light-bubble-three-point26/fixtures/values.json.gz",
+    "benchmarks/gg-nl1-443-finite-remainder/results.json",
+    "benchmarks/gg-threepoint26-wp5-next7-precision-upgrade/results.json"
+   ],
+   "hits_at_12_digits": 22,
+   "source": "release scan (same mechanism, not listed by the certification)",
+   "other_orders_distinct": true
+  },
+  {
+   "graph": "D5612",
+   "tags": [
+    "D5612|exp|mu=mt|-1|re"
+   ],
+   "other_value": "6.712309747842283987849381560590000e-9",
+   "other_sign": "same",
+   "digits": 14.53,
+   "partners": [
+    "D1091"
+   ],
+   "files": [
+    "benchmarks/bubble-wp3-d0431-d0432-long-total/fixtures/inputs/bub54-values.json.gz",
+    "benchmarks/gg-light-bubble-three-point26/fixtures/values.json.gz",
+    "benchmarks/gg-nl1-443-finite-remainder/results.json",
+    "benchmarks/gg-threepoint26-wp5-next7-precision-upgrade/results.json"
+   ],
+   "hits_at_12_digits": 22,
+   "source": "release scan (same mechanism, not listed by the certification)",
+   "other_orders_distinct": true
+  },
+  {
+   "graph": "D5612",
+   "tags": [
+    "D5612|raw|mu2=1|-1|re"
+   ],
+   "other_value": "6.712309747842283987849381560590000e-9",
+   "other_sign": "same",
+   "digits": 14.53,
+   "partners": [
+    "D1091"
+   ],
+   "files": [
+    "benchmarks/bubble-wp3-d0431-d0432-long-total/fixtures/inputs/bub54-values.json.gz",
+    "benchmarks/gg-light-bubble-three-point26/fixtures/values.json.gz",
+    "benchmarks/gg-nl1-443-finite-remainder/results.json",
+    "benchmarks/gg-threepoint26-wp5-next7-precision-upgrade/results.json"
+   ],
+   "hits_at_12_digits": 22,
+   "source": "release scan (same mechanism, not listed by the certification)",
+   "other_orders_distinct": true
+  },
+  {
+   "graph": "D5612",
+   "tags": [
+    "D5612|raw|mu=mt|-1|re"
+   ],
+   "other_value": "6.712309747842283987849381560590000e-9",
+   "other_sign": "same",
+   "digits": 14.53,
+   "partners": [
+    "D1091"
+   ],
+   "files": [
+    "benchmarks/bubble-wp3-d0431-d0432-long-total/fixtures/inputs/bub54-values.json.gz",
+    "benchmarks/gg-light-bubble-three-point26/fixtures/values.json.gz",
+    "benchmarks/gg-nl1-443-finite-remainder/results.json",
+    "benchmarks/gg-threepoint26-wp5-next7-precision-upgrade/results.json"
+   ],
+   "hits_at_12_digits": 22,
+   "source": "release scan (same mechanism, not listed by the certification)",
+   "other_orders_distinct": true
+  }
+ ],
+ "shared_value_pairs": []
+}

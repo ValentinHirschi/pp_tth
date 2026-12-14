@@ -1,0 +1,266 @@
+{
+ "schema": "frontD-wave1-10graphs-m0025-m349/catalogue-entries/v1",
+ "failed_or_unmet_first": [
+  "u_abs adjusted at release by outward ceiling rounding: the producer printed u_abs round-to-nearest at 6 significant digits, below the exact propagated u_abs on 135 / 400 chart x order entries (max 4.12e-06 relative; certification: 135/400, max 4.12e-06). The exact u_abs is recomputed from the pinned exact Laurent rationals and master banks with the certifications' formulas (licensed Symbolica 1400-bit) and published with ROUND_CEILING to 6 digits: u_abs >= exact on 400 / 400 entries; central values bit-identical; verify.py checks it entry by entry.",
+  "Standing labels on every graph: single numerator exporter (no second numerator export, no clean-room numerator check); single-route RustFlow master uncertainty (A/B fits of one engine, empirical, verified_digits 10); archived500 only; same-checkpoint fresh-prime check (stored RustRed points at primes 900/901, no independent IBP reduction); bare per-graph gauge-dependent Born interference; master banks not shipped; transitive rug symbols in the hkc/RustFlow binaries (no direct rug calls).",
+  "greedy ISP basis for the 8 M0025aa4e94 graphs (not a reviewed choice). eps^-1 mass-independent UV-pole corroboration only for D5044, D5117, D5191 and D5350 (partners D1042, D1049, D1057, D1064, rel 1.2e-16..1.3e-15); those matches reach 16 digits by the scanner's unit-in-the-16th-digit rule on 112 tokens and are allow-listed per record in identity.json.",
+  "Release-scan finding not in the certification: the eps^-1 Re of the other four M0025aa4e94 graphs D5193, D5468, D5588 and D5612 also agrees with light-quark-loop partners (D1059, D1074, D1086, D1091) at 14.5 to 15.8 significant digits (below 16; same mass-independent fermion-loop UV pole; eps^0 and eps^+1 match nothing at 12 digits). The certification's narrower scan (128 components) did not list them; they are registered as explained coincidences below 16 digits.",
+  "Dashboard not updated by this commit (by design): 10 pending moves for the dashboard steward; public two-loop 2,542 / 4,482 = 56.7% after they are applied."
+ ],
+ "note": "10 bare single-graph two-loop n_l^0 gg Born interferences of Front D at the archived 500 GeV event: 8 M0025aa4e94 (D5044, D5117, D5191, D5193, D5350, D5468, D5588, D5612) and 2 M349fbd42d0 (D5250, D5307). Public two-loop count 2,532 -> 2,542 / 4,482 (56.7%). Producer GPT 6.3 Astra; independent certification and release packaging Claude Opus 5.5.",
+ "sources": [
+  {
+   "id": "frontD-wave1-10graphs-m0025-m349-readme",
+   "title": "Front D first 10 (8 M0025aa4e94 + 2 M349fbd42d0 gg; release with label) · README",
+   "path": "benchmarks/frontD-wave1-10graphs-m0025-m349/README.md",
+   "revision": null
+  },
+  {
+   "id": "frontD-wave1-10graphs-m0025-m349-results",
+   "title": "Front D first 10 (8 M0025aa4e94 + 2 M349fbd42d0 gg; release with label) · results: values, uncertainties, labels, disclosures, findings, dispositions, overlap",
+   "path": "benchmarks/frontD-wave1-10graphs-m0025-m349/results.json",
+   "revision": null
+  },
+  {
+   "id": "frontD-wave1-10graphs-m0025-m349-identity",
+   "title": "Front D first 10 (8 M0025aa4e94 + 2 M349fbd42d0 gg; release with label) · identity, counts and overlap registry",
+   "path": "benchmarks/frontD-wave1-10graphs-m0025-m349/identity.json",
+   "revision": null
+  },
+  {
+   "id": "frontD-wave1-10graphs-m0025-m349-manifest",
+   "title": "Front D first 10 (8 M0025aa4e94 + 2 M349fbd42d0 gg; release with label) · pins and digests",
+   "path": "benchmarks/frontD-wave1-10graphs-m0025-m349/manifest.json",
+   "revision": null
+  },
+  {
+   "id": "frontD-wave1-10graphs-m0025-m349-verify",
+   "title": "Front D first 10 (8 M0025aa4e94 + 2 M349fbd42d0 gg; release with label) · offline verifier",
+   "path": "benchmarks/frontD-wave1-10graphs-m0025-m349/verify.py",
+   "revision": null
+  },
+  {
+   "id": "frontD-wave1-10graphs-m0025-m349-summary",
+   "title": "Front D first 10 (8 M0025aa4e94 + 2 M349fbd42d0 gg; release with label) · verification summary",
+   "path": "benchmarks/frontD-wave1-10graphs-m0025-m349/verification_summary.json",
+   "revision": null
+  }
+ ],
+ "disclosed_labels": [
+  "single numerator exporter: every graph's Born-interference words come from one numerator export (no second independent numerator export, no clean-room numerator check for these graphs).",
+  "single-route RustFlow master uncertainty: A/B are two RustFlow regulator fits of the same engine (empirical comparison allowance, verified_digits 10, no rigorous enclosure); analytic cross-checks cover only double tadpoles and tadpole x bubble masters, all other masters rest on RustFlow alone.",
+  "archived500 only: a single archived 500 GeV event (m_t = binary64(173.3) GeV); no other phase-space point. Allowances exclude upstream binary64 kinematic rounding.",
+  "same-checkpoint fresh-prime check: the fresh-prime residues are the stored same-checkpoint RustRed points (primes 900/901), re-derived exactly from the exact reduction rational functions by the certification (no independent IBP reduction).",
+  "greedy ISP basis for M0025aa4e94 (8 graphs: 3 greedy massless-square ISPs, not a reviewed choice); the 2 M349fbd42d0 graphs use the pre-built manifest ISPs unchanged.",
+  "eps^-1 mass-independent UV-pole corroboration: the eps^-1 Re of D5044, D5117, D5191 and D5350 equals that of the published light-quark-loop partners D1042, D1049, D1057 and D1064 to rel 1.2e-16..1.3e-15 (fermion-loop UV pole independent of the quark mass; eps^0 differs as expected); this corroborates sign, normalisation, chart and reduction at eps^-1 for those four graphs only.",
+  "Full SU(3) bare unaveraged signed doubled Born interference 2 sum_{spins,colours} B^* M_G of each individual graph, in GeV^-2, with unit couplings (g_s = y_t = 1), 't Hooft-Veltman scheme (D_s = D = 4 - 2 eps) and Feynman gauge; gauge dependent; not a channel total; no leading-colour claim.",
+  "Published orders eps^-8..eps^+1 (two-loop physical eps^-4..eps^+1; eps^-8..eps^-5 printed as diagnostic numerical zeros); certified master window eps^-4..eps^+3, master tails beyond eps^+3 uncertified; no published order needs master order +4.",
+  "HEPKit-only provenance: RustRed exact reductions, RustFlow master banks and licensed Symbolica (exact truncated Laurent quotients with exact witnesses, 640-bit contraction in hkc); the hkc and RustFlow binaries carry transitive rug symbols from the Symbolica stack (no direct rug calls, no standalone rug contractor). Master banks not shipped (provenance digests only).",
+  "u_abs is published with outward ceiling rounding: the exact propagated u_abs (the certifications' exact formulas, recomputed at release in licensed Symbolica 1400-bit Float from the pinned exact Laurent rationals and master banks) is rounded up (ROUND_CEILING) to 6 significant digits, so u_abs >= exact on 100% of chart x order entries; the producer's round-to-nearest value is kept as u_abs_producer; central values are bit-identical to the certified producer values."
+ ],
+ "labels": {
+  "producer_model": "GPT 6.3 Astra",
+  "reviewer_models": [
+   "Claude Opus 5.5"
+  ],
+  "credits": {
+   "producer": "GPT 6.3 Astra",
+   "release_packaging": "Claude Opus 5.5",
+   "independent_cross_model_certification": "Claude Opus 5.5 (first-10 Front D certification, fresh context, HEPKit-only)",
+   "clean_room_numerator_checks": "none (single numerator exporter)"
+  },
+  "verdict": "10/10 release-with-label",
+  "release_authorization": "AUTHORIZED for public benchmark release by the independent cross-model HEPKit-only certification of Claude Opus 5.5 (first-10 Front D certification: CERTIFIED release-with-label for 10/10, withheld none; certification content digest 3293a6e305a374b8...), with every mandatory certification label carried per graph and the outward ceiling u_abs applied at release. Graph-only release: no master bank is shipped.",
+  "scope_note": "10 bare single-graph two-loop n_l^0 gg Born interferences of Front D at the archived 500 GeV event: 8 M0025aa4e94 (D5044, D5117, D5191, D5193, D5350, D5468, D5588, D5612) and 2 M349fbd42d0 (D5250, D5307). Public two-loop count 2,532 -> 2,542 / 4,482 (56.7%).",
+  "standing_labels": [
+   "single numerator exporter: every graph's Born-interference words come from one numerator export (no second independent numerator export, no clean-room numerator check for these graphs).",
+   "single-route RustFlow master uncertainty: A/B are two RustFlow regulator fits of the same engine (empirical comparison allowance, verified_digits 10, no rigorous enclosure); analytic cross-checks cover only double tadpoles and tadpole x bubble masters, all other masters rest on RustFlow alone.",
+   "archived500 only: a single archived 500 GeV event (m_t = binary64(173.3) GeV); no other phase-space point. Allowances exclude upstream binary64 kinematic rounding.",
+   "same-checkpoint fresh-prime check: the fresh-prime residues are the stored same-checkpoint RustRed points (primes 900/901), re-derived exactly from the exact reduction rational functions by the certification (no independent IBP reduction).",
+   "greedy ISP basis for M0025aa4e94 (8 graphs: 3 greedy massless-square ISPs, not a reviewed choice); the 2 M349fbd42d0 graphs use the pre-built manifest ISPs unchanged.",
+   "eps^-1 mass-independent UV-pole corroboration: the eps^-1 Re of D5044, D5117, D5191 and D5350 equals that of the published light-quark-loop partners D1042, D1049, D1057 and D1064 to rel 1.2e-16..1.3e-15 (fermion-loop UV pole independent of the quark mass; eps^0 differs as expected); this corroborates sign, normalisation, chart and reduction at eps^-1 for those four graphs only.",
+   "Full SU(3) bare unaveraged signed doubled Born interference 2 sum_{spins,colours} B^* M_G of each individual graph, in GeV^-2, with unit couplings (g_s = y_t = 1), 't Hooft-Veltman scheme (D_s = D = 4 - 2 eps) and Feynman gauge; gauge dependent; not a channel total; no leading-colour claim.",
+   "Published orders eps^-8..eps^+1 (two-loop physical eps^-4..eps^+1; eps^-8..eps^-5 printed as diagnostic numerical zeros); certified master window eps^-4..eps^+3, master tails beyond eps^+3 uncertified; no published order needs master order +4.",
+   "HEPKit-only provenance: RustRed exact reductions, RustFlow master banks and licensed Symbolica (exact truncated Laurent quotients with exact witnesses, 640-bit contraction in hkc); the hkc and RustFlow binaries carry transitive rug symbols from the Symbolica stack (no direct rug calls, no standalone rug contractor). Master banks not shipped (provenance digests only).",
+   "u_abs is published with outward ceiling rounding: the exact propagated u_abs (the certifications' exact formulas, recomputed at release in licensed Symbolica 1400-bit Float from the pinned exact Laurent rationals and master banks) is rounded up (ROUND_CEILING) to 6 significant digits, so u_abs >= exact on 100% of chart x order entries; the producer's round-to-nearest value is kept as u_abs_producer; central values are bit-identical to the certified producer values."
+  ],
+  "additional_labels_by_graph": {
+   "D5044": [
+    "Integral family M0025aa4e94, export chart FamId, 5 loop lines, cell gg-two_loop_born-0 (dashboard family coupled-top-loop-higgs-on-open-line).",
+    "Masters: RustFlow bank M0025aa4e94 (sha256 3beed49ae28a...); 12 nonzero master coefficients; R_r(eps) valuations [-1, 0]; max master order used +2 (certified window [-4,+3]); master count and max master order verified from the exact R_r(eps) Laurent rationals (release recomputation, identical to the certification's exact rebuild: 119 / 119 coefficients).",
+    "u_abs outward ceiling: 9 of 40 chart x order entries raised from the producer's round-to-nearest (max producer shortfall 1.60e-06 relative); published u_abs >= exact on 40 / 40.",
+    "ISP basis: greedy ISP basis (3 greedy massless-square ISPs).",
+    "UV pole near-match below 16 digits (certified): eps^-1 Re agrees with the light-quark-loop partner(s) (mass-independent fermion-loop UV pole) D1042 at 15.40 significant digits in 4 chart(s); every finite part (eps^0, eps^+1) is distinct."
+   ],
+   "D5117": [
+    "Integral family M0025aa4e94, export chart FamBeam, 5 loop lines, cell gg-two_loop_born-0 (dashboard family coupled-top-loop-higgs-on-open-line).",
+    "Masters: RustFlow bank M0025aa4e94_FamBeam (sha256 3151ac5c7f29...); 12 nonzero master coefficients; R_r(eps) valuations [-1, 0]; max master order used +2 (certified window [-4,+3]); master count and max master order verified from the exact R_r(eps) Laurent rationals (release recomputation, identical to the certification's exact rebuild: 119 / 119 coefficients).",
+    "u_abs outward ceiling: 11 of 40 chart x order entries raised from the producer's round-to-nearest (max producer shortfall 1.44e-06 relative); published u_abs >= exact on 40 / 40.",
+    "ISP basis: greedy ISP basis (3 greedy massless-square ISPs).",
+    "UV pole near-match below 16 digits (certified): eps^-1 Re agrees with the light-quark-loop partner(s) (mass-independent fermion-loop UV pole) D1049 at 14.90 significant digits in 4 chart(s); every finite part (eps^0, eps^+1) is distinct."
+   ],
+   "D5191": [
+    "Integral family M0025aa4e94, export chart FamBeam, 5 loop lines, cell gg-two_loop_born-0 (dashboard family coupled-top-loop-higgs-on-open-line).",
+    "Masters: RustFlow bank M0025aa4e94_FamBeam (sha256 3151ac5c7f29...); 12 nonzero master coefficients; R_r(eps) valuations [-1, 0]; max master order used +2 (certified window [-4,+3]); master count and max master order verified from the exact R_r(eps) Laurent rationals (release recomputation, identical to the certification's exact rebuild: 119 / 119 coefficients).",
+    "u_abs outward ceiling: 20 of 40 chart x order entries raised from the producer's round-to-nearest (max producer shortfall 1.98e-06 relative); published u_abs >= exact on 40 / 40.",
+    "ISP basis: greedy ISP basis (3 greedy massless-square ISPs).",
+    "eps^-1 corroboration (certified): eps^-1 Re equals the light-quark-loop partner D1057 to rel 1.23e-16 (mass-independent fermion-loop UV pole); eps^0 differs as expected; the release scan finds the match in 4 files (exp|mu2=1, exp|mu=mt, raw|mu2=1, raw|mu=mt), allow-listed in identity.json."
+   ],
+   "D5193": [
+    "Integral family M0025aa4e94, export chart FamId, 5 loop lines, cell gg-two_loop_born-0 (dashboard family coupled-top-loop-higgs-on-open-line).",
+    "Masters: RustFlow bank M0025aa4e94 (sha256 3beed49ae28a...); 12 nonzero master coefficients; R_r(eps) valuations [-1, 0]; max master order used +2 (certified window [-4,+3]); master count and max master order verified from the exact R_r(eps) Laurent rationals (release recomputation, identical to the certification's exact rebuild: 119 / 119 coefficients).",
+    "u_abs outward ceiling: 19 of 40 chart x order entries raised from the producer's round-to-nearest (max producer shortfall 2.76e-06 relative); published u_abs >= exact on 40 / 40.",
+    "ISP basis: greedy ISP basis (3 greedy massless-square ISPs).",
+    "UV pole near-match below 16 digits (release scan, same mechanism, not listed by the certification): eps^-1 Re agrees with the light-quark-loop partner(s) (mass-independent fermion-loop UV pole) D1059 at 14.72 significant digits in 4 chart(s); every finite part (eps^0, eps^+1) is distinct."
+   ],
+   "D5350": [
+    "Integral family M0025aa4e94, export chart FamHeavy, 5 loop lines, cell gg-two_loop_born-0 (dashboard family coupled-top-loop-higgs-on-open-line).",
+    "Masters: RustFlow bank M0025aa4e94_FamHeavy (sha256 6f55f0408a5a...); 12 nonzero master coefficients; R_r(eps) valuations [-1, 0]; max master order used +2 (certified window [-4,+3]); master count and max master order verified from the exact R_r(eps) Laurent rationals (release recomputation, identical to the certification's exact rebuild: 119 / 119 coefficients).",
+    "u_abs outward ceiling: 7 of 40 chart x order entries raised from the producer's round-to-nearest (max producer shortfall 2.23e-06 relative); published u_abs >= exact on 40 / 40.",
+    "ISP basis: greedy ISP basis (3 greedy massless-square ISPs).",
+    "eps^-1 corroboration (certified): eps^-1 Re equals the light-quark-loop partner D1064 to rel 5.34e-16 (mass-independent fermion-loop UV pole); eps^0 differs as expected; the release scan finds the match in 4 files (exp|mu2=1, exp|mu=mt, raw|mu2=1, raw|mu=mt), allow-listed in identity.json."
+   ],
+   "D5468": [
+    "Integral family M0025aa4e94, export chart FamBeamHeavy, 5 loop lines, cell gg-two_loop_born-0 (dashboard family coupled-top-loop-higgs-on-open-line).",
+    "Masters: RustFlow bank M0025aa4e94_FamBeamHeavy (sha256 5a6caf832e43...); 12 nonzero master coefficients; R_r(eps) valuations [-1, 0]; max master order used +2 (certified window [-4,+3]); master count and max master order verified from the exact R_r(eps) Laurent rationals (release recomputation, identical to the certification's exact rebuild: 119 / 119 coefficients).",
+    "u_abs outward ceiling: 17 of 40 chart x order entries raised from the producer's round-to-nearest (max producer shortfall 1.86e-06 relative); published u_abs >= exact on 40 / 40.",
+    "ISP basis: greedy ISP basis (3 greedy massless-square ISPs).",
+    "UV pole near-match below 16 digits (release scan, same mechanism, not listed by the certification): eps^-1 Re agrees with the light-quark-loop partner(s) (mass-independent fermion-loop UV pole) D1074 at 14.78 significant digits in 4 chart(s); every finite part (eps^0, eps^+1) is distinct."
+   ],
+   "D5588": [
+    "Integral family M0025aa4e94, export chart FamBeamHeavy, 5 loop lines, cell gg-two_loop_born-0 (dashboard family coupled-top-loop-higgs-on-open-line).",
+    "Masters: RustFlow bank M0025aa4e94_FamBeamHeavy (sha256 5a6caf832e43...); 12 nonzero master coefficients; R_r(eps) valuations [-1, 0]; max master order used +2 (certified window [-4,+3]); master count and max master order verified from the exact R_r(eps) Laurent rationals (release recomputation, identical to the certification's exact rebuild: 119 / 119 coefficients).",
+    "u_abs outward ceiling: 12 of 40 chart x order entries raised from the producer's round-to-nearest (max producer shortfall 1.35e-06 relative); published u_abs >= exact on 40 / 40.",
+    "ISP basis: greedy ISP basis (3 greedy massless-square ISPs).",
+    "UV pole near-match below 16 digits (release scan, same mechanism, not listed by the certification): eps^-1 Re agrees with the light-quark-loop partner(s) (mass-independent fermion-loop UV pole) D1086 at 15.82 significant digits in 4 chart(s); every finite part (eps^0, eps^+1) is distinct."
+   ],
+   "D5612": [
+    "Integral family M0025aa4e94, export chart FamHeavy, 5 loop lines, cell gg-two_loop_born-0 (dashboard family coupled-top-loop-higgs-on-open-line).",
+    "Masters: RustFlow bank M0025aa4e94_FamHeavy (sha256 6f55f0408a5a...); 12 nonzero master coefficients; R_r(eps) valuations [-1, 0]; max master order used +2 (certified window [-4,+3]); master count and max master order verified from the exact R_r(eps) Laurent rationals (release recomputation, identical to the certification's exact rebuild: 119 / 119 coefficients).",
+    "u_abs outward ceiling: 17 of 40 chart x order entries raised from the producer's round-to-nearest (max producer shortfall 4.12e-06 relative); published u_abs >= exact on 40 / 40.",
+    "ISP basis: greedy ISP basis (3 greedy massless-square ISPs).",
+    "UV pole near-match below 16 digits (release scan, same mechanism, not listed by the certification): eps^-1 Re agrees with the light-quark-loop partner(s) (mass-independent fermion-loop UV pole) D1091 at 14.53 significant digits in 4 chart(s); every finite part (eps^0, eps^+1) is distinct."
+   ],
+   "D5250": [
+    "Integral family M349fbd42d0, export chart FamId, 5 loop lines, cell gg-two_loop_born-0 (dashboard family two-loop-vertex-top-line).",
+    "Masters: RustFlow bank M349fbd42d0 (sha256 38cfc72d3d22...); 7 nonzero master coefficients; R_r(eps) valuations [0]; max master order used +1 (certified window [-4,+3]); master count and max master order verified from the exact R_r(eps) Laurent rationals (release recomputation, identical to the certification's exact rebuild: 91 / 91 coefficients).",
+    "u_abs outward ceiling: 11 of 40 chart x order entries raised from the producer's round-to-nearest (max producer shortfall 2.37e-06 relative); published u_abs >= exact on 40 / 40.",
+    "ISP basis: pre-built manifest ISPs."
+   ],
+   "D5307": [
+    "Integral family M349fbd42d0, export chart FamId, 5 loop lines, cell gg-two_loop_born-0 (dashboard family two-loop-vertex-top-line).",
+    "Masters: RustFlow bank M349fbd42d0 (sha256 38cfc72d3d22...); 7 nonzero master coefficients; R_r(eps) valuations [0]; max master order used +1 (certified window [-4,+3]); master count and max master order verified from the exact R_r(eps) Laurent rationals (release recomputation, identical to the certification's exact rebuild: 91 / 91 coefficients).",
+    "u_abs outward ceiling: 12 of 40 chart x order entries raised from the producer's round-to-nearest (max producer shortfall 3.76e-06 relative); published u_abs >= exact on 40 / 40.",
+    "ISP basis: pre-built manifest ISPs."
+   ]
+  }
+ },
+ "dashboard_moves": {
+  "families": [
+   "M0025aa4e94",
+   "M349fbd42d0"
+  ],
+  "new_graph_count": 10,
+  "applies_after": [
+   "benchmarks/m0d83a1568c-famid-le6-close-d1479-d0811",
+   "benchmarks/md553a7978f-le6-first2-qqbar-d355-d371"
+  ],
+  "cells": {
+   "gg-two_loop_born-0": {
+    "new": 10,
+    "complete_before": 1610,
+    "complete_after": 1620,
+    "total": 3313
+   }
+  },
+  "public_two_loop": {
+   "complete_before": 2532,
+   "complete_after": 2542,
+   "total": 4482
+  },
+  "families_public": {
+   "M0025aa4e94": {
+    "public_before": 0,
+    "public_after": 8,
+    "total": 36
+   },
+   "M349fbd42d0": {
+    "public_before": 0,
+    "public_after": 2,
+    "total": 52
+   }
+  },
+  "graphs": [
+   {
+    "stable_id": "bcdf363c0a5f59df2e92c51a2fca3108",
+    "cell": "gg-two_loop_born-0",
+    "display_name": "D5044",
+    "from": "not_started",
+    "to": "complete (release with label)"
+   },
+   {
+    "stable_id": "f3c27c7a13ea55ff8dc5a324e9678474",
+    "cell": "gg-two_loop_born-0",
+    "display_name": "D5117",
+    "from": "not_started",
+    "to": "complete (release with label)"
+   },
+   {
+    "stable_id": "2d12ebb0518071438751bfb10c325e88",
+    "cell": "gg-two_loop_born-0",
+    "display_name": "D5191",
+    "from": "not_started",
+    "to": "complete (release with label)"
+   },
+   {
+    "stable_id": "cc9a79da7ddcc0f976cc7dae53cb093a",
+    "cell": "gg-two_loop_born-0",
+    "display_name": "D5193",
+    "from": "not_started",
+    "to": "complete (release with label)"
+   },
+   {
+    "stable_id": "bb31a813382f8f9fde9bd5b7a292497c",
+    "cell": "gg-two_loop_born-0",
+    "display_name": "D5350",
+    "from": "not_started",
+    "to": "complete (release with label)"
+   },
+   {
+    "stable_id": "d9af7c58cb3464db8cf1ff9b44ca5190",
+    "cell": "gg-two_loop_born-0",
+    "display_name": "D5468",
+    "from": "not_started",
+    "to": "complete (release with label)"
+   },
+   {
+    "stable_id": "5d9eb08ecf3ddd75825cb90b2948242e",
+    "cell": "gg-two_loop_born-0",
+    "display_name": "D5588",
+    "from": "not_started",
+    "to": "complete (release with label)"
+   },
+   {
+    "stable_id": "155bff715ddaa58bee441ddb1c2a7acc",
+    "cell": "gg-two_loop_born-0",
+    "display_name": "D5612",
+    "from": "not_started",
+    "to": "complete (release with label)"
+   },
+   {
+    "stable_id": "39f9d946dd22a7fb923c090f814d1f34",
+    "cell": "gg-two_loop_born-0",
+    "display_name": "D5250",
+    "from": "not_started",
+    "to": "complete (release with label)"
+   },
+   {
+    "stable_id": "191b76d72471a383ea8e938d9864d6d4",
+    "cell": "gg-two_loop_born-0",
+    "display_name": "D5307",
+    "from": "not_started",
+    "to": "complete (release with label)"
+   }
+  ]
+ }
+}
