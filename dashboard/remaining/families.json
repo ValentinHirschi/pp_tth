@@ -2,8 +2,8 @@
  "schema": "pp-tth-remaining-inventory-v1",
  "view": "families",
  "as_of": {
-  "origin_main": "b00993328fbcdfcb369e7b9375aa13e49e2bf318",
-  "utc": "2026-12-14T01:50:00Z"
+  "origin_main": "a1db282a8c3877164df7f43f2ba65b36276e4dde",
+  "utc": "2026-12-14T07:40:00Z"
  },
  "unit": "graphs",
  "unit_note": "Each graph of the four two-loop cells is counted once: in one treatment group, and, if it needs a two-loop integral family, in the one maximal family it is assigned to. Family, sector and master counts are given in their own units, each with a label saying whether it is counted, an upper count, a bound or an unaudited producer count.",
@@ -31,10 +31,10 @@
   "gg-two_loop_born-0": {
    "graphs": 3313,
    "progress": {
-    "complete": 1526,
+    "complete": 1597,
     "partial": 1,
     "in_progress": 0,
-    "not_started": 1786
+    "not_started": 1715
    }
   },
   "qqbar-two_loop_born-1": {
@@ -49,17 +49,17 @@
   "qqbar-two_loop_born-0": {
    "graphs": 639,
    "progress": {
-    "complete": 364,
+    "complete": 386,
     "partial": 0,
     "in_progress": 0,
-    "not_started": 275
+    "not_started": 253
    }
   }
  },
  "totals": {
   "graphs": {
    "all": 4482,
-   "open_now": 2062,
+   "open_now": 1969,
    "open_at_scoping": 3803,
    "label": "counted: per-graph table joined with the per-graph statuses of the final graph views"
   },
@@ -340,10 +340,10 @@
    "count_label": "counted (audited)",
    "status": "partial",
    "progress": {
-    "complete": 743,
+    "complete": 836,
     "partial": 1,
     "in_progress": 0,
-    "not_started": 2061
+    "not_started": 1968
    },
    "by_cell": {
     "gg-two_loop_born-1": {
@@ -358,10 +358,10 @@
     "gg-two_loop_born-0": {
      "graphs": 2257,
      "progress": {
-      "complete": 470,
+      "complete": 541,
       "partial": 1,
       "in_progress": 0,
-      "not_started": 1786
+      "not_started": 1715
      }
     },
     "qqbar-two_loop_born-1": {
@@ -376,10 +376,10 @@
     "qqbar-two_loop_born-0": {
      "graphs": 396,
      "progress": {
-      "complete": 121,
+      "complete": 143,
       "partial": 0,
       "in_progress": 0,
-      "not_started": 275
+      "not_started": 253
      }
     }
    }
@@ -567,35 +567,35 @@
    "graphs_assigned_label": "counted; assignment of each graph to one containing family (audited; another choice moves graphs between families)",
    "status": "partial",
    "progress": {
-    "complete": 79,
+    "complete": 117,
     "partial": 0,
     "in_progress": 0,
-    "not_started": 85
+    "not_started": 47
    },
    "by_cell": {
     "gg-two_loop_born-0": {
      "graphs": 126,
      "progress": {
-      "complete": 63,
+      "complete": 93,
       "partial": 0,
       "in_progress": 0,
-      "not_started": 63
+      "not_started": 33
      }
     },
     "qqbar-two_loop_born-0": {
      "graphs": 38,
      "progress": {
-      "complete": 16,
+      "complete": 24,
       "partial": 0,
       "in_progress": 0,
-      "not_started": 22
+      "not_started": 14
      }
     }
    },
    "title": "Planar, 8 lines, 3 with a top quark; like gg nₗ⁰ graph D0760",
    "reduction": {
     "state": "pilot",
-    "detail": "Reduced for the 79 public graphs (batch A on FamId and the crossed charts, batches B, B2 and C1; released 13-14 Dec 2026); the remaining 6- and 7-line blocks are in progress. The reduction tables are not shipped."
+    "detail": "Reduced for the 117 public graphs (all 99 graphs of the lots with at most 5-line masters on FamId and the crossed charts, and the 4 graphs with 6- and 7-line tops of Lots C1 and C2; released 13-14 Dec 2026); the remaining 6- and 7-line blocks are in progress. The reduction tables are not shipped."
    },
    "masters": {
     "counts": {
@@ -606,7 +606,7 @@
     },
     "label": "producer count, an upper count (audited by another worker on a sample of 12 families)",
     "state": "pilot",
-    "detail": "Master integrals evaluated at the archived event for the 79 public graphs, including the crossed-chart <= 4-line banks and the first 6-line master block (values not shipped)."
+    "detail": "Master integrals evaluated at the archived event for the 117 public graphs, including the crossed-chart banks with at most 5 lines and the 6-line master blocks 183, 231 and 249 (values not shipped; the FamBeam 5-line master file is withheld above eps^+3)."
    },
    "in_flight": [],
    "completed": [
@@ -644,6 +644,27 @@
      "path": "benchmarks/m0d83a1568c-batchC1-6line-2graphs/README.md",
      "board_post": null,
      "scope": "archived 500 GeV event only; gauge-dependent single Feynman-gauge graphs; reduction tables, differential equations and master values are not shipped, so no pipeline stage moves"
+    },
+    {
+     "what": "2 graphs of the family complete (Lot C2 of the family on 6-line master blocks, closing Lot B and publishing the first graph on block 249: 1 gg nₗ⁰ and 1 q q̄ nₗ⁰, release with label; producer Claude Opus 5.5, independent cross-model review by GPT 6.3 Astra, PASS-WITH-FINDINGS)",
+     "commit": "29685ebc5d6fae42fb48fdfa6c9c86a5d4a0fc98",
+     "path": "benchmarks/m0d83a1568c-batchC2-6line-2graphs/README.md",
+     "board_post": null,
+     "scope": "archived 500 GeV event only; gauge-dependent single Feynman-gauge graphs; reduction tables, differential equations and master values are not shipped, so no pipeline stage moves"
+    },
+    {
+     "what": "20 graphs of the family complete (the crossed chart FamHeavy on 5-line masters, all 20 FamHeavy 5-line targets of the family: 15 gg nₗ⁰ and 5 q q̄ nₗ⁰, release with label; producer Claude Opus 5.5, independent cross-model review by GPT 6.3 Astra, PASS-WITH-FINDINGS)",
+     "commit": "ac012795cc58c83cf4c6a89b0a62b4d76f71c81b",
+     "path": "benchmarks/m0d83a1568c-famheavy-5line-20graphs/README.md",
+     "board_post": null,
+     "scope": "archived 500 GeV event only; gauge-dependent single Feynman-gauge graphs; reduction tables, differential equations and master values are not shipped, so no pipeline stage moves"
+    },
+    {
+     "what": "16 graphs of the family complete (the crossed charts FamBeam and FamBeamHeavy on 5-line masters, all 16 targets; with it all 99 graphs of the family's lots with at most 5-line masters are public: 14 gg nₗ⁰ and 2 q q̄ nₗ⁰, release with label; producer Claude Opus 5.5, independent cross-model certification, ultraviolet simple-pole addendum and clean-room numerator check of 3 of the graphs by GPT 6.3 Astra, 16 of 16 release with label)",
+     "commit": "0794b1a26f91a22d22d9db6c74fd1ad965278348",
+     "path": "benchmarks/m0d83a1568c-fambeam-5line-16graphs/README.md",
+     "board_post": null,
+     "scope": "archived 500 GeV event only; gauge-dependent single Feynman-gauge graphs; reduction tables, differential equations and master values are not shipped, so no pipeline stage moves; master file withheld above eps^+3"
     }
    ],
    "unlocks": {
@@ -743,35 +764,35 @@
    "graphs_assigned_label": "counted; assignment of each graph to one containing family (audited; another choice moves graphs between families)",
    "status": "partial",
    "progress": {
-    "complete": 31,
+    "complete": 86,
     "partial": 0,
     "in_progress": 0,
-    "not_started": 109
+    "not_started": 54
    },
    "by_cell": {
     "gg-two_loop_born-0": {
      "graphs": 98,
      "progress": {
-      "complete": 23,
+      "complete": 64,
       "partial": 0,
       "in_progress": 0,
-      "not_started": 75
+      "not_started": 34
      }
     },
     "qqbar-two_loop_born-0": {
      "graphs": 42,
      "progress": {
-      "complete": 8,
+      "complete": 22,
       "partial": 0,
       "in_progress": 0,
-      "not_started": 34
+      "not_started": 20
      }
     }
    },
    "title": "Planar, 8 lines, 4 with a top quark; like gg nₗ⁰ graph D1294",
    "reduction": {
     "state": "pilot",
-    "detail": "Reduced for the 31 public FamId graphs with at most 4-line masters (released 14 Dec 2026); the crossed charts and the 5- to 7-line blocks are in progress. The reduction tables are not shipped."
+    "detail": "Reduced for the 86 public graphs (66 of 66 Lot A graphs with at most 4-line masters on FamId and the crossed charts, 15 of 15 FamId 5-line targets and 5 crossed FamHeavy 5-line graphs; released 14 Dec 2026); the other crossed 5-line blocks and the 6- and 7-line blocks are in progress. The reduction tables are not shipped."
    },
    "masters": {
     "counts": {
@@ -782,7 +803,7 @@
     },
     "label": "producer count, an upper count (audited by another worker on a sample of 12 families)",
     "state": "pilot",
-    "detail": "Master integrals evaluated at the archived event for the 31 public FamId graphs (the 87-master FamId <= 4-line bank; values not shipped)."
+    "detail": "Master integrals evaluated at the archived event for the 86 public graphs (the FamId and crossed banks with at most 4 lines, the FamId 5-line bank and the crossed FamHeavy 5-line bank; values not shipped, the 5-line banks withheld or not shipped)."
    },
    "in_flight": [],
    "completed": [
@@ -799,6 +820,48 @@
      "path": "benchmarks/m8fe7e9b8b1-batchA-22graphs/README.md",
      "board_post": null,
      "scope": "archived 500 GeV event only; gauge-dependent single Feynman-gauge graphs; reduction tables, differential equations and master values are not shipped, so no pipeline stage moves"
+    },
+    {
+     "what": "17 graphs of the family complete (Lot A of the family on the crossed chart FamHeavy, at most 4-line masters: 13 gg nₗ⁰ and 4 q q̄ nₗ⁰, release with label; producer Claude Opus 5.5, independent cross-model review by Gemini 4 Neon, PASS-WITH-FINDINGS)",
+     "commit": "648b8806826a4aac9c220fd5646fd6993ffddbad",
+     "path": "benchmarks/m8fe7e9b8b1-batchA-crossed17/README.md",
+     "board_post": null,
+     "scope": "archived 500 GeV event only; gauge-dependent single Feynman-gauge graphs; reduction tables, differential equations and master values are not shipped, so no pipeline stage moves"
+    },
+    {
+     "what": "18 graphs of the family complete (Lot A of the family on the crossed charts FamHeavy, FamBeam and FamBeamHeavy, final 18, closing 66 of 66 Lot A graphs with at most 4-line masters: 16 gg nₗ⁰ and 2 q q̄ nₗ⁰, release with label; producer Claude Opus 5.5, independent cross-model review by GPT 6.3 Astra, PASS-WITH-FINDINGS)",
+     "commit": "6fed9841f73c4ff76290f7fe1f75cb775a1049fc",
+     "path": "benchmarks/m8fe7e9b8b1-batchA-crossed-final18/README.md",
+     "board_post": null,
+     "scope": "archived 500 GeV event only; gauge-dependent single Feynman-gauge graphs; reduction tables, differential equations and master values are not shipped, so no pipeline stage moves"
+    },
+    {
+     "what": "3 graphs of the family complete (Lot B2 of the family, chart FamId on 5-line masters: 1 gg nₗ⁰ and 2 q q̄ nₗ⁰, release with label; producer Claude Opus 5.5, independent cross-model review by Gemini 4 Neon, PASS-WITH-FINDINGS)",
+     "commit": "b0e0ebdd4ea32fd6b702f61cc02f987c85d6f5c9",
+     "path": "benchmarks/m8fe7e9b8b1-batchB2-5line-3graphs/README.md",
+     "board_post": null,
+     "scope": "archived 500 GeV event only; gauge-dependent single Feynman-gauge graphs; reduction tables, differential equations and master values are not shipped, so no pipeline stage moves"
+    },
+    {
+     "what": "6 graphs of the family complete (Lot B1 of the family, chart FamId on 5-line masters: 3 gg nₗ⁰ and 3 q q̄ nₗ⁰, release with label; producer Claude Opus 5.5, independent cross-model review by Gemini 4 Neon, PASS-WITH-FINDINGS)",
+     "commit": "1cdc0f1e8477cc25c2f7c2f21e794e07e6a7748c",
+     "path": "benchmarks/m8fe7e9b8b1-batchB1-5line-6graphs/README.md",
+     "board_post": null,
+     "scope": "archived 500 GeV event only; gauge-dependent single Feynman-gauge graphs; reduction tables, differential equations and master values are not shipped, so no pipeline stage moves"
+    },
+    {
+     "what": "5 graphs of the family complete (the crossed chart FamHeavy on 5-line masters, 5 of the 25 crossed 5-line targets: 2 gg nₗ⁰ and 3 q q̄ nₗ⁰, release with label; producer Claude Opus 5.5, independent cross-model certification by GPT 6.3 Astra: release five graphs with labels, withhold the full master bank)",
+     "commit": "35fd973f011aeff4edb1ea68fa2639723d1a17e0",
+     "path": "benchmarks/m8fe7e9b8b1-crossed-5line-famheavy-5graphs/README.md",
+     "board_post": null,
+     "scope": "archived 500 GeV event only; gauge-dependent single Feynman-gauge graphs; reduction tables, differential equations and master values are not shipped, so no pipeline stage moves; complete master bank withheld"
+    },
+    {
+     "what": "6 graphs of the family complete (Lot B3 of the family, chart FamId on 5-line masters, closing 15 of 15 FamId 5-line targets: 6 gg nₗ⁰, release with label; producer Claude Opus 5.5, independent cross-model certification and clean-room numerator verification of all 6 graphs by GPT 6.3 Astra, 6 of 6 release with label)",
+     "commit": "a1db282a8c3877164df7f43f2ba65b36276e4dde",
+     "path": "benchmarks/m8fe7e9b8b1-batchB3-5line-6graphs/README.md",
+     "board_post": null,
+     "scope": "archived 500 GeV event only; gauge-dependent single Feynman-gauge graphs; reduction tables, differential equations and master values are not shipped, so no pipeline stage moves; master bank not shipped"
     }
    ],
    "unlocks": {
@@ -7574,7 +7637,7 @@
      "basis": "not yet public",
      "track": "plan",
      "headline": "nₗ¹ is COMPLETE as an exact ground truth: 530 of 530 graphs and both finite remainders public. Now nₗ⁰ family by family. Wave 2 of the proxy tables is held.",
-     "text": "Wave 2 of the blind per-family proxy tables (85 families, an estimated 2.4e4 core-hours) is held. nₗ¹ was completed first as an exact ground-truth benchmark: q q̄ nₗ¹ 87 of 87 with its finite remainder (8d06f8e5), and gg nₗ¹ 443 of 443 since bdcc0db0 (D0937 = D0939, three-model certification, with certified errata v2 of D0943 / D0945 and D0949 / D0951), with the 443-graph pole closure and finite remainder public at ebfed050 (16 of 16 poles, RGE PASS, below 0.50× gate_B at every order and both scales). The public count is 2,420 of 4,482 (54.0%) since b0099332 (79 graphs of M0d83a1568c and the first 31 of M8fe7e9b8b1); every open graph lies inside the audited maximal families. Post-nₗ¹ double benchmark pilot (Claude Opus 5.5, 13 Dec 2026, seed-level measurements): the 3-top planar family M0d83a1568c (then 150 open graphs = 38 q q̄ + 112 gg, now 85 = 22 q q̄ + 63 gg) has 0 eight-line top masters and only 3 seven-line masters (all in mask 251), 94 masters in total of which 65 are new; 79 of its graphs are public, and a compiled GF(p) modular IBP engine has closed its exact A(η, ε) for every graph (internal, not yet public). The second family without eight-line masters, M8fe7e9b8b1 (140 graphs = 42 q q̄ + 98 gg), has its 31 FamId ≤ 4-line graphs public and 109 open. The first empirical non-planar 5–6-top master counts, Mca74e01615 304–306 and M4f54f6aaec 185, match the families.json producer estimates within 1–7%. After nₗ¹, the nₗ⁰ cells are attacked family by family in the order of the family study, with numerator-coupled reductions per crossing chart."
+     "text": "Wave 2 of the blind per-family proxy tables (85 families, an estimated 2.4e4 core-hours) is held. nₗ¹ was completed first as an exact ground-truth benchmark: q q̄ nₗ¹ 87 of 87 with its finite remainder (8d06f8e5), and gg nₗ¹ 443 of 443 since bdcc0db0 (D0937 = D0939, three-model certification, with certified errata v2 of D0943 / D0945 and D0949 / D0951), with the 443-graph pole closure and finite remainder public at ebfed050 (16 of 16 poles, RGE PASS, below 0.50× gate_B at every order and both scales). The public count is 2,513 of 4,482 (56.1%) since a1db282a (117 graphs of M0d83a1568c and 86 of M8fe7e9b8b1); every open graph lies inside the audited maximal families. Post-nₗ¹ double benchmark pilot (Claude Opus 5.5, 13 Dec 2026, seed-level measurements): the 3-top planar family M0d83a1568c (then 150 open graphs = 38 q q̄ + 112 gg, now 47 = 14 q q̄ + 33 gg) has 0 eight-line top masters and only 3 seven-line masters (all in mask 251), 94 masters in total of which 65 are new; 117 of its graphs are public, including all 99 of its lots with at most 5-line masters, and a compiled GF(p) modular IBP engine has closed its exact A(η, ε) for every graph (internal, not yet public). The second family without eight-line masters, M8fe7e9b8b1 (140 graphs = 42 q q̄ + 98 gg), has 86 graphs public (66 of 66 Lot A ≤ 4-line graphs, 15 of 15 FamId 5-line targets and 5 crossed FamHeavy 5-line graphs) and 54 open. The first empirical non-planar 5–6-top master counts, Mca74e01615 304–306 and M4f54f6aaec 185, match the families.json producer estimates within 1–7%. After nₗ¹, the nₗ⁰ cells are attacked family by family in the order of the family study, with numerator-coupled reductions per crossing chart."
     }
    ]
   }
