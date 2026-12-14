@@ -1,0 +1,715 @@
+{
+ "schema": "frontF-wave3-mc49b-4graphs/verification-summary/v1",
+ "package": "benchmarks/frontF-wave3-mc49b-4graphs",
+ "failed_or_unmet_first": [
+  "eps^-1 shared UV pole (disclosed, not allow-listed): at base revision 1118e6e8 the repository-wide re-scan (6,343 tracked files, 2,637,558,797 bytes decoded, 0 read errors) finds 0 matches at 16 or more significant digits, 0 eps^0 / eps^+1 matches at 12 or more digits, 0 intra-batch collisions, and 688 token-level matches at 12-15 digits (max 15.34 digits), all on the leading eps^-1 Re or Im entry of the 4 graphs and all in the 6 tracked files of the 4 completed n_l = 1 light-quark-bubble partners D1073, D1085, D1096 and D1097 (gg-two_loop_born-1). The heavy-top-loop bubble and the light-quark-loop bubble share the identical one-loop UV 1/eps pole and differ completely at eps^0 and eps^+1. The release allow-list stays empty and binding; the certified eps_m1_shared_uv_pole_disclosure block is carried verbatim.",
+  "The independent certification scanned 1f7ef009; the base revision 1118e6e8 adds only the dashboard recount, and the release-time re-scan reproduces the certified outcome exactly (168 / 184 / 168 / 168 token matches for D5437 / D5557 / D5676 / D5677, max 15.34 / 14.92 / 15.14 / 15.15 digits).",
+  "Outward u_abs: all 160 chart x order entries (4 graphs x 4 charts x eps^-8..+1) carry the certified three-significant-digit outward u_abs (0 / 160 shortfalls against the exact propagated bound, i.e. the hkc 6-digit print plus half a unit in its 6th digit).",
+  "Analytic closed-form coverage is partial: 16 consumed one-loop-product masters are checked analytically (worst 1.934e-48); 4 tadpole x bubble masters with the bubble above threshold are not checked analytically and rest on the exact (U, F) identity to the clean Front D wave 3 bank.",
+  "The s00001111 sector (2 masters per chart) is not cross-chart invariant (the four charts route external momenta differently) and no cross-chart reuse is made; it was computed locally chart by chart, with exact compact-sector invariance verified per chart.",
+  "Precision: worst published relative uncertainty at eps^0 over the four charts is 9.7732e-06 (D5557); 0 graphs exceed 1e-4, none exceed the 1e-3 release cut. Relative uncertainties here use the published three-digit u_abs and are therefore slightly above the certification's 6-digit figures.",
+  "Dashboard not updated by this commit (by design): 4 pending moves for the dashboard steward; public two-loop 2,818 -> 2,822 / 4,482 (63.0%), gg-two_loop_born-0 1,863 -> 1,867 / 3,313, open 1,664 -> 1,660."
+ ],
+ "verifier": "verify.py (Python 3 standard library only, offline, writes nothing unless --write-summary)",
+ "producer_model": "Gemini 4 Neon",
+ "reviewer_models": [
+  "Claude Opus 5.5"
+ ],
+ "checks": [
+  {
+   "name": "manifest_and_pins",
+   "result": "pass"
+  },
+  {
+   "name": "schema",
+   "result": "pass"
+  },
+  {
+   "name": "identity_and_counts",
+   "result": "pass"
+  },
+  {
+   "name": "withheld_excluded",
+   "result": "pass"
+  },
+  {
+   "name": "labels_and_disclosures",
+   "result": "pass"
+  },
+  {
+   "name": "value_digests",
+   "result": "pass"
+  },
+  {
+   "name": "value_format",
+   "result": "pass"
+  },
+  {
+   "name": "u_abs_outward_rounding",
+   "result": "pass"
+  },
+  {
+   "name": "zero_flags_and_pole_structure",
+   "result": "pass"
+  },
+  {
+   "name": "chart_transport_mu_scale",
+   "result": "pass"
+  },
+  {
+   "name": "intra_batch_and_eps_m1_invariance",
+   "result": "pass"
+  },
+  {
+   "name": "repository_guard",
+   "result": "pass"
+  },
+  {
+   "name": "hygiene",
+   "result": "pass"
+  },
+  {
+   "name": "summary_consistency",
+   "result": "pass"
+  }
+ ],
+ "negative_controls_detected": [
+  62,
+  62
+ ],
+ "negative_controls": [
+  {
+   "name": "manifest_tamper",
+   "mutation": "README changed without re-pinning",
+   "predicted": "manifest_and_pins",
+   "detected": true,
+   "caught_by": [
+    "manifest_and_pins",
+    "summary_consistency"
+   ]
+  },
+  {
+   "name": "results_sha_mismatch",
+   "mutation": "results.json changed without re-pinning",
+   "predicted": "manifest_and_pins",
+   "detected": true,
+   "caught_by": [
+    "manifest_and_pins",
+    "summary_consistency"
+   ]
+  },
+  {
+   "name": "input_sha_mismatch",
+   "mutation": "one pinned input SHA-256 altered",
+   "predicted": "manifest_and_pins",
+   "detected": true,
+   "caught_by": [
+    "manifest_and_pins"
+   ]
+  },
+  {
+   "name": "value_digit_flip",
+   "mutation": "last digit of one eps^0 Re changed (digests re-pinned)",
+   "predicted": "value_digests",
+   "detected": true,
+   "caught_by": [
+    "value_digests"
+   ]
+  },
+  {
+   "name": "value_missing",
+   "mutation": "one eps^0 Im removed",
+   "predicted": "value_format",
+   "detected": true,
+   "caught_by": [
+    "value_digests",
+    "value_format",
+    "zero_flags_and_pole_structure",
+    "chart_transport_mu_scale",
+    "intra_batch_and_eps_m1_invariance",
+    "repository_guard"
+   ]
+  },
+  {
+   "name": "value_corrupted",
+   "mutation": "one eps^0 Re replaced by a malformed number",
+   "predicted": "value_format",
+   "detected": true,
+   "caught_by": [
+    "value_digests",
+    "value_format",
+    "zero_flags_and_pole_structure",
+    "chart_transport_mu_scale",
+    "intra_batch_and_eps_m1_invariance",
+    "repository_guard"
+   ]
+  },
+  {
+   "name": "value_truncated",
+   "mutation": "one eps^+1 Re truncated to 16 digits",
+   "predicted": "value_format",
+   "detected": true,
+   "caught_by": [
+    "value_digests",
+    "value_format",
+    "chart_transport_mu_scale"
+   ]
+  },
+  {
+   "name": "finite_value_scaled",
+   "mutation": "one eps^0 Re scaled by 1+1e-9 (digests re-pinned)",
+   "predicted": "chart_transport_mu_scale",
+   "detected": true,
+   "caught_by": [
+    "value_digests",
+    "chart_transport_mu_scale"
+   ]
+  },
+  {
+   "name": "u_abs_shrink",
+   "mutation": "one u_abs lowered by 10 percent",
+   "predicted": "u_abs_outward_rounding",
+   "detected": true,
+   "caught_by": [
+    "value_digests",
+    "u_abs_outward_rounding",
+    "zero_flags_and_pole_structure"
+   ]
+  },
+  {
+   "name": "u_abs_shortfall_injection",
+   "mutation": "every nonzero u_abs set below its hkc 6-digit bound",
+   "predicted": "u_abs_outward_rounding",
+   "detected": true,
+   "caught_by": [
+    "value_digests",
+    "u_abs_outward_rounding",
+    "zero_flags_and_pole_structure"
+   ]
+  },
+  {
+   "name": "u_abs_round_nearest",
+   "mutation": "one u_abs printed round-to-nearest instead of the outward ceiling",
+   "predicted": "u_abs_outward_rounding",
+   "detected": true,
+   "caught_by": [
+    "value_digests",
+    "u_abs_outward_rounding"
+   ]
+  },
+  {
+   "name": "u_abs_exact_bound_raised",
+   "mutation": "one hkc 6-digit bound raised above the published u_abs",
+   "predicted": "u_abs_outward_rounding",
+   "detected": true,
+   "caught_by": [
+    "value_digests",
+    "u_abs_outward_rounding"
+   ]
+  },
+  {
+   "name": "u_abs_not_certified",
+   "mutation": "one u_abs raised by one unit in its 3rd digit (no longer the certified value)",
+   "predicted": "u_abs_outward_rounding",
+   "detected": true,
+   "caught_by": [
+    "value_digests",
+    "u_abs_outward_rounding",
+    "zero_flags_and_pole_structure"
+   ]
+  },
+  {
+   "name": "zero_flag_flip",
+   "mutation": "one numerical_zero flag inverted",
+   "predicted": "zero_flags_and_pole_structure",
+   "detected": true,
+   "caught_by": [
+    "value_digests",
+    "u_abs_outward_rounding",
+    "zero_flags_and_pole_structure"
+   ]
+  },
+  {
+   "name": "high_pole_nonzero",
+   "mutation": "an eps^-6 entry made significant",
+   "predicted": "zero_flags_and_pole_structure",
+   "detected": true,
+   "caught_by": [
+    "value_digests",
+    "u_abs_outward_rounding",
+    "zero_flags_and_pole_structure",
+    "chart_transport_mu_scale"
+   ]
+  },
+  {
+   "name": "eps_m2_nonzero",
+   "mutation": "an eps^-2 entry made significant",
+   "predicted": "zero_flags_and_pole_structure",
+   "detected": true,
+   "caught_by": [
+    "value_digests",
+    "value_format",
+    "u_abs_outward_rounding",
+    "zero_flags_and_pole_structure",
+    "chart_transport_mu_scale"
+   ]
+  },
+  {
+   "name": "u_rel_wrong",
+   "mutation": "one u_rel tripled",
+   "predicted": "zero_flags_and_pole_structure",
+   "detected": true,
+   "caught_by": [
+    "value_digests",
+    "zero_flags_and_pole_structure"
+   ]
+  },
+  {
+   "name": "precision_cut_exceeded",
+   "mutation": "a graph's eps^0 relative uncertainty set above the 1e-3 cut",
+   "predicted": "labels_and_disclosures",
+   "detected": true,
+   "caught_by": [
+    "labels_and_disclosures",
+    "zero_flags_and_pole_structure"
+   ]
+  },
+  {
+   "name": "transport_break",
+   "mutation": "one raw|mu2=1 Re perturbed at 1e-120 relative",
+   "predicted": "chart_transport_mu_scale",
+   "detected": true,
+   "caught_by": [
+    "value_digests",
+    "chart_transport_mu_scale"
+   ]
+  },
+  {
+   "name": "mu_scale_swap",
+   "mutation": "exp|mu2=1 and raw|mu2=1 charts swapped",
+   "predicted": "chart_transport_mu_scale",
+   "detected": true,
+   "caught_by": [
+    "value_digests",
+    "u_abs_outward_rounding",
+    "zero_flags_and_pole_structure",
+    "chart_transport_mu_scale"
+   ]
+  },
+  {
+   "name": "order_missing",
+   "mutation": "eps^+1 of one chart removed",
+   "predicted": "value_format",
+   "detected": true,
+   "caught_by": [
+    "value_digests",
+    "value_format",
+    "u_abs_outward_rounding",
+    "zero_flags_and_pole_structure",
+    "chart_transport_mu_scale",
+    "intra_batch_and_eps_m1_invariance",
+    "repository_guard"
+   ]
+  },
+  {
+   "name": "chart_missing",
+   "mutation": "one chart of one graph removed",
+   "predicted": "value_format",
+   "detected": true,
+   "caught_by": [
+    "value_digests",
+    "value_format",
+    "u_abs_outward_rounding",
+    "zero_flags_and_pole_structure",
+    "chart_transport_mu_scale",
+    "intra_batch_and_eps_m1_invariance",
+    "repository_guard"
+   ]
+  },
+  {
+   "name": "chart_added",
+   "mutation": "a fifth chart added to one graph",
+   "predicted": "value_format",
+   "detected": true,
+   "caught_by": [
+    "value_digests",
+    "value_format"
+   ]
+  },
+  {
+   "name": "graph_dropped",
+   "mutation": "last graph removed",
+   "predicted": "identity_and_counts",
+   "detected": true,
+   "caught_by": [
+    "schema",
+    "identity_and_counts",
+    "withheld_excluded",
+    "labels_and_disclosures",
+    "value_digests",
+    "u_abs_outward_rounding",
+    "zero_flags_and_pole_structure"
+   ]
+  },
+  {
+   "name": "graph_duplicated",
+   "mutation": "first graph duplicated",
+   "predicted": "identity_and_counts",
+   "detected": true,
+   "caught_by": [
+    "schema",
+    "identity_and_counts",
+    "withheld_excluded",
+    "labels_and_disclosures",
+    "u_abs_outward_rounding"
+   ]
+  },
+  {
+   "name": "stable_id_changed",
+   "mutation": "one stable ID altered",
+   "predicted": "identity_and_counts",
+   "detected": true,
+   "caught_by": [
+    "identity_and_counts",
+    "value_digests"
+   ]
+  },
+  {
+   "name": "family_changed",
+   "mutation": "one integral family altered",
+   "predicted": "identity_and_counts",
+   "detected": true,
+   "caught_by": [
+    "identity_and_counts"
+   ]
+  },
+  {
+   "name": "dashboard_count_altered",
+   "mutation": "public two-loop count after the move altered",
+   "predicted": "identity_and_counts",
+   "detected": true,
+   "caught_by": [
+    "identity_and_counts"
+   ]
+  },
+  {
+   "name": "base_status_altered",
+   "mutation": "a base-revision status set to complete",
+   "predicted": "identity_and_counts",
+   "detected": true,
+   "caught_by": [
+    "identity_and_counts"
+   ]
+  },
+  {
+   "name": "withheld_claimed",
+   "mutation": "one graph marked as withheld",
+   "predicted": "withheld_excluded",
+   "detected": true,
+   "caught_by": [
+    "withheld_excluded"
+   ]
+  },
+  {
+   "name": "partition_altered",
+   "mutation": "one graph moved to the withhold partition",
+   "predicted": "withheld_excluded",
+   "detected": true,
+   "caught_by": [
+    "withheld_excluded"
+   ]
+  },
+  {
+   "name": "verdict_altered",
+   "mutation": "verdict changed to 1 withhold",
+   "predicted": "schema",
+   "detected": true,
+   "caught_by": [
+    "schema"
+   ]
+  },
+  {
+   "name": "certifier_credit_removed",
+   "mutation": "the independent certifier credit replaced",
+   "predicted": "schema",
+   "detected": true,
+   "caught_by": [
+    "schema"
+   ]
+  },
+  {
+   "name": "producer_credit_removed",
+   "mutation": "the producer credit replaced",
+   "predicted": "schema",
+   "detected": true,
+   "caught_by": [
+    "schema"
+   ]
+  },
+  {
+   "name": "standing_label_removed",
+   "mutation": "one required standing label removed",
+   "predicted": "labels_and_disclosures",
+   "detected": true,
+   "caught_by": [
+    "labels_and_disclosures"
+   ]
+  },
+  {
+   "name": "standing_label_altered",
+   "mutation": "one required standing label reworded",
+   "predicted": "labels_and_disclosures",
+   "detected": true,
+   "caught_by": [
+    "labels_and_disclosures"
+   ]
+  },
+  {
+   "name": "manifest_standing_labels_missing",
+   "mutation": "one standing label dropped from manifest.json",
+   "predicted": "labels_and_disclosures",
+   "detected": true,
+   "caught_by": [
+    "labels_and_disclosures"
+   ]
+  },
+  {
+   "name": "readme_label_removed",
+   "mutation": "one standing label removed from the README",
+   "predicted": "labels_and_disclosures",
+   "detected": true,
+   "caught_by": [
+    "labels_and_disclosures"
+   ]
+  },
+  {
+   "name": "readme_disclosure_removed",
+   "mutation": "the D5437/D1073 eps^-1 partner pair removed from the README",
+   "predicted": "labels_and_disclosures",
+   "detected": true,
+   "caught_by": [
+    "labels_and_disclosures"
+   ]
+  },
+  {
+   "name": "disagreement_12key_label",
+   "mutation": "12-key disagreement label shortened",
+   "predicted": "labels_and_disclosures",
+   "detected": true,
+   "caught_by": [
+    "labels_and_disclosures"
+   ]
+  },
+  {
+   "name": "symanzik_provenance_altered",
+   "mutation": "Symanzik reuse failure count altered",
+   "predicted": "labels_and_disclosures",
+   "detected": true,
+   "caught_by": [
+    "labels_and_disclosures"
+   ]
+  },
+  {
+   "name": "eps_m1_disclosure_missing",
+   "mutation": "eps_m1_shared_uv_pole_disclosure removed from results.json",
+   "predicted": "labels_and_disclosures",
+   "detected": true,
+   "caught_by": [
+    "labels_and_disclosures",
+    "repository_guard"
+   ]
+  },
+  {
+   "name": "eps_m1_disclosure_missing_manifest",
+   "mutation": "eps_m1_shared_uv_pole_disclosure removed from manifest.json",
+   "predicted": "labels_and_disclosures",
+   "detected": true,
+   "caught_by": [
+    "labels_and_disclosures"
+   ]
+  },
+  {
+   "name": "eps_m1_disclosure_entry_dropped",
+   "mutation": "one graph dropped from the eps^-1 disclosure",
+   "predicted": "labels_and_disclosures",
+   "detected": true,
+   "caught_by": [
+    "labels_and_disclosures",
+    "repository_guard"
+   ]
+  },
+  {
+   "name": "eps_m1_disclosure_altered",
+   "mutation": "one disclosed agreement figure altered",
+   "predicted": "labels_and_disclosures",
+   "detected": true,
+   "caught_by": [
+    "labels_and_disclosures"
+   ]
+  },
+  {
+   "name": "eps_m1_disclosure_extended_to_finite",
+   "mutation": "the eps^-1 disclosure extended to eps^0",
+   "predicted": "labels_and_disclosures",
+   "detected": true,
+   "caught_by": [
+    "labels_and_disclosures"
+   ]
+  },
+  {
+   "name": "allow_list_not_empty",
+   "mutation": "a pole partner added to the empty, binding release allow-list",
+   "predicted": "labels_and_disclosures",
+   "detected": true,
+   "caught_by": [
+    "labels_and_disclosures"
+   ]
+  },
+  {
+   "name": "intra_batch_pole_claimed",
+   "mutation": "an intra-batch shared pole recorded",
+   "predicted": "labels_and_disclosures",
+   "detected": true,
+   "caught_by": [
+    "labels_and_disclosures"
+   ]
+  },
+  {
+   "name": "intra_batch_collision",
+   "mutation": "one graph's values copied onto another (digests re-pinned)",
+   "predicted": "intra_batch_and_eps_m1_invariance",
+   "detected": true,
+   "caught_by": [
+    "value_digests",
+    "u_abs_outward_rounding",
+    "zero_flags_and_pole_structure",
+    "intra_batch_and_eps_m1_invariance"
+   ]
+  },
+  {
+   "name": "guard_uncited_finite_copy",
+   "mutation": "an uncited table copies an eps^0 Re value",
+   "predicted": "repository_guard",
+   "detected": true,
+   "caught_by": [
+    "repository_guard"
+   ]
+  },
+  {
+   "name": "guard_uncited_finite_im_12",
+   "mutation": "an uncited table prints an eps^+1 Im value to 12 digits",
+   "predicted": "repository_guard",
+   "detected": true,
+   "caught_by": [
+    "repository_guard"
+   ]
+  },
+  {
+   "name": "guard_uncited_eps_m1_copy",
+   "mutation": "an uncited table copies an eps^-1 Re value",
+   "predicted": "repository_guard",
+   "detected": true,
+   "caught_by": [
+    "repository_guard"
+   ]
+  },
+  {
+   "name": "guard_eps_m1_16_digits_in_partner_file",
+   "mutation": "a disclosed partner file prints the eps^-1 value to 18 digits",
+   "predicted": "repository_guard",
+   "detected": true,
+   "caught_by": [
+    "repository_guard"
+   ]
+  },
+  {
+   "name": "guard_eps_m1_in_other_partner_file",
+   "mutation": "an eps^-1 value placed in a partner file disclosed only for another graph",
+   "predicted": "repository_guard",
+   "detected": true,
+   "caught_by": [
+    "repository_guard"
+   ]
+  },
+  {
+   "name": "guard_finite_in_partner_file",
+   "mutation": "an eps^0 Im value placed in a disclosed eps^-1 partner file",
+   "predicted": "repository_guard",
+   "detected": true,
+   "caught_by": [
+    "repository_guard"
+   ]
+  },
+  {
+   "name": "guard_near_value",
+   "mutation": "a 13-digit print 3e-13 relative away from an eps^+1 value",
+   "predicted": "repository_guard",
+   "detected": true,
+   "caught_by": [
+    "repository_guard"
+   ]
+  },
+  {
+   "name": "guard_keyed_record",
+   "mutation": "another table holds a value record under a key of this package",
+   "predicted": "repository_guard",
+   "detected": true,
+   "caught_by": [
+    "repository_guard"
+   ]
+  },
+  {
+   "name": "hygiene_at_char",
+   "mutation": "a contact address added to the README",
+   "predicted": "hygiene",
+   "detected": true,
+   "caught_by": [
+    "hygiene"
+   ]
+  },
+  {
+   "name": "hygiene_local_path",
+   "mutation": "a local path added to the README",
+   "predicted": "hygiene",
+   "detected": true,
+   "caught_by": [
+    "hygiene"
+   ]
+  },
+  {
+   "name": "hygiene_uppercase_tag",
+   "mutation": "a bare uppercase worker tag added to the README",
+   "predicted": "hygiene",
+   "detected": true,
+   "caught_by": [
+    "hygiene"
+   ]
+  },
+  {
+   "name": "hygiene_tunnel_url",
+   "mutation": "a tunnel URL added to the README",
+   "predicted": "hygiene",
+   "detected": true,
+   "caught_by": [
+    "hygiene"
+   ]
+  },
+  {
+   "name": "summary_tamper",
+   "mutation": "a summary check marked failed",
+   "predicted": "summary_consistency",
+   "detected": true,
+   "caught_by": [
+    "summary_consistency"
+   ]
+  }
+ ],
+ "files_sha256": {
+  "README.md": "2af65adf53c33cdcf9d922934760c12f45616fd8416081ef729e59a1d74d2e6f",
+  "results.json": "a376b458124965e15fedc7c302fac975ce70ed27fb085bd3c2bd5a4b70cf2b94",
+  "identity.json": "f395f636e9a86afbfbb7cba9d585ac1b65d70850fdb1760a0ac466815f61f1ab",
+  "catalogue_entries.json": "a47e91940626c1f99f2f7837cc32cf47161329d316fda7bedd113ec8b55679ac",
+  "verify.py": "8b05d25b3c829c08a4871bcddd0733e845469ee136d0ec3863ae3df50fae5d6c",
+  "manifest.json": "ca56202a2f625b59620a08aaa183361301dac689fe46e303f9b7a8b9f11704b9"
+ }
+}

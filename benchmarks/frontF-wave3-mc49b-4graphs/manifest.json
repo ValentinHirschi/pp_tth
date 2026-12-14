@@ -1,0 +1,309 @@
+{
+ "failed_or_unmet_first": [
+  "eps^-1 shared UV pole (disclosed, not allow-listed): at base revision 1118e6e8 the repository-wide re-scan (6,343 tracked files, 2,637,558,797 bytes decoded, 0 read errors) finds 0 matches at 16 or more significant digits, 0 eps^0 / eps^+1 matches at 12 or more digits, 0 intra-batch collisions, and 688 token-level matches at 12-15 digits (max 15.34 digits), all on the leading eps^-1 Re or Im entry of the 4 graphs and all in the 6 tracked files of the 4 completed n_l = 1 light-quark-bubble partners D1073, D1085, D1096 and D1097 (gg-two_loop_born-1). The heavy-top-loop bubble and the light-quark-loop bubble share the identical one-loop UV 1/eps pole and differ completely at eps^0 and eps^+1. The release allow-list stays empty and binding; the certified eps_m1_shared_uv_pole_disclosure block is carried verbatim.",
+  "The independent certification scanned 1f7ef009; the base revision 1118e6e8 adds only the dashboard recount, and the release-time re-scan reproduces the certified outcome exactly (168 / 184 / 168 / 168 token matches for D5437 / D5557 / D5676 / D5677, max 15.34 / 14.92 / 15.14 / 15.15 digits).",
+  "Outward u_abs: all 160 chart x order entries (4 graphs x 4 charts x eps^-8..+1) carry the certified three-significant-digit outward u_abs (0 / 160 shortfalls against the exact propagated bound, i.e. the hkc 6-digit print plus half a unit in its 6th digit).",
+  "Analytic closed-form coverage is partial: 16 consumed one-loop-product masters are checked analytically (worst 1.934e-48); 4 tadpole x bubble masters with the bubble above threshold are not checked analytically and rest on the exact (U, F) identity to the clean Front D wave 3 bank.",
+  "The s00001111 sector (2 masters per chart) is not cross-chart invariant (the four charts route external momenta differently) and no cross-chart reuse is made; it was computed locally chart by chart, with exact compact-sector invariance verified per chart.",
+  "Precision: worst published relative uncertainty at eps^0 over the four charts is 9.7732e-06 (D5557); 0 graphs exceed 1e-4, none exceed the 1e-3 release cut. Relative uncertainties here use the published three-digit u_abs and are therefore slightly above the certification's 6-digit figures.",
+  "Dashboard not updated by this commit (by design): 4 pending moves for the dashboard steward; public two-loop 2,818 -> 2,822 / 4,482 (63.0%), gg-two_loop_born-0 1,863 -> 1,867 / 3,313, open 1,664 -> 1,660."
+ ],
+ "schema": "frontF-wave3-mc49b-4graphs/manifest/v1",
+ "producer_model": "Gemini 4 Neon",
+ "reviewer_models": [
+  "Claude Opus 5.5"
+ ],
+ "release_steward_model": "Claude Opus 5.5",
+ "base_revision": "1118e6e8c127e89c9ab5f5fa38ee3fa19d1704cf",
+ "verdict": "4/4 release_zero_overlap, 0 release_shared_pole_allowlist, 0 withhold",
+ "inputs_sha256": {
+  "certification_release_manifest": "035beecd2fcd7414cb83307af0e4dd1ce172929f78f174cadbaccd26335d0fb0",
+  "certification_milestone": "d333f3d138daa61b645f968f2a8ec4ead2e7f37daf92548b2e19733593c6d041",
+  "producer_results": "a56ab08dbb73d1d920947699d21c4d5bb409cbe30ffc73bcf4f847d73bcc3689",
+  "producer_milestone": "01526b8118d6e51b17d1c2bc575e49346f718be4cf1e378491c8a709b45b482e",
+  "producer_hkc_contract_D5437": "7287a0fc738669f2630cf67f3fbc95d2340bf0d7620fa428714d9fac69cf3ca6",
+  "producer_hkc_contract_D5557": "b9559302db3c7dd5d0a37643abd0840c20596316bbca861a40ca8cfe6d878da4",
+  "producer_hkc_contract_D5676": "7586d5bc3dd596c9a6f2a7fea85cecde2d7f9b5c8f254aaa99dffaed67a7f5f2",
+  "producer_hkc_contract_D5677": "1899a914aece09b9bb4de3b05e4fe0b1007f9ef400e93b3f41f9ec756c576503"
+ },
+ "inputs_note": "none of the pinned inputs is shipped; eps^-4..+1 central values are verbatim from the producer results, eps^-8..-5 (exact zeros) from the producer's hkc contractions (pinned by the producer results), every u_abs and zero flag from the certified outward table; master banks are pinned per graph by their SHA-256",
+ "standing_labels": [
+  "Bare, gauge-dependent single-graph Born interference at archived500 only. No channel totals or counterterms.",
+  "One numerator exporter. Stored fresh primes 900 and 901 share the reduction checkpoint. No independent IBP reduction.",
+  "Single RustFlow engine. Fits A and B do not provide independent solver validation. Master reuse relies on exact Symanzik identities; the s00001111 sector (2 masters per chart) was computed locally under compact bank4 mass_mode=branch, chart by chart.",
+  "Keep three-significant-digit outward u_abs and zero flags in all four charts, eps^-8 through +1, taken from u_abs_outward_3sig_eps_m8_p1 in this manifest. Master reads restricted to -4 through +3. Digits beyond u_abs are informational.",
+  "Retain the 12-key disagreement label: the double tadpole (disputed key 565bffb6683966ed), disputed keys b20c35d5d6254d38 and 202e4fd8a43ec85c, and extra keys 573e6e1f43dc55fb, e2ab7235b69ad90b, 1f36cf9559f02351, 760650b4b8e33bef are consumed from the clean Front D wave 3 bank; analytic agreement <= 1.934e-48 where checked and the expanded rounding floor leaves every bound unchanged.",
+  "Keep distinct stable IDs for opposite loop orientations. Disclose the shared real leading eps^-1 UV pole of each graph with its n_l = 1 light-quark-bubble partner (D5437/D1073, D5557/D1085, D5676/D1096, D5677/D1097; 12.3-15.3 matching digits, 0 matches at >= 16 digits). Never share finite values."
+ ],
+ "eps_m1_shared_uv_pole_disclosure": {
+  "D5437": {
+   "partner_label": "D1073",
+   "partner_stable_id": "cd5bc822f38ff743f8b3fce0ff2a6b98",
+   "partner_cell": "gg-two_loop_born-1",
+   "partner_dashboard_status": "complete",
+   "orders": [
+    -1
+   ],
+   "charts": [
+    "exp|mu=mt",
+    "raw|mu=mt",
+    "exp|mu2=1",
+    "raw|mu2=1"
+   ],
+   "parts": [
+    "re",
+    "im"
+   ],
+   "files": [
+    "benchmarks/bubble-wp3-d0431-d0432-long-total/fixtures/inputs/bub54-values.json.gz",
+    "benchmarks/gg-light-bubble-three-point26/fixtures/values.json.gz",
+    "benchmarks/gg-nl1-443-finite-remainder/results.json",
+    "benchmarks/gg-threepoint26-wp5-next7-precision-upgrade/results.json"
+   ],
+   "max_agreement_digits": "15.34",
+   "sign": "same",
+   "hits_ge16_sig": 0,
+   "consistency_vs_partner_precision_value": {
+    "exp|mu=mt": {
+     "max_abs_diff": "1.199e-23",
+     "rel_diff": "1.866e-15",
+     "partner_u_abs": "1.755e-23",
+     "this_u_abs": "1.10150e-15",
+     "diff_over_combined_u": "1.089e-8",
+     "consistent_within_u": true
+    },
+    "raw|mu=mt": {
+     "max_abs_diff": "1.199e-23",
+     "rel_diff": "1.866e-15",
+     "partner_u_abs": "1.755e-23",
+     "this_u_abs": "2.13321e-15",
+     "diff_over_combined_u": "5.623e-9",
+     "consistent_within_u": true
+    },
+    "exp|mu2=1": {
+     "max_abs_diff": "1.199e-23",
+     "rel_diff": "1.866e-15",
+     "partner_u_abs": "1.755e-23",
+     "this_u_abs": "1.94191e-13",
+     "diff_over_combined_u": "6.177e-11",
+     "consistent_within_u": true
+    },
+    "raw|mu2=1": {
+     "max_abs_diff": "1.199e-23",
+     "rel_diff": "1.866e-15",
+     "partner_u_abs": "1.755e-23",
+     "this_u_abs": "2.22552e-13",
+     "diff_over_combined_u": "5.390e-11",
+     "consistent_within_u": true
+    }
+   },
+   "ruling": "shared real leading UV eps^-1 pole with the n_l = 1 light-quark-bubble partner (same one-loop subamplitude); agreement 12.3-15.3 digits is limited by the stored partner tokens and by the 16th digit, the difference is far inside this graph's u_abs; eps^0 and eps^+1 have 0 hits"
+  },
+  "D5557": {
+   "partner_label": "D1085",
+   "partner_stable_id": "cf08ff13cce793210e99daca66f29646",
+   "partner_cell": "gg-two_loop_born-1",
+   "partner_dashboard_status": "complete",
+   "orders": [
+    -1
+   ],
+   "charts": [
+    "exp|mu=mt",
+    "raw|mu=mt",
+    "exp|mu2=1",
+    "raw|mu2=1"
+   ],
+   "parts": [
+    "re",
+    "im"
+   ],
+   "files": [
+    "benchmarks/bubble-wp3-d0431-d0432-long-total/fixtures/inputs/bub54-values.json.gz",
+    "benchmarks/gg-light-bubble-three-point26/fixtures/review-predictions-frozen.json",
+    "benchmarks/gg-light-bubble-three-point26/fixtures/values.json.gz",
+    "benchmarks/gg-light-bubble-three-point26/review/independent-review.json",
+    "benchmarks/gg-nl1-443-finite-remainder/results.json",
+    "benchmarks/gg-threepoint26-wp5-next7-precision-upgrade/results.json"
+   ],
+   "max_agreement_digits": "14.92",
+   "sign": "same",
+   "hits_ge16_sig": 0,
+   "consistency_vs_partner_precision_value": {
+    "exp|mu=mt": {
+     "max_abs_diff": "4.361e-23",
+     "rel_diff": "2.610e-15",
+     "partner_u_abs": "4.148e-23",
+     "this_u_abs": "2.44677e-15",
+     "diff_over_combined_u": "1.782e-8",
+     "consistent_within_u": true
+    },
+    "raw|mu=mt": {
+     "max_abs_diff": "4.361e-23",
+     "rel_diff": "2.610e-15",
+     "partner_u_abs": "4.148e-23",
+     "this_u_abs": "4.62540e-15",
+     "diff_over_combined_u": "9.428e-9",
+     "consistent_within_u": true
+    },
+    "exp|mu2=1": {
+     "max_abs_diff": "4.361e-23",
+     "rel_diff": "2.610e-15",
+     "partner_u_abs": "4.148e-23",
+     "this_u_abs": "4.60470e-13",
+     "diff_over_combined_u": "9.470e-11",
+     "consistent_within_u": true
+    },
+    "raw|mu2=1": {
+     "max_abs_diff": "4.361e-23",
+     "rel_diff": "2.610e-15",
+     "partner_u_abs": "4.148e-23",
+     "this_u_abs": "5.29269e-13",
+     "diff_over_combined_u": "8.239e-11",
+     "consistent_within_u": true
+    }
+   },
+   "ruling": "shared real leading UV eps^-1 pole with the n_l = 1 light-quark-bubble partner (same one-loop subamplitude); agreement 12.3-15.3 digits is limited by the stored partner tokens and by the 16th digit, the difference is far inside this graph's u_abs; eps^0 and eps^+1 have 0 hits"
+  },
+  "D5676": {
+   "partner_label": "D1096",
+   "partner_stable_id": "80fe9a8fa0025f875092517a77675ff0",
+   "partner_cell": "gg-two_loop_born-1",
+   "partner_dashboard_status": "complete",
+   "orders": [
+    -1
+   ],
+   "charts": [
+    "exp|mu=mt",
+    "raw|mu=mt",
+    "exp|mu2=1",
+    "raw|mu2=1"
+   ],
+   "parts": [
+    "re",
+    "im"
+   ],
+   "files": [
+    "benchmarks/bubble-wp3-d0431-d0432-long-total/fixtures/inputs/bub54-values.json.gz",
+    "benchmarks/gg-light-bubble-three-point26/fixtures/values.json.gz",
+    "benchmarks/gg-nl1-443-finite-remainder/results.json",
+    "benchmarks/gg-threepoint26-wp5-next7-precision-upgrade/results.json"
+   ],
+   "max_agreement_digits": "15.14",
+   "sign": "same",
+   "hits_ge16_sig": 0,
+   "consistency_vs_partner_precision_value": {
+    "exp|mu=mt": {
+     "max_abs_diff": "8.924e-24",
+     "rel_diff": "8.256e-16",
+     "partner_u_abs": "2.853e-23",
+     "this_u_abs": "1.67116e-15",
+     "diff_over_combined_u": "5.340e-9",
+     "consistent_within_u": true
+    },
+    "raw|mu=mt": {
+     "max_abs_diff": "8.924e-24",
+     "rel_diff": "8.256e-16",
+     "partner_u_abs": "2.853e-23",
+     "this_u_abs": "3.21482e-15",
+     "diff_over_combined_u": "2.776e-9",
+     "consistent_within_u": true
+    },
+    "exp|mu2=1": {
+     "max_abs_diff": "8.924e-24",
+     "rel_diff": "8.256e-16",
+     "partner_u_abs": "2.853e-23",
+     "this_u_abs": "3.01459e-13",
+     "diff_over_combined_u": "2.960e-11",
+     "consistent_within_u": true
+    },
+    "raw|mu2=1": {
+     "max_abs_diff": "8.924e-24",
+     "rel_diff": "8.256e-16",
+     "partner_u_abs": "2.853e-23",
+     "this_u_abs": "3.45828e-13",
+     "diff_over_combined_u": "2.581e-11",
+     "consistent_within_u": true
+    }
+   },
+   "ruling": "shared real leading UV eps^-1 pole with the n_l = 1 light-quark-bubble partner (same one-loop subamplitude); agreement 12.3-15.3 digits is limited by the stored partner tokens and by the 16th digit, the difference is far inside this graph's u_abs; eps^0 and eps^+1 have 0 hits"
+  },
+  "D5677": {
+   "partner_label": "D1097",
+   "partner_stable_id": "df37f7a0e888271748f1a8221062d8c8",
+   "partner_cell": "gg-two_loop_born-1",
+   "partner_dashboard_status": "complete",
+   "orders": [
+    -1
+   ],
+   "charts": [
+    "exp|mu=mt",
+    "raw|mu=mt",
+    "exp|mu2=1",
+    "raw|mu2=1"
+   ],
+   "parts": [
+    "re",
+    "im"
+   ],
+   "files": [
+    "benchmarks/bubble-wp3-d0431-d0432-long-total/fixtures/inputs/bub54-values.json.gz",
+    "benchmarks/gg-light-bubble-three-point26/fixtures/values.json.gz",
+    "benchmarks/gg-nl1-443-finite-remainder/results.json",
+    "benchmarks/gg-threepoint26-wp5-next7-precision-upgrade/results.json"
+   ],
+   "max_agreement_digits": "15.15",
+   "sign": "same",
+   "hits_ge16_sig": 0,
+   "consistency_vs_partner_precision_value": {
+    "exp|mu=mt": {
+     "max_abs_diff": "1.212e-23",
+     "rel_diff": "1.209e-15",
+     "partner_u_abs": "2.544e-23",
+     "this_u_abs": "1.35963e-15",
+     "diff_over_combined_u": "8.917e-9",
+     "consistent_within_u": true
+    },
+    "raw|mu=mt": {
+     "max_abs_diff": "1.212e-23",
+     "rel_diff": "1.209e-15",
+     "partner_u_abs": "2.544e-23",
+     "this_u_abs": "2.60504e-15",
+     "diff_over_combined_u": "4.654e-9",
+     "consistent_within_u": true
+    },
+    "exp|mu2=1": {
+     "max_abs_diff": "1.212e-23",
+     "rel_diff": "1.209e-15",
+     "partner_u_abs": "2.544e-23",
+     "this_u_abs": "2.61697e-13",
+     "diff_over_combined_u": "4.633e-11",
+     "consistent_within_u": true
+    },
+    "raw|mu2=1": {
+     "max_abs_diff": "1.212e-23",
+     "rel_diff": "1.209e-15",
+     "partner_u_abs": "2.544e-23",
+     "this_u_abs": "3.00725e-13",
+     "diff_over_combined_u": "4.032e-11",
+     "consistent_within_u": true
+    }
+   },
+   "ruling": "shared real leading UV eps^-1 pole with the n_l = 1 light-quark-bubble partner (same one-loop subamplitude); agreement 12.3-15.3 digits is limited by the stored partner tokens and by the 16th digit, the difference is far inside this graph's u_abs; eps^0 and eps^+1 have 0 hits"
+  }
+ },
+ "release_allow_list": {},
+ "release_allow_list_note": "empty and binding: no graph needs an allow list under the 16-digit rule; the eps^-1 shared UV poles are disclosed in eps_m1_shared_uv_pole_disclosure",
+ "graph_values_sha256": {
+  "71fc94c4cc060c4f8520c2cc4b3023f4|gg-two_loop_born-0": "c80c0bbfbfdf0c82a2e0cc3c4e16f04e1dabf2613f1df7882e9743900d204a64",
+  "2b708537cd5dae9133ccd09d883a1a7a|gg-two_loop_born-0": "e011581a87ec2239994a35c709ae147fbebf3676d35c574bc9ac24d7237246ab",
+  "2128d4cef2a46101babfef71d02d5d62|gg-two_loop_born-0": "de01dc6cc5272213be178b75f74c1d9798d290c34488ffc4e5d3c7fa0df281dc",
+  "a4b63930e323fb95af04b42971567a92|gg-two_loop_born-0": "b7f8d3c200e09b44ed466129dbc85240c428fda26496f4f8c821211b930b3cb9"
+ },
+ "files_sha256": {
+  "README.md": "2af65adf53c33cdcf9d922934760c12f45616fd8416081ef729e59a1d74d2e6f",
+  "results.json": "a376b458124965e15fedc7c302fac975ce70ed27fb085bd3c2bd5a4b70cf2b94",
+  "identity.json": "f395f636e9a86afbfbb7cba9d585ac1b65d70850fdb1760a0ac466815f61f1ab",
+  "catalogue_entries.json": "a47e91940626c1f99f2f7837cc32cf47161329d316fda7bedd113ec8b55679ac",
+  "verify.py": "8b05d25b3c829c08a4871bcddd0733e845469ee136d0ec3863ae3df50fae5d6c"
+ }
+}

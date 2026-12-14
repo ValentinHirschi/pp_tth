@@ -1,0 +1,104 @@
+{
+ "failed_or_unmet_first": [
+  "eps^-1 shared UV pole (disclosed, not allow-listed): at base revision 1118e6e8 the repository-wide re-scan (6,343 tracked files, 2,637,558,797 bytes decoded, 0 read errors) finds 0 matches at 16 or more significant digits, 0 eps^0 / eps^+1 matches at 12 or more digits, 0 intra-batch collisions, and 688 token-level matches at 12-15 digits (max 15.34 digits), all on the leading eps^-1 Re or Im entry of the 4 graphs and all in the 6 tracked files of the 4 completed n_l = 1 light-quark-bubble partners D1073, D1085, D1096 and D1097 (gg-two_loop_born-1). The heavy-top-loop bubble and the light-quark-loop bubble share the identical one-loop UV 1/eps pole and differ completely at eps^0 and eps^+1. The release allow-list stays empty and binding; the certified eps_m1_shared_uv_pole_disclosure block is carried verbatim.",
+  "The independent certification scanned 1f7ef009; the base revision 1118e6e8 adds only the dashboard recount, and the release-time re-scan reproduces the certified outcome exactly (168 / 184 / 168 / 168 token matches for D5437 / D5557 / D5676 / D5677, max 15.34 / 14.92 / 15.14 / 15.15 digits).",
+  "Outward u_abs: all 160 chart x order entries (4 graphs x 4 charts x eps^-8..+1) carry the certified three-significant-digit outward u_abs (0 / 160 shortfalls against the exact propagated bound, i.e. the hkc 6-digit print plus half a unit in its 6th digit).",
+  "Analytic closed-form coverage is partial: 16 consumed one-loop-product masters are checked analytically (worst 1.934e-48); 4 tadpole x bubble masters with the bubble above threshold are not checked analytically and rest on the exact (U, F) identity to the clean Front D wave 3 bank.",
+  "The s00001111 sector (2 masters per chart) is not cross-chart invariant (the four charts route external momenta differently) and no cross-chart reuse is made; it was computed locally chart by chart, with exact compact-sector invariance verified per chart.",
+  "Precision: worst published relative uncertainty at eps^0 over the four charts is 9.7732e-06 (D5557); 0 graphs exceed 1e-4, none exceed the 1e-3 release cut. Relative uncertainties here use the published three-digit u_abs and are therefore slightly above the certification's 6-digit figures.",
+  "Dashboard not updated by this commit (by design): 4 pending moves for the dashboard steward; public two-loop 2,818 -> 2,822 / 4,482 (63.0%), gg-two_loop_born-0 1,863 -> 1,867 / 3,313, open 1,664 -> 1,660."
+ ],
+ "schema": "frontF-wave3-mc49b-4graphs/catalogue-entries/v1",
+ "note": "4 bare single-graph two-loop n_l^0 gg Born interferences of the integral family Mc49b92b1ca (5 lines; one graph in each chart FamId, FamBeam, FamHeavy, FamBeamHeavy) at the archived 500 GeV event, cell gg-two_loop_born-0.",
+ "sources": [
+  {
+   "id": "frontF-wave3-mc49b-4graphs-readme",
+   "title": "Front F wave 3: 4 Mc49b92b1ca two-loop graphs (zero overlap, eps^-1 shared UV pole disclosed) \u00b7 README",
+   "path": "benchmarks/frontF-wave3-mc49b-4graphs/README.md",
+   "revision": null
+  }
+ ],
+ "labels": {
+  "producer_model": "Gemini 4 Neon",
+  "reviewer_models": [
+   "Claude Opus 5.5"
+  ],
+  "credits": {
+   "producer": "Gemini 4 Neon (Front F wave 3 HEPKit producer: RustRed reductions, compact bank4 RustFlow master banks with exact Symanzik (U, F) reuse, hkc contraction with licensed Symbolica)",
+   "independent_cross_model_certification": "Claude Opus 5.5 (independent fresh-context certification at 1f7ef009: 4 release_zero_overlap, 0 release_shared_pole_allowlist, 0 withhold; eps^-1 shared UV pole disclosed for all 4)",
+   "release_packaging": "Claude Opus 5.5",
+   "clean_room_numerator_checks": "none (single numerator exporter)"
+  },
+  "verdict": "4/4 release_zero_overlap, 0 release_shared_pole_allowlist, 0 withhold",
+  "release_authorization": "AUTHORIZED for public benchmark release by the independent cross-model certification of Claude Opus 5.5 (4 Mc49b92b1ca Front F graphs: 4 release_zero_overlap, 0 withhold) and the coordinator ruling on the eps^-1 near-matches (all 4 released, 0 withheld, shared UV pole disclosed verbatim), with all six required standing labels carried.",
+  "standing_labels": [
+   "Bare, gauge-dependent single-graph Born interference at archived500 only. No channel totals or counterterms.",
+   "One numerator exporter. Stored fresh primes 900 and 901 share the reduction checkpoint. No independent IBP reduction.",
+   "Single RustFlow engine. Fits A and B do not provide independent solver validation. Master reuse relies on exact Symanzik identities; the s00001111 sector (2 masters per chart) was computed locally under compact bank4 mass_mode=branch, chart by chart.",
+   "Keep three-significant-digit outward u_abs and zero flags in all four charts, eps^-8 through +1, taken from u_abs_outward_3sig_eps_m8_p1 in this manifest. Master reads restricted to -4 through +3. Digits beyond u_abs are informational.",
+   "Retain the 12-key disagreement label: the double tadpole (disputed key 565bffb6683966ed), disputed keys b20c35d5d6254d38 and 202e4fd8a43ec85c, and extra keys 573e6e1f43dc55fb, e2ab7235b69ad90b, 1f36cf9559f02351, 760650b4b8e33bef are consumed from the clean Front D wave 3 bank; analytic agreement <= 1.934e-48 where checked and the expanded rounding floor leaves every bound unchanged.",
+   "Keep distinct stable IDs for opposite loop orientations. Disclose the shared real leading eps^-1 UV pole of each graph with its n_l = 1 light-quark-bubble partner (D5437/D1073, D5557/D1085, D5676/D1096, D5677/D1097; 12.3-15.3 matching digits, 0 matches at >= 16 digits). Never share finite values."
+  ]
+ },
+ "dashboard_moves": {
+  "families": [
+   "Mc49b92b1ca"
+  ],
+  "new_graph_count": 4,
+  "applies_after": [],
+  "cells": {
+   "gg-two_loop_born-0": {
+    "new": 4,
+    "complete_before": 1863,
+    "complete_after": 1867,
+    "total": 3313
+   }
+  },
+  "public_two_loop": {
+   "complete_before": 2818,
+   "complete_after": 2822,
+   "total": 4482
+  },
+  "family_after": {
+   "Mc49b92b1ca": {
+    "public": 4,
+    "total": 24,
+    "open": 20
+   }
+  },
+  "graphs": [
+   {
+    "display_name": "D5437",
+    "stable_id": "71fc94c4cc060c4f8520c2cc4b3023f4",
+    "cell": "gg-two_loop_born-0",
+    "integral_family": "Mc49b92b1ca",
+    "from": "not_started",
+    "to": "complete (release with label)"
+   },
+   {
+    "display_name": "D5557",
+    "stable_id": "2b708537cd5dae9133ccd09d883a1a7a",
+    "cell": "gg-two_loop_born-0",
+    "integral_family": "Mc49b92b1ca",
+    "from": "not_started",
+    "to": "complete (release with label)"
+   },
+   {
+    "display_name": "D5676",
+    "stable_id": "2128d4cef2a46101babfef71d02d5d62",
+    "cell": "gg-two_loop_born-0",
+    "integral_family": "Mc49b92b1ca",
+    "from": "not_started",
+    "to": "complete (release with label)"
+   },
+   {
+    "display_name": "D5677",
+    "stable_id": "a4b63930e323fb95af04b42971567a92",
+    "cell": "gg-two_loop_born-0",
+    "integral_family": "Mc49b92b1ca",
+    "from": "not_started",
+    "to": "complete (release with label)"
+   }
+  ]
+ }
+}
