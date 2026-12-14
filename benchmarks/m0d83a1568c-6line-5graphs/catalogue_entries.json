@@ -1,0 +1,193 @@
+{
+ "schema": "m0d83a1568c-6line-5graphs/catalogue-entries/v1",
+ "note": "5 n_l^0 graphs of M0d83a1568c released with label as full SU(3) graph values (q qbar D170, D309; gg D3687, D1754, D1861); producer and release packaging Claude Opus 5.5; independent cross-model certifications Gemini 4 Neon and GPT 6.3 Astra; clean-room numerator checks GPT 6.3 Astra; master banks not shipped",
+ "sources": [
+  {
+   "id": "m0d83a1568c-6line-5graphs-readme",
+   "title": "M0d83a1568c 6/7-line n_l^0 graphs (q qbar D170, D309; gg D3687, D1754, D1861; release with label) · README",
+   "path": "benchmarks/m0d83a1568c-6line-5graphs/README.md",
+   "revision": null
+  },
+  {
+   "id": "m0d83a1568c-6line-5graphs-results",
+   "title": "M0d83a1568c 6/7-line n_l^0 graphs (q qbar D170, D309; gg D3687, D1754, D1861; release with label) · results: values, uncertainties, labels, disclosures, findings, dispositions, overlap census",
+   "path": "benchmarks/m0d83a1568c-6line-5graphs/results.json",
+   "revision": null
+  },
+  {
+   "id": "m0d83a1568c-6line-5graphs-identity",
+   "title": "M0d83a1568c 6/7-line n_l^0 graphs (q qbar D170, D309; gg D3687, D1754, D1861; release with label) · identity: (stable_id, cell), dashboard recount, censuses, overlap-exception registry",
+   "path": "benchmarks/m0d83a1568c-6line-5graphs/identity.json",
+   "revision": null
+  },
+  {
+   "id": "m0d83a1568c-6line-5graphs-verify",
+   "title": "M0d83a1568c 6/7-line n_l^0 graphs (q qbar D170, D309; gg D3687, D1754, D1861; release with label) · offline verifier (Python standard library; optional mpmath cross-check)",
+   "path": "benchmarks/m0d83a1568c-6line-5graphs/verify.py",
+   "revision": null
+  },
+  {
+   "id": "m0d83a1568c-6line-5graphs-verification",
+   "title": "M0d83a1568c 6/7-line n_l^0 graphs (q qbar D170, D309; gg D3687, D1754, D1861; release with label) · verification summary",
+   "path": "benchmarks/m0d83a1568c-6line-5graphs/verification_summary.json",
+   "revision": null
+  },
+  {
+   "id": "m0d83a1568c-6line-5graphs-manifest",
+   "title": "M0d83a1568c 6/7-line n_l^0 graphs (q qbar D170, D309; gg D3687, D1754, D1861; release with label) · manifest and digests",
+   "path": "benchmarks/m0d83a1568c-6line-5graphs/manifest.json",
+   "revision": null
+  }
+ ],
+ "failed_or_unmet_first": [
+  "Full SU(3) graph values, not isolated leading-colour coefficients: D170 (leading N_c^2 support) and D309 (full three-colour QCD with a leading planar term) are released only as full SU(3) bare Born interferences, and their isolated leading-colour coefficients are withheld; the gg graphs D3687, D1754 and D1861 carry no leading-colour claim.",
+  "Historical producer provenance: the values come from the earlier (pre-HEPKit-pivot) producer pipeline; no HEPKit-based end-to-end claim is made.",
+  "Clean-room numerator checks are sampled integrand comparisons at archived500, not polynomial identities. Only D3687 agreed first-shot (Wave 2). D1754 was corrected before the full run (a floating zero); D170 (frozen sign 0/32), D1861 (first-shot exponent) and D309 (initial sign failed at four exact trials) pass only after phase corrections. D3687, D1754 and D1861 keep the single-exporter label.",
+  "Orders: D3687 eps^-4..eps^0 plus supplementary eps^+1; D170, D309, D1754 and D1861 eps^-4..eps^0 only, because eps^+1 needs master 2 at order +4, beyond the certified master range -4..+3 (withheld).",
+  "Master banks not shipped (provenance digests only); masters_batchC4_hp.json is withheld as a bank by the C3-C4 certification (its 6 appended Block 219 masters are uncertified; D170 and D1754 use none of them).",
+  "The C5 certification is a qualified release and the literal C3 carry-forward of the combined producer file fails (D1754 differs from the original C3 file in four imaginary numerical-zero components). This package takes D170 and D1754 from the Batch C4 results and D309 and D1861 from the Batch C5 results; no C3 identity is claimed.",
+  "Repository overlap: D309's real leading pole Re eps^-4 agrees exactly with the published graphs D237 and D260 (4 charts, 32 occurrences in 4 files of one earlier package: 128 signed matches above 16 significant digits). The C5 certification proves it is 7/24 of the normalized heavy-emission Born; it is recorded as a reciprocal overlap exception (128 forward and 128 inverse records). No other match above 16 significant digits exists in the repository (0 unsigned, 0 unexplained).",
+  "Single archived500 event only; uncertainties exclude upstream binary64 kinematic rounding. The certifications ran at earlier repository heads; this release's own full overlap scan ran at dd3d56de.",
+  "Producer deviations and incidents (D0811 not harvested, preregistered gates missed as written, an affinity re-pin incident, an unmetered probe) are disclosed below as a release-steward summary; none changes a released value."
+ ],
+ "disclosed_labels": [
+  "archived500 only: a single archived 500 GeV event (m_t = binary64(173.3) GeV); no other phase-space point. Uncertainties exclude upstream binary64 kinematic rounding.",
+  "Full SU(3) bare unaveraged complex Born interference 2 sum_{spins,colours} B^* M_G of each individual graph, in GeV^-2, with unit couplings (g_s = y_t = 1), four-dimensional external states in the 't Hooft-Veltman scheme (D_s = D = 4 - 2 eps) and Feynman gauge; gauge dependent; no cell or amplitude completion; isolated leading-colour coefficients withheld (D170 and D309 are full SU(3) values, not leading-colour projections).",
+  "Historical producer provenance: all 5 graphs were computed by the earlier (pre-HEPKit-pivot) producer pipeline (numerator exporter, modular IBP reduction, differential-equation master banks and high-precision contraction); this is non-HEPKit provenance and no HEPKit-based end-to-end claim is made for these values.",
+  "Graph orders: science orders eps^-4..eps^0 for all 5 graphs; supplementary eps^+1 for D3687 only (its masters are certified through eps^+3); eps^+1 withheld for D170, D309, D1754 and D1861 (needs master 2 at eps^+4, beyond the certified master range); eps^-8..eps^-5 printed as diagnostic numerical zeros.",
+  "Master banks not shipped (provenance digests only); masters_batchC4_hp.json is withheld as a bank. Release covers graph values only.",
+  "Use the printed absolute uncertainties u_abs; entries flagged numerical_zero (|value| <= u_abs) are zero within u_abs and their residual digits carry no physical precision.",
+  "Clean-room numerator checks (GPT 6.3 Astra) compare sampled folded integrands at archived500 for D = 4, 5, 6, 7; no polynomial identity is claimed. Status per graph is given exactly: first-shot agreement (D3687) or corrected pass (D170, D309, D1754, D1861)."
+ ],
+ "labels": {
+  "producer_model": "Claude Opus 5.5",
+  "reviewer_models": [
+   "Gemini 4 Neon",
+   "GPT 6.3 Astra"
+  ],
+  "credits": {
+   "producer": "Claude Opus 5.5",
+   "release_packaging": "Claude Opus 5.5",
+   "independent_cross_model_certification": "Gemini 4 Neon (Block 250 v3 and D3687; D170 and D1754), GPT 6.3 Astra (Block 219 v2, D309 and D1861, shared-leading-pole proof)",
+   "clean_room_numerator_checks": "GPT 6.3 Astra (Waves 1-3 and the check within the C5 certification)",
+   "colour_inventories": "GPT 6.3 Astra"
+  },
+  "verdict": "5/5 release-with-label",
+  "release_authorization": "AUTHORIZED for public benchmark release by three independent cross-model certifications: Gemini 4 Neon for Block 250 v3 and D3687 (PASS), Gemini 4 Neon for D170 and D1754 (PASS-WITH-FINDINGS) and GPT 6.3 Astra for D309 and D1861 (qualified individual releases, orders eps^-4..eps^0, with the proved shared real leading pole of D309), all 5 graphs release-with-label, and by the clean-room numerator checks of GPT 6.3 Astra cited with their exact first-shot or corrected status. Graph-only release: no master bank is shipped.",
+  "scope_note": "5 bare single-graph two-loop n_l^0 Born interferences of M0d83a1568c at the archived 500 GeV event: q qbar D170 (7 lines, mask 253) and D309 (7 lines, mask 223); gg D3687 (mask 250), D1754 (mask 249) and D1861 (mask 219). Public two-loop count 2,521 -> 2,526 / 4,482 (56.2% -> 56.4%) after the pending moves of the preceding package.",
+  "standing_labels": [
+   "archived500 only: a single archived 500 GeV event (m_t = binary64(173.3) GeV); no other phase-space point. Uncertainties exclude upstream binary64 kinematic rounding.",
+   "Full SU(3) bare unaveraged complex Born interference 2 sum_{spins,colours} B^* M_G of each individual graph, in GeV^-2, with unit couplings (g_s = y_t = 1), four-dimensional external states in the 't Hooft-Veltman scheme (D_s = D = 4 - 2 eps) and Feynman gauge; gauge dependent; no cell or amplitude completion; isolated leading-colour coefficients withheld (D170 and D309 are full SU(3) values, not leading-colour projections).",
+   "Historical producer provenance: all 5 graphs were computed by the earlier (pre-HEPKit-pivot) producer pipeline (numerator exporter, modular IBP reduction, differential-equation master banks and high-precision contraction); this is non-HEPKit provenance and no HEPKit-based end-to-end claim is made for these values.",
+   "Graph orders: science orders eps^-4..eps^0 for all 5 graphs; supplementary eps^+1 for D3687 only (its masters are certified through eps^+3); eps^+1 withheld for D170, D309, D1754 and D1861 (needs master 2 at eps^+4, beyond the certified master range); eps^-8..eps^-5 printed as diagnostic numerical zeros.",
+   "Master banks not shipped (provenance digests only); masters_batchC4_hp.json is withheld as a bank. Release covers graph values only.",
+   "Use the printed absolute uncertainties u_abs; entries flagged numerical_zero (|value| <= u_abs) are zero within u_abs and their residual digits carry no physical precision.",
+   "Clean-room numerator checks (GPT 6.3 Astra) compare sampled folded integrands at archived500 for D = 4, 5, 6, 7; no polynomial identity is claimed. Status per graph is given exactly: first-shot agreement (D3687) or corrected pass (D170, D309, D1754, D1861)."
+  ],
+  "additional_labels_by_graph": {
+   "D170": [
+    "Seven loop lines, top mask 253, reduced on the 6-line Block 249 basis (56 masters) with lower-line masters of the earlier certified banks; values from the Batch C4 results only.",
+    "Withheld master bank: masters_batchC4_hp.json is withheld as a bank (its 6 appended Block 219 masters are uncertified); D170 uses none of them.",
+    "q qbar colour: leading N_c^2 support (normalized inventory: C_A^2 1/4, N^2 coefficient 1/4, SU(3) 9/4); the value is the full SU(3) graph and the isolated leading-colour coefficient is withheld.",
+    "Certification (Gemini 4 Neon): PASS-WITH-FINDINGS, release-with-label; clean-room numerator: corrected pass only (frozen sign failed 0/32)."
+   ],
+   "D309": [
+    "Seven loop lines, top mask 223, reduced on the 6-line sector 219 of the Block 219 v2 basis (basis 155; 32 masters); values from the Batch C5 results, orders eps^-4..eps^0 only.",
+    "Colour: full three-colour QCD with a leading planar term (normalized inventory, imaginary part: C_A^2 1/4, C_F C_A -1, N^2 -1/4, N^0 1/2, SU(3) -7/4); no isolated leading-colour projection is certified and the isolated coefficient is withheld.",
+    "Shared real leading pole: Re eps^-4 of D309 equals Re eps^-4 of the published graphs D237 and D260 in all 4 charts (the chart factors have constant term one); the C5 certification proves it is 7/24 times the normalized heavy-emission Born at this point (exact contraction with the leading rational reduction, 20 master poles, 78 checks); the next poles differ. Recorded as a reciprocal overlap exception (identity.json /overlap_exceptions).",
+    "Certification (GPT 6.3 Astra): qualified individual release, release-with-label; clean-room numerator: corrected pass (initial sign failed at four exact trials)."
+   ],
+   "D3687": [
+    "Six loop lines, top mask 250, reduced on the Block 250 v3 bank (51 masters, certified uniformly eps^-4..eps^+2 below 1e-100 and through supplementary eps^+3); supplementary eps^+1 released.",
+    "Single numerator exporter (no second exporter); clean-room numerator Wave 2: first-shot agreement (16 exact, 32 modular, D = 4..7).",
+    "gg colour support (independent inventory): full, gauge, gauge_N1, gauge_N3; full SU(3) graph value, no leading-colour claim.",
+    "Certification (Gemini 4 Neon): PASS, release-with-label."
+   ],
+   "D1754": [
+    "Six loop lines, top mask 249, reduced on the 6-line Block 249 basis (40 masters); values from the Batch C4 results only.",
+    "Single numerator exporter; clean-room numerator Wave 2: corrected before the full run (a floating zero); the C3-C4 certification predates Wave 2.",
+    "gg colour support (independent inventory): full, gauge, gauge_N3; full SU(3) graph value, no leading-colour claim.",
+    "Certification (Gemini 4 Neon): PASS-WITH-FINDINGS, release-with-label."
+   ],
+   "D1861": [
+    "Six loop lines, top mask 219, reduced on the Block 219 v2 basis (23 masters used); values from the Batch C5 results, orders eps^-4..eps^0 only.",
+    "Single numerator exporter with summary checks; clean-room numerator Wave 3: corrected pass (first-shot exponent failed).",
+    "gg colour support (independent inventory): full, gauge, gauge_N1, gauge_N3; full SU(3) graph value, no leading-colour claim.",
+    "Certification (GPT 6.3 Astra): qualified individual release, release-with-label."
+   ]
+  }
+ },
+ "dashboard_moves": {
+  "integral_family": "M0d83a1568c",
+  "new_graph_count": 5,
+  "applies_after": [
+   "benchmarks/meac331a29c-le6-leading-nc-8graphs"
+  ],
+  "cells": {
+   "qqbar-two_loop_born-0": {
+    "new": 2,
+    "complete_before": 388,
+    "complete_after": 390,
+    "total": 639
+   },
+   "gg-two_loop_born-0": {
+    "new": 3,
+    "complete_before": 1603,
+    "complete_after": 1606,
+    "total": 3313
+   }
+  },
+  "public_two_loop": {
+   "complete_before": 2521,
+   "complete_after": 2526,
+   "total": 4482
+  },
+  "family_M0d83a1568c": {
+   "public_before": 117,
+   "public_after": 122,
+   "total": 164
+  },
+  "qqbar_leading_colour": {
+   "public_before": 188,
+   "public_after": 190,
+   "supported": 214
+  },
+  "graphs": [
+   {
+    "stable_id": "d599980655123d8b80c77ef26af6f206",
+    "cell": "qqbar-two_loop_born-0",
+    "display_name": "D170",
+    "from": "not_started",
+    "to": "complete (release with label)"
+   },
+   {
+    "stable_id": "251dd25f9c5204b56a0020f8f29fe140",
+    "cell": "qqbar-two_loop_born-0",
+    "display_name": "D309",
+    "from": "not_started",
+    "to": "complete (release with label)"
+   },
+   {
+    "stable_id": "7fa4f5f2b2f7ba439782fe0bf7b8fd0a",
+    "cell": "gg-two_loop_born-0",
+    "display_name": "D3687",
+    "from": "not_started",
+    "to": "complete (release with label)"
+   },
+   {
+    "stable_id": "c17c8285216c14399db6a787c0658df2",
+    "cell": "gg-two_loop_born-0",
+    "display_name": "D1754",
+    "from": "not_started",
+    "to": "complete (release with label)"
+   },
+   {
+    "stable_id": "dd1f603f936f66f5f2db5baf6b72388a",
+    "cell": "gg-two_loop_born-0",
+    "display_name": "D1861",
+    "from": "not_started",
+    "to": "complete (release with label)"
+   }
+  ]
+ }
+}
