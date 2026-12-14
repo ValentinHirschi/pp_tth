@@ -1,0 +1,1008 @@
+{
+ "failed_or_unmet_first": [
+  "none: 0 repository overlaps (certification scan plus release-time delta scan), 0 intra-batch overlaps and 0 bank8 sibling overlaps for all 7 graphs (release_zero_overlap, no allow-list)"
+ ],
+ "schema": "bank9-m57ae-m14193-7graphs/overlap-audit/v1",
+ "package": "benchmarks/bank9-m57ae-m14193-7graphs",
+ "base_revision": "51f0dacf4b4b8ec7b2672d207492f3c54ed72b86",
+ "certification_scan_revision": "6d9abe0ca5e9df2de5061fc6b40f4a35ed6882d4",
+ "rule": "a value matches when its 12-significant-digit rounding agrees (any chart, order, part; plain, gz, xz and bz2 blobs), or when its 12-digit mantissa agrees at any exponent; repository overlap counts strict (>= 16), near (12-16) and mantissa-only matches; intra-batch overlap counts 12-digit coincidences and agreement within the combined u_abs between distinct graphs",
+ "repository_overlaps_total": 0,
+ "intra_batch_overlaps_total": 0,
+ "allow_list": "none",
+ "certification_scans": [
+  {
+   "scan_revision": "6d9abe0ca5e9df2de5061fc6b40f4a35ed6882d4",
+   "tracked_blobs": 6456,
+   "tracked_tree_listing_sha256": "3beee87fb079da7481a347fcfc49cbdba3b49ce29a97a3bcaba3bc7af886d1e5",
+   "decoded": {
+    "plain": 4804,
+    "gz": 1683,
+    "xz": 9,
+    "bz2": 0
+   },
+   "bytes_scanned_decompressed": 2655938835,
+   "read_errors": 0,
+   "synthetic_controls_fired": "4/4",
+   "real_positive_controls_fired": "7/7",
+   "targets_indexed": 392,
+   "targets_genuine_components": 224,
+   "hits_ge16": 0,
+   "hits_12_to_16": 0,
+   "mantissa_only_ge12": 0,
+   "all_orders_hits": 0,
+   "value_bearing_stable_id_hits": 0,
+   "intra_batch_pairs": 21,
+   "intra_batch_coincidences_ge12": 0,
+   "intra_batch_min_separation_over_combined_u": "4.940e+4",
+   "bank8_sibling_pairs": 28,
+   "bank8_sibling_hits": 0,
+   "bank8_sibling_min_separation_over_combined_u": "5.824e+4",
+   "bank8_sibling_self_controls": "224/224 and 128/128 matched"
+  }
+ ],
+ "release_time": {
+  "repository_scan_needed": true,
+  "reason": "the base 51f0dacf is two commits after the certification scan 6d9abe0c",
+  "delta_scan": {
+   "range": "6d9abe0c..51f0dacf",
+   "files": 15,
+   "bytes": 12782038,
+   "numeric_tokens_ge12_digits": 4391,
+   "hits_12sf": 0,
+   "mantissa_only_hits": 0,
+   "positive_control_fired": true,
+   "stable_id_mentions": {
+    "D2687": [
+     "dashboard/data.json"
+    ],
+    "D2694": [
+     "dashboard/data.json"
+    ],
+    "D2695": [
+     "dashboard/data.json"
+    ],
+    "D608": [
+     "dashboard/data.json"
+    ],
+    "D611": [
+     "dashboard/data.json"
+    ],
+    "D618": [
+     "dashboard/data.json"
+    ],
+    "D619": [
+     "dashboard/data.json"
+    ]
+   },
+   "note": "stable IDs occur only in dashboard/data.json as not_started rows, without values"
+  },
+  "intra_batch_recomputation": "all 21 pairs recomputed from the published values: 0 coincidences at 12 digits (0 mantissa-only), 0 within the combined u_abs; closest 4.940e+04 x combined u_abs (equal to the certified value)",
+  "bank8_sibling_recomputation": "28 pairs against the released bank8 table at the base: 0 coincidences, closest 5.824e+04 (equal to the certified value)",
+  "verifier_repository_guard": "verify.py re-checks every benchmark value table of a repository checkout at 12 digits"
+ },
+ "per_graph": {
+  "D608": {
+   "repository_overlaps": 0,
+   "intra_batch_overlaps": 0,
+   "allow_list_links": 0,
+   "hits_ge16": 0,
+   "hits_12_to_16": 0,
+   "pole_hits": 0,
+   "finite_hits": 0,
+   "value_bearing_stable_id_hits": 0,
+   "stable_id": "c6f42bc2530860bf58f21b44ef1de4ae",
+   "cell": "qqbar-two_loop_born-0",
+   "non_value_bearing_mentions": [
+    "dashboard/ (not_started)"
+   ]
+  },
+  "D618": {
+   "repository_overlaps": 0,
+   "intra_batch_overlaps": 0,
+   "allow_list_links": 0,
+   "hits_ge16": 0,
+   "hits_12_to_16": 0,
+   "pole_hits": 0,
+   "finite_hits": 0,
+   "value_bearing_stable_id_hits": 0,
+   "stable_id": "15787d22fd7570a720b83fb4b704315a",
+   "cell": "qqbar-two_loop_born-0",
+   "non_value_bearing_mentions": [
+    "dashboard/ (not_started)",
+    "double_heavy_double_virtual/fixtures/ (census.json and directed_routes.json.gz) (graph name only)"
+   ]
+  },
+  "D611": {
+   "repository_overlaps": 0,
+   "intra_batch_overlaps": 0,
+   "allow_list_links": 0,
+   "hits_ge16": 0,
+   "hits_12_to_16": 0,
+   "pole_hits": 0,
+   "finite_hits": 0,
+   "value_bearing_stable_id_hits": 0,
+   "stable_id": "51e68fb41e50cc0797fb6c75d54c6892",
+   "cell": "qqbar-two_loop_born-0",
+   "non_value_bearing_mentions": [
+    "dashboard/ (not_started)"
+   ]
+  },
+  "D619": {
+   "repository_overlaps": 0,
+   "intra_batch_overlaps": 0,
+   "allow_list_links": 0,
+   "hits_ge16": 0,
+   "hits_12_to_16": 0,
+   "pole_hits": 0,
+   "finite_hits": 0,
+   "value_bearing_stable_id_hits": 0,
+   "stable_id": "de8ce07d215986af114ea5a1d0a36022",
+   "cell": "qqbar-two_loop_born-0",
+   "non_value_bearing_mentions": [
+    "dashboard/ (not_started)",
+    "double_heavy_double_virtual/fixtures/ (census.json and directed_routes.json.gz) (graph name only)"
+   ]
+  },
+  "D2694": {
+   "repository_overlaps": 0,
+   "intra_batch_overlaps": 0,
+   "allow_list_links": 0,
+   "hits_ge16": 0,
+   "hits_12_to_16": 0,
+   "pole_hits": 0,
+   "finite_hits": 0,
+   "value_bearing_stable_id_hits": 0,
+   "stable_id": "c6ded2f1abb845b52214ad7a92a15f08",
+   "cell": "gg-two_loop_born-0",
+   "non_value_bearing_mentions": [
+    "dashboard/ (not_started)",
+    "a compressed topology-routing fixture under benchmarks/gg-factorized-top-current/fixtures/ (routing metadata only)"
+   ]
+  },
+  "D2687": {
+   "repository_overlaps": 0,
+   "intra_batch_overlaps": 0,
+   "allow_list_links": 0,
+   "hits_ge16": 0,
+   "hits_12_to_16": 0,
+   "pole_hits": 0,
+   "finite_hits": 0,
+   "value_bearing_stable_id_hits": 0,
+   "stable_id": "6088df9b695bd7b5f00e02a22f051730",
+   "cell": "gg-two_loop_born-0",
+   "non_value_bearing_mentions": [
+    "dashboard/ (not_started)",
+    "a compressed topology-routing fixture under benchmarks/gg-factorized-top-current/fixtures/ (routing metadata only)"
+   ]
+  },
+  "D2695": {
+   "repository_overlaps": 0,
+   "intra_batch_overlaps": 0,
+   "allow_list_links": 0,
+   "hits_ge16": 0,
+   "hits_12_to_16": 0,
+   "pole_hits": 0,
+   "finite_hits": 0,
+   "value_bearing_stable_id_hits": 0,
+   "stable_id": "6ad4ee76975fdb8de256ac2710e4c150",
+   "cell": "gg-two_loop_born-0",
+   "non_value_bearing_mentions": [
+    "dashboard/ (not_started)",
+    "a compressed topology-routing fixture under benchmarks/gg-factorized-top-current/fixtures/ (routing metadata only)"
+   ]
+  }
+ },
+ "intra_batch_pairs": [
+  {
+   "pair": [
+    "D608",
+    "D618"
+   ],
+   "coincidences_ge12": 0,
+   "mantissa_only_coincidences_ge12": 0,
+   "within_combined_u_abs": 0,
+   "min_separation_over_combined_u_abs": "4.940e+04",
+   "separation_over_combined_u_abs_by_order": {
+    "eps^-2": {
+     "min_4charts": "4.940e+04",
+     "max_4charts": "1.714e+06"
+    },
+    "eps^-1": {
+     "min_4charts": "9.965e+04",
+     "max_4charts": "4.496e+06"
+    },
+    "eps^0": {
+     "min_4charts": "1.173e+05",
+     "max_4charts": "1.022e+07"
+    },
+    "eps^1": {
+     "min_4charts": "9.906e+04",
+     "max_4charts": "1.388e+07"
+    }
+   },
+   "relation": "same family, FamId <-> FamHeavy chart swap partner",
+   "certification_record": "intra-batch scan of the certification (21 pairs)"
+  },
+  {
+   "pair": [
+    "D608",
+    "D611"
+   ],
+   "coincidences_ge12": 0,
+   "mantissa_only_coincidences_ge12": 0,
+   "within_combined_u_abs": 0,
+   "min_separation_over_combined_u_abs": "2.432e+06",
+   "separation_over_combined_u_abs_by_order": {
+    "eps^-2": {
+     "min_4charts": "2.432e+06",
+     "max_4charts": "4.958e+07"
+    },
+    "eps^-1": {
+     "min_4charts": "8.279e+06",
+     "max_4charts": "1.250e+08"
+    },
+    "eps^0": {
+     "min_4charts": "1.483e+07",
+     "max_4charts": "1.643e+08"
+    },
+    "eps^1": {
+     "min_4charts": "1.936e+07",
+     "max_4charts": "1.438e+08"
+    }
+   },
+   "relation": "different family or chart",
+   "certification_record": "intra-batch scan of the certification (21 pairs)"
+  },
+  {
+   "pair": [
+    "D608",
+    "D619"
+   ],
+   "coincidences_ge12": 0,
+   "mantissa_only_coincidences_ge12": 0,
+   "within_combined_u_abs": 0,
+   "min_separation_over_combined_u_abs": "1.166e+06",
+   "separation_over_combined_u_abs_by_order": {
+    "eps^-2": {
+     "min_4charts": "1.166e+06",
+     "max_4charts": "2.589e+07"
+    },
+    "eps^-1": {
+     "min_4charts": "6.531e+06",
+     "max_4charts": "2.813e+08"
+    },
+    "eps^0": {
+     "min_4charts": "1.384e+07",
+     "max_4charts": "4.217e+08"
+    },
+    "eps^1": {
+     "min_4charts": "2.009e+07",
+     "max_4charts": "4.691e+08"
+    }
+   },
+   "relation": "different family or chart",
+   "certification_record": "intra-batch scan of the certification (21 pairs)"
+  },
+  {
+   "pair": [
+    "D608",
+    "D2694"
+   ],
+   "coincidences_ge12": 0,
+   "mantissa_only_coincidences_ge12": 0,
+   "within_combined_u_abs": 0,
+   "min_separation_over_combined_u_abs": "2.007e+05",
+   "separation_over_combined_u_abs_by_order": {
+    "eps^-2": {
+     "min_4charts": "2.007e+05",
+     "max_4charts": "7.042e+06"
+    },
+    "eps^-1": {
+     "min_4charts": "4.738e+05",
+     "max_4charts": "1.510e+07"
+    },
+    "eps^0": {
+     "min_4charts": "6.415e+05",
+     "max_4charts": "2.366e+07"
+    },
+    "eps^1": {
+     "min_4charts": "6.322e+05",
+     "max_4charts": "2.107e+07"
+    }
+   },
+   "relation": "different family or chart",
+   "certification_record": "intra-batch scan of the certification (21 pairs)"
+  },
+  {
+   "pair": [
+    "D608",
+    "D2687"
+   ],
+   "coincidences_ge12": 0,
+   "mantissa_only_coincidences_ge12": 0,
+   "within_combined_u_abs": 0,
+   "min_separation_over_combined_u_abs": "1.244e+06",
+   "separation_over_combined_u_abs_by_order": {
+    "eps^-2": {
+     "min_4charts": "1.244e+06",
+     "max_4charts": "1.860e+07"
+    },
+    "eps^-1": {
+     "min_4charts": "3.696e+06",
+     "max_4charts": "2.608e+07"
+    },
+    "eps^0": {
+     "min_4charts": "5.901e+06",
+     "max_4charts": "3.106e+07"
+    },
+    "eps^1": {
+     "min_4charts": "6.841e+06",
+     "max_4charts": "2.052e+07"
+    }
+   },
+   "relation": "different family or chart",
+   "certification_record": "intra-batch scan of the certification (21 pairs)"
+  },
+  {
+   "pair": [
+    "D608",
+    "D2695"
+   ],
+   "coincidences_ge12": 0,
+   "mantissa_only_coincidences_ge12": 0,
+   "within_combined_u_abs": 0,
+   "min_separation_over_combined_u_abs": "7.987e+05",
+   "separation_over_combined_u_abs_by_order": {
+    "eps^-2": {
+     "min_4charts": "7.987e+05",
+     "max_4charts": "1.964e+07"
+    },
+    "eps^-1": {
+     "min_4charts": "3.230e+06",
+     "max_4charts": "1.068e+08"
+    },
+    "eps^0": {
+     "min_4charts": "6.277e+06",
+     "max_4charts": "2.222e+08"
+    },
+    "eps^1": {
+     "min_4charts": "8.798e+06",
+     "max_4charts": "2.949e+08"
+    }
+   },
+   "relation": "different family or chart",
+   "certification_record": "intra-batch scan of the certification (21 pairs)"
+  },
+  {
+   "pair": [
+    "D618",
+    "D611"
+   ],
+   "coincidences_ge12": 0,
+   "mantissa_only_coincidences_ge12": 0,
+   "within_combined_u_abs": 0,
+   "min_separation_over_combined_u_abs": "1.566e+06",
+   "separation_over_combined_u_abs_by_order": {
+    "eps^-2": {
+     "min_4charts": "1.566e+06",
+     "max_4charts": "5.638e+07"
+    },
+    "eps^-1": {
+     "min_4charts": "5.990e+06",
+     "max_4charts": "1.307e+08"
+    },
+    "eps^0": {
+     "min_4charts": "1.189e+07",
+     "max_4charts": "1.710e+08"
+    },
+    "eps^1": {
+     "min_4charts": "1.684e+07",
+     "max_4charts": "1.454e+08"
+    }
+   },
+   "relation": "different family or chart",
+   "certification_record": "intra-batch scan of the certification (21 pairs)"
+  },
+  {
+   "pair": [
+    "D618",
+    "D619"
+   ],
+   "coincidences_ge12": 0,
+   "mantissa_only_coincidences_ge12": 0,
+   "within_combined_u_abs": 0,
+   "min_separation_over_combined_u_abs": "7.332e+05",
+   "separation_over_combined_u_abs_by_order": {
+    "eps^-2": {
+     "min_4charts": "7.332e+05",
+     "max_4charts": "3.219e+07"
+    },
+    "eps^-1": {
+     "min_4charts": "4.476e+06",
+     "max_4charts": "3.144e+08"
+    },
+    "eps^0": {
+     "min_4charts": "1.059e+07",
+     "max_4charts": "4.716e+08"
+    },
+    "eps^1": {
+     "min_4charts": "1.683e+07",
+     "max_4charts": "5.154e+08"
+    }
+   },
+   "relation": "different family or chart",
+   "certification_record": "intra-batch scan of the certification (21 pairs)"
+  },
+  {
+   "pair": [
+    "D618",
+    "D2694"
+   ],
+   "coincidences_ge12": 0,
+   "mantissa_only_coincidences_ge12": 0,
+   "within_combined_u_abs": 0,
+   "min_separation_over_combined_u_abs": "1.867e+05",
+   "separation_over_combined_u_abs_by_order": {
+    "eps^-2": {
+     "min_4charts": "1.867e+05",
+     "max_4charts": "1.097e+07"
+    },
+    "eps^-1": {
+     "min_4charts": "4.586e+05",
+     "max_4charts": "2.367e+07"
+    },
+    "eps^0": {
+     "min_4charts": "6.511e+05",
+     "max_4charts": "4.421e+07"
+    },
+    "eps^1": {
+     "min_4charts": "6.763e+05",
+     "max_4charts": "3.307e+07"
+    }
+   },
+   "relation": "same sector, q qbar and gg graphs sharing one master set",
+   "certification_record": "intra-batch scan of the certification (21 pairs)"
+  },
+  {
+   "pair": [
+    "D618",
+    "D2687"
+   ],
+   "coincidences_ge12": 0,
+   "mantissa_only_coincidences_ge12": 0,
+   "within_combined_u_abs": 0,
+   "min_separation_over_combined_u_abs": "8.219e+05",
+   "separation_over_combined_u_abs_by_order": {
+    "eps^-2": {
+     "min_4charts": "8.219e+05",
+     "max_4charts": "2.150e+07"
+    },
+    "eps^-1": {
+     "min_4charts": "2.755e+06",
+     "max_4charts": "2.498e+07"
+    },
+    "eps^0": {
+     "min_4charts": "4.895e+06",
+     "max_4charts": "3.088e+07"
+    },
+    "eps^1": {
+     "min_4charts": "6.146e+06",
+     "max_4charts": "1.929e+07"
+    }
+   },
+   "relation": "different family or chart",
+   "certification_record": "intra-batch scan of the certification (21 pairs)"
+  },
+  {
+   "pair": [
+    "D618",
+    "D2695"
+   ],
+   "coincidences_ge12": 0,
+   "mantissa_only_coincidences_ge12": 0,
+   "within_combined_u_abs": 0,
+   "min_separation_over_combined_u_abs": "5.358e+05",
+   "separation_over_combined_u_abs_by_order": {
+    "eps^-2": {
+     "min_4charts": "5.358e+05",
+     "max_4charts": "2.528e+07"
+    },
+    "eps^-1": {
+     "min_4charts": "2.320e+06",
+     "max_4charts": "1.156e+08"
+    },
+    "eps^0": {
+     "min_4charts": "4.933e+06",
+     "max_4charts": "2.544e+08"
+    },
+    "eps^1": {
+     "min_4charts": "7.471e+06",
+     "max_4charts": "3.394e+08"
+    }
+   },
+   "relation": "different family or chart",
+   "certification_record": "intra-batch scan of the certification (21 pairs)"
+  },
+  {
+   "pair": [
+    "D611",
+    "D619"
+   ],
+   "coincidences_ge12": 0,
+   "mantissa_only_coincidences_ge12": 0,
+   "within_combined_u_abs": 0,
+   "min_separation_over_combined_u_abs": "3.137e+06",
+   "separation_over_combined_u_abs_by_order": {
+    "eps^-2": {
+     "min_4charts": "3.137e+06",
+     "max_4charts": "5.882e+07"
+    },
+    "eps^-1": {
+     "min_4charts": "5.927e+06",
+     "max_4charts": "5.281e+07"
+    },
+    "eps^0": {
+     "min_4charts": "7.241e+06",
+     "max_4charts": "3.262e+07"
+    },
+    "eps^1": {
+     "min_4charts": "6.977e+06",
+     "max_4charts": "1.655e+07"
+    }
+   },
+   "relation": "same family, FamId <-> FamHeavy chart swap partner",
+   "certification_record": "intra-batch scan of the certification (21 pairs)"
+  },
+  {
+   "pair": [
+    "D611",
+    "D2694"
+   ],
+   "coincidences_ge12": 0,
+   "mantissa_only_coincidences_ge12": 0,
+   "within_combined_u_abs": 0,
+   "min_separation_over_combined_u_abs": "2.335e+06",
+   "separation_over_combined_u_abs_by_order": {
+    "eps^-2": {
+     "min_4charts": "2.335e+06",
+     "max_4charts": "8.791e+07"
+    },
+    "eps^-1": {
+     "min_4charts": "9.529e+06",
+     "max_4charts": "1.967e+08"
+    },
+    "eps^0": {
+     "min_4charts": "1.942e+07",
+     "max_4charts": "2.008e+08"
+    },
+    "eps^1": {
+     "min_4charts": "2.764e+07",
+     "max_4charts": "1.634e+08"
+    }
+   },
+   "relation": "different family or chart",
+   "certification_record": "intra-batch scan of the certification (21 pairs)"
+  },
+  {
+   "pair": [
+    "D611",
+    "D2687"
+   ],
+   "coincidences_ge12": 0,
+   "mantissa_only_coincidences_ge12": 0,
+   "within_combined_u_abs": 0,
+   "min_separation_over_combined_u_abs": "1.981e+06",
+   "separation_over_combined_u_abs_by_order": {
+    "eps^-2": {
+     "min_4charts": "1.981e+06",
+     "max_4charts": "2.321e+07"
+    },
+    "eps^-1": {
+     "min_4charts": "6.330e+06",
+     "max_4charts": "4.455e+07"
+    },
+    "eps^0": {
+     "min_4charts": "1.020e+07",
+     "max_4charts": "3.646e+07"
+    },
+    "eps^1": {
+     "min_4charts": "1.153e+07",
+     "max_4charts": "2.691e+07"
+    }
+   },
+   "relation": "same sector, q qbar and gg graphs sharing one master set",
+   "certification_record": "intra-batch scan of the certification (21 pairs)"
+  },
+  {
+   "pair": [
+    "D611",
+    "D2695"
+   ],
+   "coincidences_ge12": 0,
+   "mantissa_only_coincidences_ge12": 0,
+   "within_combined_u_abs": 0,
+   "min_separation_over_combined_u_abs": "3.204e+06",
+   "separation_over_combined_u_abs_by_order": {
+    "eps^-2": {
+     "min_4charts": "3.204e+06",
+     "max_4charts": "7.100e+07"
+    },
+    "eps^-1": {
+     "min_4charts": "1.001e+07",
+     "max_4charts": "1.066e+08"
+    },
+    "eps^0": {
+     "min_4charts": "1.744e+07",
+     "max_4charts": "1.137e+08"
+    },
+    "eps^1": {
+     "min_4charts": "2.234e+07",
+     "max_4charts": "9.546e+07"
+    }
+   },
+   "relation": "different family or chart",
+   "certification_record": "intra-batch scan of the certification (21 pairs)"
+  },
+  {
+   "pair": [
+    "D619",
+    "D2694"
+   ],
+   "coincidences_ge12": 0,
+   "mantissa_only_coincidences_ge12": 0,
+   "within_combined_u_abs": 0,
+   "min_separation_over_combined_u_abs": "9.302e+05",
+   "separation_over_combined_u_abs_by_order": {
+    "eps^-2": {
+     "min_4charts": "9.302e+05",
+     "max_4charts": "5.571e+07"
+    },
+    "eps^-1": {
+     "min_4charts": "7.635e+06",
+     "max_4charts": "7.051e+08"
+    },
+    "eps^0": {
+     "min_4charts": "1.968e+07",
+     "max_4charts": "7.481e+08"
+    },
+    "eps^1": {
+     "min_4charts": "3.306e+07",
+     "max_4charts": "6.926e+08"
+    }
+   },
+   "relation": "different family or chart",
+   "certification_record": "intra-batch scan of the certification (21 pairs)"
+  },
+  {
+   "pair": [
+    "D619",
+    "D2687"
+   ],
+   "coincidences_ge12": 0,
+   "mantissa_only_coincidences_ge12": 0,
+   "within_combined_u_abs": 0,
+   "min_separation_over_combined_u_abs": "5.702e+05",
+   "separation_over_combined_u_abs_by_order": {
+    "eps^-2": {
+     "min_4charts": "5.702e+05",
+     "max_4charts": "6.127e+06"
+    },
+    "eps^-1": {
+     "min_4charts": "2.918e+06",
+     "max_4charts": "8.444e+07"
+    },
+    "eps^0": {
+     "min_4charts": "7.412e+06",
+     "max_4charts": "5.618e+07"
+    },
+    "eps^1": {
+     "min_4charts": "9.886e+06",
+     "max_4charts": "3.985e+07"
+    }
+   },
+   "relation": "different family or chart",
+   "certification_record": "intra-batch scan of the certification (21 pairs)"
+  },
+  {
+   "pair": [
+    "D619",
+    "D2695"
+   ],
+   "coincidences_ge12": 0,
+   "mantissa_only_coincidences_ge12": 0,
+   "within_combined_u_abs": 0,
+   "min_separation_over_combined_u_abs": "6.933e+05",
+   "separation_over_combined_u_abs_by_order": {
+    "eps^-2": {
+     "min_4charts": "6.933e+05",
+     "max_4charts": "2.045e+07"
+    },
+    "eps^-1": {
+     "min_4charts": "6.982e+06",
+     "max_4charts": "4.860e+08"
+    },
+    "eps^0": {
+     "min_4charts": "1.669e+07",
+     "max_4charts": "4.918e+08"
+    },
+    "eps^1": {
+     "min_4charts": "2.611e+07",
+     "max_4charts": "4.580e+08"
+    }
+   },
+   "relation": "same sector, q qbar and gg graphs sharing one master set",
+   "certification_record": "intra-batch scan of the certification (21 pairs)"
+  },
+  {
+   "pair": [
+    "D2694",
+    "D2687"
+   ],
+   "coincidences_ge12": 0,
+   "mantissa_only_coincidences_ge12": 0,
+   "within_combined_u_abs": 0,
+   "min_separation_over_combined_u_abs": "1.054e+06",
+   "separation_over_combined_u_abs_by_order": {
+    "eps^-2": {
+     "min_4charts": "1.054e+06",
+     "max_4charts": "2.345e+07"
+    },
+    "eps^-1": {
+     "min_4charts": "3.887e+06",
+     "max_4charts": "3.653e+07"
+    },
+    "eps^0": {
+     "min_4charts": "7.048e+06",
+     "max_4charts": "3.279e+07"
+    },
+    "eps^1": {
+     "min_4charts": "8.686e+06",
+     "max_4charts": "2.216e+07"
+    }
+   },
+   "relation": "different family or chart",
+   "certification_record": "intra-batch scan of the certification (21 pairs)"
+  },
+  {
+   "pair": [
+    "D2694",
+    "D2695"
+   ],
+   "coincidences_ge12": 0,
+   "mantissa_only_coincidences_ge12": 0,
+   "within_combined_u_abs": 0,
+   "min_separation_over_combined_u_abs": "5.514e+05",
+   "separation_over_combined_u_abs_by_order": {
+    "eps^-2": {
+     "min_4charts": "5.514e+05",
+     "max_4charts": "3.858e+07"
+    },
+    "eps^-1": {
+     "min_4charts": "3.337e+06",
+     "max_4charts": "3.220e+08"
+    },
+    "eps^0": {
+     "min_4charts": "8.155e+06",
+     "max_4charts": "5.062e+08"
+    },
+    "eps^1": {
+     "min_4charts": "1.364e+07",
+     "max_4charts": "6.455e+08"
+    }
+   },
+   "relation": "different family or chart",
+   "certification_record": "intra-batch scan of the certification (21 pairs)"
+  },
+  {
+   "pair": [
+    "D2687",
+    "D2695"
+   ],
+   "coincidences_ge12": 0,
+   "mantissa_only_coincidences_ge12": 0,
+   "within_combined_u_abs": 0,
+   "min_separation_over_combined_u_abs": "9.830e+05",
+   "separation_over_combined_u_abs_by_order": {
+    "eps^-2": {
+     "min_4charts": "9.830e+05",
+     "max_4charts": "1.244e+07"
+    },
+    "eps^-1": {
+     "min_4charts": "1.748e+06",
+     "max_4charts": "9.114e+06"
+    },
+    "eps^0": {
+     "min_4charts": "1.958e+06",
+     "max_4charts": "4.934e+06"
+    },
+    "eps^1": {
+     "min_4charts": "1.081e+06",
+     "max_4charts": "2.266e+06"
+    }
+   },
+   "relation": "same family, FamId <-> FamHeavy chart swap partner",
+   "certification_record": "intra-batch scan of the certification (21 pairs)"
+  }
+ ],
+ "bank8_sibling_pairs": [
+  [
+   "D608",
+   "D610",
+   "3.376e+05"
+  ],
+  [
+   "D618",
+   "D610",
+   "2.520e+05"
+  ],
+  [
+   "D611",
+   "D610",
+   "6.625e+06"
+  ],
+  [
+   "D619",
+   "D610",
+   "4.838e+06"
+  ],
+  [
+   "D2694",
+   "D610",
+   "5.824e+04"
+  ],
+  [
+   "D2687",
+   "D610",
+   "5.909e+05"
+  ],
+  [
+   "D2695",
+   "D610",
+   "2.202e+06"
+  ],
+  [
+   "D608",
+   "D2686",
+   "6.186e+05"
+  ],
+  [
+   "D618",
+   "D2686",
+   "3.990e+05"
+  ],
+  [
+   "D611",
+   "D2686",
+   "6.104e+06"
+  ],
+  [
+   "D619",
+   "D2686",
+   "3.637e+06"
+  ],
+  [
+   "D2694",
+   "D2686",
+   "2.661e+05"
+  ],
+  [
+   "D2687",
+   "D2686",
+   "1.667e+06"
+  ],
+  [
+   "D2695",
+   "D2686",
+   "1.346e+06"
+  ],
+  [
+   "D608",
+   "D609",
+   "2.300e+06"
+  ],
+  [
+   "D618",
+   "D609",
+   "1.284e+06"
+  ],
+  [
+   "D611",
+   "D609",
+   "7.556e+05"
+  ],
+  [
+   "D619",
+   "D609",
+   "1.747e+05"
+  ],
+  [
+   "D2694",
+   "D609",
+   "2.138e+06"
+  ],
+  [
+   "D2687",
+   "D609",
+   "1.209e+06"
+  ],
+  [
+   "D2695",
+   "D609",
+   "3.909e+06"
+  ],
+  [
+   "D608",
+   "D2685",
+   "1.276e+06"
+  ],
+  [
+   "D618",
+   "D2685",
+   "7.436e+05"
+  ],
+  [
+   "D611",
+   "D2685",
+   "4.747e+06"
+  ],
+  [
+   "D619",
+   "D2685",
+   "7.096e+05"
+  ],
+  [
+   "D2694",
+   "D2685",
+   "9.980e+05"
+  ],
+  [
+   "D2687",
+   "D2685",
+   "5.713e+05"
+  ],
+  [
+   "D2695",
+   "D2685",
+   "1.176e+05"
+  ]
+ ],
+ "chart_swap_controls": [
+  {
+   "swap": [
+    "D608",
+    "D618"
+   ],
+   "charts": [
+    "FamHeavy",
+    "FamId"
+   ],
+   "min_shift_over_combined_u_abs_eps_m2_to_p1": "4.940e+04",
+   "detected": true
+  },
+  {
+   "swap": [
+    "D611",
+    "D619"
+   ],
+   "charts": [
+    "FamId",
+    "FamHeavy"
+   ],
+   "min_shift_over_combined_u_abs_eps_m2_to_p1": "3.137e+06",
+   "detected": true
+  },
+  {
+   "swap": [
+    "D2687",
+    "D2695"
+   ],
+   "charts": [
+    "FamId",
+    "FamHeavy"
+   ],
+   "min_shift_over_combined_u_abs_eps_m2_to_p1": "9.830e+05",
+   "detected": true
+  }
+ ]
+}

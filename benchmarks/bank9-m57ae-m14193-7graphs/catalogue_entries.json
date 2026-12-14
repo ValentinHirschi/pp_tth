@@ -1,0 +1,237 @@
+{
+ "failed_or_unmet_first": [
+  "Zero overlap: all 7 graphs are release_zero_overlap (fresh-context cross-model certification by Gemini 4 Neon). The certification scanned all 6,456 tracked blobs (4804 plain, 1683 gzip, 9 xz, 0 bz2; 2,655,938,835 bytes decoded, 0 read errors; synthetic and real positive controls fired) at 6d9abe0c. The release base 51f0dacf adds two commits after that scan (the n_l^1 double-virtual package and the v65 dashboard record, 15 files); a release-time scan of those 15 blobs found 0 matches at 12 significant digits (0 mantissa-only), with its positive control firing. Intra-batch: 0 coincidences in all 21 pairs (closest 4.940e+04 x combined u_abs); 0 overlaps against the released bank8 siblings in 28 pairs (closest 5.824e+04). See overlap_audit.json.",
+  "Precision is numerical fit agreement, not physical precision: u_abs bounds the agreement of two regulator fits of one RustFlow engine (plus contraction rounding) at a single kinematic point. The 10 fresh masters of this release (sectors M57ae 155 and M14193 103, 2 + 2 + 3 + 3 keys) are non-factorizable and come from that single engine; there is no independent IBP extraction (fresh primes 900 and 901 share the RustRed reduction checkpoint) and no second evaluation of these masters. eps^0 u_rel (max over four charts) D608 5.3620e-07, D618 6.5697e-07, D611 2.6574e-08, D619 1.6288e-08, D2694 6.7623e-07, D2687 8.6756e-08, D2695 4.7428e-08.",
+  "q qbar leading N_c^2: all four q qbar graphs lie strictly OUTSIDE the 214-graph leading-N_c^2 set (exact stable-ID join; exact SU(N) colour factor CF^2 - (1/2) CF CA = -1/4 + 1/(4 N^2): N^2 coefficient 0, SU(3) value -2/9). No leading-colour advancement: 196 / 214 (91.6%) unchanged.",
+  "No physical sums: these are bare single-graph Born interferences. No channel total, no counterterm, no IR subtraction and no physical cross section is formed from them here.",
+  "Non-applicable control: all 7 graphs have min_R_valuation = -1, so the highest master order read at eps^+1 is +2 <= +3 and the order+4 mutation (overrun) control is not applicable (n/a). All applicable controls fired.",
+  "D2694 reconciliation: the producer's first probe of D2694 used a points file missing the string field d and stopped with exit 101 (src/main.rs:185); the certification reproduced the stop and then probed the pinned wave-4 points file (d present): 9,744 residues, 0 mismatches, with identical reduction inputs across four copies. The published values come from the successful pinned source.",
+  "Production cost (certified reconciliation): 11 bank9 chart-sector jobs used 41,487.8 CPU-s (4 completed 38,267.5; 2 zero-sample stopped 3,079.0; 5 failed fast 141.3), plus 529.3 CPU-s scheduler self-time and 941.4 CPU-s auxiliary work. The auxiliary figure is 341.4 CPU-s logged plus an explicit 600.0 CPU-s allowance for unlogged overhead, so the logged total is 42,358.523 CPU-s and the reported total 42,958.5 CPU-s includes the 600 CPU-s allowance (reconciled to 0.023 CPU-s; task cap 72,000 CPU-s). The 4 completed jobs produced the 10 fresh masters of this release; the other 7 jobs produced nothing that is released here. The certification itself charged at most 1,050.86 CPU-s; release packaging is separate and small.",
+  "Storage-guard correction: the producer's note gave the free-space range as 493.6-503.6 GiB; the certified free-space trace spans 493.62-516.47 GiB (13 samples, all above the 400 GiB guard). Only the stated range was stale; no guard was crossed.",
+  "Error rounding: the producer's normalisation added +1e-10 to log10 of the alias and route-difference magnitudes before the outward rounding; the certification's independent normalisation without that bump gives bit-identical three-significant-digit outward u_abs in 280/280 entries. Every published u_abs is the three-significant-digit ceiling of max(hkc_v2 u_abs, independent u_abs) (280/280); round-to-nearest would lower u_abs in 100 of 280 entries, so the outward (ceiling) rounding is binding there and the verifier rejects a nearest-rounded table.",
+  "Chart-swap controls: the certification's real FamId <-> FamHeavy chart swaps shift the results by 3.415e+6..2.023e+8 x u_abs; at release time the same-family, same-cell chart partners (D608/D618, D611/D619, D2687/D2695) differ by at least 4.940e+04 x the combined u_abs at eps^-2..+1, and the verifier's chart_swap negative control (exchanging a pair's value tables) is detected.",
+  "Scope: single archived 500 GeV point; single numerator exporter; single RustFlow engine; single contraction engine (hkc_v2); no master bank shipped; one producer (Claude Opus 5.5) and one fresh-context cross-model certification (Gemini 4 Neon), no second independent production. Reviewer limits: analytic closed-form checks cover only the 6 unique factorizable T1xT1 / T1xB masters; 7 other factorizable and 45 non-factorizable masters (including the 10 fresh ones) rest on dual-fit agreement, raw/exp parity and exact Symanzik / Gram / rank checks. The release steward re-derived values, rounding, zero flags, transport, pairs, siblings and the delta scan from the pinned records but did not recompute any master or reduction.",
+  "Certifier strings carried with internal workspace names, a fixture file name and infrastructure vocabulary reworded (meaning unchanged): 2 strings reworded.",
+  "Dashboard not updated by this commit (by design): 7 pending moves for the dashboard steward; public two-loop 2,928 -> 2,935 / 4,482 (65.5%), open 1,554 -> 1,547; q qbar leading N_c^2 stays 196 / 214 (91.6%)."
+ ],
+ "schema": "bank9-m57ae-m14193-7graphs/catalogue-entries/v1",
+ "note": "7 bare single-graph two-loop n_l^0 Born interferences at the archived 500 GeV event: q qbar D608 (M57ae364f57 FamHeavy), D618 (M57ae364f57 FamId), D611 (M1419379e1b FamId) and D619 (M1419379e1b FamHeavy) in cell qqbar-two_loop_born-0; gg D2694 (M57ae364f57 FamId), D2687 (M1419379e1b FamId) and D2695 (M1419379e1b FamHeavy) in cell gg-two_loop_born-0.",
+ "sources": [
+  {
+   "id": "bank9-m57ae-m14193-7graphs-readme",
+   "title": "bank9 M57ae364f57 and M1419379e1b: q qbar D608, D618, D611, D619 and gg D2694, D2687, D2695 (zero overlap) \u00b7 README",
+   "path": "benchmarks/bank9-m57ae-m14193-7graphs/README.md",
+   "revision": null
+  }
+ ],
+ "labels": {
+  "producer_model": "Claude Opus 5.5",
+  "independent_producer_models": [],
+  "reviewer_models": [
+   "Gemini 4 Neon"
+  ],
+  "credits": {
+   "producer": "Claude Opus 5.5 (authoritative values: pure-HEPKit RustFlow bank9 finite-field setup with a dual regulator fit for sectors M57ae-155 (FamHeavy, FamId) and M14193-103 (FamId, FamHeavy); pinned bank4 normaliser; RustRed reductions; 48 masters reused from the clean wave-6 bank by exact Symanzik (U,F) identities; hkc_v2 contraction)",
+   "independent_cross_model_certification": "Gemini 4 Neon (fresh-context cross-model certification at 6d9abe0c: 7/7 certified: 7 release_zero_overlap (qqbar D608, D618, D611, D619; gg D2694, D2687, D2695), 0 release_shared_pole_allowlist, 0 withhold)",
+   "release_packaging": "Claude Opus 5.5",
+   "clean_room_numerator_checks": "none (single numerator exporter)"
+  },
+  "verdict": "7/7 certified: 7 release_zero_overlap (qqbar D608, D618, D611, D619; gg D2694, D2687, D2695), 0 release_shared_pole_allowlist, 0 withhold",
+  "release_authorization": "AUTHORIZED for public benchmark release by the fresh-context cross-model certification of Gemini 4 Neon (7/7 certified: 7 release_zero_overlap (qqbar D608, D618, D611, D619; gg D2694, D2687, D2695), 0 release_shared_pole_allowlist, 0 withhold; release gates G0-G5 PASS), with all 6 standing labels carried verbatim (up to the disclosed rewording) and 36 per-graph standing labels composed from the certified records.",
+  "standing_labels": [
+   "Cross-model provenance & credits: produced by Claude Opus 5.5 (M57ae364f57 sector 155 FamHeavy/FamId and M1419379e1b sector 103 FamId/FamHeavy via pure-HEPKit RustFlow bank9 --ff-auto --compact --dual-fit --digits 14 --arithmetic-guard-digits 20, pinned bank4 normaliser, and hkc_v2) and independently certified in fresh context by Gemini 4 Neon (clean-room Symanzik (U,F) and exact rational Gram/rank reconstruction, independent bank4 normalization, pure-HEPKit hkc_v2 + 392/392 exact Python Fraction point verifications + 230-digit Python Decimal contraction & rounding audit, 140-160 digit Decimal analytic checks on 6/6 unique T1xT1 and T1xB masters, live 6,456-blob + 40-modified-file overlap scan + 21 intra-batch + 28 bank8 sibling cross-checks, zero Cargo builds, zero bespoke physics solvers).",
+   "Bare, gauge-dependent single-graph full SU(3) Born interference 2 sum_{spins,colours} B^* M_G in GeV^-2 at archived500 only (m_t = binary64(173.3) GeV, unit couplings g_s = y_t = 1, 't Hooft-Veltman D_s = D = 4 - 2 eps, Feynman gauge). No channel totals, counterterms, or other kinematic points; uncertainties exclude upstream binary64 kinematic rounding.",
+   "One numerator exporter; stored fresh primes 900 and 901 (69,888 total residues checked across 7 graphs, 0 mismatches) share the RustRed reduction checkpoint; no independent IBP solver.",
+   "Single pure-HEPKit RustFlow engine (0 binary64-corrupted bank files consumed; 0 sources from the two superseded banks; 196/196 master-graph entries across 58 unique canonical (U,F) keys and 33 SHA-verified raw upstream files pass exact rational Symanzik (U,F) identity and raw*exp(+2 gE eps) parity <= 5.392e-145; dual-fit |A-B|/alias_abs <= 1.047e-2 overall and <= 6.475e-3 on the 10 fresh bank9 keys; 6/6 unique T1xT1 and T1xB(0,1)/T1xB(1,1) factorizable masters verified analytically in 140-160 digit Decimal within alias bounds). Fits A and B are two regulator fits of one engine; pre-built hkc_v2 links Symbolica with transitive rug symbols (zero direct rug calls). No master bank is shipped in public benchmark packages (provenance digests only).",
+   "Published orders eps^-8..+1 in all four charts (exp|mu=mt, raw|mu=mt, exp|mu2=1, raw|mu2=1). Master reads are restricted to the certified window eps^-4..+3 (min_R_valuation = -1 and max master order read at eps^+1 is +2 for all 7 graphs). Keep strict three-significant-digit outward-rounded u_abs and numerical_zero flags across all 280 chart x order entries (0/280 shortfalls, 0/280 tightness diffs, 0/280 zero-floor violations, bit-exact 280/280 match vs producer results_bank9_qqbar_zero_overlap.json). Digits beyond u_abs are informational; entries flagged numerical_zero carry no physical precision.",
+   "Strict zero-overlap release at live HEAD 6d9abe0c (= origin/main): 0 repository overlaps (>=16 sf, 12-16 sf, and mantissa-only diff-exp >=12 sf) across all 6,456 tracked blobs + 40 modified worktree files (plain + gz + xz + bz2; 4/4 in-worker synthetic + all real positive controls fired), 0 intra-batch coincidences across all 21 pairs (min separation 4.940e+4 combined u_abs), 0 overlaps across all 28 pairs vs certified bank8 siblings D609/D610/D2685/D2686 (min separation 5.824e+4 combined u_abs; 224/224 + 128/128 self-controls matched), and 0 value-bearing prior stable-ID or graph-ID publications; no shared-pole allowlist required."
+  ],
+  "graph_standing_labels": {
+   "D608": [
+    "Disposition: release_zero_overlap. 0 repository overlaps (>= 16, 12-16 and mantissa-only 12-digit matches; 0 pole and 0 finite hits) across all 6,456 tracked blobs at 6d9abe0c (plain + gz + xz + bz2) and the 15 blobs changed up to the release base 51f0dacf, 0 intra-batch coincidences with the other six graphs of this package and 0 with the released bank8 siblings.",
+    "Worst certified eps^0 u_rel is 5.3620e-7 (raw|mu2=1), passing the 1e-3 release cut across all four charts; this is the numerical agreement of the dual regulator fit propagated through the contraction, not an independent physical precision.",
+    "Chart FamHeavy of M57ae364f57, sector M57ae-FamHeavy-155: 28 masters, 26 from the clean wave-6 bank and 2 newly computed non-factorizable masters (RustFlow bank9, one engine; exact compact Gram 3x3 of rank 3, external basis rank 3, line-momentum rank 5 of 6). Minimum R valuation -1, maximum master order used at eps^+1 is +2, so the order+4 overrun control does not apply (n/a).",
+    "Real FamId <-> FamHeavy chart-swap control shifts the result by 1.264e+8 x u_abs (certified); intra-sector fresh-master swap 2.762e+9 x u_abs.",
+    "Not a member of the 214-graph q qbar leading-N_c^2 set (exact stable-ID join): exact SU(N) colour factor CF^2 - (1/2) CF CA = -1/4 + 1/(4 N^2), so the N^2 coefficient is identically 0 (SU(3) value -2/9); the leading-N_c^2 count stays 196 / 214 (91.6%). Stable ID c6f42bc2530860bf58f21b44ef1de4ae appears without numeric values only in dashboard/ (not_started)."
+   ],
+   "D618": [
+    "Disposition: release_zero_overlap. 0 repository overlaps (>= 16, 12-16 and mantissa-only 12-digit matches; 0 pole and 0 finite hits) across all 6,456 tracked blobs at 6d9abe0c (plain + gz + xz + bz2) and the 15 blobs changed up to the release base 51f0dacf, 0 intra-batch coincidences with the other six graphs of this package and 0 with the released bank8 siblings.",
+    "Worst certified eps^0 u_rel is 6.5697e-7 (raw|mu2=1), passing the 1e-3 release cut across all four charts; this is the numerical agreement of the dual regulator fit propagated through the contraction, not an independent physical precision.",
+    "Chart FamId of M57ae364f57, sector M57ae-FamId-155: 28 masters, 26 from the clean wave-6 bank and 2 newly computed non-factorizable masters (RustFlow bank9, one engine; exact compact Gram 3x3 of rank 3, external basis rank 3, line-momentum rank 5 of 6); the same fresh masters serve D2694. Minimum R valuation -1, maximum master order used at eps^+1 is +2, so the order+4 overrun control does not apply (n/a).",
+    "Real FamId <-> FamHeavy chart-swap control shifts the result by 2.023e+8 x u_abs (certified); intra-sector fresh-master swap 7.233e+9 x u_abs.",
+    "Not a member of the 214-graph q qbar leading-N_c^2 set (exact stable-ID join): exact SU(N) colour factor CF^2 - (1/2) CF CA = -1/4 + 1/(4 N^2), so the N^2 coefficient is identically 0 (SU(3) value -2/9); the leading-N_c^2 count stays 196 / 214 (91.6%). Stable ID 15787d22fd7570a720b83fb4b704315a appears without numeric values only in dashboard/ (not_started); the graph name appears without values in double_heavy_double_virtual/fixtures/ (census.json and directed_routes.json.gz)."
+   ],
+   "D611": [
+    "Disposition: release_zero_overlap. 0 repository overlaps (>= 16, 12-16 and mantissa-only 12-digit matches; 0 pole and 0 finite hits) across all 6,456 tracked blobs at 6d9abe0c (plain + gz + xz + bz2) and the 15 blobs changed up to the release base 51f0dacf, 0 intra-batch coincidences with the other six graphs of this package and 0 with the released bank8 siblings.",
+    "Worst certified eps^0 u_rel is 2.6574e-8 (raw|mu2=1), passing the 1e-3 release cut across all four charts; this is the numerical agreement of the dual regulator fit propagated through the contraction, not an independent physical precision.",
+    "Chart FamId of M1419379e1b, sector M14193-FamId-103: 28 masters, 25 from the clean wave-6 bank and 3 newly computed non-factorizable masters (RustFlow bank9, one engine; exact compact Gram 3x3 of rank 3, external basis rank 3, line-momentum rank 5 of 6); the same fresh masters serve D2687. Minimum R valuation -1, maximum master order used at eps^+1 is +2, so the order+4 overrun control does not apply (n/a).",
+    "Real FamId <-> FamHeavy chart-swap control shifts the result by 3.415e+6 x u_abs (certified); intra-sector fresh-master swap 5.543e+7 x u_abs.",
+    "Not a member of the 214-graph q qbar leading-N_c^2 set (exact stable-ID join): exact SU(N) colour factor CF^2 - (1/2) CF CA = -1/4 + 1/(4 N^2), so the N^2 coefficient is identically 0 (SU(3) value -2/9); the leading-N_c^2 count stays 196 / 214 (91.6%). Stable ID 51e68fb41e50cc0797fb6c75d54c6892 appears without numeric values only in dashboard/ (not_started)."
+   ],
+   "D619": [
+    "Disposition: release_zero_overlap. 0 repository overlaps (>= 16, 12-16 and mantissa-only 12-digit matches; 0 pole and 0 finite hits) across all 6,456 tracked blobs at 6d9abe0c (plain + gz + xz + bz2) and the 15 blobs changed up to the release base 51f0dacf, 0 intra-batch coincidences with the other six graphs of this package and 0 with the released bank8 siblings.",
+    "Worst certified eps^0 u_rel is 1.6288e-8 (raw|mu2=1), passing the 1e-3 release cut across all four charts; this is the numerical agreement of the dual regulator fit propagated through the contraction, not an independent physical precision.",
+    "Chart FamHeavy of M1419379e1b, sector M14193-FamHeavy-103: 28 masters, 25 from the clean wave-6 bank and 3 newly computed non-factorizable masters (RustFlow bank9, one engine; exact compact Gram 3x3 of rank 3, external basis rank 3, line-momentum rank 5 of 6); the same fresh masters serve D2695. Minimum R valuation -1, maximum master order used at eps^+1 is +2, so the order+4 overrun control does not apply (n/a).",
+    "Real FamId <-> FamHeavy chart-swap control shifts the result by 3.796e+7 x u_abs (certified); intra-sector fresh-master swap 3.055e+8 x u_abs.",
+    "Not a member of the 214-graph q qbar leading-N_c^2 set (exact stable-ID join): exact SU(N) colour factor CF^2 - (1/2) CF CA = -1/4 + 1/(4 N^2), so the N^2 coefficient is identically 0 (SU(3) value -2/9); the leading-N_c^2 count stays 196 / 214 (91.6%). Stable ID de8ce07d215986af114ea5a1d0a36022 appears without numeric values only in dashboard/ (not_started); the graph name appears without values in double_heavy_double_virtual/fixtures/ (census.json and directed_routes.json.gz)."
+   ],
+   "D2694": [
+    "Disposition: release_zero_overlap. 0 repository overlaps (>= 16, 12-16 and mantissa-only 12-digit matches; 0 pole and 0 finite hits) across all 6,456 tracked blobs at 6d9abe0c (plain + gz + xz + bz2) and the 15 blobs changed up to the release base 51f0dacf, 0 intra-batch coincidences with the other six graphs of this package and 0 with the released bank8 siblings.",
+    "Worst certified eps^0 u_rel is 6.7623e-7 (raw|mu2=1), passing the 1e-3 release cut across all four charts; this is the numerical agreement of the dual regulator fit propagated through the contraction, not an independent physical precision.",
+    "Chart FamId of M57ae364f57, sector M57ae-FamId-155: 28 masters, 26 from the clean wave-6 bank and 2 newly computed non-factorizable masters (RustFlow bank9, one engine; exact compact Gram 3x3 of rank 3, external basis rank 3, line-momentum rank 5 of 6); the same fresh masters serve D618. Minimum R valuation -1, maximum master order used at eps^+1 is +2, so the order+4 overrun control does not apply (n/a).",
+    "Real FamId <-> FamHeavy chart-swap control shifts the result by 4.886e+7 x u_abs (certified); intra-sector fresh-master swap 4.912e+9 x u_abs.",
+    "Stable ID c6ded2f1abb845b52214ad7a92a15f08 appears without numeric values in dashboard/ (not_started) and, with the graph name, in a compressed topology-routing fixture under benchmarks/gg-factorized-top-current/fixtures/: propagator routing metadata only, zero amplitude values.",
+    "Resolved input defect: the producer's first hkc_v2 probe of D2694 read a points file that lacks the string field d and stopped with exit code 101 at src/main.rs:185 (Option::unwrap on None). The certification reproduced this, then probed the pinned wave-4 points file, which carries d = (1237/311, -4129/977): 9,744 fresh-prime residues, 0 mismatches. Masters, targets, coefficients, manifest, graphs and family inputs are identical across the four copies of the reduction (only timing telemetry differs). The published values do not depend on the defective file."
+   ],
+   "D2687": [
+    "Disposition: release_zero_overlap. 0 repository overlaps (>= 16, 12-16 and mantissa-only 12-digit matches; 0 pole and 0 finite hits) across all 6,456 tracked blobs at 6d9abe0c (plain + gz + xz + bz2) and the 15 blobs changed up to the release base 51f0dacf, 0 intra-batch coincidences with the other six graphs of this package and 0 with the released bank8 siblings.",
+    "Worst certified eps^0 u_rel is 8.6756e-8 (raw|mu2=1), passing the 1e-3 release cut across all four charts; this is the numerical agreement of the dual regulator fit propagated through the contraction, not an independent physical precision.",
+    "Chart FamId of M1419379e1b, sector M14193-FamId-103: 28 masters, 25 from the clean wave-6 bank and 3 newly computed non-factorizable masters (RustFlow bank9, one engine; exact compact Gram 3x3 of rank 3, external basis rank 3, line-momentum rank 5 of 6); the same fresh masters serve D611. Minimum R valuation -1, maximum master order used at eps^+1 is +2, so the order+4 overrun control does not apply (n/a).",
+    "Real FamId <-> FamHeavy chart-swap control shifts the result by 4.746e+6 x u_abs (certified); intra-sector fresh-master swap 7.219e+7 x u_abs.",
+    "Stable ID 6088df9b695bd7b5f00e02a22f051730 appears without numeric values in dashboard/ (not_started) and, with the graph name, in a compressed topology-routing fixture under benchmarks/gg-factorized-top-current/fixtures/: propagator routing metadata only, zero amplitude values."
+   ],
+   "D2695": [
+    "Disposition: release_zero_overlap. 0 repository overlaps (>= 16, 12-16 and mantissa-only 12-digit matches; 0 pole and 0 finite hits) across all 6,456 tracked blobs at 6d9abe0c (plain + gz + xz + bz2) and the 15 blobs changed up to the release base 51f0dacf, 0 intra-batch coincidences with the other six graphs of this package and 0 with the released bank8 siblings.",
+    "Worst certified eps^0 u_rel is 4.7428e-8 (raw|mu2=1), passing the 1e-3 release cut across all four charts; this is the numerical agreement of the dual regulator fit propagated through the contraction, not an independent physical precision.",
+    "Chart FamHeavy of M1419379e1b, sector M14193-FamHeavy-103: 28 masters, 25 from the clean wave-6 bank and 3 newly computed non-factorizable masters (RustFlow bank9, one engine; exact compact Gram 3x3 of rank 3, external basis rank 3, line-momentum rank 5 of 6); the same fresh masters serve D619. Minimum R valuation -1, maximum master order used at eps^+1 is +2, so the order+4 overrun control does not apply (n/a).",
+    "Real FamId <-> FamHeavy chart-swap control shifts the result by 1.646e+8 x u_abs (certified); intra-sector fresh-master swap 1.893e+8 x u_abs.",
+    "Stable ID 6ad4ee76975fdb8de256ac2710e4c150 appears without numeric values in dashboard/ (not_started) and, with the graph name, in a compressed topology-routing fixture under benchmarks/gg-factorized-top-current/fixtures/: propagator routing metadata only, zero amplitude values."
+   ]
+  }
+ },
+ "dashboard_moves": {
+  "families": [
+   "M57ae364f57",
+   "M1419379e1b"
+  ],
+  "new_graph_count": 7,
+  "applies_after": [],
+  "cells": {
+   "gg-two_loop_born-0": {
+    "new": 3,
+    "complete_before": 1951,
+    "complete_after": 1954,
+    "total": 3313
+   },
+   "qqbar-two_loop_born-0": {
+    "new": 4,
+    "complete_before": 447,
+    "complete_after": 451,
+    "total": 639
+   }
+  },
+  "public_two_loop": {
+   "complete_before": 2928,
+   "complete_after": 2935,
+   "total": 4482
+  },
+  "family_after": {
+   "gg-two_loop_born-0/M57ae364f57": {
+    "dashboard_n_l0_graphs_of_family_in_cell": 134,
+    "public_before_this_package": 82,
+    "this_package": 1,
+    "public_after": 83,
+    "open_after": 51
+   },
+   "qqbar-two_loop_born-0/M57ae364f57": {
+    "dashboard_n_l0_graphs_of_family_in_cell": 10,
+    "public_before_this_package": 8,
+    "this_package": 2,
+    "public_after": 10,
+    "open_after": 0
+   },
+   "gg-two_loop_born-0/M1419379e1b": {
+    "dashboard_n_l0_graphs_of_family_in_cell": 24,
+    "public_before_this_package": 4,
+    "this_package": 2,
+    "public_after": 6,
+    "open_after": 18
+   },
+   "qqbar-two_loop_born-0/M1419379e1b": {
+    "dashboard_n_l0_graphs_of_family_in_cell": 8,
+    "public_before_this_package": 4,
+    "this_package": 2,
+    "public_after": 6,
+    "open_after": 2
+   }
+  },
+  "family_all_cells": {
+   "M57ae364f57": {
+    "public_before": 90,
+    "this_package": 3,
+    "total": 144,
+    "public_after": 93
+   },
+   "M1419379e1b": {
+    "public_before": 8,
+    "this_package": 4,
+    "total": 32,
+    "public_after": 12
+   }
+  },
+  "qqbar_leading_nc2": {
+   "public_before": 196,
+   "public_after": 196,
+   "total": 214,
+   "members_in_this_package": []
+  },
+  "graphs": [
+   {
+    "display_name": "D608",
+    "stable_id": "c6f42bc2530860bf58f21b44ef1de4ae",
+    "cell": "qqbar-two_loop_born-0",
+    "integral_family": "M57ae364f57",
+    "from": "not_started",
+    "to": "complete (release with label)"
+   },
+   {
+    "display_name": "D618",
+    "stable_id": "15787d22fd7570a720b83fb4b704315a",
+    "cell": "qqbar-two_loop_born-0",
+    "integral_family": "M57ae364f57",
+    "from": "not_started",
+    "to": "complete (release with label)"
+   },
+   {
+    "display_name": "D611",
+    "stable_id": "51e68fb41e50cc0797fb6c75d54c6892",
+    "cell": "qqbar-two_loop_born-0",
+    "integral_family": "M1419379e1b",
+    "from": "not_started",
+    "to": "complete (release with label)"
+   },
+   {
+    "display_name": "D619",
+    "stable_id": "de8ce07d215986af114ea5a1d0a36022",
+    "cell": "qqbar-two_loop_born-0",
+    "integral_family": "M1419379e1b",
+    "from": "not_started",
+    "to": "complete (release with label)"
+   },
+   {
+    "display_name": "D2694",
+    "stable_id": "c6ded2f1abb845b52214ad7a92a15f08",
+    "cell": "gg-two_loop_born-0",
+    "integral_family": "M57ae364f57",
+    "from": "not_started",
+    "to": "complete (release with label)"
+   },
+   {
+    "display_name": "D2687",
+    "stable_id": "6088df9b695bd7b5f00e02a22f051730",
+    "cell": "gg-two_loop_born-0",
+    "integral_family": "M1419379e1b",
+    "from": "not_started",
+    "to": "complete (release with label)"
+   },
+   {
+    "display_name": "D2695",
+    "stable_id": "6ad4ee76975fdb8de256ac2710e4c150",
+    "cell": "gg-two_loop_born-0",
+    "integral_family": "M1419379e1b",
+    "from": "not_started",
+    "to": "complete (release with label)"
+   }
+  ]
+ }
+}
