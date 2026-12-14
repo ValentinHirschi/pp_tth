@@ -1,0 +1,150 @@
+{
+ "schema": "m0d83a1568c-block249-close-d0707-d1811/catalogue-entries/v1",
+ "note": "2 gg n_l^0 graphs of M0d83a1568c released with label as full SU(3) graph values (D0707, D1811), closing Block 249 (5 / 5); producer and release packaging Claude Opus 5.5; independent HEPKit-only cross-model certification Gemini 4 Neon; clean-room numerator check GPT 6.3 Astra; master bank not shipped",
+ "sources": [
+  {
+   "id": "m0d83a1568c-block249-close-d0707-d1811-readme",
+   "title": "M0d83a1568c Block 249 closure (gg D0707, D1811; release with label) · README",
+   "path": "benchmarks/m0d83a1568c-block249-close-d0707-d1811/README.md",
+   "revision": null
+  },
+  {
+   "id": "m0d83a1568c-block249-close-d0707-d1811-results",
+   "title": "M0d83a1568c Block 249 closure (gg D0707, D1811; release with label) · results: values, uncertainties, labels, disclosures, findings, dispositions, overlap census",
+   "path": "benchmarks/m0d83a1568c-block249-close-d0707-d1811/results.json",
+   "revision": null
+  },
+  {
+   "id": "m0d83a1568c-block249-close-d0707-d1811-identity",
+   "title": "M0d83a1568c Block 249 closure (gg D0707, D1811; release with label) · identity: (stable_id, cell), dashboard recount, censuses, overlap-exception registry (empty)",
+   "path": "benchmarks/m0d83a1568c-block249-close-d0707-d1811/identity.json",
+   "revision": null
+  },
+  {
+   "id": "m0d83a1568c-block249-close-d0707-d1811-verify",
+   "title": "M0d83a1568c Block 249 closure (gg D0707, D1811; release with label) · offline verifier (Python standard library; optional mpmath cross-check)",
+   "path": "benchmarks/m0d83a1568c-block249-close-d0707-d1811/verify.py",
+   "revision": null
+  },
+  {
+   "id": "m0d83a1568c-block249-close-d0707-d1811-verification",
+   "title": "M0d83a1568c Block 249 closure (gg D0707, D1811; release with label) · verification summary",
+   "path": "benchmarks/m0d83a1568c-block249-close-d0707-d1811/verification_summary.json",
+   "revision": null
+  },
+  {
+   "id": "m0d83a1568c-block249-close-d0707-d1811-manifest",
+   "title": "M0d83a1568c Block 249 closure (gg D0707, D1811; release with label) · manifest and digests",
+   "path": "benchmarks/m0d83a1568c-block249-close-d0707-d1811/manifest.json",
+   "revision": null
+  }
+ ],
+ "failed_or_unmet_first": [
+  "D0707 eps^+1 is omitted, not released: its exact R(eps) pole order 3 on master 2 needs master order +4, beyond the certified master range eps^-4..eps^+3 (verified genuine by the HEPKit review). D0707 is released for eps^-4..eps^0 only; D1811 for eps^-4..eps^+1.",
+  "Clean-room numerator check Wave 3 is a sampled folded-integrand comparison at archived500, not a polynomial identity, and both graphs pass only after the phase correction (the first-shot exponent failed); individual colour pivots lack separate archived polynomials. Both graphs keep the single-exporter label.",
+  "Producer provenance: the values come from the earlier (pre-HEPKit-pivot) producer pipeline; the certification re-checked them with HEPKit tools only, but no HEPKit-based end-to-end production claim is made.",
+  "The certification is PASS-WITH-FINDINGS: its metered CPU (10,772.55 CPU-s) exceeded its 3,600 CPU-s cap because of cold release builds of the HEPKit crates (7,896.14 CPU-s); its runtime verification used 2,876.41 CPU-s, of which 1,713.31 CPU-s were failed or cancelled first attempts. One RustFlow Frobenius check at eta = 0 stopped at a resource limit; the remaining master-bank checks passed.",
+  "Master bank not shipped (provenance digest only); only master orders eps^-4..eps^+3 are certified, at the single archived500 point.",
+  "Producer deviations and incidents (D0811 deferred, unmetered pre-ledger inspection, a deadlocked and two failed preflight steps that wasted CPU, moved gate placement) are disclosed below as a release-steward summary; none changes a released value.",
+  "Single archived500 event only; uncertainties exclude upstream binary64 kinematic rounding. The certification ran at earlier repository heads (its overlap scan at dd3d56de); this release's own full overlap scan ran at ba8ad904 and found no agreement above 16 significant digits.",
+  "The D0707 and D1811 stable ids already appear, without values, in open-target listings of two earlier M0d83a1568c packages, in one topology-route fixture and in the dashboard tables (status not_started); none is value-bearing."
+ ],
+ "disclosed_labels": [
+  "archived500 only: a single archived 500 GeV event (m_t = binary64(173.3) GeV); no other phase-space point. Uncertainties exclude upstream binary64 kinematic rounding.",
+  "Full SU(3) bare unaveraged complex Born interference 2 sum_{spins,colours} B^* M_G of each individual graph, in GeV^-2, with unit couplings (g_s = y_t = 1), four-dimensional external states in the 't Hooft-Veltman scheme (D_s = D = 4 - 2 eps) and Feynman gauge; gauge dependent; no cell or amplitude completion; no leading-colour claim.",
+  "Producer provenance: both graphs were computed by the earlier (pre-HEPKit-pivot) producer pipeline (numerator exporter, modular IBP reduction with shared right-hand sides for D0707 and D1811, the certified Batch C2 differential-equation master bank and high-precision contraction); this is non-HEPKit provenance. The independent certification re-checked the reduction, the master bank and the contraction with HEPKit tools only (RustRed, RustFlow, Symbolica; no producer script imported); no HEPKit-based end-to-end production claim is made.",
+  "Graph orders: science orders eps^-4..eps^0 for both graphs; eps^+1 released for D1811 only (maximal R(eps) pole order 2); eps^+1 genuinely omitted for D0707 (R(eps) pole order 3 on master 2 needs master order +4 > +3, beyond the certified master range); eps^-8..eps^-5 printed as diagnostic numerical zeros.",
+  "Master bank not shipped (provenance digest only). Release covers graph values only.",
+  "Use the printed absolute uncertainties u_abs; entries flagged numerical_zero (|value| <= u_abs) are zero within u_abs and their residual digits carry no physical precision.",
+  "Clean-room numerator check (GPT 6.3 Astra, Wave 3) compares sampled folded integrands at archived500 for D = 4, 5, 6, 7; no polynomial identity is claimed. Status for both graphs: corrected pass (the first-shot exponent failed)."
+ ],
+ "labels": {
+  "producer_model": "Claude Opus 5.5",
+  "reviewer_models": [
+   "Gemini 4 Neon",
+   "GPT 6.3 Astra"
+  ],
+  "credits": {
+   "producer": "Claude Opus 5.5",
+   "release_packaging": "Claude Opus 5.5",
+   "independent_cross_model_certification": "Gemini 4 Neon (HEPKit-only review of D0707 and D1811)",
+   "clean_room_numerator_checks": "GPT 6.3 Astra (Wave 3)",
+   "colour_inventories": "GPT 6.3 Astra"
+  },
+  "verdict": "2/2 release-with-label",
+  "release_authorization": "AUTHORIZED for public benchmark release by the independent HEPKit-only cross-model certification of Gemini 4 Neon (PASS-WITH-FINDINGS; D0707 and D1811 release-with-label, D0707 orders eps^-4..eps^0 with eps^+1 genuinely omitted, D1811 orders eps^-4..eps^+1) and by the clean-room numerator check Wave 3 of GPT 6.3 Astra cited with its exact corrected status. Graph-only release: no master bank is shipped.",
+  "scope_note": "2 bare single-graph two-loop n_l^0 Born interferences of M0d83a1568c at the archived 500 GeV event: gg D0707 and D1811 (7 lines, mask 253), the last two graphs of Block 249. Public two-loop count 2,526 -> 2,528 / 4,482 (56.4%) after the pending moves of the two preceding packages.",
+  "standing_labels": [
+   "archived500 only: a single archived 500 GeV event (m_t = binary64(173.3) GeV); no other phase-space point. Uncertainties exclude upstream binary64 kinematic rounding.",
+   "Full SU(3) bare unaveraged complex Born interference 2 sum_{spins,colours} B^* M_G of each individual graph, in GeV^-2, with unit couplings (g_s = y_t = 1), four-dimensional external states in the 't Hooft-Veltman scheme (D_s = D = 4 - 2 eps) and Feynman gauge; gauge dependent; no cell or amplitude completion; no leading-colour claim.",
+   "Producer provenance: both graphs were computed by the earlier (pre-HEPKit-pivot) producer pipeline (numerator exporter, modular IBP reduction with shared right-hand sides for D0707 and D1811, the certified Batch C2 differential-equation master bank and high-precision contraction); this is non-HEPKit provenance. The independent certification re-checked the reduction, the master bank and the contraction with HEPKit tools only (RustRed, RustFlow, Symbolica; no producer script imported); no HEPKit-based end-to-end production claim is made.",
+   "Graph orders: science orders eps^-4..eps^0 for both graphs; eps^+1 released for D1811 only (maximal R(eps) pole order 2); eps^+1 genuinely omitted for D0707 (R(eps) pole order 3 on master 2 needs master order +4 > +3, beyond the certified master range); eps^-8..eps^-5 printed as diagnostic numerical zeros.",
+   "Master bank not shipped (provenance digest only). Release covers graph values only.",
+   "Use the printed absolute uncertainties u_abs; entries flagged numerical_zero (|value| <= u_abs) are zero within u_abs and their residual digits carry no physical precision.",
+   "Clean-room numerator check (GPT 6.3 Astra, Wave 3) compares sampled folded integrands at archived500 for D = 4, 5, 6, 7; no polynomial identity is claimed. Status for both graphs: corrected pass (the first-shot exponent failed)."
+  ],
+  "additional_labels_by_graph": {
+   "D0707": [
+    "Seven loop lines, top mask 253, reduced together with D1811 (shared right-hand sides) onto the Block 249 closure masters (56 nonzero master coefficients, all in the certified Batch C2 bank); values from the Block 249 batch results only.",
+    "eps^+1 omitted (verified genuine): the exact R(eps) pole order is 3 on master 2 (three lines, exact leading rational coefficient nonzero), so eps^+1 would need master order +4 beyond the certified range eps^-4..eps^+3; the HEPKit review rejects that order by a loud guard.",
+    "gg colour support (independent inventory): full, gauge, gauge_N3; full SU(3) graph value, no leading-colour claim.",
+    "Certification (Gemini 4 Neon, HEPKit only): PASS-WITH-FINDINGS, release-with-label; clean-room numerator Wave 3: corrected pass (first-shot exponent failed).",
+    "Closes Block 249 of M0d83a1568c (5 / 5 = 100.0%) together with D1811."
+   ],
+   "D1811": [
+    "Seven loop lines, top mask 253, reduced together with D0707 (shared right-hand sides) onto the Block 249 closure masters (56 nonzero master coefficients, all in the certified Batch C2 bank); values from the Block 249 batch results only.",
+    "eps^+1 released: the maximal R(eps) pole order is 2, so orders eps^-4..eps^+1 need master orders only through eps^+3 (certified).",
+    "gg colour support (independent inventory): full, gauge, gauge_N3; full SU(3) graph value, no leading-colour claim.",
+    "Certification (Gemini 4 Neon, HEPKit only): PASS-WITH-FINDINGS, release-with-label; clean-room numerator Wave 3: corrected pass (first-shot exponent failed).",
+    "Closes Block 249 of M0d83a1568c (5 / 5 = 100.0%) together with D0707."
+   ]
+  }
+ },
+ "dashboard_moves": {
+  "integral_family": "M0d83a1568c",
+  "new_graph_count": 2,
+  "applies_after": [
+   "benchmarks/meac331a29c-le6-leading-nc-8graphs",
+   "benchmarks/m0d83a1568c-6line-5graphs"
+  ],
+  "cells": {
+   "gg-two_loop_born-0": {
+    "new": 2,
+    "complete_before": 1606,
+    "complete_after": 1608,
+    "total": 3313
+   }
+  },
+  "public_two_loop": {
+   "complete_before": 2526,
+   "complete_after": 2528,
+   "total": 4482
+  },
+  "family_M0d83a1568c": {
+   "public_before": 122,
+   "public_after": 124,
+   "total": 164
+  },
+  "block_249": {
+   "public_before": 3,
+   "public_after": 5,
+   "total": 5
+  },
+  "graphs": [
+   {
+    "stable_id": "64c46be5821af3a9d22806635ac909ec",
+    "cell": "gg-two_loop_born-0",
+    "display_name": "D0707",
+    "from": "not_started",
+    "to": "complete (release with label)"
+   },
+   {
+    "stable_id": "28c3f5988b8ef7a9b7f03b9728936afe",
+    "cell": "gg-two_loop_born-0",
+    "display_name": "D1811",
+    "from": "not_started",
+    "to": "complete (release with label)"
+   }
+  ]
+ }
+}

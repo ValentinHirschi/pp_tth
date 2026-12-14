@@ -1,0 +1,186 @@
+{
+ "schema": "m0d83a1568c-block249-close-d0707-d1811/identity/v1",
+ "failed_or_unmet_first": [
+  "D0707 eps^+1 is omitted, not released: its exact R(eps) pole order 3 on master 2 needs master order +4, beyond the certified master range eps^-4..eps^+3 (verified genuine by the HEPKit review). D0707 is released for eps^-4..eps^0 only; D1811 for eps^-4..eps^+1.",
+  "Clean-room numerator check Wave 3 is a sampled folded-integrand comparison at archived500, not a polynomial identity, and both graphs pass only after the phase correction (the first-shot exponent failed); individual colour pivots lack separate archived polynomials. Both graphs keep the single-exporter label.",
+  "Producer provenance: the values come from the earlier (pre-HEPKit-pivot) producer pipeline; the certification re-checked them with HEPKit tools only, but no HEPKit-based end-to-end production claim is made.",
+  "The certification is PASS-WITH-FINDINGS: its metered CPU (10,772.55 CPU-s) exceeded its 3,600 CPU-s cap because of cold release builds of the HEPKit crates (7,896.14 CPU-s); its runtime verification used 2,876.41 CPU-s, of which 1,713.31 CPU-s were failed or cancelled first attempts. One RustFlow Frobenius check at eta = 0 stopped at a resource limit; the remaining master-bank checks passed.",
+  "Master bank not shipped (provenance digest only); only master orders eps^-4..eps^+3 are certified, at the single archived500 point.",
+  "Producer deviations and incidents (D0811 deferred, unmetered pre-ledger inspection, a deadlocked and two failed preflight steps that wasted CPU, moved gate placement) are disclosed below as a release-steward summary; none changes a released value.",
+  "Single archived500 event only; uncertainties exclude upstream binary64 kinematic rounding. The certification ran at earlier repository heads (its overlap scan at dd3d56de); this release's own full overlap scan ran at ba8ad904 and found no agreement above 16 significant digits.",
+  "The D0707 and D1811 stable ids already appear, without values, in open-target listings of two earlier M0d83a1568c packages, in one topology-route fixture and in the dashboard tables (status not_started); none is value-bearing."
+ ],
+ "key": "(stable_id, cell); display names are per cell",
+ "integral_family": "M0d83a1568c",
+ "integral_chart": "FamId",
+ "base_revision": "ba8ad90491c78fad923f2408b1afe81a99d641e7",
+ "new_graph_count": 2,
+ "family_census": {
+  "integral_family": "M0d83a1568c",
+  "dashboard_n_l0_graphs_of_family": 164,
+  "public_before_this_package": 122,
+  "this_package": 2,
+  "public_after": 124,
+  "open_after": 40,
+  "per_cell_graphs": {
+   "gg-two_loop_born-0": 126,
+   "qqbar-two_loop_born-0": 38
+  },
+  "note": "n_l^0 graphs of M0d83a1568c in the dashboard tables (gg and q qbar); 117 complete in the tables plus 5 pending of the preceding package = 122 before, 124 public after this package, 40 open"
+ },
+ "block249_closure": {
+  "census_group": "G3:249",
+  "graphs_total": 5,
+  "published_before": 3,
+  "this_package": 2,
+  "closed_after": "5 / 5 = 100.0%",
+  "graphs": [
+   {
+    "display_name": "D386",
+    "stable_id": "d6e802d3d3dabef00c0bf079f1a9dcdb",
+    "cell": "qqbar-two_loop_born-0",
+    "published_in": "benchmarks/m0d83a1568c-batchC2-6line-2graphs"
+   },
+   {
+    "display_name": "D1754",
+    "stable_id": "c17c8285216c14399db6a787c0658df2",
+    "cell": "gg-two_loop_born-0",
+    "published_in": "benchmarks/m0d83a1568c-6line-5graphs"
+   },
+   {
+    "display_name": "D170",
+    "stable_id": "d599980655123d8b80c77ef26af6f206",
+    "cell": "qqbar-two_loop_born-0",
+    "published_in": "benchmarks/m0d83a1568c-6line-5graphs"
+   },
+   {
+    "display_name": "D0707",
+    "stable_id": "64c46be5821af3a9d22806635ac909ec",
+    "cell": "gg-two_loop_born-0",
+    "published_in": "benchmarks/m0d83a1568c-block249-close-d0707-d1811"
+   },
+   {
+    "display_name": "D1811",
+    "stable_id": "28c3f5988b8ef7a9b7f03b9728936afe",
+    "cell": "gg-two_loop_born-0",
+    "published_in": "benchmarks/m0d83a1568c-block249-close-d0707-d1811"
+   }
+  ],
+  "note": "Block 249 census group of M0d83a1568c (6-line Block 249 closure masters): D386 (q qbar), D1754 (gg), D170 (q qbar), D0707 (gg), D1811 (gg); all 5 public after this package"
+ },
+ "dashboard_snapshot_by_cell": {
+  "gg-two_loop_born-0": {
+   "total": 3313,
+   "complete": 1597
+  },
+  "gg-two_loop_born-1": {
+   "total": 443,
+   "complete": 443
+  },
+  "qqbar-two_loop_born-0": {
+   "total": 639,
+   "complete": 386
+  },
+  "qqbar-two_loop_born-1": {
+   "total": 87,
+   "complete": 87
+  }
+ },
+ "dashboard_snapshot_total_complete": 2513,
+ "pending_moves_of_previous_packages": [
+  {
+   "package": "benchmarks/meac331a29c-le6-leading-nc-8graphs",
+   "graphs": 8,
+   "cells": {
+    "qqbar-two_loop_born-0": 2,
+    "gg-two_loop_born-0": 6
+   },
+   "note": "published before the base revision; its dashboard moves (not_started -> complete) are not yet applied to the dashboard tables and are counted here first"
+  },
+  {
+   "package": "benchmarks/m0d83a1568c-6line-5graphs",
+   "graphs": 5,
+   "cells": {
+    "qqbar-two_loop_born-0": 2,
+    "gg-two_loop_born-0": 3
+   },
+   "note": "published before the base revision; its dashboard moves (not_started -> complete) are not yet applied to the dashboard tables and are counted here first"
+  }
+ ],
+ "dashboard_counts": {
+  "before": {
+   "dashboard_complete": 2513,
+   "pending_moves": 13,
+   "total_complete": 2526,
+   "total_graphs": 4482,
+   "gg-two_loop_born-0": [
+    1606,
+    3313
+   ],
+   "qqbar-two_loop_born-0": [
+    390,
+    639
+   ]
+  },
+  "after": {
+   "total_complete": 2528,
+   "total_graphs": 4482,
+   "gg-two_loop_born-0": [
+    1608,
+    3313
+   ],
+   "qqbar-two_loop_born-0": [
+    390,
+    639
+   ]
+  }
+ },
+ "previously_published_keys": {
+  "graphs": 0,
+  "note": "0 of the 2 keys appear in any dashboard move of 22 published catalogues"
+ },
+ "zero_overlap": {
+  "files_scanned": 6239,
+  "graph_id_overlap": 0,
+  "signed_matches_above_16_digits": 0,
+  "unsigned_matches_above_16_digits": 0,
+  "unexplained_matches_above_16_digits": 0,
+  "dashboard_key_collisions": 0,
+  "value_bearing_duplicate_keys": 0,
+  "stable_id_metadata_mentions": 14,
+  "note": "stable-id mentions are open-target listings, one topology-route fixture and the dashboard tables; none value-bearing"
+ },
+ "graphs": [
+  {
+   "stable_id": "64c46be5821af3a9d22806635ac909ec",
+   "cell": "gg-two_loop_born-0",
+   "display_name": "D0707",
+   "inventory_family": "planar-two-loop-boxes",
+   "group": "two-loop-families",
+   "census_group": "G3:249",
+   "integral_family": "M0d83a1568c",
+   "integral_chart": "FamId",
+   "lines": 7,
+   "top_mask": 253,
+   "status_at_base_revision": "not_started"
+  },
+  {
+   "stable_id": "28c3f5988b8ef7a9b7f03b9728936afe",
+   "cell": "gg-two_loop_born-0",
+   "display_name": "D1811",
+   "inventory_family": "planar-two-loop-pentagons",
+   "group": "two-loop-families",
+   "census_group": "G3:249",
+   "integral_family": "M0d83a1568c",
+   "integral_chart": "FamId",
+   "lines": 7,
+   "top_mask": 253,
+   "status_at_base_revision": "not_started"
+  }
+ ],
+ "overlap_exceptions": {
+  "note": "reciprocal overlap exceptions (forward: this package -> earlier file; inverse: earlier file -> this package); none: the full scan at the base revision found no agreement above 16 significant digits",
+  "results_sha256": "e136d93293c19e6e71d25cbb3bb4cd05062eecba795dd77e0b0c79c317110ce9",
+  "records": []
+ }
+}

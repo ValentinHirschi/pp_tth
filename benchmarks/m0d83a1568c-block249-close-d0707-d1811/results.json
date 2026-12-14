@@ -1,0 +1,1805 @@
+{
+ "schema": "m0d83a1568c-block249-close-d0707-d1811/results/v1",
+ "package": "benchmarks/m0d83a1568c-block249-close-d0707-d1811",
+ "failed_or_unmet_first": [
+  "D0707 eps^+1 is omitted, not released: its exact R(eps) pole order 3 on master 2 needs master order +4, beyond the certified master range eps^-4..eps^+3 (verified genuine by the HEPKit review). D0707 is released for eps^-4..eps^0 only; D1811 for eps^-4..eps^+1.",
+  "Clean-room numerator check Wave 3 is a sampled folded-integrand comparison at archived500, not a polynomial identity, and both graphs pass only after the phase correction (the first-shot exponent failed); individual colour pivots lack separate archived polynomials. Both graphs keep the single-exporter label.",
+  "Producer provenance: the values come from the earlier (pre-HEPKit-pivot) producer pipeline; the certification re-checked them with HEPKit tools only, but no HEPKit-based end-to-end production claim is made.",
+  "The certification is PASS-WITH-FINDINGS: its metered CPU (10,772.55 CPU-s) exceeded its 3,600 CPU-s cap because of cold release builds of the HEPKit crates (7,896.14 CPU-s); its runtime verification used 2,876.41 CPU-s, of which 1,713.31 CPU-s were failed or cancelled first attempts. One RustFlow Frobenius check at eta = 0 stopped at a resource limit; the remaining master-bank checks passed.",
+  "Master bank not shipped (provenance digest only); only master orders eps^-4..eps^+3 are certified, at the single archived500 point.",
+  "Producer deviations and incidents (D0811 deferred, unmetered pre-ledger inspection, a deadlocked and two failed preflight steps that wasted CPU, moved gate placement) are disclosed below as a release-steward summary; none changes a released value.",
+  "Single archived500 event only; uncertainties exclude upstream binary64 kinematic rounding. The certification ran at earlier repository heads (its overlap scan at dd3d56de); this release's own full overlap scan ran at ba8ad904 and found no agreement above 16 significant digits.",
+  "The D0707 and D1811 stable ids already appear, without values, in open-target listings of two earlier M0d83a1568c packages, in one topology-route fixture and in the dashboard tables (status not_started); none is value-bearing."
+ ],
+ "producer_model": "Claude Opus 5.5",
+ "reviewer_models": [
+  "Gemini 4 Neon",
+  "GPT 6.3 Astra"
+ ],
+ "release_steward_model": "Claude Opus 5.5",
+ "credits": {
+  "producer": "Claude Opus 5.5",
+  "release_packaging": "Claude Opus 5.5",
+  "independent_cross_model_certification": "Gemini 4 Neon (HEPKit-only review of D0707 and D1811)",
+  "clean_room_numerator_checks": "GPT 6.3 Astra (Wave 3)",
+  "colour_inventories": "GPT 6.3 Astra"
+ },
+ "verdict": "2/2 release-with-label",
+ "release_authorization": "AUTHORIZED for public benchmark release by the independent HEPKit-only cross-model certification of Gemini 4 Neon (PASS-WITH-FINDINGS; D0707 and D1811 release-with-label, D0707 orders eps^-4..eps^0 with eps^+1 genuinely omitted, D1811 orders eps^-4..eps^+1) and by the clean-room numerator check Wave 3 of GPT 6.3 Astra cited with its exact corrected status. Graph-only release: no master bank is shipped.",
+ "producer_provenance": "Producer provenance: both graphs were computed by the earlier (pre-HEPKit-pivot) producer pipeline (numerator exporter, modular IBP reduction with shared right-hand sides for D0707 and D1811, the certified Batch C2 differential-equation master bank and high-precision contraction); this is non-HEPKit provenance. The independent certification re-checked the reduction, the master bank and the contraction with HEPKit tools only (RustRed, RustFlow, Symbolica; no producer script imported); no HEPKit-based end-to-end production claim is made.",
+ "certification_failed_or_unmet_first": {
+  "certification_hepkit_neon": [
+   "BUDGET OVERRUN (COLD CARGO/RUSTC BUILD ONLY): Total metered CPU 10772.55 CPU-s exceeded the 3,600 CPU-s hard cap purely due to cold --release compilation of HEPKit crates in the review workspace (RustRed af92d53d 16 arities + RustFlow 8e5cb6c + Symbolica: 7896.14 CPU-s, peak RSS 18301100 KiB) because the serving checkout is read-only. Actual HEPKit runtime verification compute was 2876.41 CPU-s total (1163.10 CPU-s passing runs + 1713.31 CPU-s failed/cancelled first attempts), well below the 3,600 CPU-s cap.",
+   "LIMIT (D0707 eps^+1 omitted, verified genuine): D0707 has exact R(eps) pole order 3 on 3-line master 2 (mask 25, system L, exact leading rational coefficient verified nonzero), so eps^+1 genuinely requires master order +4 beyond the certified C2 master range [-4, +3] and is rightly omitted. D1811 has max R pole order 2 and is certified through eps^+1.",
+   "SCOPE (Wave 3 clean-room numerator certification a801f776...): D0707 and D1811 numerator JSONs match Wave 3 byte-for-byte (16/16 exact and 32/32 modular matches each), which is a corrected-phase pass on sampled folded integrands at archived500 only (no polynomial identity claimed; individual colour pivots lack separate archived polynomials).",
+   "SCOPE (single phase-space point & master tail): Certification applies strictly to single point archived500 (m_t = binary64(173.3) GeV) and certified master orders [-4, +3] only; unused master tails beyond +3 and other kinematic points remain uncertified.",
+   "AUDITED PRODUCER INCIDENTS (0 scientific impact): Producer's 10 disclosed incidents/deviations verified — 3 failed preflight reruns wasted 614.35 CPU-s (internal V sub-cap raised 700 -> 1100; dispatch caps unchanged), the producer's ledger differs from deliverables_sha256 solely by +0.33 CPU-s from post-milestone milestone2 + final-sha entries (all 14/14 science/diagnostic deliverables match byte-for-byte), and D0707/D1811 stable_ids occur in 5 tracked files under benchmarks/ plus 2 open-target dashboard/ files (status: not_started); 0/14 value-bearing, 0 numeric overlaps >= 16 digits across all 6,231 tracked files (2.63 GB decompressed) of the repository).",
+   "NOTE (repository HEAD moved by other release lanes, zero writes by the review): the repository HEAD advanced during the review a1db282a -> 3567e02b (07:22Z, dashboard recount) -> dd3d56de (08:05Z, unrelated Meac331a29c release); R3 overlap scan ran at 08:31Z against dd3d56de (all 6,231 tracked files, 0 overlaps); the serving checkout's working-tree status remained strictly unchanged (64 lines, sha256 83aff241...); 7/7 pinned inputs unchanged.",
+   "UPSTREAM FEATURE-GATE WORKAROUND (RustFlow 8e5cb6c): Building symbolica-amflow 8e5cb6c with only the default flow feature hits an upstream compile error in dispersive/cli.rs (spectral::gluing gated on 'automatic'); built unmodified pinned rev 8e5cb6c with the default flow feature plus 'automatic' and 'runtime-arity-selection' and RUSTRED_RUNTIME_ARITIES=1.",
+   "NOTE (RustFlow Check 1E frobenius(eta=0)): returned status=error (resource limit: Frobenius expansion exceeds 200000 series terms or the 32 GiB allocation estimate (46781295360 bytes)); full 57-master S249 transport, round-trip, exact tadpole, and patch_kernel vs CompiledSystem checks all passed."
+  ]
+ },
+ "numerator_check_failed_or_unmet_first": {
+  "numerator_wave3_astra": [
+   "First-shot requirement failed. At loop 0 in dimensions 4 and 5 only D1232, D1259 and D3633 matched initially. The frozen exponent used plus triples. Converting real f to the commutator basis i f requires division by i per triple. This reverses D1861, D0707 and D1811. The corrected exponent gives 8 for Wave 2 D2898 and 6 for D3687 before closed-loop signs. D1351 and D1402 also needed incoming edge 12 at vertex 6 with positive sign since it flows from 5 to 6. No fitted factors. Original protocol and first diagnostics preserved.",
+   "Only folded words at archived500 are available. At the second point only the independent arithmetic can be cross-checked. Individual pivot values lack separate archived polynomials."
+  ]
+ },
+ "producer_disclosures": {
+  "producer_run_record_block249": [
+   "DEFERRED: the final Block 219 v2 graph D0811 was not started: the cumulative cost after production (5506.9 CPU-s) exceeded its 4800 CPU-s eligibility bound (about 4893 CPU-s even without the CPU lost to the preflight incidents below); 0 CPU-s spent on D0811.",
+   "LIMIT: D0707 eps^+1 omitted (needs master order +4, beyond the certified master range -4..+3).",
+   "FLAG (preflight): the D0707 and D1811 stable ids occur in 5 earlier benchmark files (open-target listings of two earlier M0d83a1568c packages and one topology-route fixture); none is value-bearing; 0 signed and 0 unsigned numeric matches above 16 digits.",
+   "INCIDENT (metering): read-only input inspections and the workspace setup ran before the ledger existed, unpinned and unmetered (estimated at most 8 CPU-s, no upstream writes); a handful of later file writes and listings without computation (each below 0.1 CPU-s) also ran outside the metered wrapper.",
+   "DEVIATION (gate placement): the numeric round trip and the bit-exact re-solve at the benchmark prime ran inside the first production step instead of the preparation gate (its 150 CPU-s cap was used by the prime freshness scan); both passed before any checkpoint was accepted and every production process repeated the round trip.",
+   "DEVIATION (prime freshness): the scan of the earlier repository history was omitted for the preparation cap; the freshness scan covered the milestone records, the earlier M0d83a1568c workspaces and the repository tree at HEAD (400/400 candidates fresh).",
+   "INCIDENT (producer error, wasted CPU): the first preflight step deadlocked (all object requests written before reading) and was stopped by the tool wall limit; it is charged at its 300 CPU-s cap. Two reruns then failed at the final write (155 and 159 CPU-s) on a privacy-scan hit of the producer's own rule wording and an unapplied patch; the internal verification sub-cap was raised from 700 to 1100 CPU-s, the dispatch caps were unchanged.",
+   "NOTE: the repository HEAD moved during the batch (two release commits of other lanes, none under this batch's paths); the serving checkout's working-tree status (64 lines) was unchanged and the batch made no repository writes.",
+   "LIMIT: the separate-right-hand-side cost was not re-measured in production; the reference is the earlier 3-prime benchmark (D0707 43.43 and D1811 18.97 CPU-s per prime)."
+  ]
+ },
+ "public_text_transformations": [
+  "certification texts that name review workspace aliases are restated with the aliases written out: the review workspace (for its alias), the read-only serving checkout (for its alias), the serving checkout's benchmark tree (benchmarks/), the serving checkout's working-tree status (64 lines) unchanged, the reviewer's ledger, the toolkit's default feature (for the upstream feature name of the pinned flow crate); no other change",
+  "the producer run record carries workspace scripts, process wrappers, CPU sets and internal step names; its failed_or_unmet_first list is given as a release-steward summary of the same items (producer_disclosures). The complete record is pinned by SHA-256 and content digest in manifest.json",
+  "per-graph producer file locations and reduction job names are omitted (the complete producer graph records are pinned by digest in manifest.json)"
+ ],
+ "dispositions": {
+  "D0707": "release-with-label",
+  "D1811": "release-with-label",
+  "masters_batchC2_hp": "not shipped (provenance digest only)"
+ },
+ "master_banks": {
+  "masters_batchC2_hp": {
+   "file": "masters_batchC2_hp.json",
+   "sha256": "0e7ec506fdeff7a6500d166bb8e787c9e41932e9c2605be5fae6f0d7fb3cf712",
+   "shipped": false,
+   "certified_orders": [
+    -4,
+    3
+   ],
+   "used_by": [
+    "D0707",
+    "D1811"
+   ],
+   "note": "Block 249 closure bank (57 masters in the Block 249 differential equation); both graphs use 56 nonzero master coefficients, all in this bank; tails beyond eps^+3 not certified; byte-identical bank confirmed by the HEPKit review"
+  }
+ },
+ "scope_note": "2 bare single-graph two-loop n_l^0 Born interferences of M0d83a1568c at the archived 500 GeV event: gg D0707 and D1811 (7 lines, mask 253), the last two graphs of Block 249. Public two-loop count 2,526 -> 2,528 / 4,482 (56.4%) after the pending moves of the two preceding packages.",
+ "family": "M0d83a1568c",
+ "integral_chart": "FamId",
+ "cells": {
+  "gg-two_loop_born-0": 2
+ },
+ "family_census": {
+  "integral_family": "M0d83a1568c",
+  "dashboard_n_l0_graphs_of_family": 164,
+  "public_before_this_package": 122,
+  "this_package": 2,
+  "public_after": 124,
+  "open_after": 40,
+  "per_cell_graphs": {
+   "gg-two_loop_born-0": 126,
+   "qqbar-two_loop_born-0": 38
+  },
+  "note": "n_l^0 graphs of M0d83a1568c in the dashboard tables (gg and q qbar); 117 complete in the tables plus 5 pending of the preceding package = 122 before, 124 public after this package, 40 open"
+ },
+ "block249_closure": {
+  "census_group": "G3:249",
+  "graphs_total": 5,
+  "published_before": 3,
+  "this_package": 2,
+  "closed_after": "5 / 5 = 100.0%",
+  "graphs": [
+   {
+    "display_name": "D386",
+    "stable_id": "d6e802d3d3dabef00c0bf079f1a9dcdb",
+    "cell": "qqbar-two_loop_born-0",
+    "published_in": "benchmarks/m0d83a1568c-batchC2-6line-2graphs"
+   },
+   {
+    "display_name": "D1754",
+    "stable_id": "c17c8285216c14399db6a787c0658df2",
+    "cell": "gg-two_loop_born-0",
+    "published_in": "benchmarks/m0d83a1568c-6line-5graphs"
+   },
+   {
+    "display_name": "D170",
+    "stable_id": "d599980655123d8b80c77ef26af6f206",
+    "cell": "qqbar-two_loop_born-0",
+    "published_in": "benchmarks/m0d83a1568c-6line-5graphs"
+   },
+   {
+    "display_name": "D0707",
+    "stable_id": "64c46be5821af3a9d22806635ac909ec",
+    "cell": "gg-two_loop_born-0",
+    "published_in": "benchmarks/m0d83a1568c-block249-close-d0707-d1811"
+   },
+   {
+    "display_name": "D1811",
+    "stable_id": "28c3f5988b8ef7a9b7f03b9728936afe",
+    "cell": "gg-two_loop_born-0",
+    "published_in": "benchmarks/m0d83a1568c-block249-close-d0707-d1811"
+   }
+  ],
+  "note": "Block 249 census group of M0d83a1568c (6-line Block 249 closure masters): D386 (q qbar), D1754 (gg), D170 (q qbar), D0707 (gg), D1811 (gg); all 5 public after this package"
+ },
+ "key": "(stable_id, cell); display names are per cell",
+ "point": "archived 500 GeV event, m_t = binary64(173.3) GeV",
+ "m_t_GeV_exact": "3048725841497293/17592186044416",
+ "quantity": "signed Re and Im of 2 sum_{spins,colours} B^* M_G in GeV^-2, unaveraged, bare, 't Hooft-Veltman (D_s = D = 4 - 2 eps), Feynman gauge, g_s = y_t = 1; gg: physical polarisation sums as in the exporter (calibrated against the public opposite-beam-reference values)",
+ "normalisation": "X = K (Im S, -Re S), K = 2/((16 pi^2)^2 m_t^2), S = sum_r R_r M_r in exp|mu=mt master units (e^{eps gamma_E} d^Dk/(i pi^{D/2}) per loop, m_t = 1)",
+ "conventions": {
+  "raw|mu=mt": "S e^{-2 gamma_E eps}",
+  "exp|mu=mt": "S",
+  "raw|mu2=1": "S e^{(2L - 2 gamma_E) eps}",
+  "exp|mu2=1": "S e^{2 L eps}",
+  "L": "ln(1/m_t^2)"
+ },
+ "orders": "science orders eps^-4..eps^0 in values; eps^+1 in eps1_beyond_science_orders for D1811 only, null for D0707 (omitted); eps^-8..eps^-5 in vanishing_orders_m8_to_m5 (diagnostic numerical zeros, full producer entries)",
+ "units": "GeV^-2",
+ "uncertainty": "u_abs_35d = ceil35(10 x aliasing bound + |route A - route B| + propagated master |A - B| + master serialization + half-ULP of the 46-digit Re and Im + |Decimal - mpmath| + 1e-150 rel); numerical zeros: u_abs_35d^2 >= re^2 + im^2 exactly; printed u_abs >= u_abs_35d after binary64 round trip",
+ "standing_labels": [
+  "archived500 only: a single archived 500 GeV event (m_t = binary64(173.3) GeV); no other phase-space point. Uncertainties exclude upstream binary64 kinematic rounding.",
+  "Full SU(3) bare unaveraged complex Born interference 2 sum_{spins,colours} B^* M_G of each individual graph, in GeV^-2, with unit couplings (g_s = y_t = 1), four-dimensional external states in the 't Hooft-Veltman scheme (D_s = D = 4 - 2 eps) and Feynman gauge; gauge dependent; no cell or amplitude completion; no leading-colour claim.",
+  "Producer provenance: both graphs were computed by the earlier (pre-HEPKit-pivot) producer pipeline (numerator exporter, modular IBP reduction with shared right-hand sides for D0707 and D1811, the certified Batch C2 differential-equation master bank and high-precision contraction); this is non-HEPKit provenance. The independent certification re-checked the reduction, the master bank and the contraction with HEPKit tools only (RustRed, RustFlow, Symbolica; no producer script imported); no HEPKit-based end-to-end production claim is made.",
+  "Graph orders: science orders eps^-4..eps^0 for both graphs; eps^+1 released for D1811 only (maximal R(eps) pole order 2); eps^+1 genuinely omitted for D0707 (R(eps) pole order 3 on master 2 needs master order +4 > +3, beyond the certified master range); eps^-8..eps^-5 printed as diagnostic numerical zeros.",
+  "Master bank not shipped (provenance digest only). Release covers graph values only.",
+  "Use the printed absolute uncertainties u_abs; entries flagged numerical_zero (|value| <= u_abs) are zero within u_abs and their residual digits carry no physical precision.",
+  "Clean-room numerator check (GPT 6.3 Astra, Wave 3) compares sampled folded integrands at archived500 for D = 4, 5, 6, 7; no polynomial identity is claimed. Status for both graphs: corrected pass (the first-shot exponent failed)."
+ ],
+ "additional_labels_by_graph": {
+  "D0707": [
+   "Seven loop lines, top mask 253, reduced together with D1811 (shared right-hand sides) onto the Block 249 closure masters (56 nonzero master coefficients, all in the certified Batch C2 bank); values from the Block 249 batch results only.",
+   "eps^+1 omitted (verified genuine): the exact R(eps) pole order is 3 on master 2 (three lines, exact leading rational coefficient nonzero), so eps^+1 would need master order +4 beyond the certified range eps^-4..eps^+3; the HEPKit review rejects that order by a loud guard.",
+   "gg colour support (independent inventory): full, gauge, gauge_N3; full SU(3) graph value, no leading-colour claim.",
+   "Certification (Gemini 4 Neon, HEPKit only): PASS-WITH-FINDINGS, release-with-label; clean-room numerator Wave 3: corrected pass (first-shot exponent failed).",
+   "Closes Block 249 of M0d83a1568c (5 / 5 = 100.0%) together with D1811."
+  ],
+  "D1811": [
+   "Seven loop lines, top mask 253, reduced together with D0707 (shared right-hand sides) onto the Block 249 closure masters (56 nonzero master coefficients, all in the certified Batch C2 bank); values from the Block 249 batch results only.",
+   "eps^+1 released: the maximal R(eps) pole order is 2, so orders eps^-4..eps^+1 need master orders only through eps^+3 (certified).",
+   "gg colour support (independent inventory): full, gauge, gauge_N3; full SU(3) graph value, no leading-colour claim.",
+   "Certification (Gemini 4 Neon, HEPKit only): PASS-WITH-FINDINGS, release-with-label; clean-room numerator Wave 3: corrected pass (first-shot exponent failed).",
+   "Closes Block 249 of M0d83a1568c (5 / 5 = 100.0%) together with D0707."
+  ]
+ },
+ "label_rule": "Every graph carries all standing labels plus its additional_labels and the certification's own labels. Both graphs are released with label; none is withheld.",
+ "findings": {
+  "a_inventory_scope": {
+   "statement": "2 open gg n_l^0 graphs of M0d83a1568c are released with label (D0707, D1811); 0 withheld. M0d83a1568c 122 -> 124 / 164 public (40 open); Block 249 closed (5 / 5 = 100.0%).",
+   "targets": 2,
+   "released": 2,
+   "withheld": 0,
+   "family_public_before": 122,
+   "family_public_after": 124,
+   "family_graphs": 164,
+   "family_open_after": 40,
+   "block249_public_after": 5,
+   "block249_graphs": 5
+  },
+  "b_certification": {
+   "certification_hepkit_neon": {
+    "reviewer": "Gemini 4 Neon",
+    "verdict": "PASS-WITH-FINDINGS",
+    "graphs": [
+     "D0707",
+     "D1811"
+    ],
+    "scope": "HEPKit-only independent review of D0707 and D1811: fresh-prime IBP audit (RustRed), Block 249 differential equation and master bank audit (RustFlow), 768-bit contraction, repository-wide overlap scan, loud negative controls",
+    "disposition": "release-with-label (both graphs)",
+    "failed_or_unmet_first_items": 8,
+    "gates": {
+     "R0_pins_numerator_provenance_and_hygiene": "PASS",
+     "R1_independent_rustred_fresh_prime_ibp_audit": "PASS",
+     "R2_independent_rustflow_masters_and_contraction_audit": "PASS",
+     "R3_independent_repo_wide_value_overlap_scan": "PASS",
+     "R4_mandatory_loud_negative_controls": "PASS"
+    },
+    "hepkit_only": true,
+    "fresh_prime_ibp_checks": {
+     "coefficients": 448,
+     "mismatches": 0
+    },
+    "block249_differential_equation_rows": {
+     "checked": 57,
+     "mismatches": 0
+    }
+   }
+  },
+  "c_master_bank": {
+   "masters_batchC2_hp": {
+    "file": "masters_batchC2_hp.json",
+    "sha256": "0e7ec506fdeff7a6500d166bb8e787c9e41932e9c2605be5fae6f0d7fb3cf712",
+    "shipped": false,
+    "certified_orders": [
+     -4,
+     3
+    ],
+    "used_by": [
+     "D0707",
+     "D1811"
+    ],
+    "note": "Block 249 closure bank (57 masters in the Block 249 differential equation); both graphs use 56 nonzero master coefficients, all in this bank; tails beyond eps^+3 not certified; byte-identical bank confirmed by the HEPKit review"
+   }
+  },
+  "d_clean_room_numerators": {
+   "D0707": {
+    "check": "Wave 3 (GPT 6.3 Astra)",
+    "status": "corrected pass (first-shot exponent failed)",
+    "exact_matches": 16,
+    "modular_matches": 32,
+    "dimensions": [
+     4,
+     5,
+     6,
+     7
+    ],
+    "scope": "sampled folded integrands at archived500; no polynomial identity",
+    "note": "the frozen exponent used plus triples; converting to the commutator basis requires division by i per triple, which reverses D0707 and D1811; no fitted factors; the HEPKit certification found the numerator inputs byte-identical to the Wave 3 inputs; single exporter label kept"
+   },
+   "D1811": {
+    "check": "Wave 3 (GPT 6.3 Astra)",
+    "status": "corrected pass (first-shot exponent failed)",
+    "exact_matches": 16,
+    "modular_matches": 32,
+    "dimensions": [
+     4,
+     5,
+     6,
+     7
+    ],
+    "scope": "sampled folded integrands at archived500; no polynomial identity",
+    "note": "the frozen exponent used plus triples; converting to the commutator basis requires division by i per triple, which reverses D0707 and D1811; no fitted factors; the HEPKit certification found the numerator inputs byte-identical to the Wave 3 inputs; single exporter label kept"
+   }
+  },
+  "e_block249_closure": {
+   "census_group": "G3:249",
+   "graphs_total": 5,
+   "published_before": 3,
+   "this_package": 2,
+   "closed_after": "5 / 5 = 100.0%",
+   "graphs": [
+    {
+     "display_name": "D386",
+     "stable_id": "d6e802d3d3dabef00c0bf079f1a9dcdb",
+     "cell": "qqbar-two_loop_born-0",
+     "published_in": "benchmarks/m0d83a1568c-batchC2-6line-2graphs"
+    },
+    {
+     "display_name": "D1754",
+     "stable_id": "c17c8285216c14399db6a787c0658df2",
+     "cell": "gg-two_loop_born-0",
+     "published_in": "benchmarks/m0d83a1568c-6line-5graphs"
+    },
+    {
+     "display_name": "D170",
+     "stable_id": "d599980655123d8b80c77ef26af6f206",
+     "cell": "qqbar-two_loop_born-0",
+     "published_in": "benchmarks/m0d83a1568c-6line-5graphs"
+    },
+    {
+     "display_name": "D0707",
+     "stable_id": "64c46be5821af3a9d22806635ac909ec",
+     "cell": "gg-two_loop_born-0",
+     "published_in": "benchmarks/m0d83a1568c-block249-close-d0707-d1811"
+    },
+    {
+     "display_name": "D1811",
+     "stable_id": "28c3f5988b8ef7a9b7f03b9728936afe",
+     "cell": "gg-two_loop_born-0",
+     "published_in": "benchmarks/m0d83a1568c-block249-close-d0707-d1811"
+    }
+   ],
+   "note": "Block 249 census group of M0d83a1568c (6-line Block 249 closure masters): D386 (q qbar), D1754 (gg), D170 (q qbar), D0707 (gg), D1811 (gg); all 5 public after this package"
+  },
+  "f_repository_overlap_audit": {
+   "base_revision": "ba8ad90491c78fad923f2408b1afe81a99d641e7",
+   "files_scanned": 6239,
+   "gzip_files": 1682,
+   "components_scanned": 128,
+   "signed_matches_above_16_digits": 0,
+   "unsigned_matches_above_16_digits": 0,
+   "unexplained_matches_above_16_digits": 0,
+   "graph_id_overlap": 0,
+   "dashboard_key_collisions": 0,
+   "value_bearing_duplicate_keys": 0,
+   "positive_controls": "4/4",
+   "exception_records": {
+    "forward": 0,
+    "inverse": 0
+   },
+   "key_collisions": 0,
+   "scope": "every git-tracked file at the base revision (blobs from git, gzip members decompressed); science orders, D1811 eps^+1 and the printed vanishing orders",
+   "stable_id_mentions": 14,
+   "independent_census": "the certification's own scan at dd3d56de (6,231 tracked files) found 0 signed and 0 unsigned matches at 16 or more significant digits"
+  },
+  "g_resources": {
+   "remote_submissions": 0,
+   "cost_chf": "0.00",
+   "certification_cpu_s": {
+    "metered_total": 10772.5488,
+    "cold_build": 7896.137,
+    "runtime_verification": 2876.4118,
+    "cap": 3600
+   }
+  }
+ },
+ "zero_overlap": {
+  "base_revision": "ba8ad90491c78fad923f2408b1afe81a99d641e7",
+  "files_scanned": 6239,
+  "gzip_files": 1682,
+  "components_scanned": 128,
+  "signed_matches_above_16_digits": 0,
+  "unsigned_matches_above_16_digits": 0,
+  "unexplained_matches_above_16_digits": 0,
+  "graph_id_overlap": 0,
+  "dashboard_key_collisions": 0,
+  "value_bearing_duplicate_keys": 0,
+  "positive_controls": "4/4",
+  "exception_records": {
+   "forward": 0,
+   "inverse": 0
+  }
+ },
+ "dashboard_move": {
+  "graphs": 2,
+  "from": "not_started",
+  "to": "complete (release with label)",
+  "applies_after": [
+   "benchmarks/meac331a29c-le6-leading-nc-8graphs",
+   "benchmarks/m0d83a1568c-6line-5graphs"
+  ],
+  "public_two_loop": "2,526 -> 2,528 / 4,482 (56.4% -> 56.4%)",
+  "gg-two_loop_born-0": "1,606 -> 1,608 / 3,313",
+  "family_M0d83a1568c": "122 -> 124 / 164 public (40 open)",
+  "block_249": "3 -> 5 / 5 public (100.0%)",
+  "baseline": "dashboard tables at the base revision (2,513 complete) plus the 13 pending moves of the two preceding packages = 2,526"
+ },
+ "graphs": [
+  {
+   "key": {
+    "stable_id": "64c46be5821af3a9d22806635ac909ec",
+    "cell": "gg-two_loop_born-0"
+   },
+   "display_name": "D0707",
+   "channel": "gg",
+   "integral_family": "M0d83a1568c",
+   "integral_chart": "FamId",
+   "lines": 7,
+   "top_mask": 253,
+   "master_block": "Block 249 closure (56 nonzero masters, all in the certified Batch C2 bank; shared right-hand sides with D1811)",
+   "colour_support": "gg support full, gauge, gauge_N3; full SU(3) graph value",
+   "colour_inventory": {
+    "support": [
+     "full",
+     "gauge",
+     "gauge_N3"
+    ]
+   },
+   "census_group": "G3:249",
+   "inventory_family": "planar-two-loop-boxes",
+   "disposition": "release-with-label",
+   "isolated_leading_coefficient": "not applicable (no leading-colour claim)",
+   "certified_graph_orders": [
+    -4,
+    0
+   ],
+   "certification": "certification_hepkit_neon",
+   "labels": [
+    "archived500 only: a single archived 500 GeV event (m_t = binary64(173.3) GeV); no other phase-space point. Uncertainties exclude upstream binary64 kinematic rounding.",
+    "Full SU(3) bare unaveraged complex Born interference 2 sum_{spins,colours} B^* M_G of each individual graph, in GeV^-2, with unit couplings (g_s = y_t = 1), four-dimensional external states in the 't Hooft-Veltman scheme (D_s = D = 4 - 2 eps) and Feynman gauge; gauge dependent; no cell or amplitude completion; no leading-colour claim.",
+    "Producer provenance: both graphs were computed by the earlier (pre-HEPKit-pivot) producer pipeline (numerator exporter, modular IBP reduction with shared right-hand sides for D0707 and D1811, the certified Batch C2 differential-equation master bank and high-precision contraction); this is non-HEPKit provenance. The independent certification re-checked the reduction, the master bank and the contraction with HEPKit tools only (RustRed, RustFlow, Symbolica; no producer script imported); no HEPKit-based end-to-end production claim is made.",
+    "Graph orders: science orders eps^-4..eps^0 for both graphs; eps^+1 released for D1811 only (maximal R(eps) pole order 2); eps^+1 genuinely omitted for D0707 (R(eps) pole order 3 on master 2 needs master order +4 > +3, beyond the certified master range); eps^-8..eps^-5 printed as diagnostic numerical zeros.",
+    "Master bank not shipped (provenance digest only). Release covers graph values only.",
+    "Use the printed absolute uncertainties u_abs; entries flagged numerical_zero (|value| <= u_abs) are zero within u_abs and their residual digits carry no physical precision.",
+    "Clean-room numerator check (GPT 6.3 Astra, Wave 3) compares sampled folded integrands at archived500 for D = 4, 5, 6, 7; no polynomial identity is claimed. Status for both graphs: corrected pass (the first-shot exponent failed)."
+   ],
+   "additional_labels": [
+    "Seven loop lines, top mask 253, reduced together with D1811 (shared right-hand sides) onto the Block 249 closure masters (56 nonzero master coefficients, all in the certified Batch C2 bank); values from the Block 249 batch results only.",
+    "eps^+1 omitted (verified genuine): the exact R(eps) pole order is 3 on master 2 (three lines, exact leading rational coefficient nonzero), so eps^+1 would need master order +4 beyond the certified range eps^-4..eps^+3; the HEPKit review rejects that order by a loud guard.",
+    "gg colour support (independent inventory): full, gauge, gauge_N3; full SU(3) graph value, no leading-colour claim.",
+    "Certification (Gemini 4 Neon, HEPKit only): PASS-WITH-FINDINGS, release-with-label; clean-room numerator Wave 3: corrected pass (first-shot exponent failed).",
+    "Closes Block 249 of M0d83a1568c (5 / 5 = 100.0%) together with D1811."
+   ],
+   "certification_labels": [
+    "eps^+1 omitted (R pole order 3 on master 2 requires +4 beyond certified [-4,+3])",
+    "Wave 3 clean-room numerator certification a801f776 (corrected-phase sampled folded integrands at archived500)",
+    "single-point archived500, m_t = binary64(173.3) GeV",
+    "closes 5/5 = 100.0% of M0d83a1568c Block 249"
+   ],
+   "clean_room_numerator": {
+    "check": "Wave 3 (GPT 6.3 Astra)",
+    "status": "corrected pass (first-shot exponent failed)",
+    "exact_matches": 16,
+    "modular_matches": 32,
+    "dimensions": [
+     4,
+     5,
+     6,
+     7
+    ],
+    "scope": "sampled folded integrands at archived500; no polynomial identity",
+    "note": "the frozen exponent used plus triples; converting to the commutator basis requires division by i per triple, which reverses D0707 and D1811; no fitted factors; the HEPKit certification found the numerator inputs byte-identical to the Wave 3 inputs; single exporter label kept"
+   },
+   "dashboard_move": "not_started -> complete (release with label)",
+   "values": {
+    "raw|mu=mt": {
+     "-4": {
+      "re": "-1.127627254284287272435654547947364905880101414e-54",
+      "im": "1.092557825473019807944814160883871679627283218e-60",
+      "u_abs_35d": "4.6604534212741658102042256805919657e-53",
+      "u_abs": "4.69e-53",
+      "u_rel": null,
+      "numerical_zero": true,
+      "parts": {
+       "10x_alias": "4.660e-53",
+       "route_AB": "9.877e-77",
+       "master_AB": "9.887e-77",
+       "master_ser": "2.659e-65",
+       "half_ulp": "5.000e-99",
+       "dec_vs_mp": "7.706e-162"
+      }
+     },
+     "-3": {
+      "re": "-5.611435726280395026982762014984671415069431644e-54",
+      "im": "-3.007565161374251977593418379767443891070605292e-58",
+      "u_abs_35d": "2.2795925271303237152859690636026747e-52",
+      "u_abs": "2.30e-52",
+      "u_rel": null,
+      "numerical_zero": true,
+      "parts": {
+       "10x_alias": "2.280e-52",
+       "route_AB": "3.121e-75",
+       "master_AB": "3.668e-75",
+       "master_ser": "3.982e-64",
+       "half_ulp": "5.000e-99",
+       "dec_vs_mp": "7.706e-162"
+      }
+     },
+     "-2": {
+      "re": "-2.675001316801536960819114858488256363347104914e-53",
+      "im": "-2.548595245444126458108098767356456999123580736e-58",
+      "u_abs_35d": "1.0507703524898424025002332929967452e-51",
+      "u_abs": "1.07e-51",
+      "u_rel": null,
+      "numerical_zero": true,
+      "parts": {
+       "10x_alias": "1.051e-51",
+       "route_AB": "1.378e-74",
+       "master_AB": "3.924e-74",
+       "master_ser": "2.719e-63",
+       "half_ulp": "5.000e-98",
+       "dec_vs_mp": "7.706e-162"
+      }
+     },
+     "-1": {
+      "re": "4.743950531880192482507355037867101364537195204e-7",
+      "im": "-2.269143269424354709913396728657395897202367001e-6",
+      "u_abs_35d": "1.0211174593299779094678408401167256e-50",
+      "u_abs": "1.03e-50",
+      "u_rel": "4.405e-45",
+      "numerical_zero": false,
+      "parts": {
+       "10x_alias": "4.711e-51",
+       "route_AB": "2.855e-74",
+       "master_AB": "2.258e-73",
+       "master_ser": "1.449e-62",
+       "half_ulp": "5.500e-51",
+       "dec_vs_mp": "7.706e-162"
+      }
+     },
+     "0": {
+      "re": "3.907675876059509169179072749765955707821095631e-6",
+      "im": "2.216956006479733188321561848013085059327772155e-7",
+      "u_abs_35d": "2.6246556638230208040091126391960311e-50",
+      "u_abs": "2.63e-50",
+      "u_rel": "6.706e-45",
+      "numerical_zero": false,
+      "parts": {
+       "10x_alias": "2.075e-50",
+       "route_AB": "6.056e-74",
+       "master_AB": "9.557e-73",
+       "master_ser": "6.184e-62",
+       "half_ulp": "5.500e-51",
+       "dec_vs_mp": "7.706e-162"
+      }
+     }
+    },
+    "exp|mu=mt": {
+     "-4": {
+      "re": "-1.413639381199142109383467853676594727952064911e-54",
+      "im": "-1.627058244066870323766963149456463035740927847e-60",
+      "u_abs_35d": "3.7671281514108760209027196545645182e-53",
+      "u_abs": "3.78e-53",
+      "u_rel": null,
+      "numerical_zero": true,
+      "parts": {
+       "10x_alias": "3.767e-53",
+       "route_AB": "9.877e-77",
+       "master_AB": "9.887e-77",
+       "master_ser": "2.659e-65",
+       "half_ulp": "5.000e-99",
+       "dec_vs_mp": "7.706e-162"
+      }
+     },
+     "-3": {
+      "re": "-7.075062111322520088752240203816218430232882711e-54",
+      "im": "-3.014101207877085909955254615419357394673585981e-58",
+      "u_abs_35d": "1.7941472160584436462243531634075319e-52",
+      "u_abs": "1.80e-52",
+      "u_rel": null,
+      "numerical_zero": true,
+      "parts": {
+       "10x_alias": "1.794e-52",
+       "route_AB": "3.007e-75",
+       "master_AB": "3.554e-75",
+       "master_ser": "3.675e-64",
+       "half_ulp": "5.000e-99",
+       "dec_vs_mp": "7.706e-162"
+      }
+     },
+     "-2": {
+      "re": "-3.404109414418285669134581350305281248682889068e-53",
+      "im": "-6.021375015753281460288470697027775608848011544e-58",
+      "u_abs_35d": "8.1661983389696768829786186913947904e-52",
+      "u_abs": "8.17e-52",
+      "u_rel": null,
+      "numerical_zero": true,
+      "parts": {
+       "10x_alias": "8.166e-52",
+       "route_AB": "1.732e-74",
+       "master_AB": "3.507e-74",
+       "master_ser": "2.277e-63",
+       "half_ulp": "5.000e-98",
+       "dec_vs_mp": "7.706e-162"
+      }
+     },
+     "-1": {
+      "re": "4.743950531880192482507355037867101364537195203e-7",
+      "im": "-2.269143269424354709913396728657395897202367001e-6",
+      "u_abs_35d": "9.1386768085313882329765837762836653e-51",
+      "u_abs": "9.14e-51",
+      "u_rel": "3.942e-45",
+      "numerical_zero": false,
+      "parts": {
+       "10x_alias": "3.639e-51",
+       "route_AB": "4.652e-74",
+       "master_AB": "1.829e-73",
+       "master_ser": "1.161e-62",
+       "half_ulp": "5.500e-51",
+       "dec_vs_mp": "7.706e-162"
+      }
+     },
+     "0": {
+      "re": "4.455332388163350322343077906067903716810870908e-6",
+      "im": "-2.397874481387260730096524930288857294487471655e-6",
+      "u_abs_35d": "2.5952874167189884456585034841864129e-50",
+      "u_abs": "2.61e-50",
+      "u_rel": "5.129e-45",
+      "numerical_zero": false,
+      "parts": {
+       "10x_alias": "1.595e-50",
+       "route_AB": "1.035e-73",
+       "master_AB": "7.203e-73",
+       "master_ser": "4.682e-62",
+       "half_ulp": "1.000e-50",
+       "dec_vs_mp": "7.706e-162"
+      }
+     }
+    },
+    "raw|mu2=1": {
+     "-4": {
+      "re": "-1.678877184030895587737941551699445623348186365e-54",
+      "im": "6.539068550356388510227089059902332131240676970e-58",
+      "u_abs_35d": "3.8265362932748735571724968498740184e-52",
+      "u_abs": "3.85e-52",
+      "u_rel": null,
+      "numerical_zero": true,
+      "parts": {
+       "10x_alias": "3.827e-52",
+       "route_AB": "9.877e-77",
+       "master_AB": "9.887e-77",
+       "master_ser": "2.659e-65",
+       "half_ulp": "5.000e-99",
+       "dec_vs_mp": "7.706e-162"
+      }
+     },
+     "-3": {
+      "re": "4.904135957323809305124291175121969819484992347e-54",
+      "im": "-5.087359450655037652142938056927748225319150167e-57",
+      "u_abs_35d": "4.0792564787789143725575684846465861e-51",
+      "u_abs": "4.08e-51",
+      "u_rel": null,
+      "numerical_zero": true,
+      "parts": {
+       "10x_alias": "4.079e-51",
+       "route_AB": "5.158e-75",
+       "master_AB": "5.706e-75",
+       "master_ser": "9.465e-64",
+       "half_ulp": "5.005e-99",
+       "dec_vs_mp": "7.706e-162"
+      }
+     },
+     "-2": {
+      "re": "7.517106441216890102476106006863859248239722670e-56",
+      "im": "3.216611301406639948060203148558621379146291460e-56",
+      "u_abs_35d": "3.3551367832091443836959031977098840e-50",
+      "u_abs": "3.37e-50",
+      "u_rel": null,
+      "numerical_zero": true,
+      "parts": {
+       "10x_alias": "3.355e-50",
+       "route_AB": "7.158e-74",
+       "master_AB": "1.359e-73",
+       "master_ser": "1.658e-62",
+       "half_ulp": "1.000e-100",
+       "dec_vs_mp": "7.706e-162"
+      }
+     },
+     "-1": {
+      "re": "4.743950531880192482507355037867101364537195204e-7",
+      "im": "-2.269143269424354709913396728657395897202367001e-6",
+      "u_abs_35d": "2.3457061561559568862337390159909145e-49",
+      "u_abs": "2.36e-49",
+      "u_rel": "1.012e-43",
+      "numerical_zero": false,
+      "parts": {
+       "10x_alias": "2.291e-49",
+       "route_AB": "5.522e-73",
+       "master_AB": "1.959e-72",
+       "master_ser": "1.941e-61",
+       "half_ulp": "5.500e-51",
+       "dec_vs_mp": "7.706e-162"
+      }
+     },
+     "0": {
+      "re": "-5.874396035897494333087603349920338455682491761e-6",
+      "im": "4.701164943948965166294154646324376876063033675e-5",
+      "u_abs_35d": "1.4188537078028298300304416381969843e-48",
+      "u_abs": "1.42e-48",
+      "u_rel": "2.995e-44",
+      "numerical_zero": false,
+      "parts": {
+       "10x_alias": "1.364e-48",
+       "route_AB": "2.903e-72",
+       "master_AB": "2.006e-71",
+       "master_ser": "1.721e-60",
+       "half_ulp": "5.500e-50",
+       "dec_vs_mp": "7.706e-162"
+      }
+     }
+    },
+    "exp|mu2=1": {
+     "-4": {
+      "re": "-1.364752494730436477878065544819160695120606735e-54",
+      "im": "5.871170458973815146018919212709139456874688909e-58",
+      "u_abs_35d": "3.5500653004350080987389589065730562e-52",
+      "u_abs": "3.57e-52",
+      "u_rel": null,
+      "numerical_zero": true,
+      "parts": {
+       "10x_alias": "3.550e-52",
+       "route_AB": "9.877e-77",
+       "master_AB": "9.887e-77",
+       "master_ser": "2.659e-65",
+       "half_ulp": "5.000e-99",
+       "dec_vs_mp": "7.706e-162"
+      }
+     },
+     "-3": {
+      "re": "3.150537345671085311057132260304866936240335225e-54",
+      "im": "-4.371366092688779866335280990409990415696246687e-57",
+      "u_abs_35d": "3.6535682741008285496480919402230728e-51",
+      "u_abs": "3.67e-51",
+      "u_rel": null,
+      "numerical_zero": true,
+      "parts": {
+       "10x_alias": "3.654e-51",
+       "route_AB": "5.044e-75",
+       "master_AB": "5.592e-75",
+       "master_ser": "9.158e-64",
+       "half_ulp": "5.005e-99",
+       "dec_vs_mp": "7.706e-162"
+      }
+     },
+     "-2": {
+      "re": "4.689568199525600358205140102986341506385726646e-54",
+      "im": "2.671380609042896235877109992285162524097373308e-56",
+      "u_abs_35d": "2.9090930718498695285129767009264124e-50",
+      "u_abs": "2.91e-50",
+      "u_rel": null,
+      "numerical_zero": true,
+      "parts": {
+       "10x_alias": "2.909e-50",
+       "route_AB": "6.569e-74",
+       "master_AB": "1.294e-73",
+       "master_ser": "1.551e-62",
+       "half_ulp": "5.050e-99",
+       "dec_vs_mp": "7.706e-162"
+      }
+     },
+     "-1": {
+      "re": "4.743950531880192482507355037867101364537195204e-7",
+      "im": "-2.269143269424354709913396728657395897202367001e-6",
+      "u_abs_35d": "1.9845977400532691660441168852119933e-49",
+      "u_abs": "1.99e-49",
+      "u_rel": "8.561e-44",
+      "numerical_zero": false,
+      "parts": {
+       "10x_alias": "1.930e-49",
+       "route_AB": "4.730e-73",
+       "master_AB": "1.806e-72",
+       "master_ser": "1.755e-61",
+       "half_ulp": "5.500e-51",
+       "dec_vs_mp": "7.706e-162"
+      }
+     },
+     "0": {
+      "re": "-5.326739523793653179923598193618390446692716484e-6",
+      "im": "4.439207935745441761401286534815360296021008788e-5",
+      "u_abs_35d": "1.1757464607072595738133340106805748e-48",
+      "u_abs": "1.20e-48",
+      "u_rel": "2.630e-44",
+      "numerical_zero": false,
+      "parts": {
+       "10x_alias": "1.121e-48",
+       "route_AB": "2.312e-72",
+       "master_AB": "1.788e-71",
+       "master_ser": "1.508e-60",
+       "half_ulp": "5.500e-50",
+       "dec_vs_mp": "7.706e-162"
+      }
+     }
+    }
+   },
+   "eps1_beyond_science_orders": null,
+   "eps1_status": "omitted: D0707 has R(eps) pole order 3 on master 2, so eps^+1 needs master order +4, beyond the certified master range eps^-4..eps^+3 (verified genuine by the HEPKit review)",
+   "vanishing_orders_m8_to_m5": {
+    "raw|mu=mt": {
+     "-8": {
+      "re": "0.000000000000000000000000000000000000000000000e-123",
+      "im": "0.000000000000000000000000000000000000000000000e-123",
+      "u_abs_35d": "7.7062766104985708398900902216763456e-162",
+      "u_abs": "7.72e-162",
+      "u_rel": null,
+      "numerical_zero": true,
+      "parts": {
+       "10x_alias": "0.000e-165",
+       "route_AB": "0.000e+3",
+       "master_AB": "0.000e-165",
+       "master_ser": "0.000e-165",
+       "half_ulp": "0.000e+3",
+       "dec_vs_mp": "7.706e-162"
+      }
+     },
+     "-7": {
+      "re": "-1.545415461831531470213800718285891810218421611e-61",
+      "im": "1.689400678737159291506188858738120698190286209e-66",
+      "u_abs_35d": "1.8087858758524285113121943007468971e-60",
+      "u_abs": "1.81e-60",
+      "u_rel": null,
+      "numerical_zero": true,
+      "parts": {
+       "10x_alias": "1.809e-60",
+       "route_AB": "0.000e+3",
+       "master_AB": "0.000e-324",
+       "master_ser": "1.545e-121",
+       "half_ulp": "5.000e-106",
+       "dec_vs_mp": "7.706e-162"
+      }
+     },
+     "-6": {
+      "re": "-2.521258503035507289666399894703849115826754646e-56",
+      "im": "2.691534072141393243887949985582606450413778251e-60",
+      "u_abs_35d": "7.8613029954805135696189345493623116e-55",
+      "u_abs": "7.88e-55",
+      "u_rel": null,
+      "numerical_zero": true,
+      "parts": {
+       "10x_alias": "7.861e-55",
+       "route_AB": "7.445e-102",
+       "master_AB": "6.840e-102",
+       "master_ser": "7.938e-116",
+       "half_ulp": "5.000e-101",
+       "dec_vs_mp": "7.706e-162"
+      }
+     },
+     "-5": {
+      "re": "-2.331983954945603277305649094305884719309506328e-55",
+      "im": "-3.909401845092578486824790496462202087827278656e-60",
+      "u_abs_35d": "8.1919941990205524633551694374399368e-54",
+      "u_abs": "8.21e-54",
+      "u_rel": null,
+      "numerical_zero": true,
+      "parts": {
+       "10x_alias": "8.192e-54",
+       "route_AB": "1.658e-98",
+       "master_AB": "1.625e-98",
+       "master_ser": "8.225e-115",
+       "half_ulp": "5.000e-100",
+       "dec_vs_mp": "7.706e-162"
+      }
+     }
+    },
+    "exp|mu=mt": {
+     "-8": {
+      "re": "0.000000000000000000000000000000000000000000000e-123",
+      "im": "0.000000000000000000000000000000000000000000000e-123",
+      "u_abs_35d": "7.7062766104985708398900902216763456e-162",
+      "u_abs": "7.72e-162",
+      "u_rel": null,
+      "numerical_zero": true,
+      "parts": {
+       "10x_alias": "0.000e-165",
+       "route_AB": "0.000e+3",
+       "master_AB": "0.000e-165",
+       "master_ser": "0.000e-165",
+       "half_ulp": "0.000e+3",
+       "dec_vs_mp": "7.706e-162"
+      }
+     },
+     "-7": {
+      "re": "-1.545415461831531470213800718285891810218421611e-61",
+      "im": "1.689400678737159291506188858738120698190286209e-66",
+      "u_abs_35d": "1.8087858758524285113121943007468971e-60",
+      "u_abs": "1.81e-60",
+      "u_rel": null,
+      "numerical_zero": true,
+      "parts": {
+       "10x_alias": "1.809e-60",
+       "route_AB": "0.000e+3",
+       "master_AB": "0.000e-322",
+       "master_ser": "1.545e-121",
+       "half_ulp": "5.000e-106",
+       "dec_vs_mp": "7.706e-162"
+      }
+     },
+     "-6": {
+      "re": "-2.521276343795774293604716832099246956305295024e-56",
+      "im": "2.691536022438465368628567051600012851570690096e-60",
+      "u_abs_35d": "7.8612821142896736763990535194611031e-55",
+      "u_abs": "7.88e-55",
+      "u_rel": null,
+      "numerical_zero": true,
+      "parts": {
+       "10x_alias": "7.861e-55",
+       "route_AB": "7.445e-102",
+       "master_AB": "6.840e-102",
+       "master_ser": "7.938e-116",
+       "half_ulp": "5.000e-101",
+       "dec_vs_mp": "7.706e-162"
+      }
+     },
+     "-5": {
+      "re": "-2.623046965385890013328712544903872850817716429e-55",
+      "im": "-8.022094612381080155630028764161706151575042778e-61",
+      "u_abs_35d": "7.2844619572098585984796621228246088e-54",
+      "u_abs": "7.29e-54",
+      "u_rel": null,
+      "numerical_zero": true,
+      "parts": {
+       "10x_alias": "7.284e-54",
+       "route_AB": "1.657e-98",
+       "master_AB": "1.624e-98",
+       "master_ser": "7.308e-115",
+       "half_ulp": "5.000e-100",
+       "dec_vs_mp": "7.706e-162"
+      }
+     }
+    },
+    "raw|mu2=1": {
+     "-8": {
+      "re": "0.000000000000000000000000000000000000000000000e-123",
+      "im": "0.000000000000000000000000000000000000000000000e-123",
+      "u_abs_35d": "7.7062766104985708398900902216763456e-162",
+      "u_abs": "7.72e-162",
+      "u_rel": null,
+      "numerical_zero": true,
+      "parts": {
+       "10x_alias": "0.000e-165",
+       "route_AB": "0.000e+3",
+       "master_AB": "0.000e-165",
+       "master_ser": "0.000e-165",
+       "half_ulp": "0.000e+3",
+       "dec_vs_mp": "7.706e-162"
+      }
+     },
+     "-7": {
+      "re": "-1.545415461831531470213800718285891810218421611e-61",
+      "im": "1.689400678737159291506188858738120698190286209e-66",
+      "u_abs_35d": "1.8087858758524285113121943007468971e-60",
+      "u_abs": "1.81e-60",
+      "u_rel": null,
+      "numerical_zero": true,
+      "parts": {
+       "10x_alias": "1.809e-60",
+       "route_AB": "0.000e+3",
+       "master_AB": "0.000e-323",
+       "master_ser": "1.545e-121",
+       "half_ulp": "5.000e-106",
+       "dec_vs_mp": "7.706e-162"
+      }
+     },
+     "-6": {
+      "re": "-2.520939836871518122870457317131039972577763437e-56",
+      "im": "2.691499236535885852353528146714398715512819959e-60",
+      "u_abs_35d": "7.8616759688787818683978362564538473e-55",
+      "u_abs": "7.88e-55",
+      "u_rel": null,
+      "numerical_zero": true,
+      "parts": {
+       "10x_alias": "7.862e-55",
+       "route_AB": "7.445e-102",
+       "master_AB": "6.840e-102",
+       "master_ser": "7.939e-116",
+       "half_ulp": "5.000e-101",
+       "dec_vs_mp": "7.706e-162"
+      }
+     },
+     "-5": {
+      "re": "2.866546934432396593339359713048283306745333449e-55",
+      "im": "-5.940873576107156747712073487177813104253628484e-59",
+      "u_abs_35d": "2.4402461600183806379046406223418616e-53",
+      "u_abs": "2.45e-53",
+      "u_rel": null,
+      "numerical_zero": true,
+      "parts": {
+       "10x_alias": "2.440e-53",
+       "route_AB": "1.673e-98",
+       "master_AB": "1.639e-98",
+       "master_ser": "2.459e-114",
+       "half_ulp": "5.000e-100",
+       "dec_vs_mp": "7.706e-162"
+      }
+     }
+    },
+    "exp|mu2=1": {
+     "-8": {
+      "re": "0.000000000000000000000000000000000000000000000e-123",
+      "im": "0.000000000000000000000000000000000000000000000e-123",
+      "u_abs_35d": "7.7062766104985708398900902216763456e-162",
+      "u_abs": "7.72e-162",
+      "u_rel": null,
+      "numerical_zero": true,
+      "parts": {
+       "10x_alias": "0.000e-165",
+       "route_AB": "0.000e+3",
+       "master_AB": "0.000e-165",
+       "master_ser": "0.000e-165",
+       "half_ulp": "0.000e+3",
+       "dec_vs_mp": "7.706e-162"
+      }
+     },
+     "-7": {
+      "re": "-1.545415461831531470213800718285891810218421611e-61",
+      "im": "1.689400678737159291506188858738120698190286209e-66",
+      "u_abs_35d": "1.8087858758524285113121943007468971e-60",
+      "u_abs": "1.81e-60",
+      "u_rel": null,
+      "numerical_zero": true,
+      "parts": {
+       "10x_alias": "1.809e-60",
+       "route_AB": "0.000e+3",
+       "master_AB": "0.000e-323",
+       "master_ser": "1.545e-121",
+       "half_ulp": "5.000e-106",
+       "dec_vs_mp": "7.706e-162"
+      }
+     },
+     "-6": {
+      "re": "-2.520957677631785126808774254526437813056303816e-56",
+      "im": "2.691501186832957977094145212731805116669731805e-60",
+      "u_abs_35d": "7.8616550876879419751779552265526387e-55",
+      "u_abs": "7.88e-55",
+      "u_rel": null,
+      "numerical_zero": true,
+      "parts": {
+       "10x_alias": "7.862e-55",
+       "route_AB": "7.445e-102",
+       "master_AB": "6.840e-102",
+       "master_ser": "7.939e-116",
+       "half_ulp": "5.000e-101",
+       "dec_vs_mp": "7.706e-162"
+      }
+     },
+     "-5": {
+      "re": "2.575520711812455582880161543420551834732742024e-55",
+      "im": "-5.630158359253148739886801389020307200810786692e-59",
+      "u_abs_35d": "2.3494886301155498110110001890929212e-53",
+      "u_abs": "2.35e-53",
+      "u_rel": null,
+      "numerical_zero": true,
+      "parts": {
+       "10x_alias": "2.349e-53",
+       "route_AB": "1.673e-98",
+       "master_AB": "1.638e-98",
+       "master_ser": "2.368e-114",
+       "half_ulp": "5.000e-100",
+       "dec_vs_mp": "7.706e-162"
+      }
+     }
+    }
+   },
+   "producer_checks": {
+    "dec_vs_mpmath_abs_max": "7.706e-162",
+    "printed_shortfalls": 0,
+    "R_pole_order_max": 3,
+    "R_pole_order": 3,
+    "master_order_needed_science": 3,
+    "orders_contracted": [
+     -8,
+     0
+    ],
+    "transport_violations": 0,
+    "transport_worst_ratio": "3.139e-3",
+    "zero_floor_violations": 0,
+    "componentwise_or_print_violations": 0
+   }
+  },
+  {
+   "key": {
+    "stable_id": "28c3f5988b8ef7a9b7f03b9728936afe",
+    "cell": "gg-two_loop_born-0"
+   },
+   "display_name": "D1811",
+   "channel": "gg",
+   "integral_family": "M0d83a1568c",
+   "integral_chart": "FamId",
+   "lines": 7,
+   "top_mask": 253,
+   "master_block": "Block 249 closure (56 nonzero masters, all in the certified Batch C2 bank; shared right-hand sides with D0707)",
+   "colour_support": "gg support full, gauge, gauge_N3; full SU(3) graph value",
+   "colour_inventory": {
+    "support": [
+     "full",
+     "gauge",
+     "gauge_N3"
+    ]
+   },
+   "census_group": "G3:249",
+   "inventory_family": "planar-two-loop-pentagons",
+   "disposition": "release-with-label",
+   "isolated_leading_coefficient": "not applicable (no leading-colour claim)",
+   "certified_graph_orders": [
+    -4,
+    1
+   ],
+   "certification": "certification_hepkit_neon",
+   "labels": [
+    "archived500 only: a single archived 500 GeV event (m_t = binary64(173.3) GeV); no other phase-space point. Uncertainties exclude upstream binary64 kinematic rounding.",
+    "Full SU(3) bare unaveraged complex Born interference 2 sum_{spins,colours} B^* M_G of each individual graph, in GeV^-2, with unit couplings (g_s = y_t = 1), four-dimensional external states in the 't Hooft-Veltman scheme (D_s = D = 4 - 2 eps) and Feynman gauge; gauge dependent; no cell or amplitude completion; no leading-colour claim.",
+    "Producer provenance: both graphs were computed by the earlier (pre-HEPKit-pivot) producer pipeline (numerator exporter, modular IBP reduction with shared right-hand sides for D0707 and D1811, the certified Batch C2 differential-equation master bank and high-precision contraction); this is non-HEPKit provenance. The independent certification re-checked the reduction, the master bank and the contraction with HEPKit tools only (RustRed, RustFlow, Symbolica; no producer script imported); no HEPKit-based end-to-end production claim is made.",
+    "Graph orders: science orders eps^-4..eps^0 for both graphs; eps^+1 released for D1811 only (maximal R(eps) pole order 2); eps^+1 genuinely omitted for D0707 (R(eps) pole order 3 on master 2 needs master order +4 > +3, beyond the certified master range); eps^-8..eps^-5 printed as diagnostic numerical zeros.",
+    "Master bank not shipped (provenance digest only). Release covers graph values only.",
+    "Use the printed absolute uncertainties u_abs; entries flagged numerical_zero (|value| <= u_abs) are zero within u_abs and their residual digits carry no physical precision.",
+    "Clean-room numerator check (GPT 6.3 Astra, Wave 3) compares sampled folded integrands at archived500 for D = 4, 5, 6, 7; no polynomial identity is claimed. Status for both graphs: corrected pass (the first-shot exponent failed)."
+   ],
+   "additional_labels": [
+    "Seven loop lines, top mask 253, reduced together with D0707 (shared right-hand sides) onto the Block 249 closure masters (56 nonzero master coefficients, all in the certified Batch C2 bank); values from the Block 249 batch results only.",
+    "eps^+1 released: the maximal R(eps) pole order is 2, so orders eps^-4..eps^+1 need master orders only through eps^+3 (certified).",
+    "gg colour support (independent inventory): full, gauge, gauge_N3; full SU(3) graph value, no leading-colour claim.",
+    "Certification (Gemini 4 Neon, HEPKit only): PASS-WITH-FINDINGS, release-with-label; clean-room numerator Wave 3: corrected pass (first-shot exponent failed).",
+    "Closes Block 249 of M0d83a1568c (5 / 5 = 100.0%) together with D0707."
+   ],
+   "certification_labels": [
+    "certified through eps^+1 (-4..+1)",
+    "Wave 3 clean-room numerator certification a801f776 (corrected-phase sampled folded integrands at archived500)",
+    "single-point archived500, m_t = binary64(173.3) GeV",
+    "closes 5/5 = 100.0% of M0d83a1568c Block 249"
+   ],
+   "clean_room_numerator": {
+    "check": "Wave 3 (GPT 6.3 Astra)",
+    "status": "corrected pass (first-shot exponent failed)",
+    "exact_matches": 16,
+    "modular_matches": 32,
+    "dimensions": [
+     4,
+     5,
+     6,
+     7
+    ],
+    "scope": "sampled folded integrands at archived500; no polynomial identity",
+    "note": "the frozen exponent used plus triples; converting to the commutator basis requires division by i per triple, which reverses D0707 and D1811; no fitted factors; the HEPKit certification found the numerator inputs byte-identical to the Wave 3 inputs; single exporter label kept"
+   },
+   "dashboard_move": "not_started -> complete (release with label)",
+   "values": {
+    "raw|mu=mt": {
+     "-4": {
+      "re": "-1.267462869128490656935246718767355033996477895e-55",
+      "im": "1.126289628772486537078344381341070116950442934e-59",
+      "u_abs_35d": "6.0216890307136929737038646210668451e-54",
+      "u_abs": "6.03e-54",
+      "u_rel": null,
+      "numerical_zero": true,
+      "parts": {
+       "10x_alias": "6.022e-54",
+       "route_AB": "1.181e-97",
+       "master_AB": "1.160e-97",
+       "master_ser": "5.294e-66",
+       "half_ulp": "5.000e-100",
+       "dec_vs_mp": "1.946e-162"
+      }
+     },
+     "-3": {
+      "re": "-6.292132529833189671567780612075614261524157033e-55",
+      "im": "-2.507140716142906000407190726209908066147441552e-59",
+      "u_abs_35d": "2.8336441297098225093613667412396873e-53",
+      "u_abs": "2.84e-53",
+      "u_rel": null,
+      "numerical_zero": true,
+      "parts": {
+       "10x_alias": "2.834e-53",
+       "route_AB": "7.135e-76",
+       "master_AB": "7.142e-76",
+       "master_ser": "8.246e-65",
+       "half_ulp": "5.000e-100",
+       "dec_vs_mp": "1.946e-162"
+      }
+     },
+     "-2": {
+      "re": "-2.957923522852026162808119817632953451298037668e-54",
+      "im": "3.997922907095849229584279709994462460218863443e-59",
+      "u_abs_35d": "1.2517368827119800691265281733838868e-52",
+      "u_abs": "1.26e-52",
+      "u_rel": null,
+      "numerical_zero": true,
+      "parts": {
+       "10x_alias": "1.252e-52",
+       "route_AB": "6.982e-76",
+       "master_AB": "6.273e-75",
+       "master_ser": "5.747e-64",
+       "half_ulp": "5.000e-99",
+       "dec_vs_mp": "1.946e-162"
+      }
+     },
+     "-1": {
+      "re": "1.814851979028690121104939783556427166672960678e-8",
+      "im": "-3.060589603222558214065144935677869651931078390e-8",
+      "u_abs_35d": "6.4659720960252709591586944963923280e-52",
+      "u_abs": "6.48e-52",
+      "u_rel": "1.817e-44",
+      "numerical_zero": false,
+      "parts": {
+       "10x_alias": "5.466e-52",
+       "route_AB": "1.347e-75",
+       "master_AB": "2.379e-74",
+       "master_ser": "2.851e-63",
+       "half_ulp": "1.000e-52",
+       "dec_vs_mp": "1.946e-162"
+      }
+     },
+     "0": {
+      "re": "5.514927312951488572432694633418804330020992311e-8",
+      "im": "2.763818839706296366321076510619918735676790926e-7",
+      "u_abs_35d": "2.9002412470643239897946202841335417e-51",
+      "u_abs": "2.94e-51",
+      "u_rel": "1.029e-44",
+      "numerical_zero": false,
+      "parts": {
+       "10x_alias": "2.350e-51",
+       "route_AB": "1.005e-75",
+       "master_AB": "7.903e-74",
+       "master_ser": "1.067e-62",
+       "half_ulp": "5.500e-52",
+       "dec_vs_mp": "1.946e-162"
+      }
+     }
+    },
+    "exp|mu=mt": {
+     "-4": {
+      "re": "-1.562926103117562206975125514454949743187346021e-55",
+      "im": "5.795435551785783674193736785918346738325851250e-60",
+      "u_abs_35d": "4.9381176805224165147698341444785591e-54",
+      "u_abs": "4.94e-54",
+      "u_rel": null,
+      "numerical_zero": true,
+      "parts": {
+       "10x_alias": "4.938e-54",
+       "route_AB": "1.180e-97",
+       "master_AB": "1.159e-97",
+       "master_ser": "5.294e-66",
+       "half_ulp": "5.000e-100",
+       "dec_vs_mp": "1.946e-162"
+      }
+     },
+     "-3": {
+      "re": "-7.918455589045249241603999081968906952562156089e-55",
+      "im": "-1.527020124778879179301023406026193223358474849e-59",
+      "u_abs_35d": "2.2032463144730972163801778580774322e-53",
+      "u_abs": "2.21e-53",
+      "u_rel": null,
+      "numerical_zero": true,
+      "parts": {
+       "10x_alias": "2.203e-53",
+       "route_AB": "7.135e-76",
+       "master_AB": "7.142e-76",
+       "master_ser": "7.635e-65",
+       "half_ulp": "5.000e-100",
+       "dec_vs_mp": "1.946e-162"
+      }
+     },
+     "-2": {
+      "re": "-3.774899535591317182654176105547041141054557394e-54",
+      "im": "1.730063315533467556341239644281863082879744061e-59",
+      "u_abs_35d": "9.6220308287697213588674201676545392e-53",
+      "u_abs": "9.63e-53",
+      "u_rel": null,
+      "numerical_zero": true,
+      "parts": {
+       "10x_alias": "9.622e-53",
+       "route_AB": "1.522e-75",
+       "master_AB": "5.448e-75",
+       "master_ser": "4.830e-64",
+       "half_ulp": "5.000e-99",
+       "dec_vs_mp": "1.946e-162"
+      }
+     },
+     "-1": {
+      "re": "1.814851979028690121104939783556427166672960678e-8",
+      "im": "-3.060589603222558214065144935677869651931078390e-8",
+      "u_abs_35d": "5.1950474915512857831372927262871886e-52",
+      "u_abs": "5.20e-52",
+      "u_rel": "1.460e-44",
+      "numerical_zero": false,
+      "parts": {
+       "10x_alias": "4.195e-52",
+       "route_AB": "6.575e-77",
+       "master_AB": "1.702e-74",
+       "master_ser": "2.241e-63",
+       "half_ulp": "1.000e-52",
+       "dec_vs_mp": "1.946e-162"
+      }
+     },
+     "0": {
+      "re": "7.610049296497304851502600482958599014108045511e-8",
+      "im": "2.410494787143330850431866611883685595135141472e-7",
+      "u_abs_35d": "2.3458049319301015110967924601799921e-51",
+      "u_abs": "2.35e-51",
+      "u_rel": "9.280e-45",
+      "numerical_zero": false,
+      "parts": {
+       "10x_alias": "1.796e-51",
+       "route_AB": "1.912e-75",
+       "master_AB": "5.557e-74",
+       "master_ser": "7.743e-63",
+       "half_ulp": "5.500e-52",
+       "dec_vs_mp": "1.946e-162"
+      }
+     }
+    },
+    "raw|mu2=1": {
+     "-4": {
+      "re": "-8.985556982645278377976200798923586161991880179e-55",
+      "im": "1.879444423654925968946797394036906414125494288e-58",
+      "u_abs_35d": "6.4237762240092281745774296118868375e-53",
+      "u_abs": "6.45e-53",
+      "u_rel": null,
+      "numerical_zero": true,
+      "parts": {
+       "10x_alias": "6.424e-53",
+       "route_AB": "1.191e-97",
+       "master_AB": "1.170e-97",
+       "master_ser": "5.294e-66",
+       "half_ulp": "5.005e-100",
+       "dec_vs_mp": "1.946e-162"
+      }
+     },
+     "-3": {
+      "re": "5.712320469177018613663047983498365847721101646e-54",
+      "im": "-1.821728606909621687501667469273476355888457258e-57",
+      "u_abs_35d": "6.2624036454522057376825394770094193e-52",
+      "u_abs": "6.29e-52",
+      "u_rel": null,
+      "numerical_zero": true,
+      "parts": {
+       "10x_alias": "6.262e-52",
+       "route_AB": "7.135e-76",
+       "master_AB": "7.142e-76",
+       "master_ser": "1.916e-64",
+       "half_ulp": "5.005e-99",
+       "dec_vs_mp": "1.946e-162"
+      }
+     },
+     "-2": {
+      "re": "-2.801797139773472167899477878427684760099008862e-53",
+      "im": "1.282033154843513784252400127989121543915579844e-56",
+      "u_abs_35d": "4.8111590231164006827497596008978133e-51",
+      "u_abs": "4.82e-51",
+      "u_rel": null,
+      "numerical_zero": true,
+      "parts": {
+       "10x_alias": "4.811e-51",
+       "route_AB": "1.401e-74",
+       "master_AB": "2.100e-74",
+       "master_ser": "3.401e-63",
+       "half_ulp": "5.005e-98",
+       "dec_vs_mp": "1.946e-162"
+      }
+     },
+     "-1": {
+      "re": "1.814851979028690121104939783556427166672960691e-8",
+      "im": "-3.060589603222558214065144935677869651931078390e-8",
+      "u_abs_35d": "3.1251533316536310082097869293099186e-50",
+      "u_abs": "3.14e-50",
+      "u_rel": "8.783e-43",
+      "numerical_zero": false,
+      "parts": {
+       "10x_alias": "3.115e-50",
+       "route_AB": "1.359e-73",
+       "master_AB": "3.050e-73",
+       "master_ser": "3.997e-62",
+       "half_ulp": "1.000e-52",
+       "dec_vs_mp": "1.946e-162"
+      }
+     },
+     "0": {
+      "re": "-3.190749614849214176379799498548527290420794318e-7",
+      "im": "9.074784224044987411578708374513358316977168908e-7",
+      "u_abs_35d": "1.7874145729199624134716024357385532e-49",
+      "u_abs": "1.79e-49",
+      "u_rel": "1.858e-43",
+      "numerical_zero": false,
+      "parts": {
+       "10x_alias": "1.777e-49",
+       "route_AB": "8.674e-73",
+       "master_AB": "2.947e-72",
+       "master_ser": "3.520e-61",
+       "half_ulp": "1.000e-51",
+       "dec_vs_mp": "1.946e-162"
+      }
+     }
+    },
+    "exp|mu2=1": {
+     "-4": {
+      "re": "-7.903034888783808766716768712183939786210411900e-55",
+      "im": "1.740977283894584593655126928474762382771273060e-58",
+      "u_abs_35d": "5.9033494225049872294165209536413825e-53",
+      "u_abs": "5.91e-53",
+      "u_rel": null,
+      "numerical_zero": true,
+      "parts": {
+       "10x_alias": "5.903e-53",
+       "route_AB": "1.191e-97",
+       "master_AB": "1.170e-97",
+       "master_ser": "5.294e-66",
+       "half_ulp": "5.005e-100",
+       "dec_vs_mp": "1.946e-162"
+      }
+     },
+     "-3": {
+      "re": "4.738226669878553450199032945587328586084094221e-54",
+      "im": "-1.612797325036122177626991776024944293583547438e-57",
+      "u_abs_35d": "5.5510845824709734416355067632596752e-52",
+      "u_abs": "5.57e-52",
+      "u_rel": null,
+      "numerical_zero": true,
+      "parts": {
+       "10x_alias": "5.551e-52",
+       "route_AB": "7.135e-76",
+       "master_AB": "7.142e-76",
+       "master_ser": "1.855e-64",
+       "half_ulp": "5.005e-99",
+       "dec_vs_mp": "1.946e-162"
+      }
+     },
+     "-2": {
+      "re": "-2.199777429773690595358951236597929561183661860e-53",
+      "im": "1.083940718547688328891069320624714414101233072e-56",
+      "u_abs_35d": "4.1298439592917533604655316746562824e-51",
+      "u_abs": "4.14e-51",
+      "u_rel": null,
+      "numerical_zero": true,
+      "parts": {
+       "10x_alias": "4.130e-51",
+       "route_AB": "1.319e-74",
+       "master_AB": "2.017e-74",
+       "master_ser": "3.183e-63",
+       "half_ulp": "5.005e-98",
+       "dec_vs_mp": "1.946e-162"
+      }
+     },
+     "-1": {
+      "re": "1.814851979028690121104939783556427166672960688e-8",
+      "im": "-3.060589603222558214065144935677869651931078390e-8",
+      "u_abs_35d": "2.6098545702475337312103457755842793e-50",
+      "u_abs": "2.61e-50",
+      "u_rel": "7.335e-43",
+      "numerical_zero": false,
+      "parts": {
+       "10x_alias": "2.600e-50",
+       "route_AB": "1.202e-73",
+       "master_AB": "2.812e-73",
+       "master_ser": "3.617e-62",
+       "half_ulp": "1.000e-52",
+       "dec_vs_mp": "1.946e-162"
+      }
+     },
+     "0": {
+      "re": "-2.981237416494632548472808913594547822012088996e-7",
+      "im": "8.721460171482021895689498475777125176435519455e-7",
+      "u_abs_35d": "1.4582918997327180467472691758968917e-49",
+      "u_abs": "1.47e-49",
+      "u_rel": "1.582e-43",
+      "numerical_zero": false,
+      "parts": {
+       "10x_alias": "1.448e-49",
+       "route_AB": "7.196e-73",
+       "master_AB": "2.608e-72",
+       "master_ser": "3.081e-61",
+       "half_ulp": "1.000e-51",
+       "dec_vs_mp": "1.946e-162"
+      }
+     }
+    }
+   },
+   "eps1_beyond_science_orders": {
+    "raw|mu=mt": {
+     "re": "-5.886647370802911656591302257095177863310615223e-7",
+     "im": "-1.355555417332159777136287530585026261773025203e-7",
+     "u_abs_35d": "1.1049194681436382385210763210325076e-50",
+     "u_abs": "1.11e-50",
+     "u_rel": "1.829e-44",
+     "numerical_zero": false,
+     "parts": {
+      "10x_alias": "1.005e-50",
+      "route_AB": "5.560e-75",
+      "master_AB": "2.061e-73",
+      "master_ser": "3.458e-62",
+      "half_ulp": "1.000e-51",
+      "dec_vs_mp": "1.946e-162"
+     }
+    },
+    "exp|mu=mt": {
+     "re": "-5.129053160758906488760744695260702799849782557e-7",
+     "im": "1.631139463198909790623235445040669321858557115e-7",
+     "u_abs_35d": "8.6701311449918481802199326655148280e-51",
+     "u_abs": "8.68e-51",
+     "u_rel": "1.611e-44",
+     "numerical_zero": false,
+     "parts": {
+      "10x_alias": "7.670e-51",
+      "route_AB": "7.386e-75",
+      "master_AB": "1.291e-73",
+      "master_ser": "2.402e-62",
+      "half_ulp": "1.000e-51",
+      "dec_vs_mp": "1.946e-162"
+     }
+    },
+    "raw|mu2=1": {
+     "re": "2.132421882136737756196105863774639661061723201e-6",
+     "im": "-1.234121259153718923602348777720257428193569976e-5",
+     "u_abs_35d": "9.7845273417404452835774936753598312e-49",
+     "u_abs": "9.82e-49",
+     "u_rel": "7.813e-44",
+     "numerical_zero": false,
+     "parts": {
+      "10x_alias": "9.235e-49",
+      "route_AB": "4.083e-72",
+      "master_AB": "2.144e-71",
+      "master_ser": "2.486e-60",
+      "half_ulp": "5.500e-50",
+      "dec_vs_mp": "1.946e-162"
+     }
+    },
+    "exp|mu2=1": {
+     "re": "1.776165122330660113836732243539940198485958187e-6",
+     "im": "-1.131398548738575919350538064368695206199992604e-5",
+     "u_abs_35d": "7.9283201531836421885810378302599963e-49",
+     "u_abs": "7.94e-49",
+     "u_rel": "6.923e-44",
+     "numerical_zero": false,
+     "parts": {
+      "10x_alias": "7.378e-49",
+      "route_AB": "3.169e-72",
+      "master_AB": "1.823e-71",
+      "master_ser": "2.105e-60",
+      "half_ulp": "5.500e-50",
+      "dec_vs_mp": "1.946e-162"
+     }
+    }
+   },
+   "eps1_status": "released: maximal R(eps) pole order 2, so eps^+1 needs master orders only through eps^+3 (certified)",
+   "vanishing_orders_m8_to_m5": {
+    "raw|mu=mt": {
+     "-8": {
+      "re": "0.000000000000000000000000000000000000000000000e-123",
+      "im": "0.000000000000000000000000000000000000000000000e-123",
+      "u_abs_35d": "1.9462641278481333569365830660005270e-162",
+      "u_abs": "1.95e-162",
+      "u_rel": null,
+      "numerical_zero": true,
+      "parts": {
+       "10x_alias": "0.000e-165",
+       "route_AB": "0.000e+3",
+       "master_AB": "0.000e-165",
+       "master_ser": "0.000e-165",
+       "half_ulp": "0.000e+3",
+       "dec_vs_mp": "1.946e-162"
+      }
+     },
+     "-7": {
+      "re": "0.000000000000000000000000000000000000000000000e-282",
+      "im": "0.000000000000000000000000000000000000000000000e-282",
+      "u_abs_35d": "1.9462641278481333569365830660005270e-162",
+      "u_abs": "1.95e-162",
+      "u_rel": null,
+      "numerical_zero": true,
+      "parts": {
+       "10x_alias": "0.000e-324",
+       "route_AB": "0.000e+3",
+       "master_AB": "0.000e-324",
+       "master_ser": "0.000e-324",
+       "half_ulp": "0.000e+3",
+       "dec_vs_mp": "1.946e-162"
+      }
+     },
+     "-6": {
+      "re": "-5.788763269538624248598512771168662791965074592e-57",
+      "im": "3.520031193516870594439528841743477879558617587e-61",
+      "u_abs_35d": "1.7310588883851867599598134693319954e-55",
+      "u_abs": "1.74e-55",
+      "u_rel": null,
+      "numerical_zero": true,
+      "parts": {
+       "10x_alias": "1.731e-55",
+       "route_AB": "1.866e-120",
+       "master_AB": "5.261e-120",
+       "master_ser": "1.749e-116",
+       "half_ulp": "5.000e-102",
+       "dec_vs_mp": "1.946e-162"
+      }
+     },
+     "-5": {
+      "re": "-2.225246879619154871577790377473805371230995590e-56",
+      "im": "-4.939245779019753292465615784001941394907366420e-60",
+      "u_abs_35d": "1.0385385778468218569428056874411266e-54",
+      "u_abs": "1.04e-54",
+      "u_rel": null,
+      "numerical_zero": true,
+      "parts": {
+       "10x_alias": "1.039e-54",
+       "route_AB": "5.378e-101",
+       "master_AB": "4.941e-101",
+       "master_ser": "1.037e-115",
+       "half_ulp": "5.000e-101",
+       "dec_vs_mp": "1.946e-162"
+      }
+     }
+    },
+    "exp|mu=mt": {
+     "-8": {
+      "re": "0.000000000000000000000000000000000000000000000e-123",
+      "im": "0.000000000000000000000000000000000000000000000e-123",
+      "u_abs_35d": "1.9462641278481333569365830660005270e-162",
+      "u_abs": "1.95e-162",
+      "u_rel": null,
+      "numerical_zero": true,
+      "parts": {
+       "10x_alias": "0.000e-165",
+       "route_AB": "0.000e+3",
+       "master_AB": "0.000e-165",
+       "master_ser": "0.000e-165",
+       "half_ulp": "0.000e+3",
+       "dec_vs_mp": "1.946e-162"
+      }
+     },
+     "-7": {
+      "re": "0.000000000000000000000000000000000000000000000e-123",
+      "im": "0.000000000000000000000000000000000000000000000e-123",
+      "u_abs_35d": "1.9462641278481333569365830660005270e-162",
+      "u_abs": "1.95e-162",
+      "u_rel": null,
+      "numerical_zero": true,
+      "parts": {
+       "10x_alias": "0.000e-165",
+       "route_AB": "0.000e+3",
+       "master_AB": "0.000e-165",
+       "master_ser": "0.000e-165",
+       "half_ulp": "0.000e+3",
+       "dec_vs_mp": "1.946e-162"
+      }
+     },
+     "-6": {
+      "re": "-5.788763269538624248598512771168662791965074592e-57",
+      "im": "3.520031193516870594439528841743477879558617587e-61",
+      "u_abs_35d": "1.7310588883851867599598134693319954e-55",
+      "u_abs": "1.74e-55",
+      "u_rel": null,
+      "numerical_zero": true,
+      "parts": {
+       "10x_alias": "1.731e-55",
+       "route_AB": "1.866e-120",
+       "master_AB": "5.261e-120",
+       "master_ser": "1.749e-116",
+       "half_ulp": "5.000e-102",
+       "dec_vs_mp": "1.946e-162"
+      }
+     },
+     "-5": {
+      "re": "-2.893519847536016527390261042979221462165821461e-56",
+      "im": "-4.532882349851757943128234458037091035337104570e-60",
+      "u_abs_35d": "8.3869971639822906995511794927961947e-55",
+      "u_abs": "8.39e-55",
+      "u_rel": null,
+      "numerical_zero": true,
+      "parts": {
+       "10x_alias": "8.387e-55",
+       "route_AB": "5.378e-101",
+       "master_AB": "4.941e-101",
+       "master_ser": "8.354e-116",
+       "half_ulp": "5.000e-101",
+       "dec_vs_mp": "1.946e-162"
+      }
+     }
+    },
+    "raw|mu2=1": {
+     "-8": {
+      "re": "0.000000000000000000000000000000000000000000000e-123",
+      "im": "0.000000000000000000000000000000000000000000000e-123",
+      "u_abs_35d": "1.9462641278481333569365830660005270e-162",
+      "u_abs": "1.95e-162",
+      "u_rel": null,
+      "numerical_zero": true,
+      "parts": {
+       "10x_alias": "0.000e-165",
+       "route_AB": "0.000e+3",
+       "master_AB": "0.000e-165",
+       "master_ser": "0.000e-165",
+       "half_ulp": "0.000e+3",
+       "dec_vs_mp": "1.946e-162"
+      }
+     },
+     "-7": {
+      "re": "0.000000000000000000000000000000000000000000000e-281",
+      "im": "0.000000000000000000000000000000000000000000000e-281",
+      "u_abs_35d": "1.9462641278481333569365830660005270e-162",
+      "u_abs": "1.95e-162",
+      "u_rel": null,
+      "numerical_zero": true,
+      "parts": {
+       "10x_alias": "0.000e-323",
+       "route_AB": "0.000e+3",
+       "master_AB": "0.000e-323",
+       "master_ser": "0.000e-323",
+       "half_ulp": "0.000e+3",
+       "dec_vs_mp": "1.946e-162"
+      }
+     },
+     "-6": {
+      "re": "-5.788763269538624248598512771168662791965074592e-57",
+      "im": "3.520031193516870594439528841743477879558617587e-61",
+      "u_abs_35d": "1.7310588883851867599598134693319954e-55",
+      "u_abs": "1.74e-55",
+      "u_rel": null,
+      "numerical_zero": true,
+      "parts": {
+       "10x_alias": "1.731e-55",
+       "route_AB": "1.866e-120",
+       "master_AB": "5.261e-120",
+       "master_ser": "1.749e-116",
+       "half_ulp": "5.000e-102",
+       "dec_vs_mp": "1.946e-162"
+      }
+     },
+     "-5": {
+      "re": "9.711239009806693310208909606900607485727421171e-56",
+      "im": "-1.219758416933740992490157560297553444859054312e-59",
+      "u_abs_35d": "4.6079987600770477633389816538357735e-54",
+      "u_abs": "4.62e-54",
+      "u_rel": null,
+      "numerical_zero": true,
+      "parts": {
+       "10x_alias": "4.608e-54",
+       "route_AB": "5.378e-101",
+       "master_AB": "4.941e-101",
+       "master_ser": "4.643e-115",
+       "half_ulp": "5.005e-101",
+       "dec_vs_mp": "1.946e-162"
+      }
+     }
+    },
+    "exp|mu2=1": {
+     "-8": {
+      "re": "0.000000000000000000000000000000000000000000000e-123",
+      "im": "0.000000000000000000000000000000000000000000000e-123",
+      "u_abs_35d": "1.9462641278481333569365830660005270e-162",
+      "u_abs": "1.95e-162",
+      "u_rel": null,
+      "numerical_zero": true,
+      "parts": {
+       "10x_alias": "0.000e-165",
+       "route_AB": "0.000e+3",
+       "master_AB": "0.000e-165",
+       "master_ser": "0.000e-165",
+       "half_ulp": "0.000e+3",
+       "dec_vs_mp": "1.946e-162"
+      }
+     },
+     "-7": {
+      "re": "0.000000000000000000000000000000000000000000000e-281",
+      "im": "0.000000000000000000000000000000000000000000000e-281",
+      "u_abs_35d": "1.9462641278481333569365830660005270e-162",
+      "u_abs": "1.95e-162",
+      "u_rel": null,
+      "numerical_zero": true,
+      "parts": {
+       "10x_alias": "0.000e-323",
+       "route_AB": "0.000e+3",
+       "master_AB": "0.000e-323",
+       "master_ser": "0.000e-323",
+       "half_ulp": "0.000e+3",
+       "dec_vs_mp": "1.946e-162"
+      }
+     },
+     "-6": {
+      "re": "-5.788763269538624248598512771168662791965074592e-57",
+      "im": "3.520031193516870594439528841743477879558617587e-61",
+      "u_abs_35d": "1.7310588883851867599598134693319954e-55",
+      "u_abs": "1.74e-55",
+      "u_rel": null,
+      "numerical_zero": true,
+      "parts": {
+       "10x_alias": "1.731e-55",
+       "route_AB": "1.866e-120",
+       "master_AB": "5.261e-120",
+       "master_ser": "1.749e-116",
+       "half_ulp": "5.000e-102",
+       "dec_vs_mp": "1.946e-162"
+      }
+     },
+     "-5": {
+      "re": "9.042966041889831654396438941395191394792595299e-56",
+      "im": "-1.179122074016941457556419427701068408902028127e-59",
+      "u_abs_35d": "4.4081598986284549763512939156742665e-54",
+      "u_abs": "4.43e-54",
+      "u_rel": null,
+      "numerical_zero": true,
+      "parts": {
+       "10x_alias": "4.408e-54",
+       "route_AB": "5.378e-101",
+       "master_AB": "4.941e-101",
+       "master_ser": "4.441e-115",
+       "half_ulp": "5.005e-101",
+       "dec_vs_mp": "1.946e-162"
+      }
+     }
+    }
+   },
+   "producer_checks": {
+    "dec_vs_mpmath_abs_max": "1.946e-162",
+    "printed_shortfalls": 0,
+    "R_pole_order_max": 2,
+    "R_pole_order": 2,
+    "master_order_needed_science": 2,
+    "orders_contracted": [
+     -8,
+     1
+    ],
+    "transport_violations": 0,
+    "transport_worst_ratio": "5.398e-3",
+    "zero_floor_violations": 0,
+    "componentwise_or_print_violations": 0
+   }
+  }
+ ]
+}
