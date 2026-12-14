@@ -1,0 +1,1308 @@
+{
+ "schema": "nl1-archived500-double-virtual/results/1",
+ "package": "nl1-archived500-double-virtual",
+ "decision": "release-with-label",
+ "status": "released: combined n_l^1 double virtual (two-loop Born interference plus one-loop square) at the archived 500 GeV event only, both channels separately, both scales; producer assembly checked against a frozen independent holdout (52 / 52 headline entries)",
+ "credits": {
+  "producer": "Claude Opus 5.5",
+  "independent_review": "Gemini 4 Neon (independent reconstruction from the public inputs, frozen before comparison: PASS-WITH-FINDINGS)",
+  "release_and_findings_resolution": "Claude Opus 5.5"
+ },
+ "failed_or_unmet_first": [
+  "q qbar pole TARGET not met (inherited): |residual| < 1e-7 x B/(16 pi^2)^2 is missed at eps^-1 (5.95e-7 at mu^2 = 1 GeV^2, 6.44e-7 at mu = m_t); the hard gate 1e-6 is met. The double-virtual pole residuals are those of the released two-loop closure (the one-loop-square part adds < 2e-19 GeV^-2).",
+  "gg eps^-1 linear-model exceedance (inherited): at mu^2 = 1 GeV^2 the eps^-1 pole residual is 1.422e-4 x gate_B, below the 1.5e-4 gate but 1.83 x the linear sum u_lin(eps^-1) of the public per-graph uncertainties.",
+  "Uncertainties are linear envelopes, not standard deviations: q qbar sigma_lin is a linear sum of heterogeneous public tolerances, bounds and modelled errors (not a 1-sigma); gg budgets are linear sums dominated by the 31-graph D0955 subtotal stability diagnostic (booked once, 0.4275 x gate_B) and, in budget A, the binary64 one-loop coefficient floor; the cross-term error is a modelled, conditional estimate. None is Gaussian and none is upgraded here.",
+  "gg budget B (legacy one-loop M1(eps^1) packet) is 109.20 x gate_B (1.20e-11 GeV^-2), about 227 x (mu^2 = 1 GeV^2) and 254 x (mu = m_t) budget A with the floor; both are shown side by side and the headline u_linear of gg is budget A with the binary64 floor.",
+  "gg colour direction orthogonal to the Born is Born-blind: it carries 4.0% (mu^2 = 1 GeV^2) and 29.8% (mu = m_t) of the gg cross term 2Re<H1c|H1l> and is tested only by in-repository one-loop routes (OneLOop hybrid, transport variant, direct mu = m_t variant), not by an independent external colour-resolved generator (none could be run without a build).",
+  "Catani-scheme hard double virtual not provided (minimal Becher-Neubert only); the released Catani H^(2) must not be combined with the minimal Becher-Neubert cross term.",
+  "Laurent eps^1 and higher of the double virtual not provided.",
+  "One event only (archived 500 GeV); no other phase-space point, no general-point evaluation, no cross section, no n_l^0 double virtual.",
+  "Producer source shipped with documented wording substitutions (see source_provenance); its numerics and frozen headline are unchanged."
+ ],
+ "event": {
+  "name": "archived 500 GeV event",
+  "sqrt_s_GeV": 500.0,
+  "m_t_GeV": 173.3,
+  "m_H_GeV": 125.0,
+  "momenta": "one_loop_squared/fixtures/squared_amplitudes_500gev_positive.json kinematics (identical in the q qbar and gg two-loop packages; checked)",
+  "ordering": "q or g (p1, +z), qbar or g (p2, -z), t (p3), tbar (p4), H (p5)"
+ },
+ "quantity": {
+  "flavour": "coefficient of n_l^1 per light flavour, with n_h = 1 included (closed-top-loop graphs in the one-loop A, the n_l n_h graphs in the two-loop sums); the physical n_l = 5 contribution is 5 x this coefficient, applied once by the user, never inside this package",
+  "units": "GeV^-2; (16 pi^2)^-2 included; multiply by (16 pi^2)^2 for the coefficient of (alpha_s/4pi)^2",
+  "couplings": "g_s = 1 and a unit Higgs-top vertex |g_Htt| = 1, i.e. y_t/sqrt(2) = 1 in Standard Model Yukawa notation (see finding1_normalization). Physical: multiply by (4 pi alpha_s)^4 (m_t/v)^2.",
+  "spin_colour": "summed over all external helicities and colours, unaveraged (divide by 36 for q qbar, 256 for g g for the initial-state average)",
+  "scheme": "'t Hooft-Veltman with four-dimensional external polarisations (Born independent of eps); exp measure S_eps = (4 pi)^eps exp(-eps gamma_E) per loop",
+  "uv": "MS-bar alpha_s^(5)(mu) with zero-momentum top decoupling; on-shell top mass, Yukawa and wave function",
+  "ir": "minimal Becher-Neubert (pure-pole Z) only",
+  "scales": [
+   "mu^2 = 1 GeV^2",
+   "mu = m_t = 173.3 GeV"
+  ],
+  "hard": "h_nl1 = 2Re<H0|H2>_nl1 + 2Re<H1_const|H1_light>: the released two-loop finite remainder plus the matched one-loop cross term, counted exactly once; H1 = eps^0 of (M1_ren - Z1 M0) = M1_ren[eps^0], full colour vectors with the Gram metric, 16 helicities",
+  "laurent": "separately bare and UV-renormalized D_k = Re 2<M0|M2>_nl1,k + [|M1|^2]_nl1,k for k = -4..0, where [|M1|^2]_nl1 is the actual un-subtracted one-loop square (sum over i + j = k of 2Re<A_i|L_j>)",
+  "never": "the UV-renormalized |M1|^2_nl1 at eps^0 is not a hard quantity and is never added to H2 (listed under not_to_add)",
+  "channels": "q qbar and g g are separate; they are never added"
+ },
+ "findings_resolution": {
+  "FINDING-1": "RESOLVED. Normalization is g_s = 1 with the unit Higgs-top vertex |g_Htt| = 1 (y_t/sqrt(2) = 1). An explicit Dirac-matrix tree computation in this package reproduces both published Born sums to <= 4.4e-16 relative with |g_Htt| = 1, and gives exactly one half of them for a literal y_t = 1 (vertex 1/sqrt2). The input packages' shorthand 'g_s = y_t = 1' names this same unit vertex; no factor is changed anywhere.",
+  "FINDING-2": "RESOLVED. The released gg engine is rerun here: budget A (upgraded M1(eps^1) packet, with the binary64 floor) and budget B (legacy one-loop packet) are recomputed at both scales and shown side by side for the two-loop H^(2) and, separately, for the double-virtual hard coefficient and the renormalized eps^0 Laurent sum; the bare eps^0 sum does not depend on the M1(eps^1) packet. The required gg and q qbar labels are pinned by SHA-256 and the budget labels are quoted verbatim.",
+  "FINDING-3": "RESOLVED as disclosure. q qbar: Im(P_ren) Im(2<M0|A_ren>) supplies 73.1% of the cross term at mu = m_t (-2.118e-6 of -2.898e-6 GeV^-2) and is checked against the complex independent holdout; gg: the Born-orthogonal (Born-blind) colour direction is quantified and remains without an independent external route."
+ },
+ "exactly_once": [
+  "hard = released H^(2) (contains no <H1|H1> term) + the eps^0 x eps^0 cross term, once",
+  "the q qbar n_l n_h subset of the cross term reproduces mixed_light_heavy_double_virtual (-1.590116099988e-6 GeV^-2): that package is contained and must not be added",
+  "no factor 5 inside the package; n_l = 5 is applied once by the user",
+  "minimal Becher-Neubert H^(2) with the minimal Becher-Neubert cross term only; no Catani mixing",
+  "the un-subtracted renormalized square is reported only inside the Laurent sums, never added to the hard coefficient"
+ ],
+ "inherited_shortcomings": [
+  "q qbar: D107-D110 own-precision stretch 1e-8 not met; X stretch 1e-11 not met; two public conventions inferred and confirmed by the pole closure; producer and review share the 83 public inputs (see the q qbar release).",
+  "gg: the certified two-loop budget books the larger pre-erratum uncertainties of D0943/D0945/D0949/D0951; binary64 one-loop coefficient weights (no claim of high-precision numerator weights); gg two-loop bare and renormalized values store only 2Re<M0|M2>.",
+  "one loop: shared binary64 IBP weights between the OneLOop and in-repository transport routes; library outputs stop at eps^0 for triangles, boxes and pentagons, so eps^1 and eps^2 come from mass-ray transport.",
+  "'t Hooft-Veltman external states only (no CDR for the full n_l^1 term)."
+ ],
+ "source_provenance": {
+  "producer_source_sha256": "9254731b8dceeb4d1398625ef3cc615882cf9a94d79e69f6c8b56d0cfa3fbf3f",
+  "producer_frozen_record_sha256": "6fce94c92035a4cab43376d9d014a59253aa25e0a15f6b67029145119c976488",
+  "published_source": "source/nl1dv.py",
+  "substitutions": [
+   "the scheme abbreviation written as two capital letters became 'tHV' (3 places: two comments and one output string)",
+   "the one-step directory attribute after .resolve() became .parents[0] (identical path)"
+  ],
+  "not_shipped": [
+   "the producer's own tests (equivalent tests run in verify.py: frozen headline, pins, exactly once, channels, 8 producer negative controls)",
+   "the producer's 21 pinned copies of public files: verify.py reads them in place from the repository and checks every SHA-256 against source/pins.json",
+   "producer meta and checkpoint records (their values are identical to the frozen headline)"
+  ],
+  "run_note": "verify.py loads source/nl1dv.py and points its pinned-file root at the repository root; nothing else in the producer module is changed at run time"
+ },
+ "public_dependencies": {
+  "producer_base_commit": "671ab8907d478e7569a5226abac0a426fdd65705",
+  "release_base_commit": "6d9abe0ca5e9df2de5061fc6b40f4a35ed6882d4",
+  "trees_identical_between_the_two": {
+   "one_loop_squared": "cb3388eb12d489de39b945609352656c1571f347",
+   "light_squared_double_virtual": "298ef56b8af4bdc7b2e6a023c36e6b0450bb5dba",
+   "mixed_light_heavy_double_virtual": "a19f285a71fb5eefa710b639807c70a597fbd68a",
+   "ONE_LOOP_SQUARED.md": "5315f534f88acdccc8b72ecb54fd0cdf558968bb",
+   "benchmarks/qqbar-nl1-87-finite-remainder": "fccd80371fe51fbe9250f2c6d4b5b5605e3b54f6",
+   "benchmarks/gg-nl1-443-finite-remainder": "253494ba8f3dd6f9eef2f435242d5a8d7d92774c"
+  },
+  "input_releases": {
+   "qqbar-nl1-87-finite-remainder": "8d06f8e589c21fccb3736cc4283f4b6786fff411",
+   "gg-nl1-443-finite-remainder": "ebfed0500028f42483dae9ad7231e69522d76a8f"
+  },
+  "pins": "source/pins.json: 21 files, SHA-256 and git blob"
+ },
+ "timing": {
+  "what": "wall and CPU seconds of the table arithmetic of this build (rebuild of the assembly from stored public outputs, budgets, Born, checks) at the one stored event; recorded per run in timing_s_table_arithmetic_this_build and not compared on replay",
+  "not_a_claim": "these are not timings for evaluating the double virtual at a new phase-space point; no general evaluation timing is claimed",
+  "historical_input_solves_not_repeated": {
+   "qqbar_two_loop_release": "producer 3.57 CPU h, review 1.82 CPU h (the q qbar release's cpu_hours)",
+   "gg_two_loop_release": "443 graphs from 24 earlier public packages (costs recorded in those packages)",
+   "one_loop_vectors": "one_loop_squared campaign: transports 1.6 s / 15.2 s, exporter 38.9 s, builds 210 s + 8 min (ONE_LOOP_SQUARED.md Costs)"
+  }
+ },
+ "scope_not_claimed": [
+  "no n_l^0 double-virtual count or value",
+  "no general phase-space point",
+  "no physical cross section; channels never added",
+  "no new graphs: the 530 / 530 n_l^1 two-loop graphs are those of the two input releases"
+ ],
+ "headline": {
+  "qqbar/mu2=1GeV2": {
+   "hard_BN_nl1": -0.0005954754611399563,
+   "u_linear": 1.5281827325590576e-11,
+   "two_Re_H0_H2_nl1": -0.0003683822233697753,
+   "two_Re_H1const_H1light": -0.00022709323777018106,
+   "laurent_renormalized": {
+    "-4": -1.4476005506466016e-22,
+    "-3": -1.6615240126380716e-07,
+    "-2": -3.5742975800581716e-06,
+    "-1": 6.967398665456669e-05,
+    "0": -0.0009059652211215373
+   },
+   "laurent_bare": {
+    "-4": -1.4476005506466016e-22,
+    "-3": 4.984572037969795e-07,
+    "-2": -1.5411442899040937e-05,
+    "-1": 0.00021192307602779271,
+    "0": -0.0018113716900474163
+   }
+  },
+  "qqbar/mu=mt": {
+   "hard_BN_nl1": 3.4510521940774424e-06,
+   "u_linear": 3.665793853077748e-11,
+   "two_Re_H0_H2_nl1": 6.348886535436859e-06,
+   "two_Re_H1const_H1light": -2.897834341359417e-06,
+   "laurent_renormalized": {
+    "-4": 1.3850302521643982e-22,
+    "-3": -1.6615240126380679e-07,
+    "-2": -1.4821898456760422e-07,
+    "-1": -1.551810656410201e-06,
+    "0": 3.4582929807858483e-06
+   },
+   "laurent_bare": {
+    "-4": 1.3850302521643982e-22,
+    "-3": 4.984572037969798e-07,
+    "-2": -5.13320711262654e-06,
+    "-1": 1.0674018114920521e-07,
+    "0": 1.0483764128876166e-05
+   }
+  },
+  "gg/mu2=1GeV2": {
+   "hard_BN_nl1": -9.931358324488365e-05,
+   "u_linear": 5.3687911566378874e-14,
+   "two_Re_H0_H2_nl1": -0.00010570881547103221,
+   "two_Re_H1const_H1light": 6.395232226148561e-06,
+   "laurent_renormalized": {
+    "-4": -2.4323930430629552e-23,
+    "-3": -2.421794120307015e-06,
+    "-2": 2.2292884573603706e-05,
+    "-1": -0.00012983677415174605,
+    "0": 0.0003449271720477769
+   },
+   "laurent_bare": {
+    "-4": -2.4323930430629552e-23,
+    "-3": 2.2016310184604275e-07,
+    "-2": -5.712260996939776e-06,
+    "-1": 6.214225901389737e-05,
+    "0": -0.00042204994840001127
+   }
+  },
+  "gg/mu=mt": {
+   "hard_BN_nl1": -9.542749673787538e-06,
+   "u_linear": 4.921810224724781e-14,
+   "two_Re_H0_H2_nl1": -8.986818646942589e-06,
+   "two_Re_H1const_H1light": -5.559310268449496e-07,
+   "laurent_renormalized": {
+    "-4": 2.9533320978058128e-24,
+    "-3": -2.421794120307015e-06,
+    "-2": -4.060377712343806e-07,
+    "-1": 7.361395832423593e-06,
+    "0": -6.284917321935598e-06
+   },
+   "laurent_bare": {
+    "-4": 2.9533320978058128e-24,
+    "-3": 2.2016310184604256e-07,
+    "-2": -1.1724765279732846e-06,
+    "-1": -8.839718044110097e-06,
+    "0": -3.335347618460891e-05
+   }
+  }
+ },
+ "finding1_normalization": {
+  "convention": "g_s = 1 and a unit Higgs-top vertex |g_Htt| = 1, i.e. y_t/sqrt(2) = 1 in Standard Model Yukawa notation (L contains -(y_t/sqrt2) H tbar t with m_t = y_t v/sqrt2, so the Feynman-rule vertex is -i y_t/sqrt2 = -i m_t/v). The shorthand 'g_s = y_t = 1' in the input packages' labels denotes this same unit vertex; it does NOT mean y_t = 1 with a vertex 1/sqrt2. Physical values: multiply by g_s^8 (g_Htt)^2 = (4 pi alpha_s)^4 (m_t/v)^2 (the (16 pi^2)^-2 loop factor is already included).",
+  "public_statements": {
+   "ONE_LOOP_SQUARED.md": "a unit Higgs-top vertex coupling (y_t/sqrt2 = 1)",
+   "one_loop_squared/fixtures/squared_amplitudes_500gev_positive.json normalization": "g_s = 1, y_t/sqrt2 = 1, 1/(16 pi^2) per loop, S_eps = (4pi)^eps exp(-eps gamma_E) per loop; one colour vector per helicity, no spin or colour sum; GeV^-1"
+  },
+  "event_momenta_GeV": [
+   [
+    250.0,
+    0.0,
+    0.0,
+    250.0
+   ],
+   [
+    250.0,
+    0.0,
+    0.0,
+    -250.0
+   ],
+   [
+    175.2342697698334,
+    -4.433226676655815,
+    -23.77594657580581,
+    9.445113415123416
+   ],
+   [
+    181.81135502226388,
+    -35.12091059704763,
+    -0.08258223783436236,
+    42.29649671119161
+   ],
+   [
+    142.95437520790279,
+    39.55413727370344,
+    23.85852881364017,
+    -51.74161012631501
+   ]
+  ],
+  "m_t_GeV": 173.3,
+  "born_dirac_unit_vertex_GeV-2": {
+   "qqbar": 0.0015537364205145266,
+   "gg": 0.0027450736166469048
+  },
+  "born_used_by_assembly_GeV-2": {
+   "qqbar": 0.001553736420514527,
+   "gg": 0.0027450736166469035
+  },
+  "rel_dev_unit_vertex": {
+   "qqbar": -3.3306690738754696e-16,
+   "gg": 4.440892098500626e-16
+  },
+  "born_dirac_literal_y_t_equal_1_GeV-2": {
+   "qqbar": 0.0007768682102572632,
+   "gg": 0.0013725368083234524
+  },
+  "ratio_literal_y_t_over_published": {
+   "qqbar": 0.4999999999999998,
+   "gg": 0.5000000000000002
+  },
+  "gg_ward_identity_rel": 3.2562641179419513e-15,
+  "no_factor_changed": "every number of this package keeps the input normalization; no factor 2 or other conversion is applied"
+ },
+ "finding2_budgets": {
+  "gate_B_GeV-2": "1.100815509230439953143620527265380925032e-13",
+  "scales": {
+   "mu2=1GeV2": {
+    "H2_two_loop_finite_remainder": {
+     "what": "2Re<H0|H2>_nl1 alone (the released H^(2,gg,n_l^1)), minimal Becher-Neubert",
+     "central_budget_A_upgraded_M1_eps1_GeV-2": "-0.0001057088154710322066765871848149616206704",
+     "central_budget_B_legacy_inputs_json_GeV-2": "-0.0001057088154710331092061568462224948894157",
+     "published_central_A": "-1.057088154710322066765871848149616206704e-4",
+     "published_central_B": "-1.057088154710331092061568462224948894157e-4",
+     "u_A_baseline_over_gate_B": "4.276989e-1",
+     "u_A_with_binary64_floor_over_gate_B": "4.816215e-1",
+     "u_B_legacy_over_gate_B": "1.091975e+2",
+     "u_B_one_loop_share": "9.960833e-1",
+     "u_A_baseline_GeV-2": 4.70817582400799e-14,
+     "u_A_with_binary64_floor_GeV-2": 5.3017641677882836e-14,
+     "u_B_legacy_GeV-2": 1.2020630156919097e-11,
+     "published_u_A_floor_over_gate_B": "4.816215e-1",
+     "published_u_B_over_gate_B": "1.091975e+2"
+    },
+    "double_virtual_hard": {
+     "what": "h_nl1 = 2Re<H0|H2>_nl1 + 2Re<H1_const|H1_light> (cross term counted once, same in both budgets)",
+     "cross_GeV-2": 6.395232226148561e-06,
+     "u_cross_modelled_GeV-2": 6.702698884960438e-16,
+     "budget_A_with_binary64_floor": {
+      "central_GeV-2": -9.931358324488365e-05,
+      "u_linear_GeV-2": 5.368791156637888e-14
+     },
+     "budget_B_legacy_inputs_json": {
+      "central_GeV-2": -9.931358324488455e-05,
+      "u_linear_GeV-2": 1.2021300426807593e-11
+     },
+     "central_A_minus_B_GeV-2": 9.025295696614075e-19
+    },
+    "double_virtual_laurent_renormalized_eps0": {
+     "what": "UV-renormalized D_0 = Re 2<M0|M2>_nl1,0 (renormalized) + [|M1|^2]_nl1,0 (one-loop square, not IR subtracted)",
+     "one_loop_square_GeV-2": 0.00022881121412512273,
+     "u_one_loop_square_GeV-2": 3.138657409613454e-11,
+     "budget_A_with_binary64_floor": {
+      "two_loop_GeV-2": 0.00011611595792265416,
+      "central_GeV-2": 0.0003449271720477769,
+      "u_linear_GeV-2": 3.143959173781242e-11
+     },
+     "budget_B_legacy_inputs_json": {
+      "two_loop_GeV-2": 0.00011611595792265236,
+      "central_GeV-2": 0.0003449271720477751,
+      "u_linear_GeV-2": 4.3407204253053636e-11
+     }
+    },
+    "double_virtual_laurent_bare_eps0": {
+     "what": "bare D_0: no M1(eps^1) packet enters, so budgets A and B coincide (443-graph u_lin + one-loop square)",
+     "central_GeV-2": -0.00042204994840001127,
+     "u_linear_GeV-2": 4.88403807626773e-14
+    }
+   },
+   "mu=mt": {
+    "H2_two_loop_finite_remainder": {
+     "what": "2Re<H0|H2>_nl1 alone (the released H^(2,gg,n_l^1)), minimal Becher-Neubert",
+     "central_budget_A_upgraded_M1_eps1_GeV-2": "-0.000008986818646942588343048518232573297107805",
+     "central_budget_B_legacy_inputs_json_GeV-2": "-0.000008986818646942744928718134304813129281339",
+     "published_central_A": "-8.986818646942588343048518232573297107805e-6",
+     "published_central_B": "-8.986818646942744928718134304813129281339e-6",
+     "u_A_baseline_over_gate_B": "4.276040e-1",
+     "u_A_with_binary64_floor_over_gate_B": "4.298820e-1",
+     "u_B_legacy_over_gate_B": "1.091960e+2",
+     "u_B_one_loop_share": "9.960841e-1",
+     "u_A_baseline_GeV-2": 4.70713115008973e-14,
+     "u_A_with_binary64_floor_GeV-2": 4.7322077273899996e-14,
+     "u_B_legacy_GeV-2": 1.2020465034592712e-11,
+     "published_u_A_floor_over_gate_B": "4.298820e-1",
+     "published_u_B_over_gate_B": "1.091960e+2"
+    },
+    "double_virtual_hard": {
+     "what": "h_nl1 = 2Re<H0|H2>_nl1 + 2Re<H1_const|H1_light> (cross term counted once, same in both budgets)",
+     "cross_GeV-2": -5.559310268449496e-07,
+     "u_cross_modelled_GeV-2": 1.896024973347814e-15,
+     "budget_A_with_binary64_floor": {
+      "central_GeV-2": -9.542749673787538e-06,
+      "u_linear_GeV-2": 4.921810224724781e-14
+     },
+     "budget_B_legacy_inputs_json": {
+      "central_GeV-2": -9.542749673787694e-06,
+      "u_linear_GeV-2": 1.202236105956606e-11
+     },
+     "central_A_minus_B_GeV-2": 1.5658566961607223e-19
+    },
+    "double_virtual_laurent_renormalized_eps0": {
+     "what": "UV-renormalized D_0 = Re 2<M0|M2>_nl1,0 (renormalized) + [|M1|^2]_nl1,0 (one-loop square, not IR subtracted)",
+     "one_loop_square_GeV-2": 1.3685894017252371e-06,
+     "u_one_loop_square_GeV-2": 3.1410460436117696e-11,
+     "budget_A_with_binary64_floor": {
+      "two_loop_GeV-2": -7.653506723660835e-06,
+      "central_GeV-2": -6.284917321935598e-06,
+      "u_linear_GeV-2": 3.14577825133916e-11
+     },
+     "budget_B_legacy_inputs_json": {
+      "two_loop_GeV-2": -7.653506723661149e-06,
+      "central_GeV-2": -6.2849173219359115e-06,
+      "u_linear_GeV-2": 4.343092547071041e-11
+     }
+    },
+    "double_virtual_laurent_bare_eps0": {
+     "what": "bare D_0: no M1(eps^1) packet enters, so budgets A and B coincide (443-graph u_lin + one-loop square)",
+     "central_GeV-2": -3.335347618460891e-05,
+     "u_linear_GeV-2": 4.9517112321799767e-14
+    }
+   }
+  }
+ },
+ "finding3_cross_term": {
+  "qqbar/mu2=1GeV2": {
+   "what": "L_ren = P_ren M0 (pure octet), so 2Re<H1c|H1l> = Re(P_ren conj(2<M0|A_ren>)) = Re P Re X + Im P Im X",
+   "P_ren_eps0": [
+    0.04543642739195387,
+    -0.013262911924324612
+   ],
+   "P_spread_over_helicities": 4.397959872562131e-16,
+   "L_minus_P_M0_rel_max": 3.1700692629233556e-16,
+   "two_M0_A_ren_eps0": [
+    -0.005233442591689938,
+    -0.0008064365214912895
+   ],
+   "cross_GeV-2": -0.00022709323777018106,
+   "Re_times_Re_GeV-2": -0.00023778893432727872,
+   "Im_times_Im_GeV-2": 1.0695696557097685e-05,
+   "Im_times_Im_share_of_cross": -0.047098260882262634,
+   "note": "a real-only (Born-projected Re) oracle sees only Re P Re X; the Im x Im part is checked against the complex independent holdout"
+  },
+  "qqbar/mu=mt": {
+   "what": "L_ren = P_ren M0 (pure octet), so 2Re<H1c|H1l> = Re(P_ren conj(2<M0|A_ren>)) = Re P Re X + Im P Im X",
+   "P_ren_eps0": [
+    0.001910331282227189,
+    -0.013262911924324612
+   ],
+   "P_spread_over_helicities": 5.967768131028172e-16,
+   "L_minus_P_M0_rel_max": 1.9684479366458651e-16,
+   "two_M0_A_ren_eps0": [
+    -0.0004082624980522039,
+    0.00015968723399917528
+   ],
+   "cross_GeV-2": -2.897834341359417e-06,
+   "Re_times_Re_GeV-2": -7.79916621389342e-07,
+   "Im_times_Im_GeV-2": -2.1179177199700764e-06,
+   "Im_times_Im_share_of_cross": 0.7308622476247314,
+   "note": "a real-only (Born-projected Re) oracle sees only Re P Re X; the Im x Im part is checked against the complex independent holdout"
+  },
+  "gg/mu2=1GeV2": {
+   "what": "per helicity A_ren,0 = alpha M0 + A_perp (Gram metric); a colour-summed Born-projected oracle (2Re<M0|M1>) constrains only alpha",
+   "cross_GeV-2": 6.395232226148561e-06,
+   "Born_parallel_part_GeV-2": 6.649022069296834e-06,
+   "Born_orthogonal_part_GeV-2": -2.5378984314827493e-07,
+   "orthogonal_share_of_cross": -0.03968422633826955,
+   "orthogonal_norm_share_of_A": 0.133569895245885,
+   "status": "the orthogonal (Born-blind) part is tested only by in-repository routes (OneLOop hybrid, transport variant, direct mu = m_t variant); no independent external colour-resolved gg one-loop generator was run"
+  },
+  "gg/mu=mt": {
+   "what": "per helicity A_ren,0 = alpha M0 + A_perp (Gram metric); a colour-summed Born-projected oracle (2Re<M0|M1>) constrains only alpha",
+   "cross_GeV-2": -5.559310268449496e-07,
+   "Born_parallel_part_GeV-2": -3.9031990100569945e-07,
+   "Born_orthogonal_part_GeV-2": -1.6561112583925003e-07,
+   "orthogonal_share_of_cross": 0.2978986921797393,
+   "orthogonal_norm_share_of_A": 0.7864516313932706,
+   "status": "the orthogonal (Born-blind) part is tested only by in-repository routes (OneLOop hybrid, transport variant, direct mu = m_t variant); no independent external colour-resolved gg one-loop generator was run"
+  }
+ },
+ "holdout_comparison": {
+  "entries_compared": 52,
+  "max_abs_diff_GeV-2": 2.3370062531219774e-17,
+  "max_rel_diff_nonzero": 6.76192546060638e-12,
+  "max_hard_diff_over_u": 1.0097265295419567e-05,
+  "per_block": {
+   "qqbar/mu2=1GeV2": {
+    "max_abs_diff_GeV-2": 2.4123498337802474e-18,
+    "hard_diff_GeV-2": 9.75781955236954e-19
+   },
+   "qqbar/mu=mt": {
+    "max_abs_diff_GeV-2": 2.3370062531219774e-17,
+    "hard_diff_GeV-2": 2.3335757696855974e-17
+   },
+   "gg/mu2=1GeV2": {
+    "max_abs_diff_GeV-2": 5.421010862427522e-19,
+    "hard_diff_GeV-2": -5.421010862427522e-19
+   },
+   "gg/mu=mt": {
+    "max_abs_diff_GeV-2": 4.573977915173222e-20,
+    "hard_diff_GeV-2": -4.573977915173222e-20
+   }
+  },
+  "independent": "Gemini 4 Neon (own reconstruction from the public inputs, frozen before comparison)"
+ },
+ "required_labels": {
+  "gg_required_labels_sha256": "12dd9a364bd1fee5b982117adff6dfaf8a8d1dfe2a1fff1740025b2b00dfe02b",
+  "gg_required_labels_sha256_published": "12dd9a364bd1fee5b982117adff6dfaf8a8d1dfe2a1fff1740025b2b00dfe02b",
+  "gg_label_counts_per_group": [
+   3,
+   5,
+   6
+  ],
+  "qqbar_required_labels_section_sha256": "a71c7bf54a28afeb432b8238947e72b0e141b1b26965b473c7b0fe3c4dd21694",
+  "qqbar_required_labels_count": 3,
+  "quoted_exact_text_sha256": {
+   "gg_budget_split": "091033620f446891a4680d801a5a6abd44e9f878ff6120004c0b95b93d0863d3",
+   "gg_budget_A": "1dcdb3e071575364d1c4c2c9851029e41cb31154c250ed7d0421307fe59644a4",
+   "gg_budget_B": "8c8ce44e327a28ddc044bb62ddc4bf81807ab427e155df55fdfde8bfbafaab7a",
+   "qqbar_c_closure_and_H2": "180dfaf79431597bf1fc29d071a02e052ca0003a1575fe4a304cc84906e40149"
+  },
+  "quoted_exact_text": {
+   "gg_budget_split": "archived500 kinematic point only; gg n_l^1 channel only (not an all-flavour or complete double-virtual result); MUST display explicit H^(2,gg,n_l^1) uncertainty budget split: 0.42770 x gate_B (exp|mu^2=1) / 0.42760 x gate_B (exp|mu=m_t) (0.428 x gate_B < 0.43 x gate_B) from the complete 443-graph two-loop amplitude (dominated by the 31-graph D0955 subtotal stability diagnostic booked once at 0.4275 x gate_B) vs 108.77 x gate_B (1.197355e-11 / 1.197340e-11 GeV^-2, 99.61% of total) from legacy public one-loop M^(1)(eps^1) master_abs_error[eps^1] = 2.836144581433942e-9, total u_lin = 109.20 x gate_B (1.202063e-11 / 1.202047e-11 GeV^-2). Pre-packaging hygiene fixes required: (1) repair string-slice truncation dropping 'e-11' in G4_M1_eps1_audit.reconstruction.*.harness_value, (2) format exact-zero strings as '0' instead of '0.000...e+40', (3) refresh orders eps^-4 and eps^-3 from 83494de0 so u_lin(eps^-3, mu^2=1) drops from 12.54 x gate_B to 5.96e-5 x gate_B.",
+   "gg_budget_A": "H^(2,gg,n_l^1) uncertainty, (A) certified 58-digit one-loop M1(eps^1) packet: baseline master + packet rounding 0.42770 x gate_B (exp|mu^2=1) / 0.427604 x gate_B (exp|mu=m_t) (one-loop master part < 1e-35 x gate_B); including the binary64 one-loop coefficient roundoff (5.94e-14 GeV^-2 at mu = m_t, transported from the published rounded absolute errors) 0.4816 / 0.4299 x gate_B, both < 0.50 x gate_B. Binary64 one-loop weights: no claim of high-precision numerator weights.",
+   "gg_budget_B": "H^(2,gg,n_l^1) uncertainty, (B) legacy benchmarks/renormalization/gg-heavy-mass-insertion/inputs.json packet (unchanged on disk): 109.20 x gate_B total = 0.428 x gate_B two-loop + 108.77 x gate_B (99.61%) from master_abs_error[eps^1] = 2.836144581433942e-9.",
+   "qqbar_c_closure_and_H2": "**(c) 87/87 closure and H^(2,n_l^1)** (release-with-label): Independent first-principles UV (MSbar alpha_s with n_l light flavours + decoupling, on-shell top mass/Yukawa/wave function) and Becher-Neubert IR closure: all 8 pole components (eps^-4..eps^-1, Re/Im) below 1e-6 x B/(16 pi^2)^2 at mu^2 = 1 GeV^2 and mu = m_t (worst 6.3e-7 at eps^-1; the 1e-7 target is not met at eps^-1, limited by the 83 public inputs and within 0.005 sigma_lin). H reproduced to <= 4e-14 absolute (<= 0.002 sigma_comb) at both scales; RG evolution from mu^2 = 1 GeV^2 to mu = m_t matches the direct result within 0.02 sigma. sigma_lin is a linear sum of heterogeneous public tolerances and bounds (dominated by the topside-six tolerance), not a 1-sigma uncertainty."
+  }
+ },
+ "laurent_detail_and_poles": {
+  "qqbar": {
+   "mu2=1GeV2": {
+    "laurent": {
+     "bare": {
+      "-4": {
+       "two_loop_2Re_M0_M2_nl1": -1.4476005506466016e-22,
+       "u_two_loop": 3.92308581886386e-18,
+       "one_loop_squared_nl1": -2.1982681220093694e-151,
+       "u_one_loop_squared": 2.2153653502035593e-29,
+       "sum": -1.4476005506466016e-22,
+       "u_sum_linear": 3.9230858188860136e-18
+      },
+      "-3": {
+       "two_loop_2Re_M0_M2_nl1": 2.769206687767167e-07,
+       "u_two_loop": 1.1802585113887983e-17,
+       "one_loop_squared_nl1": 2.215365350202628e-07,
+       "u_one_loop_squared": 9.376973951376904e-20,
+       "sum": 4.984572037969795e-07,
+       "u_sum_linear": 1.1896354853401753e-17
+      },
+      "-2": {
+       "two_loop_2Re_M0_M2_nl1": -8.904774212112992e-06,
+       "u_two_loop": 3.179846853290905e-12,
+       "one_loop_squared_nl1": -6.506668686927946e-06,
+       "u_one_loop_squared": 2.497563185235715e-18,
+       "sum": -1.5411442899040937e-05,
+       "u_sum_linear": 3.1798493508540903e-12
+      },
+      "-1": {
+       "two_loop_2Re_M0_M2_nl1": 0.00012582421264887935,
+       "u_two_loop": 7.75704336839949e-12,
+       "one_loop_squared_nl1": 8.609886337891337e-05,
+       "u_one_loop_squared": 3.332855144216292e-17,
+       "sum": 0.00021192307602779271,
+       "u_sum_linear": 7.757076696950933e-12
+      },
+      "0": {
+       "two_loop_2Re_M0_M2_nl1": -0.001099581285432006,
+       "u_two_loop": 1.528170268115255e-11,
+       "one_loop_squared_nl1": -0.0007117904046154104,
+       "u_one_loop_squared": 7.358121959498087e-13,
+       "sum": -0.0018113716900474163,
+       "u_sum_linear": 1.6017514877102358e-11
+      }
+     },
+     "renormalized": {
+      "-4": {
+       "two_loop_2Re_M0_M2_nl1": -1.4476005506466016e-22,
+       "u_two_loop": 3.92308581886386e-18,
+       "one_loop_squared_nl1": -2.1982681220093694e-151,
+       "u_one_loop_squared": 2.2153653502035593e-29,
+       "sum": -1.4476005506466016e-22,
+       "u_sum_linear": 3.9230858188860136e-18
+      },
+      "-3": {
+       "two_loop_2Re_M0_M2_nl1": -1.6615240126380716e-07,
+       "u_two_loop": 1.1802585113887983e-17,
+       "one_loop_squared_nl1": 2.1865213806338789e-150,
+       "u_one_loop_squared": 4.835522581826537e-28,
+       "sum": -1.6615240126380716e-07,
+       "u_sum_linear": 1.1802585114371535e-17
+      },
+      "-2": {
+       "two_loop_2Re_M0_M2_nl1": -1.1899996491586433e-06,
+       "u_two_loop": 3.179846853290905e-12,
+       "one_loop_squared_nl1": -2.3842979308995283e-06,
+       "u_one_loop_squared": 1.0513176015271146e-18,
+       "sum": -3.5742975800581716e-06,
+       "u_sum_linear": 3.1798479046085068e-12
+      },
+      "-1": {
+       "two_loop_2Re_M0_M2_nl1": 3.525968856995327e-05,
+       "u_two_loop": 7.75704336839949e-12,
+       "one_loop_squared_nl1": 3.441429808461343e-05,
+       "u_one_loop_squared": 2.209288706028358e-17,
+       "sum": 6.967398665456669e-05,
+       "u_sum_linear": 7.757065461286551e-12
+      },
+      "0": {
+       "two_loop_2Re_M0_M2_nl1": -0.0005370030986085838,
+       "u_two_loop": 1.528170268115255e-11,
+       "one_loop_squared_nl1": -0.00036896212251295347,
+       "u_one_loop_squared": 2.3900175562024274e-16,
+       "sum": -0.0009059652211215373,
+       "u_sum_linear": 1.5281941682908168e-11
+      }
+     }
+    },
+    "not_to_add": {
+     "uv_renormalized_one_loop_squared_nl1_eps0": -0.00036896212251295347,
+     "minus_hard_cross_term": -0.00014186888474277242,
+     "ir_subtraction_eps0_of_two_loop": -0.00016862087523880853
+    },
+    "poles": {
+     "two_loop_closure_residual": {
+      "-4": -1.4476005506466016e-22,
+      "-3": 1.3896634290890865e-18,
+      "-2": -1.6090026107805876e-16,
+      "-1": -3.7071143172610985e-14
+     },
+     "one_loop_squared_residual_vs_BN_prediction": {
+      "-4": -2.1982681220093694e-151,
+      "-3": 2.1865213806338789e-150,
+      "-2": -3.3881317890172014e-21,
+      "-1": 1.8973538018496328e-19
+     },
+     "double_virtual_residual": {
+      "-4": -1.4476005506466016e-22,
+      "-3": 1.3896634290890865e-18,
+      "-2": -1.6090364920984777e-16,
+      "-1": -3.70709534372308e-14
+     },
+     "double_virtual_residual_over_born_scale": {
+      "-4": 2.3233297296114354e-15,
+      "-3": 2.2303434172598952e-11,
+      "-2": 2.582426703590495e-09,
+      "-1": 5.949710932845985e-07
+     },
+     "born_scale_B_over_16pi2_sq": 6.230715047444881e-08
+    },
+    "hard_BN_minimal": {
+     "two_Re_H0_H2_nl1": -0.0003683822233697753,
+     "u_two_Re_H0_H2_nl1": 1.528170268115255e-11,
+     "two_Re_H1const_H1light": -0.00022709323777018106,
+     "u_two_Re_H1const_H1light_modelled": 1.246444380277882e-16,
+     "u_cross_breakdown": {
+      "scalar_sources": 2.1875589587583756e-17,
+      "projection_roundoff": 3.532743148270081e-20,
+      "numerator_roundoff": 1.0171941450032277e-16,
+      "light_source": 1.0141065083989666e-18
+     },
+     "sum": -0.0005954754611399563,
+     "u_sum_linear": 1.5281827325590576e-11,
+     "H2_recomputed_minus_published": 1.0842021724855044e-19,
+     "cross_term00_from_laurent_decomposition": -0.00022709323777018106
+    }
+   },
+   "mu=mt": {
+    "laurent": {
+     "bare": {
+      "-4": {
+       "two_loop_2Re_M0_M2_nl1": 1.3850302521643982e-22,
+       "u_two_loop": 2.4392213280724746e-19,
+       "one_loop_squared_nl1": -2.1982681220093694e-151,
+       "u_one_loop_squared": 2.2153653502035593e-29,
+       "sum": 1.3850302521643982e-22,
+       "u_sum_linear": 2.439221328294011e-19
+      },
+      "-3": {
+       "two_loop_2Re_M0_M2_nl1": 2.7692066877671705e-07,
+       "u_two_loop": 8.123904409184823e-18,
+       "one_loop_squared_nl1": 2.215365350202628e-07,
+       "u_one_loop_squared": 9.376973951608369e-20,
+       "sum": 4.984572037969798e-07,
+       "u_sum_linear": 8.217674148700907e-18
+      },
+      "-2": {
+       "two_loop_2Re_M0_M2_nl1": -3.194643219647826e-06,
+       "u_two_loop": 3.179999592552512e-12,
+       "one_loop_squared_nl1": -1.938563892978714e-06,
+       "u_one_loop_squared": 2.70893630461316e-18,
+       "sum": -5.13320711262654e-06,
+       "u_sum_linear": 3.1800023014888168e-12
+      },
+      "-1": {
+       "two_loop_2Re_M0_M2_nl1": 1.0786333949559965e-06,
+       "u_two_loop": 8.949081388758383e-12,
+       "one_loop_squared_nl1": -9.718932138067913e-07,
+       "u_one_loop_squared": 3.9043613081503737e-17,
+       "sum": 1.0674018114920521e-07,
+       "u_sum_linear": 8.949120432371464e-12
+      },
+      "0": {
+       "two_loop_2Re_M0_M2_nl1": 6.469747550286777e-06,
+       "u_two_loop": 3.665784092323404e-11,
+       "one_loop_squared_nl1": 4.014016578589387e-06,
+       "u_one_loop_squared": 7.358894344296423e-13,
+       "sum": 1.0483764128876166e-05,
+       "u_sum_linear": 3.739373035766368e-11
+      }
+     },
+     "renormalized": {
+      "-4": {
+       "two_loop_2Re_M0_M2_nl1": 1.3850302521643982e-22,
+       "u_two_loop": 2.4392213280724746e-19,
+       "one_loop_squared_nl1": -2.1982681220093694e-151,
+       "u_one_loop_squared": 2.2153653502035593e-29,
+       "sum": 1.3850302521643982e-22,
+       "u_sum_linear": 2.439221328294011e-19
+      },
+      "-3": {
+       "two_loop_2Re_M0_M2_nl1": -1.6615240126380679e-07,
+       "u_two_loop": 8.123904409184823e-18,
+       "one_loop_squared_nl1": -7.990369133411394e-152,
+       "u_one_loop_squared": 5.283995115780601e-28,
+       "sum": -1.6615240126380679e-07,
+       "u_sum_linear": 8.123904409713223e-18
+      },
+      "-2": {
+       "two_loop_2Re_M0_M2_nl1": -4.797345064269201e-08,
+       "u_two_loop": 3.179999592552512e-12,
+       "one_loop_squared_nl1": -1.0024553392491221e-07,
+       "u_one_loop_squared": 3.039525266997975e-19,
+       "sum": -1.4821898456760422e-07,
+       "u_sum_linear": 3.179999896505039e-12
+      },
+      "-1": {
+       "two_loop_2Re_M0_M2_nl1": 5.984784116931508e-07,
+       "u_two_loop": 8.949081388758383e-12,
+       "one_loop_squared_nl1": -2.1502890681033517e-06,
+       "u_one_loop_squared": 8.129316801679391e-18,
+       "sum": -1.551810656410201e-06,
+       "u_sum_linear": 8.949089518075184e-12
+      },
+      "0": {
+       "two_loop_2Re_M0_M2_nl1": 5.790125957840478e-06,
+       "u_two_loop": 3.665784092323404e-11,
+       "one_loop_squared_nl1": -2.3318329770546293e-06,
+       "u_one_loop_squared": 1.0926297595522952e-16,
+       "sum": 3.4582929807858483e-06,
+       "u_sum_linear": 3.665795018620999e-11
+      }
+     }
+    },
+    "not_to_add": {
+     "uv_renormalized_one_loop_squared_nl1_eps0": -2.3318329770546293e-06,
+     "minus_hard_cross_term": 5.660013643047875e-07,
+     "ir_subtraction_eps0_of_two_loop": -5.587605775963816e-07
+    },
+    "poles": {
+     "two_loop_closure_residual": {
+      "-4": 1.3850302521643982e-22,
+      "-3": 1.3900340060035103e-18,
+      "-2": -1.322548972036739e-16,
+      "-1": -4.009348605975746e-14
+     },
+     "one_loop_squared_residual_vs_BN_prediction": {
+      "-4": -2.1982681220093694e-151,
+      "-3": -7.990369133411394e-152,
+      "-2": -1.4558378780933287e-22,
+      "-1": 2.456395547037471e-20
+     },
+     "double_virtual_residual": {
+      "-4": 1.3850302521643982e-22,
+      "-3": 1.3900340060035103e-18,
+      "-2": -1.322550427874617e-16,
+      "-1": -4.009346149580199e-14
+     },
+     "double_virtual_residual_over_born_scale": {
+      "-4": 2.2229073896299873e-15,
+      "-3": 2.2309381755044976e-11,
+      "-2": 2.122630256405281e-09,
+      "-1": 6.434809037245845e-07
+     },
+     "born_scale_B_over_16pi2_sq": 6.230715047444881e-08
+    },
+    "hard_BN_minimal": {
+     "two_Re_H0_H2_nl1": 6.348886535436859e-06,
+     "u_two_Re_H0_H2_nl1": 3.665784092323404e-11,
+     "two_Re_H1const_H1light": -2.897834341359417e-06,
+     "u_two_Re_H1const_H1light_modelled": 9.760754344118527e-17,
+     "u_cross_breakdown": {
+      "scalar_sources": 1.8689869705345377e-17,
+      "projection_roundoff": 2.819497667561483e-20,
+      "numerator_roundoff": 7.878074938144683e-17,
+      "light_source": 1.087293777174564e-19
+     },
+     "sum": 3.4510521940774424e-06,
+     "u_sum_linear": 3.665793853077748e-11,
+     "H2_recomputed_minus_published": -3.4728350837426314e-20,
+     "cross_term00_from_laurent_decomposition": -2.897834341359417e-06
+    }
+   }
+  },
+  "gg": {
+   "mu2=1GeV2": {
+    "laurent": {
+     "bare": {
+      "-4": {
+       "two_loop_2Re_M0_M2_nl1": -2.4323930430629552e-23,
+       "u_two_loop": 6.67346218147167e-24,
+       "one_loop_squared_nl1": 0.0,
+       "u_one_loop_squared": 0.0,
+       "sum": -2.4323930430629552e-23,
+       "u_sum_linear": 6.67346218147167e-24
+      },
+      "-3": {
+       "two_loop_2Re_M0_M2_nl1": 2.2016310184604275e-07,
+       "u_two_loop": 6.565826704416991e-18,
+       "one_loop_squared_nl1": -9.810903110583387e-152,
+       "u_one_loop_squared": 6.251278136888296e-29,
+       "sum": 2.2016310184604275e-07,
+       "u_sum_linear": 6.565826704479504e-18
+      },
+      "-2": {
+       "two_loop_2Re_M0_M2_nl1": -5.811133079866197e-06,
+       "u_two_loop": 6.711365173597936e-18,
+       "one_loop_squared_nl1": 9.88720829264201e-08,
+       "u_one_loop_squared": 5.824630738667961e-18,
+       "sum": -5.712260996939776e-06,
+       "u_sum_linear": 1.2535995912265898e-17
+      },
+      "-1": {
+       "two_loop_2Re_M0_M2_nl1": 6.436959453795245e-05,
+       "u_two_loop": 8.554826889403902e-18,
+       "one_loop_squared_nl1": -2.227335524055071e-06,
+       "u_one_loop_squared": 1.4310669931307494e-16,
+       "sum": 6.214225901389737e-05,
+       "u_sum_linear": 1.5166152620247883e-16
+      },
+      "0": {
+       "two_loop_2Re_M0_M2_nl1": -0.00044575147860176703,
+       "u_two_loop": 4.7081648912002944e-14,
+       "one_loop_squared_nl1": 2.370153020175575e-05,
+       "u_one_loop_squared": 1.758731850674352e-15,
+       "sum": -0.00042204994840001127,
+       "u_sum_linear": 4.88403807626773e-14
+      }
+     },
+     "renormalized": {
+      "-4": {
+       "two_loop_2Re_M0_M2_nl1": -2.4323930430629552e-23,
+       "u_two_loop": 6.67346218147167e-24,
+       "one_loop_squared_nl1": 0.0,
+       "u_one_loop_squared": 0.0,
+       "sum": -2.4323930430629552e-23,
+       "u_sum_linear": 6.67346218147167e-24
+      },
+      "-3": {
+       "two_loop_2Re_M0_M2_nl1": -1.5411417129226646e-06,
+       "u_two_loop": 6.565826704416991e-18,
+       "one_loop_squared_nl1": -8.806524073843501e-07,
+       "u_one_loop_squared": 1.065883882563478e-17,
+       "sum": -2.421794120307015e-06,
+       "u_sum_linear": 1.722466553005177e-17
+      },
+      "-2": {
+       "two_loop_2Re_M0_M2_nl1": 1.3179825846100658e-05,
+       "u_two_loop": 6.711365173597936e-18,
+       "one_loop_squared_nl1": 9.11305872750305e-06,
+       "u_one_loop_squared": 1.682948206935955e-16,
+       "sum": 2.2292884573603706e-05,
+       "u_sum_linear": 1.7500618586719342e-16
+      },
+      "-1": {
+       "two_loop_2Re_M0_M2_nl1": -6.859851811887922e-05,
+       "u_two_loop": 8.554826889403902e-18,
+       "one_loop_squared_nl1": -6.123825603286684e-05,
+       "u_one_loop_squared": 1.3673047157467695e-15,
+       "sum": -0.00012983677415174605,
+       "u_sum_linear": 1.3758595426361735e-15
+      },
+      "0": {
+       "two_loop_2Re_M0_M2_nl1": 0.00011611595792265416,
+       "u_two_loop": 5.301764167788283e-14,
+       "one_loop_squared_nl1": 0.00022881121412512273,
+       "u_one_loop_squared": 3.138657409613454e-11,
+       "sum": 0.0003449271720477769,
+       "u_sum_linear": 3.143959173781242e-11
+      }
+     }
+    },
+    "not_to_add": {
+     "uv_renormalized_one_loop_squared_nl1_eps0": 0.00022881121412512273,
+     "minus_hard_cross_term": 0.00022241598189897416,
+     "ir_subtraction_eps0_of_two_loop": 0.00022182477339368636
+    },
+    "poles": {
+     "two_loop_closure_residual": {
+      "-4": -2.4323930430629552e-23,
+      "-3": -4.694214824949517e-20,
+      "-2": 1.3722528517492796e-18,
+      "-1": -1.6059492542690636e-17
+     },
+     "one_loop_squared_residual_vs_BN_prediction": {
+      "-4": 0.0,
+      "-3": 1.5881867761018131e-21,
+      "-2": -3.7269449679189215e-20,
+      "-1": -1.3552527156068805e-20
+     },
+     "double_virtual_residual": {
+      "-4": -2.4323930430629552e-23,
+      "-3": -4.535396147339336e-20,
+      "-2": 1.3349834020700904e-18,
+      "-1": -1.6073045069846705e-17
+     },
+     "double_virtual_residual_over_born_scale": {
+      "-4": 2.2096282462112084e-16,
+      "-3": 4.1200329295050984e-13,
+      "-2": 1.2127221962955018e-11,
+      "-1": 1.46010343559595e-10
+     },
+     "born_scale_B_over_16pi2_sq": 1.1008155092304399e-07
+    },
+    "hard_BN_minimal": {
+     "two_Re_H0_H2_nl1": -0.00010570881547103221,
+     "u_two_Re_H0_H2_nl1": 5.301764167788283e-14,
+     "two_Re_H1const_H1light": 6.395232226148561e-06,
+     "u_two_Re_H1const_H1light_modelled": 6.702698884960438e-16,
+     "u_cross_breakdown": {
+      "scalar_sources": 5.2018449920156825e-17,
+      "projection_roundoff": 7.395860609357873e-21,
+      "numerator_roundoff": 6.180496536804422e-16,
+      "light_source": 1.9438903483551583e-19
+     },
+     "sum": -9.931358324488365e-05,
+     "u_sum_linear": 5.3687911566378874e-14,
+     "H2_recomputed_minus_published": 0.0,
+     "cross_term00_from_laurent_decomposition": 6.395232226148561e-06
+    }
+   },
+   "mu=mt": {
+    "laurent": {
+     "bare": {
+      "-4": {
+       "two_loop_2Re_M0_M2_nl1": 2.9533320978058128e-24,
+       "u_two_loop": 6.673462181471659e-24,
+       "one_loop_squared_nl1": 0.0,
+       "u_one_loop_squared": 0.0,
+       "sum": 2.9533320978058128e-24,
+       "u_sum_linear": 6.673462181471659e-24
+      },
+      "-3": {
+       "two_loop_2Re_M0_M2_nl1": 2.2016310184604256e-07,
+       "u_two_loop": 7.388088626276683e-20,
+       "one_loop_squared_nl1": -9.810903110583387e-152,
+       "u_one_loop_squared": 6.251278136888296e-29,
+       "sum": 2.2016310184604256e-07,
+       "u_sum_linear": 7.388088632527962e-20
+      },
+      "-2": {
+       "two_loop_2Re_M0_M2_nl1": -1.2713486108997046e-06,
+       "u_two_loop": 1.3151148017528812e-19,
+       "one_loop_squared_nl1": 9.88720829264201e-08,
+       "u_one_loop_squared": 5.824630738673288e-18,
+       "sum": -1.1724765279732846e-06,
+       "u_sum_linear": 5.9561422188485754e-18
+      },
+      "-1": {
+       "two_loop_2Re_M0_M2_nl1": -8.651134439518851e-06,
+       "u_two_loop": 7.973681551558314e-19,
+       "one_loop_squared_nl1": -1.8858360459124574e-07,
+       "u_one_loop_squared": 1.6932752740798818e-16,
+       "sum": -8.839718044110097e-06,
+       "u_sum_linear": 1.70124895563144e-16
+      },
+      "0": {
+       "two_loop_2Re_M0_M2_nl1": -3.214676325537619e-05,
+       "u_two_loop": 4.706917121917082e-14,
+       "one_loop_squared_nl1": -1.2067129292327202e-06,
+       "u_one_loop_squared": 2.4479411026289447e-15,
+       "sum": -3.335347618460891e-05,
+       "u_sum_linear": 4.9517112321799767e-14
+      }
+     },
+     "renormalized": {
+      "-4": {
+       "two_loop_2Re_M0_M2_nl1": 2.9533320978058128e-24,
+       "u_two_loop": 6.673462181471659e-24,
+       "one_loop_squared_nl1": 0.0,
+       "u_one_loop_squared": 0.0,
+       "sum": 2.9533320978058128e-24,
+       "u_sum_linear": 6.673462181471659e-24
+      },
+      "-3": {
+       "two_loop_2Re_M0_M2_nl1": -1.5411417129226648e-06,
+       "u_two_loop": 7.388088626276683e-20,
+       "one_loop_squared_nl1": -8.806524073843501e-07,
+       "u_one_loop_squared": 1.065883882563478e-17,
+       "sum": -2.421794120307015e-06,
+       "u_sum_linear": 1.0732719711897547e-17
+      },
+      "-2": {
+       "two_loop_2Re_M0_M2_nl1": -4.3952756080259443e-07,
+       "u_two_loop": 1.3151148017528812e-19,
+       "one_loop_squared_nl1": 3.348978956821384e-08,
+       "u_one_loop_squared": 2.78151501788788e-16,
+       "sum": -4.060377712343806e-07,
+       "u_sum_linear": 2.7828301326896333e-16
+      },
+      "-1": {
+       "two_loop_2Re_M0_M2_nl1": 3.7837205973545205e-06,
+       "u_two_loop": 7.973681551558314e-19,
+       "one_loop_squared_nl1": 3.5776752350690727e-06,
+       "u_one_loop_squared": 3.634421897961807e-15,
+       "sum": 7.361395832423593e-06,
+       "u_sum_linear": 3.6352192661169624e-15
+      },
+      "0": {
+       "two_loop_2Re_M0_M2_nl1": -7.653506723660835e-06,
+       "u_two_loop": 4.7322077273899996e-14,
+       "one_loop_squared_nl1": 1.3685894017252371e-06,
+       "u_one_loop_squared": 3.1410460436117696e-11,
+       "sum": -6.284917321935598e-06,
+       "u_sum_linear": 3.14577825133916e-11
+      }
+     }
+    },
+    "not_to_add": {
+     "uv_renormalized_one_loop_squared_nl1_eps0": 1.3685894017252371e-06,
+     "minus_hard_cross_term": 1.924520428570187e-06,
+     "ir_subtraction_eps0_of_two_loop": 1.3333119232817536e-06
+    },
+    "poles": {
+     "two_loop_closure_residual": {
+      "-4": 2.9533320978058128e-24,
+      "-3": -4.713898548040713e-20,
+      "-2": 4.1904067082117967e-19,
+      "-1": 2.1615378633396746e-18
+     },
+     "one_loop_squared_residual_vs_BN_prediction": {
+      "-4": 0.0,
+      "-3": 1.5881867761018131e-21,
+      "-2": -2.3915445870133136e-20,
+      "-1": -2.541098841762901e-21
+     },
+     "double_virtual_residual": {
+      "-4": 2.9533320978058128e-24,
+      "-3": -4.5550798704305315e-20,
+      "-2": 3.9512522495104653e-19,
+      "-1": 2.1589967644979117e-18
+     },
+     "double_virtual_residual_over_born_scale": {
+      "-4": 2.6828583654952623e-17,
+      "-3": 4.1379139667235473e-13,
+      "-2": 3.5893864288601036e-12,
+      "-1": 1.9612703004222996e-11
+     },
+     "born_scale_B_over_16pi2_sq": 1.1008155092304399e-07
+    },
+    "hard_BN_minimal": {
+     "two_Re_H0_H2_nl1": -8.986818646942589e-06,
+     "u_two_Re_H0_H2_nl1": 4.7322077273899996e-14,
+     "two_Re_H1const_H1light": -5.559310268449496e-07,
+     "u_two_Re_H1const_H1light_modelled": 1.896024973347814e-15,
+     "u_cross_breakdown": {
+      "scalar_sources": 1.5970923566503265e-16,
+      "projection_roundoff": 2.2346952900836433e-20,
+      "numerator_roundoff": 1.7358650589599374e-15,
+      "light_source": 4.2833176994312833e-19
+     },
+     "sum": -9.542749673787538e-06,
+     "u_sum_linear": 4.921810224724781e-14,
+     "H2_recomputed_minus_published": 0.0,
+     "cross_term00_from_laurent_decomposition": -5.559310268449496e-07
+    }
+   }
+  }
+ },
+ "producer_engine": {
+  "checks": {
+   "count": 41,
+   "failed": []
+  },
+  "pins": {
+   "files": 21,
+   "mismatches": []
+  },
+  "frozen_headline_mismatches": [],
+  "controls": {
+   "positive_order_consistency": {
+    "qqbar_two_M0_A_bare_mu2=1": {
+     "-2": {
+      "fixture": [
+       -5.247547106491373e-05,
+       4.764560328305439e-22
+      ],
+      "package": [
+       -5.247547106491353e-05,
+       1.6391935406542443e-20
+      ],
+      "abs_dev": 1.9715508773077695e-19,
+      "fixture_modelled_u": 2.1050764536603422e-17,
+      "dev_over_u": 0.009365697259496698
+     },
+     "-1": {
+      "fixture": [
+       0.000976468045358883,
+       9.370700491618354e-05
+      ],
+      "package": [
+       0.0009764680453588775,
+       9.370700491618606e-05
+      ],
+      "abs_dev": 5.978431267541755e-18,
+      "fixture_modelled_u": 3.263120851535185e-16,
+      "dev_over_u": 0.018321207027098343
+     },
+     "0": {
+      "fixture": [
+       -0.007351944053906748,
+       -0.0008064365214912896
+      ],
+      "package": [
+       -0.007351944053906448,
+       -0.0008064365214913333
+      ],
+      "abs_dev": 3.032711936702416e-16,
+      "fixture_modelled_u": 2.514060433541103e-15,
+      "dev_over_u": 0.12063003324191306
+     },
+     "1": {
+      "fixture": [
+       0.03392130582121791,
+       0.0033465535343395365
+      ],
+      "package": [
+       0.03392130582121707,
+       0.0033465535343401584
+      ],
+      "abs_dev": 1.0448426128843811e-15,
+      "fixture_modelled_u": 1.5004929893263043e-10,
+      "dev_over_u": 6.963328854695266e-06
+     }
+    },
+    "gg_two_M0_M_bare_mu=mt": {
+     "-2": {
+      "fixture": [
+       -0.00020860058101801254,
+       1.5852089258966222e-20
+      ],
+      "package_upgraded_packet": [
+       -0.00020860058101801333,
+       3.4705704959554757e-19
+      ],
+      "abs_dev": 8.52974761585899e-19,
+      "combined_u": 3.911568155391086e-15,
+      "dev_over_u": 0.00021806465532507564
+     },
+     "-1": {
+      "fixture": [
+       0.0008229635546471975,
+       -0.0006086776268976528
+      ],
+      "package_upgraded_packet": [
+       0.0008229635546472072,
+       -0.0006086776268976788
+      ],
+      "abs_dev": 2.7752399060302354e-17,
+      "combined_u": 6.343900900105644e-14,
+      "dev_over_u": 0.0004374658352535141
+     },
+     "0": {
+      "fixture": [
+       0.0014022487365669251,
+       0.0005238994421941182
+      ],
+      "package_upgraded_packet": [
+       0.0014022487365669728,
+       0.0005238994421941202
+      ],
+      "abs_dev": 4.774479725466025e-17,
+      "combined_u": 6.895824688129518e-13,
+      "dev_over_u": 6.923725502599886e-05
+     },
+     "1": {
+      "fixture": [
+       0.0019937109395476937,
+       0.000970049043806547
+      ],
+      "package_upgraded_packet": [
+       0.0019937109395477223,
+       0.000970049043806531
+      ],
+      "abs_dev": 3.281391207023654e-17,
+      "combined_u": 2.841751039568134e-09,
+      "dev_over_u": 1.1547074889158246e-08
+     }
+    }
+   },
+   "h1_rge": {
+    "qqbar": {
+     "max_rel_mismatch_over_loop_norm_M0": {
+      "A": 1.0584671246961209e-11,
+      "L": 2.224636161722671e-15
+     },
+     "gauss_legendre_nodes": 8
+    },
+    "gg": {
+     "max_rel_mismatch_over_loop_norm_M0": {
+      "A": 1.524365581079396e-09,
+      "L": 0.0
+     },
+     "gauss_legendre_nodes": 8
+    }
+   }
+  },
+  "source_sha256": {
+   "nl1dv.py": "a2472246181b60023c868e165af229465c8ac0cf2e91d4816a17cb60b7fc3062",
+   "pins.json": "56ef7a9a3a5cc14392017c1379ecb0aba38c2eda802a61ed5498c041ebc1aaa7",
+   "results.json": "ce8ba41ec40dfac5e72cd13d3850ea6aa90ba261c5583ef0e2e5d5b39c9dffcf"
+  }
+ },
+ "holdout_file_sha256": "a38f915c0b83612b11535c6c7660222b0ae9709f6f32ced70fbfd4cb8aff4fd1",
+ "release_checks": {
+  "count": 41,
+  "failed": []
+ },
+ "negative_tests": {
+  "scale_swap": {
+   "failed_checks": 26,
+   "first": "holdout_abs"
+  },
+  "scheme_swap_bare_for_renormalized": {
+   "failed_checks": 19,
+   "first": "holdout_abs"
+  },
+  "catani_H2_mixed_with_BN_cross": {
+   "failed_checks": 4,
+   "first": "holdout_abs"
+  },
+  "normalization_literal_y_t": {
+   "failed_checks": 4,
+   "first": "F1_born_unit_vertex/qqbar"
+  },
+  "normalization_factor_2_on_values": {
+   "failed_checks": 8,
+   "first": "holdout_abs"
+  },
+  "sign_flip_cross": {
+   "failed_checks": 12,
+   "first": "holdout_abs"
+  },
+  "missing_conjugation_real_only_qqbar": {
+   "failed_checks": 4,
+   "first": "F3_qqbar_complex_split/mu2=1GeV2"
+  },
+  "missing_conjugation_cross": {
+   "failed_checks": 5,
+   "first": "holdout_abs"
+  },
+  "flavour_times_five": {
+   "failed_checks": 12,
+   "first": "holdout_abs"
+  },
+  "flavour_times_five_on_cross_only": {
+   "failed_checks": 12,
+   "first": "holdout_abs"
+  },
+  "mixed_nl_nh_added_again": {
+   "failed_checks": 3,
+   "first": "holdout_abs"
+  },
+  "unsubtracted_square_added": {
+   "failed_checks": 8,
+   "first": "holdout_abs"
+  },
+  "cross_counted_twice": {
+   "failed_checks": 8,
+   "first": "holdout_abs"
+  },
+  "channels_added": {
+   "failed_checks": 1,
+   "first": "channels_not_added"
+  },
+  "budget_B_omitted": {
+   "failed_checks": 2,
+   "first": "F2_DV_hard_both_budgets/mu2=1GeV2"
+  },
+  "budget_floor_omitted": {
+   "failed_checks": 2,
+   "first": "F2_H2_budgets_recomputed/mu2=1GeV2"
+  },
+  "budget_B_renormalized_eps0_omitted": {
+   "failed_checks": 1,
+   "first": "F2_DV_ren_eps0_both_budgets/mu=mt"
+  },
+  "holdout_entry_dropped": {
+   "failed_checks": 4,
+   "first": "holdout_52_entries"
+  },
+  "label_tampered": {
+   "failed_checks": 2,
+   "first": "labels_gg_sha256"
+  },
+  "producer:no_conjugation": {
+   "failed_checks": 14,
+   "first": "qqbar/mu2=1GeV2/hard_sum_is_H2_plus_cross_once"
+  },
+  "producer:identity_gram": {
+   "failed_checks": 14,
+   "first": "qqbar/mu2=1GeV2/hard_sum_is_H2_plus_cross_once"
+  },
+  "producer:flip_light_sign": {
+   "failed_checks": 24,
+   "first": "qqbar/mu2=1GeV2/hard_sum_is_H2_plus_cross_once"
+  },
+  "producer:use_total_M_for_A": {
+   "failed_checks": 24,
+   "first": "qqbar/mu2=1GeV2/hard_sum_is_H2_plus_cross_once"
+  },
+  "producer:scale_mixup": {
+   "failed_checks": 14,
+   "first": "qqbar/mu=mt/hard_sum_is_H2_plus_cross_once"
+  },
+  "producer:drop_helicity": {
+   "failed_checks": 9,
+   "first": "gg/mu2=1GeV2/hard_sum_is_H2_plus_cross_once"
+  },
+  "producer:add_uv_squared_finite": {
+   "failed_checks": 4,
+   "first": "qqbar/mu2=1GeV2/hard_sum_is_H2_plus_cross_once"
+  },
+  "producer:nl_factor_in_cross": {
+   "failed_checks": 14,
+   "first": "qqbar/mu2=1GeV2/hard_sum_is_H2_plus_cross_once"
+  }
+ },
+ "gates": {
+  "holdout_abs": 3e-17,
+  "holdout_hard_over_u": 0.0001,
+  "born_rel": 1e-14,
+  "ward_rel": 1e-13,
+  "exact_once_abs": 1e-18,
+  "cross_split_rel": 1e-12,
+  "aux_abs": 1e-17,
+  "aux_rel": 1e-12,
+  "budget_rel": 1e-06,
+  "frozen_rel": 1e-12
+ },
+ "timing_s_table_arithmetic_this_build": {
+  "producer_engine_rebuild_and_41_checks": {
+   "wall_s": 1.0288805831223726,
+   "cpu_s": 1.013829292
+  },
+  "finding1_dirac_born": {
+   "wall_s": 0.009103967808187008,
+   "cpu_s": 0.008981887999999882
+  },
+  "finding2_gg_budgets_released_engine": {
+   "wall_s": 0.303462496958673,
+   "cpu_s": 0.29963697199999983
+  },
+  "finding3_cross_anatomy": {
+   "wall_s": 0.05998958460986614,
+   "cpu_s": 0.05929089500000018
+  }
+ }
+}

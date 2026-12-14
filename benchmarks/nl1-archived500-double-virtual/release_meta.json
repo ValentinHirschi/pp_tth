@@ -1,0 +1,112 @@
+{
+ "schema": "nl1-archived500-double-virtual/results/1",
+ "package": "nl1-archived500-double-virtual",
+ "decision": "release-with-label",
+ "status": "released: combined n_l^1 double virtual (two-loop Born interference plus one-loop square) at the archived 500 GeV event only, both channels separately, both scales; producer assembly checked against a frozen independent holdout (52 / 52 headline entries)",
+ "credits": {
+  "producer": "Claude Opus 5.5",
+  "independent_review": "Gemini 4 Neon (independent reconstruction from the public inputs, frozen before comparison: PASS-WITH-FINDINGS)",
+  "release_and_findings_resolution": "Claude Opus 5.5"
+ },
+ "failed_or_unmet_first": [
+  "q qbar pole TARGET not met (inherited): |residual| < 1e-7 x B/(16 pi^2)^2 is missed at eps^-1 (5.95e-7 at mu^2 = 1 GeV^2, 6.44e-7 at mu = m_t); the hard gate 1e-6 is met. The double-virtual pole residuals are those of the released two-loop closure (the one-loop-square part adds < 2e-19 GeV^-2).",
+  "gg eps^-1 linear-model exceedance (inherited): at mu^2 = 1 GeV^2 the eps^-1 pole residual is 1.422e-4 x gate_B, below the 1.5e-4 gate but 1.83 x the linear sum u_lin(eps^-1) of the public per-graph uncertainties.",
+  "Uncertainties are linear envelopes, not standard deviations: q qbar sigma_lin is a linear sum of heterogeneous public tolerances, bounds and modelled errors (not a 1-sigma); gg budgets are linear sums dominated by the 31-graph D0955 subtotal stability diagnostic (booked once, 0.4275 x gate_B) and, in budget A, the binary64 one-loop coefficient floor; the cross-term error is a modelled, conditional estimate. None is Gaussian and none is upgraded here.",
+  "gg budget B (legacy one-loop M1(eps^1) packet) is 109.20 x gate_B (1.20e-11 GeV^-2), about 227 x (mu^2 = 1 GeV^2) and 254 x (mu = m_t) budget A with the floor; both are shown side by side and the headline u_linear of gg is budget A with the binary64 floor.",
+  "gg colour direction orthogonal to the Born is Born-blind: it carries 4.0% (mu^2 = 1 GeV^2) and 29.8% (mu = m_t) of the gg cross term 2Re<H1c|H1l> and is tested only by in-repository one-loop routes (OneLOop hybrid, transport variant, direct mu = m_t variant), not by an independent external colour-resolved generator (none could be run without a build).",
+  "Catani-scheme hard double virtual not provided (minimal Becher-Neubert only); the released Catani H^(2) must not be combined with the minimal Becher-Neubert cross term.",
+  "Laurent eps^1 and higher of the double virtual not provided.",
+  "One event only (archived 500 GeV); no other phase-space point, no general-point evaluation, no cross section, no n_l^0 double virtual.",
+  "Producer source shipped with documented wording substitutions (see source_provenance); its numerics and frozen headline are unchanged."
+ ],
+ "event": {
+  "name": "archived 500 GeV event",
+  "sqrt_s_GeV": 500.0,
+  "m_t_GeV": 173.3,
+  "m_H_GeV": 125.0,
+  "momenta": "one_loop_squared/fixtures/squared_amplitudes_500gev_positive.json kinematics (identical in the q qbar and gg two-loop packages; checked)",
+  "ordering": "q or g (p1, +z), qbar or g (p2, -z), t (p3), tbar (p4), H (p5)"
+ },
+ "quantity": {
+  "flavour": "coefficient of n_l^1 per light flavour, with n_h = 1 included (closed-top-loop graphs in the one-loop A, the n_l n_h graphs in the two-loop sums); the physical n_l = 5 contribution is 5 x this coefficient, applied once by the user, never inside this package",
+  "units": "GeV^-2; (16 pi^2)^-2 included; multiply by (16 pi^2)^2 for the coefficient of (alpha_s/4pi)^2",
+  "couplings": "g_s = 1 and a unit Higgs-top vertex |g_Htt| = 1, i.e. y_t/sqrt(2) = 1 in Standard Model Yukawa notation (see finding1_normalization). Physical: multiply by (4 pi alpha_s)^4 (m_t/v)^2.",
+  "spin_colour": "summed over all external helicities and colours, unaveraged (divide by 36 for q qbar, 256 for g g for the initial-state average)",
+  "scheme": "'t Hooft-Veltman with four-dimensional external polarisations (Born independent of eps); exp measure S_eps = (4 pi)^eps exp(-eps gamma_E) per loop",
+  "uv": "MS-bar alpha_s^(5)(mu) with zero-momentum top decoupling; on-shell top mass, Yukawa and wave function",
+  "ir": "minimal Becher-Neubert (pure-pole Z) only",
+  "scales": [
+   "mu^2 = 1 GeV^2",
+   "mu = m_t = 173.3 GeV"
+  ],
+  "hard": "h_nl1 = 2Re<H0|H2>_nl1 + 2Re<H1_const|H1_light>: the released two-loop finite remainder plus the matched one-loop cross term, counted exactly once; H1 = eps^0 of (M1_ren - Z1 M0) = M1_ren[eps^0], full colour vectors with the Gram metric, 16 helicities",
+  "laurent": "separately bare and UV-renormalized D_k = Re 2<M0|M2>_nl1,k + [|M1|^2]_nl1,k for k = -4..0, where [|M1|^2]_nl1 is the actual un-subtracted one-loop square (sum over i + j = k of 2Re<A_i|L_j>)",
+  "never": "the UV-renormalized |M1|^2_nl1 at eps^0 is not a hard quantity and is never added to H2 (listed under not_to_add)",
+  "channels": "q qbar and g g are separate; they are never added"
+ },
+ "findings_resolution": {
+  "FINDING-1": "RESOLVED. Normalization is g_s = 1 with the unit Higgs-top vertex |g_Htt| = 1 (y_t/sqrt(2) = 1). An explicit Dirac-matrix tree computation in this package reproduces both published Born sums to <= 4.4e-16 relative with |g_Htt| = 1, and gives exactly one half of them for a literal y_t = 1 (vertex 1/sqrt2). The input packages' shorthand 'g_s = y_t = 1' names this same unit vertex; no factor is changed anywhere.",
+  "FINDING-2": "RESOLVED. The released gg engine is rerun here: budget A (upgraded M1(eps^1) packet, with the binary64 floor) and budget B (legacy one-loop packet) are recomputed at both scales and shown side by side for the two-loop H^(2) and, separately, for the double-virtual hard coefficient and the renormalized eps^0 Laurent sum; the bare eps^0 sum does not depend on the M1(eps^1) packet. The required gg and q qbar labels are pinned by SHA-256 and the budget labels are quoted verbatim.",
+  "FINDING-3": "RESOLVED as disclosure. q qbar: Im(P_ren) Im(2<M0|A_ren>) supplies 73.1% of the cross term at mu = m_t (-2.118e-6 of -2.898e-6 GeV^-2) and is checked against the complex independent holdout; gg: the Born-orthogonal (Born-blind) colour direction is quantified and remains without an independent external route."
+ },
+ "exactly_once": [
+  "hard = released H^(2) (contains no <H1|H1> term) + the eps^0 x eps^0 cross term, once",
+  "the q qbar n_l n_h subset of the cross term reproduces mixed_light_heavy_double_virtual (-1.590116099988e-6 GeV^-2): that package is contained and must not be added",
+  "no factor 5 inside the package; n_l = 5 is applied once by the user",
+  "minimal Becher-Neubert H^(2) with the minimal Becher-Neubert cross term only; no Catani mixing",
+  "the un-subtracted renormalized square is reported only inside the Laurent sums, never added to the hard coefficient"
+ ],
+ "inherited_shortcomings": [
+  "q qbar: D107-D110 own-precision stretch 1e-8 not met; X stretch 1e-11 not met; two public conventions inferred and confirmed by the pole closure; producer and review share the 83 public inputs (see the q qbar release).",
+  "gg: the certified two-loop budget books the larger pre-erratum uncertainties of D0943/D0945/D0949/D0951; binary64 one-loop coefficient weights (no claim of high-precision numerator weights); gg two-loop bare and renormalized values store only 2Re<M0|M2>.",
+  "one loop: shared binary64 IBP weights between the OneLOop and in-repository transport routes; library outputs stop at eps^0 for triangles, boxes and pentagons, so eps^1 and eps^2 come from mass-ray transport.",
+  "'t Hooft-Veltman external states only (no CDR for the full n_l^1 term)."
+ ],
+ "source_provenance": {
+  "producer_source_sha256": "9254731b8dceeb4d1398625ef3cc615882cf9a94d79e69f6c8b56d0cfa3fbf3f",
+  "producer_frozen_record_sha256": "6fce94c92035a4cab43376d9d014a59253aa25e0a15f6b67029145119c976488",
+  "published_source": "source/nl1dv.py",
+  "substitutions": [
+   "the scheme abbreviation written as two capital letters became 'tHV' (3 places: two comments and one output string)",
+   "the one-step directory attribute after .resolve() became .parents[0] (identical path)"
+  ],
+  "not_shipped": [
+   "the producer's own tests (equivalent tests run in verify.py: frozen headline, pins, exactly once, channels, 8 producer negative controls)",
+   "the producer's 21 pinned copies of public files: verify.py reads them in place from the repository and checks every SHA-256 against source/pins.json",
+   "producer meta and checkpoint records (their values are identical to the frozen headline)"
+  ],
+  "run_note": "verify.py loads source/nl1dv.py and points its pinned-file root at the repository root; nothing else in the producer module is changed at run time"
+ },
+ "public_dependencies": {
+  "producer_base_commit": "671ab8907d478e7569a5226abac0a426fdd65705",
+  "release_base_commit": "6d9abe0ca5e9df2de5061fc6b40f4a35ed6882d4",
+  "trees_identical_between_the_two": {
+   "one_loop_squared": "cb3388eb12d489de39b945609352656c1571f347",
+   "light_squared_double_virtual": "298ef56b8af4bdc7b2e6a023c36e6b0450bb5dba",
+   "mixed_light_heavy_double_virtual": "a19f285a71fb5eefa710b639807c70a597fbd68a",
+   "ONE_LOOP_SQUARED.md": "5315f534f88acdccc8b72ecb54fd0cdf558968bb",
+   "benchmarks/qqbar-nl1-87-finite-remainder": "fccd80371fe51fbe9250f2c6d4b5b5605e3b54f6",
+   "benchmarks/gg-nl1-443-finite-remainder": "253494ba8f3dd6f9eef2f435242d5a8d7d92774c"
+  },
+  "input_releases": {
+   "qqbar-nl1-87-finite-remainder": "8d06f8e589c21fccb3736cc4283f4b6786fff411",
+   "gg-nl1-443-finite-remainder": "ebfed0500028f42483dae9ad7231e69522d76a8f"
+  },
+  "pins": "source/pins.json: 21 files, SHA-256 and git blob"
+ },
+ "timing": {
+  "what": "wall and CPU seconds of the table arithmetic of this build (rebuild of the assembly from stored public outputs, budgets, Born, checks) at the one stored event; recorded per run in timing_s_table_arithmetic_this_build and not compared on replay",
+  "not_a_claim": "these are not timings for evaluating the double virtual at a new phase-space point; no general evaluation timing is claimed",
+  "historical_input_solves_not_repeated": {
+   "qqbar_two_loop_release": "producer 3.57 CPU h, review 1.82 CPU h (the q qbar release's cpu_hours)",
+   "gg_two_loop_release": "443 graphs from 24 earlier public packages (costs recorded in those packages)",
+   "one_loop_vectors": "one_loop_squared campaign: transports 1.6 s / 15.2 s, exporter 38.9 s, builds 210 s + 8 min (ONE_LOOP_SQUARED.md Costs)"
+  }
+ },
+ "scope_not_claimed": [
+  "no n_l^0 double-virtual count or value",
+  "no general phase-space point",
+  "no physical cross section; channels never added",
+  "no new graphs: the 530 / 530 n_l^1 two-loop graphs are those of the two input releases"
+ ]
+}

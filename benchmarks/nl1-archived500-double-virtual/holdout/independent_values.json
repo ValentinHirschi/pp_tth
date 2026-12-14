@@ -1,0 +1,115 @@
+{
+ "schema": "nl1-archived500-double-virtual/independent-holdout/1",
+ "what": "Independent holdout predictions by Gemini 4 Neon, frozen before any comparison with the producer values. 52 headline entries (4 blocks x [hard, 2Re<H0|H2>, 2Re<H1c|H1l>, 5 renormalized + 5 bare Laurent orders]) plus auxiliary entries used for FINDING 2 and FINDING 3. Values copied as binary64 JSON numbers from the frozen record, which is pinned by SHA-256.",
+ "frozen_record_sha256": "8de3684982662910ec26d7eee2f680e6e2679d341c783a70b4929ba01363225e",
+ "frozen_utc": "2026-12-14T22:12:21Z",
+ "extraction": {
+  "hard_BN_nl1": "double_virtual_nl1.<ch>.<scale>.hard_BN_minimal.DV_hard_BN_GeV-2",
+  "two_Re_H0_H2_nl1": "...hard_BN_minimal.H2_BN_2Re_M0_M2_GeV-2",
+  "two_Re_H1const_H1light": "...hard_BN_minimal.H1_sq_nl1_GeV-2",
+  "laurent_renormalized": "...uv_ren_laurent_exp_eps_m4_to_0.double_virtual_sum",
+  "laurent_bare": "...bare_laurent_exp_eps_m4_to_0.double_virtual_sum",
+  "aux_qqbar": "one_loop_square_nl1.qqbar.<scale>.variant_checks.qq_{Re_times_Re,Im_times_Im}_part",
+  "aux_gg": "double_virtual_nl1.gg.<scale>.hard_BN_minimal.H2_uncertainty_budgets and DV_hard_BN_legacy_M1_eps1_GeV-2"
+ },
+ "entries": {
+  "qqbar/mu2=1GeV2": {
+   "hard_BN_nl1": -0.0005954754611399573,
+   "two_Re_H0_H2_nl1": -0.0003683822233697753,
+   "two_Re_H1const_H1light": -0.000227093237770182,
+   "laurent_renormalized": {
+    "-4": -1.4476005506466016e-22,
+    "-3": -1.661524012638089e-07,
+    "-2": -3.574297580058133e-06,
+    "-1": 6.967398665456428e-05,
+    "0": -0.0009059652211215373
+   },
+   "laurent_bare": {
+    "-4": -1.4476005506466016e-22,
+    "-3": 4.984572037969795e-07,
+    "-2": -1.5411442899040937e-05,
+    "-1": 0.00021192307602779271,
+    "0": -0.0018113716900474163
+   }
+  },
+  "qqbar/mu=mt": {
+   "hard_BN_nl1": 3.4510521940541067e-06,
+   "two_Re_H0_H2_nl1": 6.3488865354134904e-06,
+   "two_Re_H1const_H1light": -2.8978343413593838e-06,
+   "laurent_renormalized": {
+    "-4": 1.3850302521643982e-22,
+    "-3": -1.6615240126380853e-07,
+    "-2": -1.4821898456758794e-07,
+    "-1": -1.5518106564123494e-06,
+    "0": 3.4582929807624782e-06
+   },
+   "laurent_bare": {
+    "-4": 1.3850302521643982e-22,
+    "-3": 4.984572037969798e-07,
+    "-2": -5.13320711262654e-06,
+    "-1": 1.0674018114920648e-07,
+    "0": 1.0483764128876176e-05
+   }
+  },
+  "gg/mu2=1GeV2": {
+   "hard_BN_nl1": -9.931358324488311e-05,
+   "two_Re_H0_H2_nl1": -0.0001057088154710318,
+   "two_Re_H1const_H1light": 6.395232226148699e-06,
+   "laurent_renormalized": {
+    "-4": -2.432393043062958e-23,
+    "-3": -2.421794120307015e-06,
+    "-2": 2.2292884573603713e-05,
+    "-1": -0.0001298367741517459,
+    "0": 0.00034492717204777736
+   },
+   "laurent_bare": {
+    "-4": -2.432393043062958e-23,
+    "-3": 2.2016310184604275e-07,
+    "-2": -5.712260996939775e-06,
+    "-1": 6.214225901389746e-05,
+    "0": -0.0004220499484000109
+   }
+  },
+  "gg/mu=mt": {
+   "hard_BN_nl1": -9.542749673787493e-06,
+   "two_Re_H0_H2_nl1": -8.986818646942577e-06,
+   "two_Re_H1const_H1light": -5.559310268449152e-07,
+   "laurent_renormalized": {
+    "-4": 2.9533320978058186e-24,
+    "-3": -2.4217941203070152e-06,
+    "-2": -4.060377712343757e-07,
+    "-1": 7.361395832423587e-06,
+    "0": -6.284917321935603e-06
+   },
+   "laurent_bare": {
+    "-4": 2.9533320978058186e-24,
+    "-3": 2.2016310184604253e-07,
+    "-2": -1.172476527973283e-06,
+    "-1": -8.839718044110108e-06,
+    "0": -3.3353476184608906e-05
+   }
+  }
+ },
+ "auxiliary": {
+  "qqbar/mu2=1GeV2": {
+   "cross_Re_times_Re": -0.0002377889343272653,
+   "cross_Im_times_Im": 1.069569655709827e-05
+  },
+  "gg/mu2=1GeV2": {
+   "H2_budget_A_baseline_GeV-2": 4.70817582400799e-14,
+   "H2_budget_A_with_binary64_floor_GeV-2": 5.301764167788283e-14,
+   "H2_budget_B_legacy_GeV-2": 1.2020630156919097e-11,
+   "DV_hard_BN_legacy_M1_eps1_GeV-2": -9.931358324488414e-05
+  },
+  "qqbar/mu=mt": {
+   "cross_Re_times_Re": -7.799166213888432e-07,
+   "cross_Im_times_Im": -2.1179177199698486e-06
+  },
+  "gg/mu=mt": {
+   "H2_budget_A_baseline_GeV-2": 4.70713115008973e-14,
+   "H2_budget_A_with_binary64_floor_GeV-2": 4.7322077273899996e-14,
+   "H2_budget_B_legacy_GeV-2": 1.2020465034592712e-11,
+   "DV_hard_BN_legacy_M1_eps1_GeV-2": -9.542749673787649e-06
+  }
+ }
+}
