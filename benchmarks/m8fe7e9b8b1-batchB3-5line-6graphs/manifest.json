@@ -1,0 +1,60 @@
+{
+ "schema": "m8fe7e9b8b1-batchB3-5line-6graphs/manifest/v1",
+ "producer_model": "Claude Opus 5.5",
+ "reviewer_model": "GPT 6.3 Astra",
+ "release_steward_model": "Claude Opus 5.5",
+ "base_revision": "0794b1a26f91a22d22d9db6c74fd1ad965278348",
+ "inputs_sha256": {
+  "producer_results": "5776445d6eb291de8beafa82209e349f5eb082d29c4cddd130e4bbcb66b244ef",
+  "producer_masters": "b49c0c720456aef57999eb3579edae7fc53b0f1d798287dc7209154bca2f250e",
+  "producer_milestone": "3bcaabf36ac356c4d3da7cf889a096525b89f36967cd0a39a04bf06247f3af7e",
+  "review_release": "4c1f2bc8cb350d7abc16db99ffbdf0d9842bbefc1fdac807241c4f163f3d6aca",
+  "review_milestone": "82a830dd8ec1efe12e42495b8b6e0dd4ef639ea533f16b8f52eb7c9df56a874f",
+  "numerator_check_wave2": "68ecb81494a71c505ad4890df3b9bd29997723636a8f74242fa2ec1d972f93a3",
+  "numerator_check_wave3": "a801f7765c5f54bb3972807789ae6301eb2f85cf88f22bead5d027ef8da69d28"
+ },
+ "inputs_content_sha256": {
+  "producer_results": "c0a423bc6ddcd4f5773dabfc4092f8cc911d65d06a1c4617e4382b1cbda5b49b",
+  "producer_masters": null,
+  "producer_milestone": "ddcaaad16ac563b076e3a5f9d6bdec8f9e4d1af79a6ac8a6e66d47e7f366cc4e",
+  "review_release": "fa8afbcd8adee9d668f8dda346f3742a2144ce0aef6dc3384662f41a84b06590",
+  "review_milestone": "be84a61d7f57cbee161cd969753344c4a78ef58e1f982bdc3817dcbf8449a32b",
+  "numerator_check_wave2": "b20a6a6f721b96681b519674bd322ade397a379781546abc770f8ca7a768495b",
+  "numerator_check_wave3": "9bb1c7fb99eeec769dd4f7265f0649cf6c4339db4955734e30bdbfd4ce431b03"
+ },
+ "inputs_roles": {
+  "producer_results": "producer results file results_m8fe7_batchB3_all6_5line.json (6 graphs); values copied verbatim; not shipped",
+  "producer_masters": "producer master bank masters_m8fe7_5line_complete_hp.json (116 masters): provenance digest only, not shipped (certified common range eps^-4..eps^+2; B242 eps^-4..eps^+10)",
+  "producer_milestone": "producer run record m8fe7e9b8b1-batchB3-5line-close15of15.json; not shipped",
+  "review_release": "independent cross-model certification release record release.json (GPT 6.3 Astra); not shipped",
+  "review_milestone": "review record of the independent certification (GPT 6.3 Astra); not shipped",
+  "numerator_check_wave2": "independent clean-room Feynman-rule numerator check, wave 2 (GPT 6.3 Astra; covers D2898); not shipped",
+  "numerator_check_wave3": "independent clean-room Feynman-rule numerator check, wave 3 (GPT 6.3 Astra; covers D1232, D1259, D1351, D1402, D3633); not shipped"
+ },
+ "inputs_note": "none of the pinned inputs is shipped; the producer master bank is pinned for provenance only",
+ "graph_values_sha256": {
+  "af9d4f600ba687fcbfbddfdb9bd96b6b|gg-two_loop_born-0": "4c1c5a3094c33ce8dc275d2a56f964bfad4763c6ca23ef414fdda88682c98413",
+  "4804b6dc8805e57ab4b34042378c6315|gg-two_loop_born-0": "149a36c08906fa76f7073e2d43886364f8433158f131a7111ff0766d4c05f680",
+  "93f18ca9d53b6b3757bc553823dbb4ac|gg-two_loop_born-0": "47ac70efdadac0ca0ed0d06d336eee3ddfa0e109b41ff1a908b704b28ffab212",
+  "34d10478cccff831350f4f0a4376864a|gg-two_loop_born-0": "cecce4962a26540f82aaadfc647f8ae30365e51e49e93cdc657886d562490301",
+  "cbc4297741f9596ae273fa13d02c2617|gg-two_loop_born-0": "3f38d795bf21b762eef8f84d37099d8d2c15fd7ca8035229143948c452a4fa65",
+  "2592d371e7b039d734dab5d2bebeb836|gg-two_loop_born-0": "68349374175d4f07d7b111409e043213d203d36c0f4eccd5f11a1c2bd0e2b903"
+ },
+ "producer_record_sha256": {
+  "af9d4f600ba687fcbfbddfdb9bd96b6b|gg-two_loop_born-0": "c5456005f374dca1c9efd45f40651587f946174f7df49c5a05ef0f46cad76ec0",
+  "4804b6dc8805e57ab4b34042378c6315|gg-two_loop_born-0": "2c16a900795e85ec9ef112518e43b1f149d6fa7042b1826c23c1b9ce250d3da6",
+  "93f18ca9d53b6b3757bc553823dbb4ac|gg-two_loop_born-0": "b7c0177b4e96df77cb35fbd3f3f95d961e98b1c460c7f9ec2830a7553bf8c790",
+  "34d10478cccff831350f4f0a4376864a|gg-two_loop_born-0": "2d6a9ec923ba7b024fa7cf6027d14611ba22381a0fca93d1664e4eba0aec3eb4",
+  "cbc4297741f9596ae273fa13d02c2617|gg-two_loop_born-0": "cb919008a85ccd6662eb8f3a8de101888e61d301f6f84724fc7bca24c75c7685",
+  "2592d371e7b039d734dab5d2bebeb836|gg-two_loop_born-0": "4d24b2fb1cec652677f99faf893e29bb33bc06d0ac6c0823ecb287ef0a8feb08"
+ },
+ "producer_record_note": "SHA-256 of the compact sorted ASCII JSON of each complete producer graph record (not reproducible from this package alone: the record also carries producer-internal file locations and the producer's chart keys)",
+ "allow_list_sha256": "911f75a9604ab3d368f48f5df9667d4b161aaf651e547ade3b46e3d358b1ebec",
+ "files_sha256": {
+  "README.md": "8f7c255a802d18d7bdc49ddf76160581672241bccbe4e75805b5f4e6991b07a5",
+  "results.json": "4fd71761ef11cd7b54fd3b4060a917294885dc5d8cdd462d9c53cbb211997356",
+  "identity.json": "620e2801093db6abbc0a2acd3953ccd546da16b12d6b1b91c1ae5c3b8c211141",
+  "catalogue_entries.json": "741c0589daa19038529a68844331cf30e247562774eca5247b89ce99efbb2d2b",
+  "verify.py": "45f4e41c39b77940128bc36edb3110a3272983a81b52ba0d7d1443da32dd1367"
+ }
+}
