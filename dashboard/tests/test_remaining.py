@@ -825,23 +825,24 @@ class LiveRedSchema(unittest.TestCase):
             generate.build_livered(bad, self.drawings)
 
 
-class DashboardV65(unittest.TestCase):
-    """Dashboard v65: science revision 8603879a adds the combined linear n_l^1 double virtual at the archived 500 GeV event (q q-bar and
-    gg separately, both scales) without graph moves, so 2,928 / 4,482 = 65.3% (open 1,554) and every inventory stamp stay at the
-    v64 count revision bfee8d2e; the v64 recount of bfee8d2e (Ma66432b2d7 bank8) is still checked; the q q-bar leading N_c^2 figure
-    196 / 214 is unchanged; the n_l^1 critical-path component is rescoped to the checked 500 GeV combination while the detailed
-    n_l^1 double-virtual cells stay open (they cover both events); every certified headline unchanged."""
+class DashboardV66(unittest.TestCase):
+    """Dashboard v66: recount of 78b22701 (+7 n_l^0 graphs in one release since 8603879a, all not started -> complete:
+    2,935 / 4,482 = 65.5%, open 1,547; the bank9 graphs q q-bar D608, D618 (M57ae364f57) and D611, D619 (M1419379e1b) and gg D2694
+    (M57ae364f57) and D2687, D2695 (M1419379e1b)), the q q-bar leading N_c^2 figure 196 / 214 unchanged by stable-id join (none of the
+    four q q-bar graphs is in the set), the release disclosures (fit agreement is not physical precision, no independent IBP
+    extraction, no physical sums), as_of stamps not ahead of the commit, the v65 n_l^1 combined double virtual at 500 GeV preserved,
+    and every certified headline unchanged."""
 
-    REVISION = "8603879a5959237a2a2ed0b19e977650368f10c6"
-    COUNT_REVISION = "bfee8d2e4cdb336afbb43ccd86118f0d82980b38"
+    REVISION = "78b22701685f146ab3b0193ca6c8c2a45b0f1474"
+    V65_SCIENCE = "8603879a5959237a2a2ed0b19e977650368f10c6"
+    V64_COUNT = "bfee8d2e4cdb336afbb43ccd86118f0d82980b38"
     DV_PACKAGE = "benchmarks/nl1-archived500-double-virtual"
-    V63 = "aaf497a15ed6b122324229153b9305d49d9714a9"
     RELEASES = [  # package, release commit, {integral family: (gg, q q-bar)}, negative controls
-        ("benchmarks/bank8-ma664-4graphs", "bfee8d2e", {"Ma66432b2d7": (2, 2)}, 58),
+        ("benchmarks/bank9-m57ae-m14193-7graphs", "78b22701", {"M57ae364f57": (1, 2), "M1419379e1b": (2, 2)}, 60),
     ]
-    CELLS = {"gg-two_loop_born-1": [443, 0, 0, 0], "gg-two_loop_born-0": [1951, 1, 0, 1361],
-             "qqbar-two_loop_born-1": [87, 0, 0, 0], "qqbar-two_loop_born-0": [447, 0, 0, 192]}
-    FAMILIES = {"Ma66432b2d7": (12, 36)}
+    CELLS = {"gg-two_loop_born-1": [443, 0, 0, 0], "gg-two_loop_born-0": [1954, 1, 0, 1358],
+             "qqbar-two_loop_born-1": [87, 0, 0, 0], "qqbar-two_loop_born-0": [451, 0, 0, 188]}
+    FAMILIES = {"M57ae364f57": (93, 144), "M1419379e1b": (12, 32)}
     COMMIT = "https://github.com/ValentinHirschi/pp_tth/commit/"
 
     def setUp(self):
@@ -859,17 +860,16 @@ class DashboardV65(unittest.TestCase):
         pipeline = json.loads((self.root / "family-pipeline.json").read_bytes())
         for doc in (catalogue, self.data["snapshot"], pipeline, json.loads((self.root / "drawings.json").read_bytes())):
             self.assertEqual(doc["revision"], self.REVISION)
-        self.assertEqual(self.pillars["public-graphs"]["status_label"], "Public · bfee8d2e")
+        self.assertEqual(self.pillars["public-graphs"]["status_label"], "Public · 78b22701")
         sources = {s.get("path"): s.get("revision") for s in catalogue["sources"]}
         for pkg, commit, *_ in self.RELEASES:
             self.assertTrue(sources[f"{pkg}/README.md"].startswith(commit))
         for f in ("README.md", "results.json"):
-            self.assertEqual(sources[f"{self.DV_PACKAGE}/{f}"], self.REVISION)
+            self.assertEqual(sources[f"{self.DV_PACKAGE}/{f}"], self.V65_SCIENCE)
         stamps = [self.families["as_of"], pipeline["as_of"]] + [
             json.loads((self.root / "remaining" / f"{c}.json").read_bytes())["as_of"] for c in ("gg-two_loop_born-0", "qqbar-two_loop_born-0")]
-        self.assertTrue(all(s["origin_main"] == self.COUNT_REVISION for s in stamps))
-        self.assertEqual(len({s["utc"] for s in stamps}), 1)
-        self.assertGreater(self.livered["updated_utc"], stamps[0]["utc"])
+        self.assertTrue(all(s["origin_main"] == self.REVISION for s in stamps))
+        self.assertEqual(len({s["utc"] for s in stamps} | {self.livered["updated_utc"]}), 1)
         science = subprocess.run(["git", "-C", str(self.root), "log", "-1", "--format=%cI", self.REVISION], capture_output=True, text=True)
         if science.returncode == 0:
             self.assertGreaterEqual(self.livered["updated_utc"], science.stdout.strip().replace("+00:00", "Z"))
@@ -881,33 +881,34 @@ class DashboardV65(unittest.TestCase):
             if subprocess.run(["git", "-C", str(self.root), "diff", "--quiet", sha, "--", "dashboard/livered.json"]).returncode == 0:
                 self.assertLessEqual(self.livered["updated_utc"], when.replace("+00:00", "Z"))
 
-    def test_count_2928_and_leading_colour(self):
+    def test_count_2935_and_leading_colour(self):
         cells = {c["cell"]: [c["tally"][k] for k in ("complete", "partial", "in_progress", "not_started")]
                  for c in self.data["remaining"]["cells"]}
         self.assertEqual(cells, self.CELLS)
         complete = sum(v[0] for v in cells.values())
         total = sum(c["total"]["count"] for c in self.data["remaining"]["cells"])
-        self.assertEqual((complete, total, total - complete, f"{complete / total:.1%}"), (2928, 4482, 1554, "65.3%"))
-        self.assertEqual(self.families["totals"]["graphs"]["open_now"], 1554)
+        self.assertEqual((complete, total, total - complete, f"{complete / total:.1%}"), (2935, 4482, 1547, "65.5%"))
+        self.assertEqual(self.families["totals"]["graphs"]["open_now"], 1547)
         g = self.pillars["public-graphs"]
-        self.assertEqual((g["metric"], g["percent_text"], g["progress_pct"]), ("2,928 / 4,482", "65.3%", 65.3))
-        self.assertEqual(g["external_links"][0]["url"], self.COMMIT + self.COUNT_REVISION)
-        for value in ("1,949 → 1,951", "445 → 447", "530 / 530 (100.0%) COMPLETE"):
+        self.assertEqual((g["metric"], g["percent_text"], g["progress_pct"]), ("2,935 / 4,482", "65.5%", 65.5))
+        self.assertEqual(g["external_links"][0]["url"], self.COMMIT + self.REVISION)
+        for value in ("1,951 → 1,954", "447 → 451", "530 / 530 (100.0%) COMPLETE"):
             self.assertIn(value, g["delta"])
-        for value in ("58 / 58", "196 / 214 = 91.6%", "8 → 12 / 36", "D610 (FamHeavy) and D609 (FamId)", "D2686 (FamHeavy) and D2685 (FamId)",
-                      "D610 and D609 are not in the set"):
+        for value in ("60 / 60", "196 / 214 = 91.6%", "90 → 93 / 144", "8 → 12 / 32", "D608 (FamHeavy) and D618 (FamId)",
+                      "D611 (FamId) and D619 (FamHeavy)", "none of the four q q̄ graphs is in the set", "not physical precision",
+                      "no independent IBP extraction"):
             self.assertIn(value, g["details"][0])
         self.assertIn("196 / 214 = 91.6%", self.livered["programme_progress"]["subtitle"])
-        self.assertIn("1,554 open nₗ⁰ graphs (gg 1,362 incl. 1 partial, q q̄ 192)", g["details"][3])
-        self.assertTrue(g["details"][2].startswith("+14 at 7001575f … aaf497a1"))
+        self.assertIn("1,547 open nₗ⁰ graphs (gg 1,359 incl. 1 partial, q q̄ 188)", g["details"][3])
+        self.assertTrue(g["details"][2].startswith("+4 at bfee8d2e"))
         history = [json.loads(line) for line in (self.root / "remaining" / "history.jsonl").read_text().splitlines()]
         self.assertEqual([(h["origin_main"], h["cell"], h["complete"], h["not_started"]) for h in history[-2:]],
-                         [(self.COUNT_REVISION, "gg-two_loop_born-0", 1951, 1361), (self.COUNT_REVISION, "qqbar-two_loop_born-0", 447, 192)])
-        self.assertEqual(history[-3]["origin_main"], self.V63)
-        self.assertEqual(sum(r[3] for r in self.RELEASES), 58)
+                         [(self.REVISION, "gg-two_loop_born-0", 1954, 1358), (self.REVISION, "qqbar-two_loop_born-0", 451, 188)])
+        self.assertEqual(history[-3]["origin_main"], self.V64_COUNT)
+        self.assertEqual(sum(r[3] for r in self.RELEASES), 60)
 
     def test_recount_by_stable_id_in_release_order(self):
-        before, applied, keys = 2924, [], {}
+        before, applied, keys = 2928, [], {}
         rows = {cell: {r["graph_id"]: r for r in map(json.loads, (self.root / "remaining" / f"{cell}-items.jsonl").read_text().splitlines())}
                 for cell in ("gg-two_loop_born-0", "qqbar-two_loop_born-0")}
         for (pkg, commit, fams, _), moves in zip(self.RELEASES, self.moves):
@@ -926,8 +927,8 @@ class DashboardV65(unittest.TestCase):
                 keys[(g["cell"], g["stable_id"])] = r["integral_family"]
                 seen[r["integral_family"]][g["cell"].startswith("qqbar")] += 1
             self.assertEqual({f: tuple(v) for f, v in seen.items()}, fams)
-        self.assertEqual((before, len(keys)), (2928, 4))
-        self.assertEqual(sum(k[0] == "gg-two_loop_born-0" for k in keys), 2)
+        self.assertEqual((before, len(keys)), (2935, 7))
+        self.assertEqual(sum(k[0] == "gg-two_loop_born-0" for k in keys), 3)
         mx = {f["id"]: f for f in self.families["maximal_families"]}
         for fid, (done, total) in self.FAMILIES.items():
             self.assertEqual(mx[fid]["progress"], {"complete": done, "partial": 0, "in_progress": 0, "not_started": total - done})
@@ -935,16 +936,40 @@ class DashboardV65(unittest.TestCase):
             self.assertEqual((mx[fid]["reduction"]["state"], mx[fid]["masters"]["state"]), ("pilot", "pilot"))
             self.assertIn(f"for the {done} public graphs", mx[fid]["reduction"]["detail"])
             self.assertIn(f"the other {total - done} graphs are not started", mx[fid]["reduction"]["detail"])
-        self.assertEqual(mx["Ma66432b2d7"]["completed"][-1]["commit"][:8], "bfee8d2e")
+            self.assertEqual(mx[fid]["completed"][-1]["commit"][:8], "78b22701")
+        self.assertEqual(mx["M57ae364f57"]["by_cell"]["qqbar-two_loop_born-0"]["progress"]["complete"], 10)
         pipeline = json.loads((self.root / "family-pipeline.json").read_bytes())
         self.assertEqual({r["family"]: r["graph_values"]["complete"] for r in pipeline["rows"] if r["family"] in self.FAMILIES},
                          {f: v[0] for f, v in self.FAMILIES.items()})
         gview = json.loads((self.root / "remaining" / "gg-two_loop_born-0.json").read_bytes())
         qview = json.loads((self.root / "remaining" / "qqbar-two_loop_born-0.json").read_bytes())
         for view in (gview, qview):
-            b8 = [p for f in view["families"] for p in f.get("public", []) if "bank8-ma664" in p["path"]]
-            self.assertTrue(len(b8) == 1 and "zero repository overlap" in b8[0]["scope"] and "58 negative controls" in b8[0]["what"])
-            self.assertIn("order+4 overrun control not applicable", b8[0]["scope"])
+            b9 = [p for f in view["families"] for p in f.get("public", []) if "bank9-m57ae-m14193" in p["path"]]
+            self.assertEqual(len(b9), 2)
+            for p in b9:
+                self.assertIn("zero repository overlap", p["scope"])
+                self.assertIn("60 negative controls", p["what"])
+                self.assertIn("order+4 overrun control not applicable", p["scope"])
+                self.assertIn("not physical precision", p["scope"])
+                self.assertIn("no independent IBP extraction", p["scope"])
+
+    def test_bank9_release_disclosures(self):
+        pkg = HERE.parents[1] / self.RELEASES[0][0]
+        if not (pkg / "results.json").is_file():
+            self.skipTest("benchmark package not checked out")
+        r = json.loads((pkg / "results.json").read_bytes())
+        d = r["disclosures"]
+        self.assertEqual(r["verdict"].split(":")[0], "7/7 certified")
+        self.assertEqual((r["producer_model"], r["reviewer_models"]), ("Claude Opus 5.5", ["Gemini 4 Neon"]))
+        self.assertIn("not a physical precision", d["precision_meaning"])
+        self.assertTrue(d["physical_sums"].startswith("none"))
+        self.assertTrue(d["independent_ibp_extraction"].startswith("none"))
+        self.assertEqual((d["fresh_masters"]["count"], d["fresh_masters"]["kind"]), (10, "non-factorizable"))
+        self.assertEqual(d["master_coverage_58_keys"]["unique_canonical_uf_keys"], 58)
+        self.assertEqual(d["qqbar_leading_nc2"]["leading_colour_advancement"], "none")
+        self.assertEqual((d["cost"]["logged_total_cpu_s"], d["cost"]["aux_unlogged_allowance_cpu_s"]), (42358.523, 600.0))
+        self.assertTrue(d["order_plus_4_overrun_control"].startswith("not applicable"))
+        self.assertEqual(sum(len(g["values"][c]) for g in r["graphs"] for c in g["values"]), 280)
 
     def test_timeline_and_critical_path(self):
         items = self.livered["recent_milestones"]["items"]
@@ -953,28 +978,30 @@ class DashboardV65(unittest.TestCase):
         self.assertEqual([i["id"] for i in items if i["status"] == "active"],
                          ["active-m0d83a1568c-remaining-38", "active-m8fe7e9b8b1-remaining-54-and-block-223"])
         linked = {link["label"] for i in items if i["status"] == "public" for link in i.get("links", [])}
-        self.assertEqual(({c for _, c, *_ in self.RELEASES} | {"8603879a"}) - linked, set())
-        self.assertNotIn("public-40f9c45c-symanzik-wave5-zero-overlap-36", self.items)
-        d = self.items["public-bfee8d2e-bank8-ma664-4"]
-        self.assertIn("58 / 58 negative", d["summary"])
-        self.assertIn("2,924 → 2,928 / 4,482 = 65.3%", d["summary"])
-        self.assertIn("196 / 214 unchanged", d["summary"])
+        self.assertEqual(({c for _, c, *_ in self.RELEASES} | {"8603879a", "bfee8d2e"}) - linked, set())
+        self.assertNotIn("public-d8bb35ae-symanzik-wave5-shared-pole-15", self.items)
+        d = self.items["public-78b22701-bank9-m57ae-m14193-7"]
+        for value in ("60 / 60 negative", "2,928 → 2,935 / 4,482 = 65.5%", "196 / 214 unchanged", "not physical precision",
+                      "no independent IBP extraction", "M57ae364f57 90 → 93 / 144, M1419379e1b 8 → 12 / 32"):
+            self.assertIn(value, d["summary"])
         self.assertTrue(d["models"].startswith("Claude Opus 5.5") and "Gemini 4 Neon" in d["models"])
-        f = self.items["public-aaf497a1-frontd-m91e9-4"]
-        self.assertIn("2,920 → 2,924 / 4,482 = 65.2%", f["summary"])
-        self.assertNotIn("public-f71b74bc-frontje-qqbar-md5b-eps0-2", self.items)
+        b8 = self.items["public-bfee8d2e-bank8-ma664-4"]
+        self.assertIn("2,924 → 2,928 / 4,482 = 65.3%", b8["summary"])
         cp = self.data["livered"]["critical_path"]
         comps = {c["id"]: c for c in cp["components"]}
-        self.assertEqual(cp["tiers_title"], "Why 65.3% of graphs is not 65.3% of the remaining compute")
-        self.assertIn("Ma66432b2d7 all 6 of its q q̄ graphs public (6 / 6)", comps["double-virtual-qqbar-nl0"]["note"])
-        for value in ("Ma66432b2d7 6 (24 open)", "M91e9140ee4 24 gg graphs public (16 open)", "M8fe7e9b8b1: 66 gg graphs public, 32 open"):
+        self.assertEqual(cp["tiers_title"], "Why 65.5% of graphs is not 65.5% of the remaining compute")
+        for value in ("M57ae364f57: all 10 of its q q̄ graphs public (10 / 10", "M1419379e1b 6 (2 open; bank9 D611 and D619)",
+                      "Ma66432b2d7 all 6 of its q q̄ graphs public (6 / 6)"):
+            self.assertIn(value, comps["double-virtual-qqbar-nl0"]["note"])
+        for value in ("M57ae364f57 83 gg graphs public (51 open)", "M1419379e1b 6 (18 open)", "Ma66432b2d7 6 (24 open)"):
             self.assertIn(value, comps["double-virtual-gg-nl0"]["note"])
         strategy = {i["id"]: i for i in self.families["pipeline"]["strategy"]["items"]}["priorities-and-hold"]["text"]
-        self.assertIn("2,928 of 4,482 (65.3%) since bfee8d2e", strategy)
-        self.assertIn("Ma66432b2d7 (with its 4 bank8 graphs)", strategy)
+        self.assertIn("2,935 of 4,482 (65.5%) since 78b22701", strategy)
+        self.assertIn("93 of M57ae364f57 (with its 3 bank9 graphs)", strategy)
+        self.assertIn("M1419379e1b (with its 4 bank9 graphs)", strategy)
         stale = json.dumps([self.livered["programme_progress"], self.livered["critical_path"], self.livered["recent_milestones"]["subtitle"],
                             [i for i in items if i["status"] == "active"], strategy], ensure_ascii=False)
-        for old in ("2,924 / 4,482 =", "Why 65.2%", "1,558", "Public · aaf497a1", "at aaf497a1 (", "Ma66432b2d7 4 (26 open)", "Ma66432b2d7 4 q q̄"):
+        for old in ("2,928 / 4,482 =", "Why 65.3%", "1,554", "Public · bfee8d2e", "65.3% at bfee8d2e", "M57ae364f57 82 gg", "M1419379e1b 4 ("):
             self.assertNotIn(old, stale)
 
     def test_certified_headlines_untouched(self):
@@ -1044,12 +1071,12 @@ class CriticalPathV50(unittest.TestCase):
 
     def test_count_invariance(self):
         s = self.cp["summary"]
-        self.assertEqual((s["complete"], s["graphs"], s["open"], s["percent"]), (2928, 4482, 1554, 65.3))
+        self.assertEqual((s["complete"], s["graphs"], s["open"], s["percent"]), (2935, 4482, 1547, 65.5))
         cells = [c["tally"]["complete"] for c in self.data["remaining"]["cells"]]
-        self.assertEqual((sum(cells), sum(c["total"]["count"] for c in self.data["remaining"]["cells"])), (2928, 4482))
+        self.assertEqual((sum(cells), sum(c["total"]["count"] for c in self.data["remaining"]["cells"])), (2935, 4482))
         pillar = next(p for p in self.data["livered"]["programme_progress"]["pillars"] if p["id"] == "public-graphs")
-        self.assertEqual((pillar["metric"], pillar["percent_text"]), ("2,928 / 4,482", "65.3%"))
-        self.assertEqual(self.data["snapshot"]["revision"], DashboardV65.REVISION)
+        self.assertEqual((pillar["metric"], pillar["percent_text"]), ("2,935 / 4,482", "65.5%"))
+        self.assertEqual(self.data["snapshot"]["revision"], DashboardV66.REVISION)
 
     def test_six_components(self):
         comps = {c["id"]: c for c in self.cp["components"]}
@@ -1063,10 +1090,10 @@ class CriticalPathV50(unittest.TestCase):
         self.assertEqual(nl1["cells"][1]["partial_names"], [])
         self.assertEqual((nl1["eta"], nl1["cost"]), ("Done", "—"))
         q = comps["double-virtual-qqbar-nl0"]
-        self.assertEqual((q["complete"], q["graphs"], q["open"], q["nonplanar_open"]), (447, 639, 192, 35))
+        self.assertEqual((q["complete"], q["graphs"], q["open"], q["nonplanar_open"]), (451, 639, 188, 35))
         self.assertEqual((q["eta"], q["cost"]), ("~2–4 days", "~150–400 CHF pay-as-you-go"))
         g = comps["double-virtual-gg-nl0"]
-        self.assertEqual((g["complete"], g["graphs"], g["open"]), (1951, 3313, 1362))
+        self.assertEqual((g["complete"], g["graphs"], g["open"]), (1954, 3313, 1359))
         self.assertIn("~2.5–4 weeks", g["eta"])
         self.assertIn("10–14 days", g["eta"])
         self.assertIn("~1,500–3,000 CHF", g["cost"])
@@ -1077,7 +1104,7 @@ class CriticalPathV50(unittest.TestCase):
         s = self.cp["summary"]
         self.assertEqual((s["maximal_families"], s["maximal_closed"], s["maximal_open"]), (99, 3, 96))
         tiers = {t["id"]: (t["families"], t["graphs_open"]) for t in self.cp["tiers"]}
-        self.assertEqual(tiers, {"planar-3-4": (17, 461), "planar-5-6": (44, 742), "nonplanar-2-3": (4, 61),
+        self.assertEqual(tiers, {"planar-3-4": (17, 461), "planar-5-6": (44, 735), "nonplanar-2-3": (4, 61),
                                  "nonplanar-4": (7, 64), "nonplanar-5-6": (24, 226)})
         split = {t["id"]: [(b["top_lines"], b["families"]) for b in t["by_top_lines"]] for t in self.cp["tiers"]}
         self.assertEqual(split["planar-3-4"], [(3, 3), (4, 14)])
@@ -1089,7 +1116,7 @@ class CriticalPathV50(unittest.TestCase):
         self.assertEqual((nf["open"], nf["not_started"], nf["partial"], nf["partial_names"]), (0, 0, 0, []))
         self.assertEqual([(b["id"], b["count"], b["complete"], b["open"]) for b in nf["by_group"]],
                          [("one-loop-products", 426, 426, 0), ("massless-bubble-insertions", 548, 548, 0)])
-        self.assertEqual(self.cp["tiers_title"], "Why 65.3% of graphs is not 65.3% of the remaining compute")
+        self.assertEqual(self.cp["tiers_title"], "Why 65.5% of graphs is not 65.5% of the remaining compute")
         self.assertEqual(nf["open"] + sum(t["graphs_open"] for t in self.cp["tiers"]), s["open"])
         self.assertEqual((s["masters_estimate"], s["masters_new_upper"], s["masters_not_in_published_upper"],
                           s["elliptic_flag_classes"], s["gg_closed_top_loop_open"]), ("about 3,106–3,189", 3228, 2648, 343, 470))
