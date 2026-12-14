@@ -1,0 +1,156 @@
+{
+ "failed_or_unmet_first": [
+  "Zero overlap: all 4 graphs are release_zero_overlap (two fresh-context cross-model certifications by Gemini 4 Neon, 2 + 2 graphs). Both certifications scanned all 6,447 tracked blobs (4756 plain, 1682 gzip, 9 xz, 0 bz2; 2,643,252,167 bytes decoded, 0 read errors; synthetic and real positive controls fired) at 671ab890, which is exactly the base of this commit: 0 strict (>= 16-digit) and 0 near (12-16-digit) matches at any chart, order or part and 0 value-bearing records under the 4 stable IDs. Intra-batch: 0 coincidences in all 6 pairs (the 2 certified intra-pair scans, the certified D609 / D2685 sibling cross-check against D610 / D2686, and a release-time recomputation over all 6 pairs); the closest pair is separated by 6.817e+05 x the combined u_abs. See overlap_audit.json. The verifier's repository guard re-checks every benchmark value table at 12 digits.",
+  "q qbar leading N_c^2: both q qbar graphs, D610 and D609 (gauge-top-line), lie strictly OUTSIDE the 214-graph q qbar leading-N_c^2 set (exact stable-ID join against the pinned set; certified exact SU(N) colour factor CF^2 - (1/2) CF CA = -1/4 + 1/(4 N^2): N^2 coefficient 0, SU(3) value -2/9). The leading-N_c^2 count is unchanged: 196 / 214 (91.6%).",
+  "Non-applicable control and scope disclosures: all 4 graphs have min_R_valuation = -1, so the highest master order read at eps^+1 is +2 <= +3 and the hkc_v2 order+4 overrun control is not applicable (n/a); all applicable controls fired (5/5 primary per graph, 20/20, plus 12/12 supplementary). Single archived 500 GeV kinematic point (archived500, m_t = binary64(173.3) GeV). The stable IDs of gg D2686 and D2685 appear once, without values, in a compressed topology-routing fixture under benchmarks/gg-factorized-top-current/fixtures/ (propagator routing metadata only, zero amplitude values; blob SHA-256 3516bf319f8451f63783927807767a494b10964540495a719957e04e4596ff0c); this is a metadata-only mention, not a prior publication.",
+  "Precision: eps^0 u_rel (max over the four charts) D610 6.8749e-10, D2686 1.0681e-09, D609 1.2176e-08, D2685 7.6963e-09, all far below the 1e-3 release cut. All 160 chart x order entries (eps^-8..+1) carry the certified strict three-significant-digit outward u_abs and zero flags (0/320 Re/Im component shortfalls, 0 tightness diffs, 0 zero-floor violations; 48 exact-zero entries at eps^-8..-6 carry Re = Im = u_abs = 0; 96 entries are numerical zeros).",
+  "Values: re and im are the certified full-precision values verbatim (189-191 characters, at least 185 significant digits; the certification reproduced them bit-exactly from the producer's Laurent series and master bank and agrees to at least 184 digits in a 220-digit Decimal re-contraction). u_abs_diagnostic_6sf is the certified hkc_v2 six-significant-digit outward u_abs; every published u_abs is the three-significant-digit ceiling of max(hkc_v2 u_abs, exact triangle and quadrature recomputations) as certified (160/160).",
+  "Scope: single archived 500 GeV point; single numerator exporter; fresh primes 900 and 901 share the RustRed reduction checkpoint (no independent IBP solver); single RustFlow engine (the dual regulator fit is one engine); single contraction engine (hkc_v2); no master bank shipped; one producer (Claude Opus 5.5) with fresh-context cross-model certification (Gemini 4 Neon), no second independent production of these graphs. The release packaging is a separate Claude Opus 5.5 session from the production.",
+  "Certifier strings carried with internal workspace directory names and infrastructure vocabulary reworded (meaning unchanged): 2 strings reworded.",
+  "Dashboard not updated by this commit (by design): 4 pending moves for the dashboard steward; public two-loop 2,924 -> 2,928 / 4,482 (65.3%), open 1,558 -> 1,554; q qbar leading N_c^2 stays 196 / 214 (91.6%)."
+ ],
+ "schema": "bank8-ma664-4graphs/catalogue-entries/v1",
+ "note": "4 bare single-graph two-loop n_l^0 Born interferences of the integral family Ma66432b2d7 at the archived 500 GeV event: q qbar D610 (FamHeavy) and D609 (FamId) in cell qqbar-two_loop_born-0, gg D2686 (FamHeavy) and D2685 (FamId) in cell gg-two_loop_born-0.",
+ "sources": [
+  {
+   "id": "bank8-ma664-4graphs-readme",
+   "title": "Ma66432b2d7 bank8: q qbar D610 and D609, gg D2686 and D2685 (FamHeavy and FamId, zero overlap) \u00b7 README",
+   "path": "benchmarks/bank8-ma664-4graphs/README.md",
+   "revision": null
+  }
+ ],
+ "labels": {
+  "producer_model": "Claude Opus 5.5",
+  "independent_producer_models": [],
+  "reviewer_models": [
+   "Gemini 4 Neon"
+  ],
+  "credits": {
+   "producer": "Claude Opus 5.5 (authoritative values: RustFlow bank8 finite-field setup with a dual regulator fit for Ma66432b2d7 sectors FamHeavy-213 and FamId-213, the latter with the 32-plan warm cache; RustRed reductions; masters reused from the clean wave-4 bank by exact Symanzik (U,F) identities; hkc_v2 contraction)",
+   "independent_cross_model_certification": "Gemini 4 Neon (two fresh-context cross-model certifications at 671ab890: 4/4 certified: 4 release_zero_overlap (qqbar D610, gg D2686, qqbar D609, gg D2685), 0 release_shared_pole_allowlist, 0 withhold)",
+   "release_packaging": "Claude Opus 5.5",
+   "clean_room_numerator_checks": "none (single numerator exporter)"
+  },
+  "verdict": "4/4 certified: 4 release_zero_overlap (qqbar D610, gg D2686, qqbar D609, gg D2685), 0 release_shared_pole_allowlist, 0 withhold",
+  "release_authorization": "AUTHORIZED for public benchmark release by the two fresh-context cross-model certifications of Gemini 4 Neon (4/4 certified: 4 release_zero_overlap (qqbar D610, gg D2686, qqbar D609, gg D2685), 0 release_shared_pole_allowlist, 0 withhold), with all 9 shared standing labels of the two certifications carried verbatim (up to the disclosed rewording) and 16 per-graph standing labels composed from the certified records.",
+  "standing_labels": [
+   "Cross-model provenance & credits: produced by Claude Opus 5.5 (Ma66432b2d7 FamHeavy-213 graphs qqbar D610 and gg D2686 via pure-HEPKit RustFlow bank8 --ff-setup --compact --dual-fit --mass-mode propagator --digits 14 --arithmetic-guard-digits 20 and hkc_v2) and independently certified in fresh context by Gemini 4 Neon (pure-HEPKit hkc_v2 + 220-digit Python Decimal arithmetic audit, 140-digit Decimal factorizable analytic checks, live 6,447-blob overlap scan, zero Cargo builds, zero bespoke physics solvers).",
+   "Cross-model provenance & credits: produced by Claude Opus 5.5 (Ma66432b2d7 FamId-213 graphs qqbar D609 and gg D2685 via pure-HEPKit RustFlow warm bank8 --ff-setup --compact --dual-fit --mass-mode propagator --digits 14 --arithmetic-guard-digits 20 reusing the 32-plan cache and hkc_v2) and independently certified in fresh context by Gemini 4 Neon (pure-HEPKit hkc_v2 + 220-digit Python Decimal arithmetic audit, 140-digit Decimal factorizable analytic checks, live 6,447-blob overlap scan + explicit D610/D2686 sibling cross-check, zero Cargo builds, zero bespoke physics solvers).",
+   "Bare, gauge-dependent single-graph full SU(3) Born interference 2 sum_{spins,colours} B^* M_G in GeV^-2 at archived500 only (m_t = binary64(173.3) GeV, unit couplings g_s = y_t = 1, 't Hooft-Veltman D_s = D = 4 - 2 eps, Feynman gauge). No channel totals, counterterms, or other kinematic points; uncertainties exclude upstream binary64 kinematic rounding.",
+   "One numerator exporter; stored fresh primes 900 and 901 (5,712 on D610 + 4,984 on D2686 = 10,696 total checked, 0 mismatches) share the RustRed reduction checkpoint; no independent IBP solver.",
+   "One numerator exporter; stored fresh primes 900 and 901 (5,712 on D609 + 4,984 on D2685 = 10,696 total checked, 0 mismatches) share the RustRed reduction checkpoint; no independent IBP solver.",
+   "Single pure-HEPKit RustFlow engine (0 binary64-corrupted bank files consumed; 56/56 master entries verified under exact rational canonical Symanzik (U,F) identities across 16 SHA-verified raw upstream files with exact exp(+2 gE eps) raw-to-normalized parity; 14/14 factorizable T1xT1 and T1xB entries independently verified analytically in 140-digit Decimal within stored alias bounds). Fits A and B are two regulator fits of one engine; pre-built hkc_v2 links Symbolica with transitive rug symbols (zero direct rug calls). No master bank is shipped in public benchmark packages (provenance digests only).",
+   "Published orders eps^-8..+1 in all four charts (exp|mu=mt, raw|mu=mt, exp|mu2=1, raw|mu2=1). Master reads are restricted to the certified window eps^-4..+3 (max master order used at eps^+1 is +2 for both graphs with min R valuation -1). Keep strict three-significant-digit outward-rounded u_abs and numerical_zero flags across all 80 chart x order entries (0/80 shortfalls, 0/80 tightness diffs, 0/80 zero-floor violations). Digits beyond u_abs are informational; entries flagged numerical_zero carry no physical precision.",
+   "Strict zero-overlap release: 0 repository overlaps (>= 16 sf and 12-16 sf near-hits) across all 6,447 tracked blobs at HEAD 671ab890 (plain + gz + xz + bz2), 0 intra-pair coincidences (D610 and D2686 separated by >= 2.348e+7 combined u_abs across all charts and orders eps^-2..+1), and 0 value-bearing stable-ID hits; no shared-pole allowlist required.",
+   "Strict zero-overlap release: 0 repository overlaps (>= 16 sf and 12-16 sf near-hits) across all 6,447 tracked blobs at HEAD 671ab890 (plain + gz + xz + bz2; 4/4 synthetic + 6/6 real positive controls including D3402/D3408/D3656 fired), 0 intra-pair coincidences (D609 and D2685 separated by >= 5.747e+6 combined u_abs across all charts and orders eps^-2..+1), 0 overlaps vs certified siblings D610/D2686 (min separation 6.817e+5 combined u_abs across all 4 pairs, ready for combined 4-graph Ma66432b2d7 release), and 0 value-bearing stable-ID or graph-ID hits; no shared-pole allowlist required."
+  ],
+  "graph_standing_labels": {
+   "D610": [
+    "Disposition: release_zero_overlap. 0 repository overlaps (>= 16 and 12-16 significant digits; 0 pole and 0 finite hits) across all 6,447 tracked blobs at 671ab890 (plain + gz + xz + bz2), and 0 intra-batch coincidences with the other three graphs of this package (0 at 12 digits, none within the combined u_abs).",
+    "Worst certified eps^0 u_rel is 6.8749e-10 (raw|mu2=1), passing the 1e-3 release cut across all four charts.",
+    "Chart FamHeavy of Ma66432b2d7 (gauge-top-line topology group), 28 masters: 25 from the clean wave-4 bank and 3 newly computed by the RustFlow bank8 finite-field setup for sector FamHeavy-213. Minimum R valuation -1, maximum master order used at eps^+1 is +2, so the hkc_v2 order+4 overrun control does not apply (n/a).",
+    "Not a member of the 214-graph q qbar leading-N_c^2 set (exact stable-ID join): exact SU(N) colour factor CF^2 - (1/2) CF CA = -1/4 + 1/(4 N^2), so the N^2 coefficient is identically 0 (SU(3) value -2/9); the leading-N_c^2 count stays 196 / 214 (91.6%). Stable ID a4591a47020ef3bb02b69be2785bc026 appears without numeric values only in dashboard/ (not_started)."
+   ],
+   "D2686": [
+    "Disposition: release_zero_overlap. 0 repository overlaps (>= 16 and 12-16 significant digits; 0 pole and 0 finite hits) across all 6,447 tracked blobs at 671ab890 (plain + gz + xz + bz2), and 0 intra-batch coincidences with the other three graphs of this package (0 at 12 digits, none within the combined u_abs).",
+    "Worst certified eps^0 u_rel is 1.0681e-9 (raw|mu2=1), passing the 1e-3 release cut across all four charts.",
+    "Chart FamHeavy of Ma66432b2d7 (planar-two-loop-boxes topology group), 28 masters: 25 from the clean wave-4 bank and 3 newly computed by the RustFlow bank8 finite-field setup for sector FamHeavy-213. Minimum R valuation -1, maximum master order used at eps^+1 is +2, so the hkc_v2 order+4 overrun control does not apply (n/a).",
+    "Stable ID 5bc5dee16345e9d9151260d0f17806a4 appears without numeric values in dashboard/ (not_started) and once in a compressed topology-routing fixture under benchmarks/gg-factorized-top-current/fixtures/ (blob SHA-256 3516bf319f8451f63783927807767a494b10964540495a719957e04e4596ff0c): propagator routing metadata only, zero amplitude values."
+   ],
+   "D609": [
+    "Disposition: release_zero_overlap. 0 repository overlaps (>= 16 and 12-16 significant digits; 0 pole and 0 finite hits) across all 6,447 tracked blobs at 671ab890 (plain + gz + xz + bz2), and 0 intra-batch coincidences with the other three graphs of this package (0 at 12 digits, none within the combined u_abs).",
+    "Worst certified eps^0 u_rel is 1.2176e-8 (raw|mu=mt), passing the 1e-3 release cut across all four charts.",
+    "Chart FamId of Ma66432b2d7 (gauge-top-line topology group), 28 masters: 25 from the clean wave-4 bank and 3 newly computed by the RustFlow bank8 finite-field setup for sector FamId-213 in a warm run reusing the 32-plan cache. Minimum R valuation -1, maximum master order used at eps^+1 is +2, so the hkc_v2 order+4 overrun control does not apply (n/a).",
+    "Not a member of the 214-graph q qbar leading-N_c^2 set (exact stable-ID join): exact SU(N) colour factor CF^2 - (1/2) CF CA = -1/4 + 1/(4 N^2), so the N^2 coefficient is identically 0 (SU(3) value -2/9); the leading-N_c^2 count stays 196 / 214 (91.6%). Stable ID db01818090c914cff6c2dd3b5788ea12 appears without numeric values only in dashboard/ (not_started)."
+   ],
+   "D2685": [
+    "Disposition: release_zero_overlap. 0 repository overlaps (>= 16 and 12-16 significant digits; 0 pole and 0 finite hits) across all 6,447 tracked blobs at 671ab890 (plain + gz + xz + bz2), and 0 intra-batch coincidences with the other three graphs of this package (0 at 12 digits, none within the combined u_abs).",
+    "Worst certified eps^0 u_rel is 7.6963e-9 (raw|mu=mt), passing the 1e-3 release cut across all four charts.",
+    "Chart FamId of Ma66432b2d7 (planar-two-loop-boxes topology group), 28 masters: 25 from the clean wave-4 bank and 3 newly computed by the RustFlow bank8 finite-field setup for sector FamId-213 in a warm run reusing the 32-plan cache. Minimum R valuation -1, maximum master order used at eps^+1 is +2, so the hkc_v2 order+4 overrun control does not apply (n/a).",
+    "Stable ID 5ed7af0912fb6c7d23e0d90f868fdba0 appears without numeric values in dashboard/ (not_started) and once in a compressed topology-routing fixture under benchmarks/gg-factorized-top-current/fixtures/ (blob SHA-256 3516bf319f8451f63783927807767a494b10964540495a719957e04e4596ff0c): propagator routing metadata only, zero amplitude values."
+   ]
+  }
+ },
+ "dashboard_moves": {
+  "families": [
+   "Ma66432b2d7"
+  ],
+  "new_graph_count": 4,
+  "applies_after": [],
+  "cells": {
+   "gg-two_loop_born-0": {
+    "new": 2,
+    "complete_before": 1949,
+    "complete_after": 1951,
+    "total": 3313
+   },
+   "qqbar-two_loop_born-0": {
+    "new": 2,
+    "complete_before": 445,
+    "complete_after": 447,
+    "total": 639
+   }
+  },
+  "public_two_loop": {
+   "complete_before": 2924,
+   "complete_after": 2928,
+   "total": 4482
+  },
+  "family_after": {
+   "gg-two_loop_born-0/Ma66432b2d7": {
+    "dashboard_n_l0_graphs_of_family_in_cell": 30,
+    "public_before_this_package": 4,
+    "this_package": 2,
+    "public_after": 6,
+    "open_after": 24
+   },
+   "qqbar-two_loop_born-0/Ma66432b2d7": {
+    "dashboard_n_l0_graphs_of_family_in_cell": 6,
+    "public_before_this_package": 4,
+    "this_package": 2,
+    "public_after": 6,
+    "open_after": 0
+   }
+  },
+  "qqbar_leading_nc2": {
+   "public_before": 196,
+   "public_after": 196,
+   "total": 214,
+   "members_in_this_package": []
+  },
+  "graphs": [
+   {
+    "display_name": "D610",
+    "stable_id": "a4591a47020ef3bb02b69be2785bc026",
+    "cell": "qqbar-two_loop_born-0",
+    "integral_family": "Ma66432b2d7",
+    "from": "not_started",
+    "to": "complete (release with label)"
+   },
+   {
+    "display_name": "D2686",
+    "stable_id": "5bc5dee16345e9d9151260d0f17806a4",
+    "cell": "gg-two_loop_born-0",
+    "integral_family": "Ma66432b2d7",
+    "from": "not_started",
+    "to": "complete (release with label)"
+   },
+   {
+    "display_name": "D609",
+    "stable_id": "db01818090c914cff6c2dd3b5788ea12",
+    "cell": "qqbar-two_loop_born-0",
+    "integral_family": "Ma66432b2d7",
+    "from": "not_started",
+    "to": "complete (release with label)"
+   },
+   {
+    "display_name": "D2685",
+    "stable_id": "5ed7af0912fb6c7d23e0d90f868fdba0",
+    "cell": "gg-two_loop_born-0",
+    "integral_family": "Ma66432b2d7",
+    "from": "not_started",
+    "to": "complete (release with label)"
+   }
+  ]
+ }
+}

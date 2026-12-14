@@ -1,0 +1,138 @@
+{
+ "failed_or_unmet_first": [
+  "Zero overlap: all 4 graphs are release_zero_overlap (two fresh-context cross-model certifications by Gemini 4 Neon, 2 + 2 graphs). Both certifications scanned all 6,447 tracked blobs (4756 plain, 1682 gzip, 9 xz, 0 bz2; 2,643,252,167 bytes decoded, 0 read errors; synthetic and real positive controls fired) at 671ab890, which is exactly the base of this commit: 0 strict (>= 16-digit) and 0 near (12-16-digit) matches at any chart, order or part and 0 value-bearing records under the 4 stable IDs. Intra-batch: 0 coincidences in all 6 pairs (the 2 certified intra-pair scans, the certified D609 / D2685 sibling cross-check against D610 / D2686, and a release-time recomputation over all 6 pairs); the closest pair is separated by 6.817e+05 x the combined u_abs. See overlap_audit.json. The verifier's repository guard re-checks every benchmark value table at 12 digits.",
+  "q qbar leading N_c^2: both q qbar graphs, D610 and D609 (gauge-top-line), lie strictly OUTSIDE the 214-graph q qbar leading-N_c^2 set (exact stable-ID join against the pinned set; certified exact SU(N) colour factor CF^2 - (1/2) CF CA = -1/4 + 1/(4 N^2): N^2 coefficient 0, SU(3) value -2/9). The leading-N_c^2 count is unchanged: 196 / 214 (91.6%).",
+  "Non-applicable control and scope disclosures: all 4 graphs have min_R_valuation = -1, so the highest master order read at eps^+1 is +2 <= +3 and the hkc_v2 order+4 overrun control is not applicable (n/a); all applicable controls fired (5/5 primary per graph, 20/20, plus 12/12 supplementary). Single archived 500 GeV kinematic point (archived500, m_t = binary64(173.3) GeV). The stable IDs of gg D2686 and D2685 appear once, without values, in a compressed topology-routing fixture under benchmarks/gg-factorized-top-current/fixtures/ (propagator routing metadata only, zero amplitude values; blob SHA-256 3516bf319f8451f63783927807767a494b10964540495a719957e04e4596ff0c); this is a metadata-only mention, not a prior publication.",
+  "Precision: eps^0 u_rel (max over the four charts) D610 6.8749e-10, D2686 1.0681e-09, D609 1.2176e-08, D2685 7.6963e-09, all far below the 1e-3 release cut. All 160 chart x order entries (eps^-8..+1) carry the certified strict three-significant-digit outward u_abs and zero flags (0/320 Re/Im component shortfalls, 0 tightness diffs, 0 zero-floor violations; 48 exact-zero entries at eps^-8..-6 carry Re = Im = u_abs = 0; 96 entries are numerical zeros).",
+  "Values: re and im are the certified full-precision values verbatim (189-191 characters, at least 185 significant digits; the certification reproduced them bit-exactly from the producer's Laurent series and master bank and agrees to at least 184 digits in a 220-digit Decimal re-contraction). u_abs_diagnostic_6sf is the certified hkc_v2 six-significant-digit outward u_abs; every published u_abs is the three-significant-digit ceiling of max(hkc_v2 u_abs, exact triangle and quadrature recomputations) as certified (160/160).",
+  "Scope: single archived 500 GeV point; single numerator exporter; fresh primes 900 and 901 share the RustRed reduction checkpoint (no independent IBP solver); single RustFlow engine (the dual regulator fit is one engine); single contraction engine (hkc_v2); no master bank shipped; one producer (Claude Opus 5.5) with fresh-context cross-model certification (Gemini 4 Neon), no second independent production of these graphs. The release packaging is a separate Claude Opus 5.5 session from the production.",
+  "Certifier strings carried with internal workspace directory names and infrastructure vocabulary reworded (meaning unchanged): 2 strings reworded.",
+  "Dashboard not updated by this commit (by design): 4 pending moves for the dashboard steward; public two-loop 2,924 -> 2,928 / 4,482 (65.3%), open 1,558 -> 1,554; q qbar leading N_c^2 stays 196 / 214 (91.6%)."
+ ],
+ "schema": "bank8-ma664-4graphs/identity/v1",
+ "key": "(stable_id, cell); display names are per cell",
+ "families": [
+  "Ma66432b2d7"
+ ],
+ "base_revision": "671ab8907d478e7569a5226abac0a426fdd65705",
+ "overlap_scan_revision": "671ab8907d478e7569a5226abac0a426fdd65705",
+ "certification_scan_revision": "671ab8907d478e7569a5226abac0a426fdd65705",
+ "new_graph_count": 4,
+ "family_census": {
+  "gg-two_loop_born-0/Ma66432b2d7": {
+   "dashboard_n_l0_graphs_of_family_in_cell": 30,
+   "public_before_this_package": 4,
+   "this_package": 2,
+   "public_after": 6,
+   "open_after": 24
+  },
+  "qqbar-two_loop_born-0/Ma66432b2d7": {
+   "dashboard_n_l0_graphs_of_family_in_cell": 6,
+   "public_before_this_package": 4,
+   "this_package": 2,
+   "public_after": 6,
+   "open_after": 0
+  }
+ },
+ "dashboard_counts": {
+  "dashboard_snapshot_complete": 2924,
+  "pending_moves_of_previous_packages": [],
+  "before": {
+   "total_complete": 2924,
+   "total_graphs": 4482,
+   "open": 1558,
+   "cells": {
+    "gg-two_loop_born-0": [
+     1949,
+     3313
+    ],
+    "qqbar-two_loop_born-0": [
+     445,
+     639
+    ]
+   }
+  },
+  "after": {
+   "total_complete": 2928,
+   "total_graphs": 4482,
+   "open": 1554,
+   "cells": {
+    "gg-two_loop_born-0": [
+     1951,
+     3313
+    ],
+    "qqbar-two_loop_born-0": [
+     447,
+     639
+    ]
+   }
+  },
+  "public_two_loop": {
+   "complete_before": 2924,
+   "complete_after": 2928,
+   "total": 4482
+  },
+  "cells": {
+   "gg-two_loop_born-0": {
+    "new": 2,
+    "complete_before": 1949,
+    "complete_after": 1951,
+    "total": 3313
+   },
+   "qqbar-two_loop_born-0": {
+    "new": 2,
+    "complete_before": 445,
+    "complete_after": 447,
+    "total": 639
+   }
+  },
+  "unchanged": {
+   "n_l^1 (gg-two_loop_born-1 + qqbar-two_loop_born-1)": [
+    530,
+    530
+   ],
+   "qqbar leading N_c^2 (214-graph set, stable-ID join)": [
+    196,
+    214
+   ]
+  }
+ },
+ "previously_published_keys": {
+  "graphs": 0,
+  "note": "every key is not_started in the dashboard tables at the base revision and no tracked value table holds a record under these keys"
+ },
+ "graphs": [
+  {
+   "display_name": "D610",
+   "stable_id": "a4591a47020ef3bb02b69be2785bc026",
+   "cell": "qqbar-two_loop_born-0",
+   "integral_family": "Ma66432b2d7",
+   "integral_chart": "FamHeavy",
+   "status_at_base_revision": "not_started"
+  },
+  {
+   "display_name": "D2686",
+   "stable_id": "5bc5dee16345e9d9151260d0f17806a4",
+   "cell": "gg-two_loop_born-0",
+   "integral_family": "Ma66432b2d7",
+   "integral_chart": "FamHeavy",
+   "status_at_base_revision": "not_started"
+  },
+  {
+   "display_name": "D609",
+   "stable_id": "db01818090c914cff6c2dd3b5788ea12",
+   "cell": "qqbar-two_loop_born-0",
+   "integral_family": "Ma66432b2d7",
+   "integral_chart": "FamId",
+   "status_at_base_revision": "not_started"
+  },
+  {
+   "display_name": "D2685",
+   "stable_id": "5ed7af0912fb6c7d23e0d90f868fdba0",
+   "cell": "gg-two_loop_born-0",
+   "integral_family": "Ma66432b2d7",
+   "integral_chart": "FamId",
+   "status_at_base_revision": "not_started"
+  }
+ ]
+}

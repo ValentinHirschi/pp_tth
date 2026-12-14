@@ -1,0 +1,354 @@
+{
+ "failed_or_unmet_first": [
+  "none: 0 repository overlaps and 0 intra-batch overlaps for all 4 graphs (release_zero_overlap, no allow-list)"
+ ],
+ "schema": "bank8-ma664-4graphs/overlap-audit/v1",
+ "package": "benchmarks/bank8-ma664-4graphs",
+ "base_revision": "671ab8907d478e7569a5226abac0a426fdd65705",
+ "certification_scan_revision": "671ab8907d478e7569a5226abac0a426fdd65705",
+ "rule": "a value matches when its 12-significant-digit rounding agrees (any chart, order, part; plain, gz, xz and bz2 blobs); repository overlap counts strict (>= 16) and near (12-16) matches; intra-batch overlap counts 12-digit coincidences and agreement within the combined u_abs between distinct graphs of this package",
+ "repository_overlaps_total": 0,
+ "intra_batch_overlaps_total": 0,
+ "allow_list": "none",
+ "certification_scans": [
+  {
+   "certification": "D610 + D2686",
+   "scan_revision": "671ab8907d478e7569a5226abac0a426fdd65705",
+   "tracked_blobs": 6447,
+   "tracked_tree_listing_sha256": "ce43b07c34e406e072bf3306c38e0443bbadb557d5e90aeac738fed299e3eb58",
+   "decoded": {
+    "plain": 4756,
+    "gz": 1682,
+    "xz": 9,
+    "bz2": 0
+   },
+   "bytes_scanned_decompressed": 2643252167,
+   "read_errors": 0,
+   "synthetic_controls_fired": "4/4",
+   "real_positive_controls_fired": "3/3",
+   "targets_genuine": 64,
+   "targets_numerical_zero": 48,
+   "hits_ge16": 0,
+   "hits_12_to_16": 0,
+   "pole_hits": 0,
+   "finite_eps0_eps_p1_hits": 0,
+   "zero_component_hits": 0,
+   "unresolved_hits": 0,
+   "intra_pair_coincidences_ge12": 0,
+   "intra_pair_separation_over_combined_u": {
+    "eps^-2": {
+     "min_4charts": "2.348e+7",
+     "max_4charts": "5.044e+8"
+    },
+    "eps^-1": {
+     "min_4charts": "2.040e+8",
+     "max_4charts": "5.630e+9"
+    },
+    "eps^0": {
+     "min_4charts": "5.263e+8",
+     "max_4charts": "1.560e+9"
+    },
+    "eps^1": {
+     "min_4charts": "2.742e+8",
+     "max_4charts": "5.900e+8"
+    }
+   },
+   "value_bearing_stable_id_hits": 0,
+   "allow_list_links": 0,
+   "evidence_sha256": "189d6a8b4e8f7ae49eaff07619fb126686794900657e13df2655ae08080c864b"
+  },
+  {
+   "certification": "D609 + D2685",
+   "scan_revision": "671ab8907d478e7569a5226abac0a426fdd65705",
+   "tracked_blobs": 6447,
+   "tracked_tree_listing_sha256": "ce43b07c34e406e072bf3306c38e0443bbadb557d5e90aeac738fed299e3eb58",
+   "decoded": {
+    "plain": 4756,
+    "gz": 1682,
+    "xz": 9,
+    "bz2": 0
+   },
+   "bytes_scanned_decompressed": 2643252167,
+   "read_errors": 0,
+   "synthetic_controls_fired": "4/4",
+   "real_positive_controls_fired": "6/6",
+   "targets_genuine": 64,
+   "targets_numerical_zero": 48,
+   "hits_ge16": 0,
+   "hits_12_to_16": 0,
+   "pole_hits": 0,
+   "finite_eps0_eps_p1_hits": 0,
+   "zero_component_hits": 0,
+   "unresolved_hits": 0,
+   "intra_pair_coincidences_ge12": 0,
+   "intra_pair_separation_over_combined_u": {
+    "eps^-2": {
+     "min_4charts": "5.655e+7",
+     "max_4charts": "2.061e+8"
+    },
+    "eps^-1": {
+     "min_4charts": "1.371e+8",
+     "max_4charts": "2.212e+8"
+    },
+    "eps^0": {
+     "min_4charts": "3.917e+7",
+     "max_4charts": "1.035e+8"
+    },
+    "eps^1": {
+     "min_4charts": "5.747e+6",
+     "max_4charts": "4.303e+7"
+    }
+   },
+   "value_bearing_stable_id_hits": 0,
+   "allow_list_links": 0,
+   "evidence_sha256": "750f7935e19c82130d1ca5a2037f949486c8d4d4c33c5a81120fdaf63920dc0d",
+   "sibling_crosscheck_against_d610_d2686": {
+    "hits_ge16": 0,
+    "hits_12_to_16": 0,
+    "mantissa_only_diff_exp_ge12": 0,
+    "all_4_stable_ids_distinct": true,
+    "min_separation_over_combined_u_all_4_pairs": "6.817e+5"
+   }
+  }
+ ],
+ "release_time": {
+  "repository_scan_needed": false,
+  "reason": "the base of this commit is the certification scan revision 671ab890",
+  "intra_batch_recomputation": "all 6 pairs recomputed from the published values: 0 coincidences at 12 digits, 0 within the combined u_abs",
+  "verifier_repository_guard": "verify.py re-checks every benchmark value table of a repository checkout at 12 digits"
+ },
+ "per_graph": {
+  "D610": {
+   "repository_overlaps": 0,
+   "intra_batch_overlaps": 0,
+   "allow_list_links": 0,
+   "hits_ge16": 0,
+   "hits_12_to_16": 0,
+   "pole_hits": 0,
+   "finite_hits": 0,
+   "value_bearing_stable_id_hits": 0,
+   "stable_id": "a4591a47020ef3bb02b69be2785bc026",
+   "cell": "qqbar-two_loop_born-0",
+   "non_value_bearing_mentions": [
+    "dashboard/ (not_started)"
+   ]
+  },
+  "D2686": {
+   "repository_overlaps": 0,
+   "intra_batch_overlaps": 0,
+   "allow_list_links": 0,
+   "hits_ge16": 0,
+   "hits_12_to_16": 0,
+   "pole_hits": 0,
+   "finite_hits": 0,
+   "value_bearing_stable_id_hits": 0,
+   "stable_id": "5bc5dee16345e9d9151260d0f17806a4",
+   "cell": "gg-two_loop_born-0",
+   "non_value_bearing_mentions": [
+    "dashboard/ (not_started)",
+    "compressed topology-routing fixture under benchmarks/gg-factorized-top-current/fixtures/ (routing metadata only, blob SHA-256 3516bf319f8451f63783927807767a494b10964540495a719957e04e4596ff0c)"
+   ]
+  },
+  "D609": {
+   "repository_overlaps": 0,
+   "intra_batch_overlaps": 0,
+   "allow_list_links": 0,
+   "hits_ge16": 0,
+   "hits_12_to_16": 0,
+   "pole_hits": 0,
+   "finite_hits": 0,
+   "value_bearing_stable_id_hits": 0,
+   "stable_id": "db01818090c914cff6c2dd3b5788ea12",
+   "cell": "qqbar-two_loop_born-0",
+   "non_value_bearing_mentions": [
+    "dashboard/ (not_started)"
+   ]
+  },
+  "D2685": {
+   "repository_overlaps": 0,
+   "intra_batch_overlaps": 0,
+   "allow_list_links": 0,
+   "hits_ge16": 0,
+   "hits_12_to_16": 0,
+   "pole_hits": 0,
+   "finite_hits": 0,
+   "value_bearing_stable_id_hits": 0,
+   "stable_id": "5ed7af0912fb6c7d23e0d90f868fdba0",
+   "cell": "gg-two_loop_born-0",
+   "non_value_bearing_mentions": [
+    "dashboard/ (not_started)",
+    "compressed topology-routing fixture under benchmarks/gg-factorized-top-current/fixtures/ (routing metadata only, blob SHA-256 3516bf319f8451f63783927807767a494b10964540495a719957e04e4596ff0c)"
+   ]
+  }
+ },
+ "intra_batch_pairs": [
+  {
+   "pair": [
+    "D610",
+    "D2686"
+   ],
+   "coincidences_ge12": 0,
+   "within_combined_u_abs": 0,
+   "min_separation_over_combined_u_abs": "2.348e+07",
+   "separation_over_combined_u_abs_by_order": {
+    "eps^-2": {
+     "min_4charts": "2.348e+07",
+     "max_4charts": "5.044e+08"
+    },
+    "eps^-1": {
+     "min_4charts": "2.040e+08",
+     "max_4charts": "5.630e+09"
+    },
+    "eps^0": {
+     "min_4charts": "5.263e+08",
+     "max_4charts": "1.560e+09"
+    },
+    "eps^1": {
+     "min_4charts": "2.742e+08",
+     "max_4charts": "5.900e+08"
+    }
+   },
+   "certification_record": "intra-pair scan of the D610 + D2686 certification"
+  },
+  {
+   "pair": [
+    "D610",
+    "D609"
+   ],
+   "coincidences_ge12": 0,
+   "within_combined_u_abs": 0,
+   "min_separation_over_combined_u_abs": "6.817e+05",
+   "separation_over_combined_u_abs_by_order": {
+    "eps^-2": {
+     "min_4charts": "9.263e+07",
+     "max_4charts": "4.591e+08"
+    },
+    "eps^-1": {
+     "min_4charts": "6.768e+07",
+     "max_4charts": "1.120e+08"
+    },
+    "eps^0": {
+     "min_4charts": "7.789e+06",
+     "max_4charts": "5.934e+07"
+    },
+    "eps^1": {
+     "min_4charts": "6.817e+05",
+     "max_4charts": "1.896e+07"
+    }
+   },
+   "certification_record": "sibling cross-check of the D609 + D2685 certification against the certified D610 / D2686 values"
+  },
+  {
+   "pair": [
+    "D610",
+    "D2685"
+   ],
+   "coincidences_ge12": 0,
+   "within_combined_u_abs": 0,
+   "min_separation_over_combined_u_abs": "2.991e+07",
+   "separation_over_combined_u_abs_by_order": {
+    "eps^-2": {
+     "min_4charts": "7.339e+07",
+     "max_4charts": "6.800e+08"
+    },
+    "eps^-1": {
+     "min_4charts": "6.589e+07",
+     "max_4charts": "1.302e+09"
+    },
+    "eps^0": {
+     "min_4charts": "1.772e+08",
+     "max_4charts": "2.356e+08"
+    },
+    "eps^1": {
+     "min_4charts": "2.991e+07",
+     "max_4charts": "1.166e+08"
+    }
+   },
+   "certification_record": "sibling cross-check of the D609 + D2685 certification against the certified D610 / D2686 values"
+  },
+  {
+   "pair": [
+    "D2686",
+    "D609"
+   ],
+   "coincidences_ge12": 0,
+   "within_combined_u_abs": 0,
+   "min_separation_over_combined_u_abs": "6.853e+06",
+   "separation_over_combined_u_abs_by_order": {
+    "eps^-2": {
+     "min_4charts": "9.679e+07",
+     "max_4charts": "4.016e+08"
+    },
+    "eps^-1": {
+     "min_4charts": "1.968e+08",
+     "max_4charts": "2.478e+08"
+    },
+    "eps^0": {
+     "min_4charts": "4.543e+07",
+     "max_4charts": "1.440e+08"
+    },
+    "eps^1": {
+     "min_4charts": "6.853e+06",
+     "max_4charts": "5.876e+07"
+    }
+   },
+   "certification_record": "sibling cross-check of the D609 + D2685 certification against the certified D610 / D2686 values"
+  },
+  {
+   "pair": [
+    "D2686",
+    "D2685"
+   ],
+   "coincidences_ge12": 0,
+   "within_combined_u_abs": 0,
+   "min_separation_over_combined_u_abs": "8.555e+05",
+   "separation_over_combined_u_abs_by_order": {
+    "eps^-2": {
+     "min_4charts": "7.338e+07",
+     "max_4charts": "5.063e+08"
+    },
+    "eps^-1": {
+     "min_4charts": "7.907e+07",
+     "max_4charts": "1.077e+08"
+    },
+    "eps^0": {
+     "min_4charts": "9.475e+06",
+     "max_4charts": "6.460e+07"
+    },
+    "eps^1": {
+     "min_4charts": "8.555e+05",
+     "max_4charts": "2.251e+07"
+    }
+   },
+   "certification_record": "sibling cross-check of the D609 + D2685 certification against the certified D610 / D2686 values"
+  },
+  {
+   "pair": [
+    "D609",
+    "D2685"
+   ],
+   "coincidences_ge12": 0,
+   "within_combined_u_abs": 0,
+   "min_separation_over_combined_u_abs": "5.747e+06",
+   "separation_over_combined_u_abs_by_order": {
+    "eps^-2": {
+     "min_4charts": "5.655e+07",
+     "max_4charts": "2.061e+08"
+    },
+    "eps^-1": {
+     "min_4charts": "1.371e+08",
+     "max_4charts": "2.212e+08"
+    },
+    "eps^0": {
+     "min_4charts": "3.917e+07",
+     "max_4charts": "1.035e+08"
+    },
+    "eps^1": {
+     "min_4charts": "5.747e+06",
+     "max_4charts": "4.303e+07"
+    }
+   },
+   "certification_record": "intra-pair scan of the D609 + D2685 certification"
+  }
+ ]
+}
