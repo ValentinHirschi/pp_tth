@@ -1,37 +1,37 @@
 {
   "schema": "pp-tth-livered-v1",
-  "updated_utc": "2026-12-14T12:11:25Z",
+  "updated_utc": "2026-12-14T13:35:28Z",
   "basis": "not yet public",
   "title": "LiveRed + RustFlow: per-point reduction & master transport",
   "subtitle": "Live numerical replay of compiled ordered IBP rules coupled to single-vector master transport, contrasted against upfront 5D functional reconstruction (PreRed). All LiveRed metrics below are internal R&D milestones; they set no pipeline state and move no public graph count.",
   "rate_chf_per_core_h": 0.002,
   "programme_progress": {
     "title": "Programme progress across all four active pillars",
-    "subtitle": "Public graph count 2,700 / 4,482 = 60.2% at 116cc3b8 (+114 since 60e9942b across 3 releases: 15 Front C graphs of M5a08cd7164 and 99 graphs of Symanzik-reuse wave 1, with the first public graphs of M57ae364f57 (69 / 144, including its first 4 q q̄ graphs) and Mdb2f06aa16 (10 / 104)). Open nₗ⁰ graphs: 1,782. ALL 530 / 530 nₗ¹ two-loop graphs stay COMPLETE (gg 443 / 443, q q̄ 87 / 87) with the flagship 443-graph finite remainder H⁽²,gg,nₗ¹⁾ public below 0.50× gate_B at every order and both scales. Internal R&D, not counted: exact bivariate A(η, ε) closed for M0d83a1568c 150 / 150 = 100.0% and for M8fe7e9b8b1 132 / 140 (100% of its ≤ 6-line blocks), both at 0.00 CHF.",
+    "subtitle": "Public graph count 2,818 / 4,482 = 62.9% at 1f7ef009 (+118 since 116cc3b8 across 4 releases: 104 graphs of Symanzik wave 4, including 23 q q̄ graphs and the first public graphs of M7aef0889cb, M9ffb3040ab, M1419379e1b, M1806345ba8 and M4d183e662a, and 14 Front F graphs, the first of M1891882c8a (8 / 20) and M1f895bd8b0 (6 / 28)). Open nₗ⁰ graphs: 1,664. ALL 530 / 530 nₗ¹ two-loop graphs stay COMPLETE (gg 443 / 443, q q̄ 87 / 87) with the flagship 443-graph finite remainder H⁽²,gg,nₗ¹⁾ public below 0.50× gate_B at every order and both scales. Internal R&D, not counted: exact bivariate A(η, ε) closed for M0d83a1568c 150 / 150 = 100.0% and for M8fe7e9b8b1 132 / 140 (100% of its ≤ 6-line blocks), both at 0.00 CHF.",
     "pillars": [
       {
         "id": "public-graphs",
         "kicker": "Public Two-Loop Graphs",
         "status": "public",
-        "status_label": "Public · 116cc3b8",
-        "metric": "2,700 / 4,482",
-        "percent_text": "60.2%",
-        "progress_pct": 60.2,
+        "status_label": "Public · 1f7ef009",
+        "metric": "2,818 / 4,482",
+        "percent_text": "62.9%",
+        "progress_pct": 62.9,
         "bar_label": "Public graphs",
-        "bar_value": "2,700 / 4,482",
-        "delta": "+114 since 60e9942b (5 families: gg nₗ⁰ 1,658 → 1,768, q q̄ nₗ⁰ 398 → 402) · nₗ¹ 530 / 530 (100.0%) COMPLETE",
+        "bar_value": "2,818 / 4,482",
+        "delta": "+118 since 116cc3b8 (10 families: gg nₗ⁰ 1,768 → 1,863, q q̄ nₗ⁰ 402 → 425) · nₗ¹ 530 / 530 (100.0%) COMPLETE",
         "details": [
-          "+114 at a4dedebf … 116cc3b8 (3 releases with label, 14 Dec 2026, full SU(3) graph values): 15 Front C gg graphs of M5a08cd7164 produced end to end with HEPKit by GPT 6.3 Astra and certified by Claude Opus 5.5 (a 16th certified graph held for precision), and 99 graphs of Symanzik-reuse wave 1, whose reductions are fully covered by exact Symanzik (U, F) reuse of master banks, produced by Claude Opus 5.5 and certified by GPT 6.3 Astra (70 zero-overlap gg graphs, then 29 graphs whose poles are shared with certified pole partners): M57ae364f57 +69 (gg 65, q q̄ 4), Meac331a29c +12, Mdb2f06aa16 +10 and Md553a7978f +8. 147 / 147 verifier negative controls detected. gg nₗ⁰ 1,658 → 1,768 / 3,313 (+110); q q̄ nₗ⁰ 398 → 402 / 639 (+4); q q̄ graphs with leading N_c² support public 192 / 214 unchanged (the Symanzik-reuse release makes no leading-colour claim). M57ae364f57 0 → 69 / 144 (75 open); M5a08cd7164 8 → 23 / 48 (25 open); Meac331a29c 8 → 20 / 62; Md553a7978f 8 → 16 / 68; Mdb2f06aa16 0 → 10 / 104; M0d83a1568c 126 / 164 and M8fe7e9b8b1 86 / 140 unchanged.",
+          "+118 at 5c702480 … 1f7ef009 (4 releases with label, 14 Dec 2026, full SU(3) graph values): 104 graphs of Symanzik wave 4, whose reductions are fully covered by exact Symanzik (U, F) reuse of master banks, produced by GPT 6.3 Astra and certified by Claude Opus 5.5 (38 zero-overlap graphs, then 66 graphs whose poles are shared with certified pole partners; 5 harvested graphs withheld for precision), and 14 Front F gg graphs with allow-listed real pole partners: M1f895bd8b0 +6 (produced by Gemini 4 Neon, certified by Claude Opus 5.5; 2 certified graphs withheld for precision) and M1891882c8a +8 (produced by Claude Opus 5.5, certified by GPT 6.3 Astra and re-certified by Gemini 4 Neon). 175 / 175 verifier negative controls detected. gg nₗ⁰ 1,768 → 1,863 / 3,313 (+95); q q̄ nₗ⁰ 402 → 425 / 639 (+23); q q̄ graphs with leading N_c² support public 192 / 214 unchanged (none of the four releases makes a leading-colour claim). Mdb2f06aa16 10 → 50 / 104 (54 open, both q q̄ graphs public); M57ae364f57 69 → 90 / 144 (54 open); M7aef0889cb 0 → 16 / 60; Md553a7978f 16 → 23 / 68; M9ffb3040ab 0 → 8 / 94; M1891882c8a 0 → 8 / 20; M1f895bd8b0 0 → 6 / 28; M1419379e1b 0 → 4 / 32; M1806345ba8 0 → 4 / 24; M4d183e662a 0 → 4 / 32; M0d83a1568c 126 / 164 and M8fe7e9b8b1 86 / 140 unchanged.",
           "ALL nₗ¹ COMPLETE: 530 / 530 (100.0%) — gg nₗ¹ 443 / 443 since bdcc0db0 (D0937 = D0939, partial → complete), q q̄ nₗ¹ 87 / 87; finite remainders public in both channels at 500 GeV (q q̄ 8d06f8e5, gg ebfed050).",
-          "+58 at defa9fbd … 60e9942b (5 releases, 14 Dec 2026); +15 at dd3d56de … e224c0f3 (3 releases, 14 Dec 2026); +93 at 648b8806 … a1db282a (9 releases, 14 Dec 2026); +71 at 5989b9f8 … b0099332 (6 releases, 13–14 Dec 2026); +25 at 1d93372a (the first 25 graphs of M0d83a1568c); +2 at bdcc0db0 (D0937 = D0939); +0 at ebfed050 (443-graph pole closure and finite remainder). One-loop-products and massless-bubble-insertions closed at 6574fa2e + 818e6458 — 0 open graphs remain outside the 96 open audited maximal 8-propagator families.",
-          "nₗ² complete in both channels; 1,782 open nₗ⁰ graphs (gg 1,545 incl. 1 partial, q q̄ 237) follow family by family."
+          "+114 at a4dedebf … 116cc3b8 (3 releases, 14 Dec 2026); +58 at defa9fbd … 60e9942b (5 releases, 14 Dec 2026); +15 at dd3d56de … e224c0f3 (3 releases, 14 Dec 2026); +93 at 648b8806 … a1db282a (9 releases, 14 Dec 2026); +71 at 5989b9f8 … b0099332 (6 releases, 13–14 Dec 2026); +25 at 1d93372a (the first 25 graphs of M0d83a1568c); +2 at bdcc0db0 (D0937 = D0939); +0 at ebfed050 (443-graph pole closure and finite remainder). One-loop-products and massless-bubble-insertions closed at 6574fa2e + 818e6458 — 0 open graphs remain outside the 96 open audited maximal 8-propagator families.",
+          "nₗ² complete in both channels; 1,664 open nₗ⁰ graphs (gg 1,450 incl. 1 partial, q q̄ 214) follow family by family."
         ],
         "link": "#coverage",
         "link_label": "Coverage & graphs ↓",
         "external_links": [
           {
-            "label": "116cc3b8",
-            "url": "https://github.com/ValentinHirschi/pp_tth/commit/116cc3b868701b360814e265a4eb1e525cb0beae"
+            "label": "1f7ef009",
+            "url": "https://github.com/ValentinHirschi/pp_tth/commit/1f7ef00990576cb798349f4b72bc7c624f5ce284"
           }
         ]
       },
@@ -134,12 +134,12 @@
   },
   "recent_milestones": {
     "title": "Recent milestones & active workstreams",
-    "subtitle": "Dated trajectory of public releases and precision upgrades, independent certifications, the nₗ¹ closure, and the 2 active nₗ⁰ lanes (internal R&D, not counted in public totals) behind the 2,700 / 4,482 graph count.",
+    "subtitle": "Dated trajectory of public releases and precision upgrades, independent certifications, the nₗ¹ closure, and the 2 active nₗ⁰ lanes (internal R&D, not counted in public totals) behind the 2,818 / 4,482 graph count.",
     "items": [
       {
         "id": "active-m0d83a1568c-remaining-38",
         "status": "active",
-        "utc": "2026-12-14T12:11:25Z",
+        "utc": "2026-12-14T13:35:28Z",
         "stream": "nₗ⁰ M0d83a1568c · 6- and 7-line blocks",
         "summary": "Internal R&D, verified, not counted in public totals: 126 / 164 graphs of M0d83a1568c are public (all 99 of its ≤ 5-line-master lots, Block 249 closed at 5 / 5, and its FamId census on ≤ 6-line master blocks closed at 13 / 13 with D1479 and D0811), 38 open (gg 26, q q̄ 12); exact A(η, ε) is closed for every graph of the family at 0.00 CHF.",
         "models": "Claude Opus 5.5 → GPT 6.3 Astra and Gemini 4 Neon (independent reviews)"
@@ -147,10 +147,66 @@
       {
         "id": "active-m8fe7e9b8b1-remaining-54-and-block-223",
         "status": "active",
-        "utc": "2026-12-14T12:11:25Z",
+        "utc": "2026-12-14T13:35:28Z",
         "stream": "nₗ⁰ M8fe7e9b8b1 · seven-line block 223",
         "summary": "Internal R&D, verified, not counted in public totals: 86 / 140 graphs of M8fe7e9b8b1 are public (66 / 66 Lot A, 15 / 15 FamId 5-line, 5 crossed FamHeavy 5-line), 54 open (gg 34, q q̄ 20); exact A(η, ε) is closed for 132 / 140 graphs, 100% of those on ≤ 6-line blocks. Seven-line block 223: 14 construction checkpoints independently verified (Gemini 4 Neon, GO: 0 mismatches, 0 CRT contradictions, 238 / 238 exact on a fresh 62-bit prime); 16 checkpoints now, 32.4% of its 182,359 coefficients stabilized, 0 contradictions, ~12.9 core-h projected to finish locally at 0.00 CHF.",
         "models": "Claude Opus 5.5 → Gemini 4 Neon (independent fresh-prime review)"
+      },
+      {
+        "id": "public-1f7ef009-frontf-part2-m1891882c8a-8",
+        "status": "public",
+        "utc": "2026-12-14T13:26:56Z",
+        "stream": "nₗ⁰ Front F · part 2, 8 graphs",
+        "summary": "+8 gg graphs of the 4-top planar family M1891882c8a (6 lines, four crossing charts), its first public graphs, released with label as full SU(3) values, eps⁻⁸…eps⁺¹; their real eps⁻² poles (and, for six same-chart partners of M1f895bd8b0, eps⁻¹ poles) are shared with certified pole partners (allow-listed, finite orders distinct); M1891882c8a 0 → 8 / 20; 2,810 → 2,818 / 4,482 = 62.9%. Single numerator exporter, master banks not shipped; verifier 49 / 49 negative controls detected.",
+        "models": "Claude Opus 5.5 (HEPKit only: RustRed reductions, RustFlow banks with exact Symanzik (U, F) master reuse) → GPT 6.3 Astra (independent HEPKit-only certification, 8 / 8 release with label) → Gemini 4 Neon (v2 re-certification of the shared poles)",
+        "links": [
+          {
+            "label": "1f7ef009",
+            "url": "https://github.com/ValentinHirschi/pp_tth/commit/1f7ef00990576cb798349f4b72bc7c624f5ce284"
+          }
+        ]
+      },
+      {
+        "id": "public-d7231472-symanzik-wave4-shared-pole-66",
+        "status": "public",
+        "utc": "2026-12-14T13:08:58Z",
+        "stream": "nₗ⁰ Symanzik wave 4 · 66 shared-pole",
+        "summary": "+66 graphs (gg 48, q q̄ 18): Mdb2f06aa16 20, M57ae364f57 15, M7aef0889cb 16, Md553a7978f 7, M1806345ba8 4 and M4d183e662a 4 (the first public graphs of the last three), released with label as full SU(3) values, eps⁻⁸…eps⁺¹; their eps⁻³ to eps⁻¹ poles are shared with certified pole partners already public (allow-listed, finite orders distinct); q q̄ nₗ⁰ 407 → 425 / 639; 2,744 → 2,810 / 4,482 = 62.7%. No leading-colour claim; master banks not shipped; verifier 43 / 43 negative controls detected.",
+        "models": "GPT 6.3 Astra (HEPKit only: global Symanzik wave 4 harvest, RustRed reductions, exact Symanzik (U, F) master reuse from RustFlow banks) → Claude Opus 5.5 (independent HEPKit-only certification of the 109-graph harvest: 104 release with label, 5 withheld)",
+        "links": [
+          {
+            "label": "d7231472",
+            "url": "https://github.com/ValentinHirschi/pp_tth/commit/d7231472192c6e960526dd2f1cadc11639e9adbc"
+          }
+        ]
+      },
+      {
+        "id": "public-01391518-symanzik-wave4-zero-overlap-38",
+        "status": "public",
+        "utc": "2026-12-14T13:04:32Z",
+        "stream": "nₗ⁰ Symanzik wave 4 · 38 zero-overlap",
+        "summary": "+38 graphs (gg 33, q q̄ 5) whose reductions are fully covered by exact Symanzik (U, F) reuse of master banks: Mdb2f06aa16 20, M9ffb3040ab 8, M57ae364f57 6 and M1419379e1b 4 (the first public graphs of M9ffb3040ab and M1419379e1b), released with label as full SU(3) values, eps⁻⁸…eps⁺¹, no literal overlap with any published value; 2,706 → 2,744 / 4,482. No leading-colour claim; master banks not shipped; verifier 43 / 43 negative controls detected.",
+        "models": "GPT 6.3 Astra (HEPKit only: global Symanzik wave 4 harvest, RustRed reductions, exact Symanzik (U, F) master reuse from RustFlow banks) → Claude Opus 5.5 (independent HEPKit-only certification of the 109-graph harvest: 104 release with label, 5 withheld)",
+        "links": [
+          {
+            "label": "01391518",
+            "url": "https://github.com/ValentinHirschi/pp_tth/commit/013915181ff19e19298d3ac4fd29047d318d3b1d"
+          }
+        ]
+      },
+      {
+        "id": "public-5c702480-frontf-wave2-m1f895bd8b0-6",
+        "status": "public",
+        "utc": "2026-12-14T12:36:56Z",
+        "stream": "nₗ⁰ Front F · wave 2, 6 graphs",
+        "summary": "+6 gg graphs of the 4-top planar family M1f895bd8b0 (6 lines, charts FamBeam, FamBeamHeavy and FamHeavy), its first public graphs, released with label as full SU(3) values, eps⁻⁸…eps⁺¹; their real eps⁻² poles are shared with certified pole partners (allow-listed, never finite); 2 further certified graphs are withheld for precision and stay open; M1f895bd8b0 0 → 6 / 28; 2,700 → 2,706 / 4,482. Single numerator exporter, master banks not shipped; verifier 40 / 40 negative controls detected.",
+        "models": "Gemini 4 Neon (HEPKit only: RustRed reductions, exact Symanzik (U, F) master reuse from RustFlow banks) → Claude Opus 5.5 (independent HEPKit-only certification, 6 of 8 release with label, 2 withheld)",
+        "links": [
+          {
+            "label": "5c702480",
+            "url": "https://github.com/ValentinHirschi/pp_tth/commit/5c7024801cd790641e18d220781590a879aa9a96"
+          }
+        ]
       },
       {
         "id": "public-116cc3b8-symanzik-wave1-shared-pole-29",
@@ -205,62 +261,6 @@
           {
             "label": "60e9942b",
             "url": "https://github.com/ValentinHirschi/pp_tth/commit/60e9942ba28841e0d10503a091040c8bbd535d27"
-          }
-        ]
-      },
-      {
-        "id": "public-5140d92b-frontd-wave2-parta-30",
-        "status": "public",
-        "utc": "2026-12-14T10:51:53Z",
-        "stream": "nₗ⁰ Front D · wave 2 part A, 30 graphs",
-        "summary": "+30 graphs (gg 24, q q̄ 6): M91e9140ee4 12, M349fbd42d0 8, Ma66432b2d7 8 (its first public graphs, q q̄ 4 and gg 4) and M1c84cbdd25 2 q q̄, 5 and 6 lines on four crossing charts, released with label as full SU(3) values, eps⁻⁴…eps⁺¹; 8 bit-identical closed-top-loop orientation pairs, each graph counted; 2,542 → 2,572 / 4,482. Master banks not shipped; verifier 71 / 71 negative controls detected.",
-        "models": "GPT 6.3 Astra (HEPKit only: RustRed exact reductions, RustFlow master banks) → Claude Opus 5.5 (independent HEPKit-only certification, 30 / 30 release with label)",
-        "links": [
-          {
-            "label": "5140d92b",
-            "url": "https://github.com/ValentinHirschi/pp_tth/commit/5140d92b14d2ce624c4a0ef5bfdf516fc63d98e1"
-          }
-        ]
-      },
-      {
-        "id": "public-39f5eef1-frontd-wave1-10",
-        "status": "public",
-        "utc": "2026-12-14T10:48:28Z",
-        "stream": "nₗ⁰ Front D · wave 1, 10 graphs",
-        "summary": "+10 gg graphs, the first public graphs of the 6-top planar family M0025aa4e94 (8) and the 4-top planar family M349fbd42d0 (2), 5 lines on four crossing charts, released with label as full SU(3) values, eps⁻⁴…eps⁺¹; 2,532 → 2,542 / 4,482. Master banks not shipped; verifier 68 / 68 negative controls detected.",
-        "models": "GPT 6.3 Astra (HEPKit only: RustRed exact reductions, RustFlow master banks) → Claude Opus 5.5 (independent HEPKit-only certification, 10 / 10 release with label)",
-        "links": [
-          {
-            "label": "39f5eef1",
-            "url": "https://github.com/ValentinHirschi/pp_tth/commit/39f5eef11712e23feaaa560cf9ee90f10d0f6f90"
-          }
-        ]
-      },
-      {
-        "id": "public-0030ebbe-md553a7978f-qqbar-2",
-        "status": "public",
-        "utc": "2026-12-14T10:19:51Z",
-        "stream": "nₗ⁰ Md553a7978f · first q q̄, 2 graphs",
-        "summary": "+2 q q̄ graphs D355 (FamId) and D371 (FamHeavy), 5 lines, mask 188, with leading N_c² support, the first public q q̄ graphs of Md553a7978f, released with label as full SU(3) values; q q̄ graphs with leading N_c² support public 190 → 192 / 214; 2,530 → 2,532 / 4,482. Master bank not shipped; verifier 67 / 67 negative controls detected.",
-        "models": "Claude Opus 5.5 → Gemini 4 Neon (independent cross-model certification) and GPT 6.3 Astra (clean-room numerator check, PASS-WITH-FINDINGS)",
-        "links": [
-          {
-            "label": "0030ebbe",
-            "url": "https://github.com/ValentinHirschi/pp_tth/commit/0030ebbecce13a12c51bf379f11dcc8faebd7506"
-          }
-        ]
-      },
-      {
-        "id": "public-defa9fbd-m0d83a1568c-famid-13",
-        "status": "public",
-        "utc": "2026-12-14T10:10:19Z",
-        "stream": "nₗ⁰ M0d83a1568c · FamId ≤ 6-line closed",
-        "summary": "+2 gg graphs D1479 (Block 250) and D0811 (Block 219), 7 lines on the FamId chart, released with label as full SU(3) values: the FamId census on ≤ 6-line master blocks closes at 13 / 13; 2,528 → 2,530 / 4,482; M0d83a1568c 126 / 164 (38 open). D0811 at ε⁻⁴…ε⁰ (ε⁺¹ needs a master order beyond the certified range), D1479 through ε⁺¹; single numerator exporter; master bank not shipped; verifier 61 / 61 negative controls detected.",
-        "models": "Claude Opus 5.5 → Gemini 4 Neon (independent cross-model certification, 2 / 2 release with label)",
-        "links": [
-          {
-            "label": "defa9fbd",
-            "url": "https://github.com/ValentinHirschi/pp_tth/commit/defa9fbd515b19994588172f6747cac3493dbced"
           }
         ]
       },
@@ -1306,7 +1306,7 @@
         "state": "open",
         "eta": "~2–4 days",
         "cost": "~150–400 CHF pay-as-you-go",
-        "note": "Few non-planar graphs; most families are reduced together with their gg counterparts. M0d83a1568c: 26 q q̄ graphs public (12 open); Meac331a29c: both of its q q̄ graphs public (2 / 2); Md553a7978f: its first 2 q q̄ graphs public (14 open); M57ae364f57: its first 4 q q̄ graphs public (6 open, Symanzik-reuse wave 1); Front D: Ma66432b2d7 4 q q̄ graphs public (2 open) and M1c84cbdd25 2 (14 open); M8fe7e9b8b1, the second family with no eight-line masters: 22 q q̄ graphs public (20 open), including all 5 FamId 5-line q q̄ targets, exact A(η, ε) closed for 132 / 140 graphs (internal R&D)."
+        "note": "Few non-planar graphs; most families are reduced together with their gg counterparts. M0d83a1568c: 26 q q̄ graphs public (12 open); Meac331a29c: both of its q q̄ graphs public (2 / 2); Md553a7978f: 4 q q̄ graphs public (12 open); M57ae364f57: 8 q q̄ graphs public (2 open, Symanzik-reuse waves 1 and 4); Symanzik wave 4: M7aef0889cb 8 q q̄ graphs public (18 open), Mdb2f06aa16 both of its q q̄ graphs (2 / 2), M1419379e1b 2 (6 open), M1806345ba8 2 (4 open), M4d183e662a 2 (6 open) and M9ffb3040ab 1 (26 open); Front D: Ma66432b2d7 4 q q̄ graphs public (2 open) and M1c84cbdd25 2 (14 open); M8fe7e9b8b1, the second family with no eight-line masters: 22 q q̄ graphs public (20 open), including all 5 FamId 5-line q q̄ targets, exact A(η, ε) closed for 132 / 140 graphs (internal R&D)."
       },
       {
         "id": "double-virtual-gg-nl0",
@@ -1318,7 +1318,7 @@
         "state": "bottleneck",
         "eta": "~2.5–4 weeks (optimistic 10–14 days)",
         "cost": "~1,500–3,000 CHF (optimistic ~800–1,500 CHF)",
-        "note": "Family by family in the order of attack below (M0d83a1568c: 100 gg graphs public, 26 open gg graphs left, exact A(η, ε) closed for every graph of the family; M8fe7e9b8b1: 64 gg graphs public, 34 open; Meac331a29c: 18 gg graphs public, 42 open; Symanzik-reuse wave 1: M57ae364f57 65 gg graphs public (69 open), Mdb2f06aa16 10 (92 open), Md553a7978f 14 (38 open); Front C: M5a08cd7164 23 (17 open); Front D: M91e9140ee4 20 gg graphs public (20 open), M349fbd42d0 16 (36 open), M0025aa4e94 8 (28 open), Ma66432b2d7 4 (26 open)); the non-planar 5–6-top tier carries the largest uncertainty."
+        "note": "Family by family in the order of attack below (M0d83a1568c: 100 gg graphs public, 26 open gg graphs left, exact A(η, ε) closed for every graph of the family; M8fe7e9b8b1: 64 gg graphs public, 34 open; Meac331a29c: 18 gg graphs public, 42 open; Symanzik reuse (waves 1 and 4): M57ae364f57 82 gg graphs public (52 open), Mdb2f06aa16 48 (54 open), Md553a7978f 19 (33 open), M7aef0889cb 8 (26 open), M9ffb3040ab 7 (60 open), M1419379e1b 2 (22 open), M1806345ba8 2 (16 open), M4d183e662a 2 (22 open); Front C: M5a08cd7164 23 (17 open); Front F: M1891882c8a 8 (12 open), M1f895bd8b0 6 (22 open); Front D: M91e9140ee4 20 gg graphs public (20 open), M349fbd42d0 16 (36 open), M0025aa4e94 8 (28 open), Ma66432b2d7 4 (26 open)); the non-planar 5–6-top tier carries the largest uncertainty."
       },
       {
         "id": "uv-ir",
@@ -1330,7 +1330,7 @@
         "note": "Applied automatically once each bare channel sum lands."
       }
     ],
-    "tiers_title": "Why 60.2% of graphs is not 60.2% of the remaining compute",
+    "tiers_title": "Why 62.9% of graphs is not 62.9% of the remaining compute",
     "tiers_subtitle": "Open graphs grouped by the audited 8-propagator maximal integral families they need. Cost grows with the number of massive top lines and with non-planarity, not with the graph count.",
     "non_family": {
       "title": "Non-family remainder (one-loop products + massless bubble insertions)",
@@ -1411,7 +1411,7 @@
         },
         {
           "label": "Post-nₗ¹ calibration (13 Dec 2026)",
-          "text": "Post-nₗ¹ double benchmark pilot (Claude Opus 5.5, 13 Dec 2026, seed-level measurements): the 3-top planar family M0d83a1568c (then 150 open graphs = 38 q q̄ + 112 gg) has 0 eight-line top masters and only 3 seven-line masters (all in mask 251), 94 masters in total of which 65 are new; its first 25 graphs were public at 1d93372a and 126 of its 164 graphs are public at 116cc3b8 (38 open = 12 q q̄ + 26 gg). The first empirical non-planar 5–6-top master counts, Mca74e01615 304–306 and M4f54f6aaec 185, match the families.json producer estimates within 1–7%."
+          "text": "Post-nₗ¹ double benchmark pilot (Claude Opus 5.5, 13 Dec 2026, seed-level measurements): the 3-top planar family M0d83a1568c (then 150 open graphs = 38 q q̄ + 112 gg) has 0 eight-line top masters and only 3 seven-line masters (all in mask 251), 94 masters in total of which 65 are new; its first 25 graphs were public at 1d93372a and 126 of its 164 graphs are public at 1f7ef009 (38 open = 12 q q̄ + 26 gg). The first empirical non-planar 5–6-top master counts, Mca74e01615 304–306 and M4f54f6aaec 185, match the families.json producer estimates within 1–7%."
         },
         {
           "label": "Compiled modular IBP engine (13 Dec 2026)",

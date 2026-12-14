@@ -2,8 +2,8 @@
  "schema": "pp-tth-remaining-inventory-v1",
  "view": "families",
  "as_of": {
-  "origin_main": "116cc3b868701b360814e265a4eb1e525cb0beae",
-  "utc": "2026-12-14T12:11:25Z"
+  "origin_main": "1f7ef00990576cb798349f4b72bc7c624f5ce284",
+  "utc": "2026-12-14T13:35:28Z"
  },
  "unit": "graphs",
  "unit_note": "Each graph of the four two-loop cells is counted once: in one treatment group, and, if it needs a two-loop integral family, in the one maximal family it is assigned to. Family, sector and master counts are given in their own units, each with a label saying whether it is counted, an upper count, a bound or an unaudited producer count.",
@@ -31,10 +31,10 @@
   "gg-two_loop_born-0": {
    "graphs": 3313,
    "progress": {
-    "complete": 1768,
+    "complete": 1863,
     "partial": 1,
     "in_progress": 0,
-    "not_started": 1544
+    "not_started": 1449
    }
   },
   "qqbar-two_loop_born-1": {
@@ -49,17 +49,17 @@
   "qqbar-two_loop_born-0": {
    "graphs": 639,
    "progress": {
-    "complete": 402,
+    "complete": 425,
     "partial": 0,
     "in_progress": 0,
-    "not_started": 237
+    "not_started": 214
    }
   }
  },
  "totals": {
   "graphs": {
    "all": 4482,
-   "open_now": 1782,
+   "open_now": 1664,
    "open_at_scoping": 3803,
    "label": "counted: per-graph table joined with the per-graph statuses of the final graph views"
   },
@@ -340,10 +340,10 @@
    "count_label": "counted (audited)",
    "status": "partial",
    "progress": {
-    "complete": 1023,
+    "complete": 1141,
     "partial": 1,
     "in_progress": 0,
-    "not_started": 1781
+    "not_started": 1663
    },
    "by_cell": {
     "gg-two_loop_born-1": {
@@ -358,10 +358,10 @@
     "gg-two_loop_born-0": {
      "graphs": 2257,
      "progress": {
-      "complete": 712,
+      "complete": 807,
       "partial": 1,
       "in_progress": 0,
-      "not_started": 1544
+      "not_started": 1449
      }
     },
     "qqbar-two_loop_born-1": {
@@ -376,10 +376,10 @@
     "qqbar-two_loop_born-0": {
      "graphs": 396,
      "progress": {
-      "complete": 159,
+      "complete": 182,
       "partial": 0,
       "in_progress": 0,
-      "not_started": 237
+      "not_started": 214
      }
     }
    }
@@ -942,35 +942,35 @@
    "graphs_assigned_label": "counted; assignment of each graph to one containing family (audited; another choice moves graphs between families)",
    "status": "partial",
    "progress": {
-    "complete": 69,
+    "complete": 90,
     "partial": 0,
     "in_progress": 0,
-    "not_started": 75
+    "not_started": 54
    },
    "by_cell": {
     "gg-two_loop_born-0": {
      "graphs": 134,
      "progress": {
-      "complete": 65,
+      "complete": 82,
       "partial": 0,
       "in_progress": 0,
-      "not_started": 69
+      "not_started": 52
      }
     },
     "qqbar-two_loop_born-0": {
      "graphs": 10,
      "progress": {
-      "complete": 4,
+      "complete": 8,
       "partial": 0,
       "in_progress": 0,
-      "not_started": 6
+      "not_started": 2
      }
     }
    },
    "title": "Planar, 8 lines, 5 with a top quark; like gg nₗ⁰ graph D2814",
    "reduction": {
     "state": "pilot",
-    "detail": "Reduced for the 69 public graphs (65 gg and 4 q q̄, 4 to 6 lines, charts FamId, FamBeam, FamHeavy and FamBeamHeavy; Symanzik-reuse wave 1, released 14 Dec 2026, every reduction covered by exact Symanzik (U, F) master reuse); the other 75 graphs are not started. The reduction tables are not shipped."
+    "detail": "Reduced for the 90 public graphs (82 gg and 8 q q̄): 69 of Symanzik-reuse wave 1 (4 to 6 lines, charts FamId, FamBeam, FamHeavy and FamBeamHeavy) and 21 of Symanzik wave 4, all released 14 Dec 2026, every reduction covered by exact Symanzik (U, F) master reuse; the other 54 graphs are not started. The reduction tables are not shipped."
    },
    "masters": {
     "counts": {
@@ -981,7 +981,7 @@
     },
     "label": "producer count, an upper count (audited by another worker on a sample of 12 families)",
     "state": "pilot",
-    "detail": "Master integrals evaluated at the archived event for the 69 public graphs (exact Symanzik (U, F) reuse of single-engine RustFlow master banks, certified eps^-4 to eps^+3; values not shipped)."
+    "detail": "Master integrals evaluated at the archived event for the 90 public graphs (exact Symanzik (U, F) reuse of single-engine RustFlow master banks, certified eps^-4 to eps^+3; values not shipped)."
    },
    "in_flight": [],
    "completed": [
@@ -996,6 +996,20 @@
      "what": "21 graphs of the family complete (Symanzik-reuse wave 1, shared-pole part: 4- to 6-line graphs whose eps^-2 and eps^-1 poles are shared with certified pole partners, finite orders distinct: 17 gg nₗ⁰ and 4 q q̄ nₗ⁰, release with label; producer Claude Opus 5.5, independent HEPKit-only cross-model certification by GPT 6.3 Astra of the 124-graph Symanzik-reuse wave (99 release with label, 25 withheld), 29 of 29 release with label)",
      "commit": "116cc3b868701b360814e265a4eb1e525cb0beae",
      "path": "benchmarks/symanzik-reuse-wave1-29graphs-shared-pole/README.md",
+     "board_post": null,
+     "scope": "archived 500 GeV event only; gauge-dependent single Feynman-gauge graphs; reduction tables, differential equations and master values are not shipped, so no pipeline stage moves; single numerator exporter, single RustFlow engine, master reuse by exact Symanzik (U, F) identities; master banks not shipped"
+    },
+    {
+     "what": "6 graphs of the family complete (Symanzik wave 4, zero-overlap part: graphs whose reductions are fully covered by exact Symanzik (U, F) reuse of master banks, with no literal overlap with any published value: 4 gg nₗ⁰ and 2 q q̄ nₗ⁰, release with label; producer GPT 6.3 Astra, independent HEPKit-only cross-model certification by Claude Opus 5.5 of the 109-graph Symanzik wave 4 harvest (104 release with label, 5 withheld), 38 of 38 release with label)",
+     "commit": "013915181ff19e19298d3ac4fd29047d318d3b1d",
+     "path": "benchmarks/symanzik-wave4-38graphs-zero-overlap/README.md",
+     "board_post": null,
+     "scope": "archived 500 GeV event only; gauge-dependent single Feynman-gauge graphs; reduction tables, differential equations and master values are not shipped, so no pipeline stage moves; single numerator exporter, single RustFlow engine, master reuse by exact Symanzik (U, F) identities; master banks not shipped"
+    },
+    {
+     "what": "15 graphs of the family complete (Symanzik wave 4, shared-pole part: graphs whose eps^-3 to eps^-1 poles are shared with certified pole partners, finite orders distinct: 13 gg nₗ⁰ and 2 q q̄ nₗ⁰, release with label; producer GPT 6.3 Astra, independent HEPKit-only cross-model certification by Claude Opus 5.5 of the 109-graph Symanzik wave 4 harvest (104 release with label, 5 withheld), 66 of 66 release with label)",
+     "commit": "d7231472192c6e960526dd2f1cadc11639e9adbc",
+     "path": "benchmarks/symanzik-wave4-66graphs-shared-pole/README.md",
      "board_post": null,
      "scope": "archived 500 GeV event only; gauge-dependent single Feynman-gauge graphs; reduction tables, differential equations and master values are not shipped, so no pipeline stage moves; single numerator exporter, single RustFlow engine, master reuse by exact Symanzik (U, F) identities; master banks not shipped"
     }
@@ -1118,35 +1132,35 @@
    "graphs_assigned_label": "counted; assignment of each graph to one containing family (audited; another choice moves graphs between families)",
    "status": "partial",
    "progress": {
-    "complete": 16,
+    "complete": 23,
     "partial": 0,
     "in_progress": 0,
-    "not_started": 52
+    "not_started": 45
    },
    "by_cell": {
     "gg-two_loop_born-0": {
      "graphs": 52,
      "progress": {
-      "complete": 14,
+      "complete": 19,
       "partial": 0,
       "in_progress": 0,
-      "not_started": 38
+      "not_started": 33
      }
     },
     "qqbar-two_loop_born-0": {
      "graphs": 16,
      "progress": {
-      "complete": 2,
+      "complete": 4,
       "partial": 0,
       "in_progress": 0,
-      "not_started": 14
+      "not_started": 12
      }
     }
    },
    "title": "Planar, 8 lines, 3 with a top quark; like gg nₗ⁰ graph D0753",
    "reduction": {
     "state": "pilot",
-    "detail": "Reduced for 10 public graphs: the 2 q q̄ graphs released 14 Dec 2026 (5 lines, mask 188, charts FamId and FamHeavy) and 8 gg graphs of Symanzik-reuse wave 1 (5 and 6 lines, four charts, released 14 Dec 2026, every reduction covered by exact Symanzik (U, F) master reuse); its 6 earlier public gg graphs are two-loop self-energy insertions released without a family reduction; the other 52 graphs are not started. The reduction tables are not shipped."
+    "detail": "Reduced for 17 public graphs: the 2 q q̄ graphs released 14 Dec 2026 (5 lines, mask 188, charts FamId and FamHeavy), 8 gg graphs of Symanzik-reuse wave 1 (5 and 6 lines, four charts) and 7 graphs of Symanzik wave 4 (5 gg and 2 q q̄), all released 14 Dec 2026, the last 15 with every reduction covered by exact Symanzik (U, F) master reuse; its 6 earlier public gg graphs are two-loop self-energy insertions released without a family reduction; the other 45 graphs are not started. The reduction tables are not shipped."
    },
    "masters": {
     "counts": {
@@ -1157,7 +1171,7 @@
     },
     "label": "producer count, an upper count (audited by another worker on a sample of 12 families)",
     "state": "pilot",
-    "detail": "Master integrals evaluated at the archived event for the 10 reduced graphs (FamId and FamHeavy banks for the 2 q q̄ graphs, exact Symanzik (U, F) reuse of single-engine RustFlow master banks of four charts for the 8 gg graphs; certified eps^-4 to eps^+3; values not shipped)."
+    "detail": "Master integrals evaluated at the archived event for the 17 reduced graphs (FamId and FamHeavy banks for the 2 q q̄ graphs of 14 Dec 2026, exact Symanzik (U, F) reuse of single-engine RustFlow master banks for the other 15; certified eps^-4 to eps^+3; values not shipped)."
    },
    "in_flight": [],
    "completed": [
@@ -1179,6 +1193,13 @@
      "what": "4 graphs of the family complete (Symanzik-reuse wave 1, shared-pole part: 4- to 6-line graphs whose eps^-2 and eps^-1 poles are shared with certified pole partners, finite orders distinct: 4 gg nₗ⁰, release with label; producer Claude Opus 5.5, independent HEPKit-only cross-model certification by GPT 6.3 Astra of the 124-graph Symanzik-reuse wave (99 release with label, 25 withheld), 29 of 29 release with label)",
      "commit": "116cc3b868701b360814e265a4eb1e525cb0beae",
      "path": "benchmarks/symanzik-reuse-wave1-29graphs-shared-pole/README.md",
+     "board_post": null,
+     "scope": "archived 500 GeV event only; gauge-dependent single Feynman-gauge graphs; reduction tables, differential equations and master values are not shipped, so no pipeline stage moves; single numerator exporter, single RustFlow engine, master reuse by exact Symanzik (U, F) identities; master banks not shipped"
+    },
+    {
+     "what": "7 graphs of the family complete (Symanzik wave 4, shared-pole part: graphs whose eps^-3 to eps^-1 poles are shared with certified pole partners, finite orders distinct: 5 gg nₗ⁰ and 2 q q̄ nₗ⁰, release with label; producer GPT 6.3 Astra, independent HEPKit-only cross-model certification by Claude Opus 5.5 of the 109-graph Symanzik wave 4 harvest (104 release with label, 5 withheld), 66 of 66 release with label)",
+     "commit": "d7231472192c6e960526dd2f1cadc11639e9adbc",
+     "path": "benchmarks/symanzik-wave4-66graphs-shared-pole/README.md",
      "board_post": null,
      "scope": "archived 500 GeV event only; gauge-dependent single Feynman-gauge graphs; reduction tables, differential equations and master values are not shipped, so no pipeline stage moves; single numerator exporter, single RustFlow engine, master reuse by exact Symanzik (U, F) identities; master banks not shipped"
     }
@@ -1290,35 +1311,35 @@
    "graphs_assigned_label": "counted; assignment of each graph to one containing family (audited; another choice moves graphs between families)",
    "status": "partial",
    "progress": {
-    "complete": 10,
+    "complete": 50,
     "partial": 0,
     "in_progress": 0,
-    "not_started": 94
+    "not_started": 54
    },
    "by_cell": {
     "gg-two_loop_born-0": {
      "graphs": 102,
      "progress": {
-      "complete": 10,
+      "complete": 48,
       "partial": 0,
       "in_progress": 0,
-      "not_started": 92
+      "not_started": 54
      }
     },
     "qqbar-two_loop_born-0": {
      "graphs": 2,
      "progress": {
-      "complete": 0,
+      "complete": 2,
       "partial": 0,
       "in_progress": 0,
-      "not_started": 2
+      "not_started": 0
      }
     }
    },
    "title": "Planar, 8 lines, 5 with a top quark; like gg nₗ⁰ graph D2855",
    "reduction": {
     "state": "pilot",
-    "detail": "Reduced for the 10 public gg graphs (4 and 5 lines, charts FamId, FamBeam and FamHeavy; Symanzik-reuse wave 1, released 14 Dec 2026, every reduction covered by exact Symanzik (U, F) master reuse); the other 94 graphs are not started. The reduction tables are not shipped."
+    "detail": "Reduced for the 50 public graphs (48 gg and both q q̄ graphs): 10 gg graphs of Symanzik-reuse wave 1 (4 and 5 lines, charts FamId, FamBeam and FamHeavy) and 40 of Symanzik wave 4, all released 14 Dec 2026, every reduction covered by exact Symanzik (U, F) master reuse; the other 54 graphs are not started. The reduction tables are not shipped."
    },
    "masters": {
     "counts": {
@@ -1329,7 +1350,7 @@
     },
     "label": "producer count, an upper count (audited by another worker on a sample of 12 families)",
     "state": "pilot",
-    "detail": "Master integrals evaluated at the archived event for the 10 public graphs (exact Symanzik (U, F) reuse of single-engine RustFlow master banks, certified eps^-4 to eps^+3; values not shipped). An independent audit found 8 of its classes one too high: 96–104 new genuine masters, not 112. Equal, up to relabelling and crossings, to family b90 of arXiv:2402.03301 (defined and reduced there; no master values published)."
+    "detail": "Master integrals evaluated at the archived event for the 50 public graphs (exact Symanzik (U, F) reuse of single-engine RustFlow master banks, certified eps^-4 to eps^+3; values not shipped). An independent audit found 8 of its classes one too high: 96–104 new genuine masters, not 112. Equal, up to relabelling and crossings, to family b90 of arXiv:2402.03301 (defined and reduced there; no master values published)."
    },
    "in_flight": [],
    "completed": [
@@ -1344,6 +1365,20 @@
      "what": "4 graphs of the family complete (Symanzik-reuse wave 1, shared-pole part: 4- to 6-line graphs whose eps^-2 and eps^-1 poles are shared with certified pole partners, finite orders distinct: 4 gg nₗ⁰, release with label; producer Claude Opus 5.5, independent HEPKit-only cross-model certification by GPT 6.3 Astra of the 124-graph Symanzik-reuse wave (99 release with label, 25 withheld), 29 of 29 release with label)",
      "commit": "116cc3b868701b360814e265a4eb1e525cb0beae",
      "path": "benchmarks/symanzik-reuse-wave1-29graphs-shared-pole/README.md",
+     "board_post": null,
+     "scope": "archived 500 GeV event only; gauge-dependent single Feynman-gauge graphs; reduction tables, differential equations and master values are not shipped, so no pipeline stage moves; single numerator exporter, single RustFlow engine, master reuse by exact Symanzik (U, F) identities; master banks not shipped"
+    },
+    {
+     "what": "20 graphs of the family complete (Symanzik wave 4, zero-overlap part: graphs whose reductions are fully covered by exact Symanzik (U, F) reuse of master banks, with no literal overlap with any published value: 20 gg nₗ⁰, release with label; producer GPT 6.3 Astra, independent HEPKit-only cross-model certification by Claude Opus 5.5 of the 109-graph Symanzik wave 4 harvest (104 release with label, 5 withheld), 38 of 38 release with label)",
+     "commit": "013915181ff19e19298d3ac4fd29047d318d3b1d",
+     "path": "benchmarks/symanzik-wave4-38graphs-zero-overlap/README.md",
+     "board_post": null,
+     "scope": "archived 500 GeV event only; gauge-dependent single Feynman-gauge graphs; reduction tables, differential equations and master values are not shipped, so no pipeline stage moves; single numerator exporter, single RustFlow engine, master reuse by exact Symanzik (U, F) identities; master banks not shipped"
+    },
+    {
+     "what": "20 graphs of the family complete (Symanzik wave 4, shared-pole part: graphs whose eps^-3 to eps^-1 poles are shared with certified pole partners, finite orders distinct: 18 gg nₗ⁰ and 2 q q̄ nₗ⁰, release with label; producer GPT 6.3 Astra, independent HEPKit-only cross-model certification by Claude Opus 5.5 of the 109-graph Symanzik wave 4 harvest (104 release with label, 5 withheld), 66 of 66 release with label)",
+     "commit": "d7231472192c6e960526dd2f1cadc11639e9adbc",
+     "path": "benchmarks/symanzik-wave4-66graphs-shared-pole/README.md",
      "board_post": null,
      "scope": "archived 500 GeV event only; gauge-dependent single Feynman-gauge graphs; reduction tables, differential equations and master values are not shipped, so no pipeline stage moves; single numerator exporter, single RustFlow engine, master reuse by exact Symanzik (U, F) identities; master banks not shipped"
     }
@@ -1498,28 +1533,28 @@
    "planar": true,
    "graphs_assigned": 28,
    "graphs_assigned_label": "counted; assignment of each graph to one containing family (audited; another choice moves graphs between families)",
-   "status": "not_started",
+   "status": "partial",
    "progress": {
-    "complete": 0,
+    "complete": 6,
     "partial": 0,
     "in_progress": 0,
-    "not_started": 28
+    "not_started": 22
    },
    "by_cell": {
     "gg-two_loop_born-0": {
      "graphs": 28,
      "progress": {
-      "complete": 0,
+      "complete": 6,
       "partial": 0,
       "in_progress": 0,
-      "not_started": 28
+      "not_started": 22
      }
     }
    },
    "title": "Planar, 8 lines, 4 with a top quark; like gg nₗ⁰ graph D1413",
    "reduction": {
-    "state": "not started",
-    "detail": "No reduction set up yet."
+    "state": "pilot",
+    "detail": "Reduced for the 6 public gg graphs (6 lines, charts FamBeam, FamBeamHeavy and FamHeavy; Front F wave 2, released 14 Dec 2026, RustRed reductions); the other 22 graphs are not started (two further certified graphs are withheld for precision). The reduction tables are not shipped."
    },
    "masters": {
     "counts": {
@@ -1529,11 +1564,19 @@
      "shared_with_published_T1_T2_ZT2": 9
     },
     "label": "producer count, an upper count (audited by another worker on a sample of 12 families)",
-    "state": "plan",
-    "detail": "Master integrals counted by the producer to plan the order of attack; no values yet."
+    "state": "pilot",
+    "detail": "Master integrals evaluated at the archived event for the 6 public graphs (exact Symanzik (U, F) reuse of the single-engine Front D wave 3 RustFlow master banks, certified eps^-4 to eps^+3; values not shipped)."
    },
    "in_flight": [],
-   "completed": [],
+   "completed": [
+    {
+     "what": "6 graphs of the family complete (Front F wave 2: 6-line graphs on the FamBeam, FamBeamHeavy and FamHeavy charts whose real eps^-2 double poles are shared with certified pole partners; two further certified graphs are withheld for precision: 6 gg nₗ⁰, release with label; producer Gemini 4 Neon, independent HEPKit-only cross-model certification by Claude Opus 5.5, 6 of 8 certified graphs released with label)",
+     "commit": "5c7024801cd790641e18d220781590a879aa9a96",
+     "path": "benchmarks/frontF-wave2-m1f895-6graphs/README.md",
+     "board_post": null,
+     "scope": "archived 500 GeV event only; gauge-dependent single Feynman-gauge graphs; reduction tables, differential equations and master values are not shipped, so no pipeline stage moves; single numerator exporter, single RustFlow engine, master reuse by exact Symanzik (U, F) identities from the Front D wave 3 banks; real pole partners allow-listed, finite orders never; master banks not shipped"
+    }
+   ],
    "unlocks": {
     "order_step": 13,
     "graphs_newly_unlocked": 28,
@@ -1773,37 +1816,37 @@
    "planar": true,
    "graphs_assigned": 60,
    "graphs_assigned_label": "counted; assignment of each graph to one containing family (audited; another choice moves graphs between families)",
-   "status": "not_started",
+   "status": "partial",
    "progress": {
-    "complete": 0,
+    "complete": 16,
     "partial": 0,
     "in_progress": 0,
-    "not_started": 60
+    "not_started": 44
    },
    "by_cell": {
     "gg-two_loop_born-0": {
      "graphs": 34,
      "progress": {
-      "complete": 0,
+      "complete": 8,
       "partial": 0,
       "in_progress": 0,
-      "not_started": 34
+      "not_started": 26
      }
     },
     "qqbar-two_loop_born-0": {
      "graphs": 26,
      "progress": {
-      "complete": 0,
+      "complete": 8,
       "partial": 0,
       "in_progress": 0,
-      "not_started": 26
+      "not_started": 18
      }
     }
    },
    "title": "Planar, 8 lines, 4 with a top quark; like gg nₗ⁰ graph D1291",
    "reduction": {
-    "state": "not started",
-    "detail": "No reduction set up yet."
+    "state": "pilot",
+    "detail": "Reduced for the 16 public graphs (8 gg and 8 q q̄; Symanzik wave 4, released 14 Dec 2026, every reduction covered by exact Symanzik (U, F) master reuse); the other 44 graphs are not started. The reduction tables are not shipped."
    },
    "masters": {
     "counts": {
@@ -1813,11 +1856,19 @@
      "shared_with_published_T1_T2_ZT2": 14
     },
     "label": "producer count, an upper count (audited by another worker on a sample of 12 families)",
-    "state": "plan",
-    "detail": "Master integrals counted by the producer to plan the order of attack; no values yet. Equal, up to relabelling and crossings, to family b8 of arXiv:2402.03301 (defined and reduced there; no master values published)."
+    "state": "pilot",
+    "detail": "Master integrals evaluated at the archived event for the 16 public graphs (exact Symanzik (U, F) reuse of single-engine RustFlow master banks, certified eps^-4 to eps^+3; values not shipped). Equal, up to relabelling and crossings, to family b8 of arXiv:2402.03301 (defined and reduced there; no master values published)."
    },
    "in_flight": [],
-   "completed": [],
+   "completed": [
+    {
+     "what": "16 graphs of the family complete (Symanzik wave 4, shared-pole part: graphs whose eps^-3 to eps^-1 poles are shared with certified pole partners, finite orders distinct: 8 gg nₗ⁰ and 8 q q̄ nₗ⁰, release with label; producer GPT 6.3 Astra, independent HEPKit-only cross-model certification by Claude Opus 5.5 of the 109-graph Symanzik wave 4 harvest (104 release with label, 5 withheld), 66 of 66 release with label)",
+     "commit": "d7231472192c6e960526dd2f1cadc11639e9adbc",
+     "path": "benchmarks/symanzik-wave4-66graphs-shared-pole/README.md",
+     "board_post": null,
+     "scope": "archived 500 GeV event only; gauge-dependent single Feynman-gauge graphs; reduction tables, differential equations and master values are not shipped, so no pipeline stage moves; single numerator exporter, single RustFlow engine, master reuse by exact Symanzik (U, F) identities; master banks not shipped"
+    }
+   ],
    "unlocks": {
     "order_step": 17,
     "graphs_newly_unlocked": 60,
@@ -1924,37 +1975,37 @@
    "planar": true,
    "graphs_assigned": 94,
    "graphs_assigned_label": "counted; assignment of each graph to one containing family (audited; another choice moves graphs between families)",
-   "status": "not_started",
+   "status": "partial",
    "progress": {
-    "complete": 0,
+    "complete": 8,
     "partial": 0,
     "in_progress": 0,
-    "not_started": 94
+    "not_started": 86
    },
    "by_cell": {
     "gg-two_loop_born-0": {
      "graphs": 67,
      "progress": {
-      "complete": 0,
+      "complete": 7,
       "partial": 0,
       "in_progress": 0,
-      "not_started": 67
+      "not_started": 60
      }
     },
     "qqbar-two_loop_born-0": {
      "graphs": 27,
      "progress": {
-      "complete": 0,
+      "complete": 1,
       "partial": 0,
       "in_progress": 0,
-      "not_started": 27
+      "not_started": 26
      }
     }
    },
    "title": "Planar, 8 lines, 4 with a top quark; like gg nₗ⁰ graph D1302",
    "reduction": {
-    "state": "not started",
-    "detail": "No reduction set up yet."
+    "state": "pilot",
+    "detail": "Reduced for the 8 public graphs (7 gg and 1 q q̄; Symanzik wave 4, released 14 Dec 2026, every reduction covered by exact Symanzik (U, F) master reuse); the other 86 graphs are not started. The reduction tables are not shipped."
    },
    "masters": {
     "counts": {
@@ -1964,11 +2015,19 @@
      "shared_with_published_T1_T2_ZT2": 2
     },
     "label": "producer count, an upper count (audited by another worker on a sample of 12 families)",
-    "state": "plan",
-    "detail": "Master integrals counted by the producer to plan the order of attack; no values yet. Equal, up to relabelling and crossings, to family b25 of arXiv:2402.03301 (defined and reduced there; no master values published)."
+    "state": "pilot",
+    "detail": "Master integrals evaluated at the archived event for the 8 public graphs (exact Symanzik (U, F) reuse of single-engine RustFlow master banks, certified eps^-4 to eps^+3; values not shipped). Equal, up to relabelling and crossings, to family b25 of arXiv:2402.03301 (defined and reduced there; no master values published)."
    },
    "in_flight": [],
-   "completed": [],
+   "completed": [
+    {
+     "what": "8 graphs of the family complete (Symanzik wave 4, zero-overlap part: graphs whose reductions are fully covered by exact Symanzik (U, F) reuse of master banks, with no literal overlap with any published value: 7 gg nₗ⁰ and 1 q q̄ nₗ⁰, release with label; producer GPT 6.3 Astra, independent HEPKit-only cross-model certification by Claude Opus 5.5 of the 109-graph Symanzik wave 4 harvest (104 release with label, 5 withheld), 38 of 38 release with label)",
+     "commit": "013915181ff19e19298d3ac4fd29047d318d3b1d",
+     "path": "benchmarks/symanzik-wave4-38graphs-zero-overlap/README.md",
+     "board_post": null,
+     "scope": "archived 500 GeV event only; gauge-dependent single Feynman-gauge graphs; reduction tables, differential equations and master values are not shipped, so no pipeline stage moves; single numerator exporter, single RustFlow engine, master reuse by exact Symanzik (U, F) identities; master banks not shipped"
+    }
+   ],
    "unlocks": {
     "order_step": 19,
     "graphs_newly_unlocked": 94,
@@ -2218,28 +2277,28 @@
    "planar": true,
    "graphs_assigned": 20,
    "graphs_assigned_label": "counted; assignment of each graph to one containing family (audited; another choice moves graphs between families)",
-   "status": "not_started",
+   "status": "partial",
    "progress": {
-    "complete": 0,
+    "complete": 8,
     "partial": 0,
     "in_progress": 0,
-    "not_started": 20
+    "not_started": 12
    },
    "by_cell": {
     "gg-two_loop_born-0": {
      "graphs": 20,
      "progress": {
-      "complete": 0,
+      "complete": 8,
       "partial": 0,
       "in_progress": 0,
-      "not_started": 20
+      "not_started": 12
      }
     }
    },
    "title": "Planar, 8 lines, 4 with a top quark; like gg nₗ⁰ graph D1423",
    "reduction": {
-    "state": "not started",
-    "detail": "No reduction set up yet."
+    "state": "pilot",
+    "detail": "Reduced for the 8 public gg graphs (6 lines, charts FamId, FamBeam, FamHeavy and FamBeamHeavy; Front F part 2, released 14 Dec 2026, RustRed reductions); the other 12 graphs are not started. The reduction tables are not shipped."
    },
    "masters": {
     "counts": {
@@ -2249,11 +2308,19 @@
      "shared_with_published_T1_T2_ZT2": 11
     },
     "label": "producer count, an upper count (audited by another worker on a sample of 12 families)",
-    "state": "plan",
-    "detail": "Master integrals counted by the producer to plan the order of attack; no values yet."
+    "state": "pilot",
+    "detail": "Master integrals evaluated at the archived event for the 8 public graphs (single-engine compact and bank4 RustFlow banks with exact Symanzik (U, F) reuse of the Front D wave 3 banks, certified eps^-4 to eps^+3; values not shipped)."
    },
    "in_flight": [],
-   "completed": [],
+   "completed": [
+    {
+     "what": "8 graphs of the family complete (Front F part 2: 6-line graphs on four charts whose real eps^-2 (and, for six same-chart partners, eps^-1) poles are shared with certified pole partners, finite orders distinct: 8 gg nₗ⁰, release with label; producer Claude Opus 5.5, independent HEPKit-only cross-model certification by GPT 6.3 Astra and v2 re-certification by Gemini 4 Neon, 8 of 8 released with label)",
+     "commit": "1f7ef00990576cb798349f4b72bc7c624f5ce284",
+     "path": "benchmarks/frontF-part2-m1891-8graphs/README.md",
+     "board_post": null,
+     "scope": "archived 500 GeV event only; gauge-dependent single Feynman-gauge graphs; reduction tables, differential equations and master values are not shipped, so no pipeline stage moves; single numerator exporter, single RustFlow engine, master reuse by exact Symanzik (U, F) identities from the Front D wave 3 banks; real pole partners allow-listed, finite orders never; master banks not shipped"
+    }
+   ],
    "unlocks": {
     "order_step": 23,
     "graphs_newly_unlocked": 28,
@@ -3362,37 +3429,37 @@
    "planar": true,
    "graphs_assigned": 24,
    "graphs_assigned_label": "counted; assignment of each graph to one containing family (audited; another choice moves graphs between families)",
-   "status": "not_started",
+   "status": "partial",
    "progress": {
-    "complete": 0,
+    "complete": 4,
     "partial": 0,
     "in_progress": 0,
-    "not_started": 24
+    "not_started": 20
    },
    "by_cell": {
     "gg-two_loop_born-0": {
      "graphs": 18,
      "progress": {
-      "complete": 0,
+      "complete": 2,
       "partial": 0,
       "in_progress": 0,
-      "not_started": 18
+      "not_started": 16
      }
     },
     "qqbar-two_loop_born-0": {
      "graphs": 6,
      "progress": {
-      "complete": 0,
+      "complete": 2,
       "partial": 0,
       "in_progress": 0,
-      "not_started": 6
+      "not_started": 4
      }
     }
    },
    "title": "Planar, 8 lines, 6 with a top quark; like gg nₗ⁰ graph D4913",
    "reduction": {
-    "state": "not started",
-    "detail": "No reduction set up yet."
+    "state": "pilot",
+    "detail": "Reduced for the 4 public graphs (2 gg and 2 q q̄; Symanzik wave 4, released 14 Dec 2026, every reduction covered by exact Symanzik (U, F) master reuse); the other 20 graphs are not started. The reduction tables are not shipped."
    },
    "masters": {
     "counts": {
@@ -3402,11 +3469,19 @@
      "shared_with_published_T1_T2_ZT2": 2
     },
     "label": "producer count, an upper count (audited by another worker on a sample of 12 families)",
-    "state": "plan",
-    "detail": "Master integrals counted by the producer to plan the order of attack; no values yet."
+    "state": "pilot",
+    "detail": "Master integrals evaluated at the archived event for the 4 public graphs (exact Symanzik (U, F) reuse of single-engine RustFlow master banks, certified eps^-4 to eps^+3; values not shipped)."
    },
    "in_flight": [],
-   "completed": [],
+   "completed": [
+    {
+     "what": "4 graphs of the family complete (Symanzik wave 4, shared-pole part: graphs whose eps^-3 to eps^-1 poles are shared with certified pole partners, finite orders distinct: 2 gg nₗ⁰ and 2 q q̄ nₗ⁰, release with label; producer GPT 6.3 Astra, independent HEPKit-only cross-model certification by Claude Opus 5.5 of the 109-graph Symanzik wave 4 harvest (104 release with label, 5 withheld), 66 of 66 release with label)",
+     "commit": "d7231472192c6e960526dd2f1cadc11639e9adbc",
+     "path": "benchmarks/symanzik-wave4-66graphs-shared-pole/README.md",
+     "board_post": null,
+     "scope": "archived 500 GeV event only; gauge-dependent single Feynman-gauge graphs; reduction tables, differential equations and master values are not shipped, so no pipeline stage moves; single numerator exporter, single RustFlow engine, master reuse by exact Symanzik (U, F) identities; master banks not shipped"
+    }
+   ],
    "unlocks": {
     "order_step": 40,
     "graphs_newly_unlocked": 24,
@@ -3704,37 +3779,37 @@
    "planar": true,
    "graphs_assigned": 32,
    "graphs_assigned_label": "counted; assignment of each graph to one containing family (audited; another choice moves graphs between families)",
-   "status": "not_started",
+   "status": "partial",
    "progress": {
-    "complete": 0,
+    "complete": 4,
     "partial": 0,
     "in_progress": 0,
-    "not_started": 32
+    "not_started": 28
    },
    "by_cell": {
     "gg-two_loop_born-0": {
      "graphs": 24,
      "progress": {
-      "complete": 0,
+      "complete": 2,
       "partial": 0,
       "in_progress": 0,
-      "not_started": 24
+      "not_started": 22
      }
     },
     "qqbar-two_loop_born-0": {
      "graphs": 8,
      "progress": {
-      "complete": 0,
+      "complete": 2,
       "partial": 0,
       "in_progress": 0,
-      "not_started": 8
+      "not_started": 6
      }
     }
    },
    "title": "Planar, 8 lines, 6 with a top quark; like gg nₗ⁰ graph D4837",
    "reduction": {
-    "state": "not started",
-    "detail": "No reduction set up yet."
+    "state": "pilot",
+    "detail": "Reduced for the 4 public graphs (2 gg and 2 q q̄; Symanzik wave 4, released 14 Dec 2026, every reduction covered by exact Symanzik (U, F) master reuse); the other 28 graphs are not started. The reduction tables are not shipped."
    },
    "masters": {
     "counts": {
@@ -3744,11 +3819,19 @@
      "shared_with_published_T1_T2_ZT2": 5
     },
     "label": "producer count, an upper count (audited by another worker on a sample of 12 families)",
-    "state": "plan",
-    "detail": "Master integrals counted by the producer to plan the order of attack; no values yet."
+    "state": "pilot",
+    "detail": "Master integrals evaluated at the archived event for the 4 public graphs (exact Symanzik (U, F) reuse of single-engine RustFlow master banks, certified eps^-4 to eps^+3; values not shipped)."
    },
    "in_flight": [],
-   "completed": [],
+   "completed": [
+    {
+     "what": "4 graphs of the family complete (Symanzik wave 4, zero-overlap part: graphs whose reductions are fully covered by exact Symanzik (U, F) reuse of master banks, with no literal overlap with any published value: 2 gg nₗ⁰ and 2 q q̄ nₗ⁰, release with label; producer GPT 6.3 Astra, independent HEPKit-only cross-model certification by Claude Opus 5.5 of the 109-graph Symanzik wave 4 harvest (104 release with label, 5 withheld), 38 of 38 release with label)",
+     "commit": "013915181ff19e19298d3ac4fd29047d318d3b1d",
+     "path": "benchmarks/symanzik-wave4-38graphs-zero-overlap/README.md",
+     "board_post": null,
+     "scope": "archived 500 GeV event only; gauge-dependent single Feynman-gauge graphs; reduction tables, differential equations and master values are not shipped, so no pipeline stage moves; single numerator exporter, single RustFlow engine, master reuse by exact Symanzik (U, F) identities; master banks not shipped"
+    }
+   ],
    "unlocks": {
     "order_step": 45,
     "graphs_newly_unlocked": 16,
@@ -3902,37 +3985,37 @@
    "planar": true,
    "graphs_assigned": 32,
    "graphs_assigned_label": "counted; assignment of each graph to one containing family (audited; another choice moves graphs between families)",
-   "status": "not_started",
+   "status": "partial",
    "progress": {
-    "complete": 0,
+    "complete": 4,
     "partial": 0,
     "in_progress": 0,
-    "not_started": 32
+    "not_started": 28
    },
    "by_cell": {
     "gg-two_loop_born-0": {
      "graphs": 24,
      "progress": {
-      "complete": 0,
+      "complete": 2,
       "partial": 0,
       "in_progress": 0,
-      "not_started": 24
+      "not_started": 22
      }
     },
     "qqbar-two_loop_born-0": {
      "graphs": 8,
      "progress": {
-      "complete": 0,
+      "complete": 2,
       "partial": 0,
       "in_progress": 0,
-      "not_started": 8
+      "not_started": 6
      }
     }
    },
    "title": "Planar, 8 lines, 6 with a top quark; like gg nₗ⁰ graph D4843",
    "reduction": {
-    "state": "not started",
-    "detail": "No reduction set up yet."
+    "state": "pilot",
+    "detail": "Reduced for the 4 public graphs (2 gg and 2 q q̄; Symanzik wave 4, released 14 Dec 2026, every reduction covered by exact Symanzik (U, F) master reuse); the other 28 graphs are not started. The reduction tables are not shipped."
    },
    "masters": {
     "counts": {
@@ -3942,11 +4025,19 @@
      "shared_with_published_T1_T2_ZT2": 5
     },
     "label": "producer count, an upper count (audited by another worker on a sample of 12 families)",
-    "state": "plan",
-    "detail": "Master integrals counted by the producer to plan the order of attack; no values yet."
+    "state": "pilot",
+    "detail": "Master integrals evaluated at the archived event for the 4 public graphs (exact Symanzik (U, F) reuse of single-engine RustFlow master banks, certified eps^-4 to eps^+3; values not shipped)."
    },
    "in_flight": [],
-   "completed": [],
+   "completed": [
+    {
+     "what": "4 graphs of the family complete (Symanzik wave 4, shared-pole part: graphs whose eps^-3 to eps^-1 poles are shared with certified pole partners, finite orders distinct: 2 gg nₗ⁰ and 2 q q̄ nₗ⁰, release with label; producer GPT 6.3 Astra, independent HEPKit-only cross-model certification by Claude Opus 5.5 of the 109-graph Symanzik wave 4 harvest (104 release with label, 5 withheld), 66 of 66 release with label)",
+     "commit": "d7231472192c6e960526dd2f1cadc11639e9adbc",
+     "path": "benchmarks/symanzik-wave4-66graphs-shared-pole/README.md",
+     "board_post": null,
+     "scope": "archived 500 GeV event only; gauge-dependent single Feynman-gauge graphs; reduction tables, differential equations and master values are not shipped, so no pipeline stage moves; single numerator exporter, single RustFlow engine, master reuse by exact Symanzik (U, F) identities; master banks not shipped"
+    }
+   ],
    "unlocks": {
     "order_step": 48,
     "graphs_newly_unlocked": 32,
@@ -7794,7 +7885,7 @@
      "basis": "not yet public",
      "track": "plan",
      "headline": "nₗ¹ is COMPLETE as an exact ground truth: 530 of 530 graphs and both finite remainders public. Now nₗ⁰ family by family. Wave 2 of the proxy tables is held.",
-     "text": "Wave 2 of the blind per-family proxy tables (85 families, an estimated 2.4e4 core-hours) is held. nₗ¹ was completed first as an exact ground-truth benchmark: q q̄ nₗ¹ 87 of 87 with its finite remainder (8d06f8e5), and gg nₗ¹ 443 of 443 since bdcc0db0 (D0937 = D0939, three-model certification, with certified errata v2 of D0943 / D0945 and D0949 / D0951), with the 443-graph pole closure and finite remainder public at ebfed050 (16 of 16 poles, RGE PASS, below 0.50× gate_B at every order and both scales). The public count is 2,700 of 4,482 (60.2%) since 116cc3b8 (126 graphs of M0d83a1568c, 86 of M8fe7e9b8b1, 69 of M57ae364f57, 23 of M5a08cd7164, 20 of Meac331a29c, 16 of Md553a7978f, 10 of Mdb2f06aa16 and the Front D graphs of M0025aa4e94, M349fbd42d0, M91e9140ee4 and Ma66432b2d7); every open graph lies inside the audited maximal families. Post-nₗ¹ double benchmark pilot (Claude Opus 5.5, 13 Dec 2026, seed-level measurements): the 3-top planar family M0d83a1568c (then 150 open graphs = 38 q q̄ + 112 gg, now 38 = 12 q q̄ + 26 gg) has 0 eight-line top masters and only 3 seven-line masters (all in mask 251), 94 masters in total of which 65 are new; 126 of its graphs are public, including all 99 of its lots with at most 5-line masters, all 5 of Block 249 and all 13 of its FamId census on at most 6-line master blocks, and a compiled GF(p) modular IBP engine has closed its exact A(η, ε) for every graph (internal, not yet public). The second family without eight-line masters, M8fe7e9b8b1 (140 graphs = 42 q q̄ + 98 gg), has 86 graphs public (66 of 66 Lot A ≤ 4-line graphs, 15 of 15 FamId 5-line targets and 5 crossed FamHeavy 5-line graphs) and 54 open. The first empirical non-planar 5–6-top master counts, Mca74e01615 304–306 and M4f54f6aaec 185, match the families.json producer estimates within 1–7%. After nₗ¹, the nₗ⁰ cells are attacked family by family in the order of the family study, with numerator-coupled reductions per crossing chart."
+     "text": "Wave 2 of the blind per-family proxy tables (85 families, an estimated 2.4e4 core-hours) is held. nₗ¹ was completed first as an exact ground-truth benchmark: q q̄ nₗ¹ 87 of 87 with its finite remainder (8d06f8e5), and gg nₗ¹ 443 of 443 since bdcc0db0 (D0937 = D0939, three-model certification, with certified errata v2 of D0943 / D0945 and D0949 / D0951), with the 443-graph pole closure and finite remainder public at ebfed050 (16 of 16 poles, RGE PASS, below 0.50× gate_B at every order and both scales). The public count is 2,818 of 4,482 (62.9%) since 1f7ef009 (126 graphs of M0d83a1568c, 90 of M57ae364f57, 86 of M8fe7e9b8b1, 50 of Mdb2f06aa16, 23 of M5a08cd7164, 23 of Md553a7978f, 20 of Meac331a29c, 16 of M7aef0889cb, the Front D graphs of M0025aa4e94, M349fbd42d0, M91e9140ee4 and Ma66432b2d7, the Front F graphs of M1891882c8a and M1f895bd8b0, and the first Symanzik wave 4 graphs of M9ffb3040ab, M1419379e1b, M1806345ba8 and M4d183e662a); every open graph lies inside the audited maximal families. Post-nₗ¹ double benchmark pilot (Claude Opus 5.5, 13 Dec 2026, seed-level measurements): the 3-top planar family M0d83a1568c (then 150 open graphs = 38 q q̄ + 112 gg, now 38 = 12 q q̄ + 26 gg) has 0 eight-line top masters and only 3 seven-line masters (all in mask 251), 94 masters in total of which 65 are new; 126 of its graphs are public, including all 99 of its lots with at most 5-line masters, all 5 of Block 249 and all 13 of its FamId census on at most 6-line master blocks, and a compiled GF(p) modular IBP engine has closed its exact A(η, ε) for every graph (internal, not yet public). The second family without eight-line masters, M8fe7e9b8b1 (140 graphs = 42 q q̄ + 98 gg), has 86 graphs public (66 of 66 Lot A ≤ 4-line graphs, 15 of 15 FamId 5-line targets and 5 crossed FamHeavy 5-line graphs) and 54 open. The first empirical non-planar 5–6-top master counts, Mca74e01615 304–306 and M4f54f6aaec 185, match the families.json producer estimates within 1–7%. After nₗ¹, the nₗ⁰ cells are attacked family by family in the order of the family study, with numerator-coupled reductions per crossing chart."
     }
    ]
   }

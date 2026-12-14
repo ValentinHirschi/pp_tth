@@ -1,5 +1,5 @@
 {
-  "revision": "116cc3b868701b360814e265a4eb1e525cb0beae",
+  "revision": "1f7ef00990576cb798349f4b72bc7c624f5ce284",
   "schema": "pp-tth-family-pipeline-v1",
   "label": "States come only from public commits on origin/main: a stage is \"not started\" unless a public record says otherwise, \"partial\" when part of it is public and \"public\" when it is public for the whole family at the points stated. Work in flight is listed with the family and does not set a state.",
   "stages": [
@@ -431,7 +431,7 @@
       {
         "id": "priorities-and-hold",
         "title": "Priorities and hold",
-        "text": "Wave 2 of the blind per-family proxy tables (85 families, an estimated 2.4e4 core-hours) is held. nₗ¹ was completed first as an exact ground-truth benchmark: q q̄ nₗ¹ 87 of 87 with its finite remainder (8d06f8e5), and gg nₗ¹ 443 of 443 since bdcc0db0 (D0937 = D0939, three-model certification, with certified errata v2 of D0943 / D0945 and D0949 / D0951), with the 443-graph pole closure and finite remainder public at ebfed050 (16 of 16 poles, RGE PASS, below 0.50× gate_B at every order and both scales). The public count is 2,700 of 4,482 (60.2%) since 116cc3b8 (126 graphs of M0d83a1568c, 86 of M8fe7e9b8b1, 69 of M57ae364f57, 23 of M5a08cd7164, 20 of Meac331a29c, 16 of Md553a7978f, 10 of Mdb2f06aa16 and the Front D graphs of M0025aa4e94, M349fbd42d0, M91e9140ee4 and Ma66432b2d7); every open graph lies inside the audited maximal families. Post-nₗ¹ double benchmark pilot (Claude Opus 5.5, 13 Dec 2026, seed-level measurements): the 3-top planar family M0d83a1568c (then 150 open graphs = 38 q q̄ + 112 gg, now 38 = 12 q q̄ + 26 gg) has 0 eight-line top masters and only 3 seven-line masters (all in mask 251), 94 masters in total of which 65 are new; 126 of its graphs are public, including all 99 of its lots with at most 5-line masters, all 5 of Block 249 and all 13 of its FamId census on at most 6-line master blocks, and a compiled GF(p) modular IBP engine has closed its exact A(η, ε) for every graph (internal, not yet public). The second family without eight-line masters, M8fe7e9b8b1 (140 graphs = 42 q q̄ + 98 gg), has 86 graphs public (66 of 66 Lot A ≤ 4-line graphs, 15 of 15 FamId 5-line targets and 5 crossed FamHeavy 5-line graphs) and 54 open. The first empirical non-planar 5–6-top master counts, Mca74e01615 304–306 and M4f54f6aaec 185, match the families.json producer estimates within 1–7%. After nₗ¹, the nₗ⁰ cells are attacked family by family in the order of the family study, with numerator-coupled reductions per crossing chart.",
+        "text": "Wave 2 of the blind per-family proxy tables (85 families, an estimated 2.4e4 core-hours) is held. nₗ¹ was completed first as an exact ground-truth benchmark: q q̄ nₗ¹ 87 of 87 with its finite remainder (8d06f8e5), and gg nₗ¹ 443 of 443 since bdcc0db0 (D0937 = D0939, three-model certification, with certified errata v2 of D0943 / D0945 and D0949 / D0951), with the 443-graph pole closure and finite remainder public at ebfed050 (16 of 16 poles, RGE PASS, below 0.50× gate_B at every order and both scales). The public count is 2,818 of 4,482 (62.9%) since 1f7ef009 (126 graphs of M0d83a1568c, 90 of M57ae364f57, 86 of M8fe7e9b8b1, 50 of Mdb2f06aa16, 23 of M5a08cd7164, 23 of Md553a7978f, 20 of Meac331a29c, 16 of M7aef0889cb, the Front D graphs of M0025aa4e94, M349fbd42d0, M91e9140ee4 and Ma66432b2d7, the Front F graphs of M1891882c8a and M1f895bd8b0, and the first Symanzik wave 4 graphs of M9ffb3040ab, M1419379e1b, M1806345ba8 and M4d183e662a); every open graph lies inside the audited maximal families. Post-nₗ¹ double benchmark pilot (Claude Opus 5.5, 13 Dec 2026, seed-level measurements): the 3-top planar family M0d83a1568c (then 150 open graphs = 38 q q̄ + 112 gg, now 38 = 12 q q̄ + 26 gg) has 0 eight-line top masters and only 3 seven-line masters (all in mask 251), 94 masters in total of which 65 are new; 126 of its graphs are public, including all 99 of its lots with at most 5-line masters, all 5 of Block 249 and all 13 of its FamId census on at most 6-line master blocks, and a compiled GF(p) modular IBP engine has closed its exact A(η, ε) for every graph (internal, not yet public). The second family without eight-line masters, M8fe7e9b8b1 (140 graphs = 42 q q̄ + 98 gg), has 86 graphs public (66 of 66 Lot A ≤ 4-line graphs, 15 of 15 FamId 5-line targets and 5 crossed FamHeavy 5-line graphs) and 54 open. The first empirical non-planar 5–6-top master counts, Mca74e01615 304–306 and M4f54f6aaec 185, match the families.json producer estimates within 1–7%. After nₗ¹, the nₗ⁰ cells are attacked family by family in the order of the family study, with numerator-coupled reductions per crossing chart.",
         "basis": "not yet public",
         "track": "plan",
         "headline": "nₗ¹ is COMPLETE as an exact ground truth: 530 of 530 graphs and both finite remainders public. Now nₗ⁰ family by family. Wave 2 of the proxy tables is held."
@@ -719,7 +719,7 @@
       },
       "graph_values": {
         "state": "partial",
-        "complete": 69,
+        "complete": 90,
         "partial": 0
       }
     },
@@ -783,7 +783,7 @@
       },
       "graph_values": {
         "state": "partial",
-        "complete": 16,
+        "complete": 23,
         "partial": 0
       }
     },
@@ -847,7 +847,7 @@
       },
       "graph_values": {
         "state": "partial",
-        "complete": 10,
+        "complete": 50,
         "partial": 0
       }
     },
@@ -942,8 +942,8 @@
         }
       },
       "graph_values": {
-        "state": "not started",
-        "complete": 0,
+        "state": "partial",
+        "complete": 6,
         "partial": 0
       }
     },
@@ -1070,8 +1070,8 @@
         }
       },
       "graph_values": {
-        "state": "not started",
-        "complete": 0,
+        "state": "partial",
+        "complete": 16,
         "partial": 0
       }
     },
@@ -1134,8 +1134,8 @@
         }
       },
       "graph_values": {
-        "state": "not started",
-        "complete": 0,
+        "state": "partial",
+        "complete": 8,
         "partial": 0
       }
     },
@@ -1262,8 +1262,8 @@
         }
       },
       "graph_values": {
-        "state": "not started",
-        "complete": 0,
+        "state": "partial",
+        "complete": 8,
         "partial": 0
       }
     },
@@ -1806,8 +1806,8 @@
         }
       },
       "graph_values": {
-        "state": "not started",
-        "complete": 0,
+        "state": "partial",
+        "complete": 4,
         "partial": 0
       }
     },
@@ -1966,8 +1966,8 @@
         }
       },
       "graph_values": {
-        "state": "not started",
-        "complete": 0,
+        "state": "partial",
+        "complete": 4,
         "partial": 0
       }
     },
@@ -2062,8 +2062,8 @@
         }
       },
       "graph_values": {
-        "state": "not started",
-        "complete": 0,
+        "state": "partial",
+        "complete": 4,
         "partial": 0
       }
     },
@@ -3896,7 +3896,7 @@
     }
   ],
   "as_of": {
-    "origin_main": "116cc3b868701b360814e265a4eb1e525cb0beae",
-    "utc": "2026-12-14T12:11:25Z"
+    "origin_main": "1f7ef00990576cb798349f4b72bc7c624f5ce284",
+    "utc": "2026-12-14T13:35:28Z"
   }
 }
