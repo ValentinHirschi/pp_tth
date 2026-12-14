@@ -1,0 +1,3769 @@
+{
+ "failed_or_unmet_first": [
+  "Release with label, not zero overlap: all 12 graphs are release_shared_pole_allowlist. Each shares its real single pole (eps^-1 Re, same exponent, same sign) with published, proven non-isomorphic graphs: 24 links to M91e9140ee4 graphs in benchmarks/frontD-wave2-partA-30graphs (38.57-38.84 digits) and 32 links to factorized 1-loop x 1-loop partners in benchmarks/gg-closed-higgs-open-top-abelian-vertex (14.47-15.27 digits), 56 links in total. Finite orders (eps^0, eps^+1) are never shared and never allow-listed (eps^0 separated by at least 1.023e+2 x the combined u_abs).",
+  "Six bit-identical intra-batch closed-top-loop orientation pairs (D2954=D2974, D3218=D3238, D5035=D5186, D5108=D5182, D5344=D5368, D5465=D5487): distinct stable IDs, identical 255-word exported numerators, exact overall loop-momentum negation. Both IDs of each pair count as separate census entries; neither partner is an independent check of the other (equality rests on the single numerator exporter). The six pair representatives are pairwise distinct (0 cross-pair 12-digit matches).",
+  "Release-time overlap re-scan at d8bb35ae (the base of this commit; it includes the five packages pushed after the certification scan at a547f750: frontF-m1f895-d3402-d3408-2graphs, frontJE-qqbar-md5b-d403-d417-eps0-2graphs, frontF-part3-m9eb-4graphs, symanzik-wave5-36graphs-zero-overlap, symanzik-wave5-15graphs-shared-pole-incl-d196-d331): one linear pass over 6,399 tracked files (4708 plain, 1682 gz, 9 xz; 2,640,837,705 bytes decoded, 0 read errors), tuple keys (decimal exponent, 11-digit prefix) plus exponent-stripped mantissa keys, Re and Im separately, all 4 charts and orders eps^-8..+1 (672 nonzero target components); synthetic (plain, gzip, xz, bzip2, x10 mantissa) and real-container (plain, gzip, xz) positive controls fired. Result: 6,272 token matches at 12 or more digits (384 at 16 or more, best 39 digits), every one eps^-1 Re, same sign, and inside the certified allow-list (11 files); 0 eps^0 / eps^+1 matches; 0 Im matches; 0 numerical-zero-order matches; 0 mantissa-only relations; 0 undocumented matches; 0 matches in the five newer packages, so no release-time allow-list addition was needed.",
+  "Precision: authoritative Producer A eps^0 u_rel (max over the four charts) spans 3.0324e-10 (D3218) to 2.5511e-09 (D2954), all far below the 1e-3 release cut. Outward u_abs: all 480 chart x order entries (eps^-8..+1) carry the certified strict three-significant-digit outward u_abs and zero flags (0 shortfalls; 0 zero-floor violations; exact parity with Producer A; 144 exact-zero entries at eps^-8..-6 carry u_abs = 0).",
+  "Three-way parity: Producer A (Claude Opus 5.5) vs Producer B (GPT 6.3 Astra): max |Delta| / (u_A + u_B) = 1.402e-22, genuine agreement >= 29.58 digits over 480 entries (960 components); certifier re-contraction (Gemini 4 Neon, 220-digit Decimal) agrees with both to >= 142.02 digits. Producer B is a parity witness only; its eps^0 u_abs is 1424.2x-27655.5x wider.",
+  "Scope: single archived 500 GeV point; single numerator exporter; fresh primes 900 and 901 share the RustRed reduction checkpoint (no independent IBP solver); single RustFlow engine; no master bank shipped.",
+  "Dashboard not updated by this commit (by design): 12 pending moves for the dashboard steward after the moves of 7 earlier packages; public two-loop 2,893 -> 2,905 / 4,482 (64.8%), open 1,589 -> 1,577."
+ ],
+ "schema": "frontF-part3-m4b7-12graphs/manifest/v1",
+ "producer_model": "Claude Opus 5.5",
+ "independent_producer_models": [
+  "GPT 6.3 Astra"
+ ],
+ "reviewer_models": [
+  "Gemini 4 Neon"
+ ],
+ "release_steward_model": "Claude Opus 5.5",
+ "base_revision": "d8bb35ae18d5d63f1bed2f5ff765477c35e9e9df",
+ "overlap_scan_revision": "d8bb35ae18d5d63f1bed2f5ff765477c35e9e9df",
+ "verdict": "12/12 release_shared_pole_allowlist, 0 withhold",
+ "inputs_sha256": {
+  "certification_release_manifest": "6e2b02f7bfdf0240b432b91eeeace81dd55052413d022cc9171a04770c024357",
+  "certification_milestone": "f7cd50a4789ed36cb4342bfb9e99e3db730fd3c705003ee0e5f548540cacfc49",
+  "producer_A_results_authoritative": "009b8db6219145ae064893063225444837c4245d36586ed38d4d49b20823ba61",
+  "producer_B_results_parity_witness": "2c38ecdc76db70300d566ed3ec91978766bc6dd84dafb29beb6a1e2a6326bd43"
+ },
+ "inputs_note": "none of the pinned inputs is shipped; central values and route_AB are verbatim from the authoritative Producer A results; every u_abs and zero flag is the certified outward value (equal to Producer A's); Producer B values are a parity witness and are not shipped; master banks are not shipped",
+ "certifier_string_rewording": {
+  "count": 1,
+  "rule": "worker tags and internal role codes removed from certifier strings; meaning unchanged"
+ },
+ "standing_labels": [
+  "Triple-model provenance & credits: independently produced by Claude Opus 5.5 (authoritative precision-upgraded clean-bank values, frontF-part3-harvest-v2) and GPT 6.3 Astra (cross-model independent contraction, global-symanzik-wave5; 3-way agreement >= 29.58 digits, max |Delta|/(u_A+u_B) = 1.402e-22), and independently certified in fresh context by Gemini 4 Neon (pure HEPKit + 220-digit Python Decimal, zero Cargo builds, zero standalone solvers).",
+  "Bare, gauge-dependent single-graph full SU(3) Born interference 2 sum_{spins,colours} B^* M_G in GeV^-2 at archived500 only (m_t = binary64(173.3) GeV, unit couplings g_s = y_t = 1, 't Hooft-Veltman D_s = D = 4 - 2 eps, Feynman gauge). No channel totals, counterterms, or other kinematic points; uncertainties exclude upstream binary64 kinematic rounding.",
+  "One numerator exporter (255 words per graph); stored fresh primes 900 and 901 (F016: 18,870 checked, 0 mismatches; F017: 18,870 checked, 0 mismatches; 37,740 total) share the RustRed reduction checkpoint; no independent IBP solver.",
+  "Single pure-HEPKit RustFlow engine (0 banned binary64 bank files consumed; 74/74 master slots verified under exact rational Symanzik (U,F) identities across both producer banks, plus 21/21 compact-sector invariance checks; 24/24 factorizable T1xT1, T1xB, BxB masters verified analytically to <= 4.596e-33). Fits A and B do not constitute independent solver validation; hkc_v2 links Symbolica with transitive rug symbols (zero direct rug calls). No master bank is shipped in the public benchmark package (provenance digests only).",
+  "Published orders eps^-8..+1 in all four charts (eps^-8..-2 are diagnostic numerical zeros; genuine orders eps^-1..+1; Im is numerically zero at all orders). Master reads are restricted to the certified window eps^-4..+3 (R valuation -1; max master order needed at eps^+1 is +2). Worst certified eps^0 u_rel from authoritative Producer A is 2.551e-9 (FamId) and 3.100e-10 (FamBeam), over five orders of magnitude below the 1e-3 cut. Keep strict three-significant-digit outward u_abs and numerical_zero flags across all 480 entries from u_abs_outward_3sig_eps_m8_p1 in this manifest (0/480 shortfalls, 0/480 tightness diffs vs Producer A). Digits beyond u_abs are informational; entries flagged numerical_zero carry no physical precision.",
+  "Six bit-identical intra-batch closed-top-loop orientation pairs (D2954=D2974, D3218=D3238, D5035=D5186, D5108=D5182, D5344=D5368, D5465=D5487; distinct stable IDs, identical exported words, exact overall loop-momentum negation): keep both distinct stable IDs and sum both in totals; never present one partner as an independent verification of the other; orientation equality rests on the single numerator exporter.",
+  "Disclose listed real single-pole partners in P4_allow_list (56 links total, eps^-1 Re only, same exponent and same sign): all 12 graphs share eps^-1 Re (38.57-38.84 digits) with M91e9140ee4 partners in benchmarks/frontD-wave2-partA-30graphs/results.json, and 8 graphs (D5035, D5186, D5108, D5182, D5344, D5368, D5465, D5487) additionally share eps^-1 Re (14.47-15.27 digits) with factorized 1-loop x 1-loop partners in benchmarks/gg-closed-higgs-open-top-abelian-vertex/. All 56 links are proven non-isomorphic with cleanly separated finite orders (eps^0, eps^+1). Only listed eps^-1 Re pole partners are allowed, never finite (eps^0, eps^+1) values.",
+  "Closes 12/12 (100.0%) of coupled-top-loop-higgs-on-loop graphs in integral family M4b7a9e1755 (family census 0 -> 12 / 24 = 50.0% in gg-two_loop_born-0). All 12 stable IDs appear without values in dashboard/ (not_started at a547f750490d) and in two compressed non-value-bearing metadata fixtures."
+ ],
+ "P4_allow_list": {
+  "D2954": {
+   "exact_same_exponent_pole_overlaps": true,
+   "allowed_orders": [
+    -1
+   ],
+   "allowed_parts": [
+    "re"
+   ],
+   "charts": [
+    "exp|mu=mt",
+    "raw|mu=mt",
+    "exp|mu2=1",
+    "raw|mu2=1"
+   ],
+   "finite_overlap_allowed": false,
+   "orientation_partner": "D2974",
+   "reason": "Shared UV/IR real single pole at eps^-1 Re only across all 4 charts with 2 proven non-isomorphic published graph(s) (M91e9140ee4 in frontD-wave2-partA-30graphs to 38.6-38.8 digits); finite orders (eps^0, eps^+1) cleanly separated across all four charts (>=1e+2 combined u_abs in mu2=1, >=1e+4 in exp|mu=mt) and never allow-listed.",
+   "partners": [
+    {
+     "order": -1,
+     "part": "re",
+     "partner_label": "D2960",
+     "partner_stable_id": "a3fd64fd3e980923620a68232cd20d26",
+     "partner_cell": "gg-two_loop_born-0",
+     "partner_integral_family": "M91e9140ee4",
+     "partner_integral_chart": "FamBeam",
+     "partner_class": "coupled-top-loop-higgs-on-loop",
+     "partner_dashboard_status": "complete",
+     "files": [
+      "benchmarks/frontD-wave2-partA-30graphs/results.json"
+     ],
+     "charts": [
+      "exp|mu2=1",
+      "exp|mu=mt",
+      "raw|mu2=1",
+      "raw|mu=mt"
+     ],
+     "same_exponent": true,
+     "scale_ratio": "+1",
+     "sign": "same",
+     "max_exact_digits": "38.57",
+     "max_mantissa_digits": "38.57",
+     "non_isomorphism_proof": {
+      "proven": true,
+      "distinct_stable_id": true,
+      "distinct_integral_family": "M4b7a9e1755 (FamId, 36 nonzero masters) vs M91e9140ee4 (FamBeam, 22 nonzero masters)",
+      "symanzik_UF_non_isomorphic": true,
+      "M4b7_top_6line_monomials_U_F": {
+       "U": 11,
+       "F": 36
+      },
+      "M4b7_top_6line_in_M91_masters": false,
+      "eps0_exp_mu_mt_separation_over_combined_u_abs": "2.448e+4",
+      "eps0_4chart_separation_over_combined_u_abs": [
+       "1.023e+2",
+       "2.448e+4"
+      ],
+      "eps0_min_relative_diff": "3.725e-2",
+      "eps_p1_exp_mu_mt_separation_over_combined_u_abs": "1.166e+4",
+      "eps_p1_4chart_separation_over_combined_u_abs": [
+       "4.514e+2",
+       "1.443e+4"
+      ],
+      "eps_p1_min_relative_diff": "6.643e-2",
+      "higher_orders_distinct": "Zero matches at eps^0 and eps^+1 across all four charts (>=12 digits); Im numerically zero on both."
+     }
+    },
+    {
+     "order": -1,
+     "part": "re",
+     "partner_label": "D2984",
+     "partner_stable_id": "24d4ddf6eba0400117f38667fbdbd490",
+     "partner_cell": "gg-two_loop_born-0",
+     "partner_integral_family": "M91e9140ee4",
+     "partner_integral_chart": "FamBeam",
+     "partner_class": "coupled-top-loop-higgs-on-loop",
+     "partner_dashboard_status": "complete",
+     "files": [
+      "benchmarks/frontD-wave2-partA-30graphs/results.json"
+     ],
+     "charts": [
+      "exp|mu2=1",
+      "exp|mu=mt",
+      "raw|mu2=1",
+      "raw|mu=mt"
+     ],
+     "same_exponent": true,
+     "scale_ratio": "+1",
+     "sign": "same",
+     "max_exact_digits": "38.57",
+     "max_mantissa_digits": "38.57",
+     "non_isomorphism_proof": {
+      "proven": true,
+      "distinct_stable_id": true,
+      "distinct_integral_family": "M4b7a9e1755 (FamId, 36 nonzero masters) vs M91e9140ee4 (FamBeam, 22 nonzero masters)",
+      "symanzik_UF_non_isomorphic": true,
+      "M4b7_top_6line_monomials_U_F": {
+       "U": 11,
+       "F": 36
+      },
+      "M4b7_top_6line_in_M91_masters": false,
+      "eps0_exp_mu_mt_separation_over_combined_u_abs": "2.448e+4",
+      "eps0_4chart_separation_over_combined_u_abs": [
+       "1.023e+2",
+       "2.448e+4"
+      ],
+      "eps0_min_relative_diff": "3.725e-2",
+      "eps_p1_exp_mu_mt_separation_over_combined_u_abs": "1.166e+4",
+      "eps_p1_4chart_separation_over_combined_u_abs": [
+       "4.514e+2",
+       "1.443e+4"
+      ],
+      "eps_p1_min_relative_diff": "6.643e-2",
+      "higher_orders_distinct": "Zero matches at eps^0 and eps^+1 across all four charts (>=12 digits); Im numerically zero on both."
+     }
+    }
+   ]
+  },
+  "D2974": {
+   "exact_same_exponent_pole_overlaps": true,
+   "allowed_orders": [
+    -1
+   ],
+   "allowed_parts": [
+    "re"
+   ],
+   "charts": [
+    "exp|mu=mt",
+    "raw|mu=mt",
+    "exp|mu2=1",
+    "raw|mu2=1"
+   ],
+   "finite_overlap_allowed": false,
+   "orientation_partner": "D2954",
+   "reason": "Shared UV/IR real single pole at eps^-1 Re only across all 4 charts with 2 proven non-isomorphic published graph(s) (M91e9140ee4 in frontD-wave2-partA-30graphs to 38.6-38.8 digits); finite orders (eps^0, eps^+1) cleanly separated across all four charts (>=1e+2 combined u_abs in mu2=1, >=1e+4 in exp|mu=mt) and never allow-listed.",
+   "partners": [
+    {
+     "order": -1,
+     "part": "re",
+     "partner_label": "D2960",
+     "partner_stable_id": "a3fd64fd3e980923620a68232cd20d26",
+     "partner_cell": "gg-two_loop_born-0",
+     "partner_integral_family": "M91e9140ee4",
+     "partner_integral_chart": "FamBeam",
+     "partner_class": "coupled-top-loop-higgs-on-loop",
+     "partner_dashboard_status": "complete",
+     "files": [
+      "benchmarks/frontD-wave2-partA-30graphs/results.json"
+     ],
+     "charts": [
+      "exp|mu2=1",
+      "exp|mu=mt",
+      "raw|mu2=1",
+      "raw|mu=mt"
+     ],
+     "same_exponent": true,
+     "scale_ratio": "+1",
+     "sign": "same",
+     "max_exact_digits": "38.57",
+     "max_mantissa_digits": "38.57",
+     "non_isomorphism_proof": {
+      "proven": true,
+      "distinct_stable_id": true,
+      "distinct_integral_family": "M4b7a9e1755 (FamId, 36 nonzero masters) vs M91e9140ee4 (FamBeam, 22 nonzero masters)",
+      "symanzik_UF_non_isomorphic": true,
+      "M4b7_top_6line_monomials_U_F": {
+       "U": 11,
+       "F": 36
+      },
+      "M4b7_top_6line_in_M91_masters": false,
+      "eps0_exp_mu_mt_separation_over_combined_u_abs": "2.448e+4",
+      "eps0_4chart_separation_over_combined_u_abs": [
+       "1.023e+2",
+       "2.448e+4"
+      ],
+      "eps0_min_relative_diff": "3.725e-2",
+      "eps_p1_exp_mu_mt_separation_over_combined_u_abs": "1.166e+4",
+      "eps_p1_4chart_separation_over_combined_u_abs": [
+       "4.514e+2",
+       "1.443e+4"
+      ],
+      "eps_p1_min_relative_diff": "6.643e-2",
+      "higher_orders_distinct": "Zero matches at eps^0 and eps^+1 across all four charts (>=12 digits); Im numerically zero on both."
+     }
+    },
+    {
+     "order": -1,
+     "part": "re",
+     "partner_label": "D2984",
+     "partner_stable_id": "24d4ddf6eba0400117f38667fbdbd490",
+     "partner_cell": "gg-two_loop_born-0",
+     "partner_integral_family": "M91e9140ee4",
+     "partner_integral_chart": "FamBeam",
+     "partner_class": "coupled-top-loop-higgs-on-loop",
+     "partner_dashboard_status": "complete",
+     "files": [
+      "benchmarks/frontD-wave2-partA-30graphs/results.json"
+     ],
+     "charts": [
+      "exp|mu2=1",
+      "exp|mu=mt",
+      "raw|mu2=1",
+      "raw|mu=mt"
+     ],
+     "same_exponent": true,
+     "scale_ratio": "+1",
+     "sign": "same",
+     "max_exact_digits": "38.57",
+     "max_mantissa_digits": "38.57",
+     "non_isomorphism_proof": {
+      "proven": true,
+      "distinct_stable_id": true,
+      "distinct_integral_family": "M4b7a9e1755 (FamId, 36 nonzero masters) vs M91e9140ee4 (FamBeam, 22 nonzero masters)",
+      "symanzik_UF_non_isomorphic": true,
+      "M4b7_top_6line_monomials_U_F": {
+       "U": 11,
+       "F": 36
+      },
+      "M4b7_top_6line_in_M91_masters": false,
+      "eps0_exp_mu_mt_separation_over_combined_u_abs": "2.448e+4",
+      "eps0_4chart_separation_over_combined_u_abs": [
+       "1.023e+2",
+       "2.448e+4"
+      ],
+      "eps0_min_relative_diff": "3.725e-2",
+      "eps_p1_exp_mu_mt_separation_over_combined_u_abs": "1.166e+4",
+      "eps_p1_4chart_separation_over_combined_u_abs": [
+       "4.514e+2",
+       "1.443e+4"
+      ],
+      "eps_p1_min_relative_diff": "6.643e-2",
+      "higher_orders_distinct": "Zero matches at eps^0 and eps^+1 across all four charts (>=12 digits); Im numerically zero on both."
+     }
+    }
+   ]
+  },
+  "D3218": {
+   "exact_same_exponent_pole_overlaps": true,
+   "allowed_orders": [
+    -1
+   ],
+   "allowed_parts": [
+    "re"
+   ],
+   "charts": [
+    "exp|mu=mt",
+    "raw|mu=mt",
+    "exp|mu2=1",
+    "raw|mu2=1"
+   ],
+   "finite_overlap_allowed": false,
+   "orientation_partner": "D3238",
+   "reason": "Shared UV/IR real single pole at eps^-1 Re only across all 4 charts with 2 proven non-isomorphic published graph(s) (M91e9140ee4 in frontD-wave2-partA-30graphs to 38.6-38.8 digits); finite orders (eps^0, eps^+1) cleanly separated across all four charts (>=1e+2 combined u_abs in mu2=1, >=1e+4 in exp|mu=mt) and never allow-listed.",
+   "partners": [
+    {
+     "order": -1,
+     "part": "re",
+     "partner_label": "D3224",
+     "partner_stable_id": "97e9ccb5f174a2417b2e912dff699fe4",
+     "partner_cell": "gg-two_loop_born-0",
+     "partner_integral_family": "M91e9140ee4",
+     "partner_integral_chart": "FamId",
+     "partner_class": "coupled-top-loop-higgs-on-loop",
+     "partner_dashboard_status": "complete",
+     "files": [
+      "benchmarks/frontD-wave2-partA-30graphs/results.json"
+     ],
+     "charts": [
+      "exp|mu2=1",
+      "exp|mu=mt",
+      "raw|mu2=1",
+      "raw|mu=mt"
+     ],
+     "same_exponent": true,
+     "scale_ratio": "+1",
+     "sign": "same",
+     "max_exact_digits": "38.84",
+     "max_mantissa_digits": "38.84",
+     "non_isomorphism_proof": {
+      "proven": true,
+      "distinct_stable_id": true,
+      "distinct_integral_family": "M4b7a9e1755 (FamBeam, 36 nonzero masters) vs M91e9140ee4 (FamId, 22 nonzero masters)",
+      "symanzik_UF_non_isomorphic": true,
+      "M4b7_top_6line_monomials_U_F": {
+       "U": 11,
+       "F": 36
+      },
+      "M4b7_top_6line_in_M91_masters": false,
+      "eps0_exp_mu_mt_separation_over_combined_u_abs": "4.381e+4",
+      "eps0_4chart_separation_over_combined_u_abs": [
+       "4.028e+2",
+       "4.381e+4"
+      ],
+      "eps0_min_relative_diff": "7.748e-2",
+      "eps_p1_exp_mu_mt_separation_over_combined_u_abs": "1.432e+4",
+      "eps_p1_4chart_separation_over_combined_u_abs": [
+       "1.583e+3",
+       "2.091e+4"
+      ],
+      "eps_p1_min_relative_diff": "1.409e-1",
+      "higher_orders_distinct": "Zero matches at eps^0 and eps^+1 across all four charts (>=12 digits); Im numerically zero on both."
+     }
+    },
+    {
+     "order": -1,
+     "part": "re",
+     "partner_label": "D3248",
+     "partner_stable_id": "55bebfc26c55cae7d66ae0018d5cba7e",
+     "partner_cell": "gg-two_loop_born-0",
+     "partner_integral_family": "M91e9140ee4",
+     "partner_integral_chart": "FamId",
+     "partner_class": "coupled-top-loop-higgs-on-loop",
+     "partner_dashboard_status": "complete",
+     "files": [
+      "benchmarks/frontD-wave2-partA-30graphs/results.json"
+     ],
+     "charts": [
+      "exp|mu2=1",
+      "exp|mu=mt",
+      "raw|mu2=1",
+      "raw|mu=mt"
+     ],
+     "same_exponent": true,
+     "scale_ratio": "+1",
+     "sign": "same",
+     "max_exact_digits": "38.84",
+     "max_mantissa_digits": "38.84",
+     "non_isomorphism_proof": {
+      "proven": true,
+      "distinct_stable_id": true,
+      "distinct_integral_family": "M4b7a9e1755 (FamBeam, 36 nonzero masters) vs M91e9140ee4 (FamId, 22 nonzero masters)",
+      "symanzik_UF_non_isomorphic": true,
+      "M4b7_top_6line_monomials_U_F": {
+       "U": 11,
+       "F": 36
+      },
+      "M4b7_top_6line_in_M91_masters": false,
+      "eps0_exp_mu_mt_separation_over_combined_u_abs": "4.381e+4",
+      "eps0_4chart_separation_over_combined_u_abs": [
+       "4.028e+2",
+       "4.381e+4"
+      ],
+      "eps0_min_relative_diff": "7.748e-2",
+      "eps_p1_exp_mu_mt_separation_over_combined_u_abs": "1.432e+4",
+      "eps_p1_4chart_separation_over_combined_u_abs": [
+       "1.583e+3",
+       "2.091e+4"
+      ],
+      "eps_p1_min_relative_diff": "1.409e-1",
+      "higher_orders_distinct": "Zero matches at eps^0 and eps^+1 across all four charts (>=12 digits); Im numerically zero on both."
+     }
+    }
+   ]
+  },
+  "D3238": {
+   "exact_same_exponent_pole_overlaps": true,
+   "allowed_orders": [
+    -1
+   ],
+   "allowed_parts": [
+    "re"
+   ],
+   "charts": [
+    "exp|mu=mt",
+    "raw|mu=mt",
+    "exp|mu2=1",
+    "raw|mu2=1"
+   ],
+   "finite_overlap_allowed": false,
+   "orientation_partner": "D3218",
+   "reason": "Shared UV/IR real single pole at eps^-1 Re only across all 4 charts with 2 proven non-isomorphic published graph(s) (M91e9140ee4 in frontD-wave2-partA-30graphs to 38.6-38.8 digits); finite orders (eps^0, eps^+1) cleanly separated across all four charts (>=1e+2 combined u_abs in mu2=1, >=1e+4 in exp|mu=mt) and never allow-listed.",
+   "partners": [
+    {
+     "order": -1,
+     "part": "re",
+     "partner_label": "D3224",
+     "partner_stable_id": "97e9ccb5f174a2417b2e912dff699fe4",
+     "partner_cell": "gg-two_loop_born-0",
+     "partner_integral_family": "M91e9140ee4",
+     "partner_integral_chart": "FamId",
+     "partner_class": "coupled-top-loop-higgs-on-loop",
+     "partner_dashboard_status": "complete",
+     "files": [
+      "benchmarks/frontD-wave2-partA-30graphs/results.json"
+     ],
+     "charts": [
+      "exp|mu2=1",
+      "exp|mu=mt",
+      "raw|mu2=1",
+      "raw|mu=mt"
+     ],
+     "same_exponent": true,
+     "scale_ratio": "+1",
+     "sign": "same",
+     "max_exact_digits": "38.84",
+     "max_mantissa_digits": "38.84",
+     "non_isomorphism_proof": {
+      "proven": true,
+      "distinct_stable_id": true,
+      "distinct_integral_family": "M4b7a9e1755 (FamBeam, 36 nonzero masters) vs M91e9140ee4 (FamId, 22 nonzero masters)",
+      "symanzik_UF_non_isomorphic": true,
+      "M4b7_top_6line_monomials_U_F": {
+       "U": 11,
+       "F": 36
+      },
+      "M4b7_top_6line_in_M91_masters": false,
+      "eps0_exp_mu_mt_separation_over_combined_u_abs": "4.381e+4",
+      "eps0_4chart_separation_over_combined_u_abs": [
+       "4.028e+2",
+       "4.381e+4"
+      ],
+      "eps0_min_relative_diff": "7.748e-2",
+      "eps_p1_exp_mu_mt_separation_over_combined_u_abs": "1.432e+4",
+      "eps_p1_4chart_separation_over_combined_u_abs": [
+       "1.583e+3",
+       "2.091e+4"
+      ],
+      "eps_p1_min_relative_diff": "1.409e-1",
+      "higher_orders_distinct": "Zero matches at eps^0 and eps^+1 across all four charts (>=12 digits); Im numerically zero on both."
+     }
+    },
+    {
+     "order": -1,
+     "part": "re",
+     "partner_label": "D3248",
+     "partner_stable_id": "55bebfc26c55cae7d66ae0018d5cba7e",
+     "partner_cell": "gg-two_loop_born-0",
+     "partner_integral_family": "M91e9140ee4",
+     "partner_integral_chart": "FamId",
+     "partner_class": "coupled-top-loop-higgs-on-loop",
+     "partner_dashboard_status": "complete",
+     "files": [
+      "benchmarks/frontD-wave2-partA-30graphs/results.json"
+     ],
+     "charts": [
+      "exp|mu2=1",
+      "exp|mu=mt",
+      "raw|mu2=1",
+      "raw|mu=mt"
+     ],
+     "same_exponent": true,
+     "scale_ratio": "+1",
+     "sign": "same",
+     "max_exact_digits": "38.84",
+     "max_mantissa_digits": "38.84",
+     "non_isomorphism_proof": {
+      "proven": true,
+      "distinct_stable_id": true,
+      "distinct_integral_family": "M4b7a9e1755 (FamBeam, 36 nonzero masters) vs M91e9140ee4 (FamId, 22 nonzero masters)",
+      "symanzik_UF_non_isomorphic": true,
+      "M4b7_top_6line_monomials_U_F": {
+       "U": 11,
+       "F": 36
+      },
+      "M4b7_top_6line_in_M91_masters": false,
+      "eps0_exp_mu_mt_separation_over_combined_u_abs": "4.381e+4",
+      "eps0_4chart_separation_over_combined_u_abs": [
+       "4.028e+2",
+       "4.381e+4"
+      ],
+      "eps0_min_relative_diff": "7.748e-2",
+      "eps_p1_exp_mu_mt_separation_over_combined_u_abs": "1.432e+4",
+      "eps_p1_4chart_separation_over_combined_u_abs": [
+       "1.583e+3",
+       "2.091e+4"
+      ],
+      "eps_p1_min_relative_diff": "1.409e-1",
+      "higher_orders_distinct": "Zero matches at eps^0 and eps^+1 across all four charts (>=12 digits); Im numerically zero on both."
+     }
+    }
+   ]
+  },
+  "D5035": {
+   "exact_same_exponent_pole_overlaps": true,
+   "allowed_orders": [
+    -1
+   ],
+   "allowed_parts": [
+    "re"
+   ],
+   "charts": [
+    "exp|mu=mt",
+    "raw|mu=mt",
+    "exp|mu2=1",
+    "raw|mu2=1"
+   ],
+   "finite_overlap_allowed": false,
+   "orientation_partner": "D5186",
+   "reason": "Shared UV/IR real single pole at eps^-1 Re only across all 4 charts with 6 proven non-isomorphic published graph(s) (M91e9140ee4 in frontD-wave2-partA-30graphs to 38.6-38.8 digits, plus factorized 1-loop x 1-loop partners in gg-closed-higgs-open-top-abelian-vertex to 14.4-15.3 digits); finite orders (eps^0, eps^+1) cleanly separated across all four charts (>=1e+2 combined u_abs in mu2=1, >=1e+4 in exp|mu=mt) and never allow-listed.",
+   "partners": [
+    {
+     "order": -1,
+     "part": "re",
+     "partner_label": "D4882",
+     "partner_stable_id": "7db0bb434906359ae89f6350c1c99ef1",
+     "partner_cell": "gg-two_loop_born-0",
+     "partner_integral_family": null,
+     "partner_class": "closed-higgs-open-top-abelian-vertex",
+     "partner_dashboard_status": "complete",
+     "files": [
+      "benchmarks/frontD-wave2-partA-30graphs/identity.json",
+      "benchmarks/frontD-wave2-partA-30graphs/verify.py",
+      "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/producer/results/production/archived-mt.json.gz",
+      "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/producer/results/production/archived-mu1.json.gz",
+      "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/producer/results/summary.json.gz",
+      "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/producer/results/variations/archived-mt-quad_m48_m4_64.json.gz",
+      "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/producer/results/variations/archived-mu1-quad_m48_m4_64.json.gz",
+      "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/review/results/blinded_predictions.json.gz",
+      "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/review/results/post_unblind_audit.json.gz",
+      "benchmarks/gg-closed-higgs-open-top-abelian-vertex/results.json"
+     ],
+     "charts": [
+      "exp|mu2=1",
+      "exp|mu=mt",
+      "raw|mu2=1",
+      "raw|mu=mt"
+     ],
+     "same_exponent": true,
+     "scale_ratio": "+1",
+     "sign": "same",
+     "max_exact_digits": "14.47",
+     "max_mantissa_digits": "14.47",
+     "non_isomorphism_proof": {
+      "proven": true,
+      "distinct_stable_id": true,
+      "distinct_topology_class": "non-factorized coupled 2-loop M4b7a9e1755 (FamId, 36 nonzero masters) vs factorized 1-loop x 1-loop closed-higgs-open-top-abelian-vertex (integral_family=null)",
+      "eps0_4chart_separation_over_combined_u_abs": [
+       "8.145e+7",
+       "6.635e+10"
+      ],
+      "eps0_min_relative_diff": "1.869e-1",
+      "eps_p1_4chart_separation_over_combined_u_abs": [
+       "3.964e+8",
+       "3.625e+10"
+      ],
+      "eps_p1_min_relative_diff": "3.183e-1",
+      "higher_orders_distinct": "Zero matches at eps^0 and eps^+1 across all four charts (>=12 digits); Re values at eps^0 differ by O(100%) / >1e+8 combined u_abs."
+     }
+    },
+    {
+     "order": -1,
+     "part": "re",
+     "partner_label": "D4919",
+     "partner_stable_id": "55b39675f11905bab60aeb8fcb02fe6d",
+     "partner_cell": "gg-two_loop_born-0",
+     "partner_integral_family": null,
+     "partner_class": "closed-higgs-open-top-abelian-vertex",
+     "partner_dashboard_status": "complete",
+     "files": [
+      "benchmarks/frontD-wave2-partA-30graphs/identity.json",
+      "benchmarks/frontD-wave2-partA-30graphs/verify.py",
+      "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/producer/results/production/archived-mt.json.gz",
+      "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/producer/results/production/archived-mu1.json.gz",
+      "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/producer/results/summary.json.gz",
+      "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/producer/results/variations/archived-mt-quad_m48_m4_64.json.gz",
+      "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/producer/results/variations/archived-mu1-quad_m48_m4_64.json.gz",
+      "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/review/results/blinded_predictions.json.gz",
+      "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/review/results/post_unblind_audit.json.gz",
+      "benchmarks/gg-closed-higgs-open-top-abelian-vertex/results.json"
+     ],
+     "charts": [
+      "exp|mu2=1",
+      "exp|mu=mt",
+      "raw|mu2=1",
+      "raw|mu=mt"
+     ],
+     "same_exponent": true,
+     "scale_ratio": "+1",
+     "sign": "same",
+     "max_exact_digits": "14.47",
+     "max_mantissa_digits": "14.47",
+     "non_isomorphism_proof": {
+      "proven": true,
+      "distinct_stable_id": true,
+      "distinct_topology_class": "non-factorized coupled 2-loop M4b7a9e1755 (FamId, 36 nonzero masters) vs factorized 1-loop x 1-loop closed-higgs-open-top-abelian-vertex (integral_family=null)",
+      "eps0_4chart_separation_over_combined_u_abs": [
+       "8.145e+7",
+       "6.635e+10"
+      ],
+      "eps0_min_relative_diff": "1.869e-1",
+      "eps_p1_4chart_separation_over_combined_u_abs": [
+       "3.964e+8",
+       "3.625e+10"
+      ],
+      "eps_p1_min_relative_diff": "3.183e-1",
+      "higher_orders_distinct": "Zero matches at eps^0 and eps^+1 across all four charts (>=12 digits); Re values at eps^0 differ by O(100%) / >1e+8 combined u_abs."
+     }
+    },
+    {
+     "order": -1,
+     "part": "re",
+     "partner_label": "D5056",
+     "partner_stable_id": "ccf74759236cd64ed34b75564e325ef9",
+     "partner_cell": "gg-two_loop_born-0",
+     "partner_integral_family": null,
+     "partner_class": "closed-higgs-open-top-abelian-vertex",
+     "partner_dashboard_status": "complete",
+     "files": [
+      "benchmarks/frontD-wave2-partA-30graphs/identity.json",
+      "benchmarks/frontD-wave2-partA-30graphs/verify.py",
+      "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/producer/results/production/archived-mt.json.gz",
+      "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/producer/results/production/archived-mu1.json.gz",
+      "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/producer/results/summary.json.gz",
+      "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/producer/results/variations/archived-mt-quad_m48_m4_64.json.gz",
+      "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/producer/results/variations/archived-mu1-quad_m48_m4_64.json.gz",
+      "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/review/results/blinded_predictions.json.gz",
+      "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/review/results/post_unblind_audit.json.gz",
+      "benchmarks/gg-closed-higgs-open-top-abelian-vertex/results.json"
+     ],
+     "charts": [
+      "exp|mu2=1",
+      "exp|mu=mt",
+      "raw|mu2=1",
+      "raw|mu=mt"
+     ],
+     "same_exponent": true,
+     "scale_ratio": "+1",
+     "sign": "same",
+     "max_exact_digits": "14.47",
+     "max_mantissa_digits": "14.47",
+     "non_isomorphism_proof": {
+      "proven": true,
+      "distinct_stable_id": true,
+      "distinct_topology_class": "non-factorized coupled 2-loop M4b7a9e1755 (FamId, 36 nonzero masters) vs factorized 1-loop x 1-loop closed-higgs-open-top-abelian-vertex (integral_family=null)",
+      "eps0_4chart_separation_over_combined_u_abs": [
+       "5.708e+7",
+       "4.640e+10"
+      ],
+      "eps0_min_relative_diff": "1.310e-1",
+      "eps_p1_4chart_separation_over_combined_u_abs": [
+       "2.917e+8",
+       "4.322e+10"
+      ],
+      "eps_p1_min_relative_diff": "2.342e-1",
+      "higher_orders_distinct": "Zero matches at eps^0 and eps^+1 across all four charts (>=12 digits); Re values at eps^0 differ by O(100%) / >1e+8 combined u_abs."
+     }
+    },
+    {
+     "order": -1,
+     "part": "re",
+     "partner_label": "D5074",
+     "partner_stable_id": "468db55561e24bc0f4b1f7ce74758137",
+     "partner_cell": "gg-two_loop_born-0",
+     "partner_integral_family": "M91e9140ee4",
+     "partner_integral_chart": "FamBeam",
+     "partner_class": "coupled-top-loop-higgs-on-loop",
+     "partner_dashboard_status": "complete",
+     "files": [
+      "benchmarks/frontD-wave2-partA-30graphs/results.json"
+     ],
+     "charts": [
+      "exp|mu2=1",
+      "exp|mu=mt",
+      "raw|mu2=1",
+      "raw|mu=mt"
+     ],
+     "same_exponent": true,
+     "scale_ratio": "+1",
+     "sign": "same",
+     "max_exact_digits": "38.63",
+     "max_mantissa_digits": "38.63",
+     "non_isomorphism_proof": {
+      "proven": true,
+      "distinct_stable_id": true,
+      "distinct_integral_family": "M4b7a9e1755 (FamId, 36 nonzero masters) vs M91e9140ee4 (FamBeam, 22 nonzero masters)",
+      "symanzik_UF_non_isomorphic": true,
+      "M4b7_top_6line_monomials_U_F": {
+       "U": 11,
+       "F": 36
+      },
+      "M4b7_top_6line_in_M91_masters": false,
+      "eps0_exp_mu_mt_separation_over_combined_u_abs": "2.778e+4",
+      "eps0_4chart_separation_over_combined_u_abs": [
+       "1.144e+2",
+       "2.778e+4"
+      ],
+      "eps0_min_relative_diff": "3.741e-2",
+      "eps_p1_exp_mu_mt_separation_over_combined_u_abs": "1.454e+4",
+      "eps_p1_4chart_separation_over_combined_u_abs": [
+       "5.093e+2",
+       "1.724e+4"
+      ],
+      "eps_p1_min_relative_diff": "6.544e-2",
+      "higher_orders_distinct": "Zero matches at eps^0 and eps^+1 across all four charts (>=12 digits); Im numerically zero on both."
+     }
+    },
+    {
+     "order": -1,
+     "part": "re",
+     "partner_label": "D5218",
+     "partner_stable_id": "78e4bcb8d2941b24b65ecf7ebfbccc97",
+     "partner_cell": "gg-two_loop_born-0",
+     "partner_integral_family": null,
+     "partner_class": "closed-higgs-open-top-abelian-vertex",
+     "partner_dashboard_status": "complete",
+     "files": [
+      "benchmarks/frontD-wave2-partA-30graphs/identity.json",
+      "benchmarks/frontD-wave2-partA-30graphs/verify.py",
+      "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/producer/results/production/archived-mt.json.gz",
+      "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/producer/results/production/archived-mu1.json.gz",
+      "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/producer/results/summary.json.gz",
+      "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/producer/results/variations/archived-mt-quad_m48_m4_64.json.gz",
+      "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/producer/results/variations/archived-mu1-quad_m48_m4_64.json.gz",
+      "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/review/results/blinded_predictions.json.gz",
+      "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/review/results/post_unblind_audit.json.gz",
+      "benchmarks/gg-closed-higgs-open-top-abelian-vertex/results.json"
+     ],
+     "charts": [
+      "exp|mu2=1",
+      "exp|mu=mt",
+      "raw|mu2=1",
+      "raw|mu=mt"
+     ],
+     "same_exponent": true,
+     "scale_ratio": "+1",
+     "sign": "same",
+     "max_exact_digits": "14.47",
+     "max_mantissa_digits": "14.47",
+     "non_isomorphism_proof": {
+      "proven": true,
+      "distinct_stable_id": true,
+      "distinct_topology_class": "non-factorized coupled 2-loop M4b7a9e1755 (FamId, 36 nonzero masters) vs factorized 1-loop x 1-loop closed-higgs-open-top-abelian-vertex (integral_family=null)",
+      "eps0_4chart_separation_over_combined_u_abs": [
+       "5.708e+7",
+       "4.640e+10"
+      ],
+      "eps0_min_relative_diff": "1.310e-1",
+      "eps_p1_4chart_separation_over_combined_u_abs": [
+       "2.917e+8",
+       "4.322e+10"
+      ],
+      "eps_p1_min_relative_diff": "2.342e-1",
+      "higher_orders_distinct": "Zero matches at eps^0 and eps^+1 across all four charts (>=12 digits); Re values at eps^0 differ by O(100%) / >1e+8 combined u_abs."
+     }
+    },
+    {
+     "order": -1,
+     "part": "re",
+     "partner_label": "D5232",
+     "partner_stable_id": "98954d041f46a3eafd6bbb18a61cf245",
+     "partner_cell": "gg-two_loop_born-0",
+     "partner_integral_family": "M91e9140ee4",
+     "partner_integral_chart": "FamBeam",
+     "partner_class": "coupled-top-loop-higgs-on-loop",
+     "partner_dashboard_status": "complete",
+     "files": [
+      "benchmarks/frontD-wave2-partA-30graphs/results.json"
+     ],
+     "charts": [
+      "exp|mu2=1",
+      "exp|mu=mt",
+      "raw|mu2=1",
+      "raw|mu=mt"
+     ],
+     "same_exponent": true,
+     "scale_ratio": "+1",
+     "sign": "same",
+     "max_exact_digits": "38.63",
+     "max_mantissa_digits": "38.63",
+     "non_isomorphism_proof": {
+      "proven": true,
+      "distinct_stable_id": true,
+      "distinct_integral_family": "M4b7a9e1755 (FamId, 36 nonzero masters) vs M91e9140ee4 (FamBeam, 22 nonzero masters)",
+      "symanzik_UF_non_isomorphic": true,
+      "M4b7_top_6line_monomials_U_F": {
+       "U": 11,
+       "F": 36
+      },
+      "M4b7_top_6line_in_M91_masters": false,
+      "eps0_exp_mu_mt_separation_over_combined_u_abs": "2.778e+4",
+      "eps0_4chart_separation_over_combined_u_abs": [
+       "1.144e+2",
+       "2.778e+4"
+      ],
+      "eps0_min_relative_diff": "3.741e-2",
+      "eps_p1_exp_mu_mt_separation_over_combined_u_abs": "1.454e+4",
+      "eps_p1_4chart_separation_over_combined_u_abs": [
+       "5.093e+2",
+       "1.724e+4"
+      ],
+      "eps_p1_min_relative_diff": "6.544e-2",
+      "higher_orders_distinct": "Zero matches at eps^0 and eps^+1 across all four charts (>=12 digits); Im numerically zero on both."
+     }
+    }
+   ]
+  },
+  "D5108": {
+   "exact_same_exponent_pole_overlaps": true,
+   "allowed_orders": [
+    -1
+   ],
+   "allowed_parts": [
+    "re"
+   ],
+   "charts": [
+    "exp|mu=mt",
+    "raw|mu=mt",
+    "exp|mu2=1",
+    "raw|mu2=1"
+   ],
+   "finite_overlap_allowed": false,
+   "orientation_partner": "D5182",
+   "reason": "Shared UV/IR real single pole at eps^-1 Re only across all 4 charts with 6 proven non-isomorphic published graph(s) (M91e9140ee4 in frontD-wave2-partA-30graphs to 38.6-38.8 digits, plus factorized 1-loop x 1-loop partners in gg-closed-higgs-open-top-abelian-vertex to 14.4-15.3 digits); finite orders (eps^0, eps^+1) cleanly separated across all four charts (>=1e+2 combined u_abs in mu2=1, >=1e+4 in exp|mu=mt) and never allow-listed.",
+   "partners": [
+    {
+     "order": -1,
+     "part": "re",
+     "partner_label": "D4899",
+     "partner_stable_id": "fc003e01d63367c6cadb628bcb47385d",
+     "partner_cell": "gg-two_loop_born-0",
+     "partner_integral_family": null,
+     "partner_class": "closed-higgs-open-top-abelian-vertex",
+     "partner_dashboard_status": "complete",
+     "files": [
+      "benchmarks/frontD-wave2-partA-30graphs/identity.json",
+      "benchmarks/frontD-wave2-partA-30graphs/verify.py",
+      "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/producer/results/production/archived-mt.json.gz",
+      "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/producer/results/production/archived-mu1.json.gz",
+      "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/producer/results/summary.json.gz",
+      "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/producer/results/variations/archived-mt-quad_m48_m4_64.json.gz",
+      "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/producer/results/variations/archived-mu1-quad_m48_m4_64.json.gz",
+      "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/review/results/blinded_predictions.json.gz",
+      "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/review/results/post_unblind_audit.json.gz",
+      "benchmarks/gg-closed-higgs-open-top-abelian-vertex/results.json"
+     ],
+     "charts": [
+      "exp|mu2=1",
+      "exp|mu=mt",
+      "raw|mu2=1",
+      "raw|mu=mt"
+     ],
+     "same_exponent": true,
+     "scale_ratio": "+1",
+     "sign": "same",
+     "max_exact_digits": "14.70",
+     "max_mantissa_digits": "14.70",
+     "non_isomorphism_proof": {
+      "proven": true,
+      "distinct_stable_id": true,
+      "distinct_topology_class": "non-factorized coupled 2-loop M4b7a9e1755 (FamBeam, 36 nonzero masters) vs factorized 1-loop x 1-loop closed-higgs-open-top-abelian-vertex (integral_family=null)",
+      "eps0_4chart_separation_over_combined_u_abs": [
+       "4.705e+8",
+       "2.199e+11"
+      ],
+      "eps0_min_relative_diff": "1.459e-1",
+      "eps_p1_4chart_separation_over_combined_u_abs": [
+       "2.094e+9",
+       "7.188e+10"
+      ],
+      "eps_p1_min_relative_diff": "4.244e-2",
+      "higher_orders_distinct": "Zero matches at eps^0 and eps^+1 across all four charts (>=12 digits); Re values at eps^0 differ by O(100%) / >1e+8 combined u_abs."
+     }
+    },
+    {
+     "order": -1,
+     "part": "re",
+     "partner_label": "D4917",
+     "partner_stable_id": "db42906da76b0534a049a4b09ac3c95f",
+     "partner_cell": "gg-two_loop_born-0",
+     "partner_integral_family": null,
+     "partner_class": "closed-higgs-open-top-abelian-vertex",
+     "partner_dashboard_status": "complete",
+     "files": [
+      "benchmarks/frontD-wave2-partA-30graphs/identity.json",
+      "benchmarks/frontD-wave2-partA-30graphs/verify.py",
+      "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/producer/results/production/archived-mt.json.gz",
+      "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/producer/results/production/archived-mu1.json.gz",
+      "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/producer/results/summary.json.gz",
+      "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/producer/results/variations/archived-mt-quad_m48_m4_64.json.gz",
+      "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/producer/results/variations/archived-mu1-quad_m48_m4_64.json.gz",
+      "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/review/results/blinded_predictions.json.gz",
+      "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/review/results/post_unblind_audit.json.gz",
+      "benchmarks/gg-closed-higgs-open-top-abelian-vertex/results.json"
+     ],
+     "charts": [
+      "exp|mu2=1",
+      "exp|mu=mt",
+      "raw|mu2=1",
+      "raw|mu=mt"
+     ],
+     "same_exponent": true,
+     "scale_ratio": "+1",
+     "sign": "same",
+     "max_exact_digits": "14.70",
+     "max_mantissa_digits": "14.70",
+     "non_isomorphism_proof": {
+      "proven": true,
+      "distinct_stable_id": true,
+      "distinct_topology_class": "non-factorized coupled 2-loop M4b7a9e1755 (FamBeam, 36 nonzero masters) vs factorized 1-loop x 1-loop closed-higgs-open-top-abelian-vertex (integral_family=null)",
+      "eps0_4chart_separation_over_combined_u_abs": [
+       "4.705e+8",
+       "2.199e+11"
+      ],
+      "eps0_min_relative_diff": "1.459e-1",
+      "eps_p1_4chart_separation_over_combined_u_abs": [
+       "2.094e+9",
+       "7.188e+10"
+      ],
+      "eps_p1_min_relative_diff": "4.244e-2",
+      "higher_orders_distinct": "Zero matches at eps^0 and eps^+1 across all four charts (>=12 digits); Re values at eps^0 differ by O(100%) / >1e+8 combined u_abs."
+     }
+    },
+    {
+     "order": -1,
+     "part": "re",
+     "partner_label": "D5129",
+     "partner_stable_id": "b1d264bbfc8a671023a95068b7e10197",
+     "partner_cell": "gg-two_loop_born-0",
+     "partner_integral_family": null,
+     "partner_class": "closed-higgs-open-top-abelian-vertex",
+     "partner_dashboard_status": "complete",
+     "files": [
+      "benchmarks/frontD-wave2-partA-30graphs/identity.json",
+      "benchmarks/frontD-wave2-partA-30graphs/verify.py",
+      "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/producer/results/production/archived-mt.json.gz",
+      "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/producer/results/production/archived-mu1.json.gz",
+      "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/producer/results/summary.json.gz",
+      "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/producer/results/variations/archived-mt-quad_m48_m4_64.json.gz",
+      "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/producer/results/variations/archived-mu1-quad_m48_m4_64.json.gz",
+      "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/review/results/blinded_predictions.json.gz",
+      "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/review/results/post_unblind_audit.json.gz",
+      "benchmarks/gg-closed-higgs-open-top-abelian-vertex/results.json"
+     ],
+     "charts": [
+      "exp|mu2=1",
+      "exp|mu=mt",
+      "raw|mu2=1",
+      "raw|mu=mt"
+     ],
+     "same_exponent": true,
+     "scale_ratio": "+1",
+     "sign": "same",
+     "max_exact_digits": "14.70",
+     "max_mantissa_digits": "14.70",
+     "non_isomorphism_proof": {
+      "proven": true,
+      "distinct_stable_id": true,
+      "distinct_topology_class": "non-factorized coupled 2-loop M4b7a9e1755 (FamBeam, 36 nonzero masters) vs factorized 1-loop x 1-loop closed-higgs-open-top-abelian-vertex (integral_family=null)",
+      "eps0_4chart_separation_over_combined_u_abs": [
+       "1.236e+7",
+       "5.725e+9"
+      ],
+      "eps0_min_relative_diff": "3.831e-3",
+      "eps_p1_4chart_separation_over_combined_u_abs": [
+       "2.109e+8",
+       "1.548e+11"
+      ],
+      "eps_p1_min_relative_diff": "2.563e-2",
+      "higher_orders_distinct": "Zero matches at eps^0 and eps^+1 across all four charts (>=12 digits); Re values at eps^0 differ by O(100%) / >1e+8 combined u_abs."
+     }
+    },
+    {
+     "order": -1,
+     "part": "re",
+     "partner_label": "D5146",
+     "partner_stable_id": "8b8bf7506a10a5f47fb6d04ec325bc97",
+     "partner_cell": "gg-two_loop_born-0",
+     "partner_integral_family": "M91e9140ee4",
+     "partner_integral_chart": "FamId",
+     "partner_class": "coupled-top-loop-higgs-on-loop",
+     "partner_dashboard_status": "complete",
+     "files": [
+      "benchmarks/frontD-wave2-partA-30graphs/results.json"
+     ],
+     "charts": [
+      "exp|mu2=1",
+      "exp|mu=mt",
+      "raw|mu2=1",
+      "raw|mu=mt"
+     ],
+     "same_exponent": true,
+     "scale_ratio": "+1",
+     "sign": "same",
+     "max_exact_digits": "38.84",
+     "max_mantissa_digits": "38.84",
+     "non_isomorphism_proof": {
+      "proven": true,
+      "distinct_stable_id": true,
+      "distinct_integral_family": "M4b7a9e1755 (FamBeam, 36 nonzero masters) vs M91e9140ee4 (FamId, 22 nonzero masters)",
+      "symanzik_UF_non_isomorphic": true,
+      "M4b7_top_6line_monomials_U_F": {
+       "U": 11,
+       "F": 36
+      },
+      "M4b7_top_6line_in_M91_masters": false,
+      "eps0_exp_mu_mt_separation_over_combined_u_abs": "4.196e+4",
+      "eps0_4chart_separation_over_combined_u_abs": [
+       "3.853e+2",
+       "4.196e+4"
+      ],
+      "eps0_min_relative_diff": "7.711e-2",
+      "eps_p1_exp_mu_mt_separation_over_combined_u_abs": "1.332e+4",
+      "eps_p1_4chart_separation_over_combined_u_abs": [
+       "1.513e+3",
+       "1.974e+4"
+      ],
+      "eps_p1_min_relative_diff": "1.405e-1",
+      "higher_orders_distinct": "Zero matches at eps^0 and eps^+1 across all four charts (>=12 digits); Im numerically zero on both."
+     }
+    },
+    {
+     "order": -1,
+     "part": "re",
+     "partner_label": "D5203",
+     "partner_stable_id": "f035974efda4461661d66172f7da8ac1",
+     "partner_cell": "gg-two_loop_born-0",
+     "partner_integral_family": null,
+     "partner_class": "closed-higgs-open-top-abelian-vertex",
+     "partner_dashboard_status": "complete",
+     "files": [
+      "benchmarks/frontD-wave2-partA-30graphs/identity.json",
+      "benchmarks/frontD-wave2-partA-30graphs/verify.py",
+      "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/producer/results/production/archived-mt.json.gz",
+      "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/producer/results/production/archived-mu1.json.gz",
+      "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/producer/results/summary.json.gz",
+      "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/producer/results/variations/archived-mt-quad_m48_m4_64.json.gz",
+      "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/producer/results/variations/archived-mu1-quad_m48_m4_64.json.gz",
+      "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/review/results/blinded_predictions.json.gz",
+      "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/review/results/post_unblind_audit.json.gz",
+      "benchmarks/gg-closed-higgs-open-top-abelian-vertex/results.json"
+     ],
+     "charts": [
+      "exp|mu2=1",
+      "exp|mu=mt",
+      "raw|mu2=1",
+      "raw|mu=mt"
+     ],
+     "same_exponent": true,
+     "scale_ratio": "+1",
+     "sign": "same",
+     "max_exact_digits": "14.70",
+     "max_mantissa_digits": "14.70",
+     "non_isomorphism_proof": {
+      "proven": true,
+      "distinct_stable_id": true,
+      "distinct_topology_class": "non-factorized coupled 2-loop M4b7a9e1755 (FamBeam, 36 nonzero masters) vs factorized 1-loop x 1-loop closed-higgs-open-top-abelian-vertex (integral_family=null)",
+      "eps0_4chart_separation_over_combined_u_abs": [
+       "1.236e+7",
+       "5.725e+9"
+      ],
+      "eps0_min_relative_diff": "3.831e-3",
+      "eps_p1_4chart_separation_over_combined_u_abs": [
+       "2.109e+8",
+       "1.548e+11"
+      ],
+      "eps_p1_min_relative_diff": "2.563e-2",
+      "higher_orders_distinct": "Zero matches at eps^0 and eps^+1 across all four charts (>=12 digits); Re values at eps^0 differ by O(100%) / >1e+8 combined u_abs."
+     }
+    },
+    {
+     "order": -1,
+     "part": "re",
+     "partner_label": "D5242",
+     "partner_stable_id": "014c865afce02878e8ebe3031206fcfb",
+     "partner_cell": "gg-two_loop_born-0",
+     "partner_integral_family": "M91e9140ee4",
+     "partner_integral_chart": "FamId",
+     "partner_class": "coupled-top-loop-higgs-on-loop",
+     "partner_dashboard_status": "complete",
+     "files": [
+      "benchmarks/frontD-wave2-partA-30graphs/results.json"
+     ],
+     "charts": [
+      "exp|mu2=1",
+      "exp|mu=mt",
+      "raw|mu2=1",
+      "raw|mu=mt"
+     ],
+     "same_exponent": true,
+     "scale_ratio": "+1",
+     "sign": "same",
+     "max_exact_digits": "38.84",
+     "max_mantissa_digits": "38.84",
+     "non_isomorphism_proof": {
+      "proven": true,
+      "distinct_stable_id": true,
+      "distinct_integral_family": "M4b7a9e1755 (FamBeam, 36 nonzero masters) vs M91e9140ee4 (FamId, 22 nonzero masters)",
+      "symanzik_UF_non_isomorphic": true,
+      "M4b7_top_6line_monomials_U_F": {
+       "U": 11,
+       "F": 36
+      },
+      "M4b7_top_6line_in_M91_masters": false,
+      "eps0_exp_mu_mt_separation_over_combined_u_abs": "4.196e+4",
+      "eps0_4chart_separation_over_combined_u_abs": [
+       "3.853e+2",
+       "4.196e+4"
+      ],
+      "eps0_min_relative_diff": "7.711e-2",
+      "eps_p1_exp_mu_mt_separation_over_combined_u_abs": "1.332e+4",
+      "eps_p1_4chart_separation_over_combined_u_abs": [
+       "1.513e+3",
+       "1.974e+4"
+      ],
+      "eps_p1_min_relative_diff": "1.405e-1",
+      "higher_orders_distinct": "Zero matches at eps^0 and eps^+1 across all four charts (>=12 digits); Im numerically zero on both."
+     }
+    }
+   ]
+  },
+  "D5182": {
+   "exact_same_exponent_pole_overlaps": true,
+   "allowed_orders": [
+    -1
+   ],
+   "allowed_parts": [
+    "re"
+   ],
+   "charts": [
+    "exp|mu=mt",
+    "raw|mu=mt",
+    "exp|mu2=1",
+    "raw|mu2=1"
+   ],
+   "finite_overlap_allowed": false,
+   "orientation_partner": "D5108",
+   "reason": "Shared UV/IR real single pole at eps^-1 Re only across all 4 charts with 6 proven non-isomorphic published graph(s) (M91e9140ee4 in frontD-wave2-partA-30graphs to 38.6-38.8 digits, plus factorized 1-loop x 1-loop partners in gg-closed-higgs-open-top-abelian-vertex to 14.4-15.3 digits); finite orders (eps^0, eps^+1) cleanly separated across all four charts (>=1e+2 combined u_abs in mu2=1, >=1e+4 in exp|mu=mt) and never allow-listed.",
+   "partners": [
+    {
+     "order": -1,
+     "part": "re",
+     "partner_label": "D4899",
+     "partner_stable_id": "fc003e01d63367c6cadb628bcb47385d",
+     "partner_cell": "gg-two_loop_born-0",
+     "partner_integral_family": null,
+     "partner_class": "closed-higgs-open-top-abelian-vertex",
+     "partner_dashboard_status": "complete",
+     "files": [
+      "benchmarks/frontD-wave2-partA-30graphs/identity.json",
+      "benchmarks/frontD-wave2-partA-30graphs/verify.py",
+      "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/producer/results/production/archived-mt.json.gz",
+      "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/producer/results/production/archived-mu1.json.gz",
+      "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/producer/results/summary.json.gz",
+      "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/producer/results/variations/archived-mt-quad_m48_m4_64.json.gz",
+      "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/producer/results/variations/archived-mu1-quad_m48_m4_64.json.gz",
+      "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/review/results/blinded_predictions.json.gz",
+      "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/review/results/post_unblind_audit.json.gz",
+      "benchmarks/gg-closed-higgs-open-top-abelian-vertex/results.json"
+     ],
+     "charts": [
+      "exp|mu2=1",
+      "exp|mu=mt",
+      "raw|mu2=1",
+      "raw|mu=mt"
+     ],
+     "same_exponent": true,
+     "scale_ratio": "+1",
+     "sign": "same",
+     "max_exact_digits": "14.70",
+     "max_mantissa_digits": "14.70",
+     "non_isomorphism_proof": {
+      "proven": true,
+      "distinct_stable_id": true,
+      "distinct_topology_class": "non-factorized coupled 2-loop M4b7a9e1755 (FamBeam, 36 nonzero masters) vs factorized 1-loop x 1-loop closed-higgs-open-top-abelian-vertex (integral_family=null)",
+      "eps0_4chart_separation_over_combined_u_abs": [
+       "4.705e+8",
+       "2.199e+11"
+      ],
+      "eps0_min_relative_diff": "1.459e-1",
+      "eps_p1_4chart_separation_over_combined_u_abs": [
+       "2.094e+9",
+       "7.188e+10"
+      ],
+      "eps_p1_min_relative_diff": "4.244e-2",
+      "higher_orders_distinct": "Zero matches at eps^0 and eps^+1 across all four charts (>=12 digits); Re values at eps^0 differ by O(100%) / >1e+8 combined u_abs."
+     }
+    },
+    {
+     "order": -1,
+     "part": "re",
+     "partner_label": "D4917",
+     "partner_stable_id": "db42906da76b0534a049a4b09ac3c95f",
+     "partner_cell": "gg-two_loop_born-0",
+     "partner_integral_family": null,
+     "partner_class": "closed-higgs-open-top-abelian-vertex",
+     "partner_dashboard_status": "complete",
+     "files": [
+      "benchmarks/frontD-wave2-partA-30graphs/identity.json",
+      "benchmarks/frontD-wave2-partA-30graphs/verify.py",
+      "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/producer/results/production/archived-mt.json.gz",
+      "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/producer/results/production/archived-mu1.json.gz",
+      "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/producer/results/summary.json.gz",
+      "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/producer/results/variations/archived-mt-quad_m48_m4_64.json.gz",
+      "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/producer/results/variations/archived-mu1-quad_m48_m4_64.json.gz",
+      "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/review/results/blinded_predictions.json.gz",
+      "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/review/results/post_unblind_audit.json.gz",
+      "benchmarks/gg-closed-higgs-open-top-abelian-vertex/results.json"
+     ],
+     "charts": [
+      "exp|mu2=1",
+      "exp|mu=mt",
+      "raw|mu2=1",
+      "raw|mu=mt"
+     ],
+     "same_exponent": true,
+     "scale_ratio": "+1",
+     "sign": "same",
+     "max_exact_digits": "14.70",
+     "max_mantissa_digits": "14.70",
+     "non_isomorphism_proof": {
+      "proven": true,
+      "distinct_stable_id": true,
+      "distinct_topology_class": "non-factorized coupled 2-loop M4b7a9e1755 (FamBeam, 36 nonzero masters) vs factorized 1-loop x 1-loop closed-higgs-open-top-abelian-vertex (integral_family=null)",
+      "eps0_4chart_separation_over_combined_u_abs": [
+       "4.705e+8",
+       "2.199e+11"
+      ],
+      "eps0_min_relative_diff": "1.459e-1",
+      "eps_p1_4chart_separation_over_combined_u_abs": [
+       "2.094e+9",
+       "7.188e+10"
+      ],
+      "eps_p1_min_relative_diff": "4.244e-2",
+      "higher_orders_distinct": "Zero matches at eps^0 and eps^+1 across all four charts (>=12 digits); Re values at eps^0 differ by O(100%) / >1e+8 combined u_abs."
+     }
+    },
+    {
+     "order": -1,
+     "part": "re",
+     "partner_label": "D5129",
+     "partner_stable_id": "b1d264bbfc8a671023a95068b7e10197",
+     "partner_cell": "gg-two_loop_born-0",
+     "partner_integral_family": null,
+     "partner_class": "closed-higgs-open-top-abelian-vertex",
+     "partner_dashboard_status": "complete",
+     "files": [
+      "benchmarks/frontD-wave2-partA-30graphs/identity.json",
+      "benchmarks/frontD-wave2-partA-30graphs/verify.py",
+      "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/producer/results/production/archived-mt.json.gz",
+      "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/producer/results/production/archived-mu1.json.gz",
+      "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/producer/results/summary.json.gz",
+      "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/producer/results/variations/archived-mt-quad_m48_m4_64.json.gz",
+      "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/producer/results/variations/archived-mu1-quad_m48_m4_64.json.gz",
+      "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/review/results/blinded_predictions.json.gz",
+      "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/review/results/post_unblind_audit.json.gz",
+      "benchmarks/gg-closed-higgs-open-top-abelian-vertex/results.json"
+     ],
+     "charts": [
+      "exp|mu2=1",
+      "exp|mu=mt",
+      "raw|mu2=1",
+      "raw|mu=mt"
+     ],
+     "same_exponent": true,
+     "scale_ratio": "+1",
+     "sign": "same",
+     "max_exact_digits": "14.70",
+     "max_mantissa_digits": "14.70",
+     "non_isomorphism_proof": {
+      "proven": true,
+      "distinct_stable_id": true,
+      "distinct_topology_class": "non-factorized coupled 2-loop M4b7a9e1755 (FamBeam, 36 nonzero masters) vs factorized 1-loop x 1-loop closed-higgs-open-top-abelian-vertex (integral_family=null)",
+      "eps0_4chart_separation_over_combined_u_abs": [
+       "1.236e+7",
+       "5.725e+9"
+      ],
+      "eps0_min_relative_diff": "3.831e-3",
+      "eps_p1_4chart_separation_over_combined_u_abs": [
+       "2.109e+8",
+       "1.548e+11"
+      ],
+      "eps_p1_min_relative_diff": "2.563e-2",
+      "higher_orders_distinct": "Zero matches at eps^0 and eps^+1 across all four charts (>=12 digits); Re values at eps^0 differ by O(100%) / >1e+8 combined u_abs."
+     }
+    },
+    {
+     "order": -1,
+     "part": "re",
+     "partner_label": "D5146",
+     "partner_stable_id": "8b8bf7506a10a5f47fb6d04ec325bc97",
+     "partner_cell": "gg-two_loop_born-0",
+     "partner_integral_family": "M91e9140ee4",
+     "partner_integral_chart": "FamId",
+     "partner_class": "coupled-top-loop-higgs-on-loop",
+     "partner_dashboard_status": "complete",
+     "files": [
+      "benchmarks/frontD-wave2-partA-30graphs/results.json"
+     ],
+     "charts": [
+      "exp|mu2=1",
+      "exp|mu=mt",
+      "raw|mu2=1",
+      "raw|mu=mt"
+     ],
+     "same_exponent": true,
+     "scale_ratio": "+1",
+     "sign": "same",
+     "max_exact_digits": "38.84",
+     "max_mantissa_digits": "38.84",
+     "non_isomorphism_proof": {
+      "proven": true,
+      "distinct_stable_id": true,
+      "distinct_integral_family": "M4b7a9e1755 (FamBeam, 36 nonzero masters) vs M91e9140ee4 (FamId, 22 nonzero masters)",
+      "symanzik_UF_non_isomorphic": true,
+      "M4b7_top_6line_monomials_U_F": {
+       "U": 11,
+       "F": 36
+      },
+      "M4b7_top_6line_in_M91_masters": false,
+      "eps0_exp_mu_mt_separation_over_combined_u_abs": "4.196e+4",
+      "eps0_4chart_separation_over_combined_u_abs": [
+       "3.853e+2",
+       "4.196e+4"
+      ],
+      "eps0_min_relative_diff": "7.711e-2",
+      "eps_p1_exp_mu_mt_separation_over_combined_u_abs": "1.332e+4",
+      "eps_p1_4chart_separation_over_combined_u_abs": [
+       "1.513e+3",
+       "1.974e+4"
+      ],
+      "eps_p1_min_relative_diff": "1.405e-1",
+      "higher_orders_distinct": "Zero matches at eps^0 and eps^+1 across all four charts (>=12 digits); Im numerically zero on both."
+     }
+    },
+    {
+     "order": -1,
+     "part": "re",
+     "partner_label": "D5203",
+     "partner_stable_id": "f035974efda4461661d66172f7da8ac1",
+     "partner_cell": "gg-two_loop_born-0",
+     "partner_integral_family": null,
+     "partner_class": "closed-higgs-open-top-abelian-vertex",
+     "partner_dashboard_status": "complete",
+     "files": [
+      "benchmarks/frontD-wave2-partA-30graphs/identity.json",
+      "benchmarks/frontD-wave2-partA-30graphs/verify.py",
+      "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/producer/results/production/archived-mt.json.gz",
+      "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/producer/results/production/archived-mu1.json.gz",
+      "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/producer/results/summary.json.gz",
+      "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/producer/results/variations/archived-mt-quad_m48_m4_64.json.gz",
+      "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/producer/results/variations/archived-mu1-quad_m48_m4_64.json.gz",
+      "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/review/results/blinded_predictions.json.gz",
+      "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/review/results/post_unblind_audit.json.gz",
+      "benchmarks/gg-closed-higgs-open-top-abelian-vertex/results.json"
+     ],
+     "charts": [
+      "exp|mu2=1",
+      "exp|mu=mt",
+      "raw|mu2=1",
+      "raw|mu=mt"
+     ],
+     "same_exponent": true,
+     "scale_ratio": "+1",
+     "sign": "same",
+     "max_exact_digits": "14.70",
+     "max_mantissa_digits": "14.70",
+     "non_isomorphism_proof": {
+      "proven": true,
+      "distinct_stable_id": true,
+      "distinct_topology_class": "non-factorized coupled 2-loop M4b7a9e1755 (FamBeam, 36 nonzero masters) vs factorized 1-loop x 1-loop closed-higgs-open-top-abelian-vertex (integral_family=null)",
+      "eps0_4chart_separation_over_combined_u_abs": [
+       "1.236e+7",
+       "5.725e+9"
+      ],
+      "eps0_min_relative_diff": "3.831e-3",
+      "eps_p1_4chart_separation_over_combined_u_abs": [
+       "2.109e+8",
+       "1.548e+11"
+      ],
+      "eps_p1_min_relative_diff": "2.563e-2",
+      "higher_orders_distinct": "Zero matches at eps^0 and eps^+1 across all four charts (>=12 digits); Re values at eps^0 differ by O(100%) / >1e+8 combined u_abs."
+     }
+    },
+    {
+     "order": -1,
+     "part": "re",
+     "partner_label": "D5242",
+     "partner_stable_id": "014c865afce02878e8ebe3031206fcfb",
+     "partner_cell": "gg-two_loop_born-0",
+     "partner_integral_family": "M91e9140ee4",
+     "partner_integral_chart": "FamId",
+     "partner_class": "coupled-top-loop-higgs-on-loop",
+     "partner_dashboard_status": "complete",
+     "files": [
+      "benchmarks/frontD-wave2-partA-30graphs/results.json"
+     ],
+     "charts": [
+      "exp|mu2=1",
+      "exp|mu=mt",
+      "raw|mu2=1",
+      "raw|mu=mt"
+     ],
+     "same_exponent": true,
+     "scale_ratio": "+1",
+     "sign": "same",
+     "max_exact_digits": "38.84",
+     "max_mantissa_digits": "38.84",
+     "non_isomorphism_proof": {
+      "proven": true,
+      "distinct_stable_id": true,
+      "distinct_integral_family": "M4b7a9e1755 (FamBeam, 36 nonzero masters) vs M91e9140ee4 (FamId, 22 nonzero masters)",
+      "symanzik_UF_non_isomorphic": true,
+      "M4b7_top_6line_monomials_U_F": {
+       "U": 11,
+       "F": 36
+      },
+      "M4b7_top_6line_in_M91_masters": false,
+      "eps0_exp_mu_mt_separation_over_combined_u_abs": "4.196e+4",
+      "eps0_4chart_separation_over_combined_u_abs": [
+       "3.853e+2",
+       "4.196e+4"
+      ],
+      "eps0_min_relative_diff": "7.711e-2",
+      "eps_p1_exp_mu_mt_separation_over_combined_u_abs": "1.332e+4",
+      "eps_p1_4chart_separation_over_combined_u_abs": [
+       "1.513e+3",
+       "1.974e+4"
+      ],
+      "eps_p1_min_relative_diff": "1.405e-1",
+      "higher_orders_distinct": "Zero matches at eps^0 and eps^+1 across all four charts (>=12 digits); Im numerically zero on both."
+     }
+    }
+   ]
+  },
+  "D5186": {
+   "exact_same_exponent_pole_overlaps": true,
+   "allowed_orders": [
+    -1
+   ],
+   "allowed_parts": [
+    "re"
+   ],
+   "charts": [
+    "exp|mu=mt",
+    "raw|mu=mt",
+    "exp|mu2=1",
+    "raw|mu2=1"
+   ],
+   "finite_overlap_allowed": false,
+   "orientation_partner": "D5035",
+   "reason": "Shared UV/IR real single pole at eps^-1 Re only across all 4 charts with 6 proven non-isomorphic published graph(s) (M91e9140ee4 in frontD-wave2-partA-30graphs to 38.6-38.8 digits, plus factorized 1-loop x 1-loop partners in gg-closed-higgs-open-top-abelian-vertex to 14.4-15.3 digits); finite orders (eps^0, eps^+1) cleanly separated across all four charts (>=1e+2 combined u_abs in mu2=1, >=1e+4 in exp|mu=mt) and never allow-listed.",
+   "partners": [
+    {
+     "order": -1,
+     "part": "re",
+     "partner_label": "D4882",
+     "partner_stable_id": "7db0bb434906359ae89f6350c1c99ef1",
+     "partner_cell": "gg-two_loop_born-0",
+     "partner_integral_family": null,
+     "partner_class": "closed-higgs-open-top-abelian-vertex",
+     "partner_dashboard_status": "complete",
+     "files": [
+      "benchmarks/frontD-wave2-partA-30graphs/identity.json",
+      "benchmarks/frontD-wave2-partA-30graphs/verify.py",
+      "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/producer/results/production/archived-mt.json.gz",
+      "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/producer/results/production/archived-mu1.json.gz",
+      "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/producer/results/summary.json.gz",
+      "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/producer/results/variations/archived-mt-quad_m48_m4_64.json.gz",
+      "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/producer/results/variations/archived-mu1-quad_m48_m4_64.json.gz",
+      "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/review/results/blinded_predictions.json.gz",
+      "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/review/results/post_unblind_audit.json.gz",
+      "benchmarks/gg-closed-higgs-open-top-abelian-vertex/results.json"
+     ],
+     "charts": [
+      "exp|mu2=1",
+      "exp|mu=mt",
+      "raw|mu2=1",
+      "raw|mu=mt"
+     ],
+     "same_exponent": true,
+     "scale_ratio": "+1",
+     "sign": "same",
+     "max_exact_digits": "14.47",
+     "max_mantissa_digits": "14.47",
+     "non_isomorphism_proof": {
+      "proven": true,
+      "distinct_stable_id": true,
+      "distinct_topology_class": "non-factorized coupled 2-loop M4b7a9e1755 (FamId, 36 nonzero masters) vs factorized 1-loop x 1-loop closed-higgs-open-top-abelian-vertex (integral_family=null)",
+      "eps0_4chart_separation_over_combined_u_abs": [
+       "8.145e+7",
+       "6.635e+10"
+      ],
+      "eps0_min_relative_diff": "1.869e-1",
+      "eps_p1_4chart_separation_over_combined_u_abs": [
+       "3.964e+8",
+       "3.625e+10"
+      ],
+      "eps_p1_min_relative_diff": "3.183e-1",
+      "higher_orders_distinct": "Zero matches at eps^0 and eps^+1 across all four charts (>=12 digits); Re values at eps^0 differ by O(100%) / >1e+8 combined u_abs."
+     }
+    },
+    {
+     "order": -1,
+     "part": "re",
+     "partner_label": "D4919",
+     "partner_stable_id": "55b39675f11905bab60aeb8fcb02fe6d",
+     "partner_cell": "gg-two_loop_born-0",
+     "partner_integral_family": null,
+     "partner_class": "closed-higgs-open-top-abelian-vertex",
+     "partner_dashboard_status": "complete",
+     "files": [
+      "benchmarks/frontD-wave2-partA-30graphs/identity.json",
+      "benchmarks/frontD-wave2-partA-30graphs/verify.py",
+      "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/producer/results/production/archived-mt.json.gz",
+      "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/producer/results/production/archived-mu1.json.gz",
+      "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/producer/results/summary.json.gz",
+      "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/producer/results/variations/archived-mt-quad_m48_m4_64.json.gz",
+      "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/producer/results/variations/archived-mu1-quad_m48_m4_64.json.gz",
+      "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/review/results/blinded_predictions.json.gz",
+      "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/review/results/post_unblind_audit.json.gz",
+      "benchmarks/gg-closed-higgs-open-top-abelian-vertex/results.json"
+     ],
+     "charts": [
+      "exp|mu2=1",
+      "exp|mu=mt",
+      "raw|mu2=1",
+      "raw|mu=mt"
+     ],
+     "same_exponent": true,
+     "scale_ratio": "+1",
+     "sign": "same",
+     "max_exact_digits": "14.47",
+     "max_mantissa_digits": "14.47",
+     "non_isomorphism_proof": {
+      "proven": true,
+      "distinct_stable_id": true,
+      "distinct_topology_class": "non-factorized coupled 2-loop M4b7a9e1755 (FamId, 36 nonzero masters) vs factorized 1-loop x 1-loop closed-higgs-open-top-abelian-vertex (integral_family=null)",
+      "eps0_4chart_separation_over_combined_u_abs": [
+       "8.145e+7",
+       "6.635e+10"
+      ],
+      "eps0_min_relative_diff": "1.869e-1",
+      "eps_p1_4chart_separation_over_combined_u_abs": [
+       "3.964e+8",
+       "3.625e+10"
+      ],
+      "eps_p1_min_relative_diff": "3.183e-1",
+      "higher_orders_distinct": "Zero matches at eps^0 and eps^+1 across all four charts (>=12 digits); Re values at eps^0 differ by O(100%) / >1e+8 combined u_abs."
+     }
+    },
+    {
+     "order": -1,
+     "part": "re",
+     "partner_label": "D5056",
+     "partner_stable_id": "ccf74759236cd64ed34b75564e325ef9",
+     "partner_cell": "gg-two_loop_born-0",
+     "partner_integral_family": null,
+     "partner_class": "closed-higgs-open-top-abelian-vertex",
+     "partner_dashboard_status": "complete",
+     "files": [
+      "benchmarks/frontD-wave2-partA-30graphs/identity.json",
+      "benchmarks/frontD-wave2-partA-30graphs/verify.py",
+      "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/producer/results/production/archived-mt.json.gz",
+      "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/producer/results/production/archived-mu1.json.gz",
+      "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/producer/results/summary.json.gz",
+      "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/producer/results/variations/archived-mt-quad_m48_m4_64.json.gz",
+      "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/producer/results/variations/archived-mu1-quad_m48_m4_64.json.gz",
+      "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/review/results/blinded_predictions.json.gz",
+      "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/review/results/post_unblind_audit.json.gz",
+      "benchmarks/gg-closed-higgs-open-top-abelian-vertex/results.json"
+     ],
+     "charts": [
+      "exp|mu2=1",
+      "exp|mu=mt",
+      "raw|mu2=1",
+      "raw|mu=mt"
+     ],
+     "same_exponent": true,
+     "scale_ratio": "+1",
+     "sign": "same",
+     "max_exact_digits": "14.47",
+     "max_mantissa_digits": "14.47",
+     "non_isomorphism_proof": {
+      "proven": true,
+      "distinct_stable_id": true,
+      "distinct_topology_class": "non-factorized coupled 2-loop M4b7a9e1755 (FamId, 36 nonzero masters) vs factorized 1-loop x 1-loop closed-higgs-open-top-abelian-vertex (integral_family=null)",
+      "eps0_4chart_separation_over_combined_u_abs": [
+       "5.708e+7",
+       "4.640e+10"
+      ],
+      "eps0_min_relative_diff": "1.310e-1",
+      "eps_p1_4chart_separation_over_combined_u_abs": [
+       "2.917e+8",
+       "4.322e+10"
+      ],
+      "eps_p1_min_relative_diff": "2.342e-1",
+      "higher_orders_distinct": "Zero matches at eps^0 and eps^+1 across all four charts (>=12 digits); Re values at eps^0 differ by O(100%) / >1e+8 combined u_abs."
+     }
+    },
+    {
+     "order": -1,
+     "part": "re",
+     "partner_label": "D5074",
+     "partner_stable_id": "468db55561e24bc0f4b1f7ce74758137",
+     "partner_cell": "gg-two_loop_born-0",
+     "partner_integral_family": "M91e9140ee4",
+     "partner_integral_chart": "FamBeam",
+     "partner_class": "coupled-top-loop-higgs-on-loop",
+     "partner_dashboard_status": "complete",
+     "files": [
+      "benchmarks/frontD-wave2-partA-30graphs/results.json"
+     ],
+     "charts": [
+      "exp|mu2=1",
+      "exp|mu=mt",
+      "raw|mu2=1",
+      "raw|mu=mt"
+     ],
+     "same_exponent": true,
+     "scale_ratio": "+1",
+     "sign": "same",
+     "max_exact_digits": "38.63",
+     "max_mantissa_digits": "38.63",
+     "non_isomorphism_proof": {
+      "proven": true,
+      "distinct_stable_id": true,
+      "distinct_integral_family": "M4b7a9e1755 (FamId, 36 nonzero masters) vs M91e9140ee4 (FamBeam, 22 nonzero masters)",
+      "symanzik_UF_non_isomorphic": true,
+      "M4b7_top_6line_monomials_U_F": {
+       "U": 11,
+       "F": 36
+      },
+      "M4b7_top_6line_in_M91_masters": false,
+      "eps0_exp_mu_mt_separation_over_combined_u_abs": "2.778e+4",
+      "eps0_4chart_separation_over_combined_u_abs": [
+       "1.144e+2",
+       "2.778e+4"
+      ],
+      "eps0_min_relative_diff": "3.741e-2",
+      "eps_p1_exp_mu_mt_separation_over_combined_u_abs": "1.454e+4",
+      "eps_p1_4chart_separation_over_combined_u_abs": [
+       "5.093e+2",
+       "1.724e+4"
+      ],
+      "eps_p1_min_relative_diff": "6.544e-2",
+      "higher_orders_distinct": "Zero matches at eps^0 and eps^+1 across all four charts (>=12 digits); Im numerically zero on both."
+     }
+    },
+    {
+     "order": -1,
+     "part": "re",
+     "partner_label": "D5218",
+     "partner_stable_id": "78e4bcb8d2941b24b65ecf7ebfbccc97",
+     "partner_cell": "gg-two_loop_born-0",
+     "partner_integral_family": null,
+     "partner_class": "closed-higgs-open-top-abelian-vertex",
+     "partner_dashboard_status": "complete",
+     "files": [
+      "benchmarks/frontD-wave2-partA-30graphs/identity.json",
+      "benchmarks/frontD-wave2-partA-30graphs/verify.py",
+      "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/producer/results/production/archived-mt.json.gz",
+      "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/producer/results/production/archived-mu1.json.gz",
+      "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/producer/results/summary.json.gz",
+      "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/producer/results/variations/archived-mt-quad_m48_m4_64.json.gz",
+      "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/producer/results/variations/archived-mu1-quad_m48_m4_64.json.gz",
+      "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/review/results/blinded_predictions.json.gz",
+      "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/review/results/post_unblind_audit.json.gz",
+      "benchmarks/gg-closed-higgs-open-top-abelian-vertex/results.json"
+     ],
+     "charts": [
+      "exp|mu2=1",
+      "exp|mu=mt",
+      "raw|mu2=1",
+      "raw|mu=mt"
+     ],
+     "same_exponent": true,
+     "scale_ratio": "+1",
+     "sign": "same",
+     "max_exact_digits": "14.47",
+     "max_mantissa_digits": "14.47",
+     "non_isomorphism_proof": {
+      "proven": true,
+      "distinct_stable_id": true,
+      "distinct_topology_class": "non-factorized coupled 2-loop M4b7a9e1755 (FamId, 36 nonzero masters) vs factorized 1-loop x 1-loop closed-higgs-open-top-abelian-vertex (integral_family=null)",
+      "eps0_4chart_separation_over_combined_u_abs": [
+       "5.708e+7",
+       "4.640e+10"
+      ],
+      "eps0_min_relative_diff": "1.310e-1",
+      "eps_p1_4chart_separation_over_combined_u_abs": [
+       "2.917e+8",
+       "4.322e+10"
+      ],
+      "eps_p1_min_relative_diff": "2.342e-1",
+      "higher_orders_distinct": "Zero matches at eps^0 and eps^+1 across all four charts (>=12 digits); Re values at eps^0 differ by O(100%) / >1e+8 combined u_abs."
+     }
+    },
+    {
+     "order": -1,
+     "part": "re",
+     "partner_label": "D5232",
+     "partner_stable_id": "98954d041f46a3eafd6bbb18a61cf245",
+     "partner_cell": "gg-two_loop_born-0",
+     "partner_integral_family": "M91e9140ee4",
+     "partner_integral_chart": "FamBeam",
+     "partner_class": "coupled-top-loop-higgs-on-loop",
+     "partner_dashboard_status": "complete",
+     "files": [
+      "benchmarks/frontD-wave2-partA-30graphs/results.json"
+     ],
+     "charts": [
+      "exp|mu2=1",
+      "exp|mu=mt",
+      "raw|mu2=1",
+      "raw|mu=mt"
+     ],
+     "same_exponent": true,
+     "scale_ratio": "+1",
+     "sign": "same",
+     "max_exact_digits": "38.63",
+     "max_mantissa_digits": "38.63",
+     "non_isomorphism_proof": {
+      "proven": true,
+      "distinct_stable_id": true,
+      "distinct_integral_family": "M4b7a9e1755 (FamId, 36 nonzero masters) vs M91e9140ee4 (FamBeam, 22 nonzero masters)",
+      "symanzik_UF_non_isomorphic": true,
+      "M4b7_top_6line_monomials_U_F": {
+       "U": 11,
+       "F": 36
+      },
+      "M4b7_top_6line_in_M91_masters": false,
+      "eps0_exp_mu_mt_separation_over_combined_u_abs": "2.778e+4",
+      "eps0_4chart_separation_over_combined_u_abs": [
+       "1.144e+2",
+       "2.778e+4"
+      ],
+      "eps0_min_relative_diff": "3.741e-2",
+      "eps_p1_exp_mu_mt_separation_over_combined_u_abs": "1.454e+4",
+      "eps_p1_4chart_separation_over_combined_u_abs": [
+       "5.093e+2",
+       "1.724e+4"
+      ],
+      "eps_p1_min_relative_diff": "6.544e-2",
+      "higher_orders_distinct": "Zero matches at eps^0 and eps^+1 across all four charts (>=12 digits); Im numerically zero on both."
+     }
+    }
+   ]
+  },
+  "D5344": {
+   "exact_same_exponent_pole_overlaps": true,
+   "allowed_orders": [
+    -1
+   ],
+   "allowed_parts": [
+    "re"
+   ],
+   "charts": [
+    "exp|mu=mt",
+    "raw|mu=mt",
+    "exp|mu2=1",
+    "raw|mu2=1"
+   ],
+   "finite_overlap_allowed": false,
+   "orientation_partner": "D5368",
+   "reason": "Shared UV/IR real single pole at eps^-1 Re only across all 4 charts with 6 proven non-isomorphic published graph(s) (M91e9140ee4 in frontD-wave2-partA-30graphs to 38.6-38.8 digits, plus factorized 1-loop x 1-loop partners in gg-closed-higgs-open-top-abelian-vertex to 14.4-15.3 digits); finite orders (eps^0, eps^+1) cleanly separated across all four charts (>=1e+2 combined u_abs in mu2=1, >=1e+4 in exp|mu=mt) and never allow-listed.",
+   "partners": [
+    {
+     "order": -1,
+     "part": "re",
+     "partner_label": "D4959",
+     "partner_stable_id": "a680dc0f1e0982c4bb8fc09c8679cb07",
+     "partner_cell": "gg-two_loop_born-0",
+     "partner_integral_family": null,
+     "partner_class": "closed-higgs-open-top-abelian-vertex",
+     "partner_dashboard_status": "complete",
+     "files": [
+      "benchmarks/frontD-wave2-partA-30graphs/identity.json",
+      "benchmarks/frontD-wave2-partA-30graphs/verify.py",
+      "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/producer/results/production/archived-mt.json.gz",
+      "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/producer/results/production/archived-mu1.json.gz",
+      "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/producer/results/summary.json.gz",
+      "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/producer/results/variations/archived-mt-quad_m48_m4_64.json.gz",
+      "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/producer/results/variations/archived-mu1-quad_m48_m4_64.json.gz",
+      "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/review/results/blinded_predictions.json.gz",
+      "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/review/results/post_unblind_audit.json.gz",
+      "benchmarks/gg-closed-higgs-open-top-abelian-vertex/results.json"
+     ],
+     "charts": [
+      "exp|mu2=1",
+      "exp|mu=mt",
+      "raw|mu2=1",
+      "raw|mu=mt"
+     ],
+     "same_exponent": true,
+     "scale_ratio": "+1",
+     "sign": "same",
+     "max_exact_digits": "15.27",
+     "max_mantissa_digits": "15.27",
+     "non_isomorphism_proof": {
+      "proven": true,
+      "distinct_stable_id": true,
+      "distinct_topology_class": "non-factorized coupled 2-loop M4b7a9e1755 (FamBeam, 36 nonzero masters) vs factorized 1-loop x 1-loop closed-higgs-open-top-abelian-vertex (integral_family=null)",
+      "eps0_4chart_separation_over_combined_u_abs": [
+       "4.672e+8",
+       "2.168e+11"
+      ],
+      "eps0_min_relative_diff": "1.421e-1",
+      "eps_p1_4chart_separation_over_combined_u_abs": [
+       "2.088e+9",
+       "6.946e+10"
+      ],
+      "eps_p1_min_relative_diff": "2.899e-2",
+      "higher_orders_distinct": "Zero matches at eps^0 and eps^+1 across all four charts (>=12 digits); Re values at eps^0 differ by O(100%) / >1e+8 combined u_abs."
+     }
+    },
+    {
+     "order": -1,
+     "part": "re",
+     "partner_label": "D4985",
+     "partner_stable_id": "1f9c4564873b2d96f942dd9509383065",
+     "partner_cell": "gg-two_loop_born-0",
+     "partner_integral_family": null,
+     "partner_class": "closed-higgs-open-top-abelian-vertex",
+     "partner_dashboard_status": "complete",
+     "files": [
+      "benchmarks/frontD-wave2-partA-30graphs/identity.json",
+      "benchmarks/frontD-wave2-partA-30graphs/verify.py",
+      "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/producer/results/production/archived-mt.json.gz",
+      "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/producer/results/production/archived-mu1.json.gz",
+      "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/producer/results/summary.json.gz",
+      "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/producer/results/variations/archived-mt-quad_m48_m4_64.json.gz",
+      "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/producer/results/variations/archived-mu1-quad_m48_m4_64.json.gz",
+      "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/review/results/blinded_predictions.json.gz",
+      "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/review/results/post_unblind_audit.json.gz",
+      "benchmarks/gg-closed-higgs-open-top-abelian-vertex/results.json"
+     ],
+     "charts": [
+      "exp|mu2=1",
+      "exp|mu=mt",
+      "raw|mu2=1",
+      "raw|mu=mt"
+     ],
+     "same_exponent": true,
+     "scale_ratio": "+1",
+     "sign": "same",
+     "max_exact_digits": "15.27",
+     "max_mantissa_digits": "15.27",
+     "non_isomorphism_proof": {
+      "proven": true,
+      "distinct_stable_id": true,
+      "distinct_topology_class": "non-factorized coupled 2-loop M4b7a9e1755 (FamBeam, 36 nonzero masters) vs factorized 1-loop x 1-loop closed-higgs-open-top-abelian-vertex (integral_family=null)",
+      "eps0_4chart_separation_over_combined_u_abs": [
+       "4.672e+8",
+       "2.168e+11"
+      ],
+      "eps0_min_relative_diff": "1.421e-1",
+      "eps_p1_4chart_separation_over_combined_u_abs": [
+       "2.088e+9",
+       "6.946e+10"
+      ],
+      "eps_p1_min_relative_diff": "2.899e-2",
+      "higher_orders_distinct": "Zero matches at eps^0 and eps^+1 across all four charts (>=12 digits); Re values at eps^0 differ by O(100%) / >1e+8 combined u_abs."
+     }
+    },
+    {
+     "order": -1,
+     "part": "re",
+     "partner_label": "D5354",
+     "partner_stable_id": "025cf71bff176c38388db99450ca12b7",
+     "partner_cell": "gg-two_loop_born-0",
+     "partner_integral_family": "M91e9140ee4",
+     "partner_integral_chart": "FamId",
+     "partner_class": "coupled-top-loop-higgs-on-loop",
+     "partner_dashboard_status": "complete",
+     "files": [
+      "benchmarks/frontD-wave2-partA-30graphs/results.json"
+     ],
+     "charts": [
+      "exp|mu2=1",
+      "exp|mu=mt",
+      "raw|mu2=1",
+      "raw|mu=mt"
+     ],
+     "same_exponent": true,
+     "scale_ratio": "+1",
+     "sign": "same",
+     "max_exact_digits": "38.84",
+     "max_mantissa_digits": "38.84",
+     "non_isomorphism_proof": {
+      "proven": true,
+      "distinct_stable_id": true,
+      "distinct_integral_family": "M4b7a9e1755 (FamBeam, 36 nonzero masters) vs M91e9140ee4 (FamId, 22 nonzero masters)",
+      "symanzik_UF_non_isomorphic": true,
+      "M4b7_top_6line_monomials_U_F": {
+       "U": 11,
+       "F": 36
+      },
+      "M4b7_top_6line_in_M91_masters": false,
+      "eps0_exp_mu_mt_separation_over_combined_u_abs": "4.332e+4",
+      "eps0_4chart_separation_over_combined_u_abs": [
+       "3.979e+2",
+       "4.332e+4"
+      ],
+      "eps0_min_relative_diff": "7.725e-2",
+      "eps_p1_exp_mu_mt_separation_over_combined_u_abs": "1.406e+4",
+      "eps_p1_4chart_separation_over_combined_u_abs": [
+       "1.564e+3",
+       "2.060e+4"
+      ],
+      "eps_p1_min_relative_diff": "1.404e-1",
+      "higher_orders_distinct": "Zero matches at eps^0 and eps^+1 across all four charts (>=12 digits); Im numerically zero on both."
+     }
+    },
+    {
+     "order": -1,
+     "part": "re",
+     "partner_label": "D5356",
+     "partner_stable_id": "7b5af88a84e9e46c55ca4a391fc44b3f",
+     "partner_cell": "gg-two_loop_born-0",
+     "partner_integral_family": null,
+     "partner_class": "closed-higgs-open-top-abelian-vertex",
+     "partner_dashboard_status": "complete",
+     "files": [
+      "benchmarks/frontD-wave2-partA-30graphs/identity.json",
+      "benchmarks/frontD-wave2-partA-30graphs/verify.py",
+      "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/producer/results/production/archived-mt.json.gz",
+      "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/producer/results/production/archived-mu1.json.gz",
+      "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/producer/results/summary.json.gz",
+      "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/producer/results/variations/archived-mt-quad_m48_m4_64.json.gz",
+      "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/producer/results/variations/archived-mu1-quad_m48_m4_64.json.gz",
+      "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/review/results/blinded_predictions.json.gz",
+      "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/review/results/post_unblind_audit.json.gz",
+      "benchmarks/gg-closed-higgs-open-top-abelian-vertex/results.json"
+     ],
+     "charts": [
+      "exp|mu2=1",
+      "exp|mu=mt",
+      "raw|mu2=1",
+      "raw|mu=mt"
+     ],
+     "same_exponent": true,
+     "scale_ratio": "+1",
+     "sign": "same",
+     "max_exact_digits": "15.27",
+     "max_mantissa_digits": "15.27",
+     "non_isomorphism_proof": {
+      "proven": true,
+      "distinct_stable_id": true,
+      "distinct_topology_class": "non-factorized coupled 2-loop M4b7a9e1755 (FamBeam, 36 nonzero masters) vs factorized 1-loop x 1-loop closed-higgs-open-top-abelian-vertex (integral_family=null)",
+      "eps0_4chart_separation_over_combined_u_abs": [
+       "6.865e+7",
+       "3.161e+10"
+      ],
+      "eps0_min_relative_diff": "2.089e-2",
+      "eps_p1_4chart_separation_over_combined_u_abs": [
+       "4.284e+8",
+       "1.201e+11"
+      ],
+      "eps_p1_min_relative_diff": "5.063e-2",
+      "higher_orders_distinct": "Zero matches at eps^0 and eps^+1 across all four charts (>=12 digits); Re values at eps^0 differ by O(100%) / >1e+8 combined u_abs."
+     }
+    },
+    {
+     "order": -1,
+     "part": "re",
+     "partner_label": "D5380",
+     "partner_stable_id": "3d79502a25bbc1fefbe1c164069e9e7d",
+     "partner_cell": "gg-two_loop_born-0",
+     "partner_integral_family": null,
+     "partner_class": "closed-higgs-open-top-abelian-vertex",
+     "partner_dashboard_status": "complete",
+     "files": [
+      "benchmarks/frontD-wave2-partA-30graphs/identity.json",
+      "benchmarks/frontD-wave2-partA-30graphs/verify.py",
+      "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/producer/results/production/archived-mt.json.gz",
+      "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/producer/results/production/archived-mu1.json.gz",
+      "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/producer/results/summary.json.gz",
+      "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/producer/results/variations/archived-mt-quad_m48_m4_64.json.gz",
+      "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/producer/results/variations/archived-mu1-quad_m48_m4_64.json.gz",
+      "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/review/results/blinded_predictions.json.gz",
+      "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/review/results/post_unblind_audit.json.gz",
+      "benchmarks/gg-closed-higgs-open-top-abelian-vertex/results.json"
+     ],
+     "charts": [
+      "exp|mu2=1",
+      "exp|mu=mt",
+      "raw|mu2=1",
+      "raw|mu=mt"
+     ],
+     "same_exponent": true,
+     "scale_ratio": "+1",
+     "sign": "same",
+     "max_exact_digits": "15.27",
+     "max_mantissa_digits": "15.27",
+     "non_isomorphism_proof": {
+      "proven": true,
+      "distinct_stable_id": true,
+      "distinct_topology_class": "non-factorized coupled 2-loop M4b7a9e1755 (FamBeam, 36 nonzero masters) vs factorized 1-loop x 1-loop closed-higgs-open-top-abelian-vertex (integral_family=null)",
+      "eps0_4chart_separation_over_combined_u_abs": [
+       "6.865e+7",
+       "3.161e+10"
+      ],
+      "eps0_min_relative_diff": "2.089e-2",
+      "eps_p1_4chart_separation_over_combined_u_abs": [
+       "4.284e+8",
+       "1.201e+11"
+      ],
+      "eps_p1_min_relative_diff": "5.063e-2",
+      "higher_orders_distinct": "Zero matches at eps^0 and eps^+1 across all four charts (>=12 digits); Re values at eps^0 differ by O(100%) / >1e+8 combined u_abs."
+     }
+    },
+    {
+     "order": -1,
+     "part": "re",
+     "partner_label": "D5385",
+     "partner_stable_id": "b15b107ecf3c72f0011881dd09f7002f",
+     "partner_cell": "gg-two_loop_born-0",
+     "partner_integral_family": "M91e9140ee4",
+     "partner_integral_chart": "FamId",
+     "partner_class": "coupled-top-loop-higgs-on-loop",
+     "partner_dashboard_status": "complete",
+     "files": [
+      "benchmarks/frontD-wave2-partA-30graphs/results.json"
+     ],
+     "charts": [
+      "exp|mu2=1",
+      "exp|mu=mt",
+      "raw|mu2=1",
+      "raw|mu=mt"
+     ],
+     "same_exponent": true,
+     "scale_ratio": "+1",
+     "sign": "same",
+     "max_exact_digits": "38.84",
+     "max_mantissa_digits": "38.84",
+     "non_isomorphism_proof": {
+      "proven": true,
+      "distinct_stable_id": true,
+      "distinct_integral_family": "M4b7a9e1755 (FamBeam, 36 nonzero masters) vs M91e9140ee4 (FamId, 22 nonzero masters)",
+      "symanzik_UF_non_isomorphic": true,
+      "M4b7_top_6line_monomials_U_F": {
+       "U": 11,
+       "F": 36
+      },
+      "M4b7_top_6line_in_M91_masters": false,
+      "eps0_exp_mu_mt_separation_over_combined_u_abs": "4.332e+4",
+      "eps0_4chart_separation_over_combined_u_abs": [
+       "3.979e+2",
+       "4.332e+4"
+      ],
+      "eps0_min_relative_diff": "7.725e-2",
+      "eps_p1_exp_mu_mt_separation_over_combined_u_abs": "1.406e+4",
+      "eps_p1_4chart_separation_over_combined_u_abs": [
+       "1.564e+3",
+       "2.060e+4"
+      ],
+      "eps_p1_min_relative_diff": "1.404e-1",
+      "higher_orders_distinct": "Zero matches at eps^0 and eps^+1 across all four charts (>=12 digits); Im numerically zero on both."
+     }
+    }
+   ]
+  },
+  "D5368": {
+   "exact_same_exponent_pole_overlaps": true,
+   "allowed_orders": [
+    -1
+   ],
+   "allowed_parts": [
+    "re"
+   ],
+   "charts": [
+    "exp|mu=mt",
+    "raw|mu=mt",
+    "exp|mu2=1",
+    "raw|mu2=1"
+   ],
+   "finite_overlap_allowed": false,
+   "orientation_partner": "D5344",
+   "reason": "Shared UV/IR real single pole at eps^-1 Re only across all 4 charts with 6 proven non-isomorphic published graph(s) (M91e9140ee4 in frontD-wave2-partA-30graphs to 38.6-38.8 digits, plus factorized 1-loop x 1-loop partners in gg-closed-higgs-open-top-abelian-vertex to 14.4-15.3 digits); finite orders (eps^0, eps^+1) cleanly separated across all four charts (>=1e+2 combined u_abs in mu2=1, >=1e+4 in exp|mu=mt) and never allow-listed.",
+   "partners": [
+    {
+     "order": -1,
+     "part": "re",
+     "partner_label": "D4959",
+     "partner_stable_id": "a680dc0f1e0982c4bb8fc09c8679cb07",
+     "partner_cell": "gg-two_loop_born-0",
+     "partner_integral_family": null,
+     "partner_class": "closed-higgs-open-top-abelian-vertex",
+     "partner_dashboard_status": "complete",
+     "files": [
+      "benchmarks/frontD-wave2-partA-30graphs/identity.json",
+      "benchmarks/frontD-wave2-partA-30graphs/verify.py",
+      "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/producer/results/production/archived-mt.json.gz",
+      "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/producer/results/production/archived-mu1.json.gz",
+      "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/producer/results/summary.json.gz",
+      "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/producer/results/variations/archived-mt-quad_m48_m4_64.json.gz",
+      "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/producer/results/variations/archived-mu1-quad_m48_m4_64.json.gz",
+      "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/review/results/blinded_predictions.json.gz",
+      "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/review/results/post_unblind_audit.json.gz",
+      "benchmarks/gg-closed-higgs-open-top-abelian-vertex/results.json"
+     ],
+     "charts": [
+      "exp|mu2=1",
+      "exp|mu=mt",
+      "raw|mu2=1",
+      "raw|mu=mt"
+     ],
+     "same_exponent": true,
+     "scale_ratio": "+1",
+     "sign": "same",
+     "max_exact_digits": "15.27",
+     "max_mantissa_digits": "15.27",
+     "non_isomorphism_proof": {
+      "proven": true,
+      "distinct_stable_id": true,
+      "distinct_topology_class": "non-factorized coupled 2-loop M4b7a9e1755 (FamBeam, 36 nonzero masters) vs factorized 1-loop x 1-loop closed-higgs-open-top-abelian-vertex (integral_family=null)",
+      "eps0_4chart_separation_over_combined_u_abs": [
+       "4.672e+8",
+       "2.168e+11"
+      ],
+      "eps0_min_relative_diff": "1.421e-1",
+      "eps_p1_4chart_separation_over_combined_u_abs": [
+       "2.088e+9",
+       "6.946e+10"
+      ],
+      "eps_p1_min_relative_diff": "2.899e-2",
+      "higher_orders_distinct": "Zero matches at eps^0 and eps^+1 across all four charts (>=12 digits); Re values at eps^0 differ by O(100%) / >1e+8 combined u_abs."
+     }
+    },
+    {
+     "order": -1,
+     "part": "re",
+     "partner_label": "D4985",
+     "partner_stable_id": "1f9c4564873b2d96f942dd9509383065",
+     "partner_cell": "gg-two_loop_born-0",
+     "partner_integral_family": null,
+     "partner_class": "closed-higgs-open-top-abelian-vertex",
+     "partner_dashboard_status": "complete",
+     "files": [
+      "benchmarks/frontD-wave2-partA-30graphs/identity.json",
+      "benchmarks/frontD-wave2-partA-30graphs/verify.py",
+      "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/producer/results/production/archived-mt.json.gz",
+      "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/producer/results/production/archived-mu1.json.gz",
+      "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/producer/results/summary.json.gz",
+      "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/producer/results/variations/archived-mt-quad_m48_m4_64.json.gz",
+      "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/producer/results/variations/archived-mu1-quad_m48_m4_64.json.gz",
+      "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/review/results/blinded_predictions.json.gz",
+      "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/review/results/post_unblind_audit.json.gz",
+      "benchmarks/gg-closed-higgs-open-top-abelian-vertex/results.json"
+     ],
+     "charts": [
+      "exp|mu2=1",
+      "exp|mu=mt",
+      "raw|mu2=1",
+      "raw|mu=mt"
+     ],
+     "same_exponent": true,
+     "scale_ratio": "+1",
+     "sign": "same",
+     "max_exact_digits": "15.27",
+     "max_mantissa_digits": "15.27",
+     "non_isomorphism_proof": {
+      "proven": true,
+      "distinct_stable_id": true,
+      "distinct_topology_class": "non-factorized coupled 2-loop M4b7a9e1755 (FamBeam, 36 nonzero masters) vs factorized 1-loop x 1-loop closed-higgs-open-top-abelian-vertex (integral_family=null)",
+      "eps0_4chart_separation_over_combined_u_abs": [
+       "4.672e+8",
+       "2.168e+11"
+      ],
+      "eps0_min_relative_diff": "1.421e-1",
+      "eps_p1_4chart_separation_over_combined_u_abs": [
+       "2.088e+9",
+       "6.946e+10"
+      ],
+      "eps_p1_min_relative_diff": "2.899e-2",
+      "higher_orders_distinct": "Zero matches at eps^0 and eps^+1 across all four charts (>=12 digits); Re values at eps^0 differ by O(100%) / >1e+8 combined u_abs."
+     }
+    },
+    {
+     "order": -1,
+     "part": "re",
+     "partner_label": "D5354",
+     "partner_stable_id": "025cf71bff176c38388db99450ca12b7",
+     "partner_cell": "gg-two_loop_born-0",
+     "partner_integral_family": "M91e9140ee4",
+     "partner_integral_chart": "FamId",
+     "partner_class": "coupled-top-loop-higgs-on-loop",
+     "partner_dashboard_status": "complete",
+     "files": [
+      "benchmarks/frontD-wave2-partA-30graphs/results.json"
+     ],
+     "charts": [
+      "exp|mu2=1",
+      "exp|mu=mt",
+      "raw|mu2=1",
+      "raw|mu=mt"
+     ],
+     "same_exponent": true,
+     "scale_ratio": "+1",
+     "sign": "same",
+     "max_exact_digits": "38.84",
+     "max_mantissa_digits": "38.84",
+     "non_isomorphism_proof": {
+      "proven": true,
+      "distinct_stable_id": true,
+      "distinct_integral_family": "M4b7a9e1755 (FamBeam, 36 nonzero masters) vs M91e9140ee4 (FamId, 22 nonzero masters)",
+      "symanzik_UF_non_isomorphic": true,
+      "M4b7_top_6line_monomials_U_F": {
+       "U": 11,
+       "F": 36
+      },
+      "M4b7_top_6line_in_M91_masters": false,
+      "eps0_exp_mu_mt_separation_over_combined_u_abs": "4.332e+4",
+      "eps0_4chart_separation_over_combined_u_abs": [
+       "3.979e+2",
+       "4.332e+4"
+      ],
+      "eps0_min_relative_diff": "7.725e-2",
+      "eps_p1_exp_mu_mt_separation_over_combined_u_abs": "1.406e+4",
+      "eps_p1_4chart_separation_over_combined_u_abs": [
+       "1.564e+3",
+       "2.060e+4"
+      ],
+      "eps_p1_min_relative_diff": "1.404e-1",
+      "higher_orders_distinct": "Zero matches at eps^0 and eps^+1 across all four charts (>=12 digits); Im numerically zero on both."
+     }
+    },
+    {
+     "order": -1,
+     "part": "re",
+     "partner_label": "D5356",
+     "partner_stable_id": "7b5af88a84e9e46c55ca4a391fc44b3f",
+     "partner_cell": "gg-two_loop_born-0",
+     "partner_integral_family": null,
+     "partner_class": "closed-higgs-open-top-abelian-vertex",
+     "partner_dashboard_status": "complete",
+     "files": [
+      "benchmarks/frontD-wave2-partA-30graphs/identity.json",
+      "benchmarks/frontD-wave2-partA-30graphs/verify.py",
+      "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/producer/results/production/archived-mt.json.gz",
+      "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/producer/results/production/archived-mu1.json.gz",
+      "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/producer/results/summary.json.gz",
+      "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/producer/results/variations/archived-mt-quad_m48_m4_64.json.gz",
+      "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/producer/results/variations/archived-mu1-quad_m48_m4_64.json.gz",
+      "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/review/results/blinded_predictions.json.gz",
+      "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/review/results/post_unblind_audit.json.gz",
+      "benchmarks/gg-closed-higgs-open-top-abelian-vertex/results.json"
+     ],
+     "charts": [
+      "exp|mu2=1",
+      "exp|mu=mt",
+      "raw|mu2=1",
+      "raw|mu=mt"
+     ],
+     "same_exponent": true,
+     "scale_ratio": "+1",
+     "sign": "same",
+     "max_exact_digits": "15.27",
+     "max_mantissa_digits": "15.27",
+     "non_isomorphism_proof": {
+      "proven": true,
+      "distinct_stable_id": true,
+      "distinct_topology_class": "non-factorized coupled 2-loop M4b7a9e1755 (FamBeam, 36 nonzero masters) vs factorized 1-loop x 1-loop closed-higgs-open-top-abelian-vertex (integral_family=null)",
+      "eps0_4chart_separation_over_combined_u_abs": [
+       "6.865e+7",
+       "3.161e+10"
+      ],
+      "eps0_min_relative_diff": "2.089e-2",
+      "eps_p1_4chart_separation_over_combined_u_abs": [
+       "4.284e+8",
+       "1.201e+11"
+      ],
+      "eps_p1_min_relative_diff": "5.063e-2",
+      "higher_orders_distinct": "Zero matches at eps^0 and eps^+1 across all four charts (>=12 digits); Re values at eps^0 differ by O(100%) / >1e+8 combined u_abs."
+     }
+    },
+    {
+     "order": -1,
+     "part": "re",
+     "partner_label": "D5380",
+     "partner_stable_id": "3d79502a25bbc1fefbe1c164069e9e7d",
+     "partner_cell": "gg-two_loop_born-0",
+     "partner_integral_family": null,
+     "partner_class": "closed-higgs-open-top-abelian-vertex",
+     "partner_dashboard_status": "complete",
+     "files": [
+      "benchmarks/frontD-wave2-partA-30graphs/identity.json",
+      "benchmarks/frontD-wave2-partA-30graphs/verify.py",
+      "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/producer/results/production/archived-mt.json.gz",
+      "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/producer/results/production/archived-mu1.json.gz",
+      "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/producer/results/summary.json.gz",
+      "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/producer/results/variations/archived-mt-quad_m48_m4_64.json.gz",
+      "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/producer/results/variations/archived-mu1-quad_m48_m4_64.json.gz",
+      "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/review/results/blinded_predictions.json.gz",
+      "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/review/results/post_unblind_audit.json.gz",
+      "benchmarks/gg-closed-higgs-open-top-abelian-vertex/results.json"
+     ],
+     "charts": [
+      "exp|mu2=1",
+      "exp|mu=mt",
+      "raw|mu2=1",
+      "raw|mu=mt"
+     ],
+     "same_exponent": true,
+     "scale_ratio": "+1",
+     "sign": "same",
+     "max_exact_digits": "15.27",
+     "max_mantissa_digits": "15.27",
+     "non_isomorphism_proof": {
+      "proven": true,
+      "distinct_stable_id": true,
+      "distinct_topology_class": "non-factorized coupled 2-loop M4b7a9e1755 (FamBeam, 36 nonzero masters) vs factorized 1-loop x 1-loop closed-higgs-open-top-abelian-vertex (integral_family=null)",
+      "eps0_4chart_separation_over_combined_u_abs": [
+       "6.865e+7",
+       "3.161e+10"
+      ],
+      "eps0_min_relative_diff": "2.089e-2",
+      "eps_p1_4chart_separation_over_combined_u_abs": [
+       "4.284e+8",
+       "1.201e+11"
+      ],
+      "eps_p1_min_relative_diff": "5.063e-2",
+      "higher_orders_distinct": "Zero matches at eps^0 and eps^+1 across all four charts (>=12 digits); Re values at eps^0 differ by O(100%) / >1e+8 combined u_abs."
+     }
+    },
+    {
+     "order": -1,
+     "part": "re",
+     "partner_label": "D5385",
+     "partner_stable_id": "b15b107ecf3c72f0011881dd09f7002f",
+     "partner_cell": "gg-two_loop_born-0",
+     "partner_integral_family": "M91e9140ee4",
+     "partner_integral_chart": "FamId",
+     "partner_class": "coupled-top-loop-higgs-on-loop",
+     "partner_dashboard_status": "complete",
+     "files": [
+      "benchmarks/frontD-wave2-partA-30graphs/results.json"
+     ],
+     "charts": [
+      "exp|mu2=1",
+      "exp|mu=mt",
+      "raw|mu2=1",
+      "raw|mu=mt"
+     ],
+     "same_exponent": true,
+     "scale_ratio": "+1",
+     "sign": "same",
+     "max_exact_digits": "38.84",
+     "max_mantissa_digits": "38.84",
+     "non_isomorphism_proof": {
+      "proven": true,
+      "distinct_stable_id": true,
+      "distinct_integral_family": "M4b7a9e1755 (FamBeam, 36 nonzero masters) vs M91e9140ee4 (FamId, 22 nonzero masters)",
+      "symanzik_UF_non_isomorphic": true,
+      "M4b7_top_6line_monomials_U_F": {
+       "U": 11,
+       "F": 36
+      },
+      "M4b7_top_6line_in_M91_masters": false,
+      "eps0_exp_mu_mt_separation_over_combined_u_abs": "4.332e+4",
+      "eps0_4chart_separation_over_combined_u_abs": [
+       "3.979e+2",
+       "4.332e+4"
+      ],
+      "eps0_min_relative_diff": "7.725e-2",
+      "eps_p1_exp_mu_mt_separation_over_combined_u_abs": "1.406e+4",
+      "eps_p1_4chart_separation_over_combined_u_abs": [
+       "1.564e+3",
+       "2.060e+4"
+      ],
+      "eps_p1_min_relative_diff": "1.404e-1",
+      "higher_orders_distinct": "Zero matches at eps^0 and eps^+1 across all four charts (>=12 digits); Im numerically zero on both."
+     }
+    }
+   ]
+  },
+  "D5465": {
+   "exact_same_exponent_pole_overlaps": true,
+   "allowed_orders": [
+    -1
+   ],
+   "allowed_parts": [
+    "re"
+   ],
+   "charts": [
+    "exp|mu=mt",
+    "raw|mu=mt",
+    "exp|mu2=1",
+    "raw|mu2=1"
+   ],
+   "finite_overlap_allowed": false,
+   "orientation_partner": "D5487",
+   "reason": "Shared UV/IR real single pole at eps^-1 Re only across all 4 charts with 6 proven non-isomorphic published graph(s) (M91e9140ee4 in frontD-wave2-partA-30graphs to 38.6-38.8 digits, plus factorized 1-loop x 1-loop partners in gg-closed-higgs-open-top-abelian-vertex to 14.4-15.3 digits); finite orders (eps^0, eps^+1) cleanly separated across all four charts (>=1e+2 combined u_abs in mu2=1, >=1e+4 in exp|mu=mt) and never allow-listed.",
+   "partners": [
+    {
+     "order": -1,
+     "part": "re",
+     "partner_label": "D4934",
+     "partner_stable_id": "3e7727f2439731a21caf4a18a643106d",
+     "partner_cell": "gg-two_loop_born-0",
+     "partner_integral_family": null,
+     "partner_class": "closed-higgs-open-top-abelian-vertex",
+     "partner_dashboard_status": "complete",
+     "files": [
+      "benchmarks/frontD-wave2-partA-30graphs/identity.json",
+      "benchmarks/frontD-wave2-partA-30graphs/verify.py",
+      "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/producer/results/production/archived-mt.json.gz",
+      "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/producer/results/production/archived-mu1.json.gz",
+      "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/producer/results/summary.json.gz",
+      "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/producer/results/variations/archived-mt-quad_m48_m4_64.json.gz",
+      "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/producer/results/variations/archived-mu1-quad_m48_m4_64.json.gz",
+      "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/review/results/blinded_predictions.json.gz",
+      "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/review/results/post_unblind_audit.json.gz",
+      "benchmarks/gg-closed-higgs-open-top-abelian-vertex/results.json"
+     ],
+     "charts": [
+      "exp|mu2=1",
+      "exp|mu=mt",
+      "raw|mu2=1",
+      "raw|mu=mt"
+     ],
+     "same_exponent": true,
+     "scale_ratio": "+1",
+     "sign": "same",
+     "max_exact_digits": "14.71",
+     "max_mantissa_digits": "14.71",
+     "non_isomorphism_proof": {
+      "proven": true,
+      "distinct_stable_id": true,
+      "distinct_topology_class": "non-factorized coupled 2-loop M4b7a9e1755 (FamId, 36 nonzero masters) vs factorized 1-loop x 1-loop closed-higgs-open-top-abelian-vertex (integral_family=null)",
+      "eps0_4chart_separation_over_combined_u_abs": [
+       "9.654e+7",
+       "7.418e+10"
+      ],
+      "eps0_min_relative_diff": "2.028e-1",
+      "eps_p1_4chart_separation_over_combined_u_abs": [
+       "4.779e+8",
+       "4.531e+10"
+      ],
+      "eps_p1_min_relative_diff": "3.422e-1",
+      "higher_orders_distinct": "Zero matches at eps^0 and eps^+1 across all four charts (>=12 digits); Re values at eps^0 differ by O(100%) / >1e+8 combined u_abs."
+     }
+    },
+    {
+     "order": -1,
+     "part": "re",
+     "partner_label": "D4987",
+     "partner_stable_id": "14b203204ba88f6a3bfc5725ef4fd8cd",
+     "partner_cell": "gg-two_loop_born-0",
+     "partner_integral_family": null,
+     "partner_class": "closed-higgs-open-top-abelian-vertex",
+     "partner_dashboard_status": "complete",
+     "files": [
+      "benchmarks/frontD-wave2-partA-30graphs/identity.json",
+      "benchmarks/frontD-wave2-partA-30graphs/verify.py",
+      "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/producer/results/production/archived-mt.json.gz",
+      "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/producer/results/production/archived-mu1.json.gz",
+      "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/producer/results/summary.json.gz",
+      "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/producer/results/variations/archived-mt-quad_m48_m4_64.json.gz",
+      "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/producer/results/variations/archived-mu1-quad_m48_m4_64.json.gz",
+      "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/review/results/blinded_predictions.json.gz",
+      "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/review/results/post_unblind_audit.json.gz",
+      "benchmarks/gg-closed-higgs-open-top-abelian-vertex/results.json"
+     ],
+     "charts": [
+      "exp|mu2=1",
+      "exp|mu=mt",
+      "raw|mu2=1",
+      "raw|mu=mt"
+     ],
+     "same_exponent": true,
+     "scale_ratio": "+1",
+     "sign": "same",
+     "max_exact_digits": "14.71",
+     "max_mantissa_digits": "14.71",
+     "non_isomorphism_proof": {
+      "proven": true,
+      "distinct_stable_id": true,
+      "distinct_topology_class": "non-factorized coupled 2-loop M4b7a9e1755 (FamId, 36 nonzero masters) vs factorized 1-loop x 1-loop closed-higgs-open-top-abelian-vertex (integral_family=null)",
+      "eps0_4chart_separation_over_combined_u_abs": [
+       "9.654e+7",
+       "7.418e+10"
+      ],
+      "eps0_min_relative_diff": "2.028e-1",
+      "eps_p1_4chart_separation_over_combined_u_abs": [
+       "4.779e+8",
+       "4.531e+10"
+      ],
+      "eps_p1_min_relative_diff": "3.422e-1",
+      "higher_orders_distinct": "Zero matches at eps^0 and eps^+1 across all four charts (>=12 digits); Re values at eps^0 differ by O(100%) / >1e+8 combined u_abs."
+     }
+    },
+    {
+     "order": -1,
+     "part": "re",
+     "partner_label": "D5472",
+     "partner_stable_id": "f98f6a99f31febc483d0e1948a0f3def",
+     "partner_cell": "gg-two_loop_born-0",
+     "partner_integral_family": "M91e9140ee4",
+     "partner_integral_chart": "FamBeam",
+     "partner_class": "coupled-top-loop-higgs-on-loop",
+     "partner_dashboard_status": "complete",
+     "files": [
+      "benchmarks/frontD-wave2-partA-30graphs/results.json"
+     ],
+     "charts": [
+      "exp|mu2=1",
+      "exp|mu=mt",
+      "raw|mu2=1",
+      "raw|mu=mt"
+     ],
+     "same_exponent": true,
+     "scale_ratio": "+1",
+     "sign": "same",
+     "max_exact_digits": "38.69",
+     "max_mantissa_digits": "38.69",
+     "non_isomorphism_proof": {
+      "proven": true,
+      "distinct_stable_id": true,
+      "distinct_integral_family": "M4b7a9e1755 (FamId, 36 nonzero masters) vs M91e9140ee4 (FamBeam, 22 nonzero masters)",
+      "symanzik_UF_non_isomorphic": true,
+      "M4b7_top_6line_monomials_U_F": {
+       "U": 11,
+       "F": 36
+      },
+      "M4b7_top_6line_in_M91_masters": false,
+      "eps0_exp_mu_mt_separation_over_combined_u_abs": "3.095e+4",
+      "eps0_4chart_separation_over_combined_u_abs": [
+       "1.254e+2",
+       "3.095e+4"
+      ],
+      "eps0_min_relative_diff": "3.751e-2",
+      "eps_p1_exp_mu_mt_separation_over_combined_u_abs": "1.733e+4",
+      "eps_p1_4chart_separation_over_combined_u_abs": [
+       "5.627e+2",
+       "1.995e+4"
+      ],
+      "eps_p1_min_relative_diff": "6.463e-2",
+      "higher_orders_distinct": "Zero matches at eps^0 and eps^+1 across all four charts (>=12 digits); Im numerically zero on both."
+     }
+    },
+    {
+     "order": -1,
+     "part": "re",
+     "partner_label": "D5477",
+     "partner_stable_id": "aa62a36b2ab550f474cbfd737aded087",
+     "partner_cell": "gg-two_loop_born-0",
+     "partner_integral_family": null,
+     "partner_class": "closed-higgs-open-top-abelian-vertex",
+     "partner_dashboard_status": "complete",
+     "files": [
+      "benchmarks/frontD-wave2-partA-30graphs/identity.json",
+      "benchmarks/frontD-wave2-partA-30graphs/verify.py",
+      "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/producer/results/production/archived-mt.json.gz",
+      "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/producer/results/production/archived-mu1.json.gz",
+      "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/producer/results/summary.json.gz",
+      "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/producer/results/variations/archived-mt-quad_m48_m4_64.json.gz",
+      "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/producer/results/variations/archived-mu1-quad_m48_m4_64.json.gz",
+      "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/review/results/blinded_predictions.json.gz",
+      "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/review/results/post_unblind_audit.json.gz",
+      "benchmarks/gg-closed-higgs-open-top-abelian-vertex/results.json"
+     ],
+     "charts": [
+      "exp|mu2=1",
+      "exp|mu=mt",
+      "raw|mu2=1",
+      "raw|mu=mt"
+     ],
+     "same_exponent": true,
+     "scale_ratio": "+1",
+     "sign": "same",
+     "max_exact_digits": "14.71",
+     "max_mantissa_digits": "14.71",
+     "non_isomorphism_proof": {
+      "proven": true,
+      "distinct_stable_id": true,
+      "distinct_topology_class": "non-factorized coupled 2-loop M4b7a9e1755 (FamId, 36 nonzero masters) vs factorized 1-loop x 1-loop closed-higgs-open-top-abelian-vertex (integral_family=null)",
+      "eps0_4chart_separation_over_combined_u_abs": [
+       "7.680e+7",
+       "5.892e+10"
+      ],
+      "eps0_min_relative_diff": "1.613e-1",
+      "eps_p1_4chart_separation_over_combined_u_abs": [
+       "3.915e+8",
+       "4.856e+10"
+      ],
+      "eps_p1_min_relative_diff": "2.804e-1",
+      "higher_orders_distinct": "Zero matches at eps^0 and eps^+1 across all four charts (>=12 digits); Re values at eps^0 differ by O(100%) / >1e+8 combined u_abs."
+     }
+    },
+    {
+     "order": -1,
+     "part": "re",
+     "partner_label": "D5499",
+     "partner_stable_id": "261ed9bbe623607c52cf05620087e4ff",
+     "partner_cell": "gg-two_loop_born-0",
+     "partner_integral_family": null,
+     "partner_class": "closed-higgs-open-top-abelian-vertex",
+     "partner_dashboard_status": "complete",
+     "files": [
+      "benchmarks/frontD-wave2-partA-30graphs/identity.json",
+      "benchmarks/frontD-wave2-partA-30graphs/verify.py",
+      "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/producer/results/production/archived-mt.json.gz",
+      "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/producer/results/production/archived-mu1.json.gz",
+      "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/producer/results/summary.json.gz",
+      "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/producer/results/variations/archived-mt-quad_m48_m4_64.json.gz",
+      "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/producer/results/variations/archived-mu1-quad_m48_m4_64.json.gz",
+      "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/review/results/blinded_predictions.json.gz",
+      "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/review/results/post_unblind_audit.json.gz",
+      "benchmarks/gg-closed-higgs-open-top-abelian-vertex/results.json"
+     ],
+     "charts": [
+      "exp|mu2=1",
+      "exp|mu=mt",
+      "raw|mu2=1",
+      "raw|mu=mt"
+     ],
+     "same_exponent": true,
+     "scale_ratio": "+1",
+     "sign": "same",
+     "max_exact_digits": "14.71",
+     "max_mantissa_digits": "14.71",
+     "non_isomorphism_proof": {
+      "proven": true,
+      "distinct_stable_id": true,
+      "distinct_topology_class": "non-factorized coupled 2-loop M4b7a9e1755 (FamId, 36 nonzero masters) vs factorized 1-loop x 1-loop closed-higgs-open-top-abelian-vertex (integral_family=null)",
+      "eps0_4chart_separation_over_combined_u_abs": [
+       "7.680e+7",
+       "5.892e+10"
+      ],
+      "eps0_min_relative_diff": "1.613e-1",
+      "eps_p1_4chart_separation_over_combined_u_abs": [
+       "3.915e+8",
+       "4.856e+10"
+      ],
+      "eps_p1_min_relative_diff": "2.804e-1",
+      "higher_orders_distinct": "Zero matches at eps^0 and eps^+1 across all four charts (>=12 digits); Re values at eps^0 differ by O(100%) / >1e+8 combined u_abs."
+     }
+    },
+    {
+     "order": -1,
+     "part": "re",
+     "partner_label": "D5503",
+     "partner_stable_id": "263bbc5af3ff093afee8343eae7f92f1",
+     "partner_cell": "gg-two_loop_born-0",
+     "partner_integral_family": "M91e9140ee4",
+     "partner_integral_chart": "FamBeam",
+     "partner_class": "coupled-top-loop-higgs-on-loop",
+     "partner_dashboard_status": "complete",
+     "files": [
+      "benchmarks/frontD-wave2-partA-30graphs/results.json"
+     ],
+     "charts": [
+      "exp|mu2=1",
+      "exp|mu=mt",
+      "raw|mu2=1",
+      "raw|mu=mt"
+     ],
+     "same_exponent": true,
+     "scale_ratio": "+1",
+     "sign": "same",
+     "max_exact_digits": "38.69",
+     "max_mantissa_digits": "38.69",
+     "non_isomorphism_proof": {
+      "proven": true,
+      "distinct_stable_id": true,
+      "distinct_integral_family": "M4b7a9e1755 (FamId, 36 nonzero masters) vs M91e9140ee4 (FamBeam, 22 nonzero masters)",
+      "symanzik_UF_non_isomorphic": true,
+      "M4b7_top_6line_monomials_U_F": {
+       "U": 11,
+       "F": 36
+      },
+      "M4b7_top_6line_in_M91_masters": false,
+      "eps0_exp_mu_mt_separation_over_combined_u_abs": "3.095e+4",
+      "eps0_4chart_separation_over_combined_u_abs": [
+       "1.254e+2",
+       "3.095e+4"
+      ],
+      "eps0_min_relative_diff": "3.751e-2",
+      "eps_p1_exp_mu_mt_separation_over_combined_u_abs": "1.733e+4",
+      "eps_p1_4chart_separation_over_combined_u_abs": [
+       "5.627e+2",
+       "1.995e+4"
+      ],
+      "eps_p1_min_relative_diff": "6.463e-2",
+      "higher_orders_distinct": "Zero matches at eps^0 and eps^+1 across all four charts (>=12 digits); Im numerically zero on both."
+     }
+    }
+   ]
+  },
+  "D5487": {
+   "exact_same_exponent_pole_overlaps": true,
+   "allowed_orders": [
+    -1
+   ],
+   "allowed_parts": [
+    "re"
+   ],
+   "charts": [
+    "exp|mu=mt",
+    "raw|mu=mt",
+    "exp|mu2=1",
+    "raw|mu2=1"
+   ],
+   "finite_overlap_allowed": false,
+   "orientation_partner": "D5465",
+   "reason": "Shared UV/IR real single pole at eps^-1 Re only across all 4 charts with 6 proven non-isomorphic published graph(s) (M91e9140ee4 in frontD-wave2-partA-30graphs to 38.6-38.8 digits, plus factorized 1-loop x 1-loop partners in gg-closed-higgs-open-top-abelian-vertex to 14.4-15.3 digits); finite orders (eps^0, eps^+1) cleanly separated across all four charts (>=1e+2 combined u_abs in mu2=1, >=1e+4 in exp|mu=mt) and never allow-listed.",
+   "partners": [
+    {
+     "order": -1,
+     "part": "re",
+     "partner_label": "D4934",
+     "partner_stable_id": "3e7727f2439731a21caf4a18a643106d",
+     "partner_cell": "gg-two_loop_born-0",
+     "partner_integral_family": null,
+     "partner_class": "closed-higgs-open-top-abelian-vertex",
+     "partner_dashboard_status": "complete",
+     "files": [
+      "benchmarks/frontD-wave2-partA-30graphs/identity.json",
+      "benchmarks/frontD-wave2-partA-30graphs/verify.py",
+      "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/producer/results/production/archived-mt.json.gz",
+      "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/producer/results/production/archived-mu1.json.gz",
+      "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/producer/results/summary.json.gz",
+      "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/producer/results/variations/archived-mt-quad_m48_m4_64.json.gz",
+      "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/producer/results/variations/archived-mu1-quad_m48_m4_64.json.gz",
+      "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/review/results/blinded_predictions.json.gz",
+      "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/review/results/post_unblind_audit.json.gz",
+      "benchmarks/gg-closed-higgs-open-top-abelian-vertex/results.json"
+     ],
+     "charts": [
+      "exp|mu2=1",
+      "exp|mu=mt",
+      "raw|mu2=1",
+      "raw|mu=mt"
+     ],
+     "same_exponent": true,
+     "scale_ratio": "+1",
+     "sign": "same",
+     "max_exact_digits": "14.71",
+     "max_mantissa_digits": "14.71",
+     "non_isomorphism_proof": {
+      "proven": true,
+      "distinct_stable_id": true,
+      "distinct_topology_class": "non-factorized coupled 2-loop M4b7a9e1755 (FamId, 36 nonzero masters) vs factorized 1-loop x 1-loop closed-higgs-open-top-abelian-vertex (integral_family=null)",
+      "eps0_4chart_separation_over_combined_u_abs": [
+       "9.654e+7",
+       "7.418e+10"
+      ],
+      "eps0_min_relative_diff": "2.028e-1",
+      "eps_p1_4chart_separation_over_combined_u_abs": [
+       "4.779e+8",
+       "4.531e+10"
+      ],
+      "eps_p1_min_relative_diff": "3.422e-1",
+      "higher_orders_distinct": "Zero matches at eps^0 and eps^+1 across all four charts (>=12 digits); Re values at eps^0 differ by O(100%) / >1e+8 combined u_abs."
+     }
+    },
+    {
+     "order": -1,
+     "part": "re",
+     "partner_label": "D4987",
+     "partner_stable_id": "14b203204ba88f6a3bfc5725ef4fd8cd",
+     "partner_cell": "gg-two_loop_born-0",
+     "partner_integral_family": null,
+     "partner_class": "closed-higgs-open-top-abelian-vertex",
+     "partner_dashboard_status": "complete",
+     "files": [
+      "benchmarks/frontD-wave2-partA-30graphs/identity.json",
+      "benchmarks/frontD-wave2-partA-30graphs/verify.py",
+      "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/producer/results/production/archived-mt.json.gz",
+      "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/producer/results/production/archived-mu1.json.gz",
+      "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/producer/results/summary.json.gz",
+      "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/producer/results/variations/archived-mt-quad_m48_m4_64.json.gz",
+      "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/producer/results/variations/archived-mu1-quad_m48_m4_64.json.gz",
+      "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/review/results/blinded_predictions.json.gz",
+      "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/review/results/post_unblind_audit.json.gz",
+      "benchmarks/gg-closed-higgs-open-top-abelian-vertex/results.json"
+     ],
+     "charts": [
+      "exp|mu2=1",
+      "exp|mu=mt",
+      "raw|mu2=1",
+      "raw|mu=mt"
+     ],
+     "same_exponent": true,
+     "scale_ratio": "+1",
+     "sign": "same",
+     "max_exact_digits": "14.71",
+     "max_mantissa_digits": "14.71",
+     "non_isomorphism_proof": {
+      "proven": true,
+      "distinct_stable_id": true,
+      "distinct_topology_class": "non-factorized coupled 2-loop M4b7a9e1755 (FamId, 36 nonzero masters) vs factorized 1-loop x 1-loop closed-higgs-open-top-abelian-vertex (integral_family=null)",
+      "eps0_4chart_separation_over_combined_u_abs": [
+       "9.654e+7",
+       "7.418e+10"
+      ],
+      "eps0_min_relative_diff": "2.028e-1",
+      "eps_p1_4chart_separation_over_combined_u_abs": [
+       "4.779e+8",
+       "4.531e+10"
+      ],
+      "eps_p1_min_relative_diff": "3.422e-1",
+      "higher_orders_distinct": "Zero matches at eps^0 and eps^+1 across all four charts (>=12 digits); Re values at eps^0 differ by O(100%) / >1e+8 combined u_abs."
+     }
+    },
+    {
+     "order": -1,
+     "part": "re",
+     "partner_label": "D5472",
+     "partner_stable_id": "f98f6a99f31febc483d0e1948a0f3def",
+     "partner_cell": "gg-two_loop_born-0",
+     "partner_integral_family": "M91e9140ee4",
+     "partner_integral_chart": "FamBeam",
+     "partner_class": "coupled-top-loop-higgs-on-loop",
+     "partner_dashboard_status": "complete",
+     "files": [
+      "benchmarks/frontD-wave2-partA-30graphs/results.json"
+     ],
+     "charts": [
+      "exp|mu2=1",
+      "exp|mu=mt",
+      "raw|mu2=1",
+      "raw|mu=mt"
+     ],
+     "same_exponent": true,
+     "scale_ratio": "+1",
+     "sign": "same",
+     "max_exact_digits": "38.69",
+     "max_mantissa_digits": "38.69",
+     "non_isomorphism_proof": {
+      "proven": true,
+      "distinct_stable_id": true,
+      "distinct_integral_family": "M4b7a9e1755 (FamId, 36 nonzero masters) vs M91e9140ee4 (FamBeam, 22 nonzero masters)",
+      "symanzik_UF_non_isomorphic": true,
+      "M4b7_top_6line_monomials_U_F": {
+       "U": 11,
+       "F": 36
+      },
+      "M4b7_top_6line_in_M91_masters": false,
+      "eps0_exp_mu_mt_separation_over_combined_u_abs": "3.095e+4",
+      "eps0_4chart_separation_over_combined_u_abs": [
+       "1.254e+2",
+       "3.095e+4"
+      ],
+      "eps0_min_relative_diff": "3.751e-2",
+      "eps_p1_exp_mu_mt_separation_over_combined_u_abs": "1.733e+4",
+      "eps_p1_4chart_separation_over_combined_u_abs": [
+       "5.627e+2",
+       "1.995e+4"
+      ],
+      "eps_p1_min_relative_diff": "6.463e-2",
+      "higher_orders_distinct": "Zero matches at eps^0 and eps^+1 across all four charts (>=12 digits); Im numerically zero on both."
+     }
+    },
+    {
+     "order": -1,
+     "part": "re",
+     "partner_label": "D5477",
+     "partner_stable_id": "aa62a36b2ab550f474cbfd737aded087",
+     "partner_cell": "gg-two_loop_born-0",
+     "partner_integral_family": null,
+     "partner_class": "closed-higgs-open-top-abelian-vertex",
+     "partner_dashboard_status": "complete",
+     "files": [
+      "benchmarks/frontD-wave2-partA-30graphs/identity.json",
+      "benchmarks/frontD-wave2-partA-30graphs/verify.py",
+      "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/producer/results/production/archived-mt.json.gz",
+      "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/producer/results/production/archived-mu1.json.gz",
+      "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/producer/results/summary.json.gz",
+      "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/producer/results/variations/archived-mt-quad_m48_m4_64.json.gz",
+      "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/producer/results/variations/archived-mu1-quad_m48_m4_64.json.gz",
+      "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/review/results/blinded_predictions.json.gz",
+      "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/review/results/post_unblind_audit.json.gz",
+      "benchmarks/gg-closed-higgs-open-top-abelian-vertex/results.json"
+     ],
+     "charts": [
+      "exp|mu2=1",
+      "exp|mu=mt",
+      "raw|mu2=1",
+      "raw|mu=mt"
+     ],
+     "same_exponent": true,
+     "scale_ratio": "+1",
+     "sign": "same",
+     "max_exact_digits": "14.71",
+     "max_mantissa_digits": "14.71",
+     "non_isomorphism_proof": {
+      "proven": true,
+      "distinct_stable_id": true,
+      "distinct_topology_class": "non-factorized coupled 2-loop M4b7a9e1755 (FamId, 36 nonzero masters) vs factorized 1-loop x 1-loop closed-higgs-open-top-abelian-vertex (integral_family=null)",
+      "eps0_4chart_separation_over_combined_u_abs": [
+       "7.680e+7",
+       "5.892e+10"
+      ],
+      "eps0_min_relative_diff": "1.613e-1",
+      "eps_p1_4chart_separation_over_combined_u_abs": [
+       "3.915e+8",
+       "4.856e+10"
+      ],
+      "eps_p1_min_relative_diff": "2.804e-1",
+      "higher_orders_distinct": "Zero matches at eps^0 and eps^+1 across all four charts (>=12 digits); Re values at eps^0 differ by O(100%) / >1e+8 combined u_abs."
+     }
+    },
+    {
+     "order": -1,
+     "part": "re",
+     "partner_label": "D5499",
+     "partner_stable_id": "261ed9bbe623607c52cf05620087e4ff",
+     "partner_cell": "gg-two_loop_born-0",
+     "partner_integral_family": null,
+     "partner_class": "closed-higgs-open-top-abelian-vertex",
+     "partner_dashboard_status": "complete",
+     "files": [
+      "benchmarks/frontD-wave2-partA-30graphs/identity.json",
+      "benchmarks/frontD-wave2-partA-30graphs/verify.py",
+      "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/producer/results/production/archived-mt.json.gz",
+      "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/producer/results/production/archived-mu1.json.gz",
+      "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/producer/results/summary.json.gz",
+      "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/producer/results/variations/archived-mt-quad_m48_m4_64.json.gz",
+      "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/producer/results/variations/archived-mu1-quad_m48_m4_64.json.gz",
+      "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/review/results/blinded_predictions.json.gz",
+      "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/review/results/post_unblind_audit.json.gz",
+      "benchmarks/gg-closed-higgs-open-top-abelian-vertex/results.json"
+     ],
+     "charts": [
+      "exp|mu2=1",
+      "exp|mu=mt",
+      "raw|mu2=1",
+      "raw|mu=mt"
+     ],
+     "same_exponent": true,
+     "scale_ratio": "+1",
+     "sign": "same",
+     "max_exact_digits": "14.71",
+     "max_mantissa_digits": "14.71",
+     "non_isomorphism_proof": {
+      "proven": true,
+      "distinct_stable_id": true,
+      "distinct_topology_class": "non-factorized coupled 2-loop M4b7a9e1755 (FamId, 36 nonzero masters) vs factorized 1-loop x 1-loop closed-higgs-open-top-abelian-vertex (integral_family=null)",
+      "eps0_4chart_separation_over_combined_u_abs": [
+       "7.680e+7",
+       "5.892e+10"
+      ],
+      "eps0_min_relative_diff": "1.613e-1",
+      "eps_p1_4chart_separation_over_combined_u_abs": [
+       "3.915e+8",
+       "4.856e+10"
+      ],
+      "eps_p1_min_relative_diff": "2.804e-1",
+      "higher_orders_distinct": "Zero matches at eps^0 and eps^+1 across all four charts (>=12 digits); Re values at eps^0 differ by O(100%) / >1e+8 combined u_abs."
+     }
+    },
+    {
+     "order": -1,
+     "part": "re",
+     "partner_label": "D5503",
+     "partner_stable_id": "263bbc5af3ff093afee8343eae7f92f1",
+     "partner_cell": "gg-two_loop_born-0",
+     "partner_integral_family": "M91e9140ee4",
+     "partner_integral_chart": "FamBeam",
+     "partner_class": "coupled-top-loop-higgs-on-loop",
+     "partner_dashboard_status": "complete",
+     "files": [
+      "benchmarks/frontD-wave2-partA-30graphs/results.json"
+     ],
+     "charts": [
+      "exp|mu2=1",
+      "exp|mu=mt",
+      "raw|mu2=1",
+      "raw|mu=mt"
+     ],
+     "same_exponent": true,
+     "scale_ratio": "+1",
+     "sign": "same",
+     "max_exact_digits": "38.69",
+     "max_mantissa_digits": "38.69",
+     "non_isomorphism_proof": {
+      "proven": true,
+      "distinct_stable_id": true,
+      "distinct_integral_family": "M4b7a9e1755 (FamId, 36 nonzero masters) vs M91e9140ee4 (FamBeam, 22 nonzero masters)",
+      "symanzik_UF_non_isomorphic": true,
+      "M4b7_top_6line_monomials_U_F": {
+       "U": 11,
+       "F": 36
+      },
+      "M4b7_top_6line_in_M91_masters": false,
+      "eps0_exp_mu_mt_separation_over_combined_u_abs": "3.095e+4",
+      "eps0_4chart_separation_over_combined_u_abs": [
+       "1.254e+2",
+       "3.095e+4"
+      ],
+      "eps0_min_relative_diff": "3.751e-2",
+      "eps_p1_exp_mu_mt_separation_over_combined_u_abs": "1.733e+4",
+      "eps_p1_4chart_separation_over_combined_u_abs": [
+       "5.627e+2",
+       "1.995e+4"
+      ],
+      "eps_p1_min_relative_diff": "6.463e-2",
+      "higher_orders_distinct": "Zero matches at eps^0 and eps^+1 across all four charts (>=12 digits); Im numerically zero on both."
+     }
+    }
+   ]
+  }
+ },
+ "P4_allow_list_release_time_additions": [],
+ "guard_allow_list_normalised": {
+  "D2954": [
+   [
+    -1,
+    "re",
+    "benchmarks/frontD-wave2-partA-30graphs/results.json"
+   ]
+  ],
+  "D2974": [
+   [
+    -1,
+    "re",
+    "benchmarks/frontD-wave2-partA-30graphs/results.json"
+   ]
+  ],
+  "D3218": [
+   [
+    -1,
+    "re",
+    "benchmarks/frontD-wave2-partA-30graphs/results.json"
+   ]
+  ],
+  "D3238": [
+   [
+    -1,
+    "re",
+    "benchmarks/frontD-wave2-partA-30graphs/results.json"
+   ]
+  ],
+  "D5035": [
+   [
+    -1,
+    "re",
+    "benchmarks/frontD-wave2-partA-30graphs/identity.json"
+   ],
+   [
+    -1,
+    "re",
+    "benchmarks/frontD-wave2-partA-30graphs/results.json"
+   ],
+   [
+    -1,
+    "re",
+    "benchmarks/frontD-wave2-partA-30graphs/verify.py"
+   ],
+   [
+    -1,
+    "re",
+    "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/producer/results/production/archived-mt.json.gz"
+   ],
+   [
+    -1,
+    "re",
+    "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/producer/results/production/archived-mu1.json.gz"
+   ],
+   [
+    -1,
+    "re",
+    "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/producer/results/summary.json.gz"
+   ],
+   [
+    -1,
+    "re",
+    "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/producer/results/variations/archived-mt-quad_m48_m4_64.json.gz"
+   ],
+   [
+    -1,
+    "re",
+    "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/producer/results/variations/archived-mu1-quad_m48_m4_64.json.gz"
+   ],
+   [
+    -1,
+    "re",
+    "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/review/results/blinded_predictions.json.gz"
+   ],
+   [
+    -1,
+    "re",
+    "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/review/results/post_unblind_audit.json.gz"
+   ],
+   [
+    -1,
+    "re",
+    "benchmarks/gg-closed-higgs-open-top-abelian-vertex/results.json"
+   ]
+  ],
+  "D5108": [
+   [
+    -1,
+    "re",
+    "benchmarks/frontD-wave2-partA-30graphs/identity.json"
+   ],
+   [
+    -1,
+    "re",
+    "benchmarks/frontD-wave2-partA-30graphs/results.json"
+   ],
+   [
+    -1,
+    "re",
+    "benchmarks/frontD-wave2-partA-30graphs/verify.py"
+   ],
+   [
+    -1,
+    "re",
+    "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/producer/results/production/archived-mt.json.gz"
+   ],
+   [
+    -1,
+    "re",
+    "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/producer/results/production/archived-mu1.json.gz"
+   ],
+   [
+    -1,
+    "re",
+    "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/producer/results/summary.json.gz"
+   ],
+   [
+    -1,
+    "re",
+    "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/producer/results/variations/archived-mt-quad_m48_m4_64.json.gz"
+   ],
+   [
+    -1,
+    "re",
+    "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/producer/results/variations/archived-mu1-quad_m48_m4_64.json.gz"
+   ],
+   [
+    -1,
+    "re",
+    "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/review/results/blinded_predictions.json.gz"
+   ],
+   [
+    -1,
+    "re",
+    "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/review/results/post_unblind_audit.json.gz"
+   ],
+   [
+    -1,
+    "re",
+    "benchmarks/gg-closed-higgs-open-top-abelian-vertex/results.json"
+   ]
+  ],
+  "D5182": [
+   [
+    -1,
+    "re",
+    "benchmarks/frontD-wave2-partA-30graphs/identity.json"
+   ],
+   [
+    -1,
+    "re",
+    "benchmarks/frontD-wave2-partA-30graphs/results.json"
+   ],
+   [
+    -1,
+    "re",
+    "benchmarks/frontD-wave2-partA-30graphs/verify.py"
+   ],
+   [
+    -1,
+    "re",
+    "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/producer/results/production/archived-mt.json.gz"
+   ],
+   [
+    -1,
+    "re",
+    "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/producer/results/production/archived-mu1.json.gz"
+   ],
+   [
+    -1,
+    "re",
+    "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/producer/results/summary.json.gz"
+   ],
+   [
+    -1,
+    "re",
+    "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/producer/results/variations/archived-mt-quad_m48_m4_64.json.gz"
+   ],
+   [
+    -1,
+    "re",
+    "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/producer/results/variations/archived-mu1-quad_m48_m4_64.json.gz"
+   ],
+   [
+    -1,
+    "re",
+    "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/review/results/blinded_predictions.json.gz"
+   ],
+   [
+    -1,
+    "re",
+    "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/review/results/post_unblind_audit.json.gz"
+   ],
+   [
+    -1,
+    "re",
+    "benchmarks/gg-closed-higgs-open-top-abelian-vertex/results.json"
+   ]
+  ],
+  "D5186": [
+   [
+    -1,
+    "re",
+    "benchmarks/frontD-wave2-partA-30graphs/identity.json"
+   ],
+   [
+    -1,
+    "re",
+    "benchmarks/frontD-wave2-partA-30graphs/results.json"
+   ],
+   [
+    -1,
+    "re",
+    "benchmarks/frontD-wave2-partA-30graphs/verify.py"
+   ],
+   [
+    -1,
+    "re",
+    "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/producer/results/production/archived-mt.json.gz"
+   ],
+   [
+    -1,
+    "re",
+    "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/producer/results/production/archived-mu1.json.gz"
+   ],
+   [
+    -1,
+    "re",
+    "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/producer/results/summary.json.gz"
+   ],
+   [
+    -1,
+    "re",
+    "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/producer/results/variations/archived-mt-quad_m48_m4_64.json.gz"
+   ],
+   [
+    -1,
+    "re",
+    "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/producer/results/variations/archived-mu1-quad_m48_m4_64.json.gz"
+   ],
+   [
+    -1,
+    "re",
+    "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/review/results/blinded_predictions.json.gz"
+   ],
+   [
+    -1,
+    "re",
+    "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/review/results/post_unblind_audit.json.gz"
+   ],
+   [
+    -1,
+    "re",
+    "benchmarks/gg-closed-higgs-open-top-abelian-vertex/results.json"
+   ]
+  ],
+  "D5344": [
+   [
+    -1,
+    "re",
+    "benchmarks/frontD-wave2-partA-30graphs/identity.json"
+   ],
+   [
+    -1,
+    "re",
+    "benchmarks/frontD-wave2-partA-30graphs/results.json"
+   ],
+   [
+    -1,
+    "re",
+    "benchmarks/frontD-wave2-partA-30graphs/verify.py"
+   ],
+   [
+    -1,
+    "re",
+    "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/producer/results/production/archived-mt.json.gz"
+   ],
+   [
+    -1,
+    "re",
+    "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/producer/results/production/archived-mu1.json.gz"
+   ],
+   [
+    -1,
+    "re",
+    "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/producer/results/summary.json.gz"
+   ],
+   [
+    -1,
+    "re",
+    "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/producer/results/variations/archived-mt-quad_m48_m4_64.json.gz"
+   ],
+   [
+    -1,
+    "re",
+    "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/producer/results/variations/archived-mu1-quad_m48_m4_64.json.gz"
+   ],
+   [
+    -1,
+    "re",
+    "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/review/results/blinded_predictions.json.gz"
+   ],
+   [
+    -1,
+    "re",
+    "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/review/results/post_unblind_audit.json.gz"
+   ],
+   [
+    -1,
+    "re",
+    "benchmarks/gg-closed-higgs-open-top-abelian-vertex/results.json"
+   ]
+  ],
+  "D5368": [
+   [
+    -1,
+    "re",
+    "benchmarks/frontD-wave2-partA-30graphs/identity.json"
+   ],
+   [
+    -1,
+    "re",
+    "benchmarks/frontD-wave2-partA-30graphs/results.json"
+   ],
+   [
+    -1,
+    "re",
+    "benchmarks/frontD-wave2-partA-30graphs/verify.py"
+   ],
+   [
+    -1,
+    "re",
+    "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/producer/results/production/archived-mt.json.gz"
+   ],
+   [
+    -1,
+    "re",
+    "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/producer/results/production/archived-mu1.json.gz"
+   ],
+   [
+    -1,
+    "re",
+    "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/producer/results/summary.json.gz"
+   ],
+   [
+    -1,
+    "re",
+    "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/producer/results/variations/archived-mt-quad_m48_m4_64.json.gz"
+   ],
+   [
+    -1,
+    "re",
+    "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/producer/results/variations/archived-mu1-quad_m48_m4_64.json.gz"
+   ],
+   [
+    -1,
+    "re",
+    "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/review/results/blinded_predictions.json.gz"
+   ],
+   [
+    -1,
+    "re",
+    "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/review/results/post_unblind_audit.json.gz"
+   ],
+   [
+    -1,
+    "re",
+    "benchmarks/gg-closed-higgs-open-top-abelian-vertex/results.json"
+   ]
+  ],
+  "D5465": [
+   [
+    -1,
+    "re",
+    "benchmarks/frontD-wave2-partA-30graphs/identity.json"
+   ],
+   [
+    -1,
+    "re",
+    "benchmarks/frontD-wave2-partA-30graphs/results.json"
+   ],
+   [
+    -1,
+    "re",
+    "benchmarks/frontD-wave2-partA-30graphs/verify.py"
+   ],
+   [
+    -1,
+    "re",
+    "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/producer/results/production/archived-mt.json.gz"
+   ],
+   [
+    -1,
+    "re",
+    "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/producer/results/production/archived-mu1.json.gz"
+   ],
+   [
+    -1,
+    "re",
+    "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/producer/results/summary.json.gz"
+   ],
+   [
+    -1,
+    "re",
+    "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/producer/results/variations/archived-mt-quad_m48_m4_64.json.gz"
+   ],
+   [
+    -1,
+    "re",
+    "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/producer/results/variations/archived-mu1-quad_m48_m4_64.json.gz"
+   ],
+   [
+    -1,
+    "re",
+    "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/review/results/blinded_predictions.json.gz"
+   ],
+   [
+    -1,
+    "re",
+    "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/review/results/post_unblind_audit.json.gz"
+   ],
+   [
+    -1,
+    "re",
+    "benchmarks/gg-closed-higgs-open-top-abelian-vertex/results.json"
+   ]
+  ],
+  "D5487": [
+   [
+    -1,
+    "re",
+    "benchmarks/frontD-wave2-partA-30graphs/identity.json"
+   ],
+   [
+    -1,
+    "re",
+    "benchmarks/frontD-wave2-partA-30graphs/results.json"
+   ],
+   [
+    -1,
+    "re",
+    "benchmarks/frontD-wave2-partA-30graphs/verify.py"
+   ],
+   [
+    -1,
+    "re",
+    "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/producer/results/production/archived-mt.json.gz"
+   ],
+   [
+    -1,
+    "re",
+    "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/producer/results/production/archived-mu1.json.gz"
+   ],
+   [
+    -1,
+    "re",
+    "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/producer/results/summary.json.gz"
+   ],
+   [
+    -1,
+    "re",
+    "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/producer/results/variations/archived-mt-quad_m48_m4_64.json.gz"
+   ],
+   [
+    -1,
+    "re",
+    "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/producer/results/variations/archived-mu1-quad_m48_m4_64.json.gz"
+   ],
+   [
+    -1,
+    "re",
+    "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/review/results/blinded_predictions.json.gz"
+   ],
+   [
+    -1,
+    "re",
+    "benchmarks/gg-closed-higgs-open-top-abelian-vertex/fixtures/review/results/post_unblind_audit.json.gz"
+   ],
+   [
+    -1,
+    "re",
+    "benchmarks/gg-closed-higgs-open-top-abelian-vertex/results.json"
+   ]
+  ]
+ },
+ "release_allow_list_note": "binding: the only tolerated repository matches of this package's values are the pole-order (eps^-1 Re) matches listed in guard_allow_list_normalised (graph, order, part, file), which is the certified P4_allow_list reduced to its files; finite orders (eps^0, eps^+1) are never allow-listed",
+ "intra_batch_disclosures": [
+  {
+   "pair": [
+    "D2954",
+    "D2974"
+   ],
+   "kind": "identical_orientation",
+   "orders": [
+    -8,
+    -7,
+    -6,
+    -5,
+    -4,
+    -3,
+    -2,
+    -1,
+    0,
+    1
+   ],
+   "stable_ids": [
+    "8ba2acd69e6265c5cceb8e90a8d62bcc",
+    "26c8913d8977f6a791b3fd66aa0690d6"
+   ],
+   "stable_ids_distinct": true,
+   "certification_record": {
+    "chart": "FamId",
+    "shared_orders": [
+     -1,
+     0,
+     1
+    ],
+    "all_40_entries_bit_identical": true
+   },
+   "statement": "two distinct labelled graphs that differ only by the orientation of the closed top loop (exact overall loop-momentum negation, identical 255-word exported numerators); bit-identical values at every published order; distinct stable IDs kept; neither is an independent check of the other"
+  },
+  {
+   "pair": [
+    "D3218",
+    "D3238"
+   ],
+   "kind": "identical_orientation",
+   "orders": [
+    -8,
+    -7,
+    -6,
+    -5,
+    -4,
+    -3,
+    -2,
+    -1,
+    0,
+    1
+   ],
+   "stable_ids": [
+    "7ef6de713852f70b5d96bc1ffd73e172",
+    "4ddd27bb7a744c6dbc7da26e81893d34"
+   ],
+   "stable_ids_distinct": true,
+   "certification_record": {
+    "chart": "FamBeam",
+    "shared_orders": [
+     -1,
+     0,
+     1
+    ],
+    "all_40_entries_bit_identical": true
+   },
+   "statement": "two distinct labelled graphs that differ only by the orientation of the closed top loop (exact overall loop-momentum negation, identical 255-word exported numerators); bit-identical values at every published order; distinct stable IDs kept; neither is an independent check of the other"
+  },
+  {
+   "pair": [
+    "D5035",
+    "D5186"
+   ],
+   "kind": "identical_orientation",
+   "orders": [
+    -8,
+    -7,
+    -6,
+    -5,
+    -4,
+    -3,
+    -2,
+    -1,
+    0,
+    1
+   ],
+   "stable_ids": [
+    "2ccb4cdc94d0b5ba17ac2338c81b3bed",
+    "6eb805e1fdad0d7a695b7d9e3bc3b255"
+   ],
+   "stable_ids_distinct": true,
+   "certification_record": {
+    "chart": "FamId",
+    "shared_orders": [
+     -1,
+     0,
+     1
+    ],
+    "all_40_entries_bit_identical": true
+   },
+   "statement": "two distinct labelled graphs that differ only by the orientation of the closed top loop (exact overall loop-momentum negation, identical 255-word exported numerators); bit-identical values at every published order; distinct stable IDs kept; neither is an independent check of the other"
+  },
+  {
+   "pair": [
+    "D5108",
+    "D5182"
+   ],
+   "kind": "identical_orientation",
+   "orders": [
+    -8,
+    -7,
+    -6,
+    -5,
+    -4,
+    -3,
+    -2,
+    -1,
+    0,
+    1
+   ],
+   "stable_ids": [
+    "a39b82b12ca7d15e792ab1ea1b4cde95",
+    "759d82b6d63a8fa2a74b001a2a9a163d"
+   ],
+   "stable_ids_distinct": true,
+   "certification_record": {
+    "chart": "FamBeam",
+    "shared_orders": [
+     -1,
+     0,
+     1
+    ],
+    "all_40_entries_bit_identical": true
+   },
+   "statement": "two distinct labelled graphs that differ only by the orientation of the closed top loop (exact overall loop-momentum negation, identical 255-word exported numerators); bit-identical values at every published order; distinct stable IDs kept; neither is an independent check of the other"
+  },
+  {
+   "pair": [
+    "D5344",
+    "D5368"
+   ],
+   "kind": "identical_orientation",
+   "orders": [
+    -8,
+    -7,
+    -6,
+    -5,
+    -4,
+    -3,
+    -2,
+    -1,
+    0,
+    1
+   ],
+   "stable_ids": [
+    "512298a3cdf910fe162f7301ad1d4b19",
+    "ba8b153048c37136a58247f8a8f7e09d"
+   ],
+   "stable_ids_distinct": true,
+   "certification_record": {
+    "chart": "FamBeam",
+    "shared_orders": [
+     -1,
+     0,
+     1
+    ],
+    "all_40_entries_bit_identical": true
+   },
+   "statement": "two distinct labelled graphs that differ only by the orientation of the closed top loop (exact overall loop-momentum negation, identical 255-word exported numerators); bit-identical values at every published order; distinct stable IDs kept; neither is an independent check of the other"
+  },
+  {
+   "pair": [
+    "D5465",
+    "D5487"
+   ],
+   "kind": "identical_orientation",
+   "orders": [
+    -8,
+    -7,
+    -6,
+    -5,
+    -4,
+    -3,
+    -2,
+    -1,
+    0,
+    1
+   ],
+   "stable_ids": [
+    "d695e3b9fd34740a4fcb17079f830069",
+    "d99576d24907f6ce84ee054c12a8ce75"
+   ],
+   "stable_ids_distinct": true,
+   "certification_record": {
+    "chart": "FamId",
+    "shared_orders": [
+     -1,
+     0,
+     1
+    ],
+    "all_40_entries_bit_identical": true
+   },
+   "statement": "two distinct labelled graphs that differ only by the orientation of the closed top loop (exact overall loop-momentum negation, identical 255-word exported numerators); bit-identical values at every published order; distinct stable IDs kept; neither is an independent check of the other"
+  }
+ ],
+ "graph_values_sha256": {
+  "8ba2acd69e6265c5cceb8e90a8d62bcc": {
+   "gg-two_loop_born-0": "2118916d310ea84718cb079280b841f6a612c9264b0df4b88103828fd9b423a2"
+  },
+  "26c8913d8977f6a791b3fd66aa0690d6": {
+   "gg-two_loop_born-0": "2118916d310ea84718cb079280b841f6a612c9264b0df4b88103828fd9b423a2"
+  },
+  "7ef6de713852f70b5d96bc1ffd73e172": {
+   "gg-two_loop_born-0": "504f8f69429b93a042ed4e94de3d0d6d42c6400d9c071561b8357c80e82dfbc1"
+  },
+  "4ddd27bb7a744c6dbc7da26e81893d34": {
+   "gg-two_loop_born-0": "504f8f69429b93a042ed4e94de3d0d6d42c6400d9c071561b8357c80e82dfbc1"
+  },
+  "2ccb4cdc94d0b5ba17ac2338c81b3bed": {
+   "gg-two_loop_born-0": "741ebdb7d7f9718d7a2de9c56e192dc359908ec6be90693e0843257210fa0428"
+  },
+  "a39b82b12ca7d15e792ab1ea1b4cde95": {
+   "gg-two_loop_born-0": "04d53882dae6555c9f64ba15b74afab0d4e082540ef84b8cb00fc082b8d4b9ba"
+  },
+  "759d82b6d63a8fa2a74b001a2a9a163d": {
+   "gg-two_loop_born-0": "04d53882dae6555c9f64ba15b74afab0d4e082540ef84b8cb00fc082b8d4b9ba"
+  },
+  "6eb805e1fdad0d7a695b7d9e3bc3b255": {
+   "gg-two_loop_born-0": "741ebdb7d7f9718d7a2de9c56e192dc359908ec6be90693e0843257210fa0428"
+  },
+  "512298a3cdf910fe162f7301ad1d4b19": {
+   "gg-two_loop_born-0": "9d71595acb0aa1d0bdbdd800b0ecc9b6ff37749060780c7bf19c8c5dbce41b29"
+  },
+  "ba8b153048c37136a58247f8a8f7e09d": {
+   "gg-two_loop_born-0": "9d71595acb0aa1d0bdbdd800b0ecc9b6ff37749060780c7bf19c8c5dbce41b29"
+  },
+  "d695e3b9fd34740a4fcb17079f830069": {
+   "gg-two_loop_born-0": "17c32bb366ccab6d52b46eda9627ebfead4b331a3b0e77a9f0c63cb49b80809c"
+  },
+  "d99576d24907f6ce84ee054c12a8ce75": {
+   "gg-two_loop_born-0": "17c32bb366ccab6d52b46eda9627ebfead4b331a3b0e77a9f0c63cb49b80809c"
+  }
+ },
+ "files_sha256": {
+  "README.md": "0bdadd833ef4baae7db7a2db84a3f1bdcde5ec09ff8f6f38838153905d5a07e0",
+  "results.json": "e0875eb58caada82c06310c97cb5282de0eb6abe1dc5300c381ab1b9ea6d174c",
+  "identity.json": "b6d7b61581b01f41edc92ad85623fa83de04ce2b14df9cd848390c7f3085d5ef",
+  "catalogue_entries.json": "11c405164498af9875fa4761ae61e9c0f70b1bdd32af1307432ef4c8183a4ac8",
+  "verify.py": "7e064c3f16714c4f4755bca3e946617098afafdae0ae7c17769b65c3285a0b83"
+ }
+}

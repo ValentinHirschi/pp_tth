@@ -1,0 +1,247 @@
+{
+ "failed_or_unmet_first": [
+  "Release with label, not zero overlap: all 12 graphs are release_shared_pole_allowlist. Each shares its real single pole (eps^-1 Re, same exponent, same sign) with published, proven non-isomorphic graphs: 24 links to M91e9140ee4 graphs in benchmarks/frontD-wave2-partA-30graphs (38.57-38.84 digits) and 32 links to factorized 1-loop x 1-loop partners in benchmarks/gg-closed-higgs-open-top-abelian-vertex (14.47-15.27 digits), 56 links in total. Finite orders (eps^0, eps^+1) are never shared and never allow-listed (eps^0 separated by at least 1.023e+2 x the combined u_abs).",
+  "Six bit-identical intra-batch closed-top-loop orientation pairs (D2954=D2974, D3218=D3238, D5035=D5186, D5108=D5182, D5344=D5368, D5465=D5487): distinct stable IDs, identical 255-word exported numerators, exact overall loop-momentum negation. Both IDs of each pair count as separate census entries; neither partner is an independent check of the other (equality rests on the single numerator exporter). The six pair representatives are pairwise distinct (0 cross-pair 12-digit matches).",
+  "Release-time overlap re-scan at d8bb35ae (the base of this commit; it includes the five packages pushed after the certification scan at a547f750: frontF-m1f895-d3402-d3408-2graphs, frontJE-qqbar-md5b-d403-d417-eps0-2graphs, frontF-part3-m9eb-4graphs, symanzik-wave5-36graphs-zero-overlap, symanzik-wave5-15graphs-shared-pole-incl-d196-d331): one linear pass over 6,399 tracked files (4708 plain, 1682 gz, 9 xz; 2,640,837,705 bytes decoded, 0 read errors), tuple keys (decimal exponent, 11-digit prefix) plus exponent-stripped mantissa keys, Re and Im separately, all 4 charts and orders eps^-8..+1 (672 nonzero target components); synthetic (plain, gzip, xz, bzip2, x10 mantissa) and real-container (plain, gzip, xz) positive controls fired. Result: 6,272 token matches at 12 or more digits (384 at 16 or more, best 39 digits), every one eps^-1 Re, same sign, and inside the certified allow-list (11 files); 0 eps^0 / eps^+1 matches; 0 Im matches; 0 numerical-zero-order matches; 0 mantissa-only relations; 0 undocumented matches; 0 matches in the five newer packages, so no release-time allow-list addition was needed.",
+  "Precision: authoritative Producer A eps^0 u_rel (max over the four charts) spans 3.0324e-10 (D3218) to 2.5511e-09 (D2954), all far below the 1e-3 release cut. Outward u_abs: all 480 chart x order entries (eps^-8..+1) carry the certified strict three-significant-digit outward u_abs and zero flags (0 shortfalls; 0 zero-floor violations; exact parity with Producer A; 144 exact-zero entries at eps^-8..-6 carry u_abs = 0).",
+  "Three-way parity: Producer A (Claude Opus 5.5) vs Producer B (GPT 6.3 Astra): max |Delta| / (u_A + u_B) = 1.402e-22, genuine agreement >= 29.58 digits over 480 entries (960 components); certifier re-contraction (Gemini 4 Neon, 220-digit Decimal) agrees with both to >= 142.02 digits. Producer B is a parity witness only; its eps^0 u_abs is 1424.2x-27655.5x wider.",
+  "Scope: single archived 500 GeV point; single numerator exporter; fresh primes 900 and 901 share the RustRed reduction checkpoint (no independent IBP solver); single RustFlow engine; no master bank shipped.",
+  "Dashboard not updated by this commit (by design): 12 pending moves for the dashboard steward after the moves of 7 earlier packages; public two-loop 2,893 -> 2,905 / 4,482 (64.8%), open 1,589 -> 1,577."
+ ],
+ "schema": "frontF-part3-m4b7-12graphs/identity/v1",
+ "key": "(stable_id, cell); display names are per cell",
+ "families": [
+  "M4b7a9e1755"
+ ],
+ "base_revision": "d8bb35ae18d5d63f1bed2f5ff765477c35e9e9df",
+ "overlap_scan_revision": "d8bb35ae18d5d63f1bed2f5ff765477c35e9e9df",
+ "new_graph_count": 12,
+ "family_census": {
+  "gg-two_loop_born-0/M4b7a9e1755": {
+   "dashboard_n_l0_graphs_of_family_in_cell": 24,
+   "public_before_this_package": 0,
+   "this_package": 12,
+   "public_after": 12,
+   "open_after": 12
+  }
+ },
+ "dashboard_counts": {
+  "dashboard_snapshot_complete": 2818,
+  "pending_moves_of_previous_packages": [
+   {
+    "package": "benchmarks/frontF-wave3-mc49b-4graphs",
+    "graphs": 4,
+    "cells": {
+     "gg-two_loop_born-0": 4
+    }
+   },
+   {
+    "package": "benchmarks/frontF-wave4-12graphs-m196db-m7eb6",
+    "graphs": 12,
+    "cells": {
+     "gg-two_loop_born-0": 12
+    }
+   },
+   {
+    "package": "benchmarks/frontF-m1f895-d3402-d3408-2graphs",
+    "graphs": 2,
+    "cells": {
+     "gg-two_loop_born-0": 2
+    }
+   },
+   {
+    "package": "benchmarks/frontJE-qqbar-md5b-d403-d417-eps0-2graphs",
+    "graphs": 2,
+    "cells": {
+     "qqbar-two_loop_born-0": 2
+    }
+   },
+   {
+    "package": "benchmarks/frontF-part3-m9eb-4graphs",
+    "graphs": 4,
+    "cells": {
+     "gg-two_loop_born-0": 4
+    }
+   },
+   {
+    "package": "benchmarks/symanzik-wave5-36graphs-zero-overlap",
+    "graphs": 36,
+    "cells": {
+     "gg-two_loop_born-0": 26,
+     "qqbar-two_loop_born-0": 10
+    }
+   },
+   {
+    "package": "benchmarks/symanzik-wave5-15graphs-shared-pole-incl-d196-d331",
+    "graphs": 15,
+    "cells": {
+     "gg-two_loop_born-0": 9,
+     "qqbar-two_loop_born-0": 6
+    }
+   }
+  ],
+  "before": {
+   "total_complete": 2893,
+   "total_graphs": 4482,
+   "open": 1589,
+   "cells": {
+    "gg-two_loop_born-0": [
+     1920,
+     3313
+    ],
+    "qqbar-two_loop_born-0": [
+     443,
+     639
+    ]
+   }
+  },
+  "after": {
+   "total_complete": 2905,
+   "total_graphs": 4482,
+   "open": 1577,
+   "cells": {
+    "gg-two_loop_born-0": [
+     1932,
+     3313
+    ],
+    "qqbar-two_loop_born-0": [
+     443,
+     639
+    ]
+   }
+  },
+  "public_two_loop": {
+   "complete_before": 2893,
+   "complete_after": 2905,
+   "total": 4482
+  },
+  "cells": {
+   "gg-two_loop_born-0": {
+    "new": 12,
+    "complete_before": 1920,
+    "complete_after": 1932,
+    "total": 3313
+   }
+  },
+  "unchanged": {
+   "n_l^1 (gg-two_loop_born-1 + qqbar-two_loop_born-1)": [
+    530,
+    530
+   ]
+  }
+ },
+ "previously_published_keys": {
+  "graphs": 0,
+  "note": "every key is not_started in the dashboard tables at the base revision, not in any pending package, and no tracked value table holds a record under these keys"
+ },
+ "graphs": [
+  {
+   "display_name": "D2954",
+   "stable_id": "8ba2acd69e6265c5cceb8e90a8d62bcc",
+   "cell": "gg-two_loop_born-0",
+   "integral_family": "M4b7a9e1755",
+   "integral_chart": "FamId",
+   "orientation_partner": "D2974",
+   "status_at_base_revision": "not_started"
+  },
+  {
+   "display_name": "D2974",
+   "stable_id": "26c8913d8977f6a791b3fd66aa0690d6",
+   "cell": "gg-two_loop_born-0",
+   "integral_family": "M4b7a9e1755",
+   "integral_chart": "FamId",
+   "orientation_partner": "D2954",
+   "status_at_base_revision": "not_started"
+  },
+  {
+   "display_name": "D3218",
+   "stable_id": "7ef6de713852f70b5d96bc1ffd73e172",
+   "cell": "gg-two_loop_born-0",
+   "integral_family": "M4b7a9e1755",
+   "integral_chart": "FamBeam",
+   "orientation_partner": "D3238",
+   "status_at_base_revision": "not_started"
+  },
+  {
+   "display_name": "D3238",
+   "stable_id": "4ddd27bb7a744c6dbc7da26e81893d34",
+   "cell": "gg-two_loop_born-0",
+   "integral_family": "M4b7a9e1755",
+   "integral_chart": "FamBeam",
+   "orientation_partner": "D3218",
+   "status_at_base_revision": "not_started"
+  },
+  {
+   "display_name": "D5035",
+   "stable_id": "2ccb4cdc94d0b5ba17ac2338c81b3bed",
+   "cell": "gg-two_loop_born-0",
+   "integral_family": "M4b7a9e1755",
+   "integral_chart": "FamId",
+   "orientation_partner": "D5186",
+   "status_at_base_revision": "not_started"
+  },
+  {
+   "display_name": "D5108",
+   "stable_id": "a39b82b12ca7d15e792ab1ea1b4cde95",
+   "cell": "gg-two_loop_born-0",
+   "integral_family": "M4b7a9e1755",
+   "integral_chart": "FamBeam",
+   "orientation_partner": "D5182",
+   "status_at_base_revision": "not_started"
+  },
+  {
+   "display_name": "D5182",
+   "stable_id": "759d82b6d63a8fa2a74b001a2a9a163d",
+   "cell": "gg-two_loop_born-0",
+   "integral_family": "M4b7a9e1755",
+   "integral_chart": "FamBeam",
+   "orientation_partner": "D5108",
+   "status_at_base_revision": "not_started"
+  },
+  {
+   "display_name": "D5186",
+   "stable_id": "6eb805e1fdad0d7a695b7d9e3bc3b255",
+   "cell": "gg-two_loop_born-0",
+   "integral_family": "M4b7a9e1755",
+   "integral_chart": "FamId",
+   "orientation_partner": "D5035",
+   "status_at_base_revision": "not_started"
+  },
+  {
+   "display_name": "D5344",
+   "stable_id": "512298a3cdf910fe162f7301ad1d4b19",
+   "cell": "gg-two_loop_born-0",
+   "integral_family": "M4b7a9e1755",
+   "integral_chart": "FamBeam",
+   "orientation_partner": "D5368",
+   "status_at_base_revision": "not_started"
+  },
+  {
+   "display_name": "D5368",
+   "stable_id": "ba8b153048c37136a58247f8a8f7e09d",
+   "cell": "gg-two_loop_born-0",
+   "integral_family": "M4b7a9e1755",
+   "integral_chart": "FamBeam",
+   "orientation_partner": "D5344",
+   "status_at_base_revision": "not_started"
+  },
+  {
+   "display_name": "D5465",
+   "stable_id": "d695e3b9fd34740a4fcb17079f830069",
+   "cell": "gg-two_loop_born-0",
+   "integral_family": "M4b7a9e1755",
+   "integral_chart": "FamId",
+   "orientation_partner": "D5487",
+   "status_at_base_revision": "not_started"
+  },
+  {
+   "display_name": "D5487",
+   "stable_id": "d99576d24907f6ce84ee054c12a8ce75",
+   "cell": "gg-two_loop_born-0",
+   "integral_family": "M4b7a9e1755",
+   "integral_chart": "FamId",
+   "orientation_partner": "D5465",
+   "status_at_base_revision": "not_started"
+  }
+ ]
+}
