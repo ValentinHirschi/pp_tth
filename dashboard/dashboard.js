@@ -677,6 +677,34 @@ function nl1EventsBlock(spec) {
       element("p", "nl1-event-note", fresh.grid_note), element("p", "nl1-event-note", fresh.time_note));
     grid.append(card);
   }
+  // v72: the bare 36 / 87 q q̄ s-channel subset evaluated at new momenta (9f9503bd), beside the fresh-point card. One measured
+  // shared-host run of that source is shown with its scope. It is not an end-to-end time and changes no status or count.
+  const subset = spec.subset;
+  if (subset) {
+    const card = element("article", "nl1-event nl1-subset");
+    card.dataset.event = "subset";
+    const top = element("div", "nl1-event-head");
+    const chip = element("span", "status-chip status-" + subset.verdict);
+    statusContents(chip, subset.verdict);
+    chip.lastChild.textContent = subset.verdict_label;
+    top.append(element("strong", "", subset.label), chip);
+    card.append(top, element("p", "nl1-event-detail", subset.detail));
+    for (const fact of subset.facts || []) card.append(element("p", "nl1-event-note", fact));
+    const timing = element("ul", "nl1-missing nl1-subset-timing");
+    for (const line of subset.timing || []) timing.append(element("li", "", line));
+    card.append(element("p", "nl1-event-detail", subset.timing_title), timing, element("p", "nl1-event-note", subset.timing_note));
+    const more = element("details", "nl1-subset-more");
+    more.append(element("summary", "", subset.more_label), element("p", "nl1-event-note", subset.checks),
+      element("p", "nl1-event-note", subset.scope));
+    card.append(more);
+    const links = element("p", "citations");
+    for (const id of subset.source_ids || []) {
+      const source = sourceById.get(id);
+      if (source) links.append(sourceLink(source.title.split(" · ")[0], source.url));
+    }
+    if (links.childElementCount) card.append(links);
+    grid.append(card);
+  }
   box.append(grid);
   return box;
 }
@@ -2195,7 +2223,7 @@ function progressCard(remaining) {
   const of = predicate => remaining.cells.filter(predicate);
   const sum = (cells, key) => cells.reduce((acc, cell) => acc + (key === "total" ? cell.total.count : cell.tally[key]), 0);
   const linear = of(cell => cell.flavour === "n_l^1");
-  if (linear.length > 1) row("All nₗ¹ cells", sum(linear, "complete"), sum(linear, "total"), "n_l^1");
+  if (linear.length > 1) row("All nₗ¹ cells, archived 500 GeV", sum(linear, "complete"), sum(linear, "total"), "n_l^1");
   for (const flavour of ["n_l^1", "n_l^0"]) {
     for (const cell of of(item => item.flavour === flavour)) {
       row((cell.channel === "gg" ? "gg " : "q q̄ ") + (flavour === "n_l^1" ? "nₗ¹" : "nₗ⁰"), cell.tally.complete, cell.total.count, cell.cell);

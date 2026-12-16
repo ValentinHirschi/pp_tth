@@ -1,6 +1,6 @@
 {
   "schema": "pp-tth-livered-v1",
-  "updated_utc": "2026-12-16T09:32:32Z",
+  "updated_utc": "2026-12-16T12:46:28Z",
   "basis": "not yet public",
   "title": "LiveRed + RustFlow: per-point reduction & master transport",
   "subtitle": "Live numerical replay of compiled ordered IBP rules coupled to single-vector master transport, contrasted against upfront 5D functional reconstruction (PreRed). All LiveRed metrics below are internal R&D milestones; they set no pipeline state and move no public graph count.",
@@ -138,6 +138,24 @@
     "subtitle": "Dated trajectory of public releases and precision upgrades, independent certifications, the nₗ¹ closure, and the 2 active nₗ⁰ lanes (internal R&D, not counted in public totals) behind the 2,935 / 4,482 graph count.",
     "items": [
       {
+        "id": "public-9f9503bd-qqbar-light-s-channel36",
+        "status": "public",
+        "utc": "2026-12-16T12:37:19Z",
+        "stream": "Method benchmark · q q̄ nₗ¹ 36-graph s-channel subset at new momenta",
+        "summary": "Method only, no graph credit: bare 2⟨B|M_G⟩ of 36 of the 87 q q̄ nₗ¹ Born × two-loop graphs (light s-channel) as a grouped variable evaluation at momenta read from a raw event file, with no event lookup or kinematic grid: 24 grouped units (2 empty) over 4 charts. At the package fixture E683 (μ = mₜ, raw measure) the ε⁰ sum is (2.18693 + 5.27507 i) × 10⁻⁶ GeV⁻². 624 block checks against published values from the same source (8 exact-zero blocks, 4 own-order differences from binary64 cancellation, 4 strict-zero residuals at working precision): re-evaluation consistency, no independent accuracy at a new point. One measured shared-host run of this source, 1 thread: E683 about 79 ms per fresh process (n = 6), warm 6.14 ms elapsed and 6.09 ms thread CPU (n = 10) after about 60 ms setup, build excluded, no cold CPU or portable bound. The other 51 q q̄ graphs, gg, UV, IR, the one-loop square and the hard cross are not covered. Symbolica licence required. 2,935 / 4,482 unchanged, 1,547 open nₗ⁰.",
+        "models": "Package and fixes → Gemini 4 Neon reviews → GPT 6.3 Astra source audit → Claude Opus 5.5 release commit (RELEASE)",
+        "links": [
+          {
+            "label": "9f9503bd",
+            "url": "https://github.com/ValentinHirschi/pp_tth/commit/9f9503bd3add8f23d9d91291155e619c545b65e2"
+          },
+          {
+            "label": "package",
+            "url": "https://github.com/ValentinHirschi/pp_tth/tree/9f9503bd3add8f23d9d91291155e619c545b65e2/benchmarks/qqbar-light-s-channel36"
+          }
+        ]
+      },
+      {
         "id": "public-083de07e-gg72-light-subset-1tev",
         "status": "public",
         "utc": "2026-12-16T09:16:38Z",
@@ -248,20 +266,6 @@
           {
             "label": "8603879a",
             "url": "https://github.com/ValentinHirschi/pp_tth/commit/8603879a5959237a2a2ed0b19e977650368f10c6"
-          }
-        ]
-      },
-      {
-        "id": "public-bfee8d2e-bank8-ma664-4",
-        "status": "public",
-        "utc": "2026-12-14T21:40:19Z",
-        "stream": "nₗ⁰ Ma66432b2d7 · bank8, 4",
-        "summary": "+4 graphs of Ma66432b2d7: q q̄ D610 (FamHeavy) and D609 (FamId), gg D2686 (FamHeavy) and D2685 (FamId); sectors FamHeavy-213 and FamId-213 newly banked by the RustFlow bank8 finite-field setup with a dual regulator fit (FamId-213 with the 32-plan warm cache); released with label as full SU(3) values, eps⁻⁸…eps⁺¹, zero repository overlap, no allow-list; eps⁰ u_rel 6.9e-10 to 1.2e-8; D610 and D609 are not in the leading N_c² set (196 / 214 unchanged); Ma66432b2d7 8 → 12 / 36; 2,924 → 2,928 / 4,482 = 65.3%. Verifier 58 / 58 negative controls detected.",
-        "models": "Claude Opus 5.5 (HEPKit only: RustRed, RustFlow bank8, hkc_v2 contraction) → Gemini 4 Neon (independent fresh-context cross-model certification, 4 / 4 release_zero_overlap)",
-        "links": [
-          {
-            "label": "bfee8d2e",
-            "url": "https://github.com/ValentinHirschi/pp_tth/commit/bfee8d2e4cdb336afbb43ccd86118f0d82980b38"
           }
         ]
       },
@@ -1551,6 +1555,31 @@
         "The one-loop square and hard cross at the same point"
       ],
       "grid_note": "No phase-space grid or interpolation is needed. One point is timed from its momenta to the summed answer, with setup and CPU reported separately."
+    },
+    "subset": {
+      "label": "New momenta · bare 36 / 87 q q̄ graphs",
+      "verdict": "partial",
+      "verdict_label": "One piece, 36 of 87 graphs, no channel total",
+      "detail": "Born × two-loop only · light s-channel subset · per unit light flavour · GeV⁻²",
+      "facts": [
+        "A grouped variable evaluation of the bare 2⟨B|M_G⟩ at momenta read from a raw event file. No event lookup and no kinematic grid. 24 grouped units (2 of them empty, the scaleless tadpoles) over 4 charts (two scales × two measures).",
+        "Example, package fixture E683 at μ = mₜ, raw measure: the ε⁰ sum of all 36 is (2.18693 + 5.27507 i) × 10⁻⁶ GeV⁻² (2 Re and 2 Im, spin and colour summed, unaveraged, g_s = 1, unit Htt vertex). The displaced example D683x ships beside it."
+      ],
+      "timing_title": "Measured here · one shared-host run of this exact source (9f9503bd)",
+      "timing": [
+        "E683, fresh process, raw file to written result: median about 79 ms elapsed (n = 6)",
+        "E683, warm, raw file to written result: 6.14 ms elapsed and 6.09 ms thread CPU (medians of n = 10) after about 60 ms one-time setup"
+      ],
+      "timing_note": "1 math thread, 256 bits. Build and diagnostics excluded. No cold CPU figure and no portable bound. The package ships no timings, so these figures are this dashboard's measurement and are not added to any other run. They are not an end-to-end time. The full two-channel time at a fresh point stays unmeasured.",
+      "more_label": "Checks and scope",
+      "checks": "624 block checks at the two archived anchors against published values from the same source, 8 of them exact-zero blocks. 4 own-order differences just above 1e−12 come from binary64 cancellation (about 506×) and 4 strict-zero residuals agree at working precision. This is re-evaluation consistency. It gives no independent accuracy at a new point.",
+      "scope": "Not covered: the other 51 q q̄ graphs, gg, UV and IR counterterms, the one-loop square and the hard cross. No full channel and no graph credit: 2,935 / 4,482 unchanged, 1,547 open nₗ⁰. Running it needs a Symbolica licence.",
+      "source_ids": [
+        "q36-readme",
+        "q36-reproduce",
+        "q36-fixture-e683",
+        "q36-fixture-d683x"
+      ]
     }
   }
 }
