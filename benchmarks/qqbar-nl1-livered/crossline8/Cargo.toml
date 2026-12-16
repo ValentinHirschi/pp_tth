@@ -1,0 +1,31 @@
+[package]
+name = "crossline8"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.96"
+description = "Diagnostic evaluator of the qqbar -> t tbar H n_l^1 crossline8 group (8 dressed-box two-loop graphs) at arbitrary exact NL1v1 kinematics"
+publish = false
+
+[workspace]
+
+[lib]
+name = "crossline8"
+path = "src/lib.rs"
+
+[[bin]]
+name = "crossline8"
+path = "src/main.rs"
+
+[[bin]]
+name = "crossline8-check"
+path = "src/bin/check.rs"
+
+[dependencies]
+numerica = { git = "https://github.com/symbolica-dev/symbolica", rev = "4b15efef7baa286e41eddf02f72b1088eed0a26b" }
+flate2 = "=1.1.11"
+sha2 = "=0.10.9"
+
+[profile.release]
+opt-level = 3
+debug = false
+codegen-units = 16
