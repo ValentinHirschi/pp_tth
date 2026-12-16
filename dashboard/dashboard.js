@@ -296,13 +296,21 @@ function eventScopeBlock(record, event) {
 
 // v69: at 1 TeV only the one-loop × one-loop hard cross of the nₗ¹ double virtual is public (503a5c3b, method only), read
 // from the cell's own sources; the coefficient and every other point stay open.
+// v71: no generic any-point wording; a fresh point needs its own evaluation (see the nₗ¹ by-event block).
 function oneTeVGuard(record) {
   const source = record?.observable === "double_virtual" && record.flavour === "n_l^1" &&
     (record.source_ids || []).includes("hard-cross-readme") ? sourceById?.get("hard-cross-readme") : null;
-  if (!source) return "Not complete at any other point: the 1 TeV event, other phase-space points and arbitrary-point evaluation stay open.";
+  const subset = !source && record?.id === "gg-two_loop_born-1" && (record.source_ids || []).includes("gg72-1tev-readme") ?
+    sourceById?.get("gg72-1tev-readme") : null;
+  if (subset) {
+    return "Not complete at any other point. At 1 TeV only bare single-graph values of a 72-graph light-loop subset are public (" +
+      String(subset.revision || "").slice(0, 8) + ", reference dependent, no channel total); the rest of the 1 TeV sector " +
+      "and fresh phase-space points stay open.";
+  }
+  if (!source) return "Not complete at any other point: the 1 TeV event and fresh phase-space points stay open; each needs its own evaluation there.";
   return "Not complete at any other point. At 1 TeV only the one-loop × one-loop hard cross is public (" +
-    String(source.revision || "").slice(0, 8) + ", μ = mₜ evaluated, μ² = 1 GeV² by analytic transport); the two-loop part, " +
-    "other phase-space points and arbitrary-point evaluation stay open.";
+    String(source.revision || "").slice(0, 8) + ", μ = mₜ evaluated, μ² = 1 GeV² by analytic transport); the two-loop part " +
+    "and fresh phase-space points stay open.";
 }
 
 function selectCoefficient(record, button, fromClick) {
@@ -557,8 +565,9 @@ function timingRows(channel, data) {
     rows.push({id: "livered-none-" + channel, kind: "unmeasured", label: "LiveRed + RustFlow · q q̄ families",
       value: "not measured", short: "no benchmark recorded", detail: "no per-point LiveRed benchmark is recorded for a q q̄ family"});
   }
-  rows.push({id: "e2e-" + channel, kind: "unmeasured", label: "Full two-loop · nₗ¹ or nₗ⁰ coefficient, end to end at an arbitrary point",
-    value: "not measured", short: "never summed from the rows above", detail: "no complete two-loop per-point time exists for this channel; the single-sector and component rows above are never added or scaled to one"});
+  rows.push({id: "e2e-" + channel, kind: "unmeasured", label: "Full two-loop · nₗ¹ or nₗ⁰ coefficient, end to end at a fresh point",
+    value: "not measured", short: "never summed from the rows above", detail: "no complete two-loop time at a fresh point exists for this channel: " +
+      "the graph weights depend on the event and are rebuilt there (see nₗ¹ by event); the single-sector and component rows above are never added or scaled to one"});
   return rows;
 }
 
@@ -600,10 +609,88 @@ function timingBlock(channel) {
   return box;
 }
 
+// v71 (owner question, 16 Dec 2026): why 530 / 530 nₗ¹ graphs give no time at a new point. One compact block above the
+// cards: the three pieces by event and channel, read from livered.json nl1_events, then what a fresh point still needs.
+// The cards' two-event toggle is unchanged; this block shows both events at once and never alters a catalogue status.
+function nl1EventsBlock(spec) {
+  if (!spec || !Array.isArray(spec.events) || !Array.isArray(spec.pieces)) return null;
+  const box = element("section", "nl1-events");
+  box.setAttribute("aria-labelledby", "nl1-events-heading");
+  const head = element("h3", "nl1-events-title", spec.title);
+  head.id = "nl1-events-heading";
+  box.append(head, element("p", "nl1-events-answer", spec.answer));
+  const grid = element("div", "nl1-events-grid");
+  for (const event of spec.events) {
+    const card = element("article", "nl1-event");
+    card.dataset.event = event.id;
+    const top = element("div", "nl1-event-head");
+    const chip = element("span", "status-chip status-" + event.verdict);
+    statusContents(chip, event.verdict);
+    chip.lastChild.textContent = event.verdict_label;
+    top.append(element("strong", "", event.label), chip);
+    card.append(top, element("p", "nl1-event-detail", event.detail));
+    const table = element("table", "nl1-event-table");
+    table.append(element("caption", "sr-only", "nₗ¹ double-virtual pieces at the " + event.label + " event, by channel"));
+    const header = table.createTHead().insertRow();
+    for (const label of ["Piece", "q q̄", "gg"]) {
+      const th = element("th", "", label);
+      th.scope = "col";
+      header.append(th);
+    }
+    const body = table.createTBody();
+    spec.pieces.forEach((piece, index) => {
+      const row = body.insertRow();
+      const th = element("th", "", piece);
+      th.scope = "row";
+      row.append(th);
+      for (const channel of ["qqbar", "gg"]) {
+        const [status, text] = event.rows?.[index]?.[channel] || ["unknown", "—"];
+        const cell = row.insertCell();
+        cell.dataset.channel = channel;
+        cell.dataset.status = status;
+        const mark = element("span", "status-chip status-" + status);
+        statusContents(mark, status);
+        cell.append(mark, element("span", "nl1-cell-text", text));
+      }
+    });
+    card.append(table, element("p", "nl1-event-note", event.note));
+    const links = element("p", "citations");
+    for (const id of event.source_ids || []) {
+      const source = sourceById.get(id);
+      if (source) links.append(sourceLink(source.title.split(" · ")[0], source.url));
+    }
+    if (links.childElementCount) card.append(links);
+    grid.append(card);
+  }
+  const fresh = spec.fresh;
+  if (fresh) {
+    const card = element("article", "nl1-event nl1-fresh");
+    card.dataset.event = "fresh";
+    const top = element("div", "nl1-event-head");
+    const chip = element("span", "status-chip status-open");
+    statusContents(chip, "open");
+    chip.lastChild.textContent = "End-to-end time: " + fresh.time;
+    top.append(element("strong", "", fresh.label), chip);
+    const list = element("ul", "nl1-missing");
+    for (const item of fresh.missing || []) list.append(element("li", "", item));
+    card.append(top, element("p", "nl1-event-detail", "Still needed at the new momenta:"), list,
+      element("p", "nl1-event-note", fresh.grid_note), element("p", "nl1-event-note", fresh.time_note));
+    grid.append(card);
+  }
+  box.append(grid);
+  return box;
+}
+
 function renderCoverage() {
   const matrices = byId("matrices");
   let initial;
   coverageControls(snapshot.remaining);
+  const nl1Box = byId("nl1-events");
+  const nl1Block = nl1Box && nl1EventsBlock(snapshot.livered?.nl1_events);
+  if (nl1Block) {
+    nl1Box.replaceChildren(nl1Block);
+    nl1Box.hidden = false;
+  }
   workflowStrip(snapshot.remaining?.families?.pipeline?.strategy);
   for (const [channel, name] of channels) {
     const matrix = element("article", "matrix");

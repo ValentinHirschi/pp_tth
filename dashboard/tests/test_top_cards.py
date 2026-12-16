@@ -110,7 +110,8 @@ class TopCards(unittest.TestCase):
 
     def test_no_point_beyond_the_archived_event_marked_complete(self):
         self.assertNotRegex(self.script, r"683\.28")
-        self.assertIn("the 1 TeV event, other phase-space points and arbitrary-point evaluation stay open", self.script)
+        self.assertIn("the 1 TeV event and fresh phase-space points stay open; each needs its own evaluation there", self.script)
+        self.assertNotIn("arbitrary-point", self.script)
 
     @unittest.skipUnless(shutil.which("node"), "Node is not installed")
     def test_derivations_and_timings(self):

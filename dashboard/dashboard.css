@@ -1075,3 +1075,21 @@ details[open] > summary > .disclosure { transform: translateY(0.12rem) rotate(22
   .coverage-view-note, .coverage-meta { font-size: 0.72rem; line-height: 1.4; }
   .matrix-heading { padding-block: 0.45rem 0.35rem; }
 }
+/* v71: nₗ¹ double virtual by event and channel (owner question: why 530 / 530 gives no time at a new point). */
+.nl1-events-wrap { margin-top: 0.7rem; }
+.nl1-events { padding: 0.7rem 0.8rem; border: 1px solid var(--line); border-radius: 0.45rem; background: #f7faf8; }
+.nl1-events-title { font-size: 0.92rem; }
+.nl1-events-answer { max-width: 85ch; margin-top: 0.3rem; font-size: 0.8rem; line-height: 1.45; overflow-wrap: anywhere; }
+.nl1-events-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: 0.6rem; margin-top: 0.55rem; }
+.nl1-event { min-width: 0; padding: 0.5rem 0.6rem; border: 1px solid var(--line); border-radius: 0.4rem; background: #fff; }
+.nl1-event-head { display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem 0.5rem; font-size: 0.84rem; }
+.nl1-event-detail { margin-top: 0.15rem; color: var(--muted); font-size: 0.72rem; overflow-wrap: anywhere; }
+.nl1-event-table { width: 100%; margin-top: 0.35rem; border-collapse: collapse; table-layout: fixed; font-size: 0.72rem; }
+.nl1-event-table th, .nl1-event-table td { padding: 0.25rem 0.3rem 0.25rem 0; border-top: 1px solid #eef2ef; text-align: left; vertical-align: top; overflow-wrap: anywhere; }
+.nl1-event-table thead th { color: var(--muted); font-weight: 600; }
+.nl1-event-table tbody th { width: 34%; font-weight: 575; }
+.nl1-event-table .status-chip { padding: 0.05rem 0.3rem; font-size: 0.66rem; }
+.nl1-cell-text { display: block; margin-top: 0.1rem; color: var(--muted); }
+.nl1-event-note { margin-top: 0.35rem; font-size: 0.74rem; line-height: 1.4; overflow-wrap: anywhere; }
+.nl1-missing { margin: 0.2rem 0 0; padding-left: 1.05rem; font-size: 0.74rem; line-height: 1.4; overflow-wrap: anywhere; }
+@media (max-width: 23.75rem) { .nl1-events { padding: 0.55rem; } .nl1-event-table tbody th { width: 30%; } }

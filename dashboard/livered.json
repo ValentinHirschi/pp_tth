@@ -1,13 +1,13 @@
 {
   "schema": "pp-tth-livered-v1",
-  "updated_utc": "2026-12-16T06:19:09Z",
+  "updated_utc": "2026-12-16T09:32:32Z",
   "basis": "not yet public",
   "title": "LiveRed + RustFlow: per-point reduction & master transport",
   "subtitle": "Live numerical replay of compiled ordered IBP rules coupled to single-vector master transport, contrasted against upfront 5D functional reconstruction (PreRed). All LiveRed metrics below are internal R&D milestones; they set no pipeline state and move no public graph count.",
   "rate_chf_per_core_h": 0.002,
   "programme_progress": {
     "title": "Programme progress across all four active pillars",
-    "subtitle": "Public graph count 2,935 / 4,482 = 65.5% at 78b22701 (+7 graphs since bfee8d2e in 1 release: q q̄ D608, D618, D611 and D619 and gg D2694, D2687 and D2695 of M57ae364f57 and M1419379e1b, closed by the RustFlow bank9 finite-field setup). q q̄ graphs with leading N_c² support public: 196 / 214 = 91.6%. Open nₗ⁰ graphs: 1,547. ALL 530 / 530 nₗ¹ two-loop graphs stay COMPLETE (gg 443 / 443, q q̄ 87 / 87) with the flagship 443-graph finite remainder H⁽²,gg,nₗ¹⁾ public below 0.50× gate_B at every order and both scales. Internal R&D, not counted: exact bivariate A(η, ε) closed for M0d83a1568c 150 / 150 = 100.0% and for M8fe7e9b8b1 132 / 140 (100% of its ≤ 6-line blocks), both at 0.00 CHF.",
+    "subtitle": "Public graph count 2,935 / 4,482 = 65.5% at 78b22701 (+7 graphs since bfee8d2e in 1 release: q q̄ D608, D618, D611 and D619 and gg D2694, D2687 and D2695 of M57ae364f57 and M1419379e1b, closed by the RustFlow bank9 finite-field setup). q q̄ graphs with leading N_c² support public: 196 / 214 = 91.6%. Open nₗ⁰ graphs: 1,547. ALL 530 / 530 nₗ¹ two-loop graphs stay COMPLETE at the archived 500 GeV event only (gg 443 / 443, q q̄ 87 / 87; graph coverage at one event, not a time at a new point) with the flagship 443-graph finite remainder H⁽²,gg,nₗ¹⁾ public below 0.50× gate_B at every order and both scales. Internal R&D, not counted: exact bivariate A(η, ε) closed for M0d83a1568c 150 / 150 = 100.0% and for M8fe7e9b8b1 132 / 140 (100% of its ≤ 6-line blocks), both at 0.00 CHF.",
     "pillars": [
       {
         "id": "public-graphs",
@@ -19,10 +19,10 @@
         "progress_pct": 65.5,
         "bar_label": "Public graphs",
         "bar_value": "2,935 / 4,482",
-        "delta": "+7 since bfee8d2e (2 families: gg nₗ⁰ 1,951 → 1,954, q q̄ nₗ⁰ 447 → 451) · nₗ¹ 530 / 530 (100.0%) COMPLETE",
+        "delta": "+7 since bfee8d2e (2 families: gg nₗ⁰ 1,951 → 1,954, q q̄ nₗ⁰ 447 → 451) · nₗ¹ 530 / 530 (100.0%) COMPLETE at archived 500 GeV only",
         "details": [
           "+7 at 78b22701 (1 release with label, 14 Dec 2026, full SU(3) graph values with an independent cross-model certification by Gemini 4 Neon): the q q̄ graphs D608 (FamHeavy) and D618 (FamId) and the gg graph D2694 (FamId) of M57ae364f57 (90 → 93 / 144; all 10 of its q q̄ graphs now public) and the q q̄ graphs D611 (FamId) and D619 (FamHeavy) and the gg graphs D2687 (FamId) and D2695 (FamHeavy) of M1419379e1b (8 → 12 / 32), closed by the RustFlow bank9 finite-field setup of sectors M57ae-155 and M14193-103 (10 fresh non-factorizable masters from one engine, no independent IBP extraction), zero repository overlap, eps⁰ u_rel ≤ 6.8e-7 (numerical fit agreement, not physical precision). 60 / 60 verifier negative controls detected. gg nₗ⁰ 1,951 → 1,954 / 3,313 (+3); q q̄ nₗ⁰ 447 → 451 / 639 (+4). q q̄ graphs with leading N_c² support public 196 / 214 = 91.6% by stable-id join of the 214-graph set (unchanged since v61: none of the four q q̄ graphs is in the set, N² coefficient 0); 18 open (D385 with 6 lines, 17 with 7 or 8 lines).",
-          "ALL nₗ¹ COMPLETE: 530 / 530 (100.0%) — gg nₗ¹ 443 / 443 since bdcc0db0 (D0937 = D0939, partial → complete), q q̄ nₗ¹ 87 / 87; finite remainders public in both channels at 500 GeV (q q̄ 8d06f8e5, gg ebfed050).",
+          "ALL nₗ¹ COMPLETE at the archived 500 GeV event only: 530 / 530 (100.0%) — gg nₗ¹ 443 / 443 since bdcc0db0 (D0937 = D0939, partial → complete), q q̄ nₗ¹ 87 / 87; finite remainders public in both channels at 500 GeV (q q̄ 8d06f8e5, gg ebfed050). This is graph coverage at one event, not an independent evaluation at another point.",
           "+4 at bfee8d2e (1 release, 14 Dec 2026: Ma66432b2d7 bank8); +14 at 7001575f … aaf497a1 (2 releases, 14 Dec 2026: the M9ffb3040ab FamBeam orientation pairs and Front D M91e9140ee4); +5 at c6166a22 … 2080230e (3 releases, 14 Dec 2026: M8fe7e9b8b1 bank-5, the D3447 precision rescue and Symanzik wave 6); +87 at fc30cbbc … e1832241 (8 releases, 14 Dec 2026: Front F waves 3–4 and part 3, Front JE eps0_only and Symanzik wave 5); +118 at 5c702480 … 1f7ef009 (4 releases, 14 Dec 2026: Symanzik wave 4 and Front F parts 1 and 2); +114 at a4dedebf … 116cc3b8 (3 releases, 14 Dec 2026); +58 at defa9fbd … 60e9942b (5 releases, 14 Dec 2026); +15 at dd3d56de … e224c0f3 (3 releases, 14 Dec 2026); +93 at 648b8806 … a1db282a (9 releases, 14 Dec 2026); +71 at 5989b9f8 … b0099332 (6 releases, 13–14 Dec 2026); +25 at 1d93372a (the first 25 graphs of M0d83a1568c); +2 at bdcc0db0 (D0937 = D0939); +0 at ebfed050 (443-graph pole closure and finite remainder). One-loop-products and massless-bubble-insertions closed at 6574fa2e + 818e6458 — 0 open graphs remain outside the 96 open audited maximal 8-propagator families.",
           "nₗ² complete in both channels; 1,547 open nₗ⁰ graphs (gg 1,359 incl. 1 partial, q q̄ 188) follow family by family."
         ],
@@ -44,8 +44,8 @@
         "percent_text": "100.0%",
         "progress_pct": 100.0,
         "bar_label": "gg nₗ¹ graphs public",
-        "bar_value": "443 / 443 · 530 / 530 nₗ¹",
-        "delta": "COMPLETE: D0937 = D0939 public at bdcc0db0 — gg nₗ¹ 443 / 443 (100.0%) and ALL nₗ¹ 530 / 530 (100.0%) · three-model certification chain (Claude Opus 5.5, GPT 6.3 Astra, Gemini 4 Neon) · certified errata v2 (1/m_t → 1/m_t²) of D0943 / D0945 and D0949 / D0951, found by the blind Catani closure",
+        "bar_value": "443 / 443 · 530 / 530 nₗ¹ at 500 GeV",
+        "delta": "COMPLETE: D0937 = D0939 public at bdcc0db0 — gg nₗ¹ 443 / 443 (100.0%) and ALL nₗ¹ 530 / 530 (100.0%) at the archived 500 GeV event only · three-model certification chain (Claude Opus 5.5, GPT 6.3 Astra, Gemini 4 Neon) · certified errata v2 (1/m_t → 1/m_t²) of D0943 / D0945 and D0949 / D0951, found by the blind Catani closure",
         "details": [
           "D0937 = D0939 PUBLIC and COMPLETE at bdcc0db0 (benchmarks/md5b063bf99-d0937-d0939, release with label, archived 500 GeV only): the last 2 open graphs of gg nₗ¹, from the certified Stage 3 exact reduction (4,775 / 4,775 words, 122 masters), the Phase 4C 126 masters and the exact T(ε) 122 → 126 bridge, with D0939 = D0937 identically to all orders in ε; three-model certification chain (Claude Opus 5.5, GPT 6.3 Astra, Gemini 4 Neon), 5 / 5 environments PASS and 200 / 200 negative controls fail loudly; uncertainties 25.71 digits at ε⁻¹ and 27.62 digits at ε⁰ from a conservative 10× Cauchy-aliasing growth model (not a formal remainder proof).",
           "Certified errata v2, shipped transparently in the same release: the already-public D0943 / D0945 and D0949 / D0951 carried 1/m_t instead of 1/m_t² in the physical normalisation 2 / ((16π²)² m_t²), a factor binary64(173.3) too large. The unit erratum was discovered by the blind Catani closure of the 443-graph sum (the earlier +9.434% ε⁻¹ excess, 1.017e5× gate_B) and independently certified by GPT 6.3 Astra; the corrected v2 values are each within half an ULP of the 46-digit v1 / binary64(173.3).",
@@ -137,6 +137,20 @@
     "title": "Recent milestones & active workstreams",
     "subtitle": "Dated trajectory of public releases and precision upgrades, independent certifications, the nₗ¹ closure, and the 2 active nₗ⁰ lanes (internal R&D, not counted in public totals) behind the 2,935 / 4,482 graph count.",
     "items": [
+      {
+        "id": "public-083de07e-gg72-light-subset-1tev",
+        "status": "public",
+        "utc": "2026-12-16T09:16:38Z",
+        "stream": "Method benchmark · gg 72-graph light-loop subset at 1 TeV",
+        "summary": "Method only, no graph credit: bare 2⟨B|M_G⟩ of 72 gg two-loop graphs with one massless light-quark loop (nₗ = 1) at the stored 1 TeV event, each a single Feynman-gauge graph with a chosen gluon polarisation reference, so reference dependent, not addable and with no channel total. 72 counted (46 + 18 + 2 beam-only + 6 exact colour zeros, zeros included) plus 4 calibration anchors outside the counts; 3,648 headline cells ε⁻⁴…ε¹, ε² computed but quarantined. 32 gates and 27 tamper cases; failed predictions N3, N4, X1 and X24 kept. No guaranteed digits and no independent 1 TeV reference: the 500 GeV comparison (≤ 3.2e−14) calibrates the same method. Historical package steps (one host, predecessor source, not re-measured): cold build 915 CPU-s / 393 s wall, run 12.0 CPU-s / 13 s wall, 27 tampers 300 CPU-s / 305 s wall, kept separate. The 1 TeV gg Born × two-loop sector stays incomplete; 2,935 / 4,482 unchanged, 1,547 open nₗ⁰.",
+        "models": "Claude Opus 5.5 (release commit) → independent Neon package review (RELEASE)",
+        "links": [
+          {
+            "label": "083de07e",
+            "url": "https://github.com/ValentinHirschi/pp_tth/commit/083de07e1ad5da12541dfa69f8230fea396b097a"
+          }
+        ]
+      },
       {
         "id": "public-a82b18c7-equal-mass-vacuum-seeds",
         "status": "public",
@@ -248,20 +262,6 @@
           {
             "label": "bfee8d2e",
             "url": "https://github.com/ValentinHirschi/pp_tth/commit/bfee8d2e4cdb336afbb43ccd86118f0d82980b38"
-          }
-        ]
-      },
-      {
-        "id": "public-aaf497a1-frontd-m91e9-4",
-        "status": "public",
-        "utc": "2026-12-14T19:17:58Z",
-        "stream": "nₗ⁰ Front D · M91e9140ee4, 4",
-        "summary": "+4 gg graphs D5403, D5525, D5642 and D5645 of M91e9140ee4 (charts FamId, FamBeam, FamHeavy and FamBeamHeavy), bank-5 sector 227 closed with a dual regulator fit and 60 arithmetic guard digits; released with label as full SU(3) values, eps⁻⁸…eps⁺¹, real eps⁻² poles shared with certified partners (9 links across Front F and one-loop-product records, allow-listed), finite orders never; eps⁰ u_rel 8.9e-11 to 1.3e-5; M91e9140ee4 20 → 24 / 40; 2,920 → 2,924 / 4,482 = 65.2%. Verifier 65 / 65 negative controls detected.",
-        "models": "Claude Opus 5.5 (HEPKit only: RustRed, RustFlow bank 5, hkc_v2 contraction) → Gemini 4 Neon (independent fresh-context cross-model certification, 4 / 4 release_shared_pole_allowlist)",
-        "links": [
-          {
-            "label": "aaf497a1",
-            "url": "https://github.com/ValentinHirschi/pp_tth/commit/aaf497a15ed6b122324229153b9305d49d9714a9"
           }
         ]
       },
@@ -1067,7 +1067,7 @@
   ],
   "closing_path": {
     "title": "nₗ¹ COMPLETE: D0937 = D0939, the 443-graph finite remainder & nₗ¹ physics checks",
-    "subtitle": "ALL 530 of 530 nₗ¹ graphs are complete across both channels (gg 443 / 443 at bdcc0db0, q q̄ 87 / 87), and both nₗ¹ finite hard remainders are public at 500 GeV: q q̄ at 8d06f8e5 and the flagship gg H⁽²,gg,nₗ¹⁾ at ebfed050, below 0.50× gate_B at every order and both scales. The D0937 = D0939 closing path was certified by three models (Claude Opus 5.5, GPT 6.3 Astra, Gemini 4 Neon).",
+    "subtitle": "ALL 530 of 530 nₗ¹ graphs are complete across both channels at the archived 500 GeV event only (gg 443 / 443 at bdcc0db0, q q̄ 87 / 87), and both nₗ¹ finite hard remainders are public at 500 GeV: q q̄ at 8d06f8e5 and the flagship gg H⁽²,gg,nₗ¹⁾ at ebfed050, below 0.50× gate_B at every order and both scales. The D0937 = D0939 closing path was certified by three models (Claude Opus 5.5, GPT 6.3 Astra, Gemini 4 Neon).",
     "cards": [
       {
         "id": "gg-nl1-443-flagship",
@@ -1286,7 +1286,7 @@
       {
         "id": "double-virtual-nl1",
         "title": "nₗ¹ double virtual at the archived 500 GeV event",
-        "scope": "COMPLETE at the archived 500 GeV event only: all 530 / 530 nₗ¹ Born–two-loop graphs public (gg 443 / 443 at bdcc0db0, q q̄ 87 / 87); hard two-loop remainders H⁽²,nₗ¹⁾ (q q̄ 8d06f8e5) and H⁽²,gg,nₗ¹⁾ (gg ebfed050); and the combined linear nₗ¹ double virtual (Born–two-loop plus one-loop square, 8603879a: q q̄ and gg separately, μ² = 1 GeV² and μ = mₜ, 52 / 52 entries checked against an independent holdout). The 1 TeV event and every other phase-space point are NOT released",
+        "scope": "COMPLETE at the archived 500 GeV event only: all 530 / 530 nₗ¹ Born–two-loop graphs public (gg 443 / 443 at bdcc0db0, q q̄ 87 / 87); hard two-loop remainders H⁽²,nₗ¹⁾ (q q̄ 8d06f8e5) and H⁽²,gg,nₗ¹⁾ (gg ebfed050); and the combined linear nₗ¹ double virtual (Born–two-loop plus one-loop square, 8603879a: q q̄ and gg separately, μ² = 1 GeV² and μ = mₜ, 52 / 52 entries checked against an independent holdout). The 1 TeV event and every other phase-space point are NOT released (at 1 TeV only separate pieces: the one-loop square, the one-loop × one-loop hard cross, the mixed nₗnₕ term and bare graph subsets)",
         "cells": [
           "qqbar-two_loop_born-1",
           "gg-two_loop_born-1"
@@ -1439,6 +1439,118 @@
           "text": "They cover the first complete benchmark point (500 GeV). Scaling to a 15k-point phenomenological grid additionally needs LiveRed compiled and optimised across all maximal families."
         }
       ]
+    }
+  },
+  "nl1_events": {
+    "title": "nₗ¹ double virtual by event and channel",
+    "answer": "530 / 530 counts graphs evaluated at one event, the archived 500 GeV point. That gives one qualified complete nₗ¹ double virtual in each channel at that point, quoted at two scale choices (μ² = 1 GeV² and μ = mₜ) of the same event: two scales, not two events, and one evaluation per graph, not a sample of points. It does not give a time at a new point, because the graph weights depend on the event and have to be rebuilt there.",
+    "pieces": [
+      "Born × two-loop",
+      "One-loop square",
+      "One-loop × one-loop hard cross"
+    ],
+    "events": [
+      {
+        "id": "archived-500",
+        "label": "Archived 500 GeV",
+        "detail": "mₜ = 173.3 GeV · μ² = 1 GeV² and μ = mₜ",
+        "verdict": "complete",
+        "verdict_label": "Complete, qualified, both channels",
+        "rows": [
+          {
+            "qqbar": [
+              "complete",
+              "87 / 87 graphs"
+            ],
+            "gg": [
+              "complete",
+              "443 / 443 graphs"
+            ]
+          },
+          {
+            "qqbar": [
+              "complete",
+              "through ε⁰"
+            ],
+            "gg": [
+              "complete",
+              "through ε⁰"
+            ]
+          },
+          {
+            "qqbar": [
+              "complete",
+              "inside the combination"
+            ],
+            "gg": [
+              "complete",
+              "inside the combination"
+            ]
+          }
+        ],
+        "note": "Combined in 8603879a (release with label): minimal hard coefficient q q̄ −5.954754611400e−4 / +3.451052194077e−6 and gg −9.931358324488e−5 / −9.542749673788e−6 GeV⁻² at μ² = 1 GeV² / μ = mₜ; 52 / 52 entries agree with an independent holdout. Qualifications: q q̄ ε⁻¹ pole-target miss, gg budget A beside legacy budget B.",
+        "source_ids": [
+          "nl1-archived500-dv-readme",
+          "nl1-archived500-dv-results"
+        ]
+      },
+      {
+        "id": "authors-1tev",
+        "label": "Authors' 1 TeV",
+        "detail": "mₜ = μ = 175 GeV · μ² = 30625 GeV²",
+        "verdict": "partial",
+        "verdict_label": "Incomplete in both channels",
+        "rows": [
+          {
+            "qqbar": [
+              "partial",
+              "mixed nₗnₕ term and per-graph subsets; no coherent channel sum"
+            ],
+            "gg": [
+              "partial",
+              "mixed nₗnₕ term and a bare 72-graph subset (083de07e), reference dependent, no total"
+            ]
+          },
+          {
+            "qqbar": [
+              "complete",
+              "through ε⁰"
+            ],
+            "gg": [
+              "complete",
+              "through ε⁰"
+            ]
+          },
+          {
+            "qqbar": [
+              "complete",
+              "separate: −1.9998443660e−7 (μ = mₜ)"
+            ],
+            "gg": [
+              "complete",
+              "separate: −1.2272131806e−8 (μ = mₜ)"
+            ]
+          }
+        ],
+        "note": "The one-loop square and the hard cross (503a5c3b, μ² = 1 GeV² by analytic transport only) are kept separate; the finite Born × two-loop sector is incomplete in both channels, so no double virtual exists at 1 TeV.",
+        "source_ids": [
+          "hard-cross-readme",
+          "gg72-1tev-readme"
+        ]
+      }
+    ],
+    "fresh": {
+      "label": "A fresh phase-space point",
+      "time": "not measured",
+      "time_note": "No end-to-end time exists in either channel; it is not inferred from the component timings, and the historical package and table runs above are one stored point each, not rates.",
+      "missing": [
+        "Event-specific Born projections and graph numerator weights at the new momenta, for every graph",
+        "Planar differential-equation transport moves the master integrals only; the weights that multiply them are new",
+        "Families without a transported master set (non-planar and the rest) evaluated at the same kinematics",
+        "Signed channel assembly, then UV renormalisation and IR pole checks at the same kinematics",
+        "The one-loop square and hard cross at the same point"
+      ],
+      "grid_note": "No phase-space grid or interpolation is needed for this: one point, timed from its momenta to the summed answer, with setup and CPU reported separately."
     }
   }
 }

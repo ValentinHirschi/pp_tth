@@ -143,18 +143,21 @@ check(otherViewText({status: "open", ledger: "open"}, "ledger") === "", "other l
 const science = data.snapshot.revision, counted = data.remaining.families.as_of.origin_main;
 const footer = countRevisionNote(science, counted);
 report.footer = footer;
-check(counted.startsWith("78b22701") && /as of 78b22701 \(last count change\); later science up to a82b18c7 moves no graph/.test(footer) &&
+check(counted.startsWith("78b22701") && /as of 78b22701 \(last count change\); later science up to 083de07e moves no graph/.test(footer) &&
   /Graph counts are never contributions\.$/.test(footer), "footer does not separate the count revision from the latest science");
-check(countRevisionNote(science, science) === "Counted graph by graph from public releases on origin/main at a82b18c7; the nₗ² cells are complete and not counted in graphs. Graph counts are never contributions.",
+check(countRevisionNote(science, science) === "Counted graph by graph from public releases on origin/main at 083de07e; the nₗ² cells are complete and not counted in graphs. Graph counts are never contributions.",
   "footer for a counting science revision wrong");
-check(/the 1 TeV event, other phase-space points/.test(oneTeVGuard(milestone("gg-double_virtual-1"))), "1 TeV guard without sources must stay generic");
+check(/the 1 TeV event and fresh phase-space points stay open/.test(oneTeVGuard(milestone("gg-double_virtual-1"))), "1 TeV guard without sources must stay generic");
+check(/the 1 TeV event and fresh phase-space points stay open/.test(oneTeVGuard(milestone("gg-two_loop_born-1"))), "subset line shown without its source");
 vm.runInContext("sourceById = new Map(" + JSON.stringify(data.sources.map(source => [source.id, source])) + ");", context);
 for (const id of ["gg-double_virtual-1", "qqbar-double_virtual-1"]) {
   const guard = oneTeVGuard(milestone(id));
-  check(/At 1 TeV only the one-loop × one-loop hard cross is public \(503a5c3b, μ = mₜ evaluated, μ² = 1 GeV² by analytic transport\); the two-loop part/.test(guard),
+  check(/At 1 TeV only the one-loop × one-loop hard cross is public \(503a5c3b, μ = mₜ evaluated, μ² = 1 GeV² by analytic transport\); the two-loop part and fresh phase-space points stay open\.$/.test(guard),
     `${id}: 1 TeV guard wrong (${guard})`);
 }
-for (const id of ["gg-double_virtual-0", "gg-two_loop_born-1", "qqbar-double_virtual-2"]) {
+check(/^Not complete at any other point\. At 1 TeV only bare single-graph values of a 72-graph light-loop subset are public \(083de07e, reference dependent, no channel total\)/.test(oneTeVGuard(milestone("gg-two_loop_born-1"))),
+  "gg nₗ¹ Born × two-loop: 1 TeV subset line wrong");
+for (const id of ["gg-double_virtual-0", "qqbar-two_loop_born-1", "qqbar-double_virtual-2"]) {
   check(/^Not complete at any other point: the 1 TeV event/.test(oneTeVGuard(milestone(id))), `${id}: borrows the 1 TeV hard-cross line`);
 }
 
