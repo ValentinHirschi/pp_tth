@@ -1,0 +1,24 @@
+[package]
+name = "q36"
+version = "0.2.0"
+edition = "2021"
+rust-version = "1.96"
+publish = false
+description = "Event-driven evaluator for 36 bare two-loop n_l^1 s-channel qqbar->ttH terms (HEPKit: Symbolica/Numerica only)"
+
+[dependencies]
+symbolica = { version = "~3.0.2", default-features = false, features = ["integer-gmp", "float-mpfr"] }
+serde_json = { version = "1", features = ["float_roundtrip"] }
+sha2 = { version = "=0.10.9", default-features = false }
+
+# same Symbolica revision as the repository's top-level Cargo.toml
+[patch.crates-io]
+symbolica = { git = "https://github.com/symbolica-dev/symbolica", rev = "4b15efef7baa286e41eddf02f72b1088eed0a26b" }
+numerica = { git = "https://github.com/symbolica-dev/symbolica", rev = "4b15efef7baa286e41eddf02f72b1088eed0a26b" }
+graphica = { git = "https://github.com/symbolica-dev/symbolica", rev = "4b15efef7baa286e41eddf02f72b1088eed0a26b" }
+
+[profile.release]
+debug = 0
+
+# standalone: not a member of the repository's top-level workspace
+[workspace]
