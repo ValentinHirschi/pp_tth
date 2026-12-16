@@ -1,0 +1,48 @@
+qqlive-core test selection (fixed before the first build of this revision; independent of any computed value)
+frozen_utc=2026-12-16T20:56:40Z
+event files: tests/events/A.nl1 B.nl1 (contract), C.nl1 D.nl1 E.nl1 (fresh::FRESH)
+  A sha256=4d3d0282752f8bc0decb4f02e60812bb521e6c66fc128404d5f44180f8b89b0c
+  B sha256=09f6382c6c3f52456cd9d04a7ac9bd4419477473809c139e74342885b6f21db7
+  C sha256=380f017660f74213ef43a5bf4ac9e185f6ccc3708ed9f059d6617c6ec7733103
+  D sha256=d28c01606c7762372275b4d6db60a94ea81ab6169ac691c8c69b8464205f169e
+  E sha256=e655ca78c4ae5769bde3a8736d17da4b27565c3ee69b2c80f7099f8652161614
+near-threshold fresh geometry (tests/vectors.rs near_threshold):
+  22:        FreshSpec { label: "T_sqrts480", sqrt_s_gev: 480, f3: 0.36666, f4: 0.36666, alpha: 0.8, phi: 1.2, orientation: 1, den: 1_000_000 },
+  23:        FreshSpec { label: "T_sqrts472", sqrt_s_gev: 472, f3: 0.36737, f4: 0.36737, alpha: 2.0, phi: -0.9, orientation: -1, den: 1_000_000_000 },
+tests/core.rs:
+  17:fn contract_bundle_and_constants() {
+  28:fn event_intake_strict() {
+  56:fn unphysical_refused() {
+  65:fn realize_a_b_and_fresh_exact_and_certified() {
+  98:fn orientation_flip_changes_only_y() {
+  141:fn synthetic_sum_complete_exact() {
+  166:fn synthetic_cancellation_is_exact() {
+  191:fn synthetic_refusals() {
+  212:fn synthetic_null_uncertainty_is_diagnostic_not_zero() {
+  223:fn validated_classification_needs_all_claims() {
+  240:fn packet_parser_strict() {
+  298:fn decimal_render_and_parse() {
+tests/vectors.rs:
+  117:fn vector_roundtrip_identity_both_orientations() {
+  141:fn vector_roundtrip_boosts_rotations_parity() {
+  165:fn vector_denominator_rounding_and_tolerance() {
+  187:fn vector_binary64_rationalization_reported() {
+  206:fn vector_physics_refusals() {
+  239:fn vector_text_and_option_refusals() {
+tests/groups.rs:
+  23:fn groups_exact_signed_sum_and_unauthenticated_status() {
+  71:fn groups_diagnostic_and_unavailable_uncertainty() {
+  159:fn groups_refusals() {
+tests/plumbing_timing.rs:
+  fn plumbing_timing_one_core() (#[ignore])
+tests/core.rs is byte-identical to the previous revision (12 tests).
+group callbacks in tests are fixtures (tests/common/mod.rs): decimals derived from sha256(event_sha:role) at run time, not physics.
+plumbing_timing is #[ignore]; run pinned to one CPU with vector files from 'qqlive-core to-vectors' (A first, C changed).
+tests/regressions.rs (added after review of this revision, after the selection above; the selection above is unchanged):
+  42:fn rel_err_bound_asymmetric_bins_ties_both_signs() {
+  152:fn tiny_component_events_realize_without_reparse() {
+  206:fn outside_normal_range_is_an_error_not_a_panic() {
+  251:fn vector_orientation_including_tiny_events() {
+  325:fn callback_order_and_errors() {
+  350:fn bundled_fresh_events_equal_frozen_construction() {
+  357:fn sum_status_is_labelled_as_claims() {
