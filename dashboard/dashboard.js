@@ -217,8 +217,18 @@ function viewNote(view) {
     return base + " · " + differing.length + " cells differ from the two-event ledger (marked under each card)" +
       (qualified ? "; nₗ¹ double virtual from the qualified combination " + (combinationRevision() || "release") + ", this event only" : "");
   }
-  return base + " · " + differing.length + " cells are complete at 500 GeV but not at 1 TeV, so the ledger keeps them " +
+  // v69 (review V67-O1): repeat "qualified" inline for the 500 GeV completions that carry a documented qualification.
+  const qualifiedCount = differing.filter(entry => entry.event.qualified).length;
+  return base + " · " + differing.length + " cells are complete at 500 GeV" + (qualifiedCount ? " (" + qualifiedCount + " qualified)" : "") +
+    " but not at 1 TeV, so the ledger keeps them " +
     [...new Set(differing.map(entry => statusNames[entry.event.ledger] || entry.event.ledger))].join(" or ").toLowerCase();
+}
+
+// The other-view line under a coverage cell; a qualified 500 GeV completion says so inline in both views (V67-O1).
+function otherViewText(event, view) {
+  if (event.status === event.ledger) return "";
+  return view === "archived" ? "Two-event ledger: " + statusNames[event.ledger]
+    : "At 500 GeV: " + statusNames[event.status] + (event.qualified ? ", qualified" : "");
 }
 
 function shownStatus(entry) {
@@ -237,10 +247,7 @@ function paintCoverageCell(entry) {
   if (coverageView === "archived" && event.qualified) contents.push(element("span", "status-qualified", "· qualified"));
   button.replaceChildren(...contents);
   const differs = event.status !== event.ledger;
-  let other = "";
-  if (differs) {
-    other = coverageView === "archived" ? "Two-event ledger: " + statusNames[event.ledger] : "At 500 GeV: " + statusNames[event.status];
-  }
+  const other = otherViewText(event, coverageView);
   entry.other.textContent = other;
   entry.other.hidden = !differs;
   const reason = ledgerReason(event);
@@ -283,8 +290,19 @@ function eventScopeBlock(record, event) {
     }
     if (links.childElementCount) block.append(links);
   }
-  block.append(element("p", "event-scope-guard", "Not complete at any other point: the 1 TeV event, other phase-space points and arbitrary-point evaluation stay open."));
+  block.append(element("p", "event-scope-guard", oneTeVGuard(record)));
   return block;
+}
+
+// v69: at 1 TeV only the one-loop × one-loop hard cross of the nₗ¹ double virtual is public (503a5c3b, method only), read
+// from the cell's own sources; the coefficient and every other point stay open.
+function oneTeVGuard(record) {
+  const source = record?.observable === "double_virtual" && record.flavour === "n_l^1" &&
+    (record.source_ids || []).includes("hard-cross-readme") ? sourceById?.get("hard-cross-readme") : null;
+  if (!source) return "Not complete at any other point: the 1 TeV event, other phase-space points and arbitrary-point evaluation stay open.";
+  return "Not complete at any other point. At 1 TeV only the one-loop × one-loop hard cross is public (" +
+    String(source.revision || "").slice(0, 8) + ", μ = mₜ evaluated, μ² = 1 GeV² by analytic transport); the two-loop part, " +
+    "other phase-space points and arbitrary-point evaluation stay open.";
 }
 
 function selectCoefficient(record, button, fromClick) {
@@ -443,6 +461,16 @@ function liveredScope(id, livered) {
   return null;
 }
 
+// v69 (review V67-O2): the sector-127 figure is CPU time only when the LiveRed runtime chart, titled in CPU-s per point,
+// records a sector-127 bar with exactly that total; otherwise the unit stays as written.
+function s127CpuBasis(kpi, livered) {
+  const chart = livered?.runtime_chart;
+  const value = Number.parseFloat(kpi?.value);
+  if (!chart || !/CPU-s/.test(chart.title || "") || !Number.isFinite(value)) return false;
+  const group = (chart.groups || []).find(item => item.id === "s127");
+  return Boolean(group && (group.bars || []).some(bar => bar.total === value));
+}
+
 function pillarTimingScope(pillar, livered) {
   if (pillar.id !== "livered-symbolica") return null;
   const scope = liveredScope("livered-t1", livered);
@@ -477,6 +505,22 @@ function timingRows(channel, data) {
         "one thread, one walk to the archived point; a component of a point evaluation",
       sources: stage.source_ids || []});
   }
+  // v69: the published two-event bundle of the nₗ¹ one-loop × one-loop hard cross (503a5c3b): one run covers both events,
+  // both channels and both scales, so it is shown as that run and never divided per point, event or channel.
+  const crossRun = find("hard-cross-cost", "run.sh · both events in one run, both channels, both scales");
+  const crossCpu = crossRun && crossRun.stage.measurements.find(item => item.label === "run.sh · both events in one run, both channels, both scales" && item.kind === "cpu");
+  const crossWall = crossRun && crossRun.stage.measurements.find(item => item.label === "run.sh · both events in one run, both channels, both scales" && item.kind === "wall");
+  if (crossCpu && crossWall) {
+    const build = kind => crossRun.stage.measurements.find(item => /^build\.sh/.test(item.label) && item.kind === kind);
+    const buildCpu = build("cpu"), buildWall = build("wall");
+    rows.push({id: "hard-cross-" + channel, kind: "measured", label: "nₗ¹ one-loop × one-loop hard cross · 500 GeV calibration + 1 TeV, gg and q q̄ in one run",
+      value: formatSeconds(crossCpu.value) + " s CPU / " + formatSeconds(crossWall.value) + " s wall per two-event run",
+      short: "two-event bundle, never a per-point time",
+      detail: "one table-generation run of both events, both channels and both scales (μ = mₜ evaluated, μ² = 1 GeV² by analytic transport); " +
+        (buildCpu && buildWall ? "cold build " + formatSeconds(buildCpu.value) + " s CPU / " + formatSeconds(buildWall.value) + " s wall separate; " : "") +
+        "one-loop × one-loop only, no two-loop part",
+      sources: crossRun.stage.source_ids || []});
+  }
   const oneLoopShort = find("nearby-amplitude", "Shortest full real-path event");
   const oneLoopLong = find("nearby-amplitude", "Longest full real-path event");
   if (oneLoopShort && oneLoopLong) {
@@ -497,8 +541,11 @@ function timingRows(channel, data) {
     }
     const s127 = kpi("livered-s127");
     if (s127) {
+      const cpu = s127CpuBasis(s127, livered);
       rows.push({id: "livered-s127", kind: "conditional", internal: true, label: s127.kicker.replace(/^LiveRed · /, "LiveRed · gg nₗ¹ ") + " (Md5b063bf99) · single-input test",
-        value: s127.value + " at one input", short: "one archived input, surrogate seeds; not a rate", detail: s127.secondary + "; rule evaluation + F256 push. " + (liveredScope("livered-s127", livered) || "Scope: one sector at one archived input, not a rate.")});
+        value: (cpu ? s127.value.replace(" s/pt", " CPU-s/pt") : s127.value) + " at one input", short: "one archived input, surrogate seeds; not a rate",
+        detail: s127.secondary + "; rule evaluation + F256 push" + (cpu ? "; CPU seconds, as recorded in the LiveRed runtime chart (CPU-s per point)" : "") + ". " +
+          (liveredScope("livered-s127", livered) || "Scope: one sector at one archived input, not a rate.")});
     }
     const flow = (livered.pipeline_stages || []).find(item => /RustFlow/.test(item.stage));
     if (flow) {
@@ -2079,10 +2126,20 @@ function progressCard(remaining) {
       " partial, ", element("strong", "", count(states["not started"])), " not started");
     card.append(families);
   }
-  const revision = snapshot.snapshot.revision ? " at " + String(snapshot.snapshot.revision).slice(0, 7) : "";
-  card.append(element("p", "summary-note", "Counted graph by graph from public releases on origin/main" + revision +
-    "; the nₗ² cells are complete and not counted in graphs. Graph counts are never contributions."));
+  card.append(element("p", "summary-note", countRevisionNote(snapshot.snapshot.revision, remaining.families?.as_of?.origin_main)));
   return card;
+}
+
+// v69 (review V67-O3): the footer separates the latest science revision from the last revision that moved a graph count.
+function countRevisionNote(science, counted) {
+  const short = value => String(value).slice(0, 8);
+  let basis = "Counted graph by graph from public releases on origin/main";
+  if (counted && science && counted !== science) {
+    basis += ", as of " + short(counted) + " (last count change); later science up to " + short(science) + " moves no graph";
+  } else if (counted || science) {
+    basis += " at " + short(counted || science);
+  }
+  return basis + "; the nₗ² cells are complete and not counted in graphs. Graph counts are never contributions.";
 }
 
 function approachesCard(strategy) {

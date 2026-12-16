@@ -825,10 +825,15 @@ class LiveRedSchema(unittest.TestCase):
             generate.build_livered(bad, self.drawings)
 
 
-class DashboardV68(unittest.TestCase):
-    """Dashboard v68: record of the method-only benchmark df713e48 (four analytic one-mass two-loop masters at one fixed
-    spacelike point; no graph, bank, event or transport credit), the counts, inventories, their as_of stamps and history
-    staying at the v66 recount of 78b22701.
+class DashboardV69(unittest.TestCase):
+    """Dashboard v69: record of two method releases, 503a5c3b (nₗ¹ one-loop × one-loop hard cross at the stored 1 TeV
+    event, per light flavour, μ = mₜ evaluated and μ² = 1 GeV² by analytic transport) and a38d966f (conditional gg FamId
+    D3009 regression: replay of a stored reduction, D3009 exact against a historical shared-input reference, D1314
+    modular), neither moving a graph; the counts, inventories, their as_of stamps and history stay at the v66 recount of
+    78b22701.
+
+    v68: record of the method-only benchmark df713e48 (four analytic one-mass two-loop masters at one fixed
+    spacelike point; no graph, bank, event or transport credit).
 
     v66: recount of 78b22701 (+7 n_l^0 graphs in one release since 8603879a, all not started -> complete:
     2,935 / 4,482 = 65.5%, open 1,547; the bank9 graphs q q-bar D608, D618 (M57ae364f57) and D611, D619 (M1419379e1b) and gg D2694
@@ -837,9 +842,13 @@ class DashboardV68(unittest.TestCase):
     extraction, no physical sums), as_of stamps not ahead of the commit, the v65 n_l^1 combined double virtual at 500 GeV preserved,
     and every certified headline unchanged."""
 
-    REVISION = "df713e482119cd9cef4ef01ea2789f56aa46e6f0"  # science revision recorded (v68, method only)
+    REVISION = "a38d966febd12d065500c2386fbd244a2adc7217"  # science revision recorded (v69, two method releases)
+    CROSS = "503a5c3bd3480669aef17515ed349cea353e9dd1"  # nₗ¹ one-loop × one-loop hard cross at 1 TeV (v69)
+    ANALYTIC = "df713e482119cd9cef4ef01ea2789f56aa46e6f0"  # four analytic masters (v68, method only)
     COUNT = "78b22701685f146ab3b0193ca6c8c2a45b0f1474"  # last commit that moved a graph count (v66)
     METHOD_PACKAGE = "benchmarks/analytic-four-masters"
+    CROSS_PACKAGE = "benchmarks/nl1-1tev-hard-one-loop-cross"
+    FAMID_PACKAGE = "benchmarks/gg-famid-d3009-regression"
     V65_SCIENCE = "8603879a5959237a2a2ed0b19e977650368f10c6"
     V64_COUNT = "bfee8d2e4cdb336afbb43ccd86118f0d82980b38"
     DV_PACKAGE = "benchmarks/nl1-archived500-double-virtual"
@@ -869,14 +878,18 @@ class DashboardV68(unittest.TestCase):
         self.assertEqual(self.pillars["public-graphs"]["status_label"], "Public · 78b22701")
         sources = {s.get("path"): s.get("revision") for s in catalogue["sources"]}
         for f in ("README.md", "expected/outputs.sha256"):
-            self.assertEqual(sources[f"{self.METHOD_PACKAGE}/{f}"], self.REVISION)
+            self.assertEqual(sources[f"{self.METHOD_PACKAGE}/{f}"], self.ANALYTIC)
+        for f in ("README.md", "targets.json", "results/authors_1tev.json", "results/archived500.json"):
+            self.assertEqual(sources[f"{self.CROSS_PACKAGE}/{f}"], self.CROSS)
+        for f in ("README.md", "00_criteria_freeze.json"):
+            self.assertEqual(sources[f"{self.FAMID_PACKAGE}/{f}"], self.REVISION)
         for pkg, commit, *_ in self.RELEASES:
             self.assertTrue(sources[f"{pkg}/README.md"].startswith(commit))
         for f in ("README.md", "results.json"):
             self.assertEqual(sources[f"{self.DV_PACKAGE}/{f}"], self.V65_SCIENCE)
         stamps = [self.families["as_of"], pipeline["as_of"]] + [
             json.loads((self.root / "remaining" / f"{c}.json").read_bytes())["as_of"] for c in ("gg-two_loop_born-0", "qqbar-two_loop_born-0")]
-        self.assertTrue(all(s["origin_main"] == self.COUNT for s in stamps))  # v68 moves no graph: stamps stay at v66
+        self.assertTrue(all(s["origin_main"] == self.COUNT for s in stamps))  # v68 and v69 move no graph: stamps stay at v66
         self.assertEqual(len({s["utc"] for s in stamps}), 1)
         self.assertGreater(self.livered["updated_utc"], stamps[0]["utc"])
         science = subprocess.run(["git", "-C", str(self.root), "log", "-1", "--format=%cI", self.REVISION], capture_output=True, text=True)
@@ -987,9 +1000,12 @@ class DashboardV68(unittest.TestCase):
         self.assertEqual([i["id"] for i in items if i["status"] == "active"],
                          ["active-m0d83a1568c-remaining-38", "active-m8fe7e9b8b1-remaining-54-and-block-223"])
         linked = {link["label"] for i in items if i["status"] == "public" for link in i.get("links", [])}
-        self.assertEqual(({c for _, c, *_ in self.RELEASES} | {"8603879a", "bfee8d2e", "df713e48"}) - linked, set())
-        self.assertEqual(items[0]["id"], "public-df713e48-analytic-four-masters")
+        self.assertEqual(({c for _, c, *_ in self.RELEASES} | {"8603879a", "bfee8d2e", "df713e48", "503a5c3b", "a38d966f"}) - linked, set())
+        self.assertEqual([i["id"] for i in items[:3]], ["public-a38d966f-famid-d3009-regression", "public-503a5c3b-hard-cross-1tev",
+                                                        "public-df713e48-analytic-four-masters"])
         self.assertNotIn("public-e1832241-frontf-waves3-4-part3-34", self.items)
+        self.assertNotIn("public-9638c682-m8fe7-m5a08-3", self.items)  # v69: the two oldest nₗ⁰ rows give way
+        self.assertNotIn("public-2080230e-symanzik-wave6-mdb2f-2", self.items)
         self.assertNotIn("public-d8bb35ae-symanzik-wave5-shared-pole-15", self.items)
         d = self.items["public-78b22701-bank9-m57ae-m14193-7"]
         for value in ("60 / 60 negative", "2,928 → 2,935 / 4,482 = 65.5%", "196 / 214 unchanged", "not physical precision",
@@ -1022,8 +1038,8 @@ class DashboardV68(unittest.TestCase):
         checks = {c["id"]: c for c in self.data["checks"]}
         sources = {s["id"]: s for s in self.data["sources"]}
         for sid, path in (("analytic-four-readme", "README.md"), ("analytic-four-outputs", "expected/outputs.sha256")):
-            self.assertEqual(sources[sid]["revision"], self.REVISION)
-            self.assertTrue(sources[sid]["url"].endswith(f"/blob/{self.REVISION}/{self.METHOD_PACKAGE}/{path}"))
+            self.assertEqual(sources[sid]["revision"], self.ANALYTIC)
+            self.assertTrue(sources[sid]["url"].endswith(f"/blob/{self.ANALYTIC}/{self.METHOD_PACKAGE}/{path}"))
             self.assertEqual(sources[sid]["date"], "2026-12-16")
         cost = stages["analytic-four-cost"]
         self.assertEqual(cost["stage"], "Master integrals")
@@ -1049,12 +1065,12 @@ class DashboardV68(unittest.TestCase):
                 self.assertIn(value, row["scope"])
         row = self.items["public-df713e48-analytic-four-masters"]
         self.assertEqual((row["status"], row["utc"]), ("public", "2026-12-16T03:56:09Z"))
-        self.assertEqual(row["links"], [{"label": "df713e48", "url": self.COMMIT + self.REVISION}])
+        self.assertEqual(row["links"], [{"label": "df713e48", "url": self.COMMIT + self.ANALYTIC}])
         for value in ("Method only, no graph, bank, event or transport credit", "ε⁻⁴…ε³", "structural zeros",
                       "185 CPU-s / 99.9 s wall (-j3, dependencies prefetched)", "14.5 CPU-s / 15.1 s wall", "kept separate",
                       "not a tt̄H phase-space point", "2,935 / 4,482 unchanged"):
             self.assertIn(value, row["summary"])
-        science = subprocess.run(["git", "-C", str(self.root), "log", "-1", "--format=%cI", self.REVISION], capture_output=True, text=True)
+        science = subprocess.run(["git", "-C", str(self.root), "log", "-1", "--format=%cI", self.ANALYTIC], capture_output=True, text=True)
         if science.returncode == 0:
             self.assertEqual(row["utc"], science.stdout.strip().replace("+00:00", "Z"))
         # No credit: no milestone, census, critical-path, pipeline or pillar text cites the method package.
@@ -1062,6 +1078,115 @@ class DashboardV68(unittest.TestCase):
                            self.livered["critical_path"], self.families], ensure_ascii=False)
         self.assertNotIn("analytic-four", text)
         self.assertNotIn("df713e48", text)
+
+    def test_hard_cross_1tev_entry(self):
+        """v69: 503a5c3b in the timing archive (two-event bundle as published), the validation archive and the nₗ¹ double
+        virtual cells, channels separate, μ = mₜ evaluated and μ² = 1 GeV² by analytic transport only, mixed term inside
+        once, no two-loop or double-virtual promotion."""
+        stages = {s["id"]: s for s in self.data["stages"]}
+        checks = {c["id"]: c for c in self.data["checks"]}
+        sources = {s["id"]: s for s in self.data["sources"]}
+        for sid, path in (("hard-cross-readme", "README.md"), ("hard-cross-targets", "targets.json"),
+                          ("hard-cross-1tev", "results/authors_1tev.json"), ("hard-cross-500", "results/archived500.json")):
+            self.assertTrue(sources[sid]["url"].endswith(f"/blob/{self.CROSS}/{self.CROSS_PACKAGE}/{path}"))
+            self.assertEqual(sources[sid]["date"], "2026-12-16")
+        cost = stages["hard-cross-cost"]
+        got = {(m["label"].split(" ·")[0], m["kind"]): m["value"] for m in cost["measurements"]}
+        self.assertEqual(got, {("build.sh", "cpu"): 1026, ("build.sh", "wall"): 331, ("rebuild after a source edit", "cpu"): 17,
+                               ("rebuild after a source edit", "wall"): 7, ("run.sh", "cpu"): 6.1, ("run.sh", "wall"): 3.4})
+        for value in ("Two-event bundle", "never divided into a per-event, per-channel or per-point time", "never added",
+                      "not throughput claims"):
+            self.assertIn(value, cost["scope"])
+        targets = {"qqbar": {"S1_native": -1.9998443660320712e-7, "S2_transport": -1.8782782664821395e-5},
+                   "gg": {"S1_native": -1.2272131806014235e-8, "S2_transport": 1.0270335840519559e-6}}
+        pkg = HERE.parents[1] / self.CROSS_PACKAGE
+        if (pkg / "targets.json").is_file():
+            frozen = json.loads((pkg / "targets.json").read_bytes())["events"]["authors_1tev"]
+            self.assertEqual({ch: {k: v["central"] for k, v in s.items()} for ch, s in frozen.items()}, targets)
+        check = checks["hard-cross-controls"]
+        self.assertEqual(check["kind"], "internal")
+        values = {m["label"]: m["value"] for m in check["measurements"]}
+        for ch, name in (("qqbar", "q q̄"), ("gg", "gg")):
+            self.assertEqual(values[f"1 TeV · {name} · μ = mₜ (fixture scale μ² = 30625 GeV²)"], targets[ch]["S1_native"])
+            self.assertEqual(values[f"1 TeV · {name} · μ² = 1 GeV² (analytic (μ²)^ε transport only)"], targets[ch]["S2_transport"])
+        self.assertEqual((values["1 TeV · q q̄ · μ = mₜ · quoted error (conditional linear envelope)"],
+                          values["1 TeV · gg · μ² = 1 GeV² · quoted error (conditional linear envelope)"]), (3.44e-17, 1.29e-14))
+        self.assertEqual(values["1 TeV · gg · published nₗnₕ mixed term already inside once, μ = mₜ (never add again)"], -5.70821702660174e-09)
+        self.assertEqual((values["Gates enforced by verify.sh (both events)"], values["In-memory negative tests, each rejected"]), (88, 15))
+        for value in ("not a second evaluation", "inside the result exactly once", "not standard deviations",
+                      "calibrates the implementation and is not an independent 1 TeV", "share the stored finite colour vectors"):
+            self.assertIn(value, check["scope"])
+        for row in (cost, check):
+            self.assertIn("30625 GeV²", row["event"])
+            for value in ("Not a two-loop term", "not the full double virtual", "no IBP reduction", "no master integrals",
+                          "no boundary values", "no numerical master transport", "no graph, master or event credit", "2,935 / 4,482 unchanged"):
+                self.assertIn(value, row["scope"])
+        for value in ("(16π²)⁻²", "16 helicities", "no initial-state average", "no factor nₗ = 5", "never added"):
+            self.assertIn(value, check["convention"])
+        ms = {m["id"]: m for m in self.data["milestones"]}
+        for cell, ch, name in (("gg-double_virtual-1", "gg", "gg"), ("qqbar-double_virtual-1", "qqbar", "q q̄")):
+            m = ms[cell]
+            self.assertEqual(m["status"], "open")  # no double-virtual promotion
+            self.assertIn("At the 1 TeV event only the one-loop × one-loop hard cross per light flavour is public (503a5c3b", m["summary"])
+            self.assertIn("so the coefficient stays open at 1 TeV", m["summary"])
+            self.assertIn("public at the archived 500 GeV event only (8603879a", m["summary"])
+            own = [x for x in m["measurements"] if x["label"].startswith("1 TeV · ") and "hard" not in x["label"]
+                   and "Dₗₕ" not in x["label"]]
+            self.assertTrue(own and all(x["label"].startswith(f"1 TeV · {name} · ") for x in own))  # channels kept separate
+            self.assertEqual([x["value"] for x in own if x["kind"] == "other"][:2], [targets[ch]["S1_native"], targets[ch]["S2_transport"]])
+        row = self.items["public-503a5c3b-hard-cross-1tev"]
+        self.assertEqual((row["status"], row["utc"]), ("public", "2026-12-16T04:40:48Z"))
+        self.assertEqual(row["links"], [{"label": "503a5c3b", "url": self.COMMIT + self.CROSS}])
+        for value in ("per light flavour", "q q̄ and gg separate", "−1.9998443660e−7 (q q̄)", "−1.2272131806e−8 (gg)",
+                      "only from exact analytic (μ²)^ε transport", "already inside once", "a two-event bundle, never a per-point time",
+                      "6.1 CPU-s / 3.4 s wall", "Not two-loop and not the full double virtual", "2,935 / 4,482 unchanged",
+                      "the 1 TeV coefficient stays open"):
+            self.assertIn(value, row["summary"])
+        when = subprocess.run(["git", "-C", str(self.root), "log", "-1", "--format=%cI", self.CROSS], capture_output=True, text=True)
+        if when.returncode == 0:
+            self.assertEqual(row["utc"], when.stdout.strip().replace("+00:00", "Z"))
+
+    def test_famid_d3009_entry(self):
+        """v69: a38d966f in the validation archive and the timeline as a conditional regression: replay, not solving,
+        D3009 exact against a historical shared-input reference, D1314 modular, structural counts apart from graph counts."""
+        check = {c["id"]: c for c in self.data["checks"]}["famid-d3009-controls"]
+        sources = {s["id"]: s for s in self.data["sources"]}
+        for sid, path in (("famid-d3009-readme", "README.md"), ("famid-d3009-criteria", "00_criteria_freeze.json")):
+            self.assertTrue(sources[sid]["url"].endswith(f"/blob/{self.REVISION}/{self.FAMID_PACKAGE}/{path}"))
+        self.assertEqual(check["kind"], "internal")
+        counts = {m["label"]: m["value"] for m in check["measurements"]}
+        self.assertEqual(counts, {"Probe cells replayed (548 × 50 × 3 fresh primes)": 82200, "D3009 active masters, exact on every tier": 23,
+                                  "D3009 structural zeros (27 present-zero, 44 absent)": 71, "D3009 signed words (exact projection)": 213,
+                                  "D1314 signed words (modular projection at the probes only)": 548, "Tests (release, offline, locked)": 41})
+        self.assertTrue(all(m["kind"] == "count" for m in check["measurements"]))  # no timing or value is claimed
+        for value in ("Replay, not solving", "Conditional regression only", "historical, disclosed, non-blind", "procedural",
+                      "structural master counts of one graph, not graph counts", "no published timing",
+                      "no bank, master, event or graph credit", "2,935 / 4,482 unchanged, 1,547 open nₗ⁰", "No all-cell IBP proof"):
+            self.assertIn(value, check["scope"])
+        self.assertNotIn("famid-d3009", json.dumps([s["source_ids"] for s in self.data["stages"]]))  # no timing entry
+        row = self.items["public-a38d966f-famid-d3009-regression"]
+        self.assertEqual((row["status"], row["utc"]), ("public", "2026-12-16T04:58:36Z"))
+        self.assertEqual(row["links"], [{"label": "a38d966f", "url": self.COMMIT + self.REVISION}])
+        for value in ("82,200 / 82,200 cells", "23 active masters", "71 structural zeros", "D1314 at the probes only (modular)",
+                      "Replay, not solving", "not blind", "procedural", "41 / 41 tests", "No published timing",
+                      "2,935 / 4,482 unchanged, 1,547 open nₗ⁰"):
+            self.assertIn(value, row["summary"])
+
+    def test_v69_no_count_or_credit_moves(self):
+        """Neither v69 release moves a count, a state or a headline: no census, critical-path, pillar or pipeline text cites
+        them, the public total stays 2,935 / 4,482 with 1,547 open nₗ⁰, and the 500 GeV qualification is kept."""
+        text = json.dumps([self.data["remaining"], self.livered["programme_progress"], self.livered["critical_path"], self.families],
+                          ensure_ascii=False)
+        for marker in ("503a5c3b", "a38d966f", "hard-cross", "famid-d3009"):
+            self.assertNotIn(marker, text)
+        status = {m["id"]: m["status"] for m in self.data["milestones"]}
+        expected = {"complete": ["two_loop_born-2", "one_loop_square-2", "one_loop_square-1", "one_loop_square-0", "double_virtual-2"],
+                    "partial": ["two_loop_born-1", "two_loop_born-0"], "open": ["double_virtual-1", "double_virtual-0"]}
+        self.assertEqual(status, {f"{ch}-{cell}": state for state, cells in expected.items() for cell in cells for ch in ("gg", "qqbar")})
+        nl1 = next(c for c in self.data["livered"]["critical_path"]["components"] if c["id"] == "double-virtual-nl1")
+        self.assertIn("COMPLETE at the archived 500 GeV event only", nl1["scope"])
+        s = self.data["livered"]["critical_path"]["summary"]
+        self.assertEqual((s["complete"], s["graphs"], s["open"]), (2935, 4482, 1547))
 
     def test_certified_headlines_untouched(self):
         d = self.pillars["d0937-closure"]
@@ -1135,7 +1260,7 @@ class CriticalPathV50(unittest.TestCase):
         self.assertEqual((sum(cells), sum(c["total"]["count"] for c in self.data["remaining"]["cells"])), (2935, 4482))
         pillar = next(p for p in self.data["livered"]["programme_progress"]["pillars"] if p["id"] == "public-graphs")
         self.assertEqual((pillar["metric"], pillar["percent_text"]), ("2,935 / 4,482", "65.5%"))
-        self.assertEqual(self.data["snapshot"]["revision"], DashboardV68.REVISION)
+        self.assertEqual(self.data["snapshot"]["revision"], DashboardV69.REVISION)
 
     def test_six_components(self):
         comps = {c["id"]: c for c in self.cp["components"]}

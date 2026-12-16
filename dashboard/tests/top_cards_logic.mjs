@@ -106,7 +106,9 @@ check(qq["transport-qqbar"]?.value === "0.809 s wall / 0.617 s CPU warm", "q q̄
 check(gg["livered-t1"]?.kind === "conditional" && gg["livered-t1"].value === "47.025 CPU-s/pt median" && /60\.406 CPU-s\/pt mean/.test(gg["livered-t1"].detail) &&
   /n = 7 warm sampled points at 473–2,400 GeV/.test(gg["livered-t1"].detail) && /sector 255 of the planar T1 family, graphs D0935 \+ D0936/.test(gg["livered-t1"].detail) &&
   /not a gg channel rate and not a full two-loop amplitude/.test(gg["livered-t1"].detail) && /one sector/.test(gg["livered-t1"].label), "LiveRed T1 row wrong");
-check(gg["livered-s127"]?.kind === "conditional" && gg["livered-s127"].value === "41.64 s/pt at one input" &&
+// v69 (review V67-O2): the sector-127 figure states its CPU basis inline, from the CPU-s runtime chart.
+check(gg["livered-s127"]?.kind === "conditional" && gg["livered-s127"].value === "41.64 CPU-s/pt at one input" &&
+  /CPU seconds, as recorded in the LiveRed runtime chart/.test(gg["livered-s127"].detail) &&
   /single-input surrogate test, not a rate across events/.test(gg["livered-s127"].detail) && /26 surrogate seed words/.test(gg["livered-s127"].detail),
   "LiveRed sector-127 row wrong");
 check(/actual end-to-end run · gg and q q̄ together/.test(gg["one-loop-gg"]?.label) && /not split per channel; one loop only/.test(gg["one-loop-gg"].detail),
@@ -116,6 +118,45 @@ check(gg["rustflow-transport"]?.kind === "conditional" && /4\.53 s/.test(gg["rus
 check(!qq["livered-t1"] && qq["livered-none-qqbar"]?.kind === "unmeasured", "q q̄ card borrows a gg LiveRed timing");
 const bare = timingRows("gg", {...data, livered: undefined});
 check(!bare.some(row => /^livered|^rustflow/.test(row.id)), "LiveRed rows shown without the LiveRed block");
+
+// v69: the published two-event bundle of the nₗ¹ one-loop × one-loop hard cross (503a5c3b), in both cards, never per point.
+for (const [channel, rows] of [["gg", gg], ["qqbar", qq]]) {
+  const row = rows["hard-cross-" + channel];
+  check(row?.kind === "measured" && row.value === "6.1 s CPU / 3.4 s wall per two-event run" && row.short === "two-event bundle, never a per-point time" &&
+    /cold build 1,026 s CPU \/ 331 s wall separate/.test(row.detail) && /no two-loop part/.test(row.detail) && /analytic transport/.test(row.detail) &&
+    row.sources?.[0] === "hard-cross-readme", `${channel}: hard-cross two-event row wrong (${JSON.stringify(row)})`);
+}
+const noCross = {...data, stages: data.stages.filter(stage => stage.id !== "hard-cross-cost")};
+check(!timingRows("gg", noCross).some(row => /^hard-cross/.test(row.id)), "hard-cross row shown without its timing record");
+const {s127CpuBasis, otherViewText, countRevisionNote, oneTeVGuard} = context;
+check([s127CpuBasis, otherViewText, countRevisionNote, oneTeVGuard].every(item => typeof item === "function"), "a v69 helper is not a top-level function");
+const s127 = data.livered.kpis.find(item => item.id === "livered-s127");
+check(s127CpuBasis(s127, data.livered) === true, "sector-127 CPU basis not found in the runtime chart");
+check(s127CpuBasis({...s127, value: "41.7 s/pt"}, data.livered) === false, "sector-127 CPU basis claimed without a matching bar");
+check(s127CpuBasis(s127, {...data.livered, runtime_chart: {...data.livered.runtime_chart, title: "Per-point runtime (s / point)"}}) === false,
+  "sector-127 CPU basis claimed without a CPU-s chart");
+const qualifiedEvent = {status: "complete", ledger: "open", qualified: true}, censusEvent = {status: "complete", ledger: "partial", qualified: false};
+check(otherViewText(qualifiedEvent, "ledger") === "At 500 GeV: Complete, qualified", "qualified not repeated inline in the ledger view");
+check(otherViewText(censusEvent, "ledger") === "At 500 GeV: Complete", "unqualified cell marked qualified");
+check(otherViewText(qualifiedEvent, "archived") === "Two-event ledger: Open", "archived-view other line changed");
+check(otherViewText({status: "open", ledger: "open"}, "ledger") === "", "other line shown without a difference");
+const science = data.snapshot.revision, counted = data.remaining.families.as_of.origin_main;
+const footer = countRevisionNote(science, counted);
+report.footer = footer;
+check(counted.startsWith("78b22701") && /as of 78b22701 \(last count change\); later science up to a38d966f moves no graph/.test(footer) &&
+  /Graph counts are never contributions\.$/.test(footer), "footer does not separate the count revision from the latest science");
+check(countRevisionNote(science, science) === "Counted graph by graph from public releases on origin/main at a38d966f; the nₗ² cells are complete and not counted in graphs. Graph counts are never contributions.",
+  "footer for a counting science revision wrong");
+check(/the 1 TeV event, other phase-space points/.test(oneTeVGuard(milestone("gg-double_virtual-1"))), "1 TeV guard without sources must stay generic");
+vm.runInContext("sourceById = new Map(" + JSON.stringify(data.sources.map(source => [source.id, source])) + ");", context);
+for (const id of ["gg-double_virtual-1", "qqbar-double_virtual-1"]) {
+  const guard = oneTeVGuard(milestone(id));
+  check(/At 1 TeV only the one-loop × one-loop hard cross is public \(503a5c3b, μ = mₜ evaluated, μ² = 1 GeV² by analytic transport\); the two-loop part/.test(guard),
+    `${id}: 1 TeV guard wrong (${guard})`);
+}
+for (const id of ["gg-double_virtual-0", "gg-two_loop_born-1", "qqbar-double_virtual-2"]) {
+  check(/^Not complete at any other point: the 1 TeV event/.test(oneTeVGuard(milestone(id))), `${id}: borrows the 1 TeV hard-cross line`);
+}
 
 report.failures = failures;
 console.log(JSON.stringify(report, null, 1));

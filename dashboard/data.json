@@ -2,8 +2,8 @@
   "schema_version": 1,
   "snapshot": {
     "date": "2026-12-16",
-    "timestamp": "2026-12-16T03:56:09Z",
-    "revision": "df713e482119cd9cef4ef01ea2789f56aa46e6f0",
+    "timestamp": "2026-12-16T04:58:36Z",
+    "revision": "a38d966febd12d065500c2386fbd244a2adc7217",
     "repository": "https://github.com/ValentinHirschi/pp_tth",
     "scope": "Finite NNLO double-virtual QCD contribution to gg and qq̄ → tt̄H, resolved by nₗ with one massive top. The physical five-flavour result weights the constant, linear and quadratic coefficients by 1, 5 and 25. Coverage refers to the stated events and schemes."
   },
@@ -656,7 +656,7 @@
       "flavour": "n_l^1",
       "observable": "double_virtual",
       "status": "open",
-      "summary": "The nₗnₕ subcoefficient is complete through finite order in 't Hooft-Veltman and CDR at both events, with its Born interference and one-loop cross tabulated separately. All 443 single-light Born–two-loop graphs are public and their finite hard remainder H^(2,gg,nₗ¹) is public at the archived 500 GeV event only; the combined linear coefficient (Born–two-loop plus one-loop square) is public at the archived 500 GeV event only (8603879a: minimal Becher–Neubert hard coefficient and bare and UV-renormalized Laurent sums ε⁻⁴…ε⁰ at μ² = 1 GeV² and μ = mₜ, per light flavour with a unit Higgs–top vertex, checked against an independent holdout). It is not released at the 1 TeV event, so the full linear coefficient stays open.",
+      "summary": "The nₗnₕ subcoefficient is complete through finite order in 't Hooft-Veltman and CDR at both events, with its Born interference and one-loop cross tabulated separately. All 443 single-light Born–two-loop graphs are public and their finite hard remainder H^(2,gg,nₗ¹) is public at the archived 500 GeV event only; the combined linear coefficient (Born–two-loop plus one-loop square) is public at the archived 500 GeV event only (8603879a: minimal Becher–Neubert hard coefficient and bare and UV-renormalized Laurent sums ε⁻⁴…ε⁰ at μ² = 1 GeV² and μ = mₜ, per light flavour with a unit Higgs–top vertex, checked against an independent holdout). It is not released at the 1 TeV event, so the full linear coefficient stays open. At the 1 TeV event only the one-loop × one-loop hard cross per light flavour is public (503a5c3b, method only, gg): −1.2272131806014235e−8 GeV⁻² at μ = mₜ (the stored fixture scale) and +1.0270335840519559e−6 GeV⁻² at μ² = 1 GeV² by exact analytic (μ²)^ε transport only, with the published nₗnₕ mixed term already inside once. It is not the two-loop part, so the coefficient stays open at 1 TeV.",
       "scope": "One massive top. For nₗ = 5 and nₕ = 1 the mixed term has weight 5 inside the homogeneous quadratic flavour sum. The full fixed-flavour one-loop square already contains its light–heavy cross. The separately tabulated HV gg light–heavy one-loop cross reaches ε¹ in bare, five-flavour UV and minimal-hard schemes at both events. Release 40f257e adds the same isolated cross at ε¹ in CDR, bare = minimal hard and five-flavour UV, at both events and both scales; at that release its primary-scale radii were conditional on the then-unmeasured HV ε² numerator holdout. Release c0dc098 measured that holdout (coherent c V₂ shift 5.7 × 10⁻⁶ and 1.6 × 10⁻⁹ of the HV UV radius) and keeps the released radii. The complete mixed double virtual remains known through ε⁰. The full CDR one-loop square |M₁|² at ε¹ is not part of the CDR cross release.",
       "measurements": [
         {
@@ -682,6 +682,36 @@
           "kind": "other",
           "unit": "GeV⁻²",
           "value": -9.542749673787538e-06
+        },
+        {
+          "label": "1 TeV · gg · μ = mₜ (fixture scale μ² = 30625 GeV²)",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": -1.2272131806014235e-08
+        },
+        {
+          "label": "1 TeV · gg · μ = mₜ · quoted error (conditional linear envelope)",
+          "kind": "accuracy",
+          "unit": "GeV⁻² absolute",
+          "value": 3.65e-15
+        },
+        {
+          "label": "1 TeV · gg · μ² = 1 GeV² (analytic (μ²)^ε transport only)",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": 1.0270335840519559e-06
+        },
+        {
+          "label": "1 TeV · gg · μ² = 1 GeV² · quoted error (conditional linear envelope)",
+          "kind": "accuracy",
+          "unit": "GeV⁻² absolute",
+          "value": 1.29e-14
+        },
+        {
+          "label": "1 TeV · gg · published nₗnₕ mixed term already inside once, μ = mₜ (never add again)",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": -5.70821702660174e-09
         }
       ],
       "source_ids": [
@@ -701,7 +731,10 @@
         "v2h-product",
         "gg-nl1-443-finite-remainder-readme",
         "nl1-archived500-dv-readme",
-        "nl1-archived500-dv-results"
+        "nl1-archived500-dv-results",
+        "hard-cross-readme",
+        "hard-cross-targets",
+        "hard-cross-1tev"
       ]
     },
     {
@@ -1145,7 +1178,7 @@
       "flavour": "n_l^1",
       "observable": "double_virtual",
       "status": "open",
-      "summary": "The nₗnₕ subcoefficient is complete through finite order in 't Hooft-Veltman and CDR at both events, with its Born interference and one-loop cross tabulated separately. All 87 single-light Born–two-loop graphs are public and their finite hard remainder H^(2,nₗ¹) is public at the archived 500 GeV event only; the combined linear coefficient (Born–two-loop plus one-loop square) is public at the archived 500 GeV event only (8603879a: minimal Becher–Neubert hard coefficient and bare and UV-renormalized Laurent sums ε⁻⁴…ε⁰ at μ² = 1 GeV² and μ = mₜ, per light flavour with a unit Higgs–top vertex, checked against an independent holdout). It is not released at the 1 TeV event, so the full linear coefficient stays open.",
+      "summary": "The nₗnₕ subcoefficient is complete through finite order in 't Hooft-Veltman and CDR at both events, with its Born interference and one-loop cross tabulated separately. All 87 single-light Born–two-loop graphs are public and their finite hard remainder H^(2,nₗ¹) is public at the archived 500 GeV event only; the combined linear coefficient (Born–two-loop plus one-loop square) is public at the archived 500 GeV event only (8603879a: minimal Becher–Neubert hard coefficient and bare and UV-renormalized Laurent sums ε⁻⁴…ε⁰ at μ² = 1 GeV² and μ = mₜ, per light flavour with a unit Higgs–top vertex, checked against an independent holdout). It is not released at the 1 TeV event, so the full linear coefficient stays open. At the 1 TeV event only the one-loop × one-loop hard cross per light flavour is public (503a5c3b, method only, q q̄): −1.9998443660320712e−7 GeV⁻² at μ = mₜ (the stored fixture scale) and −1.8782782664821395e−5 GeV⁻² at μ² = 1 GeV² by exact analytic (μ²)^ε transport only, with the published nₗnₕ mixed term already inside once. It is not the two-loop part, so the coefficient stays open at 1 TeV.",
       "scope": "One massive top. For nₗ = 5 and nₕ = 1 the mixed term has weight 5 inside the homogeneous quadratic flavour sum. The full fixed-flavour one-loop square already contains its light–heavy cross.",
       "measurements": [
         {
@@ -1171,6 +1204,36 @@
           "kind": "other",
           "unit": "GeV⁻²",
           "value": 3.4510521940774424e-06
+        },
+        {
+          "label": "1 TeV · q q̄ · μ = mₜ (fixture scale μ² = 30625 GeV²)",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": -1.9998443660320712e-07
+        },
+        {
+          "label": "1 TeV · q q̄ · μ = mₜ · quoted error (conditional linear envelope)",
+          "kind": "accuracy",
+          "unit": "GeV⁻² absolute",
+          "value": 3.44e-17
+        },
+        {
+          "label": "1 TeV · q q̄ · μ² = 1 GeV² (analytic (μ²)^ε transport only)",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": -1.8782782664821395e-05
+        },
+        {
+          "label": "1 TeV · q q̄ · μ² = 1 GeV² · quoted error (conditional linear envelope)",
+          "kind": "accuracy",
+          "unit": "GeV⁻² absolute",
+          "value": 3.86e-16
+        },
+        {
+          "label": "1 TeV · q q̄ · published nₗnₕ mixed term already inside once, μ = mₜ (never add again)",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": 1.3428915337272009e-08
         }
       ],
       "source_ids": [
@@ -1183,7 +1246,10 @@
         "lh-monomials",
         "qqbar-nl1-87-finite-remainder-readme",
         "nl1-archived500-dv-readme",
-        "nl1-archived500-dv-results"
+        "nl1-archived500-dv-results",
+        "hard-cross-readme",
+        "hard-cross-targets",
+        "hard-cross-1tev"
       ]
     },
     {
@@ -8398,6 +8464,62 @@
           "unit": "s",
           "value": 0.2,
           "detail": "README measured-cost table."
+        }
+      ]
+    },
+    {
+      "id": "hard-cross-cost",
+      "stage": "Amplitude evaluation",
+      "workload": "nₗ¹ one-loop × one-loop hard cross · both events, both channels and both scales in one table-generation run (503a5c3b, method only)",
+      "summary": "Method benchmark published 16 Dec 2026 (503a5c3b): the minimal Becher–Neubert one-loop × one-loop hard cross Σ_h 2Re⟨A_h|G|L_h⟩ at ε⁰ per light flavour, contracted from the stored one-loop colour/helicity vectors with no new amplitudes, integrals or graphs. Measured on one host, each step separately: cold build 1026 CPU-s and 331 s wall (offline, locked, -j3); rebuild after a source edit 17 CPU-s and 7 s wall; one run.sh that tabulates both events (archived 500 GeV calibration and the 1 TeV event), both channels and both scales 6.1 CPU-s and 3.4 s wall.",
+      "scope": "Two-event bundle: the 6.1 CPU-s / 3.4 s wall run covers both events, both channels and both scales together and is never divided into a per-event, per-channel or per-point time. The build steps are separate commands and are never added to it; no event generation is included; these figures are not throughput claims. Not a two-loop term, not H₂, not the full nₗ¹ hard coefficient and not the full double virtual; no IBP reduction, no master integrals, no boundary values and no numerical master transport (the second scale is an analytic scale translation); no graph, master or event credit; 2,935 / 4,482 unchanged.",
+      "event": "The authors' 1 TeV event as stored in binary64 (mₜ = 175.00000000000017, m_H = 124.99999999999946, beam energy 500.00000000000006 GeV each); fixture scale μ² = 30625 GeV² exactly, not bitwise mₜ². The archived 500 GeV event (mₜ = 173.3 GeV) is run only as implementation calibration.",
+      "convention": "CPU = user + system seconds of all waited descendants, including the meter's sampling; wall = elapsed seconds; peak RSS is the sampled process-tree sum; 4 pinned CPUs, -j3, nice 10; one host, single build.",
+      "source_ids": [
+        "hard-cross-readme"
+      ],
+      "measurements": [
+        {
+          "label": "build.sh · cold build, offline and locked, -j3",
+          "kind": "cpu",
+          "unit": "s",
+          "value": 1026,
+          "detail": "README measured-cost table; peak RSS 3.3 GB."
+        },
+        {
+          "label": "build.sh · cold build, offline and locked, -j3",
+          "kind": "wall",
+          "unit": "s",
+          "value": 331,
+          "detail": "README measured-cost table."
+        },
+        {
+          "label": "rebuild after a source edit",
+          "kind": "cpu",
+          "unit": "s",
+          "value": 17,
+          "detail": "README measured-cost table."
+        },
+        {
+          "label": "rebuild after a source edit",
+          "kind": "wall",
+          "unit": "s",
+          "value": 7,
+          "detail": "README measured-cost table."
+        },
+        {
+          "label": "run.sh · both events in one run, both channels, both scales",
+          "kind": "cpu",
+          "unit": "s",
+          "value": 6.1,
+          "detail": "README measured-cost table; peak RSS < 10 MB; a two-event bundle, never a per-point time."
+        },
+        {
+          "label": "run.sh · both events in one run, both channels, both scales",
+          "kind": "wall",
+          "unit": "s",
+          "value": 3.4,
+          "detail": "README measured-cost table; a two-event bundle, never a per-point time."
         }
       ]
     }
@@ -37400,6 +37522,161 @@
           "detail": "check-domain.sh; inputs outside s < 0, u > 2 are refused before any arithmetic."
         }
       ]
+    },
+    {
+      "id": "hard-cross-controls",
+      "kind": "internal",
+      "label": "nₗ¹ one-loop × one-loop hard cross at 1 TeV · routes R1, R2, R2b, pole cancellation, exact colour identities, mutations and 500 GeV calibration (503a5c3b, method only)",
+      "summary": "Direct interference of the ε⁰ hard vectors (R1) must agree with the published full-order square minus the explicit Becher–Neubert pole-operator terms (R2) and with the package's own square minus those terms (R2b) within their envelopes at both scales; poles cancel per helicity to ≤ 1e−6 relative; exact SU(3) identities (stored Gram, colour conservation, Casimirs, symmetric G·K); dropping any nonzero pole term and five injected mutations are detected; scale closure; frozen targets replayed and tables byte-identical. Channels are kept separate: q q̄ −1.9998443660320712e−7 and gg −1.2272131806014235e−8 GeV⁻² at the fixture scale; q q̄ −1.8782782664821395e−5 and gg +1.0270335840519559e−6 GeV⁻² at μ² = 1 GeV² by analytic transport.",
+      "scope": "R1 and R2 share the stored finite colour vectors, so they test the assembly, not those vectors' own errors. The second scale μ² = 1 GeV² is an exact analytic (μ²)^ε translation of the same amplitudes, not a second evaluation; the gg Born-orthogonal colour direction is not tested by an independent generator. Errors are conditional linear envelopes on the fixture error models, not standard deviations, with no budget for fit-model or numerator-model bias, the binary64 chart offset or upstream roundoff. The published nₗnₕ mixed term is inside the result exactly once; the nₕ⁰ remainder is not provided. The 500 GeV run calibrates the implementation and is not an independent 1 TeV measurement. Not a two-loop term, not H₂, not the full nₗ¹ hard coefficient and not the full double virtual; no IBP reduction, no master integrals, no boundary values and no numerical master transport (the second scale is an analytic scale translation); no graph, master or event credit; 2,935 / 4,482 unchanged.",
+      "event": "The authors' 1 TeV event as stored in binary64 (mₜ = 175.00000000000017, m_H = 124.99999999999946, beam energy 500.00000000000006 GeV each); fixture scale μ² = 30625 GeV² exactly, not bitwise mₜ². The archived 500 GeV event (mₜ = 173.3 GeV) is run only as implementation calibration.",
+      "convention": "HV scheme, MS-bar α_s^(5)(μ) with the top decoupled, on-shell top mass, Yukawa coupling and residues; g_s = 1 and y_t/√2 = 1; the factor (16π²)⁻² is included; summed over the 16 helicities and colours, no initial-state average; one light flavour (no factor nₗ = 5); GeV⁻²; q q̄ and gg are never added.",
+      "source_ids": [
+        "hard-cross-readme",
+        "hard-cross-targets",
+        "hard-cross-1tev",
+        "hard-cross-500"
+      ],
+      "measurements": [
+        {
+          "label": "1 TeV · q q̄ · μ = mₜ (fixture scale μ² = 30625 GeV²)",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": -1.9998443660320712e-07
+        },
+        {
+          "label": "1 TeV · q q̄ · μ = mₜ · quoted error (conditional linear envelope)",
+          "kind": "accuracy",
+          "unit": "GeV⁻² absolute",
+          "value": 3.44e-17
+        },
+        {
+          "label": "1 TeV · q q̄ · μ² = 1 GeV² (analytic (μ²)^ε transport only)",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": -1.8782782664821395e-05
+        },
+        {
+          "label": "1 TeV · q q̄ · μ² = 1 GeV² · quoted error (conditional linear envelope)",
+          "kind": "accuracy",
+          "unit": "GeV⁻² absolute",
+          "value": 3.86e-16
+        },
+        {
+          "label": "1 TeV · q q̄ · published nₗnₕ mixed term already inside once, μ = mₜ (never add again)",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": 1.3428915337272009e-08
+        },
+        {
+          "label": "1 TeV · gg · μ = mₜ (fixture scale μ² = 30625 GeV²)",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": -1.2272131806014235e-08
+        },
+        {
+          "label": "1 TeV · gg · μ = mₜ · quoted error (conditional linear envelope)",
+          "kind": "accuracy",
+          "unit": "GeV⁻² absolute",
+          "value": 3.65e-15
+        },
+        {
+          "label": "1 TeV · gg · μ² = 1 GeV² (analytic (μ²)^ε transport only)",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": 1.0270335840519559e-06
+        },
+        {
+          "label": "1 TeV · gg · μ² = 1 GeV² · quoted error (conditional linear envelope)",
+          "kind": "accuracy",
+          "unit": "GeV⁻² absolute",
+          "value": 1.29e-14
+        },
+        {
+          "label": "1 TeV · gg · published nₗnₕ mixed term already inside once, μ = mₜ (never add again)",
+          "kind": "other",
+          "unit": "GeV⁻²",
+          "value": -5.70821702660174e-09
+        },
+        {
+          "label": "Gates enforced by verify.sh (both events)",
+          "kind": "count",
+          "unit": "gates",
+          "value": 88,
+          "detail": "Pins, binding, null policy, colour, pole cancellation, route agreement, missing orders, mutations, scale closure, calibration, replay."
+        },
+        {
+          "label": "In-memory negative tests, each rejected",
+          "kind": "count",
+          "unit": "tests",
+          "value": 15,
+          "detail": "README gate list."
+        },
+        {
+          "label": "Archived 500 GeV calibration · agreement with the released 500 GeV values",
+          "kind": "accuracy",
+          "unit": "absolute",
+          "value": 2e-20,
+          "detail": "README: within 2e−20 absolute (gate 1e−11 relative); calibrates the implementation, not an independent 1 TeV measurement."
+        }
+      ]
+    },
+    {
+      "id": "famid-d3009-controls",
+      "kind": "internal",
+      "label": "gg FamId D3009 conditional regression · stored reduction and three fresh-prime probes replayed, D3009 exact against a historical shared-input reference, D1314 modular only (a38d966f)",
+      "summary": "A portable verifier replays a stored RustRed reduction of the M0d83a1568c FamId chart (cell gg nₗ⁰ Born × two-loop, 548 targets × 50 masters, exact in d) and three stored fresh-prime probes, cell by cell (82,200 / 82,200 cells, no poles, no bad reduction, a shifted-d control), then projects onto D3009 (213 signed words): exact in Q(ε) for the 23 active masters on every tier (exact, 4 ε points, 4 primes × 2 ε, valuation, Laurent windows through ε⁴ and ε⁵), no leakage onto the 71 structural zeros (27 present-zero, 44 absent). D1314 (548 words) is checked modularly at the three probes only. 41 / 41 tests, with mutations re-pinned so each reaches its named layer.",
+      "scope": "Replay, not solving: no IBP system is solved; the run re-checks stored arrays. Conditional regression only: the D3009 reference is the historical, disclosed, non-blind reduction and shares the event, chart and both Born inputs with the candidate, so a common error there would pass both lanes; independence is procedural and on the reduction side only. No all-cell IBP proof, no exact D1314 result and no independent prime certification. The 23 and 71 are structural master counts of one graph, not graph counts. No master values, boundary values, transport, amplitude or full-point time; no published timing; no bank, master, event or graph credit; 2,935 / 4,482 unchanged, 1,547 open nₗ⁰. No licence is granted.",
+      "event": "Archived 500 GeV event as binary64 in mₜ = 1 units (mₜ the nearest binary64 to 173.3 GeV, s₁₂ = 16 m_H² exactly), shared by the reference and candidate lanes.",
+      "convention": "d = 4 − 2ε; D3009 coefficients R_r = i P_r(ε)/Q_r(ε) in Q(ε); Symbolica arithmetic (Rational, UnivariatePolynomial<Q>, Zp64; locked revision) with Rust orchestration; probes at three fresh primes (indices 1301–1303) at explicit rational d.",
+      "source_ids": [
+        "famid-d3009-readme",
+        "famid-d3009-criteria"
+      ],
+      "measurements": [
+        {
+          "label": "Probe cells replayed (548 × 50 × 3 fresh primes)",
+          "kind": "count",
+          "unit": "cells",
+          "value": 82200,
+          "detail": "Every cell num(d)/den(d) mod p equals the stored residue; replay of stored probes, not a new solve."
+        },
+        {
+          "label": "D3009 active masters, exact on every tier",
+          "kind": "count",
+          "unit": "masters",
+          "value": 23,
+          "detail": "Structural count for one graph, not a graph count."
+        },
+        {
+          "label": "D3009 structural zeros (27 present-zero, 44 absent)",
+          "kind": "count",
+          "unit": "masters",
+          "value": 71,
+          "detail": "No leakage allowed; structural count, not a graph count."
+        },
+        {
+          "label": "D3009 signed words (exact projection)",
+          "kind": "count",
+          "unit": "words",
+          "value": 213,
+          "detail": "README."
+        },
+        {
+          "label": "D1314 signed words (modular projection at the probes only)",
+          "kind": "count",
+          "unit": "words",
+          "value": 548,
+          "detail": "No exact D1314 reference."
+        },
+        {
+          "label": "Tests (release, offline, locked)",
+          "kind": "count",
+          "unit": "tests",
+          "value": 41,
+          "detail": "README test list."
+        }
+      ]
     }
   ],
   "campaigns": [
@@ -37807,43 +38084,43 @@
     {
       "id": "mask215-upstream",
       "title": "Mask 215 upstream provenance · native helicity packets to 13 exact columns",
-      "url": "https://github.com/ValentinHirschi/pp_tth/blob/df713e482119cd9cef4ef01ea2789f56aa46e6f0/reduction/sector215_upstream/METHOD.md",
-      "revision": "df713e482119cd9cef4ef01ea2789f56aa46e6f0",
+      "url": "https://github.com/ValentinHirschi/pp_tth/blob/a38d966febd12d065500c2386fbd244a2adc7217/reduction/sector215_upstream/METHOD.md",
+      "revision": "a38d966febd12d065500c2386fbd244a2adc7217",
       "date": "2026-12-09"
     },
     {
       "id": "mask215-upstream-validation",
       "title": "Mask 215 upstream · warm clean replay, build and short-example timings",
-      "url": "https://github.com/ValentinHirschi/pp_tth/blob/df713e482119cd9cef4ef01ea2789f56aa46e6f0/reduction/sector215_upstream/fixtures/validation.json",
-      "revision": "df713e482119cd9cef4ef01ea2789f56aa46e6f0",
+      "url": "https://github.com/ValentinHirschi/pp_tth/blob/a38d966febd12d065500c2386fbd244a2adc7217/reduction/sector215_upstream/fixtures/validation.json",
+      "revision": "a38d966febd12d065500c2386fbd244a2adc7217",
       "date": "2026-12-09"
     },
     {
       "id": "mask215-upstream-downstream",
       "title": "Mask 215 upstream · 13-column handoff and signed-entry checks",
-      "url": "https://github.com/ValentinHirschi/pp_tth/blob/df713e482119cd9cef4ef01ea2789f56aa46e6f0/reduction/sector215_upstream/fixtures/checks-downstream.json",
-      "revision": "df713e482119cd9cef4ef01ea2789f56aa46e6f0",
+      "url": "https://github.com/ValentinHirschi/pp_tth/blob/a38d966febd12d065500c2386fbd244a2adc7217/reduction/sector215_upstream/fixtures/checks-downstream.json",
+      "revision": "a38d966febd12d065500c2386fbd244a2adc7217",
       "date": "2026-12-09"
     },
     {
       "id": "mask215-upstream-fresh",
       "title": "Mask 215 upstream · e9/e11 comparisons at two unused fields",
-      "url": "https://github.com/ValentinHirschi/pp_tth/blob/df713e482119cd9cef4ef01ea2789f56aa46e6f0/reduction/sector215_upstream/fixtures/checks-fresh.json",
-      "revision": "df713e482119cd9cef4ef01ea2789f56aa46e6f0",
+      "url": "https://github.com/ValentinHirschi/pp_tth/blob/a38d966febd12d065500c2386fbd244a2adc7217/reduction/sector215_upstream/fixtures/checks-fresh.json",
+      "revision": "a38d966febd12d065500c2386fbd244a2adc7217",
       "date": "2026-12-09"
     },
     {
       "id": "mask215-upstream-review",
       "title": "Mask 215 upstream · independent review receipt",
-      "url": "https://github.com/ValentinHirschi/pp_tth/blob/df713e482119cd9cef4ef01ea2789f56aa46e6f0/reduction/sector215_upstream/fixtures/independent-review.json",
-      "revision": "df713e482119cd9cef4ef01ea2789f56aa46e6f0",
+      "url": "https://github.com/ValentinHirschi/pp_tth/blob/a38d966febd12d065500c2386fbd244a2adc7217/reduction/sector215_upstream/fixtures/independent-review.json",
+      "revision": "a38d966febd12d065500c2386fbd244a2adc7217",
       "date": "2026-12-09"
     },
     {
       "id": "mask215-upstream-manifest",
       "title": "Mask 215 upstream · authenticated inputs, fixtures and output digests",
-      "url": "https://github.com/ValentinHirschi/pp_tth/blob/df713e482119cd9cef4ef01ea2789f56aa46e6f0/reduction/sector215_upstream/fixtures/manifest.json",
-      "revision": "df713e482119cd9cef4ef01ea2789f56aa46e6f0",
+      "url": "https://github.com/ValentinHirschi/pp_tth/blob/a38d966febd12d065500c2386fbd244a2adc7217/reduction/sector215_upstream/fixtures/manifest.json",
+      "revision": "a38d966febd12d065500c2386fbd244a2adc7217",
       "date": "2026-12-09"
     },
     {
@@ -45340,6 +45617,48 @@
       "title": "Analytic enclosures of four two-loop one-mass masters · expected output digests (endpoints and audit)",
       "url": "https://github.com/ValentinHirschi/pp_tth/blob/df713e482119cd9cef4ef01ea2789f56aa46e6f0/benchmarks/analytic-four-masters/expected/outputs.sha256",
       "revision": "df713e482119cd9cef4ef01ea2789f56aa46e6f0",
+      "date": "2026-12-16"
+    },
+    {
+      "id": "hard-cross-readme",
+      "title": "One-loop × one-loop hard cross at 1 TeV, per light flavour (method only; not two-loop, no graph, master or event credit) · README: conventions, scales, contained subset, calibration, errors, gates, measured cost, what it does not claim",
+      "url": "https://github.com/ValentinHirschi/pp_tth/blob/503a5c3bd3480669aef17515ed349cea353e9dd1/benchmarks/nl1-1tev-hard-one-loop-cross/README.md",
+      "revision": "503a5c3bd3480669aef17515ed349cea353e9dd1",
+      "date": "2026-12-16"
+    },
+    {
+      "id": "hard-cross-targets",
+      "title": "One-loop × one-loop hard cross · frozen replay targets (central values and conditional errors, both events, both channels, both scales)",
+      "url": "https://github.com/ValentinHirschi/pp_tth/blob/503a5c3bd3480669aef17515ed349cea353e9dd1/benchmarks/nl1-1tev-hard-one-loop-cross/targets.json",
+      "revision": "503a5c3bd3480669aef17515ed349cea353e9dd1",
+      "date": "2026-12-16"
+    },
+    {
+      "id": "hard-cross-1tev",
+      "title": "One-loop × one-loop hard cross · authors' 1 TeV event table (routes, pole cancellation, mutations, colour checks, contained subset)",
+      "url": "https://github.com/ValentinHirschi/pp_tth/blob/503a5c3bd3480669aef17515ed349cea353e9dd1/benchmarks/nl1-1tev-hard-one-loop-cross/results/authors_1tev.json",
+      "revision": "503a5c3bd3480669aef17515ed349cea353e9dd1",
+      "date": "2026-12-16"
+    },
+    {
+      "id": "hard-cross-500",
+      "title": "One-loop × one-loop hard cross · archived 500 GeV calibration table",
+      "url": "https://github.com/ValentinHirschi/pp_tth/blob/503a5c3bd3480669aef17515ed349cea353e9dd1/benchmarks/nl1-1tev-hard-one-loop-cross/results/archived500.json",
+      "revision": "503a5c3bd3480669aef17515ed349cea353e9dd1",
+      "date": "2026-12-16"
+    },
+    {
+      "id": "famid-d3009-readme",
+      "title": "Conditional gg FamId D3009 regression (M0d83a1568c chart; replay, not solving; no IBP, master, amplitude or graph credit) · README: data classes, trust model, checks, limitations, corrective log",
+      "url": "https://github.com/ValentinHirschi/pp_tth/blob/a38d966febd12d065500c2386fbd244a2adc7217/benchmarks/gg-famid-d3009-regression/README.md",
+      "revision": "a38d966febd12d065500c2386fbd244a2adc7217",
+      "date": "2026-12-16"
+    },
+    {
+      "id": "famid-d3009-criteria",
+      "title": "Conditional gg FamId D3009 regression · criteria frozen before any verifier code",
+      "url": "https://github.com/ValentinHirschi/pp_tth/blob/a38d966febd12d065500c2386fbd244a2adc7217/benchmarks/gg-famid-d3009-regression/00_criteria_freeze.json",
+      "revision": "a38d966febd12d065500c2386fbd244a2adc7217",
       "date": "2026-12-16"
     }
   ],
@@ -103298,7 +103617,7 @@
   },
   "livered": {
     "schema": "pp-tth-livered-v1",
-    "updated_utc": "2026-12-16T04:05:23Z",
+    "updated_utc": "2026-12-16T05:11:27Z",
     "basis": "not yet public",
     "title": "LiveRed + RustFlow: per-point reduction & master transport",
     "subtitle": "Live numerical replay of compiled ordered IBP rules coupled to single-vector master transport, contrasted against upfront 5D functional reconstruction (PreRed). All LiveRed metrics below are internal R&D milestones; they set no pipeline state and move no public graph count.",
@@ -103436,6 +103755,34 @@
       "subtitle": "Dated trajectory of public releases and precision upgrades, independent certifications, the nₗ¹ closure, and the 2 active nₗ⁰ lanes (internal R&D, not counted in public totals) behind the 2,935 / 4,482 graph count.",
       "items": [
         {
+          "id": "public-a38d966f-famid-d3009-regression",
+          "status": "public",
+          "utc": "2026-12-16T04:58:36Z",
+          "stream": "Method regression · gg FamId D3009",
+          "summary": "Conditional regression for the M0d83a1568c FamId chart (gg nₗ⁰), no graph, master, amplitude or bank credit: replays a stored exact-in-d reduction (548 targets × 50 masters) and three stored fresh-prime probes, 82,200 / 82,200 cells, then projects onto D3009, exact in Q(ε) for its 23 active masters on every tier with all 71 structural zeros kept, and D1314 at the probes only (modular). Replay, not solving: no IBP solve runs. The D3009 reference is historical, disclosed and not blind and shares the event, chart and Born inputs, so independence is procedural and on the reduction side only. 41 / 41 tests. No published timing, no master values, boundary or transport: 2,935 / 4,482 unchanged, 1,547 open nₗ⁰.",
+          "models": "Claude Opus 5.5 (package, repair, release) → GPT 6.3 Astra (independent static audits; first version withheld, repaired version cleared as a conditional regression)",
+          "links": [
+            {
+              "label": "a38d966f",
+              "url": "https://github.com/ValentinHirschi/pp_tth/commit/a38d966febd12d065500c2386fbd244a2adc7217"
+            }
+          ]
+        },
+        {
+          "id": "public-503a5c3b-hard-cross-1tev",
+          "status": "public",
+          "utc": "2026-12-16T04:40:48Z",
+          "stream": "Method benchmark · nₗ¹ hard cross at 1 TeV",
+          "summary": "One-loop × one-loop hard cross 2Re⟨A|G|L⟩ per light flavour at the stored authors' 1 TeV event, q q̄ and gg separate, GeV⁻² with (16π²)⁻², g_s = 1, y_t/√2 = 1, summed over helicities and colours: −1.9998443660e−7 (q q̄) and −1.2272131806e−8 (gg) at μ = mₜ (fixture scale μ² = 30625 GeV²); the μ² = 1 GeV² values −1.8782782665e−5 and +1.0270335841e−6 come only from exact analytic (μ²)^ε transport. The published nₗnₕ mixed term is already inside once. Conditional linear error envelopes ≤ 1.29e−14. 88 gates and 15 negative tests; the archived 500 GeV run is calibration (within 2e−20), not an independent 1 TeV check. Cold build 1026 CPU-s / 331 s wall; one run of both events 6.1 CPU-s / 3.4 s wall, a two-event bundle, never a per-point time. Not two-loop and not the full double virtual; no IBP, master, boundary or graph credit: 2,935 / 4,482 unchanged, the 1 TeV coefficient stays open.",
+          "models": "Claude Opus 5.5 (contraction, public package, release) → GPT 6.3 Astra (audit) · Gemini 4 Neon (independent scientific and package review, approved with labels)",
+          "links": [
+            {
+              "label": "503a5c3b",
+              "url": "https://github.com/ValentinHirschi/pp_tth/commit/503a5c3bd3480669aef17515ed349cea353e9dd1"
+            }
+          ]
+        },
+        {
           "id": "public-df713e48-analytic-four-masters",
           "status": "public",
           "utc": "2026-12-16T03:56:09Z",
@@ -103532,38 +103879,6 @@
             {
               "label": "7001575f",
               "url": "https://github.com/ValentinHirschi/pp_tth/commit/7001575f2c22dda197471c9de3895d98df63ddfa"
-            }
-          ]
-        },
-        {
-          "id": "public-2080230e-symanzik-wave6-mdb2f-2",
-          "status": "public",
-          "utc": "2026-12-14T18:39:59Z",
-          "stream": "nₗ⁰ Symanzik wave 6 · Mdb2f06aa16, 2",
-          "summary": "+2 gg graphs D5628 and D5644 of Mdb2f06aa16 (FamBeamHeavy), held in Symanzik wave 5 for precision (eps⁰ u_rel 8.5e-3), rescued by refitted sunrise-type bank masters to eps⁰ u_rel 2.195e-7 and 2.183e-7 on the published outward u_abs, values within 7e-44 of the combined uncertainty of wave 5; released with label as full SU(3) values, eps⁻⁸…eps⁺¹, zero repository overlap at every order, no allow-list; Mdb2f06aa16 60 → 62 / 104; 2,908 → 2,910 / 4,482 = 64.9%. Verifier 56 / 56 negative controls detected.",
-          "models": "GPT 6.3 Astra (HEPKit only: Symanzik wave 6, RustRed reduction, RustFlow banks, hkc_v2 contraction) → Claude Opus 5.5 (independent fresh-context cross-model certification, 2 / 2 release_zero_overlap)",
-          "links": [
-            {
-              "label": "2080230e",
-              "url": "https://github.com/ValentinHirschi/pp_tth/commit/2080230e0b99b3f38b289187b36f0a1ac09a0749"
-            }
-          ]
-        },
-        {
-          "id": "public-9638c682-m8fe7-m5a08-3",
-          "status": "public",
-          "utc": "2026-12-14T18:25:32Z",
-          "stream": "nₗ⁰ M8fe7e9b8b1 + M5a08cd7164 · 3",
-          "summary": "+3 gg graphs across 2 releases: D3656 (zero repository overlap) and D1276 (real eps⁻² pole shared with certified partners, allow-listed) of M8fe7e9b8b1, FamHeavy bank-5 harvest, 86 → 88 / 140; and the precision rescue D3447 of M5a08cd7164 (FamBeam), earlier held for precision, real eps⁻² and eps⁻¹ poles shared with its crossing partner D3427 (allow-listed), 23 → 24 / 48; released with label as full SU(3) values, eps⁻⁸…eps⁺¹; 2,905 → 2,908 / 4,482 = 64.9%. Verifiers 66 and 64 negative controls detected.",
-          "models": "Claude Opus 5.5 (HEPKit only: RustRed, RustFlow, hkc_v2) → Gemini 4 Neon (independent cross-model certification, 3 / 3 release with label) · GPT 6.3 Astra (earlier independent D3447 contraction)",
-          "links": [
-            {
-              "label": "9638c682",
-              "url": "https://github.com/ValentinHirschi/pp_tth/commit/9638c682d67c330bf02cf9ff39e58194f0293bff"
-            },
-            {
-              "label": "c6166a22",
-              "url": "https://github.com/ValentinHirschi/pp_tth/commit/c6166a2233f1444e4035405090ad8753ad7e8ff0"
             }
           ]
         },
