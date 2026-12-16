@@ -624,6 +624,7 @@ details[open] > summary > .disclosure { transform: translateY(0.12rem) rotate(22
 .chart-sub { color: var(--muted); font-size: 0.76rem; line-height: 1.4; }
 .chart-legend { display: flex; flex-wrap: wrap; gap: 0.35rem 0.85rem; font-size: 0.7rem; color: var(--ink); }
 .chart-legend-item { display: inline-flex; align-items: center; gap: 0.3rem; white-space: nowrap; }
+@media (max-width: 23.75rem) { .chart-legend-item { white-space: normal; max-width: 100%; overflow-wrap: anywhere; } }
 .chart-swatch { display: inline-block; width: 0.72rem; height: 0.72rem; border-radius: 2px; flex: none; }
 .chart-swatch-expected { background: repeating-linear-gradient(135deg, #0e665b 0 2px, #fdf9f0 2px 4px); border: 1px dashed #0e665b; }
 .chart-svg-wrap { width: 100%; min-width: 0; overflow: hidden; }

@@ -2,8 +2,8 @@
   "schema_version": 1,
   "snapshot": {
     "date": "2026-12-16",
-    "timestamp": "2026-12-16T04:58:36Z",
-    "revision": "a38d966febd12d065500c2386fbd244a2adc7217",
+    "timestamp": "2026-12-16T06:08:14Z",
+    "revision": "a82b18c7bf96bd68aedd49892ba2b6fdecf67290",
     "repository": "https://github.com/ValentinHirschi/pp_tth",
     "scope": "Finite NNLO double-virtual QCD contribution to gg and qq̄ → tt̄H, resolved by nₗ with one massive top. The physical five-flavour result weights the constant, linear and quadratic coefficients by 1, 5 and 25. Coverage refers to the stated events and schemes."
   },
@@ -684,25 +684,25 @@
           "value": -9.542749673787538e-06
         },
         {
-          "label": "1 TeV · gg · μ = mₜ (fixture scale μ² = 30625 GeV²)",
+          "label": "One-loop × one-loop hard cross · 1 TeV · gg · μ = mₜ (fixture scale μ² = 30625 GeV²)",
           "kind": "other",
           "unit": "GeV⁻²",
           "value": -1.2272131806014235e-08
         },
         {
-          "label": "1 TeV · gg · μ = mₜ · quoted error (conditional linear envelope)",
+          "label": "One-loop × one-loop hard cross · 1 TeV · gg · μ = mₜ · quoted error (conditional linear envelope)",
           "kind": "accuracy",
           "unit": "GeV⁻² absolute",
           "value": 3.65e-15
         },
         {
-          "label": "1 TeV · gg · μ² = 1 GeV² (analytic (μ²)^ε transport only)",
+          "label": "One-loop × one-loop hard cross · 1 TeV · gg · μ² = 1 GeV² (analytic (μ²)^ε transport only)",
           "kind": "other",
           "unit": "GeV⁻²",
           "value": 1.0270335840519559e-06
         },
         {
-          "label": "1 TeV · gg · μ² = 1 GeV² · quoted error (conditional linear envelope)",
+          "label": "One-loop × one-loop hard cross · 1 TeV · gg · μ² = 1 GeV² · quoted error (conditional linear envelope)",
           "kind": "accuracy",
           "unit": "GeV⁻² absolute",
           "value": 1.29e-14
@@ -1206,25 +1206,25 @@
           "value": 3.4510521940774424e-06
         },
         {
-          "label": "1 TeV · q q̄ · μ = mₜ (fixture scale μ² = 30625 GeV²)",
+          "label": "One-loop × one-loop hard cross · 1 TeV · q q̄ · μ = mₜ (fixture scale μ² = 30625 GeV²)",
           "kind": "other",
           "unit": "GeV⁻²",
           "value": -1.9998443660320712e-07
         },
         {
-          "label": "1 TeV · q q̄ · μ = mₜ · quoted error (conditional linear envelope)",
+          "label": "One-loop × one-loop hard cross · 1 TeV · q q̄ · μ = mₜ · quoted error (conditional linear envelope)",
           "kind": "accuracy",
           "unit": "GeV⁻² absolute",
           "value": 3.44e-17
         },
         {
-          "label": "1 TeV · q q̄ · μ² = 1 GeV² (analytic (μ²)^ε transport only)",
+          "label": "One-loop × one-loop hard cross · 1 TeV · q q̄ · μ² = 1 GeV² (analytic (μ²)^ε transport only)",
           "kind": "other",
           "unit": "GeV⁻²",
           "value": -1.8782782664821395e-05
         },
         {
-          "label": "1 TeV · q q̄ · μ² = 1 GeV² · quoted error (conditional linear envelope)",
+          "label": "One-loop × one-loop hard cross · 1 TeV · q q̄ · μ² = 1 GeV² · quoted error (conditional linear envelope)",
           "kind": "accuracy",
           "unit": "GeV⁻² absolute",
           "value": 3.86e-16
@@ -8520,6 +8520,91 @@
           "unit": "s",
           "value": 3.4,
           "detail": "README measured-cost table; a two-event bundle, never a per-point time."
+        }
+      ]
+    },
+    {
+      "id": "vacuum-seeds-cost",
+      "stage": "Master integrals",
+      "workload": "Equal-mass vacuum seeds · one-loop tadpole and five two-loop vacuum integrals at fixed D = 19/5 (ε = 1/10), unit mass, two precision levels (a82b18c7, method only)",
+      "summary": "Method benchmark published 16 Dec 2026 (a82b18c7): rigorous exact-rational enclosures of the one-loop massive tadpole T(1) and the equal-unit-mass two-loop vacuum integrals T(1)², M(1,1,1) and the one-dot M(2,1,1), M(1,2,1), M(1,1,2) at one fixed point ε = 1/10, D = 19/5, m² = 1, raw Minkowski convention, from analytic formulas only (no numerical integration, no floating point, no stored or fitted values). Measured on one reference run, each step separately: cold build of 82 crates with dependencies already fetched (-j3) 251 CPU-s and 113 s wall; warm build with nothing to rebuild 0.3 CPU-s and 0.3 s wall; run of both levels with all controls, write and strict read-back 5.8 CPU-s and 5.4 s wall; verify (recompute both levels, strict check) 5.3 CPU-s and 4.8 s wall; 28 negative verifier cases (each recomputes) 125 CPU-s and 105 s wall.",
+      "scope": "The five costs are separate commands and are never added; fetching dependencies is not included; times on other machines will differ and are not throughput claims. Method only at one fixed ε: no Laurent expansion in ε, no auxiliary-mass flow or differential-equation transport, no endpoint value, no boundary matching for any family, no new event, no form-factor or IBP reduction, no full phase-space point, no numerical master bank and no graph credit; 2,935 / 4,482 unchanged, 1,547 open nₗ⁰. Not a tt̄H phase-space point and not an amplitude.",
+      "event": "No kinematics: vacuum integrals at the single fixed point ε = 1/10 (D = 4 − 2ε = 19/5) with unit mass m² = 1; D = 1 enters only the closed-form controls.",
+      "convention": "Minkowski metric (+,−,−,−); measure dᴰk/(iπ^{D/2}) per loop, propagators 1/(q² − m² + i0)^ν; raw values with no e^{γ_E ε}, Γ(1+ε) or μ factor; principal sheet, all six values real. HEPKit exact-rational arithmetic (Symbolica/Numerica Rational), no floating point; intervals snapped outward; level L2 (W = 360, N = 300) reported, L1 (W = 260, N = 220) a lower-precision control that must intersect. CPU = user + system seconds of the command, its children and the resource monitor; wall = elapsed seconds; shared 384-core Linux host, nice +10, 4 pinned cores, one maths thread.",
+      "source_ids": [
+        "vacuum-seeds-readme",
+        "vacuum-seeds-outputs"
+      ],
+      "measurements": [
+        {
+          "label": "build.sh · cold build, 82 crates, dependencies prefetched, -j3",
+          "kind": "cpu",
+          "unit": "s",
+          "value": 251,
+          "detail": "README measured-cost table; peak RSS 2.2 GiB."
+        },
+        {
+          "label": "build.sh · cold build, 82 crates, dependencies prefetched, -j3",
+          "kind": "wall",
+          "unit": "s",
+          "value": 113,
+          "detail": "README measured-cost table."
+        },
+        {
+          "label": "build.sh · warm build, nothing to rebuild",
+          "kind": "cpu",
+          "unit": "s",
+          "value": 0.3,
+          "detail": "README measured-cost table; peak RSS 1 MiB."
+        },
+        {
+          "label": "build.sh · warm build, nothing to rebuild",
+          "kind": "wall",
+          "unit": "s",
+          "value": 0.3,
+          "detail": "README measured-cost table."
+        },
+        {
+          "label": "run.sh · both levels, all controls, write and strict read-back",
+          "kind": "cpu",
+          "unit": "s",
+          "value": 5.8,
+          "detail": "README measured-cost table; peak RSS 8 MiB."
+        },
+        {
+          "label": "run.sh · both levels, all controls, write and strict read-back",
+          "kind": "wall",
+          "unit": "s",
+          "value": 5.4,
+          "detail": "README measured-cost table."
+        },
+        {
+          "label": "verify.sh · recompute both levels, strict check",
+          "kind": "cpu",
+          "unit": "s",
+          "value": 5.3,
+          "detail": "README measured-cost table; peak RSS 8 MiB."
+        },
+        {
+          "label": "verify.sh · recompute both levels, strict check",
+          "kind": "wall",
+          "unit": "s",
+          "value": 4.8,
+          "detail": "README measured-cost table."
+        },
+        {
+          "label": "check-negative.sh · 28 cases, each verify recomputes",
+          "kind": "cpu",
+          "unit": "s",
+          "value": 125,
+          "detail": "README measured-cost table; peak RSS 14 MiB."
+        },
+        {
+          "label": "check-negative.sh · 28 cases, each verify recomputes",
+          "kind": "wall",
+          "unit": "s",
+          "value": 105,
+          "detail": "README measured-cost table."
         }
       ]
     }
@@ -37677,6 +37762,56 @@
           "detail": "README test list."
         }
       ]
+    },
+    {
+      "id": "vacuum-seeds-controls",
+      "kind": "internal",
+      "label": "Equal-mass vacuum seeds at D = 19/5 · L1 and L2 enclosures intersect, symmetry and dot controls, D = 1 closed forms, strict verifier (a82b18c7, method only)",
+      "summary": "88 checks in audit.json, all of which must be true: at both levels the permutation symmetry M(2,1,1) = M(1,2,1) = M(1,1,2) (the ν₁ = 2 and ν₁ = 1 branches of the formula differ), the one-dot mass homogeneity M(2,1,1) = (4/15) M(1,1,1), the D = 1 closed forms E(1,1,1) = π/3 and E(2,1,1) = E(1,2,1) = 2π/9, Gamma reflection, duplication and Γ(1/2)² = π, positivity and width ≥ 65 digits, and L1 and L2 must intersect; nine mutations (for example a flipped second-term sign, a dropped Γ(S−D) or the Euclidean sign used as Minkowski) must be detected; domain refusals and serialization falsifiers; the written file is read back through the strict verifier. emvs verify recomputes both levels and refuses any byte difference from the regenerated document; check-negative.sh exercises 28 such cases. Bounds are outward-rounded 90-significant-digit decimals with 89 reliable significant digits for all six values.",
+      "scope": "Shared components: L1, L2 and the controls share the Gamma, exp and series code, so their agreement is a consistency check, not an independent error bar; the D = 1 controls test the formula at D = 1 only; no accuracy below the fixed Gamma-tail floor (about 10⁻¹⁵⁵ at L2), no machine-checked proof and no comparison with any other program. Auxiliary-mass boundaries: equal-mass vacuum integrals are the type of input an auxiliary-mass boundary at large auxiliary mass needs, but these values exist at one fixed ε = 1/10 and unit mass only, so they give no evidence of a flow, an endpoint value, a general Laurent expansion or a physical completion. Method only at one fixed ε: no Laurent expansion in ε, no auxiliary-mass flow or differential-equation transport, no endpoint value, no boundary matching for any family, no new event, no form-factor or IBP reduction, no full phase-space point, no numerical master bank and no graph credit; 2,935 / 4,482 unchanged, 1,547 open nₗ⁰. Not a tt̄H phase-space point and not an amplitude.",
+      "event": "No kinematics: vacuum integrals at the single fixed point ε = 1/10 (D = 4 − 2ε = 19/5) with unit mass m² = 1; D = 1 enters only the closed-form controls.",
+      "convention": "Minkowski metric (+,−,−,−); measure dᴰk/(iπ^{D/2}) per loop, propagators 1/(q² − m² + i0)^ν; raw values with no e^{γ_E ε}, Γ(1+ε) or μ factor; principal sheet, all six values real. HEPKit exact-rational arithmetic (Symbolica/Numerica Rational), no floating point; intervals snapped outward; level L2 (W = 360, N = 300) reported, L1 (W = 260, N = 220) a lower-precision control that must intersect.",
+      "source_ids": [
+        "vacuum-seeds-readme",
+        "vacuum-seeds-outputs"
+      ],
+      "measurements": [
+        {
+          "label": "Integrals enclosed",
+          "kind": "count",
+          "unit": "integrals",
+          "value": 6,
+          "detail": "tadpole T(1), T(1)², M(1,1,1), M(2,1,1), M(1,2,1), M(1,1,2); all real, imaginary part exactly 0."
+        },
+        {
+          "label": "Audit checks, all required true",
+          "kind": "count",
+          "unit": "checks",
+          "value": 88,
+          "detail": "audit.json, both levels."
+        },
+        {
+          "label": "Negative verifier cases",
+          "kind": "count",
+          "unit": "cases",
+          "value": 28,
+          "detail": "check-negative.sh; each must be refused."
+        },
+        {
+          "label": "Precision levels whose enclosures must intersect",
+          "kind": "count",
+          "unit": "levels",
+          "value": 2,
+          "detail": "L1 and L2; L2 reported."
+        },
+        {
+          "label": "Reliable significant digits per reported value",
+          "kind": "accuracy",
+          "unit": "digits",
+          "value": 89,
+          "detail": "README; all six values, from outward-rounded 90-digit bounds."
+        }
+      ]
     }
   ],
   "campaigns": [
@@ -38084,43 +38219,43 @@
     {
       "id": "mask215-upstream",
       "title": "Mask 215 upstream provenance · native helicity packets to 13 exact columns",
-      "url": "https://github.com/ValentinHirschi/pp_tth/blob/a38d966febd12d065500c2386fbd244a2adc7217/reduction/sector215_upstream/METHOD.md",
-      "revision": "a38d966febd12d065500c2386fbd244a2adc7217",
+      "url": "https://github.com/ValentinHirschi/pp_tth/blob/23dafc0d3593a32896de8660479a5f4883549fe0/reduction/sector215_upstream/METHOD.md",
+      "revision": "23dafc0d3593a32896de8660479a5f4883549fe0",
       "date": "2026-12-09"
     },
     {
       "id": "mask215-upstream-validation",
       "title": "Mask 215 upstream · warm clean replay, build and short-example timings",
-      "url": "https://github.com/ValentinHirschi/pp_tth/blob/a38d966febd12d065500c2386fbd244a2adc7217/reduction/sector215_upstream/fixtures/validation.json",
-      "revision": "a38d966febd12d065500c2386fbd244a2adc7217",
+      "url": "https://github.com/ValentinHirschi/pp_tth/blob/23dafc0d3593a32896de8660479a5f4883549fe0/reduction/sector215_upstream/fixtures/validation.json",
+      "revision": "23dafc0d3593a32896de8660479a5f4883549fe0",
       "date": "2026-12-09"
     },
     {
       "id": "mask215-upstream-downstream",
       "title": "Mask 215 upstream · 13-column handoff and signed-entry checks",
-      "url": "https://github.com/ValentinHirschi/pp_tth/blob/a38d966febd12d065500c2386fbd244a2adc7217/reduction/sector215_upstream/fixtures/checks-downstream.json",
-      "revision": "a38d966febd12d065500c2386fbd244a2adc7217",
+      "url": "https://github.com/ValentinHirschi/pp_tth/blob/23dafc0d3593a32896de8660479a5f4883549fe0/reduction/sector215_upstream/fixtures/checks-downstream.json",
+      "revision": "23dafc0d3593a32896de8660479a5f4883549fe0",
       "date": "2026-12-09"
     },
     {
       "id": "mask215-upstream-fresh",
       "title": "Mask 215 upstream · e9/e11 comparisons at two unused fields",
-      "url": "https://github.com/ValentinHirschi/pp_tth/blob/a38d966febd12d065500c2386fbd244a2adc7217/reduction/sector215_upstream/fixtures/checks-fresh.json",
-      "revision": "a38d966febd12d065500c2386fbd244a2adc7217",
+      "url": "https://github.com/ValentinHirschi/pp_tth/blob/23dafc0d3593a32896de8660479a5f4883549fe0/reduction/sector215_upstream/fixtures/checks-fresh.json",
+      "revision": "23dafc0d3593a32896de8660479a5f4883549fe0",
       "date": "2026-12-09"
     },
     {
       "id": "mask215-upstream-review",
       "title": "Mask 215 upstream · independent review receipt",
-      "url": "https://github.com/ValentinHirschi/pp_tth/blob/a38d966febd12d065500c2386fbd244a2adc7217/reduction/sector215_upstream/fixtures/independent-review.json",
-      "revision": "a38d966febd12d065500c2386fbd244a2adc7217",
+      "url": "https://github.com/ValentinHirschi/pp_tth/blob/23dafc0d3593a32896de8660479a5f4883549fe0/reduction/sector215_upstream/fixtures/independent-review.json",
+      "revision": "23dafc0d3593a32896de8660479a5f4883549fe0",
       "date": "2026-12-09"
     },
     {
       "id": "mask215-upstream-manifest",
       "title": "Mask 215 upstream · authenticated inputs, fixtures and output digests",
-      "url": "https://github.com/ValentinHirschi/pp_tth/blob/a38d966febd12d065500c2386fbd244a2adc7217/reduction/sector215_upstream/fixtures/manifest.json",
-      "revision": "a38d966febd12d065500c2386fbd244a2adc7217",
+      "url": "https://github.com/ValentinHirschi/pp_tth/blob/23dafc0d3593a32896de8660479a5f4883549fe0/reduction/sector215_upstream/fixtures/manifest.json",
+      "revision": "23dafc0d3593a32896de8660479a5f4883549fe0",
       "date": "2026-12-09"
     },
     {
@@ -45659,6 +45794,20 @@
       "title": "Conditional gg FamId D3009 regression · criteria frozen before any verifier code",
       "url": "https://github.com/ValentinHirschi/pp_tth/blob/a38d966febd12d065500c2386fbd244a2adc7217/benchmarks/gg-famid-d3009-regression/00_criteria_freeze.json",
       "revision": "a38d966febd12d065500c2386fbd244a2adc7217",
+      "date": "2026-12-16"
+    },
+    {
+      "id": "vacuum-seeds-readme",
+      "title": "Equal-mass two-loop vacuum seeds at fixed D = 19/5 (ε = 1/10, unit mass; method only; no graph, bank, event, transport or Laurent credit) · README: conventions, derivation, domains and guards, controls, what it cannot establish, measured cost",
+      "url": "https://github.com/ValentinHirschi/pp_tth/blob/a82b18c7bf96bd68aedd49892ba2b6fdecf67290/benchmarks/equal-mass-vacuum-seeds/README.md",
+      "revision": "a82b18c7bf96bd68aedd49892ba2b6fdecf67290",
+      "date": "2026-12-16"
+    },
+    {
+      "id": "vacuum-seeds-outputs",
+      "title": "Equal-mass two-loop vacuum seeds · expected output digests (vacuum-seeds.json and audit.json)",
+      "url": "https://github.com/ValentinHirschi/pp_tth/blob/a82b18c7bf96bd68aedd49892ba2b6fdecf67290/benchmarks/equal-mass-vacuum-seeds/expected/outputs.sha256",
+      "revision": "a82b18c7bf96bd68aedd49892ba2b6fdecf67290",
       "date": "2026-12-16"
     }
   ],
@@ -103617,7 +103766,7 @@
   },
   "livered": {
     "schema": "pp-tth-livered-v1",
-    "updated_utc": "2026-12-16T05:11:27Z",
+    "updated_utc": "2026-12-16T06:19:09Z",
     "basis": "not yet public",
     "title": "LiveRed + RustFlow: per-point reduction & master transport",
     "subtitle": "Live numerical replay of compiled ordered IBP rules coupled to single-vector master transport, contrasted against upfront 5D functional reconstruction (PreRed). All LiveRed metrics below are internal R&D milestones; they set no pipeline state and move no public graph count.",
@@ -103755,6 +103904,20 @@
       "subtitle": "Dated trajectory of public releases and precision upgrades, independent certifications, the nₗ¹ closure, and the 2 active nₗ⁰ lanes (internal R&D, not counted in public totals) behind the 2,935 / 4,482 graph count.",
       "items": [
         {
+          "id": "public-a82b18c7-equal-mass-vacuum-seeds",
+          "status": "public",
+          "utc": "2026-12-16T06:08:14Z",
+          "stream": "Method benchmark · equal-mass vacuum seeds",
+          "summary": "Method only, no graph, bank, event, transport or Laurent credit: rigorous exact-rational enclosures (HEPKit rationals, no floating point) of the one-loop massive tadpole and five equal-unit-mass two-loop vacuum integrals (T(1)², M(1,1,1) and its three one-dot variants) at the single fixed point ε = 1/10, D = 19/5, m² = 1, raw Minkowski convention; 89 reliable significant digits; 88 audit checks and 28 negative verifier cases, levels L1 and L2 sharing their Gamma and series code. Cold build 251 CPU-s / 113 s wall (-j3, dependencies prefetched); warm build 0.3 / 0.3 s; run 5.8 CPU-s / 5.4 s wall; verify 5.3 CPU-s / 4.8 s wall; negative checks 125 CPU-s / 105 s wall, kept separate. Possible auxiliary-mass boundary input at one ε only: no flow, endpoint, Laurent expansion or physical completion. 2,935 / 4,482 unchanged, 1,547 open nₗ⁰.",
+          "models": "Claude Opus 5.5 (release commit) → independent Neon package review (RELEASE)",
+          "links": [
+            {
+              "label": "a82b18c7",
+              "url": "https://github.com/ValentinHirschi/pp_tth/commit/a82b18c7bf96bd68aedd49892ba2b6fdecf67290"
+            }
+          ]
+        },
+        {
           "id": "public-a38d966f-famid-d3009-regression",
           "status": "public",
           "utc": "2026-12-16T04:58:36Z",
@@ -103865,20 +104028,6 @@
             {
               "label": "aaf497a1",
               "url": "https://github.com/ValentinHirschi/pp_tth/commit/aaf497a15ed6b122324229153b9305d49d9714a9"
-            }
-          ]
-        },
-        {
-          "id": "public-7001575f-m9ffb-fambeam-10",
-          "status": "public",
-          "utc": "2026-12-14T19:04:12Z",
-          "stream": "nₗ⁰ M9ffb3040ab · FamBeam, 10",
-          "summary": "+10 graphs of M9ffb3040ab (FamBeam): 8 gg (D0778, D0780, D1533, D1544, D1555, D1560, D1849, D1851) and 2 q q̄ (D490, D492) in five fermion-arrow-reversed orientation pairs whose exact reductions and Laurent series agree, so each pair publishes identical values; released with label as full SU(3) values, eps⁻⁸…eps⁺¹, zero repository overlap, no allow-list; M9ffb3040ab 18 → 28 / 94; 2,910 → 2,920 / 4,482 = 65.1%. Verifier 63 / 63 negative controls detected.",
-          "models": "Claude Opus 5.5 (HEPKit only: RustRed, RustFlow bank 5, hkc_v2 contraction) → GPT 6.3 Astra (independent fresh-context cross-model certification with a cold sector recomputation, 10 / 10 release_zero_overlap)",
-          "links": [
-            {
-              "label": "7001575f",
-              "url": "https://github.com/ValentinHirschi/pp_tth/commit/7001575f2c22dda197471c9de3895d98df63ddfa"
             }
           ]
         },

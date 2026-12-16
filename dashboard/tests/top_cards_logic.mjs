@@ -143,9 +143,9 @@ check(otherViewText({status: "open", ledger: "open"}, "ledger") === "", "other l
 const science = data.snapshot.revision, counted = data.remaining.families.as_of.origin_main;
 const footer = countRevisionNote(science, counted);
 report.footer = footer;
-check(counted.startsWith("78b22701") && /as of 78b22701 \(last count change\); later science up to a38d966f moves no graph/.test(footer) &&
+check(counted.startsWith("78b22701") && /as of 78b22701 \(last count change\); later science up to a82b18c7 moves no graph/.test(footer) &&
   /Graph counts are never contributions\.$/.test(footer), "footer does not separate the count revision from the latest science");
-check(countRevisionNote(science, science) === "Counted graph by graph from public releases on origin/main at a38d966f; the nₗ² cells are complete and not counted in graphs. Graph counts are never contributions.",
+check(countRevisionNote(science, science) === "Counted graph by graph from public releases on origin/main at a82b18c7; the nₗ² cells are complete and not counted in graphs. Graph counts are never contributions.",
   "footer for a counting science revision wrong");
 check(/the 1 TeV event, other phase-space points/.test(oneTeVGuard(milestone("gg-double_virtual-1"))), "1 TeV guard without sources must stay generic");
 vm.runInContext("sourceById = new Map(" + JSON.stringify(data.sources.map(source => [source.id, source])) + ");", context);

@@ -1,6 +1,6 @@
 {
   "schema": "pp-tth-livered-v1",
-  "updated_utc": "2026-12-16T05:11:27Z",
+  "updated_utc": "2026-12-16T06:19:09Z",
   "basis": "not yet public",
   "title": "LiveRed + RustFlow: per-point reduction & master transport",
   "subtitle": "Live numerical replay of compiled ordered IBP rules coupled to single-vector master transport, contrasted against upfront 5D functional reconstruction (PreRed). All LiveRed metrics below are internal R&D milestones; they set no pipeline state and move no public graph count.",
@@ -138,6 +138,20 @@
     "subtitle": "Dated trajectory of public releases and precision upgrades, independent certifications, the nₗ¹ closure, and the 2 active nₗ⁰ lanes (internal R&D, not counted in public totals) behind the 2,935 / 4,482 graph count.",
     "items": [
       {
+        "id": "public-a82b18c7-equal-mass-vacuum-seeds",
+        "status": "public",
+        "utc": "2026-12-16T06:08:14Z",
+        "stream": "Method benchmark · equal-mass vacuum seeds",
+        "summary": "Method only, no graph, bank, event, transport or Laurent credit: rigorous exact-rational enclosures (HEPKit rationals, no floating point) of the one-loop massive tadpole and five equal-unit-mass two-loop vacuum integrals (T(1)², M(1,1,1) and its three one-dot variants) at the single fixed point ε = 1/10, D = 19/5, m² = 1, raw Minkowski convention; 89 reliable significant digits; 88 audit checks and 28 negative verifier cases, levels L1 and L2 sharing their Gamma and series code. Cold build 251 CPU-s / 113 s wall (-j3, dependencies prefetched); warm build 0.3 / 0.3 s; run 5.8 CPU-s / 5.4 s wall; verify 5.3 CPU-s / 4.8 s wall; negative checks 125 CPU-s / 105 s wall, kept separate. Possible auxiliary-mass boundary input at one ε only: no flow, endpoint, Laurent expansion or physical completion. 2,935 / 4,482 unchanged, 1,547 open nₗ⁰.",
+        "models": "Claude Opus 5.5 (release commit) → independent Neon package review (RELEASE)",
+        "links": [
+          {
+            "label": "a82b18c7",
+            "url": "https://github.com/ValentinHirschi/pp_tth/commit/a82b18c7bf96bd68aedd49892ba2b6fdecf67290"
+          }
+        ]
+      },
+      {
         "id": "public-a38d966f-famid-d3009-regression",
         "status": "public",
         "utc": "2026-12-16T04:58:36Z",
@@ -248,20 +262,6 @@
           {
             "label": "aaf497a1",
             "url": "https://github.com/ValentinHirschi/pp_tth/commit/aaf497a15ed6b122324229153b9305d49d9714a9"
-          }
-        ]
-      },
-      {
-        "id": "public-7001575f-m9ffb-fambeam-10",
-        "status": "public",
-        "utc": "2026-12-14T19:04:12Z",
-        "stream": "nₗ⁰ M9ffb3040ab · FamBeam, 10",
-        "summary": "+10 graphs of M9ffb3040ab (FamBeam): 8 gg (D0778, D0780, D1533, D1544, D1555, D1560, D1849, D1851) and 2 q q̄ (D490, D492) in five fermion-arrow-reversed orientation pairs whose exact reductions and Laurent series agree, so each pair publishes identical values; released with label as full SU(3) values, eps⁻⁸…eps⁺¹, zero repository overlap, no allow-list; M9ffb3040ab 18 → 28 / 94; 2,910 → 2,920 / 4,482 = 65.1%. Verifier 63 / 63 negative controls detected.",
-        "models": "Claude Opus 5.5 (HEPKit only: RustRed, RustFlow bank 5, hkc_v2 contraction) → GPT 6.3 Astra (independent fresh-context cross-model certification with a cold sector recomputation, 10 / 10 release_zero_overlap)",
-        "links": [
-          {
-            "label": "7001575f",
-            "url": "https://github.com/ValentinHirschi/pp_tth/commit/7001575f2c22dda197471c9de3895d98df63ddfa"
           }
         ]
       },
