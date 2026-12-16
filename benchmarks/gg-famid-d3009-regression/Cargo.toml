@@ -1,0 +1,35 @@
+[package]
+name = "famid_portable"
+version = "1.0.0"
+edition = "2021"
+description = "Portable exact HEPKit regression for the M0d83a1568c FamId D3009/D1314 family projection (Symbolica exact arithmetic)"
+publish = false
+
+[dependencies]
+symbolica = { version = "~3.0.0", default-features = false, features = ["integer-gmp", "float-mpfr"] }
+serde_json = { version = "1" }
+sha2 = { version = "=0.10.9", default-features = false }
+brotli = { version = "=8.0.4", default-features = false, features = ["std"] }
+
+[patch.crates-io]
+symbolica = { git = "https://github.com/symbolica-dev/symbolica", rev = "394f6e16d97823ac3920e95a5537741a26622dcd" }
+numerica = { git = "https://github.com/symbolica-dev/symbolica", rev = "394f6e16d97823ac3920e95a5537741a26622dcd" }
+graphica = { git = "https://github.com/symbolica-dev/symbolica", rev = "394f6e16d97823ac3920e95a5537741a26622dcd" }
+
+[lib]
+name = "famid_portable"
+path = "src/lib.rs"
+
+[[bin]]
+name = "famid_portable"
+path = "src/bin/famid_portable.rs"
+
+[[bin]]
+name = "famid_pack"
+path = "src/bin/famid_pack.rs"
+
+[profile.release]
+debug = 0
+
+
+[workspace]

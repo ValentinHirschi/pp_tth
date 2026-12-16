@@ -1,0 +1,57 @@
+{
+ "schema": "famid-portable-criteria/1",
+ "frozen_utc": "2026-12-16T03:07:29Z",
+ "frozen_before": "any verifier code, fixture generation or data decoding beyond structural key inspection",
+ "assignment_key": "famid_portable_regression_20261216",
+ "source_pins_compact_sha256": "ebcff3d8c8561070f9ef1c4b3a2432885d6459d976d4ab5db0be8a9f2b3eb704",
+ "data_classes": {
+  "public_reference": "D3009 23 literal R_r=i*P/Q in Q(eps) over the 94-vector union header; publicly known historical batch-C reduction (custodian manifest famid-D3009-reference-AA); never an independent or blind reference",
+  "shared_input": "event (archived500 binary64), FamId chart lines, graph stable IDs/powers, both signed Born sidecars (D1314 548 words, D3009 213 words, union ordinals); shared by reference and candidate lanes",
+  "fresh_independent": "RustRed scaling_pilot_v3 af92d53d 548x50 FF reduction in d and three fresh-prime probes (prime indices 1301-1303, explicit d); independent on the reduction side only"
+ },
+ "pass_criteria": [
+  "E1 integrity: every fixture file sha256 equals manifest; manifest content_sha256 (compact sorted ASCII without itself) recomputed; strict duplicate-free JSON; unknown or missing files refuse",
+  "E2 event: 6 invariants [mH2,s12,t13,t14,t23,t24] and m_t are binary64 (dyadic, <=53-bit significand); m_t is the nearest binary64 to 1733/10; s12 == 16*mH2 exactly; mH2 within 2 ulp of 15625/m_t^2 and s12 within 2 ulp of 250000/m_t^2 (reported); Gram 4x4 recomputed exactly by the src/exact/point.rs formulas equals the 10 bundled Gram entries and the chart source gram(...) terms; diagonal 0,0,1,1 (m_t=1)",
+  "E3 chart: 11 lines R1..R11 rendered from coeff over [k,l,p1,p2,t,tb] and mass (top => -1) equal bundled expressions and the chart source prop(...) list in order; template powers 1x8 then 0x3; last three lines are ISPs; FamId, cell gg-two_loop_born-0, family M0d83a1568c; D3009 9ef4f27c44433e6adc7fc13bd50c3ae3 powers 01101121000 (6 lines), D1314 f8b31209ce0943154c5e94d31599e8b2 powers 11101121000",
+  "E4 signed: D1314 548 distinct words equal RR targets in order with union_index 0..547; entries 1346 imaginary 298 zero; D3009 213 distinct words, union_index strictly increasing in 0..547, word == parent target at that index; entries 511 imaginary 128 zero; AA-format compact digest of D3009 words+triples == 980cc5d58613b55b427dcdc016aa4663ea1261368e4d10e8206bdb5f156d67d4",
+  "E5 reference: 94 distinct union 11-vectors with last three zero; 23 ascending active r with vector == union[r]; 71 structural zeros == complement; sorted compact R digest == b2345cb107e9277df2928c0f8e096757742eb295e18499a3c67b03524dd094d3; P,Q canonical rationals without trailing zero",
+  "E6 RR: 548 targets x 50 masters, all cells [num,den] canonical rationals in d with nonzero den; 50 distinct master vectors each equal to exactly one union vector (alias binding); targets distinct; last three entries zero; 27400 cells, nonzero count 5275 reported",
+  "E7 probes: 3 probes, distinct prime indices and primes, explicit rational d; for all 548x50 cells num(d) mod p / den(d) mod p == residue (82200 checks), zero poles, zero bad reductions; shifted-d control (residues of probe i vs RR at d of probe i+1) must differ on >=1 cell for each i",
+  "E8 modular projections: per probe, with eps=(4-d)/2, D1314 sum_w (C_w/i)(eps) RR_w,m(d) mod p equals the same sum from residues for all 50 masters, nonzero count reported; D3009 likewise for 50 masters; D3009 projection equals reference P/Q at eps mod p on 23 actives and 0 on the other RR columns",
+  "E9 exact D3009: Q(eps) signed sums by word over 213 words; nonzero columns map to union r; missing active fails, nonzero on structural zero fails (leakage), outside-basis fails; 23 active, 27 present-zero, 44 absent; per r: leading valuation, tier0 P_c*Q_ref-P_ref*Q_c==0, tier1 4 eps [29/5021,-43/7027,31/4099,-37/6151], tier2 4 primes [4594003520987741071,4314968064096925579,2731971847702155239,2378558379568255397] x 2 eps [29/5021,-43/7027] with bad reduction failing, Laurent orders val..4 (H4) and 5 (H5) separately with witness"
+ ],
+ "negative_controls_must_fail_after_rehash": [
+  "event: Gram entry +1 ulp; m_t changed; invariant swapped",
+  "chart: two lines swapped; line label missing; template power changed; stable id changed",
+  "signed: D3009 triple sign flip; Born x2 scale; two D3009 words swapped; one D3009 word removed (missing row); phase (real entry)",
+  "RR: one nonzero cell scaled x2; cell sign flip; two rows swapped; duplicated master vector (alias); master vector outside union",
+  "probes: d changed; one residue changed; probe label missing; prime swapped",
+  "reference: P sign flip; Laurent depth/order removed; structural-zero list altered",
+  "zero leak: nonzero added on a D3009 row in a column that is zero for D3009"
+ ],
+ "exit_codes": {
+  "0": "PASS",
+  "2": "usage/io",
+  "10": "integrity",
+  "20": "schema",
+  "21": "event",
+  "22": "chart",
+  "30": "signed",
+  "35": "missing row",
+  "40": "rr/alias",
+  "45": "outside basis",
+  "50": "zero leakage",
+  "55": "missing active",
+  "60": "valuation",
+  "70": "tier0",
+  "71": "tier1",
+  "72": "tier2",
+  "73": "H4",
+  "74": "H5",
+  "80": "probe cells",
+  "81": "modular projection"
+ },
+ "tool_rules": "Rust + locked Symbolica 394f6e16 (Rational, UnivariatePolynomial<Q>, Zp64) for all arithmetic; sha2 0.10.9 and brotli 8.0.4 for integrity/compression only; no Python arithmetic; fixtures generated and mutated in Rust",
+ "credit": "no graph credit, no master values, use_authorized false",
+ "content_sha256": "d97026f68894cec5f44965113d9d00dd1df60f5fbc040154d2eb440fb78cc410"
+}
