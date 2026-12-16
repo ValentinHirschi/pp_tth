@@ -1,6 +1,6 @@
 {
   "schema": "pp-tth-livered-v1",
-  "updated_utc": "2026-12-14T23:06:51Z",
+  "updated_utc": "2026-12-16T04:05:23Z",
   "basis": "not yet public",
   "title": "LiveRed + RustFlow: per-point reduction & master transport",
   "subtitle": "Live numerical replay of compiled ordered IBP rules coupled to single-vector master transport, contrasted against upfront 5D functional reconstruction (PreRed). All LiveRed metrics below are internal R&D milestones; they set no pipeline state and move no public graph count.",
@@ -138,6 +138,20 @@
     "subtitle": "Dated trajectory of public releases and precision upgrades, independent certifications, the nₗ¹ closure, and the 2 active nₗ⁰ lanes (internal R&D, not counted in public totals) behind the 2,935 / 4,482 graph count.",
     "items": [
       {
+        "id": "public-df713e48-analytic-four-masters",
+        "status": "public",
+        "utc": "2026-12-16T03:56:09Z",
+        "stream": "Method benchmark · four analytic masters",
+        "summary": "Method only, no graph, bank, event or transport credit: rigorous Laurent enclosures ε⁻⁴…ε³ of four two-loop one-mass masters (tadpole squared, tadpole × bubble, two sunrises) at one fixed spacelike point s ≈ −2.731 (m = μ = 1), not a tt̄H phase-space point; ε⁻⁴ and ε⁻³ structural zeros. p384 enclosures with an independent p256 control that must intersect, sharing constants, Gamma jets and the Euler–Maclaurin floor (about 3.0e−44 absolute); closed-form leading orders, the s = 0 limit, dot symmetry and a signed cut control (u > 2). Cold build 185 CPU-s / 99.9 s wall (-j3, dependencies prefetched); run 14.5 CPU-s / 15.1 s wall for both precisions and controls with read-back; domain refusals 0.1 / 0.2 s, kept separate. 2,935 / 4,482 unchanged.",
+        "models": "Claude Opus 5.5 (producer, release) → Gemini 4 Neon (independent audit and final review)",
+        "links": [
+          {
+            "label": "df713e48",
+            "url": "https://github.com/ValentinHirschi/pp_tth/commit/df713e482119cd9cef4ef01ea2789f56aa46e6f0"
+          }
+        ]
+      },
+      {
         "id": "active-m0d83a1568c-remaining-38",
         "status": "active",
         "utc": "2026-12-14T23:06:51Z",
@@ -252,36 +266,6 @@
           {
             "label": "c6166a22",
             "url": "https://github.com/ValentinHirschi/pp_tth/commit/c6166a2233f1444e4035405090ad8753ad7e8ff0"
-          }
-        ]
-      },
-      {
-        "id": "public-e1832241-frontf-waves3-4-part3-34",
-        "status": "public",
-        "utc": "2026-12-14T15:52:01Z",
-        "stream": "nₗ⁰ Front F · waves 3–4 + part 3, 34",
-        "summary": "+34 gg graphs across 5 releases: M4b7a9e1755 12 (three-way certified), M196db5ca9a 8, Mc49b92b1ca 4, M9eb936c31b 4 and M7eb61ca3e7 4 (the first public graphs of all five) and the 2 M1f895bd8b0 graphs earlier withheld for precision (8 / 28), released with label as full SU(3) values, eps⁻⁸…eps⁺¹; real pole partners allow-listed, finite orders never; 2,893 → 2,905 / 4,482 = 64.8%. Verifiers 62, 66, 68, 68 and 69 negative controls detected.",
-        "models": "HEPKit-only producers → independent cross-model certification (credits per package README)",
-        "links": [
-          {
-            "label": "e1832241",
-            "url": "https://github.com/ValentinHirschi/pp_tth/commit/e183224130c01a0d5656b06f5283998d46357c92"
-          },
-          {
-            "label": "de703c5c",
-            "url": "https://github.com/ValentinHirschi/pp_tth/commit/de703c5cf3dbdb20a1a92c81771a84200a07f73f"
-          },
-          {
-            "label": "e1e1cc90",
-            "url": "https://github.com/ValentinHirschi/pp_tth/commit/e1e1cc9087d5979cace557eb75c70a50724ee8aa"
-          },
-          {
-            "label": "a547f750",
-            "url": "https://github.com/ValentinHirschi/pp_tth/commit/a547f750490d63b2e21df82af1408b047878b777"
-          },
-          {
-            "label": "fc30cbbc",
-            "url": "https://github.com/ValentinHirschi/pp_tth/commit/fc30cbbc875cc19529e478be18a301c163dbafa2"
           }
         ]
       },

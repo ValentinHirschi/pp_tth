@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "revision": "78b22701685f146ab3b0193ca6c8c2a45b0f1474",
+  "revision": "df713e482119cd9cef4ef01ea2789f56aa46e6f0",
   "scope": "Finite NNLO double-virtual QCD contribution to gg and qq̄ → tt̄H, resolved by nₗ with one massive top. The physical five-flavour result weights the constant, linear and quadratic coefficients by 1, 5 and 25. Coverage refers to the stated events and schemes.",
   "sources": [
     {
@@ -6731,6 +6731,18 @@
       "title": "bank9 M57ae364f57 and M1419379e1b: q qbar D608, D618, D611, D619 and gg D2694, D2687, D2695 (zero overlap) · README",
       "path": "benchmarks/bank9-m57ae-m14193-7graphs/README.md",
       "revision": "78b22701685f146ab3b0193ca6c8c2a45b0f1474"
+    },
+    {
+      "id": "analytic-four-readme",
+      "title": "Analytic enclosures of four two-loop one-mass masters (method only; no graph, bank or event credit) · README: conventions, domain, error limits, what they cannot establish, measured cost",
+      "path": "benchmarks/analytic-four-masters/README.md",
+      "revision": "df713e482119cd9cef4ef01ea2789f56aa46e6f0"
+    },
+    {
+      "id": "analytic-four-outputs",
+      "title": "Analytic enclosures of four two-loop one-mass masters · expected output digests (endpoints and audit)",
+      "path": "benchmarks/analytic-four-masters/expected/outputs.sha256",
+      "revision": "df713e482119cd9cef4ef01ea2789f56aa46e6f0"
     }
   ],
   "milestones": [
@@ -19434,6 +19446,63 @@
           "unit": "s",
           "value": 63.2,
           "detail": "Steward run of verify.py on a clean git archive of 930caa5 (Python 3.14.10, standard library). Timing printed by verify.py."
+        }
+      ]
+    },
+    {
+      "id": "analytic-four-cost",
+      "stage": "Master integrals",
+      "workload": "Four analytic one-mass two-loop masters · Laurent enclosures ε⁻⁴…ε³ at one fixed spacelike point, two precisions (df713e48, method only)",
+      "summary": "Method benchmark published 16 Dec 2026 (df713e48): rigorous interval enclosures of the Laurent coefficients ε⁻⁴…ε³ of four two-loop masters with one unit mass (tadpole squared, tadpole times one-mass bubble, and two sunrises with one massive line, unit powers and one dot) from closed forms only, no numerical integration and no fitted or stored values. Orders ε⁻⁴ and ε⁻³ are exact structural zeros. Measured on one reference run, each step separately: cold build of 82 crates with dependencies already fetched (-j3) 185.0 CPU-s and 99.9 s wall; run of both precisions with all controls, write and read-back audit 14.5 CPU-s and 15.1 s wall; five domain-refusal cases 0.1 CPU-s and 0.2 s wall.",
+      "scope": "The three costs are separate commands and are never added; fetching dependencies is not included. Times on other machines will differ. Method only: no new event, no form-factor or IBP reduction, no AMF transport or boundary for any family, no full phase-space point, no numerical master bank and no graph credit; 2,935 / 4,482 unchanged. Not a tt̄H phase-space point and not an amplitude.",
+      "event": "One fixed spacelike (Euclidean) point s = p²/m² = −6149756259985921/2⁵¹ ≈ −2.731 with unit mass m = μ = 1; u = 3682216965512563/2⁵⁰ ≈ 3.270 enters only the signed above-threshold cut control (domain s < 0, u > 2).",
+      "convention": "D = 4 − 2ε; measure dᴰl/(iπ^{D/2}) per loop on the principal sheet (+i0); normalized = e^{2γ_E ε} × raw. RealBall intervals with directed MPFR rounding from exact rationals; p384 values are the reported enclosures, p256 an independent-precision control. CPU = user + system seconds of the command and its children; wall = elapsed seconds; shared 384-core Linux host, nice +10, 4 pinned cores, one maths thread, rustc 1.99.1.",
+      "source_ids": [
+        "analytic-four-readme",
+        "analytic-four-outputs"
+      ],
+      "measurements": [
+        {
+          "label": "build.sh · cold build, 82 crates, dependencies prefetched, -j3",
+          "kind": "cpu",
+          "unit": "s",
+          "value": 185.0,
+          "detail": "README measured-cost table; peak RSS 2.1 GiB."
+        },
+        {
+          "label": "build.sh · cold build, 82 crates, dependencies prefetched, -j3",
+          "kind": "wall",
+          "unit": "s",
+          "value": 99.9,
+          "detail": "README measured-cost table."
+        },
+        {
+          "label": "run.sh · both precisions, all controls, write and read-back audit",
+          "kind": "cpu",
+          "unit": "s",
+          "value": 14.5,
+          "detail": "README measured-cost table; peak RSS 9 MiB."
+        },
+        {
+          "label": "run.sh · both precisions, all controls, write and read-back audit",
+          "kind": "wall",
+          "unit": "s",
+          "value": 15.1,
+          "detail": "README measured-cost table."
+        },
+        {
+          "label": "check-domain.sh · five refusal cases",
+          "kind": "cpu",
+          "unit": "s",
+          "value": 0.1,
+          "detail": "README measured-cost table."
+        },
+        {
+          "label": "check-domain.sh · five refusal cases",
+          "kind": "wall",
+          "unit": "s",
+          "value": 0.2,
+          "detail": "README measured-cost table."
         }
       ]
     }
@@ -75103,6 +75172,63 @@
         "qhb-a-indep-compare",
         "qhb-a-indep-results",
         "qhb-a-indep-verify"
+      ]
+    },
+    {
+      "id": "analytic-four-controls",
+      "kind": "internal",
+      "label": "Four analytic one-mass two-loop masters · p256 and p384 enclosures intersect, two or three 2F1 routes, closed-form limits (df713e48, method only)",
+      "summary": "Every p384 enclosure (the reported value) must intersect its independent p256 control; the 2F1 factors are evaluated by two Pfaff routes, plus a connection-formula route for the bubble. Further checks in the output: exact valuation −2 (orders ε⁻⁴ and ε⁻³ structural zeros), leading rationals 1, 1, 1/2, −1/2, the ε⁻¹ closed forms, tadpole squared ε⁰ = 3 + ζ₂, the s = 0 limit, the dot symmetry S(1,2,1) = S(2,1,1), the moved dot S(1,1,2), a signed above-threshold cut control (Im of the bubble ε⁻¹ = ±π(u−1)/u for u ± i0), exact rational read-back of every emitted value, serialization falsifiers and five domain refusals.",
+      "scope": "Shared components: all routes share the constants, the Gamma jets and the jet arithmetic, and both precisions share the fixed Euler–Maclaurin cutoffs, so route and precision agreement are consistency checks, not extra error bars. Orders ε⁰…ε³ of the bubble and both sunrises have no independent closed form here. No accuracy below the floor, no machine-checked proof and no comparison with any stored numerical result. Method only: no new event, no form-factor or IBP reduction, no AMF transport or boundary for any family, no full phase-space point, no numerical master bank and no graph credit; 2,935 / 4,482 unchanged. Not a tt̄H phase-space point and not an amplitude.",
+      "event": "One fixed spacelike (Euclidean) point s = p²/m² = −6149756259985921/2⁵¹ ≈ −2.731 with unit mass m = μ = 1; u = 3682216965512563/2⁵⁰ ≈ 3.270 enters only the signed above-threshold cut control (domain s < 0, u > 2).",
+      "convention": "D = 4 − 2ε; measure dᴰl/(iπ^{D/2}) per loop on the principal sheet (+i0); normalized = e^{2γ_E ε} × raw. RealBall intervals with directed MPFR rounding from exact rationals; p384 values are the reported enclosures, p256 an independent-precision control.",
+      "source_ids": [
+        "analytic-four-readme",
+        "analytic-four-outputs"
+      ],
+      "measurements": [
+        {
+          "label": "Masters enclosed",
+          "kind": "count",
+          "unit": "masters",
+          "value": 4,
+          "detail": "tadpole squared, tadpole × one-mass bubble, sunrise S(1,1,1), sunrise S(2,1,1)."
+        },
+        {
+          "label": "Laurent orders per master (ε⁻⁴…ε³, ε⁻⁴ and ε⁻³ exact zeros)",
+          "kind": "count",
+          "unit": "ε power",
+          "value": 8,
+          "detail": "README; all four masters start at ε⁻²."
+        },
+        {
+          "label": "Bit precisions whose enclosures must intersect",
+          "kind": "count",
+          "unit": "precisions",
+          "value": 2,
+          "detail": "256 and 384 bits; p384 reported."
+        },
+        {
+          "label": "Shared Euler–Maclaurin floor · absolute half-width at p384",
+          "kind": "accuracy",
+          "unit": "absolute",
+          "value": 3.03e-44,
+          "detail": "README shared error limit, about this value, independent of the bit precision."
+        },
+        {
+          "label": "Shared Euler–Maclaurin floor · relative half-width at p384",
+          "kind": "accuracy",
+          "unit": "relative",
+          "value": 8.08e-45,
+          "detail": "README shared error limit, about this value, independent of the bit precision."
+        },
+        {
+          "label": "Domain refusal cases",
+          "kind": "count",
+          "unit": "cases",
+          "value": 5,
+          "detail": "check-domain.sh; inputs outside s < 0, u > 2 are refused before any arithmetic."
+        }
       ]
     }
   ],
