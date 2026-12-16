@@ -13,16 +13,16 @@
 </head>
 <body id="top">
   <a class="skip" href="#main">Skip to results</a>
-  <header class="masthead">
+  <header class="masthead masthead-compact">
     <div class="container topbar">
       <a class="wordmark" href="#top" aria-label="pp_tth dashboard, top of page">pp<span>_</span>tth</a>
       <nav aria-label="Dashboard sections">
-        <a id="progress-nav" href="#programme-progress" hidden>Live Progress</a>
+        <a href="#coverage">Coverage</a>
+        <a id="progress-nav" href="#programme-progress" hidden>Programme Pulse</a>
         <a id="critical-nav" href="#critical-path" hidden>Critical Path</a>
         <a id="livered-nav" href="#livered" hidden>LiveRed &amp; Runtime</a>
-        <a href="#coverage">Coverage</a>
         <a id="remaining-nav" href="#remaining" hidden>Topologies &amp; Graphs</a>
-        <a id="closing-nav" href="#closing-path" hidden>D0937 Closing Path</a>
+        <a id="closing-nav" href="#closing-path" hidden>D0937 Retrospective</a>
         <a href="#archive">Archive &amp; Sources</a>
       </nav>
     </div>
@@ -30,7 +30,7 @@
       <div class="introduction">
         <p class="process"><span class="math" aria-label="p p to top, antitop, Higgs">pp <span class="arrow">→</span> t<span class="overbar">t</span>H</span><span class="process-name">Top-pair plus Higgs in QCD</span></p>
         <h1>Two-loop double virtual</h1>
-        <p id="headline" class="headline">LiveRed + RustFlow per-point production progress, runtime benchmarks, and public two-loop finite-coefficient coverage.</p>
+        <p id="headline" class="headline">Committed evidence snapshot: finite-coefficient coverage by channel, the per-point workflow and representative timings, then programme progress and LiveRed + RustFlow benchmarks.</p>
         <div id="snapshot-meta" class="snapshot-meta" hidden></div>
       </div>
       <figure class="definition">
@@ -53,11 +53,28 @@
     <p id="load-state" role="status">Loading the evidence snapshot…</p>
     <noscript><p>Enable JavaScript to explore the dashboard, or <a href="./data.json">open the evidence snapshot as JSON</a>.</p></noscript>
     <div id="results" hidden>
+      <section id="coverage" class="section coverage coverage-top" aria-labelledby="coverage-heading">
+        <div class="section-head coverage-head">
+          <div>
+            <h2 id="coverage-heading">Finite-coefficient coverage</h2>
+            <p id="coverage-subtitle">Laurent order ε⁰, one massive top. Select a status for its scope and sources.</p>
+          </div>
+          <p class="flavours">Physical multiplicities <span>nₗ = 5</span><span>nₕ = 1</span></p>
+        </div>
+        <div id="coverage-controls" class="coverage-controls" hidden></div>
+        <div id="matrices" class="matrices"></div>
+        <p id="tracker-legend" class="tracker-legend" hidden></p>
+        <ol id="workflow-strip" class="workflow-strip" aria-label="Current per-point workflow" hidden></ol>
+        <article id="coefficient-detail" class="coefficient-detail" aria-labelledby="detail-title"></article>
+        <span id="selection-announcement" class="sr-only" role="status"></span>
+        <p id="remaining-pointer" class="remaining-pointer" hidden></p>
+        <div id="summary-cards" class="summary-cards" hidden></div>
+      </section>
       <section id="programme-progress" class="section programme-progress" aria-labelledby="programme-progress-heading" hidden>
         <div class="section-head">
           <div>
             <div class="section-eyebrow">
-              <span class="eyebrow-tag">Live Programme Pulse</span>
+              <span class="eyebrow-tag">Programme Pulse · committed snapshot</span>
               <span id="programme-rev-pill" class="prov-pill prov-public" hidden></span>
             </div>
             <h2 id="programme-progress-heading">Programme progress across all four active pillars</h2>
@@ -98,21 +115,6 @@
         <div id="livered-pipeline" class="pipeline-block"></div>
         <div id="livered-tracks" class="tracks-block"></div>
       </section>
-      <section id="coverage" class="section coverage" aria-labelledby="coverage-heading">
-        <div class="section-head">
-          <div>
-            <h2 id="coverage-heading">Finite-coefficient coverage</h2>
-            <p>Laurent order ε⁰ with one massive top. Select a status for its scope and sources; the graph counts link to the graph-by-graph breakdown.</p>
-          </div>
-          <p class="flavours">Physical multiplicities <span>nₗ = 5</span><span>nₕ = 1</span></p>
-        </div>
-        <div id="summary-cards" class="summary-cards" hidden></div>
-        <div id="matrices" class="matrices"></div>
-        <p id="tracker-legend" class="tracker-legend" hidden></p>
-        <p id="remaining-pointer" class="remaining-pointer" hidden></p>
-        <article id="coefficient-detail" class="coefficient-detail" aria-labelledby="detail-title"></article>
-        <span id="selection-announcement" class="sr-only" role="status"></span>
-      </section>
       <section id="remaining" class="section remaining" aria-labelledby="remaining-heading" hidden>
         <div class="section-head">
           <div>
@@ -135,7 +137,7 @@
       <section id="closing-path" class="section closing-path" aria-labelledby="closing-heading" hidden>
         <div class="section-head">
           <div>
-            <h2 id="closing-heading">D0937 = D0939 closing path &amp; nₗ¹ physics checks</h2>
+            <h2 id="closing-heading">D0937 = D0939 retrospective: how nₗ¹ was closed &amp; its physics checks</h2>
             <p id="closing-subtitle"></p>
           </div>
         </div>
@@ -154,7 +156,7 @@
             <summary>
               <span class="archive-summary-main">
                 <span class="archive-title">Legacy campaign checkpoints (Dec 9–10 supervisors)</span>
-                <span class="archive-meta">Live / archived campaign process snapshots</span>
+                <span class="archive-meta">Recorded process snapshots from the closed Dec 9–10 campaigns</span>
               </span>
               <span class="disclosure" aria-hidden="true"></span>
             </summary>

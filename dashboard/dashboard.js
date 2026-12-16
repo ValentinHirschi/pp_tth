@@ -149,21 +149,176 @@ function statusContents(container, status) {
   container.append(marker, element("span", "", statusNames[status] || "Unknown"));
 }
 
+// Owner request (top cards, 16 Dec 2026): the two coverage cards open the page and show the archived 500 GeV event by
+// default. The catalogue statuses (the two-event ledger) are never changed: the event view is derived for display only,
+// from the public per-graph census (every graph of the cell public at the archived event) and from the critical-path
+// component that records the combined nₗ¹ double virtual at that event (release 8603879a). Both views stay one click apart.
+const coverageViews = {
+  archived: {label: "Archived 500 GeV event", short: "500 GeV event",
+    note: "√s = 500 GeV, mₜ = 173.3 GeV · default view"},
+  ledger: {label: "Two-event ledger", short: "Two-event ledger",
+    note: "Catalogue status over both archived events (500 GeV and 1 TeV)"}
+};
+let coverageView = "archived";
+let coverageNoteNode = null;
+let selectedRecord;
+const coverageEntries = [];
+
+function archivedDoubleVirtual(livered) {
+  const components = livered?.critical_path?.components || [];
+  return components.find(component => component.id === "double-virtual-nl1" && component.state === "complete" &&
+    /500 GeV/.test(component.title || "")) || null;
+}
+
+// The status of one catalogue cell at the archived 500 GeV event. Returns the catalogue status unless tracked data shows
+// the whole cell at that event: the census for a Born × two-loop cell, the recorded combination for the nₗ¹ double virtual.
+function eventStatus(record, census, livered) {
+  const ledger = statusNames[record.status] ? record.status : "unknown";
+  const same = {status: ledger, ledger, basis: "catalogue", qualified: false, note: ""};
+  if (ledger === "complete") return same;
+  if (record.observable === "two_loop_born" && census && census.total?.count > 0 &&
+      census.tally?.complete === census.total.count) {
+    return {status: "complete", ledger, basis: "census", qualified: false,
+      note: "All " + count(census.total.count) + " graphs are public per graph at the archived 500 GeV event."};
+  }
+  const component = record.observable === "double_virtual" && record.flavour === "n_l^1" && archivedDoubleVirtual(livered);
+  if (component && (record.source_ids || []).some(id => /^nl1-archived500-dv/.test(id))) {
+    const cell = (component.cells || []).find(item => item.cell === record.channel + "-two_loop_born-1");
+    if (cell && cell.graphs > 0 && cell.complete === cell.graphs) {
+      return {status: "complete", ledger, basis: "combination", qualified: true, note: component.note || "",
+        scope: component.scope || ""};
+    }
+  }
+  return same;
+}
+
+// The release that records the combined nₗ¹ double virtual at the archived event (8603879a), read from its source record.
+function combinationRevision() {
+  const source = sourceById?.get("nl1-archived500-dv-readme") || sourceById?.get("nl1-archived500-dv-results");
+  return source?.revision ? String(source.revision).slice(0, 8) : null;
+}
+
+// Why a cell's two views differ (owner request: show why the two-event ledger differs).
+function ledgerReason(event) {
+  if (event.status === event.ledger) return "";
+  const basis = event.basis === "combination" ? "the qualified combination " + (combinationRevision() || "release") + ", archived 500 GeV event only"
+    : event.basis === "census" ? "every graph public at the archived 500 GeV event" : "catalogue";
+  return "Complete at the archived 500 GeV event (" + basis + "). The two-event ledger is the catalogue status over both archived events " +
+    "(500 GeV and 1 TeV) and stays " + (statusNames[event.ledger] || event.ledger) + " because this coefficient is not complete at 1 TeV.";
+}
+
+// The note under the view toggle, with the cells that differ counted from the cards themselves.
+function viewNote(view) {
+  const base = coverageViews[view].note;
+  const differing = coverageEntries.filter(entry => entry.event.status !== entry.event.ledger);
+  if (!differing.length) return base;
+  const qualified = differing.some(entry => entry.event.qualified);
+  if (view === "archived") {
+    return base + " · " + differing.length + " cells differ from the two-event ledger (marked under each card)" +
+      (qualified ? "; nₗ¹ double virtual from the qualified combination " + (combinationRevision() || "release") + ", this event only" : "");
+  }
+  return base + " · " + differing.length + " cells are complete at 500 GeV but not at 1 TeV, so the ledger keeps them " +
+    [...new Set(differing.map(entry => statusNames[entry.event.ledger] || entry.event.ledger))].join(" or ").toLowerCase();
+}
+
+function shownStatus(entry) {
+  return coverageView === "archived" ? entry.event.status : entry.event.ledger;
+}
+
+function paintCoverageCell(entry) {
+  const {button, event, labels} = entry;
+  const status = shownStatus(entry);
+  button.className = "status-button status-" + status;
+  button.dataset.view = coverageView;
+  button.dataset.ledger = event.ledger;
+  button.dataset.event = event.status;
+  const contents = [];
+  statusContents({append: (...nodes) => contents.push(...nodes)}, status);
+  if (coverageView === "archived" && event.qualified) contents.push(element("span", "status-qualified", "· qualified"));
+  button.replaceChildren(...contents);
+  const differs = event.status !== event.ledger;
+  let other = "";
+  if (differs) {
+    other = coverageView === "archived" ? "Two-event ledger: " + statusNames[event.ledger] : "At 500 GeV: " + statusNames[event.status];
+  }
+  entry.other.textContent = other;
+  entry.other.hidden = !differs;
+  const reason = ledgerReason(event);
+  if (reason) entry.other.title = reason;
+  else entry.other.removeAttribute("title");
+  const statusText = (statusNames[status] || "Unknown") + (coverageView === "archived" && event.qualified ? ", with documented qualifications" : "");
+  button.setAttribute("aria-label", [...labels, coverageViews[coverageView].short, statusText, other, reason, "show evidence"].filter(Boolean).join(", "));
+}
+
+function eventScopeBlock(record, event) {
+  const block = element("div", "event-scope");
+  block.dataset.basis = event.basis;
+  const facts = element("dl", "event-scope-facts");
+  const fact = (term, status, detail) => {
+    const group = element("div");
+    const chip = element("span", "status-chip status-" + status);
+    statusContents(chip, status);
+    const value = element("dd");
+    value.append(chip);
+    if (detail) value.append(element("span", "event-scope-detail", detail));
+    group.append(element("dt", "", term), value);
+    facts.append(group);
+  };
+  const basis = {census: "derived from the public per-graph census",
+    combination: "recorded combination " + (combinationRevision() || "release") + ", release with label, qualified, archived 500 GeV event only",
+    catalogue: "same as the catalogue"}[event.basis];
+  fact("Archived 500 GeV", event.status, basis + (event.note && event.basis === "census" ? " · " + event.note : ""));
+  fact("Two-event ledger", event.ledger, event.ledger === event.status ? "catalogue status" :
+    "catalogue status over both archived events (500 GeV and 1 TeV); it differs because this coefficient is not complete at 1 TeV");
+  block.append(facts);
+  if (event.qualified) {
+    const note = element("p", "event-scope-note");
+    note.append(element("strong", "", "Documented qualification. "), event.note);
+    block.append(note);
+    if (event.scope) block.append(element("p", "event-scope-note", event.scope + "."));
+    const links = element("p", "citations");
+    for (const id of ["nl1-archived500-dv-readme", "nl1-archived500-dv-results"]) {
+      const source = sourceById.get(id);
+      if (source) links.append(sourceLink(source.title, source.url));
+    }
+    if (links.childElementCount) block.append(links);
+  }
+  block.append(element("p", "event-scope-guard", "Not complete at any other point: the 1 TeV event, other phase-space points and arbitrary-point evaluation stay open."));
+  return block;
+}
+
 function selectCoefficient(record, button, fromClick) {
   if (selectedButton) selectedButton.setAttribute("aria-pressed", "false");
   selectedButton = button;
+  selectedRecord = record;
   selectedButton.setAttribute("aria-pressed", "true");
   const panel = byId("coefficient-detail");
   const heading = element("div", "detail-heading");
   const label = [channels.get(record.channel), flavours.get(record.flavour), observables.get(record.observable)].join(" · ");
   const title = element("h3", "", label);
   title.id = "detail-title";
-  const chip = element("span", "status-chip status-" + record.status);
-  statusContents(chip, record.status);
-  heading.append(title, chip);
+  const entry = coverageEntries.find(item => item.record === record);
+  const event = entry ? entry.event : eventStatus(record, null, null);
+  const status = entry ? shownStatus(entry) : record.status;
+  const chip = element("span", "status-chip status-" + status);
+  statusContents(chip, status);
+  heading.append(title, chip, element("span", "event-chip", coverageViews[coverageView].label));
   panel.replaceChildren(heading);
-  appendRecordBody(panel, record);
-  const target = record.status !== "complete" && remainingTargets.get(record.id);
+  if (event.status !== event.ledger || event.qualified) {
+    panel.append(eventScopeBlock(record, event));
+    const body = element("div");
+    appendRecordBody(body, record);
+    const summary = body.querySelector(".result-summary");
+    if (summary) {
+      const log = element("details", "release-log");
+      log.append(element("summary", "", "Cumulative release log (catalogue text, oldest first; later entries supersede earlier statements)"), summary);
+      body.prepend(log);
+    }
+    panel.append(...body.childNodes);
+  } else {
+    appendRecordBody(panel, record);
+  }
+  const target = remainingTargets.get(record.id);
   if (target) {
     const line = element("p", "breakdown-link");
     const link = element("a", "", "Remaining-work breakdown");
@@ -172,19 +327,245 @@ function selectCoefficient(record, button, fromClick) {
     panel.append(line);
   }
   if (fromClick) {
-    byId("selection-announcement").textContent = label + ", " + statusNames[record.status] + ". Evidence displayed.";
+    byId("selection-announcement").textContent = label + ", " + coverageViews[coverageView].short + ", " + statusNames[status] + ". Evidence displayed.";
     if (panel.getBoundingClientRect().top > window.innerHeight - 45) panel.scrollIntoView({block: "start"});
   }
+}
+
+function setCoverageView(view) {
+  if (!coverageViews[view] || view === coverageView) return;
+  coverageView = view;
+  for (const button of document.querySelectorAll(".view-toggle button")) button.setAttribute("aria-pressed", String(button.dataset.view === view));
+  for (const chip of document.querySelectorAll(".matrix-event")) chip.textContent = coverageViews[view].label;
+  const note = coverageNoteNode || byId("coverage-view-note");
+  if (note) note.textContent = viewNote(view);
+  for (const entry of coverageEntries) paintCoverageCell(entry);
+  if (selectedRecord && selectedButton) selectCoefficient(selectedRecord, selectedButton, false);
+  byId("selection-announcement").textContent = "Coverage cards now show the " + coverageViews[view].label.toLowerCase() + ".";
+}
+
+function coverageControls(remaining) {
+  const box = byId("coverage-controls");
+  const group = element("div", "view-toggle");
+  group.setAttribute("role", "group");
+  group.setAttribute("aria-label", "Event shown in the coverage cards");
+  for (const [view, spec] of Object.entries(coverageViews)) {
+    const button = element("button", "", spec.label);
+    button.type = "button";
+    button.dataset.view = view;
+    button.setAttribute("aria-pressed", String(view === coverageView));
+    button.addEventListener("click", () => setCoverageView(view));
+    group.append(button);
+  }
+  const note = element("span", "coverage-view-note", coverageViews[coverageView].note);
+  note.id = "coverage-view-note";
+  coverageNoteNode = note;
+  const meta = element("p", "coverage-meta");
+  const revision = snapshot.snapshot.revision;
+  if (revision) {
+    const repository = webURL(snapshot.snapshot.repository);
+    const url = repository && /^[a-f0-9]{7,64}$/i.test(revision) ? repository.href.replace(/\/$/, "") + "/commit/" + revision : null;
+    const ref = sourceLink(String(revision).slice(0, 8), url);
+    ref.classList.add("revision");
+    meta.append("Scientific revision ", ref);
+  }
+  if (remaining?.cells?.length) {
+    const total = remaining.cells.reduce((sum, cell) => sum + cell.total.count, 0);
+    const complete = remaining.cells.reduce((sum, cell) => sum + cell.tally.complete, 0);
+    const totals = element("span", "coverage-total");
+    totals.dataset.complete = String(complete);
+    totals.dataset.total = String(total);
+    totals.append(element("strong", "numeric", count(complete) + " / " + count(total)),
+      " Born × two-loop graphs public (" + percent(complete, total) + ", graph counts, not contributions)");
+    if (meta.childNodes.length) meta.append(" · ");
+    meta.append(totals);
+  }
+  box.replaceChildren(group, note, meta);
+  box.hidden = false;
+}
+
+// The present per-point workflow, organised by integral family. Each step carries the basis chip of its strategy item.
+const workflowSteps = [
+  {title: "Signed Born projection", text: "Exact Born-projected numerators per graph, compiled once per family", items: ["compiled-kinematic-numerators", "numerator-coupled-reduction"]},
+  {title: "Shared family reduction", text: "One IBP reduction per integral family and crossing chart, replayed per point (LiveRed)", items: ["select-once-restore-only", "livered-vs-prered"]},
+  {title: "RustFlow AMF boundary", text: "Auxiliary-mass-flow boundary values for the masters, in pure Rust", items: ["rust-amflow-boundaries"]},
+  {title: "Kinematic transport", text: "Master differential equations carried to the physical point, then UV and IR poles subtracted", items: ["livered-rustflow-tracks-1f-1i"]}
+];
+
+function workflowStrip(strategy) {
+  const list = byId("workflow-strip");
+  const items = new Map((strategy?.items || []).map(item => [item.id, item]));
+  workflowSteps.forEach((step, index) => {
+    const entry = element("li", "workflow-step");
+    entry.dataset.step = String(index + 1);
+    const head = element("span", "workflow-head");
+    head.append(element("span", "workflow-index", String(index + 1)), element("span", "workflow-title", step.title));
+    entry.append(head, element("span", "workflow-text", step.text));
+    const basis = step.items.map(id => items.get(id)).filter(Boolean);
+    if (basis.length) {
+      const chips = element("span", "workflow-basis");
+      const pub = basis.find(item => item.basis === "public");
+      chips.append(basisBadge(pub || basis[0], Boolean(pub)));
+      entry.append(chips);
+    }
+    list.append(entry);
+  });
+  const more = element("li", "workflow-more");
+  const link = element("a", "", "How the reductions are organised");
+  link.href = items.size ? "#pipeline-strategy" : "#remaining";
+  more.append(link);
+  list.append(more);
+  list.hidden = false;
+}
+
+const formatSeconds = value => Number(value).toLocaleString("en-GB", {maximumFractionDigits: 3});
+
+// Scope of the two LiveRed timings (owner request, 16 Dec 2026), read from the LiveRed block and shown wherever the
+// figure appears: the T1 figure is one sector over sampled points, the sector-127 figure one archived input.
+function liveredScope(id, livered) {
+  const kpi = (livered?.kpis || []).find(item => item.id === id);
+  if (!kpi) return null;
+  const text = [kpi.kicker, kpi.secondary, kpi.kind_label, kpi.note].join(" ");
+  if (id === "livered-t1") {
+    const graphs = /\(([^)]*D\d+[^)]*)\)/.exec(kpi.kicker || "")?.[1];
+    const points = /\bn\s*=\s*(\d+)/.exec(text)?.[1];
+    const topology = (livered.topologies || []).map(item => item.scope || "").find(scope => /sector-255/.test(scope)) || "";
+    const range = /\((\d[\d,]*–\d[\d,]* GeV)\)/.exec(topology)?.[1];
+    return "Scope: one sector (sector 255 of the planar T1 family" + (graphs ? ", graphs " + graphs : "") + ")" +
+      (points ? ", n = " + points + " warm sampled points" : "") + (range ? " at " + range : "") +
+      "; CPU-s per point for that sector's replay only, not a gg channel rate and not a full two-loop amplitude.";
+  }
+  if (id === "livered-s127") {
+    const seeds = /(\d+) surrogate seed/.exec(text)?.[1];
+    return "Scope: one non-planar sector (127) at a single input, the archived 500 GeV point with " + (seeds ? seeds + " " : "") +
+      "surrogate seed words: a single-input surrogate test, not a rate across events or phase-space points.";
+  }
+  return null;
+}
+
+function pillarTimingScope(pillar, livered) {
+  if (pillar.id !== "livered-symbolica") return null;
+  const scope = liveredScope("livered-t1", livered);
+  return scope ? scope + " A full two-loop per-point time is not measured." : null;
+}
+
+// Representative per-point timings for one channel, read from tracked data only (the catalogue stages and the LiveRed
+// block). Each row states its kind, its unit (wall or CPU) and its sample. Components are never added or scaled to a
+// channel or full-process rate; the last row says so explicitly.
+function timingRows(channel, data) {
+  const rows = [];
+  const stages = data.stages || [];
+  const find = (stageId, label) => {
+    const stage = stages.find(item => item.id === stageId);
+    const measurement = stage?.measurements?.find(item => item.label === label);
+    return measurement && typeof measurement.value === "number" ? {stage, value: measurement.value, unit: measurement.unit} : null;
+  };
+  const nl2 = find("nl2-hot", channel === "gg" ? "Warm gg projection" : "Warm qq̄ projection");
+  if (nl2) {
+    rows.push({id: "nl2-" + channel, kind: "measured", label: "nₗ² double virtual, full coefficient",
+      value: formatSeconds(nl2.value) + " " + nl2.unit + " wall", short: "one point, warm median", detail: "warm, from the event momenta; median of 200 evaluations at one point",
+      sources: nl2.stage.source_ids || []});
+  }
+  const transport = channel === "gg" ? "positive-transport-gg" : "positive-transport-qqbar";
+  const warm = find(transport, "Full warm process"), warmCpu = find(transport, "Warm process CPU");
+  const cold = find(transport, "Full cold process"), coldCpu = find(transport, "Cold process CPU");
+  if (warm) {
+    const stage = warm.stage;
+    rows.push({id: "transport-" + channel, kind: "component", label: "Master transport · " + stage.workload.replace(/^(gg|qq̄) · /, ""),
+      value: formatSeconds(warm.value) + " s wall" + (warmCpu ? " / " + formatSeconds(warmCpu.value) + " s CPU" : "") + " warm", short: "component of a point; cold run inside",
+      detail: (cold ? "cold " + formatSeconds(cold.value) + " s wall" + (coldCpu ? " / " + formatSeconds(coldCpu.value) + " s CPU" : "") + "; " : "") +
+        "one thread, one walk to the archived point; a component of a point evaluation",
+      sources: stage.source_ids || []});
+  }
+  const oneLoopShort = find("nearby-amplitude", "Shortest full real-path event");
+  const oneLoopLong = find("nearby-amplitude", "Longest full real-path event");
+  if (oneLoopShort && oneLoopLong) {
+    rows.push({id: "one-loop-" + channel, kind: "measured", label: "Complete one-loop interference, actual end-to-end run · gg and q q̄ together",
+      value: formatSeconds(Math.floor(10 * oneLoopShort.value) / 10) + "–" + formatSeconds(Math.ceil(10 * oneLoopLong.value) / 10) + " s wall per event",
+      short: "three nearby events, one loop only",
+      detail: "measured on three nearby physical events, both channels in one run (fresh numerators, exact reduction, one shared master vector); not split per channel; one loop only, no two-loop part",
+      sources: oneLoopShort.stage.source_ids || []});
+  }
+  const livered = data.livered;
+  if (channel === "gg" && livered) {
+    const kpi = id => (livered.kpis || []).find(item => item.id === id);
+    const t1 = kpi("livered-t1");
+    if (t1) {
+      rows.push({id: "livered-t1", kind: "conditional", internal: true, label: t1.kicker.replace(/^LiveRed · /, "LiveRed + RustFlow · gg nₗ¹ ") + " · one sector",
+        value: t1.value.replace(" s/pt", " CPU-s/pt") + " median", short: "sector 255 only, sampled points; not a channel rate", detail: t1.secondary.replace(/ · .*$/, "").replace(" s/pt", " CPU-s/pt") +
+          "; " + t1.kind_label + ". " + (liveredScope("livered-t1", livered) || "Scope: one sector, not a channel rate.")});
+    }
+    const s127 = kpi("livered-s127");
+    if (s127) {
+      rows.push({id: "livered-s127", kind: "conditional", internal: true, label: s127.kicker.replace(/^LiveRed · /, "LiveRed · gg nₗ¹ ") + " (Md5b063bf99) · single-input test",
+        value: s127.value + " at one input", short: "one archived input, surrogate seeds; not a rate", detail: s127.secondary + "; rule evaluation + F256 push. " + (liveredScope("livered-s127", livered) || "Scope: one sector at one archived input, not a rate.")});
+    }
+    const flow = (livered.pipeline_stages || []).find(item => /RustFlow/.test(item.stage));
+    if (flow) {
+      rows.push({id: "rustflow-transport", kind: "conditional", internal: true, label: "RustFlow DE preparation + transport inside LiveRed",
+        value: flow.t1_current + " (T1, CPU-s/pt breakdown)", short: "stage mean inside the T1 point", detail: "producer stage means within the CPU-s per point breakdown; sector 127: " + flow.s127_current + "; share of the T1 point: " + flow.t1_share});
+    }
+  }
+  if (channel !== "gg" && livered) {
+    rows.push({id: "livered-none-" + channel, kind: "unmeasured", label: "LiveRed + RustFlow · q q̄ families",
+      value: "not measured", short: "no benchmark recorded", detail: "no per-point LiveRed benchmark is recorded for a q q̄ family"});
+  }
+  rows.push({id: "e2e-" + channel, kind: "unmeasured", label: "Full two-loop · nₗ¹ or nₗ⁰ coefficient, end to end at an arbitrary point",
+    value: "not measured", short: "never summed from the rows above", detail: "no complete two-loop per-point time exists for this channel; the single-sector and component rows above are never added or scaled to one"});
+  return rows;
+}
+
+const timingKinds = {measured: "Measured", component: "Component", conditional: "Conditional", unmeasured: "Not measured"};
+
+function timingBlock(channel) {
+  const rows = timingRows(channel, snapshot);
+  const box = element("div", "matrix-timing");
+  box.dataset.channel = channel;
+  const head = element("p", "matrix-timing-head");
+  head.append(element("strong", "", "Representative evaluation time per point"), " · units as recorded (wall or CPU), never extrapolated");
+  const list = element("ul", "timing-rows");
+  for (const row of rows) {
+    const item = element("li", "timing-row timing-" + row.kind);
+    item.dataset.timing = row.id;
+    item.dataset.kind = row.kind;
+    const label = element("span", "timing-label");
+    label.append(element("span", "mode-pill timing-kind mode-" + row.kind, timingKinds[row.kind]), " ", row.label);
+    if (row.internal) label.append(" ", element("span", "ifamily-state ifamily-not-started basis-internal", internalBadge));
+    // Compact by default (layout pass, 16 Dec 2026): label (with its scope) and value stay visible; the sample, scope and
+    // source sit in a native disclosure that keeps the timing-detail selector.
+    const detail = element("details", "timing-detail");
+    detail.append(element("summary", "", row.short || "Sample and scope"));
+    const body = element("span", "timing-detail-body", row.detail);
+    for (const id of row.sources || []) {
+      const source = sourceById.get(id);
+      if (!source) continue;
+      body.append(" ", sourceLink("source", source.url || null));
+      break;
+    }
+    detail.append(body);
+    item.append(label, element("span", "numeric timing-value", row.value), detail);
+    list.append(item);
+  }
+  const more = element("a", "summary-more", "Runtime benchmarks and caveats");
+  more.href = "#livered";
+  box.append(head, list);
+  if (snapshot.livered) box.append(more);
+  return box;
 }
 
 function renderCoverage() {
   const matrices = byId("matrices");
   let initial;
+  coverageControls(snapshot.remaining);
+  workflowStrip(snapshot.remaining?.families?.pipeline?.strategy);
   for (const [channel, name] of channels) {
     const matrix = element("article", "matrix");
+    matrix.dataset.channel = channel;
     const header = element("div", "matrix-heading");
     const equation = element("span", "channel-process", channel === "gg" ? "gg → tt̄H" : "qq̄ → tt̄H");
-    header.append(element("h3", "", name), equation);
+    const titleGroup = element("div", "matrix-title");
+    titleGroup.append(element("h3", "", name), element("span", "matrix-event", coverageViews[coverageView].label));
+    header.append(titleGroup, equation);
     const table = element("table");
     table.append(element("caption", "sr-only", name + ", finite coefficients by light-flavour power"));
     const top = table.createTHead().insertRow();
@@ -207,31 +588,36 @@ function renderCoverage() {
           cell.setAttribute("aria-label", "No record");
           continue;
         }
-        const status = statusNames[record.status] ? record.status : "unknown";
-        const button = element("button", "status-button status-" + status);
+        const button = element("button", "status-button");
         button.type = "button";
+        button.dataset.cell = record.id;
         button.setAttribute("aria-controls", "coefficient-detail");
         button.setAttribute("aria-pressed", "false");
-        button.setAttribute("aria-label", [name, observableName, flavourName, statusNames[status] || "Unknown", "show evidence"].join(", "));
-        statusContents(button, status);
         button.addEventListener("click", () => selectCoefficient(record, button, true));
-        cell.append(button);
-        const target = record.status !== "complete" && remainingTargets.get(record.id);
+        const census = observable === "two_loop_born" ? remainingCensus.get(record.id) : null;
+        const other = element("span", "cell-ledger");
+        const entry = {record, button, other, labels: [name, observableName, flavourName],
+          event: eventStatus(record, census, snapshot.livered)};
+        coverageEntries.push(entry);
+        paintCoverageCell(entry);
+        cell.append(button, other);
+        const target = remainingTargets.get(record.id);
         if (target) {
           const link = element("a", "cell-breakdown", "Breakdown");
           link.href = "#" + target.anchor;
           link.setAttribute("aria-label", [name, observableName, flavourName, "remaining-work breakdown"].join(", "));
           cell.append(link);
         }
-        const census = observable === "two_loop_born" && remainingCensus.get(record.id);
         if (census) cell.append(cellTracker(census, [name, observableName, flavourName].join(", ")));
-        if (!initial || (channel === "gg" && observable === "double_virtual" && flavour === "n_l^2")) initial = [record, button];
+        if (!initial || (channel === "gg" && observable === "double_virtual" && flavour === "n_l^1")) initial = [record, button];
       }
     }
-    matrix.append(header, table);
+    matrix.append(header, table, timingBlock(channel));
     matrices.append(matrix);
   }
   if (initial) selectCoefficient(initial[0], initial[1], false);
+  const viewNoteNode = coverageNoteNode || byId("coverage-view-note");
+  if (viewNoteNode) viewNoteNode.textContent = viewNote(coverageView);
   if (remainingCensus.size) {
     const legend = byId("tracker-legend");
     legend.append(element("span", "tracker-legend-label", "Graph counts in Born × two-loop cells with a census:"));
@@ -292,6 +678,158 @@ function workHeadline(progress, unit) {
     " partial, " + count(progress.in_progress) + " in progress, " + count(progress.not_started) + " not started";
 }
 
+// Owner clarity pass (16 Dec 2026; review B2, B4, B5): current counts are derived from the per-graph census in data.json
+// at render time. Prose written at earlier releases is never rewritten; where it quotes a count that the census no longer
+// supports, it is shown as dated history beside the derived figure. The checks below compare numbers in one named field
+// each (no page-wide text replacement) and only ever add a note.
+
+const parseCount = text => Number(String(text).replace(/,/g, ""));
+
+function censusTotals(remaining) {
+  const cells = remaining?.cells || [];
+  const sum = (list, pick) => list.reduce((acc, cell) => acc + pick(cell), 0);
+  const flavour = power => {
+    const list = cells.filter(cell => cell.flavour === power);
+    return {complete: sum(list, cell => cell.tally.complete), total: sum(list, cell => cell.total.count),
+      channels: list.map(cell => ({channel: cell.channel, complete: cell.tally.complete, total: cell.total.count,
+        open: cell.total.count - cell.tally.complete, partial: cell.tally.partial}))};
+  };
+  const complete = sum(cells, cell => cell.tally.complete), total = sum(cells, cell => cell.total.count);
+  return {complete, total, open: total - complete, nl1: flavour("n_l^1"), nl0: flavour("n_l^0")};
+}
+
+function openGraphNames(remaining, power) {
+  const names = [];
+  for (const cell of remaining?.cells || []) {
+    if (cell.flavour !== power) continue;
+    for (const family of cell.families || []) {
+      for (const graph of family.graphs || []) if (graph.status !== "complete") names.push(graph.name || graph.id.slice(0, 8));
+    }
+  }
+  return names;
+}
+
+const channelShort = channel => channel === "gg" ? "gg" : "q q̄";
+
+// The LiveRed coverage KPI footer, from the census (it replaces a hand-written footer that still listed two open nₗ¹ graphs).
+function nl1KpiNote(remaining, milestones) {
+  const totals = censusTotals(remaining);
+  const parts = [];
+  const nl1 = totals.nl1;
+  if (nl1.total) {
+    const open = nl1.total - nl1.complete;
+    const names = openGraphNames(remaining, "n_l^1");
+    parts.push(open === 0 ? "nₗ¹: all " + count(nl1.total) + " graphs public at the archived 500 GeV event, none open"
+      : "nₗ¹: " + count(open) + " graph" + (open === 1 ? "" : "s") + " open" + (names.length && names.length <= 6 ? " (" + names.join(", ") + ")" : ""));
+  }
+  const nl2 = (milestones || []).filter(row => row.flavour === "n_l^2" && row.observable === "double_virtual");
+  if (nl2.length) parts.push("nₗ² double virtual " + (nl2.every(row => row.status === "complete") ? "complete in " + (nl2.length === 2 ? "both channels" : "every channel") : "not complete in every channel"));
+  const nl0 = totals.nl0;
+  if (nl0.total) {
+    parts.push("nₗ⁰: " + count(nl0.total - nl0.complete) + " graphs open (" + nl0.channels.map(item => channelShort(item.channel) + " " + count(item.open) +
+      (item.partial ? " incl. " + count(item.partial) + " partial" : "")).join(", ") + ")");
+  }
+  return parts.join("; ") + ". Counted from the public per-graph census.";
+}
+
+// "N of [the] M" phrases in one text whose M is the family size: the counts a release note quoted for that family.
+function quotedFractions(text, whole) {
+  const found = [];
+  for (const match of String(text || "").matchAll(/\b(\d[\d,]*) of (?:the )?(\d[\d,]*)\b/g)) {
+    if (parseCount(match[2]) === whole) found.push({text: match[0], part: parseCount(match[1])});
+  }
+  return found;
+}
+
+// A diagram class (topology family of one cell): the lead clause comes from its tally; the recorded "Remains" prose is
+// history. "In review" / "In production" tags are shown as current only while the tally has graphs in progress.
+function classSummary(family) {
+  const progress = family.progress;
+  const open = family.count - progress.complete;
+  const split = [["partial", "partial"], ["in_progress", "in progress"], ["not_started", "not started"]]
+    .filter(([state]) => progress[state]).map(([state, word]) => count(progress[state]) + " " + word);
+  const lead = count(progress.complete) + " of " + count(family.count) + " complete · " + count(open) + " open" + (split.length ? " (" + split.join(", ") + ")" : "");
+  const active = progress.in_progress > 0;
+  return {lead, open, stale: quotedFractions(family.remains, family.count).filter(item => item.part !== progress.complete),
+    activeTags: active ? family.tags || [] : [], recordedTags: active ? [] : family.tags || []};
+}
+
+// Pipeline stage of a maximal integral family. "not started" in data.json means no family-wide public stage record;
+// when graphs of the family are public through graph-level releases, that is shown as "no family-level record"
+// (unreported in this snapshot), never as a completed or a not-started stage.
+function stageView(family, state) {
+  if (state === "not started" && family.progress.complete > 0) return {state: "no family-level record", kind: "unreported"};
+  return {state, kind: "recorded"};
+}
+
+// Work recorded in flight on a maximal family: kept current only while the family still has graphs to finish.
+function flightSplit(family) {
+  const items = family.in_flight || [];
+  const done = family.count > 0 && family.progress.complete === family.count;
+  return {current: done ? [] : items, archived: done ? items : []};
+}
+
+// Counts of maximal families quoted in one text ("M8fe7e9b8b1 … 86 public … 54 open") that match neither the family's
+// public total nor its public count in any one cell at this snapshot.
+function staleFamilyCounts(text, families) {
+  const out = [];
+  const source = String(text || "");
+  const ids = /\bM[0-9a-f]{10}\b/g;
+  for (const match of source.matchAll(ids)) {
+    const family = families.get(match[0]);
+    if (!family || out.some(item => item.id === family.id)) continue;
+    const rest = source.slice(match.index + match[0].length, match.index + match[0].length + 260);
+    const next = rest.search(/\bM[0-9a-f]{10}\b/);
+    const span = next >= 0 ? rest.slice(0, next) : rest;
+    // "N public" or "N graphs public", but not the denominator of a ratio such as "196 / 214 public".
+    const quoted = /(?<!\/\s?)\b(\d[\d,]*) (?:graphs )?public\b/.exec(span);
+    if (!quoted) continue;
+    const value = parseCount(quoted[1]);
+    const byCell = Object.entries(family.by_cell || {}).map(([cell, entry]) => ({cell, complete: entry.progress.complete, total: entry.graphs}));
+    if (value === family.progress.complete || byCell.some(entry => entry.complete === value)) continue;
+    out.push({id: family.id, quoted: value, complete: family.progress.complete, total: family.count,
+      open: family.count - family.progress.complete, byCell});
+  }
+  return out;
+}
+
+function staleFamilyNote(stale, asOf) {
+  const when = asOf?.origin_main ? " at " + asOf.origin_main.slice(0, 8) + (asOf.utc ? " (" + asOf.utc.slice(0, 10) + ")" : "") : "";
+  return "Current census" + when + ": " + stale.map(item => item.id + " " + count(item.complete) + " / " + count(item.total) + " public" +
+    (item.byCell.length ? " (" + item.byCell.map(entry => channelShort(entry.cell.split("-")[0]) + " " + count(entry.complete) + " / " + count(entry.total)).join(", ") + ")" : "") +
+    ", " + count(item.open) + " open; the text above quotes " + count(item.quoted) + " public as written then").join(". ") + ".";
+}
+
+// "the 441-graph gg nₗ¹ sum": a graph count of the gg nₗ¹ sum quoted in one text, against the census of that cell.
+function staleGraphSum(text, remaining) {
+  const match = /\b(\d[\d,]*)-graph (?:partial )?(?:gg nₗ¹|gg n_l\^1)/.exec(String(text || ""));
+  const cell = (remaining?.cells || []).find(item => item.cell === "gg-two_loop_born-1");
+  if (!match || !cell) return null;
+  const quoted = parseCount(match[1]);
+  if (quoted === cell.total.count) return null;
+  return {quoted, complete: cell.tally.complete, total: cell.total.count};
+}
+
+function staleGraphSumNote(stale) {
+  return "Dated: recorded on the " + count(stale.quoted) + "-graph partial gg nₗ¹ sum; the current census counts " + count(stale.complete) +
+    " / " + count(stale.total) + " gg nₗ¹ graphs public.";
+}
+
+// The family-scoping caveat that ends "so N are open now": a running tally of one grouping refresh.
+function runningTally(caveat, totals) {
+  const match = /\bso (\d[\d,]*) are open now\b/.exec(String(caveat || ""));
+  if (!match) return null;
+  const dates = [...String(caveat).matchAll(/\b(\d{1,2}) (Dec|Nov) (\d{4})\b/g)].map(item => item[0]);
+  return {quoted: parseCount(match[1]), open: totals.open, total: totals.total, stale: parseCount(match[1]) !== totals.open,
+    first: dates[0] || null, last: dates.at(-1) || null};
+}
+
+function historyDisclosure(label, ...nodes) {
+  const log = element("details", "release-log history-log");
+  log.append(element("summary", "", label), ...nodes);
+  return log;
+}
+
 function progressBar(progress, label, large = false) {
   const total = workStates.reduce((sum, state) => sum + progress[state], 0);
   const bar = element("div", large ? "work-bar work-bar-large" : "work-bar");
@@ -323,10 +861,13 @@ function progressLegend(progress) {
 const productionNote = "production running";
 
 function inProgressSplit(graphs) {
-  const split = {computed: 0, production: 0, partialInFlight: 0};
+  const split = {computed: 0, production: 0, partialInFlight: 0, partialSince: null};
   for (const graph of graphs || []) {
     if (graph.status === "in_progress") split[graph.note === productionNote ? "production" : "computed"] += 1;
-    else if (graph.status === "partial" && graph.waits_on) split.partialInFlight += 1;
+    else if (graph.status === "partial" && graph.waits_on) {
+      split.partialInFlight += 1;
+      if (graph.since && (!split.partialSince || graph.since < split.partialSince.since)) split.partialSince = graph;
+    }
   }
   return split;
 }
@@ -342,7 +883,8 @@ function flightLine(split) {
   const parts = [];
   const total = split.computed + split.production;
   if (total) parts.push(count(total) + " in progress: " + splitText(split));
-  if (split.partialInFlight) parts.push(count(split.partialInFlight) + " partial graph" + (split.partialInFlight === 1 ? " has" : "s have") + " further work in flight");
+  if (split.partialInFlight) parts.push(count(split.partialInFlight) + " partial graph" + (split.partialInFlight === 1 ? " has" : "s have") +
+    " further work recorded" + (split.partialSince ? " (since " + sinceText(split.partialSince) + ")" : ""));
   return parts.join(". ");
 }
 
@@ -647,12 +1189,14 @@ function familyRecord(family, unit) {
   thumb.append(drawingImage(drawn, family, "family-drawing"));
   const name = element("span", "family-name");
   name.append(element("span", "family-title", family.title));
+  const classView = classSummary(family);
   const remains = element("span", "family-remains");
-  remains.append(element("span", "family-remains-label", "Remains: "), family.remains);
+  remains.dataset.derived = "tally";
+  remains.append(element("span", "family-remains-label", "Now: "), classView.lead);
   name.append(remains);
-  if (family.tags?.length) {
+  if (classView.activeTags.length) {
     const tags = element("span", "family-tags");
-    for (const tag of family.tags) tags.append(tagChip(tag));
+    for (const tag of classView.activeTags) tags.append(tagChip(tag));
     name.append(tags);
   }
   const size = element("span", "family-count");
@@ -678,8 +1222,33 @@ function familyRecord(family, unit) {
     facts.append(group);
   };
   fact("Public", workList(family.public, publicItem));
-  fact("In progress", workList(family.in_flight, flightItem));
-  fact("Remains", element("span", "", family.remains));
+  const asOfDate = family.asOf?.utc ? dateFormat.format(new Date(family.asOf.utc)) : null;
+  if (family.progress.in_progress > 0 || !family.in_flight?.length) {
+    fact("In progress", workList(family.in_flight, flightItem));
+  } else {
+    // Work notes without a graph in progress in the tally: shown as recorded, with their tags as text (review B4).
+    const notes = workList(family.in_flight, item => {
+      const entry = element("li", "", item.what);
+      if (item.tags?.length) entry.append(element("span", "work-note", "recorded as: " + item.tags.map(tag => (tagNames[tag] || tag).toLowerCase()).join(", ")));
+      return entry;
+    });
+    const partialWaits = (family.graphs || []).filter(graph => graph.status === "partial" && graph.waits_on);
+    const tallyNote = element("span", "work-note", "The graph tally has 0 graphs in progress" +
+      (partialWaits.length ? "; " + partialWaits.map(graph => (graph.name || graph.id.slice(0, 8)) + " is partial since " + sinceText(graph)).join(", ") : "") +
+      ". These notes set no graph state.");
+    const wrap = element("div", "");
+    wrap.append(notes, tallyNote);
+    fact("Work notes" + (asOfDate ? " (inventory of " + asOfDate + ")" : ""), wrap);
+  }
+  fact("Now", element("span", "", classView.lead + (asOfDate ? " (census of " + asOfDate + ")" : "")));
+  const recorded = element("div", "");
+  if (classView.stale.length) {
+    recorded.append(element("p", "work-note stale-count", "This text quotes " + classView.stale.map(item => "“" + item.text + "”").join(", ") +
+      " from the release it names; the census counts " + count(family.progress.complete) + " of " + count(family.count) + " complete."));
+  }
+  recorded.append(element("p", "", family.remains));
+  fact("Release notes", historyDisclosure("Recorded “Remains” text (cumulative release notes" + (asOfDate ? ", inventory of " + asOfDate : "") +
+    "; counts quoted inside date from the release named)", recorded));
   fact("Needs", workList(family.needs, need => element("li", "", need)));
   fact("Counted from", sourceItems(family.sources, family.private_sources));
   const integral = integralFamilyLinks(family.graphs);
@@ -723,10 +1292,14 @@ function remainingCell(cell, shared) {
   const title = element("h3", "", cellName(cell.cell));
   title.id = card.id + "-title";
   card.setAttribute("aria-labelledby", title.id);
-  const chip = element("span", "status-chip status-" + cell.milestone_status);
-  statusContents(chip, cell.milestone_status);
-  chip.prepend(element("span", "sr-only", "Coverage status: "));
+  // Every graph public at the archived event while the two-event catalogue status is not complete: say both (clarity B3).
+  const allPublic = cell.total.count > 0 && cell.tally.complete === cell.total.count && cell.milestone_status !== "complete";
+  const chip = element("span", "status-chip status-" + (allPublic ? "complete" : cell.milestone_status));
+  statusContents(chip, allPublic ? "complete" : cell.milestone_status);
+  chip.prepend(element("span", "sr-only", allPublic ? "At the archived 500 GeV event: " : "Coverage status: "));
+  if (allPublic) chip.append(element("span", "", "at 500 GeV"));
   header.append(title, chip);
+  if (allPublic) header.append(element("span", "cell-ledger-note", "Two-event ledger: " + (statusNames[cell.milestone_status] || cell.milestone_status)));
   card.append(header);
   const headline = workHeadline(cell.tally, cell.unit);
   card.append(element("p", "cell-headline", headline), progressBar(cell.tally, headline, true), progressLegend(cell.tally));
@@ -746,7 +1319,7 @@ function remainingCell(cell, shared) {
   notes.append(method);
   const list = element("div", "family-list");
   list.append(element("p", "family-order", "All " + cell.families.length + " families, least complete first, each with one representative drawing. Open a family for its other drawings, public results, work in progress and the list of its graphs."));
-  list.append(...cell.families.map(family => familyRecord({...family, cellId: cell.cell}, cell.unit)));
+  list.append(...cell.families.map(family => familyRecord({...family, cellId: cell.cell, asOf: cell.as_of}, cell.unit)));
   const more = element("details", "cell-more");
   more.id = card.id + "-more";
   more.append(element("summary", "", "Show the " + cell.families.length + " families, how they were counted and their drawings"), notes, list);
@@ -1028,9 +1601,10 @@ function squareLine(squares) {
 
 const familyTitles = new Map();
 
-function stateChip(kind, state) {
+function stateChip(kind, state, view) {
   const chip = element("span", "ifamily-state ifamily-" + state.replace(/ /g, "-"));
   chip.append(element("span", "ifamily-state-kind", kind + ":"), state);
+  if (view) chip.dataset.kind = view;
   return chip;
 }
 
@@ -1045,16 +1619,25 @@ function integralFamilyRecord(family, view) {
   const name = element("span", "family-name");
   name.append(element("span", "family-title", family.title));
   const states = element("span", "family-tags");
+  // Progress is the graph count beside the bar (measured from the census). A stage with no family-wide public record is
+  // "no family-level record" while graphs of the family are public through graph-level releases (review B5).
   if (family.pipeline) {
-    for (const stage of view.pipeline.stages) states.append(stateChip(stage.title, family.pipeline.stages[stage.id].state));
+    for (const stage of view.pipeline.stages) {
+      const shown = stageView(family, family.pipeline.stages[stage.id].state);
+      const chip = stateChip(stage.title, shown.state, shown.kind);
+      if (shown.kind === "unreported") chip.title = "No family-wide public record for this stage in this snapshot; " + count(family.progress.complete) +
+        " of " + count(family.count) + " graphs are public through graph-level releases. Not a completion claim.";
+      states.append(chip);
+    }
   } else {
     states.append(stateChip("Reduction", family.reduction.state), stateChip("Masters", family.masters.state));
   }
   name.append(states);
-  const work = family.in_flight.map(item => item.what).join("; ");
+  const flights = flightSplit(family);
+  const work = flights.current.map(item => item.what + " (since " + sinceText(item) + ")").join("; ");
   if (work) {
     const line = element("span", "family-remains");
-    line.append(element("span", "family-remains-label", "In flight: "), work);
+    line.append(element("span", "family-remains-label", "Recorded in flight: "), work);
     name.append(line);
   }
   const size = element("span", "family-count");
@@ -1079,8 +1662,14 @@ function integralFamilyRecord(family, view) {
     const stages = element("ul", "work-items pipeline-stages");
     for (const stage of view.pipeline.stages) {
       const entry = family.pipeline.stages[stage.id];
+      const shown = stageView(family, entry.state);
       const item = element("li");
-      item.append(element("strong", "", stage.title + ": " + entry.state + ". "), element("span", "work-note", stage.meaning + "."));
+      item.dataset.kind = shown.kind;
+      item.append(element("strong", "", stage.title + ": " + shown.state + ". "), element("span", "work-note", stage.meaning + "."));
+      if (shown.kind === "unreported") {
+        item.append(element("span", "work-note", "No family-wide public record of this stage in this snapshot (recorded state: " + entry.state +
+          "); " + count(family.progress.complete) + " of " + count(family.count) + " graphs are public through graph-level releases, which this does not turn into a stage completion."));
+      }
       if (entry.records.length) item.append(workList(entry.records, publicItem));
       stages.append(item);
     }
@@ -1104,11 +1693,16 @@ function integralFamilyRecord(family, view) {
   }
   fact("Master integrals", masters);
   fact("Completed", workList(family.completed, publicItem));
-  fact("In flight", workList(family.in_flight, item => {
+  const flightEntry = item => {
     const entry = element("li", "", item.what);
     entry.append(element("span", "work-note", "since " + sinceText(item)));
     return entry;
-  }));
+  };
+  fact("In flight", flights.archived.length ? element("span", "work-none", "None current: every graph of the family is public") : workList(flights.current, flightEntry));
+  if (flights.archived.length) {
+    fact("Earlier work notes", historyDisclosure("Recorded in flight before the family was complete (" +
+      flights.archived.map(item => "since " + sinceText(item)).join(", ") + "); kept as history", workList(flights.archived, flightEntry)));
+  }
   fact("Order of attack", element("span", "", "Step " + family.unlocks.order_step + " of " + view.maximal_families.length + ": covering this family " +
     (family.unlocks.graphs_newly_unlocked ? "unlocks " + count(family.unlocks.graphs_newly_unlocked) + " more graphs" : "unlocks no further graph by itself") +
     ". Order: " + family.unlocks.label + "."));
@@ -1163,7 +1757,7 @@ function basisBadge(item, withCommit = false) {
   return badge;
 }
 
-function strategyBlock(strategy) {
+function strategyBlock(strategy, maximalById = new Map(), asOf = null) {
   const box = element("div", "master-audit pipeline-strategy");
   box.id = "pipeline-strategy";
   box.append(element("h4", "strategy-title", strategy.title), element("p", "", strategy.summary));
@@ -1173,6 +1767,10 @@ function strategyBlock(strategy) {
     entry.dataset.strategy = item.id;
     const basis = basisBadge(item);
     entry.append(element("strong", "", item.title + " "), basis, " ", element("span", "", item.text));
+    const staleSum = staleGraphSum(item.text, snapshot.remaining);
+    if (staleSum) entry.append(element("span", "work-note stale-count", staleGraphSumNote(staleSum)));
+    const staleFamilies = staleFamilyCounts(item.text, maximalById);
+    if (staleFamilies.length) entry.append(element("span", "work-note stale-count", staleFamilyNote(staleFamilies, asOf)));
     if (item.public?.length) entry.append(workList(item.public, publicItem));
     list.append(entry);
   }
@@ -1183,11 +1781,12 @@ function strategyBlock(strategy) {
 function familiesBlock(view) {
   const block = byId("remaining-families");
   const totals = view.totals;
+  const maximalById = new Map(view.maximal_families.map(family => [family.id, family]));
   block.append(element("p", "block-intro",
     "Graphs are only the unit used to track progress here. Reductions are organised by integral family and crossing chart and are coupled " +
     "to the exact Born-projected numerators of the graphs (the combined reduction), instead of blind generic proxy tables for each family; " +
     "one reduction of a family and chart serves every graph it contains."));
-  if (view.pipeline?.strategy) block.append(strategyBlock(view.pipeline.strategy));
+  if (view.pipeline?.strategy) block.append(strategyBlock(view.pipeline.strategy, maximalById, view.as_of));
   block.append(asOfLine(view.as_of, "Family scoping"));
   const facts = element("ul", "scoping-facts");
   const fact = (value, text, label) => {
@@ -1303,7 +1902,21 @@ function familiesBlock(view) {
     maximal.append(wrap);
   }
   block.append(maximal);
-  for (const caveat of view.caveats) block.append(element("p", "caveat", caveat));
+  const censusNow = censusTotals(snapshot.remaining);
+  for (const caveat of view.caveats) {
+    const tally = runningTally(caveat, censusNow);
+    if (!tally || !tally.stale) {
+      block.append(element("p", "caveat", caveat));
+      continue;
+    }
+    // A running tally of one grouping refresh (review B2): the current open count comes from the census; the tally is history.
+    const current = element("p", "caveat running-tally");
+    current.dataset.open = String(tally.open);
+    current.append(count(tally.open) + " of " + count(tally.total) + " Born × two-loop graphs are open in the census at " +
+      String(view.as_of?.origin_main || snapshot.snapshot.revision).slice(0, 8) + ". The family grouping and its running tally below were recorded earlier.");
+    block.append(current, historyDisclosure("Running tally as recorded (releases " + (tally.first && tally.last && tally.first !== tally.last ? tally.first + " to " + tally.last : tally.first || "undated") +
+      "; it ends at " + count(tally.quoted) + " open, superseded by the census)", element("p", "caveat", caveat)));
+  }
   byId("remaining-families-block").hidden = false;
 }
 
@@ -1408,7 +2021,9 @@ function renderRemaining() {
   const pointer = byId("remaining-pointer");
   const link = element("a", "", "Graph-by-graph progress");
   link.href = "#remaining";
-  pointer.replaceChildren(link, " of the " + remaining.cells.length + " partial or open Born × two-loop cells is just below: " +
+  const allPublic = remaining.cells.filter(cell => cell.total.count > 0 && cell.tally.complete === cell.total.count).length;
+  pointer.replaceChildren(link, " of the " + remaining.cells.length + " Born × two-loop cells with a census" +
+    (allPublic ? " (" + allPublic + " with every graph public at the archived 500 GeV event)" : "") + " is further down the page: " +
     count(open) + " graphs not yet complete, family by family, with drawings.");
   pointer.hidden = false;
   byId("remaining").hidden = false;
@@ -1489,6 +2104,8 @@ function approachesCard(strategy) {
     if (item.track) head.append(element("span", "approach-track", item.track));
     head.append(basisBadge(item, true));
     entry.append(head, element("span", "approach-text", item.headline));
+    const staleSum = staleGraphSum(item.headline, snapshot.remaining);
+    if (staleSum) entry.append(element("span", "work-note stale-count", staleGraphSumNote(staleSum)));
     list.append(entry);
   }
   const more = element("a", "summary-more", "Details and what is not measured yet");
@@ -1510,12 +2127,14 @@ function renderSnapshot() {
   const metadata = snapshot.snapshot;
   const meta = byId("snapshot-meta");
   if (metadata.timestamp || metadata.date) {
-    const group = element("span", "", "Evidence snapshot");
+    // A static committed snapshot, not live telemetry (review B6).
+    const group = element("span", "", "Static snapshot (does not auto-refresh)");
     group.append(timeElement(metadata.timestamp || metadata.date, Boolean(metadata.timestamp)));
     meta.append(group);
   }
   if (metadata.revision) {
-    const group = element("span", "", "Revision");
+    const group = element("span", "", "Science revision");
+    group.title = "Commit of the public science results counted here; the dashboard record that publishes them is a later commit.";
     const repository = webURL(metadata.repository);
     const revision = metadata.revision;
     const revisionURL = repository && /^[a-f0-9]{7,64}$/i.test(revision)
@@ -1531,7 +2150,7 @@ function renderSnapshot() {
   const channelsHaveStatus = (power, status) => Array.from(channels.keys()).every(channel =>
     totals.some(row => row.channel === channel && row.flavour === power && row.status === status));
   if (snapshot.livered?.programme_progress) {
-    byId("headline").textContent = "Live four-pillar programme progress, recent releases & active workstreams, LiveRed + RustFlow per-point benchmarks, and public two-loop finite-coefficient coverage.";
+    byId("headline").textContent = "Finite-coefficient coverage first, then four-pillar programme progress, recent releases and workstreams, and LiveRed + RustFlow per-point benchmarks, all from the committed snapshot.";
   } else if (snapshot.livered) {
     byId("headline").textContent = "LiveRed + RustFlow per-point reduction & master transport, HEPKit topology benchmarks, and public two-loop finite-coefficient coverage.";
   } else if (channelsHaveStatus("n_l^2", "complete") && channelsHaveStatus("n_l^1", "open") && channelsHaveStatus("n_l^0", "open")) {
@@ -1738,7 +2357,9 @@ function buildCoverageKpi(remaining) {
   addRow("All nₗ¹", count(linComplete) + " / " + count(linTotal) + " (" + percent(linComplete, linTotal) + ")");
   if (ggNl1) addRow("gg nₗ¹", count(ggNl1.tally.complete) + " / " + count(ggNl1.total.count) + " (" + percent(ggNl1.tally.complete, ggNl1.total.count) + ")");
   if (qqNl1) addRow("q q̄ nₗ¹", count(qqNl1.tally.complete) + " / " + count(qqNl1.total.count) + " (+ H^(2,nₗ¹))");
-  card.append(mini, element("p", "kpi-note", "Only D0937 = D0939 open in nₗ¹; nₗ² complete. Counted from public releases."));
+  const note = element("p", "kpi-note", nl1KpiNote(remaining, snapshot.milestones));
+  note.dataset.derived = "census";
+  card.append(mini, note);
   return card;
 }
 
@@ -1979,7 +2600,11 @@ function renderProgrammeProgress() {
   byId("programme-progress-subtitle").textContent = prog.subtitle;
   const revPill = byId("programme-rev-pill");
   if (revPill && snapshot.snapshot?.revision) {
-    revPill.textContent = "Public HEAD · " + String(snapshot.snapshot.revision).slice(0, 8);
+    // The science revision whose public releases are counted, not the repository HEAD: dashboard records are committed
+    // after it (review B6).
+    revPill.textContent = "Science revision · " + String(snapshot.snapshot.revision).slice(0, 8);
+    revPill.title = "Commit of the public science results counted on this page" + (snapshot.snapshot.timestamp ? " (" + snapshot.snapshot.timestamp.replace("T", " ").replace(/:\d\dZ$/, " UTC") + ")" : "") +
+      ". The dashboard record that publishes this snapshot is a later commit; this is a static snapshot, not live telemetry.";
     revPill.hidden = false;
   }
 
@@ -2018,6 +2643,12 @@ function renderProgrammeProgress() {
     card.append(barWrap);
 
     card.append(element("p", "pillar-delta", pillar.delta));
+    const scope = pillarTimingScope(pillar, lr);
+    if (scope) {
+      const line = element("p", "pillar-delta timing-scope", scope);
+      line.dataset.scope = "livered-t1";
+      card.append(line);
+    }
 
     const ul = element("ul", "pillar-bullets");
     for (const line of pillar.details) ul.append(element("li", "", line));
@@ -2126,6 +2757,8 @@ function renderCriticalPath() {
   const block = byId("critical-path");
   if (!cp || !block) return;
   const sum = cp.summary;
+  const maximalById = new Map((snapshot.remaining?.families?.maximal_families || []).map(family => [family.id, family]));
+  const familiesAsOf = snapshot.remaining?.families?.as_of || null;
   const head = element("div", "cp-head");
   const titleGroup = element("div", "cp-title");
   const h3 = element("h3", "", cp.title);
@@ -2182,10 +2815,19 @@ function renderCriticalPath() {
       card.append(meta);
     }
     card.append(element("p", "cp-comp-scope", comp.scope));
+    const staleSum = staleGraphSum(comp.scope, snapshot.remaining);
+    if (staleSum) {
+      const note = element("p", "work-note stale-count", staleGraphSumNote(staleSum) + " Census of the q q̄ nₗ¹ cell: " +
+        (censusTotals(snapshot.remaining).nl1.channels.filter(item => item.channel !== "gg").map(item => count(item.complete) + " / " + count(item.total)).join(", ") || "none") + " public.");
+      note.dataset.stale = "graph-sum";
+      card.append(note);
+    }
     const eta = element("dl", "cp-eta");
     const pair = (k, v) => { const row = element("div"); row.append(element("dt", "", k), element("dd", "numeric", v)); return row; };
     eta.append(pair("ETA", comp.eta), pair("Cost", comp.cost));
     card.append(eta, element("p", "cp-comp-note", comp.note));
+    const staleComp = staleFamilyCounts(comp.note, maximalById);
+    if (staleComp.length) card.append(element("p", "work-note stale-count", staleFamilyNote(staleComp, familiesAsOf)));
     grid.append(card);
   }
   matrix.append(mHead, grid);
@@ -2251,6 +2893,12 @@ function renderCriticalPath() {
         " open graphs) and " + count(sum.gg_closed_top_loop_open) + " open gg nₗ⁰ closed-top-loop graphs.";
     }
     li.append(element("strong", "", item.label + ": "), document.createTextNode(text));
+    const staleItem = staleFamilyCounts(item.text, maximalById);
+    if (staleItem.length) {
+      const note = element("span", "work-note stale-count", staleFamilyNote(staleItem, familiesAsOf));
+      note.dataset.stale = "family-count";
+      li.append(note);
+    }
     list.append(li);
   }
   cal.append(cHead, list);
@@ -2285,6 +2933,12 @@ function renderLiveRed() {
     const pillCls = kpi.kind === "verdict_nogo" ? "rev-badge rev-partial" : kpi.kind === "measured" ? "mode-pill mode-measured" : "mode-pill mode-component";
     tagRow.append(element("span", pillCls, kpi.kind_label));
     card.append(tagRow, element("div", "kpi-expected", kpi.expected), element("p", "kpi-note", kpi.note));
+    const scope = liveredScope(kpi.id, lr);
+    if (scope) {
+      const line = element("p", "kpi-note timing-scope", scope);
+      line.dataset.scope = kpi.id;
+      card.append(line);
+    }
     kpiNodes.push(card);
   }
   kpiWrap.replaceChildren(...kpiNodes);
@@ -2459,8 +3113,15 @@ function renderLiveRed() {
 function renderClosingPath() {
   const cp = snapshot.livered?.closing_path;
   if (!cp) return;
-  byId("closing-heading").textContent = cp.title;
-  byId("closing-subtitle").textContent = cp.subtitle;
+  // Once every nₗ¹ graph is public the closing path is history: the heading says so (owner request, 16 Dec 2026).
+  const nl1 = censusTotals(snapshot.remaining).nl1;
+  const closed = nl1.total > 0 && nl1.complete === nl1.total;
+  const closure = (snapshot.livered.programme_progress?.pillars || []).find(item => item.id === "d0937-closure");
+  const commit = /\b[0-9a-f]{8}\b/.exec(closure?.status_label || "")?.[0];
+  const heading = byId("closing-heading");
+  heading.textContent = closed ? "Retrospective" + (commit ? " (closed at " + commit + ")" : "") + " · " + cp.title : cp.title;
+  heading.dataset.retrospective = String(closed);
+  byId("closing-subtitle").textContent = (closed ? "Completed work, kept as dated history: " : "") + cp.subtitle;
   const cards = cp.cards.map(card => {
     const art = element("article", "closing-card");
     art.id = "closing-" + card.id;

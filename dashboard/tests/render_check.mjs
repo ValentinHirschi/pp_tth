@@ -146,7 +146,8 @@ for (const width of [1920, 1440, 1280, 1024, 768, 390]) {
       squareLine: document.querySelector(".square-line")?.textContent || "",
       pointer: (() => { const node = document.getElementById("remaining-pointer"); return node && !node.hidden ? node.textContent : ""; })(),
       navShown: !document.getElementById("remaining-nav").hidden,
-      followsCoverage: document.getElementById("coverage").nextElementSibling === document.getElementById("remaining"),
+      // Owner request (16 Dec 2026): the coverage cards open the page; the graph-by-graph section stays further down.
+      followsCoverage: Boolean(document.getElementById("coverage").compareDocumentPosition(document.getElementById("remaining")) & Node.DOCUMENT_POSITION_FOLLOWING),
       familiesBlock: !document.getElementById("remaining-families-block").hidden,
       historyRows: document.querySelectorAll(".history-table tbody tr").length,
       historyRowsData: Array.from(document.querySelectorAll(".history-table tbody tr"), tr => tr.dataset.cell + "|" + tr.cells[2].textContent + "|" + tr.querySelector(".history-change").textContent),
@@ -200,7 +201,13 @@ for (const width of [1920, 1440, 1280, 1024, 768, 390]) {
       }).filter(entry => entry.shown !== entry.expected),
       wideElements: Array.from(document.querySelectorAll("#programme-progress *, #livered *, #remaining *, #coverage *, #closing-path *, #archive *")).filter(node => node.getBoundingClientRect().right > window.innerWidth + 1)
         .slice(0, 5).map(node => node.className || node.tagName),
-      navOverflow: Array.from(document.querySelectorAll(".topbar nav a")).some(node => node.getBoundingClientRect().right > window.innerWidth),
+      // The navigation is one line that may scroll on its own: a link past the edge counts only outside a scroll container.
+      navOverflow: (() => {
+        const nav = document.querySelector(".topbar nav");
+        const scroller = ["auto", "scroll"].includes(getComputedStyle(nav).overflowX);
+        return nav.getBoundingClientRect().right > window.innerWidth + 0.5 ||
+          (!scroller && Array.from(nav.querySelectorAll("a")).some(node => node.getBoundingClientRect().right > window.innerWidth));
+      })(),
       programme: (() => {
         const sec = document.getElementById("programme-progress");
         const lr = document.getElementById("livered");
@@ -260,7 +267,7 @@ for (const width of [1920, 1440, 1280, 1024, 768, 390]) {
         const text = document.body.innerText || "";
         return {
           present: true,
-          beforeCoverage: Boolean(sec.compareDocumentPosition(cov) & Node.DOCUMENT_POSITION_FOLLOWING),
+          afterCoverage: Boolean(cov.compareDocumentPosition(sec) & Node.DOCUMENT_POSITION_FOLLOWING),
           kpis: sec.querySelectorAll(".kpi-card").length,
           topoDrawings: imgs.length,
           topoDecoded: imgs.filter(img => img.complete && img.naturalWidth > 0).length,
@@ -298,7 +305,7 @@ for (const width of [1920, 1440, 1280, 1024, 768, 390]) {
     }
   }
   if (state.livered?.present) {
-    check(state.livered.beforeCoverage, `${width}px: #livered must appear before #coverage`);
+    check(state.livered.afterCoverage, `${width}px: #coverage (the two top cards) must appear before #livered`);
     check(state.livered.kpis >= 4, `${width}px: expected >= 4 KPI cards, got ${state.livered.kpis}`);
     check(state.livered.topoDrawings >= 2 && state.livered.topoDecoded === state.livered.topoDrawings,
       `${width}px: #livered HEPKit drawings (${state.livered.topoDecoded}/${state.livered.topoDrawings})`);
@@ -333,7 +340,7 @@ for (const width of [1920, 1440, 1280, 1024, 768, 390]) {
       check(Math.abs(row.segmentWidth - row.barWidth) <= 8, `${width}px: overview ${row.cell} bar segments span ${row.segmentWidth} of ${row.barWidth}px`);
     }
     check(state.pointer.includes("Graph-by-graph progress") && state.navShown && state.followsCoverage,
-      `${width}px: pointer, nav link or placement below the coverage flags missing`);
+      `${width}px: pointer, nav link or placement below the coverage cards missing`);
     check(state.squareLine.startsWith("One-loop square"), `${width}px: one-loop-square line missing`);
     check(state.historyRows > 0, `${width}px: history table missing`);
     check(new Set(state.historyRowsData).size === state.historyRowsData.length, `${width}px: history shows identical rows twice`);
@@ -415,10 +422,21 @@ for (const width of [1920, 1440, 1280, 1024, 768, 390]) {
       const idleSorted = counts.slice(firstIdle).every((value, index, list) => index === 0 || list[index - 1] >= value);
       const pipeline = view.pipeline;
       const byId = new Map(view.maximal_families.map(family => [family.id, family]));
+      // A stage recorded "not started" on a family whose graphs are already public through graph-level releases is shown
+      // as "no family-level record" (data-kind "unreported"), never as not started or complete; every other stage is
+      // shown exactly as recorded (data-kind "recorded").
+      const shownStage = (family, state) => state === "not started" && family.progress.complete > 0
+        ? {state: "no family-level record", kind: "unreported"} : {state, kind: "recorded"};
+      let unreportedExpected = 0, unreportedShown = 0;
       const chips = pipeline
         ? rows.every(row => { const family = byId.get(row.dataset.family);
+            const want = pipeline.stages.map(stage => shownStage(family, family.pipeline.stages[stage.id].state));
+            const got = Array.from(row.querySelectorAll(".ifamily-state"));
+            unreportedExpected += want.filter(item => item.kind === "unreported").length;
+            unreportedShown += got.filter(chip => chip.dataset.kind === "unreported").length;
             return chipsOf(row).map(text => text.replace(/: ?/, ": ")).join("|") ===
-              pipeline.stages.map(stage => stage.title + ": " + family.pipeline.stages[stage.id].state).join("|"); })
+              pipeline.stages.map((stage, index) => stage.title + ": " + want[index].state).join("|") &&
+              got.length === want.length && got.every((chip, index) => chip.dataset.kind === want[index].kind); })
         : rows.every(row => row.querySelectorAll(".ifamily-state").length === 2);
       const steps = rows.map(row => byId.get(row.dataset.family)?.unlocks.order_step);
       const stepSorted = steps.every((value, index) => value === index + 1);
@@ -438,11 +456,13 @@ for (const width of [1920, 1440, 1280, 1024, 768, 390]) {
       target && (target.open = false); details.open = false; document.getElementById("integral-families").open = false;
       history.replaceState(null, "", location.pathname);
       return {rows: rows.length, expected: view.maximal_families.length, firstIdle, busyAfterIdle: busy.slice(Math.max(firstIdle, 0)).some(Boolean),
-              idleSorted, chips, wide, opened, facts, back, masterLabel, after, pipeline: Boolean(pipeline), stepSorted};
+              idleSorted, chips, unreportedExpected, unreportedShown, wide, opened, facts, back, masterLabel, after, pipeline: Boolean(pipeline), stepSorted};
     })()`);
     report[width].integral = integral;
     if (!integral.skip) {
-      check(integral.rows === integral.expected && integral.chips, `${width}px: ${integral.rows} integral families for ${integral.expected}, or state chips missing`);
+      check(integral.rows === integral.expected && integral.chips, `${width}px: ${integral.rows} integral families for ${integral.expected}, or state chips missing or not as recorded`);
+      check(integral.unreportedShown === integral.unreportedExpected,
+        `${width}px: ${integral.unreportedShown} stage chips marked "no family-level record", expected ${integral.unreportedExpected}`);
       if (integral.pipeline) check(integral.stepSorted, `${width}px: integral families not in the order of attack`);
       else check(integral.firstIdle > 0 && !integral.busyAfterIdle && integral.idleSorted, `${width}px: integral families not ordered by work, then graphs`);
       check(integral.opened && integral.facts >= 6 && integral.back && integral.masterLabel, `${width}px: integral-family link, facts, back links or master-count label wrong`);
@@ -475,7 +495,7 @@ for (const width of [1920, 1440, 1280, 1024, 768, 390]) {
       check(!strategy.wide, `${width}px: strategy block overflows`);
     }
   }
-  // Summary cards above the coverage matrices: the progress card recounts every cell from the snapshot (total, nₗ¹ cells,
+  // Summary cards below the coverage matrices (the matrices open the page): the progress card recounts every cell from the snapshot (total, nₗ¹ cells,
   // each cell, maximal families by graph-value state); the approaches card lists every strategy item with a headline,
   // in order, public items with the public chip and all others with the internal R&D chip; neither card overflows.
   const summary = await evaluate(`(() => {
@@ -485,7 +505,7 @@ for (const width of [1920, 1440, 1280, 1024, 768, 390]) {
     const progress = document.getElementById("summary-progress");
     if (!box || box.hidden || !progress) return {present: false};
     const firstMatrix = document.querySelector("#matrices > *");
-    const above = Boolean(firstMatrix) && Boolean(box.compareDocumentPosition(firstMatrix) & Node.DOCUMENT_POSITION_FOLLOWING);
+    const below = Boolean(firstMatrix) && Boolean(firstMatrix.compareDocumentPosition(box) & Node.DOCUMENT_POSITION_FOLLOWING);
     const sum = (cells, key) => cells.reduce((acc, c) => acc + (key === "total" ? c.total.count : c.tally[key]), 0);
     const fmt = v => Number(v).toLocaleString("en-GB");
     const all = remaining.cells, linear = all.filter(c => c.flavour === "n_l^1");
@@ -505,20 +525,149 @@ for (const width of [1920, 1440, 1280, 1024, 768, 390]) {
       return li.dataset.strategy === want.id && chip?.dataset.basis === want.basis && label && li.textContent.includes(want.headline);
     }) && strip.querySelector("a[href='#pipeline-strategy']") !== null;
     const wide = [progress, strip].filter(Boolean).some(card => card.getBoundingClientRect().right > window.innerWidth + 1);
-    return {present: true, above, big, expectBig: fmt(sum(all, "complete")) + " / " + fmt(sum(all, "total")), rows, families, approaches,
+    return {present: true, below, big, expectBig: fmt(sum(all, "complete")) + " / " + fmt(sum(all, "total")), rows, families, approaches,
             items: items.length, wide};
   })()`);
   report[width].summary = summary;
   if (!summary.skip) {
-    check(summary.present && summary.above, `${width}px: summary cards missing or not above the coverage matrices`);
+    check(summary.present && summary.below, `${width}px: summary cards missing or not below the coverage matrices`);
     check(summary.big === summary.expectBig && summary.rows && summary.families, `${width}px: summary progress card disagrees with the snapshot (${summary.big})`);
     check(summary.approaches, `${width}px: production-approaches card missing, out of order or mislabelled`);
     check(!summary.wide, `${width}px: summary cards overflow`);
   }
+  // Owner request (16 Dec 2026): the two coverage cards are the first content under the header, show the archived
+  // 500 GeV event by default, keep the two-event catalogue status one click away and discoverable in each differing cell,
+  // carry the per-point workflow and per-point timings (with an explicit unmeasured end-to-end row), and never mark a
+  // cell complete that the census or the recorded combination does not support.
+  const top = await evaluate(`(() => {
+    const results = document.getElementById("results");
+    const first = Array.from(results.children).find(node => node.tagName === "SECTION" && !node.hidden);
+    const coverage = document.getElementById("coverage");
+    const pulse = document.getElementById("programme-progress");
+    const firstCard = document.querySelector("#matrices .matrix");
+    const pressed = Array.from(document.querySelectorAll(".view-toggle button")).map(b => b.dataset.view + ":" + b.getAttribute("aria-pressed"));
+    const cells = () => Object.fromEntries(Array.from(document.querySelectorAll("#matrices .status-button"), b => [b.dataset.cell,
+      {shown: b.className.replace(/.*status-/, ""), ledger: b.dataset.ledger, other: b.parentElement.querySelector(".cell-ledger")?.hidden ? "" : b.parentElement.querySelector(".cell-ledger")?.textContent || "",
+       label: b.getAttribute("aria-label")}]));
+    const archived = cells();
+    const catalogue = Object.fromEntries(snapshot.milestones.map(m => [m.id, m.status]));
+    const census = window.__census || {};
+    const chips = Array.from(document.querySelectorAll(".matrix-event"), node => node.textContent);
+    const timing = Array.from(document.querySelectorAll(".matrix .matrix-timing"), box => ({channel: box.dataset.channel,
+      rows: Array.from(box.querySelectorAll(".timing-row"), row => ({id: row.dataset.timing, kind: row.dataset.kind,
+        value: row.querySelector(".timing-value")?.textContent || ""}))}));
+    const workflow = document.querySelectorAll("#workflow-strip .workflow-step").length;
+    document.querySelector(".view-toggle button[data-view='ledger']").click();
+    const ledger = cells();
+    const ledgerChips = Array.from(document.querySelectorAll(".matrix-event"), node => node.textContent);
+    document.querySelector(".view-toggle button[data-view='archived']").click();
+    const text = document.getElementById("coverage").innerText || "";
+    return {firstIsCoverage: first === coverage, cardsAbovePulse: !pulse || pulse.hidden || firstCard.getBoundingClientRect().top < pulse.getBoundingClientRect().top,
+      cardTop: Math.round(firstCard.getBoundingClientRect().top + window.scrollY), pressed, archived, ledger, catalogue, census, chips, ledgerChips, timing, workflow,
+      claims683: /683\.28[^.]*complete/i.test(text)};
+  })()`);
+  report[width].top = top;
+  check(top.firstIsCoverage && top.cardsAbovePulse, `${width}px: the coverage cards are not the first section above the programme pulse`);
+  check(top.pressed.join() === "archived:true,ledger:false", `${width}px: archived 500 GeV view is not the default (${top.pressed.join()})`);
+  check(top.chips.length === 2 && top.chips.every(chip => chip === "Archived 500 GeV event") && top.ledgerChips.every(chip => chip === "Two-event ledger"),
+    `${width}px: event label missing or not updated on the cards`);
+  for (const [id, cell] of Object.entries(top.ledger)) {
+    check(cell.shown === top.catalogue[id] && cell.ledger === top.catalogue[id], `${width}px: ledger view of ${id} shows ${cell.shown}, catalogue says ${top.catalogue[id]}`);
+  }
+  for (const [id, cell] of Object.entries(top.archived)) {
+    const want = top.catalogue[id];
+    if (cell.shown === want) { check(!cell.other, `${width}px: ${id} carries a ledger note without a difference`); continue; }
+    const c = top.census[id];
+    const censusComplete = c && c.total > 0 && c.complete === c.total;
+    const recordedDV = /^(gg|qqbar)-double_virtual-1$/.test(id);
+    check(cell.shown === "complete" && (censusComplete || recordedDV), `${width}px: ${id} shown ${cell.shown} at 500 GeV without tracked support`);
+    check(cell.other === "Two-event ledger: " + {partial: "Partial", open: "Open"}[want], `${width}px: ${id} hides its two-event status (${cell.other})`);
+    if (recordedDV) check(/qualif/.test(cell.label), `${width}px: ${id} lacks its qualification in the accessible label`);
+  }
+  for (const id of ["gg-two_loop_born-0", "qqbar-two_loop_born-0", "gg-double_virtual-0", "qqbar-double_virtual-0"]) {
+    if (top.archived[id]) check(top.archived[id].shown === top.catalogue[id], `${width}px: nₗ⁰ cell ${id} changed in the 500 GeV view`);
+  }
+  check(top.timing.length === 2 && top.timing.every(box => box.rows.some(row => row.kind === "unmeasured" && row.id.startsWith("e2e-"))),
+    `${width}px: per-point timing block or its unmeasured end-to-end row missing`);
+  // The unit must be in the always-visible value, not only in the collapsed sample-and-scope disclosure.
+  check(top.timing.every(box => box.rows.every(row => /\b(wall|CPU|CPU-s\/pt|s\/pt)\b|^not measured$/.test(row.value))), `${width}px: a timing value without a stated unit`);
+  check(top.workflow === 4, `${width}px: workflow strip has ${top.workflow} steps`);
+  check(!top.claims683, `${width}px: 683.28 GeV shown as complete`);
   if (shots !== "-") {
     const shot = await page("Page.captureScreenshot", {format: "png", captureBeyondViewport: true});
     writeFileSync(`${shots}/page-${width}.png`, Buffer.from(shot.data, "base64"));
   }
+}
+
+// Owner first screen (16 Dec 2026 follow-up): at 1280 x 800 and 375 x 812 the two channel matrices come straight after the
+// compact header and the event switch, the gg table's data rows are above the fold, the workflow strip sits below both
+// matrices, the navigation is a single line that scrolls on its own and every link is reachable (and shown) by Tab, the
+// D0937 link reads as a retrospective, and no timing row collides with itself or is clipped.
+for (const [width, height] of [[1280, 800], [375, 812]]) {
+  await page("Emulation.setDeviceMetricsOverride", {width, height, deviceScaleFactor: 1, mobile: width < 500});
+  await page("Page.navigate", {url: pageURL});
+  await waitFor("!document.getElementById('results').hidden && document.querySelectorAll('#matrices .matrix').length === 2");
+  await new Promise(resolve => setTimeout(resolve, 300));
+  const first = await evaluate(`(() => {
+    const rect = node => node.getBoundingClientRect();
+    const cards = Array.from(document.querySelectorAll("#matrices .matrix"));
+    const ggRows = cards[0] ? Array.from(cards[0].querySelectorAll("tbody tr")) : [];
+    const strip = document.getElementById("workflow-strip");
+    const controls = document.getElementById("coverage-controls");
+    const nav = document.querySelector(".topbar nav");
+    const links = Array.from(nav.querySelectorAll("a")).filter(a => !a.hidden);
+    const tops = links.map(a => rect(a).top);
+    const overlap = (a, b) => a.width > 0 && b.width > 0 && a.left < b.right - 0.5 && b.left < a.right - 0.5 && a.top < b.bottom - 0.5 && b.top < a.bottom - 0.5;
+    const collisions = [], clipped = [], empty = [];
+    for (const row of document.querySelectorAll("#matrices .timing-row")) {
+      const parts = [".timing-label", ".timing-value", ".timing-detail"].map(s => row.querySelector(s)).filter(Boolean);
+      for (let i = 0; i < parts.length; i++) for (let j = i + 1; j < parts.length; j++) if (overlap(rect(parts[i]), rect(parts[j]))) collisions.push(row.dataset.timing);
+      const card = rect(row.closest(".matrix"));
+      for (const part of parts.concat([row])) if (part.scrollWidth > part.clientWidth + 1 || rect(part).right > card.right + 0.5 || rect(part).left < card.left - 0.5) clipped.push(row.dataset.timing);
+      if (!row.querySelector(".timing-value")?.textContent.trim()) empty.push(row.dataset.timing);
+    }
+    const closing = document.getElementById("closing-nav");
+    return {innerHeight, cards: cards.length,
+      mastheadHeight: Math.round(rect(document.querySelector(".masthead")).height),
+      ggHeadingTop: cards[0] ? Math.round(rect(cards[0].querySelector("h3")).top) : null,
+      qqHeadingTop: cards[1] ? Math.round(rect(cards[1].querySelector("h3")).top) : null,
+      ggRowsVisible: ggRows.filter(row => rect(row).bottom <= innerHeight).length, ggRows: ggRows.length,
+      controlsAbove: Boolean(controls && !controls.hidden && cards[0] && rect(controls).bottom <= rect(cards[0]).top),
+      stripAfter: cards.length === 2 && Boolean(cards[1].compareDocumentPosition(strip) & Node.DOCUMENT_POSITION_FOLLOWING) && rect(strip).top >= rect(cards[1]).bottom,
+      stripShown: !strip.hidden && rect(strip).height > 0,
+      navLine: links.length > 0 && Math.max(...tops) - Math.min(...tops) <= 2,
+      navInside: rect(nav).left >= -0.5 && rect(nav).right <= innerWidth + 0.5,
+      navScroller: nav.scrollWidth <= nav.clientWidth + 1 || ["auto", "scroll"].includes(getComputedStyle(nav).overflowX),
+      navHeight: Math.round(rect(nav).height),
+      closingLabel: closing && !closing.hidden ? closing.textContent : null,
+      timingRows: document.querySelectorAll("#matrices .timing-row").length, collisions, clipped, empty,
+      overflow: document.documentElement.scrollWidth - innerWidth};
+  })()`);
+  // Real keyboard traversal from the top of the page: each focused navigation link is fully shown inside the navigation.
+  await evaluate("document.activeElement?.blur(); window.scrollTo(0, 0); true");
+  const focused = [];
+  for (let step = 0; step < 14; step++) {
+    await key("Tab");
+    const hit = await evaluate(`(() => { const a = document.activeElement; const nav = document.querySelector(".topbar nav");
+      if (!nav.contains(a)) return null; const r = a.getBoundingClientRect(), n = nav.getBoundingClientRect();
+      return {href: a.getAttribute("href"), shown: r.left >= n.left - 1 && r.right <= n.right + 1 && r.right <= innerWidth + 1 && r.left >= -1}; })()`);
+    if (hit) focused.push(hit);
+  }
+  first.keyboard = focused;
+  first.navLinks = await evaluate("Array.from(document.querySelectorAll('.topbar nav a')).filter(a => !a.hidden).length");
+  report["first-" + width + "x" + height] = first;
+  const at = `${width}x${height}`;
+  check(first.cards === 2 && first.controlsAbove, `${at}: the event switch is not directly above the two channel matrices`);
+  check(first.ggRows > 0 && first.ggRowsVisible >= 1, `${at}: no gg table data row above the fold (gg heading at ${first.ggHeadingTop}px)`);
+  check(first.stripShown && first.stripAfter, `${at}: workflow strip missing or not below both matrices`);
+  check(first.navLine && first.navInside && first.navScroller, `${at}: navigation is not one contained line (height ${first.navHeight}px)`);
+  check(new Set(first.keyboard.map(hit => hit.href)).size === first.navLinks && first.keyboard.every(hit => hit.shown),
+    `${at}: not every navigation link is reached and shown by Tab (${first.keyboard.length} of ${first.navLinks})`);
+  check(first.closingLabel === null || (/retrospective/i.test(first.closingLabel) && !/closing path/i.test(first.closingLabel)),
+    `${at}: D0937 navigation label still reads as a live closing path (${first.closingLabel})`);
+  check(first.timingRows > 0 && !first.collisions.length && !first.clipped.length && !first.empty.length,
+    `${at}: timing rows collide (${first.collisions.join(", ")}), clip (${first.clipped.join(", ")}) or lack a value (${first.empty.join(", ")})`);
+  check(first.overflow <= 0, `${at}: horizontal page scroll of ${first.overflow}px`);
 }
 
 if (expect !== "none") {
