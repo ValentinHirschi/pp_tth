@@ -825,8 +825,12 @@ class LiveRedSchema(unittest.TestCase):
             generate.build_livered(bad, self.drawings)
 
 
-class DashboardV72(unittest.TestCase):
-    """Dashboard v72: record of the method-only source 9f9503bd (bare 2⟨B|M_G⟩ of 36 of the 87 q q̄ nₗ¹ graphs, the light
+class DashboardV73(unittest.TestCase):
+    """Dashboard v73: the published fixed-mass q q̄ nₗ¹ core 7a9d2cea (mₜ = 173.3 GeV, m_H = 125 GeV, exact intake of
+    changing kinematics, signed 87-term input and assembly, no amplitude) beside one dated direct diagnostic run of 58 / 87 bare
+    terms on two changed events, timed inside the driver; the 36-graph run stays separate and no status or count moves.
+
+    v72: record of the method-only source 9f9503bd (bare 2⟨B|M_G⟩ of 36 of the 87 q q̄ nₗ¹ graphs, the light
     s-channel subset, evaluated as grouped units at momenta read from a raw event file; one piece, no channel total, no graph
     credit), shown beside the fresh-point card with one measured shared-host run of that exact source and its scope; and the
     v71 live review item D1-O1 (the two visible 530 / 530 strategy headlines and the summary row name archived 500 GeV).
@@ -857,7 +861,9 @@ class DashboardV72(unittest.TestCase):
     extraction, no physical sums), as_of stamps not ahead of the commit, the v65 n_l^1 combined double virtual at 500 GeV preserved,
     and every certified headline unchanged."""
 
-    REVISION = "9f9503bd3add8f23d9d91291155e619c545b65e2"  # science revision recorded (v72, q q̄ 36-graph s-channel subset)
+    REVISION = "7a9d2cea5020a38352794b6fb760fda1fe0d24e5"  # science revision recorded (v73, q q̄ nₗ¹ fixed-mass core)
+    CORE_PACKAGE = "benchmarks/qqbar-nl1-livered/core"
+    Q36 = "9f9503bd3add8f23d9d91291155e619c545b65e2"  # q q̄ 36-graph s-channel subset (v72, method only)
     GG72 = "083de07e1ad5da12541dfa69f8230fea396b097a"  # gg 72-graph light-loop subset at 1 TeV (v71, method only)
     Q36_PACKAGE = "benchmarks/qqbar-light-s-channel36"
     VACUUM = "a82b18c7bf96bd68aedd49892ba2b6fdecf67290"  # equal-mass vacuum seeds (v70, method only)
@@ -911,7 +917,9 @@ class DashboardV72(unittest.TestCase):
         for f in ("README.md", "ADDENDUM.md", "results/checks-1tev.json", "results/tampers.json", "REPRODUCTION.json"):
             self.assertEqual(sources[f"{self.GG72_PACKAGE}/{f}"], self.GG72)
         for f in ("README.md", "scripts/reproduce.sh", "fixtures/E683-raw.json", "fixtures/D683x-raw.json"):
-            self.assertEqual(sources[f"{self.Q36_PACKAGE}/{f}"], self.REVISION)
+            self.assertEqual(sources[f"{self.Q36_PACKAGE}/{f}"], self.Q36)
+        for f in ("README.md", "docs/vector-input.md", "docs/group-callbacks.md", "docs/conventions.md"):
+            self.assertEqual(sources[f"{self.CORE_PACKAGE}/{f}"], self.REVISION)
         for pkg, commit, *_ in self.RELEASES:
             self.assertTrue(sources[f"{pkg}/README.md"].startswith(commit))
         for f in ("README.md", "results.json"):
@@ -1030,9 +1038,10 @@ class DashboardV72(unittest.TestCase):
                          ["active-m0d83a1568c-remaining-38", "active-m8fe7e9b8b1-remaining-54-and-block-223"])
         linked = {link["label"] for i in items if i["status"] == "public" for link in i.get("links", [])}
         self.assertEqual(({c for _, c, *_ in self.RELEASES} | {"8603879a", "df713e48", "503a5c3b", "a38d966f", "a82b18c7", "083de07e",
-                                                               "9f9503bd"}) - linked, set())
-        self.assertEqual([i["id"] for i in items[:4]], ["public-9f9503bd-qqbar-light-s-channel36", "public-083de07e-gg72-light-subset-1tev",
-                                                        "public-a82b18c7-equal-mass-vacuum-seeds", "public-a38d966f-famid-d3009-regression"])
+                                                               "9f9503bd", "7a9d2cea"}) - linked, set())
+        self.assertEqual([i["id"] for i in items[:4]], ["public-7a9d2cea-qqbar-nl1-fixed-mass-core", "public-9f9503bd-qqbar-light-s-channel36",
+                                                        "public-083de07e-gg72-light-subset-1tev", "public-a82b18c7-equal-mass-vacuum-seeds"])
+        self.assertNotIn("public-ebfed050-gg-nl1-443-finite-remainder", self.items)  # v73: the oldest public row gives way (pillar keeps ebfed050)
         self.assertNotIn("public-bfee8d2e-bank8-ma664-4", self.items)  # v72: the oldest nₗ⁰ row gives way
         self.assertNotIn("public-aaf497a1-frontd-m91e9-4", self.items)  # v71: the oldest nₗ⁰ row gives way
         self.assertNotIn("public-7001575f-m9ffb-fambeam-10", self.items)  # v70: the oldest nₗ⁰ row gives way
@@ -1423,20 +1432,20 @@ class DashboardV72(unittest.TestCase):
         sources = {s["id"]: s for s in self.data["sources"]}
         self.assertEqual(q["source_ids"], ["q36-readme", "q36-reproduce", "q36-fixture-e683", "q36-fixture-d683x"])
         for sid in q["source_ids"]:
-            self.assertTrue(sources[sid]["url"].startswith(f"{self.data['snapshot']['repository']}/blob/{self.REVISION}/{self.Q36_PACKAGE}/"))
+            self.assertTrue(sources[sid]["url"].startswith(f"{self.data['snapshot']['repository']}/blob/{self.Q36}/{self.Q36_PACKAGE}/"))
         text = json.dumps(q, ensure_ascii=False)
         for banned in ("portable", "speedup", "per second", "cold CPU of", "II41", "5.863", "90.66"):
             self.assertNotIn(banned, text.replace("no portable bound", ""))
         row = self.items["public-9f9503bd-qqbar-light-s-channel36"]
         self.assertEqual((row["status"], row["utc"]), ("public", "2026-12-16T12:37:19Z"))
-        self.assertEqual(row["links"][0], {"label": "9f9503bd", "url": self.COMMIT + self.REVISION})
-        self.assertTrue(row["links"][1]["url"].endswith(f"/tree/{self.REVISION}/{self.Q36_PACKAGE}"))
+        self.assertEqual(row["links"][0], {"label": "9f9503bd", "url": self.COMMIT + self.Q36})
+        self.assertTrue(row["links"][1]["url"].endswith(f"/tree/{self.Q36}/{self.Q36_PACKAGE}"))
         for value in ("Method only, no graph credit", "36 of the 87", "no event lookup or kinematic grid", "24 grouped units (2 empty)",
                       "(2.18693 + 5.27507 i) × 10⁻⁶ GeV⁻²", "624 block checks", "no independent accuracy at a new point",
                       "about 79 ms per fresh process (n = 6)", "6.14 ms elapsed and 6.09 ms thread CPU", "(n = 10)", "about 60 ms setup",
                       "no cold CPU or portable bound", "other 51 q q̄ graphs", "Symbolica licence required", "2,935 / 4,482 unchanged"):
             self.assertIn(value, row["summary"])
-        when = subprocess.run(["git", "-C", str(self.root), "log", "-1", "--format=%cI", self.REVISION], capture_output=True, text=True)
+        when = subprocess.run(["git", "-C", str(self.root), "log", "-1", "--format=%cI", self.Q36], capture_output=True, text=True)
         if when.returncode == 0:
             self.assertEqual(row["utc"], when.stdout.strip().replace("+00:00", "Z"))
         ms = {m["id"]: m["status"] for m in self.data["milestones"]}
@@ -1445,6 +1454,73 @@ class DashboardV72(unittest.TestCase):
         js = (self.root / "dashboard.js").read_text(encoding="utf-8")
         self.assertIn('card.dataset.event = "subset";', js)
         self.assertIn('element("details", "nl1-subset-more")', js)
+
+    def test_live58_fixed_mass_core_and_measured_subset(self):
+        """v73: the published fixed-mass q q̄ core (7a9d2cea: mₜ = 173.3 GeV and m_H = 125 GeV, exact intake of changing kinematics
+        from event lines or four-vectors, signed 87-term input and assembly, no amplitude) is shown apart from the numerical work:
+        one dated direct diagnostic run of 58 / 87 bare terms (36 + 8 + 8 + 6) on two changed events at the same masses, timed
+        inside the driver with setup separate, three of four projected groups matching, the mixed ε⁻² Im frozen miss kept, no
+        matched 1 TeV reference, and its scope. The 36-graph run stays a separate card; no status or count moves."""
+        block = self.data["livered"]["nl1_events"]
+        self.assertEqual(list(block)[-2:], ["live58", "subset"])
+        v = block["live58"]
+        self.assertEqual((v["verdict"], v["verdict_label"]), ("partial", "Diagnostic, 58 of 87 terms, no channel total"))
+        self.assertIn("mₜ = 173.3 GeV and m_H = 125 GeV, fixed", v["detail"])
+        self.assertEqual(v["core_title"], "Published core (7a9d2cea)")
+        for value in ("event line or four-vectors in GeV", "kinematics change", "signed input and assembly interface for all 87 terms",
+                      "computes no amplitude", "no numerical result"):
+            self.assertIn(value, v["core"])
+        self.assertEqual(v["work_title"], "Numerical work, separate from the core")
+        facts = " ".join(v["facts"])
+        for value in ("58 of the 87 bare q q̄ contributions together", "(36 + 8 + 8 + 6)", "two changed physical events at the same masses",
+                      "projected onto these masses", "1 TeV event with changed, negative orientation, in the same process",
+                      "program that ran it is not published", "three of the four groups match", "often very conservative",
+                      "frozen ε⁻² imaginary check", "analytically zero", "tiny residual with no uncertainty", "no rescoring",
+                      "1 TeV: no matched reference"):
+            self.assertIn(value, facts)
+        self.assertEqual(v["timing_title"], "Measured here · one dated run, 16 Dec 2026, timed inside the driver")
+        self.assertEqual(v["timing"], [
+            "Setup, once and separate: 1.95 s",
+            "Projected 500 GeV: 561.3 s wall, 551.5 s process CPU",
+            "1 TeV, changed negative orientation, same process: 560.8 s wall, 553.7 s process CPU",
+            "Of each event, 535–542 s are spent in the 14 direct terms (8 + 6)"])
+        for value in ("One pinned CPU on a shared host", "no guarantee of continuous single-thread execution", "not a full rate",
+                      "not the fastest possible later code", "not a transport speed", "not added to the 36-graph run"):
+            self.assertIn(value, v["timing_note"])
+        for value in ("remaining 29 IDs in that run", "joint lower-order combination", "UV and IR", "one-loop square", "hard cross",
+                      "No measured full rate", "no per-channel speed projection", "authors' 1 TeV point (mₜ = 175 GeV) stays separate",
+                      "gg is not covered", "2,935 / 4,482 unchanged, 1,547 open nₗ⁰"):
+            self.assertIn(value, v["scope"])
+        sources = {s["id"]: s for s in self.data["sources"]}
+        self.assertEqual(v["source_ids"], ["core-readme", "core-vector-input", "core-group-callbacks", "core-conventions"])
+        for sid in v["source_ids"]:
+            self.assertEqual(sources[sid]["revision"], self.REVISION)
+            self.assertTrue(sources[sid]["url"].startswith(f"{self.data['snapshot']['repository']}/blob/{self.REVISION}/{self.CORE_PACKAGE}/"))
+        text = json.dumps(v, ensure_ascii=False)
+        for banned in ("speedup", "per second", "fastest code", "1124", "1113", "548", "554.7", "556.7",
+                       "4.1359", "1e12", "release of"):
+            self.assertNotIn(banned, text)
+        q = block["subset"]
+        self.assertIn("one shared-host run of this exact source (9f9503bd)", q["timing_title"])
+        self.assertEqual(block["fresh"]["time"], "not measured")
+        row = self.items["public-7a9d2cea-qqbar-nl1-fixed-mass-core"]
+        self.assertEqual((row["status"], row["utc"]), ("public", "2026-12-16T21:58:30Z"))
+        self.assertEqual(row["links"], [{"label": "7a9d2cea", "url": self.COMMIT + self.REVISION},
+                                        {"label": "core", "url": f"{self.data['snapshot']['repository']}/tree/{self.REVISION}/{self.CORE_PACKAGE}"}])
+        for value in ("Published core, no graph credit", "mₜ = 173.3 GeV and m_H = 125 GeV", "program not published",
+                      "58 of the 87 bare contributions (36 + 8 + 8 + 6)", "Setup 1.95 s separate", "561.3 s wall and 551.5 s process CPU",
+                      "560.8 s and 553.7 s in the same process", "one pinned CPU of a shared host", "Three of four groups match",
+                      "kept as recorded", "No matched reference at 1 TeV, no full rate", "2,935 / 4,482 unchanged"):
+            self.assertIn(value, row["summary"])
+        when = subprocess.run(["git", "-C", str(self.root), "log", "-1", "--format=%cI", self.REVISION], capture_output=True, text=True)
+        if when.returncode == 0:
+            self.assertEqual(row["utc"], when.stdout.strip().replace("+00:00", "Z"))
+        ms = {m["id"]: m["status"] for m in self.data["milestones"]}
+        self.assertEqual([ms[f"qqbar-{o}-1"] for o in ("two_loop_born", "one_loop_square", "double_virtual")], ["partial", "complete", "open"])
+        self.assertFalse([m["id"] for m in self.data["milestones"] if any(s.startswith("core-") for s in m["source_ids"])])
+        js = (self.root / "dashboard.js").read_text(encoding="utf-8")
+        self.assertIn('card.dataset.event = "live58";', js)
+        self.assertLess(js.index('card.dataset.event = "live58";'), js.index('card.dataset.event = "subset";'))
 
     def test_d1_o1_visible_headlines_name_archived_500(self):
         """v72 (v71 live review D1-O1): the two visible 530 / 530 strategy headlines and the summary row name archived 500 GeV."""
@@ -1574,7 +1650,7 @@ class CriticalPathV50(unittest.TestCase):
         self.assertEqual((sum(cells), sum(c["total"]["count"] for c in self.data["remaining"]["cells"])), (2935, 4482))
         pillar = next(p for p in self.data["livered"]["programme_progress"]["pillars"] if p["id"] == "public-graphs")
         self.assertEqual((pillar["metric"], pillar["percent_text"]), ("2,935 / 4,482", "65.5%"))
-        self.assertEqual(self.data["snapshot"]["revision"], DashboardV72.REVISION)
+        self.assertEqual(self.data["snapshot"]["revision"], DashboardV73.REVISION)
 
     def test_six_components(self):
         comps = {c["id"]: c for c in self.cp["components"]}

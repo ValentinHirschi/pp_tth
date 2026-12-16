@@ -677,6 +677,39 @@ function nl1EventsBlock(spec) {
       element("p", "nl1-event-note", fresh.grid_note), element("p", "nl1-event-note", fresh.time_note));
     grid.append(card);
   }
+  // v73: the published fixed-mass q q̄ core (7a9d2cea: exact intake at mₜ = 173.3 GeV and m_H = 125 GeV, changing kinematics,
+  // signed 87-term input and assembly) kept apart from the numerical work: one dated direct diagnostic run of 58 / 87 terms on two
+  // changed events, timed inside the driver. Not a rate; it changes no status or count and is not added to the 36-graph run.
+  const live = spec.live58;
+  if (live) {
+    const card = element("article", "nl1-event nl1-live58");
+    card.dataset.event = "live58";
+    const top = element("div", "nl1-event-head");
+    const chip = element("span", "status-chip status-" + live.verdict);
+    statusContents(chip, live.verdict);
+    chip.lastChild.textContent = live.verdict_label;
+    top.append(element("strong", "", live.label), chip);
+    card.append(top, element("p", "nl1-event-detail", live.detail));
+    const core = element("div", "nl1-live-part nl1-live-core");
+    core.append(element("p", "nl1-live-kicker", live.core_title), element("p", "nl1-event-note", live.core));
+    const work = element("div", "nl1-live-part nl1-live-work");
+    work.append(element("p", "nl1-live-kicker", live.work_title));
+    for (const fact of live.facts || []) work.append(element("p", "nl1-event-note", fact));
+    const timing = element("ul", "nl1-missing nl1-subset-timing");
+    for (const line of live.timing || []) timing.append(element("li", "", line));
+    work.append(element("p", "nl1-event-detail", live.timing_title), timing, element("p", "nl1-event-note", live.timing_note));
+    const more = element("details", "nl1-subset-more");
+    more.append(element("summary", "", live.more_label), element("p", "nl1-event-note", live.scope));
+    work.append(more);
+    card.append(core, work);
+    const links = element("p", "citations");
+    for (const id of live.source_ids || []) {
+      const source = sourceById.get(id);
+      if (source) links.append(sourceLink(source.title.split(" · ")[0], source.url));
+    }
+    if (links.childElementCount) card.append(links);
+    grid.append(card);
+  }
   // v72: the bare 36 / 87 q q̄ s-channel subset evaluated at new momenta (9f9503bd), beside the fresh-point card. One measured
   // shared-host run of that source is shown with its scope. It is not an end-to-end time and changes no status or count.
   const subset = spec.subset;
