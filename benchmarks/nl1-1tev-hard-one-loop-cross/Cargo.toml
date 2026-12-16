@@ -1,0 +1,19 @@
+[package]
+name = "nl1-hard-one-loop-cross"
+version = "0.1.0"
+edition = "2024"
+publish = false
+description = "Minimal Becher-Neubert one-loop hard cross 2Re<H1c|H1l> (n_l^1) from stored pp_tth one-loop colour/helicity vectors, Symbolica/Numerica ball arithmetic"
+
+[workspace]
+
+[dependencies]
+symbolica = { git = "https://github.com/symbolica-dev/symbolica", rev = "4b15efef7baa286e41eddf02f72b1088eed0a26b", default-features = false, features = ["integer-gmp", "float-mpfr"] }
+serde_json = { version = "1", features = ["float_roundtrip"] }
+
+[patch.crates-io]
+numerica = { git = "https://github.com/symbolica-dev/symbolica", rev = "4b15efef7baa286e41eddf02f72b1088eed0a26b" }
+graphica = { git = "https://github.com/symbolica-dev/symbolica", rev = "4b15efef7baa286e41eddf02f72b1088eed0a26b" }
+
+[profile.release]
+debug = false

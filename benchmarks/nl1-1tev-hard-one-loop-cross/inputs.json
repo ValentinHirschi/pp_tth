@@ -1,0 +1,108 @@
+{
+ "events": [
+  {
+   "expected": "one_loop_squared/fixtures/squared_expected.json",
+   "expected_point": "authors",
+   "fixture": "one_loop_squared/fixtures/squared_amplitudes_1tev.json",
+   "kinematics": {
+    "higgs_mass": 124.99999999999946,
+    "momenta": [
+     [
+      500.00000000000006,
+      0.0,
+      0.0,
+      500.00000000000006
+     ],
+     [
+      500.00000000000006,
+      0.0,
+      0.0,
+      -500.00000000000006
+     ],
+     [
+      332.89766719550397,
+      282.15306937620585,
+      0.0,
+      -24.197154084611373
+     ],
+     [
+      267.739858285764,
+      56.73833025891999,
+      6.981115569640106,
+      194.40076548129633
+     ],
+     [
+      399.3624745187321,
+      -338.8913996351258,
+      -6.981115569640106,
+      -170.20361139668495
+     ]
+    ],
+    "mu_squared": 30625.0,
+    "top_mass": 175.00000000000017
+   },
+   "mixed": "mixed_light_heavy_double_virtual/fixtures/results.json",
+   "mixed_point": "authors",
+   "name": "authors_1tev",
+   "point": "authors",
+   "role": "result",
+   "transport_target": "mu2=1"
+  },
+  {
+   "calibration": {
+    "field": "two_Re_H1const_H1light",
+    "native_key": "mu2=1GeV2",
+    "rel_tol": "1e-11",
+    "released": "benchmarks/nl1-archived500-double-virtual/results.json",
+    "transport_key": "mu=mt"
+   },
+   "expected": "one_loop_squared/fixtures/squared_expected_500gev_positive.json",
+   "expected_point": "archived_positive",
+   "fixture": "one_loop_squared/fixtures/squared_amplitudes_500gev_positive.json",
+   "kinematics": {
+    "higgs_mass": 125.0,
+    "momenta": [
+     [
+      250.0,
+      0.0,
+      0.0,
+      250.0
+     ],
+     [
+      250.0,
+      0.0,
+      0.0,
+      -250.0
+     ],
+     [
+      175.2342697698334,
+      -4.433226676655815,
+      -23.77594657580581,
+      9.445113415123416
+     ],
+     [
+      181.81135502226388,
+      -35.12091059704763,
+      -0.08258223783436236,
+      42.29649671119161
+     ],
+     [
+      142.95437520790279,
+      39.55413727370344,
+      23.85852881364017,
+      -51.74161012631501
+     ]
+    ],
+    "mu_squared": 1.0,
+    "top_mass": 173.3
+   },
+   "mixed": "mixed_light_heavy_double_virtual/fixtures/results.json",
+   "mixed_point": "archived",
+   "name": "archived500",
+   "point": "archived",
+   "role": "calibration",
+   "transport_target": "mu2=mt^2"
+  }
+ ],
+ "schema": "nl1-hard-one-loop-cross/inputs/1"
+}
