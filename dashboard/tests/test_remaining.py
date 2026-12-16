@@ -1338,13 +1338,17 @@ class DashboardV71(unittest.TestCase):
 
     def test_nl1_events_block(self):
         """v71 owner question: the nₗ¹ by-event block states one qualified complete double virtual per channel at 500 GeV
-        at two scales of that one event, graph coverage versus evaluations, the incomplete 1 TeV Born × two-loop sector with
-        the one-loop square and hard cross separate, and a fresh point not measured; every 530 / 530 says archived 500 GeV."""
+        at two scales of that one event, graph contributions with reductions shared within a family, the incomplete 1 TeV
+        Born × two-loop sector with the one-loop square and hard cross (GeV⁻², second scale by analytic transport only)
+        separate and the full 1 TeV double virtual open, and a fresh point not measured that needs event weights and the
+        remaining families; every 530 / 530 says archived 500 GeV."""
         block = self.data["livered"]["nl1_events"]
         self.assertEqual(block["pieces"], ["Born × two-loop", "One-loop square", "One-loop × one-loop hard cross"])
-        for value in ("one event, the archived 500 GeV point", "one qualified complete", "in each channel",
-                      "two scales, not two events", "one evaluation per graph, not a sample of points", "does not give a time at a new point"):
+        for value in ("530 / 530 counts graph contributions at one event, the archived 500 GeV point",
+                      "Graphs in the same integral family share reductions", "Each channel has a qualified complete",
+                      "two scales (μ² = 1 GeV² and μ = mₜ) use the same momenta"):
             self.assertIn(value, block["answer"])
+        self.assertNotIn("one evaluation per graph", json.dumps(block, ensure_ascii=False))
         ev = {e["id"]: e for e in block["events"]}
         self.assertEqual(list(ev), ["archived-500", "authors-1tev"])
         a, t = ev["archived-500"], ev["authors-1tev"]
@@ -1354,7 +1358,11 @@ class DashboardV71(unittest.TestCase):
         self.assertIn("8603879a", a["note"])
         self.assertIn("no coherent channel sum", t["rows"][0]["qqbar"][1])
         self.assertIn("083de07e", t["rows"][0]["gg"][1])
-        self.assertIn("no double virtual exists at 1 TeV", t["note"])
+        self.assertIn("The full double virtual at 1 TeV remains open in both channels", t["note"])
+        self.assertIn("μ² = 1 GeV², by analytic transport only", t["note"])
+        self.assertNotIn("no double virtual exists", t["note"])
+        self.assertEqual([t["rows"][2][ch][1] for ch in ("qqbar", "gg")],
+                         ["kept separate, −1.9998443660e−7 GeV⁻² at μ = mₜ", "kept separate, −1.2272131806e−8 GeV⁻² at μ = mₜ"])
         sources = {s["id"] for s in self.data["sources"]}
         self.assertTrue(all(sid in sources for e in block["events"] for sid in e["source_ids"]))
         fresh = block["fresh"]
@@ -1362,7 +1370,10 @@ class DashboardV71(unittest.TestCase):
         self.assertIn("not inferred from the component timings", fresh["time_note"])
         self.assertIn("No phase-space grid", fresh["grid_note"])
         self.assertEqual(len(fresh["missing"]), 5)
+        self.assertIn("depend on the event", fresh["missing"][0])
         self.assertIn("moves the master integrals only", fresh["missing"][1])
+        self.assertIn("remaining families", fresh["missing"][2])
+        self.assertNotIn(";", json.dumps(block, ensure_ascii=False))  # plain sentences, no semicolons
         text = json.dumps(block, ensure_ascii=False)
         self.assertNotRegex(text, r"(?<![\d.e−])77(?![\d])")  # no 1 TeV q q̄ graph tally (a coherent 77 is not claimed)
         for banned in ("coherently assembled", "/ 87 at 1 TeV"):

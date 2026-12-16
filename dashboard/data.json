@@ -105565,7 +105565,7 @@
     },
     "nl1_events": {
       "title": "nₗ¹ double virtual by event and channel",
-      "answer": "530 / 530 counts graphs evaluated at one event, the archived 500 GeV point. That gives one qualified complete nₗ¹ double virtual in each channel at that point, quoted at two scale choices (μ² = 1 GeV² and μ = mₜ) of the same event: two scales, not two events, and one evaluation per graph, not a sample of points. It does not give a time at a new point, because the graph weights depend on the event and have to be rebuilt there.",
+      "answer": "530 / 530 counts graph contributions at one event, the archived 500 GeV point. Graphs in the same integral family share reductions. Each channel has a qualified complete nₗ¹ double virtual there. The two scales (μ² = 1 GeV² and μ = mₜ) use the same momenta.",
       "pieces": [
         "Born × two-loop",
         "One-loop square",
@@ -105610,7 +105610,7 @@
               ]
             }
           ],
-          "note": "Combined in 8603879a (release with label): minimal hard coefficient q q̄ −5.954754611400e−4 / +3.451052194077e−6 and gg −9.931358324488e−5 / −9.542749673788e−6 GeV⁻² at μ² = 1 GeV² / μ = mₜ; 52 / 52 entries agree with an independent holdout. Qualifications: q q̄ ε⁻¹ pole-target miss, gg budget A beside legacy budget B.",
+          "note": "Combined in 8603879a (release with label). Minimal hard coefficient q q̄ −5.954754611400e−4 / +3.451052194077e−6 and gg −9.931358324488e−5 / −9.542749673788e−6 GeV⁻² at μ² = 1 GeV² / μ = mₜ. 52 / 52 entries agree with an independent holdout. The qualifications are the q q̄ ε⁻¹ pole-target miss and gg budget A beside legacy budget B.",
           "source_ids": [
             "nl1-archived500-dv-readme",
             "nl1-archived500-dv-results"
@@ -105626,7 +105626,7 @@
             {
               "qqbar": [
                 "partial",
-                "mixed nₗnₕ term and per-graph subsets; no coherent channel sum"
+                "mixed nₗnₕ term and per-graph subsets, no coherent channel sum"
               ],
               "gg": [
                 "partial",
@@ -105646,15 +105646,15 @@
             {
               "qqbar": [
                 "complete",
-                "separate: −1.9998443660e−7 (μ = mₜ)"
+                "kept separate, −1.9998443660e−7 GeV⁻² at μ = mₜ"
               ],
               "gg": [
                 "complete",
-                "separate: −1.2272131806e−8 (μ = mₜ)"
+                "kept separate, −1.2272131806e−8 GeV⁻² at μ = mₜ"
               ]
             }
           ],
-          "note": "The one-loop square and the hard cross (503a5c3b, μ² = 1 GeV² by analytic transport only) are kept separate; the finite Born × two-loop sector is incomplete in both channels, so no double virtual exists at 1 TeV.",
+          "note": "The one-loop square and the hard cross (503a5c3b) are kept separate. The hard cross reaches the second scale, μ² = 1 GeV², by analytic transport only. The finite Born × two-loop sector is incomplete in both channels. The full double virtual at 1 TeV remains open in both channels.",
           "source_ids": [
             "hard-cross-readme",
             "gg72-1tev-readme"
@@ -105664,15 +105664,15 @@
       "fresh": {
         "label": "A fresh phase-space point",
         "time": "not measured",
-        "time_note": "No end-to-end time exists in either channel; it is not inferred from the component timings, and the historical package and table runs above are one stored point each, not rates.",
+        "time_note": "No end-to-end time exists in either channel. It is not inferred from the component timings. The historical package and table runs above each cover one stored point and give no rate.",
         "missing": [
-          "Event-specific Born projections and graph numerator weights at the new momenta, for every graph",
-          "Planar differential-equation transport moves the master integrals only; the weights that multiply them are new",
-          "Families without a transported master set (non-planar and the rest) evaluated at the same kinematics",
+          "Born projections and numerator weights at the new momenta. They depend on the event and are rebuilt there",
+          "Planar differential-equation transport moves the master integrals only. The weights that multiply them are rebuilt at the new point",
+          "The remaining families, non-planar and others without a transported master set, evaluated at the same kinematics",
           "Signed channel assembly, then UV renormalisation and IR pole checks at the same kinematics",
           "The one-loop square and hard cross at the same point"
         ],
-        "grid_note": "No phase-space grid or interpolation is needed for this: one point, timed from its momenta to the summed answer, with setup and CPU reported separately."
+        "grid_note": "No phase-space grid or interpolation is needed. One point is timed from its momenta to the summed answer, with setup and CPU reported separately."
       }
     }
   }
