@@ -1,0 +1,480 @@
+{
+  "$defs": {
+    "value": {
+      "additionalProperties": false,
+      "properties": {
+        "hi": {
+          "maxLength": 200,
+          "pattern": "^-?[0-9]+(\\.[0-9]+)?$",
+          "type": "string"
+        },
+        "im": {
+          "const": "0"
+        },
+        "lo": {
+          "maxLength": 200,
+          "pattern": "^-?[0-9]+(\\.[0-9]+)?$",
+          "type": "string"
+        },
+        "reliable_significant_digits": {
+          "maximum": 200,
+          "minimum": 65,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "hi",
+        "im",
+        "lo",
+        "reliable_significant_digits"
+      ],
+      "type": "object"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Equal-unit-mass vacuum seeds at eps = 1/10, D = 19/5. Every key is required and no other key is allowed at any level; all metadata strings and powers are pinned. Each value: lo <= exact value <= hi, lo/hi exact plain decimal strings to be read as exact rationals (never binary floating point). Duplicate keys are not expressible in JSON Schema: emvs verify refuses them.",
+  "properties": {
+    "D": {
+      "const": "19/5"
+    },
+    "D_rule": {
+      "const": "D = 4 - 2*epsilon"
+    },
+    "bounds_rule": {
+      "const": "lo <= value <= hi; lo/hi are exact finite decimals (rationals), outward-rounded to 90 significant digits from a rigorous exact-rational enclosure; reliable_significant_digits = largest d with hi-lo <= 10^-d min(|lo|,|hi|)"
+    },
+    "content": {
+      "const": "stand-alone equal-unit-mass two-loop vacuum seeds (and the one-loop tadpole); no other integrals"
+    },
+    "convention": {
+      "additionalProperties": false,
+      "properties": {
+        "epsilon_role": {
+          "const": "D = 4 - 2*epsilon; values are at exact fixed epsilon, not Laurent coefficients"
+        },
+        "mass_squared": {
+          "const": "1"
+        },
+        "measure_per_loop": {
+          "const": "d^D k / (i*pi^(D/2))"
+        },
+        "metric": {
+          "const": "(+,-,-,-)"
+        },
+        "normalization": {
+          "const": "none: no exp(gamma_E*eps), no Gamma(1+eps) or mu factors"
+        },
+        "propagator": {
+          "const": "1/(q^2 - m^2 + i0)^nu (massive), 1/(q^2 + i0)^nu (massless)"
+        },
+        "sheet": {
+          "const": "principal (+i0); all values below are real, imaginary part exactly 0"
+        }
+      },
+      "required": [
+        "epsilon_role",
+        "mass_squared",
+        "measure_per_loop",
+        "metric",
+        "normalization",
+        "propagator",
+        "sheet"
+      ],
+      "type": "object"
+    },
+    "epsilon": {
+      "const": "1/10"
+    },
+    "integrals": {
+      "additionalProperties": false,
+      "properties": {
+        "tadpole_1": {
+          "additionalProperties": false,
+          "properties": {
+            "definition": {
+              "const": "int d^Dk/(i*pi^(D/2)) 1/(k^2-m^2+i0)^a1"
+            },
+            "loops": {
+              "const": 1
+            },
+            "masses_squared": {
+              "const": [
+                "1"
+              ]
+            },
+            "powers": {
+              "additionalProperties": false,
+              "properties": {
+                "line_order": {
+                  "const": [
+                    "k"
+                  ]
+                },
+                "type": {
+                  "const": "integer propagator exponents"
+                },
+                "values": {
+                  "const": [
+                    1
+                  ]
+                }
+              },
+              "required": [
+                "line_order",
+                "type",
+                "values"
+              ],
+              "type": "object"
+            },
+            "value": {
+              "$ref": "#/$defs/value"
+            }
+          },
+          "required": [
+            "definition",
+            "loops",
+            "masses_squared",
+            "powers",
+            "value"
+          ],
+          "type": "object"
+        },
+        "vacuum_110": {
+          "additionalProperties": false,
+          "properties": {
+            "definition": {
+              "const": "sunset family with a3 = 0: product of two tadpole_1"
+            },
+            "loops": {
+              "const": 2
+            },
+            "masses_squared": {
+              "const": [
+                "1",
+                "1",
+                "1"
+              ]
+            },
+            "powers": {
+              "additionalProperties": false,
+              "properties": {
+                "line_order": {
+                  "const": [
+                    "k",
+                    "l",
+                    "k+l"
+                  ]
+                },
+                "type": {
+                  "const": "integer propagator exponents"
+                },
+                "values": {
+                  "const": [
+                    1,
+                    1,
+                    0
+                  ]
+                }
+              },
+              "required": [
+                "line_order",
+                "type",
+                "values"
+              ],
+              "type": "object"
+            },
+            "value": {
+              "$ref": "#/$defs/value"
+            }
+          },
+          "required": [
+            "definition",
+            "loops",
+            "masses_squared",
+            "powers",
+            "value"
+          ],
+          "type": "object"
+        },
+        "vacuum_111": {
+          "additionalProperties": false,
+          "properties": {
+            "definition": {
+              "const": "int int d^Dk d^Dl/(i*pi^(D/2))^2 1/[(k^2-m^2+i0)^a1 (l^2-m^2+i0)^a2 ((k+l)^2-m^2+i0)^a3]"
+            },
+            "loops": {
+              "const": 2
+            },
+            "masses_squared": {
+              "const": [
+                "1",
+                "1",
+                "1"
+              ]
+            },
+            "powers": {
+              "additionalProperties": false,
+              "properties": {
+                "line_order": {
+                  "const": [
+                    "k",
+                    "l",
+                    "k+l"
+                  ]
+                },
+                "type": {
+                  "const": "integer propagator exponents"
+                },
+                "values": {
+                  "const": [
+                    1,
+                    1,
+                    1
+                  ]
+                }
+              },
+              "required": [
+                "line_order",
+                "type",
+                "values"
+              ],
+              "type": "object"
+            },
+            "value": {
+              "$ref": "#/$defs/value"
+            }
+          },
+          "required": [
+            "definition",
+            "loops",
+            "masses_squared",
+            "powers",
+            "value"
+          ],
+          "type": "object"
+        },
+        "vacuum_112": {
+          "additionalProperties": false,
+          "properties": {
+            "definition": {
+              "const": "same family, powers a1,a2,a3"
+            },
+            "loops": {
+              "const": 2
+            },
+            "masses_squared": {
+              "const": [
+                "1",
+                "1",
+                "1"
+              ]
+            },
+            "powers": {
+              "additionalProperties": false,
+              "properties": {
+                "line_order": {
+                  "const": [
+                    "k",
+                    "l",
+                    "k+l"
+                  ]
+                },
+                "type": {
+                  "const": "integer propagator exponents"
+                },
+                "values": {
+                  "const": [
+                    1,
+                    1,
+                    2
+                  ]
+                }
+              },
+              "required": [
+                "line_order",
+                "type",
+                "values"
+              ],
+              "type": "object"
+            },
+            "value": {
+              "$ref": "#/$defs/value"
+            }
+          },
+          "required": [
+            "definition",
+            "loops",
+            "masses_squared",
+            "powers",
+            "value"
+          ],
+          "type": "object"
+        },
+        "vacuum_121": {
+          "additionalProperties": false,
+          "properties": {
+            "definition": {
+              "const": "same family, powers a1,a2,a3"
+            },
+            "loops": {
+              "const": 2
+            },
+            "masses_squared": {
+              "const": [
+                "1",
+                "1",
+                "1"
+              ]
+            },
+            "powers": {
+              "additionalProperties": false,
+              "properties": {
+                "line_order": {
+                  "const": [
+                    "k",
+                    "l",
+                    "k+l"
+                  ]
+                },
+                "type": {
+                  "const": "integer propagator exponents"
+                },
+                "values": {
+                  "const": [
+                    1,
+                    2,
+                    1
+                  ]
+                }
+              },
+              "required": [
+                "line_order",
+                "type",
+                "values"
+              ],
+              "type": "object"
+            },
+            "value": {
+              "$ref": "#/$defs/value"
+            }
+          },
+          "required": [
+            "definition",
+            "loops",
+            "masses_squared",
+            "powers",
+            "value"
+          ],
+          "type": "object"
+        },
+        "vacuum_211": {
+          "additionalProperties": false,
+          "properties": {
+            "definition": {
+              "const": "same family, powers a1,a2,a3"
+            },
+            "loops": {
+              "const": 2
+            },
+            "masses_squared": {
+              "const": [
+                "1",
+                "1",
+                "1"
+              ]
+            },
+            "powers": {
+              "additionalProperties": false,
+              "properties": {
+                "line_order": {
+                  "const": [
+                    "k",
+                    "l",
+                    "k+l"
+                  ]
+                },
+                "type": {
+                  "const": "integer propagator exponents"
+                },
+                "values": {
+                  "const": [
+                    2,
+                    1,
+                    1
+                  ]
+                }
+              },
+              "required": [
+                "line_order",
+                "type",
+                "values"
+              ],
+              "type": "object"
+            },
+            "value": {
+              "$ref": "#/$defs/value"
+            }
+          },
+          "required": [
+            "definition",
+            "loops",
+            "masses_squared",
+            "powers",
+            "value"
+          ],
+          "type": "object"
+        }
+      },
+      "required": [
+        "tadpole_1",
+        "vacuum_110",
+        "vacuum_111",
+        "vacuum_112",
+        "vacuum_121",
+        "vacuum_211"
+      ],
+      "type": "object"
+    },
+    "levels": {
+      "const": [
+        {
+          "fixed_point_digits": 260,
+          "gamma_T": "(7/4)^10",
+          "name": "L1",
+          "series_terms": 220
+        },
+        {
+          "fixed_point_digits": 360,
+          "gamma_T": "(9/5)^10",
+          "name": "L2",
+          "series_terms": 300
+        }
+      ]
+    },
+    "method": {
+      "const": "Euclidean rotation with sign (-1)^(a1+a2+a3); Feynman bubble + radial Euler integral; 2F1 connection 1-z -> z; termwise Beta integration -> two hypergeometric series at ratio 1/4 with exact rational partial sums and exact geometric tail bounds; Gamma at rational arguments by incomplete-Gamma split with exact tail bounds; outward rational intervals"
+    },
+    "reported_level": {
+      "const": "L2"
+    },
+    "schema": {
+      "const": "sr16-vacuum-seeds-v1"
+    }
+  },
+  "required": [
+    "D",
+    "D_rule",
+    "bounds_rule",
+    "content",
+    "convention",
+    "epsilon",
+    "integrals",
+    "levels",
+    "method",
+    "reported_level",
+    "schema"
+  ],
+  "title": "sr16-vacuum-seeds-v1 (strict)",
+  "type": "object"
+}

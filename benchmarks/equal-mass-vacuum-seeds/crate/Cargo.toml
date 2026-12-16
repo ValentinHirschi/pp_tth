@@ -1,0 +1,26 @@
+[package]
+name = "emvs"
+version = "0.1.0"
+edition = "2021"
+description = "rigorous exact-rational enclosures of equal-mass two-loop vacuum integrals at D = 19/5"
+rust-version = "1.96"
+publish = false
+autobins = false
+
+[dependencies]
+symbolica = { version = "~3.0.0", default-features = false, features = ["integer-gmp", "float-mpfr"] }
+serde_json = { version = "1", features = ["float_roundtrip"] }
+
+[patch.crates-io]
+symbolica = { git = "https://github.com/symbolica-dev/symbolica", rev = "394f6e16d97823ac3920e95a5537741a26622dcd" }
+numerica = { git = "https://github.com/symbolica-dev/symbolica", rev = "394f6e16d97823ac3920e95a5537741a26622dcd" }
+graphica = { git = "https://github.com/symbolica-dev/symbolica", rev = "394f6e16d97823ac3920e95a5537741a26622dcd" }
+
+[[bin]]
+name = "emvs"
+path = "src/main.rs"
+
+[profile.dev]
+debug = 0
+
+[workspace]

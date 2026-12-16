@@ -1,0 +1,540 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Audit written by emvs solve: booleans and digit counts only. A passing audit has an empty failed_checks list and every check true.",
+  "properties": {
+    "checks": {
+      "additionalProperties": false,
+      "properties": {
+        "C6_levels_meet_tadpole_1": {
+          "const": true
+        },
+        "C6_levels_meet_vacuum_110": {
+          "const": true
+        },
+        "C6_levels_meet_vacuum_111": {
+          "const": true
+        },
+        "C6_levels_meet_vacuum_112": {
+          "const": true
+        },
+        "C6_levels_meet_vacuum_121": {
+          "const": true
+        },
+        "C6_levels_meet_vacuum_211": {
+          "const": true
+        },
+        "C7_M_DropGammaSD_detected": {
+          "const": true
+        },
+        "C7_M_EuclidSignAsMinkowski_detected": {
+          "const": true
+        },
+        "C7_M_FlipTerm2_detected": {
+          "const": true
+        },
+        "C7_M_Power211As111_detected": {
+          "const": true
+        },
+        "C7_M_Sunset111SignFlip_detected": {
+          "const": true
+        },
+        "C7_M_TadpolePower2As1_detected": {
+          "const": true
+        },
+        "C7_M_TadpoleSign_detected": {
+          "const": true
+        },
+        "C7_M_WrongG1Gamma_detected": {
+          "const": true
+        },
+        "C7_M_WrongMassExponent_detected": {
+          "const": true
+        },
+        "C7_R_D_21_5": {
+          "const": true
+        },
+        "C7_R_D_eq_0": {
+          "const": true
+        },
+        "C7_R_D_eq_4": {
+          "const": true
+        },
+        "C7_R_gamma_denominator_3": {
+          "const": true
+        },
+        "C7_R_gamma_pole": {
+          "const": true
+        },
+        "C7_R_power0_110": {
+          "const": true
+        },
+        "C7_R_power7": {
+          "const": true
+        },
+        "C7_R_precision_cap": {
+          "const": true
+        },
+        "C7_R_series_cap": {
+          "const": true
+        },
+        "C7_R_series_divergent_ratio": {
+          "const": true
+        },
+        "C7_R_split_T_le_x_minus_1": {
+          "const": true
+        },
+        "C7_R_split_base_s_eq_1": {
+          "const": true
+        },
+        "C7_R_split_base_s_lt_1": {
+          "const": true
+        },
+        "C7_R_tadpole_power0": {
+          "const": true
+        },
+        "C7_S_malformed_refused": {
+          "const": true
+        },
+        "C7_S_neg_euclid_111_correct_accepted": {
+          "const": true
+        },
+        "C7_S_neg_euclid_111_lowered_hi_refused": {
+          "const": true
+        },
+        "C7_S_neg_euclid_111_outward": {
+          "const": true
+        },
+        "C7_S_neg_euclid_111_raised_lo_refused": {
+          "const": true
+        },
+        "C7_S_neg_euclid_111_reversed_refused": {
+          "const": true
+        },
+        "C7_S_neg_gamma_m9_10_correct_accepted": {
+          "const": true
+        },
+        "C7_S_neg_gamma_m9_10_is_negative": {
+          "const": true
+        },
+        "C7_S_neg_gamma_m9_10_lowered_hi_refused": {
+          "const": true
+        },
+        "C7_S_neg_gamma_m9_10_outward": {
+          "const": true
+        },
+        "C7_S_neg_gamma_m9_10_raised_lo_refused": {
+          "const": true
+        },
+        "C7_S_neg_gamma_m9_10_reversed_refused": {
+          "const": true
+        },
+        "C7_S_pos_vacuum_111_correct_accepted": {
+          "const": true
+        },
+        "C7_S_pos_vacuum_111_lowered_hi_refused": {
+          "const": true
+        },
+        "C7_S_pos_vacuum_111_outward": {
+          "const": true
+        },
+        "C7_S_pos_vacuum_111_raised_lo_refused": {
+          "const": true
+        },
+        "C7_S_pos_vacuum_111_reversed_refused": {
+          "const": true
+        },
+        "C7_S_sign_mirror": {
+          "const": true
+        },
+        "C8_readback_strict_vacuum": {
+          "const": true
+        },
+        "L1_C1_perm_121_112": {
+          "const": true
+        },
+        "L1_C1_perm_211_112": {
+          "const": true
+        },
+        "L1_C1_perm_211_121": {
+          "const": true
+        },
+        "L1_C2_dot_homogeneity": {
+          "const": true
+        },
+        "L1_C3_D1_111": {
+          "const": true
+        },
+        "L1_C3_D1_121": {
+          "const": true
+        },
+        "L1_C3_D1_211": {
+          "const": true
+        },
+        "L1_C3_D1_width_ok": {
+          "const": true
+        },
+        "L1_C4_direct_11_10": {
+          "const": true
+        },
+        "L1_C4_direct_27_10": {
+          "const": true
+        },
+        "L1_C4_duplication_1_10": {
+          "const": true
+        },
+        "L1_C4_gamma_half_sq_pi": {
+          "const": true
+        },
+        "L1_C4_reflection_1_10": {
+          "const": true
+        },
+        "L1_C5_signs_positive": {
+          "const": true
+        },
+        "L1_width_ge65_tadpole_1": {
+          "const": true
+        },
+        "L1_width_ge65_vacuum_110": {
+          "const": true
+        },
+        "L1_width_ge65_vacuum_111": {
+          "const": true
+        },
+        "L1_width_ge65_vacuum_112": {
+          "const": true
+        },
+        "L1_width_ge65_vacuum_121": {
+          "const": true
+        },
+        "L1_width_ge65_vacuum_211": {
+          "const": true
+        },
+        "L2_C1_perm_121_112": {
+          "const": true
+        },
+        "L2_C1_perm_211_112": {
+          "const": true
+        },
+        "L2_C1_perm_211_121": {
+          "const": true
+        },
+        "L2_C2_dot_homogeneity": {
+          "const": true
+        },
+        "L2_C3_D1_111": {
+          "const": true
+        },
+        "L2_C3_D1_121": {
+          "const": true
+        },
+        "L2_C3_D1_211": {
+          "const": true
+        },
+        "L2_C3_D1_width_ok": {
+          "const": true
+        },
+        "L2_C4_direct_11_10": {
+          "const": true
+        },
+        "L2_C4_direct_27_10": {
+          "const": true
+        },
+        "L2_C4_duplication_1_10": {
+          "const": true
+        },
+        "L2_C4_gamma_half_sq_pi": {
+          "const": true
+        },
+        "L2_C4_reflection_1_10": {
+          "const": true
+        },
+        "L2_C5_signs_positive": {
+          "const": true
+        },
+        "L2_width_ge65_tadpole_1": {
+          "const": true
+        },
+        "L2_width_ge65_vacuum_110": {
+          "const": true
+        },
+        "L2_width_ge65_vacuum_111": {
+          "const": true
+        },
+        "L2_width_ge65_vacuum_112": {
+          "const": true
+        },
+        "L2_width_ge65_vacuum_121": {
+          "const": true
+        },
+        "L2_width_ge65_vacuum_211": {
+          "const": true
+        }
+      },
+      "required": [
+        "C6_levels_meet_tadpole_1",
+        "C6_levels_meet_vacuum_110",
+        "C6_levels_meet_vacuum_111",
+        "C6_levels_meet_vacuum_112",
+        "C6_levels_meet_vacuum_121",
+        "C6_levels_meet_vacuum_211",
+        "C7_M_DropGammaSD_detected",
+        "C7_M_EuclidSignAsMinkowski_detected",
+        "C7_M_FlipTerm2_detected",
+        "C7_M_Power211As111_detected",
+        "C7_M_Sunset111SignFlip_detected",
+        "C7_M_TadpolePower2As1_detected",
+        "C7_M_TadpoleSign_detected",
+        "C7_M_WrongG1Gamma_detected",
+        "C7_M_WrongMassExponent_detected",
+        "C7_R_D_21_5",
+        "C7_R_D_eq_0",
+        "C7_R_D_eq_4",
+        "C7_R_gamma_denominator_3",
+        "C7_R_gamma_pole",
+        "C7_R_power0_110",
+        "C7_R_power7",
+        "C7_R_precision_cap",
+        "C7_R_series_cap",
+        "C7_R_series_divergent_ratio",
+        "C7_R_split_T_le_x_minus_1",
+        "C7_R_split_base_s_eq_1",
+        "C7_R_split_base_s_lt_1",
+        "C7_R_tadpole_power0",
+        "C7_S_malformed_refused",
+        "C7_S_neg_euclid_111_correct_accepted",
+        "C7_S_neg_euclid_111_lowered_hi_refused",
+        "C7_S_neg_euclid_111_outward",
+        "C7_S_neg_euclid_111_raised_lo_refused",
+        "C7_S_neg_euclid_111_reversed_refused",
+        "C7_S_neg_gamma_m9_10_correct_accepted",
+        "C7_S_neg_gamma_m9_10_is_negative",
+        "C7_S_neg_gamma_m9_10_lowered_hi_refused",
+        "C7_S_neg_gamma_m9_10_outward",
+        "C7_S_neg_gamma_m9_10_raised_lo_refused",
+        "C7_S_neg_gamma_m9_10_reversed_refused",
+        "C7_S_pos_vacuum_111_correct_accepted",
+        "C7_S_pos_vacuum_111_lowered_hi_refused",
+        "C7_S_pos_vacuum_111_outward",
+        "C7_S_pos_vacuum_111_raised_lo_refused",
+        "C7_S_pos_vacuum_111_reversed_refused",
+        "C7_S_sign_mirror",
+        "C8_readback_strict_vacuum",
+        "L1_C1_perm_121_112",
+        "L1_C1_perm_211_112",
+        "L1_C1_perm_211_121",
+        "L1_C2_dot_homogeneity",
+        "L1_C3_D1_111",
+        "L1_C3_D1_121",
+        "L1_C3_D1_211",
+        "L1_C3_D1_width_ok",
+        "L1_C4_direct_11_10",
+        "L1_C4_direct_27_10",
+        "L1_C4_duplication_1_10",
+        "L1_C4_gamma_half_sq_pi",
+        "L1_C4_reflection_1_10",
+        "L1_C5_signs_positive",
+        "L1_width_ge65_tadpole_1",
+        "L1_width_ge65_vacuum_110",
+        "L1_width_ge65_vacuum_111",
+        "L1_width_ge65_vacuum_112",
+        "L1_width_ge65_vacuum_121",
+        "L1_width_ge65_vacuum_211",
+        "L2_C1_perm_121_112",
+        "L2_C1_perm_211_112",
+        "L2_C1_perm_211_121",
+        "L2_C2_dot_homogeneity",
+        "L2_C3_D1_111",
+        "L2_C3_D1_121",
+        "L2_C3_D1_211",
+        "L2_C3_D1_width_ok",
+        "L2_C4_direct_11_10",
+        "L2_C4_direct_27_10",
+        "L2_C4_duplication_1_10",
+        "L2_C4_gamma_half_sq_pi",
+        "L2_C4_reflection_1_10",
+        "L2_C5_signs_positive",
+        "L2_width_ge65_tadpole_1",
+        "L2_width_ge65_vacuum_110",
+        "L2_width_ge65_vacuum_111",
+        "L2_width_ge65_vacuum_112",
+        "L2_width_ge65_vacuum_121",
+        "L2_width_ge65_vacuum_211"
+      ],
+      "type": "object"
+    },
+    "emitted_reliable_digits": {
+      "additionalProperties": false,
+      "properties": {
+        "tadpole_1": {
+          "maximum": 200,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "vacuum_110": {
+          "maximum": 200,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "vacuum_111": {
+          "maximum": 200,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "vacuum_112": {
+          "maximum": 200,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "vacuum_121": {
+          "maximum": 200,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "vacuum_211": {
+          "maximum": 200,
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "tadpole_1",
+        "vacuum_110",
+        "vacuum_111",
+        "vacuum_112",
+        "vacuum_121",
+        "vacuum_211"
+      ],
+      "type": "object"
+    },
+    "failed_checks": {
+      "items": {
+        "type": "string"
+      },
+      "maxItems": 0,
+      "type": "array"
+    },
+    "internal_digits_L1": {
+      "additionalProperties": false,
+      "properties": {
+        "tadpole_1": {
+          "maximum": 200,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "vacuum_110": {
+          "maximum": 200,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "vacuum_111": {
+          "maximum": 200,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "vacuum_112": {
+          "maximum": 200,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "vacuum_121": {
+          "maximum": 200,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "vacuum_211": {
+          "maximum": 200,
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "tadpole_1",
+        "vacuum_110",
+        "vacuum_111",
+        "vacuum_112",
+        "vacuum_121",
+        "vacuum_211"
+      ],
+      "type": "object"
+    },
+    "internal_digits_L2": {
+      "additionalProperties": false,
+      "properties": {
+        "tadpole_1": {
+          "maximum": 200,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "vacuum_110": {
+          "maximum": 200,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "vacuum_111": {
+          "maximum": 200,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "vacuum_112": {
+          "maximum": 200,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "vacuum_121": {
+          "maximum": 200,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "vacuum_211": {
+          "maximum": 200,
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "tadpole_1",
+        "vacuum_110",
+        "vacuum_111",
+        "vacuum_112",
+        "vacuum_121",
+        "vacuum_211"
+      ],
+      "type": "object"
+    },
+    "levels": {
+      "const": [
+        {
+          "fixed_point_digits": 260,
+          "gamma_T": "(7/4)^10",
+          "name": "L1",
+          "series_terms": 220
+        },
+        {
+          "fixed_point_digits": 360,
+          "gamma_T": "(9/5)^10",
+          "name": "L2",
+          "series_terms": 300
+        }
+      ]
+    },
+    "note": {
+      "const": "booleans and digit counts only; values are in the vacuum file"
+    },
+    "schema": {
+      "const": "equal-mass-vacuum-seeds-audit-v1"
+    }
+  },
+  "required": [
+    "checks",
+    "emitted_reliable_digits",
+    "failed_checks",
+    "internal_digits_L1",
+    "internal_digits_L2",
+    "levels",
+    "note",
+    "schema"
+  ],
+  "title": "equal-mass-vacuum-seeds-audit-v1",
+  "type": "object"
+}
