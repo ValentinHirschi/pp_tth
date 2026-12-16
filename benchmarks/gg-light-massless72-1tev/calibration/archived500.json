@@ -1,0 +1,77 @@
+{
+  "all_calibration_gates_pass": true,
+  "gates": {
+    "C1_masters": true,
+    "C2H_split_scales": true,
+    "C2_form_factors": true,
+    "C3_born_and_public_union_500": true,
+    "C3_calibration_500_2Im": true,
+    "C3_calibration_500_2Re": true,
+    "Q2_eps2_form_factors_quarantine": true
+  },
+  "report": {
+    "C1_masters": {
+      "borwein_depth_integer": {
+        "exact_upper_bound_proof_ok": true,
+        "n_at_256_bits": 113,
+        "n_at_384_bits": 163,
+        "ratio": "39322/100000"
+      },
+      "gamma_exponent_g": 2,
+      "gamma_series_depth": 10,
+      "map97_exact_equal": "97/97",
+      "min_reduction_pole_order": -2,
+      "route_a_distinct_propagator_sets": 54,
+      "route_a_masters_mapped_exactly": 75,
+      "series_vs_table_rel": "2.863e-61",
+      "used_mapping_equals_exact_mapping": true,
+      "zeta_even_identities_rel": "6.477e-77"
+    },
+    "C2H_split_scales": {
+      "eps2_rel_eps2_denominator_diagnostic_not_gated": "2.062e-32",
+      "headline_eps-4..1_rel_headline_denominator": "2.027e-32",
+      "longitudinal_eps-4..1_rel_headline_denominator": "1.333e-25",
+      "longitudinal_eps2_rel_eps2_denominator_diagnostic_not_gated": "1.657e-25",
+      "note": "per side, headline orders use a denominator from producer orders -4..1 only; eps^2 uses its own denominator and is never promoted"
+    },
+    "C2_form_factors": {
+      "compared": 2562,
+      "eps-4..1_rel": "1.081e-32",
+      "longitudinal_rel": "1.657e-25",
+      "sides": 37,
+      "worst_at": "D0906 f|B1 eps^1"
+    },
+    "C3_calibration_500": {
+      "D0064_D0067_vs_public_union_rel": "1.542e-15",
+      "born_beam_vs_top_rel": "6.374e-19",
+      "born_rel_vs_public": "7.603e-16",
+      "born_sum_GeV-2": "2.7450736166469055870e-3",
+      "compared_real_values": 7296,
+      "graphs": 76,
+      "orders": [
+        -4,
+        1
+      ],
+      "published_zero_entries_exact_zero": true,
+      "worst_at": "D0311 top|mu=mt|exp",
+      "worst_rel_2im": "3.153e-14",
+      "worst_rel_2re": "2.975e-14",
+      "worst_rel_by_class": {
+        "anchor": "3.038e-15",
+        "anchor|top": "3.134e-14",
+        "nonplanar_vertex": "0.000e0",
+        "planar_vertex": "3.735e-15",
+        "q_only_vertex": "0.000e0",
+        "q_only_vertex|top": "3.153e-14",
+        "self_energy": "2.968e-15"
+      }
+    },
+    "Q2_eps2_form_factors_quarantine": {
+      "eps2_rel": "2.062e-32",
+      "note": "form-factor-only check; no amplitude-level eps^2 reference exists",
+      "worst_at": "D0124 f|B1 eps^2"
+    }
+  },
+  "schema": "gg-light-massless72-1tev/calibration-archived500/v2",
+  "stage": "separate calibration at the archived 500 GeV event of P/benchmarks/gg-light-massless72 (eps^-4..1; eps^2 form-factor-only)"
+}

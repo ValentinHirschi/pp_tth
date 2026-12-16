@@ -1,0 +1,78 @@
+{
+  "cpu_source": "/proc/self/schedstat (main thread of a single-threaded process; the launcher/tree totals are measured outside)",
+  "gates_pass": true,
+  "stages": [
+    {
+      "cpu_s": 0.021647359,
+      "stage": "inputs_read_verify_inflate",
+      "wall_s": 0.022874999
+    },
+    {
+      "cpu_s": 0.487259975,
+      "stage": "exact_reduction_bank_grouped_by_side_and_basis",
+      "wall_s": 0.494649319
+    },
+    {
+      "cpu_s": 0.131418362,
+      "stage": "calibration_archived500",
+      "wall_s": 0.133312047
+    },
+    {
+      "cpu_s": 0.063265247,
+      "stage": "born_spin_colour_projection_1tev",
+      "wall_s": 0.063254873
+    },
+    {
+      "cpu_s": 0.199348128,
+      "stage": "values_1tev_76x8_physical_and_euclidean",
+      "wall_s": 0.202135845
+    },
+    {
+      "cpu_s": 0.003960314,
+      "stage": "structural_gates_R_Z_T",
+      "wall_s": 0.004573649
+    },
+    {
+      "cpu_s": 0.0128344,
+      "stage": "ward_furry_exact",
+      "wall_s": 0.012826156
+    },
+    {
+      "cpu_s": 9.506142184,
+      "stage": "exact_SU(N)_colour",
+      "wall_s": 9.625942623
+    },
+    {
+      "cpu_s": 0.197578762,
+      "stage": "invariance_rotation_boost",
+      "wall_s": 0.199501952
+    },
+    {
+      "cpu_s": 0.494103929,
+      "stage": "G6_full_components_per_helicity",
+      "wall_s": 0.502162381
+    },
+    {
+      "cpu_s": 0.532331445,
+      "stage": "G7_direct_preprune_zero_coverage",
+      "wall_s": 0.541298211
+    },
+    {
+      "cpu_s": 0.140547923,
+      "stage": "sensitivity_event_scale_reference",
+      "wall_s": 0.142949248
+    },
+    {
+      "cpu_s": 0.150759549,
+      "stage": "stability_384bit",
+      "wall_s": 0.152866351
+    },
+    {
+      "cpu_s": 0.020630639,
+      "stage": "outputs",
+      "wall_s": 0.021115161
+    }
+  ],
+  "total_cpu_s": 11.980583234,
+  "total_wall_s": 12.138517717
+}

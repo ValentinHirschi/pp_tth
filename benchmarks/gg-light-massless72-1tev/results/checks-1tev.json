@@ -1,0 +1,1267 @@
+{
+  "all_gates_pass": true,
+  "calibration_gates": [
+    "C1_masters",
+    "C2_form_factors",
+    "C2H_split_scales",
+    "C3_calibration_500_2Re",
+    "C3_calibration_500_2Im",
+    "C3_born_and_public_union_500",
+    "Q2_eps2_form_factors_quarantine"
+  ],
+  "gates": {
+    "B1_born_1tev": true,
+    "B2_born_ward": true,
+    "C1_masters": true,
+    "C2H_split_scales": true,
+    "C2_form_factors": true,
+    "C3_born_and_public_union_500": true,
+    "C3_calibration_500_2Im": true,
+    "C3_calibration_500_2Re": true,
+    "E0_inputs_pinned": true,
+    "E1_event_scale_identity": true,
+    "E2_ids_partition": true,
+    "E3_completeness_76x8_headline_orders_-4..1": true,
+    "E4_quarantine_identity_exact": true,
+    "F_furry_exact": true,
+    "G6_full_sum_vs_components_vs_per_helicity": true,
+    "G7_direct_preprune_zero_coverage": true,
+    "IP_zero_rows_and_split_scales": true,
+    "I_invariance": true,
+    "P_stability_256_vs_384_per_component": true,
+    "Q2_eps2_form_factors_quarantine": true,
+    "R1_reduction_f_real_d_imaginary_exact": true,
+    "R2_weight_phases_Wf_real_Wd_imaginary": true,
+    "R3_euclidean_interference_real": true,
+    "R4_genuine_leading_2Im_zero": true,
+    "R5_dispersion_plus_2pi": true,
+    "S2_routes_76_unique_skip_set": true,
+    "S_colour_table_exact_vs_gellmann": true,
+    "S_exact_SU(N)_colour": true,
+    "T_q_only_beam_zero_top_nonzero": true,
+    "W2_own_side_ward_witness": true,
+    "W_ward_exact": true,
+    "Z_zero_sets_and_order_groups": true
+  },
+  "git_commit": "503a5c3bd3480669aef17515ed349cea353e9dd1",
+  "one_tev_gates": [
+    "B1_born_1tev",
+    "B2_born_ward",
+    "E0_inputs_pinned",
+    "E1_event_scale_identity",
+    "E2_ids_partition",
+    "E3_completeness_76x8_headline_orders_-4..1",
+    "E4_quarantine_identity_exact",
+    "F_furry_exact",
+    "G6_full_sum_vs_components_vs_per_helicity",
+    "G7_direct_preprune_zero_coverage",
+    "IP_zero_rows_and_split_scales",
+    "I_invariance",
+    "P_stability_256_vs_384_per_component",
+    "R1_reduction_f_real_d_imaginary_exact",
+    "R2_weight_phases_Wf_real_Wd_imaginary",
+    "R3_euclidean_interference_real",
+    "R4_genuine_leading_2Im_zero",
+    "R5_dispersion_plus_2pi",
+    "S2_routes_76_unique_skip_set",
+    "S_colour_table_exact_vs_gellmann",
+    "S_exact_SU(N)_colour",
+    "T_q_only_beam_zero_top_nonzero",
+    "W2_own_side_ward_witness",
+    "W_ward_exact",
+    "Z_zero_sets_and_order_groups"
+  ],
+  "report": {
+    "B1_born_1tev": {
+      "beam_vs_top_rel": "2.342e-17",
+      "born_sum_GeV-2": "1.6286684918670059192e-4",
+      "fixture_born_spin_colour_sum": "1.628668491867002e-4",
+      "helicities_matched_by_label": 16,
+      "per_helicity_max_rel": "8.855e-15",
+      "rel_total": "2.147e-15"
+    },
+    "B2_born_ward_e1->p1_beam": "2.214e-27",
+    "B2_born_ward_e1->p1_top": "2.546e-27",
+    "B2_born_ward_e2->p2_beam": "3.155e-26",
+    "B2_born_ward_e2->p2_top": "3.252e-26",
+    "E0_inputs": {
+      "files": [
+        {
+          "inflated_bytes": 25021,
+          "key": "census",
+          "ok": true,
+          "path": "benchmarks/gg-light-massless72/fixtures/census.json",
+          "sha256": "eeadcf203cc58e34b679ffbca59eb95f1b9f58701fda825e4c941a1922624944",
+          "size": 25021
+        },
+        {
+          "inflated_bytes": 867,
+          "key": "event500",
+          "ok": true,
+          "path": "benchmarks/gg-light-massless72/fixtures/event.json",
+          "sha256": "171256d20c69aba7322276150a144ca35efac594b01ee1a7b4c1c97e1011a0d8",
+          "size": 867
+        },
+        {
+          "inflated_bytes": 294205,
+          "key": "form_factors",
+          "ok": true,
+          "path": "benchmarks/gg-light-massless72/fixtures/form-factors.json.gz",
+          "sha256": "143f574eb2e9bfbbfdb64d18baa34c9913c69d154ddef08fb924042945e45bee",
+          "size": 31850
+        },
+        {
+          "inflated_bytes": 22393,
+          "key": "longitudinal",
+          "ok": true,
+          "path": "benchmarks/gg-light-massless72/fixtures/longitudinal-series.json",
+          "sha256": "b20b51bcc050f4cb7dfa59279835a9e705e45dd11105d89f4609a13cc5bebebb",
+          "size": 22393
+        },
+        {
+          "inflated_bytes": 48407,
+          "key": "masters",
+          "ok": true,
+          "path": "benchmarks/gg-light-massless72/fixtures/masters.json",
+          "sha256": "0fd878f125bd621fcbbfcf4fd7a3b68fabf966a3c38ab7df7ca31fa4184e570a",
+          "size": 48407
+        },
+        {
+          "inflated_bytes": 19943,
+          "key": "nf_campaign",
+          "ok": true,
+          "path": "reduction/fixtures/two-loop-nf-campaign.json",
+          "sha256": "8b332d872dd736d68df2c1edca2123bcc0b9c9b268e1c5003ef1fd7145b20ee3",
+          "size": 19943
+        },
+        {
+          "inflated_bytes": 93212,
+          "key": "oneloop1tev",
+          "ok": true,
+          "path": "one_loop_squared/fixtures/squared_amplitudes_1tev.json",
+          "sha256": "c7c0c696638d85c5226296a9c67e2ca5f5ec9ce9bd08f18f5cc9d6e922ca2a7d",
+          "size": 93212
+        },
+        {
+          "inflated_bytes": 628,
+          "key": "point1tev",
+          "ok": true,
+          "path": "benchmarks/qqbar-bridge-partners/fixtures/authors1tev-point.json",
+          "sha256": "12dc7cab48c4503f71704a456d2b8dc247d90baf7f985b815b3c431f66e0ffa7",
+          "size": 628
+        },
+        {
+          "inflated_bytes": 166028,
+          "key": "reduction",
+          "ok": true,
+          "path": "benchmarks/gg-light-massless72/fixtures/reduction.json.gz",
+          "sha256": "b9e9f3235cfb27a0284fb466e21dfa2adc0428c0424e6bdbafd8914ead813674",
+          "size": 8760
+        },
+        {
+          "inflated_bytes": 257762,
+          "key": "routes",
+          "ok": true,
+          "path": "benchmarks/gg-light-massless72/fixtures/routes.json.gz",
+          "sha256": "25e84917d76edeec42aa8ed707cd4e6e1809588031398c02e9fe320cae4e9542",
+          "size": 6543
+        },
+        {
+          "inflated_bytes": 28429,
+          "key": "short_light_union",
+          "ok": true,
+          "path": "benchmarks/two-loop-gg-short-light-union.json.gz",
+          "sha256": "77a0906b71aaec82519e6883b9eb15db861d1d8433e30a5aac32ce5df6af32ac",
+          "size": 7073
+        },
+        {
+          "inflated_bytes": 327089,
+          "key": "values500",
+          "ok": true,
+          "path": "benchmarks/gg-light-massless72/fixtures/values.json.gz",
+          "sha256": "e6dc8fd859a25a45fbd6860047207592d8b3b3023faae2390df49a9769434feb",
+          "size": 47226
+        }
+      ],
+      "git_commit": "503a5c3bd3480669aef17515ed349cea353e9dd1"
+    },
+    "E2_ids_partition": {
+      "anchors_outside_counts_ok": true,
+      "class_consistent": true,
+      "distinct": 72,
+      "equal_census_72": true,
+      "ids_listed": 72,
+      "partition_sha256_ok": true,
+      "sizes_46_18_2_6": true
+    },
+    "F_furry_exact": {
+      "pairs": [
+        "D0124-D0125",
+        "D0128-D0129",
+        "D0132-D0133",
+        "D0373-D0375",
+        "D0379-D0381",
+        "D0385-D0386",
+        "D0906-D0913",
+        "D0907-D0908",
+        "D0909-D0914",
+        "D0911-D0917",
+        "D0912-D0916",
+        "D0918-D0919"
+      ],
+      "sides_with_d_part": 24
+    },
+    "G6_full": {
+      "components_compared": 3776,
+      "scope_note": "historic gate kept unchanged: skips no-side graphs, zero summed weights and zero-scale rows; see G7",
+      "worst_rel_all_graphs_charts_orders": "2.418e-75"
+    },
+    "G7_direct_preprune_zero_coverage": {
+      "coverage_ok": true,
+      "discharged_graphs": [
+        "D0374",
+        "D0377",
+        "D0380",
+        "D0383",
+        "D0387",
+        "D0390"
+      ],
+      "exact_zero_flag_cells_checked": 1056,
+      "graph_chart_rows_bound": 560,
+      "graph_chart_rows_discharged_by_S": 48,
+      "helicity_terms": 91136,
+      "n_other_violations": 0,
+      "other_violations": [],
+      "rows_per_chart": {
+        "beam|mu2=1|exp": 76,
+        "beam|mu2=1|raw": 76,
+        "beam|mu=mt|exp": 76,
+        "beam|mu=mt|raw": 76,
+        "top|mu2=1|exp": 76,
+        "top|mu2=1|raw": 76,
+        "top|mu=mt|exp": 76,
+        "top|mu=mt|raw": 76
+      },
+      "rows_per_order": {
+        "-1": 608,
+        "-2": 608,
+        "-3": 608,
+        "-4": 608,
+        "0": 608,
+        "1": 608,
+        "2": 608
+      },
+      "split_scale_comparison": {
+        "first_violations": [],
+        "rows_compared": 560,
+        "violations": 0,
+        "what": "direct sum_h 2 B_h^* M_h without weight pruning vs stored value; nonzero rows <= 1e-60 rel (headline and eps^2 denominators separate); zero rows/orders <= 1e-60 x chart reference scale",
+        "worst_rel_nonzero_eps2": "9.673e-75",
+        "worst_rel_nonzero_headline": "3.282e-75",
+        "worst_zero_abs_over_chart_ref_eps2": "0.000e0",
+        "worst_zero_abs_over_chart_ref_headline": "0.000e0",
+        "zero_rows_eps2": 16,
+        "zero_rows_headline": 16
+      }
+    },
+    "IP_zero_rows_and_split_scales": {
+      "first_violations": [],
+      "rows_compared": 1824,
+      "violations": 0,
+      "what": "I: two transforms x 76 x 8; P: 76 x 8 (384 vs 256 bit); nonzero rows rel to their own headline (-4..1) or eps^2 scale, I <= 1e-12, P <= 1e-50; zero rows/orders <= 1e-60 x chart reference scale",
+      "worst_rel_nonzero_eps2": "2.625e-74",
+      "worst_rel_nonzero_headline": "1.343e-74",
+      "worst_zero_abs_over_chart_ref_eps2": "0.000e0",
+      "worst_zero_abs_over_chart_ref_headline": "0.000e0",
+      "zero_rows_eps2": 192,
+      "zero_rows_headline": 192
+    },
+    "I_invariance": {
+      "boost_z_beta0.3": "1.418e-74",
+      "rotation_axis(1,2,3)_angle0.7": "8.153e-75"
+    },
+    "P_stability": {
+      "precisions_bits": [
+        256,
+        384
+      ],
+      "worst_rel": "2.099e-75"
+    },
+    "R2_weight_phases": {
+      "beam": {
+        "max_abs_im_Wf_over_max_abs_W": "2.699e-79",
+        "max_abs_re_Wd_over_max_abs_W": "0.000e0"
+      },
+      "top": {
+        "max_abs_im_Wf_over_max_abs_W": "3.576e-78",
+        "max_abs_re_Wd_over_max_abs_W": "1.788e-78"
+      }
+    },
+    "R3_R4_R5": {
+      "R3_max_im_over_scale": "3.239e-76",
+      "R4_max_abs_2Im_lead_over_2Re_lead": "4.905e-75",
+      "R5_max_rel_dev": "1.288e-73"
+    },
+    "S2_routes_76_unique_skip_set": {
+      "each_of_76_exactly_once": true,
+      "exact_SU(N)_zero_routes": [
+        "D0374",
+        "D0377",
+        "D0380",
+        "D0383",
+        "D0387",
+        "D0390"
+      ],
+      "inseparable": [
+        "D0311",
+        "D0313",
+        "D0837",
+        "D0838"
+      ],
+      "inseparable_expected": [
+        "D0311",
+        "D0313",
+        "D0837",
+        "D0838"
+      ],
+      "routes_for_other_graphs_ignored": 0,
+      "separable_nonzero_controls": 66,
+      "structural_colour_partition_names": [
+        "D0374",
+        "D0377",
+        "D0380",
+        "D0383",
+        "D0387",
+        "D0390"
+      ]
+    },
+    "S_exact_SU(N)_colour": {
+      "D0064": {
+        "C_dot_d_exact": "0",
+        "C_dot_f_exact": "(1/2+0i)N^2 + (-1/2+0i)N^4",
+        "class": "anchor",
+        "exact_at_N3_vs_gellmann_rel": "0.000e0",
+        "gellmann_numeric_sum_abs_C_sq_N3_256bit": "5.400e1",
+        "reduced_C_terms": 2,
+        "sum_abs_C_sq_exact_SU(N)": "(-1/4+0i)N^3 + (1/4+0i)N^5"
+      },
+      "D0067": {
+        "C_dot_d_exact": "0",
+        "C_dot_f_exact": "(1/2+0i)N^2 + (-1/2+0i)N^4",
+        "class": "anchor",
+        "exact_at_N3_vs_gellmann_rel": "0.000e0",
+        "gellmann_numeric_sum_abs_C_sq_N3_256bit": "5.400e1",
+        "reduced_C_terms": 2,
+        "sum_abs_C_sq_exact_SU(N)": "(-1/4+0i)N^3 + (1/4+0i)N^5"
+      },
+      "D0069": {
+        "C_dot_d_exact": "0",
+        "C_dot_f_exact": "(1/4+0i)N^2 + (-1/4+0i)N^4",
+        "class": "planar_vertex",
+        "exact_at_N3_vs_gellmann_rel": "0.000e0",
+        "gellmann_numeric_sum_abs_C_sq_N3_256bit": "1.350e1",
+        "reduced_C_terms": 2,
+        "sum_abs_C_sq_exact_SU(N)": "(-1/16+0i)N^3 + (1/16+0i)N^5"
+      },
+      "D0070": {
+        "C_dot_d_exact": "0",
+        "C_dot_f_exact": "(1/4+0i)N^2 + (-1/4+0i)N^4",
+        "class": "planar_vertex",
+        "exact_at_N3_vs_gellmann_rel": "0.000e0",
+        "gellmann_numeric_sum_abs_C_sq_N3_256bit": "1.350e1",
+        "reduced_C_terms": 2,
+        "sum_abs_C_sq_exact_SU(N)": "(-1/16+0i)N^3 + (1/16+0i)N^5"
+      },
+      "D0071": {
+        "C_dot_d_exact": "0",
+        "C_dot_f_exact": "(-1/4+0i)N^2 + (1/4+0i)N^4",
+        "class": "planar_vertex",
+        "exact_at_N3_vs_gellmann_rel": "0.000e0",
+        "gellmann_numeric_sum_abs_C_sq_N3_256bit": "1.350e1",
+        "reduced_C_terms": 2,
+        "sum_abs_C_sq_exact_SU(N)": "(-1/16+0i)N^3 + (1/16+0i)N^5"
+      },
+      "D0073": {
+        "C_dot_d_exact": "0",
+        "C_dot_f_exact": "(1/4+0i)N^2 + (-1/4+0i)N^4",
+        "class": "planar_vertex",
+        "exact_at_N3_vs_gellmann_rel": "0.000e0",
+        "gellmann_numeric_sum_abs_C_sq_N3_256bit": "1.350e1",
+        "reduced_C_terms": 2,
+        "sum_abs_C_sq_exact_SU(N)": "(-1/16+0i)N^3 + (1/16+0i)N^5"
+      },
+      "D0074": {
+        "C_dot_d_exact": "0",
+        "C_dot_f_exact": "(1/4+0i)N^2 + (-1/4+0i)N^4",
+        "class": "planar_vertex",
+        "exact_at_N3_vs_gellmann_rel": "0.000e0",
+        "gellmann_numeric_sum_abs_C_sq_N3_256bit": "1.350e1",
+        "reduced_C_terms": 2,
+        "sum_abs_C_sq_exact_SU(N)": "(-1/16+0i)N^3 + (1/16+0i)N^5"
+      },
+      "D0075": {
+        "C_dot_d_exact": "0",
+        "C_dot_f_exact": "(-1/4+0i)N^2 + (1/4+0i)N^4",
+        "class": "planar_vertex",
+        "exact_at_N3_vs_gellmann_rel": "0.000e0",
+        "gellmann_numeric_sum_abs_C_sq_N3_256bit": "1.350e1",
+        "reduced_C_terms": 2,
+        "sum_abs_C_sq_exact_SU(N)": "(-1/16+0i)N^3 + (1/16+0i)N^5"
+      },
+      "D0120": {
+        "C_dot_d_exact": "0",
+        "C_dot_f_exact": "(0+1/4i)N^2 + (0+-1/4i)N^4",
+        "class": "self_energy",
+        "exact_at_N3_vs_gellmann_rel": "0.000e0",
+        "gellmann_numeric_sum_abs_C_sq_N3_256bit": "1.350e1",
+        "reduced_C_terms": 2,
+        "sum_abs_C_sq_exact_SU(N)": "(-1/16+0i)N^3 + (1/16+0i)N^5"
+      },
+      "D0121": {
+        "C_dot_d_exact": "0",
+        "C_dot_f_exact": "(0+1/4i)N^2 + (0+-1/4i)N^4",
+        "class": "self_energy",
+        "exact_at_N3_vs_gellmann_rel": "0.000e0",
+        "gellmann_numeric_sum_abs_C_sq_N3_256bit": "1.350e1",
+        "reduced_C_terms": 2,
+        "sum_abs_C_sq_exact_SU(N)": "(-1/16+0i)N^3 + (1/16+0i)N^5"
+      },
+      "D0122": {
+        "C_dot_d_exact": "0",
+        "C_dot_f_exact": "(0+1/4i)N^2 + (0+-1/4i)N^4",
+        "class": "self_energy",
+        "exact_at_N3_vs_gellmann_rel": "0.000e0",
+        "gellmann_numeric_sum_abs_C_sq_N3_256bit": "1.350e1",
+        "reduced_C_terms": 2,
+        "sum_abs_C_sq_exact_SU(N)": "(-1/16+0i)N^3 + (1/16+0i)N^5"
+      },
+      "D0123": {
+        "C_dot_d_exact": "0",
+        "C_dot_f_exact": "(0+1/4i)N^2 + (0+-1/4i)N^4",
+        "class": "self_energy",
+        "exact_at_N3_vs_gellmann_rel": "0.000e0",
+        "gellmann_numeric_sum_abs_C_sq_N3_256bit": "1.350e1",
+        "reduced_C_terms": 2,
+        "sum_abs_C_sq_exact_SU(N)": "(-1/16+0i)N^3 + (1/16+0i)N^5"
+      },
+      "D0124": {
+        "C_dot_d_exact": "(1/2+0i)N^0 + (-5/8+0i)N^2 + (1/8+0i)N^4",
+        "C_dot_f_exact": "(0+1/8i)N^2 + (0+-1/8i)N^4",
+        "class": "planar_vertex",
+        "exact_at_N3_vs_gellmann_rel": "0.000e0",
+        "gellmann_numeric_sum_abs_C_sq_N3_256bit": "5.250e0",
+        "reduced_C_terms": 1,
+        "sum_abs_C_sq_exact_SU(N)": "(1/16+0i)N^1 + (-3/32+0i)N^3 + (1/32+0i)N^5"
+      },
+      "D0125": {
+        "C_dot_d_exact": "(1/2+0i)N^0 + (-5/8+0i)N^2 + (1/8+0i)N^4",
+        "C_dot_f_exact": "(0+-1/8i)N^2 + (0+1/8i)N^4",
+        "class": "planar_vertex",
+        "exact_at_N3_vs_gellmann_rel": "0.000e0",
+        "gellmann_numeric_sum_abs_C_sq_N3_256bit": "5.250e0",
+        "reduced_C_terms": 1,
+        "sum_abs_C_sq_exact_SU(N)": "(1/16+0i)N^1 + (-3/32+0i)N^3 + (1/32+0i)N^5"
+      },
+      "D0126": {
+        "C_dot_d_exact": "(1/2+0i)N^0 + (-5/8+0i)N^2 + (1/8+0i)N^4",
+        "C_dot_f_exact": "(0+1/8i)N^2 + (0+-1/8i)N^4",
+        "class": "planar_vertex",
+        "exact_at_N3_vs_gellmann_rel": "0.000e0",
+        "gellmann_numeric_sum_abs_C_sq_N3_256bit": "5.250e0",
+        "reduced_C_terms": 1,
+        "sum_abs_C_sq_exact_SU(N)": "(1/16+0i)N^1 + (-3/32+0i)N^3 + (1/32+0i)N^5"
+      },
+      "D0127": {
+        "C_dot_d_exact": "(1/2+0i)N^0 + (-5/8+0i)N^2 + (1/8+0i)N^4",
+        "C_dot_f_exact": "(0+-1/8i)N^2 + (0+1/8i)N^4",
+        "class": "planar_vertex",
+        "exact_at_N3_vs_gellmann_rel": "0.000e0",
+        "gellmann_numeric_sum_abs_C_sq_N3_256bit": "5.250e0",
+        "reduced_C_terms": 1,
+        "sum_abs_C_sq_exact_SU(N)": "(1/16+0i)N^1 + (-3/32+0i)N^3 + (1/32+0i)N^5"
+      },
+      "D0128": {
+        "C_dot_d_exact": "(1/2+0i)N^0 + (-5/8+0i)N^2 + (1/8+0i)N^4",
+        "C_dot_f_exact": "(0+-1/8i)N^2 + (0+1/8i)N^4",
+        "class": "planar_vertex",
+        "exact_at_N3_vs_gellmann_rel": "0.000e0",
+        "gellmann_numeric_sum_abs_C_sq_N3_256bit": "5.250e0",
+        "reduced_C_terms": 1,
+        "sum_abs_C_sq_exact_SU(N)": "(1/16+0i)N^1 + (-3/32+0i)N^3 + (1/32+0i)N^5"
+      },
+      "D0129": {
+        "C_dot_d_exact": "(1/2+0i)N^0 + (-5/8+0i)N^2 + (1/8+0i)N^4",
+        "C_dot_f_exact": "(0+1/8i)N^2 + (0+-1/8i)N^4",
+        "class": "planar_vertex",
+        "exact_at_N3_vs_gellmann_rel": "0.000e0",
+        "gellmann_numeric_sum_abs_C_sq_N3_256bit": "5.250e0",
+        "reduced_C_terms": 1,
+        "sum_abs_C_sq_exact_SU(N)": "(1/16+0i)N^1 + (-3/32+0i)N^3 + (1/32+0i)N^5"
+      },
+      "D0130": {
+        "C_dot_d_exact": "(1/2+0i)N^0 + (-5/8+0i)N^2 + (1/8+0i)N^4",
+        "C_dot_f_exact": "(0+-1/8i)N^2 + (0+1/8i)N^4",
+        "class": "planar_vertex",
+        "exact_at_N3_vs_gellmann_rel": "0.000e0",
+        "gellmann_numeric_sum_abs_C_sq_N3_256bit": "5.250e0",
+        "reduced_C_terms": 1,
+        "sum_abs_C_sq_exact_SU(N)": "(1/16+0i)N^1 + (-3/32+0i)N^3 + (1/32+0i)N^5"
+      },
+      "D0131": {
+        "C_dot_d_exact": "(1/2+0i)N^0 + (-5/8+0i)N^2 + (1/8+0i)N^4",
+        "C_dot_f_exact": "(0+1/8i)N^2 + (0+-1/8i)N^4",
+        "class": "planar_vertex",
+        "exact_at_N3_vs_gellmann_rel": "0.000e0",
+        "gellmann_numeric_sum_abs_C_sq_N3_256bit": "5.250e0",
+        "reduced_C_terms": 1,
+        "sum_abs_C_sq_exact_SU(N)": "(1/16+0i)N^1 + (-3/32+0i)N^3 + (1/32+0i)N^5"
+      },
+      "D0132": {
+        "C_dot_d_exact": "(1/2+0i)N^0 + (-5/8+0i)N^2 + (1/8+0i)N^4",
+        "C_dot_f_exact": "(0+1/8i)N^2 + (0+-1/8i)N^4",
+        "class": "planar_vertex",
+        "exact_at_N3_vs_gellmann_rel": "0.000e0",
+        "gellmann_numeric_sum_abs_C_sq_N3_256bit": "5.250e0",
+        "reduced_C_terms": 1,
+        "sum_abs_C_sq_exact_SU(N)": "(1/16+0i)N^1 + (-3/32+0i)N^3 + (1/32+0i)N^5"
+      },
+      "D0133": {
+        "C_dot_d_exact": "(1/2+0i)N^0 + (-5/8+0i)N^2 + (1/8+0i)N^4",
+        "C_dot_f_exact": "(0+-1/8i)N^2 + (0+1/8i)N^4",
+        "class": "planar_vertex",
+        "exact_at_N3_vs_gellmann_rel": "0.000e0",
+        "gellmann_numeric_sum_abs_C_sq_N3_256bit": "5.250e0",
+        "reduced_C_terms": 1,
+        "sum_abs_C_sq_exact_SU(N)": "(1/16+0i)N^1 + (-3/32+0i)N^3 + (1/32+0i)N^5"
+      },
+      "D0134": {
+        "C_dot_d_exact": "(1/2+0i)N^0 + (-5/8+0i)N^2 + (1/8+0i)N^4",
+        "C_dot_f_exact": "(0+1/8i)N^2 + (0+-1/8i)N^4",
+        "class": "planar_vertex",
+        "exact_at_N3_vs_gellmann_rel": "0.000e0",
+        "gellmann_numeric_sum_abs_C_sq_N3_256bit": "5.250e0",
+        "reduced_C_terms": 1,
+        "sum_abs_C_sq_exact_SU(N)": "(1/16+0i)N^1 + (-3/32+0i)N^3 + (1/32+0i)N^5"
+      },
+      "D0135": {
+        "C_dot_d_exact": "(1/2+0i)N^0 + (-5/8+0i)N^2 + (1/8+0i)N^4",
+        "C_dot_f_exact": "(0+-1/8i)N^2 + (0+1/8i)N^4",
+        "class": "planar_vertex",
+        "exact_at_N3_vs_gellmann_rel": "0.000e0",
+        "gellmann_numeric_sum_abs_C_sq_N3_256bit": "5.250e0",
+        "reduced_C_terms": 1,
+        "sum_abs_C_sq_exact_SU(N)": "(1/16+0i)N^1 + (-3/32+0i)N^3 + (1/32+0i)N^5"
+      },
+      "D0311": "four-gluon vertex: colour not separable (q-only route)",
+      "D0313": "four-gluon vertex: colour not separable (q-only route)",
+      "D0365": {
+        "C_dot_d_exact": "0",
+        "C_dot_f_exact": "(1/4+0i)N^0 + (-1/2+0i)N^2 + (1/4+0i)N^4",
+        "class": "self_energy",
+        "exact_at_N3_vs_gellmann_rel": "3.454e-77",
+        "gellmann_numeric_sum_abs_C_sq_N3_256bit": "1.067e1",
+        "reduced_C_terms": 2,
+        "sum_abs_C_sq_exact_SU(N)": "(-1/16+0i)N^-1 + (3/16+0i)N^1 + (-3/16+0i)N^3 + (1/16+0i)N^5"
+      },
+      "D0366": {
+        "C_dot_d_exact": "0",
+        "C_dot_f_exact": "(1/4+0i)N^0 + (-1/2+0i)N^2 + (1/4+0i)N^4",
+        "class": "self_energy",
+        "exact_at_N3_vs_gellmann_rel": "3.454e-77",
+        "gellmann_numeric_sum_abs_C_sq_N3_256bit": "1.067e1",
+        "reduced_C_terms": 2,
+        "sum_abs_C_sq_exact_SU(N)": "(-1/16+0i)N^-1 + (3/16+0i)N^1 + (-3/16+0i)N^3 + (1/16+0i)N^5"
+      },
+      "D0367": {
+        "C_dot_d_exact": "0",
+        "C_dot_f_exact": "(1/4+0i)N^0 + (-1/4+0i)N^2",
+        "class": "self_energy",
+        "exact_at_N3_vs_gellmann_rel": "5.182e-77",
+        "gellmann_numeric_sum_abs_C_sq_N3_256bit": "1.667e-1",
+        "reduced_C_terms": 2,
+        "sum_abs_C_sq_exact_SU(N)": "(-1/16+0i)N^-1 + (1/16+0i)N^1"
+      },
+      "D0369": {
+        "C_dot_d_exact": "0",
+        "C_dot_f_exact": "(1/4+0i)N^0 + (-1/2+0i)N^2 + (1/4+0i)N^4",
+        "class": "self_energy",
+        "exact_at_N3_vs_gellmann_rel": "3.454e-77",
+        "gellmann_numeric_sum_abs_C_sq_N3_256bit": "1.067e1",
+        "reduced_C_terms": 2,
+        "sum_abs_C_sq_exact_SU(N)": "(-1/16+0i)N^-1 + (3/16+0i)N^1 + (-3/16+0i)N^3 + (1/16+0i)N^5"
+      },
+      "D0370": {
+        "C_dot_d_exact": "0",
+        "C_dot_f_exact": "(1/4+0i)N^0 + (-1/2+0i)N^2 + (1/4+0i)N^4",
+        "class": "self_energy",
+        "exact_at_N3_vs_gellmann_rel": "3.454e-77",
+        "gellmann_numeric_sum_abs_C_sq_N3_256bit": "1.067e1",
+        "reduced_C_terms": 2,
+        "sum_abs_C_sq_exact_SU(N)": "(-1/16+0i)N^-1 + (3/16+0i)N^1 + (-3/16+0i)N^3 + (1/16+0i)N^5"
+      },
+      "D0371": {
+        "C_dot_d_exact": "0",
+        "C_dot_f_exact": "(1/4+0i)N^0 + (-1/4+0i)N^2",
+        "class": "self_energy",
+        "exact_at_N3_vs_gellmann_rel": "5.182e-77",
+        "gellmann_numeric_sum_abs_C_sq_N3_256bit": "1.667e-1",
+        "reduced_C_terms": 2,
+        "sum_abs_C_sq_exact_SU(N)": "(-1/16+0i)N^-1 + (1/16+0i)N^1"
+      },
+      "D0373": {
+        "C_dot_d_exact": "(0+-1/2i)N^0 + (0+5/8i)N^2 + (0+-1/8i)N^4",
+        "C_dot_f_exact": "(1/8+0i)N^2 + (-1/8+0i)N^4",
+        "class": "planar_vertex",
+        "exact_at_N3_vs_gellmann_rel": "0.000e0",
+        "gellmann_numeric_sum_abs_C_sq_N3_256bit": "5.250e0",
+        "reduced_C_terms": 1,
+        "sum_abs_C_sq_exact_SU(N)": "(1/16+0i)N^1 + (-3/32+0i)N^3 + (1/32+0i)N^5"
+      },
+      "D0374": {
+        "C_dot_d_exact": "0",
+        "C_dot_f_exact": "0",
+        "class": "nonplanar_vertex",
+        "exact_at_N3_vs_gellmann_rel": "n/a (exact 0; numeric value is 256-bit noise)",
+        "gellmann_numeric_sum_abs_C_sq_N3_256bit": "2.331e-155",
+        "reduced_C_terms": 0,
+        "sum_abs_C_sq_exact_SU(N)": "0"
+      },
+      "D0375": {
+        "C_dot_d_exact": "(0+1/2i)N^0 + (0+-5/8i)N^2 + (0+1/8i)N^4",
+        "C_dot_f_exact": "(1/8+0i)N^2 + (-1/8+0i)N^4",
+        "class": "planar_vertex",
+        "exact_at_N3_vs_gellmann_rel": "0.000e0",
+        "gellmann_numeric_sum_abs_C_sq_N3_256bit": "5.250e0",
+        "reduced_C_terms": 1,
+        "sum_abs_C_sq_exact_SU(N)": "(1/16+0i)N^1 + (-3/32+0i)N^3 + (1/32+0i)N^5"
+      },
+      "D0376": {
+        "C_dot_d_exact": "(0+-1/2i)N^0 + (0+5/8i)N^2 + (0+-1/8i)N^4",
+        "C_dot_f_exact": "(1/8+0i)N^2 + (-1/8+0i)N^4",
+        "class": "planar_vertex",
+        "exact_at_N3_vs_gellmann_rel": "0.000e0",
+        "gellmann_numeric_sum_abs_C_sq_N3_256bit": "5.250e0",
+        "reduced_C_terms": 1,
+        "sum_abs_C_sq_exact_SU(N)": "(1/16+0i)N^1 + (-3/32+0i)N^3 + (1/32+0i)N^5"
+      },
+      "D0377": {
+        "C_dot_d_exact": "0",
+        "C_dot_f_exact": "0",
+        "class": "nonplanar_vertex",
+        "exact_at_N3_vs_gellmann_rel": "n/a (exact 0; numeric value is 256-bit noise)",
+        "gellmann_numeric_sum_abs_C_sq_N3_256bit": "2.331e-155",
+        "reduced_C_terms": 0,
+        "sum_abs_C_sq_exact_SU(N)": "0"
+      },
+      "D0378": {
+        "C_dot_d_exact": "(0+1/2i)N^0 + (0+-5/8i)N^2 + (0+1/8i)N^4",
+        "C_dot_f_exact": "(1/8+0i)N^2 + (-1/8+0i)N^4",
+        "class": "planar_vertex",
+        "exact_at_N3_vs_gellmann_rel": "0.000e0",
+        "gellmann_numeric_sum_abs_C_sq_N3_256bit": "5.250e0",
+        "reduced_C_terms": 1,
+        "sum_abs_C_sq_exact_SU(N)": "(1/16+0i)N^1 + (-3/32+0i)N^3 + (1/32+0i)N^5"
+      },
+      "D0379": {
+        "C_dot_d_exact": "(0+-1/2i)N^0 + (0+5/8i)N^2 + (0+-1/8i)N^4",
+        "C_dot_f_exact": "(-1/8+0i)N^2 + (1/8+0i)N^4",
+        "class": "planar_vertex",
+        "exact_at_N3_vs_gellmann_rel": "0.000e0",
+        "gellmann_numeric_sum_abs_C_sq_N3_256bit": "5.250e0",
+        "reduced_C_terms": 1,
+        "sum_abs_C_sq_exact_SU(N)": "(1/16+0i)N^1 + (-3/32+0i)N^3 + (1/32+0i)N^5"
+      },
+      "D0380": {
+        "C_dot_d_exact": "0",
+        "C_dot_f_exact": "0",
+        "class": "nonplanar_vertex",
+        "exact_at_N3_vs_gellmann_rel": "n/a (exact 0; numeric value is 256-bit noise)",
+        "gellmann_numeric_sum_abs_C_sq_N3_256bit": "2.331e-155",
+        "reduced_C_terms": 0,
+        "sum_abs_C_sq_exact_SU(N)": "0"
+      },
+      "D0381": {
+        "C_dot_d_exact": "(0+1/2i)N^0 + (0+-5/8i)N^2 + (0+1/8i)N^4",
+        "C_dot_f_exact": "(-1/8+0i)N^2 + (1/8+0i)N^4",
+        "class": "planar_vertex",
+        "exact_at_N3_vs_gellmann_rel": "0.000e0",
+        "gellmann_numeric_sum_abs_C_sq_N3_256bit": "5.250e0",
+        "reduced_C_terms": 1,
+        "sum_abs_C_sq_exact_SU(N)": "(1/16+0i)N^1 + (-3/32+0i)N^3 + (1/32+0i)N^5"
+      },
+      "D0382": {
+        "C_dot_d_exact": "(0+-1/2i)N^0 + (0+5/8i)N^2 + (0+-1/8i)N^4",
+        "C_dot_f_exact": "(-1/8+0i)N^2 + (1/8+0i)N^4",
+        "class": "planar_vertex",
+        "exact_at_N3_vs_gellmann_rel": "0.000e0",
+        "gellmann_numeric_sum_abs_C_sq_N3_256bit": "5.250e0",
+        "reduced_C_terms": 1,
+        "sum_abs_C_sq_exact_SU(N)": "(1/16+0i)N^1 + (-3/32+0i)N^3 + (1/32+0i)N^5"
+      },
+      "D0383": {
+        "C_dot_d_exact": "0",
+        "C_dot_f_exact": "0",
+        "class": "nonplanar_vertex",
+        "exact_at_N3_vs_gellmann_rel": "n/a (exact 0; numeric value is 256-bit noise)",
+        "gellmann_numeric_sum_abs_C_sq_N3_256bit": "2.331e-155",
+        "reduced_C_terms": 0,
+        "sum_abs_C_sq_exact_SU(N)": "0"
+      },
+      "D0384": {
+        "C_dot_d_exact": "(0+1/2i)N^0 + (0+-5/8i)N^2 + (0+1/8i)N^4",
+        "C_dot_f_exact": "(-1/8+0i)N^2 + (1/8+0i)N^4",
+        "class": "planar_vertex",
+        "exact_at_N3_vs_gellmann_rel": "0.000e0",
+        "gellmann_numeric_sum_abs_C_sq_N3_256bit": "5.250e0",
+        "reduced_C_terms": 1,
+        "sum_abs_C_sq_exact_SU(N)": "(1/16+0i)N^1 + (-3/32+0i)N^3 + (1/32+0i)N^5"
+      },
+      "D0385": {
+        "C_dot_d_exact": "(0+-1/2i)N^0 + (0+5/8i)N^2 + (0+-1/8i)N^4",
+        "C_dot_f_exact": "(-1/8+0i)N^2 + (1/8+0i)N^4",
+        "class": "planar_vertex",
+        "exact_at_N3_vs_gellmann_rel": "0.000e0",
+        "gellmann_numeric_sum_abs_C_sq_N3_256bit": "5.250e0",
+        "reduced_C_terms": 1,
+        "sum_abs_C_sq_exact_SU(N)": "(1/16+0i)N^1 + (-3/32+0i)N^3 + (1/32+0i)N^5"
+      },
+      "D0386": {
+        "C_dot_d_exact": "(0+1/2i)N^0 + (0+-5/8i)N^2 + (0+1/8i)N^4",
+        "C_dot_f_exact": "(-1/8+0i)N^2 + (1/8+0i)N^4",
+        "class": "planar_vertex",
+        "exact_at_N3_vs_gellmann_rel": "0.000e0",
+        "gellmann_numeric_sum_abs_C_sq_N3_256bit": "5.250e0",
+        "reduced_C_terms": 1,
+        "sum_abs_C_sq_exact_SU(N)": "(1/16+0i)N^1 + (-3/32+0i)N^3 + (1/32+0i)N^5"
+      },
+      "D0387": {
+        "C_dot_d_exact": "0",
+        "C_dot_f_exact": "0",
+        "class": "nonplanar_vertex",
+        "exact_at_N3_vs_gellmann_rel": "n/a (exact 0; numeric value is 256-bit noise)",
+        "gellmann_numeric_sum_abs_C_sq_N3_256bit": "2.331e-155",
+        "reduced_C_terms": 0,
+        "sum_abs_C_sq_exact_SU(N)": "0"
+      },
+      "D0388": {
+        "C_dot_d_exact": "(0+-1/2i)N^0 + (0+5/8i)N^2 + (0+-1/8i)N^4",
+        "C_dot_f_exact": "(-1/8+0i)N^2 + (1/8+0i)N^4",
+        "class": "planar_vertex",
+        "exact_at_N3_vs_gellmann_rel": "0.000e0",
+        "gellmann_numeric_sum_abs_C_sq_N3_256bit": "5.250e0",
+        "reduced_C_terms": 1,
+        "sum_abs_C_sq_exact_SU(N)": "(1/16+0i)N^1 + (-3/32+0i)N^3 + (1/32+0i)N^5"
+      },
+      "D0389": {
+        "C_dot_d_exact": "(0+1/2i)N^0 + (0+-5/8i)N^2 + (0+1/8i)N^4",
+        "C_dot_f_exact": "(-1/8+0i)N^2 + (1/8+0i)N^4",
+        "class": "planar_vertex",
+        "exact_at_N3_vs_gellmann_rel": "0.000e0",
+        "gellmann_numeric_sum_abs_C_sq_N3_256bit": "5.250e0",
+        "reduced_C_terms": 1,
+        "sum_abs_C_sq_exact_SU(N)": "(1/16+0i)N^1 + (-3/32+0i)N^3 + (1/32+0i)N^5"
+      },
+      "D0390": {
+        "C_dot_d_exact": "0",
+        "C_dot_f_exact": "0",
+        "class": "nonplanar_vertex",
+        "exact_at_N3_vs_gellmann_rel": "n/a (exact 0; numeric value is 256-bit noise)",
+        "gellmann_numeric_sum_abs_C_sq_N3_256bit": "2.331e-155",
+        "reduced_C_terms": 0,
+        "sum_abs_C_sq_exact_SU(N)": "0"
+      },
+      "D0837": "four-gluon vertex: colour not separable (q-only route)",
+      "D0838": "four-gluon vertex: colour not separable (q-only route)",
+      "D0906": {
+        "C_dot_d_exact": "(-1/2+0i)N^-2 + (9/8+0i)N^0 + (-3/4+0i)N^2 + (1/8+0i)N^4",
+        "C_dot_f_exact": "(0+1/8i)N^0 + (0+-1/4i)N^2 + (0+1/8i)N^4",
+        "class": "planar_vertex",
+        "exact_at_N3_vs_gellmann_rel": "4.318e-77",
+        "gellmann_numeric_sum_abs_C_sq_N3_256bit": "4.148e0",
+        "reduced_C_terms": 1,
+        "sum_abs_C_sq_exact_SU(N)": "(1/16+0i)N^-3 + (-7/32+0i)N^-1 + (9/32+0i)N^1 + (-5/32+0i)N^3 + (1/32+0i)N^5"
+      },
+      "D0907": {
+        "C_dot_d_exact": "(-1/2+0i)N^-2 + (9/8+0i)N^0 + (-3/4+0i)N^2 + (1/8+0i)N^4",
+        "C_dot_f_exact": "(0+-1/8i)N^0 + (0+1/4i)N^2 + (0+-1/8i)N^4",
+        "class": "planar_vertex",
+        "exact_at_N3_vs_gellmann_rel": "4.318e-77",
+        "gellmann_numeric_sum_abs_C_sq_N3_256bit": "4.148e0",
+        "reduced_C_terms": 1,
+        "sum_abs_C_sq_exact_SU(N)": "(1/16+0i)N^-3 + (-7/32+0i)N^-1 + (9/32+0i)N^1 + (-5/32+0i)N^3 + (1/32+0i)N^5"
+      },
+      "D0908": {
+        "C_dot_d_exact": "(-1/2+0i)N^-2 + (9/8+0i)N^0 + (-3/4+0i)N^2 + (1/8+0i)N^4",
+        "C_dot_f_exact": "(0+1/8i)N^0 + (0+-1/4i)N^2 + (0+1/8i)N^4",
+        "class": "planar_vertex",
+        "exact_at_N3_vs_gellmann_rel": "4.318e-77",
+        "gellmann_numeric_sum_abs_C_sq_N3_256bit": "4.148e0",
+        "reduced_C_terms": 1,
+        "sum_abs_C_sq_exact_SU(N)": "(1/16+0i)N^-3 + (-7/32+0i)N^-1 + (9/32+0i)N^1 + (-5/32+0i)N^3 + (1/32+0i)N^5"
+      },
+      "D0909": {
+        "C_dot_d_exact": "(-1/2+0i)N^-2 + (5/8+0i)N^0 + (-1/8+0i)N^2",
+        "C_dot_f_exact": "(0+1/8i)N^0 + (0+-1/8i)N^2",
+        "class": "planar_vertex",
+        "exact_at_N3_vs_gellmann_rel": "4.318e-77",
+        "gellmann_numeric_sum_abs_C_sq_N3_256bit": "6.481e-2",
+        "reduced_C_terms": 1,
+        "sum_abs_C_sq_exact_SU(N)": "(1/16+0i)N^-3 + (-3/32+0i)N^-1 + (1/32+0i)N^1"
+      },
+      "D0911": {
+        "C_dot_d_exact": "(-1/2+0i)N^-2 + (5/8+0i)N^0 + (-1/8+0i)N^2",
+        "C_dot_f_exact": "(0+-1/8i)N^0 + (0+1/8i)N^2",
+        "class": "planar_vertex",
+        "exact_at_N3_vs_gellmann_rel": "4.318e-77",
+        "gellmann_numeric_sum_abs_C_sq_N3_256bit": "6.481e-2",
+        "reduced_C_terms": 1,
+        "sum_abs_C_sq_exact_SU(N)": "(1/16+0i)N^-3 + (-3/32+0i)N^-1 + (1/32+0i)N^1"
+      },
+      "D0912": {
+        "C_dot_d_exact": "(-1/2+0i)N^-2 + (5/8+0i)N^0 + (-1/8+0i)N^2",
+        "C_dot_f_exact": "(0+-1/8i)N^0 + (0+1/8i)N^2",
+        "class": "planar_vertex",
+        "exact_at_N3_vs_gellmann_rel": "4.318e-77",
+        "gellmann_numeric_sum_abs_C_sq_N3_256bit": "6.481e-2",
+        "reduced_C_terms": 1,
+        "sum_abs_C_sq_exact_SU(N)": "(1/16+0i)N^-3 + (-3/32+0i)N^-1 + (1/32+0i)N^1"
+      },
+      "D0913": {
+        "C_dot_d_exact": "(-1/2+0i)N^-2 + (9/8+0i)N^0 + (-3/4+0i)N^2 + (1/8+0i)N^4",
+        "C_dot_f_exact": "(0+-1/8i)N^0 + (0+1/4i)N^2 + (0+-1/8i)N^4",
+        "class": "planar_vertex",
+        "exact_at_N3_vs_gellmann_rel": "4.318e-77",
+        "gellmann_numeric_sum_abs_C_sq_N3_256bit": "4.148e0",
+        "reduced_C_terms": 1,
+        "sum_abs_C_sq_exact_SU(N)": "(1/16+0i)N^-3 + (-7/32+0i)N^-1 + (9/32+0i)N^1 + (-5/32+0i)N^3 + (1/32+0i)N^5"
+      },
+      "D0914": {
+        "C_dot_d_exact": "(-1/2+0i)N^-2 + (5/8+0i)N^0 + (-1/8+0i)N^2",
+        "C_dot_f_exact": "(0+-1/8i)N^0 + (0+1/8i)N^2",
+        "class": "planar_vertex",
+        "exact_at_N3_vs_gellmann_rel": "4.318e-77",
+        "gellmann_numeric_sum_abs_C_sq_N3_256bit": "6.481e-2",
+        "reduced_C_terms": 1,
+        "sum_abs_C_sq_exact_SU(N)": "(1/16+0i)N^-3 + (-3/32+0i)N^-1 + (1/32+0i)N^1"
+      },
+      "D0916": {
+        "C_dot_d_exact": "(-1/2+0i)N^-2 + (5/8+0i)N^0 + (-1/8+0i)N^2",
+        "C_dot_f_exact": "(0+1/8i)N^0 + (0+-1/8i)N^2",
+        "class": "planar_vertex",
+        "exact_at_N3_vs_gellmann_rel": "4.318e-77",
+        "gellmann_numeric_sum_abs_C_sq_N3_256bit": "6.481e-2",
+        "reduced_C_terms": 1,
+        "sum_abs_C_sq_exact_SU(N)": "(1/16+0i)N^-3 + (-3/32+0i)N^-1 + (1/32+0i)N^1"
+      },
+      "D0917": {
+        "C_dot_d_exact": "(-1/2+0i)N^-2 + (5/8+0i)N^0 + (-1/8+0i)N^2",
+        "C_dot_f_exact": "(0+1/8i)N^0 + (0+-1/8i)N^2",
+        "class": "planar_vertex",
+        "exact_at_N3_vs_gellmann_rel": "4.318e-77",
+        "gellmann_numeric_sum_abs_C_sq_N3_256bit": "6.481e-2",
+        "reduced_C_terms": 1,
+        "sum_abs_C_sq_exact_SU(N)": "(1/16+0i)N^-3 + (-3/32+0i)N^-1 + (1/32+0i)N^1"
+      },
+      "D0918": {
+        "C_dot_d_exact": "(-1/2+0i)N^-2 + (9/8+0i)N^0 + (-3/4+0i)N^2 + (1/8+0i)N^4",
+        "C_dot_f_exact": "(0+1/8i)N^0 + (0+-1/4i)N^2 + (0+1/8i)N^4",
+        "class": "planar_vertex",
+        "exact_at_N3_vs_gellmann_rel": "4.318e-77",
+        "gellmann_numeric_sum_abs_C_sq_N3_256bit": "4.148e0",
+        "reduced_C_terms": 1,
+        "sum_abs_C_sq_exact_SU(N)": "(1/16+0i)N^-3 + (-7/32+0i)N^-1 + (9/32+0i)N^1 + (-5/32+0i)N^3 + (1/32+0i)N^5"
+      },
+      "D0919": {
+        "C_dot_d_exact": "(-1/2+0i)N^-2 + (9/8+0i)N^0 + (-3/4+0i)N^2 + (1/8+0i)N^4",
+        "C_dot_f_exact": "(0+-1/8i)N^0 + (0+1/4i)N^2 + (0+-1/8i)N^4",
+        "class": "planar_vertex",
+        "exact_at_N3_vs_gellmann_rel": "4.318e-77",
+        "gellmann_numeric_sum_abs_C_sq_N3_256bit": "4.148e0",
+        "reduced_C_terms": 1,
+        "sum_abs_C_sq_exact_SU(N)": "(1/16+0i)N^-3 + (-7/32+0i)N^-1 + (9/32+0i)N^1 + (-5/32+0i)N^3 + (1/32+0i)N^5"
+      },
+      "D0920": {
+        "C_dot_d_exact": "(-1/2+0i)N^-2 + (9/8+0i)N^0 + (-3/4+0i)N^2 + (1/8+0i)N^4",
+        "C_dot_f_exact": "(0+1/8i)N^0 + (0+-1/4i)N^2 + (0+1/8i)N^4",
+        "class": "planar_vertex",
+        "exact_at_N3_vs_gellmann_rel": "4.318e-77",
+        "gellmann_numeric_sum_abs_C_sq_N3_256bit": "4.148e0",
+        "reduced_C_terms": 1,
+        "sum_abs_C_sq_exact_SU(N)": "(1/16+0i)N^-3 + (-7/32+0i)N^-1 + (9/32+0i)N^1 + (-5/32+0i)N^3 + (1/32+0i)N^5"
+      },
+      "D0921": {
+        "C_dot_d_exact": "(-1/2+0i)N^-2 + (9/8+0i)N^0 + (-3/4+0i)N^2 + (1/8+0i)N^4",
+        "C_dot_f_exact": "(0+-1/8i)N^0 + (0+1/4i)N^2 + (0+-1/8i)N^4",
+        "class": "planar_vertex",
+        "exact_at_N3_vs_gellmann_rel": "4.318e-77",
+        "gellmann_numeric_sum_abs_C_sq_N3_256bit": "4.148e0",
+        "reduced_C_terms": 1,
+        "sum_abs_C_sq_exact_SU(N)": "(1/16+0i)N^-3 + (-7/32+0i)N^-1 + (9/32+0i)N^1 + (-5/32+0i)N^3 + (1/32+0i)N^5"
+      },
+      "D0922": {
+        "C_dot_d_exact": "(-1/2+0i)N^-2 + (9/8+0i)N^0 + (-3/4+0i)N^2 + (1/8+0i)N^4",
+        "C_dot_f_exact": "(0+1/8i)N^0 + (0+-1/4i)N^2 + (0+1/8i)N^4",
+        "class": "planar_vertex",
+        "exact_at_N3_vs_gellmann_rel": "4.318e-77",
+        "gellmann_numeric_sum_abs_C_sq_N3_256bit": "4.148e0",
+        "reduced_C_terms": 1,
+        "sum_abs_C_sq_exact_SU(N)": "(1/16+0i)N^-3 + (-7/32+0i)N^-1 + (9/32+0i)N^1 + (-5/32+0i)N^3 + (1/32+0i)N^5"
+      },
+      "D0923": {
+        "C_dot_d_exact": "(-1/2+0i)N^-2 + (5/8+0i)N^0 + (-1/8+0i)N^2",
+        "C_dot_f_exact": "(0+1/8i)N^0 + (0+-1/8i)N^2",
+        "class": "planar_vertex",
+        "exact_at_N3_vs_gellmann_rel": "4.318e-77",
+        "gellmann_numeric_sum_abs_C_sq_N3_256bit": "6.481e-2",
+        "reduced_C_terms": 1,
+        "sum_abs_C_sq_exact_SU(N)": "(1/16+0i)N^-3 + (-3/32+0i)N^-1 + (1/32+0i)N^1"
+      },
+      "D0925": {
+        "C_dot_d_exact": "(-1/2+0i)N^-2 + (5/8+0i)N^0 + (-1/8+0i)N^2",
+        "C_dot_f_exact": "(0+-1/8i)N^0 + (0+1/8i)N^2",
+        "class": "planar_vertex",
+        "exact_at_N3_vs_gellmann_rel": "4.318e-77",
+        "gellmann_numeric_sum_abs_C_sq_N3_256bit": "6.481e-2",
+        "reduced_C_terms": 1,
+        "sum_abs_C_sq_exact_SU(N)": "(1/16+0i)N^-3 + (-3/32+0i)N^-1 + (1/32+0i)N^1"
+      },
+      "D0926": {
+        "C_dot_d_exact": "(-1/2+0i)N^-2 + (5/8+0i)N^0 + (-1/8+0i)N^2",
+        "C_dot_f_exact": "(0+-1/8i)N^0 + (0+1/8i)N^2",
+        "class": "planar_vertex",
+        "exact_at_N3_vs_gellmann_rel": "4.318e-77",
+        "gellmann_numeric_sum_abs_C_sq_N3_256bit": "6.481e-2",
+        "reduced_C_terms": 1,
+        "sum_abs_C_sq_exact_SU(N)": "(1/16+0i)N^-3 + (-3/32+0i)N^-1 + (1/32+0i)N^1"
+      },
+      "D0927": {
+        "C_dot_d_exact": "(-1/2+0i)N^-2 + (9/8+0i)N^0 + (-3/4+0i)N^2 + (1/8+0i)N^4",
+        "C_dot_f_exact": "(0+-1/8i)N^0 + (0+1/4i)N^2 + (0+-1/8i)N^4",
+        "class": "planar_vertex",
+        "exact_at_N3_vs_gellmann_rel": "4.318e-77",
+        "gellmann_numeric_sum_abs_C_sq_N3_256bit": "4.148e0",
+        "reduced_C_terms": 1,
+        "sum_abs_C_sq_exact_SU(N)": "(1/16+0i)N^-3 + (-7/32+0i)N^-1 + (9/32+0i)N^1 + (-5/32+0i)N^3 + (1/32+0i)N^5"
+      },
+      "D0928": {
+        "C_dot_d_exact": "(-1/2+0i)N^-2 + (5/8+0i)N^0 + (-1/8+0i)N^2",
+        "C_dot_f_exact": "(0+-1/8i)N^0 + (0+1/8i)N^2",
+        "class": "planar_vertex",
+        "exact_at_N3_vs_gellmann_rel": "4.318e-77",
+        "gellmann_numeric_sum_abs_C_sq_N3_256bit": "6.481e-2",
+        "reduced_C_terms": 1,
+        "sum_abs_C_sq_exact_SU(N)": "(1/16+0i)N^-3 + (-3/32+0i)N^-1 + (1/32+0i)N^1"
+      },
+      "D0930": {
+        "C_dot_d_exact": "(-1/2+0i)N^-2 + (5/8+0i)N^0 + (-1/8+0i)N^2",
+        "C_dot_f_exact": "(0+1/8i)N^0 + (0+-1/8i)N^2",
+        "class": "planar_vertex",
+        "exact_at_N3_vs_gellmann_rel": "4.318e-77",
+        "gellmann_numeric_sum_abs_C_sq_N3_256bit": "6.481e-2",
+        "reduced_C_terms": 1,
+        "sum_abs_C_sq_exact_SU(N)": "(1/16+0i)N^-3 + (-3/32+0i)N^-1 + (1/32+0i)N^1"
+      },
+      "D0931": {
+        "C_dot_d_exact": "(-1/2+0i)N^-2 + (5/8+0i)N^0 + (-1/8+0i)N^2",
+        "C_dot_f_exact": "(0+1/8i)N^0 + (0+-1/8i)N^2",
+        "class": "planar_vertex",
+        "exact_at_N3_vs_gellmann_rel": "4.318e-77",
+        "gellmann_numeric_sum_abs_C_sq_N3_256bit": "6.481e-2",
+        "reduced_C_terms": 1,
+        "sum_abs_C_sq_exact_SU(N)": "(1/16+0i)N^-3 + (-3/32+0i)N^-1 + (1/32+0i)N^1"
+      },
+      "D0932": {
+        "C_dot_d_exact": "(-1/2+0i)N^-2 + (9/8+0i)N^0 + (-3/4+0i)N^2 + (1/8+0i)N^4",
+        "C_dot_f_exact": "(0+1/8i)N^0 + (0+-1/4i)N^2 + (0+1/8i)N^4",
+        "class": "planar_vertex",
+        "exact_at_N3_vs_gellmann_rel": "4.318e-77",
+        "gellmann_numeric_sum_abs_C_sq_N3_256bit": "4.148e0",
+        "reduced_C_terms": 1,
+        "sum_abs_C_sq_exact_SU(N)": "(1/16+0i)N^-3 + (-7/32+0i)N^-1 + (9/32+0i)N^1 + (-5/32+0i)N^3 + (1/32+0i)N^5"
+      },
+      "D0933": {
+        "C_dot_d_exact": "(-1/2+0i)N^-2 + (9/8+0i)N^0 + (-3/4+0i)N^2 + (1/8+0i)N^4",
+        "C_dot_f_exact": "(0+-1/8i)N^0 + (0+1/4i)N^2 + (0+-1/8i)N^4",
+        "class": "planar_vertex",
+        "exact_at_N3_vs_gellmann_rel": "4.318e-77",
+        "gellmann_numeric_sum_abs_C_sq_N3_256bit": "4.148e0",
+        "reduced_C_terms": 1,
+        "sum_abs_C_sq_exact_SU(N)": "(1/16+0i)N^-3 + (-7/32+0i)N^-1 + (9/32+0i)N^1 + (-5/32+0i)N^3 + (1/32+0i)N^5"
+      }
+    },
+    "W2_own_side_ward_witness": {
+      "D0069_own_exactly_zero_all_series": true,
+      "D0373_own_nonzero": true,
+      "flip_detect_equals_own_nonzero": true,
+      "meaning": "for own-zero sides W cannot see a whole-side sign flip (exact: twice own is zero in every tested series through eps^2); C2/C2H/C3/Q2 catch such a flip (X1); G6/G7/I/IP/P catch only a downstream 1 TeV value flip (X25); they share the form factors",
+      "mismatches": [],
+      "orders": [
+        -6,
+        2
+      ],
+      "own_zero_sides_W_blind_to_sign": {
+        "C4b_planar": [
+          "D0069",
+          "D0124",
+          "D0125",
+          "D0385",
+          "D0386",
+          "D0909",
+          "D0914",
+          "D0918",
+          "D0919"
+        ]
+      }
+    },
+    "W_ward_exact": {
+      "C4a_6_self_energy_exact_zero": true,
+      "C4a_d_part_absent": true,
+      "C4a_nonzero_own_combinations": 12,
+      "C4b_27_planar_exact_zero": true,
+      "C4b_nonzero_own_combinations": 68,
+      "control_drop_D0064_breaks": true,
+      "control_drop_D0373_breaks": true,
+      "orders": [
+        -6,
+        2
+      ]
+    },
+    "Z_zero_sets_and_order_groups": {
+      "groups": {
+        "anchor|beam|lead=None": {
+          "graphs": [
+            "D0311",
+            "D0313"
+          ],
+          "n": 2
+        },
+        "anchor|beam|lead=Some(-2)": {
+          "graphs": [
+            "D0064",
+            "D0067"
+          ],
+          "n": 2
+        },
+        "anchor|top|lead=Some(-2)": {
+          "graphs": [
+            "D0064",
+            "D0067",
+            "D0311",
+            "D0313"
+          ],
+          "n": 4
+        },
+        "nonplanar_vertex|beam|lead=None": {
+          "graphs": [
+            "D0374",
+            "D0377",
+            "D0380",
+            "D0383",
+            "D0387",
+            "D0390"
+          ],
+          "n": 6
+        },
+        "nonplanar_vertex|top|lead=None": {
+          "graphs": [
+            "D0374",
+            "D0377",
+            "D0380",
+            "D0383",
+            "D0387",
+            "D0390"
+          ],
+          "n": 6
+        },
+        "planar_vertex|beam|lead=Some(-2)": {
+          "graphs": [
+            "D0373",
+            "D0375",
+            "D0376",
+            "D0378",
+            "D0379",
+            "D0381",
+            "D0382",
+            "D0384",
+            "D0385",
+            "D0386",
+            "D0388",
+            "D0389",
+            "D0906",
+            "D0907",
+            "D0908",
+            "D0909",
+            "D0911",
+            "D0912",
+            "D0913",
+            "D0914",
+            "D0916",
+            "D0917",
+            "D0918",
+            "D0919",
+            "D0920",
+            "D0921",
+            "D0922",
+            "D0923",
+            "D0925",
+            "D0926",
+            "D0927",
+            "D0928",
+            "D0930",
+            "D0931",
+            "D0932",
+            "D0933"
+          ],
+          "n": 36
+        },
+        "planar_vertex|beam|lead=Some(-3)": {
+          "graphs": [
+            "D0069",
+            "D0070",
+            "D0071",
+            "D0073",
+            "D0074",
+            "D0075",
+            "D0124",
+            "D0125",
+            "D0126",
+            "D0127",
+            "D0128",
+            "D0129",
+            "D0130",
+            "D0131",
+            "D0132",
+            "D0133",
+            "D0134",
+            "D0135"
+          ],
+          "n": 18
+        },
+        "planar_vertex|top|lead=Some(-2)": {
+          "graphs": [
+            "D0373",
+            "D0375",
+            "D0376",
+            "D0378",
+            "D0379",
+            "D0381",
+            "D0382",
+            "D0384",
+            "D0385",
+            "D0386",
+            "D0388",
+            "D0389",
+            "D0906",
+            "D0907",
+            "D0908",
+            "D0909",
+            "D0911",
+            "D0912",
+            "D0913",
+            "D0914",
+            "D0916",
+            "D0917",
+            "D0918",
+            "D0919",
+            "D0920",
+            "D0921",
+            "D0922",
+            "D0923",
+            "D0925",
+            "D0926",
+            "D0927",
+            "D0928",
+            "D0930",
+            "D0931",
+            "D0932",
+            "D0933"
+          ],
+          "n": 36
+        },
+        "planar_vertex|top|lead=Some(-3)": {
+          "graphs": [
+            "D0069",
+            "D0070",
+            "D0071",
+            "D0073",
+            "D0074",
+            "D0075",
+            "D0124",
+            "D0125",
+            "D0126",
+            "D0127",
+            "D0128",
+            "D0129",
+            "D0130",
+            "D0131",
+            "D0132",
+            "D0133",
+            "D0134",
+            "D0135"
+          ],
+          "n": 18
+        },
+        "q_only_vertex|beam|lead=None": {
+          "graphs": [
+            "D0837",
+            "D0838"
+          ],
+          "n": 2
+        },
+        "q_only_vertex|top|lead=Some(-2)": {
+          "graphs": [
+            "D0837",
+            "D0838"
+          ],
+          "n": 2
+        },
+        "self_energy|beam|lead=Some(-2)": {
+          "graphs": [
+            "D0120",
+            "D0121",
+            "D0122",
+            "D0123",
+            "D0365",
+            "D0366",
+            "D0367",
+            "D0369",
+            "D0370",
+            "D0371"
+          ],
+          "n": 10
+        },
+        "self_energy|top|lead=Some(-2)": {
+          "graphs": [
+            "D0120",
+            "D0121",
+            "D0122",
+            "D0123",
+            "D0365",
+            "D0366",
+            "D0367",
+            "D0369",
+            "D0370",
+            "D0371"
+          ],
+          "n": 10
+        }
+      },
+      "violations": []
+    },
+    "event_1tev": {
+      "gram_det_dimless": "-9.6997205435e-7",
+      "mt_GeV": "1.750000000000001705e2",
+      "mu2_GeV2": [
+        "3.06250000e4",
+        "1"
+      ],
+      "s_GeV2": "1.000000000000000000e6"
+    },
+    "nf_campaign_git_object": {
+      "gg_input_graphs": 332,
+      "schema": "pp-tth-two-loop-nf-campaign-v1",
+      "use": "provenance only (pinned Git object at the commit); not a physics input"
+    }
+  },
+  "schema": "gg-light-massless72-1tev/checks/v2"
+}

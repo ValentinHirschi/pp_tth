@@ -1,0 +1,741 @@
+{
+  "all_as_expected": true,
+  "all_gate_names_seen": true,
+  "n_gates": 32,
+  "note": "deterministic record (no timings): every case runs calibration and the full 1 TeV gate list; a case passes only if its failed-gate list equals the frozen list exactly and it evaluated exactly 32 gates (1 for the two declared E0 short circuits). X11/X21 alter bytes in memory; real missing/changed files are exercised separately on adverse input copies. Failed predictions are kept, not rescored: X1 (W was predicted to catch the D0069 sign; it does not) and X24 (repair prediction omitted W2, which also fails because its flip-detection presumes a zero untampered Ward total); their regression sets are the observed sets.",
+  "rows": {
+    "X0_untampered": {
+      "as_expected": true,
+      "coverage_ok": true,
+      "exact_set_ok": true,
+      "expected_failed_exact": [],
+      "failed_gates": [],
+      "gates_evaluated": 32,
+      "gates_expected": 32,
+      "historic": {
+        "historic_prediction_met_by_this_run": true,
+        "preregistered_as_exact_set": false,
+        "preregistered_list": []
+      },
+      "short_circuit_at_E0": false,
+      "values_sha256": "cd8bad85d495341762ce51b684a31f0cab584b692f623cf5877a4807d653d080"
+    },
+    "X10_sheet_minus": {
+      "as_expected": true,
+      "coverage_ok": true,
+      "exact_set_ok": true,
+      "expected_failed_exact": [
+        "C2H_split_scales",
+        "C2_form_factors",
+        "C3_calibration_500_2Im",
+        "Q2_eps2_form_factors_quarantine",
+        "R5_dispersion_plus_2pi"
+      ],
+      "failed_gates": [
+        "C2H_split_scales",
+        "C2_form_factors",
+        "C3_calibration_500_2Im",
+        "Q2_eps2_form_factors_quarantine",
+        "R5_dispersion_plus_2pi"
+      ],
+      "gates_evaluated": 32,
+      "gates_expected": 32,
+      "historic": {
+        "historic_prediction_met_by_this_run": true,
+        "preregistered_as_exact_set": false,
+        "preregistered_list": [
+          "C3_calibration_500_2Im",
+          "R5_dispersion_plus_2pi"
+        ]
+      },
+      "short_circuit_at_E0": false,
+      "values_sha256": "d178dbbe646d5096b5bcf63682d429829bb02c10c1ad2cb3742845afa8467a5f"
+    },
+    "X11_missing_input_routes_in_memory": {
+      "as_expected": true,
+      "coverage_ok": true,
+      "exact_set_ok": true,
+      "expected_failed_exact": [
+        "E0_inputs_pinned"
+      ],
+      "failed_gates": [
+        "E0_inputs_pinned"
+      ],
+      "gates_evaluated": 1,
+      "gates_expected": 1,
+      "historic": {
+        "historic_prediction_met_by_this_run": true,
+        "preregistered_as_exact_set": false,
+        "preregistered_list": [
+          "E0_inputs_pinned"
+        ]
+      },
+      "short_circuit_at_E0": true,
+      "values_sha256": null
+    },
+    "X12_missing_chart": {
+      "as_expected": true,
+      "coverage_ok": true,
+      "exact_set_ok": true,
+      "expected_failed_exact": [
+        "E3_completeness_76x8_headline_orders_-4..1",
+        "E4_quarantine_identity_exact"
+      ],
+      "failed_gates": [
+        "E3_completeness_76x8_headline_orders_-4..1",
+        "E4_quarantine_identity_exact"
+      ],
+      "gates_evaluated": 32,
+      "gates_expected": 32,
+      "historic": {
+        "historic_prediction_met_by_this_run": true,
+        "preregistered_as_exact_set": false,
+        "preregistered_list": [
+          "E3_completeness_76x8_headline_orders_-4..1"
+        ]
+      },
+      "short_circuit_at_E0": false,
+      "values_sha256": "8214b853b81708e965e560e5d0a7d0d6dca1959a076cc5268aa4f1bdb695942a"
+    },
+    "X13_top_reference_q_only_zeroed": {
+      "as_expected": true,
+      "coverage_ok": true,
+      "exact_set_ok": true,
+      "expected_failed_exact": [
+        "G7_direct_preprune_zero_coverage",
+        "IP_zero_rows_and_split_scales",
+        "T_q_only_beam_zero_top_nonzero",
+        "Z_zero_sets_and_order_groups"
+      ],
+      "failed_gates": [
+        "G7_direct_preprune_zero_coverage",
+        "IP_zero_rows_and_split_scales",
+        "T_q_only_beam_zero_top_nonzero",
+        "Z_zero_sets_and_order_groups"
+      ],
+      "gates_evaluated": 32,
+      "gates_expected": 32,
+      "historic": {
+        "historic_prediction_met_by_this_run": true,
+        "preregistered_as_exact_set": false,
+        "preregistered_list": [
+          "T_q_only_beam_zero_top_nonzero",
+          "Z_zero_sets_and_order_groups"
+        ]
+      },
+      "short_circuit_at_E0": false,
+      "values_sha256": "218ddd6b8c892ae0377eab09bf637174993033773e4cedcec8812f72bac42920"
+    },
+    "X14_eps2_corruption_producer_ff": {
+      "as_expected": true,
+      "coverage_ok": true,
+      "exact_set_ok": true,
+      "expected_failed_exact": [
+        "Q2_eps2_form_factors_quarantine"
+      ],
+      "failed_gates": [
+        "Q2_eps2_form_factors_quarantine"
+      ],
+      "gates_evaluated": 32,
+      "gates_expected": 32,
+      "historic": {
+        "historic_prediction_met_by_this_run": true,
+        "preregistered_as_exact_set": false,
+        "preregistered_list": [
+          "Q2_eps2_form_factors_quarantine"
+        ]
+      },
+      "short_circuit_at_E0": false,
+      "values_sha256": "cd8bad85d495341762ce51b684a31f0cab584b692f623cf5877a4807d653d080"
+    },
+    "X15_basis_S3_to_S1": {
+      "as_expected": true,
+      "coverage_ok": true,
+      "exact_set_ok": true,
+      "expected_failed_exact": [
+        "C1_masters",
+        "C2H_split_scales",
+        "C2_form_factors",
+        "C3_calibration_500_2Im",
+        "C3_calibration_500_2Re",
+        "Q2_eps2_form_factors_quarantine"
+      ],
+      "failed_gates": [
+        "C1_masters",
+        "C2H_split_scales",
+        "C2_form_factors",
+        "C3_calibration_500_2Im",
+        "C3_calibration_500_2Re",
+        "Q2_eps2_form_factors_quarantine"
+      ],
+      "gates_evaluated": 32,
+      "gates_expected": 32,
+      "historic": {
+        "historic_prediction_met_by_this_run": true,
+        "preregistered_as_exact_set": false,
+        "preregistered_list": [
+          "C1_masters"
+        ]
+      },
+      "short_circuit_at_E0": false,
+      "values_sha256": "1ad3bce968b2154226de4231faf281af5bd4951917d35bc2bf7201c4f7560b46"
+    },
+    "X16_order_shift_S2": {
+      "as_expected": true,
+      "coverage_ok": true,
+      "exact_set_ok": true,
+      "expected_failed_exact": [
+        "C1_masters",
+        "C2H_split_scales",
+        "C2_form_factors",
+        "C3_born_and_public_union_500",
+        "C3_calibration_500_2Im",
+        "C3_calibration_500_2Re",
+        "Q2_eps2_form_factors_quarantine",
+        "Z_zero_sets_and_order_groups"
+      ],
+      "failed_gates": [
+        "C1_masters",
+        "C2H_split_scales",
+        "C2_form_factors",
+        "C3_born_and_public_union_500",
+        "C3_calibration_500_2Im",
+        "C3_calibration_500_2Re",
+        "Q2_eps2_form_factors_quarantine",
+        "Z_zero_sets_and_order_groups"
+      ],
+      "gates_evaluated": 32,
+      "gates_expected": 32,
+      "historic": {
+        "historic_prediction_met_by_this_run": true,
+        "preregistered_as_exact_set": false,
+        "preregistered_list": [
+          "C1_masters"
+        ]
+      },
+      "short_circuit_at_E0": false,
+      "values_sha256": "cf14543f0e87b36ba5db8cfc3cf94eaa75865af958e20c75fb017999ab0f4134"
+    },
+    "X17_helicity_average": {
+      "as_expected": true,
+      "coverage_ok": true,
+      "exact_set_ok": true,
+      "expected_failed_exact": [
+        "B1_born_1tev",
+        "C3_born_and_public_union_500",
+        "C3_calibration_500_2Im",
+        "C3_calibration_500_2Re",
+        "G6_full_sum_vs_components_vs_per_helicity",
+        "G7_direct_preprune_zero_coverage"
+      ],
+      "failed_gates": [
+        "B1_born_1tev",
+        "C3_born_and_public_union_500",
+        "C3_calibration_500_2Im",
+        "C3_calibration_500_2Re",
+        "G6_full_sum_vs_components_vs_per_helicity",
+        "G7_direct_preprune_zero_coverage"
+      ],
+      "gates_evaluated": 32,
+      "gates_expected": 32,
+      "historic": {
+        "historic_prediction_met_by_this_run": true,
+        "preregistered_as_exact_set": false,
+        "preregistered_list": [
+          "B1_born_1tev"
+        ]
+      },
+      "short_circuit_at_E0": false,
+      "values_sha256": "179d7acea287516986e0e261f2209e2d7317a529d4afbf437b1a37da2570f61c"
+    },
+    "X18_drop_helicity_5": {
+      "as_expected": true,
+      "coverage_ok": true,
+      "exact_set_ok": true,
+      "expected_failed_exact": [
+        "B1_born_1tev",
+        "C3_born_and_public_union_500",
+        "C3_calibration_500_2Im",
+        "C3_calibration_500_2Re",
+        "IP_zero_rows_and_split_scales",
+        "I_invariance",
+        "R2_weight_phases_Wf_real_Wd_imaginary",
+        "R3_euclidean_interference_real",
+        "R4_genuine_leading_2Im_zero",
+        "R5_dispersion_plus_2pi"
+      ],
+      "failed_gates": [
+        "B1_born_1tev",
+        "C3_born_and_public_union_500",
+        "C3_calibration_500_2Im",
+        "C3_calibration_500_2Re",
+        "IP_zero_rows_and_split_scales",
+        "I_invariance",
+        "R2_weight_phases_Wf_real_Wd_imaginary",
+        "R3_euclidean_interference_real",
+        "R4_genuine_leading_2Im_zero",
+        "R5_dispersion_plus_2pi"
+      ],
+      "gates_evaluated": 32,
+      "gates_expected": 32,
+      "historic": {
+        "historic_prediction_met_by_this_run": true,
+        "preregistered_as_exact_set": false,
+        "preregistered_list": [
+          "B1_born_1tev"
+        ]
+      },
+      "short_circuit_at_E0": false,
+      "values_sha256": "9960110b0e047e2c5262a3801e98d612203c99c2ebb79edcd7d6347f1250b226"
+    },
+    "X19_top_reference_replaced_by_beam": {
+      "as_expected": true,
+      "coverage_ok": true,
+      "exact_set_ok": true,
+      "expected_failed_exact": [
+        "C3_calibration_500_2Im",
+        "C3_calibration_500_2Re",
+        "T_q_only_beam_zero_top_nonzero",
+        "Z_zero_sets_and_order_groups"
+      ],
+      "failed_gates": [
+        "C3_calibration_500_2Im",
+        "C3_calibration_500_2Re",
+        "T_q_only_beam_zero_top_nonzero",
+        "Z_zero_sets_and_order_groups"
+      ],
+      "gates_evaluated": 32,
+      "gates_expected": 32,
+      "historic": {
+        "historic_prediction_met_by_this_run": true,
+        "preregistered_as_exact_set": false,
+        "preregistered_list": [
+          "Z_zero_sets_and_order_groups"
+        ]
+      },
+      "short_circuit_at_E0": false,
+      "values_sha256": "1326701794d581e989cf159ff52b10a0cc9cd0492a0d081c8c691cc37cf8e62e"
+    },
+    "X1_sign_whole_side_D0069": {
+      "as_expected": true,
+      "coverage_ok": true,
+      "exact_set_ok": true,
+      "expected_failed_exact": [
+        "C2H_split_scales",
+        "C2_form_factors",
+        "C3_calibration_500_2Im",
+        "C3_calibration_500_2Re",
+        "Q2_eps2_form_factors_quarantine"
+      ],
+      "failed_gates": [
+        "C2H_split_scales",
+        "C2_form_factors",
+        "C3_calibration_500_2Im",
+        "C3_calibration_500_2Re",
+        "Q2_eps2_form_factors_quarantine"
+      ],
+      "gates_evaluated": 32,
+      "gates_expected": 32,
+      "historic": {
+        "historic_prediction_met_by_this_run": false,
+        "preregistered_as_exact_set": false,
+        "preregistered_list": [
+          "C3_calibration_500_2Re",
+          "W_ward_exact"
+        ]
+      },
+      "short_circuit_at_E0": false,
+      "values_sha256": "531662c7c85451901f9fb4fee58109e705ea96f9324c954ab6bd9039ac2817d6"
+    },
+    "X20_nonplanar_D0374_gets_D0373_side": {
+      "as_expected": true,
+      "coverage_ok": true,
+      "exact_set_ok": true,
+      "expected_failed_exact": [
+        "C3_calibration_500_2Im",
+        "C3_calibration_500_2Re",
+        "G7_direct_preprune_zero_coverage",
+        "Z_zero_sets_and_order_groups"
+      ],
+      "failed_gates": [
+        "C3_calibration_500_2Im",
+        "C3_calibration_500_2Re",
+        "G7_direct_preprune_zero_coverage",
+        "Z_zero_sets_and_order_groups"
+      ],
+      "gates_evaluated": 32,
+      "gates_expected": 32,
+      "historic": {
+        "historic_prediction_met_by_this_run": true,
+        "preregistered_as_exact_set": false,
+        "preregistered_list": [
+          "Z_zero_sets_and_order_groups"
+        ]
+      },
+      "short_circuit_at_E0": false,
+      "values_sha256": "afcf7b04c05f85f08633368451455f7891573c27eb555b788f6534df2bf630c6"
+    },
+    "X21_input_byte_flipped_values500_in_memory": {
+      "as_expected": true,
+      "coverage_ok": true,
+      "exact_set_ok": true,
+      "expected_failed_exact": [
+        "E0_inputs_pinned"
+      ],
+      "failed_gates": [
+        "E0_inputs_pinned"
+      ],
+      "gates_evaluated": 1,
+      "gates_expected": 1,
+      "historic": {
+        "historic_prediction_met_by_this_run": true,
+        "preregistered_as_exact_set": false,
+        "preregistered_list": [
+          "E0_inputs_pinned"
+        ]
+      },
+      "short_circuit_at_E0": true,
+      "values_sha256": null
+    },
+    "X22_Wd_times_i": {
+      "as_expected": true,
+      "coverage_ok": true,
+      "exact_set_ok": true,
+      "expected_failed_exact": [
+        "C3_calibration_500_2Im",
+        "C3_calibration_500_2Re",
+        "G6_full_sum_vs_components_vs_per_helicity",
+        "G7_direct_preprune_zero_coverage",
+        "R2_weight_phases_Wf_real_Wd_imaginary",
+        "R3_euclidean_interference_real",
+        "R4_genuine_leading_2Im_zero",
+        "R5_dispersion_plus_2pi"
+      ],
+      "failed_gates": [
+        "C3_calibration_500_2Im",
+        "C3_calibration_500_2Re",
+        "G6_full_sum_vs_components_vs_per_helicity",
+        "G7_direct_preprune_zero_coverage",
+        "R2_weight_phases_Wf_real_Wd_imaginary",
+        "R3_euclidean_interference_real",
+        "R4_genuine_leading_2Im_zero",
+        "R5_dispersion_plus_2pi"
+      ],
+      "gates_evaluated": 32,
+      "gates_expected": 32,
+      "historic": {
+        "historic_prediction_met_by_this_run": true,
+        "preregistered_as_exact_set": false,
+        "preregistered_list": [
+          "R2_weight_phases_Wf_real_Wd_imaginary"
+        ]
+      },
+      "short_circuit_at_E0": false,
+      "values_sha256": "a92edf373fd6f22f3f20dceaa7437952bca1a701db00ebe2606142e8c0e2a5dd"
+    },
+    "X24_sign_whole_side_D0373_nonzero_own_ward": {
+      "as_expected": true,
+      "coverage_ok": true,
+      "exact_set_ok": true,
+      "expected_failed_exact": [
+        "C2H_split_scales",
+        "C2_form_factors",
+        "C3_calibration_500_2Im",
+        "C3_calibration_500_2Re",
+        "F_furry_exact",
+        "Q2_eps2_form_factors_quarantine",
+        "W2_own_side_ward_witness",
+        "W_ward_exact"
+      ],
+      "failed_gates": [
+        "C2H_split_scales",
+        "C2_form_factors",
+        "C3_calibration_500_2Im",
+        "C3_calibration_500_2Re",
+        "F_furry_exact",
+        "Q2_eps2_form_factors_quarantine",
+        "W2_own_side_ward_witness",
+        "W_ward_exact"
+      ],
+      "gates_evaluated": 32,
+      "gates_expected": 32,
+      "historic": {
+        "historic_prediction_met_by_this_run": false,
+        "preregistered_as_exact_set": true,
+        "preregistered_list": [
+          "C2H_split_scales",
+          "C2_form_factors",
+          "C3_calibration_500_2Im",
+          "C3_calibration_500_2Re",
+          "F_furry_exact",
+          "Q2_eps2_form_factors_quarantine",
+          "W_ward_exact"
+        ]
+      },
+      "short_circuit_at_E0": false,
+      "values_sha256": "a57684db0b22db8942d80aad660966a16cdf945a5317644da10d5241ee123267"
+    },
+    "X25_sign_graph_value_D0069_1TeV_only": {
+      "as_expected": true,
+      "coverage_ok": true,
+      "exact_set_ok": true,
+      "expected_failed_exact": [
+        "G6_full_sum_vs_components_vs_per_helicity",
+        "G7_direct_preprune_zero_coverage",
+        "IP_zero_rows_and_split_scales",
+        "I_invariance",
+        "P_stability_256_vs_384_per_component"
+      ],
+      "failed_gates": [
+        "G6_full_sum_vs_components_vs_per_helicity",
+        "G7_direct_preprune_zero_coverage",
+        "IP_zero_rows_and_split_scales",
+        "I_invariance",
+        "P_stability_256_vs_384_per_component"
+      ],
+      "gates_evaluated": 32,
+      "gates_expected": 32,
+      "historic": null,
+      "short_circuit_at_E0": false,
+      "values_sha256": "7558073dc239b24945b33cb2d65b59cd873d63b933d849a661214d6a72b478c4"
+    },
+    "X26_nonzero_injected_no_side_zero_row_D0374": {
+      "as_expected": true,
+      "coverage_ok": true,
+      "exact_set_ok": true,
+      "expected_failed_exact": [
+        "G7_direct_preprune_zero_coverage",
+        "IP_zero_rows_and_split_scales",
+        "I_invariance",
+        "P_stability_256_vs_384_per_component",
+        "Z_zero_sets_and_order_groups"
+      ],
+      "failed_gates": [
+        "G7_direct_preprune_zero_coverage",
+        "IP_zero_rows_and_split_scales",
+        "I_invariance",
+        "P_stability_256_vs_384_per_component",
+        "Z_zero_sets_and_order_groups"
+      ],
+      "gates_evaluated": 32,
+      "gates_expected": 32,
+      "historic": null,
+      "short_circuit_at_E0": false,
+      "values_sha256": "36ede80968bd9446e61d7a9eb1ff28af66dcee0277e2000b82afd961ad9cf2f7"
+    },
+    "X27_quarantine_row_D0069_dropped": {
+      "as_expected": true,
+      "coverage_ok": true,
+      "exact_set_ok": true,
+      "expected_failed_exact": [
+        "E4_quarantine_identity_exact"
+      ],
+      "failed_gates": [
+        "E4_quarantine_identity_exact"
+      ],
+      "gates_evaluated": 32,
+      "gates_expected": 32,
+      "historic": null,
+      "short_circuit_at_E0": false,
+      "values_sha256": "cd8bad85d495341762ce51b684a31f0cab584b692f623cf5877a4807d653d080"
+    },
+    "X2_sign_d_part_D0124": {
+      "as_expected": true,
+      "coverage_ok": true,
+      "exact_set_ok": true,
+      "expected_failed_exact": [
+        "C2H_split_scales",
+        "C2_form_factors",
+        "C3_calibration_500_2Im",
+        "C3_calibration_500_2Re",
+        "F_furry_exact",
+        "Q2_eps2_form_factors_quarantine"
+      ],
+      "failed_gates": [
+        "C2H_split_scales",
+        "C2_form_factors",
+        "C3_calibration_500_2Im",
+        "C3_calibration_500_2Re",
+        "F_furry_exact",
+        "Q2_eps2_form_factors_quarantine"
+      ],
+      "gates_evaluated": 32,
+      "gates_expected": 32,
+      "historic": {
+        "historic_prediction_met_by_this_run": true,
+        "preregistered_as_exact_set": false,
+        "preregistered_list": [
+          "F_furry_exact"
+        ]
+      },
+      "short_circuit_at_E0": false,
+      "values_sha256": "74add219ebe76144d1283dc2a2ee9a272e8092c7bdafe6f13939338c370a02aa"
+    },
+    "X3_sign_graph_value_D0070_500only": {
+      "as_expected": true,
+      "coverage_ok": true,
+      "exact_set_ok": true,
+      "expected_failed_exact": [
+        "C3_calibration_500_2Im",
+        "C3_calibration_500_2Re"
+      ],
+      "failed_gates": [
+        "C3_calibration_500_2Im",
+        "C3_calibration_500_2Re"
+      ],
+      "gates_evaluated": 32,
+      "gates_expected": 32,
+      "historic": {
+        "historic_prediction_met_by_this_run": true,
+        "preregistered_as_exact_set": false,
+        "preregistered_list": [
+          "C3_calibration_500_2Re"
+        ]
+      },
+      "short_circuit_at_E0": false,
+      "values_sha256": "cd8bad85d495341762ce51b684a31f0cab584b692f623cf5877a4807d653d080"
+    },
+    "X4_identity_fixture_momenta": {
+      "as_expected": true,
+      "coverage_ok": true,
+      "exact_set_ok": true,
+      "expected_failed_exact": [
+        "E1_event_scale_identity"
+      ],
+      "failed_gates": [
+        "E1_event_scale_identity"
+      ],
+      "gates_evaluated": 32,
+      "gates_expected": 32,
+      "historic": {
+        "historic_prediction_met_by_this_run": true,
+        "preregistered_as_exact_set": false,
+        "preregistered_list": [
+          "E1_event_scale_identity"
+        ]
+      },
+      "short_circuit_at_E0": false,
+      "values_sha256": "3ea2caae1bf974f6472b73088a70b8a9c5277909af0353a4deae2ef5c87dc613"
+    },
+    "X5_identity_duplicate_id": {
+      "as_expected": true,
+      "coverage_ok": true,
+      "exact_set_ok": true,
+      "expected_failed_exact": [
+        "E2_ids_partition"
+      ],
+      "failed_gates": [
+        "E2_ids_partition"
+      ],
+      "gates_evaluated": 32,
+      "gates_expected": 32,
+      "historic": {
+        "historic_prediction_met_by_this_run": true,
+        "preregistered_as_exact_set": false,
+        "preregistered_list": [
+          "E2_ids_partition"
+        ]
+      },
+      "short_circuit_at_E0": false,
+      "values_sha256": "8699412e709fed9c36be2b69e2fbba3bf46525458ea9c1daceaa8067f608de54"
+    },
+    "X6_dropped_inactive_row_D0374": {
+      "as_expected": true,
+      "coverage_ok": true,
+      "exact_set_ok": true,
+      "expected_failed_exact": [
+        "E2_ids_partition",
+        "E3_completeness_76x8_headline_orders_-4..1",
+        "E4_quarantine_identity_exact"
+      ],
+      "failed_gates": [
+        "E2_ids_partition",
+        "E3_completeness_76x8_headline_orders_-4..1",
+        "E4_quarantine_identity_exact"
+      ],
+      "gates_evaluated": 32,
+      "gates_expected": 32,
+      "historic": {
+        "historic_prediction_met_by_this_run": true,
+        "preregistered_as_exact_set": false,
+        "preregistered_list": [
+          "E2_ids_partition",
+          "E3_completeness_76x8_headline_orders_-4..1"
+        ]
+      },
+      "short_circuit_at_E0": false,
+      "values_sha256": "0593c3c7916128ae35be3d53b768d1c8500a91225eb3bb38fe8b6eebcdd904a2"
+    },
+    "X7_overlap_D0837_also_T1": {
+      "as_expected": true,
+      "coverage_ok": true,
+      "exact_set_ok": true,
+      "expected_failed_exact": [
+        "E2_ids_partition"
+      ],
+      "failed_gates": [
+        "E2_ids_partition"
+      ],
+      "gates_evaluated": 32,
+      "gates_expected": 32,
+      "historic": {
+        "historic_prediction_met_by_this_run": true,
+        "preregistered_as_exact_set": false,
+        "preregistered_list": [
+          "E2_ids_partition"
+        ]
+      },
+      "short_circuit_at_E0": false,
+      "values_sha256": "cd8bad85d495341762ce51b684a31f0cab584b692f623cf5877a4807d653d080"
+    },
+    "X8_mt_times_1+1e-9": {
+      "as_expected": true,
+      "coverage_ok": true,
+      "exact_set_ok": true,
+      "expected_failed_exact": [
+        "B1_born_1tev",
+        "B2_born_ward",
+        "E1_event_scale_identity"
+      ],
+      "failed_gates": [
+        "B1_born_1tev",
+        "B2_born_ward",
+        "E1_event_scale_identity"
+      ],
+      "gates_evaluated": 32,
+      "gates_expected": 32,
+      "historic": {
+        "historic_prediction_met_by_this_run": true,
+        "preregistered_as_exact_set": false,
+        "preregistered_list": [
+          "E1_event_scale_identity"
+        ]
+      },
+      "short_circuit_at_E0": false,
+      "values_sha256": "92035cf5a5d44818aa11ccbb73d67bf90cef0114104d76aad7959ebf54c08e55"
+    },
+    "X9_scale_mu2_mt_binary64_sq": {
+      "as_expected": true,
+      "coverage_ok": true,
+      "exact_set_ok": true,
+      "expected_failed_exact": [
+        "E1_event_scale_identity"
+      ],
+      "failed_gates": [
+        "E1_event_scale_identity"
+      ],
+      "gates_evaluated": 32,
+      "gates_expected": 32,
+      "historic": {
+        "historic_prediction_met_by_this_run": true,
+        "preregistered_as_exact_set": false,
+        "preregistered_list": [
+          "E1_event_scale_identity"
+        ]
+      },
+      "short_circuit_at_E0": false,
+      "values_sha256": "e951e111140a7e0abd93e7dced8b15c05662cafe6bac486a0cc47dbb7a670e17"
+    }
+  },
+  "schema": "gg-light-massless72-1tev/tampers/v2"
+}

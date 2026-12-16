@@ -1,0 +1,25 @@
+[package]
+name = "massless72-1tev"
+version = "0.1.0"
+edition = "2024"
+publish = false
+description = "gg n_l=1 massless72 two-loop x Born at the authors 1 TeV event: native Symbolica/Numerica, input-pinned, with exact SU(N) colour zeros"
+
+[[bin]]
+name = "gg-light-massless72-1tev"
+path = "src/main.rs"
+
+[workspace]
+
+[dependencies]
+symbolica = { git = "https://github.com/symbolica-dev/symbolica", rev = "4b15efef7baa286e41eddf02f72b1088eed0a26b", default-features = false, features = ["integer-gmp", "float-mpfr"] }
+serde_json = { version = "1", features = ["float_roundtrip"] }
+
+[profile.release]
+opt-level = 2
+debug = false
+incremental = false
+
+[patch.crates-io]
+numerica = { git = "https://github.com/symbolica-dev/symbolica", rev = "4b15efef7baa286e41eddf02f72b1088eed0a26b" }
+graphica = { git = "https://github.com/symbolica-dev/symbolica", rev = "4b15efef7baa286e41eddf02f72b1088eed0a26b" }

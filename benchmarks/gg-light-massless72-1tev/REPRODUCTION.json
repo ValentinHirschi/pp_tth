@@ -1,0 +1,77 @@
+{
+ "commands": [
+  "mkdir REPO && git archive --format=tar 503a5c3bd3480669aef17515ed349cea353e9dd1 <the 12 paths of inputs/MANIFEST.json> | tar -x -C REPO",
+  "scripts/reproduce.sh REPO RELEASE_ROOT [NEW_DIR]",
+  "with-symbolica gg-light-massless72-1tev run --repo REPO --outdir NEW_DIR        # 0 all 32 gates pass, else 3",
+  "with-symbolica gg-light-massless72-1tev calibrate --repo REPO                  # 0 calibration passes, else 6",
+  "with-symbolica gg-light-massless72-1tev tampers --repo REPO --out NEW_TAMPERS_JSON --timing-out NEW_TIMING_JSON # 0 all 27 exact, else 4",
+  "with-symbolica gg-light-massless72-1tev verify --repo REPO --package . --expect-root RELEASE_ROOT   # 0 verified, else 5",
+  "scripts/compare.sh \"$PWD\" NEW_DIR [NEW_TAMPERS]                                  # independent sha256 comparator"
+ ],
+ "deliverable_sha256": {
+  "calibration/archived500.json": "b16df4b86947ec099b14b558e784fda75523a01b4771aeee10e97340baa18b49",
+  "quarantine/eps2-1tev.json": "352c6c5cb6de969d41c1720f17612933048ca8b9e7f2a1c0f16596074c5fc077",
+  "results/checks-1tev.json": "cd0467e88cc2f853232c6b096d75916170d8421cd833b98f70ef5d194e2bd1eb",
+  "results/g6-components-mu=mt-raw.json": "c1790fb74a63ae263e590ce8da32543a9e1d73864523fe270e51f6553d269824",
+  "results/tampers.json": "8ead6bcd1726fdd5316449c25fafe3f71e64534704c6fdbc3b948231145d9584",
+  "results/values-1tev.json": "cd8bad85d495341762ce51b684a31f0cab584b692f623cf5877a4807d653d080",
+  "tables/eps0-beam-mu=mt-raw.tsv": "bba2cba1f3a4ae862390b59a6abb3972f230f0a8bdb3d633ff4d0dcfc7055188",
+  "tables/eps0-top-mu=mt-raw.tsv": "d76eaf95500dbc4af57d0a19ea7641d6a1acf43f03c1456ff96a424eb1788aaa",
+  "tables/leading-orders.tsv": "081dfcaf6597b5b40c8790bde95314416d3d5c2e3db548e83186c2ec2ef3ab36"
+ },
+ "dependence_on_public_tree": "all physics inputs are the 12 repo-relative paths of inputs/MANIFEST.json at the commit (size and sha256 compiled into the binary and enforced before parsing); nothing else is read",
+ "exit_codes": {
+  "calibration_failure": 6,
+  "missing_or_blank_SYMBOLICA_LICENSE": 7,
+  "run_gate_failure": 3,
+  "tamper_mismatch": 4,
+  "usage": 2,
+  "verify_failure": 5
+ },
+ "measured_costs_no_extrapolation": {
+  "build_cold_dev_target": {
+   "cpu_s": 915.02,
+   "maxrss_kb": 3107612,
+   "rc": 0,
+   "wall_s": 393,
+   "watch_peak_tree_rss_kb": 3145836
+  },
+  "build_incremental_after_source_edit": {
+   "cpu_s": 43.68,
+   "maxrss_kb": 421664,
+   "rc": 0,
+   "wall_s": 20,
+   "watch_peak_tree_rss_kb": 566148
+  },
+  "dominant_stage": "exact_SU(N)_colour",
+  "host_note": "one host: 6 CPUs, nice +10, cargo -j3, one maths thread, RLIMIT_AS and RLIMIT_DATA 12 GiB; cpu_s = user+sys of the whole process tree (rusage of the launcher), cross-checked by a per-pid watchdog that counts each child once",
+  "native_stage_timing": "timing-run.json (main-thread /proc/self/schedstat per stage, monotonic wall); results/tamper-timing.json per case",
+  "run_final": {
+   "cpu_s": 11.99,
+   "maxrss_kb": 24576,
+   "rc": 0,
+   "wall_s": 13,
+   "watch_peak_tree_rss_kb": 20964
+  },
+  "run_stage_total_main_thread_cpu_s": 11.980583234,
+  "scope": "historical: one-host QQ measurements of the predecessor source (root 2ac82ca44e7a2c28d7ae805b2dec44d8aab0b1505304e7ae3781e0e743238be3); not re-measured for this root, whose source differs only in output text strings; timing-run.json and results/tamper-timing.json are the same historical records",
+  "tampers_27_cases_final": {
+   "cpu_s": 300.44,
+   "maxrss_kb": 27700,
+   "rc": 0,
+   "wall_s": 305,
+   "watch_peak_tree_rss_kb": 30300
+  }
+ },
+ "public_git_commit": "503a5c3bd3480669aef17515ed349cea353e9dd1",
+ "release_root": "sha256 of MANIFEST.sha256; supplied by the release record, deliberately not stored in this payload",
+ "schema": "gg-light-massless72-1tev/reproduction/v2",
+ "toolchain": {
+  "Cargo.lock_sha256": "e081f3b947705d44ccde9a47230560c92a5673f8ad52892fb06e664c42692f71",
+  "binary_sha256_this_host": "2b9eb5fdb9beacc5ca142ba61383f618acd4769756b0123743daaf498416dfea",
+  "cargo": "1.99.0 (5f94df478 2026-08-27)",
+  "dependencies": "symbolica/numerica/graphica git rev 4b15efef7baa286e41eddf02f72b1088eed0a26b (integer-gmp, float-mpfr), serde_json; gzip and SHA-256 in-crate",
+  "network": "none (--offline --locked; the cargo registry and git cache must be prepared beforehand)",
+  "rustc": "1.99.1 (58cf8f9c3 2026-10-13)"
+ }
+}
