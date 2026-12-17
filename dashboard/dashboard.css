@@ -1157,6 +1157,18 @@ details[open] > summary > .disclosure { transform: translateY(0.12rem) rotate(22
 .drawing-status[data-state="failed"] { color: #8a2b1f; font-weight: 560; }
 .fg-back { display: inline-block; margin-top: 0.5rem; font-size: 0.78rem; }
 .drawing-pending[aria-busy="true"] { background: repeating-linear-gradient(135deg, #fff 0 0.6rem, #f3f5f3 0.6rem 1.2rem); }
+/* v77: per-row timing boundaries in the changing-momenta card, the latest-run lead and dated review limits; a larger drawing
+   view per gallery card (live review, 17 Dec 2026). */
+.nl1-lead { margin-top: 0.5rem; padding: 0.45rem 0.55rem; border-left: 3px solid #5b7aa0; background: #f7f9fc; }
+.nl1-lead .nl1-missing { margin-top: 0.35rem; }
+.nl1-limits { margin-top: 0.5rem; border-left: 3px solid #a4553f; padding-left: 0.5rem; }
+.fg-larger { justify-self: start; padding: 0.15rem 0.5rem; border: 1px solid var(--line); border-radius: 0.3rem; background: #fff; color: var(--ink); font: inherit; font-size: 0.74rem; cursor: pointer; }
+.fg-card-large { grid-column: 1 / -1; }
+.fg-card-large .fg-drawing, .fg-card-large .fg-drawing.graph-wide { aspect-ratio: auto; max-height: none; }
+.fg-card-large .fg-thumbs { grid-template-columns: minmax(0, 1fr); }
+@media (max-width: 40rem) {
+  .fg-larger { font-size: 0.86rem; padding: 0.3rem 0.65rem; }
+}
 @media (max-width: 40rem) {
   .fg-caption, .fg-cell, .fg-also { font-size: 0.8rem; }
   .fg-caption .graph-id { font-size: 0.82rem; }

@@ -769,9 +769,13 @@ function nl1EventsBlock(spec) {
 // lists, the three kinds of timing (differential matrices, transport, real integrals), one cost table with first and warm values,
 // the process and the outcome of each row (never added up), why no full cost exists, dated progress by topic and the kept
 // constraints. Private diagnostic tests only: the card sets no status and moves no count.
-function costTable(rows, title) {
-  const columns = [["what", "What was timed"], ["kind", "Kind"], ["process", "Process"], ["clock", "Clock"], ["first", "First, with setup"],
-    ["warm", "Warm or later"], ["outcome", "Outcome"]];
+// v77 (live review, 17 Dec 2026): no blanket "first, with setup" column. Each row names its own setup, its first call in a fresh
+// process, its later or shared-process calls and what its time covers, in the table header and in the stacked phone labels alike.
+const COST_COLUMNS = [["what", "What was timed"], ["kind", "Kind"], ["process", "Process"], ["clock", "Clock"], ["setup", "Setup"],
+  ["first", "First, fresh process"], ["warm", "Later or shared process"], ["covers", "What the time covers"], ["outcome", "Outcome"]];
+const LEAD_COLUMNS = [["step", "Operation"], ["event", "Event"], ["wall", "Wall time"], ["outcome", "Outcome"]];
+
+function costTable(rows, title, columns = COST_COLUMNS) {
   const table = element("table");
   table.append(element("caption", "sr-only", title));
   const head = table.createTHead().insertRow();
@@ -787,7 +791,7 @@ function costTable(rows, title) {
       const td = tr.insertCell();
       td.dataset.label = label;
       td.append(row[key] ?? "—");
-      if (key === "first" || key === "warm") td.className = "th-value";
+      if (key === "first" || key === "warm" || key === "wall") td.className = "th-value";
       if (key === "outcome" && /^(failed|refused)/i.test(row.outcome || "")) td.className = "th-failed";
     }
   }
@@ -809,6 +813,17 @@ function changingMomentaCard(spec) {
   const asOf = new Date(spec.as_of + "T00:00:00Z");
   top.append(heading, chip, element("span", "nl1-asof", "As of " + (Number.isNaN(asOf.getTime()) ? spec.as_of : dateFormat.format(asOf))));
   card.append(top, element("p", "nl1-event-detail", spec.detail));
+  // v77: the latest measured run leads, one row per operation with its own clock boundary, then the scope notes.
+  if (Array.isArray(spec.lead_rows) && spec.lead_rows.length) {
+    const lead = element("section", "timing-history nl1-costs nl1-lead");
+    const leadTitle = element("h5", "nl1-live-kicker", spec.lead_title);
+    leadTitle.id = "changing-momenta-lead";
+    lead.setAttribute("aria-labelledby", leadTitle.id);
+    const notes = element("ul", "nl1-missing");
+    for (const line of spec.lead_notes || []) notes.append(element("li", "", line));
+    lead.append(leadTitle, element("p", "nl1-event-note", spec.lead), costTable(spec.lead_rows, spec.lead_title, LEAD_COLUMNS), notes);
+    card.append(lead);
+  }
   const lists = element("div", "nl1-cando");
   for (const [key, title, tone] of [["can", spec.can_title, "yes"], ["cannot", spec.cannot_title, "no"]]) {
     const part = element("div", "nl1-live-part nl1-cando-" + tone);
@@ -839,6 +854,18 @@ function changingMomentaCard(spec) {
   const why = element("div", "nl1-live-part nl1-why");
   why.append(element("p", "nl1-live-kicker", spec.why_title), element("p", "nl1-event-note", spec.why));
   card.append(why);
+  // v77: dated limits from the independent reviews, visible without a click.
+  if (Array.isArray(spec.limits) && spec.limits.length) {
+    const limits = element("div", "nl1-live-part nl1-limits");
+    const list = element("dl", "nl1-kind-list");
+    for (const item of spec.limits) {
+      const group = element("div");
+      group.append(element("dt", "", item.topic), element("dd", "", item.text));
+      list.append(group);
+    }
+    limits.append(element("p", "nl1-live-kicker", spec.limits_title), list);
+    card.append(limits);
+  }
   if (Array.isArray(spec.progress) && spec.progress.length) {
     const progress = element("details", "nl1-subset-more");
     const list = element("dl", "nl1-kind-list");
@@ -1305,6 +1332,7 @@ function flightItem(item) {
 // v76: a status line in the gallery index says while they load, when they are in and, on failure, offers a retry in place.
 let drawingStore = null;
 let drawingsLoading = false;
+let drawingsComplete = false;
 const pendingDrawings = [];
 const drawingFailedText = "The drawing could not be loaded. Use Try again in the gallery index or reload the page.";
 
@@ -1345,9 +1373,15 @@ function fillDrawing(image, svg) {
   image.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
 }
 
+// v77 (live review optional item): before announcing success, check that the fetched file holds an SVG drawing for every
+// expected graph id. Missing ids keep their images pending, the status names how many are missing and offers a retry.
+function missingDrawingIds(expected, drawings) {
+  return (expected || []).filter(id => typeof drawings?.[id] !== "string" || !drawings[id].trimStart().startsWith("<svg"));
+}
+
 async function loadDrawings() {
   const remaining = snapshot.remaining;
-  if (!remaining || remaining.drawings || !remaining.drawing_ids?.length || drawingsLoading || drawingStore) return;
+  if (!remaining || remaining.drawings || !remaining.drawing_ids?.length || drawingsLoading || drawingsComplete) return;
   drawingsLoading = true;
   const total = count(remaining.drawing_ids.length);
   document.documentElement.dataset.drawings = "pending";
@@ -1359,14 +1393,25 @@ async function loadDrawings() {
   try {
     const file = await fetchJSON("drawings.json", 90000);
     if (file.revision !== snapshot.snapshot.revision || typeof file.drawings !== "object") throw new Error("Drawings do not match the snapshot");
+    const missing = missingDrawingIds(remaining.drawing_ids, file.drawings);
     drawingStore = file.drawings;
     for (const image of pendingDrawings.splice(0)) {
       const svg = drawingSource(image.dataset.graph);
       if (svg) {
         image.alt = image.dataset.alt || image.alt;
         fillDrawing(image, svg);
-      }
+      } else pendingDrawings.push(image);
     }
+    if (missing.length) {
+      for (const image of pendingDrawings) {
+        image.alt = drawingFailedText;
+        image.removeAttribute("aria-busy");
+      }
+      document.documentElement.dataset.drawings = "failed";
+      drawingStatus("failed", count(missing.length) + " of " + total + " drawings are missing from the loaded file. The others, the cards and the counts are shown.");
+      return;
+    }
+    drawingsComplete = true;
     document.documentElement.dataset.drawings = "loaded";
     drawingStatus("loaded", "All " + total + " drawings loaded.");
   } catch {
@@ -1460,7 +1505,16 @@ function galleryCard(entry) {
   const meta = element("p", "fg-meta");
   meta.append(element("span", "numeric", count(entry.progress.complete) + " / " + count(entry.count)),
     " " + (entry.count === 1 ? "graph" : "graphs") + " complete" + (entry.extra ? " · " + entry.extra : ""));
-  card.append(thumbs, title, progressBar(entry.progress, entry.title + ": " + workHeadline(entry.progress, "graphs")), meta);
+  // v77 (live review optional item): a larger view of this card's drawings, for small internal labels on phones.
+  const larger = element("button", "fg-larger", "Larger drawing");
+  larger.type = "button";
+  larger.setAttribute("aria-pressed", "false");
+  larger.addEventListener("click", () => {
+    const on = card.classList.toggle("fg-card-large");
+    larger.setAttribute("aria-pressed", on ? "true" : "false");
+    larger.textContent = on ? "Smaller drawing" : "Larger drawing";
+  });
+  card.append(thumbs, title, progressBar(entry.progress, entry.title + ": " + workHeadline(entry.progress, "graphs")), meta, larger);
   return card;
 }
 

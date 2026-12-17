@@ -1675,13 +1675,20 @@ def _walk_strings(value):
             yield from _walk_strings(item)
 
 
-CHANGING_MOMENTA_COST_FIELDS = ("what", "kind", "process", "clock", "first", "warm", "outcome")
+CHANGING_MOMENTA_COST_FIELDS = ("what", "kind", "process", "clock", "setup", "first", "warm", "covers", "outcome")
+CHANGING_MOMENTA_LEAD_FIELDS = ("step", "event", "wall", "outcome")
+# v77: internal run, review and candidate labels (two equal capitals with a number, or A with two or more digits) stay private.
+CHANGING_MOMENTA_INTERNAL = re.compile(r"\b(?:([A-Z])\1\d+|A\d{2,})\b")
 
 
 def changing_momenta_check(spec, where):
     """v76: the changing-momenta q q̄ nₗ¹ card. What works and what does not, three kinds of timing, measured costs with first and
     warm values and their process, why no full cost exists, dated progress by topic and the kept constraints. Plain sentences
-    without semicolons. The card sets no status and moves no count."""
+    without semicolons. The card sets no status and moves no count.
+
+    v77 (live review, 17 Dec 2026): each cost row names its own setup and what its time covers, so no column claims a blanket
+    setup-inclusive first event. An optional lead shows the latest measured run, one row per operation with a wall time and an
+    outcome, with scope notes. Optional dated limits from the independent reviews. Internal labels are refused."""
     if not isinstance(spec, dict):
         raise ValueError(f"{where}: expected an object")
     if spec.get("verdict") not in ("partial", "open"):
@@ -1711,9 +1718,27 @@ def changing_momenta_check(spec, where):
     for idx, item in enumerate(object_list(spec.get("progress"), f"{where} progress")):
         text_value(item, "topic", f"{where} progress[{idx}]")
         text_value(item, "text", f"{where} progress[{idx}]")
+    if spec.get("lead_rows") is not None:
+        for key in ("lead_title", "lead"):
+            text_value(spec, key, where)
+        lead = object_list(spec.get("lead_rows"), f"{where} lead_rows")
+        if not lead:
+            raise ValueError(f"{where}: lead_rows needs at least one operation")
+        for idx, row in enumerate(lead):
+            for key in CHANGING_MOMENTA_LEAD_FIELDS:
+                text_value(row, key, f"{where} lead_rows[{idx}]")
+        if not text_list(spec.get("lead_notes"), f"{where} lead_notes"):
+            raise ValueError(f"{where}: lead_notes must state the clock boundaries")
+    if spec.get("limits") is not None:
+        text_value(spec, "limits_title", where)
+        for idx, item in enumerate(object_list(spec.get("limits"), f"{where} limits")):
+            text_value(item, "topic", f"{where} limits[{idx}]")
+            text_value(item, "text", f"{where} limits[{idx}]")
     for text in _walk_strings(spec):
         if ";" in text:
             raise ValueError(f"{where}: plain sentences without semicolons, not {text[:60]!r}")
+        if CHANGING_MOMENTA_INTERNAL.search(text):
+            raise ValueError(f"{where}: internal labels stay private, not {text[:60]!r}")
 
 
 def build_livered(document, drawing_ids=None):

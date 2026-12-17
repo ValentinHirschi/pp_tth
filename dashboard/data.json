@@ -2,8 +2,8 @@
   "schema_version": 1,
   "snapshot": {
     "date": "2026-12-17",
-    "timestamp": "2026-12-17T03:07:52Z",
-    "revision": "2a84bcfa1ffa61f6e804d7da036860b8b97e3532",
+    "timestamp": "2026-12-17T06:27:01Z",
+    "revision": "6affd531bea9a0b5081e70cf8153363fdb17ada6",
     "repository": "https://github.com/ValentinHirschi/pp_tth",
     "scope": "Finite NNLO double-virtual QCD contribution to gg and qq̄ → tt̄H, resolved by nₗ with one massive top. The physical five-flavour result weights the constant, linear and quadratic coefficients by 1, 5 and 25. Coverage refers to the stated events and schemes.",
     "latest_science": "a41bf4ebf5297ff64d41cb3cdf29c41241d8809a"
@@ -104227,7 +104227,7 @@
   },
   "livered": {
     "schema": "pp-tth-livered-v1",
-    "updated_utc": "2026-12-17T06:20:00Z",
+    "updated_utc": "2026-12-17T06:58:00Z",
     "basis": "not yet public",
     "title": "LiveRed + RustFlow: per-point reduction & master transport",
     "subtitle": "Live numerical replay of compiled ordered IBP rules coupled to single-vector master transport, contrasted against upfront 5D functional reconstruction (PreRed). All LiveRed metrics below are internal R&D milestones; they set no pipeline state and move no public graph count.",
@@ -105910,17 +105910,71 @@
         "as_of": "2026-12-17",
         "verdict": "partial",
         "verdict_label": "Private diagnostic tests, no full cost",
-        "detail": "mₜ = 173.3 GeV and m_H = 125 GeV fixed · bare Born × two-loop terms · the one-loop square kept separate · the tests of 17 Dec 2026 are private, not public code",
+        "detail": "mₜ = 173.3 GeV and m_H = 125 GeV, fixed exact rationals · bare Born × two-loop terms · the one-loop square kept separate · the tests of 17 Dec 2026 are private, not public code",
+        "lead_title": "Latest run · 17 Dec 2026 · one resident process on one core, refusal only",
+        "lead": "One resident driver held 77 of the 87 terms for seven operations in a row on one core. A separate triangle worker ran beside it on the same core, and the launcher started one fresh lower-order process per operation. Every operation ended in a refusal. There is no 83- or 87-term value and no sum.",
+        "lead_rows": [
+          {
+            "step": "First, includes internal setup",
+            "event": "A",
+            "wall": "191.036 s (A alone 184.747 s)",
+            "outcome": "Refused for a sum"
+          },
+          {
+            "step": "Changed event",
+            "event": "B",
+            "wall": "192.568 s",
+            "outcome": "Refused for a sum"
+          },
+          {
+            "step": "Repeat",
+            "event": "A again",
+            "wall": "185.230 s",
+            "outcome": "Refused for a sum"
+          },
+          {
+            "step": "Changed event",
+            "event": "Projected 500 GeV",
+            "wall": "212.444 s",
+            "outcome": "Refused for a sum"
+          },
+          {
+            "step": "Changed event",
+            "event": "C",
+            "wall": "186.641 s",
+            "outcome": "Refused for a sum"
+          },
+          {
+            "step": "Same event as A, read from four-vectors",
+            "event": "A from four-vectors",
+            "wall": "212.309 s",
+            "outcome": "Refused for a sum"
+          },
+          {
+            "step": "Expected refusal",
+            "event": "F",
+            "wall": "153.913 s",
+            "outcome": "Refused: its checks failed, a refusal diagnostic only"
+          }
+        ],
+        "lead_notes": [
+          "Each time runs from reading the operation's input to the sync of its report file. It starts inside the program, after process launch, loading and argument checks. A also includes the internal setup, 0.102 s to create the context and 6.185 s to start and verify the triangle worker. Launch, final output and teardown are excluded.",
+          "Inside each operation the fresh lower-order process took 2.35 to 3.46 s wall and the triangle stage 38.1 to 58.9 s wall (0.005 s at F, refused before it). These inner clocks are parts of the operation time, not additions to it.",
+          "The whole seven-operation command, including launch, output and teardown, took 1,335.352 s wall and 1,321.365 s CPU including the reaped child processes. Build and control tests are separate.",
+          "Child CPU recorded inside the program, 292.318 s, exceeds the separately reaped lower-order and triangle parts, 291.303 s, by 1.014 s. The difference is unexplained, so no exact CPU time per operation is given.",
+          "A and its repeat gave identical 77-term packets but different lower-order and triangle record fingerprints. Nothing about determinism, accuracy or freshness is inferred from either. The fresh lower-order call is witnessed by the launcher only.",
+          "No complete result and no validated speed claim. The earlier 77-term and 81-term runs of 17 Dec 2026 stay historical."
+        ],
         "can_title": "Works today, as diagnostics",
         "can": [
-          "Read an exact event at the fixed masses and evaluate 81 of the 87 bare q q̄ terms in one process on one core (the dated run below). The public packages on main, last changed at a41bf4eb, are all diagnostic.",
+          "Read an exact event at the fixed masses and run 77 of the 87 bare q q̄ terms in one resident process on one core, with a fresh lower-order call per operation (the latest run above). It refuses a sum at every event. The public packages on main, last changed at a41bf4eb, are all diagnostic.",
           "For the four pentabubble crossings, two derivations, one with Feynman parameters and one with external momenta, reduce derivatives in five invariants to the same 19 master labels at the sampled regular points. Both use the same reduction code, so they are not independent checks.",
           "The differential matrices of this 19-master system are rebuilt over finite fields as rational functions of ε at fixed kinematics. Their dependence on the kinematics still comes from replay, not from a formula.",
           "The lower-order code gives the one-loop square as separate bare and UV terms."
         ],
         "cannot_title": "Does not work yet",
         "cannot": [
-          "No 87-term sum and no 87-term time. The six triangle terms give no usable value. All nine live triangle checks failed.",
+          "No 83- or 87-term value, no sum and no 87-term time. The six triangle terms give no usable value. All nine live triangle checks failed in the earlier run, and the triangle worker of the latest run returned no usable value.",
           "No physical value for the four pentabubbles from the new system. It has moved synthetic data only. It still needs physical boundary values, enough orders in ε for the 1/ε coupling and verified continuation to physical momenta.",
           "The direct contour calculation of the pentabubbles returned no value in six calls under its 900 CPU s per event cap.",
           "No validation of the one-loop square and no UV or IR pole checks at these events. gg waits until the quark channel is done.",
@@ -105934,7 +105988,7 @@
           },
           {
             "name": "Transport",
-            "text": "Carry master values from one event to another with those matrices. So far only with synthetic starting values."
+            "text": "Carry master values from one event to another with those matrices. So far only synthetic starting values, invented to test the code, have been moved, and no first or later split was measured. Physical transport needs real boundary values at real events, so its real cost is unknown."
           },
           {
             "name": "Real integrals",
@@ -105942,24 +105996,72 @@
           }
         ],
         "cost_title": "Measured costs · 17 Dec 2026 · one core unless stated",
-        "cost_note": "First is the first event in a fresh process, including setup. Warm is a later event in the same process. Each row is a separate measurement of different work. Rows are never added up and none is scaled to 87 terms. Build, transfer and full output writing are excluded.",
+        "cost_note": "Each row states its own setup and what its time covers. First means the first call in a fresh process and later means a later call in the same process. Component and extension rows time parts of work, not events. Each row is a separate measurement of different work. Rows are never added up and none is scaled to 87 terms. Build, transfer and full output writing are excluded.",
         "costs": [
+          {
+            "what": "77 of 87 terms in one resident process, latest",
+            "kind": "Real integrals, partial",
+            "process": "One resident driver on one core, a separate triangle worker on the same core and one fresh lower-order process per operation",
+            "clock": "wall",
+            "setup": "0.102 s context and 6.185 s triangle worker start, inside A",
+            "first": "A 191.036 s, including that setup",
+            "warm": "B 192.568 s · A again 185.230 s · projected 500 GeV 212.444 s · C 186.641 s · A from four-vectors 212.309 s · F 153.913 s",
+            "covers": "From reading each input to the sync of its report file, inside the program after launch and loading. A alone took 184.747 s. Launch, final output and teardown are excluded.",
+            "outcome": "Refused for a sum at every event. F failed its checks"
+          },
+          {
+            "what": "77 of 87 terms with a fresh lower-order call, earlier run (historical)",
+            "kind": "Real integrals, partial",
+            "process": "One process",
+            "clock": "wall",
+            "setup": "0.093 s, separate and not included",
+            "first": "A 140.237 s",
+            "warm": "B 140.600 s",
+            "covers": "One event line: intake, the six term groups, the lower-order call and the refusal. Input preloading, vector conversion and output writing are excluded.",
+            "outcome": "Refused for a sum. The time includes the refusal"
+          },
+          {
+            "what": "Six triangle terms, earlier run (historical)",
+            "kind": "Real integrals, partial",
+            "process": "Separate process on the same core, run after the earlier 77-term process",
+            "clock": "wall",
+            "setup": "6.51 s to become ready, separate and not included",
+            "first": "A 37.44 s",
+            "warm": "B 44.47 s",
+            "covers": "Each request, including message framing, the failed checks and the quarantine writes.",
+            "outcome": "Refused. All nine live checks failed. Never added to the 77 terms"
+          },
+          {
+            "what": "Direct contour route, four pentabubbles",
+            "kind": "Real integrals",
+            "process": "Two cold processes, then one process with four changed events",
+            "clock": "CPU",
+            "setup": "About 0.001 s setup and 0.38 s preparation, separate",
+            "first": "48.2 s and 48.1 s, two separate cold processes at projected 500 GeV",
+            "warm": "A 47.9 s · B 524.0 s · C 47.9 s · F 48.0 s, four calls in one changed-event process",
+            "covers": "CPU time until each refusal. Both ends of the 47.9 to 524 s range come from the shared changed-event process.",
+            "outcome": "Refused. No value in six of six calls under the 900 s per event cap"
+          },
           {
             "what": "D108 differential system, one crossing, 19 masters, six events",
             "kind": "Differential matrices only, no integral values",
             "process": "One process on one pinned core",
             "clock": "CPU",
-            "first": "0.57 s at A, including 0.33 s setup",
+            "setup": "0.33 s, counted inside A",
+            "first": "A 0.57 s, including the 0.33 s setup",
             "warm": "B 0.28 s · 1 TeV 0.42 s · projected 500 GeV 1.11 s · fresh F1 0.27 s · A again 0.24 s",
-            "outcome": "Completed. 2.93 s wall for all six, including repeated matrix tests"
+            "covers": "Building the differential matrices at each event. 2.93 s wall for all six, including repeated matrix tests.",
+            "outcome": "Completed. No integral values"
           },
           {
             "what": "The five matrices, per modular evaluation, and their rebuild in ε",
             "kind": "Differential matrices only",
             "process": "Same process",
             "clock": "wall",
-            "first": "Rebuild in ε 0.137 s at A",
-            "warm": "0.30 ms mean per modular evaluation · rebuild 1.018 s at projected 500 GeV (97 primes)",
+            "setup": "Not separated",
+            "first": "Not an event time",
+            "warm": "Not an event time",
+            "covers": "Components only. Rebuilding the matrices in ε, for the Feynman-parameter route only, took 0.137 s at A and 1.018 s at projected 500 GeV (97 primes). One modular evaluation of the five matrices averages 0.30 ms inside the benchmark, not a later-event sample.",
             "outcome": "Completed. Kinematic dependence still from replay"
           },
           {
@@ -105967,44 +106069,21 @@
             "kind": "Transport of synthetic data",
             "process": "Separate tests, not pinned to one core",
             "clock": "CPU",
-            "first": "Not separated",
-            "warm": "A to B about 0.01 s (one timer tick) · F1 to 1 TeV 0.64–0.69 s · projected 500 GeV to F2 0.39–0.41 s",
+            "setup": "Not separated",
+            "first": "No first or later split measured",
+            "warm": "No first or later split measured",
+            "covers": "Separate tests: A to B about 0.01 s (one timer tick), F1 to 1 TeV 0.64–0.69 s, projected 500 GeV to F2 0.39–0.41 s.",
             "outcome": "Completed on synthetic data only. No physical value"
-          },
-          {
-            "what": "Direct contour route, four pentabubbles",
-            "kind": "Real integrals",
-            "process": "Six separate calls",
-            "clock": "CPU",
-            "first": "47.9 s to 524 s until each refusal",
-            "warm": "Not applicable",
-            "outcome": "Refused. No value in six of six calls under the 900 s per event cap"
-          },
-          {
-            "what": "77 of 87 terms with a fresh lower-order call",
-            "kind": "Real integrals, partial",
-            "process": "One process",
-            "clock": "wall",
-            "first": "140.2 s at A",
-            "warm": "140.6 s at B",
-            "outcome": "Refused for a sum. The time includes the refusal"
-          },
-          {
-            "what": "Six triangle terms",
-            "kind": "Real integrals, partial",
-            "process": "Separate process on the same core, run after the 77-term process",
-            "clock": "wall",
-            "first": "6.51 s to become ready, then 37.4 s at A",
-            "warm": "44.5 s at B",
-            "outcome": "Refused. All nine live checks failed. Never added to the 77 terms"
           },
           {
             "what": "Triangle coefficients at 1 TeV",
             "kind": "Reduction coefficients",
             "process": "Extension of an earlier run",
             "clock": "CPU",
-            "first": "About 221 s for the extension alone",
-            "warm": "Not applicable",
+            "setup": "Not included",
+            "first": "Not an event time",
+            "warm": "Not an event time",
+            "covers": "Incremental extension of an earlier run only, about 221 s. The earlier run and its setup are not included.",
             "outcome": "1,616 candidate nonzero coefficients from 35 + 16 primes, checked against three fresh primes. Conditional, the event stays quarantined"
           },
           {
@@ -106012,13 +106091,34 @@
             "kind": "Reduction coefficients",
             "process": "Extension of an earlier run",
             "clock": "CPU",
-            "first": "About 443 s for the extension alone",
-            "warm": "Not applicable",
+            "setup": "Not included",
+            "first": "Not an event time",
+            "warm": "Not an event time",
+            "covers": "Incremental extension of an earlier run only, about 443 s. The earlier run and its setup are not included.",
             "outcome": "67 primes gave 993 stable and 22 provisional candidates. 601 are missing"
           }
         ],
         "why_title": "Why there is no full cost yet",
-        "why": "A full cost needs all 87 terms to give a usable value at the same event, then the one-loop square and the UV and IR checks there. Today the pentabubbles have no physical value from either route and the triangles fail their live checks. The times above come from different processes, events and kinds of work, and some of them end in a refusal. Adding them would count refused work and leave out what is still missing. So no total, rate or extrapolation is shown.",
+        "why": "A full cost needs all 87 terms to give a usable value at the same event, then the one-loop square and the UV and IR checks there. Today the pentabubbles have no physical value from either route and the triangles give no usable value. The latest run joins 77 terms under one clock and still refuses. The times above come from different processes, events and kinds of work, and some of them end in a refusal. Adding them would count refused work and leave out what is still missing. So no total, rate or extrapolation is shown.",
+        "limits_title": "Limits found by independent reviews · 17 Dec 2026",
+        "limits": [
+          {
+            "topic": "Pentabubble starting point",
+            "text": "The alternative starting point chosen for the pentabubble equations is a promising local candidate only. It passed all four crossings at two sampled points. Seven of its fixed-ε slices, every fresh structure check along the path and the exact Taylor control are missing, and no general rank is shown. Transfer to other events stays refused."
+          },
+          {
+            "topic": "Pentabubble bounds",
+            "text": "In 41 of 130 saved intervals of the second route, all of its negative entries (22 values and 19 derivatives), the lower bound is above the upper bound. Those intervals are empty as written. No numerical transfer until a corrected and independently checked replay exists."
+          },
+          {
+            "topic": "Triangle matrix",
+            "text": "The literal structure test still fails at 27 entries. 493,156 entries were dropped as zero on modular evidence without an exact proof, and there is no certified error bound. No size or time bound exists yet for an exact replay."
+          },
+          {
+            "topic": "Synthetic versus physical",
+            "text": "Synthetic tests move invented starting values to check the machinery. Physical values need real boundary values at real events, and none exists yet for the pentabubbles. The real cost is unknown."
+          }
+        ],
         "progress_title": "Progress by topic · 17 Dec 2026",
         "progress": [
           {
@@ -106039,13 +106139,13 @@
           },
           {
             "topic": "Benchmarking",
-            "text": "Single-core clocks for the differential matrices, the separate 77-term and triangle processes and the refused direct calls, each with its clock. No joint 83- or 87-term measurement exists."
+            "text": "Single-core clocks for the differential matrices and the refused direct calls, and, latest, one resident process that runs 77 terms with a fresh lower-order call and a separate triangle worker under one clock. It refuses at every event. No 83- or 87-term measurement exists."
           }
         ],
         "kept_title": "Kept as recorded, not rescored",
         "kept": [
           "The 81-term run of 17 Dec 2026 is historical. Its 1 TeV event failed at the pentabubble time limit and the core refused a channel sum on every event.",
-          "No held 83-term measurement exists. The 77-term and triangle processes were never joined.",
+          "No held 83-term measurement exists. The latest run holds 77 terms and refuses. The earlier separate 77-term and triangle processes were never joined.",
           "The nine live triangle check failures stand. The checker had compared incompatible fields. After correction it matched eight stored records and kept the refusal at F. Those eight are retrospective matches, not passes.",
           "Two logs grew after they were sealed. Their earlier fingerprints are kept as recorded.",
           "An omitted word escaped rejection when the label check was bypassed.",
@@ -106168,7 +106268,7 @@
         "verdict_label": "Partial diagnostic, 81 of 87 terms, no channel sum",
         "detail": "mₜ = 173.3 GeV and m_H = 125 GeV, fixed · Born × two-loop only · bare · q q̄ first, then gg",
         "core_title": "Public on main (a41bf4eb): core, crossline8 with its Taylor engine, q11, q44, lower orders and finalizer 0.5.2, all diagnostic",
-        "core": "The core (7a9d2cea) takes exact events at the fixed masses from an event line or four-vectors in GeV and checks the signed input of all 87 terms. crossline8 with its Taylor engine (4d1f13b4) evaluates its 8 terms at any exact physical point. Since 17 Dec 2026 main also carries q11, the physical 11-term group (8e1c1700), q44, the 36 + 8 terms of q36 and mixed8 (2e69d54b), the lower-order evaluator (84482b78) and finalizer 0.5.2 (a41bf4eb). Every package is diagnostic, with no independent validation. The finalizer refuses any set with fewer than 87 terms, so no channel result exists.",
+        "core": "The core (7a9d2cea) takes exact events at the fixed masses from an event line or four-vectors in GeV and checks the signed input of all 87 terms. crossline8 with its Taylor engine (4d1f13b4) attempts a diagnostic evaluation of its 8 terms at an exact physical point and can fail its checks. At event F its check failed at ε⁻², ε⁻¹ and ε⁰. Since 17 Dec 2026 main also carries q11, the physical 11-term group (8e1c1700), q44, the 36 + 8 terms of q36 and mixed8 (2e69d54b), the lower-order evaluator (84482b78) and finalizer 0.5.2 (a41bf4eb). Every package is diagnostic, with no independent validation. The finalizer refuses any set with fewer than 87 terms, so no channel result exists.",
         "work_title": "Measured run, separate from the public code · historical, 17 Dec 2026",
         "facts": [
           "One process on one pinned core evaluated 81 of the 87 bare q q̄ terms: q36, mixed8, topline8, topside6, q11, crossline8 and the four pentabubbles. The six triangle terms were not in the run, so the core refused a channel sum on every event. There is no 87-term sum, no zero filling and no stand-in. The driver is not published.",
@@ -106401,37 +106501,82 @@
             "date": "2026-12-17",
             "run": "77 / 87",
             "event": "Changed events A and B, fresh lower-order call",
-            "role": "One process, the time includes the refusal",
+            "role": "One process, setup 0.093 s separate, the time includes the refusal",
             "clock": "wall",
-            "value": "140.2 s and 140.6 s",
+            "value": "140.237 s and 140.600 s",
             "outcome": "Refused for a sum"
           },
           {
             "date": "2026-12-17",
             "run": "6 triangles",
             "event": "Changed events A and B",
-            "role": "Separate process on the same core after the 77-term run, 6.51 s to become ready",
+            "role": "Separate process on the same core after the 77-term run, 6.51 s to become ready, separate",
             "clock": "wall",
-            "value": "37.4 s and 44.5 s",
+            "value": "37.44 s and 44.47 s",
             "outcome": "Refused: all nine live checks failed, not added"
           },
           {
             "date": "2026-12-17",
             "run": "4 pentabubbles",
-            "event": "Six direct calls",
-            "role": "Direct contour route, 900 s per event cap",
+            "event": "Projected 500 GeV, two cold processes",
+            "role": "Direct contour route, 900 s per event cap, each a fresh process",
             "clock": "CPU",
-            "value": "47.9 s to 524 s until refusal",
-            "outcome": "Refused: no value in six of six calls"
+            "value": "48.2 s and 48.1 s until refusal",
+            "outcome": "Refused: no value in either call"
+          },
+          {
+            "date": "2026-12-17",
+            "run": "4 pentabubbles",
+            "event": "A, B, C and F in one changed-event process",
+            "role": "Same route and cap, four calls in one process",
+            "clock": "CPU",
+            "value": "47.9 s, 524.0 s, 47.9 s and 48.0 s until refusal",
+            "outcome": "Refused: no value in any of the four"
           },
           {
             "date": "2026-12-17",
             "run": "D108 matrices",
             "event": "A, B, 1 TeV, projected 500 GeV, F1, A again",
-            "role": "Differential matrices only, 19 masters, 0.33 s setup inside the first",
+            "role": "Differential matrices only, 19 masters, 0.33 s setup counted inside A",
             "clock": "CPU",
             "value": "0.57, 0.28, 0.42, 1.11, 0.27 and 0.24 s",
             "outcome": "Completed, no integral values"
+          },
+          {
+            "date": "2026-12-17",
+            "run": "77 / 87",
+            "event": "A first, then B and A again",
+            "role": "One resident process with a fresh lower-order call and a separate triangle worker, A includes 6.29 s internal setup",
+            "clock": "wall",
+            "value": "191.036 s, 192.568 s and 185.230 s",
+            "outcome": "Refused for a sum at every event"
+          },
+          {
+            "date": "2026-12-17",
+            "run": "77 / 87",
+            "event": "Projected 500 GeV, C and A from four-vectors",
+            "role": "Same resident process",
+            "clock": "wall",
+            "value": "212.444 s, 186.641 s and 212.309 s",
+            "outcome": "Refused for a sum"
+          },
+          {
+            "date": "2026-12-17",
+            "run": "77 / 87",
+            "event": "F",
+            "role": "Same resident process",
+            "clock": "wall",
+            "value": "153.913 s",
+            "outcome": "Refused: checks failed"
+          },
+          {
+            "date": "2026-12-17",
+            "run": "77 / 87",
+            "event": "All seven operations, whole command",
+            "role": "Includes launch, output and teardown, CPU includes child processes",
+            "clock": "wall / CPU",
+            "value": "1,335.352 s / 1,321.365 s",
+            "outcome": "Refused at every event"
           }
         ],
         "scope": "Earlier per-graph and per-event history of the counts is in the graph history below. 2,935 / 4,482 graphs unchanged. No timing moves a status or a count."

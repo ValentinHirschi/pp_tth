@@ -35,7 +35,7 @@ await new Promise(resolve => setTimeout(resolve, 20));
 
 const data = JSON.parse(readFileSync(join(dir, "data.json"), "utf8"));
 const drawings = JSON.parse(readFileSync(join(dir, "drawings.json"), "utf8"));
-for (const name of ["slotOwners", "cellShort", "galleryCard", "familyGallery", "timingHistory", "hasDrawing"]) {
+for (const name of ["slotOwners", "cellShort", "galleryCard", "familyGallery", "timingHistory", "hasDrawing", "missingDrawingIds"]) {
   check(typeof context[name] === "function", `${name} is not a top-level function`);
 }
 vm.runInContext("snapshot = " + JSON.stringify(data) + "; slotOwnersCache = null;", context);
@@ -68,7 +68,19 @@ check(context.cellShort("qqbar-two_loop_born-0") === "qq̄ nₗ⁰" && context.c
 const history = data.livered.nl1_events.timing_history;
 check(context.timingHistory({rows: []}) === null && context.timingHistory(null) === null, "empty timing history must render nothing");
 check(Array.isArray(history.rows) && history.rows.every(row => /^(wall|CPU|wall \/ CPU)$/.test(row.clock)), "timing row without a clock");
+// v77: the drawing loader checks every expected id before it reports success. None is missing in the committed file, a removed
+// or non-SVG entry is reported, and the gallery card helper still renders with its larger-view toggle.
+check(typeof context.missingDrawingIds === "function", "missingDrawingIds is not a top-level function");
+const expectedIds = data.remaining.drawing_ids || [];
+const missingIds = context.missingDrawingIds(expectedIds, drawings.drawings);
+check(expectedIds.length === 214 && missingIds.length === 0, `expected 214 drawing ids and none missing, got ${expectedIds.length} and ${missingIds.length}`);
+const gapped = {...drawings.drawings};
+delete gapped[expectedIds[0]];
+gapped[expectedIds[1]] = "not a drawing";
+const gaps = context.missingDrawingIds(expectedIds, gapped);
+check(gaps.length === 2 && gaps[0] === expectedIds[0] && gaps[1] === expectedIds[1], "a removed or non-SVG drawing is not reported");
+check(context.missingDrawingIds(expectedIds, null).length === expectedIds.length, "a missing drawings object must report every id");
 const report = {slots: slots.length, positions: positions.length, distinct: ids.size, shared: shared.map(([id, titles]) => ({id, titles})),
-  timing_rows: history.rows.length, failures};
+  timing_rows: history.rows.length, drawing_ids: expectedIds.length, missing_ids: missingIds.length, failures};
 console.log(JSON.stringify(report));
 process.exit(failures.length ? 1 : 0);

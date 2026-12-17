@@ -826,8 +826,17 @@ class LiveRedSchema(unittest.TestCase):
             generate.build_livered(bad, self.drawings)
 
 
-class DashboardV76(unittest.TestCase):
-    """Dashboard v76 (17 Dec 2026): snapshot at the v75 record 2a84bcfa, latest science change a41bf4eb named beside it; one
+class DashboardV77(unittest.TestCase):
+    """Dashboard v77 (17 Dec 2026): snapshot at the v76 record 6affd531, latest science change a41bf4eb still named beside it.
+    The live review's two timing corrections: no blanket "first, with setup" column, each cost row names its own setup, its
+    first call in a fresh process, its later or shared-process calls and what its time covers (table and phone labels), the
+    earlier 77-term setup 0.093 s shown apart from A 140.237 s and B 140.600 s, the 0.137 s rebuild a component, the triangle
+    coefficient times extensions only, and the six direct contour refusals split into two cold processes and four calls in one
+    changed-event process. The latest resident 77-term run leads the card (A 191.036 s with internal setup, B 192.568 s, A again
+    185.230 s, F refused, whole command and child CPU discrepancy), with dated review limits, a qualified crossline8 core, drawing
+    id validation and a larger drawing view. No status, count or drawing moves.
+
+    v76 (17 Dec 2026): snapshot at the v75 record 2a84bcfa, latest science change a41bf4eb named beside it; one
     changing-momenta q q̄ nₗ¹ card (what works and what does not, three kinds of timing, measured first and warm costs with their
     process and outcome, never added, why no full cost, dated progress by topic, kept constraints); four dated rows added to the
     timing history; a gallery jump index with back links and a drawing status line with retry; larger gallery captions on phones.
@@ -879,7 +888,7 @@ class DashboardV76(unittest.TestCase):
     extraction, no physical sums), as_of stamps not ahead of the commit, the v65 n_l^1 combined double virtual at 500 GeV preserved,
     and every certified headline unchanged."""
 
-    REVISION = "2a84bcfa1ffa61f6e804d7da036860b8b97e3532"  # snapshot revision (v76: the v75 record, no new science)
+    REVISION = "6affd531bea9a0b5081e70cf8153363fdb17ada6"  # snapshot revision (v77: the v76 record, no new science)
     LATEST_SCIENCE = "a41bf4ebf5297ff64d41cb3cdf29c41241d8809a"  # latest science change (v75, finalizer 0.5.2)
     TAYLOR = "4d1f13b4c73a4d4a6d9aa9acdd90da062c70a900"  # crossline8 Taylor engine (v74)
     PACKAGES = {"q11": "8e1c17005faec2f2791c150f82e3f596b96d0bd5", "q44": "2e69d54be8e02a0a99f2808facb3a92534363568",
@@ -1590,8 +1599,12 @@ class DashboardV76(unittest.TestCase):
         self.assertEqual({r["run"] for r in rows}, {"58 / 87", "66 / 87", "77 / 87", "81 / 87", "6 triangles", "4 pentabubbles", "D108 matrices"})
         failed = [r for r in rows if r["outcome"].startswith(("Failed", "Refused"))]
         self.assertEqual([(r["run"], r["value"]) for r in failed], [("81 / 87", "1,091.06 s / 1,075.47 s"), ("6 triangles", "42.97 s first, 42.92 s changed"),
-                                                                   ("77 / 87", "140.2 s and 140.6 s"), ("6 triangles", "37.4 s and 44.5 s"),
-                                                                   ("4 pentabubbles", "47.9 s to 524 s until refusal")])
+                                                                   ("77 / 87", "140.237 s and 140.600 s"), ("6 triangles", "37.44 s and 44.47 s"),
+                                                                   ("4 pentabubbles", "48.2 s and 48.1 s until refusal"),
+                                                                   ("4 pentabubbles", "47.9 s, 524.0 s, 47.9 s and 48.0 s until refusal"),
+                                                                   ("77 / 87", "191.036 s, 192.568 s and 185.230 s"),
+                                                                   ("77 / 87", "212.444 s, 186.641 s and 212.309 s"),
+                                                                   ("77 / 87", "153.913 s"), ("77 / 87", "1,335.352 s / 1,321.365 s")])
         self.assertIn("not eligible", failed[0]["outcome"])
         row = {(r["run"], r["event"]): r for r in rows}
         self.assertEqual(row["81 / 87", "Projected 500 GeV"]["value"], "244.59 s / 238.42 s")
@@ -1605,7 +1618,7 @@ class DashboardV76(unittest.TestCase):
         self.assertIn('td.dataset.label = label;', js)
 
     def test_v76_snapshot_and_latest_science(self):
-        """v76: the snapshot is the v75 record 2a84bcfa and names the latest science change a41bf4eb, an ancestor."""
+        """v76: the snapshot names the latest science change a41bf4eb, an ancestor. v77: the snapshot is the v76 record 6affd531."""
         self.assertEqual(self.data["snapshot"]["revision"], self.REVISION)
         self.assertEqual(self.data["snapshot"]["latest_science"], self.LATEST_SCIENCE)
         self.assertEqual(json.loads((self.root / "catalogue.json").read_bytes())["latest_science"], self.LATEST_SCIENCE)
@@ -1624,16 +1637,17 @@ class DashboardV76(unittest.TestCase):
         self.assertIn("not in the matrix and transport timings", c["kinds"][2]["text"])
         costs = {r["what"]: r for r in c["costs"]}
         d108 = costs["D108 differential system, one crossing, 19 masters, six events"]
-        self.assertEqual((d108["clock"], d108["first"]), ("CPU", "0.57 s at A, including 0.33 s setup"))
+        self.assertEqual((d108["clock"], d108["first"], d108["setup"]), ("CPU", "A 0.57 s, including the 0.33 s setup", "0.33 s, counted inside A"))
         for value in ("B 0.28 s", "1 TeV 0.42 s", "projected 500 GeV 1.11 s", "fresh F1 0.27 s", "A again 0.24 s"):
             self.assertIn(value, d108["warm"])
-        self.assertIn("2.93 s wall for all six, including repeated matrix tests", d108["outcome"])
+        self.assertIn("2.93 s wall for all six, including repeated matrix tests", d108["covers"])
         self.assertIn("not pinned to one core", costs["Synthetic transport in double precision at two fixed ε values"]["process"])
         self.assertIn("synthetic data only", costs["Synthetic transport in double precision at two fixed ε values"]["outcome"])
-        lower = costs["77 of 87 terms with a fresh lower-order call"]
-        tri = costs["Six triangle terms"]
-        self.assertEqual((lower["first"], lower["warm"], tri["first"], tri["warm"]),
-                         ("140.2 s at A", "140.6 s at B", "6.51 s to become ready, then 37.4 s at A", "44.5 s at B"))
+        lower = costs["77 of 87 terms with a fresh lower-order call, earlier run (historical)"]
+        tri = costs["Six triangle terms, earlier run (historical)"]
+        self.assertEqual((lower["setup"], lower["first"], lower["warm"], tri["setup"], tri["first"], tri["warm"]),
+                         ("0.093 s, separate and not included", "A 140.237 s", "B 140.600 s",
+                          "6.51 s to become ready, separate and not included", "A 37.44 s", "B 44.47 s"))
         self.assertIn("Separate process on the same core", tri["process"])
         self.assertTrue(tri["outcome"].startswith("Refused") and "nine live checks failed" in tri["outcome"] and "Never added" in tri["outcome"])
         self.assertTrue(costs["Direct contour route, four pentabubbles"]["outcome"].startswith("Refused"))
@@ -1646,7 +1660,8 @@ class DashboardV76(unittest.TestCase):
         self.assertEqual([p["topic"] for p in c["progress"]], ["Reduction (IBP)", "Transport", "Boundaries", "Stability", "Benchmarking"])
         self.assertIn("After tuning on the test set", c["progress"][3]["text"])
         kept = " ".join(c["kept"])
-        for value in ("81-term run of 17 Dec 2026 is historical", "No held 83-term measurement", "nine live triangle check failures stand",
+        for value in ("81-term run of 17 Dec 2026 is historical", "No held 83-term measurement", "The latest run holds 77 terms and refuses",
+                      "nine live triangle check failures stand",
                       "retrospective matches, not passes", "Two logs grew after they were sealed", "not a validation",
                       "2,935 / 4,482", "2,405 / 3,952 with 1,547 open", "530 / 530 only at the archived fixed 500 GeV event",
                       "No new graph or bank credit", "Born × two-loop and the one-loop square stay separate", "Quark first, then gg"):
@@ -1654,7 +1669,7 @@ class DashboardV76(unittest.TestCase):
         text = json.dumps(c, ensure_ascii=False)
         self.assertNotIn(";", text)
         self.assertNotIn("87 / 87", text)
-        self.assertEqual(set(re.findall(r"(?<![\d.e−])83(?![\d])\S*", text)), {"83-term", "83-"})  # only "no 83-term measurement"
+        self.assertEqual(set(re.findall(r"(?<![\d.e−])83(?![\d])\S*", text)), {"83-term", "83-"})  # only "no 83- or 87-term" wording
         js = (self.root / "dashboard.js").read_text(encoding="utf-8")
         self.assertIn("function changingMomentaCard(spec)", js)
         self.assertIn("const changing = changingMomentaCard(spec.changing_momenta);", js)
@@ -1673,6 +1688,141 @@ class DashboardV76(unittest.TestCase):
             self.assertIn(value, phone)
         remaining = self.data["remaining"]
         self.assertEqual(sum(len(c["families"]) for c in remaining["cells"]) + len(remaining["families"]["maximal_families"]), 148)
+
+    def test_v77_cost_rows_name_their_own_boundaries(self):
+        """v77 live review mandatory item 1: no blanket 'first, with setup' column or fresh-process definition. Every cost row names
+        its setup, its first call in a fresh process, its later or shared-process calls and what its time covers. The earlier
+        77-term setup 0.093 s stays apart from A 140.237 s and B 140.600 s, the 0.137 s rebuild is a component, the triangle
+        coefficient times are extensions only, the 0.33 s D108 setup stays inside A and the triangle readiness stays separate."""
+        c = self.data["livered"]["nl1_events"]["changing_momenta"]
+        js = (self.root / "dashboard.js").read_text(encoding="utf-8")
+        self.assertNotIn("First, with setup", js)
+        self.assertNotIn("including setup", c["cost_note"])
+        self.assertIn("Each row states its own setup and what its time covers", c["cost_note"])
+        for label in ('["setup", "Setup"]', '["first", "First, fresh process"]', '["warm", "Later or shared process"]',
+                      '["covers", "What the time covers"]', "td.dataset.label = label;"):
+            self.assertIn(label, js)  # the same labels head the table and the stacked phone rows
+        self.assertEqual(generate.CHANGING_MOMENTA_COST_FIELDS,
+                         ("what", "kind", "process", "clock", "setup", "first", "warm", "covers", "outcome"))
+        costs = {r["what"]: r for r in c["costs"]}
+        self.assertTrue(all(r.get(k) for r in c["costs"] for k in generate.CHANGING_MOMENTA_COST_FIELDS))
+        five = costs["The five matrices, per modular evaluation, and their rebuild in ε"]
+        self.assertEqual((five["first"], five["warm"]), ("Not an event time", "Not an event time"))
+        for value in ("Components only", "Feynman-parameter route only", "0.137 s at A", "1.018 s", "0.30 ms", "not a later-event sample"):
+            self.assertIn(value, five["covers"])
+        for what, value in (("Triangle coefficients at 1 TeV", "about 221 s"), ("Triangle coefficients at projected 500 GeV", "about 443 s")):
+            row = costs[what]
+            self.assertEqual((row["first"], row["warm"]), ("Not an event time", "Not an event time"))
+            self.assertIn("Incremental extension of an earlier run only, " + value, row["covers"])
+        transport = costs["Synthetic transport in double precision at two fixed ε values"]
+        self.assertEqual(transport["first"], "No first or later split measured")
+        self.assertIn("0.39–0.41 s", transport["covers"])
+        self.assertNotIn("0.30 ms", " ".join(r["warm"] for r in c["costs"]))
+        self.assertIn("6.29 s internal setup", json.dumps(self.data["livered"]["nl1_events"]["timing_history"], ensure_ascii=False))
+
+    def test_v77_direct_contour_refusals_split(self):
+        """v77 live review mandatory item 2: two cold projected 500 GeV refusals (48.2 and 48.1 CPU s) apart from A 47.9, B 524.0,
+        C 47.9 and F 48.0 in one changed-event process. Both range ends come from that process. The 900 s cap and the absence
+        of a value stay, in the table and in the timing history."""
+        c = self.data["livered"]["nl1_events"]["changing_momenta"]
+        row = {r["what"]: r for r in c["costs"]}["Direct contour route, four pentabubbles"]
+        self.assertEqual(row["first"], "48.2 s and 48.1 s, two separate cold processes at projected 500 GeV")
+        self.assertEqual(row["warm"], "A 47.9 s · B 524.0 s · C 47.9 s · F 48.0 s, four calls in one changed-event process")
+        self.assertIn("Both ends of the 47.9 to 524 s range come from the shared changed-event process", row["covers"])
+        self.assertEqual(row["outcome"], "Refused. No value in six of six calls under the 900 s per event cap")
+        self.assertNotIn("Not applicable", row["warm"])
+        rows = [r for r in self.data["livered"]["nl1_events"]["timing_history"]["rows"] if r["run"] == "4 pentabubbles"]
+        self.assertEqual([r["event"] for r in rows], ["Projected 500 GeV, two cold processes", "A, B, C and F in one changed-event process"])
+        self.assertTrue(all(r["outcome"].startswith("Refused") and r["clock"] == "CPU" for r in rows))
+
+    def test_v77_resident_lead(self):
+        """v77: the latest resident run leads the card on the reviewed wording. One resident driver, a separate triangle worker and a
+        launcher-witnessed fresh lower-order process per operation on one core. A 191.036 s including internal setup from inside the
+        program to the report sync, B 192.568 s, A again 185.230 s, other events, F refused. Whole command and child CPU discrepancy,
+        no inference from differing fingerprints, no 83- or 87-term value or sum, earlier 77 and 81 runs historical."""
+        c = self.data["livered"]["nl1_events"]["changing_momenta"]
+        self.assertEqual(list(c)[:10], ["id", "label", "as_of", "verdict", "verdict_label", "detail", "lead_title", "lead", "lead_rows",
+                                        "lead_notes"])
+        self.assertIn("173.3 GeV and m_H = 125 GeV, fixed exact rationals", c["detail"])
+        self.assertEqual([(r["event"], r["wall"]) for r in c["lead_rows"]],
+                         [("A", "191.036 s (A alone 184.747 s)"), ("B", "192.568 s"), ("A again", "185.230 s"),
+                          ("Projected 500 GeV", "212.444 s"), ("C", "186.641 s"), ("A from four-vectors", "212.309 s"), ("F", "153.913 s")])
+        self.assertTrue(all(r["outcome"].startswith("Refused") for r in c["lead_rows"]))
+        self.assertIn("a refusal diagnostic only", c["lead_rows"][-1]["outcome"])
+        for value in ("One resident driver", "separate triangle worker", "same core", "one fresh lower-order process per operation",
+                      "no 83- or 87-term value and no sum"):
+            self.assertIn(value, c["lead"])
+        notes = " ".join(c["lead_notes"])
+        for value in ("to the sync of its report file", "after process launch, loading and argument checks", "0.102 s", "6.185 s",
+                      "Launch, final output and teardown are excluded", "parts of the operation time, not additions",
+                      "1,335.352 s wall and 1,321.365 s CPU", "292.318 s", "291.303 s", "by 1.014 s", "no exact CPU time per operation",
+                      "Nothing about determinism, accuracy or freshness is inferred", "witnessed by the launcher only",
+                      "No complete result and no validated speed claim", "earlier 77-term and 81-term runs of 17 Dec 2026 stay historical"):
+            self.assertIn(value, notes)
+        text = json.dumps(c, ensure_ascii=False)
+        for banned in ("83 / 87", "87 / 87", "guarantee", "speed-up of", "validated speed"):
+            self.assertNotIn(banned, text.replace("no validated speed claim", ""))
+        js = (self.root / "dashboard.js").read_text(encoding="utf-8")
+        self.assertIn("costTable(spec.lead_rows, spec.lead_title, LEAD_COLUMNS)", js)
+        self.assertLess(js.index('leadTitle.id = "changing-momenta-lead";'), js.index('const lists = element("div", "nl1-cando");'))
+
+    def test_v77_review_limits_and_qualified_core(self):
+        """v77: concise dated limits from the independent reviews (local starting point only, 41 of 130 reversed intervals, the
+        triangle matrix uncertainty, synthetic versus physical with the real cost unknown) and the crossline8 core qualified."""
+        block = self.data["livered"]["nl1_events"]
+        c = block["changing_momenta"]
+        self.assertEqual(c["limits_title"], "Limits found by independent reviews · 17 Dec 2026")
+        limits = {i["topic"]: i["text"] for i in c["limits"]}
+        self.assertEqual(list(limits), ["Pentabubble starting point", "Pentabubble bounds", "Triangle matrix", "Synthetic versus physical"])
+        self.assertIn("promising local candidate only", limits["Pentabubble starting point"])
+        self.assertIn("Transfer to other events stays refused", limits["Pentabubble starting point"])
+        self.assertIn("41 of 130 saved intervals", limits["Pentabubble bounds"])
+        self.assertIn("empty as written", limits["Pentabubble bounds"])
+        for value in ("27 entries", "493,156", "without an exact proof", "no certified error bound"):
+            self.assertIn(value, limits["Triangle matrix"])
+        self.assertIn("The real cost is unknown", limits["Synthetic versus physical"])
+        self.assertIn("its real cost is unknown", c["kinds"][1]["text"])
+        core = block["live81"]["core"]
+        self.assertNotIn("at any exact physical point", core)
+        self.assertIn("attempts a diagnostic evaluation of its 8 terms at an exact physical point and can fail its checks", core)
+        self.assertIn("ε⁻², ε⁻¹ and ε⁰", core)
+        js = (self.root / "dashboard.js").read_text(encoding="utf-8")
+        self.assertIn('limits.append(element("p", "nl1-live-kicker", spec.limits_title), list);', js)
+
+    def test_v77_generator_refuses_blanket_or_internal(self):
+        """v77: the generator refuses a cost row without its own setup or coverage, a lead without boundary notes and any internal
+        run, review or candidate label in the card."""
+        raw = json.loads((self.root / "livered.json").read_bytes())
+        where = "livered.json nl1_events.changing_momenta"
+        generate.changing_momenta_check(raw["nl1_events"]["changing_momenta"], where)
+        for mutate, message in ((lambda c: c["costs"][0].pop("covers"), "covers"),
+                                (lambda c: c["costs"][3].pop("setup"), "setup"),
+                                (lambda c: c.pop("lead_notes"), "lead_notes"),
+                                (lambda c: c["lead_rows"][0].pop("wall"), "wall"),
+                                (lambda c: c["limits"][0].update(text=""), "text"),
+                                (lambda c: c["lead_notes"].append("Measured in run ZZ1 under one clock."), "internal labels"),
+                                (lambda c: c["kept"].append("Reviewed as A900."), "internal labels"),
+                                (lambda c: c["limits"][0].update(text="Candidate A10 only."), "internal labels")):
+            bad = json.loads(json.dumps(raw["nl1_events"]["changing_momenta"]))
+            mutate(bad)
+            with self.assertRaisesRegex(ValueError, message):
+                generate.changing_momenta_check(bad, where)
+        page = json.dumps(self.data["livered"]["nl1_events"], ensure_ascii=False)
+        self.assertIsNone(generate.CHANGING_MOMENTA_INTERNAL.search(page))
+
+    def test_v77_drawing_ids_checked_and_larger_view(self):
+        """v77 live review optional item: the page checks every expected drawing id before announcing success and each gallery
+        card offers a larger drawing view with a pressed state."""
+        js = (self.root / "dashboard.js").read_text(encoding="utf-8")
+        for value in ("function missingDrawingIds(expected, drawings)", "const missing = missingDrawingIds(remaining.drawing_ids, file.drawings);",
+                      "drawings are missing from the loaded file", "drawingsComplete = true;", '"Larger drawing"',
+                      'card.classList.toggle("fg-card-large")', 'larger.setAttribute("aria-pressed"'):
+            self.assertIn(value, js)
+        self.assertLess(js.index("if (missing.length) {"), js.index('drawingStatus("loaded"'))
+        css = (self.root / "dashboard.css").read_text(encoding="utf-8")
+        self.assertIn(".fg-card-large { grid-column: 1 / -1; }", css)
+        drawings = json.loads((self.root / "drawings.json").read_bytes())["drawings"]
+        self.assertTrue(all(drawings[i].lstrip().startswith("<svg") for i in self.data["remaining"]["drawing_ids"]))
 
     @unittest.skipUnless(shutil.which("node"), "Node is not installed")
     def test_gallery_logic(self):
@@ -1876,7 +2026,7 @@ class CriticalPathV50(unittest.TestCase):
         self.assertEqual((sum(cells), sum(c["total"]["count"] for c in self.data["remaining"]["cells"])), (2935, 4482))
         pillar = next(p for p in self.data["livered"]["programme_progress"]["pillars"] if p["id"] == "public-graphs")
         self.assertEqual((pillar["metric"], pillar["percent_text"]), ("2,935 / 4,482", "65.5%"))
-        self.assertEqual(self.data["snapshot"]["revision"], DashboardV76.REVISION)
+        self.assertEqual(self.data["snapshot"]["revision"], DashboardV77.REVISION)
 
     def test_six_components(self):
         comps = {c["id"]: c for c in self.cp["components"]}
