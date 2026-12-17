@@ -1,0 +1,40 @@
+# qqlive-finalize 0.5.2 shipped test selection. Run:
+#   cargo test --release --offline --locked -j2 -- --test-threads=1
+# No ignored tests. Every fixture is LABELLED: synthetic qqlive-lower/1 records (chosen decimals in the bound
+# frame, exact T entries) and hash-derived or constructed packets; not physics, not producer output.
+# Real inputs: only the event lines tests/data/{A,B,C}.nl1 (published qqlive-core test events).
+intake::i01_synthetic_records_accepted_offline_labelled
+intake::i02_frame_texts_bound
+intake::i03_provenance_and_coverage_bound
+intake::i04_values_strict
+intake::i05_relations_and_identities
+intake::i06_wrong_event_refused
+intake::i07_issue_wording_not_parsed
+paths::p01_fresh_callback_called_once_with_exact_line_and_bound
+paths::p02_fresh_callback_refusals
+paths::p03_offline_record_labelled_untrusted_same_numbers
+paths::p04_group_producers_fresh_path
+paths::p05_incomplete_or_inconsistent_packet_sets_refused
+algebra::g01_pole_closure_identity_exact
+algebra::g02_hard_includes_cross_exactly_once
+algebra::g03_laurent_dv_identities
+algebra::g04_n_h_terms_exactly_once
+algebra::g05_error_propagation_linear_and_null
+algebra::g06_adverse_re_im_swap_and_sign
+algebra::g07_exact_arithmetic_no_binary_rounding
+algebra::g08_born_normalisation_and_scale
+cli::c01_cli_positive_and_negative
+issues::a01_missing_members_refused_without_panic_all_entries
+issues::a02_cli_missing_members_exit_2_no_panic
+issues::a03_lower_frame_one_compact_line
+issues::a04_packet_frame_one_line
+issues::a05_packet_method_issues_and_core_records_preserved
+issues::a06_group_path_core_report_and_unauthenticated_warning
+issues::a07_strict_utf8_json_before_ascii_conversion_all_entries
+issues::a08_cli_strict_utf8_both_commands
+issues::a09_blank_provenance_is_absent_library_and_cli
+issues::a10_role_null_uncertainty_propagates_lower_null_refused
+issues::a11_provenance_needs_ascii_identifier_library_and_mixed8
+issues::a12_cli_provenance_needs_ascii_identifier
+issues::a13_integer_wire_type_object_refused_before_value_coercion
+# 34 tests (7 intake, 5 paths, 8 algebra, 1 cli, 13 issues).
