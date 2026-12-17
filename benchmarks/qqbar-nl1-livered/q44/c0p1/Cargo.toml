@@ -1,0 +1,14 @@
+[package]
+name = "c0p1"
+version = "0.1.0"
+edition = "2021"
+publish = false
+description = "Shear-chart primitives (exact one-coordinate integrals, tanh-sinh rules, multiprecision helpers) used by m8fast; library only"
+
+[lib]
+path = "src/lib.rs"
+test = false
+doctest = false
+
+[dependencies]
+numerica = { git = "https://github.com/symbolica-dev/symbolica", rev = "394f6e16d97823ac3920e95a5537741a26622dcd" }

@@ -1,0 +1,38 @@
+[package]
+name = "nl1q44"
+version = "0.1.0"
+edition = "2021"
+publish = false
+description = "DIAGNOSTIC fast live exact-event n_l^1 qqbar -> t tbar H bare two-loop roles q36 (36 IDs) and mixed8 (8 IDs), contract pp-tth-nl1-v1"
+readme = "README.md"
+autobins = false
+autotests = false
+autoexamples = false
+autobenches = false
+
+[lib]
+name = "nl1q44"
+path = "src/lib.rs"
+test = false
+doctest = false
+
+[[bin]]
+name = "nl1q44"
+path = "src/main.rs"
+test = false
+
+[[bin]]
+name = "nl1q44-control"
+path = "src/control.rs"
+test = false
+
+[dependencies]
+m8hpc = { path = "../m8hpc" }
+m8fast = { path = "../m8fast" }
+symbolica = { version = "~3.0.0", default-features = false, features = ["integer-gmp", "float-mpfr"] }
+serde_json = { version = "1", features = ["float_roundtrip", "arbitrary_precision"] }
+sha2 = { version = "=0.10.9", default-features = false }
+
+[[test]]
+name = "nl1q44-tests"
+path = "tests/all.rs"

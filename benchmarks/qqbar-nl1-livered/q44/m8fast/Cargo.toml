@@ -1,0 +1,16 @@
+[package]
+name = "m8fast"
+version = "0.1.0"
+edition = "2021"
+publish = false
+description = "DIAGNOSTIC fast mixed8 kernel: m8hpc physics and assembly with one real shear chart for both triangle orientations (exact one-coordinate primitives) and a real-axis heavy bubble; library only, consumed by ../nl1q44"
+
+[lib]
+path = "src/lib.rs"
+test = false
+doctest = false
+
+[dependencies]
+m8hpc = { path = "../m8hpc" }
+c0p1 = { path = "../c0p1" }
+numerica = { git = "https://github.com/symbolica-dev/symbolica", rev = "394f6e16d97823ac3920e95a5537741a26622dcd" }

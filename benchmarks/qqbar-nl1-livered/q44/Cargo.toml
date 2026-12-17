@@ -1,0 +1,19 @@
+# q44: one Cargo workspace for the diagnostic q36 + mixed8 evaluator (44 of 87 n_l^1 IDs).
+# Build inside a checkout of the repository: the coefficient tables and the published core
+# (../core) are read by repository-relative path. See README.md.
+[workspace]
+resolver = "2"
+members = ["nl1q44", "m8fast", "c0p1", "m8hpc", "group-check"]
+
+# symbolica 3.0 and the numerica used by the q44 crates come from one pinned revision.
+# The published core (../core) pins its own numerica revision; both are kept unchanged.
+[patch.crates-io]
+symbolica = { git = "https://github.com/symbolica-dev/symbolica", rev = "394f6e16d97823ac3920e95a5537741a26622dcd" }
+numerica = { git = "https://github.com/symbolica-dev/symbolica", rev = "394f6e16d97823ac3920e95a5537741a26622dcd" }
+graphica = { git = "https://github.com/symbolica-dev/symbolica", rev = "394f6e16d97823ac3920e95a5537741a26622dcd" }
+
+# Release only. strip only reduces file size; it does not change any computed value.
+[profile.release]
+debug = false
+incremental = false
+strip = true

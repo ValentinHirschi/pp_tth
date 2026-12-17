@@ -1,0 +1,13 @@
+[package]
+name = "m8hpc"
+version = "0.1.0"
+edition = "2021"
+publish = false
+description = "DIAGNOSTIC high-precision kernel for the mixed8 group (8 IDs) of the n_l^1 qqbar -> t tbar H bare two-loop amplitude; physics types, assembly and the slow comparison kernel; library only"
+
+[lib]
+path = "src/lib.rs"
+doctest = false
+
+[dependencies]
+numerica = { git = "https://github.com/symbolica-dev/symbolica", rev = "394f6e16d97823ac3920e95a5537741a26622dcd" }

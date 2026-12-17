@@ -1,0 +1,17 @@
+[package]
+name = "nl1q44-group-check"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.96"
+publish = false
+description = "Runs the nl1q44 q36_mixed8 group adapter in process through the published qqlive-core group API (groups::evaluate_groups, packet::parse_for_event); diagnostic check only"
+
+[[bin]]
+name = "nl1q44-group-check"
+path = "src/main.rs"
+test = false
+
+[dependencies]
+qqlive-core = { path = "../../core" }
+nl1q44 = { path = "../nl1q44" }
+serde_json = { version = "=1.0.157", features = ["arbitrary_precision"] }
