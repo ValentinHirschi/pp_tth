@@ -141,6 +141,8 @@ Since v80 a cost row may time a reduction step done by a newer method beside the
 
 Since v81 one cost row may hold several separate processes of one study, such as a fresh numerator run timed in CPU, preparation included, beside the wall time of the solve that follows it. The row names each clock and says they are never added. `news_items` may cite graphs by their public identifiers.
 
+Since v82 a cost row separates a program's internal timer from the clock of its whole or supervised process, which can include launch and decompression, and names both. A correction to an earlier statement keeps the earlier wording in a `kept` line that says what was overstated. A stability statement may give local pole orders of single blocks at sampled modular fields, never as a bound for the whole system.
+
 `catalogue.json` may name `latest_science`, an ancestor of `revision`, when the snapshot commit adds no science; the page then shows it beside the snapshot revision and the count footer uses it. The remaining-work section opens with a jump index to the family galleries, the changing-momenta card and the timing history, with a drawing status line that offers a retry if `drawings.json` fails to load. Each gallery ends with a link back to the index.
 
 ## Native campaign observations
