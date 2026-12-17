@@ -824,6 +824,26 @@ function changingMomentaCard(spec) {
     lead.append(leadTitle, element("p", "nl1-event-note", spec.lead), costTable(spec.lead_rows, spec.lead_title, LEAD_COLUMNS), notes);
     card.append(lead);
   }
+  // v78: a newly public package follows the latest run, with its tests, refusals, limits and clocks visible without a click.
+  if (Array.isArray(spec.public_items) && spec.public_items.length) {
+    const pub = element("section", "nl1-live-part nl1-public");
+    const pubTitle = element("h5", "nl1-live-kicker", spec.public_title);
+    pubTitle.id = "changing-momenta-public";
+    pub.setAttribute("aria-labelledby", pubTitle.id);
+    const list = element("dl", "nl1-kind-list");
+    for (const item of spec.public_items) {
+      const group = element("div");
+      group.append(element("dt", "", item.topic), element("dd", "", item.text));
+      list.append(group);
+    }
+    pub.append(pubTitle, element("p", "nl1-event-note", spec.public_lead), list);
+    if (Array.isArray(spec.public_links) && spec.public_links.length) {
+      const links = element("p", "nl1-public-links");
+      for (const link of spec.public_links) links.append(sourceLink(link.label, link.url), " ");
+      pub.append(links);
+    }
+    card.append(pub);
+  }
   const lists = element("div", "nl1-cando");
   for (const [key, title, tone] of [["can", spec.can_title, "yes"], ["cannot", spec.cannot_title, "no"]]) {
     const part = element("div", "nl1-live-part nl1-cando-" + tone);
@@ -1497,7 +1517,11 @@ function galleryCard(entry) {
     caption.title = "Stable graph id " + graph.id + (graph.name ? "; the name " + graph.name + " is per cell" : "");
     const others = (slotOwners().get(graph.id) || []).filter(title => title !== entry.title);
     if (others.length) caption.append(element("span", "fg-also", "Same graph also represents " + others.join(", ")));
-    figure.append(drawingImage(graph, {title: entry.title}, "fg-drawing"), caption);
+    // v78: the drawing sits in its own pan box. In the larger view on a phone it is drawn wider than the card and can be
+    // moved sideways inside the box, so narrow screens get a real enlargement without page scroll.
+    const pan = element("div", "fg-pan");
+    pan.append(drawingImage(graph, {title: entry.title}, "fg-drawing"));
+    figure.append(pan, caption);
     thumbs.append(figure);
   }
   const title = element("a", "fg-title", entry.title);
@@ -1513,6 +1537,19 @@ function galleryCard(entry) {
     const on = card.classList.toggle("fg-card-large");
     larger.setAttribute("aria-pressed", on ? "true" : "false");
     larger.textContent = on ? "Smaller drawing" : "Larger drawing";
+    // v78: a scrollable pan box is reachable by keyboard and named only while the larger view is on.
+    for (const pan of card.querySelectorAll(".fg-pan")) {
+      if (on) {
+        pan.tabIndex = 0;
+        pan.setAttribute("role", "region");
+        pan.setAttribute("aria-label", "Larger drawing, scroll sideways to see all of it");
+      } else {
+        pan.removeAttribute("tabindex");
+        pan.removeAttribute("role");
+        pan.removeAttribute("aria-label");
+        pan.scrollLeft = 0;
+      }
+    }
   });
   card.append(thumbs, title, progressBar(entry.progress, entry.title + ": " + workHeadline(entry.progress, "graphs")), meta, larger);
   return card;

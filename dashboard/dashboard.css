@@ -1169,6 +1169,18 @@ details[open] > summary > .disclosure { transform: translateY(0.12rem) rotate(22
 @media (max-width: 40rem) {
   .fg-larger { font-size: 0.86rem; padding: 0.3rem 0.65rem; }
 }
+/* v78: newly public package block in the changing-momenta card, and a pannable larger drawing on phones (live review optional
+   item, 17 Dec 2026: on 360 px, 45 of 215 positions barely grew). The pan box scrolls inside the card, never the page. */
+.nl1-public { margin-top: 0.5rem; padding: 0.45rem 0.55rem; border-left: 3px solid #4f7d5a; background: #f6faf7; }
+.nl1-public-links { margin: 0.35rem 0 0; font-size: 0.78rem; display: flex; flex-wrap: wrap; gap: 0.2rem 0.8rem; }
+.fg-pan { min-width: 0; max-width: 100%; }
+.fg-card-large .fg-pan { overflow-x: auto; overscroll-behavior-x: contain; border-radius: 0.3rem; }
+.fg-card-large .fg-pan:focus-visible { outline: 2px solid #5b7aa0; outline-offset: 2px; }
+@media (max-width: 40rem) {
+  .fg-card-large .fg-pan .fg-drawing { width: 250%; max-width: none; }
+  .fg-card-large .fg-pan .fg-drawing.graph-wide { width: 400%; }
+  .fg-card-large .fg-caption::after { content: "Swipe sideways inside the drawing to see all of it."; flex-basis: 100%; }
+}
 @media (max-width: 40rem) {
   .fg-caption, .fg-cell, .fg-also { font-size: 0.8rem; }
   .fg-caption .graph-id { font-size: 0.82rem; }

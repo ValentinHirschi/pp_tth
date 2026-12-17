@@ -888,8 +888,8 @@ class DashboardV77(unittest.TestCase):
     extraction, no physical sums), as_of stamps not ahead of the commit, the v65 n_l^1 combined double virtual at 500 GeV preserved,
     and every certified headline unchanged."""
 
-    REVISION = "6affd531bea9a0b5081e70cf8153363fdb17ada6"  # snapshot revision (v77: the v76 record, no new science)
-    LATEST_SCIENCE = "a41bf4ebf5297ff64d41cb3cdf29c41241d8809a"  # latest science change (v75, finalizer 0.5.2)
+    REVISION = "e2930e396b1d469234ac588443145b99c392e3b4"  # snapshot revision (v78: the q11 update, latest public science)
+    LATEST_SCIENCE = "e2930e396b1d469234ac588443145b99c392e3b4"  # latest science change (v78, q11 update), equal to the snapshot
     TAYLOR = "4d1f13b4c73a4d4a6d9aa9acdd90da062c70a900"  # crossline8 Taylor engine (v74)
     PACKAGES = {"q11": "8e1c17005faec2f2791c150f82e3f596b96d0bd5", "q44": "2e69d54be8e02a0a99f2808facb3a92534363568",
                 "lower": "84482b78a10a46ba3ba49d813f04de9b97a8824c", "finalize": "a41bf4ebf5297ff64d41cb3cdf29c41241d8809a"}
@@ -1076,9 +1076,10 @@ class DashboardV77(unittest.TestCase):
         linked = {link["label"] for i in items if i["status"] == "public" for link in i.get("links", [])}
         self.assertEqual(({c for _, c, *_ in self.RELEASES} | {"8603879a", "503a5c3b", "a38d966f", "a82b18c7", "083de07e",
                                                                "9f9503bd", "7a9d2cea", "c707613", "4d1f13b4", "a41bf4eb", "84482b78",
-                                                               "2e69d54b", "8e1c1700"}) - {"503a5c3b"} - linked, set())
-        self.assertEqual([i["id"] for i in items[:4]], ["public-a41bf4eb-qqbar-nl1-diagnostic-packages", "public-4d1f13b4-qqbar-crossline8-taylor",
-                                                        "public-7a9d2cea-qqbar-nl1-fixed-mass-core", "public-9f9503bd-qqbar-light-s-channel36"])
+                                                               "2e69d54b", "8e1c1700", "e2930e39"}) - {"503a5c3b", "a38d966f"} - linked, set())
+        self.assertEqual([i["id"] for i in items[:4]], ["public-e2930e39-qqbar-q11-stricter-checks", "public-a41bf4eb-qqbar-nl1-diagnostic-packages",
+                                                        "public-4d1f13b4-qqbar-crossline8-taylor", "public-7a9d2cea-qqbar-nl1-fixed-mass-core"])
+        self.assertNotIn("public-a38d966f-famid-d3009-regression", self.items)  # v78: the oldest method-only row gives way
         self.assertNotIn("public-503a5c3b-hard-cross-1tev", self.items)  # v75: the oldest method-only row gives way
         self.assertNotIn("public-df713e48-analytic-four-masters", self.items)  # v74: the oldest method-only row gives way
         self.assertNotIn("public-ebfed050-gg-nl1-443-finite-remainder", self.items)  # v73: the oldest public row gives way (pillar keeps ebfed050)
@@ -1228,13 +1229,7 @@ class DashboardV77(unittest.TestCase):
                       "no bank, master, event or graph credit", "2,935 / 4,482 unchanged, 1,547 open nₗ⁰", "No all-cell IBP proof"):
             self.assertIn(value, check["scope"])
         self.assertNotIn("famid-d3009", json.dumps([s["source_ids"] for s in self.data["stages"]]))  # no timing entry
-        row = self.items["public-a38d966f-famid-d3009-regression"]
-        self.assertEqual((row["status"], row["utc"]), ("public", "2026-12-16T04:58:36Z"))
-        self.assertEqual(row["links"], [{"label": "a38d966f", "url": self.COMMIT + self.FAMID}])
-        for value in ("82,200 / 82,200 cells", "23 active masters", "71 structural zeros", "D1314 at the probes only (modular)",
-                      "Replay, not solving", "not blind", "procedural", "41 / 41 tests", "No published timing",
-                      "2,935 / 4,482 unchanged, 1,547 open nₗ⁰"):
-            self.assertIn(value, row["summary"])
+        self.assertNotIn("public-a38d966f-famid-d3009-regression", self.items)  # v78: the timeline row gives way, the archive entry stays
 
     def test_v69_no_count_or_credit_moves(self):
         """Neither v69 release moves a count, a state or a headline: no census, critical-path, pillar or pipeline text cites
@@ -1573,7 +1568,7 @@ class DashboardV77(unittest.TestCase):
         for value in ("no graph credit", "81 of the 87 bare terms", "244.59 s wall", "0.096 s setup", "failed", "No 87-term sum",
                       "2,935 / 4,482 unchanged"):
             self.assertIn(value, row["summary"])
-        when = subprocess.run(["git", "-C", str(self.root), "log", "-1", "--format=%cI", self.LATEST_SCIENCE], capture_output=True, text=True)
+        when = subprocess.run(["git", "-C", str(self.root), "log", "-1", "--format=%cI", self.PACKAGES["finalize"]], capture_output=True, text=True)
         if when.returncode == 0:
             self.assertEqual(row["utc"], when.stdout.strip().replace("+00:00", "Z"))
         for value in ("q q̄ first, then gg", "81 / 87 q q̄ terms", "no 87-term sum", "generic gg stays open"):
@@ -1596,7 +1591,8 @@ class DashboardV77(unittest.TestCase):
         self.assertEqual([r["date"] for r in rows], sorted(r["date"] for r in rows))
         self.assertTrue(all(re.fullmatch(r"\d{4}-\d{2}-\d{2}", r["date"]) for r in rows))
         self.assertTrue(all(r["clock"] in ("wall", "CPU", "wall / CPU") for r in rows))
-        self.assertEqual({r["run"] for r in rows}, {"58 / 87", "66 / 87", "77 / 87", "81 / 87", "6 triangles", "4 pentabubbles", "D108 matrices"})
+        self.assertEqual({r["run"] for r in rows}, {"58 / 87", "66 / 87", "77 / 87", "81 / 87", "6 triangles", "4 pentabubbles", "D108 matrices",
+                                                    "q11, 11 / 87"})
         failed = [r for r in rows if r["outcome"].startswith(("Failed", "Refused"))]
         self.assertEqual([(r["run"], r["value"]) for r in failed], [("81 / 87", "1,091.06 s / 1,075.47 s"), ("6 triangles", "42.97 s first, 42.92 s changed"),
                                                                    ("77 / 87", "140.237 s and 140.600 s"), ("6 triangles", "37.44 s and 44.47 s"),
@@ -1620,7 +1616,7 @@ class DashboardV77(unittest.TestCase):
     def test_v76_snapshot_and_latest_science(self):
         """v76: the snapshot names the latest science change a41bf4eb, an ancestor. v77: the snapshot is the v76 record 6affd531."""
         self.assertEqual(self.data["snapshot"]["revision"], self.REVISION)
-        self.assertEqual(self.data["snapshot"]["latest_science"], self.LATEST_SCIENCE)
+        self.assertEqual(self.data["snapshot"].get("latest_science", self.data["snapshot"]["revision"]), self.LATEST_SCIENCE)
         self.assertEqual(json.loads((self.root / "catalogue.json").read_bytes())["latest_science"], self.LATEST_SCIENCE)
         js = (self.root / "dashboard.js").read_text(encoding="utf-8")
         self.assertIn('"Latest science change"', js)
@@ -1657,7 +1653,8 @@ class DashboardV77(unittest.TestCase):
         self.assertIn("601 are missing", costs["Triangle coefficients at projected 500 GeV"]["outcome"])
         self.assertIn("never added up", c["cost_note"])
         self.assertIn("no total, rate or extrapolation", c["why"])
-        self.assertEqual([p["topic"] for p in c["progress"]], ["Reduction (IBP)", "Transport", "Boundaries", "Stability", "Benchmarking"])
+        self.assertEqual([p["topic"].split(" · ")[0] for p in c["progress"]], ["Reduction (IBP)", "Transport", "Boundaries", "Stability",
+                                                                               "Benchmarking"])
         self.assertIn("After tuning on the test set", c["progress"][3]["text"])
         kept = " ".join(c["kept"])
         for value in ("81-term run of 17 Dec 2026 is historical", "No held 83-term measurement", "The latest run holds 77 terms and refuses",
@@ -1773,7 +1770,9 @@ class DashboardV77(unittest.TestCase):
         c = block["changing_momenta"]
         self.assertEqual(c["limits_title"], "Limits found by independent reviews · 17 Dec 2026")
         limits = {i["topic"]: i["text"] for i in c["limits"]}
-        self.assertEqual(list(limits), ["Pentabubble starting point", "Pentabubble bounds", "Triangle matrix", "Synthetic versus physical"])
+        limits = {topic.split(" · ")[0]: text for topic, text in limits.items()}  # v78: topics carry updated, unchanged or new
+        self.assertEqual(list(limits), ["Pentabubble starting point", "Pentabubble bounds", "Pentabubble lower block", "Triangle matrix",
+                                        "Synthetic versus physical", "One-loop and lower-order checks"])
         self.assertIn("promising local candidate only", limits["Pentabubble starting point"])
         self.assertIn("Transfer to other events stays refused", limits["Pentabubble starting point"])
         self.assertIn("41 of 130 saved intervals", limits["Pentabubble bounds"])
@@ -2007,6 +2006,144 @@ class DashboardV77(unittest.TestCase):
         self.assertIsNone(re.search(r"\bba" + r"tch\b", json.dumps(self.livered, ensure_ascii=False), re.I))
         models = set(re.findall(r"Claude [A-Z][a-z]+ [\d.]+|GPT [\d.]+ [A-Z][a-z]+|Gemini [\d.]+ [A-Z][a-z]+", text))
         self.assertEqual(models, {"Claude Opus 5.5", "GPT 6.3 Astra", "Gemini 4 Neon"})
+
+
+class DashboardV78(unittest.TestCase):
+    """Dashboard v78 (17 Dec 2026): the q11 update at e2930e39 in the changing-momenta card, its timed run apart from the release
+    replay, updated review limits with unchanged topics marked, a pannable larger drawing on phones, counts and drawings unchanged."""
+
+    def setUp(self):
+        self.root = HERE.parents[0]
+        self.data = json.loads((self.root / "data.json").read_bytes())
+        self.raw = json.loads((self.root / "livered.json").read_bytes())
+        self.c = self.data["livered"]["nl1_events"]["changing_momenta"]
+
+    def test_snapshot_counts_and_drawings_unchanged(self):
+        self.assertEqual(self.data["snapshot"]["revision"], "e2930e396b1d469234ac588443145b99c392e3b4")
+        self.assertNotIn("latest_science", self.data["snapshot"])  # equal to the snapshot, so not named twice
+        for name in ("drawings.json", "family-pipeline.json"):
+            self.assertEqual(json.loads((self.root / name).read_bytes())["revision"], self.data["snapshot"]["revision"])
+        cells = {c["cell"]: c for c in self.data["remaining"]["cells"]}
+        self.assertEqual((sum(c["tally"]["complete"] for c in cells.values()), sum(c["total"]["count"] for c in cells.values())), (2935, 4482))
+        self.assertEqual(len(self.data["remaining"]["drawing_ids"]), 214)
+        self.assertEqual(sum(len(c["families"]) for c in self.data["remaining"]["cells"])
+                         + len(self.data["remaining"]["families"]["maximal_families"]), 148)
+
+    def test_public_q11_block(self):
+        c = self.c
+        keys = list(c)
+        self.assertEqual(keys[6:10], ["lead_title", "lead", "lead_rows", "lead_notes"])  # the reviewed lead stays first
+        self.assertEqual(keys[10:14], ["public_title", "public_lead", "public_items", "public_links"])
+        self.assertIn("e2930e39", c["public_title"])
+        self.assertIn("No number, threshold, schedule or count changed", c["public_lead"])
+        items = {i["topic"]: i["text"] for i in c["public_items"]}
+        self.assertEqual(list(items), ["Tests and refusals", "Independent rebuild of both versions", "Unchanged values",
+                                       "Validation still missing", "Timing"])
+        for value in ("30 automated tests pass", "13 for the checked comparison tools", "7 for failure handling", "4 controls",
+                      "4 identity", "2 for the evaluator", "no result line", "exactly planar event are refused", "never pass"):
+            self.assertIn(value, items["Tests and refusals"])
+        self.assertIn("13 different events and A repeated", items["Independent rebuild of both versions"])
+        self.assertIn("All 14 value series are bitwise identical", items["Unchanged values"])
+        for value in ("matched 6 events", "no partner for the other 7", "6.00459 u", "No external one-loop cross-check", "No validation"):
+            self.assertIn(value, items["Validation still missing"])
+        for value in ("244.71 s wall and 242.35 s CPU", "about 17.3 s per event", "launch, setup and child processes included",
+                      "238.62 s wall", "not a second speed measurement"):
+            self.assertIn(value, items["Timing"])
+        self.assertEqual([l["url"] for l in c["public_links"]],
+                         ["https://github.com/ValentinHirschi/pp_tth/commit/e2930e396b1d469234ac588443145b99c392e3b4",
+                          "https://github.com/ValentinHirschi/pp_tth/tree/e2930e396b1d469234ac588443145b99c392e3b4/benchmarks/qqbar-nl1-livered/q11"])
+        js = (self.root / "dashboard.js").read_text(encoding="utf-8")
+        self.assertLess(js.index('leadTitle.id = "changing-momenta-lead";'), js.index('pubTitle.id = "changing-momenta-public";'))
+        self.assertLess(js.index('pubTitle.id = "changing-momenta-public";'), js.index('const lists = element("div", "nl1-cando");'))
+
+    def test_q11_timed_run_apart_from_release_replay(self):
+        costs = {r["what"]: r for r in self.c["costs"]}
+        run = costs["q11, 11 of 87 terms, 14 events, original timed run"]
+        replay = costs["q11 release replay, the same 14 events after rebuilding both versions"]
+        self.assertEqual((run["clock"], replay["clock"]), ("wall / CPU", "wall / CPU"))
+        self.assertIn("All 14 events 244.71 s wall and 242.35 s CPU", run["warm"])
+        self.assertIn("including launch, setup and child processes", run["covers"])
+        self.assertIn("No independent validation", run["outcome"])
+        self.assertEqual(replay["kind"], "Rebuild check, not a new speed measurement")
+        self.assertIn("238.623 s wall and 236.412 s CPU", replay["warm"])
+        self.assertIn("not a speed-up claim", replay["covers"])
+        rows = [r for r in self.data["livered"]["nl1_events"]["timing_history"]["rows"] if r["run"] == "q11, 11 / 87"]
+        self.assertEqual([r["value"] for r in rows], ["244.71 s / 242.35 s for all 14", "238.62 s / 236.41 s for all 14"])
+        self.assertIn("not a new speed measurement", rows[1]["role"])
+        self.assertEqual(self.data["livered"]["nl1_events"]["timing_history"]["rows"][-2:], rows)  # newest last
+
+    def test_v77_resident_run_kept(self):
+        c = self.c
+        self.assertTrue(c["lead_title"].startswith("Latest multi-term run · 17 Dec 2026"))
+        self.assertIn("four pentabubbles and the six triangle terms", c["lead"])
+        self.assertEqual(len(c["lead_rows"]), 7)
+        self.assertIn("by 1.014 s", " ".join(c["lead_notes"]))
+        self.assertEqual(c["costs"][0]["first"], "A 191.036 s, including that setup")
+
+    def test_limits_and_progress_dated(self):
+        limits = {i["topic"]: i["text"] for i in self.c["limits"]}
+        self.assertEqual(list(limits), ["Pentabubble starting point · updated", "Pentabubble bounds · updated",
+                                        "Pentabubble lower block · new", "Triangle matrix · updated",
+                                        "Synthetic versus physical · unchanged", "One-loop and lower-order checks · new"])
+        bounds = limits["Pentabubble bounds · updated"]
+        for value in ("41 of 130", "empty as written", "not repaired by sorting", "452 of 452", "24,971 checks", "72 comparisons",
+                      "12 with the second, the 12 being a subset of the 72", "single exact points", "No transfer"):
+            self.assertIn(value, bounds)
+        lower = limits["Pentabubble lower block · new"]
+        for value in ("one leg of one crossing", "52 of 285", "233 are missing", "conditional"):
+            self.assertIn(value, lower)
+        tri = limits["Triangle matrix · updated"]
+        for value in ("27 entries", "event A only", "7 related pivots", "single implementation", "34", "493,156", "without an exact proof"):
+            self.assertIn(value, tri)
+        one = limits["One-loop and lower-order checks · new"]
+        for value in ("none a validation", "12 pairs", "352 of 352", "withdrawn", "not blind", "quotient test failed at every event"):
+            self.assertIn(value, one)
+        topics = [p["topic"] for p in self.c["progress"]]
+        self.assertEqual(topics, ["Reduction (IBP) · updated", "Transport · unchanged", "Boundaries · updated", "Stability · unchanged",
+                                  "Benchmarking · updated"])
+        self.assertIn("17 Dec 2026", self.c["progress_title"])
+        kept = " ".join(self.c["kept"])
+        for value in ("q11 update changes no value", "493,156 conditional drops", "530 / 530 only at the archived fixed 500 GeV event"):
+            self.assertIn(value, kept)
+
+    def test_milestone_row_and_plain_text(self):
+        items = self.data["livered"]["recent_milestones"]["items"]
+        self.assertEqual(len(items), 12)
+        row = items[0]
+        self.assertEqual((row["id"], row["status"], row["utc"]), ("public-e2930e39-qqbar-q11-stricter-checks", "public", "2026-12-17T08:42:38Z"))
+        for value in ("no graph credit", "30 tests", "bitwise identical on all 14 events", "6 events matched and 7 without a partner",
+                      "6.00459 u", "No validation", "2,935 / 4,482 unchanged"):
+            self.assertIn(value, row["summary"])
+        text = json.dumps(self.c, ensure_ascii=False)
+        self.assertNotIn(";", text)
+        self.assertIsNone(generate.CHANGING_MOMENTA_INTERNAL.search(text))
+        for word in ("steward", "fail closed", "two-tree", "Opus", "Astra"):
+            self.assertNotIn(word, text)
+
+    def test_generator_refuses_incomplete_public_block(self):
+        where = "livered.json nl1_events.changing_momenta"
+        spec = self.raw["nl1_events"]["changing_momenta"]
+        generate.changing_momenta_check(spec, where)
+        for mutate, message in ((lambda c: c.pop("public_links"), "public links"),
+                                (lambda c: c["public_links"][0].update(url="http://example.org/x"), "HTTPS"),
+                                (lambda c: c.pop("public_lead"), "public_lead"),
+                                (lambda c: c["public_items"][0].update(text=""), "text"),
+                                (lambda c: c["public_items"].append({"topic": "Timing", "text": "Timed in run ZZ7."}), "internal labels")):
+            bad = json.loads(json.dumps(spec))
+            mutate(bad)
+            with self.assertRaisesRegex(ValueError, message):
+                generate.changing_momenta_check(bad, where)
+
+    def test_phone_pan_view(self):
+        js = (self.root / "dashboard.js").read_text(encoding="utf-8")
+        for value in ('const pan = element("div", "fg-pan");', "figure.append(pan, caption);", 'card.querySelectorAll(".fg-pan")',
+                      "pan.tabIndex = 0;", 'pan.removeAttribute("tabindex");', "pan.scrollLeft = 0;"):
+            self.assertIn(value, js)
+        css = (self.root / "dashboard.css").read_text(encoding="utf-8")
+        self.assertIn(".fg-card-large .fg-pan { overflow-x: auto;", css)
+        phone = css[css.index("/* v78: newly public package block"):css.rindex("@media (max-width: 40rem)")]
+        self.assertIn(".fg-card-large .fg-pan .fg-drawing { width: 250%; max-width: none; }", phone)
+        self.assertIn(".fg-card-large .fg-pan .fg-drawing.graph-wide { width: 400%; }", phone)
 
 
 class CriticalPathV50(unittest.TestCase):

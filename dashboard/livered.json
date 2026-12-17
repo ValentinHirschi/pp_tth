@@ -1,13 +1,13 @@
 {
   "schema": "pp-tth-livered-v1",
-  "updated_utc": "2026-12-17T06:58:00Z",
+  "updated_utc": "2026-12-17T08:52:00Z",
   "basis": "not yet public",
   "title": "LiveRed + RustFlow: per-point reduction & master transport",
   "subtitle": "Live numerical replay of compiled ordered IBP rules coupled to single-vector master transport, contrasted against upfront 5D functional reconstruction (PreRed). All LiveRed metrics below are internal R&D milestones; they set no pipeline state and move no public graph count.",
   "rate_chf_per_core_h": 0.002,
   "programme_progress": {
     "title": "Programme progress across all four active pillars",
-    "subtitle": "Public graph count 2,935 / 4,482 = 65.5% at 78b22701 (+7 graphs since bfee8d2e in 1 release: q q̄ D608, D618, D611 and D619 and gg D2694, D2687 and D2695 of M57ae364f57 and M1419379e1b, closed by the RustFlow bank9 finite-field setup). q q̄ graphs with leading N_c² support public: 196 / 214 = 91.6%. Open nₗ⁰ graphs: 1,547. ALL 530 / 530 nₗ¹ two-loop graphs stay COMPLETE at the archived 500 GeV event only (gg 443 / 443, q q̄ 87 / 87; graph coverage at one event, not a time at a new point) with the flagship 443-graph finite remainder H⁽²,gg,nₗ¹⁾ public below 0.50× gate_B at every order and both scales. Reusable nₗ¹ evaluation at changed kinematics goes q q̄ first, then gg: one process ran 81 / 87 q q̄ terms on one core (244.59 s wall at the projected 500 GeV point; the exact 1 TeV event failed at the pentabubble time limit), the six triangle terms are timed only in a separate replay, the core, crossline8, q11, q44, the lower orders and finalizer 0.5.2 are public and diagnostic (a41bf4eb), no 87-term sum exists, and generic gg stays open. Private tests later on 17 Dec 2026: a 19-master differential system for the four pentabubble crossings has moved synthetic data only, the six triangle terms failed all nine live checks, and no 83- or 87-term time exists. Internal R&D, not counted: exact bivariate A(η, ε) closed for M0d83a1568c 150 / 150 = 100.0% and for M8fe7e9b8b1 132 / 140 (100% of its ≤ 6-line blocks), both at 0.00 CHF.",
+    "subtitle": "Public graph count 2,935 / 4,482 = 65.5% at 78b22701 (+7 graphs since bfee8d2e in 1 release: q q̄ D608, D618, D611 and D619 and gg D2694, D2687 and D2695 of M57ae364f57 and M1419379e1b, closed by the RustFlow bank9 finite-field setup). q q̄ graphs with leading N_c² support public: 196 / 214 = 91.6%. Open nₗ⁰ graphs: 1,547. ALL 530 / 530 nₗ¹ two-loop graphs stay COMPLETE at the archived 500 GeV event only (gg 443 / 443, q q̄ 87 / 87; graph coverage at one event, not a time at a new point) with the flagship 443-graph finite remainder H⁽²,gg,nₗ¹⁾ public below 0.50× gate_B at every order and both scales. Reusable nₗ¹ evaluation at changed kinematics goes q q̄ first, then gg: one process ran 81 / 87 q q̄ terms on one core (244.59 s wall at the projected 500 GeV point; the exact 1 TeV event failed at the pentabubble time limit), the six triangle terms are timed only in a separate replay, the core, crossline8, q11, q44, the lower orders and finalizer 0.5.2 are public and diagnostic (a41bf4eb, q11 updated at e2930e39), no 87-term sum exists, and generic gg stays open. Private tests later on 17 Dec 2026: a 19-master differential system for the four pentabubble crossings has moved synthetic data only, the six triangle terms failed all nine live checks, and no 83- or 87-term time exists. Internal R&D, not counted: exact bivariate A(η, ε) closed for M0d83a1568c 150 / 150 = 100.0% and for M8fe7e9b8b1 132 / 140 (100% of its ≤ 6-line blocks), both at 0.00 CHF.",
     "pillars": [
       {
         "id": "public-graphs",
@@ -138,6 +138,24 @@
     "subtitle": "Dated trajectory of public releases and precision upgrades, independent certifications, the nₗ¹ closure, and the 2 active nₗ⁰ lanes (internal R&D, not counted in public totals) behind the 2,935 / 4,482 graph count.",
     "items": [
       {
+        "id": "public-e2930e39-qqbar-q11-stricter-checks",
+        "status": "public",
+        "utc": "2026-12-17T08:42:38Z",
+        "stream": "Method interface · q q̄ nₗ¹ q11 update, stricter checks and 30 tests, diagnostic",
+        "summary": "Updated q11 package for the 11-term group, no graph credit. It withholds the result line when any internal check fails or is missing, its comparison tools reject such rows, and 30 tests cover failures and refusals. A separate replay rebuilt the previous and the new version: values bitwise identical on all 14 events. The higher-resolution comparison stays incomplete, 6 events matched and 7 without a partner, and the earlier misses stay, worst 6.00459 u. No validation. 2,935 / 4,482 unchanged.",
+        "models": "Producer runs and steward replays → GPT 6.3 Astra independent reviews → Claude Opus 5.5 release commits (RELEASE)",
+        "links": [
+          {
+            "label": "e2930e39",
+            "url": "https://github.com/ValentinHirschi/pp_tth/commit/e2930e396b1d469234ac588443145b99c392e3b4"
+          },
+          {
+            "label": "q11 at e2930e39",
+            "url": "https://github.com/ValentinHirschi/pp_tth/tree/e2930e396b1d469234ac588443145b99c392e3b4/benchmarks/qqbar-nl1-livered/q11"
+          }
+        ]
+      },
+      {
         "id": "public-a41bf4eb-qqbar-nl1-diagnostic-packages",
         "status": "public",
         "utc": "2026-12-17T02:19:35Z",
@@ -262,20 +280,6 @@
           {
             "label": "a82b18c7",
             "url": "https://github.com/ValentinHirschi/pp_tth/commit/a82b18c7bf96bd68aedd49892ba2b6fdecf67290"
-          }
-        ]
-      },
-      {
-        "id": "public-a38d966f-famid-d3009-regression",
-        "status": "public",
-        "utc": "2026-12-16T04:58:36Z",
-        "stream": "Method regression · gg FamId D3009",
-        "summary": "Conditional regression for the M0d83a1568c FamId chart (gg nₗ⁰), no graph, master, amplitude or bank credit: replays a stored exact-in-d reduction (548 targets × 50 masters) and three stored fresh-prime probes, 82,200 / 82,200 cells, then projects onto D3009, exact in Q(ε) for its 23 active masters on every tier with all 71 structural zeros kept, and D1314 at the probes only (modular). Replay, not solving: no IBP solve runs. The D3009 reference is historical, disclosed and not blind and shares the event, chart and Born inputs, so independence is procedural and on the reduction side only. 41 / 41 tests. No published timing, no master values, boundary or transport: 2,935 / 4,482 unchanged, 1,547 open nₗ⁰.",
-        "models": "Claude Opus 5.5 (package, repair, release) → GPT 6.3 Astra (independent static audits; first version withheld, repaired version cleared as a conditional regression)",
-        "links": [
-          {
-            "label": "a38d966f",
-            "url": "https://github.com/ValentinHirschi/pp_tth/commit/a38d966febd12d065500c2386fbd244a2adc7217"
           }
         ]
       },
@@ -1493,10 +1497,10 @@
       "label": "Changing momenta · q q̄ nₗ¹ · what works and what does not",
       "as_of": "2026-12-17",
       "verdict": "partial",
-      "verdict_label": "Private diagnostic tests, no full cost",
-      "detail": "mₜ = 173.3 GeV and m_H = 125 GeV, fixed exact rationals · bare Born × two-loop terms · the one-loop square kept separate · the tests of 17 Dec 2026 are private, not public code",
-      "lead_title": "Latest run · 17 Dec 2026 · one resident process on one core, refusal only",
-      "lead": "One resident driver held 77 of the 87 terms for seven operations in a row on one core. A separate triangle worker ran beside it on the same core, and the launcher started one fresh lower-order process per operation. Every operation ended in a refusal. There is no 83- or 87-term value and no sum.",
+      "verdict_label": "Private diagnostic tests and a public q11 update, no full cost",
+      "detail": "mₜ = 173.3 GeV and m_H = 125 GeV, fixed exact rationals · bare Born × two-loop terms · the one-loop square kept separate · the tests of 17 Dec 2026 are private, except the q11 update published at e2930e39",
+      "lead_title": "Latest multi-term run · 17 Dec 2026 · one resident process on one core, refusal only",
+      "lead": "One resident driver held 77 of the 87 terms for seven operations in a row on one core. A separate triangle worker ran beside it on the same core, and the launcher started one fresh lower-order process per operation. Every operation ended in a refusal. The ten terms without a value are the four pentabubbles and the six triangle terms, whose worker returned no usable value. There is no 83- or 87-term value and no sum.",
       "lead_rows": [
         {
           "step": "First, includes internal setup",
@@ -1549,9 +1553,44 @@
         "A and its repeat gave identical 77-term packets but different lower-order and triangle record fingerprints. Nothing about determinism, accuracy or freshness is inferred from either. The fresh lower-order call is witnessed by the launcher only.",
         "No complete result and no validated speed claim. The earlier 77-term and 81-term runs of 17 Dec 2026 stay historical."
       ],
+      "public_title": "Newly public · 17 Dec 2026 · q11 update at e2930e39, diagnostic only",
+      "public_lead": "The q11 package evaluates one group of 11 of the 87 terms, a closed light-quark loop on the s-channel gluon with the one-loop top current, at any exact event. The update makes failures explicit. It prints no result line when any of its seven internal checks fails or is missing, and its comparison tools reject such rows. Status stays diagnostic. No number, threshold, schedule or count changed.",
+      "public_items": [
+        {
+          "topic": "Tests and refusals",
+          "text": "30 automated tests pass: 13 for the checked comparison tools, 7 for failure handling, 4 controls, 4 identity tests and 2 for the evaluator. Each internal check forced to fail ends with no result line. Unknown, malformed, oversized, repeated or missing inputs and an exactly planar event are refused. A forced failure can only make a check fail, never pass."
+        },
+        {
+          "topic": "Independent rebuild of both versions",
+          "text": "Before release, a separate replay rebuilt the previous public q11 and the new one from clean copies on one core and ran both on the same 14 events, 13 different events and A repeated."
+        },
+        {
+          "topic": "Unchanged values",
+          "text": "All 14 value series are bitwise identical between the two versions, and A repeated gives the same line. At four events the old lines carried a notice that the identity check had failed. The new lines omit it with equal coefficients, and the new comparison tools reject those four old rows."
+        },
+        {
+          "topic": "Validation still missing",
+          "text": "The comparison with a slower, higher-resolution schedule matched 6 events, F and its five near neighbours, and had no partner for the other 7, so it stays incomplete. Every earlier miss reappears unchanged. The worst is 6.00459 u for one term at order ε⁰ next to F, where u is the program's own uncertainty, so that uncertainty is too small there. No external one-loop cross-check was run. No validation."
+        },
+        {
+          "topic": "Timing",
+          "text": "The original timed run took 244.71 s wall and 242.35 s CPU for all 14 events in one process on one pinned core, about 17.3 s per event, with launch, setup and child processes included. The release replay of the same events took 238.62 s wall. It checks the rebuilt code and is not a second speed measurement. Builds and test runs are timed apart."
+        }
+      ],
+      "public_links": [
+        {
+          "label": "e2930e39",
+          "url": "https://github.com/ValentinHirschi/pp_tth/commit/e2930e396b1d469234ac588443145b99c392e3b4"
+        },
+        {
+          "label": "q11 at e2930e39",
+          "url": "https://github.com/ValentinHirschi/pp_tth/tree/e2930e396b1d469234ac588443145b99c392e3b4/benchmarks/qqbar-nl1-livered/q11"
+        }
+      ],
       "can_title": "Works today, as diagnostics",
       "can": [
-        "Read an exact event at the fixed masses and run 77 of the 87 bare q q̄ terms in one resident process on one core, with a fresh lower-order call per operation (the latest run above). It refuses a sum at every event. The public packages on main, last changed at a41bf4eb, are all diagnostic.",
+        "Read an exact event at the fixed masses and run 77 of the 87 bare q q̄ terms in one resident process on one core, with a fresh lower-order call per operation (the run above). It refuses a sum at every event. The public packages on main, with q11 last changed at e2930e39, are all diagnostic.",
+        "Evaluate the 11-term q11 group at an exact event in about 17 s on one core, with no result line whenever one of its internal checks fails or is missing (public since e2930e39, diagnostic).",
         "For the four pentabubble crossings, two derivations, one with Feynman parameters and one with external momenta, reduce derivatives in five invariants to the same 19 master labels at the sampled regular points. Both use the same reduction code, so they are not independent checks.",
         "The differential matrices of this 19-master system are rebuilt over finite fields as rational functions of ε at fixed kinematics. Their dependence on the kinematics still comes from replay, not from a formula.",
         "The lower-order code gives the one-loop square as separate bare and UV terms."
@@ -1559,6 +1598,7 @@
       "cannot_title": "Does not work yet",
       "cannot": [
         "No 83- or 87-term value, no sum and no 87-term time. The six triangle terms give no usable value. All nine live triangle checks failed in the earlier run, and the triangle worker of the latest run returned no usable value.",
+        "No validation of q11. Its higher-resolution comparison is incomplete, its own uncertainty is too small at some points, up to 6.00459 u, and no external one-loop cross-check exists.",
         "No physical value for the four pentabubbles from the new system. It has moved synthetic data only. It still needs physical boundary values, enough orders in ε for the 1/ε coupling and verified continuation to physical momenta.",
         "The direct contour calculation of the pentabubbles returned no value in six calls under its 900 CPU s per event cap.",
         "No validation of the one-loop square and no UV or IR pole checks at these events. gg waits until the quark channel is done.",
@@ -1583,7 +1623,7 @@
       "cost_note": "Each row states its own setup and what its time covers. First means the first call in a fresh process and later means a later call in the same process. Component and extension rows time parts of work, not events. Each row is a separate measurement of different work. Rows are never added up and none is scaled to 87 terms. Build, transfer and full output writing are excluded.",
       "costs": [
         {
-          "what": "77 of 87 terms in one resident process, latest",
+          "what": "77 of 87 terms in one resident process, latest multi-term run",
           "kind": "Real integrals, partial",
           "process": "One resident driver on one core, a separate triangle worker on the same core and one fresh lower-order process per operation",
           "clock": "wall",
@@ -1592,6 +1632,28 @@
           "warm": "B 192.568 s · A again 185.230 s · projected 500 GeV 212.444 s · C 186.641 s · A from four-vectors 212.309 s · F 153.913 s",
           "covers": "From reading each input to the sync of its report file, inside the program after launch and loading. A alone took 184.747 s. Launch, final output and teardown are excluded.",
           "outcome": "Refused for a sum at every event. F failed its checks"
+        },
+        {
+          "what": "q11, 11 of 87 terms, 14 events, original timed run",
+          "kind": "Real integrals, one group, diagnostic",
+          "process": "One process on one pinned core, setup once, then 13 different events and A repeated",
+          "clock": "wall / CPU",
+          "setup": "Inside the totals, not timed apart by the outer clock",
+          "first": "A as its own single-event command 17.18 s wall and 16.8 s CPU, launch and setup included",
+          "warm": "All 14 events 244.71 s wall and 242.35 s CPU, about 17.3 s per event",
+          "covers": "Outer clock around the whole process, including launch, setup and child processes. The build, 138.59 s wall, and the test suite, 911.67 s wall, are separate.",
+          "outcome": "Every row passed its own checks and A repeated bitwise. No independent validation"
+        },
+        {
+          "what": "q11 release replay, the same 14 events after rebuilding both versions",
+          "kind": "Rebuild check, not a new speed measurement",
+          "process": "Separate replay on one core with fresh builds of the previous and the new version",
+          "clock": "wall / CPU",
+          "setup": "Inside the totals",
+          "first": "Single-event commands with the new version, A 18.105 s and F 17.057 s wall",
+          "warm": "New version 238.623 s wall and 236.412 s CPU · previous version 258.678 s wall and 253.894 s CPU · higher-resolution schedule, 6 events, 304.339 s wall",
+          "covers": "Whole commands including launch and child processes. Builds, 132.82 s and 164.50 s wall, and the 30 tests, 849.69 s wall, are separate. The difference between the two versions is not a speed-up claim.",
+          "outcome": "Values identical on all 14 events. Higher-resolution comparison incomplete"
         },
         {
           "what": "77 of 87 terms with a fresh lower-order call, earlier run (historical)",
@@ -1687,43 +1749,51 @@
       "limits_title": "Limits found by independent reviews · 17 Dec 2026",
       "limits": [
         {
-          "topic": "Pentabubble starting point",
-          "text": "The alternative starting point chosen for the pentabubble equations is a promising local candidate only. It passed all four crossings at two sampled points. Seven of its fixed-ε slices, every fresh structure check along the path and the exact Taylor control are missing, and no general rank is shown. Transfer to other events stays refused."
+          "topic": "Pentabubble starting point · updated",
+          "text": "The alternative starting point chosen for the pentabubble equations is a promising local candidate only. It passed all four crossings at two sampled points. The seven missing fixed-ε slices were run later. Five pass under stated conditions and two fail, both for the same crossing at both ε values. Every fresh structure check along the path and the exact Taylor control are still missing, and no general rank is shown. Transfer to other events stays refused."
         },
         {
-          "topic": "Pentabubble bounds",
-          "text": "In 41 of 130 saved intervals of the second route, all of its negative entries (22 values and 19 derivatives), the lower bound is above the upper bound. Those intervals are empty as written. No numerical transfer until a corrected and independently checked replay exists."
+          "topic": "Pentabubble bounds · updated",
+          "text": "In 41 of 130 saved intervals of the second route, all of its negative entries (22 values and 19 derivatives), the lower bound is above the upper bound. Those intervals are empty as written. They stay recorded and were not repaired by sorting. A fresh export with exact signed endpoints replaces them for diagnostics only: 452 of 452 values at the top precision, and an independent exact checker passed 24,971 checks. A later enclosure with its own arithmetic overlaps it everywhere, but the frozen containment test failed in 72 comparisons with the first route and 12 with the second, the 12 being a subset of the 72. All misses are at values the export gives as single exact points. No transfer."
         },
         {
-          "topic": "Triangle matrix",
-          "text": "The literal structure test still fails at 27 entries. 493,156 entries were dropped as zero on modular evidence without an exact proof, and there is no certified error bound. No size or time bound exists yet for an exact replay."
+          "topic": "Pentabubble lower block · new",
+          "text": "On one leg of one crossing, 52 of 285 derivative targets (label, route and direction) have exact witnesses from the original equations, conditional on the stated integral conventions and on scaleless integrals vanishing. 233 are missing, and several attempts were refused at their time caps. No rank, closure or transfer."
         },
         {
-          "topic": "Synthetic versus physical",
+          "topic": "Triangle matrix · updated",
+          "text": "The literal structure test failed at 27 entries. Later exact runs at event A only found all 27 identically zero and the 7 related pivots nonzero. A separate check confirmed which entries were covered, but the arithmetic comes from a single implementation, and the review does not count the 34 as independently certified. Nothing follows for other events. 493,156 entries dropped as zero on modular evidence stay without an exact proof, and there is no certified error bound."
+        },
+        {
+          "topic": "Synthetic versus physical · unchanged",
           "text": "Synthetic tests move invented starting values to check the machinery. Physical values need real boundary values at real events, and none exists yet for the pentabubbles. The real cost is unknown."
+        },
+        {
+          "topic": "One-loop and lower-order checks · new",
+          "text": "Limited independent checks, none a validation. Four boxes at three changed events: two routes agree to 9e-15 at the poles but miss the 1e-12 target at orders ε⁰ and ε¹ in all 12 pairs. Triangles: two charts agree in 352 of 352 comparisons, but the precision targets were missed. Boxes and pentagons up to order ε¹: the first pentagon ε¹ values disagreed by 0.3 to 1.3 percent and are withdrawn, and the later correction was not blind. Signed tangents of the lower-order map: the frozen quotient test failed at every event, and 505 to 719 signs per event stay unresolved."
         }
       ],
-      "progress_title": "Progress by topic · 17 Dec 2026",
+      "progress_title": "Progress by topic · 17 Dec 2026 · updated or unchanged since the earlier update that day",
       "progress": [
         {
-          "topic": "Reduction (IBP)",
-          "text": "Derivatives of the four pentabubble crossings reduce to 19 master labels in 62 modular cases, by two derivations that share their reduction code. No independent reduction and no kinematic formula yet."
+          "topic": "Reduction (IBP) · updated",
+          "text": "Derivatives of the four pentabubble crossings reduce to 19 master labels in 62 modular cases, by two derivations that share their reduction code. New: 52 of 285 lower-block derivative targets on one leg have exact witnesses from the original equations, conditional. The seven missing fixed-ε slices ran, five pass under conditions and two fail. No independent reduction and no kinematic formula yet."
         },
         {
-          "topic": "Transport",
+          "topic": "Transport · unchanged",
           "text": "Synthetic data moved between events at fixed ε in double precision. No physical transport, no Laurent depth with the 1/ε coupling and no propagated error yet."
         },
         {
-          "topic": "Boundaries",
-          "text": "No physical boundary values for the pentabubbles yet. Independent regular starting points are needed."
+          "topic": "Boundaries · updated",
+          "text": "No physical boundary values for the pentabubbles yet. A fresh export with exact endpoints and a later independent enclosure of the lower labels agree as diagnostics only, and the containment test failed at single-point values. No transfer. Independent regular starting points are still needed."
         },
         {
-          "topic": "Stability",
+          "topic": "Stability · unchanged",
           "text": "The original cross-line chart selection failed at F. After tuning on the test set, a weighted partition made the two charts agree at F and its reverse. Three other fresh points were refused and strong deformations disagreed. Keeping every entry in double-double precision failed at all 24 sampled nodes."
         },
         {
-          "topic": "Benchmarking",
-          "text": "Single-core clocks for the differential matrices and the refused direct calls, and, latest, one resident process that runs 77 terms with a fresh lower-order call and a separate triangle worker under one clock. It refuses at every event. No 83- or 87-term measurement exists."
+          "topic": "Benchmarking · updated",
+          "text": "Single-core clocks for the differential matrices and the refused direct calls, and one resident process that runs 77 terms under one clock and refuses at every event. New: the 11-term q11 group timed over 14 events in one process, and a release replay of the same events that checks the rebuilt code. No 83- or 87-term measurement exists."
         }
       ],
       "kept_title": "Kept as recorded, not rescored",
@@ -1735,6 +1805,8 @@
         "An omitted word escaped rejection when the label check was bypassed.",
         "The cross-line repair was tuned on the test set and stays local.",
         "A matching fingerprint or a small number of failures is not a validation.",
+        "The q11 update changes no value. Its earlier misses, the incomplete higher-resolution comparison and the gaps of its first public version stay as recorded.",
+        "The 41 reversed intervals, the frozen containment failures and the 493,156 conditional drops stay as recorded. A replacement or a later local check does not undo them.",
         "Counts unchanged: 2,935 / 4,482 graphs, nₗ⁰ 2,405 / 3,952 with 1,547 open, nₗ¹ 530 / 530 only at the archived fixed 500 GeV event. No new graph or bank credit. Born × two-loop and the one-loop square stay separate. Quark first, then gg."
       ]
     },
@@ -1851,8 +1923,8 @@
       "verdict": "partial",
       "verdict_label": "Partial diagnostic, 81 of 87 terms, no channel sum",
       "detail": "mₜ = 173.3 GeV and m_H = 125 GeV, fixed · Born × two-loop only · bare · q q̄ first, then gg",
-      "core_title": "Public on main (a41bf4eb): core, crossline8 with its Taylor engine, q11, q44, lower orders and finalizer 0.5.2, all diagnostic",
-      "core": "The core (7a9d2cea) takes exact events at the fixed masses from an event line or four-vectors in GeV and checks the signed input of all 87 terms. crossline8 with its Taylor engine (4d1f13b4) attempts a diagnostic evaluation of its 8 terms at an exact physical point and can fail its checks. At event F its check failed at ε⁻², ε⁻¹ and ε⁰. Since 17 Dec 2026 main also carries q11, the physical 11-term group (8e1c1700), q44, the 36 + 8 terms of q36 and mixed8 (2e69d54b), the lower-order evaluator (84482b78) and finalizer 0.5.2 (a41bf4eb). Every package is diagnostic, with no independent validation. The finalizer refuses any set with fewer than 87 terms, so no channel result exists.",
+      "core_title": "Public on main (q11 updated at e2930e39): core, crossline8 with its Taylor engine, q11, q44, lower orders and finalizer 0.5.2, all diagnostic",
+      "core": "The core (7a9d2cea) takes exact events at the fixed masses from an event line or four-vectors in GeV and checks the signed input of all 87 terms. crossline8 with its Taylor engine (4d1f13b4) attempts a diagnostic evaluation of its 8 terms at an exact physical point and can fail its checks. At event F its check failed at ε⁻², ε⁻¹ and ε⁰. Since 17 Dec 2026 main also carries q11, the physical 11-term group (8e1c1700), q44, the 36 + 8 terms of q36 and mixed8 (2e69d54b), the lower-order evaluator (84482b78) and finalizer 0.5.2 (a41bf4eb). q11 was updated at e2930e39 to withhold results when a check fails, with 30 tests and no changed value. Every package is diagnostic, with no independent validation. The finalizer refuses any set with fewer than 87 terms, so no channel result exists.",
       "work_title": "Measured run, separate from the public code · historical, 17 Dec 2026",
       "facts": [
         "One process on one pinned core evaluated 81 of the 87 bare q q̄ terms: q36, mixed8, topline8, topside6, q11, crossline8 and the four pentabubbles. The six triangle terms were not in the run, so the core refused a channel sum on every event. There is no 87-term sum, no zero filling and no stand-in. The driver is not published.",
@@ -2161,6 +2233,24 @@
           "clock": "wall / CPU",
           "value": "1,335.352 s / 1,321.365 s",
           "outcome": "Refused at every event"
+        },
+        {
+          "date": "2026-12-17",
+          "run": "q11, 11 / 87",
+          "event": "14 events, 13 different and A repeated",
+          "role": "Original timed run, one process on one pinned core, launch and setup inside",
+          "clock": "wall / CPU",
+          "value": "244.71 s / 242.35 s for all 14",
+          "outcome": "Completed, own checks passed, no validation"
+        },
+        {
+          "date": "2026-12-17",
+          "run": "q11, 11 / 87",
+          "event": "The same 14 events",
+          "role": "Release replay after rebuilding the package, a code check and not a new speed measurement",
+          "clock": "wall / CPU",
+          "value": "238.62 s / 236.41 s for all 14",
+          "outcome": "Completed, values identical to the previous version"
         }
       ],
       "scope": "Earlier per-graph and per-event history of the counts is in the graph history below. 2,935 / 4,482 graphs unchanged. No timing moves a status or a count."

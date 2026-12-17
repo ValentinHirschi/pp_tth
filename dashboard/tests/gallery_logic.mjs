@@ -80,6 +80,11 @@ gapped[expectedIds[1]] = "not a drawing";
 const gaps = context.missingDrawingIds(expectedIds, gapped);
 check(gaps.length === 2 && gaps[0] === expectedIds[0] && gaps[1] === expectedIds[1], "a removed or non-SVG drawing is not reported");
 check(context.missingDrawingIds(expectedIds, null).length === expectedIds.length, "a missing drawings object must report every id");
+// v78: each gallery drawing sits in a pan box. The larger view makes the box scrollable and keyboard reachable, and the normal view
+// removes that again, so a pan box never adds a tab stop or a page scroll outside the larger view.
+const js = readFileSync(join(dir, "dashboard.js"), "utf8");
+check(/const pan = element\("div", "fg-pan"\);[\s\S]*figure\.append\(pan, caption\);/.test(js), "gallery drawing is not inside a pan box");
+check(/if \(on\) \{\s*pan\.tabIndex = 0;[\s\S]*\} else \{\s*pan\.removeAttribute\("tabindex"\);/.test(js), "pan box focus is not tied to the larger view");
 const report = {slots: slots.length, positions: positions.length, distinct: ids.size, shared: shared.map(([id, titles]) => ({id, titles})),
   timing_rows: history.rows.length, drawing_ids: expectedIds.length, missing_ids: missingIds.length, failures};
 console.log(JSON.stringify(report));
