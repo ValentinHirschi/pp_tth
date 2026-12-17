@@ -826,8 +826,14 @@ class LiveRedSchema(unittest.TestCase):
             generate.build_livered(bad, self.drawings)
 
 
-class DashboardV75(unittest.TestCase):
-    """Dashboard v75 (17 Dec 2026): every family slot drawn at first view (49 cell families and 99 maximal integral families,
+class DashboardV76(unittest.TestCase):
+    """Dashboard v76 (17 Dec 2026): snapshot at the v75 record 2a84bcfa, latest science change a41bf4eb named beside it; one
+    changing-momenta q q̄ nₗ¹ card (what works and what does not, three kinds of timing, measured first and warm costs with their
+    process and outcome, never added, why no full cost, dated progress by topic, kept constraints); four dated rows added to the
+    timing history; a gallery jump index with back links and a drawing status line with retry; larger gallery captions on phones.
+    No status, count or drawing moves.
+
+    v75 (17 Dec 2026): every family slot drawn at first view (49 cell families and 99 maximal integral families,
     215 representative positions, 214 distinct graphs, 117 drawings added with their HEPKit validation), the science snapshot at
     a41bf4eb (q11, q44, lower orders and finalizer 0.5.2 public and diagnostic), the measured 81 / 87 q q̄ run on one core with the
     failed 1 TeV event kept, a dated timing history, and no status or count moves. The oldest method-only timeline row (503a5c3b)
@@ -873,7 +879,8 @@ class DashboardV75(unittest.TestCase):
     extraction, no physical sums), as_of stamps not ahead of the commit, the v65 n_l^1 combined double virtual at 500 GeV preserved,
     and every certified headline unchanged."""
 
-    REVISION = "a41bf4ebf5297ff64d41cb3cdf29c41241d8809a"  # science revision recorded (v75, finalizer 0.5.2)
+    REVISION = "2a84bcfa1ffa61f6e804d7da036860b8b97e3532"  # snapshot revision (v76: the v75 record, no new science)
+    LATEST_SCIENCE = "a41bf4ebf5297ff64d41cb3cdf29c41241d8809a"  # latest science change (v75, finalizer 0.5.2)
     TAYLOR = "4d1f13b4c73a4d4a6d9aa9acdd90da062c70a900"  # crossline8 Taylor engine (v74)
     PACKAGES = {"q11": "8e1c17005faec2f2791c150f82e3f596b96d0bd5", "q44": "2e69d54be8e02a0a99f2808facb3a92534363568",
                 "lower": "84482b78a10a46ba3ba49d813f04de9b97a8824c", "finalize": "a41bf4ebf5297ff64d41cb3cdf29c41241d8809a"}
@@ -1404,7 +1411,8 @@ class DashboardV75(unittest.TestCase):
         text = json.dumps(block, ensure_ascii=False)
         # No 1 TeV q q̄ graph tally. v75: 77 appears only for the measured 77 / 87 run (live81 history and the timing history), never as
         # a graph tally or a channel time.
-        self.assertNotRegex(json.dumps({k: v for k, v in block.items() if k not in ("live81", "timing_history")}, ensure_ascii=False),
+        self.assertNotRegex(json.dumps({k: v for k, v in block.items() if k not in ("live81", "timing_history", "changing_momenta")},
+                                       ensure_ascii=False),
                             r"(?<![\d.e−])77(?![\d])")
         live = json.dumps(block.get("live81", {}), ensure_ascii=False)
         self.assertEqual(len(re.findall(r"(?<![\d.e−])77(?![\d])", live)), 3)
@@ -1556,7 +1564,7 @@ class DashboardV75(unittest.TestCase):
         for value in ("no graph credit", "81 of the 87 bare terms", "244.59 s wall", "0.096 s setup", "failed", "No 87-term sum",
                       "2,935 / 4,482 unchanged"):
             self.assertIn(value, row["summary"])
-        when = subprocess.run(["git", "-C", str(self.root), "log", "-1", "--format=%cI", self.REVISION], capture_output=True, text=True)
+        when = subprocess.run(["git", "-C", str(self.root), "log", "-1", "--format=%cI", self.LATEST_SCIENCE], capture_output=True, text=True)
         if when.returncode == 0:
             self.assertEqual(row["utc"], when.stdout.strip().replace("+00:00", "Z"))
         for value in ("q q̄ first, then gg", "81 / 87 q q̄ terms", "no 87-term sum", "generic gg stays open"):
@@ -1579,9 +1587,11 @@ class DashboardV75(unittest.TestCase):
         self.assertEqual([r["date"] for r in rows], sorted(r["date"] for r in rows))
         self.assertTrue(all(re.fullmatch(r"\d{4}-\d{2}-\d{2}", r["date"]) for r in rows))
         self.assertTrue(all(r["clock"] in ("wall", "CPU", "wall / CPU") for r in rows))
-        self.assertEqual({r["run"] for r in rows}, {"58 / 87", "66 / 87", "77 / 87", "81 / 87", "6 triangles"})
+        self.assertEqual({r["run"] for r in rows}, {"58 / 87", "66 / 87", "77 / 87", "81 / 87", "6 triangles", "4 pentabubbles", "D108 matrices"})
         failed = [r for r in rows if r["outcome"].startswith(("Failed", "Refused"))]
-        self.assertEqual([(r["run"], r["value"]) for r in failed], [("81 / 87", "1,091.06 s / 1,075.47 s"), ("6 triangles", "42.97 s first, 42.92 s changed")])
+        self.assertEqual([(r["run"], r["value"]) for r in failed], [("81 / 87", "1,091.06 s / 1,075.47 s"), ("6 triangles", "42.97 s first, 42.92 s changed"),
+                                                                   ("77 / 87", "140.2 s and 140.6 s"), ("6 triangles", "37.4 s and 44.5 s"),
+                                                                   ("4 pentabubbles", "47.9 s to 524 s until refusal")])
         self.assertIn("not eligible", failed[0]["outcome"])
         row = {(r["run"], r["event"]): r for r in rows}
         self.assertEqual(row["81 / 87", "Projected 500 GeV"]["value"], "244.59 s / 238.42 s")
@@ -1593,6 +1603,76 @@ class DashboardV75(unittest.TestCase):
         js = (self.root / "dashboard.js").read_text(encoding="utf-8")
         self.assertIn("function timingHistory(spec)", js)
         self.assertIn('td.dataset.label = label;', js)
+
+    def test_v76_snapshot_and_latest_science(self):
+        """v76: the snapshot is the v75 record 2a84bcfa and names the latest science change a41bf4eb, an ancestor."""
+        self.assertEqual(self.data["snapshot"]["revision"], self.REVISION)
+        self.assertEqual(self.data["snapshot"]["latest_science"], self.LATEST_SCIENCE)
+        self.assertEqual(json.loads((self.root / "catalogue.json").read_bytes())["latest_science"], self.LATEST_SCIENCE)
+        js = (self.root / "dashboard.js").read_text(encoding="utf-8")
+        self.assertIn('"Latest science change"', js)
+        self.assertIn("countRevisionNote(snapshot.snapshot.latest_science || snapshot.snapshot.revision", js)
+
+    def test_v76_changing_momenta_card(self):
+        """v76 owner question: what the changing-momenta q q̄ nₗ¹ calculation can and cannot do, first versus warm single-core costs,
+        which rows are separate processes or refusals, the three kinds of timing, why no full cost, never added, counts unchanged."""
+        block = self.data["livered"]["nl1_events"]
+        self.assertEqual(list(block)[:3], ["title", "answer", "changing_momenta"])
+        c = block["changing_momenta"]
+        self.assertEqual((c["verdict"], c["as_of"]), ("partial", "2026-12-17"))
+        self.assertEqual([k["name"] for k in c["kinds"]], ["Differential matrices", "Transport", "Real integrals"])
+        self.assertIn("not in the matrix and transport timings", c["kinds"][2]["text"])
+        costs = {r["what"]: r for r in c["costs"]}
+        d108 = costs["D108 differential system, one crossing, 19 masters, six events"]
+        self.assertEqual((d108["clock"], d108["first"]), ("CPU", "0.57 s at A, including 0.33 s setup"))
+        for value in ("B 0.28 s", "1 TeV 0.42 s", "projected 500 GeV 1.11 s", "fresh F1 0.27 s", "A again 0.24 s"):
+            self.assertIn(value, d108["warm"])
+        self.assertIn("2.93 s wall for all six, including repeated matrix tests", d108["outcome"])
+        self.assertIn("not pinned to one core", costs["Synthetic transport in double precision at two fixed ε values"]["process"])
+        self.assertIn("synthetic data only", costs["Synthetic transport in double precision at two fixed ε values"]["outcome"])
+        lower = costs["77 of 87 terms with a fresh lower-order call"]
+        tri = costs["Six triangle terms"]
+        self.assertEqual((lower["first"], lower["warm"], tri["first"], tri["warm"]),
+                         ("140.2 s at A", "140.6 s at B", "6.51 s to become ready, then 37.4 s at A", "44.5 s at B"))
+        self.assertIn("Separate process on the same core", tri["process"])
+        self.assertTrue(tri["outcome"].startswith("Refused") and "nine live checks failed" in tri["outcome"] and "Never added" in tri["outcome"])
+        self.assertTrue(costs["Direct contour route, four pentabubbles"]["outcome"].startswith("Refused"))
+        self.assertIn("1,616 candidate", costs["Triangle coefficients at 1 TeV"]["outcome"])
+        self.assertIn("Conditional", costs["Triangle coefficients at 1 TeV"]["outcome"])
+        self.assertIn("993 stable and 22 provisional", costs["Triangle coefficients at projected 500 GeV"]["outcome"])
+        self.assertIn("601 are missing", costs["Triangle coefficients at projected 500 GeV"]["outcome"])
+        self.assertIn("never added up", c["cost_note"])
+        self.assertIn("no total, rate or extrapolation", c["why"])
+        self.assertEqual([p["topic"] for p in c["progress"]], ["Reduction (IBP)", "Transport", "Boundaries", "Stability", "Benchmarking"])
+        self.assertIn("After tuning on the test set", c["progress"][3]["text"])
+        kept = " ".join(c["kept"])
+        for value in ("81-term run of 17 Dec 2026 is historical", "No held 83-term measurement", "nine live triangle check failures stand",
+                      "retrospective matches, not passes", "Two logs grew after they were sealed", "not a validation",
+                      "2,935 / 4,482", "2,405 / 3,952 with 1,547 open", "530 / 530 only at the archived fixed 500 GeV event",
+                      "No new graph or bank credit", "Born × two-loop and the one-loop square stay separate", "Quark first, then gg"):
+            self.assertIn(value, kept)
+        text = json.dumps(c, ensure_ascii=False)
+        self.assertNotIn(";", text)
+        self.assertNotIn("87 / 87", text)
+        self.assertEqual(set(re.findall(r"(?<![\d.e−])83(?![\d])\S*", text)), {"83-term", "83-"})  # only "no 83-term measurement"
+        js = (self.root / "dashboard.js").read_text(encoding="utf-8")
+        self.assertIn("function changingMomentaCard(spec)", js)
+        self.assertIn("const changing = changingMomentaCard(spec.changing_momenta);", js)
+
+    def test_v76_navigation_and_drawing_recovery(self):
+        """v75 live review optional items: a jump index for the long galleries with a way back, drawing-load status and retry,
+        and larger graph ids and captions on phones. Every family card stays visible at first view."""
+        js = (self.root / "dashboard.js").read_text(encoding="utf-8")
+        css = (self.root / "dashboard.css").read_text(encoding="utf-8")
+        for value in ('nav.id = "gallery-index";', 'back.href = "#gallery-index";', "intro.append(galleryIndex(remaining));",
+                      'status.id = "drawing-status";', '"Try again"', "void loadDrawings();", "drawingsLoading = false;",
+                      "gallery|changing"):
+            self.assertIn(value, js)
+        phone = css[css.rindex("@media (max-width: 40rem)"):]
+        for value in (".fg-caption, .fg-cell, .fg-also { font-size: 0.8rem; }", ".fg-hash { font-size: 0.76rem; }"):
+            self.assertIn(value, phone)
+        remaining = self.data["remaining"]
+        self.assertEqual(sum(len(c["families"]) for c in remaining["cells"]) + len(remaining["families"]["maximal_families"]), 148)
 
     @unittest.skipUnless(shutil.which("node"), "Node is not installed")
     def test_gallery_logic(self):
@@ -1796,7 +1876,7 @@ class CriticalPathV50(unittest.TestCase):
         self.assertEqual((sum(cells), sum(c["total"]["count"] for c in self.data["remaining"]["cells"])), (2935, 4482))
         pillar = next(p for p in self.data["livered"]["programme_progress"]["pillars"] if p["id"] == "public-graphs")
         self.assertEqual((pillar["metric"], pillar["percent_text"]), ("2,935 / 4,482", "65.5%"))
-        self.assertEqual(self.data["snapshot"]["revision"], DashboardV75.REVISION)
+        self.assertEqual(self.data["snapshot"]["revision"], DashboardV76.REVISION)
 
     def test_six_components(self):
         comps = {c["id"]: c for c in self.cp["components"]}

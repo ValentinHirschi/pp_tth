@@ -129,6 +129,10 @@ Its optional `critical_path` block drives the "Critical path to the first full d
 
 `livered.json` `nl1_events` drives the by-event block above the coverage cards: the three pieces at each event, what a fresh point still needs, the measured q q̄ run (`live81` since 17 Dec 2026; the page also reads the earlier `live66` shape), the 36-graph subset and `timing_history`. `timing_history` is a dated series, one row per measurement with `date` (YYYY-MM-DD), `run`, `event`, `role`, `clock` (`wall`, `CPU` or `wall / CPU`), `value` and `outcome`; rows are never added up, failed or refused runs stay with their reason, and no row is a time for all 87 terms. Text in the block is plain sentences without semicolons. Nothing in it moves a status or a count.
 
+Since v76 the block may carry `changing_momenta`, shown first: what the changing-momenta q q̄ nₗ¹ calculation can (`can`) and cannot (`cannot`) do, the three kinds of timing (`kinds`: differential matrices, transport, real integrals), measured `costs` with `what`, `kind`, `process`, `clock`, `first` (first event in a fresh process, with setup), `warm` (later events in the same process) and `outcome`, then `why` no full cost exists, dated `progress` by topic and the `kept` constraints. `generate.py` checks the fields, three kinds, the clocks and the absence of semicolons. Cost rows are separate measurements and are never added up.
+
+`catalogue.json` may name `latest_science`, an ancestor of `revision`, when the snapshot commit adds no science; the page then shows it beside the snapshot revision and the count footer uses it. The remaining-work section opens with a jump index to the family galleries, the changing-momenta card and the timing history, with a drawing status line that offers a retry if `drawings.json` fails to load. Each gallery ends with a link back to the index.
+
 ## Native campaign observations
 
 [observe_campaigns.py](observe_campaigns.py) reads the local campaigns separately. The host can call `observe()` during a dashboard request and cache the returned JSON for five minutes. A standalone invocation writes the same public shape atomically.

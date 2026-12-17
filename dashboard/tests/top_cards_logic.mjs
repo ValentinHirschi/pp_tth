@@ -140,7 +140,7 @@ check(otherViewText(qualifiedEvent, "ledger") === "At 500 GeV: Complete, qualifi
 check(otherViewText(censusEvent, "ledger") === "At 500 GeV: Complete", "unqualified cell marked qualified");
 check(otherViewText(qualifiedEvent, "archived") === "Two-event ledger: Open", "archived-view other line changed");
 check(otherViewText({status: "open", ledger: "open"}, "ledger") === "", "other line shown without a difference");
-const science = data.snapshot.revision, counted = data.remaining.families.as_of.origin_main;
+const science = data.snapshot.latest_science || data.snapshot.revision, counted = data.remaining.families.as_of.origin_main;
 const footer = countRevisionNote(science, counted);
 report.footer = footer;
 check(counted.startsWith("78b22701") && /as of 78b22701 \(last count change\); later science up to a41bf4eb moves no graph/.test(footer) &&

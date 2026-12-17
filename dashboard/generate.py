@@ -89,6 +89,12 @@ class Evidence:
         if not re.fullmatch("[0-9a-f]{40}", self.revision):
             raise ValueError("revision must be a full Git commit ID")
         self.timestamp = utc_time(git("show", "-s", "--format=%cI", self.revision).decode().strip())
+        # v76: the snapshot may be a later commit than the newest science change; name that change when it differs.
+        self.latest_science = catalogue.get("latest_science")
+        if self.latest_science is not None:
+            if not re.fullmatch("[0-9a-f]{40}", self.latest_science):
+                raise ValueError("latest_science must be a full Git commit ID")
+            git("merge-base", "--is-ancestor", self.latest_science, self.revision)
         self.sources = {}
         self.blobs = {}
         self.documents = {}
@@ -1669,6 +1675,47 @@ def _walk_strings(value):
             yield from _walk_strings(item)
 
 
+CHANGING_MOMENTA_COST_FIELDS = ("what", "kind", "process", "clock", "first", "warm", "outcome")
+
+
+def changing_momenta_check(spec, where):
+    """v76: the changing-momenta q q̄ nₗ¹ card. What works and what does not, three kinds of timing, measured costs with first and
+    warm values and their process, why no full cost exists, dated progress by topic and the kept constraints. Plain sentences
+    without semicolons. The card sets no status and moves no count."""
+    if not isinstance(spec, dict):
+        raise ValueError(f"{where}: expected an object")
+    if spec.get("verdict") not in ("partial", "open"):
+        raise ValueError(f"{where}: verdict must be partial or open")
+    if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", text_value(spec, "as_of", where)):
+        raise ValueError(f"{where}: as_of must be YYYY-MM-DD")
+    for key in ("id", "label", "verdict_label", "detail", "can_title", "cannot_title", "kinds_title", "cost_title", "cost_note",
+                "why_title", "why", "progress_title", "kept_title"):
+        text_value(spec, key, where)
+    for key in ("can", "cannot", "kept"):
+        if not text_list(spec.get(key), f"{where} {key}"):
+            raise ValueError(f"{where}: {key} needs at least one line")
+    kinds = object_list(spec.get("kinds"), f"{where} kinds")
+    if len(kinds) != 3:
+        raise ValueError(f"{where}: expected three kinds of timing")
+    for idx, kind in enumerate(kinds):
+        text_value(kind, "name", f"{where} kinds[{idx}]")
+        text_value(kind, "text", f"{where} kinds[{idx}]")
+    costs = object_list(spec.get("costs"), f"{where} costs")
+    if not costs:
+        raise ValueError(f"{where}: at least one measured cost")
+    for idx, row in enumerate(costs):
+        for key in CHANGING_MOMENTA_COST_FIELDS:
+            text_value(row, key, f"{where} costs[{idx}]")
+        if row["clock"] not in ("wall", "CPU", "wall / CPU"):
+            raise ValueError(f"{where} costs[{idx}]: clock must be wall, CPU or wall / CPU")
+    for idx, item in enumerate(object_list(spec.get("progress"), f"{where} progress")):
+        text_value(item, "topic", f"{where} progress[{idx}]")
+        text_value(item, "text", f"{where} progress[{idx}]")
+    for text in _walk_strings(spec):
+        if ";" in text:
+            raise ValueError(f"{where}: plain sentences without semicolons, not {text[:60]!r}")
+
+
 def build_livered(document, drawing_ids=None):
     """Validate the optional LiveRed + RustFlow dashboard block (dashboard/livered.json)."""
     where = "livered.json"
@@ -1840,6 +1887,10 @@ def build_livered(document, drawing_ids=None):
             if pillar.get("external_links") is not None:
                 _check_https_links(pillar["external_links"], f"{ilbl}.external_links")
 
+    nl1 = document.get("nl1_events")
+    if isinstance(nl1, dict) and nl1.get("changing_momenta") is not None:
+        changing_momenta_check(nl1["changing_momenta"], f"{where} nl1_events.changing_momenta")
+
     milestones = document.get("recent_milestones")
     if milestones is not None:
         mlbl = f"{where} recent_milestones"
@@ -1875,6 +1926,8 @@ def build(catalogue, remaining=REMAINING, livered=None):
     result = {"schema_version": 1, "snapshot": {"date": evidence.timestamp[:10],
               "timestamp": evidence.timestamp, "revision": evidence.revision,
               "repository": REPOSITORY, "scope": catalogue["scope"]}}
+    if evidence.latest_science and evidence.latest_science != evidence.revision:
+        result["snapshot"]["latest_science"] = evidence.latest_science
     for group in ("milestones", "stages", "checks", "campaigns"):
         result[group] = evidence.rows(catalogue, group)
     keys = [(row["channel"], row["flavour"], row["observable"]) for row in result["milestones"]]

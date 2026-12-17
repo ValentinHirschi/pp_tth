@@ -619,6 +619,8 @@ function nl1EventsBlock(spec) {
   const head = element("h3", "nl1-events-title", spec.title);
   head.id = "nl1-events-heading";
   box.append(head, element("p", "nl1-events-answer", spec.answer));
+  const changing = changingMomentaCard(spec.changing_momenta);
+  if (changing) box.append(changing);
   const grid = element("div", "nl1-events-grid");
   for (const event of spec.events) {
     const card = element("article", "nl1-event");
@@ -761,6 +763,99 @@ function nl1EventsBlock(spec) {
   const history = timingHistory(spec.timing_history);
   if (history) box.append(history);
   return box;
+}
+
+// v76 (owner question, 17 Dec 2026): what the changing-momenta q q̄ nₗ¹ calculation can and cannot do, at a glance. Two short
+// lists, the three kinds of timing (differential matrices, transport, real integrals), one cost table with first and warm values,
+// the process and the outcome of each row (never added up), why no full cost exists, dated progress by topic and the kept
+// constraints. Private diagnostic tests only: the card sets no status and moves no count.
+function costTable(rows, title) {
+  const columns = [["what", "What was timed"], ["kind", "Kind"], ["process", "Process"], ["clock", "Clock"], ["first", "First, with setup"],
+    ["warm", "Warm or later"], ["outcome", "Outcome"]];
+  const table = element("table");
+  table.append(element("caption", "sr-only", title));
+  const head = table.createTHead().insertRow();
+  for (const [, label] of columns) {
+    const th = element("th", "", label);
+    th.scope = "col";
+    head.append(th);
+  }
+  const body = table.createTBody();
+  for (const row of rows) {
+    const tr = body.insertRow();
+    for (const [key, label] of columns) {
+      const td = tr.insertCell();
+      td.dataset.label = label;
+      td.append(row[key] ?? "—");
+      if (key === "first" || key === "warm") td.className = "th-value";
+      if (key === "outcome" && /^(failed|refused)/i.test(row.outcome || "")) td.className = "th-failed";
+    }
+  }
+  return table;
+}
+
+function changingMomentaCard(spec) {
+  if (!spec || !Array.isArray(spec.costs) || !spec.costs.length) return null;
+  const card = element("article", "nl1-event nl1-changing");
+  card.id = "changing-momenta";
+  card.dataset.event = "changing-momenta";
+  const top = element("div", "nl1-event-head");
+  const chip = element("span", "status-chip status-" + spec.verdict);
+  statusContents(chip, spec.verdict);
+  chip.lastChild.textContent = spec.verdict_label;
+  const heading = element("h4", "nl1-changing-title", spec.label);
+  heading.id = "changing-momenta-title";
+  card.setAttribute("aria-labelledby", heading.id);
+  const asOf = new Date(spec.as_of + "T00:00:00Z");
+  top.append(heading, chip, element("span", "nl1-asof", "As of " + (Number.isNaN(asOf.getTime()) ? spec.as_of : dateFormat.format(asOf))));
+  card.append(top, element("p", "nl1-event-detail", spec.detail));
+  const lists = element("div", "nl1-cando");
+  for (const [key, title, tone] of [["can", spec.can_title, "yes"], ["cannot", spec.cannot_title, "no"]]) {
+    const part = element("div", "nl1-live-part nl1-cando-" + tone);
+    const list = element("ul", "nl1-missing");
+    for (const line of spec[key] || []) list.append(element("li", "", line));
+    part.append(element("p", "nl1-live-kicker", title), list);
+    lists.append(part);
+  }
+  card.append(lists);
+  const kinds = element("div", "nl1-live-part nl1-kinds");
+  kinds.append(element("p", "nl1-live-kicker", spec.kinds_title));
+  const kindList = element("dl", "nl1-kind-list");
+  for (const kind of spec.kinds || []) {
+    const group = element("div");
+    group.append(element("dt", "", kind.name), element("dd", "", kind.text));
+    kindList.append(group);
+  }
+  kinds.append(kindList);
+  card.append(kinds);
+  const costs = element("section", "timing-history nl1-costs");
+  const costTitle = element("h5", "nl1-live-kicker", spec.cost_title);
+  costTitle.id = "changing-momenta-costs";
+  costs.setAttribute("aria-labelledby", costTitle.id);
+  const scroll = element("div", "");
+  scroll.append(costTable(spec.costs, spec.cost_title));
+  costs.append(costTitle, element("p", "nl1-event-note", spec.cost_note), scroll);
+  card.append(costs);
+  const why = element("div", "nl1-live-part nl1-why");
+  why.append(element("p", "nl1-live-kicker", spec.why_title), element("p", "nl1-event-note", spec.why));
+  card.append(why);
+  if (Array.isArray(spec.progress) && spec.progress.length) {
+    const progress = element("details", "nl1-subset-more");
+    const list = element("dl", "nl1-kind-list");
+    for (const item of spec.progress) {
+      const group = element("div");
+      group.append(element("dt", "", item.topic), element("dd", "", item.text));
+      list.append(group);
+    }
+    progress.append(element("summary", "", spec.progress_title), list);
+    card.append(progress);
+  }
+  const kept = element("details", "nl1-subset-more");
+  const keptList = element("ul", "nl1-missing");
+  for (const line of spec.kept || []) keptList.append(element("li", "", line));
+  kept.append(element("summary", "", spec.kept_title), keptList);
+  card.append(kept);
+  return card;
 }
 
 // v75: dated timing history of the q q̄ nₗ¹ driver runs and separately timed parts. One row per measurement with its date,
@@ -1207,8 +1302,24 @@ function flightItem(item) {
 }
 
 // Drawings arrive separately (drawings.json) after the cards and tables have rendered; data.json lists which graphs have one.
+// v76: a status line in the gallery index says while they load, when they are in and, on failure, offers a retry in place.
 let drawingStore = null;
+let drawingsLoading = false;
 const pendingDrawings = [];
+const drawingFailedText = "The drawing could not be loaded. Use Try again in the gallery index or reload the page.";
+
+function drawingStatus(state, text) {
+  const line = byId("drawing-status");
+  if (!line) return;
+  line.dataset.state = state;
+  line.replaceChildren(element("span", "", text));
+  if (state === "failed") {
+    const retry = element("button", "secondary-button", "Try again");
+    retry.type = "button";
+    retry.addEventListener("click", () => { void loadDrawings(); });
+    line.append(" ", retry);
+  }
+}
 
 function hasDrawing(graphId) {
   const remaining = snapshot.remaining;
@@ -1236,20 +1347,37 @@ function fillDrawing(image, svg) {
 
 async function loadDrawings() {
   const remaining = snapshot.remaining;
-  if (!remaining || remaining.drawings || !remaining.drawing_ids?.length) return;
+  if (!remaining || remaining.drawings || !remaining.drawing_ids?.length || drawingsLoading || drawingStore) return;
+  drawingsLoading = true;
+  const total = count(remaining.drawing_ids.length);
   document.documentElement.dataset.drawings = "pending";
+  drawingStatus("pending", "Loading " + total + " drawings. Cards and counts are already complete.");
+  for (const image of pendingDrawings) {
+    image.alt = image.dataset.alt || image.alt;
+    image.setAttribute("aria-busy", "true");
+  }
   try {
     const file = await fetchJSON("drawings.json", 90000);
     if (file.revision !== snapshot.snapshot.revision || typeof file.drawings !== "object") throw new Error("Drawings do not match the snapshot");
     drawingStore = file.drawings;
     for (const image of pendingDrawings.splice(0)) {
       const svg = drawingSource(image.dataset.graph);
-      if (svg) fillDrawing(image, svg);
+      if (svg) {
+        image.alt = image.dataset.alt || image.alt;
+        fillDrawing(image, svg);
+      }
     }
     document.documentElement.dataset.drawings = "loaded";
+    drawingStatus("loaded", "All " + total + " drawings loaded.");
   } catch {
-    for (const image of pendingDrawings.splice(0)) image.alt = "The drawing could not be loaded; reload the page to try again.";
+    for (const image of pendingDrawings) {
+      image.alt = drawingFailedText;
+      image.removeAttribute("aria-busy");
+    }
     document.documentElement.dataset.drawings = "failed";
+    drawingStatus("failed", "The drawings could not be loaded on this connection. Cards and counts are unaffected.");
+  } finally {
+    drawingsLoading = false;
   }
 }
 
@@ -1267,6 +1395,7 @@ function drawingImage(graph, family, className) {
   }
   const image = element("img", className + " drawing-pending");
   image.alt = "Drawing of graph " + label + ", a representative graph of " + family.title;
+  image.dataset.alt = image.alt;
   image.decoding = "async";
   image.loading = "lazy";
   image.dataset.graph = graph.id;
@@ -1343,8 +1472,43 @@ function familyGallery(entries, heading, note, id) {
   section.setAttribute("aria-labelledby", title.id);
   const grid = element("div", "fg-grid");
   grid.append(...entries.map(galleryCard));
-  section.append(title, element("p", "fg-note", note), grid);
+  const back = element("a", "fg-back", "Back to the gallery index");
+  back.href = "#gallery-index";
+  section.append(title, element("p", "fg-note", note), grid, back);
   return section;
+}
+
+// v76 (live review, 17 Dec 2026): one jump index to the five family galleries, the timing tables and the changing-momenta card,
+// with the drawing status line. Each gallery ends with a link back here.
+function galleryIndex(remaining) {
+  const nav = element("nav", "gallery-index");
+  nav.id = "gallery-index";
+  nav.setAttribute("aria-labelledby", "gallery-index-title");
+  const title = element("h3", "fg-heading", "Jump to the drawings and timings");
+  title.id = "gallery-index-title";
+  const list = element("ul", "gallery-jumps");
+  const add = (id, label, detail) => {
+    if (!byId(id)) return;
+    const item = element("li");
+    const link = element("a", "", label);
+    link.href = "#" + id;
+    item.append(link);
+    if (detail) item.append(element("span", "gallery-jump-detail", " " + detail));
+    list.append(item);
+  };
+  for (const cell of remaining.cells || []) {
+    add("gallery-" + cell.cell, cellShort(cell.cell) + " Born × two-loop", count(cell.families.length) + " families");
+  }
+  add("gallery-integral-families", "Integral families", count(remaining.families?.maximal_families?.length || 0) + " drawings");
+  add("changing-momenta", "Changing momenta, what works", "");
+  add("timing-history", "Timing history", "");
+  const status = element("p", "drawing-status");
+  status.id = "drawing-status";
+  status.setAttribute("role", "status");
+  status.dataset.state = drawingStore || remaining.drawings ? "loaded" : "waiting";
+  status.textContent = drawingStore || remaining.drawings ? "Drawings loaded." : "Drawings load after the cards.";
+  nav.append(title, list, status);
+  return nav;
 }
 
 const groupTitles = new Map();
@@ -2331,6 +2495,7 @@ function renderRemaining() {
   byId("remaining-cells").replaceChildren(...remaining.cells.map(cell => remainingCell(cell, Boolean(remaining.as_of))));
   if (remaining.families) familiesBlock(remaining.families);
   if (remaining.history_changes?.length) historyBlock(remaining.history_changes);
+  intro.append(galleryIndex(remaining));
   const waits = remaining.double_virtual || [];
   let hasLegacyRemaining = false;
   if (waits.length && remaining.ingredients) {
@@ -2412,7 +2577,7 @@ function progressCard(remaining) {
       " partial, ", element("strong", "", count(states["not started"])), " not started");
     card.append(families);
   }
-  card.append(element("p", "summary-note", countRevisionNote(snapshot.snapshot.revision, remaining.families?.as_of?.origin_main)));
+  card.append(element("p", "summary-note", countRevisionNote(snapshot.snapshot.latest_science || snapshot.snapshot.revision, remaining.families?.as_of?.origin_main)));
   return card;
 }
 
@@ -2487,6 +2652,15 @@ function renderSnapshot() {
     ref.classList.add("revision");
     group.append(ref);
     meta.append(group);
+    if (metadata.latest_science && metadata.latest_science !== revision) {
+      const latest = element("span", "", "Latest science change");
+      latest.title = "The snapshot commit adds no new science; the newest public science result is this earlier commit.";
+      const latestURL = repository ? repository.href.replace(/\/$/, "") + "/commit/" + metadata.latest_science : null;
+      const link = sourceLink(String(metadata.latest_science).slice(0, 8), latestURL);
+      link.classList.add("revision");
+      latest.append(link);
+      meta.append(latest);
+    }
   }
   meta.hidden = !meta.childElementCount;
   const totals = snapshot.milestones.filter(row => row.observable === "double_virtual");
@@ -2947,7 +3121,9 @@ function renderProgrammeProgress() {
     // after it (review B6).
     revPill.textContent = "Science revision · " + String(snapshot.snapshot.revision).slice(0, 8);
     revPill.title = "Commit of the public science results counted on this page" + (snapshot.snapshot.timestamp ? " (" + snapshot.snapshot.timestamp.replace("T", " ").replace(/:\d\dZ$/, " UTC") + ")" : "") +
-      ". The dashboard record that publishes this snapshot is a later commit; this is a static snapshot, not live telemetry.";
+      ". The dashboard record that publishes this snapshot is a later commit; this is a static snapshot, not live telemetry." +
+      (snapshot.snapshot.latest_science && snapshot.snapshot.latest_science !== snapshot.snapshot.revision
+        ? " The newest science change in it is " + String(snapshot.snapshot.latest_science).slice(0, 8) + "." : "");
     revPill.hidden = false;
   }
 
@@ -3534,7 +3710,7 @@ async function start() {
     const scrollTarget = id => {
       const target = byId(id);
       if (!target) return;
-      if (/^(family|maximal|campaigns|timings|validation|sources)/.test(id)) reveal(target);
+      if (/^(family|maximal|gallery|changing|campaigns|timings|validation|sources)/.test(id)) reveal(target);
       target.scrollIntoView();
     };
     const hash = location.hash.slice(1);
@@ -3546,7 +3722,10 @@ async function start() {
   } catch {
     const link = element("a", "", "Open the JSON snapshot");
     link.href = "./data.json";
-    byId("load-state").replaceChildren("The evidence snapshot could not be displayed. ", link, " or reload this page to try again.");
+    const retry = element("button", "secondary-button", "Try again");
+    retry.type = "button";
+    retry.addEventListener("click", () => location.reload());
+    byId("load-state").replaceChildren("The evidence snapshot could not be displayed. ", link, " or ", retry);
   }
 }
 
