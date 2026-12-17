@@ -677,13 +677,13 @@ function nl1EventsBlock(spec) {
       element("p", "nl1-event-note", fresh.grid_note), element("p", "nl1-event-note", fresh.time_note));
     grid.append(card);
   }
-  // v73: the published fixed-mass q q̄ core (7a9d2cea: exact intake at mₜ = 173.3 GeV and m_H = 125 GeV, changing kinematics,
-  // signed 87-term input and assembly) kept apart from the numerical work: one dated direct diagnostic run of 58 / 87 terms on two
-  // changed events, timed inside the driver. Not a rate; it changes no status or count and is not added to the 36-graph run.
-  const live = spec.live58;
+  // v74: the public fixed-mass q q̄ core (7a9d2cea) and crossline8 with its Taylor engine (4d1f13b4), kept apart from the numerical
+  // work: one dated 66 / 87 driver run on two changed events with the older kernels, then the reusable parts timed one by one on one
+  // core after one-time preparation (never added up), the kept misses and the earlier 58 / 87 timing as history. No status or count.
+  const live = spec.live66;
   if (live) {
-    const card = element("article", "nl1-event nl1-live58");
-    card.dataset.event = "live58";
+    const card = element("article", "nl1-event nl1-live66");
+    card.dataset.event = "live66";
     const top = element("div", "nl1-event-head");
     const chip = element("span", "status-chip status-" + live.verdict);
     statusContents(chip, live.verdict);
@@ -698,10 +698,27 @@ function nl1EventsBlock(spec) {
     const timing = element("ul", "nl1-missing nl1-subset-timing");
     for (const line of live.timing || []) timing.append(element("li", "", line));
     work.append(element("p", "nl1-event-detail", live.timing_title), timing, element("p", "nl1-event-note", live.timing_note));
+    const bench = element("div", "nl1-live-part nl1-live-bench");
+    bench.append(element("p", "nl1-live-kicker", live.bench_title));
+    const rows = element("ul", "nl1-bench");
+    for (const row of live.bench || []) {
+      const item = element("li", "nl1-bench-row");
+      const head = element("p", "nl1-bench-head");
+      head.append(element("strong", "", row.name), element("span", "nl1-bench-tag", row.tag));
+      item.append(head, element("p", "nl1-bench-time", row.time), element("p", "nl1-event-note", row.note));
+      rows.append(item);
+    }
+    bench.append(rows, element("p", "nl1-event-note", live.bench_note));
+    const kept = element("div", "nl1-live-part nl1-live-misses");
+    const misses = element("ul", "nl1-missing");
+    for (const line of live.misses || []) misses.append(element("li", "", line));
+    kept.append(element("p", "nl1-live-kicker", live.misses_title), misses);
     const more = element("details", "nl1-subset-more");
-    more.append(element("summary", "", live.more_label), element("p", "nl1-event-note", live.scope));
-    work.append(more);
-    card.append(core, work);
+    more.append(element("summary", "", live.history_label), element("p", "nl1-event-note", live.history));
+    const scope = element("details", "nl1-subset-more");
+    scope.append(element("summary", "", live.more_label), element("p", "nl1-event-note", live.scope));
+    kept.append(more, scope);
+    card.append(core, work, bench, kept);
     const links = element("p", "citations");
     for (const id of live.source_ids || []) {
       const source = sourceById.get(id);

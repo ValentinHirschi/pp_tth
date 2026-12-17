@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
   "snapshot": {
-    "date": "2026-12-16",
-    "timestamp": "2026-12-16T21:58:30Z",
-    "revision": "7a9d2cea5020a38352794b6fb760fda1fe0d24e5",
+    "date": "2026-12-17",
+    "timestamp": "2026-12-17T00:08:15Z",
+    "revision": "4d1f13b4c73a4d4a6d9aa9acdd90da062c70a900",
     "repository": "https://github.com/ValentinHirschi/pp_tth",
     "scope": "Finite NNLO double-virtual QCD contribution to gg and qq̄ → tt̄H, resolved by nₗ with one massive top. The physical five-flavour result weights the constant, linear and quadratic coefficients by 1, 5 and 25. Coverage refers to the stated events and schemes."
   },
@@ -46032,6 +46032,13 @@
       "url": "https://github.com/ValentinHirschi/pp_tth/blob/7a9d2cea5020a38352794b6fb760fda1fe0d24e5/benchmarks/qqbar-nl1-livered/core/docs/conventions.md",
       "revision": "7a9d2cea5020a38352794b6fb760fda1fe0d24e5",
       "date": "2026-12-16"
+    },
+    {
+      "id": "crossline8-readme",
+      "title": "crossline8 README · q q̄ nₗ¹ crossline group of 8 graphs at any exact physical point with mₜ = 173.3 GeV and m_H = 125 GeV: bare, gauge-dependent subset, status always diagnostic, uncertainties are estimates, with the Taylor-series engine",
+      "url": "https://github.com/ValentinHirschi/pp_tth/blob/4d1f13b4c73a4d4a6d9aa9acdd90da062c70a900/benchmarks/qqbar-nl1-livered/crossline8/README.md",
+      "revision": "4d1f13b4c73a4d4a6d9aa9acdd90da062c70a900",
+      "date": "2026-12-17"
     }
   ],
   "remaining": {
@@ -103989,14 +103996,14 @@
   },
   "livered": {
     "schema": "pp-tth-livered-v1",
-    "updated_utc": "2026-12-16T22:45:00Z",
+    "updated_utc": "2026-12-17T00:20:00Z",
     "basis": "not yet public",
     "title": "LiveRed + RustFlow: per-point reduction & master transport",
     "subtitle": "Live numerical replay of compiled ordered IBP rules coupled to single-vector master transport, contrasted against upfront 5D functional reconstruction (PreRed). All LiveRed metrics below are internal R&D milestones; they set no pipeline state and move no public graph count.",
     "rate_chf_per_core_h": 0.002,
     "programme_progress": {
       "title": "Programme progress across all four active pillars",
-      "subtitle": "Public graph count 2,935 / 4,482 = 65.5% at 78b22701 (+7 graphs since bfee8d2e in 1 release: q q̄ D608, D618, D611 and D619 and gg D2694, D2687 and D2695 of M57ae364f57 and M1419379e1b, closed by the RustFlow bank9 finite-field setup). q q̄ graphs with leading N_c² support public: 196 / 214 = 91.6%. Open nₗ⁰ graphs: 1,547. ALL 530 / 530 nₗ¹ two-loop graphs stay COMPLETE at the archived 500 GeV event only (gg 443 / 443, q q̄ 87 / 87; graph coverage at one event, not a time at a new point) with the flagship 443-graph finite remainder H⁽²,gg,nₗ¹⁾ public below 0.50× gate_B at every order and both scales. Internal R&D, not counted: exact bivariate A(η, ε) closed for M0d83a1568c 150 / 150 = 100.0% and for M8fe7e9b8b1 132 / 140 (100% of its ≤ 6-line blocks), both at 0.00 CHF.",
+      "subtitle": "Public graph count 2,935 / 4,482 = 65.5% at 78b22701 (+7 graphs since bfee8d2e in 1 release: q q̄ D608, D618, D611 and D619 and gg D2694, D2687 and D2695 of M57ae364f57 and M1419379e1b, closed by the RustFlow bank9 finite-field setup). q q̄ graphs with leading N_c² support public: 196 / 214 = 91.6%. Open nₗ⁰ graphs: 1,547. ALL 530 / 530 nₗ¹ two-loop graphs stay COMPLETE at the archived 500 GeV event only (gg 443 / 443, q q̄ 87 / 87; graph coverage at one event, not a time at a new point) with the flagship 443-graph finite remainder H⁽²,gg,nₗ¹⁾ public below 0.50× gate_B at every order and both scales. Reusable nₗ¹ evaluation at changed kinematics goes q q̄ first, then gg: one driver ran 66 / 87 q q̄ terms at two changed events (747.5 s and 755.9 s per event on one CPU, older kernels), faster diagnostic parts for 77 distinct terms are timed one by one, the core and crossline8 are public (4d1f13b4), and generic gg stays open. Internal R&D, not counted: exact bivariate A(η, ε) closed for M0d83a1568c 150 / 150 = 100.0% and for M8fe7e9b8b1 132 / 140 (100% of its ≤ 6-line blocks), both at 0.00 CHF.",
       "pillars": [
         {
           "id": "public-graphs",
@@ -104127,6 +104134,28 @@
       "subtitle": "Dated trajectory of public releases and precision upgrades, independent certifications, the nₗ¹ closure, and the 2 active nₗ⁰ lanes (internal R&D, not counted in public totals) behind the 2,935 / 4,482 graph count.",
       "items": [
         {
+          "id": "public-4d1f13b4-qqbar-crossline8-taylor",
+          "status": "public",
+          "utc": "2026-12-17T00:08:15Z",
+          "stream": "Method interface · q q̄ nₗ¹ crossline8 with a Taylor-series engine, and a measured 66 / 87 diagnostic",
+          "summary": "Published crossline8, no graph credit: a library and command-line tool for the 8 crossline q q̄ nₗ¹ graphs (bare, gauge-dependent subset, status always diagnostic, uncertainties are estimates) at any exact physical point with mₜ = 173.3 GeV and m_H = 125 GeV (c707613), then a faster Taylor-series engine (4d1f13b4): 27.3–28.2 s per changed event on one core, against 190.7–193.6 s for the earlier circle route on the same CPU. Separate numerical work, program not published: one driver ran 66 of the 87 bare terms in five groups at two changed events, 747.5 s and 755.9 s per event with the older, slower kernels. Faster diagnostic parts for 77 distinct terms are each timed separately; no 77 / 87 time yet. 2,935 / 4,482 unchanged.",
+          "models": "Producer runs and steward replays → GPT 6.3 Astra independent reviews → Claude Opus 5.5 release commits (RELEASE)",
+          "links": [
+            {
+              "label": "4d1f13b4",
+              "url": "https://github.com/ValentinHirschi/pp_tth/commit/4d1f13b4c73a4d4a6d9aa9acdd90da062c70a900"
+            },
+            {
+              "label": "c707613",
+              "url": "https://github.com/ValentinHirschi/pp_tth/commit/c707613892b355b59c8734080a817de73fe93b88"
+            },
+            {
+              "label": "crossline8",
+              "url": "https://github.com/ValentinHirschi/pp_tth/tree/4d1f13b4c73a4d4a6d9aa9acdd90da062c70a900/benchmarks/qqbar-nl1-livered/crossline8"
+            }
+          ]
+        },
+        {
           "id": "public-7a9d2cea-qqbar-nl1-fixed-mass-core",
           "status": "public",
           "utc": "2026-12-16T21:58:30Z",
@@ -104215,20 +104244,6 @@
             {
               "label": "503a5c3b",
               "url": "https://github.com/ValentinHirschi/pp_tth/commit/503a5c3bd3480669aef17515ed349cea353e9dd1"
-            }
-          ]
-        },
-        {
-          "id": "public-df713e48-analytic-four-masters",
-          "status": "public",
-          "utc": "2026-12-16T03:56:09Z",
-          "stream": "Method benchmark · four analytic masters",
-          "summary": "Method only, no graph, bank, event or transport credit: rigorous Laurent enclosures ε⁻⁴…ε³ of four two-loop one-mass masters (tadpole squared, tadpole × bubble, two sunrises) at one fixed spacelike point s ≈ −2.731 (m = μ = 1), not a tt̄H phase-space point; ε⁻⁴ and ε⁻³ structural zeros. p384 enclosures with an independent p256 control that must intersect, sharing constants, Gamma jets and the Euler–Maclaurin floor (about 3.0e−44 absolute); closed-form leading orders, the s = 0 limit, dot symmetry and a signed cut control (u > 2). Cold build 185 CPU-s / 99.9 s wall (-j3, dependencies prefetched); run 14.5 CPU-s / 15.1 s wall for both precisions and controls with read-back; domain refusals 0.1 / 0.2 s, kept separate. 2,935 / 4,482 unchanged.",
-          "models": "Claude Opus 5.5 (producer, release) → Gemini 4 Neon (independent audit and final review)",
-          "links": [
-            {
-              "label": "df713e48",
-              "url": "https://github.com/ValentinHirschi/pp_tth/commit/df713e482119cd9cef4ef01ea2789f56aa46e6f0"
             }
           ]
         },
@@ -105738,33 +105753,86 @@
         ],
         "grid_note": "No phase-space grid or interpolation is needed. One point is timed from its momenta to the summed answer, with setup and CPU reported separately."
       },
-      "live58": {
-        "label": "Fixed masses · measured direct subset, 58 / 87 q q̄ terms",
+      "live66": {
+        "label": "Fixed masses · changed kinematics · 66 / 87 q q̄ terms in one driver",
         "verdict": "partial",
-        "verdict_label": "Diagnostic, 58 of 87 terms, no channel total",
-        "detail": "mₜ = 173.3 GeV and m_H = 125 GeV, fixed · Born × two-loop only · bare · two changed physical events",
-        "core_title": "Published core (7a9d2cea)",
-        "core": "Exact event intake at the fixed masses from an event line or four-vectors in GeV, realized exactly as the kinematics change, and a strict signed input and assembly interface for all 87 terms. It computes no amplitude and ships no numerical result.",
-        "work_title": "Numerical work, separate from the core",
+        "verdict_label": "Partial diagnostic, 66 of 87 terms, no channel total",
+        "detail": "mₜ = 173.3 GeV and m_H = 125 GeV, fixed · Born × two-loop only · bare · q q̄ first, then gg",
+        "core_title": "Public: core (7a9d2cea) and crossline8 with its Taylor engine (4d1f13b4)",
+        "core": "Exact event intake at the fixed masses from an event line or four-vectors in GeV, realized exactly as the kinematics change, and a strict signed input and assembly interface for all 87 terms. crossline8 evaluates its 8 terms at any exact physical point. Its status is always diagnostic, as a gauge-dependent subset with estimated uncertainties.",
+        "work_title": "Measured run, separate from the public code",
         "facts": [
-          "One direct diagnostic run evaluated 58 of the 87 bare q q̄ contributions together, in four groups (36 + 8 + 8 + 6), on two changed physical events at the same masses: the archived 500 GeV point projected onto these masses, then a 1 TeV event with changed, negative orientation, in the same process. The program that ran it is not published.",
-          "Projected 500 GeV: three of the four groups match the archived values within errors that are often very conservative. The 8-term mixed group misses its frozen ε⁻² imaginary check: analytically zero here, while the archived reference carries a tiny residual with no uncertainty. The miss is kept as recorded, with no rescoring. 1 TeV: no matched reference."
+          "One driver evaluated 66 of the 87 bare q q̄ terms in five groups (36 + 8 + 8 + 6 + 8) in one process: the archived 500 GeV point projected onto these masses, then the exact 1 TeV event with changed, negative orientation. Partial diagnostic: it leaves out the 11-term group, the four pentabubbles, the six triangles, the lower orders and the final combination. The driver is not published.",
+          "This run used the older, slower kernels. The rows below time the newer reusable parts one by one."
         ],
-        "timing_title": "Measured here · one dated run, 16 Dec 2026, timed inside the driver",
+        "timing_title": "Measured here · one dated run, 16 Dec 2026, single core after one-time setup",
         "timing": [
-          "Setup, once and separate: 1.95 s",
-          "Projected 500 GeV: 561.3 s wall, 551.5 s process CPU",
-          "1 TeV, changed negative orientation, same process: 560.8 s wall, 553.7 s process CPU",
-          "Of each event, 535–542 s are spent in the 14 direct terms (8 + 6)"
+          "Setup, once: 1.98 s",
+          "Projected 500 GeV: 747.5 s wall including setup, 745.5 s wall and 736.1 s process CPU without it",
+          "Exact 1 TeV, changed negative orientation, same process: 755.9 s wall, 747.0 s process CPU",
+          "Per event: 19.5–19.7 s for 44 terms (36 + 8), 530–533 s for 14 (8 + 6), 196–203 s for crossline8"
         ],
-        "timing_note": "One pinned CPU on a shared host, with no guarantee of continuous single-thread execution. Build and output writing excluded. A dated measurement of this run only: not a full rate, not the fastest possible later code, not a transport speed and not added to the 36-graph run below.",
+        "timing_note": "Two threads were observed, the main one and one short-lived worker at a time, both pinned to one CPU of a shared host. Build and output writing excluded. A dated measurement of this run only, not a rate.",
+        "bench_title": "Reusable parts, timed one by one on one core after one-time preparation",
+        "bench_note": "Each row is a separate program and run at the fixed masses on changed events. Rows are not added up. Together the first four cover 77 distinct terms (44 + 14 + 11 + 8), each tested on its own. There is no 77 / 87 or 87 / 87 time yet. Only crossline8 and the core are public. Every other row is diagnostic and unpublished.",
+        "bench": [
+          {
+            "name": "Faster 44 (36 + 8)",
+            "tag": "Diagnostic, unpublished",
+            "time": "0.62–0.63 s per changed event, setup 0.07 s",
+            "note": "36 terms at 448 bits, the mixed 8 on a fast two-level setting. 19.5 s in the run above."
+          },
+          {
+            "name": "Taylor top 14 (8 + 6)",
+            "tag": "Diagnostic, unpublished",
+            "time": "17.5–19.5 s per event, 92.1–94.5 s with its error ladder",
+            "note": "Earlier code took 527–546 s on the same events. Uncertainties are heuristic, not bounds."
+          },
+          {
+            "name": "Physical 11-term group",
+            "tag": "Diagnostic, unpublished",
+            "time": "17.2–19.5 s per event, setup under 0.01 s",
+            "note": "The earlier route took about 390–411 s. Not in the run above."
+          },
+          {
+            "name": "Taylor crossline8",
+            "tag": "Public · 4d1f13b4",
+            "time": "27.3–28.2 s per event",
+            "note": "The earlier circle route took 190.7–193.6 s on the same CPU. The run above used it (196–203 s)."
+          },
+          {
+            "name": "Lower orders",
+            "tag": "Diagnostic, unpublished",
+            "time": "2.2–2.9 s per changed event in one process, 3.1–3.6 s as a fresh process",
+            "note": "An ordered 33-key master bank and nine extra ε⁺² entries computed in the same process. A near-threshold test point is refused."
+          },
+          {
+            "name": "Transport of 47 masters",
+            "tag": "Diagnostic, unpublished",
+            "time": "2.1–2.9 s CPU per changed event (4.1 s at projected 500 GeV), setup 2.9 s",
+            "note": "Masters only, no reduction coefficients. All 111 masters take about 15.8 s."
+          },
+          {
+            "name": "Pentabubbles (4)",
+            "tag": "Diagnostic, unpublished",
+            "time": "about 0.56 s per event for the parts done",
+            "note": "Ward and longitudinal parts and the leading metric ε⁻³ only. The remaining metric orders and the hard pentagon are open."
+          }
+        ],
+        "misses_title": "Kept misses, not rescored",
+        "misses": [
+          "Archived 500 GeV, mixed 8: the ε⁻² imaginary part is exactly zero here, while the archived reference carries a tiny residual with no uncertainty. The zero mismatch stays a miss.",
+          "Physical 11-term group at the archived 500 GeV point: the difference to the archive is about 11 times its own uncertainty at ε⁻¹ and 4.9 times at ε⁰ (real parts), inside the combined uncertainty only.",
+          "Full reproduction at the archived 500 GeV point: with an older crossline8 result substituted, 9 of 12 hard checks miss. With the new Taylor crossline8, 9 of 12 still miss and grow with refinement, although the parts agree locally (10 / 10 cells).",
+          "Generic gg is still open."
+        ],
+        "history_label": "Earlier timing, 58 / 87 (16 Dec 2026)",
+        "history": "A direct run of 58 / 87 terms on the same two events: setup 1.95 s, then 561.3 s and 560.8 s wall per event. Historical context only, kept as recorded.",
         "more_label": "Scope",
-        "scope": "Not covered: the remaining 29 IDs in that run, the joint lower-order combination, UV and IR counterterms, the one-loop square and the hard cross. No measured full rate and no per-channel speed projection. The 1 TeV event uses the fixed masses above. The authors' 1 TeV point (mₜ = 175 GeV) stays separate. gg is not covered. No graph credit: 2,935 / 4,482 unchanged, 1,547 open nₗ⁰.",
+        "scope": "Not covered: a measured 77 / 87 or full rate, UV and IR counterterms, the one-loop square and the hard cross at these events. The fixed-mass 1 TeV event stays separate from the authors' 1 TeV point (mₜ = 175 GeV). gg is not covered. No new validation and no graph credit: 2,935 / 4,482 unchanged, 1,547 open nₗ⁰. 530 / 530 nₗ¹ (87 + 443) stays at the archived 500 GeV event only.",
         "source_ids": [
           "core-readme",
-          "core-vector-input",
-          "core-group-callbacks",
-          "core-conventions"
+          "crossline8-readme"
         ]
       },
       "subset": {
