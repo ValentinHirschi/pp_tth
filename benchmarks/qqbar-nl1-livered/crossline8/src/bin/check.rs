@@ -29,7 +29,9 @@ pub fn report_json(r: &Report) -> String {
     let mut pc = vec![];
     for (set, m) in &r.pieces {
         for (lab, l) in m {
-            pc.push(format!("{}:{{\"laurent\":{},\"tail\":\"{:e}\"}}", esc(&format!("{set}|{lab}")), lau_json(l), r.tails[set][lab]));
+            let tail = r.tails.get(set).and_then(|m| m.get(lab)).map(|t| format!("\"{t:e}\"")).unwrap_or("null".into());
+            let floor = r.floors.get(set).and_then(|m| m.get(lab)).map(|v| format!("[{}]", v.iter().map(|x| format!("\"{x:e}\"")).collect::<Vec<_>>().join(","))).unwrap_or("null".into());
+            pc.push(format!("{}:{{\"laurent\":{},\"tail\":{tail},\"rounding_floor_64u_eps-4..2\":{floor}}}", esc(&format!("{set}|{lab}")), lau_json(l)));
         }
     }
     let mut pg = vec![];
@@ -60,7 +62,7 @@ pub fn report_json(r: &Report) -> String {
     )
 }
 
-const USAGE: &str = "usage: crossline8-check boxes N | report N NERR [K RHO] [conj] | single N [K RHO] [conj] | production [conj] | sequence FILE... | spawn BIN FILE OUT";
+const USAGE: &str = "usage: crossline8-check boxes N [series] | report N NERR [K RHO] [circle] [conj] | single N [K RHO] [circle] [conj] | production [circle] [conj] | sequence FILE... | spawn BIN FILE OUT";
 
 /// Strict parser for the evaluation modes. Physical -i0 unless the trailing literal `conj` is given.
 fn parse_eval_args(a: &[String]) -> Result<crossline8::Options, String> {
@@ -70,8 +72,12 @@ fn parse_eval_args(a: &[String]) -> Result<crossline8::Options, String> {
     if conj {
         rest.pop();
     }
-    if rest.iter().any(|x| *x == "conj") {
-        return Err(format!("conj must be the last argument; {USAGE}"));
+    let circ = rest.last() == Some(&"circle");
+    if circ {
+        rest.pop();
+    }
+    if rest.iter().any(|x| *x == "conj" || *x == "circle") {
+        return Err(format!("conj must be the last argument, circle just before it; {USAGE}"));
     }
     let usize_arg = |x: &str, what: &str| -> Result<usize, String> {
         if x.is_empty() || !x.bytes().all(|b| b.is_ascii_digit()) {
@@ -120,6 +126,11 @@ fn parse_eval_args(a: &[String]) -> Result<crossline8::Options, String> {
         _ => return Err(USAGE.into()),
     };
     opt.conj_i0 = conj;
+    if circ {
+        for s in opt.settings.iter_mut() {
+            s.engine = crossline8::Engine::Circle;
+        }
+    }
     opt.validate()?;
     Ok(opt)
 }
@@ -136,12 +147,17 @@ fn run(a: &[String]) -> Result<i32, (String, i32)> {
     let e1 = |e: String| (e, 1);
     match a.get(1).map(|s| s.as_str()) {
         Some("boxes") => {
-            let n: usize = a.get(2).and_then(|x| x.parse().ok()).ok_or(("usage: boxes N".to_string(), 64))?;
+            let n: usize = a.get(2).filter(|x| !x.is_empty() && x.bytes().all(|b| b.is_ascii_digit())).and_then(|x| x.parse().ok()).ok_or((USAGE.to_string(), 64))?;
             if !(2..=512).contains(&n) {
                 return Err(("N outside 2..=512".into(), 64));
             }
+            let engine = match (a.get(3).map(|s| s.as_str()), a.len()) {
+                (None, 3) => crossline8::Engine::Circle,
+                (Some("series"), 4) => crossline8::Engine::Series,
+                _ => return Err((USAGE.into(), 64)),
+            };
             let inp = stdin().map_err(e1)?;
-            let s = crossline8::check::scalar_box_check(&inp, n, (1, 1000)).map_err(|e| {
+            let s = crossline8::check::scalar_box_check_with(&inp, n, (1, 1000), engine).map_err(|e| {
                 let c = code_of(&e);
                 (e, c)
             })?;

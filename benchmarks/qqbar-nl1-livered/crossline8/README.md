@@ -37,8 +37,13 @@ The output is the signed, colour-applied group sum of the complex bare interfere
   `raw(mu^2 = 1 GeV^2) x exp(eps * 2 (ln mt^2 + gamma_E))`.
 - Fixed masses: `mt = 1733/10` GeV and `mH^2/mt^2 = 1562500/3003289`.
 
-The `eps^-4` coefficient is analytically zero (bubble `1/eps` times at most a double soft-collinear pole). It is
-printed as computed, never replaced by zero. Its coverage by the quoted error is checked (check `Z`).
+The `eps^-4` coefficient is analytically zero (bubble `1/eps` times at most a double soft-collinear pole). On the
+production series engine it is an **exact structural zero**: the explicit pole depth of every (rank, subtraction
+face) term of every piece and setting stops at `eps^-3`, so no term reaches `eps^-4`. The value and the error are then
+exactly `0`, `method` says `eps^-4 exact structural zero (no term reaches it; error 0)`, and the diagnostic `eps^-4`
+names the lowest reachable order. If any term could reach `eps^-4`, the raw value is printed instead (never replaced
+by zero), and a structurally unreachable but nonzero value is a runtime failure. On the circle control route the raw
+value is printed as computed, and its coverage by the quoted error is checked (check `Z`).
 
 ## Input (stdin)
 
@@ -92,13 +97,20 @@ Errors go to stderr. The exit code is 2 for invalid input and 1 for a runtime fa
 ```rust
 let json: Result<String, String> = crossline8::evaluate("NL1v1 171/11 -13/3 -44/13 -44/9 -67/11 1\n");
 let report = crossline8::evaluate_with(line, &crossline8::Options::production())?;  // full Report
+let control = crossline8::evaluate_with(line, &crossline8::Options::circle_production())?;  // circle control
 ```
+
+Each `Setting` has an `engine` field: `Engine::Series` (production) or `Engine::Circle` (the earlier eps-circle
+kernel, unchanged and kept as a control). Struct-update literals such as `Setting { n: 48, ..C_SET }` keep working.
+`K` and `rho` are not used by the series engine, but they are still validated. Any report that is not the exact
+production setting (including `circle_production`) lists `non-production settings or control hook in use` in
+`issues`. Its coefficients and `method` are otherwise those of the circle route.
 
 The event-independent setup runs once per process (`OnceLock`): it checks the census digest, decompresses the census
 and parses the eight routes. `Report` also carries:
 
 - per-setting, per-graph and per-piece Laurent series (metric part and every Ward-reduced piece)
-- the circle-extraction tails
+- the circle-extraction tails (circle route) or the per-order summation-rounding floors (series route)
 - every check with its value and threshold
 - the error budget split into its four parts
 - colours and diagnostics
@@ -122,17 +134,17 @@ the repository tree, and keeps no second copy of the file.
 ```
 cargo build --release --offline --locked
 target/release/crossline8 < event.nl1
-target/release/crossline8-check production [conj] < event.nl1   # contract + per-piece evidence
-target/release/crossline8-check report 48 32 [K RHO] [conj] < e # custom settings (diagnostic controls)
-target/release/crossline8-check single 48 [K RHO] [conj] < e    # one setting: errors null, G5/Z skipped
-target/release/crossline8-check boxes 64 < event.nl1            # maximal scalar box controls
+target/release/crossline8-check production [circle] [conj] < e  # contract + per-piece evidence
+target/release/crossline8-check report 48 32 [K RHO] [circle] [conj] < e # custom settings (diagnostic controls)
+target/release/crossline8-check single 48 [K RHO] [circle] [conj] < e    # one setting: errors null, G5/Z skipped
+target/release/crossline8-check boxes 64 [series] < event.nl1   # maximal scalar box controls (circle default)
 target/release/crossline8-check sequence a.nl1 b.nl1 a.nl1      # one process: setup once, timings, repeat parity
 target/release/crossline8-check spawn BIN event.nl1 out.json    # cold isolated CLI run with child usage
 cargo test --release --offline --locked
 ```
 
 `crossline8-check` parses its arguments strictly: a malformed, partial or extra argument is a usage error (exit 64),
-never a fallback to other settings. `conj`, if given, must be last.
+never a fallback to other settings. `conj`, if given, must be last, with `circle` just before it.
 
 ### Dependencies
 
@@ -158,17 +170,26 @@ itself makes no direct GMP calls.
    - The dressed propagator has power `1+eps` (metric part). The Ward-reduced longitudinal part (power `2+eps`)
      gives triangle and bubble pieces.
    - The bubble factor `b'(eps)` is exact.
-   - Laurent coefficients come from `K` points on an eps circle of radius `rho`. Quadrature is Gauss-Legendre with a
-     quintic node map.
+   - Quadrature is Gauss-Legendre with a quintic node map.
+   - **Series engine (production).** The eps dependence is analytic. Point-independent factors are exact Laurent
+     series: `Gamma(n + c eps)` (zeta recurrences, explicit poles), `1/(a+1+b eps)`, the `D^p` binomials, `b'(eps)`
+     and the prefactor. Per point only entire factors remain (`exp(eps E)` and the numerator polynomial in `D`),
+     carried as Taylor recurrences to length `M = 2 + explicit pole depth + 1`. There is no eps sampling, so no
+     circle aliasing or truncation leakage. Each subtraction face is evaluated once on its own `n^(nv-|w|)` grid,
+     and its node weights are contracted exactly (`W/(a+1+b eps) - H(eps)`). Unsupported exponent or pole patterns,
+     non-finite values and Taylor-length overflow are errors, never a silent switch of engine.
+   - **Circle engine (control).** Laurent coefficients come from `K` points on an eps circle of radius `rho`.
 3. **Family sharing.** Members whose kinematic matrices are exactly equal up to a line permutation share one
    decomposition, contour, `F`, `U` and Jacobian per point.
-4. **Settings.** Production uses the central setting `C = n80 K24 rho0.1 lam8` and the error setting
-   `Q64 = n64 K24 rho0.1 lam8`.
+4. **Settings.** Production uses the central setting `C = n80 lam8 series` and the error setting
+   `Q64 = n64 lam8 series`. `Options::circle_production()` gives `C = n80 K24 rho0.1 lam8` and
+   `Q64 = n64 K24 rho0.1 lam8` on the circle engine.
 5. **Uncertainty.** This is an estimate, given per `Re` and `Im` and per order. `T(.)` denotes transport into the
    chart, colour-weighted with `|col|`. The error is the sum of four parts:
    - `T(|C - Q64|)` per graph.
-   - `T(extraction floor)`. For each piece and setting, the tail is `max_{m=K-8..K-5} |c_m| rho^m`, taken from the
-     same circle values. The floor is `tail * rho^-n`. It covers circle aliasing and per-value roundoff.
+   - Series: `T(summation-rounding floor)`, which is `64u` times the per-order sum of `|terms|` (faces included).
+     Circle: `T(extraction floor)`. For each piece and setting, the tail is `max_{m=K-8..K-5} |c_m| rho^m`, taken
+     from the same circle values. The floor is `tail * rho^-n`. It covers circle aliasing and per-value roundoff.
    - `64u` times the sum over pieces of `|chart coefficient|`. This covers cancellation between pieces.
    - `64u |value|`.
 6. **Colour.** Explicit Gell-Mann sums must equal the exact Fierz colour for every graph, and partner graphs must
@@ -184,6 +205,10 @@ itself makes no direct GMP calls.
 | G4 | closed-form bubble pieces against the kernel | `<= 1e-7` |
 | G5 | group `|C - Q64|` | `<= 1e-5` of the order scale (`1e-4` at `eps^0`) |
 | Z | group `eps^-4` (analytic zero) within `3 err` for both `Re` and `Im` | ratio `<= 3` |
+| G6 | contour validity per setting (series): wrong-sign `Im F` max ratio on interior and face points | `<= 1e-12` |
+
+On the series engine an exact structural `eps^-4` zero makes G2 and Z trivially `0`. They then carry no numerical
+information. The per-family G6 diagnostics also report `min |F|/scale`, `max |arg U|` and the explicit pole depth.
 
 Reduced settings were observed to fail G1, G3 and G5 at the tested points (not a universal property), so they are
 diagnostic controls only.
@@ -225,6 +250,20 @@ Setup and input reading are separate steps. Repeat parity compares the contract 
 
 Builds are not timed. Non-Linux platforms report the measurement as unsupported, and those commands exit with 1.
 
+These timings were measured on one pinned core (nice 10, one math thread, affinity unchanged), with `production`
+including the error setting. They are host-specific.
+
+| step | series (production) | circle (`circle_production`) |
+|---|---|---|
+| setup (once per process) | 0.004 s | 0.004 s |
+| first event A (setup done) | 27.9 s wall, 27.6 s CPU | 190.7 s wall, 188.4 s CPU |
+| changed event B, warm | 28.1 s wall, 27.8 s CPU | 193.6 s wall, 190.2 s CPU |
+| cold isolated CLI, A | 27.8 s wall, 27.6 s CPU | |
+| peak RSS (`VmHWM`) | about 4.9 MiB | about 4.9 MiB |
+
+The speedup is about `6.8x` on the changed event. The series profile is split per setting: `C` takes about 7.7 s of
+geometry and 9.8 s of accumulation, and `Q64` about 4.0 s and 5.0 s.
+
 ## Provenance and rights
 
 The integration kernel (`graph`, `dirac`, `secdec`, `poles`, `cx`) derives from the project's earlier route-A
@@ -239,3 +278,5 @@ license is declared, and use follows the terms of the repository this crate is p
   of the crate.
 - The box controls are scalar only, through `eps^-1`.
 - Only physical non-planar points are accepted.
+- The series error drops the circle tail. Its quadrature part is the two-setting difference, as on the circle route.
+  It was tested against an `n112` single setting at one point only.

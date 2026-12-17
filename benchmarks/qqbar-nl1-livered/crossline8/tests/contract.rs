@@ -166,3 +166,56 @@ fn digit_cap() {
     let e = evaluate_with(&big, &Options::reduced(4, 4)).err().unwrap();
     assert!(e.starts_with("invalid input") && e.contains("120"), "{e}");
 }
+
+/// T2: exact Laurent series of Gamma(n + c eps), 1/Gamma and b'(eps) against the complex Lanczos Gamma sampled on a
+/// small eps circle (K 64, rho 0.05; aliasing far below the tolerance)
+#[test]
+fn gamma_and_bubble_series_vs_circle() {
+    use crossline8::cx::*;
+    let eps = circle(64, 0.05);
+    let cmp = |name: &str, s: &Ls, f: &dyn Fn(C) -> C| {
+        let v: Vec<C> = eps.iter().map(|e| f(*e)).collect();
+        let l = laurent(&eps, &v, s.lo, s.hi().min(s.lo + 8));
+        let scale = l.iter().map(|(m, z)| cabs(*z) * 0.05f64.powi(*m)).fold(0.0, f64::max);
+        for (m, z) in &l {
+            let d = cabs(*z - s.at(*m)) * 0.05f64.powi(*m);
+            assert!(d <= 1e-12 * scale, "{name} eps^{m}: series {:?} circle {:?}", s.at(*m), z);
+        }
+    };
+    for (n, c) in [(1, 1.0), (2, 2.0), (0, 1.0), (-1, 2.0), (3, -1.0), (1, -2.0), (-2, 1.0)] {
+        let s = gamma_ls(n, c, 10, false).unwrap();
+        cmp(&format!("Gamma({n}+{c}e)"), &s, &|e| cgamma(cr(n as f64) + e * c));
+        let r = gamma_ls(n, c, 10, true).unwrap();
+        cmp(&format!("1/Gamma({n}+{c}e)"), &r, &|e| ONE / cgamma(cr(n as f64) + e * c));
+    }
+    let b = bubble_ls(10).unwrap();
+    assert_eq!(b.lo, -1);
+    cmp("bprime", &b, &bubble_factor);
+    let i = Ls::inv(0.0, 2.0, 6).unwrap();
+    assert_eq!((i.lo, i.at(-1), i.at(0)), (-1, cr(0.5), ZERO));
+}
+
+/// T6/S7: series production text and the eps^-4 rule (exact structural zero with zero error, or raw and covered)
+#[test]
+fn series_eps4_rule_and_text() {
+    let r = evaluate_with(A, &Options::reduced(6, 4)).expect("eval");
+    assert!(r.method.contains("analytic eps expansion") && r.method.contains("series)"), "{}", r.method);
+    let structural = r.diagnostics.iter().any(|d| d.0 == "eps^-4" && d.1.starts_with("exact structural zero"));
+    let (v, e) = r.coeffs[0];
+    let (er, ei) = e.unwrap();
+    if structural {
+        assert!(v.re == 0.0 && v.im == 0.0 && er == 0.0 && ei == 0.0);
+        assert_eq!(r.method.matches("eps^-4 exact structural zero").count(), 1, "{}", r.method);
+        for set in ["C", "Q64"] {
+            for l in r.pieces[set].values() {
+                assert!(l.iter().all(|(m, z)| *m != -4 || (z.re == 0.0 && z.im == 0.0)));
+            }
+        }
+    } else {
+        assert!(r.method.contains("raw eps^-4 kept"));
+    }
+    assert!(r.checks.iter().any(|c| c.name.starts_with("G6 C ")) && r.checks.iter().any(|c| c.name.starts_with("G6 Q64 ")));
+    assert!(!r.issues.iter().any(|s| s.contains("WRONG")));
+    let c = evaluate_with(A, &Options { settings: vec![Setting { n: 6, engine: Engine::Circle, ..C_SET }], conj_i0: false }).expect("circle");
+    assert!(c.method.contains("eps-circle Laurent extraction") && !c.method.contains("analytic eps"));
+}

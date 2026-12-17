@@ -17,6 +17,11 @@ fn lnm(a: f64) -> C {
 }
 
 pub fn scalar_box_check(input: &str, n: usize, delta: (i64, i64)) -> Result<String, String> {
+    scalar_box_check_with(input, n, delta, Engine::Circle)
+}
+
+/// the same control on either eps engine (series: exact Laurent route of the production kernel)
+pub fn scalar_box_check_with(input: &str, n: usize, delta: (i64, i64), engine: Engine) -> Result<String, String> {
     let su = setup()?;
     let ev = event::parse(input).map_err(|e| format!("invalid input: {e}"))?;
     let kin = kin_of(&ev);
@@ -73,8 +78,13 @@ pub fn scalar_box_check(input: &str, n: usize, delta: (i64, i64)) -> Result<Stri
             let perm: Vec<usize> = (0..4).collect();
             f.add_member("scalar", &pr, &tab, ONE, false, &perm);
             let st2 = secdec::Settings { conj_i0: conj, ..st };
-            let r = f.integrate(&st2)?;
-            let l = laurent(&r.eps, &r.vals[0], -4, 2);
+            let l = match engine {
+                Engine::Circle => {
+                    let r = f.integrate(&st2)?;
+                    laurent(&r.eps, &r.vals[0], -4, 2)
+                }
+                Engine::Series => f.integrate_series(&st2, -4, 2)?.lau[0].clone(),
+            };
             let k = |n: i32| l.iter().find(|x| x.0 == n).unwrap().1;
             let m = round1(&mm);
             let pre = 1.0 / (s02 * (s13 - m));
@@ -110,5 +120,5 @@ pub fn scalar_box_check(input: &str, n: usize, delta: (i64, i64)) -> Result<Stri
         }
         out.push(format!("{{\"graphs\":[{}],\"lines\":{{\"soft\":{s1},\"l0_onshell_partner\":{l0},\"l2\":{l2},\"top\":{t}}},\"s02\":\"{s02:e}\",\"s13\":\"{s13:e}\",\"s23\":\"{s23:e}\",\"s03\":\"{s03:e}\",\"cases\":[{}]}}", graphs.iter().map(|g| json::esc(g)).collect::<Vec<_>>().join(","), res.join(",")));
     }
-    Ok(format!("{{\"check\":\"maximal_scalar_boxes\",\"event_sha256\":{},\"n\":{n},\"delta\":\"{}/{}\",\"all_pass\":{all},\"families\":[{}]}}", json::esc(&ev.sha256), delta.0, delta.1, out.join(",")))
+    Ok(format!("{{\"check\":\"maximal_scalar_boxes\",\"engine\":\"{engine:?}\",\"event_sha256\":{},\"n\":{n},\"delta\":\"{}/{}\",\"all_pass\":{all},\"families\":[{}]}}", json::esc(&ev.sha256), delta.0, delta.1, out.join(",")))
 }

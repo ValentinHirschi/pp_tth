@@ -703,6 +703,452 @@ impl Family {
     }
 }
 
+/// analytic-eps (series) route result: exact Laurent coefficients per member for orders lo..=hi
+pub struct SerResult {
+    /// per member, orders lo..=hi: pref * I * [b']
+    pub lau: Vec<Vec<(i32, C)>>,
+    /// per member, orders lo..=hi: transported sum of |terms| (summation/cancellation magnitude), same factors
+    pub absmag: Vec<Vec<f64>>,
+    /// per member: lowest order any (rank, face) term can reach (structural; lower orders are exact zeros)
+    pub reach: Vec<i32>,
+    pub max_pole_depth: i32,
+    pub taylor_len: usize,
+    pub min_abs_f_interior: f64,
+    pub min_abs_f_face: f64,
+    /// (count, max ratio) of points whose Im F has the wrong sign for the selected branch, interior / faces
+    pub wrong_im_interior: (u64, f64),
+    pub wrong_im_face: (u64, f64),
+    pub max_abs_arg_u: f64,
+    pub interior_points: u64,
+    pub face_points: u64,
+    pub member_evals: u64,
+    pub nearest_singular_eps: f64,
+    pub t_geometry: f64,
+    pub t_accumulate: f64,
+    pub t_post: f64,
+}
+
+impl Family {
+    /// Analytic-eps evaluation of every member on the same sector decomposition, point set and contour as
+    /// `integrate`, but (i) the eps dependence is carried exactly: point factors exp(eps E) and the D polynomial as
+    /// truncated Taylor series to the explicit pole depth, point-independent Gamma / subtraction / bubble factors as
+    /// exact Laurent series; (ii) each subtraction face (t_j = 0, j in w) is evaluated once on its own grid, the
+    /// t_j weights contracted exactly: sum_i wn_i (1/(a+1+b eps) - t_i^a e^{eps b ln t_i}) = W/(a+1+b eps) - H(eps).
+    pub fn integrate_series(&self, st: &Settings, lo: i32, hi: i32) -> Result<SerResult, String> {
+        let n = self.q.len();
+        let nv = n - 1;
+        if nv > 3 {
+            return Err("more than four lines".into());
+        }
+        let nm = self.members.len();
+        let sign = if st.conj_i0 { 1.0 } else { -1.0 };
+        let mut sig: Vec<Vec<(i32, i32)>> = vec![];
+        let mut gmem: Vec<Vec<usize>> = vec![];
+        for (mi, mb) in self.members.iter().enumerate() {
+            match sig.iter().position(|x| *x == mb.nu) {
+                Some(g) => gmem[g].push(mi),
+                None => {
+                    sig.push(mb.nu.clone());
+                    gmem.push(vec![mi]);
+                }
+            }
+        }
+        let ng = sig.len();
+        let granks: Vec<Vec<usize>> = gmem.iter().map(|ms| {
+            let mut r: Vec<usize> = ms.iter().flat_map(|mi| self.members[*mi].table.keys().cloned()).collect();
+            r.sort();
+            r.dedup();
+            r
+        }).collect();
+        let rmax_all = granks.iter().flatten().cloned().max().unwrap_or(0);
+        let mut nearest = f64::INFINITY;
+        // point-independent Gamma ratio per group and rank, exact Laurent: Gamma(nu - r - D/2)/prod Gamma(nu_i) (-1/2)^r
+        let hp = hi + 12;
+        let mut gam: Vec<Vec<Option<Ls>>> = vec![];
+        for g in 0..ng {
+            let nu = &sig[g];
+            let nint: i32 = nu.iter().map(|x| x.0).sum();
+            let aeps: i32 = nu.iter().map(|x| x.1).sum();
+            let mut gr = vec![None; rmax_all + 1];
+            for r in &granks[g] {
+                let mut s = gamma_ls(nint - *r as i32 - 2, (aeps + 1) as f64, hp, false)?;
+                for p in nu {
+                    s = s.mul(&gamma_ls(p.0, p.1 as f64, hp, true)?);
+                }
+                gr[*r] = Some(s.scale(cr((-0.5f64).powi(*r as i32))));
+            }
+            gam.push(gr);
+            for s in self.sectors.iter().chain(&self.sectors_last) {
+                for r in &granks[g] {
+                    let (a, b) = self.exponents(s, nu, *r);
+                    for (aj, bj) in a.iter().zip(&b) {
+                        if *aj <= -2 || (*aj == -1 && *bj == 0) {
+                            return Err(format!("{}: unsupported exponent {aj} {bj}", self.key));
+                        }
+                        if *bj != 0 && aj + 1 != 0 {
+                            nearest = nearest.min(((aj + 1) as f64 / *bj as f64).abs());
+                        }
+                    }
+                }
+            }
+        }
+        let bf = bubble_ls(hp)?;
+        let one = Ls::konst(ONE, hp);
+        let gbf: Vec<bool> = gmem.iter().map(|ms| ms.iter().any(|mi| self.members[*mi].bfac)).collect();
+        let dmax = 7usize;
+        // D^p = (4 - 2 eps)^p, exact polynomials
+        let mut dser: Vec<Ls> = vec![Ls::konst(ONE, hp)];
+        for p in 1..dmax {
+            dser.push(dser[p - 1].mul(&Ls::lin(4.0, -2.0, hp)));
+        }
+        let (tn, wn) = nodes_q(st.n);
+        let wsum: f64 = wn.iter().sum();
+        let lnt: Vec<f64> = tn.iter().map(|x| x.ln()).collect();
+        let secs = if st.strat_last { &self.sectors_last } else { &self.sectors };
+        let mut tot: Vec<Ls> = vec![Ls { lo, c: vec![ZERO; (hi - lo + 1) as usize] }; nm];
+        let mut tabs: Vec<Vec<f64>> = vec![vec![0.0; (hi - lo + 1) as usize]; nm];
+        let mut reach = vec![i32::MAX; nm];
+        let mut out = SerResult {
+            lau: vec![],
+            absmag: vec![],
+            reach: vec![],
+            max_pole_depth: 0,
+            taylor_len: 0,
+            min_abs_f_interior: f64::INFINITY,
+            min_abs_f_face: f64::INFINITY,
+            wrong_im_interior: (0, 0.0),
+            wrong_im_face: (0, 0.0),
+            max_abs_arg_u: 0.0,
+            interior_points: 0,
+            face_points: 0,
+            member_evals: 0,
+            nearest_singular_eps: nearest,
+            t_geometry: 0.0,
+            t_accumulate: 0.0,
+            t_post: 0.0,
+        };
+        struct GS {
+            a: Vec<Option<Vec<i32>>>,
+            b: Vec<i32>,
+            sset: Vec<usize>,
+            nint: i32,
+            aeps: i32,
+        }
+        let mut ncoef = [ZERO; 7];
+        for s in secs {
+            let tq = std::time::Instant::now();
+            let scale = s.pt.values().fold(0.0f64, |a, x| a.max(x.abs()));
+            let fc = Cp::new(&s.pt);
+            let df: Vec<Cp> = (0..nv).map(|j| Cp::new(&pdiff(&s.pt, j))).collect();
+            let ddf: Vec<Vec<Cp>> = (0..nv).map(|j| (0..nv).map(|k| Cp::new(&pdiff(&pdiff(&s.pt, j), k))).collect()).collect();
+            let idx: Vec<usize> = (0..n).filter(|i| *i != s.l).collect();
+            let gs: Vec<GS> = (0..ng).map(|g| {
+                let mut a = vec![None; rmax_all + 1];
+                let mut b = vec![];
+                for r in &granks[g] {
+                    let (aa, bb) = self.exponents(s, &sig[g], *r);
+                    a[*r] = Some(aa);
+                    b = bb;
+                }
+                let mut sset: Vec<usize> = (0..nv).filter(|j| a.iter().flatten().any(|aa| aa[*j] == -1)).collect();
+                sset.sort();
+                GS { a, b, sset, nint: sig[g].iter().map(|x| x.0).sum(), aeps: sig[g].iter().map(|x| x.1).sum() }
+            }).collect();
+            let mut union: Vec<usize> = gs.iter().flat_map(|m| m.sset.iter().cloned()).collect();
+            union.sort();
+            union.dedup();
+            let mut subsets: Vec<Vec<usize>> = vec![];
+            for mask in 0..(1usize << union.len()) {
+                let w: Vec<usize> = union.iter().enumerate().filter(|(i, _)| mask >> i & 1 == 1).map(|(_, j)| *j).collect();
+                if gs.iter().any(|m| w.iter().all(|j| m.sset.contains(j))) {
+                    subsets.push(w);
+                }
+            }
+            let nw = subsets.len();
+            let wmask: Vec<u32> = subsets.iter().map(|w| w.iter().fold(0u32, |a, j| a | (1 << j))).collect();
+            let smask: Vec<u32> = gs.iter().map(|m| m.sset.iter().fold(0u32, |a, j| a | (1 << j))).collect();
+            // explicit pole depth per (group, rank, face) and Taylor length for this sector
+            let mut pmax = 0i32;
+            for (g, m) in gs.iter().enumerate() {
+                let bf_lo = if gbf[g] { bf.lo } else { 0 };
+                for r in &granks[g] {
+                    let a = m.a[*r].as_ref().unwrap();
+                    for (wi, w) in subsets.iter().enumerate() {
+                        if wmask[wi] & !smask[g] != 0 {
+                            continue;
+                        }
+                        let p = -(gam[g][*r].as_ref().unwrap().lo) + w.iter().filter(|j| a[**j] + 1 == 0).count() as i32 - bf_lo;
+                        pmax = pmax.max(p);
+                    }
+                }
+            }
+            let mt = (hi + pmax + 1).max(1) as usize;
+            if mt > 24 {
+                return Err(format!("{}: series length {mt} beyond supported 24", self.key));
+            }
+            out.max_pole_depth = out.max_pole_depth.max(pmax);
+            out.taylor_len = out.taylor_len.max(mt);
+            let hq = hi + pmax + 4;
+            // exact prefactor series per (group, rank, face): gam x prod_{j in w} (W/(a_j+1+b_j eps) - H_j(eps))
+            // [with b'(eps), without]
+            let mut pref: Vec<Vec<Vec<Option<(Ls, Ls)>>>> = vec![vec![vec![None; nw]; rmax_all + 1]; ng];
+            for (g, m) in gs.iter().enumerate() {
+                for r in &granks[g] {
+                    let a = m.a[*r].as_ref().unwrap();
+                    let mut fj: Vec<Option<Ls>> = vec![None; nv];
+                    for j in union.iter() {
+                        let mut h = vec![ZERO; (hq + 1) as usize];
+                        for i in 0..st.n {
+                            let mut t = wn[i] * tn[i].powi(a[*j]);
+                            let bl = m.b[*j] as f64 * lnt[i];
+                            for (k, x) in h.iter_mut().enumerate() {
+                                *x += cr(t);
+                                t *= bl / (k + 1) as f64;
+                            }
+                        }
+                        let hs = Ls { lo: 0, c: h };
+                        let iv = Ls::inv((a[*j] + 1) as f64, m.b[*j] as f64, hq)?.scale(cr(wsum));
+                        fj[*j] = Some(iv.add(&hs.scale(cr(-1.0))));
+                    }
+                    for (wi, w) in subsets.iter().enumerate() {
+                        if wmask[wi] & !smask[g] != 0 {
+                            continue;
+                        }
+                        let mut p = gam[g][*r].clone().unwrap();
+                        for j in w {
+                            p = p.mul(fj[*j].as_ref().unwrap());
+                        }
+                        pref[g][*r][wi] = Some((p.mul(&bf), p.mul(&one)));
+                    }
+                }
+            }
+            // accumulators: acc[mi][r][wi][p][k], magnitude absacc[mi][r][wi][k]
+            let stride_p = mt;
+            let stride_w = dmax * mt;
+            let stride_r = nw * stride_w;
+            let mut acc: Vec<Vec<C>> = vec![vec![ZERO; (rmax_all + 1) * stride_r]; nm];
+            let mut absacc: Vec<Vec<f64>> = vec![vec![0.0; (rmax_all + 1) * nw * mt]; nm];
+            let mut used: Vec<Vec<bool>> = vec![vec![false; (rmax_all + 1) * nw]; nm];
+            let mut epow = vec![ZERO; mt];
+            let mut xs = vec![ZERO; mt];
+            let mut ax = vec![0.0f64; mt];
+            let mut tp = [0.0f64; 3];
+            let mut logt = [0.0f64; 3];
+            let mut t = [0.0f64; 3];
+            let mut x = [ONE; 4];
+            let mut gr = [0.0f64; 3];
+            let mut z = [ZERO; 3];
+            let mut lratio = [ZERO; 3];
+            let mut wv = [ZERO; 4];
+            let p6: [f64; 7] = [1.0, 6.0, 36.0, 216.0, 1296.0, 7776.0, 46656.0];
+            out.t_post += tq.elapsed().as_secs_f64();
+            for (wi, w) in subsets.iter().enumerate() {
+                let wm = wmask[wi];
+                let free: Vec<usize> = (0..nv).filter(|j| wm >> j & 1 == 0).collect();
+                let npts = st.n.pow(free.len() as u32);
+                let face = !w.is_empty();
+                for pt in 0..npts {
+                    let tg = std::time::Instant::now();
+                    let mut rr = pt;
+                    let mut wp = 1.0;
+                    for j in 0..nv {
+                        t[j] = 0.0;
+                        tp[j] = 0.0;
+                        logt[j] = 0.0;
+                    }
+                    for &j in free.iter().rev() {
+                        let i = rr % st.n;
+                        rr /= st.n;
+                        tp[j] = tn[i];
+                        t[j] = tn[i];
+                        wp *= wn[i];
+                        logt[j] = lnt[i];
+                    }
+                    for j in 0..nv {
+                        gr[j] = if df[j].e.is_empty() { 0.0 } else { df[j].eval_r(&t[..nv]) / scale };
+                        z[j] = c(t[j], sign * st.lam * t[j] * (1.0 - t[j]) * gr[j]);
+                    }
+                    let mut jm = [[ZERO; 3]; 3];
+                    for j in 0..nv {
+                        for k in 0..nv {
+                            let h = if ddf[j][k].e.is_empty() { 0.0 } else { ddf[j][k].eval_r(&t[..nv]) / scale };
+                            let dl = if j == k { 1.0 } else { 0.0 };
+                            jm[j][k] = c(dl, sign * st.lam * ((1.0 - 2.0 * t[j]) * gr[j] * dl + t[j] * (1.0 - t[j]) * h));
+                        }
+                    }
+                    let det = match nv {
+                        1 => jm[0][0],
+                        2 => cmul(jm[0][0], jm[1][1]) - cmul(jm[0][1], jm[1][0]),
+                        _ => cmul(jm[0][0], cmul(jm[1][1], jm[2][2]) - cmul(jm[1][2], jm[2][1])) - cmul(jm[0][1], cmul(jm[1][0], jm[2][2]) - cmul(jm[1][2], jm[2][0])) + cmul(jm[0][2], cmul(jm[1][0], jm[2][1]) - cmul(jm[1][1], jm[2][0])),
+                    };
+                    for j in 0..nv {
+                        lratio[j] = clog(c(1.0, sign * st.lam * (1.0 - t[j]) * gr[j]));
+                    }
+                    let ft = fc.eval_c(&z[..nv]);
+                    let lf = if st.conj_i0 {
+                        if ft.im == 0.0 && ft.re < 0.0 { c((-ft.re).ln(), std::f64::consts::PI) } else { clog(ft) }
+                    } else {
+                        clog_m(ft)
+                    };
+                    let af = cabs(ft);
+                    let viol = -sign * ft.im / af;
+                    if face {
+                        out.face_points += 1;
+                        out.min_abs_f_face = out.min_abs_f_face.min(af / scale);
+                        if viol > 1e-12 {
+                            out.wrong_im_face.0 += 1;
+                        }
+                        out.wrong_im_face.1 = out.wrong_im_face.1.max(viol);
+                    } else {
+                        out.interior_points += 1;
+                        out.min_abs_f_interior = out.min_abs_f_interior.min(af / scale);
+                        if viol > 1e-12 {
+                            out.wrong_im_interior.0 += 1;
+                        }
+                        out.wrong_im_interior.1 = out.wrong_im_interior.1.max(viol);
+                    }
+                    for (ii, i) in idx.iter().enumerate() {
+                        let mut xi = ONE;
+                        for j in 0..nv {
+                            for _ in 0..s.t[ii][j] {
+                                xi = cmul(xi, z[j]);
+                            }
+                        }
+                        x[*i] = xi;
+                    }
+                    x[s.l] = ONE;
+                    let mut u = ZERO;
+                    for xi in &x[..n] {
+                        u += *xi;
+                    }
+                    out.max_abs_arg_u = out.max_abs_arg_u.max(u.im.atan2(u.re).abs());
+                    let lu = clog(u);
+                    let iu = cinv(u);
+                    for i in 0..n {
+                        wv[i] = cmul(x[i], iu);
+                    }
+                    let base = cmul(det, cr(wp));
+                    let ta = std::time::Instant::now();
+                    out.t_geometry += (ta - tg).as_secs_f64();
+                    for (g, m) in gs.iter().enumerate() {
+                        if wm & !smask[g] != 0 {
+                            continue;
+                        }
+                        let mut e1 = lu * (m.aeps + 2) as f64 + lf * (-1 - m.aeps) as f64;
+                        for j in 0..nv {
+                            e1 += lratio[j] * m.b[j] as f64 + cr(logt[j] * m.b[j] as f64);
+                        }
+                        epow[0] = ONE;
+                        for k in 1..mt {
+                            epow[k] = cmul(epow[k - 1], e1) * (1.0 / k as f64);
+                        }
+                        for r in &granks[g] {
+                            let r = *r;
+                            let a = m.a[r].as_ref().unwrap();
+                            let mut e0 = lu * (m.nint - 4 - 2 * r as i32) as f64 + lf * (2 - m.nint + r as i32) as f64;
+                            for j in 0..nv {
+                                e0 += lratio[j] * a[j] as f64 + cr(logt[j] * a[j] as f64);
+                            }
+                            let x0 = cmul(cexp(e0), base);
+                            for k in 0..mt {
+                                xs[k] = cmul(x0, epow[k]);
+                                ax[k] = xs[k].re.abs() + xs[k].im.abs();
+                            }
+                            for mi in &gmem[g] {
+                                let mb = &self.members[*mi];
+                                let Some(tab) = mb.table.get(&r) else { continue };
+                                out.member_evals += 1;
+                                for v in ncoef.iter_mut() {
+                                    *v = ZERO;
+                                }
+                                let mut np = 0usize;
+                                for (mono, arr) in tab {
+                                    let mut tm = ONE;
+                                    for (wi_, e) in wv.iter().zip(mono) {
+                                        for _ in 0..*e {
+                                            tm = cmul(tm, *wi_);
+                                        }
+                                    }
+                                    for (p, cc) in arr.iter().enumerate() {
+                                        if cc.re != 0.0 || cc.im != 0.0 {
+                                            ncoef[p] += cmul(*cc, tm);
+                                        }
+                                    }
+                                    np = np.max(arr.len());
+                                }
+                                if np > dmax {
+                                    return Err(format!("{}: numerator D power {np} beyond {dmax}", self.key));
+                                }
+                                let base_i = r * stride_r + wi * stride_w;
+                                let accm = &mut acc[*mi];
+                                let mut nmag = 0.0;
+                                for p in 0..np {
+                                    let cp = ncoef[p];
+                                    nmag += (cp.re.abs() + cp.im.abs()) * p6[p];
+                                    let row = &mut accm[base_i + p * stride_p..base_i + p * stride_p + mt];
+                                    for k in 0..mt {
+                                        row[k] += cmul(cp, xs[k]);
+                                    }
+                                }
+                                let arow = &mut absacc[*mi][(r * nw + wi) * mt..(r * nw + wi + 1) * mt];
+                                for k in 0..mt {
+                                    arow[k] += nmag * ax[k];
+                                }
+                                used[*mi][r * nw + wi] = true;
+                            }
+                        }
+                    }
+                    out.t_accumulate += ta.elapsed().as_secs_f64();
+                }
+            }
+            // post: D^p convolution, exact prefactors, member totals
+            let tq = std::time::Instant::now();
+            for (g, _) in gs.iter().enumerate() {
+                for mi in &gmem[g] {
+                    for r in &granks[g] {
+                        for wi in 0..nw {
+                            if !used[*mi][*r * nw + wi] {
+                                continue;
+                            }
+                            let pp = pref[g][*r][wi].as_ref().unwrap();
+                            let pr = if self.members[*mi].bfac { &pp.0 } else { &pp.1 };
+                            let base_i = *r * stride_r + wi * stride_w;
+                            let mut sum = Ls { lo: 0, c: vec![ZERO; mt] };
+                            for p in 0..dmax {
+                                let row = &acc[*mi][base_i + p * stride_p..base_i + p * stride_p + mt];
+                                if row.iter().all(|v| *v == ZERO) {
+                                    continue;
+                                }
+                                sum = sum.add(&dser[p].mul(&Ls { lo: 0, c: row.to_vec() }));
+                            }
+                            let l = pr.mul(&sum);
+                            if l.hi() < hi {
+                                return Err(format!("{}: series exact only to eps^{} < {hi}", self.key, l.hi()));
+                            }
+                            reach[*mi] = reach[*mi].min(pr.lo);
+                            let am = Ls { lo: 0, c: absacc[*mi][(*r * nw + wi) * mt..(*r * nw + wi + 1) * mt].iter().map(|v| cr(*v)).collect() };
+                            let la = pr.absc().mul(&am);
+                            for o in lo..=hi {
+                                let k = (o - lo) as usize;
+                                tot[*mi].c[k] += l.at(o);
+                                tabs[*mi][k] += la.at(o).re;
+                            }
+                        }
+                    }
+                }
+            }
+            out.t_post += tq.elapsed().as_secs_f64();
+        }
+        for (mi, mb) in self.members.iter().enumerate() {
+            let ap = cabs(mb.pref);
+            out.lau.push((lo..=hi).map(|o| (o, cmul(mb.pref, tot[mi].at(o)))).collect());
+            out.absmag.push(tabs[mi].iter().map(|v| v * ap).collect());
+            out.reach.push(reach[mi]);
+        }
+        Ok(out)
+    }
+}
+
 fn next_perm(p: &mut [usize]) -> bool {
     let n = p.len();
     if n < 2 {
