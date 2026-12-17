@@ -143,6 +143,8 @@ Since v81 one cost row may hold several separate processes of one study, such as
 
 Since v82 a cost row separates a program's internal timer from the clock of its whole or supervised process, which can include launch and decompression, and names both. A correction to an earlier statement keeps the earlier wording in a `kept` line that says what was overstated. A stability statement may give local pole orders of single blocks at sampled modular fields, never as a bound for the whole system.
 
+Since v83 a census of block poles names the scaling it applies to and never implies the same counts or orders for the unscaled blocks. When one program's clocks come from separate runs, each figure names its run, and a one-core label names the part of a supervised process it covers.
+
 `catalogue.json` may name `latest_science`, an ancestor of `revision`, when the snapshot commit adds no science; the page then shows it beside the snapshot revision and the count footer uses it. The remaining-work section opens with a jump index to the family galleries, the changing-momenta card and the timing history, with a drawing status line that offers a retry if `drawings.json` fails to load. Each gallery ends with a link back to the index.
 
 ## Native campaign observations
