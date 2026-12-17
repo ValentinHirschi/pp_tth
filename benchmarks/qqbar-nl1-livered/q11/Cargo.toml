@@ -1,0 +1,31 @@
+[package]
+name = "hepkit-q11"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.96"
+description = "q11 role (pp-tth-nl1-v1): physical HV S4 projection, analytic eps-Taylor fast route (Numerica only), diagnostic"
+publish = false
+
+[workspace]
+
+[lib]
+name = "hepkit_q11"
+path = "src/lib.rs"
+
+[[bin]]
+name = "hepkit-q11"
+path = "src/main.rs"
+
+[[bin]]
+name = "q11-timing"
+path = "src/bin/q11_timing.rs"
+
+[dependencies]
+numerica = { git = "https://github.com/symbolica-dev/symbolica", rev = "4b15efef7baa286e41eddf02f72b1088eed0a26b" }
+sha2 = "=0.10.9"
+serde_json = { version = "=1.0.157", features = ["arbitrary_precision"] }
+
+[profile.release]
+opt-level = 3
+debug = false
+codegen-units = 16
