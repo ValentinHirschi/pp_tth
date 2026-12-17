@@ -137,6 +137,8 @@ Since v78 `changing_momenta` may carry a newly public block shown first, without
 
 Since v79 `changing_momenta` may carry a block of new private progress right after the lead, shown without a click: `news_title`, a plain-language `news_lead`, `news_items` (`topic`, `text`) and `news_models`, the attribution line in the timeline's models convention. `generate.py` requires it to follow the lead. Cost rows may time reduction steps that give no integral value, and each says so. The snapshot `revision` may be a dashboard-only commit while `latest_science` names the published science commit.
 
+Since v80 a cost row may time a reduction step done by a newer method beside the row of the earlier method. The earlier row keeps its numbers and names itself the original method or run, and neither row is read as an end-to-end speed-up. `news_items` topics, like limits and progress topics, end with ` · new`, ` · updated` or ` · unchanged` against the previous update.
+
 `catalogue.json` may name `latest_science`, an ancestor of `revision`, when the snapshot commit adds no science; the page then shows it beside the snapshot revision and the count footer uses it. The remaining-work section opens with a jump index to the family galleries, the changing-momenta card and the timing history, with a drawing status line that offers a retry if `drawings.json` fails to load. Each gallery ends with a link back to the index.
 
 ## Native campaign observations

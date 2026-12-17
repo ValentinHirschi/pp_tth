@@ -888,7 +888,7 @@ class DashboardV77(unittest.TestCase):
     extraction, no physical sums), as_of stamps not ahead of the commit, the v65 n_l^1 combined double virtual at 500 GeV preserved,
     and every certified headline unchanged."""
 
-    REVISION = "421a915f8f4e07e27993aac7213f4dc2a54b11fd"  # snapshot revision (v79: the dashboard-only v78 record)
+    REVISION = "060eb277990447b27295debd8c598d4d7e8b028c"  # snapshot revision (v80: the dashboard-only v79 record)
     LATEST_SCIENCE = "e2930e396b1d469234ac588443145b99c392e3b4"  # latest science change (v78, q11 update), the published evaluator
     TAYLOR = "4d1f13b4c73a4d4a6d9aa9acdd90da062c70a900"  # crossline8 Taylor engine (v74)
     PACKAGES = {"q11": "8e1c17005faec2f2791c150f82e3f596b96d0bd5", "q44": "2e69d54be8e02a0a99f2808facb3a92534363568",
@@ -1592,7 +1592,9 @@ class DashboardV77(unittest.TestCase):
         self.assertTrue(all(re.fullmatch(r"\d{4}-\d{2}-\d{2}", r["date"]) for r in rows))
         self.assertTrue(all(r["clock"] in ("wall", "CPU", "wall / CPU") for r in rows))
         self.assertEqual({r["run"] for r in rows}, {"58 / 87", "66 / 87", "77 / 87", "81 / 87", "6 triangles", "4 pentabubbles", "D108 matrices",
-                                                    "q11, 11 / 87", "Triangle reduction", "Reference target", "D107 leg"})  # v79: three reduction rows
+                                                    "q11, 11 / 87", "Triangle reduction", "Reference target", "D107 leg",  # v79: three reduction rows
+                                                "Triangle reduction, new method", "Triangle solves", "Five triangle targets",
+                                                "D107 leg, strict check"})  # v80: four more
         failed = [r for r in rows if r["outcome"].startswith(("Failed", "Refused"))]
         self.assertEqual([(r["run"], r["value"]) for r in failed], [("81 / 87", "1,091.06 s / 1,075.47 s"), ("6 triangles", "42.97 s first, 42.92 s changed"),
                                                                    ("77 / 87", "140.237 s and 140.600 s"), ("6 triangles", "37.44 s and 44.47 s"),
@@ -2073,7 +2075,7 @@ class DashboardV78(unittest.TestCase):
         self.assertEqual([r["value"] for r in rows], ["244.71 s / 242.35 s for all 14", "238.62 s / 236.41 s for all 14"])
         self.assertIn("not a new speed measurement", rows[1]["role"])
         history = self.data["livered"]["nl1_events"]["timing_history"]["rows"]
-        self.assertEqual(history[-5:-3], rows)  # newest last, v79 adds three reduction rows after them
+        self.assertEqual(history[-9:-7], rows)  # newest last, v79 adds three reduction rows after them and v80 four more
 
     def test_v77_resident_run_kept(self):
         c = self.c
@@ -2161,9 +2163,9 @@ class DashboardV79(unittest.TestCase):
 
     def test_snapshot_counts_and_drawings_unchanged(self):
         snap = self.data["snapshot"]
-        self.assertEqual((snap["revision"], snap["latest_science"]),
-                         ("421a915f8f4e07e27993aac7213f4dc2a54b11fd", "e2930e396b1d469234ac588443145b99c392e3b4"))
-        self.assertEqual(snap["timestamp"], "2026-12-17T09:06:57Z")
+        self.assertEqual((snap["revision"], snap["latest_science"]),  # v80: the dashboard-only v79 record
+                         (DashboardV77.REVISION, "e2930e396b1d469234ac588443145b99c392e3b4"))
+        self.assertEqual(snap["timestamp"], "2026-12-17T12:29:48Z")
         self.assertGreater(self.data["livered"]["updated_utc"], snap["timestamp"])
         for name in ("drawings.json", "family-pipeline.json"):
             self.assertEqual(json.loads((self.root / name).read_bytes())["revision"], snap["revision"])
@@ -2190,57 +2192,66 @@ class DashboardV79(unittest.TestCase):
         self.assertLess(js.index('newsTitle.id = "changing-momenta-news";'), js.index('pubTitle.id = "changing-momenta-public";'))
         self.assertIn(".nl1-news {", (self.root / "dashboard.css").read_text(encoding="utf-8"))
 
-    def test_shared_triangle_solve(self):
-        text = self.news["One shared solve for the triangle terms"]
-        for value in ("event A", "114,312 equations", "factorized once", "657 requests", "2⁶¹ − 1", "d = 211/17", "not an exact proof",
-                      "signed checks", "129 of the 786", "86 are empty and 43 are a single master", "24,167 pivots", "fill-in"):
-            self.assertIn(value, text)
-        gaps = self.news["What those checks do not show"]
-        for value in ("separate checker inside the same run", "Three planned fault tests were not run", "No complete independent replay"):
-            self.assertIn(value, gaps)
-        clock = self.news["Time of that shared solve"]
-        for value in ("44.929 s wall and 43.528 s CPU", "including reading the input and the checks", "0.270 s", "40.245 s", "0.945 s",
-                      "repeats the same modular inversions", "not scaled"):
-            self.assertIn(value, clock)
+    def test_shared_triangle_solve(self):  # v80: kept as the original method in its cost row, stability and kept lines
+        costs = {r["what"]: r for r in self.c["costs"]}
+        tri = costs["Shared triangle reduction at event A, original method, one factorization and 657 solves"]
+        for value in ("2⁶¹ − 1", "d = 211/17", "786 requests"):
+            self.assertIn(value, tri["process"])
+        self.assertEqual(tri["first"], "One factorization of the 114,312-row system, 0.270 s")
+        self.assertIn("657 solves in batches of up to eight 40.245 s · checks 0.945 s", tri["warm"])
+        for value in ("44.929 s wall and 43.528 s CPU", "repeats the same modular inversions", "Original method of the previous update"):
+            self.assertIn(value, tri["covers"])
+        self.assertIn("about 2.4 s", tri["setup"])
+        stability = {p["topic"]: p["text"] for p in self.c["progress"]}["Stability · updated"]
+        self.assertIn("At the original single sample 24,167 pivots came from fill-in", stability)
+        self.assertIn("86 empty and 43 a single master", self.c["news_items"][0]["text"])
+        self.assertIn("The three fault tests missing last time now ran", self.c["news_items"][1]["text"])
 
-    def test_target_and_pentabubble_legs(self):
-        target = self.news["One target exact at two events"]
-        for value in ("68 of the original rows", "events A and B only", "50 master coefficients, 46 of them zero at each event",
-                      "No master integral is evaluated", "needed a fresh exact solve", "0.158 s", "0.208 s and 0.198 s"):
-            self.assertIn(value, target)
-        leg = self.news["One pentabubble leg closed at two fixed ε values"]
-        for value in ("D107", "from 0 to 1/8", "every original row", "ε = 1/7 and at ε = −3/11 separately", "2,319", "6,185",
-                      "replaced one pivot vanishing", "40 rejected fault tests, not the 44", "share the same definitions",
-                      "cannot exclude a problem at other ε", "separate exact checks"):
+    def test_target_and_pentabubble_legs(self):  # v80: the reference target and the D107 leg kept, news topics updated
+        costs = {r["what"]: r for r in self.c["costs"]}
+        target = costs["One reference target, exact in the dimension, events A and B"]
+        self.assertIn("68 rows", target["covers"])
+        self.assertIn("46 of 50 master coefficients zero", target["outcome"])
+        self.assertIn("A 0.158 s", target["first"])
+        local = self.news["Exact local results for two of five targets · updated"]
+        for value in ("the reference target of the previous update on 68 rows", "46 of its 50 master coefficients zero"):
+            self.assertIn(value, local)
+        leg = self.news["Stricter check of the D107 leg · updated"]
+        for value in ("D107", "from 0 to 1/8", "ε = 1/7 and at ε = −3/11 separately", "2,319", "6,185",
+                      "40 rejected fault tests, not the 44", "same conventions", "cannot exclude a problem at other ε"):
             self.assertIn(value, leg)
-        lower = self.news["Pentabubble lower block coverage"]
+        original = costs["D107 leg, exact reduction at two fixed ε values, original run"]
+        self.assertIn("8.006 s wall and 7.492 s CPU", original["first"])
+        self.assertIn("exact checks took 6.0 s", original["covers"])
+        self.assertIn("earlier repair of one pivot that vanished", {p["topic"]: p["text"] for p in self.c["progress"]}["Stability · updated"])
+        lower = self.news["Pentabubble lower block coverage · unchanged"]
         for value in ("D108", "60 of 285", "up from 52", "35 newer local witnesses", "add no target beyond these 60", "225 stay missing"):
             self.assertIn(value, lower)
 
-    def test_costs_limits_progress_and_history(self):
+    def test_costs_limits_progress_and_history(self):  # v80: original rows renamed, new rows between them, limits re-marked
         costs = {r["what"]: r for r in self.c["costs"]}
         names = list(costs)
-        self.assertEqual(names[3:6], ["Shared triangle reduction at event A, one factorization and 657 solves",
-                                      "One reference target, exact in the dimension, events A and B",
-                                      "D107 leg, exact reduction at two fixed ε values"])
+        self.assertEqual([names[4], names[6], names[8]], ["Shared triangle reduction at event A, original method, one factorization and 657 solves",
+                                                          "One reference target, exact in the dimension, events A and B",
+                                                          "D107 leg, exact reduction at two fixed ε values, original run"])
         self.assertEqual(names[0], "77 of 87 terms in one resident process, latest multi-term run")
-        tri = costs[names[3]]
+        tri = costs[names[4]]
         self.assertEqual((tri["clock"], tri["first"]), ("wall / CPU", "One factorization of the 114,312-row system, 0.270 s"))
         self.assertIn("44.929 s wall and 43.528 s CPU", tri["covers"])
-        self.assertIn("B 0.208 s and 0.198 s, a fresh exact solve", costs[names[4]]["warm"])
-        self.assertIn("not a new solve", costs[names[4]]["first"])
-        self.assertIn("exact checks took 6.0 s", costs[names[5]]["covers"])
+        self.assertIn("B 0.208 s and 0.198 s, a fresh exact solve", costs[names[6]]["warm"])
+        self.assertIn("not a new solve", costs[names[6]]["first"])
+        self.assertIn("exact checks took 6.0 s", costs[names[8]]["covers"])
         for row in costs.values():
             self.assertNotIn("A 191", row["outcome"])
         limits = {i["topic"]: i["text"] for i in self.c["limits"]}
         self.assertEqual(list(limits), ["Pentabubble starting point · unchanged", "Pentabubble bounds · unchanged",
-                                        "Pentabubble lower block · updated", "Pentabubble leg at fixed ε · new",
-                                        "Triangle matrix · unchanged", "Shared triangle reduction · new",
+                                        "Pentabubble lower block · updated", "Pentabubble leg at fixed ε · updated",
+                                        "Triangle matrix · unchanged", "Shared triangle reduction · updated",
                                         "Synthetic versus physical · unchanged", "One-loop and lower-order checks · unchanged"])
         self.assertIn("60 of 285", limits["Pentabubble lower block · updated"])
         self.assertIn("not blind", limits["Pentabubble lower block · updated"])
-        self.assertIn("40 rejected fault tests, not the 44", limits["Pentabubble leg at fixed ε · new"])
-        self.assertIn("a changed event needs a fresh solve", limits["Shared triangle reduction · new"])
+        self.assertIn("40 rejected fault tests, not the 44", limits["Pentabubble leg at fixed ε · updated"])
+        self.assertIn("with a fresh solve for the changed event", self.c["can"][3])
         self.assertIn("493,156", limits["Triangle matrix · unchanged"])
         self.assertIn("41 of 130", limits["Pentabubble bounds · unchanged"])
         self.assertEqual([p["topic"] for p in self.c["progress"]],
@@ -2252,9 +2263,9 @@ class DashboardV79(unittest.TestCase):
                       "530 / 530 only at the archived fixed 500 GeV event"):
             self.assertIn(value, kept)
         rows = self.data["livered"]["nl1_events"]["timing_history"]["rows"]
-        self.assertEqual(len(rows), 26)
-        self.assertEqual([r["run"] for r in rows[-3:]], ["Triangle reduction", "Reference target", "D107 leg"])
-        self.assertEqual(rows[-3]["value"], "44.929 s / 43.528 s")
+        self.assertEqual(len(rows), 30)
+        self.assertEqual([r["run"] for r in rows[-7:-4]], ["Triangle reduction", "Reference target", "D107 leg"])
+        self.assertEqual(rows[-7]["value"], "44.929 s / 43.528 s")
 
     def test_plain_text_and_generator_refusals(self):
         text = json.dumps({k: v for k, v in self.c.items() if k != "news_models"}, ensure_ascii=False)
@@ -2283,6 +2294,135 @@ class DashboardV79(unittest.TestCase):
                 bad.update({k2: spec[k2] for k2 in spec if k2.startswith("news_")})
         with self.assertRaisesRegex(ValueError, "follows the lead"):
             generate.changing_momenta_check(bad, where)
+
+
+class DashboardV80(unittest.TestCase):
+    """Dashboard v80 (17 Dec 2026): the triangle reduction with one factorization rebuilt per modular sample, its structure, ordering
+    and diagonal inverses reused, at five samples (A, B, changed d, changed prime, A repeated) with all 657 signed residuals, 129
+    direct requests and factor witnesses, its real limits and one-core clocks beside the original method. Two of five exact local
+    targets at A and B, the stricter D107 transcript with 106 rejected controls and separate clocks. The q11 evaluator is qualified
+    to supported exact events at the fixed masses. Snapshot 060eb277 (dashboard-only), published evaluator e2930e39. Counts and
+    drawings unchanged."""
+
+    def setUp(self):
+        self.root = HERE.parents[0]
+        self.data = json.loads((self.root / "data.json").read_bytes())
+        self.raw = json.loads((self.root / "livered.json").read_bytes())
+        self.c = self.data["livered"]["nl1_events"]["changing_momenta"]
+        self.news = {i["topic"]: i["text"] for i in self.c["news_items"]}
+        self.costs = {r["what"]: r for r in self.c["costs"]}
+
+    def test_snapshot_evaluator_counts_and_drawings(self):
+        snap = self.data["snapshot"]
+        self.assertEqual(snap["revision"], "060eb277990447b27295debd8c598d4d7e8b028c")
+        self.assertEqual(snap["latest_science"], "e2930e396b1d469234ac588443145b99c392e3b4")
+        self.assertNotEqual(snap["revision"], snap["latest_science"])  # snapshot and published evaluator never conflated
+        self.assertGreater(self.data["livered"]["updated_utc"], snap["timestamp"])
+        for name in ("drawings.json", "family-pipeline.json"):
+            self.assertEqual(json.loads((self.root / name).read_bytes())["revision"], snap["revision"])
+        cells = self.data["remaining"]["cells"]
+        self.assertEqual((sum(c["tally"]["complete"] for c in cells), sum(c["total"]["count"] for c in cells)), (2935, 4482))
+        self.assertEqual(len(self.data["remaining"]["drawing_ids"]), 214)
+        self.assertEqual(sum(len(c["families"]) for c in cells) + len(self.data["remaining"]["families"]["maximal_families"]), 148)
+        self.assertEqual(len(self.data["livered"]["recent_milestones"]["items"]), 12)  # no new graph or science row
+        self.assertIn("nₗ¹ 530 / 530 only at the archived fixed 500 GeV event", " ".join(self.c["kept"]))
+
+    def test_refusal_lead_first_then_news(self):
+        keys = list(self.c)
+        self.assertEqual(keys[6:14], ["lead_title", "lead", "lead_rows", "lead_notes", "news_title", "news_lead", "news_items", "news_models"])
+        self.assertEqual(keys[14], "public_title")
+        for value in ("77 of the 87 terms", "four pentabubbles and the six triangle terms", "no 83- or 87-term value and no sum"):
+            self.assertIn(value, self.c["lead"])
+        self.assertIn("mₜ = 173.3 GeV and m_H = 125 GeV, fixed", self.c["detail"])
+        self.assertTrue(all("Refused" in r["outcome"] for r in self.c["lead_rows"]))
+        self.assertIn("triangle reduction at changed samples, still no new value", self.c["news_title"])
+        self.assertIn("whether it is new, updated or unchanged", self.c["news_lead"])
+        self.assertEqual([t.rsplit(" · ", 1)[1] for t in self.news], ["new", "updated", "new", "updated", "updated", "unchanged"])
+        self.assertEqual(self.c["news_models"], "Private producer runs → GPT 6.3 Astra independent reviews → Claude Opus 5.5 release commit. "
+                                                "Private diagnostics only.")
+
+    def test_five_samples_and_reuse(self):
+        text = self.news["Triangle reduction at five samples · new"]
+        for value in ("114,312 equations", "five modular samples", "one core", "event A and event B at d = 211/17", "2⁶¹ − 1",
+                      "d = 307/19", "a changed prime", "A repeated", "rebuilt once from that sample's numbers",
+                      "structure and ordering are shared", "inverses of its diagonal are computed once and reused by all 657 solves",
+                      "all 657 signed residual checks", "all 129 direct requests, 86 empty and 43 a single master",
+                      "two factors multiply back to the original rows, rank 114,312", "bit-identical", "not exact proofs"):
+            self.assertIn(value, text)
+        limits = self.news["What these triangle checks still do not show · updated"]
+        for value in ("250 million visits", "amended before the timed runs", "29 behaved as planned", "kept as recorded",
+                      "expectation was wrong", "Two hashes in the input header were not verified", "No master integral is evaluated",
+                      "share the process"):
+            self.assertIn(value, limits)
+
+    def test_new_clocks_beside_original(self):
+        clock = self.news["Time of the new triangle method · new"]
+        for value in ("about 0.99 s", "A 3.615 s wall", "B 3.139 s", "3.081 s", "3.288 s", "A repeated 3.338 s",
+                      "factorization took 0.539 s", "657 solves by substitution 0.620 s", "original method of the previous update took 40.245 s",
+                      "0.725 s and 0.698 s in two processes", "20.474 s wall and 20.067 s CPU", "including the 30 controls",
+                      "no end-to-end speed-up"):
+            self.assertIn(value, clock)
+        names = list(self.costs)
+        self.assertEqual(names[3:9], ["Triangle reduction at five modular samples, new method",
+                                      "Shared triangle reduction at event A, original method, one factorization and 657 solves",
+                                      "Five triangle targets, exact in the dimension, events A and B",
+                                      "One reference target, exact in the dimension, events A and B",
+                                      "D107 leg, stricter transcript check at two fixed ε values",
+                                      "D107 leg, exact reduction at two fixed ε values, original run"])
+        new = self.costs[names[3]]
+        self.assertEqual(new["first"], "A 3.615 s wall, with factorization 0.606 s and the 657 solves 0.725 s")
+        self.assertIn("B 3.139 s with factorization 0.539 s and solves 0.620 s", new["warm"])
+        self.assertIn("20.474 s wall and 20.067 s CPU", new["covers"])
+        self.assertIn("Not an end-to-end speed-up", new["covers"])
+        self.assertIn("29 of 30 controls", new["outcome"])
+        self.assertIn("Original method of the previous update, kept as measured", self.costs[names[4]]["covers"])
+        rows = self.data["livered"]["nl1_events"]["timing_history"]["rows"]
+        self.assertEqual([r["run"] for r in rows[-4:]], ["Triangle reduction, new method", "Triangle solves", "Five triangle targets",
+                                                         "D107 leg, strict check"])
+        self.assertEqual(rows[-3]["value"], "40.245 s original, 0.725 s and 0.698 s new")
+        self.assertIn("not an end-to-end speed-up", rows[-3]["outcome"])
+        self.assertTrue(all(r["date"] == "2026-12-17" for r in rows[-4:]))
+
+    def test_exact_targets_and_d107(self):
+        local = self.news["Exact local results for two of five targets · updated"]
+        for value in ("Five triangle targets", "events A and B", "68 rows", "3 rows", "reverse order", "all 50 master coefficients compared",
+                      "Three stay inconclusive", "not a disproof", "stale-event control was missed for the 3-row target",
+                      "not a general reduction"):
+            self.assertIn(value, local)
+        five = self.costs["Five triangle targets, exact in the dimension, events A and B"]
+        self.assertIn("three inconclusive", five["outcome"])
+        self.assertIn("7.362 s and 7.200 s wall", five["covers"])
+        leg = self.news["Stricter check of the D107 leg · updated"]
+        for value in ("rebuilt the equations itself", "106 fault controls", "88 transcript edits, 14 system faults and 4 assembly faults",
+                      "deferred rows, 2 and 8", "40 rejected fault tests, not the 44", "two fixed ε values", "timed apart",
+                      "8.381 s and 8.382 s", "71.994 s and 87.829 s", "20.936 s and 23.227 s", "234.547 s and 254.898 s"):
+            self.assertIn(value, leg)
+        strict = self.costs["D107 leg, stricter transcript check at two fixed ε values"]
+        self.assertIn("never added", strict["covers"])
+        self.assertIn("106 of 106 faults rejected", strict["outcome"])
+        self.assertIn("8.006 s wall", self.costs["D107 leg, exact reduction at two fixed ε values, original run"]["first"])
+
+    def test_q11_qualified_and_kept(self):
+        self.assertIn("at any supported exact event at the fixed masses", self.c["public_lead"])
+        self.assertIn("exactly planar events are refused", self.c["public_lead"])
+        self.assertNotIn("at any exact event", json.dumps(self.c, ensure_ascii=False))
+        self.assertIn("supported exact event at the fixed masses in about 17 s", self.c["can"][1])
+        kept = " ".join(self.c["kept"])
+        for value in ("original triangle method of the previous update stays as measured", "not an end-to-end speed-up",
+                      "250 million visit cap", "29 of 30 control count", "two unverified header hashes", "three inconclusive targets",
+                      "corrected from 44 to 40", "The 81-term run of 17 Dec 2026 is historical", "nine live triangle check failures stand"):
+            self.assertIn(value, kept)
+        self.assertTrue(self.c["kept"][-1].startswith("Counts unchanged"))
+        self.assertEqual(self.c["progress"][-1]["topic"], "Cost · unchanged")
+        self.assertIn("faster method", self.data["livered"]["programme_progress"]["subtitle"])
+
+    def test_plain_text(self):
+        text = json.dumps({k: v for k, v in self.c.items() if k != "news_models"}, ensure_ascii=False)
+        self.assertNotIn(";", text)
+        self.assertIsNone(generate.CHANGING_MOMENTA_INTERNAL.search(text))
+        for word in ("steward", "Opus", "Astra", "forecast of", "credit for", "speed-up of", "times faster", "completed the"):
+            self.assertNotIn(word, text)
+        generate.changing_momenta_check(self.raw["nl1_events"]["changing_momenta"], "livered.json nl1_events.changing_momenta")
 
 
 class CriticalPathV50(unittest.TestCase):
