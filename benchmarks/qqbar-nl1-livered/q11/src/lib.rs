@@ -15,10 +15,22 @@
 //! and order = |N_hi - N_lo| + |contour lam - lam2 at N_lo| (absolute), propagated with absolute values.
 //! One math thread; Numerica (+ sha2, serde_json) only.
 //!
-//! Portable use: `evaluate(input)` is the contract entry point. `Q11::setup()` performs the one-time process setup and
-//! returns a reusable evaluator whose `evaluate`/`evaluate_full` run the complete fresh event path for every call
-//! (no per-event cache). Every evaluation runs on a dedicated worker thread with a 64 MiB stack while the caller waits,
-//! and panics are returned as errors. Status is always diagnostic.
+//! Portable use: `evaluate(input)` is the contract entry point and, with the ordinary `hepkit-q11` CLI, the only path
+//! that selects the production schedule unconditionally. `Q11::setup()` performs the one-time process setup and
+//! returns a reusable evaluator with the production schedule; `Q11::with_schedule` and the free `evaluate_full` /
+//! `evaluate_raw` use the caller's schedule, and their lines still carry `method`/`issues` text that describes the
+//! production schedule, so keep the actual schedule (`diagnostics["schedule"]`) alongside such lines. Every
+//! evaluation runs the complete fresh event path (no per-event cache) on a dedicated worker thread with a 64 MiB stack
+//! while the caller waits; panics are returned as errors. Status is always diagnostic.
+//!
+//! Failure semantics (sr27-BB, sr27-checked-BB): `evaluate`, `Q11::evaluate`, `Q11::evaluate_full` and the free
+//! `evaluate_full` return `Err` unless every implemented gate in [`GATES`] is present and passes ([`gate_verdict`]).
+//! The explicitly named raw API [`evaluate_raw`] / `Q11::evaluate_raw` returns the diagnostics of a completed
+//! evaluation with `line: None` whenever any gate fails or is missing (the failed-gate line is withheld while the
+//! diagnostics are available). Parse, input, schedule, worker or non-finite output errors make every path, including
+//! the raw one, return `Err` with no diagnostics. Gate reductions propagate NaN (`nmax`), so a NaN intermediate fails
+//! the gate instead of being suppressed by `f64::max`; there is no blanket guarantee that every intermediate value is
+//! checked for finiteness.
 #![allow(dead_code, clippy::all)]
 
 include!("core.rs");
@@ -143,17 +155,111 @@ impl Q11 {
         schedule.check()?;
         Ok(Q11 { schedule, setup_seconds: setup() })
     }
-    /// contract line (no trailing LF) for one event
+    /// contract line (no trailing LF) for one event; `Err` if any implemented gate fails or is missing
     pub fn evaluate(&self, input: &str) -> Result<String, String> {
         self.evaluate_full(input).map(|x| x.0)
     }
-    /// contract line and full diagnostics (gates, per-word values and uncertainties, stage seconds)
+    /// contract line and full diagnostics (gates, per-word values and uncertainties, stage seconds).
+    /// Fails closed: `Err` (naming the failed or missing gates) unless every gate in [`GATES`] passes. Use
+    /// [`Q11::evaluate_raw`] for the diagnostics of a failed evaluation.
     pub fn evaluate_full(&self, input: &str) -> Result<(String, Value), String> {
-        self.schedule.check()?;
-        let sch = self.schedule.clone();
-        let input = input.to_string();
-        isolated(move || evaluate_full(&input, &sch))
+        evaluate_full(input, &self.schedule)
     }
+    /// raw diagnostic path: diagnostics also for failed gates; `line` is `None` unless every gate passes
+    pub fn evaluate_raw(&self, input: &str) -> Result<RawEvaluation, String> {
+        evaluate_raw(input, &self.schedule)
+    }
+}
+
+// ------------------------------------------------------------------------------------------ gate inventory (sr27-BB)
+/// The implemented mandatory internal gates, in evaluation order. There is no P5: that number was never assigned a
+/// key or a predicate in this crate and is kept unused so that the released gate names stay stable.
+pub const GATES: [&str; 7] = [
+    "P1_identity",
+    "P2_longitudinal",
+    "P3_light_convention",
+    "P4_words_finite_converged",
+    "P6_group_uncertainty",
+    "P7_signed_member_controls",
+    "P8_mu_round_trip",
+];
+
+/// Strict gate verdict on a diagnostics object: `Ok` only if every key of [`GATES`] is present with `pass == true`,
+/// no unknown gate key is present, and `all_internal_gates_pass == true`. Applies equally to historical run records.
+pub fn gate_verdict(diag: &Value) -> Result<(), String> {
+    let Some(g) = diag["gates"].as_object() else {
+        return Err("gate verdict: diagnostics without a gates object".into());
+    };
+    let failed: Vec<&str> = GATES.iter().copied().filter(|k| g.get(*k).is_some_and(|v| v["pass"].as_bool() != Some(true))).collect();
+    let missing: Vec<&str> = GATES.iter().copied().filter(|k| !g.contains_key(*k)).collect();
+    let unknown: Vec<&str> = g.keys().map(|k| k.as_str()).filter(|k| !GATES.contains(k)).collect();
+    let agg = diag["all_internal_gates_pass"].as_bool();
+    if failed.is_empty() && missing.is_empty() && unknown.is_empty() && agg == Some(true) {
+        return Ok(());
+    }
+    Err(format!(
+        "mandatory internal gates failed [{}], missing [{}], unknown [{}], all_internal_gates_pass {}",
+        failed.join(", "),
+        missing.join(", "),
+        unknown.join(", "),
+        agg.map(|b| b.to_string()).unwrap_or_else(|| "absent".into())
+    ))
+}
+
+/// gate keys that fail or are missing in `diag` (empty only if [`gate_verdict`] would pass on the gate entries)
+fn failed_or_missing(diag: &Value) -> Vec<String> {
+    let g = diag["gates"].as_object();
+    GATES.iter().filter(|k| g.and_then(|g| g.get(**k)).map(|v| v["pass"].as_bool() != Some(true)).unwrap_or(true)).map(|k| k.to_string()).collect()
+}
+
+/// Result of the raw diagnostic path. `line` is `Some` only if every implemented gate passes; otherwise the numbers
+/// are available only inside `diagnostics` and must not be used as contract output.
+#[derive(Clone, Debug)]
+pub struct RawEvaluation {
+    pub line: Option<String>,
+    pub diagnostics: Value,
+    pub all_internal_gates_pass: bool,
+    pub failed_gates: Vec<String>,
+    /// `None` if the strict verdict passed, else its message
+    pub verdict_error: Option<String>,
+}
+
+/// fail-direction test hook: index+1 of the gate to force false (0 = none); process global
+static FORCE_FAIL: std::sync::atomic::AtomicUsize = std::sync::atomic::AtomicUsize::new(0);
+/// Test hook (fail direction only): force gate `gate` (a key of [`GATES`]) to fail in every subsequent evaluation of
+/// this process, or clear with `None`. The gate is still computed; its verdict is ANDed with false and marked
+/// `"forced_failure": true`. It cannot make a failing gate pass. Not for production use.
+#[doc(hidden)]
+pub fn test_force_gate_failure(gate: Option<&str>) -> Result<(), String> {
+    let v = match gate {
+        None => 0,
+        Some(k) => GATES.iter().position(|g| *g == k).ok_or_else(|| format!("unknown gate {k:?}"))? + 1,
+    };
+    FORCE_FAIL.store(v, std::sync::atomic::Ordering::SeqCst);
+    Ok(())
+}
+fn forced(key: &str) -> bool {
+    let v = FORCE_FAIL.load(std::sync::atomic::Ordering::SeqCst);
+    v > 0 && GATES[v - 1] == key
+}
+/// insert gate `key` with verdict `pass` (after the fail-direction test hook) and return the final verdict
+fn put_gate(gates: &mut serde_json::Map<String, Value>, key: &str, pass: bool, mut v: Value) -> bool {
+    let f = forced(key);
+    let p = pass && !f;
+    v["pass"] = json!(p);
+    if f {
+        v["forced_failure"] = json!(true);
+        v["computed_pass"] = json!(pass);
+    }
+    gates.insert(key.into(), v);
+    p
+}
+/// reject over-long inputs before any copy
+fn bound_input(input: &str) -> Result<(), String> {
+    if input.len() > MAX_INPUT_BYTES {
+        return Err(format!("input longer than {MAX_INPUT_BYTES} bytes"));
+    }
+    Ok(())
 }
 
 // ------------------------------------------------------------------------------------------ helpers
@@ -186,6 +292,10 @@ fn dec(x: f64) -> Result<String, String> {
 }
 fn oi(o: i32) -> usize {
     (o - LO) as usize
+}
+/// NaN-propagating maximum (f64::max returns the other operand when one is NaN, which would hide a NaN in a gate)
+fn nmax(a: f64, b: f64) -> f64 {
+    if a.is_nan() || b.is_nan() { f64::NAN } else { a.max(b) }
 }
 
 /// Light n_l = 1 bubble Itil = 2(D-2)/(D-1) Gamma(e)Gamma(1-e)^2/Gamma(2-2e) (-s-i0)^{-e}, s in mt^2 units, mu = mt
@@ -225,6 +335,7 @@ fn make_v(it: &[C], s_mt: f64, sser: &[C], u: &[f64]) -> VSer {
 // ------------------------------------------------------------------------------------------ fast support evaluation
 struct WordFast {
     id: &'static str,
+    kind: String,
     family: &'static str,
     colour: C,
     props: Vec<Sh>,
@@ -279,7 +390,7 @@ fn run_word_fast(e: &Event, kn: &Kin, wd: &Word, sch: &Schedule, c0: &C0Shared) 
     let info = json!({"id": wd.id, "family": wd.family, "kind": format!("{:?}", wd.kind), "n": n, "colour": cj(wd.colour),
         "fit": fit.info, "fit_seconds": t_fit, "sectors": nsec, "sector_seconds": t_sec, "runs": [r_hi, r_lo, r_c],
         "seconds": t0.elapsed().as_secs_f64(), "S4_hi": sj(&s_hi), "u_refine": dg, "u_contour": dc, "u": u});
-    WordFast { id: wd.id, family: wd.family, colour: wd.colour, props: wd.props.iter().map(|p| p.0).collect(), yex: format!("{:?}", fit.yr), s_hi, s_lo, s_c, u, info }
+    WordFast { id: wd.id, kind: format!("{:?}", wd.kind), family: wd.family, colour: wd.colour, props: wd.props.iter().map(|p| p.0).collect(), yex: format!("{:?}", fit.yr), s_hi, s_lo, s_c, u, info }
 }
 
 /// group S4 per order, absolute uncertainty
@@ -296,21 +407,272 @@ fn group_sum(ws: &[WordFast]) -> (Vec<C>, Vec<f64>) {
     (s, u)
 }
 
-/// gate thresholds (frozen before the A/B/C/archive runs): every word, orders -1..+1 (S), absolute uncertainty
-/// <= REL_WORD * max(|S_w[o]|, 1e-3 * max_o' |S_w[o']|); group orders -1..+1 relative <= REL_GROUP
+/// gate thresholds (frozen before the A/B/C/archive runs): P4 every word, orders -1..+1 (S), absolute uncertainty
+/// u_w[o] <= REL_WORD * max(|S_w[o]|, 1e-3 * max_{o' in -1..1} |S_w[o']|), fit residual and holdout <= 1e-9, all S and u
+/// finite; P6 group orders -1..+1 relative u <= REL_GROUP
 const REL_WORD: f64 = 1e-6;
 const REL_GROUP: f64 = 1e-6;
-/// member sign / drop controls must move the group S by > CTRL_FACTOR x group uncertainty at some order -1..+1
+/// P7: every member drop must move the group S by > CTRL_FACTOR x group uncertainty at some (not every) order -1..+1
 const CTRL_FACTOR: f64 = 1e3;
 
-/// full evaluation: (contract output line without LF, diagnostics)
+// ------------------------------------------------------------------------------------------ P1 identity (fork sr25-LL)
+/// one evaluated word as seen by the identity gate
+#[derive(Clone)]
+struct IdRec {
+    id: &'static str,
+    kind: String,
+    family: &'static str,
+    props: Vec<Sh>,
+    yex: String,
+}
+/// Pinned per-ID declaration table (sr27-BB): numerator kind, family, unordered propagator set (line, mass^2) and
+/// mirror id, entered separately from `words()` and compared to it. This is a second entry of the same declarations
+/// (a consistency check against accidental or injected changes), not an independent derivation of the graphs.
+const DECL: [(&str, &str, &str, &[(Sh, f64)], &str); 11] = [
+    ("D042", "W0", "F0", &[(K0, 0.0), (KQ, 0.0), (SA, 1.0), (SB, 1.0)], "D042"),
+    ("D048", "W1", "F0", &[(K0, 0.0), (KQ, 0.0), (SA, 1.0)], "D045"),
+    ("D045", "W2", "F0", &[(K0, 0.0), (KQ, 0.0), (SB, 1.0)], "D048"),
+    ("D126", "W3", "F3", &[(K0, 0.0), (SA, 1.0), (SB, 1.0), (SC, 1.0)], "D125"),
+    ("D125", "W4", "F4", &[(K0, 0.0), (SA, 1.0), (SD, 1.0), (SC, 1.0)], "D126"),
+    ("D143", "W5", "F3", &[(K0, 0.0), (SB, 1.0), (SC, 1.0)], "D155"),
+    ("D155", "W6", "F4", &[(K0, 0.0), (SA, 1.0), (SD, 1.0)], "D143"),
+    ("D129", "W7", "F4", &[(K0, 0.0), (SD, 1.0), (SC, 1.0)], "D127"),
+    ("D158", "W8", "F4", &[(K0, 0.0), (SD, 1.0)], "D148"),
+    ("D127", "W9", "F3", &[(K0, 0.0), (SA, 1.0), (SB, 1.0)], "D129"),
+    ("D148", "W10", "F3", &[(K0, 0.0), (SB, 1.0)], "D158"),
+];
+/// canonical unordered propagator set: sorted (line, mass^2 bits)
+fn canon_props(p: &[(Sh, f64)]) -> Vec<(Sh, u64)> {
+    let mut v: Vec<(Sh, u64)> = p.iter().map(|x| (x.0, x.1.to_bits())).collect();
+    v.sort();
+    v
+}
+fn yexact_strings(e: &Event, props: &[(Sh, f64)]) -> String {
+    let yx: Vec<Vec<String>> = yexact(e, props).iter().map(|r| r.iter().map(|v| format!("{}", v)).collect()).collect();
+    format!("{:?}", yx)
+}
+/// P1 identity: event-independent structural identity of the eleven declared words (roster ids, distinct
+/// (kind, family, propagator) signatures and distinct propagator sets, propagators inside the family, mirror map an
+/// involution), the evaluated records equal to the declarations, and per event the Y matrix used by the fit equal to the
+/// independently recomputed exact Y of the declared propagators. Exact Y coincidences between distinct words (for
+/// example D148/D158 whenever s35 = s45, i.e. t13 + t23 = t14 + t24) are reported as typed `kinematic_coincidence`
+/// records and are not identity failures. The released gate required 11 distinct event-dependent Y matrices, which is
+/// false on that whole kinematic hypersurface although the words are distinct; `legacy_distinct_Y` keeps that count.
+/// Scope (sr27-BB): these are consistency checks of declared metadata (pinned table, canonical unordered sets, kinds,
+/// mirror ids, masses) and of the exact Y used by the fit. They do not check floating fit values or numerator
+/// execution, and equal Y matrices neither imply nor exclude identical words or equal integrals.
+fn identity_gate(e: &Event, wds: &[Word], recs: &[IdRec]) -> (bool, Value) {
+    let mut fails: Vec<String> = vec![];
+    let roster_ids: Vec<&str> = ROSTER.iter().map(|x| x.0).collect();
+    let mut ids: Vec<&str> = recs.iter().map(|r| r.id).collect();
+    ids.sort();
+    if ids != roster_ids {
+        fails.push("evaluated ids differ from the roster".into());
+    }
+    let mut dids: Vec<&str> = wds.iter().map(|w| w.id).collect();
+    dids.sort();
+    if dids != roster_ids {
+        fails.push("declared ids differ from the roster".into());
+    }
+    if recs.len() != wds.len() || wds.len() != ROSTER.len() {
+        fails.push("word count differs from 11".into());
+    }
+    // canonical unordered propagator sets (sr27-BB; the released check compared ordered vectors)
+    let pk = |w: &Word| format!("{:?}", canon_props(&w.props));
+    let sigs: std::collections::BTreeSet<String> = wds.iter().map(|w| format!("{:?}|{}|{}", w.kind, w.family, pk(w))).collect();
+    if sigs.len() != wds.len() {
+        fails.push("duplicate structural signature (kind, family, propagators)".into());
+    }
+    let psets: std::collections::BTreeSet<String> = wds.iter().map(|w| pk(w)).collect();
+    if psets.len() != wds.len() {
+        fails.push("duplicate propagator set".into());
+    }
+    let kinds: std::collections::BTreeSet<String> = wds.iter().map(|w| format!("{:?}", w.kind)).collect();
+    if kinds.len() != wds.len() {
+        fails.push("duplicate numerator kind".into());
+    }
+    for (i, w) in wds.iter().enumerate() {
+        // pinned declaration table: kind, family, unordered propagator set and mirror id per stable id
+        match DECL.iter().find(|d| d.0 == w.id) {
+            None => fails.push(format!("{}: not in the pinned declaration table", w.id)),
+            Some(d) => {
+                if format!("{:?}", w.kind) != d.1 || w.family != d.2 || canon_props(&w.props) != canon_props(d.3) {
+                    fails.push(format!("{}: declaration differs from the pinned table (kind, family or propagator set)", w.id));
+                }
+                if wds.get(w.mirror).map(|m| m.id) != Some(d.4) {
+                    fails.push(format!("{}: mirror differs from the pinned table", w.id));
+                }
+            }
+        }
+        if canon_props(&w.props).windows(2).any(|x| x[0] == x[1]) {
+            fails.push(format!("{}: repeated propagator", w.id));
+        }
+        let fm = fam_max(w.family);
+        if fm.is_empty() || !w.props.iter().all(|p| fm.contains(&p.0)) {
+            fails.push(format!("{}: propagator outside family {}", w.id, w.family));
+        }
+        if w.w != i || w.mirror >= wds.len() || wds[w.mirror].mirror != i {
+            fails.push(format!("{}: index or mirror map is not an involution", w.id));
+        }
+        // gluon lines (K0, KQ) are massless, top lines (SA..SD) carry mt^2 = 1
+        if !w.props.iter().all(|p| p.1 == if p.0 == K0 || p.0 == KQ { 0.0 } else { 1.0 }) {
+            fails.push(format!("{}: propagator mass inconsistent with its line", w.id));
+        }
+    }
+    for (r, w) in recs.iter().zip(wds) {
+        if r.id != w.id || r.kind != format!("{:?}", w.kind) || r.family != w.family || r.props != w.props.iter().map(|p| p.0).collect::<Vec<_>>() {
+            fails.push(format!("{}: evaluated word differs from its declaration", r.id));
+        }
+        if r.yex != yexact_strings(e, &w.props) {
+            fails.push(format!("{}: fitted Y matrix inconsistent with the declared propagators", r.id));
+        }
+    }
+    let ys: std::collections::BTreeSet<&str> = recs.iter().map(|r| r.yex.as_str()).collect();
+    let mut coinc = vec![];
+    for i in 0..recs.len() {
+        for j in i + 1..recs.len() {
+            if recs[i].yex == recs[j].yex {
+                let mirror = i < wds.len() && j < wds.len() && wds[i].mirror == j;
+                coinc.push(json!({"pair": [recs[i].id, recs[j].id], "declared_mirror_pair": mirror, "exact_Y": recs[i].yex}));
+            }
+        }
+    }
+    let s35 = sh_dot_exact(e, &SB, &SB);
+    let s45 = sh_dot_exact(e, &SD, &SD);
+    let pass = fails.is_empty();
+    (pass, json!({"pass": pass, "failures": fails, "kinematic_coincidence": coinc, "legacy_distinct_Y": ys.len(),
+        "legacy_pass": ys.len() == 11 && fails.is_empty(), "s35_exact": format!("{}", s35), "s45_exact": format!("{}", s45),
+        "s35_eq_s45": s35 == s45}))
+}
+/// identity gate alone on one event (cheap, no integrals): exact Y of the declared words, no fit
+pub fn identity_check(input: &str) -> Result<Value, String> {
+    bound_input(input)?;
+    let input = input.to_string();
+    isolated(move || {
+        let ev = parse_event(&input)?;
+        let (e, _) = build_event(&ev)?;
+        let wds = words();
+        let recs: Vec<IdRec> = wds.iter().map(|w| IdRec { id: w.id, kind: format!("{:?}", w.kind), family: w.family, props: w.props.iter().map(|p| p.0).collect(), yex: format!("{:?}", support_y(&e, &w.props).1) }).collect();
+        Ok(identity_gate(&e, &wds, &recs).1)
+    })
+}
+/// mutation self-test of the identity gate on one event: the unmodified words pass and every mutant fails
+#[doc(hidden)]
+pub fn identity_mutants(input: &str) -> Result<Value, String> {
+    bound_input(input)?;
+    let input = input.to_string();
+    isolated(move || {
+        let ev = parse_event(&input)?;
+        let (e, _) = build_event(&ev)?;
+        let mk = |wds: &[Word]| -> Vec<IdRec> {
+            wds.iter().map(|w| IdRec { id: w.id, kind: format!("{:?}", w.kind), family: w.family, props: w.props.iter().map(|p| p.0).collect(), yex: format!("{:?}", support_y(&e, &w.props).1) }).collect()
+        };
+        let base = words();
+        let ix = |id: &str| base.iter().position(|w| w.id == id).unwrap();
+        let mut out = serde_json::Map::new();
+        out.insert("unmodified".into(), json!(identity_gate(&e, &base, &mk(&base)).0));
+        // M1 declared duplicate: D148 declared as a copy of D127 (keeps its id)
+        let mut w = base.clone();
+        let (a, b) = (ix("D148"), ix("D127"));
+        w[a].props = w[b].props.clone();
+        w[a].kind = w[b].kind;
+        out.insert("M1_declared_duplicate".into(), json!(identity_gate(&e, &w, &mk(&w)).0));
+        // M1b evaluated record of D158 replaced by the evaluation of D148
+        let mut r = mk(&base);
+        let (a, b) = (ix("D158"), ix("D148"));
+        let keep = r[a].id;
+        r[a] = r[b].clone();
+        r[a].id = keep;
+        out.insert("M1b_evaluated_swap".into(), json!(identity_gate(&e, &base, &r).0));
+        // M2 duplicated id
+        let mut r = mk(&base);
+        r[ix("D125")].id = "D126";
+        out.insert("M2_duplicate_id".into(), json!(identity_gate(&e, &base, &r).0));
+        // M3 propagator outside the family
+        let mut w = base.clone();
+        w[ix("D048")].props[2] = (SD, 1.0);
+        out.insert("M3_outside_family".into(), json!(identity_gate(&e, &w, &mk(&w)).0));
+        // M4 tampered Y string
+        let mut r = mk(&base);
+        let i = ix("D143");
+        r[i].yex = r[i].yex.replacen('1', "2", 1);
+        out.insert("M4_tampered_Y".into(), json!(identity_gate(&e, &base, &r).0));
+        // M5 duplicate numerator kind with distinct propagators
+        let mut w = base.clone();
+        w[ix("D155")].kind = w[ix("D143")].kind;
+        out.insert("M5_duplicate_kind".into(), json!(identity_gate(&e, &w, &mk(&w)).0));
+        // M6 broken mirror map
+        let mut w = base.clone();
+        w[ix("D148")].mirror = ix("D148");
+        out.insert("M6_mirror_not_involution".into(), json!(identity_gate(&e, &w, &mk(&w)).0));
+        // M7 wrong propagator mass
+        let mut w = base.clone();
+        w[ix("D129")].props[1].1 = 0.0;
+        out.insert("M7_wrong_mass".into(), json!(identity_gate(&e, &w, &mk(&w)).0));
+        // sr27-BB optional guards
+        // M8 two declared kinds swapped (all kinds stay distinct)
+        let mut w = base.clone();
+        let (a, b) = (ix("D143"), ix("D155"));
+        let k = w[a].kind;
+        w[a].kind = w[b].kind;
+        w[b].kind = k;
+        out.insert("M8_kind_swap".into(), json!(identity_gate(&e, &w, &mk(&w)).0));
+        // M9 D148 and D158 both self-mirror (still an involution)
+        let mut w = base.clone();
+        let (a, b) = (ix("D148"), ix("D158"));
+        w[a].mirror = a;
+        w[b].mirror = b;
+        out.insert("M9_double_self_mirror".into(), json!(identity_gate(&e, &w, &mk(&w)).0));
+        // M10 reordered duplicate: D045 declared with the propagators of D048 in another order
+        let mut w = base.clone();
+        let mut pr = w[ix("D048")].props.clone();
+        pr.reverse();
+        w[ix("D045")].props = pr;
+        out.insert("M10_reordered_duplicate_set".into(), json!(identity_gate(&e, &w, &mk(&w)).0));
+        // M11 repeated propagator inside one word
+        let mut w = base.clone();
+        let i = ix("D127");
+        w[i].props[2] = w[i].props[1];
+        out.insert("M11_repeated_propagator".into(), json!(identity_gate(&e, &w, &mk(&w)).0));
+        // M12 evaluated record with a different kind than its declaration
+        let mut r = mk(&base);
+        r[ix("D129")].kind = "W9".into();
+        out.insert("M12_record_kind".into(), json!(identity_gate(&e, &base, &r).0));
+        Ok(Value::Object(out))
+    })
+}
+/// Raw diagnostic path (explicitly named): runs the full evaluation and returns the diagnostics also when gates fail.
+/// `line` is `None` unless [`gate_verdict`] passes. Checks the schedule, bounds the input and runs isolated.
+pub fn evaluate_raw(input: &str, sch: &Schedule) -> Result<RawEvaluation, String> {
+    bound_input(input)?;
+    sch.check()?;
+    let sch = sch.clone();
+    let input = input.to_string();
+    let (line, diag) = isolated(move || evaluate_unchecked(&input, &sch))?;
+    let verdict = gate_verdict(&diag);
+    let failed_gates = failed_or_missing(&diag);
+    let ok = verdict.is_ok();
+    Ok(RawEvaluation { line: if ok { Some(line) } else { None }, all_internal_gates_pass: ok, failed_gates, verdict_error: verdict.err(), diagnostics: diag })
+}
+
+/// full evaluation with an explicit schedule: (contract output line without LF, diagnostics).
+/// Fails closed (sr27-BB compatibility change): `Err` naming the failed or missing gates unless every gate in
+/// [`GATES`] passes; it no longer returns a line for failed gates. Use [`evaluate_raw`] for failed diagnostics.
 pub fn evaluate_full(input: &str, sch: &Schedule) -> Result<(String, Value), String> {
+    let r = evaluate_raw(input, sch)?;
+    match r.line {
+        Some(l) => Ok((l, r.diagnostics)),
+        None => Err(format!("runtime failure: {}; no value released", r.verdict_error.unwrap_or_else(|| "gate verdict failed".into()))),
+    }
+}
+
+/// unchecked evaluation body (no verdict); only reachable through `evaluate_raw`
+fn evaluate_unchecked(input: &str, sch: &Schedule) -> Result<(String, Value), String> {
     let tstart = Instant::now();
     let ev = parse_event(input)?;
     let (e, einfo) = build_event(&ev)?;
     let kn = kin(&e);
     let wds = words();
-    let no = (HI - LO + 1) as usize;
     let mut issues: Vec<String> = vec![];
     let t_prep = tstart.elapsed().as_secs_f64();
     // shared soft add-back (D126, D125), one per grid/contour
@@ -324,35 +686,25 @@ pub fn evaluate_full(input: &str, sch: &Schedule) -> Result<(String, Value), Str
     let t_words = tstart.elapsed().as_secs_f64();
     // ---- gates
     let mut gates = serde_json::Map::new();
-    let ids: Vec<&str> = ws.iter().map(|s| s.id).collect();
-    let roster_ids: Vec<&str> = ROSTER.iter().map(|x| x.0).collect();
-    let mut sorted = ids.clone();
-    sorted.sort();
-    let mut p1 = sorted == roster_ids;
-    let ys: std::collections::BTreeSet<&str> = ws.iter().map(|s| s.yex.as_str()).collect();
-    p1 &= ys.len() == 11;
-    for s in &ws {
-        let fm = fam_max(s.family);
-        p1 &= s.props.iter().all(|p| fm.contains(p));
-    }
-    gates.insert("P1_identity".into(), json!({"pass": p1}));
-    let p2 = kn.ql_rel <= 1e-12;
-    gates.insert("P2_longitudinal".into(), json!({"pass": p2, "qL_rel": kn.ql_rel}));
+    let recs: Vec<IdRec> = ws.iter().map(|w| IdRec { id: w.id, kind: w.kind.clone(), family: w.family, props: w.props.clone(), yex: w.yex.clone() }).collect();
+    let (p1, p1v) = identity_gate(&e, &wds, &recs);
+    let p1 = put_gate(&mut gates, "P1_identity", p1, p1v);
+    let p2 = put_gate(&mut gates, "P2_longitudinal", kn.ql_rel <= 1e-12, json!({"qL_rel": kn.ql_rel}));
     let s_mt = e.gram[0][1].to_f64() * 2.0;
     let pi = std::f64::consts::PI;
     let it = itil_series(s_mt);
     let p3 = (it[0].re - 4.0 / 3.0).abs() < 1e-12 && it[0].im.abs() < 1e-12 && ((it[1].im - 4.0 * pi / 3.0) / (4.0 * pi / 3.0)).abs() < 1e-12;
-    gates.insert("P3_light_convention".into(), json!({"pass": p3, "Itil_orders_m1_to_4": sj(&it)}));
+    let p3 = put_gate(&mut gates, "P3_light_convention", p3, json!({"Itil_orders_m1_to_4": sj(&it)}));
     // P4: every word finite, fit holdout, refinement + contour absolute uncertainty within budget
     let mut p4 = ws.len() == 11;
     let mut per = vec![];
     for w in &ws {
         let finite = w.s_hi.iter().chain(&w.s_lo).chain(&w.s_c).all(|x| x.re.is_finite() && x.im.is_finite()) && w.u.iter().all(|x| x.is_finite());
-        let smax = (-1..=1).map(|o| cabs(w.s_hi[oi(o)])).fold(0.0, f64::max);
+        let smax = (-1..=1).map(|o| cabs(w.s_hi[oi(o)])).fold(0.0, nmax);
         let mut worst = 0.0f64;
         for o in -1..=1 {
-            let b = REL_WORD * cabs(w.s_hi[oi(o)]).max(1e-3 * smax);
-            worst = worst.max(w.u[oi(o)] / b);
+            let b = REL_WORD * nmax(cabs(w.s_hi[oi(o)]), 1e-3 * smax);
+            worst = nmax(worst, w.u[oi(o)] / b);
         }
         let hold = w.info["fit"]["holdout_max_rel"].as_f64().unwrap_or(f64::INFINITY);
         let fitres = w.info["fit"]["fit_resid_max_rel"].as_f64().unwrap_or(f64::INFINITY);
@@ -360,15 +712,14 @@ pub fn evaluate_full(input: &str, sch: &Schedule) -> Result<(String, Value), Str
         p4 &= pass;
         per.push(json!({"id": w.id, "pass": pass, "u_over_budget_max": worst, "holdout_max_rel": hold, "fit_resid_max_rel": fitres}));
     }
-    gates.insert("P4_words_finite_converged".into(), json!({"pass": p4, "words": per, "rel_word_budget": REL_WORD}));
+    let p4 = put_gate(&mut gates, "P4_words_finite_converged", p4, json!({"words": per, "rel_word_budget": REL_WORD}));
     // ---- group S4 (physical), light inserted once
     let (s4, u4) = group_sum(&ws);
     let mut gworst = 0.0f64;
     for o in -1..=1 {
-        gworst = gworst.max(u4[oi(o)] / (REL_GROUP * cabs(s4[oi(o)])));
+        gworst = nmax(gworst, u4[oi(o)] / (REL_GROUP * cabs(s4[oi(o)])));
     }
-    let p6 = gworst <= 1.0;
-    gates.insert("P6_group_uncertainty".into(), json!({"pass": p6, "u_over_budget_max": gworst, "rel_group_budget": REL_GROUP}));
+    let p6 = put_gate(&mut gates, "P6_group_uncertainty", gworst <= 1.0, json!({"u_over_budget_max": gworst, "rel_group_budget": REL_GROUP}));
     // ---- signed member controls: sign flip of member w changes S by 2 c_w S_w; drop by c_w S_w
     let mut ctl = vec![];
     let mut ctl_pass = true;
@@ -376,21 +727,20 @@ pub fn evaluate_full(input: &str, sch: &Schedule) -> Result<(String, Value), Str
         let mut best = 0.0f64;
         for o in -1..=1 {
             let d = cabs(w.s_hi[oi(o)] * w.colour);
-            best = best.max(d / u4[oi(o)].max(1e-300));
+            best = nmax(best, d / nmax(u4[oi(o)], 1e-300));
         }
         ctl_pass &= best > CTRL_FACTOR;
         ctl.push(json!({"id": w.id, "drop_over_u": best, "sign_flip_over_u": 2.0 * best}));
     }
-    gates.insert("P7_signed_member_controls".into(), json!({"pass": ctl_pass, "factor": CTRL_FACTOR}));
+    let ctl_pass = put_gate(&mut gates, "P7_signed_member_controls", ctl_pass, json!({"factor": CTRL_FACTOR}));
     // ---- normalisation and output series
     let vs = make_v(&it, s_mt, &s4, &u4);
     let mt = MT_GEV.0 as f64 / MT_GEV.1 as f64;
     let lmu = -2.0 * mt.ln();
     let v1 = smul(&exp_ser(2.0 * lmu, 8), 0, &vs.raw, VLO, VLO, VHI);
     let back = smul(&exp_ser(-2.0 * lmu, 8), 0, &v1, VLO, VLO, VHI);
-    let rt = (2..=5).map(|i| cabs(back[i] - vs.raw[i]) / cabs(vs.raw[i]).max(1e-300)).fold(0.0, f64::max);
-    let p8 = rt < 1e-12;
-    gates.insert("P8_mu_round_trip".into(), json!({"pass": p8, "rel": rt}));
+    let rt = (2..=5).map(|i| cabs(back[i] - vs.raw[i]) / nmax(cabs(vs.raw[i]), 1e-300)).fold(0.0, nmax);
+    let p8 = put_gate(&mut gates, "P8_mu_round_trip", rt < 1e-12, json!({"rel": rt}));
     let all_gates = p1 && p2 && p3 && p4 && p6 && ctl_pass && p8;
     if !p1 { issues.push("gate P1 identity failed".into()); }
     if !p2 { issues.push("gate P2 q.L=0 failed".into()); }
@@ -454,13 +804,12 @@ pub fn evaluate_full(input: &str, sch: &Schedule) -> Result<(String, Value), Str
 /// contract entry point: one event line in, one JSON object (no trailing LF) out
 pub fn evaluate(input: &str) -> Result<String, String> {
     check_input(input)?;
-    let sch = Schedule::default();
-    let input = input.to_string();
-    isolated(move || evaluate_full(&input, &sch)).map(|x| x.0)
+    evaluate_full(input, &Schedule::default()).map(|x| x.0)
 }
 
 /// input validation only (syntax and physical admissibility), no computation
 pub fn check_input(input: &str) -> Result<(), String> {
+    bound_input(input)?;
     let input = input.to_string();
     isolated(move || {
         let ev = parse_event(&input)?;
@@ -472,6 +821,7 @@ pub fn check_input(input: &str) -> Result<(), String> {
 /// factor (support Gamma prefactors of both numerator pieces, soft add-back, moment series; light bubble; exp factor),
 /// the assembled V series on a synthetic S with the witnessed support pole order, and an injected double-pole falsifier
 pub fn pole_witness(input: &str) -> Result<Value, String> {
+    bound_input(input)?;
     let input = input.to_string();
     isolated(move || {
         let ev = parse_event(&input)?;
@@ -528,6 +878,7 @@ pub fn truth_bubble(input: &str, nq: usize) -> Result<Value, String> {
     if !(8..=400).contains(&nq) {
         return Err("nq out of range".into());
     }
+    bound_input(input)?;
     let input = input.to_string();
     isolated(move || {
         let ev = parse_event(&input)?;
@@ -555,6 +906,25 @@ pub fn truth_bubble(input: &str, nq: usize) -> Result<Value, String> {
             "abs_orders_m3_m2": cabs(good[oi(-3)]) + cabs(good[oi(-2)]),
             "wrong_sheet_rel_order_0": rel(sheet[oi(0)], e0), "wrong_mass_rel_order_0": rel(mass[oi(0)], e0)}))
     })
+}
+
+/// Exact difference `b - a` of two event lines for the invariants (s, t13, t14, t23, t24) in mt^2 units, as canonical
+/// reduced rationals `NUM/DEN`, plus the orientations of `a` and `b`. Both lines must pass `parse_event`. Used by the
+/// comparison tools to verify intended event relations instead of trusting file names or indices.
+pub fn event_difference(a: &str, b: &str) -> Result<(Vec<String>, i32, i32), String> {
+    bound_input(a)?;
+    bound_input(b)?;
+    let (ea, eb) = (parse_event(a)?, parse_event(b)?);
+    let d = (1..6).map(|i| canon_rat(&(eb.native[i].clone() - ea.native[i].clone()))).collect();
+    Ok((d, ea.orientation, eb.orientation))
+}
+/// Exact ratio `a / b` of two canonical rationals `NUM/DEN` (as printed by [`event_difference`]); `b` must be nonzero.
+pub fn rational_ratio(a: &str, b: &str) -> Result<String, String> {
+    let (x, y) = (parse_token(a)?, parse_token(b)?);
+    if y == rz() {
+        return Err("rational_ratio: zero denominator".into());
+    }
+    Ok(canon_rat(&(x / y)))
 }
 
 include!("validate.rs");

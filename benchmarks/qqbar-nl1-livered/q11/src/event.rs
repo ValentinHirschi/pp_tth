@@ -170,7 +170,11 @@ fn build_event(ev: &NlEvent) -> Result<(Event, Value), String> {
         for j in 0..5 {
             let d = mdot(&mom[i], &mom[j]);
             let ex = g[i][j].to_f64();
-            worst = worst.max((d - ex).abs() / 16.0f64.max(ex.abs()));
+            if !ex.is_finite() {
+                return Err("exact Gram entry not representable in binary64".into());
+            }
+            // NaN-propagating (sr27-checked-BB): a NaN residual must fail the check below, not be dropped by f64::max
+            worst = nmax(worst, (d - ex).abs() / 16.0f64.max(ex.abs()));
         }
     }
     if mom.iter().flatten().any(|x| !x.is_finite()) {

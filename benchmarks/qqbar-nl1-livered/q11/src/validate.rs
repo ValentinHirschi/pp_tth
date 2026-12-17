@@ -173,6 +173,7 @@ pub fn validate(input: &str, nq: usize) -> Result<Value, String> {
     if !(8..=200).contains(&nq) {
         return Err("nq out of range".into());
     }
+    bound_input(input)?;
     let input = input.to_string();
     isolated(move || validate_inner(&input, nq))
 }
@@ -350,6 +351,7 @@ pub fn route_check_word(input: &str, id: &str, nq: usize) -> Result<Value, Strin
     if !(8..=200).contains(&nq) {
         return Err("nq out of range".into());
     }
+    bound_input(input)?;
     let (input, id) = (input.to_string(), id.to_string());
     isolated(move || route_check_inner(&input, &id, nq))
 }
