@@ -1690,7 +1690,10 @@ def changing_momenta_check(spec, where):
     setup-inclusive first event. An optional lead shows the latest measured run, one row per operation with a wall time and an
     outcome, with scope notes. Optional dated limits from the independent reviews. Internal labels are refused.
 
-    v78 (17 Dec 2026): an optional newly public block (title, lead, topics and public HTTPS links) for a released package."""
+    v78 (17 Dec 2026): an optional newly public block (title, lead, topics and public HTTPS links) for a released package.
+
+    v79 (17 Dec 2026): an optional block of new private progress after the lead (title, plain lead, topics and a models line in
+    the timeline's models convention), visible without a click. It names no internal label and moves no count."""
     if not isinstance(spec, dict):
         raise ValueError(f"{where}: expected an object")
     if spec.get("verdict") not in ("partial", "open"):
@@ -1731,6 +1734,19 @@ def changing_momenta_check(spec, where):
                 text_value(row, key, f"{where} lead_rows[{idx}]")
         if not text_list(spec.get("lead_notes"), f"{where} lead_notes"):
             raise ValueError(f"{where}: lead_notes must state the clock boundaries")
+    # v79: an optional block of new private progress after the lead, visible without a click, with topics and a models line.
+    if spec.get("news_items") is not None:
+        for key in ("news_title", "news_lead", "news_models"):
+            text_value(spec, key, where)
+        items = object_list(spec.get("news_items"), f"{where} news_items")
+        if not items:
+            raise ValueError(f"{where}: news_items needs at least one topic")
+        for idx, item in enumerate(items):
+            text_value(item, "topic", f"{where} news_items[{idx}]")
+            text_value(item, "text", f"{where} news_items[{idx}]")
+        keys = list(spec)
+        if spec.get("lead_rows") is None or keys.index("news_title") < keys.index("lead_notes"):
+            raise ValueError(f"{where}: news_items follows the lead")
     # v78: an optional block for a newly public package, visible without a click, with dated topics and public links.
     if spec.get("public_items") is not None:
         for key in ("public_title", "public_lead"):

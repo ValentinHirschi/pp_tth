@@ -824,6 +824,22 @@ function changingMomentaCard(spec) {
     lead.append(leadTitle, element("p", "nl1-event-note", spec.lead), costTable(spec.lead_rows, spec.lead_title, LEAD_COLUMNS), notes);
     card.append(lead);
   }
+  // v79: new private progress follows the latest run, in plain words with its limits and clocks, visible without a click.
+  if (Array.isArray(spec.news_items) && spec.news_items.length) {
+    const news = element("section", "nl1-live-part nl1-news");
+    const newsTitle = element("h5", "nl1-live-kicker", spec.news_title);
+    newsTitle.id = "changing-momenta-news";
+    news.setAttribute("aria-labelledby", newsTitle.id);
+    const list = element("dl", "nl1-kind-list");
+    for (const item of spec.news_items) {
+      const group = element("div");
+      group.append(element("dt", "", item.topic), element("dd", "", item.text));
+      list.append(group);
+    }
+    news.append(newsTitle, element("p", "nl1-event-note", spec.news_lead), list);
+    if (spec.news_models) news.append(element("p", "nl1-news-models", spec.news_models));
+    card.append(news);
+  }
   // v78: a newly public package follows the latest run, with its tests, refusals, limits and clocks visible without a click.
   if (Array.isArray(spec.public_items) && spec.public_items.length) {
     const pub = element("section", "nl1-live-part nl1-public");

@@ -135,6 +135,8 @@ Since v77 each cost row also names its own `setup` and what its time `covers`: `
 
 Since v78 `changing_momenta` may carry a newly public block shown first, without a click: `public_title`, `public_lead`, `public_items` (`topic`, `text`) and `public_links` (public HTTPS links). A cost row may time a release replay of a package. It then says that it checks the rebuilt code and is not a second speed measurement, apart from the original timed run. In the family gallery each drawing sits in a pan box. On phones the larger view draws it wider than the card, and it scrolls sideways inside the box, never the page.
 
+Since v79 `changing_momenta` may carry a block of new private progress right after the lead, shown without a click: `news_title`, a plain-language `news_lead`, `news_items` (`topic`, `text`) and `news_models`, the attribution line in the timeline's models convention. `generate.py` requires it to follow the lead. Cost rows may time reduction steps that give no integral value, and each says so. The snapshot `revision` may be a dashboard-only commit while `latest_science` names the published science commit.
+
 `catalogue.json` may name `latest_science`, an ancestor of `revision`, when the snapshot commit adds no science; the page then shows it beside the snapshot revision and the count footer uses it. The remaining-work section opens with a jump index to the family galleries, the changing-momenta card and the timing history, with a drawing status line that offers a retry if `drawings.json` fails to load. Each gallery ends with a link back to the index.
 
 ## Native campaign observations
