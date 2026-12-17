@@ -2,8 +2,8 @@
   "schema_version": 1,
   "snapshot": {
     "date": "2026-12-17",
-    "timestamp": "2026-12-17T12:29:48Z",
-    "revision": "060eb277990447b27295debd8c598d4d7e8b028c",
+    "timestamp": "2026-12-17T13:06:04Z",
+    "revision": "4335c65889068c747bde4aed4fb68b9a472d08d5",
     "repository": "https://github.com/ValentinHirschi/pp_tth",
     "scope": "Finite NNLO double-virtual QCD contribution to gg and qq̄ → tt̄H, resolved by nₗ with one massive top. The physical five-flavour result weights the constant, linear and quadratic coefficients by 1, 5 and 25. Coverage refers to the stated events and schemes.",
     "latest_science": "e2930e396b1d469234ac588443145b99c392e3b4"
@@ -104227,14 +104227,14 @@
   },
   "livered": {
     "schema": "pp-tth-livered-v1",
-    "updated_utc": "2026-12-17T12:51:00Z",
+    "updated_utc": "2026-12-17T14:16:34Z",
     "basis": "not yet public",
     "title": "LiveRed + RustFlow: per-point reduction & master transport",
     "subtitle": "Live numerical replay of compiled ordered IBP rules coupled to single-vector master transport, contrasted against upfront 5D functional reconstruction (PreRed). All LiveRed metrics below are internal R&D milestones; they set no pipeline state and move no public graph count.",
     "rate_chf_per_core_h": 0.002,
     "programme_progress": {
       "title": "Programme progress across all four active pillars",
-      "subtitle": "Public graph count 2,935 / 4,482 = 65.5% at 78b22701 (+7 graphs since bfee8d2e in 1 release: q q̄ D608, D618, D611 and D619 and gg D2694, D2687 and D2695 of M57ae364f57 and M1419379e1b, closed by the RustFlow bank9 finite-field setup). q q̄ graphs with leading N_c² support public: 196 / 214 = 91.6%. Open nₗ⁰ graphs: 1,547. ALL 530 / 530 nₗ¹ two-loop graphs stay COMPLETE at the archived 500 GeV event only (gg 443 / 443, q q̄ 87 / 87; graph coverage at one event, not a time at a new point) with the flagship 443-graph finite remainder H⁽²,gg,nₗ¹⁾ public below 0.50× gate_B at every order and both scales. Reusable nₗ¹ evaluation at changed kinematics goes q q̄ first, then gg: one process ran 81 / 87 q q̄ terms on one core (244.59 s wall at the projected 500 GeV point; the exact 1 TeV event failed at the pentabubble time limit), the six triangle terms are timed only in a separate replay, the core, crossline8, q11, q44, the lower orders and finalizer 0.5.2 are public and diagnostic (a41bf4eb, q11 updated at e2930e39), no 87-term sum exists, and generic gg stays open. Private tests later on 17 Dec 2026: a 19-master differential system for the four pentabubble crossings has moved synthetic data only, the six triangle terms failed all nine live checks, and no 83- or 87-term time exists. Later private reduction tests factor the shared triangle system once at one event in modular arithmetic for 657 requests and prove one target exactly at two events, with no integral value and no new count. Later the same day the triangle step was repeated at five modular samples with a faster method, two of five chosen targets were proved exactly at two events and one pentabubble leg was checked more strictly, again with no integral value and no new count. Internal R&D, not counted: exact bivariate A(η, ε) closed for M0d83a1568c 150 / 150 = 100.0% and for M8fe7e9b8b1 132 / 140 (100% of its ≤ 6-line blocks), both at 0.00 CHF.",
+      "subtitle": "Public graph count 2,935 / 4,482 = 65.5% at 78b22701 (+7 graphs since bfee8d2e in 1 release: q q̄ D608, D618, D611 and D619 and gg D2694, D2687 and D2695 of M57ae364f57 and M1419379e1b, closed by the RustFlow bank9 finite-field setup). q q̄ graphs with leading N_c² support public: 196 / 214 = 91.6%. Open nₗ⁰ graphs: 1,547. ALL 530 / 530 nₗ¹ two-loop graphs stay COMPLETE at the archived 500 GeV event only (gg 443 / 443, q q̄ 87 / 87; graph coverage at one event, not a time at a new point) with the flagship 443-graph finite remainder H⁽²,gg,nₗ¹⁾ public below 0.50× gate_B at every order and both scales. Reusable nₗ¹ evaluation at changed kinematics goes q q̄ first, then gg: one process ran 81 / 87 q q̄ terms on one core (244.59 s wall at the projected 500 GeV point; the exact 1 TeV event failed at the pentabubble time limit), the six triangle terms are timed only in a separate replay, the core, crossline8, q11, q44, the lower orders and finalizer 0.5.2 are public and diagnostic (a41bf4eb, q11 updated at e2930e39), no 87-term sum exists, and generic gg stays open. Private tests later on 17 Dec 2026: a 19-master differential system for the four pentabubble crossings has moved synthetic data only, the six triangle terms failed all nine live checks, and no 83- or 87-term time exists. Later private reduction tests factor the shared triangle system once at one event in modular arithmetic for 657 requests and prove one target exactly at two events, with no integral value and no new count. Later the same day the triangle step was repeated at five modular samples with a faster method, two of five chosen targets were proved exactly at two events and one pentabubble leg was checked more strictly, again with no integral value and no new count. A further private test summed the six triangle terms before one shared solve and matched the term-by-term result at eight modular settings, again with no integral value and no new count. Internal R&D, not counted: exact bivariate A(η, ε) closed for M0d83a1568c 150 / 150 = 100.0% and for M8fe7e9b8b1 132 / 140 (100% of its ≤ 6-line blocks), both at 0.00 CHF.",
       "pillars": [
         {
           "id": "public-graphs",
@@ -105969,28 +105969,32 @@
           "A and its repeat gave identical 77-term packets but different lower-order and triangle record fingerprints. Nothing about determinism, accuracy or freshness is inferred from either. The fresh lower-order call is witnessed by the launcher only.",
           "No complete result and no validated speed claim. The earlier 77-term and 81-term runs of 17 Dec 2026 stay historical."
         ],
-        "news_title": "New private progress · 17 Dec 2026 · triangle reduction at changed samples, still no new value",
-        "news_lead": "Before any integral can be evaluated, every term has to be rewritten as a combination of a small set of basic integrals, called masters. That rewriting step, called reduction, means solving very large systems of linear equations. New private tests repeated the triangle step at changed events, dimension values and primes with a faster method, proved exact local results for two of five chosen targets and checked one pentabubble leg more strictly. Each topic says whether it is new, updated or unchanged since the previous update. They produce no integral value and run no new term. The run above still refuses, with 77 of 87 terms and ten missing.",
+        "news_title": "New private progress · 17 Dec 2026 · six triangle terms grouped before one shared solve, still no new value",
+        "news_lead": "Before any integral can be evaluated, every term has to be rewritten as a combination of a small set of basic integrals, called masters. That rewriting step, called reduction, means solving very large systems of linear equations. New private tests summed the six triangle terms before one shared solve and got the same answer as solving them one by one, in a small modular sample. A separately written validator rechecked the earlier five samples, the last three of five chosen targets got exact local results and the first block of the triangle system was checked for poles near d = 4 and d = 6. Each topic says whether it is new, updated or unchanged since the previous update. They produce no integral value and run no new term. The run above still refuses, with 77 of 87 terms and ten missing.",
         "news_items": [
           {
-            "topic": "Triangle reduction at five samples · new",
-            "text": "The shared triangle system of 114,312 equations was reduced at five modular samples in one process on one core: event A and event B at d = 211/17 modulo the prime 2⁶¹ − 1, A with the dimension changed to d = 307/19, A with a changed prime and A repeated. At each sample the factorization is rebuilt once from that sample's numbers. Its structure and ordering are shared by all samples, and the inverses of its diagonal are computed once and reused by all 657 solves instead of being repeated per request. Every sample passed all 657 signed residual checks against the original equations and all 129 direct requests, 86 empty and 43 a single master. A separate witness check confirmed at each sample that the two factors multiply back to the original rows, rank 114,312. The repeat gave bit-identical results. These are fast modular tests, not exact proofs."
+            "topic": "Six triangle terms grouped before one solve · new",
+            "text": "The six triangle terms, public graphs D111, D112, D117, D118, D123 and D124, were each projected on the Born amplitude in the 't Hooft–Veltman scheme, and their numerators were added before one shared solve of the transposed triangle system. The test used two fixed rational events, A and B, two dimension values away from the poles, d = 211/17 and d = 307/19, and two primes. All eight distinct settings passed, plus four return checks that repeat event A. In every setting three routes gave the same signed coefficients for all 50 masters: the grouped solve, the sum of the six terms solved one by one, and the contraction of all 786 separately routed requests. Of the 786 requests, 750 carry numerator support, including all 86 empty ones. Those count as zero only under the stated rule of dimensional regularization that scaleless integrals vanish. This is agreement in modular arithmetic in this sample only."
           },
           {
-            "topic": "What these triangle checks still do not show · updated",
-            "text": "The plan to predict all fill-in symbolically stopped twice at its cap of 250 million visits, so it was amended before the timed runs and each sample now finds its fill while factoring. The three fault tests missing last time now ran. Of 30 planned fault controls 29 behaved as planned, and this count is kept as recorded. For the other the planned expectation was wrong: a change in a row outside the solved block cannot show in the residuals, and the factor check did catch it. Two hashes in the input header were not verified because their definition is unknown. Checker and solver share the process, the input bytes and the hashing code, and no complete independent replay exists. No master integral is evaluated, and five samples say nothing about other events."
+            "topic": "What the grouped check does not show · new",
+            "text": "No integral is evaluated. Fixing the dimension mixes the orders in ε before the solve, so no Laurent coefficient is tested or proved. There is no full timing and no graph credit. The automatic success summary of the run leaves out several of its gates, so each recorded gate was inspected separately, and all were clean. The three routes share the route assembly, the factors and the residual code. Independent fits of the numerators ran at only four of the twelve primes per event. The others are checked only through the reconstruction. Earlier control misses stay: 29 of 30 for the five-sample method and 41 of 42 for the independent validator below."
           },
           {
-            "topic": "Time of the new triangle method · new",
-            "text": "One process on one core. Shared setup once, about 0.99 s: reading 0.11 s, hashing 0.244 s, parsing the structure 0.359 s, ordering 0.02 s and the stopped symbolic attempt 0.258 s. Each sample then includes its own evaluation, checker setup, factorization, witness, solves and checks: A 3.615 s wall, B 3.139 s, changed dimension 3.081 s, changed prime 3.288 s and A repeated 3.338 s. At B the factorization took 0.539 s and the 657 solves by substitution 0.620 s. For the same solves at A, the original method of the previous update took 40.245 s, the new method 0.725 s and 0.698 s in two processes. The whole process, including the 30 controls, took 20.474 s wall and 20.067 s CPU. These clocks time parts of one reduction step. They are no end-to-end speed-up and are not scaled to other events, terms or a full cost."
+            "topic": "Independent validator of the triangle reduction · new",
+            "text": "A separately written validator, with its own parser and arithmetic, repeated the five modular samples of the previous update. At every sample it found full rank 114,312, all residuals zero and all 39,300 signed master slots, 786 requests times 50 masters including zeros, equal to the solver's. Repeated runs were identical. One frozen control could not be built, because no equation of its target contains the entry it was meant to alter, so the original runs score 41 of 42. A broadened control declared after the second run, before any new code, behaved as predicted, 42 of 43. The validator shares the process, the input bytes and the claim format with the solver, and the samples are modular tests, not exact proofs."
           },
           {
-            "topic": "Exact local results for two of five targets · updated",
-            "text": "Five triangle targets were chosen for exact solutions as functions of the dimension d at events A and B, under fixed size and degree caps. Two were proved on their own local equations: the reference target of the previous update on 68 rows, 46 of its 50 master coefficients zero, and a second target on 3 rows, 49 zero. Each holds at A, at B and at A again in reverse order, with every original equation checked and all 50 master coefficients compared, and a second process reproduced them. Three stay inconclusive: their degree bound exceeds the cap and no certificate was found, which is not a disproof. One stale-event control was missed for the 3-row target, because its local equations do not depend on the event, so that control could not tell A from B. These are local results at two events, not a general reduction."
+            "topic": "Exact local results for all five targets · updated",
+            "text": "All five chosen triangle targets now have exact local results as functions of the dimension at events A and B only, each from its own local equations, in two separate studies. The earlier study proved two targets, on 68 and 3 rows. A new separate study proved the other three, on 254, 239 and 242 rows, each at A, at B and at A again in reverse order, with every original equation checked and all 50 master coefficients compared. Under the earlier study's narrower degree bound these three stayed inconclusive, and that record is kept. The missed stale-event control of the 3-row target stands. The new study's 62 solution controls all behaved as expected, but they were added after its results were locked, and its checker shares arithmetic code with the solver. There is no combined solve and no general reduction."
           },
           {
-            "topic": "Stricter check of the D107 leg · updated",
-            "text": "On one leg of the D107 crossing, the closed segment from 0 to 1/8, a stricter checker rebuilt the equations itself and checked every step of the reduction transcript at ε = 1/7 and at ε = −3/11 separately. It accepted all four systems with the same full ranks, 2,319 for the smaller and 6,185 for the larger, and the deferred rows, 2 and 8, all reduced to exact zero. It rejected all 106 fault controls: 88 transcript edits, 14 system faults and 4 assembly faults. The earlier correction stands: the first report counted 40 rejected fault tests, not the 44 it claimed. The checker is a second implementation of the same conventions, not an independent derivation, and two fixed ε values cannot exclude a problem at other ε. Reductions and checks were timed apart: reductions 8.381 s and 8.382 s wall for the smaller system and 71.994 s and 87.829 s for the larger, strict checks 20.936 s and 23.227 s for the smaller and 234.547 s and 254.898 s for the larger."
+            "topic": "Poles of the first triangle block near d = 4 and d = 6 · new",
+            "text": "The triangle system splits into blocks that are solved in order. For its first singular block, 4,138 equations, an exact local analysis in modular arithmetic found that the deepest pole of the block's inverse has order two, near d = 4 and near d = 6. The result was the same at events A and B and at two primes, eight sampled settings in all, and repeats were identical. It holds for that block at those sampled fields only. The other singular blocks, 323 near d = 4 and 164 near d = 6, are not covered. There is no pole bound for the whole system, over the rational numbers or for any particular request."
+          },
+          {
+            "topic": "Time of these checks · new",
+            "text": "Separate one-core diagnostics, never added together. Fresh numerator runs for the six terms took 13.918 s, 13.520 s and 13.034 s CPU at A, B and A again, each including 2.74 s, 2.64 s and 2.59 s CPU of preparation and compilation. Apart from them, the lift and shared solve for all twelve settings took 38.675 s wall and 38.427 s CPU in one process, 2.928 to 3.292 s per setting, with factorization 0.543 to 0.610 s and all requests 0.697 to 0.805 s. The independent validator took 16.39 s wall for its five samples alone, 2.298 to 2.367 s per sample, and 86.26 s wall with its controls. The three new exact targets took 0.544 s, 0.622 s and 0.519 s wall at A, B and A in reverse, after about 2.0 s of common setup. The first-block analysis took 58.105 s, 83.408 s and 60.040 s wall at d = 4, d = 6 and d = 4 again, controls included. These clocks come from different programs and overlapping work, include no integral and are neither a speed-up nor a full cost."
           },
           {
             "topic": "Pentabubble lower block coverage · unchanged",
@@ -106036,8 +106040,8 @@
         "can": [
           "Read an exact event at the fixed masses and run 77 of the 87 bare q q̄ terms in one resident process on one core, with a fresh lower-order call per operation (the run above). It refuses a sum at every event. The public packages on main, with q11 last changed at e2930e39, are all diagnostic.",
           "Evaluate the 11-term q11 group at a supported exact event at the fixed masses in about 17 s on one core, with no result line whenever one of its internal checks fails or is missing (public since e2930e39, diagnostic).",
-          "Rebuild the shared triangle factorization once per modular sample and reuse its structure, ordering and diagonal inverses for all 657 solves, with signed residual and factor checks at five samples (private diagnostic).",
-          "Solve two of five chosen triangle targets exactly as functions of the dimension at events A and B, with a fresh solve for the changed event (private diagnostic).",
+          "Sum the six triangle terms before one shared solve and get the same signed master coefficients as solving them one by one, at eight modular settings at two events. Rebuild the shared factorization once per sample with its structure reused, rechecked by a separately written validator (private diagnostic).",
+          "Solve all five chosen triangle targets exactly as functions of the dimension at events A and B, from two separate studies, with a fresh solve for the changed event (private diagnostic).",
           "For the four pentabubble crossings, two derivations, one with Feynman parameters and one with external momenta, reduce derivatives in five invariants to the same 19 master labels at the sampled regular points. Both use the same reduction code, so they are not independent checks.",
           "The differential matrices of this 19-master system are rebuilt over finite fields as rational functions of ε at fixed kinematics. Their dependence on the kinematics still comes from replay, not from a formula.",
           "The lower-order code gives the one-loop square as separate bare and UV terms."
@@ -106045,7 +106049,7 @@
         "cannot_title": "Does not work yet",
         "cannot": [
           "No 83- or 87-term value, no sum and no 87-term time. The six triangle terms give no usable value. All nine live triangle checks failed in the earlier run, and the triangle worker of the latest run returned no usable value.",
-          "No exact or independent replay of the 657 triangle solves. Five modular samples at two events, two dimension values and two primes are not a proof, and three of five chosen targets have no exact result.",
+          "No exact or independent end-to-end replay of the triangle solves, grouped or not. Modular settings at two events, two dimension values and two primes are not a proof, the 86 empty requests rest on a conditional zero, and the exact targets hold at events A and B only.",
           "No validation of q11. Its higher-resolution comparison is incomplete, its own uncertainty is too small at some points, up to 6.00459 u, and no external one-loop cross-check exists.",
           "No physical value for the four pentabubbles from the new system. It has moved synthetic data only. It still needs physical boundary values, enough orders in ε for the 1/ε coupling and verified continuation to physical momenta.",
           "The direct contour calculation of the pentabubbles returned no value in six calls under its 900 CPU s per event cap.",
@@ -106104,6 +106108,28 @@
             "outcome": "Values identical on all 14 events. Higher-resolution comparison incomplete"
           },
           {
+            "what": "Six triangle terms grouped before one shared solve, eight modular settings",
+            "kind": "Numerator runs and a reduction in modular arithmetic, no integral values",
+            "process": "Fresh numerator runs at A, B and A again, then one lift and solve process for twelve settings at two primes and two dimension values, independent fits apart",
+            "clock": "wall / CPU",
+            "setup": "Numerator preparation and compilation 2.74 s, 2.64 s and 2.59 s CPU inside each numerator run · reading, hashing, parsing and ordering about 0.73 s wall inside the solve process",
+            "first": "Numerator run at A 13.918 s CPU, preparation included",
+            "warm": "Numerator runs at B 13.520 s and A again 13.034 s CPU · solve settings 2.928 to 3.292 s wall each, factorization 0.543 to 0.610 s, all requests 0.697 to 0.805 s",
+            "covers": "The lift and solve process for all twelve settings took 38.675 s wall and 38.427 s CPU, first-setting controls included. Numerator runs, independent fits of 105.911 to 115.267 s CPU each and the solve are separate processes and are never added. Some steps overlapped. Builds apart. Not a speed-up and not an event time.",
+            "outcome": "Same 50 signed master coefficients by three routes at all eight settings and four returns. Diagnostic only, no master value"
+          },
+          {
+            "what": "Independent validator of the triangle reduction, five modular samples",
+            "kind": "Independent check of a modular reduction, no integral values",
+            "process": "One process on one core, the five samples of the previous update, then the controls, repeated",
+            "clock": "wall / CPU",
+            "setup": "Reading, hashing, parsing and ordering 1.097 s wall, inside the first sample",
+            "first": "A 3.463 s wall including that setup",
+            "warm": "B 2.298 s · changed d 2.331 s · changed prime 2.340 s · A repeated 2.331 s wall",
+            "covers": "The samples alone took 16.39 s wall and 16.09 s CPU in a separate process. With the 42 controls the process took 86.26 s wall and 85.19 s CPU, of it 72.531 s controls. Build apart.",
+            "outcome": "All 39,300 signed slots equal at every sample. 41 of 42 controls, 42 of 43 after the declared amendment. No master value"
+          },
+          {
             "what": "Triangle reduction at five modular samples, new method",
             "kind": "Reduction in modular arithmetic, no integral values",
             "process": "One process on one core, five samples in a row: A, B, A with changed d, A with a changed prime, A repeated",
@@ -106111,7 +106137,7 @@
             "setup": "Shared once, about 0.99 s: reading 0.11 s, hashing 0.244 s, structure 0.359 s, ordering 0.02 s, stopped symbolic attempt 0.258 s",
             "first": "A 3.615 s wall, with factorization 0.606 s and the 657 solves 0.725 s",
             "warm": "B 3.139 s with factorization 0.539 s and solves 0.620 s · changed d 3.081 s · changed prime 3.288 s · A repeated 3.338 s",
-            "covers": "Each sample includes its own evaluation, checker setup, factorization, witness, solves, checks and direct requests. The whole process with its 30 controls took 20.474 s wall and 20.067 s CPU. A second process gave 0.698 s for the solves at A. Build apart. Not an end-to-end speed-up.",
+            "covers": "Each sample includes its own evaluation, checker setup, factorization, witness, solves, checks and direct requests. The whole process with its 30 controls took 20.474 s wall and 20.067 s CPU. The repeat was bit-identical. A second process gave 0.698 s for the solves at A. Build apart. Not an end-to-end speed-up.",
             "outcome": "All 657 residuals and 129 direct requests passed at every sample. 29 of 30 controls as planned. Diagnostic only, no master value"
           },
           {
@@ -106137,6 +106163,17 @@
             "outcome": "Two proved at A and B, three inconclusive under the caps, one control missed. No master value"
           },
           {
+            "what": "Three more triangle targets, exact in the dimension, events A and B",
+            "kind": "Exact reduction of single targets, no integral values",
+            "process": "One process on one core, A, B and A in reverse order",
+            "clock": "wall / CPU",
+            "setup": "Common setup about 2.0 s wall and 1.87 s CPU: reading, hashing, parsing and loading the checker",
+            "first": "All three at A 0.544 s wall, setup excluded",
+            "warm": "All three at B 0.622 s · A in reverse 0.519 s",
+            "covers": "The whole process took 3.691 s wall and 3.53 s CPU, decompression excluded. The 62 solution controls ran later in a separate program. Builds apart.",
+            "outcome": "Three proved at A and B, local only. No master value"
+          },
+          {
             "what": "One reference target, exact in the dimension, events A and B",
             "kind": "Exact reduction of one target, no integral values",
             "process": "Two separate processes on one core, A then B in each",
@@ -106148,6 +106185,17 @@
             "outcome": "Passed at both events. 46 of 50 master coefficients zero at each"
           },
           {
+            "what": "First singular block of the triangle system, near d = 4 and d = 6",
+            "kind": "Exact local pole analysis of one block in modular arithmetic, no integral values",
+            "process": "One process per centre on one core: d = 4, d = 6 and d = 4 again, each at events A and B and two primes",
+            "clock": "wall / CPU",
+            "setup": "Inside each time",
+            "first": "d = 4: 58.105 s wall and 57.457 s CPU, most of it controls",
+            "warm": "d = 6: 83.408 s and 81.361 s · d = 4 again: 60.040 s and 59.019 s",
+            "covers": "Each process covers both events, both primes and its checks. The three processes are never added. Build apart.",
+            "outcome": "Deepest inverse pole of order two at all eight settings, for this block only. No bound for the whole system"
+          },
+          {
             "what": "D107 leg, stricter transcript check at two fixed ε values",
             "kind": "Exact reduction and a stricter check, no integral values",
             "process": "One process per system, ε value and step on one core, reductions and checks run apart",
@@ -106156,7 +106204,7 @@
             "first": "Reductions at ε = 1/7: smaller system 8.381 s wall and 8.165 s CPU, larger 71.994 s and 69.728 s",
             "warm": "Reductions at ε = −3/11: smaller 8.382 s and 8.123 s, larger 87.829 s and 80.731 s · strict checks 20.936 s and 23.227 s for the smaller, 234.547 s and 254.898 s wall for the larger",
             "covers": "Reductions and strict checks are separate programs and are never added. Repeats and the 106 fault controls are timed apart. Build apart.",
-            "outcome": "All four accepted and 106 of 106 faults rejected. No transport, no values"
+            "outcome": "All four accepted with full ranks 2,319 and 6,185, and 106 of 106 faults rejected: 88 transcript edits, 14 system and 4 assembly faults. No transport, no values"
           },
           {
             "what": "D107 leg, exact reduction at two fixed ε values, original run",
@@ -106271,11 +106319,11 @@
             "text": "In 41 of 130 saved intervals of the second route, all of its negative entries (22 values and 19 derivatives), the lower bound is above the upper bound. Those intervals are empty as written. They stay recorded and were not repaired by sorting. A fresh export with exact signed endpoints replaces them for diagnostics only: 452 of 452 values at the top precision, and an independent exact checker passed 24,971 checks. A later enclosure with its own arithmetic overlaps it everywhere, but the frozen containment test failed in 72 comparisons with the first route and 12 with the second, the 12 being a subset of the 72. All misses are at values the export gives as single exact points. No transfer."
           },
           {
-            "topic": "Pentabubble lower block · updated",
+            "topic": "Pentabubble lower block · unchanged",
             "text": "On one leg of one crossing, 60 of 285 derivative targets (label, route and direction) now have exact witnesses from the original equations, up from 52, conditional on the stated integral conventions and on scaleless integrals vanishing. 35 newer local witnesses pass strict checks but add no target beyond the 60, and their producer saw earlier outputs before freezing, so they are not blind. 225 are missing, and several attempts were refused at their time caps. No rank, closure or transfer."
           },
           {
-            "topic": "Pentabubble leg at fixed ε · updated",
+            "topic": "Pentabubble leg at fixed ε · unchanged",
             "text": "Full rank on the closed segment from 0 to 1/8 of one leg holds only at ε = 1/7 and ε = −3/11, each checked separately. A stricter checker now rebuilds the equations itself, checks every step of the transcript and rejected all 106 fault controls, but it is a second implementation of the same conventions, not an independent derivation. A problem that vanishes at both values, or a rank drop at other ε, is not excluded. The first report's count stays corrected: 40 rejected fault tests, not the 44. Reduction and check clocks are separate. No transport, transfer or Laurent depth."
           },
           {
@@ -106284,7 +106332,7 @@
           },
           {
             "topic": "Shared triangle reduction · updated",
-            "text": "The original single factorization at event A, one modular sample at one prime and one dimension value, stays as recorded. The new method repeats the step at five samples, at events A and B, two dimension values and two primes, all passing, but they are still modular tests, not exact proofs. The symbolic fill plan stopped at its 250 million visit cap and was amended before the timed runs. The three fault tests missing last time now ran, and 29 of 30 controls behaved as planned, the one miss being a wrong expectation. Two input header hashes are unverified, checker and solver share the process, and no complete independent replay exists. Exact results hold for two of five chosen targets at events A and B only, three are inconclusive and one stale-event control was missed. No master value and no full rank in the dimension follow."
+            "text": "The original single factorization at event A stays as recorded, and the five samples of the previous update stay modular tests, not exact proofs, after the symbolic fill plan stopped at its 250 million visit cap and was amended, with 29 of 30 controls as planned, the one miss being a wrong expectation, after the three fault tests missing before had run, and two input header hashes unverified. A separately written validator now matches every signed slot at those samples, but it shares the process, the input bytes and the claim format with the solver, and one frozen control could not be built: 41 of 42, and 42 of 43 after a declared amendment. Grouping the six terms before one solve agrees with the term-by-term sum at eight modular settings and four returns at two events only. That agreement assumes the conditional zero of the 86 empty requests, uses shared code for all three routes and has independent numerator fits at only four of twelve primes per event, and the automatic success summary is incomplete, so its gates were inspected one by one. Exact results hold for all five chosen targets at events A and B only, from two separate studies, with the earlier stale-event miss kept and the newer study's controls added after its lock. Only the first singular block has a pole order, two near d = 4 and d = 6 at the sampled fields. No master value, Laurent coefficient, global pole bound or full rank in the dimension follows."
           },
           {
             "topic": "Synthetic versus physical · unchanged",
@@ -106299,11 +106347,11 @@
         "progress": [
           {
             "topic": "Methods · updated",
-            "text": "The triangle reduction now rebuilds one factorization per sample and reuses its structure, ordering and diagonal inverses for every request, instead of repeating the same inversions per solve. Checks compare every solution with the original equations, and a witness check compares the factors with the original rows. Modular samples stay diagnostics, and exact solutions are proven target by target."
+            "text": "The six triangle terms can now be summed before one shared solve of the transposed system, and the result matched the term-by-term sum and the contraction of all requests in a small modular sample. A separately written validator recomputes every signed master slot. The triangle reduction rebuilds one factorization per sample and reuses its structure, ordering and diagonal inverses. Modular samples stay diagnostics, and exact solutions are proven target by target."
           },
           {
             "topic": "Reduction (IBP) · updated",
-            "text": "Triangle terms: 657 modular solves at five samples, two events, two dimension values and two primes, and exact local results for two of five chosen targets at events A and B. Pentabubbles: one leg of D107 has full rank at two fixed ε values on its whole closed segment, now with a stricter transcript check, and the D108 lower block stays at 60 of 285 conditional targets. Derivatives still reduce to 19 master labels by two derivations that share their reduction code. No independent reduction and no kinematic formula yet."
+            "text": "Triangle terms: grouped and term-by-term solves agree at eight modular settings at two events, the five modular samples of the previous update passed an independent validator, and all five chosen targets have exact local results at events A and B. Pentabubbles, unchanged: one leg of D107 has full rank at two fixed ε values on its whole closed segment with a stricter transcript check, and the D108 lower block stays at 60 of 285 conditional targets. Derivatives still reduce to 19 master labels by two derivations that share their reduction code. No independent reduction and no kinematic formula yet."
           },
           {
             "topic": "Transport · unchanged",
@@ -106315,11 +106363,11 @@
           },
           {
             "topic": "Stability · updated",
-            "text": "The shared triangle factorization found a nonzero pivot in every row at all five new samples, with the fill found while factoring after the symbolic plan stopped at its cap. At the original single sample 24,167 pivots came from fill-in. The D107 leg uses the earlier repair of one pivot that vanished on the segment. The original cross-line chart selection failed at F. After tuning on the test set, a weighted partition made the two charts agree at F and its reverse. Three other fresh points were refused and strong deformations disagreed. Keeping every entry in double-double precision failed at all 24 sampled nodes."
+            "text": "For the first singular block of the triangle system, 4,138 equations, the deepest pole of its inverse is of order two near d = 4 and d = 6 at the sampled fields, and the other singular blocks are not checked. The shared triangle factorization found a nonzero pivot in every row at all five new samples, with the fill found while factoring after the symbolic plan stopped at its cap. At the original single sample 24,167 pivots came from fill-in. The D107 leg uses the earlier repair of one pivot that vanished on the segment. The original cross-line chart selection failed at F. After tuning on the test set, a weighted partition made the two charts agree at F and its reverse. Three other fresh points were refused and strong deformations disagreed. Keeping every entry in double-double precision failed at all 24 sampled nodes."
           },
           {
             "topic": "Timings · updated",
-            "text": "New single-core clocks for the triangle step with the new method, 3.1 to 3.6 s wall per sample including checks, for two exact local targets and for the stricter D107 check, with reductions and checks timed apart. The original-method clocks of the previous update stay as measured: 44.929 s wall for 657 requests at one event, the exact reference target 0.2 s for the changed event and the D107 leg 8 s and 64 to 66 s per ε. Single-core clocks for the differential matrices and the refused direct calls, and one resident process that runs 77 terms under one clock and refuses at every event. The 11-term q11 group timed over 14 events in one process, and a release replay of the same events that checks the rebuilt code. No 83- or 87-term measurement exists."
+            "text": "New separate one-core clocks for the grouped triangle check, with numerator runs in CPU apart from the shared solve, for the independent validator, for three more exact targets and for the first-block pole analysis. None is added to another. The new-method clocks of the previous update stay as measured, 3.1 to 3.6 s wall per sample including checks, as do the two exact targets and the stricter D107 check with reductions and checks timed apart. The original-method clocks of the previous update stay as measured: 44.929 s wall for 657 requests at one event, the exact reference target 0.2 s for the changed event and the D107 leg 8 s and 64 to 66 s per ε. Single-core clocks for the differential matrices and the refused direct calls, and one resident process that runs 77 terms under one clock and refuses at every event. The 11-term q11 group timed over 14 events in one process, and a release replay of the same events that checks the rebuilt code. No 83- or 87-term measurement exists."
           },
           {
             "topic": "Cost · unchanged",
@@ -106341,6 +106389,8 @@
           "The 77 of 87 refusal stays the lead. The ten missing terms are still the four pentabubbles and the six triangle terms, and none of the new reduction steps gives them a value.",
           "The original triangle method of the previous update stays as measured: 44.929 s wall and 43.528 s CPU at event A, with 40.245 s for its 657 solves. The new solve clocks, 0.725 s and 0.698 s for the same work at A, come from a different program and are not an end-to-end speed-up.",
           "The stops at the 250 million visit cap, the amended fill plan, the 29 of 30 control count, the two unverified header hashes, the missed stale-event control and the three inconclusive targets stay as recorded.",
+          "The earlier exact-target record stays: three targets inconclusive under its narrower degree bound, which was no disproof, and the missed stale-event control of the 3-row target. The newer study's 62 solution controls came after its results were locked and are not part of its locked run.",
+          "The independent validator's control counts stay as recorded, 41 of 42 in the original runs and 42 of 43 after the amendment, beside the 29 of 30 of the five-sample method. The grouped check's incomplete automatic summary, its shared code and its four independent fits per event stay as recorded.",
           "Counts unchanged: 2,935 / 4,482 graphs, nₗ⁰ 2,405 / 3,952 with 1,547 open, nₗ¹ 530 / 530 only at the archived fixed 500 GeV event. No new graph or bank credit. Born × two-loop and the one-loop square stay separate. Quark first, then gg."
         ]
       },
@@ -106848,6 +106898,51 @@
             "clock": "wall",
             "value": "20.936 s and 234.547 s, 23.227 s and 254.898 s",
             "outcome": "All four accepted, 106 faults rejected, no value"
+          },
+          {
+            "date": "2026-12-17",
+            "run": "Six triangle terms grouped",
+            "event": "A, B and A again, two primes, two d values",
+            "role": "Lift and shared solve in one process, numerator runs apart",
+            "clock": "wall",
+            "value": "2.928 to 3.292 s per setting, 38.675 s in all",
+            "outcome": "Same 50 signed coefficients by three routes, sample only, no value"
+          },
+          {
+            "date": "2026-12-17",
+            "run": "Triangle numerators",
+            "event": "A, B and A again",
+            "role": "Fresh numerator runs, preparation included, separate from the solve",
+            "clock": "CPU",
+            "value": "13.918 s, 13.520 s and 13.034 s",
+            "outcome": "Diagnostic only, no value"
+          },
+          {
+            "date": "2026-12-17",
+            "run": "Triangle validator",
+            "event": "A, B, changed d, changed prime, A again",
+            "role": "Independent validator, samples only, controls apart",
+            "clock": "wall",
+            "value": "16.39 s in all, 2.298 to 2.367 s per sample",
+            "outcome": "All slots equal, 41 of 42 and 42 of 43 controls, no value"
+          },
+          {
+            "date": "2026-12-17",
+            "run": "Three more triangle targets",
+            "event": "A, B and A in reverse",
+            "role": "Exact in the dimension, one process, setup about 2.0 s separate",
+            "clock": "wall",
+            "value": "0.544 s, 0.622 s and 0.519 s",
+            "outcome": "Three proved, local only, no master value"
+          },
+          {
+            "date": "2026-12-17",
+            "run": "First triangle block poles",
+            "event": "d = 4, d = 6 and d = 4 again",
+            "role": "One block, both events and primes per process, controls inside",
+            "clock": "wall",
+            "value": "58.105 s, 83.408 s and 60.040 s",
+            "outcome": "Pole order two at the sampled fields, no global bound"
           }
         ],
         "scope": "Earlier per-graph and per-event history of the counts is in the graph history below. 2,935 / 4,482 graphs unchanged. No timing moves a status or a count."
