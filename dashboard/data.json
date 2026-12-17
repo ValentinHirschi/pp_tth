@@ -2,8 +2,8 @@
   "schema_version": 1,
   "snapshot": {
     "date": "2026-12-17",
-    "timestamp": "2026-12-17T00:08:15Z",
-    "revision": "4d1f13b4c73a4d4a6d9aa9acdd90da062c70a900",
+    "timestamp": "2026-12-17T02:19:35Z",
+    "revision": "a41bf4ebf5297ff64d41cb3cdf29c41241d8809a",
     "repository": "https://github.com/ValentinHirschi/pp_tth",
     "scope": "Finite NNLO double-virtual QCD contribution to gg and qq̄ → tt̄H, resolved by nₗ with one massive top. The physical five-flavour result weights the constant, linear and quadratic coefficients by 1, 5 and 25. Coverage refers to the stated events and schemes."
   },
@@ -46039,6 +46039,34 @@
       "url": "https://github.com/ValentinHirschi/pp_tth/blob/4d1f13b4c73a4d4a6d9aa9acdd90da062c70a900/benchmarks/qqbar-nl1-livered/crossline8/README.md",
       "revision": "4d1f13b4c73a4d4a6d9aa9acdd90da062c70a900",
       "date": "2026-12-17"
+    },
+    {
+      "id": "q11-readme",
+      "title": "q11 README · q q̄ nₗ¹ physical 11-term group (D042 … D158, closed massless quark loop on the s-channel gluon with the one-loop top current) at any exact event with mₜ = 173.3 GeV and m_H = 125 GeV: bare, status always diagnostic",
+      "url": "https://github.com/ValentinHirschi/pp_tth/blob/8e1c17005faec2f2791c150f82e3f596b96d0bd5/benchmarks/qqbar-nl1-livered/q11/README.md",
+      "revision": "8e1c17005faec2f2791c150f82e3f596b96d0bd5",
+      "date": "2026-12-17"
+    },
+    {
+      "id": "q44-readme",
+      "title": "q44 README · q q̄ nₗ¹ q36 and mixed8 roles (44 of the 87 terms) at exact events with mₜ = 173.3 GeV and m_H = 125 GeV: bare, diagnostic, nothing validated",
+      "url": "https://github.com/ValentinHirschi/pp_tth/blob/2e69d54be8e02a0a99f2808facb3a92534363568/benchmarks/qqbar-nl1-livered/q44/README.md",
+      "revision": "2e69d54be8e02a0a99f2808facb3a92534363568",
+      "date": "2026-12-17"
+    },
+    {
+      "id": "lower-readme",
+      "title": "Lower-order README · q q̄ nₗ¹ lower-order pieces at any event with mₜ = 173.3 GeV and m_H = 125 GeV: pole predictions, UV additions, minimal IR subtraction, the nₗ¹ one-loop squares and the hard cross; no two-loop amplitude; diagnostic",
+      "url": "https://github.com/ValentinHirschi/pp_tth/blob/84482b78a10a46ba3ba49d813f04de9b97a8824c/benchmarks/qqbar-nl1-livered/lower/README.md",
+      "revision": "84482b78a10a46ba3ba49d813f04de9b97a8824c",
+      "date": "2026-12-17"
+    },
+    {
+      "id": "finalize-readme",
+      "title": "Finalizer 0.5.2 README · q q̄ nₗ¹ finalizer: combines the eight role packets of all 87 terms with one lower-order record into the bare and renormalised interference, pole residuals and the finite hard result; refuses incomplete sets; diagnostic",
+      "url": "https://github.com/ValentinHirschi/pp_tth/blob/a41bf4ebf5297ff64d41cb3cdf29c41241d8809a/benchmarks/qqbar-nl1-livered/finalize/README.md",
+      "revision": "a41bf4ebf5297ff64d41cb3cdf29c41241d8809a",
+      "date": "2026-12-17"
     }
   ],
   "remaining": {
@@ -77883,7 +77911,7 @@
                 "name": "D0517",
                 "generation_set": "pp_tth::two_loop::inventory::generate_full_gg(tt_h_model(), 5, FullGrouping::Labelled) [= cargo example two_loop_family_inventory gg 5 OUT full-labelled]; display name in this set",
                 "why": "one of the 8 non-planar massless crossed vertices (chains [2, 2, 2], no ghost trace), moved here from the non-planar family by the audit",
-                "drawn": false
+                "drawn": true
               }
             ],
             "sources": [
@@ -83210,21 +83238,21 @@
                 "name": "D471",
                 "generation_set": "pp_tth generate_qcd(Qqbar, loops=2, light=[d]) without the FermionLoopCountRange(1,2) filter of generate_flavours (same SelfEnergy and coupling-order filters, fixed labels, HEPKit cd79757a); example qqbar_full_inventory 1 OUT.json on origin/main a78e039 plus a short patch; display names are those of this 728-graph generation set (stable ids are generation independent)",
                 "why": "8 distinct denominators; Higgs inside a loop; loops on light and top lines; colour CF2+CFCA+CA2",
-                "drawn": false
+                "drawn": true
               },
               {
                 "id": "807ef67117aa27a17a7473cf879b6348",
                 "name": "D403",
                 "generation_set": "pp_tth generate_qcd(Qqbar, loops=2, light=[d]) without the FermionLoopCountRange(1,2) filter of generate_flavours (same SelfEnergy and coupling-order filters, fixed labels, HEPKit cd79757a); example qqbar_full_inventory 1 OUT.json on origin/main a78e039 plus a short patch; display names are those of this 728-graph generation set (stable ids are generation independent)",
                 "why": "6 distinct denominators; colour CF2+CFCA+CA2",
-                "drawn": false
+                "drawn": true
               },
               {
                 "id": "bf1649cebcb481fdba73508e3c3b4590",
                 "name": "D129",
                 "generation_set": "pp_tth generate_qcd(Qqbar, loops=2, light=[d]) without the FermionLoopCountRange(1,2) filter of generate_flavours (same SelfEnergy and coupling-order filters, fixed labels, HEPKit cd79757a); example qqbar_full_inventory 1 OUT.json on origin/main a78e039 plus a short patch; display names are those of this 728-graph generation set (stable ids are generation independent)",
                 "why": "6 distinct denominators; identically zero colour (exact zero); colour zero",
-                "drawn": false
+                "drawn": true
               }
             ],
             "sources": [
@@ -84338,21 +84366,21 @@
                 "name": "D143",
                 "generation_set": "pp_tth generate_qcd(Qqbar, loops=2, light=[d]) without the FermionLoopCountRange(1,2) filter of generate_flavours (same SelfEnergy and coupling-order filters, fixed labels, HEPKit cd79757a); example qqbar_full_inventory 1 OUT.json on origin/main a78e039 plus a short patch; display names are those of this 728-graph generation set (stable ids are generation independent)",
                 "why": "8 distinct denominators; Higgs inside a loop; loops on light and top lines; colour CFCA+CA2",
-                "drawn": false
+                "drawn": true
               },
               {
                 "id": "aaf1843a2ac6969a2ce6924345b5e595",
                 "name": "D057",
                 "generation_set": "pp_tth generate_qcd(Qqbar, loops=2, light=[d]) without the FermionLoopCountRange(1,2) filter of generate_flavours (same SelfEnergy and coupling-order filters, fixed labels, HEPKit cd79757a); example qqbar_full_inventory 1 OUT.json on origin/main a78e039 plus a short patch; display names are those of this 728-graph generation set (stable ids are generation independent)",
                 "why": "6 distinct denominators; loops on light and top lines; ghost loop; colour CFCA+CA2",
-                "drawn": false
+                "drawn": true
               },
               {
                 "id": "9bffbbda8d802ee41aecd343ad72d567",
                 "name": "D053",
                 "generation_set": "pp_tth generate_qcd(Qqbar, loops=2, light=[d]) without the FermionLoopCountRange(1,2) filter of generate_flavours (same SelfEnergy and coupling-order filters, fixed labels, HEPKit cd79757a); example qqbar_full_inventory 1 OUT.json on origin/main a78e039 plus a short patch; display names are those of this 728-graph generation set (stable ids are generation independent)",
                 "why": "7 distinct denominators; Higgs inside a loop; loops on light and top lines; ghost loop; colour CFCA+CA2",
-                "drawn": false
+                "drawn": true
               }
             ],
             "sources": [
@@ -85858,21 +85886,21 @@
                 "name": "D016",
                 "generation_set": "pp_tth generate_qcd(Qqbar, loops=2, light=[d]) without the FermionLoopCountRange(1,2) filter of generate_flavours (same SelfEnergy and coupling-order filters, fixed labels, HEPKit cd79757a); example qqbar_full_inventory 1 OUT.json on origin/main a78e039 plus a short patch; display names are those of this 728-graph generation set (stable ids are generation independent)",
                 "why": "7 distinct denominators; Higgs inside a loop; ghost loop; colour CA2",
-                "drawn": false
+                "drawn": true
               },
               {
                 "id": "2af4c2878625f171a9443c588b202d80",
                 "name": "D077",
                 "generation_set": "pp_tth generate_qcd(Qqbar, loops=2, light=[d]) without the FermionLoopCountRange(1,2) filter of generate_flavours (same SelfEnergy and coupling-order filters, fixed labels, HEPKit cd79757a); example qqbar_full_inventory 1 OUT.json on origin/main a78e039 plus a short patch; display names are those of this 728-graph generation set (stable ids are generation independent)",
                 "why": "4 distinct denominators; ghost loop; colour CFCA",
-                "drawn": false
+                "drawn": true
               },
               {
                 "id": "204bfc12c61833505fe5d6f6d5e4acd7",
                 "name": "D017",
                 "generation_set": "pp_tth generate_qcd(Qqbar, loops=2, light=[d]) without the FermionLoopCountRange(1,2) filter of generate_flavours (same SelfEnergy and coupling-order filters, fixed labels, HEPKit cd79757a); example qqbar_full_inventory 1 OUT.json on origin/main a78e039 plus a short patch; display names are those of this 728-graph generation set (stable ids are generation independent)",
                 "why": "7 distinct denominators; Higgs inside a loop; ghost loop; colour CA2",
-                "drawn": false
+                "drawn": true
               }
             ],
             "sources": [
@@ -87119,21 +87147,21 @@
                 "name": "D145",
                 "generation_set": "pp_tth generate_qcd(Qqbar, loops=2, light=[d]) without the FermionLoopCountRange(1,2) filter of generate_flavours (same SelfEnergy and coupling-order filters, fixed labels, HEPKit cd79757a); example qqbar_full_inventory 1 OUT.json on origin/main a78e039 plus a short patch; display names are those of this 728-graph generation set (stable ids are generation independent)",
                 "why": "7 distinct denominators; Higgs inside a loop; loops on light and top lines; spine Vq1-NA|T1; colour CA2",
-                "drawn": false
+                "drawn": true
               },
               {
                 "id": "3f2667b91397eef9e70e799cb5d64e44",
                 "name": "D003",
                 "generation_set": "pp_tth generate_qcd(Qqbar, loops=2, light=[d]) without the FermionLoopCountRange(1,2) filter of generate_flavours (same SelfEnergy and coupling-order filters, fixed labels, HEPKit cd79757a); example qqbar_full_inventory 1 OUT.json on origin/main a78e039 plus a short patch; display names are those of this 728-graph generation set (stable ids are generation independent)",
                 "why": "4 distinct denominators; ghost loop; spine Vq0|Bgh|Bgh|T0:H@t; colour CA2",
-                "drawn": false
+                "drawn": true
               },
               {
                 "id": "ba0d1179ff2900ec56206b06ef1bc9f3",
                 "name": "D034",
                 "generation_set": "pp_tth generate_qcd(Qqbar, loops=2, light=[d]) without the FermionLoopCountRange(1,2) filter of generate_flavours (same SelfEnergy and coupling-order filters, fixed labels, HEPKit cd79757a); example qqbar_full_inventory 1 OUT.json on origin/main a78e039 plus a short patch; display names are those of this 728-graph generation set (stable ids are generation independent)",
                 "why": "6 distinct denominators; Higgs inside a loop; ghost loop; spine Vq0|Bgh|T1; colour CA2",
-                "drawn": false
+                "drawn": true
               }
             ],
             "sources": [
@@ -87723,21 +87751,21 @@
                 "name": "D012",
                 "generation_set": "pp_tth generate_qcd(Qqbar, loops=2, light=[d]) without the FermionLoopCountRange(1,2) filter of generate_flavours (same SelfEnergy and coupling-order filters, fixed labels, HEPKit cd79757a); example qqbar_full_inventory 1 OUT.json on origin/main a78e039 plus a short patch; display names are those of this 728-graph generation set (stable ids are generation independent)",
                 "why": "6 distinct denominators; ghost loop; colour CA2",
-                "drawn": false
+                "drawn": true
               },
               {
                 "id": "dddbe9477753f7a5a0128a84963a9a00",
                 "name": "D028",
                 "generation_set": "pp_tth generate_qcd(Qqbar, loops=2, light=[d]) without the FermionLoopCountRange(1,2) filter of generate_flavours (same SelfEnergy and coupling-order filters, fixed labels, HEPKit cd79757a); example qqbar_full_inventory 1 OUT.json on origin/main a78e039 plus a short patch; display names are those of this 728-graph generation set (stable ids are generation independent)",
                 "why": "5 distinct denominators; ghost loop; colour CA2",
-                "drawn": false
+                "drawn": true
               },
               {
                 "id": "113bc1cd173cb2eb8202fd4b7256e5b6",
                 "name": "D013",
                 "generation_set": "pp_tth generate_qcd(Qqbar, loops=2, light=[d]) without the FermionLoopCountRange(1,2) filter of generate_flavours (same SelfEnergy and coupling-order filters, fixed labels, HEPKit cd79757a); example qqbar_full_inventory 1 OUT.json on origin/main a78e039 plus a short patch; display names are those of this 728-graph generation set (stable ids are generation independent)",
                 "why": "6 distinct denominators; ghost loop; colour CA2",
-                "drawn": false
+                "drawn": true
               }
             ],
             "sources": [
@@ -88276,21 +88304,21 @@
                 "name": "D002",
                 "generation_set": "pp_tth generate_qcd(Qqbar, loops=2, light=[d]) without the FermionLoopCountRange(1,2) filter of generate_flavours (same SelfEnergy and coupling-order filters, fixed labels, HEPKit cd79757a); example qqbar_full_inventory 1 OUT.json on origin/main a78e039 plus a short patch; display names are those of this 728-graph generation set (stable ids are generation independent)",
                 "why": "5 distinct denominators; ghost loop; colour CA2",
-                "drawn": false
+                "drawn": true
               },
               {
                 "id": "929635f35ba0665dd667e7adb71fe07c",
                 "name": "D376",
                 "generation_set": "pp_tth generate_qcd(Qqbar, loops=2, light=[d]) without the FermionLoopCountRange(1,2) filter of generate_flavours (same SelfEnergy and coupling-order filters, fixed labels, HEPKit cd79757a); example qqbar_full_inventory 1 OUT.json on origin/main a78e039 plus a short patch; display names are those of this 728-graph generation set (stable ids are generation independent)",
                 "why": "3 distinct denominators; colour CA2",
-                "drawn": false
+                "drawn": true
               },
               {
                 "id": "d618e83aa5cd231a1b5f4f3437954b51",
                 "name": "D043",
                 "generation_set": "pp_tth generate_qcd(Qqbar, loops=2, light=[d]) without the FermionLoopCountRange(1,2) filter of generate_flavours (same SelfEnergy and coupling-order filters, fixed labels, HEPKit cd79757a); example qqbar_full_inventory 1 OUT.json on origin/main a78e039 plus a short patch; display names are those of this 728-graph generation set (stable ids are generation independent)",
                 "why": "3 distinct denominators; ghost loop; proven scaleless (exact zero); colour CA2",
-                "drawn": false
+                "drawn": true
               }
             ],
             "sources": [
@@ -89558,29 +89586,15 @@
         ]
       }
     ],
-    "missing_drawings": {
-      "reason": "No validated drawing yet. The q qbar n_l^0 pure-gauge graphs come from a generation without the closed-fermion-loop filter, which the HEPKit drawing tool cannot reproduce yet; gg n_l^0 graph D0517 joined its family after the drawings were made. No drawing is shown rather than an unvalidated one.",
-      "graphs": [
-        "10851fb7284eb8f0a89fadfcbaad5c2d",
-        "113bc1cd173cb2eb8202fd4b7256e5b6",
-        "204bfc12c61833505fe5d6f6d5e4acd7",
-        "2af4c2878625f171a9443c588b202d80",
-        "3f2667b91397eef9e70e799cb5d64e44",
-        "48bce2fc3fd5a56fab5cbdb45abc0ec2",
-        "5f6eb7ccef471f947521d3b102b55abb",
-        "711365c70b41c7b84722f31e53275a83",
-        "7fc6997c4585b76d5d7bf9ed0bf93404",
-        "807ef67117aa27a17a7473cf879b6348",
-        "929635f35ba0665dd667e7adb71fe07c",
-        "9bffbbda8d802ee41aecd343ad72d567",
-        "aaf1843a2ac6969a2ce6924345b5e595",
-        "ba0d1179ff2900ec56206b06ef1bc9f3",
-        "bf1649cebcb481fdba73508e3c3b4590",
-        "d618e83aa5cd231a1b5f4f3437954b51",
-        "dbf615af88be56e714a5c93dc60fa49a",
-        "dddbe9477753f7a5a0128a84963a9a00",
-        "f6b48e38ca248044f075524690b9c4a3"
-      ]
+    "missing_drawings": null,
+    "drawing_slots": {
+      "slots": 148,
+      "cell_slots": 49,
+      "maximal_slots": 99,
+      "representative_positions": 215,
+      "distinct_graphs": 214,
+      "added": 117,
+      "statement": "HEPKit drawings of the representative graphs of every family slot: 49 cell families and 99 maximal integral families, 215 representative positions, 214 distinct graphs. 117 drawings were added on 17 Dec 2026 from the reviewed HEPKit drawing set (98 maximal-family representatives, gg nₗ⁰ D0517 and the 18 q q̄ nₗ⁰ pure-gauge representatives); each was generated by stable id, re-imported into HEPKit and checked as listed. 97 earlier drawings are unchanged; 14 of them were revalidated by a byte-identical regeneration. No representative was changed and no substitute or hand drawing was used."
     },
     "families": {
       "as_of": {
@@ -90004,7 +90018,8 @@
           "representative_graph": {
             "id": "0aa3a6ba443c65d3ac77a6526addcbc4",
             "name": "D0117",
-            "cell": "gg-two_loop_born-0"
+            "cell": "gg-two_loop_born-0",
+            "drawn": true
           },
           "inventory_families": {
             "gg-two_loop_born-0": {
@@ -90208,7 +90223,8 @@
           "representative_graph": {
             "id": "02c628b5ca4d4bf27aa676cf5da4bedb",
             "name": "D0818",
-            "cell": "gg-two_loop_born-0"
+            "cell": "gg-two_loop_born-0",
+            "drawn": true
           },
           "inventory_families": {
             "gg-two_loop_born-0": {
@@ -90448,7 +90464,8 @@
           "representative_graph": {
             "id": "7175fe6be7272316294876c520c0f11b",
             "name": "D0760",
-            "cell": "gg-two_loop_born-0"
+            "cell": "gg-two_loop_born-0",
+            "drawn": true
           },
           "inventory_families": {
             "gg-two_loop_born-0": {
@@ -90580,7 +90597,8 @@
           "representative_graph": {
             "id": "ac27d55dfd571365fa61c1704963bfb6",
             "name": "D1348",
-            "cell": "gg-two_loop_born-0"
+            "cell": "gg-two_loop_born-0",
+            "drawn": true
           },
           "inventory_families": {
             "gg-two_loop_born-0": {
@@ -90792,7 +90810,8 @@
           "representative_graph": {
             "id": "125b0622b620004b53bb2fe879f7e3a4",
             "name": "D1294",
-            "cell": "gg-two_loop_born-0"
+            "cell": "gg-two_loop_born-0",
+            "drawn": true
           },
           "inventory_families": {
             "gg-two_loop_born-0": {
@@ -90959,7 +90978,8 @@
           "representative_graph": {
             "id": "55e36e409e242e1619bf3f3e84b327bf",
             "name": "D2814",
-            "cell": "gg-two_loop_born-0"
+            "cell": "gg-two_loop_born-0",
+            "drawn": true
           },
           "inventory_families": {
             "gg-two_loop_born-0": {
@@ -91087,7 +91107,8 @@
           "representative_graph": {
             "id": "555d2e9af544e93002cc817050d2e5b1",
             "name": "D0747",
-            "cell": "gg-two_loop_born-0"
+            "cell": "gg-two_loop_born-0",
+            "drawn": true
           },
           "inventory_families": {
             "gg-two_loop_born-0": {
@@ -91251,7 +91272,8 @@
           "representative_graph": {
             "id": "2d6c8006b5e0a32cbea57de2a51a7f85",
             "name": "D0753",
-            "cell": "gg-two_loop_born-0"
+            "cell": "gg-two_loop_born-0",
+            "drawn": true
           },
           "inventory_families": {
             "gg-two_loop_born-0": {
@@ -91350,7 +91372,8 @@
           "representative_graph": {
             "id": "2a3cef5ad0f029378d6919e575abdcc4",
             "name": "D1325",
-            "cell": "gg-two_loop_born-0"
+            "cell": "gg-two_loop_born-0",
+            "drawn": true
           },
           "inventory_families": {
             "gg-two_loop_born-0": {
@@ -91526,7 +91549,8 @@
           "representative_graph": {
             "id": "06f70caddb1471f5312a43d0c146c4fc",
             "name": "D2855",
-            "cell": "gg-two_loop_born-0"
+            "cell": "gg-two_loop_born-0",
+            "drawn": true
           },
           "inventory_families": {
             "gg-two_loop_born-0": {
@@ -91626,7 +91650,8 @@
           "representative_graph": {
             "id": "445615a1cd3a854290ea77d0a5b4a71f",
             "name": "D3158",
-            "cell": "gg-two_loop_born-0"
+            "cell": "gg-two_loop_born-0",
+            "drawn": true
           },
           "inventory_families": {
             "gg-two_loop_born-0": {
@@ -91711,7 +91736,8 @@
           "representative_graph": {
             "id": "421c81874d3ccd85bc9cc11824cf71c2",
             "name": "D1416",
-            "cell": "gg-two_loop_born-0"
+            "cell": "gg-two_loop_born-0",
+            "drawn": true
           },
           "inventory_families": {
             "gg-two_loop_born-0": {
@@ -91822,7 +91848,8 @@
           "representative_graph": {
             "id": "17172d1fdd1f7df510910a47a2ac53c2",
             "name": "D1413",
-            "cell": "gg-two_loop_born-0"
+            "cell": "gg-two_loop_born-0",
+            "drawn": true
           },
           "inventory_families": {
             "gg-two_loop_born-0": {
@@ -91943,7 +91970,8 @@
           "representative_graph": {
             "id": "15c3f922811560a0ba6b74ce531d09f9",
             "name": "D3072",
-            "cell": "gg-two_loop_born-0"
+            "cell": "gg-two_loop_born-0",
+            "drawn": true
           },
           "inventory_families": {
             "gg-two_loop_born-0": {
@@ -92033,7 +92061,8 @@
           "representative_graph": {
             "id": "003c21544e60f684a3180473e11bffad",
             "name": "D2807",
-            "cell": "gg-two_loop_born-0"
+            "cell": "gg-two_loop_born-0",
+            "drawn": true
           },
           "inventory_families": {
             "gg-two_loop_born-0": {
@@ -92131,7 +92160,8 @@
           "representative_graph": {
             "id": "25d187d432dd9c50cc5e282ab67d0f07",
             "name": "D4876",
-            "cell": "gg-two_loop_born-0"
+            "cell": "gg-two_loop_born-0",
+            "drawn": true
           },
           "inventory_families": {
             "gg-two_loop_born-0": {
@@ -92237,7 +92267,8 @@
           "representative_graph": {
             "id": "01c8bb80675f1df9cb47ee8fb1ec958e",
             "name": "D1291",
-            "cell": "gg-two_loop_born-0"
+            "cell": "gg-two_loop_born-0",
+            "drawn": true
           },
           "inventory_families": {
             "gg-two_loop_born-0": {
@@ -92339,7 +92370,8 @@
           "representative_graph": {
             "id": "3ef734f0dd70efb8f1f53bccfdf51e2d",
             "name": "D0743",
-            "cell": "gg-two_loop_born-0"
+            "cell": "gg-two_loop_born-0",
+            "drawn": true
           },
           "inventory_families": {
             "gg-two_loop_born-0": {
@@ -92474,7 +92506,8 @@
           "representative_graph": {
             "id": "203e14fed76eaa2820778d8b7d20e4c3",
             "name": "D1302",
-            "cell": "gg-two_loop_born-0"
+            "cell": "gg-two_loop_born-0",
+            "drawn": true
           },
           "inventory_families": {
             "gg-two_loop_born-0": {
@@ -92583,7 +92616,8 @@
           "representative_graph": {
             "id": "14a269aba2afb3e7243b83a7bfef8e5c",
             "name": "D1295",
-            "cell": "gg-two_loop_born-0"
+            "cell": "gg-two_loop_born-0",
+            "drawn": true
           },
           "inventory_families": {
             "gg-two_loop_born-0": {
@@ -92682,7 +92716,8 @@
           "representative_graph": {
             "id": "1e856f5d0931a3d38b6450e449552704",
             "name": "D4887",
-            "cell": "gg-two_loop_born-0"
+            "cell": "gg-two_loop_born-0",
+            "drawn": true
           },
           "inventory_families": {
             "gg-two_loop_born-0": {
@@ -92772,7 +92807,8 @@
           "representative_graph": {
             "id": "2274154c9f2b67e41aee45fcc732da29",
             "name": "D2861",
-            "cell": "gg-two_loop_born-0"
+            "cell": "gg-two_loop_born-0",
+            "drawn": true
           },
           "inventory_families": {
             "gg-two_loop_born-0": {
@@ -92871,7 +92907,8 @@
           "representative_graph": {
             "id": "0adae5cfc4ce14a53249b61f2082667e",
             "name": "D1423",
-            "cell": "gg-two_loop_born-0"
+            "cell": "gg-two_loop_born-0",
+            "drawn": true
           },
           "inventory_families": {
             "gg-two_loop_born-0": {
@@ -92996,7 +93033,8 @@
           "representative_graph": {
             "id": "1ad95987b4bd3bf19bd86e3ee352bfb6",
             "name": "D4849",
-            "cell": "gg-two_loop_born-0"
+            "cell": "gg-two_loop_born-0",
+            "drawn": true
           },
           "inventory_families": {
             "gg-two_loop_born-0": {
@@ -93092,7 +93130,8 @@
           "representative_graph": {
             "id": "2acbbbfa540a2d69cbcf7f6c3615d112",
             "name": "D4859",
-            "cell": "gg-two_loop_born-0"
+            "cell": "gg-two_loop_born-0",
+            "drawn": true
           },
           "inventory_families": {
             "gg-two_loop_born-0": {
@@ -93179,7 +93218,8 @@
           "representative_graph": {
             "id": "40c087c30f4b47608a7d7c6d8ea04ca1",
             "name": "D3118",
-            "cell": "gg-two_loop_born-0"
+            "cell": "gg-two_loop_born-0",
+            "drawn": true
           },
           "inventory_families": {
             "gg-two_loop_born-0": {
@@ -93262,7 +93302,8 @@
           "representative_graph": {
             "id": "1032f3af8ef011612adddc41e886bb26",
             "name": "D4826",
-            "cell": "gg-two_loop_born-0"
+            "cell": "gg-two_loop_born-0",
+            "drawn": true
           },
           "inventory_families": {
             "gg-two_loop_born-0": {
@@ -93355,7 +93396,8 @@
           "representative_graph": {
             "id": "0168bcd4af2b0ca3654dcd9f9a1a71b0",
             "name": "D4895",
-            "cell": "gg-two_loop_born-0"
+            "cell": "gg-two_loop_born-0",
+            "drawn": true
           },
           "inventory_families": {
             "gg-two_loop_born-0": {
@@ -93450,7 +93492,8 @@
           "representative_graph": {
             "id": "031adcff516cd72eac7459fb3bcd9385",
             "name": "D4975",
-            "cell": "gg-two_loop_born-0"
+            "cell": "gg-two_loop_born-0",
+            "drawn": true
           },
           "inventory_families": {
             "gg-two_loop_born-0": {
@@ -93536,7 +93579,8 @@
           "representative_graph": {
             "id": "3e731679bcf25eb90edf0bed944336ae",
             "name": "D4869",
-            "cell": "gg-two_loop_born-0"
+            "cell": "gg-two_loop_born-0",
+            "drawn": true
           },
           "inventory_families": {
             "gg-two_loop_born-0": {
@@ -93629,7 +93673,8 @@
           "representative_graph": {
             "id": "09c3dded3eda1450608f91df66ab2bdd",
             "name": "D0742",
-            "cell": "gg-two_loop_born-0"
+            "cell": "gg-two_loop_born-0",
+            "drawn": true
           },
           "inventory_families": {
             "gg-two_loop_born-0": {
@@ -93729,7 +93774,8 @@
           "representative_graph": {
             "id": "17091bd6e13266fbabfad4be08f5f990",
             "name": "D1498",
-            "cell": "gg-two_loop_born-0"
+            "cell": "gg-two_loop_born-0",
+            "drawn": true
           },
           "inventory_families": {
             "gg-two_loop_born-0": {
@@ -93850,7 +93896,8 @@
           "representative_graph": {
             "id": "87e0a8188539c14c5d23fe64044435d5",
             "name": "D3149",
-            "cell": "gg-two_loop_born-0"
+            "cell": "gg-two_loop_born-0",
+            "drawn": true
           },
           "inventory_families": {
             "gg-two_loop_born-0": {
@@ -93939,7 +93986,8 @@
           "representative_graph": {
             "id": "bb937803de82f81920188d06dd7281be",
             "name": "D1349",
-            "cell": "gg-two_loop_born-0"
+            "cell": "gg-two_loop_born-0",
+            "drawn": true
           },
           "inventory_families": {
             "gg-two_loop_born-0": {
@@ -94036,7 +94084,8 @@
           "representative_graph": {
             "id": "349fa6ddfff5292bd03bbcc3e6f2c528",
             "name": "D1412",
-            "cell": "gg-two_loop_born-0"
+            "cell": "gg-two_loop_born-0",
+            "drawn": true
           },
           "inventory_families": {
             "gg-two_loop_born-0": {
@@ -94135,7 +94184,8 @@
           "representative_graph": {
             "id": "68ce0b5dc2b778566abaf351c3c025e3",
             "name": "D3156",
-            "cell": "gg-two_loop_born-0"
+            "cell": "gg-two_loop_born-0",
+            "drawn": true
           },
           "inventory_families": {
             "gg-two_loop_born-0": {
@@ -94220,7 +94270,8 @@
           "representative_graph": {
             "id": "25b09586eb31eddfbbeed4c6d8b0bbf8",
             "name": "D1507",
-            "cell": "gg-two_loop_born-0"
+            "cell": "gg-two_loop_born-0",
+            "drawn": true
           },
           "inventory_families": {
             "gg-two_loop_born-0": {
@@ -94304,7 +94355,8 @@
           "representative_graph": {
             "id": "4e4d15af0660fc0e0cae7554cb8626cb",
             "name": "D3089",
-            "cell": "gg-two_loop_born-0"
+            "cell": "gg-two_loop_born-0",
+            "drawn": true
           },
           "inventory_families": {
             "gg-two_loop_born-0": {
@@ -94399,7 +94451,8 @@
           "representative_graph": {
             "id": "1c02639ac12451ce338eedac354298a5",
             "name": "D4915",
-            "cell": "gg-two_loop_born-0"
+            "cell": "gg-two_loop_born-0",
+            "drawn": true
           },
           "inventory_families": {
             "gg-two_loop_born-0": {
@@ -94508,7 +94561,8 @@
           "representative_graph": {
             "id": "164bc4b2279a1ecd467b08e95dc914f2",
             "name": "D4913",
-            "cell": "gg-two_loop_born-0"
+            "cell": "gg-two_loop_born-0",
+            "drawn": true
           },
           "inventory_families": {
             "gg-two_loop_born-0": {
@@ -94598,7 +94652,8 @@
           "representative_graph": {
             "id": "0539c1bb02e2f4615c3c420ba134adb0",
             "name": "D2829",
-            "cell": "gg-two_loop_born-0"
+            "cell": "gg-two_loop_born-0",
+            "drawn": true
           },
           "inventory_families": {
             "gg-two_loop_born-0": {
@@ -94704,7 +94759,8 @@
           "representative_graph": {
             "id": "6b32c4fe280118e82d99891cc9343a55",
             "name": "D3332",
-            "cell": "gg-two_loop_born-0"
+            "cell": "gg-two_loop_born-0",
+            "drawn": true
           },
           "inventory_families": {
             "gg-two_loop_born-0": {
@@ -94801,7 +94857,8 @@
           "representative_graph": {
             "id": "383a32c0fce827671c8764d9e244b1bc",
             "name": "D1299",
-            "cell": "gg-two_loop_born-0"
+            "cell": "gg-two_loop_born-0",
+            "drawn": true
           },
           "inventory_families": {
             "gg-two_loop_born-0": {
@@ -94887,7 +94944,8 @@
           "representative_graph": {
             "id": "47e7238a3961c11a274fc5369f86da3f",
             "name": "D0757",
-            "cell": "gg-two_loop_born-0"
+            "cell": "gg-two_loop_born-0",
+            "drawn": true
           },
           "inventory_families": {
             "gg-two_loop_born-0": {
@@ -95019,7 +95077,8 @@
           "representative_graph": {
             "id": "5f5775a102d91fb7244e7da743170114",
             "name": "D4837",
-            "cell": "gg-two_loop_born-0"
+            "cell": "gg-two_loop_born-0",
+            "drawn": true
           },
           "inventory_families": {
             "gg-two_loop_born-0": {
@@ -95108,7 +95167,8 @@
           "representative_graph": {
             "id": "2c054ccd5b8f6821b6de937b0169194e",
             "name": "D4799",
-            "cell": "gg-two_loop_born-0"
+            "cell": "gg-two_loop_born-0",
+            "drawn": true
           },
           "inventory_families": {
             "gg-two_loop_born-0": {
@@ -95193,7 +95253,8 @@
           "representative_graph": {
             "id": "7fd6b6966b16ffb31538699bc48463c8",
             "name": "D4848",
-            "cell": "gg-two_loop_born-0"
+            "cell": "gg-two_loop_born-0",
+            "drawn": true
           },
           "inventory_families": {
             "gg-two_loop_born-0": {
@@ -95313,7 +95374,8 @@
           "representative_graph": {
             "id": "564909dcc2caadf9567f4cd735d2e666",
             "name": "D4843",
-            "cell": "gg-two_loop_born-0"
+            "cell": "gg-two_loop_born-0",
+            "drawn": true
           },
           "inventory_families": {
             "gg-two_loop_born-0": {
@@ -95428,7 +95490,8 @@
           "representative_graph": {
             "id": "056944c8a7d9b97e27e31fa52c9b7ceb",
             "name": "D3365",
-            "cell": "gg-two_loop_born-0"
+            "cell": "gg-two_loop_born-0",
+            "drawn": true
           },
           "inventory_families": {
             "gg-two_loop_born-0": {
@@ -95525,7 +95588,8 @@
           "representative_graph": {
             "id": "3762c120444f18a8291835c92de73745",
             "name": "D3356",
-            "cell": "gg-two_loop_born-0"
+            "cell": "gg-two_loop_born-0",
+            "drawn": true
           },
           "inventory_families": {
             "gg-two_loop_born-0": {
@@ -95635,7 +95699,8 @@
           "representative_graph": {
             "id": "2584a75ebaed2b091674a1b352d9c472",
             "name": "D4781",
-            "cell": "gg-two_loop_born-0"
+            "cell": "gg-two_loop_born-0",
+            "drawn": true
           },
           "inventory_families": {
             "gg-two_loop_born-0": {
@@ -95724,7 +95789,8 @@
           "representative_graph": {
             "id": "13fc74d1af77b71eb263ada7e86ecdeb",
             "name": "D3340",
-            "cell": "gg-two_loop_born-0"
+            "cell": "gg-two_loop_born-0",
+            "drawn": true
           },
           "inventory_families": {
             "gg-two_loop_born-0": {
@@ -95807,7 +95873,8 @@
           "representative_graph": {
             "id": "2b954ed7a1c4dea2880487ba0334a0fb",
             "name": "D2821",
-            "cell": "gg-two_loop_born-0"
+            "cell": "gg-two_loop_born-0",
+            "drawn": true
           },
           "inventory_families": {
             "gg-two_loop_born-0": {
@@ -95906,7 +95973,8 @@
           "representative_graph": {
             "id": "513a1a214e03a528eb499c08bad16da9",
             "name": "D2874",
-            "cell": "gg-two_loop_born-0"
+            "cell": "gg-two_loop_born-0",
+            "drawn": true
           },
           "inventory_families": {
             "gg-two_loop_born-0": {
@@ -95991,7 +96059,8 @@
           "representative_graph": {
             "id": "68e989f7f01149db6184c328a74190ec",
             "name": "D1332",
-            "cell": "gg-two_loop_born-0"
+            "cell": "gg-two_loop_born-0",
+            "drawn": true
           },
           "inventory_families": {
             "gg-two_loop_born-0": {
@@ -96076,7 +96145,8 @@
           "representative_graph": {
             "id": "1c338696d080d1d43924afe7629f8f05",
             "name": "D3092",
-            "cell": "gg-two_loop_born-0"
+            "cell": "gg-two_loop_born-0",
+            "drawn": true
           },
           "inventory_families": {
             "gg-two_loop_born-0": {
@@ -96170,7 +96240,8 @@
           "representative_graph": {
             "id": "07f2fb9e479851fb488f0c9b0eaca3e4",
             "name": "D1292",
-            "cell": "gg-two_loop_born-0"
+            "cell": "gg-two_loop_born-0",
+            "drawn": true
           },
           "inventory_families": {
             "gg-two_loop_born-0": {
@@ -96258,7 +96329,8 @@
           "representative_graph": {
             "id": "20728a578ac77440aa7711fe269fb3b5",
             "name": "D3077",
-            "cell": "gg-two_loop_born-0"
+            "cell": "gg-two_loop_born-0",
+            "drawn": true
           },
           "inventory_families": {
             "gg-two_loop_born-0": {
@@ -96342,7 +96414,8 @@
           "representative_graph": {
             "id": "6d57d5442c8ea898bcb2d8d7ceefa90d",
             "name": "D3080",
-            "cell": "gg-two_loop_born-0"
+            "cell": "gg-two_loop_born-0",
+            "drawn": true
           },
           "inventory_families": {
             "gg-two_loop_born-0": {
@@ -96427,7 +96500,8 @@
           "representative_graph": {
             "id": "29f00850e1cdf7ad0c2a2e44e7fff806",
             "name": "D1514",
-            "cell": "gg-two_loop_born-0"
+            "cell": "gg-two_loop_born-0",
+            "drawn": true
           },
           "inventory_families": {
             "gg-two_loop_born-0": {
@@ -96510,7 +96584,8 @@
           "representative_graph": {
             "id": "247da7835ea031ed7c5e9b60f69f5e4e",
             "name": "D4909",
-            "cell": "gg-two_loop_born-0"
+            "cell": "gg-two_loop_born-0",
+            "drawn": true
           },
           "inventory_families": {
             "gg-two_loop_born-0": {
@@ -96593,7 +96668,8 @@
           "representative_graph": {
             "id": "297786d3520fdc8194f74b78356a505a",
             "name": "D4877",
-            "cell": "gg-two_loop_born-0"
+            "cell": "gg-two_loop_born-0",
+            "drawn": true
           },
           "inventory_families": {
             "gg-two_loop_born-0": {
@@ -96677,7 +96753,8 @@
           "representative_graph": {
             "id": "35d7317fee2bd71fa322206d45c6f9ec",
             "name": "D4914",
-            "cell": "gg-two_loop_born-0"
+            "cell": "gg-two_loop_born-0",
+            "drawn": true
           },
           "inventory_families": {
             "gg-two_loop_born-0": {
@@ -96760,7 +96837,8 @@
           "representative_graph": {
             "id": "0ad914df2d6157393d70eb794f92855e",
             "name": "D4993",
-            "cell": "gg-two_loop_born-0"
+            "cell": "gg-two_loop_born-0",
+            "drawn": true
           },
           "inventory_families": {
             "gg-two_loop_born-0": {
@@ -96843,7 +96921,8 @@
           "representative_graph": {
             "id": "18bbf69fddb9b200ce5996ec942ff245",
             "name": "D3338",
-            "cell": "gg-two_loop_born-0"
+            "cell": "gg-two_loop_born-0",
+            "drawn": true
           },
           "inventory_families": {
             "gg-two_loop_born-0": {
@@ -96927,7 +97006,8 @@
           "representative_graph": {
             "id": "315d7ce2c3d14bebbdf672f03070724c",
             "name": "D4801",
-            "cell": "gg-two_loop_born-0"
+            "cell": "gg-two_loop_born-0",
+            "drawn": true
           },
           "inventory_families": {
             "gg-two_loop_born-0": {
@@ -97011,7 +97091,8 @@
           "representative_graph": {
             "id": "4087f4630c9d88cf539456fcfa67a378",
             "name": "D1427",
-            "cell": "gg-two_loop_born-0"
+            "cell": "gg-two_loop_born-0",
+            "drawn": true
           },
           "inventory_families": {
             "gg-two_loop_born-0": {
@@ -97094,7 +97175,8 @@
           "representative_graph": {
             "id": "5826dae0f1aa94cf642ec5d629501808",
             "name": "D1512",
-            "cell": "gg-two_loop_born-0"
+            "cell": "gg-two_loop_born-0",
+            "drawn": true
           },
           "inventory_families": {
             "gg-two_loop_born-0": {
@@ -97177,7 +97259,8 @@
           "representative_graph": {
             "id": "29dba942d01043346c6018f987265a91",
             "name": "D2836",
-            "cell": "gg-two_loop_born-0"
+            "cell": "gg-two_loop_born-0",
+            "drawn": true
           },
           "inventory_families": {
             "gg-two_loop_born-0": {
@@ -97260,7 +97343,8 @@
           "representative_graph": {
             "id": "83258a68f5078465a7e8be6141a8eb8a",
             "name": "D4820",
-            "cell": "gg-two_loop_born-0"
+            "cell": "gg-two_loop_born-0",
+            "drawn": true
           },
           "inventory_families": {
             "gg-two_loop_born-0": {
@@ -97344,7 +97428,8 @@
           "representative_graph": {
             "id": "77fb8d076131f3f365e5fcc991f5c46c",
             "name": "D4780",
-            "cell": "gg-two_loop_born-0"
+            "cell": "gg-two_loop_born-0",
+            "drawn": true
           },
           "inventory_families": {
             "gg-two_loop_born-0": {
@@ -97428,7 +97513,8 @@
           "representative_graph": {
             "id": "204a437587d078504913ad0c47af1125",
             "name": "D3336",
-            "cell": "gg-two_loop_born-0"
+            "cell": "gg-two_loop_born-0",
+            "drawn": true
           },
           "inventory_families": {
             "gg-two_loop_born-0": {
@@ -97511,7 +97597,8 @@
           "representative_graph": {
             "id": "2674f32534187632a48cf058f132466b",
             "name": "D3079",
-            "cell": "gg-two_loop_born-0"
+            "cell": "gg-two_loop_born-0",
+            "drawn": true
           },
           "inventory_families": {
             "gg-two_loop_born-0": {
@@ -97604,7 +97691,8 @@
           "representative_graph": {
             "id": "38327d20e1960f761e3b85287a276875",
             "name": "D1346",
-            "cell": "gg-two_loop_born-0"
+            "cell": "gg-two_loop_born-0",
+            "drawn": true
           },
           "inventory_families": {
             "gg-two_loop_born-0": {
@@ -97690,7 +97778,8 @@
           "representative_graph": {
             "id": "04636b22027d20860450209367dee5cf",
             "name": "D2831",
-            "cell": "gg-two_loop_born-0"
+            "cell": "gg-two_loop_born-0",
+            "drawn": true
           },
           "inventory_families": {
             "gg-two_loop_born-0": {
@@ -97773,7 +97862,8 @@
           "representative_graph": {
             "id": "4c9acf3e98a9801442b323c1979acec3",
             "name": "D4888",
-            "cell": "gg-two_loop_born-0"
+            "cell": "gg-two_loop_born-0",
+            "drawn": true
           },
           "inventory_families": {
             "gg-two_loop_born-0": {
@@ -97856,7 +97946,8 @@
           "representative_graph": {
             "id": "2fb4da7c7c36e656335b9803b59466bb",
             "name": "D2826",
-            "cell": "gg-two_loop_born-0"
+            "cell": "gg-two_loop_born-0",
+            "drawn": true
           },
           "inventory_families": {
             "gg-two_loop_born-0": {
@@ -97940,7 +98031,8 @@
           "representative_graph": {
             "id": "09d4ac25d540c6290d26e9aa89919466",
             "name": "D4945",
-            "cell": "gg-two_loop_born-0"
+            "cell": "gg-two_loop_born-0",
+            "drawn": true
           },
           "inventory_families": {
             "gg-two_loop_born-0": {
@@ -98023,7 +98115,8 @@
           "representative_graph": {
             "id": "ab68b3e1e83c1a054eb893ab8e4c3ca2",
             "name": "D4966",
-            "cell": "gg-two_loop_born-0"
+            "cell": "gg-two_loop_born-0",
+            "drawn": true
           },
           "inventory_families": {
             "gg-two_loop_born-0": {
@@ -98106,7 +98199,8 @@
           "representative_graph": {
             "id": "162812db504500541a8d6f4ee34bff4d",
             "name": "D3137",
-            "cell": "gg-two_loop_born-0"
+            "cell": "gg-two_loop_born-0",
+            "drawn": true
           },
           "inventory_families": {
             "gg-two_loop_born-0": {
@@ -98189,7 +98283,8 @@
           "representative_graph": {
             "id": "1b25deab57538938dee610dcd9f5ec51",
             "name": "D3129",
-            "cell": "gg-two_loop_born-0"
+            "cell": "gg-two_loop_born-0",
+            "drawn": true
           },
           "inventory_families": {
             "gg-two_loop_born-0": {
@@ -98281,7 +98376,8 @@
           "representative_graph": {
             "id": "29fec7c818844149fd805d1bab419fea",
             "name": "D4903",
-            "cell": "gg-two_loop_born-0"
+            "cell": "gg-two_loop_born-0",
+            "drawn": true
           },
           "inventory_families": {
             "gg-two_loop_born-0": {
@@ -98376,7 +98472,8 @@
           "representative_graph": {
             "id": "2de1031b2ca412e6c7f499d50b37baf9",
             "name": "D4970",
-            "cell": "gg-two_loop_born-0"
+            "cell": "gg-two_loop_born-0",
+            "drawn": true
           },
           "inventory_families": {
             "gg-two_loop_born-0": {
@@ -98471,7 +98568,8 @@
           "representative_graph": {
             "id": "5052accdccd3b2b35a6e604fc9b0622c",
             "name": "D4920",
-            "cell": "gg-two_loop_born-0"
+            "cell": "gg-two_loop_born-0",
+            "drawn": true
           },
           "inventory_families": {
             "gg-two_loop_born-0": {
@@ -98557,7 +98655,8 @@
           "representative_graph": {
             "id": "5d6908d88fd471ec7cb9ca412a8f5cb5",
             "name": "D2837",
-            "cell": "gg-two_loop_born-0"
+            "cell": "gg-two_loop_born-0",
+            "drawn": true
           },
           "inventory_families": {
             "gg-two_loop_born-0": {
@@ -98640,7 +98739,8 @@
           "representative_graph": {
             "id": "0e22a6c0b05cab19a7b78904db25a226",
             "name": "D4881",
-            "cell": "gg-two_loop_born-0"
+            "cell": "gg-two_loop_born-0",
+            "drawn": true
           },
           "inventory_families": {
             "gg-two_loop_born-0": {
@@ -98732,7 +98832,8 @@
           "representative_graph": {
             "id": "0c4932865a36dba9eb9cd8473134a2b6",
             "name": "D4862",
-            "cell": "gg-two_loop_born-0"
+            "cell": "gg-two_loop_born-0",
+            "drawn": true
           },
           "inventory_families": {
             "gg-two_loop_born-0": {
@@ -98818,7 +98919,8 @@
           "representative_graph": {
             "id": "153ed303bffcddd0b0c4eba722303079",
             "name": "D2844",
-            "cell": "gg-two_loop_born-0"
+            "cell": "gg-two_loop_born-0",
+            "drawn": true
           },
           "inventory_families": {
             "gg-two_loop_born-0": {
@@ -98901,7 +99003,8 @@
           "representative_graph": {
             "id": "66ac40c47d130943f13ec24c254d1364",
             "name": "D4883",
-            "cell": "gg-two_loop_born-0"
+            "cell": "gg-two_loop_born-0",
+            "drawn": true
           },
           "inventory_families": {
             "gg-two_loop_born-0": {
@@ -98984,7 +99087,8 @@
           "representative_graph": {
             "id": "16e03ac07851a4cedb1e62df8d184761",
             "name": "D4965",
-            "cell": "gg-two_loop_born-0"
+            "cell": "gg-two_loop_born-0",
+            "drawn": true
           },
           "inventory_families": {
             "gg-two_loop_born-0": {
@@ -99067,7 +99171,8 @@
           "representative_graph": {
             "id": "2cb0ebfa13abdd33df672e7cd6ac52cc",
             "name": "D4932",
-            "cell": "gg-two_loop_born-0"
+            "cell": "gg-two_loop_born-0",
+            "drawn": true
           },
           "inventory_families": {
             "gg-two_loop_born-0": {
@@ -99150,7 +99255,8 @@
           "representative_graph": {
             "id": "076953011f3b51544162323d9d6e2731",
             "name": "D2846",
-            "cell": "gg-two_loop_born-0"
+            "cell": "gg-two_loop_born-0",
+            "drawn": true
           },
           "inventory_families": {
             "gg-two_loop_born-0": {
@@ -99233,7 +99339,8 @@
           "representative_graph": {
             "id": "b730a0607a55065a3027a8bd18601ec3",
             "name": "D2864",
-            "cell": "gg-two_loop_born-0"
+            "cell": "gg-two_loop_born-0",
+            "drawn": true
           },
           "inventory_families": {
             "gg-two_loop_born-0": {
@@ -99316,7 +99423,8 @@
           "representative_graph": {
             "id": "645c0c68dd1bf5dda5e78137a2fdf7c6",
             "name": "D4863",
-            "cell": "gg-two_loop_born-0"
+            "cell": "gg-two_loop_born-0",
+            "drawn": true
           },
           "inventory_families": {
             "gg-two_loop_born-0": {
@@ -99399,7 +99507,8 @@
           "representative_graph": {
             "id": "22d640df7c6c9f2bd00e30065e3a8990",
             "name": "D4989",
-            "cell": "gg-two_loop_born-0"
+            "cell": "gg-two_loop_born-0",
+            "drawn": true
           },
           "inventory_families": {
             "gg-two_loop_born-0": {
@@ -99482,7 +99591,8 @@
           "representative_graph": {
             "id": "ad84f10ac122ddab260e18bf7ccc6a0c",
             "name": "D1338",
-            "cell": "gg-two_loop_born-0"
+            "cell": "gg-two_loop_born-0",
+            "drawn": true
           },
           "inventory_families": {
             "gg-two_loop_born-0": {
@@ -99565,7 +99675,8 @@
           "representative_graph": {
             "id": "19a667797abcd8c198ac3ab8a2f35d22",
             "name": "D4994",
-            "cell": "gg-two_loop_born-0"
+            "cell": "gg-two_loop_born-0",
+            "drawn": true
           },
           "inventory_families": {
             "gg-two_loop_born-0": {
@@ -99701,7 +99812,8 @@
           "representative_graph": {
             "id": "234c241002ee18915ef2d329a581bef6",
             "name": "D0054",
-            "cell": "gg-two_loop_born-0"
+            "cell": "gg-two_loop_born-0",
+            "drawn": true
           },
           "inventory_families": {
             "gg-two_loop_born-0": {
@@ -100002,7 +100114,8 @@
           "representative_graph": {
             "id": "0506b4a19e9837e954e4db7920bb4796",
             "name": "D0544",
-            "cell": "gg-two_loop_born-0"
+            "cell": "gg-two_loop_born-0",
+            "drawn": true
           },
           "inventory_families": {
             "gg-two_loop_born-0": {
@@ -103895,59 +104008,164 @@
     "double_virtual": [],
     "ingredients": null,
     "drawing_ids": [
+      "003c21544e60f684a3180473e11bffad",
+      "0168bcd4af2b0ca3654dcd9f9a1a71b0",
       "018e806dbc56f6d85696f17e650b38ab",
+      "01c8bb80675f1df9cb47ee8fb1ec958e",
+      "02c628b5ca4d4bf27aa676cf5da4bedb",
+      "031adcff516cd72eac7459fb3bcd9385",
       "03d24d5e579365973675dfdb14728450",
+      "04636b22027d20860450209367dee5cf",
       "0506b4a19e9837e954e4db7920bb4796",
+      "0539c1bb02e2f4615c3c420ba134adb0",
+      "056944c8a7d9b97e27e31fa52c9b7ceb",
+      "06f70caddb1471f5312a43d0c146c4fc",
+      "076953011f3b51544162323d9d6e2731",
+      "07f2fb9e479851fb488f0c9b0eaca3e4",
       "088da9a6204411e3bac3886ad6c5f820",
+      "09c3dded3eda1450608f91df66ab2bdd",
+      "09d4ac25d540c6290d26e9aa89919466",
       "09d61eb8e4f5d5d7225f895b9c4d5ddc",
+      "0aa3a6ba443c65d3ac77a6526addcbc4",
+      "0ad914df2d6157393d70eb794f92855e",
+      "0adae5cfc4ce14a53249b61f2082667e",
       "0b3d924988d330c5da4cb50c56c60224",
+      "0c4932865a36dba9eb9cd8473134a2b6",
+      "0e22a6c0b05cab19a7b78904db25a226",
+      "1032f3af8ef011612adddc41e886bb26",
       "1068e6cf867611fa187b103aa0ec7909",
+      "10851fb7284eb8f0a89fadfcbaad5c2d",
+      "113bc1cd173cb2eb8202fd4b7256e5b6",
       "116608dd2fe537eb953fb6fb521a3b42",
       "1231936bfa13b5662940d736e58231eb",
+      "125b0622b620004b53bb2fe879f7e3a4",
+      "13fc74d1af77b71eb263ada7e86ecdeb",
+      "14a269aba2afb3e7243b83a7bfef8e5c",
+      "153ed303bffcddd0b0c4eba722303079",
       "15458ecb913b40674af08aca18765146",
+      "15c3f922811560a0ba6b74ce531d09f9",
       "161c8e6c6008e05bc85b554c3924e05a",
+      "162812db504500541a8d6f4ee34bff4d",
+      "164bc4b2279a1ecd467b08e95dc914f2",
+      "16e03ac07851a4cedb1e62df8d184761",
       "170016a0f479833b670a73f1df17fe06",
+      "17091bd6e13266fbabfad4be08f5f990",
+      "17172d1fdd1f7df510910a47a2ac53c2",
+      "18bbf69fddb9b200ce5996ec942ff245",
       "18ed9dad14aeff9d5f592c416ae8a7e2",
+      "19a667797abcd8c198ac3ab8a2f35d22",
+      "1ad95987b4bd3bf19bd86e3ee352bfb6",
+      "1b25deab57538938dee610dcd9f5ec51",
+      "1c02639ac12451ce338eedac354298a5",
+      "1c338696d080d1d43924afe7629f8f05",
+      "1e856f5d0931a3d38b6450e449552704",
+      "203e14fed76eaa2820778d8b7d20e4c3",
+      "204a437587d078504913ad0c47af1125",
+      "204bfc12c61833505fe5d6f6d5e4acd7",
+      "20728a578ac77440aa7711fe269fb3b5",
+      "2274154c9f2b67e41aee45fcc732da29",
+      "22d640df7c6c9f2bd00e30065e3a8990",
+      "234c241002ee18915ef2d329a581bef6",
       "245558a81cb90e8ac377a0da365fa05f",
+      "247da7835ea031ed7c5e9b60f69f5e4e",
       "24f674765cfae34027514723ac2c0d93",
+      "2584a75ebaed2b091674a1b352d9c472",
+      "25b09586eb31eddfbbeed4c6d8b0bbf8",
+      "25d187d432dd9c50cc5e282ab67d0f07",
+      "2674f32534187632a48cf058f132466b",
       "28894d6bb9ed15259c33040fc1a867f0",
+      "297786d3520fdc8194f74b78356a505a",
+      "29dba942d01043346c6018f987265a91",
+      "29f00850e1cdf7ad0c2a2e44e7fff806",
+      "29fec7c818844149fd805d1bab419fea",
+      "2a3cef5ad0f029378d6919e575abdcc4",
       "2ac4f3a1d55ebb01a1e2c504525a9d54",
+      "2acbbbfa540a2d69cbcf7f6c3615d112",
+      "2af4c2878625f171a9443c588b202d80",
+      "2b954ed7a1c4dea2880487ba0334a0fb",
+      "2c054ccd5b8f6821b6de937b0169194e",
       "2caec4316b98f8710eceff357dfdf202",
+      "2cb0ebfa13abdd33df672e7cd6ac52cc",
       "2d0213eca568aff55a31fb7b96516b94",
+      "2d6c8006b5e0a32cbea57de2a51a7f85",
       "2d7d9b2b4d74895e5499e4ccadc1aabb",
+      "2de1031b2ca412e6c7f499d50b37baf9",
+      "2fb4da7c7c36e656335b9803b59466bb",
+      "315d7ce2c3d14bebbdf672f03070724c",
       "3468fcf6cc4a642beaef0b8cdb1afaee",
+      "349fa6ddfff5292bd03bbcc3e6f2c528",
       "34a2df0bd0674c8f9b830a03acd91996",
+      "35d7317fee2bd71fa322206d45c6f9ec",
       "3654cbff8756675009fd48aed2cafdad",
       "36f53c40d97a2efefc37e99a24ad1c3f",
+      "3762c120444f18a8291835c92de73745",
+      "38327d20e1960f761e3b85287a276875",
+      "383a32c0fce827671c8764d9e244b1bc",
+      "3e731679bcf25eb90edf0bed944336ae",
+      "3ef734f0dd70efb8f1f53bccfdf51e2d",
       "3f0ac83993759e12d12b349b3442261d",
+      "3f2667b91397eef9e70e799cb5d64e44",
+      "4087f4630c9d88cf539456fcfa67a378",
+      "40c087c30f4b47608a7d7c6d8ea04ca1",
       "410e49c37a2fe94f307f0f631410c756",
+      "421c81874d3ccd85bc9cc11824cf71c2",
       "42c31d674c5d96cd54294e7b5db0b880",
       "4384ebbbdea5a0052da9d239f4b9cd2c",
+      "445615a1cd3a854290ea77d0a5b4a71f",
+      "47e7238a3961c11a274fc5369f86da3f",
       "488072ed7337a6741a93b92a0b880d3d",
+      "48bce2fc3fd5a56fab5cbdb45abc0ec2",
+      "4c9acf3e98a9801442b323c1979acec3",
+      "4e4d15af0660fc0e0cae7554cb8626cb",
+      "5052accdccd3b2b35a6e604fc9b0622c",
+      "513a1a214e03a528eb499c08bad16da9",
       "51d86e9c1cf6d18d563b3d8a67d3d01c",
+      "555d2e9af544e93002cc817050d2e5b1",
+      "55e36e409e242e1619bf3f3e84b327bf",
+      "564909dcc2caadf9567f4cd735d2e666",
+      "5826dae0f1aa94cf642ec5d629501808",
       "58cd703ee5963c2a78dc91d51f7e2c13",
       "5c5cf82fff8e676fde9e154856b113de",
+      "5d6908d88fd471ec7cb9ca412a8f5cb5",
       "5e3c21fa377e9c2ef300b1b7b72fb3a7",
+      "5f5775a102d91fb7244e7da743170114",
+      "5f6eb7ccef471f947521d3b102b55abb",
       "5fc4953de640d93c3a63d5e6da35d5b3",
       "63e91dac9d23691f94b8642d01aba9b6",
       "641caf5080e267d3358f0970e67ab026",
+      "645c0c68dd1bf5dda5e78137a2fdf7c6",
       "649e54037af8f7055eebf58504df24cc",
+      "66ac40c47d130943f13ec24c254d1364",
       "687bd1e038c5e9f89cc7605ea1abf995",
+      "68ce0b5dc2b778566abaf351c3c025e3",
+      "68e989f7f01149db6184c328a74190ec",
+      "6b32c4fe280118e82d99891cc9343a55",
       "6be738a3ccac6fe96021576939fc57fc",
       "6cc39f32209f0254915064f32f018ded",
+      "6d57d5442c8ea898bcb2d8d7ceefa90d",
+      "711365c70b41c7b84722f31e53275a83",
+      "7175fe6be7272316294876c520c0f11b",
       "71e235fcef5a3a35428c72ad09cec808",
+      "77fb8d076131f3f365e5fcc991f5c46c",
       "7b8171dbccf7da2b6ad8b3c3cfff2c62",
       "7e994882296f5fec9d3331c0c9a293c1",
       "7fabd43c620d3009b026387be27f118c",
+      "7fc6997c4585b76d5d7bf9ed0bf93404",
+      "7fd6b6966b16ffb31538699bc48463c8",
+      "807ef67117aa27a17a7473cf879b6348",
+      "83258a68f5078465a7e8be6141a8eb8a",
       "84760f20f1ca04d6d8216c8a6b457115",
       "8610e30e182b55f8ed8f05a5162604ab",
+      "87e0a8188539c14c5d23fe64044435d5",
       "9092c2b4f118f4c631ad976722d15b17",
       "90c1f527881d1dc6fb52153957a1267d",
+      "929635f35ba0665dd667e7adb71fe07c",
       "942d1a2c376397cdb68f9cae19f12a06",
       "94dee257c153ec797767ff1af54b7ac0",
       "99b5c0ca25b056bd716c76df2770385c",
       "9a0388798f414fbff094e473ca127114",
       "9a6b855d24011a097e77176684e4bc1c",
+      "9bffbbda8d802ee41aecd343ad72d567",
       "9c3ea7907140e0a1bf78134d2919657a",
       "9c95745f62aa3d4a3d7478a4371fda6b",
       "9cf3a154ef00c7aefde618c6e5110fcd",
@@ -103960,19 +104178,30 @@
       "a34433dc1e937f1ba8d4b3326018683e",
       "a397d2fe7398bc1264025de41ddb88a1",
       "a98052984853d850287566d2c2848607",
+      "aaf1843a2ac6969a2ce6924345b5e595",
+      "ab68b3e1e83c1a054eb893ab8e4c3ca2",
       "abee8f5975eabd9c2559adc3b37a0e43",
+      "ac27d55dfd571365fa61c1704963bfb6",
+      "ad84f10ac122ddab260e18bf7ccc6a0c",
       "ae0a333a988005599d4f83c48567a07e",
       "af39a00fa1d106ea4a8f183409daa187",
       "b053a227a7b126aad1106473c342d859",
       "b207904a87e144c6017e10e6abcfcf27",
       "b5b53cf4011a9bbfb14e9265b1cdce5e",
       "b6687b70e5496baeedf40f64cbb6455b",
+      "b730a0607a55065a3027a8bd18601ec3",
       "b91370a43765c42d2602d982e5751b48",
+      "ba0d1179ff2900ec56206b06ef1bc9f3",
+      "bb937803de82f81920188d06dd7281be",
       "bf154f4859189c8007a731af83d1a51f",
+      "bf1649cebcb481fdba73508e3c3b4590",
       "bfc190192bb2c222e760e7652c9bc7bb",
       "cadf8f0bc6b493baa785d67ce6f73daf",
       "d1ab03152f120b7ab33bcf866325d05b",
+      "d618e83aa5cd231a1b5f4f3437954b51",
+      "dbf615af88be56e714a5c93dc60fa49a",
       "dc61950ca418592110950546b22fa584",
+      "dddbe9477753f7a5a0128a84963a9a00",
       "df0bc77b05d6705bec496267e5ebee8a",
       "df81138ff4887f81d0604e01aecad028",
       "e1e3dca2c30420d9f3c884d7a4910d4c",
@@ -103985,6 +104214,7 @@
       "ed1dbe39cfd18f39e4df09e9035bc5dc",
       "edbfdb6ae05bcefa0d2c30c0de17cb45",
       "eef284741aa3604c24631c9411828bcd",
+      "f6b48e38ca248044f075524690b9c4a3",
       "f7e8afd040e723c079a0051e1c0e774d",
       "f8fce767abf4d63bd9fe92c28543fa48",
       "fa4a7007a40e8c954e717b493305bcea",
@@ -103996,14 +104226,14 @@
   },
   "livered": {
     "schema": "pp-tth-livered-v1",
-    "updated_utc": "2026-12-17T00:20:00Z",
+    "updated_utc": "2026-12-17T02:45:00Z",
     "basis": "not yet public",
     "title": "LiveRed + RustFlow: per-point reduction & master transport",
     "subtitle": "Live numerical replay of compiled ordered IBP rules coupled to single-vector master transport, contrasted against upfront 5D functional reconstruction (PreRed). All LiveRed metrics below are internal R&D milestones; they set no pipeline state and move no public graph count.",
     "rate_chf_per_core_h": 0.002,
     "programme_progress": {
       "title": "Programme progress across all four active pillars",
-      "subtitle": "Public graph count 2,935 / 4,482 = 65.5% at 78b22701 (+7 graphs since bfee8d2e in 1 release: q q̄ D608, D618, D611 and D619 and gg D2694, D2687 and D2695 of M57ae364f57 and M1419379e1b, closed by the RustFlow bank9 finite-field setup). q q̄ graphs with leading N_c² support public: 196 / 214 = 91.6%. Open nₗ⁰ graphs: 1,547. ALL 530 / 530 nₗ¹ two-loop graphs stay COMPLETE at the archived 500 GeV event only (gg 443 / 443, q q̄ 87 / 87; graph coverage at one event, not a time at a new point) with the flagship 443-graph finite remainder H⁽²,gg,nₗ¹⁾ public below 0.50× gate_B at every order and both scales. Reusable nₗ¹ evaluation at changed kinematics goes q q̄ first, then gg: one driver ran 66 / 87 q q̄ terms at two changed events (747.5 s and 755.9 s per event on one CPU, older kernels), faster diagnostic parts for 77 distinct terms are timed one by one, the core and crossline8 are public (4d1f13b4), and generic gg stays open. Internal R&D, not counted: exact bivariate A(η, ε) closed for M0d83a1568c 150 / 150 = 100.0% and for M8fe7e9b8b1 132 / 140 (100% of its ≤ 6-line blocks), both at 0.00 CHF.",
+      "subtitle": "Public graph count 2,935 / 4,482 = 65.5% at 78b22701 (+7 graphs since bfee8d2e in 1 release: q q̄ D608, D618, D611 and D619 and gg D2694, D2687 and D2695 of M57ae364f57 and M1419379e1b, closed by the RustFlow bank9 finite-field setup). q q̄ graphs with leading N_c² support public: 196 / 214 = 91.6%. Open nₗ⁰ graphs: 1,547. ALL 530 / 530 nₗ¹ two-loop graphs stay COMPLETE at the archived 500 GeV event only (gg 443 / 443, q q̄ 87 / 87; graph coverage at one event, not a time at a new point) with the flagship 443-graph finite remainder H⁽²,gg,nₗ¹⁾ public below 0.50× gate_B at every order and both scales. Reusable nₗ¹ evaluation at changed kinematics goes q q̄ first, then gg: one process ran 81 / 87 q q̄ terms on one core (244.59 s wall at the projected 500 GeV point; the exact 1 TeV event failed at the pentabubble time limit), the six triangle terms are timed only in a separate replay, the core, crossline8, q11, q44, the lower orders and finalizer 0.5.2 are public and diagnostic (a41bf4eb), no 87-term sum exists, and generic gg stays open. Internal R&D, not counted: exact bivariate A(η, ε) closed for M0d83a1568c 150 / 150 = 100.0% and for M8fe7e9b8b1 132 / 140 (100% of its ≤ 6-line blocks), both at 0.00 CHF.",
       "pillars": [
         {
           "id": "public-graphs",
@@ -104134,6 +104364,48 @@
       "subtitle": "Dated trajectory of public releases and precision upgrades, independent certifications, the nₗ¹ closure, and the 2 active nₗ⁰ lanes (internal R&D, not counted in public totals) behind the 2,935 / 4,482 graph count.",
       "items": [
         {
+          "id": "public-a41bf4eb-qqbar-nl1-diagnostic-packages",
+          "status": "public",
+          "utc": "2026-12-17T02:19:35Z",
+          "stream": "Method interface · q q̄ nₗ¹ q11, q44, lower orders and finalizer 0.5.2, with a measured 81 / 87 diagnostic",
+          "summary": "Published diagnostic packages, no graph credit: q11, the physical 11-term group (8e1c1700), q44, the q36 and mixed8 roles for 44 of the 87 terms (2e69d54b), the lower-order evaluator (84482b78) and finalizer 0.5.2 (a41bf4eb), beside the core and crossline8. No package has independent validation and the finalizer refuses incomplete sets. Separate numerical work, program not published: one process ran 81 of the 87 bare terms on one core, 244.59 s wall at the projected 500 GeV point after a 0.096 s setup; the exact 1 TeV event failed at the pentabubble time limit. The six triangle terms are timed only in a separate replay that gives no usable sum. No 87-term sum. 2,935 / 4,482 unchanged.",
+          "models": "Producer runs and steward replays → GPT 6.3 Astra independent reviews → Claude Opus 5.5 release commits (RELEASE)",
+          "links": [
+            {
+              "label": "a41bf4eb",
+              "url": "https://github.com/ValentinHirschi/pp_tth/commit/a41bf4ebf5297ff64d41cb3cdf29c41241d8809a"
+            },
+            {
+              "label": "84482b78",
+              "url": "https://github.com/ValentinHirschi/pp_tth/commit/84482b78a10a46ba3ba49d813f04de9b97a8824c"
+            },
+            {
+              "label": "2e69d54b",
+              "url": "https://github.com/ValentinHirschi/pp_tth/commit/2e69d54be8e02a0a99f2808facb3a92534363568"
+            },
+            {
+              "label": "8e1c1700",
+              "url": "https://github.com/ValentinHirschi/pp_tth/commit/8e1c17005faec2f2791c150f82e3f596b96d0bd5"
+            },
+            {
+              "label": "finalize",
+              "url": "https://github.com/ValentinHirschi/pp_tth/tree/a41bf4ebf5297ff64d41cb3cdf29c41241d8809a/benchmarks/qqbar-nl1-livered/finalize"
+            },
+            {
+              "label": "lower",
+              "url": "https://github.com/ValentinHirschi/pp_tth/tree/a41bf4ebf5297ff64d41cb3cdf29c41241d8809a/benchmarks/qqbar-nl1-livered/lower"
+            },
+            {
+              "label": "q44",
+              "url": "https://github.com/ValentinHirschi/pp_tth/tree/a41bf4ebf5297ff64d41cb3cdf29c41241d8809a/benchmarks/qqbar-nl1-livered/q44"
+            },
+            {
+              "label": "q11",
+              "url": "https://github.com/ValentinHirschi/pp_tth/tree/a41bf4ebf5297ff64d41cb3cdf29c41241d8809a/benchmarks/qqbar-nl1-livered/q11"
+            }
+          ]
+        },
+        {
           "id": "public-4d1f13b4-qqbar-crossline8-taylor",
           "status": "public",
           "utc": "2026-12-17T00:08:15Z",
@@ -104230,20 +104502,6 @@
             {
               "label": "a38d966f",
               "url": "https://github.com/ValentinHirschi/pp_tth/commit/a38d966febd12d065500c2386fbd244a2adc7217"
-            }
-          ]
-        },
-        {
-          "id": "public-503a5c3b-hard-cross-1tev",
-          "status": "public",
-          "utc": "2026-12-16T04:40:48Z",
-          "stream": "Method benchmark · nₗ¹ hard cross at 1 TeV",
-          "summary": "One-loop × one-loop hard cross 2Re⟨A|G|L⟩ per light flavour at the stored authors' 1 TeV event, q q̄ and gg separate, GeV⁻² with (16π²)⁻², g_s = 1, y_t/√2 = 1, summed over helicities and colours: −1.9998443660e−7 (q q̄) and −1.2272131806e−8 (gg) at μ = mₜ (fixture scale μ² = 30625 GeV²); the μ² = 1 GeV² values −1.8782782665e−5 and +1.0270335841e−6 come only from exact analytic (μ²)^ε transport. The published nₗnₕ mixed term is already inside once. Conditional linear error envelopes ≤ 1.29e−14. 88 gates and 15 negative tests; the archived 500 GeV run is calibration (within 2e−20), not an independent 1 TeV check. Cold build 1026 CPU-s / 331 s wall; one run of both events 6.1 CPU-s / 3.4 s wall, a two-event bundle, never a per-point time. Not two-loop and not the full double virtual; no IBP, master, boundary or graph credit: 2,935 / 4,482 unchanged, the 1 TeV coefficient stays open.",
-          "models": "Claude Opus 5.5 (contraction, public package, release) → GPT 6.3 Astra (audit) · Gemini 4 Neon (independent scientific and package review, approved with labels)",
-          "links": [
-            {
-              "label": "503a5c3b",
-              "url": "https://github.com/ValentinHirschi/pp_tth/commit/503a5c3bd3480669aef17515ed349cea353e9dd1"
             }
           ]
         },
@@ -105753,86 +106011,102 @@
         ],
         "grid_note": "No phase-space grid or interpolation is needed. One point is timed from its momenta to the summed answer, with setup and CPU reported separately."
       },
-      "live66": {
-        "label": "Fixed masses · changed kinematics · 66 / 87 q q̄ terms in one driver",
+      "live81": {
+        "label": "Fixed masses · changed kinematics · 81 / 87 q q̄ terms in one process",
         "verdict": "partial",
-        "verdict_label": "Partial diagnostic, 66 of 87 terms, no channel total",
+        "verdict_label": "Partial diagnostic, 81 of 87 terms, no channel sum",
         "detail": "mₜ = 173.3 GeV and m_H = 125 GeV, fixed · Born × two-loop only · bare · q q̄ first, then gg",
-        "core_title": "Public: core (7a9d2cea) and crossline8 with its Taylor engine (4d1f13b4)",
-        "core": "Exact event intake at the fixed masses from an event line or four-vectors in GeV, realized exactly as the kinematics change, and a strict signed input and assembly interface for all 87 terms. crossline8 evaluates its 8 terms at any exact physical point. Its status is always diagnostic, as a gauge-dependent subset with estimated uncertainties.",
+        "core_title": "Public on main (a41bf4eb): core, crossline8 with its Taylor engine, q11, q44, lower orders and finalizer 0.5.2, all diagnostic",
+        "core": "The core (7a9d2cea) takes exact events at the fixed masses from an event line or four-vectors in GeV and checks the signed input of all 87 terms. crossline8 with its Taylor engine (4d1f13b4) evaluates its 8 terms at any exact physical point. Since 17 Dec 2026 main also carries q11, the physical 11-term group (8e1c1700), q44, the 36 + 8 terms of q36 and mixed8 (2e69d54b), the lower-order evaluator (84482b78) and finalizer 0.5.2 (a41bf4eb). Every package is diagnostic, with no independent validation. The finalizer refuses any set with fewer than 87 terms, so no channel result exists.",
         "work_title": "Measured run, separate from the public code",
         "facts": [
-          "One driver evaluated 66 of the 87 bare q q̄ terms in five groups (36 + 8 + 8 + 6 + 8) in one process: the archived 500 GeV point projected onto these masses, then the exact 1 TeV event with changed, negative orientation. Partial diagnostic: it leaves out the 11-term group, the four pentabubbles, the six triangles, the lower orders and the final combination. The driver is not published.",
-          "This run used the older, slower kernels. The rows below time the newer reusable parts one by one."
+          "One process on one pinned core evaluated 81 of the 87 bare q q̄ terms: q36, mixed8, topline8, topside6, q11, crossline8 and the four pentabubbles. The six triangle terms were not in the run, so the core refused a channel sum on every event. There is no 87-term sum, no zero filling and no stand-in. The driver is not published.",
+          "Events: the archived 500 GeV point projected onto these masses, a repeat of it, two changed events A and B, a 600 GeV event D read from four-vectors, and the exact 1 TeV event C at these masses with changed, negative orientation.",
+          "At C the pentabubbles stopped at their CPU-time limit without reaching the 10⁻³ relative target, with 194 contour sign violations. C failed: it is shown with its time and is used for no number."
         ],
-        "timing_title": "Measured here · one dated run, 16 Dec 2026, single core after one-time setup",
+        "timing_title": "Measured here · 17 Dec 2026, one pinned core, after one-time setup",
         "timing": [
-          "Setup, once: 1.98 s",
-          "Projected 500 GeV: 747.5 s wall including setup, 745.5 s wall and 736.1 s process CPU without it",
-          "Exact 1 TeV, changed negative orientation, same process: 755.9 s wall, 747.0 s process CPU",
-          "Per event: 19.5–19.7 s for 44 terms (36 + 8), 530–533 s for 14 (8 + 6), 196–203 s for crossline8"
+          "Setup, once: 0.096 s wall",
+          "Projected 500 GeV, first event: 244.59 s wall, 238.42 s process CPU (repeat 240.41 s wall, identical output)",
+          "A, then B in a separate process: 185.15 s wall for A, 205.53 s wall and 203.67 s CPU for B",
+          "Event D from four-vectors: 206.93 s wall",
+          "Exact 1 TeV event C: 1,091.06 s wall, failed (time limit, target missed), not eligible",
+          "Stages at the projected 500 GeV point, wall: 44 terms 0.64 s, top 14 93.8 s, q11 17.65 s, crossline8 28.72 s, pentabubbles 103.77 s"
         ],
-        "timing_note": "Two threads were observed, the main one and one short-lived worker at a time, both pinned to one CPU of a shared host. Build and output writing excluded. A dated measurement of this run only, not a rate.",
-        "bench_title": "Reusable parts, timed one by one on one core after one-time preparation",
-        "bench_note": "Each row is a separate program and run at the fixed masses on changed events. Rows are not added up. Together the first four cover 77 distinct terms (44 + 14 + 11 + 8), each tested on its own. There is no 77 / 87 or 87 / 87 time yet. Only crossline8 and the core are public. Every other row is diagnostic and unpublished.",
+        "timing_note": "Process CPU includes the short-lived worker thread of q11. The main thread used 188.78 s of the 238.42 s. Build and output writing excluded. Dated measurements of these runs only, not a rate and not a time for 87 terms.",
+        "bench_title": "Reusable parts, timed one by one on one core",
+        "bench_note": "Each row is a separate program or stage at the fixed masses. Rows are not added up and no row is scaled to 87 terms. The six triangle terms were timed only in their separate replay, outside the 81-term run. No time for all 87 terms exists.",
         "bench": [
           {
-            "name": "Faster 44 (36 + 8)",
-            "tag": "Diagnostic, unpublished",
-            "time": "0.62–0.63 s per changed event, setup 0.07 s",
-            "note": "36 terms at 448 bits, the mixed 8 on a fast two-level setting. 19.5 s in the run above."
+            "name": "q44 (36 + 8)",
+            "tag": "Public · 2e69d54b · diagnostic",
+            "time": "0.62–0.63 s wall per changed event, setup 0.07 s",
+            "note": "36 terms at 448 bits, the mixed 8 on a fast two-level setting. 0.64 s inside the 81-term run."
           },
           {
             "name": "Taylor top 14 (8 + 6)",
             "tag": "Diagnostic, unpublished",
-            "time": "17.5–19.5 s per event, 92.1–94.5 s with its error ladder",
-            "note": "Earlier code took 527–546 s on the same events. Uncertainties are heuristic, not bounds."
+            "time": "17.5–19.5 s wall per event, 92.1–94.5 s with its error ladder",
+            "note": "93.8 s inside the 81-term run. Uncertainties are heuristic, not bounds."
           },
           {
-            "name": "Physical 11-term group",
-            "tag": "Diagnostic, unpublished",
-            "time": "17.2–19.5 s per event, setup under 0.01 s",
-            "note": "The earlier route took about 390–411 s. Not in the run above."
+            "name": "q11, physical 11-term group",
+            "tag": "Public · 8e1c1700 · diagnostic",
+            "time": "19.0–20.0 s wall, about 17.0 s CPU per event, setup under 0.01 s",
+            "note": "17.65 s inside the 81-term run. The earlier route took about 390–411 s."
           },
           {
             "name": "Taylor crossline8",
             "tag": "Public · 4d1f13b4",
-            "time": "27.3–28.2 s per event",
-            "note": "The earlier circle route took 190.7–193.6 s on the same CPU. The run above used it (196–203 s)."
+            "time": "27.3–28.2 s wall per event",
+            "note": "28.72 s inside the 81-term run. The earlier circle route took 190.7–193.6 s on the same CPU."
+          },
+          {
+            "name": "Pentabubbles (4)",
+            "tag": "Diagnostic, unpublished",
+            "time": "45.4–103.8 s wall per event where the target was met",
+            "note": "A 45.4 s, B 63.8 s, D 66.2 s, projected 500 GeV 103.8 s, all in the 81-term run. At C 951 s without meeting the target. Sample errors, not bounds."
+          },
+          {
+            "name": "Six triangles (separate replay)",
+            "tag": "Experimental, on hold",
+            "time": "42.97 s wall on the first event, 42.92 s on a changed event",
+            "note": "A separate program: a reusable reduction selection (50 masters, 786 targets) is prepared once. Measured stages on the first event: numerators 18.5 s, replay with rotation and transform 18.8 s, masters 5.0 s. 22.5 s of its CPU ran in child processes. The latest check leaves the ε depth below ε⁻⁴ unresolved and failed a numerical conditioning control, so it gives no usable sum. Not added to any run."
           },
           {
             "name": "Lower orders",
-            "tag": "Diagnostic, unpublished",
-            "time": "2.2–2.9 s per changed event in one process, 3.1–3.6 s as a fresh process",
-            "note": "An ordered 33-key master bank and nine extra ε⁺² entries computed in the same process. A near-threshold test point is refused."
+            "tag": "Public · 84482b78 · diagnostic",
+            "time": "2.2–2.9 s wall per changed event in one process, 3.1–3.6 s as a fresh process",
+            "note": "An ordered 33-key master bank and nine extra ε⁺² entries in the same process. A near-threshold test point is refused."
           },
           {
             "name": "Transport of 47 masters",
             "tag": "Diagnostic, unpublished",
             "time": "2.1–2.9 s CPU per changed event (4.1 s at projected 500 GeV), setup 2.9 s",
             "note": "Masters only, no reduction coefficients. All 111 masters take about 15.8 s."
-          },
-          {
-            "name": "Pentabubbles (4)",
-            "tag": "Diagnostic, unpublished",
-            "time": "about 0.56 s per event for the parts done",
-            "note": "Ward and longitudinal parts and the leading metric ε⁻³ only. The remaining metric orders and the hard pentagon are open."
           }
         ],
         "misses_title": "Kept misses, not rescored",
         "misses": [
+          "Archive hybrids: measured terms with archived values in place of the missing ones pass 2 of 12 frozen hard gates, with 77 measured terms (pole closure 3.4 × 10⁻⁶ against a 10⁻⁶ gate) and with 81 (4.5 × 10⁻³). The pentabubbles now dominate the gap. The gates are far tighter than the stated uncertainties, so these failures locate no physics error and certify nothing.",
+          "Physical 11-term group at the archived 500 GeV point: 11.0 and 4.87 times its own uncertainty at ε⁻¹ and ε⁰ (real parts).",
           "Archived 500 GeV, mixed 8: the ε⁻² imaginary part is exactly zero here, while the archived reference carries a tiny residual with no uncertainty. The zero mismatch stays a miss.",
-          "Physical 11-term group at the archived 500 GeV point: the difference to the archive is about 11 times its own uncertainty at ε⁻¹ and 4.9 times at ε⁰ (real parts), inside the combined uncertainty only.",
-          "Full reproduction at the archived 500 GeV point: with an older crossline8 result substituted, 9 of 12 hard checks miss. With the new Taylor crossline8, 9 of 12 still miss and grow with refinement, although the parts agree locally (10 / 10 cells).",
+          "Taylor top 14: heuristic error estimates, ladder failures and a per-event fallback are kept as recorded.",
+          "Full reproduction at the archived 500 GeV point still misses 9 of 12 hard checks with the Taylor crossline8.",
+          "A separate analytic review of the leading ε⁻³ pentabubble coefficient at its two soft ends keeps two numerical gates failed (28 entries at the frozen route tolerance and one Mellin comparison). It covers ε⁻³ only.",
           "Generic gg is still open."
         ],
-        "history_label": "Earlier timing, 58 / 87 (16 Dec 2026)",
-        "history": "A direct run of 58 / 87 terms on the same two events: setup 1.95 s, then 561.3 s and 560.8 s wall per event. Historical context only, kept as recorded.",
+        "history_label": "Earlier runs, kept as recorded (v74 scope)",
+        "history": "16 Dec 2026: one driver ran 66 / 87 terms with the older kernels (setup 1.98 s, then 745.5 s wall and 736.1 s CPU at the projected 500 GeV point without setup, and 755.9 s wall at C). It left out q11, the pentabubbles, the six triangles, the lower orders and the final combination. 17 Dec 2026: the same 66 plus q11, 77 / 87 terms with the newer kernels, took 140.43 s wall at the projected 500 GeV point and 141.08 s wall (139.25 s CPU) at C, setup 0.126 s. That 77-term run completed at C. Earlier, 58 / 87: 561.3 s and 560.8 s wall per event.",
         "more_label": "Scope",
-        "scope": "Not covered: a measured 77 / 87 or full rate, UV and IR counterterms, the one-loop square and the hard cross at these events. The fixed-mass 1 TeV event stays separate from the authors' 1 TeV point (mₜ = 175 GeV). gg is not covered. No new validation and no graph credit: 2,935 / 4,482 unchanged, 1,547 open nₗ⁰. 530 / 530 nₗ¹ (87 + 443) stays at the archived 500 GeV event only.",
+        "scope": "Not covered: an 87 / 87 time or sum, UV and IR counterterms at these events, the one-loop square and the hard cross there. The one-loop square, the Born × two-loop interference and their costs stay separate. The fixed-mass 1 TeV event C (mₜ = 173.3 GeV) is not the authors' 1 TeV point (mₜ = 175 GeV). Event kinematics are exact rationals, the term values numerical. gg is not covered. No new validation and no graph credit: 2,935 / 4,482 unchanged, 1,547 open nₗ⁰. 530 / 530 nₗ¹ (87 + 443) stays at the archived 500 GeV event only.",
         "source_ids": [
           "core-readme",
-          "crossline8-readme"
+          "crossline8-readme",
+          "q11-readme",
+          "q44-readme",
+          "lower-readme",
+          "finalize-readme"
         ]
       },
       "subset": {
@@ -105859,6 +106133,121 @@
           "q36-fixture-e683",
           "q36-fixture-d683x"
         ]
+      },
+      "timing_history": {
+        "title": "Timing history · q q̄ nₗ¹ terms at the fixed masses, one core",
+        "note": "Dated measurements, newest last, each with its clock. Every run is a partial diagnostic: no row is a time for all 87 terms, and rows are never added up. Projected 500 GeV is the archived 500 GeV point moved onto mₜ = 173.3 GeV and m_H = 125 GeV.",
+        "rows": [
+          {
+            "date": "2026-12-16",
+            "run": "58 / 87",
+            "event": "Projected 500 GeV and 1 TeV",
+            "role": "Direct run, two events",
+            "clock": "wall",
+            "value": "561.3 s and 560.8 s per event",
+            "outcome": "Completed, partial terms"
+          },
+          {
+            "date": "2026-12-16",
+            "run": "66 / 87",
+            "event": "Projected 500 GeV",
+            "role": "One driver, older kernels, setup 1.98 s separate",
+            "clock": "wall / CPU",
+            "value": "745.5 s / 736.1 s",
+            "outcome": "Completed, partial terms"
+          },
+          {
+            "date": "2026-12-16",
+            "run": "66 / 87",
+            "event": "1 TeV C, negative orientation",
+            "role": "Same process",
+            "clock": "wall / CPU",
+            "value": "755.9 s / 747.0 s",
+            "outcome": "Completed, partial terms"
+          },
+          {
+            "date": "2026-12-17",
+            "run": "77 / 87",
+            "event": "Projected 500 GeV",
+            "role": "66 terms plus q11, newer kernels, setup 0.126 s separate",
+            "clock": "wall / CPU",
+            "value": "140.43 s / 139.06 s",
+            "outcome": "Completed, partial terms"
+          },
+          {
+            "date": "2026-12-17",
+            "run": "77 / 87",
+            "event": "1 TeV C, negative orientation",
+            "role": "Same process",
+            "clock": "wall / CPU",
+            "value": "141.08 s / 139.25 s",
+            "outcome": "Completed, partial terms"
+          },
+          {
+            "date": "2026-12-17",
+            "run": "77 / 87",
+            "event": "Changed events A and B",
+            "role": "Separate process",
+            "clock": "wall",
+            "value": "140.43 s and 141.18 s",
+            "outcome": "Completed, partial terms"
+          },
+          {
+            "date": "2026-12-17",
+            "run": "81 / 87",
+            "event": "Projected 500 GeV",
+            "role": "77 terms plus the pentabubbles, setup 0.096 s separate",
+            "clock": "wall / CPU",
+            "value": "244.59 s / 238.42 s",
+            "outcome": "Completed, partial terms"
+          },
+          {
+            "date": "2026-12-17",
+            "run": "81 / 87",
+            "event": "Projected 500 GeV, repeat",
+            "role": "Same process",
+            "clock": "wall",
+            "value": "240.41 s",
+            "outcome": "Completed, identical output"
+          },
+          {
+            "date": "2026-12-17",
+            "run": "81 / 87",
+            "event": "Changed events A and B",
+            "role": "Separate process, B after A",
+            "clock": "wall",
+            "value": "185.15 s and 205.53 s",
+            "outcome": "Completed, partial terms"
+          },
+          {
+            "date": "2026-12-17",
+            "run": "81 / 87",
+            "event": "600 GeV D from four-vectors",
+            "role": "Separate process",
+            "clock": "wall",
+            "value": "206.93 s",
+            "outcome": "Completed, partial terms"
+          },
+          {
+            "date": "2026-12-17",
+            "run": "81 / 87",
+            "event": "1 TeV C, negative orientation",
+            "role": "Same process as the projected point",
+            "clock": "wall / CPU",
+            "value": "1,091.06 s / 1,075.47 s",
+            "outcome": "Failed: pentabubble target missed at the time limit, not eligible"
+          },
+          {
+            "date": "2026-12-17",
+            "run": "6 triangles",
+            "event": "Changed event",
+            "role": "Separate replay, after preparation",
+            "clock": "wall",
+            "value": "42.97 s first, 42.92 s changed",
+            "outcome": "Refused for science: depth unresolved, no usable sum"
+          }
+        ],
+        "scope": "Earlier per-graph and per-event history of the counts is in the graph history below. 2,935 / 4,482 graphs unchanged. No timing moves a status or a count."
       }
     }
   }

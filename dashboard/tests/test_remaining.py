@@ -5,6 +5,7 @@ Run from the repository root:  python3 -B -m unittest dashboard/tests/test_remai
 The fixtures are synthetic (see remaining_fixtures.py) and are written to a temporary directory only.
 """
 
+import hashlib
 import importlib.util
 import json
 from pathlib import Path
@@ -825,8 +826,14 @@ class LiveRedSchema(unittest.TestCase):
             generate.build_livered(bad, self.drawings)
 
 
-class DashboardV74(unittest.TestCase):
-    """Dashboard v74: the public crossline8 (c707613) and its Taylor-series engine 4d1f13b4 beside the published core; one
+class DashboardV75(unittest.TestCase):
+    """Dashboard v75 (17 Dec 2026): every family slot drawn at first view (49 cell families and 99 maximal integral families,
+    215 representative positions, 214 distinct graphs, 117 drawings added with their HEPKit validation), the science snapshot at
+    a41bf4eb (q11, q44, lower orders and finalizer 0.5.2 public and diagnostic), the measured 81 / 87 q q̄ run on one core with the
+    failed 1 TeV event kept, a dated timing history, and no status or count moves. The oldest method-only timeline row (503a5c3b)
+    gives way.
+
+    v74: the public crossline8 (c707613) and its Taylor-series engine 4d1f13b4 beside the published core; one
     dated 66 / 87 q q̄ driver run on two changed events at the fixed masses (older kernels, five groups), the reusable parts timed
     one by one on one core and never added up, the kept misses, generic gg open, the 58 / 87 timing kept as history, and no
     status or count moves. The oldest method-only timeline row (df713e48) gives way.
@@ -866,7 +873,10 @@ class DashboardV74(unittest.TestCase):
     extraction, no physical sums), as_of stamps not ahead of the commit, the v65 n_l^1 combined double virtual at 500 GeV preserved,
     and every certified headline unchanged."""
 
-    REVISION = "4d1f13b4c73a4d4a6d9aa9acdd90da062c70a900"  # science revision recorded (v74, crossline8 Taylor engine)
+    REVISION = "a41bf4ebf5297ff64d41cb3cdf29c41241d8809a"  # science revision recorded (v75, finalizer 0.5.2)
+    TAYLOR = "4d1f13b4c73a4d4a6d9aa9acdd90da062c70a900"  # crossline8 Taylor engine (v74)
+    PACKAGES = {"q11": "8e1c17005faec2f2791c150f82e3f596b96d0bd5", "q44": "2e69d54be8e02a0a99f2808facb3a92534363568",
+                "lower": "84482b78a10a46ba3ba49d813f04de9b97a8824c", "finalize": "a41bf4ebf5297ff64d41cb3cdf29c41241d8809a"}
     CROSSLINE8 = "c707613892b355b59c8734080a817de73fe93b88"  # crossline8 source (v74)
     CROSSLINE8_PACKAGE = "benchmarks/qqbar-nl1-livered/crossline8"
     CORE = "7a9d2cea5020a38352794b6fb760fda1fe0d24e5"  # q q̄ nₗ¹ fixed-mass core (v73)
@@ -928,7 +938,9 @@ class DashboardV74(unittest.TestCase):
             self.assertEqual(sources[f"{self.Q36_PACKAGE}/{f}"], self.Q36)
         for f in ("README.md", "docs/vector-input.md", "docs/group-callbacks.md", "docs/conventions.md"):
             self.assertEqual(sources[f"{self.CORE_PACKAGE}/{f}"], self.CORE)
-        self.assertEqual(sources[f"{self.CROSSLINE8_PACKAGE}/README.md"], self.REVISION)
+        self.assertEqual(sources[f"{self.CROSSLINE8_PACKAGE}/README.md"], self.TAYLOR)
+        for name, commit in self.PACKAGES.items():
+            self.assertEqual(sources[f"benchmarks/qqbar-nl1-livered/{name}/README.md"], commit)
         for pkg, commit, *_ in self.RELEASES:
             self.assertTrue(sources[f"{pkg}/README.md"].startswith(commit))
         for f in ("README.md", "results.json"):
@@ -1047,9 +1059,11 @@ class DashboardV74(unittest.TestCase):
                          ["active-m0d83a1568c-remaining-38", "active-m8fe7e9b8b1-remaining-54-and-block-223"])
         linked = {link["label"] for i in items if i["status"] == "public" for link in i.get("links", [])}
         self.assertEqual(({c for _, c, *_ in self.RELEASES} | {"8603879a", "503a5c3b", "a38d966f", "a82b18c7", "083de07e",
-                                                               "9f9503bd", "7a9d2cea", "c707613", "4d1f13b4"}) - linked, set())
-        self.assertEqual([i["id"] for i in items[:4]], ["public-4d1f13b4-qqbar-crossline8-taylor", "public-7a9d2cea-qqbar-nl1-fixed-mass-core",
-                                                        "public-9f9503bd-qqbar-light-s-channel36", "public-083de07e-gg72-light-subset-1tev"])
+                                                               "9f9503bd", "7a9d2cea", "c707613", "4d1f13b4", "a41bf4eb", "84482b78",
+                                                               "2e69d54b", "8e1c1700"}) - {"503a5c3b"} - linked, set())
+        self.assertEqual([i["id"] for i in items[:4]], ["public-a41bf4eb-qqbar-nl1-diagnostic-packages", "public-4d1f13b4-qqbar-crossline8-taylor",
+                                                        "public-7a9d2cea-qqbar-nl1-fixed-mass-core", "public-9f9503bd-qqbar-light-s-channel36"])
+        self.assertNotIn("public-503a5c3b-hard-cross-1tev", self.items)  # v75: the oldest method-only row gives way
         self.assertNotIn("public-df713e48-analytic-four-masters", self.items)  # v74: the oldest method-only row gives way
         self.assertNotIn("public-ebfed050-gg-nl1-443-finite-remainder", self.items)  # v73: the oldest public row gives way (pillar keeps ebfed050)
         self.assertNotIn("public-bfee8d2e-bank8-ma664-4", self.items)  # v72: the oldest nₗ⁰ row gives way
@@ -1174,17 +1188,11 @@ class DashboardV74(unittest.TestCase):
             own = [x for x in m["measurements"] if self.HARD_CROSS_ROW in x["label"]]
             self.assertTrue(len(own) == 4 and all(x["label"].startswith(f"{self.HARD_CROSS_ROW}{name} · ") for x in own))  # channels separate
             self.assertEqual([x["value"] for x in own if x["kind"] == "other"][:2], [targets[ch]["S1_native"], targets[ch]["S2_transport"]])
-        row = self.items["public-503a5c3b-hard-cross-1tev"]
-        self.assertEqual((row["status"], row["utc"]), ("public", "2026-12-16T04:40:48Z"))
-        self.assertEqual(row["links"], [{"label": "503a5c3b", "url": self.COMMIT + self.CROSS}])
-        for value in ("per light flavour", "q q̄ and gg separate", "−1.9998443660e−7 (q q̄)", "−1.2272131806e−8 (gg)",
-                      "only from exact analytic (μ²)^ε transport", "already inside once", "a two-event bundle, never a per-point time",
-                      "6.1 CPU-s / 3.4 s wall", "Not two-loop and not the full double virtual", "2,935 / 4,482 unchanged",
-                      "the 1 TeV coefficient stays open"):
-            self.assertIn(value, row["summary"])
-        when = subprocess.run(["git", "-C", str(self.root), "log", "-1", "--format=%cI", self.CROSS], capture_output=True, text=True)
-        if when.returncode == 0:
-            self.assertEqual(row["utc"], when.stdout.strip().replace("+00:00", "Z"))
+        # v75: its timeline row gave way; the hard cross stays in the archives above and in the nₗ¹ events block.
+        self.assertNotIn("public-503a5c3b-hard-cross-1tev", self.items)
+        authors = {e["id"]: e for e in self.data["livered"]["nl1_events"]["events"]}["authors-1tev"]
+        self.assertIn("hard-cross-readme", authors["source_ids"])
+        self.assertIn("(503a5c3b)", authors["note"])
 
     def test_famid_d3009_entry(self):
         """v69: a38d966f in the validation archive and the timeline as a conditional regression: replay, not solving,
@@ -1394,13 +1402,14 @@ class DashboardV74(unittest.TestCase):
         self.assertIn("remaining families", fresh["missing"][2])
         self.assertNotIn(";", json.dumps(block, ensure_ascii=False))  # plain sentences, no semicolons
         text = json.dumps(block, ensure_ascii=False)
-        # No 1 TeV q q̄ graph tally (a coherent 77 is not claimed). v74: 77 appears only in live66 as distinct terms tested one by one,
-        # never as a combined time or tally.
-        self.assertNotRegex(json.dumps({k: v for k, v in block.items() if k != "live66"}, ensure_ascii=False), r"(?<![\d.e−])77(?![\d])")
-        live = json.dumps(block.get("live66", {}), ensure_ascii=False)
+        # No 1 TeV q q̄ graph tally. v75: 77 appears only for the measured 77 / 87 run (live81 history and the timing history), never as
+        # a graph tally or a channel time.
+        self.assertNotRegex(json.dumps({k: v for k, v in block.items() if k not in ("live81", "timing_history")}, ensure_ascii=False),
+                            r"(?<![\d.e−])77(?![\d])")
+        live = json.dumps(block.get("live81", {}), ensure_ascii=False)
         self.assertEqual(len(re.findall(r"(?<![\d.e−])77(?![\d])", live)), 3)
-        for value in ("77 distinct terms (44 + 14 + 11 + 8), each tested on its own", "no 77 / 87 or 87 / 87 time yet", "a measured 77 / 87 or full rate"):
-            self.assertIn(value, live)
+        self.assertEqual(re.findall(r"77(?: measured terms| / 87 terms|-term run)", live), ["77 measured terms", "77 / 87 terms", "77-term run"])
+        self.assertEqual({r["run"] for r in block["timing_history"]["rows"] if "77" in r["run"]}, {"77 / 87"})
         for banned in ("coherently assembled", "/ 87 at 1 TeV"):
             self.assertNotIn(banned, text)
 
@@ -1481,91 +1490,183 @@ class DashboardV74(unittest.TestCase):
         if when.returncode == 0:
             self.assertEqual(row["utc"], when.stdout.strip().replace("+00:00", "Z"))
 
-    def test_live66_run_reusable_rows_and_kept_misses(self):
-        """v74: q q̄ first. The public core (7a9d2cea) and crossline8 with its Taylor engine (4d1f13b4) are kept apart from the
-        numerical work: one dated 66 / 87 driver run in five groups at the fixed masses on two changed events with the older kernels
-        (setup 1.98 s; projected 500 GeV 747.5 s with setup, 745.5 s wall and 736.1 s CPU without; exact 1 TeV 755.9 s and 747.0 s;
-        two threads on one CPU), then the reusable parts timed one by one (never added up, 77 distinct terms, no 77 / 87 time), the
-        kept misses, generic gg open and the 58 / 87 timing as history. No status or count moves."""
+    def test_live81_run_reusable_rows_and_kept_misses(self):
+        """v75: q q̄ first. The public packages (core 7a9d2cea, crossline8 Taylor 4d1f13b4, q11 8e1c1700, q44 2e69d54b, lower orders
+        84482b78, finalizer 0.5.2 a41bf4eb), all diagnostic, are kept apart from the numerical work: one measured 81 / 87 run on one
+        pinned core (setup 0.096 s, projected 500 GeV 244.59 s wall and 238.42 s CPU, B after A 205.53 s wall, no 87-term sum), the
+        exact 1 TeV event C failed (1,091.06 s, 194 contour sign violations, target missed, not eligible), the six triangles timed only
+        in their separate replay, reusable parts never added up, kept misses including the failed archive hybrids, and the 66 / 87
+        and 77 / 87 runs as dated history. No status or count moves."""
         block = self.data["livered"]["nl1_events"]
-        self.assertEqual(list(block)[-2:], ["live66", "subset"])
-        v = block["live66"]
-        self.assertEqual((v["verdict"], v["verdict_label"]), ("partial", "Partial diagnostic, 66 of 87 terms, no channel total"))
+        self.assertEqual(list(block)[-3:], ["live81", "subset", "timing_history"])
+        self.assertNotIn("live66", block)
+        v = block["live81"]
+        self.assertEqual((v["verdict"], v["verdict_label"]), ("partial", "Partial diagnostic, 81 of 87 terms, no channel sum"))
         for value in ("mₜ = 173.3 GeV and m_H = 125 GeV, fixed", "q q̄ first, then gg"):
             self.assertIn(value, v["detail"])
-        self.assertEqual(v["core_title"], "Public: core (7a9d2cea) and crossline8 with its Taylor engine (4d1f13b4)")
-        for value in ("event line or four-vectors in GeV", "signed input and assembly interface for all 87 terms", "always diagnostic",
-                      "gauge-dependent subset"):
-            self.assertIn(value, v["core"])
+        for value in ("7a9d2cea", "4d1f13b4", "8e1c1700", "2e69d54b", "84482b78", "a41bf4eb", "diagnostic", "refuses any set with fewer than 87"):
+            self.assertIn(value, v["core"] + v["core_title"])
         facts = " ".join(v["facts"])
-        for value in ("66 of the 87 bare q q̄ terms in five groups (36 + 8 + 8 + 6 + 8)", "projected onto these masses",
-                      "exact 1 TeV event with changed, negative orientation", "Partial diagnostic", "11-term group", "four pentabubbles",
-                      "six triangles", "lower orders", "final combination", "not published", "older, slower kernels"):
+        for value in ("81 of the 87 bare q q̄ terms", "four pentabubbles", "six triangle terms were not in the run", "refused a channel sum",
+                      "no 87-term sum", "not published", "194 contour sign violations", "C failed", "used for no number"):
             self.assertIn(value, facts)
-        self.assertEqual(v["timing_title"], "Measured here · one dated run, 16 Dec 2026, single core after one-time setup")
-        self.assertEqual(v["timing"][:3], [
-            "Setup, once: 1.98 s",
-            "Projected 500 GeV: 747.5 s wall including setup, 745.5 s wall and 736.1 s process CPU without it",
-            "Exact 1 TeV, changed negative orientation, same process: 755.9 s wall, 747.0 s process CPU"])
-        for value in ("Two threads were observed", "both pinned to one CPU", "not a rate"):
+        self.assertEqual(v["timing"][:5], [
+            "Setup, once: 0.096 s wall",
+            "Projected 500 GeV, first event: 244.59 s wall, 238.42 s process CPU (repeat 240.41 s wall, identical output)",
+            "A, then B in a separate process: 185.15 s wall for A, 205.53 s wall and 203.67 s CPU for B",
+            "Event D from four-vectors: 206.93 s wall",
+            "Exact 1 TeV event C: 1,091.06 s wall, failed (time limit, target missed), not eligible"])
+        self.assertIn("17 Dec 2026", v["timing_title"])
+        for value in ("not a rate", "not a time for 87 terms", "188.78 s"):
             self.assertIn(value, v["timing_note"])
         rows = {r["name"]: r for r in v["bench"]}
-        self.assertEqual(list(rows), ["Faster 44 (36 + 8)", "Taylor top 14 (8 + 6)", "Physical 11-term group", "Taylor crossline8", "Lower orders",
-                                      "Transport of 47 masters", "Pentabubbles (4)"])
-        self.assertEqual([n for n, r in rows.items() if r["tag"].startswith("Public")], ["Taylor crossline8"])
-        self.assertEqual(rows["Taylor crossline8"]["tag"], "Public · 4d1f13b4")
-        for name, value in (("Faster 44 (36 + 8)", "0.62–0.63 s per changed event, setup 0.07 s"),
-                            ("Taylor top 14 (8 + 6)", "17.5–19.5 s per event"), ("Physical 11-term group", "17.2–19.5 s per event"),
-                            ("Taylor crossline8", "27.3–28.2 s per event"), ("Lower orders", "2.2–2.9 s per changed event"),
-                            ("Transport of 47 masters", "2.1–2.9 s CPU per changed event"), ("Pentabubbles (4)", "about 0.56 s per event")):
-            self.assertIn(value, rows[name]["time"])
-        self.assertIn("33-key master bank and nine extra ε⁺² entries", rows["Lower orders"]["note"])
-        self.assertIn("no reduction coefficients", rows["Transport of 47 masters"]["note"])
-        self.assertIn("remaining metric orders and the hard pentagon are open", rows["Pentabubbles (4)"]["note"])
-        for value in ("Rows are not added up", "77 distinct terms (44 + 14 + 11 + 8)", "There is no 77 / 87 or 87 / 87 time yet",
-                      "Only crossline8 and the core are public"):
+        self.assertEqual([n for n, r in rows.items() if r["tag"].startswith("Public")],
+                         ["q44 (36 + 8)", "q11, physical 11-term group", "Taylor crossline8", "Lower orders"])
+        for row in rows.values():  # every benchmark row names its clock
+            self.assertRegex(row["time"], r"\b(wall|CPU)\b")
+        self.assertIn("Experimental", rows["Six triangles (separate replay)"]["tag"])
+        for value in ("reusable reduction selection", "child processes", "unresolved", "conditioning", "no usable sum", "Not added to any run"):
+            self.assertIn(value, rows["Six triangles (separate replay)"]["note"])
+        for value in ("Rows are not added up", "no row is scaled to 87 terms", "No time for all 87 terms exists"):
             self.assertIn(value, v["bench_note"])
         misses = " ".join(v["misses"])
-        for value in ("mixed 8", "exactly zero here", "stays a miss", "11 times its own uncertainty", "4.9 times",
-                      "older crossline8 result substituted, 9 of 12 hard checks miss", "new Taylor crossline8, 9 of 12 still miss",
-                      "agree locally", "Generic gg is still open"):
+        for value in ("2 of 12 frozen hard gates", "77 measured terms", "with 81", "certify nothing", "mixed 8", "stays a miss",
+                      "11.0 and 4.87 times", "Taylor top 14", "9 of 12 hard checks", "two soft ends", "Generic gg is still open"):
             self.assertIn(value, misses)
-        self.assertIn("561.3 s and 560.8 s", v["history"])
-        for value in ("authors' 1 TeV point (mₜ = 175 GeV)", "gg is not covered", "No new validation and no graph credit",
-                      "2,935 / 4,482 unchanged, 1,547 open nₗ⁰", "530 / 530 nₗ¹ (87 + 443) stays at the archived 500 GeV event only"):
+        for value in ("66 / 87", "745.5 s wall", "77 / 87 terms", "141.08 s wall (139.25 s CPU) at C", "561.3 s"):
+            self.assertIn(value, v["history"])
+        for value in ("authors' 1 TeV point (mₜ = 175 GeV)", "one-loop square, the Born × two-loop interference and their costs stay separate",
+                      "gg is not covered", "No new validation and no graph credit", "2,935 / 4,482 unchanged, 1,547 open nₗ⁰",
+                      "530 / 530 nₗ¹ (87 + 443) stays at the archived 500 GeV event only"):
             self.assertIn(value, v["scope"])
         sources = {s["id"]: s for s in self.data["sources"]}
-        self.assertEqual(v["source_ids"], ["core-readme", "crossline8-readme"])
-        self.assertTrue(sources["crossline8-readme"]["url"].startswith(
-            f"{self.data['snapshot']['repository']}/blob/{self.REVISION}/{self.CROSSLINE8_PACKAGE}/"))
+        self.assertEqual(v["source_ids"], ["core-readme", "crossline8-readme", "q11-readme", "q44-readme", "lower-readme", "finalize-readme"])
+        for name, commit in self.PACKAGES.items():
+            self.assertTrue(sources[f"{name}-readme"]["url"].startswith(
+                f"{self.data['snapshot']['repository']}/blob/{commit}/benchmarks/qqbar-nl1-livered/{name}/"))
         text = json.dumps(v, ensure_ascii=False)
-        for banned in ("speedup", "per second", "validated", "certified", "sha256"):
+        for banned in ("speedup", "per second", "validated", "certified", "sha256", "87 / 87 terms in", "87-term time"):
             self.assertNotIn(banned, text)
-        # No work labels, check codes, graph names, absolute paths or raw event lines in the card.
         self.assertIsNone(re.search(r"\b([A-Z])\1\d|\bOp\d|\b[AR]\d{1,3}\b|\bD\d{3}\b|(?:^|[\s\"(])/[a-z]+/|\d+/\d+ -\d+/\d+", text))
         row = self.items["public-4d1f13b4-qqbar-crossline8-taylor"]
-        self.assertEqual((row["status"], row["utc"]), ("public", "2026-12-17T00:08:15Z"))
-        self.assertEqual(row["links"], [{"label": "4d1f13b4", "url": self.COMMIT + self.REVISION},
-                                        {"label": "c707613", "url": self.COMMIT + self.CROSSLINE8},
-                                        {"label": "crossline8", "url": f"{self.data['snapshot']['repository']}/tree/{self.REVISION}/{self.CROSSLINE8_PACKAGE}"}])
-        for value in ("Published crossline8, no graph credit", "status always diagnostic", "27.3–28.2 s per changed event",
-                      "190.7–193.6 s", "66 of the 87 bare terms in five groups", "747.5 s and 755.9 s", "older, slower kernels",
-                      "77 distinct terms", "no 77 / 87 time yet", "2,935 / 4,482 unchanged"):
+        self.assertEqual(row["links"][0], {"label": "4d1f13b4", "url": self.COMMIT + self.TAYLOR})
+        row = self.items["public-a41bf4eb-qqbar-nl1-diagnostic-packages"]
+        self.assertEqual((row["status"], row["utc"]), ("public", "2026-12-17T02:19:35Z"))
+        self.assertEqual([l["label"] for l in row["links"]][:4], ["a41bf4eb", "84482b78", "2e69d54b", "8e1c1700"])
+        for value in ("no graph credit", "81 of the 87 bare terms", "244.59 s wall", "0.096 s setup", "failed", "No 87-term sum",
+                      "2,935 / 4,482 unchanged"):
             self.assertIn(value, row["summary"])
         when = subprocess.run(["git", "-C", str(self.root), "log", "-1", "--format=%cI", self.REVISION], capture_output=True, text=True)
         if when.returncode == 0:
             self.assertEqual(row["utc"], when.stdout.strip().replace("+00:00", "Z"))
-        for value in ("q q̄ first, then gg", "66 / 87 q q̄ terms", "77 distinct terms", "generic gg stays open"):
+        for value in ("q q̄ first, then gg", "81 / 87 q q̄ terms", "no 87-term sum", "generic gg stays open"):
             self.assertIn(value, self.livered["programme_progress"]["subtitle"])
         ms = {m["id"]: m["status"] for m in self.data["milestones"]}
         self.assertEqual([ms[f"qqbar-{o}-1"] for o in ("two_loop_born", "one_loop_square", "double_virtual")], ["partial", "complete", "open"])
         self.assertFalse([m["id"] for m in self.data["milestones"]
-                          if any(s.startswith(("core-", "crossline8-")) for s in m["source_ids"])])
+                          if any(s.startswith(("core-", "crossline8-", "q11-", "q44-", "lower-", "finalize-")) for s in m["source_ids"])])
         js = (self.root / "dashboard.js").read_text(encoding="utf-8")
-        self.assertIn('card.dataset.event = "live66";', js)
+        self.assertIn('const liveKey = spec.live81 ? "live81" : "live66";', js)
         self.assertNotIn("live58", js)
-        self.assertLess(js.index('card.dataset.event = "live66";'), js.index('card.dataset.event = "subset";'))
+        self.assertLess(js.index("card.dataset.event = liveKey;"), js.index('card.dataset.event = "subset";'))
         self.assertIn('element("ul", "nl1-bench")', js)
+
+    def test_timing_history(self):
+        """v75 (live review optional item): a dated timing series grouped by run, event and clock; every row labels wall or CPU;
+        failed or refused rows stay with their reason; no row is an 87 / 87 time and rows are never added."""
+        th = self.data["livered"]["nl1_events"]["timing_history"]
+        rows = th["rows"]
+        self.assertEqual([r["date"] for r in rows], sorted(r["date"] for r in rows))
+        self.assertTrue(all(re.fullmatch(r"\d{4}-\d{2}-\d{2}", r["date"]) for r in rows))
+        self.assertTrue(all(r["clock"] in ("wall", "CPU", "wall / CPU") for r in rows))
+        self.assertEqual({r["run"] for r in rows}, {"58 / 87", "66 / 87", "77 / 87", "81 / 87", "6 triangles"})
+        failed = [r for r in rows if r["outcome"].startswith(("Failed", "Refused"))]
+        self.assertEqual([(r["run"], r["value"]) for r in failed], [("81 / 87", "1,091.06 s / 1,075.47 s"), ("6 triangles", "42.97 s first, 42.92 s changed")])
+        self.assertIn("not eligible", failed[0]["outcome"])
+        row = {(r["run"], r["event"]): r for r in rows}
+        self.assertEqual(row["81 / 87", "Projected 500 GeV"]["value"], "244.59 s / 238.42 s")
+        self.assertEqual(row["77 / 87", "1 TeV C, negative orientation"]["value"], "141.08 s / 139.25 s")
+        self.assertEqual(row["81 / 87", "Changed events A and B"]["value"], "185.15 s and 205.53 s")
+        for value in ("no row is a time for all 87 terms", "never added up"):
+            self.assertIn(value, th["note"])
+        self.assertNotIn("87 / 87", json.dumps(th, ensure_ascii=False))
+        js = (self.root / "dashboard.js").read_text(encoding="utf-8")
+        self.assertIn("function timingHistory(spec)", js)
+        self.assertIn('td.dataset.label = label;', js)
+
+    @unittest.skipUnless(shutil.which("node"), "Node is not installed")
+    def test_gallery_logic(self):
+        """v75: DOM-free check of the gallery helpers in dashboard.js on the committed data (gallery_logic.mjs)."""
+        result = subprocess.run(["node", str(HERE / "gallery_logic.mjs"), str(self.root)], capture_output=True, text=True, timeout=300)
+        self.assertEqual(result.returncode, 0, result.stdout[-4000:] + result.stderr[-4000:])
+        report = json.loads(result.stdout)
+        self.assertEqual((report["slots"], report["positions"], report["distinct"], report["failures"]), (148, 215, 214, []))
+        self.assertEqual(len(report["shared"]), 1)
+
+    def test_render_validation_refuses_gaps(self):
+        """v75: the generator refuses a validation record that misses a family slot, a slot whose targets differ from the family's
+        representatives, or an added drawing whose SHA-256 differs from the manifest."""
+        source = self.root / "remaining"
+        for mutate, message in ((lambda d: d["slots"].pop(), "slots must cover every family"),
+                                (lambda d: d["slots"][0]["targets"].reverse() if len(d["slots"][0]["targets"]) > 1
+                                 else d["slots"][0]["targets"].append(dict(d["slots"][0]["targets"][0])), "representative graphs"),
+                                (lambda d: d["added"][0].update(sha256="0" * 64), "same file, sha256 and cell")):
+            with tempfile.TemporaryDirectory() as tmp:
+                target = Path(tmp) / "remaining"
+                shutil.copytree(source, target)
+                path = target / "renders" / "validation.json"
+                document = json.loads(path.read_bytes())
+                mutate(document)
+                path.write_text(json.dumps(document))
+                with self.assertRaisesRegex(ValueError, message):
+                    generate.build_remaining(target, self.data["milestones"])
+
+    def test_family_drawings_cover_every_slot(self):
+        """v75 (owner request and live review): all 148 family slots and 215 representative positions have a validated HEPKit drawing;
+        117 added drawings are byte-identical to their manifest entries and appear in drawings.json exactly as the generator compacts
+        them; the visible gallery shows them without a click, cell by cell and for the integral families."""
+        remaining = self.data["remaining"]
+        slots = remaining["drawing_slots"]
+        self.assertEqual({k: v for k, v in slots.items() if k != "statement"},
+                         {"slots": 148, "cell_slots": 49, "maximal_slots": 99, "representative_positions": 215, "distinct_graphs": 214, "added": 117})
+        self.assertIsNone(remaining["missing_drawings"])
+        drawn = set(remaining["drawing_ids"])
+        reps = [(c["cell"], g["id"], g["name"]) for c in remaining["cells"] for f in c["families"] for g in f["representative_graphs"]]
+        reps += [(f["representative_graph"]["cell"], f["representative_graph"]["id"], f["representative_graph"]["name"])
+                 for f in remaining["families"]["maximal_families"]]
+        self.assertEqual(len(reps), 215)
+        self.assertTrue(all(g in drawn for _, g, _ in reps))
+        self.assertTrue(all(f["representative_graph"]["drawn"] for f in remaining["families"]["maximal_families"]))
+        self.assertEqual(len({g for _, g, _ in reps}), 214)
+        # One stable id per (cell, name): the captions tell graphs with the same name in other cells apart by cell and id.
+        by_name = {}
+        for cell, graph, name in reps:
+            by_name.setdefault((cell, name), set()).add(graph)
+        self.assertTrue(all(len(ids) == 1 for ids in by_name.values()))
+        drawings = json.loads((self.root / "drawings.json").read_bytes())["drawings"]
+        self.assertEqual(set(drawings), drawn)
+        validation = json.loads((self.root / "remaining" / "renders" / "validation.json").read_bytes())
+        manifest = {e["graph_id"]: e for e in json.loads((self.root / "remaining" / "renders" / "render-manifest.json").read_bytes())["renders"]}
+        self.assertEqual(len(validation["added"]), 117)
+        for entry in validation["added"]:
+            data = (self.root / "remaining" / "renders" / entry["file"]).read_bytes()
+            self.assertEqual(hashlib.sha256(data).hexdigest(), entry["sha256"])
+            self.assertEqual(manifest[entry["graph_id"]]["sha256"], entry["sha256"])
+            self.assertEqual(drawings[entry["graph_id"]], generate.compact_svg(generate.clean_svg(data.decode("utf-8"), entry["file"])))
+            self.assertTrue(entry["result"] == "passed" and all(entry["checks"].values()))
+            self.assertNotRegex(data.decode("utf-8"), r"<script|\son[a-z]+=|href=\"(?!#)|<!DOCTYPE|javascript:")
+        for entry in manifest.values():
+            data = (self.root / "remaining" / "renders" / entry["file"]).read_bytes()
+            self.assertEqual(hashlib.sha256(data).hexdigest(), entry["sha256"])
+        js = (self.root / "dashboard.js").read_text(encoding="utf-8")
+        css = (self.root / "dashboard.css").read_text(encoding="utf-8")
+        self.assertLess(js.index("card.append(familyGallery("), js.index('const more = element("details", "cell-more");'))
+        self.assertLess(js.index('"gallery-integral-families"'), js.index("  block.append(maximal);"))
+        self.assertIn('drawingImage(graph, {title: entry.title}, "fg-drawing")', js)
+        self.assertIn('element("span", "fg-hash", "id " + graph.id.slice(0, 8))', js)
+        self.assertIn("grid-template-columns: repeat(auto-fill, minmax(min(100%, 12.5rem), 1fr))", css)
+        self.assertIn(".fg-card:has(.graph-wide) { grid-column: 1 / -1; }", css)
+        self.assertNotRegex(css[css.index("/* v75: family drawings"):], r"span \d")
 
     def test_d1_o1_visible_headlines_name_archived_500(self):
         """v72 (v71 live review D1-O1): the two visible 530 / 530 strategy headlines and the summary row name archived 500 GeV."""
@@ -1695,7 +1796,7 @@ class CriticalPathV50(unittest.TestCase):
         self.assertEqual((sum(cells), sum(c["total"]["count"] for c in self.data["remaining"]["cells"])), (2935, 4482))
         pillar = next(p for p in self.data["livered"]["programme_progress"]["pillars"] if p["id"] == "public-graphs")
         self.assertEqual((pillar["metric"], pillar["percent_text"]), ("2,935 / 4,482", "65.5%"))
-        self.assertEqual(self.data["snapshot"]["revision"], DashboardV74.REVISION)
+        self.assertEqual(self.data["snapshot"]["revision"], DashboardV75.REVISION)
 
     def test_six_components(self):
         comps = {c["id"]: c for c in self.cp["components"]}

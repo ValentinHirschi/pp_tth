@@ -1102,3 +1102,37 @@ details[open] > summary > .disclosure { transform: translateY(0.12rem) rotate(22
 .nl1-bench-tag { font-size: 0.68rem; color: var(--muted); }
 .nl1-bench-time { margin: 0.1rem 0 0; font-size: 0.76rem; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
 @media (max-width: 23.75rem) { .nl1-events { padding: 0.55rem; } .nl1-event-table tbody th { width: 30%; } }
+
+/* v75: family drawings at first view (owner request, 17 Dec 2026). One card per family slot; wide chain drawings take a full row. */
+.family-gallery { margin-top: 0.9rem; min-width: 0; }
+.fg-heading { font-size: 0.92rem; font-weight: 600; }
+.fg-note { margin-top: 0.2rem; max-width: 60rem; color: var(--muted); font-size: 0.76rem; }
+.fg-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 12.5rem), 1fr)); gap: 0.7rem; margin-top: 0.6rem; align-items: start; }
+.fg-card { display: grid; gap: 0.3rem; min-width: 0; padding: 0.5rem; border: 1px solid var(--line); border-radius: 0.4rem; background: #fbfcfb; }
+.fg-card:has(.graph-wide) { grid-column: 1 / -1; }
+.fg-thumbs { display: grid; gap: 0.4rem; min-width: 0; }
+.fg-figure { min-width: 0; margin: 0; }
+.fg-drawing { display: block; width: 100%; height: auto; aspect-ratio: 8 / 5; object-fit: contain; border: 1px solid var(--line); border-radius: 0.3rem; background: #fff; }
+.fg-drawing.graph-wide { aspect-ratio: 3 / 1; max-height: 16rem; }
+.fg-caption { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.1rem 0.45rem; margin-top: 0.2rem; color: var(--muted); font-size: 0.7rem; min-width: 0; }
+.fg-cell { font-size: 0.7rem; }
+.fg-hash { font: 0.64rem var(--mono); overflow-wrap: anywhere; }
+.fg-also { flex-basis: 100%; font-size: 0.66rem; overflow-wrap: anywhere; }
+.fg-title { font-size: 0.8rem; font-weight: 590; line-height: 1.3; overflow-wrap: anywhere; }
+.fg-meta { color: var(--muted); font-size: 0.72rem; overflow-wrap: anywhere; }
+.fg-meta .numeric { color: var(--ink); font-weight: 600; }
+
+/* v75: dated timing history, one row per measurement; each row names its clock. */
+.timing-history { margin-top: 0.6rem; min-width: 0; }
+.timing-history table { width: 100%; border-collapse: collapse; font-size: 0.74rem; }
+.timing-history th, .timing-history td { padding: 0.3rem 0.4rem; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; overflow-wrap: anywhere; }
+.timing-history thead th { color: var(--muted); font-weight: 580; }
+.timing-history .th-value { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.timing-history .th-failed { color: #8a2b1f; font-weight: 600; }
+@media (max-width: 40rem) {
+  .timing-history thead { display: none; }
+  .timing-history tr { display: grid; grid-template-columns: minmax(0, 1fr); padding: 0.35rem 0; border-bottom: 1px solid var(--line); }
+  .timing-history td { border: 0; padding: 0.05rem 0; }
+  .timing-history td::before { content: attr(data-label) ": "; color: var(--muted); font-weight: 560; }
+  .timing-history .th-value { white-space: normal; }
+}

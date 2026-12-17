@@ -501,6 +501,75 @@ def find_render(renders, cell, graph, where, missing=frozenset()):
     return found
 
 
+VALIDATION_STATUSES = ("new_verified", "reused_validated", "reused_revalidated")
+
+
+def render_validation(directory, renders, cells, families, drawings):
+    """Check the optional renders/validation.json: every family slot (cell family or maximal integral family) lists
+    exactly its representative graphs, each drawn; every added drawing is in the manifest with the same file, SHA-256 and
+    cell and passed every HEPKit check (re-import, loop count, names, model fingerprint, self-contained SVG). Returns the
+    public slot summary, or None without the file."""
+    path = directory / "renders" / "validation.json"
+    if not path.is_file():
+        return None
+    where = "renders/validation.json"
+    document = json.loads(path.read_bytes())
+    if not isinstance(document, dict) or document.get("schema") != "pp-tth-render-validation-v1":
+        raise ValueError(f"{where}: expected schema pp-tth-render-validation-v1")
+    statement = text_value(document, "statement", where)
+    manifest = json.loads((directory / "renders" / "render-manifest.json").read_bytes())["renders"]
+    by_graph = {entry["graph_id"]: entry for entry in manifest}
+    added = object_list(document.get("added"), f"{where} added")
+    for entry in added:
+        label = f"{where} added {entry.get('graph_id')}"
+        listed = by_graph.get(entry.get("graph_id"))
+        if listed is None or any(listed.get(key) != entry.get(key) for key in ("file", "sha256", "cell")):
+            raise ValueError(f"{label}: not in render-manifest.json with the same file, sha256 and cell")
+        checks = entry.get("checks")
+        if entry.get("result") != "passed" or not isinstance(checks, dict) or not checks or \
+                not all(value is True for value in checks.values()) or entry.get("loop_count") != 2:
+            raise ValueError(f"{label}: every HEPKit check must pass (two loops)")
+        if (entry["cell"], entry["graph_id"]) not in renders:
+            raise ValueError(f"{label}: no render")
+    expected, cells_of = {}, {}
+    for cell in cells:
+        for family in cell["families"]:
+            expected[f"cell:{cell['cell']}:{family['id']}"] = [graph["id"] for graph in family["representative_graphs"]]
+            cells_of[f"cell:{cell['cell']}:{family['id']}"] = cell["cell"]
+    for family in (families or {}).get("maximal_families", []):
+        graph = family.get("representative_graph")
+        if not graph:
+            raise ValueError(f"{where}: maximal family {family['id']} has no representative graph")
+        expected[f"maximal:{family['id']}"] = [graph["id"]]
+        cells_of[f"maximal:{family['id']}"] = graph["cell"]
+    slots = object_list(document.get("slots"), f"{where} slots")
+    seen = {}
+    for slot in slots:
+        label = f"{where} slot {slot.get('slot')}"
+        key = f"cell:{slot.get('cell')}:{slot.get('family')}" if slot.get("kind") == "cell" else f"maximal:{slot.get('family')}"
+        targets = object_list(slot.get("targets"), label)
+        if slot.get("slot") != key or key in seen or cells_of.get(key) != slot.get("cell") or expected.get(key) != [target.get("graph_id") for target in targets]:
+            raise ValueError(f"{label}: does not list the representative graphs of that family")
+        for target in targets:
+            if target.get("status") not in VALIDATION_STATUSES or target["graph_id"] not in drawings:
+                raise ValueError(f"{label}: target {target.get('graph_id')} is not drawn or has an unknown status")
+        seen[key] = targets
+    if set(seen) != set(expected):
+        raise ValueError(f"{where}: slots must cover every family exactly once ({len(seen)} of {len(expected)})")
+    new = {entry["graph_id"] for entry in added}
+    flagged = {target["graph_id"] for targets in seen.values() for target in targets if target["status"] == "new_verified"}
+    if new != flagged:
+        raise ValueError(f"{where}: the added drawings and the new_verified targets differ")
+    summary = {"slots": len(seen), "cell_slots": sum(key.startswith("cell:") for key in seen),
+               "maximal_slots": sum(key.startswith("maximal:") for key in seen),
+               "representative_positions": sum(len(targets) for targets in seen.values()),
+               "distinct_graphs": len({target["graph_id"] for targets in seen.values() for target in targets}),
+               "added": len(new)}
+    if document.get("summary") != summary:
+        raise ValueError(f"{where}: summary {document.get('summary')} disagrees with the slots {summary}")
+    return {**summary, "statement": statement}
+
+
 def coverage_key(family):
     count, progress = family["count"], family["progress"]
     reached = 0
@@ -1276,9 +1345,6 @@ def build_remaining(directory, milestone_rows):
         documents[row["id"]] = json.loads(path.read_bytes())
         cells.append(graph_view(documents[row["id"]], row["id"], row, renders, pins,
                                 items if items.is_file() else None, missing, drawings))
-    unused = {graph for _, graph in renders} - set(drawings)
-    if unused:
-        raise ValueError(f"remaining/: {len(unused)} renders belong to no representative graph")
     ingredients, waits = None, []
     if (directory / "ingredients.json").is_file():
         ingredients = ingredient_view(json.loads((directory / "ingredients.json").read_bytes()), milestones, pins)
@@ -1328,6 +1394,27 @@ def build_remaining(directory, milestone_rows):
     if (directory / "families.json").is_file():
         families_document = json.loads((directory / "families.json").read_bytes())
         families = family_view(families_document, cells, pins)
+        # v75: each maximal integral family shows the drawing of its representative graph (owner request, 17 Dec 2026).
+        # Coverage of every family slot is enforced by renders/validation.json when present.
+        for family in families["maximal_families"]:
+            graph = family.get("representative_graph")
+            if not graph:
+                continue
+            svg = renders.get((graph["cell"], graph["id"]))
+            if svg is None:
+                matches = [text for (owner, name), text in renders.items() if owner is None and name == graph["id"]]
+                if len(matches) > 1:
+                    raise ValueError(f"families.json {family['id']}: no unique HEPKit render for graph {graph['id']}")
+                svg = matches[0] if matches else None
+            if svg is not None and graph["id"] in missing:
+                raise ValueError(f"families.json {family['id']}: graph {graph['id']} has a render but is listed in missing.json")
+            graph["drawn"] = svg is not None
+            if svg is not None:
+                drawings[graph["id"]] = svg
+    unused = {graph for _, graph in renders} - set(drawings)
+    if unused:
+        raise ValueError(f"remaining/: {len(unused)} renders belong to no representative graph")
+    drawing_slots = render_validation(directory, renders, cells, families, drawings)
     if all(family.get("graphs") is not None for cell in cells for family in cell["families"]):
         check_graph_names(documents, cells, families_document)
         if families is not None:
@@ -1345,6 +1432,7 @@ def build_remaining(directory, milestone_rows):
             "overview": overview, "one_loop_square": squares, "cells": cells,
             "drawings": {graph: compact_svg(svg) for graph, svg in sorted(drawings.items())},
             "missing_drawings": {"reason": missing_reason, "graphs": sorted(missing)} if missing else None,
+            "drawing_slots": drawing_slots,
             "families": families, "history": history,
             "history_changes": history_changes(history), "double_virtual": waits, "ingredients": ingredients}
 

@@ -680,10 +680,12 @@ function nl1EventsBlock(spec) {
   // v74: the public fixed-mass q q̄ core (7a9d2cea) and crossline8 with its Taylor engine (4d1f13b4), kept apart from the numerical
   // work: one dated 66 / 87 driver run on two changed events with the older kernels, then the reusable parts timed one by one on one
   // core after one-time preparation (never added up), the kept misses and the earlier 58 / 87 timing as history. No status or count.
-  const live = spec.live66;
+  // v75: the same card shows the later measured 81 / 87 run (live81); the 66 / 87 run stays in the dated timing history.
+  const liveKey = spec.live81 ? "live81" : "live66";
+  const live = spec[liveKey];
   if (live) {
-    const card = element("article", "nl1-event nl1-live66");
-    card.dataset.event = "live66";
+    const card = element("article", "nl1-event nl1-live66 nl1-" + liveKey);
+    card.dataset.event = liveKey;
     const top = element("div", "nl1-event-head");
     const chip = element("span", "status-chip status-" + live.verdict);
     statusContents(chip, live.verdict);
@@ -756,7 +758,50 @@ function nl1EventsBlock(spec) {
     grid.append(card);
   }
   box.append(grid);
+  const history = timingHistory(spec.timing_history);
+  if (history) box.append(history);
   return box;
+}
+
+// v75: dated timing history of the q q̄ nₗ¹ driver runs and separately timed parts. One row per measurement with its date,
+// event, run, clock (wall or CPU) and outcome. Rows are never added up; failed or refused rows stay with their reason.
+function timingHistory(spec) {
+  if (!spec || !Array.isArray(spec.rows) || !spec.rows.length) return null;
+  const wrap = element("section", "timing-history");
+  wrap.id = "timing-history";
+  const title = element("h4", "nl1-live-kicker", spec.title);
+  title.id = "timing-history-title";
+  wrap.setAttribute("aria-labelledby", title.id);
+  wrap.append(title, element("p", "nl1-event-note", spec.note));
+  const table = element("table");
+  table.append(element("caption", "sr-only", spec.title));
+  const columns = [["date", "Date"], ["run", "Run"], ["event", "Event"], ["role", "What was timed"], ["clock", "Clock"], ["value", "Time"], ["outcome", "Outcome"]];
+  const head = table.createTHead().insertRow();
+  for (const [, label] of columns) {
+    const th = element("th", "", label);
+    th.scope = "col";
+    head.append(th);
+  }
+  const body = table.createTBody();
+  for (const row of spec.rows) {
+    const tr = body.insertRow();
+    tr.dataset.run = row.run;
+    for (const [key, label] of columns) {
+      const td = tr.insertCell();
+      td.dataset.label = label;
+      if (key === "date") {
+        const date = new Date(row.date + "T00:00:00Z");
+        td.append(Number.isNaN(date.getTime()) ? row.date : dateFormat.format(date));
+      } else td.append(row[key] ?? "—");
+      if (key === "value") td.className = "th-value";
+      if (key === "outcome" && /^(failed|refused)/i.test(row.outcome || "")) td.className = "th-failed";
+    }
+  }
+  const scroll = element("div", "");
+  scroll.append(table);
+  wrap.append(scroll);
+  if (spec.scope) wrap.append(element("p", "nl1-event-note", spec.scope));
+  return wrap;
 }
 
 function renderCoverage() {
@@ -1244,6 +1289,64 @@ function drawingFigure(graph, family) {
   return figure;
 }
 
+// v75 (owner request, 17 Dec 2026): every family slot shows its representative drawings at first view, without a click,
+// hover or disclosure. One card per family: the HEPKit drawing of each representative graph with its cell-qualified name
+// and the start of its stable id, the family title (a link to the full record and graph list), its graph count and bar.
+let slotOwnersCache = null;
+
+function slotOwners() {
+  if (slotOwnersCache) return slotOwnersCache;
+  slotOwnersCache = new Map();
+  const add = (graphId, label) => slotOwnersCache.set(graphId, [...(slotOwnersCache.get(graphId) || []), label]);
+  const remaining = snapshot.remaining || {};
+  for (const cell of remaining.cells || []) {
+    for (const family of cell.families) for (const graph of family.representative_graphs) add(graph.id, family.title);
+  }
+  for (const family of remaining.families?.maximal_families || []) add(family.representative_graph.id, family.title);
+  return slotOwnersCache;
+}
+
+function cellShort(id) {
+  const record = snapshot.milestones.find(item => item.id === id);
+  return record ? (record.channel === "gg" ? "gg" : "qq̄") + " " + flavours.get(record.flavour) : id;
+}
+
+function galleryCard(entry) {
+  const card = element("article", "fg-card");
+  card.dataset.family = entry.familyId;
+  const thumbs = element("div", "fg-thumbs");
+  for (const graph of entry.graphs) {
+    const figure = element("figure", "fg-figure");
+    const caption = element("figcaption", "fg-caption");
+    caption.append(element("span", "graph-id", graph.name || graph.id.slice(0, 8)), element("span", "fg-cell", cellShort(graph.cell)),
+      element("span", "fg-hash", "id " + graph.id.slice(0, 8)));
+    caption.title = "Stable graph id " + graph.id + (graph.name ? "; the name " + graph.name + " is per cell" : "");
+    const others = (slotOwners().get(graph.id) || []).filter(title => title !== entry.title);
+    if (others.length) caption.append(element("span", "fg-also", "Same graph also represents " + others.join(", ")));
+    figure.append(drawingImage(graph, {title: entry.title}, "fg-drawing"), caption);
+    thumbs.append(figure);
+  }
+  const title = element("a", "fg-title", entry.title);
+  title.href = "#" + entry.anchor;
+  const meta = element("p", "fg-meta");
+  meta.append(element("span", "numeric", count(entry.progress.complete) + " / " + count(entry.count)),
+    " " + (entry.count === 1 ? "graph" : "graphs") + " complete" + (entry.extra ? " · " + entry.extra : ""));
+  card.append(thumbs, title, progressBar(entry.progress, entry.title + ": " + workHeadline(entry.progress, "graphs")), meta);
+  return card;
+}
+
+function familyGallery(entries, heading, note, id) {
+  const section = element("section", "family-gallery");
+  section.id = id;
+  const title = element("h4", "fg-heading", heading);
+  title.id = id + "-title";
+  section.setAttribute("aria-labelledby", title.id);
+  const grid = element("div", "fg-grid");
+  grid.append(...entries.map(galleryCard));
+  section.append(title, element("p", "fg-note", note), grid);
+  return section;
+}
+
 const groupTitles = new Map();
 const graphIndex = [];
 
@@ -1532,9 +1635,17 @@ function remainingCell(cell, shared) {
   const list = element("div", "family-list");
   list.append(element("p", "family-order", "All " + cell.families.length + " families, least complete first, each with one representative drawing. Open a family for its other drawings, public results, work in progress and the list of its graphs."));
   list.append(...cell.families.map(family => familyRecord({...family, cellId: cell.cell, asOf: cell.as_of}, cell.unit)));
+  const drawings = cell.families.reduce((sum, family) => sum + family.representative_graphs.length, 0);
+  card.append(familyGallery(cell.families.map(family => ({
+    familyId: family.id, anchor: "family-" + cell.cell + "-" + family.id, title: family.title, count: family.count,
+    progress: family.progress, graphs: family.representative_graphs.map(graph => ({...graph, cell: cell.cell}))})),
+  count(cell.families.length) + " families · " + count(drawings) + " representative drawings",
+  "Each card shows the HEPKit drawings of the family's representative graphs, named as in this cell (the start of the stable id tells " +
+    "graphs with the same name in other cells apart), and its graph count. Select a title for the family record and its list of graphs.",
+  "gallery-" + cell.cell));
   const more = element("details", "cell-more");
   more.id = card.id + "-more";
-  more.append(element("summary", "", "Show the " + cell.families.length + " families, how they were counted and their drawings"), notes, list);
+  more.append(element("summary", "", "Family records: how the " + cell.families.length + " families were counted, their work and graph lists"), notes, list);
   card.append(more);
   return card;
 }
@@ -2112,6 +2223,16 @@ function familiesBlock(view) {
     }
     wrap.append(list);
     maximal.append(wrap);
+  }
+  // v75: the representative drawing of every maximal integral family, visible at first view (owner request, 17 Dec 2026).
+  if (view.maximal_families.length && view.maximal_families.every(family => family.representative_graph)) {
+    const ordered = view.maximal_families.slice().sort((a, b) => (a.unlocks?.order_step ?? 0) - (b.unlocks?.order_step ?? 0));
+    block.append(familyGallery(ordered.map(family => ({
+      familyId: family.id, anchor: "maximal-" + family.id, title: family.title || family.id, count: family.count, progress: family.progress,
+      graphs: [family.representative_graph], extra: family.unlocks ? "step " + family.unlocks.order_step + " of " + view.maximal_families.length : ""})),
+    count(view.maximal_families.length) + " integral families · one representative drawing each",
+    "In the order of attack. The representative graph is drawn in the cell named under it. Select a title for the family's pipeline, " +
+      "work and graph progress.", "gallery-integral-families"));
   }
   block.append(maximal);
   const censusNow = censusTotals(snapshot.remaining);
