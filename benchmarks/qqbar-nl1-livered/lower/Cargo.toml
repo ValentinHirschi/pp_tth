@@ -1,0 +1,46 @@
+[package]
+name = "qqlive-lower"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.96"
+description = "One-core arbitrary-event n_l^1 q qbar -> t tbar H lower-order evaluator (UV, BN IR, one-loop squares, hard cross) with in-process elementary endpoint supply, fixed exact mt = 1733/10, mH = 125"
+readme = "README.md"
+publish = false
+autobins = false
+autoexamples = false
+autobenches = false
+
+[workspace]
+members = [".", "elementary"]
+resolver = "3"
+
+[lib]
+name = "qqlive_lower"
+path = "src/lib.rs"
+
+[[bin]]
+name = "qqlive-lower"
+path = "src/main.rs"
+
+[dependencies]
+# public pp-tth library at the repository root (direct relative path, no vendored copy)
+pp-tth = { path = "../../.." }
+qqbar-elementary = { path = "elementary" }
+symbolica = { version = "~3.0.2", default-features = false, features = ["integer-gmp", "float-mpfr", "serde", "bincode"] }
+symbolica-amflow = { git = "https://github.com/alphal00p/RustFlow", rev = "8e5cb6cf9b2bd416784557a3a3cfd558b699bea5" }
+serde_json = { version = "=1.0.157", features = ["float_roundtrip"] }
+sha2 = "=0.10.9"
+
+[patch.crates-io]
+symbolica = { git = "https://github.com/symbolica-dev/symbolica", rev = "4b15efef7baa286e41eddf02f72b1088eed0a26b" }
+numerica = { git = "https://github.com/symbolica-dev/symbolica", rev = "4b15efef7baa286e41eddf02f72b1088eed0a26b" }
+graphica = { git = "https://github.com/symbolica-dev/symbolica", rev = "4b15efef7baa286e41eddf02f72b1088eed0a26b" }
+symbolica-typst-plugin = { git = "https://github.com/symbolica-dev/symbolica-typst-plugin", rev = "57b7455b37c30f4f87353c0073e49f5225e937ab" }
+
+[profile.release]
+debug = false
+
+# the elementary subcrate keeps the optimisation settings it was verified with
+[profile.release.package.qqbar-elementary]
+opt-level = 2
+codegen-units = 16

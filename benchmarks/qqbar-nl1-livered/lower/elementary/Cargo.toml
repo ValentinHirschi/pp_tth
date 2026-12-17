@@ -1,0 +1,30 @@
+[package]
+name = "qqbar-elementary"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.96"
+description = "Elementary one-loop scalar cells (tadpole and two-point) of the ordered q qbar -> t tbar H bank through epsilon^+2 at exact NL1v1 events"
+readme = "README.md"
+publish = false
+autobins = false
+autoexamples = false
+autobenches = false
+
+[lib]
+name = "qqbar_elementary"
+path = "src/lib.rs"
+
+[[bin]]
+name = "qqbar-elementary"
+path = "src/main.rs"
+
+# Workspace member of ../ (qqlive-lower). Feature sets are chosen to equal the unified set of the
+# workspace: numerica integer-gmp + float-mpfr (no extra defaults), serde_json float_roundtrip (the
+# feature pp-tth requests). The standalone version of this crate asked for serde_json "arbitrary_precision"; that
+# feature changes serde_json::Number for every crate in the build (pp-tth reads f64 data through it),
+# and this crate only formats/parses decimal STRINGS, so it is not requested here. Both test suites
+# run in this unified configuration.
+[dependencies]
+numerica = { git = "https://github.com/symbolica-dev/symbolica", rev = "4b15efef7baa286e41eddf02f72b1088eed0a26b", default-features = false, features = ["integer-gmp", "float-mpfr"] }
+sha2 = "=0.10.9"
+serde_json = { version = "=1.0.157", features = ["float_roundtrip"] }
