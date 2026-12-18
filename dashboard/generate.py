@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build the static scientific dashboard from the catalogue and pinned Git objects."""
+"""Audit the pinned scientific record and publish the current dashboard projection."""
 
 import argparse
 from collections import Counter
@@ -49,7 +49,7 @@ def write_atomic(path, content):
         try:
             stream.write(content)
             stream.flush()
-            os.fchmod(stream.fileno(), 0o644)
+            os.fchmod(stream.fileno(), path.stat().st_mode & 0o777 if path.exists() else 0o600)
             os.replace(temporary, path)
         finally:
             temporary.unlink(missing_ok=True)
@@ -121,7 +121,7 @@ class Evidence:
                 if git("cat-file", "-t", spec).strip() != b"blob":
                     raise ValueError(f"expected a tracked file for {key}")
                 self.blobs[key] = spec
-                stamp = git("log", "-1", "--format=%cI", revision, "--", str(path)).decode().strip()
+                stamp = git("log", "-1", "--format=%cI", revision, "--", f":(top,literal){path}").decode().strip()
                 source.update(url=f"{REPOSITORY}/blob/{revision}/{quote(str(path))}",
                               revision=revision, date=utc_time(stamp)[:10])
             else:
@@ -2024,7 +2024,8 @@ def main():
     if livered_path is None and args.remaining.resolve() == REMAINING.resolve() and LIVERED_FILE.is_file():
         livered_path = LIVERED_FILE
     try:
-        data = build(json.loads(args.catalogue.read_bytes()), args.remaining, livered_path)
+        catalogue = json.loads(args.catalogue.read_bytes())
+        data = build(catalogue, args.remaining, livered_path)
         drawings = None
         if data.get("remaining", {}).get("drawings"):
             drawings = {"schema_version": 1, "revision": data["snapshot"]["revision"], "drawings": data["remaining"]["drawings"]}
@@ -2034,8 +2035,27 @@ def main():
         pipeline = (data.get("remaining", {}).get("families") or {}).pop("pipeline_file", None)
         if pipeline is not None:
             pipeline = {"revision": data["snapshot"]["revision"], **pipeline}
-        outputs = [(args.output, json_bytes(data))] + ([(drawings_path, json_bytes(drawings))] if drawings else []) + \
-            ([(args.output.with_name(PIPELINE_FILE), json_bytes(pipeline))] if pipeline else [])
+        drawing_bytes = json_bytes(drawings) if drawings else None
+        if args.remaining.resolve() == REMAINING.resolve():
+            # The full scientific record stays in memory. Only the current projection is served.
+            if __package__:
+                from . import current
+            else:
+                import current
+            if not pipeline or not drawing_bytes or livered_path is None or livered_path.resolve() != LIVERED_FILE:
+                raise ValueError("current dashboard requires its validated inventories, event evidence and drawings")
+            payload = current.encode(current.project(HERE, drawings=drawing_bytes, pipeline=pipeline, catalogue=catalogue))
+        else:
+            # Custom inventories are offline validation fixtures. Never replace a served asset with one.
+            destinations = {args.output.resolve(), drawings_path.resolve(), args.output.with_name(PIPELINE_FILE).resolve()}
+            if destinations & {HERE / name for name in ("data.json", "drawings.json", PIPELINE_FILE)}:
+                raise ValueError("custom inventories need an isolated output directory")
+            payload = json_bytes(data)
+        outputs = [(args.output, payload)]
+        if drawing_bytes:
+            outputs.append((drawings_path, drawing_bytes))
+        if pipeline:
+            outputs.append((args.output.with_name(PIPELINE_FILE), json_bytes(pipeline)))
         if args.check:
             for path, content in outputs:
                 if not path.is_file() or path.read_bytes() != content:

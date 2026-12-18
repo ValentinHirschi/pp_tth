@@ -1,150 +1,158 @@
-"""Owner request (16 Dec 2026): the two coverage cards open the page under a compact header.
-
-Static checks of index.html and dashboard.js, plus the DOM-free derivation check top_cards_logic.mjs (needs Node).
-Run with ``python3 -B -m unittest dashboard/tests/test_top_cards.py``.
-"""
-
-import html.parser
+"""Cross-check the current projection, source links and page entry points."""
+from copy import deepcopy
+from hashlib import sha256
+from html.parser import HTMLParser
 import json
+from pathlib import Path
 import re
 import shutil
 import subprocess
+import sys
 import unittest
-from pathlib import Path
+from urllib.parse import urlsplit
 
-DASHBOARD = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+import current  # noqa: E402
 
 
-class _Sections(html.parser.HTMLParser):
+class Page(HTMLParser):
     def __init__(self):
         super().__init__()
-        self.depth = 0
-        self.results_depth = None
-        self.sections = []
-        self.ids = []
-        self.nav = []
-        self.in_nav = False
-        self.masthead = ""
+        self.ids, self.anchors, self.labels, self.resources = [], [], [], []
+        self.views = {"data-event": [], "data-route": []}
 
-    def handle_starttag(self, tag, attrs):
-        attrs = dict(attrs)
-        if tag == "header" and "masthead" in (attrs.get("class") or ""):
-            self.masthead = attrs.get("class")
-        if tag == "nav":
-            self.in_nav = True
-        if self.in_nav and tag == "a":
-            self.nav.append(attrs.get("href"))
-        if attrs.get("id"):
+    def handle_starttag(self, tag, attributes):
+        attrs = dict(attributes)
+        if "id" in attrs:
             self.ids.append(attrs["id"])
-        if tag in ("br", "meta", "link", "input", "img"):
-            return
-        self.depth += 1
-        if attrs.get("id") == "results":
-            self.results_depth = self.depth
-        elif tag == "section" and self.results_depth is not None and self.depth == self.results_depth + 1:
-            self.sections.append(attrs.get("id"))
-
-    def handle_endtag(self, tag):
-        if tag == "nav":
-            self.in_nav = False
-        if tag in ("br", "meta", "link", "input", "img"):
-            return
-        if self.results_depth is not None and self.depth == self.results_depth and tag == "div":
-            self.results_depth = None
-        self.depth -= 1
+        if tag == "a":
+            self.anchors.append(attrs["href"])
+        for key in ("aria-controls", "aria-labelledby", "aria-describedby"):
+            self.labels.extend(attrs.get(key, "").split())
+        if tag == "script":
+            self.resources.append(attrs["src"])
+        if tag == "link" and attrs["rel"] in {"preload", "stylesheet"}:
+            self.resources.append(attrs["href"])
+        for key, values in self.views.items():
+            if key in attrs:
+                values.append(attrs[key])
 
 
-class TopCards(unittest.TestCase):
+class CurrentProjection(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.parser = _Sections()
-        cls.parser.feed((DASHBOARD / "index.html").read_text())
-        cls.script = (DASHBOARD / "dashboard.js").read_text()
+        cls.html = (ROOT / "index.html").read_text()
+        cls.script = (ROOT / "dashboard.js").read_text()
+        cls.page = Page()
+        cls.page.feed(cls.html)
+        cls.data = json.loads((ROOT / "data.json").read_bytes())
+        cls.evidence = json.loads((ROOT / "evidence/current.json").read_bytes())
+        cls.setup = json.loads((ROOT / "evidence/setup.json").read_bytes())
 
-    def test_coverage_is_first_section(self):
-        sections = self.parser.sections
-        self.assertEqual(sections[0], "coverage", sections)
-        for later in ("programme-progress", "livered", "remaining", "closing-path", "archive"):
-            self.assertIn(later, sections)
-            self.assertLess(sections.index("coverage"), sections.index(later))
+    def test_generated_bytes_and_public_schema(self):
+        self.assertEqual(current.encode(current.project()), (ROOT / "data.json").read_bytes())
+        self.assertEqual(set(self.data), set("schema coefficients snapshot refusal joint components lower sources "
+                                             "methods programme census families integrals priority drawingsSha256".split()))
+        self.assertEqual(self.data["schema"], 3)
+        self.assertEqual(self.data["snapshot"], {
+            "revision": "90353ff34376667fb352df4ebaadd2c52432a732",
+            "latest_science": "e2930e396b1d469234ac588443145b99c392e3b4",
+            "timestamp": "2026-12-17T23:44:28Z", "date": "2026-12-17"})
 
-    def test_cards_before_summary_and_detail_inside_coverage(self):
-        ids = self.parser.ids
-        # Layout pass of 16 Dec 2026: the workflow strip sits below both matrices and the tracker legend.
-        order = ["coverage-controls", "matrices", "tracker-legend", "workflow-strip", "coefficient-detail", "remaining-pointer", "summary-cards"]
-        positions = [ids.index(name) for name in order]
-        self.assertEqual(positions, sorted(positions))
-        self.assertLess(ids.index("summary-cards"), ids.index("programme-progress"))
+    def test_anchors_resources_and_sections(self):
+        ids = self.page.ids
+        self.assertEqual(len(ids), len(set(ids)))
+        for anchor in self.page.anchors:
+            self.assertTrue(anchor.startswith("#") and anchor[1:] in ids)
+        for target in self.page.labels:
+            self.assertIn(target, ids)
+        for resource in self.page.resources:
+            self.assertRegex(resource, r"^/[\w./-]+$")
+            self.assertTrue((ROOT / resource[1:]).is_file())
+        sections = "held fixed-count results setup cost graphs atlas sources".split()
+        self.assertEqual(sorted(sections, key=ids.index), sections)
+        self.assertEqual(self.page.views["data-event"], ["fresh", "reference", "published"])
+        self.assertEqual(self.page.views["data-route"], ["qqbar", "gg", "other", "square"])
+        self.assertEqual(set(re.findall(r'request\("([^"]+)"\)', self.script)), {"/data.json", "/drawings.json"})
 
-    def test_compact_header_and_navigation(self):
-        self.assertIn("masthead-compact", self.parser.masthead)
-        self.assertEqual(self.parser.nav[0], "#coverage")
-        for target in self.parser.nav:
-            self.assertIn(target.lstrip("#"), self.parser.ids + ["top"])
+    def test_no_history_or_local_information(self):
+        text = self.html + self.script + json.dumps(self.data, ensure_ascii=False)
+        self.assertNotRegex(text, r"(?i)\b(archive|timeline|news|history|timing_history|milestones|grant|"
+                                  r"tasks?|tokens?|private|legacy|CHF)\b|/(?:home|shared|tmp)/|"
+                                  r"https?://[^/\s]+@|[?&]\w*(?:key|secret|token)=")
+        self.assertNotRegex(text, r"\d+(?:\.\d+)?\s*%")
+        self.assertNotIn("innerHTML", self.script)
+        self.assertNotIn("localStorage", self.script)
 
-    def test_no_live_framing_for_a_static_snapshot(self):
-        page = (DASHBOARD / "index.html").read_text()
-        self.assertNotIn("Live Progress", page)
-        self.assertNotIn("Live Programme Pulse", page)
-        self.assertNotIn("Live four-pillar", self.script)
+    def test_public_sources_at_exact_snapshot(self):
+        self.assertEqual(set(self.data["sources"]), set(current.SOURCES))
+        self.assertEqual(len(current.SOURCES), 8)
+        for title, url in self.data["sources"].items():
+            parts = urlsplit(url)
+            self.assertEqual((parts.scheme, parts.netloc, parts.query, parts.fragment), ("https", "github.com", "", ""))
+            path = current.SOURCES[title]
+            self.assertEqual(url, f"{current.audit.REPOSITORY}/blob/{current.BASE}/{path}")
+            raw = current.audit.git("cat-file", "blob", f"{current.BASE}:{path}")
+            self.assertEqual(sha256(raw).hexdigest(), (self.evidence["basis"] | self.setup["basis"])[path])
 
-    def test_archived_view_is_default_and_ledger_kept(self):
-        self.assertRegex(self.script, r'let coverageView = "archived";')
-        self.assertIn('ledger: {label: "Two-event ledger"', self.script)
-        # The catalogue status is never rewritten: the ledger value is the record's own status.
-        self.assertIn("const ledger = statusNames[record.status] ? record.status : \"unknown\";", self.script)
-        self.assertNotRegex(self.script, r"record\.status\s*=[^=]")
+    def test_reject_indirect_inputs_and_changed_hashes(self):
+        for path in ("../dashboard/catalogue.json", "/catalogue.json", "./catalogue.json", "evidence/current.json"):
+            with self.assertRaises(ValueError):
+                current.pinned(ROOT, path, "0" * 64)
 
-    def test_catalogue_statuses_untouched(self):
-        data = json.loads((DASHBOARD / "data.json").read_text())
-        status = {row["id"]: row["status"] for row in data["milestones"]}
-        for channel in ("gg", "qqbar"):
-            self.assertEqual(status[f"{channel}-two_loop_born-1"], "partial")
-            self.assertEqual(status[f"{channel}-double_virtual-1"], "open")
-            self.assertEqual(status[f"{channel}-double_virtual-0"], "open")
-            self.assertEqual(status[f"{channel}-two_loop_born-0"], "partial")
-        cells = {cell["cell"]: cell for cell in data["remaining"]["cells"]}
-        self.assertEqual((cells["gg-two_loop_born-0"]["tally"]["complete"], cells["gg-two_loop_born-0"]["total"]["count"],
-                          cells["gg-two_loop_born-0"]["tally"]["partial"]), (1954, 3313, 1))
-        self.assertEqual((cells["qqbar-two_loop_born-0"]["tally"]["complete"], cells["qqbar-two_loop_born-0"]["total"]["count"]), (451, 639))
+    def test_reference_event_does_not_close_the_sum(self):
+        rows = self.data["coefficients"]
+        self.assertEqual([r["fresh"][2] for r in rows], ["refused", "open", "ready", "ready", "open", "open"])
+        self.assertEqual([r["reference"][2] for r in rows],
+                         ["qualified", "qualified", "complete", "complete", "open", "open"])
+        self.assertEqual([r["published"][2] for r in rows],
+                         ["open", "open", "complete", "complete", "open", "open"])
+        self.assertTrue(all(r["reference"][1] == r["published"][1] == "complete" for r in rows))
+        self.assertTrue(all(set(r["one_core_point"].values()) == {None} for r in rows))
 
-    def test_no_point_beyond_the_archived_event_marked_complete(self):
-        self.assertNotRegex(self.script, r"683\.28")
-        self.assertIn("the 1 TeV event and fresh phase-space points stay open; each needs its own evaluation there", self.script)
-        self.assertNotIn("arbitrary-point", self.script)
+    def test_setup_is_partitioned_and_covers_both_terms(self):
+        rows = self.data["programme"]
+        methods = {r["id"]: r for r in self.data["methods"]}
+        self.assertEqual(len(rows), 12)
+        self.assertEqual({(r["channel"], r["power"], r["term"]) for r in rows},
+                         {(ch, p, t) for ch in ("qqbar", "gg") for p in range(3) for t in ("born", "square")})
+        for ch, expected in [("qqbar", [44, 14, 11, 8, 6, 4]), ("gg", [38, 80, 16, 12, 142, 155])]:
+            row = next(r for r in rows if (r["channel"], r["power"], r["term"]) == (ch, 1, "born"))
+            self.assertEqual([methods[k]["count"] for k in row["rows"]], expected)
+        for key in ("quark_triangles", "quark_pentagons"):
+            self.assertEqual(methods[key]["steps"][3][0], "missing")
+        self.assertIn("47 T1 masters", methods["quark_triangles"]["steps"][1][1])
+        self.assertIn("four lower equations only", methods["quark_pentagons"]["steps"][1][1])
+        self.assertIn("after subtraction", methods["two_light"]["steps"][3][1])
+        self.assertIn("after subtraction", self.script)
 
-    @unittest.skipUnless(shutil.which("node"), "Node is not installed")
-    def test_derivations_and_timings(self):
-        result = subprocess.run(["node", str(DASHBOARD / "tests" / "top_cards_logic.mjs"), str(DASHBOARD)],
-                                capture_output=True, text=True, timeout=300)
-        self.assertEqual(result.returncode, 0, result.stdout[-4000:] + result.stderr[-4000:])
-        report = json.loads(result.stdout)
-        self.assertEqual(report["failures"], [])
-        self.assertEqual(report["cells"]["gg-double_virtual-1"]["event"], "complete")
-        self.assertTrue(report["cells"]["gg-double_virtual-1"]["qualified"])
-        self.assertTrue(re.fullmatch(r"e2e-gg", report["timing"]["gg"][-1]["id"]))
+    def test_no_unsupported_eligibility_or_incomplete_programme(self):
+        for mutate in (lambda d: d["programme"].pop(),
+                       lambda d: d["programme"][0].update(evidence="event_method"),
+                       lambda d: d["methods"]["quark_triangles"]["steps"].pop(),
+                       lambda d: d["methods"]["quark_pentagons"]["steps"][2].__setitem__(0, "invented")):
+            wrong = deepcopy(self.setup)
+            mutate(wrong)
+            with self.assertRaises(ValueError):
+                current.methods_for_graphs(wrong)
 
-    @unittest.skipUnless(shutil.which("node"), "Node is not installed")
-    def test_clarity_derivations(self):
-        """Owner clarity pass (16 Dec 2026): B2, B4, B5, B6 and timing scope, derived from data.json (clarity_logic.mjs)."""
-        result = subprocess.run(["node", str(DASHBOARD / "tests" / "clarity_logic.mjs"), str(DASHBOARD)],
-                                capture_output=True, text=True, timeout=300)
-        self.assertEqual(result.returncode, 0, result.stdout[-4000:] + result.stderr[-4000:])
-        report = json.loads(result.stdout)
-        self.assertEqual(report["failures"], [])
-        self.assertEqual(report["census"]["open"], 1547)
-        self.assertNotIn("D0937", report["kpiNote"])
-        self.assertEqual(report["stages"]["contradicting"], 0)
-        self.assertEqual(report["stages"]["upgraded"], 0)
-        self.assertEqual(report["classes"]["planar-two-loop-boxes"]["lead"], "232 of 558 complete · 326 open (326 not started)")
+    def test_asset_identity(self):
+        raw = (ROOT / "drawings.json").read_bytes()
+        self.assertEqual(sha256(raw).hexdigest(), self.data["drawingsSha256"])
+        self.assertEqual(len(self.data["priority"]), 2)
+        assets = json.loads(raw)["drawings"]
+        self.assertEqual(len(assets), 214)
+        for pos, svg in self.data["priority"].items():
+            self.assertEqual(assets[sorted(assets)[int(pos)]], svg)
 
-    def test_science_revision_label_and_no_stale_literals(self):
-        self.assertNotIn("Public HEAD", self.script)
-        self.assertIn('"Science revision · "', self.script)
-        self.assertNotIn("Only D0937 = D0939 open", self.script)
-        # Catalogue prose is shown verbatim (as dated history), never rewritten in place.
-        self.assertNotRegex(self.script, r"family\.remains\s*=[^=]")
-        self.assertNotRegex(self.script, r"\.replaceAll\(")
+    @unittest.skipUnless(shutil.which("node"), "Node is required for the browser logic checks")
+    def test_client_logic(self):
+        for name in ("top_cards_logic", "clarity_logic", "gallery_logic", "render_check"):
+            with self.subTest(name=name):
+                result = subprocess.run(["node", str(ROOT / "tests" / (name + ".mjs"))],
+                                        cwd=ROOT, capture_output=True, text=True)
+                self.assertEqual(result.returncode, 0, result.stderr)
 
 
 if __name__ == "__main__":

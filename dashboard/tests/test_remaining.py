@@ -24,7 +24,23 @@ import remaining_fixtures as fixtures  # noqa: E402
 spec = importlib.util.spec_from_file_location("dashboard_generate", HERE.parent / "generate.py")
 generate = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(generate)
-MILESTONES = json.loads((HERE.parent / "data.json").read_bytes())["milestones"]
+
+
+def audit_record():
+    """Keep testing the complete scientific record without shipping it in the browser payload."""
+    data = generate.build(json.loads((HERE.parent / "catalogue.json").read_bytes()),
+                          generate.REMAINING, generate.LIVERED_FILE)
+    data, drawings = generate.split_drawings(data)
+    pipeline = data["remaining"]["families"].pop("pipeline_file")
+    if (generate.json_bytes(drawings) != (HERE.parent / "drawings.json").read_bytes() or
+            generate.json_bytes({"revision": data["snapshot"]["revision"], **pipeline})
+            != (HERE.parent / "family-pipeline.json").read_bytes()):
+        raise AssertionError("Generated evidence assets differ")
+    return data
+
+
+AUDIT = audit_record()
+MILESTONES = AUDIT["milestones"]
 
 
 class RemainingSchema(unittest.TestCase):
@@ -754,7 +770,7 @@ class LiveRedSchema(unittest.TestCase):
         self.assertEqual(len(prog["pillars"]), 4)
         self.assertLessEqual({p["status"] for p in prog["pillars"]}, set(generate.PROGRAMME_STATUSES))
         self.assertIn("public", {p["status"] for p in prog["pillars"]})
-        data = json.loads((HERE.parent / "data.json").read_bytes())
+        data = AUDIT
         complete = sum(c["tally"]["complete"] for c in data["remaining"]["cells"])
         total = sum(c["total"]["count"] for c in data["remaining"]["cells"])
         self.assertEqual(prog["pillars"][0]["metric"], f"{complete:,} / {total:,}")
@@ -925,7 +941,7 @@ class DashboardV77(unittest.TestCase):
 
     def setUp(self):
         self.root = HERE.parents[0]
-        self.data = json.loads((self.root / "data.json").read_bytes())
+        self.data = AUDIT
         self.livered = json.loads((self.root / "livered.json").read_bytes())
         self.families = json.loads((self.root / "remaining" / "families.json").read_bytes())
         self.items = {item["id"]: item for item in self.livered["recent_milestones"]["items"]}
@@ -970,12 +986,9 @@ class DashboardV77(unittest.TestCase):
         if science.returncode == 0:
             self.assertGreaterEqual(self.livered["updated_utc"], science.stdout.strip().replace("+00:00", "Z"))
             self.assertEqual(self.data["snapshot"]["timestamp"], science.stdout.strip().replace("+00:00", "Z"))
-        head = subprocess.run(["git", "-C", str(self.root), "log", "-1", "--format=%H %cI", "--", "dashboard/livered.json"],
-                              capture_output=True, text=True)
-        if head.returncode == 0 and head.stdout.strip():
-            sha, when = head.stdout.split()
-            if subprocess.run(["git", "-C", str(self.root), "diff", "--quiet", sha, "--", "dashboard/livered.json"]).returncode == 0:
-                self.assertLessEqual(self.livered["updated_utc"], when.replace("+00:00", "Z"))
+        base = json.loads((self.root / "data.json").read_bytes())["snapshot"]["revision"]
+        when = generate.git("log", "-1", "--format=%cI", base, "--", ":(top,literal)dashboard/livered.json")
+        self.assertLessEqual(self.livered["updated_utc"], generate.utc_time(when.decode().strip()))
 
     def test_count_2935_and_leading_colour(self):
         cells = {c["cell"]: [c["tally"][k] for k in ("complete", "partial", "in_progress", "not_started")]
@@ -1479,9 +1492,6 @@ class DashboardV77(unittest.TestCase):
         ms = {m["id"]: m["status"] for m in self.data["milestones"]}
         self.assertEqual([ms[f"qqbar-{o}-1"] for o in ("two_loop_born", "one_loop_square", "double_virtual")], ["partial", "complete", "open"])
         self.assertFalse([m["id"] for m in self.data["milestones"] if any(s.startswith("q36-") for s in m["source_ids"])])
-        js = (self.root / "dashboard.js").read_text(encoding="utf-8")
-        self.assertIn('card.dataset.event = "subset";', js)
-        self.assertIn('element("details", "nl1-subset-more")', js)
 
     def test_v73_core_row_and_sources_kept(self):
         """v74 keeps the v73 timeline row of the published core 7a9d2cea and its four sources; the 58 / 87 card gives way to
@@ -1577,11 +1587,6 @@ class DashboardV77(unittest.TestCase):
         self.assertEqual([ms[f"qqbar-{o}-1"] for o in ("two_loop_born", "one_loop_square", "double_virtual")], ["partial", "complete", "open"])
         self.assertFalse([m["id"] for m in self.data["milestones"]
                           if any(s.startswith(("core-", "crossline8-", "q11-", "q44-", "lower-", "finalize-")) for s in m["source_ids"])])
-        js = (self.root / "dashboard.js").read_text(encoding="utf-8")
-        self.assertIn('const liveKey = spec.live81 ? "live81" : "live66";', js)
-        self.assertNotIn("live58", js)
-        self.assertLess(js.index("card.dataset.event = liveKey;"), js.index('card.dataset.event = "subset";'))
-        self.assertIn('element("ul", "nl1-bench")', js)
 
     def test_timing_history(self):
         """v75 (live review optional item): a dated timing series grouped by run, event and clock; every row labels wall or CPU;
@@ -1614,18 +1619,17 @@ class DashboardV77(unittest.TestCase):
         for value in ("no row is a time for all 87 terms", "never added up"):
             self.assertIn(value, th["note"])
         self.assertNotIn("87 / 87", json.dumps(th, ensure_ascii=False))
-        js = (self.root / "dashboard.js").read_text(encoding="utf-8")
-        self.assertIn("function timingHistory(spec)", js)
-        self.assertIn('td.dataset.label = label;', js)
+        page = json.loads((self.root / "data.json").read_bytes())
+        self.assertNotIn("timing_history", json.dumps(page))
 
     def test_v76_snapshot_and_latest_science(self):
         """v76: the snapshot names the latest science change a41bf4eb, an ancestor. v77: the snapshot is the v76 record 6affd531."""
         self.assertEqual(self.data["snapshot"]["revision"], self.REVISION)
         self.assertEqual(self.data["snapshot"].get("latest_science", self.data["snapshot"]["revision"]), self.LATEST_SCIENCE)
         self.assertEqual(json.loads((self.root / "catalogue.json").read_bytes())["latest_science"], self.LATEST_SCIENCE)
-        js = (self.root / "dashboard.js").read_text(encoding="utf-8")
-        self.assertIn('"Latest science change"', js)
-        self.assertIn("countRevisionNote(snapshot.snapshot.latest_science || snapshot.snapshot.revision", js)
+        current = json.loads((self.root / "data.json").read_bytes())["snapshot"]
+        self.assertEqual(current["latest_science"], self.LATEST_SCIENCE)
+        self.assertNotEqual(current["revision"], current["latest_science"])
 
     def test_v76_changing_momenta_card(self):
         """v76 owner question: what the changing-momenta q q̄ nₗ¹ calculation can and cannot do, first versus warm single-core costs,
@@ -1672,22 +1676,8 @@ class DashboardV77(unittest.TestCase):
         self.assertNotIn(";", text)
         self.assertNotIn("87 / 87", text)
         self.assertEqual(set(re.findall(r"(?<![\d.e−])83(?!\d|\.\d)\S*", text)), {"83-term", "83-"})  # only "no 83- or 87-term" wording (v81: 83.408 s is a clock)
-        js = (self.root / "dashboard.js").read_text(encoding="utf-8")
-        self.assertIn("function changingMomentaCard(spec)", js)
-        self.assertIn("const changing = changingMomentaCard(spec.changing_momenta);", js)
 
-    def test_v76_navigation_and_drawing_recovery(self):
-        """v75 live review optional items: a jump index for the long galleries with a way back, drawing-load status and retry,
-        and larger graph ids and captions on phones. Every family card stays visible at first view."""
-        js = (self.root / "dashboard.js").read_text(encoding="utf-8")
-        css = (self.root / "dashboard.css").read_text(encoding="utf-8")
-        for value in ('nav.id = "gallery-index";', 'back.href = "#gallery-index";', "intro.append(galleryIndex(remaining));",
-                      'status.id = "drawing-status";', '"Try again"', "void loadDrawings();", "drawingsLoading = false;",
-                      "gallery|changing"):
-            self.assertIn(value, js)
-        phone = css[css.rindex("@media (max-width: 40rem)"):]
-        for value in (".fg-caption, .fg-cell, .fg-also { font-size: 0.8rem; }", ".fg-hash { font-size: 0.76rem; }"):
-            self.assertIn(value, phone)
+    def test_family_slot_count(self):
         remaining = self.data["remaining"]
         self.assertEqual(sum(len(c["families"]) for c in remaining["cells"]) + len(remaining["families"]["maximal_families"]), 148)
 
@@ -1697,13 +1687,8 @@ class DashboardV77(unittest.TestCase):
         77-term setup 0.093 s stays apart from A 140.237 s and B 140.600 s, the 0.137 s rebuild is a component, the triangle
         coefficient times are extensions only, the 0.33 s D108 setup stays inside A and the triangle readiness stays separate."""
         c = self.data["livered"]["nl1_events"]["changing_momenta"]
-        js = (self.root / "dashboard.js").read_text(encoding="utf-8")
-        self.assertNotIn("First, with setup", js)
         self.assertNotIn("including setup", c["cost_note"])
         self.assertIn("Each row states its own setup and what its time covers", c["cost_note"])
-        for label in ('["setup", "Setup"]', '["first", "First, fresh process"]', '["warm", "Later or shared process"]',
-                      '["covers", "What the time covers"]', "td.dataset.label = label;"):
-            self.assertIn(label, js)  # the same labels head the table and the stacked phone rows
         self.assertEqual(generate.CHANGING_MOMENTA_COST_FIELDS,
                          ("what", "kind", "process", "clock", "setup", "first", "warm", "covers", "outcome"))
         costs = {r["what"]: r for r in c["costs"]}
@@ -1764,9 +1749,6 @@ class DashboardV77(unittest.TestCase):
         text = json.dumps(c, ensure_ascii=False)
         for banned in ("83 / 87", "87 / 87", "guarantee", "speed-up of", "validated speed"):
             self.assertNotIn(banned, text.replace("no validated speed claim", ""))
-        js = (self.root / "dashboard.js").read_text(encoding="utf-8")
-        self.assertIn("costTable(spec.lead_rows, spec.lead_title, LEAD_COLUMNS)", js)
-        self.assertLess(js.index('leadTitle.id = "changing-momenta-lead";'), js.index('const lists = element("div", "nl1-cando");'))
 
     def test_v77_review_limits_and_qualified_core(self):
         """v77: concise dated limits from the independent reviews (local starting point only, 41 of 130 reversed intervals, the
@@ -1791,8 +1773,6 @@ class DashboardV77(unittest.TestCase):
         self.assertNotIn("at any exact physical point", core)
         self.assertIn("attempts a diagnostic evaluation of its 8 terms at an exact physical point and can fail its checks", core)
         self.assertIn("ε⁻², ε⁻¹ and ε⁰", core)
-        js = (self.root / "dashboard.js").read_text(encoding="utf-8")
-        self.assertIn('limits.append(element("p", "nl1-live-kicker", spec.limits_title), list);', js)
 
     def test_v77_generator_refuses_blanket_or_internal(self):
         """v77: the generator refuses a cost row without its own setup or coverage, a lead without boundary notes and any internal
@@ -1815,17 +1795,7 @@ class DashboardV77(unittest.TestCase):
         page = json.dumps(self.data["livered"]["nl1_events"], ensure_ascii=False)
         self.assertIsNone(generate.CHANGING_MOMENTA_INTERNAL.search(page))
 
-    def test_v77_drawing_ids_checked_and_larger_view(self):
-        """v77 live review optional item: the page checks every expected drawing id before announcing success and each gallery
-        card offers a larger drawing view with a pressed state."""
-        js = (self.root / "dashboard.js").read_text(encoding="utf-8")
-        for value in ("function missingDrawingIds(expected, drawings)", "const missing = missingDrawingIds(remaining.drawing_ids, file.drawings);",
-                      "drawings are missing from the loaded file", "drawingsComplete = true;", '"Larger drawing"',
-                      'card.classList.toggle("fg-card-large")', 'larger.setAttribute("aria-pressed"'):
-            self.assertIn(value, js)
-        self.assertLess(js.index("if (missing.length) {"), js.index('drawingStatus("loaded"'))
-        css = (self.root / "dashboard.css").read_text(encoding="utf-8")
-        self.assertIn(".fg-card-large { grid-column: 1 / -1; }", css)
+    def test_all_audited_representatives_are_svg(self):
         drawings = json.loads((self.root / "drawings.json").read_bytes())["drawings"]
         self.assertTrue(all(drawings[i].lstrip().startswith("<svg") for i in self.data["remaining"]["drawing_ids"]))
 
@@ -1893,15 +1863,6 @@ class DashboardV77(unittest.TestCase):
         for entry in manifest.values():
             data = (self.root / "remaining" / "renders" / entry["file"]).read_bytes()
             self.assertEqual(hashlib.sha256(data).hexdigest(), entry["sha256"])
-        js = (self.root / "dashboard.js").read_text(encoding="utf-8")
-        css = (self.root / "dashboard.css").read_text(encoding="utf-8")
-        self.assertLess(js.index("card.append(familyGallery("), js.index('const more = element("details", "cell-more");'))
-        self.assertLess(js.index('"gallery-integral-families"'), js.index("  block.append(maximal);"))
-        self.assertIn('drawingImage(graph, {title: entry.title}, "fg-drawing")', js)
-        self.assertIn('element("span", "fg-hash", "id " + graph.id.slice(0, 8))', js)
-        self.assertIn("grid-template-columns: repeat(auto-fill, minmax(min(100%, 12.5rem), 1fr))", css)
-        self.assertIn(".fg-card:has(.graph-wide) { grid-column: 1 / -1; }", css)
-        self.assertNotRegex(css[css.index("/* v75: family drawings"):], r"span \d")
 
     def test_d1_o1_visible_headlines_name_archived_500(self):
         """v72 (v71 live review D1-O1): the two visible 530 / 530 strategy headlines and the summary row name archived 500 GeV."""
@@ -1912,20 +1873,12 @@ class DashboardV77(unittest.TestCase):
         for item in strat.values():
             if "530" in item.get("headline", ""):
                 self.assertIn("archived 500 GeV", item["headline"])
-        js = (self.root / "dashboard.js").read_text(encoding="utf-8")
-        self.assertIn('row("All nₗ¹ cells, archived 500 GeV",', js)
-        self.assertNotIn('row("All nₗ¹ cells",', js)
         prose = json.dumps([self.livered["programme_progress"], self.livered["closing_path"]["subtitle"]], ensure_ascii=False)
         for found in re.finditer(r"530 (?:/|of) 530", prose):
             self.assertRegex(prose[found.start():found.start() + 160], r"500 GeV", prose[found.start():found.start() + 160])
         script = (self.root / "dashboard.js").read_text(encoding="utf-8")
         self.assertNotIn("arbitrary-point", script)
         self.assertNotIn("at an arbitrary point", script)
-        page = (self.root / "index.html").read_text(encoding="utf-8")
-        self.assertLess(page.index('id="coverage-controls"'), page.index('id="nl1-events"'))
-        self.assertLess(page.index('id="nl1-events"'), page.index('id="matrices"'))
-        css = (self.root / "dashboard.css").read_text(encoding="utf-8")
-        self.assertIn("minmax(min(100%, 17rem), 1fr)", css)
 
     def test_v70_review_items(self):
         """v69 live review: D1-O1 names the hard cross on exactly four 1 TeV rows per nₗ¹ double-virtual table, nothing else
@@ -1941,13 +1894,6 @@ class DashboardV77(unittest.TestCase):
                               f"{name} · μ² = 1 GeV² · quoted error (conditional linear envelope)"])
             self.assertFalse([x for x in labels if x.startswith(f"1 TeV · {name} · μ")])
             self.assertIn("500 GeV · combined nₗ¹ minimal hard, μ = mₜ", labels)  # neighbours unchanged
-        css = (self.root / "dashboard.css").read_text(encoding="utf-8")
-        self.assertIn(".chart-legend-item { display: inline-flex; align-items: center; gap: 0.3rem; white-space: nowrap; }", css)
-        narrow = re.findall(r"@media \(max-width: ([\d.]+)rem\) \{ \.chart-legend-item \{([^}]*)\} \}", css)
-        self.assertEqual(len(narrow), 1)
-        self.assertEqual(float(narrow[0][0]) * 16, 380)
-        for value in ("white-space: normal", "max-width: 100%", "overflow-wrap: anywhere"):
-            self.assertIn(value, narrow[0][1])
         catalogue = json.loads((self.root / "catalogue.json").read_bytes())
         up = [s for s in catalogue["sources"] if s.get("path", "").startswith("reduction/sector215_upstream/")]
         self.assertEqual((len(up), {s.get("revision") for s in up}), (6, {self.UPSTREAM}))
@@ -2020,7 +1966,7 @@ class DashboardV78(unittest.TestCase):
 
     def setUp(self):
         self.root = HERE.parents[0]
-        self.data = json.loads((self.root / "data.json").read_bytes())
+        self.data = AUDIT
         self.raw = json.loads((self.root / "livered.json").read_bytes())
         self.c = self.data["livered"]["nl1_events"]["changing_momenta"]
 
@@ -2059,9 +2005,6 @@ class DashboardV78(unittest.TestCase):
         self.assertEqual([l["url"] for l in c["public_links"]],
                          ["https://github.com/ValentinHirschi/pp_tth/commit/e2930e396b1d469234ac588443145b99c392e3b4",
                           "https://github.com/ValentinHirschi/pp_tth/tree/e2930e396b1d469234ac588443145b99c392e3b4/benchmarks/qqbar-nl1-livered/q11"])
-        js = (self.root / "dashboard.js").read_text(encoding="utf-8")
-        self.assertLess(js.index('leadTitle.id = "changing-momenta-lead";'), js.index('pubTitle.id = "changing-momenta-public";'))
-        self.assertLess(js.index('pubTitle.id = "changing-momenta-public";'), js.index('const lists = element("div", "nl1-cando");'))
 
     def test_q11_timed_run_apart_from_release_replay(self):
         costs = {r["what"]: r for r in self.c["costs"]}
@@ -2139,17 +2082,6 @@ class DashboardV78(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, message):
                 generate.changing_momenta_check(bad, where)
 
-    def test_phone_pan_view(self):
-        js = (self.root / "dashboard.js").read_text(encoding="utf-8")
-        for value in ('const pan = element("div", "fg-pan");', "figure.append(pan, caption);", 'card.querySelectorAll(".fg-pan")',
-                      "pan.tabIndex = 0;", 'pan.removeAttribute("tabindex");', "pan.scrollLeft = 0;"):
-            self.assertIn(value, js)
-        css = (self.root / "dashboard.css").read_text(encoding="utf-8")
-        self.assertIn(".fg-card-large .fg-pan { overflow-x: auto;", css)
-        phone = css[css.index("/* v78: newly public package block"):css.rindex("@media (max-width: 40rem)")]
-        self.assertIn(".fg-card-large .fg-pan .fg-drawing { width: 250%; max-width: none; }", phone)
-        self.assertIn(".fg-card-large .fg-pan .fg-drawing.graph-wide { width: 400%; }", phone)
-
 
 class DashboardV79(unittest.TestCase):
     """Dashboard v79 (17 Dec 2026): new private reduction progress after the reviewed 77 of 87 lead, in plain words. The shared
@@ -2159,7 +2091,7 @@ class DashboardV79(unittest.TestCase):
 
     def setUp(self):
         self.root = HERE.parents[0]
-        self.data = json.loads((self.root / "data.json").read_bytes())
+        self.data = AUDIT
         self.raw = json.loads((self.root / "livered.json").read_bytes())
         self.c = self.data["livered"]["nl1_events"]["changing_momenta"]
         self.news = {i["topic"]: i["text"] for i in self.c["news_items"]}
@@ -2190,10 +2122,7 @@ class DashboardV79(unittest.TestCase):
             self.assertIn(value, self.c["news_lead"])
         self.assertEqual(self.c["news_models"], "Private producer runs → GPT 6.3 Astra independent reviews → Claude Opus 5.5 release commit. "
                                                 "Private diagnostics only.")
-        js = (self.root / "dashboard.js").read_text(encoding="utf-8")
-        self.assertLess(js.index('leadTitle.id = "changing-momenta-lead";'), js.index('newsTitle.id = "changing-momenta-news";'))
-        self.assertLess(js.index('newsTitle.id = "changing-momenta-news";'), js.index('pubTitle.id = "changing-momenta-public";'))
-        self.assertIn(".nl1-news {", (self.root / "dashboard.css").read_text(encoding="utf-8"))
+        self.assertNotIn("news_items", json.loads((self.root / "data.json").read_bytes()))
 
     def test_shared_triangle_solve(self):  # v80: kept as the original method in its cost row, stability and kept lines
         costs = {r["what"]: r for r in self.c["costs"]}
@@ -2315,7 +2244,7 @@ class DashboardV80(unittest.TestCase):
 
     def setUp(self):
         self.root = HERE.parents[0]
-        self.data = json.loads((self.root / "data.json").read_bytes())
+        self.data = AUDIT
         self.raw = json.loads((self.root / "livered.json").read_bytes())
         self.c = self.data["livered"]["nl1_events"]["changing_momenta"]
         self.news = {i["topic"]: i["text"] for i in self.c["news_items"]}
@@ -2443,7 +2372,7 @@ class DashboardV81(unittest.TestCase):
 
     def setUp(self):
         self.root = HERE.parents[0]
-        self.data = json.loads((self.root / "data.json").read_bytes())
+        self.data = AUDIT
         self.raw = json.loads((self.root / "livered.json").read_bytes())
         self.c = self.data["livered"]["nl1_events"]["changing_momenta"]
         self.news = {i["topic"]: i["text"] for i in self.c["news_items"]}
@@ -2604,7 +2533,7 @@ class DashboardV82(unittest.TestCase):
 
     def setUp(self):
         self.root = HERE.parents[0]
-        self.data = json.loads((self.root / "data.json").read_bytes())
+        self.data = AUDIT
         self.raw = json.loads((self.root / "livered.json").read_bytes())
         self.c = self.data["livered"]["nl1_events"]["changing_momenta"]
         self.news = {i["topic"]: i["text"] for i in self.c["news_items"]}
@@ -2655,7 +2584,7 @@ class DashboardV82(unittest.TestCase):
         self.assertIn(right + " and the two solve primes", kept[0])
 
     def test_old_fit_overstatement_never_returns(self):
-        for name, doc in (("livered.json", self.raw), ("data.json", self.data["livered"])):
+        for name, doc in (("livered.json", self.raw), ("audited record", self.data["livered"])):
             for text in generate._walk_strings(doc):
                 for sentence in re.split(r"(?<=[.!?])\s+", text):
                     if self.OLD_FITS.search(sentence):
@@ -2740,7 +2669,6 @@ class DashboardV82(unittest.TestCase):
         self.assertEqual([p["topic"] for p in self.c["progress"]],
                          ["Methods · unchanged", "Reduction (IBP) · unchanged", "Transport · unchanged", "Boundaries · updated",
                           "Stability · updated", "Timings · updated", "Cost · updated"])  # v84
-        self.assertIn("Since v82 a cost row separates a program's internal timer", (self.root / "DATA.md").read_text(encoding="utf-8"))
 
     def test_plain_text_without_internal_labels(self):
         text = json.dumps({k: v for k, v in self.c.items() if k != "news_models"}, ensure_ascii=False)
@@ -2763,7 +2691,7 @@ class DashboardV83(unittest.TestCase):
 
     def setUp(self):
         self.root = HERE.parents[0]
-        self.data = json.loads((self.root / "data.json").read_bytes())
+        self.data = AUDIT
         self.raw = json.loads((self.root / "livered.json").read_bytes())
         self.c = self.data["livered"]["nl1_events"]["changing_momenta"]
         self.news = {i["topic"]: i["text"] for i in self.c["news_items"]}
@@ -2792,7 +2720,7 @@ class DashboardV83(unittest.TestCase):
         self.assertIn("77 of 87 terms and ten missing", self.c["news_lead"])
 
     def test_census_scaled_in_every_passage(self):
-        for name, doc in (("livered.json", self.raw), ("data.json", self.data["livered"])):
+        for name, doc in (("livered.json", self.raw), ("audited record", self.data["livered"])):
             for text in generate._walk_strings(doc):
                 if "14,420" in text or re.search(r"\b(?:324|165) (?:scaled )?(?:singular|blocks)", text):
                     self.assertRegex(text, r"[Ss]caled|scaling", f"{name}: {text[:80]!r}")
@@ -2835,7 +2763,7 @@ class DashboardV83(unittest.TestCase):
             self.assertNotIn("Events, primes and repeats gave the same result", sentence)
 
     def test_validator_clocks_name_their_runs(self):
-        for name, doc in (("livered.json", self.raw), ("data.json", self.data["livered"])):
+        for name, doc in (("livered.json", self.raw), ("audited record", self.data["livered"])):
             for sentence in self.sentences(doc):
                 if self.RANGE in sentence:
                     self.assertIn("setup excluded", sentence, f"{name}: {sentence[:80]!r}")
@@ -2893,7 +2821,6 @@ class DashboardV83(unittest.TestCase):
             self.assertNotIn(word, text)
         self.assertNotIn(";", text)
         self.assertIsNone(generate.CHANGING_MOMENTA_INTERNAL.search(text))
-        self.assertIn("Since v83 a census of block poles names the scaling", (self.root / "DATA.md").read_text(encoding="utf-8"))
 
 
 class DashboardV84(unittest.TestCase):
@@ -2911,7 +2838,7 @@ class DashboardV84(unittest.TestCase):
 
     def setUp(self):
         self.root = HERE.parents[0]
-        self.data = json.loads((self.root / "data.json").read_bytes())
+        self.data = AUDIT
         self.raw = json.loads((self.root / "livered.json").read_bytes())
         self.c = self.data["livered"]["nl1_events"]["changing_momenta"]
         self.news = {i["topic"]: i["text"] for i in self.c["news_items"]}
@@ -2956,7 +2883,7 @@ class DashboardV84(unittest.TestCase):
         census = self.news["Local poles of all 14,420 scaled triangle blocks near d = 4 and d = 6 · updated"]
         self.assertIn("follow the positions of the stored equations", census)
         self.assertIn("keeps this meaning for the scaled positional blocks only and says nothing about the finer blocks", census)
-        for name, doc in (("livered.json", self.raw), ("data.json", self.data["livered"])):
+        for name, doc in (("livered.json", self.raw), ("audited record", self.data["livered"])):
             for text in generate._walk_strings(doc):
                 if "20,848" in text:
                     self.assertIn("14,420", text, f"{name}: {text[:80]!r}")
@@ -3015,7 +2942,7 @@ class DashboardV84(unittest.TestCase):
                       "records reserved for hash comparison", "independence is unproven and independent certification is withheld",
                       "weighted norm based on complex magnitudes and a stronger verifier", "No starting point is validated"):
             self.assertIn(value, start)
-        for name, doc in (("livered.json", self.raw), ("data.json", self.data["livered"])):
+        for name, doc in (("livered.json", self.raw), ("audited record", self.data["livered"])):
             text = json.dumps(doc, ensure_ascii=False)
             for word in ("684", "1368", "1,368", "1596", "1,596", "114/114", "228/228", "validated starting point",
                          "certified start", "propagated start", "independent start"):
@@ -3024,7 +2951,7 @@ class DashboardV84(unittest.TestCase):
         self.assertIn("a diagnostic and not a validated boundary value", self.prog["Boundaries · updated"])
 
     def test_file_comparison_clock_scope(self):
-        for name, doc in (("livered.json", self.raw), ("data.json", self.data["livered"])):
+        for name, doc in (("livered.json", self.raw), ("audited record", self.data["livered"])):
             hits = [s for s in self.sentences(doc) if "7.6 ms" in s]
             self.assertEqual(len(hits), 3, name)
             for sentence in hits:
@@ -3062,7 +2989,6 @@ class DashboardV84(unittest.TestCase):
             self.assertNotIn(word, text)
         self.assertNotIn(";", text)
         self.assertIsNone(generate.CHANGING_MOMENTA_INTERNAL.search(text))
-        self.assertIn("Since v84 a statement about a finer or coarser organization", (self.root / "DATA.md").read_text(encoding="utf-8"))
 
 
 class CriticalPathV50(unittest.TestCase):
@@ -3070,7 +2996,7 @@ class CriticalPathV50(unittest.TestCase):
 
     def setUp(self):
         self.root = HERE.parents[0]
-        self.data = json.loads((self.root / "data.json").read_bytes())
+        self.data = AUDIT
         self.cp = self.data["livered"]["critical_path"]
         self.spec = json.loads((self.root / "livered.json").read_bytes())["critical_path"]
         self.families = json.loads((self.root / "remaining" / "families.json").read_bytes())

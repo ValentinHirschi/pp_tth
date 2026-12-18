@@ -4,244 +4,193 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="referrer" content="no-referrer">
-  <meta name="theme-color" content="#102f35">
-  <meta name="description" content="Two-loop QCD double-virtual dashboard for pp → tt̄H: LiveRed + RustFlow per-point pipeline, runtime performance, HEPKit topologies, and finite-coefficient coverage.">
-  <title>Two-loop QCD double virtual · pp_tth</title>
+  <meta name="robots" content="noindex, nofollow">
+  <title>pp → tt̄H · NNLO double virtual</title>
   <link rel="icon" href="data:,">
-  <link rel="stylesheet" href="./dashboard.css">
-  <script src="./dashboard.js" defer></script>
+  <link rel="preload" href="/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/dashboard.css">
+  <script defer src="/dashboard.js"></script>
 </head>
 <body id="top">
-  <a class="skip" href="#main">Skip to results</a>
-  <header class="masthead masthead-compact">
-    <div class="container topbar">
-      <a class="wordmark" href="#top" aria-label="pp_tth dashboard, top of page">pp<span>_</span>tth</a>
-      <nav aria-label="Dashboard sections">
-        <a href="#coverage">Coverage</a>
-        <a id="progress-nav" href="#programme-progress" hidden>Programme Pulse</a>
-        <a id="critical-nav" href="#critical-path" hidden>Critical Path</a>
-        <a id="livered-nav" href="#livered" hidden>LiveRed &amp; Runtime</a>
-        <a id="remaining-nav" href="#remaining" hidden>Topologies &amp; Graphs</a>
-        <a id="closing-nav" href="#closing-path" hidden>D0937 Retrospective</a>
-        <a href="#archive">Archive &amp; Sources</a>
+  <a class="skip" href="#overview">Skip to results</a>
+  <header>
+    <div class="wrap mast">
+      <a class="brand" href="#top" aria-label="Proton proton to top antitop Higgs"><i>pp</i> → <i>t<span class="bar">t</span>H</i></a>
+      <span class="order">NNLO QCD</span>
+      <nav aria-label="Sections" hidden>
+        <a href="#results">Results</a><a href="#setup">Setup</a><a href="#cost">Point costs</a><a href="#graphs">Graphs</a>
       </nav>
-    </div>
-    <div class="container hero">
-      <div class="introduction">
-        <p class="process"><span class="math" aria-label="p p to top, antitop, Higgs">pp <span class="arrow">→</span> t<span class="overbar">t</span>H</span><span class="process-name">Top-pair plus Higgs in QCD</span></p>
-        <h1>Two-loop double virtual</h1>
-        <p id="headline" class="headline">Committed evidence snapshot: finite-coefficient coverage by channel, the per-point workflow and representative timings, then programme progress and LiveRed + RustFlow benchmarks.</p>
-        <div id="snapshot-meta" class="snapshot-meta" hidden></div>
-      </div>
-      <figure class="definition">
-        <figcaption>Double-virtual contribution</figcaption>
-        <div class="equation" role="math" aria-label="Twice the real part of the Born and two-loop amplitude interference, plus the modulus squared of the one-loop amplitude.">
-          <div class="term" aria-hidden="true">
-            <div class="term-expression"><span class="roman">2 Re</span>⟨<i>M</i><sup>(0)</sup><span class="bar">|</span><i>M</i><sup>(2)</sup>⟩</div>
-            <span class="term-label">Born × two-loop</span>
-          </div>
-          <span class="plus" aria-hidden="true">+</span>
-          <div class="term" aria-hidden="true">
-            <div class="term-expression">|<i>M</i><sup>(1)</sup>|<sup>2</sup></div>
-            <span class="term-label">One-loop square</span>
-          </div>
-        </div>
-      </figure>
+      <a href="#sources" id="stamp" hidden></a>
     </div>
   </header>
-  <main id="main" class="container" tabindex="-1">
-    <p id="load-state" role="status">Loading the evidence snapshot…</p>
-    <noscript><p>Enable JavaScript to explore the dashboard, or <a href="./data.json">open the evidence snapshot as JSON</a>.</p></noscript>
-    <div id="results" hidden>
-      <section id="coverage" class="section coverage coverage-top" aria-labelledby="coverage-heading">
-        <div class="section-head coverage-head">
-          <div>
-            <h2 id="coverage-heading">Finite-coefficient coverage</h2>
-            <p id="coverage-subtitle">Laurent order ε⁰, one massive top. Select a status for its scope and sources.</p>
+  <main class="wrap" id="overview">
+    <div class="page-title">
+      <h1>Double virtual</h1>
+      <p>Born × two-loop <span>+</span> one-loop square <span class="epsilon">through ε⁰</span></p>
+    </div>
+    <noscript>Enable JavaScript to read the results and HEPKit drawings.</noscript>
+    <p role="status" id="loading">Loading verified results…</p>
+    <div id="load-error" role="alert" hidden>
+      <p>Results could not be verified.</p><button id="retry" type="button">Retry results</button>
+    </div>
+    <div id="content" hidden>
+      <div class="overview">
+        <section class="fresh panel" aria-labelledby="fresh-title">
+          <div class="row">
+            <h2 id="fresh-title">New momenta <span>· nₗ¹</span></h2>
+            <span class="state refused">Sum refused</span>
           </div>
-          <p class="flavours">Physical multiplicities <span>nₗ = 5</span><span>nₕ = 1</span></p>
-        </div>
-        <div id="coverage-controls" class="coverage-controls" hidden></div>
-        <div id="nl1-events" class="nl1-events-wrap" hidden></div>
-        <div id="matrices" class="matrices"></div>
-        <p id="tracker-legend" class="tracker-legend" hidden></p>
-        <ol id="workflow-strip" class="workflow-strip" aria-label="Current per-point workflow" hidden></ol>
-        <article id="coefficient-detail" class="coefficient-detail" aria-labelledby="detail-title"></article>
-        <span id="selection-announcement" class="sr-only" role="status"></span>
-        <p id="remaining-pointer" class="remaining-pointer" hidden></p>
-        <div id="summary-cards" class="summary-cards" hidden></div>
-      </section>
-      <section id="programme-progress" class="section programme-progress" aria-labelledby="programme-progress-heading" hidden>
-        <div class="section-head">
-          <div>
-            <div class="section-eyebrow">
-              <span class="eyebrow-tag">Programme Pulse · committed snapshot</span>
-              <span id="programme-rev-pill" class="prov-pill prov-public" hidden></span>
-            </div>
-            <h2 id="programme-progress-heading">Programme progress across all four active pillars</h2>
-            <p id="programme-progress-subtitle"></p>
+          <div class="hero-number">
+            <span class="channel" aria-label="Quark annihilation">q<span class="bar">q</span></span>
+            <strong id="held"></strong>
+            <span class="hero-label">graph terms in six diagnostics when inputs pass</span>
           </div>
-          <div class="prov-legend" aria-label="Status provenance legend">
-            <span class="prov-pill prov-public">Public</span>
-            <span class="prov-pill prov-certified">Certified</span>
-            <span class="prov-pill prov-review">In review</span>
-            <span class="prov-pill prov-active">Active</span>
+          <div id="gap-pair"></div>
+          <div class="gluon-line">
+            <strong>gg</strong><span class="state open">Open</span>
+            <span>No complete evaluation of all 443 graphs.</span>
           </div>
-        </div>
-        <div id="pillar-strip" class="pillar-grid"></div>
-        <div id="critical-path" class="critical-path" aria-labelledby="critical-path-heading" hidden></div>
-        <div id="milestone-timeline" class="timeline-block" hidden></div>
-      </section>
-      <section id="livered" class="section livered" aria-labelledby="livered-heading" hidden>
-        <div class="section-head">
-          <div>
-            <div class="section-eyebrow">
-              <span class="eyebrow-tag">Flagship R&amp;D Engine</span>
-              <span id="livered-basis" class="ifamily-state ifamily-not-started basis-internal">internal R&amp;D / not yet public</span>
-            </div>
-            <h2 id="livered-heading">LiveRed + RustFlow: per-point reduction &amp; master transport</h2>
-            <p id="livered-subtitle"></p>
+          <p class="scope">Full nₗ¹ event · wall time, CPU time and peak RAM unmeasured in both channels.</p>
+        </section>
+        <section class="fixed panel" aria-labelledby="fixed-title">
+          <div class="row">
+            <h2 id="fixed-title">Fixed 500 GeV <span>· nₗ¹</span></h2><span class="state qualified">Qualified</span>
           </div>
-          <div class="mode-legend" aria-label="Metric provenance legend">
-            <span class="mode-pill mode-measured">Measured e2e</span>
-            <span class="mode-pill mode-component">Component model</span>
-            <span class="mode-pill mode-expected">Expected / target</span>
+          <div class="hero-number">
+            <strong id="fixed-count"></strong>
+            <span class="hero-label">Born × two-loop graphs<br><b id="split-count"></b></span>
           </div>
-        </div>
-        <div id="kpi-strip" class="kpi-strip"></div>
-        <div id="livered-topologies" class="topo-grid"></div>
-        <div id="livered-charts" class="chart-grid"></div>
-        <div id="livered-accuracy" class="accuracy-strip"></div>
-        <div id="livered-assets" class="assets-block"></div>
-        <div id="livered-pipeline" class="pipeline-block"></div>
-        <div id="livered-tracks" class="tracks-block"></div>
-      </section>
-      <section id="remaining" class="section remaining" aria-labelledby="remaining-heading" hidden>
-        <div class="section-head">
-          <div>
-            <h2 id="remaining-heading">Remaining work, graph by graph</h2>
-            <p>Progress of each Born × two-loop cell counted in graphs. Counts are of graphs, never of contributions; no sum on this page is a channel or amplitude total.</p>
-          </div>
-        </div>
-        <div id="remaining-intro" class="remaining-intro"></div>
-        <div id="remaining-cells" class="remaining-cells"></div>
-        <div id="remaining-families-block" class="remaining-block" hidden>
-          <h3 class="block-heading">Reductions by integral family and crossing chart</h3>
-          <div id="remaining-families"></div>
-        </div>
-        <div id="remaining-history-block" class="remaining-block" hidden>
-          <h3 class="block-heading">History</h3>
-          <p class="block-intro">A line is recorded for a cell when its graph counts or its inventory change (since 10 Dec 2026; earlier progress is not reconstructed). Each row shows the counts and what changed since the previous row of the same cell. The log itself is append-only and kept in full in the snapshot JSON.</p>
-          <div id="remaining-history"></div>
-        </div>
-      </section>
-      <section id="closing-path" class="section closing-path" aria-labelledby="closing-heading" hidden>
-        <div class="section-head">
-          <div>
-            <h2 id="closing-heading">D0937 = D0939 retrospective: how nₗ¹ was closed &amp; its physics checks</h2>
-            <p id="closing-subtitle"></p>
-          </div>
-        </div>
-        <div id="closing-cards" class="closing-grid"></div>
-      </section>
-      <section id="archive" class="section archive" aria-labelledby="archive-heading">
-        <div class="section-head">
-          <div>
-            <h2 id="archive-heading">Legacy logs &amp; detailed archive</h2>
-            <p>Historical Dec 9–10 campaign checkpoints, raw per-stage timing and validation tables, and the full pinned source index are collapsed below to keep the main dashboard focused.</p>
-          </div>
-          <a class="json-link" href="./data.json">Snapshot JSON <span aria-hidden="true">↗</span></a>
-        </div>
-        <div class="archive-stack">
-          <details id="archive-campaigns" class="archive-drawer">
-            <summary>
-              <span class="archive-summary-main">
-                <span class="archive-title">Legacy campaign checkpoints (Dec 9–10 supervisors)</span>
-                <span class="archive-meta">Recorded process snapshots from the closed Dec 9–10 campaigns</span>
-              </span>
-              <span class="disclosure" aria-hidden="true"></span>
-            </summary>
-            <div id="campaigns" class="archive-panel">
-              <div class="archive-panel-head">
-                <p id="campaign-provenance" class="archive-note" role="status"></p>
-                <button type="button" id="refresh-campaigns" class="secondary-button">Refresh observations</button>
-              </div>
-              <div id="campaign-records" class="campaign-grid"></div>
-            </div>
+          <p>Both channels at m<sub>t</sub> = 173.3 GeV and m<sub>H</sub> = 125 GeV. Both scales use the same momenta.</p>
+          <details id="limits">
+            <summary>Scales and precision limits</summary>
+            <p>The fixed result covers one event at μ² = 1 GeV² and μ = m<sub>t</sub>.</p>
+            <p>The quark single pole misses a tighter target but passes the acceptance limit. The gluon single pole exceeds its linear error estimate at μ² = 1 GeV². Both gluon error budgets are retained in the <a href="#sources">published result</a>.</p>
+            <p>The minimal hard result includes the finite one-loop cross once. The Laurent sum uses the one-loop square.</p>
           </details>
-          <details id="archive-timings" class="archive-drawer">
-            <summary>
-              <span class="archive-summary-main">
-                <span class="archive-title">Detailed calculation timings archive</span>
-                <span class="archive-meta">Historical per-stage IBP, boundary, transport &amp; amplitude timings</span>
-              </span>
-              <span class="disclosure" aria-hidden="true"></span>
-            </summary>
-            <div id="timings" class="archive-panel">
-              <div class="archive-panel-head">
-                <p class="archive-note">Measured costs from pinned repository receipts across earlier campaign stages.</p>
-                <label class="filter">Stage<select id="stage-filter"></select></label>
-              </div>
-              <div id="timing-records" class="records"></div>
-            </div>
-          </details>
-          <details id="archive-validation" class="archive-drawer">
-            <summary>
-              <span class="archive-summary-main">
-                <span class="archive-title">Detailed validation &amp; stability archive</span>
-                <span class="archive-meta">Historical benchmark comparisons &amp; numerical stability records</span>
-              </span>
-              <span class="disclosure" aria-hidden="true"></span>
-            </summary>
-            <div id="validation" class="archive-panel">
-              <div class="archive-panel-head">
-                <p class="archive-note">External, independent, and internal benchmark records with their stated error measures.</p>
-                <label class="filter">Comparison<select id="check-filter"></select></label>
-              </div>
-              <div id="check-records" class="records"></div>
-            </div>
-          </details>
-          <details id="archive-legacy-remaining" class="archive-drawer" hidden>
-            <summary>
-              <span class="archive-summary-main">
-                <span class="archive-title">Legacy method view &amp; double-virtual waits</span>
-                <span class="archive-meta">Optional ingredient breakdown when published</span>
-              </span>
-              <span class="disclosure" aria-hidden="true"></span>
-            </summary>
-            <div class="archive-panel">
-              <div id="remaining-waits-block" class="remaining-block" hidden>
-                <h3 class="block-heading">Double-virtual cells waiting on these pieces</h3>
-                <div id="remaining-waits" class="wait-grid"></div>
-              </div>
-              <div id="remaining-method-block" class="remaining-block" hidden>
-                <h3 class="block-heading">Method view</h3>
-                <p class="block-intro">Reductions, boundaries, transport, numerators, renormalisation and assembly, counted in their own units. Costs are measured unless marked as an estimate.</p>
-                <div id="remaining-ingredients"></div>
-              </div>
-            </div>
-          </details>
-          <details id="archive-sources" class="archive-drawer">
-            <summary>
-              <span class="archive-summary-main">
-                <span class="archive-title">Sources &amp; pinned snapshot index</span>
-                <span id="source-count" class="archive-meta">Source records</span>
-              </span>
-              <span class="disclosure" aria-hidden="true"></span>
-            </summary>
-            <div id="sources" class="archive-panel">
-              <p id="snapshot-scope" class="archive-note"></p>
-              <div id="source-index" class="source-content-flat">
-                <label class="source-search">Find a source<input id="source-search" type="search" placeholder="Search by title or filename" autocomplete="off"></label>
-                <p id="search-count" class="search-count" role="status"></p>
-                <ul id="source-list"></ul>
-              </div>
-            </div>
-          </details>
+        </section>
+        <aside class="brief panel" aria-label="Other flavour powers">
+          <a href="#cost"><b>nₗ²</b><span>Both channels together <small>500 GeV · warm median · one thread</small></span><strong><span id="quick-time"></span><small>Peak RAM unknown</small></strong></a>
+          <a href="#graphs"><b>nₗ⁰</b><span>Both channels open</span><strong id="quick-open"></strong></a>
+        </aside>
+      </div>
+      <div id="asset-error" role="alert" hidden>
+        <p>The full HEPKit gallery could not be verified. The graph counts remain available.</p>
+        <button id="retry-art" type="button">Retry drawings</button>
+      </div>
+      <section id="results" class="block" aria-labelledby="results-title">
+        <div class="section-title">
+          <h2 id="results-title">Results by channel</h2>
+          <div class="switch" id="event-switch" role="group" aria-label="Kinematic point">
+            <button type="button" data-event="fresh" aria-pressed="true">New momenta</button>
+            <button type="button" data-event="reference" aria-pressed="false">500 GeV</button>
+            <button type="button" data-event="published" aria-pressed="false">1 TeV</button>
+          </div>
         </div>
+        <div class="matrix panel">
+          <table aria-describedby="event-note">
+            <caption class="sr" id="matrix-caption">Coefficient status</caption>
+            <thead><tr>
+              <th scope="col">Channel</th><th scope="col">Born × two-loop</th>
+              <th scope="col">One-loop square</th><th scope="col">Double virtual</th>
+            </tr></thead>
+            <tbody id="matrix-rows"></tbody>
+          </table>
+          <div id="event-note" aria-live="polite"></div>
+        </div>
+        <p class="caption">nₗ counts light flavours. The full result through ε⁰ still needs nₗ⁰. Each channel stands on its own.</p>
       </section>
+
+      <section id="setup" class="block" aria-labelledby="setup-title">
+        <div class="section-title">
+          <h2 id="setup-title">One-off setup by family</h2>
+          <a href="#atlas" id="to-integrals">Explore 99 integral families →</a>
+        </div>
+        <div class="explain">
+          <div><h3><span>1</span> LiveRed</h3><p>Reduce integrals to a weighted sum of masters. Prepare reusable rules for LiveRed to reconstruct weights at new momenta.</p></div>
+          <div><h3><span>2</span> Transport setup</h3><p>Set up differential equations for the masters. Choose how to cross thresholds on the correct complex branch.</p></div>
+          <div><h3><span>3</span> Boundary data</h3><p>Obtain starting values with uncertainties and enough orders in ε. Poles can bring higher orders into the finite term.</p></div>
+          <div class="repeat"><h3>At each new point</h3><p>Recompute weights and check the path. Some path preparation repeats. Transport or integrate, combine signed terms and check poles.</p></div>
+        </div>
+        <div id="route-switch" class="switch" role="group" aria-label="Setup view">
+          <button type="button" data-route="qqbar" aria-pressed="true">q q̄ nₗ¹</button>
+          <button type="button" data-route="gg" aria-pressed="false">gg nₗ¹</button>
+          <button type="button" data-route="other" aria-pressed="false">nₗ² &amp; nₗ⁰</button>
+          <button type="button" data-route="square" aria-pressed="false">Square</button>
+        </div>
+        <div id="route-intro" aria-live="polite"></div>
+        <div class="routes panel">
+          <div class="route-head" aria-hidden="true"><span>Contribution</span><span>1 · LiveRed</span><span>2 · Transport</span><span>3 · Boundary</span><span>New point</span></div>
+          <div id="route-rows"></div>
+          <button id="more-routes" type="button" aria-expanded="false" aria-controls="extra-routes" hidden></button>
+          <div id="extra-routes" hidden></div>
+        </div>
+        <p class="caption"><b>Direct</b> uses a formula or integration. <b>Not required</b> marks a step the method bypasses. <b>Open</b> marks work still needed. <b>Unknown</b> means the evidence is insufficient.</p>
+        <details class="notes">
+          <summary>Checks and limitations</summary>
+          <div id="route-notes"></div>
+        </details>
+      </section>
+
+      <section id="cost" class="block" aria-labelledby="cost-title">
+        <div class="section-title"><h2 id="cost-title">Cost per point</h2><p>From momenta to the complete coefficient</p></div>
+        <div class="cost-grid">
+          <div class="panel clocks">
+            <h3>nₗ² · both channels together</h3>
+            <p>Warm wall time per point on one thread. Core pinning was unreported.</p>
+            <div class="time-pair" id="times"></div>
+            <p><b>CPU time and peak RAM</b> were unreported for both benchmarks.</p>
+            <details><summary>What the clock includes</summary>
+              <p>Repeated calls at unchanged momenta construct the point and both Born tensors, evolve the master, then project the two coefficients with their squares and reported error estimates. The uncertainty on the gg hard Born × two-loop interference still needs checking after subtraction.</p>
+              <p id="initialization"></p>
+              <p>Build, independent checks and output are excluded. The benchmark source uses a separate end-to-end loop, so the general repetition count does not apply.</p>
+            </details>
+          </div>
+          <div class="panel absent">
+            <h3>One core · one point · one channel</h3>
+            <p>Neither q q̄ nor gg has matching end-to-end measurements for a single channel.</p>
+            <dl><div><dt>Wall time</dt><dd>Unmeasured</dd></div><div><dt>CPU time</dt><dd>Unmeasured</dd></div><div><dt>Peak RAM (RSS)</dt><dd>Unmeasured</dd></div></dl>
+            <p>The joint nₗ² run cannot be split. No complete fresh nₗ¹ or nₗ⁰ sum or isolated square has a matching clock.</p>
+          </div>
+        </div>
+        <details class="notes" id="diagnostics">
+          <summary>Quark nₗ¹ component measurements <span>· diagnostic only</span></summary>
+          <p>Separate one-core runs at the exact fixed masses. A and B are distinct inputs. F tests a failure case in the joined calculation. Each line has its own clock. These times cannot be added. “No data” means unmeasured for that scope.</p>
+          <div id="component-rows"></div>
+        </details>
+      </section>
+
+      <section id="graphs" class="block" aria-labelledby="graphs-title">
+        <div class="section-title"><h2 id="graphs-title">Graph coverage</h2><p>Born × two-loop · fixed 500 GeV event</p></div>
+        <div class="panel census"><div id="overall"></div><div id="bars"></div></div>
+        <p class="caption">Counts cover nₗ¹ and nₗ⁰ only. Partial graphs count as open. A completed graph at this point gives no measure of amplitude readiness or computation time.</p>
+      </section>
+      <section id="atlas" class="block" aria-labelledby="atlas-title">
+        <div class="section-title"><h2 id="atlas-title">HEPKit gallery</h2><p>Open a family for graph IDs and setup by channel.</p></div>
+        <form role="search" id="filters" aria-label="Filter families">
+          <label>Family type<select id="kind"><option value="graph">Graph families</option><option value="integral">Integral families</option><option value="all">All families</option></select></label>
+          <label>Channel<select id="cell"><option value="all">Both channels</option><option value="qqbar-1">q q̄ · nₗ¹</option><option value="gg-1">gg · nₗ¹</option><option value="qqbar-0">q q̄ · nₗ⁰</option><option value="gg-0">gg · nₗ⁰</option></select></label>
+          <label>Coverage<select id="coverage"><option value="all">Any coverage</option><option value="open">With open graphs</option><option value="complete">All complete</option></select></label>
+          <label>Family or graph<input type="search" id="query" maxlength="70" placeholder="e.g. T1 or D111" autocomplete="off"></label>
+          <button type="reset">Reset</button>
+        </form>
+        <p class="caption" id="atlas-key"></p>
+        <div class="row gallery-bar"><span role="status" id="result-count"></span><div class="pager"><button type="button" id="prev" aria-label="Previous families">←</button><span id="page"></span><button type="button" id="next" aria-label="Next families">→</button></div></div>
+        <div id="gallery"></div>
+        <div id="gallery-end" class="row"><button type="button" id="back-page">← Previous</button><button type="button" id="next-page">Next families →</button></div>
+        <div id="no-matches" hidden>No matching families. Try a different channel, graph number or coverage filter.</div>
+      </section>
+      <footer id="sources">
+        <div class="row"><h2>Sources</h2><a href="#top">Back to top ↑</a></div>
+        <p id="provenance"></p><div id="links"></div>
+        <p>Static summary of published results and separately reviewed diagnostics. Source links describe the methods and reference data. Component checks carry no independent channel validation.</p>
+      </footer>
     </div>
   </main>
-  <footer class="container footer"><span class="footer-mark">pp_tth</span><a href="#top">Back to top <span aria-hidden="true">↑</span></a></footer>
+  <dialog id="detail" aria-labelledby="detail-title">
+    <div class="dialog-head row"><span id="detail-kind"></span><button type="button" id="close" autofocus>Close ×</button></div>
+    <div class="dialog-main">
+      <h2 id="detail-title"></h2><div id="detail-pic"></div><div id="detail-content"></div>
+    </div>
+  </dialog>
 </body>
 </html>

@@ -1,0 +1,1366 @@
+{
+  "basis": {
+    "benchmarks/qqbar-topline-eight-bubble/README.md": "177709862fcc399ad384ba530b395fc730ba27389fd8952b34f96827e1a500f0",
+    "benchmarks/qqbar-topside-three-gluon-six/README.md": "3a4bb088c858377a7050db9efb05ab02538d808540b67222ace823b617d4add6",
+    "benchmarks/qqbar-nl1-light-triangle/README.md": "c1c8a40749c820d73625a467aee5c3aa036de9c047bfce4fd552bef5a6fbff5a",
+    "benchmarks/qqbar-nl1-penta-bubbles/README.md": "7f5437b8d414d718fadf63079054699cd4f47f381482cf37637d81ad5b5fcb29",
+    "benchmarks/m292c53ee32-b46-batchC/README.md": "8ca9f3771356b2bf6cc1df2b0a27dfd133da198b7bd5236dd8f3fa0cd5abcf42",
+    "benchmarks/mcd5435b3bd-amflow-precision-upgrade/README.md": "417876444dbd0494954897153244b8529a46900b3818a92655e4045034c21e84",
+    "benchmarks/md5b063bf99-d0937-d0939/README.md": "e163dfc000fa9edcd4910b750ca437606e27330f9f6d70fb5554e4e5fd820c78",
+    "benchmarks/md5b063bf99-d0949-d0951/README.md": "62a648c20b15480e67ef42e5f649f416c4a77600f08ba12e32e79a642f6d1acb",
+    "benchmarks/gg-light-massless72/README.md": "a06cec39a5ccf20c2216eb880d0d35232e6b3055c5319be77c6fa876aa857c9d",
+    "README.md": "2ef1aadf4552e8e4d02c4300cfb9307aa4ea7bc4ff826d5a29d9810fe05b56c3",
+    "benchmarks/transport/varying-mass-routes.md": "271541b8547814b3b2c97fb9f3f9e2fa87ebde6c47dfc6dbddd65f0e38526e8a",
+    "benchmarks/gg-nl0-two-loop-self-energy-42/README.md": "6b7551b613fb8e9237aafb730f95af0bea756e5423d8a2a474f7cbf40fa03260",
+    "dashboard/remaining/qqbar-two_loop_born-1.json": "0487e779c8ee406c77d81d6d67196003478a47c9dc81de7c275f88748c1ce80f",
+    "dashboard/remaining/qqbar-two_loop_born-1-items.jsonl": "e0bba70d4c22c5dd9a59ed80aef9eff4edc8a9f0d458f05ac2d948da7ec30190",
+    "dashboard/remaining/qqbar-two_loop_born-0.json": "bc88bd122e4192fc1981a852132d845d37c4eb1c1f9a669996e3514f9001c0fb",
+    "dashboard/remaining/qqbar-two_loop_born-0-items.jsonl": "1edb1e38d6263e4e4f9c47606e46794c3bb868ee8bc946778e7dbb3128ce0775",
+    "dashboard/remaining/gg-two_loop_born-1.json": "c594bdf9274717558c7c0ba6ad50a0df0cd5407e409abc8b77f1972b5ee6f794",
+    "dashboard/remaining/gg-two_loop_born-1-items.jsonl": "63861124bb0b3d2170dc6171bba5c8ac54a91625aedc5b79337e82fbe5abfaed",
+    "dashboard/remaining/gg-two_loop_born-0.json": "98aa69882140673ab883a7751394ce3182351eafe1f261fa9d45f34319d7c4f7",
+    "dashboard/remaining/gg-two_loop_born-0-items.jsonl": "ae67eabd1ec6da059c00eb38e58ebce25e493858ed1102ecab112ecaa428f351",
+    "dashboard/remaining/renders/render-manifest.json": "9a67f265031ce7a86e39a662ce17a1e52b3f1fdb3c7d976658aca392fb881ec3",
+    "dashboard/remaining/renders/validation.json": "80fa58c730d60c957cb6f7514e4352abd785b48233fc259d8fae8438d4e9b163"
+  },
+  "methods": {
+    "quark_current": {
+      "title": "Gluon exchange & mixed loops",
+      "steps": [
+        [
+          "direct",
+          "Analytic coefficients for 36 terms and direct integration for eight."
+        ],
+        [
+          "direct",
+          "No master transport on this route."
+        ],
+        [
+          "direct",
+          "The direct route needs no starting table."
+        ],
+        [
+          "diagnostic",
+          "Recompute Born weights and mixed integrals. Estimated errors need independent checks."
+        ]
+      ],
+      "count": 44
+    },
+    "quark_top": {
+      "title": "Top line & top vertex",
+      "steps": [
+        [
+          "direct",
+          "Direct integration for eight top-line and six vertex corrections."
+        ],
+        [
+          "direct",
+          "Recheck the contour for each point."
+        ],
+        [
+          "direct",
+          "No starting table on this route."
+        ],
+        [
+          "diagnostic",
+          "Event-specific accuracy and contour checks are open."
+        ]
+      ],
+      "count": 14
+    },
+    "quark_product": {
+      "title": "Bubble × top current",
+      "steps": [
+        [
+          "direct",
+          "Direct sector decomposition for 11 terms."
+        ],
+        [
+          "direct",
+          "Integrate on a causal contour at each point."
+        ],
+        [
+          "direct",
+          "No transported start needed."
+        ],
+        [
+          "diagnostic",
+          "Some errors exceed estimates. Failed or missing checks stop the calculation."
+        ]
+      ],
+      "count": 11
+    },
+    "quark_boxes": {
+      "title": "Dressed boxes",
+      "steps": [
+        [
+          "direct",
+          "Direct series integration in ε for eight terms."
+        ],
+        [
+          "direct",
+          "Check the contour at new momenta."
+        ],
+        [
+          "direct",
+          "No transported start needed."
+        ],
+        [
+          "diagnostic",
+          "Independent checks across events are open."
+        ]
+      ],
+      "count": 8
+    },
+    "quark_triangles": {
+      "title": "Light triangles · T1",
+      "steps": [
+        [
+          "partial",
+          "Grouped and separate samples agree. Signed reduction and reconstruction remain open."
+        ],
+        [
+          "checked",
+          "RustFlow transports 47 T1 masters. Checks against all 111 cover two events."
+        ],
+        [
+          "input",
+          "Published AMFlow start. Both paths share the same input and equations."
+        ],
+        [
+          "missing",
+          "All six terms are missing. The required ε depth and independent validation remain open."
+        ]
+      ],
+      "count": 6
+    },
+    "quark_pentagons": {
+      "title": "Pentabubbles",
+      "steps": [
+        [
+          "partial",
+          "Fixed-point tests give a candidate 19-component master vector. Reconstruction remains open."
+        ],
+        [
+          "local",
+          "Complex kinematic paths were considered for four lower equations only. No verified full propagation."
+        ],
+        [
+          "open",
+          "Two methods agree locally on four lower rows. The full 19-component start is open."
+        ],
+        [
+          "missing",
+          "No physical values for the four graphs. The equation tests cover only a subset of the vector."
+        ]
+      ],
+      "count": 4
+    },
+    "gluon_planar": {
+      "title": "Planar T1",
+      "steps": [
+        [
+          "local",
+          "LiveRed rules cover two graphs in one sector. Coverage of the other 36 is open."
+        ],
+        [
+          "checked",
+          "RustFlow uses the published equations for 111 masters. Recheck each path."
+        ],
+        [
+          "input",
+          "The native paths share a published AMFlow start."
+        ],
+        [
+          "local",
+          "Only D0935 and D0936 ran at seven points. Neither has a drawing here. D0934 illustrates T1."
+        ]
+      ],
+      "count": 38
+    },
+    "gluon_planar_crossed": {
+      "title": "Crossed planar sectors",
+      "steps": [
+        [
+          "partial",
+          "There are reduction tables at fixed momenta. Check which weights can be recomputed for a new event."
+        ],
+        [
+          "partial",
+          "Some reductions use T1, T2 and crossed T2. Each arrangement needs a checked mapping."
+        ],
+        [
+          "partial",
+          "Starting values exist for planar masters. Coverage of each weight set remains open."
+        ],
+        [
+          "unknown",
+          "The tables alone give no checked evaluation of the 80 graphs at a new event."
+        ]
+      ],
+      "count": 80
+    },
+    "gluon_one_beam": {
+      "title": "One-beam triangle",
+      "steps": [
+        [
+          "partial",
+          "The tables give coefficients at fixed momenta. Check reconstruction at other momenta."
+        ],
+        [
+          "local",
+          "Four arrangements use transport to the stored event. Check paths to new events."
+        ],
+        [
+          "input",
+          "Two AMFlow routes supply 50 Euclidean starting values for the fixed-point calculation."
+        ],
+        [
+          "fixed",
+          "Recompute the weights and carry the masters to the new momenta before combining them."
+        ]
+      ],
+      "count": 16
+    },
+    "gluon_nonplanar": {
+      "title": "Non-planar boxes & vertices",
+      "steps": [
+        [
+          "partial",
+          "D0937 and D0939 have a fixed-point reduction. A separate seven-line test uses substitute inputs."
+        ],
+        [
+          "local",
+          "One seven-line sector has a path to the stored point. A general path for changing momenta remains open."
+        ],
+        [
+          "partial",
+          "The sector has 36 reported Euclidean starting values. The public package omits the values."
+        ],
+        [
+          "fixed",
+          "Six graphs vanish by colour. The other six need checked weights and integrals at new momenta."
+        ]
+      ],
+      "count": 12
+    },
+    "gluon_bubbles": {
+      "title": "Bubble insertions",
+      "steps": [
+        [
+          "other",
+          "Integrate the bubble first. The one-loop reductions still need family-specific checks."
+        ],
+        [
+          "unknown",
+          "An auxiliary mass calculation at fixed momenta does not show transport between events."
+        ],
+        [
+          "unknown",
+          "Some graphs have fixed-point evaluations. A common set of starts is unconfirmed."
+        ],
+        [
+          "fixed",
+          "Check the one-loop integrals and weights at the requested event."
+        ]
+      ],
+      "count": 142
+    },
+    "gluon_unassigned": {
+      "title": "No maximal family assigned",
+      "steps": [
+        [
+          "unknown",
+          "The map gives no common reduction. Identify the method for each group."
+        ],
+        [
+          "unknown",
+          "Check which factors need transport and which use direct formulas."
+        ],
+        [
+          "unknown",
+          "Check starting data only for factors that use transport."
+        ],
+        [
+          "unknown",
+          "Selected subsets have results at several points. No complete new-event result is established."
+        ]
+      ],
+      "count": 155
+    },
+    "two_light": {
+      "title": "Both channels · nₗ²",
+      "steps": [
+        [
+          "other",
+          "Prepare fitted weights once. Both channels use one scalar integral."
+        ],
+        [
+          "checked",
+          "Evolve the single master to the required energy."
+        ],
+        [
+          "input",
+          "A measured time-like value supplies the start."
+        ],
+        [
+          "checked",
+          "Central values at new momenta. The gg hard uncertainty needs a separate check after subtraction."
+        ]
+      ]
+    },
+    "quark_no_light": {
+      "title": "q q̄ · nₗ⁰",
+      "steps": [
+        [
+          "partial",
+          "Check the reductions of the open families and which fixed-point tables can handle changing momenta."
+        ],
+        [
+          "partial",
+          "Use the planar equations where the mapping holds. Check the remaining families separately."
+        ],
+        [
+          "partial",
+          "The planar start covers its own basis. Check what each other family needs."
+        ],
+        [
+          "missing",
+          "All 188 open graphs need coverage for a complete result. Check the other graphs at the same event."
+        ]
+      ]
+    },
+    "gluon_no_light": {
+      "title": "gg · nₗ⁰",
+      "steps": [
+        [
+          "partial",
+          "Complete the missing reductions and test whether each set of weights works at other momenta."
+        ],
+        [
+          "partial",
+          "Check how much of each family the available equations cover. Test the paths that remain."
+        ],
+        [
+          "partial",
+          "Several subsets have starting data. Check each basis and the orders needed in ε."
+        ],
+        [
+          "missing",
+          "D0544 has a partial result. The other 1,358 open graphs have no complete result."
+        ]
+      ]
+    },
+    "one_loop_amplitudes": {
+      "title": "One-loop amplitudes",
+      "steps": [
+        [
+          "other",
+          "The one-loop reduction uses a shared basis. Prepare the diagram weights and the required orders in ε."
+        ],
+        [
+          "checked",
+          "A common setup covers five independent variables at fixed mass ratio. Check the path for each event."
+        ],
+        [
+          "input",
+          "The one-loop calculation starts from physical scalar values with a specified mass ratio."
+        ],
+        [
+          "checked",
+          "The evaluator accepts new momenta. Signed checks through the finite term cover six points per channel. The square can require higher orders."
+        ]
+      ]
+    },
+    "quark_square": {
+      "title": "Quark square · nₗ¹",
+      "steps": [
+        [
+          "other",
+          "Use the one-loop projection and the analytic light bubble."
+        ],
+        [
+          "checked",
+          "A real path carries 33 scalar masters. Separate integrals fill certain higher orders."
+        ],
+        [
+          "input",
+          "A published one-loop table supplies the starting data through order ε."
+        ],
+        [
+          "diagnostic",
+          "The program returns separate bare and renormalised squares. Higher-order accuracy and full pole checks remain open."
+        ]
+      ]
+    },
+    "square_all": {
+      "title": "Benchmark squares · all powers",
+      "steps": [
+        [
+          "other",
+          "Combine the one-loop amplitudes for the required light-flavour power."
+        ],
+        [
+          "partial",
+          "The stored calculation uses both transport and direct evaluations. Check the required orders at a new event."
+        ],
+        [
+          "input",
+          "Published one-loop starting values supply part of the higher-order data."
+        ],
+        [
+          "fixed",
+          "All powers at the two fixed points. At new momenta the joint nₗ² evaluator also forms its square."
+        ]
+      ]
+    },
+    "fixed_reductions": {
+      "title": "Families with fixed-point reductions",
+      "steps": [
+        [
+          "partial",
+          "Determine which rules can be reused and reconstruct the remaining weights for changing momenta."
+        ],
+        [
+          "unknown",
+          "Check the equations and paths for changing momenta."
+        ],
+        [
+          "unknown",
+          "Identify a suitable start and verify its precision and expansion orders."
+        ],
+        [
+          "unknown",
+          "No checked evaluation of the full family at new momenta is established here."
+        ]
+      ]
+    },
+    "auxiliary_start": {
+      "title": "Planar family with three top lines",
+      "steps": [
+        [
+          "partial",
+          "Extend fixed-point checks to weights at new momenta."
+        ],
+        [
+          "unknown",
+          "The auxiliary mass equations do not establish transport to new events."
+        ],
+        [
+          "partial",
+          "A subset has auxiliary mass starting data. Check for a reusable start in the external momenta."
+        ],
+        [
+          "unknown",
+          "No checked evaluation of the full family at new momenta is established here."
+        ]
+      ]
+    },
+    "fixed_table": {
+      "title": "Planar family with four top lines",
+      "steps": [
+        [
+          "partial",
+          "Check which reductions hold when the momenta change."
+        ],
+        [
+          "unknown",
+          "Check the equations and paths for changing momenta."
+        ],
+        [
+          "unknown",
+          "A table at one event needs checks before it can serve as a general starting point."
+        ],
+        [
+          "unknown",
+          "No checked evaluation of the full family at new momenta is established here."
+        ]
+      ]
+    },
+    "families_unconfirmed": {
+      "title": "Families without established reusable setup",
+      "steps": [
+        [
+          "unknown",
+          "Identify the required integrals and check for reusable reduction rules."
+        ],
+        [
+          "unknown",
+          "Check the equations and paths for changing momenta."
+        ],
+        [
+          "unknown",
+          "Identify a suitable start and verify its precision and expansion orders."
+        ],
+        [
+          "unknown",
+          "No checked evaluation of the full family at new momenta is established here."
+        ]
+      ]
+    },
+    "one_loop_products": {
+      "title": "Products inside two-loop graphs",
+      "steps": [
+        [
+          "other",
+          "Evaluate the factors separately. No coupled two-loop reduction is required."
+        ],
+        [
+          "unknown",
+          "Check the method for each one-loop factor."
+        ],
+        [
+          "unknown",
+          "Check the inputs for each factor."
+        ],
+        [
+          "unknown",
+          "No checked evaluation of the full family at new momenta is established here."
+        ]
+      ]
+    },
+    "unassigned_bubbles": {
+      "title": "Bubbles without a light-quark loop",
+      "steps": [
+        [
+          "other",
+          "Reduce the remaining one-loop integral."
+        ],
+        [
+          "unknown",
+          "Check the equations and paths for changing momenta."
+        ],
+        [
+          "unknown",
+          "Identify a suitable start and verify its precision and expansion orders."
+        ],
+        [
+          "unknown",
+          "No checked evaluation of the full family at new momenta is established here."
+        ]
+      ]
+    },
+    "unassigned_graphs": {
+      "title": "Other graphs outside the maximal families",
+      "steps": [
+        [
+          "unknown",
+          "Check the method for each group before assigning a reduction."
+        ],
+        [
+          "unknown",
+          "Check the equations and paths for changing momenta."
+        ],
+        [
+          "unknown",
+          "Identify a suitable start and verify its precision and expansion orders."
+        ],
+        [
+          "unknown",
+          "No checked evaluation of the full family at new momenta is established here."
+        ]
+      ]
+    },
+    "zero_terms": {
+      "title": "Terms that vanish exactly",
+      "steps": [
+        [
+          "zero",
+          "An identity removes the contribution."
+        ],
+        [
+          "zero",
+          "No path is required."
+        ],
+        [
+          "zero",
+          "No starting value is required."
+        ],
+        [
+          "zero",
+          "Keep the same projection and regularisation assumptions."
+        ]
+      ]
+    },
+    "shared_planar_graphs": {
+      "title": "Other graphs in the planar T1 family",
+      "steps": [
+        [
+          "partial",
+          "The fixed-point weights need checks at new momenta."
+        ],
+        [
+          "checked",
+          "Use the equations for 111 T1 masters and check each mapping and path."
+        ],
+        [
+          "input",
+          "The main paths share published AMFlow data."
+        ],
+        [
+          "unknown",
+          "No checked evaluation of the full family at new momenta is established here."
+        ]
+      ]
+    },
+    "shared_crossed_graphs": {
+      "title": "Other graphs in the crossed planar family",
+      "steps": [
+        [
+          "partial",
+          "Check the graph weights and the change of basis at new momenta."
+        ],
+        [
+          "partial",
+          "Map the required masters to planar equations in each arrangement."
+        ],
+        [
+          "partial",
+          "Check the coverage of the published planar start."
+        ],
+        [
+          "unknown",
+          "No checked evaluation of the full family at new momenta is established here."
+        ]
+      ]
+    },
+    "shared_beam_graphs": {
+      "title": "Gluon graphs that share the 50-master table",
+      "steps": [
+        [
+          "partial",
+          "The reductions cover a stored point. Test weights at changing momenta."
+        ],
+        [
+          "local",
+          "Four arrangements reach the stored point. Check new paths."
+        ],
+        [
+          "input",
+          "Two AMFlow routes supply 50 Euclidean starting values."
+        ],
+        [
+          "unknown",
+          "No checked evaluation of the full family at new momenta is established here."
+        ]
+      ]
+    },
+    "shared_nonplanar_graphs": {
+      "title": "Other graphs in the non-planar family",
+      "steps": [
+        [
+          "partial",
+          "Check reductions beyond the available sectors."
+        ],
+        [
+          "local",
+          "A path covers one sector at the fixed point. Other paths and equations need checks."
+        ],
+        [
+          "partial",
+          "The reported 36 starts cover a specific sector."
+        ],
+        [
+          "unknown",
+          "No checked evaluation of the full family at new momenta is established here."
+        ]
+      ]
+    },
+    "top_self_energy": {
+      "title": "Top self-energy insertions",
+      "steps": [
+        [
+          "unknown",
+          "Check whether the weights can be recomputed at new momenta."
+        ],
+        [
+          "unknown",
+          "Check the equations and paths for changing momenta."
+        ],
+        [
+          "unknown",
+          "The benchmark omits the master table. Check the starting data separately."
+        ],
+        [
+          "fixed",
+          "The two stored points do not establish a full calculation across the family."
+        ]
+      ]
+    },
+    "two_top_loops": {
+      "title": "Two closed top loops",
+      "steps": [
+        [
+          "other",
+          "Combine the two one-loop factors."
+        ],
+        [
+          "unknown",
+          "Check which one-loop factors require transport."
+        ],
+        [
+          "unknown",
+          "Check the starting data for those factors."
+        ],
+        [
+          "fixed",
+          "Both channels have results for this subset at the stored 500 GeV and 1 TeV points."
+        ]
+      ]
+    },
+    "external_gluons": {
+      "title": "Corrections on incoming gluons",
+      "steps": [
+        [
+          "other",
+          "The residue multiplies the Born term."
+        ],
+        [
+          "direct",
+          "The residue is independent of event momenta."
+        ],
+        [
+          "direct",
+          "No starting table for transport is needed."
+        ],
+        [
+          "other",
+          "Apply the residue to the Born term at the event. Count it once."
+        ]
+      ]
+    }
+  },
+  "programme": [
+    {
+      "channel": "qqbar",
+      "power": 1,
+      "term": "born",
+      "rows": [
+        "quark_current",
+        "quark_top",
+        "quark_product",
+        "quark_boxes",
+        "quark_triangles",
+        "quark_pentagons"
+      ],
+      "evidence": "open"
+    },
+    {
+      "channel": "gg",
+      "power": 1,
+      "term": "born",
+      "rows": [
+        "gluon_planar",
+        "gluon_planar_crossed",
+        "gluon_one_beam",
+        "gluon_nonplanar",
+        "gluon_bubbles",
+        "gluon_unassigned"
+      ],
+      "evidence": "open"
+    },
+    {
+      "channel": "qqbar",
+      "power": 1,
+      "term": "square",
+      "rows": [
+        "quark_square",
+        "square_all"
+      ],
+      "evidence": "diagnostic"
+    },
+    {
+      "channel": "gg",
+      "power": 1,
+      "term": "square",
+      "rows": [
+        "square_all"
+      ],
+      "evidence": "benchmarks"
+    },
+    {
+      "channel": "qqbar",
+      "power": 2,
+      "term": "born",
+      "rows": [
+        "two_light"
+      ],
+      "evidence": "event_method"
+    },
+    {
+      "channel": "gg",
+      "power": 2,
+      "term": "born",
+      "rows": [
+        "two_light"
+      ],
+      "evidence": "event_method"
+    },
+    {
+      "channel": "qqbar",
+      "power": 2,
+      "term": "square",
+      "rows": [
+        "square_all"
+      ],
+      "evidence": "benchmarks"
+    },
+    {
+      "channel": "gg",
+      "power": 2,
+      "term": "square",
+      "rows": [
+        "square_all"
+      ],
+      "evidence": "benchmarks"
+    },
+    {
+      "channel": "qqbar",
+      "power": 0,
+      "term": "born",
+      "rows": [
+        "quark_no_light"
+      ],
+      "evidence": "open"
+    },
+    {
+      "channel": "gg",
+      "power": 0,
+      "term": "born",
+      "rows": [
+        "gluon_no_light"
+      ],
+      "evidence": "open"
+    },
+    {
+      "channel": "qqbar",
+      "power": 0,
+      "term": "square",
+      "rows": [
+        "one_loop_amplitudes",
+        "square_all"
+      ],
+      "evidence": "benchmarks"
+    },
+    {
+      "channel": "gg",
+      "power": 0,
+      "term": "square",
+      "rows": [
+        "one_loop_amplitudes",
+        "square_all"
+      ],
+      "evidence": "benchmarks"
+    }
+  ],
+  "assignments": {
+    "M292c53ee32": {
+      "gg-two_loop_born-1": "gluon_planar_crossed",
+      "gg-two_loop_born-0": "shared_crossed_graphs",
+      "qqbar-two_loop_born-0": "shared_crossed_graphs"
+    },
+    "Mcd5435b3bd": {
+      "gg-two_loop_born-1": "gluon_one_beam",
+      "gg-two_loop_born-0": "shared_beam_graphs"
+    },
+    "M0d83a1568c": {
+      "gg-two_loop_born-0": "auxiliary_start",
+      "qqbar-two_loop_born-0": "auxiliary_start"
+    },
+    "M349fbd42d0": {
+      "gg-two_loop_born-0": "fixed_reductions"
+    },
+    "M8fe7e9b8b1": {
+      "gg-two_loop_born-0": "fixed_table",
+      "qqbar-two_loop_born-0": "fixed_table"
+    },
+    "M57ae364f57": {
+      "gg-two_loop_born-0": "fixed_reductions",
+      "qqbar-two_loop_born-0": "fixed_reductions"
+    },
+    "M5a08cd7164": {
+      "gg-two_loop_born-0": "fixed_reductions",
+      "qqbar-two_loop_born-0": "fixed_reductions"
+    },
+    "Md553a7978f": {
+      "gg-two_loop_born-0": "fixed_reductions",
+      "qqbar-two_loop_born-0": "fixed_reductions"
+    },
+    "M477c971056": {
+      "gg-two_loop_born-0": "families_unconfirmed",
+      "qqbar-two_loop_born-0": "families_unconfirmed"
+    },
+    "Mdb2f06aa16": {
+      "gg-two_loop_born-0": "fixed_reductions",
+      "qqbar-two_loop_born-0": "fixed_reductions"
+    },
+    "M196db5ca9a": {
+      "gg-two_loop_born-0": "fixed_reductions"
+    },
+    "M3e653590b0": {
+      "gg-two_loop_born-0": "families_unconfirmed"
+    },
+    "M1f895bd8b0": {
+      "gg-two_loop_born-0": "fixed_reductions"
+    },
+    "Ma66432b2d7": {
+      "gg-two_loop_born-0": "fixed_reductions",
+      "qqbar-two_loop_born-0": "fixed_reductions"
+    },
+    "Mdf3db61ab0": {
+      "gg-two_loop_born-0": "families_unconfirmed"
+    },
+    "M0025aa4e94": {
+      "gg-two_loop_born-0": "fixed_reductions"
+    },
+    "M7aef0889cb": {
+      "gg-two_loop_born-0": "fixed_reductions",
+      "qqbar-two_loop_born-0": "fixed_reductions"
+    },
+    "Mc988a2037b": {
+      "gg-two_loop_born-0": "families_unconfirmed",
+      "qqbar-two_loop_born-0": "families_unconfirmed"
+    },
+    "M9ffb3040ab": {
+      "gg-two_loop_born-0": "fixed_reductions",
+      "qqbar-two_loop_born-0": "fixed_reductions"
+    },
+    "M1c84cbdd25": {
+      "gg-two_loop_born-0": "fixed_reductions",
+      "qqbar-two_loop_born-0": "fixed_reductions"
+    },
+    "M7a744cf794": {
+      "gg-two_loop_born-0": "families_unconfirmed",
+      "qqbar-two_loop_born-0": "families_unconfirmed"
+    },
+    "M2834932df0": {
+      "gg-two_loop_born-0": "families_unconfirmed"
+    },
+    "M1891882c8a": {
+      "gg-two_loop_born-0": "fixed_reductions"
+    },
+    "M91e9140ee4": {
+      "gg-two_loop_born-0": "fixed_reductions"
+    },
+    "Md744a92e23": {
+      "gg-two_loop_born-0": "families_unconfirmed",
+      "qqbar-two_loop_born-0": "families_unconfirmed"
+    },
+    "M25df8ed3e8": {
+      "gg-two_loop_born-0": "families_unconfirmed"
+    },
+    "M431399a383": {
+      "gg-two_loop_born-0": "families_unconfirmed"
+    },
+    "Mf3c320fa7d": {
+      "gg-two_loop_born-0": "families_unconfirmed",
+      "qqbar-two_loop_born-0": "families_unconfirmed"
+    },
+    "M51f746831b": {
+      "gg-two_loop_born-0": "families_unconfirmed",
+      "qqbar-two_loop_born-0": "families_unconfirmed"
+    },
+    "Mecebecbd83": {
+      "gg-two_loop_born-0": "families_unconfirmed"
+    },
+    "M1fe5b46788": {
+      "gg-two_loop_born-0": "families_unconfirmed",
+      "qqbar-two_loop_born-0": "families_unconfirmed"
+    },
+    "M9eb936c31b": {
+      "gg-two_loop_born-0": "fixed_reductions"
+    },
+    "Meac331a29c": {
+      "gg-two_loop_born-0": "fixed_reductions",
+      "qqbar-two_loop_born-0": "fixed_reductions"
+    },
+    "M4e373b0d74": {
+      "gg-two_loop_born-0": "families_unconfirmed"
+    },
+    "M7eb61ca3e7": {
+      "gg-two_loop_born-0": "fixed_reductions"
+    },
+    "M4b7a9e1755": {
+      "gg-two_loop_born-0": "fixed_reductions"
+    },
+    "Mdd794e146e": {
+      "gg-two_loop_born-0": "families_unconfirmed"
+    },
+    "M34b6775636": {
+      "gg-two_loop_born-0": "top_self_energy"
+    },
+    "M3108f5c827": {
+      "gg-two_loop_born-0": "families_unconfirmed",
+      "qqbar-two_loop_born-0": "families_unconfirmed"
+    },
+    "M1806345ba8": {
+      "gg-two_loop_born-0": "fixed_reductions",
+      "qqbar-two_loop_born-0": "fixed_reductions"
+    },
+    "M3a595bc92d": {
+      "gg-two_loop_born-0": "families_unconfirmed"
+    },
+    "M6df38ffde1": {
+      "gg-two_loop_born-0": "fixed_reductions",
+      "qqbar-two_loop_born-0": "fixed_reductions"
+    },
+    "M183e714b4f": {
+      "gg-two_loop_born-0": "families_unconfirmed",
+      "qqbar-two_loop_born-0": "families_unconfirmed"
+    },
+    "Mffd58b148c": {
+      "gg-two_loop_born-0": "families_unconfirmed"
+    },
+    "M1419379e1b": {
+      "gg-two_loop_born-0": "fixed_reductions",
+      "qqbar-two_loop_born-0": "fixed_reductions"
+    },
+    "M50678e9c81": {
+      "gg-two_loop_born-0": "families_unconfirmed"
+    },
+    "Med7808540f": {
+      "gg-two_loop_born-0": "families_unconfirmed"
+    },
+    "M4d183e662a": {
+      "gg-two_loop_born-0": "fixed_reductions",
+      "qqbar-two_loop_born-0": "fixed_reductions"
+    },
+    "M18f5b86037": {
+      "gg-two_loop_born-0": "fixed_reductions",
+      "qqbar-two_loop_born-0": "fixed_reductions"
+    },
+    "M4a9abab28c": {
+      "gg-two_loop_born-0": "families_unconfirmed",
+      "qqbar-two_loop_born-0": "families_unconfirmed"
+    },
+    "M88403c7bc0": {
+      "gg-two_loop_born-0": "fixed_reductions",
+      "qqbar-two_loop_born-0": "fixed_reductions"
+    },
+    "Md8dda5b17e": {
+      "gg-two_loop_born-0": "families_unconfirmed"
+    },
+    "M4034fbaabc": {
+      "gg-two_loop_born-0": "families_unconfirmed"
+    },
+    "Mc49b92b1ca": {
+      "gg-two_loop_born-0": "fixed_reductions"
+    },
+    "M8266e378bb": {
+      "gg-two_loop_born-0": "families_unconfirmed"
+    },
+    "Mcf86f99987": {
+      "gg-two_loop_born-0": "families_unconfirmed"
+    },
+    "Mea330275f4": {
+      "gg-two_loop_born-0": "families_unconfirmed",
+      "qqbar-two_loop_born-0": "families_unconfirmed"
+    },
+    "Me86f17a041": {
+      "gg-two_loop_born-0": "families_unconfirmed"
+    },
+    "M371dfcbedd": {
+      "gg-two_loop_born-0": "families_unconfirmed"
+    },
+    "Medabaeea29": {
+      "gg-two_loop_born-0": "families_unconfirmed"
+    },
+    "M690bb05fa7": {
+      "gg-two_loop_born-0": "families_unconfirmed"
+    },
+    "M3ddfcc608f": {
+      "gg-two_loop_born-0": "families_unconfirmed"
+    },
+    "M09f650b80d": {
+      "gg-two_loop_born-0": "families_unconfirmed"
+    },
+    "M6eca1e1e41": {
+      "gg-two_loop_born-0": "families_unconfirmed"
+    },
+    "M6c5f90645f": {
+      "gg-two_loop_born-0": "families_unconfirmed"
+    },
+    "Md814a73fb5": {
+      "gg-two_loop_born-0": "families_unconfirmed"
+    },
+    "M50f68da7af": {
+      "gg-two_loop_born-0": "families_unconfirmed"
+    },
+    "M6e715c1691": {
+      "gg-two_loop_born-0": "families_unconfirmed"
+    },
+    "M8fb58dae75": {
+      "gg-two_loop_born-0": "families_unconfirmed"
+    },
+    "M2d313dc673": {
+      "gg-two_loop_born-0": "families_unconfirmed"
+    },
+    "M0742716f24": {
+      "gg-two_loop_born-0": "families_unconfirmed"
+    },
+    "M3a35ae74fd": {
+      "gg-two_loop_born-0": "families_unconfirmed"
+    },
+    "Mca74e01615": {
+      "gg-two_loop_born-0": "families_unconfirmed"
+    },
+    "M58116cf34a": {
+      "gg-two_loop_born-0": "families_unconfirmed",
+      "qqbar-two_loop_born-0": "families_unconfirmed"
+    },
+    "M9290afcf03": {
+      "gg-two_loop_born-0": "families_unconfirmed"
+    },
+    "Mcfef22b59e": {
+      "gg-two_loop_born-0": "families_unconfirmed"
+    },
+    "M0bf3c4dff3": {
+      "gg-two_loop_born-0": "families_unconfirmed"
+    },
+    "M17a252c00d": {
+      "gg-two_loop_born-0": "families_unconfirmed"
+    },
+    "M5be3123d82": {
+      "gg-two_loop_born-0": "families_unconfirmed"
+    },
+    "Mbd696efb09": {
+      "gg-two_loop_born-0": "families_unconfirmed"
+    },
+    "M735b3abbe5": {
+      "gg-two_loop_born-0": "families_unconfirmed"
+    },
+    "M0c6e36cfa0": {
+      "gg-two_loop_born-0": "families_unconfirmed",
+      "qqbar-two_loop_born-0": "families_unconfirmed"
+    },
+    "Mb65c2e6e71": {
+      "gg-two_loop_born-0": "families_unconfirmed",
+      "qqbar-two_loop_born-0": "families_unconfirmed"
+    },
+    "Mbb435eb96b": {
+      "gg-two_loop_born-0": "families_unconfirmed",
+      "qqbar-two_loop_born-0": "families_unconfirmed"
+    },
+    "Mf6dbf453e1": {
+      "gg-two_loop_born-0": "families_unconfirmed"
+    },
+    "M2dc9c8feb8": {
+      "gg-two_loop_born-0": "families_unconfirmed"
+    },
+    "M5b4a77f222": {
+      "gg-two_loop_born-0": "families_unconfirmed",
+      "qqbar-two_loop_born-0": "families_unconfirmed"
+    },
+    "Mced3585186": {
+      "gg-two_loop_born-0": "families_unconfirmed"
+    },
+    "M2a3d7c1766": {
+      "gg-two_loop_born-0": "families_unconfirmed"
+    },
+    "M4a4903674b": {
+      "gg-two_loop_born-0": "families_unconfirmed"
+    },
+    "M35383f2eeb": {
+      "gg-two_loop_born-0": "families_unconfirmed"
+    },
+    "M0436a1c236": {
+      "gg-two_loop_born-0": "families_unconfirmed"
+    },
+    "M6d20856da8": {
+      "gg-two_loop_born-0": "families_unconfirmed"
+    },
+    "M4f54f6aaec": {
+      "gg-two_loop_born-0": "families_unconfirmed"
+    },
+    "M7f3b91e008": {
+      "gg-two_loop_born-0": "families_unconfirmed"
+    },
+    "M70723d3853": {
+      "gg-two_loop_born-0": "families_unconfirmed"
+    },
+    "Maba211fa15": {
+      "gg-two_loop_born-0": "families_unconfirmed"
+    },
+    "M50201ed2d8": {
+      "gg-two_loop_born-1": "gluon_planar",
+      "gg-two_loop_born-0": "shared_planar_graphs",
+      "qqbar-two_loop_born-1": "quark_triangles",
+      "qqbar-two_loop_born-0": "shared_planar_graphs"
+    },
+    "Md5b063bf99": {
+      "gg-two_loop_born-1": "gluon_nonplanar",
+      "gg-two_loop_born-0": "shared_nonplanar_graphs",
+      "qqbar-two_loop_born-0": "shared_nonplanar_graphs"
+    }
+  },
+  "other": {
+    "gg-two_loop_born-1": {
+      "light-dressed-gluon-with-top-line-nonabelian": {
+        "bubble": "gluon_bubbles",
+        "unassigned": "gluon_unassigned"
+      },
+      "nlnh-closed-top-and-light-loop": {
+        "unassigned": "gluon_unassigned"
+      },
+      "light-dressed-gluon-on-top-line": {
+        "bubble": "gluon_bubbles",
+        "unassigned": "gluon_unassigned"
+      },
+      "massless-light-triangle-or-box-with-gluon-self-coupling": {
+        "unassigned": "gluon_unassigned"
+      },
+      "massless-light-bubble-in-gluon-loop": {
+        "bubble": "gluon_bubbles",
+        "unassigned": "gluon_unassigned"
+      },
+      "factorised-light-bubble": {
+        "unassigned": "gluon_unassigned"
+      },
+      "factorised-light-triangle": {
+        "unassigned": "gluon_unassigned"
+      },
+      "massless-two-loop-light-subgraph": {
+        "bubble": "gluon_bubbles"
+      }
+    },
+    "gg-two_loop_born-0": {
+      "planar-two-loop-pentagons": {
+        "bubble": "unassigned_bubbles"
+      },
+      "planar-two-loop-boxes": {
+        "bubble": "unassigned_bubbles"
+      },
+      "two-loop-vertex-top-line": {
+        "bubble": "unassigned_bubbles"
+      },
+      "one-loop-products": {
+        "product": "one_loop_products"
+      },
+      "closed-higgs-factorised": {
+        "unassigned": "unassigned_graphs"
+      },
+      "scaleless": {
+        "unassigned": "zero_terms"
+      },
+      "two-loop-vertex-pure-gauge": {
+        "bubble": "unassigned_bubbles"
+      },
+      "two-loop-self-energy-insertions": {
+        "bubble": "unassigned_bubbles"
+      },
+      "single-top-loop-factorised-open-higgs": {
+        "unassigned": "unassigned_graphs"
+      },
+      "double-closed-top": {
+        "unassigned": "two_top_loops"
+      },
+      "pure-gauge-gluon-self-energy": {
+        "unassigned": "unassigned_graphs"
+      },
+      "on-shell-external-leg-insertions": {
+        "unassigned": "external_gluons"
+      }
+    },
+    "qqbar-two_loop_born-1": {
+      "s-channel-gluon-two-loop-self-energy": {
+        "unassigned": "quark_current"
+      },
+      "light-bubble-x-one-loop-top-current": {
+        "unassigned": "quark_product"
+      },
+      "coupled-incoming-vertex-light-loop": {
+        "unassigned": "quark_current"
+      },
+      "light-bubble-boxes": {
+        "bubble": "quark_boxes"
+      },
+      "mixed-light-top-nl-nh": {
+        "unassigned": "quark_current"
+      },
+      "s-channel-bubble-chain-gluon-ghost": {
+        "unassigned": "quark_current"
+      },
+      "top-line-dressed-gluon": {
+        "bubble": "quark_top"
+      },
+      "nonabelian-top-vertex-light-bubble": {
+        "bubble": "quark_top"
+      },
+      "one-loop-incoming-vertex-x-light-bubble": {
+        "unassigned": "quark_current"
+      },
+      "penta-bubble": {
+        "bubble": "quark_pentagons"
+      }
+    },
+    "qqbar-two_loop_born-0": {
+      "gauge-nonplanar": {
+        "colour_zero": "zero_terms"
+      },
+      "gauge-cross-line-planar": {
+        "bubble": "unassigned_bubbles",
+        "product": "one_loop_products"
+      },
+      "gauge-top-line": {
+        "bubble": "unassigned_bubbles",
+        "product": "one_loop_products"
+      },
+      "gauge-reducible-products": {
+        "product": "one_loop_products"
+      },
+      "gauge-incoming-vertex": {
+        "bubble": "unassigned_bubbles",
+        "product": "one_loop_products"
+      },
+      "gauge-s-channel-self-energy": {
+        "bubble": "unassigned_bubbles",
+        "product": "one_loop_products",
+        "scaleless": "zero_terms"
+      },
+      "single-heavy-reducible-chains": {
+        "product": "one_loop_products"
+      },
+      "closed-higgs-factorised": {
+        "product": "one_loop_products"
+      },
+      "double-heavy": {
+        "unassigned": "two_top_loops"
+      }
+    }
+  },
+  "zeros": [
+    {
+      "cell": "qqbar-two_loop_born-1",
+      "names": [
+        "D086",
+        "D087"
+      ],
+      "parent": "quark_current",
+      "reason": "scaleless"
+    },
+    {
+      "cell": "gg-two_loop_born-1",
+      "names": [
+        "D0374",
+        "D0377",
+        "D0380",
+        "D0383",
+        "D0387",
+        "D0390"
+      ],
+      "parent": "gluon_nonplanar",
+      "reason": "colour"
+    },
+    {
+      "cell": "gg-two_loop_born-1",
+      "names": [
+        "D0839",
+        "D0840",
+        "D0841",
+        "D0842"
+      ],
+      "parent": "gluon_unassigned",
+      "reason": "scaleless"
+    }
+  ]
+}
