@@ -176,12 +176,34 @@ Each value is the largest scaled difference across both events. Unless a row say
 
 ## Errors
 
-- `*_errors` propagate the four complex error cells of the measured RustFlow bubble.
-  - For M₂ this uses LightSquaredProjection's coherent bound.
+- `*_errors` report estimates from the four complex error cells of the measured RustFlow bubble. See the gg hard exception below.
+  - For bare and renormalized M₂ this uses LightSquaredProjection's coherent bound.
   - For ⟨L|L⟩ it uses the coherent linear term plus all quadratic terms.
   - The two are added linearly.
-- The bubble cells are about 10⁻²² absolute, so every bound is 10⁻²⁶ GeV⁻² or smaller, far below binary64 round-off of the projections (about 10⁻¹⁶ relative). Round-off is not included in the bounds.
+- The bubble cells are about 10⁻²² absolute, so every reported estimate is 10⁻²⁶ GeV⁻² or smaller, far below binary64 round-off of the projections (about 10⁻¹⁶ relative). Round-off is not included in the bounds.
 - The agreement of the separate routes (≤ 3.5e-12 relative to c²ΣB) is the practical accuracy statement.
+
+### Erratum: gg hard 2Re⟨H₀|H₂⟩ bound (prospective; published values unchanged)
+
+- **Affected.** For `gg` only: `hard_errors.born_two_loop` (HV and CDR), the derived `hard_errors.double_virtual`, and the hard-scheme `double_virtual_hv_abs_error` in `fixtures/summary.json`.
+  - The hard interference reuses the renormalized interference bound. The hard sum adds the hard square bound, and the summary reports the resulting HV estimate. With I = 2⟨M₀|J_c⟩, H₂ = M₂,ren − z L_ren and L_ren = W J_c + z M₀, the omitted complex response is −z I δW.
+  - They stay published as legacy values with **no general enclosure guarantee** on the documented four-disk input.
+- **Not changed.** All central values, the pole and HV/CDR checks, the bare and renormalized bounds, every `one_loop_squared` bound (hard ⟨H₁\|H₁⟩ is propagated directly) and q q̄. Existing fixtures, tests and consumers are unchanged. The central-value checks do not test this error propagation.
+- **Per power,** for the copied rule when I₀ = 2⟨M₀|J_c⟩ at ε⁰ is nonzero:
+
+  | Input domain | ε⁻⁴, ε⁻³, ε⁻² | ε⁻¹ | ε⁰ | ε¹ (formal) |
+  |---|---|---|---|---|
+  | independent complex disks, residue cell free about 1 | zero response | fails | fails | fails |
+  | residue fixed exactly to 1 (εΓ(ε) = Γ(1+ε)) | zero response | zero response | fails | fails |
+
+  - "Fails" means that for some radii the construction accepts, an admissible shift exceeds the copied bound for hard 2Re⟨H₀|H₂⟩ and for the hard signed sum.
+  - Smallest witness: fix the residue to 1 and shift only the finite cell b₀ by ρ along Ī₀/|I₀|. The renormalized ε⁰ response vanishes identically, so the copied bound is 0. Hard 2Re⟨H₀|H₂⟩ and the hard sum both move by (c²/2)|I₀|ρ, identically in HV and CDR.
+  - This is a counterexample to a general rule, not an observed miss. Nothing here states whether the legacy numbers happen to enclose the response at the two events.
+- **Details.** The derivation, the exact domain, shared columns, linear and quadratic responses with the ε projector, and a corrected propagation rule are in [HARD_ERROR_ERRATUM.md](HARD_ERROR_ERRATUM.md). A synthetic exact check uses only the standard library, invented inputs and no data:
+
+```sh
+cargo run --offline --locked -j1 --manifest-path light_squared_double_virtual/erratum_algebra/Cargo.toml -- check   # exit 0
+```
 
 ## Costs (`fixtures/timings.json`, one thread, loaded shared node, median warm calls)
 
