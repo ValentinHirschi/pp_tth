@@ -106,6 +106,24 @@ export async function checkPage() {
   fits("Integral dialog");
   click("#close");
   check(!one("#detail").open, "Close");
+  const cardLabels = () => all("#gallery .family-card").map(card => card.getAttribute("aria-label")).join("\n");
+  const firstCards = cardLabels();
+  const graphKey = text("#atlas-key");
+  const reset = async () => {
+    const button = one("#filters [type=reset]");
+    button.focus({preventScroll: true});
+    button.click();
+    // The refresh was queued during reset. Observe it in the next timer callback.
+    await new Promise(resolve => setTimeout(resolve, 0));
+    check(one("#kind").value === "graph" && one("#cell").value === "all" &&
+      one("#coverage").value === "all" && !one("#query").value, "Default filters");
+    check(text("#result-count[role=status]") === "49 families" && text("#page") === "1 / 9" &&
+      all(".family-card").length === 6 && cardLabels() === firstCards && text("#atlas-key") === graphKey,
+      "Default graph results");
+    check(one("#no-matches").hidden && !one("#gallery-end").hidden && one("#prev").disabled &&
+      one("#back-page").disabled && !one("#next").disabled && !one("#next-page").disabled, "Reset pagers");
+    check(document.activeElement === button, "Reset focus");
+  };
   click("#to-integrals");
   check(text("#result-count") === "99 families" && one("#kind").value === "integral", "Integral index");
   check(all(".card-stages").length === 6 && all(".card-stages .state").length === 24, "Four stages per integral");
@@ -118,9 +136,11 @@ export async function checkPage() {
   check(one("#prev").disabled, "Previous");
   change("#query", "XYZ-no-result");
   check(!one("#no-matches").hidden && !all(".family-card").length, "No matches");
-  click("#filters [type=reset]");
-  await Promise.resolve();
-  check(text("#result-count") === "49 families", "Reset");
+  await reset();
+  change("#kind", "all");
+  change("#query", "D0935");
+  check(text("#result-count") === "4 families" && all(".family-card").length === 4, "All families by graph");
+  await reset();
   click(".coverage-link");
   check(one("#cell").value === "qqbar-1", "Census shortcut");
   change("#query", "D111");
@@ -128,8 +148,7 @@ export async function checkPage() {
   click(".family-card");
   check(text("#detail-content .match").includes("D111"), "Matched drawing");
   click("#close");
-  click("#filters [type=reset]");
-  await Promise.resolve();
+  await reset();
   const images = all("img");
   await Promise.all(images.map(img => img.decode()));
   check(images.length >= 14 && images.every(img => img.naturalWidth && img.src.startsWith("data:image/svg+xml")), "Decoded images");
@@ -250,6 +269,60 @@ if (typeof document === "undefined") {
     offline.expect("system", "light");
     offline.choose("dark");
     offline.expect("dark", "dark");
+    // A scripted click can skip the microtask checkpoint that precedes a native
+    // reset's default action. Run the installed handler with that ordering.
+    const element = () => ({
+      dataset: {}, append() {}, addEventListener() {}, querySelectorAll: () => [],
+      setAttribute(name, value) { this[name] = value; },
+      replaceChildren(...children) { this.children = children; }
+    });
+    const nodes = Object.fromEntries(ids.map(id => [id, element()]));
+    const defaults = {kind: "graph", cell: "all", coverage: "all", query: ""};
+    const fill = values => {
+      for (const [id, value] of Object.entries(values)) nodes[id].value = value;
+    };
+    fill(defaults);
+    const timers = [];
+    runInNewContext(script, {
+      window: {}, location: {hash: ""}, queueMicrotask, setTimeout: fn => timers.push(fn),
+      document: {
+        documentElement: element(), getElementById: id => nodes[id],
+        createElement: element, querySelector: element, querySelectorAll: () => []
+      },
+      fetch: path => path === "/data.json" ?
+        {ok: true, headers: {get: () => "application/json"}, json: () => data} : new Promise(() => {})
+    });
+    await new Promise(setImmediate);
+    const results = () => [nodes["result-count"].children[0], nodes.page.children[0], nodes.gallery.children.length];
+    const reset = async ({cancel = false, afterDefault} = {}) => {
+      const event = {defaultPrevented: false};
+      nodes.filters.onreset(event);
+      await Promise.resolve();
+      if (cancel) event.defaultPrevented = true;
+      else {
+        fill(defaults);
+        afterDefault?.();
+      }
+      for (const run of timers.splice(0)) run();
+    };
+    const first = ["49 families", "1 / 9", 6];
+    assert.deepEqual(results(), first);
+    fill({kind: "all", query: "D0935"});
+    nodes.filters.oninput();
+    assert.deepEqual(results(), ["4 families", "1 / 1", 4]);
+    await reset();
+    assert.deepEqual(results(), first);
+    await reset({afterDefault() {
+      fill({kind: "integral"});
+      nodes.filters.oninput();
+      nodes.next.onclick();
+    }});
+    const second = ["99 families", "2 / 17", 6];
+    assert.deepEqual(results(), second);
+    await reset({cancel: true});
+    assert.deepEqual(results(), second);
+    await reset();
+    assert.deepEqual(results(), first);
     console.log(JSON.stringify({offline: true, elements: ids.length, themes: choices, browser: "use --browser-script on a loaded page"}));
   }
 }

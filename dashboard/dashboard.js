@@ -742,7 +742,14 @@
     for (const b of document.querySelectorAll("[data-route]")) b.onclick = () => routes(b.dataset.route);
     byId("filters").oninput = () => gallery();
     byId("filters").onsubmit = e => { e.preventDefault(); gallery(); };
-    byId("filters").onreset = () => queueMicrotask(() => gallery());
+    byId("filters").onreset = event => {
+      // Native activation can run microtasks before restoring the controls.
+      // A newer input or page change already rendered the current values.
+      const previous = filter;
+      setTimeout(() => {
+        if (!event.defaultPrevented && filter === previous) gallery();
+      }, 0);
+    };
     byId("to-integrals").onclick = e => { e.preventDefault(); showAtlas("integral"); };
     byId("prev").onclick = () => { pageIndex--; gallery(false); };
     byId("next").onclick = () => { pageIndex++; gallery(false); };
