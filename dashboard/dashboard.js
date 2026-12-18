@@ -38,11 +38,63 @@
       !/<(?:script|foreignObject|image|iframe)\b|\son\w+\s*=|(?:href|src)\s*=|url\s*\(/i.test(svg);
   }
 
+  const PUBLIC_ROOT = "https://github.com/ValentinHirschi/pp_tth/blob/";
+  const selections = ["both", "qqbar", "gg"];
+  const pointTimes = cell => [(cell.wall_ns / 1e6).toFixed(3), (cell.worker_cpu_us / 1000).toFixed(3)];
+  const fields = (row, keys) => row && typeof row === "object" && !Array.isArray(row) &&
+    Object.keys(row).length === keys.length && keys.every(key => Object.hasOwn(row, key));
+
+  function checkPointCosts(costs) {
+    const scope = {
+      revision: "90353ff34376667fb352df4ebaadd2c52432a732", reviewed_utc: "2026-12-18",
+      power: 2, observable: "double_virtual", harness: "private", process: "fresh_one_event",
+      pinned_logical_cpus: 1, host: "shared_linux", cache: "warm_executable", independent_ir_check: "separate",
+      launches_per_cell: 11, statistic: "separate_medians", wall: "spawn_through_wait4",
+      cpu: "worker_user_plus_system", peak_rss_bytes: null
+    };
+    check(fields(costs, [...Object.keys(scope), "events"]) && Object.keys(scope).every(k => costs[k] === scope[k]));
+    // The joint selection is measured separately. Wall and CPU are ranked independently.
+    const medians = [
+      [[7475162, 7056], [5558104, 5145], [6104345, 5680]],
+      [[7802733, 7351], [5661564, 5174], [6064325, 5641]]
+    ];
+    check(Array.isArray(costs.events) && costs.events.length === 2);
+    costs.events.forEach((event, i) => {
+      check(fields(event, ["energy_GeV", ...selections]) && event.energy_GeV === [500, 1000][i]);
+      selections.forEach((key, j) => {
+        const pair = event[key];
+        check(fields(pair, ["wall_ns", "worker_cpu_us"]) &&
+          pair.wall_ns === medians[i][j][0] && pair.worker_cpu_us === medians[i][j][1]);
+      });
+    });
+  }
+
+  function checkSources({sources, snapshot, point_costs}) {
+    const base = PUBLIC_ROOT + snapshot.revision + "/";
+    const measured = PUBLIC_ROOT + point_costs.revision + "/";
+    const required = {
+      "Gluon error erratum": base + "light_squared_double_virtual/HARD_ERROR_ERRATUM.md",
+      "Public calculation": measured + "examples/light_squared_double_virtual.rs",
+      "500 GeV event": measured + "one_loop_squared/fixtures/squared_amplitudes_500gev.json",
+      "1 TeV event": measured + "one_loop_squared/fixtures/squared_amplitudes_1tev.json"
+    };
+    check(Object.keys(sources).length === 12 && Object.keys(required).every(k => sources[k] === required[k]));
+    for (const [label, url] of Object.entries(sources)) {
+      if (!Object.hasOwn(required, label)) {
+        check(typeof url === "string" && url.startsWith(base) &&
+          url.slice(base.length).split("/").every(part => /^[\w-][\w.-]*$/.test(part)));
+      }
+    }
+  }
+
   function checkMetrics(data) {
     const {coefficients, refusal, joint, snapshot, programme, components} = data;
-    check(data.schema === 3 && /^[a-f0-9]{64}$/.test(data.drawingsSha256));
-    check(snapshot.revision === "90353ff34376667fb352df4ebaadd2c52432a732" &&
+    check(data.schema === 4 && /^[a-f0-9]{64}$/.test(data.drawingsSha256));
+    check(snapshot.revision === "70e5c43cb5b2d108ef881b18839710bfb5376c7e" &&
+      snapshot.date === "2026-12-18" && snapshot.timestamp === "2026-12-18T04:37:07Z" &&
       snapshot.latest_science === "e2930e396b1d469234ac588443145b99c392e3b4");
+    checkPointCosts(data.point_costs);
+    checkSources(data);
     const cells = ["qqbar-1", "gg-1", "qqbar-2", "gg-2", "qqbar-0", "gg-0"];
     check(coefficients.length === 6 && programme.length === 12);
     coefficients.forEach((r, i) => {
@@ -51,7 +103,7 @@
       check(r.published.join() === ["open,complete,open", "partial,complete,open", "complete,complete,complete"][r.power]);
       check(r.fresh.join() === (r.power === 2 ? "ready,joint,ready" : r.power === 0 ? "open,fixed,open" :
         i === 0 ? "diagnostic,diagnostic,refused" : "partial,fixed,open"));
-      check(["wall_s", "cpu_s", "peak_rss_bytes"].every(k => r.one_core_point[k] === null));
+      check(fields(r, ["channel", "power", "fresh", "reference", "published"]));
       check(programme.filter(p => cellOf(p) === cells[i]).map(p => p.term).sort().join() === "born,square");
     });
     check(cellOf(refusal) === cells[0] && refusal.terms === 77 && refusal.total === 87 &&
@@ -216,7 +268,7 @@
   }
 
   if (typeof module === "object" && module.exports) {
-    module.exports = {prepare, matches, summary: summarize, graphId, articleGroups, time, memory, unpackDrawings, selectedGraphs, familySteps};
+    module.exports = {prepare, matches, summary: summarize, graphId, articleGroups, time, memory, pointTimes, unpackDrawings, selectedGraphs, familySteps};
     return;
   }
 
@@ -312,7 +364,7 @@
   }
 
   function overview() {
-    const {refusal, joint, snapshot} = model.data;
+    const {refusal, point_costs, snapshot} = model.data;
     const readable = new Date(snapshot.timestamp).toLocaleDateString("en-GB", {
       day: "numeric", month: "short", year: "numeric", timeZone: "UTC"
     });
@@ -323,25 +375,31 @@
       const cell = model.cells.get(k);
       return names[cell.channel] + " " + cell.summary.complete + "/" + cell.summary.total;
     }).join("  ·  "));
-    write("quick-time", time(joint.events[0].wall_s));
+    const [wall, cpu] = pointTimes(point_costs.events[0].both);
+    write("quick-time", wall + " ms wall");
+    write("quick-cpu", cpu + " ms CPU");
     write("quick-open", count(model.total.open) + " graphs open");
     write("gap-pair", ...model.missing.map(({pic, terms, title, group}) => {
       const card = button("gap", drawing(pic), () => openDetail(group, pic));
       card.append(el("span", "gap-copy", el("b", "", terms + " " + title), el("span", "", "Missing · " + graphId(pic.graph) + " ↗")));
       return card;
     }));
-    write("provenance", "As of " + readable + " UTC · Base ", el("code", "", snapshot.revision.slice(0, 10)),
+    write("provenance", "As of " + readable + " UTC · Science snapshot ", el("code", "", snapshot.revision.slice(0, 10)),
       " · Published evaluator ", el("code", "", snapshot.latest_science.slice(0, 10)));
-    write("links", ...Object.entries(model.data.sources).map(([title, url]) => {
-      const u = new URL(url);
-      check(u.origin === "https://github.com" && !u.username && !u.password && !u.search && !u.hash &&
-        u.pathname.includes("/pp_tth/blob/" + snapshot.revision + "/"));
-      const link = el("a", "", title + " ↗");
-      link.href = url;
-      link.target = "_blank";
-      link.rel = "noopener noreferrer";
-      return link;
-    }));
+    write("links", ...Object.keys(model.data.sources).map(title => sourceLink(title)));
+  }
+
+  function sourceLink(title, text = title) {
+    const link = el("a", "", text + " ↗");
+    link.href = model.data.sources[title];
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+    return link;
+  }
+
+  function hardCaveat() {
+    return [el("b", "", "gg nₗ². "), "Central values are unchanged. Error estimates for the hard Born × two-loop interference and the signed sum have no general enclosure guarantee. ",
+      sourceLink("Gluon error erratum", "Erratum")];
   }
 
   function results(event) {
@@ -359,7 +417,7 @@
         el("td", "", tag(r.channel === "gg" && r.power === 2 && i !== 1 ? "central" : s))));
     }));
     write("event-note", el("b", "", notes[event][0] + ". "), notes[event][1],
-      el("p", "", el("b", "", "gg nₗ². "), "Central values are available. The uncertainty on the hard Born × two-loop interference needs a separate check after subtraction."));
+      el("p", "", ...hardCaveat()));
   }
 
   const illustrated = {
@@ -411,7 +469,7 @@
         "Six of the 12 non-planar graphs vanish by colour. The 36 reported starts cover one sector only. The 50 mixed graphs and the one-scale examples are already counted."
       ],
       other: [
-        "Checks of the quadratic Born interference cover 15 events. A published finite quark benchmark differs from the closed formula. The full quadratic timing covers each benchmark separately.",
+        "Checks of the quadratic Born interference cover 15 events. A published finite quark benchmark differs from the closed formula. The point costs cover each channel and a joint run at both benchmarks.",
         "For nₗ⁰ there are 188 open quark graphs and 1,359 open gluon graphs. One gluon graph, D0544, is partial."
       ],
       square: [
@@ -440,8 +498,34 @@
     write("route-notes", ...notes[mode].map(t => el("p", "", t)));
   }
 
+  function costTable(event) {
+    const energy = event.energy_GeV === 500 ? "500 GeV" : "1 TeV";
+    const caption = el("caption", "", energy, el("span", "sr", " · nₗ² fresh process medians by channel"));
+    const header = el("tr", "", ...["Run", "Wall (ms)", "CPU (ms)"].map(label => {
+      const th = el("th", "", label);
+      th.scope = "col";
+      return th;
+    }));
+    const rows = selections.map(key => {
+      const th = el("th", "", key === "both" ? "Both" : names[key]);
+      th.scope = "row";
+      return el("tr", key === "both" ? "combined" : "", th, ...pointTimes(event[key]).map(ms => el("td", "", ms)));
+    });
+    const table = el("table", "point-table", caption, el("thead", "", header), el("tbody", "", ...rows));
+    table.setAttribute("aria-describedby", "timing-scope timing-stat timing-host clock-scope point-ram");
+    return table;
+  }
+
   function measurements() {
-    const {joint, components, lower} = model.data;
+    const {point_costs, joint, components, lower} = model.data;
+    write("point-times", ...point_costs.events.map(costTable));
+    const reviewed = new Date(point_costs.reviewed_utc).toLocaleDateString("en-GB", {
+      day: "numeric", month: "short", year: "numeric", timeZone: "UTC"
+    });
+    write("point-source", "Timings reviewed " + reviewed + " UTC · ",
+      sourceLink("Public calculation", "Calculation at " + point_costs.revision.slice(0, 8)), " · ",
+      sourceLink("500 GeV event"), " · ", sourceLink("1 TeV event"));
+    write("point-erratum", ...hardCaveat());
     write("times", ...joint.events.map(m => el("div", "", el("small", "", m.energy_GeV === 500 ? "500 GeV · median" : "1 TeV · median"),
       el("strong", "", time(m.wall_s)))));
     write("initialization", "Separate setup takes " + time(joint.setup.prepare_weights) + " to prepare the weights and " +

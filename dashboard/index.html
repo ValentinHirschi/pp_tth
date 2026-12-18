@@ -84,7 +84,7 @@
           </details>
         </section>
         <aside class="brief panel" aria-label="Other flavour powers">
-          <a href="#cost"><b>nₗ²</b><span>Both channels together <small>500 GeV · warm median · one thread</small></span><strong><span id="quick-time"></span><small>Peak RAM unknown</small></strong></a>
+          <a href="#cost"><b>nₗ²</b><span>Both channels · 500 GeV <small>Fresh process medians · private harness ↓</small></span><strong><span id="quick-time"></span><small id="quick-cpu"></small></strong></a>
           <a href="#graphs"><b>nₗ⁰</b><span>Both channels open</span><strong id="quick-open"></strong></a>
         </aside>
       </div>
@@ -147,26 +147,28 @@
       </section>
 
       <section id="cost" class="block" aria-labelledby="cost-title">
-        <div class="section-title"><h2 id="cost-title">Cost per point</h2><p>From momenta to the complete coefficient</p></div>
-        <div class="cost-grid">
-          <div class="panel clocks">
-            <h3>nₗ² · both channels together</h3>
-            <p>Warm wall time per point on one thread. Core pinning was unreported.</p>
-            <div class="time-pair" id="times"></div>
-            <p><b>CPU time and peak RAM</b> were unreported for both benchmarks.</p>
-            <details><summary>What the clock includes</summary>
-              <p>Repeated calls at unchanged momenta construct the point and both Born tensors, evolve the master, then project the two coefficients with their squares and reported error estimates. The uncertainty on the gg hard Born × two-loop interference still needs checking after subtraction.</p>
-              <p id="initialization"></p>
-              <p>Build, independent checks and output are excluded. The benchmark source uses a separate end-to-end loop, so the general repetition count does not apply.</p>
-            </details>
+        <div class="section-title"><h2 id="cost-title">Cost per point</h2><p>nₗ² double virtual · one logical CPU</p></div>
+        <div class="panel clocks">
+          <p id="timing-scope">A private harness ran <b>11 fresh processes per selection</b>, each with one public event. Each time is a separate median.</p>
+          <p id="timing-stat">The <b>Both</b> row measures a single launch that returns separate q q̄ and gg results.</p>
+          <div class="cost-grid" id="point-times"></div>
+          <p id="timing-host">All runs used one pinned logical CPU on a shared Linux host with a warm executable cache. The independent gg infrared check ran separately.</p>
+          <div class="clock-scope" id="clock-scope">
+            <p><b>Wall time</b> runs from just before spawn until <code>wait4</code> returns. It includes setup, evaluation, output and exit.</p>
+            <p><b>CPU time</b> counts user and system time for the worker. It excludes the launcher and supervisor.</p>
           </div>
-          <div class="panel absent">
-            <h3>One core · one point · one channel</h3>
-            <p>Neither q q̄ nor gg has matching end-to-end measurements for a single channel.</p>
-            <dl><div><dt>Wall time</dt><dd>Unmeasured</dd></div><div><dt>CPU time</dt><dd>Unmeasured</dd></div><div><dt>Peak RAM (RSS)</dt><dd>Unmeasured</dd></div></dl>
-            <p>The joint nₗ² run cannot be split. No complete fresh nₗ¹ or nₗ⁰ sum or isolated square has a matching clock.</p>
-          </div>
+          <p class="ram" id="point-ram"><b>Lifetime peak RAM is unresolved.</b> The memory counters disagree.</p>
+          <p id="point-source"></p>
+          <p id="point-erratum"></p>
         </div>
+        <p class="caption">A full nₗ¹ or nₗ⁰ event and an isolated one-loop square still lack matching wall, CPU and peak RAM measurements.</p>
+        <details class="notes" id="warm-calls">
+          <summary>Repeated nₗ² calls after setup <span>· both channels together</span></summary>
+          <p>Warm wall medians on one thread at unchanged momenta. The public example leaves core pinning, CPU time and peak RAM unreported for these calls.</p>
+          <div class="time-pair" id="times"></div>
+          <p id="initialization"></p>
+          <p>Each call constructs the point and both Born tensors, evolves the master and projects both coefficients with their squares and error estimates. The separate 20-call loop excludes the build, independent checks and output.</p>
+        </details>
         <details class="notes" id="diagnostics">
           <summary>Quark nₗ¹ component measurements <span>· diagnostic only</span></summary>
           <p>Separate one-core runs at the exact fixed masses. A and B are distinct inputs. F tests a failure case in the joined calculation. Each line has its own clock. These times cannot be added. “No data” means unmeasured for that scope.</p>
@@ -197,7 +199,7 @@
       <footer id="sources">
         <div class="row"><h2>Sources</h2><a href="#top">Back to top ↑</a></div>
         <p id="provenance"></p><div id="links"></div>
-        <p>Static summary of published results and separately reviewed diagnostics. Source links describe the methods and reference data. Component checks carry no independent channel validation.</p>
+        <p>Source links cover the public calculations and event inputs. The fresh process timings come from a private harness. Component checks carry no independent channel validation.</p>
       </footer>
     </div>
   </main>

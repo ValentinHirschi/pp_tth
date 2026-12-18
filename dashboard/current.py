@@ -16,6 +16,9 @@ CHANNELS = ("qqbar", "gg")
 POWERS = (1, 2, 0)
 DOCUMENT = "light_squared_double_virtual/README.md"
 TIMINGS = "light_squared_double_virtual/fixtures/timings.json"
+MANIFEST = "light_squared_double_virtual/fixtures/manifest.json"
+SEED = "benchmarks/transport/bubble.json"
+DRIVER = "examples/light_squared_double_virtual.rs"
 SQUARE = "ONE_LOOP_SQUARED.md"
 TRIANGLE = "light-triangle-to-top-line"
 PENTABUBBLE = "penta-bubble"
@@ -94,9 +97,10 @@ def pinned(root, path, digest):
 
 
 # Reviewed setup and measurement records are pinned separately from the public inputs.
-CURRENT = "7c912a1075c54bb54e91854ed0a905b74e7aa0400f6a25c56f1eb289732fe2f4"
-SETUP = "a56135c00d63fe0111551c7a397e0a9ff326ab31c454330836b9223ba1e5266c"
-BASE = "90353ff34376667fb352df4ebaadd2c52432a732"
+CURRENT = "0226c44310dd51b0ff29c8c533bacdd3780bca932643b492bb625bc7d9a91dc7"
+SETUP = "c6436dcc13bcca9260f552a6f76ce6080d130855247059eae12f03ab0e0aaed6"
+BASE = "70e5c43cb5b2d108ef881b18839710bfb5376c7e"
+MEASURED = "90353ff34376667fb352df4ebaadd2c52432a732"
 EVALUATOR = "e2930e396b1d469234ac588443145b99c392e3b4"
 CONTRACT = "benchmarks/qqbar-nl1-livered/core/data/contract.json"
 GROUPS = {"released-before-scoping": "unassigned", "massless-bubble-insertions": "bubble",
@@ -107,11 +111,17 @@ SOURCES = {
     "500 GeV result and error budgets": "benchmarks/nl1-archived500-double-virtual/README.md",
     "One-loop squares": SQUARE,
     "Quadratic evaluator": DOCUMENT,
-    "Joint timing data": TIMINGS,
+    "Gluon error erratum": "light_squared_double_virtual/HARD_ERROR_ERRATUM.md",
+    "Warm call timings": TIMINGS,
     "Quark event inputs": "benchmarks/qqbar-nl1-livered/core/README.md",
     "Planar transport and starting data": "benchmarks/oracle/native_planar/README.md",
     "Graph assignments": "dashboard/remaining/families.json",
     "HEPKit drawing manifest": "dashboard/remaining/renders/render-manifest.json",
+}
+MEASURED_SOURCES = {
+    "Public calculation": DRIVER,
+    "500 GeV event": "one_loop_squared/fixtures/squared_amplitudes_500gev.json",
+    "1 TeV event": "one_loop_squared/fixtures/squared_amplitudes_1tev.json",
 }
 
 
@@ -173,6 +183,40 @@ def methods_for_graphs(setup):
     return resolve, conclude
 
 
+def point_measurements(costs, sources):
+    """Validate reviewed aggregates. Public inputs identify the calculation, not the timing harness."""
+    scope = {
+        "revision": MEASURED, "reviewed_utc": "2026-12-18", "power": 2, "observable": "double_virtual",
+        "harness": "private", "process": "fresh_one_event", "pinned_logical_cpus": 1,
+        "host": "shared_linux", "cache": "warm_executable", "independent_ir_check": "separate",
+        "launches_per_cell": 11, "statistic": "separate_medians", "wall": "spawn_through_wait4",
+        "cpu": "worker_user_plus_system", "peak_rss_bytes": None,
+    }
+    require(set(costs) == {*scope, "events"} and all(type(costs[k]) is type(v) and costs[k] == v
+                                                    for k, v in scope.items()), "Unexpected timing scope")
+    events = costs["events"]
+    require(isinstance(events, list) and len(events) == 2, "Expected two timed events")
+    for energy, event in zip((500, 1000), events):
+        keys(event, "energy_GeV both qqbar gg", "timed event")
+        require(type(event["energy_GeV"]) is int and event["energy_GeV"] == energy, "Wrong timed event")
+        for channel in ("both", *CHANNELS):
+            pair = event[channel]
+            keys(pair, "wall_ns worker_cpu_us", "timing medians")
+            require(all(type(v) is int and 0 < v < 2**53 for v in pair.values()), "Invalid timing median")
+
+    require(audit.git_succeeds("merge-base", "--is-ancestor", MEASURED, BASE), "Unrelated measurement source")
+    manifest = json.loads(sources[MANIFEST])
+    inputs = manifest["sha256"]
+    driver_hash = manifest["generator"]["uncommitted_sources_sha256"][DRIVER]
+    for path in (MANIFEST, SEED, *MEASURED_SOURCES.values()):
+        raw = sources[path]
+        require(raw == audit.git("cat-file", "blob", f"{MEASURED}:{path}"), "Measurement input changed")
+        if path != MANIFEST:
+            require(sha256(raw).hexdigest() == (driver_hash if path == DRIVER else inputs[path]),
+                    "Measurement input differs from the public manifest")
+    return costs
+
+
 def metrics(spec, catalogue, sources, groups, census):
     snapshot = spec["snapshot"]
     require(snapshot["revision"] == BASE and snapshot["latest_science"] == catalogue["latest_science"] == EVALUATOR,
@@ -188,7 +232,7 @@ def metrics(spec, catalogue, sources, groups, census):
     require(len(ledger) == len(catalogue["milestones"]) == 18, "Incomplete scientific record")
     for row in rows:
         ch, p = row["channel"], row["power"]
-        keys(row, "channel power reference published fresh one_core_point", "coefficient")
+        keys(row, "channel power reference published fresh", "coefficient")
         states = [ledger[ch, p, obs] for obs in audit.OBSERVABLES]
         require(states == (["complete"] * 3 if p == 2 else ["partial", "complete", "open"]),
                 "Review both benchmark points")
@@ -199,8 +243,7 @@ def metrics(spec, catalogue, sources, groups, census):
         expected = (["ready", "joint", "ready"] if p == 2 else ["open", "fixed", "open"] if p == 0 else
                     ["diagnostic", "diagnostic", "refused"] if ch == "qqbar" else ["partial", "fixed", "open"])
         require(row["fresh"] == expected, "Unsupported new event")
-        require(row["one_core_point"] == dict(wall_s=None, cpu_s=None, peak_rss_bytes=None),
-                "No isolated full-channel measurement")
+    costs = point_measurements(spec["point_costs"], sources)
     tallies = {(r["channel"], r["power"]): tuple(r["counts"][k] for k in audit.STATES) for r in census}
     require(tallies == {("qqbar", 1): (87, 0, 0, 0), ("gg", 1): (443, 0, 0, 0),
                         ("qqbar", 0): (451, 0, 0, 188), ("gg", 0): (1954, 1, 0, 1358)}, "Review graph counts")
@@ -220,7 +263,7 @@ def metrics(spec, catalogue, sources, groups, census):
     require(joint["setup"] == {"prepare_weights": timing["weights_prepare_seconds"],
                                "parse_bubble": timing["bubble_source_parse_seconds"]}, "Incorrect setup time")
     # The fixture stores a generic repetition count. The end-to-end loop is separate.
-    require(b"let t_end = time(20," in sources["examples/light_squared_double_virtual.rs"], "Review timing loops")
+    require(b"let t_end = time(20," in sources[DRIVER], "Review timing loops")
     require(len(joint["events"]) == len(timing["events"]) == 2, "Missing warm measurements")
     for energy, label, row, ref in zip((500, 1000), ("archived_500gev", "authors_1tev"), joint["events"], timing["events"]):
         require(row["energy_GeV"] == energy and label == ref["event"] and row["cpu_s"] is row["peak_rss_bytes"] is None
@@ -234,9 +277,10 @@ def metrics(spec, catalogue, sources, groups, census):
                     (m["peak_rss_bytes"] is None or type(m["peak_rss_bytes"]) is int and m["peak_rss_bytes"] > 0),
                     "Invalid component measurement")
         components.append(dict(item, family=groups["qqbar", 1, item["family"]][0]))
-    return dict(coefficients=rows, snapshot=snapshot, refusal=refusal, joint=joint, components=components,
-                lower=spec["lower"], sources={label: f"{audit.REPOSITORY}/blob/{BASE}/{path}"
-                                            for label, path in SOURCES.items()})
+    links = {label: f"{audit.REPOSITORY}/blob/{rev}/{path}"
+             for rev, paths in ((BASE, SOURCES), (MEASURED, MEASURED_SOURCES)) for label, path in paths.items()}
+    return dict(coefficients=rows, snapshot=snapshot, refusal=refusal, point_costs=costs, joint=joint,
+                components=components, lower=spec["lower"], sources=links)
 
 
 def project(here=HERE, *, drawings=None, pipeline=None, catalogue=None):
@@ -244,7 +288,7 @@ def project(here=HERE, *, drawings=None, pipeline=None, catalogue=None):
     spec = json.loads(pinned(here, "evidence/current.json", CURRENT))
     setup = json.loads(pinned(here, "evidence/setup.json", SETUP))
     sources = {p: pinned(here.parent, p, digest) for p, digest in {**spec["basis"], **setup["basis"]}.items()}
-    require(set(SOURCES.values()) <= sources.keys(), "Unverified source link")
+    require(set((SOURCES | MEASURED_SOURCES).values()) <= sources.keys(), "Unverified source link")
     for name, content in sources.items():
         require(content == audit.git("cat-file", "blob", f"{BASE}:{name}"), f"Source differs at base: {name}")
     resolve, conclude = methods_for_graphs(setup)
@@ -387,7 +431,7 @@ def project(here=HERE, *, drawings=None, pipeline=None, catalogue=None):
         require(len(group["graphs"]) == row["terms"], "Incorrect missing group")
         slot = group["examples"][0][1]
         priority[str(slot)] = pictures[names[slot]]
-    return {"schema": 3, **answers, **conclude(), "census": census, "families": groups,
+    return {"schema": 4, **answers, **conclude(), "census": census, "families": groups,
             "integrals": integrals, "priority": priority, "drawingsSha256": sha256(drawings).hexdigest()}
 
 

@@ -16,7 +16,7 @@ export async function checkPage() {
   };
   const fits = name => {
     const elems = all(".wrap, #theme, #theme label, .route, .step, .component, .sample-table, .matrix, .family-card, .gap, " +
-      ".overview, .fresh, .fixed, .brief, #filters, #bars, .coverage-link, #detail, .detail-part, .dialog-main");
+      ".overview, .fresh, .fixed, .brief, .clocks, .point-table, #point-source, #filters, #bars, .coverage-link, #detail, .detail-part, .dialog-main");
     const overflow = elems.filter(e => e.offsetWidth && e.scrollWidth > e.clientWidth + 2);
     check(document.documentElement.scrollWidth <= innerWidth + 1 && !overflow.length,
       name + " width " + overflow.slice(0, 3).map(e => (e.id || e.className) + " " + e.scrollWidth + "/" + e.clientWidth).join(", "));
@@ -28,7 +28,8 @@ export async function checkPage() {
     options.every(r => r.labels[0].textContent.trim().toLowerCase() === r.value &&
       r.offsetWidth >= 44 && r.offsetHeight >= 44), "Theme controls");
   check(text("#held") === "77 / 87" && text("#fixed-count") === "530 / 530", "Distinct events");
-  check(text("#quick-time") === "381.751 µs" && text("#quick-open") === "1,547 graphs open", "Summary");
+  check(text("#quick-time") === "7.475 ms wall" && text("#quick-cpu") === "7.056 ms CPU" &&
+    text("#quick-open") === "1,547 graphs open" && one(".brief a").hash === "#cost", "Summary");
   check(all("#gap-pair img").every(e => e.alt.includes("HEPKit")) && all("#gap-pair img").length === 2, "HEPKit");
   check(all(".gap img").every(img => {
     const style = getComputedStyle(img);
@@ -43,14 +44,31 @@ export async function checkPage() {
     check(all("#matrix-rows tr").length === 6 && all("#matrix-rows td").length === 18, mode + " cells");
     check(text("#matrix-rows tr:first-child td:last-child") ===
       {fresh: "Refused", reference: "Qualified", published: "Open"}[mode], mode + " total");
-    check(all("#matrix-rows .central").length === 2 && text("#event-note").includes("after subtraction"), mode + " hard caveat");
+    check(all("#matrix-rows .central").length === 2 && text("#event-note").includes("no general enclosure guarantee"), mode + " hard caveat");
     fits(mode);
   }
+  const tables = all("#point-times table");
+  check(tables.length === 2 && tables.every((table, i) => {
+    const values = [...table.querySelectorAll("tbody td")].map(e => e.textContent).join();
+    return table.caption.textContent.startsWith(["500 GeV", "1 TeV"][i]) &&
+      [...table.querySelectorAll("th[scope=col]")].map(e => e.textContent).join() === "Run,Wall (ms),CPU (ms)" &&
+      [...table.querySelectorAll("th[scope=row]")].map(e => e.textContent).join() === "Both,q q̄,gg" &&
+      table.getAttribute("aria-describedby").split(" ").every(id => document.getElementById(id)) &&
+      values === ["7.475,7.056,5.558,5.145,6.104,5.680", "7.803,7.351,5.662,5.174,6.064,5.641"][i];
+  }), "One-event timing tables");
+  check(text("#timing-scope").includes("private harness") && text("#timing-scope").includes("11 fresh") &&
+    text("#timing-stat").includes("single launch") && text("#point-ram").includes("unresolved") &&
+    text("#timing-host").includes("warm executable cache"), "Measurement scope");
+  check(one("#point-erratum a").href === one("#event-note a").href &&
+    one("#point-erratum a").pathname.endsWith("/light_squared_double_virtual/HARD_ERROR_ERRATUM.md") &&
+    text("#point-source").includes("90353ff3"), "Calculation and erratum");
+  one("#warm-calls").open = true;
   one("#limits").open = true;
   one("#diagnostics").open = true;
   check(text("#diagnostics").includes("6.47 MiB") && text("#diagnostics").includes("No data"), "Measurement limits");
   check(text("#times").includes("376.831 µs") && text("#limits").includes("μ² = 1 GeV²"), "Scope");
   fits("Measurements");
+  one("#warm-calls").open = false;
   one("#limits").open = false;
   one("#diagnostics").open = false;
   for (const mode of ["gg", "other", "square", "qqbar"]) {

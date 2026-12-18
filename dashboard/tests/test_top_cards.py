@@ -52,13 +52,13 @@ class CurrentProjection(unittest.TestCase):
 
     def test_generated_bytes_and_public_schema(self):
         self.assertEqual(current.encode(current.project()), (ROOT / "data.json").read_bytes())
-        self.assertEqual(set(self.data), set("schema coefficients snapshot refusal joint components lower sources "
+        self.assertEqual(set(self.data), set("schema coefficients snapshot refusal point_costs joint components lower sources "
                                              "methods programme census families integrals priority drawingsSha256".split()))
-        self.assertEqual(self.data["schema"], 3)
+        self.assertEqual(self.data["schema"], 4)
         self.assertEqual(self.data["snapshot"], {
-            "revision": "90353ff34376667fb352df4ebaadd2c52432a732",
+            "revision": "70e5c43cb5b2d108ef881b18839710bfb5376c7e",
             "latest_science": "e2930e396b1d469234ac588443145b99c392e3b4",
-            "timestamp": "2026-12-17T23:44:28Z", "date": "2026-12-17"})
+            "timestamp": "2026-12-18T04:37:07Z", "date": "2026-12-18"})
 
     def test_anchors_resources_and_sections(self):
         ids = self.page.ids
@@ -77,7 +77,11 @@ class CurrentProjection(unittest.TestCase):
         self.assertEqual(set(re.findall(r'request\("([^"]+)"\)', self.script)), {"/data.json", "/drawings.json"})
 
     def test_no_history_or_local_information(self):
-        text = self.html + self.script + json.dumps(self.data, ensure_ascii=False)
+        # The harness disclosure is public. Keep any other private provenance out.
+        data = deepcopy(self.data)
+        self.assertEqual(data["point_costs"].pop("harness"), "private")
+        text = (self.html.replace("private harness", "") + self.script.replace('harness: "private"', "")
+                + json.dumps(data, ensure_ascii=False))
         self.assertNotRegex(text, r"(?i)\b(archive|timeline|news|history|timing_history|milestones|grant|"
                                   r"tasks?|tokens?|private|legacy|CHF)\b|/(?:home|shared|tmp)/|"
                                   r"https?://[^/\s]+@|[?&]\w*(?:key|secret|token)=")
@@ -88,14 +92,18 @@ class CurrentProjection(unittest.TestCase):
             "localStorage.getItem(themeKey)", "localStorage.setItem(themeKey, preference)"])
 
     def test_public_sources_at_exact_snapshot(self):
-        self.assertEqual(set(self.data["sources"]), set(current.SOURCES))
-        self.assertEqual(len(current.SOURCES), 8)
+        sources = current.SOURCES | current.MEASURED_SOURCES
+        self.assertEqual(set(self.data["sources"]), set(sources))
+        self.assertEqual(len(sources), 12)
+        self.assertEqual(sources["Gluon error erratum"], "light_squared_double_virtual/HARD_ERROR_ERRATUM.md")
+        self.assertEqual(set(current.MEASURED_SOURCES), {"500 GeV event", "1 TeV event", "Public calculation"})
         for title, url in self.data["sources"].items():
             parts = urlsplit(url)
             self.assertEqual((parts.scheme, parts.netloc, parts.query, parts.fragment), ("https", "github.com", "", ""))
-            path = current.SOURCES[title]
-            self.assertEqual(url, f"{current.audit.REPOSITORY}/blob/{current.BASE}/{path}")
-            raw = current.audit.git("cat-file", "blob", f"{current.BASE}:{path}")
+            path = sources[title]
+            rev = current.MEASURED if title in current.MEASURED_SOURCES else current.BASE
+            self.assertEqual(url, f"{current.audit.REPOSITORY}/blob/{rev}/{path}")
+            raw = current.audit.git("cat-file", "blob", f"{rev}:{path}")
             self.assertEqual(sha256(raw).hexdigest(), (self.evidence["basis"] | self.setup["basis"])[path])
 
     def test_reject_indirect_inputs_and_changed_hashes(self):
@@ -111,7 +119,47 @@ class CurrentProjection(unittest.TestCase):
         self.assertEqual([r["published"][2] for r in rows],
                          ["open", "open", "complete", "complete", "open", "open"])
         self.assertTrue(all(r["reference"][1] == r["published"][1] == "complete" for r in rows))
-        self.assertTrue(all(set(r["one_core_point"].values()) == {None} for r in rows))
+        self.assertTrue(all("one_core_point" not in r for r in rows))
+
+    def test_fresh_process_medians(self):
+        costs = self.data["point_costs"]
+        self.assertEqual(costs, self.evidence["point_costs"])
+        self.assertEqual(costs["revision"], "90353ff34376667fb352df4ebaadd2c52432a732")
+        self.assertNotEqual(costs["revision"], self.data["snapshot"]["revision"])
+        self.assertEqual(costs["reviewed_utc"], "2026-12-18")
+        self.assertEqual((costs["power"], costs["observable"], costs["launches_per_cell"]), (2, "double_virtual", 11))
+        self.assertIsNone(costs["peak_rss_bytes"])
+        events = costs["events"]
+        self.assertEqual([e["energy_GeV"] for e in events], [500, 1000])
+        self.assertEqual([(e[ch]["wall_ns"], e[ch]["worker_cpu_us"]) for e in events
+                          for ch in ("qqbar", "gg", "both")],
+                         [(5558104, 5145), (6104345, 5680), (7475162, 7056),
+                          (5661564, 5174), (6064325, 5641), (7802733, 7351)])
+        for event in events:
+            for metric in ("wall_ns", "worker_cpu_us"):
+                self.assertNotEqual(event["both"][metric], event["gg"][metric] + event["qqbar"][metric])
+
+    def test_reject_wrong_scope_and_invalid_medians(self):
+        for mutate in (lambda d: d.update(revision=current.BASE), lambda d: d.update(peak_rss_bytes=1),
+                       lambda d: d.update(pinned_logical_cpus=True), lambda d: d.update(power=1),
+                       lambda d: d.update(launches_per_cell=10), lambda d: d.update(statistic="mean"),
+                       lambda d: d.update(harness="public"), lambda d: d.update(cpu="supervisor"),
+                       lambda d: d.update(independent_ir_check="included"), lambda d: d["events"].reverse(),
+                       lambda d: d["events"].pop(), lambda d: d["events"][0].pop("gg"),
+                       lambda d: d["events"][0]["both"].update(wall_ns=False),
+                       lambda d: d["events"][0]["gg"].update(worker_cpu_us=-1),
+                       lambda d: d["events"][1]["qqbar"].update(wall_ns=1.5),
+                       lambda d: d["events"][1]["both"].update(peak_rss_bytes=4096)):
+            wrong = deepcopy(self.evidence["point_costs"])
+            mutate(wrong)
+            with self.assertRaises(ValueError):
+                current.point_measurements(wrong, {})
+
+    def test_reject_mismatched_public_event(self):
+        raw = {p: (ROOT.parent / p).read_bytes() for p in self.evidence["basis"]}
+        raw[current.MEASURED_SOURCES["500 GeV event"]] = raw[current.MEASURED_SOURCES["1 TeV event"]]
+        with self.assertRaisesRegex(ValueError, "Measurement input changed"):
+            current.point_measurements(self.data["point_costs"], raw)
 
     def test_setup_is_partitioned_and_covers_both_terms(self):
         rows = self.data["programme"]
@@ -126,8 +174,10 @@ class CurrentProjection(unittest.TestCase):
             self.assertEqual(methods[key]["steps"][3][0], "missing")
         self.assertIn("47 T1 masters", methods["quark_triangles"]["steps"][1][1])
         self.assertIn("four lower equations only", methods["quark_pentagons"]["steps"][1][1])
-        self.assertIn("after subtraction", methods["two_light"]["steps"][3][1])
-        self.assertIn("after subtraction", self.script)
+        for text in (methods["two_light"]["steps"][3][1], self.script):
+            self.assertIn("signed sum", text)
+            self.assertIn("no general enclosure guarantee", text)
+            self.assertIn("Central values are unchanged", text)
 
     def test_no_unsupported_eligibility_or_incomplete_programme(self):
         for mutate in (lambda d: d["programme"].pop(),
