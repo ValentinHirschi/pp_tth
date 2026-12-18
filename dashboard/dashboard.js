@@ -220,6 +220,43 @@
     return;
   }
 
+  // Run in the head so the first styled frame already uses the saved choice.
+  const themeKey = "pp-tth.theme";
+  const themes = ["light", "dark", "system"];
+  let preference = "system";
+  let darkMode;
+  try {
+    const saved = localStorage.getItem(themeKey);
+    if (themes.includes(saved)) preference = saved;
+  } catch { /* Storage can be unavailable. */ }
+
+  function applyTheme() {
+    const system = darkMode?.matches ? "dark" : "light";
+    document.documentElement.dataset.theme = preference === "system" ? system : preference;
+  }
+  try {
+    darkMode = window.matchMedia?.("(prefers-color-scheme: dark)");
+    if (darkMode?.addEventListener) darkMode.addEventListener("change", applyTheme);
+    else darkMode?.addListener?.(applyTheme);
+  } catch { /* Manual selection still works without media queries. */ }
+  applyTheme();
+
+  function wireTheme() {
+    const group = byId("theme");
+    for (const option of group.querySelectorAll("input")) {
+      option.checked = option.value === preference;
+      option.onchange = () => {
+        if (!option.checked || !themes.includes(option.value)) return;
+        preference = option.value;
+        applyTheme();
+        try {
+          localStorage.setItem(themeKey, preference);
+        } catch { /* Keep the choice for this page. */ }
+      };
+    }
+    group.hidden = false;
+  }
+
   function el(tag, cls, ...parts) {
     const node = document.createElement(tag);
     if (cls) node.className = cls;
@@ -660,6 +697,11 @@
       byId("loading").hidden = true;
     }
   }
-  byId("retry").onclick = start;
-  void start();
+  function boot() {
+    wireTheme();
+    byId("retry").onclick = start;
+    void start();
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot, {once: true});
+  else boot();
 })();

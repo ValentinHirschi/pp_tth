@@ -15,7 +15,7 @@ export async function checkPage() {
     assertions.push(name);
   };
   const fits = name => {
-    const elems = all(".wrap, .route, .step, .component, .sample-table, .matrix, .family-card, .gap, " +
+    const elems = all(".wrap, #theme, #theme label, .route, .step, .component, .sample-table, .matrix, .family-card, .gap, " +
       ".overview, .fresh, .fixed, .brief, #filters, #bars, .coverage-link, #detail, .detail-part, .dialog-main");
     const overflow = elems.filter(e => e.offsetWidth && e.scrollWidth > e.clientWidth + 2);
     check(document.documentElement.scrollWidth <= innerWidth + 1 && !overflow.length,
@@ -23,9 +23,21 @@ export async function checkPage() {
   };
   await document.fonts.ready;
   check(!one("#content").hidden && one("#asset-error").hidden && one("#load-error").hidden, "Loaded");
+  const options = all('#theme input[type="radio"]');
+  check(options.length === 3 && options.filter(r => r.checked).length === 1 &&
+    options.every(r => r.labels[0].textContent.trim().toLowerCase() === r.value &&
+      r.offsetWidth >= 44 && r.offsetHeight >= 44), "Theme controls");
   check(text("#held") === "77 / 87" && text("#fixed-count") === "530 / 530", "Distinct events");
   check(text("#quick-time") === "381.751 µs" && text("#quick-open") === "1,547 graphs open", "Summary");
   check(all("#gap-pair img").every(e => e.alt.includes("HEPKit")) && all("#gap-pair img").length === 2, "HEPKit");
+  check(all(".gap img").every(img => {
+    const style = getComputedStyle(img);
+    return style.colorScheme.includes("light") && style.filter === "none";
+  }), "HEPKit preserves dark ink on light surfaces");
+  const stages = all("#route-rows .route:first-child .step-label");
+  check(stages.map(label => label.textContent).join() === "LiveRed,Transport setup,Boundary data,New point" &&
+    stages.every(label => getComputedStyle(label).display !== "none" && getComputedStyle(label).visibility === "visible"),
+    "Setup stage labels available");
   for (const mode of ["reference", "published", "fresh"]) {
     click('[data-event="' + mode + '"]');
     check(all("#matrix-rows tr").length === 6 && all("#matrix-rows td").length === 18, mode + " cells");
@@ -116,6 +128,7 @@ if (typeof document === "undefined") {
     const {default: assert} = await import("node:assert/strict");
     const {readFileSync} = await import("node:fs");
     const {createHash} = await import("node:crypto");
+    const {runInNewContext} = await import("node:vm");
     const read = path => readFileSync(new URL("../" + path, import.meta.url));
     const page = read("index.html").toString();
     const css = read("dashboard.css").toString();
@@ -133,6 +146,92 @@ if (typeof document === "undefined") {
     assert.ok(css.includes("@media") && css.includes(":focus-visible"));
     assert.ok(page.includes('name="viewport"') && page.includes('role="alert"'));
     assert.equal(Object.keys(data.priority).length, 2);
-    console.log(JSON.stringify({offline: true, elements: ids.length, browser: "use --browser-script on a loaded page"}));
+    // Exercise the real head script, DOM setup and selection handlers while data is still pending.
+    assert.match(page, /<script src="\/dashboard\.js"><\/script>[\s\S]*<body/);
+    assert.match(page, /id="theme" role="radiogroup" aria-label="Color theme"/);
+    const choices = [...page.matchAll(/type="radio" name="theme" value="(\w+)"/g)].map(m => m[1]);
+    assert.deepEqual(choices, ["light", "dark", "system"]);
+    function load({saved = null, dark = false, media = "current", storage = "ok"} = {}) {
+      const options = choices.map(value => ({value}));
+      const group = {hidden: true, querySelectorAll: () => options};
+      const reads = [], writes = [], requests = [];
+      let boot, change;
+      const document = {
+        readyState: "loading", documentElement: {dataset: {}},
+        addEventListener(name, fn) { if (name === "DOMContentLoaded") boot = fn; },
+        getElementById: id => id === "theme" ? group : {}
+      };
+      const query = {matches: dark};
+      if (media === "current") query.addEventListener = (name, fn) => { if (name === "change") change = fn; };
+      if (media === "old") query.addListener = fn => { change = fn; };
+      const window = media === "absent" ? {} : {
+        matchMedia: value => value === "(prefers-color-scheme: dark)" ? query : null
+      };
+      runInNewContext(script, {
+        document, window,
+        fetch(path) { requests.push(path); return new Promise(() => {}); },
+        get localStorage() {
+          if (storage === "blocked") throw Error("blocked");
+          return {
+            getItem(key) { reads.push(key); return saved; },
+            setItem(key, value) {
+              if (storage === "full") throw Error("full");
+              writes.push([key, value]);
+            }
+          };
+        }
+      });
+      const theme = () => document.documentElement.dataset.theme;
+      const early = theme();
+      assert.deepEqual(requests, []);
+      boot();
+      assert.equal(group.hidden, false);
+      assert.equal(theme(), early);
+      assert.deepEqual(reads, storage === "blocked" ? [] : ["pp-tth.theme"]);
+      assert.deepEqual(writes, []);
+      return {
+        writes,
+        choose(value) {
+          for (const input of options) input.checked = input.value === value;
+          options.find(r => r.checked).onchange();
+        },
+        device(value) { query.matches = value; change?.(); },
+        expect(selected, resolved) {
+          assert.deepEqual(options.filter(r => r.checked).map(r => r.value), [selected]);
+          assert.equal(theme(), resolved);
+          assert.deepEqual(requests, ["/data.json"]);
+        }
+      };
+    }
+
+    const app = load({dark: true});
+    app.expect("system", "dark");
+    app.device(false);
+    app.expect("system", "light");
+    assert.deepEqual(app.writes, []);
+    for (const choice of ["dark", "light", "system"]) {
+      app.choose(choice);
+      for (const dark of [true, false]) {
+        app.device(dark);
+        const expected = choice === "system" ? (dark ? "dark" : "light") : choice;
+        app.expect(choice, expected);
+        load({saved: app.writes.at(-1)[1], dark}).expect(choice, expected);
+      }
+    }
+    assert.deepEqual(app.writes, ["dark", "light", "system"].map(value => ["pp-tth.theme", value]));
+    for (const storage of ["blocked", "full"]) {
+      const fallback = load({storage, saved: "invalid", media: "old"});
+      fallback.expect("system", "light");
+      fallback.device(true);
+      fallback.expect("system", "dark");
+      fallback.choose("light");
+      fallback.expect("light", "light");
+      assert.deepEqual(fallback.writes, []);
+    }
+    const offline = load({media: "absent", saved: "dark "});
+    offline.expect("system", "light");
+    offline.choose("dark");
+    offline.expect("dark", "dark");
+    console.log(JSON.stringify({offline: true, elements: ids.length, themes: choices, browser: "use --browser-script on a loaded page"}));
   }
 }

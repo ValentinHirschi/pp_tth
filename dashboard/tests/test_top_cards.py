@@ -83,7 +83,9 @@ class CurrentProjection(unittest.TestCase):
                                   r"https?://[^/\s]+@|[?&]\w*(?:key|secret|token)=")
         self.assertNotRegex(text, r"\d+(?:\.\d+)?\s*%")
         self.assertNotIn("innerHTML", self.script)
-        self.assertNotIn("localStorage", self.script)
+        self.assertNotRegex(self.script, r"\b(?:sessionStorage|indexedDB|cookie)\b")
+        self.assertEqual(re.findall(r"\blocalStorage\b[^;\n]*", self.script), [
+            "localStorage.getItem(themeKey)", "localStorage.setItem(themeKey, preference)"])
 
     def test_public_sources_at_exact_snapshot(self):
         self.assertEqual(set(self.data["sources"]), set(current.SOURCES))
