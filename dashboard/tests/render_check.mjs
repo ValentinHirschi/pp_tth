@@ -16,7 +16,7 @@ export async function checkPage() {
   };
   const fits = name => {
     const elems = all(".wrap, #theme, #theme label, .route, .step, .component, .sample-table, .matrix, .family-card, .gap, " +
-      ".overview, .fresh, .fixed, .brief, .progress, .progress-steps, .progress-facts, #engineering-timing, #reduction-example, " +
+      ".overview, .fresh, .fixed, .brief, .progress-jump, .progress, .progress-steps, .progress-facts, #progress-notes, #engineering-timing, #reduction-example, #solver-example, " +
       ".clocks, .point-table, #point-source, #filters, #bars, .coverage-link, #detail, .detail-part, .dialog-main");
     const overflow = elems.filter(e => e.offsetWidth && e.scrollWidth > e.clientWidth + 2);
     check(document.documentElement.scrollWidth <= innerWidth + 1 && !overflow.length,
@@ -70,12 +70,22 @@ export async function checkPage() {
   check(text("#times").includes("376.831 µs") && text("#limits").includes("μ² = 1 GeV²"), "Scope");
   one("#engineering-timing").open = true;
   one("#reduction-example").open = true;
-  check(text("#progress-time") === "Engineering evidence · 18 Dec 2026, 23:37 UTC" &&
+  one("#solver-example").open = true;
+  one("#progress-notes").open = true;
+  const jump = one("#progress-jump");
+  check(jump.hash === "#progress" && jump.offsetHeight >= 44 && jump.getBoundingClientRect().top + scrollY + jump.offsetHeight <= 800 &&
+    one("#progress-jump strong").textContent === one("#progress-steps strong").firstChild.textContent.trim() &&
+    all(".progress-links a, .progress-steps a, #progress-notes summary").every(e => e.offsetHeight >= 40) &&
+    all(".progress-missing .state").every(e => e.getClientRects().length === 1 && e.offsetHeight < 2 * parseFloat(getComputedStyle(e).lineHeight) + 10),
+    "First-screen progress shortcut");
+  check(text("#progress-time") === "Engineering evidence · 19 Dec 2026, 01:30 UTC" &&
+    text("#progress").includes("Joined run · 18 Dec 2026, 23:37 UTC") && text("#progress-notes").includes("2,915 bytes") &&
     all("#progress-steps strong").map(e => e.textContent.trim()).join() === "44 of the 77,77 / 87,10 / 87" &&
     one("#progress").compareDocumentPosition(one("#results")) === Node.DOCUMENT_POSITION_FOLLOWING &&
     one("#progress").offsetHeight > 0 && one(".nest-event").offsetWidth < one(".nest-source").offsetWidth, "Engineering progress");
   check(text("#engineering-timing").includes("1.947 s") && text("#engineering-timing").includes("15.00 MiB") &&
-    text("#reduction-example").includes("657 right-hand sides") && text("#reduction-example").includes("3.615 s"), "Engineering timing scope");
+    text("#reduction-example").includes("657 right-hand sides") && text("#reduction-example").includes("3.615 s") &&
+    text("#solver-example").includes("0.203 to 0.270 s") && text("#solver-example").includes("542,812 to 549,880 KiB"), "Engineering timing scope");
   fits("Measurements");
   one("#warm-calls").open = false;
   one("#limits").open = false;

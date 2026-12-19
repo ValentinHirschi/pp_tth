@@ -240,9 +240,31 @@ nav[hidden] ~ #theme { margin-left: auto; }
 .progress-missing li { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 9px; }
 .progress-missing .state { font-size: .8rem; padding: 2px 8px; }
 .progress-note { margin-top: 14px; font-size: .91rem; color: var(--muted); }
-.progress-note a { white-space: nowrap; }
+.progress-links { display: flex; flex-wrap: wrap; gap: 0 22px; margin-top: 4px; font-size: .93rem; }
+.progress-links a, .progress-steps li > span a { display: inline-flex; align-items: center; min-height: 44px; }
+.progress-steps li > span a { min-height: 40px; }
+.progress :focus-visible, .progress-jump:focus-visible { outline-offset: 2px; border-radius: 6px; }
+.progress-missing li { display: grid; grid-template-columns: 7.4em minmax(0, 1fr); align-items: start; }
+.progress-missing .state { justify-self: start; white-space: nowrap; }
+.progress-more { margin-top: 14px; border-top: 1px solid var(--rule); }
+.progress-more > summary { display: flex; flex-wrap: wrap; align-items: center; gap: 0 6px; min-height: 44px; padding-block: 8px; }
+.progress-more > summary span { font-weight: 520; color: var(--muted); }
+.progress-more p { margin-top: 8px; max-width: 92ch; font-size: .92rem; color: var(--secondary); }
+.progress-more b { color: var(--ink); }
+.progress-jump {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 2px 14px; min-height: 48px; margin-bottom: 15px;
+  padding: 8px 16px; border: 1px solid var(--rule); border-left: 4px solid var(--fill); border-radius: 12px;
+  background: var(--surface); color: var(--ink);
+}
+.progress-jump:hover { text-decoration: none; background: var(--hover); }
+.jump-label { font-size: .86rem; font-weight: 620; color: var(--muted); }
+.jump-count { font-size: .98rem; font-weight: 560; }
+.jump-count strong { color: var(--sea); font-size: 1.1rem; }
+.jump-next { margin-left: auto; color: var(--link); font-size: .93rem; white-space: nowrap; }
+.notes, .progress-more { scroll-margin-top: 20px; }
+#solver-example .time-pair > div { flex: 1 1 11rem; }
 #engineering-timing .time-pair > div, #reduction-example .time-pair > div { flex: 1 1 8.5rem; }
-#engineering-timing > p, #reduction-example > p { max-width: 90ch; color: var(--muted); }
+#engineering-timing > p, #reduction-example > p, #solver-example > p { max-width: 90ch; color: var(--muted); }
 @media (max-width: 65rem) {
   .progress { padding: 18px; }
   .progress-facts { grid-template-columns: minmax(0, 1fr); gap: 10px; }
@@ -253,7 +275,10 @@ nav[hidden] ~ #theme { margin-left: auto; }
 }
 @media (max-width: 36rem) {
   .progress { padding: 15px; }
-  .progress-dates, .progress-steps li > span, .progress-facts dd, .progress-note { font-size: .85rem; }
+  .progress-dates, .progress-steps li > span, .progress-facts dd, .progress-note, .progress-more p { font-size: .85rem; }
+  .progress-jump { margin-bottom: 10px; padding: 6px 12px; gap: 0 10px; }
+  .jump-label { flex-basis: 100%; font-size: .8rem; }
+  .jump-count { font-size: .9rem; }
   .progress-lead { font-size: .9rem; }
   .progress-steps strong { font-size: 1.45rem; }
   .progress-facts > div { padding: 11px 12px; }
