@@ -49,7 +49,7 @@
       <p>Results could not be verified.</p><button id="retry" type="button">Retry results</button>
     </div>
     <div id="content" hidden>
-      <a class="progress-jump" id="progress-jump" href="#progress" aria-label="Quark progress at changing momenta. 77 of 87 quark graphs returned together on one known event. Diagnostic only. Engineering evidence 19 Dec 2026, 02:39 UTC. Go to progress"><span class="jump-label">Changing momenta · q q̄ nₗ¹ · <time datetime="2026-12-19T02:39Z">19 Dec 2026, 02:39 UTC</time></span><span class="jump-count"><strong>77</strong> of 87 quark graphs returned together on one known event</span><span class="jump-scope">Diagnostic only</span><span class="jump-next">Progress <span aria-hidden="true">↓</span></span></a>
+      <a class="progress-jump" id="progress-jump" href="#progress" aria-label="Quark progress at changing momenta. The same 77 of 87 quark graphs returned together at each of two known events. Diagnostic only. Engineering evidence 19 Dec 2026, 05:12 UTC. Go to progress"><span class="jump-label">Changing momenta · q q̄ nₗ¹ · <time datetime="2026-12-19T05:12Z">19 Dec 2026, 05:12 UTC</time></span><span class="jump-count">The same <strong>77</strong> of 87 quark graphs returned together at each of two known events</span><span class="jump-scope">Diagnostic only</span><span class="jump-next">Progress <span aria-hidden="true">↓</span></span></a>
       <div class="overview">
         <section class="fresh panel" aria-labelledby="fresh-title">
           <div class="row">
@@ -93,44 +93,47 @@
             <h2 id="progress-title">Changing momenta <span>· q q̄ nₗ¹ program</span></h2>
             <span class="state diagnostic">Engineering test</span>
           </div>
-          <p class="progress-dates"><time datetime="2026-12-19T02:39Z" id="progress-time">Engineering evidence · 19 Dec 2026, 02:39 UTC</time><span>Joined run · 19 Dec 2026, 02:33 to 02:35 UTC</span><span>Science snapshot · 18 Dec 2026, 04:37 UTC · unchanged</span></p>
+          <p class="progress-dates"><time datetime="2026-12-19T05:12Z" id="progress-time">Engineering evidence · 19 Dec 2026, 05:12 UTC</time><span>Joined run at A · 19 Dec 2026, 02:33 to 02:35 UTC</span><span>Joined run at B · 19 Dec 2026</span><span>Science snapshot · 18 Dec 2026, 04:37 UTC · unchanged</span></p>
           <p class="progress-lead">The <b>530 / 530</b> graphs above cover one fixed 500 GeV event, with 87 quark and 443 gluon graphs. A general program that accepts changing momenta is still being built. The counts below follow that work. Graph totals stay at 2,935 / 4,482.</p>
           <figure class="nest-figure" id="progress-figure">
             <figcaption>Quark graphs at changing momenta · each bar segment counts out of 87</figcaption>
-            <div class="nest" role="img" aria-label="Out of 87 quark graphs. 44 returned in the first joined run and again in the new run. 33 more returned in the new run. Together 77 returned on one known event. 10 still need live producers.">
+            <div class="nest" role="img" aria-label="Out of 87 quark graphs. 44 returned in the first joined run at event A. 33 more returned in the later runs. The same 77 returned together at each of two known events, A and B, and are counted once. 10 still need live producers.">
               <span class="nest-first"></span><span class="nest-added"></span><span class="nest-gap"></span>
             </div>
           </figure>
           <ol class="progress-steps" id="progress-steps">
-            <li class="step-event"><strong>77 <span>/ 87</span></strong><b>Returned together on one known event</b><span>Four providers in one joined run, six diagnostic packets. Their numbers are unchecked.</span></li>
-            <li class="step-first"><strong>44 <span>of the 77</span></strong><b>The first groups again</b><span>Driver report. Two groups of 36 and 8 graphs. The first joined run, 18 Dec 2026, 23:37 UTC, returned only these on the same public event.</span></li>
-            <li class="step-added"><strong>33 <span>of the 77</span></strong><b>New in this run</b><span>Driver report. Groups of 14, 11 and 8 graphs from the other three providers.</span></li>
+            <li class="step-event"><strong>77 <span>/ 87</span></strong><b>Returned together at each of two known events</b><span>The same 77 graphs as six diagnostic packets at event A and again at event B, counted once. Four providers in each joined run. Their numbers are unchecked.</span></li>
+            <li class="step-first"><strong>44 <span>of the 77</span></strong><b>The first groups</b><span>Driver report. Two groups of 36 and 8 graphs. The first joined run, 18 Dec 2026, 23:37 UTC, returned only these on the same public event.</span></li>
+            <li class="step-added"><strong>33 <span>of the 77</span></strong><b>Added on 19 Dec</b><span>Driver report. Groups of 14, 11 and 8 graphs from the other three providers, first at A, then at B.</span></li>
             <li class="step-gap"><strong>10 <span>/ 87</span></strong><b>Need live producers</b><span><a href="#setup">Six triangle and four pentabubble graphs</a></span></li>
           </ol>
           <dl class="progress-facts">
-            <div><dt>What the new run shows</dt><dd>All 17 protocol steps were acknowledged. Each packet holds five ε orders. These 77 are counted once and include the 44. No partial sum was formed.</dd></div>
+            <div><dt>What the two runs show</dt><dd>Both events are known public events, run with the same calculation code and different recording. A lacks its original responses. B saved all four inside the program, and two separate readers checked how they were packaged. All 17 protocol steps at A and all 22 at B were acknowledged. Each packet holds five ε orders. These 77 are counted once and include the 44. No partial sum was formed.</dd></div>
             <div><dt>Still needed for a complete quark result</dt><dd><ul class="progress-missing">
               <li><span class="state open">Open</span><span>Live producers at changing momenta for the 10 graphs, six triangles and four pentabubbles</span></li>
-              <li><span class="state open">Pending</span><span>Independent check of the six returned packets and physical validation of their coefficients</span></li>
-              <li><span class="state open">Pending</span><span>The same run at changed momenta</span></li>
-              <li><span class="state open">Pending</span><span>Lower orders and one-loop squares on the same event</span></li>
+              <li><span class="state open">Pending</span><span>Independent validation of the packet coefficients and their uncertainties, first against a second one-loop provider</span></li>
+              <li><span class="state open">Pending</span><span>The finite two-loop part, lower orders and one-loop squares joined on the same event</span></li>
               <li><span class="state open">Pending</span><span>Final checks of uncertainty, renormalization, poles and finite terms</span></li>
+              <li><span class="state open">Pending</span><span>A full verified calculation from start to end</span></li>
               <li><span class="state unknown">Unverified</span><span>General gg coverage of 443 graphs</span></li>
             </ul></dd></div>
-            <div><dt>Next decisive test</dt><dd>Repeat the joined run at changed momenta, keep the exact returned packets and check them independently, first against a second one-loop provider.</dd></div>
+            <div><dt>Next decisive tests</dt><dd>Rebuild the packet checker independently and recheck the saved B record before any numerical use. Later, compare the packets with a second one-loop provider. Neither has run yet.</dd></div>
           </dl>
           <details class="progress-more" id="progress-notes">
-            <summary>Notes on the newest checks <span>· to 19 Dec 2026, 02:39 UTC</span></summary>
-            <p><b>Joined run on 19 Dec.</b> One process ran from 02:33 to 02:35 UTC on the same known public event as the first joined run. By provider the groups held 36 and 8, 8 and 6, 11, and 8 graphs, with 77 distinct graph IDs. These are observations from the driver. The two missing groups were not requested by this driver, and lower orders were not part of this run. No reference or physical accuracy was checked.</p>
+            <summary>Notes on the newest checks <span>· to 19 Dec 2026, 05:12 UTC</span></summary>
+            <p><b>Joined run at B on 19 Dec.</b> A first attempt stopped before B because part of its code differed from the reference version, and nothing ran. One fresh launch on B then collected all four groups. All 22 steps were acknowledged and none was refused. The program recorded the four original provider responses itself, so no outside program saw those bytes. A separate program read each response with the same packet reader and passed 17 of 17 checks. An independent reader checked the saved record and passed 38 of 38 checks, including the same six diagnostic packets and 77 distinct graph IDs. All these checks cover structure and handling. No numerical accuracy was checked.</p>
+            <p><b>Lower orders at A and B.</b> The same lower-order program ran separately, once at A and once at B. A separate reader parsed the saved A result. The two inputs were distinct. No numbers were compared. This program covers some pole predictions, corrections and one-loop contributions. It does not supply the bare finite two-loop part. It is not part of either joined run and forms no sum.</p>
+            <p><b>Joined run at A on 19 Dec.</b> One process ran from 02:33 to 02:35 UTC on the same known public event as the first joined run. By provider the groups held 36 and 8, 8 and 6, 11, and 8 graphs, with 77 distinct graph IDs. These are observations from the driver. The two missing groups were not requested by this driver, and lower orders were not part of this run. No reference or physical accuracy was checked.</p>
             <p><b>Repair.</b> An earlier attempt was stopped after a missing return record and delivered no packets. The return now goes through the actual callback.</p>
-            <p><b>First joined run on 18 Dec.</b> On the same public event, the first two groups returned all orders from ε⁻⁴ to ε⁰. The run then stopped as planned. It connected only its first group, and its next group holds 14 top-line and top-side graphs. Those 14 returned in the 19 Dec run. No subtotal was formed.</p>
+            <p><b>First joined run on 18 Dec.</b> On the same public event, the first two groups returned all orders from ε⁻⁴ to ε⁰. The run then stopped as planned. It connected only its first group, and its next group holds 14 top-line and top-side graphs. Those 14 returned in the 19 Dec run at A and again at B. No subtotal was formed.</p>
             <p><b>Packet match.</b> The 11-graph packet came out byte for byte identical when built alone and inside the joined driver. This confirms one build case and checks no numbers. It holds five ε orders in 2,915 bytes. Both builds matched for one case on a different input. A separate check rebuilt the committed event and the captured packets. There is no separate numerical reference and no independent attestation of the draw. The standalone and joined builds each ran once on one core with a helper thread, in 17.27 s and 17.37 s wall time. These times stand alone and are not compared or added to any other measurement. This check is not counted in either joined run. The precision question for the 11-graph group remains open.</p>
             <p><b>Triangles.</b> The generator recognized the six directed triangle structures without calculating their coefficients. Their physical signs are not inferred.</p>
-            <p><b>Steps toward the 10 producers.</b> Separate exact tests on the input kinematics of two examples and of one reduced pentabubble sector. They add no physical graph.</p>
+            <p><b>Steps toward the 10 producers.</b> Separate exact tests on the input kinematics of two examples and of one reduced pentabubble sector. They add no physical graph. A later check accepted the A and B kinematics for the six triangles and traced their structure by counting only. Formal algebra for one pentabubble sector covers the Euclidean region only. Neither gives a coefficient.</p>
             <p><b>Pentabubble comparison.</b> Two approaches compared one fixed leading sector on the same reduced input. All 32 signed interval comparisons overlap, and four are equal structural zeros. This does not validate any pentabubble graph. The four pentabubble graphs need more than this two-row leading Euclidean test in one primary sector. The exact derivative check is conditional.</p>
+            <p><b>RustRed library link.</b> The full RustRed library was linked for one five-leg fixture and reproduced all 657 grouped solutions in each leg. The library’s eight new module tests did not compile. This is an integration check with no new speed figure and no science.</p>
           </details>
           <p class="progress-note">A completed run checks the protocol and validates no numbers. There are no new accepted graphs and no fully renormalized event. gg and q q̄ are tracked separately.</p>
-          <p class="progress-links"><a href="#joined-timing">Joined run cost ↓</a><a href="#engineering-timing">First run timing ↓</a><a href="#solver-example">Grouped solve notes ↓</a></p>
+          <p class="progress-links"><a href="#joined-timing">Joined run costs at A and B ↓</a><a href="#engineering-timing">First run timing ↓</a><a href="#solver-example">Grouped solve notes ↓</a></p>
         </section>
       </div>
       <div id="asset-error" role="alert" hidden>
@@ -220,8 +223,8 @@
           <div id="component-rows"></div>
         </details>
         <details class="notes" id="joined-timing">
-          <summary>Joined diagnostic run with all 77 graphs <span>· q q̄ nₗ¹ · one event</span></summary>
-          <p>One process for the full 77-graph run on one known event, 19 Dec 2026, 02:33 to 02:35 UTC. A diagnostic run that includes observation and waiting.</p>
+          <summary>Joined diagnostic runs with all 77 graphs <span>· q q̄ nₗ¹ · events A and B</span></summary>
+          <p><b>Event A.</b> One process for the full 77-graph run on one known event, 19 Dec 2026, 02:33 to 02:35 UTC. A diagnostic run that includes observation and waiting.</p>
           <div class="time-pair">
             <div><small>Wall · whole runner with setup and checks</small><strong>146.9 s</strong></div>
             <div><small>Target process · start to exit</small><strong>141.9 s</strong></div>
@@ -231,19 +234,36 @@
             <div><small>Threads and child processes</small><strong>2 peak · 0</strong></div>
           </div>
           <p>The runner separately reported about 122.1 s of CPU for polling outside the target. It is not included above. These figures overlap and cannot be added. Builds, separate launches and earlier runs are also excluded. No time per graph, reduction cost or full amplitude estimate follows.</p>
-          <p>Four time intervals around the providers, measured between the observer’s records. Each includes the observer handshakes. There is no CPU split by group.</p>
+          <p>Four time intervals around the providers, measured between the observer’s records. They are consecutive parts of the target time above. Each includes the observer handshakes. There is no CPU split by group.</p>
           <div class="time-pair">
             <div><small>44 graphs · groups of 36 and 8</small><strong>0.844 s</strong></div>
             <div><small>14 graphs · groups of 8 and 6</small><strong>95.438 s</strong></div>
             <div><small>11 graphs · one group</small><strong>17.234 s</strong></div>
             <div><small>8 graphs · one group</small><strong>28.374 s</strong></div>
           </div>
-          <p>A separate read-only check on 19 Dec 2026, 03:05 UTC confirmed the six diagnostic records with all 77 graph IDs on this same public event. The start-to-exit time, the interval times and the kernel figure come from that check. It checked structure only and validates no numbers. The original provider return bytes were not kept, only their hashes and the parsed fields, so no separate program has checked each raw return yet.</p>
+          <p>A separate read-only check on 19 Dec 2026, 03:05 UTC confirmed the six diagnostic records with all 77 graph IDs on this same public event. The start-to-exit time, the interval times and the kernel figure come from that check. It checked structure only and validates no numbers. The original provider return bytes were not kept, only their hashes and the parsed fields, so no separate program has checked each raw return of event A.</p>
           <p>The first run below, 18 Dec 2026, 23:37 UTC, used the same public event with different code and much less work, only its first two groups. Both runs are diagnostic, so no gain can be stated.</p>
+          <p><b>Event B.</b> One process for the full 77-graph run on the second known event, 19 Dec 2026. The kernel measured the target process alone.</p>
+          <div class="time-pair">
+            <div><small>CPU · target process</small><strong>153.3 s</strong></div>
+            <div><small>Target process · start to exit</small><strong>157.4 s</strong></div>
+            <div><small>Peak RSS · reported by the kernel</small><strong>144,844 KiB</strong><small>about 141 MiB · target process</small></div>
+            <div><small>Threads observed</small><strong>2 at most</strong></div>
+          </div>
+          <p>About 4.5 s of CPU ran separately in the supervising process and the receiver. It excludes the observer and the target and is not included above. These figures overlap and cannot be added. Builds, separate launches and earlier runs are also excluded. No time per graph, reduction cost or full amplitude estimate follows.</p>
+          <p>Four consecutive time intervals on the observer’s clock, each from just before a provider was entered to its first recorded part. They are parts of the target time above and include record handling. There is no CPU split by provider. Values are approximate.</p>
+          <div class="time-pair">
+            <div><small>44 graphs · groups of 36 and 8</small><strong>about 0.73 s</strong></div>
+            <div><small>14 graphs · groups of 8 and 6</small><strong>about 109.99 s</strong></div>
+            <div><small>11 graphs · one group</small><strong>about 17.76 s</strong></div>
+            <div><small>8 graphs · one group</small><strong>about 28.84 s</strong></div>
+          </div>
+          <p>A and B used different recording and instrumentation, so their times are not compared and no gain can be stated.</p>
+          <p><b>Lower orders.</b> The separate lower-order program used about 2.48 s of CPU on one thread at A and about 2.53 s at B. Neither is included in either joined run.</p>
         </details>
         <details class="notes" id="engineering-timing">
           <summary>First engineering run at changing momenta <span>· 18 Dec · two groups · one core</span></summary>
-          <p>One cold run on the same known public event as the 19 Dec joined run, 18 Dec 2026, 23:37 UTC. Development build without debug information.</p>
+          <p>One cold run on event A, the same known public event as the 19 Dec joined run at A, 18 Dec 2026, 23:37 UTC. Development build without debug information.</p>
           <div class="time-pair">
             <div><small>Wall · spawn to exit</small><strong>1.947 s</strong></div>
             <div><small>CPU · user 1.799 s + system 0.054 s</small><strong>1.853 s</strong></div>
