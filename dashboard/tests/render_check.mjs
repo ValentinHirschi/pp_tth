@@ -16,7 +16,7 @@ export async function checkPage() {
   };
   const fits = name => {
     const elems = all(".wrap, #theme, #theme label, .route, .step, .component, .sample-table, .matrix, .family-card, .gap, " +
-      ".overview, .fresh, .fixed, .brief, .progress-jump, .progress, .progress-steps, .progress-facts, #progress-notes, #engineering-timing, #reduction-example, #solver-example, " +
+      ".overview, .fresh, .fixed, .brief, .progress-jump, .progress, .progress-steps, .progress-facts, #progress-notes, #joined-timing, #engineering-timing, #reduction-example, #solver-example, #solver-followup, " +
       ".clocks, .point-table, #point-source, #filters, #bars, .coverage-link, #detail, .detail-part, .dialog-main");
     const overflow = elems.filter(e => e.offsetWidth && e.scrollWidth > e.clientWidth + 2);
     check(document.documentElement.scrollWidth <= innerWidth + 1 && !overflow.length,
@@ -68,9 +68,11 @@ export async function checkPage() {
   one("#diagnostics").open = true;
   check(text("#diagnostics").includes("6.47 MiB") && text("#diagnostics").includes("No data"), "Measurement limits");
   check(text("#times").includes("376.831 µs") && text("#limits").includes("μ² = 1 GeV²"), "Scope");
+  one("#joined-timing").open = true;
   one("#engineering-timing").open = true;
   one("#reduction-example").open = true;
   one("#solver-example").open = true;
+  one("#solver-followup").open = true;
   one("#progress-notes").open = true;
   const jump = one("#progress-jump");
   check(jump.hash === "#progress" && jump.offsetHeight >= 44 && jump.getBoundingClientRect().top + scrollY + jump.offsetHeight <= 800 &&
@@ -78,11 +80,18 @@ export async function checkPage() {
     all(".progress-links a, .progress-steps a, #progress-notes summary").every(e => e.offsetHeight >= 40) &&
     all(".progress-missing .state").every(e => e.getClientRects().length === 1 && e.offsetHeight < 2 * parseFloat(getComputedStyle(e).lineHeight) + 10),
     "First-screen progress shortcut");
-  check(text("#progress-time") === "Engineering evidence · 19 Dec 2026, 01:30 UTC" &&
-    text("#progress").includes("Joined run · 18 Dec 2026, 23:37 UTC") && text("#progress-notes").includes("2,915 bytes") &&
-    all("#progress-steps strong").map(e => e.textContent.trim()).join() === "44 of the 77,77 / 87,10 / 87" &&
+  check(text("#progress-time") === "Engineering evidence · 19 Dec 2026, 02:39 UTC" &&
+    text("#progress-jump").includes("19 Dec 2026, 02:39 UTC") && text("#progress-jump").includes("Diagnostic only") &&
+    jump.getAttribute("aria-label").includes("77 of 87 graphs returned together on one known event") &&
+    text("#progress").includes("Joined run · 19 Dec 2026, 02:33 to 02:35 UTC") && text("#progress-notes").includes("2,915 bytes") &&
+    all("#progress-steps strong").map(e => e.textContent.trim()).join() === "77 / 87,44 of the 77,33 of the 77,10 / 87" &&
     one("#progress").compareDocumentPosition(one("#results")) === Node.DOCUMENT_POSITION_FOLLOWING &&
-    one("#progress").offsetHeight > 0 && one(".nest-event").offsetWidth < one(".nest-source").offsetWidth, "Engineering progress");
+    one("#progress").offsetHeight > 0 && one(".nest-gap").offsetWidth > 0 &&
+    one(".nest-added").offsetWidth < one(".nest-first").offsetWidth && one(".nest-gap").offsetWidth < one(".nest-added").offsetWidth,
+    "Engineering progress");
+  check(text("#joined-timing").includes("146.9 s") && text("#joined-timing").includes("231,280 KiB") &&
+    text("#joined-timing").includes("sampled, not a kernel peak") &&
+    text("#solver-followup").includes("1.18 s wall") && text("#solver-followup").includes("3,930"), "Joined run cost and follow-up");
   check(text("#engineering-timing").includes("1.947 s") && text("#engineering-timing").includes("15.00 MiB") &&
     text("#reduction-example").includes("657 right-hand sides") && text("#reduction-example").includes("3.615 s") &&
     text("#solver-example").includes("0.203 to 0.270 s") && text("#solver-example").includes("542,812 to 549,880 KiB"), "Engineering timing scope");
@@ -90,6 +99,8 @@ export async function checkPage() {
   one("#warm-calls").open = false;
   one("#limits").open = false;
   one("#diagnostics").open = false;
+  one("#joined-timing").open = false;
+  one("#solver-followup").open = false;
   for (const mode of ["gg", "other", "square", "qqbar"]) {
     click('[data-route="' + mode + '"]');
     const first = all("#route-rows .route").length;
