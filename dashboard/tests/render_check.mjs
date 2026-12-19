@@ -16,7 +16,8 @@ export async function checkPage() {
   };
   const fits = name => {
     const elems = all(".wrap, #theme, #theme label, .route, .step, .component, .sample-table, .matrix, .family-card, .gap, " +
-      ".overview, .fresh, .fixed, .brief, .clocks, .point-table, #point-source, #filters, #bars, .coverage-link, #detail, .detail-part, .dialog-main");
+      ".overview, .fresh, .fixed, .brief, .progress, .progress-steps, .progress-facts, #engineering-timing, #reduction-example, " +
+      ".clocks, .point-table, #point-source, #filters, #bars, .coverage-link, #detail, .detail-part, .dialog-main");
     const overflow = elems.filter(e => e.offsetWidth && e.scrollWidth > e.clientWidth + 2);
     check(document.documentElement.scrollWidth <= innerWidth + 1 && !overflow.length,
       name + " width " + overflow.slice(0, 3).map(e => (e.id || e.className) + " " + e.scrollWidth + "/" + e.clientWidth).join(", "));
@@ -67,6 +68,14 @@ export async function checkPage() {
   one("#diagnostics").open = true;
   check(text("#diagnostics").includes("6.47 MiB") && text("#diagnostics").includes("No data"), "Measurement limits");
   check(text("#times").includes("376.831 µs") && text("#limits").includes("μ² = 1 GeV²"), "Scope");
+  one("#engineering-timing").open = true;
+  one("#reduction-example").open = true;
+  check(text("#progress-time") === "Engineering evidence · 18 Dec 2026, 23:37 UTC" &&
+    all("#progress-steps strong").map(e => e.textContent.trim()).join() === "44 of the 77,77 / 87,10 / 87" &&
+    one("#progress").compareDocumentPosition(one("#results")) === Node.DOCUMENT_POSITION_FOLLOWING &&
+    one("#progress").offsetHeight > 0 && one(".nest-event").offsetWidth < one(".nest-source").offsetWidth, "Engineering progress");
+  check(text("#engineering-timing").includes("1.947 s") && text("#engineering-timing").includes("15.00 MiB") &&
+    text("#reduction-example").includes("657 right-hand sides") && text("#reduction-example").includes("3.615 s"), "Engineering timing scope");
   fits("Measurements");
   one("#warm-calls").open = false;
   one("#limits").open = false;

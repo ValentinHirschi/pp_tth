@@ -87,6 +87,33 @@
           <a href="#cost"><b>nₗ²</b><span>Both channels · 500 GeV <small>Fresh process medians · private harness ↓</small></span><strong><span id="quick-time"></span><small id="quick-cpu"></small></strong></a>
           <a href="#graphs"><b>nₗ⁰</b><span>Both channels open</span><strong id="quick-open"></strong></a>
         </aside>
+        <section class="progress panel" id="progress" aria-labelledby="progress-title">
+          <div class="row">
+            <h2 id="progress-title">Changing momenta <span>· q q̄ nₗ¹ program</span></h2>
+            <span class="state diagnostic">Engineering test</span>
+          </div>
+          <p class="progress-dates"><time datetime="2026-12-18T23:37Z" id="progress-time">Engineering evidence · 18 Dec 2026, 23:37 UTC</time><span>Science snapshot · 18 Dec 2026, 04:37 UTC · unchanged</span></p>
+          <p class="progress-lead">The <b>530 / 530</b> graphs above cover one fixed 500 GeV event, with 87 quark and 443 gluon graphs. A general program that accepts changing momenta is still being built. The counts below follow that work. Graph totals stay at 2,935 / 4,482.</p>
+          <div class="nest" role="img" aria-label="Of 87 quark graphs, 77 have a connected source. 44 of those 77 returned results on one public event. 10 have no source yet.">
+            <span class="nest-source"><span class="nest-event"></span></span><span class="nest-gap"></span>
+          </div>
+          <ol class="progress-steps" id="progress-steps">
+            <li class="step-event"><strong>44 <span>of the 77</span></strong><b>Returned on one known public event</b><span>Two groups of 36 and 8 graphs from one development run. The protocol worked. Their numbers are unchecked.</span></li>
+            <li class="step-source"><strong>77 <span>/ 87</span></strong><b>Source connected</b><span>The compiled program passes synthetic test cases only. These 77 include the 44.</span></li>
+            <li class="step-gap"><strong>10 <span>/ 87</span></strong><b>No source yet</b><span><a href="#setup">Six triangle and four pentabubble graphs</a></span></li>
+          </ol>
+          <dl class="progress-facts">
+            <div><dt>Current milestone</dt><dd>The first two groups returned all orders from ε⁻⁴ to ε⁰. The run then stopped as planned. This limited trial connected only its first group, and its next group holds 14 top-line and top-side graphs. Those 14 already have a source in the wider program. No subtotal was formed.</dd></div>
+            <div><dt>Still missing</dt><dd><ul class="progress-missing">
+              <li><span class="state open">Open</span>Sources for the 10 graphs</li>
+              <li><span class="state open">Pending</span>Lower orders on the same event</li>
+              <li><span class="state open">Pending</span>Final checks</li>
+              <li><span class="state unknown">Unverified</span>General gg coverage of 443 graphs</li>
+            </ul></dd></div>
+            <div><dt>Next decisive test</dt><dd>An independent review of this run. A separate trial then connects the next 14 graphs.</dd></div>
+          </dl>
+          <p class="progress-note">A completed run checks the protocol and validates no numbers. There are no new accepted graphs and no fully renormalized event. gg and q q̄ are tracked separately. <a href="#engineering-timing">Run timing ↓</a></p>
+        </section>
       </div>
       <div id="asset-error" role="alert" hidden>
         <p>The full HEPKit gallery could not be verified. The graph counts remain available.</p>
@@ -173,6 +200,29 @@
           <summary>Quark nₗ¹ component measurements <span>· diagnostic only</span></summary>
           <p>Separate one-core runs at the exact fixed masses. A and B are distinct inputs. F tests a failure case in the joined calculation. Each line has its own clock. These times cannot be added. “No data” means unmeasured for that scope.</p>
           <div id="component-rows"></div>
+        </details>
+        <details class="notes" id="engineering-timing">
+          <summary>First engineering run at changing momenta <span>· q q̄ nₗ¹ · one core</span></summary>
+          <p>One cold run on a known public event, 18 Dec 2026, 23:37 UTC. Development build without debug information.</p>
+          <div class="time-pair">
+            <div><small>Wall · spawn to exit</small><strong>1.947 s</strong></div>
+            <div><small>CPU · user 1.799 s + system 0.054 s</small><strong>1.853 s</strong></div>
+            <div><small>Peak RAM · from <code>wait4</code></small><strong>15.00 MiB</strong></div>
+          </div>
+          <p>The cost covers only the first two groups. Application setup, the build, independent validation and a full event are outside it. A successful run is no numerical validation. An earlier trial on a different input stopped on a mismatch between six and five ε orders. No speedup can be stated.</p>
+        </details>
+        <details class="notes" id="reduction-example">
+          <summary>Scaling example <span>· standalone reduction prototype</span></summary>
+          <p>A finite-field prototype for a quark triangle system shared one factorization across 657 right-hand sides at one fixed input. The times come from the first leg after preparation, one of five probes.</p>
+          <div class="time-pair">
+            <div><small>Factorization</small><strong>0.606 s</strong></div>
+            <div><small>Solves</small><strong>0.725 s</strong></div>
+            <div><small>Verifier setup</small><strong>0.634 s</strong></div>
+            <div><small>Factor check</small><strong>0.656 s</strong></div>
+            <div><small>Residual checks</small><strong>0.596 s</strong></div>
+            <div><small>Leg wall</small><strong>3.615 s</strong></div>
+          </div>
+          <p>The leg wall includes other work. Shared setup and later negative controls ran outside this timer. This is a standalone reduction prototype. It is no RustRed benchmark, reconstruction, physical event or general speedup, and it is not comparable with the run above.</p>
         </details>
       </section>
 
