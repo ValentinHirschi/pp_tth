@@ -77,12 +77,12 @@ export async function checkPage() {
   const jump = one("#progress-jump");
   check(jump.hash === "#progress" && jump.offsetHeight >= 44 && jump.getBoundingClientRect().top + scrollY + jump.offsetHeight <= 800 &&
     one("#progress-jump strong").textContent === one("#progress-steps strong").firstChild.textContent.trim() &&
-    all(".progress-links a, .progress-steps a, #progress-notes summary").every(e => e.offsetHeight >= 40) &&
+    all(".progress-links a, .progress-steps a, #progress-notes summary").every(e => e.offsetHeight >= 44) &&
     all(".progress-missing .state").every(e => e.getClientRects().length === 1 && e.offsetHeight < 2 * parseFloat(getComputedStyle(e).lineHeight) + 10),
     "First-screen progress shortcut");
   check(text("#progress-time") === "Engineering evidence · 19 Dec 2026, 02:39 UTC" &&
     text("#progress-jump").includes("19 Dec 2026, 02:39 UTC") && text("#progress-jump").includes("Diagnostic only") &&
-    jump.getAttribute("aria-label").includes("77 of 87 graphs returned together on one known event") &&
+    jump.getAttribute("aria-label").includes("77 of 87 quark graphs returned together on one known event") &&
     text("#progress").includes("Joined run · 19 Dec 2026, 02:33 to 02:35 UTC") && text("#progress-notes").includes("2,915 bytes") &&
     all("#progress-steps strong").map(e => e.textContent.trim()).join() === "77 / 87,44 of the 77,33 of the 77,10 / 87" &&
     one("#progress").compareDocumentPosition(one("#results")) === Node.DOCUMENT_POSITION_FOLLOWING &&
@@ -91,6 +91,9 @@ export async function checkPage() {
     "Engineering progress");
   check(text("#joined-timing").includes("146.9 s") && text("#joined-timing").includes("231,280 KiB") &&
     text("#joined-timing").includes("sampled, not a kernel peak") &&
+    ["141.9 s", "235,808 KiB", "0.844 s", "95.438 s", "17.234 s", "28.374 s", "same public event with different code"]
+      .every(value => text("#joined-timing").includes(value)) && !text("#joined-timing").includes("different event") &&
+    text("#solver-followup").includes("median of the 12 differences in peak memory within each block") &&
     text("#solver-followup").includes("1.18 s wall") && text("#solver-followup").includes("3,930"), "Joined run cost and follow-up");
   check(text("#engineering-timing").includes("1.947 s") && text("#engineering-timing").includes("15.00 MiB") &&
     text("#reduction-example").includes("657 right-hand sides") && text("#reduction-example").includes("3.615 s") &&
@@ -212,6 +215,10 @@ if (typeof document === "undefined") {
     }
     assert.ok(css.includes("@media") && css.includes(":focus-visible"));
     assert.ok(page.includes('name="viewport"') && page.includes('role="alert"'));
+    // Both joined runs used the same public event. The v91 wording must not return.
+    assert.ok(!page.includes("different event") && page.includes("used the same public event with different code"));
+    assert.match(page, /aria-label="[^"]*77 of 87 quark graphs returned together on one known event/);
+    assert.ok(!/\.progress-steps li > span a \{ min-height: 40px/.test(css));
     assert.equal(Object.keys(data.priority).length, 2);
     // Exercise the real head script, DOM setup and selection handlers while data is still pending.
     assert.match(page, /<script src="\/dashboard\.js"><\/script>[\s\S]*<body/);

@@ -93,7 +93,7 @@ class EngineeringProgress(unittest.TestCase):
         self.assertIn("19 Dec 2026, 02:39 UTC", self.jump)
         # The accessible name uses plain words with separators and repeats the same facts.
         name = jump.get("aria-label")
-        for phrase in ("77 of 87 graphs returned together on one known event", "Diagnostic only",
+        for phrase in ("77 of 87 quark graphs returned together on one known event", "Diagnostic only",
                        "19 Dec 2026, 02:39 UTC", "Go to progress"):
             self.assertIn(phrase, name)
         self.assertNotRegex(name, r"[·;↓]|\w\.\w")
@@ -113,6 +113,10 @@ class EngineeringProgress(unittest.TestCase):
         self.assertIn("Science snapshot · 18 Dec 2026, 04:37 UTC · unchanged", self.progress)
         self.assertEqual(self.data["snapshot"]["timestamp"], "2026-12-18T04:37:07Z")
         self.assertIn("18 Dec 2026, 23:37 UTC", self.timing)
+        # Both statements about the first run keep its exact date next to the same public event.
+        self.assertIn("The first joined run, 18 Dec 2026, 23:37 UTC, returned only these on the same public event", self.progress)
+        self.assertIn("The first run below, 18 Dec 2026, 23:37 UTC, used the same public event", self.joined_cost)
+        self.assertIn("19 Dec 2026, 03:05 UTC", self.joined_cost)
         self.assertIn("to 19 Dec 2026, 02:39 UTC", self.notes)
         # The v89 and v90 evidence times must not remain the current engineering date.
         self.assertNotIn("Engineering evidence · 18 Dec 2026", self.html)
@@ -134,8 +138,8 @@ class EngineeringProgress(unittest.TestCase):
         self.assertEqual(14 + 11 + 8, 33)
         self.assertEqual((8 + 6) + 11 + 8, 33)
         self.assertIn("These 77 are counted once and include the 44.", self.progress)
-        self.assertIn("Two groups of 36 and 8 graphs", self.progress)
-        self.assertIn("Groups of 14, 11 and 8 graphs from the other three providers", self.progress)
+        self.assertIn("Driver report. Two groups of 36 and 8 graphs", self.progress)
+        self.assertIn("Driver report. Groups of 14, 11 and 8 graphs from the other three providers", self.progress)
         self.assertIn("36 and 8, 8 and 6, 11, and 8 graphs, with 77 distinct graph IDs", self.notes)
         self.assertIn("Six triangle and four pentabubble graphs", self.progress)
         self.assertIn("not counted in either joined run", self.notes)
@@ -163,16 +167,22 @@ class EngineeringProgress(unittest.TestCase):
         for phrase in ("530 / 530", "one fixed 500 GeV event", "87 quark and 443 gluon graphs",
                        "Graph totals stay at 2,935 / 4,482", "one known event", "six diagnostic packets",
                        "Their numbers are unchecked", "Still needed for a complete quark result",
-                       "Live producers at changing momenta for the 10 graphs", "The same run at changed momenta",
+                       "Live producers at changing momenta for the 10 graphs, six triangles and four pentabubbles",
+                       "Independent check of the six returned packets and physical validation of their coefficients",
+                       "The same run at changed momenta",
                        "Lower orders and one-loop squares on the same event", "Final checks",
                        "uncertainty, renormalization, poles and finite terms",
                        "General gg coverage of 443 graphs", "Unverified", "Next decisive test",
-                       "Repeat the joined run with changed momenta and connect the two missing groups",
+                       "Repeat the joined run at changed momenta, keep the exact returned packets and check them "
+                       "independently, first against a second one-loop provider",
                        "observations from the driver", "two missing groups were not requested by this driver",
                        "lower orders were not part of this run", "No reference or physical accuracy was checked",
                        "no new accepted graphs", "no fully renormalized event", "tracked separately"):
             self.assertIn(phrase.lower(), self.progress.lower())
-        self.assertEqual(self.progress.count("Pending"), 3)
+        self.assertEqual(self.progress.count("Pending"), 4)
+        # The independent packet check is listed before the rerun at changed momenta.
+        self.assertLess(self.progress.index("Independent check of the six returned packets"),
+                        self.progress.index("The same run at changed momenta"))
         self.assertNotRegex(self.progress, r"(?i)\b(validated|accepted 77|real 77|speed-?up|faster|estimated|by (?:jan|feb|q[1-4]))\b")
 
     def test_new_checks_keep_their_scope(self):
@@ -213,7 +223,21 @@ class EngineeringProgress(unittest.TestCase):
                       "CPU · target process", "Highest sampled RSS", "231,280 KiB", "about 226 MiB",
                       "sampled, not a kernel peak", "2 peak · 0", "about 122.1 s of CPU for polling outside the target",
                       "not included above", "Builds, separate launches and earlier runs are also excluded",
-                      "No time per graph, reduction cost or full amplitude estimate follows", "no gain can be stated"):
+                      "No time per graph, reduction cost or full amplitude estimate follows", "no gain can be stated",
+                      "Wall · whole runner with setup and checks", "Target process · start to exit", "141.9 s",
+                      "Peak RSS · reported by the kernel", "235,808 KiB", "about 230 MiB",
+                      "These figures overlap and cannot be added",
+                      "Four time intervals around the providers", "Each includes the observer handshakes",
+                      "There is no CPU split by group", "44 graphs · groups of 36 and 8", "0.844 s",
+                      "14 graphs · groups of 8 and 6", "95.438 s", "11 graphs · one group", "17.234 s",
+                      "8 graphs · one group", "28.374 s",
+                      "confirmed the six diagnostic records with all 77 graph IDs on this same public event",
+                      "The start-to-exit time, the interval times and the kernel figure come from that check",
+                      "It checked structure only and validates no numbers",
+                      "The original provider return bytes were not kept, only their hashes and the parsed fields",
+                      "no separate program has checked each raw return yet",
+                      "used the same public event with different code and much less work",
+                      "Both runs are diagnostic"):
             self.assertIn(value, self.joined_cost)
         self.assertNotIn("231 MiB", self.html)
         self.assertNotRegex(self.joined_cost, r"(?i)\b\d+(?:\.\d+)?\s*(?:x|×|times)\b|\bratio\b|per graph\s*\d|"
@@ -238,6 +262,8 @@ class EngineeringProgress(unittest.TestCase):
     def test_balanced_follow_up_is_separate_and_exact(self):
         for value in ("same triangle fixture and machine", "11 of 12 blocks", "1.18 s wall out of the original 17.33 s median",
                       "five-leg diagnostic including its checks", "11.5 MiB higher", "All 3,930 projected records matched",
+                      "the median of the 12 differences in peak memory within each block",
+                      "not a difference between two medians",
                       "three search counters", "about 90 MiB less peak memory", "18 more controls",
                       "about 0.31 s more wall and CPU", "no native RustRed whole-program benchmark", "no full event",
                       "separate from the fixed-order runs above"):
@@ -270,6 +296,66 @@ class StaleV90Guard(unittest.TestCase):
         self.assertIn("Science snapshot · 18 Dec 2026, 04:37 UTC · unchanged", html)
         data = json.loads((ROOT / "data.json").read_bytes())
         self.assertEqual(data["snapshot"]["timestamp"], "2026-12-18T04:37:07Z")
+
+
+class StaleV91Guard(unittest.TestCase):
+    """Fail on the v91 page and pass on the page with the same-event correction and measured costs."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.html = (ROOT / "index.html").read_text()
+        cls.css = (ROOT / "dashboard.css").read_text()
+        page = Sections(["progress", "progress-notes", "joined-timing", "engineering-timing", "solver-followup"])
+        page.feed(cls.html)
+        cls.progress, cls.notes = page.joined("progress"), page.joined("progress-notes")
+        cls.cost, cls.first, cls.followup = page.joined("joined-timing"), page.joined("engineering-timing"), page.joined("solver-followup")
+
+    def test_both_joined_runs_used_the_same_public_event(self):
+        for stale in ("different event", "a known public event used in earlier tests",
+                      "Repeat the joined run with changed momenta and connect the two missing groups",
+                      "77 of 87 graphs returned together"):
+            self.assertNotIn(stale, self.html)
+        self.assertIn("same public event with different code and much less work", self.cost)
+        self.assertIn("same known public event as the first joined run", self.notes)
+        self.assertIn("same known public event as the 19 Dec joined run", self.first)
+        self.assertIn("On the same public event, the first two groups returned", self.notes)
+        self.assertRegex(self.html, r'aria-label="[^"]*77 of 87 quark graphs returned together on one known event')
+
+    def test_no_speedup_between_the_two_diagnostic_runs(self):
+        self.assertIn("Both runs are diagnostic, so no gain can be stated.", self.cost)
+        self.assertIn("No speedup can be stated", self.first)
+        self.assertNotRegex(self.cost + self.first, r"(?i)\b(?:speed-?up (?:of|was|is)|faster|slower|saved|saving|"
+                                                   r"gain (?:of|was|is)|\d+(?:\.\d+)?\s*(?:x|×|times))\b")
+
+    def test_costs_keep_named_scopes_without_double_counting(self):
+        intervals = ("0.844 s", "95.438 s", "17.234 s", "28.374 s")
+        for value in intervals + ("141.9 s", "139.4 s", "146.9 s", "235,808 KiB", "231,280 KiB", "122.1 s"):
+            self.assertEqual(self.html.count(value), 1, value)
+            self.assertIn(value, self.cost)
+        # Interval and process figures are never summed or combined with the separate polling CPU.
+        # Sums of 0.844 + 95.438 + 17.234 + 28.374, 139.4 + 122.1, 141.9 + 122.1, 146.9 + 122.1, 141.9 + 139.4,
+        # 146.9 + 139.4, 146.9 + 141.9 and 231,280 + 235,808 KiB.
+        for total in ("141.89", "261.5", "264.0", "269.0", "281.3", "286.3", "288.8", "467,088", "per group"):
+            self.assertNotIn(total, self.cost)
+        self.assertIn("sampled, not a kernel peak", self.cost)
+        self.assertLess(self.cost.index("Highest sampled RSS"), self.cost.index("Peak RSS · reported by the kernel"))
+        self.assertNotRegex(self.cost, r"(?i)cpu (?:time )?(?:of|for) (?:the )?(?:44|14|11|8)\b")
+        self.assertNotIn("0.844", self.progress + self.first + self.followup)
+
+    def test_memory_follow_up_is_a_median_of_paired_differences(self):
+        self.assertIn("Peak memory was 11.5 MiB higher. That figure is the median of the 12 differences in peak memory "
+                      "within each block, not a difference between two medians.", self.followup)
+        self.assertEqual(self.html.count("11.5 MiB"), 1)
+
+    def test_in_step_link_meets_the_touch_target(self):
+        self.assertRegex(self.css, r"\.progress-steps li > span a \{ display: inline-flex; align-items: center; min-height: 44px; \}")
+        self.assertNotRegex(self.css, r"\.progress-steps li > span a \{ min-height: (?:[0-3]\d|4[0-3])px")
+
+    def test_status_dates_are_not_advanced(self):
+        self.assertIn("Engineering evidence · 19 Dec 2026, 02:39 UTC", self.html)
+        self.assertIn("to 19 Dec 2026, 02:39 UTC", self.notes)
+        self.assertNotIn("03:05", self.progress)
+        self.assertEqual(self.html.count("03:05 UTC"), 1)
 
 
 if __name__ == "__main__":

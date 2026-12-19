@@ -49,7 +49,7 @@
       <p>Results could not be verified.</p><button id="retry" type="button">Retry results</button>
     </div>
     <div id="content" hidden>
-      <a class="progress-jump" id="progress-jump" href="#progress" aria-label="Quark progress at changing momenta. 77 of 87 graphs returned together on one known event. Diagnostic only. Engineering evidence 19 Dec 2026, 02:39 UTC. Go to progress"><span class="jump-label">Changing momenta · q q̄ nₗ¹ · <time datetime="2026-12-19T02:39Z">19 Dec 2026, 02:39 UTC</time></span><span class="jump-count"><strong>77</strong> of 87 quark graphs returned together on one known event</span><span class="jump-scope">Diagnostic only</span><span class="jump-next">Progress <span aria-hidden="true">↓</span></span></a>
+      <a class="progress-jump" id="progress-jump" href="#progress" aria-label="Quark progress at changing momenta. 77 of 87 quark graphs returned together on one known event. Diagnostic only. Engineering evidence 19 Dec 2026, 02:39 UTC. Go to progress"><span class="jump-label">Changing momenta · q q̄ nₗ¹ · <time datetime="2026-12-19T02:39Z">19 Dec 2026, 02:39 UTC</time></span><span class="jump-count"><strong>77</strong> of 87 quark graphs returned together on one known event</span><span class="jump-scope">Diagnostic only</span><span class="jump-next">Progress <span aria-hidden="true">↓</span></span></a>
       <div class="overview">
         <section class="fresh panel" aria-labelledby="fresh-title">
           <div class="row">
@@ -103,26 +103,27 @@
           </figure>
           <ol class="progress-steps" id="progress-steps">
             <li class="step-event"><strong>77 <span>/ 87</span></strong><b>Returned together on one known event</b><span>Four providers in one joined run, six diagnostic packets. Their numbers are unchecked.</span></li>
-            <li class="step-first"><strong>44 <span>of the 77</span></strong><b>The first groups again</b><span>Two groups of 36 and 8 graphs. The first joined run returned only these.</span></li>
-            <li class="step-added"><strong>33 <span>of the 77</span></strong><b>New in this run</b><span>Groups of 14, 11 and 8 graphs from the other three providers.</span></li>
+            <li class="step-first"><strong>44 <span>of the 77</span></strong><b>The first groups again</b><span>Driver report. Two groups of 36 and 8 graphs. The first joined run, 18 Dec 2026, 23:37 UTC, returned only these on the same public event.</span></li>
+            <li class="step-added"><strong>33 <span>of the 77</span></strong><b>New in this run</b><span>Driver report. Groups of 14, 11 and 8 graphs from the other three providers.</span></li>
             <li class="step-gap"><strong>10 <span>/ 87</span></strong><b>Need live producers</b><span><a href="#setup">Six triangle and four pentabubble graphs</a></span></li>
           </ol>
           <dl class="progress-facts">
             <div><dt>What the new run shows</dt><dd>All 17 protocol steps were acknowledged. Each packet holds five ε orders. These 77 are counted once and include the 44. No partial sum was formed.</dd></div>
             <div><dt>Still needed for a complete quark result</dt><dd><ul class="progress-missing">
-              <li><span class="state open">Open</span><span>Live producers at changing momenta for the 10 graphs</span></li>
+              <li><span class="state open">Open</span><span>Live producers at changing momenta for the 10 graphs, six triangles and four pentabubbles</span></li>
+              <li><span class="state open">Pending</span><span>Independent check of the six returned packets and physical validation of their coefficients</span></li>
               <li><span class="state open">Pending</span><span>The same run at changed momenta</span></li>
               <li><span class="state open">Pending</span><span>Lower orders and one-loop squares on the same event</span></li>
               <li><span class="state open">Pending</span><span>Final checks of uncertainty, renormalization, poles and finite terms</span></li>
               <li><span class="state unknown">Unverified</span><span>General gg coverage of 443 graphs</span></li>
             </ul></dd></div>
-            <div><dt>Next decisive test</dt><dd>Repeat the joined run with changed momenta and connect the two missing groups.</dd></div>
+            <div><dt>Next decisive test</dt><dd>Repeat the joined run at changed momenta, keep the exact returned packets and check them independently, first against a second one-loop provider.</dd></div>
           </dl>
           <details class="progress-more" id="progress-notes">
             <summary>Notes on the newest checks <span>· to 19 Dec 2026, 02:39 UTC</span></summary>
-            <p><b>Joined run on 19 Dec.</b> One process ran from 02:33 to 02:35 UTC on a known public event used in earlier tests. By provider the groups held 36 and 8, 8 and 6, 11, and 8 graphs, with 77 distinct graph IDs. These are observations from the driver. The two missing groups were not requested by this driver, and lower orders were not part of this run. No reference or physical accuracy was checked.</p>
+            <p><b>Joined run on 19 Dec.</b> One process ran from 02:33 to 02:35 UTC on the same known public event as the first joined run. By provider the groups held 36 and 8, 8 and 6, 11, and 8 graphs, with 77 distinct graph IDs. These are observations from the driver. The two missing groups were not requested by this driver, and lower orders were not part of this run. No reference or physical accuracy was checked.</p>
             <p><b>Repair.</b> An earlier attempt was stopped after a missing return record and delivered no packets. The return now goes through the actual callback.</p>
-            <p><b>First joined run on 18 Dec.</b> The first two groups returned all orders from ε⁻⁴ to ε⁰. The run then stopped as planned. It connected only its first group, and its next group holds 14 top-line and top-side graphs. Those 14 returned in the 19 Dec run. No subtotal was formed.</p>
+            <p><b>First joined run on 18 Dec.</b> On the same public event, the first two groups returned all orders from ε⁻⁴ to ε⁰. The run then stopped as planned. It connected only its first group, and its next group holds 14 top-line and top-side graphs. Those 14 returned in the 19 Dec run. No subtotal was formed.</p>
             <p><b>Packet match.</b> The 11-graph packet came out byte for byte identical when built alone and inside the joined driver. This confirms one build case and checks no numbers. It holds five ε orders in 2,915 bytes. Both builds matched for one case on a different input. A separate check rebuilt the committed event and the captured packets. There is no separate numerical reference and no independent attestation of the draw. The standalone and joined builds each ran once on one core with a helper thread, in 17.27 s and 17.37 s wall time. These times stand alone and are not compared or added to any other measurement. This check is not counted in either joined run. The precision question for the 11-graph group remains open.</p>
             <p><b>Triangles.</b> The generator recognized the six directed triangle structures without calculating their coefficients. Their physical signs are not inferred.</p>
             <p><b>Steps toward the 10 producers.</b> Separate exact tests on the input kinematics of two examples and of one reduced pentabubble sector. They add no physical graph.</p>
@@ -222,16 +223,27 @@
           <summary>Joined diagnostic run with all 77 graphs <span>· q q̄ nₗ¹ · one event</span></summary>
           <p>One process for the full 77-graph run on one known event, 19 Dec 2026, 02:33 to 02:35 UTC. A diagnostic run that includes observation and waiting.</p>
           <div class="time-pair">
-            <div><small>Wall</small><strong>146.9 s</strong></div>
+            <div><small>Wall · whole runner with setup and checks</small><strong>146.9 s</strong></div>
+            <div><small>Target process · start to exit</small><strong>141.9 s</strong></div>
             <div><small>CPU · target process</small><strong>139.4 s</strong></div>
             <div><small>Highest sampled RSS</small><strong>231,280 KiB</strong><small>about 226 MiB · sampled, not a kernel peak</small></div>
+            <div><small>Peak RSS · reported by the kernel</small><strong>235,808 KiB</strong><small>about 230 MiB · target process</small></div>
             <div><small>Threads and child processes</small><strong>2 peak · 0</strong></div>
           </div>
-          <p>The runner separately reported about 122.1 s of CPU for polling outside the target. It is not included above. Builds, separate launches and earlier runs are also excluded. No time per graph, reduction cost or full amplitude estimate follows. The first run below used a different event, code and amount of work, so no gain can be stated.</p>
+          <p>The runner separately reported about 122.1 s of CPU for polling outside the target. It is not included above. These figures overlap and cannot be added. Builds, separate launches and earlier runs are also excluded. No time per graph, reduction cost or full amplitude estimate follows.</p>
+          <p>Four time intervals around the providers, measured between the observer’s records. Each includes the observer handshakes. There is no CPU split by group.</p>
+          <div class="time-pair">
+            <div><small>44 graphs · groups of 36 and 8</small><strong>0.844 s</strong></div>
+            <div><small>14 graphs · groups of 8 and 6</small><strong>95.438 s</strong></div>
+            <div><small>11 graphs · one group</small><strong>17.234 s</strong></div>
+            <div><small>8 graphs · one group</small><strong>28.374 s</strong></div>
+          </div>
+          <p>A separate read-only check on 19 Dec 2026, 03:05 UTC confirmed the six diagnostic records with all 77 graph IDs on this same public event. The start-to-exit time, the interval times and the kernel figure come from that check. It checked structure only and validates no numbers. The original provider return bytes were not kept, only their hashes and the parsed fields, so no separate program has checked each raw return yet.</p>
+          <p>The first run below, 18 Dec 2026, 23:37 UTC, used the same public event with different code and much less work, only its first two groups. Both runs are diagnostic, so no gain can be stated.</p>
         </details>
         <details class="notes" id="engineering-timing">
           <summary>First engineering run at changing momenta <span>· 18 Dec · two groups · one core</span></summary>
-          <p>One cold run on a known public event, 18 Dec 2026, 23:37 UTC. Development build without debug information.</p>
+          <p>One cold run on the same known public event as the 19 Dec joined run, 18 Dec 2026, 23:37 UTC. Development build without debug information.</p>
           <div class="time-pair">
             <div><small>Wall · spawn to exit</small><strong>1.947 s</strong></div>
             <div><small>CPU · user 1.799 s + system 0.054 s</small><strong>1.853 s</strong></div>
@@ -265,7 +277,7 @@
         </details>
         <details class="notes" id="solver-followup">
           <summary>Balanced follow-up <span>· revised grouped module · one core</span></summary>
-          <p>On the same triangle fixture and machine, a revised grouped module finished ahead of the original implementation in 11 of 12 blocks. The median saving was 1.18 s wall out of the original 17.33 s median for that five-leg diagnostic including its checks. Peak memory was 11.5 MiB higher. All 3,930 projected records matched after three search counters were set aside.</p>
+          <p>On the same triangle fixture and machine, a revised grouped module finished ahead of the original implementation in 11 of 12 blocks. The median saving was 1.18 s wall out of the original 17.33 s median for that five-leg diagnostic including its checks. Peak memory was 11.5 MiB higher. That figure is the median of the 12 differences in peak memory within each block, not a difference between two medians. All 3,930 projected records matched after three search counters were set aside.</p>
           <p>Compared with the first grouped module it used about 90 MiB less peak memory and ran 18 more controls, for about 0.31 s more wall and CPU. This is no native RustRed whole-program benchmark and no full event. It is separate from the fixed-order runs above.</p>
         </details>
       </section>
