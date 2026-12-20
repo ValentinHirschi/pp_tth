@@ -179,7 +179,7 @@ class EngineeringProgress(unittest.TestCase):
             self.assertNotIn(total, self.progress + " " + self.jump + " " + self.joined_cost)
         self.assertNotRegex(self.progress + self.jump + self.timing + self.example + self.solver + self.joined_cost,
                             r"\d\s*%|percent|complete(?:d|ness)? share")
-        # One common denominator of 87 split into three disjoint segments.
+        # One common denominator of 87 split into four disjoint segments.
         self.assertIn('<span class="nest-first"></span><span class="nest-added"></span><span class="nest-penta"></span>'
                       '<span class="nest-gap"></span>', self.html)
         self.assertIn("out of 87", self.figure)
@@ -187,7 +187,7 @@ class EngineeringProgress(unittest.TestCase):
         for phrase in ("Out of 87 quark graphs", "44 returned in the first joined run at event A",
                        "33 more returned in the later runs",
                        "4 pentabubble graphs returned from stored values in the runs with five suppliers",
-                       "The same 81 returned together at each of two known events, A and B, and are counted once",
+                       "The same 81 returned together at each of two known events, A and B, and are counted once. Diagnostic only.",
                        "6 triangle graphs are still missing"):
             self.assertIn(phrase, label)
         css = (ROOT / "dashboard.css").read_text()
@@ -195,6 +195,11 @@ class EngineeringProgress(unittest.TestCase):
                   for name in ("first", "added", "penta", "gap")}
         self.assertEqual(flexes, {"first": 44, "added": 33, "penta": 4, "gap": 6})
         self.assertEqual(sum(flexes.values()), 87)
+
+    def test_snapshot_date_and_pole_scope_are_visible(self):
+        card = self.html.split('id="fresh-title"', 1)[1].split('id="held"', 1)[0]
+        self.assertIn('Science snapshot · <time datetime="2026-12-18T04:37Z">18 Dec 2026, 04:37 UTC</time>', card)
+        self.assertIn("Leading poles of the 81 · diagnostic only", self.notes)
 
     def test_named_scopes_keep_fixed_event_and_channels_apart(self):
         for phrase in ("530 / 530", "one fixed 500 GeV event", "87 quark and 443 gluon graphs",
