@@ -16,7 +16,7 @@ export async function checkPage() {
   };
   const fits = name => {
     const elems = all(".wrap, #theme, #theme label, .route, .step, .component, .sample-table, .matrix, .family-card, .gap, " +
-      ".overview, .fresh, .fixed, .brief, .progress-jump, .progress, .progress-steps, .progress-facts, #progress-limits, #grouping-correction, #triangle-poles, #shifted-poles, #engineering-summary, #progress-notes, #correction-link, #failed-link, #family-timing, #joined-timing, #engineering-timing, #reduction-example, #solver-example, #solver-followup, " +
+      ".overview, .fresh, .fixed, .brief, .progress-jump, .progress, .progress-steps, .progress-facts, #progress-limits, #grouping-correction, #triangle-poles, #shifted-poles, #engineering-summary, #corrected-poles, #engineering-details, #progress-notes, #correction-link, #failed-link, #corrected-link, #family-timing, #grouped-timing, #joined-timing, #engineering-timing, #reduction-example, #solver-example, #solver-followup, " +
       ".clocks, .point-table, #point-source, #filters, #bars, .coverage-link, #detail, .detail-part, .dialog-main");
     const overflow = elems.filter(e => e.offsetWidth && e.scrollWidth > e.clientWidth + 2);
     check(document.documentElement.scrollWidth <= innerWidth + 1 && !overflow.length,
@@ -149,6 +149,34 @@ export async function checkPage() {
     text("#correction-link").startsWith("Correction to how the 81 were computed") &&
     all("#progress-steps strong").map(e => e.textContent.trim()).join() === "81 / 87,77 of the 81,4 of the 81,6 / 87",
     "Grouping correction and failed test");
+  // v99: the separate corrected pole test follows the failure as its own conditional section, linked from the top. The
+  // failure keeps its full text and the grouped review details sit with the timing disclosures.
+  one("#engineering-details").open = true;
+  one("#grouped-timing").open = true;
+  const corrected = one("#corrected-link");
+  check(corrected.hash === "#corrected-poles" && corrected.offsetHeight >= 44 && corrected.getBoundingClientRect().left >= 0 &&
+    one("#failed-link").compareDocumentPosition(corrected) === Node.DOCUMENT_POSITION_FOLLOWING &&
+    corrected.compareDocumentPosition(one("#fresh-title")) === Node.DOCUMENT_POSITION_FOLLOWING &&
+    text("#corrected-link") === "Separate corrected pole test · conditional · 20 Dec 2026 ↓" &&
+    one("#shifted-poles").compareDocumentPosition(one("#corrected-poles")) === Node.DOCUMENT_POSITION_FOLLOWING &&
+    one("#corrected-poles").compareDocumentPosition(one("#engineering-summary")) === Node.DOCUMENT_POSITION_FOLLOWING &&
+    one("#corrected-poles").offsetHeight > 0 && one("#corrected-poles").offsetWidth === one("#shifted-poles").offsetWidth &&
+    text("#corrected-poles-title") === "Separate corrected pole test · 20 Dec 2026, 14:27 UTC Conditional" &&
+    text("#corrected-poles").includes("All eight signed parts agreed within one combined allowance, and so also within three.") &&
+    text("#corrected-poles").includes("leaves the earlier failure on record") &&
+    all("#corrected-poles-facts li").length === 4 && all("#corrected-poles-conditions li").length === 5 &&
+    all("#corrected-poles li").every(e => e.offsetHeight > 0) &&
+    text("#shifted-poles-title") === "Pole test at a changed energy · 20 Dec 2026, 13:11 UTC Failed" &&
+    all("#shifted-poles-review li").length === 5 && text("#shifted-poles").includes("After the test · to 20 Dec 2026, 14:16 UTC") &&
+    text("#engineering-summary-title") === "Engineering summary · to 20 Dec 2026, 16:34 UTC" &&
+    text("#engineering-summary").includes("An independent review completed on 20 Dec 2026, 16:32 UTC, and the error question stays open.") &&
+    !text("#engineering-summary").includes("Independent checks are pending.") &&
+    one("#engineering-details").offsetHeight > 0 && one("#grouped-timing").offsetHeight > 0 &&
+    text("#grouped-timing").includes("74.53 s wall") && text("#grouped-timing").includes("2.61 default reported uncertainties") &&
+    one("#family-timing").compareDocumentPosition(one("#grouped-timing")) === Node.DOCUMENT_POSITION_FOLLOWING &&
+    jump.getAttribute("aria-label").includes("A separate corrected pole test at the same energy passed conditionally on 20 Dec 2026, 14:27 UTC.") &&
+    all("#progress-steps strong").map(e => e.textContent.trim()).join() === "81 / 87,77 of the 81,4 of the 81,6 / 87",
+    "Separate corrected pole test");
   check(text("#joined-timing").includes("146.9 s") && text("#joined-timing").includes("231,280 KiB") &&
     text("#joined-timing").includes("sampled, not a kernel peak") &&
     ["141.9 s", "235,808 KiB", "0.844 s", "95.438 s", "17.234 s", "28.374 s", "same public event with different code"]
@@ -321,14 +349,38 @@ if (typeof document === "undefined") {
       "All 204 of 204 complex comparisons agreed using the same master values.", "178.69 s elapsed on one core",
       "3160 s wall and 38,577 CPU-s", "No complete timing exists for the whole channel.", "7,764 s wall and 171,160 CPU-s",
       "median of 1.683 s and the reference path 2.869 s"].every(v => page.split(v).length === 2));
-    // v98: 13:46 stays only on the linked timing details and the engineering summary moves to the 14:16 cutoff.
-    assert.ok(["20 Dec 2026, 13:11 UTC", "20 Dec 2026, 13:15 UTC", "20 Dec 2026, 14:16 UTC"].every(v => page.split(v).length === 4) &&
+    // v98: 13:46 stays only on the linked timing details. v99: the engineering summary moves to the fixed 16:34 cutoff, the
+    // failed test keeps its 14:16 review list, the corrected test carries 14:27 and the grouped review 16:32.
+    assert.ok(["20 Dec 2026, 13:11 UTC", "20 Dec 2026, 13:15 UTC", "20 Dec 2026, 14:27 UTC", "20 Dec 2026, 16:34 UTC"]
+        .every(v => page.split(v).length === 4) &&
+      page.split("20 Dec 2026, 14:16 UTC").length === 3 && page.split("20 Dec 2026, 16:32 UTC").length === 3 &&
       page.split("20 Dec 2026, 13:46 UTC").length === 2 &&
-      !/20 Dec 2026, (?:13:(?:4[7-9]|5\d)|14:(?:0\d|1[0-57-9]|[2-5]\d)|1[5-9]:\d\d|2[0-3]:\d\d)/.test(page) &&
+      !/20 Dec 2026, (?:13:(?:4[7-9]|5\d)|14:(?:0\d|1[0-57-9]|2[0-68-9]|[3-5]\d)|15:\d\d|16:(?:[0-2]\d|3[0135-9]|[45]\d)|1[7-9]:\d\d|2[0-3]:\d\d)/.test(page) &&
       !/\b(?:q11|topline8|mm5\d|hh1\d|a49r1|a49d1|a49d5|pp2[58])\b/.test(page));
     assert.ok(!page.includes("One-loop square at the changed energy") && !page.includes("last board report") &&
       !page.includes("at 24 threads") && !page.includes("in progress") && !page.includes("Correction and failed pole test"));
     assert.ok(/\.correction-link \+ \.correction-link \{ display: flex; width: fit-content; margin: 0 0 8px; \}/.test(css));
+    // v99: one separate conditional corrected test after the failure, a third top link, the grouped review details after the
+    // older timing and no stale pending statement for the eleven. The failure, its review list and the 81 are unchanged.
+    assert.ok(page.indexOf('id="shifted-poles"') < page.indexOf('id="corrected-poles"') &&
+      page.indexOf('id="corrected-poles"') < page.indexOf('id="engineering-summary"') &&
+      page.indexOf('id="failed-link"') < page.indexOf('id="corrected-link"') &&
+      page.indexOf('id="corrected-link"') < page.indexOf('id="fresh-title"') &&
+      page.includes('class="correction-link" id="corrected-link" href="#corrected-poles"') &&
+      page.indexOf('id="family-timing"') < page.indexOf('id="grouped-timing"') &&
+      page.indexOf('id="grouped-timing"') < page.indexOf('id="graphs"'));
+    assert.ok(["All eight signed parts agreed within one combined allowance, and so also within three.",
+      "Putting back the old single mass factor reproduces all three failures.", "The failed result stands.",
+      "It was not blind and the earlier failure stands.", "The prediction and the triangle calculation depend on shared inputs.",
+      "with empirical and incomplete error estimates", "An independent review completed on 20 Dec 2026, 16:32 UTC",
+      "this near-roundoff uncertainty is no bound", "The structural zeros assume finite subtracted integrals.",
+      "Its record labels 494.639 s as the coefficient stage.", "so it fixes no physical sign",
+      "It refuses the unbound triangle role.", "These still block that version.", "Scope and count are unchanged.",
+      "That share is no fraction of the signed contribution or of the whole channel.", "No finite result follows."]
+      .every(v => page.split(v).length === 2));
+    assert.ok(!page.includes("Independent checks are pending.") && !page.includes("Independent checks of the replacement for the eleven are pending") &&
+      !page.includes("Engineering summary · to 20 Dec 2026, 14:16 UTC") && !/\barchive\b/i.test(page) &&
+      !/\b(?:aa\d+|hh2\d|a49d\d+|a49r2|pp3\d|triangle6|penta4)\b/i.test(page));
     assert.ok(/\.pole-check\.pole-failed, \.pole-check\.pole-correction \{ border-left: 4px solid var\(--refusal\); \}/.test(css) &&
       /\.correction-link \{[^}]*min-height: 44px/.test(css));
     assert.ok(["149.9 s", "151.9 s", "141.7 s", "143.0 s", "37,438 s", "74,783 s"].every(v => page.split(v).length === 2));
