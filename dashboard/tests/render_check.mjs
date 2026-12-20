@@ -16,7 +16,7 @@ export async function checkPage() {
   };
   const fits = name => {
     const elems = all(".wrap, #theme, #theme label, .route, .step, .component, .sample-table, .matrix, .family-card, .gap, " +
-      ".overview, .fresh, .fixed, .brief, .progress-jump, .progress, .progress-steps, .progress-facts, #progress-limits, #triangle-poles, #progress-notes, #joined-timing, #engineering-timing, #reduction-example, #solver-example, #solver-followup, " +
+      ".overview, .fresh, .fixed, .brief, .progress-jump, .progress, .progress-steps, .progress-facts, #progress-limits, #grouping-correction, #triangle-poles, #shifted-poles, #engineering-summary, #progress-notes, #correction-link, #family-timing, #joined-timing, #engineering-timing, #reduction-example, #solver-example, #solver-followup, " +
       ".clocks, .point-table, #point-source, #filters, #bars, .coverage-link, #detail, .detail-part, .dialog-main");
     const overflow = elems.filter(e => e.offsetWidth && e.scrollWidth > e.clientWidth + 2);
     check(document.documentElement.scrollWidth <= innerWidth + 1 && !overflow.length,
@@ -73,6 +73,7 @@ export async function checkPage() {
   one("#reduction-example").open = true;
   one("#solver-example").open = true;
   one("#solver-followup").open = true;
+  one("#family-timing").open = true;
   one("#progress-notes").open = true;
   const jump = one("#progress-jump");
   check(jump.hash === "#progress" && jump.offsetHeight >= 44 && jump.getBoundingClientRect().top + scrollY + jump.offsetHeight <= 800 &&
@@ -115,6 +116,29 @@ export async function checkPage() {
     text("#progress-time") === "Engineering evidence · 20 Dec 2026, 06:35 UTC" && !text("#progress-jump").includes("Triangle") &&
     !text("#progress").includes("Neither has run yet"),
     "Triangle pole check");
+  // The grouping correction sits next to the counts and is linked from the top. The failed changed-energy test is
+  // as prominent as the A and B check. The engineering summary keeps its scopes. No count changes.
+  const link = one("#correction-link");
+  check(link.hash === "#grouping-correction" && link.offsetHeight >= 44 &&
+    link.getBoundingClientRect().top + scrollY + link.offsetHeight <= 860 &&
+    text("#progress-jump").includes("Correction · 19 of the 81 integrated graph by graph · pole test at a changed energy failed · count unchanged") &&
+    jump.getAttribute("aria-label").includes("A pole test at a changed collision energy failed on 20 Dec 2026, 13:11 UTC.") &&
+    jump.getAttribute("aria-label").includes("The count stays at 81.") &&
+    one("#progress-steps").compareDocumentPosition(one("#grouping-correction")) === Node.DOCUMENT_POSITION_FOLLOWING &&
+    one("#grouping-correction").compareDocumentPosition(one("#progress-limits")) === Node.DOCUMENT_POSITION_FOLLOWING &&
+    one("#triangle-poles").compareDocumentPosition(one("#shifted-poles")) === Node.DOCUMENT_POSITION_FOLLOWING &&
+    one("#shifted-poles").compareDocumentPosition(one("#engineering-summary")) === Node.DOCUMENT_POSITION_FOLLOWING &&
+    one("#engineering-summary").compareDocumentPosition(one("#progress-notes")) === Node.DOCUMENT_POSITION_FOLLOWING &&
+    ["#grouping-correction", "#shifted-poles", "#engineering-summary"].every(s => one(s).offsetHeight > 0) &&
+    one("#shifted-poles").offsetWidth === one("#triangle-poles").offsetWidth &&
+    text("#shifted-poles-title") === "Pole test at a changed energy · 20 Dec 2026, 13:11 UTC Failed" &&
+    text("#shifted-poles").includes("All three sensitive comparisons failed, even at three times the combined error estimate.") &&
+    all("#shifted-poles-review li").length === 4 && all("#shifted-poles-review li").every(e => e.offsetHeight > 0) &&
+    text("#grouping-correction").includes("19 of the 81 were integrated separately") &&
+    text("#engineering-summary").includes("178.69 s elapsed on one core") &&
+    text("#family-timing").includes("7,764 s wall and 171,160 CPU-s at 24 threads") &&
+    all("#progress-steps strong").map(e => e.textContent.trim()).join() === "81 / 87,77 of the 81,4 of the 81,6 / 87",
+    "Grouping correction and failed test");
   check(text("#joined-timing").includes("146.9 s") && text("#joined-timing").includes("231,280 KiB") &&
     text("#joined-timing").includes("sampled, not a kernel peak") &&
     ["141.9 s", "235,808 KiB", "0.844 s", "95.438 s", "17.234 s", "28.374 s", "same public event with different code"]
@@ -268,6 +292,26 @@ if (typeof document === "undefined") {
     assert.ok(page.split("20 Dec 2026, 11:38 UTC").length === 3 && !page.includes("Neither has run yet") &&
       !page.includes("No triangle result exists at a real event") && !/\b87 (?:of|\/) 87\b|\d\s*%/.test(page));
     assert.ok(/\.pole-check \{[^}]*var\(--info\)/.test(css) && /@media \(forced-colors: active\)[^@]*\.pole-check/.test(css));
+    // v97: the correction follows the counts, the failed changed-energy test follows the A and B check, and the summary
+    // and linked details keep their scopes. The 81 is unchanged and the top links to the correction.
+    assert.ok(page.indexOf('id="progress-steps"') < page.indexOf('id="grouping-correction"') &&
+      page.indexOf('id="grouping-correction"') < page.indexOf('id="progress-limits"') &&
+      page.indexOf('id="triangle-poles"') < page.indexOf('id="shifted-poles"') &&
+      page.indexOf('id="shifted-poles"') < page.indexOf('id="engineering-summary"') &&
+      page.indexOf('id="engineering-summary"') < page.indexOf('id="progress-notes"') &&
+      page.indexOf('id="progress-jump"') < page.indexOf('id="correction-link"') &&
+      page.indexOf('id="correction-link"') < page.indexOf('id="fresh-title"'));
+    assert.ok(["An audit of the code found that 19 of the 81 were integrated separately.", "Count by graph, compute by family.",
+      "All three sensitive comparisons failed, even at three times the combined error estimate.",
+      "The other five were consistent with zero and gave no discrimination.", "The failed result stands.",
+      "The lower-order prediction needs no global unit adjustment.", "agreed on 18 of 18 signed parts through ε⁰",
+      "All 204 of 204 complex comparisons agreed using the same master values.", "178.69 s elapsed on one core",
+      "3160 s wall and 38,577 CPU-s", "No complete timing exists for the whole channel.", "7,764 s wall and 171,160 CPU-s",
+      "median of 1.683 s and the reference path 2.869 s"].every(v => page.split(v).length === 2));
+    assert.ok(["20 Dec 2026, 13:11 UTC", "20 Dec 2026, 13:15 UTC", "20 Dec 2026, 13:46 UTC"].every(v => page.split(v).length === 4) &&
+      !/20 Dec 2026, (?:13:(?:4[7-9]|5\d)|1[4-9]:\d\d|2[0-3]:\d\d)/.test(page) && !/\b(?:q11|topline8|mm5\d|hh1\d|a49r1|a49d1)\b/.test(page));
+    assert.ok(/\.pole-check\.pole-failed, \.pole-check\.pole-correction \{ border-left: 4px solid var\(--refusal\); \}/.test(css) &&
+      /\.correction-link \{[^}]*min-height: 44px/.test(css));
     assert.ok(["149.9 s", "151.9 s", "141.7 s", "143.0 s", "37,438 s", "74,783 s"].every(v => page.split(v).length === 2));
     assert.ok(/\.nest-penta \{ flex: 4 1 0/.test(css) && /\.nest-gap \{ flex: 6 1 0/.test(css));
     assert.ok(["153.3 s", "157.4 s", "144,844 KiB", "about 109.99 s", "2.48 s", "2.53 s"].every(v => page.split(v).length === 2));

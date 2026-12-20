@@ -267,6 +267,11 @@ nav[hidden] ~ #theme { margin-left: auto; }
 .pole-lead b { color: var(--ink); }
 .pole-check h4 { margin: 12px 0 0; font-size: .93rem; }
 .pole-facts, .pole-conditions { margin: 6px 0 0; padding-left: 1.1em; display: grid; gap: 5px; max-width: 92ch; font-size: .92rem; color: var(--secondary); }
+.pole-check.pole-failed, .pole-check.pole-correction { border-left: 4px solid var(--refusal); }
+.pole-check h3 .state { margin-left: 4px; font-size: .8rem; padding: 2px 8px; vertical-align: 2px; }
+.pole-facts b { color: var(--ink); }
+.jump-alert { flex-basis: 100%; font-size: .9rem; font-weight: 620; color: var(--refusal); }
+.correction-link { display: inline-flex; align-items: center; min-height: 44px; margin: -8px 0 8px; font-size: .93rem; font-weight: 620; color: var(--refusal); }
 .progress-jump {
   display: flex; flex-wrap: wrap; align-items: center; gap: 2px 14px; min-height: 48px; margin-bottom: 15px;
   padding: 8px 16px; border: 1px solid var(--rule); border-left: 4px solid var(--fill); border-radius: 12px;
@@ -302,11 +307,14 @@ nav[hidden] ~ #theme { margin-left: auto; }
   .progress-facts > div { padding: 11px 12px; }
   .pole-check { padding: 12px; }
   .pole-lead, .pole-what, .pole-facts, .pole-conditions { font-size: .85rem; }
+  .jump-alert { font-size: .84rem; }
+  .correction-link { margin: -4px 0 6px; font-size: .88rem; }
 }
 @media (forced-colors: active) {
   .nest, .nest span { border: 1px solid CanvasText; }
   .progress-steps li { border-left-color: CanvasText; }
   .pole-check { border-color: CanvasText; }
+  .jump-alert, .correction-link { color: LinkText; }
 }
 .block { margin-top: 46px; }
 #results { margin-top: 33px; }
