@@ -26,6 +26,10 @@ AFTER_V99_CUTOFF = r"20 Dec 2026, (?:13:(?:4[7-9]|5\d)|14:(?:0\d|1[0-57-9]|2[0-6
 # panel dates and its heading, and the engineering update cutoff 17:23 in the panel dates, its heading and its details.
 V100_STAMPS = dict(V99_STAMPS, **{"20 Dec 2026, 17:07 UTC": 3, "20 Dec 2026, 17:23 UTC": 3})
 AFTER_V100_CUTOFF = r"20 Dec 2026, (?:13:(?:4[7-9]|5\d)|14:(?:0\d|1[0-57-9]|2[0-68-9]|[3-5]\d)|15:\d\d|16:(?:[0-2]\d|3[0135-9]|[45]\d)|17:(?:0[0-68-9]|1\d|2[0-24-9]|[3-5]\d)|1[89]:\d\d|2[0-3]:\d\d)"
+# v101 dated statements. The v100 set keeps its counts. The implementation checks carry the 18:54 evidence cutoff in the
+# panel dates, their heading and their supporting details. Nothing else after 17:23 and nothing after 18:54 may appear.
+V101_STAMPS = dict(V100_STAMPS, **{"20 Dec 2026, 18:54 UTC": 3})
+AFTER_V101_CUTOFF = r"20 Dec 2026, (?:13:(?:4[7-9]|5\d)|14:(?:0\d|1[0-57-9]|2[0-68-9]|[3-5]\d)|15:\d\d|16:(?:[0-2]\d|3[0135-9]|[45]\d)|17:(?:0[0-68-9]|1\d|2[0-24-9]|[3-5]\d)|18:(?:[0-4]\d|5[0-35-9])|19:\d\d|2[0-3]:\d\d)"
 
 
 class Sections(HTMLParser):
@@ -163,14 +167,15 @@ class EngineeringProgress(unittest.TestCase):
         # at 14:16 and, since v99, the separate corrected pole test at 14:27, the independent review of the eleven grouped
         # graphs at 16:32 and the engineering summary cutoff at 16:34, each a fixed number of times. The failed test keeps
         # its 14:16 review list. Since v100 the grouped offline check carries 17:07 and the engineering update its 17:23
-        # cutoff. No other later time and nothing after 17:23 may appear.
+        # cutoff. Since v101 the implementation checks carry their 18:54 cutoff. No other later time and nothing after
+        # 18:54 may appear.
         self.assertEqual(self.html.count("20 Dec 2026, 11:38 UTC"), 2)
         rest = self.html.replace("20 Dec 2026, 11:38 UTC", "")
-        for stamp, count in V100_STAMPS.items():
+        for stamp, count in V101_STAMPS.items():
             self.assertEqual(self.html.count(stamp), count, stamp)
             rest = rest.replace(stamp, "")
         self.assertNotRegex(rest, r"20 Dec 2026, (?:0[7-9]|1\d|2[0-3]):\d\d|20 Dec 2026, 06:(?:3[6-9]|[45]\d)")
-        self.assertNotRegex(self.html, AFTER_V100_CUTOFF)
+        self.assertNotRegex(self.html, AFTER_V101_CUTOFF)
 
     def test_nested_counts_are_never_added(self):
         steps = re.findall(r"<li class=\"step-(\w+)\"><strong>(\d+) <span>([^<]+)</span>", self.html)
@@ -467,7 +472,7 @@ class StaleV91Guard(unittest.TestCase):
         self.assertEqual(self.html.count("06:35 UTC"), 4)
         self.assertEqual(self.html.count("20 Dec 2026, 11:38 UTC"), 2)
         rest = self.html.replace("20 Dec 2026, 11:38 UTC", "")
-        for stamp, count in V100_STAMPS.items():
+        for stamp, count in V101_STAMPS.items():
             self.assertEqual(self.html.count(stamp), count, stamp)
             rest = rest.replace(stamp, "")
         self.assertNotRegex(rest, r"20 Dec 2026, (?:0[7-9]|1\d|2[0-3]):\d\d|20 Dec 2026, 06:(?:3[6-9]|[45]\d)|06:34")
@@ -638,13 +643,16 @@ class StaleV99Guard(unittest.TestCase):
                        "The eighth is the signed packet of the six triangle graphs derived from the source.",
                        "All eight signed pole components from ε⁻⁴ to ε⁻¹ agreed within the quoted errors, at one and at three times "
                        "those errors.",
-                       "Only three of the eight components change when the triangles are left out, the real part at ε⁻² and both "
-                       "parts at ε⁻¹.",
+                       # v101: the record counts components that change beyond the quoted allowance.
+                       "Only three of the eight components change beyond the quoted allowance when the triangles are left out, "
+                       "the real part at ε⁻² and both parts at ε⁻¹.",
+                       "The other five can change within that allowance and do not distinguish the triangles.",
                        "The two triangle components at ε⁻⁴, real and imaginary, are zeros only under stated conditions.",
                        "was accepted here by a strict offline check only. Its original refusal stands.",
                        "An independent reader reproduced all 75 values of the final assembly step.",
                        "On 63 of them the reported uncertainty exceeds the simple sum of the input errors"):
             self.assertIn(phrase, c)
+        self.assertNotIn("Only three of the eight components change when the triangles are left out", c)
         conds = re.findall(r"<li>([^<]+)</li>", self.html.split('id="offline-check-conditions"', 1)[1].split("</ul>", 1)[0])
         self.assertEqual(conds, [
             "It is not blind. The changed energy is the same development point as in the failed test.",
@@ -1323,10 +1331,10 @@ class StaleV97Guard(unittest.TestCase):
         self.assertEqual(self.html.count('<time datetime="2026-12-20T14:16Z">'), 0)
         self.assertIn("After the test · to 20 Dec 2026, 14:16 UTC", self.t["shifted-poles"])
         self.assertNotIn("2026-12-20T13:46Z", self.html)
-        for stamp, count in V100_STAMPS.items():
+        for stamp, count in V101_STAMPS.items():
             self.assertEqual(self.html.count(stamp), count, stamp)
         self.assertNotRegex(self.html, r"(?i)last board report|evidence cut of the|13:21")
-        self.assertNotRegex(self.html, AFTER_V100_CUTOFF)
+        self.assertNotRegex(self.html, AFTER_V101_CUTOFF)
         self.assertIn("More engineering timing · to 20 Dec 2026, 13:46 UTC · named events only", self.t["family-timing"])
 
     def test_measured_threads_keep_their_scope(self):
@@ -1545,7 +1553,7 @@ class StaleV98Guard(unittest.TestCase):
         self.assertIn("More engineering timing · to 20 Dec 2026, 13:46 UTC · named events only", self.t["family-timing"])
 
     def test_dates_are_labelled_and_nothing_after_the_cutoff(self):
-        for stamp, count in V100_STAMPS.items():
+        for stamp, count in V101_STAMPS.items():
             self.assertEqual(self.html.count(stamp), count, stamp)
         self.assertEqual(self.t["engineering-summary-title"], "Engineering summary · to 20 Dec 2026, 16:34 UTC")
         for line in ("Separate corrected pole test · 20 Dec 2026, 14:27 UTC · conditional",
@@ -1556,7 +1564,7 @@ class StaleV98Guard(unittest.TestCase):
         self.assertIn("No corrected comparison, new joint total or finite interference had been verified by 20 Dec 2026, 14:16 UTC.",
                       self.t["shifted-poles-review"])
         self.assertNotIn("Engineering summary · to 20 Dec 2026, 14:16 UTC", self.html)
-        self.assertNotRegex(self.html, AFTER_V100_CUTOFF)
+        self.assertNotRegex(self.html, AFTER_V101_CUTOFF)
         self.assertNotRegex(self.html, r"(?i)\b(?:2[1-9]|3[01]) Dec 2026\b|\b(?:tomorrow|next week|by (?:jan|feb|mar))\b")
 
     def test_plain_words_and_no_internal_codes(self):
@@ -1569,4 +1577,206 @@ class StaleV98Guard(unittest.TestCase):
                                   r"grant|claude|opus|astra|gpt)\b")
         self.assertNotRegex(text, r"\b[0-9a-f]{12,}\b|/(?:home|shared|tmp|common)/|https?:|\.rs\b|\.py\b")
         self.assertNotRegex(text, r"(?i)\b(?:will|would|expect(?:ed)? to|forecast|estimated)\b")
+        self.assertEqual(self.html.count("Claude Opus 5.5"), 3)
+
+
+class StaleV100Guard(unittest.TestCase):
+    """Fail on the v100 page and pass on the page with the implementation checks to 18:54 UTC, the three labelled triangle
+    comparisons and the clarified earlier statements."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.html = (ROOT / "index.html").read_text()
+        ids = ["progress", "progress-jump", "progress-steps", "progress-limits", "offline-check", "offline-check-later",
+               "engineering-summary", "engineering-update", "implementation-checks", "implementation-checks-title",
+               "triangle-comparisons", "triangle-comparisons-facts", "implementation-state", "implementation-next",
+               "implementation-checks-details", "shifted-poles", "corrected-poles"]
+        page = Sections(ids)
+        page.feed(cls.html)
+        cls.order, cls.attrs, cls.t = page.order, page.attrs, {k: page.joined(k) for k in ids}
+        cls.name = cls.attrs["progress-jump"]["aria-label"]
+        cls.new = cls.t["implementation-checks"]
+        cls.items = {k: re.findall(r"<li>(.*?)</li>", cls.html.split('id="%s"' % k, 1)[1].split("</ul>", 1)[0])
+                     for k in ("triangle-comparisons", "implementation-next")} if 'id="implementation-next"' in cls.html else {}
+
+    def test_implementation_checks_are_separate_dated_and_reachable(self):
+        self.assertTrue(self.new, "the implementation checks are missing")
+        self.assertEqual(self.t["implementation-checks-title"], "Implementation checks · to 20 Dec 2026, 18:54 UTC")
+        self.assertEqual(self.html.count('<time datetime="2026-12-20T18:54Z">'), 1)
+        self.assertEqual(self.attrs["implementation-checks"].get("aria-labelledby"), "implementation-checks-title")
+        self.assertIn("Implementation checks · to 20 Dec 2026, 18:54 UTC", self.t["progress"])
+        self.assertIn("Supporting checks · to 20 Dec 2026, 18:54 UTC", self.t["implementation-checks-details"])
+        self.assertIn('<details class="progress-more" id="implementation-checks-details">', self.html)
+        o = self.order.index
+        self.assertLess(o("offline-check"), o("engineering-update"))
+        self.assertLess(o("engineering-update"), o("implementation-checks"))
+        self.assertLess(o("implementation-checks"), o("progress-notes"))
+        self.assertIn("Added after the update above · engineering checks at named events · no fresh complete run · "
+                      "no graph credit · no values shown", self.new)
+        # No fifth long jump link. The existing offline link and one short internal link reach the new comparisons.
+        self.assertEqual(self.html.count('class="correction-link"'), 4)
+        self.assertEqual(self.html.count('class="progress-jump"'), 1)
+        self.assertIn('<a href="#triangle-comparisons-title">three triangle comparisons</a>', self.html)
+        self.assertIn("A later direct check of the triangle packet failed its full precision rule.", self.t["offline-check-later"])
+        self.assertLess(o("offline-check"), o("offline-check-later"))
+        self.assertLess(o("offline-check-later"), o("engineering-summary"))
+        for target in re.findall(r'href="#([\w-]+)"', self.html):
+            self.assertIn(target, self.order, target)
+
+    def test_count_of_81_keeps_its_qualifier_and_is_never_doubled(self):
+        self.assertEqual(re.findall(r"<strong>(\d+) <span>", self.html), ["81", "77", "4", "6"])
+        self.assertIn("Diagnostic only · unreleased core · stored pentabubble values · no values shown", self.t["progress-jump"])
+        self.assertIn("The same 81 of 87 quark graphs returned together at each of two known events, counted once. Diagnostic only",
+                      self.name)
+        self.assertIn("The count stays at 81 of 87 as a diagnostic with all its limits.", self.new)
+        self.assertEqual(len(re.findall(r"<li>", self.html.split('id="progress-limits"', 1)[1].split("</ul>", 1)[0])), 6)
+        # The 81 analytic zero labels of one triangle family are stated once and never read as graphs or added.
+        self.assertEqual(self.html.count("81 analytic zero labels"), 1)
+        self.assertIn("These 81 labels count zero entries and no graphs.", self.new)
+        text = self.t["progress"] + " " + self.t["progress-jump"] + " " + self.name
+        self.assertNotRegex(text, r"\b(?:85|87 of 87|88|91|100|154|158|162)\b|81 \+|\+ 81|81 × 2|2 × 81|= 81\b|\b81 =")
+        self.assertNotRegex(text, r"(?i)\b(?:8[2-7]|9\d) (?:of|/) 87\b|87 graphs (?:returned|computed|evaluated)|"
+                                  r"total (?:of|for) the 87|complete (?:quark|channel) result (?:is|was)|38 \+|\+ 41|"
+                                  r"81 (?:analytic )?zero labels? (?:of|in) (?:the )?(?:87|graphs)")
+        self.assertNotRegex(self.new, r"(?i)\b(?:graph credit (?:is|was) (?:given|earned)|new (?:graph )?count)\b")
+
+    def test_three_triangle_comparisons_have_labels_scopes_and_the_failed_rule(self):
+        items = self.items.get("triangle-comparisons", [])
+        self.assertEqual([re.match(r"<b>([^<]+)</b>", i).group(1) for i in items],
+                         ["Revised normalization check · conditional pass.",
+                          "Grouped stored-record check · within the published allowance.",
+                          "Direct precision check · failed."])
+        c = self.t["triangle-comparisons"] + " " + self.t["triangle-comparisons-facts"]
+        for phrase in ("compared the corrected triangle calculation with the earlier prediction from the 81 graphs",
+                       "It passed its conditional rule on all eight signed parts.",
+                       "compared the triangle supplier as implemented with a different prediction from the seven other groups "
+                       "plus the lower orders", "It met the published allowance on 8 of 8.",
+                       "A fresh rebuild reproduced the signed triangle packet of that supplier.",
+                       "Compared with the corrected triangle calculation, all eight differences lay within one combined allowance.",
+                       "and only two components met it", "On the other six the supplier reports the larger uncertainty.",
+                       "Only the real part at ε⁻² and both parts at ε⁻¹ can distinguish the triangle contribution in these tests.",
+                       "Two readers reproduced the verdicts of all four compared pairs from 32 component classifications.",
+                       "In a retrospective follow-up against the narrower allowance",
+                       "The supplier is not qualified.", "Its wider allowance is no precision bound",
+                       "agreement in these comparisons proves no physical sign", "The failed test of 13:11 UTC stands."):
+            self.assertIn(phrase, c)
+        self.assertNotRegex(c, r"(?i)supplier (?:is|was) (?:now )?qualified|qualified supplier|(?<!no )precision bound|"
+                               r"certif|exact zero|proves? (?:the|a) (?:physical )?sign|\d\s*%|\bpull\b|\bsigma\b|\bσ\b|\d\.\d")
+        # The old failure and the earlier conditional comparisons stay in place and in full.
+        self.assertIn("All three sensitive comparisons failed, even at three times the combined error estimate.",
+                      self.t["shifted-poles"])
+        self.assertIn("All eight signed parts agreed within one combined allowance, and so also within three.",
+                      self.t["corrected-poles"])
+        self.assertEqual(self.html.count("The failed result stands."), 1)
+        self.assertNotRegex(self.html, r"(?i)failure (?:is |was )?(?:withdrawn|reversed|superseded|resolved)|no longer fail")
+
+    def test_limits_of_real_execution_and_new_qualifications(self):
+        s = self.t["implementation-state"]
+        for phrase in (
+                "A complete fresh quark calculation at a new event still cannot run.",
+                "Real use of the combined caller stays on hold, and a direct precision check of the triangle packet failed."):
+            self.assertIn(phrase, self.new)
+        for phrase in (
+                # source-only job control and the two input gaps without their details
+                "exists in source code only", "In tests with synthetic programs the observed timeout cases and the cases where the "
+                "calling process dies now end as intended.",
+                "An independent replay found two remaining ways for the inputs actually used to differ from the inputs that were "
+                "verified.", "Real use of the combined caller stays on hold.",
+                "No graph was computed in these tests, and the earlier stopping failure stays on record.",
+                # spin algebra numerator check apart from production signs
+                "declared its expected overall sign in advance. That prediction failed on every nonzero entry.",
+                "was identified afterwards, and with it all 23,730 compared entries agreed exactly.",
+                "The failed prediction stays on record.", "This checks these numerators only.",
+                "It does not verify the signs used in production across the Born and lower orders.",
+                # deepest poles, continuation and zero labels
+                "are absent for the six triangle graphs in its specified open region, under the corrected causal prescription",
+                "It does not certify the numerical program at new inputs.",
+                "on the specified side of each threshold, under stated conditions",
+                "38 are identified by the code, two more are exact under the same conditions and 41 need cancellations",
+                "The starting table and the differential equations still need separate checks beyond the tested scope.",
+                # group of 36
+                "An exact check found no ε⁻⁴ term in any of its 24 grouped units, and no single term reaches that order.",
+                "The earlier description of a numerical cancellation at that order was inaccurate.",
+                # engine changes and the three pentabubble paths
+                "matched all 19 paired integral jobs at the original settings",
+                "gave a finite value where the older lower algorithm gave a nonfinite one",
+                "The earlier miss of the lower speed target and the separate rejection of a sparse variant stay on record.",
+                "These isolated engine checks give no single-core timing of a complete run.",
+                "The runs behind the 81 looked up pentabubble answers stored beforehand.",
+                "The later restart check recovered two real jobs.",
+                "None of them is a fresh complete pentabubble calculation inside a combined run."):
+            self.assertIn(phrase, s)
+        self.assertEqual(len(self.items.get("implementation-next", [])), 4)
+        self.assertIn("An independent recomputation of the triangle packet at higher precision with an enclosing error",
+                      self.t["implementation-next"])
+        self.assertIn("Closing the two input gaps of the combined caller before any real use", self.t["implementation-next"])
+        # The lower-side misses name their order, component and events. The stopping failure keeps its single statement.
+        self.assertIn("all in the real part of the renormalized one-loop square at ε⁻³, one at each of the four events",
+                      self.t["engineering-update"])
+        for value in ("8.1 s", "1,632", "430.1 s", "23,730"):
+            self.assertEqual(self.html.count(value), 1, value)
+        self.assertNotRegex(s, r"(?i)environment variable|\bperl\b|\bexec\b|denylist|PERL5|went away|(?:graph|graphs) computed (?:in|by) "
+                               r"(?:a |the )?synthetic|\b\d+(?:\.\d+)?\s*(?:x|×)\b|\bratio\b|\bfaster\b|\bslower\b|speed-?up|"
+                               r"extrapolat|per graph")
+
+    def test_supporting_details_keep_scope_and_units(self):
+        d = self.t["implementation-checks-details"]
+        for phrase in (
+                "tested in a separate copy of the grouped triangle coefficient stage, which ends before the master integrals are "
+                "evaluated", "went from about 416 s to about 153 s", "One paired measurement at the projected 500 GeV event went "
+                "from about 1,400 s to about 515 s", "Nine comparisons on unchanged inputs gave identical outputs once the hash of a "
+                "timing file was left out, and a tenth with a deliberately changed input differed.",
+                "The first comparison rule wrongly included that timing hash and was amended, and that miss stays on record.",
+                "The change is not in use, and these times cover this one stage on a shared machine.",
+                "left no remainder through ε⁷ under its stated assumptions",
+                "Nine source files common to both programs differ, and the starting boundary still lacks complete independent "
+                "verification.", "It gives no amplitude, no measured error and no transfer to the actual program.",
+                "four box master integrals at four events through ε¹, 64 complex cells in all",
+                "were traced to underestimated integration errors in the earlier independent route",
+                "still undercovers these integrals at the archived event", "One earlier note counted 96 cells, and that count is wrong.",
+                "This check gives no experimental evidence, no rigorous error bound and no new graph result."):
+            self.assertIn(phrase, d)
+        for value in ("about 416 s", "about 153 s", "about 1,400 s", "about 515 s", "64 complex cells"):
+            self.assertEqual(self.html.count(value), 1, value)
+            self.assertNotIn(value, self.t["implementation-state"] + self.t["engineering-update"])
+        self.assertNotRegex(self.new, r"(?i)rustred|transport (?:was|is) faster|whole event|\b\d+(?:\.\d+)?\s*(?:x|×|times)\b|"
+                                      r"\bratio\b|\bfaster\b|\bslower\b|speed-?up|binary64")
+
+    def test_earlier_statements_are_linked_and_clarified(self):
+        s = self.t["engineering-summary"]
+        self.assertIn("Only three of the eight components change beyond the quoted allowance when the triangles are left out",
+                      self.t["offline-check"])
+        self.assertNotIn("Only three of the eight components change when the triangles are left out", self.html)
+        # The dated earlier statements stay and link to the later engineering update.
+        self.assertIn("ε¹ at this energy lacks the outside check against the primary data. A later comparison with the primary "
+                      "program through ε¹ is in the engineering update of 17:23 UTC.", s)
+        self.assertIn("Five deliberately inserted errors passed its internal checks and only outside references caught them. "
+                      "Later tests that detect them are in the engineering update of 17:23 UTC.", s)
+        self.assertEqual(self.html.count('<a href="#engineering-update">engineering update of 17:23 UTC</a>'), 2)
+        self.assertIn("The archived record in this comparison comes from the project’s own earlier calculation and is no "
+                      "experimental measurement.", s)
+        self.assertIn("It covered the light-quark one-loop square, built from a separately derived light-quark loop factor and the "
+                      "Born projection, bare and renormalized from ε⁻⁴ to ε⁰", s)
+        self.assertIn("The Born projection itself came in as a shared input.", s)
+        self.assertIn("The one-loop square is a separate contribution, and these 18 comparisons do not test it.", s)
+
+    def test_dates_are_labelled_and_nothing_after_the_cutoff(self):
+        for stamp, count in V101_STAMPS.items():
+            self.assertEqual(self.html.count(stamp), count, stamp)
+        self.assertNotRegex(self.html, AFTER_V101_CUTOFF)
+        self.assertNotRegex(self.html, r"(?i)\b(?:2[1-9]|3[01]) Dec 2026\b|\b(?:tomorrow|next week|by (?:jan|feb|mar))\b")
+        self.assertEqual(self.html.count("Engineering update · to 20 Dec 2026, 17:23 UTC"), 1)
+        self.assertNotIn("20 Dec 2026, 18:54 UTC", self.t["engineering-update"] + self.t["engineering-summary"])
+
+    def test_plain_words_and_no_internal_codes(self):
+        text = " ".join((self.new, self.t["offline-check-later"], self.name))
+        self.assertNotIn(";", text)
+        self.assertNotRegex(text, r":\s")
+        self.assertNotRegex(text, r"(?i)\b(?:but|whereas|rather than|instead of|unlike|however|although|though|while|yet|despite)\b")
+        self.assertNotRegex(text, r"(?i)\b(?:aa\d+|a\d\d[dr]\d+|hh\d+|pp\d+|mm\d+|q11|q36|topline8|topside6|triangle6|penta4|"
+                                  r"joined8|tri6\w*|E_delta_s|P500|T-?prime|S0|C26|archive|json|private|receipt|task|token|ledger|"
+                                  r"grant|claude|opus|astra|gpt|ninjars|oneloopmaster|TIRust|RustRed|RustFlow|FeynKit|HEPKit)\b")
+        self.assertNotRegex(text, r"\b[0-9a-f]{12,}\b|/(?:home|shared|tmp|common)/|https?:|\.rs\b|\.py\b")
+        self.assertNotRegex(text, r"(?i)\b(?:will|would|expect(?:ed)? to|forecast|estimated|validat\w*|certified result|"
+                                  r"completion|percent)\b|\d\s*%")
         self.assertEqual(self.html.count("Claude Opus 5.5"), 3)

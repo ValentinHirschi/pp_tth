@@ -16,7 +16,7 @@ export async function checkPage() {
   };
   const fits = name => {
     const elems = all(".wrap, #theme, #theme label, .route, .step, .component, .sample-table, .matrix, .family-card, .gap, " +
-      ".overview, .fresh, .fixed, .brief, .progress-jump, .progress, .progress-steps, .progress-facts, #progress-limits, #grouping-correction, #triangle-poles, #shifted-poles, #engineering-summary, #corrected-poles, #engineering-details, #progress-notes, #correction-link, #failed-link, #corrected-link, #offline-check, #offline-link, #engineering-update, #engineering-update-details, #family-timing, #grouped-timing, #joined-timing, #engineering-timing, #reduction-example, #solver-example, #solver-followup, " +
+      ".overview, .fresh, .fixed, .brief, .progress-jump, .progress, .progress-steps, .progress-facts, #progress-limits, #grouping-correction, #triangle-poles, #shifted-poles, #engineering-summary, #corrected-poles, #engineering-details, #progress-notes, #correction-link, #failed-link, #corrected-link, #offline-check, #offline-link, #engineering-update, #engineering-update-details, #implementation-checks, #implementation-checks-details, #family-timing, #grouped-timing, #joined-timing, #engineering-timing, #reduction-example, #solver-example, #solver-followup, " +
       ".clocks, .point-table, #point-source, #filters, #bars, .coverage-link, #detail, .detail-part, .dialog-main");
     const overflow = elems.filter(e => e.offsetWidth && e.scrollWidth > e.clientWidth + 2);
     check(document.documentElement.scrollWidth <= innerWidth + 1 && !overflow.length,
@@ -201,6 +201,24 @@ export async function checkPage() {
     jump.getAttribute("aria-label").includes("It is no new run and gives no new count. The count stays at 81.") &&
     all("#progress-steps strong").map(e => e.textContent.trim()).join() === "81 / 87,77 of the 81,4 of the 81,6 / 87",
     "Grouped offline check and engineering update");
+  // v101: the implementation checks follow the engineering update with three labelled triangle comparisons. The offline
+  // check reaches them through one short internal link, no fifth top link is added and the 81 is unchanged.
+  one("#implementation-checks-details").open = true;
+  check(one("#engineering-update").compareDocumentPosition(one("#implementation-checks")) === Node.DOCUMENT_POSITION_FOLLOWING &&
+    one("#implementation-checks").compareDocumentPosition(one("#progress-notes")) === Node.DOCUMENT_POSITION_FOLLOWING &&
+    one("#implementation-checks").offsetWidth === one("#engineering-update").offsetWidth &&
+    text("#implementation-checks-title") === "Implementation checks · to 20 Dec 2026, 18:54 UTC" &&
+    all("#triangle-comparisons li").length === 3 && all("#triangle-comparisons-facts li").length === 4 &&
+    all("#implementation-state li").length === 7 && all("#implementation-next li").length === 4 &&
+    all("#implementation-checks li").every(e => e.offsetHeight > 0) &&
+    one("#implementation-checks-details").offsetHeight > 0 &&
+    one("#offline-check-later a").hash === "#triangle-comparisons-title" && one("#offline-check-later").offsetHeight > 0 &&
+    all(".correction-link").length === 4 &&
+    text("#triangle-comparisons").includes("Direct precision check · failed.") &&
+    text("#triangle-comparisons-facts").includes("The failed test of 13:11 UTC stands.") &&
+    text("#implementation-state").includes("Real use of the combined caller stays on hold.") &&
+    all("#progress-steps strong").map(e => e.textContent.trim()).join() === "81 / 87,77 of the 81,4 of the 81,6 / 87",
+    "Implementation checks");
   check(text("#joined-timing").includes("146.9 s") && text("#joined-timing").includes("231,280 KiB") &&
     text("#joined-timing").includes("sampled, not a kernel peak") &&
     ["141.9 s", "235,808 KiB", "0.844 s", "95.438 s", "17.234 s", "28.374 s", "same public event with different code"]
@@ -222,6 +240,7 @@ export async function checkPage() {
   one("#joined-timing").open = false;
   one("#solver-followup").open = false;
   one("#engineering-update-details").open = false;
+  one("#implementation-checks-details").open = false;
   for (const mode of ["gg", "other", "square", "qqbar"]) {
     click('[data-route="' + mode + '"]');
     const first = all("#route-rows .route").length;
@@ -381,7 +400,8 @@ if (typeof document === "undefined") {
       page.split("20 Dec 2026, 14:16 UTC").length === 3 && page.split("20 Dec 2026, 16:32 UTC").length === 3 &&
       page.split("20 Dec 2026, 13:46 UTC").length === 2 &&
       page.split("20 Dec 2026, 17:07 UTC").length === 4 && page.split("20 Dec 2026, 17:23 UTC").length === 4 &&
-      !/20 Dec 2026, (?:13:(?:4[7-9]|5\d)|14:(?:0\d|1[0-57-9]|2[0-68-9]|[3-5]\d)|15:\d\d|16:(?:[0-2]\d|3[0135-9]|[45]\d)|17:(?:0[0-68-9]|1\d|2[0-24-9]|[3-5]\d)|1[89]:\d\d|2[0-3]:\d\d)/.test(page) &&
+      page.split("20 Dec 2026, 18:54 UTC").length === 4 &&
+      !/20 Dec 2026, (?:13:(?:4[7-9]|5\d)|14:(?:0\d|1[0-57-9]|2[0-68-9]|[3-5]\d)|15:\d\d|16:(?:[0-2]\d|3[0135-9]|[45]\d)|17:(?:0[0-68-9]|1\d|2[0-24-9]|[3-5]\d)|18:(?:[0-4]\d|5[0-35-9])|19:\d\d|2[0-3]:\d\d)/.test(page) &&
       !/\b(?:q11|topline8|mm5\d|hh1\d|a49r1|a49d1|a49d5|pp2[58])\b/.test(page));
     assert.ok(!page.includes("One-loop square at the changed energy") && !page.includes("last board report") &&
       !page.includes("at 24 threads") && !page.includes("in progress") && !page.includes("Correction and failed pole test"));
@@ -432,6 +452,30 @@ if (typeof document === "undefined") {
     assert.ok(["153.3 s", "157.4 s", "144,844 KiB", "about 109.99 s", "2.48 s", "2.53 s"].every(v => page.split(v).length === 2));
     assert.ok(!/156\.5|99\.1|4\.468|110\.0/.test(page));
     assert.ok(!/\.progress-steps li > span a \{ min-height: 40px/.test(css));
+    // v101: implementation checks to 18:54 UTC after the engineering update, three labelled triangle comparisons, one short
+    // link from the offline check and no fifth top link. The failure, the conditional tests and the 81 stay.
+    assert.ok(page.indexOf('id="engineering-update"') < page.indexOf('id="implementation-checks"') &&
+      page.indexOf('id="implementation-checks"') < page.indexOf('id="progress-notes"') &&
+      page.indexOf('id="offline-check"') < page.indexOf('id="offline-check-later"') &&
+      page.indexOf('id="offline-check-later"') < page.indexOf('id="engineering-summary"') &&
+      page.split('class="correction-link"').length === 5 &&
+      page.includes('<a href="#triangle-comparisons-title">three triangle comparisons</a>') &&
+      !page.includes("Only three of the eight components change when the triangles are left out"));
+    assert.ok(["Revised normalization check · conditional pass.", "Grouped stored-record check · within the published allowance.",
+      "Direct precision check · failed.", "On the other six the supplier reports the larger uncertainty.",
+      "Two readers reproduced the verdicts of all four compared pairs from 32 component classifications.",
+      "The supplier is not qualified.", "The failed test of 13:11 UTC stands.", "Real use of the combined caller stays on hold.",
+      "That prediction failed on every nonzero entry.", "It does not verify the signs used in production across the Born and lower orders.",
+      "It does not certify the numerical program at new inputs.", "These 81 labels count zero entries and no graphs.",
+      "The earlier description of a numerical cancellation at that order was inaccurate.",
+      "These isolated engine checks give no single-core timing of a complete run.",
+      "The first comparison rule wrongly included that timing hash and was amended, and that miss stays on record.",
+      "One earlier note counted 96 cells, and that count is wrong.",
+      "The archived record in this comparison comes from the project’s own earlier calculation and is no experimental measurement.",
+      "The Born projection itself came in as a shared input.", "one at each of the four events",
+      "The count stays at 81 of 87 as a diagnostic with all its limits."].every(v => page.split(v).length === 2) &&
+      page.split('<a href="#engineering-update">engineering update of 17:23 UTC</a>').length === 3 &&
+      !/\b(?:rustred|binary64|faster|slower|ratio|speed-?up)\b|\b\d+(?:\.\d+)?\s*(?:×|x\b)/i.test(page.split('id="implementation-checks"')[1].split("</section>")[0]));
     assert.equal(Object.keys(data.priority).length, 2);
     // Exercise the real head script, DOM setup and selection handlers while data is still pending.
     assert.match(page, /<script src="\/dashboard\.js"><\/script>[\s\S]*<body/);
