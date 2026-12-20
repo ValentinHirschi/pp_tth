@@ -30,8 +30,10 @@ AFTER_V100_CUTOFF = r"20 Dec 2026, (?:13:(?:4[7-9]|5\d)|14:(?:0\d|1[0-57-9]|2[0-
 # panel dates, their heading and their supporting details. Nothing else after 17:23 and nothing after 18:54 may appear.
 V101_STAMPS = dict(V100_STAMPS, **{"20 Dec 2026, 18:54 UTC": 3})
 V102_STAMPS = dict(V101_STAMPS, **{"20 Dec 2026, 20:14 UTC": 4})
+V103_STAMPS = dict(V102_STAMPS, **{"20 Dec 2026, 21:44 UTC": 4})
 AFTER_V101_CUTOFF = r"20 Dec 2026, (?:13:(?:4[7-9]|5\d)|14:(?:0\d|1[0-57-9]|2[0-68-9]|[3-5]\d)|15:\d\d|16:(?:[0-2]\d|3[0135-9]|[45]\d)|17:(?:0[0-68-9]|1\d|2[0-24-9]|[3-5]\d)|18:(?:[0-4]\d|5[0-35-9])|19:\d\d|2[0-3]:\d\d)"
 AFTER_V102_CUTOFF = r"20 Dec 2026, (?:13:(?:4[7-9]|5\d)|14:(?:0\d|1[0-57-9]|2[0-68-9]|[3-5]\d)|15:\d\d|16:(?:[0-2]\d|3[0135-9]|[45]\d)|17:(?:0[0-68-9]|1\d|2[0-24-9]|[3-5]\d)|18:(?:[0-4]\d|5[0-35-9])|19:\d\d|20:(?:0\d|1[0-35-9]|[2-5]\d)|2[1-3]:\d\d)"
+AFTER_V103_CUTOFF = r"20 Dec 2026, (?:13:(?:4[7-9]|5\d)|14:(?:0\d|1[0-57-9]|2[0-68-9]|[3-5]\d)|15:\d\d|16:(?:[0-2]\d|3[0135-9]|[45]\d)|17:(?:0[0-68-9]|1\d|2[0-24-9]|[3-5]\d)|18:(?:[0-4]\d|5[0-35-9])|19:\d\d|20:(?:0\d|1[0-35-9]|[2-5]\d)|21:(?:[0-35]\d|4[0-35-9])|2[23]:\d\d)"
 
 
 class Sections(HTMLParser):
@@ -169,15 +171,16 @@ class EngineeringProgress(unittest.TestCase):
         # at 14:16 and, since v99, the separate corrected pole test at 14:27, the independent review of the eleven grouped
         # graphs at 16:32 and the engineering summary cutoff at 16:34, each a fixed number of times. The failed test keeps
         # its 14:16 review list. Since v100 the grouped offline check carries 17:07 and the engineering update its 17:23
-        # cutoff. Since v101 the implementation checks carry their 18:54 cutoff and since v102 the error propagation and
-        # run decision their 20:14 cutoff. No other later time and nothing after 20:14 may appear.
+        # cutoff. Since v101 the implementation checks carry their 18:54 cutoff, since v102 the error propagation and
+        # run decision their 20:14 cutoff and since v103 the partial run on known inputs its 21:44 cutoff. No other later
+        # time and nothing after 21:44 may appear.
         self.assertEqual(self.html.count("20 Dec 2026, 11:38 UTC"), 2)
         rest = self.html.replace("20 Dec 2026, 11:38 UTC", "")
-        for stamp, count in V102_STAMPS.items():
+        for stamp, count in V103_STAMPS.items():
             self.assertEqual(self.html.count(stamp), count, stamp)
             rest = rest.replace(stamp, "")
         self.assertNotRegex(rest, r"20 Dec 2026, (?:0[7-9]|1\d|2[0-3]):\d\d|20 Dec 2026, 06:(?:3[6-9]|[45]\d)")
-        self.assertNotRegex(self.html, AFTER_V102_CUTOFF)
+        self.assertNotRegex(self.html, AFTER_V103_CUTOFF)
 
     def test_nested_counts_are_never_added(self):
         steps = re.findall(r"<li class=\"step-(\w+)\"><strong>(\d+) <span>([^<]+)</span>", self.html)
@@ -474,7 +477,7 @@ class StaleV91Guard(unittest.TestCase):
         self.assertEqual(self.html.count("06:35 UTC"), 4)
         self.assertEqual(self.html.count("20 Dec 2026, 11:38 UTC"), 2)
         rest = self.html.replace("20 Dec 2026, 11:38 UTC", "")
-        for stamp, count in V102_STAMPS.items():
+        for stamp, count in V103_STAMPS.items():
             self.assertEqual(self.html.count(stamp), count, stamp)
             rest = rest.replace(stamp, "")
         self.assertNotRegex(rest, r"20 Dec 2026, (?:0[7-9]|1\d|2[0-3]):\d\d|20 Dec 2026, 06:(?:3[6-9]|[45]\d)|06:34")
@@ -1333,10 +1336,10 @@ class StaleV97Guard(unittest.TestCase):
         self.assertEqual(self.html.count('<time datetime="2026-12-20T14:16Z">'), 0)
         self.assertIn("After the test · to 20 Dec 2026, 14:16 UTC", self.t["shifted-poles"])
         self.assertNotIn("2026-12-20T13:46Z", self.html)
-        for stamp, count in V102_STAMPS.items():
+        for stamp, count in V103_STAMPS.items():
             self.assertEqual(self.html.count(stamp), count, stamp)
         self.assertNotRegex(self.html, r"(?i)last board report|evidence cut of the|13:21")
-        self.assertNotRegex(self.html, AFTER_V102_CUTOFF)
+        self.assertNotRegex(self.html, AFTER_V103_CUTOFF)
         self.assertIn("More engineering timing · to 20 Dec 2026, 13:46 UTC · named events only", self.t["family-timing"])
 
     def test_measured_threads_keep_their_scope(self):
@@ -1555,7 +1558,7 @@ class StaleV98Guard(unittest.TestCase):
         self.assertIn("More engineering timing · to 20 Dec 2026, 13:46 UTC · named events only", self.t["family-timing"])
 
     def test_dates_are_labelled_and_nothing_after_the_cutoff(self):
-        for stamp, count in V102_STAMPS.items():
+        for stamp, count in V103_STAMPS.items():
             self.assertEqual(self.html.count(stamp), count, stamp)
         self.assertEqual(self.t["engineering-summary-title"], "Engineering summary · to 20 Dec 2026, 16:34 UTC")
         for line in ("Separate corrected pole test · 20 Dec 2026, 14:27 UTC · conditional",
@@ -1566,7 +1569,7 @@ class StaleV98Guard(unittest.TestCase):
         self.assertIn("No corrected comparison, new joint total or finite interference had been verified by 20 Dec 2026, 14:16 UTC.",
                       self.t["shifted-poles-review"])
         self.assertNotIn("Engineering summary · to 20 Dec 2026, 14:16 UTC", self.html)
-        self.assertNotRegex(self.html, AFTER_V102_CUTOFF)
+        self.assertNotRegex(self.html, AFTER_V103_CUTOFF)
         self.assertNotRegex(self.html, r"(?i)\b(?:2[1-9]|3[01]) Dec 2026\b|\b(?:tomorrow|next week|by (?:jan|feb|mar))\b")
 
     def test_plain_words_and_no_internal_codes(self):
@@ -1765,9 +1768,9 @@ class StaleV100Guard(unittest.TestCase):
         self.assertIn("The one-loop square is a separate contribution, and these 18 comparisons do not test it.", s)
 
     def test_dates_are_labelled_and_nothing_after_the_cutoff(self):
-        for stamp, count in V102_STAMPS.items():
+        for stamp, count in V103_STAMPS.items():
             self.assertEqual(self.html.count(stamp), count, stamp)
-        self.assertNotRegex(self.html, AFTER_V102_CUTOFF)
+        self.assertNotRegex(self.html, AFTER_V103_CUTOFF)
         self.assertNotRegex(self.html, r"(?i)\b(?:2[1-9]|3[01]) Dec 2026\b|\b(?:tomorrow|next week|by (?:jan|feb|mar))\b")
         self.assertEqual(self.html.count("Engineering update · to 20 Dec 2026, 17:23 UTC"), 1)
         self.assertNotIn("20 Dec 2026, 18:54 UTC", self.t["engineering-update"] + self.t["engineering-summary"])
@@ -1969,9 +1972,9 @@ class StaleV101Guard(unittest.TestCase):
             self.assertEqual(html.count(kept), 1, kept)
 
     def test_dates_are_labelled_and_nothing_after_the_cutoff(self):
-        for stamp, count in V102_STAMPS.items():
+        for stamp, count in V103_STAMPS.items():
             self.assertEqual(self.html.count(stamp), count, stamp)
-        self.assertNotRegex(self.html, AFTER_V102_CUTOFF)
+        self.assertNotRegex(self.html, AFTER_V103_CUTOFF)
         self.assertNotRegex(self.html, r"(?i)\b(?:2[1-9]|3[01]) Dec 2026\b|\b(?:tomorrow|next week|by (?:jan|feb|mar))\b")
         self.assertNotIn("20:14", self.t["implementation-checks"] + self.t["offline-check"])
         self.assertEqual(self.html.count("20 Dec 2026, 18:54 UTC"), 3)
@@ -2003,3 +2006,266 @@ class StaleV101Guard(unittest.TestCase):
         old = old.replace("<b>Direct check · failed.</b> ", "").replace(" · direct check failed", "")
         self.assertNotIn('id="error-propagation"', old)
         self.assertTrue(v102_problems(old))
+
+
+V103_PHRASES = {
+    "partial-answer": (
+        "Partial run on known inputs · to 20 Dec 2026, 21:44 UTC.",
+        "Seven of eight graph groups ran on one CPU at known events.",
+        "The four pentabubble graphs were left out on purpose, so no complete sum exists and a complete fresh quark calculation on "
+        "one CPU has no measured time.",
+        "The run decision of 20:14 UTC is separate and refused a fresh run.",
+        "The diagnostic 81 of 87 is unchanged."),
+    "partial-execution": (
+        "Added after the run decision · separate test at known events · seven of eight groups · no complete sum · no graph credit · "
+        "no values shown",
+        "The four pentabubble graphs were left out on purpose, and the core then refused to form a sum.",
+        "No complete sum exists, and a complete fresh quark calculation on one CPU has no measured time.",
+        "This test had its own earlier assignment and reported after the run decision.",
+        "That decision refused the proposed fresh run and selected no input.",
+        "The count of 81 stays a diagnostic with all its limits."),
+    "partial-intake": (
+        "The seven groups span 83 of the 87 quark graph identities, one identity for each graph.",
+        "The reader counted 83 on all three calls.",
+        "The caller accepted 83 at the shifted energy, 77 at the projected 500 GeV event and 83 again on returning to the shifted energy.",
+        "Each accepted packet is a candidate and none is shown.",
+        "Six triangles at 500 GeV · rejected.",
+        "They finished and returned a readable record. The caller then rejected it because two leading uncertainties were missing.",
+        "At 500 GeV it needed one refinement step before the caller accepted it.",
+        "Lower orders · strict check failed.", "passed 37 internal checks",
+        "Their acceptance rests on a parser that reads the record format.",
+        "so this parser success can not count as a strict pass",
+        "Corrected uncertainty label.",
+        "The bare one-loop square at order ε⁻¹ is real, and its value matched the earlier record at the shifted energy.",
+        "One reported uncertainty differed from that record by one last binary digit, and that still fails strict equality.",
+        "A later review corrected the earlier label of this entry to an uncertainty.", "The original failure stands.",
+        "A two-file correction of the lower program did not remove this variation.",
+        "This is no new checked count of 83. It adds nothing to the earlier 81 and replaces none of it."),
+    "partial-times": (
+        "About 1,053 s at the shifted energy, about 2,305 s at the projected 500 GeV event and about 769 s on returning to the "
+        "shifted energy.",
+        "The repeat returned records identical byte for byte to the first call.",
+        "These are elapsed wall times per call with the licensed launcher.",
+        "The first attempt failed because the licence notice of a library entered the output.",
+        "about 642 CPU seconds over the three calls on the same CPU, so the call times include that contention",
+        "CPU times are not added to the elapsed times.",
+        "Construction and loading of the caller took under one second.",
+        "The earlier engineering estimates and the setup times of separate suppliers on this page are different quantities.",
+        "direct CPU-affinity records for every child process as well as the parent, all on one CPU",
+        "Child thread counts were not measured, containment of the full process tree is not shown and the amount of reuse in the "
+        "repeat is unknown."),
+    "partial-speed": (
+        "A separate benchmark of the six-triangle program on known inputs went from a median of about 425 s to about 161 s elapsed "
+        "at the shifted energy and from about 1,408 s to about 519 s at 500 GeV.",
+        "Earlier timings were seen before its plan was frozen.",
+        "The program spends most of its time solving for coefficients.",
+        "skips products known to vanish and reuses identical polynomial entries within one calculation",
+        "Ten pairs gave final packets identical byte for byte.",
+        "Strict file equality failed for every pair, also for repeated runs of one build, because intermediate master tables vary "
+        "from run to run.",
+        "The changed code is not in production use and this measures no full calculation.",
+        "The direct precision check passed on only two of eight components and its three distinguishing components stand.",
+        "The earlier measurement of the coefficient stage alone is a separate result.",
+        "The fourth transport benchmark stays not established.",
+        "did not call RustRed", "A separate grouped RustRed test over five settings fell from about 10.76 s to 5.40 s through less "
+        "repeated setup and checking work.",
+        "The numerical factorization itself took about 1.95 s and 1.97 s.",
+        "An alternative refactorization showed no net benefit.", "None of this transfers to a physical event."),
+    "partial-execution-details": (
+        "Error budgets, poles and phases · to 20 Dec 2026, 21:44 UTC",
+        "tied them to randomized polynomial factorization", "This covers the tested path and inputs only and shows no determinism.",
+        "In a separate comparison every such difference lay inside the summed stated errors of the two runs.",
+        "A later check confirmed at four events why the reused box integrals cancel in the reference.",
+        "can not assume that correlation",
+        "agrees on 32 real components with each of two references under the named rules, and with the two early versions",
+        "Each of the two later versions of that route misses 12 of 32.",
+        "The explanation through an unsplit corner is inferred from the source.",
+        "The original discrepancies stay on record next to this follow-up.",
+        "resolved 48 of 80 compared components, with only 10 of 32 positive-order terms",
+        "found 15 of 18 components for the double pole and all 18 for the single pole",
+        "The three misses at the shifted energy all concern the real part of the double pole.",
+        "At the archived event a refinement moved away from the exact value.",
+        "This comparison has a different scope from the earlier numerical checks.",
+        "the earlier method missed a rounding term at the single pole", "The primary route passes the pole checks.",
+        "The finite part stays uncovered and the next orders are missing.",
+        "The first Born prescription of an independent check failed.",
+        "agreed in distance on 32 comparisons with each of two records, and none passed the uncertainty-size clause against either",
+        "This is no full independent one-loop precision.",
+        "the tree and triangle conventions on synthetic inputs", "The earlier missed sign prediction stands.",
+        "have no complete executable link, the lower-order assumptions remain and no physical phase is proved",
+        "rests on shared coefficients, phase and normalization that were not tested",
+        "ran with synthetic workers only", "One inherited test fails",
+        "There is no real use and no retroactive application to the earlier capture.",
+        "Among the open items are"),
+}
+V103_IDS = ["progress", "progress-jump", "partial-answer", "progress-answer", "progress-figure", "error-propagation",
+            "partial-execution", "partial-execution-title", "partial-intake", "partial-times", "partial-speed",
+            "partial-execution-details", "progress-notes", "triangle-limits", "implementation-checks", "offline-check-later"]
+V103_LISTS = {"partial-intake": 7, "partial-times": 4, "partial-speed": 5}
+
+
+def v103_problems(html):
+    """Return the unmet v103 conditions for a page. Empty for the v103 page, non-empty for the v102 page and for pages that
+    imply a complete sum or a full run, double count the 81, drop a diagnostic limit or a stale date, or blur the scopes."""
+    if 'id="partial-execution"' not in html or 'id="partial-answer"' not in html:
+        return ["missing v103 section or answer"]
+    page = Sections(V103_IDS)
+    page.feed(html)
+    t = {k: page.joined(k) for k in V103_IDS}
+    o = page.order.index
+    bad = []
+    if not (html.index('id="partial-answer"') < html.index('class="progress-dates"') < html.index('id="progress-answer"')):
+        bad.append("answer not before the date stamps")
+    if not (o("partial-answer") < o("progress-figure") < o("error-propagation") < o("partial-execution") < o("progress-notes")):
+        bad.append("order")
+    if t["partial-execution-title"] != "Partial run on known inputs · to 20 Dec 2026, 21:44 UTC":
+        bad.append("title")
+    for key, phrases in V103_PHRASES.items():
+        for phrase in phrases:
+            if phrase not in t[key]:
+                bad.append("%s: %s" % (key, phrase[:40]))
+    new = t["partial-answer"] + " " + t["partial-execution"]
+    # The count of 81 keeps its diagnostic qualifier and nothing is added to it or doubled.
+    if re.findall(r"<strong>(\d+) <span>", html) != ["81", "77", "4", "6"]:
+        bad.append("progress counts")
+    if len(re.findall(r"\b83\b", html)) != len(re.findall(r"\b83\b", t["partial-execution"])) or \
+            len(re.findall(r"\b83\b", t["partial-execution"])) != 5:
+        bad.append("83 outside its scope")
+    if re.search(r"(?i)\b(?:8[2-7]|9\d) (?:of|/) 87\b|\b(?:160|164|166|243|249)\b|8[13] \+|\+ 8[13]|81 × \d|\d × 81|"
+                 r"(?:new|validated|checked|admitted) (?:count|total) (?:of|is|was) 8[3-7]|83 (?:graphs )?(?:validated|admitted|computed)",
+                 new.replace("This is no new checked count of 83.", "")):
+        bad.append("double or new count")
+    # No complete sum, no full run and no refused run under way.
+    if re.search(r"(?i)(?<!no )\b(?:complete|full|total) (?:sum|result) (?:exists|was formed|is formed)|"
+                 r"(?<!no )\bfresh (?:combined |quark )?run (?:was|has been|is) (?:started|completed|run|under ?way)|"
+                 r"under ?way|in progress|is running|now running|has started", new):
+        bad.append("implied complete sum or run")
+    # The corrected label is an uncertainty, never an imaginary part, a changed value or a formatting matter.
+    if re.search(r"(?i)imaginary|\bIm\b|value (?:changed|differed)|format(?:ting)? (?:issue|problem)|serializ", new):
+        bad.append("uncertainty label")
+    # Plain words, no internal codes, no values, no forecast and no contrastive framing.
+    plain = re.sub(r"\s+", " ", new)
+    if ";" in plain or re.search(r":\s", plain):
+        bad.append("punctuation")
+    if re.search(r"(?i)\b(?:but|whereas|rather than|instead of|unlike|however|although|though|while|yet|despite)\b", plain):
+        bad.append("contrast")
+    if re.search(r"(?i)\b(?:will|would|expect(?:ed)? to|forecast|estimated|validat\w*|faster|speed-?up|completion|percent|"
+                 r"weeks?|deadline|eta)\b|\d\s*%|\bgain (?:of|was|is)\b", plain):
+        bad.append("forecast or speed claim")
+    if re.search(r"(?i)\b(?:aa\d+|a\d\d[dr]\d+|hh\d+|jj\d+|pp\d+|mm\d+|kk\d+|oo\d+|q11|q36|topline8|topside6|triangle6|penta4|"
+                 r"joined8|tri6\w*|E_delta_s|P500|T-?prime|master 12|symbolica|json|private|receipt|task|token|ledger|grant|"
+                 r"claude|opus|astra|gpt|ninjars|oneloopmaster|TIRust|HEPKit|cargo|rustc)\b", plain):
+        bad.append("internal code or name")
+    if re.search(r"\b[0-9a-f]{12,}\b|/(?:home|shared|tmp|common)/|https?:|\.rs\b|\.py\b|\d[eE][+-]?\d|×\s*10|\bsigma\b", plain):
+        bad.append("value, hash or path")
+    if sorted(set(re.findall(r"\d+\.\d+", plain))) != ["1.95", "1.97", "10.76", "5.40"]:
+        bad.append("decimals")
+    # Dated audit. The new cutoff appears four times, the earlier stamps keep their counts, nothing comes later.
+    for stamp, count in V103_STAMPS.items():
+        if html.count(stamp) != count:
+            bad.append("stamp " + stamp)
+    if re.search(AFTER_V103_CUTOFF, html) or re.search(r"\b(?:2[1-9]|3[01]) Dec 2026\b", html):
+        bad.append("after cutoff")
+    if "Partial run on known inputs · to 20 Dec 2026, 21:44 UTC" not in t["progress"].split("Changing momenta", 1)[-1]:
+        bad.append("panel stamp")
+    if "20:14" in t["implementation-checks"] or "21:44" in t["error-propagation"] + t["implementation-checks"]:
+        bad.append("earlier cutoffs moved")
+    # Earlier failures, the A and B diagnostic and its conditions stay visible.
+    for kept in ("No fresh combined run was started in the trial window to 20 Dec 2026, 20:14 UTC.",
+                 "Implementation checks · to 20 Dec 2026, 18:54 UTC · direct check failed",
+                 "Events A and B were not checked through the grouped engine.",
+                 "Three of four transport benchmarks succeeded and the fourth was not established.",
+                 "The six precision failures stay the result of the actual supplier.",
+                 "The diagnostic count of 81 and its limits are unchanged."):
+        if kept not in t["progress"]:
+            bad.append("kept: " + kept[:40])
+    if "The same 81 returned together at each of two known events, A and B, and are counted once. Diagnostic only." not in \
+            page.attrs.get("progress-figure", {}).get("aria-label", "") + html:
+        bad.append("A and B diagnostic")
+    # Accessible names for each new list and the details element.
+    for key in ("partial-intake", "partial-times", "partial-speed"):
+        if page.attrs[key].get("aria-labelledby") != key + "-title" or ('id="%s-title"' % key) not in html:
+            bad.append("name " + key)
+    if page.attrs["partial-execution"].get("aria-labelledby") != "partial-execution-title":
+        bad.append("section name")
+    return bad
+
+
+class StaleV102Guard(unittest.TestCase):
+    """Fail on the v102 page and pass on the page with the partial run on known inputs to 21:44 UTC."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.html = (ROOT / "index.html").read_text()
+        page = Sections(V103_IDS)
+        page.feed(cls.html)
+        cls.order, cls.attrs, cls.t = page.order, page.attrs, {k: page.joined(k) for k in V103_IDS}
+        cls.new = cls.t["partial-execution"]
+
+    def test_page_meets_every_v103_condition(self):
+        self.assertEqual(v103_problems(self.html), [])
+
+    def test_controls_catch_regressions(self):
+        cases = {
+            "complete sum": ("No complete sum exists, and a complete fresh quark calculation on one CPU has no measured time.",
+                             "A complete sum exists, and a complete fresh quark calculation on one CPU took 4,127 s."),
+            "new count": ("This is no new checked count of 83.", "This is a new validated count of 83."),
+            "double count": ("The diagnostic 81 of 87 is unchanged.", "The diagnostic 81 + 83 of 87 is now 164."),
+            "imaginary": ("A later review corrected the earlier label of this entry to an uncertainty.",
+                          "The difference sits in the imaginary part."),
+            "parser": ("so this parser success can not count as a strict pass", "so this parser success counts as a strict pass"),
+            "rejection": ("Six triangles at 500 GeV · rejected.", "Six triangles at 500 GeV."),
+            "refused run": ("The run decision of 20:14 UTC is separate and refused a fresh run.",
+                            "The fresh run refused at 20:14 UTC is under way."),
+            "speed claim": ("this measures no full calculation", "this is a full calculation speedup of 2.6"),
+            "affinity": ("Child thread counts were not measured, ", ""),
+            "rustred": ("did not call RustRed", "used RustRed"),
+            "determinism": ("This covers the tested path and inputs only and shows no determinism.", "This proves determinism."),
+            "phase": ("no physical phase is proved", "the physical phase is proved"),
+            "fourth benchmark": ("The fourth transport benchmark stays not established.", ""),
+            "late date": ("Partial run on known inputs · to 20 Dec 2026, 21:44 UTC.", "Partial run on known inputs · to 20 Dec 2026, 22:10 UTC."),
+            "forecast": ("The count of 81 stays a diagnostic with all its limits.</p>",
+                         "The count of 81 stays a diagnostic with all its limits. A full run will follow.</p>"),
+            "internal code": ("A separate partial test ran", "A separate partial test (hh28) ran"),
+            "stamp": ("<span>Partial run on known inputs · to 20 Dec 2026, 21:44 UTC</span>", ""),
+            "answer moved": ('          <p class="progress-lead" id="partial-answer">', '          <p class="progress-lead" id="partial-answer-x">'),
+        }
+        for label, (old, new) in cases.items():
+            self.assertEqual(self.html.count(old), 1, label)
+            self.assertTrue(v103_problems(self.html.replace(old, new)), label)
+
+    def test_new_section_is_dated_separate_and_reachable_without_a_new_jump_link(self):
+        o = self.order.index
+        self.assertEqual(self.html.count('<time datetime="2026-12-20T21:44Z">'), 1)
+        self.assertLess(o("error-propagation"), o("partial-execution"))
+        self.assertLess(o("partial-execution"), o("progress-notes"))
+        self.assertLess(self.html.index('id="partial-answer"'), self.html.index('class="progress-dates"'))
+        self.assertEqual(self.html.split('id="partial-answer"', 1)[1].split("</p>", 1)[0].count("<a "), 1)
+        self.assertIn('<a href="#partial-execution-title">partial run</a>', self.html)
+        self.assertEqual(self.html.count('class="correction-link"'), 4)
+        self.assertEqual(self.html.count('class="progress-jump"'), 1)
+        for key, n in V103_LISTS.items():
+            self.assertEqual(self.html.split('id="%s"' % key, 1)[1].split("</ul>", 1)[0].count("<li>"), n, key)
+        self.assertEqual(self.html.split('id="partial-execution-details"', 1)[1].split("</details>", 1)[0].count("<p>"), 11)
+        for target in re.findall(r'href="#([\w-]+)"', self.html):
+            self.assertIn(target, self.order, target)
+        # The answer stays short so the first screen does not grow much.
+        self.assertLess(len(self.t["partial-answer"]), 420)
+
+    def test_known_inputs_and_scopes_are_named(self):
+        for scope in ("on known inputs", "at two known events", "the shifted energy", "the projected 500 GeV event",
+                      "isolated triangle program", "A separate grouped RustRed test over five settings",
+                      "This covers the tested path and inputs only", "on synthetic inputs", "with synthetic workers only"):
+            self.assertIn(scope, self.new, scope)
+        self.assertIn("separate test at known events", self.new)
+        self.assertNotRegex(self.new, r"(?i)\b(?:all events|any event|every event|new event|changing momenta)\b")
+
+    def test_v102_page_fails_this_guard(self):
+        old = self.html
+        old = old.split('          <section class="pole-check" id="partial-execution"', 1)[0] + \
+            '          <details class="progress-more" id="progress-notes">' + \
+            old.split('          <details class="progress-more" id="progress-notes">', 1)[1]
+        old = re.sub(r'\n          <p class="progress-lead" id="partial-answer">.*?</p>', "", old, count=1, flags=re.S)
+        old = old.replace("<span>Partial run on known inputs · to 20 Dec 2026, 21:44 UTC</span>", "")
+        self.assertNotIn('id="partial-execution"', old)
+        self.assertTrue(v103_problems(old))

@@ -16,7 +16,7 @@ export async function checkPage() {
   };
   const fits = name => {
     const elems = all(".wrap, #theme, #theme label, .route, .step, .component, .sample-table, .matrix, .family-card, .gap, " +
-      ".overview, .fresh, .fixed, .brief, .progress-jump, .progress, .progress-steps, .progress-facts, #progress-limits, #grouping-correction, #triangle-poles, #shifted-poles, #engineering-summary, #corrected-poles, #engineering-details, #progress-notes, #correction-link, #failed-link, #corrected-link, #offline-check, #offline-link, #engineering-update, #engineering-update-details, #implementation-checks, #implementation-checks-details, #progress-answer, #error-propagation, #error-propagation-details, #family-timing, #grouped-timing, #joined-timing, #engineering-timing, #reduction-example, #solver-example, #solver-followup, " +
+      ".overview, .fresh, .fixed, .brief, .progress-jump, .progress, .progress-steps, .progress-facts, #progress-limits, #grouping-correction, #triangle-poles, #shifted-poles, #engineering-summary, #corrected-poles, #engineering-details, #progress-notes, #correction-link, #failed-link, #corrected-link, #offline-check, #offline-link, #engineering-update, #engineering-update-details, #implementation-checks, #implementation-checks-details, #progress-answer, #error-propagation, #error-propagation-details, #partial-answer, #partial-execution, #partial-execution-details, #family-timing, #grouped-timing, #joined-timing, #engineering-timing, #reduction-example, #solver-example, #solver-followup, " +
       ".clocks, .point-table, #point-source, #filters, #bars, .coverage-link, #detail, .detail-part, .dialog-main");
     const overflow = elems.filter(e => e.offsetWidth && e.scrollWidth > e.clientWidth + 2);
     check(document.documentElement.scrollWidth <= innerWidth + 1 && !overflow.length,
@@ -237,6 +237,25 @@ export async function checkPage() {
     all(".correction-link").length === 4 &&
     all("#progress-steps strong").map(e => e.textContent.trim()).join() === "81 / 87,77 of the 81,4 of the 81,6 / 87",
     "Error propagation and run decision");
+  // v103: the partial run on known inputs follows the run decision. Its short answer stands above the date stamps and
+  // links to it without a new jump link. Counts read and accepted, elapsed times and limits stay in the section.
+  one("#partial-execution-details").open = true;
+  check(one("#error-propagation").compareDocumentPosition(one("#partial-execution")) === Node.DOCUMENT_POSITION_FOLLOWING &&
+    one("#partial-execution").compareDocumentPosition(one("#progress-notes")) === Node.DOCUMENT_POSITION_FOLLOWING &&
+    one("#partial-answer").compareDocumentPosition(one(".progress-dates")) === Node.DOCUMENT_POSITION_FOLLOWING &&
+    one("#partial-answer").getBoundingClientRect().top < one(".progress-dates").getBoundingClientRect().top &&
+    one("#partial-execution").offsetWidth === one("#error-propagation").offsetWidth &&
+    one("#partial-answer").offsetHeight > 0 && all("#partial-answer a").length === 1 &&
+    one("#partial-answer a").hash === "#partial-execution-title" &&
+    text("#partial-execution-title") === "Partial run on known inputs · to 20 Dec 2026, 21:44 UTC" &&
+    all("#partial-intake li").length === 7 && all("#partial-times li").length === 4 && all("#partial-speed li").length === 5 &&
+    all("#partial-execution li").every(e => e.offsetHeight > 0) && one("#partial-execution-details").offsetHeight > 0 &&
+    all("#partial-execution-details p").length === 11 &&
+    ["partial-intake", "partial-times", "partial-speed"].every(k => one("#" + k).getAttribute("aria-labelledby") === k + "-title") &&
+    text("#partial-execution").includes("has no measured time") && !/imaginary/i.test(text("#partial-execution")) &&
+    text("#partial-intake").includes("This is no new checked count of 83.") && all(".correction-link").length === 4 &&
+    all("#progress-steps strong").map(e => e.textContent.trim()).join() === "81 / 87,77 of the 81,4 of the 81,6 / 87",
+    "Partial run on known inputs");
   check(text("#joined-timing").includes("146.9 s") && text("#joined-timing").includes("231,280 KiB") &&
     text("#joined-timing").includes("sampled, not a kernel peak") &&
     ["141.9 s", "235,808 KiB", "0.844 s", "95.438 s", "17.234 s", "28.374 s", "same public event with different code"]
@@ -418,8 +437,8 @@ if (typeof document === "undefined") {
       page.split("20 Dec 2026, 14:16 UTC").length === 3 && page.split("20 Dec 2026, 16:32 UTC").length === 3 &&
       page.split("20 Dec 2026, 13:46 UTC").length === 2 &&
       page.split("20 Dec 2026, 17:07 UTC").length === 4 && page.split("20 Dec 2026, 17:23 UTC").length === 4 &&
-      page.split("20 Dec 2026, 18:54 UTC").length === 4 && page.split("20 Dec 2026, 20:14 UTC").length === 5 &&
-      !/20 Dec 2026, (?:13:(?:4[7-9]|5\d)|14:(?:0\d|1[0-57-9]|2[0-68-9]|[3-5]\d)|15:\d\d|16:(?:[0-2]\d|3[0135-9]|[45]\d)|17:(?:0[0-68-9]|1\d|2[0-24-9]|[3-5]\d)|18:(?:[0-4]\d|5[0-35-9])|19:\d\d|20:(?:0\d|1[0-35-9]|[2-5]\d)|2[1-3]:\d\d)/.test(page) &&
+      page.split("20 Dec 2026, 18:54 UTC").length === 4 && page.split("20 Dec 2026, 20:14 UTC").length === 5 && page.split("20 Dec 2026, 21:44 UTC").length === 5 &&
+      !/20 Dec 2026, (?:13:(?:4[7-9]|5\d)|14:(?:0\d|1[0-57-9]|2[0-68-9]|[3-5]\d)|15:\d\d|16:(?:[0-2]\d|3[0135-9]|[45]\d)|17:(?:0[0-68-9]|1\d|2[0-24-9]|[3-5]\d)|18:(?:[0-4]\d|5[0-35-9])|19:\d\d|20:(?:0\d|1[0-35-9]|[2-5]\d)|21:(?:[0-35]\d|4[0-35-9])|2[23]:\d\d)/.test(page) &&
       !/\b(?:q11|topline8|mm5\d|hh1\d|a49r1|a49d1|a49d5|pp2[58])\b/.test(page));
     assert.ok(!page.includes("One-loop square at the changed energy") && !page.includes("last board report") &&
       !page.includes("at 24 threads") && !page.includes("in progress") && !page.includes("Correction and failed pole test"));
@@ -501,9 +520,9 @@ if (typeof document === "undefined") {
       page.indexOf('id="error-propagation"') < page.indexOf('id="progress-notes"') &&
       page.indexOf('id="progress-answer"') < page.indexOf('id="progress-figure"') &&
       page.split('class="correction-link"').length === 5 && page.split('class="progress-jump"').length === 2 &&
-      page.split("20 Dec 2026, 20:14 UTC").length === 5 && page.split("20 Dec 2026, 18:54 UTC").length === 4 &&
+      page.split("20 Dec 2026, 20:14 UTC").length === 5 && page.split("20 Dec 2026, 21:44 UTC").length === 5 && page.split("20 Dec 2026, 18:54 UTC").length === 4 &&
       page.includes('<a href="#error-propagation-title">error propagation and run decision</a>') &&
-      !/2[1-9] Dec 2026|20 Dec 2026, (?:20:(?:0\d|1[0-35-9]|[2-5]\d)|2[1-3]:\d\d)/.test(page) &&
+      !/2[1-9] Dec 2026|20 Dec 2026, (?:20:(?:0\d|1[0-35-9]|[2-5]\d)|21:(?:[0-35]\d|4[0-35-9])|2[23]:\d\d)/.test(page) &&
       !page.includes("One earlier note counted 96 cells, and that count is wrong.") &&
       !page.includes("numerical cancellation at that order") && !page.includes("The Born projection itself came in"));
     assert.ok(["Still missing before a complete quark calculation on one CPU.",
@@ -520,6 +539,28 @@ if (typeof document === "undefined") {
       "The diagnostic count of 81 and its limits are unchanged."].every(v => page.split(v).length === 2) &&
       !/;|:\s|\b(?:but|whereas|however|although|though|while|yet|despite|will|would|forecast|validat\w*|approved|qualified)\b/i.test(v102.replace(/<[^>]+>/g, "")) &&
       !/\b(?:aa|hh|jj|pp|mm|kk)\d+\b|P500|E_delta_s|triangle6|penta4|master 12|\b91\b|\b172\b/i.test(v102));
+    // v103: partial run on known inputs to 21:44 UTC after the run decision, its short answer above the date stamps with
+    // one internal link, counts read and accepted inside the section only, no added or doubled count and no forecast.
+    const v103 = page.split('id="partial-execution"')[1].split("</section>")[0];
+    const v103text = (page.split('id="partial-answer"')[1].split("</p>")[0] + v103).replace(/<[^>]+>/g, "");
+    assert.ok(page.indexOf('id="error-propagation"') < page.indexOf('id="partial-execution"') &&
+      page.indexOf('id="partial-execution"') < page.indexOf('id="progress-notes"') &&
+      page.indexOf('id="partial-answer"') < page.indexOf('class="progress-dates"') &&
+      page.split('class="correction-link"').length === 5 && page.split('class="progress-jump"').length === 2 &&
+      page.includes('<a href="#partial-execution-title">partial run</a>') &&
+      page.split(/\b83\b/).length === v103.split(/\b83\b/).length && v103.split(/\b83\b/).length === 6 &&
+      !/\b(?:8[2-7]|9\d) (?:of|\/) 87\b|\b(?:160|164|166|243|249)\b|8[13] \+|\+ 8[13]/.test(v103text));
+    assert.ok(["This is no new checked count of 83.", "The caller then rejected it because two leading uncertainties were missing.",
+      "so this parser success can not count as a strict pass",
+      "One reported uncertainty differed from that record by one last binary digit, and that still fails strict equality.",
+      "A two-file correction of the lower program did not remove this variation.",
+      "CPU times are not added to the elapsed times.", "Child thread counts were not measured", "did not call RustRed",
+      "None of this transfers to a physical event.", "This covers the tested path and inputs only and shows no determinism.",
+      "This is no full independent one-loop precision.", "no physical phase is proved",
+      "The fourth transport benchmark stays not established.", "The count of 81 stays a diagnostic with all its limits.",
+      "The diagnostic count of 81 and its limits are unchanged."].every(v => page.split(v).length === 2) &&
+      !/;|:\s|\b(?:but|whereas|however|although|though|while|yet|despite|will|would|forecast|estimated|validat\w*|faster|speed-?up|imaginary|under ?way)\b/i.test(v103text) &&
+      !/\b(?:aa|hh|jj|pp|mm|kk|oo)\d+\b|P500|E_delta_s|triangle6|penta4|master 12|symbolica|private/i.test(v103text));
     assert.equal(Object.keys(data.priority).length, 2);
     // Exercise the real head script, DOM setup and selection handlers while data is still pending.
     assert.match(page, /<script src="\/dashboard\.js"><\/script>[\s\S]*<body/);
