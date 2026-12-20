@@ -16,7 +16,7 @@ export async function checkPage() {
   };
   const fits = name => {
     const elems = all(".wrap, #theme, #theme label, .route, .step, .component, .sample-table, .matrix, .family-card, .gap, " +
-      ".overview, .fresh, .fixed, .brief, .progress-jump, .progress, .progress-steps, .progress-facts, #progress-limits, #progress-notes, #joined-timing, #engineering-timing, #reduction-example, #solver-example, #solver-followup, " +
+      ".overview, .fresh, .fixed, .brief, .progress-jump, .progress, .progress-steps, .progress-facts, #progress-limits, #triangle-poles, #progress-notes, #joined-timing, #engineering-timing, #reduction-example, #solver-example, #solver-followup, " +
       ".clocks, .point-table, #point-source, #filters, #bars, .coverage-link, #detail, .detail-part, .dialog-main");
     const overflow = elems.filter(e => e.offsetWidth && e.scrollWidth > e.clientWidth + 2);
     check(document.documentElement.scrollWidth <= innerWidth + 1 && !overflow.length,
@@ -104,6 +104,17 @@ export async function checkPage() {
     one(".nest-added").offsetWidth < one(".nest-first").offsetWidth && one(".nest-gap").offsetWidth < one(".nest-added").offsetWidth &&
     one(".nest-penta").offsetWidth > 0 && one(".nest-penta").offsetWidth < one(".nest-gap").offsetWidth,
     "Engineering progress");
+  // The triangle pole check is separate, dated and conditional. It never advances the joined count of 81.
+  check(one("#triangle-poles").offsetHeight > 0 && text("#triangle-poles-title") === "Triangle pole check · 20 Dec 2026, 11:38 UTC" &&
+    text("#triangle-poles").includes("All 16 comparisons agreed within the combined error allowance.") &&
+    text("#triangle-poles").includes("The joined diagnostic stays at 81 of 87, and no triangle graph has returned in a joined run.") &&
+    text("#triangle-poles").includes("the check is not blind and is no independent validation of the stored inputs") &&
+    all("#triangle-poles-conditions li").length === 7 && all("#triangle-poles-conditions li").every(e => e.offsetHeight > 0) &&
+    one("#progress-limits").compareDocumentPosition(one("#triangle-poles")) === Node.DOCUMENT_POSITION_FOLLOWING &&
+    one("#triangle-poles").compareDocumentPosition(one("#progress-notes")) === Node.DOCUMENT_POSITION_FOLLOWING &&
+    text("#progress-time") === "Engineering evidence · 20 Dec 2026, 06:35 UTC" && !text("#progress-jump").includes("Triangle") &&
+    !text("#progress").includes("Neither has run yet"),
+    "Triangle pole check");
   check(text("#joined-timing").includes("146.9 s") && text("#joined-timing").includes("231,280 KiB") &&
     text("#joined-timing").includes("sampled, not a kernel peak") &&
     ["141.9 s", "235,808 KiB", "0.844 s", "95.438 s", "17.234 s", "28.374 s", "same public event with different code"]
@@ -248,6 +259,15 @@ if (typeof document === "undefined") {
       "No outside observer witnessed the runs with five suppliers"].every(v => page.split(v).length === 2));
     assert.ok(page.indexOf('id="progress-steps"') < page.indexOf('id="progress-limits"') &&
       page.indexOf('id="progress-limits"') < page.indexOf('id="progress-notes"'));
+    // The conditional triangle pole check sits between the review limits and the notes, with its own date and conditions.
+    assert.ok(page.indexOf('id="progress-limits"') < page.indexOf('id="triangle-poles"') &&
+      page.indexOf('id="triangle-poles"') < page.indexOf('id="progress-notes"'));
+    assert.ok(["All 16 comparisons agreed within the combined error allowance.", "The joined diagnostic stays at 81 of 87",
+      "Only six of the 16 can distinguish a nonzero signal", "It is a conditional comparison of poles and verifies no amplitude.",
+      "No finite term was tested.", "No complete triangle result exists at a real event."].every(v => page.split(v).length === 2));
+    assert.ok(page.split("20 Dec 2026, 11:38 UTC").length === 3 && !page.includes("Neither has run yet") &&
+      !page.includes("No triangle result exists at a real event") && !/\b87 (?:of|\/) 87\b|\d\s*%/.test(page));
+    assert.ok(/\.pole-check \{[^}]*var\(--info\)/.test(css) && /@media \(forced-colors: active\)[^@]*\.pole-check/.test(css));
     assert.ok(["149.9 s", "151.9 s", "141.7 s", "143.0 s", "37,438 s", "74,783 s"].every(v => page.split(v).length === 2));
     assert.ok(/\.nest-penta \{ flex: 4 1 0/.test(css) && /\.nest-gap \{ flex: 6 1 0/.test(css));
     assert.ok(["153.3 s", "157.4 s", "144,844 KiB", "about 109.99 s", "2.48 s", "2.53 s"].every(v => page.split(v).length === 2));

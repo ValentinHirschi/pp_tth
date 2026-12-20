@@ -143,8 +143,12 @@ class EngineeringProgress(unittest.TestCase):
                             r"\b(?:1[0-7]|0?\d) Dec 2026\b")
         self.assertNotRegex(self.progress + self.solver + self.joined_cost + self.followup + self.jump,
                             r"\b(?:2[1-9]|3[01]) Dec 2026\b")
-        # 20 Dec appears only for the evidence cutoff and the independent repeat, never after the cutoff.
-        self.assertNotRegex(self.html, r"20 Dec 2026, (?:0[7-9]|1\d|2[0-3]):\d\d|20 Dec 2026, 06:(?:3[6-9]|[45]\d)")
+        # 20 Dec appears only for the joined-run evidence cutoff, the independent repeat and the separate triangle
+        # pole check at its own 11:38 cutoff. No other later time and nothing after 11:38 may appear.
+        self.assertEqual(self.html.count("20 Dec 2026, 11:38 UTC"), 2)
+        self.assertNotRegex(self.html.replace("20 Dec 2026, 11:38 UTC", ""),
+                            r"20 Dec 2026, (?:0[7-9]|1\d|2[0-3]):\d\d|20 Dec 2026, 06:(?:3[6-9]|[45]\d)")
+        self.assertNotRegex(self.html, r"20 Dec 2026, (?:11:(?:39|[45]\d)|1[2-9]:\d\d|2[0-3]:\d\d)")
 
     def test_nested_counts_are_never_added(self):
         steps = re.findall(r"<li class=\"step-(\w+)\"><strong>(\d+) <span>([^<]+)</span>", self.html)
@@ -216,8 +220,9 @@ class EngineeringProgress(unittest.TestCase):
                        "Final checks of uncertainty, renormalization, poles and finite terms",
                        "A full verified calculation from start to end",
                        "General gg coverage of 443 graphs", "Unverified", "Next decisive tests",
-                       "An independent review of the triangle change, then the six triangle graphs at A and B, compared "
-                       "with the amount the pole prediction leaves for them", "Neither has run yet",
+                       "The conditional pole check of the six triangle graphs at A and B has run and is shown below with "
+                       "its conditions", "Still open are an independent review of the triangle change",
+                       "a live evaluation of the six triangle graphs at A and B with finite terms",
                        "The independent rebuild of the packet checker with a recheck of the saved B record",
                        "the check of the packet coefficients against a second one-loop provider, also stay open",
                        "observations from the driver", "two missing groups were not requested by this driver",
@@ -225,6 +230,8 @@ class EngineeringProgress(unittest.TestCase):
                        "no new accepted graphs", "no fully renormalized event", "tracked separately"):
             self.assertIn(phrase.lower(), self.progress.lower())
         self.assertEqual(self.progress.count("Pending"), 4)
+        self.assertNotIn("Neither has run yet", self.progress)
+        self.assertNotIn("then the six triangle graphs at A and B, compared with the amount", self.progress)
         # Coefficient validation comes first and the full calculation closes the list.
         self.assertLess(self.progress.index("Independent validation of the packet coefficients"),
                         self.progress.index("A full verified calculation from start to end"))
@@ -436,7 +443,9 @@ class StaleV91Guard(unittest.TestCase):
         self.assertEqual(self.html.count("03:05 UTC"), 1)
         # Shortcut label, its accessible name, the panel date and the notes summary.
         self.assertEqual(self.html.count("06:35 UTC"), 4)
-        self.assertNotRegex(self.html, r"20 Dec 2026, (?:0[7-9]|1\d|2[0-3]):\d\d|20 Dec 2026, 06:(?:3[6-9]|[45]\d)|06:34")
+        self.assertEqual(self.html.count("20 Dec 2026, 11:38 UTC"), 2)
+        self.assertNotRegex(self.html.replace("20 Dec 2026, 11:38 UTC", ""),
+                            r"20 Dec 2026, (?:0[7-9]|1\d|2[0-3]):\d\d|20 Dec 2026, 06:(?:3[6-9]|[45]\d)|06:34")
         # On 19 Dec only the historical runs keep later times, the four-provider runs and the five-supplier runs.
         self.assertEqual(sorted(set(re.findall(r"19 Dec 2026, (\d\d:\d\d)", self.html))), ["02:33", "03:05", "22:31"])
 
@@ -588,7 +597,7 @@ class StaleV93Guard(unittest.TestCase):
                        "The quoted errors are bounds, not standard deviations",
                        "The six triangles are not expected to contribute at these two orders",
                        "The lower pole orders cannot be closed without the triangles",
-                       "No triangle result exists at a real event", "has not yet been reviewed independently",
+                       "No complete triangle result exists at a real event", "has not yet been reviewed independently",
                        "The coefficients that combine these integrals are not checked",
                        "because the core never treats a missing group as zero"):
             self.assertIn(phrase, self.progress)
@@ -605,3 +614,155 @@ class StaleV93Guard(unittest.TestCase):
             self.assertNotIn(total, self.cost)
         self.assertNotRegex(self.cost, r"(?i)per (?:graph|supplier|event)\s*\d|\d\s*(?:s|seconds?) per (?:graph|supplier)")
         self.assertNotRegex(self.cost + self.progress, r"(?i)\bgain (?:of|was|is)\b|\bspeed-?up (?:of|was|is)\b")
+
+
+
+class StaleV95Guard(unittest.TestCase):
+    """Fail on the v95 page and pass on the page with the separate, conditional triangle pole check."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.html = (ROOT / "index.html").read_text()
+        cls.css = (ROOT / "dashboard.css").read_text()
+        page = Sections(["progress", "progress-jump", "progress-notes", "progress-steps", "progress-limits",
+                         "triangle-poles", "triangle-poles-title", "triangle-poles-facts", "triangle-poles-conditions",
+                         "progress-figure"])
+        page.feed(cls.html)
+        cls.order, cls.attrs = page.order, page.attrs
+        cls.progress, cls.jump, cls.notes = page.joined("progress"), page.joined("progress-jump"), page.joined("progress-notes")
+        cls.steps, cls.limits = page.joined("progress-steps"), page.joined("progress-limits")
+        cls.check, cls.title = page.joined("triangle-poles"), page.joined("triangle-poles-title")
+        cls.facts, cls.conditions = page.joined("triangle-poles-facts"), page.joined("triangle-poles-conditions")
+
+    def test_check_is_separate_dated_and_placed_after_the_81(self):
+        self.assertTrue(self.check, "triangle pole check is missing")
+        self.assertEqual(self.title, "Triangle pole check · 20 Dec 2026, 11:38 UTC")
+        self.assertIn('<time datetime="2026-12-20T11:38Z">20 Dec 2026, 11:38 UTC</time>', self.html)
+        self.assertIn("Triangle pole check · 20 Dec 2026, 11:38 UTC", self.progress)
+        self.assertIn("Separate from the joined runs · conditional · poles only · no values shown", self.check)
+        # The 81, its review limits and the open list come first. The check follows and precedes the notes.
+        for before in ("progress-steps", "progress-limits"):
+            self.assertLess(self.order.index(before), self.order.index("triangle-poles"))
+        self.assertLess(self.order.index("triangle-poles"), self.order.index("progress-notes"))
+        self.assertLess(self.progress.index("Still needed for a complete quark result"), self.progress.index(self.title + " Separate from the joined runs"))
+        self.assertNotIn("Triangle", self.jump + self.attrs["progress-jump"]["aria-label"])
+
+    def test_count_of_81_keeps_its_qualifier_and_is_not_advanced(self):
+        self.assertIn("The joined diagnostic stays at 81 of 87, and no triangle graph has returned in a joined run.", self.check)
+        self.assertEqual(re.findall(r"<strong>(\d+) <span>", self.html), ["81", "77", "4", "6"])
+        self.assertEqual(re.search(r"<strong>(\d+)</strong> of 87", self.html).group(1), "81")
+        name = self.attrs["progress-jump"]["aria-label"]
+        self.assertIn("The same 81 of 87 quark graphs returned together at each of two known events, counted once. "
+                      "Diagnostic only, on an unreleased core version.", name)
+        label = re.search(r'<div class="nest" role="img" aria-label="([^"]+)"', self.html).group(1)
+        self.assertIn("are counted once. Diagnostic only. 6 triangle graphs are still missing.", label)
+        self.assertIn("Diagnostic only · unreleased core · stored pentabubble values · no values shown", self.jump)
+        self.assertIn('<time datetime="2026-12-20T06:35Z" id="progress-time">Engineering evidence · 20 Dec 2026, 06:35 UTC</time>',
+                      self.html)
+        # No count reaches 87 and no count is doubled or summed with the six.
+        for stale in ("87 of 87", "87 / 87", "all 87", "<strong>87", "87 returned", "87 graphs returned", "81 + 6", "6 + 81",
+                      "162", "81 + 81", "twice", "both events together", "83 / 87", "83 of 87"):
+            self.assertNotIn(stale, self.html)
+        self.assertNotRegex(self.check, r"\b(?:85|91|154|158|162)\b")
+        self.assertEqual(self.check.count("87"), 1)
+        self.assertEqual(self.check.count("81"), 2)
+
+    def test_conditional_count_and_its_interpretation(self):
+        for phrase in ("A different calculation tested the six missing triangle graphs at events A and B",
+                       "It combined stored coefficients and master integrals for just these six",
+                       "compared their pole terms with the amounts that the earlier pole prediction leaves missing from the 81",
+                       "All 16 comparisons agreed within the combined error allowance.",
+                       "four pole orders, ε⁻⁴ through ε⁻¹, each with its real and imaginary part",
+                       "Only six of the 16 can distinguish a nonzero signal, the real part at ε⁻² and both parts at ε⁻¹ at "
+                       "each event. The other ten are consistent with zero.",
+                       "The largest difference was 0.096 of its allowance, in the imaginary part at ε⁻¹ at B.",
+                       "A reviewer on a separate account repeated the contraction from the same stored inputs before seeing "
+                       "its output", "The reviewer had seen a qualitative summary of the expected poles",
+                       "the check is not blind and is no independent validation of the stored inputs",
+                       "Poles are the terms in ε⁻⁴, ε⁻³, ε⁻² and ε⁻¹"):
+            self.assertIn(phrase, self.check)
+        # Two events, four orders and two parts make 16. Six distinguish a signal and ten are consistent with zero.
+        self.assertEqual(2 * 4 * 2, 16)
+        self.assertEqual(2 * (1 + 2), 6)
+        self.assertEqual(16 - 6, 10)
+        self.assertEqual(re.findall(r"\b\d+(?:\.\d+)?\b", self.facts), ["16", "0.096"])
+        self.assertNotRegex(self.check, r"(?i)\bblind(?:ed)? (?:check|test|review)|independent(?:ly)? validat(?:ed|es)|"
+                                        r"\bvalidated\b|\bconfirm|\bproves?\b|\bverified (?:the|that|all)\b")
+        self.assertNotRegex(self.check, r"\d\s*%|percent|\be[-+]\d|\bpull|\bsigma\b|\bσ\b")
+        self.assertNotRegex(self.check, r"(?i)\b(?:CPU|wall|seconds?|minutes?|\d+(?:\.\d+)? ?s)\b")
+
+    def test_conditions_and_open_issues_stay_next_to_the_check(self):
+        conditions = re.findall(r"<li>([^<]+)</li>", self.html.split('id="triangle-poles-conditions"', 1)[1].split("</ul>", 1)[0])
+        self.assertEqual(conditions, [
+            "It is a conditional comparison of poles and verifies no amplitude.",
+            "It assumes that the reduced system kept every needed term, that no coefficient below ε⁻⁴ is needed, that "
+            "zeros supplied by the master-integral code are exact and that the quoted master and one-loop uncertainties "
+            "suffice.",
+            "The sign convention of the imaginary part has partial evidence only.",
+            "The predicted amounts and this calculation share inputs.",
+            "No finite term was tested.",
+            "The lower-order program behind the prediction evaluates its one-loop contributions separately. Joining it "
+            "with a verified full two-loop result at arbitrary momenta remains open.",
+            "No complete run, new reduction, new integration or amplitude at arbitrary momenta came from this check. "
+            "Graph coverage is unchanged."])
+        for phrase in ("an independent review of the triangle change",
+                       "a check on the unpruned reduction that every needed term is kept and no coefficient below ε⁻⁴ is needed",
+                       "an independent derivation of the imaginary sign", "a repeat at a new event fixed in advance",
+                       "a live evaluation of the six triangle graphs at A and B with finite terms",
+                       "The independent rebuild of the packet checker with a recheck of the saved B record",
+                       "the check of the packet coefficients against a second one-loop provider, also stay open"):
+            self.assertIn(phrase, self.progress)
+        self.assertNotIn("Neither has run yet", self.html)
+        self.assertNotIn("then the six triangle graphs at A and B, compared with the amount the pole prediction leaves", self.html)
+        # Every prior review limit of the 81 stays in place and unchanged.
+        self.assertEqual(len(re.findall(r"<li>", self.html.split('id="progress-limits"', 1)[1].split("</ul>", 1)[0])), 6)
+        for phrase in ("Diagnostic only. Not a completion, not a total and not a validation.",
+                       "so the 81 is no result of the released code.", "evaluates nothing when called.",
+                       "this page shows none of them.", "No outside observer witnessed the runs with five suppliers.",
+                       "passed it for display as a diagnostic, with these limits."):
+            self.assertIn(phrase, self.limits)
+
+    def test_older_invented_point_test_is_kept_apart(self):
+        six = re.search(r"<p><b>Six triangles\.</b>([^<]*)</p>", self.html).group(1)
+        for phrase in ("An older test of a new numerator algorithm for the six triangle graphs",
+                       "first complete record on the six real graphs at an invented test point", "That test remains incomplete.",
+                       "has not yet been reviewed independently",
+                       "It is separate from the triangle pole check at A and B, which used saved data at real events.",
+                       "No complete triangle result exists at a real event."):
+            self.assertIn(phrase, six)
+        self.assertNotIn("No triangle result exists at a real event", self.html)
+        self.assertNotRegex(six, r"\b(?:16|0\.096)\b")
+        self.assertIn("Leading poles of the 81 · diagnostic only.", self.notes)
+        self.assertIn("The lower pole orders cannot be closed without the triangles.", self.notes)
+
+    def test_prior_dates_and_named_scopes_are_retained(self):
+        card = self.html.split('id="fresh-title"', 1)[1].split('id="held"', 1)[0]
+        self.assertIn('Science snapshot · <time datetime="2026-12-18T04:37Z">18 Dec 2026, 04:37 UTC</time>', card)
+        for phrase in ("Science snapshot · 18 Dec 2026, 04:37 UTC · unchanged", "Engineering evidence · 20 Dec 2026, 06:35 UTC",
+                       "Five suppliers at B and A · 19 Dec 2026, 22:31 and 22:33 UTC",
+                       "Independent repeat · 20 Dec 2026, 06:27 to 06:32 UTC",
+                       "Joined run at A · 19 Dec 2026, 02:33 to 02:35 UTC", "Joined run at B · 19 Dec 2026",
+                       "530 / 530", "Graph totals stay at 2,935 / 4,482", "to 20 Dec 2026, 06:35 UTC"):
+            self.assertIn(phrase, self.progress)
+        self.assertEqual(self.html.count("06:35 UTC"), 4)
+        self.assertIn("20 Dec 2026, 06:35 UTC", self.jump)
+
+    def test_plain_words_and_no_private_identifiers(self):
+        text = self.check + " " + self.notes
+        self.assertNotIn(";", self.check)
+        self.assertNotRegex(self.check, r":\s")
+        self.assertNotRegex(self.check, r"(?i)\b(?:but|whereas|rather than|instead of|unlike|however)\b")
+        self.assertNotRegex(text, r"(?i)\b(?:hh4|pp11|mm33|pp2|D1\d\d|N215|BB42|O8c|CC38|H[1-5]|frobenius|crt|json|"
+                                  r"astra|private|grant|task|token|receipt|milestones?|seed)\b")
+        self.assertNotRegex(self.check, r"(?i)\b(?:opus|claude|model)\b")
+        self.assertNotRegex(text, r"\b[0-9a-f]{12,}\b|/(?:home|shared|tmp|common)/|https?:")
+        self.assertEqual(self.html.count("Claude Opus 5.5"), 3)
+
+    def test_styles_use_theme_tokens_and_narrow_layouts(self):
+        rules = re.findall(r"\.pole-[\w-]+[^{]*\{([^}]*)\}", self.css)
+        self.assertGreaterEqual(len(rules), 8)
+        for body in rules:
+            self.assertNotRegex(body, r"#[0-9a-fA-F]{3,8}\b|rgb\(")
+        narrow = self.css.split("@media (max-width: 36rem)", 1)[1].split("}\n}", 1)[0]
+        self.assertIn(".pole-check { padding: 12px; }", narrow)
+        self.assertIn(".pole-check { border-color: CanvasText; }", self.css.split("@media (forced-colors: active)", 1)[1])
