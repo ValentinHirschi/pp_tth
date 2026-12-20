@@ -272,6 +272,7 @@ nav[hidden] ~ #theme { margin-left: auto; }
 .pole-facts b { color: var(--ink); }
 .jump-alert { flex-basis: 100%; font-size: .9rem; font-weight: 620; color: var(--refusal); }
 .correction-link { display: inline-flex; align-items: center; min-height: 44px; margin: -8px 0 8px; font-size: .93rem; font-weight: 620; color: var(--refusal); }
+.correction-link + .correction-link { display: flex; width: fit-content; margin: 0 0 8px; }
 .progress-jump {
   display: flex; flex-wrap: wrap; align-items: center; gap: 2px 14px; min-height: 48px; margin-bottom: 15px;
   padding: 8px 16px; border: 1px solid var(--rule); border-left: 4px solid var(--fill); border-radius: 12px;
@@ -308,6 +309,7 @@ nav[hidden] ~ #theme { margin-left: auto; }
   .pole-check { padding: 12px; }
   .pole-lead, .pole-what, .pole-facts, .pole-conditions { font-size: .85rem; }
   .jump-alert { font-size: .84rem; }
+  .correction-link + .correction-link { margin: 0 0 6px; }
   .correction-link { margin: -4px 0 6px; font-size: .88rem; }
 }
 @media (forced-colors: active) {
