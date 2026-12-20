@@ -29,7 +29,9 @@ AFTER_V100_CUTOFF = r"20 Dec 2026, (?:13:(?:4[7-9]|5\d)|14:(?:0\d|1[0-57-9]|2[0-
 # v101 dated statements. The v100 set keeps its counts. The implementation checks carry the 18:54 evidence cutoff in the
 # panel dates, their heading and their supporting details. Nothing else after 17:23 and nothing after 18:54 may appear.
 V101_STAMPS = dict(V100_STAMPS, **{"20 Dec 2026, 18:54 UTC": 3})
+V102_STAMPS = dict(V101_STAMPS, **{"20 Dec 2026, 20:14 UTC": 4})
 AFTER_V101_CUTOFF = r"20 Dec 2026, (?:13:(?:4[7-9]|5\d)|14:(?:0\d|1[0-57-9]|2[0-68-9]|[3-5]\d)|15:\d\d|16:(?:[0-2]\d|3[0135-9]|[45]\d)|17:(?:0[0-68-9]|1\d|2[0-24-9]|[3-5]\d)|18:(?:[0-4]\d|5[0-35-9])|19:\d\d|2[0-3]:\d\d)"
+AFTER_V102_CUTOFF = r"20 Dec 2026, (?:13:(?:4[7-9]|5\d)|14:(?:0\d|1[0-57-9]|2[0-68-9]|[3-5]\d)|15:\d\d|16:(?:[0-2]\d|3[0135-9]|[45]\d)|17:(?:0[0-68-9]|1\d|2[0-24-9]|[3-5]\d)|18:(?:[0-4]\d|5[0-35-9])|19:\d\d|20:(?:0\d|1[0-35-9]|[2-5]\d)|2[1-3]:\d\d)"
 
 
 class Sections(HTMLParser):
@@ -167,15 +169,15 @@ class EngineeringProgress(unittest.TestCase):
         # at 14:16 and, since v99, the separate corrected pole test at 14:27, the independent review of the eleven grouped
         # graphs at 16:32 and the engineering summary cutoff at 16:34, each a fixed number of times. The failed test keeps
         # its 14:16 review list. Since v100 the grouped offline check carries 17:07 and the engineering update its 17:23
-        # cutoff. Since v101 the implementation checks carry their 18:54 cutoff. No other later time and nothing after
-        # 18:54 may appear.
+        # cutoff. Since v101 the implementation checks carry their 18:54 cutoff and since v102 the error propagation and
+        # run decision their 20:14 cutoff. No other later time and nothing after 20:14 may appear.
         self.assertEqual(self.html.count("20 Dec 2026, 11:38 UTC"), 2)
         rest = self.html.replace("20 Dec 2026, 11:38 UTC", "")
-        for stamp, count in V101_STAMPS.items():
+        for stamp, count in V102_STAMPS.items():
             self.assertEqual(self.html.count(stamp), count, stamp)
             rest = rest.replace(stamp, "")
         self.assertNotRegex(rest, r"20 Dec 2026, (?:0[7-9]|1\d|2[0-3]):\d\d|20 Dec 2026, 06:(?:3[6-9]|[45]\d)")
-        self.assertNotRegex(self.html, AFTER_V101_CUTOFF)
+        self.assertNotRegex(self.html, AFTER_V102_CUTOFF)
 
     def test_nested_counts_are_never_added(self):
         steps = re.findall(r"<li class=\"step-(\w+)\"><strong>(\d+) <span>([^<]+)</span>", self.html)
@@ -472,7 +474,7 @@ class StaleV91Guard(unittest.TestCase):
         self.assertEqual(self.html.count("06:35 UTC"), 4)
         self.assertEqual(self.html.count("20 Dec 2026, 11:38 UTC"), 2)
         rest = self.html.replace("20 Dec 2026, 11:38 UTC", "")
-        for stamp, count in V101_STAMPS.items():
+        for stamp, count in V102_STAMPS.items():
             self.assertEqual(self.html.count(stamp), count, stamp)
             rest = rest.replace(stamp, "")
         self.assertNotRegex(rest, r"20 Dec 2026, (?:0[7-9]|1\d|2[0-3]):\d\d|20 Dec 2026, 06:(?:3[6-9]|[45]\d)|06:34")
@@ -1331,10 +1333,10 @@ class StaleV97Guard(unittest.TestCase):
         self.assertEqual(self.html.count('<time datetime="2026-12-20T14:16Z">'), 0)
         self.assertIn("After the test · to 20 Dec 2026, 14:16 UTC", self.t["shifted-poles"])
         self.assertNotIn("2026-12-20T13:46Z", self.html)
-        for stamp, count in V101_STAMPS.items():
+        for stamp, count in V102_STAMPS.items():
             self.assertEqual(self.html.count(stamp), count, stamp)
         self.assertNotRegex(self.html, r"(?i)last board report|evidence cut of the|13:21")
-        self.assertNotRegex(self.html, AFTER_V101_CUTOFF)
+        self.assertNotRegex(self.html, AFTER_V102_CUTOFF)
         self.assertIn("More engineering timing · to 20 Dec 2026, 13:46 UTC · named events only", self.t["family-timing"])
 
     def test_measured_threads_keep_their_scope(self):
@@ -1553,7 +1555,7 @@ class StaleV98Guard(unittest.TestCase):
         self.assertIn("More engineering timing · to 20 Dec 2026, 13:46 UTC · named events only", self.t["family-timing"])
 
     def test_dates_are_labelled_and_nothing_after_the_cutoff(self):
-        for stamp, count in V101_STAMPS.items():
+        for stamp, count in V102_STAMPS.items():
             self.assertEqual(self.html.count(stamp), count, stamp)
         self.assertEqual(self.t["engineering-summary-title"], "Engineering summary · to 20 Dec 2026, 16:34 UTC")
         for line in ("Separate corrected pole test · 20 Dec 2026, 14:27 UTC · conditional",
@@ -1564,7 +1566,7 @@ class StaleV98Guard(unittest.TestCase):
         self.assertIn("No corrected comparison, new joint total or finite interference had been verified by 20 Dec 2026, 14:16 UTC.",
                       self.t["shifted-poles-review"])
         self.assertNotIn("Engineering summary · to 20 Dec 2026, 14:16 UTC", self.html)
-        self.assertNotRegex(self.html, AFTER_V101_CUTOFF)
+        self.assertNotRegex(self.html, AFTER_V102_CUTOFF)
         self.assertNotRegex(self.html, r"(?i)\b(?:2[1-9]|3[01]) Dec 2026\b|\b(?:tomorrow|next week|by (?:jan|feb|mar))\b")
 
     def test_plain_words_and_no_internal_codes(self):
@@ -1696,7 +1698,8 @@ class StaleV100Guard(unittest.TestCase):
                 "The starting table and the differential equations still need separate checks beyond the tested scope.",
                 # group of 36
                 "An exact check found no ε⁻⁴ term in any of its 24 grouped units, and no single term reaches that order.",
-                "The earlier description of a numerical cancellation at that order was inaccurate.",
+                "The earlier description of an exact cancellation inside each unit at that order was inaccurate, since the "
+                "term is absent.",
                 # engine changes and the three pentabubble paths
                 "matched all 19 paired integral jobs at the original settings",
                 "gave a finite value where the older lower algorithm gave a nonfinite one",
@@ -1733,7 +1736,8 @@ class StaleV100Guard(unittest.TestCase):
                 "verification.", "It gives no amplitude, no measured error and no transfer to the actual program.",
                 "four box master integrals at four events through ε¹, 64 complex cells in all",
                 "were traced to underestimated integration errors in the earlier independent route",
-                "still undercovers these integrals at the archived event", "One earlier note counted 96 cells, and that count is wrong.",
+                "still undercovers these integrals at the archived event", "One note in that earlier check counted 96 cells by "
+                "including two further orders. This is a counting inconsistency in the earlier text and changes no value.",
                 "This check gives no experimental evidence, no rigorous error bound and no new graph result."):
             self.assertIn(phrase, d)
         for value in ("about 416 s", "about 153 s", "about 1,400 s", "about 515 s", "64 complex cells"):
@@ -1756,14 +1760,14 @@ class StaleV100Guard(unittest.TestCase):
         self.assertIn("The archived record in this comparison comes from the project’s own earlier calculation and is no "
                       "experimental measurement.", s)
         self.assertIn("It covered the light-quark one-loop square, built from a separately derived light-quark loop factor and the "
-                      "Born projection, bare and renormalized from ε⁻⁴ to ε⁰", s)
-        self.assertIn("The Born projection itself came in as a shared input.", s)
+                      "one-loop Born projection, bare and renormalized from ε⁻⁴ to ε⁰", s)
+        self.assertIn("The one-loop Born projection itself came in as a shared input.", s)
         self.assertIn("The one-loop square is a separate contribution, and these 18 comparisons do not test it.", s)
 
     def test_dates_are_labelled_and_nothing_after_the_cutoff(self):
-        for stamp, count in V101_STAMPS.items():
+        for stamp, count in V102_STAMPS.items():
             self.assertEqual(self.html.count(stamp), count, stamp)
-        self.assertNotRegex(self.html, AFTER_V101_CUTOFF)
+        self.assertNotRegex(self.html, AFTER_V102_CUTOFF)
         self.assertNotRegex(self.html, r"(?i)\b(?:2[1-9]|3[01]) Dec 2026\b|\b(?:tomorrow|next week|by (?:jan|feb|mar))\b")
         self.assertEqual(self.html.count("Engineering update · to 20 Dec 2026, 17:23 UTC"), 1)
         self.assertNotIn("20 Dec 2026, 18:54 UTC", self.t["engineering-update"] + self.t["engineering-summary"])
@@ -1780,3 +1784,222 @@ class StaleV100Guard(unittest.TestCase):
         self.assertNotRegex(text, r"(?i)\b(?:will|would|expect(?:ed)? to|forecast|estimated|validat\w*|certified result|"
                                   r"completion|percent)\b|\d\s*%")
         self.assertEqual(self.html.count("Claude Opus 5.5"), 3)
+
+
+V102_PHRASES = {
+    "progress-answer": (
+        "Still missing before a complete quark calculation on one CPU.",
+        "A reviewed caller that binds all eight graph groups and strictly checks each returned packet with one fresh lower-order part.",
+        "A triangle packet that passes the direct precision check.",
+        "No fresh combined run was started in the trial window to 20 Dec 2026, 20:14 UTC."),
+    "run-decision": (
+        "No reviewed caller binds all eight graph groups",
+        "The triangle packet still fails the direct uncertainty rule.",
+        "The separately stored comparison of the 87 graphs can not stand in for a missing group.",
+        "the diagnostic 81 of 87 with four read from storage, a general implementation and checked coverage remain different things"),
+    "box-propagation": (
+        "replaced four one-loop box master integrals with corrected values in the direct terms",
+        "the same four values also enter the pentagon integrals",
+        "The archived event in these comparisons is the projected 500 GeV input.",
+        "about 21 times its stated correlated uncertainty in the study of the direct terms alone",
+        "With the reuse in the pentagon integrals included it became about 0.50 times.",
+        "Both accounts are shown because",
+        "Both earlier misses of individual box entries at that event stay on record.",
+        "These uncertainties are estimates and no proven bounds.",
+        "so the complete propagation needs an independent check"),
+    "lower-limits": (
+        "to rounding on an algebraic zero",
+        "leaves out the rounding of the numerators and so understates the error",
+        "Its own advance prediction of one phase sign failed and was corrected by a new derivation. That miss stays on record.",
+        "shares the one-loop numerators and the literature constants with the primary program",
+        "revises no frozen verdict"),
+    "triangle-limits": (
+        "is zero at the exact changed-energy anchor only. Events A and B were not checked through the grouped engine.",
+        "A separate derivation fixed eight starting constants exactly.",
+        "The proof for ε⁻³ still assumes nineteen further zeros in the compiled starting orders.",
+        "at library level only, with synthetic projection coefficients. It does not transfer to the operational executable.",
+        "Failed direct precision check.",
+        "passed the full rule on only two of eight components, and all eight distances fit the combined allowance",
+        "The stored-record comparison uses a wider reference.",
+        "It is no fresh end-to-end run.",
+        "The six precision failures stay the result of the actual supplier.",
+        "does not replace that packet, check a finite part, prove the normalization or give an independent master boundary",
+        "is a hypothesis until a factor is isolated",
+        "Three of four transport benchmarks succeeded and the fourth was not established.",
+        "The transport error rests on numerical convergence and is no bound."),
+    "follow-ups": (
+        "left every value string unchanged in tests on the two existing inputs",
+        "Error strings can vary.", "This is a technical check only and approves nothing.",
+        "covers every geometry and master combination of the lower pentabubble integrals and lacks the needed precision",
+        "whose integrator reported no convergence", "does not show the reference to be wrong",
+        "The earlier stored replay and the two-job restart test answer different questions and stay apart."),
+    "error-propagation-details": (
+        "A corrected comparison of 105 source files agrees for the earlier development point.",
+        "tested a cooperative stop in a synthetic setup", "The driver lacks the handshake",
+        "two engine builds still differ after the build location is remapped",
+        "agreed on 38 completed paired jobs, and one planned pair was interrupted",
+        "It makes no speed claim and is no full check of this change."),
+}
+V102_IDS = ["progress", "progress-jump", "progress-answer", "progress-dates-v102", "offline-check", "offline-check-later",
+            "implementation-checks", "error-propagation", "error-propagation-title", "run-decision", "box-propagation",
+            "lower-limits", "triangle-limits", "follow-ups", "error-propagation-details", "progress-notes",
+            "implementation-checks-details"]
+
+
+def v102_problems(html):
+    """Return the unmet v102 conditions for a page. Empty for the v102 page, non-empty for the v101 page and for
+    pages that return to direct-only propagation, imply a full run, drop the third-pole qualification or leave the
+    direct precision failure unmarked."""
+    page = Sections(V102_IDS)
+    page.feed(html)
+    t = {k: page.joined(k) for k in V102_IDS}
+    bad = []
+    if 'id="error-propagation"' not in html or 'id="progress-answer"' not in html:
+        return ["missing v102 section or answer"]
+    o = page.order.index
+    if not (o("progress-answer") < o("progress-figure") < o("implementation-checks") < o("error-propagation") < o("progress-notes")):
+        bad.append("order")
+    if t["error-propagation-title"] != "Error propagation and run decision · to 20 Dec 2026, 20:14 UTC":
+        bad.append("title")
+    for key, phrases in V102_PHRASES.items():
+        for phrase in phrases:
+            if phrase not in t[key]:
+                bad.append("%s: %s" % (key, phrase[:40]))
+    # Direct-only propagation, an implied full run, a dropped qualification or an unmarked direct failure.
+    if "0.50 times" not in t["box-propagation"] or "pentagon" not in t["box-propagation"]:
+        bad.append("direct-only propagation")
+    if "No fresh combined quark run was started in this trial window." not in t["error-propagation"] or \
+            re.search(r"(?i)(?<!no )\b(?:fresh|complete|full) (?:combined )?(?:quark )?(?:run|calculation) (?:was|has been) "
+                      r"(?:started|completed|run|finished|done)\b", t["error-propagation"] + " " + t["progress-answer"]):
+        bad.append("implied full run")
+    if re.search(r"(?i)(?<!no )(?<!not )(?:combined|complete|full) (?:quark )?run (?:result|returned|gave)", html):
+        bad.append("implied full-run result")
+    if "nineteen further zeros" not in t["triangle-limits"] or "anchor only" not in t["triangle-limits"]:
+        bad.append("third pole unqualified")
+    if "Direct check · failed." not in t["offline-check-later"] or \
+            "Implementation checks · to 20 Dec 2026, 18:54 UTC · direct check failed" not in t["progress"]:
+        bad.append("direct failure unmarked")
+    if html.count("Error propagation and run decision · to 20 Dec 2026, 20:14 UTC") != 1:
+        bad.append("stamp")
+    return bad
+
+
+class StaleV101Guard(unittest.TestCase):
+    """Fail on the v101 page and pass on the page with the error propagation and run decision to 20:14 UTC."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.html = (ROOT / "index.html").read_text()
+        page = Sections(V102_IDS)
+        page.feed(cls.html)
+        cls.order, cls.attrs, cls.t = page.order, page.attrs, {k: page.joined(k) for k in V102_IDS}
+        cls.name = cls.attrs["progress-jump"]["aria-label"]
+        cls.new = cls.t["error-propagation"]
+
+    def test_page_meets_every_v102_condition(self):
+        self.assertEqual(v102_problems(self.html), [])
+
+    def test_controls_catch_regressions(self):
+        cases = {
+            "direct-only": ("With the reuse in the pentagon integrals included it became about 0.50 times. ", ""),
+            "full run": ("No fresh combined quark run was started in this trial window.",
+                         "A fresh combined quark run was completed in this trial window."),
+            "third pole": ("The proof for ε⁻³ still assumes nineteen further zeros in the compiled starting orders.",
+                           "The proof for ε⁻³ is complete."),
+            "unmarked offline": ("<b>Direct check · failed.</b> ", ""),
+            "unmarked stamp": ("18:54 UTC · direct check failed</span>", "18:54 UTC</span>"),
+            "old page": ('id="error-propagation"', 'id="error-propagation-x"'),
+        }
+        for label, (old, new) in cases.items():
+            self.assertEqual(self.html.count(old), 1, label)
+            self.assertTrue(v102_problems(self.html.replace(old, new)), label)
+
+    def test_new_section_is_dated_separate_and_reachable_without_a_new_jump_link(self):
+        o = self.order.index
+        self.assertEqual(self.attrs["error-propagation"].get("aria-labelledby"), "error-propagation-title")
+        self.assertEqual(self.html.count('<time datetime="2026-12-20T20:14Z">'), 1)
+        self.assertLess(o("implementation-checks"), o("error-propagation"))
+        self.assertLess(o("error-propagation"), o("progress-notes"))
+        self.assertLess(o("progress-answer"), o("implementation-checks"))
+        self.assertIn('<a href="#error-propagation-title">error propagation and run decision</a>', self.t["progress-answer"] and self.html)
+        self.assertIn("Error propagation and run decision · to 20 Dec 2026, 20:14 UTC", self.t["progress"])
+        self.assertIn("Supporting checks · to 20 Dec 2026, 20:14 UTC", self.t["error-propagation-details"])
+        self.assertIn("Added after the implementation checks · engineering checks at named events · no fresh combined run · "
+                      "no graph credit · no values shown", self.new)
+        self.assertEqual(self.html.count('class="correction-link"'), 4)
+        self.assertEqual(self.html.count('class="progress-jump"'), 1)
+        self.assertEqual(self.html.count('id="progress-answer"'), 1)
+        self.assertEqual(self.html.split('id="progress-answer"', 1)[1].split("</p>", 1)[0].count("<a "), 1)
+        for target in re.findall(r'href="#([\w-]+)"', self.html):
+            self.assertIn(target, self.order, target)
+
+    def test_count_of_81_keeps_its_qualifier_and_is_never_doubled(self):
+        self.assertEqual(re.findall(r"<strong>(\d+) <span>", self.html), ["81", "77", "4", "6"])
+        self.assertIn("The same 81 of 87 quark graphs returned together at each of two known events, counted once. Diagnostic only",
+                      self.name)
+        self.assertIn("Diagnostic only · unreleased core · stored pentabubble values · no values shown", self.t["progress-jump"])
+        self.assertEqual(self.html.count("The count stays at 81 of 87 as a diagnostic with all its limits."), 1)
+        self.assertIn("The diagnostic count of 81 and its limits are unchanged.", self.new)
+        text = " ".join((self.t["progress"], self.t["progress-jump"], self.name))
+        self.assertNotRegex(text, r"\b(?:85|87 of 87|88|91|100|154|158|162|172)\b|81 \+|\+ 81|81 × 2|2 × 81|= 81\b|\b81 =")
+        self.assertNotRegex(text, r"(?i)\b(?:8[2-7]|9\d) (?:of|/) 87\b|87 graphs (?:returned|computed|evaluated)|"
+                                  r"total (?:of|for) the 87|complete (?:quark|channel) result (?:is|was)")
+        self.assertNotRegex(self.new + self.t["progress-answer"],
+                            r"(?i)graph credit (?:is|was) (?:given|earned)|new (?:graph )?count|\b(?:approved|admitted|released|"
+                            r"qualified|authori[sz]ed)\b")
+
+    def test_earlier_statements_clarified_without_changing_values(self):
+        html = self.html
+        for old in ("One earlier note counted 96 cells, and that count is wrong.",
+                    "The earlier description of a numerical cancellation at that order was inaccurate.",
+                    "The Born projection itself came in as a shared input."):
+            self.assertNotIn(old, html)
+        for new in ("One note in that earlier check counted 96 cells by including two further orders. This is a counting "
+                    "inconsistency in the earlier text and changes no value.",
+                    "The earlier description of an exact cancellation inside each unit at that order was inaccurate, since the "
+                    "term is absent.", "The one-loop Born projection itself came in as a shared input.",
+                    "a separately derived light-quark loop factor and the one-loop Born projection, bare and renormalized"):
+            self.assertEqual(html.count(new), 1, new)
+        self.assertEqual(html.count("64 complex cells"), 1)
+        self.assertEqual(html.count("96 cells"), 1)
+        self.assertNotIn("64 complex cells", self.new)
+        # Failures and conditional checks of earlier releases stay in place.
+        for kept in ("Direct precision check · failed.", "The failed test of 13:11 UTC stands.", "The failed result stands.",
+                     "Real use of the combined caller stays on hold."):
+            self.assertEqual(html.count(kept), 1, kept)
+
+    def test_dates_are_labelled_and_nothing_after_the_cutoff(self):
+        for stamp, count in V102_STAMPS.items():
+            self.assertEqual(self.html.count(stamp), count, stamp)
+        self.assertNotRegex(self.html, AFTER_V102_CUTOFF)
+        self.assertNotRegex(self.html, r"(?i)\b(?:2[1-9]|3[01]) Dec 2026\b|\b(?:tomorrow|next week|by (?:jan|feb|mar))\b")
+        self.assertNotIn("20:14", self.t["implementation-checks"] + self.t["offline-check"])
+        self.assertEqual(self.html.count("20 Dec 2026, 18:54 UTC"), 3)
+
+    def test_plain_words_and_no_internal_codes_or_values(self):
+        text = " ".join((self.new, self.t["progress-answer"], self.t["offline-check-later"]))
+        self.assertNotIn(";", text)
+        self.assertNotRegex(text, r":\s")
+        self.assertNotRegex(text, r"(?i)\b(?:but|whereas|rather than|instead of|unlike|however|although|though|while|yet|despite)\b")
+        self.assertNotRegex(text, r"(?i)\b(?:aa\d+|a\d\d[dr]\d+|hh\d+|jj\d+|pp\d+|mm\d+|kk\d+|q11|q36|topline8|topside6|triangle6|"
+                                  r"penta4|joined8|tri6\w*|E_delta_s|P500|T-?prime|S0|S2|C2[4-7]|archive|json|private|receipt|task|"
+                                  r"token|ledger|grant|claude|opus|astra|gpt|ninjars|oneloopmaster|TIRust|RustRed|RustFlow|FeynKit|"
+                                  r"HEPKit|master 12|SIGTERM|cargo|rustc)\b")
+        self.assertNotRegex(text, r"\b[0-9a-f]{12,}\b|/(?:home|shared|tmp|common)/|https?:|\.rs\b|\.py\b")
+        self.assertNotRegex(text, r"(?i)\b(?:will|would|expect(?:ed)? to|forecast|validat\w*|certified result|completion|percent|"
+                                  r"weeks?|hours? (?:left|remaining)|deadline|eta)\b|\d\s*%")
+        # No scientific value. Only the two ratios of the box correction and plain counts appear.
+        self.assertEqual(re.findall(r"\d+\.\d+", text), ["0.50"])
+        self.assertNotRegex(text, r"\d[eE][+-]?\d|×\s*10|\bsigma\b|\bσ\b")
+        self.assertEqual(self.html.count("Claude Opus 5.5"), 3)
+
+    def test_v101_page_fails_this_guard(self):
+        # The v101 page lacks the section, the answer and the marks. Rebuild it from the clarified strings and check.
+        old = self.html
+        old = old.split('          <section class="pole-check" id="error-propagation"', 1)[0] + \
+            '          <details class="progress-more" id="progress-notes">' + \
+            old.split('          <details class="progress-more" id="progress-notes">', 1)[1]
+        old = re.sub(r'\n          <p class="progress-lead" id="progress-answer">.*?</p>', "", old, count=1, flags=re.S)
+        old = old.replace("<b>Direct check · failed.</b> ", "").replace(" · direct check failed", "")
+        self.assertNotIn('id="error-propagation"', old)
+        self.assertTrue(v102_problems(old))

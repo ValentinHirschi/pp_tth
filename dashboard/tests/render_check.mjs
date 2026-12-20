@@ -16,7 +16,7 @@ export async function checkPage() {
   };
   const fits = name => {
     const elems = all(".wrap, #theme, #theme label, .route, .step, .component, .sample-table, .matrix, .family-card, .gap, " +
-      ".overview, .fresh, .fixed, .brief, .progress-jump, .progress, .progress-steps, .progress-facts, #progress-limits, #grouping-correction, #triangle-poles, #shifted-poles, #engineering-summary, #corrected-poles, #engineering-details, #progress-notes, #correction-link, #failed-link, #corrected-link, #offline-check, #offline-link, #engineering-update, #engineering-update-details, #implementation-checks, #implementation-checks-details, #family-timing, #grouped-timing, #joined-timing, #engineering-timing, #reduction-example, #solver-example, #solver-followup, " +
+      ".overview, .fresh, .fixed, .brief, .progress-jump, .progress, .progress-steps, .progress-facts, #progress-limits, #grouping-correction, #triangle-poles, #shifted-poles, #engineering-summary, #corrected-poles, #engineering-details, #progress-notes, #correction-link, #failed-link, #corrected-link, #offline-check, #offline-link, #engineering-update, #engineering-update-details, #implementation-checks, #implementation-checks-details, #progress-answer, #error-propagation, #error-propagation-details, #family-timing, #grouped-timing, #joined-timing, #engineering-timing, #reduction-example, #solver-example, #solver-followup, " +
       ".clocks, .point-table, #point-source, #filters, #bars, .coverage-link, #detail, .detail-part, .dialog-main");
     const overflow = elems.filter(e => e.offsetWidth && e.scrollWidth > e.clientWidth + 2);
     check(document.documentElement.scrollWidth <= innerWidth + 1 && !overflow.length,
@@ -219,6 +219,24 @@ export async function checkPage() {
     text("#implementation-state").includes("Real use of the combined caller stays on hold.") &&
     all("#progress-steps strong").map(e => e.textContent.trim()).join() === "81 / 87,77 of the 81,4 of the 81,6 / 87",
     "Implementation checks");
+  // v102: the error propagation and run decision follow the implementation checks. A short answer in the upper progress
+  // area links to it without a new jump link. The direct precision failure is marked at the offline check and the stamp.
+  one("#error-propagation-details").open = true;
+  check(one("#implementation-checks").compareDocumentPosition(one("#error-propagation")) === Node.DOCUMENT_POSITION_FOLLOWING &&
+    one("#error-propagation").compareDocumentPosition(one("#progress-notes")) === Node.DOCUMENT_POSITION_FOLLOWING &&
+    one("#error-propagation").offsetWidth === one("#implementation-checks").offsetWidth &&
+    one("#progress-answer").offsetHeight > 0 && one("#progress-answer a").hash === "#error-propagation-title" &&
+    one("#progress-answer").compareDocumentPosition(one("#progress-figure")) === Node.DOCUMENT_POSITION_FOLLOWING &&
+    text("#error-propagation-title") === "Error propagation and run decision · to 20 Dec 2026, 20:14 UTC" &&
+    all("#run-decision li").length === 4 && all("#box-propagation li").length === 3 && all("#lower-limits li").length === 4 &&
+    all("#triangle-limits li").length === 5 && all("#follow-ups li").length === 3 &&
+    all("#error-propagation li").every(e => e.offsetHeight > 0) && one("#error-propagation-details").offsetHeight > 0 &&
+    text("#offline-check-later").startsWith("Direct check · failed.") &&
+    text("#progress").includes("Implementation checks · to 20 Dec 2026, 18:54 UTC · direct check failed") &&
+    text("#box-propagation").includes("about 0.50 times") && text("#triangle-limits").includes("nineteen further zeros") &&
+    all(".correction-link").length === 4 &&
+    all("#progress-steps strong").map(e => e.textContent.trim()).join() === "81 / 87,77 of the 81,4 of the 81,6 / 87",
+    "Error propagation and run decision");
   check(text("#joined-timing").includes("146.9 s") && text("#joined-timing").includes("231,280 KiB") &&
     text("#joined-timing").includes("sampled, not a kernel peak") &&
     ["141.9 s", "235,808 KiB", "0.844 s", "95.438 s", "17.234 s", "28.374 s", "same public event with different code"]
@@ -400,8 +418,8 @@ if (typeof document === "undefined") {
       page.split("20 Dec 2026, 14:16 UTC").length === 3 && page.split("20 Dec 2026, 16:32 UTC").length === 3 &&
       page.split("20 Dec 2026, 13:46 UTC").length === 2 &&
       page.split("20 Dec 2026, 17:07 UTC").length === 4 && page.split("20 Dec 2026, 17:23 UTC").length === 4 &&
-      page.split("20 Dec 2026, 18:54 UTC").length === 4 &&
-      !/20 Dec 2026, (?:13:(?:4[7-9]|5\d)|14:(?:0\d|1[0-57-9]|2[0-68-9]|[3-5]\d)|15:\d\d|16:(?:[0-2]\d|3[0135-9]|[45]\d)|17:(?:0[0-68-9]|1\d|2[0-24-9]|[3-5]\d)|18:(?:[0-4]\d|5[0-35-9])|19:\d\d|2[0-3]:\d\d)/.test(page) &&
+      page.split("20 Dec 2026, 18:54 UTC").length === 4 && page.split("20 Dec 2026, 20:14 UTC").length === 5 &&
+      !/20 Dec 2026, (?:13:(?:4[7-9]|5\d)|14:(?:0\d|1[0-57-9]|2[0-68-9]|[3-5]\d)|15:\d\d|16:(?:[0-2]\d|3[0135-9]|[45]\d)|17:(?:0[0-68-9]|1\d|2[0-24-9]|[3-5]\d)|18:(?:[0-4]\d|5[0-35-9])|19:\d\d|20:(?:0\d|1[0-35-9]|[2-5]\d)|2[1-3]:\d\d)/.test(page) &&
       !/\b(?:q11|topline8|mm5\d|hh1\d|a49r1|a49d1|a49d5|pp2[58])\b/.test(page));
     assert.ok(!page.includes("One-loop square at the changed energy") && !page.includes("last board report") &&
       !page.includes("at 24 threads") && !page.includes("in progress") && !page.includes("Correction and failed pole test"));
@@ -467,15 +485,41 @@ if (typeof document === "undefined") {
       "The supplier is not qualified.", "The failed test of 13:11 UTC stands.", "Real use of the combined caller stays on hold.",
       "That prediction failed on every nonzero entry.", "It does not verify the signs used in production across the Born and lower orders.",
       "It does not certify the numerical program at new inputs.", "These 81 labels count zero entries and no graphs.",
-      "The earlier description of a numerical cancellation at that order was inaccurate.",
+      "The earlier description of an exact cancellation inside each unit at that order was inaccurate, since the term is absent.",
       "These isolated engine checks give no single-core timing of a complete run.",
       "The first comparison rule wrongly included that timing hash and was amended, and that miss stays on record.",
-      "One earlier note counted 96 cells, and that count is wrong.",
+      "One note in that earlier check counted 96 cells by including two further orders. This is a counting inconsistency in the earlier text and changes no value.",
       "The archived record in this comparison comes from the project’s own earlier calculation and is no experimental measurement.",
-      "The Born projection itself came in as a shared input.", "one at each of the four events",
+      "The one-loop Born projection itself came in as a shared input.", "one at each of the four events",
       "The count stays at 81 of 87 as a diagnostic with all its limits."].every(v => page.split(v).length === 2) &&
       page.split('<a href="#engineering-update">engineering update of 17:23 UTC</a>').length === 3 &&
       !/\b(?:rustred|binary64|faster|slower|ratio|speed-?up)\b|\b\d+(?:\.\d+)?\s*(?:×|x\b)/i.test(page.split('id="implementation-checks"')[1].split("</section>")[0]));
+    // v102: error propagation and run decision to 20:14 UTC after the implementation checks, one short answer with one
+    // internal link in the upper area, the marked direct failure and the clarified earlier statements.
+    const v102 = page.split('id="error-propagation"')[1].split("</section>")[0];
+    assert.ok(page.indexOf('id="implementation-checks"') < page.indexOf('id="error-propagation"') &&
+      page.indexOf('id="error-propagation"') < page.indexOf('id="progress-notes"') &&
+      page.indexOf('id="progress-answer"') < page.indexOf('id="progress-figure"') &&
+      page.split('class="correction-link"').length === 5 && page.split('class="progress-jump"').length === 2 &&
+      page.split("20 Dec 2026, 20:14 UTC").length === 5 && page.split("20 Dec 2026, 18:54 UTC").length === 4 &&
+      page.includes('<a href="#error-propagation-title">error propagation and run decision</a>') &&
+      !/2[1-9] Dec 2026|20 Dec 2026, (?:20:(?:0\d|1[0-35-9]|[2-5]\d)|2[1-3]:\d\d)/.test(page) &&
+      !page.includes("One earlier note counted 96 cells, and that count is wrong.") &&
+      !page.includes("numerical cancellation at that order") && !page.includes("The Born projection itself came in"));
+    assert.ok(["Still missing before a complete quark calculation on one CPU.",
+      "No fresh combined run was started in the trial window to 20 Dec 2026, 20:14 UTC.",
+      "Implementation checks · to 20 Dec 2026, 18:54 UTC · direct check failed", "<b>Direct check · failed.</b>",
+      "about 21 times its stated correlated uncertainty in the study of the direct terms alone",
+      "With the reuse in the pentagon integrals included it became about 0.50 times.",
+      "These uncertainties are estimates and no proven bounds.", "so the complete propagation needs an independent check",
+      "The proof for ε⁻³ still assumes nineteen further zeros in the compiled starting orders.",
+      "It does not transfer to the operational executable.", "Failed direct precision check.",
+      "The six precision failures stay the result of the actual supplier.", "It is no fresh end-to-end run.",
+      "Three of four transport benchmarks succeeded and the fourth was not established.",
+      "This is a technical check only and approves nothing.", "does not show the reference to be wrong",
+      "The diagnostic count of 81 and its limits are unchanged."].every(v => page.split(v).length === 2) &&
+      !/;|:\s|\b(?:but|whereas|however|although|though|while|yet|despite|will|would|forecast|validat\w*|approved|qualified)\b/i.test(v102.replace(/<[^>]+>/g, "")) &&
+      !/\b(?:aa|hh|jj|pp|mm|kk)\d+\b|P500|E_delta_s|triangle6|penta4|master 12|\b91\b|\b172\b/i.test(v102));
     assert.equal(Object.keys(data.priority).length, 2);
     // Exercise the real head script, DOM setup and selection handlers while data is still pending.
     assert.match(page, /<script src="\/dashboard\.js"><\/script>[\s\S]*<body/);
