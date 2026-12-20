@@ -16,7 +16,7 @@ export async function checkPage() {
   };
   const fits = name => {
     const elems = all(".wrap, #theme, #theme label, .route, .step, .component, .sample-table, .matrix, .family-card, .gap, " +
-      ".overview, .fresh, .fixed, .brief, .progress-jump, .progress, .progress-steps, .progress-facts, #progress-limits, #grouping-correction, #triangle-poles, #shifted-poles, #engineering-summary, #corrected-poles, #engineering-details, #progress-notes, #correction-link, #failed-link, #corrected-link, #family-timing, #grouped-timing, #joined-timing, #engineering-timing, #reduction-example, #solver-example, #solver-followup, " +
+      ".overview, .fresh, .fixed, .brief, .progress-jump, .progress, .progress-steps, .progress-facts, #progress-limits, #grouping-correction, #triangle-poles, #shifted-poles, #engineering-summary, #corrected-poles, #engineering-details, #progress-notes, #correction-link, #failed-link, #corrected-link, #offline-check, #offline-link, #engineering-update, #engineering-update-details, #family-timing, #grouped-timing, #joined-timing, #engineering-timing, #reduction-example, #solver-example, #solver-followup, " +
       ".clocks, .point-table, #point-source, #filters, #bars, .coverage-link, #detail, .detail-part, .dialog-main");
     const overflow = elems.filter(e => e.offsetWidth && e.scrollWidth > e.clientWidth + 2);
     check(document.documentElement.scrollWidth <= innerWidth + 1 && !overflow.length,
@@ -138,7 +138,8 @@ export async function checkPage() {
     text("#engineering-summary").includes("178.69 s elapsed on one core") &&
     text("#family-timing").includes("7,764 s wall and 171,160 CPU-s, including") &&
     text("#family-timing").includes("Its record names 24 threads, and up to 28 threads were observed in the process during that run.") &&
-    text("#engineering-summary").includes("Finite one-loop input at the changed energy.") &&
+    text("#engineering-summary").includes("Signed one-loop Born projection at the changed energy, ε⁻² to ε⁰.") &&
+    !document.body.textContent.includes("Finite one-loop input") &&
     text("#engineering-summary").includes("The one-loop square is a separate contribution, and these 18 comparisons do not test it.") &&
     !text("#engineering-summary").includes("One-loop square at the changed energy") &&
     text("#triangle-poles").includes("That prediction used inputs that include the 19 graphs integrated graph by graph") &&
@@ -177,6 +178,29 @@ export async function checkPage() {
     jump.getAttribute("aria-label").includes("A separate corrected pole test at the same energy passed conditionally on 20 Dec 2026, 14:27 UTC.") &&
     all("#progress-steps strong").map(e => e.textContent.trim()).join() === "81 / 87,77 of the 81,4 of the 81,6 / 87",
     "Separate corrected pole test");
+  // v100: the grouped offline check follows the corrected test as its own diagnostic section, linked from the top, and
+  // the engineering update with the limits of real execution follows the summary. The 81 and the failure are unchanged.
+  one("#engineering-update-details").open = true;
+  const offline = one("#offline-link");
+  check(offline.hash === "#offline-check" && offline.offsetHeight >= 44 && offline.getBoundingClientRect().left >= 0 &&
+    corrected.compareDocumentPosition(offline) === Node.DOCUMENT_POSITION_FOLLOWING &&
+    offline.compareDocumentPosition(one("#fresh-title")) === Node.DOCUMENT_POSITION_FOLLOWING &&
+    text("#offline-link") === "Grouped offline check · stored records only · 20 Dec 2026 ↓" &&
+    one("#corrected-poles").compareDocumentPosition(one("#offline-check")) === Node.DOCUMENT_POSITION_FOLLOWING &&
+    one("#offline-check").compareDocumentPosition(one("#engineering-summary")) === Node.DOCUMENT_POSITION_FOLLOWING &&
+    one("#engineering-summary").compareDocumentPosition(one("#engineering-update")) === Node.DOCUMENT_POSITION_FOLLOWING &&
+    one("#engineering-update").compareDocumentPosition(one("#progress-notes")) === Node.DOCUMENT_POSITION_FOLLOWING &&
+    one("#offline-check").offsetWidth === one("#corrected-poles").offsetWidth &&
+    text("#offline-check-title") === "Grouped offline check at the changed energy · 20 Dec 2026, 17:07 UTC Diagnostic" &&
+    text("#offline-check").includes("This is no fresh run of 87 graphs and no increase over the earlier diagnostic coverage.") &&
+    all("#offline-check-facts li").length === 5 && all("#offline-check-conditions li").length === 5 &&
+    all("#offline-check li, #engineering-update li").every(e => e.offsetHeight > 0) &&
+    text("#engineering-update-title") === "Engineering update · to 20 Dec 2026, 17:23 UTC" &&
+    text("#engineering-update").includes("All 1,632 signed comparisons met their stated allowance.") &&
+    one("#engineering-update-details").offsetHeight > 0 &&
+    jump.getAttribute("aria-label").includes("It is no new run and gives no new count. The count stays at 81.") &&
+    all("#progress-steps strong").map(e => e.textContent.trim()).join() === "81 / 87,77 of the 81,4 of the 81,6 / 87",
+    "Grouped offline check and engineering update");
   check(text("#joined-timing").includes("146.9 s") && text("#joined-timing").includes("231,280 KiB") &&
     text("#joined-timing").includes("sampled, not a kernel peak") &&
     ["141.9 s", "235,808 KiB", "0.844 s", "95.438 s", "17.234 s", "28.374 s", "same public event with different code"]
@@ -197,6 +221,7 @@ export async function checkPage() {
   one("#diagnostics").open = false;
   one("#joined-timing").open = false;
   one("#solver-followup").open = false;
+  one("#engineering-update-details").open = false;
   for (const mode of ["gg", "other", "square", "qqbar"]) {
     click('[data-route="' + mode + '"]');
     const first = all("#route-rows .route").length;
@@ -344,7 +369,7 @@ if (typeof document === "undefined") {
       "All three sensitive comparisons failed, even at three times the combined error estimate.",
       "The other five were consistent with zero and gave no discrimination.", "The failed result stands.",
       "The lower-order prediction needs no global unit adjustment.", "All 18 of these 18 signed components agreed",
-      "Finite one-loop input at the changed energy.", "these 18 comparisons do not test it.", "A warm repeat took 24.4 s.",
+      "Signed one-loop Born projection at the changed energy, ε⁻² to ε⁰.", "these 18 comparisons do not test it.", "A warm repeat took 24.4 s.",
       "observed 24 integration accumulators", "Five deliberately inserted errors", "up to 28 threads were observed",
       "All 204 of 204 complex comparisons agreed using the same master values.", "178.69 s elapsed on one core",
       "3160 s wall and 38,577 CPU-s", "No complete timing exists for the whole channel.", "7,764 s wall and 171,160 CPU-s",
@@ -355,7 +380,8 @@ if (typeof document === "undefined") {
         .every(v => page.split(v).length === 4) &&
       page.split("20 Dec 2026, 14:16 UTC").length === 3 && page.split("20 Dec 2026, 16:32 UTC").length === 3 &&
       page.split("20 Dec 2026, 13:46 UTC").length === 2 &&
-      !/20 Dec 2026, (?:13:(?:4[7-9]|5\d)|14:(?:0\d|1[0-57-9]|2[0-68-9]|[3-5]\d)|15:\d\d|16:(?:[0-2]\d|3[0135-9]|[45]\d)|1[7-9]:\d\d|2[0-3]:\d\d)/.test(page) &&
+      page.split("20 Dec 2026, 17:07 UTC").length === 4 && page.split("20 Dec 2026, 17:23 UTC").length === 4 &&
+      !/20 Dec 2026, (?:13:(?:4[7-9]|5\d)|14:(?:0\d|1[0-57-9]|2[0-68-9]|[3-5]\d)|15:\d\d|16:(?:[0-2]\d|3[0135-9]|[45]\d)|17:(?:0[0-68-9]|1\d|2[0-24-9]|[3-5]\d)|1[89]:\d\d|2[0-3]:\d\d)/.test(page) &&
       !/\b(?:q11|topline8|mm5\d|hh1\d|a49r1|a49d1|a49d5|pp2[58])\b/.test(page));
     assert.ok(!page.includes("One-loop square at the changed energy") && !page.includes("last board report") &&
       !page.includes("at 24 threads") && !page.includes("in progress") && !page.includes("Correction and failed pole test"));
@@ -385,6 +411,24 @@ if (typeof document === "undefined") {
       /\.correction-link \{[^}]*min-height: 44px/.test(css));
     assert.ok(["149.9 s", "151.9 s", "141.7 s", "143.0 s", "37,438 s", "74,783 s"].every(v => page.split(v).length === 2));
     assert.ok(/\.nest-penta \{ flex: 4 1 0/.test(css) && /\.nest-gap \{ flex: 6 1 0/.test(css));
+    // v100: corrected projection heading, a separate grouped offline check with its limits, a fourth top link and the
+    // engineering update with the limits of real execution. No new count, the failure and the 81 stay.
+    assert.ok(!page.includes("Finite one-loop input") && page.includes("Signed one-loop Born projection through ε¹.") &&
+      page.indexOf('id="corrected-poles"') < page.indexOf('id="offline-check"') &&
+      page.indexOf('id="offline-check"') < page.indexOf('id="engineering-summary"') &&
+      page.indexOf('id="engineering-summary"') < page.indexOf('id="engineering-update"') &&
+      page.indexOf('id="engineering-update"') < page.indexOf('id="progress-notes"') &&
+      page.indexOf('id="corrected-link"') < page.indexOf('id="offline-link"') &&
+      page.indexOf('id="offline-link"') < page.indexOf('id="fresh-title"') &&
+      page.includes('class="correction-link" id="offline-link" href="#offline-check"'));
+    assert.ok(["This is no fresh run of 87 graphs and no increase over the earlier diagnostic coverage.",
+      "The two triangle components at ε⁻⁴, real and imaginary, are zeros only under stated conditions.",
+      "An independent reader reproduced all 75 values of the final assembly step.", "No one-loop library ran in this check.",
+      "All 1,632 signed comparisons met their stated allowance.", "This is no general qualification of the lower side or of the square.",
+      "All 150 slots were checked offline, and not all of them were computed afresh.",
+      "Proper stopping, input identity and accounting need verification before a fresh complete run.",
+      "supports the first 11 of its 111 starting rows only", "ran 208 paired mutation checks with deliberately altered inputs"]
+      .every(v => page.split(v).length === 2) && !page.includes("104 mutation checks") && !/\b162\b|87 of 87/.test(page));
     assert.ok(["153.3 s", "157.4 s", "144,844 KiB", "about 109.99 s", "2.48 s", "2.53 s"].every(v => page.split(v).length === 2));
     assert.ok(!/156\.5|99\.1|4\.468|110\.0/.test(page));
     assert.ok(!/\.progress-steps li > span a \{ min-height: 40px/.test(css));
