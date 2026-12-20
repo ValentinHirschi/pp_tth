@@ -16,7 +16,7 @@ export async function checkPage() {
   };
   const fits = name => {
     const elems = all(".wrap, #theme, #theme label, .route, .step, .component, .sample-table, .matrix, .family-card, .gap, " +
-      ".overview, .fresh, .fixed, .brief, .progress-jump, .progress, .progress-steps, .progress-facts, #progress-notes, #joined-timing, #engineering-timing, #reduction-example, #solver-example, #solver-followup, " +
+      ".overview, .fresh, .fixed, .brief, .progress-jump, .progress, .progress-steps, .progress-facts, #progress-limits, #progress-notes, #joined-timing, #engineering-timing, #reduction-example, #solver-example, #solver-followup, " +
       ".clocks, .point-table, #point-source, #filters, #bars, .coverage-link, #detail, .detail-part, .dialog-main");
     const overflow = elems.filter(e => e.offsetWidth && e.scrollWidth > e.clientWidth + 2);
     check(document.documentElement.scrollWidth <= innerWidth + 1 && !overflow.length,
@@ -80,19 +80,29 @@ export async function checkPage() {
     all(".progress-links a, .progress-steps a, #progress-notes summary").every(e => e.offsetHeight >= 44) &&
     all(".progress-missing .state").every(e => e.getClientRects().length === 1 && e.offsetHeight < 2 * parseFloat(getComputedStyle(e).lineHeight) + 10),
     "First-screen progress shortcut");
-  check(text("#progress-time") === "Engineering evidence · 19 Dec 2026, 05:12 UTC" &&
-    text("#progress-jump").includes("19 Dec 2026, 05:12 UTC") && text("#progress-jump").includes("Diagnostic only") &&
-    text("#progress-jump").includes("The same 77 of 87 quark graphs returned together at each of two known events") &&
-    jump.getAttribute("aria-label").includes("The same 77 of 87 quark graphs returned together at each of two known events") &&
+  check(text("#progress-time") === "Engineering evidence · 20 Dec 2026, 06:35 UTC" &&
+    text("#progress-jump").includes("20 Dec 2026, 06:35 UTC") && text("#progress-jump").includes("Diagnostic only") &&
+    ["unreleased core", "stored pentabubble values", "no values shown"].every(v => text("#progress-jump").includes(v)) &&
+    text("#progress-jump").includes("The same 81 of 87 quark graphs returned together at each of two known events") &&
+    jump.getAttribute("aria-label").includes("The same 81 of 87 quark graphs returned together at each of two known events") &&
+    jump.getAttribute("aria-label").includes("Diagnostic only, on an unreleased core version") &&
+    text("#progress").includes("Five suppliers at B and A · 19 Dec 2026, 22:31 and 22:33 UTC") &&
+    text("#progress").includes("Independent repeat · 20 Dec 2026, 06:27 to 06:32 UTC") &&
+    all("#progress-limits li").length === 6 && all("#progress-limits li").every(e => e.offsetHeight > 0) &&
+    ["Not a completion, not a total and not a validation", "unreleased working version of the core",
+      "evaluates nothing when called", "this page shows none of them", "checked against their recorded checksums",
+      "No outside observer witnessed", "Claude Opus 5.5 reviewed this independently"].every(v => text("#progress-limits").includes(v)) &&
+    one("#progress-steps").compareDocumentPosition(one("#progress-limits")) === Node.DOCUMENT_POSITION_FOLLOWING &&
     text("#progress").includes("Joined run at A · 19 Dec 2026, 02:33 to 02:35 UTC") &&
     text("#progress").includes("Joined run at B · 19 Dec 2026") && text("#progress-notes").includes("2,915 bytes") &&
     text("#progress-notes").includes("passed 38 of 38 checks") && text("#progress-notes").includes("passed 17 of 17 checks") &&
-    !/\b154\b/.test(text("#progress") + " " + text("#progress-jump") + " " + text("#joined-timing")) &&
-    !text("#progress").includes("02:39") &&
-    all("#progress-steps strong").map(e => e.textContent.trim()).join() === "77 / 87,44 of the 77,33 of the 77,10 / 87" &&
+    !/\b154\b|\b162\b/.test(text("#progress") + " " + text("#progress-jump") + " " + text("#joined-timing")) &&
+    !text("#progress").includes("02:39") && !text("#progress").includes("05:12") &&
+    all("#progress-steps strong").map(e => e.textContent.trim()).join() === "81 / 87,77 of the 81,4 of the 81,6 / 87" &&
     one("#progress").compareDocumentPosition(one("#results")) === Node.DOCUMENT_POSITION_FOLLOWING &&
     one("#progress").offsetHeight > 0 && one(".nest-gap").offsetWidth > 0 &&
-    one(".nest-added").offsetWidth < one(".nest-first").offsetWidth && one(".nest-gap").offsetWidth < one(".nest-added").offsetWidth,
+    one(".nest-added").offsetWidth < one(".nest-first").offsetWidth && one(".nest-gap").offsetWidth < one(".nest-added").offsetWidth &&
+    one(".nest-penta").offsetWidth > 0 && one(".nest-penta").offsetWidth < one(".nest-gap").offsetWidth,
     "Engineering progress");
   check(text("#joined-timing").includes("146.9 s") && text("#joined-timing").includes("231,280 KiB") &&
     text("#joined-timing").includes("sampled, not a kernel peak") &&
@@ -101,6 +111,8 @@ export async function checkPage() {
     ["153.3 s", "157.4 s", "144,844 KiB", "about 0.73 s", "about 109.99 s", "about 17.76 s", "about 28.84 s", "2.48 s", "2.53 s",
       "Values are approximate", "not included above"].every(value => text("#joined-timing").includes(value)) &&
     !/156\.5|99\.1|4\.468/.test(text("#joined-timing")) &&
+    ["149.9 s", "151.9 s", "141.7 s", "143.0 s", "37,438 s", "74,783 s", "different scopes and are not added"]
+      .every(value => text("#joined-timing").includes(value)) && !/291\.6|294\.9|112,221/.test(text("#joined-timing")) &&
     text("#solver-followup").includes("median of the 12 differences in peak memory within each block") &&
     text("#solver-followup").includes("1.18 s wall") && text("#solver-followup").includes("3,930"), "Joined run cost and follow-up");
   check(text("#engineering-timing").includes("1.947 s") && text("#engineering-timing").includes("15.00 MiB") &&
@@ -226,9 +238,18 @@ if (typeof document === "undefined") {
     // Both joined runs used the same public event. The v91 wording must not return.
     assert.ok(!page.includes("different event") && page.includes("used the same public event with different code"));
     // The same 77 graphs returned at two known events. They are counted once and the v92 status must not return.
-    assert.match(page, /aria-label="[^"]*The same 77 of 87 quark graphs returned together at each of two known events/);
-    assert.ok(!page.includes("returned together on one known event") && !page.includes("02:39 UTC") && !/\b154\b/.test(page));
-    assert.ok(page.includes("Engineering evidence · 19 Dec 2026, 05:12 UTC") && page.includes("Joined run at B · 19 Dec 2026"));
+    // 81 of 87 at two known events is a diagnostic with the review limits next to it. The v93 status must not return.
+    assert.match(page, /aria-label="[^"]*The same 81 of 87 quark graphs returned together at each of two known events, counted once\. Diagnostic only/);
+    assert.ok(!page.includes("returned together on one known event") && !page.includes("02:39 UTC") && !/\b154\b|\b162\b/.test(page));
+    assert.ok(!page.includes("05:12 UTC") && !page.includes("The same 77 of 87") && !page.includes("Need live producers"));
+    assert.ok(page.includes("Engineering evidence · 20 Dec 2026, 06:35 UTC") && page.includes("Joined run at B · 19 Dec 2026"));
+    assert.ok(["Not a completion, not a total and not a validation", "so the 81 is no result of the released code",
+      "looks up values computed beforehand and evaluates nothing when called", "this page shows none of them", "reconstructions checked against their recorded checksums",
+      "No outside observer witnessed the runs with five suppliers"].every(v => page.split(v).length === 2));
+    assert.ok(page.indexOf('id="progress-steps"') < page.indexOf('id="progress-limits"') &&
+      page.indexOf('id="progress-limits"') < page.indexOf('id="progress-notes"'));
+    assert.ok(["149.9 s", "151.9 s", "141.7 s", "143.0 s", "37,438 s", "74,783 s"].every(v => page.split(v).length === 2));
+    assert.ok(/\.nest-penta \{ flex: 4 1 0/.test(css) && /\.nest-gap \{ flex: 6 1 0/.test(css));
     assert.ok(["153.3 s", "157.4 s", "144,844 KiB", "about 109.99 s", "2.48 s", "2.53 s"].every(v => page.split(v).length === 2));
     assert.ok(!/156\.5|99\.1|4\.468|110\.0/.test(page));
     assert.ok(!/\.progress-steps li > span a \{ min-height: 40px/.test(css));

@@ -49,7 +49,7 @@
       <p>Results could not be verified.</p><button id="retry" type="button">Retry results</button>
     </div>
     <div id="content" hidden>
-      <a class="progress-jump" id="progress-jump" href="#progress" aria-label="Quark progress at changing momenta. The same 77 of 87 quark graphs returned together at each of two known events. Diagnostic only. Engineering evidence 19 Dec 2026, 05:12 UTC. Go to progress"><span class="jump-label">Changing momenta · q q̄ nₗ¹ · <time datetime="2026-12-19T05:12Z">19 Dec 2026, 05:12 UTC</time></span><span class="jump-count">The same <strong>77</strong> of 87 quark graphs returned together at each of two known events</span><span class="jump-scope">Diagnostic only</span><span class="jump-next">Progress <span aria-hidden="true">↓</span></span></a>
+      <a class="progress-jump" id="progress-jump" href="#progress" aria-label="Quark progress at changing momenta. The same 81 of 87 quark graphs returned together at each of two known events, counted once. Diagnostic only, on an unreleased core version. The four pentabubble graphs come from stored values computed beforehand. Candidate values, none shown. Engineering evidence 20 Dec 2026, 06:35 UTC. Go to progress"><span class="jump-label">Changing momenta · q q̄ nₗ¹ · <time datetime="2026-12-20T06:35Z">20 Dec 2026, 06:35 UTC</time></span><span class="jump-count">The same <strong>81</strong> of 87 quark graphs returned together at each of two known events</span><span class="jump-scope">Diagnostic only · unreleased core · stored pentabubble values · no values shown</span><span class="jump-next">Progress <span aria-hidden="true">↓</span></span></a>
       <div class="overview">
         <section class="fresh panel" aria-labelledby="fresh-title">
           <div class="row">
@@ -93,34 +93,49 @@
             <h2 id="progress-title">Changing momenta <span>· q q̄ nₗ¹ program</span></h2>
             <span class="state diagnostic">Engineering test</span>
           </div>
-          <p class="progress-dates"><time datetime="2026-12-19T05:12Z" id="progress-time">Engineering evidence · 19 Dec 2026, 05:12 UTC</time><span>Joined run at A · 19 Dec 2026, 02:33 to 02:35 UTC</span><span>Joined run at B · 19 Dec 2026</span><span>Science snapshot · 18 Dec 2026, 04:37 UTC · unchanged</span></p>
+          <p class="progress-dates"><time datetime="2026-12-20T06:35Z" id="progress-time">Engineering evidence · 20 Dec 2026, 06:35 UTC</time><span>Five suppliers at B and A · 19 Dec 2026, 22:31 and 22:33 UTC</span><span>Independent repeat · 20 Dec 2026, 06:27 to 06:32 UTC</span><span>Joined run at A · 19 Dec 2026, 02:33 to 02:35 UTC</span><span>Joined run at B · 19 Dec 2026</span><span>Science snapshot · 18 Dec 2026, 04:37 UTC · unchanged</span></p>
           <p class="progress-lead">The <b>530 / 530</b> graphs above cover one fixed 500 GeV event, with 87 quark and 443 gluon graphs. A general program that accepts changing momenta is still being built. The counts below follow that work. Graph totals stay at 2,935 / 4,482.</p>
           <figure class="nest-figure" id="progress-figure">
             <figcaption>Quark graphs at changing momenta · each bar segment counts out of 87</figcaption>
-            <div class="nest" role="img" aria-label="Out of 87 quark graphs. 44 returned in the first joined run at event A. 33 more returned in the later runs. The same 77 returned together at each of two known events, A and B, and are counted once. 10 still need live producers.">
-              <span class="nest-first"></span><span class="nest-added"></span><span class="nest-gap"></span>
+            <div class="nest" role="img" aria-label="Out of 87 quark graphs. 44 returned in the first joined run at event A. 33 more returned in the later runs. 4 pentabubble graphs returned from stored values in the runs with five suppliers. The same 81 returned together at each of two known events, A and B, and are counted once. 6 triangle graphs are still missing.">
+              <span class="nest-first"></span><span class="nest-added"></span><span class="nest-penta"></span><span class="nest-gap"></span>
             </div>
           </figure>
           <ol class="progress-steps" id="progress-steps">
-            <li class="step-event"><strong>77 <span>/ 87</span></strong><b>Returned together at each of two known events</b><span>The same 77 graphs as six diagnostic packets at event A and again at event B, counted once. Four providers in each joined run. Their numbers are unchecked.</span></li>
-            <li class="step-first"><strong>44 <span>of the 77</span></strong><b>The first groups</b><span>Driver report. Two groups of 36 and 8 graphs. The first joined run, 18 Dec 2026, 23:37 UTC, returned only these on the same public event.</span></li>
-            <li class="step-added"><strong>33 <span>of the 77</span></strong><b>Added on 19 Dec</b><span>Driver report. Groups of 14, 11 and 8 graphs from the other three providers, first at A, then at B.</span></li>
-            <li class="step-gap"><strong>10 <span>/ 87</span></strong><b>Need live producers</b><span><a href="#setup">Six triangle and four pentabubble graphs</a></span></li>
+            <li class="step-event"><strong>81 <span>/ 87</span></strong><b>Returned together at each of two known events · diagnostic only</b><span>The same 81 graphs as seven diagnostic packets at event A and again at event B, counted once. Five suppliers on an unreleased core version. Their numbers are candidates, not admitted, and none is shown.</span></li>
+            <li class="step-first"><strong>77 <span>of the 81</span></strong><b>The earlier six packets</b><span>Driver report. Two groups of 36 and 8 graphs. The first joined run, 18 Dec 2026, 23:37 UTC, returned only these on the same public event. Then groups of 14, 11 and 8 graphs from the other three providers on 19 Dec, first at A, then at B.</span></li>
+            <li class="step-penta"><strong>4 <span>of the 81</span></strong><b>Pentabubbles from stored values</b><span>The four pentabubble graphs. A fifth supplier looks up packets computed beforehand at A and B. It evaluates nothing when called.</span></li>
+            <li class="step-gap"><strong>6 <span>/ 87</span></strong><b>Still missing</b><span><a href="#setup">Six triangle graphs</a>, so no total is formed</span></li>
           </ol>
           <dl class="progress-facts">
-            <div><dt>What the two runs show</dt><dd>Both events are known public events, run with the same calculation code and different recording. A lacks its original responses. B saved all four inside the program, and two separate readers checked how they were packaged. All 17 protocol steps at A and all 22 at B were acknowledged. Each packet holds five ε orders. These 77 are counted once and include the 44. No partial sum was formed.</dd></div>
+            <div><dt>Limits of the 81</dt><dd><ul class="progress-limits" id="progress-limits">
+              <li>Diagnostic only. Not a completion, not a total and not a validation.</li>
+              <li>The joined runs used an unreleased working version of the core, not the released one. The joined call path is in no released revision, so the 81 is no result of the released code.</li>
+              <li>The pentabubble supplier returns stored packets at A and B. It looks up values computed beforehand and evaluates nothing when called.</li>
+              <li>All values are candidates. They are not admitted or released, and this page shows none of them.</li>
+              <li>At A the 77 earlier returns are reconstructions checked against their recorded checksums, because A lacks its original responses. No outside observer witnessed the runs with five suppliers.</li>
+              <li>Claude Opus 5.5 reviewed this independently on a separate account and passed it for display as a diagnostic, with these limits.</li>
+            </ul></dd></div>
             <div><dt>Still needed for a complete quark result</dt><dd><ul class="progress-missing">
-              <li><span class="state open">Open</span><span>Live producers at changing momenta for the 10 graphs, six triangles and four pentabubbles</span></li>
+              <li><span class="state open">Open</span><span>Live producers at changing momenta for the six triangle graphs, and for the four pentabubbles beyond the stored values at A and B</span></li>
+              <li><span class="state open">Open</span><span>A joined path in a released revision, then a total and a finite result</span></li>
+              <li><span class="state open">Open</span><span>Admitted values. The supplier code with the stored packets is not released, because that would publish candidate values. It waits for a decision by the owner.</span></li>
               <li><span class="state open">Pending</span><span>Independent validation of the packet coefficients and their uncertainties, first against a second one-loop provider</span></li>
               <li><span class="state open">Pending</span><span>The finite two-loop part, lower orders and one-loop squares joined on the same event</span></li>
               <li><span class="state open">Pending</span><span>Final checks of uncertainty, renormalization, poles and finite terms</span></li>
               <li><span class="state open">Pending</span><span>A full verified calculation from start to end</span></li>
               <li><span class="state unknown">Unverified</span><span>General gg coverage of 443 graphs</span></li>
             </ul></dd></div>
-            <div><dt>Next decisive tests</dt><dd>Rebuild the packet checker independently and recheck the saved B record before any numerical use. Later, compare the packets with a second one-loop provider. Neither has run yet.</dd></div>
+            <div><dt>Next decisive tests</dt><dd>An independent review of the triangle change, then the six triangle graphs at A and B, compared with the amount the pole prediction leaves for them. Neither has run yet. The independent rebuild of the packet checker with a recheck of the saved B record, and the check of the packet coefficients against a second one-loop provider, also stay open.</dd></div>
           </dl>
           <details class="progress-more" id="progress-notes">
-            <summary>Notes on the newest checks <span>· to 19 Dec 2026, 05:12 UTC</span></summary>
+            <summary>Notes on the newest checks <span>· to 20 Dec 2026, 06:35 UTC</span></summary>
+            <p><b>Joined runs with five suppliers.</b> One run at B on 19 Dec 2026, 22:31 UTC, and one at A at 22:33 UTC, each with seven diagnostic packets and the same 81 graph IDs. The six triangle graphs were absent and no total was formed, because the core never treats a missing group as zero. The 81 counts once per event and is never doubled. Claude Opus 5.5 repeated both runs independently on 20 Dec 2026, 06:27 to 06:32 UTC, and the driver output was byte for byte the same.</p>
+            <p><b>Pentabubbles at A and B.</b> A new route computes the four pentabubble graphs as a sum of exact coefficients times master integrals evaluated numerically, at A and B through the finite part. At both events the ε⁻⁴ term vanishes and the ε⁻³ term equals its analytic value. At the archived 500 GeV event all 50 of 50 compared entries agree with the published values at all five orders. Those published values come from the project’s own released code, so this is a check between two routes inside the project and no outside reference. The quoted errors are bounds, not standard deviations.</p>
+            <p><b>Leading poles of the 81.</b> At A and B the 81 graphs together reproduce the predicted leading poles. The ε⁻⁴ term is zero and the ε⁻³ term equals the prediction. Claude Opus 5.5 confirmed this in the independent review with an analytic prediction that uses no released code. The six triangles are not expected to contribute at these two orders. The lower pole orders cannot be closed without the triangles.</p>
+            <p><b>Six triangles.</b> The exact computation of the six triangle graphs produced its first complete record on the six real graphs at an invented test point. The change that made this possible is a candidate that has not yet been reviewed independently. No triangle result exists at a real event.</p>
+            <p><b>One-loop integrals.</b> A second route confirmed the scalar one-loop integrals behind the pole prediction from ε⁻² to ε⁰ at A, B and the archived 500 GeV event. It used the Rust libraries ninjars and oneloopmaster, plus an independent reduction for the two five-point integrals. The coefficients that combine these integrals are not checked.</p>
+            <p><b>Joined runs at A and B with four providers.</b> Both events are known public events, run with the same calculation code and different recording. A lacks its original responses. B saved all four inside the program, and two separate readers checked how they were packaged. All 17 protocol steps at A and all 22 at B were acknowledged. Each packet holds five ε orders. These 77 are counted once and include the 44. No partial sum was formed.</p>
             <p><b>Joined run at B on 19 Dec.</b> A first attempt stopped before B because part of its code differed from the reference version, and nothing ran. One fresh launch on B then collected all four groups. All 22 steps were acknowledged and none was refused. The program recorded the four original provider responses itself, so no outside program saw those bytes. A separate program read each response with the same packet reader and passed 17 of 17 checks. An independent reader checked the saved record and passed 38 of 38 checks, including the same six diagnostic packets and 77 distinct graph IDs. All these checks cover structure and handling. No numerical accuracy was checked.</p>
             <p><b>Lower orders at A and B.</b> The same lower-order program ran separately, once at A and once at B. A separate reader parsed the saved A result. The two inputs were distinct. No numbers were compared. This program covers some pole predictions, corrections and one-loop contributions. It does not supply the bare finite two-loop part. It is not part of either joined run and forms no sum.</p>
             <p><b>Joined run at A on 19 Dec.</b> One process ran from 02:33 to 02:35 UTC on the same known public event as the first joined run. By provider the groups held 36 and 8, 8 and 6, 11, and 8 graphs, with 77 distinct graph IDs. These are observations from the driver. The two missing groups were not requested by this driver, and lower orders were not part of this run. No reference or physical accuracy was checked.</p>
@@ -223,7 +238,15 @@
           <div id="component-rows"></div>
         </details>
         <details class="notes" id="joined-timing">
-          <summary>Joined diagnostic runs with all 77 graphs <span>· q q̄ nₗ¹ · events A and B</span></summary>
+          <summary>Joined diagnostic runs <span>· q q̄ nₗ¹ · events A and B · 81 and 77 graphs</span></summary>
+          <p><b>Runs with five suppliers.</b> One joined run per event with the same 81 graphs on an unreleased core version, 19 Dec 2026. The figures are as recorded for each run.</p>
+          <div class="time-pair">
+            <div><small>Run at B · CPU</small><strong>149.9 s</strong></div>
+            <div><small>Run at B · wall</small><strong>151.9 s</strong></div>
+            <div><small>Run at A · CPU</small><strong>141.7 s</strong></div>
+            <div><small>Run at A · wall</small><strong>143.0 s</strong></div>
+          </div>
+          <p>The pentabubble supplier only looks up stored packets, so these times exclude computing the pentabubble values. That was done beforehand in two separate jobs. The job at A used 37,438 s of CPU in total, including its checks and a stopped first attempt. The job at the archived event and at B used 74,783 s of metered CPU in total, including the archived comparison. These figures have different scopes and are not added to each other or to the joined runs. Both kinds of run are diagnostic, so no gain can be stated.</p>
           <p><b>Event A.</b> One process for the full 77-graph run on one known event, 19 Dec 2026, 02:33 to 02:35 UTC. A diagnostic run that includes observation and waiting.</p>
           <div class="time-pair">
             <div><small>Wall · whole runner with setup and checks</small><strong>146.9 s</strong></div>

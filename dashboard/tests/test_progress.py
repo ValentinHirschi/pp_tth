@@ -84,30 +84,37 @@ class EngineeringProgress(unittest.TestCase):
         self.assertLess(order.index("content"), order.index("progress-jump"))
         self.assertLess(order.index("progress-jump"), order.index("fresh-title"))
         first = re.search(r'<li class="step-event"><strong>(\d+) <span>/ (\d+)</span>', self.html).groups()
-        self.assertEqual(first, ("77", "87"))
+        self.assertEqual(first, ("81", "87"))
         self.assertEqual(re.search(r"The same <strong>(\d+)</strong> of (\d+) quark graphs returned together at each of two "
                                    r"known events", self.html).groups(), first)
         self.assertIn("Changing momenta", self.jump)
         self.assertIn("Progress", self.jump)
         self.assertIn("Diagnostic only", self.jump)
-        self.assertIn("19 Dec 2026, 05:12 UTC", self.jump)
-        self.assertIn('<time datetime="2026-12-19T05:12Z">19 Dec 2026, 05:12 UTC</time>', self.html)
+        for qualifier in ("unreleased core", "stored pentabubble values", "no values shown"):
+            self.assertIn(qualifier, self.jump)
+        self.assertIn("20 Dec 2026, 06:35 UTC", self.jump)
+        self.assertIn('<time datetime="2026-12-20T06:35Z">20 Dec 2026, 06:35 UTC</time>', self.html)
         # The accessible name uses plain words with separators and repeats the same facts.
         name = jump.get("aria-label")
         for phrase in ("Quark progress at changing momenta",
-                       "The same 77 of 87 quark graphs returned together at each of two known events", "Diagnostic only",
-                       "Engineering evidence 19 Dec 2026, 05:12 UTC", "Go to progress"):
+                       "The same 81 of 87 quark graphs returned together at each of two known events, counted once",
+                       "Diagnostic only, on an unreleased core version",
+                       "The four pentabubble graphs come from stored values computed beforehand",
+                       "Candidate values, none shown", "Engineering evidence 20 Dec 2026, 06:35 UTC", "Go to progress"):
             self.assertIn(phrase, name)
-        self.assertNotRegex(name + self.jump, r"154|one known event|02:39")
+        self.assertNotRegex(name + self.jump, r"154|162|one known event|02:39|05:12|\b77 of 87")
         self.assertNotRegex(name, r"[·;↓]|\w\.\w")
         # Internal links resolve to elements on this page.
         for target in re.findall(r'href="#([\w-]+)"', self.html):
             self.assertIn(target, order, target)
 
     def test_dates_are_current_and_separate(self):
-        self.assertIn('<time datetime="2026-12-19T05:12Z" id="progress-time">'
-                      "Engineering evidence · 19 Dec 2026, 05:12 UTC</time>", self.html)
-        self.assertIn('<time datetime="2026-12-19T05:12Z">19 Dec 2026, 05:12 UTC</time>', self.html)
+        self.assertIn('<time datetime="2026-12-20T06:35Z" id="progress-time">'
+                      "Engineering evidence · 20 Dec 2026, 06:35 UTC</time>", self.html)
+        self.assertIn('<time datetime="2026-12-20T06:35Z">20 Dec 2026, 06:35 UTC</time>', self.html)
+        # The runs with five suppliers keep their own date and the independent repeat its own.
+        self.assertIn("Five suppliers at B and A · 19 Dec 2026, 22:31 and 22:33 UTC", self.progress)
+        self.assertIn("Independent repeat · 20 Dec 2026, 06:27 to 06:32 UTC", self.progress)
         # Each joined run keeps its own event and date. B has a date only.
         self.assertIn("Joined run at A · 19 Dec 2026, 02:33 to 02:35 UTC", self.progress)
         self.assertIn("Joined run at B · 19 Dec 2026", self.progress)
@@ -124,72 +131,90 @@ class EngineeringProgress(unittest.TestCase):
         self.assertIn("The first joined run, 18 Dec 2026, 23:37 UTC, returned only these on the same public event", self.progress)
         self.assertIn("The first run below, 18 Dec 2026, 23:37 UTC, used the same public event", self.joined_cost)
         self.assertIn("19 Dec 2026, 03:05 UTC", self.joined_cost)
-        self.assertIn("to 19 Dec 2026, 05:12 UTC", self.notes)
-        # The v89, v90 and v92 evidence times must not remain the current engineering date.
+        self.assertIn("to 20 Dec 2026, 06:35 UTC", self.notes)
+        # The v89, v90, v92 and v93 evidence times must not remain the current engineering date.
         self.assertNotIn("Engineering evidence · 18 Dec 2026", self.html)
+        self.assertNotIn("Engineering evidence · 19 Dec 2026", self.html)
+        self.assertNotIn("05:12 UTC", self.html)
         self.assertNotIn("01:30 UTC", self.html)
         self.assertNotIn("02:39 UTC", self.html)
         # Older engineering dates must not reappear as the current status.
         self.assertNotRegex(self.progress + self.timing + self.solver + self.joined_cost + self.followup + self.jump,
                             r"\b(?:1[0-7]|0?\d) Dec 2026\b")
         self.assertNotRegex(self.progress + self.solver + self.joined_cost + self.followup + self.jump,
-                            r"\b(?:2[0-9]|3[01]) Dec 2026\b")
+                            r"\b(?:2[1-9]|3[01]) Dec 2026\b")
+        # 20 Dec appears only for the evidence cutoff and the independent repeat, never after the cutoff.
+        self.assertNotRegex(self.html, r"20 Dec 2026, (?:0[7-9]|1\d|2[0-3]):\d\d|20 Dec 2026, 06:(?:3[6-9]|[45]\d)")
 
     def test_nested_counts_are_never_added(self):
         steps = re.findall(r"<li class=\"step-(\w+)\"><strong>(\d+) <span>([^<]+)</span>", self.html)
-        self.assertEqual(steps, [("event", "77", "/ 87"), ("first", "44", "of the 77"), ("added", "33", "of the 77"),
-                                 ("gap", "10", "/ 87")])
-        # The first 44 and the new 33 partition the 77, and the 77 and the 10 partition the 87.
+        self.assertEqual(steps, [("event", "81", "/ 87"), ("first", "77", "of the 81"), ("penta", "4", "of the 81"),
+                                 ("gap", "6", "/ 87")])
+        # The earlier 77 and the four pentabubbles partition the 81, and the 81 and the six triangles the 87.
+        self.assertEqual(77 + 4, 81)
+        self.assertEqual(81 + 6, 87)
         self.assertEqual(44 + 33, 77)
-        self.assertEqual(77 + 10, 87)
         self.assertEqual(36 + 8, 44)
         self.assertEqual(14 + 11 + 8, 33)
         self.assertEqual((8 + 6) + 11 + 8, 33)
         self.assertIn("These 77 are counted once and include the 44.", self.progress)
         # The same 77 returned at each of two events. They are never doubled.
-        self.assertIn("The same 77 graphs as six diagnostic packets at event A and again at event B, counted once.",
+        self.assertIn("The same 81 graphs as seven diagnostic packets at event A and again at event B, counted once.",
                       self.progress)
-        self.assertNotRegex(self.html, r"\b154\b|77 \+ 77|2 × 77|twice 77")
+        self.assertIn("The 81 counts once per event and is never doubled.", self.notes)
+        self.assertNotRegex(self.html, r"\b154\b|\b162\b|77 \+ 77|81 \+ 81|2 × 77|2 × 81|twice 77|twice 81")
         self.assertIn("Driver report. Two groups of 36 and 8 graphs", self.progress)
-        self.assertIn("Driver report. Groups of 14, 11 and 8 graphs from the other three providers", self.progress)
+        self.assertIn("Then groups of 14, 11 and 8 graphs from the other three providers", self.progress)
         self.assertIn("36 and 8, 8 and 6, 11, and 8 graphs, with 77 distinct graph IDs", self.notes)
-        self.assertIn("Six triangle and four pentabubble graphs", self.progress)
+        self.assertIn("Six triangle graphs", self.progress)
+        self.assertIn("The four pentabubble graphs. A fifth supplier looks up packets computed beforehand at A and B", self.progress)
         self.assertIn("not counted in either joined run", self.notes)
         self.assertIn("No partial sum was formed", self.progress)
-        for total in ("121", "131", "141", "54 /", "44 / 87", "44 + 77", "77 + 44", "55", "88", "44 + 11", "11 + 44"):
+        for total in ("121", "131", "141", "54 /", "44 / 87", "44 + 77", "77 + 44", "55", "88", "44 + 11", "11 + 44",
+                      "77 + 4", "4 + 77", "81 + 6", "77 / 87", "10 / 87"):
             self.assertNotIn(total, self.progress + " " + self.jump)
+        # Sums of 81 with the 4, the 6 or the 10 and the doubled 77 or 81 never appear as counts.
+        self.assertNotRegex(self.progress + " " + self.jump, r"\b(?:85|91|154|158|162)\b")
         for total in ("110", "121", "44 + 77", "77 + 44", "77 + 11", "88 /", "98", "77 + 33", "33 + 77"):
             self.assertNotIn(total, self.progress + " " + self.jump + " " + self.joined_cost)
         self.assertNotRegex(self.progress + self.jump + self.timing + self.example + self.solver + self.joined_cost,
                             r"\d\s*%|percent|complete(?:d|ness)? share")
         # One common denominator of 87 split into three disjoint segments.
-        self.assertIn('<span class="nest-first"></span><span class="nest-added"></span><span class="nest-gap"></span>', self.html)
+        self.assertIn('<span class="nest-first"></span><span class="nest-added"></span><span class="nest-penta"></span>'
+                      '<span class="nest-gap"></span>', self.html)
         self.assertIn("out of 87", self.figure)
         label = re.search(r'<div class="nest" role="img" aria-label="([^"]+)"', self.html).group(1)
         for phrase in ("Out of 87 quark graphs", "44 returned in the first joined run at event A",
                        "33 more returned in the later runs",
-                       "The same 77 returned together at each of two known events, A and B, and are counted once",
-                       "10 still need live producers"):
+                       "4 pentabubble graphs returned from stored values in the runs with five suppliers",
+                       "The same 81 returned together at each of two known events, A and B, and are counted once",
+                       "6 triangle graphs are still missing"):
             self.assertIn(phrase, label)
         css = (ROOT / "dashboard.css").read_text()
         flexes = {name: int(re.search(r"\.nest-%s \{ flex: (\d+) 1 0" % name, css).group(1))
-                  for name in ("first", "added", "gap")}
-        self.assertEqual(flexes, {"first": 44, "added": 33, "gap": 10})
+                  for name in ("first", "added", "penta", "gap")}
+        self.assertEqual(flexes, {"first": 44, "added": 33, "penta": 4, "gap": 6})
         self.assertEqual(sum(flexes.values()), 87)
 
     def test_named_scopes_keep_fixed_event_and_channels_apart(self):
         for phrase in ("530 / 530", "one fixed 500 GeV event", "87 quark and 443 gluon graphs",
-                       "Graph totals stay at 2,935 / 4,482", "each of two known events", "six diagnostic packets",
-                       "Their numbers are unchecked", "Still needed for a complete quark result",
-                       "Live producers at changing momenta for the 10 graphs, six triangles and four pentabubbles",
+                       "Graph totals stay at 2,935 / 4,482", "each of two known events", "seven diagnostic packets",
+                       "Their numbers are candidates, not admitted, and none is shown", "Still needed for a complete quark result",
+                       "Live producers at changing momenta for the six triangle graphs, and for the four pentabubbles "
+                       "beyond the stored values at A and B",
+                       "A joined path in a released revision, then a total and a finite result",
+                       "The supplier code with the stored packets is not released, because that would publish candidate "
+                       "values. It waits for a decision by the owner.",
                        "Independent validation of the packet coefficients and their uncertainties, first against a "
                        "second one-loop provider",
                        "The finite two-loop part, lower orders and one-loop squares joined on the same event",
                        "Final checks of uncertainty, renormalization, poles and finite terms",
                        "A full verified calculation from start to end",
                        "General gg coverage of 443 graphs", "Unverified", "Next decisive tests",
-                       "Rebuild the packet checker independently and recheck the saved B record before any numerical use",
-                       "Later, compare the packets with a second one-loop provider", "Neither has run yet",
+                       "An independent review of the triangle change, then the six triangle graphs at A and B, compared "
+                       "with the amount the pole prediction leaves for them", "Neither has run yet",
+                       "The independent rebuild of the packet checker with a recheck of the saved B record",
+                       "the check of the packet coefficients against a second one-loop provider, also stay open",
                        "observations from the driver", "two missing groups were not requested by this driver",
                        "lower orders were not part of this run", "No reference or physical accuracy was checked",
                        "no new accepted graphs", "no fully renormalized event", "tracked separately"):
@@ -317,6 +342,10 @@ class EngineeringProgress(unittest.TestCase):
     def test_plain_public_wording(self):
         text = " ".join((self.progress, self.jump, self.timing, self.example, self.solver, self.joined_cost,
                          self.followup, self.page.attrs["progress-jump"]["aria-label"]))
+        # The reviewer model is named exactly where independent review is stated. No other identity may appear.
+        self.assertEqual(text.count("Claude Opus 5.5"), 3)
+        self.assertNotIn("Claude Opus 5.5", self.jump + self.page.attrs["progress-jump"]["aria-label"])
+        text = text.replace("Claude Opus 5.5", "")
         self.assertNotIn(";", text)
         self.assertNotRegex(text, r":\s")
         self.assertNotRegex(text, r"(?i)\b(?:q36|q11|q44|l3j|mixed8|topline8|topside6|SP\d\d|A\d{2,3}|[KN]{2}\d{3}|debug=0|"
@@ -334,8 +363,8 @@ class StaleV90Guard(unittest.TestCase):
                       'class="nest-source"', 'class="nest-event"', 'class="step-source"',
                       "these 11 are not added to the 44", "Those 14 already have a source"):
             self.assertNotIn(stale, html)
-        self.assertIn("The same <strong>77</strong> of 87 quark graphs returned together at each of two known events", html)
-        self.assertIn("Engineering evidence · 19 Dec 2026, 05:12 UTC", html)
+        self.assertIn("The same <strong>81</strong> of 87 quark graphs returned together at each of two known events", html)
+        self.assertIn("Engineering evidence · 20 Dec 2026, 06:35 UTC", html)
         self.assertIn("Science snapshot · 18 Dec 2026, 04:37 UTC · unchanged", html)
         data = json.loads((ROOT / "data.json").read_bytes())
         self.assertEqual(data["snapshot"]["timestamp"], "2026-12-18T04:37:07Z")
@@ -362,7 +391,7 @@ class StaleV91Guard(unittest.TestCase):
         self.assertIn("same known public event as the first joined run", self.notes)
         self.assertIn("same known public event as the 19 Dec joined run", self.first)
         self.assertIn("On the same public event, the first two groups returned", self.notes)
-        self.assertRegex(self.html, r'aria-label="[^"]*The same 77 of 87 quark graphs returned together at each of two known events')
+        self.assertRegex(self.html, r'aria-label="[^"]*The same 81 of 87 quark graphs returned together at each of two known events')
 
     def test_no_speedup_between_the_two_diagnostic_runs(self):
         self.assertIn("Both runs are diagnostic, so no gain can be stated.", self.cost)
@@ -395,14 +424,16 @@ class StaleV91Guard(unittest.TestCase):
         self.assertNotRegex(self.css, r"\.progress-steps li > span a \{ min-height: (?:[0-3]\d|4[0-3])px")
 
     def test_status_dates_are_not_advanced(self):
-        # The status date is the v93 evidence cutoff, never a later time and never a check time.
-        self.assertIn("Engineering evidence · 19 Dec 2026, 05:12 UTC", self.html)
-        self.assertIn("to 19 Dec 2026, 05:12 UTC", self.notes)
+        # The status date is the v94 evidence cutoff, never a later time and never a check time.
+        self.assertIn("Engineering evidence · 20 Dec 2026, 06:35 UTC", self.html)
+        self.assertIn("to 20 Dec 2026, 06:35 UTC", self.notes)
         self.assertNotIn("03:05", self.progress)
         self.assertEqual(self.html.count("03:05 UTC"), 1)
         # Shortcut label, its accessible name, the panel date and the notes summary.
-        self.assertEqual(self.html.count("05:12 UTC"), 4)
-        self.assertNotRegex(self.html, r"19 Dec 2026, (?:0[6-9]|1\d|2[0-3]):\d\d|19 Dec 2026, 05:(?:1[3-9]|[2-5]\d)|04:59")
+        self.assertEqual(self.html.count("06:35 UTC"), 4)
+        self.assertNotRegex(self.html, r"20 Dec 2026, (?:0[7-9]|1\d|2[0-3]):\d\d|20 Dec 2026, 06:(?:3[6-9]|[45]\d)|06:34")
+        # On 19 Dec only the historical runs keep later times, the four-provider runs and the five-supplier runs.
+        self.assertEqual(sorted(set(re.findall(r"19 Dec 2026, (\d\d:\d\d)", self.html))), ["02:33", "03:05", "22:31"])
 
 
 class StaleV92Guard(unittest.TestCase):
@@ -427,22 +458,23 @@ class StaleV92Guard(unittest.TestCase):
             self.assertNotIn(stale, self.html)
 
     def test_two_events_share_one_count_of_77(self):
-        self.assertIn("The same 77 of 87 quark graphs returned together at each of two known events",
+        self.assertIn("The same 81 of 87 quark graphs returned together at each of two known events",
                       self.attrs["progress-jump"]["aria-label"])
-        self.assertIn("The same 77 of 87 quark graphs returned together at each of two known events", self.jump)
+        self.assertIn("The same 81 of 87 quark graphs returned together at each of two known events", self.jump)
         self.assertIn("Returned together at each of two known events", self.steps)
         self.assertIn("counted once", self.steps)
-        # 44 then 33 make the 77, and the remaining 10 are six triangles and four pentabubbles.
-        self.assertEqual(re.findall(r"<strong>(\d+) <span>", self.html), ["77", "44", "33", "10"])
-        self.assertIn("Six triangle and four pentabubble graphs", self.steps)
-        for doubled in ("154", "77 + 77", "77 and 77", "2 × 77", "twice", "both events together"):
+        # The earlier 77 and four pentabubbles make the 81, and the remaining six are triangles.
+        self.assertEqual(re.findall(r"<strong>(\d+) <span>", self.html), ["81", "77", "4", "6"])
+        self.assertIn("Six triangle graphs", self.steps)
+        for doubled in ("154", "162", "77 + 77", "81 + 81", "77 and 77", "81 and 81", "2 × 77", "2 × 81", "twice",
+                        "both events together"):
             self.assertNotIn(doubled, self.html)
         self.assertNotRegex(self.progress + self.jump + self.cost, r"(?i)\b(?:new|fresh) validation\b|\bvalidated\b")
 
     def test_named_scopes_and_dates(self):
         self.assertIn("Joined run at A · 19 Dec 2026, 02:33 to 02:35 UTC", self.progress)
         self.assertIn("Joined run at B · 19 Dec 2026", self.progress)
-        self.assertIn("Engineering evidence · 19 Dec 2026, 05:12 UTC", self.progress)
+        self.assertIn("Engineering evidence · 20 Dec 2026, 06:35 UTC", self.progress)
         # The 18 Dec first two groups and the 19 Dec four groups both stay at A.
         self.assertIn("The first joined run, 18 Dec 2026, 23:37 UTC, returned only these on the same public event", self.steps)
         self.assertIn("first at A, then at B", self.steps)
@@ -485,3 +517,86 @@ class StaleV92Guard(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class StaleV93Guard(unittest.TestCase):
+    """Fail on the v93 page and pass on the page with 81 of 87 graphs at two known events as a diagnostic."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.html = (ROOT / "index.html").read_text()
+        page = Sections(["progress", "progress-jump", "progress-notes", "joined-timing", "progress-steps",
+                         "progress-limits"])
+        page.feed(cls.html)
+        cls.order, cls.attrs = page.order, page.attrs
+        cls.progress, cls.jump, cls.notes = page.joined("progress"), page.joined("progress-jump"), page.joined("progress-notes")
+        cls.cost, cls.steps, cls.limits = page.joined("joined-timing"), page.joined("progress-steps"), page.joined("progress-limits")
+
+    def test_v93_status_is_gone(self):
+        for stale in ("The same <strong>77</strong> of 87", "The same 77 of 87", "05:12 UTC", "Need live producers",
+                      "Six triangle and four pentabubble graphs", "What the two runs show", "10 still need live producers",
+                      "for the 10 graphs", "Rebuild the packet checker independently and recheck",
+                      "Joined diagnostic runs with all 77 graphs"):
+            self.assertNotIn(stale, self.html)
+
+    def test_count_of_81_carries_its_diagnostic_qualifier(self):
+        self.assertEqual(re.search(r"<strong>(\d+)</strong> of 87", self.html).group(1), "81")
+        self.assertIn("Diagnostic only · unreleased core · stored pentabubble values · no values shown", self.jump)
+        self.assertIn("Diagnostic only, on an unreleased core version", self.attrs["progress-jump"]["aria-label"])
+        self.assertRegex(self.html, r'<li class="step-event"><strong>81 <span>/ 87</span></strong><b>Returned together at each '
+                                    r'of two known events · diagnostic only</b>')
+        # The limits follow the count directly, before any note.
+        self.assertLess(self.order.index("progress-steps"), self.order.index("progress-limits"))
+        self.assertLess(self.order.index("progress-limits"), self.order.index("progress-notes"))
+
+    def test_81_is_never_doubled(self):
+        self.assertIn("counted once", self.steps)
+        self.assertIn("The 81 counts once per event and is never doubled.", self.notes)
+        for doubled in ("162", "81 + 81", "2 × 81", "twice 81", "81 at each event, so", "both events together"):
+            self.assertNotIn(doubled, self.html)
+        self.assertEqual(len(re.findall(r"<strong>81</strong>|<strong>81 <span>", self.html)), 2)
+
+    def test_five_review_conditions_are_next_to_the_count(self):
+        for condition in (
+                "Diagnostic only. Not a completion, not a total and not a validation.",
+                "The joined runs used an unreleased working version of the core, not the released one. The joined call "
+                "path is in no released revision, so the 81 is no result of the released code.",
+                "The pentabubble supplier returns stored packets at A and B. It looks up values computed beforehand and "
+                "evaluates nothing when called.",
+                "All values are candidates. They are not admitted or released, and this page shows none of them.",
+                "At A the 77 earlier returns are reconstructions checked against their recorded checksums, because A "
+                "lacks its original responses. No outside observer witnessed the runs with five suppliers.",
+                "Claude Opus 5.5 reviewed this independently on a separate account and passed it for display as a "
+                "diagnostic, with these limits."):
+            self.assertIn(condition, self.limits)
+        self.assertNotRegex(self.progress + self.jump, r"(?i)\brandom\b|held-out|\bgeneral (?:result|event|momenta)\b|"
+                                                       r"\bvalidated\b|\badmitted values? (?:of|are|is) \d")
+
+    def test_named_scopes_and_dates(self):
+        for phrase in ("The first joined run, 18 Dec 2026, 23:37 UTC, returned only these on the same public event",
+                       "Joined run at A · 19 Dec 2026, 02:33 to 02:35 UTC", "Joined run at B · 19 Dec 2026",
+                       "Five suppliers at B and A · 19 Dec 2026, 22:31 and 22:33 UTC",
+                       "Independent repeat · 20 Dec 2026, 06:27 to 06:32 UTC",
+                       "Engineering evidence · 20 Dec 2026, 06:35 UTC", "530 / 530", "one fixed 500 GeV event",
+                       "Graph totals stay at 2,935 / 4,482", "The four pentabubble graphs. A fifth supplier",
+                       "a check between two routes inside the project and no outside reference",
+                       "The quoted errors are bounds, not standard deviations",
+                       "The six triangles are not expected to contribute at these two orders",
+                       "The lower pole orders cannot be closed without the triangles",
+                       "No triangle result exists at a real event", "has not yet been reviewed independently",
+                       "The coefficients that combine these integrals are not checked",
+                       "because the core never treats a missing group as zero"):
+            self.assertIn(phrase, self.progress)
+
+    def test_new_costs_keep_their_scope_without_adding(self):
+        for value in ("149.9 s", "151.9 s", "141.7 s", "143.0 s", "37,438 s", "74,783 s"):
+            self.assertEqual(self.html.count(value), 1, value)
+            self.assertIn(value, self.cost)
+        for phrase in ("these times exclude computing the pentabubble values", "including its checks and a stopped first attempt",
+                       "including the archived comparison", "These figures have different scopes and are not added"):
+            self.assertIn(phrase, self.cost)
+        # Sums of the two runs, of the two jobs and of any run with a job never appear.
+        for total in ("291.6", "294.9", "112,221", "112221", "37,587", "74,932", "times faster"):
+            self.assertNotIn(total, self.cost)
+        self.assertNotRegex(self.cost, r"(?i)per (?:graph|supplier|event)\s*\d|\d\s*(?:s|seconds?) per (?:graph|supplier)")
+        self.assertNotRegex(self.cost + self.progress, r"(?i)\bgain (?:of|was|is)\b|\bspeed-?up (?:of|was|is)\b")
