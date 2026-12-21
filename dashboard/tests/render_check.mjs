@@ -326,6 +326,82 @@ export async function checkPage() {
     all('#sources-update a[href="#progress-limits"], #sources-update a[href="#solver-corrections"]').length === 2 &&
     one("#sources-update").scrollWidth <= one("#sources-update").clientWidth,
     "Eleven-graph discrepancy and source checks");
+  // v110: every wrapped text line of both lead links takes its own taps. After each line is scrolled into view and layout has
+  // settled, 5 x 3 interior points of its text Range rectangle must hit the intended anchor through document.elementFromPoint.
+  const settle = () => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(() => setTimeout(resolve, 50))));
+  const textLines = link => {
+    const rects = [];
+    const walker = document.createTreeWalker(link, NodeFilter.SHOW_TEXT);
+    for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+      const range = document.createRange();
+      range.selectNodeContents(node);
+      rects.push(...[...range.getClientRects()].filter(r => r.width >= 1 && r.height >= 1));
+    }
+    const lines = [];
+    for (const r of rects) {
+      const line = lines.find(l => Math.abs(l.top - r.top) < 2 && Math.abs(l.bottom - r.bottom) < 2);
+      if (line) {
+        line.left = Math.min(line.left, r.left);
+        line.right = Math.max(line.right, r.right);
+      } else lines.push({top: r.top, bottom: r.bottom, left: r.left, right: r.right});
+    }
+    return lines.sort((a, b) => a.top - b.top || a.left - b.left);
+  };
+  const leadLinks = ["#progress-limits", "#sources-update-title"].map(href => one('#sources-answer a[href="' + href + '"]'));
+  const taps = [];
+  for (const link of leadLinks) {
+    const count = textLines(link).length;
+    const tap = {href: link.getAttribute("href"), lines: count, points: 0, own: 0, other: []};
+    for (let i = 0; i < count; i++) {
+      const before = textLines(link)[i];
+      window.scrollBy(0, (before.top + before.bottom) / 2 - innerHeight / 2);
+      await settle();
+      const line = textLines(link)[i];
+      for (const fy of [0.25, 0.5, 0.75]) for (const fx of [0.1, 0.3, 0.5, 0.7, 0.9]) {
+        const x = line.left + (line.right - line.left) * fx, y = line.top + (line.bottom - line.top) * fy;
+        const hit = x > 0 && y > 0 && x < innerWidth && y < innerHeight ? document.elementFromPoint(x, y) : null;
+        const anchor = hit && hit.closest("a");
+        tap.points++;
+        if (anchor === link) tap.own++;
+        else tap.other.push(anchor ? anchor.getAttribute("href") : "none");
+      }
+    }
+    taps.push(tap);
+  }
+  window.scrollTo(0, 0);
+  await settle();
+  check(all("#sources-answer a").length === 2 &&
+    taps.every(t => t.lines >= 1 && t.points === 15 * t.lines && t.own === t.points),
+    "Each lead link owns every tap on its text" + (taps.every(t => t.own === t.points && t.lines >= 1) ? "" :
+      " " + taps.map(t => t.href + " " + t.own + "/" + t.points + " to " + [...new Set(t.other)].join(" ")).join("; ")));
+  // v110: both lead links keep a 40 px tap height, take focus with an unclipped outline and reach their own section heading.
+  const clipped = link => {
+    const box = link.getBoundingClientRect();
+    for (let e = link.parentElement; e && e !== document.documentElement; e = e.parentElement) {
+      const style = getComputedStyle(e);
+      if (style.overflowX === "visible" && style.overflowY === "visible") continue;
+      const r = e.getBoundingClientRect();
+      if (box.left - 5 < r.left || box.right + 5 > r.right || box.top - 5 < r.top || box.bottom + 5 > r.bottom) return true;
+    }
+    return false;
+  };
+  for (const [link, target, label] of [[leadLinks[0], "#progress-limits", "#progress-limits"], [leadLinks[1], "#sources-update-title", "#sources-update-title"]]) {
+    link.scrollIntoView({block: "center"});
+    await settle();
+    link.focus();
+    const focused = document.activeElement === link && link.getBoundingClientRect().height >= 40 && !clipped(link);
+    link.blur();
+    link.click();
+    await settle();
+    const top = one(target).getBoundingClientRect();
+    const head = target === "#progress-limits" ? one(target).closest("div").querySelector("dt").getBoundingClientRect() : top;
+    check(focused && location.hash === target && top.top >= 0 && top.top < innerHeight && head.top >= 0 && head.bottom <= innerHeight &&
+      head.height > 0, "Lead link to " + label + " focuses and reaches its heading");
+    history.replaceState(null, "", location.pathname + location.search);
+    window.scrollTo(0, 0);
+    await settle();
+  }
+  fits("Lead links");
   one("#earlier-fold").open = true;
   // v106: the current answer stands first with one internal link, the earlier answers follow as a group above the date
   // stamps, and the independent checks follow the direct timing with the same width. Since v107 they sit in the opened fold.
