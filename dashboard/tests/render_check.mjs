@@ -275,6 +275,20 @@ export async function checkPage() {
     all(".correction-link").length === 4 &&
     all("#progress-steps strong").map(e => e.textContent.trim()).join() === "81 / 87,77 of the 81,4 of the 81,6 / 87",
     "Solver update and corrections");
+  // v105: the direct timing follows the solver update with the same width. Its short answer stands above the date stamps
+  // with one internal link, the table fits its section and the corrected cause of the 5 of 8 stands in place.
+  check(one("#solver-update").compareDocumentPosition(one("#timing-update")) === Node.DOCUMENT_POSITION_FOLLOWING &&
+    one("#timing-update").compareDocumentPosition(one("#progress-notes")) === Node.DOCUMENT_POSITION_FOLLOWING &&
+    one("#timing-answer").getBoundingClientRect().top < one(".progress-dates").getBoundingClientRect().top &&
+    one("#timing-update").offsetWidth === one("#solver-update").offsetWidth &&
+    one("#timing-answer").offsetHeight > 0 && all("#timing-answer a").length === 1 &&
+    one("#timing-answer a").hash === "#timing-update-title" &&
+    text("#timing-update-title") === "Direct timing and precision correction · to 21 Dec 2026, 01:58 UTC" &&
+    all("#timing-limits li").length === 4 && all("#timing-precision li").length === 4 &&
+    all("#timing-update li").every(e => e.offsetHeight > 0) && one("#timing-table").offsetHeight > 0 &&
+    one("#timing-table").scrollWidth <= one("#timing-update").clientWidth && all("#timing-table tbody tr").length === 3 &&
+    !/5 of 8[^.]*\bwid/i.test(text("#solver-triangles")) && text("#timing-precision").includes("brought it to 5 of 8"),
+    "Direct timing and precision correction");
   check(text("#joined-timing").includes("146.9 s") && text("#joined-timing").includes("231,280 KiB") &&
     text("#joined-timing").includes("sampled, not a kernel peak") &&
     ["141.9 s", "235,808 KiB", "0.844 s", "95.438 s", "17.234 s", "28.374 s", "same public event with different code"]
@@ -541,7 +555,7 @@ if (typeof document === "undefined") {
       page.split('class="correction-link"').length === 5 && page.split('class="progress-jump"').length === 2 &&
       page.split("20 Dec 2026, 20:14 UTC").length === 5 && page.split("20 Dec 2026, 21:44 UTC").length === 5 && page.split("20 Dec 2026, 18:54 UTC").length === 4 &&
       page.includes('<a href="#error-propagation-title">error propagation and run decision</a>') &&
-      !/2[1-9] Dec 2026|20 Dec 2026, (?:20:(?:0\d|1[0-35-9]|[2-5]\d)|21:(?:[0-35]\d|4[0-35-9])|2[23]:\d\d)/.test(page.split("21 Dec 2026, 00:40 UTC").join("")) &&
+      !/2[1-9] Dec 2026|20 Dec 2026, (?:20:(?:0\d|1[0-35-9]|[2-5]\d)|21:(?:[0-35]\d|4[0-35-9])|2[23]:\d\d)/.test(page.split("21 Dec 2026, 00:40 UTC").join("").split("21 Dec 2026, 01:58 UTC").join("")) &&
       !page.includes("One earlier note counted 96 cells, and that count is wrong.") &&
       !page.includes("numerical cancellation at that order") && !page.includes("The Born projection itself came in"));
     assert.ok(["Still missing before a complete quark calculation on one CPU.",
@@ -590,7 +604,7 @@ if (typeof document === "undefined") {
       page.indexOf('id="partial-answer"') < page.indexOf('id="solver-answer"') &&
       page.indexOf('id="solver-answer"') < page.indexOf('class="progress-dates"') &&
       page.split("21 Dec 2026, 00:40 UTC").length === 4 && page.split('<time datetime="2026-12-21T00:40Z">').length === 2 &&
-      !/(?:2[1-9]|3[01]) Dec 2026/.test(page.split("21 Dec 2026, 00:40 UTC").join("")) &&
+      !/(?:2[1-9]|3[01]) Dec 2026/.test(page.split("21 Dec 2026, 00:40 UTC").join("").split("21 Dec 2026, 01:58 UTC").join("")) &&
       page.split('class="correction-link"').length === 5 && page.split('class="progress-jump"').length === 2 &&
       page.includes('<a href="#solver-update-title">solver update</a>') && page.split("15 of 18").length === 3 &&
       !page.includes("found 15 of 18 components for the double pole") &&
@@ -609,6 +623,36 @@ if (typeof document === "undefined") {
       "The original strict failure of the direct precision check stands."].every(v => page.split(v).length === 2) &&
       !/;|:\s|\b(?:but|whereas|however|although|though|while|yet|despite|will|would|forecast|estimated|faster|speed-?up|under ?way|private)\b/i.test(v104text) &&
       !/\b(?:aa|hh|jj|pp|mm|kk|oo)\d+\b|P500|E_delta_s|triangle6|penta4|tri6|track ?5|master 12|symbolica|rustred-laurent/i.test(v104text));
+    // v105: direct timing and precision correction to 21 Dec 2026, 01:58 UTC after the solver update, a short answer above
+    // the date stamps with one internal link, no new date-row stamp, the corrected cause of the 5 of 8 and its limits.
+    const v105 = page.split('id="timing-update"')[1].split("</section>")[0];
+    const v105text = (page.split('id="timing-answer"')[1].split("</p>")[0] + v105).replace(/<[^>]+>/g, " ").replace(/\s+/g, " ");
+    const plainPage = page.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ");
+    assert.ok(page.indexOf('id="solver-update"') < page.indexOf('id="timing-update"') &&
+      page.indexOf('id="timing-update"') < page.indexOf('id="progress-notes"') &&
+      page.indexOf('id="solver-answer"') < page.indexOf('id="timing-answer"') &&
+      page.indexOf('id="timing-answer"') < page.indexOf('class="progress-dates"') &&
+      page.split("21 Dec 2026, 01:58 UTC").length === 3 && page.split('<time datetime="2026-12-21T01:58Z">').length === 2 &&
+      !page.split('class="progress-dates"')[1].split("</p>")[0].includes("01:58") &&
+      page.includes('<a href="#timing-update-title">direct timing</a>') &&
+      !page.includes("A wider print of the triangle output raised") &&
+      !plainPage.split(/(?<=[.!?])\s+/).some(x => x.includes("5 of 8") && /\bwid(?:er|en)/i.test(x)) &&
+      !/\b(?:8[2-7]|9\d) (?:of|\/) 87\b|\b(?:83|85|88|160|162|164|166)\b|8[1-7] \+|\+ 8[1-7]|\d\s*%|percent/.test(v105text) &&
+      v105text.split("no proved error bound").length === 3);
+    assert.ok(["Higher-precision master inputs raised the direct comparison from 2 of 8 to 5 of 8 components in the best tested setting, with the output print unchanged.",
+      "Changed error bookkeeping brought it to 3 of 8 at the default input precision.",
+      "Master inputs with 64 digits and that change brought it to 5 of 8, with the output still printed to 30 significant digits.",
+      "Later separate tests with a wider output reached 8 of 8 at the shifted energy.",
+      "This is a diagnostic result with no qualification, and agreement is no proved error bound.",
+      "<td>about 2 min 33 s</td><td>about 8 min 45 s</td>", "<td>about 2 min 3 s</td><td>about 7 min 2 s</td>",
+      "<td>about 1 min 28 s</td><td>about 4 min 54 s</td>", "The count of 81 of 87 stays a diagnostic and is unchanged.",
+      "no ratios of separate tests are multiplied", "Some comparison fields were revised after the first differences were seen.",
+      "A wrong sign can pass it, and the checker does not verify physics.",
+      "The earlier refusal to launch a fresh complete trial stands.",
+      "Their CPU affinity was recorded, and continuous isolation and thread counts were not verified.",
+      "Twenty-four lower jobs took about three tenths."].every(v => page.split(v).length === 2) &&
+      !/;|:\s|\b(?:but|whereas|however|although|though|while|yet|despite|will|would|forecast|estimated|faster|speed-?up|under ?way|private)\b/i.test(v105text) &&
+      !/\b(?:aa|hh|jj|pp|mm|kk|oo)\d+\b|P500|E_delta_s|tri6|rustred-laurent|symbolica|rustflow|germ\b/i.test(v105text));
     assert.equal(Object.keys(data.priority).length, 2);
     // Exercise the real head script, DOM setup and selection handlers while data is still pending.
     assert.match(page, /<script src="\/dashboard\.js"><\/script>[\s\S]*<body/);
