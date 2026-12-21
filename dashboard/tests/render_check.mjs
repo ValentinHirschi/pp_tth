@@ -335,6 +335,46 @@ export async function checkPage() {
     all('#sources-update a[href="#progress-limits"], #sources-update a[href="#solver-corrections"]').length === 2 &&
     one("#sources-update").scrollWidth <= one("#sources-update").clientWidth,
     "Eleven-graph discrepancy and source checks");
+  // v112: the dated engineering progress to 21 Dec 2026, 16:50 UTC follows the closed fold of the earlier answers in normal flow,
+  // above the date stamps and outside every fold. Its scope, six labelled items with their limits and the attribution by model
+  // name are readable without interaction. The lead with both links stays first and directly above the fold summary. Whole-pixel
+  // lines give the section a whole-pixel height, so every anchor below keeps its v111 sub-pixel offset and jump position.
+  const eng = one("#engineering-progress");
+  const engText = eng ? eng.textContent.replace(/\s+/g, " ").trim() : "";
+  const engStyle = eng ? getComputedStyle(eng) : null;
+  check(!!eng && !one("#earlier-fold").open && !eng.closest("details") && eng.checkVisibility() && eng.offsetHeight > 0 &&
+    eng.parentElement === one("#progress") && eng.previousElementSibling === one("#earlier-fold") &&
+    eng.nextElementSibling === one(".progress-dates") && one("#sources-answer").nextElementSibling === one("#earlier-fold") &&
+    ["static", "relative"].includes(engStyle.position) && engStyle.float === "none" && engStyle.display === "block" &&
+    one("#sources-answer").getBoundingClientRect().bottom <= one("#earlier-fold").getBoundingClientRect().top &&
+    one("#earlier-fold").getBoundingClientRect().bottom <= eng.getBoundingClientRect().top &&
+    eng.getBoundingClientRect().bottom <= one(".progress-dates").getBoundingClientRect().top &&
+    text("#engineering-progress-title") === "Engineering progress · to 21 Dec 2026, 16:50 UTC" &&
+    one("#engineering-progress-title time").dateTime === "2026-12-21T16:50Z" &&
+    all("#engineering-progress .pole-scope").map(e => e.textContent.replace(/\s+/g, " ").trim()).join("|") ===
+      "Unpublished tests on invented inputs · independent checks still needed · no graph credit · no values shown|" +
+      "Implementation and routine reviews after the 06:09 UTC reference cut by Claude Opus 5.5 · independent assessment of the " +
+      "external spin prescription and coordination by GPT 6.3 Astra · a model name does not establish correctness" &&
+    all("#engineering-progress-facts li").length === 6 &&
+    all("#engineering-progress-facts li b").map(e => e.textContent).join("|") ===
+      "What ran.|Two one-loop pilots.|Why the positive order matters.|Risks.|Runtime.|What remains." &&
+    all("#engineering-progress-facts li, #engineering-progress .pole-scope").every(e => e.checkVisibility() && e.offsetHeight > 0 &&
+      e.scrollWidth <= e.clientWidth + 1) &&
+    ["No overall physical normalization follows.", "still need independent review.",
+      "so the two routes are no independent confirmation of each other.", "Two analytic signs were changed after the first ninjars run.",
+      "TIRust refused its integration-by-parts route and kept unmet predictions.", "No amplitude value is shown.",
+      "Neither pilot supplies that order, so neither provides the finite two-loop answer.",
+      "How often real inputs come that close is unknown, and an amended tolerance was disputed.",
+      "The row relation it tests is built into the implementation, and the test did not run the full lower-order calculation.",
+      "That fault is still open.", "says nothing about the time of the amplitude.",
+      "There is still no checked end-to-end single-core time or peak memory for a changed physical input at the requested precision.",
+      "Independent reviews of the new parts are still needed.", "The diagnostic count and all earlier results, dates and limits are unchanged."]
+      .every(v => engText.split(v).length === 2) &&
+    !/;|:\s|\b(?:but|however|whereas|although|though|while|yet|despite|instead|rather|will|would|forecast|estimated|speed-?up|faster|validat\w*|accepted|released|proven|verified|private)\b/i.test(engText) &&
+    !/\b(?:81|87|77|44)\b|\d\s*%|\b(?:cq|aa|hh|jj|pp)\d+\b/i.test(engText) && !eng.querySelector("a, img, svg, figure, details") &&
+    eng.offsetWidth === one("#sources-update").offsetWidth && eng.scrollWidth <= eng.clientWidth &&
+    engStyle.lineHeight === "22px" && Number.isInteger(eng.getBoundingClientRect().height) && engStyle.marginTop === "16px",
+    "Engineering progress follows the closed fold");
   // v110: every wrapped text line of both lead links takes its own taps. After each line is scrolled into view and layout has
   // settled, 7 x 5 interior points of its text Range rectangle must hit the intended anchor through document.elementFromPoint.
   const settle = () => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(() => setTimeout(resolve, 50))));
@@ -611,7 +651,9 @@ export async function checkPage() {
   check(images.length >= 14 && images.every(img => img.naturalWidth && img.src.startsWith("data:image/svg+xml")), "Decoded images");
   fits("Gallery");
   window.scrollTo(0, 0);
-  return {width: innerWidth, height: innerHeight, assertions: assertions.length, images: images.length,
+  // v112: reached only after every check above has passed.
+  const sentinel = "V112_FULL_PASS " + assertions.length;
+  return {sentinel, width: innerWidth, height: innerHeight, assertions: assertions.length, images: images.length,
     overflow: document.documentElement.scrollWidth - innerWidth, alerts: all('[role="alert"]:not([hidden])').length,
     foldGuard, leadTaps: taps.map(t => ({href: t.href, lines: t.lines, points: t.points, own: t.own}))};
 }
@@ -625,7 +667,14 @@ if (typeof document === "undefined") {
     const {createHash} = await import("node:crypto");
     const {runInNewContext} = await import("node:vm");
     const read = path => readFileSync(new URL("../" + path, import.meta.url));
-    const page = read("index.html").toString();
+    const pageV112 = read("index.html").toString();
+    // v112: the older static checks below read the v111 page rebuilt from the current page by removing exactly the one
+    // engineering progress section, proven by the SHA-256 of the v111 bytes. The section and its place are checked at the end.
+    const v112Re = /(          <\/div>\n          <\/details>\n)(          <section class="pole-check" id="engineering-progress" aria-labelledby="engineering-progress-title">\n[\s\S]*?\n          <\/section>\n)(          <p class="progress-dates">)/;
+    const v112Match = pageV112.match(v112Re);
+    assert.ok(v112Match && pageV112.split('id="engineering-progress"').length === 2);
+    const page = pageV112.replace(v112Re, (_m, a, _s, c) => a + c);
+    assert.equal(createHash("sha256").update(page).digest("hex"), "d4a187841f51c0d0b26c95e18e08fdc1fb31211cb40b8c00c564e8980215530b");
     const css = read("dashboard.css").toString();
     const script = read("dashboard.js").toString();
     const data = JSON.parse(read("data.json"));
@@ -1122,6 +1171,24 @@ if (typeof document === "undefined") {
     assert.deepEqual(results(), second);
     await reset();
     assert.deepEqual(results(), first);
+    // v112: the one engineering progress section to 21 Dec 2026, 16:50 UTC sits between the closed fold and the date stamps
+    // of the current page with one stamp and one time element, no link, no count and the attribution by model name.
+    const v112Section = v112Match[2];
+    const v112Text = v112Section.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
+    const idsV112 = [...pageV112.matchAll(/ id="([^"]+)"/g)].map(m => m[1]);
+    assert.equal(new Set(idsV112).size, idsV112.length);
+    assert.ok(!/https?:\/\//.test(pageV112) && pageV112.length === page.length + v112Section.length);
+    assert.ok(pageV112.indexOf('id="sources-answer"') < pageV112.indexOf('id="earlier-fold"') &&
+      pageV112.indexOf('id="earlier-fold"') < pageV112.indexOf('id="engineering-progress"') &&
+      pageV112.indexOf('id="engineering-progress"') < pageV112.indexOf('class="progress-dates"') &&
+      pageV112.split("21 Dec 2026, 16:50 UTC").length === 2 && pageV112.split('<time datetime="2026-12-21T16:50Z">').length === 2 &&
+      pageV112.split("Claude Opus 5.5").length === page.split("Claude Opus 5.5").length + 1 &&
+      !/(?:2[2-9]|3[01]) Dec 2026|21 Dec 2026, (?:0[7-9]|1\d|2[0-3]):\d\d|21 Dec 2026, 06:[1-5]\d/.test(pageV112.replace("21 Dec 2026, 16:50 UTC", "")));
+    assert.ok(v112Text.startsWith("Engineering progress · to 21 Dec 2026, 16:50 UTC Unpublished tests on invented inputs · independent checks still needed") &&
+      v112Text.endsWith("by GPT 6.3 Astra · a model name does not establish correctness") && v112Section.split("<li>").length === 7 &&
+      !/<a |<img|<svg|<details|hidden|style=/.test(v112Section) &&
+      !/;|:\s|\b(?:but|however|whereas|although|though|while|yet|despite|instead|rather|will|would|forecast|estimated|speed-?up|faster|validat\w*|accepted|released|proven|verified|private|history|tasks?|legacy)\b/i.test(v112Text) &&
+      !/\d/.test(v112Text.replace("21 Dec 2026, 16:50 UTC", "").replace("06:09 UTC", "").replace("Claude Opus 5.5", "").replace("GPT 6.3 Astra", "")));
     console.log(JSON.stringify({offline: true, elements: ids.length, themes: choices, browser: "use --browser-script on a loaded page"}));
   }
 }

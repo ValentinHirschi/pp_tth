@@ -102,7 +102,7 @@ class Sections(HTMLParser):
 class EngineeringProgress(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.html = (ROOT / "index.html").read_text()
+        cls.html = v112_without((ROOT / "index.html").read_text())
         cls.page = Sections(["progress", "progress-jump", "progress-notes", "engineering-timing",
                              "reduction-example", "solver-example", "fresh-title", "fixed-title",
                              "joined-timing", "solver-followup", "progress-figure"])
@@ -603,7 +603,7 @@ class StaleV99Guard(unittest.TestCase):
 
     @classmethod
     def setUpClass(cls):
-        cls.html = (ROOT / "index.html").read_text()
+        cls.html = v112_without((ROOT / "index.html").read_text())
         ids = ["progress", "progress-jump", "progress-steps", "progress-limits", "shifted-poles", "corrected-poles",
                "offline-check", "offline-check-title", "offline-check-facts", "offline-check-conditions", "offline-link",
                "corrected-link", "engineering-summary", "engineering-summary-facts", "engineering-update",
@@ -877,7 +877,7 @@ class StaleV95Guard(unittest.TestCase):
 
     @classmethod
     def setUpClass(cls):
-        cls.html = (ROOT / "index.html").read_text()
+        cls.html = v112_without((ROOT / "index.html").read_text())
         cls.css = (ROOT / "dashboard.css").read_text()
         page = Sections(["progress", "progress-jump", "progress-notes", "progress-steps", "progress-limits",
                          "triangle-poles", "triangle-poles-title", "triangle-poles-facts", "triangle-poles-conditions",
@@ -1028,7 +1028,7 @@ class StaleV96Guard(unittest.TestCase):
 
     @classmethod
     def setUpClass(cls):
-        cls.html = (ROOT / "index.html").read_text()
+        cls.html = v112_without((ROOT / "index.html").read_text())
         cls.css = (ROOT / "dashboard.css").read_text()
         ids = ["progress", "progress-jump", "progress-steps", "progress-limits", "progress-notes", "grouping-correction",
                "grouping-correction-title", "grouping-correction-facts", "triangle-poles", "triangle-poles-facts",
@@ -1400,7 +1400,7 @@ class StaleV98Guard(unittest.TestCase):
 
     @classmethod
     def setUpClass(cls):
-        cls.html = (ROOT / "index.html").read_text()
+        cls.html = v112_without((ROOT / "index.html").read_text())
         cls.css = (ROOT / "dashboard.css").read_text()
         ids = ["progress", "progress-jump", "progress-steps", "progress-limits", "grouping-correction-facts", "triangle-poles",
                "shifted-poles", "shifted-poles-review", "corrected-poles", "corrected-poles-title", "corrected-poles-facts",
@@ -1624,7 +1624,7 @@ class StaleV100Guard(unittest.TestCase):
 
     @classmethod
     def setUpClass(cls):
-        cls.html = (ROOT / "index.html").read_text()
+        cls.html = v112_without((ROOT / "index.html").read_text())
         ids = ["progress", "progress-jump", "progress-steps", "progress-limits", "offline-check", "offline-check-later",
                "engineering-summary", "engineering-update", "implementation-checks", "implementation-checks-title",
                "triangle-comparisons", "triangle-comparisons-facts", "implementation-state", "implementation-next",
@@ -1925,7 +1925,7 @@ class StaleV101Guard(unittest.TestCase):
 
     @classmethod
     def setUpClass(cls):
-        cls.html = (ROOT / "index.html").read_text()
+        cls.html = v112_without((ROOT / "index.html").read_text())
         page = Sections(V102_IDS)
         page.feed(cls.html)
         cls.order, cls.attrs, cls.t = page.order, page.attrs, {k: page.joined(k) for k in V102_IDS}
@@ -2231,7 +2231,7 @@ class StaleV102Guard(unittest.TestCase):
 
     @classmethod
     def setUpClass(cls):
-        cls.html = (ROOT / "index.html").read_text()
+        cls.html = v112_without((ROOT / "index.html").read_text())
         page = Sections(V103_IDS)
         page.feed(cls.html)
         cls.order, cls.attrs, cls.t = page.order, page.attrs, {k: page.joined(k) for k in V103_IDS}
@@ -2518,7 +2518,7 @@ class StaleV103Guard(unittest.TestCase):
 
     @classmethod
     def setUpClass(cls):
-        cls.html = (ROOT / "index.html").read_text()
+        cls.html = v112_without((ROOT / "index.html").read_text())
 
     def test_page_meets_every_v104_condition(self):
         self.assertEqual(v104_problems(self.html), [])
@@ -2789,7 +2789,7 @@ class StaleV104Guard(unittest.TestCase):
 
     @classmethod
     def setUpClass(cls):
-        cls.html = (ROOT / "index.html").read_text()
+        cls.html = v112_without((ROOT / "index.html").read_text())
 
     def test_page_meets_every_v105_condition(self):
         self.assertEqual(v105_problems(self.html), [])
@@ -2998,7 +2998,7 @@ class StaleV105Guard(unittest.TestCase):
 
     @classmethod
     def setUpClass(cls):
-        cls.html = v107_without((ROOT / "index.html").read_text())
+        cls.html = v107_without(v112_without((ROOT / "index.html").read_text()))
 
     def test_page_meets_every_v106_condition(self):
         self.assertEqual(v106_problems(self.html), [])
@@ -3203,7 +3203,7 @@ class StaleV106Guard(unittest.TestCase):
 
     @classmethod
     def setUpClass(cls):
-        cls.html = v108_without((ROOT / "index.html").read_text())
+        cls.html = v108_without(v112_without((ROOT / "index.html").read_text()))
         cls.css = (ROOT / "dashboard.css").read_text()
 
     def test_page_meets_every_v107_condition(self):
@@ -3346,7 +3346,7 @@ class StaleV107Guard(unittest.TestCase):
 
     @classmethod
     def setUpClass(cls):
-        cls.html = v109_without((ROOT / "index.html").read_text())
+        cls.html = v109_without(v112_without((ROOT / "index.html").read_text()))
         cls.lead = re.search(V108_LEAD_RE, cls.html, re.S).group(0)
 
     def test_page_meets_every_v108_condition(self):
@@ -3430,7 +3430,7 @@ class StaleV108Guard(unittest.TestCase):
 
     @classmethod
     def setUpClass(cls):
-        cls.html = (ROOT / "index.html").read_text()
+        cls.html = v112_without((ROOT / "index.html").read_text())
         cls.css = (ROOT / "dashboard.css").read_text()
 
     def test_page_meets_every_v109_condition(self):
@@ -3468,3 +3468,210 @@ class StaleV108Guard(unittest.TestCase):
                                    '<div><dt>Limits of the 81</dt><dd><details><summary>Limits</summary><ul class="progress-limits" id="progress-limits">', 1)
         self.assertNotEqual(folded, self.html)
         self.assertIn("limits target", v109_problems(folded))
+
+
+# v112: one compact dated engineering progress section to 21 Dec 2026, 16:50 UTC stands directly after the closed fold of the
+# four earlier answers and above the date stamps, in normal flow and outside every fold. It reports unpublished tests on
+# invented inputs with their limits next to each statement, adds no graph credit, count or value and leaves every earlier
+# result, date and limit unchanged. The older guards that read dates, wording and attribution counts of the whole page read
+# the v111 page rebuilt from the current page by removing exactly this one section. The rebuild is proven by the SHA-256 of
+# the v111 bytes, and the section itself must pass every wording, date, code and count rule of those guards below.
+import hashlib  # noqa: E402
+
+V111_INDEX_SHA256 = "d4a187841f51c0d0b26c95e18e08fdc1fb31211cb40b8c00c564e8980215530b"
+V112_RE = re.compile(r'(          </div>\n          </details>\n)(          <section class="pole-check" id="engineering-progress" '
+                     r'aria-labelledby="engineering-progress-title">\n.*?\n          </section>\n)(          <p class="progress-dates">)', re.S)
+V112_TITLE = "Engineering progress · to 21 Dec 2026, 16:50 UTC"
+# Whole-pixel lines give the section a whole-pixel height, so the anchors below keep their v111 sub-pixel offsets.
+V112_CSS = "#engineering-progress, #engineering-progress * { line-height: 22px; }"
+V112_TIME = '<time datetime="2026-12-21T16:50Z">21 Dec 2026, 16:50 UTC</time>'
+V112_SCOPE = "Unpublished tests on invented inputs · independent checks still needed · no graph credit · no values shown"
+V112_ATTRIBUTION = ("Implementation and routine reviews after the 06:09 UTC reference cut by Claude Opus 5.5 · independent assessment of the "
+                    "external spin prescription and coordination by GPT 6.3 Astra · a model name does not establish correctness")
+V112_LABELS = ["What ran.", "Two one-loop pilots.", "Why the positive order matters.", "Risks.", "Runtime.", "What remains."]
+V112_FACTS = (
+    "A Rust implementation can now form the eleven numerator terms in groups of three, four and four on shared denominators.",
+    "An independent check corrected where the light-quark bubble attaches.",
+    "It belongs on the gluon from the incoming quarks, with ordinary propagator powers.",
+    "A separate assessment found that continuing the external spin sum also changes the Born denominator in a normalized comparison.",
+    "A proposed pure Rust export supports larger exact inputs.",
+    "The locked libraries ninjars and TIRust each ran the three groups at two invented geometries.",
+    "The light-quark bubble enters multiplied by a pole.",
+    "The first order of the one-loop integrals above the finite term then reaches the finite two-loop answer.",
+    "The helicity check lost precision for momenta close to the beam axis.",
+    "In one isolated bubble test the analytic phase is consistent.",
+    "An independent review of the RustRed solver found that a nonzero value could be reported as exact zero when all sampled points vanish.",
+    "The earlier solver timing left out unequal setup work.",
+    "An independent synthetic test on one core counted that setup.",
+    "Reuse of the prepared solver work broke even at two or three right-hand sides on the tested sizes.",
+    "The missing order of the one-loop integrals and the solver limits come first.",
+)
+# Each tested or changed statement keeps its limiting evidence next to it. Losing any one of these fails.
+V112_QUALIFIERS = (
+    "No overall physical normalization follows.",
+    "Its prediction for odd dimensions needed an amendment, and its input and export checks still need independent review.",
+    "They share code for the scalar master integrals, so the two routes are no independent confirmation of each other.",
+    "Two analytic signs were changed after the first ninjars run.",
+    "TIRust refused its integration-by-parts route and kept unmet predictions.",
+    "No amplitude value is shown.",
+    "Neither pilot supplies that order, so neither provides the finite two-loop answer.",
+    "How often real inputs come that close is unknown, and an amended tolerance was disputed.",
+    "The row relation it tests is built into the implementation, and the test did not run the full lower-order calculation.",
+    "That fault is still open.",
+    "It describes the tested algorithm with the zero fault still open and says nothing about the time of the amplitude.",
+    "There is still no checked end-to-end single-core time or peak memory for a changed physical input at the requested precision.",
+    "Independent reviews of the new parts are still needed.",
+    "The diagnostic count and all earlier results, dates and limits are unchanged.",
+)
+V112_BANNED = (r"(?i)\b(?:but|whereas|however|although|though|while|yet|despite|instead|rather|will|would|soon|expected|forecast|"
+               r"estimated|tomorrow|validat\w*|accepted|admitted|approved|released|speed-?up|faster|slower|proof|proven|prove[sd]?|"
+               r"verified|complete[sd]?|completion|credit(?:ed)?|private|history|archive|news|timeline|milestones?|grant|tasks?|"
+               r"tokens?|legacy|CHF|upstream|trial|real events?|new graphs?|accounts?|worker|agent|steward|integrated)\b")
+V112_CODES = r"(?i)\b(?:cq|aa|hh|jj|pp|mm|kk|nn|sr|jj)\d+\b|\bq11\b|triangle6|penta4|topline8|crossline8|P\d+\b|O\d\b"
+
+
+def v112_without(html):
+    """Rebuild the v111 page exactly by removing the one engineering progress section."""
+    return V112_RE.sub(lambda m: m.group(1) + m.group(3), html, count=1)
+
+
+def v112_problems(html):
+    found = V112_RE.findall(html)
+    if html.count('id="engineering-progress"') != 1 or len(found) != 1:
+        return ["missing or misplaced section"]
+    bad = []
+    section = found[0][1]
+    old = v112_without(html)
+    if hashlib.sha256(old.encode("utf-8")).hexdigest() != V111_INDEX_SHA256:
+        bad.append("v111 page not restored exactly")
+    if v109_problems(old):
+        bad.append("v109 conditions on the rebuilt page")
+    # Place. The lead with both links stays first and directly above the closed fold, the section follows the fold in normal
+    # flow, outside every fold, before the date stamps and the older detail.
+    lead = re.search(V108_LEAD_RE, html, re.S)
+    if not lead or html[lead.end():lead.end() + len(V107_FOLD)] != V107_FOLD or 'id="earlier-fold" open' in html:
+        bad.append("lead and fold apart")
+    if v108_folds_around(html, 'id="engineering-progress"') != 0 or re.search(r"<details|<summary|hidden|style=", section):
+        bad.append("inside a fold")
+    order = ['id="progress-title"', 'id="sources-answer"', 'id="earlier-fold"', 'id="engineering-progress"', 'class="progress-dates"',
+             'id="progress-answer"', 'id="progress-figure"', 'id="grouping-correction"', 'id="sources-update"']
+    if [html.find(x) for x in order] != sorted(html.find(x) for x in order) or min(html.find(x) for x in order) < 0:
+        bad.append("order")
+    # Date. One stamp with one time element, nothing later anywhere and the date row unchanged.
+    head = re.search(r'<h3 id="engineering-progress-title">(.*?)</h3>', section, re.S)
+    if not head or v106_plain(head.group(1)) != V112_TITLE or section.count(V112_TIME) != 1 or html.count("21 Dec 2026, 16:50 UTC") != 1 or \
+            html.count("16:50") != 2 or html.count('<time datetime="2026-12-21T16:50Z">') != 1 or \
+            re.search(r"\b(?:2[2-9]|3[01]) Dec 2026\b|21 Dec 2026, (?:0[7-9]|1\d|2[0-3]):\d\d|21 Dec 2026, 06:(?:09:|[1-5]\d)",
+                      html.replace("21 Dec 2026, 16:50 UTC", "", 1)):
+        bad.append("date")
+    if html.split('class="progress-dates"', 1)[1].split("</p>", 1)[0] != old.split('class="progress-dates"', 1)[1].split("</p>", 1)[0]:
+        bad.append("date row changed")
+    # Scope, the six labelled items, every fact with its qualification, and the attribution by model name only.
+    text = v106_plain(section)
+    if section.count('<p class="pole-scope">' + V112_SCOPE + "</p>") != 1:
+        bad.append("scope")
+    items = re.findall(r"<li><b>(.*?)</b> ", section)
+    if items != V112_LABELS or section.count("<li>") != 6 or section.count('<ul class="pole-facts" id="engineering-progress-facts">') != 1:
+        bad.append("items")
+    if any(text.count(fact) != 1 for fact in V112_FACTS):
+        bad.append("facts")
+    if any(text.count(q) != 1 for q in V112_QUALIFIERS):
+        bad.append("qualification")
+    if section.count('<p class="pole-scope">' + V112_ATTRIBUTION + "</p>") != 1 or text.count("Claude Opus 5.5") != 1 or \
+            html.count("Claude Opus 5.5") != old.count("Claude Opus 5.5") + 1 or html.count("GPT 6.3 Astra") != old.count("GPT 6.3 Astra") + 1:
+        bad.append("attribution")
+    # Plain restrained wording. No semicolon, colon-led explanation, contrast formula, forecast, claim of acceptance or
+    # completion, task code, count, percentage or number beyond the dated stamp, the reference cut and the model names.
+    plain = text.replace("no graph credit", "", 1)
+    if ";" in text or re.search(r":\s", text) or re.search(V112_BANNED, plain) or re.search(r"\bnot\b[^.]*\bbut\b", text):
+        bad.append("wording")
+    if re.search(V112_CODES, text) or re.search(r"\d\s*%|percent|×", text):
+        bad.append("codes")
+    rest = text.replace("21 Dec 2026, 16:50 UTC", "").replace("06:09 UTC", "").replace("Claude Opus 5.5", "").replace("GPT 6.3 Astra", "")
+    if re.search(r"\d", rest) or re.search(r"\b(?:81|87|77|44)\b", text) or "The diagnostic count" not in text:
+        bad.append("count or number")
+    if len(text) > 3000 or section.count("<a ") or section.count("<img") or section.count("<svg") or section.count("<figure"):
+        bad.append("length or extras")
+    return bad
+
+
+class StaleV111Guard(unittest.TestCase):
+    """Fail on the v111 page, which has no dated engineering progress after the 06:09 UTC reference cut, and pass on the page
+    with one compact qualified section to 21 Dec 2026, 16:50 UTC directly after the closed fold of the earlier answers."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.html = (ROOT / "index.html").read_text()
+        cls.section = V112_RE.search(cls.html).group(2)
+
+    def test_page_meets_every_v112_condition(self):
+        self.assertEqual(v112_problems(self.html), [])
+
+    def test_exact_reversal_restores_the_v111_bytes(self):
+        old = v112_without(self.html)
+        self.assertNotEqual(old, self.html)
+        self.assertEqual(hashlib.sha256(old.encode("utf-8")).hexdigest(), V111_INDEX_SHA256)
+        self.assertEqual(v112_without(old), old)
+        self.assertEqual(old.replace(V107_FOLD, "", 1).count("</details>\n          <p class=\"progress-dates\">"), 1)
+
+    def test_unchanged_v111_page_fails(self):
+        old = v112_without(self.html)
+        self.assertEqual(v112_problems(old), ["missing or misplaced section"])
+        self.assertEqual(v109_problems(old), [])
+
+    def test_each_qualification_and_fact_is_required(self):
+        for sentence in V112_QUALIFIERS + V112_FACTS:
+            self.assertEqual(self.section.count(sentence), 1, sentence)
+            self.assertTrue(v112_problems(self.html.replace(sentence, "", 1)), sentence)
+        self.assertIn("qualification", v112_problems(self.html.replace("That fault is still open.", "That fault is fixed.", 1)))
+        self.assertIn("scope", v112_problems(self.html.replace("Unpublished tests on invented inputs · ", "", 1)))
+        self.assertIn("attribution", v112_problems(self.html.replace(" · a model name does not establish correctness", "", 1)))
+
+    def test_misplaced_section_fails(self):
+        base = v112_without(self.html)
+        lead = re.search(V108_LEAD_RE, base, re.S)
+        before_lead = base[:lead.start()] + self.section + base[lead.start():]
+        between = base[:lead.end()] + self.section + base[lead.end():]
+        in_fold = base.replace("          </div>\n          </details>\n", "          </div>\n" + self.section + "          </details>\n", 1)
+        after_dates = base.replace('          <p class="progress-lead">The <b>530 / 530</b>', self.section + '          <p class="progress-lead">The <b>530 / 530</b>', 1)
+        folded = self.html.replace(self.section, "          <details>\n" + self.section + "          </details>\n", 1)
+        hidden = self.html.replace('id="engineering-progress" ', 'id="engineering-progress" hidden ', 1)
+        for page in (before_lead, between, in_fold, after_dates, folded, hidden):
+            self.assertNotEqual(page, self.html)
+            self.assertTrue(v112_problems(page))
+        self.assertIn("lead and fold apart", v112_problems(self.html.replace('id="earlier-fold">', 'id="earlier-fold" open>', 1)))
+
+    def test_wording_dates_codes_and_counts_fail(self):
+        for old, new in (("No overall physical normalization follows.", "No overall physical normalization follows; none is claimed."),
+                         ("It belongs on the gluon", "Note: it belongs on the gluon"),
+                         ("No amplitude value is shown.", "No amplitude value is shown, but one exists."),
+                         ("That fault is still open.", "That fault will be fixed soon."),
+                         ("broke even at two or three right-hand sides", "gave a speedup at two or three right-hand sides"),
+                         ("A proposed pure Rust export", "A validated pure Rust export"),
+                         ("TIRust refused", "TIRust in cq58f3 refused"),
+                         ("The diagnostic count and all", "The diagnostic 81 of 87 and all"),
+                         ("on shared denominators.", "on shared denominators in 40% less time."),
+                         ("21 Dec 2026, 16:50 UTC</time>", "21 Dec 2026, 17:10 UTC</time>"),
+                         ('datetime="2026-12-21T16:50Z"', 'datetime="2026-12-21T17:10Z"'),
+                         ("Unpublished tests on invented inputs", "Private tests on invented inputs"),
+                         ("by Claude Opus 5.5 ·", "by Claude Opus 5.5 on a separate account ·")):
+            changed = self.html.replace(old, new, 1)
+            self.assertNotEqual(changed, self.html, new)
+            self.assertTrue(v112_problems(changed), new)
+        dated = self.html.replace('<p class="progress-dates">', '<p class="progress-dates"><span>Engineering progress · 21 Dec 2026, 16:50 UTC</span>', 1)
+        self.assertTrue(v112_problems(dated))
+
+    def test_whole_pixel_lines_keep_later_anchor_offsets(self):
+        css = (ROOT / "dashboard.css").read_text()
+        self.assertEqual(css.count(V112_CSS), 1)
+        self.assertEqual(css.count("#engineering-progress"), 2)
+        self.assertNotRegex(css.split(V112_CSS, 1)[0].rsplit("\n", 2)[-2] + V112_CSS, r"#[0-9a-fA-F]{3,8}\b|rgb\(|font-size|position|display")
+
+    def test_older_guards_read_only_the_exact_rebuild(self):
+        # The rebuilt page differs from the current page only by the one section, so every older check still reads the current
+        # bytes everywhere else.
+        old = v112_without(self.html)
+        self.assertEqual(len(self.html) - len(old), len(self.section))
+        self.assertEqual(self.html.replace(self.section, "", 1), old)
+        self.assertEqual(self.html.count("Claude Opus 5.5"), 4)
+        self.assertEqual(old.count("Claude Opus 5.5"), 3)
