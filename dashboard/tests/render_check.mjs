@@ -256,6 +256,25 @@ export async function checkPage() {
     text("#partial-intake").includes("This is no new checked count of 83.") && all(".correction-link").length === 4 &&
     all("#progress-steps strong").map(e => e.textContent.trim()).join() === "81 / 87,77 of the 81,4 of the 81,6 / 87",
     "Partial run on known inputs");
+  // v104: the solver update follows the partial run with the same width. Its short answer stands above the date stamps and
+  // links to it without a new jump link. The table and four named lists are visible.
+  check(one("#partial-execution").compareDocumentPosition(one("#solver-update")) === Node.DOCUMENT_POSITION_FOLLOWING &&
+    one("#solver-update").compareDocumentPosition(one("#progress-notes")) === Node.DOCUMENT_POSITION_FOLLOWING &&
+    one("#solver-answer").getBoundingClientRect().top < one(".progress-dates").getBoundingClientRect().top &&
+    one("#solver-update").offsetWidth === one("#partial-execution").offsetWidth &&
+    one("#solver-answer").offsetHeight > 0 && all("#solver-answer a").length === 1 &&
+    one("#solver-answer a").hash === "#solver-update-title" &&
+    text("#solver-update-title") === "Solver update and corrections · to 21 Dec 2026, 00:40 UTC" &&
+    all("#solver-speed li").length === 2 && all("#solver-limits li").length === 6 && all("#solver-corrections li").length === 3 &&
+    all("#solver-triangles li").length === 5 && all("#solver-update li").every(e => e.offsetHeight > 0) &&
+    one("#solver-table").offsetHeight > 0 && one("#solver-table").scrollWidth <= one("#solver-update").clientWidth &&
+    all("#solver-table tbody tr").length === 2 &&
+    ["solver-speed", "solver-limits", "solver-corrections", "solver-triangles"].every(k => one("#" + k).getAttribute("aria-labelledby") === k + "-title") &&
+    text("#solver-update").includes("There is no measured gain for the complete calculation") &&
+    text("#solver-corrections").includes("So 9 of 18 components agree at one times the uncertainty and all 18 at three times.") &&
+    all(".correction-link").length === 4 &&
+    all("#progress-steps strong").map(e => e.textContent.trim()).join() === "81 / 87,77 of the 81,4 of the 81,6 / 87",
+    "Solver update and corrections");
   check(text("#joined-timing").includes("146.9 s") && text("#joined-timing").includes("231,280 KiB") &&
     text("#joined-timing").includes("sampled, not a kernel peak") &&
     ["141.9 s", "235,808 KiB", "0.844 s", "95.438 s", "17.234 s", "28.374 s", "same public event with different code"]
@@ -522,7 +541,7 @@ if (typeof document === "undefined") {
       page.split('class="correction-link"').length === 5 && page.split('class="progress-jump"').length === 2 &&
       page.split("20 Dec 2026, 20:14 UTC").length === 5 && page.split("20 Dec 2026, 21:44 UTC").length === 5 && page.split("20 Dec 2026, 18:54 UTC").length === 4 &&
       page.includes('<a href="#error-propagation-title">error propagation and run decision</a>') &&
-      !/2[1-9] Dec 2026|20 Dec 2026, (?:20:(?:0\d|1[0-35-9]|[2-5]\d)|21:(?:[0-35]\d|4[0-35-9])|2[23]:\d\d)/.test(page) &&
+      !/2[1-9] Dec 2026|20 Dec 2026, (?:20:(?:0\d|1[0-35-9]|[2-5]\d)|21:(?:[0-35]\d|4[0-35-9])|2[23]:\d\d)/.test(page.split("21 Dec 2026, 00:40 UTC").join("")) &&
       !page.includes("One earlier note counted 96 cells, and that count is wrong.") &&
       !page.includes("numerical cancellation at that order") && !page.includes("The Born projection itself came in"));
     assert.ok(["Still missing before a complete quark calculation on one CPU.",
@@ -561,6 +580,35 @@ if (typeof document === "undefined") {
       "The diagnostic count of 81 and its limits are unchanged."].every(v => page.split(v).length === 2) &&
       !/;|:\s|\b(?:but|whereas|however|although|though|while|yet|despite|will|would|forecast|estimated|validat\w*|faster|speed-?up|imaginary|under ?way)\b/i.test(v103text) &&
       !/\b(?:aa|hh|jj|pp|mm|kk|oo)\d+\b|P500|E_delta_s|triangle6|penta4|master 12|symbolica|private/i.test(v103text));
+    // v104: solver update and corrections to 21 Dec 2026, 00:40 UTC after the partial run, a short answer above the date
+    // stamps with one internal link, one stamp, a coefficient-stage table, the corrected eleven-graph count and the
+    // corrected cause for the lower master integral. No complete gain, no product of ratios, no new count.
+    const v104 = page.split('id="solver-update"')[1].split("</section>")[0];
+    const v104text = (page.split('id="solver-answer"')[1].split("</p>")[0] + v104).replace(/<[^>]+>/g, " ").replace(/\s+/g, " ");
+    assert.ok(page.indexOf('id="partial-execution"') < page.indexOf('id="solver-update"') &&
+      page.indexOf('id="solver-update"') < page.indexOf('id="progress-notes"') &&
+      page.indexOf('id="partial-answer"') < page.indexOf('id="solver-answer"') &&
+      page.indexOf('id="solver-answer"') < page.indexOf('class="progress-dates"') &&
+      page.split("21 Dec 2026, 00:40 UTC").length === 4 && page.split('<time datetime="2026-12-21T00:40Z">').length === 2 &&
+      !/(?:2[1-9]|3[01]) Dec 2026/.test(page.split("21 Dec 2026, 00:40 UTC").join("")) &&
+      page.split('class="correction-link"').length === 5 && page.split('class="progress-jump"').length === 2 &&
+      page.includes('<a href="#solver-update-title">solver update</a>') && page.split("15 of 18").length === 3 &&
+      !page.includes("found 15 of 18 components for the double pole") &&
+      !page.includes("The explanation through an unsplit corner is inferred from the source.") &&
+      !/\b(?:8[2-7]|9\d) (?:of|\/) 87\b|\b(?:83|160|162|164|166)\b|8[1-7] \+|\+ 8[1-7]|\d\s*%/.test(v104text));
+    assert.ok(["There is no measured gain for the complete calculation and no new graph credit.",
+      "The diagnostic count of 81 of 87 stays unchanged.", "It skips zero terms, batches inversions and reuses the fixed pivots.",
+      "<td>about 207 s</td><td>about 131 s</td>", "<td>about 557 s</td><td>about 436 s</td>",
+      "Across single pairs the gain ranged from about 1.07 to 1.69 times on a shared host.",
+      "The two tests are separate and their ratios are never multiplied.", "The change is unreleased and not in production use.",
+      "So 9 of 18 components agree at one times the uncertainty and all 18 at three times.", "The single pole stays at 18 of 18.",
+      "A fixed minimum panel width stalled the refinement at one corner.", "Adding the split alone did not fix this.",
+      "A review checked the printing procedure on synthetic data only.",
+      "This is a separate benchmark and no rerun of the check missed in the output test.",
+      "was stated here as 15 of 18 components for the double pole. That count was wrong.",
+      "The original strict failure of the direct precision check stands."].every(v => page.split(v).length === 2) &&
+      !/;|:\s|\b(?:but|whereas|however|although|though|while|yet|despite|will|would|forecast|estimated|faster|speed-?up|under ?way|private)\b/i.test(v104text) &&
+      !/\b(?:aa|hh|jj|pp|mm|kk|oo)\d+\b|P500|E_delta_s|triangle6|penta4|tri6|track ?5|master 12|symbolica|rustred-laurent/i.test(v104text));
     assert.equal(Object.keys(data.priority).length, 2);
     // Exercise the real head script, DOM setup and selection handlers while data is still pending.
     assert.match(page, /<script src="\/dashboard\.js"><\/script>[\s\S]*<body/);

@@ -33,6 +33,25 @@ V102_STAMPS = dict(V101_STAMPS, **{"20 Dec 2026, 20:14 UTC": 4})
 V103_STAMPS = dict(V102_STAMPS, **{"20 Dec 2026, 21:44 UTC": 4})
 AFTER_V101_CUTOFF = r"20 Dec 2026, (?:13:(?:4[7-9]|5\d)|14:(?:0\d|1[0-57-9]|2[0-68-9]|[3-5]\d)|15:\d\d|16:(?:[0-2]\d|3[0135-9]|[45]\d)|17:(?:0[0-68-9]|1\d|2[0-24-9]|[3-5]\d)|18:(?:[0-4]\d|5[0-35-9])|19:\d\d|2[0-3]:\d\d)"
 AFTER_V102_CUTOFF = r"20 Dec 2026, (?:13:(?:4[7-9]|5\d)|14:(?:0\d|1[0-57-9]|2[0-68-9]|[3-5]\d)|15:\d\d|16:(?:[0-2]\d|3[0135-9]|[45]\d)|17:(?:0[0-68-9]|1\d|2[0-24-9]|[3-5]\d)|18:(?:[0-4]\d|5[0-35-9])|19:\d\d|20:(?:0\d|1[0-35-9]|[2-5]\d)|2[1-3]:\d\d)"
+# v104 cutoff. The solver update and corrections carry 21 Dec 2026, 00:40 UTC in the short answer, the panel dates and the
+# section heading, three times in all. Older later-date guards strip only this exact stamp and still reject any other date
+# after 20 Dec 2026. Two exact coefficient-stage times of the solver table are exempt from the older substring bans on
+# summed graph counts, each pinned to one occurrence in the table by the v104 guard.
+V104_STAMP = "21 Dec 2026, 00:40 UTC"
+V104_STAMPS = {V104_STAMP: 3}
+V104_TABLE_TIMES = ("about 131 s", "about 557 s")
+
+
+def strip_v104(text):
+    return text.replace(V104_STAMP, "")
+
+
+def strip_v104_times(text):
+    for phrase in V104_TABLE_TIMES:
+        text = text.replace(phrase, "", 1)
+    return text
+
+
 AFTER_V103_CUTOFF = r"20 Dec 2026, (?:13:(?:4[7-9]|5\d)|14:(?:0\d|1[0-57-9]|2[0-68-9]|[3-5]\d)|15:\d\d|16:(?:[0-2]\d|3[0135-9]|[45]\d)|17:(?:0[0-68-9]|1\d|2[0-24-9]|[3-5]\d)|18:(?:[0-4]\d|5[0-35-9])|19:\d\d|20:(?:0\d|1[0-35-9]|[2-5]\d)|21:(?:[0-35]\d|4[0-35-9])|2[23]:\d\d)"
 
 
@@ -163,7 +182,7 @@ class EngineeringProgress(unittest.TestCase):
         # Older engineering dates must not reappear as the current status.
         self.assertNotRegex(self.progress + self.timing + self.solver + self.joined_cost + self.followup + self.jump,
                             r"\b(?:1[0-7]|0?\d) Dec 2026\b")
-        self.assertNotRegex(self.progress + self.solver + self.joined_cost + self.followup + self.jump,
+        self.assertNotRegex(strip_v104(self.progress + self.solver + self.joined_cost + self.followup + self.jump),
                             r"\b(?:2[1-9]|3[01]) Dec 2026\b")
         # 20 Dec appears only for the joined-run evidence cutoff, the independent repeat, the separate triangle
         # pole check at its own 11:38 cutoff and, since v97, the failed changed-energy pole test at 13:11, the
@@ -208,7 +227,7 @@ class EngineeringProgress(unittest.TestCase):
         self.assertIn("No partial sum was formed", self.progress)
         for total in ("121", "131", "141", "54 /", "44 / 87", "44 + 77", "77 + 44", "55", "88", "44 + 11", "11 + 44",
                       "77 + 4", "4 + 77", "81 + 6", "77 / 87", "10 / 87"):
-            self.assertNotIn(total, self.progress + " " + self.jump)
+            self.assertNotIn(total, strip_v104_times(self.progress) + " " + self.jump)
         # Sums of 81 with the 4, the 6 or the 10 and the doubled 77 or 81 never appear as counts.
         self.assertNotRegex(self.progress + " " + self.jump, r"\b(?:85|91|154|158|162)\b")
         for total in ("110", "121", "44 + 77", "77 + 44", "77 + 11", "88 /", "98", "77 + 33", "33 + 77"):
@@ -1570,7 +1589,7 @@ class StaleV98Guard(unittest.TestCase):
                       self.t["shifted-poles-review"])
         self.assertNotIn("Engineering summary · to 20 Dec 2026, 14:16 UTC", self.html)
         self.assertNotRegex(self.html, AFTER_V103_CUTOFF)
-        self.assertNotRegex(self.html, r"(?i)\b(?:2[1-9]|3[01]) Dec 2026\b|\b(?:tomorrow|next week|by (?:jan|feb|mar))\b")
+        self.assertNotRegex(strip_v104(self.html), r"(?i)\b(?:2[1-9]|3[01]) Dec 2026\b|\b(?:tomorrow|next week|by (?:jan|feb|mar))\b")
 
     def test_plain_words_and_no_internal_codes(self):
         text = self.new + " " + self.t["progress-jump"] + " " + self.name
@@ -1771,7 +1790,7 @@ class StaleV100Guard(unittest.TestCase):
         for stamp, count in V103_STAMPS.items():
             self.assertEqual(self.html.count(stamp), count, stamp)
         self.assertNotRegex(self.html, AFTER_V103_CUTOFF)
-        self.assertNotRegex(self.html, r"(?i)\b(?:2[1-9]|3[01]) Dec 2026\b|\b(?:tomorrow|next week|by (?:jan|feb|mar))\b")
+        self.assertNotRegex(strip_v104(self.html), r"(?i)\b(?:2[1-9]|3[01]) Dec 2026\b|\b(?:tomorrow|next week|by (?:jan|feb|mar))\b")
         self.assertEqual(self.html.count("Engineering update · to 20 Dec 2026, 17:23 UTC"), 1)
         self.assertNotIn("20 Dec 2026, 18:54 UTC", self.t["engineering-update"] + self.t["engineering-summary"])
 
@@ -1975,7 +1994,7 @@ class StaleV101Guard(unittest.TestCase):
         for stamp, count in V103_STAMPS.items():
             self.assertEqual(self.html.count(stamp), count, stamp)
         self.assertNotRegex(self.html, AFTER_V103_CUTOFF)
-        self.assertNotRegex(self.html, r"(?i)\b(?:2[1-9]|3[01]) Dec 2026\b|\b(?:tomorrow|next week|by (?:jan|feb|mar))\b")
+        self.assertNotRegex(strip_v104(self.html), r"(?i)\b(?:2[1-9]|3[01]) Dec 2026\b|\b(?:tomorrow|next week|by (?:jan|feb|mar))\b")
         self.assertNotIn("20:14", self.t["implementation-checks"] + self.t["offline-check"])
         self.assertEqual(self.html.count("20 Dec 2026, 18:54 UTC"), 3)
 
@@ -2079,11 +2098,13 @@ V103_PHRASES = {
         "can not assume that correlation",
         "agrees on 32 real components with each of two references under the named rules, and with the two early versions",
         "Each of the two later versions of that route misses 12 of 32.",
-        "The explanation through an unsplit corner is inferred from the source.",
+        "The explanation through an unsplit corner was inferred from the source and is corrected in the solver update.",
+        "A later test traced the stall to a fixed minimum panel width.",
         "The original discrepancies stay on record next to this follow-up.",
         "resolved 48 of 80 compared components, with only 10 of 32 positive-order terms",
-        "found 15 of 18 components for the double pole and all 18 for the single pole",
-        "The three misses at the shifted energy all concern the real part of the double pole.",
+        "was stated here as 15 of 18 components for the double pole. That count was wrong.",
+        "it is 9 of 18 at one times the stated uncertainty and all 18 at three times, and every miss concerns the real part of "
+        "the double pole", "All 18 components of the single pole agree.",
         "At the archived event a refinement moved away from the exact value.",
         "This comparison has a different scope from the earlier numerical checks.",
         "the earlier method missed a rounding term at the single pole", "The primary route passes the pole checks.",
@@ -2164,7 +2185,7 @@ def v103_problems(html):
     for stamp, count in V103_STAMPS.items():
         if html.count(stamp) != count:
             bad.append("stamp " + stamp)
-    if re.search(AFTER_V103_CUTOFF, html) or re.search(r"\b(?:2[1-9]|3[01]) Dec 2026\b", html):
+    if re.search(AFTER_V103_CUTOFF, html) or re.search(r"\b(?:2[1-9]|3[01]) Dec 2026\b", strip_v104(html)):
         bad.append("after cutoff")
     if "Partial run on known inputs · to 20 Dec 2026, 21:44 UTC" not in t["progress"].split("Changing momenta", 1)[-1]:
         bad.append("panel stamp")
@@ -2269,3 +2290,301 @@ class StaleV102Guard(unittest.TestCase):
         old = old.replace("<span>Partial run on known inputs · to 20 Dec 2026, 21:44 UTC</span>", "")
         self.assertNotIn('id="partial-execution"', old)
         self.assertTrue(v103_problems(old))
+
+
+V104_PHRASES = {
+    "solver-answer": (
+        "Solver update · to 21 Dec 2026, 00:40 UTC.",
+        "Only the coefficient stage of the six triangle graphs took less time, in an unreleased test at known inputs.",
+        "The complete quark calculation still has no measured time and the full linear light-quark term is still missing.",
+        "No graph credit is added."),
+    "solver-update": (
+        "Added after the partial run · unreleased tests at known inputs · no complete calculation · no graph credit · no values shown",
+        "The complete quark calculation still has no measured time, and the full linear light-quark term is still missing.",
+        "The earlier partial run still leaves out the four pentabubble graphs, and the earlier refusal of a fresh complete trial "
+        "stands.", "Only the new unreleased coefficient build used the new solver.",
+        "There is no measured gain for the complete calculation and no new graph credit.",
+        "The diagnostic count of 81 of 87 stays unchanged."),
+    "solver-speed": (
+        "Reduction writes each graph as coefficients times a small set of master integrals",
+        "whose entries are Laurent series, the expansion in the regulator ε",
+        "nearly three quarters of the recorded elapsed time across the three calls, including the refused call at 500 GeV",
+        "The two groups on the top line and top side took about a fifth together.", "Separate setup is excluded.",
+        "Seven groups shared one CPU with their supervising process.",
+        "The three calls used known inputs, the shifted energy, the projected 500 GeV input and the shifted energy again.",
+        "through a thin adapter and uses the engine’s own arithmetic",
+        "It skips zero terms, batches inversions and reuses the fixed pivots.",
+        "The older measurements used an unreleased Laurent engine and found no RustRed call in the coefficient stage or in the "
+        "master transport.", "The earlier roughly twofold RustRed result came from a different test over five settings."),
+    "solver-table": (
+        "Six-triangle coefficient stage · one thread · median elapsed time over three pairs per input · unchanged numerators",
+        "Known input", "Earlier optimized solver", "New RustRed solver", "Shifted energy", "Projected 500 GeV"),
+    "solver-table-note": (
+        "Across single pairs the gain ranged from about 1.07 to 1.69 times on a shared host.",
+        "Outputs were identical after timing and other incidental fields were excluded.",
+        "One interrupted run is kept and its replacement is labelled separately."),
+    "solver-limits": (
+        "These are times of the coefficient stage.", "RustRed has no installed release with this change.",
+        "The change is unreleased and not in production use.",
+        "A quicker solver changes no number, so timing and numerical precision are tested separately.",
+        "The original strict failure of the direct precision check stands.",
+        "by reusing expressions shared across spin dimensions",
+        "The call for 24 fields went from about 41 to 21 s at the shifted energy and from about 40 to 21 s at 500 GeV, and every "
+        "paired field comparison was exact.",
+        "Its coefficient-stage times came from one pair per input on the earlier optimized solver and stand apart from the table.",
+        "The two tests are separate and their ratios are never multiplied.",
+        "Both changes remain unreleased.", "The numerator change still needs an independent review and rebuild",
+        "the solver change awaits its independent review", "that review failed its frozen equality rule",
+        "about 38,107 CPU seconds with up to 15 jobs at a time, and its elapsed time is a different quantity",
+        "all reached the region cap without meeting their tolerance", "makes no speed claim",
+        "found no change worth a paired test", "Still missing for the full term.",
+        "a triangle record with both leading uncertainties at 500 GeV, a strict pass of the lower orders and a measured complete "
+        "calculation"),
+    "solver-corrections": (
+        "The earlier statement of 15 of 18 components inside the stated uncertainty was wrong.",
+        "five at the projected 500 GeV input and four at the shifted energy, include repeats",
+        "All nine real parts miss the stated uncertainty and all nine imaginary parts lie inside.",
+        "So 9 of 18 components agree at one times the uncertainty and all 18 at three times.",
+        "The single pole stays at 18 of 18.",
+        "A separate check over six settings shows the same six real misses, with 30 of 36 components inside and 24 structural "
+        "zeros through the double pole.",
+        "This is separate from the four earlier archived failures and sets no new error rule.",
+        "The split of its integration contour stands.", "A later test reproduced the original failure with the actual code.",
+        "A fixed minimum panel width stalled the refinement at one corner.", "Adding the split alone did not fix this.",
+        "A relative threshold restored convergence in 16 of 16 controlled checks, and the error estimates still exceed those of "
+        "the references.", "The original failures stay on record.",
+        "Agreement within a joint error allowance is not the same as independently small enough uncertainties.",
+        "came from one stored result packet per input, which covered all four graphs",
+        "The conditions of that diagnostic and all earlier failures stay in force."),
+    "solver-triangles": (
+        "proved the nineteen zeros and the eight constants in the scalar convention",
+        "A further check confirmed the three mirrored rows used in production.",
+        "stay conditional on the exact grouped source and normalization and on identifying the physical basis",
+        "Checks at fixed inputs can not certify arbitrary kinematics.", "checks a conditional solution only",
+        "remains a premise that needs more evidence",
+        "raised the direct comparison from 2 of 8 to 5 of 8 components in the best tested setting",
+        "The narrowest three still failed because of the printed precision.",
+        "met the original two-part comparison at the shifted energy on all 8 components with a wider checked print",
+        "Its cold repeats differed and the planned limit on the printing error failed.",
+        "The independent high-precision comparison was unavailable because one route difference exceeded its estimate.",
+        "None of this supplies the missing leading uncertainties at 500 GeV, and the new printed records have no qualification "
+        "or release.", "The original failure and the separate grouped test stay on record.",
+        "A review checked the printing procedure on synthetic data only.",
+        "It did not check the eight emitted entries, the master transport or the released core reader.",
+        "The arithmetic allowance stays unproven, so this is no independent validation of the actual record.",
+        "stands for the original test, which stopped near an unhandled denominator before any comparison",
+        "agreed directly on all entries except four", "No certified truncation bound follows",
+        "the shared coefficients and the choice of physical continuation are not approved",
+        "This is a separate benchmark and no rerun of the check missed in the output test.",
+        "made the triangle master outputs repeatable across two builds",
+        "It also slowed the computation and lost one verified digit, and its uncertainty failed the strict size rule.",
+        "Nothing changed in production."),
+}
+V104_IDS = ["progress", "progress-jump", "partial-answer", "solver-answer", "progress-answer", "partial-execution",
+            "partial-execution-details", "triangle-limits", "solver-update", "solver-update-title", "solver-speed", "solver-table",
+            "solver-table-note", "solver-limits", "solver-corrections", "solver-triangles", "progress-notes"]
+V104_LISTS = {"solver-speed": 2, "solver-limits": 6, "solver-corrections": 3, "solver-triangles": 5}
+# Every number in the new answer and section. A new or changed number fails the guard.
+V104_NUMBERS = ["00", "1.07", "1.69", "2", "5", "8", "9", "15", "16", "18", "21", "24", "30", "36", "38,107", "40", "41", "81",
+                "87", "131", "207", "436", "500", "557", "2026"]
+# The two rows of the coefficient-stage table, exactly.
+V104_ROWS = ('<tr><th scope="row">Shifted energy</th><td>about 207 s</td><td>about 131 s</td></tr>',
+             '<tr><th scope="row">Projected 500 GeV</th><td>about 557 s</td><td>about 436 s</td></tr>')
+
+
+def v104_problems(html):
+    """Return the unmet v104 conditions. Empty for the v104 page, non-empty for the v103 page and for pages that claim a
+    complete gain or run, multiply separate ratios, add or double a count, restore the wrong double-pole count or the old
+    cause, drop a limit, a scope or the refusal, name internal codes or add a later date."""
+    if 'id="solver-update"' not in html or 'id="solver-answer"' not in html:
+        return ["missing v104 section or answer"]
+    page = Sections(V104_IDS)
+    page.feed(html)
+    t = {k: page.joined(k) for k in V104_IDS}
+    o = page.order.index
+    bad = []
+    if not (html.index('id="partial-answer"') < html.index('id="solver-answer"') < html.index('class="progress-dates"')
+            < html.index('id="progress-answer"')):
+        bad.append("answers not before the date stamps")
+    if not (o("partial-execution") < o("solver-update") < o("progress-notes")):
+        bad.append("order")
+    if t["solver-update-title"] != "Solver update and corrections · to 21 Dec 2026, 00:40 UTC":
+        bad.append("title")
+    for key, phrases in V104_PHRASES.items():
+        for phrase in phrases:
+            if phrase not in t[key]:
+                bad.append("%s: %s" % (key, phrase[:40]))
+    new = t["solver-answer"] + " " + t["solver-update"]
+    plain = re.sub(r"\s+", " ", new)
+    # The 81 keeps its diagnostic qualifier, the progress counts stay and nothing is added or doubled.
+    if re.findall(r"<strong>(\d+) <span>", html) != ["81", "77", "4", "6"]:
+        bad.append("progress counts")
+    if plain.count("81") != 2 or "diagnostic count of 81 of 87 stays unchanged" not in plain:
+        bad.append("81 qualifier")
+    if re.search(r"(?i)\b(?:8[2-7]|9\d) (?:of|/) 87\b|\b(?:83|85|91|154|160|162|164|166)\b|8[1-7] \+|\+ 8[1-7]|"
+                 r"(?:new|validated|checked|admitted) (?:count|total|credit) (?:of|is|was) \d|graph credit (?:of|is|was) \d", plain):
+        bad.append("double or new count")
+    # No complete gain, no complete or fresh run, no product of separate ratios, no production or release claim.
+    if re.search(r"(?i)(?<!no )measured gain for the complete|complete (?:quark )?calculation (?:now |)(?:took|takes|ran|runs|is|was|became) "
+                 r"(?:about |now |)(?:\d|quicker|shorter)|full (?:run|calculation|term) (?:took|takes|exists|is complete)|"
+                 r"(?<!no )fresh (?:complete |combined |quark )?(?:run|trial) (?:was|has been|is) (?:started|completed|under ?way)|"
+                 r"\d+(?:\.\d+)? ?(?:×|x) ?\d|ratios? (?:multiply|combine|compound)|(?<!not )in production use|"
+                 r"has an installed release|(?<!no )installed release", plain):
+        bad.append("complete gain, run, product or release")
+    if "There is no measured gain for the complete calculation" not in plain or "never multiplied" not in plain:
+        bad.append("missing no-gain or no-product statement")
+    # Plain words, no internal codes, no values, no percent sign and no forecast.
+    if ";" in plain or re.search(r":\s", plain):
+        bad.append("punctuation")
+    if re.search(r"(?i)\b(?:but|whereas|rather than|instead of|unlike|however|although|though|while|yet|despite)\b", plain):
+        bad.append("contrast")
+    if re.search(r"(?i)\b(?:will|would|expect(?:ed)? to|forecast|estimated|faster|speed-?up|completion|percent|weeks?|deadline|"
+                 r"eta|private|soon|next)\b|\d\s*%", plain):
+        bad.append("forecast, percent or private")
+    if re.search(r"(?i)\b(?:aa\d+|a\d\d[dr]\d+|aac\d*|hh\d+|jj\d+|pp\d+|mm\d+|kk\d+|oo\d+|q11|q36|topline8|topside6|triangle6|"
+                 r"penta4|tri6\w*|track ?5|rustred-laurent|E_delta_s|P500|T-?prime|master 12|symbolica|json|receipt|task|token|"
+                 r"ledger|grant|claude|opus|astra|gpt|ninjars|oneloopmaster|TIRust|cargo|rustc|crate|amendment)\b", plain):
+        bad.append("internal code or name")
+    if re.search(r"\b[0-9a-f]{12,}\b|/(?:home|shared|tmp|common)/|https?:|\.rs\b|\.py\b|\d[eE][+-]?\d|×\s*10|\bsigma\b", plain):
+        bad.append("value, hash or path")
+    if sorted(set(re.findall(r"\d+(?:[.,]\d+)*", plain)), key=lambda x: float(x.replace(",", ""))) != \
+            sorted(V104_NUMBERS, key=lambda x: float(x.replace(",", ""))):
+        bad.append("numbers")
+    for phrase in V104_TABLE_TIMES:
+        if html.count(phrase) != 1 or phrase not in t["solver-table"]:
+            bad.append("table time " + phrase)
+    # Corrections in place keep the history visible. The wrong count and the old cause never stand unqualified.
+    for gone in ("found 15 of 18 components for the double pole", "The three misses at the shifted energy",
+                 "The explanation through an unsplit corner is inferred from the source.", "551 of 555", "555 of 555"):
+        if gone in html:
+            bad.append("stale: " + gone[:40])
+    for kept in ("was stated here as 15 of 18 components for the double pole. That count was wrong.",
+                 "The proof for ε⁻³ still assumes nineteen further zeros in the compiled starting orders. A later independent "
+                 "derivation proved them", "The fourth transport benchmark stays not established.",
+                 "Three of four transport benchmarks succeeded and the fourth was not established.",
+                 "did not call RustRed", "The run decision of 20:14 UTC is separate and refused a fresh run.",
+                 "The diagnostic 81 of 87 is unchanged.", "The count of 81 stays a diagnostic with all its limits."):
+        if kept not in t["progress"]:
+            bad.append("kept: " + kept[:40])
+    if html.count("15 of 18") != 2:
+        bad.append("15 of 18 outside the corrections")
+    # One dated stamp three times, one time element, nothing later, earlier cutoffs unchanged.
+    for stamp, count in dict(V103_STAMPS, **V104_STAMPS).items():
+        if html.count(stamp) != count:
+            bad.append("stamp " + stamp)
+    if html.count('<time datetime="2026-12-21T00:40Z">') != 1 or re.search(r"\b(?:2[1-9]|3[01]) Dec 2026\b", strip_v104(html)):
+        bad.append("after cutoff")
+    if "<span>Solver update and corrections · to 21 Dec 2026, 00:40 UTC</span>" not in html.split('class="progress-dates"', 1)[1].split("</p>", 1)[0]:
+        bad.append("panel stamp")
+    # The short answer has one internal link, the jump row is unchanged and every list and the table have a name.
+    answer = html.split('id="solver-answer"', 1)[1].split("</p>", 1)[0]
+    if answer.count("<a ") != 1 or '<a href="#solver-update-title">solver update</a>' not in answer or len(t["solver-answer"]) >= 420:
+        bad.append("answer link or length")
+    if html.count('class="progress-jump"') != 1 or html.count('class="correction-link"') != 4:
+        bad.append("jump row")
+    for key, n in V104_LISTS.items():
+        if page.attrs[key].get("aria-labelledby") != key + "-title" or ('id="%s-title"' % key) not in html or \
+                html.split('id="%s"' % key, 1)[1].split("</ul>", 1)[0].count("<li>") != n:
+            bad.append("list " + key)
+    table = html.split('id="solver-table"', 1)[1].split("</table>", 1)[0]
+    if any(table.count(row) != 1 for row in V104_ROWS):
+        bad.append("table rows")
+    if page.attrs["solver-table"].get("aria-describedby") != "solver-table-note" or table.count("<tr>") != 3 or \
+            table.count('<th scope="row">') != 2 or table.count('<th scope="col">') != 3 or "<caption>" not in table:
+        bad.append("table")
+    if page.attrs["solver-update"].get("aria-labelledby") != "solver-update-title":
+        bad.append("section name")
+    if "Solver update and corrections" in t["partial-execution"] or "The earlier statement of 15 of 18" in t["partial-execution"]:
+        bad.append("solver update nested in the partial run")
+    return bad
+
+
+class StaleV103Guard(unittest.TestCase):
+    """Fail on the v103 page and pass on the page with the solver update and corrections to 21 Dec 2026, 00:40 UTC."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.html = (ROOT / "index.html").read_text()
+
+    def test_page_meets_every_v104_condition(self):
+        self.assertEqual(v104_problems(self.html), [])
+
+    def test_controls_catch_regressions(self):
+        cases = {
+            "complete gain": ("There is no measured gain for the complete calculation and no new graph credit.",
+                              "The complete calculation is now 1.58 times quicker and no new graph credit."),
+            "complete time": ("The complete quark calculation still has no measured time and the full linear",
+                              "The complete quark calculation now takes about 3,000 s and the full linear"),
+            "new count": ("No graph credit is added.", "A new count of 87 is added."),
+            "double count": ("The diagnostic count of 81 of 87 stays unchanged.", "The diagnostic count of 81 + 6 of 87 stays unchanged."),
+            "qualifier": ("The diagnostic count of 81 of 87 stays unchanged.", "The count stays unchanged."),
+            "wrong count back": ("was stated here as 15 of 18 components for the double pole. That count was wrong.",
+                                 "found 15 of 18 components for the double pole."),
+            "old cause back": ("The explanation through an unsplit corner was inferred from the source and is corrected",
+                               "The explanation through an unsplit corner is inferred from the source. It is corrected"),
+            "single pole": ("The single pole stays at 18 of 18.", "The single pole stays at 15 of 18."),
+            "product": ("The two tests are separate and their ratios are never multiplied.",
+                        "Together the two ratios multiply to about 2.1 × 1.3."),
+            "production": ("The change is unreleased and not in production use.", "The change is now in production use."),
+            "release": ("RustRed has no installed release with this change.", "RustRed has an installed release with this change."),
+            "synthetic": ("A review checked the printing procedure on synthetic data only.", "A review checked the printing procedure."),
+            "pentabubbles": ("The earlier partial run still leaves out the four pentabubble graphs, and",
+                             "The earlier partial run now includes the four pentabubble graphs, and"),
+            "refusal": (", and the earlier refusal of a fresh complete trial stands.", "."),
+            "rerun": ("This is a separate benchmark and no rerun of the check missed in the output test.",
+                      "This is the successful rerun of the check missed in the output test."),
+            "table value": ("<td>about 207 s</td>", "<td>about 107 s</td>"),
+            "nested": ("          </details>\n          </section>\n          <section class=\"pole-check\" id=\"solver-update\"",
+                       "          </details>\n          <section class=\"pole-check\" id=\"solver-update\""),
+            "percent": ("took about a fifth together.", "took about 19% together."),
+            "private": ("in an unreleased test at known inputs.", "in a private test at known inputs."),
+            "internal code": ("A new unreleased RustRed component", "A new unreleased RustRed component (aa35)"),
+            "forecast": ("No graph credit is added.", "No graph credit is added. A full run will follow."),
+            "late date": ("<span>Solver update and corrections · to 21 Dec 2026, 00:40 UTC</span>",
+                          "<span>Solver update and corrections · to 21 Dec 2026, 02:10 UTC</span>"),
+            "stamp": ("<span>Solver update and corrections · to 21 Dec 2026, 00:40 UTC</span>", ""),
+            "answer moved": ('<p class="progress-lead" id="solver-answer">', '<p class="progress-lead" id="solver-answer-x">'),
+            "limit dropped": ("Its cold repeats differed and the planned limit on the printing error failed. ", ""),
+            "precision": ("A quicker solver changes no number, so timing and numerical precision are tested separately.",
+                          "A quicker solver also improved the precision."),
+        }
+        for label, (old, new) in cases.items():
+            self.assertEqual(self.html.count(old), 1, label)
+            self.assertTrue(v104_problems(self.html.replace(old, new)), label)
+
+    def test_new_section_is_dated_separate_and_reachable_without_a_new_jump_link(self):
+        page = Sections(V104_IDS)
+        page.feed(self.html)
+        o = page.order.index
+        self.assertEqual(self.html.count('<time datetime="2026-12-21T00:40Z">'), 1)
+        self.assertEqual(self.html.count(V104_STAMP), 3)
+        self.assertLess(o("partial-execution"), o("solver-update"))
+        self.assertLess(o("solver-update"), o("progress-notes"))
+        self.assertLess(self.html.index('id="solver-answer"'), self.html.index('class="progress-dates"'))
+        self.assertEqual(self.html.count('class="progress-jump"'), 1)
+        for target in re.findall(r'href="#([\w-]+)"', self.html):
+            self.assertIn(target, page.order, target)
+        self.assertEqual(self.html.count('href="#solver-corrections-title"'), 2)
+        self.assertEqual(self.html.count('href="#solver-triangles-title"'), 1)
+
+    def test_scopes_are_named(self):
+        page = Sections(V104_IDS)
+        page.feed(self.html)
+        new = page.joined("solver-update")
+        for scope in ("at two known inputs", "unreleased tests at known inputs", "on a shared host", "one thread",
+                      "three pairs per input", "one pair per input", "on synthetic data only", "at the shifted energy",
+                      "projected 500 GeV", "Coefficient stage only."):
+            self.assertIn(scope, new, scope)
+        self.assertNotRegex(new, r"(?i)\b(?:all events|any event|every event|new event|changing momenta|arbitrary events)\b")
+
+    def test_v103_page_fails_this_guard(self):
+        old = self.html
+        old = old.split('          <section class="pole-check" id="solver-update"', 1)[0] + \
+            '          <details class="progress-more" id="progress-notes">' + \
+            old.split('          <details class="progress-more" id="progress-notes">', 1)[1]
+        old = re.sub(r'\n          <p class="progress-lead" id="solver-answer">.*?</p>', "", old, count=1, flags=re.S)
+        old = old.replace("<span>Solver update and corrections · to 21 Dec 2026, 00:40 UTC</span>", "")
+        old = old.replace("was stated here as 15 of 18 components for the double pole. That count was wrong.",
+                          "found 15 of 18 components for the double pole and all 18 for the single pole.")
+        self.assertNotIn('id="solver-update"', old)
+        self.assertTrue(v104_problems(old))
