@@ -3198,11 +3198,12 @@ def v107_without(html):
 
 
 class StaleV106Guard(unittest.TestCase):
-    """Fail on the v106 page and pass on the page with the eleven-graph discrepancy and source checks to 06:09 UTC."""
+    """Fail on the v106 page and pass on the page with the eleven-graph discrepancy and source checks to 06:09 UTC.
+    Since v108 it reads the v107 page rebuilt exactly from the current page."""
 
     @classmethod
     def setUpClass(cls):
-        cls.html = (ROOT / "index.html").read_text()
+        cls.html = v108_without((ROOT / "index.html").read_text())
         cls.css = (ROOT / "dashboard.css").read_text()
 
     def test_page_meets_every_v107_condition(self):
@@ -3280,3 +3281,112 @@ class StaleV106Guard(unittest.TestCase):
         self.assertEqual(self.css.count("#sources-answer a { padding-block: 14px; }"), 1)
         self.assertEqual(self.css.count(".progress-earlier-fold > summary { min-height: 44px; padding-block: 10px; }"), 1)
         self.assertNotRegex(self.css, r"#sources-answer[^{]*\{[^}]*(?:display|font-size|position)")
+
+
+V107_LEAD = ('          <p class="progress-lead progress-current" id="sources-answer"><b>Eleven-graph discrepancy · to 21 Dec 2026, 06:09 UTC.</b> '
+             'A separate calculation of the eleven-graph group disagrees with the recorded one after the double pole. '
+             'A diagnostic test points to how part of the external light-quark current is treated. '
+             'The physical convention is not settled, and the complete quark calculation still has no measured time. '
+             'See the <a href="#sources-update-title">eleven-graph discrepancy and source checks</a>.</p>\n')
+V108_LEAD_RE = r'          <p class="progress-lead progress-current" id="sources-answer">.*?</p>\n'
+V108_CLAUSE = "Diagnostic 81 of 87 at A and diagnostic 81 of 87 at B remain."
+V108_FACTS = ("Another eleven-graph calculation differs from the recorded one past the double pole.",
+              "A diagnostic test points to how part of the external light-quark current is treated.",
+              "The physical scheme is open and the full quark calculation has no measured time.")
+
+
+def v108_without(html):
+    """Rebuild the v107 page from the v108 page by restoring the earlier current answer."""
+    return re.sub(V108_LEAD_RE, lambda _m: V107_LEAD, html, count=1, flags=re.S)
+
+
+def v108_folds_around(html, marker):
+    """Number of details elements in the progress panel that are still unclosed at the marker, so enclose it."""
+    start = html.find('id="progress"')
+    seg = html[start:html.find(marker, start)]
+    return len(re.findall(r"<details\b", seg)) - seg.count("</details>")
+
+
+def v108_problems(html):
+    bad = []
+    lead_match = re.search(V108_LEAD_RE, html, re.S)
+    if not lead_match or 'id="progress"' not in html:
+        return ["missing current answer"]
+    if v107_problems(v108_without(html)):
+        bad.append("v107 conditions on the rebuilt page")
+    lead_html = lead_match.group(0).split(">", 1)[1].rsplit("</p>", 1)[0]
+    lead = v106_plain(lead_html)
+    # The qualified count stands in the current answer, which is the first lead and sits outside every fold.
+    if v108_folds_around(html, 'id="sources-answer"') != 0:
+        bad.append("answer inside a fold")
+    first = html.split('id="progress-title"', 1)[1].split('<p class="progress-lead', 1)[1].split(">", 1)[0]
+    if 'id="sources-answer"' not in first or html.find('id="sources-answer"') > html.find('id="earlier-fold"'):
+        bad.append("current answer not first")
+    if V108_CLAUSE not in lead or lead.count("81 of 87") != 2 or lead.count("81") != 2 or \
+            re.findall(r"\b(diagnostic) 81 of 87 at ([AB])\b", lead, re.I) != [("Diagnostic", "A"), ("diagnostic", "B")]:
+        bad.append("count of 81 without its qualifier")
+    if re.search(r"\b(?:8[2-7]|9\d) (?:of|/) 87\b|\b(?:85|87 of 87|88|160|162|164|166)\b|8[1-7] \+|\+ 8[1-7]|\b(?:together|both|total|in all|"
+                 r"complete[ds]?|accepted|final|verified|credit(?:ed)?)\b|×|\d\s*%|percent", lead, re.I):
+        bad.append("aggregate or completion")
+    if not lead.startswith("Eleven-graph discrepancy · to 21 Dec 2026, 06:09 UTC.") or "no measured time" not in lead or \
+            any(fact not in lead for fact in V108_FACTS):
+        bad.append("earlier answer facts")
+    if lead_html.count("<a ") != 1 or V107_LINK not in lead_html or len(lead) >= 420:
+        bad.append("answer link or length")
+    if re.search(r";|:\s|\b(?:but|whereas|however|although|though|while|yet|despite|will|would|forecast|estimated|faster|"
+                 r"speed-?up|under ?way|private|history|prove[sd]?|proven|resolved|settled by|adopted|released)\b", lead, re.I):
+        bad.append("wording")
+    return bad
+
+
+class StaleV107Guard(unittest.TestCase):
+    """Fail on the v107 page, where the diagnostic 81 of 87 sits only in a closed fold of the progress panel, and pass on
+    the page whose current answer names the diagnostic 81 of 87 at each of the two inputs outside every fold."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.html = (ROOT / "index.html").read_text()
+        cls.lead = re.search(V108_LEAD_RE, cls.html, re.S).group(0)
+
+    def test_page_meets_every_v108_condition(self):
+        self.assertEqual(v108_problems(self.html), [])
+        self.assertEqual(self.html.count(V108_CLAUSE), 1)
+        self.assertEqual(self.html.count(V107_LEAD), 0)
+
+    def test_unchanged_v107_page_fails(self):
+        old = v108_without(self.html)
+        self.assertEqual(old.count(V107_LEAD), 1)
+        self.assertEqual(old.replace(V107_LEAD, self.lead, 1), self.html)
+        self.assertEqual(v107_problems(old), [])
+        self.assertIn("count of 81 without its qualifier", v108_problems(old))
+
+    def test_count_inside_a_closed_fold_fails(self):
+        wrapped = self.html.replace(self.lead, '          <details class="progress-more" id="current-fold">\n          <summary>Current</summary>\n'
+                                    + self.lead + '          </details>\n', 1)
+        self.assertIn("answer inside a fold", v108_problems(wrapped))
+        moved = self.html.replace(self.lead, "", 1).replace('          <div class="progress-earlier" id="earlier-answers"',
+                                                             self.lead + '          <div class="progress-earlier" id="earlier-answers"', 1)
+        self.assertTrue(v108_problems(moved))
+        clause_in_fold = self.html.replace(" " + V108_CLAUSE, "", 1).replace(
+            "The diagnostic 81 of 87 is unchanged. Details", V108_CLAUSE + " The diagnostic 81 of 87 is unchanged. Details", 1)
+        self.assertNotEqual(clause_in_fold, self.html)
+        self.assertIn("count of 81 without its qualifier", v108_problems(clause_in_fold))
+
+    def test_count_keeps_its_qualifier_once_per_input_and_is_never_added(self):
+        for wrong in ("81 of 87 at A and 81 of 87 at B remain.", "Diagnostic 81 of 87 at A and B remain.",
+                      "Diagnostic 81 of 87 at A and 81 of 87 at B remain.", "Diagnostic 81 of 87 at A and diagnostic 81 of 87 at A remain.",
+                      "Diagnostic 81 of 87 at A and diagnostic 81 of 87 at B remain, 162 in all.",
+                      "Diagnostic 81 of 87 at A and diagnostic 81 of 87 at B are complete.",
+                      "Diagnostic 81 of 87 at A and diagnostic 81 of 87 at B are final.",
+                      "Diagnostic 81 of 87 at A and diagnostic 81 of 87 at B remain, together 162 of 174.",
+                      "Diagnostic 81 + 6 of 87 at A and diagnostic 81 of 87 at B remain.", "The count is unchanged."):
+            self.assertTrue(v108_problems(self.html.replace(V108_CLAUSE, wrong, 1)), wrong)
+
+    def test_earlier_facts_link_length_and_wording(self):
+        for fact in V108_FACTS + ("no measured time",):
+            self.assertEqual(self.lead.count(fact), 1, fact)
+            self.assertTrue(v108_problems(self.html.replace(self.lead, self.lead.replace(fact, "", 1), 1)), fact)
+        self.assertIn("answer link or length", v108_problems(self.html.replace(V108_CLAUSE, V108_CLAUSE + " Nothing else is new.", 1)))
+        self.assertIn("answer link or length", v108_problems(self.html.replace(self.lead, self.lead.replace(V107_LINK, "source checks"), 1)))
+        for wrong in (V108_CLAUSE[:-1] + "; both are diagnostic.", V108_CLAUSE[:-1] + " but will grow."):
+            self.assertTrue(v108_problems(self.html.replace(V108_CLAUSE, wrong, 1)), wrong)

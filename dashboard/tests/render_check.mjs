@@ -289,6 +289,11 @@ export async function checkPage() {
     one("#timing-table").scrollWidth <= one("#timing-update").clientWidth && all("#timing-table tbody tr").length === 3 &&
     !/5 of 8[^.]*\bwid/i.test(text("#solver-triangles")) && text("#timing-precision").includes("brought it to 5 of 8"),
     "Direct timing and precision correction");
+  // v108: the current answer names the diagnostic 81 of 87 at each of the two inputs outside every fold, visible without interaction.
+  check(one("#sources-answer").offsetHeight > 0 && !one("#sources-answer").closest("details") &&
+    (text("#sources-answer").match(/\bdiagnostic 81 of 87 at [AB]\b/gi) || []).length === 2 &&
+    one("#sources-answer").scrollWidth <= one("#sources-answer").clientWidth,
+    "Visible diagnostic count in the current answer");
   // v107: the eleven-graph answer stands first with one easy-to-tap internal link, the four earlier answers sit in one
   // closed fold above the date stamps, and the source checks follow the independent checks with the same width.
   check(!one("#earlier-fold").open && one("#sources-answer").offsetHeight > 0 && all("#sources-answer a").length === 1 &&
@@ -686,6 +691,26 @@ if (typeof document === "undefined") {
       "Twenty-four lower jobs took about three tenths."].every(v => page.split(v).length === 2) &&
       !/;|:\s|\b(?:but|whereas|however|although|though|while|yet|despite|will|would|forecast|estimated|faster|speed-?up|under ?way|private)\b/i.test(v105text) &&
       !/\b(?:aa|hh|jj|pp|mm|kk|oo)\d+\b|P500|E_delta_s|tri6|rustred-laurent|symbolica|rustflow|germ\b/i.test(v105text));
+    // v108: the current answer adds the diagnostic 81 of 87 at each of the two inputs, outside every fold, with no aggregate.
+    // The v107 checks below read the v107 page rebuilt exactly by restoring the earlier current answer.
+    const v107Lead = '          <p class="progress-lead progress-current" id="sources-answer"><b>Eleven-graph discrepancy · to 21 Dec 2026, 06:09 UTC.</b> ' +
+      "A separate calculation of the eleven-graph group disagrees with the recorded one after the double pole. " +
+      "A diagnostic test points to how part of the external light-quark current is treated. " +
+      "The physical convention is not settled, and the complete quark calculation still has no measured time. " +
+      'See the <a href="#sources-update-title">eleven-graph discrepancy and source checks</a>.</p>\n';
+    const v108Without = html => html.replace(/          <p class="progress-lead progress-current" id="sources-answer">[\s\S]*?<\/p>\n/, () => v107Lead);
+    const p107 = v108Without(page);
+    const v108lead = page.split('id="sources-answer">')[1].split("</p>")[0];
+    const v108text = v108lead.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
+    const beforeLead = page.split('id="progress"')[1].split('id="sources-answer"')[0];
+    assert.ok(p107 !== page && p107.split(v107Lead).length === 2 && page.split(v107Lead).length === 1 &&
+      (beforeLead.match(/<details\b/g) || []).length === beforeLead.split("</details>").length - 1 &&
+      v108text.includes("Diagnostic 81 of 87 at A and diagnostic 81 of 87 at B remain.") &&
+      JSON.stringify(v108text.match(/\bdiagnostic 81 of 87 at [AB]\b/gi)) === JSON.stringify(["Diagnostic 81 of 87 at A", "diagnostic 81 of 87 at B"]) &&
+      v108text.split("81").length === 3 && v108text.length < 420 && v108lead.split("<a ").length === 2 &&
+      v108text.includes("no measured time") && v108text.startsWith("Eleven-graph discrepancy · to 21 Dec 2026, 06:09 UTC.") &&
+      !/\b(?:8[2-7]|9\d) (?:of|\/) 87\b|\b(?:85|88|160|162|164|166)\b|8[1-7] \+|\+ 8[1-7]|\b(?:together|both|total|in all|complete[ds]?|accepted|final|verified)\b|\d\s*%|percent|×/i.test(v108text) &&
+      !/;|:\s|\b(?:but|whereas|however|although|though|while|yet|despite|will|would|forecast|estimated|faster|speed-?up|under ?way|private|history|prove[sd]?|proven|adopted|released)\b/i.test(v108text));
     // v107: the eleven-graph discrepancy and source checks to 21 Dec 2026, 06:09 UTC. One short current answer first with
     // one internal link, the four earlier answers in one closed fold, no new date-row stamp, and every new limit kept.
     // The older v106 checks below read the v106 page rebuilt exactly by removing these parts.
@@ -699,7 +724,7 @@ if (typeof document === "undefined") {
     };
     const p106 = v107Without(page);
     const v107 = page.split('id="sources-update"')[1].split("</section>")[0];
-    const v107text = (page.split('id="sources-answer"')[1].split("</p>")[0] + v107).replace(/<[^>]+>/g, " ").replace(/\s+/g, " ");
+    const v107text = (p107.split('id="sources-answer"')[1].split("</p>")[0] + v107).replace(/<[^>]+>/g, " ").replace(/\s+/g, " ");
     const fold = page.split('<details class="progress-earlier-fold" id="earlier-fold">')[1].split("          </details>\n")[0];
     assert.ok(!p106.includes('id="sources-update"') && !p106.includes('id="earlier-fold"') &&
       p106.includes('<p class="progress-lead progress-current" id="checks-answer">') &&
@@ -714,7 +739,7 @@ if (typeof document === "undefined") {
       page.indexOf('id="sources-update"') < page.indexOf('id="progress-notes"') &&
       page.split("21 Dec 2026, 06:09 UTC").length === 3 && page.split('<time datetime="2026-12-21T06:09Z">').length === 2 &&
       !page.split('class="progress-dates"')[1].split("</p>")[0].includes("06:09") &&
-      page.split('id="sources-answer"')[1].split("</p>")[0].split("<a ").length === 2 &&
+      p107.split('id="sources-answer"')[1].split("</p>")[0].split("<a ").length === 2 &&
       page.includes('<a href="#sources-update-title">eleven-graph discrepancy and source checks</a>') &&
       v107text.split("81").length === 2 &&
       v107text.includes("The diagnostic 81 of 87 is unchanged and stays a diagnostic count only, with its limits above.") &&
