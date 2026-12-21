@@ -226,6 +226,9 @@ nav[hidden] ~ #theme { margin-left: auto; }
 /* v110: both lead links keep a tap height of at least 40 px, but each reaches only away from the other, so on every wrapped line neither padded box covers the text of the other link. */
 #sources-answer a[href="#progress-limits"] { padding-block: 22px 2px; }
 #sources-answer a[href="#sources-update-title"] { padding-block: 2px 22px; }
+/* v111: the lead reserves 22 px below its last line, as much as the lower padding of the eleven-graph link, so that padding ends
+   above the fold summary that follows and every tap on the summary reaches the summary. */
+#sources-answer { margin-bottom: 22px; }
 #progress-limits { scroll-margin-top: 64px; }
 .nest-figure { margin: 18px 0 14px; }
 .nest-figure figcaption { font-size: .86rem; font-weight: 620; color: var(--muted); margin-bottom: 7px; }

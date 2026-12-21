@@ -237,15 +237,24 @@ export async function checkPage() {
     all(".correction-link").length === 4 &&
     all("#progress-steps strong").map(e => e.textContent.trim()).join() === "81 / 87,77 of the 81,4 of the 81,6 / 87",
     "Error propagation and run decision");
+  // v111: content of the closed fold is skipped by rendering, so its offsetHeight and rectangles are stale layout, not what a reader
+  // sees. While the fold is closed, each earlier answer must be invisible to checkVisibility and must not take a hit at its reported
+  // centre. Its placement above the date stamps is measured after the fold opens.
+  const closedInFold = selector => {
+    const e = one(selector), r = e.getBoundingClientRect();
+    const x = r.left + r.width / 2, y = r.top + Math.min(r.height, 20) / 2;
+    const hit = x >= 0 && y >= 0 && x < innerWidth && y < innerHeight ? document.elementFromPoint(x, y) : null;
+    return !one("#earlier-fold").open && e.closest("#earlier-fold") === one("#earlier-fold") && !e.checkVisibility() && !(hit && e.contains(hit));
+  };
   // v103: the partial run on known inputs follows the run decision. Its short answer stands above the date stamps and
   // links to it without a new jump link. Counts read and accepted, elapsed times and limits stay in the section.
   one("#partial-execution-details").open = true;
   check(one("#error-propagation").compareDocumentPosition(one("#partial-execution")) === Node.DOCUMENT_POSITION_FOLLOWING &&
     one("#partial-execution").compareDocumentPosition(one("#progress-notes")) === Node.DOCUMENT_POSITION_FOLLOWING &&
     one("#partial-answer").compareDocumentPosition(one(".progress-dates")) === Node.DOCUMENT_POSITION_FOLLOWING &&
-    one("#partial-answer").getBoundingClientRect().top < one(".progress-dates").getBoundingClientRect().top &&
+    closedInFold("#partial-answer") &&
     one("#partial-execution").offsetWidth === one("#error-propagation").offsetWidth &&
-    one("#partial-answer").offsetHeight > 0 && all("#partial-answer a").length === 1 &&
+    all("#partial-answer a").length === 1 &&
     one("#partial-answer a").hash === "#partial-execution-title" &&
     text("#partial-execution-title") === "Partial run on known inputs · to 20 Dec 2026, 21:44 UTC" &&
     all("#partial-intake li").length === 7 && all("#partial-times li").length === 4 && all("#partial-speed li").length === 5 &&
@@ -260,9 +269,9 @@ export async function checkPage() {
   // links to it without a new jump link. The table and four named lists are visible.
   check(one("#partial-execution").compareDocumentPosition(one("#solver-update")) === Node.DOCUMENT_POSITION_FOLLOWING &&
     one("#solver-update").compareDocumentPosition(one("#progress-notes")) === Node.DOCUMENT_POSITION_FOLLOWING &&
-    one("#solver-answer").getBoundingClientRect().top < one(".progress-dates").getBoundingClientRect().top &&
+    closedInFold("#solver-answer") &&
     one("#solver-update").offsetWidth === one("#partial-execution").offsetWidth &&
-    one("#solver-answer").offsetHeight > 0 && all("#solver-answer a").length === 1 &&
+    all("#solver-answer a").length === 1 &&
     one("#solver-answer a").hash === "#solver-update-title" &&
     text("#solver-update-title") === "Solver update and corrections · to 21 Dec 2026, 00:40 UTC" &&
     all("#solver-speed li").length === 2 && all("#solver-limits li").length === 6 && all("#solver-corrections li").length === 3 &&
@@ -279,9 +288,9 @@ export async function checkPage() {
   // with one internal link, the table fits its section and the corrected cause of the 5 of 8 stands in place.
   check(one("#solver-update").compareDocumentPosition(one("#timing-update")) === Node.DOCUMENT_POSITION_FOLLOWING &&
     one("#timing-update").compareDocumentPosition(one("#progress-notes")) === Node.DOCUMENT_POSITION_FOLLOWING &&
-    one("#timing-answer").getBoundingClientRect().top < one(".progress-dates").getBoundingClientRect().top &&
+    closedInFold("#timing-answer") &&
     one("#timing-update").offsetWidth === one("#solver-update").offsetWidth &&
-    one("#timing-answer").offsetHeight > 0 && all("#timing-answer a").length === 1 &&
+    all("#timing-answer a").length === 1 &&
     one("#timing-answer a").hash === "#timing-update-title" &&
     text("#timing-update-title") === "Direct timing and precision correction · to 21 Dec 2026, 01:58 UTC" &&
     all("#timing-limits li").length === 4 && all("#timing-precision li").length === 4 &&
@@ -314,7 +323,7 @@ export async function checkPage() {
   check(!one("#earlier-fold").open && one("#sources-answer").offsetHeight > 0 && all("#sources-answer a").length === 2 &&
     all('#sources-answer a[href="#sources-update-title"]').length === 1 &&
     one('#sources-answer a[href="#sources-update-title"]').getBoundingClientRect().height >= 40 &&
-    one("#earlier-fold > summary").offsetHeight >= 44 && one("#checks-answer").offsetHeight === 0 &&
+    one("#earlier-fold > summary").offsetHeight >= 44 && closedInFold("#checks-answer") &&
     one("#sources-answer").getBoundingClientRect().bottom <= one("#earlier-fold").getBoundingClientRect().top &&
     one("#earlier-fold").getBoundingClientRect().bottom <= one(".progress-dates").getBoundingClientRect().top &&
     one("#checks-update").compareDocumentPosition(one("#sources-update")) === Node.DOCUMENT_POSITION_FOLLOWING &&
@@ -327,7 +336,7 @@ export async function checkPage() {
     one("#sources-update").scrollWidth <= one("#sources-update").clientWidth,
     "Eleven-graph discrepancy and source checks");
   // v110: every wrapped text line of both lead links takes its own taps. After each line is scrolled into view and layout has
-  // settled, 5 x 3 interior points of its text Range rectangle must hit the intended anchor through document.elementFromPoint.
+  // settled, 7 x 5 interior points of its text Range rectangle must hit the intended anchor through document.elementFromPoint.
   const settle = () => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(() => setTimeout(resolve, 50))));
   const textLines = link => {
     const rects = [];
@@ -357,8 +366,8 @@ export async function checkPage() {
       window.scrollBy(0, (before.top + before.bottom) / 2 - innerHeight / 2);
       await settle();
       const line = textLines(link)[i];
-      for (const fy of [0.25, 0.5, 0.75]) for (const fx of [0.1, 0.3, 0.5, 0.7, 0.9]) {
-        const x = line.left + (line.right - line.left) * fx, y = line.top + (line.bottom - line.top) * fy;
+      for (let j = 0; j < 5; j++) for (let i = 0; i < 7; i++) {
+        const x = line.left + (line.right - line.left) * (i + 0.5) / 7, y = line.top + (line.bottom - line.top) * (j + 0.5) / 5;
         const hit = x > 0 && y > 0 && x < innerWidth && y < innerHeight ? document.elementFromPoint(x, y) : null;
         const anchor = hit && hit.closest("a");
         tap.points++;
@@ -371,7 +380,7 @@ export async function checkPage() {
   window.scrollTo(0, 0);
   await settle();
   check(all("#sources-answer a").length === 2 &&
-    taps.every(t => t.lines >= 1 && t.points === 15 * t.lines && t.own === t.points),
+    taps.every(t => t.lines >= 1 && t.points === 35 * t.lines && t.own === t.points),
     "Each lead link owns every tap on its text" + (taps.every(t => t.own === t.points && t.lines >= 1) ? "" :
       " " + taps.map(t => t.href + " " + t.own + "/" + t.points + " to " + [...new Set(t.other)].join(" ")).join("; ")));
   // v110: both lead links keep a 40 px tap height, take focus with an unclipped outline and reach their own section heading.
@@ -402,7 +411,85 @@ export async function checkPage() {
     await settle();
   }
   fits("Lead links");
+  // v111: the whole fold summary takes its own taps. In v110 the lower padding of the eleven-graph link reached about 9 px into
+  // the top of the summary and took taps there. With the summary scrolled into view and layout settled, a 22 x 11 grid of cell
+  // centres, points 1 px inside each of its four edges and a dense 1 px grid over its upper 11 px wherever a fragment of either
+  // lead link shares its horizontal range must all hit the summary and no link. Both links end above the summary. A tap at the
+  // measured hit 1 px below the summary top opens the fold and a repeat closes it, and so do two taps on the summary text.
+  const fold = one("#earlier-fold"), summary = one("#earlier-fold > summary");
+  const hash0 = location.hash;
+  summary.scrollIntoView({block: "center"});
+  await settle();
+  const sBox = summary.getBoundingClientRect();
+  const foldGuard = {summary_total: 0, summary_wrong: 0, dense_total: 0, dense_wrong: 0, edge_opens: 0, edge_closes: 0, text_toggle: 0, routed: {}};
+  const summaryProbe = (x, y, kind) => {
+    const hit = x >= 0 && y >= 0 && x < innerWidth && y < innerHeight ? document.elementFromPoint(x, y) : null;
+    foldGuard[kind + "_total"]++;
+    if (!hit || hit.closest("summary") !== summary || hit.closest("a")) {
+      foldGuard[kind + "_wrong"]++;
+      const a = hit && hit.closest("a"), key = a ? a.getAttribute("href") : hit ? hit.tagName.toLowerCase() : "none";
+      foldGuard.routed[key] = (foldGuard.routed[key] || 0) + 1;
+    }
+  };
+  for (let j = 0; j < 11; j++) for (let i = 0; i < 22; i++)
+    summaryProbe(sBox.left + sBox.width * (i + 0.5) / 22, sBox.top + sBox.height * (j + 0.5) / 11, "summary");
+  for (let i = 0; i < 22; i++) {
+    summaryProbe(sBox.left + sBox.width * (i + 0.5) / 22, sBox.top + 1, "summary");
+    summaryProbe(sBox.left + sBox.width * (i + 0.5) / 22, sBox.bottom - 1, "summary");
+  }
+  for (let j = 0; j < 11; j++) {
+    summaryProbe(sBox.left + 1, sBox.top + sBox.height * (j + 0.5) / 11, "summary");
+    summaryProbe(sBox.right - 1, sBox.top + sBox.height * (j + 0.5) / 11, "summary");
+  }
+  const shared = [];
+  for (const link of leadLinks) for (const r of link.getClientRects()) {
+    const lo = Math.max(r.left, sBox.left), hi = Math.min(r.right, sBox.right);
+    if (hi > lo) shared.push([lo, hi]);
+  }
+  for (const [lo, hi] of shared) for (let x = Math.floor(lo) + 0.5; x < hi; x++) for (let k = 1; k <= 11; k++) summaryProbe(x, sBox.top + k, "dense");
+  const linksEndAbove = leadLinks.every(link => [...link.getClientRects()].every(r =>
+    r.bottom <= sBox.top || r.top >= sBox.bottom || r.right <= sBox.left || r.left >= sBox.right));
+  const fragments = [...leadLinks[1].getClientRects()], below = fragments[fragments.length - 1];
+  const edgeX = (Math.max(below.left, sBox.left) + Math.min(below.right, sBox.right)) / 2, edgeY = sBox.top + 1;
+  const tap = (x, y) => {
+    const hit = x >= 0 && y >= 0 && x < innerWidth && y < innerHeight ? document.elementFromPoint(x, y) : null;
+    if (!hit) return;
+    for (const type of ["pointerdown", "mousedown", "pointerup", "mouseup", "click"])
+      hit.dispatchEvent(new (type.startsWith("pointer") ? PointerEvent : MouseEvent)(type, {bubbles: true, cancelable: true, composed: true,
+        clientX: x, clientY: y, view: window, button: 0, buttons: type.endsWith("down") ? 1 : 0}));
+  };
+  tap(edgeX, edgeY);
+  await settle();
+  if (fold.open && location.hash === hash0) {
+    foldGuard.edge_opens++;
+    tap(edgeX, edgeY);
+    await settle();
+    if (!fold.open && location.hash === hash0) foldGuard.edge_closes++;
+  }
+  summary.scrollIntoView({block: "center"});
+  await settle();
+  const label = textLines(summary)[0];
+  const textX = (label.left + label.right) / 2, textY = (label.top + label.bottom) / 2;
+  tap(textX, textY);
+  await settle();
+  const openedByText = fold.open;
+  tap(textX, textY);
+  await settle();
+  if (openedByText && !fold.open && location.hash === hash0) foldGuard.text_toggle++;
+  window.scrollTo(0, 0);
+  await settle();
+  check(foldGuard.summary_total === 308 && foldGuard.summary_wrong === 0 && foldGuard.dense_total >= 11 && foldGuard.dense_wrong === 0 &&
+    linksEndAbove && foldGuard.edge_opens === 1 && foldGuard.edge_closes === 1 && foldGuard.text_toggle === 1 &&
+    !fold.open && location.hash === hash0 && sBox.height >= 44,
+    "Fold summary takes every tap below the lead links" + (foldGuard.summary_wrong || foldGuard.dense_wrong || !linksEndAbove ?
+      " " + foldGuard.summary_wrong + "/" + foldGuard.summary_total + " and " + foldGuard.dense_wrong + "/" + foldGuard.dense_total +
+      " to " + Object.keys(foldGuard.routed).join(" ") : ""));
   one("#earlier-fold").open = true;
+  // v111: opened, the three earlier answers in the fold are visible and stand inside it above the date stamps.
+  check(["#partial-answer", "#solver-answer", "#timing-answer"].every(s => one(s).checkVisibility() && one(s).offsetHeight > 0 &&
+      one("#earlier-fold").getBoundingClientRect().top < one(s).getBoundingClientRect().top &&
+      one(s).getBoundingClientRect().top < one(".progress-dates").getBoundingClientRect().top),
+    "Earlier answers placed in the open fold");
   // v106: the current answer stands first with one internal link, the earlier answers follow as a group above the date
   // stamps, and the independent checks follow the direct timing with the same width. Since v107 they sit in the opened fold.
   check(one("#checks-answer").compareDocumentPosition(one("#earlier-answers")) === Node.DOCUMENT_POSITION_FOLLOWING &&
@@ -525,7 +612,8 @@ export async function checkPage() {
   fits("Gallery");
   window.scrollTo(0, 0);
   return {width: innerWidth, height: innerHeight, assertions: assertions.length, images: images.length,
-    overflow: document.documentElement.scrollWidth - innerWidth, alerts: all('[role="alert"]:not([hidden])').length};
+    overflow: document.documentElement.scrollWidth - innerWidth, alerts: all('[role="alert"]:not([hidden])').length,
+    foldGuard, leadTaps: taps.map(t => ({href: t.href, lines: t.lines, points: t.points, own: t.own}))};
 }
 
 if (typeof document === "undefined") {
