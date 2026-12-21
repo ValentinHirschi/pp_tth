@@ -289,8 +289,25 @@ export async function checkPage() {
     one("#timing-table").scrollWidth <= one("#timing-update").clientWidth && all("#timing-table tbody tr").length === 3 &&
     !/5 of 8[^.]*\bwid/i.test(text("#solver-triangles")) && text("#timing-precision").includes("brought it to 5 of 8"),
     "Direct timing and precision correction");
+  // v107: the eleven-graph answer stands first with one easy-to-tap internal link, the four earlier answers sit in one
+  // closed fold above the date stamps, and the source checks follow the independent checks with the same width.
+  check(!one("#earlier-fold").open && one("#sources-answer").offsetHeight > 0 && all("#sources-answer a").length === 1 &&
+    one("#sources-answer a").hash === "#sources-update-title" && one("#sources-answer a").getBoundingClientRect().height >= 40 &&
+    one("#earlier-fold > summary").offsetHeight >= 44 && one("#checks-answer").offsetHeight === 0 &&
+    one("#sources-answer").getBoundingClientRect().bottom <= one("#earlier-fold").getBoundingClientRect().top &&
+    one("#earlier-fold").getBoundingClientRect().bottom <= one(".progress-dates").getBoundingClientRect().top &&
+    one("#checks-update").compareDocumentPosition(one("#sources-update")) === Node.DOCUMENT_POSITION_FOLLOWING &&
+    one("#sources-update").compareDocumentPosition(one("#progress-notes")) === Node.DOCUMENT_POSITION_FOLLOWING &&
+    one("#sources-update").offsetWidth === one("#checks-update").offsetWidth &&
+    text("#sources-update-title") === "Eleven-graph discrepancy and source checks · to 21 Dec 2026, 06:09 UTC" &&
+    all("#sources-eleven li").length === 5 && all("#sources-solver li").length === 5 && all("#sources-signs li").length === 3 &&
+    all("#sources-bound li").length === 3 && all("#sources-update li").every(e => e.offsetHeight > 0) &&
+    all('#sources-update a[href="#progress-limits"], #sources-update a[href="#solver-corrections"]').length === 2 &&
+    one("#sources-update").scrollWidth <= one("#sources-update").clientWidth,
+    "Eleven-graph discrepancy and source checks");
+  one("#earlier-fold").open = true;
   // v106: the current answer stands first with one internal link, the earlier answers follow as a group above the date
-  // stamps, and the independent checks follow the direct timing with the same width.
+  // stamps, and the independent checks follow the direct timing with the same width. Since v107 they sit in the opened fold.
   check(one("#checks-answer").compareDocumentPosition(one("#earlier-answers")) === Node.DOCUMENT_POSITION_FOLLOWING &&
     one("#checks-answer").getBoundingClientRect().top < one("#partial-answer").getBoundingClientRect().top &&
     one("#earlier-answers").getBoundingClientRect().bottom <= one(".progress-dates").getBoundingClientRect().top &&
@@ -320,6 +337,7 @@ export async function checkPage() {
     text("#solver-example").includes("0.203 to 0.270 s") && text("#solver-example").includes("542,812 to 549,880 KiB"), "Engineering timing scope");
   fits("Measurements");
   one("#warm-calls").open = false;
+  one("#earlier-fold").open = false;
   one("#limits").open = false;
   one("#diagnostics").open = false;
   one("#joined-timing").open = false;
@@ -570,7 +588,7 @@ if (typeof document === "undefined") {
       page.split('class="correction-link"').length === 5 && page.split('class="progress-jump"').length === 2 &&
       page.split("20 Dec 2026, 20:14 UTC").length === 5 && page.split("20 Dec 2026, 21:44 UTC").length === 5 && page.split("20 Dec 2026, 18:54 UTC").length === 4 &&
       page.includes('<a href="#error-propagation-title">error propagation and run decision</a>') &&
-      !/2[1-9] Dec 2026|20 Dec 2026, (?:20:(?:0\d|1[0-35-9]|[2-5]\d)|21:(?:[0-35]\d|4[0-35-9])|2[23]:\d\d)/.test(page.split("21 Dec 2026, 00:40 UTC").join("").split("21 Dec 2026, 01:58 UTC").join("").split("21 Dec 2026, 03:25 UTC").join("")) &&
+      !/2[1-9] Dec 2026|20 Dec 2026, (?:20:(?:0\d|1[0-35-9]|[2-5]\d)|21:(?:[0-35]\d|4[0-35-9])|2[23]:\d\d)/.test(page.split("21 Dec 2026, 00:40 UTC").join("").split("21 Dec 2026, 01:58 UTC").join("").split("21 Dec 2026, 03:25 UTC").join("").split("21 Dec 2026, 06:09 UTC").join("")) &&
       !page.includes("One earlier note counted 96 cells, and that count is wrong.") &&
       !page.includes("numerical cancellation at that order") && !page.includes("The Born projection itself came in"));
     assert.ok(["Still missing before a complete quark calculation on one CPU.",
@@ -619,7 +637,7 @@ if (typeof document === "undefined") {
       page.indexOf('id="partial-answer"') < page.indexOf('id="solver-answer"') &&
       page.indexOf('id="solver-answer"') < page.indexOf('class="progress-dates"') &&
       page.split("21 Dec 2026, 00:40 UTC").length === 4 && page.split('<time datetime="2026-12-21T00:40Z">').length === 2 &&
-      !/(?:2[1-9]|3[01]) Dec 2026/.test(page.split("21 Dec 2026, 00:40 UTC").join("").split("21 Dec 2026, 01:58 UTC").join("").split("21 Dec 2026, 03:25 UTC").join("")) &&
+      !/(?:2[1-9]|3[01]) Dec 2026/.test(page.split("21 Dec 2026, 00:40 UTC").join("").split("21 Dec 2026, 01:58 UTC").join("").split("21 Dec 2026, 03:25 UTC").join("").split("21 Dec 2026, 06:09 UTC").join("")) &&
       page.split('class="correction-link"').length === 5 && page.split('class="progress-jump"').length === 2 &&
       page.includes('<a href="#solver-update-title">solver update</a>') && page.split("15 of 18").length === 3 &&
       !page.includes("found 15 of 18 components for the double pole") &&
@@ -668,21 +686,73 @@ if (typeof document === "undefined") {
       "Twenty-four lower jobs took about three tenths."].every(v => page.split(v).length === 2) &&
       !/;|:\s|\b(?:but|whereas|however|although|though|while|yet|despite|will|would|forecast|estimated|faster|speed-?up|under ?way|private)\b/i.test(v105text) &&
       !/\b(?:aa|hh|jj|pp|mm|kk|oo)\d+\b|P500|E_delta_s|tri6|rustred-laurent|symbolica|rustflow|germ\b/i.test(v105text));
+    // v107: the eleven-graph discrepancy and source checks to 21 Dec 2026, 06:09 UTC. One short current answer first with
+    // one internal link, the four earlier answers in one closed fold, no new date-row stamp, and every new limit kept.
+    // The older v106 checks below read the v106 page rebuilt exactly by removing these parts.
+    const v107Without = html => {
+      let old = html.replace(/          <p class="progress-lead progress-current" id="sources-answer">[\s\S]*?<\/p>\n/, "");
+      old = old.replace('          <details class="progress-earlier-fold" id="earlier-fold">\n          <summary>Four earlier answers</summary>\n', "");
+      old = old.replace('<p class="progress-lead" id="checks-answer">', '<p class="progress-lead progress-current" id="checks-answer">');
+      old = old.replace('          </div>\n          </details>\n          <p class="progress-dates">', '          </div>\n          <p class="progress-dates">');
+      return old.split('          <section class="pole-check" id="sources-update"')[0] + '          <details class="progress-more" id="progress-notes">' +
+        old.split('          <details class="progress-more" id="progress-notes">')[1];
+    };
+    const p106 = v107Without(page);
+    const v107 = page.split('id="sources-update"')[1].split("</section>")[0];
+    const v107text = (page.split('id="sources-answer"')[1].split("</p>")[0] + v107).replace(/<[^>]+>/g, " ").replace(/\s+/g, " ");
+    const fold = page.split('<details class="progress-earlier-fold" id="earlier-fold">')[1].split("          </details>\n")[0];
+    assert.ok(!p106.includes('id="sources-update"') && !p106.includes('id="earlier-fold"') &&
+      p106.includes('<p class="progress-lead progress-current" id="checks-answer">') &&
+      page.indexOf('id="progress-title"') < page.indexOf('id="sources-answer"') &&
+      page.indexOf('id="sources-answer"') < page.indexOf('id="earlier-fold"') &&
+      page.indexOf('id="earlier-fold"') < page.indexOf('id="checks-answer"') &&
+      page.split('id="progress-title"')[1].split('<p class="progress-lead')[1].split(">")[0].includes('id="sources-answer"') &&
+      page.split("progress-current").length === 2 &&
+      fold.includes('<summary>Four earlier answers</summary>') && fold.includes('id="checks-answer"') && fold.includes('id="timing-answer"') &&
+      !fold.includes("progress-dates") &&
+      page.indexOf('id="checks-update"') < page.indexOf('id="sources-update"') &&
+      page.indexOf('id="sources-update"') < page.indexOf('id="progress-notes"') &&
+      page.split("21 Dec 2026, 06:09 UTC").length === 3 && page.split('<time datetime="2026-12-21T06:09Z">').length === 2 &&
+      !page.split('class="progress-dates"')[1].split("</p>")[0].includes("06:09") &&
+      page.split('id="sources-answer"')[1].split("</p>")[0].split("<a ").length === 2 &&
+      page.includes('<a href="#sources-update-title">eleven-graph discrepancy and source checks</a>') &&
+      v107text.split("81").length === 2 &&
+      v107text.includes("The diagnostic 81 of 87 is unchanged and stays a diagnostic count only, with its limits above.") &&
+      ["through the double pole at the two earlier inputs", "even at three times the combined uncertainty",
+       "finite and next orders of the underlying one-loop current", "nineteen scalar integrals against oneloopmaster",
+       "in four dimensions and in the continued dimension, respectively", "This could leave the leading poles unchanged", "The default reproduced the disagreement.",
+       "matched all six saved packets at three times the uncertainty", "only two distinct value sets",
+       "only one passed at one times the uncertainty", "Two initial controls missed", "There is no repeat at 500 GeV",
+       "Internal loop indices stay dimensionally continued.", "The extra term appears only in a diagnostic check.",
+       "left the full generator prescription unverified", "do not settle the physical scheme",
+       "No convention is chosen and neither calculation is blamed.", "has a different scope, and its counts",
+       "Only the tested checked interfaces with admissible inputs are covered.", "Caller-supplied factors are still trusted",
+       "There is no evidence that it happened.", "with incomplete build reproduction", "There is no production solver release.",
+       "were for one historical input and stopped on a region limit", "The original timing-only check failed on memory fields.",
+       "That executable did not rebuild byte for byte.", "The absolute loop sign remains open and no sum was produced.",
+       "130 of 368 comparisons", "so it does not certify precision", "is still conditional",
+       "Its transfer to the input of the proposed bound remains conditional.", "Solving and changing basis may lose orders.",
+       "The failed dropped-tail controls and the unfinished fourth benchmark stand.", "Nothing is newly counted.",
+       "The earlier refusal of a complete fresh trial still stands."].every(v => v107text.includes(v)) &&
+      !/\b(?:8[2-7]|9\d) (?:of|\/) 87\b|\b(?:85|88|160|162|164|166)\b|8[1-7] \+|\+ 8[1-7]|\d\s*%|percent|×/.test(v107text) &&
+      !/;|:\s|\b(?:but|whereas|however|although|though|while|yet|despite|will|would|forecast|estimated|faster|speed-?up|under ?way|private|history|prove[sd]?|proven|adopted|released)\b/i.test(v107text) &&
+      !/\b(?:aa|hh|jj|pp|mm|kk|oo|px|po)\d+\b|\bq11\b|\bHV\b|P500|E_delta_s|g_4|g_d|tri6|rustred-laurent|symbolica|rustflow|germ\b|\b(?:claude|opus|astra|gpt|openai|anthropic)\b/i.test(v107text) &&
+      !/(?:2[2-9]|3[01]) Dec 2026|21 Dec 2026, (?:0[7-9]|1\d|2[0-3]):\d\d|21 Dec 2026, 06:[1-5]\d/.test(page));
     // v106: independent checks and matched pentabubble cost to 21 Dec 2026, 03:25 UTC. One short current answer first with
     // one internal link, the earlier answers grouped after it, no new date-row stamp, and every new limit kept.
-    const v106 = page.split('id="checks-update"')[1].split("</section>")[0];
-    const v106text = (page.split('id="checks-answer"')[1].split("</p>")[0] + v106).replace(/<[^>]+>/g, " ").replace(/\s+/g, " ");
-    assert.ok(page.indexOf('id="progress-title"') < page.indexOf('id="checks-answer"') &&
-      page.indexOf('id="checks-answer"') < page.indexOf('id="earlier-answers"') &&
-      page.indexOf('id="earlier-answers"') < page.indexOf('id="partial-answer"') &&
-      page.indexOf('id="timing-answer"') < page.indexOf('class="progress-dates"') &&
-      page.split('id="progress-title"')[1].split('<p class="progress-lead')[1].split(">")[0].includes('id="checks-answer"') &&
-      page.indexOf('id="timing-update"') < page.indexOf('id="checks-update"') &&
-      page.indexOf('id="checks-update"') < page.indexOf('id="progress-notes"') &&
-      page.split("21 Dec 2026, 03:25 UTC").length === 3 && page.split('<time datetime="2026-12-21T03:25Z">').length === 2 &&
-      !page.split('class="progress-dates"')[1].split("</p>")[0].includes("03:25") &&
-      page.split('id="checks-answer"')[1].split("</p>")[0].split("<a ").length === 2 &&
-      page.includes('<a href="#checks-update-title">independent checks and matched cost</a>') &&
+    const v106 = p106.split('id="checks-update"')[1].split("</section>")[0];
+    const v106text = (p106.split('id="checks-answer"')[1].split("</p>")[0] + v106).replace(/<[^>]+>/g, " ").replace(/\s+/g, " ");
+    assert.ok(p106.indexOf('id="progress-title"') < p106.indexOf('id="checks-answer"') &&
+      p106.indexOf('id="checks-answer"') < p106.indexOf('id="earlier-answers"') &&
+      p106.indexOf('id="earlier-answers"') < p106.indexOf('id="partial-answer"') &&
+      p106.indexOf('id="timing-answer"') < p106.indexOf('class="progress-dates"') &&
+      p106.split('id="progress-title"')[1].split('<p class="progress-lead')[1].split(">")[0].includes('id="checks-answer"') &&
+      p106.indexOf('id="timing-update"') < p106.indexOf('id="checks-update"') &&
+      p106.indexOf('id="checks-update"') < p106.indexOf('id="progress-notes"') &&
+      p106.split("21 Dec 2026, 03:25 UTC").length === 3 && p106.split('<time datetime="2026-12-21T03:25Z">').length === 2 &&
+      !p106.split('class="progress-dates"')[1].split("</p>")[0].includes("03:25") &&
+      p106.split('id="checks-answer"')[1].split("</p>")[0].split("<a ").length === 2 &&
+      p106.includes('<a href="#checks-update-title">independent checks and matched cost</a>') &&
       v106text.split("81").length === 2 &&
       v106text.includes("The diagnostic count of 81 of 87 stays unchanged and remains a diagnostic count only.") &&
       ["no solver release or production activation", "missed this case", "inconsistent wide system",

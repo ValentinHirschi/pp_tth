@@ -50,10 +50,14 @@ V105_STAMPS = {V105_STAMP: 2}
 # and the section heading, twice in all, and add nothing to the date row. Older later-date guards strip this exact stamp too.
 V106_STAMP = "21 Dec 2026, 03:25 UTC"
 V106_STAMPS = {V106_STAMP: 2}
+# v107 cutoff. The eleven-graph discrepancy and source checks carry 21 Dec 2026, 06:09 UTC in the short answer and the
+# section heading, twice in all, and add nothing to the date row. Older later-date guards strip this exact stamp too.
+V107_STAMP = "21 Dec 2026, 06:09 UTC"
+V107_STAMPS = {V107_STAMP: 2}
 
 
 def strip_v104(text):
-    return text.replace(V104_STAMP, "").replace(V105_STAMP, "").replace(V106_STAMP, "")
+    return text.replace(V104_STAMP, "").replace(V105_STAMP, "").replace(V106_STAMP, "").replace(V107_STAMP, "")
 
 
 def strip_v104_times(text):
@@ -2753,7 +2757,7 @@ def v105_problems(html):
         if html.count(stamp) != count:
             bad.append("stamp " + stamp)
     if html.count('<time datetime="2026-12-21T01:58Z">') != 1 or \
-            re.search(r"\b(?:2[1-9]|3[01]) Dec 2026\b", html.replace(V104_STAMP, "").replace(V105_STAMP, "").replace(V106_STAMP, "")):
+            re.search(r"\b(?:2[1-9]|3[01]) Dec 2026\b", html.replace(V104_STAMP, "").replace(V105_STAMP, "").replace(V106_STAMP, "").replace(V107_STAMP, "")):
         bad.append("after cutoff")
     row = html.split('class="progress-dates"', 1)[1].split("</p>", 1)[0]
     if "01:58" in row or row.count("<span>") != V105_DATE_ROW_SPANS:
@@ -2989,11 +2993,12 @@ def v106_without(html):
 
 
 class StaleV105Guard(unittest.TestCase):
-    """Fail on the v105 page and pass on the page with the independent checks and matched cost to 03:25 UTC."""
+    """Fail on the v105 page and pass on the page with the independent checks and matched cost to 03:25 UTC.
+    Since v107 it reads the v106 page rebuilt exactly from the current page."""
 
     @classmethod
     def setUpClass(cls):
-        cls.html = (ROOT / "index.html").read_text()
+        cls.html = v107_without((ROOT / "index.html").read_text())
 
     def test_page_meets_every_v106_condition(self):
         self.assertEqual(v106_problems(self.html), [])
@@ -3038,3 +3043,240 @@ class StaleV105Guard(unittest.TestCase):
         late = self.html.replace(answer, "", 1).replace('          </div>\n          <p class="progress-dates">',
                                                           answer + '          </div>\n          <p class="progress-dates">', 1)
         self.assertTrue(v106_problems(late))
+
+
+# v107: the eleven-graph discrepancy and source checks to 21 Dec 2026, 06:09 UTC. One short current answer stands first
+# with one internal link, the four earlier answers sit in one closed fold, and the section follows the independent checks.
+# Removing these parts rebuilds the v106 page exactly.
+V107_IDS_ORDER = ['id="progress-title"', 'id="sources-answer"', 'id="earlier-fold"', 'id="checks-answer"', 'id="earlier-answers"',
+                  'id="partial-answer"', 'id="solver-answer"', 'id="timing-answer"', 'class="progress-dates"', 'id="progress-answer"']
+V107_TITLE = "Eleven-graph discrepancy and source checks · to 21 Dec 2026, 06:09 UTC"
+V107_LINK = '<a href="#sources-update-title">eleven-graph discrepancy and source checks</a>'
+V107_FOLD = '          <details class="progress-earlier-fold" id="earlier-fold">\n          <summary>Four earlier answers</summary>\n'
+V107_QUALIFIER = "The diagnostic 81 of 87 is unchanged and stays a diagnostic count only"
+V107_SEPARATE = ("They concern the external projection and the source code and do not settle the physical scheme.",
+                 "The physical convention still has to be established.",
+                 "No convention is chosen and neither calculation is blamed.",
+                 "The earlier corrected double-pole comparison of the eleven graphs has a different scope",
+                 "organized by three families, agreed with the recorded packets through the double pole at the two earlier inputs.",
+                 "It disagreed in the single pole and the finite term, even at three times the combined uncertainty.")
+V107_FACTS = {
+    "sources-eleven": ("The difference enters at the finite and next orders of the underlying one-loop current.",
+                    "Checking nineteen scalar integrals against oneloopmaster through finite order did not test the full numerator "
+                    "and reduction at those orders or the next order of those integrals.",
+                    "A separate check on invented inputs found a plausible mechanism.",
+                    "treat part of the external light-quark current in four dimensions and in the continued dimension, respectively.",
+                    "This could leave the leading poles unchanged and move the later terms.",
+                    "A later test changed only the external metric in the independent calculation at the shifted input.",
+                    "The default reproduced the disagreement.",
+                    "Using four dimensions kept the leading poles and matched all six saved packets at three times the uncertainty.",
+                    "Those six contain only two distinct value sets, and only one passed at one times the uncertainty.",
+                    "Two initial controls missed, with corrections recorded and tested separately.",
+                    "There is no repeat at 500 GeV and no independent reduction of the difference.",
+                    "the production tree and loop projection use four dimensions for this external current.",
+                    "Internal loop indices stay dimensionally continued.",
+                    "The extra term appears only in a diagnostic check.",
+                    "used invented tensors and left the full generator prescription unverified."),
+    "sources-solver": ("have a newer unreleased candidate repair.",
+                       "An independent test recovered both earlier failures on the earlier code.",
+                       "The repair refused the order collision and checked the extra equations.",
+                       "Only the tested checked interfaces with admissible inputs are covered.",
+                       "Caller-supplied factors are still trusted, and zeros inferred from a few evaluation points remain a separate limit.",
+                       "give a conditional limit well below the exact-zero marker during forward elimination.",
+                       "The later stages, finite precision and the zero decisions remain open.",
+                       "The original traces cannot rule out the order collision throughout those calls. There is no evidence that it happened.",
+                       "succeeded under a revised reader, with incomplete build reproduction.",
+                       "Neither the earlier timings nor this result describes a full run or the repaired solver.",
+                       "There is no production solver release.",
+                       "were for one historical input and stopped on a region limit.",
+                       "The original timing-only check failed on memory fields.",
+                       "Numerical outputs and work matched once those fields were separated."),
+    "sources-signs": ("had phase +i relative to the hand expression and −i after external-fermion ordering.",
+                      "Both earlier partial captures recorded one executable whose declared source fixes a negative sign.",
+                      "That executable did not rebuild byte for byte.",
+                      "The absolute loop sign remains open and no sum was produced.",
+                      "This is separate from the agreement of relative signs and from any one-loop square.",
+                      "sorting stabilized the printed values and uncertainties.",
+                      "The central values were unchanged and all seven generated records passed structural intake.",
+                      "still failed in 130 of 368 comparisons, and some error entries fell outside the earlier spread.",
+                      "An input check confirms format and identity only, so it does not certify precision."),
+    "sources-bound": ("A proposed bound on three sensitive triangle components is still conditional.",
+                      "The basis change is supported algebraically away from exceptional cases.",
+                      "A separate exact branch check covers the two archived reference legs under their starting convention.",
+                      "Its transfer to the input of the proposed bound remains conditional.",
+                      "A rational residual vanished through order seven. Solving and changing basis may lose orders.",
+                      "Exact coefficients and zeros in the required range, the physical continuation and the boundary errors remain open.",
+                      "The failed dropped-tail controls and the unfinished fourth benchmark stand.",
+                      "The rise from 2 to 3 to 5 of 8 with unchanged output precision stays distinct from the later 8 of 8 test "
+                      "with its repeat and uncertainty limits.",
+                      "Nothing is newly counted."),
+}
+
+
+def v107_problems(html):
+    bad = []
+    if 'id="sources-update"' not in html or 'id="sources-answer"' not in html or V107_FOLD not in html:
+        return ["missing v107 section, answer or fold"]
+    pos = [html.find(k) for k in V107_IDS_ORDER]
+    if -1 in pos or pos != sorted(pos):
+        bad.append("answer order")
+    first = html.split('id="progress-title"', 1)[1].split('<p class="progress-lead', 1)[1].split(">", 1)[0]
+    if 'id="sources-answer"' not in first or html.count("progress-current") != 1:
+        bad.append("current answer not first")
+    fold = html.split(V107_FOLD, 1)[1].split("          </details>\n", 1)[0]
+    if not fold.startswith('          <p class="progress-lead" id="checks-answer">') or 'id="earlier-answers"' not in fold \
+            or 'id="timing-answer"' not in fold or "progress-dates" in fold or "<details" in fold:
+        bad.append("fold")
+    if not html.find('id="checks-update"') < html.find('id="sources-update"') < html.find('id="progress-notes"'):
+        bad.append("section order")
+    answer_html = html.split('id="sources-answer"', 1)[1].split("</p>", 1)[0].split(">", 1)[1]
+    section_html = html.split('id="sources-update"', 1)[1].split("</section>", 1)[0]
+    answer, section = v106_plain(answer_html), v106_plain(section_html)
+    if answer_html.count("<a ") != 1 or V107_LINK not in answer_html or len(answer) >= 420 or \
+            not answer.startswith("Eleven-graph discrepancy · to 21 Dec 2026, 06:09 UTC.") or "no measured time" not in answer:
+        bad.append("answer link or length")
+    title = v106_plain(section_html.split('id="sources-update-title">', 1)[1].split("</h3>", 1)[0]) \
+        if 'id="sources-update-title">' in section_html else ""
+    if title != V107_TITLE:
+        bad.append("section name")
+    for ident, facts in V107_FACTS.items():
+        block = v106_plain(section_html.split('id="' + ident + '"', 1)[1].split("</ul>", 1)[0]) if 'id="' + ident + '"' in section_html else ""
+        for fact in facts:
+            if fact not in block:
+                bad.append("missing fact: " + fact[:50])
+    for fact in V107_SEPARATE:
+        if fact not in section:
+            bad.append("separation: " + fact[:50])
+    if '<a href="#solver-corrections">solver corrections</a>' not in section_html or '<a href="#progress-limits">limits</a>' not in section_html:
+        bad.append("links to earlier blocks")
+    # The count of 81 appears once in the new text, with its diagnostic qualifier, and is never doubled or added.
+    text = answer + " " + section
+    if text.count("81") != 1 or V107_QUALIFIER not in text:
+        bad.append("count of 81 without its qualifier")
+    if re.search(r"\b(?:8[2-7]|9\d) (?:of|/) 87\b|\b(?:85|87 of 87|88|91|100|154|158|162|172)\b|81 \+|\+ 81|81 ×|× 81|= 81\b", text):
+        bad.append("double count")
+    for scope in ("at the two earlier inputs", "nineteen scalar integrals", "on invented inputs", "at the shifted input",
+                  "invented tensors", "tested checked interfaces with admissible inputs", "two earlier coefficient requests",
+                  "sixteen fixed-work pairs", "one historical input", "130 of 368 comparisons", "three sensitive triangle components",
+                  "two archived reference legs", "unreleased code · known or invented inputs · no graph credit · no values shown"):
+        if scope not in text:
+            bad.append("scope: " + scope)
+    if "There is still no measured time for the complete quark calculation, and the whole term linear in the number of light " \
+       "flavours stays open." not in section or "The earlier refusal of a complete fresh trial still stands." not in section:
+        bad.append("open conditions")
+    if re.search(r";|:\s|\b(?:but|whereas|however|although|though|while|yet|despite|will|would|forecast|estimated|faster|"
+                 r"speed-?up|under ?way|private|history|prove[sd]?|proven|resolved|settled by|adopted|released)\b", text, re.I) \
+            or re.search(r"\d\s*%|percent|×", text):
+        bad.append("wording")
+    if re.search(r"\b(?:aa|hh|jj|pp|mm|kk|oo|px|po)\d+\b|\bq11\b|\bHV\b|P500|E_delta_s|g_4|g_d|tri6|rustred-laurent|symbolica|"
+                 r"rustflow|germ\b|\b(?:claude|opus|astra|gpt|openai|anthropic)\b", text, re.I):
+        bad.append("labels or provider names")
+    if re.search(r"convention (?:is|was) (?:chosen|settled|established)\b(?! and)|(?:wrong|faulty|incorrect) calculation", text, re.I):
+        bad.append("convention or blame")
+    # Stamps. Two new stamps, one time element, earlier cutoffs unchanged, nothing later and nothing in the date row.
+    for stamp, count in dict(V103_STAMPS, **V104_STAMPS, **V105_STAMPS, **V106_STAMPS, **V107_STAMPS).items():
+        if html.count(stamp) != count:
+            bad.append("stamp " + stamp)
+    if html.count('<time datetime="2026-12-21T06:09Z">') != 1 or \
+            re.search(r"\b(?:2[2-9]|3[01]) Dec 2026\b|21 Dec 2026, (?:0[7-9]|1\d|2[0-3]):\d\d|21 Dec 2026, 06:(?:09:|[1-5]\d)", html):
+        bad.append("after cutoff")
+    row = html.split('class="progress-dates"', 1)[1].split("</p>", 1)[0]
+    if "06:09" in row or "03:25" in row or row.count("<span>") != V105_DATE_ROW_SPANS:
+        bad.append("date row grew")
+    return bad
+
+
+def v107_without(html):
+    """Rebuild the v106 page from the v107 page by removing the new answer, the fold and the new section."""
+    old = re.sub(r'          <p class="progress-lead progress-current" id="sources-answer">.*?</p>\n', "", html, count=1, flags=re.S)
+    old = old.replace(V107_FOLD, "", 1)
+    old = old.replace('<p class="progress-lead" id="checks-answer">', '<p class="progress-lead progress-current" id="checks-answer">', 1)
+    old = old.replace('          </div>\n          </details>\n          <p class="progress-dates">', '          </div>\n          <p class="progress-dates">', 1)
+    return old.split('          <section class="pole-check" id="sources-update"', 1)[0] + \
+        '          <details class="progress-more" id="progress-notes">' + \
+        old.split('          <details class="progress-more" id="progress-notes">', 1)[1]
+
+
+class StaleV106Guard(unittest.TestCase):
+    """Fail on the v106 page and pass on the page with the eleven-graph discrepancy and source checks to 06:09 UTC."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.html = (ROOT / "index.html").read_text()
+        cls.css = (ROOT / "dashboard.css").read_text()
+
+    def test_page_meets_every_v107_condition(self):
+        self.assertEqual(v107_problems(self.html), [])
+
+    def test_unchanged_v106_page_fails(self):
+        old = v107_without(self.html)
+        self.assertNotIn('id="sources-update"', old)
+        self.assertNotIn('id="earlier-fold"', old)
+        self.assertIn('<p class="progress-lead progress-current" id="checks-answer">', old)
+        self.assertEqual(v106_problems(old), [])
+        self.assertEqual(v105_problems(v106_without(old)), [])
+        self.assertTrue(v107_problems(old))
+
+    def test_count_of_81_keeps_its_qualifier_and_is_never_doubled(self):
+        self.assertEqual(self.html.count(V107_QUALIFIER), 1)
+        for wrong in ("The diagnostic 81 of 87 is unchanged.", V107_QUALIFIER + " Together with 81 + 6 this is complete.",
+                      V107_QUALIFIER + " That is 87 of 87.", V107_QUALIFIER + " The 81 of 87 is now final at 85 of 87.",
+                      V107_QUALIFIER.replace("diagnostic count only", "count")):
+            self.assertTrue(v107_problems(self.html.replace(V107_QUALIFIER, wrong)), wrong)
+
+    def test_every_limit_and_qualification_is_required(self):
+        for facts in list(V107_FACTS.values()) + [V107_SEPARATE]:
+            for fact in facts:
+                self.assertEqual(self.html.count(fact), 1, fact)
+                self.assertTrue(v107_problems(self.html.replace(fact, "")), fact)
+
+    def test_scheme_stays_separate_from_the_source_tests(self):
+        for old, new in (("do not settle the physical scheme", "settle the physical scheme"),
+                         ("No convention is chosen and neither calculation is blamed.", "The four-dimensional convention is chosen."),
+                         ("No convention is chosen and neither calculation is blamed.", "The recorded calculation is the wrong calculation."),
+                         ("The physical convention still has to be established.", "The physical convention is established."),
+                         ("has a different scope, and its counts", "is revised, and its counts"),
+                         ("This could leave the leading poles unchanged", "This proves the leading poles unchanged"),
+                         ("The default reproduced the disagreement.", "The default resolved the disagreement.")):
+            self.assertEqual(self.html.count(old), 1, old)
+            self.assertTrue(v107_problems(self.html.replace(old, new, 1)), new)
+
+    def test_named_scopes_and_wording(self):
+        for old, new in (("through the double pole at the two earlier inputs", "through the double pole at all inputs"), ("nineteen scalar integrals", "the scalar integrals"),
+                         ("sixteen fixed-work pairs", "fixed-work pairs"), ("one historical input", "every input"),
+                         ("130 of 368 comparisons", "some comparisons"), ("only one passed at one times", "all passed at one times"),
+                         ("There is no production solver release.", "The solver is released."),
+                         ("no sum was produced.", "no sum was produced; the sign is known."),
+                         ("A later test changed only", "A later test (oo46) changed only"),
+                         ("eleven-graph group, organized", "q11 group, organized"),
+                         ("Born phase.</b> On invented", "Born phase.</b> As example: on invented"),
+                         ("stays open.</b>", "would close soon.</b>"), ("unreleased candidate repair", "private candidate repair")):
+            self.assertEqual(self.html.count(old), 1, old)
+            self.assertTrue(v107_problems(self.html.replace(old, new, 1)), new)
+
+    def test_stale_and_late_dates_fail(self):
+        for old, new in (("21 Dec 2026, 06:09 UTC</time>", "21 Dec 2026, 06:40 UTC</time>"),
+                         ("Eleven-graph discrepancy · to 21 Dec 2026, 06:09 UTC.", "Eleven-graph discrepancy · to 21 Dec 2026, 03:25 UTC."),
+                         ('<p class="progress-dates">', '<p class="progress-dates"><span>Source checks · 21 Dec 2026, 06:09 UTC</span>'),
+                         ("Seven of eight graph groups", "Seven of eight graph groups to 22 Dec 2026"),
+                         ("Separate checks after the previous update", "Separate checks to 21 Dec 2026, 07:15 UTC")):
+            self.assertTrue(v107_problems(self.html.replace(old, new, 1)), new)
+
+    def test_answer_first_link_and_fold(self):
+        self.assertIn("answer link or length", v107_problems(self.html.replace(V107_LINK, "source checks")))
+        answer = re.search(r'          <p class="progress-lead progress-current" id="sources-answer">.*?</p>\n', self.html, re.S).group(0)
+        late = self.html.replace(answer, "", 1).replace('          </details>\n          <p class="progress-dates">',
+                                                          '          </details>\n' + answer + '          <p class="progress-dates">', 1)
+        self.assertTrue(v107_problems(late))
+        for old, new in (('id="earlier-fold">', 'id="earlier-fold" open>'),
+                         ('<p class="progress-lead" id="checks-answer">', '<p class="progress-lead progress-current" id="checks-answer">'),
+                         ("<summary>Four earlier answers</summary>", "<summary>Earlier</summary>")):
+            self.assertTrue(v107_problems(self.html.replace(old, new, 1)), new)
+        unfolded = self.html.replace(V107_FOLD, "", 1).replace('          </div>\n          </details>\n          <p class="progress-dates">',
+                                                                '          </div>\n          <p class="progress-dates">', 1)
+        self.assertTrue(v107_problems(unfolded))
+
+    def test_tap_targets_have_a_minimal_rule(self):
+        self.assertEqual(self.css.count("#sources-answer a { padding-block: 14px; }"), 1)
+        self.assertEqual(self.css.count(".progress-earlier-fold > summary { min-height: 44px; padding-block: 10px; }"), 1)
+        self.assertNotRegex(self.css, r"#sources-answer[^{]*\{[^}]*(?:display|font-size|position)")
