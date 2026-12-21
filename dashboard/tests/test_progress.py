@@ -46,10 +46,14 @@ V104_TABLE_TIMES = ("about 131 s", "about 557 s")
 # section heading, twice in all, and add nothing to the date row. Older later-date guards strip this exact stamp too.
 V105_STAMP = "21 Dec 2026, 01:58 UTC"
 V105_STAMPS = {V105_STAMP: 2}
+# v106 cutoff. The independent checks and matched pentabubble cost carry 21 Dec 2026, 03:25 UTC in the short answer
+# and the section heading, twice in all, and add nothing to the date row. Older later-date guards strip this exact stamp too.
+V106_STAMP = "21 Dec 2026, 03:25 UTC"
+V106_STAMPS = {V106_STAMP: 2}
 
 
 def strip_v104(text):
-    return text.replace(V104_STAMP, "").replace(V105_STAMP, "")
+    return text.replace(V104_STAMP, "").replace(V105_STAMP, "").replace(V106_STAMP, "")
 
 
 def strip_v104_times(text):
@@ -1053,7 +1057,7 @@ class StaleV96Guard(unittest.TestCase):
             self.assertIn(phrase, self.t["grouping-correction"])
         text = self.t["progress"] + " " + self.t["progress-jump"] + " " + self.name
         # 81 - 19, 87 - 19, 81 + 19, 19 + 6 and 19 + 81 never appear as counts.
-        self.assertNotRegex(text, r"\b(?:62|68|100|25)\b|81 - 19|81 − 19|19 \+ |\+ 19\b")
+        self.assertNotRegex(strip_v104(text), r"\b(?:62|68|100|25)\b|81 - 19|81 − 19|19 \+ |\+ 19\b")
         self.assertNotRegex(text, r"(?i)\b19 (?:of|/) 87\b|\b19 graphs? (?:returned|completed|computed)")
         self.assertEqual(len(re.findall(r"\b19\b(?! Dec)", self.t["grouping-correction"])), 1)
 
@@ -2749,7 +2753,7 @@ def v105_problems(html):
         if html.count(stamp) != count:
             bad.append("stamp " + stamp)
     if html.count('<time datetime="2026-12-21T01:58Z">') != 1 or \
-            re.search(r"\b(?:2[1-9]|3[01]) Dec 2026\b", html.replace(V104_STAMP, "").replace(V105_STAMP, "")):
+            re.search(r"\b(?:2[1-9]|3[01]) Dec 2026\b", html.replace(V104_STAMP, "").replace(V105_STAMP, "").replace(V106_STAMP, "")):
         bad.append("after cutoff")
     row = html.split('class="progress-dates"', 1)[1].split("</p>", 1)[0]
     if "01:58" in row or row.count("<span>") != V105_DATE_ROW_SPANS:
@@ -2860,3 +2864,177 @@ class StaleV104Guard(unittest.TestCase):
         self.assertNotIn('id="timing-update"', old)
         self.assertTrue(v105_problems(old))
         self.assertIn("A wider print of the triangle output raised", old)
+
+
+# v106: the independent checks and matched pentabubble cost to 21 Dec 2026, 03:25 UTC. One short current answer
+# stands first with one internal link, the earlier answers follow as a group, and the section follows the direct timing.
+V106_IDS_ORDER = ['id="progress-title"', 'id="checks-answer"', 'id="earlier-answers"', 'id="partial-answer"',
+                  'id="solver-answer"', 'id="timing-answer"', 'class="progress-dates"', 'id="progress-answer"']
+V106_TITLE = "Independent checks and matched pentabubble cost · to 21 Dec 2026, 03:25 UTC"
+V106_LINK = '<a href="#checks-update-title">independent checks and matched cost</a>'
+V106_FACTS = {
+    "checks-solver": ("agreed on the two measured inputs", "An independent check with invented inputs then found a wrong result",
+                      "At the largest admitted input order, cancellation can turn a nonzero term into a stored zero.",
+                      "The first guard, added to keep inputs inside that order, missed this case.",
+                      "can ignore extra columns in an inconsistent wide system",
+                      "The original input-limit issue, the later incomplete guard and the timing scope are separate findings.",
+                      "Neither historical input is known to have met these failures, and neither is proved immune.",
+                      "no solver release or production activation",
+                      "The directly measured speed result covered the coefficient stage at the two earlier inputs, before these guard changes.",
+                      "It has no implication for the time of a complete event."),
+    "checks-cost": ("Total CPU time across all sixteen upper pentabubble jobs fell from about 6.5 hours to about 3.5 hours, a factor of about 1.8.",
+                    "This is a ratio of sums, and CPU time is kept separate from elapsed time.",
+                    "ran one after the other on the same CPU, with the candidate first in eight pairs.",
+                    "The numerical outputs, estimates and work counts matched. Only memory and timing fields differed.",
+                    "All runs stopped at their region budget and other work shared the host, so no time to convergence follows.",
+                    "This ratio is not multiplied with or added to the triangle ratios.",
+                    "The earlier seven-group run explicitly left out the four pentabubbles, so there is still no measured complete one-CPU calculation."),
+    "checks-triangle": ("for each of the six triangle topologies that the spin numerator has no quadratic term",
+                        "This does not prove the 730 sample-based simplifications at general kinematics.",
+                        "Independent checks enclosed the root and matrix arithmetic at the two tested inputs.",
+                        "a coefficient rounded to zero can lose its error allowance. This shows no wrong physical value.",
+                        "A study of 176 coefficient cells at the shifted input found no such skips in the tested settings.",
+                        "Root division was outside the test, and records for the projected 500 GeV input were incomplete.",
+                        "The rise from 2 to 3 to 5 of 8 kept the unchanged output print of 30 digits.",
+                        "The later 8 of 8 agreement is a separate diagnostic with differing repeats and no proved error bound.",
+                        "Two leading uncertainties at 500 GeV remain unavailable in that diagnostic.",
+                        "assumes exact source coefficients and valid boundary errors. It is not adopted.",
+                        "Its fourth validation segment is incomplete and its dropped-tail controls failed.",
+                        "The relative signs in the eleven-graph case were exercised with invented inputs.",
+                        "A conjugation control was inconclusive and the two top group connections were not executed in that check.",
+                        "The signed interference is distinct from the one-loop square.",
+                        "At both earlier inputs the residue tables matched across all 24 prime fields",
+                        "about 21 seconds with the simplifications and about 38 seconds without. This is a new numerator-only test.",
+                        "The general transverse root invariance and a proof for the modified code are still open.",
+                        "The harder corner of the lower pentabubbles still misses the required precision beyond the double pole.",
+                        "The earlier one-loop limits and the phase and normalization gaps are unchanged."),
+}
+
+
+def v106_plain(fragment):
+    return re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", fragment)).strip()
+
+
+def v106_problems(html):
+    bad = []
+    if 'id="checks-update"' not in html or 'id="checks-answer"' not in html or 'id="earlier-answers"' not in html:
+        return ["missing v106 section or answer"]
+    pos = [html.find(k) for k in V106_IDS_ORDER]
+    if -1 in pos or pos != sorted(pos):
+        bad.append("answer order")
+    first = html.split('id="progress-title"', 1)[1].split('<p class="progress-lead', 1)[1].split(">", 1)[0]
+    if 'id="checks-answer"' not in first:
+        bad.append("current answer not first")
+    if not html.find('id="timing-update"') < html.find('id="checks-update"') < html.find('id="progress-notes"'):
+        bad.append("section order")
+    answer_html = html.split('id="checks-answer"', 1)[1].split("</p>", 1)[0].split(">", 1)[1]
+    section_html = html.split('id="checks-update"', 1)[1].split("</section>", 1)[0]
+    answer, section = v106_plain(answer_html), v106_plain(section_html)
+    if answer_html.count("<a ") != 1 or V106_LINK not in answer_html or len(answer) >= 420 or \
+            not answer.startswith("Independent checks · to 21 Dec 2026, 03:25 UTC."):
+        bad.append("answer link or length")
+    title = v106_plain(section_html.split('id="checks-update-title">', 1)[1].split("</h3>", 1)[0]) \
+        if 'id="checks-update-title">' in section_html else ""
+    if title != V106_TITLE:
+        bad.append("section name")
+    for ident, facts in V106_FACTS.items():
+        block = v106_plain(section_html.split('id="' + ident + '"', 1)[1].split("</ul>", 1)[0]) if 'id="' + ident + '"' in section_html else ""
+        for fact in facts:
+            if (block + " " + section).count(fact) < 1:
+                bad.append("missing fact: " + fact[:50])
+    # The count of 81 appears once in the new text, with its diagnostic qualifier, and is never doubled or added.
+    text = answer + " " + section
+    if text.count("81") != 1 or "The diagnostic count of 81 of 87 stays unchanged and remains a diagnostic count only." not in text:
+        bad.append("count of 81 without its qualifier")
+    if re.search(r"\b(?:8[2-7]|9\d) (?:of|/) 87\b|\b(?:85|87 of 87|88|91|100|154|158|162|172)\b|81 \+|\+ 81|81 ×|× 81|= 81\b", text):
+        bad.append("double count")
+    # Named scopes stay attached to each new statement.
+    for scope in ("coefficient stage at the two earlier inputs", "sixteen upper pentabubble jobs", "six triangle topologies",
+                  "two tested inputs", "in the tested settings", "24 prime fields", "numerator-only test", "invented inputs",
+                  "unreleased code · known or invented inputs · no graph credit · no values shown"):
+        if scope not in text:
+            bad.append("scope: " + scope)
+    if "no measured time" not in answer or "complete term linear in the number of light flavours is still missing" not in section \
+            or "A complete fresh trial was refused earlier." not in section:
+        bad.append("open conditions")
+    if re.search(r";|:\s|\b(?:but|whereas|however|although|though|while|yet|despite|will|would|forecast|estimated|faster|"
+                 r"speed-?up|under ?way|private|history)\b", text, re.I) or re.search(r"\d\s*%|percent|1\.85|×", text):
+        bad.append("wording")
+    if re.search(r"\b(?:aa|hh|jj|pp|mm|kk|oo)\d+\b|P500|E_delta_s|tri6|rustred-laurent|symbolica|rustflow|germ\b|"
+                 r"\b(?:claude|opus|astra|gpt|openai|anthropic)\b", text, re.I):
+        bad.append("labels or provider names")
+    if re.search(r"(?<!neither is )proved immune", text):
+        bad.append("immunity claim")
+    # Stamps. Two new stamps, one time element, earlier cutoffs unchanged, nothing later and nothing in the date row.
+    for stamp, count in dict(V103_STAMPS, **V104_STAMPS, **V105_STAMPS, **V106_STAMPS).items():
+        if html.count(stamp) != count:
+            bad.append("stamp " + stamp)
+    if html.count('<time datetime="2026-12-21T03:25Z">') != 1 or \
+            re.search(r"\b(?:2[2-9]|3[01]) Dec 2026\b|21 Dec 2026, (?:0[4-9]|1\d|2[0-3]):\d\d|21 Dec 2026, 03:(?:2[6-9]|[3-5]\d)", html):
+        bad.append("after cutoff")
+    row = html.split('class="progress-dates"', 1)[1].split("</p>", 1)[0]
+    if "03:25" in row or row.count("<span>") != V105_DATE_ROW_SPANS:
+        bad.append("date row grew")
+    return bad
+
+
+def v106_without(html):
+    """Rebuild the v105 page from the v106 page by removing the new answer, its group wrapper and the new section."""
+    old = re.sub(r'          <p class="progress-lead progress-current" id="checks-answer">.*?</p>\n', "", html, count=1, flags=re.S)
+    old = old.replace('          <div class="progress-earlier" id="earlier-answers" role="group" aria-label="Earlier answers">\n', "", 1)
+    old = old.replace('          </div>\n          <p class="progress-dates">', '          <p class="progress-dates">', 1)
+    return old.split('          <section class="pole-check" id="checks-update"', 1)[0] + \
+        '          <details class="progress-more" id="progress-notes">' + \
+        old.split('          <details class="progress-more" id="progress-notes">', 1)[1]
+
+
+class StaleV105Guard(unittest.TestCase):
+    """Fail on the v105 page and pass on the page with the independent checks and matched cost to 03:25 UTC."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.html = (ROOT / "index.html").read_text()
+
+    def test_page_meets_every_v106_condition(self):
+        self.assertEqual(v106_problems(self.html), [])
+
+    def test_unchanged_v105_page_fails(self):
+        old = v106_without(self.html)
+        self.assertNotIn('id="checks-update"', old)
+        self.assertIn('id="timing-update"', old)
+        self.assertEqual(v105_problems(old), [])
+        self.assertTrue(v106_problems(old))
+
+    def test_count_of_81_keeps_its_qualifier_and_is_never_doubled(self):
+        q = "The diagnostic count of 81 of 87 stays unchanged and remains a diagnostic count only."
+        self.assertEqual(self.html.count(q), 1)
+        for wrong in ("The count of 81 of 87 stays unchanged.", q + " Together with 81 + 6 this is complete.",
+                      q + " That is 87 of 87.", q + " The 81 of 87 is now final at 85 of 87."):
+            self.assertTrue(v106_problems(self.html.replace(q, wrong)), wrong)
+
+    def test_every_limit_and_qualification_is_required(self):
+        for facts in V106_FACTS.values():
+            for fact in facts:
+                self.assertIn("missing fact: " + fact[:50], v106_problems(self.html.replace(fact, "")), fact)
+
+    def test_named_scopes_and_wording(self):
+        for old, new in (("coefficient stage at the two earlier inputs", "complete calculation"),
+                         ("sixteen upper pentabubble jobs", "pentabubble jobs"), ("six triangle topologies", "triangles"),
+                         ("a factor of about 1.8.", "about 1.85 times faster."), ("matched. Only memory", "matched; only memory"),
+                         ("neither is proved immune", "both are proved immune"), ("Laurent solver agreed", "Laurent solver (Claude) agreed")):
+            self.assertTrue(v106_problems(self.html.replace(old, new, 1)), old)
+
+    def test_stale_and_late_dates_fail(self):
+        for old, new in (("21 Dec 2026, 03:25 UTC</time>", "21 Dec 2026, 04:10 UTC</time>"),
+                         ("Independent checks · to 21 Dec 2026, 03:25 UTC.", "Independent checks · to 21 Dec 2026, 01:58 UTC."),
+                         ('<p class="progress-dates">', '<p class="progress-dates"><span>Independent checks · 21 Dec 2026, 03:25 UTC</span>'),
+                         ("Seven of eight graph groups", "Seven of eight graph groups to 22 Dec 2026")):
+            self.assertTrue(v106_problems(self.html.replace(old, new, 1)), new)
+
+    def test_answer_order_and_link(self):
+        moved = self.html.replace('<a href="#checks-update-title">independent checks and matched cost</a>', "independent checks")
+        self.assertIn("answer link or length", v106_problems(moved))
+        answer = re.search(r'          <p class="progress-lead progress-current" id="checks-answer">.*?</p>\n', self.html, re.S).group(0)
+        late = self.html.replace(answer, "", 1).replace('          </div>\n          <p class="progress-dates">',
+                                                          answer + '          </div>\n          <p class="progress-dates">', 1)
+        self.assertTrue(v106_problems(late))

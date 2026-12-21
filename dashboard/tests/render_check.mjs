@@ -289,6 +289,21 @@ export async function checkPage() {
     one("#timing-table").scrollWidth <= one("#timing-update").clientWidth && all("#timing-table tbody tr").length === 3 &&
     !/5 of 8[^.]*\bwid/i.test(text("#solver-triangles")) && text("#timing-precision").includes("brought it to 5 of 8"),
     "Direct timing and precision correction");
+  // v106: the current answer stands first with one internal link, the earlier answers follow as a group above the date
+  // stamps, and the independent checks follow the direct timing with the same width.
+  check(one("#checks-answer").compareDocumentPosition(one("#earlier-answers")) === Node.DOCUMENT_POSITION_FOLLOWING &&
+    one("#checks-answer").getBoundingClientRect().top < one("#partial-answer").getBoundingClientRect().top &&
+    one("#earlier-answers").getBoundingClientRect().bottom <= one(".progress-dates").getBoundingClientRect().top &&
+    one("#checks-answer").offsetHeight > 0 && all("#checks-answer a").length === 1 &&
+    one("#checks-answer a").hash === "#checks-update-title" &&
+    one("#timing-update").compareDocumentPosition(one("#checks-update")) === Node.DOCUMENT_POSITION_FOLLOWING &&
+    one("#checks-update").compareDocumentPosition(one("#progress-notes")) === Node.DOCUMENT_POSITION_FOLLOWING &&
+    one("#checks-update").offsetWidth === one("#timing-update").offsetWidth &&
+    text("#checks-update-title") === "Independent checks and matched pentabubble cost · to 21 Dec 2026, 03:25 UTC" &&
+    all("#checks-solver li").length === 4 && all("#checks-cost li").length === 3 && all("#checks-triangle li").length === 8 &&
+    all("#checks-update li").every(e => e.offsetHeight > 0) &&
+    one("#checks-update").scrollWidth <= one("#checks-update").clientWidth,
+    "Independent checks and matched cost");
   check(text("#joined-timing").includes("146.9 s") && text("#joined-timing").includes("231,280 KiB") &&
     text("#joined-timing").includes("sampled, not a kernel peak") &&
     ["141.9 s", "235,808 KiB", "0.844 s", "95.438 s", "17.234 s", "28.374 s", "same public event with different code"]
@@ -555,7 +570,7 @@ if (typeof document === "undefined") {
       page.split('class="correction-link"').length === 5 && page.split('class="progress-jump"').length === 2 &&
       page.split("20 Dec 2026, 20:14 UTC").length === 5 && page.split("20 Dec 2026, 21:44 UTC").length === 5 && page.split("20 Dec 2026, 18:54 UTC").length === 4 &&
       page.includes('<a href="#error-propagation-title">error propagation and run decision</a>') &&
-      !/2[1-9] Dec 2026|20 Dec 2026, (?:20:(?:0\d|1[0-35-9]|[2-5]\d)|21:(?:[0-35]\d|4[0-35-9])|2[23]:\d\d)/.test(page.split("21 Dec 2026, 00:40 UTC").join("").split("21 Dec 2026, 01:58 UTC").join("")) &&
+      !/2[1-9] Dec 2026|20 Dec 2026, (?:20:(?:0\d|1[0-35-9]|[2-5]\d)|21:(?:[0-35]\d|4[0-35-9])|2[23]:\d\d)/.test(page.split("21 Dec 2026, 00:40 UTC").join("").split("21 Dec 2026, 01:58 UTC").join("").split("21 Dec 2026, 03:25 UTC").join("")) &&
       !page.includes("One earlier note counted 96 cells, and that count is wrong.") &&
       !page.includes("numerical cancellation at that order") && !page.includes("The Born projection itself came in"));
     assert.ok(["Still missing before a complete quark calculation on one CPU.",
@@ -604,7 +619,7 @@ if (typeof document === "undefined") {
       page.indexOf('id="partial-answer"') < page.indexOf('id="solver-answer"') &&
       page.indexOf('id="solver-answer"') < page.indexOf('class="progress-dates"') &&
       page.split("21 Dec 2026, 00:40 UTC").length === 4 && page.split('<time datetime="2026-12-21T00:40Z">').length === 2 &&
-      !/(?:2[1-9]|3[01]) Dec 2026/.test(page.split("21 Dec 2026, 00:40 UTC").join("").split("21 Dec 2026, 01:58 UTC").join("")) &&
+      !/(?:2[1-9]|3[01]) Dec 2026/.test(page.split("21 Dec 2026, 00:40 UTC").join("").split("21 Dec 2026, 01:58 UTC").join("").split("21 Dec 2026, 03:25 UTC").join("")) &&
       page.split('class="correction-link"').length === 5 && page.split('class="progress-jump"').length === 2 &&
       page.includes('<a href="#solver-update-title">solver update</a>') && page.split("15 of 18").length === 3 &&
       !page.includes("found 15 of 18 components for the double pole") &&
@@ -653,6 +668,37 @@ if (typeof document === "undefined") {
       "Twenty-four lower jobs took about three tenths."].every(v => page.split(v).length === 2) &&
       !/;|:\s|\b(?:but|whereas|however|although|though|while|yet|despite|will|would|forecast|estimated|faster|speed-?up|under ?way|private)\b/i.test(v105text) &&
       !/\b(?:aa|hh|jj|pp|mm|kk|oo)\d+\b|P500|E_delta_s|tri6|rustred-laurent|symbolica|rustflow|germ\b/i.test(v105text));
+    // v106: independent checks and matched pentabubble cost to 21 Dec 2026, 03:25 UTC. One short current answer first with
+    // one internal link, the earlier answers grouped after it, no new date-row stamp, and every new limit kept.
+    const v106 = page.split('id="checks-update"')[1].split("</section>")[0];
+    const v106text = (page.split('id="checks-answer"')[1].split("</p>")[0] + v106).replace(/<[^>]+>/g, " ").replace(/\s+/g, " ");
+    assert.ok(page.indexOf('id="progress-title"') < page.indexOf('id="checks-answer"') &&
+      page.indexOf('id="checks-answer"') < page.indexOf('id="earlier-answers"') &&
+      page.indexOf('id="earlier-answers"') < page.indexOf('id="partial-answer"') &&
+      page.indexOf('id="timing-answer"') < page.indexOf('class="progress-dates"') &&
+      page.split('id="progress-title"')[1].split('<p class="progress-lead')[1].split(">")[0].includes('id="checks-answer"') &&
+      page.indexOf('id="timing-update"') < page.indexOf('id="checks-update"') &&
+      page.indexOf('id="checks-update"') < page.indexOf('id="progress-notes"') &&
+      page.split("21 Dec 2026, 03:25 UTC").length === 3 && page.split('<time datetime="2026-12-21T03:25Z">').length === 2 &&
+      !page.split('class="progress-dates"')[1].split("</p>")[0].includes("03:25") &&
+      page.split('id="checks-answer"')[1].split("</p>")[0].split("<a ").length === 2 &&
+      page.includes('<a href="#checks-update-title">independent checks and matched cost</a>') &&
+      v106text.split("81").length === 2 &&
+      v106text.includes("The diagnostic count of 81 of 87 stays unchanged and remains a diagnostic count only.") &&
+      ["no solver release or production activation", "missed this case", "inconsistent wide system",
+       "neither is proved immune", "It has no implication for the time of a complete event.",
+       "from about 6.5 hours to about 3.5 hours, a factor of about 1.8.", "CPU time is kept separate from elapsed time.",
+       "with the candidate first in eight pairs.", "so no time to convergence follows.",
+       "not multiplied with or added to the triangle ratios", "still no measured complete one-CPU calculation",
+       "This does not prove the 730 sample-based simplifications at general kinematics.", "This shows no wrong physical value.",
+       "Root division was outside the test", "no proved error bound", "remain unavailable in that diagnostic",
+       "It is not adopted.", "Its fourth validation segment is incomplete and its dropped-tail controls failed.",
+       "A conjugation control was inconclusive", "The signed interference is distinct from the one-loop square.",
+       "This is a new numerator-only test.", "still misses the required precision beyond the double pole",
+       "the phase and normalization gaps are unchanged"].every(v => v106text.includes(v)) &&
+      !/\b(?:8[2-7]|9\d) (?:of|\/) 87\b|\b(?:85|88|160|162|164|166)\b|8[1-7] \+|\+ 8[1-7]|\d\s*%|percent|1\.85|×/.test(v106text) &&
+      !/;|:\s|\b(?:but|whereas|however|although|though|while|yet|despite|will|would|forecast|estimated|faster|speed-?up|under ?way|private|history)\b/i.test(v106text) &&
+      !/\b(?:aa|hh|jj|pp|mm|kk|oo)\d+\b|P500|E_delta_s|tri6|rustred-laurent|symbolica|rustflow|germ\b|\b(?:claude|opus|astra|gpt|openai|anthropic)\b/i.test(v106text));
     assert.equal(Object.keys(data.priority).length, 2);
     // Exercise the real head script, DOM setup and selection handlers while data is still pending.
     assert.match(page, /<script src="\/dashboard\.js"><\/script>[\s\S]*<body/);
