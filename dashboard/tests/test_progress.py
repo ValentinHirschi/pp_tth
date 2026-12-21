@@ -3341,11 +3341,12 @@ def v108_problems(html):
 
 class StaleV107Guard(unittest.TestCase):
     """Fail on the v107 page, where the diagnostic 81 of 87 sits only in a closed fold of the progress panel, and pass on
-    the page whose current answer names the diagnostic 81 of 87 at each of the two inputs outside every fold."""
+    the page whose current answer names the diagnostic 81 of 87 at each of the two inputs outside every fold.
+    These checks read the v108 page rebuilt exactly from the current page."""
 
     @classmethod
     def setUpClass(cls):
-        cls.html = (ROOT / "index.html").read_text()
+        cls.html = v109_without((ROOT / "index.html").read_text())
         cls.lead = re.search(V108_LEAD_RE, cls.html, re.S).group(0)
 
     def test_page_meets_every_v108_condition(self):
@@ -3390,3 +3391,80 @@ class StaleV107Guard(unittest.TestCase):
         self.assertIn("answer link or length", v108_problems(self.html.replace(self.lead, self.lead.replace(V107_LINK, "source checks"), 1)))
         for wrong in (V108_CLAUSE[:-1] + "; both are diagnostic.", V108_CLAUSE[:-1] + " but will grow."):
             self.assertTrue(v108_problems(self.html.replace(V108_CLAUSE, wrong, 1)), wrong)
+
+
+V109_LINKED = '<a href="#progress-limits">Diagnostic 81 of 87 at A and diagnostic 81 of 87 at B remain</a>.'
+
+
+def v109_without(html):
+    """Rebuild the v108 page exactly by removing the limits link around the qualified count."""
+    return html.replace(" " + V109_LINKED + " ", " " + V108_CLAUSE + " ", 1)
+
+
+def v109_problems(html):
+    bad = []
+    lead_match = re.search(V108_LEAD_RE, html, re.S)
+    if not lead_match:
+        return ["missing current answer"]
+    if v108_problems(v109_without(html)):
+        bad.append("v108 conditions on the rebuilt page")
+    lead_html = lead_match.group(0).split(">", 1)[1].rsplit("</p>", 1)[0]
+    links = re.findall(r'<a href="([^"]+)">(.*?)</a>', lead_html, re.S)
+    # The qualified count itself leads to the limits block, and the eleven-graph link stays as an independent second link.
+    limits = [text for href, text in links if href == "#progress-limits"]
+    if lead_html.count("<a ") != 2 or len(limits) != 1 or html.count(V109_LINKED) != 1 or \
+            re.findall(r"\b(diagnostic) 81 of 87 at ([AB])\b", v106_plain(limits[0]), re.I) != [("Diagnostic", "A"), ("diagnostic", "B")]:
+        bad.append("limits link at the qualified count")
+    if ("#sources-update-title", "eleven-graph discrepancy and source checks") not in links:
+        bad.append("eleven-graph link")
+    target = html.split('id="progress-limits"', 1)
+    if len(target) != 2 or html.count('id="progress-limits"') != 1 or v108_folds_around(html, 'id="progress-limits"') != 0 or \
+            "<dt>Limits of the 81</dt>" not in target[0][-120:] or len(re.findall(r"<li>", target[1].split("</ul>", 1)[0])) != 6:
+        bad.append("limits target")
+    return bad
+
+
+class StaleV108Guard(unittest.TestCase):
+    """Fail on the v108 page, whose qualified count in the current answer had no link to its limits, and pass on the page
+    whose qualified count itself links to the limits block, next to the unchanged eleven-graph link."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.html = (ROOT / "index.html").read_text()
+        cls.css = (ROOT / "dashboard.css").read_text()
+
+    def test_page_meets_every_v109_condition(self):
+        self.assertEqual(v109_problems(self.html), [])
+        self.assertEqual(self.html.count(V109_LINKED), 1)
+        self.assertEqual(self.html.count('href="#progress-limits"'), 2)
+
+    def test_unchanged_v108_page_fails(self):
+        old = v109_without(self.html)
+        self.assertNotEqual(old, self.html)
+        self.assertEqual(old.count(V108_CLAUSE), 1)
+        self.assertEqual(v108_problems(old), [])
+        self.assertIn("limits link at the qualified count", v109_problems(old))
+
+    def test_wrong_or_missing_limits_link_fails(self):
+        for wrong in ('<a href="#progress-notes">Diagnostic 81 of 87 at A and diagnostic 81 of 87 at B remain</a>.',
+                      '<a href="#sources-update-title">Diagnostic 81 of 87 at A and diagnostic 81 of 87 at B remain</a>.',
+                      '<a href="#progress-limits">Diagnostic 81 of 87 at A and 81 of 87 at B remain</a>.',
+                      '<a href="#progress-limits">81 of 87 at A and diagnostic 81 of 87 at B remain</a>.',
+                      'Diagnostic 81 of 87 at A and diagnostic 81 of 87 at B remain.'):
+            self.assertTrue(v109_problems(self.html.replace(V109_LINKED, wrong, 1)), wrong)
+        far = self.html.replace(V109_LINKED, V108_CLAUSE, 1).replace(
+            "<summary>Four earlier answers</summary>", '<summary>Four earlier answers</summary><a href="#progress-limits">Limits</a>', 1)
+        self.assertIn("limits link at the qualified count", v109_problems(far))
+
+    def test_eleven_graph_link_is_guarded_separately(self):
+        self.assertIn("eleven-graph link", v109_problems(self.html.replace(V107_LINK, "eleven-graph discrepancy and source checks", 1)))
+        self.assertTrue(v109_problems(self.html.replace(V107_LINK, '<a href="#progress-limits">eleven-graph discrepancy and source checks</a>', 1)))
+
+    def test_limits_target_is_open_and_labelled(self):
+        self.assertEqual(self.css.count("#progress-limits { scroll-margin-top: 64px; }"), 1)
+        self.assertIn("limits target", v109_problems(self.html.replace('<ul class="progress-limits" id="progress-limits">',
+                                                                        '<ul class="progress-limits" id="limits-of-81">', 1)))
+        folded = self.html.replace('<div><dt>Limits of the 81</dt><dd><ul class="progress-limits" id="progress-limits">',
+                                   '<div><dt>Limits of the 81</dt><dd><details><summary>Limits</summary><ul class="progress-limits" id="progress-limits">', 1)
+        self.assertNotEqual(folded, self.html)
+        self.assertIn("limits target", v109_problems(folded))

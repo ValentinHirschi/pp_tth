@@ -289,6 +289,21 @@ export async function checkPage() {
     one("#timing-table").scrollWidth <= one("#timing-update").clientWidth && all("#timing-table tbody tr").length === 3 &&
     !/5 of 8[^.]*\bwid/i.test(text("#solver-triangles")) && text("#timing-precision").includes("brought it to 5 of 8"),
     "Direct timing and precision correction");
+  // v109: the qualified count itself links to the limits of the 81, which are open and readable with their label after the jump.
+  const limitsLink = one('#sources-answer a[href="#progress-limits"]');
+  check(limitsLink && limitsLink.offsetHeight > 0 && limitsLink.getBoundingClientRect().height >= 40 &&
+    JSON.stringify(limitsLink.textContent.replace(/\s+/g, " ").match(/\bdiagnostic 81 of 87 at [AB]\b/gi)) ===
+      JSON.stringify(["Diagnostic 81 of 87 at A", "diagnostic 81 of 87 at B"]) &&
+    !one("#progress-limits").closest("details") && one("#progress-limits").offsetHeight > 0 &&
+    all("#progress-limits li").length === 6 && all("#progress-limits li").every(e => e.offsetHeight > 0),
+    "Limits link at the diagnostic count");
+  limitsLink.click();
+  const limitsTop = one("#progress-limits").getBoundingClientRect().top;
+  const limitsLabel = one("#progress-limits").closest("div").querySelector("dt").getBoundingClientRect();
+  check(location.hash === "#progress-limits" && limitsTop >= 0 && limitsTop < innerHeight && limitsLabel.top >= 0 &&
+    limitsLabel.bottom <= innerHeight, "Limits reached with their label");
+  history.replaceState(null, "", location.pathname + location.search);
+  window.scrollTo(0, 0);
   // v108: the current answer names the diagnostic 81 of 87 at each of the two inputs outside every fold, visible without interaction.
   check(one("#sources-answer").offsetHeight > 0 && !one("#sources-answer").closest("details") &&
     (text("#sources-answer").match(/\bdiagnostic 81 of 87 at [AB]\b/gi) || []).length === 2 &&
@@ -296,8 +311,9 @@ export async function checkPage() {
     "Visible diagnostic count in the current answer");
   // v107: the eleven-graph answer stands first with one easy-to-tap internal link, the four earlier answers sit in one
   // closed fold above the date stamps, and the source checks follow the independent checks with the same width.
-  check(!one("#earlier-fold").open && one("#sources-answer").offsetHeight > 0 && all("#sources-answer a").length === 1 &&
-    one("#sources-answer a").hash === "#sources-update-title" && one("#sources-answer a").getBoundingClientRect().height >= 40 &&
+  check(!one("#earlier-fold").open && one("#sources-answer").offsetHeight > 0 && all("#sources-answer a").length === 2 &&
+    all('#sources-answer a[href="#sources-update-title"]').length === 1 &&
+    one('#sources-answer a[href="#sources-update-title"]').getBoundingClientRect().height >= 40 &&
     one("#earlier-fold > summary").offsetHeight >= 44 && one("#checks-answer").offsetHeight === 0 &&
     one("#sources-answer").getBoundingClientRect().bottom <= one("#earlier-fold").getBoundingClientRect().top &&
     one("#earlier-fold").getBoundingClientRect().bottom <= one(".progress-dates").getBoundingClientRect().top &&
@@ -698,12 +714,19 @@ if (typeof document === "undefined") {
       "A diagnostic test points to how part of the external light-quark current is treated. " +
       "The physical convention is not settled, and the complete quark calculation still has no measured time. " +
       'See the <a href="#sources-update-title">eleven-graph discrepancy and source checks</a>.</p>\n';
+    // v109: the qualified count links to the limits block, and the v108 checks read the v108 page rebuilt exactly.
+    const v109Linked = '<a href="#progress-limits">Diagnostic 81 of 87 at A and diagnostic 81 of 87 at B remain</a>.';
+    const p108 = page.replace(" " + v109Linked + " ", " Diagnostic 81 of 87 at A and diagnostic 81 of 87 at B remain. ");
+    const v109lead = page.split('id="sources-answer">')[1].split("</p>")[0];
+    assert.ok(p108 !== page && page.split(v109Linked).length === 2 && v109lead.split("<a ").length === 3 &&
+      v109lead.includes(v109Linked) && v109lead.includes('<a href="#sources-update-title">eleven-graph discrepancy and source checks</a>') &&
+      page.split('id="progress-limits"').length === 2 && css.split("#progress-limits { scroll-margin-top: 64px; }").length === 2);
     const v108Without = html => html.replace(/          <p class="progress-lead progress-current" id="sources-answer">[\s\S]*?<\/p>\n/, () => v107Lead);
-    const p107 = v108Without(page);
-    const v108lead = page.split('id="sources-answer">')[1].split("</p>")[0];
+    const p107 = v108Without(p108);
+    const v108lead = p108.split('id="sources-answer">')[1].split("</p>")[0];
     const v108text = v108lead.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
-    const beforeLead = page.split('id="progress"')[1].split('id="sources-answer"')[0];
-    assert.ok(p107 !== page && p107.split(v107Lead).length === 2 && page.split(v107Lead).length === 1 &&
+    const beforeLead = p108.split('id="progress"')[1].split('id="sources-answer"')[0];
+    assert.ok(p107 !== p108 && p107.split(v107Lead).length === 2 && p108.split(v107Lead).length === 1 &&
       (beforeLead.match(/<details\b/g) || []).length === beforeLead.split("</details>").length - 1 &&
       v108text.includes("Diagnostic 81 of 87 at A and diagnostic 81 of 87 at B remain.") &&
       JSON.stringify(v108text.match(/\bdiagnostic 81 of 87 at [AB]\b/gi)) === JSON.stringify(["Diagnostic 81 of 87 at A", "diagnostic 81 of 87 at B"]) &&
