@@ -685,7 +685,7 @@ export async function checkPage() {
     text("#engineering-checks-title") === "Engineering checks · to 21 Dec 2026, 20:27 UTC" &&
     one("#engineering-checks-title time").dateTime === "2026-12-21T20:27Z" &&
     all("#engineering-checks .pole-scope").map(e => e.textContent.replace(/\s+/g, " ").trim()).join("|") ===
-      "Newest engineering note · unpublished tests on invented inputs outside production · independent checks still open · " +
+      "Engineering note · unpublished tests on invented inputs outside production · independent checks still open · " +
       "no graph credit · no values shown|Implementation and routine reviews by Claude Opus 5.5 · coordination by GPT 6.3 Astra · " +
       "a model name does not establish correctness" &&
     all("#engineering-checks-facts li").length === 4 &&
@@ -794,7 +794,32 @@ export async function checkPage() {
   window.scrollTo(0, 0);
   // v115: reached only after every check above, the unchanged v114 checks with the one amended fold chain and the v115 check, has passed.
   const sentinel = "V115_FULL_PASS " + assertions.length;
-  return {sentinel, width: innerWidth, height: innerHeight, assertions: assertions.length, images: images.length,
+  // v115a: the 20:27 UTC note and the fold of notes to 20 Dec no longer call themselves the newest, which turned wrong when later notes
+  // were added. Both labels are readable with their dates without interaction, and the fold still opens and closes from every point of
+  // its label. These checks run last and are counted apart from the v115 checks above.
+  const counted = assertions.length;
+  const noteLabel = one("#engineering-checks-title + .pole-scope"), notesFold = one("#progress-notes"), notesLabel = one("#progress-notes > summary");
+  const readable = e => !!e && e.checkVisibility() && e.offsetHeight > 0 && e.scrollWidth <= e.clientWidth + 1 && ifcContrast(e) >= 4.5;
+  check(readable(noteLabel) && noteLabel === one("#engineering-checks .pole-scope") && !noteLabel.closest("details") &&
+    noteLabel.textContent.replace(/\s+/g, " ").trim() ===
+      "Engineering note · unpublished tests on invented inputs outside production · independent checks still open · no graph credit · no values shown" &&
+    text("#engineering-checks-title") === "Engineering checks · to 21 Dec 2026, 20:27 UTC", "Engineering note label");
+  let notesOwn = 0, notesProbe = 0;
+  if (notesLabel) { notesLabel.scrollIntoView({block: "center"}); const r = notesLabel.getBoundingClientRect();
+    for (let j = 0; j < 5; j++) for (let i = 0; i < 7; i++) { const h = document.elementFromPoint(r.left + r.width * (i + 0.5) / 7, r.top + r.height * (j + 0.5) / 5);
+      notesProbe++; if (h && h.closest("summary") === notesLabel && !h.closest("a, button")) notesOwn++; } }
+  const notesWere = notesFold && notesFold.open;
+  if (notesLabel) notesLabel.click();
+  const notesTurned = !!notesFold && notesFold.open === !notesWere;
+  if (notesLabel) notesLabel.click();
+  window.scrollTo(0, 0);
+  check(readable(notesLabel) && all("#progress-notes").length === 1 && notesFold.parentElement === one("#progress") && !notesFold.parentElement.closest("details") &&
+    text("#progress-notes > summary") === "Notes on the checks · to 20 Dec 2026, 06:35 UTC" && notesLabel.offsetHeight >= 44 &&
+    readable(one("#progress-notes > summary span")) && notesProbe === 35 && notesOwn === 35 && notesTurned && notesFold.open === notesWere, "Notes label");
+  check(!/\b(?:newest|latest|most recent)\b/i.test(all("#progress h2, #progress h3, #progress .pole-scope, #progress summary").map(e => e.textContent).join(" | ")) &&
+    !/\bnewest\b/i.test(document.body.textContent), "No label names its own age");
+  const labelSentinel = "V115A_FULL_PASS " + (assertions.length - counted);
+  return {sentinel, labelSentinel, width: innerWidth, height: innerHeight, assertions: counted, labelAssertions: assertions.length - counted, images: images.length,
     overflow: document.documentElement.scrollWidth - innerWidth, alerts: all('[role="alert"]:not([hidden])').length,
     foldGuard, leadTaps: taps.map(t => ({href: t.href, lines: t.lines, points: t.points, own: t.own}))};
 }
@@ -809,34 +834,42 @@ if (typeof document === "undefined") {
     const {runInNewContext} = await import("node:vm");
     const read = path => readFileSync(new URL("../" + path, import.meta.url));
     const pageV115 = read("index.html").toString();
+    // v115a: two labels that named their own age are corrected on the page, "Engineering note" and "Notes on the checks", each with
+    // its date unchanged. Every static check below reads the corrected text. The recorded digest of an older page is compared with
+    // exactly these two older labels put back. A page that still shows an older label, or repeats a corrected one, has no digest.
+    const datedLabels = [['<p class="pole-scope">Newest engineering note · ', '<p class="pole-scope">Engineering note · '],
+      ["<summary>Notes on the newest checks <span>", "<summary>Notes on the checks <span>"]];
+    const publishedDigest = html => datedLabels.some(([stale, label]) => html.includes(stale) || html.split(label).length > 2) ? "" :
+      createHash("sha256").update(datedLabels.reduce((page, [stale, label]) => page.replace(label, stale), html)).digest("hex");
+    assert.equal(publishedDigest(pageV115), "8daa24c04248d7947edb6e304b6171dd165606839f33b6b2411e1002016744a4");
     // v115: the v114 page is rebuilt from the current page by removing exactly the one precision and signs section, proven by the
     // SHA-256 of the v114 bytes. Every v114 and older static check below reads those bytes. The section is checked at the end.
     const v115Re = /(          <\/details>\n)(          <section class="pole-check" id="engineering-precision" aria-labelledby="engineering-precision-title">\n[\s\S]*?\n          <\/section>\n)(          <section class="pole-check" id="engineering-interfaces" )/;
     const v115Match = pageV115.match(v115Re);
     assert.ok(v115Match && pageV115.split('id="engineering-precision"').length === 2);
     const pageV114 = pageV115.replace(v115Re, (_m, a, _s, c) => a + c);
-    assert.equal(createHash("sha256").update(pageV114).digest("hex"), "12b86c462e7a28d626b9761b3503f40e46b8483e6a7920f82f3761c813c8d884");
+    assert.equal(publishedDigest(pageV114), "12b86c462e7a28d626b9761b3503f40e46b8483e6a7920f82f3761c813c8d884");
     // v114: the v113 page is rebuilt from the current page by removing exactly the one interface checks section, proven by the
     // SHA-256 of the v113 bytes. Every v113 and older static check below reads those bytes. The section is checked at the end.
     const v114Re = /(          <\/details>\n)(          <section class="pole-check" id="engineering-interfaces" aria-labelledby="engineering-interfaces-title">\n[\s\S]*?\n          <\/section>\n)(          <section class="pole-check" id="engineering-progress" )/;
     const v114Match = pageV114.match(v114Re);
     assert.ok(v114Match && pageV114.split('id="engineering-interfaces"').length === 2);
     const pageV113 = pageV114.replace(v114Re, (_m, a, _s, c) => a + c);
-    assert.equal(createHash("sha256").update(pageV113).digest("hex"), "8fb274812e2ba5a332bc9d2705a89a5607104e7aaced92b442a5107f9b3303cc");
+    assert.equal(publishedDigest(pageV113), "8fb274812e2ba5a332bc9d2705a89a5607104e7aaced92b442a5107f9b3303cc");
     // v113: the v112 page is rebuilt from the current page by removing exactly the one engineering checks section, proven by
     // the SHA-256 of the v112 bytes. Every v112 and older static check below reads those bytes. The section is checked at the end.
     const v113Re = /(<p class="progress-dates">[^\n]*<\/p>\n)(          <section class="pole-check" id="engineering-checks" aria-labelledby="engineering-checks-title">\n[\s\S]*?\n          <\/section>\n)(          <p class="progress-lead">The <b>530 \/ 530<\/b>)/;
     const v113Match = pageV113.match(v113Re);
     assert.ok(v113Match && pageV113.split('id="engineering-checks"').length === 2);
     const pageV112 = pageV113.replace(v113Re, (_m, a, _s, c) => a + c);
-    assert.equal(createHash("sha256").update(pageV112).digest("hex"), "bbc0ecdadaf00d00c3b6b37aca2663ca572d84a05026e079b9d4e298946f3d54");
+    assert.equal(publishedDigest(pageV112), "bbc0ecdadaf00d00c3b6b37aca2663ca572d84a05026e079b9d4e298946f3d54");
     // v112: the older static checks below read the v111 page rebuilt from the current page by removing exactly the one
     // engineering progress section, proven by the SHA-256 of the v111 bytes. The section and its place are checked at the end.
     const v112Re = /(          <\/div>\n          <\/details>\n)(          <section class="pole-check" id="engineering-progress" aria-labelledby="engineering-progress-title">\n[\s\S]*?\n          <\/section>\n)(          <p class="progress-dates">)/;
     const v112Match = pageV112.match(v112Re);
     assert.ok(v112Match && pageV112.split('id="engineering-progress"').length === 2);
     const page = pageV112.replace(v112Re, (_m, a, _s, c) => a + c);
-    assert.equal(createHash("sha256").update(page).digest("hex"), "d4a187841f51c0d0b26c95e18e08fdc1fb31211cb40b8c00c564e8980215530b");
+    assert.equal(publishedDigest(page), "d4a187841f51c0d0b26c95e18e08fdc1fb31211cb40b8c00c564e8980215530b");
     const css = read("dashboard.css").toString();
     const script = read("dashboard.js").toString();
     const data = JSON.parse(read("data.json"));
@@ -1377,7 +1410,7 @@ if (typeof document === "undefined") {
       ["refuses numerical overflow, where an earlier guard could take inconsistent rows.", "A corrected copy of the lower package passed its own local checks.", "which stopped an earlier independent test from running unchanged.", "passed one series length silently and stopped with a panic on a shorter one.", "In exact text records a stated orientation could still be flipped through another path.", "The incoming massless spinors missed their precision targets at one invented point.", "printed a failed accuracy check near threshold and still returned values, as its independent review found.", "missed its resolution and controls and was refused.", "was inconclusive, and its first positive order stays unknown.", "withheld the product, since one finite term was unresolved.", "One generated coefficient table was checked at one synthetic geometry modulo one prime.", "It gives no reduction, overall normalization or checked physical sign.", "Fresh independent reviews of the new guards are still needed.", "Error spreads are estimates, not bounds.", "None of this gives a time for a full calculation.", "The hold on physical output stays.", "The diagnostic count and all earlier results, dates and limits are unchanged."].every(v => v114Section.split(v).length === 2) &&
       !/<a |<img|<svg|<details|<summary|<button|<input|tabindex|hidden|style=/.test(v114Section));
     assert.ok(css.split("#engineering-interfaces, #engineering-interfaces * { line-height: 22px; }").length === 2 && css.split("#engineering-interfaces").length === 3);
-    assert.ok(v113Text.startsWith("Engineering checks · to 21 Dec 2026, 20:27 UTC Newest engineering note · unpublished tests on invented inputs") &&
+    assert.ok(v113Text.startsWith("Engineering checks · to 21 Dec 2026, 20:27 UTC Engineering note · unpublished tests on invented inputs") &&
       v113Text.endsWith("by GPT 6.3 Astra · a model name does not establish correctness") && v113Section.split("<li>").length === 5 &&
       !/<a |<img|<svg|<details|<button|<input|tabindex|hidden|style=/.test(v113Section) &&
       !/;|:\s|\b(?:but|however|whereas|although|though|while|yet|despite|instead|rather|will|would|forecast|estimated|speed-?up|faster|validat\w*|accepted|released|proven|verified|private|complete[sd]?|completion|history|tasks?|legacy|steward|agent|account)\b/i.test(v113Text.replace("no graph credit", "")) &&
@@ -1395,6 +1428,12 @@ if (typeof document === "undefined") {
       !/<a |<img|<svg|<details|<summary|<button|<input|tabindex|hidden|style=/.test(v115Section));
     assert.ok(css.split("#engineering-precision, #engineering-precision * { line-height: 22px; }").length === 2 && css.split("#engineering-precision").length === 3 &&
       css.split("#engineering-interfaces, #engineering-interfaces * { line-height: 22px; }\n#engineering-precision, #engineering-precision * { line-height: 22px; }").length === 2);
+    // v115a: each corrected label stands once, directly with its date, and the note keeps its whole scope line. Neither older label
+    // nor another word for its age may return.
+    assert.ok(pageV115.split('21 Dec 2026, 20:27 UTC</time></span></h3>\n            <p class="pole-scope">Engineering note · unpublished tests on invented inputs outside production · independent checks still open · no graph credit · no values shown</p>\n').length === 2 &&
+      pageV115.split('<details class="progress-more" id="progress-notes">\n            <summary>Notes on the checks <span>· to 20 Dec 2026, 06:35 UTC</span></summary>\n').length === 2 &&
+      datedLabels.every(([, label]) => pageV115.split(label).length === 2) && !/\b(?:newest|latest|most recent)\b/i.test(pageV115));
+    for (const [stale, label] of datedLabels) assert.equal(publishedDigest(pageV115.replace(label, stale)), "");
     console.log(JSON.stringify({offline: true, elements: ids.length, themes: choices, browser: "use --browser-script on a loaded page"}));
   }
 }

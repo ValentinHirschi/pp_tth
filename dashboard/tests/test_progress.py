@@ -300,7 +300,7 @@ class EngineeringProgress(unittest.TestCase):
         # Coefficient validation comes first and the full calculation closes the list.
         self.assertLess(self.progress.index("Independent validation of the packet coefficients"),
                         self.progress.index("A full verified calculation from start to end"))
-        self.assertLess(self.progress.index("Still needed"), self.progress.index("Notes on the newest checks"))
+        self.assertLess(self.progress.index("Still needed"), self.progress.index("Notes on the checks"))
         self.assertNotRegex(self.progress, r"(?i)\b(validated|accepted 77|real 77|speed-?up|faster|estimated|by (?:jan|feb|q[1-4]))\b")
         self.assertNotRegex(self.progress + self.jump, r"(?i)\brandom\b|held-out|general result|validated result")
 
@@ -3478,6 +3478,22 @@ class StaleV108Guard(unittest.TestCase):
 # the v111 bytes, and the section itself must pass every wording, date, code and count rule of those guards below.
 import hashlib  # noqa: E402
 
+# v115a: two labels named their own age and turned wrong when later notes were added. The 20:27 UTC note now opens with
+# "Engineering note" and the fold reads "Notes on the checks". Both keep their dates. Every rule in this file reads the corrected
+# page. Only the recorded digests of the older pages need the older labels, so exactly these two are put back for a digest.
+V115A_LABELS = (('<p class="pole-scope">Newest engineering note · ', '<p class="pole-scope">Engineering note · '),
+                ('<summary>Notes on the newest checks <span>', '<summary>Notes on the checks <span>'))
+
+
+def published_sha256(html):
+    """Digest of a rebuilt page as it was published. A page that still shows an older label, or repeats a corrected one, has none."""
+    for stale, label in V115A_LABELS:
+        if stale in html or html.count(label) > 1:
+            return ""
+        html = html.replace(label, stale, 1)
+    return hashlib.sha256(html.encode("utf-8")).hexdigest()
+
+
 V111_INDEX_SHA256 = "d4a187841f51c0d0b26c95e18e08fdc1fb31211cb40b8c00c564e8980215530b"
 V112_RE = re.compile(r'(          </div>\n          </details>\n)(          <section class="pole-check" id="engineering-progress" '
                      r'aria-labelledby="engineering-progress-title">\n.*?\n          </section>\n)(          <p class="progress-dates">)', re.S)
@@ -3542,7 +3558,7 @@ def v112_problems(html):
     bad = []
     section = found[0][1]
     old = v112_without(html)
-    if hashlib.sha256(old.encode("utf-8")).hexdigest() != V111_INDEX_SHA256:
+    if published_sha256(old) != V111_INDEX_SHA256:
         bad.append("v111 page not restored exactly")
     if v109_problems(old):
         bad.append("v109 conditions on the rebuilt page")
@@ -3610,7 +3626,7 @@ class StaleV111Guard(unittest.TestCase):
     def test_exact_reversal_restores_the_v111_bytes(self):
         old = v112_without(self.html)
         self.assertNotEqual(old, self.html)
-        self.assertEqual(hashlib.sha256(old.encode("utf-8")).hexdigest(), V111_INDEX_SHA256)
+        self.assertEqual(published_sha256(old), V111_INDEX_SHA256)
         self.assertEqual(v112_without(old), old)
         self.assertEqual(old.replace(V107_FOLD, "", 1).count("</details>\n          <p class=\"progress-dates\">"), 1)
 
@@ -3689,7 +3705,7 @@ V113_TITLE = "Engineering checks · to 21 Dec 2026, 20:27 UTC"
 # Whole-pixel lines give the section a whole-pixel height, so the anchors below keep their v112 sub-pixel offsets.
 V113_CSS = "#engineering-checks, #engineering-checks * { line-height: 22px; }"
 V113_TIME = '<time datetime="2026-12-21T20:27Z">21 Dec 2026, 20:27 UTC</time>'
-V113_SCOPE = ("Newest engineering note · unpublished tests on invented inputs outside production · independent checks still open · "
+V113_SCOPE = ("Engineering note · unpublished tests on invented inputs outside production · independent checks still open · "
               "no graph credit · no values shown")
 V113_ATTRIBUTION = "Implementation and routine reviews by Claude Opus 5.5 · coordination by GPT 6.3 Astra · a model name does not establish correctness"
 V113_LABELS = ["What ran.", "What broke.", "What was checked.", "What must still work."]
@@ -3731,7 +3747,7 @@ def v113_problems(html):
     bad = []
     section = found[0][1]
     old = v113_without(html)
-    if hashlib.sha256(old.encode("utf-8")).hexdigest() != V112_INDEX_SHA256:
+    if published_sha256(old) != V112_INDEX_SHA256:
         bad.append("v112 page not restored exactly")
     if v112_problems(old):
         bad.append("v112 conditions on the rebuilt page")
@@ -3791,9 +3807,9 @@ class StaleV112Guard(unittest.TestCase):
     def test_exact_reversal_restores_the_v112_and_v111_bytes(self):
         old = v113_without(self.html)
         self.assertNotEqual(old, self.html)
-        self.assertEqual(hashlib.sha256(old.encode("utf-8")).hexdigest(), V112_INDEX_SHA256)
+        self.assertEqual(published_sha256(old), V112_INDEX_SHA256)
         self.assertEqual(v113_without(old), old)
-        self.assertEqual(hashlib.sha256(v112_without(old).encode("utf-8")).hexdigest(), V111_INDEX_SHA256)
+        self.assertEqual(published_sha256(v112_without(old)), V111_INDEX_SHA256)
 
     def test_unchanged_v112_page_fails(self):
         old = v113_without(self.html)
@@ -3906,7 +3922,7 @@ def v114_problems(html):
     bad = []
     section = found[0][1]
     old = v114_without(html)
-    if hashlib.sha256(old.encode("utf-8")).hexdigest() != V113_INDEX_SHA256:
+    if published_sha256(old) != V113_INDEX_SHA256:
         bad.append("v113 page not restored exactly")
     if v113_problems(old):
         bad.append("v113 conditions on the rebuilt page")
@@ -3964,10 +3980,10 @@ class StaleV113Guard(unittest.TestCase):
     def test_exact_reversal_restores_the_v113_v112_and_v111_bytes(self):
         old = v114_without(self.html)
         self.assertNotEqual(old, self.html)
-        self.assertEqual(hashlib.sha256(old.encode("utf-8")).hexdigest(), V113_INDEX_SHA256)
+        self.assertEqual(published_sha256(old), V113_INDEX_SHA256)
         self.assertEqual(v114_without(old), old)
-        self.assertEqual(hashlib.sha256(v113_without(old).encode("utf-8")).hexdigest(), V112_INDEX_SHA256)
-        self.assertEqual(hashlib.sha256(v112_without(v113_without(old)).encode("utf-8")).hexdigest(), V111_INDEX_SHA256)
+        self.assertEqual(published_sha256(v113_without(old)), V112_INDEX_SHA256)
+        self.assertEqual(published_sha256(v112_without(v113_without(old))), V111_INDEX_SHA256)
         self.assertEqual(len(self.html) - len(old), len(self.section))
         self.assertEqual(self.html.replace(self.section, "", 1), old)
 
@@ -4071,7 +4087,7 @@ def v115_problems(html):
     bad = []
     section = found[0][1]
     old = v115_without(html)
-    if hashlib.sha256(old.encode("utf-8")).hexdigest() != V114_INDEX_SHA256:
+    if published_sha256(old) != V114_INDEX_SHA256:
         bad.append("v114 page not restored exactly")
     if v114_problems(old):
         bad.append("v114 conditions on the rebuilt page")
@@ -4132,10 +4148,10 @@ class StaleV114Guard(unittest.TestCase):
     def test_exact_reversal_restores_the_v114_and_older_bytes(self):
         old = v115_without(self.html)
         self.assertNotEqual(old, self.html)
-        self.assertEqual(hashlib.sha256(old.encode("utf-8")).hexdigest(), V114_INDEX_SHA256)
+        self.assertEqual(published_sha256(old), V114_INDEX_SHA256)
         self.assertEqual(v115_without(old), old)
-        self.assertEqual(hashlib.sha256(v114_without(old).encode("utf-8")).hexdigest(), V113_INDEX_SHA256)
-        self.assertEqual(hashlib.sha256(v113_without(v114_without(old)).encode("utf-8")).hexdigest(), V112_INDEX_SHA256)
+        self.assertEqual(published_sha256(v114_without(old)), V113_INDEX_SHA256)
+        self.assertEqual(published_sha256(v113_without(v114_without(old))), V112_INDEX_SHA256)
         self.assertEqual(len(self.html) - len(old), len(self.section))
         self.assertEqual(self.html.replace(self.section, "", 1), old)
 
@@ -4196,3 +4212,95 @@ class StaleV114Guard(unittest.TestCase):
         self.assertEqual(css.count(V114_CSS + "\n" + V115_CSS), 1)
         self.assertNotRegex(V115_CSS, r"#[0-9a-fA-F]{3,8}\b|rgb\(|font-size|position|display")
         self.assertEqual(css.replace(V115_CSS + "\n", "", 1).count("#engineering-precision"), 0)
+
+
+# v115a: the page is the v115 page with exactly the two corrected labels. No label may name its own age, because a dated note stops
+# being the newest as soon as the next one is added. Each corrected label stands once, with its date and its scope unchanged.
+V115_INDEX_SHA256 = "8daa24c04248d7947edb6e304b6171dd165606839f33b6b2411e1002016744a4"
+V115A_NOTES = "Notes on the checks · to 20 Dec 2026, 06:35 UTC"
+V115A_AGE = r"(?i)\b(?:newest|latest|most recent)\b"
+
+
+def v115a_problems(html):
+    bad = []
+    if any(stale in html for stale, _ in V115A_LABELS):
+        bad.append("stale label")
+    if any(html.count(label) != 1 for _, label in V115A_LABELS):
+        bad.append("corrected label")
+    if re.search(V115A_AGE, html):
+        bad.append("label names its own age")
+    note = re.search(r'<h3 id="engineering-checks-title">([^\n]*)</h3>\n            <p class="pole-scope">([^\n]*)</p>\n', html)
+    if not note or [v106_plain(part) for part in note.groups()] != [V113_TITLE, V113_SCOPE]:
+        bad.append("note label, date or scope")
+    fold = re.search(r'<details class="progress-more" id="progress-notes">\n            <summary>([^\n]*)</summary>\n', html)
+    if not fold or v106_plain(fold.group(1)) != V115A_NOTES:
+        bad.append("notes label or date")
+    if published_sha256(html) != V115_INDEX_SHA256:
+        bad.append("v115 page not restored exactly")
+    if v115_problems(html):
+        bad.append("v115 conditions on the corrected page")
+    return bad
+
+
+class StaleV115Guard(unittest.TestCase):
+    """Fail on the v115 page, where the third newest of four dated notes still called itself the newest and a fold of older notes
+    named the newest checks, and pass on the page with both labels corrected and nothing else changed."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.html = cls.v115 = (ROOT / "index.html").read_text()
+        for stale, label in V115A_LABELS:
+            cls.v115 = cls.v115.replace(label, stale, 1)
+
+    def test_page_meets_every_v115a_condition(self):
+        self.assertEqual(v115a_problems(self.html), [])
+
+    def test_exact_reversal_restores_the_v115_bytes(self):
+        self.assertEqual(hashlib.sha256(self.v115.encode("utf-8")).hexdigest(), V115_INDEX_SHA256)
+        self.assertEqual(published_sha256(self.html), V115_INDEX_SHA256)
+        self.assertEqual([(self.v115.count(stale), self.v115.count(label)) for stale, label in V115A_LABELS], [(1, 0), (1, 0)])
+        self.assertEqual([(self.html.count(stale), self.html.count(label)) for stale, label in V115A_LABELS], [(0, 1), (0, 1)])
+        forward = self.v115
+        for stale, label in V115A_LABELS:
+            forward = forward.replace(stale, label, 1)
+        self.assertEqual(forward, self.html)
+        before, after = self.v115.split("\n"), self.html.split("\n")
+        self.assertEqual(len(before), len(after))
+        self.assertEqual(sum(a != b for a, b in zip(before, after)), 2)
+
+    def test_unchanged_v115_page_fails(self):
+        found = v115a_problems(self.v115)
+        for problem in ("stale label", "corrected label", "label names its own age", "note label, date or scope", "notes label or date"):
+            self.assertIn(problem, found)
+
+    def test_either_stale_label_alone_fails(self):
+        for (stale, label), place in zip(V115A_LABELS, ("note label, date or scope", "notes label or date")):
+            page = self.html.replace(label, stale, 1)
+            self.assertNotEqual(page, self.html)
+            self.assertEqual(published_sha256(page), "")
+            self.assertTrue({"stale label", "label names its own age", place} <= set(v115a_problems(page)), stale)
+            repeated = self.html.replace(label, label + label, 1)
+            self.assertIn("corrected label", v115a_problems(repeated))
+
+    def test_other_age_wording_fails(self):
+        for old, new in (("Engineering note · unpublished", "Latest engineering note · unpublished"),
+                         ("Engineering note · unpublished", "NEWEST engineering note · unpublished"),
+                         ("Engineering note · unpublished", "Newest note · unpublished"),
+                         ("Notes on the checks <span>", "Notes on the latest checks <span>"),
+                         ("Notes on the checks <span>", "Most recent notes on the checks <span>")):
+            self.assertEqual(self.html.count(old), 1, old)
+            self.assertIn("label names its own age", v115a_problems(self.html.replace(old, new, 1)), new)
+
+    def test_labels_keep_their_dates_and_every_qualification(self):
+        line = '<p class="pole-scope">' + V113_SCOPE + "</p>"
+        self.assertEqual(self.html.count(line), 1)
+        parts = V113_SCOPE.split(" · ")
+        self.assertEqual(len(parts), 5)
+        for i in range(len(parts)):
+            page = self.html.replace(line, '<p class="pole-scope">' + " · ".join(parts[:i] + parts[i + 1:]) + "</p>", 1)
+            self.assertIn("note label, date or scope", v115a_problems(page), parts[i])
+        for old, new in (("<span>· to 20 Dec 2026, 06:35 UTC</span></summary>", "</summary>"),
+                         ("<span>· to 20 Dec 2026, 06:35 UTC</span></summary>", "<span>· to 22 Dec 2026, 03:46 UTC</span></summary>")):
+            self.assertEqual(self.html.count(old), 1, old)
+            self.assertIn("notes label or date", v115a_problems(self.html.replace(old, new, 1)), new)
+        self.assertIn("note label, date or scope", v115a_problems(self.html.replace(V113_TIME, V115_TIME, 1)))
