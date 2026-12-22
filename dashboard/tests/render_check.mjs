@@ -335,6 +335,15 @@ export async function checkPage() {
     all('#sources-update a[href="#progress-limits"], #sources-update a[href="#solver-corrections"]').length === 2 &&
     one("#sources-update").scrollWidth <= one("#sources-update").clientWidth,
     "Eleven-graph discrepancy and source checks");
+  // v116: the note on shared quark integrals stands between the closed fold of the earlier answers and the 03:46 UTC precision note.
+  // The guards of v112, v114 and v115 asked for the fold directly before that note. Each now asks for exactly this chain, read in
+  // both directions. The v115 guard also counted this day on the whole page. It now counts the stamp of the new note apart from its own.
+  // Every other condition of those guards is unchanged.
+  const foldNotePrecision = () => {
+    const f = one("#earlier-fold"), n = one("#engineering-integrals"), p = one("#engineering-precision");
+    return !!f && !!n && !!p && !f.open && f.nextElementSibling === n && n.nextElementSibling === p && p.previousElementSibling === n &&
+      n.previousElementSibling === f;
+  };
   // v112: the dated engineering progress to 21 Dec 2026, 16:50 UTC follows the closed fold of the earlier answers in normal flow,
   // above the date stamps and outside every fold. Its scope, six labelled items with their limits and the attribution by model
   // name are readable without interaction. The lead with both links stays first and directly above the fold summary. Whole-pixel
@@ -344,7 +353,7 @@ export async function checkPage() {
   const engStyle = eng ? getComputedStyle(eng) : null;
   check(!!eng && !one("#earlier-fold").open && !eng.closest("details") && eng.checkVisibility() && eng.offsetHeight > 0 &&
     eng.parentElement === one("#progress") && all("#engineering-interfaces").length === 1 &&
-    one("#earlier-fold").nextElementSibling === one("#engineering-precision") && one("#engineering-precision").nextElementSibling === one("#engineering-interfaces") &&
+    foldNotePrecision() && one("#engineering-precision").nextElementSibling === one("#engineering-interfaces") &&
     one("#engineering-interfaces").previousElementSibling === one("#engineering-precision") && one("#engineering-interfaces").parentElement === one("#progress") &&
     one("#engineering-interfaces").nextElementSibling === eng && eng.previousElementSibling === one("#engineering-interfaces") &&
     eng.nextElementSibling === one(".progress-dates") && one("#sources-answer").nextElementSibling === one("#earlier-fold") &&
@@ -726,8 +735,8 @@ export async function checkPage() {
       ifcProbe++; if (h && ifc.contains(h) && !h.closest("a, button, summary")) ifcOwn++; }
     window.scrollTo(0, 0); }
   check(!!ifc && all("#engineering-interfaces").length === 1 && !one("#earlier-fold").open && !ifc.closest("details") && ifc.checkVisibility() &&
-    ifc.offsetHeight > 0 && ifc.parentElement === one("#progress") && ifc.previousElementSibling === one("#engineering-precision") && one("#engineering-precision").previousElementSibling === one("#earlier-fold") &&
-    one("#earlier-fold").nextElementSibling === one("#engineering-precision") && one("#engineering-precision").nextElementSibling === ifc && ifc.nextElementSibling === one("#engineering-progress") &&
+    ifc.offsetHeight > 0 && ifc.parentElement === one("#progress") && ifc.previousElementSibling === one("#engineering-precision") && foldNotePrecision() &&
+    one("#engineering-precision").nextElementSibling === ifc && ifc.nextElementSibling === one("#engineering-progress") &&
     one("#engineering-progress").nextElementSibling === one(".progress-dates") && one(".progress-dates").nextElementSibling === one("#engineering-checks") &&
     one("#sources-answer").nextElementSibling === one("#earlier-fold") &&
     ["static", "relative"].includes(ifcStyle.position) && ifcStyle.float === "none" && ifcStyle.display === "block" &&
@@ -764,8 +773,8 @@ export async function checkPage() {
       prcProbe++; if (h && prc.contains(h) && !h.closest("a, button, summary")) prcOwn++; }
     window.scrollTo(0, 0); }
   check(!!prc && all("#engineering-precision").length === 1 && !one("#earlier-fold").open && !prc.closest("details") && prc.checkVisibility() &&
-    prc.offsetHeight > 0 && prc.parentElement === one("#progress") && prc.previousElementSibling === one("#earlier-fold") &&
-    one("#earlier-fold").nextElementSibling === prc && prc.nextElementSibling === one("#engineering-interfaces") &&
+    prc.offsetHeight > 0 && prc.parentElement === one("#progress") && foldNotePrecision() &&
+    prc.nextElementSibling === one("#engineering-interfaces") &&
     one("#engineering-interfaces").previousElementSibling === prc && one("#engineering-interfaces").nextElementSibling === one("#engineering-progress") &&
     one("#engineering-progress").nextElementSibling === one(".progress-dates") && one(".progress-dates").nextElementSibling === one("#engineering-checks") &&
     one("#sources-answer").nextElementSibling === one("#earlier-fold") &&
@@ -785,7 +794,7 @@ export async function checkPage() {
     !/;|:\s|\b(?:but|however|whereas|although|though|while|yet|despite|instead|rather|will|would|soon|forecast|estimated|speed-?up|faster|validat\w*|accepted|released|proven|verified|private|complete[sd]?|completion|history|tasks?|legacy|steward|agent|account|integrated)\b/i
       .test(prcText.replace("no graph credit", "")) &&
     !/\d/.test(prcText.replace("22 Dec 2026, 03:46 UTC", "").replace("Claude Opus 5.5", "").replace("GPT 6.3 Astra", "")) &&
-    document.body.textContent.split("22 Dec 2026").length === 2 &&
+    document.body.textContent.split("22 Dec 2026").length === 3 && text("#engineering-integrals").split("22 Dec 2026").length === 2 &&
     !prc.querySelector("a, img, svg, figure, details, summary, button, input, [tabindex]") && prcProbe === 35 && prcOwn === 35 &&
     prc.offsetWidth === one("#engineering-interfaces").offsetWidth && prc.scrollWidth <= prc.clientWidth &&
     document.documentElement.scrollWidth <= innerWidth && prcStyle.lineHeight === "22px" && prcStyle.marginTop === "16px" &&
@@ -818,8 +827,55 @@ export async function checkPage() {
     readable(one("#progress-notes > summary span")) && notesProbe === 35 && notesOwn === 35 && notesTurned && notesFold.open === notesWere, "Notes label");
   check(!/\b(?:newest|latest|most recent)\b/i.test(all("#progress h2, #progress h3, #progress .pole-scope, #progress summary").map(e => e.textContent).join(" | ")) &&
     !/\bnewest\b/i.test(document.body.textContent), "No label names its own age");
-  const labelSentinel = "V115A_FULL_PASS " + (assertions.length - counted);
-  return {sentinel, labelSentinel, width: innerWidth, height: innerHeight, assertions: counted, labelAssertions: assertions.length - counted, images: images.length,
+  const labelSentinel = "V115A_FULL_PASS " + (assertions.length - counted), labelAssertions = assertions.length - counted;
+  // v116: the dated note on shared quark integrals and their cost on one core to 22 Dec 2026, 16:10 UTC. These checks run after every
+  // guard above and are counted apart. Each holds one rule, so a fault names the rule it breaks: place, scope and date, statements,
+  // timing as the cost of one component, reading.
+  const beforeNote = assertions.length;
+  const itg = one("#engineering-integrals"), itgStyle = getComputedStyle(itg), itgScopes = all("#engineering-integrals .pole-scope");
+  const plain = e => e.textContent.replace(/\s+/g, " ").trim(), itgText = plain(itg);
+  check(foldNotePrecision() && all("#engineering-integrals").length === 1 && itg.parentElement === one("#progress") && !itg.closest("details") &&
+    one("#sources-answer").nextElementSibling === one("#earlier-fold") && one("#engineering-precision").nextElementSibling === one("#engineering-interfaces") &&
+    ["static", "relative"].includes(itgStyle.position) && itgStyle.float === "none" && itgStyle.display === "block" &&
+    one("#earlier-fold").getBoundingClientRect().bottom <= itg.getBoundingClientRect().top &&
+    itg.getBoundingClientRect().bottom <= one("#engineering-precision").getBoundingClientRect().top,
+    "Integrals note between the closed fold and the precision note");
+  check(text("#engineering-integrals-title") === "Shared quark integrals and timing · to 22 Dec 2026, 16:10 UTC" &&
+    one("#engineering-integrals-title time").dateTime === "2026-12-22T16:10Z" && itgScopes.length === 2 &&
+    plain(itgScopes[0]) === plain(one("#engineering-precision .pole-scope")) &&
+    plain(itgScopes[0]) === "Unpublished engineering on invented inputs outside production · independent checks still open · no graph credit · no values shown · no new physical result" &&
+    plain(itgScopes[1]) === "Earlier engineering by Claude Opus 5.5 · this calculation, its review and the reference build by Claude Opus 5.6 · coordination by GPT 6.3 Astra · a model name does not establish correctness" &&
+    !/(?:2[3-9]|3[01]) Dec 2026|22 Dec 2026, (?:1[7-9]|2\d):|22 Dec 2026, 16:(?:1[1-9]|[2-5]\d)/.test(document.body.textContent),
+    "Integrals note scope and date");
+  const itgItems = all("#engineering-integrals-facts li");
+  check(itgItems.map(li => plain(li.querySelector("b"))).join("|") === "Shared integrals.|One core.|Outside comparison.|What must still work." &&
+    ["This still falls short of a signed physical result.", "Three terms of the eleven-term current share one integral calculation, called F0.", "Moving that integration into the complex plane let their grouped result meet accuracy limits fixed in advance at ten invented inputs of moderate energy.", "At five of six inputs of higher energy some or all of its results were withheld.", "A separate reference build of OneLOop, a library of one-loop integrals, used the Symbolica Community algebra package.", "It agreed with the F0 calculation at four invented points for the scalar integrals it supplies.", "Its triangles and box stop at the finite term.", "The next order is still needed for this comparison, since it can feed the finite result when multiplied by a pole.", "This separate build says nothing about what the main code uses.", "The review asked for changes, including to the precision checks.", "One check let a zero pass with a large uncertainty, and a later check stopped it.", "The overall sign and an independent check that the poles cancel remain open.", "Error spreads are estimates, not bounds.", "No new physical output or graph credit follows.", "The diagnostic count and all earlier results, dates and limits are unchanged."]
+      .every(v => itgText.split(v).length === 2) &&
+    !/;|:\s|\b(?:but|however|whereas|although|though|while|yet|despite|instead|rather|will|would|soon|forecast|estimated|speed-?up|faster|validat\w*|accepted|released|proven|verified|private|complete[sd]?|completion|history|tasks?|legacy|steward|agent|account|integrated|newest|latest)\b/i
+      .test(itgText.replace("22 Dec 2026, 16:10 UTC", "")), "Integrals note statements");
+  // Both measured costs stand once, side by side and directly before their two limits. No other sentence of the note holds a number or
+  // names an event or a speed, so neither cost can be read as the time of a full event.
+  const said = itgItems.flatMap(li => plain(li).slice(plain(li.querySelector("b")).length).trim().split(/(?<=\.)\s+(?=[A-Z])/));
+  const costs = ["The reviewed F0 calculation took 4.7 to 5.7 CPU seconds for one test input and peaked at 18 MiB of memory.", "The separate export of exact inputs took 3 to 6 CPU seconds and is excluded, as is compilation."];
+  const limits = ["These are component costs only.", "They give no time for a full event and no basis to extrapolate to one."];
+  const at = said.indexOf(costs[0]);
+  check(at >= 0 && [...costs, ...limits].every((s, i) => said[at + i] === s) &&
+    said.filter(s => /\d/.test(s.replaceAll("F0", ""))).join("|") === costs.join("|") &&
+    said.filter(s => /\bevents?\b|\bspeed|\bfast|\bquick|\brate\b|\bper second\b/i.test(s)).join("|") === limits[1],
+    "Integrals note timing is the cost of one component");
+  let itgOwn = 0, itgProbe = 0;
+  itg.scrollIntoView({block: "center"});
+  { const r = itg.getBoundingClientRect(), y0 = Math.max(r.top, innerHeight * 0.25), y1 = Math.min(r.bottom, innerHeight * 0.75);
+    for (let j = 0; j < 5; j++) for (let i = 0; i < 7; i++) { const h = document.elementFromPoint(r.left + r.width * (i + 0.5) / 7, y0 + (y1 - y0) * (j + 0.5) / 5);
+      itgProbe++; if (h && itg.contains(h) && !h.closest("a, button, summary")) itgOwn++; } }
+  window.scrollTo(0, 0);
+  check([one("#engineering-integrals-title"), ...itgItems, ...itgScopes].every(readable) && itgProbe === 35 && itgOwn === 35 &&
+    !itg.querySelector("a, img, svg, figure, details, summary, button, input, [tabindex]") &&
+    itg.offsetWidth === one("#engineering-precision").offsetWidth && itg.scrollWidth <= itg.clientWidth && document.documentElement.scrollWidth <= innerWidth &&
+    itgStyle.lineHeight === "22px" && itgStyle.marginTop === "16px" && Number.isInteger(itg.getBoundingClientRect().height), "Integrals note reading");
+  const integralsSentinel = "V116_FULL_PASS " + (assertions.length - beforeNote);
+  return {sentinel, labelSentinel, integralsSentinel, width: innerWidth, height: innerHeight, assertions: counted, labelAssertions,
+    integralsAssertions: assertions.length - beforeNote, images: images.length,
     overflow: document.documentElement.scrollWidth - innerWidth, alerts: all('[role="alert"]:not([hidden])').length,
     foldGuard, leadTaps: taps.map(t => ({href: t.href, lines: t.lines, points: t.points, own: t.own}))};
 }
@@ -833,7 +889,14 @@ if (typeof document === "undefined") {
     const {createHash} = await import("node:crypto");
     const {runInNewContext} = await import("node:vm");
     const read = path => readFileSync(new URL("../" + path, import.meta.url));
-    const pageV115 = read("index.html").toString();
+    const pageV116 = read("index.html").toString();
+    // v116: the v115a page is rebuilt from the current page by removing exactly the one note on shared quark integrals, proven below by
+    // the digest of its bytes. Every v115a and older static check reads those bytes. The note is checked at the end.
+    const v116Re = /(          <\/details>\n)(          <section class="pole-check" id="engineering-integrals" aria-labelledby="engineering-integrals-title">\n[\s\S]*?\n          <\/section>\n)(          <section class="pole-check" id="engineering-precision" )/;
+    const v116Match = pageV116.match(v116Re);
+    assert.ok(v116Match && pageV116.split('id="engineering-integrals"').length === 2);
+    const pageV115 = pageV116.replace(v116Re, (_m, a, _s, c) => a + c);
+    assert.equal(createHash("sha256").update(pageV115).digest("hex"), "2f0129eda30529957600fdaaeb1b4151b586b00bb104a2473572a95b9e0012fb");
     // v115a: two labels that named their own age are corrected on the page, "Engineering note" and "Notes on the checks", each with
     // its date unchanged. Every static check below reads the corrected text. The recorded digest of an older page is compared with
     // exactly these two older labels put back. A page that still shows an older label, or repeats a corrected one, has no digest.
@@ -1434,6 +1497,34 @@ if (typeof document === "undefined") {
       pageV115.split('<details class="progress-more" id="progress-notes">\n            <summary>Notes on the checks <span>· to 20 Dec 2026, 06:35 UTC</span></summary>\n').length === 2 &&
       datedLabels.every(([, label]) => pageV115.split(label).length === 2) && !/\b(?:newest|latest|most recent)\b/i.test(pageV115));
     for (const [stale, label] of datedLabels) assert.equal(publishedDigest(pageV115.replace(label, stale)), "");
+    // v116: one note between the closed fold and the 03:46 UTC note, with the scope line of that note, its own date and nothing dated
+    // later, the date row untouched, no link or fold inside and whole-pixel lines. Its two costs stand together directly before the
+    // sentences that limit them to one component.
+    const v116Section = v116Match[2];
+    const v116Costs = "The reviewed F0 calculation took 4.7 to 5.7 CPU seconds for one test input and peaked at 18 MiB of memory. The separate export of exact inputs took 3 to 6 CPU seconds and is excluded, as is compilation. These are component costs only. They give no time for a full event and no basis to extrapolate to one.";
+    const v116Faults = html => {
+      const m = html.match(v116Re), faults = [];
+      if (!html.includes('id="engineering-integrals"')) return ["missing"];
+      if (!m) return ["chain"];
+      const rest = m[2].replace("22 Dec 2026, 16:10 UTC</time>", "").replace('datetime="2026-12-22T16:10Z"', "").replace("Opus 5.5", "").replace("Opus 5.6", "").replace("GPT 6.3", "").replace(/<\/?h3[^>]*>/g, "");
+      if (m[2].split("            <p class=\"pole-scope\">Unpublished engineering on invented inputs outside production · independent checks still open · no graph credit · no values shown · no new physical result</p>\n").length !== 2) faults.push("scope");
+      if (m[2].split("</b> " + v116Costs + "</li>").length !== 2 || /\d/.test(rest.replace(v116Costs, "").replaceAll("F0", "")) || /\bevents?\b|\bspeed/i.test(rest.replace(v116Costs, ""))) faults.push("timing");
+      return faults;
+    };
+    assert.deepEqual(v116Faults(pageV116), []);
+    assert.ok(pageV116.length === pageV115.length + v116Section.length && pageV116.split("22 Dec 2026, 16:10 UTC").length === 2 && pageV116.split('<time datetime="2026-12-22T16:10Z">').length === 2 &&
+      pageV116.split("22 Dec 2026").length === 3 && !/(?:2[3-9]|3[01]) Dec 2026|22 Dec 2026, (?:1[7-9]|2\d):|22 Dec 2026, 16:(?:1[1-9]|[2-5]\d)/.test(pageV116) &&
+      pageV116.split("Claude Opus 5.6").length === pageV115.split("Claude Opus 5.6").length + 1 && !/\b(?:newest|latest|most recent)\b/i.test(pageV116) &&
+      pageV116.split('<p class="progress-dates">')[1].split("</p>")[0] === pageV115.split('<p class="progress-dates">')[1].split("</p>")[0] &&
+      new Set([...pageV116.matchAll(/ id="([^"]+)"/g)].map(m => m[1])).size === [...pageV116.matchAll(/ id="([^"]+)"/g)].length &&
+      !/https?:\/\//.test(pageV116) && !/<a |<img|<svg|<details|<summary|<button|<input|tabindex|hidden|style=/.test(v116Section));
+    assert.ok(css.split("#engineering-precision, #engineering-precision * { line-height: 22px; }\n#engineering-integrals, #engineering-integrals * { line-height: 22px; }").length === 2 && css.split("#engineering-integrals").length === 3);
+    // Each fault is named by its own rule: no note, a stray sibling on either side, an older scope line, a cost told as the time of a full event.
+    const stray = '          <p class="progress-lead">Stray.</p>\n';
+    assert.deepEqual([pageV115, pageV116.replace(v116Section, stray + v116Section), pageV116.replace(v116Section, v116Section + stray),
+      pageV116.replace("outside production · independent checks still open", "· independent checks still needed"),
+      pageV116.replace("for one test input and", "for one full event and"), pageV116.replace("These are component costs only.", "This is the speed of a full event.")].map(v116Faults),
+      [["missing"], ["chain"], ["chain"], ["scope"], ["timing"], ["timing"]]);
     console.log(JSON.stringify({offline: true, elements: ids.length, themes: choices, browser: "use --browser-script on a loaded page"}));
   }
 }

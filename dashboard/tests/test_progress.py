@@ -102,7 +102,7 @@ class Sections(HTMLParser):
 class EngineeringProgress(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.html = v112_without(v113_without(v114_without(v115_without((ROOT / "index.html").read_text()))))
+        cls.html = v112_without(v113_without(v114_without(v115_without(v116_without((ROOT / "index.html").read_text())))))
         cls.page = Sections(["progress", "progress-jump", "progress-notes", "engineering-timing",
                              "reduction-example", "solver-example", "fresh-title", "fixed-title",
                              "joined-timing", "solver-followup", "progress-figure"])
@@ -603,7 +603,7 @@ class StaleV99Guard(unittest.TestCase):
 
     @classmethod
     def setUpClass(cls):
-        cls.html = v112_without(v113_without(v114_without(v115_without((ROOT / "index.html").read_text()))))
+        cls.html = v112_without(v113_without(v114_without(v115_without(v116_without((ROOT / "index.html").read_text())))))
         ids = ["progress", "progress-jump", "progress-steps", "progress-limits", "shifted-poles", "corrected-poles",
                "offline-check", "offline-check-title", "offline-check-facts", "offline-check-conditions", "offline-link",
                "corrected-link", "engineering-summary", "engineering-summary-facts", "engineering-update",
@@ -877,7 +877,7 @@ class StaleV95Guard(unittest.TestCase):
 
     @classmethod
     def setUpClass(cls):
-        cls.html = v112_without(v113_without(v114_without(v115_without((ROOT / "index.html").read_text()))))
+        cls.html = v112_without(v113_without(v114_without(v115_without(v116_without((ROOT / "index.html").read_text())))))
         cls.css = (ROOT / "dashboard.css").read_text()
         page = Sections(["progress", "progress-jump", "progress-notes", "progress-steps", "progress-limits",
                          "triangle-poles", "triangle-poles-title", "triangle-poles-facts", "triangle-poles-conditions",
@@ -1028,7 +1028,7 @@ class StaleV96Guard(unittest.TestCase):
 
     @classmethod
     def setUpClass(cls):
-        cls.html = v112_without(v113_without(v114_without(v115_without((ROOT / "index.html").read_text()))))
+        cls.html = v112_without(v113_without(v114_without(v115_without(v116_without((ROOT / "index.html").read_text())))))
         cls.css = (ROOT / "dashboard.css").read_text()
         ids = ["progress", "progress-jump", "progress-steps", "progress-limits", "progress-notes", "grouping-correction",
                "grouping-correction-title", "grouping-correction-facts", "triangle-poles", "triangle-poles-facts",
@@ -1400,7 +1400,7 @@ class StaleV98Guard(unittest.TestCase):
 
     @classmethod
     def setUpClass(cls):
-        cls.html = v112_without(v113_without(v114_without(v115_without((ROOT / "index.html").read_text()))))
+        cls.html = v112_without(v113_without(v114_without(v115_without(v116_without((ROOT / "index.html").read_text())))))
         cls.css = (ROOT / "dashboard.css").read_text()
         ids = ["progress", "progress-jump", "progress-steps", "progress-limits", "grouping-correction-facts", "triangle-poles",
                "shifted-poles", "shifted-poles-review", "corrected-poles", "corrected-poles-title", "corrected-poles-facts",
@@ -1624,7 +1624,7 @@ class StaleV100Guard(unittest.TestCase):
 
     @classmethod
     def setUpClass(cls):
-        cls.html = v112_without(v113_without(v114_without(v115_without((ROOT / "index.html").read_text()))))
+        cls.html = v112_without(v113_without(v114_without(v115_without(v116_without((ROOT / "index.html").read_text())))))
         ids = ["progress", "progress-jump", "progress-steps", "progress-limits", "offline-check", "offline-check-later",
                "engineering-summary", "engineering-update", "implementation-checks", "implementation-checks-title",
                "triangle-comparisons", "triangle-comparisons-facts", "implementation-state", "implementation-next",
@@ -1925,7 +1925,7 @@ class StaleV101Guard(unittest.TestCase):
 
     @classmethod
     def setUpClass(cls):
-        cls.html = v112_without(v113_without(v114_without(v115_without((ROOT / "index.html").read_text()))))
+        cls.html = v112_without(v113_without(v114_without(v115_without(v116_without((ROOT / "index.html").read_text())))))
         page = Sections(V102_IDS)
         page.feed(cls.html)
         cls.order, cls.attrs, cls.t = page.order, page.attrs, {k: page.joined(k) for k in V102_IDS}
@@ -2231,7 +2231,7 @@ class StaleV102Guard(unittest.TestCase):
 
     @classmethod
     def setUpClass(cls):
-        cls.html = v112_without(v113_without(v114_without(v115_without((ROOT / "index.html").read_text()))))
+        cls.html = v112_without(v113_without(v114_without(v115_without(v116_without((ROOT / "index.html").read_text())))))
         page = Sections(V103_IDS)
         page.feed(cls.html)
         cls.order, cls.attrs, cls.t = page.order, page.attrs, {k: page.joined(k) for k in V103_IDS}
@@ -2518,7 +2518,7 @@ class StaleV103Guard(unittest.TestCase):
 
     @classmethod
     def setUpClass(cls):
-        cls.html = v112_without(v113_without(v114_without(v115_without((ROOT / "index.html").read_text()))))
+        cls.html = v112_without(v113_without(v114_without(v115_without(v116_without((ROOT / "index.html").read_text())))))
 
     def test_page_meets_every_v104_condition(self):
         self.assertEqual(v104_problems(self.html), [])
@@ -2789,7 +2789,7 @@ class StaleV104Guard(unittest.TestCase):
 
     @classmethod
     def setUpClass(cls):
-        cls.html = v112_without(v113_without(v114_without(v115_without((ROOT / "index.html").read_text()))))
+        cls.html = v112_without(v113_without(v114_without(v115_without(v116_without((ROOT / "index.html").read_text())))))
 
     def test_page_meets_every_v105_condition(self):
         self.assertEqual(v105_problems(self.html), [])
@@ -2998,7 +2998,7 @@ class StaleV105Guard(unittest.TestCase):
 
     @classmethod
     def setUpClass(cls):
-        cls.html = v107_without(v112_without(v113_without(v114_without(v115_without((ROOT / "index.html").read_text())))))
+        cls.html = v107_without(v112_without(v113_without(v114_without(v115_without(v116_without((ROOT / "index.html").read_text()))))))
 
     def test_page_meets_every_v106_condition(self):
         self.assertEqual(v106_problems(self.html), [])
@@ -3203,7 +3203,7 @@ class StaleV106Guard(unittest.TestCase):
 
     @classmethod
     def setUpClass(cls):
-        cls.html = v108_without(v112_without(v113_without(v114_without(v115_without((ROOT / "index.html").read_text())))))
+        cls.html = v108_without(v112_without(v113_without(v114_without(v115_without(v116_without((ROOT / "index.html").read_text()))))))
         cls.css = (ROOT / "dashboard.css").read_text()
 
     def test_page_meets_every_v107_condition(self):
@@ -3346,7 +3346,7 @@ class StaleV107Guard(unittest.TestCase):
 
     @classmethod
     def setUpClass(cls):
-        cls.html = v109_without(v112_without(v113_without(v114_without(v115_without((ROOT / "index.html").read_text())))))
+        cls.html = v109_without(v112_without(v113_without(v114_without(v115_without(v116_without((ROOT / "index.html").read_text()))))))
         cls.lead = re.search(V108_LEAD_RE, cls.html, re.S).group(0)
 
     def test_page_meets_every_v108_condition(self):
@@ -3430,7 +3430,7 @@ class StaleV108Guard(unittest.TestCase):
 
     @classmethod
     def setUpClass(cls):
-        cls.html = v112_without(v113_without(v114_without(v115_without((ROOT / "index.html").read_text()))))
+        cls.html = v112_without(v113_without(v114_without(v115_without(v116_without((ROOT / "index.html").read_text())))))
         cls.css = (ROOT / "dashboard.css").read_text()
 
     def test_page_meets_every_v109_condition(self):
@@ -3617,7 +3617,7 @@ class StaleV111Guard(unittest.TestCase):
 
     @classmethod
     def setUpClass(cls):
-        cls.html = v113_without(v114_without(v115_without((ROOT / "index.html").read_text())))
+        cls.html = v113_without(v114_without(v115_without(v116_without((ROOT / "index.html").read_text()))))
         cls.section = V112_RE.search(cls.html).group(2)
 
     def test_page_meets_every_v112_condition(self):
@@ -3797,7 +3797,7 @@ class StaleV112Guard(unittest.TestCase):
 
     @classmethod
     def setUpClass(cls):
-        cls.html = v114_without(v115_without((ROOT / "index.html").read_text()))
+        cls.html = v114_without(v115_without(v116_without((ROOT / "index.html").read_text())))
         found = V113_RE.search(cls.html)
         cls.section = found.group(2) if found else ""
 
@@ -3970,7 +3970,7 @@ class StaleV113Guard(unittest.TestCase):
 
     @classmethod
     def setUpClass(cls):
-        cls.html = v115_without((ROOT / "index.html").read_text())
+        cls.html = v115_without(v116_without((ROOT / "index.html").read_text()))
         found = V114_RE.search(cls.html)
         cls.section = found.group(2) if found else ""
 
@@ -4138,7 +4138,7 @@ class StaleV114Guard(unittest.TestCase):
 
     @classmethod
     def setUpClass(cls):
-        cls.html = (ROOT / "index.html").read_text()
+        cls.html = v116_without((ROOT / "index.html").read_text())
         found = V115_RE.search(cls.html)
         cls.section = found.group(2) if found else ""
 
@@ -4248,7 +4248,7 @@ class StaleV115Guard(unittest.TestCase):
 
     @classmethod
     def setUpClass(cls):
-        cls.html = cls.v115 = (ROOT / "index.html").read_text()
+        cls.html = cls.v115 = v116_without((ROOT / "index.html").read_text())
         for stale, label in V115A_LABELS:
             cls.v115 = cls.v115.replace(label, stale, 1)
 
@@ -4304,3 +4304,209 @@ class StaleV115Guard(unittest.TestCase):
             self.assertEqual(self.html.count(old), 1, old)
             self.assertIn("notes label or date", v115a_problems(self.html.replace(old, new, 1)), new)
         self.assertIn("note label, date or scope", v115a_problems(self.html.replace(V113_TIME, V115_TIME, 1)))
+
+
+# v116: one dated note on shared quark integrals and their cost on one core to 22 Dec 2026, 16:10 UTC stands directly after the closed fold
+# of the earlier answers and directly before the 03:46 UTC precision note. The v115a page is rebuilt exactly by removing it, and every older
+# guard reads that rebuild. The one amended adjacency is the stricter chain of fold, new note and precision note.
+V115A_INDEX_SHA256 = "2f0129eda30529957600fdaaeb1b4151b586b00bb104a2473572a95b9e0012fb"
+V116_RE = re.compile(r'(          </details>\n)(          <section class="pole-check" id="engineering-integrals" '
+                     r'aria-labelledby="engineering-integrals-title">\n.*?\n          </section>\n)(          <section class="pole-check" id="engineering-precision" )', re.S)
+V116_TITLE = "Shared quark integrals and timing · to 22 Dec 2026, 16:10 UTC"
+V116_STAMP = "22 Dec 2026, 16:10 UTC"
+V116_TIME = '<time datetime="2026-12-22T16:10Z">' + V116_STAMP + "</time>"
+V116_CSS = "#engineering-integrals, #engineering-integrals * { line-height: 22px; }"
+V116_ATTRIBUTION = "Earlier engineering by Claude Opus 5.5 · this calculation, its review and the reference build by Claude Opus 5.6 · coordination by GPT 6.3 Astra · a model name does not establish correctness"
+V116_LABELS = ["Shared integrals.", "One core.", "Outside comparison.", "What must still work."]
+V116_STATEMENTS = (
+    "This still falls short of a signed physical result.",
+    "Three terms of the eleven-term current share one integral calculation, called F0.",
+    "Moving that integration into the complex plane let their grouped result meet accuracy limits fixed in advance at ten invented inputs of moderate energy.",
+    "At five of six inputs of higher energy some or all of its results were withheld.",
+    "A separate reference build of OneLOop, a library of one-loop integrals, used the Symbolica Community algebra package.",
+    "It agreed with the F0 calculation at four invented points for the scalar integrals it supplies.",
+    "Its triangles and box stop at the finite term.",
+    "The next order is still needed for this comparison, since it can feed the finite result when multiplied by a pole.",
+    "This separate build says nothing about what the main code uses.",
+    "The review asked for changes, including to the precision checks.",
+    "One check let a zero pass with a large uncertainty, and a later check stopped it.",
+    "The overall sign and an independent check that the poles cancel remain open.",
+    "Error spreads are estimates, not bounds.",
+    "No new physical output or graph credit follows.",
+    "The diagnostic count and all earlier results, dates and limits are unchanged.",
+)
+# The two measured costs and the two sentences that limit them to one component.
+V116_COSTS = (
+    "The reviewed F0 calculation took 4.7 to 5.7 CPU seconds for one test input and peaked at 18 MiB of memory.",
+    "The separate export of exact inputs took 3 to 6 CPU seconds and is excluded, as is compilation.",
+)
+V116_LIMITS = (
+    "These are component costs only.",
+    "They give no time for a full event and no basis to extrapolate to one.",
+)
+V116_CORE = V116_LABELS[1]
+
+
+def v116_without(html):
+    """Rebuild the v115a page exactly by removing the one note on shared quark integrals."""
+    return V116_RE.sub(lambda m: m.group(1) + m.group(3), html, count=1)
+
+
+def v116_items(section):
+    """Label and sentences of each item."""
+    return [(label, re.split(r"(?<=\.)\s+(?=[A-Z])", body)) for label, body in re.findall(r"<li><b>([^<]*)</b> (.*?)</li>", section)]
+
+
+def v116_timing_holds(section):
+    """The item on one core holds both costs, side by side and directly before their two limits, and nothing else. No sentence of another
+    item holds a number or names an event or a speed, so neither cost can be read as the time of a full event."""
+    items = v116_items(section)
+    others = [s for label, said in items if label != V116_CORE for s in said]
+    return ([said for label, said in items if label == V116_CORE] == [list(V116_COSTS + V116_LIMITS)]
+            and not [s for s in others if re.search(r"\d", s.replace("F0", "")) or re.search(r"(?i)\bevents?\b|\bspeed|\bfast|\bquick|\brate\b|\bper second\b", s)])
+
+
+def v116_problems(html):
+    """Name every rule of the note that a page breaks, so a test can ask for the intended one."""
+    if html.count('id="engineering-integrals"') == 0:
+        return ["missing note"]
+    found = V116_RE.findall(html)
+    if len(found) != 1 or html.count('id="engineering-integrals"') != 1:
+        return ["chain"]
+    bad, section, old = [], found[0][1], v116_without(html)
+    text = v106_plain(section)
+    if hashlib.sha256(old.encode("utf-8")).hexdigest() != V115A_INDEX_SHA256 or v115a_problems(old):
+        bad.append("v115a page not restored exactly")
+    if v108_folds_around(html, 'id="engineering-integrals"') != 0 or re.search(r"<details|<summary|hidden|style=", section):
+        bad.append("inside a fold")
+    head = re.search(r'<h3 id="engineering-integrals-title">(.*?)</h3>', section, re.S)
+    if not head or v106_plain(head.group(1)) != V116_TITLE or section.count(V116_TIME) != 1 or html.count(V116_STAMP) != 1 or \
+            html.count("22 Dec 2026") != old.count("22 Dec 2026") + 1 or \
+            re.search(r"\b(?:2[3-9]|3[01]) Dec 2026\b|22 Dec 2026, (?:1[7-9]|2\d):|22 Dec 2026, 16:(?:1[1-9]|[2-5]\d)", html):
+        bad.append("date")
+    if html.split('class="progress-dates"', 1)[1].split("</p>", 1)[0] != old.split('class="progress-dates"', 1)[1].split("</p>", 1)[0]:
+        bad.append("date row changed")
+    # The scope line is exactly the one of the previous note.
+    if section.count('<p class="pole-scope">' + V115_SCOPE + "</p>") != 1:
+        bad.append("scope")
+    if section.count('<p class="pole-scope">' + V116_ATTRIBUTION + "</p>") != 1 or section.count('class="pole-scope"') != 2 or \
+            html.count("Claude Opus 5.6") != old.count("Claude Opus 5.6") + 1:
+        bad.append("attribution")
+    if re.findall(r"<li><b>(.*?)</b> ", section) != V116_LABELS or section.count("<li>") != len(V116_LABELS) or \
+            section.count('<ul class="pole-facts" id="engineering-integrals-facts">') != 1:
+        bad.append("items")
+    if [s for label, said in v116_items(section) if label != V116_CORE for s in said] != list(V116_STATEMENTS):
+        bad.append("statement")
+    if not v116_timing_holds(section):
+        bad.append("timing")
+    plain = text.replace("no graph credit", "", 1).replace("graph credit", "", 1)
+    if ";" in text or re.search(r":\s", text) or re.search(V112_BANNED, plain) or re.search(V115A_AGE, text) or re.search(r"\bnot\b[^.]*\bbut\b", text):
+        bad.append("wording")
+    if re.search(V112_CODES, text) or re.search(r"\d\s*%|percent|×", text):
+        bad.append("codes")
+    if len(text) > 3000 or re.search(r"<a |<img|<svg|<figure|<button|<input|tabindex", section):
+        bad.append("length or extras")
+    return bad
+
+
+class StaleV115AGuard(unittest.TestCase):
+    """Fail on the v115a page, which has no dated note on shared quark integrals, and pass on the page with one compact qualified note
+    directly between the closed fold and the 03:46 UTC precision note."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.html = (ROOT / "index.html").read_text()
+        found = V116_RE.search(cls.html)
+        cls.section = found.group(2) if found else ""
+
+    def changed(self, old, new):
+        """The page with one exact change inside the note."""
+        self.assertEqual(self.section.count(old), 1, old)
+        return self.html.replace(self.section, self.section.replace(old, new, 1), 1)
+
+    def test_page_meets_every_v116_condition(self):
+        self.assertEqual(v116_problems(self.html), [])
+
+    def test_exact_reversal_restores_the_v115a_and_older_bytes(self):
+        old = v116_without(self.html)
+        self.assertEqual(hashlib.sha256(old.encode("utf-8")).hexdigest(), V115A_INDEX_SHA256)
+        self.assertEqual(self.html.replace(self.section, "", 1), old)
+        self.assertEqual(len(self.html) - len(old), len(self.section))
+        self.assertEqual(v116_without(old), old)
+        self.assertEqual(published_sha256(old), V115_INDEX_SHA256)
+        self.assertEqual(published_sha256(v115_without(old)), V114_INDEX_SHA256)
+        self.assertEqual((v115a_problems(old), v115_problems(old), v114_problems(v115_without(old))), ([], [], []))
+
+    def test_page_without_the_note_fails(self):
+        self.assertEqual(v116_problems(v116_without(self.html)), ["missing note"])
+
+    def test_chain_closed_fold_note_and_precision_note(self):
+        base, stray = v116_without(self.html), '          <p class="progress-lead">Stray.</p>\n'
+        fold, ifc = '          <details class="progress-earlier-fold" id="earlier-fold">', '          <section class="pole-check" id="engineering-interfaces" '
+        pages = (self.html.replace(self.section, stray + self.section, 1), self.html.replace(self.section, self.section + stray, 1),
+                 self.html.replace(self.section, self.section + self.section, 1), base.replace(fold, self.section + fold, 1),
+                 base.replace(ifc, self.section + ifc, 1), base.replace("          </div>\n          </details>\n", "          </div>\n" + self.section + "          </details>\n", 1))
+        for page in pages:
+            self.assertNotIn(page, (self.html, base))
+            self.assertEqual(v116_problems(page), ["chain"])
+        # The rebuilt older pages keep their own chain, so the fold stands directly before the precision note on them alone.
+        direct = '          </details>\n          <section class="pole-check" id="engineering-precision" '
+        self.assertEqual((base.count(direct), self.html.count(direct)), (1, 0))
+
+    def test_stale_scope_fails(self):
+        parts = V115_SCOPE.split(" · ")
+        for line in ([" · ".join(parts[:i] + parts[i + 1:]) for i in range(len(parts))]
+                     + ["Unpublished tests on invented inputs · independent checks still needed · no graph credit · no values shown"]):
+            self.assertEqual(v116_problems(self.changed(V115_SCOPE, line)), ["scope"], line)
+
+    def test_timing_told_as_a_full_event_fails(self):
+        for old, new in (("for one test input and", "for one full event and"),
+                         ("These are component costs only.", "This is the speed of a full event."),
+                         ("They give no time for a full event and no basis to extrapolate to one.", "They give the time for a full event."),
+                         (" and is excluded, as is compilation.", " and is included."),
+                         ("4.7 to 5.7 CPU seconds", "8 to 12 CPU seconds"),
+                         (" ".join(V116_LIMITS), V116_LIMITS[0])):
+            self.assertEqual(v116_problems(self.changed(old, new)), ["timing"], new)
+        moved = self.changed(" " + " ".join(V116_LIMITS), "").replace("<b>Outside comparison.</b> ", "<b>Outside comparison.</b> " + " ".join(V116_LIMITS) + " ", 1)
+        self.assertIn("timing", v116_problems(moved))
+
+    def test_each_statement_is_required(self):
+        for sentence in V116_STATEMENTS:
+            self.assertEqual(self.section.count(sentence), 1, sentence)
+            self.assertIn("statement", v116_problems(self.changed(sentence, "")), sentence)
+        for old, new in (("some or all of its results were withheld.", "all of its results were kept."),
+                         ("This still falls short of a signed physical result.", "This gives a signed physical result."),
+                         ("Its triangles and box stop at the finite term.", "Its triangles and box reach every order."),
+                         ("remain open.", "are settled."), ("at four invented points", "at ten invented points"),
+                         ("at ten invented inputs of moderate energy", "at every energy")):
+            self.assertEqual(v116_problems(self.changed(old, new)), ["statement"], new)
+
+    def test_dates_labels_and_attribution(self):
+        self.assertIn("date", v116_problems(self.changed(V116_STAMP + "</time>", "22 Dec 2026, 17:10 UTC</time>")))
+        self.assertIn("date", v116_problems(self.changed('datetime="2026-12-22T16:10Z"', 'datetime="2026-12-22T16:40Z"')))
+        self.assertEqual(v116_problems(self.changed("this calculation, its review and the reference build by Claude Opus 5.6 · ", "")), ["attribution"])
+        self.assertEqual(v116_problems(self.changed(" · a model name does not establish correctness", "")), ["attribution"])
+        dated = self.html.replace('<p class="progress-dates">', '<p class="progress-dates"><span>Integrals · ' + V116_STAMP + "</span>", 1)
+        self.assertTrue({"v115a page not restored exactly", "date"} <= set(v116_problems(dated)))
+        # Either corrected label of v115a turned back, or its date changed, breaks the exact rebuild and is named by the v115a rule.
+        for stale, label in V115A_LABELS:
+            page = self.html.replace(label, stale, 1)
+            self.assertEqual(v116_problems(page), ["v115a page not restored exactly"])
+            self.assertIn("stale label", v115a_problems(v116_without(page)))
+        page = self.html.replace("<span>· to 20 Dec 2026, 06:35 UTC</span></summary>", "<span>· to 21 Dec 2026, 06:35 UTC</span></summary>", 1)
+        self.assertEqual(v116_problems(page), ["v115a page not restored exactly"])
+        self.assertIn("notes label or date", v115a_problems(v116_without(page)))
+
+    def test_wording_and_extras_fail(self):
+        for old, new, rule in (("No new physical output or graph credit follows.", "No new physical output or graph credit follows; none is planned.", "wording"),
+                               ("The review asked for changes,", "The latest review asked for changes,", "wording"),
+                               ("The review asked for changes,", "Task cq60 asked for changes,", "codes"),
+                               ("called F0.", 'called <a href="#sources">F0</a>.', "length or extras"),
+                               ('<ul class="pole-facts" id="engineering-integrals-facts">', '<ul class="pole-facts" hidden id="engineering-integrals-facts">', "inside a fold")):
+            self.assertIn(rule, v116_problems(self.changed(old, new)), new)
+
+    def test_whole_pixel_lines_keep_later_anchor_offsets(self):
+        css = (ROOT / "dashboard.css").read_text()
+        self.assertEqual((css.count(V116_CSS), css.count("#engineering-integrals"), css.count(V115_CSS + "\n" + V116_CSS + "\n")), (1, 2, 1))
+        self.assertNotRegex(V116_CSS, r"#[0-9a-fA-F]{3,8}\b|rgb\(|font-size|position|display")
+        self.assertEqual(css.replace(V116_CSS + "\n", "", 1).count("#engineering-integrals"), 0)
