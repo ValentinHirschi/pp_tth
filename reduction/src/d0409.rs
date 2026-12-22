@@ -510,7 +510,7 @@ pub fn campaign(numerator_json: &str) -> Result<(Value, Value, Value), String> {
         "physical_isp_targets":audited,"metric":"+---","external_basis":["incoming p1","incoming p2","outgoing t","outgoing tb"],
         "mt_squared":1,"line_order":"Native edge 5 through edge 12 with q^2-m^2, followed by 2l.p2, 2l.t, 2l.tb.",
         "loop_scalar_basis":SCALAR_NAMES,"linear_coordinate_map":map,"linear_coordinate_determinant":det,"rustred_source":compact,
-        "rustred_git":"af92d53d7db0a6c53e1b14c98bbce10569c8edd4","symbolica_git":"394f6e16d97823ac3920e95a5537741a26622dcd"});
+        "rustred_git":crate::checkpoint::RUSTRED_REV,"symbolica_git":crate::SYMBOLICA_REV});
     let fixture = json!({"schema":"pp-tth.d0409.sparse-ibp.v1","signed_provenance":signed,"prime":PRIME,"dimension":D,"physical_point":input.physical_point,
         "coordinate_order":VARIABLES,"coordinate_residues":s.point,"columns":cols,"rows":export,"row_seed_and_operator":rowids,
         "operator_order":"ordinal = 2 * contraction_index + differentiated_loop; contractions [k,l,p1,p2,t,tb]; derivatives [k,l]",

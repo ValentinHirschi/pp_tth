@@ -23,7 +23,7 @@ pub const EXIT_RESUME: i32 = 75;
 /// Exit status when a checkpoint exists but belongs to other inputs (sysexits EX_DATAERR).
 pub const EXIT_INPUT_MISMATCH: i32 = 65;
 /// RustRed revision this crate is pinned to (Cargo.toml); part of every input hash.
-pub const RUSTRED_REV: &str = "af92d53d7db0a6c53e1b14c98bbce10569c8edd4";
+pub const RUSTRED_REV: &str = "e2ceeafd82a229bad782b58938d5c75f50198ef8";
 
 static SIGNAL: AtomicI32 = AtomicI32::new(0);
 static PHASE: AtomicU8 = AtomicU8::new(0);
@@ -155,11 +155,16 @@ pub fn blake3_hex(bytes: &[u8]) -> String {
     blake3::hash(bytes).to_hex().to_string()
 }
 
-/// Binding of a run to its inputs: blake3 over labelled parts (manifest bytes, settings, solver version).
+/// Binding of a run to its inputs: blake3 over the linked Symbolica revision and labelled parts (manifest bytes,
+/// settings, solver version).
 pub fn input_hash(parts: &[(&str, &[u8])]) -> String {
+    bound_hash(crate::SYMBOLICA_REV, parts)
+}
+
+fn bound_hash(kernel: &str, parts: &[(&str, &[u8])]) -> String {
     let mut h = blake3::Hasher::new();
-    h.update(b"pp-tth-checkpoint-input-v1\0");
-    for (k, v) in parts {
+    h.update(b"pp-tth-checkpoint-input-v2\0");
+    for (k, v) in std::iter::once(&("symbolica", kernel.as_bytes())).chain(parts) {
         h.update(&(k.len() as u64).to_le_bytes());
         h.update(k.as_bytes());
         h.update(&(v.len() as u64).to_le_bytes());
@@ -265,4 +270,16 @@ pub fn mem_kib(key: &str) -> u64 {
         .ok()
         .and_then(|s| s.lines().find(|l| l.starts_with(key)).and_then(|l| l.split_whitespace().nth(1)?.parse().ok()))
         .unwrap_or(0)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn a_kernel_move_changes_the_input_hash() {
+        let parts: &[(&str, &[u8])] = &[("manifest", b"{}")];
+        assert_eq!(input_hash(parts), bound_hash(crate::SYMBOLICA_REV, parts));
+        assert_ne!(input_hash(parts), bound_hash("another revision", parts));
+    }
 }

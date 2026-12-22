@@ -125,7 +125,7 @@ checksum = "776dfebd015e2d8732c684a2c71003674ccb49457b539b9e82151ba38e96dd7c"
 name = "c0p1"
 version = "0.1.0"
 dependencies = [
- "numerica 3.0.1",
+ "numerica",
 ]
 
 [[package]]
@@ -290,11 +290,11 @@ dependencies = [
 [[package]]
 name = "graphica"
 version = "3.0.1"
-source = "git+https://github.com/symbolica-dev/symbolica?rev=394f6e16d97823ac3920e95a5537741a26622dcd#394f6e16d97823ac3920e95a5537741a26622dcd"
+source = "git+https://github.com/symbolica-dev/symbolica?rev=b03bee306b8374b6be81ad4c18dd3bb980bd1586#b03bee306b8374b6be81ad4c18dd3bb980bd1586"
 dependencies = [
  "ahash",
  "dyn-clone",
- "numerica 3.0.1",
+ "numerica",
 ]
 
 [[package]]
@@ -370,14 +370,14 @@ version = "0.1.0"
 dependencies = [
  "c0p1",
  "m8hpc",
- "numerica 3.0.1",
+ "numerica",
 ]
 
 [[package]]
 name = "m8hpc"
 version = "0.1.0"
 dependencies = [
- "numerica 3.0.1",
+ "numerica",
 ]
 
 [[package]]
@@ -444,29 +444,8 @@ dependencies = [
 
 [[package]]
 name = "numerica"
-version = "3.0.1"
-source = "git+https://github.com/symbolica-dev/symbolica?rev=394f6e16d97823ac3920e95a5537741a26622dcd#394f6e16d97823ac3920e95a5537741a26622dcd"
-dependencies = [
- "ahash",
- "colored",
- "dyn-clone",
- "gmp-mpfr-sys",
- "itertools",
- "num-traits",
- "rand",
- "rand_core",
- "rayon",
- "rug",
- "simba",
- "smallvec",
- "wide 1.7.1",
- "xprec",
-]
-
-[[package]]
-name = "numerica"
-version = "3.0.2"
-source = "git+https://github.com/symbolica-dev/symbolica?rev=4b15efef7baa286e41eddf02f72b1088eed0a26b#4b15efef7baa286e41eddf02f72b1088eed0a26b"
+version = "3.1.0"
+source = "git+https://github.com/symbolica-dev/symbolica?rev=b03bee306b8374b6be81ad4c18dd3bb980bd1586#b03bee306b8374b6be81ad4c18dd3bb980bd1586"
 dependencies = [
  "ahash",
  "colored",
@@ -530,7 +509,7 @@ dependencies = [
 name = "qqlive-core"
 version = "0.1.0"
 dependencies = [
- "numerica 3.0.2",
+ "numerica",
  "serde_json",
  "sha2",
 ]
@@ -774,8 +753,8 @@ checksum = "a2eb9349b6444b326872e140eb1cf5e7c522154d69e7a0ffb0fb81c06b37543f"
 
 [[package]]
 name = "symbolica"
-version = "3.0.1"
-source = "git+https://github.com/symbolica-dev/symbolica?rev=394f6e16d97823ac3920e95a5537741a26622dcd#394f6e16d97823ac3920e95a5537741a26622dcd"
+version = "3.0.2"
+source = "git+https://github.com/symbolica-dev/symbolica?rev=b03bee306b8374b6be81ad4c18dd3bb980bd1586#b03bee306b8374b6be81ad4c18dd3bb980bd1586"
 dependencies = [
  "ahash",
  "append-only-vec",
@@ -788,7 +767,7 @@ dependencies = [
  "ed25519-compact",
  "graphica",
  "inventory",
- "numerica 3.0.1",
+ "numerica",
  "once_cell",
  "rand",
  "rayon",

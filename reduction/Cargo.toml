@@ -7,7 +7,7 @@ version = "0.1.0"
 edition = "2024"
 
 [dependencies]
-rustred = { git = "https://github.com/alphal00p/rustred", rev = "af92d53d7db0a6c53e1b14c98bbce10569c8edd4" }
+rustred = { git = "https://github.com/alphal00p/rustred", rev = "e2ceeafd82a229bad782b58938d5c75f50198ef8" }
 symbolica = { version = "~3.0.0", default-features = false, features = ["integer-gmp", "float-mpfr"] }
 serde = { version = "1", features = ["derive"] }
 serde_json = { version = "1", features = ["float_roundtrip"] }
@@ -30,10 +30,11 @@ path = "scaling_pilot/scaling_pilot_v2.rs"
 name = "scaling_pilot_v3"
 path = "scaling_pilot/scaling_pilot_v3.rs"
 
+# Symbolica's official `community` branch, pinned by commit: ../SYMBOLICA.md
 [patch.crates-io]
-symbolica = { git = "https://github.com/symbolica-dev/symbolica", rev = "394f6e16d97823ac3920e95a5537741a26622dcd" }
-numerica = { git = "https://github.com/symbolica-dev/symbolica", rev = "394f6e16d97823ac3920e95a5537741a26622dcd" }
-graphica = { git = "https://github.com/symbolica-dev/symbolica", rev = "394f6e16d97823ac3920e95a5537741a26622dcd" }
+symbolica = { git = "https://github.com/symbolica-dev/symbolica", rev = "b03bee306b8374b6be81ad4c18dd3bb980bd1586" }
+numerica = { git = "https://github.com/symbolica-dev/symbolica", rev = "b03bee306b8374b6be81ad4c18dd3bb980bd1586" }
+graphica = { git = "https://github.com/symbolica-dev/symbolica", rev = "b03bee306b8374b6be81ad4c18dd3bb980bd1586" }
 
 [profile.dev]
 debug = 0

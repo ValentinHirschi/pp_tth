@@ -5,12 +5,12 @@
 resolver = "2"
 members = ["nl1q44", "m8fast", "c0p1", "m8hpc", "group-check"]
 
-# symbolica 3.0 and the numerica used by the q44 crates come from one pinned revision.
-# The published core (../core) pins its own numerica revision; both are kept unchanged.
+# symbolica 3.0, the numerica used by the q44 crates and the numerica of the published core (../core)
+# come from one commit of Symbolica's official community branch: ../../../SYMBOLICA.md
 [patch.crates-io]
-symbolica = { git = "https://github.com/symbolica-dev/symbolica", rev = "394f6e16d97823ac3920e95a5537741a26622dcd" }
-numerica = { git = "https://github.com/symbolica-dev/symbolica", rev = "394f6e16d97823ac3920e95a5537741a26622dcd" }
-graphica = { git = "https://github.com/symbolica-dev/symbolica", rev = "394f6e16d97823ac3920e95a5537741a26622dcd" }
+symbolica = { git = "https://github.com/symbolica-dev/symbolica", rev = "b03bee306b8374b6be81ad4c18dd3bb980bd1586" }
+numerica = { git = "https://github.com/symbolica-dev/symbolica", rev = "b03bee306b8374b6be81ad4c18dd3bb980bd1586" }
+graphica = { git = "https://github.com/symbolica-dev/symbolica", rev = "b03bee306b8374b6be81ad4c18dd3bb980bd1586" }
 
 # Release only. strip only reduces file size; it does not change any computed value.
 [profile.release]

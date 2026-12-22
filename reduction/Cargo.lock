@@ -345,7 +345,7 @@ dependencies = [
 [[package]]
 name = "graphica"
 version = "3.0.1"
-source = "git+https://github.com/symbolica-dev/symbolica?rev=394f6e16d97823ac3920e95a5537741a26622dcd#394f6e16d97823ac3920e95a5537741a26622dcd"
+source = "git+https://github.com/symbolica-dev/symbolica?rev=b03bee306b8374b6be81ad4c18dd3bb980bd1586#b03bee306b8374b6be81ad4c18dd3bb980bd1586"
 dependencies = [
  "ahash",
  "dyn-clone",
@@ -479,8 +479,8 @@ dependencies = [
 
 [[package]]
 name = "numerica"
-version = "3.0.1"
-source = "git+https://github.com/symbolica-dev/symbolica?rev=394f6e16d97823ac3920e95a5537741a26622dcd#394f6e16d97823ac3920e95a5537741a26622dcd"
+version = "3.1.0"
+source = "git+https://github.com/symbolica-dev/symbolica?rev=b03bee306b8374b6be81ad4c18dd3bb980bd1586#b03bee306b8374b6be81ad4c18dd3bb980bd1586"
 dependencies = [
  "ahash",
  "bincode",
@@ -669,7 +669,7 @@ dependencies = [
 [[package]]
 name = "rustred"
 version = "0.1.0"
-source = "git+https://github.com/alphal00p/rustred?rev=af92d53d7db0a6c53e1b14c98bbce10569c8edd4#af92d53d7db0a6c53e1b14c98bbce10569c8edd4"
+source = "git+https://github.com/alphal00p/rustred?rev=e2ceeafd82a229bad782b58938d5c75f50198ef8#e2ceeafd82a229bad782b58938d5c75f50198ef8"
 dependencies = [
  "bincode",
  "blake3",
@@ -681,6 +681,7 @@ dependencies = [
  "rayon",
  "rustred-campaign-contract",
  "rustred-order",
+ "rustred-resources",
  "rustred-topology",
  "serde",
  "serde_json",
@@ -691,7 +692,7 @@ dependencies = [
 [[package]]
 name = "rustred-campaign-contract"
 version = "0.1.0"
-source = "git+https://github.com/alphal00p/rustred?rev=af92d53d7db0a6c53e1b14c98bbce10569c8edd4#af92d53d7db0a6c53e1b14c98bbce10569c8edd4"
+source = "git+https://github.com/alphal00p/rustred?rev=e2ceeafd82a229bad782b58938d5c75f50198ef8#e2ceeafd82a229bad782b58938d5c75f50198ef8"
 dependencies = [
  "blake3",
  "serde",
@@ -701,12 +702,17 @@ dependencies = [
 [[package]]
 name = "rustred-order"
 version = "0.1.0"
-source = "git+https://github.com/alphal00p/rustred?rev=af92d53d7db0a6c53e1b14c98bbce10569c8edd4#af92d53d7db0a6c53e1b14c98bbce10569c8edd4"
+source = "git+https://github.com/alphal00p/rustred?rev=e2ceeafd82a229bad782b58938d5c75f50198ef8#e2ceeafd82a229bad782b58938d5c75f50198ef8"
+
+[[package]]
+name = "rustred-resources"
+version = "0.1.0"
+source = "git+https://github.com/alphal00p/rustred?rev=e2ceeafd82a229bad782b58938d5c75f50198ef8#e2ceeafd82a229bad782b58938d5c75f50198ef8"
 
 [[package]]
 name = "rustred-topology"
 version = "0.1.0"
-source = "git+https://github.com/alphal00p/rustred?rev=af92d53d7db0a6c53e1b14c98bbce10569c8edd4#af92d53d7db0a6c53e1b14c98bbce10569c8edd4"
+source = "git+https://github.com/alphal00p/rustred?rev=e2ceeafd82a229bad782b58938d5c75f50198ef8#e2ceeafd82a229bad782b58938d5c75f50198ef8"
 dependencies = [
  "graphica",
  "serde",
@@ -846,8 +852,8 @@ checksum = "a2eb9349b6444b326872e140eb1cf5e7c522154d69e7a0ffb0fb81c06b37543f"
 
 [[package]]
 name = "symbolica"
-version = "3.0.1"
-source = "git+https://github.com/symbolica-dev/symbolica?rev=394f6e16d97823ac3920e95a5537741a26622dcd#394f6e16d97823ac3920e95a5537741a26622dcd"
+version = "3.0.2"
+source = "git+https://github.com/symbolica-dev/symbolica?rev=b03bee306b8374b6be81ad4c18dd3bb980bd1586#b03bee306b8374b6be81ad4c18dd3bb980bd1586"
 dependencies = [
  "ahash",
  "append-only-vec",

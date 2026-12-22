@@ -1,6 +1,6 @@
 # Finite-field one-loop ttH reductions
 
-This workspace compiles RustRed at `af92d53d7db0a6c53e1b14c98bbce10569c8edd4` and its matching Symbolica at `394f6e16d97823ac3920e95a5537741a26622dcd`. The dependency graph is recorded in Cargo.lock. The amplitude workspace can consume the fitted rational functions through JSON.
+This workspace compiles RustRed at `e2ceeafd82a229bad782b58938d5c75f50198ef8` and Symbolica at `b03bee306b8374b6be81ad4c18dd3bb980bd1586` from its official [community branch](../SYMBOLICA.md). The dependency graph is recorded in Cargo.lock. The amplitude workspace can consume the fitted rational functions through JSON.
 
 ## Integral families and conventions
 

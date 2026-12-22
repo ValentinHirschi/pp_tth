@@ -55,7 +55,7 @@ fn main() -> Result<(), String> {
     };
     let mut report = measure_targets(sector, &targets, &points, &[2_147_483_647, 1_000_000_007])?;
     report["schema"] = serde_json::json!("pp-tth-two-loop-nf-ibp-v1");
-    report["source_pins"] = serde_json::json!({"rustred":"af92d53d7db0a6c53e1b14c98bbce10569c8edd4","symbolica":"394f6e16d97823ac3920e95a5537741a26622dcd"});
+    report["source_pins"] = serde_json::json!({"rustred":pp_tth_reduction::checkpoint::RUSTRED_REV,"symbolica":pp_tth_reduction::SYMBOLICA_REV});
     report["target_input"] = serde_json::json!(if args.len() == 5 {
         "supplied signed powers"
     } else {

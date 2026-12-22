@@ -137,7 +137,7 @@ fn main() -> Result<(), String> {
         .filter(|r| r.status.success())
         .and_then(|r| String::from_utf8(r.stdout).ok())
         .map(|s| s.trim().to_string());
-    let source = json!({"project_revision":revision,"exporter_digest":digest,"rustred":"af92d53d7db0a6c53e1b14c98bbce10569c8edd4","symbolica":"394f6e16d97823ac3920e95a5537741a26622dcd"});
+    let source = json!({"project_revision":revision,"exporter_digest":digest,"rustred":pp_tth_reduction::checkpoint::RUSTRED_REV,"symbolica":pp_tth_reduction::SYMBOLICA_REV});
     for (i, fam) in manifest.families.iter().enumerate() {
         if subset.is_some_and(|j| j != i) {
             continue;
