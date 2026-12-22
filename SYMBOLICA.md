@@ -18,7 +18,7 @@ When RustFlow is ported, move the root and `lower` to its new revision, to the g
 
 ## One kernel per build
 
-A second copy of Numerica or Symbolica compiles, but its types are distinct and its global state is separate. `[patch.crates-io]` covers crates.io requirements only, so every direct `git` dependency on `numerica` must name the same commit; `core`, `finalize`, `crossline8`, `lower/elementary` and the `q44` crates have one. In `reduction`, `cargo test --locked --test symbolica_community` checks the locks of all live workspaces against the table above and tests the series API.
+A second copy of Numerica or Symbolica compiles, but its types are distinct and its global state is separate. `[patch.crates-io]` covers crates.io requirements only, so every direct `git` dependency on `numerica` must name the same commit; `core`, `finalize`, `crossline8`, `lower/elementary` and the `q44` crates have one. In `reduction`, `cargo test --locked --test symbolica_community` checks the locks of all live workspaces against the revisions in that test, which repeat the table above, and tests the series API.
 
 To move to a newer commit, replace it in the manifests, in `reduction/src/lib.rs`, in `reduction/README.md` and here. Then run `cargo fetch` once in each workspace and use `--locked` from there on. Before the first solver build run `cargo test --locked --offline --test symbolica_community` in `reduction`: checkpoints are stamped with the constant in `lib.rs`, and only this test compares it with the lock.
 
@@ -37,4 +37,4 @@ These packages reproduce recorded results and keep the revision they were record
 | `benchmarks/gg-crossline-bubbles-wp4/producer/onelooplib` | archived producer lock without a manifest |
 | `benchmarks/qqbar-nl1-livered/q11` | Numerica only, listed in `SOURCES.sha256` |
 
-Revisions quoted in fixtures and in the benchmark READMEs describe the build that produced those results. For the current build the manifests and locks are authoritative.
+Revisions quoted in fixtures and in the benchmark READMEs describe the build that produced those results. For the current build the manifests and locks are authoritative. In particular, `benchmarks/qqbar-light-s-channel36/README.md` and `benchmarks/qqbar-nl1-livered/q44/nl1q44/README.md` still name the former pins, because the dashboard evidence pins their bytes.

@@ -211,6 +211,7 @@ fn main() -> Result<(), String> {
                 } else {
                     Family::T1
                 },
+                &[],
             )
         }
         Some("fit") if args.len() == 5 => deep_fit::run(

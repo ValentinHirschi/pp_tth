@@ -18,7 +18,7 @@ Set `PP_TTH_CHECKPOINT=DIR` (durable project storage, never node-local scratch).
 v8 / v2. The modular elimination system is released after the selection unless `PP_TTH_KEEP_MODULAR=1`.
 
 * `DIR/INPUT`: blake3 over the manifest bytes, the selection settings (`PP_TTH_EXTRA_S`, `PP_TTH_TRUNCATE`), the
-  solver and the RustRed revision. A directory stamped with other inputs, or not stamped but non-empty, is refused
+  solver and the RustRed and Symbolica revisions. A directory stamped with other inputs, or not stamped but non-empty, is refused
   (exit 65).
 * `DIR/selection.rrsess` + `selection.json`: the post-selection snapshot. This is RustRed's session codec
   (`to_native_bytes`): the selected rows with their identities, pivots, masters, demand and the selection hashes,

@@ -1,7 +1,7 @@
 //! scaling_pilot v3 = v2 (scaling_pilot_v2.rs, unchanged next to this file) plus checkpoint/resume.
 //!
 //! v3 (PP_TTH_CHECKPOINT=DIR on durable storage; without it v3 behaves like v2 apart from the release below):
-//! * DIR/INPUT: blake3 over the manifest bytes and the solver/RustRed versions; another input is refused (exit 65).
+//! * DIR/INPUT: blake3 over the manifest bytes and the solver/RustRed/Symbolica versions; another input is refused (exit 65).
 //! * DIR/selection.rrsess + selection.json: post-selection snapshot (RustRed session codec). A rerun, or another
 //!   job on a smaller node, restores it and skips the selection. `scaling_pilot_v3 select MANIFEST OUTPUT` stops
 //!   after writing it. PP_TTH_WORKERS overrides the manifest "workers" (not part of the binding).

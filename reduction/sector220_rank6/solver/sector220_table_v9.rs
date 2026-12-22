@@ -13,8 +13,8 @@
 //!        sector220_table_v9 dump   MANIFEST OUTPUT
 //!
 //! Checkpointing (PP_TTH_CHECKPOINT=DIR on durable storage; without it v9 behaves like v8):
-//! * DIR/INPUT: blake3 over the manifest bytes, PP_TTH_EXTRA_S, PP_TTH_TRUNCATE, the solver and RustRed
-//!   versions. A directory stamped with another input is refused (exit 65), never reused.
+//! * DIR/INPUT: blake3 over the manifest bytes, PP_TTH_EXTRA_S, PP_TTH_TRUNCATE, the solver, RustRed and
+//!   Symbolica versions. A directory stamped with another input is refused (exit 65), never reused.
 //! * DIR/selection.rrsess + selection.json: the post-selection snapshot (RustRed session codec: selected rows
 //!   and their identities, pivot order, masters, router-bound key; the sidecar carries the Kira box, the
 //!   statistics and the checksum). Any later process (another node, another job, fewer cores, less memory)
