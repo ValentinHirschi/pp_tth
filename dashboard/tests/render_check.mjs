@@ -10,7 +10,7 @@ export async function checkPage() {
     one(selector).dispatchEvent(new Event("input", {bubbles: true}));
   };
   const assertions = [];
-  // v117: page text without the parts added on 22 Dec 2026, 21:06 UTC or marked as overtaken, for the older date guards.
+  // v117: page text without the parts added on 22 Dec 2026, now to 22:29 UTC, or marked as overtaken, for the older date guards.
   const olderText = () => { const c = document.body.cloneNode(true); c.querySelectorAll("#quark-status, #status-link, .overtaken").forEach(e => e.remove()); return c.textContent; };
   const check = (condition, name) => {
     if (!condition) throw new Error(name + " at " + innerWidth + "px");
@@ -876,7 +876,7 @@ export async function checkPage() {
     itg.offsetWidth === one("#engineering-precision").offsetWidth && itg.scrollWidth <= itg.clientWidth && document.documentElement.scrollWidth <= innerWidth &&
     itgStyle.lineHeight === "22px" && itgStyle.marginTop === "16px" && Number.isInteger(itg.getBoundingClientRect().height), "Integrals note reading");
   // v117: the block on the 87 quark graphs opens the section. One square per graph, filled or empty by the state of its row, sums and
-  // counts that fit, readable text and all overtaken leads marked directly above them. Counted apart from the checks above.
+  // counts that fit, a key for the states in use only, readable text and all overtaken leads marked directly above them. Counted apart from the checks above.
   const integralsCount = assertions.length - beforeNote, beforeStatus = assertions.length;
   const qRows = all("#quark-groups tbody tr"), num = e => Number(e.querySelector("b").textContent);
   const sumOf = s => qRows.filter(e => e.dataset.second === s).reduce((n, e) => n + num(e), 0);
@@ -885,6 +885,7 @@ export async function checkPage() {
     one("#fresh-overtaken").nextElementSibling === one(".fresh .hero-number") && one("#status-link").hash === "#quark-status" && one("#status-link").offsetHeight >= 44, "Quark status place and marks");
   check(qRows.length === 8 && sumOf("agrees") + sumOf("open") === 87 && all("#quark-groups tbody i").length === 87 &&
     Number(text("#quark-agree")) === sumOf("agrees") && Number(text("#quark-open")) === sumOf("open") &&
+    ["agrees", "open"].every(s => all(`#quark-groups .quark-key[data-second="${s}"]`).length === Number(sumOf(s) > 0)) &&
     qRows.every(e => e.querySelectorAll("i").length === num(e) && [...e.querySelectorAll("i")].every(i => i.offsetWidth >= 8 &&
       (getComputedStyle(i).backgroundColor === "rgba(0, 0, 0, 0)") === (e.dataset.second === "open"))), "Quark status squares");
   check(all("#quark-status :is(h3, h4, p, li, td, tbody th, dt, dd, .state), #status-link span, #status-link small, .overtaken, .overtaken a").every(e => e.checkVisibility() && e.scrollWidth <= e.clientWidth + 1 && ifcContrast(e) >= 4.5) &&

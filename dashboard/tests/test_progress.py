@@ -791,6 +791,24 @@ V117_RE = re.compile(r' *<section class="quark-status" id="quark-status".*?\n   
                      r'| *<p class="overtaken" id="(?:fresh|sources|count)-overtaken">[^\n]*\n| *<a class="status-link" id="status-link"[^\n]*\n', re.S)
 V117_GROUPS = [36, 8, 8, 6, 11, 6, 8, 4]
 V117_STATES = {"agrees": '<span class="state diagnostic">Agrees</span>', "open": '<span class="state open">Under way</span>'}
+# v118: every graph has an agreeing second derivation. The three pole numbers, the limits and the totals of the block are fixed here,
+# because an audit found that a swapped number, a removed limit or a wrong total passed every test.
+V118_POLES = [("1/ε³", "6 × 10⁻¹⁵"), ("1/ε²", "3 × 10⁻¹¹"), ("1/ε", "8 × 10⁻¹¹")]
+V118_LIMITS = (
+    "The comparison is made for the sum of each group, not graph by graph.", "The acceptance rule was fixed before the second values of five of the eight groups were final. The other three already had theirs.",
+    "In six of the eight groups each graph was left out once and given the wrong sign once.", "it differs by at most 1.1 parts in 100,000 at all four events, inside the estimated errors.",
+    "Taken by its letter the rule is not met, because it also asks for agreement at pole orders where a group has no pole.",
+    "The reading for those orders was written after the values existed.",
+    "Its writer had not seen the second values of three groups and knew the first findings of the review on the other five.",
+    "A mistake that nobody has noticed is not part of it.",
+    "This test uses only the second values.", "divided by the value of the largest group and rounded up.",
+    "One zero there comes without an error, so that order is judged with the other errors.", "The first two groups in the table were not tried.",
+    "A factor common to all groups and the prediction stays hidden, and the test says nothing about the finite part.",
+    "this comparison tests them only to the accuracy of the first.",
+    "Both calculations share the reading of the conventions, the list of the 87 graphs and the constants of renormalisation and infrared subtraction. "
+    "A mistake there would not show in this comparison.",
+    "A comparison with published numbers at another Higgs mass. It is being prepared and not yet made.", "Many events instead of single ones.",
+    "The time per event.", "A decision to adopt the result. The errors so far are estimates, not bounds.")
 V117_ROW = re.compile(r'<tr data-second="(\w+)"><th scope="row">([^<]+)</th><td data-label="Graphs"><b>(\d+)</b><span class="quark-cells" '
                       r'aria-hidden="true">((?:<i></i>)+)</span></td><td data-label="Second derivation">(.*?)</td>')
 # Event labels, group codes, paths and links of the internal records.
@@ -814,8 +832,8 @@ def v117_problems(html):
             count + '          <figure class="nest-figure" id="progress-figure">' not in html or link + '      <a class="progress-jump"' not in html or \
             fresh + '          <div class="hero-number">\n            <span class="channel" aria-label="Quark annihilation">' not in html:
         bad.append("place")
-    if block.count('<time datetime="2026-12-22T21:06Z">22 Dec 2026, 21:06 UTC</time>') != 1 or not all("<b>Overtaken on 22 Dec 2026.</b>" in p for p in (fresh, lead, count)) or \
-            re.search(r"\b(?:2[3-9]|3[01]) Dec 2026\b|22 Dec 2026, (?:21:(?:0[7-9]|[1-5]\d)|2[23]:)", html):  # nothing after the stamp above, change both together
+    if block.count('<time datetime="2026-12-22T22:29Z">22 Dec 2026, 22:29 UTC</time>') != 1 or not all("<b>Overtaken on 22 Dec 2026.</b>" in p for p in (fresh, lead, count)) or \
+            re.search(r"\b(?:2[3-9]|3[01]) Dec 2026\b|22 Dec 2026, (?:22:[3-5]\d|23:)", html):  # nothing after the stamp above, change both together
         bad.append("date")
     rows = V117_ROW.findall(block)
     if [int(r[2]) for r in rows] != V117_GROUPS or sum(V117_GROUPS) != 87 or block.count("<tr") != 9 or any(r[3].count("<i>") != int(r[2]) for r in rows):
@@ -825,6 +843,14 @@ def v117_problems(html):
     sums = {s: str(sum(int(r[2]) for r in rows if r[0] == s)) for s in V117_STATES}
     if re.findall(r'<b id="quark-(agree|open)">(\d+)</b>', block) != [("agree", sums["agrees"]), ("open", sums["open"])]:
         bad.append("counts")
+    if set(re.findall(r"\b(?:[Aa]ll|the) (?:<b[^>]*>)?(\d+)(?:</b>)? (?:two-loop graphs|quark graphs|graphs)\b", "".join(parts))) != {"87"}:
+        bad.append("totals")
+    if set(re.findall(r'class="quark-key" data-second="(\w+)"', block)) != {r[0] for r in rows}:
+        bad.append("key of the squares")
+    if re.findall(r"<dt>([^<]*)</dt><dd>([^<]*)</dd>", block) != V118_POLES:
+        bad.append("pole numbers")
+    if any(v106_plain(block).count(s) != 1 for s in V118_LIMITS):
+        bad.append("limits")
     if set(re.findall(r'class="state ([^"]*)"', block)) - {"diagnostic", "open"} or \
             re.search(r"(?i)\b(?:validated|approved result|qualified|proven|confirmed)\b", block) or block.count("<b>Not established.</b>") != 1 or \
             "This is no physical result and adds no approved graph." not in block:
@@ -849,13 +875,28 @@ class QuarkStatusGuard(unittest.TestCase):
         self.assertEqual(v117_problems(v117_without(self.html)), ["parts or date"])
 
     def test_faults_are_named(self):
-        for old, new, rule in (("<b>36</b>", "<b>35</b>", "graphs"), ('data-second="open"><th', 'data-second="agrees"><th', "state and label"),
-                               ('<b id="quark-agree">59</b>', '<b id="quark-agree">63</b>', "counts"),
+        for old, new, rule in (("<b>36</b>", "<b>35</b>", "graphs"), ('data-second="agrees"><th', 'data-second="open"><th', "state and label"),
+                               ('<b id="quark-agree">87</b>', '<b id="quark-agree">83</b>', "counts"), ('<b id="quark-open">0</b>', '<b id="quark-open">4</b>', "counts"),
+                               ('class="state diagnostic">Agrees', 'class="state open">Under way', "state and label"),
+                               ("All 87 two-loop graphs", "All 85 two-loop graphs", "totals"), ("<b>All 87 quark graphs</b>", "<b>All 78 quark graphs</b>", "totals"),
+                               ("<dd>3 × 10⁻¹¹</dd>", "<dd>8 × 10⁻¹¹</dd>", "pole numbers"), ("<dt>1/ε³</dt>", "<dt>1/ε²</dt>", "pole numbers"),
+                               ('class="quark-key" data-second="agrees"', 'class="quark-key" data-second="open"', "key of the squares"),
                                ('class="state diagnostic">Agrees', 'class="state qualified">Agrees', "status"), ("<b>Not established.</b> ", "", "status"),
-                               ("T21:06Z", "T21:43Z", "date"), ("A second worker", "On 24 Dec 2026 a second worker", "date"), ("6 × 10⁻¹³", "1.2345", "values"), ("Light-quark triangle", "triangle6", "internal words"),
+                               ("T22:29Z", "T22:43Z", "date"), ("22 Dec 2026, 22:29 UTC", "22 Dec 2026, 22:30 UTC", "date"), ("A second worker", "On 24 Dec 2026 a second worker", "date"), ("6 × 10⁻¹⁵", "1.2345", "values"), ("Light-quark triangle", "triangle6", "internal words"),
                                ("<b>Overtaken on 22 Dec 2026.</b>", "<b>Note, 22 Dec 2026.</b>", "date"), ("<b>530 / 530</b>", "<b>529 / 530</b>", "v116 page not restored exactly")):
             self.assertIn(old, self.html)
             self.assertIn(rule, v117_problems(self.html.replace(old, new, 1)), new)
+
+    def test_every_limit_is_needed(self):
+        block = V117_RE.findall(self.html)[2]
+        for limit in V118_LIMITS:
+            self.assertEqual(self.html.count(limit), 1, limit)
+            self.assertIn(limit, block)
+            self.assertEqual(v117_problems(self.html.replace(limit, "")), ["limits"], limit)
+        first, second, third = (number for _, number in V118_POLES)
+        for a, b in ((first, second), (first, third), (second, third)):
+            swapped = self.html.replace(f"<dd>{a}</dd>", "<dd>#</dd>").replace(f"<dd>{b}</dd>", f"<dd>{a}</dd>").replace("<dd>#</dd>", f"<dd>{b}</dd>")
+            self.assertEqual(v117_problems(swapped), ["pole numbers"], (a, b))
 
 
 if __name__ == "__main__":
