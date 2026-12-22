@@ -344,7 +344,8 @@ export async function checkPage() {
   const engStyle = eng ? getComputedStyle(eng) : null;
   check(!!eng && !one("#earlier-fold").open && !eng.closest("details") && eng.checkVisibility() && eng.offsetHeight > 0 &&
     eng.parentElement === one("#progress") && all("#engineering-interfaces").length === 1 &&
-    one("#earlier-fold").nextElementSibling === one("#engineering-interfaces") && one("#engineering-interfaces").parentElement === one("#progress") &&
+    one("#earlier-fold").nextElementSibling === one("#engineering-precision") && one("#engineering-precision").nextElementSibling === one("#engineering-interfaces") &&
+    one("#engineering-interfaces").previousElementSibling === one("#engineering-precision") && one("#engineering-interfaces").parentElement === one("#progress") &&
     one("#engineering-interfaces").nextElementSibling === eng && eng.previousElementSibling === one("#engineering-interfaces") &&
     eng.nextElementSibling === one(".progress-dates") && one("#sources-answer").nextElementSibling === one("#earlier-fold") &&
     ["static", "relative"].includes(engStyle.position) && engStyle.float === "none" && engStyle.display === "block" &&
@@ -725,8 +726,8 @@ export async function checkPage() {
       ifcProbe++; if (h && ifc.contains(h) && !h.closest("a, button, summary")) ifcOwn++; }
     window.scrollTo(0, 0); }
   check(!!ifc && all("#engineering-interfaces").length === 1 && !one("#earlier-fold").open && !ifc.closest("details") && ifc.checkVisibility() &&
-    ifc.offsetHeight > 0 && ifc.parentElement === one("#progress") && ifc.previousElementSibling === one("#earlier-fold") &&
-    one("#earlier-fold").nextElementSibling === ifc && ifc.nextElementSibling === one("#engineering-progress") &&
+    ifc.offsetHeight > 0 && ifc.parentElement === one("#progress") && ifc.previousElementSibling === one("#engineering-precision") && one("#engineering-precision").previousElementSibling === one("#earlier-fold") &&
+    one("#earlier-fold").nextElementSibling === one("#engineering-precision") && one("#engineering-precision").nextElementSibling === ifc && ifc.nextElementSibling === one("#engineering-progress") &&
     one("#engineering-progress").nextElementSibling === one(".progress-dates") && one(".progress-dates").nextElementSibling === one("#engineering-checks") &&
     one("#sources-answer").nextElementSibling === one("#earlier-fold") &&
     ["static", "relative"].includes(ifcStyle.position) && ifcStyle.float === "none" && ifcStyle.display === "block" &&
@@ -751,8 +752,48 @@ export async function checkPage() {
     Number.isInteger(ifc.getBoundingClientRect().height),
     "Interface checks follow the closed fold");
   window.scrollTo(0, 0);
-  // v114: reached only after every check above, the unchanged v113 checks with the one amended fold sequence and the v114 check, has passed.
-  const sentinel = "V114_FULL_PASS " + assertions.length;
+  // v115: the dated precision and signs section to 22 Dec 2026, 03:46 UTC stands directly after the closed fold of the earlier
+  // answers and directly before the 23:45 UTC interface checks, in normal flow and outside every fold, with scope, four labelled
+  // items, their limits and the attribution readable without interaction. Whole-pixel lines keep every later anchor offset.
+  const prc = one("#engineering-precision");
+  const prcText = prc ? prc.textContent.replace(/\s+/g, " ").trim() : "";
+  const prcStyle = prc ? getComputedStyle(prc) : null;
+  let prcOwn = 0, prcProbe = 0;
+  if (prc) { prc.scrollIntoView({block: "center"}); const r = prc.getBoundingClientRect(); const y0 = Math.max(r.top, innerHeight * 0.25), y1 = Math.min(r.bottom, innerHeight * 0.75);
+    for (let j = 0; j < 5; j++) for (let i = 0; i < 7; i++) { const y = y0 + (y1 - y0) * (j + 0.5) / 5; const h = document.elementFromPoint(r.left + r.width * (i + 0.5) / 7, y);
+      prcProbe++; if (h && prc.contains(h) && !h.closest("a, button, summary")) prcOwn++; }
+    window.scrollTo(0, 0); }
+  check(!!prc && all("#engineering-precision").length === 1 && !one("#earlier-fold").open && !prc.closest("details") && prc.checkVisibility() &&
+    prc.offsetHeight > 0 && prc.parentElement === one("#progress") && prc.previousElementSibling === one("#earlier-fold") &&
+    one("#earlier-fold").nextElementSibling === prc && prc.nextElementSibling === one("#engineering-interfaces") &&
+    one("#engineering-interfaces").previousElementSibling === prc && one("#engineering-interfaces").nextElementSibling === one("#engineering-progress") &&
+    one("#engineering-progress").nextElementSibling === one(".progress-dates") && one(".progress-dates").nextElementSibling === one("#engineering-checks") &&
+    one("#sources-answer").nextElementSibling === one("#earlier-fold") &&
+    ["static", "relative"].includes(prcStyle.position) && prcStyle.float === "none" && prcStyle.display === "block" &&
+    one("#earlier-fold").getBoundingClientRect().bottom <= prc.getBoundingClientRect().top &&
+    prc.getBoundingClientRect().bottom <= one("#engineering-interfaces").getBoundingClientRect().top &&
+    text("#engineering-precision-title") === "Quark-channel precision and signs · to 22 Dec 2026, 03:46 UTC" &&
+    one("#engineering-precision-title time").dateTime === "2026-12-22T03:46Z" &&
+    all("#engineering-precision .pole-scope").map(e => e.textContent.replace(/\s+/g, " ").trim()).join("|") ===
+      "Unpublished engineering on invented inputs outside production · independent checks still open · no graph credit · no values shown · no new physical result|Implementation and routine reviews by Claude Opus 5.5 · coordination by GPT 6.3 Astra · a model name does not establish correctness" &&
+    all("#engineering-precision-facts li").length === 4 &&
+    all("#engineering-precision-facts li b").map(e => e.textContent).join("|") === "What blocks a signed result.|Precision.|Signs and tolerances.|What must still work." &&
+    all("#engineering-precision-title, #engineering-precision-facts li, #engineering-precision .pole-scope").every(e => e.checkVisibility() &&
+      e.offsetHeight > 0 && e.scrollWidth <= e.clientWidth + 1 && ifcContrast(e) >= 4.5) &&
+    ["the number left once the divergent poles cancel", "was refused, since one finite term stayed unresolved.", "A refusal never stands in for a zero.", "That remaining integral still missed the requested precision at both tested geometries.", "because the poles can carry them into the finite answer.", "up to one overall phase at one invented point.", "The overall external sign is still undecided.", "even when it cancels in other products.", "so some returned terms exceeded it without a refusal.", "Still needed are one trusted signed handoff", "and a measured time for a full event.", "Error spreads are estimates, not bounds.", "None of this gives a time for a full calculation.", "The hold on physical output stays.", "The diagnostic count and all earlier results, dates and limits are unchanged."]
+      .every(v => prcText.split(v).length === 2) &&
+    !/;|:\s|\b(?:but|however|whereas|although|though|while|yet|despite|instead|rather|will|would|soon|forecast|estimated|speed-?up|faster|validat\w*|accepted|released|proven|verified|private|complete[sd]?|completion|history|tasks?|legacy|steward|agent|account|integrated)\b/i
+      .test(prcText.replace("no graph credit", "")) &&
+    !/\d/.test(prcText.replace("22 Dec 2026, 03:46 UTC", "").replace("Claude Opus 5.5", "").replace("GPT 6.3 Astra", "")) &&
+    document.body.textContent.split("22 Dec 2026").length === 2 &&
+    !prc.querySelector("a, img, svg, figure, details, summary, button, input, [tabindex]") && prcProbe === 35 && prcOwn === 35 &&
+    prc.offsetWidth === one("#engineering-interfaces").offsetWidth && prc.scrollWidth <= prc.clientWidth &&
+    document.documentElement.scrollWidth <= innerWidth && prcStyle.lineHeight === "22px" && prcStyle.marginTop === "16px" &&
+    Number.isInteger(prc.getBoundingClientRect().height),
+    "Precision and signs follow the closed fold");
+  window.scrollTo(0, 0);
+  // v115: reached only after every check above, the unchanged v114 checks with the one amended fold chain and the v115 check, has passed.
+  const sentinel = "V115_FULL_PASS " + assertions.length;
   return {sentinel, width: innerWidth, height: innerHeight, assertions: assertions.length, images: images.length,
     overflow: document.documentElement.scrollWidth - innerWidth, alerts: all('[role="alert"]:not([hidden])').length,
     foldGuard, leadTaps: taps.map(t => ({href: t.href, lines: t.lines, points: t.points, own: t.own}))};
@@ -767,7 +808,14 @@ if (typeof document === "undefined") {
     const {createHash} = await import("node:crypto");
     const {runInNewContext} = await import("node:vm");
     const read = path => readFileSync(new URL("../" + path, import.meta.url));
-    const pageV114 = read("index.html").toString();
+    const pageV115 = read("index.html").toString();
+    // v115: the v114 page is rebuilt from the current page by removing exactly the one precision and signs section, proven by the
+    // SHA-256 of the v114 bytes. Every v114 and older static check below reads those bytes. The section is checked at the end.
+    const v115Re = /(          <\/details>\n)(          <section class="pole-check" id="engineering-precision" aria-labelledby="engineering-precision-title">\n[\s\S]*?\n          <\/section>\n)(          <section class="pole-check" id="engineering-interfaces" )/;
+    const v115Match = pageV115.match(v115Re);
+    assert.ok(v115Match && pageV115.split('id="engineering-precision"').length === 2);
+    const pageV114 = pageV115.replace(v115Re, (_m, a, _s, c) => a + c);
+    assert.equal(createHash("sha256").update(pageV114).digest("hex"), "12b86c462e7a28d626b9761b3503f40e46b8483e6a7920f82f3761c813c8d884");
     // v114: the v113 page is rebuilt from the current page by removing exactly the one interface checks section, proven by the
     // SHA-256 of the v113 bytes. Every v113 and older static check below reads those bytes. The section is checked at the end.
     const v114Re = /(          <\/details>\n)(          <section class="pole-check" id="engineering-interfaces" aria-labelledby="engineering-interfaces-title">\n[\s\S]*?\n          <\/section>\n)(          <section class="pole-check" id="engineering-progress" )/;
@@ -1334,6 +1382,19 @@ if (typeof document === "undefined") {
       !/<a |<img|<svg|<details|<button|<input|tabindex|hidden|style=/.test(v113Section) &&
       !/;|:\s|\b(?:but|however|whereas|although|though|while|yet|despite|instead|rather|will|would|forecast|estimated|speed-?up|faster|validat\w*|accepted|released|proven|verified|private|complete[sd]?|completion|history|tasks?|legacy|steward|agent|account)\b/i.test(v113Text.replace("no graph credit", "")) &&
       !/\d/.test(v113Text.replace("21 Dec 2026, 20:27 UTC", "").replace("Claude Opus 5.5", "").replace("GPT 6.3 Astra", "")));
+    // v115: one precision and signs section after the fold and before the 23:45 section, with scope, items, qualifications and whole-pixel lines.
+    const v115Section = v115Match[2];
+    assert.ok(pageV115.length === pageV114.length + v115Section.length && pageV115.split("22 Dec 2026, 03:46 UTC").length === 2 &&
+      pageV115.split("22 Dec 2026").length === 2 && pageV115.split('<time datetime="2026-12-22T03:46Z">').length === 2 &&
+      !/(?:2[3-9]|3[01]) Dec 2026|22 Dec 2026, (?:0[4-9]|[12]\d):|22 Dec 2026, 03:(?:4[7-9]|5\d)/.test(pageV115) &&
+      pageV115.split("Claude Opus 5.5").length === pageV114.split("Claude Opus 5.5").length + 1 &&
+      pageV115.split("GPT 6.3 Astra").length === pageV114.split("GPT 6.3 Astra").length + 1 &&
+      pageV115.split('<p class="progress-dates">')[1].split("</p>")[0] === pageV114.split('<p class="progress-dates">')[1].split("</p>")[0] &&
+      pageV115.split("          </details>\n" + v115Section + '          <section class="pole-check" id="engineering-interfaces" ').length === 2 &&
+      ["the number left once the divergent poles cancel", "was refused, since one finite term stayed unresolved.", "A refusal never stands in for a zero.", "That remaining integral still missed the requested precision at both tested geometries.", "because the poles can carry them into the finite answer.", "up to one overall phase at one invented point.", "The overall external sign is still undecided.", "even when it cancels in other products.", "so some returned terms exceeded it without a refusal.", "Still needed are one trusted signed handoff", "and a measured time for a full event.", "Error spreads are estimates, not bounds.", "None of this gives a time for a full calculation.", "The hold on physical output stays.", "The diagnostic count and all earlier results, dates and limits are unchanged."].every(v => v115Section.split(v).length === 2) &&
+      !/<a |<img|<svg|<details|<summary|<button|<input|tabindex|hidden|style=/.test(v115Section));
+    assert.ok(css.split("#engineering-precision, #engineering-precision * { line-height: 22px; }").length === 2 && css.split("#engineering-precision").length === 3 &&
+      css.split("#engineering-interfaces, #engineering-interfaces * { line-height: 22px; }\n#engineering-precision, #engineering-precision * { line-height: 22px; }").length === 2);
     console.log(JSON.stringify({offline: true, elements: ids.length, themes: choices, browser: "use --browser-script on a loaded page"}));
   }
 }
