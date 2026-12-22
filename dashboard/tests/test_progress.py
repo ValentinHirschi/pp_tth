@@ -102,7 +102,7 @@ class Sections(HTMLParser):
 class EngineeringProgress(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.html = v112_without(v113_without(v114_without(v115_without(v116_without((ROOT / "index.html").read_text())))))
+        cls.html = v112_without(v113_without(v114_without(v115_without(v116_without(v117_without((ROOT / "index.html").read_text()))))))
         cls.page = Sections(["progress", "progress-jump", "progress-notes", "engineering-timing",
                              "reduction-example", "solver-example", "fresh-title", "fixed-title",
                              "joined-timing", "solver-followup", "progress-figure"])
@@ -603,7 +603,7 @@ class StaleV99Guard(unittest.TestCase):
 
     @classmethod
     def setUpClass(cls):
-        cls.html = v112_without(v113_without(v114_without(v115_without(v116_without((ROOT / "index.html").read_text())))))
+        cls.html = v112_without(v113_without(v114_without(v115_without(v116_without(v117_without((ROOT / "index.html").read_text()))))))
         ids = ["progress", "progress-jump", "progress-steps", "progress-limits", "shifted-poles", "corrected-poles",
                "offline-check", "offline-check-title", "offline-check-facts", "offline-check-conditions", "offline-link",
                "corrected-link", "engineering-summary", "engineering-summary-facts", "engineering-update",
@@ -784,6 +784,80 @@ class StaleV99Guard(unittest.TestCase):
         self.assertNotRegex(text, r"(?i)\b(?:will|would|expect(?:ed)? to|forecast|estimated|validat\w*|certified result)\b")
         self.assertEqual(self.html.count("Claude Opus 5.5"), 3)
 
+# v117: one block on the 87 quark graphs opens the section, a link at the top leads to it and three dated notes mark the overtaken
+# leads. All five are whole lines, so taking them out gives the exact v116 page, and every older guard reads that rebuild.
+V116_INDEX_SHA256 = "8137f9bc6db9610b17de2ed15a8f35dbdc4fbc241a0a7d3649f297635d9fba21"
+V117_RE = re.compile(r' *<section class="quark-status" id="quark-status".*?\n          </section>\n'
+                     r'| *<p class="overtaken" id="(?:fresh|sources|count)-overtaken">[^\n]*\n| *<a class="status-link" id="status-link"[^\n]*\n', re.S)
+V117_GROUPS = [36, 8, 8, 6, 11, 6, 8, 4]
+V117_STATES = {"agrees": '<span class="state diagnostic">Agrees</span>', "open": '<span class="state open">Under way</span>'}
+V117_ROW = re.compile(r'<tr data-second="(\w+)"><th scope="row">([^<]+)</th><td data-label="Graphs"><b>(\d+)</b><span class="quark-cells" '
+                      r'aria-hidden="true">((?:<i></i>)+)</span></td><td data-label="Second derivation">(.*?)</td>')
+# Event labels, group codes, paths and links of the internal records.
+V117_INTERNAL = r"(?i)\b(?:P500|E[A-F]|q36|q11|mixed8|topline8|topside6|triangle6|crossline8|penta4|sha256|receipts?|token|licen[cs]e|account)\b|/\w+/|https?:"
+
+
+def v117_without(html):
+    """Rebuild the v116 page exactly by removing the block, its link and the three dated notes."""
+    return V117_RE.sub("", html)
+
+
+def v117_problems(html):
+    """Name every rule of the block that a page breaks."""
+    parts, bad = V117_RE.findall(html), []
+    if len(parts) != 5 or [p.count("22 Dec 2026") for p in parts] != [1, 1, 1, 1, 1]:
+        return ["parts or date"]
+    link, fresh, block, lead, count = parts
+    if hashlib.sha256(v117_without(html).encode("utf-8")).hexdigest() != V116_INDEX_SHA256:
+        bad.append("v116 page not restored exactly")
+    if block + lead + '          <p class="progress-lead progress-current" id="sources-answer">' not in html or \
+            count + '          <figure class="nest-figure" id="progress-figure">' not in html or link + '      <a class="progress-jump"' not in html or \
+            fresh + '          <div class="hero-number">\n            <span class="channel" aria-label="Quark annihilation">' not in html:
+        bad.append("place")
+    if block.count('<time datetime="2026-12-22T21:06Z">22 Dec 2026, 21:06 UTC</time>') != 1 or not all("<b>Overtaken on 22 Dec 2026.</b>" in p for p in (fresh, lead, count)) or \
+            re.search(r"\b(?:2[3-9]|3[01]) Dec 2026\b|22 Dec 2026, (?:21:(?:0[7-9]|[1-5]\d)|2[23]:)", html):  # nothing after the stamp above, change both together
+        bad.append("date")
+    rows = V117_ROW.findall(block)
+    if [int(r[2]) for r in rows] != V117_GROUPS or sum(V117_GROUPS) != 87 or block.count("<tr") != 9 or any(r[3].count("<i>") != int(r[2]) for r in rows):
+        bad.append("graphs")
+    if any(V117_STATES.get(r[0]) != r[4] for r in rows):
+        bad.append("state and label")
+    sums = {s: str(sum(int(r[2]) for r in rows if r[0] == s)) for s in V117_STATES}
+    if re.findall(r'<b id="quark-(agree|open)">(\d+)</b>', block) != [("agree", sums["agrees"]), ("open", sums["open"])]:
+        bad.append("counts")
+    if set(re.findall(r'class="state ([^"]*)"', block)) - {"diagnostic", "open"} or \
+            re.search(r"(?i)\b(?:validated|approved result|qualified|proven|confirmed)\b", block) or block.count("<b>Not established.</b>") != 1 or \
+            "This is no physical result and adds no approved graph." not in block:
+        bad.append("status")
+    text = v106_plain(re.sub(r"<!--.*?-->", "", link + fresh + block + lead + count))
+    if re.search(r"\d\.\d{2,}|\d[eE][-+]?\d|GeV⁻", text):
+        bad.append("values")
+    if re.search(V117_INTERNAL, re.sub(r"</?\w[^>]*>", " ", "".join(parts))) or re.search(V115A_AGE, text):
+        bad.append("internal words")
+    return bad
+
+
+class QuarkStatusGuard(unittest.TestCase):
+    """The block on the 87 quark graphs keeps its sums, states, date and limits, and the page below it stays the v116 page."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.html = (ROOT / "index.html").read_text()
+
+    def test_page_meets_every_v117_condition(self):
+        self.assertEqual(v117_problems(self.html), [])
+        self.assertEqual(v117_problems(v117_without(self.html)), ["parts or date"])
+
+    def test_faults_are_named(self):
+        for old, new, rule in (("<b>36</b>", "<b>35</b>", "graphs"), ('data-second="open"><th', 'data-second="agrees"><th', "state and label"),
+                               ('<b id="quark-agree">59</b>', '<b id="quark-agree">63</b>', "counts"),
+                               ('class="state diagnostic">Agrees', 'class="state qualified">Agrees', "status"), ("<b>Not established.</b> ", "", "status"),
+                               ("T21:06Z", "T21:43Z", "date"), ("A second worker", "On 24 Dec 2026 a second worker", "date"), ("6 × 10⁻¹³", "1.2345", "values"), ("Light-quark triangle", "triangle6", "internal words"),
+                               ("<b>Overtaken on 22 Dec 2026.</b>", "<b>Note, 22 Dec 2026.</b>", "date"), ("<b>530 / 530</b>", "<b>529 / 530</b>", "v116 page not restored exactly")):
+            self.assertIn(old, self.html)
+            self.assertIn(rule, v117_problems(self.html.replace(old, new, 1)), new)
+
+
 if __name__ == "__main__":
     unittest.main()
 
@@ -877,7 +951,7 @@ class StaleV95Guard(unittest.TestCase):
 
     @classmethod
     def setUpClass(cls):
-        cls.html = v112_without(v113_without(v114_without(v115_without(v116_without((ROOT / "index.html").read_text())))))
+        cls.html = v112_without(v113_without(v114_without(v115_without(v116_without(v117_without((ROOT / "index.html").read_text()))))))
         cls.css = (ROOT / "dashboard.css").read_text()
         page = Sections(["progress", "progress-jump", "progress-notes", "progress-steps", "progress-limits",
                          "triangle-poles", "triangle-poles-title", "triangle-poles-facts", "triangle-poles-conditions",
@@ -1028,7 +1102,7 @@ class StaleV96Guard(unittest.TestCase):
 
     @classmethod
     def setUpClass(cls):
-        cls.html = v112_without(v113_without(v114_without(v115_without(v116_without((ROOT / "index.html").read_text())))))
+        cls.html = v112_without(v113_without(v114_without(v115_without(v116_without(v117_without((ROOT / "index.html").read_text()))))))
         cls.css = (ROOT / "dashboard.css").read_text()
         ids = ["progress", "progress-jump", "progress-steps", "progress-limits", "progress-notes", "grouping-correction",
                "grouping-correction-title", "grouping-correction-facts", "triangle-poles", "triangle-poles-facts",
@@ -1400,7 +1474,7 @@ class StaleV98Guard(unittest.TestCase):
 
     @classmethod
     def setUpClass(cls):
-        cls.html = v112_without(v113_without(v114_without(v115_without(v116_without((ROOT / "index.html").read_text())))))
+        cls.html = v112_without(v113_without(v114_without(v115_without(v116_without(v117_without((ROOT / "index.html").read_text()))))))
         cls.css = (ROOT / "dashboard.css").read_text()
         ids = ["progress", "progress-jump", "progress-steps", "progress-limits", "grouping-correction-facts", "triangle-poles",
                "shifted-poles", "shifted-poles-review", "corrected-poles", "corrected-poles-title", "corrected-poles-facts",
@@ -1624,7 +1698,7 @@ class StaleV100Guard(unittest.TestCase):
 
     @classmethod
     def setUpClass(cls):
-        cls.html = v112_without(v113_without(v114_without(v115_without(v116_without((ROOT / "index.html").read_text())))))
+        cls.html = v112_without(v113_without(v114_without(v115_without(v116_without(v117_without((ROOT / "index.html").read_text()))))))
         ids = ["progress", "progress-jump", "progress-steps", "progress-limits", "offline-check", "offline-check-later",
                "engineering-summary", "engineering-update", "implementation-checks", "implementation-checks-title",
                "triangle-comparisons", "triangle-comparisons-facts", "implementation-state", "implementation-next",
@@ -1925,7 +1999,7 @@ class StaleV101Guard(unittest.TestCase):
 
     @classmethod
     def setUpClass(cls):
-        cls.html = v112_without(v113_without(v114_without(v115_without(v116_without((ROOT / "index.html").read_text())))))
+        cls.html = v112_without(v113_without(v114_without(v115_without(v116_without(v117_without((ROOT / "index.html").read_text()))))))
         page = Sections(V102_IDS)
         page.feed(cls.html)
         cls.order, cls.attrs, cls.t = page.order, page.attrs, {k: page.joined(k) for k in V102_IDS}
@@ -2231,7 +2305,7 @@ class StaleV102Guard(unittest.TestCase):
 
     @classmethod
     def setUpClass(cls):
-        cls.html = v112_without(v113_without(v114_without(v115_without(v116_without((ROOT / "index.html").read_text())))))
+        cls.html = v112_without(v113_without(v114_without(v115_without(v116_without(v117_without((ROOT / "index.html").read_text()))))))
         page = Sections(V103_IDS)
         page.feed(cls.html)
         cls.order, cls.attrs, cls.t = page.order, page.attrs, {k: page.joined(k) for k in V103_IDS}
@@ -2518,7 +2592,7 @@ class StaleV103Guard(unittest.TestCase):
 
     @classmethod
     def setUpClass(cls):
-        cls.html = v112_without(v113_without(v114_without(v115_without(v116_without((ROOT / "index.html").read_text())))))
+        cls.html = v112_without(v113_without(v114_without(v115_without(v116_without(v117_without((ROOT / "index.html").read_text()))))))
 
     def test_page_meets_every_v104_condition(self):
         self.assertEqual(v104_problems(self.html), [])
@@ -2789,7 +2863,7 @@ class StaleV104Guard(unittest.TestCase):
 
     @classmethod
     def setUpClass(cls):
-        cls.html = v112_without(v113_without(v114_without(v115_without(v116_without((ROOT / "index.html").read_text())))))
+        cls.html = v112_without(v113_without(v114_without(v115_without(v116_without(v117_without((ROOT / "index.html").read_text()))))))
 
     def test_page_meets_every_v105_condition(self):
         self.assertEqual(v105_problems(self.html), [])
@@ -2998,7 +3072,7 @@ class StaleV105Guard(unittest.TestCase):
 
     @classmethod
     def setUpClass(cls):
-        cls.html = v107_without(v112_without(v113_without(v114_without(v115_without(v116_without((ROOT / "index.html").read_text()))))))
+        cls.html = v107_without(v112_without(v113_without(v114_without(v115_without(v116_without(v117_without((ROOT / "index.html").read_text())))))))
 
     def test_page_meets_every_v106_condition(self):
         self.assertEqual(v106_problems(self.html), [])
@@ -3203,7 +3277,7 @@ class StaleV106Guard(unittest.TestCase):
 
     @classmethod
     def setUpClass(cls):
-        cls.html = v108_without(v112_without(v113_without(v114_without(v115_without(v116_without((ROOT / "index.html").read_text()))))))
+        cls.html = v108_without(v112_without(v113_without(v114_without(v115_without(v116_without(v117_without((ROOT / "index.html").read_text())))))))
         cls.css = (ROOT / "dashboard.css").read_text()
 
     def test_page_meets_every_v107_condition(self):
@@ -3346,7 +3420,7 @@ class StaleV107Guard(unittest.TestCase):
 
     @classmethod
     def setUpClass(cls):
-        cls.html = v109_without(v112_without(v113_without(v114_without(v115_without(v116_without((ROOT / "index.html").read_text()))))))
+        cls.html = v109_without(v112_without(v113_without(v114_without(v115_without(v116_without(v117_without((ROOT / "index.html").read_text())))))))
         cls.lead = re.search(V108_LEAD_RE, cls.html, re.S).group(0)
 
     def test_page_meets_every_v108_condition(self):
@@ -3430,7 +3504,7 @@ class StaleV108Guard(unittest.TestCase):
 
     @classmethod
     def setUpClass(cls):
-        cls.html = v112_without(v113_without(v114_without(v115_without(v116_without((ROOT / "index.html").read_text())))))
+        cls.html = v112_without(v113_without(v114_without(v115_without(v116_without(v117_without((ROOT / "index.html").read_text()))))))
         cls.css = (ROOT / "dashboard.css").read_text()
 
     def test_page_meets_every_v109_condition(self):
@@ -3617,7 +3691,7 @@ class StaleV111Guard(unittest.TestCase):
 
     @classmethod
     def setUpClass(cls):
-        cls.html = v113_without(v114_without(v115_without(v116_without((ROOT / "index.html").read_text()))))
+        cls.html = v113_without(v114_without(v115_without(v116_without(v117_without((ROOT / "index.html").read_text())))))
         cls.section = V112_RE.search(cls.html).group(2)
 
     def test_page_meets_every_v112_condition(self):
@@ -3797,7 +3871,7 @@ class StaleV112Guard(unittest.TestCase):
 
     @classmethod
     def setUpClass(cls):
-        cls.html = v114_without(v115_without(v116_without((ROOT / "index.html").read_text())))
+        cls.html = v114_without(v115_without(v116_without(v117_without((ROOT / "index.html").read_text()))))
         found = V113_RE.search(cls.html)
         cls.section = found.group(2) if found else ""
 
@@ -3970,7 +4044,7 @@ class StaleV113Guard(unittest.TestCase):
 
     @classmethod
     def setUpClass(cls):
-        cls.html = v115_without(v116_without((ROOT / "index.html").read_text()))
+        cls.html = v115_without(v116_without(v117_without((ROOT / "index.html").read_text())))
         found = V114_RE.search(cls.html)
         cls.section = found.group(2) if found else ""
 
@@ -4138,7 +4212,7 @@ class StaleV114Guard(unittest.TestCase):
 
     @classmethod
     def setUpClass(cls):
-        cls.html = v116_without((ROOT / "index.html").read_text())
+        cls.html = v116_without(v117_without((ROOT / "index.html").read_text()))
         found = V115_RE.search(cls.html)
         cls.section = found.group(2) if found else ""
 
@@ -4248,7 +4322,7 @@ class StaleV115Guard(unittest.TestCase):
 
     @classmethod
     def setUpClass(cls):
-        cls.html = cls.v115 = v116_without((ROOT / "index.html").read_text())
+        cls.html = cls.v115 = v116_without(v117_without((ROOT / "index.html").read_text()))
         for stale, label in V115A_LABELS:
             cls.v115 = cls.v115.replace(label, stale, 1)
 
@@ -4415,7 +4489,7 @@ class StaleV115AGuard(unittest.TestCase):
 
     @classmethod
     def setUpClass(cls):
-        cls.html = (ROOT / "index.html").read_text()
+        cls.html = v117_without((ROOT / "index.html").read_text())
         found = V116_RE.search(cls.html)
         cls.section = found.group(2) if found else ""
 

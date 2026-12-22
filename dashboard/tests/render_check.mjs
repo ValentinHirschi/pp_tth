@@ -10,13 +10,15 @@ export async function checkPage() {
     one(selector).dispatchEvent(new Event("input", {bubbles: true}));
   };
   const assertions = [];
+  // v117: page text without the parts added on 22 Dec 2026, 21:06 UTC or marked as overtaken, for the older date guards.
+  const olderText = () => { const c = document.body.cloneNode(true); c.querySelectorAll("#quark-status, #status-link, .overtaken").forEach(e => e.remove()); return c.textContent; };
   const check = (condition, name) => {
     if (!condition) throw new Error(name + " at " + innerWidth + "px");
     assertions.push(name);
   };
   const fits = name => {
     const elems = all(".wrap, #theme, #theme label, .route, .step, .component, .sample-table, .matrix, .family-card, .gap, " +
-      ".overview, .fresh, .fixed, .brief, .progress-jump, .progress, .progress-steps, .progress-facts, #progress-limits, #grouping-correction, #triangle-poles, #shifted-poles, #engineering-summary, #corrected-poles, #engineering-details, #progress-notes, #correction-link, #failed-link, #corrected-link, #offline-check, #offline-link, #engineering-update, #engineering-update-details, #implementation-checks, #implementation-checks-details, #progress-answer, #error-propagation, #error-propagation-details, #partial-answer, #partial-execution, #partial-execution-details, #family-timing, #grouped-timing, #joined-timing, #engineering-timing, #reduction-example, #solver-example, #solver-followup, " +
+      ".overview, .fresh, .fixed, .brief, .progress-jump, .progress, .progress-steps, .progress-facts, #progress-limits, #grouping-correction, #triangle-poles, #shifted-poles, #engineering-summary, #corrected-poles, #engineering-details, #progress-notes, #correction-link, #quark-status, #quark-groups, .quark-facts > div, #status-link, .overtaken, #failed-link, #corrected-link, #offline-check, #offline-link, #engineering-update, #engineering-update-details, #implementation-checks, #implementation-checks-details, #progress-answer, #error-propagation, #error-propagation-details, #partial-answer, #partial-execution, #partial-execution-details, #family-timing, #grouped-timing, #joined-timing, #engineering-timing, #reduction-example, #solver-example, #solver-followup, " +
       ".clocks, .point-table, #point-source, #filters, #bars, .coverage-link, #detail, .detail-part, .dialog-main");
     const overflow = elems.filter(e => e.offsetWidth && e.scrollWidth > e.clientWidth + 2);
     check(document.documentElement.scrollWidth <= innerWidth + 1 && !overflow.length,
@@ -794,7 +796,7 @@ export async function checkPage() {
     !/;|:\s|\b(?:but|however|whereas|although|though|while|yet|despite|instead|rather|will|would|soon|forecast|estimated|speed-?up|faster|validat\w*|accepted|released|proven|verified|private|complete[sd]?|completion|history|tasks?|legacy|steward|agent|account|integrated)\b/i
       .test(prcText.replace("no graph credit", "")) &&
     !/\d/.test(prcText.replace("22 Dec 2026, 03:46 UTC", "").replace("Claude Opus 5.5", "").replace("GPT 6.3 Astra", "")) &&
-    document.body.textContent.split("22 Dec 2026").length === 3 && text("#engineering-integrals").split("22 Dec 2026").length === 2 &&
+    olderText().split("22 Dec 2026").length === 3 && text("#engineering-integrals").split("22 Dec 2026").length === 2 &&
     !prc.querySelector("a, img, svg, figure, details, summary, button, input, [tabindex]") && prcProbe === 35 && prcOwn === 35 &&
     prc.offsetWidth === one("#engineering-interfaces").offsetWidth && prc.scrollWidth <= prc.clientWidth &&
     document.documentElement.scrollWidth <= innerWidth && prcStyle.lineHeight === "22px" && prcStyle.marginTop === "16px" &&
@@ -845,7 +847,7 @@ export async function checkPage() {
     plain(itgScopes[0]) === plain(one("#engineering-precision .pole-scope")) &&
     plain(itgScopes[0]) === "Unpublished engineering on invented inputs outside production · independent checks still open · no graph credit · no values shown · no new physical result" &&
     plain(itgScopes[1]) === "Earlier engineering by Claude Opus 5.5 · this calculation, its review and the reference build by Claude Opus 5.6 · coordination by GPT 6.3 Astra · a model name does not establish correctness" &&
-    !/(?:2[3-9]|3[01]) Dec 2026|22 Dec 2026, (?:1[7-9]|2\d):|22 Dec 2026, 16:(?:1[1-9]|[2-5]\d)/.test(document.body.textContent),
+    !/(?:2[3-9]|3[01]) Dec 2026|22 Dec 2026, (?:1[7-9]|2\d):|22 Dec 2026, 16:(?:1[1-9]|[2-5]\d)/.test(olderText()),
     "Integrals note scope and date");
   const itgItems = all("#engineering-integrals-facts li");
   check(itgItems.map(li => plain(li.querySelector("b"))).join("|") === "Shared integrals.|One core.|Outside comparison.|What must still work." &&
@@ -873,9 +875,23 @@ export async function checkPage() {
     !itg.querySelector("a, img, svg, figure, details, summary, button, input, [tabindex]") &&
     itg.offsetWidth === one("#engineering-precision").offsetWidth && itg.scrollWidth <= itg.clientWidth && document.documentElement.scrollWidth <= innerWidth &&
     itgStyle.lineHeight === "22px" && itgStyle.marginTop === "16px" && Number.isInteger(itg.getBoundingClientRect().height), "Integrals note reading");
-  const integralsSentinel = "V116_FULL_PASS " + (assertions.length - beforeNote);
-  return {sentinel, labelSentinel, integralsSentinel, width: innerWidth, height: innerHeight, assertions: counted, labelAssertions,
-    integralsAssertions: assertions.length - beforeNote, images: images.length,
+  // v117: the block on the 87 quark graphs opens the section. One square per graph, filled or empty by the state of its row, sums and
+  // counts that fit, readable text and all overtaken leads marked directly above them. Counted apart from the checks above.
+  const integralsCount = assertions.length - beforeNote, beforeStatus = assertions.length;
+  const qRows = all("#quark-groups tbody tr"), num = e => Number(e.querySelector("b").textContent);
+  const sumOf = s => qRows.filter(e => e.dataset.second === s).reduce((n, e) => n + num(e), 0);
+  check(one("#progress > .row").nextElementSibling === one("#quark-status") && one("#quark-status").nextElementSibling === one("#sources-overtaken") &&
+    one("#sources-overtaken").nextElementSibling === one("#sources-answer") && one("#count-overtaken").nextElementSibling === one("#progress-figure") &&
+    one("#fresh-overtaken").nextElementSibling === one(".fresh .hero-number") && one("#status-link").hash === "#quark-status" && one("#status-link").offsetHeight >= 44, "Quark status place and marks");
+  check(qRows.length === 8 && sumOf("agrees") + sumOf("open") === 87 && all("#quark-groups tbody i").length === 87 &&
+    Number(text("#quark-agree")) === sumOf("agrees") && Number(text("#quark-open")) === sumOf("open") &&
+    qRows.every(e => e.querySelectorAll("i").length === num(e) && [...e.querySelectorAll("i")].every(i => i.offsetWidth >= 8 &&
+      (getComputedStyle(i).backgroundColor === "rgba(0, 0, 0, 0)") === (e.dataset.second === "open"))), "Quark status squares");
+  check(all("#quark-status :is(h3, h4, p, li, td, tbody th, dt, dd, .state), #status-link span, #status-link small, .overtaken, .overtaken a").every(e => e.checkVisibility() && e.scrollWidth <= e.clientWidth + 1 && ifcContrast(e) >= 4.5) &&
+    Number.isInteger(one("#quark-status").getBoundingClientRect().height) && !one("#quark-status").closest("details") && document.documentElement.scrollWidth <= innerWidth, "Quark status reading");
+  const integralsSentinel = "V116_FULL_PASS " + integralsCount, statusSentinel = "V117_FULL_PASS " + (assertions.length - beforeStatus);
+  return {sentinel, labelSentinel, integralsSentinel, statusSentinel, width: innerWidth, height: innerHeight, assertions: counted, labelAssertions,
+    integralsAssertions: integralsCount, images: images.length,
     overflow: document.documentElement.scrollWidth - innerWidth, alerts: all('[role="alert"]:not([hidden])').length,
     foldGuard, leadTaps: taps.map(t => ({href: t.href, lines: t.lines, points: t.points, own: t.own}))};
 }
@@ -889,7 +905,12 @@ if (typeof document === "undefined") {
     const {createHash} = await import("node:crypto");
     const {runInNewContext} = await import("node:vm");
     const read = path => readFileSync(new URL("../" + path, import.meta.url));
-    const pageV116 = read("index.html").toString();
+    // v117: the v116 page is rebuilt by removing the block on the 87 quark graphs, its link and the three dated notes, all whole lines,
+    // proven by the digest of the v116 bytes. Every older static check reads those bytes.
+    const pageV117 = read("index.html").toString(), v117Re = / *<section class="quark-status" id="quark-status"[\s\S]*?\n          <\/section>\n| *<p class="overtaken" id="(?:fresh|sources|count)-overtaken">[^\n]*\n| *<a class="status-link" id="status-link"[^\n]*\n/g;
+    assert.equal(pageV117.match(v117Re).length, 5);
+    const pageV116 = pageV117.replace(v117Re, "");
+    assert.equal(createHash("sha256").update(pageV116).digest("hex"), "8137f9bc6db9610b17de2ed15a8f35dbdc4fbc241a0a7d3649f297635d9fba21");
     // v116: the v115a page is rebuilt from the current page by removing exactly the one note on shared quark integrals, proven below by
     // the digest of its bytes. Every v115a and older static check reads those bytes. The note is checked at the end.
     const v116Re = /(          <\/details>\n)(          <section class="pole-check" id="engineering-integrals" aria-labelledby="engineering-integrals-title">\n[\s\S]*?\n          <\/section>\n)(          <section class="pole-check" id="engineering-precision" )/;
