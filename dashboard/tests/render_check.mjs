@@ -343,7 +343,9 @@ export async function checkPage() {
   const engText = eng ? eng.textContent.replace(/\s+/g, " ").trim() : "";
   const engStyle = eng ? getComputedStyle(eng) : null;
   check(!!eng && !one("#earlier-fold").open && !eng.closest("details") && eng.checkVisibility() && eng.offsetHeight > 0 &&
-    eng.parentElement === one("#progress") && eng.previousElementSibling === one("#earlier-fold") &&
+    eng.parentElement === one("#progress") && all("#engineering-interfaces").length === 1 &&
+    one("#earlier-fold").nextElementSibling === one("#engineering-interfaces") && one("#engineering-interfaces").parentElement === one("#progress") &&
+    one("#engineering-interfaces").nextElementSibling === eng && eng.previousElementSibling === one("#engineering-interfaces") &&
     eng.nextElementSibling === one(".progress-dates") && one("#sources-answer").nextElementSibling === one("#earlier-fold") &&
     ["static", "relative"].includes(engStyle.position) && engStyle.float === "none" && engStyle.display === "block" &&
     one("#sources-answer").getBoundingClientRect().bottom <= one("#earlier-fold").getBoundingClientRect().top &&
@@ -708,9 +710,49 @@ export async function checkPage() {
     document.documentElement.scrollWidth <= innerWidth && chkStyle.lineHeight === "22px" && chkStyle.marginTop === "16px" &&
     Number.isInteger(chk.getBoundingClientRect().height),
     "Engineering checks follow the date stamps");
+  // v114: the dated interface checks to 21 Dec 2026, 23:45 UTC stand directly after the closed fold of the earlier answers and
+  // directly before the 16:50 UTC progress, in normal flow and outside every fold, with scope, four labelled items, their limits
+  // and the attribution readable without interaction. Whole-pixel lines keep every later anchor offset.
+  const ifc = one("#engineering-interfaces");
+  const ifcText = ifc ? ifc.textContent.replace(/\s+/g, " ").trim() : "";
+  const ifcStyle = ifc ? getComputedStyle(ifc) : null;
+  const ifcColor = s => { const m = s.match(/[\d.]+/g).slice(0, 3).map(Number).map(v => v / 255).map(v => v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4); return 0.2126 * m[0] + 0.7152 * m[1] + 0.0722 * m[2]; };
+  const ifcContrast = e => { let b = e; while (b && getComputedStyle(b).backgroundColor.replace(/\s/g, "").match(/rgba\(\d+,\d+,\d+,0\)|transparent/)) b = b.parentElement;
+    const l1 = ifcColor(getComputedStyle(e).color), l2 = ifcColor(getComputedStyle(b || document.body).backgroundColor); return (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05); };
+  let ifcOwn = 0, ifcProbe = 0;
+  if (ifc) { ifc.scrollIntoView({block: "center"}); const r = ifc.getBoundingClientRect(); const y0 = Math.max(r.top, innerHeight * 0.25), y1 = Math.min(r.bottom, innerHeight * 0.75);
+    for (let j = 0; j < 5; j++) for (let i = 0; i < 7; i++) { const y = y0 + (y1 - y0) * (j + 0.5) / 5; const h = document.elementFromPoint(r.left + r.width * (i + 0.5) / 7, y);
+      ifcProbe++; if (h && ifc.contains(h) && !h.closest("a, button, summary")) ifcOwn++; }
+    window.scrollTo(0, 0); }
+  check(!!ifc && all("#engineering-interfaces").length === 1 && !one("#earlier-fold").open && !ifc.closest("details") && ifc.checkVisibility() &&
+    ifc.offsetHeight > 0 && ifc.parentElement === one("#progress") && ifc.previousElementSibling === one("#earlier-fold") &&
+    one("#earlier-fold").nextElementSibling === ifc && ifc.nextElementSibling === one("#engineering-progress") &&
+    one("#engineering-progress").nextElementSibling === one(".progress-dates") && one(".progress-dates").nextElementSibling === one("#engineering-checks") &&
+    one("#sources-answer").nextElementSibling === one("#earlier-fold") &&
+    ["static", "relative"].includes(ifcStyle.position) && ifcStyle.float === "none" && ifcStyle.display === "block" &&
+    one("#earlier-fold").getBoundingClientRect().bottom <= ifc.getBoundingClientRect().top &&
+    ifc.getBoundingClientRect().bottom <= one("#engineering-progress").getBoundingClientRect().top &&
+    text("#engineering-interfaces-title") === "Interface checks · to 21 Dec 2026, 23:45 UTC" &&
+    one("#engineering-interfaces-title time").dateTime === "2026-12-21T23:45Z" &&
+    all("#engineering-interfaces .pole-scope").map(e => e.textContent.replace(/\s+/g, " ").trim()).join("|") ===
+      "Unpublished tests on invented inputs outside production · independent checks still open · no graph credit · no values shown · no new physical result|Implementation and routine reviews by Claude Opus 5.5 · coordination by GPT 6.3 Astra · a model name does not establish correctness" &&
+    all("#engineering-interfaces-facts li").length === 4 &&
+    all("#engineering-interfaces-facts li b").map(e => e.textContent).join("|") === "What ran.|What broke.|Soft terms.|What must still work." &&
+    all("#engineering-interfaces-title, #engineering-interfaces-facts li, #engineering-interfaces .pole-scope").every(e => e.checkVisibility() &&
+      e.offsetHeight > 0 && e.scrollWidth <= e.clientWidth + 1 && ifcContrast(e) >= 4.5) &&
+    ["refuses numerical overflow, where an earlier guard could take inconsistent rows.", "A corrected copy of the lower package passed its own local checks.", "which stopped an earlier independent test from running unchanged.", "passed one series length silently and stopped with a panic on a shorter one.", "In exact text records a stated orientation could still be flipped through another path.", "The incoming massless spinors missed their precision targets at one invented point.", "printed a failed accuracy check near threshold and still returned values, as its independent review found.", "missed its resolution and controls and was refused.", "was inconclusive, and its first positive order stays unknown.", "withheld the product, since one finite term was unresolved.", "One generated coefficient table was checked at one synthetic geometry modulo one prime.", "It gives no reduction, overall normalization or checked physical sign.", "Fresh independent reviews of the new guards are still needed.", "Error spreads are estimates, not bounds.", "None of this gives a time for a full calculation.", "The hold on physical output stays.", "The diagnostic count and all earlier results, dates and limits are unchanged."]
+      .every(v => ifcText.split(v).length === 2) &&
+    !/;|:\s|\b(?:but|however|whereas|although|though|while|yet|despite|instead|rather|will|would|soon|forecast|estimated|speed-?up|faster|validat\w*|accepted|released|proven|verified|private|complete[sd]?|completion|history|tasks?|legacy|steward|agent|account)\b/i
+      .test(ifcText.replace("no graph credit", "")) &&
+    !/\d/.test(ifcText.replace("21 Dec 2026, 23:45 UTC", "").replace("Claude Opus 5.5", "").replace("GPT 6.3 Astra", "")) &&
+    !ifc.querySelector("a, img, svg, figure, details, summary, button, input, [tabindex]") && ifcProbe === 35 && ifcOwn === 35 &&
+    ifc.offsetWidth === one("#engineering-progress").offsetWidth && ifc.scrollWidth <= ifc.clientWidth &&
+    document.documentElement.scrollWidth <= innerWidth && ifcStyle.lineHeight === "22px" && ifcStyle.marginTop === "16px" &&
+    Number.isInteger(ifc.getBoundingClientRect().height),
+    "Interface checks follow the closed fold");
   window.scrollTo(0, 0);
-  // v113: reached only after every check above, the unchanged v112 checks and the v113 check, has passed.
-  const sentinel = "V113_FULL_PASS " + assertions.length;
+  // v114: reached only after every check above, the unchanged v113 checks with the one amended fold sequence and the v114 check, has passed.
+  const sentinel = "V114_FULL_PASS " + assertions.length;
   return {sentinel, width: innerWidth, height: innerHeight, assertions: assertions.length, images: images.length,
     overflow: document.documentElement.scrollWidth - innerWidth, alerts: all('[role="alert"]:not([hidden])').length,
     foldGuard, leadTaps: taps.map(t => ({href: t.href, lines: t.lines, points: t.points, own: t.own}))};
@@ -725,7 +767,14 @@ if (typeof document === "undefined") {
     const {createHash} = await import("node:crypto");
     const {runInNewContext} = await import("node:vm");
     const read = path => readFileSync(new URL("../" + path, import.meta.url));
-    const pageV113 = read("index.html").toString();
+    const pageV114 = read("index.html").toString();
+    // v114: the v113 page is rebuilt from the current page by removing exactly the one interface checks section, proven by the
+    // SHA-256 of the v113 bytes. Every v113 and older static check below reads those bytes. The section is checked at the end.
+    const v114Re = /(          <\/details>\n)(          <section class="pole-check" id="engineering-interfaces" aria-labelledby="engineering-interfaces-title">\n[\s\S]*?\n          <\/section>\n)(          <section class="pole-check" id="engineering-progress" )/;
+    const v114Match = pageV114.match(v114Re);
+    assert.ok(v114Match && pageV114.split('id="engineering-interfaces"').length === 2);
+    const pageV113 = pageV114.replace(v114Re, (_m, a, _s, c) => a + c);
+    assert.equal(createHash("sha256").update(pageV113).digest("hex"), "8fb274812e2ba5a332bc9d2705a89a5607104e7aaced92b442a5107f9b3303cc");
     // v113: the v112 page is rebuilt from the current page by removing exactly the one engineering checks section, proven by
     // the SHA-256 of the v112 bytes. Every v112 and older static check below reads those bytes. The section is checked at the end.
     const v113Re = /(<p class="progress-dates">[^\n]*<\/p>\n)(          <section class="pole-check" id="engineering-checks" aria-labelledby="engineering-checks-title">\n[\s\S]*?\n          <\/section>\n)(          <p class="progress-lead">The <b>530 \/ 530<\/b>)/;
@@ -1271,6 +1320,15 @@ if (typeof document === "undefined") {
     assert.ok(["They share one library for the scalar integrals, so agreement alone cannot settle the finite master values or higher orders.", "A missing transverse term can pass a test through the finite part and change the next term, which contributes when multiplied by a pole.", "The scalar test failed at its default settings and has no rigorous error bound.", "The original lower interface can silently drop a missing helicity or stop with a panic on an extra one.", "Its origin and any compensation further down are unresolved.", "leave precision near a rotated beam and checks of the inputs open.", "with some unnecessary refusals and extra checking cost.", "The grouped continuation to physical inputs is open.", "The proposed input checks for the lower interface are separate work, and independent reviews of the new parts are still needed.", "None of this gives a time for a full calculation.", "Local timings are not the run of one full point, and the earlier timed evidence on this page stands.", "The hold on physical output stays.", "The diagnostic count and all earlier results, dates and limits are unchanged."].every(v => v113Text.split(v).length === 2));
     assert.ok(css.split("#engineering-checks, #engineering-checks * { line-height: 22px; }").length === 2 &&
       css.split("#engineering-checks").length === 3);
+    // v114: one interface checks section after the fold with its scope, items, qualifications and whole-pixel lines.
+    const v114Section = v114Match[2];
+    assert.ok(pageV114.length === pageV113.length + v114Section.length && pageV114.split("21 Dec 2026, 23:45 UTC").length === 2 &&
+      pageV114.split('<time datetime="2026-12-21T23:45Z">').length === 2 && !/(?:2[2-9]|3[01]) Dec 2026|21 Dec 2026, 23:(?:4[6-9]|5\d)/.test(pageV114) &&
+      pageV114.split("Claude Opus 5.5").length === pageV113.split("Claude Opus 5.5").length + 1 &&
+      pageV114.split('<p class="progress-dates">')[1].split("</p>")[0] === pageV113.split('<p class="progress-dates">')[1].split("</p>")[0] &&
+      ["refuses numerical overflow, where an earlier guard could take inconsistent rows.", "A corrected copy of the lower package passed its own local checks.", "which stopped an earlier independent test from running unchanged.", "passed one series length silently and stopped with a panic on a shorter one.", "In exact text records a stated orientation could still be flipped through another path.", "The incoming massless spinors missed their precision targets at one invented point.", "printed a failed accuracy check near threshold and still returned values, as its independent review found.", "missed its resolution and controls and was refused.", "was inconclusive, and its first positive order stays unknown.", "withheld the product, since one finite term was unresolved.", "One generated coefficient table was checked at one synthetic geometry modulo one prime.", "It gives no reduction, overall normalization or checked physical sign.", "Fresh independent reviews of the new guards are still needed.", "Error spreads are estimates, not bounds.", "None of this gives a time for a full calculation.", "The hold on physical output stays.", "The diagnostic count and all earlier results, dates and limits are unchanged."].every(v => v114Section.split(v).length === 2) &&
+      !/<a |<img|<svg|<details|<summary|<button|<input|tabindex|hidden|style=/.test(v114Section));
+    assert.ok(css.split("#engineering-interfaces, #engineering-interfaces * { line-height: 22px; }").length === 2 && css.split("#engineering-interfaces").length === 3);
     assert.ok(v113Text.startsWith("Engineering checks · to 21 Dec 2026, 20:27 UTC Newest engineering note · unpublished tests on invented inputs") &&
       v113Text.endsWith("by GPT 6.3 Astra · a model name does not establish correctness") && v113Section.split("<li>").length === 5 &&
       !/<a |<img|<svg|<details|<button|<input|tabindex|hidden|style=/.test(v113Section) &&
