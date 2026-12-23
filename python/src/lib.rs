@@ -30,6 +30,37 @@ fn as_python<'py>(py: Python<'py>, data: &impl serde::Serialize) -> PyResult<Bou
         .call_method1("loads", (PyBytes::new(py, &bytes),))
 }
 
+/// One-loop amplitudes at any event, computed directly without an anchor or stored integrals.
+#[pyfunction]
+#[pyo3(signature=(channel,momenta,top_mass,higgs_mass,mu_squared,*,n_light=5,last_epsilon_power=0))]
+#[allow(clippy::too_many_arguments)]
+fn full_virtual<'py>(
+    py: Python<'py>,
+    channel: &str,
+    momenta: [[f64; 4]; 5],
+    top_mass: f64,
+    higgs_mass: f64,
+    mu_squared: f64,
+    n_light: u32,
+    last_epsilon_power: i32,
+) -> PyResult<Bound<'py, PyAny>> {
+    let channel = channel_named(channel)?;
+    let result = py
+        .detach(|| {
+            core_calculation::live::full_virtual(
+                channel,
+                &momenta,
+                top_mass,
+                higgs_mass,
+                mu_squared,
+                n_light,
+                last_epsilon_power,
+            )
+        })
+        .map_err(PyValueError::new_err)?;
+    as_python(py, &result)
+}
+
 /// Full Born, UV counterterms and signed universal infrared poles, resolved by helicity.
 #[pyfunction]
 fn born_and_poles<'py>(
@@ -381,6 +412,7 @@ fn pp_tth(module: &Bound<'_, PyModule>) -> PyResult<()> {
     module.add_class::<Calculator>()?;
     module.add_class::<FullCalculator>()?;
     module.add_function(wrap_pyfunction!(published_anchor, module)?)?;
+    module.add_function(wrap_pyfunction!(full_virtual, module)?)?;
     module.add_function(wrap_pyfunction!(full_gluon_poles, module)?)?;
     module.add_function(wrap_pyfunction!(two_loop_light_poles, module)?)?;
     module.add_function(wrap_pyfunction!(born_and_poles, module)?)

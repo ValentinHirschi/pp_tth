@@ -55,6 +55,7 @@ struct FullPoint {
 }
 
 struct Event {
+    momenta: Momenta,
     point: PhaseSpacePoint,
     causal_height: Option<f64>,
     waypoints: Vec<ComplexWaypoint>,
@@ -87,6 +88,10 @@ struct Request {
     #[serde(default)]
     native_cdr: bool,
 }
+
+/// Printed whenever the older route is chosen.
+const ANCHOR_ROUTE: &str = "note: with an anchor, full_virtual moves scalar integrals that are stored or must first be solved at the anchor. \
+This route cannot compute a new event by itself. Leave out the anchor to compute any event directly.";
 
 fn run() -> Result<(), String> {
     let request: Request = serde_json::from_reader(io::stdin().lock())
@@ -153,6 +158,7 @@ fn evaluate_request(request: Request) -> Result<(), String> {
             };
             let point = point(momenta).map_err(|e| format!("point {}: {e}", i + 1))?;
             Ok(Event {
+                momenta,
                 point,
                 causal_height,
                 waypoints,
@@ -202,15 +208,54 @@ fn evaluate_request(request: Request) -> Result<(), String> {
                     "unknown full_virtual batch field {key:?}. The reduction_table and waypoints fields belong to a point"
                 ));
             }
+            if !two_loop && request.anchor.is_none() {
+                let source_field = [
+                    ("anchor_reduction_table", request.anchor_reduction_table.is_some()),
+                    ("published_boundary", request.published_boundary.is_some()),
+                    ("boundary_cache", request.boundary_cache.is_some()),
+                    ("source_digits", request.source_digits.is_some()),
+                    ("warm_digits", request.warm_digits.is_some()),
+                ];
+                if let Some((name, _)) = source_field.iter().find(|(_, given)| *given) {
+                    return Err(format!(
+                        "{name} belongs to the route with stored integrals and needs an anchor; full_virtual without an anchor computes every event directly"
+                    ));
+                }
+                if let Some(i) = points.iter().position(|e| {
+                    !e.waypoints.is_empty()
+                        || e.reduction_table.is_some()
+                        || e.warm_digits.is_some()
+                        || e.causal_height.is_some()
+                }) {
+                    return Err(format!(
+                        "point {}: waypoints, causal_height, warm_digits and reduction_table need an anchor",
+                        i + 1
+                    ));
+                }
+                return write_batch(&points, |e| {
+                    pp_tth::live::full_virtual(
+                        request.channel,
+                        &e.momenta,
+                        request.top_mass,
+                        request.higgs_mass,
+                        mu_squared,
+                        n_light,
+                        request.last_epsilon_power.unwrap_or(0),
+                    )
+                });
+            }
             if !two_loop && n_light != FULL_VIRTUAL_N_LIGHT {
-                return Err("full_virtual requires n_light = 5".into());
+                return Err("full_virtual with an anchor requires n_light = 5".into());
             }
             let anchor = point(
                 request
                     .anchor
-                    .ok_or("full_virtual requires an explicit anchor (five external momenta)")?,
+                    .ok_or("this contribution requires an explicit anchor (five external momenta)")?,
             )
             .map_err(|e| format!("anchor: {e}"))?;
+            if !two_loop {
+                eprintln!("{ANCHOR_ROUTE}");
+            }
             let options = FullVirtualOptions::for_source(
                 request.last_epsilon_power.unwrap_or(i32::from(all_gluon)),
                 request.source_digits,
@@ -371,11 +416,14 @@ fn main() -> std::process::ExitCode {
                 "with kind finite_interference, colour_amplitudes or colour_bilinears, finite and optional epsilon_one rows. ",
                 "For the CDR simple pole choose native_cdr=true with a native gg anchor through order +1, or supply the signed inclusive order-one cdr_hard_epsilon_one per point. ",
                 "Set boundary_cache to persist scalar sources.\n",
-                "full_virtual requires anchor (five external momenta) and n_light = 5. ",
-                "The batch accepts last_epsilon_power (−2 to +2, default 0), source_digits (native default 12, published default 6), ",
+                "full_virtual computes any event directly, without stored integrals, for n_light 0 to 5 and last_epsilon_power 0 or 1 (default 0). ",
+                "An event without a reliable answer stops the batch with a reason.\n",
+                "With anchor (five external momenta) full_virtual uses the older route, which needs integrals stored or solved at the anchor ",
+                "and cannot compute a new event by itself; it requires n_light = 5. ",
+                "It accepts last_epsilon_power (−2 to +2, default 0), source_digits (native default 12, published default 6), ",
                 "warm_digits and anchor_reduction_table. Set published_boundary to an explicit ",
                 "Buccioni one_loop_amflow directory to use its measured physical anchor.\n",
-                "Each full_virtual point can also be an object with momenta, waypoints, ",
+                "With an anchor each point can also be an object with momenta, waypoints, ",
                 "causal_height, warm_digits and reduction_table. A positive causal_height requests ",
                 "a certified contour. Each explicit waypoint lists five [real,imag] ",
                 "pairs in absolute (s12,t13,t14,t23,t24)/mt²."
@@ -437,10 +485,36 @@ mod tests {
     }
 
     #[test]
+    fn without_an_anchor_events_are_computed_or_refused() {
+        let mut direct = request();
+        direct.as_object_mut().unwrap().remove("anchor");
+        for (field, value, reason) in [
+            ("last_epsilon_power", json!(2), "0 or 1"),
+            ("n_light", json!(6), "n_light"),
+            ("source_digits", json!(12), "needs an anchor"),
+        ] {
+            let mut r = direct.clone();
+            r[field] = value;
+            assert!(evaluate(r).unwrap_err().contains(reason));
+        }
+        let mut r = direct.clone();
+        r["points"] = json!([{"momenta":r["points"][0], "warm_digits":9}]);
+        assert!(evaluate(r).unwrap_err().contains("need an anchor"));
+        // All final momenta and the beams in one plane: there is no reliable number.
+        let mut r = direct;
+        r["points"][0] = json!([
+            [6., 0., 0., 6.],
+            [6., 0., 0., -6.],
+            [17f64.sqrt(), 4., 0., 0.],
+            [17f64.sqrt(), -4., 0., 0.],
+            [12. - 2. * 17f64.sqrt(), 0., 0., 0.]
+        ]);
+        r["higgs_mass"] = json!(12. - 2. * 17f64.sqrt());
+        assert!(evaluate(r).unwrap_err().contains("singular"));
+    }
+
+    #[test]
     fn malformed_full_virtual_batches_fail_before_solving() {
-        let mut missing = request();
-        missing.as_object_mut().unwrap().remove("anchor");
-        assert!(evaluate(missing).unwrap_err().contains("explicit anchor"));
         for (field, value, reason) in [
             ("n_light", json!(4), "n_light = 5"),
             ("last_epsilon_power", json!(3), "last_epsilon_power"),

@@ -2,7 +2,7 @@
 
 This project computes the Born and complete one-loop QCD helicity amplitudes for q q̄ → t t̄ H and gg → t t̄ H. Both channels reproduce signed complex MadLoop interferences through the finite term at six events each. At the published gluon-fusion benchmark, the spin sum reproduces all five printed coefficients from ε⁻² through ε². [Helicity comparisons](benchmarks/oneloop-full-amplitude.md) · [Published benchmark replay](benchmarks/full-virtual-buccioni.json)
 
-**Status, 23 December 2026.** At $m_t=173.3$ GeV and $m_H=125$ GeV the complete one-loop call cannot evaluate a new event in practice at present. The Born amplitudes, the one-loop poles and the two-light-loop contribution are not affected. [Details](#full-virtual)
+**Status, 23 December 2026.** `full_virtual` without an anchor computes any new event of both channels directly, through ε¹, for any top and Higgs mass. The older call with an anchor still does not accept the stored starting integrals of the release. [New call](#full-virtual-at-any-event) · [Older call](#full-virtual-with-an-anchor)
 
 The two-closed-top coefficient of the NNLO double virtual is available through the finite term in both channels at 500 GeV and 1 TeV. The release provides the signed Born–two-loop interference, one-loop square and their sum in bare and five-flavour UV-renormalized conventions. [Directed graph census, fixed-event results and independent replay](double_heavy_double_virtual/README.md)
 
@@ -96,11 +96,30 @@ The example below uses the 500 GeV reference point. Run `cargo run --release --l
 
 Use `"channel": "qqbar"` for quark annihilation. The `born_and_poles` result includes the full signed complex interferences 2⟨M₀|M₁⟩ at ε⁻² and ε⁻¹, along with the UV additions through ε². The coupling uses nₗ active light flavours with the top decoupled. The heavy mass, residue and Yukawa coupling use the on-shell scheme. The finite UV addition is only one part of the finite virtual amplitude.
 
-Set `"contribution": "light_quark"` to evaluate the loop diagrams containing a closed massless flavour, including the real and absorptive parts. The returned ε powers run from −2 to +2 and include the loop factor 1/(16π²). Set `n_light` to 1 for a per-flavour result. The RustFlow boundary at `s_hat/mt² = 16` is shared across the batch. Add `"boundary_cache": "checks/boundaries"` to keep its verified coefficients and uncertainties across invocations. The cache identity includes the differential system, master order, loop normalization, physical sheet and exact anchor coordinate. Per-point timing separates the Born calculation, path setup, transport and projection.
+Set `"contribution": "light_quark"` to evaluate the loop diagrams containing a closed massless flavour, including the real and absorptive parts. The returned ε powers run from −2 to +2 and include the loop factor 1/(16π²). Set `n_light` to 1 for a per-flavour result. The RustFlow boundary at `s_hat/mt² = 16` is shared across the batch. Add `"boundary_cache": "checks/boundaries"` to keep its verified coefficients and uncertainties across invocations. A cache belongs to one build: after a change of the Cargo files of this project, as on 23 December 2026, start with a new cache directory. The cache identity includes the differential system, master order, loop normalization, physical sheet and exact anchor coordinate. Per-point timing separates the Born calculation, path setup, transport and projection.
 
-### Full virtual
+### Full virtual at any event
 
-> **Status, 23 December 2026.** At present this call does not accept the stored starting integrals of the release (quark channel, 500 GeV). The solver ties stored integrals to the exact build. Their identity also covers the Cargo files of this project, which changed on 11 December, and the Cargo configuration of the user. The version of the solver has not changed. For gluon fusion at $m_t=173.3$ GeV and $m_H=125$ GeV the release has no stored integrals. If the stored integrals of another build are present, the call stops with an error. Without them it calculates the starting integrals from the beginning. In a test in the quark channel this was not finished after 600 CPU seconds. The lower two two-loop poles in gluon fusion, 1/ε² and 1/ε, are affected too when they need this one-loop input. A replacement that takes any event without stored integrals is being tested. The text below describes the call with usable starting integrals. The comparison with MadLoop at six events per channel used scalar integrals of an independent library, not starting integrals of this call.
+Set `contribution` to `full_virtual` and give the events. Every event is computed directly: no anchor, no stored integrals, no preparation.
+
+```sh
+jq '. + {contribution:"full_virtual", channel:"gg", n_light:5, last_epsilon_power:0}' point.json |
+  cargo run --release --locked --bin pp_tth
+```
+
+`last_epsilon_power` is 0 (default) or 1, `n_light` 0 to 5; masses and scale are free. In Python: `pp_tth.full_virtual(channel, momenta, mt, mh, mu_squared, n_light=5, last_epsilon_power=0)`. The calculation is the crate [`oneloop_live`](oneloop_live/README.md), which can also be built and used alone. It tests the infrared poles and exact relations such as the Ward identities at every event. An event for which these fail, or for which two evaluations disagree, stops the batch with a reason; events in one plane with the beams or exactly at a threshold are among them.
+
+The amplitudes, interferences and the Born keep their names, colour basis, helicity order and phases. Each amplitude has two errors: `..._abs_error` for the numerics and `..._input_error` for the rounding of the given momenta. `colour_master_abs_error` and `master_abs_error` hold the complete numerical error of the renormalised part. The two roundoff estimates `colour_projection_roundoff_estimate` and `projection_roundoff_estimate` are left out because the errors contain them, `colour_numerator_roundoff_sensitivity` and `numerator_roundoff_sensitivity` are replaced by the input errors, and the preparation and route records are left out because there is no preparation. Order $\epsilon^2$ and `native_cdr` need the older route.
+
+Multiplied by $16\pi^2$, the `hard_amplitudes` at orders 0 and 1 are the `finite` and `epsilon_one` rows of a `one_loop_hard` input of kind `colour_amplitudes` for `full_gluon_poles`.
+
+To test a clean copy with one new event per channel, run `bash oneloop_live/tests/release_test.sh`.
+
+### Full virtual with an anchor
+
+This older route moves scalar integrals that are stored, or first solved at the anchor. It cannot compute a new event by itself, and says so on standard error.
+
+> **Status, 23 December 2026.** At present the call with an anchor does not accept the stored starting integrals of the release (quark channel, 500 GeV). The solver ties stored integrals to the exact build. Their identity also covers the Cargo files of this project, which changed on 11 December and again on 23 December with the call without an anchor, and the Cargo configuration of the user. The version of the solver has not changed. For gluon fusion at $m_t=173.3$ GeV and $m_H=125$ GeV the release has no stored integrals. If the stored integrals of another build are present, the call stops with an error. Without them it calculates the starting integrals from the beginning. In a test in the quark channel this was not finished after 600 CPU seconds. The lower two two-loop poles in gluon fusion, 1/ε² and 1/ε, are affected too when they take this one-loop input from an anchor. They can take it from the [call without an anchor](#full-virtual-at-any-event) instead. The text below describes the call with usable starting integrals. The comparison with MadLoop at six events per channel used scalar integrals of an independent library, not starting integrals of this call.
 
 Set `contribution` to `full_virtual` and supply an explicit physical `anchor` in the same five-momentum format. The generated process includes five light flavours, so set `n_light` to 5. For example, the following command uses the event in `point.json` as the anchor and requests the quark-channel finite coefficient and both poles.
 

@@ -1,0 +1,34 @@
+[package]
+name = "oneloop_live"
+version = "0.1.0"
+edition = "2021"
+description = "One-loop amplitudes for q qbar and g g to t tbar H at any event, without stored integrals"
+publish = false
+
+[lib]
+path = "src/lib.rs"
+
+[[bin]]
+name = "oneloop-live"
+path = "src/bin/oneloop-live.rs"
+
+[dependencies]
+
+[profile.release]
+opt-level = 3
+debug = false
+lto = false # no dependencies: nothing to gain
+codegen-units = 1
+panic = "abort"
+
+[profile.test]
+opt-level = 3
+
+[workspace]
+
+# For quick rebuilds while working on the code.
+[profile.quick]
+inherits = "release"
+lto = false
+codegen-units = 16
+incremental = false
