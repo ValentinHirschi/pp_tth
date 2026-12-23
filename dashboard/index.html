@@ -49,7 +49,7 @@
       <p>Results could not be verified.</p><button id="retry" type="button">Retry results</button>
     </div>
     <div id="content" hidden>
-      <a class="status-link" id="status-link" href="#quark-status"><span><b>All 87 quark graphs</b> have diagnostic values at three new events · 22 Dec 2026 <span aria-hidden="true">↓</span></span><small>The count of 81 below is overtaken</small></a>
+      <a class="status-link" id="status-link" href="#quark-status"><span><b>Light-quark loop correction agrees with published numbers</b> at three points with another Higgs mass · diagnostic · 23 Dec 2026 <span aria-hidden="true">↓</span></span><small>The count of 81 below is overtaken</small></a>
       <a class="progress-jump" id="progress-jump" href="#progress" aria-label="Quark progress at changing momenta. The same 81 of 87 quark graphs returned together at each of two known events, counted once. Diagnostic only, on an unreleased core version. The four pentabubble graphs come from stored values computed beforehand. Candidate values, none shown. Engineering evidence 20 Dec 2026, 06:35 UTC. Correction on 20 Dec 2026, 13:15 UTC. 19 of the 81 were integrated graph by graph and both of those paths are stopped. A pole test at a changed collision energy failed on 20 Dec 2026, 13:11 UTC. A separate corrected pole test at the same energy passed conditionally on 20 Dec 2026, 14:27 UTC. It was not blind and the earlier failure stands. A separate grouped offline check at the same energy on 20 Dec 2026, 17:07 UTC reassembled stored records and agreed within the quoted errors. It is no new run and gives no new count. The count stays at 81. Go to progress"><span class="jump-label">Changing momenta · q q̄ nₗ¹ · <time datetime="2026-12-20T06:35Z">20 Dec 2026, 06:35 UTC</time></span><span class="jump-count">The same <strong>81</strong> of 87 quark graphs returned together at each of two known events</span><span class="jump-scope">Diagnostic only · unreleased core · stored pentabubble values · no values shown</span><span class="jump-alert">Correction · 19 of the 81 integrated graph by graph · pole test at a changed energy failed · count unchanged</span><span class="jump-next">Progress <span aria-hidden="true">↓</span></span></a>
       <a class="correction-link" id="correction-link" href="#grouping-correction">Correction to how the 81 were computed · 20 Dec 2026 <span aria-hidden="true">↓</span></a>
       <a class="correction-link" id="failed-link" href="#shifted-poles">Failed pole test at a changed energy · 20 Dec 2026 <span aria-hidden="true">↓</span></a>
@@ -101,8 +101,8 @@
             <span class="state diagnostic">Engineering test</span>
           </div>
           <section class="quark-status" id="quark-status" aria-labelledby="quark-status-title">
-            <h3 id="quark-status-title">Where the 87 quark graphs stand <span>· to <time datetime="2026-12-22T22:29Z">22 Dec 2026, 22:29 UTC</time></span> <span class="state diagnostic">Diagnostic</span></h3>
-            <p class="quark-lead">All 87 two-loop graphs with one light-quark loop have diagnostic values at three new events. A second derivation through the finite part agrees for all <b id="quark-agree">87</b> graphs, and <b id="quark-open">0</b> are still open. This is no physical result and adds no approved graph.</p>
+            <h3 id="quark-status-title">Where the 87 quark graphs stand <span>· to <time datetime="2026-12-23T00:01Z">23 Dec 2026, 00:01 UTC</time></span> <span class="state diagnostic">Diagnostic</span></h3>
+            <p class="quark-lead">All 87 two-loop graphs with one light-quark loop have diagnostic values at three new events. A second derivation through the finite part agrees for all <b id="quark-agree">87</b> graphs, and <b id="quark-open">0</b> are still open. Their renormalised sum agrees with published numbers at three points with another Higgs mass. This is no physical result and adds no approved graph.</p>
             <!-- Next update. A row that opens again needs its data-second, its label, the two counts 87 and 0 above and the key for empty squares in the caption. -->
             <table class="quark-table" id="quark-groups">
               <caption>One square is one graph. <span class="quark-key" data-second="agrees"><span class="quark-cells" aria-hidden="true"><i></i></span> filled, second derivation agrees</span></caption>
@@ -120,6 +120,12 @@
             </table>
             <p class="quark-note" id="quark-review"><b>Separate review.</b> At all four events, the three new ones and 500 GeV, both calculations of every group agree through the finite part. The comparison is made for the sum of each group, not graph by graph. The acceptance rule was fixed before the second values of five of the eight groups were final. The other three already had theirs. Taken by its letter the rule is not met, because it also asks for agreement at pole orders where a group has no pole. The reading for those orders was written after the values existed. Its writer had not seen the second values of three groups and knew the first findings of the review on the other five. With that reading the three new events pass.</p>
             <p class="quark-note">The last column belongs to the first values. It says how much each group adds to the estimated error of the finite coefficient at the three new events. A mistake that nobody has noticed is not part of it.</p>
+            <div id="quark-published">
+              <p class="quark-note"><b>Comparison with published numbers.</b> After renormalisation, the finite part of our two-loop correction with one light-quark loop agrees with the paper arXiv:2402.03301 at its three points, which have another Higgs mass. The differences are 0.3, 0.3 and 0.1 percent. That is 1.0, 1.2 and 0.1 times the sum of both errors, and nearly all of that error is the one printed in the paper. Counting also the three colour parts and the term with an added top-quark loop, 14 of 15 values agree within three times the summed errors. One colour part at one point is off by 3.6, and the rule allows one such value. Leaving out any of the eight groups, or turning its sign, would have shown.</p>
+              <p class="quark-note"><b>Order of work.</b> The rule was written before our values at these points existed. Its author, the coordinator of the calculations, had seen the published numbers. Our values were fixed before another worker opened the published ones and compared. By their own statement, the workers behind our values had not opened them.</p>
+              <p class="quark-note"><b>What went wrong.</b> The paper also gives values before renormalisation. They agree only with a factor S_ε², the square of the usual factor (4π)^ε exp(−γε). Our prediction had left it out because of a wrong sentence in the coordinator’s brief. As our prediction was labelled, 36 of the 51 non-zero values before renormalisation disagree, and the rule is not met. The factor was looked for and found only after the published numbers were open, because the values did not fit. With it all 51 agree, and only then is the rule met. A second worker, not told our answer, derived the same factor from the paper, which implies the loop measure but does not write it down. The agreement after renormalisation does not depend on the factor.</p>
+              <p class="quark-note"><b>Limits.</b> Three points at another Higgs mass teach nothing about other regions, such as near a threshold. The comparison tests the programs of the second values. The programs of the first values agree with them at our own masses. Our own stated errors are far smaller than the paper can test. An error of less than about 1 percent in one group, or errors of two groups that cancel, can stay hidden.</p>
+            </div>
             <div class="quark-facts">
               <div id="quark-poles">
                 <h4>Pole test, all eight groups together</h4>
@@ -127,22 +133,21 @@
                 <p>This test uses only the second values. Each number is the largest difference between the summed graphs and the theory prediction at the four events, divided by the value of the largest group and rounded up. At 1/ε⁴ no group has a pole. The sum there differs from the prediction by less than 1 part in 10¹⁷ of the largest 1/ε³ value. One zero there comes without an error, so that order is judged with the other errors.</p>
                 <ul>
                   <li><b>Planted faults.</b> In six of the eight groups each graph was left out once and given the wrong sign once. The test found all of these faults. The first two groups in the table were not tried.</li>
-                  <li><b>Limits.</b> A factor common to all groups and the prediction stays hidden, and the test says nothing about the finite part.</li>
+                  <li><b>Limits.</b> A factor common to all groups and the prediction stays hidden, and the test says nothing about the finite part. It cannot see a changed normalisation of the finite order in the two groups “One gluon with both ends on the top line” and “Gluon that splits into two”.</li>
                 </ul>
               </div>
               <div id="quark-finite">
                 <h4>Finite coefficient</h4>
-                <p>From the first values alone its estimated error is at most 2 parts in 10,000. From the second values alone it differs by at most 1.1 parts in 100,000 at all four events, inside the estimated errors. The second values state smaller errors, and this comparison tests them only to the accuracy of the first. A second worker combined the first values independently and got the same numbers.</p>
+                <p>From the first values alone its estimated error is at most 2 parts in 10,000. From the second values alone it differs by at most 1.1 parts in 100,000 at all four events, inside the estimated errors. The second values state smaller errors, and this comparison tests them only to the accuracy of the first. In the first two groups of the table their stated errors leave out the rounding of the printed digits, which does not change the finite coefficient. A second worker combined the first values independently and got the same numbers.</p>
                 <ul>
-                  <li><b>Not established.</b> Both calculations share the reading of the conventions, the list of the 87 graphs and the constants of renormalisation and infrared subtraction. A mistake there would not show in this comparison.</li>
+                  <li><b>Not established.</b> Both calculations share the reading of the conventions, the list of the 87 graphs and the constants of renormalisation and infrared subtraction. A mistake there would not show between the two. The published numbers now test the conventions, the list of graphs and the constants of renormalisation, but only in the sum and only to the accuracy given above. They do not test the constants of infrared subtraction, our own masses, the ’t Hooft–Veltman scheme that we use there, or single groups and graphs.</li>
                   <li><b>One term is new.</b> At 500 GeV the earlier value lacks a term that is 84 percent as large as the new value. Apart from it, both agree to 2 parts in a million.</li>
                 </ul>
               </div>
               <div id="quark-missing">
                 <h4>Missing for an established quark result</h4>
                 <ul>
-                  <li>A comparison with published numbers at another Higgs mass. It is being prepared and not yet made.</li>
-                  <li>Many events instead of single ones.</li>
+                  <li>Many events instead of single ones. A test over 120 events, without the six graphs of the light-quark triangle, has no result yet.</li>
                   <li>The time per event.</li>
                   <li>A decision to adopt the result. The errors so far are estimates, not bounds.</li>
                 </ul>

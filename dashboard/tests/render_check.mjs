@@ -890,6 +890,9 @@ export async function checkPage() {
       (getComputedStyle(i).backgroundColor === "rgba(0, 0, 0, 0)") === (e.dataset.second === "open"))), "Quark status squares");
   check(all("#quark-status :is(h3, h4, p, li, td, tbody th, dt, dd, .state), #status-link span, #status-link small, .overtaken, .overtaken a").every(e => e.checkVisibility() && e.scrollWidth <= e.clientWidth + 1 && ifcContrast(e) >= 4.5) &&
     Number.isInteger(one("#quark-status").getBoundingClientRect().height) && !one("#quark-status").closest("details") && document.documentElement.scrollWidth <= innerWidth, "Quark status reading");
+  // v119: the comparison with published numbers stands open before the three boxes, with its four paragraphs.
+  check(one("#quark-published").nextElementSibling === one("#quark-status .quark-facts") && all("#quark-published > p.quark-note").length === 4 &&
+    one("#quark-published").childElementCount === 4 && text("#quark-published").includes("S_ε²"), "Quark published comparison");
   const integralsSentinel = "V116_FULL_PASS " + integralsCount, statusSentinel = "V117_FULL_PASS " + (assertions.length - beforeStatus);
   return {sentinel, labelSentinel, integralsSentinel, statusSentinel, width: innerWidth, height: innerHeight, assertions: counted, labelAssertions,
     integralsAssertions: integralsCount, images: images.length,
