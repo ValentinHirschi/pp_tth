@@ -10,7 +10,7 @@ export async function checkPage() {
     one(selector).dispatchEvent(new Event("input", {bubbles: true}));
   };
   const assertions = [];
-  // v117: page text without the parts added on 22 Dec 2026, now to 22:29 UTC, or marked as overtaken, for the older date guards.
+  // v117: page text without the parts added since 22 Dec 2026 or marked as overtaken, for the older date guards.
   const olderText = () => { const c = document.body.cloneNode(true); c.querySelectorAll("#quark-status, #status-link, .overtaken").forEach(e => e.remove()); return c.textContent; };
   const check = (condition, name) => {
     if (!condition) throw new Error(name + " at " + innerWidth + "px");
@@ -18,7 +18,7 @@ export async function checkPage() {
   };
   const fits = name => {
     const elems = all(".wrap, #theme, #theme label, .route, .step, .component, .sample-table, .matrix, .family-card, .gap, " +
-      ".overview, .fresh, .fixed, .brief, .progress-jump, .progress, .progress-steps, .progress-facts, #progress-limits, #grouping-correction, #triangle-poles, #shifted-poles, #engineering-summary, #corrected-poles, #engineering-details, #progress-notes, #correction-link, #quark-status, #quark-groups, .quark-facts > div, #status-link, .overtaken, #failed-link, #corrected-link, #offline-check, #offline-link, #engineering-update, #engineering-update-details, #implementation-checks, #implementation-checks-details, #progress-answer, #error-propagation, #error-propagation-details, #partial-answer, #partial-execution, #partial-execution-details, #family-timing, #grouped-timing, #joined-timing, #engineering-timing, #reduction-example, #solver-example, #solver-followup, " +
+      ".overview, .fresh, .fixed, .brief, .progress-jump, .progress, .progress-steps, .progress-facts, #progress-limits, #grouping-correction, #triangle-poles, #shifted-poles, #engineering-summary, #corrected-poles, #engineering-details, #progress-notes, #correction-link, #quark-status, #quark-groups, .quark-facts > div, #quark-details, #status-link, .overtaken, #failed-link, #corrected-link, #offline-check, #offline-link, #engineering-update, #engineering-update-details, #implementation-checks, #implementation-checks-details, #progress-answer, #error-propagation, #error-propagation-details, #partial-answer, #partial-execution, #partial-execution-details, #family-timing, #grouped-timing, #joined-timing, #engineering-timing, #reduction-example, #solver-example, #solver-followup, " +
       ".clocks, .point-table, #point-source, #filters, #bars, .coverage-link, #detail, .detail-part, .dialog-main");
     const overflow = elems.filter(e => e.offsetWidth && e.scrollWidth > e.clientWidth + 2);
     check(document.documentElement.scrollWidth <= innerWidth + 1 && !overflow.length,
@@ -884,15 +884,21 @@ export async function checkPage() {
     one("#sources-overtaken").nextElementSibling === one("#sources-answer") && one("#count-overtaken").nextElementSibling === one("#progress-figure") &&
     one("#fresh-overtaken").nextElementSibling === one(".fresh .hero-number") && one("#status-link").hash === "#quark-status" && one("#status-link").offsetHeight >= 44, "Quark status place and marks");
   check(qRows.length === 8 && sumOf("agrees") + sumOf("open") === 87 && all("#quark-groups tbody i").length === 87 &&
-    Number(text("#quark-agree")) === sumOf("agrees") && Number(text("#quark-open")) === sumOf("open") &&
+    Number(text("#quark-agree")) + Number(text("#quark-zero")) === sumOf("agrees") && text("#quark-zero") === "2" && Number(text("#quark-open")) === sumOf("open") &&
     ["agrees", "open"].every(s => all(`#quark-groups .quark-key[data-second="${s}"]`).length === Number(sumOf(s) > 0)) &&
     qRows.every(e => e.querySelectorAll("i").length === num(e) && [...e.querySelectorAll("i")].every(i => i.offsetWidth >= 8 &&
       (getComputedStyle(i).backgroundColor === "rgba(0, 0, 0, 0)") === (e.dataset.second === "open"))), "Quark status squares");
-  check(all("#quark-status :is(h3, h4, p, li, td, tbody th, dt, dd, .state), #status-link span, #status-link small, .overtaken, .overtaken a").every(e => e.checkVisibility() && e.scrollWidth <= e.clientWidth + 1 && ifcContrast(e) >= 4.5) &&
+  check(all("#quark-status :is(h3, h4, p, li, td, tbody th, dt, dd, .state, summary), #status-link span, #status-link small, .overtaken, .overtaken a").filter(e => !e.matches("#quark-details > p")).every(e => e.checkVisibility() && e.scrollWidth <= e.clientWidth + 1 && ifcContrast(e) >= 4.5) &&
     Number.isInteger(one("#quark-status").getBoundingClientRect().height) && !one("#quark-status").closest("details") && document.documentElement.scrollWidth <= innerWidth, "Quark status reading");
-  // v119: the comparison with published numbers stands open before the three boxes, with its four paragraphs.
-  check(one("#quark-published").nextElementSibling === one("#quark-status .quark-facts") && all("#quark-published > p.quark-note").length === 4 &&
+  // v119: the comparison with published numbers stands open before the pole test, with its four paragraphs.
+  check(one("#quark-published").nextElementSibling === one("#quark-poles").parentElement && one("#quark-poles").parentElement.matches(".quark-facts") && all("#quark-published > p.quark-note").length === 4 &&
     one("#quark-published").childElementCount === 4 && text("#quark-published").includes("S_ε²"), "Quark published comparison");
+  // v120: what is missing and the test at new events stand open above the table. The details start closed, open without script and are readable then.
+  { const more = one("#quark-details"), paragraphs = all("#quark-details > p"), closed = !more.open && paragraphs.every(e => !e.checkVisibility()), now = one("#quark-now");
+    more.open = true;
+    check(closed && one(".quark-lead").nextElementSibling === now && all("#quark-status > .quark-table, #quark-status > #quark-now")[0] === now && now.children[0] === one("#quark-missing") && now.children[1] === one("#quark-new") &&
+      paragraphs.length === 7 && paragraphs.every(readable) && one("#quark-details > summary").offsetHeight >= 44 && more.scrollWidth <= more.clientWidth && document.documentElement.scrollWidth <= innerWidth, "Quark status order and details");
+    more.open = false; }
   const integralsSentinel = "V116_FULL_PASS " + integralsCount, statusSentinel = "V117_FULL_PASS " + (assertions.length - beforeStatus);
   return {sentinel, labelSentinel, integralsSentinel, statusSentinel, width: innerWidth, height: innerHeight, assertions: counted, labelAssertions,
     integralsAssertions: integralsCount, images: images.length,
@@ -913,7 +919,9 @@ if (typeof document === "undefined") {
     // proven by the digest of the v116 bytes. Every older static check reads those bytes.
     const pageV117 = read("index.html").toString(), v117Re = / *<section class="quark-status" id="quark-status"[\s\S]*?\n          <\/section>\n| *<p class="overtaken" id="(?:fresh|sources|count)-overtaken">[^\n]*\n| *<a class="status-link" id="status-link"[^\n]*\n/g;
     assert.equal(pageV117.match(v117Re).length, 5);
-    const pageV116 = pageV117.replace(v117Re, "");
+    // v120: one sentence outside the block and the notes is no longer true for the quark graphs. The older text is put back here.
+    assert.equal(pageV117.split("A general program for both channels that accepts changing momenta is still missing.").length, 2);
+    const pageV116 = pageV117.replace(v117Re, "").replace("A general program for both channels that accepts changing momenta is still missing.", "A general program that accepts changing momenta is still being built.");
     assert.equal(createHash("sha256").update(pageV116).digest("hex"), "8137f9bc6db9610b17de2ed15a8f35dbdc4fbc241a0a7d3649f297635d9fba21");
     // v116: the v115a page is rebuilt from the current page by removing exactly the one note on shared quark integrals, proven below by
     // the digest of its bytes. Every v115a and older static check reads those bytes. The note is checked at the end.

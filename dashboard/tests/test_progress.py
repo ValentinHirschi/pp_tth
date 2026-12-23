@@ -796,25 +796,33 @@ V117_STATES = {"agrees": '<span class="state diagnostic">Agrees</span>', "open":
 V118_POLES = [("1/ε³", "6 × 10⁻¹⁵"), ("1/ε²", "3 × 10⁻¹¹"), ("1/ε", "8 × 10⁻¹¹")]
 V118_LIMITS = (  # v119: the shared inputs and the open points below follow the comparison with published numbers
     "The comparison is made for the sum of each group, not graph by graph.", "The acceptance rule was fixed before the second values of five of the eight groups were final. The other three already had theirs.",
-    "In six of the eight groups each graph was left out once and given the wrong sign once.", "it differs by at most 1.1 parts in 100,000 at all four events, inside the estimated errors.",
+    "In six of the eight groups each graph was left out once and given the wrong sign once.", "it differs by at most 1.1 parts in 100,000 at all four earlier events, inside the estimated errors.",
     "Taken by its letter the rule is not met, because it also asks for agreement at pole orders where a group has no pole.",
     "The reading for those orders was written after the values existed.",
     "Its writer had not seen the second values of three groups and knew the first findings of the review on the other five.",
     "A mistake that nobody has noticed is not part of it.",
     "This test uses only the second values.", "divided by the value of the largest group and rounded up.",
-    "One zero there comes without an error, so that order is judged with the other errors.", "The first two groups in the table were not tried.",
+    "One zero there comes without an error, so that order is judged with the other errors.", "For the 42 non-zero graphs of the first two groups this was done later, in the program for all graphs and at one earlier event only. There too the test found all of these faults.",
     "A factor common to all groups and the prediction stays hidden, and the test says nothing about the finite part.",
     "this comparison tests them only to the accuracy of the first.",
     "Both calculations share the reading of the conventions, the list of the 87 graphs and the constants of renormalisation and infrared subtraction. "
     "A mistake there would not show between the two.",
     "The published numbers now test the conventions, the list of graphs and the constants of renormalisation, but only in the sum and only to the accuracy given above.",
     "They do not test the constants of infrared subtraction, our own masses, the ’t Hooft–Veltman scheme that we use there, or single groups and graphs.",
-    "All 87 two-loop graphs with one light-quark loop have diagnostic values at three new events.", "Their renormalised sum agrees with published numbers at three points with another Higgs mass.",
-    "The list holds 443 graphs, of which 407 can contribute. The other 36 are zero.",
+    "At four earlier events both calculations of every group agree through the finite part.", "The acceptance rule is not met by its letter, only with a reading that was written after the values existed.",
+    "At 1/ε⁴ no group has a pole.", "With that reading the three events with changed momenta pass.",
     "It cannot see a changed normalisation of the finite order in the two groups “One gluon with both ends on the top line” and “Gluon that splits into two”.",
     "In the first two groups of the table their stated errors leave out the rounding of the printed digits, which does not change the finite coefficient.",
-    "Many events instead of single ones. A test over 120 events, without the six graphs of the light-quark triangle, has no result yet.",
-    "The time per event.", "A decision to adopt the result. The errors so far are estimates, not bounds.")
+    # v120: what is checked apart, what is not, and the older test over 120 events with its limits
+    "Other calculations of our own agree for the on-shell constants, the infrared constants, the tree, the light-quark bubble and, at one known event only, the product of one-loop amplitudes.", "In the renormalisation part one value misses our limit by a factor of about 1.4, so this point counts as missed. The limit is 1 part in 10¹⁰ of the squared tree times the loop factor 1/(16π²)². No constant is shown to be wrong.",
+    "Ten planted faults were run as well. The comparison stopped nine of them, two only as incomplete, and missed the exchange named above. It is not yet written down for every independent program which leg is which. So this check is neither finished nor passed.",
+    "A common multiple of the tree in both calculations would be seen at the known points only, not at the new events.",
+    "One value of the published comparison stays off by 3.6 summed errors without a known cause.",
+    "It covers the programs for 81 graphs, without the six graphs of the light-quark triangle.", "The events and a rule were fixed before the run.",
+    "In the third run, after a change to the program, its normal and its precise setting agree at all of them within the stated errors.",
+    "Both settings use the same formulas, so this tests only the numerics.",
+    "Outside this list, an earlier version stated errors that were 49 and 170 times too small at 2 of 24 events very close to singular configurations.",
+    "The cause is repaired, and the program now refuses both events.")
 # v119: the comparison with published numbers. Every sentence of it is fixed here, and no other may be added.
 V119_SHARES = ["Negligible", "Negligible", "2 to 40 percent", "55 to 97 percent", "0.1 to 1 percent", "Negligible", "0.2 to 4 percent", "Negligible"]
 V119_PUBLISHED = (
@@ -835,6 +843,75 @@ V119_PUBLISHED = (
     "The comparison tests the programs of the second values.", "The programs of the first values agree with them at our own masses.",
     "Our own stated errors are far smaller than the paper can test.",
     "An error of less than about 1 percent in one group, or errors of two groups that cancel, can stay hidden.")
+# v120: the full text of the lead, the open points, the test at new events, its conditions and the time per event. The words stand here
+# once more, so a removed limit, an added sentence or a changed number is found. The text on the new events follows the signed plan.
+V120_BOXES = {
+    "lead": ('<p class="quark-lead">',
+        "Our calculations cover 85 of the 87 two-loop graphs with one light-quark loop, and the other 2 are exactly zero, because they contain a massless loop without any scale.",
+        "A second derivation agrees for every group at four earlier events, with 0 graphs open, and a test at nine new events has no result yet.",
+        "Our comparison program for it had a fault and is being repaired.",
+        "This is no physical result and adds no approved graph."),
+    "open points": ('<div id="quark-missing">', "Missing for an established quark result",
+        "The repair and audit of the comparison program, and the first three events compared once more.", "The comparison at the other six new events.", "A finished and passed check of the inputs that both calculations share.", "The test over 120 events for the complete program.",
+        "Better independent values where they are missing or not precise enough.",
+        "One more version of the program, tested again in full.",
+        "In the present version the stated error of one lower-order number, which is exactly zero, was too small.",
+        "A decision to adopt the result.", "The errors so far are estimates, not bounds."),
+    "test at new events": ('<div id="quark-new">', "Test at new events",
+        "Three of nine new events have been compared and nothing has stopped the test.", "This is not a result yet.", "The test goes on.",
+        "Fault. Our comparison program had a fault, found after the first three events were compared.",
+        "It did not notice when the two printed parts of the product of one-loop amplitudes were exchanged.",
+        "It is being repaired and audited before any further event is compared, and the three events are then compared once more.",
+        "Its first and its corrected verdict will both be given.",
+        "Gaps. The independent values for the lower orders at two events and for three groups of graphs at the highest energy, the third, fourth and fifth in the table, are missing or not precise enough.",
+        "So at these two events nothing can be said about the sum, and this comparison will stay incomplete.", "It can still fail.",
+        "How it is done. The nine events and the rules were chosen before the programs ran there.",
+        "One worker ran the complete program, another independent programs of our own, and a third compared.",
+        "The comparison program had two audits and was repaired after the first.", "The second allowed its use with limits."),
+    "conditions": ('<div id="quark-scope">', "What the test is about",
+        "Quantity. The part of the two-loop correction to q q̄ → t t̄ H with one light-quark loop.",
+        "It is the two-loop amplitude times the tree, and the product of one-loop amplitudes.",
+        "We use the ’t Hooft–Veltman scheme, minimal infrared subtraction and a scale equal to the top mass.",
+        "Internal support only. This holds for the product of one-loop amplitudes, the infrared constants, the ε² term of the light-quark bubble and the change of scale.",
+        "Open difference. One colour part at one point of the paper below is off by 3.6 summed errors, or 2.4 with half a printed unit added, without an explanation.",
+        "Not covered. Narrow strips at the edges of the tested range, a pair at its threshold in a nearly planar event, a forward particle at a threshold, and a slow pair flying along the beam.",
+        "Finite parts. The program has no test of its finite parts from inside.", "They rest on the comparison with the other programs.",
+        "Status. No physical result is adopted."),
+    "one program": ('<p class="quark-note" id="quark-program">',
+        "One program for all graphs. One program now computes these 85 graphs and the lower orders.",
+        "An ordinary event takes 2.4 to 3.8 seconds on one core.",
+        "Difficult events, close to a threshold or another singular configuration, mostly take 5 to 34 seconds, and three extreme ones took 97 to 140 seconds.",
+        "The machine was busy, so the times are upper values.",
+        "Bulletin 387 gave 2 to 3 seconds as the sum of two programs, before this measurement.",
+        "The program’s own checks see wrong poles, and numbers that must be zero by counting but are not.", "They do not see a wrong finite part.",
+        "The program was changed two times after failures in its own stability test, before the comparison at the new events."),
+    "gluon channel": ('<p class="quark-note" id="quark-gluon">',
+        "Gluon channel. The list holds 443 graphs, of which 407 can contribute, and 357 of these have only a light quark loop and fall into 17 families of integrals.",
+        "Work on them rests at the moment.")}
+# v120b: the three dated notes outside the block, word by word. Two graphs are exactly zero, so none says "all 87".
+V120_NOTES = {
+    "fresh note": ('<p class="overtaken" id="fresh-overtaken">',
+        "Overtaken on 22 Dec 2026.", "The 77 and the missing graphs below show the state of 18 Dec 2026.",
+        "As of 23 Dec 2026 our calculations cover 85 of the 87 quark graphs at three events with changed momenta, and the other two are exactly zero.",
+        "The sum is still not approved.", "See where the 87 quark graphs stand ."),
+    "sources note": ('<p class="overtaken" id="sources-overtaken">',
+        "Overtaken on 22 Dec 2026.", "The next paragraph is kept as it was.",
+        "A second derivation of the eleven graphs agrees with our program at two events through the finite part, in the same scheme for the light-quark current.",
+        "It did not examine the other calculation named there, so the cause of that difference stays unsettled.", "Since 23 Dec 2026 the quark calculation has a measured time, given above."),
+    "count note": ('<p class="overtaken" id="count-overtaken">',
+        "Overtaken on 22 Dec 2026.", "The count of 81 and the six missing triangle graphs below describe joined runs at two events up to 20 Dec 2026.",
+        "As of 23 Dec 2026 our calculations cover 85 of the 87 quark graphs at three events with changed momenta, and the other two are exactly zero.",
+        "One program computes the 85 graphs.", "See where the 87 quark graphs stand .")}
+# The one sentence outside the block and the notes that is no longer true for the quark graphs: new text and old text. The old text is put back for every older guard.
+V120_OUTSIDE = ("A general program for both channels that accepts changing momenta is still missing.",
+                "A general program that accepts changing momenta is still being built.")
+# Words and numbers that would turn the unfinished comparison into a pass. They may not enter through the text above either.
+V120_PASS = r"(?i)\d|\b(?:agree\w*|match\w*|pass\w*|succe\w*|validat\w*|confirm\w*|proven|proves?|consisten\w*|established|within|blocks?|differ\w*|percent)\b"
+V120_IDS = ["quark-status", "quark-status-title", "quark-agree", "quark-zero", "quark-open", "quark-now", "quark-missing", "quark-new", "quark-scope", "quark-groups", "quark-review",
+            "quark-program", "quark-published", "quark-poles", "quark-pole-limits", "quark-shared", "quark-details", "quark-gluon"]
+# Everything else a reader sees in the block, without the texts fixed above and the published part: the table, the review, the pole test, the shared inputs and the details.
+V120_REST_SHA256 = "800489ddc0b6718c98ef0442e047218f9c6504d361efb352c5125235659cb29e"
+V120_DETAILS = '            <details class="progress-more" id="quark-details">\n              <summary>'
 V119_RE = re.compile(r' *<div id="quark-published">\n.*?\n            </div>\n(?=            <div class="quark-facts">\n)', re.S)
 V117_ROW = re.compile(r'<tr data-second="(\w+)"><th scope="row">([^<]+)</th><td data-label="Graphs"><b>(\d+)</b><span class="quark-cells" '
                       r'aria-hidden="true">((?:<i></i>)+)</span></td><td data-label="Second derivation">(.*?)</td>')
@@ -842,25 +919,59 @@ V117_ROW = re.compile(r'<tr data-second="(\w+)"><th scope="row">([^<]+)</th><td 
 V117_INTERNAL = r"(?i)\b(?:P500|E[A-F]|q36|q11|mixed8|topline8|topside6|triangle6|crossline8|penta4|sha256|receipts?|token|licen[cs]e|account)\b|/\w+/|https?:"
 
 
+def v120_box(block, name):
+    """The parts of a page block that show one fixed text, without comments. Exactly one is allowed."""
+    start = V120_BOXES[name][0]
+    end = "</p>" if start.startswith("<p") else "\n              </div>"
+    return re.findall(re.escape(start) + r".*?" + re.escape(end), re.sub(r"(?s)<!--.*?-->", "", block), re.S)
+
+
+def v120_problems(link, block):
+    """Name every fixed text that is changed, and every other word on the new events."""
+    bad, rest = [], re.sub(r"(?s)<!--.*?-->", "", block)
+    for name, (_, *sentences) in V120_BOXES.items():
+        parts = v120_box(block, name)
+        if [v106_plain(p) for p in parts] != [" ".join(sentences)]:
+            bad.append(name)
+        for part in parts:
+            rest = rest.replace(part, "")
+    shown = " ".join(V120_BOXES["test at new events"][1:]) + " " + v106_plain(link).replace("· 23 Dec 2026", "").replace("The count of 81 below is overtaken", "")
+    if re.search(V120_PASS, shown):
+        bad.append("pass word")
+    if len(re.findall(r"(?i)\bnew\s+events?\b", v106_plain(rest))) > 1:  # only the sentence on the multiple of the tree, fixed as a limit
+        bad.append("new events elsewhere")
+    if hashlib.sha256(v106_plain(V119_RE.sub("", rest)).encode("utf-8")).hexdigest() != V120_REST_SHA256:
+        bad.append("other text")
+    if re.findall(r'\bid="([^"]+)"', block) != V120_IDS:
+        bad.append("order")
+    if block.count("<details") != 1 or block.count(V120_DETAILS) != 1 or "S_ε²" in block[block.find("<details"):]:
+        bad.append("details")
+    if re.search(r"(?i)\ball 87\b", v106_plain(block)):  # two of the 87 are exactly zero and have no computed value
+        bad.append("all 87")
+    return bad
+
+
 def v117_without(html):
-    """Rebuild the v116 page exactly by removing the block, its link and the three dated notes."""
-    return V117_RE.sub("", html)
+    """Rebuild the v116 page exactly by removing the block, its link and the three dated notes, and by putting back the one older sentence."""
+    return V117_RE.sub("", html).replace(*V120_OUTSIDE)
 
 
 def v117_problems(html):
     """Name every rule of the block that a page breaks."""
     parts, bad = V117_RE.findall(html), []
-    if len(parts) != 5 or [(p.count("22 Dec 2026"), p.count("23 Dec 2026")) for p in parts] != [(0, 1), (1, 0), (0, 1), (1, 0), (1, 0)]:
+    if len(parts) != 5 or [(p.count("22 Dec 2026"), p.count("23 Dec 2026")) for p in parts] != [(0, 1), (1, 1), (0, 1), (1, 1), (1, 1)]:
         return ["parts or date"]
     link, fresh, block, lead, count = parts
     if hashlib.sha256(v117_without(html).encode("utf-8")).hexdigest() != V116_INDEX_SHA256:
         bad.append("v116 page not restored exactly")
+    if html.count(V120_OUTSIDE[0]) != 1 or V120_OUTSIDE[1] in html:
+        bad.append("general program")
     if block + lead + '          <p class="progress-lead progress-current" id="sources-answer">' not in html or \
             count + '          <figure class="nest-figure" id="progress-figure">' not in html or link + '      <a class="progress-jump"' not in html or \
             fresh + '          <div class="hero-number">\n            <span class="channel" aria-label="Quark annihilation">' not in html:
         bad.append("place")
-    if block.count('<time datetime="2026-12-23T00:01Z">23 Dec 2026, 00:01 UTC</time>') != 1 or not all("<b>Overtaken on 22 Dec 2026.</b>" in p for p in (fresh, lead, count)) or \
-            html.count("23 Dec 2026") != 2 or re.search(r"\b(?:2[4-9]|3[01]) Dec 2026\b|23 Dec 2026, (?!00:0[01] UTC)|2026-12-(?:23T(?!00:01Z)|2[4-9]|3[01])", html):  # nothing after the stamp above, change both together
+    if block.count('<time datetime="2026-12-23T05:38Z">23 Dec 2026, 05:38 UTC</time>') != 1 or not all("<b>Overtaken on 22 Dec 2026.</b>" in p for p in (fresh, lead, count)) or \
+            html.count("23 Dec 2026") != 5 or re.search(r"\b(?:2[4-9]|3[01]) Dec 2026\b|23 Dec 2026, (?!05:38 UTC)|2026-12-(?:23T(?!05:38Z)|2[4-9]|3[01])", html):  # nothing after the stamp above, change both together
         bad.append("date")
     rows = V117_ROW.findall(block)
     if [int(r[2]) for r in rows] != V117_GROUPS or sum(V117_GROUPS) != 87 or block.count("<tr") != 9 or any(r[3].count("<i>") != int(r[2]) for r in rows):
@@ -868,10 +979,18 @@ def v117_problems(html):
     if any(V117_STATES.get(r[0]) != r[4] for r in rows):
         bad.append("state and label")
     sums = {s: str(sum(int(r[2]) for r in rows if r[0] == s)) for s in V117_STATES}
-    if re.findall(r'<b id="quark-(agree|open)">(\d+)</b>', block) != [("agree", sums["agrees"]), ("open", sums["open"])]:
+    # v120: two graphs of the first group are exactly zero. They are named in its row and are not among the computed ones.
+    if re.findall(r'<b id="quark-(agree|zero|open)">(\d+)</b>', block) != [("agree", str(int(sums["agrees"]) - 2)), ("zero", "2"), ("open", sums["open"])] or \
+            [r[1].endswith(", two of them exactly zero") for r in rows] != [True] + [False] * 7:
         bad.append("counts")
-    if set(re.findall(r"\b(?:[Aa]ll|the) (?:<b[^>]*>)?(\d+)(?:</b>)? (?:two-loop graphs|quark graphs|graphs)\b", "".join(parts))) != {"87"}:
+    # v120b: one sentence of the count note may name the 85, exactly as fixed in V120_NOTES. Every other total stays 87.
+    if set(re.findall(r"\b(?:[Aa]ll|the) (?:<b[^>]*>)?(\d+)(?:</b>)? (?:two-loop graphs|quark graphs|graphs)\b", link + fresh + block + lead + count.replace(" One program computes the 85 graphs. See ", " See ", 1))) != {"87"}:
         bad.append("totals")
+    for note, (name, (start, *sentences)) in zip((fresh, lead, count), V120_NOTES.items()):
+        if not note.strip().startswith(start) or v106_plain(re.sub(r"(?s)<!--.*?-->", "", note)) != " ".join(sentences):
+            bad.append(name)
+    if re.search(r"(?i)\ball 87\b", v106_plain(link + fresh + lead + count)):
+        bad.append("all 87")
     if set(re.findall(r'class="quark-key" data-second="(\w+)"', block)) != {r[0] for r in rows}:
         bad.append("key of the squares")
     if re.findall(r"<dt>([^<]*)</dt><dd>([^<]*)</dd>", block) != V118_POLES:
@@ -880,12 +999,13 @@ def v117_problems(html):
         bad.append("shares")
     if any(v106_plain(re.sub(r"(?s)<!--.*?-->", "", block)).count(s) != 1 for s in V118_LIMITS):  # a sentence in a comment is not shown
         bad.append("limits")
+    bad += v120_problems(link, block)
     published = V119_RE.findall(block)
     said = v106_plain(published[0]) if len(published) == 1 else ""
     rest = re.sub("|".join(map(re.escape, V119_PUBLISHED)), "", said).split()  # only the four headings may be left
     if any(said.count(s) != 1 for s in V119_PUBLISHED) or rest != "Comparison with published numbers. Order of work. What went wrong. Limits.".split():
         bad.append("published numbers")
-    if "<b>Light-quark loop correction agrees with published numbers</b> at three points with another Higgs mass · diagnostic · 23 Dec 2026 <" not in link:
+    if '<span><b>Quark test at new events has no result yet</b>, fault found in the comparison program · diagnostic · 23 Dec 2026 <span aria-hidden="true">↓</span></span><small>The count of 81 below is overtaken</small></a>' not in link:
         bad.append("link")
     if set(re.findall(r'class="state ([^"]*)"', block)) - {"diagnostic", "open"} or \
             re.search(r"(?i)\b(?:validated|approved result|qualified|proven|confirmed)\b", block) or block.count("<b>Not established.</b>") != 1 or \
@@ -913,15 +1033,15 @@ class QuarkStatusGuard(unittest.TestCase):
 
     def test_faults_are_named(self):
         for old, new, rule in (("<b>36</b>", "<b>35</b>", "graphs"), ('data-second="agrees"><th', 'data-second="open"><th', "state and label"),
-                               ('<b id="quark-agree">87</b>', '<b id="quark-agree">83</b>', "counts"), ('<b id="quark-open">0</b>', '<b id="quark-open">4</b>', "counts"),
+                               ('<b id="quark-agree">85</b>', '<b id="quark-agree">87</b>', "counts"), ('<b id="quark-zero">2</b>', '<b id="quark-zero">0</b>', "counts"), (", two of them exactly zero", "", "counts"), ('<b id="quark-open">0</b>', '<b id="quark-open">4</b>', "counts"),
                                ('class="state diagnostic">Agrees', 'class="state open">Under way', "state and label"),
-                               ("All 87 two-loop graphs", "All 85 two-loop graphs", "totals"), ("list of the 87 graphs", "list of the 78 graphs", "totals"),
+                               ("of the 87 two-loop graphs", "of the 85 two-loop graphs", "totals"), ("list of the 87 graphs", "list of the 78 graphs", "totals"),
                                ("<dd>3 × 10⁻¹¹</dd>", "<dd>8 × 10⁻¹¹</dd>", "pole numbers"), ("<dt>1/ε³</dt>", "<dt>1/ε²</dt>", "pole numbers"),
                                ('class="quark-key" data-second="agrees"', 'class="quark-key" data-second="open"', "key of the squares"),
                                ('class="state diagnostic">Agrees', 'class="state qualified">Agrees', "status"), ("<b>Not established.</b> ", "", "status"),
-                               ("T00:01Z", "T00:14Z", "date"), ("23 Dec 2026, 00:01 UTC", "23 Dec 2026, 00:02 UTC", "date"), ("23 Dec 2026, 00:01 UTC", "22 Dec 2026, 22:29 UTC", "parts or date"),
-                               ("A second worker", "On 23 Dec 2026 a second worker", "parts or date"), ("Higgs mass · diagnostic ·", "Higgs mass ·", "link"), ("2 to 40 percent", "0.2 to 4 percent", "shares"),
-                               ("three new events. A second derivation", "three new events. <!-- A second derivation", "limits"), ('<span class="state diagnostic">Diagnostic</span></h3>', "</h3>", "status"),
+                               ("T05:38Z", "T05:39Z", "date"), ("23 Dec 2026, 05:38 UTC", "23 Dec 2026, 05:39 UTC", "date"), ("23 Dec 2026, 05:38 UTC", "22 Dec 2026, 22:29 UTC", "parts or date"),
+                               ("A second worker", "On 23 Dec 2026 a second worker", "parts or date"), ("comparison program · diagnostic ·", "comparison program ·", "link"), ("2 to 40 percent", "0.2 to 4 percent", "shares"),
+                               ("This test uses only the second values.", "<!-- This test uses only the second values. -->", "limits"), ("It can still fail.", "<!-- It can still fail. -->", "test at new events"), ('<span class="state diagnostic">Diagnostic</span></h3>', "</h3>", "status"),
                                ("The sum is still not approved.", "The sum is approved.", "status"), ("With it all 51 agree", "This holds at all masses. With it all 51 agree", "published numbers"), ("A second worker", "On 24 Dec 2026 a second worker", "date"), ("6 × 10⁻¹⁵", "1.2345", "values"), ("Light-quark triangle", "triangle6", "internal words"),
                                ("<b>Overtaken on 22 Dec 2026.</b>", "<b>Note, 22 Dec 2026.</b>", "date"), ("<b>530 / 530</b>", "<b>529 / 530</b>", "v116 page not restored exactly")):
             self.assertIn(old, self.html)
@@ -932,15 +1052,16 @@ class QuarkStatusGuard(unittest.TestCase):
         for limit in V118_LIMITS:
             self.assertEqual(self.html.count(limit), 1, limit)
             self.assertIn(limit, block)
-            self.assertEqual(v117_problems(self.html.replace(limit, "")), ["limits"], limit)
+            self.assertEqual(v117_problems(self.html.replace(limit, "")), ["limits", "other text"], limit)
         first, second, third = (number for _, number in V118_POLES)
         for a, b in ((first, second), (first, third), (second, third)):
             swapped = self.html.replace(f"<dd>{a}</dd>", "<dd>#</dd>").replace(f"<dd>{b}</dd>", f"<dd>{a}</dd>").replace("<dd>#</dd>", f"<dd>{b}</dd>")
-            self.assertEqual(v117_problems(swapped), ["pole numbers"], (a, b))
+            self.assertEqual(v117_problems(swapped), ["pole numbers", "other text"], (a, b))
 
     def test_published_comparison_keeps_numbers_faults_and_limits(self):
         part, = V119_RE.findall(self.html)
-        self.assertLess(self.html.index(part), self.html.index("<h4>Missing for an established quark result</h4>"))
+        self.assertLess(self.html.index("<h4>Missing for an established quark result</h4>"), self.html.index(part))  # v120: the open points now come first
+        self.assertLess(self.html.index(part), self.html.index('<details class="progress-more" id="quark-details">'))
         self.assertNotIn("not yet made", self.html)
         for sentence in V119_PUBLISHED:
             self.assertEqual(self.html.count(sentence), 1, sentence)
@@ -953,7 +1074,61 @@ class QuarkStatusGuard(unittest.TestCase):
             self.assertIn("published numbers", v117_problems(self.html.replace(part, wrong)), part[m.start() - 30:m.end() + 10])
         # The whole part, or only its paragraph on what went wrong or on the limits, cannot disappear.
         for gone in (part, *re.findall(r' *<p class="quark-note"><b>(?:What went wrong|Limits)\.</b>[^\n]*\n', part)):
-            self.assertEqual(v117_problems(self.html.replace(gone, "")), ["published numbers"], gone[:80])
+            # v120: without the whole part its place in the order is missing too
+            self.assertEqual(v117_problems(self.html.replace(gone, "")), ["order"] * (gone == part) + ["published numbers"], gone[:80])
+
+    def test_unfinished_test_is_never_a_pass(self):
+        block = V117_RE.findall(self.html)[2]
+        for name, (_, *sentences) in V120_BOXES.items():
+            part, = v120_box(block, name)
+            self.assertEqual(self.html.count(part), 1, name)
+            # Every piece of text between two tags, and every sentence that stands in one piece, is needed.
+            pieces = {p.strip() for p in re.split(r"<[^>]+>", part) if p.strip()} | {s for s in sentences if s in part}
+            self.assertGreaterEqual(len(pieces), len(sentences), name)
+            for piece in pieces:
+                self.assertIn(name, v117_problems(self.html.replace(part, part.replace(piece, "", 1))), piece)
+            # Every number that a reader sees is changed once, the times per event among them.
+            for m in re.finditer(r"\d+", part):
+                if part.rfind("<", 0, m.start()) <= part.rfind(">", 0, m.start()):
+                    wrong = part[:m.end() - 1] + str((int(m.group()[-1]) + 1) % 10) + part[m.end():]
+                    self.assertIn(name, v117_problems(self.html.replace(part, wrong)), part[m.start() - 30:m.end() + 10])
+        # Words of a pass, in the box, in the link and anywhere else in the block.
+        for old, new, rule in (("nothing has stopped the test", "all of them agree", "test at new events"), ("This is not a result yet.", "The test is passed.", "test at new events"),
+                               ("Three of nine new events", "All nine new events", "test at new events"), ("will stay incomplete", "is complete", "test at new events"),
+                               ("has no result yet</b>, fault found in the comparison program", "</b>, three events agree", "link"), ("has no result yet</b>, fault found in the comparison program", "</b>, three events agree", "pass word"),
+                               # The fault of the comparison program cannot leave the link, the lead, the box or the check of the shared inputs.
+                               ("</b>, fault found in the comparison program", "</b>", "link"), (" Our comparison program for it had a fault and is being repaired.", "", "lead"),
+                               ("<li><b>Fault.</b> Our comparison program had a fault, found after the first three events were compared. It did not notice when the two printed parts of the product of one-loop amplitudes were exchanged. It is being repaired and audited before any further event is compared, and the three events are then compared once more. Its first and its corrected verdict will both be given.</li>", "", "test at new events"), (", and missed the exchange named above.", ".", "limits"), ("So this check is neither finished nor passed.", "", "limits"), ("In the renormalisation part one value misses our limit by a factor of about 1.4, so this point counts as missed. The limit is 1 part in 10¹⁰ of the squared tree times the loop factor 1/(16π²)². No constant is shown to be wrong.", "", "limits"),
+                               ("<b>One term is new.</b>", "The programs agree at the new events. <b>One term is new.</b>", "new events elsewhere"),
+                               ("<b>One term is new.</b>", "The other programs gave the same at all three. <b>One term is new.</b>", "other text"), ('data-label="Earlier events">Yes', 'data-label="Earlier events">Yes, also later', "other text"),
+                               ("Our calculations cover", "All 87 graphs have values. Our calculations cover", "all 87"),
+                               ("2.4 to 3.8 seconds", "0.4 to 0.8 seconds", "one program"), ("The machine was busy, so the times are upper values.", "", "one program"),
+                               ('id="quark-details">', 'id="quark-details" open>', "details"), ('<div id="quark-new">', '<div id="quark-later">', "order")):
+            self.assertIn(old, self.html)
+            self.assertIn(rule, v117_problems(self.html.replace(old, new, 1)), new)
+        for word in ("agrees", "passed", "validated", "confirmed", "within 1 percent", "24 blocks"):
+            self.assertRegex(word, V120_PASS)
+
+    def test_notes_outside_the_block_name_the_two_zeros(self):
+        parts = V117_RE.findall(self.html)
+        for part, (name, (_, *sentences)) in zip((parts[1], parts[3], parts[4]), V120_NOTES.items()):
+            self.assertEqual(self.html.count(part), 1, name)
+            pieces = {p.strip() for p in re.split(r"<[^>]+>", part) if p.strip()} | {s for s in sentences if s in part}
+            for piece in pieces:
+                # a note without its date stops at the older rule on parts and dates
+                self.assertTrue({name, "parts or date"} & set(v117_problems(self.html.replace(part, part.replace(piece, "", 1)))), piece)
+            if name == "sources note":
+                self.assertIn(name, v117_problems(self.html.replace(sentences[-1], sentences[-1].replace("has a", "has no"))))
+                continue
+            covered = sentences[2]
+            for wrong in ("As of 23 Dec 2026 all 87 quark graphs have diagnostic values at three new events.", covered.replace("85", "87"), covered.replace("exactly zero", "missing"), covered + " All 87 agree."):
+                found = v117_problems(self.html.replace(part, part.replace(covered, wrong)))
+                self.assertIn(name, found, wrong)
+                self.assertEqual("all 87" in found, "all 87" in wrong.lower(), wrong)
+        self.assertIn("totals", v117_problems(self.html.replace("One program computes the 85 graphs.", "One program computes the 84 graphs.")))
+        self.assertIn("totals", v117_problems(self.html.replace("The sum is still not approved.", "One program computes the 85 graphs. The sum is still not approved.")))
+        self.assertIn("general program", v117_problems(self.html.replace(*V120_OUTSIDE)))
+        self.assertIn("gluon channel", v117_problems(self.html.replace("Work on them rests at the moment.", "Work on them rests while the quark test runs.")))
 
 
 if __name__ == "__main__":
