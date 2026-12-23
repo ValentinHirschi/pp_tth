@@ -1,0 +1,700 @@
+"""Build the static pp_tth report. Only the two JSON inputs can change its content."""
+from collections import defaultdict
+from datetime import date, datetime, timedelta, timezone
+from getpass import getuser
+from html import escape
+import json
+import math
+from pathlib import Path
+import re
+import unicodedata
+
+ROOT = Path(__file__).resolve().parent
+REPO = "https://github.com/ValentinHirschi/pp_tth"
+ARCHIVE = REPO + "/blob/5a429b350e537fa459ef7b86ea7e24d5d904db2d/dashboard/index.html"
+UTC = timezone.utc
+STATES = {"Released": "released", "Under test": "testing", "Fixed points only": "fixed"}
+MAP = {"Released": "released", "Under test": "testing", "In progress": "working", "500 GeV only": "fixed"}
+TIMED = {"born_poles", "one_loop", "two_light", "two_loop_poles", "quark_nl1"}
+Q = '<i>q</i> <i class="bar" aria-label="antiquark">q</i>'
+G = '<i>gg</i>'
+CHANNELS = {"qqbar": Q, "gg": G, "both": "Both"}
+NL = '<i>n</i><sub>l</sub>'
+NH = '<i>n</i><sub>h</sub>'
+TERMS = {f"n{p}": f"{NL}<sup>{p}</sup>" for p in range(3)}
+TERMS.update(mixed=NL + NH, h2=NH + "<sup>2</sup>", qq=Q,
+             eps4="1/ε<sup>4</sup>", eps1="1/ε", residual="2×10<sup>−22</sup>")
+FINAL = '<i>t</i> <i class="bar top" aria-label="antitop">t</i> <i>H</i>'
+
+
+def require(condition, message):
+    if not condition:
+        raise ValueError(message)
+
+
+def instant(value):
+    require(re.fullmatch(r"\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(:\d{2}(\.\d+)?)?Z", value),
+            "Use a UTC timestamp ending in Z")
+    return datetime.fromisoformat(value[:-1] + "+00:00")
+
+
+def count(value):
+    return type(value) is int and value >= 0
+
+
+def number(value):
+    return type(value) in (float, int) and math.isfinite(value) and value >= 0
+
+
+# Public copy is plain text. Links and math markup are supplied only by the template.
+PRIVATE = re.compile(
+    r"[\\~@]|(?:^|[\s=:])/(?!\s)|/(?:home|shared|common|root|tmp|etc)/|"
+    r"(?:^|[\W_])(?:user(?:name)?|account)\s*[:=]|symbolica_license|"
+    r"(?:^|[\W_])(?:password|passwd|secret|token|bearer|login|hostname|"
+    r"api[ _-]?key|licen[cs]e[ _-]?key|access[ _-]?key|ssh|private[ _-]?key)(?=$|[\W_])|"
+    r"(?:github_pat_|gh[pousr]_|sk-|xox[baprs]-|AKIA)[\w-]+|[\w+=-]{32,}|"
+    r"\b(?:\d{1,3}\.){3}\d{1,3}\b|\b[a-z][\w-]*\.(?!(?:json|md|py|rs)\b)[a-z]{2,}\b", re.I)
+OVERCLAIM = re.compile(r"\b(?:prov(?:en|ed)|certifi(?:ed|cation)|validat(?:ed|ion)|guaranteed)\b", re.I)
+
+
+UNFINISHED = re.compile(
+    r"\b(?:incomplete|not\s+yet|untested|tbd|none|n/a|pending|unknown|not checked|missing|"
+    r"unchecked|failed|no check|unverified)\b", re.I)
+
+
+def screen(data):
+    login = getuser()
+    for value in strings(data):
+        line = unicodedata.normalize("NFKC", value)
+        require(not PRIVATE.search(line) and not re.search(r"\b" + re.escape(login) + r"\b", line, re.I)
+                and line.isprintable(), "Private or unsafe input")
+        require(not OVERCLAIM.search(line), "Unsupported claim")
+
+
+def strings(obj):
+    if isinstance(obj, str):
+        yield obj
+    elif isinstance(obj, dict):
+        yield from obj
+        for v in obj.values():
+            yield from strings(v)
+    elif isinstance(obj, list):
+        for v in obj:
+            yield from strings(v)
+
+
+def validate(data, now):
+    screen(data)
+    stamp = instant(data["as_of"])
+    require(stamp <= now, "State is in the future")
+    amps = {}
+    for a in data["amplitudes"]:
+        key = a["id"]
+        require(key not in amps and re.fullmatch("[a-z0-9_]+", key), "Invalid or duplicate amplitude")
+        require(a["state"] in STATES and a["channel"] in CHANNELS, "Unknown state or channel")
+        if a["state"] == "Released":
+            check = a.get("check")
+            require(isinstance(check, str) and len(check.strip()) >= 5
+                    and not UNFINISHED.search(check),
+                    "Released amplitude needs a check")
+        if key in {"quark_nl1", "mixed", "heavy"}:
+            require(a["state"] != "Released", "Finite one- and zero-light terms are not public")
+        amps[key] = a
+    for row in data["older"]:
+        require(row["id"] in TIMED and row["id"] in amps and row["channel"] in CHANNELS,
+                "Unknown older measurement")
+        values = [row[k] for k in ("time", "upper", "median", "p95", "max") if k in row]
+        require(values and all(number(n) and n > 0 for n in values) and values == sorted(values),
+                "Check older timings")
+        errors = [row[k] for k in ("error", "error_max") if row.get(k) is not None]
+        require(all(number(n) for n in errors) and errors == sorted(errors), "Invalid older error")
+    for ch in ("qqbar", "gg"):
+        cells = data["map"][ch]
+        require(set(cells) == {"n2", "n1", "n0"} and all(s in MAP for s in cells.values()),
+                "Unknown map state")
+        require(cells["n2"] == amps["two_light"]["state"], "Two-light state differs from table")
+        require(cells["n1"] == amps["quark_nl1"]["state"] if ch == "qqbar"
+                else cells["n1"] != "Released", "One-light state differs from table")
+        require(cells["n0"] == "500 GeV only", "Only stored results for zero light loops")
+        work = data["work"][ch]
+        sums = [0, 0, 0]
+        for label, total, calculated, agree in work["groups"]:
+            require(count(total) and all(count(x) or x == "Running" for x in (calculated, agree)),
+                    "Unknown group stage")
+            counts = [total, 0 if calculated == "Running" else calculated, 0 if agree == "Running" else agree]
+            require(counts[0] >= counts[1] >= counts[2], "Inconsistent graph stages")
+            sums = [a + b for a, b in zip(sums, counts)]
+        require(sums == [work[k] for k in ("total", "calculated", "agree")] and sums[0],
+                "Graph groups do not match totals")
+    quark, gluon = data["work"]["qqbar"], data["work"]["gg"]
+    require(count(gluon["excluded"]) and gluon["listed"] == gluon["excluded"] + gluon["total"],
+            "Gluon inventory differs")
+    require(count(quark["zero"]) and all(count(n) for n in quark["independent"].values()),
+            "Invalid independent graph count")
+    require(sum(quark["independent"].values()) + quark["zero"] == quark["total"],
+            "Independent graph inventory differs")
+    first, second = quark["first"], quark["second"]
+    require(first["state"] == "Incomplete" and second["state"] in ("Running", "Incomplete", "Awaiting comparison"),
+            "Unknown test stage")
+    require(all(count(n) for n in (first["failed"], first["judged"], first["events"],
+                                   second["events"], second["stability"], quark["shared_open"]))
+            and first["failed"] <= first["judged"] < first["events"], "Invalid test counts")
+    for key in ("qqbar", "gg", "leading", "integrals"):
+        t = data["no_light"][key]
+        require(all(count(x) for x in t.values()) and t["total"] * 2 == sum(t.values()),
+                "Stored or missing counts differ")
+    for key, total in (("qqbar", quark["calculated"]), ("gg", gluon["calculated"]),
+                       ("agreement", gluon["agree"]), ("independent", quark["independent"]["written"])):
+        series = data["history"][key]
+        require(series and series[max(series)] == total, "History disagrees with current counts")
+        for day, n in series.items():
+            require(date.fromisoformat(day) <= stamp.date(), "History in the future")
+            maximum = {"qqbar": quark["total"], "independent": quark["total"] - quark["zero"]}.get(
+                key, gluon["total"])
+            require(count(n) and n <= maximum, "Invalid history")
+    for entry in data["log"]:
+        require(entry_time(entry) <= stamp, "Log in the future")
+    return amps
+
+
+def validate_performance(perf, amps, now):
+    screen(perf)
+    require(perf["schema"] == "pp-tth-performance-v1", "Unknown performance format")
+    require(instant(perf["measured_utc"]) <= now, "Performance date in the future")
+    require(isinstance(perf["rows"], list) and perf["rows"], "Missing timing rows")
+    for row in perf["rows"]:
+        require(row["id"] in TIMED and row["id"] in amps and row["channel"] in CHANNELS
+                and row["setting"] in ("normal", "fine", "default")
+                and row["call"] in ("fresh process", "loaded library"), "Unknown measurement")
+        require(amps[row["id"]]["channel"] in ("both", row["channel"]), "Inconsistent channel")
+        times, energies = row["cpu_samples_s"], row["energies_TeV"]
+        require(isinstance(times, list) and isinstance(energies, list) and len(times) == len(energies)
+                and all(number(t) for t in times) and all(number(e) and e > 0 for e in energies)
+                and energies == sorted(energies), "Invalid paired timing samples")
+        for k in ("points", "refused"):
+            require(row[k] is None or count(row[k]), "Invalid event count")
+        for k in ("cpu_s", "wall_s", "peak_ram_MB", "stated_rel_error"):
+            stats = row[k] or {}
+            values = [stats[q] for q in ("median", "p95", "max") if stats.get(q) is not None]
+            require(all(number(v) for v in values) and values == sorted(values), "Invalid distribution")
+        require(row["setup_cpu_s"] is None or number(row["setup_cpu_s"]), "Invalid setup time")
+
+
+def entry_time(entry):
+    return instant(entry["date"] + "T" + entry.get("time", "00:00") + "Z")
+
+
+def sort_time(entry):
+    # Approximate periods only affect order. Never print an invented observation time.
+    slot = {"Morning": "09:00", "Afternoon": "14:00", "Evening": "19:00"}
+    if entry.get("period") in slot and "time" not in entry:
+        return entry_time(dict(entry, time=slot[entry["period"]]))
+    return entry_time(entry)
+
+
+def recent(entry, stamp):
+    # Only mark a coarse observation if its whole possible interval is in the window.
+    return stamp - timedelta(hours=24) < entry_time(entry) <= stamp
+
+
+def words(text):
+    return re.sub(r"{(n[012]|h2|mixed|qq|eps[14]|residual)}", lambda match: TERMS[match[1]], escape(text))
+
+
+def badge(state):
+    style = (STATES | MAP)[state]
+    return f'<span class="state {style}"><b aria-hidden="true"></b>{state}</span>'
+
+
+def details(title, content, cls=""):
+    return f'<details class="{cls}"><summary>{title}</summary><div>{content}</div></details>'
+
+
+def numeric(value):
+    return f'<span class="num">{value}</span>'
+
+
+def fmt(value):
+    return f"{value:.3g}" if value < 1000 else f"{value:,.0f}"
+
+
+MISSING = '<span class="missing" aria-label="Not measured">—</span>'
+
+
+def duration(t):
+    if t is None:
+        return MISSING
+    for scale, unit in [(1, "s"), (1e-3, "ms"), (1e-6, "µs"), (1e-9, "ns")]:
+        if t >= scale or scale == 1e-9:
+            return fmt(t / scale) + " " + unit
+
+
+def error(n):
+    if n is None:
+        return MISSING
+    if not n:
+        return "0"
+    base, exp = f"{n:.1e}".split("e")
+    return f'{base.removesuffix(".0")}×10<sup>{str(int(exp)).replace("-", "−")}</sup>'
+
+
+def memory(n):
+    return MISSING if n is None else fmt(n) + " MB"
+
+
+def measurements(data, perf):
+    rows = []
+    for src in perf["rows"] if perf else []:
+        cpu = src["cpu_s"] or {}
+        setting = src["setting"]
+        rows.append(dict(id=src["id"], channel=src["channel"],
+                         call=("Loaded" if src["call"] == "loaded library" else "Fresh")
+                              + ("" if setting == "default" else " · " + setting),
+                         median=cpu.get("median"), p95=cpu.get("p95"), max=cpu.get("max"),
+                         ram=(src["peak_ram_MB"] or {}).get("max"),
+                         error=(src["stated_rel_error"] or {}).get("median"),
+                         error_max=(src["stated_rel_error"] or {}).get("max"), source=src))
+    # Replace the entire amplitude at once, including legacy joint calls.
+    measured = {r["id"] for r in rows}
+    rows.extend(dict(old, older=True) for old in data["older"] if old["id"] not in measured)
+    order = {a["id"]: (a["state"] == "Under test", i) for i, a in enumerate(data["amplitudes"])}
+    channels = ("both", "qqbar", "gg")
+    return sorted(rows, key=lambda r: (order[r["id"]], channels.index(r["channel"]),
+                                       r["call"].lower().endswith("fine")))
+
+
+def as_time(row):
+    if "upper" in row:
+        return f'{row["time"]}–{duration(row["upper"])}'
+    return duration(row.get("median", row.get("time")))
+
+
+def scale(rows):
+    times = [r[k] for r in rows for k in ("time", "upper", "median", "p95", "max") if r.get(k)]
+    lo = min(-6, math.floor(math.log10(min(times)))) if times else -6
+    hi = max(3, math.ceil(math.log10(max(times)))) if times else 3
+    return lo, hi
+
+
+def plot(row, lo, hi):
+    def position(value):
+        return 100 * (math.log10(value) - lo) / (hi - lo)
+
+    points = {k: position(row[k]) for k in ("time", "median", "p95", "max", "upper") if row.get(k)}
+    marks = ""
+    if points:
+        start, end = min(points.values()), max(points.values())
+        marks = f'<b class="line" style="left:{start:.4f}%;width:{end-start:.4f}%"></b>'
+        for key, x in points.items():
+            marks += f'<b class="{key}" style="left:{x:.4f}%"></b>'
+    xs = sorted(x for k, x in points.items() if k not in ("time", "upper"))
+    tight = " tight" if any(b - a < 4 for a, b in zip(xs, xs[1:])) else ""
+    return f'<span class="track{tight}" aria-hidden="true">{marks}</span>'
+
+
+def chart(rows, amps, perf):
+    lo, hi = scale(rows)
+    axis = "".join(f'<span style="left:{100*(p-lo)/(hi-lo):.4f}%">{duration(10**p)}</span>'
+                   for p in range(lo, hi+1))
+    older = any(r.get("older") for r in rows)
+    title = "CPU time" if not older else "Older measurements"
+    if perf and older:
+        title = "CPU time and older measurements"
+    body = ""
+    internal = False
+    for r in rows:
+        a = amps[r["id"]]
+        state = STATES[a["state"]]
+        label = words(a["name"])
+        if state == "testing" and not internal:
+            body += '<div class="divider">Under test · internal use only</div>'
+            internal = True
+        if perf and r.get("older"):
+            label += ' <small>Older</small>'
+        body += f'''<div class="reading {state}{" distribution" if r.get("p95") or r.get("max") else ""}">
+          <div class="series">{label}</div><div class="channel">{CHANNELS[r["channel"]]}</div>
+          <div class="mode">{escape(r["call"])}</div>{plot(r, lo, hi)}
+          <div class="value"><span class="sr">{"Time" if "time" in r else "Median"} </span>{as_time(r)}</div><div class="tail"><span class="sr">P95 </span>{duration(r.get("p95"))}</div>
+          <div class="tail"><span class="sr">Max </span>{duration(r.get("max"))}</div>
+        </div>'''
+    extra = '<span><b class="time"></b>Earlier time</span>' if any("time" in r for r in rows) else ""
+    notes = []
+    if older:
+        notes.append("Earlier conditions varied.")
+    if any(r.get("older") and r["call"] == "Fresh" for r in rows):
+        notes.append("Fresh runs used 500 GeV.")
+    if any(r.get("older") and r["id"] == "quark_nl1" for r in rows):
+        notes.append("Quark tests use CPU time.")
+    setup = defaultdict(list)
+    for r in rows:
+        src = r.get("source", {})
+        name = words(amps[r["id"]]["name"])
+        if src.get("refused"):
+            refused = src["refused"]
+            total = f' of {src["points"] + refused}' if src["points"] is not None else ""
+            notes.append(f'{name} · {CHANNELS[r["channel"]]} · {escape(r["call"])} refused '
+                         f'{refused}{total} events.')
+        elif r.get("older") and r.get("setting") == "normal":
+            notes.append(escape(r["note"]))
+        if src.get("setup_cpu_s") is not None:
+            label = f'{name} ({CHANNELS[r["channel"]]}, {escape(r["call"]).lower()})'
+            setup[(src["setup_cpu_s"], src["setup_what"])].append(label)
+    preparation = "".join(
+        f'<p><strong>One-time setup · {duration(t)} CPU</strong> {", ".join(labels)}. '
+        f'{escape(what or "")}</p>' for (t, what), labels in setup.items())
+    return f'''<figure class="chart">
+      <figcaption><div><h3>Time per new point</h3><span>{title}</span></div>
+        <div class="key">{badge("Released")}{badge("Under test")}{extra}
+        <span><b class="median"></b>Median</span><span><b class="p95"></b>95th percentile</span>
+        <span><b class="max"></b>Slowest</span></div></figcaption>
+      <div class="plot" style="--steps:{hi-lo}">
+        <div class="ruler"><span>Amplitude</span><span>Channel</span><span>Call</span>
+          <div class="axis" aria-hidden="true">{axis}</div><span>{"Time" if extra else "Median"}</span><span>P95</span><span>Max</span></div>
+        {body}
+      </div>
+      <div class="chartnote">Log scale · 10× per division. “Both” means one call for both channels.
+      {" ".join(notes)}{preparation}</div>
+    </figure>'''
+
+
+def timing_details(rows, amps, perf):
+    parts = []
+    if perf:
+        points = perf["points"]
+        sample = [instant(perf["measured_utc"]).strftime("%d %b %Y, %H:%M UTC"), escape(perf["machine"])]
+        if points.get("count"):
+            sample.append(f'{points["count"]} points')
+        if points.get("energy_TeV") and None not in points["energy_TeV"]:
+            sample.append("–".join(fmt(v) for v in points["energy_TeV"]) + " TeV")
+        parts.append(f'<p>{" · ".join(sample)}. {escape(points["how"] or "")}</p>')
+    for r in rows:
+        src = r.get("source")
+        note = []
+        if src:
+            wall = src["wall_s"] or {}
+            ram = src["peak_ram_MB"] or {}
+            if src["points"] is not None:
+                note.append(f'{src["points"]} points returned.')
+            times = [f'{k} {duration(wall[k])}' for k in ("median", "p95", "max") if wall.get(k) is not None]
+            if times:
+                note.append("Wall time " + ", ".join(times) + ".")
+            if ram.get("median") is not None:
+                note.append(f'Median peak RAM {memory(ram["median"])}.')
+            if src["setup_cpu_s"] is None and src["setup_what"]:
+                note.append(escape(src["setup_what"]))
+            if src.get("note"):
+                note.append(escape(src["note"]))
+        elif r.get("note") and r.get("setting") != "normal":
+            note.append(escape(r["note"]))
+        if note:
+            parts.append(f'<p><strong>{words(amps[r["id"]]["name"])} · {CHANNELS[r["channel"]]} · '
+                         f'{escape(r["call"])}</strong> {" ".join(note)}</p>')
+    return details("Measurement conditions", "".join(parts), "method") if parts else ""
+
+
+def table(amps, rows):
+    ram = any(r.get("ram") is not None for r in rows)
+    errors = any(r.get(k) is not None for k in ("error", "error_max") for r in rows)
+    headings = ["Amplitude", "State", "Channel · call", "Time"]
+    if ram:
+        headings.append("Peak RAM")
+    if errors:
+        headings.append("Stated error")
+    headings.append("Check")
+    head = "".join(f'<th scope="col">{h}</th>' for h in headings)
+    groups, limits = [], []
+    for key, a in amps.items():
+        measures = [r for r in rows if r["id"] == key] or [{"channel": a["channel"]}]
+        fixed = a["state"] == "Fixed points only"
+        state = badge(a["state"])
+        if fixed:
+            state += f'<small>{escape(a["events"])}</small>'
+        if a.get("limit"):
+            limits.append(f'<strong>{words(a["name"])}</strong> {words(a["limit"])}')
+        span = f'rowspan="{len(measures)}"'
+        body = ""
+        for i, r in enumerate(measures):
+            body += "<tr>"
+            if i == 0:
+                body += (f'<th scope="rowgroup" {span}>{words(a["name"])}<small>{words(a["what"])}</small></th>'
+                         f'<td {span} class="label">{state}</td>')
+            channel = CHANNELS[r["channel"]]
+            if r.get("call"):
+                channel += f' <span>· {escape(r["call"]).lower()}</span>'
+            body += f'<td class="which">{channel}</td>'
+            metrics = [("Time", "n/a" if fixed else as_time(r))]
+            if ram:
+                metrics.append(("Peak RAM", memory(r.get("ram"))))
+            if errors:
+                stated = numeric(error(r.get("error")))
+                if r.get("error") is None:
+                    stated = MISSING
+                if r.get("error_max") is not None:
+                    stated += f' <span class="worst">max {error(r["error_max"])}</span>'
+                metrics.append(("Stated error", stated))
+            for title, value in metrics:
+                empty = " empty" if value in (MISSING, "n/a") else ""
+                body += f'<td class="metric{empty}" data-label="{title}">{value}</td>'
+            if i == 0:
+                body += f'<td class="check" {span}>{words(a["check"])}</td>'
+            body += "</tr>"
+        groups.append(f'<tbody>{body}</tbody>')
+    notes = ["Times are medians where available. No combined timing covers all amplitudes."]
+    if ram:
+        notes.append("RAM is the largest peak.")
+    else:
+        notes.append("Peak memory unmeasured.")
+    if errors:
+        notes.append("Stated errors are relative estimates (median and maximum), not bounds.")
+    notes.append("A dash means unmeasured.")
+    return f'''<div class="subheading"><h3>Named amplitudes</h3><a href="#call">How to call <span aria-hidden="true">↓</span></a></div>
+      <p>Released code accepts new points. Tests run internally. Fixed points give stored values only.</p>
+      <table class="amplitudes" aria-label="Named amplitudes, performance on one core and checks">
+        <thead><tr>{head}</tr></thead>{"".join(groups)}</table>
+      <p class="limits">{" &nbsp; ".join(limits)}</p><p class="footnote">{" ".join(notes)}</p>'''
+
+
+def calls():
+    return f'''<div id="call" class="calls">
+      <div><h3>Python today</h3><p>Install with <code>python -m pip install ./python</code> from the checkout.</p>
+      <pre><code>import pp_tth
+mt, mh, n_light = 173.3, 125.0, 5
+mu_squared = mt**2
+poles = pp_tth.born_and_poles(
+    "gg", momenta, mt, mh,
+    mu_squared, n_light
+)</code></pre>
+      <p>Supply five four-vectors in GeV, ordered by beam, beam, top, antitop and Higgs.
+      <code>mu_squared</code> is μ<sup>2</sup> in GeV<sup>2</sup>.</p></div>
+      <div><h3>Common call <span>Planned</span></h3><p>One Rust library with command-line and Python interfaces.</p>
+      <pre><code>value, error = evaluate(
+    amplitude, channel, momenta,
+    precision=target
+)</code></pre>
+      <p>Illustrative syntax. For current one-loop and two-loop pole calls, see
+      <a href="{REPO}#readme">the README</a> under <code>FullVirtualCalculator</code>,
+      <code>full_gluon_poles</code> and <code>two_loop_light_poles</code>.</p></div>
+    </div>'''
+
+
+def coverage(data):
+    head = "".join(f'<th scope="col">{TERMS[k]} <span>{title}</span></th>'
+                   for k, title in (("n2", "Two light loops"), ("n1", "One light loop"), ("n0", "No light loops")))
+    body = ""
+    for ch in ("qqbar", "gg"):
+        counts = data["no_light"][ch]
+        cells = "".join(f'<td>{badge(data["map"][ch][key])}</td>' for key in ("n2", "n1"))
+        cells += (f'<td>{badge(data["map"][ch]["n0"])}'
+                  f'<span class="inventory">{counts["done"]} of {counts["total"]}</span></td>')
+        body += f'<tr><th scope="row">{CHANNELS[ch]} <span>→ {FINAL}</span></th>{cells}</tr>'
+    return f'''<p>Finite two-loop terms at new points. Neither {TERMS["n1"]} nor {TERMS["n0"]} is released.</p>
+    <table class="map" aria-label="Finite two-loop coverage">
+    <thead><tr><th scope="col">Channel</th>{head}</tr></thead><tbody>{body}</tbody></table>'''
+
+
+def stage(label, value, total=None, detail=""):
+    quiet = " quiet" if total and value == total else ""
+    bar = ""
+    if total:
+        bar = f'<progress aria-label="{label}" max="{total}" value="{value}"></progress>'
+        value = f'{value} <span>/ {total}</span>'
+    return f'<div class="stage{quiet}"><span>{label} {detail}</span><strong>{value}</strong>{bar}</div>'
+
+
+def work_card(ch, w):
+    quark = ch == "qqbar"
+    title = "Quark annihilation" if quark else "Gluon fusion"
+    stages = stage("Calculated", w["calculated"], w["total"])
+    stages += stage("Second derivation agrees" if quark else "Second calculation agrees", w["agree"], w["total"])
+    if quark:
+        first, second, sub = w["first"], w["second"], w["independent"]
+        failed = "none failed" if first["failed"] == 0 else f'{first["failed"]} failed'
+        stages += stage("First test · events judged", first["judged"], first["events"])
+        stages += (f'<p class="stage-note">First test {escape(first["state"]).lower()} · {failed}. '
+                   f'{first["events"] - first["judged"]} events lacked precise references.</p>')
+        stages += stage("Second test", escape(second["state"]), detail=f'· {second["events"]} events + {second["stability"]} stability points')
+        stages += stage("Independent program · graphs written", sub["written"], w["total"] - w["zero"],
+                        f'({sub["writing"]} in progress)')
+        stages += stage("Checks on shared inputs", f'{w["shared_open"]} points open')
+        overview = (f'The sum includes {w["total"] - w["zero"]} calculated graphs and {w["zero"]} exact zeros. '
+                    'Both derivations agree at 4 earlier events.')
+        note = f'The incoming corrections include both zeros. Work on {sub["remaining"]} graphs in the independent program has yet to start.'
+    else:
+        overview = words(w["summary"])
+        note = f'Of {w["listed"]} listed graphs, {w["excluded"]} vanish or belong to external legs.'
+    groups = "".join(f'<tr><th scope="row">{escape(name)}</th><td>{total}</td><td>{done}</td><td>{agree}</td></tr>'
+                     for name, total, done, agree in w["groups"])
+    table_html = f'''<table class="groups" aria-label="{title} graph groups">
+      <thead><tr><th scope="col">Graph group</th><th scope="col">Total</th>
+      <th scope="col">Calculated</th><th scope="col">Agree</th></tr></thead><tbody>{groups}</tbody></table>'''
+    more = f'<p>{note}</p>' + "".join(f'<p>{words(text)}</p>' for text in w["notes"])
+    if quark:
+        more = table_html + more
+        table_html = ""
+    caption = f'{len(w["groups"])} graph groups and checks' if quark else "Pole checks and research timing"
+    return f'''<article class="work" id="{ch}">
+        <h3>{title} <span>{CHANNELS[ch]} · {TERMS["n1"]}</span></h3>
+        {stages}
+        <div class="explain"><p>{overview}</p>{table_html}
+        <p><strong>Missing before release</strong> {words(w["missing"])}</p>
+        <p><strong>Next result expected</strong> {words(w["next"])}</p></div>
+        {details(caption, more)}
+    </article>'''
+
+
+def stored(d, tools):
+    totals = ""
+    for ch, name in (("qqbar", Q), ("leading", '<span class="subset">↳ Leading colour subset</span>'), ("gg", G)):
+        t = d[ch]
+        totals += (f'<tr><th scope="row">{name}</th><td>{t["done"]:,}</td>'
+                   f'<td>{t["open"]:,}</td><td>{t["total"]:,}</td></tr>')
+    integ = d["integrals"]
+    tool_text = "".join(f'<p><strong>{escape(name)}</strong> {escape(text)}</p>' for name, text in tools)
+    tool_text += (f'<p><strong>Missing before release</strong> {words(d["software_missing"])}</p>'
+                  f'<p><strong>Next result expected</strong> {words(d["software_next"])}</p>')
+    return f'''<div class="stored">
+      <div><h3>No light loops <span>{TERMS["n0"]}</span></h3>
+      <p>Partial results at 500 GeV only. Neither channel has a sum or a program for new points.</p>
+      <table><thead><tr><th scope="col">Graphs</th><th scope="col">Done</th><th scope="col">Open</th>
+      <th scope="col">Total</th></tr></thead><tbody>{totals}</tbody></table></div>
+      <div><p><strong>Missing before release</strong> {words(d["missing"])}</p>
+      <p><strong>Next result expected</strong> A trial is running on {integ["trial"]} of {integ["total"]} missing integrals
+      for the leading-colour subset of {Q}. It will help estimate the time for the other {integ["remaining"]}.</p>
+      {details("Order of work", "<p>" + words(d["next"]) + "</p>")}
+      {details("Software updates", tool_text)}</div>
+    </div>'''
+
+
+def history(data):
+    series = data["history"]
+    days = sorted(set().union(*series.values()))[-7:]
+    header = "".join(f'<th scope="col">{date.fromisoformat(day).strftime("%d")} <span class="month">{date.fromisoformat(day).strftime("%b")}</span></th>' for day in days)
+    rows = ""
+    for key, name in (("qqbar", Q + " calculated"), ("gg", G + " calculated"), ("agreement", G + " agree"),
+                      ("independent", Q + " independent")):
+        w = data["work"]["qqbar" if key in ("qqbar", "independent") else "gg"]
+        total = w["total"] - (w["zero"] if key == "independent" else 0)
+        cells = ""
+        for day in days:
+            n = series[key].get(day)
+            if n is None:
+                cells += '<td>—</td>'
+            else:
+                cells += f'<td>{n}<span><b style="width:{100*n/total:.3f}%"></b></span></td>'
+        rows += f'<tr><th scope="row">{name} <span>/ {total}</span></th>{cells}</tr>'
+    return f'''<div class="daily"><h3>Graphs by day <span>{TERMS["n1"]}</span></h3>
+      <p>The quark total includes 2 exact zeros. The independent program counts only nonzero graphs. A dash means no count recorded.</p>
+      <table class="history"><thead><tr><th scope="col">Stage</th>{header}</tr></thead><tbody>{rows}</tbody></table></div>'''
+
+
+def logbook(data, stamp):
+    days = defaultdict(list)
+    for e in data["log"]:
+        days[e["date"]].append(e)
+    current, older = "", ""
+    visible = 6
+    for day in sorted(days, reverse=True):
+        when = date.fromisoformat(day)
+        entries = []
+        for e in sorted(days[day], key=sort_time, reverse=True):
+            clock = e.get("time") or e.get("period", "")
+            mark = '<span class="new" role="img" aria-label="Last 24 hours"></span>' if recent(e, stamp) else ""
+            entries.append(f'<li><time>{escape(clock)}</time><span>{words(e["text"])}</span>{mark}</li>')
+        def group(items):
+            if not items:
+                return ""
+            return f'<div class="day"><h4>{when.strftime("%d %b %Y")}</h4><ul>{"".join(items)}</ul></div>'
+        current += group(entries[:visible])
+        older += group(entries[visible:])
+        visible = max(0, visible - len(entries))
+    return f'''<div class="log" id="log"><h3>Daily log <span>UTC</span><span class="legend"><b class="new"></b> Last 24 hours</span></h3>
+      {current}{details("Earlier entries", older) if older else ""}</div>'''
+
+
+def latest(data, stamp):
+    events = sorted((e for e in data["log"] if recent(e, stamp)), key=sort_time, reverse=True)
+    chosen = [e for e in events if e.get("highlight")] or events
+    lines = "".join(f'<li>{words(e.get("highlight", e["text"]))}</li>' for e in chosen[:2])
+    return f'''<aside><a href="#log">Last 24 hours <span aria-hidden="true">↘</span></a>
+    <ul>{lines or "<li>No changes recorded in this update.</li>"}</ul></aside>'''
+
+
+def render(data, perf=None, now=None):
+    now = now or datetime.now(UTC)
+    amps = validate(data, now)
+    if perf is not None:
+        validate_performance(perf, amps, now)
+    rows = measurements(data, perf)
+    stamp = instant(data["as_of"])
+    return f'''<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex, nofollow">
+<title>pp → tt̄H · QCD amplitudes</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="dashboard.css">
+<script src="dashboard.js"></script>
+</head>
+<body id="top">
+<a class="skip" href="#works">Skip to results</a>
+<header>
+  <div class="nav">
+    <a class="brand" href="{REPO}" aria-label="pp_tth repository">
+      <svg viewBox="0 0 42 36" aria-hidden="true"><path d="M2 5 19 18 2 31M36 2 19 18 36 34M19 18H40"/>
+      <circle cx="19" cy="18" r="4"/></svg>pp_tth</a>
+    <nav aria-label="Report"><a href="#works">What works today</a><a href="#underway">What is under way</a><a href="#log">Daily log</a></nav>
+    <button type="button" id="theme" hidden aria-label="Dark mode" aria-pressed="false">
+      <svg viewBox="0 0 24 24" class="moon" aria-hidden="true"><path d="M20.5 14A9 9 0 0 1 10 3.5 9 9 0 1 0 20.5 14Z"/></svg>
+      <svg viewBox="0 0 24 24" class="sun" aria-hidden="true"><circle cx="12" cy="12" r="4"/>
+      <path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></svg>
+    </button>
+  </div>
+  <div class="intro">
+    <div><div class="stamp">Updated <time id="as-of" datetime="{data["as_of"]}">{stamp.strftime("%d %b %Y · %H:%M UTC")}</time>
+    <span id="stale" hidden>Over 36 hours old</span></div>
+    <h1><span aria-label="proton proton to top antitop Higgs"><i>pp</i> <em>→</em> {FINAL}</span> QCD amplitudes</h1>
+    <p>{words(data["intro"])}</p></div>
+    {latest(data, stamp)}
+  </div>
+</header>
+<main>
+  <section id="works">
+    <h2>What works today</h2>
+    <p>One core, from momenta to result. Fresh calls include startup. Library, loaded and prepared calls exclude setup.</p>
+    {chart(rows, amps, perf)}
+    {timing_details(rows, amps, perf)}
+    {table(amps, rows)}
+    <p class="notation">{NL} counts the five light quark flavours and {NH} counts closed top loops. {TERMS["n1"]} includes {TERMS["mixed"]}.
+    The production threshold is <i>T</i> = 2<i>m</i><sub>t</sub> + <i>m</i><sub>H</sub> = 471.6 GeV (173.3 GeV top, 125 GeV Higgs).</p>
+    {calls()}
+  </section>
+  <section id="underway">
+    <h2>What is under way</h2>
+    {coverage(data)}
+    <div class="pair">{work_card("qqbar", data["work"]["qqbar"])}{work_card("gg", data["work"]["gg"])}</div>
+    {stored(data["no_light"], data["tools"])}
+    <div class="diary">{history(data)}{logbook(data, stamp)}</div>
+  </section>
+</main>
+<footer><a href="{ARCHIVE}">Earlier full record ↗</a><a href="#top">Back to top ↑</a></footer>
+</body>
+</html>
+'''
+
+
+def read_inputs():
+    data = json.loads((ROOT / "status.json").read_text(encoding="utf-8"))
+    path = ROOT / "performance.json"
+    return data, json.loads(path.read_text(encoding="utf-8")) if path.exists() else None
+
+
+if __name__ == "__main__":
+    try:
+        html = render(*read_inputs())
+    except (KeyError, ValueError, TypeError, AttributeError) as exc:
+        raise SystemExit(f"Cannot build dashboard: {exc}") from exc
+    (ROOT / "index.html").write_text(html, encoding="utf-8")
