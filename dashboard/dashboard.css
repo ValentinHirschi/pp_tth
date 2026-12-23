@@ -88,17 +88,17 @@ figcaption>div:first-child>span,.chartnote,.footnote,.notation{font-size:13px;co
 .axis,.track{margin:0 18px;position:relative}
 .axis{font-size:11px;height:17px}
 .axis span{position:absolute;white-space:nowrap;transform:translateX(-50%)}
-.reading{font-size:14px;min-height:33px;border-top:1px solid var(--grid);--mark:var(--good)}
+.reading{font-size:14px;min-height:28px;border-top:1px solid var(--grid);--mark:var(--good)}
 .reading.testing{--mark:var(--warm)}
 .reading small{color:var(--sub);margin-left:4px;white-space:nowrap;font-size:12px;font-weight:540;letter-spacing:.01em}
 .mode,.tail{font-size:13px;color:var(--sub)}
 .series,.value{color:var(--ink);font-weight:550}
 .value{font-weight:400}
 .channel{font-size:13px}
-.track{display:block;height:100%;min-height:30px;color:var(--mark);background:linear-gradient(to right,var(--edge) 1px,transparent 1px) 0 0 / var(--step) 100%;box-shadow:1px 0 var(--edge)}
+.track{display:block;height:100%;min-height:26px;color:var(--mark);background:linear-gradient(to right,var(--edge) 1px,transparent 1px) 0 0 / var(--step) 100%;box-shadow:1px 0 var(--edge)}
 .track b{position:absolute;top:50%;transform:translate(-50%,-50%)}
-.track.tight .median{top:calc(50% - 9px);width:8px;height:8px}
-.track.tight .max{top:calc(50% + 9px);height:8px}
+.track.tight .median{top:calc(50% - 8px);width:8px;height:8px}
+.track.tight .max{top:calc(50% + 8px);height:8px}
 .track.tight .p95{width:8px;height:8px}
 .track .line{height:3px;background:currentColor;transform:translateY(-50%)}
 .median,.p95{width:10px;height:10px;border-radius:50%;background:currentColor}
@@ -116,8 +116,29 @@ details[open]>summary:before{transform:rotate(45deg) translate(-2px,-2px)}
 details>div{padding:4px 0 12px}
 details p+p,details table+p{margin-top:10px}
 details p strong{margin-right:7px}
-.method{margin:3px 0 15px}
-.method>div{max-width:90ch}
+.method{margin:3px 0 9px}
+.method>div{font-size:13px;line-height:1.4}
+.method p{max-width:none;margin-top:4px}
+.wall :is(th,td){font-size:13px;padding:3px 4px}
+.wall :is(th,td):not(:first-child){text-align:right}
+#call{border-top:1px solid var(--edge);margin-top:12px;padding-top:14px}
+#call p+h3{margin-top:16px}
+.wall caption{text-align:left;color:var(--ink);font-weight:560}
+@media screen and (max-width:900px){
+  .wall :is(th,td){font-size:12px;padding:2px}
+  .wall td{white-space:nowrap}
+  .wall td+td{padding-left:9px}
+  .wall th{line-height:1.25}
+}
+@media screen and (max-width:479px){
+  .wall,.wall tbody,.wall caption{display:block}
+  .wall thead{position:absolute;clip-path:inset(50%);height:1px;width:1px;overflow:hidden}
+  .wall tr{display:grid;grid-template-columns:1fr auto;border-bottom:1px solid var(--grid);padding:1px 0}
+  .wall :is(th,td),.wall td+td{border:0;padding:0;line-height:1.25}
+  .wall td:nth-child(2):after{content:" points"}
+  .wall tr td:nth-child(3){text-align:left}
+  .wall td:nth-child(4):before{content:"Setup "}
+}
 .subheading{margin:0 0 9px}
 .subheading a{font-size:14px}
 table{width:100%;border-collapse:collapse;font-size:14px;margin:13px 0;line-height:1.43}
@@ -129,7 +150,7 @@ tbody th{font-weight:590}
 .missing{color:var(--sub)}
 .amplitudes{font-size:14px}
 .amplitudes tbody{border-bottom:1px solid var(--edge)}
-.amplitudes tr>*{padding:4px 7px;border:none;vertical-align:top}
+.amplitudes tr>*{padding:2px 7px;border:none;vertical-align:top}
 .amplitudes tr>:first-child:not(.which){padding-left:0}
 .amplitudes tr:first-child>*{padding-top:8px}
 .amplitudes tr:last-child>*,.amplitudes [rowspan]{padding-bottom:8px}
@@ -150,6 +171,10 @@ tbody th{font-weight:590}
   .amplitudes tr>*{padding-inline:5px}
   .amplitudes tbody th{width:20%}
   .amplitudes .which{white-space:normal}
+  .amplitudes .which span{font-size:12px}
+  .amplitudes .metric{font-size:12px}
+  .amplitudes .label{width:12%}
+  .amplitudes .state{white-space:normal}
 }
 .state{font-weight:570;gap:8px;font-size:14px;line-height:1.4}
 .state.released{color:var(--good)}
@@ -164,10 +189,10 @@ tbody th{font-weight:590}
 .state.working b{background:linear-gradient(90deg,currentColor 50%, transparent 50%)}
 .footnote,.notation{max-width:none;margin:6px 0}
 .calls,.pair,.stored{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--gap);margin-top:24px}
-.calls{font-size:14px}
+.calls{font-size:14px;line-height:1.4}
 .calls h3,.stored h3,.daily h3{margin-bottom:9px}
 .calls h3 span{font-size:14px;font-weight:600;color:var(--link)}
-pre{margin:12px 0;padding:16px 20px;line-height:1.45;white-space:pre-wrap;overflow-wrap:anywhere;border-radius:9px;background:var(--back);color:var(--ink)}
+pre{margin:8px 0;padding:12px 15px;line-height:1.45;white-space:pre-wrap;overflow-wrap:anywhere;border-radius:9px;background:var(--back);color:var(--ink)}
 .map{table-layout:fixed;margin:18px 0 0}
 .map th:first-child{width:19%}
 .map .inventory{display:inline-block;font:13px var(--mono);color:var(--sub);margin-left:10px}
@@ -193,7 +218,6 @@ pre{margin:12px 0;padding:16px 20px;line-height:1.45;white-space:pre-wrap;overfl
 .stage.quiet progress::-webkit-progress-value{background:var(--sub)}
 .stage.quiet progress::-moz-progress-bar{background:var(--sub)}
 .stage-note{font-size:13px;margin:-6px 0 9px;color:var(--warm)}
-.replacement{max-width:none}
 .verdict{color:var(--warm)}
 .explain .stage{margin:12px 0}
 .comparisons caption{text-align:left;font-weight:600;margin-bottom:4px}
@@ -282,9 +306,10 @@ h3 .legend:not(.bar){margin-left:auto;font-size:13px;letter-spacing:0}
 .past time{color:var(--sub);font:13px var(--mono)}
 .log details .day{margin:0;padding-block:4px}
 .log details .day h4{font-size:13px;padding-block:3px}
-.log details .day li{grid-template-columns:52px 1fr}
+.log details .day li{grid-template-columns:48px 1fr}
 .log details .day time{padding:0}
 #underway .day li{padding-block:3px}
+#underway .log details .day li{padding-block:2px}
 #underway .history :is(th,td){padding-block:5px}
 footer{border-top:1px solid var(--edge);padding:22px 0 30px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
@@ -292,16 +317,17 @@ footer{border-top:1px solid var(--edge);padding:22px 0 30px}
 .ruler .axis span{text-align:center}
 @media(min-width:901px) and (max-width:1230px){
   body{width:93%}
-  .plot{--columns:1.7fr .82fr 1.4fr minmax(210px,4.2fr) 1.05fr .7fr .8fr}
+  .plot{--columns:1.89fr .82fr 1.4fr minmax(210px,4.01fr) 1.05fr .7fr .8fr}
   .axis span:nth-child(3n+2),.axis span:nth-child(3n){display:none}
   .series small{display:block;margin-left:0}
-  .reading{padding:0;min-height:36px}
-  .series{padding:4px 0}
+  .reading{padding:0;min-height:28px;font-size:13px}
+  .series{padding:2px 0;line-height:1.2}
   .chart{padding:17px 20px}
   .state{font-size:13px}
   .key{gap:12px}
   figcaption>div:first-child{display:grid}
   .intro p{font-size:16px}
+  .intro{padding-block:26px}
   .intro{grid-template-columns:1.5fr 1fr}
   .history th:first-child{width:26%}
   .history :is(td,th){font-size:13px}
@@ -338,7 +364,7 @@ footer{border-top:1px solid var(--edge);padding:22px 0 30px}
   .ruler,.tail,.mode,.channel{font-size:12px}
   .axis span:nth-child(3n+2),.axis span:nth-child(3n){display:none}
   .series small{display:block;margin-left:0}
-  .series{padding:4px 0}
+  .series{padding:2px 0;line-height:1.2}
   .amplitudes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:24px;border-top:1px solid var(--edge)}
   .amplitudes thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
   .amplitudes tbody{display:block;min-width:0;padding:12px 0}
@@ -357,7 +383,14 @@ footer{border-top:1px solid var(--edge);padding:22px 0 30px}
   .amplitudes .metric:not(.which+.metric):before{content:attr(data-label);font:13px Inter,sans-serif;color:var(--sub)}
   .amplitudes .empty{display:none}
   .amplitudes .worst{margin-left:5px}
-  .limits strong{display:block;margin:8px 0 1px}
+  .amplitudes tr{grid-template-columns:minmax(0,1fr) auto auto;column-gap:10px}
+  .amplitudes .which~.metric[data-label="Peak RAM"]:not(.empty){grid-column:3;color:var(--sub)}
+  .amplitudes .which~.metric[data-label="Peak RAM"]:before{display:none}
+  .amplitudes .metric{font-size:12px}
+  .amplitudes .metric[data-label="Stated error"]{gap:2px}
+  .amplitudes .which+.metric{justify-content:end}
+  .amplitudes tr+tr{margin-top:3px}
+  .limits strong,.limits strong+strong{display:block;margin:8px 0 1px}
   .map thead span{display:block;margin:3px 0 0}
   .pair,.stored,.calls{gap:24px}
   .stage{font-size:13px}
@@ -374,13 +407,15 @@ footer{border-top:1px solid var(--edge);padding:22px 0 30px}
   .brand svg{width:30px}
   .intro{padding:20px 0}
   .chart{margin-top:15px}
+  .chart figcaption>div:first-child{display:flex}
+  .chart .plot{margin-top:12px}
   figcaption>div:first-child{display:grid}
   .key{gap:7px 15px;font-size:12px}
   .plot{margin-top:18px}
   .ruler{display:block;padding-bottom:0}
   .ruler>span{display:none}
-  .reading{display:grid;grid-template-columns:auto 1fr auto auto;gap:3px 10px;font-size:14px;padding:10px 0 5px}
-  .reading .series{grid-column:1/3;line-height:1.3}
+  .reading{display:grid;grid-template-columns:auto 1fr auto auto;gap:0 10px;font-size:14px;padding:4px 0}
+  .reading .series{grid-column:1/3;line-height:1.25}
   .series small{display:inline;margin-left:4px}
   .value{grid-column:3/-1;text-align:right}
   .track{grid-row:3;grid-column:1/-1;min-height:24px}
@@ -389,7 +424,8 @@ footer{border-top:1px solid var(--edge);padding:22px 0 30px}
   .axis{height:24px}
   .tail:has(.missing){display:none}
   .tail .sr{margin-right:.35em;position:static;width:auto;height:auto;clip-path:none;font:12px Inter,sans-serif}
-  .series,.value{grid-row:1}
+  .series,.value{grid-row:1;padding:0;line-height:1.3}
+  .channel,.mode,.tail{line-height:1.35}
   .channel,.mode,.tail{grid-row:2}
   .channel{grid-column:1}
   .mode{grid-column:2}
@@ -413,6 +449,9 @@ footer{border-top:1px solid var(--edge);padding:22px 0 30px}
   .history th,.history thead th,.history td{font-size:12px;padding-inline:3px}
   .history th span{display:block}
   .stored,.pair{gap:12px}
+  #call{gap:12px;font-size:13px}
+  #call pre{padding-block:9px;margin-block:6px}
+  #call h3{margin-bottom:4px}
   .work .explain{margin-bottom:6px}
   .work .explain .stage{margin-block:8px}
   .work .explain p+p{margin-top:5px}
@@ -424,7 +463,7 @@ footer{border-top:1px solid var(--edge);padding:22px 0 30px}
 }
 @media screen and (max-width:660px){
   .amplitudes{display:block}
-  .amplitudes tbody{padding:10px 0}
+  .amplitudes tbody{padding:9px 0}
   .amplitudes tr{row-gap:2px}
   .amplitudes,.amplitudes .state,.amplitudes small,.amplitudes .which{font-size:14px}
   .map td .state,.map td:last-child .state{display:grid;justify-items:center;text-align:center}
@@ -439,11 +478,12 @@ footer{border-top:1px solid var(--edge);padding:22px 0 30px}
   .subheading a{font-size:13px}
   .chart{padding:16px 13px}
   .chartnote{font-size:12px}
-  .key{display:grid;grid-template-columns:auto auto;gap:7px 20px}
+  .key{gap:6px 13px}
+  .key .state:nth-child(2){flex-basis:54%}
   .key span{padding-left:2px}
   .key b{margin-inline:2px}
   .key b.max{margin-inline:5px}
-  .reading{gap:2px 7px;padding:6px 0 3px}
+  .reading{gap:0 7px;padding:4px 0 2px}
   .chart .series{font-size:13px}
   .chart .mode{border-left:1px solid var(--edge);padding-left:7px}
   .series small{font-size:12px}
@@ -476,10 +516,87 @@ footer{border-top:1px solid var(--edge);padding:22px 0 30px}
   .intro{padding-block:24px}
   section{padding-block:24px}
   .chart{margin-top:16px;padding-block:15px 12px}
-  .reading{min-height:32px}
+  .reading{min-height:28px}
   .calls,.pair,.stored,.daily,.log{margin-top:23px}
   .stored,.diary .daily,.diary .log{padding-top:20px}
   .day li{padding-block:3px}
+}
+@media screen and (min-width:480px) and (max-width:760px){
+  body{width:92%}
+  .log details ul{columns:2;column-gap:22px}
+  .log details li{break-inside:avoid}
+}
+@media screen and (min-width:1231px){
+  .axis span:last-child{transform:translateX(-28%)}
+}
+@media screen and (min-width:761px){
+  .nav{min-height:56px}
+  .intro{padding-block:14px}
+  .intro h1{font-size:clamp(36px,3vw,44px);margin:5px 0 8px}
+  .intro p{font-size:16px;line-height:1.42;max-width:none}
+  aside{font-size:14px}
+  aside li{margin-top:6px}
+  #works{padding-block:14px}
+  .works-heading{display:flex;align-items:baseline;gap:20px}
+  .works-heading h2{font-size:28px;margin:0;flex-shrink:0}
+  .works-heading p{font-size:14px}
+  .chart{margin-top:10px;padding-block:10px 8px}
+  .plot{margin-block:10px 6px}
+  .ruler{padding-bottom:6px}
+  .reading{min-height:24px;line-height:1.25}
+  .track{min-height:22px}
+  .track.tight .median{top:calc(50% - 7px);width:7px;height:7px}
+  .track.tight .max{top:calc(50% + 7px);height:7px}
+  .track.tight .p95{width:7px;height:7px}
+  .divider{padding-block:4px}
+  .chartnote{line-height:1.4;padding-top:6px}
+}
+@media screen and (min-width:761px) and (max-width:1000px){
+  .intro{grid-template-columns:1.45fr 1fr;gap:18px}
+  .intro h1{font-size:31px}
+  .intro p{font-size:14px}
+  .intro aside{font-size:13px;padding-left:12px}
+  .works-heading h2{font-size:24px}
+  .works-heading p{font-size:13px}
+  .diary{display:grid;grid-template-columns:minmax(0, .9fr) minmax(0,1.1fr);gap:22px}
+  .history :is(th,td),.history thead th{padding-inline:2px;font-size:12px}
+  .history th:first-child{width:31%}
+  .history thead .month{display:block}
+  .history th span{white-space:normal}
+  .day{display:block}
+  .day li{grid-template-columns:48px 1fr;font-size:13px}
+}
+@media screen{
+  .amplitudes tr{line-height:1.33}
+  .limits,.notation,.footnote{line-height:1.4}
+  #call pre{line-height:1.36;padding-block:9px}
+  #call{margin-top:16px}
+  .day li{grid-template-columns:52px 1fr}
+}
+@media screen and (max-width:1230px){
+  #call{font-size:13px;line-height:1.36}
+  #call pre{font-size:12px;line-height:1.32;margin-block:6px;padding:8px}
+  #call p+h3{margin-top:10px}
+}
+@media screen and (max-width:760px){
+  .intro{padding-block:15px;gap:12px}
+  .intro p,aside{line-height:1.4}
+  #works{padding-block:16px}
+  .chart{margin-top:12px}
+  .reading{padding-block:3px 2px}
+  .track{min-height:21px}
+  .track.tight .median{top:calc(50% - 7px);width:7px;height:7px}
+  .track.tight .max{top:calc(50% + 7px);height:7px}
+  .track.tight .p95{width:7px;height:7px}
+  .amplitudes tbody{padding-block:8px}
+  .amplitudes tr{row-gap:1px}
+  .day li{font-size:13px}
+  #underway details{line-height:1.35}
+  #underway .log details .day li{padding-block:1px}
+  #underway .day li{padding-block:2px}
+}
+@media screen and (min-width:552px) and (max-width:760px){
+  #call{grid-template-columns:minmax(0,1.37fr) minmax(0,1fr);gap:16px}
 }
 @media print{
   @page{size:A4;margin:12mm}
