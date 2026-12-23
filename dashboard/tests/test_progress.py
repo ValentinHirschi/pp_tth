@@ -884,7 +884,7 @@ V120_BOXES = {
         "New event Energy / threshold energy Not judged 1, 2, 8 1.5, 2.6, 3.0 Nothing 3, 5, 6 1.0, 1.4, 2.0 Lower orders and the sum 4, 7 1.7, 6 Lower orders and the sum, the group of 11 graphs, the eight graphs with one gluon on the top line 9 12 As at 4 and 7, and the six graphs with a gluon that splits into two Claim and its limit.",
         "The independent values for everything named in the last column are missing or not precise enough.",
         "The comparison is incomplete, and agreement is claimed only for the comparisons listed as conclusive.",
-        "These are the ones that the table does not name.",
+        "These are the ones that the table does not name, up to three times the threshold energy.",
         "Agreement means within three times the summed errors and within one part in a thousand.",
         "Numbers that are exactly zero are not counted.",
         "For one group of eight graphs our independent values are not precise enough at 1.7, 6 and 12 times the threshold energy.",
@@ -1010,7 +1010,7 @@ V121_JUDGED = ["12 × threshold", "12 × threshold", "3 × threshold, not at 1.7
 V120_IDS = ["quark-status", "quark-status-title", "quark-agree", "quark-zero", "quark-open", "quark-new", "quark-verdict", "quark-events", "quark-now", "quark-missing", "quark-fault", "quark-stability", "quark-scope", "quark-groups", "quark-review",
             "quark-program", "quark-published", "quark-poles", "quark-pole-limits", "quark-shared", "quark-details", "quark-gluon"]
 # Everything else a reader sees in the block, without the texts fixed above and the published part: the table, the review, the pole test, the shared inputs and the details.
-V120_REST_SHA256 = "d728abcd438aa294a94bdcc3353c58d925fba51a44a607db6a97aca49aeec5d7"
+V120_REST_SHA256 = "a50bda8c243adc47c719dac6fbb8deaee7d087ea332813d6c1d217d74daa6c2c"
 V120_DETAILS = '            <details class="progress-more" id="quark-details">\n              <summary>'
 V119_RE = re.compile(r' *<div id="quark-published">\n.*?\n            </div>\n(?=            <div class="quark-facts">\n)', re.S)
 V117_ROW = re.compile(r'<tr data-second="(\w+)"><th scope="row">([^<]+)</th><td data-label="Graphs"><b>(\d+)</b><span class="quark-cells" '
@@ -1213,7 +1213,7 @@ class QuarkStatusGuard(unittest.TestCase):
                     self.assertIn(name, v117_problems(self.html.replace(part, wrong)), part[m.start() - 30:m.end() + 10])
         # Words of a pass, in the box, in the link and anywhere else in the block.
         for old, new, rule in (("Incomplete is not a pass", "Nothing failed", "test at new events"), ("Test at new events: incomplete</h4>", "Test at new events: passed</h4>", "never word"), ("new events is incomplete, because", "new events is complete, although", "lead"), ("a second derivation agrees for every group", "a second derivation confirms every group", "never word"),
-                               ("The full sum could be judged at three of the nine events", "The full sum agrees at all nine events", "test at new events"), ("These are the ones that the table does not name.", "These are 938 of 1352 components.", "never word"), ("These are the ones", "They are confirmed. These are the ones", "never word"),
+                               ("The full sum could be judged at three of the nine events", "The full sum agrees at all nine events", "test at new events"), ("These are the ones that the table does not name, up to three times the threshold energy.", "These are 938 of 1352 components.", "never word"), ("These are the ones", "They are confirmed. These are the ones", "never word"),
                                ("Comparison at new events ends incomplete</b>", "Comparison at new events agrees</b>", "link"), ("Comparison at new events ends incomplete</b>", "Comparison at new events agrees</b>", "pass word"),
                                ("the first and the corrected version both find nothing that stops the test", "the first and the corrected version are both passed", "never word"),
                                # v121: the limit of the claim, the table by event and the column by group
