@@ -173,27 +173,44 @@ pre{margin:12px 0;padding:16px 20px;line-height:1.45;white-space:pre-wrap;overfl
 .map .inventory{display:inline-block;font:13px var(--mono);color:var(--sub);margin-left:10px}
 .map td:last-child .state{display:inline-flex}
 .subset{padding-left:14px;font-weight:430;color:var(--sub)}
-.stored p+p{margin-top:11px}
+.stored{font-size:14px;line-height:1.43}
+.stored p+p{margin-top:8px}
 .stored p strong{margin-right:5px}
 .calls code{overflow-wrap:anywhere}
-.map td,.map th{padding:14px 18px;vertical-align:middle}
+.map td,.map th{padding:11px 18px;vertical-align:middle}
 .map thead th{background:var(--back);color:var(--ink);font-size:15px}
 .map thead span{color:var(--sub);font-weight:480;margin-left:6px;font-size:14px}
 .map thead th:first-child{border-radius:8px 0 0}
 .map thead th:last-child{border-radius:0 8px 0 0}
 .map tbody th{font-size:16px}
 .work{display:flex;flex-direction:column}
-.work h3{margin-bottom:21px}
+.work h3{margin-bottom:12px}
 .stage{display:grid;grid-template-columns:1fr auto;align-items:center;font-size:14px;margin-bottom:13px;gap:6px}
 .stage strong span{color:var(--sub)}
 .stage:not(.quiet) strong{color:var(--link)}
-.stage.quiet{color:var(--sub)}
+.stage.quiet{color:var(--sub);margin-bottom:8px;gap:3px}
 .stage.quiet progress{height:3px}
 .stage.quiet progress::-webkit-progress-value{background:var(--sub)}
 .stage.quiet progress::-moz-progress-bar{background:var(--sub)}
 .stage-note{font-size:13px;margin:-6px 0 13px;color:var(--warm)}
-.work .groups{margin:12px 0 14px}
-.work .groups :is(td,th){padding-block:5px}
+.replacement{max-width:none}
+.notice{margin:0 0 18px}
+.breakdown{display:grid;gap:4px 22px;font-size:13px;margin:4px 0 12px;grid-template-columns:repeat(2,1fr)}
+.breakdown div{display:flex;justify-content:space-between;gap:8px;border-bottom:1px solid var(--grid);padding-block:3px}
+.breakdown dd{font-family:var(--mono);margin:0;color:var(--ink)}
+.scope,.error-label{font-size:13px;color:var(--sub)}
+.scope{margin:0 0 4px}
+.work .energies{margin:8px 0 3px}
+.energies caption{text-align:left;color:var(--ink);font-weight:560}
+.work .energies :is(th,td){padding:2px;white-space:nowrap}
+.gaps{margin:3px 0 6px;font-size:13px}
+.gaps div{display:grid;grid-template-columns:6em 1fr}
+.gaps dt{color:var(--sub)}
+.gaps dd{margin:0}
+.work .precision{margin:0 0 12px}
+.work .precision :is(th,td){padding-block:2px}
+.work details .groups{margin:0 0 14px}
+.work details .groups :is(td,th){padding-block:5px}
 .work .groups th{line-height:1.32}
 .work td:last-child{white-space:nowrap}
 .work .groups td{font-size:13px}
@@ -201,18 +218,18 @@ progress{appearance:none;display:block;height:6px;border-radius:3px;width:100%;g
 progress::-webkit-progress-bar{background:var(--grid)}
 progress::-webkit-progress-value{background:var(--link);border-radius:3px}
 progress::-moz-progress-bar{background:var(--link)}
-.explain{margin:5px 0 14px}
+.explain{margin:0 0 10px;font-size:14px;line-height:1.43}
 .explain strong{margin-right:5px}
-.explain p+p{margin-top:11px}
+.explain p+p{margin-top:6px}
 .work details,.stored details,.log details{border-top:1px solid var(--edge)}
 .work details{margin-top:auto}
 .groups{font-size:13px}
 .groups th{font-weight:500}
 .groups :is(th,td){padding:8px 5px}
 .stored,.daily,.log{border-top:1px solid var(--edge);padding-top:23px;margin-top:23px}
-.stored details:first-of-type{margin-top:17px}
+.stored details:first-of-type{margin-top:9px}
 .stored table{margin-bottom:0}
-.stored table :is(th,td),.history :is(th,td){padding-block:9px}
+.stored table :is(th,td),.history :is(th,td){padding-block:7px}
 .stored :is(td,th):not(:first-child),.groups :is(td,th):not(:first-child){text-align:right}
 .history{table-layout:fixed}
 .history th:first-child{width:24%}
@@ -237,7 +254,7 @@ h3 .legend:not(.bar){margin-left:auto;font-size:13px;letter-spacing:0}
 .history td{vertical-align:middle}
 .history td>span{margin-top:8px}
 .history thead th{font-size:12px;white-space:nowrap}
-.history{margin-top:23px}
+.history{margin-top:14px}
 .day{padding:5px 0}
 .day h4{padding:6px 0}
 .day li{padding-block:4px;line-height:1.4}
@@ -245,6 +262,15 @@ h3 .legend:not(.bar){margin-left:auto;font-size:13px;letter-spacing:0}
 .diary .daily p{font-size:14px}
 .diary :is(.daily,.log){padding-top:23px}
 
+#underway{padding-block:20px}
+#underway .map{margin-top:12px}
+#underway .map :is(th,td){padding-block:9px}
+#underway .pair{margin-top:18px}
+#underway :is(.stored,.daily,.log){margin-top:16px;padding-top:16px}
+#underway details{line-height:1.4}
+#underway details p+p{margin-top:6px}
+#underway .day li{padding-block:3px}
+#underway .history :is(th,td){padding-block:5px}
 footer{border-top:1px solid var(--edge);padding:22px 0 30px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 
@@ -311,6 +337,8 @@ footer{border-top:1px solid var(--edge);padding:22px 0 30px}
   .map thead span{display:block;margin:3px 0 0}
   .pair,.stored,.calls{gap:24px}
   .stage{font-size:13px}
+  .breakdown{grid-template-columns:1fr}
+  .work .energies :is(th,td){font-size:12px;padding-inline:1px}
   .groups :is(th,td){font-size:12px;padding:7px 3px}
   pre{font-size:13px;padding:13px}
 }
@@ -361,7 +389,7 @@ footer{border-top:1px solid var(--edge);padding:22px 0 30px}
   .history th:first-child{width:24%}
   .history th,.history thead th,.history td{font-size:12px;padding-inline:3px}
   .history th span{display:block}
-  .work h3{margin-bottom:16px}
+  .stored,.pair{gap:14px}
   .log,.daily,.stored,.pair,.calls{margin-top:23px}
   .stored,.diary .log,.diary .daily{padding-top:24px}
   section{padding:25px 0}
@@ -410,11 +438,7 @@ footer{border-top:1px solid var(--edge);padding:22px 0 30px}
   .history th{font-size:11px}
   h3{font-size:20px}
   .stamp{font-size:12px}
-  .groups{table-layout:fixed}
-  .groups th:first-child{width:40%}
-  .groups th:nth-child(2){width:13%}
-  .groups th:nth-child(3){width:26%}
-  .groups :is(td,th){overflow-wrap:anywhere}
+  .groups th:first-child{overflow-wrap:anywhere}
   .diary h3{gap:4px}
   .log .legend{font-size:12px}
   pre{padding:14px 12px;font-size:13px}

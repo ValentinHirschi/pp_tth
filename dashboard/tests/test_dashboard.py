@@ -41,7 +41,7 @@ class Report(unittest.TestCase):
         for url in links.links:
             if url.startswith("#"):
                 self.assertIn(url[1:], links.ids)
-            elif url not in (build.REPO, build.REPO + "#readme", build.ARCHIVE, "data:,"):
+            elif url not in (build.REPO, build.REPO + "#readme", build.ARCHIVE, build.RUSTRED, "data:,"):
                 self.assertIn(url, ("dashboard.css", "dashboard.js"))
                 self.assertTrue((build.ROOT / url).is_file())
         for font in ("inter", "ibm-plex-mono"):
@@ -80,7 +80,7 @@ class Report(unittest.TestCase):
         self.refuses(("map", "gg", "n1"), "Almost", "Released")
         self.refuses(("amplitudes", 0, "check"), None, "", " ", "pending")
         self.refuses(("work", "qqbar", "missing"), "Proven", "Certified", "Validated", "Guaranteed")
-        self.refuses(("work", "qqbar", "second", "state"), "Finished")
+        self.refuses(("work", "gg", "summary"), "Confirmed")
         self.refuses(("amplitudes", 0, "check"), "incomplete", "not yet", "untested", "tbd", "none", "n/a",
                      "First new-event test incomplete.", "Still pending")
         quark = next(a for a in self.data["amplitudes"] if a["id"] == "quark_nl1")
@@ -118,8 +118,12 @@ class Report(unittest.TestCase):
             self.assertNotIn("Prepared", page)
             self.assertNotIn("21–22", page)
             self.assertNotIn(">One loop<", page.split("</figure>")[0])
-            self.assertIn("full one-loop amplitude is unavailable", page.split("</header>")[0])
-            self.assertIn("needs no stored integrals", page.split('id="underway"')[1])
+            self.assertIn("release cannot evaluate the full one-loop amplitude", page.split("</header>")[0])
+            works, underway = page.split('id="underway"')
+            for text in ("without stored integrals", "unaudited and unreleased", "18:30 UTC",
+                         "0.084 s", "0.42 s", build.words("{1.1e-12}"), build.words("{1.7e-10}")):
+                self.assertIn(text, underway)
+                self.assertNotIn(text, works)
 
     def test_pole_scope_and_harder_sample(self):
         perf = self.measurements()
@@ -133,11 +137,14 @@ class Report(unittest.TestCase):
             self.assertIn(build.TERMS["eps4"], location)
             self.assertIn(build.TERMS["eps3"], location)
         self.assertIn("lower two need the finite one-loop", poles)
+        self.assertIn(build.Q + " · Internal second program", poles)
+        self.assertIn("All four gg poles compared with published values", poles)
         self.assertNotIn("1/e", html)
         self.assertIn("down to 1/ε.", html)
         self.assertIn("2 fine", chart)
         limits = html.split('class="limits"')[1].split("</p>")[0]
-        for phrase in ("8 extreme events out of 120", "112", "95%", "37 s", "173 s", "9×10<sup>−8"):
+        for phrase in ("8 extreme events out of 120", "112", "95%", "37 s", "173 s", "9×10<sup>−8",
+                       "Fine setting in that test", "median 60 s CPU", "slowest 322 s"):
             self.assertIn(phrase, limits)
         self.assertNotIn("3.4 s", chart)
 
@@ -159,15 +166,80 @@ class Report(unittest.TestCase):
     def test_gluon_limits_and_correction(self):
         page = build.render(self.data, self.perf)
         public, detail = page.split('id="gg">')[1].split("</article>")[0].split("<details")
-        self.assertIn("share graph values and one-loop input", public)
-        self.assertIn("26 await", public)
-        self.assertIn("“quick”", detail)
-        self.assertIn("3.1×10<sup>−22", detail)
-        log = build.logbook(self.data, self.as_of)
-        self.assertLess(log.index("12:52"), log.index("12:44"))
-        self.assertIn("rejects the stored quark integrals", log)
-        for time in ("12:35", "12:29"):
-            self.assertIn("with limits", log.split(time)[1].split("</li>")[0])
+        self.assertEqual(public.count('value="407"'), 2)
+        for phrase in ("Second calculation agrees", "At least one energy per graph",
+                       "share graph values, tree and one-loop inputs", "only sums and subtractions",
+                       "transverse finite part", "2 pentagons lack a second value", "22 graphs",
+                       "6 light triangles", "For one pair the second value has an error",
+                       "this evening", "Seal both results before comparison at new events",
+                       "Computing independent values", "Products and top loops by 16:45 UTC",
+                       "Third calculations of 22 graphs and faster box code"):
+            self.assertIn(phrase, public)
+        for value in ("1e-9", "3e-6", "1e-5", "1.2e-3", "5e-6", "6e-3", "8e-2", "1e-7", "4e-6",
+                      "1.7e-4", "5.6e-4", "1e-8", "3.0e-8", "1.2e-8", "4.3e-9", "3.2e-9"):
+            self.assertIn(build.words("{" + value + "}"), public)
+        for text in ("In the check of the second program, 25 of 27 planted faults were found.",
+                     "“quick”", "57 of 57", "44–53 CPU s", "420–1,500 CPU s",
+                     "144 box and 48 pentagon", "9 events", "swapping the gluons",
+                     "16 pentagons and 6 boxes", "late pentagon runs", "neither program",
+                     "no difference in the shared constants", "still lack an outside test",
+                     "light-quark one-loop term at order ε²", "published formula"):
+            self.assertIn(text, detail)
+        self.assertNotIn("16:20 UTC", page)
+        for text in ("26 await", "block the finite part", "10–20 CPU minutes", "within errors", build.scientific("2e-2")):
+            self.assertNotIn(text, public + detail)
+        self.refuses(("work", "gg", "precision", 0, 1), "1e-1", "typo")
+        self.refuses(("work", "gg", "estimates", 0, "error"), "unknown")
+        self.refuses(("history", "agreement", "2026-12-23"), 311)
+
+    def test_independent_gluon_values_by_energy(self):
+        page = build.render(self.data, self.perf)
+        visible, folded = page.split('id="gg">')[1].split("</article>")[0].split("<details")
+        table = visible.split('class="groups energies">')[1].split("</table>")[0]
+        self.assertEqual(table.count('<th scope="row">'), 2)
+        self.assertIn("Independent complex values compared", table)
+        self.assertIn("Compared / 407", table)
+        energies = ("500", "520", "600", "1,000")
+        self.assertIn("".join(f'<th scope="col">{n}</th>' for n in energies), table)
+        self.assertIn("".join(f"<td>{n}</td>" for n in (342, 278, 311, 396)), table)
+        self.assertIn("".join(f"<td>{build.scientific(n)}</td>"
+                              for n in ("3.0e-8", "1.2e-8", "4.3e-9", "3.2e-9")), table)
+        for energy, missing in zip(energies, ("31 products, 16 pentagons, 18 light boxes",
+                                              "33 products, 78 light triangles, 18 light boxes",
+                                              "78 light triangles, 18 light boxes", "9 products, 2 pentagons")):
+            self.assertIn(f"<dt>{energy} GeV</dt><dd>{missing}</dd>", folded)
+        field = ("work", "gg", "estimates", 0)
+        self.refuses(field + ("gev",), 520, 0, -1)
+        self.refuses(field + ("compared",), 341, 408, True)
+        self.refuses(field + ("missing", "products"), 32, -1, False)
+
+    def test_quark_notice_and_independent_counts(self):
+        page = build.render(self.data, self.perf)
+        notice = ("A first part of the second test has been opened. Its result will be published "
+                  "together with the rest, whatever it is.")
+        self.assertEqual(page.count(notice), 1)
+        self.assertIn(notice, page.split('id="qqbar">')[1].split("<details")[0])
+        self.assertNotRegex(page.replace(notice, "").lower(), r"second (quark )?test|stability points")
+        self.refuses(("work", "qqbar", "notice"), notice + " Extra.")
+        self.refuses(("work", "qqbar", "second"), {})
+        self.refuses(("log", 0, "text"), "Second quark test")
+        self.assertIn('max="85" value="37"', page)
+        self.assertIn("other 48 graphs", page)
+        self.refuses(("work", "qqbar", "independent", "by_group", 1), 10, 12)
+        self.refuses(("history", "independent", "2026-12-23"), 25)
+
+    def test_no_light_and_library_schedule(self):
+        page = build.render(self.data, self.perf).split('class="stored">')[1]
+        for phrase in ("196 leading-colour", "prior pole count", build.TERMS["eps4"],
+                       build.words("{6e-13}"), "Only a few graphs", "No finite sum",
+                       "5 of the 18", "59 of the 63", "20:30 UTC", "750–1,080 CPU s",
+                       "omits 4 integrals", "pull request 45", build.RUSTRED, "19:00 UTC",
+                       "Symbolica Community update merged at 14:35 UTC", "RustFlow’s update is due at 18:00"):
+            self.assertIn(phrase, page)
+        self.assertNotIn("remains open", page)
+        self.refuses(("no_light", "integrals", "planned"), 61)
+        self.refuses(("no_light", "integrals", "trial"), 64)
+        self.refuses(("no_light", "next"), "{unknown}")
 
     def test_log_order(self):
         morning = {"date": self.as_of.date().isoformat(), "period": "Morning"}
@@ -175,9 +247,18 @@ class Report(unittest.TestCase):
         self.assertGreater(build.sort_time(morning), build.sort_time(early))
         self.assertLess(build.entry_time(morning), build.entry_time(early))
         log = build.logbook(self.data, self.as_of)
-        self.assertLess(log.index("11:57"), log.index("11:32"))
-        self.assertLess(log.index("11:32"), log.index("08:33"))
+        self.assertIn("RustRed", log.split(">14:35<")[1].split("</li>")[0])
+        self.assertIn("loop measure", log.split(">14:46<")[1].split("</li>")[0])
+        times = ["14:46", "14:35", "14:22", "14:19", "14:05", "14:02", "13:59", "13:51", "13:18", "13:04", "12:52", "08:33"]
+        positions = [log.index(">" + t + "<") for t in times]
+        self.assertEqual(positions, sorted(positions))
+        self.assertIn("13:43 to 14:05", log)
+        self.assertIn("rejects the stored quark integrals", log)
         self.assertIn("None failed.", log)
+        latest = build.latest(self.data, self.as_of)
+        self.assertEqual(latest.count("<li>"), 3)
+        self.assertIn("same graph values", latest.split("</li>")[0])
+        self.assertIn("No changes recorded", build.latest(self.data, self.as_of + timedelta(hours=24)))
 
     def measurements(self):
         row = dict(id="born_poles", channel="qqbar", setting="default", call="loaded library",

@@ -6,6 +6,6 @@
 
 **Named amplitudes** reports the largest measured peak RAM and the median and maximum stated relative errors when available. These estimates have no general interpretation as bounds. See the [gluon error erratum](../light_squared_double_virtual/HARD_ERROR_ERRATUM.md) for the quadratic light-flavour interference and sum.
 
-**What is under way** separates calculated graphs from checks by a second calculation. Both gluon sums use the same graph values, one-loop input and colour table. Agreement checks the sums alone. A blank day in the history means no observation.
+**What is under way** separates calculated graphs from checks by a second calculation. The two gluon sums share graph values, tree and one-loop inputs and a colour table. Agreement checks summation and subtraction only. The precision table refers to individual graphs. Finite-part error estimates use the squared tree amplitude as their scale. The one-loop replacement and gluon research timings are outside the release chart. A blank day in the history means no observation.
 
 [status.json](status.json) supplies the dated record. [performance.json](performance.json) supplies the current measurements. [build.py](build.py) checks the inputs and renders the complete page offline. See the [update instructions](README.md).

@@ -24,9 +24,11 @@ NH = '<i>n</i><sub>h</sub>'
 TERMS = {f"n{p}": f"{NL}<sup>{p}</sup>" for p in range(3)}
 TERMS.update(mixed=NL + NH, h2=NH + "<sup>2</sup>", qq=Q,
              eps4='<span class="pole">1/ε<sup>4</sup></span>',
-             eps3='<span class="pole">1/ε<sup>3</sup></span>', eps1='<span class="pole">1/ε</span>',
-             residual="2×10<sup>−22</sup>", second_residual="3.1×10<sup>−22</sup>",
-             stress_error="9×10<sup>−8</sup>")
+             eps3='<span class="pole">1/ε<sup>3</sup></span>')
+RUSTRED = "https://github.com/alphal00p/rustred/pull/53"
+NOTICE = ("A first part of the second test has been opened. Its result will be published "
+          "together with the rest, whatever it is.")
+SCIENTIFIC = re.compile(r"[1-9](?:\.\d+)?e-\d+")
 FINAL = '<i>t</i> <i class="bar top" aria-label="antitop">t</i> <i>H</i>'
 
 
@@ -57,7 +59,7 @@ PRIVATE = re.compile(
     r"api[ _-]?key|licen[cs]e[ _-]?key|access[ _-]?key|ssh|private[ _-]?key)(?=$|[\W_])|"
     r"(?:github_pat_|gh[pousr]_|sk-|xox[baprs]-|AKIA)[\w-]+|[\w+=-]{32,}|"
     r"\b(?:\d{1,3}\.){3}\d{1,3}\b|\b[a-z][\w-]*\.(?!(?:json|md|py|rs)\b)[a-z]{2,}\b", re.I)
-OVERCLAIM = re.compile(r"\b(?:prov(?:en|ed)|certifi(?:ed|cation)|validat(?:ed|ion)|guaranteed)\b", re.I)
+OVERCLAIM = re.compile(r"\b(?:prov(?:en|ed)|certifi(?:ed|cation)|validat(?:ed|ion)|confirmed|guaranteed)\b", re.I)
 
 
 UNFINISHED = re.compile(
@@ -103,7 +105,7 @@ def validate(data, now):
         if key in {"quark_nl1", "mixed", "heavy"}:
             require(a["state"] != "Released", "Finite one- and zero-light terms are not public")
         if key == "one_loop":
-            require(a["state"] == "Being replaced" and a.get("repair"),
+            require(a["state"] == "Being replaced" and all(a.get(k) for k in ("repair", "research", "next")),
                     "One loop has no usable starting integrals for new events")
         amps[key] = a
     require("one_loop" in amps, "Missing one-loop status")
@@ -137,20 +139,41 @@ def validate(data, now):
     quark, gluon = data["work"]["qqbar"], data["work"]["gg"]
     require(count(gluon["excluded"]) and gluon["listed"] == gluon["excluded"] + gluon["total"],
             "Gluon inventory differs")
-    require(count(quark["zero"]) and all(count(n) for n in quark["independent"].values()),
-            "Invalid independent graph count")
-    require(sum(quark["independent"].values()) + quark["zero"] == quark["total"],
+    require(gluon["precision"] and gluon["estimates"], "Missing gluon precision")
+    for _, low, high in gluon["precision"]:
+        require(SCIENTIFIC.fullmatch(low) and SCIENTIFIC.fullmatch(high) and 0 < float(low) <= float(high),
+                "Invalid precision range")
+    energies = set()
+    for row in gluon["estimates"]:
+        energy, compared, missing = row["gev"], row["compared"], row["missing"]
+        require(count(energy) and energy > 0 and energy not in energies
+                and SCIENTIFIC.fullmatch(row["error"]), "Invalid energy or finite-part estimate")
+        energies.add(energy)
+        require(count(compared) and compared <= gluon["calculated"]
+                and all(count(n) for n in missing.values())
+                and compared + sum(missing.values()) == gluon["total"],
+                "Compared and missing gluon graphs must add up at each energy")
+    sub = quark["independent"]
+    require(all(count(n) for n in (quark["zero"], sub["written"], sub["remaining"]))
+            and sub["written"] + sub["remaining"] + quark["zero"] == quark["total"],
             "Independent graph inventory differs")
-    first, second = quark["first"], quark["second"]
-    require(first["state"] == "Incomplete" and second["state"] in ("Running", "Incomplete", "Awaiting comparison"),
-            "Unknown test stage")
-    require(all(count(n) for n in (first["failed"], first["judged"], first["events"],
-                                   second["events"], second["stability"], quark["shared_open"]))
+    require(len(sub["by_group"]) == len(quark["groups"])
+            and all(count(n) and n <= group[1] for n, group in zip(sub["by_group"], quark["groups"]))
+            and sum(sub["by_group"]) == sub["written"], "Independent group counts differ")
+    require("second" not in quark and quark.get("notice") == NOTICE
+            and sum(len(re.findall(r"\bsecond(?: quark)? test\b", text, re.I))
+                    for text in strings(data)) == 1, "Check the public quark notice")
+    first = quark["first"]
+    require(first["state"] == "Incomplete" and all(count(n) for n in (
+            first["failed"], first["judged"], first["events"]))
             and first["failed"] <= first["judged"] < first["events"], "Invalid test counts")
-    for key in ("qqbar", "gg", "leading", "integrals"):
+    for key in ("qqbar", "gg", "leading"):
         t = data["no_light"][key]
-        require(all(count(x) for x in t.values()) and t["total"] * 2 == sum(t.values()),
+        require(all(count(x) for x in t.values()) and t["total"] == t["done"] + t["open"],
                 "Stored or missing counts differ")
+    integ = data["no_light"]["integrals"]
+    require(all(count(x) for x in integ.values()) and integ["total"] == integ["planned"] + integ["excluded"]
+            and integ["trial"] <= integ["total"], "Missing integral counts differ")
     for key, total in (("qqbar", quark["calculated"]), ("gg", gluon["calculated"]),
                        ("agreement", gluon["agree"]), ("independent", quark["independent"]["written"])):
         series = data["history"][key]
@@ -206,8 +229,22 @@ def recent(entry, stamp):
     return stamp - timedelta(hours=24) < entry_time(entry) <= stamp
 
 
-def words(text):
-    return re.sub(r"{(" + "|".join(TERMS) + r")}", lambda match: TERMS[match[1]], escape(text))
+def scientific(value):
+    base, exp = value.split('e-')
+    factor = base + "×" if base != "1" else ""
+    return f'<span class="pole">{factor}10<sup>−{exp}</sup></span>'
+
+
+def words(text, counts=None):
+    def substitute(match):
+        key = match[1]
+        if key in TERMS:
+            return TERMS[key]
+        if counts and key in counts:
+            return str(counts[key])
+        require(SCIENTIFIC.fullmatch(key), "Unknown math or count placeholder")
+        return scientific(key)
+    return re.sub(r"{([^{}]+)}", substitute, escape(text))
 
 
 def badge(state):
@@ -527,83 +564,133 @@ def coverage(data):
         cells += (f'<td>{badge(data["map"][ch]["n0"])}'
                   f'<span class="inventory">{counts["done"]} of {counts["total"]}</span></td>')
         body += f'<tr><th scope="row">{CHANNELS[ch]} <span>→ {FINAL}</span></th>{cells}</tr>'
-    repair = next(a["repair"] for a in data["amplitudes"] if a["id"] == "one_loop")
-    return f'''<p><strong>One loop</strong> · {words(repair)}</p>
-    <p>Finite two-loop terms at new points. Neither {TERMS["n1"]} nor {TERMS["n0"]} is released.</p>
+    loop = next(a for a in data["amplitudes"] if a["id"] == "one_loop")
+    return f'''<p class="replacement"><strong>One loop</strong> · {words(loop["repair"])}
+    {words(loop["next"])}</p>
     <table class="map" aria-label="Finite two-loop coverage">
-    <thead><tr><th scope="col">Channel</th>{head}</tr></thead><tbody>{body}</tbody></table>'''
+    <thead><tr><th scope="col">Finite terms</th>{head}</tr></thead><tbody>{body}</tbody></table>'''
 
 
-def stage(label, value, total=None, detail=""):
-    quiet = " quiet" if total and value == total else ""
-    bar = ""
-    if total:
-        bar = f'<progress aria-label="{label}" max="{total}" value="{value}"></progress>'
-        value = f'{value} <span>/ {total}</span>'
-    return f'<div class="stage{quiet}"><span>{label} {detail}</span><strong>{value}</strong>{bar}</div>'
+def stage(label, value, total):
+    quiet = " quiet" if value == total else ""
+    bar = f'<progress aria-label="{label}" max="{total}" value="{value}"></progress>'
+    value = f'{value} <span>/ {total}</span>'
+    return f'<div class="stage{quiet}"><span>{label}</span><strong>{value}</strong>{bar}</div>'
+
+
+def group_table(title, w):
+    # When all groups agree, one column carries all three identical counts.
+    complete = w["agree"] == w["total"]
+    if complete and "independent" not in w:
+        counts = "".join(f'<div><dt>{escape(name)}</dt><dd>{total}</dd></div>'
+                         for name, total, _, _ in w["groups"])
+        return f'<dl class="breakdown" aria-label="{title} graph groups">{counts}</dl>'
+    columns = ["Graph group", "Graphs"] if complete else ["Graph group", "Total", "Calculated", "Agree"]
+    if "independent" in w:
+        columns.append("Independent")
+    head = "".join(f'<th scope="col">{label}</th>' for label in columns)
+    rows = ""
+    for i, (name, total, done, agree) in enumerate(w["groups"]):
+        counts = [total] if complete else [total, done, agree]
+        if "independent" in w:
+            counts.append(w["independent"]["by_group"][i])
+        cells = "".join(f"<td>{n}</td>" for n in counts)
+        rows += f'<tr><th scope="row">{escape(name)}</th>{cells}</tr>'
+    return (f'<table class="groups" aria-label="{title} graph groups">'
+            f'<thead><tr>{head}</tr></thead><tbody>{rows}</tbody></table>')
+
+
+def precision_table(w):
+    rows = "".join(f'<tr><th scope="row">{escape(name)}</th>'
+                   f'<td>{scientific(low)} to {scientific(high)}</td></tr>'
+                   for name, low, high in w["precision"])
+    return f'''<table class="groups precision" aria-label="Precision of selected second calculations">
+      <thead><tr><th scope="col">Graphs</th><th scope="col">Relative precision</th></tr></thead>
+      <tbody>{rows}</tbody></table><p class="stage-note">{words(w["exception"])}</p>'''
+
+
+def energy_checks(w):
+    head, compared, errors, gaps = [], [], [], []
+    for row in w["estimates"]:
+        energy = f'{row["gev"]:,}'
+        head.append(f'<th scope="col">{energy}</th>')
+        compared.append(f'<td>{row["compared"]}</td>')
+        errors.append(f'<td>{scientific(row["error"])}</td>')
+        missing = ", ".join(f"{n} {escape(name)}" for name, n in row["missing"].items() if n)
+        if missing:
+            gaps.append(f'<div><dt>{energy} GeV</dt><dd>{missing}</dd></div>')
+    table = f'''<table class="groups energies">
+      <caption>Independent complex values compared</caption>
+      <thead><tr><th scope="col">Energy (GeV)</th>{"".join(head)}</tr></thead>
+      <tbody><tr><th scope="row">Compared / {w["total"]}</th>{"".join(compared)}</tr>
+      <tr><th scope="row">Finite error</th>{"".join(errors)}</tr></tbody>
+      </table><p class="error-label">{words(w["errors"])}</p>'''
+    missing = ('<p><strong>Missing comparisons</strong></p><dl class="gaps">'
+               + "".join(gaps) + "</dl>") if gaps else ""
+    return table, missing
 
 
 def work_card(ch, w):
     quark = ch == "qqbar"
     title = "Quark annihilation" if quark else "Gluon fusion"
     stages = stage("Calculated", w["calculated"], w["total"])
-    stages += stage("Second derivation agrees" if quark else "Second calculation agrees", w["agree"], w["total"])
+    stages += stage("Second derivation agrees" if quark else "Second calculation agrees",
+                    w["agree"], w["total"])
     if quark:
-        first, second, sub = w["first"], w["second"], w["independent"]
+        first, sub = w["first"], w["independent"]
         failed = "none failed" if first["failed"] == 0 else f'{first["failed"]} failed'
         stages += stage("First test · events judged", first["judged"], first["events"])
         stages += (f'<p class="stage-note">First test {escape(first["state"]).lower()} · {failed}. '
                    f'{first["events"] - first["judged"]} events lacked precise references.</p>')
-        stages += stage("Second test", escape(second["state"]), detail=f'· {second["events"]} events + {second["stability"]} stability points')
-        stages += stage("Independent program · graphs written", sub["written"], w["total"] - w["zero"],
-                        f'({sub["writing"]} in progress)')
-        stages += stage("Checks on shared inputs", f'{w["shared_open"]} points open')
-        overview = (f'The sum includes {w["total"] - w["zero"]} calculated graphs and {w["zero"]} exact zeros. '
-                    'Both derivations agree at 4 earlier events.')
-        note = f'The incoming corrections include both zeros. Work on {sub["remaining"]} graphs in the independent program has yet to start.'
+        stages += f'<p class="notice">{escape(w["notice"])}</p>'
+        stages += stage("Independent program · graphs written", sub["written"], w["total"] - w["zero"])
+        overview = f'<p>Work has yet to begin on the other {sub["remaining"]} graphs.</p>'
+        overview += (f'<p>The original sum includes {w["total"] - w["zero"]} calculated graphs and '
+                     f'{w["zero"]} exact zeros in the incoming corrections. '
+                     'Both derivations agree at 4 earlier events.</p>')
+        note = 'The independent column counts graphs written in the new program.'
+        caption = "Graph groups and checks"
+        gaps = ""
     else:
-        overview = words(w["summary"])
+        table, gaps = energy_checks(w)
+        stages += f'<p class="scope">{words(w["agreement_scope"])}</p>'
+        overview = precision_table(w) + f'<p>{words(w["summary"])}</p>' + table
         note = f'Of {w["listed"]} listed graphs, {w["excluded"]} vanish or belong to external legs.'
-    groups = "".join(f'<tr><th scope="row">{escape(name)}</th><td>{total}</td><td>{done}</td><td>{agree}</td></tr>'
-                     for name, total, done, agree in w["groups"])
-    table_html = f'''<table class="groups" aria-label="{title} graph groups">
-      <thead><tr><th scope="col">Graph group</th><th scope="col">Total</th>
-      <th scope="col">Calculated</th><th scope="col">Agree</th></tr></thead><tbody>{groups}</tbody></table>'''
-    more = f'<p>{note}</p>' + "".join(f'<p>{words(text)}</p>' for text in w["notes"])
-    if quark:
-        more = table_html + more
-        table_html = ""
-    caption = f'{len(w["groups"])} graph groups and checks' if quark else "Pole checks and research timing"
+        caption = "Missing graphs, checks and timing"
+    more = group_table(title, w) + f'<p>{note}</p>' + gaps
+    more += "".join(f'<p>{words(text)}</p>' for text in w["notes"])
     return f'''<article class="work" id="{ch}">
         <h3>{title} <span>{CHANNELS[ch]} · {TERMS["n1"]}</span></h3>
         {stages}
-        <div class="explain"><p>{overview}</p>{table_html}
-        <p><strong>Missing before release</strong> {words(w["missing"])}</p>
-        <p><strong>Next result expected</strong> {words(w["next"])}</p></div>
+        <div class="explain">{overview}
+        <p><strong>Missing</strong> {words(w["missing"])}</p>
+        <p><strong>Next</strong> {words(w["next"])}</p></div>
         {details(caption, more)}
     </article>'''
 
 
-def stored(d, tools):
+def stored(d, tools, loop):
     totals = ""
     for ch, name in (("qqbar", Q), ("leading", '<span class="subset">↳ Leading colour subset</span>'), ("gg", G)):
         t = d[ch]
         totals += (f'<tr><th scope="row">{name}</th><td>{t["done"]:,}</td>'
                    f'<td>{t["open"]:,}</td><td>{t["total"]:,}</td></tr>')
     integ = d["integrals"]
-    tool_text = "".join(f'<p><strong>{escape(name)}</strong> {escape(text)}</p>' for name, text in tools)
-    tool_text += (f'<p><strong>Missing before release</strong> {words(d["software_missing"])}</p>'
-                  f'<p><strong>Next result expected</strong> {words(d["software_next"])}</p>')
+    tool_text = f'<p><strong>One-loop replacement</strong> {words(loop["research"])}</p>'
+    for name, text in tools:
+        link = f' <a href="{RUSTRED}">Pull request 53 ↗</a>' if name == "RustRed" else ""
+        tool_text += f'<p><strong>{escape(name)}</strong> {escape(text)}{link}</p>'
+    tool_text += f'<p><strong>Next</strong> {words(d["software_next"])}</p>'
+    notes = "".join(f'<p>{words(text, integ)}</p>' for text in d["notes"] + [d["order"]])
     return f'''<div class="stored">
       <div><h3>No light loops <span>{TERMS["n0"]}</span></h3>
-      <p>Partial results at 500 GeV only. Neither channel has a sum or a program for new points.</p>
+      <p>{words(d["summary"])}</p>
       <table><thead><tr><th scope="col">Graphs</th><th scope="col">Done</th><th scope="col">Open</th>
       <th scope="col">Total</th></tr></thead><tbody>{totals}</tbody></table></div>
-      <div><p><strong>Missing before release</strong> {words(d["missing"])}</p>
-      <p><strong>Next result expected</strong> A trial is running on {integ["trial"]} of {integ["total"]} missing integrals
-      for the leading-colour subset of {Q}. It will help estimate the time for the other {integ["remaining"]}.</p>
-      {details("Order of work", "<p>" + words(d["next"]) + "</p>")}
-      {details("Software updates", tool_text)}</div>
+      <div><p><strong>Missing</strong> {words(d["missing"])}</p>
+      <p><strong>Next</strong> {words(d["next"], integ)}</p>
+      {details("Integral trial and order of work", notes)}
+      {details("One-loop timing and software updates", tool_text)}</div>
     </div>'''
 
 
@@ -625,7 +712,7 @@ def history(data):
                 cells += f'<td>{n}<span><b style="width:{100*n/total:.3f}%"></b></span></td>'
         rows += f'<tr><th scope="row">{name} <span>/ {total}</span></th>{cells}</tr>'
     return f'''<div class="daily"><h3>Graphs by day <span>{TERMS["n1"]}</span></h3>
-      <p>The quark total includes 2 exact zeros. The independent program counts only nonzero graphs. A dash means no count recorded.</p>
+      <p>Quark totals include 2 zeros except in the independent program. A dash means no count recorded.</p>
       <table class="history"><thead><tr><th scope="col">Stage</th>{header}</tr></thead><tbody>{rows}</tbody></table></div>'''
 
 
@@ -634,7 +721,7 @@ def logbook(data, stamp):
     for e in data["log"]:
         days[e["date"]].append(e)
     current, older = "", ""
-    visible = 6
+    visible = 4
     for day in sorted(days, reverse=True):
         when = date.fromisoformat(day)
         entries = []
@@ -656,7 +743,7 @@ def logbook(data, stamp):
 def latest(data, stamp):
     events = sorted((e for e in data["log"] if recent(e, stamp)), key=sort_time, reverse=True)
     chosen = [e for e in events if e.get("highlight")] or events
-    lines = "".join(f'<li>{words(e.get("highlight", e["text"]))}</li>' for e in chosen[:2])
+    lines = "".join(f'<li>{words(e.get("highlight", e["text"]))}</li>' for e in chosen[:3])
     return f'''<aside><a href="#log">Last 24 hours <span aria-hidden="true">↘</span></a>
     <ul>{lines or "<li>No changes recorded in this update.</li>"}</ul></aside>'''
 
@@ -718,7 +805,7 @@ def render(data, perf=None, now=None):
     <h2>What is under way</h2>
     {coverage(data)}
     <div class="pair">{work_card("qqbar", data["work"]["qqbar"])}{work_card("gg", data["work"]["gg"])}</div>
-    {stored(data["no_light"], data["tools"])}
+    {stored(data["no_light"], data["tools"], amps["one_loop"])}
     <div class="diary">{history(data)}{logbook(data, stamp)}</div>
   </section>
 </main>
