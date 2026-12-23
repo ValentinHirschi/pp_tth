@@ -1,6 +1,6 @@
 {
-  "as_of": "2026-12-23T14:53:57Z",
-  "intro": "Both channels give Born, one-loop poles and the {n2} double virtual at new events. Two-loop poles cover {n1} in {qq} and only {eps4} and {eps3} in gg. The release cannot evaluate the full one-loop amplitude at new events. No finite {n1} or {n0} term is released.",
+  "as_of": "2026-12-23T15:11:08Z",
+  "intro": "Both channels give Born, one-loop poles and the {n2} double virtual at new events. Two-loop poles cover {n1} in {qq} and only {eps4} and {eps3} in gg. The release cannot evaluate the full one-loop amplitude at new events. No complete finite {n1} or {n0} term is released.",
   "amplitudes": [
     {
       "id": "born_poles",
@@ -16,7 +16,7 @@
       "channel": "both",
       "state": "Being replaced",
       "what": "Through the finite part, 16 helicities. No new events in this release.",
-      "check": "MadLoop · 1,224 values at 6 events per channel",
+      "check": "MadLoop · 1,224 values at 6 events per channel with OneLOop integrals",
       "repair": "Work began today. The first stage is complete. Both channels run at new events without stored integrals. The code is unaudited and unreleased.",
       "next": "Clean installation test and run-time checks of finite parts due at 18:30 UTC.",
       "research": "Median CPU time through the finite part on one core · quarks 0.084 s, gluons 0.42 s. Agreement with MadLoop to {1.1e-12} overall and {1.7e-10} for the light-loop term."
@@ -214,7 +214,7 @@
       },
       "notes": [
         "The first test could be judged up to 3 T.",
-        "At 3 points with a different Higgs mass, agreement with arXiv:2402.03301 is within 0.3%. Of 15 values, 14 lie within 3 summed errors. One colour component differs by 3.6 summed errors for an unknown reason.",
+        "At 3 points with a different Higgs mass, agreement with arXiv:2402.03301 is within 0.3%. Of 15 values, 14 lie within 3 summed errors. The outlier is a single colour component.",
         "Checks of shared conventions, the graph list and renormalisation have found no wrong input so far."
       ],
       "first": {
@@ -225,7 +225,8 @@
       },
       "missing": "Independent comparison values and answers to 3 questions about shared inputs.",
       "next": "The independent program is being finalised for all new events. No deadline reported.",
-      "notice": "A first part of the second test has been opened. Its result will be published together with the rest, whatever it is."
+      "notice": "A first part of the second test has been opened. Its result will be published together with the rest, whatever it is.",
+      "published": "One of 15 published values differs by 3.6 summed errors for an unknown reason."
     },
     "gg": {
       "total": 407,
@@ -310,7 +311,7 @@
         ]
       ],
       "exception": "At 1 TeV, 2 pentagons lack a second value. For one pair the second value has an error of {8e-2}.",
-      "errors": "Finite-part error relative to the squared tree amplitude. Target {1e-8}.",
+      "errors": "Stated finite error relative to the squared tree amplitude. Target {1e-8}.",
       "estimates": [
         {
           "gev": 500,

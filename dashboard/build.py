@@ -620,10 +620,10 @@ def energy_checks(w):
         if missing:
             gaps.append(f'<div><dt>{energy} GeV</dt><dd>{missing}</dd></div>')
     table = f'''<table class="groups energies">
-      <caption>Independent complex values compared</caption>
+      <caption>Independent complex values compared and stated finite errors</caption>
       <thead><tr><th scope="col">Energy (GeV)</th>{"".join(head)}</tr></thead>
       <tbody><tr><th scope="row">Compared / {w["total"]}</th>{"".join(compared)}</tr>
-      <tr><th scope="row">Finite error</th>{"".join(errors)}</tr></tbody>
+      <tr><th scope="row">Stated finite error</th>{"".join(errors)}</tr></tbody>
       </table><p class="error-label">{words(w["errors"])}</p>'''
     missing = ('<p><strong>Missing comparisons</strong></p><dl class="gaps">'
                + "".join(gaps) + "</dl>") if gaps else ""
@@ -648,6 +648,7 @@ def work_card(ch, w):
         overview += (f'<p>The original sum includes {w["total"] - w["zero"]} calculated graphs and '
                      f'{w["zero"]} exact zeros in the incoming corrections. '
                      'Both derivations agree at 4 earlier events.</p>')
+        overview += f'<p>{words(w["published"])}</p>'
         note = 'The independent column counts graphs written in the new program.'
         caption = "Graph groups and checks"
         gaps = ""

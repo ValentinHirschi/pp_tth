@@ -113,7 +113,7 @@ class Report(unittest.TestCase):
             row = page.split(">One loop<small>")[1].split("</tbody>")[0]
             self.assertIn("Being replaced", row)
             self.assertIn("No new events", row)
-            self.assertIn("1,224 values at 6 events per channel", row)
+            self.assertIn("1,224 values at 6 events per channel with OneLOop integrals", row)
             self.assertIn(">n/a<", row)
             self.assertNotIn("Prepared", page)
             self.assertNotIn("21–22", page)
@@ -197,7 +197,9 @@ class Report(unittest.TestCase):
         visible, folded = page.split('id="gg">')[1].split("</article>")[0].split("<details")
         table = visible.split('class="groups energies">')[1].split("</table>")[0]
         self.assertEqual(table.count('<th scope="row">'), 2)
-        self.assertIn("Independent complex values compared", table)
+        self.assertIn("Independent complex values compared and stated finite errors</caption>", table)
+        self.assertIn('scope="row">Stated finite error</th>', table)
+        self.assertIn("Stated finite error relative to the squared tree amplitude", visible)
         self.assertIn("Compared / 407", table)
         energies = ("500", "520", "600", "1,000")
         self.assertIn("".join(f'<th scope="col">{n}</th>' for n in energies), table)
@@ -212,6 +214,16 @@ class Report(unittest.TestCase):
         self.refuses(field + ("gev",), 520, 0, -1)
         self.refuses(field + ("compared",), 341, 408, True)
         self.refuses(field + ("missing", "products"), 32, -1, False)
+
+    def test_release_scope_and_published_comparison(self):
+        page = build.render(self.data, self.perf)
+        self.assertIn(build.words("No complete finite {n1} or {n0} term is released."),
+                      page.split("</header>")[0])
+        visible, folded = page.split('id="qqbar">')[1].split("</article>")[0].split("<details")
+        self.assertIn("One of 15 published values differs by 3.6 summed errors for an unknown reason.", visible)
+        self.assertNotIn("3.6 summed errors", folded)
+        for phrase in ("arXiv:2402.03301", "different Higgs mass", "0.3%", "14 lie within 3 summed errors"):
+            self.assertIn(phrase, folded)
 
     def test_quark_notice_and_independent_counts(self):
         page = build.render(self.data, self.perf)
