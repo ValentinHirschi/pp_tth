@@ -1,5 +1,5 @@
 {
-  "as_of": "2026-12-23T12:19:00Z",
+  "as_of": "2026-12-23T12:46:00Z",
   "intro": "Both channels provide Born and one-loop amplitudes and the {n2} double virtual at new points. Two-loop poles are complete for gg and cover {n1} for {qq}. No finite {n1} or {n0} term is released.",
   "amplitudes": [
     {
@@ -33,7 +33,8 @@
       "channel": "both",
       "state": "Released",
       "what": "All flavours in gg, only {n1} in {qq}",
-      "check": "Published values · 7 events up to 10 TeV"
+      "check": "Published values · 7 events up to 10 TeV",
+      "limit": "The gg times cover {eps4} and 1/ε³ only. The lower poles also need the finite one-loop amplitude."
     },
     {
       "id": "quark_nl1",
@@ -73,11 +74,38 @@
     }
   ],
   "older": [
-    {"id": "born_poles", "channel": "qqbar", "call": "Library", "time": 4.6e-06},
-    {"id": "born_poles", "channel": "gg", "call": "Library", "time": 3.1e-05},
-    {"id": "two_light", "channel": "both", "call": "Loaded", "time": 0.00038},
-    {"id": "two_light", "channel": "qqbar", "call": "Fresh", "time": 0.0056, "note": "Fresh process at 500 GeV."},
-    {"id": "two_light", "channel": "gg", "call": "Fresh", "time": 0.0061, "note": "Fresh process at 500 GeV."},
+    {
+      "id": "born_poles",
+      "channel": "qqbar",
+      "call": "Library",
+      "time": 4.6e-06
+    },
+    {
+      "id": "born_poles",
+      "channel": "gg",
+      "call": "Library",
+      "time": 3.1e-05
+    },
+    {
+      "id": "two_light",
+      "channel": "both",
+      "call": "Loaded",
+      "time": 0.00038
+    },
+    {
+      "id": "two_light",
+      "channel": "qqbar",
+      "call": "Fresh",
+      "time": 0.0056,
+      "note": "Fresh process at 500 GeV."
+    },
+    {
+      "id": "two_light",
+      "channel": "gg",
+      "call": "Fresh",
+      "time": 0.0061,
+      "note": "Fresh process at 500 GeV."
+    },
     {
       "id": "one_loop",
       "channel": "both",
@@ -98,11 +126,26 @@
       "error_max": 9e-08,
       "note": "The normal quark setting returned 112 of 120 events and refused 8 extreme ones as intended."
     },
-    {"id": "quark_nl1", "channel": "qqbar", "call": "Fine", "setting": "fine", "median": 60, "max": 322}
+    {
+      "id": "quark_nl1",
+      "channel": "qqbar",
+      "call": "Fine",
+      "setting": "fine",
+      "median": 60,
+      "max": 322
+    }
   ],
   "map": {
-    "qqbar": {"n2": "Released", "n1": "Under test", "n0": "500 GeV only"},
-    "gg": {"n2": "Released", "n1": "In progress", "n0": "500 GeV only"}
+    "qqbar": {
+      "n2": "Released",
+      "n1": "Under test",
+      "n0": "500 GeV only"
+    },
+    "gg": {
+      "n2": "Released",
+      "n1": "In progress",
+      "n0": "500 GeV only"
+    }
   },
   "work": {
     "qqbar": {
@@ -111,23 +154,76 @@
       "agree": 87,
       "zero": 2,
       "groups": [
-        ["Incoming quarks and gluon self-energies", 36, 36, 36],
-        ["Light loop on the incoming pair’s gluon, loop at the top quarks", 11, 11, 11],
-        ["Light and top loops", 8, 8, 8],
-        ["Gluon joining two points on the top line", 8, 8, 8],
-        ["Two gluons joining light and top quarks, Higgs outside", 8, 8, 8],
-        ["Same exchange, Higgs between the gluons", 4, 4, 4],
-        ["Gluon splitting into two on the top line", 6, 6, 6],
-        ["Light-quark triangle between three gluons", 6, 6, 6]
+        [
+          "Incoming quarks and gluon self-energies",
+          36,
+          36,
+          36
+        ],
+        [
+          "Light loop on the incoming pair’s gluon, loop at the top quarks",
+          11,
+          11,
+          11
+        ],
+        [
+          "Light and top loops",
+          8,
+          8,
+          8
+        ],
+        [
+          "Gluon joining two points on the top line",
+          8,
+          8,
+          8
+        ],
+        [
+          "Two gluons joining light and top quarks, Higgs outside",
+          8,
+          8,
+          8
+        ],
+        [
+          "Same exchange, Higgs between the gluons",
+          4,
+          4,
+          4
+        ],
+        [
+          "Gluon splitting into two on the top line",
+          6,
+          6,
+          6
+        ],
+        [
+          "Light-quark triangle between three gluons",
+          6,
+          6,
+          6
+        ]
       ],
-      "independent": {"written": 25, "writing": 12, "remaining": 48},
+      "independent": {
+        "written": 25,
+        "writing": 12,
+        "remaining": 48
+      },
       "notes": [
         "The first test could be judged up to 3 T. The independent program is being written without access to the first program.",
         "At 3 points with a different Higgs mass, agreement with arXiv:2402.03301 is within 0.3%. Of 15 values, 14 lie within 3 summed errors. One colour component differs by 3.6 summed errors for an unknown reason.",
         "Checks of shared conventions, the graph list and renormalisation have found no wrong input so far."
       ],
-      "first": {"judged": 3, "events": 9, "state": "Incomplete", "failed": 0},
-      "second": {"events": 9, "stability": 120, "state": "Running"},
+      "first": {
+        "judged": 3,
+        "events": 9,
+        "state": "Incomplete",
+        "failed": 0
+      },
+      "second": {
+        "events": 9,
+        "stability": 120,
+        "state": "Running"
+      },
       "shared_open": 3,
       "missing": "Finish the second test, compare independent results and resolve the shared-input checks.",
       "next": "Values from both calculations at the new events, then their comparison."
@@ -139,88 +235,235 @@
       "listed": 443,
       "excluded": 36,
       "groups": [
-        ["Light bubble in a loop with top quarks", 134, 134, 134],
-        ["Massless vertices joined to the tree", 94, 94, 94],
-        ["Light-quark triangle", 78, 78, "Running"],
-        ["Light part × one-loop current", 33, 33, 33],
-        ["Light-quark box", 18, 18, "Running"],
-        ["Light and top loops", 50, 50, 50]
+        [
+          "Light bubble in a loop with top quarks",
+          134,
+          134,
+          134
+        ],
+        [
+          "Massless vertices joined to the tree",
+          94,
+          94,
+          94
+        ],
+        [
+          "Light-quark triangle",
+          78,
+          78,
+          "Running"
+        ],
+        [
+          "Light part × one-loop current",
+          33,
+          33,
+          33
+        ],
+        [
+          "Light-quark box",
+          18,
+          18,
+          "Running"
+        ],
+        [
+          "Light and top loops",
+          50,
+          50,
+          50
+        ]
       ],
       "notes": [
         "The poles from {eps4} to {eps1} cancel in all 3 colour structures, with and without the closed top loop. At the first event the residual is below {residual} of the tree amplitude. The poles also cancel at this event with the two gluons, or the top and antitop, exchanged.",
-        "All 44 cancellation checks that exclude light boxes hold at all 4 events and in both exchanged versions of the first. Six bubble graphs are getting a finer check near threshold. An earlier sum at 500 GeV used integral reduction.",
+        "Both sums read the same graph values and one-loop input. They test the adding up, not these inputs. Of 27 planted faults, 25 were found. A wrong finite part in one component of a light box is not seen, only the second box calculation can show it.",
+        "All 44 cancellation checks that exclude light boxes hold at all 4 events and in both exchanged versions of the first. Six bubble graphs now also have an agreeing second value near threshold and at 500 GeV. An earlier sum at 500 GeV used integral reduction.",
         "Several research programs take about 10–20 CPU minutes per point. This is not a release timing. The target is seconds to a minute."
       ],
-      "summary": "All poles cancel in the first sum at all 4 events. The finite part is withheld because 18 light-quark boxes exceed the preset error limit.",
-      "missing": "An independent sum, one-loop checks, a 500 GeV comparison and new-event tests.",
-      "next": "Finer box values and second calculations of the 78 triangles and 18 boxes."
+      "summary": "All poles cancel at all 4 events in two separately written sums. The finite part is withheld because 18 light-quark boxes exceed the preset error limit.",
+      "missing": "A finite sum from both programs, a second one-loop program for new events, a 500 GeV comparison and new-event tests.",
+      "next": "Finer box values, second calculations of the 78 triangles and 18 boxes, and the second one-loop program."
     }
   },
   "no_light": {
-    "qqbar": {"total": 639, "done": 451, "open": 188},
-    "gg": {"total": 3313, "done": 1954, "open": 1359},
-    "leading": {"total": 214, "done": 196, "open": 18},
-    "integrals": {"total": 63, "trial": 2, "remaining": 61},
+    "qqbar": {
+      "total": 639,
+      "done": 451,
+      "open": 188
+    },
+    "gg": {
+      "total": 3313,
+      "done": 1954,
+      "open": 1359
+    },
+    "leading": {
+      "total": 214,
+      "done": 196,
+      "open": 18
+    },
+    "integrals": {
+      "total": 63,
+      "trial": 2,
+      "remaining": 61
+    },
     "next": "Finish both one-light-loop channels, then the independent program, then the gluon self-energy with a top loop. Omitting it would leave the result incomplete. Reduce the remaining two-loop integrals last.",
     "software_missing": "Finish the library update and review the reduction code.",
     "software_next": "Reference results from the old build for comparison.",
     "missing": "Complete both sums, including the gluon self-energy with a top loop, and build code for new points."
   },
   "tools": [
-    ["RustFlow", "Merged for the latest Symbolica Community."],
-    ["RustRed", "Update for Symbolica Community written and under review."],
-    ["pp_tth", "Library update, phase 1 of 3. Recording reference results with the old build."],
-    ["oneloopmaster", "The fix for boxes and triangles near a mass shell was reviewed twice and merged. A correction for complex masses is in progress."]
+    [
+      "RustFlow",
+      "Merged for the latest Symbolica Community."
+    ],
+    [
+      "RustRed",
+      "Update for Symbolica Community written and under review."
+    ],
+    [
+      "pp_tth",
+      "Library update, phase 1 of 3. Recording reference results with the old build."
+    ],
+    [
+      "oneloopmaster",
+      "The fix for boxes and triangles near a mass shell was reviewed twice and merged. A correction for imaginary masses is written and under review."
+    ]
   ],
   "history": {
-    "qqbar": {"2026-12-16": 58, "2026-12-17": 77, "2026-12-20": 81, "2026-12-22": 87, "2026-12-23": 87},
-    "gg": {"2026-12-22": 0, "2026-12-23": 407},
-    "agreement": {"2026-12-22": 0, "2026-12-23": 311},
-    "independent": {"2026-12-23": 25}
+    "qqbar": {
+      "2026-12-16": 58,
+      "2026-12-17": 77,
+      "2026-12-20": 81,
+      "2026-12-22": 87,
+      "2026-12-23": 87
+    },
+    "gg": {
+      "2026-12-22": 0,
+      "2026-12-23": 407
+    },
+    "agreement": {
+      "2026-12-22": 0,
+      "2026-12-23": 311
+    },
+    "independent": {
+      "2026-12-23": 25
+    }
   },
   "log": [
     {
       "date": "2026-12-23",
+      "time": "12:44",
+      "text": "A second, separately written program added all 407 gluon graphs. All poles cancel at the same 4 events.",
+      "highlight": "Two separately written sums of all 407 gluon graphs agree that every pole cancels at 4 events. The finite part awaits tighter error estimates for 18 boxes."
+    },
+    {
+      "date": "2026-12-23",
+      "time": "12:41",
+      "text": "Work began on a second one-loop gluon program, needed for tests at new events."
+    },
+    {
+      "date": "2026-12-23",
+      "time": "12:38",
+      "text": "First new timing. The {n1} quark program takes about 2.2 s per new event on one core. It returned a value at all 40 random events from 0.5 to 5.4 TeV."
+    },
+    {
+      "date": "2026-12-23",
+      "time": "12:35",
+      "text": "A reviewer accepted the corrected program that will compare the two quark calculations."
+    },
+    {
+      "date": "2026-12-23",
+      "time": "12:29",
+      "text": "A review of the one-loop part and the assembly of the gluon sum found no error in formulas or values."
+    },
+    {
+      "date": "2026-12-23",
+      "time": "12:28",
+      "text": "Second values of six gluon bubble graphs agree near threshold and at 500 GeV."
+    },
+    {
+      "date": "2026-12-23",
       "time": "11:57",
-      "text": "All 407 gluon graphs ran at 4 events. All poles cancel. The finite part awaits tighter box errors.",
-      "highlight": "All 407 gluon graphs ran at 4 events. All poles cancel. The finite part awaits tighter error estimates for 18 boxes. An independent sum is pending."
+      "text": "All 407 gluon graphs ran at 4 events. All poles cancel. The finite part awaits tighter box errors."
     },
     {
       "date": "2026-12-23",
       "time": "11:55",
       "text": "After two reviews, the one-loop library now includes a fix for boxes and triangles near a mass shell."
     },
-    {"date": "2026-12-23", "time": "11:46", "text": "Work began on a single fast gluon program from momenta to result."},
-    {"date": "2026-12-23", "time": "11:45", "text": "All 44 gluon cancellation checks without light boxes hold at all 4 events."},
+    {
+      "date": "2026-12-23",
+      "time": "11:46",
+      "text": "Work began on a single fast gluon program from momenta to result."
+    },
+    {
+      "date": "2026-12-23",
+      "time": "11:45",
+      "text": "All 44 gluon cancellation checks without light boxes hold at all 4 events."
+    },
     {
       "date": "2026-12-23",
       "time": "11:44",
       "text": "A separate check confirmed 407 graphs with their signs, symmetry factors and colours, plus 28 ghost vertices in 12 graphs."
     },
-    {"date": "2026-12-23", "time": "11:32", "text": "Reviewers corrected a rule for reading the quark results before comparing them."},
-    {"date": "2026-12-23", "time": "11:30", "text": "An independent generator found the same 407 gluon graphs."},
+    {
+      "date": "2026-12-23",
+      "time": "11:32",
+      "text": "Reviewers corrected a rule for reading the quark results before comparing them."
+    },
+    {
+      "date": "2026-12-23",
+      "time": "11:30",
+      "text": "An independent generator found the same 407 gluon graphs."
+    },
     {
       "date": "2026-12-23",
       "time": "11:05",
       "text": "The second quark test started at 9 new events and 120 stability points.",
       "highlight": "The first quark test was incomplete. A second test is running."
     },
-    {"date": "2026-12-23", "time": "10:30", "text": "From 09:38 the corrected quark program reproduced the earlier results."},
+    {
+      "date": "2026-12-23",
+      "time": "10:30",
+      "text": "From 09:38 the corrected quark program reproduced the earlier results."
+    },
     {
       "date": "2026-12-23",
       "time": "08:33",
       "text": "First quark test incomplete. Only 3 of 9 events had adequate references. None failed."
     },
-    {"date": "2026-12-23", "time": "00:53", "text": "Compared with published quark results. One colour component remains unexplained."},
-    {"date": "2026-12-22", "time": "23:09", "text": "A second derivation agreed for all 87 quark graphs at 4 earlier events."},
-    {"date": "2026-12-22", "time": "22:47", "text": "Six Rust workspaces switched to the official Symbolica Community kernel."},
+    {
+      "date": "2026-12-23",
+      "time": "00:53",
+      "text": "Compared with published quark results. One colour component remains unexplained."
+    },
+    {
+      "date": "2026-12-22",
+      "time": "23:09",
+      "text": "A second derivation agreed for all 87 quark graphs at 4 earlier events."
+    },
+    {
+      "date": "2026-12-22",
+      "time": "22:47",
+      "text": "Six Rust workspaces switched to the official Symbolica Community kernel."
+    },
     {
       "date": "2026-12-20",
       "text": "81 quark graphs ran together at 2 known events. A pole test at a different energy failed and was later corrected."
     },
-    {"date": "2026-12-18", "text": "Published the {n2} timing at one event."},
-    {"date": "2026-12-17", "text": "77 quark graphs could be calculated at new points."},
-    {"date": "2026-12-16", "text": "36 quark graphs at noon, 58 later that day."},
-    {"date": "2026-12-14", "text": "The counts for {n0} at 500 GeV reached their current values."}
+    {
+      "date": "2026-12-18",
+      "text": "Published the {n2} timing at one event."
+    },
+    {
+      "date": "2026-12-17",
+      "text": "77 quark graphs could be calculated at new points."
+    },
+    {
+      "date": "2026-12-16",
+      "text": "36 quark graphs at noon, 58 later that day."
+    },
+    {
+      "date": "2026-12-14",
+      "text": "The counts for {n0} at 500 GeV reached their current values."
+    }
   ]
 }
