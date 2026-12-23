@@ -805,7 +805,7 @@ V118_LIMITS = (  # v119: the shared inputs and the open points below follow the 
     "One zero there comes without an error, so that order is judged with the other errors.", "For the 42 non-zero graphs of the first two groups this was done later, in the program for all graphs and at one earlier event only. There too the test found all of these faults.",
     "A factor common to all groups and the prediction stays hidden, and the test says nothing about the finite part.",
     "this comparison tests them only to the accuracy of the first.",
-    "Both calculations share the reading of the conventions, the list of the 87 graphs and the constants of renormalisation and infrared subtraction. "
+    "Both calculations share the reading of the conventions, the list of the 87 graphs, the tree, the light-quark bubble and the constants of renormalisation and infrared subtraction. "
     "A mistake there would not show between the two.",
     "The published numbers now test the conventions, the list of graphs and the constants of renormalisation, but only in the sum and only to the accuracy given above.",
     "They do not test the constants of infrared subtraction, our own masses, the ’t Hooft–Veltman scheme that we use there, or single groups and graphs.",
@@ -814,10 +814,27 @@ V118_LIMITS = (  # v119: the shared inputs and the open points below follow the 
     "It cannot see a changed normalisation of the finite order in the two groups “One gluon with both ends on the top line” and “Gluon that splits into two”.",
     "In the first two groups of the table their stated errors leave out the rounding of the printed digits, which does not change the finite coefficient.",
     # v120: what is checked apart, what is not, and the older test over 120 events with its limits
-    "Other calculations of our own agree for the on-shell constants, the infrared constants, the tree, the light-quark bubble and, at one known event only, the product of one-loop amplitudes.", "In the renormalisation part one value misses our limit by a factor of about 1.4, so this point counts as missed. The limit is 1 part in 10¹⁰ of the squared tree times the loop factor 1/(16π²)². No constant is shown to be wrong.",
-    "Ten planted faults were run as well. The comparison stopped nine of them, two only as incomplete, and missed the exchange named above. It is not yet written down for every independent program which leg is which. So this check is neither finished nor passed.",
-    "A common multiple of the tree in both calculations would be seen at the known points only, not at the new events.",
-    "One value of the published comparison stays off by 3.6 summed errors without a known cause.",
+    "Other calculations of our own agree for the on-shell constants, the infrared constants, the tree, the light-quark bubble and, at one known event only, the product of one-loop amplitudes.",
+    # v121: the check of the shared inputs is not passed, its open points, and what no number shows
+    "Our check of these found no wrong input, but it is not passed.", "First, one number of the renormalisation misses our limit by a factor of about 1.4, and only a new independent value can settle it.",
+    "The limit that one number of the renormalisation misses is 1 part in 10¹⁰ of two times the summed squared tree times the loop factor 1/(16π²)².",
+    "Second, the first round of planted faults was not passed, and all must be run again with version 4 and the repaired comparison program.",
+    "Third, the product of one-loop amplitudes still needs a check with explicit spins and colours by somebody who wrote neither side.",
+    "In the first round the comparison program stopped nine of ten planted faults, two only as incomplete and two only because the program for all graphs refused itself. It missed the exchange of two printed parts.",
+    "An exchange of the two beams inside the symmetric contraction of the group of 36 graphs changes no number.",
+    "A common multiple of the tree in both calculations would be seen only at the 500 GeV event and, if it is large enough, at the three published points, not at the new events.",
+    "One colour part at one point of the paper below differs by 3.6 summed errors, or 2.4 with half a printed unit added. The cause is not known.",
+    # v121: the claim, its limit at 3 times the threshold, the fault, and the condition that is not met
+    "The comparison is incomplete, and agreement is claimed only for the comparisons listed as conclusive.", "We make no statement above 3 times the threshold energy.",
+    "For one group of eight graphs our independent values are not precise enough at 1.7, 6 and 12 times the threshold energy.", "some stated errors of the independent values are substitute estimates and can be too small, also where the comparison was judged.",
+    "Our comparison program had a fault. Its first and its corrected verdict are both given.", "Two audits missed the fault, with a repair between them.", "the coordinator read it only after events 1, 6 and 9 were opened.",
+    "the coordinator and the author of the repair knew the first result there before the repair.", "The counter of full recalculations never counts.",
+    # v121, audit: what an independent reader found missing
+    "For the six graphs the same can happen without a warning.", "two runs of the independent program failed their own checks and were replaced by finer ones before the comparison.",
+    "At six of the nine events the scale for judging errors is provisional, as the details say.", "the size against which errors are judged comes from version 3 itself and is provisional.",
+    "Three of the compared numbers differ with the same sign at every event where both programs have a value.",
+    "the box integrals of the top loop are seen by no sum and no pole test.", "The other 86 graphs are in none of these parts.",
+    "This tests the numerics, not the formulas.", "our own condition is not met and the program is being repaired.",
     "It covers the programs for 81 graphs, without the six graphs of the light-quark triangle.", "The events and a rule were fixed before the run.",
     "In the third run, after a change to the program, its normal and its precise setting agree at all of them within the stated errors.",
     "Both settings use the same formulas, so this tests only the numerics.",
@@ -828,66 +845,138 @@ V119_SHARES = ["Negligible", "Negligible", "2 to 40 percent", "55 to 97 percent"
 V119_PUBLISHED = (
     "After renormalisation, the finite part of our two-loop correction with one light-quark loop agrees with the paper arXiv:2402.03301 at its three points, which have another Higgs mass.",
     "The differences are 0.3, 0.3 and 0.1 percent.",
-    "That is 1.0, 1.2 and 0.1 times the sum of both errors, and nearly all of that error is the one printed in the paper.",
     "Counting also the three colour parts and the term with an added top-quark loop, 14 of 15 values agree within three times the summed errors.",
-    "One colour part at one point is off by 3.6, and the rule allows one such value.", "Leaving out any of the eight groups, or turning its sign, would have shown.",
-    "The rule was written before our values at these points existed.", "Its author, the coordinator of the calculations, had seen the published numbers.", "Our values were fixed before another worker opened the published ones and compared.",
-    "By their own statement, the workers behind our values had not opened them.",
+    "One colour part at one point is off by 3.6, and the rule allows one such value.",
+    "The rule was written before our values at these points existed.", "Its author, the coordinator of the calculations, had seen the published numbers.",
     "The paper also gives values before renormalisation.", "They agree only with a factor S_ε², the square of the usual factor (4π)^ε exp(−γε).",
     "Our prediction had left it out because of a wrong sentence in the coordinator’s brief.",
     "As our prediction was labelled, 36 of the 51 non-zero values before renormalisation disagree, and the rule is not met.",
     "The factor was looked for and found only after the published numbers were open, because the values did not fit.", "With it all 51 agree, and only then is the rule met.",
-    "A second worker, not told our answer, derived the same factor from the paper, which implies the loop measure but does not write it down.",
-    "The agreement after renormalisation does not depend on the factor.",
     "Three points at another Higgs mass teach nothing about other regions, such as near a threshold.",
-    "The comparison tests the programs of the second values.", "The programs of the first values agree with them at our own masses.",
+    "The comparison tests the programs of the second values.",
     "Our own stated errors are far smaller than the paper can test.",
     "An error of less than about 1 percent in one group, or errors of two groups that cancel, can stay hidden.")
-# v120: the full text of the lead, the open points, the test at new events, its conditions and the time per event. The words stand here
+# v121: these sentences on the published numbers moved from the open part to the closed details. Each has to stand there, with its numbers. Only the words that pointed to a neighbouring sentence changed.
+V121_MORE = ("More on the published numbers.", "The three differences after renormalisation are 1.0, 1.2 and 0.1 times the sum of both errors, and nearly all of that error is the one printed in the paper.",
+    "Leaving out any of the eight groups, or turning its sign, would have shown.", "Our values were fixed before another worker opened the published ones and compared.",
+    "By their own statement, the workers behind our values had not opened them.",
+    "A second worker, not told our answer, derived the missing factor from the paper, which implies the loop measure but does not write it down.",
+    "The agreement after renormalisation does not depend on the factor.", "The programs of the first values agree with those of the second at our own masses.")
+# v120, v121: the full text of the lead, the open points, the test at new events, the fault, the stability test with its times, the conditions and the shared inputs. The words stand here
 # once more, so a removed limit, an added sentence or a changed number is found. The text on the new events follows the signed plan.
 V120_BOXES = {
     "lead": ('<p class="quark-lead">',
-        "Our calculations cover 85 of the 87 two-loop graphs with one light-quark loop, and the other 2 are exactly zero, because they contain a massless loop without any scale.",
-        "A second derivation agrees for every group at four earlier events, with 0 graphs open, and a test at nine new events has no result yet.",
-        "Our comparison program for it had a fault and is being repaired.",
+        "Our calculations cover 85 of the 87 two-loop graphs with one light-quark loop, the other 2 are exactly zero, and a second derivation agrees for every group at four earlier events, with 0 graphs open.",
+        "The comparison at nine new events is incomplete, because independent values are missing or not precise enough at six of them, and our comparison program had a fault.",
         "This is no physical result and adds no approved graph."),
-    "open points": ('<div id="quark-missing">', "Missing for an established quark result",
-        "The repair and audit of the comparison program, and the first three events compared once more.", "The comparison at the other six new events.", "A finished and passed check of the inputs that both calculations share.", "The test over 120 events for the complete program.",
-        "Better independent values where they are missing or not precise enough.",
-        "One more version of the program, tested again in full.",
-        "In the present version the stated error of one lower-order number, which is exactly zero, was too small.",
-        "A decision to adopt the result.", "The errors so far are estimates, not bounds."),
-    "test at new events": ('<div id="quark-new">', "Test at new events",
-        "Three of nine new events have been compared and nothing has stopped the test.", "This is not a result yet.", "The test goes on.",
-        "Fault. Our comparison program had a fault, found after the first three events were compared.",
-        "It did not notice when the two printed parts of the product of one-loop amplitudes were exchanged.",
-        "It is being repaired and audited before any further event is compared, and the three events are then compared once more.",
-        "Its first and its corrected verdict will both be given.",
-        "Gaps. The independent values for the lower orders at two events and for three groups of graphs at the highest energy, the third, fourth and fifth in the table, are missing or not precise enough.",
-        "So at these two events nothing can be said about the sum, and this comparison will stay incomplete.", "It can still fail.",
-        "How it is done. The nine events and the rules were chosen before the programs ran there.",
-        "One worker ran the complete program, another independent programs of our own, and a third compared.",
-        "The comparison program had two audits and was repaired after the first.", "The second allowed its use with limits."),
-    "conditions": ('<div id="quark-scope">', "What the test is about",
-        "Quantity. The part of the two-loop correction to q q̄ → t t̄ H with one light-quark loop.",
+    "open points": ('<div id="quark-missing">',
+        "Missing for an established quark result The audit of version 4 of the program, which is running.",
+        "Better independent values for the gaps, from one new program.",
+        "They count only at further new events.",
+        "A full test of version 4 at all old events and at a new list.",
+        "The open points of the shared inputs, named below.",
+        "A decision to adopt the result.",
+        "The errors so far are estimates, not bounds."),
+    "test at new events": ('<div class="pole-check" id="quark-new">',
+        "Test at new events: incomplete Incomplete is not a pass.",
+        "We compared version 3 of our program for all graphs with other programs of our own.",
+        "The full sum could be judged at three of the nine events, none of them near a threshold.",
+        "New event Energy / threshold energy Not judged 1, 2, 8 1.5, 2.6, 3.0 Nothing 3, 5, 6 1.0, 1.4, 2.0 Lower orders and the sum 4, 7 1.7, 6 Lower orders and the sum, the group of 11 graphs, the eight graphs with one gluon on the top line 9 12 As at 4 and 7, and the six graphs with a gluon that splits into two Claim and its limit.",
+        "The independent values for everything named in the last column are missing or not precise enough.",
+        "The comparison is incomplete, and agreement is claimed only for the comparisons listed as conclusive.",
+        "These are the ones that the table does not name.",
+        "Agreement means within three times the summed errors and within one part in a thousand.",
+        "Numbers that are exactly zero are not counted.",
+        "For one group of eight graphs our independent values are not precise enough at 1.7, 6 and 12 times the threshold energy.",
+        "We make no statement above 3 times the threshold energy.",
+        "Reasons for the gaps.",
+        "The independent program for the lower orders refused five nearly planar events and stopped at event 9.",
+        "For the group of 11 graphs the independent program failed its own checks.",
+        "For the groups of eight and six graphs the independent values were too imprecise.",
+        "Only the gaps of the eight graphs at events 7 and 9 were expected.",
+        "For the eight graphs some stated errors of the independent values are substitute estimates and can be too small, also where the comparison was judged.",
+        "For the six graphs the same can happen without a warning.",
+        "In another group, two runs of the independent program failed their own checks and were replaced by finer ones before the comparison."),
+    "fault": ('<div id="quark-fault">',
+        "Fault of the comparison program Our comparison program had a fault.",
+        "Its first and its corrected verdict are both given.",
+        "Not compared.",
+        "It read four printed parts of the totals and compared them with nothing, so a planted exchange of two of them went unnoticed.",
+        "Both verdicts.",
+        "At events 1, 6 and 9 the first and the corrected version both find nothing that stops the test.",
+        "That is not a pass.",
+        "Only the corrected version compared all nine events, and its verdict is incomplete.",
+        "Found late.",
+        "Two audits missed the fault, with a repair between them.",
+        "A report had asked for this check, but the coordinator read it only after events 1, 6 and 9 were opened.",
+        "So the coordinator and the author of the repair knew the first result there before the repair.",
+        "A limit on the printed errors was also added only then.",
+        "A third audit allowed the repaired program with limits.",
+        "Second fault.",
+        "The counter of full recalculations never counts.",
+        "In the records we count at most one, and the limit is six.",
+        "This repair waits for the next round."),
+    "stability": ('<div id="quark-stability">',
+        "Stability at 120 fixed events What was compared.",
+        "Version 3 with itself, in a faster and a finer setting.",
+        "Two settings of the same program agree for all groups of graphs and for the sum.",
+        "The program refused the 8 extreme events that it should refuse.",
+        "This tests the numerics, not the formulas.",
+        "At 11 events the second setting was not the finer one for the light-quark triangle.",
+        "Own condition not met.",
+        "One lower-order number that is exactly zero had a stated error that was too small.",
+        "The result does not change, but our own condition is not met and the program is being repaired.",
+        "Version 4 holds the repair.",
+        "Time.",
+        "In the faster setting an event takes 3.2 seconds on one core in the median, 27.4 seconds or less for 95 percent of the 112 accepted events, and 179 seconds at worst."),
+    "conditions": ('<div class="pole-check" id="quark-scope">',
+        "What the test is about Quantity.",
+        "The part of the two-loop correction to q q̄ → t t̄ H with one light-quark loop.",
         "It is the two-loop amplitude times the tree, and the product of one-loop amplitudes.",
+        "85 graphs are computed and two are exactly zero.",
         "We use the ’t Hooft–Veltman scheme, minimal infrared subtraction and a scale equal to the top mass.",
-        "Internal support only. This holds for the product of one-loop amplitudes, the infrared constants, the ε² term of the light-quark bubble and the change of scale.",
-        "Open difference. One colour part at one point of the paper below is off by 3.6 summed errors, or 2.4 with half a printed unit added, without an explanation.",
-        "Not covered. Narrow strips at the edges of the tested range, a pair at its threshold in a nearly planar event, a forward particle at a threshold, and a slow pair flying along the beam.",
-        "Finite parts. The program has no test of its finite parts from inside.", "They rest on the comparison with the other programs.",
-        "Status. No physical result is adopted."),
+        "Internal support only.",
+        "This holds for the product of one-loop amplitudes, the infrared constants, the ε² term of the light-quark bubble and the change of scale.",
+        "At the four earlier events the product of one-loop amplitudes is between −84 and +134 percent of the total.",
+        "Open difference.",
+        "One colour part at one point of the paper below differs by 3.6 summed errors, or 2.4 with half a printed unit added.",
+        "The cause is not known.",
+        "Not covered.",
+        "Narrow strips at the edges of the tested range, a pair at its threshold in a nearly planar event, a forward particle at a threshold, and a slow pair flying along the beam.",
+        "Finite parts.",
+        "The program has no test of its finite parts from inside.",
+        "They rest on the comparison with the other programs.",
+        "Status.",
+        "No physical result is adopted."),
     "one program": ('<p class="quark-note" id="quark-program">',
-        "One program for all graphs. One program now computes these 85 graphs and the lower orders.",
-        "An ordinary event takes 2.4 to 3.8 seconds on one core.",
-        "Difficult events, close to a threshold or another singular configuration, mostly take 5 to 34 seconds, and three extreme ones took 97 to 140 seconds.",
-        "The machine was busy, so the times are upper values.",
-        "Bulletin 387 gave 2 to 3 seconds as the sum of two programs, before this measurement.",
-        "The program’s own checks see wrong poles, and numbers that must be zero by counting but are not.", "They do not see a wrong finite part.",
-        "The program was changed two times after failures in its own stability test, before the comparison at the new events."),
+        "Changes to the program.",
+        "The program for all graphs was changed two times after failures in its own stability test, before the comparison at the new events."),
+    "shared inputs": ('<div id="quark-shared">',
+        "Inputs that both calculations share Not established.",
+        "Both calculations share the reading of the conventions, the list of the 87 graphs, the tree, the light-quark bubble and the constants of renormalisation and infrared subtraction.",
+        "A mistake there would not show between the two.",
+        "Our check of these found no wrong input, but it is not passed.",
+        "Three points are open.",
+        "First, one number of the renormalisation misses our limit by a factor of about 1.4, and only a new independent value can settle it.",
+        "Second, the first round of planted faults was not passed, and all must be run again with version 4 and the repaired comparison program.",
+        "Third, the product of one-loop amplitudes still needs a check with explicit spins and colours by somebody who wrote neither side.",
+        "Not visible in numbers.",
+        "An exchange of the two beams inside the symmetric contraction of the group of 36 graphs changes no number.",
+        "Only reading the source can show it, and the reading found it right.",
+        "Not covered.",
+        "A common multiple of the tree in both calculations would be seen only at the 500 GeV event and, if it is large enough, at the three published points, not at the new events."),
     "gluon channel": ('<p class="quark-note" id="quark-gluon">',
-        "Gluon channel. The list holds 443 graphs, of which 407 can contribute, and 357 of these have only a light quark loop and fall into 17 families of integrals.",
-        "Work on them rests at the moment.")}
+        "Gluon channel.",
+        "The list holds 443 graphs, of which 407 can contribute: 357 have only a light quark loop, and 50 have a light and a top loop.",
+        "A first full sum exists, at 500 GeV only, and a second calculation is under way.",
+        "Done are 33 products of one-loop parts and the 50 with a top loop.",
+        "The 50 pass our internal tests and are being audited, but the box integrals of the top loop are seen by no sum and no pole test.",
+        "Four parts are running: light bubbles on one gluon (48 graphs), light triangles (78), light boxes (18) and massless vertices (94).",
+        "The other 86 graphs are in none of these parts.",
+        "In the products six numbers differ from the first calculation by about one part in 10¹³.",
+        "Its integration rule cuts off small end pieces, and its stated error was 6 to 12 times too small there.",
+        "An audit found the new values right, with the result “use with limits”.",
+        "Ward sums and poles do not see a finite error in the transverse part, so second finite values are still needed.")}
 # v120b: the three dated notes outside the block, word by word. Two graphs are exactly zero, so none says "all 87".
 V120_NOTES = {
     "fresh note": ('<p class="overtaken" id="fresh-overtaken">',
@@ -907,10 +996,21 @@ V120_OUTSIDE = ("A general program for both channels that accepts changing momen
                 "A general program that accepts changing momenta is still being built.")
 # Words and numbers that would turn the unfinished comparison into a pass. They may not enter through the text above either.
 V120_PASS = r"(?i)\d|\b(?:agree\w*|match\w*|pass\w*|succe\w*|validat\w*|confirm\w*|proven|proves?|consisten\w*|established|within|blocks?|differ\w*|percent)\b"
-V120_IDS = ["quark-status", "quark-status-title", "quark-agree", "quark-zero", "quark-open", "quark-now", "quark-missing", "quark-new", "quark-scope", "quark-groups", "quark-review",
+# v121: the comparison ended incomplete. These sentences of the box may hold numbers or a word of V120_PASS, because the signed plan allows them. No other may.
+V121_ALLOWED = ("Incomplete is not a pass.", "We compared version 3 of our program for all graphs with other programs of our own.",
+                "The comparison is incomplete, and agreement is claimed only for the comparisons listed as conclusive.", "Agreement means within three times the summed errors and within one part in a thousand.",
+                "For one group of eight graphs our independent values are not precise enough at 1.7, 6 and 12 times the threshold energy.", "We make no statement above 3 times the threshold energy.",
+                "refused five nearly planar events and stopped at event 9.", "For the group of 11 graphs the independent program failed its own checks.", "Only the gaps of the eight graphs at events 7 and 9 were expected.")
+# Never in the lead, the box on the new events, the fault or the link, also not in an allowed sentence: a word of success, a count of comparisons, the size of a difference.
+V121_NEVER = r"(?i)\b(?:validat\w*|confirm\w*|proven|proves?|succe\w*|consisten\w*|established|blocks?|percent|(?:all|\d+|\w+) (?:comparisons|components) (?:agree|pass)\w*|passed)\b|\d+ (?:of|/) \d+|10[⁻⁰¹²³⁴-⁹]"
+V121_EVENTS = [("1, 2, 8", "1.5, 2.6, 3.0", "Nothing"), ("3, 5, 6", "1.0, 1.4, 2.0", "Lower orders and the sum"),
+               ("4, 7", "1.7, 6", "Lower orders and the sum, the group of 11 graphs, the eight graphs with one gluon on the top line"), ("9", "12", "As at 4 and 7, and the six graphs with a gluon that splits into two")]
+V121_ROW = r'<tr><th scope="row">([^<]*)</th><td data-label="Energy / threshold energy">([^<]*)</td><td data-label="Not judged">([^<]*)</td></tr>'
+V121_JUDGED = ["12 × threshold", "12 × threshold", "3 × threshold, not at 1.7", "6 × threshold", "3 × threshold, not at 1.7", "12 × threshold", "12 × threshold", "12 × threshold"]
+V120_IDS = ["quark-status", "quark-status-title", "quark-agree", "quark-zero", "quark-open", "quark-new", "quark-verdict", "quark-events", "quark-now", "quark-missing", "quark-fault", "quark-stability", "quark-scope", "quark-groups", "quark-review",
             "quark-program", "quark-published", "quark-poles", "quark-pole-limits", "quark-shared", "quark-details", "quark-gluon"]
 # Everything else a reader sees in the block, without the texts fixed above and the published part: the table, the review, the pole test, the shared inputs and the details.
-V120_REST_SHA256 = "800489ddc0b6718c98ef0442e047218f9c6504d361efb352c5125235659cb29e"
+V120_REST_SHA256 = "d728abcd438aa294a94bdcc3353c58d925fba51a44a607db6a97aca49aeec5d7"
 V120_DETAILS = '            <details class="progress-more" id="quark-details">\n              <summary>'
 V119_RE = re.compile(r' *<div id="quark-published">\n.*?\n            </div>\n(?=            <div class="quark-facts">\n)', re.S)
 V117_ROW = re.compile(r'<tr data-second="(\w+)"><th scope="row">([^<]+)</th><td data-label="Graphs"><b>(\d+)</b><span class="quark-cells" '
@@ -922,7 +1022,7 @@ V117_INTERNAL = r"(?i)\b(?:P500|E[A-F]|q36|q11|mixed8|topline8|topside6|triangle
 def v120_box(block, name):
     """The parts of a page block that show one fixed text, without comments. Exactly one is allowed."""
     start = V120_BOXES[name][0]
-    end = "</p>" if start.startswith("<p") else "\n              </div>"
+    end = "</p>" if start.startswith("<p") else "\n            </div>" if start in ('<div class="pole-check" id="quark-new">', '<div class="pole-check" id="quark-scope">') else "\n              </div>"
     return re.findall(re.escape(start) + r".*?" + re.escape(end), re.sub(r"(?s)<!--.*?-->", "", block), re.S)
 
 
@@ -935,10 +1035,21 @@ def v120_problems(link, block):
             bad.append(name)
         for part in parts:
             rest = rest.replace(part, "")
-    shown = " ".join(V120_BOXES["test at new events"][1:]) + " " + v106_plain(link).replace("· 23 Dec 2026", "").replace("The count of 81 below is overtaken", "")
-    if re.search(V120_PASS, shown):
+    said = " ".join(V120_BOXES["test at new events"][1:])
+    if any(said.count(x) != 1 for x in V121_ALLOWED) or said.count(" ".join(map(" ".join, V121_EVENTS))) != 1:
         bad.append("pass word")
-    if len(re.findall(r"(?i)\bnew\s+events?\b", v106_plain(rest))) > 1:  # only the sentence on the multiple of the tree, fixed as a limit
+    for x in (" ".join(map(" ".join, V121_EVENTS)), *V121_ALLOWED):
+        said = said.replace(x, " ", 1)
+    top = v106_plain(link).replace("· 23 Dec 2026", "").replace("The count of 81 below is overtaken", "")
+    if re.search(V120_PASS, said + " " + top):
+        bad.append("pass word")
+    if re.search(V121_NEVER, top + " " + " ".join(v106_plain(p) for name in ("lead", "test at new events", "fault") for p in v120_box(block, name))):
+        bad.append("never word")
+    if re.findall(V121_ROW, block) != V121_EVENTS or block.count("<table") != 2:
+        bad.append("table by event")
+    if re.findall(r'data-label="Judged up to">([^<]*)<', block) != V121_JUDGED:
+        bad.append("judged up to")
+    if len(re.findall(r"(?i)\bnew\s+events?\b", v106_plain(rest))) > 1:  # only the head of the column that says how far each group was judged
         bad.append("new events elsewhere")
     if hashlib.sha256(v106_plain(V119_RE.sub("", rest)).encode("utf-8")).hexdigest() != V120_REST_SHA256:
         bad.append("other text")
@@ -970,11 +1081,11 @@ def v117_problems(html):
             count + '          <figure class="nest-figure" id="progress-figure">' not in html or link + '      <a class="progress-jump"' not in html or \
             fresh + '          <div class="hero-number">\n            <span class="channel" aria-label="Quark annihilation">' not in html:
         bad.append("place")
-    if block.count('<time datetime="2026-12-23T05:38Z">23 Dec 2026, 05:38 UTC</time>') != 1 or not all("<b>Overtaken on 22 Dec 2026.</b>" in p for p in (fresh, lead, count)) or \
-            html.count("23 Dec 2026") != 5 or re.search(r"\b(?:2[4-9]|3[01]) Dec 2026\b|23 Dec 2026, (?!05:38 UTC)|2026-12-(?:23T(?!05:38Z)|2[4-9]|3[01])", html):  # nothing after the stamp above, change both together
+    if block.count('<time datetime="2026-12-23T08:50Z">23 Dec 2026, 08:50 UTC</time>') != 1 or not all("<b>Overtaken on 22 Dec 2026.</b>" in p for p in (fresh, lead, count)) or \
+            html.count("23 Dec 2026") != 5 or re.search(r"\b(?:2[4-9]|3[01]) Dec 2026\b|23 Dec 2026, (?!08:50 UTC)|2026-12-(?:23T(?!08:50Z)|2[4-9]|3[01])", html):  # nothing after the stamp above, change both together
         bad.append("date")
     rows = V117_ROW.findall(block)
-    if [int(r[2]) for r in rows] != V117_GROUPS or sum(V117_GROUPS) != 87 or block.count("<tr") != 9 or any(r[3].count("<i>") != int(r[2]) for r in rows):
+    if [int(r[2]) for r in rows] != V117_GROUPS or sum(V117_GROUPS) != 87 or block.count("<tr") != 9 + 5 or any(r[3].count("<i>") != int(r[2]) for r in rows):
         bad.append("graphs")
     if any(V117_STATES.get(r[0]) != r[4] for r in rows):
         bad.append("state and label")
@@ -1000,12 +1111,14 @@ def v117_problems(html):
     if any(v106_plain(re.sub(r"(?s)<!--.*?-->", "", block)).count(s) != 1 for s in V118_LIMITS):  # a sentence in a comment is not shown
         bad.append("limits")
     bad += v120_problems(link, block)
+    if v106_plain(re.sub(r"(?s)<!--.*?-->", "", block[max(block.find("<details"), 0):])).count(" ".join(V121_MORE)) != 1:
+        bad.append("more on published numbers")
     published = V119_RE.findall(block)
     said = v106_plain(published[0]) if len(published) == 1 else ""
     rest = re.sub("|".join(map(re.escape, V119_PUBLISHED)), "", said).split()  # only the four headings may be left
     if any(said.count(s) != 1 for s in V119_PUBLISHED) or rest != "Comparison with published numbers. Order of work. What went wrong. Limits.".split():
         bad.append("published numbers")
-    if '<span><b>Quark test at new events has no result yet</b>, fault found in the comparison program · diagnostic · 23 Dec 2026 <span aria-hidden="true">↓</span></span><small>The count of 81 below is overtaken</small></a>' not in link:
+    if '<span><b>Comparison at new events ends incomplete</b>, the comparison program had a fault · diagnostic · 23 Dec 2026 <span aria-hidden="true">↓</span></span><small>The count of 81 below is overtaken</small></a>' not in link:
         bad.append("link")
     if set(re.findall(r'class="state ([^"]*)"', block)) - {"diagnostic", "open"} or \
             re.search(r"(?i)\b(?:validated|approved result|qualified|proven|confirmed)\b", block) or block.count("<b>Not established.</b>") != 1 or \
@@ -1039,9 +1152,9 @@ class QuarkStatusGuard(unittest.TestCase):
                                ("<dd>3 × 10⁻¹¹</dd>", "<dd>8 × 10⁻¹¹</dd>", "pole numbers"), ("<dt>1/ε³</dt>", "<dt>1/ε²</dt>", "pole numbers"),
                                ('class="quark-key" data-second="agrees"', 'class="quark-key" data-second="open"', "key of the squares"),
                                ('class="state diagnostic">Agrees', 'class="state qualified">Agrees', "status"), ("<b>Not established.</b> ", "", "status"),
-                               ("T05:38Z", "T05:39Z", "date"), ("23 Dec 2026, 05:38 UTC", "23 Dec 2026, 05:39 UTC", "date"), ("23 Dec 2026, 05:38 UTC", "22 Dec 2026, 22:29 UTC", "parts or date"),
-                               ("A second worker", "On 23 Dec 2026 a second worker", "parts or date"), ("comparison program · diagnostic ·", "comparison program ·", "link"), ("2 to 40 percent", "0.2 to 4 percent", "shares"),
-                               ("This test uses only the second values.", "<!-- This test uses only the second values. -->", "limits"), ("It can still fail.", "<!-- It can still fail. -->", "test at new events"), ('<span class="state diagnostic">Diagnostic</span></h3>', "</h3>", "status"),
+                               ("T08:50Z", "T08:51Z", "date"), ("23 Dec 2026, 08:50 UTC", "23 Dec 2026, 08:51 UTC", "date"), ("23 Dec 2026, 08:50 UTC", "22 Dec 2026, 22:29 UTC", "parts or date"),
+                               ("A second worker", "On 23 Dec 2026 a second worker", "parts or date"), ("had a fault · diagnostic ·", "had a fault ·", "link"), ("2 to 40 percent", "0.2 to 4 percent", "shares"),
+                               ("This test uses only the second values.", "<!-- This test uses only the second values. -->", "limits"), ("We make no statement above 3 times the threshold energy.", "<!-- We make no statement above 3 times the threshold energy. -->", "test at new events"), ('<span class="state diagnostic">Diagnostic</span></h3>', "</h3>", "status"),
                                ("The sum is still not approved.", "The sum is approved.", "status"), ("With it all 51 agree", "This holds at all masses. With it all 51 agree", "published numbers"), ("A second worker", "On 24 Dec 2026 a second worker", "date"), ("6 × 10⁻¹⁵", "1.2345", "values"), ("Light-quark triangle", "triangle6", "internal words"),
                                ("<b>Overtaken on 22 Dec 2026.</b>", "<b>Note, 22 Dec 2026.</b>", "date"), ("<b>530 / 530</b>", "<b>529 / 530</b>", "v116 page not restored exactly")):
             self.assertIn(old, self.html)
@@ -1052,7 +1165,7 @@ class QuarkStatusGuard(unittest.TestCase):
         for limit in V118_LIMITS:
             self.assertEqual(self.html.count(limit), 1, limit)
             self.assertIn(limit, block)
-            self.assertEqual(v117_problems(self.html.replace(limit, "")), ["limits", "other text"], limit)
+            self.assertEqual(v117_problems(self.html.replace(limit, "")), ["limits", next((n for n in V120_BOXES if limit in v106_plain(v120_box(block, n)[0])), "other text")], limit)
         first, second, third = (number for _, number in V118_POLES)
         for a, b in ((first, second), (first, third), (second, third)):
             swapped = self.html.replace(f"<dd>{a}</dd>", "<dd>#</dd>").replace(f"<dd>{b}</dd>", f"<dd>{a}</dd>").replace("<dd>#</dd>", f"<dd>{b}</dd>")
@@ -1068,10 +1181,16 @@ class QuarkStatusGuard(unittest.TestCase):
             self.assertEqual(v117_problems(self.html.replace(sentence, "")), ["published numbers"], sentence)
         # Every number that a reader sees in this part, the paper number included, is changed once.
         shown = [m for m in re.finditer(r"\d+(?:\.\d+)*", part) if part.rfind("<", 0, m.start()) <= part.rfind(">", 0, m.start())]
-        self.assertEqual(len(shown), 15)
+        self.assertEqual(len(shown), 12)  # v121: the other three stand in the details, see below
         for m in shown:
             wrong = part[:m.end() - 1] + str((int(m.group()[-1]) + 1) % 10) + part[m.end():]
             self.assertIn("published numbers", v117_problems(self.html.replace(part, wrong)), part[m.start() - 30:m.end() + 10])
+        more, = re.findall(r" *<p><b>More on the published numbers\.</b>[^\n]*\n", self.html)
+        for m in re.finditer(r"\d+(?:\.\d+)*", more):
+            self.assertIn("more on published numbers", v117_problems(self.html.replace(more, more[:m.start()] + "7.7" + more[m.end():])), m.group())
+        for sentence in V121_MORE:
+            self.assertEqual(more.count(sentence), 1, sentence)
+            self.assertEqual(v117_problems(self.html.replace(more, more.replace(sentence, ""))), ["other text", "more on published numbers"], sentence)
         # The whole part, or only its paragraph on what went wrong or on the limits, cannot disappear.
         for gone in (part, *re.findall(r' *<p class="quark-note"><b>(?:What went wrong|Limits)\.</b>[^\n]*\n', part)):
             # v120: without the whole part its place in the order is missing too
@@ -1093,19 +1212,34 @@ class QuarkStatusGuard(unittest.TestCase):
                     wrong = part[:m.end() - 1] + str((int(m.group()[-1]) + 1) % 10) + part[m.end():]
                     self.assertIn(name, v117_problems(self.html.replace(part, wrong)), part[m.start() - 30:m.end() + 10])
         # Words of a pass, in the box, in the link and anywhere else in the block.
-        for old, new, rule in (("nothing has stopped the test", "all of them agree", "test at new events"), ("This is not a result yet.", "The test is passed.", "test at new events"),
-                               ("Three of nine new events", "All nine new events", "test at new events"), ("will stay incomplete", "is complete", "test at new events"),
-                               ("has no result yet</b>, fault found in the comparison program", "</b>, three events agree", "link"), ("has no result yet</b>, fault found in the comparison program", "</b>, three events agree", "pass word"),
-                               # The fault of the comparison program cannot leave the link, the lead, the box or the check of the shared inputs.
-                               ("</b>, fault found in the comparison program", "</b>", "link"), (" Our comparison program for it had a fault and is being repaired.", "", "lead"),
-                               ("<li><b>Fault.</b> Our comparison program had a fault, found after the first three events were compared. It did not notice when the two printed parts of the product of one-loop amplitudes were exchanged. It is being repaired and audited before any further event is compared, and the three events are then compared once more. Its first and its corrected verdict will both be given.</li>", "", "test at new events"), (", and missed the exchange named above.", ".", "limits"), ("So this check is neither finished nor passed.", "", "limits"), ("In the renormalisation part one value misses our limit by a factor of about 1.4, so this point counts as missed. The limit is 1 part in 10¹⁰ of the squared tree times the loop factor 1/(16π²)². No constant is shown to be wrong.", "", "limits"),
+        for old, new, rule in (("Incomplete is not a pass", "Nothing failed", "test at new events"), ("Test at new events: incomplete</h4>", "Test at new events: passed</h4>", "never word"), ("new events is incomplete, because", "new events is complete, although", "lead"), ("a second derivation agrees for every group", "a second derivation confirms every group", "never word"),
+                               ("The full sum could be judged at three of the nine events", "The full sum agrees at all nine events", "test at new events"), ("These are the ones that the table does not name.", "These are 938 of 1352 components.", "never word"), ("These are the ones", "They are confirmed. These are the ones", "never word"),
+                               ("Comparison at new events ends incomplete</b>", "Comparison at new events agrees</b>", "link"), ("Comparison at new events ends incomplete</b>", "Comparison at new events agrees</b>", "pass word"),
+                               ("the first and the corrected version both find nothing that stops the test", "the first and the corrected version are both passed", "never word"),
+                               # v121: the limit of the claim, the table by event and the column by group
+                               (" We make no statement above 3 times the threshold energy.", "", "limits"), ("above 3 times the threshold", "above 12 times the threshold", "test at new events"), ("The claim above still ends at 3 times", "The claim above ends at 12 times", "other text"),
+                               ('<th scope="row">3, 5, 6</th>', '<th scope="row">3, 5</th>', "table by event"), ('data-label="Not judged">Lower orders and the sum</td>', 'data-label="Not judged">Lower orders</td>', "table by event"), ("the group of 11 graphs, the eight graphs with one gluon on the top line</td>", "the group of 11 graphs</td>", "table by event"),
+                               ("3 × threshold, not at 1.7", "3 × threshold", "judged up to"), ("6 × threshold", "12 × threshold", "judged up to"),
+                               # The fault of the comparison program cannot leave the link, the lead or its box, and no disclosure about it can go.
+                               (", the comparison program had a fault ·", " ·", "link"), (", and our comparison program had a fault.", ".", "lead"), ("Its first and its corrected verdict are both given.", "", "fault"), ("Two audits missed the fault, with a repair between them. ", "", "fault"), (", with a repair between them", "", "limits"), ("compared them with nothing", "compared them", "fault"),
+                               (" A report had asked for this check, but the coordinator read it only after events 1, 6 and 9 were opened.", "", "fault"), (" So the coordinator and the author of the repair knew the first result there before the repair.", "", "fault"),
+                               (" A limit on the printed errors was also added only then.", "", "fault"), ("full recalculations never counts", "full recalculations counts", "fault"), ("at most one, and the limit is six", "none", "fault"), ("Our check of these found no wrong input, but it is not passed.", "Our check of these is passed.", "limits"),
+                               # The times and the setting they belong to, and the condition that is not met.
+                               ("3.2 seconds", "2.3 seconds", "stability"), ("27.4 seconds", "17.4 seconds", "stability"), ("179 seconds", "79 seconds", "stability"), ("In the faster setting an event", "An event", "stability"), ("The finer setting takes 54 seconds", "The finer setting takes 45 seconds", "other text"), ("our own condition is not met", "our own condition is met", "stability"),
+                               ("so second finite values are still needed", "so all is well", "gluon channel"),
+                               # v121, audit: what the independent reader added, and the texts that moved to the details
+                               (" For the six graphs the same can happen without a warning.", "", "limits"), (" In another group, two runs of the independent program failed their own checks and were replaced by finer ones before the comparison.", "", "test at new events"),
+                               (" At six of the nine events the scale for judging errors is provisional, as the details say.", "", "limits"), (" Three of the compared numbers differ with the same sign at every event where both programs have a value.", "", "limits"),
+                               (", but the box integrals of the top loop are seen by no sum and no pole test", "", "gluon channel"), (" The other 86 graphs are in none of these parts.", "", "limits"), ("and are being audited", "and an audit", "gluon channel"),
+                               (" Leaving out any of the eight groups, or turning its sign, would have shown.", "", "more on published numbers"), ("By their own statement, the workers", "The workers", "more on published numbers"),
                                ("<b>One term is new.</b>", "The programs agree at the new events. <b>One term is new.</b>", "new events elsewhere"),
-                               ("<b>One term is new.</b>", "The other programs gave the same at all three. <b>One term is new.</b>", "other text"), ('data-label="Earlier events">Yes', 'data-label="Earlier events">Yes, also later', "other text"),
+                               ("<b>One term is new.</b>", "The other programs gave the same at all three. <b>One term is new.</b>", "other text"), ('data-label="Error share">Negligible', 'data-label="Error share">Negligible, also later', "other text"),
                                ("Our calculations cover", "All 87 graphs have values. Our calculations cover", "all 87"),
-                               ("2.4 to 3.8 seconds", "0.4 to 0.8 seconds", "one program"), ("The machine was busy, so the times are upper values.", "", "one program"),
-                               ('id="quark-details">', 'id="quark-details" open>', "details"), ('<div id="quark-new">', '<div id="quark-later">', "order")):
+                               ('id="quark-details">', 'id="quark-details" open>', "details"), ('<div class="pole-check" id="quark-new">', '<div class="pole-check" id="quark-later">', "order")):
             self.assertIn(old, self.html)
             self.assertIn(rule, v117_problems(self.html.replace(old, new, 1)), new)
+        for word in ("validated", "confirmed", "proven", "24 blocks", "938 of 1352", "6 × 10⁻⁷", "all comparisons agree", "2 percent"):
+            self.assertRegex(word, V121_NEVER)
         for word in ("agrees", "passed", "validated", "confirmed", "within 1 percent", "24 blocks"):
             self.assertRegex(word, V120_PASS)
 
@@ -1128,7 +1262,7 @@ class QuarkStatusGuard(unittest.TestCase):
         self.assertIn("totals", v117_problems(self.html.replace("One program computes the 85 graphs.", "One program computes the 84 graphs.")))
         self.assertIn("totals", v117_problems(self.html.replace("The sum is still not approved.", "One program computes the 85 graphs. The sum is still not approved.")))
         self.assertIn("general program", v117_problems(self.html.replace(*V120_OUTSIDE)))
-        self.assertIn("gluon channel", v117_problems(self.html.replace("Work on them rests at the moment.", "Work on them rests while the quark test runs.")))
+        self.assertIn("gluon channel", v117_problems(self.html.replace("at 500 GeV only", "at all events")))
 
 
 if __name__ == "__main__":

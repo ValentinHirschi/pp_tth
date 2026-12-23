@@ -893,11 +893,16 @@ export async function checkPage() {
   // v119: the comparison with published numbers stands open before the pole test, with its four paragraphs.
   check(one("#quark-published").nextElementSibling === one("#quark-poles").parentElement && one("#quark-poles").parentElement.matches(".quark-facts") && all("#quark-published > p.quark-note").length === 4 &&
     one("#quark-published").childElementCount === 4 && text("#quark-published").includes("S_ε²"), "Quark published comparison");
-  // v120: what is missing and the test at new events stand open above the table. The details start closed, open without script and are readable then.
+  // v120: what is missing and the test at new events stand open above the table by group. The details start closed, open without script and are readable then.
   { const more = one("#quark-details"), paragraphs = all("#quark-details > p"), closed = !more.open && paragraphs.every(e => !e.checkVisibility()), now = one("#quark-now");
     more.open = true;
-    check(closed && one(".quark-lead").nextElementSibling === now && all("#quark-status > .quark-table, #quark-status > #quark-now")[0] === now && now.children[0] === one("#quark-missing") && now.children[1] === one("#quark-new") &&
-      paragraphs.length === 7 && paragraphs.every(readable) && one("#quark-details > summary").offsetHeight >= 44 && more.scrollWidth <= more.clientWidth && document.documentElement.scrollWidth <= innerWidth, "Quark status order and details");
+    // v121: the test at new events stands first with its table, then what is missing, the fault and the stability test, all above the table by group.
+    const fresh = one("#quark-new"), byEvent = one("#quark-events"), inside = byEvent.getBoundingClientRect(), frame = one("#quark-status").getBoundingClientRect();
+    check(one("#quark-verdict").nextElementSibling === byEvent && fresh.contains(byEvent) && byEvent.querySelectorAll("tbody tr").length === 4 && [...byEvent.querySelectorAll("tbody tr")].every(e => e.children.length === 3 && [...e.children].every(readable)) &&
+      inside.left >= frame.left && inside.right <= frame.right && text("#quark-new h4") === "Test at new events: incomplete" && text("#quark-new").includes("We make no statement above 3 times the threshold energy."), "Quark table by event");
+    check(closed && one("#quark-status > .quark-lead").nextElementSibling === fresh && fresh.nextElementSibling === now && now.nextElementSibling === one("#quark-scope") && all("#quark-status > .quark-table, #quark-status > #quark-now")[0] === now &&
+      ["quark-missing", "quark-fault", "quark-stability"].every((id, k) => now.children[k].id === id) && now.children.length === 3 &&
+      paragraphs.length === 15 && paragraphs.every(readable) && one("#quark-details > summary").offsetHeight >= 44 && more.scrollWidth <= more.clientWidth && document.documentElement.scrollWidth <= innerWidth, "Quark status order and details");
     more.open = false; }
   const integralsSentinel = "V116_FULL_PASS " + integralsCount, statusSentinel = "V117_FULL_PASS " + (assertions.length - beforeStatus);
   return {sentinel, labelSentinel, integralsSentinel, statusSentinel, width: innerWidth, height: innerHeight, assertions: counted, labelAssertions,
