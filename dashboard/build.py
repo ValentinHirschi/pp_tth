@@ -13,7 +13,7 @@ ROOT = Path(__file__).resolve().parent
 REPO = "https://github.com/ValentinHirschi/pp_tth"
 ARCHIVE = REPO + "/blob/5a429b350e537fa459ef7b86ea7e24d5d904db2d/dashboard/index.html"
 UTC = timezone.utc
-STATES = {"Released": "released", "Under test": "testing", "Fixed points only": "fixed"}
+STATES = {"Released": "released", "Being replaced": "working", "Under test": "testing", "Fixed points only": "fixed"}
 MAP = {"Released": "released", "Under test": "testing", "In progress": "working", "500 GeV only": "fixed"}
 TIMED = {"born_poles", "one_loop", "two_light", "two_loop_poles", "quark_nl1"}
 Q = '<i>q</i> <i class="bar" aria-label="antiquark">q</i>'
@@ -23,7 +23,10 @@ NL = '<i>n</i><sub>l</sub>'
 NH = '<i>n</i><sub>h</sub>'
 TERMS = {f"n{p}": f"{NL}<sup>{p}</sup>" for p in range(3)}
 TERMS.update(mixed=NL + NH, h2=NH + "<sup>2</sup>", qq=Q,
-             eps4="1/ε<sup>4</sup>", eps1="1/ε", residual="2×10<sup>−22</sup>")
+             eps4='<span class="pole">1/ε<sup>4</sup></span>',
+             eps3='<span class="pole">1/ε<sup>3</sup></span>', eps1='<span class="pole">1/ε</span>',
+             residual="2×10<sup>−22</sup>", second_residual="3.1×10<sup>−22</sup>",
+             stress_error="9×10<sup>−8</sup>")
 FINAL = '<i>t</i> <i class="bar top" aria-label="antitop">t</i> <i>H</i>'
 
 
@@ -99,9 +102,14 @@ def validate(data, now):
                     "Released amplitude needs a check")
         if key in {"quark_nl1", "mixed", "heavy"}:
             require(a["state"] != "Released", "Finite one- and zero-light terms are not public")
+        if key == "one_loop":
+            require(a["state"] == "Being replaced" and a.get("repair"),
+                    "One loop has no usable starting integrals for new events")
         amps[key] = a
+    require("one_loop" in amps, "Missing one-loop status")
     for row in data["older"]:
-        require(row["id"] in TIMED and row["id"] in amps and row["channel"] in CHANNELS,
+        require(row["id"] in TIMED and row["id"] in amps and row["channel"] in CHANNELS
+                and amps[row["id"]]["state"] in ("Released", "Under test"),
                 "Unknown older measurement")
         values = [row[k] for k in ("time", "upper", "median", "p95", "max") if k in row]
         require(values and all(number(n) and n > 0 for n in values) and values == sorted(values),
@@ -164,6 +172,7 @@ def validate_performance(perf, amps, now):
     require(isinstance(perf["rows"], list) and perf["rows"], "Missing timing rows")
     for row in perf["rows"]:
         require(row["id"] in TIMED and row["id"] in amps and row["channel"] in CHANNELS
+                and amps[row["id"]]["state"] in ("Released", "Under test")
                 and row["setting"] in ("normal", "fine", "default")
                 and row["call"] in ("fresh process", "loaded library"), "Unknown measurement")
         require(amps[row["id"]]["channel"] in ("both", row["channel"]), "Inconsistent channel")
@@ -198,7 +207,7 @@ def recent(entry, stamp):
 
 
 def words(text):
-    return re.sub(r"{(n[012]|h2|mixed|qq|eps[14]|residual)}", lambda match: TERMS[match[1]], escape(text))
+    return re.sub(r"{(" + "|".join(TERMS) + r")}", lambda match: TERMS[match[1]], escape(text))
 
 
 def badge(state):
@@ -292,6 +301,30 @@ def plot(row, lo, hi):
     return f'<span class="track{tight}" aria-hidden="true">{marks}</span>'
 
 
+def call_scope(rows):
+    kinds = {r["call"].split(" · ")[0] for r in rows}
+    lines = ["One core, from momenta to result."]
+    if "Fresh" in kinds:
+        lines.append("Fresh calls include startup.")
+    for kind in ("Loaded", "Library"):
+        if kind in kinds:
+            lines.append(f"{kind} calls exclude setup.")
+    return " ".join(lines)
+
+
+def setup_summary(groups):
+    if not groups:
+        return ""
+    names = {"Loading of the Python module.": "Python import",
+             "Reading of the fitted weights and of the stored massless bubble.": "Weights and bubble data"}
+    parts = []
+    for what, values in groups.items():
+        low, high = min(values), max(values)
+        span = duration(low) if low == high else f"{duration(low)}–{duration(high)}"
+        parts.append(f"{escape(names.get(what, what or 'Other'))} {span}")
+    return '<p><strong>One-time setup · CPU</strong> ' + " · ".join(parts) + '</p>'
+
+
 def chart(rows, amps, perf):
     lo, hi = scale(rows)
     axis = "".join(f'<span style="left:{100*(p-lo)/(hi-lo):.4f}%">{duration(10**p)}</span>'
@@ -325,6 +358,12 @@ def chart(rows, amps, perf):
         notes.append("Fresh runs used 500 GeV.")
     if any(r.get("older") and r["id"] == "quark_nl1" for r in rows):
         notes.append("Quark tests use CPU time.")
+    if any(r["id"] == "two_loop_poles" and r["channel"] in ("gg", "both") for r in rows):
+        title += f' · {G} two-loop poles only at {TERMS["eps4"]} and {TERMS["eps3"]}'
+    samples = [f'{r["source"]["points"]} {r["source"]["setting"]}' for r in rows
+               if r["id"] == "quark_nl1" and r.get("source", {}).get("points") is not None]
+    if samples:
+        notes.append("Quark test events · " + " · ".join(samples) + ".")
     setup = defaultdict(list)
     for r in rows:
         src = r.get("source", {})
@@ -334,14 +373,9 @@ def chart(rows, amps, perf):
             total = f' of {src["points"] + refused}' if src["points"] is not None else ""
             notes.append(f'{name} · {CHANNELS[r["channel"]]} · {escape(r["call"])} refused '
                          f'{refused}{total} events.')
-        elif r.get("older") and r.get("setting") == "normal":
-            notes.append(escape(r["note"]))
         if src.get("setup_cpu_s") is not None:
-            label = f'{name} ({CHANNELS[r["channel"]]}, {escape(r["call"]).lower()})'
-            setup[(src["setup_cpu_s"], src["setup_what"])].append(label)
-    preparation = "".join(
-        f'<p><strong>One-time setup · {duration(t)} CPU</strong> {", ".join(labels)}. '
-        f'{escape(what or "")}</p>' for (t, what), labels in setup.items())
+            setup[src["setup_what"]].append(src["setup_cpu_s"])
+    preparation = setup_summary(setup)
     return f'''<figure class="chart">
       <figcaption><div><h3>Time per new point</h3><span>{title}</span></div>
         <div class="key">{badge("Released")}{badge("Under test")}{extra}
@@ -380,15 +414,21 @@ def timing_details(rows, amps, perf):
                 note.append("Wall time " + ", ".join(times) + ".")
             if ram.get("median") is not None:
                 note.append(f'Median peak RAM {memory(ram["median"])}.')
-            if src["setup_cpu_s"] is None and src["setup_what"]:
+            if src["setup_cpu_s"] is not None:
+                note.append(f'Setup {duration(src["setup_cpu_s"])} CPU.')
+            elif src["setup_what"] and src["setup_what"] != "Nothing is kept: every process starts from zero.":
                 note.append(escape(src["setup_what"]))
             if src.get("note"):
-                note.append(escape(src["note"]))
+                text = re.sub(r"1/e\b", "1/ε", escape(src["note"]))
+                note.append(text.replace("1/ε^4", TERMS["eps4"]).replace("1/ε^3", TERMS["eps3"]))
         elif r.get("note") and r.get("setting") != "normal":
             note.append(escape(r["note"]))
         if note:
             parts.append(f'<p><strong>{words(amps[r["id"]]["name"])} · {CHANNELS[r["channel"]]} · '
                          f'{escape(r["call"])}</strong> {" ".join(note)}</p>')
+    for a in amps.values():
+        if a.get("conditions"):
+            parts.append(f'<p><strong>{words(a["name"])}</strong> {words(a["conditions"])}</p>')
     return details("Measurement conditions", "".join(parts), "method") if parts else ""
 
 
@@ -422,7 +462,7 @@ def table(amps, rows):
             if r.get("call"):
                 channel += f' <span>· {escape(r["call"]).lower()}</span>'
             body += f'<td class="which">{channel}</td>'
-            metrics = [("Time", "n/a" if fixed else as_time(r))]
+            metrics = [("Time", "n/a" if fixed or a["state"] == "Being replaced" else as_time(r))]
             if ram:
                 metrics.append(("Peak RAM", memory(r.get("ram"))))
             if errors:
@@ -448,7 +488,7 @@ def table(amps, rows):
         notes.append("Stated errors are relative estimates (median and maximum), not bounds.")
     notes.append("A dash means unmeasured.")
     return f'''<div class="subheading"><h3>Named amplitudes</h3><a href="#call">How to call <span aria-hidden="true">↓</span></a></div>
-      <p>Released code accepts new points. Tests run internally. Fixed points give stored values only.</p>
+      <p>Released rows cover new events as shown. Tests are internal. Fixed points give stored values only.</p>
       <table class="amplitudes" aria-label="Named amplitudes, performance on one core and checks">
         <thead><tr>{head}</tr></thead>{"".join(groups)}</table>
       <p class="limits">{" &nbsp; ".join(limits)}</p><p class="footnote">{" ".join(notes)}</p>'''
@@ -471,9 +511,9 @@ poles = pp_tth.born_and_poles(
     amplitude, channel, momenta,
     precision=target
 )</code></pre>
-      <p>Illustrative syntax. For current one-loop and two-loop pole calls, see
-      <a href="{REPO}#readme">the README</a> under <code>FullVirtualCalculator</code>,
-      <code>full_gluon_poles</code> and <code>two_loop_light_poles</code>.</p></div>
+      <p>For new events, <a href="{REPO}#readme"><code>two_loop_light_poles</code></a> gives the {TERMS["n1"]} poles in {Q}.
+      <code>full_gluon_poles</code> gives only {TERMS["eps4"]} and {TERMS["eps3"]}.
+      <code>FullVirtualCalculator</code> lacks usable starting integrals.</p></div>
     </div>'''
 
 
@@ -487,7 +527,9 @@ def coverage(data):
         cells += (f'<td>{badge(data["map"][ch]["n0"])}'
                   f'<span class="inventory">{counts["done"]} of {counts["total"]}</span></td>')
         body += f'<tr><th scope="row">{CHANNELS[ch]} <span>→ {FINAL}</span></th>{cells}</tr>'
-    return f'''<p>Finite two-loop terms at new points. Neither {TERMS["n1"]} nor {TERMS["n0"]} is released.</p>
+    repair = next(a["repair"] for a in data["amplitudes"] if a["id"] == "one_loop")
+    return f'''<p><strong>One loop</strong> · {words(repair)}</p>
+    <p>Finite two-loop terms at new points. Neither {TERMS["n1"]} nor {TERMS["n0"]} is released.</p>
     <table class="map" aria-label="Finite two-loop coverage">
     <thead><tr><th scope="col">Channel</th>{head}</tr></thead><tbody>{body}</tbody></table>'''
 
@@ -664,7 +706,7 @@ def render(data, perf=None, now=None):
 <main>
   <section id="works">
     <h2>What works today</h2>
-    <p>One core, from momenta to result. Fresh calls include startup. Library, loaded and prepared calls exclude setup.</p>
+    <p>{call_scope(rows)}</p>
     {chart(rows, amps, perf)}
     {timing_details(rows, amps, perf)}
     {table(amps, rows)}

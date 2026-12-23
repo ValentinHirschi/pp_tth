@@ -98,7 +98,76 @@ class Report(unittest.TestCase):
 
     def test_older_errors(self):
         for key in ("error", "error_max"):
-            self.refuses(("older", 6, key), -1, float("nan"), float("inf"))
+            self.refuses(("older", 5, key), -1, float("nan"), float("inf"))
+
+    def test_one_loop_unavailable(self):
+        self.refuses(("amplitudes", 1, "state"), "Released", "Under test")
+        self.refuses(("amplitudes", 1, "repair"), "")
+        self.refuses(("older", 0, "id"), "one_loop")
+        perf = self.measurements()
+        perf["rows"][0]["id"] = "one_loop"
+        with self.assertRaises(ValueError):
+            build.render(self.data, perf)
+        for source in (None, self.perf):
+            page = build.render(self.data, source)
+            row = page.split(">One loop<small>")[1].split("</tbody>")[0]
+            self.assertIn("Being replaced", row)
+            self.assertIn("No new events", row)
+            self.assertIn("1,224 values at 6 events per channel", row)
+            self.assertIn(">n/a<", row)
+            self.assertNotIn("Prepared", page)
+            self.assertNotIn("21–22", page)
+            self.assertNotIn(">One loop<", page.split("</figure>")[0])
+            self.assertIn("full one-loop amplitude is unavailable", page.split("</header>")[0])
+            self.assertIn("needs no stored integrals", page.split('id="underway"')[1])
+
+    def test_pole_scope_and_harder_sample(self):
+        perf = self.measurements()
+        row = perf["rows"][0]
+        row.update(id="two_loop_poles", channel="gg", note="1/e^4 and 1/e^3 down to 1/e.")
+        perf["rows"].append(dict(row, id="quark_nl1", channel="qqbar", setting="fine"))
+        html = build.render(self.data, perf)
+        chart = html.split("<figure")[1].split("</figure>")[0]
+        poles = html.split(">Two-loop poles<small>")[1].split("</tbody>")[0]
+        for location in (chart, poles, html.split('id="call"')[1]):
+            self.assertIn(build.TERMS["eps4"], location)
+            self.assertIn(build.TERMS["eps3"], location)
+        self.assertIn("lower two need the finite one-loop", poles)
+        self.assertNotIn("1/e", html)
+        self.assertIn("down to 1/ε.", html)
+        self.assertIn("2 fine", chart)
+        limits = html.split('class="limits"')[1].split("</p>")[0]
+        for phrase in ("8 extreme events out of 120", "112", "95%", "37 s", "173 s", "9×10<sup>−8"):
+            self.assertIn(phrase, limits)
+        self.assertNotIn("3.4 s", chart)
+
+    def test_grouped_setup(self):
+        perf = self.measurements()
+        row = perf["rows"][0]
+        row.update(setup_cpu_s=0.012, setup_what="Loading of the Python module.")
+        perf["rows"].append(dict(row, channel="gg", setup_cpu_s=0.002))
+        page = build.render(self.data, perf)
+        chart = page.split("</figure>")[0]
+        self.assertEqual(chart.count("One-time setup"), 1)
+        self.assertEqual(chart.count("Python import"), 1)
+        self.assertIn("2 ms–12 ms", chart)
+        self.assertNotIn("Library", chart)
+        self.assertIn("Setup 12 ms CPU", page)
+        self.assertIn("Setup 2 ms CPU", page)
+        self.assertNotIn("Fresh", build.call_scope([dict(call="Loaded")]))
+
+    def test_gluon_limits_and_correction(self):
+        page = build.render(self.data, self.perf)
+        public, detail = page.split('id="gg">')[1].split("</article>")[0].split("<details")
+        self.assertIn("share graph values and one-loop input", public)
+        self.assertIn("26 await", public)
+        self.assertIn("“quick”", detail)
+        self.assertIn("3.1×10<sup>−22", detail)
+        log = build.logbook(self.data, self.as_of)
+        self.assertLess(log.index("12:52"), log.index("12:44"))
+        self.assertIn("rejects the stored quark integrals", log)
+        for time in ("12:35", "12:29"):
+            self.assertIn("with limits", log.split(time)[1].split("</li>")[0])
 
     def test_log_order(self):
         morning = {"date": self.as_of.date().isoformat(), "period": "Morning"}

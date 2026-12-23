@@ -38,6 +38,7 @@ h2{font-size:clamp(27px,2.45vw,34px);letter-spacing:-.03em;margin-bottom:8px}
 h3{font-size:21px;letter-spacing:-.021em}
 h3 span:not(.bar){margin-left:.35em;font-weight:460;color:var(--sub);font-size:.85em}
 sub,sup{font-size:.7em;line-height:0}
+.pole{white-space:nowrap}
 i{font-style:italic}
 .bar{margin-right:.15em;position:relative;display:inline-block;line-height:1}
 .bar:before{content:"";position:absolute;top:.13em;left:.08em;right:-.11em;height:.065em;background:currentColor}
@@ -87,7 +88,7 @@ figcaption>div:first-child>span,.chartnote,.footnote,.notation{font-size:13px;co
 .axis,.track{margin:0 18px;position:relative}
 .axis{font-size:11px;height:17px}
 .axis span{position:absolute;white-space:nowrap;transform:translateX(-50%)}
-.reading{font-size:14px;min-height:35px;border-top:1px solid var(--grid);--mark:var(--good)}
+.reading{font-size:14px;min-height:33px;border-top:1px solid var(--grid);--mark:var(--good)}
 .reading.testing{--mark:var(--warm)}
 .reading small{color:var(--sub);margin-left:4px;white-space:nowrap;font-size:12px;font-weight:540;letter-spacing:.01em}
 .mode,.tail{font-size:13px;color:var(--sub)}
@@ -367,6 +368,8 @@ footer{border-top:1px solid var(--edge);padding:22px 0 30px}
 }
 @media screen and (max-width:660px){
   .amplitudes{display:block}
+  .amplitudes tbody{padding:12px 0}
+  .amplitudes tr{row-gap:2px}
   .amplitudes,.amplitudes .state,.amplitudes small,.amplitudes .which{font-size:14px}
   .map td .state,.map td:last-child .state{display:grid;justify-items:center;text-align:center}
   .map tbody td,.map thead th{text-align:center}
@@ -384,7 +387,7 @@ footer{border-top:1px solid var(--edge);padding:22px 0 30px}
   .key span{padding-left:2px}
   .key b{margin-inline:2px}
   .key b.max{margin-inline:5px}
-  .reading{gap:4px 7px}
+  .reading{gap:2px 7px;padding:8px 0 4px}
   .chart .series{font-size:13px}
   .chart .mode{border-left:1px solid var(--edge);padding-left:7px}
   .series small{font-size:12px}

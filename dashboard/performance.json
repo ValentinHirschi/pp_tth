@@ -1,6 +1,6 @@
 {
  "schema": "pp-tth-performance-v1",
- "measured_utc": "2026-12-23T12:38:25Z",
+ "measured_utc": "2026-12-23T12:48:02Z",
  "machine": "AMD EPYC 9754, one core, shared machine under load",
  "points": {
   "count": 40,
@@ -30,8 +30,8 @@
     "max": 0.028915
    },
    "peak_ram_MB": {
-    "median": 3.14982,
-    "max": 3.18669
+    "median": 5.28794,
+    "max": 5.39034
    },
    "stated_rel_error": {
     "median": null,
@@ -143,8 +143,8 @@
     "max": 0.008586
    },
    "peak_ram_MB": {
-    "median": 3.15392,
-    "max": 3.1785
+    "median": 5.37395,
+    "max": 5.48864
    },
    "stated_rel_error": {
     "median": null,
@@ -256,8 +256,8 @@
     "max": 0.000150147
    },
    "peak_ram_MB": {
-    "median": 15.8106,
-    "max": 15.8106
+    "median": 18.5057,
+    "max": 18.5057
    },
    "stated_rel_error": {
     "median": null,
@@ -369,8 +369,8 @@
     "max": 0.000222257
    },
    "peak_ram_MB": {
-    "median": 15.8228,
-    "max": 15.8228
+    "median": 18.5303,
+    "max": 18.5303
    },
    "stated_rel_error": {
     "median": null,
@@ -481,7 +481,10 @@
     "p95": 0.0202437,
     "max": 0.031504
    },
-   "peak_ram_MB": null,
+   "peak_ram_MB": {
+    "median": 4.27418,
+    "max": 4.32128
+   },
    "stated_rel_error": {
     "median": null,
     "max": null
@@ -575,6 +578,119 @@
    "note": "The released example has two built-in events only, so the released library calls were timed through a small driver of the timing task."
   },
   {
+   "id": "two_light",
+   "channel": "both",
+   "setting": "default",
+   "call": "loaded library",
+   "points": 40,
+   "refused": 0,
+   "cpu_s": {
+    "median": 0.000297825,
+    "p95": 0.000306397,
+    "max": 0.000308617
+   },
+   "wall_s": {
+    "median": 0.000306324,
+    "p95": 0.000313243,
+    "max": 0.000316932
+   },
+   "peak_ram_MB": {
+    "median": 43.2906,
+    "max": 43.2906
+   },
+   "stated_rel_error": {
+    "median": null,
+    "max": null
+   },
+   "setup_cpu_s": 0.000996411,
+   "setup_what": "Reading of the fitted weights and of the stored massless bubble.",
+   "cpu_samples_s": [
+    0.00028551,
+    0.000292836,
+    0.000297331,
+    0.000295341,
+    0.000297941,
+    0.000299857,
+    0.000301768,
+    0.000303687,
+    0.000298324,
+    0.000290977,
+    0.000292119,
+    0.000296908,
+    0.000306374,
+    0.000306838,
+    0.000300626,
+    0.000296903,
+    0.000294281,
+    0.000296859,
+    0.00029877,
+    0.000308617,
+    0.000302569,
+    0.000297588,
+    0.000294058,
+    0.000297709,
+    0.000300497,
+    0.000292447,
+    0.000297207,
+    0.000300684,
+    0.000304405,
+    0.000299474,
+    0.000290973,
+    0.000292861,
+    0.000295599,
+    0.000298948,
+    0.000298283,
+    0.000292261,
+    0.000295929,
+    0.000300792,
+    0.000300052,
+    0.000301361
+   ],
+   "energies_TeV": [
+    0.501474,
+    0.534694,
+    0.661447,
+    0.723475,
+    0.89832,
+    1.023634,
+    1.088791,
+    1.179488,
+    1.220937,
+    1.274661,
+    1.284125,
+    1.501654,
+    1.548794,
+    1.648089,
+    1.690829,
+    1.895373,
+    1.923902,
+    1.999295,
+    2.102867,
+    2.146959,
+    2.267311,
+    2.452728,
+    2.48368,
+    2.556925,
+    2.614014,
+    2.856326,
+    2.963249,
+    3.017094,
+    3.10496,
+    3.228905,
+    3.747898,
+    4.075114,
+    4.100282,
+    4.283962,
+    4.442349,
+    4.535404,
+    5.001238,
+    5.220992,
+    5.292515,
+    5.390685
+   ],
+   "note": "Library calls through a small driver of the timing task, mean of 300 calls per point; the peak memory includes the results of all 40 points."
+  },
+  {
    "id": "two_loop_poles",
    "channel": "qqbar",
    "setting": "default",
@@ -592,8 +708,8 @@
     "max": 0.008703
    },
    "peak_ram_MB": {
-    "median": 3.15187,
-    "max": 3.19488
+    "median": 5.13229,
+    "max": 5.23469
    },
    "stated_rel_error": {
     "median": null,
@@ -705,8 +821,8 @@
     "max": 0.011913
    },
    "peak_ram_MB": {
-    "median": 3.16006,
-    "max": 3.20307
+    "median": 5.96787,
+    "max": 6.07027
    },
    "stated_rel_error": {
     "median": null,
@@ -798,7 +914,7 @@
     5.292515,
     5.390685
    ],
-   "note": "Contribution full_gluon_poles without one-loop input: only the 1/e^4 and 1/e^3 poles are complete, the lower ones need the finite one-loop amplitude."
+   "note": "Contribution full_gluon_poles without one-loop input: only the 1/e^4 and 1/e^3 poles are complete. The time for all gluon poles at a new point is not measured: the same program computes the one-loop input itself, without a step by hand, but needs a prepared table of one-loop integrals for gg, and the release has none for these masses."
   },
   {
    "id": "two_loop_poles",
@@ -818,8 +934,8 @@
     "max": 0.000107018
    },
    "peak_ram_MB": {
-    "median": 15.8024,
-    "max": 15.8024
+    "median": 18.473,
+    "max": 18.473
    },
    "stated_rel_error": {
     "median": null,
@@ -931,8 +1047,8 @@
     "max": 0.000583221
    },
    "peak_ram_MB": {
-    "median": 15.8228,
-    "max": 15.8228
+    "median": 18.7105,
+    "max": 18.7105
    },
    "stated_rel_error": {
     "median": null,
@@ -1024,7 +1140,7 @@
     5.292515,
     5.390685
    ],
-   "note": "As the fresh process, through the Python module."
+   "note": "Contribution full_gluon_poles without one-loop input: only the 1/e^4 and 1/e^3 poles are complete. The time for all gluon poles at a new point is not measured: the same program computes the one-loop input itself, without a step by hand, but needs a prepared table of one-loop integrals for gg, and the release has none for these masses."
   },
   {
    "id": "quark_nl1",
@@ -1137,7 +1253,7 @@
     5.292515,
     5.390685
    ],
-   "note": "Program version 4, under test and for internal use only; the stated error is its own estimate."
+   "note": "Program version 4, under test, internal use only; the stated error is its own estimate. Peak memory from the kernel record of the process, uncertain by a few MB."
   },
   {
    "id": "quark_nl1",
@@ -1190,7 +1306,7 @@
     4.100282,
     5.001238
    ],
-   "note": "Every fourth point; program version 4, under test and for internal use only; the stated error is its own estimate."
+   "note": "Every fourth point; program version 4, under test, internal use only; the stated error is its own estimate. Peak memory from the kernel record of the process, uncertain by a few MB."
   }
  ]
 }

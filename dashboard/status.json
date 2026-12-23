@@ -1,6 +1,6 @@
 {
-  "as_of": "2026-12-23T12:46:00Z",
-  "intro": "Both channels provide Born and one-loop amplitudes and the {n2} double virtual at new points. Two-loop poles are complete for gg and cover {n1} for {qq}. No finite {n1} or {n0} term is released.",
+  "as_of": "2026-12-23T13:02:40Z",
+  "intro": "Both channels give Born, one-loop poles and the {n2} double virtual at new events. Two-loop poles cover {n1} in {qq} and only {eps4} and {eps3} in gg. The full one-loop amplitude is unavailable at new events. No finite {n1} or {n0} term is released.",
   "amplitudes": [
     {
       "id": "born_poles",
@@ -14,36 +14,37 @@
       "id": "one_loop",
       "name": "One loop",
       "channel": "both",
-      "state": "Released",
-      "what": "Through the finite part, 16 helicities",
-      "check": "MadLoop · 1,224 values"
+      "state": "Being replaced",
+      "what": "Through the finite part, 16 helicities. No new events in this release.",
+      "check": "MadLoop · 1,224 values at 6 events per channel",
+      "repair": "Starting integrals are unusable or missing. The replacement for both channels needs no stored integrals."
     },
     {
       "id": "two_light",
       "name": "Two loops · {n2}",
       "channel": "both",
       "state": "Released",
-      "what": "Born × two loops, one-loop square and their sum",
+      "what": "Born × two loops, one-loop square and sum. Use the library for new events.",
       "check": "Independent calculation",
-      "limit": "The stated error for the gg Born × two-loop term has no general guarantee."
+      "limit": "The gg Born × two-loop term and sum have no general error guarantee."
     },
     {
       "id": "two_loop_poles",
       "name": "Two-loop poles",
       "channel": "both",
       "state": "Released",
-      "what": "All flavours in gg, only {n1} in {qq}",
-      "check": "Published values · 7 events up to 10 TeV",
-      "limit": "The gg times cover {eps4} and 1/ε³ only. The lower poles also need the finite one-loop amplitude."
+      "what": "{qq} gives {n1}. In gg only {eps4} and {eps3} are available. The lower two need the finite one-loop amplitude.",
+      "check": "All four gg poles compared with published values at 7 events up to 10 TeV"
     },
     {
       "id": "quark_nl1",
       "name": "Two loops · {n1}",
       "channel": "qqbar",
       "state": "Under test",
-      "what": "One light-quark loop, including the one-loop product",
+      "what": "One light-quark loop with its own one-loop input. Planned limit 12 T (5.7 TeV).",
       "check": "4 earlier events agree. First test at new events incomplete.",
-      "limit": "Planned limit 12 T (5.7 TeV)."
+      "limit": "In a harder test the same program on normal settings refused 8 extreme events out of 120. Of the other 112, 95% took under 37 s CPU. The maximum was 173 s and the largest stated error was {stress_error}.",
+      "conditions": "The harder test deliberately included extreme events. Four runs shared a loaded machine."
     },
     {
       "id": "square",
@@ -105,14 +106,6 @@
       "call": "Fresh",
       "time": 0.0061,
       "note": "Fresh process at 500 GeV."
-    },
-    {
-      "id": "one_loop",
-      "channel": "both",
-      "call": "Prepared",
-      "time": 21,
-      "upper": 22,
-      "note": "The reference point and scalar integrals are prepared once."
     },
     {
       "id": "quark_nl1",
@@ -273,12 +266,12 @@
         ]
       ],
       "notes": [
-        "The poles from {eps4} to {eps1} cancel in all 3 colour structures, with and without the closed top loop. At the first event the residual is below {residual} of the tree amplitude. The poles also cancel at this event with the two gluons, or the top and antitop, exchanged.",
-        "Both sums read the same graph values and one-loop input. They test the adding up, not these inputs. Of 27 planted faults, 25 were found. A wrong finite part in one component of a light box is not seen, only the second box calculation can show it.",
+        "Poles from {eps4} to {eps1} cancel in all 3 colour structures, with and without the closed top loop. This also holds after swapping the gluons or the top and antitop at the first event. At that event the first program left less than {residual} of the tree amplitude. The second reported a maximum residual of {second_residual} in its own units.",
+        "The programs also share the colour table, so agreement tests the sums alone. They detected 25 of 27 planted faults. They missed an incorrect transverse finite part in one light box and a “quick” label in a table header. The box needs a second calculation.",
         "All 44 cancellation checks that exclude light boxes hold at all 4 events and in both exchanged versions of the first. Six bubble graphs now also have an agreeing second value near threshold and at 500 GeV. An earlier sum at 500 GeV used integral reduction.",
         "Several research programs take about 10–20 CPU minutes per point. This is not a release timing. The target is seconds to a minute."
       ],
-      "summary": "All poles cancel at all 4 events in two separately written sums. The finite part is withheld because 18 light-quark boxes exceed the preset error limit.",
+      "summary": "All poles cancel in both sums at 4 events. They share graph values and one-loop input. Error estimates for 18 light boxes block the finite part. Of 83 sets that must cancel, 57 do and 26 await smaller box errors.",
       "missing": "A finite sum from both programs, a second one-loop program for new events, a 500 GeV comparison and new-event tests.",
       "next": "Finer box values, second calculations of the 78 triangles and 18 boxes, and the second one-loop program."
     }
@@ -350,9 +343,15 @@
   "log": [
     {
       "date": "2026-12-23",
+      "time": "12:52",
+      "text": "Full one-loop calls at new events are blocked. The library rejects the stored quark integrals and lacks gluon integrals for these masses.",
+      "highlight": "The two lower gg poles await the replacement for the full one-loop calculation."
+    },
+    {
+      "date": "2026-12-23",
       "time": "12:44",
       "text": "A second, separately written program added all 407 gluon graphs. All poles cancel at the same 4 events.",
-      "highlight": "Two separately written sums of all 407 gluon graphs agree that every pole cancels at 4 events. The finite part awaits tighter error estimates for 18 boxes."
+      "highlight": "Two sums of 407 gluon graphs share inputs. All poles cancel at 4 events. Errors on 18 boxes remain too large."
     },
     {
       "date": "2026-12-23",
@@ -362,17 +361,17 @@
     {
       "date": "2026-12-23",
       "time": "12:38",
-      "text": "First new timing. The {n1} quark program takes about 2.2 s per new event on one core. It returned a value at all 40 random events from 0.5 to 5.4 TeV."
+      "text": "Normal {n1} quark run · 40 of 40 random events at 0.5–5.4 TeV, median 2.22 s CPU. Fine run · 10 events."
     },
     {
       "date": "2026-12-23",
       "time": "12:35",
-      "text": "A reviewer accepted the corrected program that will compare the two quark calculations."
+      "text": "The corrected quark comparison code was accepted with limits. Comparison pending."
     },
     {
       "date": "2026-12-23",
       "time": "12:29",
-      "text": "A review of the one-loop part and the assembly of the gluon sum found no error in formulas or values."
+      "text": "Gluon one-loop input and sum accepted with limits. Outside checks at order ε cover only 500 GeV and 1 TeV."
     },
     {
       "date": "2026-12-23",
