@@ -1,5 +1,5 @@
 {
-  "as_of": "2026-12-23T15:11:08Z",
+  "as_of": "2026-12-23T18:46:00Z",
   "intro": "Both channels give Born, one-loop poles and the {n2} double virtual at new events. Two-loop poles cover {n1} in {qq} and only {eps4} and {eps3} in gg. The release cannot evaluate the full one-loop amplitude at new events. No complete finite {n1} or {n0} term is released.",
   "amplitudes": [
     {
@@ -17,9 +17,9 @@
       "state": "Being replaced",
       "what": "Through the finite part, 16 helicities. No new events in this release.",
       "check": "MadLoop · 1,224 values at 6 events per channel with OneLOop integrals",
-      "repair": "Work began today. The first stage is complete. Both channels run at new events without stored integrals. The code is unaudited and unreleased.",
-      "next": "Clean installation test and run-time checks of finite parts due at 18:30 UTC.",
-      "research": "Median CPU time through the finite part on one core · quarks 0.084 s, gluons 0.42 s. Agreement with MadLoop to {1.1e-12} overall and {1.7e-10} for the light-loop term."
+      "repair": "The replacement checks finite parts at every call. It ran from a clean installation and refused none of 236 difficult events.",
+      "next": "Independent audit by 20:00 UTC before release.",
+      "research": "One core, no stored integrals, checks through the finite part. Median CPU times for quarks and gluons are 0.27 s and 1.3 s, or 0.48 s and 2.2 s without processor-specific options."
     },
     {
       "id": "two_light",
@@ -44,9 +44,9 @@
       "channel": "qqbar",
       "state": "Under test",
       "what": "One light-quark loop with its own one-loop input. Planned limit 12 T (5.7 TeV).",
-      "check": "4 earlier events agree. First test at new events incomplete.",
-      "limit": "In a harder test the normal setting refused 8 extreme events out of 120. For the other 112, 95% took under 37 s CPU, the maximum was 173 s and the largest stated error was {9e-8}. Fine setting in that test · median 60 s CPU, slowest 322 s.",
-      "conditions": "The harder test deliberately included extreme events. Four runs shared a loaded machine."
+      "check": "4 earlier events agree. First test incomplete, second test not passed.",
+      "limit": "In a separate run for time and stability, without a reference, the normal setting refused 8 extreme events out of 120. For the other 112, 95% took under 37 s CPU, the maximum was 173 s and the largest stated error was {9e-8}. Fine setting in that test · median 60 s CPU, slowest 322 s.",
+      "conditions": "The separate timing run included extreme events. Four runs shared a loaded machine."
     },
     {
       "id": "square",
@@ -133,7 +133,7 @@
   "map": {
     "qqbar": {
       "n2": "Released",
-      "n1": "Under test",
+      "n1": "Second test not passed",
       "n0": "500 GeV only"
     },
     "gg": {
@@ -213,9 +213,7 @@
         "remaining": 48
       },
       "notes": [
-        "The first test could be judged up to 3 T.",
-        "At 3 points with a different Higgs mass, agreement with arXiv:2402.03301 is within 0.3%. Of 15 values, 14 lie within 3 summed errors. The outlier is a single colour component.",
-        "Checks of shared conventions, the graph list and renormalisation have found no wrong input so far."
+        "arXiv:2402.03301 · 3 events within 0.3%. The outlier is one colour component."
       ],
       "first": {
         "judged": 3,
@@ -223,10 +221,51 @@
         "state": "Incomplete",
         "failed": 0
       },
-      "missing": "Independent comparison values and answers to 3 questions about shared inputs.",
-      "next": "The independent program is being finalised for all new events. No deadline reported.",
-      "notice": "A first part of the second test has been opened. Its result will be published together with the rest, whatever it is.",
-      "published": "One of 15 published values differs by 3.6 summed errors for an unknown reason."
+      "missing": "Only 1 of 9 events had a full finite comparison (reference error {7e-6} of the scale). The 120 further events were not opened. Shared graph lists, definitions and subtraction formulas remain untested.",
+      "next": "Gluons come first. No third test now. Only a new test at new events can give a pass. A short one may follow the gluon test.",
+      "published": "In a separate earlier check at another Higgs mass, 14 of 15 published values agree within 3 summed errors. One differs by 3.6 for an unknown reason.",
+      "second": {
+        "verdict": "Second test not passed",
+        "rounds": "The first round failed. The second is incomplete.",
+        "failure": "Round 1 opened 3 of 9 events against older programs. At the highest energy, a single effect in one term caused 8 one-loop differences of up to {7e-13} relative to the old reference. They were 4.7 to 16 times the summed stated errors. The limit was 3.",
+        "cause": "The old reference missed an exactly known double pole by {5e-13}. Our program reproduced it. Two others agree with ours on all 8 values to better than {1e-18}. One was run after the failure by people unaware of it. The difference lies in the old reference. It very likely lost digits, but no repaired run has shown this. No calculated value changed because of the test.",
+        "incomplete": "Round 2 opened 3 of 9 events. The new program agreed in all judged groups at 2 and rejected our integer format at the third. Values identical in every printed digit, as in a copy, excluded 1 of 8 groups throughout and kept the full set of 9 closed. Our rule forbids explaining such matches.",
+        "later": "Later comparisons stayed within limits and gave no new verdict. After the failure, the new program’s stated errors were enlarged, under a general rule we issued knowing the result.",
+        "notes": [
+          "We set the rule on equal digits after checking known events and starting the runs, before anyone read new values. Our integer format blocked 3 events in all. We reran them for the later table, outside the verdict.",
+          "All 41 one-loop values per event agree to about 20 digits at 2 events and 24 at the highest energy, including the 8 in question. The new program agrees on those 8 on rerun.",
+          "Only μ = {mt} and the normal setting were compared. Renormalisation and infrared terms and the squares lack direct references at 3 events."
+        ],
+        "comparisons": [
+          [
+            "New program, 5 of 8 groups and one loop",
+            9,
+            477,
+            1,
+            0
+          ],
+          [
+            "Old · two loops",
+            6,
+            276,
+            3,
+            0
+          ],
+          [
+            "Old · one loop",
+            3,
+            123,
+            3,
+            0
+          ]
+        ],
+        "limits": [
+          "Limits are multiples of summed stated errors. Peak ratios are 0.28 for the new program and 1.3 for the old ones. The old rows exclude the 3 events of round 1 and thus the 8 failed values.",
+          "Of 477 values, 173 match in every digit our program prints. These matches are flagged and unexplained. For 72, one side prints an exact zero. The new program’s author, unaware of the result, enlarged the errors under our rule. With the original errors, 18 values would exceed the limit by up to 9.4 times.",
+          "Old errors are too large to judge 10 of 276 values. The old programs gave no result for one group at 3 events and for one loop at 4. Their one-loop limit includes an error enlarged after the failure. The tool marked 20 of 46 two-loop blocks and all 12 one-loop blocks inconclusive.",
+          "For the 3 of 8 groups omitted (36, 8 and 6 graphs including the 2 zeros), the old programs agree at all 9 events to about {1e-12} of the scale or better, with stated errors up to {1e-11}."
+        ]
+      }
     },
     "gg": {
       "total": 407,
@@ -273,86 +312,88 @@
         ]
       ],
       "notes": [
-        "At 600 GeV the separately written sums also agree after swapping the gluons or the top and antitop. The second was sealed before the first ran or was shown. The finite parts differ by at most {1.2e-17} of the squared tree amplitude at 1 TeV and {9.6e-16} elsewhere, consistent with rounding.",
-        "An independent derivation found no difference in the shared constants, but some inputs still lack an outside test. The light-quark one-loop term at order ε² is being checked against a published formula.",
-        "All required cancellations hold, including 57 of 57 at 1 TeV counting exchanged pairs. In the check of the second program, 25 of 27 planted faults were found. It also missed a “quick” label in a table header.",
-        "At 9 events independent one-loop programs agree through the required positive powers of ε. A different method reproduced 144 box and 48 pentagon integrals at order ε.",
-        "One program takes 44–53 CPU s per event from momenta to result for 389 graphs. The 18 light boxes alone take 420–1,500 CPU s.",
-        "A few late pentagon runs reached only {8e-2}. Since 14:20 UTC new authors have been refining 16 pentagons and 6 boxes with gluons at opposite corners. Someone who wrote neither program will repeat both full calculations."
+        "At 600 GeV the sums also agree after gluon or top–antitop exchange. Required cancellations hold. The check of the second program found 25 of 27 planted faults. Shared constants agree on rederivation.",
+        "A third author checked all orders for 16 pentagons. At 500 and 520 GeV, 8 were calculated. The other 8 differ only by a constant colour factor.",
+        "Targets by 21:00 UTC include 9 digits for 12 boxes, a new method for the other 6 and sharper checks for the 6 weakest triangles.",
+        "Rules fixed at 18:00 UTC before event selection include 5 outside checks for shared faults. Two independent programs that draw the events agree in every trial. An outside check of the loop measure and tree and one-loop parts is due at 21:15, along with the scoring program. A fourth person will audit that program."
       ],
-      "summary": "Both sums share graph values, tree and one-loop inputs. Agreement tests only sums and subtractions. Both missed a planted error in one graph’s transverse finite part.",
-      "missing": "Independent graph values at each energy, then independent reruns of both sums. Seal both results before comparison at new events.",
-      "next": "Computing independent values. Products and top loops by 16:45 UTC. Third calculations of 22 graphs and faster box code this evening.",
+      "summary": "Both sums agree at 4 energies. Shared graph, tree and one-loop inputs limit this check to sums and subtractions. Both missed a planted error in one graph’s transverse finite part.",
+      "missing": "6 light boxes below 1 TeV. Box and triangle checks and one command for the second calculation by 21:00 UTC.",
+      "next": "7 new events plus 52 for the fast program alone. Earliest result 25 Dec, if every check is ready.",
       "precision": [
         [
-          "Most light triangles",
-          "1e-9",
-          "3e-6"
+          "16 pentagons · all 4 energies",
+          "3.1e-11",
+          "3.1e-9"
         ],
         [
-          "6 light triangles",
-          "1e-5",
-          "1.2e-3"
+          "56 light triangles · 520, 600 GeV",
+          "2.1e-7",
+          "4.0e-7"
         ],
         [
-          "16 pentagons",
-          "5e-6",
-          "6e-3"
+          "4 light triangles · 500, 520, 600 GeV",
+          "2.2e-5",
+          "5.5e-5"
         ],
         [
-          "12 light boxes",
-          "1e-7",
-          "4e-6"
+          "2 light triangles · 500, 520, 600 GeV",
+          "2.4e-3",
+          "1.2e-2"
         ],
         [
-          "6 light boxes at new events",
-          "1.7e-4",
+          "12 light boxes · 500, 520, 600 GeV",
+          "6.7e-7",
+          "4.0e-6"
+        ],
+        [
+          "6 light boxes · 1 TeV only",
+          null,
           "5.6e-4"
+        ],
+        [
+          "33 products and 50 top loops",
+          "≤1e-11",
+          null
         ]
       ],
-      "exception": "At 1 TeV, 2 pentagons lack a second value. For one pair the second value has an error of {8e-2}.",
-      "errors": "Stated finite error relative to the squared tree amplitude. Target {1e-8}.",
+      "exception": "The other 228 graphs (light bubbles and massless vertices) are not listed. The 520 GeV top-loop check was not blind.",
+      "errors": "Stated finite errors are estimates relative to the squared tree amplitude. The target of {1e-8} is not reached at 500 and 520 GeV.",
       "estimates": [
         {
           "gev": 500,
           "error": "3.0e-8",
-          "compared": 342,
+          "compared": 401,
           "missing": {
-            "products": 31,
-            "pentagons": 16,
-            "light boxes": 18
+            "light boxes": 6
           }
         },
         {
           "gev": 520,
           "error": "1.2e-8",
-          "compared": 278,
+          "compared": 401,
           "missing": {
-            "products": 33,
-            "light triangles": 78,
-            "light boxes": 18
+            "light boxes": 6
           }
         },
         {
           "gev": 600,
           "error": "4.3e-9",
-          "compared": 311,
+          "compared": 401,
           "missing": {
-            "light triangles": 78,
-            "light boxes": 18
+            "light boxes": 6
           }
         },
         {
           "gev": 1000,
           "error": "3.2e-9",
-          "compared": 396,
-          "missing": {
-            "products": 9,
-            "pentagons": 2
-          }
+          "compared": 407,
+          "missing": {}
         }
       ],
-      "agreement_scope": "At least one energy per graph. Some error estimates were initially too low."
+      "agreement_scope": "At least one energy per graph. For pentagons, light triangles and 12 light boxes, agreement requires a difference below 3 times the summed stated errors. Some were understated.",
+      "fast": "On one core under heavy load, the version fixed before the test refused 3 of 12 random events (median 298 s, maximum 629 s CPU). A later version, changed once these events were known, still refuses 1 after 1,592 s. It refused none of 12 further random events (median 138 s, maximum 450 s). At 9 known events the earlier version took 130 s median, 143 s maximum. Internal checks miss errors in a light box’s transverse finite part. A planted error shifted the finite result by {1e-4} without a refusal. Fixes by 20:15 UTC, audit by 20:45.",
+      "fast_summary": "The fast program evaluates all 407 graphs from momenta (median 138 s CPU at 12 new random events) but still refuses 1 of 12 original test events."
     }
   },
   "no_light": {
@@ -377,15 +418,15 @@
       "planned": 59,
       "excluded": 4
     },
-    "next": "The trial now gives {trial} integrals at any event. Code for {planned} of the {total} missing integrals is due at 20:30 UTC.",
-    "software_next": "RustFlow’s update is due at 18:00 UTC and phase 1 of the pp_tth migration at 19:00 UTC.",
-    "missing": "No finite sum or program for new events. Work on 5 of the 18 open graphs now bypasses integral reduction.",
-    "summary": "At 500 GeV, 196 leading-colour quark graphs were summed for the first time. With the other 18 fixed by a prior pole count, {eps4} agrees with an independent prediction to {6e-13}. Only a few graphs have this pole.",
+    "next": "Code for {planned} of {total} missing integrals by 20:30 UTC. Finished reductions are being used for 4 graphs, including 2 of those 3, due 21:30 UTC. Two unfinished direct calculations reach {3e-3} at best and continue until 23:15 UTC.",
+    "software_next": "Second audit of the pp_tth corrections by 20:15 UTC, then phase 2. RustFlow audit by 20:45 UTC before merge.",
+    "missing": "No finite sum or program for new events. Direct integration without reduction gave first values at 500 GeV and 1 TeV for 3 of 18 open leading-colour quark graphs. Two settings agree to {2e-9} or better. An independent check is missing.",
+    "summary": "At 500 GeV we summed 196 leading-colour quark graphs. With 18 fixed by a prior pole count, {eps4} agrees to {6e-13} with an independent prediction. Few graphs have this pole.",
     "notes": [
-      "The pole count gives no poles for 3 of the 5 graphs under direct calculation. An independent program reproduced the pole predictions for each power of the number of colours.",
-      "The trial takes 750–1,080 CPU s per event. The general program omits {excluded} integrals in one sector."
+      "The 3 graphs with first values took about 10 s to 11 min CPU per event and setting. Counting graph edges gives no poles for 3 of the 5 graphs, including both unfinished ones.",
+      "The trial returns {trial} integrals at any event in 750–1,080 CPU s. The program omits {excluded} integrals in one sector."
     ],
-    "order": "After both one-light-loop channels come the independent program, the gluon self-energy with a top loop and the remaining two-loop reductions."
+    "order": "Counts stay unchanged pending the independent check."
   },
   "tools": [
     [
@@ -394,11 +435,15 @@
     ],
     [
       "oneloopmaster",
-      "The fix for boxes with imaginary masses merged today in pull request 45."
+      "Boxes with imaginary masses fixed in pull request 45."
+    ],
+    [
+      "RustFlow",
+      "Update to RustRed and Symbolica Community written."
     ],
     [
       "pp_tth",
-      "Recording reference results with the old build in phase 1 of 3."
+      "All 16,219 graph records from the old build were ready at 15:30 UTC. Corrections from the first audit of phase 1 were finished at 18:17 UTC."
     ]
   ],
   "history": {
@@ -424,86 +469,76 @@
   "log": [
     {
       "date": "2026-12-23",
+      "time": "18:37",
+      "text": "Two independent programs draw the same new gluon events in every trial."
+    },
+    {
+      "date": "2026-12-23",
+      "time": "18:34",
+      "text": "First values for 3 of the 18 open leading-colour graphs, by direct integration."
+    },
+    {
+      "date": "2026-12-23",
+      "time": "18:17",
+      "text": "pp_tth phase 1 corrected, second audit started."
+    },
+    {
+      "date": "2026-12-23",
+      "time": "18:12",
+      "text": "All 16 pentagons agree to {3e-9} at all 4 energies."
+    },
+    {
+      "date": "2026-12-23",
+      "time": "18:02",
+      "text": "Second quark test not passed. The first round failed, the second is incomplete.",
+      "highlight": "Second quark test not passed. Round 1 failed. Round 2 is incomplete."
+    },
+    {
+      "date": "2026-12-23",
+      "time": "17:08",
+      "text": "One program now evaluates all 407 gluon graphs.",
+      "highlight": "One program runs all 407 gluon graphs."
+    },
+    {
+      "date": "2026-12-23",
+      "time": "16:58",
+      "text": "One-loop replacement checks finite parts at run time.",
+      "highlight": "The one-loop replacement checks finite parts."
+    },
+    {
+      "date": "2026-12-23",
+      "time": "16:31",
+      "text": "Independent values for 62 light triangles at 2 energies."
+    },
+    {
+      "date": "2026-12-23",
+      "time": "16:17",
+      "text": "Independent values for 12 light boxes at 3 more energies."
+    },
+    {
+      "date": "2026-12-23",
       "time": "14:46",
-      "text": "Shared gluon constants and loop measure independently rederived."
+      "text": "Shared gluon constants and loop measure rederived."
     },
     {
       "date": "2026-12-23",
       "time": "14:35",
-      "text": "RustRed’s Symbolica Community update merged (pull request 53)."
-    },
-    {
-      "date": "2026-12-23",
-      "time": "14:22",
-      "text": "The two finite gluon sums also agree at 1 TeV.",
-      "highlight": "Two finite sums of 407 gluon graphs agree at 4 energies. Both use the same graph values."
-    },
-    {
-      "date": "2026-12-23",
-      "time": "14:19",
-      "text": "First sum of 196 leading-colour quark graphs. The highest pole agrees.",
-      "highlight": "First sum of 196 quark graphs without a light loop. Only the highest pole checked."
-    },
-    {
-      "date": "2026-12-23",
-      "time": "14:05",
-      "text": "From 13:43 to 14:05 the first finite gluon sums agreed at 500, 520 and 600 GeV."
-    },
-    {
-      "date": "2026-12-23",
-      "time": "14:02",
-      "text": "First stage of the one-loop replacement complete in both channels.",
-      "highlight": "The one-loop prototype runs in both channels."
-    },
-    {
-      "date": "2026-12-23",
-      "time": "13:59",
-      "text": "The fix for boxes with imaginary masses merged into oneloopmaster."
+      "text": "RustRed update merged (pull request 53)."
     },
     {
       "date": "2026-12-23",
       "time": "13:51",
-      "text": "Independent gluon one-loop programs agree at 9 events."
-    },
-    {
-      "date": "2026-12-23",
-      "time": "13:18",
-      "text": "The trial now gives 2 missing integrals at any event."
-    },
-    {
-      "date": "2026-12-23",
-      "time": "13:04",
-      "text": "One program now evaluates 389 gluon graphs from momenta."
-    },
-    {
-      "date": "2026-12-23",
-      "time": "12:52",
-      "text": "Full one-loop calls blocked in the release. The library rejects the stored quark integrals and lacks gluon integrals for these masses."
-    },
-    {
-      "date": "2026-12-23",
-      "time": "11:30",
-      "text": "An independent generator found the same 407 gluon graphs."
-    },
-    {
-      "date": "2026-12-23",
-      "time": "08:33",
-      "text": "First quark test incomplete. Only 3 of 9 events had adequate references. None failed."
-    },
-    {
-      "date": "2026-12-23",
-      "time": "00:53",
-      "text": "Compared with published quark results. One colour component remains unexplained."
+      "text": "Gluon one-loop programs agree at 9 events."
     },
     {
       "date": "2026-12-22",
       "time": "23:09",
-      "text": "A second derivation agreed for all 87 quark graphs at 4 earlier events."
+      "text": "Two derivations agree on 87 quark graphs at 4 events."
     },
     {
       "date": "2026-12-22",
       "time": "22:47",
-      "text": "Six Rust workspaces switched to the official Symbolica Community kernel."
+      "text": "Six Rust workspaces moved to Symbolica Community."
     },
     {
       "date": "2026-12-20",

@@ -14,7 +14,7 @@ REPO = "https://github.com/ValentinHirschi/pp_tth"
 ARCHIVE = REPO + "/blob/5a429b350e537fa459ef7b86ea7e24d5d904db2d/dashboard/index.html"
 UTC = timezone.utc
 STATES = {"Released": "released", "Being replaced": "working", "Under test": "testing", "Fixed points only": "fixed"}
-MAP = {"Released": "released", "Under test": "testing", "In progress": "working", "500 GeV only": "fixed"}
+MAP = {"Released": "released", "Second test not passed": "testing", "In progress": "working", "500 GeV only": "fixed"}
 TIMED = {"born_poles", "one_loop", "two_light", "two_loop_poles", "quark_nl1"}
 Q = '<i>q</i> <i class="bar" aria-label="antiquark">q</i>'
 G = '<i>gg</i>'
@@ -22,12 +22,10 @@ CHANNELS = {"qqbar": Q, "gg": G, "both": "Both"}
 NL = '<i>n</i><sub>l</sub>'
 NH = '<i>n</i><sub>h</sub>'
 TERMS = {f"n{p}": f"{NL}<sup>{p}</sup>" for p in range(3)}
-TERMS.update(mixed=NL + NH, h2=NH + "<sup>2</sup>", qq=Q,
+TERMS.update(mixed=NL + NH, h2=NH + "<sup>2</sup>", qq=Q, mt="<i>m</i><sub>t</sub>",
              eps4='<span class="pole">1/ε<sup>4</sup></span>',
              eps3='<span class="pole">1/ε<sup>3</sup></span>')
 RUSTRED = "https://github.com/alphal00p/rustred/pull/53"
-NOTICE = ("A first part of the second test has been opened. Its result will be published "
-          "together with the rest, whatever it is.")
 SCIENTIFIC = re.compile(r"[1-9](?:\.\d+)?e-\d+")
 FINAL = '<i>t</i> <i class="bar top" aria-label="antitop">t</i> <i>H</i>'
 
@@ -73,7 +71,8 @@ def screen(data):
         line = unicodedata.normalize("NFKC", value)
         require(not PRIVATE.search(line) and not re.search(r"\b" + re.escape(login) + r"\b", line, re.I)
                 and line.isprintable(), "Private or unsafe input")
-        require(not OVERCLAIM.search(line), "Unsupported claim")
+        require(not OVERCLAIM.search(line) and not re.search(r"(?<!not )\bpassed\b", line, re.I),
+                "Unsupported claim")
 
 
 def strings(obj):
@@ -123,8 +122,14 @@ def validate(data, now):
         require(set(cells) == {"n2", "n1", "n0"} and all(s in MAP for s in cells.values()),
                 "Unknown map state")
         require(cells["n2"] == amps["two_light"]["state"], "Two-light state differs from table")
-        require(cells["n1"] == amps["quark_nl1"]["state"] if ch == "qqbar"
-                else cells["n1"] != "Released", "One-light state differs from table")
+        if ch == "qqbar":
+            check = amps["quark_nl1"].get("check")
+            require(amps["quark_nl1"]["state"] == "Under test"
+                    and cells["n1"] == "Second test not passed"
+                    and check == "4 earlier events agree. First test incomplete, second test not passed.",
+                    "Quark verdict differs from table")
+        else:
+            require(cells["n1"] == "In progress", "Incorrect gluon state")
         require(cells["n0"] == "500 GeV only", "Only stored results for zero light loops")
         work = data["work"][ch]
         sums = [0, 0, 0]
@@ -140,9 +145,14 @@ def validate(data, now):
     require(count(gluon["excluded"]) and gluon["listed"] == gluon["excluded"] + gluon["total"],
             "Gluon inventory differs")
     require(gluon["precision"] and gluon["estimates"], "Missing gluon precision")
-    for _, low, high in gluon["precision"]:
-        require(SCIENTIFIC.fullmatch(low) and SCIENTIFIC.fullmatch(high) and 0 < float(low) <= float(high),
-                "Invalid precision range")
+    for name, difference, estimate in gluon["precision"]:
+        require(name and (difference or estimate), "Missing graph comparison")
+        if isinstance(difference, str):
+            difference = difference.removeprefix("≤")
+        for value in (difference, estimate):
+            if value is not None:
+                require(isinstance(value, str) and SCIENTIFIC.fullmatch(value) and 0 < float(value) < 1,
+                        "Invalid graph comparison")
     energies = set()
     for row in gluon["estimates"]:
         energy, compared, missing = row["gev"], row["compared"], row["missing"]
@@ -160,9 +170,17 @@ def validate(data, now):
     require(len(sub["by_group"]) == len(quark["groups"])
             and all(count(n) and n <= group[1] for n, group in zip(sub["by_group"], quark["groups"]))
             and sum(sub["by_group"]) == sub["written"], "Independent group counts differ")
-    require("second" not in quark and quark.get("notice") == NOTICE
-            and sum(len(re.findall(r"\bsecond(?: quark)? test\b", text, re.I))
-                    for text in strings(data)) == 1, "Check the public quark notice")
+    second = quark.get("second", {})
+    require("notice" not in quark and second.get("verdict") == data["map"]["qqbar"]["n1"]
+            and second.get("rounds") == "The first round failed. The second is incomplete."
+            and all(second.get(k) for k in ("failure", "cause", "incomplete", "later"))
+            and all(len(second.get(k, [])) == n and all(second[k]) for k, n in (("notes", 3), ("limits", 4))),
+            "Missing quark verdict or limits")
+    comparisons = second.get("comparisons", [])
+    require(len(comparisons) == 3 and all(
+        len(row) == 5 and row[0] and all(count(x) for x in row[1:]) and row[1:] == expected
+        for row, expected in zip(comparisons, ([9, 477, 1, 0], [6, 276, 3, 0], [3, 123, 3, 0]))),
+        "Check later comparisons against the second test report")
     first = quark["first"]
     require(first["state"] == "Incomplete" and all(count(n) for n in (
             first["failed"], first["judged"], first["events"]))
@@ -400,7 +418,7 @@ def chart(rows, amps, perf):
     samples = [f'{r["source"]["points"]} {r["source"]["setting"]}' for r in rows
                if r["id"] == "quark_nl1" and r.get("source", {}).get("points") is not None]
     if samples:
-        notes.append("Quark test events · " + " · ".join(samples) + ".")
+        notes.append(f'Timing events for quark {TERMS["n1"]} · ' + " · ".join(samples) + ".")
     setup = defaultdict(list)
     for r in rows:
         src = r.get("source", {})
@@ -600,69 +618,92 @@ def group_table(title, w):
             f'<thead><tr>{head}</tr></thead><tbody>{rows}</tbody></table>')
 
 
+def comparison_table(second):
+    rows = "".join(f'<tr><th scope="row">{escape(label)}</th><td>{events}</td>'
+                   f'<td>{values}</td><td>{factor}×</td><td>{above}</td></tr>'
+                   for label, events, values, factor, above in second["comparisons"])
+    limits = "".join(f'<p>{words(text)}</p>' for text in second["limits"])
+    return f'''<table class="groups comparisons">
+      <caption>Later comparisons · no new verdict</caption>
+      <thead><tr><th scope="col">Reference</th><th scope="col">Events</th>
+      <th scope="col">Values</th><th scope="col">Limit</th><th scope="col">Above</th></tr></thead>
+      <tbody>{rows}</tbody></table>{limits}'''
+
+
 def precision_table(w):
-    rows = "".join(f'<tr><th scope="row">{escape(name)}</th>'
-                   f'<td>{scientific(low)} to {scientific(high)}</td></tr>'
-                   for name, low, high in w["precision"])
-    return f'''<table class="groups precision" aria-label="Precision of selected second calculations">
-      <thead><tr><th scope="col">Graphs</th><th scope="col">Relative precision</th></tr></thead>
+    rows = ""
+    unavailable = '<span class="missing" aria-label="No number reported">—</span>'
+    for name, difference, estimate in w["precision"]:
+        diff = unavailable
+        if difference:
+            diff = ("≤" if difference.startswith("≤") else "") + scientific(difference.removeprefix("≤"))
+        error_cell = scientific(estimate) if estimate else unavailable
+        rows += f'<tr><th scope="row">{escape(name)}</th><td>{diff}</td><td>{error_cell}</td></tr>'
+    return f'''<table class="groups precision">
+      <caption>Relative to the largest coefficient of each graph. Stated errors are estimates, not bounds.</caption>
+      <thead><tr><th scope="col">Graphs</th><th scope="col">Largest difference</th>
+      <th scope="col">Largest stated error</th></tr></thead>
       <tbody>{rows}</tbody></table><p class="stage-note">{words(w["exception"])}</p>'''
 
 
 def energy_checks(w):
-    head, compared, errors, gaps = [], [], [], []
+    head, compared, errors = [], [], []
     for row in w["estimates"]:
         energy = f'{row["gev"]:,}'
         head.append(f'<th scope="col">{energy}</th>')
         compared.append(f'<td>{row["compared"]}</td>')
         errors.append(f'<td>{scientific(row["error"])}</td>')
-        missing = ", ".join(f"{n} {escape(name)}" for name, n in row["missing"].items() if n)
-        if missing:
-            gaps.append(f'<div><dt>{energy} GeV</dt><dd>{missing}</dd></div>')
-    table = f'''<table class="groups energies">
-      <caption>Independent complex values compared and stated finite errors</caption>
+    return f'''<table class="groups energies">
+      <caption>Graphs with an independent second value, and stated error of the finite sum</caption>
       <thead><tr><th scope="col">Energy (GeV)</th>{"".join(head)}</tr></thead>
-      <tbody><tr><th scope="row">Compared / {w["total"]}</th>{"".join(compared)}</tr>
+      <tbody><tr><th scope="row">Graphs compared / {w["total"]}</th>{"".join(compared)}</tr>
       <tr><th scope="row">Stated finite error</th>{"".join(errors)}</tr></tbody>
       </table><p class="error-label">{words(w["errors"])}</p>'''
-    missing = ('<p><strong>Missing comparisons</strong></p><dl class="gaps">'
-               + "".join(gaps) + "</dl>") if gaps else ""
-    return table, missing
 
 
 def work_card(ch, w):
     quark = ch == "qqbar"
     title = "Quark annihilation" if quark else "Gluon fusion"
-    stages = stage("Calculated", w["calculated"], w["total"])
-    stages += stage("Second derivation agrees" if quark else "Second calculation agrees",
-                    w["agree"], w["total"])
     if quark:
         first, sub = w["first"], w["independent"]
         failed = "none failed" if first["failed"] == 0 else f'{first["failed"]} failed'
-        stages += stage("First test · events judged", first["judged"], first["events"])
-        stages += (f'<p class="stage-note">First test {escape(first["state"]).lower()} · {failed}. '
-                   f'{first["events"] - first["judged"]} events lacked precise references.</p>')
-        stages += f'<p class="notice">{escape(w["notice"])}</p>'
-        stages += stage("Independent program · graphs written", sub["written"], w["total"] - w["zero"])
-        overview = f'<p>Work has yet to begin on the other {sub["remaining"]} graphs.</p>'
-        overview += (f'<p>The original sum includes {w["total"] - w["zero"]} calculated graphs and '
-                     f'{w["zero"]} exact zeros in the incoming corrections. '
-                     'Both derivations agree at 4 earlier events.</p>')
+        second = w["second"]
+        overview = (f'<p><strong class="verdict">{escape(second["verdict"])}</strong> '
+                    f'{escape(second["rounds"])}</p>')
+        overview += "".join(f'<p>{words(second[key])}</p>'
+                            for key in ("failure", "cause", "incomplete", "later"))
         overview += f'<p>{words(w["published"])}</p>'
-        note = 'The independent column counts graphs written in the new program.'
-        caption = "Graph groups and checks"
-        gaps = ""
+        overview += stage("Independent program · final coverage", sub["written"], w["total"] - w["zero"])
+        more = comparison_table(second)
+        labels = ("Round 2", "Third calculation", "Scope")
+        more += "".join(f'<p><strong>{label}</strong> {words(text)}</p>'
+                        for label, text in zip(labels, second["notes"], strict=True))
+        more += (f'<p><strong>First test</strong> {escape(first["state"])} · '
+                 f'{first["judged"]} of {first["events"]} judged to 3 T, {failed}. '
+                 f'{first["events"] - first["judged"]} lacked precise references.</p>')
+        more += (f'<p>Both derivations agree on {w["agree"]} of {w["total"]} graphs at 4 events, '
+                 f'including {w["zero"]} exact zeros. '
+                 f'The independent program is complete. It omits {sub["remaining"]} graphs and the {w["zero"]} zeros.</p>')
+        more += group_table(title, w)
+        caption = "Later comparisons and graph groups"
+        stages = ""
     else:
-        table, gaps = energy_checks(w)
+        if w["calculated"] == w["agree"]:
+            stages = stage("Calculated · second calculation agrees", w["agree"], w["total"])
+        else:
+            stages = stage("Calculated", w["calculated"], w["total"])
+            stages += stage("Second calculation agrees", w["agree"], w["total"])
         stages += f'<p class="scope">{words(w["agreement_scope"])}</p>'
-        overview = precision_table(w) + f'<p>{words(w["summary"])}</p>' + table
+        overview = precision_table(w) + f'<p>{words(w["summary"])}</p>' + energy_checks(w)
+        overview += f'<p>{words(w["fast_summary"])}</p>'
         note = f'Of {w["listed"]} listed graphs, {w["excluded"]} vanish or belong to external legs.'
-        caption = "Missing graphs, checks and timing"
-    more = group_table(title, w) + f'<p>{note}</p>' + gaps
+        caption = "Checks, timing and test rules"
+        more = f'<p><strong>Fast program</strong> {words(w["fast"])}</p>'
+        more += group_table(title, w) + f'<p>{note}</p>'
     more += "".join(f'<p>{words(text)}</p>' for text in w["notes"])
+    stages = f"\n        {stages}" if stages else ""
     return f'''<article class="work" id="{ch}">
-        <h3>{title} <span>{CHANNELS[ch]} · {TERMS["n1"]}</span></h3>
-        {stages}
+        <h3>{title} <span>{CHANNELS[ch]} · {TERMS["n1"]}</span></h3>{stages}
         <div class="explain">{overview}
         <p><strong>Missing</strong> {words(w["missing"])}</p>
         <p><strong>Next</strong> {words(w["next"])}</p></div>
@@ -690,7 +731,7 @@ def stored(d, tools, loop):
       <th scope="col">Total</th></tr></thead><tbody>{totals}</tbody></table></div>
       <div><p><strong>Missing</strong> {words(d["missing"])}</p>
       <p><strong>Next</strong> {words(d["next"], integ)}</p>
-      {details("Integral trial and order of work", notes)}
+      {details("Direct integration and missing integrals", notes)}
       {details("One-loop timing and software updates", tool_text)}</div>
     </div>'''
 
@@ -726,6 +767,12 @@ def logbook(data, stamp):
     for day in sorted(days, reverse=True):
         when = date.fromisoformat(day)
         entries = []
+        if not visible and len(days[day]) == 1 and when.year == stamp.year:
+            entry = days[day][0]
+            if not entry.get("time") and not entry.get("period") and not recent(entry, stamp):
+                older += (f'<p class="past"><time datetime="{day}">{when.strftime("%d %b")}</time>'
+                          f'<span>{words(entry["text"])}</span></p>')
+                continue
         for e in sorted(days[day], key=sort_time, reverse=True):
             clock = e.get("time") or e.get("period", "")
             mark = '<span class="new" role="img" aria-label="Last 24 hours"></span>' if recent(e, stamp) else ""

@@ -184,7 +184,7 @@ pre{margin:12px 0;padding:16px 20px;line-height:1.45;white-space:pre-wrap;overfl
 .map thead th:last-child{border-radius:0 8px 0 0}
 .map tbody th{font-size:16px}
 .work{display:flex;flex-direction:column}
-.work h3{margin-bottom:12px}
+.work h3{margin-bottom:10px}
 .stage{display:grid;grid-template-columns:1fr auto;align-items:center;font-size:14px;margin-bottom:13px;gap:6px}
 .stage strong span{color:var(--sub)}
 .stage:not(.quiet) strong{color:var(--link)}
@@ -192,25 +192,33 @@ pre{margin:12px 0;padding:16px 20px;line-height:1.45;white-space:pre-wrap;overfl
 .stage.quiet progress{height:3px}
 .stage.quiet progress::-webkit-progress-value{background:var(--sub)}
 .stage.quiet progress::-moz-progress-bar{background:var(--sub)}
-.stage-note{font-size:13px;margin:-6px 0 13px;color:var(--warm)}
+.stage-note{font-size:13px;margin:-6px 0 9px;color:var(--warm)}
 .replacement{max-width:none}
-.notice{margin:0 0 18px}
+.verdict{color:var(--warm)}
+.explain .stage{margin:12px 0}
+.comparisons caption{text-align:left;font-weight:600;margin-bottom:4px}
+.comparisons td{white-space:nowrap}
 .breakdown{display:grid;gap:4px 22px;font-size:13px;margin:4px 0 12px;grid-template-columns:repeat(2,1fr)}
 .breakdown div{display:flex;justify-content:space-between;gap:8px;border-bottom:1px solid var(--grid);padding-block:3px}
 .breakdown dd{font-family:var(--mono);margin:0;color:var(--ink)}
 .scope,.error-label{font-size:13px;color:var(--sub)}
 .scope{margin:0 0 4px}
 .work .energies{margin:8px 0 3px}
-.energies caption{text-align:left;color:var(--ink);font-weight:560}
-.work .energies :is(th,td){padding:2px;white-space:nowrap}
-.gaps{margin:3px 0 6px;font-size:13px}
-.gaps div{display:grid;grid-template-columns:6em 1fr}
-.gaps dt{color:var(--sub)}
-.gaps dd{margin:0}
-.work .precision{margin:0 0 12px}
-.work .precision :is(th,td){padding-block:2px}
-.work details .groups{margin:0 0 14px}
-.work details .groups :is(td,th){padding-block:5px}
+.energies caption,.precision caption{text-align:left;color:var(--ink);font-weight:560}
+.work .energies :is(th,td){padding:2px;vertical-align:middle}
+.work .energies td,.work .precision td{white-space:nowrap}
+.work .precision th:first-child{width:46%}
+.work .precision th:not(:first-child){text-wrap:balance}
+.work .precision :is(th,td):last-child{padding-left:6px}
+.work .energies th:first-child{width:32%}
+.work .scope,.work .error-label,.work .stage-note{line-height:1.35}
+#underway .work details>div{line-height:1.36}
+.work .precision caption{margin-bottom:3px}
+.work .precision{margin:0 0 11px;table-layout:fixed;line-height:1.32}
+.work .precision :is(th,td){padding:2px 3px;vertical-align:middle}
+.work details .groups{margin:8px 0}
+.work details .comparisons{margin-top:0}
+.work details .groups :is(td,th){padding-block:2.5px}
 .work .groups th{line-height:1.32}
 .work td:last-child{white-space:nowrap}
 .work .groups td{font-size:13px}
@@ -218,18 +226,18 @@ progress{appearance:none;display:block;height:6px;border-radius:3px;width:100%;g
 progress::-webkit-progress-bar{background:var(--grid)}
 progress::-webkit-progress-value{background:var(--link);border-radius:3px}
 progress::-moz-progress-bar{background:var(--link)}
-.explain{margin:0 0 10px;font-size:14px;line-height:1.43}
+.explain{margin:0 0 10px;font-size:14px;line-height:1.4}
 .explain strong{margin-right:5px}
 .explain p+p{margin-top:6px}
 .work details,.stored details,.log details{border-top:1px solid var(--edge)}
-.work details{margin-top:auto}
+.pair:not(:has(details[open])) .work details{margin-top:auto}
 .groups{font-size:13px}
 .groups th{font-weight:500}
 .groups :is(th,td){padding:8px 5px}
 .stored,.daily,.log{border-top:1px solid var(--edge);padding-top:23px;margin-top:23px}
 .stored details:first-of-type{margin-top:9px}
 .stored table{margin-bottom:0}
-.stored table :is(th,td),.history :is(th,td){padding-block:7px}
+.stored table :is(th,td),.history :is(th,td){padding-block:6px}
 .stored :is(td,th):not(:first-child),.groups :is(td,th):not(:first-child){text-align:right}
 .history{table-layout:fixed}
 .history th:first-child{width:24%}
@@ -264,11 +272,18 @@ h3 .legend:not(.bar){margin-left:auto;font-size:13px;letter-spacing:0}
 
 #underway{padding-block:20px}
 #underway .map{margin-top:12px}
-#underway .map :is(th,td){padding-block:9px}
+#underway .map :is(th,td){padding-block:8px}
 #underway .pair{margin-top:18px}
 #underway :is(.stored,.daily,.log){margin-top:16px;padding-top:16px}
 #underway details{line-height:1.4}
-#underway details p+p{margin-top:6px}
+#underway details p+p{margin-top:5px}
+#underway details>div,.log details .day{font-size:13px}
+.log .past{display:grid;grid-template-columns:62px 1fr;gap:8px}
+.past time{color:var(--sub);font:13px var(--mono)}
+.log details .day{margin:0;padding-block:4px}
+.log details .day h4{font-size:13px;padding-block:3px}
+.log details .day li{grid-template-columns:52px 1fr}
+.log details .day time{padding:0}
 #underway .day li{padding-block:3px}
 #underway .history :is(th,td){padding-block:5px}
 footer{border-top:1px solid var(--edge);padding:22px 0 30px}
@@ -291,7 +306,16 @@ footer{border-top:1px solid var(--edge);padding:22px 0 30px}
   .history th:first-child{width:26%}
   .history :is(td,th){font-size:13px}
 }
+@media screen and (max-width:1230px){
+  .work .explain,.stored{font-size:13px;line-height:1.4}
+  .work .precision th:first-child{width:48%}
+  .work .scope,.work .stage-note,.work .error-label,.work .precision :is(th,td,caption),.work .energies caption{font-size:12px}
+  .work .energies th:first-child{width:31%}
+}
 @media screen and (max-width:1000px){
+  .work .precision th:first-child{width:47%}
+  .work .precision :is(th,td){padding-inline:2px}
+  .work .energies :is(th,td){font-size:12px;padding-inline:1px}
   .diary{display:block}
   .history thead th{font-size:13px}
   .day{display:grid;grid-template-columns:130px 1fr}
@@ -302,7 +326,7 @@ footer{border-top:1px solid var(--edge);padding:22px 0 30px}
 @media screen and (max-width:900px){
   body{width:92%;font-size:15px}
   .nav,nav{gap:20px}
-  .intro{grid-template-columns:auto;gap:20px}
+  .intro{grid-template-columns:auto;gap:16px;padding-block:26px}
   .intro p{font-size:16px;max-width:unset}
   aside{padding-left:15px}
   aside li{margin-top:4px}
@@ -317,7 +341,7 @@ footer{border-top:1px solid var(--edge);padding:22px 0 30px}
   .series{padding:4px 0}
   .amplitudes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:24px;border-top:1px solid var(--edge)}
   .amplitudes thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-  .amplitudes tbody{display:block;min-width:0;padding:15px 0}
+  .amplitudes tbody{display:block;min-width:0;padding:12px 0}
   .amplitudes tr{display:grid;grid-template-columns:1fr auto;align-items:baseline;gap:4px 8px}
   .amplitudes tr+tr{margin-top:6px}
   .amplitudes tr>*,.amplitudes tr:first-child>*,.amplitudes tr:last-child>*,.amplitudes tr>[rowspan]{padding:0;width:auto}
@@ -338,7 +362,6 @@ footer{border-top:1px solid var(--edge);padding:22px 0 30px}
   .pair,.stored,.calls{gap:24px}
   .stage{font-size:13px}
   .breakdown{grid-template-columns:1fr}
-  .work .energies :is(th,td){font-size:12px;padding-inline:1px}
   .groups :is(th,td){font-size:12px;padding:7px 3px}
   pre{font-size:13px;padding:13px}
 }
@@ -349,7 +372,7 @@ footer{border-top:1px solid var(--edge);padding:22px 0 30px}
   nav a{font-size:13px;padding:9px 0 12px}
   .brand{font-size:18px}
   .brand svg{width:30px}
-  .intro{padding:24px 0}
+  .intro{padding:20px 0}
   .chart{margin-top:15px}
   figcaption>div:first-child{display:grid}
   .key{gap:7px 15px;font-size:12px}
@@ -389,14 +412,19 @@ footer{border-top:1px solid var(--edge);padding:22px 0 30px}
   .history th:first-child{width:24%}
   .history th,.history thead th,.history td{font-size:12px;padding-inline:3px}
   .history th span{display:block}
-  .stored,.pair{gap:14px}
+  .stored,.pair{gap:12px}
+  .work .explain{margin-bottom:6px}
+  .work .explain .stage{margin-block:8px}
+  .work .explain p+p{margin-top:5px}
+  .work .precision :is(th,td){padding-block:1.5px}
+  .stored p+p{margin-top:5px}
   .log,.daily,.stored,.pair,.calls{margin-top:23px}
-  .stored,.diary .log,.diary .daily{padding-top:24px}
-  section{padding:25px 0}
+  #underway :is(.stored,.daily,.log){margin-top:14px;padding-top:14px}
+  section{padding:21px 0}
 }
 @media screen and (max-width:660px){
   .amplitudes{display:block}
-  .amplitudes tbody{padding:12px 0}
+  .amplitudes tbody{padding:10px 0}
   .amplitudes tr{row-gap:2px}
   .amplitudes,.amplitudes .state,.amplitudes small,.amplitudes .which{font-size:14px}
   .map td .state,.map td:last-child .state{display:grid;justify-items:center;text-align:center}
@@ -415,7 +443,7 @@ footer{border-top:1px solid var(--edge);padding:22px 0 30px}
   .key span{padding-left:2px}
   .key b{margin-inline:2px}
   .key b.max{margin-inline:5px}
-  .reading{gap:2px 7px;padding:8px 0 4px}
+  .reading{gap:2px 7px;padding:6px 0 3px}
   .chart .series{font-size:13px}
   .chart .mode{border-left:1px solid var(--edge);padding-left:7px}
   .series small{font-size:12px}
