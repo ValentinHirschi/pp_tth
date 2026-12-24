@@ -14,7 +14,7 @@ use pp_tth::two_loop_ir::full_gluon::{
 use pp_tth::two_loop_ir::{light_poles_for_flavours, light_poles_from_full};
 use serde::{Deserialize, Serialize};
 use std::collections::BTreeMap;
-use std::io::{self, BufWriter, Write};
+use std::io::{self, BufWriter, Read, Write};
 use std::path::PathBuf;
 
 #[derive(Deserialize, Default)]
@@ -95,10 +95,28 @@ struct Request {
 const ANCHOR_ROUTE: &str = "note: with an anchor, full_virtual moves scalar integrals that are stored or must first be solved at the anchor. \
 This route cannot compute a new event by itself. Leave out the anchor to compute any event directly.";
 
-fn run() -> Result<(), String> {
-    let request: Request = serde_json::from_reader(io::stdin().lock())
+/// Returns the exit code.
+fn run() -> Result<u8, String> {
+    let mut bytes = Vec::new();
+    io::stdin()
+        .lock()
+        .read_to_end(&mut bytes)
         .map_err(|e| format!("invalid input JSON: {e}"))?;
-    evaluate_request(request)
+    if let Some(text) = std::str::from_utf8(&bytes)
+        .ok()
+        .filter(|t| pp_tth::live::wants_digits(t))
+    {
+        let (answer, reached) = pp_tth::live::with_digits(text)?;
+        writeln!(io::stdout().lock(), "{answer}").map_err(|e| e.to_string())?;
+        if reached {
+            return Ok(0);
+        }
+        eprintln!("the digits asked for were not reached, see status and digits.limited_by");
+        return Ok(pp_tth::live::DIGITS_NOT_REACHED);
+    }
+    let request: Request = serde_json::from_reader(bytes.as_slice())
+        .map_err(|e| format!("invalid input JSON: {e}"))?;
+    evaluate_request(request).map(|()| 0)
 }
 
 fn evaluate_request(request: Request) -> Result<(), String> {
@@ -426,6 +444,9 @@ fn main() -> std::process::ExitCode {
                 "Set boundary_cache to persist scalar sources.\n",
                 "full_virtual computes any event directly, without stored integrals, for n_light 0 to 5 and last_epsilon_power 0 or 1 (default 0). ",
                 "An event without a reliable answer stops the batch with a reason.\n",
+                "digits=N (1 to 130) asks for N correct digits of full_virtual (then also last_epsilon_power 2), one_loop_squared or ",
+                "light_squared_double_virtual, both through epsilon^0. Momenta, masses and scale can then be decimal strings or fractions of ",
+                "any length, and a point can be an event line NL1v1. Exit code 4: digits not reached. See oneloop_live/README.md.\n",
                 "With anchor (five external momenta) full_virtual uses the older route, which needs integrals stored or solved at the anchor ",
                 "and cannot compute a new event by itself; it requires n_light = 5. ",
                 "It accepts last_epsilon_power (−2 to +2, default 0), source_digits (native default 12, published default 6), ",
@@ -452,6 +473,9 @@ fn main() -> std::process::ExitCode {
         });
         return match status {
             Ok(code) if code.success() => std::process::ExitCode::SUCCESS,
+            Ok(code) if code.code() == Some(i32::from(pp_tth::live::DIGITS_NOT_REACHED)) => {
+                std::process::ExitCode::from(pp_tth::live::DIGITS_NOT_REACHED)
+            }
             Ok(_) => std::process::ExitCode::FAILURE,
             Err(e) => {
                 eprintln!("{e}");
@@ -460,7 +484,7 @@ fn main() -> std::process::ExitCode {
         };
     }
     match run() {
-        Ok(()) => std::process::ExitCode::SUCCESS,
+        Ok(code) => std::process::ExitCode::from(code),
         Err(e) => {
             eprintln!("{e}");
             std::process::ExitCode::FAILURE

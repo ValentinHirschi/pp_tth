@@ -1,4 +1,5 @@
 //! `full_virtual` at any event, without an anchor and without stored integrals: the crate `oneloop_live`.
+//! With `digits` in the request also the square of the one-loop amplitude and the n_l^2 double virtual.
 use crate::families::Channel;
 use oneloop_live::api::{self, OneLoop, Request, Setting};
 use serde_json::Value;
@@ -66,4 +67,33 @@ pub fn full_virtual(
     oneloop_live::output::event(&request, &result, false, start.elapsed().as_secs_f64())
         .write(&mut text);
     serde_json::from_str(&text).map_err(|e| e.to_string())
+}
+
+/// Exit code of the program when an event was evaluated but does not have the digits asked for.
+pub const DIGITS_NOT_REACHED: u8 = oneloop_live::ask::NOT_REACHED as u8;
+
+/// Whether a request is for `with_digits`: it asks for digits, or for a contribution that exists only there.
+pub fn wants_digits(request: &str) -> bool {
+    oneloop_live::ask::is_mine(request)
+}
+
+/// Answers a JSON request with `digits`: a JSON array with one object per event, and whether all digits asked for were
+/// reached. An event without a reliable answer stops the batch with the reason.
+pub fn with_digits(request: &str) -> Result<(String, bool), String> {
+    use oneloop_live::{ask, json::Json};
+    if !Json::parse(request)?.get("contribution").is_some_and(|c| c.text().is_some()) {
+        return Err("digits needs a contribution: full_virtual, one_loop_squared or light_squared_double_virtual".into());
+    }
+    let mut refused = None;
+    let (objects, code) = ask::run(request, None, false, |i, _, answer| {
+        if let (Err(e), None) = (answer, &refused) {
+            refused = Some(format!("point {}: {e}", i + 1));
+        }
+    })?;
+    if let Some(reason) = refused {
+        return Err(reason);
+    }
+    let mut text = String::new();
+    Json::List(objects).write(&mut text);
+    Ok((text, code != ask::NOT_REACHED))
 }

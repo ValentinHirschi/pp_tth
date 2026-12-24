@@ -71,8 +71,8 @@ impl<const N: usize> Fl<N> {
         }
         Fl { m, e, neg }
     }
-    #[inline] pub fn add_s(&self, o: &Self, flip: bool) -> Self { if N == 2 { self.add2(o, flip) } else if N <= 4 { self.add_gen::<6>(o, flip) } else { self.add_gen::<BUF>(o, flip) } }
-    #[inline] pub fn mul_r(&self, o: &Self) -> Self { if N == 2 { self.mul2(o) } else if N <= 4 { self.mul_gen::<8>(o) } else { self.mul_gen::<BUF>(o) } }
+    #[inline] pub fn add_s(&self, o: &Self, flip: bool) -> Self { if N == 2 { self.add2(o, flip) } else if N <= 4 { self.add_gen::<6>(o, flip) } else if N <= 8 { self.add_gen::<10>(o, flip) } else { self.add_gen::<BUF>(o, flip) } }
+    #[inline] pub fn mul_r(&self, o: &Self) -> Self { if N == 2 { self.mul2(o) } else if N <= 4 { self.mul_gen::<8>(o) } else if N <= 8 { self.mul_gen::<16>(o) } else { self.mul_gen::<BUF>(o) } }
     #[inline(always)] fn wide(&self) -> u128 { (self.m[1] as u128) << 64 | self.m[0] as u128 }
     /// two limbs from 128 bits, rounded with the guard limb
     #[inline(always)] fn narrow(w: u128, mut e: i64, neg: bool, guard: u64) -> Self {
@@ -281,6 +281,13 @@ impl<const N: usize> Fl<N> {
         let mut m = [0u64; M]; let k = N.min(M); for i in 0..k { m[M - 1 - i] = self.m[N - 1 - i]; }
         Fl { m, e: self.e, neg: self.neg }
     }
+    /// The same, rounded to nearest.
+    pub fn round<const M: usize>(&self) -> Fl<M> {
+        let r = self.cast::<M>();
+        if self.is_zero() || M >= N { r } else { Fl::<M>::round_from(r.m, r.e, r.neg, self.m[N - 1 - M]) }
+    }
+    /// The integer part as decimal digits.
+    pub fn integer_digits(&self) -> String { self.trunc_digits() }
 }
 impl<const N: usize> Add for Fl<N> { type Output = Self; #[inline] fn add(self, o: Self) -> Self { self.add_s(&o, false) } }
 impl<const N: usize> Sub for Fl<N> { type Output = Self; #[inline] fn sub(self, o: Self) -> Self { self.add_s(&o, true) } }

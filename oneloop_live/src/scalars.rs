@@ -7,7 +7,7 @@
 //! Taylor series carry them along the negative imaginary axis, which has no singular point, down to x = 0.
 //! There the solution splits into powers x^n and x^(n-e), x^(n+1/2-e), possibly with ln x;
 //! the integral in dimensional regularisation is the constant of the first kind.
-use crate::num::{exp_e, gamma_series, solve, Eps, Real, C};
+use crate::num::{cut, exp_e, gamma_series_with, solve, Constants, Eps, Real, C};
 use std::collections::HashMap;
 
 /// Set of external momenta as bits: 0, 1 the beams, 2 top, 3 antitop, 4 Higgs. All count as incoming.
@@ -56,9 +56,28 @@ impl Plan {
 
 /// Settings of the path; two different ones give two independent roundings and truncations.
 #[derive(Clone, Copy, Debug)]
-pub struct Path { pub start: f64, pub end: f64, pub extra_steps: usize, pub extra_terms: usize }
-pub const PATH_A: Path = Path { start: 2.0, end: 0.5, extra_steps: 0, extra_terms: 6 };
-pub const PATH_B: Path = Path { start: 2.7, end: 0.41, extra_steps: 2, extra_terms: 10 };
+pub struct Path {
+    pub start: f64, pub end: f64, pub extra_steps: usize, pub extra_terms: usize,
+    /// Everything in the evaluation that is not kinematics is determined in a second way: constants from series, logarithms split.
+    pub second: bool,
+    /// Limits inside the solution follow the number type instead of double precision.
+    pub strict: bool,
+    /// For tests: number of a constant that is cut to double precision, see `Cut`.
+    pub cut: Cut,
+}
+/// Constants that a test can cut to double precision.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Default)]
+pub enum Cut { #[default] None, Pi, Zeta3, Zeta5, Scale, Measure, Counterterm, Dipole, Polarisation, Unit, Light }
+impl Path {
+    pub fn constants<T: Real>(&self) -> Constants<T> {
+        if self.second { return Constants::series(); }
+        let mut c = Constants::<T>::literal();
+        match self.cut { Cut::Pi => c.pi = cut(c.pi), Cut::Zeta3 => c.zeta3 = cut(c.zeta3), Cut::Zeta5 => c.zeta5 = cut(c.zeta5), _ => {} }
+        c
+    }
+}
+pub const PATH_A: Path = Path { start: 2.0, end: 0.5, extra_steps: 0, extra_terms: 6, second: false, strict: false, cut: Cut::None };
+pub const PATH_B: Path = Path { start: 2.7, end: 0.41, extra_steps: 2, extra_terms: 10, second: false, strict: false, cut: Cut::None };
 
 /// Geometry of one integral.
 #[derive(Clone, Debug)]
@@ -107,11 +126,11 @@ fn geometry<T: Real>(n: &Node, inv: &[T; 32]) -> Result<Geometry<T>, String> {
 fn sum<T: Real, const L: usize>(a: &[Eps<T, L>]) -> Eps<T, L> { a.iter().rev().fold(Eps::ZERO, |s, v| s + *v) }
 
 /// Coefficients at x -> infinity in t = x/x0, summed at t = 1.
-fn start<T: Real, const L: usize>(plan: &Plan, geo: &[Geometry<T>], y0: T, terms: usize, dim: i64) -> Vec<Eps<T, L>> {
+fn start<T: Real, const L: usize>(plan: &Plan, geo: &[Geometry<T>], y0: T, terms: usize, dim: i64, k: &Constants<T>) -> Vec<Eps<T, L>> {
     let x0 = C::new(T::ZERO, -y0);
     let inv = x0.recip();
-    let log = C::new(y0.ln(), -T::pi().half());
-    let gam = gamma_series::<T>(L);
+    let log = C::new(y0.ln(), -k.pi.half());
+    let gam = gamma_series_with::<T>(L, k);
     let mut vac = Eps::<T, L>::ZERO;
     vac.0[1..].copy_from_slice(&gam[..L - 1]); // Gamma(1+e)/e
     let mut vac = vac.mul_pow(&exp_e(-log, L)); // Gamma(-1-dim+e) x0^(1+dim-e)
@@ -172,8 +191,9 @@ const LOW: i64 = -2;
 /// Coefficients at x = 0 in t = x/xm: [kind][n - LOW]; kinds t^n, t^(n-e), t^(n+1/2-e), and the last two times ln t.
 type Local<T, const L: usize> = [Vec<Eps<T, L>>; 5];
 
-fn finish<T: Real, const L: usize>(plan: &Plan, geo: &[Geometry<T>], val: &[Eps<T, L>], ym: T, terms: usize, dim: i64) -> Result<Vec<Eps<T, L>>, String> {
+fn finish<T: Real, const L: usize>(plan: &Plan, geo: &[Geometry<T>], val: &[Eps<T, L>], ym: T, terms: usize, dim: i64, strict: bool) -> Result<Vec<Eps<T, L>>, String> {
     let inv = C::new(T::ZERO, -ym).recip();
+    let vanish = if strict { 0.5f64.powi(T::BITS as i32 / 3).min(1e-12) } else { 1e-12 };
     let len = terms + 8;
     let mut all: Vec<Local<T, L>> = Vec::with_capacity(plan.nodes.len());
     for (id, (node, g)) in plan.nodes.iter().zip(geo).enumerate() {
@@ -216,7 +236,7 @@ fn finish<T: Real, const L: usize>(plan: &Plan, geo: &[Geometry<T>], val: &[Eps<
                         s = s + sl;
                         let t = sl.lin(l0, l1);
                         if twice == 0 {
-                            if t.0.iter().any(|c| c.abs_f64() > 1e-12) { return Err("squared logarithm at the end point".into()); }
+                            if t.0.iter().any(|c| c.abs_f64() > vanish) { return Err("squared logarithm at the end point".into()); }
                             a[j][m] = s;
                             free = Some((kind, m));
                         } else {
@@ -314,11 +334,11 @@ pub fn evaluate_with<T: Real, const L: usize>(plan: &Plan, inv: &[T; 32], path: 
 fn solve_system<T: Real, const L: usize>(plan: &Plan, geo: &[Geometry<T>], (lo, hi): (f64, f64), path: Path, dim: i64) -> Result<(Vec<Eps<T, L>>, usize), String> {
     let (ya, yb) = (hi * path.start, lo * path.end);
     let terms = T::BITS as usize + path.extra_terms;
-    let mut val = start::<T, L>(plan, geo, T::from_f64(ya), terms, dim);
+    let mut val = start::<T, L>(plan, geo, T::from_f64(ya), terms, dim, &path.constants());
     let steps = (ya / yb).log2().ceil() as usize + path.extra_steps;
     let ys: Vec<f64> = (0..=steps).map(|i| if i == steps { yb } else { ya * (yb / ya).powf(i as f64 / steps as f64) }).collect();
     for w in ys.windows(2) { step(plan, geo, &mut val, T::from_f64(w[0]), T::from_f64(w[1]), terms, dim); }
-    Ok((finish(plan, geo, &val, T::from_f64(yb), terms, dim)?, steps))
+    Ok((finish(plan, geo, &val, T::from_f64(yb), terms, dim, path.strict)?, steps))
 }
 
 /// Two dimensions more: ((N-3)/2 - j + e) J_N(j) = - x* J_N(j-1) - sum g_i J_{N-1,i}(j-1).

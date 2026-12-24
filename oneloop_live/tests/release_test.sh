@@ -41,6 +41,16 @@ for channel in qqbar gg; do
     echo "a number changed on purpose is noticed: $(grep -c WRONG "$work/$channel.spoiled") rows wrong"
 done
 
+echo "== 20 digits asked for"
+for channel in qqbar gg; do
+    "$program" --digits 20 --summed < "$data/$channel.request.json" > "$work/$channel.digits.json" 2> "$work/$channel.digits.err"
+    code=$?
+    [ $code -eq 0 ] || fail "$channel with digits: exit code $code" "$work/$channel.digits.err"
+    # The doubles beside the long numbers pass the same check.
+    "$checker" "$data/$channel.request.json" "$work/$channel.digits.json" "$data/$channel.expected.json" > "$work/$channel.digits.check" || fail "$channel with digits: wrong result" "$work/$channel.digits.check"
+    echo "ok    $channel: $(grep -o '"requested_digits":20,"reached_digits":[0-9]*,"limited_by"' "$work/$channel.digits.json")"
+done
+
 echo "== events without an answer"
 for bad in impossible planar; do
     "$program" < "$data/$bad.request.json" > "$work/$bad.json" 2> "$work/$bad.err"

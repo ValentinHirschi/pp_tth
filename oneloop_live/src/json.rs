@@ -6,11 +6,15 @@ pub enum Json { Null, Bool(bool), Number(f64), Text(String), List(Vec<Json>), Ob
 
 impl Json {
     pub fn parse(s: &str) -> Result<Json, String> {
-        let mut p = Parser { s: s.as_bytes(), i: 0, depth: 0 };
+        Self::parse_exact(s).map(|x| x.0)
+    }
+    /// Also returns the first number that has more digits than a double can hold.
+    pub fn parse_exact(s: &str) -> Result<(Json, Option<String>), String> {
+        let mut p = Parser { s: s.as_bytes(), i: 0, depth: 0, long: None };
         let v = p.value()?;
         p.space();
         if p.i < p.s.len() { return Err(format!("text after the end of the JSON value at byte {}", p.i)); }
-        Ok(v)
+        Ok((v, p.long))
     }
     pub fn get(&self, key: &str) -> Option<&Json> { if let Json::Object(o) = self { o.iter().find(|(k, _)| k == key).map(|(_, v)| v) } else { None } }
     pub fn number(&self) -> Option<f64> { if let Json::Number(x) = self { Some(*x) } else { None } }
@@ -33,7 +37,7 @@ impl Json {
     }
 }
 
-struct Parser<'a> { s: &'a [u8], i: usize, depth: usize }
+struct Parser<'a> { s: &'a [u8], i: usize, depth: usize, long: Option<String> }
 impl Parser<'_> {
     fn space(&mut self) { while self.i < self.s.len() && self.s[self.i].is_ascii_whitespace() { self.i += 1; } }
     fn fail<X>(&self, what: &str) -> Result<X, String> { Err(format!("{what} at byte {}", self.i)) }
@@ -79,6 +83,9 @@ impl Parser<'_> {
             Some(_) => {
                 let a = self.i;
                 while self.i < self.s.len() && matches!(self.s[self.i], b'0'..=b'9' | b'+' | b'-' | b'.' | b'e' | b'E') { self.i += 1; }
+                let t = String::from_utf8_lossy(&self.s[a..self.i]).into_owned();
+                let man = t.split(['e', 'E']).next().unwrap_or("").trim_start_matches(['-', '+', '0', '.']);
+                if man.bytes().filter(|c| c.is_ascii_digit()).count() > 17 && self.long.is_none() { self.long = Some(t); }
                 match std::str::from_utf8(&self.s[a..self.i]).ok().and_then(|t| t.parse::<f64>().ok()) { Some(x) if x.is_finite() => Ok(Json::Number(x)), _ => { self.i = a; self.fail("not a value") } }
             }
         };

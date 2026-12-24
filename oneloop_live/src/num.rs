@@ -1,4 +1,4 @@
-//! Number types: double-double (about 32 digits), fixed 256-bit floats, complex numbers.
+//! Number types: double-double (about 32 digits), fixed floats of 256, 384, 512 and 768 bits, complex numbers.
 use crate::fl::Fl;
 use std::fmt::Debug;
 use std::ops::*;
@@ -58,9 +58,22 @@ pub trait Real:
         for _ in 0..4 { let e = y.exp(); y += (self - e) / (self + e) * Self::int(2); }
         y
     }
+    /// The nearest number of this type to a 768-bit number, and back without loss.
+    fn from_wide(w: &Wide) -> Self;
+    fn wide(self) -> Wide;
     fn pi() -> Self { Self::parse("3.14159265358979323846264338327950288419716939937510582097494459230781640628620899862803").unwrap() }
     fn zeta3() -> Self { Self::parse("1.20205690315959428539973816151144999076498629234049888179227155534183820578631309").unwrap() }
+    fn zeta5() -> Self { Self::parse("1.03692775514336992633136548645703416805708091950191281197419267790380358978628").unwrap() }
 }
+
+/// The longest type; decimal input and output pass through it.
+pub type Wide = Fl<12>;
+/// Decimals of the literals below. They are the source of the constants for more than 256 bits; the shorter ones in the trait
+/// (pi 86, zeta(3) 80, zeta(5) 77 decimals) are longer than the types that read them. Every literal is compared with a series, see `Constants`.
+pub const LITERAL_DECIMALS: usize = 250;
+const PI_LONG: &str = "3.1415926535897932384626433832795028841971693993751058209749445923078164062862089986280348253421170679821480865132823066470938446095505822317253594081284811174502841027019385211055596446229489549303819644288109756659334461284756482337867831652712019091";
+const ZETA3_LONG: &str = "1.2020569031595942853997381615114499907649862923404988817922715553418382057863130901864558736093352581461991577952607194184919959986732832137763968372079001614539417829493600667191915755222424942439615639096641032911590957809655146512799184051057152560";
+const ZETA5_LONG: &str = "1.0369277551433699263313654864570341680570809195019128119741926779038035897862814845600431065571333363796203414665566090428009617791559708418351107218008764486628633718035359836396236512888898133527677523982750320224368457664446659581159939179777450392";
 
 impl Real for f64 {
     const BITS: u32 = 52;
@@ -69,6 +82,8 @@ impl Real for f64 {
     fn to_f64(self) -> f64 { self }
     fn sqrt(self) -> f64 { f64::sqrt(self) }
     fn mul_pow2(self, k: i32) -> f64 { self * 2f64.powi(k) }
+    fn from_wide(w: &Wide) -> f64 { w.to_f64() }
+    fn wide(self) -> Wide { Fl::from_f64_any(self) }
 }
 
 /// Unevaluated sum of two doubles.
@@ -139,6 +154,8 @@ impl Real for Dd {
     }
     #[inline]
     fn mul_pow2(self, k: i32) -> Dd { let f = 2f64.powi(k); Dd(self.0 * f, self.1 * f) }
+    fn from_wide(w: &Wide) -> Dd { let a = w.to_f64(); quick(a, (*w - Fl::from_f64_any(a)).to_f64()) }
+    fn wide(self) -> Wide { Wide::from_f64_any(self.0) + Wide::from_f64_any(self.1) }
 }
 
 /// 256-bit floating point.
@@ -153,7 +170,68 @@ impl Real for Q256 {
     fn mul_pow2(self, k: i32) -> Self { self.shl(k as i64) }
     fn abs(self) -> Self { Fl::abs(self) }
     fn is_zero(self) -> bool { Fl::is_zero(&self) }
+    fn from_wide(w: &Wide) -> Self { w.round() }
+    fn wide(self) -> Wide { self.cast() }
 }
+/// Longer types, for more digits than 256 bits give and for tests of the rounding of shorter ones.
+macro_rules! long_type { ($n:literal, $bits:literal) => {
+    impl PartialEq for Fl<$n> { fn eq(&self, o: &Self) -> bool { (*self - *o).is_zero() } }
+    impl Real for Fl<$n> {
+        const BITS: u32 = $bits;
+        const ZERO: Self = Fl::<$n>::ZERO;
+        fn from_f64(v: f64) -> Self { Fl::from_f64_any(v) }
+        fn to_f64(self) -> f64 { Fl::to_f64(&self) }
+        fn sqrt(self) -> Self { if self.is_pos() { Fl::sqrt(&self) } else { Self::ZERO } }
+        fn mul_pow2(self, k: i32) -> Self { self.shl(k as i64) }
+        fn abs(self) -> Self { Fl::abs(self) }
+        fn is_zero(self) -> bool { Fl::is_zero(&self) }
+        fn from_wide(w: &Wide) -> Self { w.round() }
+        fn wide(self) -> Wide { self.cast() }
+        fn pi() -> Self { <Self as Real>::parse(PI_LONG).unwrap() }
+        fn zeta3() -> Self { <Self as Real>::parse(ZETA3_LONG).unwrap() }
+        fn zeta5() -> Self { <Self as Real>::parse(ZETA5_LONG).unwrap() }
+    }
+} }
+long_type!(6, 376);
+long_type!(8, 504);
+long_type!(12, 760);
+
+/// The transcendental constants of the program, from the literals or from series that share nothing with them.
+#[derive(Clone, Copy, Debug)]
+pub struct Constants<T> { pub pi: T, pub zeta3: T, pub zeta5: T }
+impl<T: Real> Constants<T> {
+    pub fn literal() -> Self { Constants { pi: T::pi(), zeta3: T::zeta3(), zeta5: T::zeta5() } }
+    /// Machin: pi = 16 atan(1/5) - 4 atan(1/239). With c_k = (-1)^(k-1) / (k^3 binomial(2k, k)):
+    /// zeta(3) = 5/2 sum c_k (Apery), zeta(5) = 2 sum c_k / k^2 - 5/2 sum c_k sum_{j<k} 1/j^2 (Koecher).
+    pub fn series() -> Self {
+        let small = 0.5f64.powi(T::BITS as i32 + 8);
+        let atan = |n: i64| {
+            let (q, mut p, mut s, mut k) = (T::int(n * n).recip(), T::int(n).recip(), T::ZERO, 0i64);
+            while p.to_f64() > small { let t = p / T::int(2 * k + 1); s = if k % 2 == 0 { s + t } else { s - t }; p *= q; k += 1; }
+            s
+        };
+        let (mut b, mut h, mut z3, mut a5, mut b5, mut k) = (T::one(), T::ZERO, T::ZERO, T::ZERO, T::ZERO, 1i64);
+        loop {
+            // b = 1 / binomial(2k, k)
+            b = b * T::ratio(k, 2 * (2 * k - 1));
+            let i2 = T::ratio(1, k * k);
+            let mut c = b * i2 / T::int(k);
+            if c.to_f64() < small { break; }
+            if k % 2 == 0 { c = -c; }
+            z3 += c;
+            a5 += c * i2;
+            b5 += c * h;
+            h += i2;
+            k += 1;
+        }
+        let f = T::ratio(5, 2);
+        Constants { pi: atan(5) * T::int(16) - atan(239) * T::int(4), zeta3: z3 * f, zeta5: a5 * T::int(2) - b5 * f }
+    }
+    /// Largest relative difference of two sets.
+    pub fn miss(&self, o: &Self) -> f64 { [(self.pi, o.pi), (self.zeta3, o.zeta3), (self.zeta5, o.zeta5)].iter().map(|(a, b)| ((*a - *b) / *b).to_f64().abs()).fold(0.0, f64::max) }
+}
+/// A number that lost everything beyond double precision; for planted faults.
+pub fn cut<T: Real>(x: T) -> T { T::from_f64(x.to_f64()) }
 
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub struct C<T> { pub re: T, pub im: T }
@@ -228,10 +306,10 @@ pub fn exp_e<T: Real>(l: C<T>, n: usize) -> Vec<C<T>> {
 }
 
 /// Coefficients of exp(gamma e) Gamma(1+e), up to six terms.
-pub fn gamma_series<T: Real>(n: usize) -> Vec<C<T>> {
-    let pi2 = T::pi() * T::pi();
-    let z = [T::ZERO, T::ZERO, pi2 / T::int(6), T::zeta3(), pi2 * pi2 / T::int(90),
-        T::parse("1.03692775514336992633136548645703416805708091950191281197419267790380358978628").unwrap()];
+pub fn gamma_series<T: Real>(n: usize) -> Vec<C<T>> { gamma_series_with(n, &Constants::literal()) }
+pub fn gamma_series_with<T: Real>(n: usize, c: &Constants<T>) -> Vec<C<T>> {
+    let pi2 = c.pi * c.pi;
+    let z = [T::ZERO, T::ZERO, pi2 / T::int(6), c.zeta3, pi2 * pi2 / T::int(90), c.zeta5];
     // log = sum_k (-1)^k zeta(k) e^k / k
     let mut r = vec![T::one()];
     for m in 1..n {

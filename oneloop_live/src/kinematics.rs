@@ -103,9 +103,16 @@ impl<T: Real> Event<T> {
     /// The event p + shift; the shift may be far below the last digit of p.
     pub fn moved(channel: Channel, p: &[[f64; 4]; 5], shift: &[[f64; 4]; 5], mt: f64, mh: f64, rotated: bool) -> Result<Self, String> {
         if p.iter().flatten().any(|x| !x.is_finite()) || !(mt.is_finite() && mt > 0.0 && mh.is_finite() && mh > 0.0) { return Err("momenta and masses must be finite, masses positive".into()); }
-        let unit = T::from_f64(mt).recip();
-        let h2 = { let h = T::from_f64(mh) * unit; h * h };
-        let vec = |i: usize| -> [T; 4] { std::array::from_fn(|m| (T::from_f64(p[i][m]) + T::from_f64(shift[i][m])) * unit) };
+        let q: [[T; 4]; 5] = std::array::from_fn(|i| std::array::from_fn(|m| T::from_f64(p[i][m]) + T::from_f64(shift[i][m])));
+        Self::build(channel, &q, p, T::from_f64(mt), T::from_f64(mh), rotated, false)
+    }
+
+    /// The same for an event in the working type. `p`: the momenta again, as doubles, for the test of the shells.
+    pub fn build(channel: Channel, q: &[[T; 4]; 5], p: &[[f64; 4]; 5], mass: T, higgs: T, rotated: bool, cut_unit: bool) -> Result<Self, String> {
+        let mt = mass.to_f64();
+        let unit = if cut_unit { crate::num::cut(mass.recip()) } else { mass.recip() };
+        let h2 = { let h = higgs * unit; h * h };
+        let vec = |i: usize| -> [T; 4] { std::array::from_fn(|m| q[i][m] * unit) };
         let shell = |i: usize, m2: T| { let mut v = vec(i); v[0] = (v[1] * v[1] + v[2] * v[2] + v[3] * v[3] + m2).sqrt(); v };
         let (a, b, t, tb) = (shell(0, T::ZERO), shell(1, T::ZERO), shell(2, T::one()), shell(3, T::one()));
         let add = |x: &[T; 4], y: &[T; 4]| -> [T; 4] { std::array::from_fn(|m| x[m] + y[m]) };

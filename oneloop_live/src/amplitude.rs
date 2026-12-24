@@ -1,9 +1,9 @@
 //! Sum of all diagrams, renormalisation and subtraction of the infrared poles.
 use crate::diagrams::{build, Current, Diagram, Kind, Leg, Process, COLOUR_UNIT};
 use crate::kinematics::{mdot, Channel, Event};
-use crate::num::{exp_e, gamma_series, Eps, Real, C};
+use crate::num::{cut, exp_e, gamma_series_with, Eps, Real, C};
 use crate::numerators::Externals;
-use crate::scalars::{evaluate_with, Path, Scalars};
+use crate::scalars::{evaluate_with, Cut, Path, Scalars};
 use crate::tensors::{moments, weights, Moments};
 use std::sync::OnceLock;
 
@@ -44,7 +44,7 @@ pub struct Way { pub path: Path, pub rotated: bool, pub last_line: bool }
 pub type Colours<X> = [X; 3];
 
 /// All integrals of an event. They do not depend on helicities or polarisations.
-pub struct Loops<T, const L: usize> { pub event: Event<T>, pub scalars: Scalars<T, L>, pub moments: Vec<Moments<T, L>>, weights: Vec<Vec<Eps<T, L>>>, pub fault: Fault, pub last_line: bool }
+pub struct Loops<T, const L: usize> { pub event: Event<T>, pub scalars: Scalars<T, L>, pub moments: Vec<Moments<T, L>>, weights: Vec<Vec<Eps<T, L>>>, pub fault: Fault, pub last_line: bool, pub path: Path }
 
 /// Amplitudes in units of the top mass, without the factor 1/(16 pi^2), at mu = m_t.
 pub struct Bare<T, const L: usize> {
@@ -64,6 +64,7 @@ pub struct Bare<T, const L: usize> {
     pub smallest_gram: f64,
     pub smallest_xs: f64,
     pub fault: Fault,
+    pub path: Path,
 }
 
 fn colour<T: Real>(c: (i64, i64)) -> C<T> { C::new(T::ratio(c.0, COLOUR_UNIT), T::ratio(c.1, COLOUR_UNIT)) }
@@ -87,7 +88,7 @@ pub fn loops<T: Real, const L: usize>(ev: Event<T>, way: Way, fault: Fault) -> R
     if let Fault::Integral(i, r) = fault { let v = &mut scalars.value[i][0]; *v = v.scale(T::from_f64(1.0 + r)); }
     let moments = moments(plan, &ev, &scalars, way.last_line)?;
     let weights = plan.routed.iter().zip(&moments).map(|(r, m)| weights(m, r.lines.len(), r.rank)).collect();
-    Ok(Loops { event: ev, scalars, moments, weights, fault, last_line: way.last_line })
+    Ok(Loops { event: ev, scalars, moments, weights, fault, last_line: way.last_line, path: way.path })
 }
 
 /// The product of the two beam vertices, the gluon and the sign of the release for q qbar, as a power of i.
@@ -148,7 +149,7 @@ pub fn sum_diagrams<T: Real, const L: usize>(ev: &Event<T>, l: &Loops<T, L>) -> 
             for k in 0..3 { let c = colour::<T>(c[k]).mul_i(sign); born[h][k] += b * c; insertion[h][k] += m * c; }
         }
     }
-    Bare { born, insertion, rest, light, four, triangles, bubbles, smallest_gram: l.scalars.smallest_gram, smallest_xs: l.scalars.smallest_xs, event: ev.clone(), fault }
+    Bare { born, insertion, rest, light, four, triangles, bubbles, smallest_gram: l.scalars.smallest_gram, smallest_xs: l.scalars.smallest_xs, event: ev.clone(), fault, path: l.path }
 }
 
 /// Sum over all loop gluons of all q qbar diagrams with K^mu K^nu instead of the propagator, per helicity and colour,
@@ -196,18 +197,18 @@ pub struct Parts<T, const L: usize> {
 }
 
 /// Weights of the colour dipoles 12, 13, 14, 23, 24, 34 (Becher and Neubert, arXiv:0904.1021, eq. 10).
-pub(crate) fn dipoles<T: Real>(ev: &Event<T>, l_mu: T) -> [C<T>; 6] {
+pub(crate) fn dipoles<T: Real>(ev: &Event<T>, l_mu: T, pi: T, cut_log: bool) -> [C<T>; 6] {
     let leg = |i: usize| &ev.sum[1usize << i];
     let two = |i: usize, j: usize| mdot(leg(i), leg(j)).abs().mul_pow2(1);
-    let mixed = |i, j| C::real(l_mu.half() - two(i, j).ln());
+    let mixed = |i, j| { let l = two(i, j).ln(); C::real(l_mu.half() - if cut_log { cut(l) } else { l }) };
     // w - 1 = (p3 - p4)^2 (-1/2); the difference keeps its digits near the threshold.
     let d: [T; 4] = std::array::from_fn(|m| leg(2)[m] - leg(3)[m]);
     let w1 = -mdot(&d, &d).half();
     let sinh = (w1 * (w1 + T::int(2))).sqrt();
     let w = w1 + T::one();
     let eta = (w + sinh).ln();
-    let cusp = C::new(-(eta * w / sinh), T::pi() * w / sinh);
-    [C::new(l_mu - two(0, 1).ln(), T::pi()), mixed(0, 2), mixed(0, 3), mixed(1, 2), mixed(1, 3), cusp]
+    let cusp = C::new(-(eta * w / sinh), pi * w / sinh);
+    [C::new(l_mu - two(0, 1).ln(), pi), mixed(0, 2), mixed(0, 3), mixed(1, 2), mixed(1, 3), cusp]
 }
 
 fn infrared<T: Real>(channel: Channel, b: &Colours<C<T>>, w: &[C<T>; 6], n_light: i64) -> Colours<[C<T>; 2]> {
@@ -244,14 +245,15 @@ pub struct Counterterms<T, const L: usize> {
     /// Both cancel for g g.
     pub heavy: Eps<T, L>,
 }
-pub fn counterterms<T: Real, const L: usize>(channel: Channel, l_mu: T, fault: Fault) -> Counterterms<T, L> {
+pub fn counterterms<T: Real, const L: usize>(channel: Channel, l_mu: T, fault: Fault, path: &Path) -> Counterterms<T, L> {
     // A = exp(gamma e) Gamma(1+e) (mu^2/m^2)^e
-    let a: Vec<T> = { let g = gamma_series::<T>(L); let e = exp_e(C::real(l_mu), L); (0..L).map(|n| (0..=n).fold(T::ZERO, |s, j| s + g[j].re * e[n - j].re)).collect() };
+    let a: Vec<T> = { let g = gamma_series_with::<T>(L, &path.constants()); let e = exp_e(C::real(l_mu), L); (0..L).map(|n| (0..=n).fold(T::ZERO, |s, j| s + g[j].re * e[n - j].re)).collect() };
     let mut r = Counterterms { mass: Eps::ZERO, field: Eps::ZERO, heavy: Eps::ZERO };
     for k in 0..L - 1 {
         // -4/3 A (3 - 2e) / (e (1 - 2e)), with (3 - 2e)/(1 - 2e) = 3 + 4e + 8e^2 + ...
         let c = |j: usize| if j == 0 { T::int(3) } else { T::int(1 << (j + 1)) };
-        let mass = C::real((0..=k).fold(T::ZERO, |s, j| s + c(j) * a[k - j]) * T::ratio(-4, 3));
+        let four = if path.cut == Cut::Counterterm { cut(T::ratio(-4, 3)) } else { T::ratio(-4, 3) };
+        let mass = C::real((0..=k).fold(T::ZERO, |s, j| s + c(j) * a[k - j]) * four);
         if !(k > 0 && fault == Fault::Counterterm(0)) { r.mass.0[k + 1] = mass; }
         if !(k > 0 && fault == Fault::Counterterm(1)) { r.field.0[k + 1] = mass; }
         if channel == Channel::Qqbar && !(k > 0 && fault == Fault::Counterterm(2)) { r.heavy.0[k + 1] = C::real(a[k] * T::ratio(2, 3)); }
@@ -259,20 +261,39 @@ pub fn counterterms<T: Real, const L: usize>(channel: Channel, l_mu: T, fault: F
     r
 }
 
+/// Top mass, ln(mu^2/m^2) and 1/(16 pi^2).
+#[derive(Clone, Copy, Debug)]
+pub struct Scale<T> { pub mass: T, pub l_mu: T, pub measure: T }
+impl<T: Real> Scale<T> {
+    /// With `path.second` the logarithm is split and the measure put together in another way, so that lost digits show.
+    pub fn new(mass: T, mu2: T, path: &Path) -> Self {
+        let k = path.constants::<T>();
+        let ln = |x: T| if path.cut == Cut::Scale { cut(x.ln()) } else { x.ln() };
+        let part = |x: T| if path.cut == Cut::Measure { cut(x) } else { x };
+        if path.second {
+            let c = T::ratio(7, 5);
+            let q = part((k.pi * T::int(4)).recip());
+            Scale { mass, l_mu: ln(mu2 / (mass * mass * c)) + ln(c), measure: q * q }
+        } else { Scale { mass, l_mu: ln(mu2 / (mass * mass)), measure: part((k.pi * k.pi * T::int(16)).recip()) } }
+    }
+}
+
 /// `mu2`: square of the scale in the units of the masses. `n_light`: number of massless flavours in the loops and in the running coupling.
 pub fn assemble<T: Real, const L: usize>(b: &Bare<T, L>, mt: f64, mu2: f64, n_light: i64) -> Parts<T, L> {
+    assemble_at(b, &Scale::new(T::from_f64(mt), T::from_f64(mu2), &b.path), n_light)
+}
+pub fn assemble_at<T: Real, const L: usize>(b: &Bare<T, L>, scale: &Scale<T>, n_light: i64) -> Parts<T, L> {
     let channel = b.event.channel;
-    let m = T::from_f64(mt);
-    let l_mu = (T::from_f64(mu2) / (m * m)).ln();
-    let norm = (T::pi() * T::pi() * T::int(16)).recip() / m;
+    let (m, l_mu) = (scale.mass, scale.l_mu);
+    let norm = scale.measure / m;
     let scale: Vec<C<T>> = exp_e(C::real(l_mu), L).into_iter().map(|c| c.scale(norm)).collect();
-    let ct = counterterms::<T, L>(channel, l_mu, b.fault);
+    let ct = counterterms::<T, L>(channel, l_mu, b.fault, &b.path);
     let glue = Eps::<T, L>::ZERO.plus(1, C::real(T::int(-11)));
     let born_ct = (ct.field + ct.mass + ct.heavy + glue).scale(norm);
     let mass_ct = ct.mass.scale(norm);
     let light_ct = Eps::<T, L>::ZERO.plus(1, C::real(T::ratio(2, 3) * norm));
     let nl = T::int(n_light);
-    let w = dipoles(&b.event, l_mu);
+    let w = dipoles(&b.event, l_mu, b.path.constants::<T>().pi, b.path.cut == Cut::Dipole);
     let mut p = Parts { born: vec![], bare: vec![], renormalized: vec![], hard: vec![], light_bare: vec![], light_renormalized: vec![], poles: vec![] };
     for h in 0..16 {
         let (bo, ins) = (&b.born[h], &b.insertion[h]);

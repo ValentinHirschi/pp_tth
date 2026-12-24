@@ -103,7 +103,17 @@ jq '. + {contribution:"full_virtual", channel:"gg", n_light:5, last_epsilon_powe
 
 `last_epsilon_power` is 0 (default) or 1, `n_light` 0 to 5; masses and scale are free. In Python: `pp_tth.full_virtual(channel, momenta, mt, mh, mu_squared, n_light=5, last_epsilon_power=0)`. The calculation is the crate [`oneloop_live`](oneloop_live/README.md), which can also be built and used alone. It tests the infrared poles and exact relations such as the Ward identities at every event. If these fail or two evaluations disagree, the batch stops with a reason, as for events in one plane with the beams or exactly at a threshold.
 
-The amplitudes, interferences and the Born keep their names, colour basis, helicity order and phases. Each amplitude has two errors: `..._abs_error` for the numerics and `..._input_error` for the rounding of the given momenta. `colour_master_abs_error` and `master_abs_error` hold the complete numerical error of the renormalised part. They contain and replace the two `..._projection_roundoff_estimate`; the input errors replace the two `..._numerator_roundoff_sensitivity`. Preparation and route records do not exist. Order $\epsilon^2$ and `native_cdr` need the older route.
+The amplitudes, interferences and the Born keep their names, colour basis, helicity order and phases. Each amplitude has two errors: `..._abs_error` for the numerics and `..._input_error` for the rounding of the given momenta. `colour_master_abs_error` and `master_abs_error` hold the complete numerical error of the renormalised part. They contain and replace the two `..._projection_roundoff_estimate`; the input errors replace the two `..._numerator_roundoff_sensitivity`. Preparation and route records do not exist. Order $\epsilon^2$ needs `digits` or the older route, `native_cdr` the older route.
+
+#### A chosen number of digits
+
+```sh
+jq '(.top_mass, .higgs_mass, .mu_squared, .points[][][]) |= tostring |
+    . + {contribution:"full_virtual", channel:"gg", n_light:5, last_epsilon_power:2, digits:30}' point.json |
+  cargo run --release --locked --bin pp_tth
+```
+
+`digits` N, from 1 to 130, asks for N correct digits; longer number types follow by themselves. Momenta, masses and scale can then be decimal strings or fractions of any length, and a point can be an event line `NL1v1`. A JSON number counts as the double it stands for; one with more than 17 digits is refused, therefore `tostring` above. The object `digits` of the answer has the event used and every number as a string with its errors and the digits reached. If N is not reached the status is `digits_not_reached` and the exit code 4. With `digits` there are two more contributions through $\epsilon^0$: `one_loop_squared` and `light_squared_double_virtual` (coefficient of $n_l^2$, no other two-loop part), both in the 't Hooft–Veltman scheme only. They too are computed at every event, without stored integrals. In Python: `pp_tth.full_virtual(..., digits=30)` and `pp_tth.with_digits(request)`; if N is not reached they give a warning, which Python shows only once per line of code, and no exception: check `status`. The digits are those of numerical convergence for the event printed, not a proof of the formulas. Momenta given as doubles fix the event itself only to about 16 digits, or 13 if they violate momentum conservation by 10⁻¹³; `input_error` says what that does to each number. [Rules, errors and limits](oneloop_live/README.md#a-chosen-number-of-correct-digits)
 
 ### All gluon poles in one call
 

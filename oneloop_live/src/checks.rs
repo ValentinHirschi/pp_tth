@@ -13,7 +13,7 @@
 use crate::amplitude::{assemble, counterterms, longitudinal_sum, process, sum_diagrams, Bare, Colours, Loops};
 use crate::diagrams::Current;
 use crate::kinematics::{cdot, rdot, Channel};
-use crate::num::{exp_e, Eps, Real, C};
+use crate::num::{exp_e, Constants, Eps, Real, C};
 use crate::numerators::Externals;
 use crate::scalars::{dimension_miss, Path, ALL};
 
@@ -84,14 +84,24 @@ fn gluon_dimension<T: Real, const L: usize>(b: &Bare<T, L>) -> f64 {
     miss / size
 }
 
+/// 3/2 x 2 (1-e)/(3-2e) x massless bubble x e, at mu = m_t, orders e^-1 (coefficient of the pole; the entry before it is zero) and up:
+/// 3 (1-e)/((3-2e)(1-2e)) = 1 + 5/3 e + 28/9 e^2 + 164/27 e^3 + ..., times exp(l e), times
+/// exp(gamma e) Gamma(1+e) Gamma(1-e)^2 / Gamma(1-2e) = 1 - pi^2/12 e^2 - 7/3 zeta(3) e^3 + ... .
+pub fn bubble_series<T: Real>(s: T, k: &Constants<T>) -> [C<T>; 5] {
+    let l = C::new(-s.ln(), k.pi);
+    let r = |a, b| C::real(T::ratio(a, b));
+    let one = r(5, 3) + l;
+    let z = C::real(k.pi * k.pi / T::int(12));
+    let two = r(28, 9) + l * r(5, 3) + (l * l).half_c() - z;
+    let l2 = (l * l).half_c();
+    let three = r(164, 27) + l * r(28, 9) + l2 * r(5, 3) + l2 * l * r(1, 3) - z * one - C::real(k.zeta3) * r(7, 3);
+    [C::ZERO, C::one(), one, two, three]
+}
+
 /// q qbar: one massless flavour in the gluon propagator is -4/3 (1-e)/(3-2e) x 3/2 x bubble x Born; at mu = m_t
 /// -(2/3) [1/e + 5/3 + l + (28/9 + 5/3 l + l^2/2 - pi^2/12) e], l = -ln(-s).
 fn light_loop<T: Real, const L: usize>(b: &Bare<T, L>) -> f64 {
-    let l = C::new(-b.event.square[3].ln(), T::pi());
-    let r = |a, b| C::real(T::ratio(a, b));
-    let one = r(5, 3) + l;
-    let two = r(28, 9) + l * r(5, 3) + (l * l).half_c() - C::real(T::pi() * T::pi() / T::int(12));
-    let series = [C::ZERO, C::one(), one, two];
+    let series = bubble_series(b.event.square[3], &b.path.constants());
     let (mut miss, mut size) = (0f64, 0f64);
     for o in 0..L - 1 { for h in 0..16 { for k in 0..2 {
         let want = b.born[h][k] * series[o].scale(T::ratio(-2, 3));
@@ -110,7 +120,7 @@ fn top_counterterms<T: Real, const L: usize>(l: &Loops<T, L>) -> f64 {
     let bubble = l.scalars.value[at(&|x| x.len() == 2 && x[0].0 != x[1].0 && x.iter().any(|y| y.1 == 4 || y.1 == 8))][0];
     let tadpole = l.scalars.value[at(&|x| x.len() == 1 && x[0].0 == 1)][0];
     // At ln(mu^2/m^2) = 1, so that the logarithms are tested too.
-    let c = counterterms::<T, L>(ch, T::one(), l.fault);
+    let c = counterterms::<T, L>(ch, T::one(), l.fault, &l.path);
     let scale = exp_e(C::one(), L);
     let mass = bubble.lin(T::int(3), T::int(-2)).scale(T::ratio(-4, 3)).mul_pow(&scale);
     let mut pairs = vec![(c.mass, mass), (c.field, mass)];
@@ -119,7 +129,7 @@ fn top_counterterms<T: Real, const L: usize>(l: &Loops<T, L>) -> f64 {
 }
 
 /// The integral of one or two top (or massless) lines, as 1/D or 1/(D D).
-fn simple<T: Real, const L: usize>(l: &Loops<T, L>, mass: u8, s: Option<u8>) -> Eps<T, L> {
+pub(crate) fn simple<T: Real, const L: usize>(l: &Loops<T, L>, mass: u8, s: Option<u8>) -> Eps<T, L> {
     let nodes = &process(l.event.channel).tensors.scalars.nodes;
     let i = nodes.iter().position(|n| n.lines.iter().all(|x| x.0 == mass) && match s { None => n.lines.len() == 1, Some(s) => n.lines.len() == 2 && n.lines.iter().all(|x| x.1 == s || x.1 == ALL ^ s) }).expect("integral of a closed quark loop");
     let v = l.scalars.value[i][0];

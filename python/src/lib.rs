@@ -11,9 +11,9 @@ use core_calculation::{
     contraction::PointReductionTable, families::Channel, kinematics::PhaseSpacePoint,
     renormalization, two_loop_ir,
 };
-use pyo3::exceptions::{PyRuntimeError, PyValueError};
+use pyo3::exceptions::{PyRuntimeError, PyTypeError, PyValueError};
 use pyo3::prelude::*;
-use pyo3::types::PyBytes;
+use pyo3::types::{PyBool, PyBytes, PyDict, PyFloat, PyString};
 use std::path::{Path, PathBuf};
 
 fn channel_named(name: &str) -> PyResult<Channel> {
@@ -30,20 +30,99 @@ fn as_python<'py>(py: Python<'py>, data: &impl serde::Serialize) -> PyResult<Bou
         .call_method1("loads", (PyBytes::new(py, &bytes),))
 }
 
-/// One-loop amplitudes at any event, computed directly without an anchor or stored integrals.
+/// A number, a text or nested lists of them for a request with digits. Floats stay doubles; all other numbers go as text.
+fn exact(x: &Bound<'_, PyAny>) -> PyResult<serde_json::Value> {
+    if x.is_instance_of::<PyFloat>() {
+        return serde_json::Number::from_f64(x.extract()?)
+            .map(serde_json::Value::Number)
+            .ok_or_else(|| PyValueError::new_err("numbers must be finite"));
+    }
+    if !x.is_instance_of::<PyString>() {
+        if let Ok(items) = x.try_iter() {
+            return items.map(|i| exact(&i?)).collect::<PyResult<Vec<_>>>().map(Into::into);
+        }
+    }
+    Ok(x.str()?.to_string().into())
+}
+
+/// A whole number. Python would also take True as 1.
+fn whole(name: &str, x: &Bound<'_, PyAny>) -> PyResult<i64> {
+    if x.is_instance_of::<PyBool>() {
+        return Err(PyTypeError::new_err(format!("{name} must be a whole number, not True or False")));
+    }
+    x.extract()
+}
+
+fn answer_with_digits<'py>(py: Python<'py>, request: &serde_json::Value) -> PyResult<Bound<'py, PyAny>> {
+    let request = request.to_string();
+    let (text, reached) = py
+        .detach(|| core_calculation::live::with_digits(&request))
+        .map_err(PyValueError::new_err)?;
+    if !reached {
+        py.import("warnings")?.call_method1("warn", ("the digits asked for were not reached",))?;
+    }
+    py.import("json")?.call_method1("loads", (text,))
+}
+
+/// Requests with digits, as the program reads them: a dict with contribution full_virtual, one_loop_squared or
+/// light_squared_double_virtual, channel, top_mass, higgs_mass, mu_squared, n_light, digits and points.
+/// Returns one dict per point.
 #[pyfunction]
-#[pyo3(signature=(channel,momenta,top_mass,higgs_mass,mu_squared,*,n_light=5,last_epsilon_power=0))]
+fn with_digits<'py>(py: Python<'py>, request: &Bound<'py, PyDict>) -> PyResult<Bound<'py, PyAny>> {
+    let mut wire = serde_json::Map::new();
+    for (key, x) in request {
+        let key: String = key.extract()?;
+        let value = match key.as_str() {
+            "top_mass" | "higgs_mass" | "mu_squared" => exact(&x)?,
+            "points" => x.try_iter()?.map(|p| exact(&p?)).collect::<PyResult<Vec<_>>>()?.into(),
+            "channel" | "contribution" => x.extract::<String>()?.into(),
+            name => whole(name, &x)?.into(),
+        };
+        wire.insert(key, value);
+    }
+    answer_with_digits(py, &wire.into())
+}
+
+/// One-loop amplitudes at any event, computed directly without an anchor or stored integrals.
+/// digits=N asks for N correct digits. Numbers can then also be str ("173.3", "1733/10"), Fraction or Decimal of any length,
+/// momenta can be an event line "NL1v1 ...", and last_epsilon_power can be 2. The strings are in result["digits"];
+/// a warning is given, and result["status"] is "digits_not_reached", if there are fewer.
+#[pyfunction]
+#[pyo3(signature=(channel,momenta,top_mass,higgs_mass,mu_squared,*,n_light=5,last_epsilon_power=0,digits=None))]
 #[allow(clippy::too_many_arguments)]
 fn full_virtual<'py>(
     py: Python<'py>,
     channel: &str,
-    momenta: [[f64; 4]; 5],
-    top_mass: f64,
-    higgs_mass: f64,
-    mu_squared: f64,
+    momenta: &Bound<'py, PyAny>,
+    top_mass: &Bound<'py, PyAny>,
+    higgs_mass: &Bound<'py, PyAny>,
+    mu_squared: &Bound<'py, PyAny>,
     n_light: u32,
     last_epsilon_power: i32,
+    digits: Option<Bound<'py, PyAny>>,
 ) -> PyResult<Bound<'py, PyAny>> {
+    if let Some(digits) = digits {
+        let digits = whole("digits", &digits)?;
+        channel_named(channel)?;
+        let request = serde_json::json!({
+            "contribution": "full_virtual", "channel": channel, "n_light": n_light,
+            "last_epsilon_power": last_epsilon_power, "digits": digits, "points": [exact(momenta)?],
+            "top_mass": exact(top_mass)?, "higgs_mass": exact(higgs_mass)?, "mu_squared": exact(mu_squared)?,
+        });
+        return answer_with_digits(py, &request)?.get_item(0);
+    }
+    let named = |name: &str, e: PyErr| {
+        if e.is_instance_of::<PyTypeError>(py) {
+            PyTypeError::new_err(format!("argument '{name}': {}", e.value(py)))
+        } else {
+            e
+        }
+    };
+    let number = |name: &str, x: &Bound<'py, PyAny>| x.extract::<f64>().map_err(|e| named(name, e));
+    let momenta: [[f64; 4]; 5] = momenta.extract().map_err(|e| named("momenta", e))?;
+    let top_mass = number("top_mass", top_mass)?;
+    let higgs_mass = number("higgs_mass", higgs_mass)?;
+    let mu_squared = number("mu_squared", mu_squared)?;
     let channel = channel_named(channel)?;
     let result = py
         .detach(|| {
@@ -418,6 +497,7 @@ fn pp_tth(module: &Bound<'_, PyModule>) -> PyResult<()> {
     module.add_class::<FullCalculator>()?;
     module.add_function(wrap_pyfunction!(published_anchor, module)?)?;
     module.add_function(wrap_pyfunction!(full_virtual, module)?)?;
+    module.add_function(wrap_pyfunction!(with_digits, module)?)?;
     module.add_function(wrap_pyfunction!(full_gluon_poles, module)?)?;
     module.add_function(wrap_pyfunction!(two_loop_light_poles, module)?)?;
     module.add_function(wrap_pyfunction!(born_and_poles, module)?)

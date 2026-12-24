@@ -5,7 +5,8 @@ use std::process::{Command, Stdio};
 
 fn run(input: &str, options: &[&str]) -> (i32, String, String) {
     let mut p = Command::new(env!("CARGO_BIN_EXE_oneloop-live")).args(options).stdin(Stdio::piped()).stdout(Stdio::piped()).stderr(Stdio::piped()).spawn().unwrap();
-    p.stdin.take().unwrap().write_all(input.as_bytes()).unwrap();
+    // An option can be refused before the request is read: then the pipe is closed, which is no error.
+    if let Err(e) = p.stdin.take().unwrap().write_all(input.as_bytes()) { assert_eq!(e.kind(), std::io::ErrorKind::BrokenPipe); }
     let o = p.wait_with_output().unwrap();
     (o.status.code().unwrap(), String::from_utf8(o.stdout).unwrap(), String::from_utf8(o.stderr).unwrap())
 }
@@ -68,4 +69,27 @@ fn refusals_and_bad_requests() {
     let j = Json::parse(&run(&good, &["--no-relations"]).1).unwrap();
     assert!(matches!(j.list().unwrap()[0].get("diagnostics").unwrap().get("relations_checked").unwrap(), Json::Bool(false)));
     assert!(code == 0 && out.contains("renormalized"));
+}
+
+/// `--digits`, the event line and their exit codes.
+#[test]
+fn digits_and_event_line() {
+    let line = "NL1v1 36000000/3003289 -276357/50000 -158649/100000 -158287/100000 -100881/20000 1";
+    let ask = |points: &str| format!("{{\"channel\":\"qqbar\",\"contribution\":\"full_virtual\",\"top_mass\":\"173.3\",\"higgs_mass\":\"125\",\"mu_squared\":\"30625\",\"n_light\":5,\"points\":[{points}]}}");
+    let (code, out, err) = run(&ask(&format!("\"{line}\"")), &["--digits", "20"]);
+    assert_eq!((code, err.as_str()), (0, ""));
+    let j = Json::parse(&out).unwrap();
+    let d = j.list().unwrap()[0].get("digits").unwrap().clone();
+    assert!(d.get("reached_digits").unwrap().number().unwrap() >= 20.0);
+    // The event that is printed gives the same line again, to the digits that are printed.
+    let p = { let mut s = String::new(); d.get("event_used").unwrap().get("momenta").unwrap().write(&mut s); s };
+    let (code, out, _) = run(&ask(&p), &["event-line", "--decimals", "25"]);
+    assert_eq!(code, 0);
+    assert_eq!(out.trim().split(' ').collect::<Vec<_>>()[2..], line.split(' ').collect::<Vec<_>>()[2..]);
+    for (options, reason) in [(vec!["--digits", "300"], "zeta(5)"), (vec!["--digits", "x"], "whole number"), (vec!["--digits"], "whole number"), (vec!["--digits", "20", "--fine"], "not together"), (vec!["--decimals", "5"], "belongs")] {
+        let (code, out, err) = run(&ask(&p), &options);
+        assert!(code == 2 && out.is_empty() && err.contains(reason), "{options:?}: {code} {err}");
+    }
+    // Without digits a decimal string is refused as before.
+    assert_eq!(run(&ask(&p), &[]).0, 2);
 }

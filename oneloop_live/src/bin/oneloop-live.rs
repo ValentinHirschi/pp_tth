@@ -1,8 +1,12 @@
 //! oneloop-live [--table] [--fine] [--summed] [--no-relations] < request.json > result.json
+//! oneloop-live --digits N [--table] [--summed] < request.json > result.json
+//! oneloop-live event-line [--decimals D] < request.json
 //!
 //! Reads the request of the `full_virtual` contribution and writes one JSON object per event.
-//! Exit code 0: all events evaluated; 3: at least one refused (its object holds the reason); 2: bad request, nothing written.
+//! Exit code 0: all events evaluated; 3: at least one refused (its object holds the reason);
+//! 4: at least one does not have the digits asked for; 2: bad request, nothing written.
 use oneloop_live::api::*;
+use oneloop_live::ask;
 use oneloop_live::json::Json;
 use oneloop_live::kinematics::Channel;
 use oneloop_live::output::{event, refusal};
@@ -47,13 +51,35 @@ fn table(i: usize, x: &OneLoop) {
 }
 
 fn main() {
-    let args: Vec<String> = std::env::args().skip(1).collect();
-    let has = |f: &str| args.iter().any(|a| a == f);
+    let mut args: Vec<String> = std::env::args().skip(1).collect();
     let fail = |m: String| -> ! { eprintln!("oneloop-live: {m}"); std::process::exit(2) };
-    if has("--help") { println!("oneloop-live [--table] [--fine] [--summed] [--no-relations] < request.json"); return; }
+    // Options with a value.
+    let mut take = |f: &str, high: u32| args.iter().position(|a| a == f).map(|i| {
+        let v = args.get(i + 1).and_then(|v| v.parse::<u32>().ok()).filter(|v| (1..=high).contains(v)).unwrap_or_else(|| fail(format!("{f} needs a whole number from 1 to {high}")));
+        args.drain(i..i + 2);
+        v
+    });
+    let (digits, decimals) = (take("--digits", u32::MAX), take("--decimals", 190));
+    let has = |f: &str| args.iter().any(|a| a == f);
+    if has("--help") { println!("oneloop-live [--table] [--fine] [--summed] [--no-relations] < request.json\noneloop-live --digits N [--table] [--summed] < request.json\noneloop-live event-line [--decimals D] < request.json"); return; }
+    if args.first().is_some_and(|a| a == "event-line") {
+        if args.len() > 1 || digits.is_some() { fail("event-line takes only --decimals".into()); }
+        let mut s = String::new();
+        if let Err(e) = std::io::stdin().read_to_string(&mut s) { fail(e.to_string()); }
+        for l in ask::lines(&s, decimals.unwrap_or(60) as usize).unwrap_or_else(|e| fail(e)) { println!("{l}"); }
+        return;
+    }
+    if decimals.is_some() { fail("--decimals belongs to event-line".into()); }
     if let Some(a) = args.iter().find(|a| !["--table", "--fine", "--summed", "--no-relations"].contains(&a.as_str())) { fail(format!("unknown option {a}")); }
     let mut s = String::new();
     if let Err(e) = std::io::stdin().read_to_string(&mut s) { fail(e.to_string()); }
+    if digits.is_some() || ask::is_mine(&s) {
+        if has("--fine") || has("--no-relations") { fail("--digits chooses the number type and needs the exact relations: not together with --fine or --no-relations".into()); }
+        let (out, code) = ask::run(&s, digits, has("--summed"), |i, r, x| if has("--table") { print!("{}", ask::table(i, r, x)) }).unwrap_or_else(|e| fail(e));
+        if !has("--table") { let mut s = String::new(); Json::List(out).write(&mut s); s.push('\n'); if std::io::stdout().write_all(s.as_bytes()).is_err() { std::process::exit(1); } }
+        if code != 0 { eprintln!("oneloop-live: {}", if code == ask::REFUSED { "at least one event refused" } else { "the digits asked for were not reached" }); std::process::exit(code); }
+        return;
+    }
     let requests = Json::parse(&s).and_then(|j| read(&j, has("--fine"), !has("--no-relations"))).unwrap_or_else(|e| fail(e));
     let (mut out, mut refused) = (vec![], 0);
     for (i, r) in requests.iter().enumerate() {

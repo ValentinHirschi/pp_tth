@@ -121,7 +121,7 @@ pub const LIMIT_FINE: f64 = 1e-25;
 /// Safety factor on the difference of the two evaluations.
 const SAFETY: f64 = 10.0;
 /// The same for the effect of rounded momenta, measured with two sets of random signs.
-const INPUT_SAFETY: f64 = 3.0;
+pub(crate) const INPUT_SAFETY: f64 = 3.0;
 
 const WAY_A: Way = Way { path: PATH_A, rotated: false, last_line: false };
 const WAY_B: Way = Way { path: PATH_B, rotated: true, last_line: true };
@@ -147,7 +147,7 @@ fn with_length<const L: usize>(r: &Request) -> Result<OneLoop, Refusal> {
 type Vectors<'a, T, const L: usize> = &'a [Colours<Eps<T, L>>];
 
 /// Fixed random signs for the rounding of the momenta.
-fn signs(sample: u64) -> impl FnMut() -> f64 {
+pub(crate) fn signs(sample: u64) -> impl FnMut() -> f64 {
     let mut x = 0x9e37_79b9_7f4a_7c15u64.wrapping_mul(2 * sample + 1);
     move || { x ^= x << 13; x ^= x >> 7; x ^= x << 17; if x >> 40 & 1 == 1 { 1.0 } else { -1.0 } }
 }

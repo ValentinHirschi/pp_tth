@@ -17,13 +17,53 @@ The request is that of the `full_virtual` contribution:
      "n_light":5,"last_epsilon_power":1,"points":[[[E,px,py,pz], ... five momenta ...]]}
 
 * `points`: beams incoming, then top, antitop, Higgs outgoing, any frame. `top_mass`, `higgs_mass`, `mu_squared` are free.
-* `last_epsilon_power`: up to 1. Entries that only concern stored integrals (`anchor`, caches, digits) are accepted and ignored.
+* `last_epsilon_power`: up to 1, with `digits` up to 2. Entries that only concern stored integrals (`anchor`, caches, `source_digits`) are accepted and ignored.
 * `n_light`: 0 to 5 massless flavours in the loops and in the running of alpha_s.
 * `--fine`: 256-bit numbers from the start. `--summed`: without the single helicities.
 * `--no-relations`: skips the exact relations below. The output then says `"relations_checked":false`, the table `SWITCHED OFF`.
-* Exit code 0: all events done. 3: at least one refused, its object has `"status":"refused"` and a reason. 2: bad request, nothing written.
+* Exit code 0: all events done. 3: at least one refused, its object has `"status":"refused"` and a reason. 4: digits asked for not reached. 2: bad request, nothing written.
 
 In Rust: `oneloop_live::api::evaluate(&Request) -> Result<OneLoop, Refusal>`.
+
+## A chosen number of correct digits
+
+    oneloop-live --digits 30 < request.json > result.json      # or "digits":30 in the request, also for pp_tth
+    oneloop-live event-line --decimals 60 < request.json       # momenta -> NL1v1 line
+    pp_tth.full_virtual("gg", momenta, "173.3", 125, "30625", last_epsilon_power=2, digits=30)["digits"]
+
+* `digits` = N, 1 to 130. A `full_virtual` request without it is answered as before, byte for byte except for the time. The two contributions below take N = 16 if it is missing.
+* Momenta, masses and scale can be decimal strings or fractions of any length (`"173.3"` is 1733/10). A JSON number is the double it stands for.
+  A point can also be an event line `NL1v1` (masses beside it). [EVENT_RULE.md](EVENT_RULE.md) says how momenta become one exact event.
+* `last_epsilon_power` can be 2. Two more contributions, both through e^0: `one_loop_squared` (<M1|M1>: `bare`, `renormalized`, `hard`)
+  and `light_squared_double_virtual` (coefficient of n_l^2: `born_two_loop`, `one_loop_squared` and their sum `double_virtual`; 't Hooft-Veltman only).
+* The object `digits` of the answer holds the event used, its line, `reached_digits`, `limited_by`, and every number as a string with `error`,
+  `input_error`, `requested_digits`, `reached_digits`. Strings end two digits after the error. The doubles stay beside them.
+
+**What N means.** Stated error at most 10^-N of the number: for sums over helicities and colours of the number itself (the imaginary part: of the modulus),
+for single helicities and colours of the largest entry of the same quantity and order. Zeros by theory are marked as such.
+If N is not reached after at most two longer number types (504 bits is the last), `status` is `digits_not_reached`, `limited_by` names the part, and the exit code is 4.
+These are digits of numerical convergence for the event printed in the answer, not a proof of the formulas.
+Momenta given as doubles fix the event you mean only to about 16 digits, or 13 if they violate conservation by 1e-13: `input_error` is the effect. For N digits
+of your own event write momenta with N digits and more as strings. JSON numbers with more than 17 digits are refused, not rounded.
+
+**How.** N chooses the number type: 104 bits up to N = 23, 250 up to 62, 376 up to 100, 504 up to 130. Three evaluations: the value; the same type in another
+frame, with another reference line, path and constants from series; a longer type on a third path. The error is ten times the largest difference plus ten times
+what is left of poles that must cancel, ten times the worst exact relation, and the last bits. Added relations: constants against series, external states
+(normalisation, orthogonality), used event against printed event, light polarisation against its closed form.
+pi, zeta(3), zeta(5) have 86, 80, 77 decimals up to 250 bits and 250 decimals beyond; `tests/digits.rs` compares each with a series.
+
+| CPU seconds, through e^1 | N = 16 | 20 | 30 | 50 to 60 | 100 | 130 |
+|---|---|---|---|---|---|---|
+| qqbar, normal events | 1.0 to 2.3 | 1.0 to 2.4 | 3.9 to 8.3 | 3.6 to 6.6 | 13 | 22 |
+| qqbar, near an edge | 1.5 to 21 | 1.4 to 21 | 5.2 to 17 | 5.1 to 50 | | |
+| gg, normal events | 5.1 to 6.9 | 4.6 to 6.8 | 14 to 22 | 12 to 20 | 30 | 64 |
+| gg, near an edge | 5.2 to 58 | 5.1 to 59 | 18 to 39 | 18 to 139 | | |
+
+Measured at a few events, partly on a busy computer; other events and computers can need more. N = 100 and 130: one event per channel.
+
+**Limits.** Near an edge of phase space digits are lost; then a longer type follows by itself and the run takes longer. `input_error` is an estimate from two
+moved events; masses and scale count as exact. Events in a plane with the beams or at a threshold are refused as before. The older route with an anchor (`src/kinematics.rs` of the repository) uses the
+momenta without this rule: the two routes stand at events that differ at the level of 1e-16.
 
 ## What comes out
 
@@ -93,9 +133,12 @@ Neither covers a mistake in the formulas.
 | `src/amplitude.rs` | sum, counterterms, infrared poles |
 | `src/checks.rs` | exact relations |
 | `src/api.rs`, `src/bin/oneloop-live.rs`, `src/output.rs`, `src/json.rs` | the call, the program, JSON |
+| `src/digits.rs`, `src/ask.rs`, `src/point.rs` | the call with `digits`, its JSON, decimal input and the event line |
 | `src/num.rs`, `src/fl.rs`, `src/poly.rs`, `src/kinematics.rs` | number types, polynomials, events and wavefunctions |
 | `tests/reference.rs` | MadLoop tables and stored amplitudes, all helicities |
 | `tests/properties.rs` | Ward identity, exchange of gluons, of top and antitop, frames, units, scale, planted faults |
+| `tests/digits.rs` | digits: constants, planted cuts to double precision, frames, 40 against 17 digits of input, squares against each other |
+| `examples/digits_compare.rs`, `examples/stored_squares.rs` | two answers with `digits` number by number; stored amplitudes through e^2 and stored squares |
 | `tests/program.rs` | exit codes, fields, bad requests |
 | `tests/release_test.sh`, `tests/release/` | clean copy, build, one new event per channel, impossible events |
 | `examples/exact_relations.rs`, `examples/theory/` | tree and poles from a second calculation; miss over stated error at 13 events |
