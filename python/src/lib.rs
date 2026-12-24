@@ -64,9 +64,47 @@ fn answer_with_digits<'py>(py: Python<'py>, request: &serde_json::Value) -> PyRe
     py.import("json")?.call_method1("loads", (text,))
 }
 
-/// Requests with digits, as the program reads them: a dict with contribution full_virtual, one_loop_squared or
-/// light_squared_double_virtual, channel, top_mass, higgs_mass, mu_squared, n_light, digits and points.
-/// Returns one dict per point.
+/// One event with digits; the numbers may be float, str, Fraction or Decimal.
+#[allow(clippy::too_many_arguments)]
+fn one_with_digits<'py>(
+    contribution: &str,
+    channel: &str,
+    [momenta, top_mass, higgs_mass, mu_squared]: [&Bound<'py, PyAny>; 4],
+    n_light: u32,
+    last_epsilon_power: Option<i32>,
+    digits: &Bound<'py, PyAny>,
+) -> PyResult<Bound<'py, PyAny>> {
+    let digits = whole("digits", digits)?;
+    channel_named(channel)?;
+    let mut request = serde_json::json!({
+        "contribution": contribution, "channel": channel, "n_light": n_light, "digits": digits, "points": [exact(momenta)?],
+        "top_mass": exact(top_mass)?, "higgs_mass": exact(higgs_mass)?, "mu_squared": exact(mu_squared)?,
+    });
+    if let Some(last) = last_epsilon_power {
+        request["last_epsilon_power"] = last.into();
+    }
+    answer_with_digits(momenta.py(), &request)?.get_item(0)
+}
+
+/// The same four arguments as doubles, for a call without digits.
+fn doubles(x: [&Bound<'_, PyAny>; 4]) -> PyResult<([[f64; 4]; 5], [f64; 3])> {
+    let named = |i: usize, e: PyErr| {
+        let py = x[i].py();
+        if e.is_instance_of::<PyTypeError>(py) {
+            let name = ["momenta", "top_mass", "higgs_mass", "mu_squared"][i];
+            PyTypeError::new_err(format!("argument '{name}': {}", e.value(py)))
+        } else {
+            e
+        }
+    };
+    let number = |i: usize| x[i].extract::<f64>().map_err(|e| named(i, e));
+    let momenta = x[0].extract().map_err(|e| named(0, e))?;
+    Ok((momenta, [number(1)?, number(2)?, number(3)?]))
+}
+
+/// Requests with digits, as the program reads them: a dict with contribution full_virtual, one_loop_squared,
+/// light_squared_double_virtual, full_gluon_poles, two_loop_light_poles, born_and_poles or light_quark, and channel, top_mass,
+/// higgs_mass, mu_squared, n_light, digits and points. Returns one dict per point.
 #[pyfunction]
 fn with_digits<'py>(py: Python<'py>, request: &Bound<'py, PyDict>) -> PyResult<Bound<'py, PyAny>> {
     let mut wire = serde_json::Map::new();
@@ -76,6 +114,7 @@ fn with_digits<'py>(py: Python<'py>, request: &Bound<'py, PyDict>) -> PyResult<B
             "top_mass" | "higgs_mass" | "mu_squared" => exact(&x)?,
             "points" => x.try_iter()?.map(|p| exact(&p?)).collect::<PyResult<Vec<_>>>()?.into(),
             "channel" | "contribution" => x.extract::<String>()?.into(),
+            "tree_poles_only" | "native_cdr" => x.extract::<bool>()?.into(),
             name => whole(name, &x)?.into(),
         };
         wire.insert(key, value);
@@ -101,28 +140,11 @@ fn full_virtual<'py>(
     last_epsilon_power: i32,
     digits: Option<Bound<'py, PyAny>>,
 ) -> PyResult<Bound<'py, PyAny>> {
+    let event = [momenta, top_mass, higgs_mass, mu_squared];
     if let Some(digits) = digits {
-        let digits = whole("digits", &digits)?;
-        channel_named(channel)?;
-        let request = serde_json::json!({
-            "contribution": "full_virtual", "channel": channel, "n_light": n_light,
-            "last_epsilon_power": last_epsilon_power, "digits": digits, "points": [exact(momenta)?],
-            "top_mass": exact(top_mass)?, "higgs_mass": exact(higgs_mass)?, "mu_squared": exact(mu_squared)?,
-        });
-        return answer_with_digits(py, &request)?.get_item(0);
+        return one_with_digits("full_virtual", channel, event, n_light, Some(last_epsilon_power), &digits);
     }
-    let named = |name: &str, e: PyErr| {
-        if e.is_instance_of::<PyTypeError>(py) {
-            PyTypeError::new_err(format!("argument '{name}': {}", e.value(py)))
-        } else {
-            e
-        }
-    };
-    let number = |name: &str, x: &Bound<'py, PyAny>| x.extract::<f64>().map_err(|e| named(name, e));
-    let momenta: [[f64; 4]; 5] = momenta.extract().map_err(|e| named("momenta", e))?;
-    let top_mass = number("top_mass", top_mass)?;
-    let higgs_mass = number("higgs_mass", higgs_mass)?;
-    let mu_squared = number("mu_squared", mu_squared)?;
+    let (momenta, [top_mass, higgs_mass, mu_squared]) = doubles(event)?;
     let channel = channel_named(channel)?;
     let result = py
         .detach(|| {
@@ -141,16 +163,25 @@ fn full_virtual<'py>(
 }
 
 /// Full Born, UV counterterms and signed universal infrared poles, resolved by helicity.
+/// digits=N: as in full_virtual.
 #[pyfunction]
+#[pyo3(signature=(channel,momenta,top_mass,higgs_mass,mu_squared,n_light,*,digits=None))]
+#[allow(clippy::too_many_arguments)]
 fn born_and_poles<'py>(
     py: Python<'py>,
     channel: &str,
-    momenta: [[f64; 4]; 5],
-    top_mass: f64,
-    higgs_mass: f64,
-    mu_squared: f64,
+    momenta: &Bound<'py, PyAny>,
+    top_mass: &Bound<'py, PyAny>,
+    higgs_mass: &Bound<'py, PyAny>,
+    mu_squared: &Bound<'py, PyAny>,
     n_light: u32,
+    digits: Option<Bound<'py, PyAny>>,
 ) -> PyResult<Bound<'py, PyAny>> {
+    let event = [momenta, top_mass, higgs_mass, mu_squared];
+    if let Some(digits) = digits {
+        return one_with_digits("born_and_poles", channel, event, n_light, None, &digits);
+    }
+    let (momenta, [top_mass, higgs_mass, mu_squared]) = doubles(event)?;
     let partons = channel_named(channel)?;
     let point = PhaseSpacePoint::new(momenta, top_mass, higgs_mass)
         .map_err(|e| PyValueError::new_err(e.to_string()))?;
@@ -166,17 +197,25 @@ fn born_and_poles<'py>(
 /// Returns the signed Born–two-loop interference at all qq poles and the
 /// gg poles through ε⁻². FullVirtualCalculator.two_loop_light_poles includes
 /// the gluon-channel single pole from the native one-loop hard amplitude.
+/// digits=N: as in full_virtual; the gluon-channel single pole is then complete.
 #[pyfunction]
-#[pyo3(signature=(channel,momenta,top_mass,higgs_mass,mu_squared,n_light=1))]
+#[pyo3(signature=(channel,momenta,top_mass,higgs_mass,mu_squared,n_light=1,*,digits=None))]
+#[allow(clippy::too_many_arguments)]
 fn two_loop_light_poles<'py>(
     py: Python<'py>,
     channel: &str,
-    momenta: [[f64; 4]; 5],
-    top_mass: f64,
-    higgs_mass: f64,
-    mu_squared: f64,
+    momenta: &Bound<'py, PyAny>,
+    top_mass: &Bound<'py, PyAny>,
+    higgs_mass: &Bound<'py, PyAny>,
+    mu_squared: &Bound<'py, PyAny>,
     n_light: u32,
+    digits: Option<Bound<'py, PyAny>>,
 ) -> PyResult<Bound<'py, PyAny>> {
+    let event = [momenta, top_mass, higgs_mass, mu_squared];
+    if let Some(digits) = digits {
+        return one_with_digits("two_loop_light_poles", channel, event, n_light, None, &digits);
+    }
+    let (momenta, [top_mass, higgs_mass, mu_squared]) = doubles(event)?;
     let channel = channel_named(channel)?;
     let p = PhaseSpacePoint::new(momenta, top_mass, higgs_mass)
         .map_err(|e| PyValueError::new_err(e.to_string()))?;
@@ -193,19 +232,31 @@ fn two_loop_light_poles<'py>(
 /// A supplied one_loop_hard is used instead of the computed input.
 /// Ordered colour_amplitudes or phase-invariant colour_bilinears through epsilon_one determine the HV single.
 /// cdr_hard_epsilon_one=(real,imag) is the inclusive CDR hard projection 2<B|H1>[+1].
+/// digits=N: as in full_virtual, always with the computed input and in the 't Hooft-Veltman scheme.
 #[pyfunction]
-#[pyo3(signature=(momenta,top_mass,higgs_mass,mu_squared,*,one_loop_hard=None,cdr_hard_epsilon_one=None,tree_poles_only=false))]
+#[pyo3(signature=(momenta,top_mass,higgs_mass,mu_squared,*,one_loop_hard=None,cdr_hard_epsilon_one=None,tree_poles_only=false,digits=None))]
 #[allow(clippy::too_many_arguments)]
 fn full_gluon_poles<'py>(
     py: Python<'py>,
-    momenta: [[f64; 4]; 5],
-    top_mass: f64,
-    higgs_mass: f64,
-    mu_squared: f64,
+    momenta: &Bound<'py, PyAny>,
+    top_mass: &Bound<'py, PyAny>,
+    higgs_mass: &Bound<'py, PyAny>,
+    mu_squared: &Bound<'py, PyAny>,
     one_loop_hard: Option<&Bound<'py, PyAny>>,
     cdr_hard_epsilon_one: Option<[f64; 2]>,
     tree_poles_only: bool,
+    digits: Option<Bound<'py, PyAny>>,
 ) -> PyResult<Bound<'py, PyAny>> {
+    let event = [momenta, top_mass, higgs_mass, mu_squared];
+    if let Some(digits) = digits {
+        if one_loop_hard.is_some() || cdr_hard_epsilon_one.is_some() || tree_poles_only {
+            return Err(PyValueError::new_err(
+                "one_loop_hard, cdr_hard_epsilon_one and tree_poles_only are not available with digits",
+            ));
+        }
+        return one_with_digits("full_gluon_poles", "gg", event, 5, None, &digits);
+    }
+    let (momenta, [top_mass, higgs_mass, mu_squared]) = doubles(event)?;
     let p = PhaseSpacePoint::new(momenta, top_mass, higgs_mass)
         .map_err(|e| PyValueError::new_err(e.to_string()))?;
     let hard = one_loop_hard

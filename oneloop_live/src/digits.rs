@@ -15,6 +15,7 @@ use crate::kinematics::{cdot, rdot, Channel, Event};
 use crate::num::{cut, exp_e, Constants, Dd, Eps, Real, Wide, C, LITERAL_DECIMALS, Q256};
 use crate::numerators::{bilinear, gamma};
 use crate::point::{Number, Point};
+use crate::poles::{self, Form, Soft};
 use crate::scalars::{Cut, Path};
 
 /// Most digits that can be asked for: 512 bits, checked with 768.
@@ -28,8 +29,23 @@ pub enum Contribution {
     OneLoopSquared,
     /// Terms of order n_l^2 of the double virtual: two-loop interference and square, per n_l^2.
     LightSquared,
+    /// Infrared poles e^-4 to e^-1 of the two-loop amplitude, g g with five light flavours: 2 <M0|M2>.
+    GluonPoles,
+    /// The part of these poles linear in the number of light flavours, times `n_light`, both channels.
+    LightPoles,
+    /// Tree with colour correlations, infrared poles and counterterms of the one-loop amplitude.
+    BornAndPoles,
+    /// Loops of light quarks in the one-loop amplitude, times `n_light`.
+    LightQuark,
 }
-impl Contribution { pub fn name(self) -> &'static str { match self { Self::FullVirtual => "full_virtual", Self::OneLoopSquared => "one_loop_squared", Self::LightSquared => "light_squared_double_virtual" } } }
+impl Contribution {
+    pub const ALL: [Self; 7] = [Self::FullVirtual, Self::OneLoopSquared, Self::LightSquared, Self::GluonPoles, Self::LightPoles, Self::BornAndPoles, Self::LightQuark];
+    pub fn name(self) -> &'static str { match self { Self::FullVirtual => "full_virtual", Self::OneLoopSquared => "one_loop_squared", Self::LightSquared => "light_squared_double_virtual", Self::GluonPoles => "full_gluon_poles", Self::LightPoles => "two_loop_light_poles", Self::BornAndPoles => "born_and_poles", Self::LightQuark => "light_quark" } }
+    /// Those that use `poles.rs`.
+    pub fn has_poles(self) -> bool { matches!(self, Self::GluonPoles | Self::LightPoles | Self::BornAndPoles) }
+    /// Those with a highest order in e that can be chosen.
+    pub fn has_last_order(self) -> bool { matches!(self, Self::FullVirtual | Self::LightQuark) }
+}
 
 /// An event as given.
 #[derive(Clone, Debug)]
@@ -102,8 +118,9 @@ pub fn evaluate(r: &Request) -> Result<Answer, Refusal> {
     if !r.mu_squared.value.is_pos() { return Err(input("mu_squared must be positive")); }
     if !(0..=5).contains(&r.n_light) { return Err(input("n_light must be 0 to 5")); }
     if !(0..=2).contains(&r.last_order) { return Err(Refusal::Input(format!("order e^{} is not available, only 0 to 2", r.last_order))); }
+    if r.contribution == Contribution::GluonPoles && (r.channel != Channel::Gg || r.n_light != 5) { return Err(input("full_gluon_poles requires channel gg and n_light = 5 with one decoupled massive top")); }
     let point = r.point().map_err(Refusal::Input)?;
-    let long = r.contribution == Contribution::OneLoopSquared || r.contribution == Contribution::FullVirtual && r.last_order == 2;
+    let long = r.contribution == Contribution::OneLoopSquared || r.contribution.has_last_order() && r.last_order == 2;
     let first = match r.digits { 0..=23 => 0, 24..=62 => 1, 63..=100 => 2, _ => 3 };
     let mut reason: Option<String> = None;
     let mut last = Err(input("no number type"));
@@ -132,9 +149,10 @@ fn paths(n: u32, cut: Cut) -> [Path; 3] {
     [p(2.0 + 0.07 * v, 0.5 - 0.013 * v, 0, 6, false), p(2.7 + 0.05 * v, 0.41 - 0.011 * v, 2, 10, true), p(3.3 - 0.06 * v, 0.45 - 0.017 * v, 1, 14, true)]
 }
 
-/// Amplitudes of one evaluation; [order][helicity][colour], `first` the power of the first order.
-struct Amp<T> { name: &'static str, first: i32, zero: Vec<bool>, v: Vec<Vec<Colours<C<T>>>> }
-struct Rule { name: String, terms: Vec<(usize, usize, i64)>, real: bool, first: i32 }
+/// Amplitudes of one evaluation; [order][helicity][colour], `first` the power of the first order. `weight`: only for two-loop poles, by
+/// how much an error of the one-loop hard amplitude enters each order; the orders are then judged one by one.
+struct Amp<T> { name: &'static str, first: i32, zero: Vec<bool>, v: Vec<Vec<Colours<C<T>>>>, weight: Option<Vec<f64>> }
+struct Rule { name: String, terms: Vec<(usize, usize, i64)>, real: bool, first: i32, last: Option<i32> }
 
 struct Run<T, const L: usize> { loops: Loops<T, L>, bare: Bare<T, L>, parts: Parts<T, L>, amps: Vec<Amp<T>> }
 
@@ -144,14 +162,21 @@ fn event<T: Real>(r: &Request, p: &[[Wide; 4]; 5], rotated: bool) -> Result<Even
     Event::build(r.channel, &q, &f, r.top_mass.to(), r.higgs_mass.to(), rotated, r.cut == Cut::Unit).map_err(Refusal::Singular)
 }
 
-fn run<T: Real, const L: usize>(r: &Request, p: &[[Wide; 4]; 5], way: Way) -> Result<Run<T, L>, Refusal> {
-    let mut ev = event::<T>(r, p, way.rotated)?;
+/// `exchanged`: with the two gluons in the other order; the amplitudes are put back into the order of the request.
+fn run<T: Real, const L: usize>(r: &Request, p: &[[Wide; 4]; 5], way: Way, exchanged: bool) -> Result<Run<T, L>, Refusal> {
+    let p = if exchanged { [p[1], p[0], p[2], p[3], p[4]] } else { *p };
+    let mut ev = event::<T>(r, &p, way.rotated)?;
     if r.cut == Cut::Polarisation { for s in &mut ev.states[0] { *s = s.map(|c| C::new(cut(c.re), cut(c.im))); } }
     let loops = loops::<T, L>(ev, way, r.fault).map_err(Refusal::Singular)?;
     let bare = sum_diagrams(&loops.event, &loops);
     let scale = Scale::new(r.top_mass.to::<T>(), r.mu_squared.to::<T>(), &way.path);
     let parts = assemble_at(&bare, &scale, r.n_light);
-    let amps = amplitudes(r, &loops, &parts, &scale);
+    let mut amps = if r.contribution.has_poles() { pole_amplitudes(r, &loops, &parts, &scale) } else { amplitudes(r, &loops, &parts, &scale) };
+    if exchanged {
+        for a in &mut amps { for v in &mut a.v { *v = (0..16).map(|h| { let x = v[h & 3 | (h & 4) << 1 | (h & 8) >> 1]; [x[1], x[0], x[2]] }).collect(); } }
+        // Colour correlations: 13 and 23, 14 and 24.
+        if r.contribution == Contribution::BornAndPoles { for (i, j) in [(4, 6), (5, 7)] { let x = std::mem::take(&mut amps[i].v); amps[i].v = std::mem::replace(&mut amps[j].v, x); } }
+    }
     Ok(Run { loops, bare, parts, amps })
 }
 
@@ -175,56 +200,131 @@ fn product<T: Real, const L: usize>(p: &Eps<T, L>, x: &Eps<T, L>) -> Eps<T, L> {
 
 fn amplitudes<T: Real, const L: usize>(r: &Request, l: &Loops<T, L>, p: &Parts<T, L>, scale: &Scale<T>) -> Vec<Amp<T>> {
     let qq = r.channel == Channel::Qqbar;
-    let last = match r.contribution { Contribution::FullVirtual => r.last_order, Contribution::OneLoopSquared => 2, Contribution::LightSquared => 1 };
+    let last = match r.contribution { Contribution::OneLoopSquared => 2, Contribution::LightSquared => 1, _ => r.last_order };
     // What vanishes because theory says so: orders below the first one of each quantity.
-    let amp = |name, x: &[Colours<Eps<T, L>>], start: i32, last: i32| Amp { name, first: -2, zero: (-2..=last).map(|o| o < start).collect(), v: (0..(last + 3) as usize).map(|o| x.iter().map(|h| h.map(|e| e.0[o])).collect()).collect() };
-    let mut v = vec![Amp { name: "born", first: 0, zero: vec![false], v: vec![p.born.clone()] }];
+    let amp = |name, x: &[Colours<Eps<T, L>>], start: i32, last: i32| Amp { name, first: -2, zero: (-2..=last).map(|o| o < start).collect(), v: (0..(last + 3) as usize).map(|o| x.iter().map(|h| h.map(|e| e.0[o])).collect()).collect(), weight: None };
+    let mut v = vec![born(p)];
     let light = [if qq { -1 } else { 0 }, if qq { 0 } else { -1 }];
+    if r.contribution == Contribution::LightQuark {
+        let n = T::int(r.n_light);
+        for (name, x, s) in [("light_bare", &p.light_bare, light[0]), ("light_renormalized", &p.light_renormalized, light[1])] {
+            let x: Vec<_> = x.iter().map(|h| h.map(|e| e.scale(n))).collect();
+            v.push(amp(name, &x, if r.n_light == 0 { 3 } else { s }, last));
+        }
+        return v;
+    }
     if r.contribution != Contribution::LightSquared {
         for (n, x, s) in [("bare", &p.bare, -2), ("renormalized", &p.renormalized, -2), ("hard", &p.hard, 0), ("light_bare", &p.light_bare, light[0]), ("light_renormalized", &p.light_renormalized, light[1])] { v.push(amp(n, x, s, last)); }
         return v;
     }
-    // Two light loops. With P the polarisation, L the one-loop amplitude of one flavour, z = 2/3 /(16 pi^2 e):
-    //   q qbar: bare P L, renormalised (P + z) (L + z M0); the hard amplitude is the renormalised one.
-    //   g g:    bare P L, renormalised (P + 2 z) L + z^2 M0, hard (P + z) L with hard one-loop amplitude L.
-    let z = T::ratio(2, 3) * scale.measure;
-    let z = if r.cut == Cut::Light { cut(z) } else { z };
-    let factor: Vec<C<T>> = exp_e(C::real(scale.l_mu), L).into_iter().map(|c| c.scale(scale.measure)).collect();
-    let pol = polarisation(l, l.path.second).mul_pow(&factor);
-    let with = |k: i64| pol.plus(1, C::real(z * T::int(k)));
-    let times = |a: &Eps<T, L>, x: &[Colours<Eps<T, L>>]| -> Vec<Colours<Eps<T, L>>> { x.iter().map(|h| h.map(|e| product(a, &e))).collect() };
-    let bare = times(&pol, &p.light_bare);
-    let (ren, hard, one) = if qq { let x = times(&with(1), &p.light_renormalized); (x.clone(), x, &p.light_renormalized) } else {
-        let mut x = times(&with(2), &p.light_bare);
-        for (x, b) in x.iter_mut().zip(&p.born) { for k in 0..3 { x[k].0[0] += b[k].scale(z * z); } }
-        (x, times(&with(1), &p.light_bare), &p.light_bare)
-    };
+    let (bare, ren, hard) = two_light_loops(l, p, scale);
     // The product of two series that are complete through e^1 and start with e^-1 is complete through e^0.
     v.push(amp("one_loop_bare", &p.light_bare, light[0], 1));
     v.push(amp("one_loop_renormalized", &p.light_renormalized, light[1], 1));
-    v.push(amp("one_loop_hard", one, 0, 1));
+    v.push(amp("one_loop_hard", if qq { &p.light_renormalized } else { &p.light_bare }, 0, 1));
     v.push(amp("two_loop_bare", &bare, if qq { -2 } else { -1 }, 0));
     v.push(amp("two_loop_renormalized", &ren, if qq { 0 } else { -2 }, 0));
     v.push(amp("two_loop_hard", &hard, 0, 0));
     v
 }
 
-fn rules(c: Contribution) -> Vec<Rule> {
-    let mut v = vec![Rule { name: "born".into(), terms: vec![(0, 0, 1)], real: true, first: 0 }];
-    match c {
-        Contribution::FullVirtual => for (i, q) in QUANTITIES.iter().enumerate() { v.push(Rule { name: q.to_string(), terms: vec![(0, i + 1, 2)], real: false, first: -2 }); },
-        Contribution::OneLoopSquared => for (i, q) in QUANTITIES.iter().enumerate() { v.push(Rule { name: q.to_string(), terms: vec![(i + 1, i + 1, 1)], real: true, first: -4 }); },
+fn born<T: Real, const L: usize>(p: &Parts<T, L>) -> Amp<T> { Amp { name: "born", first: 0, zero: vec![false], v: vec![p.born.clone()], weight: None } }
+
+/// The two-loop amplitude of order n_l^2, through e^0: bare, renormalised and hard.
+#[allow(clippy::type_complexity)]
+fn two_light_loops<T: Real, const L: usize>(l: &Loops<T, L>, p: &Parts<T, L>, scale: &Scale<T>) -> (Vec<Colours<Eps<T, L>>>, Vec<Colours<Eps<T, L>>>, Vec<Colours<Eps<T, L>>>) {
+    let qq = l.event.channel == Channel::Qqbar;
+    // With P the polarisation, L the one-loop amplitude of one flavour, z = 2/3 /(16 pi^2 e):
+    //   q qbar: bare P L, renormalised (P + z) (L + z M0); the hard amplitude is the renormalised one.
+    //   g g:    bare P L, renormalised (P + 2 z) L + z^2 M0, hard (P + z) L with hard one-loop amplitude L.
+    let z = T::ratio(2, 3) * scale.measure;
+    let z = if l.path.cut == Cut::Light { cut(z) } else { z };
+    let factor: Vec<C<T>> = exp_e(C::real(scale.l_mu), L).into_iter().map(|c| c.scale(scale.measure)).collect();
+    let pol = polarisation(l, l.path.second).mul_pow(&factor);
+    let with = |k: i64| pol.plus(1, C::real(z * T::int(k)));
+    let times = |a: &Eps<T, L>, x: &[Colours<Eps<T, L>>]| -> Vec<Colours<Eps<T, L>>> { x.iter().map(|h| h.map(|e| product(a, &e))).collect() };
+    let bare = times(&pol, &p.light_bare);
+    let (ren, hard) = if qq { let x = times(&with(1), &p.light_renormalized); (x.clone(), x) } else {
+        let mut x = times(&with(2), &p.light_bare);
+        for (x, b) in x.iter_mut().zip(&p.born) { for k in 0..3 { x[k].0[0] += b[k].scale(z * z); } }
+        (x, times(&with(1), &p.light_bare))
+    };
+    (bare, ren, hard)
+}
+
+/// The one-loop input of the pole operator in units of alpha_s/(4 pi), split into powers of n_l.
+fn pole_input<T: Real, const L: usize>(r: &Request, l: &Loops<T, L>, p: &Parts<T, L>, scale: &Scale<T>) -> poles::Input<T> {
+    let inv = scale.measure.recip();
+    let n = T::int(r.n_light);
+    let ren = two_light_loops(l, p, scale).1;
+    let of = |f: &dyn Fn(usize, usize, usize) -> C<T>| -> Vec<[poles::Vector<T>; 2]> { (0..16).map(|h| std::array::from_fn(|o| std::array::from_fn(|k| f(h, k, o)))).collect() };
+    poles::Input {
+        tree: p.born.clone(),
+        hard: of(&|h, k, o| (p.hard[h][k].0[o + 2] - p.light_renormalized[h][k].0[o + 2].scale(n)).scale(inv)),
+        light: of(&|h, k, o| p.light_renormalized[h][k].0[o + 2].scale(inv)),
+        single: p.poles.iter().map(|x| x.map(|c| c[1].scale(inv))).collect(),
+        squared: of(&|h, k, o| ren[h][k].0[o].scale(inv * inv)),
+        n_light: r.n_light,
+    }
+}
+
+/// Evaluation B, which is told by its reference line, uses the other form of the anomalous dimensions, and for the light flavours the
+/// polynomial in n_l instead of its coefficient written out.
+fn pole_amplitudes<T: Real, const L: usize>(r: &Request, l: &Loops<T, L>, p: &Parts<T, L>, scale: &Scale<T>) -> Vec<Amp<T>> {
+    let mut v = vec![born(p)];
+    let turned = |x: Vec<Vec<Colours<C<T>>>>| -> Vec<Vec<Colours<C<T>>>> { (0..x[0].len()).map(|o| x.iter().map(|h| h[o]).collect()).collect() };
+    if r.contribution == Contribution::BornAndPoles {
+        v.push(Amp { name: "infrared_poles", first: -2, zero: vec![false; 2], v: (0..2).map(|o| p.poles.iter().map(|x| x.map(|c| c[o])).collect()).collect(), weight: None });
+        v.push(Amp { name: "ultraviolet_counterterm", first: -2, zero: (0..5).map(|o| o == 0).collect(), v: (0..5).map(|o| (0..16).map(|h| std::array::from_fn(|k| p.renormalized[h][k].0[o] - p.bare[h][k].0[o])).collect()).collect(), weight: Some(vec![0.0; 5]) });
+        for (i, name) in ["charges_12", "charges_13", "charges_14", "charges_23", "charges_24", "charges_34"].into_iter().enumerate() { v.push(Amp { name, first: 0, zero: vec![false], v: vec![p.born.iter().map(|b| poles::charges(r.channel, i, b)).collect()], weight: Some(vec![0.0]) }); }
+        return v;
+    }
+    let x = pole_input(r, l, p, scale);
+    let soft = Soft::new(&l.event, scale.l_mu, &l.path, if l.last_line { Form::Charges } else { Form::Mixing }, l.fault, false);
+    let inv = scale.measure.recip().to_f64();
+    // Gamma0'/4 = -2 C and the largest entry of Gamma0/2.
+    let unit = |k: usize| std::array::from_fn(|i| if i == k { C::<T>::one() } else { C::ZERO });
+    let largest = (0..3).flat_map(|k| soft.gamma0(r.n_light, &unit(k))).map(|z| z.abs_f64()).fold(0.0, f64::max);
+    let weight = vec![0.0, 0.0, 6.0 * inv, (6.0 + largest) * inv];
+    let mut push = |name, zero: [bool; 4], weight: Vec<f64>, f: &dyn Fn(usize) -> [Colours<C<T>>; 4]| v.push(Amp { name, first: -4, zero: zero.to_vec(), v: turned((0..16).map(|h| f(h).to_vec()).collect()), weight: Some(weight) });
+    if r.contribution == Contribution::GluonPoles {
+        push("two_loop_poles", [false; 4], weight, &|h| soft.poles(r.n_light, &x.tree[h], Some(&x.at(h, r.n_light))));
+        push("two_loop_poles_of_the_tree", [false; 4], vec![0.0; 4], &|h| soft.poles(r.n_light, &x.tree[h], None));
+        return v;
+    }
+    let n = T::int(r.n_light);
+    let zero = [true, r.n_light == 0, r.n_light == 0, r.n_light == 0];
+    let light = |h: usize, with_hard: bool| if l.last_line { soft.light_polynomial(&x.tree[h], &if with_hard { x.hard[h] } else { [[C::ZERO; 3]; 2] }, &x.light[h]) } else { soft.light_poles(&x.tree[h], with_hard.then_some(&x.hard[h][0]), &x.light[h]) }.map(|v| poles::times(&v, n));
+    push("light_poles", zero, weight.clone(), &|h| light(h, true));
+    if r.channel == Channel::Gg { push("light_poles_without_pure_one_loop", zero, weight, &|h| light(h, false)); }
+    v
+}
+
+fn rules(r: &Request) -> Vec<Rule> {
+    let mut v = vec![Rule { name: "born".into(), terms: vec![(0, 0, 1)], real: true, first: 0, last: None }];
+    let loops = |name: &str, i: usize, first: i32, last: i32| Rule { name: name.into(), terms: vec![(0, i, 2)], real: false, first, last: Some(last) };
+    match r.contribution {
+        Contribution::GluonPoles => for (i, q) in ["two_loop_poles", "two_loop_poles_of_the_tree"].iter().enumerate() { v.push(loops(q, i + 1, -4, -1)); },
+        Contribution::LightPoles => for (i, q) in ["light_poles", "light_poles_without_pure_one_loop"].iter().enumerate().take(if r.channel == Channel::Gg { 2 } else { 1 }) { v.push(loops(q, i + 1, -4, -1)); },
+        Contribution::LightQuark => for (i, q) in ["light_bare", "light_renormalized"].iter().enumerate() { v.push(loops(q, i + 1, -2, r.last_order)); },
+        Contribution::BornAndPoles => {
+            v.push(loops("infrared_poles", 1, -2, -1));
+            v.push(loops("ultraviolet_counterterm", 2, -2, 2));
+            for (i, q) in ["12", "13", "14", "23", "24", "34"].iter().enumerate() { v.push(Rule { name: format!("born_charges_{q}"), terms: vec![(0, i + 3, 1)], real: true, first: 0, last: Some(0) }); }
+        }
+        Contribution::FullVirtual => for (i, q) in QUANTITIES.iter().enumerate() { v.push(Rule { name: q.to_string(), terms: vec![(0, i + 1, 2)], real: false, first: -2, last: None }); },
+        Contribution::OneLoopSquared => for (i, q) in QUANTITIES.iter().enumerate() { v.push(Rule { name: q.to_string(), terms: vec![(i + 1, i + 1, 1)], real: true, first: -4, last: None }); },
         Contribution::LightSquared => for (i, s) in ["bare", "renormalized", "hard"].iter().enumerate() {
-            v.push(Rule { name: format!("born_two_loop_{s}"), terms: vec![(0, i + 4, 2)], real: false, first: -2 });
-            v.push(Rule { name: format!("one_loop_squared_{s}"), terms: vec![(i + 1, i + 1, 1)], real: true, first: -2 });
-            v.push(Rule { name: format!("double_virtual_{s}"), terms: vec![(0, i + 4, 2), (i + 1, i + 1, 1)], real: true, first: -2 });
+            v.push(Rule { name: format!("born_two_loop_{s}"), terms: vec![(0, i + 4, 2)], real: false, first: -2, last: None });
+            v.push(Rule { name: format!("one_loop_squared_{s}"), terms: vec![(i + 1, i + 1, 1)], real: true, first: -2, last: None });
+            v.push(Rule { name: format!("double_virtual_{s}"), terms: vec![(0, i + 4, 2), (i + 1, i + 1, 1)], real: true, first: -2, last: None });
         },
     }
     v
 }
 impl Rule {
     /// Highest power for which every factor is there.
-    fn last(&self, last_order: i32) -> i32 { if self.name == "born" || self.first == -4 { 0 } else if self.terms == [(0, self.terms[0].1, 2)] && !self.name.starts_with("born_two") { last_order } else { 0 } }
+    fn last(&self, last_order: i32) -> i32 { if let Some(l) = self.last { l } else if self.name == "born" || self.first == -4 { 0 } else if self.terms == [(0, self.terms[0].1, 2)] && !self.name.starts_with("born_two") { last_order } else { 0 } }
     /// Index pairs of the orders of two amplitudes that make the power p.
     fn pairs<T>(&self, a: &Amp<T>, b: &Amp<T>, p: i32) -> Vec<(usize, usize)> { (0..a.v.len()).filter_map(|i| { let j = p - a.first - i as i32 - b.first; (0..b.v.len() as i32).contains(&j).then_some((i, j as usize)) }).collect() }
     fn helicities<T: Real>(&self, ch: Channel, x: &[Amp<T>], p: i32) -> Vec<C<T>> {
@@ -284,13 +384,13 @@ fn moved<T: Real, const L: usize>(r: &Request, p: &Point, rules: &[Rule], used: 
     let top = p.momenta.iter().map(|v| v[0].to_f64()).fold(0.0, f64::max);
     let largest = p.size.iter().flatten().fold(0.0f64, |a, b| a.max(*b));
     let gain = (2f64.powi(-(T::BITS as i32) * 2 / 5).max(1e-20) * top / largest).max(1.0);
-    let base = run::<T, L>(r, &p.momenta, way)?;
+    let base = run::<T, L>(r, &p.momenta, way, false)?;
     let last = r.last_order;
     let mut out = Moved { amps: base.amps.iter().map(|a| vec![vec![vec![0.0; colours]; 16]; a.v.len()]).collect(), sums: rules.iter().map(|u| vec![(vec![0.0; 16], 0.0); (u.last(last) - u.first + 1) as usize]).collect() };
     for sample in 0..2 {
         let mut sign = api::signs(sample);
         let q: [[Wide; 4]; 5] = std::array::from_fn(|i| std::array::from_fn(|m| p.momenta[i][m] + Wide::from_f64_any(p.size[i][m] * gain * sign())));
-        let x = run::<T, L>(r, &q, way)?;
+        let x = run::<T, L>(r, &q, way, false)?;
         for (o, (a, b)) in out.amps.iter_mut().zip(x.amps.iter().zip(&base.amps)) { for i in 0..a.v.len() { for &h in used { for k in 0..colours { o[i][h][k] = o[i][h][k].max((a.v[i][h][k] - b.v[i][h][k]).abs_f64() / gain); } } } }
         for (o, u) in out.sums.iter_mut().zip(rules) { for (i, o) in o.iter_mut().enumerate() {
             let (a, b) = (u.helicities(r.channel, &x.amps, u.first + i as i32), u.helicities(r.channel, &base.amps, u.first + i as i32));
@@ -311,9 +411,10 @@ fn once<T: Real, const L: usize, U: Real, const M: usize>(r: &Request, p: &Point
     let path = paths(r.digits, r.cut);
     let colours = if r.channel == Channel::Gg { 3 } else { 2 };
     let used: Vec<usize> = (0..16).filter(|h| r.channel == Channel::Gg || (h >> 3 ^ h >> 2) & 1 == 1).collect();
-    let a = run::<T, L>(r, &p.momenta, Way { path: path[0], rotated: false, last_line: false })?;
-    let b = run::<T, L>(r, &p.momenta, Way { path: path[1], rotated: true, last_line: true })?;
-    let c = run::<U, M>(r, &p.momenta, Way { path: path[2], rotated: true, last_line: false })?;
+    let a = run::<T, L>(r, &p.momenta, Way { path: path[0], rotated: false, last_line: false }, false)?;
+    let b = run::<T, L>(r, &p.momenta, Way { path: path[1], rotated: true, last_line: true }, false)?;
+    // For the poles also with the two gluons exchanged.
+    let c = run::<U, M>(r, &p.momenta, Way { path: path[2], rotated: true, last_line: false }, r.contribution.has_poles() && r.channel == Channel::Gg)?;
     let gram = a.bare.smallest_gram;
     let (mut rest, mut largest) = (0f64, 0f64);
     let mut see = |x: C<T>| { let v = x.abs_f64(); if !(v <= rest) { rest = v; } };
@@ -321,6 +422,10 @@ fn once<T: Real, const L: usize, U: Real, const M: usize>(r: &Request, p: &Point
     let pole_rest = rest / largest;
     let mut rel = relations(&a.loops, &a.bare, path[1]).map_err(Refusal::Singular)?;
     rel.extend(more_relations(r, &a.loops, p));
+    if r.contribution.has_poles() {
+        let scale = Scale::new(r.top_mass.to::<T>(), r.mu_squared.to::<T>(), &path[0]);
+        rel.extend(poles::relations(&a.loops.event, &scale, &path[0], &path[1], r.fault, &pole_input(r, &a.loops, &a.parts, &scale)).into_iter().map(|(name, miss)| Relation { name, miss }));
+    }
     let worst = rel.iter().fold(&rel[0], |w, x| if x.miss > w.miss || x.miss.is_nan() { x } else { w }).clone();
     let last_bits = 2f64.powi(3 - T::BITS as i32);
 
@@ -335,7 +440,7 @@ fn once<T: Real, const L: usize, U: Real, const M: usize>(r: &Request, p: &Point
     }
     let top = |v: &Vec<Vec<f64>>| v.iter().flatten().fold(0.0f64, |m, x| if *x > m || x.is_nan() { *x } else { m });
     // Size of a quantity through e^0 and through the order in question.
-    let size: Vec<Vec<f64>> = a.amps.iter().map(|x| { let m: Vec<f64> = x.v.iter().map(|v| v.iter().flatten().map(|c| c.abs_f64()).fold(0.0, f64::max)).collect(); (0..m.len()).map(|o| m[..=o.max((-x.first) as usize).min(m.len() - 1)].iter().copied().fold(0.0, f64::max)).collect() }).collect();
+    let size: Vec<Vec<f64>> = a.amps.iter().map(|x| { let m: Vec<f64> = x.v.iter().map(|v| v.iter().flatten().map(|c| c.abs_f64()).fold(0.0, f64::max)).collect(); (0..m.len()).map(|o| if x.weight.is_some() { m[o] } else { m[..=o.max((-x.first) as usize).min(m.len() - 1)].iter().copied().fold(0.0, f64::max) }).collect() }).collect();
     let mut amps: Vec<Amplitude> = vec![];
     let (mut third, mut remainder) = (0f64, 0f64);
     for (q, x) in a.amps.iter().enumerate() {
@@ -346,9 +451,8 @@ fn once<T: Real, const L: usize, U: Real, const M: usize>(r: &Request, p: &Point
         let error: Vec<Vec<Vec<f64>>> = (0..x.v.len()).map(|o| {
             let (s, t) = (top(&ab[q][o]), top(&ac[q][o]));
             if !(s + t).is_finite() { return vec![vec![f64::INFINITY; colours]; 16]; }
-            two_way = two_way.max(s / size[q][o]);
-            third = third.max(t / size[q][o]);
-            let common = s.max(t) + 10.0 * if q > 0 { rest.max(left) } else { 0.0 } + (10.0 * worst.miss + last_bits) * size[q][o];
+            if size[q][o] > 0.0 || s.max(t) > 0.0 { two_way = two_way.max(s / size[q][o]); third = third.max(t / size[q][o]); }
+            let common = s.max(t) + 10.0 * match &x.weight { Some(w) => rest * w[o], None => if q > 0 { rest.max(left) } else { 0.0 } } + (10.0 * worst.miss + last_bits) * size[q][o];
             (0..16).map(|h| (0..colours).map(|k| if used.contains(&h) { 10.0 * ab[q][o][h][k].max(ac[q][o][h][k]) + common } else { 0.0 }).collect()).collect()
         }).collect();
         let value = x.v.iter().map(|v| v.iter().map(|h| h[..colours].iter().map(|z| C { re: z.re.wide(), im: z.im.wide() }).collect()).collect()).collect();
@@ -362,7 +466,7 @@ fn once<T: Real, const L: usize, U: Real, const M: usize>(r: &Request, p: &Point
     if !(worst.miss <= api::LIMIT_NORMAL) { return Err(Refusal::Relation { name: worst.name, miss: worst.miss, limit: api::LIMIT_NORMAL }); }
 
     let g = gram3(r.channel);
-    let rules = rules(r.contribution);
+    let rules = rules(r);
     let mut sums: Vec<Sum> = vec![];
     for u in &rules {
         let n = (u.last(r.last_order) - u.first + 1) as usize;

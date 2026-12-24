@@ -12,6 +12,7 @@ pub mod num;
 pub mod numerators;
 pub mod output;
 pub mod point;
+pub mod poles;
 pub mod poly;
 pub mod scalars;
 pub mod tensors;

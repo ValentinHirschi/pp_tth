@@ -35,6 +35,8 @@ pub enum Fault {
     Colour(usize, usize),
     /// Finite part of a counterterm left out: 0 mass and Yukawa coupling, 1 field of the top, 2 top loop in the gluon.
     Counterterm(usize),
+    /// Wrong sign of the three-parton term in the two-loop poles.
+    ThreeParton,
 }
 
 /// How one evaluation is done. Two different ones give an error estimate.

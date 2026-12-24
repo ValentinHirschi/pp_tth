@@ -17,7 +17,7 @@ The request is that of the `full_virtual` contribution:
      "n_light":5,"last_epsilon_power":1,"points":[[[E,px,py,pz], ... five momenta ...]]}
 
 * `points`: beams incoming, then top, antitop, Higgs outgoing, any frame. `top_mass`, `higgs_mass`, `mu_squared` are free.
-* `last_epsilon_power`: up to 1, with `digits` up to 2. Entries that only concern stored integrals (`anchor`, caches, `source_digits`) are accepted and ignored.
+* `last_epsilon_power`: up to 1, with `digits` up to 2. Entries that only concern stored integrals (`anchor`, caches, `source_digits`) are accepted and ignored by `full_virtual`.
 * `n_light`: 0 to 5 massless flavours in the loops and in the running of alpha_s.
 * `--fine`: 256-bit numbers from the start. `--summed`: without the single helicities.
 * `--no-relations`: skips the exact relations below. The output then says `"relations_checked":false`, the table `SWITCHED OFF`.
@@ -64,6 +64,27 @@ Measured at a few events, partly on a busy computer; other events and computers 
 **Limits.** Near an edge of phase space digits are lost; then a longer type follows by itself and the run takes longer. `input_error` is an estimate from two
 moved events; masses and scale count as exact. Events in a plane with the beams or at a threshold are refused as before. The older route with an anchor (`src/kinematics.rs` of the repository) uses the
 momenta without this rule: the two routes stand at events that differ at the level of 1e-16.
+
+### Two-loop poles, light poles, Born and one-loop poles with `digits`
+
+    pp_tth.full_gluon_poles(momenta, "173.3", 125, "30625", digits=30)["digits"]["sums"]["two_loop_poles"]    # e^-4 to e^-1
+
+| contribution (N = 1 to 130, any event) | quantities in `sums` and per helicity |
+|---|---|
+| `full_gluon_poles` (gg, n_light 5) | `two_loop_poles`, `two_loop_poles_of_the_tree` (without the one-loop hard part); 't Hooft-Veltman, 2 < M0 \| M2 > in (alpha_s/4 pi)^2 |
+| `two_loop_light_poles` | `light_poles` (e^-3 to e^-1, linear in n_light), gg also `light_poles_without_pure_one_loop` |
+| `born_and_poles` | `born_charges_12` ..., `infrared_poles`, `ultraviolet_counterterm` (through e^2) |
+| `light_quark` | `light_bare`, `light_renormalized` (`last_epsilon_power` up to 2, the default) |
+
+Python: `digits=` in the functions of the same name, `light_quark` through `with_digits`. Every run computes the one-loop amplitude too, so also the two
+smaller contributions take seconds and refuse the same events. Added relations at every event: the one-loop soft matrix against the infrared poles of the one-loop
+program, Gamma1 (gg) and the matrices in two colour bases with two polylogarithms, exchange of the gluons, first and second power of n_light, a second scale from the running.
+No relation sees a common change of the constants of the anomalous dimensions, for instance of the two-loop cusp at place 25: only the unit test `constants_of_the_literature` does.
+
+**Not available with `digits`, and refused:** `tree_poles_only`, `one_loop_hard`, `cdr_hard_epsilon_one`, `native_cdr` (CDR needs parts of the older route), and `anchor` with its options.
+The message names the entry, except for `one_loop_hard` and `cdr_hard_epsilon_one` at a point of a request to the program: there it only says that five momenta are expected
+(`anchor`: stored integrals in double precision: `FullVirtualCalculator`, `LightQuarkCalculator`; `full_virtual` ignores them as before). The full two-loop poles of the quark channel are not in the program; its two-loop part with one
+light loop is separate; other two-loop finite parts exist only at stored events.
 
 ## What comes out
 
@@ -134,10 +155,13 @@ Neither covers a mistake in the formulas.
 | `src/checks.rs` | exact relations |
 | `src/api.rs`, `src/bin/oneloop-live.rs`, `src/output.rs`, `src/json.rs` | the call, the program, JSON |
 | `src/digits.rs`, `src/ask.rs`, `src/point.rs` | the call with `digits`, its JSON, decimal input and the event line |
+| `src/poles.rs` | anomalous dimensions, two-loop poles and light poles, each in two forms |
 | `src/num.rs`, `src/fl.rs`, `src/poly.rs`, `src/kinematics.rs` | number types, polynomials, events and wavefunctions |
 | `tests/reference.rs` | MadLoop tables and stored amplitudes, all helicities |
 | `tests/properties.rs` | Ward identity, exchange of gluons, of top and antitop, frames, units, scale, planted faults |
 | `tests/digits.rs` | digits: constants, planted cuts to double precision, frames, 40 against 17 digits of input, squares against each other |
+| `tests/poles.rs` | poles with digits: planted cuts, wrong sign of the three-parton term, exchange of the gluons, second scale, contributions against each other |
+| `examples/edge_events.rs` | events with two tops nearly at rest to each other, or with a chosen mass of the pair |
 | `examples/digits_compare.rs`, `examples/stored_squares.rs` | two answers with `digits` number by number; stored amplitudes through e^2 and stored squares |
 | `tests/program.rs` | exit codes, fields, bad requests |
 | `tests/release_test.sh`, `tests/release/` | clean copy, build, one new event per channel, impossible events |

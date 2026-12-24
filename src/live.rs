@@ -82,7 +82,7 @@ pub fn wants_digits(request: &str) -> bool {
 pub fn with_digits(request: &str) -> Result<(String, bool), String> {
     use oneloop_live::{ask, json::Json};
     if !Json::parse(request)?.get("contribution").is_some_and(|c| c.text().is_some()) {
-        return Err("digits needs a contribution: full_virtual, one_loop_squared or light_squared_double_virtual".into());
+        return Err("digits needs a contribution: full_virtual, one_loop_squared, light_squared_double_virtual, full_gluon_poles, two_loop_light_poles, born_and_poles or light_quark".into());
     }
     let mut refused = None;
     let (objects, code) = ask::run(request, None, false, |i, _, answer| {

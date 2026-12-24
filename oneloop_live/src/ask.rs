@@ -45,15 +45,21 @@ pub fn read(text: &str, digits: Option<u32>, summed: bool) -> Result<Vec<Request
     let Json::Object(o) = &j else { return Err("the request must be a JSON object".into()) };
     if let Some(x) = long { return Err(format!("the JSON number {x} has more digits than a double: write it as a string")); }
     // The release accepts the entries from `anchor` on for its stored integrals; they have no meaning here.
-    let known = ["channel", "contribution", "top_mass", "higgs_mass", "mu_squared", "n_light", "points", "last_epsilon_power", "digits", "anchor", "anchor_reduction_table", "boundary_cache", "published_boundary", "source_digits", "warm_digits"];
+    let named = Contribution::ALL.iter().map(|c| c.name()).collect::<Vec<_>>().join(", ");
+    let contribution = match j.get("contribution") { None => Contribution::FullVirtual, Some(x) => Contribution::ALL.into_iter().find(|c| x.text() == Some(c.name())).ok_or_else(|| format!("with digits: contribution must be one of {named}"))? };
+    // Entries that change what the poles are made of.
+    for k in ["tree_poles_only", "native_cdr"] { if j.get(k).is_some_and(|x| !matches!(x, Json::Null | Json::Bool(false))) { return Err(format!("{k} is not available with digits")); } }
+    if contribution != Contribution::FullVirtual { for k in ["anchor", "anchor_reduction_table", "published_boundary", "source_digits", "warm_digits"] { if j.get(k).is_some_and(|x| *x != Json::Null) { return Err(format!("{k} belongs to the route with stored integrals, which has no digits; leave it out")); } } }
+    let known = ["tree_poles_only", "native_cdr", "channel", "contribution", "top_mass", "higgs_mass", "mu_squared", "n_light", "points", "last_epsilon_power", "digits", "anchor", "anchor_reduction_table", "boundary_cache", "published_boundary", "source_digits", "warm_digits"];
     for (k, _) in o { if !known.contains(&k.as_str()) { return Err(format!("unknown entry {k}")); } }
     let need = |k: &str| j.get(k).ok_or(format!("{k} is missing")).and_then(|x| number(x, k));
     let whole = |k: &str, low: i64, high: i64| -> Result<Option<i64>, String> { match j.get(k) { None | Some(Json::Null) => Ok(None), Some(x) => x.number().filter(|x| *x == x.trunc() && *x >= low as f64 && *x <= high as f64).map(|x| Some(x as i64)).ok_or(format!("{k} must be a whole number from {low} to {high}")) } };
     let channel = match j.get("channel") { None => Channel::Qqbar, Some(x) => match x.text() { Some("qqbar") => Channel::Qqbar, Some("gg") => Channel::Gg, _ => return Err("channel must be qqbar or gg".into()) } };
-    let contribution = match j.get("contribution").map(|x| x.text()) { None | Some(Some("full_virtual")) => Contribution::FullVirtual, Some(Some("one_loop_squared")) => Contribution::OneLoopSquared, Some(Some("light_squared_double_virtual")) => Contribution::LightSquared, _ => return Err("with digits: contribution must be full_virtual, one_loop_squared or light_squared_double_virtual".into()) };
     let n_light = match whole("n_light", 0, 5)? { Some(x) => x, None if contribution == Contribution::LightSquared => 0, None => return Err("n_light is missing".into()) };
-    let last = whole("last_epsilon_power", -2, 2)?.unwrap_or(0).max(0) as i32;
-    if last > 0 && contribution != Contribution::FullVirtual { return Err(format!("{} ends at e^0", contribution.name())); }
+    let last = whole("last_epsilon_power", -2, 2)?;
+    if last.is_some() && contribution.has_poles() { return Err(format!("{} has fixed orders in e: leave out last_epsilon_power", contribution.name())); }
+    let last = last.unwrap_or(if contribution == Contribution::LightQuark { 2 } else { 0 }).max(0) as i32;
+    if last > 0 && !contribution.has_last_order() { return Err(format!("{} ends at e^0", contribution.name())); }
     let digits = match digits { Some(d) => d, None => whole("digits", 1, 1_000_000).map_err(|_| format!("digits must be a whole number from 1 to {MOST}"))?.map_or(DEFAULT_DIGITS, |d| d as u32) };
     check_digits(digits)?;
     let (top, higgs, mu2) = (need("top_mass")?, need("higgs_mass")?, need("mu_squared")?);
@@ -136,7 +142,10 @@ pub fn answer(r: &Request, x: &Answer, seconds: f64) -> Json {
     } else {
         // Contributions that exist only here: the sums as doubles, then the diagnostics.
         let mut o: Vec<(String, Json)> = vec![("status".into(), t("ok")), ("contribution".into(), t(r.contribution.name())), ("channel".into(), t(if r.channel == Channel::Gg { "gg" } else { "qqbar" })), ("mu_squared".into(), n(r.mu_squared.f64()))];
-        if r.contribution == Contribution::OneLoopSquared { o.push(("n_light".into(), n(r.n_light as f64))); } else { o.push(("normalization".into(), t("coefficient of n_l^2"))); }
+        let loops = "2<Born|two-loop>, coefficient of (alpha_s/(4pi))^2, 't Hooft-Veltman, MS-bar alpha_s^(5)(mu), decoupled top";
+        let what = match r.contribution { Contribution::LightSquared => "coefficient of n_l^2".to_string(), Contribution::GluonPoles => loops.into(), Contribution::LightPoles => format!("{loops}; the part linear in n_l, times n_light; one top loop contained"), Contribution::BornAndPoles => "g_s = y_t/sqrt2 = 1, factor 1/(16 pi^2) contained; 2<Born|...>; born_charges: <Born|T_i.T_j|Born>".into(), _ => String::new() };
+        if r.contribution != Contribution::LightSquared { o.push(("n_light".into(), n(r.n_light as f64))); }
+        if !what.is_empty() { o.push(("normalization".into(), t(what))); }
         for s in &x.sums {
             let re = Json::List(s.value.iter().zip(&s.zero).map(|(v, z)| n(if *z { 0.0 } else { v.re.to_f64() })).collect());
             o.push((s.name.clone(), object(vec![("epsilon_powers", Json::List((0..s.value.len()).map(|i| n((s.first + i as i32) as f64)).collect())), ("value", re), ("abs_error", Json::List(s.value.iter().zip(&s.error).map(|(v, e)| n(e + f64::EPSILON * size(v))).collect())), ("input_error", list(&s.input, |x| n(*x)))])));

@@ -67,7 +67,7 @@ pub struct Path {
 }
 /// Constants that a test can cut to double precision.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Default)]
-pub enum Cut { #[default] None, Pi, Zeta3, Zeta5, Scale, Measure, Counterterm, Dipole, Polarisation, Unit, Light }
+pub enum Cut { #[default] None, Pi, Zeta3, Zeta5, Scale, Measure, Counterterm, Dipole, Polarisation, Unit, Light, Eta, Cusp, Gamma1 }
 impl Path {
     pub fn constants<T: Real>(&self) -> Constants<T> {
         if self.second { return Constants::series(); }

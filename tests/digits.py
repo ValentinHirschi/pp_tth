@@ -62,6 +62,47 @@ for c, names in (('one_loop_squared', ('bare', 'renormalized', 'hard')), ('light
     r = pp_tth.with_digits({'contribution': c, 'channel': 'gg', 'top_mass': mt, 'higgs_mass': mh, 'mu_squared': mu2, 'n_light': 5, 'digits': 18, 'points': [LINE]})
     assert len(r) == 1 and r[0]['status'] == 'ok' and all(n in r[0]['digits']['sums'] for n in names), c
 
+# The poles: digits=N in their own functions, the same strings through with_digits, doubles beside the older result.
+common = dict(top_mass='173.3', higgs_mass='125', mu_squared='30625', n_light=5, digits=18, points=[LINE])
+def pole_digits(contribution, channel, call):
+    r = call(LINE, mt, mh, mu2, digits=18)
+    assert r['status'] == 'ok' and r['digits']['reached_digits'] >= 18, contribution
+    assert pp_tth.with_digits(dict(common, contribution=contribution, channel=channel))[0]['digits'] == r['digits'], contribution
+    return r['digits']
+poles = pole_digits('full_gluon_poles', 'gg', pp_tth.full_gluon_poles)
+light = pole_digits('two_loop_light_poles', 'gg', lambda *a, **k: pp_tth.two_loop_light_poles('gg', *a, 5, **k))
+one = pole_digits('born_and_poles', 'qqbar', lambda *a, **k: pp_tth.born_and_poles('qqbar', *a, 5, **k))
+quark = pp_tth.with_digits(dict(common, contribution='light_quark', channel='qqbar'))[0]['digits']
+def value(x, name, order):
+    x = next(x for x in x['sums'][name] if x['epsilon_power'] == order)
+    return complex(float(x['value']), float(x.get('imaginary', 0)))
+g = [[float(x) for x in v] for v in poles['event_used']['momenta']]
+q = [[float(x) for x in v] for v in one['event_used']['momenta']]
+number = lambda x: complex(x['re'], x['im']) if isinstance(x, dict) else complex(*x) if isinstance(x, (list, tuple)) else x
+old_quark = pp_tth.LightQuarkCalculator().evaluate(q, 173.3, 125.0, 30625.0, 5)['light_quark_loop']['renormalized_interference']
+for old, new in ((pp_tth.full_gluon_poles(g, 173.3, 125.0, 30625.0)['hv_spin_sum']['fourth'], value(poles, 'two_loop_poles', -4)),
+                 (pp_tth.two_loop_light_poles('gg', g, 173.3, 125.0, 30625.0, 5)['hv_spin_sum']['higher_poles'][1], value(light, 'light_poles', -3)),
+                 (pp_tth.born_and_poles('qqbar', q, 173.3, 125.0, 30625.0, 5)["sum"]["ir_poles"][0], value(one, 'infrared_poles', -2)),
+                 (old_quark[2], value(quark, 'light_renormalized', 0).real)):
+    assert abs(number(old) - new) <= 1e-12 * abs(new), (old, new)
+for bad in (dict(tree_poles_only=True), dict(one_loop_hard=[1.0] * 16)):
+    try: pp_tth.full_gluon_poles(LINE, mt, mh, mu2, digits=18, **bad)
+    except (ValueError, TypeError): pass
+    else: raise AssertionError(bad)
+
+for f in (lambda d: pp_tth.full_gluon_poles(LINE, mt, mh, mu2, digits=d), lambda d: pp_tth.two_loop_light_poles('gg', LINE, mt, mh, mu2, 5, digits=d), lambda d: pp_tth.born_and_poles('gg', LINE, mt, mh, mu2, 5, digits=d)):
+    for bad, error in ((True, TypeError), (16.5, TypeError), (0, ValueError), (131, ValueError)):
+        try: f(bad)
+        except error: pass
+        else: raise AssertionError(bad)
+# With digits these two entries can be there if they are False.
+gluon = dict(common, contribution='full_gluon_poles', channel='gg')
+assert pp_tth.with_digits(dict(gluon, tree_poles_only=False, native_cdr=False))[0]['digits'] == poles
+for name in ('tree_poles_only', 'native_cdr'):
+    try: pp_tth.with_digits(dict(gluon, **{name: True}))
+    except ValueError as e: assert name in str(e)
+    else: raise AssertionError(name)
+
 # The program: the same strings as the module, exit codes, and what is refused.
 def program(**request):
     q = subprocess.run([binary], input=json.dumps(request), text=True, capture_output=True)
@@ -71,7 +112,9 @@ base = dict(contribution='full_virtual', channel='qqbar', top_mass='173.3', higg
 code, out, err = program(**base, digits=25)
 assert (code, err) == (0, ''), err
 assert json.loads(out)[0]['digits'] == d
-for change, reason in ((dict(digits=300), 'zeta(5)'), (dict(digits=25, contribution='born_and_poles'), 'contribution'), (dict(digits=25, points=[LINE.replace('36000000/3003289', '4/1')]), 'point 1'), (dict(), 'invalid input JSON')):
+for change, reason in ((dict(digits=300), 'zeta(5)'), (dict(digits=25, contribution='no_such_poles'), 'contribution'), (dict(digits=25, contribution='full_gluon_poles'), 'last_epsilon_power'),
+    (dict(digits=25, tree_poles_only=True), 'tree_poles_only'), (dict(digits=25, native_cdr=True), 'native_cdr'),
+    (dict(digits=25, contribution='light_quark', anchor=[[0.0] * 4] * 5), 'anchor'), (dict(digits=25, points=[LINE.replace('36000000/3003289', '4/1')]), 'point 1'), (dict(), 'invalid input JSON')):
     code, out, err = program(**{**base, **change})
     assert code == 1 and out == '' and reason in err, (change, code, err)
 no_contribution = {k: v for k, v in base.items() if k != 'contribution'}
