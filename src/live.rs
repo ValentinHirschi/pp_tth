@@ -74,13 +74,34 @@ pub const DIGITS_NOT_REACHED: u8 = oneloop_live::ask::NOT_REACHED as u8;
 
 /// Whether a request is for `with_digits`: it asks for digits, or for a contribution that exists only there.
 pub fn wants_digits(request: &str) -> bool {
-    oneloop_live::ask::is_mine(request)
+    oneloop_live::ask::is_mine(request) || quark_nl1::ask::is_mine(request)
+}
+
+/// The contribution `two_loop_light_finite`, with or without digits; the answer as in `with_digits`.
+fn two_loop_light_finite(request: &str) -> Result<(String, bool), String> {
+    use quark_nl1::{api::Refusal, ask};
+    let mut refused = None;
+    let (objects, code) = ask::run(request, None, |i, answer| match answer {
+        Ok(_) | Err(Refusal::NotReached { .. }) => {}
+        Err(e) => {
+            refused.get_or_insert(format!("point {}: {e}", i + 1));
+        }
+    })?;
+    if let Some(reason) = refused {
+        return Err(reason);
+    }
+    let mut text = String::new();
+    oneloop_live::json::Json::List(objects).write(&mut text);
+    Ok((text, code != ask::NOT_REACHED))
 }
 
 /// Answers a JSON request with `digits`: a JSON array with one object per event, and whether all digits asked for were
 /// reached. An event without a reliable answer stops the batch with the reason.
 pub fn with_digits(request: &str) -> Result<(String, bool), String> {
     use oneloop_live::{ask, json::Json};
+    if quark_nl1::ask::is_mine(request) {
+        return two_loop_light_finite(request);
+    }
     if !Json::parse(request)?.get("contribution").is_some_and(|c| c.text().is_some()) {
         return Err("digits needs a contribution: full_virtual, one_loop_squared, light_squared_double_virtual, full_gluon_poles, two_loop_light_poles, born_and_poles or light_quark".into());
     }

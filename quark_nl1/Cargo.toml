@@ -1,0 +1,37 @@
+[package]
+name = "quark_nl1"
+version = "0.1.0"
+edition = "2021"
+description = "Finite two-loop amplitude for q qbar to t tbar H, part with one light-quark loop"
+publish = false
+
+[lib]
+path = "src/lib.rs"
+test = false # the tests are in tests/, so that the library is compiled only once
+doctest = false
+
+[[bin]]
+name = "quark-nl1"
+path = "src/bin/quark-nl1.rs"
+test = false
+
+[dependencies]
+# JSON, decimal input and the rule from momenta to one exact event.
+oneloop_live = { path = "../oneloop_live" }
+# Integers and fractions only. All floating point numbers of this crate are its own.
+numerica = { version = "=3.0.2", default-features = false }
+
+# The library behind the integers of numerica. The results do not depend on it. One of the two is needed; pp_tth takes the one it already has.
+[features]
+default = ["malachite"]
+malachite = ["numerica/integer-malachite", "numerica/float-astro"]
+gmp = ["numerica/integer-gmp", "numerica/float-mpfr"]
+
+[profile.release]
+opt-level = 3
+debug = false
+
+[profile.test]
+opt-level = 3
+
+[workspace]

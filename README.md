@@ -48,6 +48,8 @@ The coefficient of $n_l^2$ from two closed massless-quark loops is complete thro
 
 The two-loop calculation extracts the coefficient linear in the number of massless quark flavours, with one massive top. The physical result multiplies this coefficient by five. In quark annihilation the complete mixed light–top term, proportional to $n_l n_h$, has been checked through the finite part at three published points. The UV-renormalized poles of the full linear-light term have also been checked in both channels at four physical points. The other finite colour structures are in progress. [Two-loop results and conventions](TWO_LOOP_LIGHT_FLAVOUR.md)
 
+The finite $n_l^1$ part for quark annihilation, $n_l$ and $n_l n_h$ terms, can be computed at a new event with one call, at $m_t=\mu=173.3$ GeV and $m_H=125$ GeV; events too close to an edge of phase space are refused. At eight random events it agrees with separately written programs. An earlier, much stricter test was not passed, and the new comparison does not explain that. A separate review of the program on 24 December 2026 found no error in it, but did not derive the formulas again. This term alone is not a cross section. [Call](#finite-light-flavour-part-for-quark-annihilation) · [Definition and limits](quark_nl1/README.md) · [Tests passed and not passed](quark_nl1/README.md#what-is-known-and-what-is-not)
+
 Use the JSON contribution `two_loop_light_poles` or the Python function `pp_tth.two_loop_light_poles(channel, momenta, mt, mh, mu_squared, n_light=1)` for the signed Born–two-loop interference. Set `n_light=5` for its physical multiplicity. The coupling is five-flavour MS-bar αs⁽⁵⁾(μ) with the massive top subtracted at zero momentum at every requested `mu_squared`. Results have units of inverse mass squared with `(αs/(4π))²` stripped. Each result includes all 16 HV helicities and the CDR spin sum. Quark annihilation returns every pole through ε⁻¹ using the analytic light-loop hard form factor. Gluon fusion through ε⁻² also needs only tree amplitudes and this form factor. To obtain the complete gg single pole, supply a full-virtual `anchor` in JSON or call `FullVirtualCalculator.two_loop_light_poles(momenta, mt, mh, mu_squared, n_light=1)` on a gluon calculator prepared through one-loop ε⁰. The result records the scalar source and the propagated uncertainty. Without that optional hard input, `complete_through_epsilon_power` is −2, `single` is null and `required_for_single_pole` identifies the input.
 
 Run `cargo run --release --offline --locked --example two_loop_poles` for the eight channel/kinematics comparisons to the Chen tables and the three bare-to-renormalized quark-channel checks from the Agarwal tables. The latter compare the computed UV addition plus the published bare coefficient to the independent IR pole prediction and the published finite coefficient. [Numeric results](benchmarks/two-loop-light-poles.json)
@@ -128,6 +130,16 @@ This gives all four HV poles, typically in 2 to 4 s for an ordinary event, or a 
 **Fixed on 24 December 2026.** Earlier versions lose digits without a warning when the top or antitop flies almost exactly along the negative z axis: at |p_z| = 200 GeV the helicity amplitudes of the Born are off by 4·10⁻⁷ at a transverse momentum of 1 MeV and by 1 % at 0.01 MeV. This concerns `born_and_poles`, `two_loop_light_poles`, `light_quark` and `full_gluon_poles`. At a transverse momentum of 1 GeV the error, spin sum included, is about 2·10⁻¹² at |p_z| = 200 GeV and 1·10⁻¹⁰ at 1500 GeV; it grows with the momentum.
 
 `computed_one_loop` states the errors of ε⁻² and ε⁻¹, `one_loop_hard_source` the origin of the input. `tree_poles_only` (JSON `true`, Python `True`) returns only ε⁻⁴ and ε⁻³, in milliseconds. ε⁻¹ in CDR needs the older route or a `cdr_hard_epsilon_one`. For very fast tops the Born loses digits, up to about 5·10⁻¹⁴ relative at 15 times the threshold energy. The stated errors of ε⁻² and ε⁻¹ include this. Results from the Born alone state no error. [Test](tests/full_gluon_poles_one_call.py)
+
+### Finite light-flavour part for quark annihilation
+
+```sh
+jq '. + {contribution:"two_loop_light_finite", channel:"qqbar", mu_squared:"30032.89"} | del(.n_light) |
+    (.top_mass, .higgs_mass, .points[][][]) |= tostring' point.json |
+  cargo run --release --locked --bin pp_tth
+```
+
+`two_loop_light_finite` gives the finite part of 2 Re⟨M₀|M₂⟩ with one closed light-quark loop, plus the part of the squared one-loop amplitude linear in $n_l$, with stated errors; multiply by $n_l$. It knows only `qqbar`, $m_t=\mu=173.3$ GeV and $m_H=125$ GeV. `digits` from 1 to 64 works as above, but if N is not reached there is no number. In Python: `pp_tth.two_loop_light_finite("qqbar", momenta, 173.3, 125, 173.3**2, digits=16)`. The poles cancel at every event, but that does not test the finite part; this term alone is not a cross section. [Definition, comparisons and what is not known](quark_nl1/README.md) · [Test](tests/two_loop_light_finite.py)
 
 To test a clean copy with one new event per channel, run `bash oneloop_live/tests/release_test.sh`.
 

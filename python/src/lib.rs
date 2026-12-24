@@ -162,6 +162,27 @@ fn full_virtual<'py>(
     as_python(py, &result)
 }
 
+/// The finite n_l^1 part of the two-loop amplitude for q qbar -> t tbar H, with the squared one-loop term linear in n_l.
+/// Only channel "qqbar", top_mass 173.3, higgs_mass 125 and mu_squared 173.3**2. digits=N, 1 to 64: as in full_virtual;
+/// result["digits"] is there also without it. Definition: quark_nl1/README.md.
+#[pyfunction]
+#[pyo3(signature=(channel,momenta,top_mass,higgs_mass,mu_squared,*,digits=None))]
+fn two_loop_light_finite<'py>(
+    channel: &str,
+    momenta: &Bound<'py, PyAny>,
+    top_mass: &Bound<'py, PyAny>,
+    higgs_mass: &Bound<'py, PyAny>,
+    mu_squared: &Bound<'py, PyAny>,
+    digits: Option<Bound<'py, PyAny>>,
+) -> PyResult<Bound<'py, PyAny>> {
+    let digits = digits.map(|d| whole("digits", &d)).transpose()?;
+    let request = serde_json::json!({
+        "contribution": "two_loop_light_finite", "channel": channel, "digits": digits, "points": [exact(momenta)?],
+        "top_mass": exact(top_mass)?, "higgs_mass": exact(higgs_mass)?, "mu_squared": exact(mu_squared)?,
+    });
+    answer_with_digits(momenta.py(), &request)?.get_item(0)
+}
+
 /// Full Born, UV counterterms and signed universal infrared poles, resolved by helicity.
 /// digits=N: as in full_virtual.
 #[pyfunction]
@@ -549,6 +570,7 @@ fn pp_tth(module: &Bound<'_, PyModule>) -> PyResult<()> {
     module.add_function(wrap_pyfunction!(published_anchor, module)?)?;
     module.add_function(wrap_pyfunction!(full_virtual, module)?)?;
     module.add_function(wrap_pyfunction!(with_digits, module)?)?;
+    module.add_function(wrap_pyfunction!(two_loop_light_finite, module)?)?;
     module.add_function(wrap_pyfunction!(full_gluon_poles, module)?)?;
     module.add_function(wrap_pyfunction!(two_loop_light_poles, module)?)?;
     module.add_function(wrap_pyfunction!(born_and_poles, module)?)

@@ -447,6 +447,8 @@ fn main() -> std::process::ExitCode {
                 "digits=N (1 to 130) asks for N correct digits of full_virtual (then also last_epsilon_power 2), one_loop_squared or ",
                 "light_squared_double_virtual, both through epsilon^0. Momenta, masses and scale can then be decimal strings or fractions of ",
                 "any length, and a point can be an event line NL1v1. full_gluon_poles, two_loop_light_poles, born_and_poles and light_quark know digits too, without anchor. Exit code 4: digits not reached. See oneloop_live/README.md.\n",
+                "two_loop_light_finite is the finite n_l^1 part of the two-loop amplitude for qqbar, only for m_t = mu = 173.3 GeV and ",
+                "m_H = 125 GeV, with or without digits=N (1 to 64). See quark_nl1/README.md.\n",
                 "With anchor (five external momenta) full_virtual uses the older route, which needs integrals stored or solved at the anchor ",
                 "and cannot compute a new event by itself; it requires n_light = 5. ",
                 "It accepts last_epsilon_power (−2 to +2, default 0), source_digits (native default 12, published default 6), ",

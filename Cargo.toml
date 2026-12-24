@@ -8,7 +8,7 @@ description = "One-loop QCD amplitudes for top-pair plus Higgs production"
 [workspace]
 members = ["python"]
 default-members = ["."]
-exclude = ["reduction", "oneloop_live"]
+exclude = ["reduction", "oneloop_live", "quark_nl1"]
 resolver = "3"
 
 [dependencies]
@@ -16,6 +16,7 @@ blake3 = "1"
 flate2 = "1"
 num-complex = "0.4"
 oneloop_live = { path = "oneloop_live" }
+quark_nl1 = { path = "quark_nl1", default-features = false, features = ["gmp"] }
 symbolica = { version = "~3.0.2", default-features = false, features = ["integer-gmp", "float-mpfr", "serde", "bincode"] }
 symbolica-amflow = { git = "https://github.com/alphal00p/RustFlow", rev = "8e5cb6cf9b2bd416784557a3a3cfd558b699bea5" }
 feynkit-amplitude = { git = "https://github.com/alphal00p/gammaloop", rev = "cd79757a5285b44dbe29feed37040a731ace795e", default-features = false, features = ["native"] }
