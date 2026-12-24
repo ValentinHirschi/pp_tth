@@ -190,7 +190,8 @@ tbody th{font-weight:590}
 .calls,.pair,.stored{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--gap);margin-top:24px}
 .calls{font-size:14px;line-height:1.4}
 .calls h3,.stored h3,.daily h3{margin-bottom:9px}
-.calls h3 span{font-size:14px;font-weight:600;color:var(--link)}
+.calls h3 .state{display:inline-flex;margin-left:5px;font-size:13px;vertical-align:middle}
+.calls a{white-space:nowrap}
 pre{margin:8px 0;padding:12px 15px;line-height:1.45;white-space:pre-wrap;overflow-wrap:anywhere;border-radius:9px;background:var(--back);color:var(--ink)}
 .map{table-layout:fixed;margin:18px 0 0}
 .map th:first-child{width:19%}
@@ -482,7 +483,6 @@ footer{border-top:1px solid var(--edge);padding:22px 0 30px}
   .map tbody th{font-size:16px}
   .history th:first-child{width:26%}
   .intro h1{font-size:clamp(30px,7vw,40px);line-height:1.07}
-  .intro h1>span{display:block;margin-bottom:.2em}
   .intro p,aside{font-size:15px}
   .subheading a{font-size:13px}
   .chart{padding:16px 13px}
@@ -540,7 +540,7 @@ footer{border-top:1px solid var(--edge);padding:22px 0 30px}
 }
 @media screen and (min-width:761px){
   .nav{min-height:56px}
-  .intro{padding-block:12px;grid-template-columns:1.4fr 1fr;gap:28px}
+  .intro{padding-block:12px;grid-template-columns:1.04fr 1fr;gap:28px}
   .intro h1{font-size:clamp(36px,3vw,44px);margin:5px 0 8px}
   .intro p{font-size:16px;line-height:1.42;max-width:none}
   aside{font-size:14px}
@@ -561,7 +561,7 @@ footer{border-top:1px solid var(--edge);padding:22px 0 30px}
   .chartnote{line-height:1.4;padding-top:6px}
 }
 @media screen and (min-width:761px) and (max-width:1000px){
-  .intro{grid-template-columns:1.16fr 1fr;gap:16px}
+  .intro{grid-template-columns:1fr 1.16fr;gap:16px}
   .intro h1{font-size:31px}
   .intro p{font-size:14px}
   .intro aside{font-size:13px;padding-left:12px}
@@ -584,7 +584,6 @@ footer{border-top:1px solid var(--edge);padding:22px 0 30px}
   .stored{line-height:1.36}
   .stored .survey{font-size:13px}
   .stored table :is(th,td){padding-block:2px}
-  #underway .stored :is(p,table)+p{margin-top:4px}
   .digits .explain strong+strong{margin-left:6px}
   #underway details>div{line-height:1.34}
   #underway .pair details p+p{margin-top:3px}
@@ -638,9 +637,6 @@ footer{border-top:1px solid var(--edge);padding:22px 0 30px}
   #underway .work details .groups :is(td,th){padding-block:2px}
   #underway .log details .day li{padding-block:1px}
   #underway .day li{padding-block:2px}
-}
-@media screen and (min-width:552px) and (max-width:760px){
-  #call{grid-template-columns:minmax(0,1.37fr) minmax(0,1fr);gap:16px}
 }
 @media screen and (min-width:565px) and (max-width:760px){
   .diary{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:0 20px}
@@ -734,6 +730,40 @@ footer{border-top:1px solid var(--edge);padding:22px 0 30px}
   .calls{line-height:1.32}
   .work .explain .stage{margin-block:6px}
   #underway .pair details :is(.groups,.precision) :is(td,th){padding-block:1.5px}
+}
+.intro aside .scope{display:block;margin-top:5px}
+.stored .parts{font-size:13px;line-height:1.36;margin:6px 0}
+.stored .parts thead{background:var(--back)}
+.stored .parts :is(td,th){padding:3px 5px;text-align:left;vertical-align:middle}
+.stored .parts td:not(:nth-child(2)){font:inherit;letter-spacing:inherit}
+.stored .parts :is(td,th):nth-child(2){text-align:right}
+.stored .parts th:first-child{width:26%}
+.stored .parts th:last-child{width:25%}
+.stored .survey caption{text-align:left;margin-top:6px}
+.intro aside li{text-wrap:pretty}
+@media screen and (max-width:520px){
+  .intro h1>span{display:block;margin-bottom:.2em}
+}
+@media screen and (max-width:420px){
+  .intro aside li{font-size:13px;letter-spacing:-.015em}
+}
+@media screen and (min-width:552px) and (max-width:760px){
+  #call{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:14px}
+}
+#underway .stored :is(p,table)+p{margin-top:4px}
+#qqbar .explain p:first-child strong{margin-right:0}
+
+@media screen and (min-width:901px) and (max-width:1000px){
+  body{width:95%}
+}
+@media screen and (min-width:761px) and (max-width:1230px){
+  .intro aside{padding-left:13px}
+  #underway :is(.pair,.stored){column-gap:24px}
+  .digits .explain p+p{margin-top:3px}
+  .digits h3{margin-bottom:5px}
+}
+@media screen and (max-width:760px){
+  #underway .stored details p+p,#underway .pair details p+p{margin-top:3px}
 }
 @media print{
   @page{size:A4;margin:12mm}
