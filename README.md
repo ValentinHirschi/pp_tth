@@ -2,7 +2,7 @@
 
 This project computes the Born and complete one-loop QCD helicity amplitudes for q q̄ → t t̄ H and gg → t t̄ H. Both channels reproduce signed complex MadLoop interferences through the finite term at six events each. At the published gluon-fusion benchmark, the spin sum reproduces all five printed coefficients from ε⁻² through ε². [Helicity comparisons](benchmarks/oneloop-full-amplitude.md) · [Published benchmark replay](benchmarks/full-virtual-buccioni.json)
 
-**Status, 23 December 2026.** `full_virtual` without an anchor computes any new event of both channels directly, through ε¹, for any top and Higgs mass. The older call with an anchor still does not accept the stored starting integrals of the release. [New call](#full-virtual-at-any-event) · [Older call](#full-virtual-with-an-anchor)
+**Status, 23 December 2026.** `full_virtual` without an anchor computes any new event of both channels directly, through ε¹, for any top and Higgs mass. `full_gluon_poles` gives all four two-loop poles of a new gluon event. The older call with an anchor still does not accept the stored starting integrals of the release. [New call](#full-virtual-at-any-event) · [Older call](#full-virtual-with-an-anchor)
 
 The two-closed-top coefficient of the NNLO double virtual is available through the finite term in both channels at 500 GeV and 1 TeV. The release provides the signed Born–two-loop interference, one-loop square and their sum in bare and five-flavour UV-renormalized conventions. [Directed graph census, fixed-event results and independent replay](double_heavy_double_virtual/README.md)
 
@@ -12,9 +12,9 @@ For the complete two-loop gluon-fusion calculation, generation with five labelle
 
 ## All-flavour two-loop poles in gluon fusion
 
-Use the JSON contribution `full_gluon_poles` with `channel="gg"` and `n_light=5`, or the Python function `pp_tth.full_gluon_poles(momenta, mt, mh, mu_squared)`. Both return signed \(2\langle M^{(0)}|M^{(2)}\rangle\) in GeV⁻² with \((\alpha_s^{(5)}(\mu)/(4\pi))^2\) stripped, a decoupled massive top and on-shell top mass, Yukawa and residue. Each spin result reports its highest complete Laurent power. The Born supplies ε⁻⁴ and ε⁻³. A finite one-loop interference supplies ε⁻². These three real CDR poles agree with the published totals at seven events, including 2, 5 and 10 TeV. [Published-point checks](benchmarks/full-gluon-ir-poles.json)
+Use the JSON contribution `full_gluon_poles` with `channel="gg"` and `n_light=5`, or the Python function `pp_tth.full_gluon_poles(momenta, mt, mh, mu_squared)`. Both return signed \(2\langle M^{(0)}|M^{(2)}\rangle\) in GeV⁻² with \((\alpha_s^{(5)}(\mu)/(4\pi))^2\) stripped, a decoupled massive top and on-shell top mass, Yukawa and residue. Each spin result reports its highest complete Laurent power: ε⁻¹ in HV, ε⁻² in CDR. The one-loop input is computed at every event ([example](#all-gluon-poles-in-one-call)). The first three real CDR poles agree with the published totals at seven events, including 2, 5 and 10 TeV. [Published-point checks](benchmarks/full-gluon-ir-poles.json)
 
-For the HV single pole, pass a native gluon `anchor` in JSON or call `FullVirtualCalculator.full_gluon_poles(momenta, mt, mh, mu_squared)` on a gluon calculator prepared with `last_epsilon_power=1`. The result includes each of the 16 helicities in three ordered colours and the spin sum. Native diagnostics propagate the scalar input errors through both the finite colour mixing and the positive-order hard term. At the Buccioni benchmark the real HV single is 0.1961818816 GeV⁻². An independent contraction of MadLoop colour amplitudes with the published positive-order one-loop term gives 0.1961818823 GeV⁻². [Independent HV single-pole check](benchmarks/full-gluon-hv-single-check.json)
+The older route takes a gluon `anchor` in JSON or `FullVirtualCalculator.full_gluon_poles(momenta, mt, mh, mu_squared)` prepared with `last_epsilon_power=1`. The result includes each of the 16 helicities in three ordered colours and the spin sum. Native diagnostics propagate the scalar input errors through both the finite colour mixing and the positive-order hard term. At the Buccioni benchmark the real HV single is 0.1961818816 GeV⁻². An independent contraction of MadLoop colour amplitudes with the published positive-order one-loop term gives 0.1961818823 GeV⁻². [Independent HV single-pole check](benchmarks/full-gluon-hv-single-check.json)
 
 Retaining the complex contraction in the authors’ public Mathematica package gives the HV single \(0.196181881619120+0.154621694187872i\) GeV⁻². The native result is \(0.196181881619274+0.154621694187928i\) GeV⁻². The two calculations use independent tensor projectors and amplitude reductions and share the authors’ 82 scalar-integral measurements. Signed MadLoop lower orders and the printed real coefficients check the normalization and absorptive sign. [Complex ancillary replay](benchmarks/full-gluon-ancillary-complex.json)
 
@@ -24,11 +24,11 @@ An independent colour contraction also checks 408 signed complex HV coefficients
 
 The three-parton contribution to the simple pole cancels in each spin sum. An independent contraction of the external colour charges resolves its sign at all 128 individual helicities across eight events. At the fourth Chen event, reversing the sign changes the universal simple-pole term by 17.03% for $(+,-,+,+)$ and 20.50% for $(-,+,-,-)$. Checks at $\mu/m_t=1/2,1,2$ also cover 63 real CDR upper poles at seven published events and the complex HV simple-pole scale change at the Buccioni event. [Definitions, signed coefficients and reproduction commands](benchmarks/oracle/two_loop_gg/scale_and_triparton.md)
 
-The free function and each JSON event accept a `one_loop_hard` dictionary in the minimal five-flavour MS-bar scheme, with $\alpha_s/(4\pi)$ stripped. Use `kind="finite_interference"` for 16 signed projections. Use `kind="colour_amplitudes"` for 16×3 ordered amplitudes in the native helicity phases. A provider with its own helicity phases can use `kind="colour_bilinears"` and pass 16×2×3 complex products $2B_i^*H_j$ before colour summation. The Born colour index runs over $T^aT^b,T^bT^a$ and the hard index also includes the singlet. Both providers must use the same external spin states, colour basis and normalization. At each helicity the two Born colour rows must give compatible projections. For either colour input, `finite` supplies the order-zero values and optional `epsilon_one` supplies the positive-order values in the same shape. Complex entries have `re` and `im` fields.
+A `one_loop_hard` dictionary in the free function or a JSON event replaces the computed input: minimal five-flavour MS-bar scheme, $\alpha_s/(4\pi)$ stripped. Use `kind="finite_interference"` for 16 signed projections. Use `kind="colour_amplitudes"` for 16×3 ordered amplitudes in the native helicity phases. A provider with its own helicity phases can use `kind="colour_bilinears"` and pass 16×2×3 complex products $2B_i^*H_j$ before colour summation. The Born colour index runs over $T^aT^b,T^bT^a$ and the hard index also includes the singlet. Both providers must use the same external spin states, colour basis and normalization. At each helicity the two Born colour rows must give compatible projections. For either colour input, `finite` supplies the order-zero values and optional `epsilon_one` supplies the positive-order values in the same shape. Complex entries have `re` and `im` fields.
 
 For the CDR single pole, set `native_cdr=True` on a prepared Python calculator through one-loop order $\epsilon^1$, or set `native_cdr` to true in a JSON request with a native anchor. The additional spin contraction uses the same event, scalar values and diagram catalogue. At the first Chen point it gives $211800.24778309+38410.93747051i$ in the authors’ top-mass units, with five active flavours and $\mu=m_t$. The published real result converts to $211800.24779787$. The difference uses 0.506 of its printed rounding interval. The native absolute bound from scalar inputs is 0.102 in these units. The two scale changes in the imaginary part also agree with a separate evolution within $1.65\times10^{-13}$ in the scaled comparison. [All three scales and normalization](benchmarks/oracle/two_loop_gg/cdr_direct_scales.md) · [Native results and costs](benchmarks/renormalization/full-gluon-cdr.json)
 
-Callers supplying their own `cdr_hard_epsilon_one` can pass the inclusive CDR coefficient of $2\langle B|H^{(1)}\rangle$ at order $\epsilon$ after minimal amplitude-level infrared subtraction. In this conversion the $+4\epsilon^2$ multiplicity for two distinct extra polarization axes also multiplies the one-loop single Born pole. Pass the result as a complex pair in Python or with `re` and `im` fields in JSON. [JSON and Python replay](tests/full_gluon_poles.py)
+Your own `cdr_hard_epsilon_one` is the inclusive CDR coefficient of $2\langle B|H^{(1)}\rangle$ at order $\epsilon$ after minimal amplitude-level infrared subtraction. In this conversion the $+4\epsilon^2$ multiplicity for two distinct extra polarization axes also multiplies the one-loop single Born pole. It is a complex pair in Python and has `re` and `im` in JSON. [JSON and Python replay](tests/full_gluon_poles.py)
 
 The Rust function `two_loop_ir::full_gluon::gluon_flavour_components` resolves the flavour polynomial into the constant, \(n_l\), \(n_h\), \(n_l^2\), \(n_l n_h\) and \(n_h^2\) coefficients. Here \(n_h\) counts closed top loops. The external top pair is massive in every coefficient. An independently measured closed-top finite interference separates the constant and one-heavy double poles and the mixed single pole. [Flavour decomposition](src/two_loop_ir/full_gluon/flavours.rs)
 
@@ -77,21 +77,15 @@ Supply five positive-energy four-momenta in GeV in the order beam 1, beam 2, top
 The example below uses the 500 GeV reference point. Run `cargo run --release --locked --bin pp_tth < point.json` to get its Born, infrared poles and ultraviolet shifts. The output is a JSON array with one result per point, in input order.
 
 ```json
-{
-  "channel": "gg",
-  "contribution": "born_and_poles",
-  "top_mass": 173.3,
-  "higgs_mass": 125,
-  "mu_squared": 1,
-  "n_light": 5,
+{ "channel": "gg", "contribution": "born_and_poles", "n_light": 5,
+  "top_mass": 173.3, "higgs_mass": 125, "mu_squared": 1,
   "points": [[
     [250, 0, 0, 250],
     [250, 0, 0, -250],
     [175.234269769833389, -4.43322667665581527, -23.7759465758058113, 9.44511341512341573],
     [181.811355022263882, -35.1209105970476330, -0.0825822378343623598, 42.2964967111916081],
     [142.954375207902785, 39.5541372737034393, 23.8585288136401701, -51.7416101263150097]
-  ]]
-}
+  ]] }
 ```
 
 Use `"channel": "qqbar"` for quark annihilation. The `born_and_poles` result includes the full signed complex interferences 2⟨M₀|M₁⟩ at ε⁻² and ε⁻¹, along with the UV additions through ε². The coupling uses nₗ active light flavours with the top decoupled. The heavy mass, residue and Yukawa coupling use the on-shell scheme. The finite UV addition is only one part of the finite virtual amplitude.
@@ -107,11 +101,23 @@ jq '. + {contribution:"full_virtual", channel:"gg", n_light:5, last_epsilon_powe
   cargo run --release --locked --bin pp_tth
 ```
 
-`last_epsilon_power` is 0 (default) or 1, `n_light` 0 to 5; masses and scale are free. In Python: `pp_tth.full_virtual(channel, momenta, mt, mh, mu_squared, n_light=5, last_epsilon_power=0)`. The calculation is the crate [`oneloop_live`](oneloop_live/README.md), which can also be built and used alone. It tests the infrared poles and exact relations such as the Ward identities at every event. An event for which these fail, or for which two evaluations disagree, stops the batch with a reason; events in one plane with the beams or exactly at a threshold are among them.
+`last_epsilon_power` is 0 (default) or 1, `n_light` 0 to 5; masses and scale are free. In Python: `pp_tth.full_virtual(channel, momenta, mt, mh, mu_squared, n_light=5, last_epsilon_power=0)`. The calculation is the crate [`oneloop_live`](oneloop_live/README.md), which can also be built and used alone. It tests the infrared poles and exact relations such as the Ward identities at every event. If these fail or two evaluations disagree, the batch stops with a reason, as for events in one plane with the beams or exactly at a threshold.
 
-The amplitudes, interferences and the Born keep their names, colour basis, helicity order and phases. Each amplitude has two errors: `..._abs_error` for the numerics and `..._input_error` for the rounding of the given momenta. `colour_master_abs_error` and `master_abs_error` hold the complete numerical error of the renormalised part. The two roundoff estimates `colour_projection_roundoff_estimate` and `projection_roundoff_estimate` are left out because the errors contain them, `colour_numerator_roundoff_sensitivity` and `numerator_roundoff_sensitivity` are replaced by the input errors, and the preparation and route records are left out because there is no preparation. Order $\epsilon^2$ and `native_cdr` need the older route.
+The amplitudes, interferences and the Born keep their names, colour basis, helicity order and phases. Each amplitude has two errors: `..._abs_error` for the numerics and `..._input_error` for the rounding of the given momenta. `colour_master_abs_error` and `master_abs_error` hold the complete numerical error of the renormalised part. They contain and replace the two `..._projection_roundoff_estimate`; the input errors replace the two `..._numerator_roundoff_sensitivity`. Preparation and route records do not exist. Order $\epsilon^2$ and `native_cdr` need the older route.
 
-Multiplied by $16\pi^2$, the `hard_amplitudes` at orders 0 and 1 are the `finite` and `epsilon_one` rows of a `one_loop_hard` input of kind `colour_amplitudes` for `full_gluon_poles`.
+### All gluon poles in one call
+
+```sh
+jq '. + {contribution:"full_gluon_poles"}' point.json | cargo run --release --locked --bin pp_tth
+```
+
+This gives all four HV poles, typically in 2 to 4 s for an ordinary event, or a refusal. An event close to an edge of phase space is repeated with more digits and can take 30 to 60 s. One refused event stops the whole batch, without results for the others.
+
+**Changed on 24 December 2026.** Before, the same call without a `one_loop_hard` returned only ε⁻⁴ and ε⁻³, in milliseconds. It now computes the one-loop input and takes seconds per event. Set `tree_poles_only` to get the old answer.
+
+**Fixed on 24 December 2026.** Earlier versions lose digits without a warning when the top or antitop flies almost exactly along the negative z axis: at |p_z| = 200 GeV the helicity amplitudes of the Born are off by 4·10⁻⁷ at a transverse momentum of 1 MeV and by 1 % at 0.01 MeV. This concerns `born_and_poles`, `two_loop_light_poles`, `light_quark` and `full_gluon_poles`. At a transverse momentum of 1 GeV the error, spin sum included, is about 2·10⁻¹² at |p_z| = 200 GeV and 1·10⁻¹⁰ at 1500 GeV; it grows with the momentum.
+
+`computed_one_loop` states the errors of ε⁻² and ε⁻¹, `one_loop_hard_source` the origin of the input. `tree_poles_only` (JSON `true`, Python `True`) returns only ε⁻⁴ and ε⁻³, in milliseconds. ε⁻¹ in CDR needs the older route or a `cdr_hard_epsilon_one`. For very fast tops the Born loses digits, up to about 5·10⁻¹⁴ relative at 15 times the threshold energy. The stated errors of ε⁻² and ε⁻¹ include this. Results from the Born alone state no error. [Test](tests/full_gluon_poles_one_call.py)
 
 To test a clean copy with one new event per channel, run `bash oneloop_live/tests/release_test.sh`.
 
@@ -119,7 +125,7 @@ To test a clean copy with one new event per channel, run `bash oneloop_live/test
 
 This older route moves scalar integrals that are stored, or first solved at the anchor. It cannot compute a new event by itself, and says so on standard error.
 
-> **Status, 23 December 2026.** At present the call with an anchor does not accept the stored starting integrals of the release (quark channel, 500 GeV). The solver ties stored integrals to the exact build. Their identity also covers the Cargo files of this project, which changed on 11 December and again on 23 December with the call without an anchor, and the Cargo configuration of the user. The version of the solver has not changed. For gluon fusion at $m_t=173.3$ GeV and $m_H=125$ GeV the release has no stored integrals. If the stored integrals of another build are present, the call stops with an error. Without them it calculates the starting integrals from the beginning. In a test in the quark channel this was not finished after 600 CPU seconds. The lower two two-loop poles in gluon fusion, 1/ε² and 1/ε, are affected too when they take this one-loop input from an anchor. They can take it from the [call without an anchor](#full-virtual-at-any-event) instead. The text below describes the call with usable starting integrals. The comparison with MadLoop at six events per channel used scalar integrals of an independent library, not starting integrals of this call.
+> **Status, 23 December 2026.** At present the call with an anchor does not accept the stored starting integrals of the release (quark channel, 500 GeV). The solver ties stored integrals to the exact build. Their identity also covers the Cargo files of this project, which changed on 11 December and again on 23 December with the call without an anchor, and the Cargo configuration of the user. The version of the solver has not changed. For gluon fusion at $m_t=173.3$ GeV and $m_H=125$ GeV the release has no stored integrals. If the stored integrals of another build are present, the call stops with an error. Without them it calculates the starting integrals from the beginning. In a test in the quark channel this was not finished after 600 CPU seconds. Two-loop gluon poles with an anchor are affected too. The text below describes the call with usable starting integrals. The comparison with MadLoop at six events per channel used scalar integrals of an independent library, not starting integrals of this call.
 
 Set `contribution` to `full_virtual` and supply an explicit physical `anchor` in the same five-momentum format. The generated process includes five light flavours, so set `n_light` to 5. For example, the following command uses the event in `point.json` as the anchor and requests the quark-channel finite coefficient and both poles.
 

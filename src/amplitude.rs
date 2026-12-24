@@ -17,6 +17,8 @@ pub use external::{
     C64, ExternalStates, GG_COLOUR_GRAM, QQBAR_COLOUR_GRAM, colour_generator, colour_inner_product,
     gg_colour_components, qqbar_colour_components,
 };
+#[cfg(test)]
+pub(crate) use external::with_old_expression;
 pub use fermion_coefficients::{massive_vacuum_coefficients,open_line_top_coefficients};
 pub use gg_light::{GgLightQuarkLoop, GgLightQuarkProjection, GgVirtualHelicity};
 pub use gluon::{GgBorn, GgBornHelicity,gg_cdr_commutator_interference};

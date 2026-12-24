@@ -5,7 +5,7 @@ use core_calculation::calculator::{
     FullVirtualSource, LightQuarkCalculator,
 };
 use core_calculation::two_loop_ir::full_gluon::{
-    SuppliedGluonHard, full_gluon_poles_from_virtual, full_gluon_poles_with_input,
+    SuppliedGluonHard, full_gluon_poles_at_event, full_gluon_poles_from_virtual,
 };
 use core_calculation::{
     contraction::PointReductionTable, families::Channel, kinematics::PhaseSpacePoint,
@@ -108,11 +108,15 @@ fn two_loop_light_poles<'py>(
 }
 
 /// Full five-flavour gg two-loop poles. External momenta are in GeV and
-/// mu_squared in GeV². Finite one-loop input determines the two double poles.
+/// mu_squared in GeV². The one-loop input is computed at the event, which gives all four poles in
+/// the 't Hooft-Veltman scheme; ValueError if there is no reliable one-loop answer.
+/// tree_poles_only=True returns only ε⁻⁴ and ε⁻³, which need no loop.
+/// A supplied one_loop_hard is used instead of the computed input.
 /// Ordered colour_amplitudes or phase-invariant colour_bilinears through epsilon_one determine the HV single.
 /// cdr_hard_epsilon_one=(real,imag) is the inclusive CDR hard projection 2<B|H1>[+1].
 #[pyfunction]
-#[pyo3(signature=(momenta,top_mass,higgs_mass,mu_squared,*,one_loop_hard=None,cdr_hard_epsilon_one=None))]
+#[pyo3(signature=(momenta,top_mass,higgs_mass,mu_squared,*,one_loop_hard=None,cdr_hard_epsilon_one=None,tree_poles_only=false))]
+#[allow(clippy::too_many_arguments)]
 fn full_gluon_poles<'py>(
     py: Python<'py>,
     momenta: [[f64; 4]; 5],
@@ -121,6 +125,7 @@ fn full_gluon_poles<'py>(
     mu_squared: f64,
     one_loop_hard: Option<&Bound<'py, PyAny>>,
     cdr_hard_epsilon_one: Option<[f64; 2]>,
+    tree_poles_only: bool,
 ) -> PyResult<Bound<'py, PyAny>> {
     let p = PhaseSpacePoint::new(momenta, top_mass, higgs_mass)
         .map_err(|e| PyValueError::new_err(e.to_string()))?;
@@ -133,7 +138,7 @@ fn full_gluon_poles<'py>(
         .transpose()?;
     let cdr = cdr_hard_epsilon_one.map(|[r, i]| C64::new(r, i));
     let result = py
-        .detach(|| full_gluon_poles_with_input(&p, mu_squared, hard.as_ref(), cdr))
+        .detach(|| full_gluon_poles_at_event(&p, mu_squared, hard.as_ref(), cdr, tree_poles_only))
         .map_err(PyValueError::new_err)?;
     as_python(py, &result)
 }

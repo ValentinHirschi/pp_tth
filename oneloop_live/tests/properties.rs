@@ -259,3 +259,23 @@ fn fine_agrees_with_normal() {
         } } } }
     }
 }
+
+/// An antitop next to the negative z axis: its azimuth is the phase of the spinors, also where |p| + pz is
+/// zero in double-double numbers.
+#[test]
+fn spinor_phases_next_to_the_negative_z_axis() {
+    fn states<T: Real>(pt: f64) -> Vec<[f64; 2]> {
+        let on = |m: f64, x: f64, y: f64, z: f64| [m.hypot(x).hypot(y).hypot(z), x, y, z];
+        let (t, b) = (on(173.0, 50.0, 80.0, 20.0), on(173.0, 0.6 * pt, -0.8 * pt, -200.0));
+        let h = on(125.0, -t[1] - b[1], -t[2] - b[2], -t[3] - b[3]);
+        let e = 0.5 * (t[0] + b[0] + h[0]);
+        let p = [[e, 0.0, 0.0, e], [e, 0.0, 0.0, -e], t, b, h];
+        let s = Event::<T>::new(Channel::Gg, &p, 173.0, 125.0, false).unwrap().states;
+        s.iter().flatten().flatten().map(|z| [z.re.to_f64(), z.im.to_f64()]).collect()
+    }
+    for pt in [1.0, 1e-4, 1e-8, 1e-12, 1e-16, 1e-20, 1e-30] {
+        for (a, b) in states::<Dd>(pt).iter().zip(states::<Q256>(pt)) {
+            assert!((a[0] - b[0]).hypot(a[1] - b[1]) < 1e-15, "{pt}: {a:?} {b:?}");
+        }
+    }
+}

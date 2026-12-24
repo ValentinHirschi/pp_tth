@@ -21,6 +21,7 @@ pub mod colour;
 mod cusp;
 mod flavours;
 mod hard;
+mod live;
 pub mod evanescent;
 pub use flavours::{GluonFlavourComponents, gluon_flavour_components};
 #[cfg(test)]
@@ -30,6 +31,7 @@ pub use hard::{
     SuppliedGluonHard, full_gluon_poles_from_amplitude, full_gluon_poles_from_virtual,
     full_gluon_poles_with_input,
 };
+pub use live::{ComputedOneLoop, PoleError, PoleErrors, full_gluon_poles_at_event};
 
 const N_LIGHT: f64 = 5.;
 const BETA0: f64 = (11. * CA - 4. * TF * N_LIGHT) / 3.;
@@ -222,6 +224,9 @@ pub struct FullGluonPoles {
     pub scheme: &'static str,
     pub one_loop_hard_source: Option<&'static str>,
     pub native_one_loop_source: Option<NativeGluonHardDiagnostics>,
+    /// Only if the one-loop input was computed in this call: its errors in the poles.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub computed_one_loop: Option<ComputedOneLoop>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub native_cdr_hard: Option<evanescent::EvanescentHard>,
     #[serde(skip_serializing_if = "Option::is_none")]
@@ -364,6 +369,7 @@ pub fn full_gluon_poles(
         native_cdr_hard:None,
         native_cdr_single_uncertainty:None,
         native_one_loop_source:None,
+        computed_one_loop:None,
         required_for_hv_single:hv.single.is_none().then_some("finite and epsilon^1 one-loop hard amplitudes in all three ordered colours for all 16 HV helicities"),
         required_for_cdr_single:cdr.single.is_none().then_some("finite HV hard colours and the inclusive epsilon^1 coefficient of CDR spin-summed 2<Born|one-loop hard>, including evanescent external gluons"),
         helicities,

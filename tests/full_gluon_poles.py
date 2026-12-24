@@ -59,10 +59,10 @@ def main():
             event["one_loop_hard"] = hard
         if cdr is not None:
             event["cdr_hard_epsilon_one"] = dict(zip(("re", "im"), cdr))
-        q = subprocess.run([binary], input=json.dumps(dict(base, points=[event])),
+        q = subprocess.run([binary], input=json.dumps(dict(base, points=[event], tree_poles_only=hard is None)),
                            text=True, capture_output=True, check=True)
         cli, = json.loads(q.stdout)
-        py = module.full_gluon_poles(*args, one_loop_hard=hard, cdr_hard_epsilon_one=cdr)
+        py = module.full_gluon_poles(*args, one_loop_hard=hard, cdr_hard_epsilon_one=cdr, tree_poles_only=hard is None)
         assert cli == py
         assert py["hv_spin_sum"]["highest_complete_epsilon_power"] == hv_order
         assert py["cdr_spin_sum"]["highest_complete_epsilon_power"] == cdr_order
@@ -77,6 +77,15 @@ def main():
                 delta = complex(a["re"]-b["re"], a["im"]-b["im"])
                 assert abs(delta) < 5e-8 * max(native["born"], math.hypot(b["re"], b["im"]))
         report.append((py["hv_spin_sum"]["single"], py["cdr_spin_sum"]["single"]))
+    # Part of the simple pole fixed by the Born, per helicity, against the separate colour calculation in
+    # scale_and_triparton.py. A wrong sign of the three-parton term cancels in the spin sum and shows only here.
+    with (root / "benchmarks/oracle/two_loop_gg/scale_triparton_poles.csv").open() as rows:
+        universal = {r["helicity"]: complex(float(r["universal_re"]), float(r["universal_im"]))
+                     for r in csv.DictReader(rows) if r["point"] == "authors" and float(r["mu_over_mt"]) == 1}
+    assert len(universal) == 17
+    for label, h in zip(labels, native_helicities, strict=True):
+        z = h["interference"]["single_without_one_loop"]
+        assert abs(complex(z["re"], z["im"]) - universal[label]) < 1e-9 * abs(universal[label]), label
     assert abs(report[2][0]["re"] - 0.1961818816192741) < 2e-11
     assert abs(report[2][0]["im"] - 0.1546216941879279) < 2e-11
     for change in (dict(channel="qqbar"), dict(n_light=4)):

@@ -3,6 +3,7 @@ use crate::{calculator::FullVirtualResult, families::Channel, virtual_amplitude:
 use serde::Deserialize;
 use std::array;
 mod uncertainty;
+pub(super) use uncertainty::mixing_weights;
 pub use uncertainty::{GluonPoleUncertainty, GluonUncertainties, NativeGluonHardDiagnostics};
 
 /// User-supplied one-loop data in the native minimal five-flavour hard

@@ -9,7 +9,7 @@ use pp_tth::kinematics::PhaseSpacePoint;
 use pp_tth::master_bank::BankPoint;
 use pp_tth::renormalization::born_and_poles;
 use pp_tth::two_loop_ir::full_gluon::{
-    SuppliedGluonHard, full_gluon_poles_from_virtual, full_gluon_poles_with_input,
+    SuppliedGluonHard, full_gluon_poles_at_event, full_gluon_poles_from_virtual,
 };
 use pp_tth::two_loop_ir::{light_poles_for_flavours, light_poles_from_full};
 use serde::{Deserialize, Serialize};
@@ -87,6 +87,8 @@ struct Request {
     extra: BTreeMap<String, serde_json::Value>,
     #[serde(default)]
     native_cdr: bool,
+    #[serde(default)]
+    tree_poles_only: bool,
 }
 
 /// Printed whenever the older route is chosen.
@@ -120,6 +122,9 @@ fn evaluate_request(request: Request) -> Result<(), String> {
             "native_cdr requires full_gluon_poles with a gg anchor and one-loop order at least +1"
                 .into(),
         );
+    }
+    if request.tree_poles_only && (!all_gluon || request.anchor.is_some()) {
+        return Err("tree_poles_only belongs to full_gluon_poles without an anchor".into());
     }
     let full = matches!(request.contribution, Contribution::FullVirtual) || native_gluon_hard;
     let point = |p| PhaseSpacePoint::new(p, request.top_mass, request.higgs_mass);
@@ -188,11 +193,12 @@ fn evaluate_request(request: Request) -> Result<(), String> {
             }
             if all_gluon {
                 return write_batch(&points, |e| {
-                    full_gluon_poles_with_input(
+                    full_gluon_poles_at_event(
                         &e.point,
                         mu_squared,
                         e.one_loop_hard.as_ref(),
                         e.cdr_hard_epsilon_one,
+                        request.tree_poles_only,
                     )
                 });
             }
@@ -411,8 +417,10 @@ fn main() -> std::process::ExitCode {
                 "for the two incoming beams, top, antitop and Higgs in GeV.\n",
                 "Choose channel qqbar or gg and contribution light_quark, born_and_poles, full_virtual, two_loop_light_poles or full_gluon_poles. ",
                 "For two_loop_light_poles, n_light selects the multiplicity. A gg anchor enables the native one-loop hard input for its two-loop single pole. ",
-                "full_gluon_poles requires gg, n_light=5 and one massive top. The Born fixes powers -4 and -3. ",
-                "An anchor supplies native one-loop colours (default last_epsilon_power=1), or pass per-point one_loop_hard ",
+                "full_gluon_poles requires gg, n_light=5 and one massive top. It computes its one-loop input at every event and returns ",
+                "all four poles in the 't Hooft-Veltman scheme; an event without a reliable one-loop answer stops the batch with a reason. ",
+                "tree_poles_only=true returns only the powers -4 and -3, which need no loop. ",
+                "Instead, an anchor supplies native one-loop colours (default last_epsilon_power=1), or pass per-point one_loop_hard ",
                 "with kind finite_interference, colour_amplitudes or colour_bilinears, finite and optional epsilon_one rows. ",
                 "For the CDR simple pole choose native_cdr=true with a native gg anchor through order +1, or supply the signed inclusive order-one cdr_hard_epsilon_one per point. ",
                 "Set boundary_cache to persist scalar sources.\n",

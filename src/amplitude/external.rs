@@ -1,12 +1,17 @@
-use feynkit_kinematics::{FourMomentum, Helicity, WavefunctionKind};
+use feynkit_kinematics::{FourMomentum, Helicity, Sign, Wavefunction, WavefunctionKind};
 use symbolica::domains::float::Complex;
 
 use crate::{families::Channel, kinematics::PhaseSpacePoint};
 
+#[cfg(test)]
+mod near_axis;
+#[cfg(test)]
+pub(crate) use near_axis::with_old_expression;
+
 pub type C64 = Complex<f64>;
 pub(super) const SPINS: [Helicity; 2] = [Helicity::MINUS, Helicity::PLUS];
 
-/// Physical external HEPKit wavefunctions, in fixed order (minus, plus).
+/// Physical external wavefunctions in the phases of HEPKit, in fixed order (minus, plus).
 /// Lorentz components are contravariant. Barred spinors already include γ⁰.
 #[derive(Clone, Debug)]
 pub struct ExternalStates {
@@ -16,15 +21,73 @@ pub struct ExternalStates {
     pub antitop: [[C64; 4]; 2],
 }
 
+/// Two-component helicity spinor with the phases of HEPKit (HELAS). HEPKit divides by
+/// √(2|p|(|p|+p_z)). For p_z < 0 that sum cancels, and once |p| rounds to −p_z HEPKit takes the state on
+/// the axis and drops the azimuth. Here |p|+p_z = p_T²/(|p|−p_z) is inserted for p_z < 0.
+///
+/// Convention for p_T exactly 0 and p_z < 0, and for p = 0, as in HEPKit: (0,−1) for helicity +, (1,0)
+/// for −. This is the limit p_x → 0 from below at p_y = 0; the phase has no limit common to all azimuths.
+fn helicity_spinor(p: [f64; 4], sign: Sign) -> [C64; 2] {
+    let [_, x, y, z] = p;
+    let pt = x.hypot(y);
+    if z >= 0. || pt == 0. || old_expression() {
+        return FourMomentum::from(p).helicity_spinor(sign);
+    }
+    let length = pt.hypot(z);
+    let one_plus_cos = 1. - z / length;
+    let small = C64::new(pt / length / (2. * one_plus_cos).sqrt(), 0.);
+    let large = (one_plus_cos / 2.).sqrt();
+    let (x, y) = (x / pt * large, y / pt * large);
+    match sign {
+        Sign::Positive => [small, C64::new(x, y)],
+        Sign::Negative => [C64::new(-x, y), small],
+    }
+}
+
+/// The tests can put back the expression of HEPKit.
+#[cfg(not(test))]
+fn old_expression() -> bool {
+    false
+}
+#[cfg(test)]
+use near_axis::old_expression;
+
+/// Spinors as in HEPKit, but for `helicity_spinor`.
+fn spinor(p: [f64; 4], kind: WavefunctionKind, helicity: Helicity) -> Result<Wavefunction<f64>, String> {
+    use WavefunctionKind::*;
+    let (column, barred) = match kind {
+        UBar => (U, true),
+        VBar => (V, true),
+        other => (other, false),
+    };
+    let sign = if helicity.is_plus() { Sign::Positive } else { Sign::Negative };
+    let momentum = FourMomentum::from(p);
+    let same = momentum.spinor_energy_factor(sign);
+    let opposite = momentum.spinor_energy_factor(-sign);
+    let (xi, lower, upper) = match (column, sign) {
+        (U, _) => (helicity_spinor(p, sign), opposite, same),
+        (_, Sign::Positive) => (helicity_spinor(p, -sign), -same, opposite),
+        (_, Sign::Negative) => (helicity_spinor(p, -sign), same, -opposite),
+    };
+    let out = Wavefunction::from_components(
+        column,
+        vec![lower * xi[0], lower * xi[1], upper * xi[0], upper * xi[1]],
+    )
+    .map_err(|e| e.to_string())?;
+    Ok(if barred { out.bar() } else { out })
+}
+
 pub(super) fn external_states(
     p: [f64; 4],
     kind: WavefunctionKind,
 ) -> Result<[[C64; 4]; 2], String> {
     let momentum = FourMomentum::from(p);
     let state = |helicity| {
-        let wf = momentum
-            .wavefunction(kind, helicity)
-            .map_err(|e| e.to_string())?;
+        let wf = if kind.is_spinor() {
+            spinor(p, kind, helicity)?
+        } else {
+            momentum.wavefunction(kind, helicity).map_err(|e| e.to_string())?
+        };
         wf.components()
             .try_into()
             .map_err(|_| format!("expected four components for {kind:?}"))

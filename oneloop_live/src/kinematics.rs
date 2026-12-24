@@ -30,7 +30,8 @@ fn norm3<T: Real>(p: &[T; 4]) -> T { (p[1] * p[1] + p[2] * p[2] + p[3] * p[3]).s
 fn xi<T: Real>(p: &[T; 4], plus: bool) -> [C<T>; 2] {
     let n = norm3(p);
     let (o, i) = (C::ZERO, C::<T>::one());
-    if (p[1].is_zero() && p[2].is_zero() && p[3].to_f64() < 0.0) || (p[3] + n).is_zero() { return if plus { [o, -i] } else { [i, o] }; }
+    // Not |p| + pz = 0: that holds after rounding also for a small pT, whose azimuth is the phase.
+    if n.is_zero() || (p[3].to_f64() < 0.0 && (p[1] * p[1] + p[2] * p[2]).is_zero()) { return if plus { [o, -i] } else { [i, o] }; }
     // For p close to the negative z axis use |p| + pz = pT^2 / (|p| - pz).
     let sum = if p[3].to_f64() < 0.0 { (p[1] * p[1] + p[2] * p[2]) / (n - p[3]) } else { n + p[3] };
     let f = (n * sum).mul_pow2(1).sqrt().recip();

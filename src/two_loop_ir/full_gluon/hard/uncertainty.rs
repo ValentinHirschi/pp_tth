@@ -41,6 +41,15 @@ pub struct NativeGluonHardDiagnostics {
     pub interpretation: &'static str,
 }
 
+/// |2<B|(Γ₀/2) e_k>| for the three ordered colours: weight of an error of H¹[0] in the simple pole.
+pub(in super::super) fn mixing_weights(soft: &SoftMatrix, [a, b]: [C64; 2]) -> [f64; 3] {
+    array::from_fn(|k| {
+        let mut basis = [ZERO; 3];
+        basis[k] = C64::new(1., 0.);
+        size(dot(&[a, b, ZERO], &soft.gamma0(basis))) / 2.
+    })
+}
+
 pub(super) fn evaluate(
     p: &PhaseSpacePoint,
     m: &FullVirtual,
@@ -92,14 +101,8 @@ pub(super) fn evaluate(
         }
     };
     let mut finite = [GluonPoleUncertainty::default(); 16];
-    let gamma = array::from_fn::<_, 3, _>(|j| {
-        let mut basis = [ZERO; 3];
-        basis[j] = C64::new(1., 0.);
-        soft.gamma0(basis)
-    });
     for ((tree, h), out) in born.helicities.iter().zip(&m.helicities).zip(&mut finite) {
-        let [a, b] = tree.amplitudes;
-        let weights = gamma.map(|col| size(dot(&[a, b, ZERO], &col)) * REMOVE_LOOP_FACTOR / 2.);
+        let weights = mixing_weights(&soft, tree.amplitudes).map(|w| w * REMOVE_LOOP_FACTOR);
         let propagate = |e: &[Vec<f64>]| -> Result<f64, String> {
             let row = e
                 .get(zero)
