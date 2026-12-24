@@ -198,8 +198,8 @@ pre{margin:8px 0;padding:12px 15px;line-height:1.45;white-space:pre-wrap;overflo
 .map .inventory{display:inline-block;font:13px var(--mono);color:var(--sub);margin-left:10px}
 .map td:last-child .state{display:inline-flex}
 .stored{font-size:14px;line-height:1.43}
+.stored p strong{margin-right:0}
 .stored p+p{margin-top:8px}
-.stored p strong{margin-right:5px}
 .calls code{overflow-wrap:anywhere}
 .map td,.map th{padding:11px 18px;vertical-align:middle}
 .map thead th{background:var(--back);color:var(--ink);font-size:15px}
@@ -216,32 +216,12 @@ pre{margin:8px 0;padding:12px 15px;line-height:1.45;white-space:pre-wrap;overflo
 .stage.quiet progress{height:3px}
 .stage.quiet progress::-webkit-progress-value{background:var(--sub)}
 .stage.quiet progress::-moz-progress-bar{background:var(--sub)}
-.stage-note{font-size:13px;margin:-6px 0 9px;color:var(--warm)}
 .verdict{color:var(--warm)}
 .explain .stage{margin:12px 0}
-.pair{row-gap:0;grid-template-rows:auto 1fr}
-#gg{grid-row:span 2}
-.digits{border-top:1px solid var(--edge);padding-top:15px}
-.digits h3{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 8px;margin-bottom:8px}
-.digits .explain{font-size:13px}
-.digits h3 span{display:inline-block;margin-left:0;font-size:13px;font-weight:600;color:var(--link)}
 .breakdown{display:grid;gap:4px 22px;font-size:13px;margin:4px 0 12px;grid-template-columns:repeat(2,1fr)}
 .breakdown div{display:flex;justify-content:space-between;gap:8px;border-bottom:1px solid var(--grid);padding-block:3px}
 .breakdown dd{font-family:var(--mono);margin:0;color:var(--ink)}
-.error-label{font-size:13px;color:var(--sub)}
-.work .energies{margin:8px 0 3px}
-.precision caption{text-align:left;color:var(--ink);font-weight:560}
-.work .energies :is(th,td){padding:2px;vertical-align:middle}
-.work .energies td,.work .precision td{white-space:nowrap}
-.work .precision th:first-child{width:46%}
-.work .precision th:not(:first-child){text-wrap:balance}
-.work .precision :is(th,td):last-child{padding-left:6px}
-.work .energies th:first-child{width:32%}
-.work .error-label,.work .stage-note{line-height:1.35}
 #underway .work details>div{line-height:1.33}
-.work .precision caption{margin-bottom:3px}
-.work .precision{margin:0 0 11px;table-layout:fixed;line-height:1.32}
-.work .precision :is(th,td){padding:2px 3px;vertical-align:middle}
 .work details .groups{margin:8px 0}
 .work details .groups :is(td,th){padding-block:2.5px}
 .work .groups th{line-height:1.32}
@@ -254,7 +234,7 @@ progress::-moz-progress-bar{background:var(--link)}
 .explain{margin:0 0 10px;font-size:14px;line-height:1.4}
 .explain strong{margin-right:5px}
 .explain p+p{margin-top:6px}
-.work details,.digits details,.stored details,.log details{border-top:1px solid var(--edge)}
+.work details,.stored details,.log details{border-top:1px solid var(--edge)}
 .pair:not(:has(details[open])) .work details{margin-top:auto}
 .groups{font-size:13px}
 .groups th{font-weight:500}
@@ -338,14 +318,8 @@ footer{border-top:1px solid var(--edge);padding:22px 0 30px}
 }
 @media screen and (max-width:1230px){
   .work .explain,.stored{font-size:13px;line-height:1.4}
-  .work .precision th:first-child{width:48%}
-  .work .stage-note,.work .error-label,.work .precision :is(th,td,caption){font-size:12px}
-  .work .energies th:first-child{width:31%}
 }
 @media screen and (max-width:1000px){
-  .work .precision th:first-child{width:47%}
-  .work .precision :is(th,td){padding-inline:2px}
-  .work .energies :is(th,td){font-size:12px;padding-inline:1px}
   .diary{display:block}
   .history thead th{font-size:13px}
   .day{display:grid;grid-template-columns:130px 1fr}
@@ -455,23 +429,18 @@ footer{border-top:1px solid var(--edge);padding:22px 0 30px}
   .history th,.history thead th,.history td{font-size:12px;padding-inline:3px}
   .history th span{display:block}
   .stored,.pair{gap:12px}
-  .pair{grid-template-rows:auto}
-  #gg{grid-row:auto}
   #call{gap:12px;font-size:13px}
   #call pre{padding-block:9px;margin-block:6px}
   #call h3{margin-bottom:4px}
   .work .explain{margin-bottom:6px}
   .work .explain .stage{margin-block:8px}
   .work .explain p+p{margin-top:5px}
-  .work .precision :is(th,td){padding-block:1.5px}
   .stored p+p{margin-top:5px}
   .log,.daily,.stored,.pair,.calls{margin-top:23px}
   #underway :is(.stored,.daily,.log){margin-top:14px;padding-top:14px}
   section{padding:21px 0}
 }
 @media screen and (max-width:660px){
-  .work .energies th:first-child{width:26%}
-  .work .energies :is(th,td){font-size:11px}
   .amplitudes{display:block}
   .amplitudes tbody{padding:9px 0}
   .amplitudes tr{row-gap:2px}
@@ -584,12 +553,9 @@ footer{border-top:1px solid var(--edge);padding:22px 0 30px}
   .stored{line-height:1.36}
   .stored .survey{font-size:13px}
   .stored table :is(th,td){padding-block:2px}
-  .digits .explain strong+strong{margin-left:6px}
   #underway details>div{line-height:1.34}
   #underway .pair details p+p{margin-top:3px}
-  .work .explain p+p,.digits .explain p+p{margin-top:4px}
-  .digits{padding-top:10px}
-  .work details .precision :is(th,td){padding-block:2px}
+  .work .explain p+p{margin-top:4px}
   .work .explain{line-height:1.36}
   .limits,.notation,.footnote{line-height:1.4}
   #call pre{line-height:1.36;padding-block:9px}
@@ -610,7 +576,7 @@ footer{border-top:1px solid var(--edge);padding:22px 0 30px}
 }
 @media screen and (max-width:900px){
   .amplitudes tbody{padding-block:5px}
-  .amplitudes tr{row-gap:1px}
+  .amplitudes tr{row-gap:0}
   .amplitudes tr+tr{margin-top:2px}
   .amplitudes tbody th{font-size:15px}
   .amplitudes .check{margin-bottom:2px}
@@ -618,7 +584,7 @@ footer{border-top:1px solid var(--edge);padding:22px 0 30px}
   .map :is(td,th){line-height:1.3}
   #underway .map :is(th,td){padding-block:6px}
   #underway .stored{line-height:1.36}
-  .work .explain,.digits .explain{line-height:1.34}
+  .work .explain{line-height:1.34}
   #underway summary{min-height:40px;padding-block:7px}
 }
 @media screen and (max-width:760px){
@@ -686,6 +652,7 @@ footer{border-top:1px solid var(--edge);padding:22px 0 30px}
 }
 @media screen and (max-width:760px){
   .intro aside{font-size:14px}
+  .intro aside li{margin-top:4px}
   .amplitudes :is(.label,.check){font-size:13px}
   .amplitudes tbody{padding-block:3px}
   .amplitudes tr+tr{margin-top:1px}
@@ -700,7 +667,8 @@ footer{border-top:1px solid var(--edge);padding:22px 0 30px}
 }
 @media screen and (min-width:761px) and (max-width:1150px){
   #underway .pair details .groups :is(th,td){padding-block:1.5px}
-  #underway .pair details>div,#underway .stored details>div{line-height:1.32;padding-bottom:6px}
+  #underway .pair details>div,#underway .stored details>div{font-size:13px;line-height:1.32;padding-bottom:6px}
+  #call details>div{font-size:13px;line-height:1.32;padding-bottom:6px}
 }
 @media screen and (min-width:761px) and (max-width:900px){
   .diary .log details[open]{width:92vw;margin-left:calc(100% - 92vw)}
@@ -729,7 +697,7 @@ footer{border-top:1px solid var(--edge);padding:22px 0 30px}
 @media screen and (max-width:760px){
   .calls{line-height:1.32}
   .work .explain .stage{margin-block:6px}
-  #underway .pair details :is(.groups,.precision) :is(td,th){padding-block:1.5px}
+  #underway .pair details .groups :is(td,th){padding-block:1.5px}
 }
 .intro aside .scope{display:block;margin-top:5px}
 .stored .parts{font-size:13px;line-height:1.36;margin:6px 0}
@@ -737,8 +705,8 @@ footer{border-top:1px solid var(--edge);padding:22px 0 30px}
 .stored .parts :is(td,th){padding:3px 5px;text-align:left;vertical-align:middle}
 .stored .parts td:not(:nth-child(2)){font:inherit;letter-spacing:inherit}
 .stored .parts :is(td,th):nth-child(2){text-align:right}
-.stored .parts th:first-child{width:26%}
-.stored .parts th:last-child{width:25%}
+.stored .parts th:first-child{width:25%}
+.stored .parts th:last-child{width:31%}
 .stored .survey caption{text-align:left;margin-top:6px}
 .intro aside li{text-wrap:pretty}
 @media screen and (max-width:520px){
@@ -747,8 +715,41 @@ footer{border-top:1px solid var(--edge);padding:22px 0 30px}
 @media screen and (max-width:420px){
   .intro aside li{font-size:13px;letter-spacing:-.015em}
 }
+#call>div{display:flex;flex-direction:column}
+#call details{margin-top:auto}
+#call p+p{margin-top:4px}
+#call summary{min-height:36px;padding-block:6px}
+#call pre{margin-top:8px}
+.requests{margin:0 0 7px;font-size:13px;line-height:1.34}
+.requests :is(th,td){padding:4px 5px;vertical-align:middle}
+.requests th:first-child{padding-left:0}
+.requests :is(th,td):not(:first-child){text-align:right;white-space:nowrap;width:1%}
+.requests code{color:var(--sub);margin-left:4px;display:inline-block;max-width:100%}
+.requests tbody th{font-weight:500}
+.requests thead{background:var(--back)}
+.requests thead th:first-child{padding-left:5px}
+.stored .stage{margin:0 0 6px}
+.stored .library{color:var(--sub);padding-top:4px;font-size:13px}
+@media screen and (max-width:1150px){
+  .requests :is(td,th){padding:2px 4px}
+  .requests code{margin-left:0}
+  #call details{line-height:1.32}
+  #call summary{line-height:1.25}
+  #call pre{line-height:1.32}
+  .requests{font-size:12px}
+}
 @media screen and (min-width:552px) and (max-width:760px){
-  #call{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:14px}
+  #call{grid-template-columns:minmax(0,1fr) minmax(0,1.14fr);gap:14px}
+  #call h3{font-size:17px}
+}
+@media screen and (max-width:900px){
+  .requests code{display:block}
+  #call .requests :is(th,td){padding-block:1.5px}
+  #call .requests code{overflow-wrap:normal}
+}
+@media screen and (min-width:761px) and (max-width:900px){
+  #call .requests code{display:inline-block}
+  #call .requests{line-height:1.27}
 }
 #underway .stored :is(p,table)+p{margin-top:4px}
 #qqbar .explain p:first-child strong{margin-right:0}
@@ -759,8 +760,6 @@ footer{border-top:1px solid var(--edge);padding:22px 0 30px}
 @media screen and (min-width:761px) and (max-width:1230px){
   .intro aside{padding-left:13px}
   #underway :is(.pair,.stored){column-gap:24px}
-  .digits .explain p+p{margin-top:3px}
-  .digits h3{margin-bottom:5px}
 }
 @media screen and (max-width:760px){
   #underway .stored details p+p,#underway .pair details p+p{margin-top:3px}
