@@ -80,6 +80,7 @@ figcaption>div:first-child>span,.chartnote,.footnote,.notation{font-size:13px;co
 .key .state b{margin:0}
 .divider{color:var(--warm);font-weight:610;font-size:13px;padding:8px 0 6px;border-top:2px solid var(--edge);letter-spacing:.01em}
 .chartnote p{max-width:none;margin-top:4px}
+.chart>p.chartnote{border:0;padding:0;margin:5px 0 0;max-width:none}
 .chartnote strong{margin-right:6px}
 .plot{margin:17px 0 10px;--columns:1.84fr .76fr 1.32fr minmax(250px,4.83fr) 1fr .77fr .8fr;--step:calc(100% / var(--steps))}
 .ruler,.reading{display:grid;grid-template-columns:var(--columns);gap:10px;align-items:center}
@@ -763,6 +764,54 @@ footer{border-top:1px solid var(--edge);padding:22px 0 30px}
 }
 @media screen and (max-width:760px){
   #underway .stored details p+p,#underway .pair details p+p{margin-top:3px}
+}
+/* The release and its three comparisons share the same reading level. */
+#qqbar{margin-top:12px;scroll-margin-top:18px}
+#qqbar h3 .state{color:var(--good);font-size:14px;letter-spacing:0;font-weight:560}
+#qqbar .footnote{margin:0 0 8px}
+#qqbar .checks .footnote{margin:7px 0 0}
+#qqbar h3 .source{display:inline-block;font-size:14px;font-weight:460;margin-left:10px}
+#qqbar .groups td{text-align:right}
+#qqbar code{font-size:.98em}
+#qqbar details>div{line-height:1.4}
+#qqbar details>div p+p{margin-top:6px}
+#starting,.named{border-top:1px solid var(--edge)}
+#works #qqbar .state{display:inline-flex;vertical-align:middle}
+#works #qqbar .checks{border-left:2px solid var(--edge);padding-left:18px}
+#works :is(.named,#starting,#qqbar) summary{min-height:36px;padding:6px 0}
+#works .works-heading a{white-space:nowrap;margin-left:5px}
+#underway .explain strong{margin-right:0}
+#gg .breakdown{margin-top:10px}
+#gg .breakdown div{gap:5px}
+#gg .explain .stage{margin-top:14px;margin-bottom:5px}
+#gg .explain .footnote{margin-top:8px}
+.named{border-bottom:1px solid var(--edge);margin-bottom:10px}
+@media screen and (max-width:760px){
+  #works #qqbar .state{display:flex;margin-left:0}
+  #works #qqbar .checks{padding-left:10px;margin-top:5px}
+  #gg .breakdown{grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 14px}
+}
+#starting .split{align-items:start}
+.split{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--gap)}
+.audit{margin:6px 0 4px;font-size:13px;line-height:1.32}
+.audit thead{background:var(--back)}
+.audit :is(th,td){padding:3px 6px;font-size:inherit}
+.audit :is(th,td):not(:first-child){text-align:right}
+.audit .outlier :is(th,td),.explain .verdict{color:var(--warm);font-weight:620}
+.audit tbody tr:nth-child(4) th,.audit tbody tr:nth-child(4) td{border-top:1px solid var(--edge)}
+summary:before{flex-shrink:0}
+@media screen and (max-width:900px){
+  .audit :is(th,td){padding-inline:3px}
+  .split{gap:18px}
+  #starting .split{grid-template-columns:1fr;gap:6px}
+}
+@media screen and (max-width:760px){
+  .split{grid-template-columns:1fr;gap:6px}
+  #qqbar h3 .state{margin:5px 0 0;display:flex}
+  #qqbar h3 .source{margin-left:0}
+  #qqbar .groups :is(th,td){padding-inline:2px;font-size:12px}
+  .audit{font-size:12px}
+  #qqbar .explain{font-size:13px}
 }
 @media print{
   @page{size:A4;margin:12mm}
