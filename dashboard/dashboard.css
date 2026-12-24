@@ -62,8 +62,8 @@ button svg{stroke-width:1.8}
 #stale{color:var(--warm);font-weight:600}
 .intro p{font-size:17px;line-height:1.53;max-width:64ch;letter-spacing:-.018em}
 aside{padding-left:28px;border-left:2px solid var(--link);font-size:15px}
-aside a{display:flex;justify-content:space-between;align-items:center;font-size:16px;letter-spacing:-.015em;font-weight:630}
-aside a span{font-size:20px;line-height:1}
+aside>a{display:flex;justify-content:space-between;align-items:center;font-size:16px;letter-spacing:-.015em;font-weight:630}
+aside>a span{font-size:20px;line-height:1}
 ul{list-style:none;padding:0}
 aside li{margin-top:9px;text-wrap:balance}
 section{padding-block:26px 30px;scroll-margin:10px}
@@ -218,10 +218,10 @@ pre{margin:8px 0;padding:12px 15px;line-height:1.45;white-space:pre-wrap;overflo
 .stage.quiet progress::-webkit-progress-value{background:var(--sub)}
 .stage.quiet progress::-moz-progress-bar{background:var(--sub)}
 .verdict{color:var(--warm)}
+aside .verdict{font-weight:650}
+.map .range{display:block;text-wrap:balance;font-size:13px;line-height:1.3;margin-top:3px}
+@media(max-width:550px){.map .range{font-size:12px}}
 .explain .stage{margin:12px 0}
-.breakdown{display:grid;gap:4px 22px;font-size:13px;margin:4px 0 12px;grid-template-columns:repeat(2,1fr)}
-.breakdown div{display:flex;justify-content:space-between;gap:8px;border-bottom:1px solid var(--grid);padding-block:3px}
-.breakdown dd{font-family:var(--mono);margin:0;color:var(--ink)}
 #underway .work details>div{line-height:1.33}
 .work details .groups{margin:8px 0}
 .work details .groups :is(td,th){padding-block:2.5px}
@@ -335,7 +335,7 @@ footer{border-top:1px solid var(--edge);padding:22px 0 30px}
   .intro p{font-size:16px;max-width:unset}
   aside{padding-left:15px}
   aside li{margin-top:4px}
-  aside a{justify-content:start;gap:6px}
+  aside>a{justify-content:start;gap:6px}
   .chart{padding:17px}
   figcaption{align-items:start;flex-direction:column;gap:12px}
   .plot{--columns:1.95fr .75fr 1.35fr minmax(118px,2.15fr) 1fr .73fr .73fr}
@@ -374,7 +374,6 @@ footer{border-top:1px solid var(--edge);padding:22px 0 30px}
   .pair,.stored,.calls{gap:24px}
   .pair{row-gap:10px}
   .stage{font-size:13px}
-  .breakdown{grid-template-columns:1fr}
   .groups :is(th,td){font-size:12px;padding:7px 3px}
   pre{font-size:13px;padding:13px}
 }
@@ -781,15 +780,11 @@ footer{border-top:1px solid var(--edge);padding:22px 0 30px}
 #works :is(.named,#starting,#qqbar) summary{min-height:36px;padding:6px 0}
 #works .works-heading a{white-space:nowrap;margin-left:5px}
 #underway .explain strong{margin-right:0}
-#gg .breakdown{margin-top:10px}
-#gg .breakdown div{gap:5px}
-#gg .explain .stage{margin-top:14px;margin-bottom:5px}
-#gg .explain .footnote{margin-top:8px}
+#gg{scroll-margin-top:18px}
 .named{border-bottom:1px solid var(--edge);margin-bottom:10px}
 @media screen and (max-width:760px){
   #works #qqbar .state{display:flex;margin-left:0}
   #works #qqbar .checks{padding-left:10px;margin-top:5px}
-  #gg .breakdown{grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 14px}
 }
 #starting .split{align-items:start}
 .split{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--gap)}
@@ -797,8 +792,8 @@ footer{border-top:1px solid var(--edge);padding:22px 0 30px}
 .audit thead{background:var(--back)}
 .audit :is(th,td){padding:3px 6px;font-size:inherit}
 .audit :is(th,td):not(:first-child){text-align:right}
-.audit .outlier :is(th,td),.explain .verdict{color:var(--warm);font-weight:620}
-.audit tbody tr:nth-child(4) th,.audit tbody tr:nth-child(4) td{border-top:1px solid var(--edge)}
+.audit .differs :is(th,td),.explain .verdict{color:var(--warm);font-weight:620}
+#top-loop .audit tbody tr:nth-child(3n+4) :is(th,td){border-top:1px solid var(--edge)}
 summary:before{flex-shrink:0}
 @media screen and (max-width:900px){
   .audit :is(th,td){padding-inline:3px}
@@ -830,7 +825,7 @@ summary:before{flex-shrink:0}
   .map td .state{color:var(--ink)}
   body{line-height:1.35}
   .intro{grid-template-columns:1.45fr 1fr;gap:18px}
-  .intro p,aside,aside a{font-size:10pt}
+  .intro p,aside,aside>a{font-size:10pt}
   .intro h1{font-size:20pt}
   aside{padding-left:12px}
   figcaption{display:block}
