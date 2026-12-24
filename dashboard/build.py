@@ -145,14 +145,13 @@ def validate(data, now):
     require(count(gluon["excluded"]) and gluon["listed"] == gluon["excluded"] + gluon["total"],
             "Gluon inventory differs")
     require(gluon["precision"] and gluon["estimates"], "Missing gluon precision")
+    require(gluon.get("verdict") and gluon.get("rehearsal"), "Missing gluon test status")
     for name, difference, estimate in gluon["precision"]:
         require(name and (difference or estimate), "Missing graph comparison")
-        if isinstance(difference, str):
-            difference = difference.removeprefix("≤")
         for value in (difference, estimate):
             if value is not None:
-                require(isinstance(value, str) and SCIENTIFIC.fullmatch(value) and 0 < float(value) < 1,
-                        "Invalid graph comparison")
+                require(isinstance(value, str) and SCIENTIFIC.fullmatch(value.removeprefix("≤"))
+                        and 0 < float(value.removeprefix("≤")) < 1, "Invalid graph comparison")
     energies = set()
     for row in gluon["estimates"]:
         energy, compared, missing = row["gev"], row["compared"], row["missing"]
@@ -174,13 +173,12 @@ def validate(data, now):
     require("notice" not in quark and second.get("verdict") == data["map"]["qqbar"]["n1"]
             and second.get("rounds") == "The first round failed. The second is incomplete."
             and all(second.get(k) for k in ("failure", "cause", "incomplete", "later"))
-            and all(len(second.get(k, [])) == n and all(second[k]) for k, n in (("notes", 3), ("limits", 4))),
+            and isinstance(second.get("notes"), list) and second["notes"] and all(second["notes"]),
             "Missing quark verdict or limits")
-    comparisons = second.get("comparisons", [])
-    require(len(comparisons) == 3 and all(
-        len(row) == 5 and row[0] and all(count(x) for x in row[1:]) and row[1:] == expected
-        for row, expected in zip(comparisons, ([9, 477, 1, 0], [6, 276, 3, 0], [3, 123, 3, 0]))),
-        "Check later comparisons against the second test report")
+    digits = data["digits"]
+    require(digits["state"] == "Planned" and all(digits[k] for k in ("plan", "one", "quark", "gluon", "stored"))
+            and isinstance(digits.get("notes"), list) and digits["notes"] and all(digits["notes"]),
+            "Precision requests are planned")
     first = quark["first"]
     require(first["state"] == "Incomplete" and all(count(n) for n in (
             first["failed"], first["judged"], first["events"]))
@@ -189,9 +187,17 @@ def validate(data, now):
         t = data["no_light"][key]
         require(all(count(x) for x in t.values()) and t["total"] == t["done"] + t["open"],
                 "Stored or missing counts differ")
-    integ = data["no_light"]["integrals"]
-    require(all(count(x) for x in integ.values()) and integ["total"] == integ["done"] + integ["remaining"],
-            "Missing integral counts differ")
+    leading = data["no_light"]["leading_work"]
+    require(all(isinstance(leading[k], list) for k in ("reduced", "direct", "in_work", "no_method", "no_second")),
+            "Expected leading-colour graph lists")
+    calculated = leading["reduced"] + leading["direct"]
+    inventory = calculated + leading["in_work"] + leading["no_method"]
+    require(all(count(n) and n > 0 for n in inventory)
+            and len(inventory) == len(set(inventory)) == data["no_light"]["leading"]["open"],
+            "Leading-colour graphs must account for the open subset exactly once")
+    missing = leading["no_second"]
+    require(all(count(n) and n in calculated for n in missing) and len(missing) == len(set(missing)),
+            "Missing second finite values must refer to distinct calculated graphs")
     for subset in ("leading", "top"):
         require(all(data["no_light"][subset][k] <= data["no_light"]["qqbar"][k]
                     for k in ("total", "done", "open")), "Invalid quark subset")
@@ -403,7 +409,7 @@ def setup_summary(groups):
 
 def reading_label(row, amps):
     if row.get("scope"):
-        return "Two loops · " + row["scope"]
+        return words(amps[row["id"]]["name"]) + " · " + {"4 HV": "all 4", "2 poles": "2 of 4"}[row["scope"]]
     return words(amps[row["id"]]["name"])
 
 
@@ -589,7 +595,6 @@ def table(amps, rows):
         notes.append("Stated errors are relative estimates (median and maximum), not bounds.")
     notes.append("A dash means unmeasured.")
     return f'''<div class="subheading"><h3>Named amplitudes</h3><a href="#call">How to call <span aria-hidden="true">↓</span></a></div>
-      <p>Released rows cover new events. Fixed points give stored values only.</p>
       <table class="amplitudes" aria-label="Named amplitudes, performance on one core and checks">
         <thead><tr>{head}</tr></thead>{"".join(groups)}</table>
       <p class="limits">{" &nbsp; ".join(limits)}</p><p class="footnote">{" ".join(notes)}</p>'''
@@ -597,27 +602,25 @@ def table(amps, rows):
 
 def calls():
     return f'''<div id="call" class="calls">
-      <div><h3>Python today</h3><p>Install with <code>python -m pip install ./python</code> from the checkout.</p>
+      <div><h3>Python today</h3><p>From the checkout, run <code>python -m pip install ./python</code>.</p>
       <pre><code>import pp_tth
 mt, mh = 173.3, 125.0
 # "qqbar" (quark first) or "gg"
-# last_epsilon_power=0 (finite) or 1
 v = pp_tth.full_virtual(
     "gg", momenta, mt, mh, mt**2,
-    n_light=5, last_epsilon_power=0
-)</code></pre>
-      <p>Supply μ<sup>2</sup> in GeV<sup>2</sup> and five four-vectors in GeV (beam, beam, top, antitop, Higgs). For {Q} put the quark first.
-      Refuses events coplanar with the beams, exact thresholds and failed precision checks.</p></div>
+    n_light=5, last_epsilon_power=0)</code></pre>
+      <p>Supply μ<sup>2</sup> in GeV<sup>2</sup> and five four-vectors in GeV (beam, beam, top, antitop, Higgs).
+      One loop includes 1/(16π²) with unit vertex couplings and no initial-state average.
+      One refused event stops the whole batch.</p></div>
       <div><h3>All four HV poles in gg</h3>
-      <p>Run <code>full_virtual</code> through ε¹ with <code>last_epsilon_power=1</code>. Feed the hard amplitudes
-      times 16π² to <code>full_gluon_poles</code> as in the <a href="{REPO}#readme">README</a>.
-      No script ships yet. A single call is planned.</p>
+      <p>Run <code>full_virtual</code> through ε¹ with <code>last_epsilon_power=1</code>. Pass the hard amplitudes
+      times 16π² to <code>full_gluon_poles</code> as in the <a href="{REPO}#full-virtual-at-any-event">README</a>.
+      A single call is in work. Audit and release follow.</p>
       <h3>Common call <span>Planned</span></h3>
       <p>One Rust library for Python and the command line.</p>
       <pre><code>value, error = evaluate(
     amplitude, channel,
-    momenta, precision=p
-)</code></pre></div>
+    momenta, precision=p)</code></pre></div>
     </div>'''
 
 
@@ -665,29 +668,20 @@ def group_table(title, w):
             f'<thead><tr>{head}</tr></thead><tbody>{rows}</tbody></table>')
 
 
-def comparison_table(second):
-    rows = "".join(f'<tr><th scope="row">{escape(label)}</th><td>{events}</td>'
-                   f'<td>{values}</td><td>{factor}×</td><td>{above}</td></tr>'
-                   for label, events, values, factor, above in second["comparisons"])
-    limits = "".join(f'<p>{words(text)}</p>' for text in second["limits"])
-    return f'''<table class="groups comparisons">
-      <caption>Later comparisons · no new verdict</caption>
-      <thead><tr><th scope="col">Reference</th><th scope="col">Events</th>
-      <th scope="col">Values</th><th scope="col">Limit</th><th scope="col">Above</th></tr></thead>
-      <tbody>{rows}</tbody></table>{limits}'''
-
-
 def precision_table(w):
     rows = ""
     unavailable = '<span class="missing" aria-label="No number reported">—</span>'
+
+    def value_cell(value):
+        if not value:
+            return unavailable
+        return ("≤" if value.startswith("≤") else "") + scientific(value.removeprefix("≤"))
+
     for name, difference, estimate in w["precision"]:
-        diff = unavailable
-        if difference:
-            diff = ("≤" if difference.startswith("≤") else "") + scientific(difference.removeprefix("≤"))
-        error_cell = scientific(estimate) if estimate else unavailable
-        rows += f'<tr><th scope="row">{escape(name)}</th><td>{diff}</td><td>{error_cell}</td></tr>'
+        rows += (f'<tr><th scope="row">{escape(name)}</th><td>{value_cell(difference)}</td>'
+                 f'<td>{value_cell(estimate)}</td></tr>')
     return f'''<table class="groups precision">
-      <caption>Relative to the largest coefficient of each graph. Stated errors are estimates, not bounds.</caption>
+      <caption>Relative to each graph’s largest coefficient. {words(w["agreement_scope"])}</caption>
       <thead><tr><th scope="col">Graphs</th><th scope="col">Largest difference</th>
       <th scope="col">Largest stated error</th></tr></thead>
       <tbody>{rows}</tbody></table><p class="stage-note">{words(w["exception"])}</p>'''
@@ -700,11 +694,13 @@ def energy_checks(w):
         head.append(f'<th scope="col">{energy}</th>')
         compared.append(f'<td>{row["compared"]}</td>')
         errors.append(f'<td>{scientific(row["error"])}</td>')
-    return f'''<table class="groups energies">
-      <caption>Graphs with an independent second value, and stated error of the finite sum</caption>
+    counts = ""
+    if any(r["compared"] != w["total"] for r in w["estimates"]):
+        counts = f'<tr><th scope="row">Graphs compared / {w["total"]}</th>{"".join(compared)}</tr>'
+    return f'''<table class="groups energies" aria-label="Stated error of the finite sum by energy">
       <thead><tr><th scope="col">Energy (GeV)</th>{"".join(head)}</tr></thead>
-      <tbody><tr><th scope="row">Graphs compared / {w["total"]}</th>{"".join(compared)}</tr>
-      <tr><th scope="row">Stated finite error</th>{"".join(errors)}</tr></tbody>
+      <tbody>{counts}
+      <tr><th scope="row">Finite sum error</th>{"".join(errors)}</tr></tbody>
       </table><p class="error-label">{words(w["errors"])}</p>'''
 
 
@@ -721,10 +717,7 @@ def work_card(ch, w):
                             for key in ("failure", "cause", "incomplete", "later"))
         overview += f'<p>{words(w["published"])}</p>'
         overview += stage("Independent program · final coverage", sub["written"], w["total"] - w["zero"])
-        more = comparison_table(second)
-        labels = ("Round 2", "Third calculation", "Scope")
-        more += "".join(f'<p><strong>{label}</strong> {words(text)}</p>'
-                        for label, text in zip(labels, second["notes"], strict=True))
+        more = "".join(f'<p>{words(text)}</p>' for text in second["notes"])
         more += (f'<p><strong>First test</strong> {escape(first["state"])} · '
                  f'{first["judged"]} of {first["events"]} judged to 3 T, {failed}. '
                  f'{first["events"] - first["judged"]} lacked precise references.</p>')
@@ -732,19 +725,19 @@ def work_card(ch, w):
                  f'including {w["zero"]} exact zeros. '
                  f'The independent program omits {sub["remaining"]} graphs and the {w["zero"]} zeros.</p>')
         more += group_table(title, w)
-        caption = "Later comparisons and graph groups"
+        caption = "Test limits and graph groups"
         stages = ""
     else:
-        if w["calculated"] == w["agree"]:
-            stages = stage("Calculated · second calculation agrees", w["agree"], w["total"])
+        if w["agree"] == w["total"] and all(r["compared"] == w["total"] for r in w["estimates"]):
+            stages = stage(f'Independent values at {len(w["estimates"])} known energies', w["calculated"], w["total"])
         else:
             stages = stage("Calculated", w["calculated"], w["total"])
             stages += stage("Second calculation agrees", w["agree"], w["total"])
-        stages += f'<p class="scope">{words(w["agreement_scope"])}</p>'
         overview = precision_table(w) + f'<p>{words(w["summary"])}</p>' + energy_checks(w)
-        overview += f'<p>{words(w["fast_summary"])}</p>'
+        stages = (f'<div class="explain"><p><strong class="verdict">{escape(w["verdict"])}</strong> '
+                  f'{words(w["rehearsal"])}</p></div>' + stages)
         note = f'Of {w["listed"]} listed graphs, {w["excluded"]} vanish or belong to external legs.'
-        caption = "Checks, timing and test rules"
+        caption = "Second calculation, checks and test rules"
         more = f'<p><strong>Fast program</strong> {words(w["fast"])}</p>'
         more += group_table(title, w) + f'<p>{note}</p>'
     more += "".join(f'<p>{words(text)}</p>' for text in w["notes"])
@@ -758,6 +751,16 @@ def work_card(ch, w):
     </article>'''
 
 
+def precision_plan(d):
+    labels = (("one", "One loop"), ("quark", Q + " · " + TERMS["n1"]),
+              ("gluon", G + " · " + TERMS["n1"]), ("stored", TERMS["n0"]))
+    rows = "".join(f'<p><strong>{label}</strong> {words(d[key])}</p>' for key, label in labels)
+    more = "".join(f'<p>{words(text)}</p>' for text in d["notes"])
+    return f'''<article class="digits"><h3>Digits on request <span>{escape(d["state"])} · at least 16 correct digits</span></h3>
+        <div class="explain"><p>{words(d["plan"])}</p>{rows}</div>
+        {details("Precision limits and common input", more)}</article>'''
+
+
 def stored(d, tools):
     totals = ""
     for ch, name in (("qqbar", Q), ("leading", '<span class="subset">↳ Leading colour</span>'),
@@ -765,22 +768,32 @@ def stored(d, tools):
         t = d[ch]
         totals += (f'<tr><th scope="row">{name}</th><td>{t["done"]:,}</td>'
                    f'<td>{t["open"]:,}</td><td>{t["total"]:,}</td></tr>')
-    integ = d["integrals"]
+    progress = d["leading_work"]
+    counts = {key: len(ids) for key, ids in progress.items()}
+    counts.update(open=d["leading"]["open"], calculated=counts["reduced"] + counts["direct"],
+                  remaining=counts["in_work"] + counts["no_method"])
     tool_text = ""
     for name, text in tools:
         link = f' <a href="{RUSTRED}">Pull request 53 ↗</a>' if name == "RustRed" else ""
         tool_text += f'<p><strong>{escape(name)}</strong> {escape(text)}{link}</p>'
     tool_text += f'<p><strong>Next</strong> {words(d["software_next"])}</p>'
-    leading = "".join(f'<p>{words(text, integ)}</p>' for text in d["notes"])
+    leading = ""
+    for key, label in (("reduced", "Reductions"), ("direct", "Direct integration"),
+                       ("in_work", "In work"), ("no_method", "No finished method"),
+                       ("no_second", "No second finite value")):
+        ids = ", ".join(f"D{n}" for n in progress[key])
+        if ids:
+            leading += f'<p><strong>{label}</strong> {ids}.</p>'
+    leading += "".join(f'<p>{words(text)}</p>' for text in d["notes"])
     top = "".join(f'<p>{words(text)}</p>' for text in d["top_notes"])
     return f'''<div class="stored">
       <div><h3>No light loops <span>{TERMS["n0"]}</span></h3>
-      <p>{words(d["summary"])}</p>
+      <p>{words(d["summary"], counts)}</p>
       <table><thead><tr><th scope="col">Graphs</th><th scope="col">Done</th><th scope="col">Open</th>
       <th scope="col">Total</th></tr></thead><tbody>{totals}</tbody></table>
-      {details("Leading colour and missing integrals", leading)}</div>
-      <div><p><strong>Missing</strong> {words(d["missing"])}</p>
-      <p><strong>Next</strong> {words(d["next"], integ)}</p>
+      {details("Leading colour · graph numbers and checks", leading)}</div>
+      <div><p><strong>Missing</strong> {words(d["missing"], counts)}</p>
+      <p><strong>Next</strong> {words(d["next"])}</p>
       {details("One top loop", top)}
       {details("Software updates", tool_text)}</div>
     </div>'''
@@ -791,7 +804,7 @@ def history(data):
     days = sorted(set().union(*series.values()))[-7:]
     header = "".join(f'<th scope="col">{date.fromisoformat(day).strftime("%d")} <span class="month">{date.fromisoformat(day).strftime("%b")}</span></th>' for day in days)
     rows = ""
-    for key, name in (("qqbar", Q + " calculated"), ("gg", G + " calculated"), ("agreement", G + " agree"),
+    for key, name in (("qqbar", Q + " calculated"), ("gg", G + " calculated"), ("agreement", G + " agree (known)"),
                       ("independent", Q + " independent")):
         w = data["work"]["qqbar" if key in ("qqbar", "independent") else "gg"]
         total = w["total"] - (w["zero"] if key == "independent" else 0)
@@ -813,7 +826,7 @@ def logbook(data, stamp):
     for e in data["log"]:
         days[e["date"]].append(e)
     current, older = "", ""
-    visible = 4
+    visible = 3
     for day in sorted(days, reverse=True):
         when = date.fromisoformat(day)
         entries = []
@@ -834,8 +847,8 @@ def logbook(data, stamp):
         current += group(entries[:visible])
         older += group(entries[visible:])
         visible = max(0, visible - len(entries))
-    return f'''<div class="log" id="log"><h3>Daily log <span>UTC</span><span class="legend"><b class="new"></b> Last 24 hours</span></h3>
-      {current}{details("Earlier entries", older) if older else ""}</div>'''
+    return f'''<div class="log" id="log"><div><h3>Daily log <span>UTC</span><span class="legend"><b class="new"></b> Last 24 hours</span></h3>
+      {current}</div>{details("Earlier entries", older) if older else ""}</div>'''
 
 
 def latest(data, stamp):
@@ -901,7 +914,11 @@ def render(data, perf=None, now=None):
   <section id="underway">
     <h2>What is under way</h2>
     {coverage(data)}
-    <div class="pair">{work_card("qqbar", data["work"]["qqbar"])}{work_card("gg", data["work"]["gg"])}</div>
+    <div class="pair">
+      {work_card("qqbar", data["work"]["qqbar"])}
+      {work_card("gg", data["work"]["gg"])}
+      {precision_plan(data["digits"])}
+    </div>
     {stored(data["no_light"], data["tools"])}
     <div class="diary">{history(data)}{logbook(data, stamp)}</div>
   </section>
