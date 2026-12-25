@@ -447,7 +447,7 @@ class Report(unittest.TestCase):
                     self.assertEqual('id="qqbar"' in research, not released)
                     self.assertEqual(build.badge("In audit") in research, not released)
                     for item in ("two_loop_light_finite", "Released, reviewed", "/commit/c8dab662a56e",
-                                 "finite remainder released, reviewed", "at 600 GeV"):
+                                 "finite remainder released, reviewed", "Only 50/64 checked at 600 GeV"):
                         self.assertEqual(item in page, released, item)
                     for stale in ("Package under audit.", "No complete finite", "if the audit succeeds"):
                         self.assertEqual(stale in page, not released)
@@ -520,15 +520,13 @@ class Report(unittest.TestCase):
         test, gg = self.data["gluon_test"], self.data["work"]["gg"]
         card = build.gluon_card(gg, test)
         public, detail = card.split("<details")
-        self.assertLess(public.index("FAIL"), public.index("first program"))
-        for phrase in ("24 Dec · 1/8 events failed, 1 untested", "No second round",
-                       "The corrected first program is not approved. Two blind spots remain (see fold).", "No call, number or claim.",
-                       "Near the beam, rounding in the second program decided which side of a cut a point fell on.",
-                       "two gaps in the first program’s safety control, but no wrong number",
-                       "25 Dec, 18:00 UTC decision on postponing the 26 Dec blind draw.",
-                       "The second program refuses above 1.65 TeV.", "Auditing revealed two gaps in stated errors.",
-                       "Tripling six errors establishes no bound.",
-                       "No result before 27 Dec, or before 28 Dec if postponed."):
+        self.assertLess(public.index("FAIL"), public.index("First program"))
+        for phrase in ("24 Dec · 1/8 events failed, 1 untested", "No gluon result or public call.",
+                       "27 Dec, 16:00 UTC", "if all 20 checks finish by 12:00 UTC",
+                       "programs and rules freeze by 15:00 UTC", "Public trials, not a blind test",
+                       "Seven agree", "one older second program", "one outside new ranges",
+                       "Eighth not passed", "First program refused 1/45",
+                       "A PASS covers ten events only", "Shared errors, excluded regions, refusals and 16-digit accuracy"):
             self.assertIn(phrase, public)
         for phrase in ("24 Dec at 20:42 UTC", "16-digit step", "second program", "amplified rounding errors",
                        "5 numbers of 4 graphs", build.TERMS["eps1"], "finite part", "limit 3 summed errors",
@@ -536,36 +534,19 @@ class Report(unittest.TestCase):
                        "Higher precision decides each graph", "Rotated events are a second look",
                        "blind third calculation", "4 of 407 graphs at one event", "25 more graphs",
                        "trial at a known event", "18 light-quark boxes", "52 of 94 vertex graphs",
-                       "Near some edges the first program states errors above the goal.",
-                       "selectable digits", "11 public events", "completed six runs", "Four stopped",
-                       "false alarm", "understated errors for two graphs", "1.7 times", build.scientific("1e-12"),
-                       "highest energy", build.scientific("2e-6"), "up to 1.3",
-                       "first finer setting failed", "04:05 UTC", "05:15 UTC", "factor of 1.6", "1.9 TeV",
-                       "tripled the stated errors on those six graphs", "amplified rounding near the beam",
-                       "not established this factor as a bound", "version 7.0", "3.5 times the threshold", "1.65 TeV",
-                       "08:01 UTC", "the top near the beam (sine of the angle 0.078)", "57 min on eight cores", "22,000 CPU s", "No graph was refused",
-                       "08:47 UTC", "the antitop near the beam (sine of the angle 0.046)", "41 min on 12 cores", "21,600 CPU s", "nothing was compared",
-                       "08:39 UTC", "09:12 UTC", "sometimes tests another path than the one it used",
-                       "at most 12 of 5,746 points in one setting", "The value at the point examined was right.",
-                       "Another agent finished auditing the second program at 14:08 UTC on 25 Dec.", "earliest draw is 26 Dec at 16:00 UTC", "No result before 27 Dec", "first program is not approved",
-                       "08:35 UTC", "older first program", "at the 08:01 public event", "public event, not a blind test", "2,035 graph values",
-                       "five orders of 407 graphs", "so the event counts as incomplete", "Three were undecided", "errors that were too large", "changes the failed verdict",
-                       "Ten graphs agreed", "two public events", "08:15 UTC", "mass shell", "08:20 UTC",
-                       "Two of four exact zeros would not have been recognised as zero", "lost a term",
-                       "No value of that rehearsal is used", "postpone the draw",
-                       "405 graphs", build.scientific("2e-5"),
-                       "Three of the ten events are close to the beam, one is close to a plane with the beam.",
-                       "At 14:09 UTC on 25 Dec we set the upper energy of the blind test at 1415 GeV",
-                       "because of the second program’s stated errors", "Near the beam the limit is 943 GeV.",
-                       "six boxes affected by the cut-off", build.scientific("2e-7") + " of graph size",
-                       "stated error of the finite part", "This allowance is no established bound.",
+                       "highest energy", build.scientific("2e-6"), "factor of 1.6", "1.9 TeV",
+                       "version 7.0", "3.5 times the threshold", "1.65 TeV", "57 min on eight cores",
+                       "22,000 CPU s", "41 min on 12 cores", "21,600 CPU s", "26,000 CPU s",
+                       "12 of 5,746 points", "The value at the point examined was right.",
+                       "405 graphs", build.scientific("2e-5"), "six boxes affected by the cut-off",
+                       build.scientific("2e-7") + " of graph size", "These allowances are not bounds.",
                        "Any later claim would name what was left out."):
             self.assertIn(phrase, detail)
         for stale in ("2.6°", "most near-beam events", "about half", "milder", "estimate from trial draws",
                       "will exclude the first program", "harder than the one"):
             self.assertNotIn(stale, card.lower())
         self.assertNotIn("may need to refuse", card)
-        self.assertIn("Blind test failure", detail.split("</summary>")[0])
+        self.assertIn("Blind test, trials and limits", detail.split("</summary>")[0])
         for phrase in ("22:08 UTC", "light-quark triangle", "twice by the inverse Gram matrix",
                        "external momenta", "66,000", "5 at an ordinary event", build.scientific("1e-6"),
                        build.scientific("2e-5"), "All error settings shared", "56 graphs", "only one of the eight",
@@ -573,17 +554,17 @@ class Report(unittest.TestCase):
                        "only four graphs at one event", "does not test the full fix",
                        build.words("At one event, one rotation about the beam missed 4 of the 37 graphs "
                                    "that the second program before the fix got wrong by more than {1e-7} of graph size."),
-                       "ten new events", "sample of graphs",
+                       "ten new events", "drawn sample of other graphs",
                        "Two readers independently", "one event per region", "freezing both programs"):
             self.assertIn(phrase, detail)
-        for phrase in ("four refusals by the first program, two allowed", "relaxed before the draw", "128 of the 407",
-                       "133 others", "same closed formulas", "same library for one-loop integrals",
+        for phrase in ("four refusals by the first program, two allowed", "relaxed before the draw", "128 bubble graphs",
+                       "94 other graphs", "closed formulas", "33 products and six pentagons",
                        "same AI model wrote both programs", "no outside value for the two-loop part",
                        "19:05 UTC", "before any comparison", "new factor", "stated errors at the failed event",
                        "four graphs were not in these runs",
                        "MadLoop", "all eight events (80 numbers)", "nothing about two loops",
                        "worked on neither calculation", "another method", "sealed all 20 numbers",
-                       "four graphs, five orders", "before seeing either result", "author wrote some of the tools",
+                       "four graphs, five orders", "before seeing either result", "Agents who wrote parts of the first program also wrote some of the tools",
                        "five failed numbers and one more", "among the 13 below", "agrees with the first on all 20 numbers"):
             self.assertIn(phrase, detail)
         for phrase in (build.scientific("1e-6"), "set before the draw", "13 numbers at the failed event",
@@ -602,7 +583,10 @@ class Report(unittest.TestCase):
                     "finding", "method", "next", "future", "news", "record", "cause", "cause_record",
                     "precision", "mechanism", "repeat", "status", "second_status", "control", "first_limits", "plan", "run", "third",
                     "public_check", "rehearsal", "public_trials", "repeat_trials", "refusal", "audit",
-                    "audit_limits", "error_check", "third_check"):
+                    "audit_limits", "error_check", "third_check",
+                    "clearance", "authors", "common", "library", "formulas", "prior", "trial_limits",
+                    "safety", "high", "range", "scope", "tolerance", "judges", "records",
+                    "third_inputs", "triangles", "record_tests", "reader"):
             self.refuses(("work", "gg", key), "", None)
         self.refuses(("work", "gg", "precision"), gg["precision"].replace("D0995", "D0996"))
         for key in ("events", "met", "tighter", "untested", "refused", "failed", "different", "numbers", "imprecise"):
@@ -691,8 +675,10 @@ class Report(unittest.TestCase):
 
     def test_release_and_deadlines(self):
         page = build.render(self.data, self.perf)
+        self.assertEqual(page.count("21:30 UTC"), 1)
+        self.assertIn("A repeat is running and may take until about 21:30 UTC.", page)
         for phrase in ("before release.", "12:30–14:00", "15:00–17:00", "20:00 UTC", "20:15 UTC", "20:30 UTC", "20:45 UTC",
-                       "21:15 UTC", "21:30 UTC", "under heavy load", "still refuses 1", "59 of 63",
+                       "21:15 UTC", "under heavy load", "still refuses 1", "59 of 63",
                        "138 s CPU", "500 GeV Missing", "graph values below 1 TeV", "independent one is due"):
             self.assertNotIn(phrase, page)
         for word in ("validated", "confirmed", "proven", "repaired", "solved", "passed", "this afternoon", "this evening", "tonight"):
@@ -701,6 +687,10 @@ class Report(unittest.TestCase):
         # This is a completed observation, not a deadline.
         self.assertIn("sealed by 12:49 UTC.", current)
         current = current.replace("sealed by 12:49 UTC.", "")
+        draw = self.data["work"]["gg"]["next"]
+        self.assertIn("27 Dec, 16:00 UTC, if all 20 checks finish by 12:00 UTC and programs and rules freeze by 15:00 UTC", draw)
+        self.assertIn(draw, current)
+        current = current.replace(draw, "")  # Both deadlines refer to the future draw on 27 Dec.
         self.assertNotRegex(current, r"(?i)\b(?:due|by|planned for) (?:0\d|1[0-7]):\d\d\b")
         for obsolete in ("07:30", "08:30", "09:00", "09:30", "13:00", "measuring the cutoff", "12:00–16:00"):
             self.assertNotIn(obsolete, current)
@@ -713,8 +703,9 @@ class Report(unittest.TestCase):
 
     def test_retired_claims(self):
         page = build.render(self.data, self.perf)
+        self.assertEqual(page.count("18:36 UTC"), 1)  # Page time only.
         for stale in ("first part of the second test", "is being finalised", "876 numbers", "45 CPU hours", "44–53 CPU s",
-                      "420–1,500", "389 graphs", "16:45 UTC", "18:30 UTC", "0.084 s", "0.42 s",
+                      "420–1,500", "389 graphs", "16:45 UTC", "0.084 s", "0.42 s",
                       "2 pentagons lack", build.scientific("8e-2"), "16:48", "19:00 UTC"):
             self.assertNotIn(stale, page)
 
@@ -787,8 +778,9 @@ class Report(unittest.TestCase):
                      "Smaller ones without it are named, and any disagreement keeps the sum closed.",
                      "No finite sum", "All pole tests must succeed",
                      "Each graph above 1% of the largest needs a second value that agrees.",
-                     "None of the last 11 first values arrives on 25 Dec. A built-in test failed.",
-                     "A short test of the likely cause failed too (14:33 UTC). No date. No sum before 29 Dec."):
+                     "Second calculation: unexplained last-step precision loss.", "Checking accepted second values.",
+                     "Insufficient precision measured in 1/8 failed runs. Repeats may fail again.",
+                     "First values expected 27 Dec (8) and 29–30 Dec (3) only if all tests succeed. No sum before 30 Dec."):
             self.assertIn(text, public)
         for text in ("without closed quark loops", "24 vanish exactly", "all four", build.TERMS["N2"],
                      build.TERMS["N0"], build.TERMS["Nm2"], "two highest", "independent predictions",
@@ -906,7 +898,7 @@ class Report(unittest.TestCase):
                 before = deepcopy(self.data)
                 page = build.render(self.data, self.perf)
                 self.assertEqual(before, self.data)
-                self.assertIn('For nine we had no blind second value on record. Quarks at 500 GeV · 431/453 qualify.', page.split("</aside>")[0])
+                self.assertIn('Quarks 431/453. No finite sum.', page.split("</aside>")[0])
                 self.assertIn(f'{first}/126 new graphs have first values and {126-first} lack a first value', page.split('id="log">')[1])
                 self.assertIn(f'max="477" value="{327+first}"', page)
                 self.assertIn(f'{327+first} of 477 graphs without closed quark loops have values through the finite part.', page)
@@ -974,7 +966,7 @@ class Report(unittest.TestCase):
         self.assertEqual(before["all_colours"], {"2026-12-24": 434, "2026-12-25": 442})
         self.assertEqual(before["checked"], {"2026-12-25": 431})
         for k, values in (("graphs", [True, 432]), ("paired", [67, True]), ("grouped", [75, -1]),
-                          ("individual", [288, 290]), ("time", ["13:07", "25:00", "14:41"]),
+                          ("individual", [288, 290]), ("time", ["13:07", "25:00", "23:59"]),
                           ("reruns", [2, True]), ("missing", [9, -1]), ("unknown", [True, 412]), ("ratio", [-1, 428]),
                           ("signs", [True, 13, 70])):
             self.refuses(("no_light", "checks", k), *values)
@@ -986,7 +978,7 @@ class Report(unittest.TestCase):
         page = build.render(self.data, self.perf)
         self.assertIn('max="453" value="432"', page)
         self.assertIn('max="477" value="442"', page)
-        self.assertIn("432/453 qualify.", page.split("</aside>")[0])
+        self.assertIn("Quarks 432/453. No finite sum.", page.split("</aside>")[0])
         self.assertIn("08:17</time><span>385/453 quark second values (counted too generously, corrected 10:14).", page)
         self.assertIn("09:28</time><span>396/453 quark second values (counted too generously, corrected 10:14).", page)
         self.assertIn("10:30</time><span>Second values: 390/453 after 33 new independent calculations.", page)
@@ -1001,10 +993,10 @@ class Report(unittest.TestCase):
         page = build.render(self.data, self.perf)
         card = page.split("All colours <span>")[1].split('<div class="diary">')[0]
         public, detail = card.split("<details")
-        correction = "Correction: we said two of the 390 were not blind. For nine we had no blind second value on record."
+        correction = "Correction: we said two of the 390 second values were not blind. For nine we had no blind second value on record."
         self.assertIn("Quarks without closed quark loops · 500 GeV", public)
         self.assertNotIn("396", public)
-        self.assertIn("431/453 nonzero graphs now meet the stricter rule.", public)
+        self.assertIn("431/453 nonzero graphs qualify. Stricter rule: an agreeing second value from another program or method.", public)
         self.assertLess(public.index(correction), public.index("First values"))
         self.assertLess(public.index(correction), public.index("Second values"))
         self.assertIn('max="453" value="431"', public)
@@ -1018,9 +1010,9 @@ class Report(unittest.TestCase):
                      "All 33 agreed", build.scientific("7e-12"), "10:31 UTC the comparison program itself counted 390",
                      "13:08 UTC on 25 Dec", "289 one by one, 68 only in pairs and 74 only in group sums",
                      "D386 individually, but its blind check is a sum of ten graphs",
-                     "10 have no valid second value and 11 no first value", "Second values follow later",
+                     "10 have no valid second value and 11 no first value", "second calculation is repeating all eleven",
                      "None is too imprecise. None disagrees.", "12 to 14 turns around the singular point instead of 10",
-                     "No sum before 29 Dec."):
+                     "No sum before 30 Dec."):
             self.assertIn(text, detail)
         self.assertIn("25 Dec corrected", build.history(self.data))
         self.assertIn('aria-label="431 corrected">431<span><b style="width:95.143%', build.history(self.data))
@@ -1048,17 +1040,18 @@ class Report(unittest.TestCase):
     def test_blind_correction_and_tighter_rule(self):
         page = build.render(self.data, self.perf)
         public, detail = page.split("All colours <span>")[1].split("<details", 1)
-        correction = "Correction: we said two of the 390 were not blind. For nine we had no blind second value on record."
-        self.assertEqual(page.count(correction), 2)
-        self.assertIn(correction, page.split("</aside>")[0])
-        self.assertIn("For 4 counted graphs it is unknown if the author knew the first value.", public)
-        self.assertIn("Two internal programs must choose the same graphs from the same files.", public)
+        correction = "Correction: we said two of the 390 second values were not blind. For nine we had no blind second value on record."
+        self.assertEqual(page.count(correction), 1)
+        self.assertIn(correction, public)
+        self.assertNotIn(correction, page.split("</aside>")[0])
+        self.assertIn("We exclude it if the author is known to have seen an earlier value. For 4 of 431 the record does not say.", public)
+        self.assertIn("Two internal programs must choose the same graphs from the same files.", detail)
         for phrase in ("Both programs gave 390 at 10:51 UTC", "Reading the first program found no wrong count",
                        "ten points to improve; three had to be settled before a finite sum may open",
                        "the rule was tightened at 11:00 UTC.", "At 11:57 UTC", "425 and 423", "D497 and D516",
                        "first program ran at 13:02 UTC", "At 13:08 UTC the second author", "before opening the first result",
                        "verdicts and labels match for all 453 graphs", "chosen values for all 431",
-                       "We exclude a second value if its author knew an earlier value", "Since 11:50 UTC",
+                       "We exclude a second value if its author is known to have seen an earlier value", "Since 11:50 UTC",
                        "agree graph by graph", "second program selects the values itself", "wrote the programs separately",
                        "same result files, rules and author statements", "second author has read the first program",
                        "D071, D072, D166 and D167", "For 20 graphs the blind check relies on an exact ratio",
@@ -1073,7 +1066,7 @@ class Report(unittest.TestCase):
             self.assertNotIn(stale, page)
         rule = self.data["no_light"]["open_gap"]
         self.refuses(("no_light", "open_gap"), rule.replace("any disagreement", "a large disagreement"))
-        for key, term in (("check_summary", "{unknown}"), ("ratio_detail", "{ratio}"),
+        for key, term in (("count_now", "{unknown}"), ("ratio_detail", "{ratio}"),
                           ("count_method", "internal"), ("count_method", "same files"), ("count_rule", "selects the values itself")):
             self.refuses(("no_light", key), self.data["no_light"][key].replace(term, ""))
 
@@ -1137,72 +1130,120 @@ class Report(unittest.TestCase):
         self.assertEqual(len(data["additions"]), len(groups))
         for row, (when, graphs) in zip(data["additions"], groups):
             self.assertTrue(row.startswith(when))
-            self.assertIn(row, detail)
+            self.assertNotIn(row, detail)
             self.assertEqual(re.findall(r"D([0-9]+)", row), graphs.split())
-        self.assertIn("The first four were compared only in pairs.", detail)
+        self.assertIn("D054, D055, D140 and D141 were compared only in pairs.", detail)
         self.refuses(("no_light", "additions"), [], [""], None)
         for text in ("12:37 UTC", "same 571 cases", "one graph at one power of N",
-                     "Cases added since 11:12 UTC", "categories overlap", "389 we know of no shared input, up from 212",
+                     "Cases added since 11:12 UTC", "categories overlap", "389 none of the four parts examined is shared",
+                     "numerator algebra, equations, long arithmetic and starting values",
+                     "graph list and conventions are common to all",
+                     "These checks did not cover the solving code or the last step at the physical point.",
                      "For 73 the source of the numerator algebra is shared and a third program agrees",
-                     "For 123 both calculations share the equations and the long arithmetic",
-                     "tested both with outside tools", "equations at one point per family",
-                     "28 of these cases, all bubble graphs, we have no third check of the numerator, down from 89"):
+                     "For 123 cases both calculations share the equations, the code that solves them step by step and the long arithmetic",
+                     "used outside tools to check", "equations at one point per family",
+                     "28 of the 571 cases, all bubble graphs, we have no third check of the numerator, down from 89"):
             self.assertIn(text, detail)
+
+    def test_gluon_authorship_and_shared_inputs(self):
+        gg = self.data["work"]["gg"]
+        card = build.gluon_card(gg, self.data["gluon_test"])
+        self.assertEqual(re.findall(r"<h4>(.*?)</h4>", card), [
+            "Programs", "Public trials", "Rules for the blind test", "Third calculation",
+            "Authors and shared inputs", "Why the first test failed"])
+        for phrase in ("Another agent on the same account", "128 bubble graphs", "For 110 graphs",
+                       "other 18, used as tests", "after calculating its own values but before sealing",
+                       "As far as the work orders show", "We did not ask most", "graph list, colour table",
+                       "Feynman rules, loop integral normalisation", "builds its own numerators",
+                       "a wrong Feynman rule, normalisation, symmetry or colour factor",
+                       "39 identical source files", "At 17:46 UTC the auditor reported", "6,500 lines", "570 lines",
+                       "17 serve only", "18 are unused", "12 of 18 light-quark boxes", "saw a few numbers",
+                       "at one older event", "drawn only after the programs and rules are fixed"):
+            self.assertIn(phrase, card)
+        for key, term in (("shared", "Another agent"), ("authors", "work orders")):
+            self.refuses(("work", "gg", key), gg[key].replace(term, ""))
+
+    def test_blind_gluon_rules_and_limits(self):
+        gg = self.data["work"]["gg"]
+        detail = build.gluon_card(gg, self.data["gluon_test"]).split("<details")[1]
+        for phrase in ("draw is 27 Dec at 16:00 UTC", "back a day", "12:00 UTC", "none of the 20 was complete",
+                       "36 hours", "do not expect a result before 28 Dec", "Another FAIL ends",
+                       "476–1415 GeV", "613–943 GeV", "1226–1415 GeV", "0.03–0.1", "0.005",
+                       "very soft Higgs", "other masses", "other scales", "largest coefficient in ε",
+                       "a tenth of twice the squared tree", "500 to 1500 of 4070", build.scientific("3e-4"),
+                       "same events from a public seed", "137 of 152", "268 of 273", "573 cases",
+                       "266 invented", "seven from public results", "300 random", "duplicate line",
+                       "unknown word", "accepted them and the reader’s stopped", "last reading still to come"):
+            self.assertIn(phrase, detail)
 
     def test_second_gluon_control_gap_and_public_rehearsal(self):
         gg = self.data["work"]["gg"]
         public, detail = build.gluon_card(gg, self.data["gluon_test"]).split("<details")
-        self.assertNotIn("being rebuilt", public)
-        for phrase in ("09:12 UTC on 25 Dec", "Around 10:15 UTC on 25 Dec the author",
-                       "same control never finishes on some paths", "three trials at public events",
-                       "finished within the requested error", "32, 78 and 53 minutes in the control",
-                       "We found no wrong number", "withdrew the agreements", "affected paths",
-                       "fresh comparisons", "The second program checks the first.", "11:16 UTC on 25 Dec", "holding it fixed during tests",
-                       "13:03 UTC the author had finished five of nine planned public events",
-                       "13:44 UTC an independent reader reported no new fault in the changed lines",
-                       "The review is unfinished.", "last report at 17:00 UTC", "whether to use it for the blind test",
-                       "at five public events",
-                       "rehearsals, not a blind test", "three near the beam and one close to a plane with the beam",
-                       "all 407 graphs agree within the limit and none is missing", "14:13 UTC the tester reported the fourth agreement",
-                       "885 GeV with the Higgs near the beam (sine of the angle 0.046)",
-                       "Four rows differed from older runs by up to 2.25 times the sum of the stated errors",
-                       "still far below the limit", "understate its errors by about a factor of two", "The rules double them.",
-                       "The 1.6 TeV event lies close to a plane with the beam.", "13:02 UTC comparison at 1.6 TeV",
-                       "no graph disagrees", "nine light-quark boxes", "errors up to three times the whole allowed difference",
-                       "at most 0.17 of that limit", "refusal, so the event was not passed",
-                       "three internal failures in two light-quark triangles", "normal switch to a second form of the integral", "No term was lost.",
-                       "caught every error planted on the integration path so far", "Two tests are unfinished",
-                       "wrong finite part in the tree form of a single graph", "error estimates that are too small",
-                       "understated tenfold", "Only an independent calculation reveals these errors",
-                       "27 Dec at 16:00 UTC at the earliest", "before 28 Dec if postponed",
-                       "11:17 UTC it completed a third public event", "close to a plane with the beam",
-                       "407 graphs took 26,000 CPU s", "refused none and none exceeded its error limit"):
+        for phrase in ("six of 11 public trials", "stopped at a built-in limit", "one on a false alarm",
+                       "understated errors for two graphs", "1.7 times the summed errors",
+                       "different path", "control never finished", "32, 78 and 53 minutes",
+                       "Two error estimates were too small by a factor of up to 1.3",
+                       "momenta gave no warning of this refusal", "withdrew the agreements", "fresh comparisons",
+                       "17:00 UTC", "blind comparison only, not for release or physics", "four conditions",
+                       "did not check the other formulas", "wrong finite part", "understated tenfold",
+                       "same wrong path", "stopped without a verdict", "At seven public events all 407 graphs",
+                       "version 6.1", "repeat with 7.0 has been requested", "707, 827 and 885 GeV",
+                       "831, 885, 1220 and 1409 GeV", "0.16 of the limit", "0.079 of the limit",
+                       "FAIL on exactly the four known graphs", "2.25 times", "does not cover every case",
+                       "three times the sum of the enlarged errors", "1595 GeV", "0.17 of the limit",
+                       "up to six times the allowed error", "No term was lost."):
             self.assertIn(phrase, detail)
-        self.refuses(("work", "gg", "public_trials"), gg["public_trials"].replace("not a blind test", "blind"))
-        self.refuses(("work", "gg", "refusal"), gg["refusal"].replace("not passed", "passed"))
+        for key, term in (("public_trials", "not a blind test"), ("refusal", "not passed"),
+                          ("clearance", "not for release or physics"), ("status", "not a blind test")):
+            self.refuses(("work", "gg", key), gg[key].replace(term, ""))
         self.refuses(("log", 0, "text"), "Not passed here, passed elsewhere.", "knot passed")
+
+    def test_frozen_comparison_program(self):
+        page = build.render(self.data, self.perf)
+        rules = page.split("<h4>Rules for the blind test</h4>")[1].split("<h4>")[0]
+        for term in ("planned test draws ten new events", "18:05 UTC the tester froze version 12",
+                     "word by word and stops on either fault", "1,439 with the current first program",
+                     "870 with an older one", "Many cases overlap", "1,200 simulated tests",
+                     "none opened without warning", "still running at 18:12 UTC",
+                     "version 12 and the reader’s program agreed on all 273 cases",
+                     "55 PASS, 27 FAIL, 129 INCOMPLETE, 8 INVALID and 54 stops",
+                     "18:35 UTC they also agreed on all 300 random cases (192 INCOMPLETE, 80 PASS, 28 FAIL)",
+                     "same verdict in all 573 whole tests"):
+            self.assertIn(term, rules)
+        self.assertNotIn("300 random cases are being repeated", rules)
+        self.assertIn("18:05</time><span>The tester froze version 12", page.split("Other entries")[1])
+
+    def test_third_program_triangle_refusal_and_pending_verdict(self):
+        page = build.render(self.data, self.perf)
+        trials = page.split("<h4>Third calculation</h4>")[1].split("<h4>")[0]
+        for term in ("public 831 GeV event", "three of the six fixed triangles",
+                     "refused its first result for D1024", build.scientific("8e-9"), build.scientific("1e-9"),
+                     "about 21:30 UTC", "judge all three together after the repeat"):
+            self.assertIn(term, trials)
+        for term in ("D1023", "D1028", "and a library"):
+            self.assertNotIn(term, trials)
+        self.assertIn("18:14</time><span>The third gluon calculation refused its first result for D1024",
+                      page.split("Other entries")[1])
 
     def test_first_gluon_program_refusal(self):
         gg = self.data["work"]["gg"]
         fold = build.gluon_card(gg, self.data["gluon_test"]).split("<details")[1]
-        for text in ("At 14:28 UTC the tester reported results from 21 public events run jointly with the author",
-                     "returned all numbers at 20", "14:21 UTC it refused the event at 613 GeV",
-                     "close to a plane with the beam (sine of the angle between the planes 0.015)",
-                     "one of 7,143 points on the integration path", "which side of a singular point",
-                     "It returned no numbers.", "momenta gave no warning", "how often this happens at ordinary events",
-                     "at most two replacements for refusals by the first program"):
+        for text in ("1 of 45 public events inside the final ranges", "none of 27 ordinary events",
+                     "one of 18 others", "chosen near difficult corners or from earlier events",
+                     "one-sided 95% upper limit on the refusal rate is 10.1%", "613 GeV", "0.015", "0.096",
+                     "about 7,150 integration points", build.scientific("5.4e-8"), build.scientific("1e-7"),
+                     "value at that point was right", "returned no numbers", "at most two replacements",
+                     "A third makes the test incomplete"):
             self.assertIn(text, fold)
-        for term in ("refused", "returned no numbers", "at most two replacements"):
-            self.refuses(("work", "gg", "rehearsal"), gg["rehearsal"].replace(term, ""))
+        for term in ("returned no numbers", "at most two replacements"):
+            self.refuses(("work", "gg", "safety"), gg["safety"].replace(term, ""))
 
     def test_gluon_event_geometry_correction(self):
         gg = self.data["work"]["gg"]
         page = build.render(self.data, self.perf)
-        fold = page.split('id="gg">')[1].split("</article>")[0].split("<details")[1]
-        self.assertEqual(page.count("We had written “near the beam”."), 1)
-        for text in ("Correction as of 14:30 UTC on 25 Dec. This page gave the wrong location for the fifth public event",
-                     "beam–top and beam–antitop planes is 0.019", "0.92, 0.88 and 0.94"):
-            self.assertIn(text, fold)
+        self.assertEqual(page.count("corrected 14:46"), 2)
+        for text in ("beam–top and beam–antitop planes is 0.019", "0.92, 0.88 and 0.94"):
+            self.assertIn(text, page)
         for source in (page, (build.ROOT / "status.json").read_text(), (build.ROOT / "DATA.md").read_text()):
             self.assertNotRegex(source, r"(?i)near(?: the |-)beam(?: corner)? at 1[.]6 TeV")
             self.assertNotIn("may lower the upper energy further", source)
@@ -1212,32 +1253,38 @@ class Report(unittest.TestCase):
     def test_second_gluon_audit_scope_and_cutoff(self):
         gg = self.data["work"]["gg"]
         card = build.gluon_card(gg, self.data["gluon_test"])
-        for text in ("version 7.0 on 25 Dec at 06:55 UTC", "no loss of digits in the sampled graphs",
-                     "at most " + build.scientific("1.3e-11") + " of graph size",
-                     "did not cover all 407 graphs and gives no approval", "For six light-quark boxes",
-                     "cutting off a sum, up to about " + build.scientific("1e-7"), "1.65 TeV event far from the beam",
-                     "14 of 18 light-quark boxes had stated errors above half the allowed difference",
-                     "The auditor found no fault in the values themselves."):
+        for text in ("enlarged rounding errors in sampled graphs at two events", "Scaled down to actual rounding",
+                     "at most " + build.scientific("1.3e-11"), "did not compare the programs", "six light-quark boxes",
+                     "out of the value itself and out of the stated error", "below the allowed difference",
+                     "1.65 TeV event far from the beam", "14 of 18 light-quark boxes", "one of six runs hit a cap",
+                     "D0407 and D0408", build.scientific("3e-3"), build.scientific("3e-4"), build.scientific("1e-10"),
+                     "ten more public events from 1179 to 1368 GeV", "Seven were in range, four of them in the restricted upper region",
+                     "frequency is unknown",
+                     "running a full public event at 1382 GeV in this region. It must finish before the draw"):
             self.assertIn(text, card)
-        for stale in ("is auditing it", "audit findings are expected", "is frozen and under audit",
-                      "auditor is looking into them", "at three public events"):
-            self.assertNotIn(stale, card)
         for term in ("sampled", "no approval"):
             self.refuses(("work", "gg", "audit"), gg["audit"].replace(term, ""))
 
     def test_third_gluon_comparison_keeps_versions_and_scope(self):
         gg = self.data["work"]["gg"]
         detail = build.gluon_card(gg, self.data["gluon_test"]).split("<details")[1]
-        for phrase in ("public near-beam event of 08:01 UTC", "all 203 graphs on its list",
-                       "sealed them at 11:33 UTC", "11:35 UTC a tester found agreement on all 203",
-                       "second program (v7.0) and the older first program",
-                       "At 11:55 UTC it also agreed with the corrected first program.",
-                       "from v7.0 and the corrected first program were " + build.scientific("4e-11")
-                       + " and " + build.scientific("7e-13") + " of graph size respectively, against a limit of "
-                       + build.scientific("1e-6"), "both deliberately changed numbers", "other 204 graphs",
-                       "all light-quark triangles and boxes", "public event was not a blind test. The FAIL of 24 Dec stands."):
+        for phrase in ("203 graphs on its list at two public events, 707 and 831 GeV",
+                       "no light-quark triangle or box", "D0995, D1021, D0981 and D1026", "Those answers were known",
+                       "two of the ten blind events", "six light-quark triangles fixed in advance",
+                       "other 56 light-quark triangles", "every pentagon with a light-quark triangle",
+                       "takes the first program’s graph list", "proposed the fix",
+                       "All three share the Feynman rules, colour factors and normalisation",
+                       "misses errors in these inputs", "neither program for algebra or integrals",
+                       "earlier first program available for inspection", "221 of 407", "other 186 include all 18",
+                       "At each event at least five of the six triangles must agree at all orders.",
+                       "With fewer the test is INCOMPLETE.",
+                       "If the sixth has no value or its stated error is too large, we name it.",
+                       "08:20 UTC on 25 Dec a rehearsal of the third calculation exposed two weaknesses",
+                       "Two of four exact zeros would not have been recognised as zero",
+                       "one type of graph lost a term", "No value of that rehearsal is used."):
             self.assertIn(phrase, detail)
-        self.assertNotIn("yet to compare them", detail)
+        self.refuses(("work", "gg", "third"), gg["third"].replace("at least five of the six", "all six"),
+                     gg["third"].replace("With fewer the test is INCOMPLETE.", ""))
         self.refuses(("work", "gg", "third_check"), gg["third_check"].replace("not a blind test", "blind"))
 
     def test_sum_rule_distinguishes_size_from_error(self):
@@ -1271,19 +1318,18 @@ class Report(unittest.TestCase):
 
     def test_seal_cutoff_and_failed_loop_checks(self):
         page = build.render(self.data, self.perf)
-        self.assertIn('datetime="2026-12-25T14:40:00Z">25 Dec 2026 · 14:40 UTC', page)
+        self.assertIn('datetime="2026-12-25T18:36:00Z">25 Dec 2026 · 18:36 UTC', page)
         public, detail = page.split("All colours <span>")[1].split("<details", 1)
         self.assertIn('max="453" value="431"', public)
         for text in ("13:08 UTC on 25 Dec both programs counted the same 431 graphs from results sealed by 12:49 UTC",
                      "Eight more in the 12:49 UTC sample brought the count to 431, including two of the three removed",
                      "full loop in an auxiliary mass", "solution must return to its start", "Both calculations failed",
                      "Each author separately found a loss of digits", "cannot enter the answer", "amplify rounding errors",
-                     "grow strongly and can amplify rounding errors", "We do not know whether this explains the failure.",
-                     "first steps from a very large mass",
-                     "These repeats failed too", "13:02 UTC a quick attempt", "failed under a rule fixed beforehand",
-                     "No limit changed and no value was accepted",
-                     "second calculation failed the same loop test", "first has yet to finish it", "no date for these three",
-                     "Second values follow later. No sum before 29 Dec. Further failures would delay it."):
+                     "grow strongly and can amplify rounding errors", "On one run we measured that the numbers were too short.",
+                     "We assume this for the other seven", "Only successful repeats of the loop test",
+                     "first steps from a very large mass", "These repeats failed too",
+                     "second calculation failed the same loop test", "16:41 UTC with up to 676 binary digits",
+                     "No sum before 30 Dec. Further failures would delay it."):
             self.assertIn(text, detail)
         for field, names in (("missing_graphs", "471 473 479 480 481 491 495 517 519 526"),
                              ("loop_test", "320 325 542 547 556 564 654 670"), ("last_three", "313 533 535")):
@@ -1291,20 +1337,24 @@ class Report(unittest.TestCase):
         for field in ("loop_test", "next_runs", "last_three"):
             self.refuses(("no_light", field), "", None)
 
-    def test_short_test_failed_and_first_values_have_no_date(self):
+    def test_quark_repeats_and_integral_check_are_conditional(self):
         data = self.data["no_light"]
         detail = build.stored(data, self.data["tools"]).split("All colours <span>")[1].split("<details", 1)[1]
-        for text in ("14:33 UTC the short test of the likely cause failed too",
-                     "same stretch of the path twice with different step sizes",
-                     "more digits and more terms in the series",
-                     "differed from each other as much as each differed from the old result",
-                     "far above the limit set in advance", "extra digits and terms did not help",
-                     "withdrew the claim to have found the cause", "arithmetic may use too few digits",
-                     "testing this idea on a short stretch with longer numbers",
-                     "No new run of the eight graphs has started.", "No accepted value was withdrawn.",
-                     "Where a second value exists, it agrees.", "no date for the first values of the last 11 graphs",
-                     "No sum before 29 Dec. Further failures would delay it."):
+        for text in ("175 to about 310 of 312 binary digits", "104 more binary digits", "103–105 more digits",
+                     "Four restarted at 15:14 UTC and four at 15:31 UTC with 468–572 binary digits",
+                     "could not show that enough digits remain", "runs can fail again",
+                     "eight on 27 Dec", "29–30 Dec only if every test succeeds",
+                     "At 17:50 UTC none had cleared its tests", "For D480 and D526", "failed its own test at 16:34",
+                     "For those two graphs the second calculation loses digits in the last step at the physical point",
+                     "direction from which the path approaches",
+                     "The cause is unknown", "checking whether the loss affects accepted second values",
+                     "Those values agree with the first calculation", "mostly different code for the last step",
+                     "Since 14:50 UTC another agent", "without seeing other results",
+                     "seals its results before comparison", "one part in a thousand or give no result",
+                     "neither a first nor a second value for a graph"):
             self.assertIn(text, detail)
+        for key in ("integral_trial", "rechecks"):
+            self.refuses(("no_light", key), "", None)
         for key in ("open_status", "schedule", "loop_test", "next_runs", "last_three"):
             self.assertNotIn("26 Dec", data[key])
         for name in ("index.html", "status.json", "DATA.md"):
@@ -1316,8 +1366,9 @@ class Report(unittest.TestCase):
     def test_warnings_remain_visible_beside_the_bars(self):
         card = build.stored(self.data["no_light"], self.data["tools"]).split("All colours <span>")[1]
         public, detail = card.split("<details", 1)
-        self.assertLess(public.index("Second values"), public.index("First values alone are unchecked."))
-        self.assertLess(public.index("First values alone are unchecked."), public.index("For 4 counted graphs"))
+        self.assertLess(public.index("Second values"), public.index("Checking accepted second values."))
+        self.assertLess(public.index("Checking accepted second values."), public.index("First values alone are unchecked."))
+        self.assertLess(public.index("For 4 of 431"), public.index("First values"))
         self.assertNotIn("we’ll rerun", public)
         self.assertNotIn("afternoon of 25 Dec", detail)
         self.assertNotIn("For 28 bubble graphs", detail)
@@ -1334,7 +1385,14 @@ class Report(unittest.TestCase):
         page = build.render(self.data, self.perf)
         for source in (page, (build.ROOT / "status.json").read_text()):
             self.assertNotRegex(source, r"14:00[-–]17:00|18:00[-–]20:00|by 17:00")
-            for phrase in ("at least six", "nine were not calculated blind", "16 lack", "3 need repeats",
+            self.assertEqual(source.lower().count("at least six"), 1)
+            self.assertIn("reworded 13:51; the first text said at least six", source)
+            for phrase in ("the author of the first program also wrote", "18:00 utc decision",
+                           "the earliest draw is 26 dec", "1/40", "1 of 40 public", "one refusal in 40",
+                           "the tester is revising", "a patch is being released", "graph list and a library", "first program is not approved", "1/21",
+                           "two programs agree at four public events", "no sum before 29 dec",
+                           "there is no date for the first values", "no new run of the eight graphs has started",
+                           "the review is unfinished", "two tests are unfinished", "nine were not calculated blind", "16 lack", "3 need repeats",
                            "we have ordered a blind repeat", "these eight are not counted yet", "after the count</strong>", "a blind repeat is running",
                            "the cause is not known. new start values", "we expect most of the 11",
                            "two events are complete", "two programs agree at two public events",
@@ -1359,7 +1417,7 @@ class Report(unittest.TestCase):
 
     def test_follow_up_release_and_second_value_observation(self):
         page = build.render(self.data, self.perf)
-        self.assertEqual(self.data["as_of"], "2026-12-25T14:40:00Z")
+        self.assertEqual(self.data["as_of"], "2026-12-25T18:36:00Z")
         release, detail = page.split('id="qqbar">')[1].split("</article>")[0].split("<details")
         for text in ("24 Dec 17:10 UTC", "/commit/c8dab662a56e"):
             self.assertIn(text, release)
@@ -1378,11 +1436,14 @@ class Report(unittest.TestCase):
     def test_duplicate_precision_setting_and_patch(self):
         page = build.render(self.data, self.perf)
         chart = page.split("<figure")[1].split("<details")[0]
-        self.assertIn("Give <code>digits</code> once for Born and poles.", chart)
-        self.assertIn("Given twice, it is silently ignored. A patch is being written.", chart)
-        self.assertNotIn("The next version", chart)
-        self.assertIn("a patch is being written to reject duplicate entries, including <code>digits</code>, "
-                      "and name the repeated entry.", page.split("Benchmark details")[1])
+        self.assertIn("repeated <code>digits</code> or any <code>source_digits</code> or "
+                      "<code>warm_digits</code> silently disables <code>digits</code>", chart)
+        self.assertIn("<code>oneloop-live</code>: put <code>digits</code> beside <code>points</code>, "
+                      "never inside (no <code>digits</code> block). Patch not public yet.", chart)
+        for term in ("Give <code>digits</code> once", "misspelt name inside a point is silently ignored",
+                     "normal precision without a <code>digits</code> block", "All 24 requests returned unchanged numbers",
+                     "Both fixes are under review for release", "not public yet"):
+            self.assertIn(term, page.split("Benchmark details")[1].split("</details>")[0])
         self.refuses(("duplicate_policy",), "", None)
         self.assertIn(build.words(self.data["release"]["patch"]), page.split("Python and tests")[1].split("</details>")[0])
         self.refuses(("duplicate_digits",), "", "Use once.")
@@ -1399,15 +1460,11 @@ class Report(unittest.TestCase):
 
     def test_family_survey_accounts_for_open_graphs(self):
         section = build.stored(self.data["no_light"], self.data["tools"])
-        table = section.split('class="survey"')[1].split("</table>")[0]
-        self.assertIn("Earlier family survey · counts only", section)
-        self.assertEqual(table.count('scope="row"'), 5)
-        for label, families, q, g in (("Starting terms available", 40, 36, 525),
-                                      ("One more known integral", 31, 20, 350),
-                                      ("Region with one soft loop", 12, 97, 254),
-                                      ("Other formulas", 16, 35, 230)):
-            self.assertIn(f"{label}</th><td>{families}</td><td>{q}</td><td>{g}</td>", table)
-        self.assertIn("Total</th><td>99</td><td>188</td><td>1,359</td>", "".join(table.split()))
+        self.assertNotIn('class="survey"', section)
+        self.assertNotIn("Earlier family survey", section)
+        self.assertEqual(self.data["no_light"]["survey"]["groups"], [
+            ["Starting terms available", 40, 36, 525], ["One more known integral", 31, 20, 350],
+            ["Region with one soft loop", 12, 97, 254], ["Other formulas", 16, 35, 230]])
         field = ("no_light", "survey")
         self.refuses(field + ("total",), 100, False)
         self.refuses(field + ("groups",), [], "bad")
@@ -1495,8 +1552,9 @@ class Report(unittest.TestCase):
         self.assertNotIn("Third event in calculation", page)
         latest = page.split("<aside>")[1].split("</aside>")[0].split("</li>")
         self.assertIn("FAIL", latest[0])
-        self.assertIn('<strong class="verdict">Correction: we said two of the 390 were not blind. '
-                      "For nine we had no blind second value on record. Quarks at 500 GeV · 431/453 qualify. No finite sum.", latest[1])
+        self.assertIn('<strong class="verdict">Correction: we wrongly credited the first gluon program’s author '
+                      'with 128 graphs in the second. Another agent (same account) wrote them. '
+                      'Quarks 431/453. No finite sum.', latest[1])
         log = page.split('id="log">')[1]
         self.assertIn("<time>21:39</time><span>Eight of nine top-loop finite parts agree.", log)
         self.assertLess(log.index("21:39"), log.index("20:42"))
@@ -1522,7 +1580,7 @@ class Report(unittest.TestCase):
     def test_library_schedule(self):
         section = build.stored(self.data["no_light"], self.data["tools"])
         self.assertEqual(section.count(self.data["tools"]), 1)
-        for item in ("GammaLoop PR #471", "18:20", "Final review pending"):
+        for item in ("GammaLoop PR #471", "24 Dec, 18:20 UTC", "Final review pending"):
             self.assertIn(item, section)
         self.refuses(("tools",), "", [], "independent audit passed, small text fixes under way.", "token=private")
 
@@ -1537,7 +1595,7 @@ class Report(unittest.TestCase):
         for group in (visible, other.split(">24 Dec 2026</h4>")[1].split(">23 Dec")[0]):
             times = [e.split("</time>")[0] for e in group.split("<time>")[1:]]
             self.assertEqual(times, sorted(times, reverse=True))
-        for t in ("13:08", "12:53", "10:14"):
+        for t in ("17:25", "17:15", "15:28"):
             self.assertIn(">" + t + "<", visible)
         for phrase in ("Two-loop poles released", "D472 repeated", "Gluon rehearsal complete",
                        "210 nonzero leading-colour graphs", "D169 and D293 corrected",
@@ -1559,13 +1617,15 @@ class Report(unittest.TestCase):
         self.assertIn('href="#gg">FAIL · Blind gluon test, one light-quark loop, 24 Dec. No gluon result claimed.', latest.split("</li>")[0])
         first = page.split('id="log">')[1].split("</li>")[0]
         self.assertIn("<time>20:42</time>", page)
-        self.assertIn("The corrected first program is not approved. Two blind spots remain (see fold).", page.split('id="gg">')[1].split("<details")[0])
-        self.assertIn("For nine we had no blind second value on record. Quarks at 500 GeV · 431/453 qualify.", latest.split("</li>")[1])
-        for text in ("Correction: 1.6 TeV gluon rehearsal close to a plane, not near the beam.",
-                     "Two programs agree at four public events.", "Fifth not passed.",
-                     "First program refused 1/21 public events.", "No blind test or approval."):
+        self.assertIn("First program refused 1/45 in range.", page.split('id="gg">')[1].split("<details")[0])
+        self.assertIn("Quarks 431/453. No finite sum.", latest.split("</li>")[1])
+        self.assertNotIn("390 second values", latest)
+        for text in ("Gluon trials: seven agree", "one older second program", "one outside new ranges",
+                     "1.6 TeV, close to a plane with the beam", "Eighth not passed", "First program refused 1/45.",
+                     "No blind test or approval."):
             self.assertIn(text, latest.split("</li>")[2])
-        self.assertEqual(page.count("2,035 graph values"), 2)
+        self.assertNotIn("version 6.1", latest)
+        self.assertEqual(page.count("2,035 graph values"), 1)
         self.assertNotIn("2,879", page)
         check = self.data["work"]["gg"]["public_check"]
         self.refuses(("work", "gg", "public_check"), "2,035 graph values agree.",
@@ -1604,22 +1664,34 @@ class Report(unittest.TestCase):
         self.assertIn("02:41</time><span>At 500 GeV, 111 of 126 new graphs had first values.", log)
         self.assertIn("05:28</time><span>All 40 blind quark repeats agreed.", log)
         self.assertEqual([v.split("</time>")[0] for v in visible.split("<time>")[1:]],
-                         ["13:08", "12:53", "10:14"])
-        self.assertIn("13:08</time><span>431/453 quark second values (results sealed by 12:49). "
-                      "Two internal counting programs name the same graphs.", visible)
-        self.assertIn("12:53</time><span>Correction after a full check: "
-                      "for nine of the 390 second values no blind calculation was on record.", visible)
-        self.assertIn("10:14</time><span>Correction: 357/453 second values by our own rule, not 396.", visible)
+                         ["17:25", "17:15", "15:28"])
+        self.assertIn("17:25</time><span>Correction: we misattributed 128 graphs in the second gluon program "
+                      "to the first’s author. Another agent (same account) wrote them.", visible)
+        self.assertIn("17:15</time><span>Earliest blind gluon draw: 27 Dec, 16:00 UTC, subject to all checks.", visible)
+        self.assertIn("15:28</time><span>Quarks · Insufficient precision measured in 1/8 runs. Eight repeats since 15:14 and 15:31. No result yet.", visible)
         other = log.split("<details")[1]
-        self.assertEqual([v.split("</time>")[0] for v in other.split("<time>")[1:17]],
-                         ["14:33", "14:21", "14:13", "14:09", "14:08", "13:02", "13:02", "12:48", "12:04", "12:04", "11:55", "11:35", "11:00", "10:51", "10:30", "10:15"])
+        self.assertIn("13:08</time><span>431/453 quark second values (results sealed by 12:49). "
+                      "Two internal counting programs name the same graphs.", other)
+        self.assertIn("12:53</time><span>Correction after a full check: "
+                      "for nine of the 390 second values no blind calculation was on record.", other)
+        self.assertIn("10:14</time><span>Correction: 357/453 second values by our own rule, not 396.", other)
+        self.assertEqual([v.split("</time>")[0] for v in other.split("<time>")[1:29]],
+                         ["18:14", "18:05", "18:05", "17:46", "17:40", "17:16", "17:00", "16:34", "16:10", "15:03", "14:33", "14:21",
+                          "14:13", "14:09", "14:08", "13:08", "13:02", "13:02", "12:53", "12:48", "12:04",
+                          "12:04", "11:55", "11:35", "11:00", "10:51", "10:30", "10:15"])
+        for text in ("18:05</time><span>D480 and D526: the loss occurs in the last step at the physical point.",
+                     "We are checking whether it affects accepted second values.", "39 source files", "A patch is under review (not public yet).", "A repeat was requested", "blind comparison",
+                     "D480 and D526", "refusal at 613 GeV explained", "203 graphs on its list",
+                     "reworded 13:51; the first text said at least six of the 390 were not calculated blind"):
+            self.assertIn(text, other)
         self.assertIn("14:33</time><span>Short test of the likely cause for eight of the last 11 quark graphs failed. "
-                      "More digits in the series change nothing. Next test: longer numbers in the arithmetic. "
-                      "No date for first values.", other)
+                      "More digits in the series change nothing. Next test: longer numbers in the arithmetic "
+                      "(that test succeeded, see 15:28). No date for first values.", other)
         self.assertIn("13:02</time><span>A quick repair of the failed test for eight of the last 11 quark graphs "
-                      "did not work. Likely cause: too few digits on the path. New runs are planned after a short test.", other)
+                      "did not work. Likely cause: too few digits on the path. New runs are planned after a short test "
+                      "(that test failed, see 14:33; new measurement 15:28).", other)
         self.assertIn("13:02</time><span>Gluon rehearsal at 1.6 TeV close to a plane with the beam "
-                      "(place corrected 14:20). The event was not passed.", other)
+                      "(place corrected 14:46). The event was not passed.", other)
         self.assertIn("14:21</time><span>The corrected first gluon program refused a public event at 613 GeV "
                       "and returned no numbers.", other)
         self.assertIn("14:08</time><span>Audit of the second gluon program complete. No loss of digits found in sampled graphs. "
