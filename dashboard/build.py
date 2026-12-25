@@ -31,7 +31,8 @@ TERMS.update(nl=NL, digits='<code>digits</code>', CF='<i>C</i><sub>F</sub>', CA=
              eps4='<span class="pole">1/ε<sup>4</sup></span>',
              eps2='<span class="pole">1/ε<sup>2</sup></span>',
              eps3='<span class="pole">1/ε<sup>3</sup></span>')
-TERMS.update({name: f"<code>{name}</code>" for name in ("source_digits", "warm_digits", "oneloop-live", "points")})
+TERMS.update({name: f"<code>{name}</code>" for name in ("source_digits", "warm_digits", "oneloop-live", "points",
+                                                        "anchor", "quark-nl1", "--digits")})
 SCIENTIFIC = re.compile(r"[1-9](?:\.\d+)?e-\d+")
 FINAL = '<i>t</i> <i class="bar top" aria-label="antitop">t</i> <i>H</i>'
 TERMS.update(final=FINAL, mh="<i>m</i><sub>H</sub>")
@@ -97,7 +98,7 @@ def strings(obj):
 def validate_updates(data, stamp):
     require(type(data.get("quark_released")) is bool, "Choose the quark release explicitly")
     release = data["release"]
-    fields = ("inputs", "convention", "digits", "limits", "sample", "review", "untested", "separate", "beam", "patch")
+    fields = ("inputs", "convention", "digits", "limits", "sample", "review", "untested", "separate", "beam", "patch", "patch_tests")
     require(all(isinstance(release.get(k), str) and release[k].strip() for k in fields),
             "Quark release needs scope, checks and limits")
     checks = release.get("checks")
@@ -221,9 +222,10 @@ def validate(data, now):
             and amps["square"]["channel"] == "both" and "events" not in amps["square"],
             "Check the one-loop and squared amplitude releases")
     require(amps["two_loop_poles"]["state"] == "Released" and data.get("fix") and data.get("beam_error")
-            and "{digits}" in (data.get("duplicate_digits") or "")
-            and "{digits}" in (data.get("duplicate_policy") or ""),
-            "Missing pole release or precision warning")
+            and "21:08 UTC" in (data.get("duplicate_digits") or "")
+            and all(s in (data.get("duplicate_policy") or "") for s in ("{digits}", "{anchor}", "silently ignored"))
+            and all(s in (data.get("request_errors") or "") for s in ("exit 1", "exit 2", "{--digits}")),
+            "Missing pole release, precision guidance or anchor exception")
     for row in data["older"]:
         require(row["id"] in TIMED and row["id"] in amps and row["channel"] in CHANNELS
                 and amps[row["id"]]["state"] in ("Released", "Under test"),
@@ -267,7 +269,8 @@ def validate(data, now):
               "rehearsal", "repeat_trials", "public_trials", "refusal", "audit", "audit_limits",
               "error_check", "third_check", "clearance", "authors", "common", "library", "formulas",
               "prior", "trial_limits", "safety", "high", "range", "scope", "tolerance", "judges", "records",
-              "record_tests", "reader", "third_inputs", "triangles")
+              "record_tests", "reader", "third_inputs", "triangles", "slow_pair", "pair_rule", "pair_cut",
+              "repeat_checks", "repeat_scope", "box_refusal", "box_rate")
     require(set(gluon) == {"total", "calculated", "listed", "excluded", *fields}
             and all(isinstance(gluon[k], str) and gluon[k].strip() for k in fields),
             "Report the failure, cause and next steps")
@@ -275,10 +278,13 @@ def validate(data, now):
                                                         "older first program", "2,035 graph values", "incomplete"))
             and all("public" in gluon[k] and "not a blind test" in gluon[k] for k in ("public_trials", "third_check"))
             and "close to a plane with the beam" in gluon["refusal"] and "1.6 TeV" in gluon["refusal"]
-            and "refused" in gluon["rehearsal"]
+            and all(term in gluon["rehearsal"] for term in ("refused", "public events inside the final ranges"))
+            and all(term in gluon["second_status"] for term in ("blind comparison only", "not for release or physics"))
+            and all(term in gluon["slow_pair"] for term in ("top pair almost at rest", "476 GeV", "638 GeV"))
+            and "every kind of event" in gluon["pair_cut"] and "D0934" in gluon["box_refusal"]
             and all(term in gluon["safety"] for term in ("returned no numbers", "at most two replacements"))
             and "another agent" in gluon["shared"].lower() and "work orders" in gluon["authors"]
-            and all(term in gluon["status"] for term in ("not a blind test", "older second program", "outside new ranges"))
+            and all(term in gluon["status"] for term in ("not a blind test", "older second program", "not passed"))
             and "at least five of the six triangles must agree at all orders" in gluon["third"]
             and "With fewer the test is INCOMPLETE" in gluon["third"] and "D1024" in gluon["triangles"]
             and "sampled" in gluon["audit"] and "no approval" in gluon["audit"]
@@ -340,7 +346,7 @@ def validate(data, now):
                   "alternatives", "nine", "audit_limits", "ratio_detail", "missing_graphs",
                   "count_review", "blind_rule", "shared_algebra", "blind_limits", "sign_check", "count_rule", "count_method",
                   "count_now", "count_audit", "sealed", "rerun_detail", "new_checks",
-                  "rechecks", "integral_trial", "top_next", "leading_summary", "leading_gap", "leading_plan", "open_status", "open_gap")
+                  "rechecks", "affected", "first_review", "integral_trial", "integral_limits", "integral_summary", "top_next", "leading_summary", "leading_gap", "leading_plan", "open_status", "open_gap")
     require(all(isinstance(stored_work.get(k), str) and stored_work[k].strip() for k in statements)
             and all(isinstance(stored_work.get(k), list) and stored_work[k]
                     and all(isinstance(note, str) and note.strip() for note in stored_work[k])
@@ -463,7 +469,7 @@ def validate_progress(stored_work):
                         ("daily", ("complete", "inventory", "first", "total", "zero", "remaining")),
                         ("value_record", ("first", "total", "remaining")),
                         ("count_now", ("checked", "nonzero", "unknown")),
-                        ("check_summary", ("reruns", "missing", "remaining")),
+                        ("check_summary", ("time", "reruns", "missing", "remaining")),
                         ("sign_check", ("signs",)),
                         ("blind_limits", ("unknown",)),
                         ("ratio_detail", ("ratio",)),
@@ -846,7 +852,8 @@ def chart(rows, amps, data):
     preparation = setup_summary(setup)
     exclude = "<p>Loaded excludes setup.</p>" if any(r["call"].startswith("Loaded") for r in rows) else ""
     conditions = details("Benchmark details", load_note + exclude + preparation +
-                         f'<p>{words(data["beam_error"])}</p><p>{words(data["duplicate_policy"])}</p>', "method")
+                         f'<p>{words(data["beam_error"])}</p><p>{words(data["duplicate_policy"])}</p>'
+                         f'<p>{words(data["request_errors"])}</p>', "method")
     return f'''<figure class="chart">
       <figcaption><div><h3>Time per new point</h3><span>{title}</span></div>
         <div class="key">{badge("Released")}{badge("Under test") if internal else ""}{extra}
@@ -857,8 +864,8 @@ def chart(rows, amps, data):
           <div class="axis" aria-hidden="true">{axis}</div><span role="columnheader">{"Time" if extra else "Median"}</span><span role="columnheader">P95</span><span role="columnheader">Max</span>{unit_header}</div>
         {body}
       </div>
-      <div class="chartnote"><p class="verdict"><strong>Precision fix</strong> {words(data["fix"])}</p>
-      <p class="verdict"><strong>Known limits</strong> {words(data["duplicate_digits"])}</p>
+      <div class="chartnote"><p><strong>{words(data["duplicate_digits"])}</strong></p>
+      <p class="verdict"><strong>Precision fix</strong> {words(data["fix"])}</p>
       {" ".join(notes)}</div>{conditions}
     </figure>'''
 
@@ -1131,7 +1138,7 @@ def released_quark(data):
     checks = "".join(f'<p>{words(text, quark_counts(w))}</p>' for text in r["checks"])
     more = ('<pre><code>import pp_tth\nresult = pp_tth.two_loop_light_finite(\n'
             '    "qqbar", momenta, 173.3, 125,\n    173.3**2, digits=16)</code></pre>'
-            f'<p>{words(r["patch"])}</p><p>{words(r["review"])}</p>'
+            f'<p>{words(r["patch"])}</p><p>{words(r["patch_tests"])}</p><p>{words(r["review"])}</p>'
             f'<p>{words(r["convention"])} <code>quark-nl1 define</code> prints the scheme.</p>'
             f'<p>{words(r["separate"])}</p>'
             f'<p>{words(r["untested"])}</p>'
@@ -1158,11 +1165,13 @@ def gluon_card(w, test):
         return f"<h4>{label}</h4>{intro}{paragraphs}"
 
     more = (
-        topic("Programs", ("clearance", "error_check", "run", "audit", "audit_limits"))
-        + f'<p>{words(w["first_limits"])} {words(w["control"])}</p>'
-        + topic("Public trials", ("public_trials", "trial_limits", "refusal", "rehearsal", "safety", "high"))
-        + topic("Rules for the blind test", ("plan", "range", "scope", "tolerance",
-                                              "repeat_trials", "judges", "records", "record_tests", "reader"))
+        topic("Public trials", ("public_trials", "trial_limits", "refusal", "rehearsal", "safety", "high"))
+        + topic("Top pair near rest", ("pair_rule", "pair_cut"))
+        + topic("Refusal at 638 GeV", ("box_refusal", "box_rate"))
+        + topic("Rules for the blind test", ("plan", "range", "scope", "tolerance", "repeat_trials"))
+        + topic("Comparison programs", ("records", "reader", "record_tests", "judges"))
+        + topic("Programs and checks", ("clearance", "repeat_checks", "repeat_scope", "error_check",
+                                        "first_limits", "control", "run", "audit", "audit_limits"))
         + topic("Third calculation", ("third_check", "triangles", "third", "third_inputs"))
         + topic("Authors and shared inputs", ("shared", "formulas", "authors", "common", "library", "prior"))
         + topic("Why the first test failed", ("cause", "mechanism", "precision", "future", "repeat", "finding",
@@ -1174,6 +1183,7 @@ def gluon_card(w, test):
       <p><strong class="verdict">{test["verdict"]} · 24 Dec · {test["failed"]}/{test["events"]} events failed, {test["untested"]} untested. No gluon result or public call.</strong></p>
       <p>{words(w["next"])}</p>
       <p>{words(w["status"])}</p>
+      <p>{words(w["slow_pair"])}</p>
       <p>{words(w["second_status"])}</p></div>
       {details("Blind test, trials and limits", more)}</article>'''
 
@@ -1264,37 +1274,39 @@ def stored(d, tools):
       {leading}
       <p><strong>Known errors</strong> {words(d["errors"])}</p></div></details></div>
       <div><h3>All colours <span>Quarks without closed quark loops · 500 GeV</span></h3>
-      <div class="explain"><p class="verdict">{words(d["count_correction"])}</p>
-      <p>{words(d["count_now"], comparison)}</p></div>
+      <div class="explain"><p>{words(d["count_now"], comparison)}</p></div>
       <div class="counts">{first}{second}</div>
       <div class="explain">
       <p class="verdict">{words(d["open_status"])}</p>
       <p>{words(d["check_summary"], comparison)}</p>
       <p>{words(d["check_result"])}</p>
+      <p>{words(d["integral_summary"])}</p>
       <p class="verdict">{words(d["open_gap"])}</p>
       <p>{words(d["schedule"])}</p></div>
       <details><summary>Methods and costs</summary><div>
       <p><strong>Current count</strong> {words(d["comparison_types"], comparison)}</p>
       <p>{words(d["pending_checks"], comparison)}</p>
-      <p><strong>No valid second value</strong> {words(d["missing_graphs"])}</p>
+      <p><strong>No valid second value at {escape(checks["time"])} UTC</strong> {words(d["missing_graphs"])}</p>
       <p><strong>No first value</strong> {words(d["loop_test"])}</p>
       <p>{words(d["next_runs"])}</p><p>{words(d["last_three"])}</p>
       <p><strong>Second calculation</strong> {words(d["rechecks"])}</p>
+      <p>{words(d["affected"])}</p>
+      <p><strong>First calculation</strong> {words(d["first_review"])}</p>
       <p><strong>Direct check</strong> {words(d["integral_trial"])}</p>
+      <p>{words(d["integral_limits"])}</p>
       <p><strong>How we count</strong> {words(d["count_method"])} {words(d["blind_rule"])} {words(d["count_rule"])}</p>
       <p>{words(d["count_review"])}</p>
       <p>{words(d["blind_limits"], comparison)}</p><p>{words(d["ratio_detail"], comparison)}</p>
       <p><strong>Six bubble pairs</strong> {words(d["sign_check"], comparison)}</p>
+      <p class="verdict">{words(d["count_correction"])}</p>
       <p><strong>Which of the 390 were blind?</strong> {words(d["count_audit"])}</p>
       <p>{words(d["alternatives"])}</p><p>{words(d["nine"])}</p>
-      <p>{words(d["rerun_detail"])}</p><p>{words(d["sealed"])}</p>
+      <p>{words(d["rerun_detail"])}</p>
       <p><strong>Limits of the check</strong> {words(d["audit_limits"])}</p>
-      <p><strong>New comparisons</strong> {words(d["new_checks"])}</p>
       <p><strong>What the calculations share</strong> {words(d["shared_algebra"])}</p>
-      <p><strong>Earlier counts</strong> {words(d["check_detail"])}</p><p>{words(d["recount"])}</p>
-      <p>{words(d["independent_products"])}</p><p>{words(d["planted"])}</p>
+      <p>{words(d["planted"])}</p>
       <p>{words(d["repeated"], repeats)}</p>
-      <p>{words(d["daily"], a)} {words(d["daily_count"], a)} {words(d["correction"])}</p>
+      <p>{words(d["daily"], a)} {words(d["daily_count"], a)}</p>
       <p>{words(d["retry"])}</p><p>{words(d["failure"])}</p>
       <p>{words(d["zero_lists"])}</p><p>{words(d["mass_check"])}</p>
       <p>{words(d["integrands"])}</p>
@@ -1302,13 +1314,12 @@ def stored(d, tools):
       <p><strong>Cost estimate for new events</strong> {words(d["estimate"])}</p>
       <p>{words(d["transport"])}</p>
       <p>{words(d["prediction"])} {lower} <strong>{words(d["pole_limit"])}</strong></p>
-      <p>{words(d["seal_notes"])}</p><p>{words(d["nonplanar"])}</p>
+      <p>{words(d["nonplanar"])}</p>
       <p>{words(d["pole_method"])}</p><p>{words(d["conventions"])}</p>
       <p class="verdict">{words(d["start_fix"])}</p>
       <p>{words(d["starts"])} {words(d["start_detail"])}</p>
       <p>{words(d["remainder"])}</p><p>{words(d["constants"])}</p><p>{words(d["independent"])}</p>
       <p>{words(d["comparison"])}</p><p>{words(d["direct"])}</p>
-      <p>{words(d["repair"])}</p>
       <p>{words(d["audit"])}</p>
       <p><strong>Quark colour factors · {inventory["earlier"]} finished earlier + {a["total"]} in this set.</strong> {words(d["colours"], inventory)}</p>
       <p>{words(d["pilots"])}</p>
@@ -1400,7 +1411,7 @@ def latest(data, stamp):
     for e in highlights(data, stamp):
         limits = f'<span class="scope">{words(e["limits"])}</span>' if e.get("limits") else ""
         label = words(e.get("highlight", e["text"]), e.get("counts", counts))
-        if e.get("failure"):
+        if e.get("failure") or label.startswith("FAIL ·"):
             label = f'<a class="verdict" href="#gg">{label}</a>'
         elif label.startswith("Correction:"):
             label = f'<strong class="verdict">{label}</strong>'
