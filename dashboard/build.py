@@ -77,7 +77,7 @@ def screen(data):
         line = unicodedata.normalize("NFKC", value)
         require(not PRIVATE.search(line) and not re.search(r"\b" + re.escape(login) + r"\b", line, re.I)
                 and line.isprintable(), "Private or unsafe input")
-        require(not OVERCLAIM.search(line) and not re.search(r"\bpassed\b", line, re.I),
+        require(not OVERCLAIM.search(line) and not re.search(r"(?<!\bnot )\bpassed\b", line, re.I),
                 "Unsupported claim")
 
 
@@ -143,7 +143,7 @@ def validate_updates(data, stamp):
     require(isinstance(checks, dict) and set(checks) == {"date", "time", *fields}
             and isinstance(checks["date"], str) and isinstance(checks["time"], str)
             and re.fullmatch(r"\d{2}:\d{2}", checks["time"])
-            and instant("2026-12-25T12:04Z") <= entry_time(checks) <= stamp
+            and instant("2026-12-25T13:08Z") <= entry_time(checks) <= stamp
             and all(count(checks[k]) for k in fields)
             and checks["unknown"] + checks["ratio"] <= checks["graphs"]
             and checks["signs"] <= checks["paired"] and checks["signs"] % 2 == 0
@@ -263,13 +263,14 @@ def validate(data, now):
     fields = ("discrepancy", "finding", "method", "next", "future", "limits", "procedure", "floor",
               "shared", "late_check", "outside", "news", "record", "cause", "mechanism", "precision", "cause_record",
               "status", "second_status", "first_limits", "control", "repeat", "plan", "third", "run", "public_check",
-              "rehearsal", "error_check", "third_check")
+              "rehearsal", "public_trials", "refusal", "error_check", "third_check")
     require(set(gluon) == {"total", "calculated", "listed", "excluded", *fields}
             and all(isinstance(gluon[k], str) and gluon[k].strip() for k in fields),
             "Report the failure, cause and next steps")
     require(all(term in gluon["public_check"] for term in ("public event", "not a blind test", "undecided",
                                                         "older first program", "2,035 graph values", "incomplete"))
-            and all("public" in gluon[k] and "not a blind test" in gluon[k] for k in ("rehearsal", "third_check"))
+            and all("public" in gluon[k] and "not a blind test" in gluon[k] for k in ("public_trials", "third_check"))
+            and "not passed" in gluon["refusal"] and "refusal" in gluon["refusal"]
             and "not approved" in gluon["first_limits"] and "not approved" in gluon["status"],
             "Keep the public comparison separate from the blind test")
     require(re.findall(r"\bD\d+", gluon["precision"]) == ["D0995", "D1021", "D1023", "D1024"]
@@ -323,7 +324,8 @@ def validate(data, now):
                   "constants", "seal_notes", "starts", "start_detail", "independent", "sum_plan", "schedule",
                   "failure", "integrands", "repeated", "remainder", "transport", "check_detail",
                   "count_correction", "recount", "independent_products", "comparison_types", "pending_checks", "planted", "check_result",
-                  "check_summary", "zero_lists", "mass_check", "retry", "estimate", "sealed_later", "loop_test",
+                  "check_summary", "zero_lists", "mass_check", "retry", "estimate", "loop_test", "next_runs", "last_three",
+                  "alternatives", "nine", "audit_limits", "ratio_detail", "missing_graphs",
                   "count_review", "blind_rule", "shared_algebra", "blind_limits", "sign_check", "count_rule", "count_method",
                   "count_now", "count_audit", "sealed", "rerun_detail", "new_checks",
                   "top_next", "leading_summary", "leading_gap", "leading_plan", "open_status", "open_gap")
@@ -449,15 +451,16 @@ def validate_progress(stored_work):
                         ("daily", ("complete", "inventory", "first", "total", "zero", "remaining")),
                         ("value_record", ("first", "total", "remaining")),
                         ("count_now", ("checked", "nonzero")),
-                        ("check_summary", ("unknown", "signs", "reruns", "missing", "remaining")),
+                        ("check_summary", ("unknown", "reruns", "missing", "remaining")),
                         ("sign_check", ("signs",)),
-                        ("blind_limits", ("unknown", "ratio")),
+                        ("blind_limits", ("unknown",)),
+                        ("ratio_detail", ("ratio",)),
                         ("comparison_types", ("checked", "time", "day", "individual", "paired", "grouped")),
                         ("pending_checks", ("time", "reruns", "missing", "remaining")),
                         ("repeated", ("graphs", "agreeing", "accuracy"))):
         require(all("{" + key + "}" in stored_work[field] for key in keys),
                 "Keep the count, date and inventory linked to the observation")
-    require("is unknown" in stored_work["check_summary"] and "exclude" in stored_work["check_summary"]
+    require("is unknown" in stored_work["check_summary"] and "exclude" in stored_work["blind_rule"]
             and "internal" in stored_work["count_method"] and "same files" in stored_work["count_method"]
             and "selects the values itself" in stored_work["count_rule"],
             "Distinguish unknown records from exclusions and state the limits of the count")
@@ -476,9 +479,14 @@ def validate_progress(stored_work):
     require(390 <= stored_work["checks"]["graphs"] <= colour_counts(stored_work)["complete"],
             "Second calculations require first values")
     checks = stored_work["checks"]
-    for field, key in (("blind_limits", "unknown"), ("sign_check", "signs"), ("pending_checks", "reruns")):
+    for field, key in (("blind_limits", "unknown"), ("sign_check", "signs"),
+                       ("pending_checks", "reruns"), ("missing_graphs", "missing")):
         names = re.findall(r"\bD[0-9]+\b", stored_work[field])
         require(len(names) == len(set(names)) == checks[key], "Check the named graphs against the count")
+    open_fields = ("pending_checks", "missing_graphs", "loop_test", "last_three")
+    open_graphs = re.findall(r"\bD[0-9]+\b", " ".join(stored_work[k] for k in open_fields))
+    require(len(open_graphs) == len(set(open_graphs)) == colour_counts(stored_work)["nonzero"] - checks["graphs"],
+            "Name each open graph exactly once")
     require(checks["graphs"] + checks["reruns"] + checks["missing"] == colour_counts(stored_work)["complete"],
             "Account for every graph with a first value")
     parts = stored_work["parts"]
@@ -1134,14 +1142,14 @@ def gluon_card(w, test):
       {words(w["discrepancy"], counts)} The second program refused {test["refused"]} graphs, leaving {test["untested"]} event untested.
       The other {test["met"]} met all limits and {test["tighter"]} met the tighter goal.</p>'''
     more += "".join(f'<p>{words(w[k], counts)}</p>' for k in
-                    ("rehearsal", "error_check", "third_check", "run", "public_check", "first_limits", "control", "third",
+                    ("rehearsal", "public_trials", "refusal", "error_check", "third_check", "run", "public_check", "first_limits", "control", "third",
                      "mechanism", "precision", "future", "repeat", "plan",
                      "finding", "limits", "shared", "procedure", "floor", "method", "late_check", "outside"))
     return f'''<article class="work" id="gg">
       <h3>Gluon fusion <span>{G} · {TERMS["n1"]}</span></h3>
       <div class="explain">
       <p><strong class="verdict">{test["verdict"]} · 24 Dec · {test["failed"]}/{test["events"]} events failed, {test["untested"]} untested. No second round.</strong></p>
-      <p>The second program checks the first. {words(w["cause"])} No call, number or claim.</p>
+      <p>{words(w["cause"])} No call, number or claim.</p>
       <p>{words(w["status"])}</p>
       <p>{words(w["second_status"])} {words(w["next"])}</p></div>
       {details("Blind test failure", more)}</article>'''
@@ -1248,18 +1256,23 @@ def stored(d, tools):
       <p>{words(d["open_status"])} {words(d["schedule"])}</p></div>
       <details><summary>Methods and costs</summary><div>
       <p><strong>Current count</strong> {words(d["comparison_types"], comparison)}</p>
-      <p>{words(d["blind_rule"])}</p><p>{words(d["blind_limits"], comparison)}</p>
-      <p>{words(d["sign_check"], comparison)}</p>
-      <p>{words(d["pending_checks"], comparison)}</p><p>{words(d["count_rule"])}</p>
-      <p><strong>After the count</strong> {words(d["sealed_later"])}</p>
-      <p>{words(d["loop_test"])}</p>
-      <p><strong>Which values were blind?</strong> {words(d["count_audit"])}</p>
-      <p>{words(d["sealed"])}</p><p>{words(d["rerun_detail"])}</p>
+      <p>{words(d["pending_checks"], comparison)}</p>
+      <p><strong>No valid second value</strong> {words(d["missing_graphs"])}</p>
+      <p><strong>No first value</strong> {words(d["loop_test"])}</p>
+      <p>{words(d["next_runs"])}</p><p>{words(d["last_three"])}</p>
+      <p><strong>How we count</strong> {words(d["blind_rule"])} {words(d["count_rule"])}</p>
+      <p>{words(d["count_review"])}</p>
+      <p>{words(d["blind_limits"], comparison)}</p><p>{words(d["ratio_detail"], comparison)}</p>
+      <p><strong>Six bubble pairs</strong> {words(d["sign_check"], comparison)}</p>
+      <p><strong>Which of the 390 were blind?</strong> {words(d["count_audit"])}</p>
+      <p>{words(d["alternatives"])}</p><p>{words(d["nine"])}</p>
+      <p>{words(d["rerun_detail"])}</p><p>{words(d["sealed"])}</p>
+      <p><strong>Limits of the check</strong> {words(d["audit_limits"])}</p>
       <p><strong>New comparisons</strong> {words(d["new_checks"])}</p>{additions}
       <p><strong>What the calculations share</strong> {words(d["shared_algebra"])}</p>
       <p><strong>Earlier counts</strong> {words(d["check_detail"])}</p><p>{words(d["recount"])}</p>
       <p>{words(d["independent_products"])}</p><p>{words(d["planted"])}</p>
-      <p>{words(d["count_review"])}</p><p>{words(d["repeated"], repeats)}</p>
+      <p>{words(d["repeated"], repeats)}</p>
       <p>{words(d["daily"], a)} {words(d["daily_count"], a)} {words(d["correction"])}</p>
       <p>{words(d["retry"])}</p><p>{words(d["failure"])}</p>
       <p>{words(d["zero_lists"])}</p><p>{words(d["mass_check"])}</p>
