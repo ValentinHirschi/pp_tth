@@ -1,5 +1,5 @@
 {
-  "as_of": "2026-12-25T13:30:00Z",
+  "as_of": "2026-12-25T14:40:00Z",
   "quark_released": true,
   "gluon_test": {
     "verdict": "FAIL",
@@ -286,7 +286,7 @@
       "excluded": 36,
       "limits": "Two readers independently reached the same final verdict. We drew one event per region after freezing both programs. First rehearsal · four refusals by the first program, two allowed. Limits relaxed before the draw.",
       "discrepancy": "The programs disagreed on {numbers} numbers of {different} graphs ({eps1} and finite part, limit 3 summed errors). Errors exceeded limits on {imprecise} other graphs.",
-      "next": "On 25 Dec at 18:00 UTC we decide whether to postpone the 26 Dec blind draw. No result before 27 Dec, or before 28 Dec if postponed.",
+      "next": "25 Dec, 18:00 UTC decision on postponing the 26 Dec blind draw. No result before 27 Dec, or before 28 Dec if postponed.",
       "procedure": "At 19:05 UTC during the test, before any comparison, the rule for repeated runs got a new factor after the second program’s stated errors at the failed event had been seen. The four graphs were not in these runs.",
       "outside": "MadLoop agrees on the tree and one-loop interference at all eight events (80 numbers). This says nothing about two loops.",
       "floor": "Another 13 numbers at the failed event and six at three other events exceed three times the summed stated errors but do not count because they fall below the floor set before the draw ({1e-6} of each graph’s scale). At least one program understates errors beyond the four graphs.",
@@ -304,17 +304,20 @@
       "status": "We found two gaps in the first program’s safety control, but no wrong number. The corrected first program is not approved. Two blind spots remain (see fold).",
       "first_limits": "Near some edges the first program states errors above the goal. At 11 public events the new first program with selectable digits completed six runs. Four stopped at a built-in limit. One stopped on a false alarm. The program understated errors for two graphs. Differences of order {1e-12} reached 1.7 times the summed errors. We found the causes. A corrected version exists since 08:39 UTC on 25 Dec. At 09:12 UTC on 25 Dec an independent reader found that it sometimes tests another path than the one it used in the calculation. At the event examined at most 12 of 5,746 points in one setting could be concerned. The value at the point examined was right. The first program is not approved.",
       "repeat": "We replaced the step that amplified rounding near the beam. At the highest energy in the old sample, six graphs in the revised second program differed by up to {2e-6} of graph size. Two error estimates were too small by a factor of up to 1.3. The first finer setting failed at 04:05 UTC on 25 Dec. At 05:15 UTC a finer setting still underestimated one graph’s error by a factor of 1.6 at about 1.9 TeV. After the control failed we tripled the stated errors on those six graphs. We have not established this factor as a bound on the actual error.",
-      "plan": "The planned blind test needs ten new events after both programs and rules are frozen. Three of the ten events are close to the beam, one is close to a plane with the beam. The blind test excludes the near-beam corner at 1.6 TeV. We may lower the upper energy further. We decide before freezing the programs and drawing events. Any later claim would name what was left out. The tolerance is {1e-6} of graph size for 405 graphs and {2e-5} for two. A third calculation is planned for a sample of graphs. If the corrected first program is not ready and reviewed in time, we will postpone the draw. The earliest draw is 26 Dec at 16:00 UTC. If postponed, the draw moves to 27 Dec at 16:00 UTC at the earliest. No result before 27 Dec, or before 28 Dec if postponed.",
-      "run": "We froze the second program at version 7.0 on 25 Dec at 06:55 UTC. Another agent is auditing it. It refuses energies above 3.5 times the threshold 2{mt} + {mh} (1.65 TeV). At 08:01 UTC it completed all 407 graphs for the first time at a public event with the top near the beam (sine of the angle 0.078). It took 57 min on eight cores (22,000 CPU s). No graph was refused or exceeded its error limit. At 08:47 UTC a second public event with the antitop near the beam (sine of the angle 0.046) was complete, 407 graphs in 41 min on 12 cores (21,600 CPU s), none above its error limit. At that time only the second program had run there, so nothing was compared. At 11:17 UTC it completed a third public event, close to a plane with the beam. All 407 graphs took 26,000 CPU s. It refused none and none exceeded its error limit. First audit findings are expected on 25 Dec at 18:00 UTC.",
+      "plan": "The planned blind test needs ten new events after both programs and rules are frozen. Three of the ten events are close to the beam, one is close to a plane with the beam. At 14:09 UTC on 25 Dec we set the upper energy of the blind test at 1415 GeV because of the second program’s stated errors. Near the beam the limit is 943 GeV. For the six boxes affected by the cut-off, the rules add {2e-7} of graph size to the stated error of the finite part. This allowance is no established bound. Any later claim would name what was left out. The tolerance is {1e-6} of graph size for 405 graphs and {2e-5} for two. A third calculation is planned for a sample of graphs. If the corrected first program is not ready and reviewed in time, we will postpone the draw. The earliest draw is 26 Dec at 16:00 UTC. If postponed, the draw moves to 27 Dec at 16:00 UTC at the earliest. No result before 27 Dec, or before 28 Dec if postponed.",
+      "run": "We froze the second program at version 7.0 on 25 Dec at 06:55 UTC. It refuses energies above 3.5 times the threshold 2{mt} + {mh} (1.65 TeV). At 08:01 UTC it completed all 407 graphs for the first time at a public event with the top near the beam (sine of the angle 0.078). It took 57 min on eight cores (22,000 CPU s). No graph was refused or exceeded its error limit. At 08:47 UTC a second public event with the antitop near the beam (sine of the angle 0.046) was complete, 407 graphs in 41 min on 12 cores (21,600 CPU s), none above its error limit. At that time only the second program had run there, so nothing was compared. At 11:17 UTC it completed a third public event, close to a plane with the beam. All 407 graphs took 26,000 CPU s. It refused none and none exceeded its error limit.",
       "public_check": "At 08:35 UTC on 25 Dec, version 7.0 and the older first program showed no disagreement in 2,035 graph values (five orders of 407 graphs) at the 08:01 public event, not a blind test. Three were undecided because the first program stated errors that were too large, so the event counts as incomplete. This neither replaces the planned test nor changes the failed verdict.",
       "third": "The third calculation uses another method. Ten graphs agreed with the first program at each of two public events. At 08:15 UTC on 25 Dec, a blind check agreed for one graph with a heavy line on its mass shell at a third event. At 08:20 UTC its rehearsal exposed two weaknesses. Two of four exact zeros would not have been recognised as zero, and one type of graph lost a term. No value of that rehearsal is used. We set out to calculate 203 graphs one by one at two public events.",
-      "second_status": "The second program (v7.0) is frozen and under audit. It refuses energies above 1.65 TeV. Tripled errors for six graphs give no established bound.",
+      "second_status": "The second program refuses above 1.65 TeV. Auditing revealed two gaps in stated errors. Tripling six errors establishes no bound.",
       "control": "Around 10:15 UTC on 25 Dec the author found that the same control never finishes on some paths. In three trials at public events the calculation had finished within the requested error. We stopped the runs after 32, 78 and 53 minutes in the control. We found no wrong number. We withdrew the agreements obtained with this control on the affected paths for fresh comparisons.",
-      "rehearsal": "The second program checks the first. We built the corrected first program at 11:16 UTC on 25 Dec and are holding it fixed during tests. It is not approved. We have yet to decide whether to use it for the blind test. The independent reading of every changed line is unfinished. At 13:03 UTC the author had finished five of nine planned public events.",
+      "rehearsal": "The second program checks the first. We built the corrected first program at 11:16 UTC on 25 Dec and are holding it fixed during tests. It is not approved. We have yet to decide whether to use it for the blind test. At 13:03 UTC the author had finished five of nine planned public events. At 13:44 UTC an independent reader reported no new fault in the changed lines. The review is unfinished. We expect the last report at 17:00 UTC. At 14:28 UTC the tester reported results from 21 public events run jointly with the author. The corrected first program returned all numbers at 20. At 14:21 UTC it refused the event at 613 GeV, close to a plane with the beam (sine of the angle between the planes 0.015). At one of 7,143 points on the integration path it could not tell which side of a singular point the path took. It returned no numbers. The momenta gave no warning of this refusal. We do not yet know how often this happens at ordinary events. The planned rules allow at most two replacements for refusals by the first program.",
       "error_check": "The first program caught every error planted on the integration path so far. Two tests are unfinished. It misses a wrong finite part in the tree form of a single graph and error estimates that are too small, including one we understated tenfold. Only an independent calculation reveals these errors.",
       "third_check": "At the public near-beam event of 08:01 UTC the third calculation covered all 203 graphs on its list. We sealed them at 11:33 UTC. At 11:35 UTC a tester found agreement on all 203 with both the second program (v7.0) and the older first program. At 11:55 UTC it also agreed with the corrected first program. The largest differences from v7.0 and the corrected first program were {4e-11} and {7e-13} of graph size respectively, against a limit of {1e-6}. The tester detected both deliberately changed numbers. This says nothing about the other 204 graphs, including all light-quark triangles and boxes. This public event was not a blind test. The FAIL of 24 Dec stands.",
-      "public_trials": "Separately, a tester compared it with the second program (version 7.0) at four public events. These are rehearsals, not a blind test. At three events, two near the beam and one close to a plane with the beam, all 407 graphs agree within the limit and none is missing.",
-      "refusal": "At the fourth event, near the beam at 1.6 TeV (13:02 UTC), no graph disagrees. For nine light-quark boxes the second program states errors up to three times the whole allowed difference. The actual differences are at most 0.17 of that limit. The rules count this as a refusal, so the event was not passed. The second program also caught three internal failures in two light-quark triangles there. Its auditor is looking into them."
+      "public_trials": "A tester compared the corrected first program with the second (version 7.0) at five public events. These are rehearsals, not a blind test. At four events, three near the beam and one close to a plane with the beam, all 407 graphs agree within the limit and none is missing. At 14:13 UTC the tester reported the fourth agreement, at 885 GeV with the Higgs near the beam (sine of the angle 0.046).",
+      "refusal": "Correction as of 14:30 UTC on 25 Dec. This page gave the wrong location for the fifth public event. We had written “near the beam”. The 1.6 TeV event lies close to a plane with the beam. The sine of the angle between the beam–top and beam–antitop planes is 0.019. The top, antitop and Higgs are far from the beam (sines of their angles to it 0.92, 0.88 and 0.94). In the 13:02 UTC comparison at 1.6 TeV no graph disagrees. For nine light-quark boxes the second program states errors up to three times the whole allowed difference. The actual differences are at most 0.17 of that limit. The rules count this as a refusal, so the event was not passed. The auditor found that the three internal failures in two light-quark triangles trigger the normal switch to a second form of the integral. No term was lost.",
+      "audit": "Another agent finished auditing the second program at 14:08 UTC on 25 Dec. The audit found no loss of digits in the sampled graphs. Planted rounding errors changed the results by at most {1.3e-11} of graph size. The audit did not cover all 407 graphs and gives no approval.",
+      "audit_limits": "The audit found two gaps in the stated errors. For six light-quark boxes the stated error omits the effect of cutting off a sum, up to about {1e-7} of graph size. At high energy the stated errors can be too large for the test. Even at a 1.65 TeV event far from the beam and the planes, 14 of 18 light-quark boxes had stated errors above half the allowed difference. The auditor found no fault in the values themselves.",
+      "repeat_trials": "Four rows differed from older runs by up to 2.25 times the sum of the stated errors, still far below the limit. The first program can understate its errors by about a factor of two. The rules double them."
     }
   },
   "no_light": {
@@ -540,7 +543,7 @@
     "starts": "Planted faults exposed weak starting-value checks. The integrals start at a very large mass, where they reduce to a few simple numbers. Another agent calculated 62 of these without seeing ours. All agree to more than 40 digits, including the last 14 at 04:24 UTC on 25 Dec.",
     "independent": "D273 uses blind direct integration without the shared method. Its poles were sealed on 24 Dec at 22:50 UTC. Its finite part is still pending with no date set.",
     "sum_plan": "We set the rule on 25 Dec at 07:00 UTC and tightened it at 11:00 UTC. We may open the finite sum only after all 48 pole tests succeed and every graph above 1% of the largest has a second value from another program or method that agrees. A smaller graph without one will be named with its size. That size is no bound on its error, because it comes from the unchecked value. If two values disagree, even for a small graph, the sum stays closed.",
-    "schedule": "If a short test succeeds, eight are repeated with more digits. No sum before 29 Dec.",
+    "schedule": "No date. No sum before 29 Dec.",
     "start_detail": "For 35 of 38 groups the equations fix the start from 14 integrals without external momenta. This tests only the starting values. It says nothing about the path to 500 GeV.",
     "seal_notes": "At 05:15 UTC on 25 Dec the two open families contained 8 and 3 graphs. For the five graphs sealed on 24 Dec at 23:17 UTC, the two highest poles behave as predicted.",
     "nonplanar": "All 14 non-planar graphs have values at 500 GeV (24 Dec 23:57 UTC). In one of their seven integral groups, 361 integrals calculated a second time with the added mass on other lines agree to {4e-21} relative or better. Same equations and program in both.",
@@ -557,7 +560,7 @@
     "leading_summary": "Internal code computes the two-loop remainder. No public call.",
     "leading_gap": "It refused 472 GeV just above threshold. Two planted faults remain undetected.",
     "leading_plan": "Measuring 16-digit costs. Independent audit required. No date.",
-    "open_status": "None of the 11 first values arrives on 25 Dec. A built-in test failed, likely from lost digits.",
+    "open_status": "None of the last 11 first values arrives on 25 Dec. A built-in test failed. A short test of the likely cause failed too (14:33 UTC).",
     "open_gap": "No finite sum. All pole tests must succeed. Each graph above 1% of the largest needs a second value that agrees. Smaller ones without it are named, and any disagreement keeps the sum closed.",
     "top_next": "No public call or release date.",
     "checks": {
@@ -606,13 +609,13 @@
       "11:58–12:02 · D293, D472, D474, D478, D497, D506, D508 and D525."
     ],
     "sign_check": "For {signs} bubble graphs in six pairs the first repeat’s author corrected the sign after comparison. Another program repeated all twelve blind, including the sign, and sealed the results at 12:44 and 12:48 UTC. The pair sums (D035+D105, D036+D104, D038+D109, D039+D108, D041+D113, D042+D112) agree at all five orders in ε to {2e-15} of graph size. Each graph also agrees with its older, less precise value at every order given there (stated errors up to {2e-4}). The opposite colour factors within each pair were known. We tested the constant common to all signs on only three other graphs.",
-    "loop_test": "After a full loop in an auxiliary mass the solution must return to its start. Both calculations failed this test for eight graphs (D320, D325, D542, D547, D556, D564, D654 and D670). Each author separately found a loss of digits, at different places. In the first calculation, as the mass gets small, solutions of the equations that cannot enter the answer grow strongly and amplify rounding errors. In the second, most digits are lost in the first steps from a very large mass. Earlier repeats added too few digits or added them in the wrong place.",
+    "loop_test": "After a full loop in an auxiliary mass the solution must return to its start. Both calculations failed this test for eight graphs (D320, D325, D542, D547, D556, D564, D654 and D670). Each author separately found a loss of digits, at different places. In the first calculation, as the mass gets small, solutions of the equations that cannot enter the answer grow strongly and can amplify rounding errors. We do not know whether this explains the failure. In the second, most digits are lost in the first steps from a very large mass.",
     "alternatives": "For 21 of those 30 we had another blind value on record. For 20 it was blind at {N2} and followed at other powers by an exact ratio of colour factors. For D386 it was part of a sum of ten graphs.",
     "nine": "For nine we had no blind second value on record. These were D053, D139, D272, D293, D383, D384, D497, D516 and D559 (D383 and D384 only at {N0}). The agents first reported seven and nine. D053 and D139 can be compared only as a pair. A blind calculation was frozen on 24 Dec at 08:12 UTC but recorded for both graphs only on 25 Dec at 11:46 UTC. The pair agrees. We use nine because we require a record.",
     "audit_limits": "Each checker wrote one of the two counting programs. Both used the same table. One corrected 12 labels after comparing with the other. For 137 graphs the only record is a list of files the agent was told not to open. Nearly all other labels rely on what the authors wrote. We decided how to label D053 and D139. For 48 graphs the author’s record starts on 24 Dec at 03:51 UTC. Nobody read the full session logs. We compared 12 graphs only in two sums that also contain D237, whose released value their author knew.",
     "ratio_detail": "For {ratio} graphs the blind check relies on an exact ratio of colour factors to {N2}. This applies to two powers of N each for D652, D663, D705 and D725, and one power each for the rest.",
     "missing_graphs": "D471, D473, D479, D480, D481, D491, D495, D517, D519 and D526.",
-    "next_runs": "At 13:02 UTC a quick attempt to separate the unwanted solutions without new runs failed under a rule fixed beforehand. No limit changed and no value was accepted. A short test is planned to check this likely cause. If it succeeds, the first calculation will repeat eight runs with about twice as many digits and better starting values. First values could arrive on 26 Dec at the earliest.",
+    "next_runs": "At 13:02 UTC a quick attempt to separate the unwanted solutions without new runs failed under a rule fixed beforehand. No limit changed and no value was accepted. At 14:33 UTC the short test of the likely cause failed too. The author of the first calculation repeated the same stretch of the path twice with different step sizes, using more digits and more terms in the series. The two results differed from each other as much as each differed from the old result, far above the limit set in advance. The extra digits and terms did not help. The author withdrew the claim to have found the cause. The arithmetic may use too few digits at each step, leading to rounding errors. We are testing this idea on a short stretch with longer numbers. No new run of the eight graphs has started. No accepted value was withdrawn. Where a second value exists, it agrees. There is no date for the first values of the last 11 graphs.",
     "last_three": "For the other three (D313, D533 and D535) the second calculation failed the same loop test. The first has yet to finish it. There is no date for these three. Second values follow later. No sum before 29 Dec. Further failures would delay it."
   },
   "tools": "GammaLoop PR #471 · HEPKit build and tests green since 18:20 UTC. Final review pending.",
@@ -642,6 +645,36 @@
   "log": [
     {
       "date": "2026-12-25",
+      "time": "14:33",
+      "text": "Short test of the likely cause for eight of the last 11 quark graphs failed. More digits in the series change nothing. Next test: longer numbers in the arithmetic. No date for first values.",
+      "folded": true
+    },
+    {
+      "date": "2026-12-25",
+      "time": "14:21",
+      "text": "The corrected first gluon program refused a public event at 613 GeV and returned no numbers. At one point it could not tell which side of a singular point the integration path took.",
+      "folded": true
+    },
+    {
+      "date": "2026-12-25",
+      "time": "14:13",
+      "text": "The two gluon programs agree on all 407 graphs at a fourth public event, with the Higgs near the beam at 885 GeV. Not a blind test.",
+      "folded": true
+    },
+    {
+      "date": "2026-12-25",
+      "time": "14:09",
+      "text": "The planned blind gluon test ends at 1415 GeV, or 943 GeV near the beam, because of the second program’s stated errors.",
+      "folded": true
+    },
+    {
+      "date": "2026-12-25",
+      "time": "14:08",
+      "text": "Audit of the second gluon program complete. No loss of digits found in sampled graphs. Two gaps in stated errors. No approval.",
+      "folded": true
+    },
+    {
+      "date": "2026-12-25",
       "time": "13:08",
       "text": "431/453 quark second values (results sealed by 12:49). Two internal counting programs name the same graphs."
     },
@@ -654,9 +687,9 @@
     {
       "date": "2026-12-25",
       "time": "13:02",
-      "text": "Gluon rehearsal near the beam at 1.6 TeV not passed: no graph disagrees, but the second program's stated errors are too large for nine graphs. Not a blind test.",
+      "text": "Gluon rehearsal at 1.6 TeV close to a plane with the beam (place corrected 14:20). The event was not passed. No graph disagrees, but the second program’s stated errors are too large for nine graphs. Not a blind test.",
       "folded": true,
-      "highlight": "Gluons: two programs agree at three public events. A fourth, near the beam at 1.6 TeV, was not passed. Rehearsals, not a blind test. No approval.",
+      "highlight": "Correction: 1.6 TeV gluon rehearsal close to a plane, not near the beam. Two programs agree at four public events. Fifth not passed. First program refused 1/21 public events. No blind test or approval.",
       "priority": 1
     },
     {

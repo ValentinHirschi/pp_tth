@@ -263,13 +263,18 @@ def validate(data, now):
     fields = ("discrepancy", "finding", "method", "next", "future", "limits", "procedure", "floor",
               "shared", "late_check", "outside", "news", "record", "cause", "mechanism", "precision", "cause_record",
               "status", "second_status", "first_limits", "control", "repeat", "plan", "third", "run", "public_check",
-              "rehearsal", "public_trials", "refusal", "error_check", "third_check")
+              "rehearsal", "repeat_trials", "public_trials", "refusal", "audit", "audit_limits",
+              "error_check", "third_check")
     require(set(gluon) == {"total", "calculated", "listed", "excluded", *fields}
             and all(isinstance(gluon[k], str) and gluon[k].strip() for k in fields),
             "Report the failure, cause and next steps")
     require(all(term in gluon["public_check"] for term in ("public event", "not a blind test", "undecided",
                                                         "older first program", "2,035 graph values", "incomplete"))
             and all("public" in gluon[k] and "not a blind test" in gluon[k] for k in ("public_trials", "third_check"))
+            and "close to a plane with the beam" in gluon["refusal"] and "1.6 TeV" in gluon["refusal"]
+            and all(term in gluon["rehearsal"] for term in ("refused", "returned no numbers",
+                                                            "at most two replacements"))
+            and "sampled" in gluon["audit"] and "no approval" in gluon["audit"]
             and "not passed" in gluon["refusal"] and "refusal" in gluon["refusal"]
             and "not approved" in gluon["first_limits"] and "not approved" in gluon["status"],
             "Keep the public comparison separate from the blind test")
@@ -1142,8 +1147,9 @@ def gluon_card(w, test):
       {words(w["discrepancy"], counts)} The second program refused {test["refused"]} graphs, leaving {test["untested"]} event untested.
       The other {test["met"]} met all limits and {test["tighter"]} met the tighter goal.</p>'''
     more += "".join(f'<p>{words(w[k], counts)}</p>' for k in
-                    ("rehearsal", "public_trials", "refusal", "error_check", "third_check", "run", "public_check", "first_limits", "control", "third",
-                     "mechanism", "precision", "future", "repeat", "plan",
+                    ("refusal", "public_trials", "rehearsal", "repeat_trials", "error_check",
+                     "audit", "audit_limits", "plan", "third_check", "run", "public_check", "first_limits", "control", "third",
+                     "mechanism", "precision", "future", "repeat",
                      "finding", "limits", "shared", "procedure", "floor", "method", "late_check", "outside"))
     return f'''<article class="work" id="gg">
       <h3>Gluon fusion <span>{G} · {TERMS["n1"]}</span></h3>
