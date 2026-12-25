@@ -115,11 +115,26 @@ fn bad_input_names_the_fault() {
         (String::new(), "empty".to_string()), (" \n".into(), "empty".into()), (good[..end].into(), format!("expected , or }} at byte {end}")), (good.replacen(':', "", 1), "expected : at byte 10".into()),
         ("[]".into(), "must be a JSON object".into()), (good.replace("\"173.3\"", "[1]"), "top_mass is not a number".into()), (good.replace("\"173.3\"", "\"heavy\""), "top_mass: \"heavy\" is not a decimal number".into()),
         (request("5", ""), "point 1: five momenta".into()), (request("", ",\"n_light\":\"1\""), "n_light must be 1".into()), (request("", ",\"masss\":1"), "unknown entry masss".into()),
+        (request("", ",\"digits\":8,\"digits\":8"), "second entry digits at byte".into()), (request("", ",\"digits\":8,\"digits\":null"), "second entry digits at byte".into()),
         (good.replace("\"points\":[", "\"points\":7,\"x\":["), "unknown entry x".into()), (request("", "").replace("[]", "7"), "points must be a list".into()), (request("", "").replace("points", "point"), "unknown entry point".into()),
     ] {
         let e = ask::read(&text, None).err().unwrap_or_else(|| panic!("accepted: {text}"));
         assert!(e.contains(&reason), "{e} instead of {reason}");
     }
+}
+
+/// The option of the program: twice it is refused, before the request is read.
+#[test]
+fn a_second_option_digits_is_refused() {
+    use std::{io::Write, process::{Command, Stdio}};
+    let run = |options: &[&str]| {
+        let mut p = Command::new(env!("CARGO_BIN_EXE_quark-nl1")).args(options).stdin(Stdio::piped()).stdout(Stdio::piped()).stderr(Stdio::piped()).spawn().unwrap();
+        // A refused option closes the pipe before the request is written, which is no error.
+        if let Err(e) = p.stdin.take().unwrap().write_all(request("", "").as_bytes()) { assert_eq!(e.kind(), std::io::ErrorKind::BrokenPipe); }
+        let o = p.wait_with_output().unwrap(); (o.status.code(), String::from_utf8(o.stdout).unwrap(), String::from_utf8(o.stderr).unwrap())
+    };
+    assert_eq!(run(&["--digits", "8"]), (Some(0), "[]\n".into(), String::new()));
+    for second in ["8", "20"] { assert_eq!(run(&["--digits", "8", "--digits", second]), (Some(2), String::new(), "quark-nl1: second option --digits\n".into())); }
 }
 
 /// The table "What a number means in JSON and in Python" of README.md.

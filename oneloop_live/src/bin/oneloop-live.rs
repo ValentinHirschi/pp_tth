@@ -35,6 +35,8 @@ fn read(j: &Json, fine: bool, relations: bool) -> Result<Vec<Request>, String> {
     let (top_mass, higgs_mass, mu_squared) = (number("top_mass")?, number("higgs_mass")?, number("mu_squared")?);
     let points = j.get("points").and_then(Json::list).ok_or("points is missing or not a list")?;
     points.iter().enumerate().map(|(i, p)| {
+        if p.get("digits").is_some_and(|d| *d != Json::Null) { return Err(format!("point {}: digits belongs beside points, not inside a point", i + 1)); }
+        if let Json::Object(o) = p { for (k, _) in o { if k != "momenta" && k != "digits" { return Err(format!("point {}: unknown entry {k}", i + 1)); } } }
         let momenta = momenta(p).ok_or(format!("point {}: five momenta [E, px, py, pz] expected", i + 1))?;
         Ok(Request { channel, momenta, top_mass, higgs_mass, mu_squared, last_order: last.max(0.0) as i32, setting: if fine { Setting::Fine } else { Setting::Normal }, n_light: n_light as i64, relations, fault: Default::default() })
     }).collect()

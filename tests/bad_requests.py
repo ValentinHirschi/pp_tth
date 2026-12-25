@@ -56,11 +56,33 @@ good = program(json.dumps(born))
 note = program(json.dumps(dict(born, masss=1)))
 assert good[0] == note[0] == 0 and good[1] == note[1] and good[2] == '' and note[2] == 'note: unknown field "masss" has no effect\n', note
 
+# An entry given twice is refused by name before any calculation: every contribution, at the top level and in a point.
+CONTRIBUTIONS = ('born_and_poles', 'light_quark', 'full_virtual', 'two_loop_light_poles', 'full_gluon_poles', 'one_loop_squared', 'light_squared_double_virtual', 'two_loop_light_finite')
+for name in CONTRIBUTIONS:
+    request = dict(born, contribution=name, channel='gg' if name == 'full_gluon_poles' else 'qqbar', n_light=1 if name == 'two_loop_light_finite' else 5)
+    text, momenta = cut(request), json.dumps(event)
+    twice = [(text + f', "digits": {a}, "digits": {b}}}', 'digits') for a, b in ((12, 12), (12, 20), (12, 'null'), ('null', 12))]
+    twice += [(text + ', "masss": 1, "masss": 1}', 'masss'), (text + ', "top_mass": 173.3}', 'top_mass'), (cut(dict(request, points=[])) + ', "digits": 12, "digits": 12}', 'digits')]
+    twice += [(json.dumps(dict(request, points=['P'])).replace('"P"', f'{{"momenta": {momenta}, {more}}}'), entry) for more, entry in
+              ((f'"momenta": {momenta}', 'momenta'), ('"digits": 12, "digits": 12', 'digits'), ('"warm_digits": 9, "warm_digits": 9', 'warm_digits'), ('"masss": 1, "masss": 1', 'masss'))]
+    for text, entry in twice:
+        code, out, err = program(text)
+        assert code == 1 and out == '' and re.fullmatch(rf'invalid input JSON: second entry {entry} at byte \d+\n', err), (name, text[-80:], code, err)
+# Once, digits gives the digits; null asks for none. digits is not lost when another entry cannot be read; the digits of the stored integrals are no digits here.
+for request in (born, dict(born, contribution='light_quark')):
+    code, out, err = program(json.dumps(dict(request, digits=12)))
+    assert (code, err) == (0, ''), err
+    assert json.loads(out)[0]['digits']['requested_digits'] == 12 <= json.loads(out)[0]['digits']['reached_digits']
+    for more, reason in ((dict(digits=12, remark='\U0001f600'), 'bad \\u escape'), (dict(source_digits=30), 'source_digits has no effect'), (dict(warm_digits=30), 'warm_digits has no effect')):
+        code, out, err = program(json.dumps(dict(request, **more)))
+        assert code == 1 and out == '' and reason in err, (more, code, err)
+assert program(json.dumps(dict(born, digits=None))) == good
+
 # The contributions: the list of the program, that of the Python page, and what is accepted.
 listed = program(json.dumps(dict(born, contribution='other')))[2].split('one of ')[1].strip().split(', ')
 text = ' '.join(pp_tth.with_digits.__doc__.split())
 documented = re.search(r'one contribution of: ([a-z_0-9, ]+)\.', text).group(1).split(', ')
-assert sorted(listed) == sorted(documented) and len(listed) == 8, (listed, documented)
+assert sorted(listed) == sorted(documented) == sorted(CONTRIBUTIONS), (listed, documented)
 for name in listed:
     channel, n_light = ('gg', 5) if name == 'full_gluon_poles' else ('qqbar', 1)
     assert pp_tth.with_digits(dict(masses, channel=channel, n_light=n_light, contribution=name, digits=10, points=[])) == [], name
@@ -71,6 +93,10 @@ for wrong in ('other', 'light'):
 try: pp_tth.with_digits(dict(light, masss='x'))
 except TypeError as e: assert 'masss' in str(e), e
 else: raise AssertionError('masss')
+for digits in (2**63, -10**30):
+    try: pp_tth.with_digits(dict(light, digits=digits))
+    except OverflowError as e: assert 'entry digits' in str(e) and '64 bits' in str(e), e
+    else: raise AssertionError(digits)
 
 # The page "From the rows to F": program and module give its numbers. 173.3 as a number, a string, a fraction: the event of the page.
 page = (root / 'quark_nl1/README.md').read_text().split('## From the rows to F')[1].split('\n## ')[0]

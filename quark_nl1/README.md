@@ -137,7 +137,9 @@ result square -6.64357395694331634458976e-7 error 1.98e-30
 
 The two-loop rows contain the factor a^2 and `G`, `H` the factor a, with a = 1/(16 pi^2); `N` and `N'` have no loop factor. Rows with k < 0 are poles. They cancel against the counterterms and the infrared subtraction and are not needed for F.
 
-**Constants**, for mu = m_t. s, t13, t14, t23, t24 are the numbers of the event line, l = i pi - ln s, y_ij = 1 - t_ij, z2 = pi^2/6, z3 = 1.2020569032:
+**Constants**, for mu = m_t. s, t13, t14, t23, t24 are the numbers of the event line, l = i pi - ln s, y_ij = 1 - t_ij, z2 = pi^2/6,
+z3 = 1.2020569031595942853997381615114499907649862923404988817922715553418382.
+An error d of z3 changes `ratio_to_tree` by 8.3 d. The 70 decimals are enough for F with 64 digits, the most that `digits` can ask for; pi needs as many. With 10 decimals F has about 10 digits.
 
 | name | formula | value at this event |
 |---|---|---|
@@ -179,10 +181,11 @@ At this event:
 
 **Flavours.** Each number belongs to one light flavour: for n_l flavours multiply I, Q and F by n_l. The parts `light_heavy` have one closed top loop besides (n_h = 1) and get the same factor n_l. With couplings: n_l g_s^8 y^2 F.
 
-**Errors** are added linearly, not in squares: the error of a sum is the sum over all rows of |factor of the row| times its error. A row that enters several parts, such as `G`, counts once with its total factor. Here nearly everything comes from `triangle6`.
+**Errors** are added linearly, not in squares: the error of a sum is the sum over all rows of |factor of the row| times its error; a printed error also contains half a unit of the last printed digit of its number. A row that enters several parts, such as `G`, counts once with its total factor. Here nearly everything comes from `triangle6`.
 Therefore the errors of `interference` and `square` give at least the error of `finite` when added.
 
-The test `tests/rows.rs` forms these sums from the rows, with the formulas of this section only, and compares them with the printed results and with this page.
+The test `tests/rows.rs` forms these sums from the rows with its own copy of the formulas of this section, and compares them with the printed results and with this page.
+It does not read the formulas; it checks that their text here is still the text its copy was written from.
 
 ## Errors and digits
 

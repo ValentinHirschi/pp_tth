@@ -1,6 +1,6 @@
 # oneloop_live
 
-One-loop amplitudes for `q qbar -> t tbar H` and `g g -> t tbar H` at a physical event chosen by the user. Refused: events with all momenta in one plane with the beams, events exactly at a threshold, and events so close to such a point that the checks fail ([when there is no number](#when-there-is-no-number)).
+One-loop amplitudes for `q qbar -> t tbar H` and `g g -> t tbar H` at a physical event chosen by the user. Refused: events with all momenta exactly in one plane with the beams, events exactly at a threshold, and events so close to such a point that the checks fail ([when there is no number](#when-there-is-no-number)). An event that is plane only up to the rounding of its momenta, for example one turned about the beam, is calculated in the quark channel.
 Nothing is stored: diagrams, colour factors, numerators, tensor reduction and scalar integrals are all computed when called.
 
 **Status: under review. No number of this program is an approved physical result.**
@@ -16,7 +16,7 @@ The request is that of the `full_virtual` contribution:
     {"channel":"gg","contribution":"full_virtual","top_mass":173.3,"higgs_mass":125.0,"mu_squared":30032.89,
      "n_light":5,"last_epsilon_power":1,"points":[[[E,px,py,pz], ... five momenta ...]]}
 
-* `points`: beams incoming, then top, antitop, Higgs outgoing, any frame. `top_mass`, `higgs_mass`, `mu_squared` are free.
+* `points`: beams incoming, then top, antitop, Higgs outgoing, any frame; in the form `{"momenta":[...]}` a point can have no other entry. `top_mass`, `higgs_mass`, `mu_squared` are free.
 * `last_epsilon_power`: up to 1, with `digits` up to 2. Entries that only concern stored integrals (`anchor`, caches, `source_digits`) are accepted and ignored by `full_virtual`.
 * `n_light`: 0 to 5 massless flavours in the loops and in the running of alpha_s.
 * `--fine`: 256-bit numbers from the start. `--summed`: without the single helicities.

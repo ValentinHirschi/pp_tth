@@ -11,7 +11,7 @@ use core_calculation::{
     contraction::PointReductionTable, families::Channel, kinematics::PhaseSpacePoint,
     renormalization, two_loop_ir,
 };
-use pyo3::exceptions::{PyRuntimeError, PyTypeError, PyValueError};
+use pyo3::exceptions::{PyOverflowError, PyRuntimeError, PyTypeError, PyValueError};
 use pyo3::prelude::*;
 use pyo3::types::{PyBool, PyBytes, PyDict, PyFloat, PyString};
 use std::path::{Path, PathBuf};
@@ -116,7 +116,13 @@ fn with_digits<'py>(py: Python<'py>, request: &Bound<'py, PyDict>) -> PyResult<B
             "points" => x.try_iter()?.map(|p| exact(&p?)).collect::<PyResult<Vec<_>>>()?.into(),
             "channel" | "contribution" => x.extract::<String>()?.into(),
             "tree_poles_only" | "native_cdr" => x.extract::<bool>()?.into(),
-            name => whole(name, &x).map_err(|e| PyTypeError::new_err(format!("entry {name}: a whole number expected ({})", e.value(py))))?.into(),
+            name => whole(name, &x).map_err(|e| {
+                if e.is_instance_of::<PyOverflowError>(py) {
+                    PyOverflowError::new_err(format!("entry {name}: the whole number does not fit into 64 bits"))
+                } else {
+                    PyTypeError::new_err(format!("entry {name}: a whole number expected ({})", e.value(py)))
+                }
+            })?.into(),
         };
         wire.insert(key, value);
     }

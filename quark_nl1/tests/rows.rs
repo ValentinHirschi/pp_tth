@@ -1,5 +1,5 @@
 //! The section "From the rows to F" of README.md: its numbers are those of the program, and its formulas give F from the printed rows.
-//! Only ordinary doubles and the formulas of the page, nothing of the assembly of the crate.
+//! Only ordinary doubles and an own copy of the formulas of the page, nothing of the assembly of the crate.
 use quark_nl1::api;
 use std::collections::BTreeMap;
 use std::f64::consts::PI;
@@ -30,6 +30,26 @@ fn read(text: &str) -> Rows {
 }
 fn section() -> &'static str { PAGE.split(HEADING).nth(1).unwrap().split("\n## ").next().unwrap() }
 fn printed() -> Rows { read(section().split("```").find(|b| b.contains("\nline NL1v1")).unwrap()) }
+
+/// The formulas of the page from which `constants` and `form` were written by hand; nothing here reads a formula.
+/// If one changes on the page, change it here and in these two functions.
+const FORMULAS: &str = "**Constants**, for mu = m_t. s, t13, t14, t23, t24 are the numbers of the event line, l = i pi - ln s, y_ij = 1 - t_ij, z2 = pi^2/6,
+z3 = 1.2020569031595942853997381615114499907649862923404988817922715553418382.
+| `a` | 1/(16 pi^2)
+| `rho0` | -10/9 - 2/3 l
+| `rho1` | b1 - 10/9 l - 1/3 l^2, b1 = -2/3 (28/9 - z2/2)
+| `rho2` | b2 + b1 l - 5/9 l^2 - 1/9 l^3, b2 = -2/3 (164/27 - 5 z2/6 - 7 z3/3)
+| `c` | ((125/173.3)^2 - s + y13 + y14 + y23 + y24)/2 - 1
+| `Gamma0` | 4 [l/6 + 7/6 ln(y13 y24) + 1/3 ln(y14 y23) - (arccosh(c) - i pi) c/(6 sqrt(c^2 - 1))] - 40/3
+| `cN` | Re[8/3 rho2 - (30 + Gamma0/2) rho1 - 32/3 rho0] + 2/3 (71/6 + 8 z2) + 2/3 (113/6 + 8 z2)
+| `cN'` | Re[-4 rho1 - 16/3 rho0] + 2/3 (71/6 + 8 z2)
+| `cH` | 4/3 Re rho1
+    interference_light       = Re[q36(0) + q11(0) + topline8(0) + topside6(0) + crossline8(0) + penta4(0) + triangle6(0)] + 4/3 a Re G(1) + a^2 (cN N + cN' N')
+    interference_light_heavy = Re mixed8(0) + 4/3 a Re H(1) + a^2 cH N
+    square_light             = a Re[conj(rho0) (G(0) - 16/3 a (2 N + N'))]
+    square_light_heavy       = a Re[conj(rho0) H(0)]
+    interference = interference_light + interference_light_heavy        square = square_light + square_light_heavy
+    finite = interference + square                                      ratio_to_tree = finite / (N/2) / a^2";
 
 /// The constants of the page at an event, under the names used there.
 fn constants(line: &str) -> BTreeMap<&'static str, Z> {
@@ -81,6 +101,17 @@ fn cell(name: &str) -> Z {
     let row = section().lines().find(|l| l.starts_with(&format!("| {name} |"))).unwrap_or_else(|| panic!("{name} is not on the page"));
     let w: Vec<&str> = row.trim_end_matches(" |").rsplit("| ").next().unwrap().split(' ').collect(); let x = |s: &str| s.parse::<f64>().unwrap();
     match w[..] { [re] => (x(re), 0.0), [re, "+", im, "i"] => (x(re), x(im)), [re, "-", im, "i"] => (x(re), -x(im)), _ => panic!("{row}") }
+}
+
+/// The formulas on the page are those from which this test was written.
+#[test]
+fn the_page_has_the_formulas_of_this_test() {
+    let names = constants(&printed().line);
+    let constant = |l: &str| l.strip_prefix("| `").and_then(|l| l.split_once("` |")).is_some_and(|(name, _)| names.contains_key(name));
+    let page: Vec<&str> = section().lines().filter(|l| constant(l) || ["**Constants**", "z3 = ", "    "].iter().any(|s| l.starts_with(s)))
+        .map(|l| if constant(l) { l.rsplit_once(" | ").unwrap().0 } else { l }).collect();
+    for (page, test) in page.iter().zip(FORMULAS.lines()) { assert_eq!(*page, test); }
+    assert_eq!(page.len(), FORMULAS.lines().count());
 }
 
 /// With the rows and the constants as they stand on the page, the sums on the page come out.

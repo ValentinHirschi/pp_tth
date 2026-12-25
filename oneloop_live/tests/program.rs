@@ -61,6 +61,21 @@ fn refusals_and_bad_requests() {
         let (code, out, err) = run(bad, &[]);
         assert!(code == 2 && out.is_empty() && !err.is_empty(), "{bad}: {code} {err}");
     }
+    // Digits asked for at the wrong place are not lost.
+    let lost = request("gg", 0, &format!("{{\"momenta\":{EVENT},\"digits\":30}}"));
+    assert_eq!(run(&lost, &[]), (2, String::new(), "oneloop-live: point 1: digits belongs beside points, not inside a point\n".into()));
+    // Nor is any other name in a point. `digits` null and a point without names are as before.
+    let object = |more: &str| format!("{{\"momenta\":{EVENT}{more}}}");
+    for (points, reason) in [
+        (object(",\"Digits\":30"), "point 1: unknown entry Digits"), (object(",\"options\":{\"digits\":30}"), "point 1: unknown entry options"),
+        (object(",\"remark\":\"x\""), "point 1: unknown entry remark"), (format!("{},{}", object(""), object(",\"digit\":30")), "point 2: unknown entry digit"),
+    ] {
+        assert_eq!(run(&request("qqbar", 0, &points), &[]), (2, String::new(), format!("oneloop-live: {reason}\n")));
+    }
+    for point in [EVENT.to_string(), object(""), object(",\"digits\":null")] {
+        let (code, out, err) = run(&request("qqbar", 0, &point), &["--summed"]);
+        assert!(code == 0 && err.is_empty() && out.contains("\"status\":\"ok\""), "{point}: {code} {err}");
+    }
     assert_eq!(run(&good, &["--quick"]).0, 2);
     let (code, out, _) = run(&good, &["--table"]);
     assert!(out.contains("ward_gluon_1") && !out.contains("SWITCHED OFF"));

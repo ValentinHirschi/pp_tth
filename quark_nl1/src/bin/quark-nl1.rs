@@ -19,6 +19,7 @@ fn main() {
             "--help" | "-h" => { println!("{USAGE}"); return; }
             "define" if args.len() == 1 => { print!("{}", api::DEFINITION); return; }
             "--rows" => rows = true,
+            "--digits" if digits.is_some() => fail("second option --digits"),
             "--digits" => { i += 1; digits = Some(args.get(i).and_then(|v| v.parse::<u32>().ok()).unwrap_or_else(|| fail(format!("--digits needs a whole number from 1 to {}", api::MAX_DIGITS)))); }
             x => fail(format!("unknown option {x}\n{USAGE}")),
         }

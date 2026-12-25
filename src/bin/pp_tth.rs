@@ -12,8 +12,9 @@ use pp_tth::two_loop_ir::full_gluon::{
     SuppliedGluonHard, full_gluon_poles_at_event, full_gluon_poles_from_virtual,
 };
 use pp_tth::two_loop_ir::{light_poles_for_flavours, light_poles_from_full};
+use serde::de::{Deserializer, Error, MapAccess, SeqAccess, Visitor};
 use serde::{Deserialize, Serialize};
-use std::collections::BTreeMap;
+use std::collections::{BTreeMap, BTreeSet};
 use std::io::{self, BufWriter, Read, Write};
 use std::path::PathBuf;
 
@@ -95,6 +96,54 @@ struct Request {
 const ANCHOR_ROUTE: &str = "note: with an anchor, full_virtual moves scalar integrals that are stored or must first be solved at the anchor. \
 This route cannot compute a new event by itself. Leave out the anchor to compute any event directly.";
 
+/// Any JSON value, read only to refuse a name that stands twice in one object. `Request` itself keeps the last value of a
+/// name that it does not know, without a word: `digits` is one of them, because it belongs to the other route.
+struct NoNameTwice;
+
+impl<'de> Deserialize<'de> for NoNameTwice {
+    fn deserialize<D: Deserializer<'de>>(json: D) -> Result<Self, D::Error> {
+        json.deserialize_any(NoNameTwice)
+    }
+}
+
+impl<'de> Visitor<'de> for NoNameTwice {
+    type Value = Self;
+    fn expecting(&self, f: &mut std::fmt::Formatter) -> std::fmt::Result {
+        f.write_str("JSON")
+    }
+    fn visit_unit<E>(self) -> Result<Self, E> {
+        Ok(self)
+    }
+    fn visit_bool<E>(self, _: bool) -> Result<Self, E> {
+        Ok(self)
+    }
+    fn visit_i64<E>(self, _: i64) -> Result<Self, E> {
+        Ok(self)
+    }
+    fn visit_u64<E>(self, _: u64) -> Result<Self, E> {
+        Ok(self)
+    }
+    fn visit_f64<E>(self, _: f64) -> Result<Self, E> {
+        Ok(self)
+    }
+    fn visit_str<E>(self, _: &str) -> Result<Self, E> {
+        Ok(self)
+    }
+    fn visit_seq<A: SeqAccess<'de>>(self, mut list: A) -> Result<Self, A::Error> {
+        while list.next_element::<Self>()?.is_some() {}
+        Ok(self)
+    }
+    fn visit_map<A: MapAccess<'de>>(self, mut entries: A) -> Result<Self, A::Error> {
+        let mut names = BTreeSet::new();
+        while let Some((name, Self)) = entries.next_entry::<String, Self>()? {
+            if let Some(name) = names.replace(name) {
+                return Err(A::Error::custom(format!("second entry {name}")));
+            }
+        }
+        Ok(self)
+    }
+}
+
 /// The reason why a text is not a request: the position in the text, or the entry that is wrong.
 fn what_is_wrong(bytes: &[u8], first: &serde_json::Error) -> String {
     use serde_json::{Value, from_value, json};
@@ -155,6 +204,23 @@ fn what_is_wrong(bytes: &[u8], first: &serde_json::Error) -> String {
     format!("invalid input JSON: {first}")
 }
 
+/// A request for the routes without digits.
+fn read_request(bytes: &[u8]) -> Result<Request, String> {
+    let wrong = |e: serde_json::Error| what_is_wrong(bytes, &e);
+    serde_json::from_slice::<NoNameTwice>(bytes).map_err(|e| match what_is_wrong(bytes, &e) {
+        // The reader that knows the place can stop earlier, at another entry.
+        reason if e.is_data() && !reason.contains(": second entry ") => format!("invalid input JSON: {e}"),
+        reason => reason,
+    })?;
+    let request: Request = serde_json::from_slice(bytes).map_err(wrong)?;
+    // Digits are asked for, but the reader of the route with digits did not understand the text.
+    if request.extra.get("digits").is_some_and(|digits| !digits.is_null()) {
+        let reason = oneloop_live::json::Json::parse(&String::from_utf8_lossy(bytes)).err().unwrap_or_default();
+        return Err(format!("invalid input JSON: a request with digits cannot contain this entry, leave it out: {reason}"));
+    }
+    Ok(request)
+}
+
 /// Returns the exit code.
 fn run() -> Result<u8, String> {
     let mut bytes = Vec::new();
@@ -174,9 +240,7 @@ fn run() -> Result<u8, String> {
         eprintln!("the digits asked for were not reached, see status and digits.limited_by");
         return Ok(pp_tth::live::DIGITS_NOT_REACHED);
     }
-    let request: Request =
-        serde_json::from_slice(&bytes).map_err(|e| what_is_wrong(&bytes, &e))?;
-    evaluate_request(request).map(|()| 0)
+    evaluate_request(read_request(&bytes)?).map(|()| 0)
 }
 
 fn evaluate_request(request: Request) -> Result<(), String> {
@@ -257,6 +321,13 @@ fn evaluate_request(request: Request) -> Result<(), String> {
         return write_empty_batch();
     }
     if matches!(request.contribution, Contribution::BornAndPoles | Contribution::LightQuark) {
+        for (name, given) in [("source_digits", request.source_digits), ("warm_digits", request.warm_digits)] {
+            if given.is_some() {
+                return Err(format!(
+                    "{name} has no effect for born_and_poles and light_quark: leave it out, or ask for N correct digits with digits=N. full_virtual and the two-loop poles take it, with an anchor"
+                ));
+            }
+        }
         for name in request.extra.keys().filter(|name| *name != "digits") {
             eprintln!("note: unknown field {name:?} has no effect");
         }
@@ -614,6 +685,57 @@ mod tests {
         ]);
         r["higgs_mass"] = json!(12. - 2. * 17f64.sqrt());
         assert!(evaluate(r).unwrap_err().contains("singular"));
+    }
+
+    fn born(points: &str, more: &str) -> String {
+        format!(r#"{{"contribution":"born_and_poles","top_mass":1.0,"higgs_mass":1.0,"mu_squared":1.0,"n_light":5,"points":[{points}]{more}}}"#)
+    }
+
+    #[test]
+    fn a_name_given_twice_is_refused_by_name() {
+        for (points, more, name) in [
+            ("", r#","digits":9,"digits":9"#, "digits"),
+            ("", r#","digits":9,"digits":null"#, "digits"),
+            ("", r#","digits":null,"digits":null"#, "digits"),
+            ("", r#","digits":9,"\u0064igits":9"#, "digits"),
+            ("", r#","top_mass":1.0"#, "top_mass"),
+            ("", r#","x":1,"x":1"#, "x"),
+            ("", r#","x":[{"a":1,"a":2}]"#, "a"),
+            (r#"{"momenta":[],"momenta":[]}"#, "", "momenta"),
+            (r#"{"momenta":[],"digits":9,"digits":9}"#, "", "digits"),
+        ] {
+            let e = read_request(born(points, more).as_bytes()).err().unwrap_or_else(|| panic!("accepted: {points}{more}"));
+            assert!(e.starts_with(&format!("invalid input JSON: second entry {name} at byte ")), "{e}");
+        }
+        let e = read_request(born("", r#","digits":9,"x":"\ud83d\ude00","digits":null"#).as_bytes()).err().expect("accepted");
+        assert!(e.starts_with("invalid input JSON: second entry digits at line 1 "), "{e}");
+        // The check itself, without the types of `Request`.
+        for (text, good) in [(r#"[{"a":1},{"a":1}]"#, true), (r#"[1,[{"b":{"a":1.5,"a":"x"}}]]"#, false)] {
+            assert_eq!(serde_json::from_str::<NoNameTwice>(text).is_ok(), good, "{text}");
+        }
+        for more in ["", r#","digits":null"#, r#","x":{"a":1},"y":{"a":1}"#, r#","x":"\ud83d\ude00""#] {
+            assert!(read_request(born("", more).as_bytes()).is_ok(), "{more}");
+        }
+    }
+
+    /// The routes without digits do not take a request that asks for them.
+    #[test]
+    fn a_request_for_digits_is_not_answered_without_them() {
+        for (x, reason) in [(r#""\ud83d\ude00""#.to_string(), "escape"), (format!("{}{}", "[".repeat(70), "]".repeat(70)), "too many levels")] {
+            let text = born("", &format!(r#","digits":9,"x":{x}"#));
+            assert!(!pp_tth::live::wants_digits(&text));
+            let e = read_request(text.as_bytes()).err().expect("accepted");
+            assert!(e.contains(reason), "{e}");
+        }
+        for contribution in ["born_and_poles", "light_quark"] {
+            for name in ["source_digits", "warm_digits"] {
+                let mut r = request();
+                r["contribution"] = json!(contribution);
+                r[name] = json!(30);
+                let e = evaluate(r).unwrap_err();
+                assert!(e.starts_with(name) && e.contains("digits=N"), "{e}");
+            }
+        }
     }
 
     #[test]
