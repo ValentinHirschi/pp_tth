@@ -1,4 +1,8 @@
-# qqbar-light-s-channel36: 36 bare two-loop n_l s-channel qqbar -> ttH terms at any physical event
+# qqbar-light-s-channel36: 36 bare two-loop n_l s-channel qqbar -> ttH terms at a physical event above threshold
+
+Refused: events at or below the production threshold (2 m_t + m_H)^2, events off shell or without momentum conservation by more
+than 1e-12, and events with a Born denominator d_k/s <= 1e-12 (see "Guards"). There is no other limit near an edge of phase
+space, and nothing was tested there. Events in one plane with the beams are calculated; only the command `check` fails for them.
 
 A Rust package (HEPKit: Symbolica/Numerica types only) that evaluates 2<B|M_G> for 36 of the 87
 bare two-loop n_l^1 qqbar -> ttH diagram IDs, the s-channel subset of three benchmarks in this repository:

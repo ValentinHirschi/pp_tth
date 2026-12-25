@@ -139,7 +139,7 @@ jq '. + {contribution:"two_loop_light_finite", channel:"qqbar", mu_squared:"3003
   cargo run --release --locked --bin pp_tth
 ```
 
-`two_loop_light_finite` gives the finite part of 2 Re⟨M₀|M₂⟩ with one closed light-quark loop, plus the part of the squared one-loop amplitude linear in $n_l$, with stated errors; multiply by $n_l$. It knows only `qqbar`, $m_t=\mu=173.3$ GeV and $m_H=125$ GeV. `digits` from 1 to 64 works as above, but if N is not reached there is no number. In Python: `pp_tth.two_loop_light_finite("qqbar", momenta, 173.3, 125, 173.3**2, digits=16)`. The poles cancel at every event, but that does not test the finite part; this term alone is not a cross section. [Definition, comparisons and what is not known](quark_nl1/README.md) · [Test](tests/two_loop_light_finite.py)
+`two_loop_light_finite` gives the finite part of 2 Re⟨M₀|M₂⟩ with one closed light-quark loop, plus the part of the squared one-loop amplitude linear in $n_l$, with stated errors; multiply by $n_l$. It knows only `qqbar`, $m_t=\mu=173.3$ GeV and $m_H=125$ GeV. `digits` works as above, N = 1 to 64. 64 is the most that can be asked for. A request that is not reached gives no number and says how far it got. Tried up to 64 digits at one event (checked there to 50) and up to 40 at several. In Python: `pp_tth.two_loop_light_finite("qqbar", momenta, 173.3, 125, 173.3**2, digits=16)`. The poles cancel at every event, but that does not test the finite part; this term alone is not a cross section. [Definition, comparisons and what is not known](quark_nl1/README.md) · [Test](tests/two_loop_light_finite.py)
 
 To test a clean copy with one new event per channel, run `bash oneloop_live/tests/release_test.sh`.
 

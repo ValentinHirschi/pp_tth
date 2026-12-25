@@ -105,3 +105,45 @@ fn not_reached_gives_no_number() {
     assert_eq!((d.get("requested_digits").and_then(Json::number), d.get("reached_digits").and_then(Json::number)), (Some(30.0), Some(21.0)));
     assert!(j.get("finite").is_none() && d.get("sums").is_none());
 }
+
+/// What is not JSON or not a request is refused with the place or the entry that is wrong.
+#[test]
+fn bad_input_names_the_fault() {
+    let good = request(&quoted(line()), "");
+    let end = good.len() - 1;
+    for (text, reason) in [
+        (String::new(), "empty".to_string()), (" \n".into(), "empty".into()), (good[..end].into(), format!("expected , or }} at byte {end}")), (good.replacen(':', "", 1), "expected : at byte 10".into()),
+        ("[]".into(), "must be a JSON object".into()), (good.replace("\"173.3\"", "[1]"), "top_mass is not a number".into()), (good.replace("\"173.3\"", "\"heavy\""), "top_mass: \"heavy\" is not a decimal number".into()),
+        (request("5", ""), "point 1: five momenta".into()), (request("", ",\"n_light\":\"1\""), "n_light must be 1".into()), (request("", ",\"masss\":1"), "unknown entry masss".into()),
+        (good.replace("\"points\":[", "\"points\":7,\"x\":["), "unknown entry x".into()), (request("", "").replace("[]", "7"), "points must be a list".into()), (request("", "").replace("points", "point"), "unknown entry point".into()),
+    ] {
+        let e = ask::read(&text, None).err().unwrap_or_else(|| panic!("accepted: {text}"));
+        assert!(e.contains(&reason), "{e} instead of {reason}");
+    }
+}
+
+/// The table "What a number means in JSON and in Python" of README.md.
+#[test]
+fn numbers_and_strings_give_the_documented_event() {
+    let event = |r: String| match ask::read(&r, None).unwrap().events.remove(0) { Ok(e) => e.line, Err(e) => panic!("{e}") };
+    let good = request(&quoted(line()), "");
+    let documented = include_str!("../README.md").split("\"points\":[\"").nth(1).unwrap().split('"').next().unwrap();
+    for top in ["173.3", "\"173.3\"", "\"1.733e2\"", "\"1733/10\""] { for higgs in ["125", "125.0", "\"125\""] {
+        assert_eq!(event(good.replace("\"173.3\"", top).replace("\"125\"", higgs)), documented);
+    } }
+    // Momenta: an integer and an integral float are the same number, 173.3 and "173.3" are not. The tops keep their three-momenta.
+    let energy = |m: f64, p: [f64; 3]| (m * m + p.iter().map(|x| x * x).sum::<f64>()).sqrt();
+    let (e3, e4, e5) = (energy(173.3, [173.3, 0.0, 240.0]), energy(173.3, [-150.0, 120.0, -300.0]), energy(125.0, [150.0 - 173.3, -120.0, 60.0]));
+    let beam = (e3 + e4 + e5) / 2.0;
+    let momenta = |px: &str| request(&format!("[[{beam:?},0,0,{beam:?}],[{beam:?},0,0,-{beam:?}],[{e3:?},{px},0,240],[{e4:?},-150,120,-300],[{e5:?},{:?},-120,60]]", 150.0 - 173.3), "");
+    let (double, text, fraction, sixteen) = (event(momenta("173.3")), event(momenta("\"173.3\"")), event(momenta("\"1733/10\"")), event(momenta("173.30000000000001")));
+    assert!(double != text && text == fraction && double == sixteen);
+    let s = |l: &str| { let (a, b) = l.split(' ').nth(1).unwrap().split_once('/').unwrap(); number(a) / number(b) };
+    assert!((s(&double) / s(&text) - 1.0).abs() < 1e-14);
+    assert!(ask::read(&momenta("173.300000000000000"), None).err().unwrap().contains("173.300000000000000 has more digits than a double"));
+    // digits: 16 and 16.0 are the same JSON number.
+    for (d, ok) in [("16", true), ("16.0", true), ("\"16\"", false), ("16.5", false), ("true", false)] {
+        let r = ask::read(&request("", &format!(",\"digits\":{d}")), None);
+        assert!(if ok { r.unwrap().digits == Some(16) } else { r.is_err() }, "{d}");
+    }
+}

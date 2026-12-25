@@ -95,6 +95,66 @@ struct Request {
 const ANCHOR_ROUTE: &str = "note: with an anchor, full_virtual moves scalar integrals that are stored or must first be solved at the anchor. \
 This route cannot compute a new event by itself. Leave out the anchor to compute any event directly.";
 
+/// The reason why a text is not a request: the position in the text, or the entry that is wrong.
+fn what_is_wrong(bytes: &[u8], first: &serde_json::Error) -> String {
+    use serde_json::{Value, from_value, json};
+    let text = match std::str::from_utf8(bytes) {
+        Ok(text) => text,
+        Err(e) => return format!("invalid input JSON: not UTF-8 text after byte {}", e.valid_up_to()),
+    };
+    if text.trim().is_empty() {
+        return "invalid input JSON: the input is empty, a JSON object is expected".into();
+    }
+    let value: Value = match serde_json::from_str(text) {
+        Ok(value) => value,
+        Err(e) => return format!("invalid input JSON: {e}"),
+    };
+    let Value::Object(entries) = value else {
+        return "invalid input JSON: the input must be a JSON object".into();
+    };
+    // An entry given twice, for example.
+    if let Err(e) = oneloop_live::json::Json::parse(text) {
+        return format!("invalid input JSON: {e}");
+    }
+    let known = pp_tth::live::CONTRIBUTIONS;
+    if let Some(c) = entries.get("contribution") {
+        if !c.as_str().is_some_and(|c| known.contains(&c)) {
+            return format!("invalid input JSON: contribution must be one of {}", known.join(", "));
+        }
+    }
+    if let Some(points) = entries.get("points") {
+        let Some(points) = points.as_array() else {
+            return "invalid input JSON: points must be a list".into();
+        };
+        for (i, p) in points.iter().enumerate() {
+            let e = if p.is_object() {
+                from_value::<FullPoint>(p.clone()).err().map(|e| e.to_string())
+            } else {
+                from_value::<Momenta>(p.clone()).err().map(|e| {
+                    format!("five momenta [E, px, py, pz] as JSON numbers expected; event lines and numbers as strings need digits ({e})")
+                })
+            };
+            if let Some(e) = e {
+                return format!("invalid input JSON: point {}: {e}", i + 1);
+            }
+        }
+    }
+    // Each entry alone in a request that is good otherwise.
+    for (name, x) in &entries {
+        let mut one = json!({"top_mass": 1.0, "higgs_mass": 1.0, "mu_squared": 1.0, "n_light": 1, "points": []});
+        one[name] = x.clone();
+        if let Err(e) = from_value::<Request>(one) {
+            let hint = if x.is_string() && ["top_mass", "higgs_mass", "mu_squared"].contains(&name.as_str()) {
+                "; numbers as strings need digits"
+            } else {
+                ""
+            };
+            return format!("invalid input JSON: {name}: {e}{hint}");
+        }
+    }
+    format!("invalid input JSON: {first}")
+}
+
 /// Returns the exit code.
 fn run() -> Result<u8, String> {
     let mut bytes = Vec::new();
@@ -114,8 +174,8 @@ fn run() -> Result<u8, String> {
         eprintln!("the digits asked for were not reached, see status and digits.limited_by");
         return Ok(pp_tth::live::DIGITS_NOT_REACHED);
     }
-    let request: Request = serde_json::from_reader(bytes.as_slice())
-        .map_err(|e| format!("invalid input JSON: {e}"))?;
+    let request: Request =
+        serde_json::from_slice(&bytes).map_err(|e| what_is_wrong(&bytes, &e))?;
     evaluate_request(request).map(|()| 0)
 }
 
@@ -196,6 +256,11 @@ fn evaluate_request(request: Request) -> Result<(), String> {
     if points.is_empty() && !full {
         return write_empty_batch();
     }
+    if matches!(request.contribution, Contribution::BornAndPoles | Contribution::LightQuark) {
+        for name in request.extra.keys().filter(|name| *name != "digits") {
+            eprintln!("note: unknown field {name:?} has no effect");
+        }
+    }
     match request.contribution {
         Contribution::TwoLoopLightPoles | Contribution::FullGluonPoles if !native_gluon_hard => {
             if request.anchor.is_some()
@@ -207,6 +272,9 @@ fn evaluate_request(request: Request) -> Result<(), String> {
                 || request.boundary_cache.is_some()
                 || !request.extra.is_empty()
             {
+                if let Some(name) = request.extra.keys().next() {
+                    return Err(format!("unknown field {name:?} for the two-loop poles"));
+                }
                 return Err("two-loop poles use full-virtual preparation options only when a gg anchor is supplied".into());
             }
             if all_gluon {
@@ -448,7 +516,8 @@ fn main() -> std::process::ExitCode {
                 "light_squared_double_virtual, both through epsilon^0. Momenta, masses and scale can then be decimal strings or fractions of ",
                 "any length, and a point can be an event line NL1v1. full_gluon_poles, two_loop_light_poles, born_and_poles and light_quark know digits too, without anchor. Exit code 4: digits not reached. See oneloop_live/README.md.\n",
                 "two_loop_light_finite is the finite n_l^1 part of the two-loop amplitude for qqbar, only for m_t = mu = 173.3 GeV and ",
-                "m_H = 125 GeV, with or without digits=N (1 to 64). See quark_nl1/README.md.\n",
+                "m_H = 125 GeV, with or without digits=N, 1 to 64. 64 is the most that can be asked for; a request that is not reached gives no number and says how far it got; ",
+                "tried up to 64 digits at one event (checked there to 50) and up to 40 at several. See quark_nl1/README.md.\n",
                 "With anchor (five external momenta) full_virtual uses the older route, which needs integrals stored or solved at the anchor ",
                 "and cannot compute a new event by itself; it requires n_light = 5. ",
                 "It accepts last_epsilon_power (−2 to +2, default 0), source_digits (native default 12, published default 6), ",

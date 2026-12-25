@@ -1,6 +1,6 @@
 # oneloop_live
 
-One-loop amplitudes for `q qbar -> t tbar H` and `g g -> t tbar H` at any physical event.
+One-loop amplitudes for `q qbar -> t tbar H` and `g g -> t tbar H` at a physical event chosen by the user. Refused: events with all momenta in one plane with the beams, events exactly at a threshold, and events so close to such a point that the checks fail ([when there is no number](#when-there-is-no-number)).
 Nothing is stored: diagrams, colour factors, numerators, tensor reduction and scalar integrals are all computed when called.
 
 **Status: under review. No number of this program is an approved physical result.**

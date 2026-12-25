@@ -102,9 +102,10 @@ fn doubles(x: [&Bound<'_, PyAny>; 4]) -> PyResult<([[f64; 4]; 5], [f64; 3])> {
     Ok((momenta, [number(1)?, number(2)?, number(3)?]))
 }
 
-/// Requests with digits, as the program reads them: a dict with contribution full_virtual, one_loop_squared,
-/// light_squared_double_virtual, full_gluon_poles, two_loop_light_poles, born_and_poles or light_quark, and channel, top_mass,
-/// higgs_mass, mu_squared, n_light, digits and points. Returns one dict per point.
+/// Requests with digits, as the program reads them: a dict with channel, top_mass, higgs_mass, mu_squared, n_light, digits, points
+/// and one contribution of: full_virtual, one_loop_squared, light_squared_double_virtual, full_gluon_poles, two_loop_light_poles,
+/// born_and_poles, light_quark, two_loop_light_finite. The last one takes no n_light other than 1, and digits can be left out.
+/// Returns one dict per point.
 #[pyfunction]
 fn with_digits<'py>(py: Python<'py>, request: &Bound<'py, PyDict>) -> PyResult<Bound<'py, PyAny>> {
     let mut wire = serde_json::Map::new();
@@ -115,7 +116,7 @@ fn with_digits<'py>(py: Python<'py>, request: &Bound<'py, PyDict>) -> PyResult<B
             "points" => x.try_iter()?.map(|p| exact(&p?)).collect::<PyResult<Vec<_>>>()?.into(),
             "channel" | "contribution" => x.extract::<String>()?.into(),
             "tree_poles_only" | "native_cdr" => x.extract::<bool>()?.into(),
-            name => whole(name, &x)?.into(),
+            name => whole(name, &x).map_err(|e| PyTypeError::new_err(format!("entry {name}: a whole number expected ({})", e.value(py))))?.into(),
         };
         wire.insert(key, value);
     }
@@ -163,8 +164,9 @@ fn full_virtual<'py>(
 }
 
 /// The finite n_l^1 part of the two-loop amplitude for q qbar -> t tbar H, with the squared one-loop term linear in n_l.
-/// Only channel "qqbar", top_mass 173.3, higgs_mass 125 and mu_squared 173.3**2. digits=N, 1 to 64: as in full_virtual;
-/// result["digits"] is there also without it. Definition: quark_nl1/README.md.
+/// Only channel "qqbar", top_mass 173.3, higgs_mass 125 and mu_squared 173.3**2. digits=N, 1 to 64:
+/// 64 is the most that can be asked for. A request that is not reached gives no number and says how far it got; tried up to 64 digits
+/// at one event (checked there to 50) and up to 40 at several. result["digits"] is there also without it. Definition: quark_nl1/README.md.
 #[pyfunction]
 #[pyo3(signature=(channel,momenta,top_mass,higgs_mass,mu_squared,*,digits=None))]
 fn two_loop_light_finite<'py>(

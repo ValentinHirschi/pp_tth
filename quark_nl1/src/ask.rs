@@ -53,7 +53,8 @@ fn event(p: &Json, i: usize, digits: Option<u32>) -> Result<Result<Event, String
 
 /// Reads a request. `digits`: from the command line, replaces the entry of the request.
 pub fn read(text: &str, digits: Option<u32>) -> Result<Request, String> {
-    let (j, long) = Json::parse_exact(text)?;
+    if text.trim().is_empty() { return Err("the request is empty, a JSON object is expected".into()); }
+    let (j, long) = Json::parse_exact(text).map_err(|e| format!("invalid JSON: {e}"))?;
     let Json::Object(o) = &j else { return Err("the request must be a JSON object".into()) };
     if let Some(x) = long { return Err(format!("the JSON number {x} has more digits than a double: write it as a string")); }
     let known = ["channel", "contribution", "top_mass", "higgs_mass", "mu_squared", "n_light", "points", "digits"];
@@ -67,7 +68,7 @@ pub fn read(text: &str, digits: Option<u32>) -> Result<Request, String> {
     }
     let digits = match (digits, j.get("digits")) { (Some(d), _) => Some(d), (None, None | Some(Json::Null)) => None, (None, Some(x)) => Some(x.number().filter(|x| *x == x.trunc() && (1.0..=1e6).contains(x)).ok_or(format!("digits must be a whole number from 1 to {}", api::MAX_DIGITS))? as u32) };
     if let Some(d) = digits { api::check_digits(d)?; }
-    let points = j.get("points").and_then(Json::list).ok_or("points is missing or not a list")?;
+    let points = j.get("points").ok_or("points is missing")?.list().ok_or("points must be a list")?;
     Ok(Request { digits, events: points.iter().enumerate().map(|(i, p)| event(p, i, digits)).collect::<Result<_, _>>()? })
 }
 

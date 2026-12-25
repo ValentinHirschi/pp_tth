@@ -72,6 +72,18 @@ pub fn full_virtual(
 /// Exit code of the program when an event was evaluated but does not have the digits asked for.
 pub const DIGITS_NOT_REACHED: u8 = oneloop_live::ask::NOT_REACHED as u8;
 
+/// All contributions of a request, with digits or without.
+pub const CONTRIBUTIONS: [&str; 8] = [
+    "full_virtual",
+    "one_loop_squared",
+    "light_squared_double_virtual",
+    "full_gluon_poles",
+    "two_loop_light_poles",
+    "born_and_poles",
+    "light_quark",
+    "two_loop_light_finite",
+];
+
 /// Whether a request is for `with_digits`: it asks for digits, or for a contribution that exists only there.
 pub fn wants_digits(request: &str) -> bool {
     oneloop_live::ask::is_mine(request) || quark_nl1::ask::is_mine(request)
@@ -102,8 +114,10 @@ pub fn with_digits(request: &str) -> Result<(String, bool), String> {
     if quark_nl1::ask::is_mine(request) {
         return two_loop_light_finite(request);
     }
-    if !Json::parse(request)?.get("contribution").is_some_and(|c| c.text().is_some()) {
-        return Err("digits needs a contribution: full_virtual, one_loop_squared, light_squared_double_virtual, full_gluon_poles, two_loop_light_poles, born_and_poles or light_quark".into());
+    let parsed = Json::parse(request)?;
+    let contribution = parsed.get("contribution").and_then(Json::text);
+    if !contribution.is_some_and(|c| CONTRIBUTIONS.contains(&c)) {
+        return Err(format!("digits needs a contribution, one of {}", CONTRIBUTIONS.join(", ")));
     }
     let mut refused = None;
     let (objects, code) = ask::run(request, None, false, |i, _, answer| {
@@ -117,4 +131,20 @@ pub fn with_digits(request: &str) -> Result<(String, bool), String> {
     let mut text = String::new();
     Json::List(objects).write(&mut text);
     Ok((text, code != ask::NOT_REACHED))
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use std::collections::BTreeSet;
+
+    #[test]
+    fn the_list_of_contributions_is_complete() {
+        let mut known: BTreeSet<&str> =
+            oneloop_live::digits::Contribution::ALL.iter().map(|c| c.name()).collect();
+        known.insert(quark_nl1::ask::CONTRIBUTION);
+        assert_eq!(known, CONTRIBUTIONS.into_iter().collect());
+        let e = with_digits(r#"{"digits":10,"contribution":"other"}"#).unwrap_err();
+        assert!(CONTRIBUTIONS.iter().all(|c| e.contains(c)), "{e}");
+    }
 }
