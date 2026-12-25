@@ -899,3 +899,11 @@ summary:before{flex-shrink:0}
 #underway .stored .explain{margin-bottom:8px}
 #underway .stored>div{display:flex;flex-direction:column}
 #underway .stored details:first-of-type{margin-top:auto}
+
+/* Compare the two graph inventories without giving them a common denominator. */
+.counts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.counts .stage{font-size:13px;column-gap:4px}
+@media screen and (max-width:440px),screen and (min-width:761px) and (max-width:950px){
+  .counts{gap:12px}
+  .counts .stage{grid-template-columns:1fr;gap:3px}
+}
