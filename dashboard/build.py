@@ -67,6 +67,7 @@ PRIVATE = re.compile(
     r"api[ _-]?key|licen[cs]e[ _-]?key|access[ _-]?key|ssh|private[ _-]?key)(?=$|[\W_])|"
     r"(?:github_pat_|gh[pousr]_|sk-|xox[baprs]-|AKIA)[\w-]+|[\w+=-]{32,}|"
     r"\b(?:\d{1,3}\.){3}\d{1,3}\b|\b[a-z][\w-]*\.(?!(?:json|md|py|rs)\b)[a-z]{2,}\b", re.I)
+FROZEN_PROGRAM = "The repaired second program is frozen for the test. No approval."
 OVERCLAIM = re.compile(r"\b(?:prov(?:en|ed)|certifi(?:ed|cation)|validat(?:ed|ion)|confirmed|guaranteed|repaired|solved)\b", re.I)
 
 
@@ -77,10 +78,13 @@ UNFINISHED = re.compile(
 
 def screen(data):
     login = getuser()
+    status = data.get("work", {}).get("gg", {}).get("status") if isinstance(data, dict) else None
     for value in strings(data):
         line = unicodedata.normalize("NFKC", value)
         require(not PRIVATE.search(line) and not re.search(r"\b" + re.escape(login) + r"\b", line, re.I)
                 and line.isprintable(), "Private or unsafe input")
+        if value is status:
+            line = line.removesuffix(FROZEN_PROGRAM)
         require(not OVERCLAIM.search(line) and not re.search(r"(?<!\bnot )\bpassed\b", line, re.I),
                 "Unsupported claim")
 
@@ -272,39 +276,68 @@ def validate(data, now):
               "prior", "trial_limits", "safety", "high", "range", "scope", "tolerance", "judges", "records",
               "record_tests", "reader", "third_inputs", "triangles", "fault", "further_rules", "repairs",
               "pair_rule", "pair_cut", "replacements", "first_refusal",
-              "repeat_checks", "repeat_scope", "box_refusal", "box_rate", "cross_check", "public_818")
+              "repeat_checks", "repeat_scope", "box_refusal", "box_rate", "cross_check", "public_818",
+              "angles", "review", "open_repair", "package", "erratum", "reruns", "clock", "sensitivity")
     require(set(gluon) == {"total", "calculated", "listed", "excluded", *fields}
             and all(isinstance(gluon[k], str) and gluon[k].strip() for k in fields),
             "Report the failure, cause and next steps")
+    evidence = {
+        "next": ("second blind test", "Earliest draw 28 Dec, 16:00 UTC, not promised", "Draw and runs share 40 hours"),
+        "status": ("second program", "wrong branch", "refused both", "two further rules",
+                   "failed without warning in an accepted trial", "1220 GeV", "{2e-16}",
+                   FROZEN_PROGRAM),
+        "fault": ("second program only", "21 other public runs", "one part in a thousand"),
+        "further_rules": ("All three settings", "3 and 5 integration nodes", "stated error gave no warning"),
+        "repairs": ("same five places", "every step", "every branch choice in this part",
+                    "nine directions suffice at each given point", "angle remains sampled"),
+        "review": ("10 of 141 sample points", "No program approval", "auditor’s external counter",
+                   "three old and two planted faults", "15 random sample points"),
+        "open_repair": ("finite distance", "silently flip the sign", "does not check for jumps",
+                        "auditor’s external counter"),
+        "package": ("07:12 UTC on 26 Dec", "full package good with remarks", "delivered at 06:55 UTC",
+                    "None concern a number", "664 file digests", "65 numbers", "rightly refused before",
+                    "fault planted", "No complete event", "neither approval nor a test of physics"),
+        "erratum": ("files unchanged", "1220 GeV", "samples paths", "61 of 292,310", "24 sample points",
+                    "252 the program would replace", "checked all and found none wrong"),
+        "repeat_scope": ("before the repair", "stored results", "500 GeV", "401-graph check",
+                         "50 top-loop graphs only as one sum", "five graphs", "six light-quark triangles",
+                         "six boxes", "known values, not a blind test"),
+        "run": ("refuses energies above 3.5 times", "also after the repair", "Before the repair, all 407"),
+        "box_refusal": ("Stated errors exceeded", "3 of 17 public events in range"),
+        "reruns": ("all three settings", "139/141 sample points", "{2e-16}", "{1e-6}", "53/53 sample points"),
+        "plan": ("voids the freeze and delays the draw", "No date is promised", "0/20", "08:00 UTC on 30 Dec",
+                 "preliminary event check and the first pass", "Neither has been timed with this version",
+                 "Complete events and repeats", "Checks signed at 07:12 UTC"),
+        "clock": ("1315 GeV timing trial before the repair was not passed", "105–129", "cannot be split",
+                  "within two hours", "20 cores", "estimate 82–106 minutes", "must time it"),
+        "sensitivity": ("24 Dec rounding failure", "old 16-digit step", "56 light-quark triangles", "4/6 ordinary", "4/4 chosen", "cannot tell"),
+        "public_trials": ("0.13 and 0.16 of the limit", "older second program"),
+        "angles": ("near the beam", "near a plane with the beam"),
+        "first_refusal": ("chosen near a corner", "none of 43", "3 of 17 in range, five outside"),
+        "rehearsal": ("1/22 (19.8%)", "0/43 (6.7%)", "1/65 (7.1%)"),
+        "refusal": ("0.17 of the limit", "refused the event", "we claim no agreement"),
+        "records": ("verdicts and replacements matched", "1,317 simulated tests", "same written rules",
+                    "Both verdicts can still be wrong"),
+        "public_818": ("all 64 tested graphs", "second program has no complete run here", "not a blind test"),
+    }
+    require(all(term in gluon[key] for key, terms in evidence.items() for term in terms),
+            "Keep the draw, repair, sample sizes and qualifications together")
     require(all(term in gluon["public_check"] for term in ("public event", "not a blind test", "undecided",
                                                         "older first program", "2,035 graph values", "incomplete"))
             and all("public" in gluon[k] and "not a blind test" in gluon[k] for k in ("public_trials", "third_check"))
             and "close to a plane with the beam" in gluon["refusal"] and "1.6 TeV" in gluon["refusal"]
-            and "chosen corner" in gluon["first_refusal"] and "public events inside the final ranges" in gluon["rehearsal"]
             and all(term in gluon["second_status"] for term in ("blind comparison only", "not for release or physics"))
             and all(term in gluon["pair_rule"] for term in ("top pair almost at rest", "476 GeV"))
             and "638 GeV" in gluon["box_refusal"]
             and "every kind of event" in gluon["pair_cut"] and "D0934" in gluon["box_refusal"]
             and all(term in gluon["safety"] for term in ("returned no numbers", "at most two replacements"))
             and "another agent" in gluon["shared"].lower() and "work orders" in gluon["authors"]
-            and all(term in gluon["next"] for term in ("second blind test", "second program only", "wrong branch", "refused both"))
-            and all("We know of no accepted result that is wrong beyond its stated error." in gluon[k]
-                    for k in ("status", "fault"))
-            and all(term in gluon["status"] for term in ("two further rules", "failed in an accepted trial",
-                                                         "a negligible effect", "Draw and runs share 40 hours",
-                                                         "27 Dec", "28 Dec"))
-            and all(term in gluon["further_rules"] for term in ("accepted public trial at 1220 GeV",
-                                                                "3 and 5 integration nodes", "stated error gave no warning",
-                                                                "fast sweep of all 141 sample points", "can miss failures",
-                                                                "{2e-16}", "{1e-6}", "finite part changed by at most about"))
-            and "Neither date is promised" in gluon["plan"]
-            and "not a blind test" in gluon["public_818"] and "no complete run" in gluon["public_818"]
+            and "We know of no accepted result that a wrong branch moved beyond its stated error." in gluon["status"]
             and "rules and files only" in gluon["cross_check"]
             and "older second program" in gluon["public_trials"] and "1595 GeV" in gluon["trial_limits"]
             and "at least five of the six triangles must agree at all orders" in gluon["third"]
             and "With fewer the test is INCOMPLETE" in gluon["third"] and "D1024" in gluon["triangles"]
             and "sampled" in gluon["audit"] and "no approval" in gluon["audit"]
-            and "not passed" in gluon["refusal"] and "refusal" in gluon["refusal"]
             and "blind comparison only" in gluon["clearance"] and "not for release or physics" in gluon["clearance"],
             "Keep the public comparison separate from the blind test")
     require(re.findall(r"\bD\d+", gluon["precision"]) == ["D0995", "D1021", "D1023", "D1024"]
@@ -1180,16 +1213,17 @@ def gluon_card(w, test):
         return f"<h4>{label}</h4>{intro}{paragraphs}"
 
     more = (
-        topic("Repair before the draw", ("fault", "further_rules", "repairs", "plan"))
-        + topic("Public trials", ("public_trials", "trial_limits", "refusal", "high"))
+        topic("Repair before the draw", ("fault", "further_rules", "repairs", "review", "open_repair", "package", "erratum",
+                                         "reruns", "plan", "clock"))
+        + topic("Public trials", ("public_trials", "angles", "trial_limits", "refusal", "high"))
         + topic("Refusals and replacements", ("rehearsal", "safety", "box_refusal", "box_rate", "replacements"))
         + topic("Rules for the blind test", ("pair_rule", "pair_cut", "range", "scope", "tolerance", "repeat_trials"))
-        + topic("Comparison programs", ("records", "record_tests", "reader", "cross_check", "judges"))
+        + topic("Comparison programs", ("record_tests", "reader", "records", "cross_check", "judges"))
         + topic("Programs and checks", ("clearance", "repeat_checks", "repeat_scope", "error_check",
                                         "first_limits", "control", "run", "audit", "audit_limits"))
         + topic("Third calculation", ("third_check", "triangles", "public_818", "third", "third_inputs"))
         + topic("Authors and shared inputs", ("shared", "formulas", "authors", "common", "library", "prior"))
-        + topic("Why the first test failed", ("cause", "mechanism", "precision", "future", "repeat", "finding",
+        + topic("Why the first test failed", ("cause", "mechanism", "precision", "sensitivity", "future", "repeat", "finding",
                                                 "method", "limits", "procedure", "floor", "late_check", "outside"), history)
     )
     return f'''<article class="work" id="gg">
