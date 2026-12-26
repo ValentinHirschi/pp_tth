@@ -67,7 +67,8 @@ PRIVATE = re.compile(
     r"api[ _-]?key|licen[cs]e[ _-]?key|access[ _-]?key|ssh|private[ _-]?key)(?=$|[\W_])|"
     r"(?:github_pat_|gh[pousr]_|sk-|xox[baprs]-|AKIA)[\w-]+|[\w+=-]{32,}|"
     r"\b(?:\d{1,3}\.){3}\d{1,3}\b|\b[a-z][\w-]*\.(?!(?:json|md|py|rs)\b)[a-z]{2,}\b", re.I)
-FROZEN_PROGRAM = "The repaired second program is frozen for the test. No approval."
+ERROR_LIMIT = ("The comparison above shows much smaller errors for all of them, "
+               "but the stated errors of the second values are no proven bounds.")
 OVERCLAIM = re.compile(r"\b(?:prov(?:en|ed)|certifi(?:ed|cation)|validat(?:ed|ion)|confirmed|guaranteed|repaired|solved)\b", re.I)
 
 
@@ -78,13 +79,14 @@ UNFINISHED = re.compile(
 
 def screen(data):
     login = getuser()
-    status = data.get("work", {}).get("gg", {}).get("status") if isinstance(data, dict) else None
+    quarks = data.get("no_light") if isinstance(data, dict) else None
+    screening = quarks.get("error_screen") if isinstance(quarks, dict) else None
     for value in strings(data):
         line = unicodedata.normalize("NFKC", value)
         require(not PRIVATE.search(line) and not re.search(r"\b" + re.escape(login) + r"\b", line, re.I)
                 and line.isprintable(), "Private or unsafe input")
-        if value is status:
-            line = line.removesuffix(FROZEN_PROGRAM)
+        if value is screening:
+            line = line.removesuffix(ERROR_LIMIT)
         require(not OVERCLAIM.search(line) and not re.search(r"(?<!\bnot )\bpassed\b", line, re.I),
                 "Unsupported claim")
 
@@ -275,49 +277,61 @@ def validate(data, now):
               "error_check", "third_check", "clearance", "authors", "common", "library", "formulas",
               "prior", "trial_limits", "safety", "high", "range", "scope", "tolerance", "judges", "records",
               "record_tests", "reader", "third_inputs", "triangles", "fault", "further_rules", "repairs",
-              "pair_rule", "pair_cut", "replacements", "first_refusal",
+              "pair_rule", "pair_cut", "replacements", "event", "timing", "comparison", "tables", "gate", "box_errors",
               "repeat_checks", "repeat_scope", "box_refusal", "box_rate", "cross_check", "public_818",
               "angles", "review", "open_repair", "package", "erratum", "reruns", "clock", "sensitivity")
     require(set(gluon) == {"total", "calculated", "listed", "excluded", *fields}
             and all(isinstance(gluon[k], str) and gluon[k].strip() for k in fields),
             "Report the failure, cause and next steps")
     evidence = {
-        "next": ("second blind test", "Earliest draw 28 Dec, 16:00 UTC, not promised", "Draw and runs share 40 hours"),
-        "status": ("second program", "wrong branch", "refused both", "two further rules",
-                   "failed without warning in an accepted trial", "1220 GeV", "{2e-16}",
-                   FROZEN_PROGRAM),
+        "next": ("second blind test", "Earliest draw 28 Dec, 16:00 UTC", "only if the 26-core timing trial succeeds"),
+        "status": ("Second program frozen", "no files change", "No approval", "delays the draw"),
+        "event": ("First complete event", "1315 GeV", "61 minutes on 20 cores", "407 graphs agree",
+                  "not a blind test", "understated error estimates"),
+        "timing": ("Timing limit missed", "Slowest known graph pair", "117 minutes estimated, 115 allowed"),
         "fault": ("second program only", "21 other public runs", "one part in a thousand"),
         "further_rules": ("All three settings", "3 and 5 integration nodes", "stated error gave no warning"),
         "repairs": ("same five places", "every step", "every branch choice in this part",
-                    "nine directions suffice at each given point", "angle remains sampled"),
-        "review": ("10 of 141 sample points", "No program approval", "auditor’s external counter",
-                   "three old and two planted faults", "15 random sample points"),
+                    "nine directions suffice", "angle remains sampled"),
+        "review": ("external counter", "4,567,277 paths", "423 sample points", "50-digit code",
+                   "all eight paths", "no complete event", "no proof", "three old faults and planted faults",
+                   "real integrand", "four points where the older version had failed", "constant replaced",
+                   "only the four points with disagreements", "three unanswered paths", "only the 50-digit check"),
         "open_repair": ("finite distance", "silently flip the sign", "does not check for jumps",
                         "auditor’s external counter"),
-        "package": ("07:12 UTC on 26 Dec", "full package good with remarks", "delivered at 06:55 UTC",
-                    "None concern a number", "664 file digests", "65 numbers", "rightly refused before",
-                    "fault planted", "No complete event", "neither approval nor a test of physics"),
-        "erratum": ("files unchanged", "1220 GeV", "samples paths", "61 of 292,310", "24 sample points",
-                    "252 the program would replace", "checked all and found none wrong"),
-        "repeat_scope": ("before the repair", "stored results", "500 GeV", "401-graph check",
-                         "50 top-loop graphs only as one sum", "five graphs", "six light-quark triangles",
-                         "six boxes", "known values, not a blind test"),
+        "package": ("07:12 UTC", "good with remarks", "No approval", "two larger planted shifts", "accepted a smaller"),
+        "erratum": ("1220 GeV", "without changing files", "135 points", "123 of 1,228,138",
+                    "34 the sum would take", "742 the sum would refuse", "found none wrong"),
+        "repeat_scope": ("500 GeV", "401 graphs", "50 top-loop graphs only as one sum", "five graphs",
+                         "six light-quark triangles", "frozen program’s six boxes", "not a blind test"),
+        "box_errors": ("three boxes", "1.4", "18 tables", "15/108", "seven events", "1.7",
+                       "{8.4e-8}", "{2e-7} of graph size", "25 public events was 0.32", "No fix before the test",
+                       "preset factor of 3", "summed stated errors", "second’s printed error", "1/42",
+                       "500, 912 and 1315 GeV", "All printed numbers", "added cut-off"),
+        "comparison": ("2,299 rows", "580 additional rows", "9.6%", "63%", "limit for stated errors",
+                       "half the limit for differences"),
         "run": ("refuses energies above 3.5 times", "also after the repair", "Before the repair, all 407"),
-        "box_refusal": ("Stated errors exceeded", "3 of 17 public events in range"),
-        "reruns": ("all three settings", "139/141 sample points", "{2e-16}", "{1e-6}", "53/53 sample points"),
-        "plan": ("voids the freeze and delays the draw", "No date is promised", "0/20", "08:00 UTC on 30 Dec",
-                 "preliminary event check and the first pass", "Neither has been timed with this version",
-                 "Complete events and repeats", "Checks signed at 07:12 UTC"),
-        "clock": ("1315 GeV timing trial before the repair was not passed", "105–129", "cannot be split",
-                  "within two hours", "20 cores", "estimate 82–106 minutes", "must time it"),
+        "box_refusal": ("The limit for stated errors is exceeded", "3 of 17 public events in range", "2.9%", "2.5%"),
+        "reruns": ("all three settings", "16 public events", "{2e-16}", "{1e-6}", "more wrong branch choices"),
+        "tables": ("67% of the limit for stated errors", "{2e-16} sample-point bound", "{1e-16}", "1396 GeV", "{1e-7}", "Only the first setting"),
+        "plan": ("No date is promised", "Draw and runs share 40 hours", "0/20", "08:00 UTC on 30 Dec"),
+        "clock": ("four timing limits", "cannot be split", "within two hours", "60.0 minutes", "idle time",
+                  "90 and 114.8", "105 and 115", "117 minutes against 115", "Today’s 26-core trial at 1263 GeV",
+                  "Failure delays the draw"),
+        "gate": ("two cores", "15.5, 20.5 and 35.5 minutes", "1,807, 2,360 and 4,166 CPU seconds",
+                 "26 processes instead of 13", "letter for letter"),
+        "cross_check": ("717 simulated tests", "identical verdicts"),
         "sensitivity": ("24 Dec rounding failure", "old 16-digit step", "56 light-quark triangles", "4/6 ordinary", "4/4 chosen", "cannot tell"),
-        "public_trials": ("0.13 and 0.16 of the limit", "older second program"),
+        "public_trials": ("0.13 and 0.16 at 1382 and 1409 GeV", "older second program"),
         "angles": ("near the beam", "near a plane with the beam"),
-        "first_refusal": ("chosen near a corner", "none of 43", "3 of 17 in range, five outside"),
         "rehearsal": ("1/22 (19.8%)", "0/43 (6.7%)", "1/65 (7.1%)"),
-        "refusal": ("0.17 of the limit", "refused the event", "we claim no agreement"),
+        "refusal": ("0.17 of the limit for differences", "refused the event", "we claim no agreement"),
         "records": ("verdicts and replacements matched", "1,317 simulated tests", "same written rules",
-                    "Both verdicts can still be wrong"),
+                    "We aligned them in simulations", "Both verdicts can still be wrong"),
+        "reader": ("including the late run", "INCOMPLETE"),
+        "judges": ("Earlier comparison code accepted", "Both programs now reject",
+                   "59 of 66 planted faults in earlier comparison code"),
+        "repeat_checks": ("Before the branch fault came to light", "near the beam in the first program"),
         "public_818": ("all 64 tested graphs", "second program has no complete run here", "not a blind test"),
     }
     require(all(term in gluon[key] for key, terms in evidence.items() for term in terms),
@@ -326,13 +340,13 @@ def validate(data, now):
                                                         "older first program", "2,035 graph values", "incomplete"))
             and all("public" in gluon[k] and "not a blind test" in gluon[k] for k in ("public_trials", "third_check"))
             and "close to a plane with the beam" in gluon["refusal"] and "1.6 TeV" in gluon["refusal"]
-            and all(term in gluon["second_status"] for term in ("blind comparison only", "not for release or physics"))
+            and all(term in gluon["second_status"] for term in ("ten events only", "Shared errors", "16-digit accuracy"))
             and all(term in gluon["pair_rule"] for term in ("top pair almost at rest", "476 GeV"))
             and "638 GeV" in gluon["box_refusal"]
             and "every kind of event" in gluon["pair_cut"] and "D0934" in gluon["box_refusal"]
             and all(term in gluon["safety"] for term in ("returned no numbers", "at most two replacements"))
             and "another agent" in gluon["shared"].lower() and "work orders" in gluon["authors"]
-            and "We know of no accepted result that a wrong branch moved beyond its stated error." in gluon["status"]
+            and "We know of no accepted result that a wrong branch moved beyond its stated error." in gluon["reruns"]
             and "rules and files only" in gluon["cross_check"]
             and "older second program" in gluon["public_trials"] and "1595 GeV" in gluon["trial_limits"]
             and "at least five of the six triangles must agree at all orders" in gluon["third"]
@@ -395,6 +409,8 @@ def validate(data, now):
                   "alternatives", "nine", "audit_limits", "ratio_detail", "missing_graphs",
                   "count_review", "blind_rule", "shared_algebra", "blind_limits", "sign_check", "count_rule", "count_method",
                   "count_now", "count_audit", "sealed", "rerun_detail", "new_checks",
+                  "pole_news", "pole_result", "event_gap", "new_groups", "integral_progress", "correction_scope", "repeat_review", "repeat_history", "error_growth",
+                  "repeat_reason", "error_screen",
                   "rechecks", "affected", "first_review", "integral_trial", "integral_limits", "integral_summary", "top_next", "leading_summary", "leading_gap", "leading_plan", "open_status", "open_gap")
     require(all(isinstance(stored_work.get(k), str) and stored_work[k].strip() for k in statements)
             and all(isinstance(stored_work.get(k), list) and stored_work[k]
@@ -405,6 +421,25 @@ def validate(data, now):
                 for k in ("open_gap", "sum_plan")) and "no bound on its error" in stored_work["sum_plan"]
             and "any disagreement keeps the sum closed" in stored_work["open_gap"],
             "Keep the second-value threshold and the unchecked-size warning together")
+    for key, required in {
+        "pole_news": ("12 poles", "three finite infrared subtractions", "24 digits", "finite two-loop part untested"),
+        "pole_result": ("{N2}", "{N0}", "{Nm2}", "16 CPU seconds", "same published infrared constants",
+                        "two smaller powers", "compare our graph sums", "no finite two-loop part"),
+        "event_gap": ("61 graphs", "35 products", "26 insertions", "last two families"),
+        "new_groups": ("twelve more groups", "693 GeV", "{1e-22}", "{1e-18}", "{3e-24}", "{8e-28}",
+                       "cannot fail", "17 of 34", "four graphs", "{2e-17}", "only integrals"),
+        "integral_progress": ("275 of 453", "185", "23 still untested", "12 insertions", "other 155", "no graph values"),
+        "correction_scope": ("Correction", "26 of 74", "Only five", "other 21", "inner part", "within the old stated errors"),
+        "repeat_review": ("outer part", "no second reader", "32 of 74 sets", "11 of 39 sets"),
+        "repeat_reason": ("162 graphs", "151 have first values", "{1e-11}", "{7e-12}", "{6e-12}",
+                          "More repeats would add nothing", "cannot detect shared errors", "Eleven graphs"),
+        "error_screen": ("only 6 of 75 sets", "16 are not covered", "13 are open and 40 undecidable", ERROR_LIMIT),
+        "schedule": ("Its eight repeats ended", "Checks can still fail", "No date"),
+        "open_status": ("all 11 values sealed", "none compared", "Repeats ended at 32 of 74 sets"),
+        "error_growth": ("D237, D248, D336 and D342", "second path from the start", "Both agree far below",
+                         "stated errors may change", "{1e-6}"),
+    }.items():
+        require(all(term in stored_work[key] for term in required), f"Check scope of {key}")
     validate_progress(stored_work)
     survey = stored_work["survey"]
     totals = [survey["total"], stored_work["qqbar"]["open"], stored_work["gg"]["open"]]
@@ -1213,11 +1248,12 @@ def gluon_card(w, test):
         return f"<h4>{label}</h4>{intro}{paragraphs}"
 
     more = (
-        topic("Repair before the draw", ("fault", "further_rules", "repairs", "review", "open_repair", "package", "erratum",
-                                         "reruns", "plan", "clock"))
+        topic("First complete event and timing", ("comparison", "clock", "gate", "plan"))
+        + topic("Branch choices and audit", ("fault", "further_rules", "repairs", "review", "open_repair", "package", "erratum",
+                                         "reruns", "tables", "box_errors"))
         + topic("Public trials", ("public_trials", "angles", "trial_limits", "refusal", "high"))
         + topic("Refusals and replacements", ("rehearsal", "safety", "box_refusal", "box_rate", "replacements"))
-        + topic("Rules for the blind test", ("pair_rule", "pair_cut", "range", "scope", "tolerance", "repeat_trials"))
+        + topic("Rules for the blind test", ("second_status", "pair_rule", "pair_cut", "range", "scope", "tolerance", "repeat_trials"))
         + topic("Comparison programs", ("record_tests", "reader", "records", "cross_check", "judges"))
         + topic("Programs and checks", ("clearance", "repeat_checks", "repeat_scope", "error_check",
                                         "first_limits", "control", "run", "audit", "audit_limits"))
@@ -1232,8 +1268,8 @@ def gluon_card(w, test):
       <p><strong class="verdict">{test["verdict"]} · 24 Dec · {test["failed"]}/{test["events"]} events failed, {test["untested"]} untested. No gluon result or public call.</strong></p>
       <p>{words(w["next"])}</p>
       <p>{words(w["status"])}</p>
-      <p>{words(w["first_refusal"])}</p>
-      <p>{words(w["second_status"])}</p></div>
+      <p>{words(w["event"])}</p>
+      <p class="verdict">{words(w["timing"])}</p></div>
       {details("Blind test, trials and limits", more)}</article>'''
 
 
@@ -1332,6 +1368,7 @@ def stored(d):
       <p>{words(d["check_summary"], comparison)}</p></div>
       <div class="counts">{first}{second}</div>
       <div class="explain">
+      <p>{words(d["pole_news"])}</p>
       <p class="verdict">{words(d["open_status"])}</p>
       <p>{words(d["check_result"])}</p>
       <p>{words(d["integral_summary"])}</p>
@@ -1343,7 +1380,12 @@ def stored(d):
       <p><strong>No first value</strong> {words(d["loop_test"])}</p>
       <p>{words(d["next_runs"])}</p><p>{words(d["last_three"])}</p>
       <p><strong>Second calculation</strong> {words(d["rechecks"])}</p>
-      <p>{words(d["affected"])}</p>
+      <p class="verdict">{words(d["correction_scope"])}</p>
+      <p>{words(d["repeat_review"])}</p>
+      <p>{words(d["affected"])}</p><p>{words(d["repeat_history"])}</p>
+      <p>{words(d["error_growth"])}</p>
+      <p>{words(d["repeat_reason"])}</p>
+      <p>{words(d["error_screen"])}</p>
       <p><strong>First calculation</strong> {words(d["first_review"])}</p>
       <p><strong>Direct check</strong> {words(d["integral_trial"])}</p>
       <p>{words(d["integral_limits"])}</p>
@@ -1364,6 +1406,9 @@ def stored(d):
       <p>{words(d["zero_lists"])}</p><p>{words(d["mass_check"])}</p>
       <p>{words(d["integrands"])}</p>
       <p>{words(d["sum_plan"])}</p>
+      <p><strong>Poles at new events</strong> {words(d["pole_result"])}</p>
+      <p>{words(d["new_groups"])}</p><p>{words(d["integral_progress"])}</p>
+      <p><strong>Still missing</strong> {words(d["event_gap"])}</p>
       <p><strong>Cost estimate for new events</strong> {words(d["estimate"])}</p>
       <p>{words(d["transport"])}</p>
       <p>{words(d["prediction"])} {lower} <strong>{words(d["pole_limit"])}</strong></p>
@@ -1421,7 +1466,7 @@ def highlights(data, stamp):
 
 def logbook(data, stamp):
     events = sorted(data["log"], key=sort_time, reverse=True)
-    visible = [e for e in events if not e.get("folded") and recent(e, stamp)][:3]
+    visible = [e for e in events if not e.get("folded") and recent(e, stamp)][:5]
     current, older = defaultdict(list), defaultdict(list)
     for e in events:
         if e in visible:
