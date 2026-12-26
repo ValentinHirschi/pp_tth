@@ -912,3 +912,16 @@ summary:before{flex-shrink:0}
   .counts{gap:12px}
   .counts .stage{grid-template-columns:1fr;gap:3px}
 }
+
+/* Keep the forecast label beside its time even when the detail wraps. */
+.event-cost{
+  display:grid;
+  grid-template-columns:max-content minmax(0,1fr);
+  gap:4px 12px;
+  margin:10px 0;
+  padding:8px 0;
+  border-block:1px solid var(--edge);
+  font-variant-numeric:tabular-nums;
+}
+.event-cost dt{font-weight:620}
+.event-cost dd{margin:0}
