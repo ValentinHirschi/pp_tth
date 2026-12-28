@@ -54,14 +54,46 @@ class Report(unittest.TestCase):
     def test_timing_pairs_keep_both_labels(self):
         page = build.render(self.data, self.perf)
         rows = page.split('class="plot"')[1].split("</figure>")[0].split('class="reading ')[1:]
-        self.assertEqual(len(rows), 20)
-        for i in range(0, len(rows), 2):
+        self.assertEqual(len(rows), 18)
+        for i in range(2, len(rows), 2):
             fresh, loaded = rows[i:i + 2]
             self.assertIn('role="cell">Fresh', fresh)
             self.assertIn('role="cell">Loaded', loaded)
             for key in ("series", "channel"):
                 label = fresh.split(f'id="{key}-{i}"><span>')[1].split("</span></div>")[0]
                 self.assertIn(f'aria-labelledby="{key}-{i}"><span>{label}</span></div>', loaded)
+
+    def test_every_visible_timing_has_a_target_and_three_named_times(self):
+        chart = build.render(self.data, self.perf).split('<figure class="chart">')[1].split("<details")[0]
+        self.assertIn('role="columnheader">Target</span>', chart)
+        rows = chart.split('class="reading ')[1:]
+        expected = ["7 digits (default)", "16 digits"] + ["default"] * 4 + ["15–16 digits"] * 4 + ["default"] * 8
+        for row, goal in zip(rows, expected, strict=True):
+            self.assertIn(f'<div class="goal" role="cell">{goal}</div>', row)
+            self.assertEqual(re.findall(r'data-label="([^"]+)"', row), ["Median", "95% below", "Slowest"])
+        for label in ("Median", "95% below", "Slowest"):
+            self.assertIn(f'</b>{label}</span>', chart.split('class="ruler"')[1].split('class="reading ')[0])
+        for phrase in ("Fresh</strong> starts a process per event.", "Loaded</strong> keeps the library in memory.",
+                       build.words("Both cost the same for quark {n1}. Only machine load varied.")):
+            self.assertIn(phrase, chart.split('class="plot"')[0])
+
+    def test_only_matched_quark_calls_are_folded(self):
+        rows = build.measurements(self.data, self.perf)
+        amps = build.validate(self.data, self.as_of)
+        panel = build.chart(rows, amps, self.data)
+        closed, folded = panel.split("<details", 1)
+        self.assertEqual(closed.count(build.words("Two loops · {n1}")), 2)
+        for row in rows[:4]:
+            values = [build.duration(row[k]) for k in ("median", "p95", "max")]
+            if row["call"].startswith("Fresh"):
+                for value in values:
+                    self.assertIn(f'aria-label="{value}"', closed)
+            else:
+                self.assertIn(" / ".join(values), folded)
+                self.assertNotIn(f'aria-label="{values[0]}"', closed)
+        single = build.chart([rows[1]], amps, self.data).split("<details")[0]
+        self.assertIn('aria-label="3.58 s"', single)
+        self.assertNotIn("Both cost the same", single)
 
     def test_targets(self):
         links = Links()
@@ -204,8 +236,9 @@ class Report(unittest.TestCase):
         self.assertIn("all four ’t Hooft–Veltman (HV) two-loop poles by default", intro)
         self.assertNotIn("median", intro)
         self.assertNotIn("{pole_time}", page)
-        self.assertIn("One-core timings from momenta to result. Fresh includes startup.", page)
-        self.assertIn("Loaded excludes setup.", page.split("Benchmark details")[1])
+        self.assertIn("One-core CPU time", page)
+        self.assertIn("From momenta to result. Fresh includes startup.", page)
+        self.assertIn("Loaded excludes one-time setup.", page.split("Benchmark details")[1])
         self.assertIn("2.55", page.split("<figure")[1].split("</figure>")[0])
 
     def test_timing_selection_and_statistics(self):
@@ -213,7 +246,7 @@ class Report(unittest.TestCase):
         chart = page.split("<figure")[1].split("</figure>")[0]
         records = build.measurements(self.data, self.perf)
         self.assertEqual(len(records), 20)
-        self.assertEqual(chart.count('class="reading '), 20)
+        self.assertEqual(chart.count('class="reading '), 18)
         self.assertEqual(page.split('class="wall"')[1].split("</table>")[0].count('<th scope="row">'), 20)
         self.assertEqual(build.measurements(self.data, dict(self.perf, rows=self.perf["rows"][::-1])), records)
         expected = [
@@ -257,7 +290,8 @@ class Report(unittest.TestCase):
         chart = build.chart(rows, amps, self.data)
         self.assertIn('data-units="row"', chart)
         readings = chart.split('<div class="reading ')[1:]
-        for i, (markup, row) in enumerate(zip(readings, rows, strict=True)):
+        shown = [rows[0], rows[2], *rows[4:]]
+        for i, (markup, row) in enumerate(zip(readings, shown, strict=True)):
             for key in ("median", "p95", "max"):
                 self.assertIn('aria-label="' + build.duration(row[key]) + '"', markup)
             self.assertIn('class="unit" role="cell">' + build.duration(row["median"]).split()[-1], markup)
@@ -294,7 +328,7 @@ class Report(unittest.TestCase):
                        "Helicity sums can partly hide the loss", "24 Dec", "Fresh", "Loaded"):
             self.assertIn(phrase, chart)
         self.assertIn("all four ’t Hooft–Veltman (HV) two-loop poles by default", html)
-        self.assertIn('id="series-14"><span>Two-loop poles · ' + build.TERMS["n1"], chart)
+        self.assertIn('id="series-12"><span>Two-loop poles · ' + build.TERMS["n1"], chart)
         warning = chart.split("<strong>Precision fix</strong>")[1].split("</p>")[0]
         self.assertIn(build.words("Born and poles, {n2} and two-loop poles"), warning)
         self.assertIn("silently lost digits", warning)
@@ -335,7 +369,8 @@ class Report(unittest.TestCase):
         page = build.render(self.data, self.perf)
         label = self.as_of.strftime("%d %b %Y · %H:%M UTC")
         self.assertIn(f'Updated <time id="as-of" datetime="{self.data["as_of"]}">{label}</time>', page)
-        self.assertIn(build.words("For quark {n1}, we timed 40 events at default precision and 10 events at 16 digits"), page)
+        self.assertIn("7 digits (default)</strong> 40 events", page)
+        self.assertIn("16 digits</strong> 10 events", page)
         self.assertNotIn("Quark test events", page)
         self.assertIn("Stated errors are relative estimates (median and maximum), not bounds.", page)
         for duplicate in ("Median times per calculation", "MB shows peak RAM", "“Both” in one call.", "No preparation."):
@@ -353,7 +388,10 @@ class Report(unittest.TestCase):
         self.assertEqual("package under audit" in chart, not self.data["quark_released"])
         self.assertNotIn("internal use only", chart)
         note = chart.split("Benchmark details")[1].split("</p>")[0]
-        self.assertIn("Server load explains the Fresh–Loaded gap (startup &lt; 0.1 s)", note)
+        self.assertIn("Only machine load explains the shorter times.", note)
+        self.assertIn("Startup and loading took less than 0.1 s.", note)
+        self.assertIn("Both calls give the same result at the same accuracy.", note)
+        self.assertIn("Loaded excludes 0.014 s to load the library once.", chart)
         self.assertGreater(chart.index(note), chart.index('class="plot"'))
         for r in rows:
             self.assertEqual(r["source"]["refused"], 0)
@@ -440,8 +478,8 @@ class Report(unittest.TestCase):
                     self.assertEqual(data, original)
                     works, research = page.split('<section id="underway">')
                     chart = works.split("<figure")[1].split("</figure>")[0]
-                    self.assertEqual(chart.count('class="reading released'), 20 if released else 16)
-                    self.assertEqual(chart.count('class="reading testing'), 0 if released else 4)
+                    self.assertEqual(chart.count('class="reading released'), 18 if released else 16)
+                    self.assertEqual(chart.count('class="reading testing'), 0 if released else 2)
                     self.assertEqual("Under test" in chart, not released)
                     self.assertEqual('id="qqbar"' in works, released)
                     self.assertEqual('id="qqbar"' in research, not released)
@@ -600,7 +638,7 @@ class Report(unittest.TestCase):
             self.assertNotIn(text, page)
             self.assertNotIn(text, (build.ROOT / "status.json").read_text())
         self.assertEqual(page.count("Poles miss finite errors and missing graphs"), 1)
-        self.assertEqual(page.count("Server load explains"), 1)
+        self.assertEqual(page.count("Only machine load explains the shorter times."), 1)
         self.assertIn("Two assemblies of the same 214 values", page)
         self.assertEqual(self.data["no_light"]["all_colours"]["total"], 126)
 
@@ -1702,12 +1740,12 @@ class Report(unittest.TestCase):
         self.assertLess(build.entry_time(morning), build.entry_time(early))
         log = build.logbook(self.data, self.as_of)
         visible, other = log.split("<details")
-        self.assertEqual(visible.count("<li>"), 2)
+        self.assertEqual(visible.count("<li>"), 1)
         for group in (*visible.split("<h4>")[1:], other.split(">24 Dec 2026</h4>")[1].split(">23 Dec")[0]):
             times = [e.split("</time>")[0] for e in group.split("<time>")[1:]]
             self.assertEqual(times, sorted(times, reverse=True))
-        for t in ("12:00", "22:43"):
-            self.assertIn(">" + t + "<", visible)
+        self.assertIn(">12:00<", visible)
+        self.assertIn(">22:43<", other)
         for phrase in ("Two-loop poles released", "D472 repeated", "Gluon rehearsal complete",
                        "210 nonzero leading-colour graphs", "D169 and D293 corrected",
                        "18:02</time>", "10:07</time>", "09:46</time>", "stricter test failed",
@@ -1774,7 +1812,7 @@ class Report(unittest.TestCase):
         self.assertIn("02:41</time><span>At 500 GeV, 111 of 126 new graphs had first values.", log)
         self.assertIn("05:28</time><span>All 40 blind quark repeats agreed.", log)
         self.assertEqual([v.split("</time>")[0] for v in visible.split("<time>")[1:]],
-                         ["12:00", "22:43"])
+                         ["12:00"])
         other = log.split("<details")[1]
         self.assertIn("03:35</time><span>Quarks without closed loops · 442/453 graphs with two agreeing values, previously 431.", other)
         self.assertIn("02:27</time><span>Second gluon program · wrong logarithm branch at one sample point.", other)
@@ -1798,8 +1836,8 @@ class Report(unittest.TestCase):
         self.assertIn("12:53</time><span>Correction after a full check: "
                       "for nine of the 390 second values no blind calculation was on record.", other)
         self.assertIn("10:14</time><span>Correction: 357/453 second values by our own rule, not 396.", other)
-        self.assertEqual([v.split("</time>")[0] for v in other.split("<time>")[1:116]],
-                         ["16:15", "16:10", "15:50", "09:15", "23:21", "23:20", "22:28", "22:20", "22:02", "21:56", "21:32",
+        self.assertEqual([v.split("</time>")[0] for v in other.split("<time>")[1:118]],
+                         ["11:10", "16:15", "16:10", "15:50", "09:15", "23:21", "23:20", "22:43", "22:28", "22:20", "22:02", "21:56", "21:32",
                           "19:55", "18:00", "17:58", "17:12", "16:58", "16:55", "16:44", "16:26", "16:25", "16:12", "16:06", "15:56", "15:47", "13:19", "13:07", "12:51", "12:50", "12:33", "12:31", "12:14", "12:03", "11:43", "11:41", "11:12",
                           "10:51", "10:47", "10:36", "10:32", "10:10", "09:56", "09:48", "09:45", "09:26", "08:45", "08:43", "08:40", "08:38", "07:12", "06:55", "06:55", "06:33", "06:26", "06:11", "05:34", "05:28", "05:10", "05:02", "04:48", "04:42", "04:08", "03:47", "03:35", "02:43",
                           "02:27", "01:43", "01:04", "23:57", "23:36", "23:12", "22:35", "22:03", "22:01",
@@ -1904,8 +1942,9 @@ class Report(unittest.TestCase):
         self.assertGreaterEqual(self.as_of, build.instant("2026-12-26T06:34Z"))
         visible, folded = page.split('id="log">')[1].split("<details")
         self.assertIn("Last 24 hours", visible)
-        self.assertEqual(visible.count('aria-label="Last 24 hours"'), 2)
-        self.assertIn("26 Dec 2026", visible)
+        self.assertEqual(visible.count('aria-label="Last 24 hours"'), 1)
+        self.assertIn("27 Dec 2026", visible)
+        self.assertIn("26 Dec 2026", folded)
         self.assertNotIn("25 Dec 2026", visible)
         self.assertNotIn("<time>03:32</time>", folded)
         for clock, line in (("03:47", "Two further rules"), ("02:43", "A newcomer scored 30 tests by hand"),
@@ -2677,7 +2716,7 @@ class Report(unittest.TestCase):
         self.assertIn("<dt>Transport</dt><dd>971 CPU s instead of 42,100", block)
         self.assertIn("<dt>Status</dt><dd>No full-event run. Last 11 graphs and the finite sum missing", block)
         for term in ("one new event", "442 graphs, 500 to 693 GeV", "One run on a shared machine",
-                     "251 s elapsed on four cores", "Unreleased", "Audit on HOLD", "second audit follows"):
+                     "251 s elapsed on four cores", "Unreleased", "An audit put it on hold", "second audit follows"):
             self.assertIn(term, block)
         self.assertNotIn("1,710 CPU s", build.render(self.data, self.perf).split('id="underway"')[0])
         for text in (fold, (build.ROOT / "DATA.md").read_text()):
@@ -2686,7 +2725,7 @@ class Report(unittest.TestCase):
                          "3 × 10¹²", "median 100", "36–37 starting digits", "unavailable at 693 GeV"):
                 self.assertIn(term, text)
         for key, term in (("today", "442"), ("today", "four separate runs"), ("missing_runtime", "No full-event run"),
-                          ("missing_runtime", "Audit on HOLD"), ("transport_time", "shared machine"),
+                          ("missing_runtime", "An audit put it on hold"), ("transport_time", "shared machine"),
                           ("missing_runtime", "11 graphs"), ("missing_runtime", "second audit"),
                           ("cost_parts", "new cost unknown"), ("growth", "36–37")):
             self.refuses(("no_light", key), q[key].replace(term, ""))
@@ -2726,8 +2765,9 @@ class Report(unittest.TestCase):
 
     def test_latest_rehearsal_log_and_superseded_claims(self):
         visible, older = build.logbook(self.data, self.as_of).split("<details")
-        for phrase in ("12:00", "22:43", "D556 in final checks", "Transport audit · HOLD"):
+        for phrase in ("12:00", "D556 in final checks"):
             self.assertIn(phrase, visible)
+        self.assertIn("22:43</time><span>Transport audit · HOLD", older)
         for phrase in ("17:12", "16:58", "47/47 repeats agreed then", "after missing the indirect check", "11 times faster",
                        "16:55", "16:44", "16:26", "16:25", "16:12", "16:06", "15:56", "15:47", "In 73 cases the first two calculations",
                        "third uses its own and agrees"):
@@ -2891,11 +2931,27 @@ class Report(unittest.TestCase):
             self.assertIn(phrase, detail)
             self.refuses(("work", "gg", key), gg[key].replace(phrase, ""))
 
+    def test_timing_update_retains_headlines_but_advances_log(self):
+        update = self.data["log"][0]
+        self.assertEqual(build.entry_time(update), self.as_of)
+        self.assertEqual(update["text"], "Timing table · accuracy of every row stated.")
+        self.assertTrue(update["folded"])
+        page = build.render(self.data, self.perf)
+        self.assertEqual(page.count("An audit put it on hold."), 2)
+        self.assertIn("An audit put it on hold.", (build.ROOT / "DATA.md").read_text())
+        visible, folded = page.split("Other entries")
+        self.assertNotIn(update["text"], visible)
+        self.assertIn(update["text"], folded)
+        self.refuses(("log", 0, "highlights_as_of"), "2026-12-29T12:00:00Z")
+        self.data["as_of"] = "2026-12-28T11:11:00Z"
+        later = build.render(self.data, self.perf, now=self.as_of + timedelta(minutes=1))
+        self.assertNotIn("transport fell", later.split("</aside>")[0])
+
     def test_december_27_corrections_stay_folded(self):
-        entries = self.data["log"][:2]
+        entries = self.data["log"][1:3]
         self.assertEqual([(i["date"], i["time"], i["folded"]) for i in entries],
                          [("2026-12-27", "16:15", True), ("2026-12-27", "16:10", True)])
-        self.assertEqual(self.data["as_of"], "2026-12-27T16:20:00Z")
+        self.assertEqual(self.data["log"][0]["highlights_as_of"], "2026-12-27T16:20:00Z")
         card, fold = build.logbook(self.data, self.as_of).split("<details", 1)
         for phrase in ("Gluons · two checking programs corrected before the freeze.",
                        "Quarks · stricter error rule for fitted lines. No sealed number changed."):

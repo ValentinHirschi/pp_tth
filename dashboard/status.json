@@ -1,5 +1,5 @@
 {
-  "as_of": "2026-12-27T16:20:00Z",
+  "as_of": "2026-12-28T11:10:00Z",
   "quark_released": true,
   "gluon_test": {
     "verdict": "FAIL",
@@ -706,7 +706,7 @@
     "dry_run": "15:47 UTC · Two independently written programs recovered a known sum with invented inputs only. 20 commands, both checks required. Planted faults · 28, then 47. Nothing detects the same wrong finite part in both calculations of a graph, so agreeing sums are no proof. Both checks also passed faults that preserve the total, a stated error 1000 times too small, a finite part wrong by {5e-7} of its graph and a wrong event in a file header.",
     "equations": "RustRed, independent of the generators, matched 13,121 reduction rows across four groups and detected all 108,556 planted changes. One point modulo one prime tests only the equations.",
     "today": "1,710 CPU s, sum of four separate runs · one new event, 442 graphs, 500 to 693 GeV.",
-    "missing_runtime": "No full-event run. Last 11 graphs and the finite sum missing. Unreleased. Audit on HOLD, second audit follows.",
+    "missing_runtime": "No full-event run. Last 11 graphs and the finite sum missing. Unreleased. An audit put it on hold. A second audit follows.",
     "growth": "Starts support about six digits. We refuse requests for 16 digits. No all-colour finite call. Integral checks do not test coefficients, numerators or any finite sum. Starting errors grew up to 3 × 10¹² in a 296-integral group (median 100). For {1e-24} we need 36–37 starting digits, unavailable at 693 GeV.",
     "transport_time": "971 CPU s instead of 42,100 CPU s, about 43× faster. One run on a shared machine, 251 s elapsed on four cores.",
     "transport_audit": "26 Dec, 22:43 UTC · Independent audit · HOLD. Seven ways to understate errors, four aborts or silent acceptances, two wrong refusals. Author reports seven interim fixes. In 28,850 random cases with known solutions, no claimed success was wrong. One understated error remains where the program reported failure. The auditor’s 13 tests await a rerun.",
@@ -741,6 +741,13 @@
     }
   },
   "log": [
+    {
+      "date": "2026-12-28",
+      "time": "11:10",
+      "text": "Timing table · accuracy of every row stated.",
+      "folded": true,
+      "highlights_as_of": "2026-12-27T16:20:00Z"
+    },
     {
       "date": "2026-12-27",
       "time": "16:15",
@@ -816,7 +823,7 @@
       "time": "21:56",
       "text": "Quarks · 20,228 integrals transported from 500 to 693 GeV in 971 CPU s.",
       "folded": true,
-      "highlight": "Quarks without closed loops · transport fell from 42,100 to 971 CPU s. Unreleased, audit on hold.",
+      "highlight": "Quarks without closed loops · transport fell from 42,100 to 971 CPU s. Unreleased. An audit put it on hold.",
       "priority": 1
     },
     {

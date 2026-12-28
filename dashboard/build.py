@@ -514,7 +514,7 @@ def validate(data, now):
         "today": ("1,710 CPU s, sum of four separate runs", "one new event", "442 graphs", "500 to 693 GeV"),
         "transport_time": ("971 CPU s instead of 42,100", "One run on a shared machine", "251 s elapsed on four cores"),
         "missing_runtime": ("No full-event run", "Last 11 graphs and the finite sum missing", "Unreleased",
-                            "Audit on HOLD", "second audit follows"),
+                            "An audit put it on hold", "second audit follows"),
         "transport_audit": ("22:43 UTC", "Independent audit", "HOLD", "Seven ways to understate errors",
                             "four aborts or silent acceptances", "two wrong refusals", "seven interim fixes",
                             "28,850 random cases", "One understated error remains", "13 tests await a rerun"),
@@ -970,11 +970,25 @@ def plot(row, lo, hi):
     return f'<span class="track{tight}" aria-hidden="true">{marks}</span>'
 
 
+def timing_goal(row):
+    setting = row.get("source", row).get("setting", "default")
+    if row.get("scope"):
+        # Historical gluon flags select the poles, not numerical precision.
+        return "default"
+    if setting == "digits=16":
+        return "16 digits"
+    if setting != "default":
+        return setting
+    return {"one_loop": "15–16 digits", "quark_nl1": "7 digits (default)"}.get(row["id"], "default")
+
+
 def call_scope(rows):
     kinds = {r["call"].split(" · ")[0] for r in rows}
-    lines = ["One-core timings from momenta to result."]
+    lines = []
     if "Fresh" in kinds:
-        lines.append("Fresh includes startup.")
+        lines.append("<strong>Fresh</strong> starts a process per event.")
+    if "Loaded" in kinds:
+        lines.append("<strong>Loaded</strong> keeps the library in memory.")
     if "Library" in kinds:
         lines.append("Library excludes setup.")
     return " ".join(lines)
@@ -1006,11 +1020,19 @@ def reading_label(row, amps):
 
 
 def chart(rows, amps, data):
-    lo, hi = scale(rows)
+    # Keep both samples for setup, errors, wall times and the disclosure.
+    # Only fold a Loaded measurement when its Fresh counterpart is present.
+    fresh = {r["source"]["setting"] for r in rows if r["id"] == "quark_nl1"
+             and "source" in r and r["source"]["call"] == "fresh process"}
+    loaded = [r for r in rows if r["id"] == "quark_nl1" and "source" in r
+              and r["source"]["call"] == "loaded library"
+              and r["source"]["setting"] in fresh & {"default", "digits=16"}]
+    shown = [r for r in rows if r not in loaded]
+    lo, hi = scale(shown)
     axis = "".join(f'<span style="left:{100*(p-lo)/(hi-lo):.4f}%">{duration(10**p, tick=True)}</span>'
                    for p in range(lo, hi+1))
     older = any(r.get("older") for r in rows)
-    title = "CPU time" if not older else "Older measurements"
+    title = "One-core CPU time" if not older else "Older measurements"
     measured = any("source" in r for r in rows)
     if older and measured:
         title = "CPU time and older measurements"
@@ -1022,12 +1044,12 @@ def chart(rows, amps, data):
     def same_unit(values):
         return all(" " in v for v in values) and len({v.rsplit(" ", 1)[1] for v in values}) == 1
 
-    shared_unit = bool(rows) and not older and all(same_unit(timings(r)) for r in rows)
+    shared_unit = bool(rows) and not older and all(same_unit(timings(r)) for r in shown)
     unit_header = '<span role="columnheader">Unit</span>' if shared_unit else ""
     body = ""
     internal = False
     previous = None
-    for index, r in enumerate(rows):
+    for index, r in enumerate(shown):
         a = amps[r["id"]]
         state = STATES[a["state"]]
         label = reading_label(r, amps)
@@ -1053,16 +1075,16 @@ def chart(rows, amps, data):
             unit = values[0].rsplit(" ", 1)[1]
             unit_cell = f'<div class="unit" role="cell">{unit}</div>'
             median, p95, maximum = (v.rsplit(" ", 1)[0] for v in values)
-            median += f'<span class="mobile-unit" aria-hidden="true"> {unit}</span>'
         else:
             median, p95, maximum = values
             unit_cell = ""
         body += f'''<div class="reading {state}{" distribution" if r.get("p95") or r.get("max") else ""}{" paired" if paired else ""}" role="row">
           {heading("series", label, "rowheader")}{heading("channel", CHANNELS[r["channel"]], "cell")}
-          <div class="mode" role="cell">{escape(r["call"].replace(" · ", " "))}</div>{plot(r, lo, hi)}
-          <div class="value" role="cell"{labels[0]}>{median}</div>
-          <div class="tail" role="cell" data-label="P95"{labels[1]}>{p95}</div>
-          <div class="tail" role="cell" data-label="Max"{labels[2]}>{maximum}</div>{unit_cell}
+          <div class="goal" role="cell">{escape(timing_goal(r))}</div>
+          <div class="mode" role="cell">{escape(r["call"].partition(" · ")[0])}</div>{plot(r, lo, hi)}
+          <div class="value" role="cell" data-label="{"Time" if "time" in r else "Median"}"{labels[0]}>{median}</div>
+          <div class="tail" role="cell" data-label="95% below"{labels[1]}>{p95}</div>
+          <div class="tail" role="cell" data-label="Slowest"{labels[2]}>{maximum}</div>{unit_cell}
         </div>'''
     extra = '<span><b class="time"></b>Earlier time</span>' if any("time" in r for r in rows) else ""
     notes = []
@@ -1074,13 +1096,21 @@ def chart(rows, amps, data):
         notes.append("Quark tests use CPU time.")
     if any(r.get("scope") == "4 HV" for r in rows):
         notes.append(words(amps["two_loop_poles"]["beam"]))
-    samples = [f'{r["source"]["points"]} events {r["source"]["setting"]}' for r in rows
-               if r["id"] == "quark_nl1" and r.get("source", {}).get("points") is not None]
+    guide = call_scope(rows)
     load_note = ""
-    if samples:
-        sizes = " and ".join(dict.fromkeys(samples)).replace("digits=16", "at 16 digits").replace("default", "at default precision")
-        load_note = (f'<p class="chartnote">For quark {TERMS["n1"]}, we timed {sizes}. '
-                     'Server load explains the Fresh–Loaded gap (startup &lt; 0.1 s).</p>')
+    if loaded:
+        guide += (f' Both cost the same for quark {TERMS["n1"]}. '
+                  'Only machine load varied.')
+        load_note = (f'<p><strong>Quark {TERMS["n1"]} · Loaded</strong> '
+                     'Median, 95th percentile and slowest event on one core. '
+                     'Only machine load explains the shorter times. Startup and loading took less than 0.1 s. '
+                     'Both calls give the same result at the same accuracy.</p>')
+        setup_times = {r["source"]["setup_cpu_s"] for r in loaded}
+        if len(setup_times) == 1 and None not in setup_times:
+            load_note += f'<p>Loaded excludes {setup_times.pop():.3f} s to load the library once.</p>'
+        for r in loaded:
+            times = " / ".join(timings(r))
+            load_note += (f'<p><strong>{timing_goal(r)}</strong> {r["source"]["points"]} events · {times}</p>')
     setup = defaultdict(list)
     for r in rows:
         src = r.get("source", {})
@@ -1093,22 +1123,28 @@ def chart(rows, amps, data):
         if src.get("setup_cpu_s") is not None:
             setup[src["setup_what"]].append(src["setup_cpu_s"])
     preparation = setup_summary(setup)
-    exclude = "<p>Loaded excludes setup.</p>" if any(r["call"].startswith("Loaded") for r in rows) else ""
-    conditions = details("Benchmark details", load_note + exclude + preparation +
+    scope = ["From momenta to result."]
+    if any(r["call"].startswith("Fresh") for r in rows):
+        scope.append("Fresh includes startup.")
+    if any(r["call"].startswith("Loaded") for r in rows):
+        scope.append("Loaded excludes one-time setup.")
+    scope_note = "<p>" + " ".join(scope) + "</p>"
+    conditions = details("Benchmark details", load_note + scope_note + preparation +
+                         f'<p class="verdict"><strong>Precision fix</strong> {words(data["fix"])}</p>'
                          f'<p>{words(data["beam_error"])}</p><p>{words(data["duplicate_policy"])}</p>'
                          f'<p>{words(data["request_errors"])}</p>', "method")
     return f'''<figure class="chart">
       <figcaption><div><h3>Time per new point</h3><span>{title}</span></div>
         <div class="key">{badge("Released")}{badge("Under test") if internal else ""}{extra}
-        <span><b class="median"></b>Median</span><span><b class="p95"></b>95th percentile</span>
-        <span><b class="max"></b>Slowest</span></div></figcaption>
+        <span class="marker"><b class="median"></b>Median</span><span class="marker"><b class="p95"></b>95th percentile</span>
+        <span class="marker"><b class="max"></b>Slowest</span></div></figcaption>
+      <p class="chartnote">{guide}</p>
       <div class="plot" role="table" data-units="{"row" if shared_unit else "cell"}" aria-label="CPU time per new point" style="--steps:{hi-lo}">
-        <div class="ruler" role="row"><span role="columnheader">Amplitude</span><span role="columnheader">Channel</span><span role="columnheader">Call</span>
-          <div class="axis" aria-hidden="true">{axis}</div><span role="columnheader">{"Time" if extra else "Median"}</span><span role="columnheader">P95</span><span role="columnheader">Max</span>{unit_header}</div>
+        <div class="ruler" role="row"><span role="columnheader">Amplitude</span><span role="columnheader">Channel</span><span role="columnheader">Target</span><span role="columnheader">Call</span>
+          <div class="axis" aria-hidden="true">{axis}</div><span role="columnheader"><b class="median"></b>{"Time" if extra else "Median"}</span><span role="columnheader"><b class="p95"></b>95% below</span><span role="columnheader"><b class="max"></b>Slowest</span>{unit_header}</div>
         {body}
       </div>
       <div class="chartnote"><p><strong>{words(data["duplicate_digits"])}</strong></p>
-      <p class="verdict"><strong>Precision fix</strong> {words(data["fix"])}</p>
       {" ".join(notes)}</div>{conditions}
     </figure>'''
 
@@ -1715,6 +1751,13 @@ def render(data, perf=None, now=None):
         validate_performance(perf, amps, now)
     rows = measurements(data, perf)
     stamp = instant(data["as_of"])
+    # An editorial update may retain the previous physics headlines. Its
+    # timestamp still advances the log's 24-hour markers. Expire on next update.
+    news_stamp = stamp
+    for entry in data["log"]:
+        if "highlights_as_of" in entry and entry_time(entry) == stamp:
+            news_stamp = instant(entry["highlights_as_of"])
+            require(news_stamp <= stamp, "Headlines in the future")
     test = data["gluon_test"]
     gluon = data["work"]["gg"]
     failure = f'{test["verdict"]} · {gluon["news"]}'
@@ -1768,12 +1811,12 @@ def render(data, perf=None, now=None):
     <span id="stale" hidden>Over 36 hours old</span></div>
     <h1><span aria-label="proton proton to top antitop Higgs"><i>pp</i> <em>→</em> {FINAL}</span> QCD amplitudes</h1>
     <p>{words(data["intro"])}</p></div>
-    {latest(data, stamp)}
+    {latest(data, news_stamp)}
   </div>
 </header>
 <main>
   <section id="works">
-    <div class="works-heading"><h2>What works today</h2><p>{call_scope(rows)} <a href="#call">Python ↓</a></p></div>
+    <div class="works-heading"><h2>What works today</h2><p><a href="#call">Python ↓</a></p></div>
     {chart(rows, amps, data)}
     {timing_details(rows, amps, perf)}
     {released_quark(data) if data["quark_released"] else ""}
