@@ -283,24 +283,26 @@ def validate(data, now):
             and all(isinstance(gluon[k], str) and gluon[k].strip() for k in fields),
             "Report the failure, cause and next steps")
     evidence = {
-        "next": ("Second blind test", "all conditions met", "Files frozen 28 Dec, 08:03 UTC"),
+        "next": ("Second blind test", "all conditions for the draw met", "Files frozen 28 Dec, 08:03 UTC"),
         "freeze_list": ("Two readers independently", "obsolete draw ranges and rules",
                         "before sealing or opening", "higher energies", "closer to rest",
                         "automated and manual checks", "mismatch blocks the draw",),
         "six": ("16:12 UTC", "Six public events, first pass", "21–29 minutes on 26 cores", "no timeout", "638 GeV",
                 "already counted among refusals", "2,298 of 2,299", "below 1%", "reserve at 707 GeV"),
-        "needed": ("Draw planned 28 Dec, 16:00 UTC", "Verdict expected 30 or 31 Dec"),
+        "needed": ("Draw planned for 28 Dec, 16:00 UTC", "Verdict expected 30 or 31 Dec"),
         "dress": ("26 Dec", "Public rehearsal, not a blind test", "Two draws agreed", "30 events accepted",
                   "88 minutes", "one of ten", "34 minutes", "INCOMPLETE as expected",
                   "2,879 rows", "7.9% of the limit", "No failed gate, reserve, refusal or cut-off run"),
         "draw_trial": ("25/25", "62,886 CPU s", "23/23 common events", "Planned stop untested"),
         "texts": ("Six independent readers", "same model", "118 text issues", "No limit, range or program changed",
                   "Two small checking programs rejected a correct result", "interrupted step", "Both corrected",
-                  "48 correct made-up cases pass", "95 planted faults", "author's check, independent repeats unfinished",
+                  "48 correct made-up cases pass", "95 planted faults", "author's check, independent repeats unfinished on 27 Dec",
+                  "still under way on 27 Dec",
                   "16 issues", "one number was too good", "Two of the 20 checks rested on incomplete work",
                   "No limit, range, amplitude program or comparison rule changed"),
         "madloop": ("Two more events", "MadLoop", "first program", "tree and one loop", "Colour sums only"),
-        "status": ("No approval or guarantee",),
+        "status": ("No approval or guarantee", "second program still understates some box errors",
+                   "A pre-draw fault cancels the freeze and delays the draw"),
         "event": ("eight public events", "none blind", "Both frozen programs", "407 graphs agree at seven",
                   "second program refused 638 GeV",),
         "branch_news": ("26 Dec", "second program", "silent wrong branch", "two 1220 GeV sample points", "fixed",
@@ -359,7 +361,7 @@ def validate(data, now):
                    "17:00", "nine checks unmet", "missing records or unclear text",
                    "no program fault", "Unrehearsed then", "third accuracy level", "multiple replacements",
                    "complete third calculation", "ten events together",),
-        "deadlines": ("cancels the freeze and delays the draw", "Limits, ranges and event types stay fixed",
+        "deadlines": ("Limits, ranges and event types stay fixed",
                       "No date is promised", "Draw and runs share 40 hours", "08:00 UTC on 30 Dec",
                       "Another FAIL",),
         "plan": ("600 GeV", "stop mid-pass", "first pass restarted from scratch",
@@ -467,7 +469,7 @@ def validate(data, now):
                   "chain_guard", "stored_693", "repeat_693", "wrong_event", "outer",
                   "pole_result", "event_gap", "new_groups", "second_event", "exchange", "paths_693", "correction_scope", "repeat_review", "repeat_history", "error_growth",
                   "repeat_reason", "error_screen", "angle", "last_news", "last_check", "last_limit", "last_paths", "dry_run", "equations",
-                  "today", "transport_time", "missing_runtime", "growth", "transport_audit",
+                  "today", "transport_time", "missing_runtime", "growth", "transport_approval", "transport_audit",
                   "line_check", "transport_check", "cost_parts", "subtraction",
                   "rechecks", "affected", "first_review", "integral_trial", "integral_limits", "integral_summary", "top_next", "leading_summary", "leading_gap", "leading_plan", "open_status", "open_gap")
     require(all(isinstance(stored_work.get(k), str) and stored_work[k].strip() for k in statements)
@@ -482,7 +484,7 @@ def validate(data, now):
             "Keep the threshold, agreement rule and unchecked-size warning")
     for key, required in {
         "shared_method": ("equations, elimination, series and long arithmetic code", "for many graphs"),
-        "check_summary": ("Many graphs share code",
+        "check_summary": ("Both calculations can miss errors in shared code",
                           "blind record for one power", "Older stated errors may change", "{1e-6} of graph size"),
         "next_runs": ("468–572 binary digits", "Sufficiency at the start remains unproved"),
         "rechecks": ("between two directions", "all 323 integrals", "first set of auxiliary values"),
@@ -500,7 +502,7 @@ def validate(data, now):
                   "All three met the limit", "at another angle by direct calculation", "fixed before any result", "24 entries",
                   "{8e-18}", "Starts, paths, reduction, numerators and signs", "same at both angles",
                   "not tested by this", "Five more met the rule on repeat", "one in the full test", "All nine"),
-        "last_paths": ("M183 (eight graphs)", "Mea3 (three)", "still calculating the integrals", "expect them around 30 Dec",
+        "last_paths": ("M183 (eight graphs)", "Mea3 (three)", "still calculating the remaining integrals", "expect them around 30 Dec",
                        "Checks can still fail"),
         "last_news": ("Last 11", "integrands and coefficients agree", "Integrals expected around 30 Dec", "No finite sum", "D535 awaits the author’s coefficient file"),
         "last_check": ("second account", "exact integrands", "all integral coefficients", "last 11 graphs", "16 entries",
@@ -518,13 +520,16 @@ def validate(data, now):
         "integral_trial": ("One 500 GeV point", "67 two-loop integrals and finite combinations", "five families",
                            "66 agree with differential equations", "about 99% coverage each", "1.2 stated errors",
                            "random error only", "median about {2e-6}", "largest {2.4e-4}"),
-        "today": ("1,710 CPU s, sum of four separate runs", "one new event", "442 graphs", "500 to 693 GeV"),
-        "transport_time": ("971 CPU s instead of 42,100", "One run on a shared machine", "251 s elapsed on four cores"),
-        "missing_runtime": ("No full-event run", "Last 11 graphs and the finite sum missing", "Unreleased",
-                            "An audit put it on hold", "second audit follows"),
+        "today": ("1,710 CPU s across four separate runs", "one new event", "442 graphs", "500 to 693 GeV"),
+        "transport_time": ("971 CPU s, down from 42,100", "One run on a shared machine", "251 s elapsed on four cores"),
+        "missing_runtime": ("Transport approved for internal use under conditions", "Unreleased",
+                            "No public call or full-event run"),
+        "transport_approval": ("28 Dec, 12:33 UTC", "internal use under conditions", "before and after",
+                               "another start", "paths are excluded", "one fewer digit", "56 of 142 charts",
+                               "without a threshold at 500 and 693 GeV"),
         "transport_audit": ("22:43 UTC", "Independent audit", "HOLD", "Seven ways to understate errors",
                             "four aborts or silent acceptances", "two wrong refusals", "seven interim fixes",
-                            "28,850 random cases", "One understated error remains", "13 tests await a rerun"),
+                            "28,850 random cases", "One understated error remained", "13 tests still awaited a rerun then"),
         "line_check": ("34 of 402 lines", "missed a limit against sealed results", "368 met both", "D471, D473, D479, D481",
                        "{3e-12} to {9e-11}", "limit {1e-12}", "within sealed stated errors", "{eps3}",
                        "28 lines exceeded the sum of both stated errors", "1.3 to 17", "two among the eight", "{3e-21}",
@@ -537,7 +542,7 @@ def validate(data, now):
         "transport_check": ("Measured before the interim audit fixes", "slowed small systems", "28 to 57",
                             "20,228 integrals", "71 charts", "two ε sets", "{5.3e-19} relative (limit {1e-18})",
                             "146 missed the stated-error limit", "all below {1e-20}", "14/142 met 24 digits",
-                            "Shared starts can hide start errors", "Error estimates remain unverified"),
+                            "Shared starts can hide start errors", "That run did not verify the error estimates"),
         "growth": ("296-integral", "3 × 10¹²", "median 100", "36–37", "unavailable at 693 GeV",
                    "do not test coefficients, numerators or any finite sum", "refuse requests for 16 digits"),
         "stored_693": ("12:31 UTC", "all colour powers", "442 graphs", "658 results", "693 GeV",
@@ -597,7 +602,7 @@ def validate(data, now):
                           "many graphs share code", "cannot detect shared errors", "Eleven lack sealed first values"),
         "error_screen": ("only 6 of 75 groups", "much smaller differences", "16 are not covered", "13 are open and 40 undecidable",
                          "one extra group", "only where first values exist", "estimates, not bounds"),
-        "schedule": ("D556 calculated in both sets", "Unsealed, so it does not count"),
+        "schedule": ("D556 calculated in both sets", "only one graph in the unfinished family", "Unsealed, so it does not count"),
         "open_status": ("11 second values sealed", "none compared", "5/47 integral sets missed our limit"),
         "error_growth": ("D237, D248, D336 and D342", "second path from the start", "Both agree far below",
                          "stated errors may change", "{1e-6}"),
@@ -655,14 +660,19 @@ def validate_gluon_poles(p):
         "new": ("One closed top loop", "Higgs on the open line"),
         "earlier": ("No closed top loop",),
         "test": ("{eps4}, {eps3}, {eps2} and {eps1}", "match the prediction", "both Born colour orders together and separately"),
-        "limits": ("One energy, one colour power", "Known prediction", "not blind", "finite part",
-                   "errors that cancel", "No finite value adopted"),
-        "numbers": ("236 graphs", "226 had a value", "10 were zero", "{1.4e-9} of the tolerance at {eps1}",
-                    "{8.5e-4} of the tolerance"),
-        "repeat": ("second account", "sealed its sum before", "same 12 tests", "{8.8e-8} of the tolerance"),
+        "limits": ("One colour power", "known prediction", "not blind", "finite part", "Same graphs",
+                   "starting values", "records", "not an independent repeat", "errors that cancel", "No finite value adopted"),
+        "numbers": ("236 graphs", "226 with a value", "10 zero", "allowed difference from the prediction",
+                    "500 GeV", "{1.4e-9} of the tolerance at {eps1}", "{8.5e-4} of the tolerance"),
+        "second_energy": ("693 GeV", "{eps1}", "{1.9e-9} of tolerance (allowed difference)", "Error used · {1.2e-8} of tolerance"),
+        "repeat": ("500 GeV only", "second account", "sealed its sum before", "same 12 tests", "{8.8e-8} of the tolerance"),
         "shared": ("own final step", "fit", "factorising graphs", "pole prediction",
-                   "same two-loop integrals and stored two-loop coefficients"),
-        "coverage": ("N = 3", "28 Dec, 12:15 UTC"),
+                   "same two-loop integrals and stored two-loop coefficients", "choice of values",
+                   "graph list", "integral families", "momentum routing and gauge"),
+        "start": ("second start for only one of the two sets of ε values", "joint fit", "single program"),
+        "transport": ("event, transport from 500 GeV and coefficients are new", "starting flows",
+                      "no direct second calculation", "74 graphs", "larger estimates count"),
+        "coverage": ("N = 3", "28 Dec, 13:07 UTC"),
         "meaning": ("only one calculation", "usable values", "1,954 of 3,313", "released tables"),
     }.items():
         require(isinstance(p.get(key), str) and all(t in p[key] for t in terms), f"Check gluon pole scope · {key}")
@@ -830,6 +840,16 @@ def validate_performance(perf, amps, now):
                     and isinstance(row["cpu_samples_s"], list) and len(row["cpu_samples_s"]) == row["points"],
                     "Check package precision and sample size")
         require(amps[row["id"]]["channel"] in ("both", row["channel"]), "Inconsistent channel")
+        if "measured_digits" in row:
+            m = row["measured_digits"]
+            require(isinstance(m, dict) and isinstance(m.get("value"), str)
+                    and re.fullmatch(r"[1-9]\d*\+?", m["value"])
+                    and isinstance(m.get("source"), str) and m["source"].strip() and count(m.get("points"))
+                    and ((row["id"] in ("born_poles", "two_light", "two_loop_poles") and m.get("points") == 40)
+                         or (row["id"] == "quark_nl1" and row["setting"] == "default" and m.get("points") == 11))
+                    and isinstance(row["energies_TeV"], list) and row["points"] == len(row["energies_TeV"]) == 40
+                    and row["refused"] == 0,
+                    "Check measured digits, source and sample")
         times, energies = row["cpu_samples_s"], row["energies_TeV"]
         require(isinstance(times, list) and isinstance(energies, list) and len(times) == len(energies)
                 and all(number(t) for t in times) and all(number(e) and e > 0 for e in energies)
@@ -1003,26 +1023,31 @@ def plot(row, lo, hi):
     return f'<span class="track{tight}" aria-hidden="true">{marks}</span>'
 
 
-def timing_goal(row):
-    setting = row.get("source", row).get("setting", "default")
+def timing_digits(row):
+    src = row.get("source", row)
+    setting = src.get("setting", "default")
+    if "measured_digits" in src:
+        target = "7 target, " if row["id"] == "quark_nl1" else ""
+        return target + src["measured_digits"]["value"] + " measured"
     if row.get("scope"):
         # Historical gluon flags select the poles, not numerical precision.
-        return "10 pts, ≤0.39× error" if row["scope"] == "4 HV" else "no goal stated"
+        return "—"
     if setting == "digits=16":
-        return "16 digits"
+        return "16 requested"
     if setting != "default":
         return setting
-    return {"one_loop": "15–16 digits", "quark_nl1": "7 digits (default)",
-            "born_poles": "MadLoop, 5 pts"}.get(row["id"], "no goal stated")
+    if row["id"] == "quark_nl1":
+        return "7 target"
+    return "15–16 target" if row["id"] == "one_loop" else "—"
 
 
 def call_scope(rows):
     kinds = {r["call"].split(" · ")[0] for r in rows}
     lines = []
     if "Fresh" in kinds:
-        lines.append("<strong>Fresh</strong> starts a process per event.")
+        lines.append("<strong>Fresh</strong> starts a process.")
     if "Loaded" in kinds:
-        lines.append("<strong>Loaded</strong> keeps the library in memory.")
+        lines.append("<strong>Loaded</strong> reuses the library.")
     if "Library" in kinds:
         lines.append("Library excludes setup.")
     return " ".join(lines)
@@ -1054,15 +1079,7 @@ def reading_label(row, amps):
 
 
 def chart(rows, amps, data):
-    # Keep both samples for setup, errors, wall times and the disclosure.
-    # Only fold a Loaded measurement when its Fresh counterpart is present.
-    fresh = {r["source"]["setting"] for r in rows if r["id"] == "quark_nl1"
-             and "source" in r and r["source"]["call"] == "fresh process"}
-    loaded = [r for r in rows if r["id"] == "quark_nl1" and "source" in r
-              and r["source"]["call"] == "loaded library"
-              and r["source"]["setting"] in fresh & {"default", "digits=16"}]
-    shown = [r for r in rows if r not in loaded]
-    lo, hi = scale(shown)
+    lo, hi = scale(rows)
     axis = "".join(f'<span style="left:{100*(p-lo)/(hi-lo):.4f}%">{duration(10**p, tick=True)}</span>'
                    for p in range(lo, hi+1))
     older = any(r.get("older") for r in rows)
@@ -1078,12 +1095,12 @@ def chart(rows, amps, data):
     def same_unit(values):
         return all(" " in v for v in values) and len({v.rsplit(" ", 1)[1] for v in values}) == 1
 
-    shared_unit = bool(rows) and not older and all(same_unit(timings(r)) for r in shown)
+    shared_unit = bool(rows) and not older and all(same_unit(timings(r)) for r in rows)
     unit_header = '<span role="columnheader">Unit</span>' if shared_unit else ""
     body = ""
     internal = False
     previous = None
-    for index, r in enumerate(shown):
+    for index, r in enumerate(rows):
         a = amps[r["id"]]
         state = STATES[a["state"]]
         label = reading_label(r, amps)
@@ -1114,7 +1131,7 @@ def chart(rows, amps, data):
             unit_cell = ""
         body += f'''<div class="reading {state}{" distribution" if r.get("p95") or r.get("max") else ""}{" paired" if paired else ""}" role="row">
           {heading("series", label, "rowheader")}{heading("channel", CHANNELS[r["channel"]], "cell")}
-          <div class="goal" role="cell">{escape(timing_goal(r))}</div>
+          <div class="goal" role="cell">{escape(timing_digits(r))}</div>
           <div class="mode" role="cell">{escape(r["call"].partition(" · ")[0])}</div>{plot(r, lo, hi)}
           <div class="value" role="cell" data-label="{"Time" if "time" in r else "Median"}"{labels[0]}>{median}</div>
           <div class="tail" role="cell" data-label="95% below"{labels[1]}>{p95}</div>
@@ -1132,24 +1149,23 @@ def chart(rows, amps, data):
         notes.append(words(amps["two_loop_poles"]["beam"]))
     guide = call_scope(rows)
     load_note = ""
+    measured_calls = {r["id"] for r in rows if "measured_digits" in r.get("source", {})}
+    measured_quark = "quark_nl1" in measured_calls
+    measured_fast = bool(measured_calls - {"quark_nl1"})
+    loaded = [r for r in rows if r["id"] == "quark_nl1" and "source" in r and r["call"].startswith("Loaded")]
     if loaded:
-        guide += f' Quark {TERMS["n1"]} · slower Fresh runs shown. Loaded under Benchmark details.'
-        load_note = (f'<p><strong>Quark {TERMS["n1"]} · Loaded</strong> '
-                     'Median, 95th percentile and slowest event on one core. '
-                     'We attribute the gap to machine load. We have not repeated the two calls at equal load. '
+        load_note = (f'<p><strong>Quark {TERMS["n1"]} · timings</strong> '
+                     'We attribute the time gap to machine load. We have not repeated the two calls at equal load. '
                      'Startup and loading took less than 0.1 s. '
-                     'Both calls give the same result at the same accuracy.</p>')
-        samples = {r["source"]["setting"]: r["source"]["points"] for r in shown
-                   if r["id"] == "quark_nl1" and "source" in r and r["call"].startswith("Fresh")}
-        if samples == {"default": 40, "digits=16": 10}:
-            load_note += ("<p>Fresh · 40 events at 7 digits and 10 at 16 digits. "
+                     'Fresh and Loaded give the same result at the same accuracy for a given setting.</p>')
+        samples = {(r["source"]["setting"], r["source"]["points"]) for r in rows
+                   if r["id"] == "quark_nl1" and "source" in r}
+        if samples == {("default", 40), ("digits=16", 10)}:
+            load_note += ("<p>We timed 40 events at the default 7-digit target and 10 with 16 digits requested. "
                           "With 10 events, the 95th percentile is the slowest time.</p>")
         setup_times = {r["source"]["setup_cpu_s"] for r in loaded}
         if len(setup_times) == 1 and None not in setup_times:
             load_note += f'<p>Loaded excludes {setup_times.pop():.3f} s to load the library once.</p>'
-        for r in loaded:
-            times = " / ".join(timings(r))
-            load_note += (f'<p><strong>{timing_goal(r)}</strong> {r["source"]["points"]} events · {times}</p>')
     setup = defaultdict(list)
     for r in rows:
         src = r.get("source", {})
@@ -1161,13 +1177,13 @@ def chart(rows, amps, data):
                          f'{refused}{total} events.')
         if src.get("setup_cpu_s") is not None:
             setup[src["setup_what"]].append(src["setup_cpu_s"])
-    guide += " Default means no digit request."
-    if (any(timing_goal(r) == "16 digits" for r in shown)
-            and all(r.get("source", {}).get("points") == (10 if timing_goal(r) == "16 digits" else 40)
-                    for r in shown)):
-        guide += " 40 events per row, 10 at 16 digits."
-    if any(r.get("scope") == "4 HV" for r in shown):
-        guide += " Four gluon poles · independent check, error on 1/ε only."
+    if not older and any(r["source"]["setting"] == "digits=16" for r in rows) and all(
+            r["source"]["points"] == (10 if r["source"]["setting"] == "digits=16" else 40) for r in rows):
+        guide += " 40 timed events (10 at 16 digits)."
+    if measured_quark and measured_fast:
+        guide += " Measured minima · quark remainder 11/40, others 40/40."
+    elif measured_calls:
+        guide += " Measured minima over " + ("11 of 40 points." if measured_quark else "40 points.")
     preparation = setup_summary(setup)
     scope = ["From momenta to result."]
     if any(r["call"].startswith("Fresh") for r in rows):
@@ -1176,14 +1192,37 @@ def chart(rows, amps, data):
         scope.append("Loaded excludes one-time setup.")
     scope_note = "<p>" + " ".join(scope) + "</p>"
     checks = ""
-    if any(r["id"] == "born_poles" for r in shown):
-        checks += "<p>Born and poles · MadLoop, 5 points (170 values across both channels). No numerical difference is quoted.</p>"
-    if any(r.get("scope") == "4 HV" for r in shown):
+    if measured_quark:
+        checks += (f"<p><strong>Quark {TERMS['n1']} · finite remainder</strong> Digits of the worst of the eight "
+                   "printed sums, relative to its own size, at 11 of the 40 points, compared with the same program "
+                   "at <code>digits</code> = 16.</p>"
+                   "<p>We reran the loaded library only. The minimum was 10 digits at 0.550 TeV. At the ten points "
+                   "timed with 16 digits, the minimum was 11 and the median 14. The other 29 points have only "
+                   "the program’s own error estimate. The largest estimate over all 40 was "
+                   f"{scientific('3.2e-10')} at 0.550 TeV.</p>"
+                   "<p>Both settings share formulas and code, so this checks numerical accuracy only. For the four "
+                   "sums where the default error dominates, the largest difference was 0.19 of the stated error. "
+                   "For the other four, the reference error dominates. Differences reached 0.99 of the two "
+                   "errors combined.</p>")
+    if measured_fast:
+        checks += ("<p><strong>40-point comparison</strong> Digits of the worst printed spin and colour sum at the worst "
+                   "of the 40 points, real and imaginary part each relative to its own size, compared with values of "
+                   "at least 16 digits from the option <code>digits</code> of the same project and from a separate "
+                   "50-digit calculation.</p>"
+                   f"<p>For {TERMS['n2']} we used the timed program of 23 Dec, not today’s library. "
+                   "The option <code>digits</code> shares formulas with the fast calls. Only that option checked "
+                   f"the ultraviolet shifts, quark two-loop poles and HV gluon poles at {TERMS['eps2']} and {TERMS['eps1']}. "
+                   "These figures apply to the 40 points and do not cover the edge of phase space.</p>"
+                   f"<p>Fresh and Loaded gave identical numbers at all 40 points for {TERMS['n2']} and at all five "
+                   "points checked for each of the other five calls.</p>")
+    if any(r["id"] == "born_poles" for r in rows):
+        checks += "<p><strong>Earlier comparisons</strong> Born and poles · MadLoop, 5 points (170 values across both channels). No numerical difference is quoted.</p>"
+    if any(r.get("scope") == "4 HV" for r in rows):
         checks += ("<p>All four gluon poles · independent check at 10 points, within 0.39 of the stated error. "
                    "Only the single pole has a stated numerical error.</p>")
-    if any(r["id"] == "born_poles" or r.get("scope") == "4 HV" for r in shown):
+    if any(r["id"] == "born_poles" or r.get("scope") == "4 HV" for r in rows):
         checks += "<p>These checks are separate from the timing sample.</p>"
-    conditions = details("Benchmark details", load_note + scope_note + checks + preparation +
+    conditions = details("Benchmark details", checks + load_note + scope_note + preparation +
                          f'<p class="verdict"><strong>Precision fix</strong> {words(data["fix"])}</p>'
                          f'<p>{words(data["beam_error"])}</p><p>{words(data["duplicate_policy"])}</p>'
                          f'<p>{words(data["request_errors"])}</p>', "method")
@@ -1194,7 +1233,7 @@ def chart(rows, amps, data):
         <span class="marker"><b class="max"></b>Slowest</span></div></figcaption>
       <p class="chartnote">{guide}</p>
       <div class="plot" role="table" data-units="{"row" if shared_unit else "cell"}" aria-label="CPU time per new point" style="--steps:{hi-lo}">
-        <div class="ruler" role="row"><span role="columnheader">Amplitude</span><span role="columnheader">Channel</span><span role="columnheader">Goal or check</span><span role="columnheader">Call</span>
+        <div class="ruler" role="row"><span role="columnheader">Amplitude</span><span role="columnheader">Channel</span><span role="columnheader">Digits</span><span role="columnheader">Call</span>
           <div class="axis" aria-hidden="true">{axis}</div><span role="columnheader"><b class="median"></b>{"Time" if extra else "Median"}</span><span role="columnheader"><b class="p95"></b>95% below</span><span role="columnheader"><b class="max"></b>Slowest</span>{unit_header}</div>
         {body}
       </div>
@@ -1577,16 +1616,18 @@ def gluon_poles(p):
     rows = "".join(f'<tr><th scope="row">{escape(name)}</th><td>{low:,} of {total:,}</td>'
                    f'<td>{high:,} of {total:,}</td></tr>' for name, total, low, high in p["rows"])
     return f'''<article id="gg-poles">
-      <h3>Gluon poles <span>No closed light-quark loop · 500 GeV</span></h3>
-      <table class="groups" aria-label="Gluon pole tests at 500 GeV without a closed light-quark loop"><tbody>
-        <tr><th scope="row">{TERMS["N4"]} · {words(p["new"])}</th><td><strong>New PASS · 12/12</strong></td></tr>
-        <tr><th scope="row">{TERMS["N5"]} · {words(p["earlier"])}</th><td>Earlier PASS</td></tr>
+      <h3>Gluon poles <span>No closed light-quark loop · 500 and 693 GeV</span></h3>
+      <table class="groups" aria-label="Gluon pole tests at 500 and 693 GeV without a closed light-quark loop"><tbody>
+        <tr><th scope="row">{TERMS["N4"]} · {words(p["new"])}</th><td><strong>PASS · 12/12 each</strong></td></tr>
+        <tr><th scope="row">{TERMS["N5"]} · {words(p["earlier"])}</th><td>Earlier PASS · both</td></tr>
         <tr><th scope="row">All other cases</th><td>Not yet tested</td></tr>
       </tbody></table>
-      <p><strong>{TERMS["N4"]}</strong> · {words(p["test"])}</p>
+      <p><strong>{TERMS["N4"]}</strong> · {words(p["second_energy"])}</p>
       <p class="verdict">{words(p["limits"])}</p>
-      <details><summary>Two sums and graph counts</summary><div>
-        <p>{words(p["numbers"])}</p><p>{words(p["repeat"])}</p><p>{words(p["shared"])}</p>
+      <details><summary>Checks and counts</summary><div>
+        <p>{words(p["test"])}</p><p>{words(p["numbers"])}</p>
+        <p>{words(p["repeat"])}</p><p>{words(p["shared"])}</p>
+        <p>{words(p["start"])}</p><p>{words(p["transport"])}</p>
         <table class="groups"><caption>{words(p["coverage"])}</caption>
         <thead><tr><th scope="col">Closed top loops</th><th scope="col">500 GeV</th><th scope="col">693 GeV</th></tr></thead>
         <tbody>{rows}</tbody></table>
@@ -1649,7 +1690,8 @@ def stored(d):
       <p class="verdict">{words(d["open_status"])}</p>
       <p>{words(d["last_news"])}</p></div>
       <details><summary>Methods and costs</summary><div>
-      <p class="verdict"><strong>Transport audit</strong> {words(d["transport_audit"])}</p>
+      <p class="verdict"><strong>Transport audit</strong> {words(d["transport_approval"])}</p>
+      <p><strong>Earlier version</strong> {words(d["transport_audit"])}</p>
       <p class="verdict">{words(d["line_check"])}</p>
       <p><strong>Measured costs</strong> {words(d["cost_parts"])}</p>
       <p>{words(d["transport_check"])}</p>
