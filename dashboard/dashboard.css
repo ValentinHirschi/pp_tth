@@ -913,8 +913,25 @@ summary:before{flex-shrink:0}
 .event-cost dt{font-weight:620}
 .event-cost dd{margin:0}
 
-#gg-poles{scroll-margin-top:18px;margin-bottom:18px}
-#gg-poles .groups td{font:inherit;font-variant-numeric:tabular-nums}
-#gg-poles .groups td:last-child{white-space:nowrap}
-#gg-poles .groups caption{text-align:left;color:var(--ink);font-weight:600;margin:10px 0 4px}
-#gg-poles details{margin-top:9px}
+#gg-poles,#qq-finite{scroll-margin-top:18px;margin-bottom:18px}
+#gg-poles .groups td,#gg-counts .groups td{font:inherit;font-variant-numeric:tabular-nums;white-space:nowrap}
+#gg-poles .groups caption{text-align:left;color:var(--body);margin:8px 0 4px}
+.stored .groups :is(th,td){padding:4px 5px;vertical-align:middle}
+.stored .groups :is(th,td):first-child{padding-left:0}
+.stored .groups :is(th,td):last-child{padding-right:0}
+.stored .groups thead{background:var(--back)}
+.stored .groups tfoot th,#gg-counts tfoot td{font-weight:620;color:var(--ink)}
+.stored .poles tr:nth-child(4)>*{border-top:2px solid var(--edge)}
+.finite-steps{margin:10px 0;border-block:1px solid var(--edge)}
+.finite-steps dt{padding-top:8px;font-weight:620;color:var(--ink)}
+.finite-steps dd{padding-bottom:8px;margin:0}
+.finite-steps dd+dt{border-top:1px solid var(--grid)}
+@media screen and (max-width:440px),screen and (min-width:761px) and (max-width:950px){
+  .stored .groups :is(th,td){font-size:12px;padding-inline:2px}
+}
+#gg-counts .groups :is(th,td):not(:first-child){width:14%;padding-left:8px}
+#gg-counts h3 span,#qq-finite h3 span{display:inline-block}
+#underway .stored>div>details:first-of-type{margin-top:9px}
+#gg-counts,#qq-finite,#gg-poles{min-width:0}
+#gg-counts .groups,#gg-poles .groups{margin-bottom:8px}
+#gg-counts details,#gg-poles details,#qq-finite details{margin-top:9px}
