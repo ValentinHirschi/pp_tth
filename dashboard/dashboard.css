@@ -93,7 +93,7 @@ figcaption>div:first-child>span,.chartnote,.footnote,.notation{font-size:13px;co
 .reading{font-size:14px;min-height:28px;border-top:1px solid var(--grid);--mark:var(--good)}
 .reading.testing{--mark:var(--warm)}
 .reading small{color:var(--sub);margin-left:4px;white-space:nowrap;font-size:12px;font-weight:540;letter-spacing:.01em}
-.goal{font-size:13px;color:var(--ink)}
+.goal{font-size:13px;color:var(--ink);text-wrap:balance}
 .mode,.tail{font-size:13px;color:var(--sub)}
 .series,.value{color:var(--ink);font-weight:550}
 .value{font-weight:400}
@@ -911,3 +911,9 @@ summary:before{flex-shrink:0}
 }
 .event-cost dt{font-weight:620}
 .event-cost dd{margin:0}
+
+#gg-poles{scroll-margin-top:18px;margin-bottom:18px}
+#gg-poles .groups td{font:inherit;font-variant-numeric:tabular-nums}
+#gg-poles .groups td:last-child{white-space:nowrap}
+#gg-poles .groups caption{text-align:left;color:var(--ink);font-weight:600;margin:10px 0 4px}
+#gg-poles details{margin-top:9px}
