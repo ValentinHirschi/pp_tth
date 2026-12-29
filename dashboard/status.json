@@ -1,5 +1,5 @@
 {
-  "as_of": "2026-12-28T20:57:00Z",
+  "as_of": "2026-12-29T05:24:00Z",
   "quark_released": true,
   "gluon_test": {
     "verdict": "FAIL",
@@ -33,7 +33,7 @@
       "channel": "both",
       "state": "Released",
       "what": "16 helicities. Refuses events coplanar with the beams, exact thresholds and failed precision checks.",
-      "check": "MadLoop · 15 {qq}, 12 gg events (0.49–1.2 TeV). Finite part within {1.1e-12} of the helicity sum. Checks every call.",
+      "check": "MadLoop · 15 {qq}, 12 gg events (0.49–1.2 TeV). Finite part within 11 parts in 10 trillion of the helicity sum. Checks every call.",
       "conditions": "Default · 40 random points per channel. No refusals. Older interface rejects stored boundary tables.",
       "limit": "Default 15–16 digits. Momentum rounding up to {1.7e-15}."
     },
@@ -156,7 +156,7 @@
     },
     "gg": {
       "n2": "Released",
-      "n1": "In progress",
+      "n1": "INCOMPLETE",
       "n0": "500 GeV only"
     }
   },
@@ -286,7 +286,7 @@
       "excluded": 36,
       "limits": "No second round allowed. Two readers independently agreed. We drew one event per region after freezing both programs. First rehearsal · four refusals by the first program, two allowed. Limits relaxed before the draw.",
       "discrepancy": "The programs disagreed on {numbers} numbers of {different} graphs ({eps1} and finite part, limit 3 summed stated errors). Errors exceeded limits on {imprecise} other graphs.",
-      "next": "Second blind test · 28 Dec draw. Ten events running.",
+      "next": "Second blind test: INCOMPLETE. One event was refused by the second program and no replacement was left. No compared number failed.",
       "procedure": "At 19:05 UTC on 24 Dec, before any comparison but after seeing the second program’s stated errors at the failed event, we added a new factor to the repeat rule. The four graphs were not in these runs.",
       "outside": "MadLoop agrees on the tree and one-loop interference at all eight events (80 numbers). This says nothing about two loops.",
       "floor": "Another 13 numbers at the failed event and six at three other events exceeded three times the summed stated errors but did not count because they lay below the floor set before the draw ({1e-6} of each graph’s scale). At least one program understates errors beyond the four graphs.",
@@ -301,14 +301,14 @@
       "cause_record": "Second gluon program · 16-digit rounding error near beam.",
       "mechanism": "At {cause_time} UTC on 24 Dec we traced the loss to a 16-digit step in 56 graphs. Applying the inverse Gram matrix twice amplified rounding errors to {1e-6}–{2e-5} of graph size. All settings shared the step and missed the loss, visible at only one of eight events.",
       "precision": "With more digits, D0995, D1021, D1023 and D1024 agree with the blind third calculation within {2e-11} of graph size at the finest setting. This checks only four graphs at one event and does not test the full fix.",
-      "status": "Some box errors remain understated. Not approved.",
+      "status": "The second program understates some box errors. No approval or guarantee.",
       "first_limits": "First program near edges · errors above goal. Before 08:39 UTC fix on 25 Dec, six of 11 public trials completed. Four hit a limit, one a false alarm. Errors understated for two graphs (differences near {1e-12}, up to 1.7 times summed stated errors). After repair the checked path could differ from the one used at up to 12 of 5,746 points at one setting. The examined value was right.",
       "repeat": "We replaced the step amplifying rounding near the beam. At the highest energy sampled six graphs differed by up to {2e-6} of graph size. Two error estimates were too small by a factor of up to 1.3. Finer settings still understated an error by a factor of 1.6 near 1.9 TeV.",
       "plan": "600 GeV · deliberate stop mid-pass. The first pass restarted from scratch and finished without manual repair. 1177 GeV · earlier version gave no numbers. All six boxes returned (largest stated error 85% of its limit).",
       "run": "The second program refuses energies above 3.5 times the threshold (about 1.65 TeV), also after the repair.",
       "public_check": "At 08:35 UTC the older first program and version 7.0 showed no disagreement in 2,035 graph values at one public event, not a blind test. Three were undecided because the first program’s stated errors were too large. The comparison was incomplete.",
       "third": "After the first blind test failed, we set a third check for two of ten events in the second test. It covers six preselected light-quark triangles including the four failures plus a drawn sample. At each, at least five of the six triangles must agree at all orders. With fewer the test is INCOMPLETE. We name a missing or imprecise sixth. Of 221 eligible graphs out of 407, the frozen plan covers 211 per event. It omits ten rank-six pentagons. Excludes 18 light-quark boxes, 56 other such triangles and pentagons containing them.",
-      "second_status": "A PASS covers ten events only. Shared errors, excluded regions, refusals and 16-digit accuracy remain untested.",
+      "second_status": "A pass would have covered ten events only. Shared errors, excluded regions, refusals and 16-digit accuracy remain untested.",
       "control": "The control never finished on some paths even when the calculation met its error target. We stopped three checks after 32, 78 and 53 minutes. We saw no wrong number. We withdrew the agreements pending fresh comparisons.",
       "rehearsal": "First program refusals in range at 03:02 UTC on 26 Dec, with one-sided 95% upper limits. Older events or events chosen near corners 1/22 (19.8%), ordinary events 0/43 (6.7%), overall 1/65 (7.1%).",
       "error_check": "The first program misses a wrong finite part in the tree form of one graph and errors understated tenfold. Only another calculation reveals them. Tests with planted errors have ended. With the same wrong path planted in calculation and control, the last test stopped without a verdict. The author expects a refusal but has not shown it.",
@@ -362,18 +362,42 @@
       "gate": "Preliminary check on two cores at three public events · all accepted as before. At 500 GeV, 26 processes reproduced the 13-process table letter for letter.",
       "box_errors": "Six boxes · even with its preset factor of 3 the second program understates errors. At 500 GeV finite-part errors for three boxes were too small by up to a factor of 1.4. Of 28 tables ten use the frozen program. Of 21 in range 11 predate repair, none inconclusive. Both versions match at 500, 912 and 1315 GeV. Both cover 638 and 1220 GeV (changes below {1e-16} at 1220 GeV). At 1263 GeV values match but six excessive stated errors changed. In-range maximum · {1.1e-7} of graph size at 1263 GeV. The earlier figure of {8.4e-8} belongs to 500 GeV. Without it · {8.3e-8}. Overall maximum · {1.7e-7} at 1413 GeV, outside. Differences exceeded summed stated errors (twice the first program’s plus the second’s printed error) at 10 of 28 public events. In range · 19/126 cases across four boxes at 9/21 events. Outside · 1/42 at 1/7 events. The 1396 GeV table remains inconclusive. The largest factor rose from 1.72 to 1.89 at 600 GeV. With the added cut-off of {2e-7} of graph size the largest ratio was 0.32. Cause unexamined. No fix before the test.",
       "branch_news": "26 Dec · silent wrong branch fixed at two 1220 GeV sample points. The second program still understates some box errors.",
-      "needed": "Ends by 30 Dec, 08:00 UTC. No result.",
+      "needed": "This is not a pass, and no agreement may be claimed from it. The first blind test (24 December) FAILED.",
       "trials": "1220 GeV · planned stop on 26 cores. The same command finished on 13 cores without manual repair. No switch before a third pass was tested. Resumed public draw · same events given the same answers from both programs in one trial.",
       "freeze_list": "16:25 UTC · Two readers independently caught obsolete draw ranges and rules in the trial list before sealing or opening. It allowed higher energies and top pairs closer to rest. A separate list requires automated and manual checks. A mismatch blocks the draw.",
       "six": "16:12 UTC · Six public events, first pass 21–29 minutes on 26 cores, no timeout. At 638 GeV, already counted among refusals, 2,298 of 2,299 rows agreed. Refused row below 1% of the limit. The reserve at 707 GeV replaced it.",
       "opening": "Earlier public rehearsals · separate frozen comparison programs agreed on 17,354 and 5,758 rows. Both INCOMPLETE as predicted. Without the fixed cut-off nine rows at six events would trigger warnings, all finite terms in four of six boxes. Worst difference · 1.9 times summed stated errors.",
       "repairs_trial": "Planned stops left processes running. The sealing script missed a regenerated run list after checks. Draws allowed the public trial seed. Planted cases tested each repair.",
       "folder": "26 Dec, 16:55 UTC · Trial folder built. All 132 files from four contributors matched their digests. Around 17:00 · nine checks unmet (missing records or unclear text, no program fault). Unrehearsed then · third accuracy level with the frozen program, multiple replacements, complete third calculation and ten events together.",
-      "deadlines": "The first blind test failed. Second test · Draw and runs share 40 hours ending at 08:00 UTC on 30 Dec. No verdict date is promised. Limits, ranges and event types stay fixed. Another FAIL ends this series.",
+      "deadlines": "The first blind test failed. We allowed 40 hours for the second draw and runs, ending at 08:00 UTC on 30 Dec. Limits, ranges and event types were fixed beforehand.",
       "dress": "26 Dec · Public rehearsal, not a blind test. Two draws agreed. All 30 events accepted in 88 minutes. We deliberately ran one of ten. Both finished in 34 minutes. Both said INCOMPLETE as expected. All 2,879 rows agreed there (maximum 7.9% of the limit). No failed gate, reserve, refusal or cut-off run tested.",
       "texts": "Six independent readers (same model) found 118 text issues, corrected 26 Dec. No limit, range or program changed. 27 Dec · Two small checking programs rejected a correct result when an interrupted step had been repeated and the event went on. Both corrected. 48 correct made-up cases pass, 95 planted faults are caught (author's check). One more reader found 16 issues in the claim texts, one number was too good. On 27 Dec two of the 20 checks rested on incomplete work. We have no later report on those two checks or the independent repeats of the author's tests. No limit, range, amplitude program or comparison rule changed.",
       "draw_trial": "Earlier trial · 25/25 gates accepted (62,886 CPU s). Same decisions on 23/23 common events. Planned stop untested.",
-      "madloop": "Two more events against MadLoop · first program, tree and one loop within {7.0e-15} and {3.4e-15} of the tree. Colour sums only."
+      "madloop": "Two more events against MadLoop · first program, tree and one loop within {7.0e-15} and {3.4e-15} of the tree. Colour sums only.",
+      "verdict_lines": [
+        "# gg -> t tbar H at two loops, part with one light-quark loop: the second blind test is INCOMPLETE",
+        "**Programme status: REFUSE.** Word formed on 29 December 2026, 04:03:03 and 04:04:12 UTC by the tester: INCOMPLETE and, separately, by the second reader: INCOMPLETE. The first blind test (24 December 2026) is FAIL and stays FAIL.",
+        "",
+        "**What it means.** Two calculations of 407 graphs, A (jg16) and B (kit 7.0.3), were compared at 15 new events; 116 graphs also with older programs in place of B (third table), 28 cases at two events with a third calculation (check X). No row that counts is FAIL, but the test did not reach what the rules ask for a PASS. L = limit of a row, S = size of a graph, u = stated error of one side; OPEN = missing or not decided. INCOMPLETE is not a weaker PASS, and it never becomes one: no sentence of agreement is allowed, also no count of good events or graphs, and no number of either side for this part is given out.",
+        "",
+        "**What is missing.**",
+        "- event H1_1: refused by B (graph D0935 at order e^0, u = 0.58 L, above L/2), and not replaced because: five replacements used (C1_0, C3_0, N1_0 and H1_0, each by the first reserve of its kind, and N1_1, by the second one; they come before H1_1 in the order of the rules)",
+        "",
+        "**What is reported all the same.** Refusals of each side: 1 of 15 by A, 6 of 15 by B, each with its reason (exit code and text of the program, or the row that was missing or had u above L/2; from the command `refuse`).",
+        "- A, N1_0: exit code 6 with the line `FINITE-SHORT` (fewer digits reached than asked for); 5 rows with u above L/2: D0935, D0938, D0940, D0942 and D0950 at e^0; largest u 0.83 L.",
+        "- B, C1_0: exit code 3; 37 rows missing: D0934 to D0939 at all five orders, for which the program gave `rounding` as its reason, and REST, I_l, F and four poles, which need them.",
+        "- B, C3_0: exit code 0; 11 rows with u above L/2: D0936 at e^0, D1010 and D1016 at all five orders; largest u 1.5 L.",
+        "- B, H1_0: exit code 0; 2 rows with u above L/2: D0937 and D0939 at e^0; largest u 0.58 L.",
+        "- B, N1_0: exit code 0 after level 3; 13 rows with u above L/2: D1010 and D1016 at e^-2 to e^0, I_l, I_lh, F and four poles; largest u 2.3e6 L. After level 3 the u of D1010 and D1016 is the larger of the own error and the difference between level 3 and level 2; the sum of these differences is added to the u of I_l, I_lh, F and the poles.",
+        "- B, N1_1: exit code 0 after level 3; 19 rows with u above L/2: D1010 and D1016 at all five orders, I_l, I_lh, F and six poles; largest u 7.0e10 L. u as at N1_0.",
+        "- B, H1_1: exit code 0; 1 row with u above L/2: D0935 at e^0; u 0.58 L.",
+        "",
+        "N1_0 is refused by both sides and counts as refused by A. A side whose numbers are missing because of a line `wrong` is not a refusal and is not counted here, also if the comparison program prints `refused by` for it. Numbers of a call that does not count, but that differ from the other side by more than the limit: none; they give no word. Every row with a difference above the limit and every mark SMALL (difference above three times the errors, but within the limit), also at replaced events, N1 to N4 separately, with event and size: none at N1, none at N2, none at N3, none at N4, none at the other kinds. In the second table, made without the three allowances in the errors (factor 2 for A; factor 3 and 2e-7 S for B at D0934 to D0939), 14 more rows would carry the mark SMALL, all of them light boxes (D0934 to D0939) at order e^0, at C1_1, C2_0, C3_1, N1_2, N2_0, T1_0 and H1_1: there the difference is above three times the errors without the allowances, so those errors are too small at these rows and the allowances cover it. The allowances are not proven bounds. This table gives no word. The older programs of the third table are forerunners of A: the first program was built from them (CLAIM.md). So this table is no independent check, whatever its rows say. CPU time and wall time. A 20390 CPU s (15 calls); B 402383 CPU s (21 calls, levels 1 to 3); older programs for the third table 3480 CPU s (15 calls); draw with its gates 87511 CPU s; repeats of gate B 9828 CPU s; together 523592 CPU s. The time of the third calculation does not stand in the log of the test. Wall time: draw 1 h 51 min, runs 9 h 58 min; from the first call of the draw (28 December, 16:00:19 UTC) to the end of the last run (29 December, 03:54:34 UTC) 11 h 54 min.",
+        "",
+        "**What does not follow.** That one of the two programs is wrong: no row that counts is FAIL. That they agree. That the missing part is harmless: a side refuses where its own errors are large, so what is missing is not a random part. Light boxes (D0934 to D0951) are among it: no third calculation reaches them.",
+        "",
+        "**What happens next.** The folders are closed; no run is added to this test. The first test stays FAIL. There is no second round of this test (RULE.md). Whether a further test is made, with new events, new random numbers and rules written before, is decided afterwards; it would be a new test with its own name, and this word stays beside it."
+      ]
     }
   },
   "no_light": {
@@ -700,14 +724,14 @@
     "exchange": "In 22 of the 378 tested results (378 of 402), stated error was smaller than the shift on exchanging integrals (maximum {3e-14} of largest coefficient). Sums require larger errors, chiefly D471, D473 and D481. Shared errors can escape.",
     "paths_693": "500 to 693 GeV · 46 of 71 charts have no true singularity on the path. In the other 25, return or alternate paths checked each singularity. Largest difference per integral 2⁻⁶⁶ (limit 2⁻⁶⁰). Neither 500 GeV starts nor regulator set B tested.",
     "wrong_event": "The second program’s numerical tests missed a planted wrong event in one part (errors up to {4e-5} of the largest order), but file checks added before the first run reject it.",
-    "repeat_693": "First sample chosen by cost and size, not randomly · about 42% of total graph size. Shared code, graph list and conventions can hide errors despite agreement far inside the stated error. The author knew the event and earlier leading-colour reports. A search of the author's log found none of these graphs alongside six or more digits (other forms could escape).",
+    "repeat_693": "First sample chosen by cost and size, not randomly · about 42% of total graph size. Shared code, graph list and conventions can hide errors even when values agree. The author knew the event and earlier leading-colour reports. A search of the author's log found none of these graphs alongside six or more digits (other forms could escape).",
     "angle": "Three of nine integral groups missed the indirect rotated path check ({1e-8} to {8e-4} of the largest order, limit {1e-10}). The estimate was too coarse. All three met the limit at another angle by direct calculation under a rule fixed before any result. All 24 entries agree within {8e-18} of the largest order. Five more met the rule on repeat, one in the full test. All nine checked at two angles. Starts, paths, reduction, numerators and signs are the same at both angles and are not tested by this.",
     "last_paths": "We are still calculating the remaining integrals for M183 (eight graphs) and Mea3 (three). Checks can still fail.",
     "dry_run": "15:47 UTC · Two independently written programs recovered a known sum with invented inputs only. 20 commands, both checks required. Planted faults · 28, then 47. Nothing detects the same wrong finite part in both calculations of a graph, so agreeing sums are no proof. Both checks also passed faults that preserve the total, a stated error 1000 times too small, a finite part wrong by {5e-7} of its graph and a wrong event in a file header.",
     "equations": "RustRed, independent of the generators, matched 13,121 reduction rows across four groups and detected all 108,556 planted changes. One point modulo one prime tests only the equations.",
     "today": "1,710 CPU s across four separate runs · one new event, 442 graphs, 500 to 693 GeV.",
     "missing_runtime": "Transport approved for internal use under conditions. Unreleased. No public call or full-event run.",
-    "growth": "Starts support about six digits. We refuse requests for 16 digits. No all-colour finite call. Integral checks do not test coefficients, numerators or any finite sum. Starting errors grew up to 3 × 10¹² in a 296-integral group (median 100). For {1e-24} we need 36–37 starting digits, unavailable at 693 GeV.",
+    "growth": "The earlier estimate of six digits from the starts is under review. We refuse requests for 16 digits. No all-colour finite call. Integral checks do not test coefficients, numerators or any finite sum. Starting errors grew up to 3 × 10¹² in a 296-integral group (median 100). For {1e-24} we need 36–37 starting digits, unavailable at 693 GeV.",
     "transport_time": "971 CPU s, down from 42,100 (43× faster). One run on a shared machine, 251 s elapsed on four cores.",
     "transport_audit": "Pre-fix build · 26 Dec, 22:43 UTC · Independent audit · HOLD. Seven ways to understate errors, four aborts or silent acceptances, two wrong refusals. Author reports seven interim fixes. In 28,850 random cases with known solutions, no claimed success was wrong. One understated error remained where the program reported failure. The auditor’s 13 tests still awaited a rerun then.",
     "line_check": "34 of 402 lines using transported integrals missed a limit against sealed results (368 met both). Eight lines (D471, D473, D479, D481) differed by {3e-12} to {9e-11} of their largest order (limit {1e-12}), within sealed stated errors. At {eps3}, 28 lines exceeded the sum of both stated errors by factors of 1.3 to 17 (two among the eight, maximum {3e-21} of the largest coefficient). 27 Dec · New rule, four times the printed error plus {1e-30} of the coefficient. Tested on 555 values from the 693 GeV repeats that were not used to choose it, none outside. At 500 GeV that test was inconclusive. No sealed number changed. Errors shared by all runs stay invisible.",
@@ -717,10 +741,10 @@
     "last_check": "A second account matched the exact integrands and all integral coefficients for the last 11 graphs (16 entries). Largest relative coefficient difference · {1.7e-33}.",
     "last_limit": "We compared the integrands modulo a prime. A common factor was outside that check. For D535, set B, the second calculation ran the original program to make the reference file. We still need to repeat the comparison with the author’s own file. These checks give no graph values.",
     "gluon_poles": {
-      "new": "One closed top loop, Higgs on the open top line.",
-      "result": "PASS · All powers at 500 GeV. {N2}, {N0}, {Nm2} · 36/36 new tests, combined 12/12 at N = 3 excluding {N4}.",
+      "new": "371/3,077 graphs · One closed top loop, Higgs on the open top line.",
+      "result": "PASS · All powers at 500 GeV. Other groups remain partly untested.",
       "limits": "Prediction known, not blind. No finite part.",
-      "scale": "{eps1} · Fractions of tolerance, same rounded input only.",
+      "scale": "{eps1} · Fractions of the allowed difference from the prediction, same rounded input only.",
       "rows": [
         [
           "N2",
@@ -759,13 +783,13 @@
         ]
       ],
       "precision": "Exact input · prediction uncertainty up to {3.1e-3} of tolerance (new powers), {4.4e-4} at 693 GeV.",
-      "weak": "{Nm2} at {eps3} tests nothing. In 12, 12 and 10 graphs respectively, an integral has a second source on only one of two point sets.",
+      "weak": "{Nm2} at {eps3} tests nothing. In 12, 12 and 10 graphs respectively, an integral has a second source on only one of two sets of ε values.",
       "repair": "Before opening we raised 196 error estimates the second reader found too small.",
       "second_energy": "693 GeV · The test misses integrals without a second calculation in 46/236 graphs.",
-      "path": "Threshold-free transport lacks a test for close pole pairs. Evidence of no effect covers current quark integrals only.",
-      "earlier": "{N5} without a closed top loop met the pole tests at both energies. Other groups remain untested.",
+      "path": "On paths without a threshold, the program does not check for close pairs of poles. Evidence of no effect covers current quark integrals only.",
+      "earlier": "We are checking the 122 files across the opened tests. At 693 GeV we raised the errors of twelve value files. We tested poles along the path by comparison alone. We estimated how much the starting errors grew, without a bound. On five sets covering 27 graphs, the second program checked relative differences of {5.8e-23} and {2e-21} to {6e-21}, short of the stated precision. A finer repeat was ordered. Two calculations differed by more than the stated error in 14 of 40 pole entries in one chart, together {1.7e-5} of the allowed difference at {eps1}. No incorrect value was found.",
       "test": "At {eps4}, {eps3}, {eps2} and {eps1}, the sums match the prediction for both Born colour orders together and separately. The tolerance is the allowed difference from the prediction. The last column gives the error used in the test. The first three rows were opened together on 28 Dec at 20:30 UTC. The combined test at N = 3 uses only those rows. Their nonzero counts exclude 10, 6 and 0 zero graphs respectively. For the three new powers the largest difference is {3.8e-10} of tolerance with the same rounded input only. With exact input the prediction uncertainty reaches {3.1e-3} of tolerance.",
-      "limits_detail": "The prediction at {eps3} for {Nm2} is smaller than the tolerance. All three predictions vanish at {eps4}. Errors that cancel or affect only the finite part can escape. No finite value adopted. The transport program does not look for close pole pairs on paths without a threshold. An argument tested on quark paths indicates no effect on the integrals in use. The corresponding check for gluon paths remains open.",
+      "limits_detail": "The prediction at {eps3} for {Nm2} is smaller than the tolerance. All three predictions vanish at {eps4}. Errors that cancel or affect only the finite part can escape. No finite value adopted.",
       "checks": "The correction affected 122, 58 and 16 entries at {eps3}. The first check used an older, larger error. The values did not change. Three entries were just below the limit of 2 (1.949, 1.985 and 1.967).",
       "tail": "Six graphs supply 39%, 62% and 65% of the counted error at {eps1}. Their series tail estimate remains untested. The second reader did not check how the 72 limits were set or the truncation test for fits through ε⁹. That test cannot distinguish truncation from faulty inputs.",
       "numbers": "{N4} met 12/12 tests at each energy. Both use 236 graphs, 226 nonzero and 10 zero. At 500 GeV, 223 graphs have a second source for every integral. For 24 graphs we transported values from another point.",
@@ -777,33 +801,39 @@
       "classes": [
         [
           "Other method or auxiliary masses on different lines",
-          604,
-          225,
-          829
+          700,
+          365,
+          1065
         ],
         [
           "Second calculation, possible shared error",
-          706,
-          377,
-          1083
+          633,
+          258,
+          891
         ],
         [
-          "Weaker check",
-          248,
-          214,
-          462
+          "Two placements, one per ε set",
+          193,
+          238,
+          431
         ],
         [
-          "One calculation",
-          72,
-          16,
-          88
+          "One source",
+          102,
+          4,
+          106
+        ],
+        [
+          "Second source on one ε set only",
+          60,
+          11,
+          71
         ],
         [
           "No complete value",
-          431,
-          133,
-          564
+          373,
+          89,
+          462
         ],
         [
           "Zero",
@@ -812,35 +842,58 @@
           51
         ]
       ],
-      "correction": "Counting equivalent lines separately overstated checks on about 50 graphs. We grade the weakest integral, excluding coefficients and colour factors.",
-      "meaning": "28 Dec, 20:20 UTC · The first row requires a second calculation by another method or with auxiliary masses on inequivalent lines. In the second row both calculations could share a blind spot. Weaker checks use two placements, one per set (353), or a second source on one set only (109). The released tables of poles or finite parts cover 1,954 of 3,313 graphs at 500 GeV.",
-      "gaps": "Of 3,077 graphs, 319 have no pole to test. D0742 and D0752 enter none of the opened tests. They block N and N³ and the sum without a closed top loop at N = 3. Older direct values support the relation on set A. On set B they differ by up to 91 and 1.6 stated errors respectively. The cause is unknown. Coarse paths are one possibility. New direct calculations are running."
+      "correction": "We grade the weakest integral, excluding coefficients and colour factors. Counting equivalent lines separately overstated checks on about 50 graphs.",
+      "meaning": "A direct calculation of all products of one-loop integrals moved 229 graphs into the first row. Of the 176, 50 vanish by colour and 126 have no scale. The 44 were calculated earlier. The 16 top bubbles on external gluons enter renormalisation. In the first row the second calculation uses another method or puts auxiliary masses on inequivalent lines. In the second, the calculations could share a blind spot. Each set samples different ε values. “Two placements” means that each set has its own placement of auxiliary masses, with no second placement on the same set. The released tables of poles or finite parts cover 1,954 of 3,313 graphs at 500 GeV.",
+      "gaps": "Of 3,077 graphs, 319 have no pole to test. D0742 and D0752 enter none of the opened tests. They block N and N³ and the sum without a closed top loop at N = 3. Older direct values support the relation on set A. On set B they differ by up to 91 and 1.6 stated errors respectively. The cause is unknown. Coarse paths are one possibility. New direct calculations are running.",
+      "stamp": "29 Dec · 04:24 UTC",
+      "powers": "{N2}, {N0}, {Nm2} · 36/36 new tests, combined 12/12 at N = 3 excluding {N4}.",
+      "fit": "The counted errors are estimates. Three times the fit residual can miss an incorrect input at the smallest ε. No such error has been found. We still need to check the inputs.",
+      "rules": "29 Dec · For graphs with a closed top loop we fixed the rules for using values carried through critical points. Before opening a comparison, we require an exact calculation showing that each point is harmless for that graph or a second source. Exact calculations cleared 20 more graphs. In one family an independent numerical test found the same 38 of 211 integrals affected at one point and none at three others. No further comparison has been opened.",
+      "factors": "693 GeV · One closed top loop at the highest colour power. All 582 lines from graphs that factor into one-loop integrals now have a second calculation, 540 of them new. This is not a new pole test.",
+      "inventory": "Of 3,313 graphs, 3,077 remain after excluding 176 exact zeros, 44 with two top loops and 16 external gluon corrections.",
+      "other_energy": "No stricter count at 693 GeV.",
+      "raised": "29 Dec · The {N5} pole tests without a closed top loop at 500 and 693 GeV are open again. We are rechecking the other thirteen opened tests with the full safety factor. We are checking whether their errors also lack the correction for zero mass. If so, their sums are larger. The table records the errors counted at opening.",
+      "again_500": "On 29 December we reopened the {N5} pole tests without a closed top loop at 500 and 693 GeV because the larger safety factor made some stated errors very large. We fixed the rule before adding the errors. Two separate programs found the same incomplete sums at {eps1}, including the prediction error. They came to 0.23 of the allowed difference at 500 GeV and 0.30 at 693 GeV. The limit is one third. Later that morning we found that some errors lacked a correction. The program measures the error of the last step relative to values on a circle around zero auxiliary mass. The value at zero mass can be smaller, so the same error can be larger relative to that value. With the missing part added in the most cautious way, single lines alone pass the limit at both energies; this is an upper estimate and does not show that a value is wrong. We are now measuring this part. Both tests are open until we redo the sums. No value changed.",
+      "again_693": "We already knew the values agreed, so the rule was not blind. At 500 GeV the newer runs for five graphs used the same program and equations, so shared faults would go undetected. Only one program calculated the five differences. A separate comparison of integrals stopped. For one family we measured error growth with just one random sample. At 693 GeV four lines from one family account for most of the earlier sum. The two runs used the same integral files, so no more precise run supports those lines. We estimated how much their errors grew and included an extra allowance set in advance. For 14 other lines we have no measurement of the growth along the original path. The safety factor comes from measurements, and we have no proof that it bounds the error. It can be too small for random errors at every step."
     },
     "last_news": "Last 11 · integrands and coefficients agree. D535 awaits the author’s coefficient file. No finite sum.",
     "shared_method": "Both calculations share equations, elimination, series and long arithmetic code for many graphs.",
-    "transport_approval": "28 Dec, 12:33 UTC · Transport version 3 cleared the audit for internal use under conditions. Crossing a threshold requires checks before and after, plus a value from another start for each chart and energy region. Some paths are excluded. A starting error can be understated without warning. Use one fewer digit than measured for the least accurate starting integral. At 600 GeV, 56 of 142 charts still need better starts. Version 2 remains approved for paths without a threshold at 500 and 693 GeV.",
+    "transport_approval": "28 Dec, 12:33 UTC · Transport version 3 cleared the audit for internal use under conditions. Crossing a threshold requires checks before and after, plus a value from another start for each chart and energy region. Some paths are excluded. A starting error can be understated without warning. Use one fewer digit than measured for the least accurate starting integral. At 600 GeV, 56 of 142 charts needed better starts then. Version 2 remains approved for paths without a threshold at 500 and 693 GeV.",
     "finite_plan": {
       "scope": "639 graphs · No finite sum.",
       "light": "477 without closed quark loops",
-      "table": "Two separate programs agree on 658/674 table entries. Missing · 16 from 11 graphs.",
+      "table": "Two programs chose the same 658/674 entries from shared stored values. Missing · 16 from 11 graphs.",
       "forecast": "48 pole tests pending. Forecast · around 30 Dec.",
       "heavy": "156 with one closed top loop",
       "poles": "Both sums match all 24 poles predicted beforehand. Eight graphs need second finite values.",
       "double": "6 with two closed top loops",
-      "done": "Complete. Two derivations agree on subtraction terms for both top-loop groups.",
+      "done": "Finite part calculated but never compared.",
       "assembly": "Final sum · two separately written programs tested only on invented numbers.",
-      "timing": "At 600 GeV, 658/674 entries took 253 s on 16 cores but imprecise starts left an unusable stated error (0.1 of the subtraction term).",
+      "timing": "600 GeV · Measured 253 s on 16 cores for 71/77 charts without a repeat.",
       "families": "14 of 15 older family sums agreed. One exceeded the allowed error at {eps3} and {eps1} (1.14 and 1.08 times the limit). We doubled the older error estimate after seeing this. Both now fit.",
-      "detail": "The table for the 477 selects values and errors. It is not a sum of the 477 graphs. The programs matched in all 7,896 fields, with 14 entries provisional. The older family sum now differs by 0.572 and 0.539 of the revised limits. The specific integral responsible remains unknown.",
-      "top": "For the 156, both sums were sealed before comparison. The largest difference was 1.84 summed errors. The prediction and subtraction share known pole formulas. This does not check the finite part. For the six graphs the poles cancel to {4e-15} in a nonblind check. The two subtraction calculations agree within {1.3e-14} relative.",
-      "addition": "The 20:38 UTC report covered one of the two planned cross-checks of the final programs. It used invented values, a changed stopping limit in a copy and a partly known answer. The timed 600 GeV run excludes the one-time calculation of starting values. The cores were shared. No complete event time is available."
+      "detail": "Both programs select from the same stored values and errors. Neither recalculates the graphs. The table for the 477 selects values and errors. It is not a sum of the 477 graphs. The programs matched in all 7,896 fields, with 14 entries provisional. The older family sum now differs by 0.572 and 0.539 of the revised limits. The specific integral responsible remains unknown.",
+      "top": "Two derivations agree on subtraction terms for both top-loop groups. For the 156, both sums were sealed before comparison. The largest difference was 1.84 summed errors. The prediction and subtraction share known pole formulas. This does not check the finite part. For the six graphs the poles cancel to {4e-15} in a nonblind check. The two subtraction calculations agree within {1.3e-14} relative.",
+      "addition": "Both programs for the final sum agreed in a joint test on invented numbers. A check that four graphs vanish exactly is still missing. The 20:38 UTC report covered one of the two planned cross-checks of the final programs. It used invented values, a changed stopping limit in a copy and a partly known answer.",
+      "costs": "600 GeV · The measured 253 s covered 658/674 entries, starting from stored values on 16 shared cores, but the starting values were too imprecise for a usable stated error. All 142 sets for these charts now have a settled run. No independent calculation at this energy. Forecast on 16 quiet cores for these charts · 4.8 min, or 8.9 min with one extra run per set. Six charts covering 11 graphs remain untimed. No complete event time is available.",
+      "gluon_cost": "Gluon forecast once all starts exist · about 30,000 CPU s per event, around 30 min on 16 cores, uncertain by a factor of two either way. Some events above 693 GeV remain out of reach."
     },
     "programs": {
-      "public": "The version intended for publication could ignore a weak pole. A second review found errors over a million times the stated error in constructed tests. We fixed the fault. The fix awaits review. None of our values uses this version.",
+      "public": "The next public version of the transport program will describe its stated errors as estimates. It claims no test of them.",
       "fast": "An auditor checked a faster method. It agreed on 242 integrals and ran 2.8 times faster. Its errors are too large for finite parts. We use it for comparisons only. A larger run stopped before returning a value.",
-      "repeat": "With more points, we repeated all 108 gluon transports and all 71 quark transports. The largest shifts in units of stated error were at most 0.002 for gluons and 0.025 for quarks. The quark repeat covered set A only. The true solution must be smooth along the path. The program does not test this.",
+      "repeat": "With more points, we repeated all 108 gluon transports and all 71 quark transports. The largest shifts in units of the errors stated at the time were at most 0.002 for gluons and 0.025 for quarks. The quark repeat covered set A only. The true solution must be smooth along the path. The program does not test this. This does not test the starts.",
       "fits": "We reviewed the fit errors behind every released number. Those errors alone leave the printed digits unchanged. This check excludes integrals, coefficients and conventions.",
-      "current": "28 Dec, 19:00 UTC · Transport version 3.1 cleared review under ten conditions. Every value used in a result needs a repeat. Starting errors can still be too small. At 693 GeV, 16 quark test graphs omit starting errors. Some starts have 25–27 digits instead of 29–31."
+      "current": "28 Dec · Transport version 3.1.2 cleared review for internal use under conditions, including requests above 24 digits through 50. No independent comparison above 24 digits on a large chart. Every value used in a result needs a repeat. This review did not establish the starting errors."
+    },
+    "start_errors": {
+      "title": "Starting errors · 29 December",
+      "cause": "Randomly varying starts showed our program understated errors after transport to another energy. We now multiply last-step errors by 200,000 instead of about 1,000.",
+      "repeat": "More points miss this. One 600 GeV family settled with 40 points. Testing its start needed 271.",
+      "outcome": "Values are unchanged. Missing error terms leave both {N5} tests open. For gluons with a closed top loop, no error in 4,230 lines from 25 sealed results reaches a third of the allowed difference. The missing part named above is already contained in these errors.",
+      "ongoing": "We’re testing starts individually.",
+      "total": "500 GeV quark errors without light-quark loops. This sum of 1.4e-13 GeV^-2 lacks the same part, so the true sum is larger. A first table that adds it for 65 charts, not yet complete, gives 3.2e-13 instead of 5.9e-14 GeV^-2 for these charts. Both are far below the working goal of 6e-10. The larger factor initially gave 8.0e-12 GeV^-2, mostly D532. Repeating only D532’s last step found no missing piece. D532 contributes 4.1e-17 GeV^-2. A second method agrees within its own stated error. Coverage includes 642/674 terms without closed quark loops and 156 graphs with a closed top loop. 32 errors remain open.",
+      "limits": "About half the sum is an upper limit for the 156 graphs with a closed top loop. The three largest single terms, D531, D534 and D530, belong to the same family as D532. They still use the old last step with the factor of 200,000. The new error for the last step of D532 is a floor set by the working precision. It was not measured. The second calculation’s stated error exceeds the difference between the two calculations and is uncertain for this family. Among the terms in the sum there are 32 from two families of integrals whose error is 1,000 times the difference of two calculations, and for the most important of these terms the two calculations had the same settings. For 119 terms the two programs that we compare use the same method, so a fault of the method itself would not be seen. Faults common to all our programs are not included. This replaces the earlier error sum, because some errors of our starting values had been stated too small. No value is withdrawn.",
+      "detail": "We first saw the problem on 28 Dec and wrongly set it aside. Transport version 3.1.2 and earlier can understate the starting error even after a repeat settles. A return trip tests the path, not the starting value. Until we test each start, the error estimates for carried values remain provisional.",
+      "sample": "At 693 GeV a random change to the old starts moved some quark lines much more than their stated errors. We are repeating 24 of 142 sets. We claim no accuracy for those lines. We have no corresponding measurement for gluons there."
     }
   },
   "history": {
@@ -870,12 +923,27 @@
   },
   "log": [
     {
+      "date": "2026-12-29",
+      "time": "04:04",
+      "text": "Gluons · FAIL on 24 Dec. Second blind test: INCOMPLETE.",
+      "priority": 0,
+      "highlight": "FAIL · 24 Dec blind gluon test. Second test: INCOMPLETE."
+    },
+    {
+      "date": "2026-12-29",
+      "time": "03:38",
+      "text": "We raised the error estimates for starting values. No values changed.",
+      "priority": 1,
+      "highlight": "Gluon poles · {N5} (no closed top loop) open again at 500 and 693 GeV.",
+      "folded": true
+    },
+    {
       "date": "2026-12-28",
       "time": "20:30",
       "text": "Gluon poles · {N2}, {N0}, {Nm2} at 500 GeV · 36/36.",
       "limits": "Not blind. No finite part.",
       "priority": 1,
-      "highlight": "Gluon poles · {n0}, one top loop, Higgs on open line. All powers agree at 500 GeV."
+      "folded": true
     },
     {
       "date": "2026-12-28",
@@ -894,10 +962,9 @@
     {
       "date": "2026-12-28",
       "time": "17:56",
-      "text": "The first blind gluon test failed. Second draw complete. Ten events running. No result.",
+      "text": "The first blind gluon test failed. Second draw complete.",
       "folded": true,
-      "priority": 0,
-      "highlight": "FAIL · 24 Dec blind gluon test. Second running."
+      "priority": 0
     },
     {
       "date": "2026-12-28",

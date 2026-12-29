@@ -913,7 +913,7 @@ summary:before{flex-shrink:0}
 .event-cost dt{font-weight:620}
 .event-cost dd{margin:0}
 
-#gg-poles,#qq-finite{scroll-margin-top:18px;margin-bottom:18px}
+#start-errors,#gg-poles,#qq-finite{scroll-margin-top:18px;margin-bottom:18px}
 #gg-poles .groups td,#gg-counts .groups td{font:inherit;font-variant-numeric:tabular-nums;white-space:nowrap}
 #gg-poles .groups caption{text-align:left;color:var(--body);margin:8px 0 4px}
 .stored .groups :is(th,td){padding:4px 5px;vertical-align:middle}
@@ -935,3 +935,13 @@ summary:before{flex-shrink:0}
 #gg-counts,#qq-finite,#gg-poles{min-width:0}
 #gg-counts .groups,#gg-poles .groups{margin-bottom:8px}
 #gg-counts details,#gg-poles details,#qq-finite details{margin-top:9px}
+
+#gg .blind-verdict{overflow-wrap:anywhere;margin-bottom:16px}
+#gg .blind-verdict ul{padding-left:1.3em;margin:6px 0}
+#gg .blind-verdict li+li{margin-top:5px}
+#gg .blind-verdict code{white-space:normal}
+#start-errors .quantity{white-space:nowrap;font-weight:620}
+#start-errors .total{border-left:2px solid var(--warm);padding-left:10px;margin-block:10px}
+#start-errors details{margin-top:9px}
+@media(max-width:360px){.map .state.testing{font-size:11px;letter-spacing:-.02em}}
+@media(max-width:550px){#gg-counts h3 span{display:block;margin:3px 0 0}}

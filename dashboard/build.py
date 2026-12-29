@@ -2,6 +2,7 @@
 from collections import defaultdict
 from datetime import date, datetime, timedelta, timezone
 from getpass import getuser
+from hashlib import sha256
 from html import escape
 import json
 import math
@@ -14,7 +15,7 @@ REPO = "https://github.com/ValentinHirschi/pp_tth"
 ARCHIVE = REPO + "/blob/5a429b350e537fa459ef7b86ea7e24d5d904db2d/dashboard/index.html"
 UTC = timezone.utc
 STATES = {"Released": "released", "Under test": "testing", "Fixed points only": "fixed"}
-MAP = {"Released": "released", "In audit": "testing", "In progress": "working", "500 GeV only": "fixed", "Unreleased": "fixed"}
+MAP = {"Released": "released", "In audit": "testing", "INCOMPLETE": "testing", "500 GeV only": "fixed", "Unreleased": "fixed"}
 TIMED = {"born_poles", "one_loop", "two_light", "two_loop_poles", "quark_nl1"}
 Q = '<i>q</i> <i class="bar" aria-label="antiquark">q</i>'
 G = '<i>gg</i>'
@@ -85,6 +86,10 @@ def screen(data):
         # A fault that passed both checks went undetected. Keep screening all other uses.
         if isinstance(data, dict) and isinstance(data.get("no_light"), dict) and value == data["no_light"].get("dry_run"):
             line = line.replace("Both checks also passed faults that preserve the total,", "", 1)
+        # The frozen second verdict explicitly denies a bound.
+        if ("The allowances are not proven bounds." in line and isinstance(data, dict)
+                and value in data.get("work", {}).get("gg", {}).get("verdict_lines", [])):
+            line = line.replace("The allowances are not proven bounds.", "", 1)
         require(not OVERCLAIM.search(line) and not re.search(r"(?<!\bnot )\bpassed\b", line, re.I),
                 "Unsupported claim")
 
@@ -252,7 +257,7 @@ def validate(data, now):
                     and data["work"][ch]["verdict"] == ("Released, reviewed" if released else "In audit"),
                     "Quark verdict differs from table")
         else:
-            require(cells["n1"] == "In progress", "Incorrect gluon state")
+            require(cells["n1"] == "INCOMPLETE", "Incorrect gluon state")
             require(cells["n0"] == "500 GeV only", "Check the gluon coverage")
             continue
         require(cells["n0"] == "Unreleased", "Check the quark coverage")
@@ -279,17 +284,24 @@ def validate(data, now):
               "repeat_checks", "repeat_scope", "box_refusal", "box_rate", "cross_check", "public_818",
               "opening", "repairs_trial", "folder", "deadlines", "dress", "draw_trial", "texts", "madloop",
               "freeze_list", "six", "review", "open_repair", "package", "erratum", "reruns", "clock", "sensitivity")
-    require(set(gluon) == {"total", "calculated", "listed", "excluded", *fields}
+    verdict = gluon.get("verdict_lines")
+    require(isinstance(verdict, list) and all(isinstance(v, str) for v in verdict)
+            and sha256(("\n".join(verdict) + "\n").encode()).hexdigest()
+            == "79e3ecca691b871ad157f1bdf7c45dfd2825451cae035b6b06c6a672f35b6ec9",
+            "Keep the fixed second verdict verbatim")
+    require(set(gluon) == {"total", "calculated", "listed", "excluded", "verdict_lines", *fields}
             and all(isinstance(gluon[k], str) and gluon[k].strip() for k in fields),
             "Report the failure, cause and next steps")
     evidence = {
-        "next": ("Second blind test", "28 Dec draw", "Ten events running"),
+        "next": ("Second blind test: INCOMPLETE.", "One event was refused by the second program",
+                 "no replacement was left.", "No compared number failed."),
         "freeze_list": ("Two readers independently", "obsolete draw ranges and rules",
                         "before sealing or opening", "higher energies", "closer to rest",
                         "automated and manual checks", "mismatch blocks the draw",),
         "six": ("16:12 UTC", "Six public events, first pass", "21–29 minutes on 26 cores", "no timeout", "638 GeV",
                 "already counted among refusals", "2,298 of 2,299", "below 1%", "reserve at 707 GeV"),
-        "needed": ("Ends by 30 Dec, 08:00 UTC", "No result"),
+        "needed": ("This is not a pass, and no agreement may be claimed from it.",
+                   "The first blind test (24 December) FAILED."),
         "dress": ("26 Dec", "Public rehearsal, not a blind test", "Two draws agreed", "30 events accepted",
                   "88 minutes", "one of ten", "34 minutes", "INCOMPLETE as expected",
                   "2,879 rows", "7.9% of the limit", "No failed gate, reserve, refusal or cut-off run"),
@@ -300,7 +312,7 @@ def validate(data, now):
                   "independent repeats", "16 issues", "one number was too good", "two of the 20 checks rested on incomplete work",
                   "No limit, range, amplitude program or comparison rule changed"),
         "madloop": ("Two more events", "MadLoop", "first program", "tree and one loop", "Colour sums only"),
-        "status": ("Not approved", "box errors remain understated"),
+        "status": ("The second program", "understates some box errors", "No approval or guarantee"),
         "event": ("eight public events", "none blind", "Both frozen programs", "407 graphs agree at seven",
                   "second program refused 638 GeV",),
         "branch_news": ("26 Dec", "second program", "silent wrong branch", "two 1220 GeV sample points", "fixed",
@@ -359,9 +371,8 @@ def validate(data, now):
                    "17:00", "nine checks unmet", "missing records or unclear text",
                    "no program fault", "Unrehearsed then", "third accuracy level", "multiple replacements",
                    "complete third calculation", "ten events together",),
-        "deadlines": ("Limits, ranges and event types stay fixed",
-                      "first blind test failed", "Draw and runs share 40 hours", "08:00 UTC on 30 Dec",
-                      "Another FAIL", "No verdict date is promised"),
+        "deadlines": ("first blind test failed", "40 hours for the second draw and runs",
+                      "08:00 UTC on 30 Dec", "were fixed beforehand"),
         "plan": ("600 GeV", "stop mid-pass", "first pass restarted from scratch",
                  "finished without manual repair", "1177 GeV", "gave no numbers", "All six boxes", "85%",),
         "clock": ("four timing limits", "cannot be split", "within two hours", "60.0 minutes", "idle time",
@@ -551,7 +562,7 @@ def validate(data, now):
                        "25 more graphs", "Four results are sealed", "no comparison reported"),
         "repeat_693": ("First sample", "cost and size", "not randomly", "42%",
                        "Shared code, graph list and conventions", "earlier leading-colour reports",
-                       "despite agreement far inside the stated error", "A search of the author's log",
+                       "even when values agree", "A search of the author's log",
                        "none of these graphs alongside", "six or more digits", "other forms could escape"),
         "second_event": ("693 GeV", "Second calculations agree for 52/442 graphs (chosen, not random)",
                          "No value enters the amplitude sum"),
@@ -661,16 +672,26 @@ def require_copy(section, evidence):
 
 def validate_gluon_poles(p):
     require_copy(p, {
-        "new": ("One closed top loop", "Higgs on the open top line"),
-        "result": ("500 GeV", "{N2}, {N0}, {Nm2}", "36/36", "12/12", "N = 3", "excluding {N4}"),
+        "new": ("371/3,077", "One closed top loop", "Higgs on the open top line"),
+        "result": ("PASS", "500 GeV", "Other groups remain partly untested"),
+        "powers": ("{N2}, {N0}, {Nm2}", "36/36", "12/12", "N = 3", "excluding {N4}"),
         "limits": ("not blind", "No finite part"),
-        "scale": ("{eps1}", "Fractions of tolerance", "same rounded input"),
+        "scale": ("{eps1}", "allowed difference from the prediction", "same rounded input"),
         "precision": ("Exact input", "{3.1e-3}", "{4.4e-4}", "693 GeV"),
-        "weak": ("{Nm2}", "{eps3} tests nothing", "12, 12 and 10", "second source", "only one of two point sets"),
+        "weak": ("{Nm2}", "{eps3} tests nothing", "12, 12 and 10", "second source", "only one of two sets of ε values"),
         "repair": ("second reader", "196", "too small", "Before opening"),
         "second_energy": ("693 GeV", "46/236", "without a second calculation", "test misses"),
-        "path": ("Threshold-free transport", "close pole pairs", "current quark integrals only"),
-        "earlier": ("{N5}", "without a closed top loop", "both energies"),
+        "path": ("paths without a threshold", "close pairs of poles", "current quark integrals only"),
+        "again_500": ("29 December", "reopened", "{N5}", "without a closed top loop", "500 and 693 GeV",
+                      "larger safety factor", "fixed the rule before", "Two separate programs", "incomplete sums",
+                      "including the prediction error", "0.23", "0.30", "limit is one third", "last step",
+                      "circle around zero auxiliary mass", "value at zero mass can be smaller", "most cautious way",
+                      "single lines alone pass the limit at both energies", "upper estimate", "does not show that a value is wrong",
+                      "We are now measuring this part.", "Both tests are open until we redo the sums", "No value changed"),
+        "again_693": ("rule was not blind", "same program and equations", "shared faults", "one random sample",
+                      "same integral files", "extra allowance", "14 other lines", "comes from measurements",
+                      "no proof that it bounds the error", "random errors at every step"),
+        "earlier": ("122 files", "without a bound"),
         "test": ("{eps4}, {eps3}, {eps2} and {eps1}", "match the prediction", "both Born colour orders together and separately",
                  "{3.8e-10}", "same rounded input only", "{3.1e-3}"),
         "limits_detail": ("Errors that cancel", "No finite value adopted"),
@@ -684,9 +705,19 @@ def validate_gluon_poles(p):
         "start": ("second start for only one of the two sets of ε values", "joint fit", "single program"),
         "transport": ("not an independent repeat", "starting values", "records", "starting flows",
                       "no direct second calculation", "74 graphs", "larger estimates count"),
+        "stamp": ("29 Dec", "04:24 UTC"),
+        "raised": ("{N5}", "without a closed top loop", "500 and 693 GeV are open again",
+                   "other thirteen opened tests", "full safety factor", "lack the correction for zero mass",
+                   "their sums are larger"),
+        "fit": ("estimates", "fit residual", "smallest ε", "No such error has been found"),
+        "rules": ("critical points", "exact calculation", "second source", "20 more graphs", "38 of 211",
+                  "none at three others", "No further comparison"),
+        "factors": ("693 GeV", "highest colour power", "582", "one-loop", "540"),
+        "inventory": ("3,077", "3,313", "176", "44", "16 external"),
+        "other_energy": ("693 GeV", "No stricter count"),
         "coverage": ("Gluon graphs", "N = 3", "500 GeV"),
         "correction": ("weakest integral", "about 50", "equivalent lines", "coefficients and colour factors"),
-        "meaning": ("20:20 UTC", "auxiliary masses", "353", "109", "1,954 of 3,313"),
+        "meaning": ("229 graphs", "auxiliary masses", "inequivalent", "blind spot", "ε values", "1,954 of 3,313"),
         "gaps": ("319", "D0742 and D0752", "set A", "set B", "91 and 1.6", "unknown"),
     })
     require(p.get("rows") == [
@@ -694,39 +725,59 @@ def validate_gluon_poles(p):
         ["Nm2", 500, 154, "3.0e-16", "8.7e-9"], ["N4", 500, 226, "1.4e-9", "8.5e-4"],
         ["N4", 693, 226, "1.9e-9", "1.2e-8"]], "Check nonzero graphs, differences and counted errors")
     classes = p.get("classes")
-    require(isinstance(classes, list) and len(classes) == 6
+    expected = [
+        ("Other method", 700, 365, 1065), ("possible shared error", 633, 258, 891),
+        ("Two placements", 193, 238, 431), ("One source", 102, 4, 106),
+        ("Second source on one ε set only", 60, 11, 71), ("No complete", 373, 89, 462), ("Zero", 31, 20, 51)]
+    require(isinstance(classes, list) and len(classes) == len(expected)
             and all(isinstance(row, list) and len(row) == 4 and isinstance(row[0], str) and label in row[0]
-                    and all(count(n) for n in row[1:]) and sum(row[1:3]) == row[3] == total
-                    for row, label, total in zip(classes,
-                        ("Other method", "possible shared error", "Weaker", "One calculation", "No complete", "Zero"),
-                        (829, 1083, 462, 88, 564, 51)))
+                    and all(count(n) for n in row[1:]) and row[1:] == [zero, one, total] and zero + one == total
+                    for row, (label, zero, one, total) in zip(classes, expected))
             and [sum(row[i] for row in classes) for i in (1, 2, 3)] == [2092, 985, 3077],
             "Check the integral classes and totals by closed top loops")
 
 
 def validate_finite(d):
+    require_copy(d.get("start_errors"), {
+        "title": ("Starting errors", "29 December"),
+        "cause": ("understated", "another energy", "Randomly varying starts", "200,000", "about 1,000"),
+        "repeat": ("More points", "600 GeV", "40 points", "271"),
+        "outcome": ("Values are unchanged", "both {N5} tests open", "already contained in these errors", "closed top loop",
+                    "4,230 lines", "25 sealed results", "a third of the allowed difference"),
+        "ongoing": ("testing starts individually",),
+        "total": ("500 GeV", "without light-quark loops", "sum of 1.4e-13 GeV^-2 lacks the same part", "the true sum is larger",
+                  "65 charts, not yet complete", "3.2e-13 instead of 5.9e-14 GeV^-2", "working goal of 6e-10",
+                  "initially gave 8.0e-12 GeV^-2", "Repeating only D532’s last step", "missing piece", "4.1e-17 GeV^-2",
+                  "within its own stated error", "642/674", "156 graphs", "32 errors remain open"),
+        "limits": ("upper limit", "D531, D534 and D530", "old last step", "working precision", "not measured",
+                   "uncertain for this family", "same settings", "119 terms", "not included", "No value is withdrawn."),
+        "detail": ("28 Dec", "3.1.2", "return trip", "provisional"),
+        "sample": ("693 GeV", "24 of 142", "no accuracy"),
+    })
     require_copy(d.get("finite_plan"), {
         "scope": ("639 graphs", "No finite sum"),
         "light": ("477 without closed quark loops",),
-        "table": ("Two separate programs", "658/674", "16 from 11 graphs"),
+        "table": ("Two programs", "shared stored values", "658/674", "16 from 11 graphs"),
         "forecast": ("48 pole tests", "Forecast", "around 30 Dec"),
         "heavy": ("156 with one closed top loop",),
         "poles": ("Both sums", "predicted beforehand", "24 poles", "Eight graphs", "second finite values"),
         "double": ("6 with two closed top loops",),
-        "done": ("Complete", "Two derivations", "subtraction terms", "both top-loop groups"),
-        "assembly": ("separately written", "only on invented numbers"),
-        "timing": ("600 GeV", "658/674", "253 s on 16 cores", "imprecise starts", "unusable", "0.1 of the subtraction term"),
+        "done": ("Finite part calculated", "never compared"),
+        "timing": ("600 GeV", "Measured", "253 s on 16 cores", "71/77", "without a repeat"),
+        "costs": ("658/674", "too imprecise for a usable stated error", "All 142 sets", "No independent calculation", "Forecast", "4.8 min", "8.9 min",
+                  "11 graphs", "No complete event time"),
+        "gluon_cost": ("forecast", "30,000 CPU s", "30 min", "factor of two"),
         "families": ("14 of 15", "{eps3}", "{eps1}", "1.14 and 1.08", "doubled", "after seeing"),
         "detail": ("7,896", "14 entries provisional", "0.572 and 0.539"),
-        "top": ("1.84", "does not check the finite part", "nonblind", "{1.3e-14}"),
-        "addition": ("20:38 UTC", "invented values", "changed stopping limit", "partly known", "No complete event time"),
+        "top": ("Two derivations", "subtraction terms", "both top-loop groups", "1.84", "does not check the finite part", "nonblind", "{1.3e-14}"),
+        "addition": ("20:38 UTC", "invented values", "changed stopping limit", "partly known", "joint test", "invented numbers", "four graphs"),
     })
     require_copy(d.get("programs"), {
-        "public": ("weak pole", "million times", "constructed tests", "fix awaits review", "None of our values"),
+        "public": ("claims no test", "estimates"),
         "fast": ("auditor", "242 integrals", "2.8 times", "too large for finite parts", "comparisons only"),
         "repeat": ("108 gluon", "0.002", "71 quark", "0.025", "set A only", "smooth"),
         "fits": ("fit errors", "printed digits", "excludes integrals, coefficients and conventions"),
-        "current": ("version 3.1", "ten conditions", "16 quark test graphs", "omit starting errors"),
+        "current": ("version 3.1.2", "above 24 digits", "through 50", "No independent comparison", "starting errors"),
     })
 
 
@@ -1576,6 +1627,26 @@ def released_quark(data):
       {details("Python and tests", more)}</article>'''
 
 
+def second_verdict(lines):
+    """Render the fixed Markdown heading, paragraphs, lists and inline emphasis."""
+    parts = []
+    in_list = False
+    for line in lines:
+        item = line.startswith("- ")
+        if item != in_list:
+            parts.append("<ul>" if item else "</ul>")
+            in_list = item
+        if line:
+            tag = "li" if item else "h4" if line.startswith("# ") else "p"
+            text = escape(line[2:] if tag != "p" else line)
+            text = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", text)
+            text = re.sub(r"`([^`]+)`", r"<code>\1</code>", text)
+            parts.append(f"<{tag}>{text}</{tag}>")
+    if in_list:
+        parts.append("</ul>")
+    return '<section class="blind-verdict">' + "\n".join(parts) + '</section>'
+
+
 def gluon_card(w, test):
     counts = test | w
     history = f'''<p>On 24 Dec at {test["time"]} UTC, {test["failed"]} of {test["events"]} events failed.
@@ -1586,7 +1657,8 @@ def gluon_card(w, test):
         return f"<h4>{label}</h4>{intro}{paragraphs}"
 
     more = (
-        topic("Rehearsal before the draw", ("dress", "texts", "deadlines", "draw_trial", "freeze_list",
+        second_verdict(w["verdict_lines"])
+        + topic("Rehearsal before the draw", ("dress", "texts", "deadlines", "draw_trial", "freeze_list",
                                             "six", "plan", "opening", "repairs_trial", "folder"))
         + topic("Complete public events and timing", ("event", "timing", "comparison", "trials", "clock", "gate"))
         + topic("Branch choices and audit", ("branch_news", "fault", "further_rules", "repairs", "review", "open_repair", "package", "erratum",
@@ -1605,7 +1677,7 @@ def gluon_card(w, test):
     return f'''<article class="work" id="gg">
       <h3>Gluon fusion <span>{G} · {TERMS["n1"]}</span></h3>
       <div class="explain">
-      <p><strong class="verdict">{test["verdict"]} · First blind test · 24 Dec · {test["failed"]}/{test["events"]} events failed, {test["untested"]} untested. No gluon result or public call.</strong></p>
+      <p><strong class="verdict">{test["verdict"]} · 24 Dec · {test["failed"]}/{test["events"]} events failed, {test["untested"]} untested. Not approved. No gluon result or public call.</strong></p>
       <p>{words(w["next"])} {words(w["needed"])}</p>
       <p>{words(w["status"])}</p></div>
       {details("Blind test, trials and limits", more)}</article>'''
@@ -1667,46 +1739,46 @@ def gluon_poles(p):
                     for power, energy, graphs, gap, error in p["rows"])
     classes = "".join(f'<tr><th scope="row">{escape(label)}</th><td>{zero:,}</td><td>{one:,}</td>'
                       f'<td>{total:,}</td></tr>' for label, zero, one, total in p["classes"])
-    extra = "".join(f'<p>{words(p[key])}</p>' for key in (
-        "test", "limits_detail", "checks", "tail", "numbers", "repeat", "shared", "start", "transport", "earlier"))
+    extra = "".join(f'<p id="gg-n5">{words(p[key])}</p>' if key == "again_500" else f'<p>{words(p[key])}</p>'
+                    for key in (
+        "precision", "weak", "repair", "second_energy", "path",
+        "test", "limits_detail", "checks", "tail", "numbers", "repeat", "shared", "start", "transport",
+        "again_500", "again_693", "earlier", "rules", "factors"))
     return f'''<article id="gg-poles">
       <h3>Gluon poles <span>No closed light-quark loop</span></h3>
       <p><strong>{words(p["new"])}</strong> {words(p["result"])}</p>
       <p class="verdict">{words(p["limits"])}</p>
+      <details><summary>Pole checks and limits</summary><div>
+      <p>{words(p["powers"])}</p>
       <table class="groups poles"><caption>{words(p["scale"])}</caption>
         <thead><tr><th scope="col">Colour<br>power</th><th scope="col">GeV</th><th scope="col">Nonzero<br>graphs</th>
         <th scope="col">Difference</th><th scope="col">Counted<br>error</th></tr></thead>
         <tbody>{tests}</tbody>
       </table>
-      <p>{words(p["precision"])}</p>
-      <p>{words(p["weak"])}</p><p>{words(p["repair"])}</p>
-      <p>{words(p["second_energy"])} {words(p["path"])}</p>
-      {details("Pole checks and limits", extra)}
+      <p>{words(p["fit"])}</p><p>{words(p["raised"])}</p>
+      {extra}
+      </div></details>
     </article>
     <article id="gg-counts">
-      <h3>{words(p["coverage"])} <span>20:20 UTC</span></h3>
+      <h3>{words(p["coverage"])} <span>{words(p["stamp"])}</span></h3>
       <table class="groups" aria-label="Graph counts by number of closed top loops">
         <thead><tr><th scope="col">Closed top loops</th><th scope="col">None</th><th scope="col">One</th><th scope="col">All</th></tr></thead>
         <tbody>{classes}</tbody>
         <tfoot><tr><th scope="row">Total</th><td>2,092</td><td>985</td><td>3,077</td></tr></tfoot>
       </table>
-      <p>{words(p["correction"])}</p>
+      <p>{words(p["inventory"])} {words(p["other_energy"])}</p>
       <details><summary>Counting rules</summary><div>
-        <p>{words(p["meaning"])}</p><p>{words(p["gaps"])}</p>
+        <p>{words(p["correction"])}</p><p>{words(p["meaning"])}</p><p>{words(p["gaps"])}</p>
       </div></details>
     </article>'''
 
 
-def finite_quarks(f):
-    return f'''<h3>Quark finite part <span>No light loops · 500 GeV</span></h3>
-      <p class="verdict">{words(f["scope"])}</p>
-      <dl class="finite-steps">
+def finite_groups(f):
+    return f'''<dl class="finite-steps">
         <dt>{words(f["light"])}</dt><dd>{words(f["table"])} {words(f["forecast"])}</dd>
         <dt>{words(f["heavy"])}</dt><dd>{words(f["poles"])}</dd>
         <dt>{words(f["double"])}</dt><dd>{words(f["done"])}</dd>
-      </dl>
-      <p>{words(f["assembly"])}</p>
-      <p>{words(f["timing"])}</p>'''
+      </dl>'''
 
 
 def stored(d):
@@ -1724,7 +1796,8 @@ def stored(d):
                f'Awaiting a blind repeat · {checks["reruns"]}. Without a valid second value · {checks["missing"]}.')
     missing = (f'<p><strong>No valid second value at {escape(checks["time"])} UTC</strong> '
                f'{words(d["missing_graphs"])}</p>' if checks["missing"] else "")
-    f, programs = d["finite_plan"], d["programs"]
+    f, programs, errors = d["finite_plan"], d["programs"], d["start_errors"]
+    error_total = re.sub(r"\d+(?:\.\d+)?e-\d+(?: GeV\^-2)?", r'<span class="quantity">\g<0></span>', words(errors["total"]))
     first = stage("First values", a["complete"], a["inventory"])
     second = stage("Second values", a["checked"], a["nonzero"])
     q, g = d["closure"]["quark"], d["closure"]["gluon"]
@@ -1735,11 +1808,26 @@ def stored(d):
     method = " ".join(words(text) for text in d["gluon_notes"])
     return f'''<div class="stored">
       <div>{gluon_poles(d["gluon_poles"])}</div>
-      <div><article id="qq-finite">
-      {finite_quarks(f)}
+      <div><article id="start-errors">
+      <h3>{words(errors["title"])}</h3>
+      <p>{words(errors["cause"])}</p>
+      <p>{words(errors["repeat"])}</p>
+      <p>{words(errors["outcome"])} {words(errors["ongoing"])}</p>
+      <p class="total">{error_total}</p>
+      <details><summary>What the sum misses</summary><div>
+        <p>{words(errors["limits"])}</p>
+        <p>{words(errors["detail"])}</p><p>{words(errors["sample"])}</p>
+      </div></details>
+      </article>
+      <article id="qq-finite">
+      <h3>Quark finite part <span>No light loops · 500 GeV</span></h3>
+      <p class="verdict">{words(f["scope"])}</p>
+      <p>{words(f["timing"])}</p>
       <details><summary>Methods and costs</summary><div>
+      {finite_groups(f)}
       <p class="verdict">{words(f["families"])}</p>
       <p>{words(f["detail"])}</p><p>{words(f["top"])}</p><p>{words(f["addition"])}</p>
+      <p>{words(f["costs"])}</p><p>{words(f["gluon_cost"])}</p>
       <p><strong>Integral programs</strong> {words(programs["public"])}</p>
       <p>{words(programs["fast"])}</p><p>{words(programs["fits"])}</p>
       <p>{words(programs["repeat"])}</p>
@@ -1940,6 +2028,10 @@ def latest(data, stamp):
         label = words(e.get("highlight", e["text"]), e.get("counts", counts))
         if e.get("failure") or label.startswith("FAIL ·"):
             label = f'<a class="verdict" href="#gg">{label}</a>'
+        elif label.startswith("Gluon poles ·") and "open again" in label:
+            label = f'<a href="#gg-n5">{label}</a>'
+        elif label.startswith("Starting errors"):
+            label = f'<a href="#start-errors">{label}</a>'
         elif label.startswith("Gluon poles ·"):
             label = f'<a href="#gg-poles">{label}</a>'
         elif label.startswith("Correction:"):
