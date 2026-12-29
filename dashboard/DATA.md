@@ -35,7 +35,7 @@ Startup and loading took less than 0.1 s. Loaded excludes 0.014 s to load the li
 
 **One new event · No light-quark loop · 16 cores · Unreleased**
 
-**Measured** Quarks · 253 s at 600 GeV (2,925 CPU s) without the repeat. No usable stated error. No complete event has been timed. These quark timings exclude 11 of 453 graphs and the 162 with closed top loops.
+**Measured** Quarks · 253 s at 600 GeV (2,925 CPU s) without the repeat. No usable stated error. No complete event has been timed. All quark times here, measured and estimated, exclude 11 of 453 graphs and the 162 with closed top loops.
 
 **Estimated** Quarks · 6 min with the repeat, 2 min after three planned changes. Gluons · about 30 min (a factor of two either way). Most start values are missing.
 
@@ -55,7 +55,7 @@ At 1220 GeV the two sample points shifted the finite part by at most about 2 × 
 
 **Gluon poles · No closed light-quark loop**
 
-371/3,077 graphs · One closed top loop, Higgs on the open top line. PASS · All powers at 500 GeV. These tests are among thirteen being rechecked. Prediction known, not blind. No finite part.
+371/3,077 graphs · One closed top loop, Higgs on the open top line. PASS at opening · All powers at 500 GeV, among thirteen being rechecked. At midday on 29 December some error estimates exceeded their limits. Prediction known, not blind. No finite part.
 
 N², N⁰, N⁻² · 36/36 new tests, combined 12/12 at N = 3 excluding N⁴.
 
@@ -71,7 +71,9 @@ N², N⁰, N⁻² · 36/36 new tests, combined 12/12 at N = 3 excluding N⁴.
 
 The counted errors are estimates. Three times the fit residual can miss an incorrect input at the smallest ε. No such error has been found. We still need to check the inputs.
 
-Other groups remain partly untested. We are rechecking the thirteen opened tests with a larger safety factor. The table shows the errors at opening. We have not settled whether their errors at opening lack the correction for zero mass. If they do, their sums are larger. A check of single lines with a closed top loop says nothing about the error of a whole sum.
+At midday on 29 December the error estimate of one graph put the opened N⁴ and N² tests at 500 GeV above their limit under the new rule. A new table for that graph now exists. We have not yet formed the test totals again. The N⁴ test at 693 GeV was also above its limit. These are error estimates. No difference of that size has been observed.
+
+Other groups remain partly untested. We are rechecking the thirteen opened tests under the new error rule. The table shows the errors at opening. We have not settled whether their errors at opening lack the correction for zero mass. If they do, their sums are larger.
 
 Exact input · prediction uncertainty up to 3.1 × 10⁻³ of tolerance (new powers), 4.4 × 10⁻⁴ at 693 GeV.
 
@@ -101,27 +103,31 @@ In one family, 32 of 144 integrals have a second start for only one of the two s
 
 The second energy is not an independent repeat. Both use the same graphs, starting values and records. At 693 GeV the event, transport from 500 GeV and coefficients are new. The starting flows and reduction rows are unchanged. There was no direct second calculation at the event. For 74 graphs and most of two other families only one program transported the integrals. In another family 33 of 106 integrals per chart have only one other flow. The error estimates for the 74 graphs were too small, so the second reader’s larger estimates count. A second reduction checked the rows at 500 GeV only.
 
-The N⁵ test remains suspended pending path checks. Of 867 entries carried between particle configurations, 227 cleared the exact path check, 29 use an integral that failed it and 611 await a decision. A failed check leaves the value unverified.
+The N⁵ test remains suspended while we check paths and rebuild error tables.
 
 We carry values along a path from one arrangement of the outgoing particles to another. The exact test checks for singularities of the differential equations along that path. The solution itself may still be smooth. We are testing this at the affected points. Where it is not smooth we need a direct calculation. A failed check alone does not show that a value is wrong.
 
-Two readers found the same counts on 53 charts. At 500 GeV, 12 of 247 entries use an integral that fails the test. At 693 GeV, 17 of 620 do. Both energies need a check for every carried entry before the test can resume.
+Every carried entry needs an exact path check. At 500 GeV every carried entry that remains in the test cleared that check. At 693 GeV most paths fail. The test may proceed at 500 GeV alone. It cannot proceed at 693 GeV alone. We will decide on 30 December whether to continue.
 
-Two programs agreed wherever both gave an answer, at 112 points on six charts and on five more charts with matching paths. The second program could not decide at some higher-order poles. Three other charts lacked a matching path for comparison.
+On 57 of 115 paths the exact test finds integrals that a singular point could disturb. A second program, written without knowledge of the first, agrees wherever both give an answer (eleven paths by 13:05 UTC). The comparison covers poles of orders 1 to 4. It excludes paths without a match and points where either program could not decide.
 
 We withdrew the incomplete sums of errors at 500 and 693 GeV, respectively 0.23 and 0.30 of the allowed difference. They omitted a size factor. The values themselves did not change.
 
-N⁵ without a closed top loop · Suspended since 05:23 UTC on 29 December at 500 and 693 GeV. At 1/ε the last step estimates the error relative to values on a circle around zero auxiliary mass. The value at zero can be smaller, making the relative error larger. In the earlier tables, with a cautious correction, individual errors at 500 GeV reached 39 times the allowed difference on lines without a newer run. At 693 GeV four lines reached about 4,000 times that difference or more. That table was unfinished. The limit is one third of the allowed difference. These are estimates, not bounds or evidence of wrong values.
+N⁵ without a closed top loop · Suspended since 05:23 UTC on 29 December at 500 and 693 GeV. At 1/ε the last step estimates the error relative to values on a circle around zero auxiliary mass. The value at zero can be smaller, making the relative error larger. In the earlier tables, with a cautious correction, individual errors at 500 GeV reached 39 times the allowed difference on lines without a newer run. At 693 GeV four lines reached about 4,000 times that difference or more. That table was unfinished. Those tables used a limit of one third of the allowed difference. These are estimates, not bounds or evidence of wrong values.
 
-Near zero mass, all singular points enclosed by the first 23 runs tested exactly were harmless. An independent method agrees for one run. In one old run since discarded, one of 194 integrals shifted by 4.6 times its old stated error when continued more accurately. The revised estimate barely covered it. The shift was 0.93 of that estimate.
+Near zero mass, all singular points enclosed by the first 23 runs tested exactly were harmless. An independent method agrees for one run. In an old run on real data, now dropped, one of 194 integrals shifted by 4.6 times its old stated error when continued more accurately. The revised estimate barely covered it. The shift was 0.93 of that estimate.
 
 For this integral, 150 terms in the series for the turns around zero mass were too few. Neither the closing test nor the comparison of two sets of turns caught the error. In a smaller system of 51 integrals the old settings reproduced the discrepancy, giving 0.988 to 1.001 times the original deviation from the reference. With 250 terms and no other change, the result was more than 1,000 times closer to the reference. Two readers agree on the cause. A third run kept the old starting value and refined the path to zero mass and the turns. It traced the remaining difference to the coarse path. Shown for this integral, not for others.
 
 Every new run must meet a stricter limit on the terms dropped at each turn. We tested a revised estimate for older runs. On these 51 integrals at eight values of ε, that estimate was at least 6,000 times larger than the true deviation. Only one integral put the rule to a hard test. The size factors give no bound. Using only the integral’s own size can underestimate the error.
 
-The pole test remains suspended during the path checks and recalculation of the error tables. Most of ten new full runs have finished. Their estimated errors were much smaller than requested under the earlier rule, before the size correction. We will form the sum once, after all ten finish and the checks are complete. There is no sum yet.
+At 500 GeV the sum of errors, including the prediction error, must still be at most 10% of the allowed difference at each pole. New direct runs will replace 318 entries. Two readers independently listed them and agreed name by name. Four earlier direct runs were too imprecise and are being repeated.
 
-We knew the values agreed before setting the error rule, so the rule was not blind. At 500 GeV the earlier repeats for five graphs used the same program and equations, so shared faults would go undetected. Only one program calculated the five differences. A separate comparison of integrals stopped. For one family we measured error growth with just one random sample. At 693 GeV four lines from one family accounted for most of the earlier error estimate. The two runs used the same integral files, so they supplied no independent check of those lines. We estimated the error growth and included an extra allowance set in advance. For 14 other lines we had no measurement of growth along the original path. The safety factor comes from measurements, and we have no proof that it bounds the error. It can be too small for random errors at every step.
+On 29 December we relaxed one condition before calculating any differences. It applies only where we cannot reuse the old value. The earlier limit was one thousandth of the previous error. We now also accept errors of at most 0.01% of the allowed difference at every pole. The limit on the sum stays unchanged.
+
+The test remains suspended pending path checks and recalculation of the error tables. We will form the sum once, after the new runs and checks are complete. There is no sum yet.
+
+When we set the earlier error rule we already knew the original pole sums agreed with the predictions at both energies, so the rule was not blind. At 500 GeV the earlier repeats for five graphs used the same program and equations, so shared faults would go undetected. Only one program calculated the five differences. A separate comparison of integrals stopped. For one family we measured error growth with just one random sample. At 693 GeV four lines from one family accounted for most of the earlier error estimate. The two runs used the same integral files, so they supplied no independent check of those lines. We estimated the error growth and included an extra allowance set in advance. For 14 other lines we had no measurement of growth along the original path. The safety factor comes from measurements, and we have no proof that it bounds the error. It can be too small for random errors at every step.
 
 At 693 GeV we raised the errors of twelve value files. We tested poles along the path by comparison alone. We estimated how much the starting errors grew, without a bound. On five sets covering 27 graphs, the second program checked relative differences of 5.8 × 10⁻²³ and 2 × 10⁻²¹ to 6 × 10⁻²¹, short of the stated precision. A finer repeat was ordered. Two calculations differed by more than the stated error in 14 of 40 pole entries in one chart, together 1.7 × 10⁻⁵ of the allowed difference at 1/ε. No incorrect value was found. That is no proof.
 
@@ -209,21 +215,35 @@ Both matched 28 hand verdicts and one stop but differed on an unrequested replac
 
 Public 818 GeV rehearsal, not a blind test. The third and first agreed on all 64 tested graphs (16 drawn, 48 extra) at every order in ε. For the 24 Dec rounding failure we compared the old 16-digit step and its replacement on 56 light-quark triangles near the beam. At eight of ten public events (4/6 ordinary, 4/4 chosen near corners) differences exceeded both the limit for differences and three times the stated errors. This alone cannot tell which step is right. The public trials leave the original blind FAIL unchanged. The released quark calculation had its own graphs and final test. Some numerical libraries are shared. Its first test was incomplete and the stricter second test failed.
 
-**Two blind spots**
+**What the error program misses**
 
-Two runs can agree and both be wrong if they stop outside the same singular point.
+Even agreeing runs can hide lost digits, missing terms or a stop outside a singular point.
 
 Using the same number of terms per turn around zero mass can also hide errors.
 
-The preliminary exact pole test flags 12 of 205 runs. Affected quark entries remain open and gluon graphs stay on hold.
+Near zero mass, 1,539 of 1,576 settings have no harmful singular point within twice the stopping distance. For 31 settings we used a trial distance. In 37 of the 1,576 a harmful point lies inside. Runs that stop there do not count. Affected quark entries remain open and gluon graphs stay on hold.
 
 No finite part counts as checked without an independent term count and a check for a shared wrong factor.
 
 Since 11:12 UTC we have used one program to recalculate all error tables. We tested versions 7 and 8 on small families with known answers. In 25 runs all 1,112 estimates exceeded the true errors. The smallest ratio was only 3.2, when the list of solution types omitted one repetition. We then made the rule for that case ten times stricter.
 
-These tests cover small families only. At 11:43 UTC we reported results for version 10, now in use. In the same 25 runs the smallest ratio of estimated to true error was again 3.2. In a separate test we omitted two solution types. In 2 of 37 runs the true error was up to about twice the estimate. The stricter rule for possibly incomplete lists in force since 11:25 UTC covers all 37. In two further made-up runs one step used fewer bits than the rest. Version 10 missed this and underestimated all 32 errors in each run by factors of up to about 16 million. Since 11:50 UTC each table must report the precision of each step and use the lowest precision to estimate errors. We are checking the real runs for this. The program cannot detect a run that stops outside a singular point. It missed five such planted cases. Every run must also clear the exact pole test.
+These tests cover small families only. At 11:43 UTC we reported results for version 10, now in use. On the same 25 runs the smallest ratio of estimated to true error was 3.2 without the stricter rule. For the missing repetition the ratio rose to about 32 with that rule.
 
-We checked 1,040 stored files. Of the 152,299 integrals in these files, 22,737 (about 15%) have a known exact formula. Each of those agreed to at least 28 digits. Files on hold and some others remain unchecked. This does not show that the two sets are independent. When both use the same starting formulas, a shared factor can go undetected.
+With one solution type missing the true error was up to 1.4 times the old estimate. In a separate test we omitted two solution types. In 2 of 37 runs the true error was up to 2.1 times the estimate. We set the stricter rule for possibly incomplete lists after seeing those runs. In force since 11:25 UTC, it covers all 37. Those runs cannot test the rule independently. In other cases built by hand the true error reached 33 times the estimate. Some of these cases remain uncovered.
+
+Near zero, the solution contains powers of η and logarithms. Exact arithmetic shows that 568 of 1,549 settings, including trial runs, lack an entry in the list of solution types. They need a larger error or a new run. In one test with several missing types, later differences reached 240 times the first. The new estimate covered every case tested in that set by a factor of at least about 100. This is a tested rule without proof. With two or more missing types the closing difference alone cannot bound the error. The test did not cover a double logarithm at zero.
+
+The program missed five planted runs that stopped outside a singular point. Two runs can agree and both be wrong if they stop outside the same singular point. Every run must also clear the exact pole test. Separate checks for a stop outside a harmful singular point, a stage with fewer digits and cancellation after a run do not yet cover all runs.
+
+Version 10 can miss an error when the part of the solution with no powers of η or logarithms is very large. In runs built to isolate it, 170 of 640 estimates were too small, by factors of up to 9,000. A correction is not yet in force. In real runs examined so far it raises individual errors by up to a factor of 10, but never the largest error in a run.
+
+Neither the program nor the closing test sees digits lost on the way to small mass. Runs that affect the result must now repeat that path at a different precision. In the first system, with 36 integrals, runs using 13 and 6 words agreed to 2⁻²²³, about 67 digits.
+
+The program misses cancellation when we form an integral from others after a run. We found three such integrals in the stored quark calculation with one top loop. We raised their errors. Such combinations need a separate sum of errors. The program can also miss a dropped starting coefficient or a shift in one ε value.
+
+In two made-up runs one stage used fewer bits than the rest. The entire path from large to small mass used 4 words instead of 13. Version 10 missed this and underestimated all 32 errors in each run by factors of up to about 19 million. Since 11:50 UTC each table must report the precision of each stage and use the lowest precision to estimate errors. We are checking the real runs for this.
+
+We checked 1,040 stored files. Counting each occurrence in each file, 22,737 of 152,299 entries (about 15%) have a known exact formula. Of these, 1,872 must vanish and met the zero test. The others agreed to at least 28 digits. Files on hold and some others remain unchecked. This does not show that the two sets are independent. When both use the same starting formulas, a shared factor can go undetected.
 
 In a small family with a known answer, we disabled two safeguards to test the comparison. With 38 terms per turn in both runs the comparison succeeded even though the finite part was off by about 10⁹ times its stated error. Adding 20 terms in one run made the comparison fail clearly. New pairs use at least 20 more terms in the second run. Agreement alone cannot establish the accuracy of older pairs with equal numbers of terms.
 
@@ -233,7 +253,7 @@ So far the exact check has found no wrong value in our real integrals. That is n
 
 We follow a differential equation from large to small auxiliary mass. The last series about zero can fail beyond a singular point. In one made-up family the two runs agreed, yet two integrals were wrong by 10% and 100%. A search using measurements can miss a point. A measured distance alone no longer suffices. Each run needs exact arithmetic showing that no harmful point lies within twice that radius. A point is harmless if an exact test shows every solution is smooth there. The exact check continues for all stored runs in use.
 
-10:09 UTC · The author reports exact checks for 205 runs. Within twice the stopping radius, 134 have no singular point and 59 have only harmless points. The other 12 contain a harmful point inside the stopping radius. Most of the 732 runs on the earlier list still lacked an exact check at 10:09 UTC. A second reader has yet to check this report.
+The check is incomplete. We need an exact check for every run in use.
 
 08:50 UTC · In the earlier list of 732 runs, 517 are marked inside the nearest measured singular point, 500 by at least a factor of two. Another 19 enclose only harmless points.
 
@@ -269,7 +289,9 @@ The count of finished numbers is also withdrawn. We are recalculating the estima
 
 We withdrew the sum because the estimated errors of just a few entries far exceeded our working goal for the whole sum. Table 12 covers 65 sets of integrals and 1,685 coefficients, including 337 finite terms. Each coefficient specifies one graph, one colour power and one power of ε. Another 337 finite terms lie outside this table. We are reassessing every entry.
 
-At 500 GeV, 47 of the 337 finite entries rely on transport. All 47 lack a stated error. The path for one graph fails the exact test and 43 entries await a decision.
+Without closed quark loops · At 500 GeV the 674 finite numbers comprise 418 from runs in η, 137 products of one-loop parts and 119 bubble insertions. Of the 418, 252 have a new error estimate and 166 have none yet. Table 12 covered only 337 of the 418. Our earlier count missed the other 81. We repeated one starting calculation with each older program involved. Each result matched digit for digit. We can now use the measured starting errors in place of the rough bounds. We are recalculating the sum of errors.
+
+At 500 GeV, 47 of the 337 finite entries in Table 12 rely on transport. At 11:14 UTC all 47 lacked an error estimate. The path for one graph failed the exact test and 43 entries awaited a decision. These counts do not give a verdict for each entry.
 
 Without closed quark loops · At 10:12 UTC we withdrew the count because the estimates omitted a size factor for small integrals. Table 12 used only each integral’s own size. Our rule takes the larger of that size and the median nonzero size in the same run at the same ε, then divides by the magnitude of the integral at zero mass. Using the integral’s size alone can greatly understate the error for small integrals. We found the same omission in the gluon tables.
 
@@ -285,7 +307,7 @@ The independent comparison covers the [published totals](../double_heavy_double_
 
 14 of 15 older family sums agreed. One exceeded the allowed error at 1/ε³ and 1/ε (1.14 and 1.08 times the limit). We doubled the older error estimate after seeing this. Both now fit.
 
-Both programs select from the same stored values and errors. Neither recalculates the graphs. The table for the 477 selects values and errors. It is not a sum of the 477 graphs. The programs matched in all 7,896 fields, with 14 entries provisional. The older family sum now differs by 0.572 and 0.539 of the revised limits. The specific integral responsible remains unknown.
+Both programs select from the same stored values and errors. Neither recalculates the graphs. The table for the 477 selects values and errors. It is not a sum of the 477 graphs. The programs matched in all 7,896 fields. That agreement concerns the selection alone. The older family sum now differs by 0.572 and 0.539 of the revised limits. The specific integral responsible remains unknown.
 
 Two derivations agree on subtraction terms for both top-loop groups. For the 156, both sums were sealed before comparison. The largest difference was 1.84 summed errors. The prediction and subtraction share known pole formulas. This does not check the finite part. For the six graphs the poles cancel to 4 × 10⁻¹⁵ in a nonblind check. The two subtraction calculations agree within 1.3 × 10⁻¹⁴ relative.
 
@@ -327,6 +349,12 @@ One sum of 12/453 graphs (N⁻², lowest colour power) at 500 and 693 GeV. Total
 
 Blind repeats include older graphs. In the earlier sample of 109 repeats, 108 agree with the first values to 3 × 10⁻¹² of graph size or better. For D382 the older first value was off by 3.3 × 10⁻⁶ within its stated error. The repeat agrees with a separate product calculation to 10⁻¹⁴. The cause of the inaccurate earlier check of D168 is unknown. Those 109 repeats already count towards the second bar. They test neither shared inputs nor a sum. Integrand checks are separate. A match between integrands says nothing about the integrals. The final step for one family of four graphs dropped nonzero terms. No accepted result used the faulty list. With the complete list the family met every test. Its first values come from one program. All pole tests must succeed before opening the finite sum. Each graph above 1% of the largest needs an agreeing second value from another program or method. A smaller graph without one will be named with its size. The size comes from the unchecked value and places no bound on its error. A disagreement even on a small graph keeps the sum closed. There is no finite sum. The 451 public table entries at 500 GeV belong to the broader list of 639 graphs, including 162 with top loops. The daily bars show the latest counts for each day. The 25 Dec column marks the correction. The log preserves the earlier counts and marks both overcounts. There is no public call for that term. The pole comparison cannot detect an error in the finite part. A dash in the history means no observation.
 
-For one closed top loop, open **Published comparison**. The table compares three finite parts per published event. The relative gap and published relative error appear side by side. The last column expresses the difference in units of the sum of the two stated errors. The three-error threshold still applies.
+For one closed top loop, open **Published comparison**. The table compares three finite parts per published event. The relative gap and published relative error appear side by side. The last column expresses the difference in units of the sum of the two stated errors. The threshold for that comparison was three summed errors. Using the old errors, 8/9 finite parts agreed within that threshold. At event 1 the gap for d₃₃ was 3.1 summed errors. The cause is not known.
+
+Page 158 gave our earlier relative error estimates as at most 1.1 × 10⁻⁸. They were too small. A small integral can inherit errors from larger ones, and our list of solution types near zero mass was incomplete. We used only the integral’s own size and omitted the allowance for missing types. We are recalculating the errors. The published digits limit the comparison. The second event cannot resolve the first difference because its published d₃₃ error is larger.
+
+500 GeV · After new runs for two families, the estimated errors of 156 graphs total about 10⁻¹¹ GeV⁻² with a factor of 3/2 on each integral error. This excludes the shift to a rounded event and rounding along the path in η. We have not measured this rounding. It could exceed the total. This estimate gives no proof of accuracy. A second reader obtained the same sum from the same tables, so this gives no independent check of the tables. We are measuring the small shift from the exact event to the rounded one. No graph has a measurement of rounding along the path in η. For 189 of the 205 entries in the error table, at least part of the path used numbers of about 94 digits. Each entry covers one graph and one colour power. Lost digits there could make the rounding error larger than the total above, and even larger than our goal. We have ordered repeats with longer numbers.
+
+Our working goal for the full finite quark result at 500 GeV is a sum of errors of at most 6 × 10⁻¹⁰ GeV⁻² after the factor of 3/2, with no single line above 6 × 10⁻¹¹ GeV⁻². We set it after seeing the sizes of the errors and before opening any value. The project owner has yet to approve it. The one-third limit applies only to pole tests.
 
 [status.json](status.json) supplies the dated record and requested-precision table. [performance.json](performance.json) supplies the benchmark samples. [build.py](build.py) renders the page offline. See the [update instructions](README.md).
