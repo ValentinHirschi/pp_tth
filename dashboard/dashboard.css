@@ -940,8 +940,15 @@ summary:before{flex-shrink:0}
 #gg .blind-verdict ul{padding-left:1.3em;margin:6px 0}
 #gg .blind-verdict li+li{margin-top:5px}
 #gg .blind-verdict code{white-space:normal}
-#start-errors .quantity{white-space:nowrap;font-weight:620}
-#start-errors .total{border-left:2px solid var(--warm);padding-left:10px;margin-block:10px}
+#event-time{margin-top:16px;font-size:14px;line-height:1.45}
+#event-time h3 span{display:inline-block}
+#gg-n5{scroll-margin-top:18px;border-left:2px solid var(--warm);padding-left:10px}
+@media(max-width:550px){
+  #event-time h3 span{display:block;margin:3px 0 0}
+  #event-time .event-cost{grid-template-columns:1fr;gap:2px}
+  #event-time dd+dt{margin-top:6px}
+}
+#start-errors .warning{border-left:2px solid var(--warm);padding-left:10px;margin-block:10px}
 #start-errors details{margin-top:9px}
 @media(max-width:360px){.map .state.testing{font-size:11px;letter-spacing:-.02em}}
 @media(max-width:550px){#gg-counts h3 span{display:block;margin:3px 0 0}}
