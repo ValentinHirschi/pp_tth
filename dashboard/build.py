@@ -225,7 +225,10 @@ def validate(data, now):
         if key in {"mixed", "heavy"}:
             require(a["state"] != "Released", "These terms are available only at fixed points")
         if key == "heavy":
-            require(a.get("check") == "Independent comparison of the published totals",
+            require(a.get("check") == (
+                        "Independent comparison of the published totals. For gluon boxes at order ε, "
+                        "the check shares the numerator, reduction and Born projection. "
+                        "An independent amplitude at that order is still missing."),
                     "Scope the double-heavy comparison to published totals")
         if key == "one_loop":
             require(a["state"] == "Released" and a["channel"] == "both"
@@ -685,20 +688,31 @@ def validate_gluon_poles(p):
         "repair": ("second reader", "196", "too small", "Before opening"),
         "second_energy": ("693 GeV", "46/236", "without a second calculation", "test misses"),
         "path": ("paths without a threshold", "close pairs of poles", "current quark integrals only"),
+        "coefficients": ("4,339 gluon coefficients", "196,717,551 terms", "49 more sealed sets"),
+        "carried": ("{N5}", "remains suspended", "867 entries", "between particle configurations",
+                    "227 cleared", "29 use an integral that failed", "611 await", "value unverified"),
+        "paths": ("outgoing particles", "singularities", "solution itself may still be smooth",
+                  "direct calculation", "does not show that a value is wrong"),
+        "path_counts": ("Two readers", "53 charts", "12 of 247", "17 of 620", "every carried entry"),
+        "second_path": ("wherever both gave an answer", "112 points on six charts", "five more charts",
+                        "higher-order poles", "Three other charts"),
+        "withdrawn": ("withdrew the incomplete sums", "0.23 and 0.30", "allowed difference", "size factor",
+                      "values themselves did not change"),
         "again_500": ("{N5}", "without a closed top loop", "Suspended since 05:23 UTC", "500 and 693 GeV",
                       "{eps1}", "circle around zero auxiliary mass", "value at zero can be smaller",
                       "39 times", "without a newer run", "four lines", "4,000 times", "or more",
-                      "table is unfinished", "one third", "estimates, not bounds"),
-        "reruns": ("23 runs tested exactly", "harmless", "independent method", "one run",
+                      "table was unfinished", "one third", "estimates, not bounds"),
+        "reruns": ("23 runs tested exactly", "barely covered", "harmless", "independent method", "one run",
                    "4.6 times", "0.93", "since discarded"),
         "turns": ("150 terms", "turns around zero mass", "Neither the closing test nor the comparison",
                   "51 integrals", "0.988 to 1.001", "250 terms and no other change", "more than 1,000 times closer",
-                  "Two readers agree", "Shown for this integral, not for others.", "remaining difference is unexplained"),
+                  "Two readers agree", "Shown for this integral, not for others.", "third run", "old starting value",
+                  "remaining difference to the coarse path"),
         "error_rule": ("Every new run", "stricter limit", "older runs", "51 integrals", "eight values of ε",
                        "at least 6,000 times larger than the true deviation", "Only one integral", "no bound",
                        "own size can underestimate"),
-        "suspension": ("remains suspended", "recalculate the error tables", "paths to 693 GeV",
-                       "Most of ten", "smaller errors", "once", "all ten finish", "no sum yet"),
+        "suspension": ("remains suspended", "path checks", "recalculation of the error tables",
+                       "Most of ten", "estimated errors", "before the size correction", "once", "all ten finish", "no sum yet"),
         "again_693": ("rule was not blind", "same program and equations", "shared faults", "one random sample",
                       "same integral files", "extra allowance", "14 other lines", "comes from measurements",
                       "no proof that it bounds the error", "random errors at every step"),
@@ -720,7 +734,7 @@ def validate_gluon_poles(p):
         "raised": ("Other groups remain partly untested", "thirteen opened tests", "single lines",
                    "We have not settled whether their errors at opening lack the correction for zero mass.",
                    "If they do, their sums are larger."),
-        "hold": ("older than the new rule", "on hold", "recheck their runs"),
+        "hold": ("predates the new rule", "on hold"),
         "settings": ("40,214", "40,103", "43%", "cut, endpoint and series orders"),
         "way": ("M9290afcf03", "2 of 14", "exact test", "Direct calculations", "other 12"),
         "fit": ("estimates", "fit residual", "smallest ε", "No such error has been found"),
@@ -752,16 +766,38 @@ def validate_gluon_poles(p):
 
 
 def validate_finite(d):
+    require_copy(d, {"count_now": ("This count predates the new rule for singular points.",)})
     require_copy(d.get("start_errors"), {
-        "title": ("blind spot",),
-        "finding": ("Made-up integrals", "agree and both be wrong", "outside the same singular point"),
+        "title": ("Two blind spots",),
+        "equal": ("same number of terms", "turn around zero mass", "hide errors"),
+        "impact": ("preliminary exact pole test", "12 of 205", "quark entries remain open",
+                   "gluon graphs stay on hold"),
+        "turn_test": ("small family", "known answer", "disabled two safeguards", "38 terms", "comparison succeeded",
+                      "finite part", "10⁹ times", "20 terms", "fail clearly", "at least 20 more terms", "older pairs"),
+        "program": ("11:12 UTC", "one program", "all error tables", "versions 7 and 8", "small families",
+                    "known answers", "25 runs", "1,112 estimates", "exceeded the true errors", "only 3.2",
+                    "omitted one repetition", "ten times stricter"),
+        "limits_program": ("small families only", "11:43 UTC", "version 10, now in use",
+                           "same 25 runs", "smallest ratio of estimated to true error was again 3.2",
+                           "separate test", "omitted two solution types", "2 of 37 runs",
+                           "up to about twice the estimate", "stricter rule for possibly incomplete lists",
+                           "11:25 UTC", "covers all 37", "two further made-up runs", "one step used fewer bits",
+                           "Version 10 missed this", "underestimated all 32 errors in each run", "about 16 million",
+                           "11:50 UTC", "report the precision of each step", "use the lowest precision",
+                           "checking the real runs for this",
+                           "outside a singular point", "five such planted cases",
+                           "Every run must also clear the exact pole test"),
+        "known": ("We checked 1,040 stored files", "152,299 integrals in these files", "22,737 (about 15%)",
+                  "known exact formula", "at least 28 digits", "Files on hold and some others remain unchecked",
+                  "does not show that the two sets are independent", "same starting formulas", "shared factor"),
+        "finding": ("agree and both be wrong", "outside the same singular point"),
         "rule": ("nearest harmful point", "at least twice", "from zero"),
         "evidence": ("exact check", "no wrong value", "So far", "real integrals", "That is no proof."),
         "finite": ("No finite part counts as checked", "independent term count", "shared wrong factor"),
-        "method": ("auxiliary mass", "10% and 100%", "measured distance", "exact test", "every solution is smooth", "exact check continues", "all stored runs"),
+        "method": ("auxiliary mass", "10% and 100%", "measured distance alone no longer suffices", "Each run needs exact arithmetic", "exact test", "every solution is smooth", "exact check continues", "all stored runs"),
         "latest": ("10:09 UTC", "author reports", "205 runs", "134", "59", "only harmless points",
-                   "same 12 runs", "harmful point", "second reader has yet to check"),
-        "update": ("09:29 UTC", "732", "87", "48", "27", "12", "627", "two kinds", "8 may", "10 remained open"),
+                   "other 12", "harmful point inside the stopping radius", "Most of the 732 runs on the earlier list",
+                   "still lacked an exact check at 10:09 UTC", "second reader has yet to check"),
         "inside": ("08:50 UTC", "732", "517", "500 by at least", "19", "harmless"),
         "outside": ("120", "unmeasured", "58", "12 enclose", "6 enclose", "unknown kind"),
         "reading": ("18 made-up runs", "Without the key", "13 of 15", "12 of 15", "no false alarms", "3 clean", "too few"),
@@ -769,8 +805,8 @@ def validate_finite(d):
                    "original record", "wrong factor", "first list of places"),
         "cause": ("understated", "another energy", "Randomly varying starts", "200,000", "1,000,000", "not a bound"),
         "repeat": ("600 GeV", "40 points", "271", "no usable stated error"),
-        "outcome": ("200,000", "4,230 individual lines", "25 sealed", "closed top loop", "a third of the allowed difference",
-                    "correction from the circle to zero mass", "single lines only"),
+        "outcome": ("withdrew all counts", "individual gluon entries", "closed top loop",
+                    "recalculating the errors for both channels"),
         "ongoing": ("testing starts individually",),
         "limits": ("32 omitted", "16 missing entries from 11 graphs", "16 awaiting", "32 included", "1,000 times", "119 terms"),
         "detail": ("28 Dec", "3.1.2", "return trip", "provisional"),
@@ -781,24 +817,25 @@ def validate_finite(d):
         "light": ("477 without closed quark loops",),
         "table": ("Two programs", "shared stored values", "658/674", "16 from 11 graphs"),
         "withdrawal": ("withdrew the sum of stated errors", "No replacement"),
-        "lines": ("Without closed quark loops", "10:12 UTC", "withdrew the count of finished numbers",
-                  "omitted a size factor for small integrals", "recalculating the estimates", "without changing the values"),
-        "breakdown": ("a few entries", "far exceeded our goal", "65 sets", "1,685 coefficients",
-                      "337 finite terms", "one power of ε", "Eight finite entries"),
-        "size_rule": ("Table 12", "own size", "larger", "median nonzero size", "same run at the same ε",
-                      "magnitude of the integral at zero mass", "understate", "Several gluon error tables",
-                      "corrected some at 10:12 UTC", "recalculating the rest"),
+        "lines": ("count of finished numbers is also withdrawn", "recalculating the estimates", "without changing the values"),
+        "carried": ("47 of the 337 finite entries", "All 47 lack a stated error", "one graph fails", "43 entries"),
+        "breakdown": ("withdrew the sum because", "a few entries", "working goal for the whole sum", "65 sets",
+                      "1,685 coefficients", "337 finite terms", "one power of ε", "reassessing every entry"),
+        "size_rule": ("Without closed quark loops", "10:12 UTC", "omitted a size factor for small integrals",
+                      "Table 12", "own size", "larger", "median nonzero size", "same run at the same ε",
+                      "magnitude of the integral at zero mass", "understate", "same omission in the gluon tables"),
         "forecast": ("48 pole tests",),
         "heavy": ("156 with one closed top loop",),
         "poles": ("Both sums", "predicted beforehand", "24 poles", "153 of 156", "second finite values", "Three", "Four share"),
         "double": ("6 with two closed top loops",),
         "done": ("published finite totals", "500 GeV and 1 TeV", "independent comparison",
                  "six individual contributions", "not been compared separately"),
-        "timing": ("600 GeV", "253 s on 16 cores", "2,925 CPU s", "Tables and start values loaded",
-                   "without the repeat", "No usable stated error"),
-        "shortfall": ("11 of 453", "lack start values", "Most sets missed", "requested 36 digits"),
-        "estimate": ("6 min with the repeat", "2 min after three planned changes", "excluding those 11 graphs"),
-        "costs": ("71/77", "658/674", "too imprecise for a usable stated error", "No independent calculation",
+        "timing": ("600 GeV", "253 s", "2,925 CPU s", "without the repeat", "No usable stated error"),
+        "shortfall": ("No complete event has been timed", "These quark timings exclude", "11 of 453",
+                      "162 with closed top loops"),
+        "estimate": ("6 min with the repeat", "2 min after three planned changes"),
+        "costs": ("253 s on 16 cores", "tables and start values loaded", "lack start values", "requested 36 digits",
+                  "71/77", "658/674", "too imprecise for a usable stated error", "No independent calculation",
                   "6–10 minutes", "11 graphs", "one ε set", "lose a check", "30,000 CPU s"),
         "gluon_cost": ("30 min", "factor of two either way", "Most start values are missing"),
         "families": ("14 of 15", "{eps3}", "{eps1}", "1.14 and 1.08", "doubled", "after seeing"),
@@ -811,7 +848,7 @@ def validate_finite(d):
                    "READ-SAME for the collocation library", "MERGE for the linear source", "1,373 successful",
                    "24 switched off", "Python, wasm and GitHub’s own check did not run",
                    "Its stated errors are estimates, and we claim no test of them.",
-                   "They can also be too large by many orders of magnitude."),
+                   "They can also be too large by many orders of magnitude.", "cannot rule out underestimates"),
         "fast": ("auditor", "242 integrals", "2.8 times", "too large for finite parts", "comparisons only"),
         "repeat": ("108 gluon", "0.002", "71 quark", "0.025", "set A only", "smooth"),
         "fits": ("fit errors", "printed digits", "excludes integrals, coefficients and conventions"),
@@ -1794,10 +1831,15 @@ def gluon_poles(p):
         "earlier", "rules", "factors"))
     return f'''<article id="gg-poles">
       <h3>Gluon poles <span>No closed light-quark loop</span></h3>
+      <p class="warning">{words(p["carried"])}</p>
       <p><strong>{words(p["new"])}</strong> {words(p["result"])}</p>
       <p class="verdict">{words(p["limits"])}</p>
       <details><summary>Pole checks and limits</summary><div>
-      <p id="gg-n5">{words(p["again_500"])}</p>
+      <p id="gg-n5"><strong>{words("{N5}")} · 500 and 693 GeV</strong> {words(p["paths"])}</p>
+      <p>{words(p["path_counts"])}</p>
+      <p>{words(p["second_path"])}</p>
+      <p>{words(p["withdrawn"])}</p>
+      <p>{words(p["again_500"])}</p>
       <p>{words(p["reruns"])}</p>
       <p>{words(p["turns"])}</p>
       <p>{words(p["error_rule"])}</p>
@@ -1823,6 +1865,7 @@ def gluon_poles(p):
       <p>{words(p["hold"])}</p>
       <details><summary>Counting rules</summary><div>
         <p>{words(p["inventory"])} {words(p["other_energy"])}</p>
+        <p>{words(p["coefficients"])}</p>
         <p>{words(p["settings"])}</p><p>{words(p["way"])}</p>
         <p>{words(p["correction"])}</p><p>{words(p["meaning"])}</p><p>{words(p["gaps"])}</p>
       </div></details>
@@ -1866,12 +1909,17 @@ def stored(d):
       <div><article id="start-errors">
       <h3>{words(errors["title"])}</h3>
       <p><strong>{words(errors["finding"])}</strong></p>
-      <p>{words(errors["rule"])} {words(errors["evidence"])}</p>
+      <p>{words(errors["equal"])}</p>
+      <p>{words(errors["impact"])}</p>
       <p class="warning">{words(errors["finite"])}</p>
       <details><summary>Runs and planted faults</summary><div>
+        <p><strong>Error estimates</strong> · {words(errors["program"])}</p>
+        <p>{words(errors["limits_program"])}</p>
+        <p>{words(errors["known"])}</p>
+        <p><strong>Turns around zero mass</strong> · {words(errors["turn_test"])}</p>
+        <p>{words(errors["rule"])} {words(errors["evidence"])}</p>
         <p>{words(errors["method"])}</p>
         <p>{words(errors["latest"])}</p>
-        <p>{words(errors["update"])}</p>
         <p>{words(errors["inside"])}</p><p>{words(errors["outside"])}</p>
         <p><strong>Blind reading</strong> · {words(errors["reading"])}</p>
         <p>{words(errors["misses"])}</p>
@@ -1884,6 +1932,7 @@ def stored(d):
       <p>{words(f["lines"])}</p>
       <details><summary>Methods and costs</summary><div>
       <p>{words(f["breakdown"])}</p>
+      <p>{words(f["carried"])}</p>
       <p>{words(f["size_rule"])}</p>
       <p>{words(errors["limits"])}</p>
       <p><strong>Starting errors</strong> · {words(errors["cause"])}</p>
