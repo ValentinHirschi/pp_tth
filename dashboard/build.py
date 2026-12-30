@@ -697,21 +697,21 @@ def validate_gluon_poles(p):
         "second_energy": ("693 GeV", "46/236", "without a second calculation", "test misses"),
         "path": ("paths without a threshold", "close pairs of poles", "current quark integrals only"),
         "coefficients": ("4,339 gluon coefficients", "196,717,551 terms", "49 more sealed sets"),
-        "carried": ("{N5}", "without a closed top loop", "PASS at 500 GeV on 30 December, 01:41 UTC", "poles only",
-                    "At 693 GeV it has not been made yet and is still suspended", "suspended on 29 December", "checked paths", "rebuilt error tables",
+        "carried": ("{N5}", "without a closed top loop", "PASS at 500 GeV on 30 December, 01:41 UTC", "at 693 GeV on 30 December, 02:11 UTC", "poles only",
+                    "not independent of each other", "suspended on 29 December", "checked paths", "rebuilt error tables",
                     "no blind test"),
         "paths": ("outgoing particles", "singularities", "solution itself may still be smooth",
                   "direct calculation", "does not show that a value is wrong"),
-        "path_counts": ("Every carried entry", "exact path check", "500 GeV",
+        "path_counts": ("State of 29 December", "since been made at both energies", "Every carried entry", "exact path check", "500 GeV",
                         "remains in the test cleared that check", "693 GeV most paths fail", "500 GeV alone",
                         "cannot proceed at 693 GeV alone", "30 December"),
         "second_path": ("57 of 115 paths", "without knowledge of the first", "wherever both give an answer",
                         "eleven paths by 13:05 UTC",
                         "orders 1 to 4", "without a match", "could not decide"),
-        "replacements": ("500 GeV", "sum of errors", "at most 10%", "allowed difference",
+        "replacements": ("State of 29 December", "500 GeV", "sum of errors", "at most 10%", "allowed difference",
                          "New direct runs", "318 entries", "Two readers independently", "name by name",
                          "Four earlier", "too imprecise"),
-        "condition": ("cannot reuse", "relaxed one condition before calculating any differences", "also accept", "at most 0.01%",
+        "condition": ("State of 29 December", "cannot reuse", "relaxed one condition before calculating any differences", "also accept", "at most 0.01%",
                       "at every pole", "one thousandth", "relaxed one condition", "limit on the sum stays unchanged"),
         "recheck": ("At midday on 29 December the error estimate of one graph",
                     "opened N⁴ and N² tests at 500 GeV above their limit under the new rule",
@@ -720,7 +720,7 @@ def validate_gluon_poles(p):
                     "No difference of that size has been observed."),
         "withdrawn": ("withdrew the incomplete sums", "0.23 and 0.30", "allowed difference", "size factor",
                       "values themselves did not change"),
-        "again_500": ("{N5}", "without a closed top loop", "PASS at 500 GeV on 30 December, 01:41 UTC", "Not yet made at 693 GeV",
+        "again_500": ("{N5}", "without a closed top loop", "PASS at 500 GeV on 30 December, 01:41 UTC", "at 693 GeV on 30 December, 02:11 UTC",
                       "suspended at 05:23 UTC on 29 December", "500 and 693 GeV",
                       "{eps1}", "circle around zero auxiliary mass", "value at zero can be smaller",
                       "39 times", "without a newer run", "four lines", "4,000 times", "or more",
@@ -734,12 +734,20 @@ def validate_gluon_poles(p):
         "error_rule": ("Every new run", "stricter limit", "older runs", "51 integrals", "eight values of ε",
                        "at least 6,000 times larger than the true deviation", "Only one integral", "no bound",
                        "own size can underestimate"),
-        "suspension": ("30 December, 01:41 UTC", "all four poles", "1,214 entries", "54 of them exactly zero",
+        "suspension": ("Result of 30 December, 01:41 UTC", "all four poles", "1,214 entries", "54 of them exactly zero",
                        "less than a hundred-thousandth of the allowed difference", "poles only", "nothing about the finite part",
                        "500 GeV alone", "195 were not compared with their older value", "88 more", "other 67 agree within the errors", "same tables of values", "raised the limits for the errors to a third",
-                       "after the sizes of the errors were known", "before the new difference", "ten times the largest difference", "far above the limit",
-                       "At 693 GeV the test has not been made yet", "suspended at both energies", "path checks",
+                       "after the sizes of the errors were known", "before the new difference", "extended the list of entries", "ten times the largest difference", "far above the limit",
+                       "stated errors are larger, up to {1.4e-5}", "same lists of entries and the same prediction", "not these inputs apart",
+                       "Errors that cancel in the sum are not seen", "suspended at both energies", "path checks",
                        "recalculation of the error tables", "once", "new runs and checks were complete"),
+        "second_pass": ("Result of 30 December, 02:11 UTC", "PASS at 693 GeV", "all four poles", "same twelve numbers",
+                        "one ten-millionth of the allowed difference", "stated errors are larger", "five millionths", "limit is a third",
+                        "poles only", "nothing about the finite part", "not independent of the one at 500 GeV", "282 entries stay as they were",
+                        "338 entries with new values", "184 were really tested", "72 were not compared", "For 64", "no valid error", "tests the arithmetic alone",
+                        "For 18", "too uncertain", "share the values, the lists of entries and the prediction", "not these inputs apart",
+                        "Errors that cancel in the sum are not seen", "widened the limits", "extended the list", "after the sizes of the errors were known",
+                        "before the new differences", "far above the limit", "no blind test"),
         "again_693": ("original pole sums agreed with the predictions", "rule was not blind",
                        "same program and equations", "shared faults", "one random sample",
                       "same integral files", "extra allowance", "14 other lines", "comes from measurements",
@@ -1914,6 +1922,7 @@ def gluon_poles(p):
       <p>{words(p["replacements"])}</p>
       <p>{words(p["condition"])}</p>
       <p>{words(p["suspension"])}</p>
+      <p>{words(p["second_pass"])}</p>
       <p>{words(p["withdrawn"])}</p>
       <p>{words(p["again_500"])}</p>
       <p>{words(p["reruns"])}</p>
@@ -2397,7 +2406,8 @@ def render(data, perf=None, now=None, progress=None):
     corrected = ""
     if data.get("corrected_utc"):
         when = instant(data["corrected_utc"])
-        corrected = (f' The statements on the {TERMS["N5"]} gluon pole test were changed on <time datetime="{data["corrected_utc"]}">'
+        corrected = (f' The results of the {TERMS["N5"]} gluon pole test are of 30 Dec 2026, 01:41 UTC (500 GeV) and 02:11 UTC (693 GeV). '
+                     f'The text about them was changed on <time datetime="{data["corrected_utc"]}">'
                      f'{when.strftime("%d %b %Y · %H:%M UTC")}</time>.')
     return f'''<!doctype html>
 <html lang="en">

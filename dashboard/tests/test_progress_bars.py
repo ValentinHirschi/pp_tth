@@ -96,12 +96,14 @@ class Progress(unittest.TestCase):
     def test_highest_power_pole_test_is_shown_with_its_limits(self):
         poles = self.item("gluon-poles")
         self.assertIn(dict(text="No closed top loop, highest power: PASS on 30 December, all four poles", state="done"), poles["steps"])
-        for term in ("poles only", "nothing about the finite part", "500 GeV alone", "195 were not compared with their older value", "88 more", "other 67 agree", "same tables of values",
-                     "raised to a third", "after the sizes of the errors were known", "before the new difference", "ten times the largest difference", "far above the limit",
-                     "no blind test"):
+        for term in ("500 and 693 GeV", "poles only", "nothing about the finite part", "no blind test", "not independent of each other", "same input values",
+                     "errors that cancel in the sum are not seen", "283 of 350", "154 of 338", "widened the limits",
+                     "after the sizes of the errors were known", "before the new differences"):
             self.assertIn(term, poles["missing_text"])
+        self.assertLessEqual(poles["missing_text"].count(". ") + 1, 4)
         self.assertTrue(any("693" in g["title"] and g["id"] == "gluon-693" for g in self.page["groups"]))
-        self.assertIn("waiting", [s["state"] for s in self.item("gluon-693")["steps"] if "this test is next" in s["text"]])
+        self.assertIn(dict(text="Pole test without a closed top loop, highest colour power: PASS on 30 December, all four poles", state="done"), self.item("gluon-693")["steps"])
+        self.assertIn("poles only", self.item("gluon-693")["missing_text"])
 
     def test_public_language(self):
         text = unescape(re.sub(r"<[^>]*>", " ", self.block))

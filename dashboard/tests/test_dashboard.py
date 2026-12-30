@@ -239,21 +239,21 @@ class Report(unittest.TestCase):
         self.assertIn(build.words(g["carried"]), visible)
         self.assertIn(g["carried"].replace("{N5}", "N⁵"), doc)
         checks = {
-            "carried": ("{N5}", "without a closed top loop", "PASS at 500 GeV on 30 December, 01:41 UTC", "poles only",
-                        "At 693 GeV it has not been made yet and is still suspended", "suspended on 29 December", "checked paths",
+            "carried": ("{N5}", "without a closed top loop", "PASS at 500 GeV on 30 December, 01:41 UTC", "at 693 GeV on 30 December, 02:11 UTC", "poles only",
+                        "not independent of each other", "suspended on 29 December", "checked paths",
                         "rebuilt error tables", "no blind test"),
             "paths": ("outgoing particles", "singularities", "solution itself may still be smooth",
                       "direct calculation", "does not show that a value is wrong"),
-            "path_counts": ("Every carried entry", "exact path check", "500 GeV",
+            "path_counts": ("State of 29 December", "since been made at both energies", "Every carried entry", "exact path check", "500 GeV",
                             "remains in the test cleared that check", "693 GeV most paths fail",
                             "500 GeV alone", "cannot proceed at 693 GeV alone", "30 December"),
             "second_path": ("57 of 115 paths", "without knowledge of the first", "wherever both give an answer",
                             "eleven paths by 13:05 UTC",
                             "orders 1 to 4", "without a match", "could not decide"),
-            "replacements": ("500 GeV", "sum of errors", "at most 10%", "allowed difference",
+            "replacements": ("State of 29 December", "500 GeV", "sum of errors", "at most 10%", "allowed difference",
                              "New direct runs", "318 entries",
                              "Two readers independently", "name by name", "Four earlier", "too imprecise"),
-            "condition": ("cannot reuse", "relaxed one condition before calculating any differences", "also accept",
+            "condition": ("State of 29 December", "cannot reuse", "relaxed one condition before calculating any differences", "also accept",
                           "at most 0.01%", "at every pole", "one thousandth", "relaxed one condition",
                           "limit on the sum stays unchanged"),
             "recheck": ("At midday on 29 December the error estimate of one graph",
@@ -278,10 +278,10 @@ class Report(unittest.TestCase):
         p = self.data["no_light"]["gluon_poles"]
         pole = page.split('id="gg-poles">')[1].split("</article>")[0].split("<details")[1]
         self.assertIn('id="gg-n5"><strong>' + build.words("{N5}") + ' · 500 and 693 GeV</strong>', pole)
-        for key in ("again_500", "reruns", "turns", "error_rule", "suspension", "again_693", "raised"):
+        for key in ("again_500", "reruns", "turns", "error_rule", "suspension", "second_pass", "again_693", "raised"):
             self.assertIn(build.words(p[key]), pole)
-            self.assertIn(p[key].replace("{N5}", "N⁵").replace("{eps1}", "1/ε"), doc)
-        for key, term in (("again_500", "PASS at 500 GeV on 30 December, 01:41 UTC"), ("again_500", "Not yet made at 693 GeV"),
+            self.assertIn(p[key].replace("{N5}", "N⁵").replace("{eps1}", "1/ε").replace("{1.4e-5}", "1.4 × 10⁻⁵"), doc)
+        for key, term in (("again_500", "PASS at 500 GeV on 30 December, 01:41 UTC"), ("again_500", "at 693 GeV on 30 December, 02:11 UTC"),
                           ("again_500", "suspended at 05:23 UTC on 29 December"), ("again_500", "500 and 693 GeV"),
                           ("again_500", "39 times"), ("again_500", "without a newer run"),
                           ("again_500", "4,000 times"), ("again_500", "or more"), ("again_500", "table was unfinished"),
@@ -305,9 +305,38 @@ class Report(unittest.TestCase):
                           ("suspension", "195 were not compared with their older value"), ("suspension", "88 more"),
                           ("suspension", "other 67 agree within the errors"), ("suspension", "same tables of values"),
                           ("suspension", "raised the limits for the errors to a third"),
-                          ("suspension", "after the sizes of the errors were known"), ("suspension", "before the new difference"),
+                          ("suspension", "after the sizes of the errors were known"), ("suspension", "before the new difference"), ("suspension", "extended the list of entries"),
                           ("suspension", "ten times the largest difference"), ("suspension", "far above the limit"),
-                          ("suspension", "At 693 GeV the test has not been made yet"),
+                          ("suspension", "up to {1.4e-5}"),
+                          ("suspension", "same lists of entries and the same prediction"),
+                          ("suspension", "Errors that cancel in the sum are not seen"),
+                          ("second_pass", "30 December, 02:11 UTC"),
+                          ("second_pass", "PASS at 693 GeV"),
+                          ("second_pass", "all four poles"),
+                          ("second_pass", "same twelve numbers"),
+                          ("second_pass", "one ten-millionth"),
+                          ("second_pass", "stated errors are larger"),
+                          ("second_pass", "five millionths"),
+                          ("second_pass", "limit is a third"),
+                          ("second_pass", "poles only"),
+                          ("second_pass", "nothing about the finite part"),
+                          ("second_pass", "not independent of the one at 500 GeV"),
+                          ("second_pass", "282 entries"),
+                          ("second_pass", "338 entries with new values"),
+                          ("second_pass", "184 were really tested"),
+                          ("second_pass", "72 were not compared"),
+                          ("second_pass", "For 64"),
+                          ("second_pass", "no valid error"),
+                          ("second_pass", "For 18"),
+                          ("second_pass", "too uncertain"),
+                          ("second_pass", "share the values, the lists of entries and the prediction"),
+                          ("second_pass", "Errors that cancel in the sum are not seen"),
+                          ("second_pass", "widened the limits"),
+                          ("second_pass", "extended the list"),
+                          ("second_pass", "after the sizes of the errors were known"),
+                          ("second_pass", "before the new differences"),
+                          ("second_pass", "far above the limit"),
+                          ("second_pass", "no blind test"),
                           ("suspension", "suspended at both energies"), ("suspension", "recalculation of the error tables"),
                           ("suspension", "once"), ("suspension", "new runs and checks were complete"),
                           ("suspension", "path checks"),
@@ -317,7 +346,7 @@ class Report(unittest.TestCase):
                           ("again_693", "no proof that it bounds the error")):
             self.refuses(("no_light", "gluon_poles", key), p[key].replace(term, ""))
         for source in (page, doc, (build.ROOT / "status.json").read_text()):
-            for stale in ("had no older value", "remains suspended", "Suspended since", "There is no sum yet", "suspended at 500 and 693 GeV",
+            for stale in ("had no older value", "Not yet made at 693 GeV. Before", "has not been made yet", "still suspended", "remains suspended", "Suspended since", "There is no sum yet", "suspended at 500 and 693 GeV",
                           "The verdicts stand", "All sums stay below a third", "Without D532 the sum",
                           "other twelve opened tests", "The missing part named above", "the true sum is larger",
                           "0.23 of the allowed difference", "open again at 500", "We are checking the 122 files"):
@@ -506,24 +535,26 @@ class Report(unittest.TestCase):
     def test_dated_correction_moves_only_the_log(self):
         page = build.render(self.data, self.perf)
         self.assertGreater(self.now, self.as_of)
-        self.assertIn(f'were changed on <time datetime="{self.data["corrected_utc"]}">30 Dec 2026 · 01:41 UTC</time>.', page)
+        changed = self.now.strftime("%d %b %Y · %H:%M UTC")
+        self.assertIn(f'The text about them was changed on <time datetime="{self.data["corrected_utc"]}">{changed}</time>.', page)
+        self.assertIn("are of 30 Dec 2026, 01:41 UTC (500 GeV) and 02:11 UTC (693 GeV).", page)
         first = page.split('id="log">')[1].split("</li>")[0]
-        for term in ("<time>01:41</time>", "PASS at 500 GeV", "Poles only", "Not yet made at 693 GeV"):
+        for term in ("<time>02:11</time>", "PASS at 693 GeV", "Poles only", "Not independent of the test at 500 GeV"):
             self.assertIn(term, first)
-        self.refuses(("log", 0, "time"), "01:42")
-        self.refuses(("corrected_utc",), "2026-12-30T01:40:00Z", "2026-12-30T01:42:00Z")
+        self.refuses(("log", 0, "time"), (self.now + timedelta(minutes=1)).strftime("%H:%M"))
+        self.refuses(("corrected_utc",), "2026-12-30T02:10:00Z", (self.now + timedelta(minutes=1)).strftime("%Y-%m-%dT%H:%M:%SZ"))
         del self.data["corrected_utc"]
         with self.assertRaisesRegex(ValueError, "Log in the future"):
             build.render(self.data, self.perf)
-        del self.data["log"][0]
-        self.assertNotIn("were changed on", build.render(self.data, self.perf))
+        del self.data["log"][:2]
+        self.assertNotIn("was changed on", build.render(self.data, self.perf))
 
     def test_gluon_pole_scope_and_limits_are_visible(self):
         p = self.data["no_light"]["gluon_poles"]
         page = build.render(self.data, self.perf)
         news = page.split("<aside>")[1].split("</aside>")[0]
         self.assertLess(news.index("FAIL"), news.index('href="#gg-n5"'))
-        self.assertIn(build.words("Gluon poles · {N5} (no closed top loop) · PASS at 500 GeV on 30 December, 01:41 UTC. Not yet made at 693 GeV."), news)
+        self.assertIn(build.words("Gluon poles · {N5} (no closed top loop) · PASS at 500 and 693 GeV on 30 December."), news)
         card, fold = page.split('id="gg-poles">')[1].split("</article>")[0].split("<details")
         self.assertNotIn("<table", card)
         self.assertEqual(fold.count("<table"), 1)
@@ -2444,7 +2475,7 @@ class Report(unittest.TestCase):
         self.assertNotIn("Third event in calculation", page)
         latest = page.split("<aside>")[1].split("</aside>")[0].split("</li>")
         self.assertIn("FAIL", latest[0])
-        self.assertIn(build.words("Gluon poles · {N5} (no closed top loop) · PASS at 500 GeV on 30 December, 01:41 UTC. Not yet made at 693 GeV."), latest[1])
+        self.assertIn(build.words("Gluon poles · {N5} (no closed top loop) · PASS at 500 and 693 GeV on 30 December."), latest[1])
         self.assertIn(build.words("Quarks · {n0}, 16 entries missing. Errors being recalculated. No finite sum."), latest[2])
         log = page.split('id="log">')[1]
         self.assertIn("<time>21:39</time><span>Eight of nine top-loop finite parts agree.", log)
@@ -2510,7 +2541,7 @@ class Report(unittest.TestCase):
         self.assertIn('href="#gg">FAIL · 24 Dec blind gluon test. Second test: INCOMPLETE.', latest.split("</li>")[0])
         first = page.split('id="log">')[1].split("</li>")[0]
         self.assertIn("<time>20:42</time>", page)
-        self.assertIn(build.words("Gluon poles · {N5} (no closed top loop) · PASS at 500 GeV on 30 December, 01:41 UTC. Not yet made at 693 GeV."), latest.split("</li>")[1])
+        self.assertIn(build.words("Gluon poles · {N5} (no closed top loop) · PASS at 500 and 693 GeV on 30 December."), latest.split("</li>")[1])
         self.assertIn(build.words("Quarks · {n0}, 16 entries missing. Errors being recalculated. No finite sum."), latest.split("</li>")[2])
         self.assertNotIn("390 second values", latest)
         self.assertNotIn("Quarks", latest.split("</li>")[0])
@@ -2556,7 +2587,7 @@ class Report(unittest.TestCase):
         self.assertIn("02:41</time><span>At 500 GeV, 111 of 126 new graphs had first values.", log)
         self.assertIn("05:28</time><span>All 40 blind quark repeats agreed.", log)
         self.assertEqual([v.split("</time>")[0] for v in visible.split("<time>")[1:]],
-                         ["01:41", "22:30"])
+                         ["02:11", "01:41"])
         other = log.split("<details")[1]
         self.assertIn("03:35</time><span>Quarks without closed loops · 442/453 graphs with two agreeing values, previously 431.", other)
         self.assertIn("02:27</time><span>Second gluon program · wrong logarithm branch at one sample point.", other)
@@ -2580,8 +2611,8 @@ class Report(unittest.TestCase):
         self.assertIn("12:53</time><span>Correction after a full check: "
                       "for nine of the 390 second values no blind calculation was on record.", other)
         self.assertIn("10:14</time><span>Correction: 357/453 second values by our own rule, not 396.", other)
-        self.assertEqual([v.split("</time>")[0] for v in other.split("<time>")[1:137]],
-                         ["11:14", "10:16", "09:23", "04:04", "03:38", "20:30", "20:20", "19:55", "17:56", "13:30", "13:07", "12:49", "12:33", "12:15", "12:13", "12:13", "11:10", "08:03", "", "16:15", "16:10", "15:50", "12:00", "09:15", "23:21", "23:20", "22:43", "22:28", "22:20", "22:02", "21:56", "21:32",
+        self.assertEqual([v.split("</time>")[0] for v in other.split("<time>")[1:138]],
+                         ["22:30", "11:14", "10:16", "09:23", "04:04", "03:38", "20:30", "20:20", "19:55", "17:56", "13:30", "13:07", "12:49", "12:33", "12:15", "12:13", "12:13", "11:10", "08:03", "", "16:15", "16:10", "15:50", "12:00", "09:15", "23:21", "23:20", "22:43", "22:28", "22:20", "22:02", "21:56", "21:32",
                           "19:55", "18:00", "17:58", "17:12", "16:58", "16:55", "16:44", "16:26", "16:25", "16:12", "16:06", "15:56", "15:47", "13:19", "13:07", "12:51", "12:50", "12:33", "12:31", "12:14", "12:03", "11:43", "11:41", "11:12",
                           "10:51", "10:47", "10:36", "10:32", "10:10", "09:56", "09:48", "09:45", "09:26", "08:45", "08:43", "08:40", "08:38", "07:12", "06:55", "06:55", "06:33", "06:26", "06:11", "05:34", "05:28", "05:10", "05:02", "04:48", "04:42", "04:08", "03:47", "03:35", "02:43",
                           "02:27", "01:43", "01:04", "23:57", "23:36", "23:12", "22:35", "22:03", "22:01",
@@ -2684,14 +2715,15 @@ class Report(unittest.TestCase):
         self.assertNotIn("Last 24 hours", latest)
         self.assertIn("Second test: INCOMPLETE", latest)
         self.assertIn("FAIL · 24 Dec blind gluon test", latest)
-        self.assertIn(build.words("Gluon poles · {N5} (no closed top loop) · PASS at 500 GeV on 30 December, 01:41 UTC. Not yet made at 693 GeV."), latest)
+        self.assertIn(build.words("Gluon poles · {N5} (no closed top loop) · PASS at 500 and 693 GeV on 30 December."), latest)
         self.assertIn("16 entries missing", latest)
         self.assertGreaterEqual(self.as_of, build.instant("2026-12-26T06:34Z"))
         visible, folded = page.split('id="log">')[1].split("<details")
         self.assertIn("Last 24 hours", visible)
         self.assertEqual(visible.count('aria-label="Last 24 hours"'), 2)
         self.assertIn("30 Dec 2026", visible)
-        self.assertIn("29 Dec 2026", visible)
+        self.assertIn("29 Dec 2026", folded)
+        self.assertIn("22:30</time><span>Our stated errors were too small.", folded)
         self.assertIn("26 Dec 2026", folded)
         self.assertNotIn("25 Dec 2026", visible)
         self.assertNotIn("<time>03:32</time>", folded)
