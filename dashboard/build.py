@@ -2187,6 +2187,11 @@ def history(data):
 
 def highlights(data, stamp):
     events = sorted((e for e in data["log"] if recent(e, stamp)), key=sort_time, reverse=True)
+    # A failed test stays in the headlines as long as there is other news, also after 24 hours.
+    failed = [e for e in data["log"] if e.get("highlight", "").startswith("FAIL ·") and entry_time(e) <= stamp]
+    if events and failed:
+        newest = max(failed, key=sort_time)
+        events += [] if any(e is newest for e in events) else [newest]
     chosen = sorted((e for e in events if e.get("highlight")),
                     key=lambda e: (not e.get("failure"), e.get("priority", 100)))
     return (chosen or events)[:3]
@@ -2262,12 +2267,15 @@ ITEM = {"id", "group", "name", "unit", "total", "done", "running", "missing_text
         "state", "source", "updated_utc"}
 # The first complete number: what must always stand beside it. The value itself is not published.
 RESULT = {"text": ("one event at 500 GeV", "provisional", "one part of one channel", "not a cross section", "not adopted",
-                   "process is not finished", "gluons is still missing", "value is not shown", "project owner"),
-          "agreed": ("frozen before", "24 pole sums", "no blind test", "266 of 266", "same tables", "estimated error", "fifty times below"),
-          "weak": ("one graph at one power", "364 of the 630 nonzero lines", "22 of the 205 lines", "were not compared with a second value",
-                   "For most of the 364 an older second value exists", "not in the list the program used", "can still find a mistake",
-                   "estimates without proof", "39 of the 205", "not measured", "one event", "not a cross section", "not adopted"),
-          "more": ("72 lines", "no pole test protects", "two closed top loops", "only by the test at the finite order",
+                   "process is not finished", "gluons is still missing", "value is not shown", "project owner",
+                   "after renormalisation and infrared subtraction in the minimal scheme"),
+          "agreed": ("frozen before", "24 pole sums", "no blind test", "one graph at one power", "553 of the 630 nonzero lines", "477 graphs without a closed top loop",
+                     "own starting values", "266 of 266", "then 229 and 58 in two comparisons made afterwards", "No comparison disagreed", "all four poles", "absolute size", "same tables"),
+          "weak": ("77 of the 630 lines", "do not count", "For 26 the error", "too wide", "For 51 the other value", "unknown origin", "205 lines", "22 were not compared", "no usable second value",
+                   "compared after the opening", "fixed by 26 December", "rules were fixed before", "has not seen the number",
+                   "share older parts of two programs", "common mistake would not be seen", "Earlier states of the first values", "52 of the 58", "weaker than that of the 229", "share their coefficients",
+                   "estimated error", "fifty times below", "estimates without proof", "39 of the 205", "not measured", "one event", "not a cross section", "not adopted"),
+          "more": ("72 lines", "no pole test protects", "may be too small", "two closed top loops", "only by the test at the finite order",
                    "not the tables", "about 80 integrals", "after the opening", "under way")}
 
 
@@ -2285,7 +2293,7 @@ def validate_items(p, now=None):
     require(isinstance(p["overall"], str) and p["overall"].strip(), "Give the overall state")
     require(p["finished"] and all(isinstance(x, str) and x.strip() for x in p["finished"]), "Name the finished pieces")
     result = p["result"]
-    require(set(result) == {"title", "tag", *RESULT} and result["title"].strip() and result["tag"] == "Provisional",
+    require(set(result) == {"title", "tag", *RESULT} and "two loops, one event" in result["title"] and result["tag"] == "Provisional",
             "Check the fields of the first number")
     for name, terms in RESULT.items():
         require(isinstance(result[name], list) and all(isinstance(x, str) and x.strip() for x in result[name])

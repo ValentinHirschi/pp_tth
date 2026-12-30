@@ -116,9 +116,14 @@ class Progress(unittest.TestCase):
                 page["result"][name] = [text.replace(term, "") for text in page["result"][name]]
                 with self.subTest(term=term), self.assertRaises(ValueError):
                     build.validate_items(page)
-        self.assertNotRegex(card, "have no second value|none that is usable")
+        self.assertNotRegex(card, "have no second value|none that is usable|[Tt]wo independent tables|364 of the 630|135 ")
+        self.assertNotIn("estimated error", " ".join(self.page["result"]["agreed"]))
+        self.assertEqual(266 + 229 + 58, 553)
+        self.assertEqual(553 + 26 + 51, 630)
+        self.assertIn(dict(text="Table of the values made twice from the files, by two people: the same in all 678 lines", state="done"),
+                      self.item("quark-steps")["steps"])
         self.assertEqual(self.item("quark-steps")["steps"][-1],
-                         dict(text="Compare the remaining lines with the second values that already exist", state="waiting"))
+                         dict(text="Better second values for the 77 lines where the present ones do not count", state="waiting"))
         self.assertLess(self.block.index("not a cross section"), self.block.index('class="cards"'))
         # Numbers in powers of ten: the working goal is the only one, so no value or size of the sum is given.
         self.assertEqual(re.findall(r"\{[^{}]*\d[^{}]*\}", json.dumps(self.page["result"])), ["{6e-10}"])
@@ -128,8 +133,9 @@ class Progress(unittest.TestCase):
     def test_gluon_comparisons_keep_their_limits(self):
         for name, shown, folded in (
                 ("gluon-released", ("1,257 of the 2,866", "single graphs, not a sum", "not a result for the process"),
-                 ("266 graphs", "98 belong", "540", "353", "only the sum of both colour orders", "22 graphs", "127 graphs", "693 GeV point is not tested", "1,609")),
-                ("gluon-files", ("Not every integral can be reached", "4,346", "3,242"), ("369", "162 integrals each", "highest colour power", "common to all files"))):
+                 ("266 graphs", "98 belong", "540", "353", "only the sum of both colour orders", "2,875 graphs", "colour factors only", "separate colour parts for 38 graphs",
+                  "seen in 22 of these 38", "not in the other 16", "None of the 38", "coarse for 22 graphs", "127 graphs", "693 GeV point is not tested", "1,609")),
+                ("gluon-files", ("Not every integral can be reached", "4,346", "3,242"), ("369", "four of the 340 files, with 162 integrals each", "tested since", "108 other files", "highest colour power", "common to all files"))):
             item = self.item(name)
             for term in shown:
                 self.assertIn(term, item["missing_text"])
@@ -207,8 +213,14 @@ class Progress(unittest.TestCase):
             g = progress.gluons(sources)
             self.assertEqual([(g[k]["done"], g[k]["total"]) for k in ("gluon-values", "gluon-second")], [(8, 9), (3, 7)])
             self.assertIn("no value yet; 1 of them", g["gluon-values"]["missing_text"])
+            self.assertIn("Of these, 1 is set aside", g["gluon-values"]["missing_text"])
             self.assertIn("In 2 others", g["gluon-values"]["missing_text"])
-            self.assertIn("4 graphs still rest on one calculation", g["gluon-second"]["missing_text"])
+            self.assertIn("3 graphs still rest on one calculation, and 1 more is set aside.", g["gluon-second"]["missing_text"])
+            (d / "CLASS10-x.tsv").write_text(re.sub("HOLD: [wy].*", "-", GLUONS))
+            free = progress.gluons(sources)
+            self.assertIn("No graph with a value is set aside.", free["gluon-values"]["missing_text"])
+            self.assertIn("4 graphs still rest on one calculation. ", free["gluon-second"]["missing_text"])
+            (d / "CLASS10-x.tsv").write_text(GLUONS)
             self.assertNotIn("of them", progress.gluons(dict(sources, completable=0))["gluon-values"]["missing_text"])
             with self.assertRaises(ValueError):
                 progress.gluons(dict(sources, completable=2))

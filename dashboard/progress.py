@@ -58,9 +58,14 @@ def gluons(sources):
     two = {name: n for name, n in classes.items() if name.startswith(("1a ", "1b ", "two placements"))}
     build.require(set(classes) <= known | set(two) and len(two) == 3, "Unknown graph class")
     valued = len(rows) - classes["no value"]
-    doubt = sum(hold != "-" and name != "no value" for _, name, hold in rows)
+    # Graphs on hold are counted apart, with and without a value.
+    held = Counter(name for _, name, hold in rows if hold != "-")
+    waiting, doubt = held["no value"], sum(held.values()) - held["no value"]
+    single = sum(n for name, n in classes.items() if name not in two and name not in ("no value", "zero"))
+    apart = sum(n for name, n in held.items() if name not in two and name not in ("no value", "zero"))
     shared = sum(n for name, n in two.items() if name.startswith("1b "))
     halves = sum(n for name, n in two.items() if name.startswith("two placements"))
+    aside = f", and {apart:,} more {'is' if apart == 1 else 'are'} set aside" if apart else ""
     source = f"Gluon graph table at 500 GeV, version {re.search(r'[0-9]+', Path(path).name)[0]}"
     nonzero = valued - classes["zero"]
     ready = sources["completable"]
@@ -70,10 +75,12 @@ def gluons(sources):
         "gluon-values": dict(
             total=len(rows), done=valued, running=0, source=source,
             missing_text=f"{classes['no value']:,} graphs have no value yet{easy}. "
-                         f"In {doubt:,} other{'' if doubt == 1 else 's'} the value may be wrong and is being tested."),
+                         + (f"Of these, {waiting:,} {'is' if waiting == 1 else 'are'} set aside: a test failed and a direct calculation is needed. " if waiting else "")
+                         + (f"In {doubt:,} other{'' if doubt == 1 else 's'} the value may be wrong and is being tested." if doubt
+                            else "No graph with a value is set aside.")),
         "gluon-second": dict(
             total=nonzero, done=sum(two.values()), running=0, source=source,
-            missing_text=f"{nonzero - sum(two.values()):,} graphs still rest on one calculation. "
+            missing_text=f"{single - apart:,} graphs still rest on one calculation{aside}. "
                          f"A second one uses another method or another setup. For {shared:,} graphs both could share a mistake, "
                          f"and for {halves:,} each of the two sets of sample points was calculated only once."),
     }
