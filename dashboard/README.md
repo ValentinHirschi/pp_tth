@@ -1,6 +1,20 @@
 # Updating the amplitude report
 
-Use Python 3.10 or newer from this directory. The builder needs only the standard library. The entire report is in the generated HTML. JavaScript remembers the colour scheme and flags updates older than 36 hours.
+Use Python 3.10 or newer from this directory. The builder needs only the standard library. The entire report is in the generated HTML. JavaScript remembers the colour scheme, opens the fold around a linked section and flags progress updates older than 36 hours.
+
+## Progress bars
+
+The first block of the page comes from `progress.json`. Refresh it in this order:
+
+```sh
+python3 -B progress.py --sources SOURCES.json
+python3 -B build.py
+python3 -B -m unittest discover -s tests -p "test_progress_bars.py"
+```
+
+`progress.py` counts the source tables and never reads a value from them. It refuses counts that do not add up, and counts that fall unless `--allow-lower` is given. `SOURCES.json` holds local paths and stays outside the repository. Its format is described at the top of `progress.py`. Edit steps, expected dates, the overall state and finished pieces directly in `progress.json` before running it. A bar that is full moves to the finished row by itself. Give work without a reliable count `steps` in place of numbers. Run the whole suite after any other change. Commit `progress.json` and `index.html`.
+
+The text from `status.json` stands in closed folds below, with its own date.
 
 ## Daily edit
 

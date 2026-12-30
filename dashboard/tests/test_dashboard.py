@@ -34,6 +34,10 @@ def finite_card(page):
     return page.split('id="qq-finite">')[1].split("</article>")[0]
 
 
+def results(page):
+    return page.split('<section id="results">')[1].split("</section>")[0]
+
+
 class Links(HTMLParser):
     def __init__(self):
         super().__init__()
@@ -819,7 +823,7 @@ class Report(unittest.TestCase):
                            "Checks every call", "MadLoop · 15 " + build.Q, "12 gg events",
                            "0.49–1.2 TeV", build.scientific(f"{11e-13:.1e}"), "helicity sum"):
                 self.assertIn(phrase, row)
-            self.assertIn("one loop through ε⁰", page.split("</header>")[0])
+            self.assertIn("one loop through ε⁰", results(page))
             self.assertIn("pp_tth.full_virtual(", page)
             self.assertNotIn("FullVirtualCalculator", page)
             self.assertNotIn(">n/a<", row)
@@ -833,7 +837,9 @@ class Report(unittest.TestCase):
         page = build.render(self.data, self.perf)
         before, call = page.split('<div id="call" class="calls">')
         self.assertIn('href="#call"', before)
-        self.assertEqual(before.count("<details"), before.count("</details>"))
+        # The call sits in the fold "What works today" and in no other.
+        self.assertEqual(before.count("<details"), before.count("</details>") + 1)
+        self.assertIn('id="works"', before.rsplit('<details class="older">', 1)[1])
         limits = before.split('class="limits"')[1].split("</p>")[0]
         for phrase in ("Default 15–16 digits", "Momentum rounding", build.scientific("1.7e-15")):
             self.assertIn(phrase, limits)
@@ -872,7 +878,7 @@ class Report(unittest.TestCase):
 
     def test_pole_median_stays_in_chart(self):
         page = build.render(self.data, self.perf)
-        intro = page.split("</header>")[0]
+        intro = page.split("</header>")[0] + results(page)
         self.assertIn("all four ’t Hooft–Veltman (HV) two-loop poles by default", intro)
         self.assertNotIn("median", intro)
         self.assertNotIn("{pole_time}", page)
@@ -1007,7 +1013,9 @@ class Report(unittest.TestCase):
     def test_timestamp_and_separate_samples(self):
         page = build.render(self.data, self.perf)
         label = self.as_of.strftime("%d %b %Y · %H:%M UTC")
-        self.assertIn(f'Updated <time id="as-of" datetime="{self.data["as_of"]}">{label}</time>', page)
+        self.assertIn(f'Text of <time datetime="{self.data["as_of"]}">{label}</time>', page)
+        updated = build.read_progress()["updated_utc"]
+        self.assertIn(f'Updated <time id="as-of" datetime="{updated}">', page)
         self.assertIn("40 events at the default 7-digit target and 10 with 16 digits requested", page)
         self.assertIn("The largest estimate over all 40", page)
         self.assertNotIn("Quark test events", page)
@@ -1290,7 +1298,7 @@ class Report(unittest.TestCase):
     def test_release_scope_and_published_comparison(self):
         page = build.render(snapshot(self.data, released=False), self.perf)
         self.assertIn(build.words("No complete finite {n1} or {n0} term is released."),
-                      page.split("</header>")[0])
+                      results(page))
         visible, folded = page.split('id="qqbar">')[1].split("</article>")[0].split("<details")
         for phrase in ("Separate check at another Higgs mass", "14 of 15 published values",
                        "3 summed errors", "3.6 for an unknown reason"):
@@ -1365,6 +1373,8 @@ class Report(unittest.TestCase):
         missed_fault = "Both checks also passed faults that preserve the total,"
         self.assertEqual(page.count(missed_fault), 1)
         page_without_fault = page.replace(missed_fault, "").replace("The allowances are not proven bounds.", "")
+        self.assertEqual(page_without_fault.count(build.ACCURACY), 1)
+        page_without_fault = page_without_fault.replace(build.ACCURACY, "")
         for word in ("validated", "confirmed", "proven", "repaired", "solved", "passed", "this afternoon", "this evening", "tonight"):
             self.assertNotRegex(page_without_fault.lower().replace("not passed", ""), rf"\b{word}\b")
         current = page.split('id="underway">')[1].split('class="diary"')[0]

@@ -1,5 +1,7 @@
 # Reading the pp → tt̄H dashboard
 
+**Progress** shows one bar for each unfinished piece with a reliable count. Solid means done, striped means being computed or checked, empty means missing. Percentages are rounded down. Other unfinished work is a list of steps marked done, running or waiting. An entry is one graph at one power of the number of colours. The counts come from [progress.json](progress.json). The rest of the page is older text in folds with its own date.
+
 **What works today** gives the public scope of each calculation. The one-loop default includes the finite part. At new momenta, `full_gluon_poles` computes its own one-loop input and returns all four ’t Hooft–Veltman poles. The CDR single pole remains unavailable there. See the [one-loop conventions](../README.md#full-virtual-at-any-event).
 
 **Time per new point** shows CPU time on one core from momenta to result. Read the three numbers as the median, the time below which 95% of events fall (95th percentile) and the slowest event. The unit at the end applies to all three. “Both” means one call returns both channels. Fresh starts a process per event. Loaded keeps the library in memory. Fresh includes startup. Loaded excludes one-time setup. Paired rows share an amplitude and channel.

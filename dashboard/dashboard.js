@@ -20,6 +20,16 @@
     preference.addEventListener("change", update);
     button.hidden = false;
 
+    // Links into the folded text open every fold around their target.
+    const reveal = () => {
+      const target = location.hash.length > 1 && document.getElementById(location.hash.slice(1));
+      if (!target) return;
+      for (let node = target; node; node = node.parentElement) if (node.tagName === "DETAILS") node.open = true;
+      target.scrollIntoView();
+    };
+    addEventListener("hashchange", reveal);
+    reveal();
+
     const stamp = Date.parse(document.querySelector("#as-of").dateTime);
     const age = () => {
       document.querySelector("#stale").hidden = Date.now() - stamp <= 36 * 3600 * 1000;

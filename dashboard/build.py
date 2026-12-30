@@ -1,4 +1,4 @@
-"""Build the static pp_tth report. Only the two JSON inputs can change its content."""
+"""Build the static pp_tth report. Only the three JSON inputs can change its content."""
 from collections import defaultdict
 from datetime import date, datetime, timedelta, timezone
 from getpass import getuser
@@ -2230,8 +2230,104 @@ def latest(data, stamp):
     <ul>{lines or "<li>No changes recorded in this update.</li>"}</ul></aside>'''
 
 
-def render(data, perf=None, now=None):
+# The progress block. Campaign shorthand never reaches the public page.
+INTERNAL = re.compile(r"\bHOLD\b|\bM[0-9a-f]{4,}|\bD\d{3,}|\b\d+-add\d*|\b(?:sha256|seal(?:s|ed)?)\b", re.I)
+STEPS = {"done": "Done", "running": "Running", "waiting": "Waiting"}
+ACCURACY = "Errors of unfinished parts are estimates from repeated calculations, not proven bounds."
+ITEM = {"id", "group", "name", "unit", "total", "done", "running", "missing_text", "expected_text",
+        "state", "source", "updated_utc"}
+
+
+def validate_items(p, now=None):
+    """Check progress.json. Counts belong to bars, work without a fair count is a list of steps."""
     now = now or datetime.now(UTC)
+    require(set(p) == {"schema", "updated_utc", "overall", "groups", "items", "finished"}
+            and p["schema"] == "pp-tth-progress-v1", "Unknown progress file")
+    for value in strings(p):
+        require(not INTERNAL.search(value), "Internal name in the progress block")
+    screen(p)
+    updated = instant(p["updated_utc"])
+    require(updated <= now + timedelta(minutes=5), "Progress update in the future")
+    require(isinstance(p["overall"], str) and p["overall"].strip(), "Give the overall state")
+    require(p["finished"] and all(isinstance(x, str) and x.strip() for x in p["finished"]), "Name the finished pieces")
+    groups = [g["id"] for g in p["groups"]]
+    require(len(set(groups)) == len(groups) and all(set(g) == {"id", "title", "scope", "tag"} for g in p["groups"]),
+            "Check the progress groups")
+    ids = [item["id"] for item in p["items"]]
+    require(len(set(ids)) == len(ids) and {i["group"] for i in p["items"]} == set(groups), "Check the progress items")
+    for item in p["items"]:
+        require(set(item) - {"steps"} == ITEM and item["state"] in STEPS, f"Check the fields of {item['id']}")
+        require(all(isinstance(item[k], str) for k in ("name", "missing_text", "expected_text", "source"))
+                and item["name"].strip() and item["source"].strip(), f"Name and source needed for {item['id']}")
+        require(instant(item["updated_utc"]) <= updated, f"{item['id']} is newer than the page")
+        if "steps" in item:
+            require(item["total"] is item["done"] is item["running"] is None and item["steps"]
+                    and all(set(step) == {"text", "state"} and step["state"] in STEPS and step["text"].strip()
+                            for step in item["steps"]), f"Check the steps of {item['id']}")
+        else:
+            require(all(count(item[k]) for k in ("total", "done", "running")) and item["total"]
+                    and item["done"] + item["running"] <= item["total"], f"Counts of {item['id']} do not add up")
+            require(item["unit"].strip() and (item["state"] == "done") == (item["done"] == item["total"]),
+                    f"Check unit and state of {item['id']}")
+            require(item["state"] == "done" or item["missing_text"].strip() and item["expected_text"].strip(),
+                    f"Say what is missing and when {item['id']} is expected")
+
+
+def progress_item(item):
+    notes = ""
+    if item["missing_text"]:
+        notes += f'<p>{words(item["missing_text"])}</p>'
+    if item["expected_text"]:
+        notes += f'<p class="when"><strong>Expected:</strong> {words(item["expected_text"])}</p>'
+    # A card with nothing but steps needs no second heading.
+    heading = f'<h4>{words(item["name"])}</h4>' if item["name"] != "Steps" else ""
+    if "steps" in item:
+        steps = "".join(f'<li class="{step["state"]}"><b aria-hidden="true"></b><span class="label">{STEPS[step["state"]]}</span>'
+                        f'<span>{words(step["text"])}</span></li>' for step in item["steps"])
+        return f'<div class="piece" id="p-{item["id"]}">{heading}<ul class="steps">{steps}</ul>{notes}</div>'
+    done, running, total = item["done"], item["running"], item["total"]
+    amount = f'{done:,} of {total:,} {item["unit"]}'
+    checking = f'<span class="checking">+ {running:,} being checked</span>' if running else ""
+    spoken = f'{amount} done' + (f', {running:,} being computed or checked' if running else "")
+    # Rounded down, so that unfinished work never reads 100%.
+    return f'''<div class="piece" id="p-{item["id"]}">{heading}
+      <p class="amount"><span class="num">{amount}</span><strong>{100 * done // total}%</strong>{checking}</p>
+      <div class="meter" role="progressbar" aria-label="{escape(item["name"])}" aria-valuemin="0" aria-valuemax="{total}" aria-valuenow="{done}" aria-valuetext="{escape(spoken)}"><span class="did" style="width:{100 * done / total:.2f}%"></span><span class="now" style="width:{100 * running / total:.2f}%"></span></div>
+      {notes}</div>'''
+
+
+def progress_block(p):
+    stamp = instant(p["updated_utc"])
+    full = [item["name"] for item in p["items"] if "steps" not in item and item["state"] == "done"]
+    cards = ""
+    for group in p["groups"]:
+        items = [item for item in p["items"] if item["group"] == group["id"] and item["name"] not in full]
+        if not items:
+            continue
+        tag = f'<span class="tag">{escape(group["tag"])}</span>' if group["tag"] else ""
+        cards += (f'<article class="card" id="g-{group["id"]}"><h3>{words(group["title"])}{tag}</h3>'
+                  f'<p class="about">{words(group["scope"])}</p>{"".join(map(progress_item, items))}</article>')
+    ticks = "".join(f'<li>{words(name)}</li>' for name in [*p["finished"], *full])
+    return f'''<section id="progress">
+    <div class="overall"><h2>Progress</h2><p class="stamp">Updated <time id="as-of" datetime="{p["updated_utc"]}">{stamp.strftime("%d %b %Y · %H:%M UTC")}</time>
+    <span id="stale" hidden>Over 36 hours old</span></p></div>
+    <p class="lead">{words(p["overall"])}</p>
+    <p class="legend-row" aria-hidden="true"><span><b class="did"></b>Done</span><span><b class="now"></b>Being computed or checked</span><span><b></b>Missing</span></p>
+    <div class="cards">{cards}</div>
+    <div class="ticks"><h3>Finished</h3><ul>{ticks}</ul></div>
+    <p class="accuracy">{ACCURACY}</p>
+  </section>'''
+
+
+def older(title, content):
+    """The earlier page, unchanged, in a closed fold."""
+    return f'<details class="older"><summary>{title}</summary>{content}</details>'
+
+
+def render(data, perf=None, now=None, progress=None):
+    now = now or datetime.now(UTC)
+    progress = progress or read_progress()
+    validate_items(progress)
     amps = validate(data, now)
     if perf is not None:
         validate_performance(perf, amps, now)
@@ -2265,6 +2361,27 @@ def render(data, perf=None, now=None):
                      text="Quark {n1} · finite remainder released, reviewed.",
                      highlight="Quark {n1} · finite remainder released, reviewed.", priority=4)
         data = dict(data, log=[event, *data["log"]])
+    works = f'''<section id="works">
+    <div class="works-heading"><h2>What works today</h2><p><a href="#call">Python ↓</a></p></div>
+    {chart(rows, amps, data)}
+    {event_time(data["no_light"]["finite_plan"])}
+    {timing_details(rows, amps, perf)}
+    {released_quark(data) if data["quark_released"] else ""}
+    {starting_table(data["starting"])}
+    {table(amps, rows, data["work"]["qqbar"])}
+    <p class="notation">{NL} counts five light flavours, {NH} closed top loops. Threshold <i>T</i>=471.6 GeV.</p>
+    {calls(data["digits"])}
+  </section>'''
+    underway = f'''<section id="underway">
+    <h2>What is under way</h2>
+    {coverage(data)}{audit_card(data["work"]["qqbar"]) if not data["quark_released"] else ""}
+    <div class="pair">
+      {gluon_card(data["work"]["gg"], data["gluon_test"])}
+      {top_card(data["no_light"])}
+    </div>
+    {stored(data["no_light"])}
+    <div class="diary">{history(data)}{logbook(data, stamp)}</div>
+  </section>'''
     return f'''<!doctype html>
 <html lang="en">
 <head>
@@ -2279,54 +2396,41 @@ def render(data, perf=None, now=None):
 <script src="dashboard.js"></script>
 </head>
 <body id="top">
-<a class="skip" href="#works">Skip to results</a>
+<a class="skip" href="#progress">Skip to progress</a>
 <header>
   <div class="nav">
     <a class="brand" href="{REPO}" aria-label="pp_tth repository">
       <svg viewBox="0 0 42 36" aria-hidden="true"><path d="M2 5 19 18 2 31M36 2 19 18 36 34M19 18H40"/>
       <circle cx="19" cy="18" r="4"/></svg>pp_tth</a>
-    <nav aria-label="Report"><a href="#works">Results</a><a href="#underway">Under way</a><a href="#log">Daily log</a></nav>
+    <nav aria-label="Report"><a href="#progress">Progress</a><a href="#results">Results</a><a href="#details">Details</a></nav>
     <button type="button" id="theme" hidden aria-label="Dark mode" aria-pressed="false">
       <svg viewBox="0 0 24 24" class="moon" aria-hidden="true"><path d="M20.5 14A9 9 0 0 1 10 3.5 9 9 0 1 0 20.5 14Z"/></svg>
       <svg viewBox="0 0 24 24" class="sun" aria-hidden="true"><circle cx="12" cy="12" r="4"/>
       <path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></svg>
     </button>
   </div>
-  <div class="intro">
-    <div><div class="stamp">Updated <time id="as-of" datetime="{data["as_of"]}">{stamp.strftime("%d %b %Y · %H:%M UTC")}</time>
-    <span id="stale" hidden>Over 36 hours old</span></div>
-    <h1><span aria-label="proton proton to top antitop Higgs"><i>pp</i> <em>→</em> {FINAL}</span> QCD amplitudes</h1>
-    <p>{words(data["intro"])}</p></div>
-    {latest(data, news_stamp)}
-  </div>
+  <h1><span aria-label="proton proton to top antitop Higgs"><i>pp</i> <em>→</em> {FINAL}</span> QCD amplitudes</h1>
 </header>
 <main>
-  <section id="works">
-    <div class="works-heading"><h2>What works today</h2><p><a href="#call">Python ↓</a></p></div>
-    {chart(rows, amps, data)}
-    {event_time(data["no_light"]["finite_plan"])}
-    {timing_details(rows, amps, perf)}
-    {released_quark(data) if data["quark_released"] else ""}
-    {starting_table(data["starting"])}
-    {table(amps, rows, data["work"]["qqbar"])}
-    <p class="notation">{NL} counts five light flavours, {NH} closed top loops. Threshold <i>T</i>=471.6 GeV.</p>
-    {calls(data["digits"])}
+  {progress_block(progress)}
+  <section id="results"><h2>Results so far</h2>
+    <p>{words(data["intro"])}</p>
   </section>
-  <section id="underway">
-    <h2>What is under way</h2>
-    {coverage(data)}{audit_card(data["work"]["qqbar"]) if not data["quark_released"] else ""}
-    <div class="pair">
-      {gluon_card(data["work"]["gg"], data["gluon_test"])}
-      {top_card(data["no_light"])}
-    </div>
-    {stored(data["no_light"])}
-    <div class="diary">{history(data)}{logbook(data, stamp)}</div>
-  </section>
+  <div id="details"><h2>Details</h2>
+  <p class="dated">Text of <time datetime="{data["as_of"]}">{stamp.strftime("%d %b %Y · %H:%M UTC")}</time>. Where it differs from the progress above, the progress is newer.</p>
+  {older("Latest developments and tests that failed", latest(data, news_stamp))}
+  {older("What works today · timing, precision and Python", works)}
+  {older("What is under way · graph counts, pole tests, blind tests and daily log", underway)}
+  </div>
 </main>
 <footer><a href="{ARCHIVE}">Earlier full record ↗</a><a href="#top">Back to top ↑</a></footer>
 </body>
 </html>
 '''
+
+
+def read_progress():
+    return json.loads((ROOT / "progress.json").read_text(encoding="utf-8"))
 
 
 def read_inputs():

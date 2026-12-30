@@ -1,0 +1,271 @@
+{
+  "schema": "pp-tth-progress-v1",
+  "updated_utc": "2026-12-30T00:42:10Z",
+  "overall": "One large part is still missing: two loops without a light-quark loop. The first complete number will be for quarks at 500 GeV, then gluons.",
+  "groups": [
+    {
+      "id": "quark-500",
+      "title": "Quarks at 500 GeV",
+      "scope": "Two loops, no light-quark loop",
+      "tag": "Next result"
+    },
+    {
+      "id": "gluon-500",
+      "title": "Gluons at 500 GeV",
+      "scope": "Two loops, no light-quark loop",
+      "tag": ""
+    },
+    {
+      "id": "gluon-693",
+      "title": "Gluons at 693 GeV",
+      "scope": "Two loops, no light-quark loop. No reliable graph count yet.",
+      "tag": ""
+    },
+    {
+      "id": "gluon-light",
+      "title": "Gluons with one light-quark loop",
+      "scope": "Two loops",
+      "tag": ""
+    },
+    {
+      "id": "published",
+      "title": "Checks against published numbers",
+      "scope": "Quarks with a closed top loop, at three other events",
+      "tag": ""
+    },
+    {
+      "id": "code",
+      "title": "Code",
+      "scope": "Programs behind the calculation",
+      "tag": ""
+    }
+  ],
+  "items": [
+    {
+      "id": "quark-entries",
+      "group": "quark-500",
+      "name": "Entries without a closed quark loop",
+      "unit": "entries",
+      "total": 418,
+      "done": 338,
+      "running": 36,
+      "missing_text": "44 entries have no finished value. 36 more have one that is being checked. Some error estimates are being checked again.",
+      "expected_text": "first complete number between the evening of 30 December and 31 December.",
+      "state": "running",
+      "source": "Quark entry table at 500 GeV",
+      "updated_utc": "2026-12-30T00:42:10Z"
+    },
+    {
+      "id": "quark-steps",
+      "group": "quark-500",
+      "name": "Steps to the number",
+      "unit": "",
+      "total": null,
+      "done": null,
+      "running": null,
+      "steps": [
+        {
+          "text": "Graphs with a closed top loop: 156 of 156 computed",
+          "state": "done"
+        },
+        {
+          "text": "Error estimates of these 156, measured again",
+          "state": "running"
+        },
+        {
+          "text": "Final program, being corrected until about 06:00 UTC on 30 December",
+          "state": "running"
+        },
+        {
+          "text": "Adding everything up",
+          "state": "waiting"
+        },
+        {
+          "text": "Opening the number",
+          "state": "waiting"
+        }
+      ],
+      "missing_text": "",
+      "expected_text": "",
+      "state": "running",
+      "source": "Coordinator, 30 December",
+      "updated_utc": "2026-12-30T00:28:00Z"
+    },
+    {
+      "id": "gluon-values",
+      "group": "gluon-500",
+      "name": "Graphs with a value",
+      "unit": "graphs",
+      "total": 3077,
+      "done": 2690,
+      "running": 0,
+      "missing_text": "387 graphs have no value yet. In 123 others the value may be wrong and is being replaced.",
+      "expected_text": "all graph values on 3 to 4 January, the first finite number after that.",
+      "state": "running",
+      "source": "Gluon graph table at 500 GeV, version 78",
+      "updated_utc": "2026-12-30T00:42:10Z"
+    },
+    {
+      "id": "gluon-second",
+      "group": "gluon-500",
+      "name": "Nonzero values with a second calculation",
+      "unit": "graphs",
+      "total": 2639,
+      "done": 2484,
+      "running": 0,
+      "missing_text": "155 graphs still rest on one calculation. A second one uses another method or another setup. For 846 graphs both could share a mistake, and for 503 each of the two sets of sample points was calculated only once.",
+      "expected_text": "no date yet.",
+      "state": "running",
+      "source": "Gluon graph table at 500 GeV, version 78",
+      "updated_utc": "2026-12-30T00:42:10Z"
+    },
+    {
+      "id": "gluon-poles",
+      "group": "gluon-500",
+      "name": "Pole tests by power of the number of colours",
+      "unit": "",
+      "total": null,
+      "done": null,
+      "running": null,
+      "steps": [
+        {
+          "text": "One closed top loop: all four powers agreed when opened",
+          "state": "done"
+        },
+        {
+          "text": "Errors of these tests, calculated again",
+          "state": "running"
+        },
+        {
+          "text": "No closed top loop, highest power: test expected on 30 December, about 12:00 UTC",
+          "state": "running"
+        },
+        {
+          "text": "No closed top loop, lower powers: need the missing graphs",
+          "state": "waiting"
+        }
+      ],
+      "missing_text": "",
+      "expected_text": "",
+      "state": "running",
+      "source": "Report of 29 December and list of opened tests",
+      "updated_utc": "2026-12-30T00:28:00Z"
+    },
+    {
+      "id": "gluon-693",
+      "group": "gluon-693",
+      "name": "Steps",
+      "unit": "",
+      "total": null,
+      "done": null,
+      "running": null,
+      "steps": [
+        {
+          "text": "Pole test with one closed top loop, highest colour power: agreed when opened",
+          "state": "done"
+        },
+        {
+          "text": "Graph values and their errors",
+          "state": "running"
+        },
+        {
+          "text": "Pole test without a closed top loop, highest colour power",
+          "state": "waiting"
+        },
+        {
+          "text": "First finite number",
+          "state": "waiting"
+        }
+      ],
+      "missing_text": "",
+      "expected_text": "no date yet.",
+      "state": "running",
+      "source": "Report of 29 December and list of opened tests",
+      "updated_utc": "2026-12-30T00:28:00Z"
+    },
+    {
+      "id": "gluon-light",
+      "group": "gluon-light",
+      "name": "Steps",
+      "unit": "",
+      "total": null,
+      "done": null,
+      "running": null,
+      "steps": [
+        {
+          "text": "407 of 407 graphs computed",
+          "state": "done"
+        },
+        {
+          "text": "Decision on a third blind test",
+          "state": "waiting"
+        }
+      ],
+      "missing_text": "Open point: the first blind test (24 December) FAILED and the second is INCOMPLETE.",
+      "expected_text": "no date yet.",
+      "state": "waiting",
+      "source": "Fixed text of the second blind test",
+      "updated_utc": "2026-12-30T00:28:00Z"
+    },
+    {
+      "id": "published",
+      "group": "published",
+      "name": "Steps",
+      "unit": "",
+      "total": null,
+      "done": null,
+      "running": null,
+      "steps": [
+        {
+          "text": "Comparison made at all three events",
+          "state": "done"
+        },
+        {
+          "text": "Finite parts: six of nine colour structures agree, three are open",
+          "state": "waiting"
+        },
+        {
+          "text": "Poles agree, except for unexplained differences at {eps1} at one event",
+          "state": "waiting"
+        }
+      ],
+      "missing_text": "The cause of the open differences is not known.",
+      "expected_text": "no date yet.",
+      "state": "waiting",
+      "source": "Coordinator summary, 30 December",
+      "updated_utc": "2026-12-30T00:28:00Z"
+    },
+    {
+      "id": "code",
+      "group": "code",
+      "name": "Steps",
+      "unit": "",
+      "total": null,
+      "done": null,
+      "running": null,
+      "steps": [
+        {
+          "text": "Fast transport of integrals merged in GammaLoop",
+          "state": "done"
+        },
+        {
+          "text": "One more change with safety checks, being prepared",
+          "state": "running"
+        }
+      ],
+      "missing_text": "",
+      "expected_text": "no date yet.",
+      "state": "running",
+      "source": "Coordinator, 30 December",
+      "updated_utc": "2026-12-30T00:28:00Z"
+    }
+  ],
+  "finished": [
+    "Tree level",
+    "All one-loop poles",
+    "One loop to ε⁰",
+    "One loop squared",
+    "Two light-quark loops (quarks and gluons)",
+    "One light-quark loop (quarks)"
+  ]
+}

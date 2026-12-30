@@ -952,3 +952,66 @@ summary:before{flex-shrink:0}
 #start-errors details{margin-top:9px}
 @media(max-width:360px){.map .state.testing{font-size:11px;letter-spacing:-.02em}}
 @media(max-width:550px){#gg-counts h3 span{display:block;margin:3px 0 0}}
+
+/* Progress first, the earlier page in folds below. Counts are always written out. */
+:root{--did:light-dark(#2357c9,#7eaaff);--now:light-dark(#d98a1f,#f0ae55)}
+header>h1{margin:22px 0 4px}
+#progress,#results,#details{padding:20px 0 24px;border:0;scroll-margin:10px}
+#results,#details{border-top:1px solid var(--edge)}
+.overall{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:4px 20px}
+.overall h2{margin:0}
+.overall .stamp{font-size:15px}
+.lead{font-size:18px;line-height:1.45;color:var(--ink);margin-top:8px;max-width:80ch}
+.legend-row{display:flex;flex-wrap:wrap;gap:6px 22px;font-size:15px;margin-top:14px;max-width:none}
+.legend-row span{display:flex;align-items:center;gap:8px}
+.legend-row b{width:26px;height:13px;border-radius:3px;border:1px solid var(--sub);background:var(--grid)}
+.meter .did,.legend-row .did{background:var(--did)}
+.meter .now,.legend-row .now{background:repeating-linear-gradient(135deg,var(--now) 0 5px,var(--paper) 5px 8px)}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:16px;align-items:start}
+.card{border:1px solid var(--edge);border-radius:14px;padding:18px 22px 20px;font-size:16px;line-height:1.45;height:100%}
+.card h3{font-size:22px;display:flex;align-items:center;flex-wrap:wrap;gap:6px 12px}
+.card h3 .tag{margin:0;font-size:14px;letter-spacing:0;font-weight:600;color:var(--link);border:1px solid var(--link);border-radius:20px;padding:3px 11px}
+.about{color:var(--sub);margin-top:3px}
+.piece{margin-top:16px}
+.piece h4{font-size:17px;margin-bottom:4px}
+.piece h4:has(+.steps){margin-bottom:7px}
+.amount{display:grid;grid-template-columns:auto 1fr auto;align-items:baseline;gap:0 12px;color:var(--ink)}
+.amount strong{grid-area:1/3;font-size:21px;font-variant-numeric:tabular-nums}
+.checking{grid-area:1/2;color:var(--warm);font-size:15px}
+.meter{display:flex;height:20px;margin:5px 0 9px;border-radius:5px;overflow:hidden;background:var(--grid);box-shadow:inset 0 0 0 1px var(--sub)}
+.meter span{display:block;height:100%}
+.piece p+p{margin-top:4px}
+.piece .steps+p{margin-top:9px}
+.when strong{margin-right:2px}
+.steps li{display:grid;grid-template-columns:16px 66px 1fr;gap:9px;align-items:start;padding:4px 0}
+.steps b{width:14px;height:14px;margin-top:5px;border:2px solid var(--sub);border-radius:50%;position:relative}
+.steps .label{color:var(--sub);font-weight:560}
+.steps .done b{border-color:var(--did);background:var(--did)}
+.steps .done b:before,.ticks li:before{content:"";display:block;width:4px;height:8px;border:solid;border-width:0 2px 2px 0;transform:rotate(42deg)}
+.steps .done b:before{border-color:var(--paper);position:absolute;left:3px;top:0;width:3px;height:6px}
+.steps .running b{border-color:var(--now);background:linear-gradient(90deg,var(--now) 50%,transparent 50%)}
+.steps .done .label{color:var(--link)}
+.steps .running .label{color:var(--warm)}
+.ticks{display:flex;align-items:baseline;gap:8px 20px;margin-top:20px;font-size:16px}
+.ticks h3{font-size:18px}
+.ticks ul{display:flex;flex-wrap:wrap;gap:5px 22px}
+.ticks li{display:flex;align-items:center;gap:9px}
+.ticks li:before{color:var(--good);width:6px;height:11px;margin-top:-4px}
+.accuracy{margin-top:14px;font-size:15px;color:var(--sub);max-width:none}
+#results p{font-size:16px;line-height:1.5}
+.dated{color:var(--sub);font-size:15px;margin-bottom:8px}
+.older{border-top:1px solid var(--edge)}
+.older>summary{font-size:17px;min-height:52px}
+.older>aside{margin:4px 0 20px}
+.older>section{padding-top:8px}
+@media screen and (max-width:900px){.cards{grid-template-columns:minmax(0,1fr)}}
+@media screen and (max-width:760px){
+  header>h1{font-size:30px;margin-top:16px}
+  #progress{padding-top:12px}
+  .lead{font-size:17px}
+  .card{padding:15px 15px 17px}
+  .ticks{display:block}
+  .checking{grid-area:2/1/auto/4}
+  .ticks ul{margin-top:8px}
+}
+@media print{.meter,.legend-row b,.steps b{print-color-adjust:exact}}
