@@ -207,10 +207,15 @@ def finite_rows(d):
     return d["finite"] + (d["third_event"] or [])
 
 
+def log_time(data):
+    """A dated correction may add to the log after the rest of the text was written."""
+    return max(instant(data[k]) for k in ("as_of", "corrected_utc") if data.get(k))
+
+
 def validate(data, now):
     screen(data)
     stamp = instant(data["as_of"])
-    require(stamp <= now, "State is in the future")
+    require(stamp <= now and log_time(data) <= now, "State is in the future")
     validate_updates(data, stamp)
     amps = {}
     for a in data["amplitudes"]:
@@ -666,7 +671,7 @@ def validate(data, now):
             require(entry.get("highlight") and entry.get("limits"), "Show the limits beside the comparison")
         require(count(entry.get("priority", 0)), "Invalid highlight priority")
         require(type(entry.get("folded", False)) is bool, "Invalid log disclosure flag")
-        require(entry_time(entry) <= stamp, "Log in the future")
+        require(entry_time(entry) <= log_time(data), "Log in the future")
     if data["quark_released"]:
         amps = {"quark_nl1": amps["quark_nl1"], **amps}
     return amps
@@ -692,7 +697,9 @@ def validate_gluon_poles(p):
         "second_energy": ("693 GeV", "46/236", "without a second calculation", "test misses"),
         "path": ("paths without a threshold", "close pairs of poles", "current quark integrals only"),
         "coefficients": ("4,339 gluon coefficients", "196,717,551 terms", "49 more sealed sets"),
-        "carried": ("{N5}", "remains suspended", "check paths", "rebuild error tables"),
+        "carried": ("{N5}", "without a closed top loop", "PASS at 500 GeV on 30 December, 01:41 UTC", "poles only",
+                    "At 693 GeV it has not been made yet and is still suspended", "suspended on 29 December", "checked paths", "rebuilt error tables",
+                    "no blind test"),
         "paths": ("outgoing particles", "singularities", "solution itself may still be smooth",
                   "direct calculation", "does not show that a value is wrong"),
         "path_counts": ("Every carried entry", "exact path check", "500 GeV",
@@ -713,7 +720,8 @@ def validate_gluon_poles(p):
                     "No difference of that size has been observed."),
         "withdrawn": ("withdrew the incomplete sums", "0.23 and 0.30", "allowed difference", "size factor",
                       "values themselves did not change"),
-        "again_500": ("{N5}", "without a closed top loop", "Suspended since 05:23 UTC", "500 and 693 GeV",
+        "again_500": ("{N5}", "without a closed top loop", "PASS at 500 GeV on 30 December, 01:41 UTC", "Not yet made at 693 GeV",
+                      "suspended at 05:23 UTC on 29 December", "500 and 693 GeV",
                       "{eps1}", "circle around zero auxiliary mass", "value at zero can be smaller",
                       "39 times", "without a newer run", "four lines", "4,000 times", "or more",
                       "table was unfinished", "one third", "estimates, not bounds"),
@@ -726,8 +734,12 @@ def validate_gluon_poles(p):
         "error_rule": ("Every new run", "stricter limit", "older runs", "51 integrals", "eight values of ε",
                        "at least 6,000 times larger than the true deviation", "Only one integral", "no bound",
                        "own size can underestimate"),
-        "suspension": ("remains suspended", "path checks", "recalculation of the error tables",
-                       "once", "new runs and checks are complete", "no sum yet"),
+        "suspension": ("30 December, 01:41 UTC", "all four poles", "1,214 entries", "54 of them exactly zero",
+                       "less than a hundred-thousandth of the allowed difference", "poles only", "nothing about the finite part",
+                       "500 GeV alone", "195 were not compared with their older value", "88 more", "other 67 agree within the errors", "same tables of values", "raised the limits for the errors to a third",
+                       "after the sizes of the errors were known", "before the new difference", "ten times the largest difference", "far above the limit",
+                       "At 693 GeV the test has not been made yet", "suspended at both energies", "path checks",
+                       "recalculation of the error tables", "once", "new runs and checks were complete"),
         "again_693": ("original pole sums agreed with the predictions", "rule was not blind",
                        "same program and equations", "shared faults", "one random sample",
                       "same integral files", "extra allowance", "14 other lines", "comes from measurements",
@@ -2215,7 +2227,7 @@ def latest(data, stamp):
         label = words(e.get("highlight", e["text"]), e.get("counts", counts))
         if e.get("failure") or label.startswith("FAIL ·"):
             label = f'<a class="verdict" href="#gg">{label}</a>'
-        elif label.startswith("Gluon poles ·") and "suspended" in label:
+        elif label.startswith("Gluon poles · " + TERMS["N5"]):
             label = f'<a href="#gg-n5">{label}</a>'
         elif label.startswith("Starting errors"):
             label = f'<a href="#start-errors">{label}</a>'
@@ -2335,7 +2347,7 @@ def render(data, perf=None, now=None, progress=None):
     stamp = instant(data["as_of"])
     # An editorial update may retain the previous physics headlines. Its
     # timestamp still advances the log's 24-hour markers. Expire on next update.
-    news_stamp = stamp
+    news_stamp = log_time(data)
     for entry in data["log"]:
         if "highlights_as_of" in entry and entry_time(entry) == stamp:
             news_stamp = instant(entry["highlights_as_of"])
@@ -2380,8 +2392,13 @@ def render(data, perf=None, now=None, progress=None):
       {top_card(data["no_light"])}
     </div>
     {stored(data["no_light"])}
-    <div class="diary">{history(data)}{logbook(data, stamp)}</div>
+    <div class="diary">{history(data)}{logbook(data, log_time(data))}</div>
   </section>'''
+    corrected = ""
+    if data.get("corrected_utc"):
+        when = instant(data["corrected_utc"])
+        corrected = (f' The statements on the {TERMS["N5"]} gluon pole test were changed on <time datetime="{data["corrected_utc"]}">'
+                     f'{when.strftime("%d %b %Y · %H:%M UTC")}</time>.')
     return f'''<!doctype html>
 <html lang="en">
 <head>
@@ -2417,7 +2434,7 @@ def render(data, perf=None, now=None, progress=None):
     <p>{words(data["intro"])}</p>
   </section>
   <div id="details"><h2>Details</h2>
-  <p class="dated">Text of <time datetime="{data["as_of"]}">{stamp.strftime("%d %b %Y · %H:%M UTC")}</time>. Where it differs from the progress above, the progress is newer.</p>
+  <p class="dated">Text of <time datetime="{data["as_of"]}">{stamp.strftime("%d %b %Y · %H:%M UTC")}</time>. Where it differs from the progress above, the progress is newer.{corrected}</p>
   {older("Latest developments and tests that failed", latest(data, news_stamp))}
   {older("What works today · timing, precision and Python", works)}
   {older("What is under way · graph counts, pole tests, blind tests and daily log", underway)}

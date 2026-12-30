@@ -55,6 +55,7 @@ class Report(unittest.TestCase):
     def setUp(self):
         self.data, self.perf = build.read_inputs()
         self.as_of = build.instant(self.data["as_of"])
+        self.now = build.log_time(self.data)
 
     def test_final_blind_verdict_matches_the_fixed_text(self):
         gg = self.data["work"]["gg"]
@@ -238,7 +239,9 @@ class Report(unittest.TestCase):
         self.assertIn(build.words(g["carried"]), visible)
         self.assertIn(g["carried"].replace("{N5}", "N⁵"), doc)
         checks = {
-            "carried": ("{N5}", "remains suspended", "check paths", "rebuild error tables"),
+            "carried": ("{N5}", "without a closed top loop", "PASS at 500 GeV on 30 December, 01:41 UTC", "poles only",
+                        "At 693 GeV it has not been made yet and is still suspended", "suspended on 29 December", "checked paths",
+                        "rebuilt error tables", "no blind test"),
             "paths": ("outgoing particles", "singularities", "solution itself may still be smooth",
                       "direct calculation", "does not show that a value is wrong"),
             "path_counts": ("Every carried entry", "exact path check", "500 GeV",
@@ -268,7 +271,7 @@ class Report(unittest.TestCase):
             for term in terms:
                 self.refuses(("no_light", "gluon_poles", key), g[key].replace(term, ""))
 
-    def test_suspended_pole_tests_have_no_new_sum(self):
+    def test_highest_power_pole_test_keeps_its_limits_and_history(self):
         page = build.render(self.data, self.perf)
         self.assertIn("29 Dec 2026 · 22:30 UTC", page)
         doc = (build.ROOT / "DATA.md").read_text()
@@ -278,7 +281,8 @@ class Report(unittest.TestCase):
         for key in ("again_500", "reruns", "turns", "error_rule", "suspension", "again_693", "raised"):
             self.assertIn(build.words(p[key]), pole)
             self.assertIn(p[key].replace("{N5}", "N⁵").replace("{eps1}", "1/ε"), doc)
-        for key, term in (("again_500", "05:23 UTC"), ("again_500", "500 and 693 GeV"),
+        for key, term in (("again_500", "PASS at 500 GeV on 30 December, 01:41 UTC"), ("again_500", "Not yet made at 693 GeV"),
+                          ("again_500", "suspended at 05:23 UTC on 29 December"), ("again_500", "500 and 693 GeV"),
                           ("again_500", "39 times"), ("again_500", "without a newer run"),
                           ("again_500", "4,000 times"), ("again_500", "or more"), ("again_500", "table was unfinished"),
                           ("again_500", "one third"), ("again_500", "estimates, not bounds"),
@@ -295,16 +299,26 @@ class Report(unittest.TestCase):
                           ("error_rule", "at least 6,000 times larger than the true deviation"),
                           ("error_rule", "Only one integral"), ("error_rule", "no bound"),
                           ("error_rule", "own size can underestimate"),
-                          ("suspension", "remains suspended"), ("suspension", "recalculation of the error tables"),
-                          ("suspension", "once"), ("suspension", "new runs and checks are complete"),
-                          ("suspension", "no sum yet"), ("suspension", "path checks"),
+                          ("suspension", "30 December, 01:41 UTC"), ("suspension", "all four poles"), ("suspension", "1,214 entries"),
+                          ("suspension", "less than a hundred-thousandth of the allowed difference"),
+                          ("suspension", "poles only"), ("suspension", "nothing about the finite part"), ("suspension", "500 GeV alone"),
+                          ("suspension", "195 were not compared with their older value"), ("suspension", "88 more"),
+                          ("suspension", "other 67 agree within the errors"), ("suspension", "same tables of values"),
+                          ("suspension", "raised the limits for the errors to a third"),
+                          ("suspension", "after the sizes of the errors were known"), ("suspension", "before the new difference"),
+                          ("suspension", "ten times the largest difference"), ("suspension", "far above the limit"),
+                          ("suspension", "At 693 GeV the test has not been made yet"),
+                          ("suspension", "suspended at both energies"), ("suspension", "recalculation of the error tables"),
+                          ("suspension", "once"), ("suspension", "new runs and checks were complete"),
+                          ("suspension", "path checks"),
                           ("again_693", "original pole sums agreed with the predictions"),
                           ("again_693", "same program and equations"), ("again_693", "shared faults"),
                           ("again_693", "one random sample"), ("again_693", "14 other lines"),
                           ("again_693", "no proof that it bounds the error")):
             self.refuses(("no_light", "gluon_poles", key), p[key].replace(term, ""))
         for source in (page, doc, (build.ROOT / "status.json").read_text()):
-            for stale in ("The verdicts stand", "All sums stay below a third", "Without D532 the sum",
+            for stale in ("had no older value", "remains suspended", "Suspended since", "There is no sum yet", "suspended at 500 and 693 GeV",
+                          "The verdicts stand", "All sums stay below a third", "Without D532 the sum",
                           "other twelve opened tests", "The missing part named above", "the true sum is larger",
                           "0.23 of the allowed difference", "open again at 500", "We are checking the 122 files"):
                 self.assertNotIn(stale, source)
@@ -489,12 +503,27 @@ class Report(unittest.TestCase):
                        "Loaded only", "Other measured rows · 40/40", "Unmeasured · 16 requested, 15–16 target."):
             self.assertIn(phrase, chart.split('class="plot"')[0])
 
+    def test_dated_correction_moves_only_the_log(self):
+        page = build.render(self.data, self.perf)
+        self.assertGreater(self.now, self.as_of)
+        self.assertIn(f'were changed on <time datetime="{self.data["corrected_utc"]}">30 Dec 2026 · 01:41 UTC</time>.', page)
+        first = page.split('id="log">')[1].split("</li>")[0]
+        for term in ("<time>01:41</time>", "PASS at 500 GeV", "Poles only", "Not yet made at 693 GeV"):
+            self.assertIn(term, first)
+        self.refuses(("log", 0, "time"), "01:42")
+        self.refuses(("corrected_utc",), "2026-12-30T01:40:00Z", "2026-12-30T01:42:00Z")
+        del self.data["corrected_utc"]
+        with self.assertRaisesRegex(ValueError, "Log in the future"):
+            build.render(self.data, self.perf)
+        del self.data["log"][0]
+        self.assertNotIn("were changed on", build.render(self.data, self.perf))
+
     def test_gluon_pole_scope_and_limits_are_visible(self):
         p = self.data["no_light"]["gluon_poles"]
         page = build.render(self.data, self.perf)
         news = page.split("<aside>")[1].split("</aside>")[0]
         self.assertLess(news.index("FAIL"), news.index('href="#gg-n5"'))
-        self.assertIn(build.words("Gluon poles · {N5} (no closed top loop) suspended at 500 and 693 GeV."), news)
+        self.assertIn(build.words("Gluon poles · {N5} (no closed top loop) · PASS at 500 GeV on 30 December, 01:41 UTC. Not yet made at 693 GeV."), news)
         card, fold = page.split('id="gg-poles">')[1].split("</article>")[0].split("<details")
         self.assertNotIn("<table", card)
         self.assertEqual(fold.count("<table"), 1)
@@ -616,7 +645,7 @@ class Report(unittest.TestCase):
 
     def test_all_quark_calls_are_visible(self):
         rows = build.measurements(self.data, self.perf)
-        amps = build.validate(self.data, self.as_of)
+        amps = build.validate(self.data, self.now)
         panel = build.chart(rows, amps, self.data)
         closed, folded = panel.split("<details", 1)
         self.assertEqual(closed.count(build.words("Two loops · {n1}")), 4)
@@ -665,7 +694,7 @@ class Report(unittest.TestCase):
                 self.assertNotIn("measured_digits", row)
                 with self.assertRaises(ValueError):
                     build.validate_performance(dict(self.perf, rows=[dict(row, measured_digits=rows[22]["measured_digits"])]),
-                                               build.validate(self.data, self.as_of), self.as_of)
+                                               build.validate(self.data, self.now), self.as_of)
             else:
                 self.assertEqual(row["measured_digits"]["points"], 11)
                 self.assertIn("c3bd86239b291867", row["measured_digits"]["source"])
@@ -766,7 +795,7 @@ class Report(unittest.TestCase):
                     parent = parent[k]
                 parent[field[-1]] = replacement
                 with self.assertRaises(ValueError):
-                    build.render(d, now=self.as_of)
+                    build.render(d, now=self.now)
 
     def test_sums_and_stages(self):
         self.refuses(("work", "qqbar", "groups", 0, 1), 97)
@@ -778,7 +807,7 @@ class Report(unittest.TestCase):
     def test_dates_and_last_day(self):
         future = self.as_of + timedelta(days=1)
         self.refuses(("as_of",), future.strftime("%Y-%m-%dT%H:%M:%SZ"))
-        self.refuses(("log", 0, "date"), future.date().isoformat())
+        self.refuses(("log", 0, "date"), (self.now + timedelta(days=1)).date().isoformat())
         self.refuses(("history", "gg"), {future.date().isoformat(): self.data["work"]["gg"]["calculated"]})
         for minutes, expected in ((1439, True), (1440, False), (-1, False)):
             when = self.as_of - timedelta(minutes=minutes)
@@ -932,7 +961,7 @@ class Report(unittest.TestCase):
 
     def test_chart_units_and_pairing(self):
         rows = build.measurements(self.data, self.perf)
-        amps = build.validate(self.data, self.as_of)
+        amps = build.validate(self.data, self.now)
         chart = build.chart(rows, amps, self.data)
         self.assertIn('data-units="row"', chart)
         readings = chart.split('<div class="reading ')[1:]
@@ -1061,7 +1090,7 @@ class Report(unittest.TestCase):
             build.render(self.data, perf)
         self.perf["quark_sample"]["measured_utc"] = (self.as_of + timedelta(days=1)).strftime("%Y-%m-%dT%H:%M:%SZ")
         with self.assertRaises(ValueError):
-            build.render(self.data, self.perf, now=self.as_of)
+            build.render(self.data, self.perf, now=self.now)
 
     def test_digits_by_program(self):
         works, underway = build.render(self.data, self.perf).split('<section id="underway">')
@@ -1353,7 +1382,7 @@ class Report(unittest.TestCase):
         self.refuses(("log", 0, "limits"), "", None)
         self.data["work"]["qqbar"]["sample"].update(agreed=1, compared=1)
         with self.assertRaises(ValueError):
-            build.validate(self.data, self.as_of)
+            build.validate(self.data, self.now)
 
     def test_second_quark_test_needs_failure_and_context(self):
         for key in ("failure", "limits", "cause", "incomplete", "coverage", "notes"):
@@ -1574,7 +1603,7 @@ class Report(unittest.TestCase):
         d = self.data["no_light"]
         inventory = build.coverage(self.data)
         d["second_values"].update(blind=197, integrals=2)
-        build.validate(self.data, self.as_of)
+        build.validate(self.data, self.now)
         section = build.stored(d)
         self.assertIn("500 GeV, 208 calculated twice", section)
         self.assertIn("197 repeated without seeing the first value", section)
@@ -2415,7 +2444,7 @@ class Report(unittest.TestCase):
         self.assertNotIn("Third event in calculation", page)
         latest = page.split("<aside>")[1].split("</aside>")[0].split("</li>")
         self.assertIn("FAIL", latest[0])
-        self.assertIn(build.words("Gluon poles · {N5} (no closed top loop) suspended at 500 and 693 GeV."), latest[1])
+        self.assertIn(build.words("Gluon poles · {N5} (no closed top loop) · PASS at 500 GeV on 30 December, 01:41 UTC. Not yet made at 693 GeV."), latest[1])
         self.assertIn(build.words("Quarks · {n0}, 16 entries missing. Errors being recalculated. No finite sum."), latest[2])
         log = page.split('id="log">')[1]
         self.assertIn("<time>21:39</time><span>Eight of nine top-loop finite parts agree.", log)
@@ -2470,7 +2499,7 @@ class Report(unittest.TestCase):
         self.assertIn("One loop released for new events", other)
         self.assertNotIn("No third test", log)
         self.refuses(("log", 0, "priority"), -1, "first")
-        self.assertIn("No changes recorded", build.latest(self.data, self.as_of + timedelta(hours=24)))
+        self.assertIn("No changes recorded", build.latest(self.data, self.now + timedelta(hours=24)))
 
     def test_first_screen_news(self):
         data = deepcopy(self.data)
@@ -2481,7 +2510,7 @@ class Report(unittest.TestCase):
         self.assertIn('href="#gg">FAIL · 24 Dec blind gluon test. Second test: INCOMPLETE.', latest.split("</li>")[0])
         first = page.split('id="log">')[1].split("</li>")[0]
         self.assertIn("<time>20:42</time>", page)
-        self.assertIn(build.words("Gluon poles · {N5} (no closed top loop) suspended at 500 and 693 GeV."), latest.split("</li>")[1])
+        self.assertIn(build.words("Gluon poles · {N5} (no closed top loop) · PASS at 500 GeV on 30 December, 01:41 UTC. Not yet made at 693 GeV."), latest.split("</li>")[1])
         self.assertIn(build.words("Quarks · {n0}, 16 entries missing. Errors being recalculated. No finite sum."), latest.split("</li>")[2])
         self.assertNotIn("390 second values", latest)
         self.assertNotIn("Quarks", latest.split("</li>")[0])
@@ -2527,7 +2556,7 @@ class Report(unittest.TestCase):
         self.assertIn("02:41</time><span>At 500 GeV, 111 of 126 new graphs had first values.", log)
         self.assertIn("05:28</time><span>All 40 blind quark repeats agreed.", log)
         self.assertEqual([v.split("</time>")[0] for v in visible.split("<time>")[1:]],
-                         ["22:30"])
+                         ["01:41", "22:30"])
         other = log.split("<details")[1]
         self.assertIn("03:35</time><span>Quarks without closed loops · 442/453 graphs with two agreeing values, previously 431.", other)
         self.assertIn("02:27</time><span>Second gluon program · wrong logarithm branch at one sample point.", other)
@@ -2655,12 +2684,13 @@ class Report(unittest.TestCase):
         self.assertNotIn("Last 24 hours", latest)
         self.assertIn("Second test: INCOMPLETE", latest)
         self.assertIn("FAIL · 24 Dec blind gluon test", latest)
-        self.assertIn(build.words("Gluon poles · {N5} (no closed top loop) suspended at 500 and 693 GeV."), latest)
+        self.assertIn(build.words("Gluon poles · {N5} (no closed top loop) · PASS at 500 GeV on 30 December, 01:41 UTC. Not yet made at 693 GeV."), latest)
         self.assertIn("16 entries missing", latest)
         self.assertGreaterEqual(self.as_of, build.instant("2026-12-26T06:34Z"))
         visible, folded = page.split('id="log">')[1].split("<details")
         self.assertIn("Last 24 hours", visible)
-        self.assertEqual(visible.count('aria-label="Last 24 hours"'), 1)
+        self.assertEqual(visible.count('aria-label="Last 24 hours"'), 2)
+        self.assertIn("30 Dec 2026", visible)
         self.assertIn("29 Dec 2026", visible)
         self.assertIn("26 Dec 2026", folded)
         self.assertNotIn("25 Dec 2026", visible)
@@ -3244,7 +3274,7 @@ class Report(unittest.TestCase):
                     build.render(self.data, altered)
         perf["measured_utc"] = (self.as_of + timedelta(days=1)).strftime("%Y-%m-%dT%H:%M:%SZ")
         with self.assertRaises(ValueError):
-            build.render(self.data, perf, now=self.as_of)
+            build.render(self.data, perf, now=self.now)
 
     def test_completed_box_repeats_and_limits_of_the_public_sample(self):
         gg = self.data["work"]["gg"]
@@ -3720,7 +3750,7 @@ class Report(unittest.TestCase):
         rows = build.measurements(self.data, perf)
         self.assertEqual([r["channel"] for r in rows if r["id"] == "two_light"], ["qqbar", "gg"])
         self.assertEqual(rows[0 if self.data["quark_released"] else -1]["id"], "quark_nl1")
-        table = build.table(build.validate(self.data, self.as_of), rows, self.data["work"]["qqbar"])
+        table = build.table(build.validate(self.data, self.now), rows, self.data["work"]["qqbar"])
         self.assertIn("loaded · normal", table)
         self.assertIn("fresh · normal", table)
         self.assertIn("max 9×10<sup>−8</sup>", table)

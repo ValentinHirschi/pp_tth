@@ -18,7 +18,8 @@ import progress
 
 GLUONS = "# table\ngraph\tclass\thold\n" + "".join(f"D{i}\t{c}\t{h}\n" for i, (c, h) in enumerate([
     ("1a two sources", "-"), ("1b two sources", "HOLD: way"), ("two placements, one per set", "-"),
-    ("one source (hold)", "-"), ("second source on one set only", "-"), ("no value", "HOLD: x"), ("zero", "-")]))
+    ("one source (hold)", "-"), ("second source on one set only", "-"), ("two sets, one placement", "-"),
+    ("one set only", "HOLD: y"), ("no value", "HOLD: x"), ("zero", "-")]))
 
 
 class Folds(HTMLParser):
@@ -92,6 +93,16 @@ class Progress(unittest.TestCase):
         for name in self.page["finished"]:
             self.assertIn(f"<li>{build.words(name)}</li>", self.block)
 
+    def test_highest_power_pole_test_is_shown_with_its_limits(self):
+        poles = self.item("gluon-poles")
+        self.assertIn(dict(text="No closed top loop, highest power: PASS on 30 December, all four poles", state="done"), poles["steps"])
+        for term in ("poles only", "nothing about the finite part", "500 GeV alone", "195 were not compared with their older value", "88 more", "other 67 agree", "same tables of values",
+                     "raised to a third", "after the sizes of the errors were known", "before the new difference", "ten times the largest difference", "far above the limit",
+                     "no blind test"):
+            self.assertIn(term, poles["missing_text"])
+        self.assertTrue(any("693" in g["title"] and g["id"] == "gluon-693" for g in self.page["groups"]))
+        self.assertIn("waiting", [s["state"] for s in self.item("gluon-693")["steps"] if "this test is next" in s["text"]])
+
     def test_public_language(self):
         text = unescape(re.sub(r"<[^>]*>", " ", self.block))
         self.assertIsNone(build.INTERNAL.search(text))
@@ -150,9 +161,10 @@ class Progress(unittest.TestCase):
             (d / "Q-500-v10.tsv").write_text(quarks)
             sources = dict(gluons=str(d / "CLASS*-x.tsv"), completable=1, quarks=str(d / "Q-500-v*.tsv"), finished_since=1)
             g = progress.gluons(sources)
-            self.assertEqual([(g[k]["done"], g[k]["total"]) for k in ("gluon-values", "gluon-second")], [(6, 7), (3, 5)])
+            self.assertEqual([(g[k]["done"], g[k]["total"]) for k in ("gluon-values", "gluon-second")], [(8, 9), (3, 7)])
             self.assertIn("no value yet; 1 of them", g["gluon-values"]["missing_text"])
-            self.assertIn("In 1 others", g["gluon-values"]["missing_text"])
+            self.assertIn("In 2 others", g["gluon-values"]["missing_text"])
+            self.assertIn("4 graphs still rest on one calculation", g["gluon-second"]["missing_text"])
             self.assertNotIn("of them", progress.gluons(dict(sources, completable=0))["gluon-values"]["missing_text"])
             with self.assertRaises(ValueError):
                 progress.gluons(dict(sources, completable=2))
@@ -161,6 +173,8 @@ class Progress(unittest.TestCase):
             self.assertEqual((q["done"], q["running"], q["total"]), (3, 2, 5))
             self.assertEqual(q["missing_text"], "Every entry has a value. 1 are being calculated again with a better method, "
                                                 "1 are in the last check.")
+            self.assertEqual(progress.quarks(dict(sources, finished_since=2))["quark-entries"]["missing_text"],
+                             "Every entry has a value. 1 are being calculated again with a better method.")
             with self.assertRaises(ValueError):
                 progress.quarks(dict(sources, finished_since=3))
             (d / "Q-500-v11.tsv").write_text(quarks + "B\t0\tnothing\n")

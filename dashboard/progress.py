@@ -53,7 +53,8 @@ def gluons(sources):
     rows = table(path, "graph", "class", "hold")
     build.require(len({graph for graph, _, _ in rows}) == len(rows), "A graph appears twice")
     classes = Counter(name for _, name, _ in rows)
-    known = {"one source (hold)", "second source on one set only", "no value", "zero"}
+    # Every class here except the last two rests on one calculation.
+    known = {"one source (hold)", "second source on one set only", "two sets, one placement", "one set only", "no value", "zero"}
     two = {name: n for name, n in classes.items() if name.startswith(("1a ", "1b ", "two placements"))}
     build.require(set(classes) <= known | set(two) and len(two) == 3, "Unknown graph class")
     valued = len(rows) - classes["no value"]
@@ -90,7 +91,8 @@ def quarks(sources):
     missing = len(rows) - done - running
     text = f"{missing:,} entries have no value yet." if missing else "Every entry has a value."
     if running:
-        text += f" {again:,} are being calculated again with a better method, {last:,} are in the last check."
+        text += " " + ", ".join(part for n, part in ((again, f"{again:,} are being calculated again with a better method"),
+                                                     (last, f"{last:,} are in the last check")) if n) + "."
     return {"quark-entries": dict(total=len(rows), done=done, running=running, missing_text=text,
                                   source="List of quark entries at 500 GeV")}
 

@@ -1,6 +1,6 @@
 {
   "schema": "pp-tth-progress-v1",
-  "updated_utc": "2026-12-30T00:45:44Z",
+  "updated_utc": "2026-12-30T01:49:45Z",
   "overall": "One large part is still missing: two loops without a light-quark loop. The first complete number will be for quarks at 500 GeV, then gluons.",
   "groups": [
     {
@@ -47,13 +47,13 @@
       "name": "Entries without a closed quark loop",
       "unit": "entries",
       "total": 418,
-      "done": 398,
-      "running": 20,
-      "missing_text": "Every entry has a value. 16 are being calculated again with a better method, 4 are in the last check.",
-      "expected_text": "first complete number between the evening of 30 December and 31 December.",
+      "done": 402,
+      "running": 16,
+      "missing_text": "Every entry has a value. 16 are being calculated again with a better method.",
+      "expected_text": "these 16 about 04:30 UTC on 30 December, the first complete number between the evening of 30 December and 31 December.",
       "state": "running",
       "source": "List of quark entries at 500 GeV",
-      "updated_utc": "2026-12-30T00:45:44Z"
+      "updated_utc": "2026-12-30T01:49:45Z"
     },
     {
       "id": "quark-steps",
@@ -77,8 +77,8 @@
           "state": "done"
         },
         {
-          "text": "Final program, being corrected until about 06:00 UTC on 30 December",
-          "state": "running"
+          "text": "Final program corrected and tested",
+          "state": "done"
         },
         {
           "text": "Adding everything up",
@@ -97,7 +97,7 @@
       "expected_text": "",
       "state": "running",
       "source": "Coordinator, 30 December",
-      "updated_utc": "2026-12-30T00:43:00Z"
+      "updated_utc": "2026-12-30T01:45:51Z"
     },
     {
       "id": "gluon-values",
@@ -105,27 +105,27 @@
       "name": "Graphs with a value",
       "unit": "graphs",
       "total": 3077,
-      "done": 2690,
+      "done": 2857,
       "running": 0,
-      "missing_text": "387 graphs have no value yet; 56 of them can probably be completed from finished calculations. In 123 others the value may be wrong and is being tested.",
-      "expected_text": "all graph values on 3 to 4 January, the first finite number after that.",
+      "missing_text": "220 graphs have no value yet. In 99 others the value may be wrong and is being tested.",
+      "expected_text": "all graph values on 3 to 5 January, the first finite number after that.",
       "state": "running",
-      "source": "Gluon graph table at 500 GeV, version 78",
-      "updated_utc": "2026-12-30T00:45:44Z"
+      "source": "Gluon graph table at 500 GeV, version 89",
+      "updated_utc": "2026-12-30T01:49:45Z"
     },
     {
       "id": "gluon-second",
       "group": "gluon-500",
       "name": "Nonzero values with a second calculation",
       "unit": "graphs",
-      "total": 2639,
-      "done": 2484,
+      "total": 2806,
+      "done": 2619,
       "running": 0,
-      "missing_text": "155 graphs still rest on one calculation. A second one uses another method or another setup. For 846 graphs both could share a mistake, and for 503 each of the two sets of sample points was calculated only once.",
+      "missing_text": "187 graphs still rest on one calculation. A second one uses another method or another setup. For 845 graphs both could share a mistake, and for 639 each of the two sets of sample points was calculated only once.",
       "expected_text": "no date yet.",
       "state": "running",
-      "source": "Gluon graph table at 500 GeV, version 78",
-      "updated_utc": "2026-12-30T00:45:44Z"
+      "source": "Gluon graph table at 500 GeV, version 89",
+      "updated_utc": "2026-12-30T01:49:45Z"
     },
     {
       "id": "gluon-poles",
@@ -145,19 +145,19 @@
           "state": "running"
         },
         {
-          "text": "No closed top loop, highest power: test expected on 30 December, about 12:00 UTC",
-          "state": "running"
+          "text": "No closed top loop, highest power: PASS on 30 December, all four poles",
+          "state": "done"
         },
         {
           "text": "No closed top loop, lower powers: need the missing graphs",
           "state": "waiting"
         }
       ],
-      "missing_text": "",
+      "missing_text": "Limits of the PASS of 30 December: poles only, nothing about the finite part, and 500 GeV alone. Of the 350 entries with new values, 195 were not compared with their older value. For 88 more the older value was too uncertain to be a test. The other 67 agree within the errors. Both programs read the same tables of values. The limits for the errors were raised to a third of the allowed difference after the sizes of the errors were known and before the new difference from the prediction was formed. The errors used are ten times the largest difference measured between repeated calculations. With our earlier, cruder estimates the errors alone would have been far above the limit. This was no blind test, because the prediction was known. The blind tests concern one light-quark loop.",
       "expected_text": "",
       "state": "running",
-      "source": "Report of 29 December and list of opened tests",
-      "updated_utc": "2026-12-30T00:28:00Z"
+      "source": "Coordinator, 30 December, and list of opened tests",
+      "updated_utc": "2026-12-30T01:45:51Z"
     },
     {
       "id": "gluon-693",
@@ -177,7 +177,7 @@
           "state": "running"
         },
         {
-          "text": "Pole test without a closed top loop, highest colour power",
+          "text": "Pole test without a closed top loop, highest colour power: this test is next, its list of entries is being completed",
           "state": "waiting"
         },
         {
@@ -188,8 +188,8 @@
       "missing_text": "",
       "expected_text": "no date yet.",
       "state": "running",
-      "source": "Report of 29 December and list of opened tests",
-      "updated_utc": "2026-12-30T00:28:00Z"
+      "source": "Coordinator, 30 December, and list of opened tests",
+      "updated_utc": "2026-12-30T01:45:51Z"
     },
     {
       "id": "gluon-light",
