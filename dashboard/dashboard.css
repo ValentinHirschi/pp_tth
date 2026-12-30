@@ -991,6 +991,14 @@ header>h1{margin:22px 0 4px}
 .piece p+p{margin-top:4px}
 .piece .steps+p{margin-top:9px}
 .when strong{margin-right:2px}
+.forecast{margin:12px 0 4px}
+.forecast caption{text-align:left;font-size:15px;color:var(--ink);font-weight:560;padding-bottom:3px}
+.forecast :is(th,td){padding:4px 10px 4px 0;font-size:14px;vertical-align:middle}
+.forecast tbody th{font-weight:460;color:var(--body)}
+.forecast td{white-space:nowrap}
+.forecast td:last-child{width:40%;padding-right:0}
+.forecast b{display:block;height:9px;border-radius:3px;background:repeating-linear-gradient(135deg,var(--sub) 0 2px,transparent 2px 5px);box-shadow:inset 0 0 0 1px var(--sub)}
+.forecast .did{background:var(--did);box-shadow:none}
 .steps li{display:grid;grid-template-columns:16px 66px 1fr;gap:9px;align-items:start;padding:4px 0}
 .steps b{width:14px;height:14px;margin-top:5px;border:2px solid var(--sub);border-radius:50%;position:relative}
 .steps .label{color:var(--sub);font-weight:560}
@@ -1012,7 +1020,7 @@ header>h1{margin:22px 0 4px}
 .older>summary{font-size:17px;min-height:52px}
 .older>aside{margin:4px 0 20px}
 .older>section{padding-top:8px}
-@media screen and (min-width:901px){#g-gluon-500{grid-row:span 2}.cards{grid-template-rows:auto 1fr}}
+@media screen and (min-width:901px){#g-gluon-500{grid-row:span 3}.cards{grid-template-rows:auto auto 1fr}}
 @media screen and (max-width:900px){.cards,.sides{grid-template-columns:minmax(0,1fr)}}
 @media screen and (max-width:760px){
   header>h1{font-size:30px;margin-top:16px}

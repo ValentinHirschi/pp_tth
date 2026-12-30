@@ -2271,9 +2271,9 @@ RESULT = {"text": ("one event at 500 GeV", "provisional", "one part of one chann
                    "after renormalisation and infrared subtraction in the minimal scheme"),
           "agreed": ("frozen before", "24 pole sums", "no blind test", "one graph at one power", "For 541 of the 630 nonzero lines the finite part agrees within the errors with a second value that was calculated separately", "477 graphs without a closed top loop",
                      "248 when the number was opened", "229 and 64 in two comparisons made afterwards", "No comparison at the finite order disagreed",
-                     "Correction, 30 December", "553 lines", "For 18 of these that was wrong", "for 212 it was checked only afterwards", "386 lines (364 and 22)", "all four poles", "absolute size", "same tables"),
+                     "Correction, 30 December", "553 lines", "For 18 of these that was wrong", "for most of the others it was checked only afterwards or not one by one", "about 04:30 UTC", "386 lines (364 and 22)", "all four poles", "absolute size", "same tables"),
           "weak": ("89 of the 630 lines", "do not count", "20 because the error", "too wide", "51 because it has the same starting values", "unknown origin", "18 because the second value repeats", "only the rounding",
-                   "Of the 541, 110 are repeats", "calculated separately", "75 bubble graphs", "same idea", "137 products", "another method", "other 219", "in the transport and the arithmetic", "For 19 of the 64", "have not recorded", "repeated for all quark runs only after", "205 lines", "22 were not compared", "no usable second value",
+                   "Of the 541, 110 are repeats", "calculated separately", "weaker test", "may share a mistake", "75 lines of 50 bubble graphs", "same idea", "15 of these lines", "same textbook formula", "137 lines of 90 graphs", "another method", "Four of the 541", "with a reservation", "other 219", "in the transport and the arithmetic", "For 19 of the 64", "have not recorded", "repeated for all quark runs only after", "205 lines", "22 were not compared", "no usable second value",
                    "compared after the opening", "fixed by 26 December", "rules were fixed before", "has not seen the number",
                    "share older parts of two programs", "common mistake would not be seen there", "Earlier states of the first values", "share their coefficients",
                    "estimated error", "fifty times below", "estimates without proof", "39 of the 205", "not measured", "one event", "not a cross section", "not adopted"),
@@ -2306,12 +2306,18 @@ def validate_items(p, now=None):
     ids = [item["id"] for item in p["items"]]
     require(len(set(ids)) == len(ids) and {i["group"] for i in p["items"]} == set(groups), "Check the progress items")
     for item in p["items"]:
-        require(set(item) - {"steps", "fold"} == ITEM and item["state"] in STEPS, f"Check the fields of {item['id']}")
+        require(set(item) - {"steps", "fold", "forecast"} == ITEM and item["state"] in STEPS, f"Check the fields of {item['id']}")
         require(all(isinstance(item[k], str) for k in ("name", "missing_text", "expected_text", "source"))
                 and item["name"].strip() and item["source"].strip(), f"Name and source needed for {item['id']}")
         require(instant(item["updated_utc"]) <= updated, f"{item['id']} is newer than the page")
         require("fold" not in item or isinstance(item["fold"], list) and item["fold"]
                 and all(isinstance(x, str) and x.strip() for x in item["fold"]), f"Check the fold of {item['id']}")
+        if "forecast" in item:
+            f = item["forecast"]
+            require("steps" not in item and set(f) == {"title", "total", "now", "rows"} and "Forecast" in f["title"] and count(f["total"]) and f["total"]
+                    and f["rows"] and all(len(row) == 2 and row[0].strip() and count(row[1]) for row in [f["now"], *f["rows"]]), f"Check the forecast of {item['id']}")
+            numbers = [n for _, n in [f["now"], *f["rows"]]]
+            require(numbers == sorted(numbers) and numbers[-1] == f["total"], f"The forecast of {item['id']} does not add up")
         if "steps" in item:
             require(item["total"] is item["done"] is item["running"] is None and item["steps"]
                     and all(set(step) == {"text", "state"} and step["state"] in STEPS and step["text"].strip()
@@ -2331,6 +2337,13 @@ def progress_item(item):
         notes += f'<p>{words(item["missing_text"])}</p>'
     if item["expected_text"]:
         notes += f'<p class="when"><strong>Expected:</strong> {words(item["expected_text"])}</p>'
+    if "forecast" in item:
+        f = item["forecast"]
+        rows = "".join(f'<tr><th scope="row">{words(when)}</th><td>{n:,} of {f["total"]:,}</td>'
+                       f'<td aria-hidden="true"><b{" class=did" if k == 0 else ""} style="width:{100 * n / f["total"]:.1f}%"></b></td></tr>'
+                       for k, (when, n) in enumerate([f["now"], *f["rows"]]))
+        notes += (f'<table class="forecast"><caption>{words(f["title"])}</caption><thead><tr><th scope="col">By (UTC)</th>'
+                  f'<th scope="col">First values</th><td aria-hidden="true"></td></tr></thead><tbody>{rows}</tbody></table>')
     if "fold" in item:
         notes += details("Method and limits", "".join(f"<p>{words(text)}</p>" for text in item["fold"]))
     # A card with nothing but steps needs no second heading.

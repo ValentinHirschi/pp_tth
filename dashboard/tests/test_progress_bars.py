@@ -122,15 +122,47 @@ class Progress(unittest.TestCase):
         self.assertEqual(110 + 75 + 137 + 219, 541)
         self.assertEqual(541 - 6 + 18, 553)
         self.assertEqual(541 + 20 + 51 + 18, 630)
-        self.assertIn(dict(text="Table of the first values put together twice, separately: the same in all 678 lines", state="done"),
+        self.assertEqual(630 + 48, 678)
+        self.assertIn(dict(text="Table of the first values put together twice, separately: the same in all 678 lines (630 nonzero and 48 zero; the 205 lines with a closed top loop are not in this table)", state="done"),
                       self.item("quark-steps")["steps"])
         self.assertEqual(self.item("quark-steps")["steps"][-1],
-                         dict(text="Better second values for the 89 lines where the present ones do not count", state="waiting"))
+                         dict(text="Better second values for the 89 lines where the present ones do not count", state="running"))
         self.assertLess(self.block.index("not a cross section"), self.block.index('class="cards"'))
         # Numbers in powers of ten: the working goal is the only one, so no value or size of the sum is given.
         self.assertEqual(re.findall(r"\{[^{}]*\d[^{}]*\}", json.dumps(self.page["result"])), ["{6e-10}"])
         for word in ("sign", "positive", "negative", "Re ", "Im "):
             self.assertNotRegex(json.dumps(self.page["result"]).replace("no sign of an error", ""), rf"\b{word}")
+
+    def test_forecast_is_marked_and_adds_up(self):
+        item = self.item("gluon-values")
+        piece = self.block.split('id="p-gluon-values"')[1].split('id="p-gluon-second"')[0]
+        self.assertIn(f'<caption>{build.words(item["forecast"]["title"])}</caption>', piece)
+        for when, n in [item["forecast"]["now"], *item["forecast"]["rows"]]:
+            self.assertIn(f'<th scope="row">{when}</th><td>{n} of 174</td>', piece)
+        self.assertEqual(item["forecast"]["now"][1], 174 - (item["total"] - item["done"]))
+        self.assertIn("(forecast)", item["expected_text"])
+        self.assertIn("1 or 2 January at the earliest", item["expected_text"])
+        for changes in (dict(title="When"), dict(total=175), dict(rows=[]), dict(now=["a", 29]), dict(rows=[["a", 5], ["b", 4], ["c", 174]]), dict(extra=1)):
+            page = deepcopy(self.page)
+            self.item("gluon-values", page)["forecast"].update(changes)
+            with self.subTest(changes=changes), self.assertRaises(ValueError):
+                build.validate_items(page)
+
+    def test_errors_and_start_values_keep_their_limits(self):
+        errors, gluons, quarks = (self.item(x) for x in ("pole-errors", "gluon-starts", "quark-starts"))
+        for term in ("error used for the test", "0.09 per cent", "0.0065 per cent", "older, much wider error tables", "5 of 108 sums", "1,100 times",
+                     "nearly all from one graph", "210 times", "PASS results do not change"):
+            self.assertIn(term, errors["missing_text"])
+        for term in ("only that of the fit", "common to both sets", "less complete", "larger number"):
+            self.assertIn(term, " ".join(errors["fold"]))
+        self.assertEqual(errors["steps"][-1], dict(text="693 GeV: added up by the second person", state="running"))
+        for term in ("87 per cent", "at most 15 in a file"):
+            self.assertIn(term, gluons["missing_text"])
+        self.assertEqual((quarks["done"], quarks["total"], 36 + 33 + 18 + 2), (36, 89, 89))
+        for term in ("repeats of the starts", "not the numbers the old runs began with", "541 of 630", "43 of 51"):
+            self.assertIn(term, quarks["missing_text"])
+        self.assertEqual((875 + 199 + 190 + 722 + 33, 215 + 43 + 33), (2019, 291))
+        self.assertIn("seen by no pole test", self.item("gluon-number")["missing_text"])
 
     def test_gluon_comparisons_keep_their_limits(self):
         for name, shown, folded in (
@@ -217,14 +249,13 @@ class Progress(unittest.TestCase):
             self.assertIn("no value yet; 1 of them", g["gluon-values"]["missing_text"])
             self.assertIn("Of these, 1 is set aside", g["gluon-values"]["missing_text"])
             self.assertIn("In 2 others", g["gluon-values"]["missing_text"])
-            checks = "1 graph with a value from one source may count in the first number only if it passes three checks, which are running."
-            self.assertIn(checks, g["gluon-values"]["missing_text"])
-            self.assertIn("only repeat the first with more digits. How many is being counted.", g["gluon-second"]["missing_text"])
+            aside = "None is set aside because its value may be wrong."
+            self.assertNotIn(aside, g["gluon-values"]["missing_text"])
+            self.assertIn("only repeat the first with more digits. The count stands below.", g["gluon-second"]["missing_text"])
             self.assertIn("3 graphs still rest on one calculation, and 1 more is set aside.", g["gluon-second"]["missing_text"])
             (d / "CLASS10-x.tsv").write_text(re.sub("HOLD: [wy].*", "-", GLUONS))
             free = progress.gluons(sources)
-            self.assertIn(checks, free["gluon-values"]["missing_text"])
-            self.assertNotIn("No graph with a value is set aside.", free["gluon-values"]["missing_text"])
+            self.assertIn(aside, free["gluon-values"]["missing_text"])
             self.assertIn("4 graphs still rest on one calculation. ", free["gluon-second"]["missing_text"])
             (d / "CLASS10-x.tsv").write_text(GLUONS)
             self.assertNotIn("of them", progress.gluons(dict(sources, completable=0))["gluon-values"]["missing_text"])
