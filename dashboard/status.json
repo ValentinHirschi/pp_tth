@@ -1,6 +1,6 @@
 {
   "as_of": "2026-12-29T22:30:00Z",
-  "corrected_utc": "2026-12-30T13:08:00Z",
+  "corrected_utc": "2026-12-30T17:26:00Z",
   "quark_released": true,
   "gluon_test": {
     "verdict": "FAIL",
@@ -481,7 +481,7 @@
       "Two mass placements agree to {3e-24} for unreleased D1327. Its numerator is untested."
     ],
     "top_plan": "The comparison covers 156 graphs at published events only (arXiv:2402.03301). There is no public call for a new event.",
-    "top_notes": "{d33} denotes the coefficient of that name in arXiv:2402.03301. At each event the 24 poles agree with our own predictions made from one-loop amplitudes. At the second, to {2e-14} of the largest coefficient. For the first two events the team making the first sums had not seen the published values. One comparison each, with program and rule fixed in advance.",
+    "top_notes": "{d33} denotes the coefficient of that name in arXiv:2402.03301. At each event the 24 poles agree with our own predictions made from one-loop amplitudes. At the second, to {2e-14} of the largest coefficient. At {eps1} our error bound is too large in five of nine cases to secure this agreement. For the first two events the team making the first sums had not seen the published values. One comparison each, with program and rule fixed in advance.",
     "survey": {
       "total": 99,
       "groups": [
@@ -531,7 +531,7 @@
       "zero": 24
     },
     "colours": "Independent code matched all {total} factors and signs, each graph once. Exactly {leading} have leading colour.",
-    "top_check": "At event 1 all 16 graphs that enter {d33} were calculated a second time with another method. They agree to {1.4e-9} of the largest coefficient or better, and a second assembly gives the same {d33}. So the difference to the paper does not come from our integrals or their sum. Its cause is not known. The author of the second assembly had seen the published values but not our first sum. The assembly used independent weights and agrees to {5e-10} of the largest coefficient. These checks cannot rule out a convention shared by both calculations.",
+    "top_check": "At event 1 all 16 graphs that enter {d33} were calculated a second time with another method. They agree to {1.4e-9} of the largest coefficient or better, and a second assembly gives the same {d33}. So a second program gives the same value. Both calculations share the event, the list of graphs and the formulas. The cause of the difference to the paper is not known. The author of the second assembly had seen the published values but not our first sum. The assembly used independent weights and agrees to {5e-10} of the largest coefficient. These checks cannot rule out a convention shared by both calculations.",
     "top_limit": "Page 158 gave our earlier relative error estimates as at most {1.1e-8}. They were too small. A small integral can inherit errors from larger ones, and our list of solution types near zero mass was incomplete. We used only the integral’s own size and omitted the allowance for missing types. We are recalculating the errors. The published digits limit the comparison. The second event cannot resolve the first difference because its published {d33} error is larger.",
     "finite": [
       [
@@ -859,7 +859,7 @@
       "reruns": "Near zero mass, all singular points enclosed by the first 23 runs tested exactly were harmless. An independent method agrees for one run. In an old run on real data, now dropped, one of 194 integrals shifted by 4.6 times its old stated error when continued more accurately. The revised estimate barely covered it. The shift was 0.93 of that estimate.",
       "hold": "This table predates the new rule. Some graphs remain on hold.",
       "settings": "Of 40,214 pairs of calculations, 40,103 used different circles. The sampling points on the loops were the same in 43% of cases. All shared the cut, endpoint and series orders.",
-      "way": "In family M9290afcf03, 2 of 14 graphs pass the exact test along the path. Direct calculations have been ordered for the other 12.",
+      "way": "In one family, 2 of 14 graphs pass the exact test along the path. Direct calculations have been ordered for the other 12.",
       "turns": "For this integral, 150 terms in the series for the turns around zero mass were too few. Neither the closing test nor the comparison of two sets of turns caught the error. In a smaller system of 51 integrals the old settings reproduced the discrepancy, giving 0.988 to 1.001 times the original deviation from the reference. With 250 terms and no other change, the result was more than 1,000 times closer to the reference. Two readers agree on the cause. A third run kept the old starting value and refined the path to zero mass and the turns. It traced the remaining difference to the coarse path. Shown for this integral, not for others.",
       "error_rule": "Every new run must meet a stricter limit on the terms dropped at each turn. We tested a revised estimate for older runs. On these 51 integrals at eight values of ε, that estimate was at least 6,000 times larger than the true deviation. Only one integral put the rule to a hard test. The size factors give no bound. Using only the integral’s own size can underestimate the error.",
       "suspension": "Result of 30 December, 01:41 UTC · PASS at 500 GeV for all four poles, in both orders of the colour traces and in their sum. Two programs written separately added the 1,214 entries, 54 of them exactly zero, and found the same numbers. The remaining difference from the prediction is less than a hundred-thousandth of the allowed difference. The stated errors are larger, up to {1.4e-5} of the allowed difference. This covers the poles only and says nothing about the finite part. This paragraph is about 500 GeV only. The result at 693 GeV follows below. Of the 350 entries with new values, 195 were not compared with their older value. For 88 more the older value was too uncertain to be a test. The other 67 agree within the errors. Both programs read the same tables of values, the same lists of entries and the same prediction. They test the adding up and not these inputs apart. Errors that cancel in the sum are not seen. We raised the limits for the errors to a third of the allowed difference after the sizes of the errors were known and before the new difference from the prediction was formed. In the same interval we extended the list of entries. The errors in this test are ten times the largest difference measured between repeated calculations. With our earlier, cruder error estimates the errors alone would have been far above the limit. On 29 December the test was suspended at both energies pending path checks and recalculation of the error tables. The rule was to form the sum once, after the new runs and checks were complete.",
@@ -974,6 +974,12 @@
     }
   },
   "log": [
+    {
+      "date": "2026-12-30",
+      "time": "17:26",
+      "text": "Correction, 30 December: this page said that in 1,727 of 2,063 two-loop gluon graphs every integral was calculated twice, in 290 only integrals with small contributions once, and in 46 one with a large contribution once. The first number was too high. The rule was too narrow: it left out integrals whose part is tiny beside the largest part of the graph, but the parts cancel strongly, so such a part can still matter in the result. With the new rule the state of 16:53 UTC is 1,688, 349 and 48 of 2,085. A count was corrected, no value and no error. Gluons · 26 of the last 134 graphs at 500 GeV have arrived, 108 are missing: 2,969 of 3,077 have a value, and 2,697 of 2,918 nonzero values have a second one. Forecast for the last graph: between 31 December, 07:30 and 1 January, 11:00 (UTC). The reduction was compared for 2,017 of 2,085 two-loop graphs; none disagrees. The numerators of 2,199 graphs were formed a second time, and all agree. Published numbers · The entry of 13:08 UTC did not name one published pole: {d33} at {eps2} at the second event misses the prediction by 7 times its quoted error, which is 2 per cent of our general tolerance. The 3.1 of the one finite part that differs uses our errors as stated on 24 December.",
+      "limits": "Forecasts do not include delays. “Every integral twice” includes weaker comparisons in 587 graphs. The 26 new values rest on one set of sample points each."
+    },
     {
       "date": "2026-12-30",
       "time": "13:08",

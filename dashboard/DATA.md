@@ -162,7 +162,7 @@ No stricter count at 693 GeV.
 
 Of 40,214 pairs of calculations, 40,103 used different circles. The sampling points on the loops were the same in 43% of cases. All shared the cut, endpoint and series orders.
 
-In family M9290afcf03, 2 of 14 graphs pass the exact test along the path. Direct calculations have been ordered for the other 12.
+In one family, 2 of 14 graphs pass the exact test along the path. Direct calculations have been ordered for the other 12.
 
 We grade the weakest integral, excluding coefficients and colour factors. Counting equivalent lines separately overstated checks on about 50 graphs.
 

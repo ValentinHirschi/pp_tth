@@ -540,14 +540,14 @@ class Report(unittest.TestCase):
         self.assertIn("are of 30 Dec 2026, 01:41 UTC (500 GeV) and 02:11 UTC (693 GeV).", page)
         self.assertIn("The first complete quark number is of 30 Dec 2026, 03:33 UTC.", page)
         first = page.split('id="log">')[1].split("</li>")[0]
-        for term in ("<time>13:08</time>", "Correction, 30 December: this page said that six of nine finite parts agree", "Both were wrong", "public post of 11:03 UTC", "2,947 of 3,077", "2,697 of 2,896", "1,989 of 2,063", "was 1,916"):
+        for term in (f"<time>{self.data['log'][0]['time']}</time>", "Correction, 30 December: this page said that in 1,727 of 2,063", "The rule was too narrow", "1,688, 349 and 48 of 2,085", "no value and no error", " of 3,077 have a value", "2,017 of 2,085", "misses the prediction by 7 times its quoted error", "2 per cent of our general tolerance"):
             self.assertIn(term, first)
         self.refuses(("log", 0, "time"), (self.now + timedelta(minutes=1)).strftime("%H:%M"))
-        self.refuses(("corrected_utc",), "2026-12-30T13:07:00Z", (self.now + timedelta(minutes=1)).strftime("%Y-%m-%dT%H:%M:%SZ"))
+        self.refuses(("corrected_utc",), (self.now - timedelta(minutes=1)).strftime("%Y-%m-%dT%H:%M:%SZ"), (self.now + timedelta(minutes=1)).strftime("%Y-%m-%dT%H:%M:%SZ"))
         del self.data["corrected_utc"]
         with self.assertRaisesRegex(ValueError, "Log in the future"):
             build.render(self.data, self.perf)
-        del self.data["log"][:10]
+        del self.data["log"][:11]
         self.assertNotIn("was changed on", build.render(self.data, self.perf))
 
     def test_gluon_pole_scope_and_limits_are_visible(self):
@@ -2597,8 +2597,9 @@ class Report(unittest.TestCase):
         self.assertIn("02:41</time><span>At 500 GeV, 111 of 126 new graphs had first values.", log)
         self.assertIn("05:28</time><span>All 40 blind quark repeats agreed.", log)
         self.assertEqual([v.split("</time>")[0] for v in visible.split("<time>")[1:]],
-                         ["13:08", "11:21"])
-        self.assertIn("11:21</time><span>Correction, 30 December: one of the two programs", visible)
+                         [self.data["log"][0]["time"], "13:08"])
+        self.assertIn("13:08</time><span>Correction, 30 December: this page said that six of nine finite parts agree", visible)
+        self.assertIn("11:21</time><span>Correction, 30 December: one of the two programs", log)
         self.assertIn("07:16</time><span>Gluons · 2,911 of 3,077 graphs", log)
         self.assertIn("06:17</time><span>Gluons · New forecast", log)
         self.assertIn("06:00</time><span>Gluons · 2,909 of 3,077 graphs", log)
@@ -2630,8 +2631,8 @@ class Report(unittest.TestCase):
         self.assertIn("12:53</time><span>Correction after a full check: "
                       "for nine of the 390 second values no blind calculation was on record.", other)
         self.assertIn("10:14</time><span>Correction: 357/453 second values by our own rule, not 396.", other)
-        self.assertEqual([v.split("</time>")[0] for v in other.split("<time>")[1:146]],
-                         ["07:16", "06:17", "06:00", "04:27", "04:03", "03:33", "02:11", "01:41", "22:30", "11:14", "10:16", "09:23", "04:04", "03:38", "20:30", "20:20", "19:55", "17:56", "13:30", "13:07", "12:49", "12:33", "12:15", "12:13", "12:13", "11:10", "08:03", "", "16:15", "16:10", "15:50", "12:00", "09:15", "23:21", "23:20", "22:43", "22:28", "22:20", "22:02", "21:56", "21:32",
+        self.assertEqual([v.split("</time>")[0] for v in other.split("<time>")[1:147]],
+                         ["11:21", "07:16", "06:17", "06:00", "04:27", "04:03", "03:33", "02:11", "01:41", "22:30", "11:14", "10:16", "09:23", "04:04", "03:38", "20:30", "20:20", "19:55", "17:56", "13:30", "13:07", "12:49", "12:33", "12:15", "12:13", "12:13", "11:10", "08:03", "", "16:15", "16:10", "15:50", "12:00", "09:15", "23:21", "23:20", "22:43", "22:28", "22:20", "22:02", "21:56", "21:32",
                           "19:55", "18:00", "17:58", "17:12", "16:58", "16:55", "16:44", "16:26", "16:25", "16:12", "16:06", "15:56", "15:47", "13:19", "13:07", "12:51", "12:50", "12:33", "12:31", "12:14", "12:03", "11:43", "11:41", "11:12",
                           "10:51", "10:47", "10:36", "10:32", "10:10", "09:56", "09:48", "09:45", "09:26", "08:45", "08:43", "08:40", "08:38", "07:12", "06:55", "06:55", "06:33", "06:26", "06:11", "05:34", "05:28", "05:10", "05:02", "04:48", "04:42", "04:08", "03:47", "03:35", "02:43",
                           "02:27", "01:43", "01:04", "23:57", "23:36", "23:12", "22:35", "22:03", "22:01",

@@ -954,7 +954,7 @@ summary:before{flex-shrink:0}
 @media(max-width:550px){#gg-counts h3 span{display:block;margin:3px 0 0}}
 
 /* Progress first, the earlier page in folds below. Counts are always written out. */
-:root{--did:light-dark(#2357c9,#7eaaff);--now:light-dark(#d98a1f,#f0ae55)}
+:root{--did:light-dark(#2357c9,#7eaaff);--now:light-dark(#d98a1f,#f0ae55);--check:light-dark(#14967f,#2fa88c)}
 header>h1{margin:22px 0 4px}
 #progress,#results,#details{padding:20px 0 24px;border:0;scroll-margin:10px}
 #results,#details{border-top:1px solid var(--edge)}
@@ -981,6 +981,24 @@ header>h1{margin:22px 0 4px}
 .still>p{max-width:none;margin-top:8px}
 .still .amount{display:flex;gap:4px 10px;margin-top:4px}
 .still .amount .num{font-family:inherit;font-size:20px;font-weight:620;letter-spacing:0}
+.split{display:flex;gap:2px;height:38px;margin:6px 0 6px}
+.split span{display:grid;place-items:center;min-width:0;font-size:18px;font-weight:650;font-variant-numeric:tabular-nums;color:light-dark(#fff,#10151d)}
+.split span:first-child{border-radius:6px 0 0 6px}
+.split span:last-child{border-radius:0 6px 6px 0}
+.split span:only-child{border-radius:6px}
+.split .run{color:#162438}
+:is(.split,.split-key,.checks) .did{background:var(--did)}
+:is(.split,.split-key,.checks) .check{background:var(--check)}
+:is(.split,.split-key,.checks) .run{background:var(--now)}
+.split-key,.checks{list-style:none;padding:0;color:var(--ink)}
+.split-key{display:flex;flex-wrap:wrap;gap:3px 26px;margin-bottom:4px}
+.split-key li{display:flex;align-items:center;gap:8px}
+.split-key b{width:14px;height:14px;border-radius:3px}
+.still .amount.lines{margin-top:18px}
+.still h4{margin-top:14px}
+.checks{margin:4px 0 10px}
+.checks li{display:grid;grid-template-columns:14px 92px minmax(0,1fr);gap:10px;align-items:center;padding:5px 0;border-top:1px solid var(--grid)}
+.checks b{width:12px;height:12px;border-radius:50%}
 .arrive{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:12px 36px;margin-top:8px;align-items:center}
 .arrive table{width:100%}
 .arrive caption{text-align:left;color:var(--sub);font-size:15px;padding-bottom:2px}
@@ -988,7 +1006,7 @@ header>h1{margin:22px 0 4px}
 .arrive thead th{font-size:14px;color:var(--sub);font-weight:500}
 .arrive tbody th{font-weight:500;color:var(--ink);text-align:left}
 .arrive :is(td,th):nth-child(1){width:112px;text-align:left}
-.arrive :is(td,th):nth-child(n+3){width:78px;text-align:right;font-family:inherit;letter-spacing:0;font-variant-numeric:tabular-nums}
+.arrive :is(td,th):nth-child(n+3){width:92px;white-space:normal;text-align:right;font-family:inherit;letter-spacing:0;font-variant-numeric:tabular-nums}
 .arrive .meter{margin:0;height:18px}
 .arrive .did{background:var(--did)}
 .arrive .full{background:color-mix(in srgb,var(--did) 42%,var(--paper))}
@@ -1083,9 +1101,10 @@ header>h1{margin:22px 0 4px}
   .arrive :is(th,td){font-size:14px}
   .arrive thead th{font-size:12.5px}
   .arrive :is(td,th):nth-child(1){width:100px}
-  .arrive :is(td,th):nth-child(n+3){width:42px;white-space:normal}
+  .arrive :is(td,th):nth-child(n+3){width:58px}
+  .split-key{flex-direction:column}
   .runs li{grid-template-columns:minmax(0,1fr)}
   .runs .who{display:flex;justify-content:space-between}
   .ticks ul{margin-top:8px}
 }
-@media print{.meter,.legend-row b,.steps b{print-color-adjust:exact}}
+@media print{.split span,.split-key b,.checks b,.meter,.legend-row b,.steps b{print-color-adjust:exact}}
