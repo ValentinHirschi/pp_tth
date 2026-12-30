@@ -1,6 +1,6 @@
 {
   "schema": "pp-tth-progress-v1",
-  "updated_utc": "2026-12-30T17:26:45Z",
+  "updated_utc": "2026-12-30T20:39:57Z",
   "overview": {
     "rows": [
       {
@@ -22,7 +22,7 @@
           "item": "gluon-values"
         },
         "text": "graphs have a value",
-        "next": "Next: last graph between 31 December, 07:30 and 1 January, 11:00 (UTC, forecast), first number 1 January at the earliest, more likely 2 January or later",
+        "next": "Next: last graph between 31 December, 02:15 (fast case, unlikely) and 1 January, 05:00 (slow case; UTC, forecast), first number on 1 January at the earliest, more likely 2 January or later",
         "also": {
           "item": "gluon-second",
           "text": "nonzero values have a second value"
@@ -75,69 +75,37 @@
   },
   "running": {
     "total": 134,
-    "now": "2026-12-30T17:25:00Z",
+    "now": "2026-12-30T20:30:00Z",
     "cases": {
       "full": {
-        "name": "If the machine stays as busy as now and every calculation needs its full length",
-        "short": "As busy as now"
+        "name": "every calculation needs its full length",
+        "short": "Slow case"
       },
       "early": {
-        "name": "If the machine gets free and the next early tests succeed",
-        "short": "Free again"
+        "name": "early tests succeed soon",
+        "short": "Fast case"
       }
     },
     "times": [
-      "2026-12-30T21:00:00Z",
       "2026-12-31T00:00:00Z",
       "2026-12-31T04:00:00Z",
       "2026-12-31T08:00:00Z",
       "2026-12-31T12:00:00Z",
-      "2026-12-31T16:00:00Z",
-      "2026-12-31T20:00:00Z",
+      "2026-12-31T18:00:00Z",
       "2027-01-01T00:00:00Z",
-      "2027-01-01T06:00:00Z",
-      "2027-01-01T12:00:00Z"
+      "2027-01-01T06:00:00Z"
     ],
     "rows": [
       {
-        "graphs": 2,
-        "stage": 4,
-        "stages": 13,
+        "graphs": 14,
+        "stage": 7,
+        "stages": 10,
         "phase": "checks",
         "steps": null,
-        "state_utc": "2026-12-30T17:18:00Z",
-        "early": "2026-12-30T18:15:00Z",
-        "full": "2026-12-30T18:30:00Z"
-      },
-      {
-        "graphs": 6,
-        "stage": 4,
-        "stages": 13,
-        "phase": "checks",
-        "steps": null,
-        "state_utc": "2026-12-30T17:18:00Z",
-        "early": "2026-12-30T18:15:00Z",
-        "full": "2026-12-30T19:00:00Z"
-      },
-      {
-        "graphs": 2,
-        "stage": 5,
-        "stages": 6,
-        "phase": "stages",
-        "steps": null,
-        "state_utc": "2026-12-30T17:02:00Z",
-        "early": "2026-12-30T18:45:00Z",
-        "full": "2026-12-30T19:15:00Z"
-      },
-      {
-        "graphs": 8,
-        "stage": 6,
-        "stages": 15,
-        "phase": "checks",
-        "steps": null,
-        "state_utc": "2026-12-30T17:20:00Z",
-        "early": "2026-12-30T19:00:00Z",
-        "full": "2026-12-30T20:00:00Z"
+        "state_utc": "2026-12-30T20:30:00Z",
+        "early": "2026-12-30T23:00:00Z",
+        "full": "2026-12-31T00:15:00Z",
+        "test": null
       },
       {
         "graphs": 4,
@@ -145,157 +113,139 @@
         "stages": 5,
         "phase": "stages",
         "steps": null,
-        "state_utc": "2026-12-30T16:44:00Z",
-        "early": "2026-12-30T19:15:00Z",
-        "full": "2026-12-30T22:30:00Z"
-      },
-      {
-        "graphs": 4,
-        "stage": 1,
-        "stages": 5,
-        "phase": "stages",
-        "steps": null,
-        "state_utc": "2026-12-30T16:07:00Z",
-        "early": "2026-12-30T21:15:00Z",
-        "full": "2026-12-31T02:00:00Z"
+        "state_utc": "2026-12-30T20:30:00Z",
+        "early": "2026-12-31T00:00:00Z",
+        "full": "2026-12-31T00:45:00Z",
+        "test": "First early test about 21:00, after stage 4."
       },
       {
         "graphs": 8,
-        "stage": 4,
+        "stage": 5,
         "stages": 8,
         "phase": "stages",
         "steps": null,
-        "state_utc": "2026-12-30T17:16:00Z",
-        "early": "2026-12-31T01:00:00Z",
-        "full": "2026-12-31T05:15:00Z"
-      },
-      {
-        "graphs": 14,
-        "stage": 5,
-        "stages": 10,
-        "phase": "stages",
-        "steps": null,
-        "state_utc": "2026-12-30T17:02:00Z",
-        "early": "2026-12-30T22:00:00Z",
-        "full": "2026-12-31T06:30:00Z"
+        "state_utc": "2026-12-30T20:30:00Z",
+        "early": "2026-12-31T00:30:00Z",
+        "full": "2026-12-31T03:45:00Z",
+        "test": "Early tests after stages 4 and 5 said no. Next one about 20:45, after stage 6."
       },
       {
         "graphs": 4,
-        "stage": 5,
+        "stage": 6,
         "stages": 10,
         "phase": "stages",
         "steps": null,
-        "state_utc": "2026-12-30T17:19:00Z",
-        "early": "2026-12-31T00:30:00Z",
-        "full": "2026-12-31T13:30:00Z"
+        "state_utc": "2026-12-30T20:30:00Z",
+        "early": "2026-12-31T01:15:00Z",
+        "full": "2026-12-31T06:00:00Z",
+        "test": "Early tests after stages 4, 5 and 6 said no. Next one about 22:00, after stage 7."
+      },
+      {
+        "graphs": 8,
+        "stage": 7,
+        "stages": 15,
+        "phase": "stages",
+        "steps": null,
+        "state_utc": "2026-12-30T20:30:00Z",
+        "early": "2026-12-31T00:15:00Z",
+        "full": "2026-12-31T12:15:00Z",
+        "test": "Early tests after stages 4, 5, 6 and 7 said no. Next one about 21:15, after stage 8. No early yes is expected."
       },
       {
         "graphs": 12,
-        "stage": 4,
-        "stages": 15,
-        "phase": "stages",
-        "steps": null,
-        "state_utc": "2026-12-30T17:00:00Z",
-        "early": "2026-12-30T22:00:00Z",
-        "full": "2026-12-31T15:30:00Z"
-      },
-      {
-        "graphs": 4,
         "stage": 6,
         "stages": 15,
         "phase": "stages",
         "steps": null,
-        "state_utc": "2026-12-30T17:17:00Z",
-        "early": "2026-12-31T03:30:00Z",
-        "full": "2026-12-31T15:30:00Z"
+        "state_utc": "2026-12-30T20:30:00Z",
+        "early": "2026-12-31T00:00:00Z",
+        "full": "2026-12-31T12:15:00Z",
+        "test": "Early tests after stages 4, 5 and 6 said no. Next one about 21:15, after stage 7."
       },
       {
         "graphs": 8,
-        "stage": 2,
+        "stage": 3,
         "stages": 13,
         "phase": "stages",
         "steps": null,
-        "state_utc": "2026-12-30T17:00:00Z",
-        "early": "2026-12-30T23:00:00Z",
-        "full": "2026-12-31T19:00:00Z"
+        "state_utc": "2026-12-30T20:30:00Z",
+        "early": "2026-12-30T23:30:00Z",
+        "full": "2026-12-31T14:30:00Z",
+        "test": "First early test about 20:45, after stage 4."
       },
       {
         "graphs": 4,
-        "stage": 2,
+        "stage": 3,
         "stages": 12,
         "phase": "stages",
         "steps": null,
-        "state_utc": "2026-12-30T17:14:00Z",
-        "early": "2026-12-31T07:30:00Z",
-        "full": "2026-12-31T20:00:00Z"
+        "state_utc": "2026-12-30T20:30:00Z",
+        "early": "2026-12-31T00:00:00Z",
+        "full": "2026-12-31T16:00:00Z",
+        "test": "First early test about 20:45, after stage 4."
       },
       {
         "graphs": 16,
-        "stage": 6,
+        "stage": 7,
         "stages": 16,
         "phase": "stages",
         "steps": null,
-        "state_utc": "2026-12-30T17:05:00Z",
-        "early": "2026-12-30T20:30:00Z",
-        "full": "2026-12-31T23:00:00Z"
+        "state_utc": "2026-12-30T20:30:00Z",
+        "early": "2026-12-31T01:00:00Z",
+        "full": "2026-12-31T16:45:00Z",
+        "test": "Early tests after stages 4, 5, 6 and 7 said no. Next one about 21:45, after stage 8."
       },
       {
         "graphs": 2,
-        "stage": 4,
-        "stages": 16,
-        "phase": "stages",
-        "steps": null,
-        "state_utc": "2026-12-30T17:22:00Z",
-        "early": "2026-12-31T00:15:00Z",
-        "full": "2026-12-31T23:30:00Z"
-      },
-      {
-        "graphs": 8,
         "stage": 5,
-        "stages": 15,
+        "stages": 16,
         "phase": "stages",
         "steps": null,
-        "state_utc": "2026-12-30T17:16:00Z",
-        "early": "2026-12-31T07:00:00Z",
-        "full": "2026-12-31T23:30:00Z"
+        "state_utc": "2026-12-30T20:30:00Z",
+        "early": "2026-12-31T02:00:00Z",
+        "full": "2026-12-31T23:00:00Z",
+        "test": "Early tests after stages 4 and 5 said no. Next one about 22:30, after stage 6."
       },
       {
         "graphs": 2,
-        "stage": 2,
+        "stage": 3,
         "stages": 15,
         "phase": "stages",
         "steps": null,
-        "state_utc": "2026-12-30T17:02:00Z",
-        "early": "2026-12-31T03:00:00Z",
-        "full": "2027-01-01T11:00:00Z"
+        "state_utc": "2026-12-30T20:30:00Z",
+        "early": "2026-12-31T02:15:00Z",
+        "full": "2027-01-01T05:00:00Z",
+        "test": "First early test about 22:30, after stage 4."
       }
     ],
     "finished": {
       "since": "2026-12-30T11:00:00Z",
-      "calculations": 5,
-      "graphs": 26
+      "calculations": 11,
+      "graphs": 52
     },
     "direct": {
-      "graphs": 4,
-      "early": "2026-12-30T21:15:00Z",
-      "full": "2026-12-31T02:00:00Z"
+      "graphs": 2,
+      "early": "2026-12-31T00:00:00Z",
+      "full": "2026-12-31T00:45:00Z"
     },
     "text": [
-      "Since the early afternoon of 30 December the machine is crowded and one step takes about twice as long as at midday.",
-      "The first case will hardly come true for every calculation.",
-      "Both cases end later than this page said at 13:20 (30 December, 23:30 and 31 December, 12:30). The reason is the crowded machine."
+      "Both cases count with the speed of 20:30. At the slower speed measured one hour earlier, the slow case would end on 1 January about 12:30.",
+      "The fast case needs a yes at one of the next two early tests of every one of the ten calculations. That is unlikely for all ten. For one of them (8 graphs, stage 8 of 15) no early yes is expected; it then ends about 12:15 on 31 December. So midday of 31 December is the more realistic early end.",
+      "The forecast has moved again. The last page said 31 December about 07:30, or 1 January about 11:00. Measured by the more realistic early end and by the slower speed, the end is later now.",
+      "The machine is used by many others: its load was above 3,000 on 384 processors at 20:27.",
+      "Six of the ten calculations have already had two or more early tests that said no."
     ],
     "quarks": {
       "lines": 20,
       "arrived": 0,
       "checks": 0,
-      "stage": 5,
+      "stage": 8,
       "stages": 16,
-      "state_utc": "2026-12-30T16:00:00Z",
-      "early": "2026-12-31T00:30:00Z",
+      "state_utc": "2026-12-30T17:55:00Z",
+      "early": "2026-12-31T00:00:00Z",
       "full": "2026-12-31T01:30:00Z"
     },
-    "after": "After the last graph: checks, then the tables are fixed, then pole tests at every power, then the number is looked at for the first time. First complete gluon number on 1 January at the earliest, more likely 2 January or later.",
+    "after": "After the last graph: the final checks, then the tables are fixed, then pole tests at every power, then the number is looked at for the first time. First complete gluon number at the earliest one day after the last graph: 1 January in the fast case, 2 January or later in the slow case. Both need the final checks and all pole tests to pass. A pole test that fails would delay it further.",
     "limit": "Forecasts, not promises. Delays are not included."
   },
   "overall": "For quarks at 500 GeV, the two-loop part without a light-quark loop now has its first complete number. It is provisional and holds for one event. The same part for gluons is still missing and comes next.",
@@ -405,7 +355,7 @@
       "expected_text": "",
       "state": "done",
       "source": "List of quark entries at 500 GeV",
-      "updated_utc": "2026-12-30T17:26:45Z"
+      "updated_utc": "2026-12-30T20:39:57Z"
     },
     {
       "id": "quark-steps",
@@ -454,10 +404,10 @@
         }
       ],
       "missing_text": "The number is provisional. Its limits stand in the card above.",
-      "expected_text": "the calculation for the last 20 lines ends between 31 December, 00:30 and 31 December, 01:30 (UTC, forecast), then come checks.",
+      "expected_text": "the calculations for the last 20 lines end between 30 December, 24:00 and 31 December, 01:30 (UTC, forecast), then come checks.",
       "state": "running",
       "source": "Coordinator, 30 December",
-      "updated_utc": "2026-12-30T17:26:45Z"
+      "updated_utc": "2026-12-30T20:39:56Z"
     },
     {
       "id": "gluon-values",
@@ -465,15 +415,15 @@
       "name": "Graphs with a value",
       "unit": "graphs",
       "total": 3077,
-      "done": 2969,
+      "done": 2995,
       "running": 0,
-      "missing_text": "108 graphs have no value yet. No graph with a value is set aside because the value may be wrong.",
-      "expected_text": "the last graph between 31 December, 07:30 and 1 January, 11:00 (UTC, forecast, see “Still running” above). Then come checks, the tables are fixed, pole tests follow, and the number is looked at for the first time: first complete gluon number on 1 January at the earliest, more likely 2 January or later.",
+      "missing_text": "82 graphs have no value yet. No graph with a value is set aside because the value may be wrong.",
+      "expected_text": "the last graph between 31 December, 02:15 (fast case, unlikely) and 1 January, 05:00 (slow case; UTC, forecast, see “Still running” above). Then come the final checks, the tables are fixed, pole tests follow, and the number is looked at for the first time: first complete gluon number on 1 January at the earliest, more likely 2 January or later.",
       "state": "running",
-      "source": "Gluon graph table at 500 GeV, version 173",
-      "updated_utc": "2026-12-30T17:26:45Z",
+      "source": "Gluon graph table at 500 GeV, version 178",
+      "updated_utc": "2026-12-30T20:39:57Z",
       "fold": [
-        "Ten graphs had a value that uses interpolated integrals. Such a value may not count in the first number before a direct value is there. Six of the ten graphs now have direct values; the other four are being calculated. The first four direct values agree with the earlier ones within 5 per cent of the stated error. A second person has read these four. Each of them rests on one set of sample points.",
+        "Ten graphs had a value that uses interpolated integrals. Such a value may not count in the first number before a direct value is there. Eight of the ten graphs now have direct values; the other two are being calculated. The first four direct values agree with the earlier ones within 5 per cent of the stated error. A second person has read these four. Each of them rests on one set of sample points.",
         "100 graphs rest on one source for some of their integrals (table version 157). 90 met three checks and may count; the other 10 are the ten above. For four of the 90 the end values were tested, but not the start values.",
         "Every path between related families was scanned a second time, because the first fast scan had a fault: no result changed at 500 GeV. The repeated search for singular points is finished too, for all quark and gluon runs that the faulty search had cleared (since 05:00 UTC, 30 December). No result changed.",
         "For 14 graphs with a value (table version 160) the test of a path used for some of their integrals failed. They are counted as having a value and are not set aside. All 14 have a second calculation. Every value carried along such a path was checked integral by integral: outside the ten graphs above, each has a path test without a fault or a direct number."
@@ -484,38 +434,40 @@
       "group": "gluon-500",
       "name": "Nonzero values with a second calculation",
       "unit": "graphs",
-      "total": 2918,
-      "done": 2697,
+      "total": 2944,
+      "done": 2721,
       "running": 0,
-      "missing_text": "221 graphs still rest on one calculation. A second one uses another method or another setup. For 886 graphs both could share a mistake, and for 676 each of the two sets of sample points was calculated only once. Some second calculations only repeat the first with more digits. For the count see “Method and limits”.",
+      "missing_text": "223 graphs still rest on one calculation. A second one uses another method or another setup. For 886 graphs both could share a mistake, and for 700 each of the two sets of sample points was calculated only once. Some second calculations only repeat the first with more digits. For the count see “Method and limits”.",
       "expected_text": "no date yet.",
       "state": "running",
-      "source": "Gluon graph table at 500 GeV, version 173",
-      "updated_utc": "2026-12-30T17:26:45Z",
+      "source": "Gluon graph table at 500 GeV, version 178",
+      "updated_utc": "2026-12-30T20:39:57Z",
       "fold": [
         "For 2,019 graphs the integrals were calculated with an auxiliary mass (table version 152). We counted how strong the second value is. 875 graphs have one with the mass on other lines, 199 have this integral by integral, and 190 for a part of the integrals. 722 have a second value only with the mass on the same lines, partly a repeat. 33 rest on one set of sample points. Here a second set of sample points counts as a second value; in the bar above it does not always count, so the numbers differ.",
         "819 of the 2,019 agree with values released earlier. For 291 the protection is weakest: the same lines or one set only, and no value released earlier."
       ],
       "note": [
-        "The 26 new values of 30 December from the last 134 graphs are among the 221 graphs without a second value. Each rests on one set of sample points.",
-        "Large contributions, counted by a second person, state of 30 December, 16:53 UTC: of the 2,089 nonzero two-loop graphs with a value, 2,085 were looked at integral by integral; the other four are those with interpolated integrals. In 1,688 every integral was calculated twice. In 349 some integrals were calculated once, none of them with a large contribution. In 48 an integral with a large contribution (above a tenth of the largest) was calculated once.",
-        "“Every integral twice” includes weaker comparisons: in 587 of the 1,688 graphs some integral has only such a one. In most cases the second value is then the same integral calculated at other values of ε, compared through the fit in ε; in the others it was carried over from a calculation with the auxiliary mass on other lines. In 12 of the 1,688 graphs some integrals have their second value from an exact relation to other finished calculations. A second person checked on 30 December that no integral counts as calculated twice only because of a relation inside one and the same calculation.",
-        "Correction, 30 December, 17:26 UTC: until now this page said that in 1,727 of 2,063 graphs every integral was calculated twice, in 290 only integrals with small contributions once, and in 46 one with a large contribution once. The first number was too high, because the rule was too narrow. An integral was left out when its part was tiny beside the largest part of the graph; but the parts of a graph cancel strongly, so such a part can still matter in the result. Now an integral also counts when its part at the finite order is above a millionth of the finished finite part. At the same time a wider search found some more second calculations. A count was corrected, no value and no error."
+        "The 52 new values of 30 December from the last 134 graphs are among the 223 graphs without a second value. Each rests on one set of sample points.",
+        "Second calculations finished on 30 December: for three groups of related graphs (20, 2 and 8 graphs) both sets of sample points now exist and agree, and the second person has read them. The last two groups together carried about 85 per cent of the estimated error of the graphs with one set only.",
+        "Stated errors: for 269 graphs without a pole the last step (the fit in ε) was repeated with the poles held at zero; no graph moved by more than three times its stated error, 11 by about as much as that error and most by far less, so many stated errors are much too large. This does not test start values, path, reduction or numerators.",
+        "Large contributions, counted by a second person, state of 30 December, 19:57 UTC: of the 2,115 nonzero two-loop graphs with a value, 2,113 were looked at integral by integral; the other two are those with interpolated integrals. In 1,715 every integral that can matter by the rule below was calculated twice. In 350 some of these integrals were calculated once, none of them with a large contribution. In 48 an integral with a large contribution (above a tenth of the largest) was calculated once.",
+        "“Calculated twice” includes weaker comparisons: in 590 of the 1,715 graphs some integral has only such a one. In most cases the second value is then the same integral calculated at other values of ε, compared through the fit in ε; in the others it was carried over from a calculation with the auxiliary mass on other lines. In 14 of the 1,715 graphs some integrals have their second value from an exact relation to other finished calculations. A second person checked on 30 December that no integral counts as calculated twice only because of a relation inside one and the same calculation.",
+        "Correction, 30 December, 17:26 UTC: until now this page said that in 1,727 of 2,063 graphs every integral was calculated twice, in 290 only integrals with small contributions once, and in 46 one with a large contribution once. The first number was too high, because the rule was too narrow. An integral was left out when its part was tiny beside the largest part of the graph; but the parts of a graph cancel strongly, so such a part can still matter in the result. Now an integral also counts when its part at the finite order is above a millionth of the finished finite part. At the same time a wider search found some more second calculations. A count was corrected, no value and no error. For one and the same state of 2,069 graphs, the old rule gave 1,731 and the new one 1,688."
       ]
     },
     {
       "unit": "graphs",
-      "total": 2085,
-      "done": 2017,
+      "total": 2113,
+      "done": 2019,
       "running": 0,
       "id": "gluon-reduction",
       "group": "gluon-500",
       "name": "Reduction step only: compared with a second program (RustRed)",
-      "missing_text": "These are the same 2,085 two-loop graphs as in the sentence on large contributions above. For 2,017 the reduction was compared, and none disagrees. 68 are not compared yet. The comparison works modulo large prime numbers, at three values of ε and at one event; it tests neither the integrals nor the expressions before the reduction.",
+      "missing_text": "These are the same 2,113 two-loop graphs as in the sentence on large contributions above. For 2,019 the reduction was compared, and none disagrees. 94 are not compared yet. The comparison works modulo large prime numbers, at three values of ε and at one event; it tests neither the integrals nor the expressions before the reduction.",
       "expected_text": "no date yet.",
       "state": "running",
       "source": "Table of the compared graphs, 30 December",
-      "updated_utc": "2026-12-30T17:26:45Z"
+      "updated_utc": "2026-12-30T20:39:56Z"
     },
     {
       "id": "gluon-finite-second",
@@ -536,10 +488,10 @@
         }
       ],
       "missing_text": "This is the new list of second calculations at the finite order for the 363 graphs where poles test little (319 without a pole, 44 with two closed top loops). The 44 are not among the 3,077 graphs above; all 44 have a value and a second one from a separate program.",
-      "expected_text": "the 54 graphs without a value come with the last graphs (see “Still running” above); no date yet for the other gaps.",
+      "expected_text": "the 30 graphs without a value come with the last graphs (see “Still running” above); no date yet for the other gaps.",
       "state": "running",
       "source": "Coordinator, 30 December",
-      "updated_utc": "2026-12-30T17:26:45Z",
+      "updated_utc": "2026-12-30T20:39:56Z",
       "parts": {
         "title": "Second calculations of the 363 graphs",
         "total": 363,
@@ -549,12 +501,12 @@
             52
           ],
           [
-            "Every integral has a second calculation (for 64 of these graphs some integrals only by a weaker comparison, mostly the same integral at other values of ε)",
-            155
+            "Every integral that can matter by the rule above has a second calculation (for 68 of these graphs some integrals only by a weaker comparison, mostly the same integral at other values of ε)",
+            161
           ],
           [
-            "Some integrals have none (20,158 of 21,907 have one)",
-            97
+            "Some of these integrals have none (27,327 of 31,717 have one)",
+            115
           ],
           [
             "Only the large contributions looked at: each has a second calculation",
@@ -566,10 +518,10 @@
           ],
           [
             "No value yet",
-            54
+            30
           ]
         ],
-        "note": "State of 30 December, 16:53 UTC, counted with the new rule (see the correction above): more integrals count now and more graphs have a value, so more graphs than before have some integrals without a second calculation. No comparison of those made disagrees. In 5 of these graphs an integral with a large contribution was calculated once. They belong to the 48 of 2,085 two-loop graphs counted above, with the second values. Large contributions from interpolated integrals are not in these two numbers."
+        "note": "State of 30 December, 19:57 UTC, counted with the new rule (see the correction above): more integrals count now and more graphs have a value, so more graphs than before have some integrals without a second calculation. No comparison of those made disagrees. In 5 of these graphs an integral with a large contribution was calculated once. They belong to the 48 of 2,113 two-loop graphs counted above, with the second values. Large contributions from interpolated integrals are not in these two numbers."
       }
     },
     {
@@ -622,7 +574,7 @@
           "state": "running"
         },
         {
-          "text": "Direct values for the ten graphs with interpolated integrals: 6 of 10 made, the other four are being calculated",
+          "text": "Direct values for the ten graphs with interpolated integrals: 8 of 10 made, the other two are being calculated",
           "state": "running"
         },
         {
@@ -659,7 +611,7 @@
       "expected_text": "rehearsal of the final sum without values on 31 December (forecast); the number on 1 January at the earliest, more likely 2 January or later, if nothing goes wrong.",
       "state": "running",
       "source": "State of 30 December",
-      "updated_utc": "2026-12-30T17:26:45Z"
+      "updated_utc": "2026-12-30T20:39:56Z"
     },
     {
       "id": "gluon-released",
@@ -745,11 +697,11 @@
           "state": "done"
         }
       ],
-      "missing_text": "All 2,085 two-loop graphs that have a value from directly calculated integrals are among them. For these graphs the colour factors, sign included, were also calculated a second time, and they agree. A further 873 graphs contain no two-loop integral; their whole value was calculated by two separate programs of this campaign. No pole test sees a mistake that begins at the finite order, so this check matters most there. It says nothing about the integrals. Two lists are in use, and their counts must not be added. The larger one has 3,313 entries: the 3,077 graphs above, 44 graphs with two closed top loops, and graphs that are zero for a reason we have shown. On the list of 3,077, 2,969 graphs have a value, zeros included. On the larger list 2,958 have a value that is not zero and uses no interpolated integral; the 44 are among them.",
+      "missing_text": "All 2,085 two-loop graphs that had a value from directly calculated integrals at 16:53 UTC, 30 December, are among them. For these graphs the colour factors, sign included, were also calculated a second time, and they agree. A further 873 graphs contain no two-loop integral; their whole value was calculated by two separate programs of this campaign. No pole test sees a mistake that begins at the finite order, so this check matters most there. It says nothing about the integrals. Two lists are in use, and their counts must not be added. The larger one has 3,313 entries: the 3,077 graphs above, 44 graphs with two closed top loops, and graphs that are zero for a reason we have shown. On the list of 3,077, 2,995 graphs have a value, zeros included. On the larger list 2,986 have a value that is not zero and uses no interpolated integral; the 44 are among them.",
       "expected_text": "",
       "state": "done",
       "source": "Coordinator, 30 December, and gluon graph table",
-      "updated_utc": "2026-12-30T17:26:45Z"
+      "updated_utc": "2026-12-30T20:39:56Z"
     },
     {
       "unit": "",
@@ -805,11 +757,11 @@
           "state": "done"
         }
       ],
-      "missing_text": "This does not test numerators, colour or the reduction.",
+      "missing_text": "The six graphs contain only one-loop integrals (products and insertions), so no two-loop integral was tested. The comparison with COLLIER covers only the orders {eps2}, {eps1} and ε⁰. This does not test numerators, colour or the reduction.",
       "expected_text": "",
       "state": "done",
       "source": "Coordinator, 30 December",
-      "updated_utc": "2026-12-30T17:26:45Z"
+      "updated_utc": "2026-12-30T20:39:56Z"
     },
     {
       "unit": "",
@@ -825,11 +777,11 @@
           "state": "done"
         }
       ],
-      "missing_text": "",
+      "missing_text": "The reader checked the formula and its sign in both programs, not the numbers put into it.",
       "expected_text": "",
       "state": "done",
       "source": "Coordinator, 30 December",
-      "updated_utc": "2026-12-30T17:26:45Z"
+      "updated_utc": "2026-12-30T20:39:56Z"
     },
     {
       "id": "pole-errors",
@@ -898,13 +850,14 @@
       "expected_text": "",
       "state": "done",
       "source": "Table of the start values, and book of the 630 lines, 30 December",
-      "updated_utc": "2026-12-30T11:21:43Z",
+      "updated_utc": "2026-12-30T20:39:56Z",
       "steps": [
         {
           "text": "89 lines had no second value that counts; 69 of them have one now. The start values of all 89 were tested as far as possible, with no disagreement: fully for 56 lines, and 43 of 51 start values for the other 33.",
           "state": "done"
         }
-      ]
+      ],
+      "note": "An open limit: for most of the older quark calculations we cannot show afterwards which version of our program made the path. Of 111 calculations the last step has been repeated or tied to a known source for 99, the final stages for 17, the way from the start for 8. A repeat with a program of known source gave the same result in every case that ran to its end; one repeat was stopped by its time limit and says nothing. This says nothing against a value: 610 of 630 quark entries have an agreeing second value. From now on every calculation stores its program version and its start values."
     },
     {
       "id": "gluon-693",

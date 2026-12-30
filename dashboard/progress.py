@@ -54,7 +54,7 @@ def gluons(sources):
     build.require(len({graph for graph, _, _ in rows}) == len(rows), "A graph appears twice")
     classes = Counter(name for _, name, _ in rows)
     # Every class here except the last two rests on one calculation.
-    known = {"one source (hold)", "second source on one set only", "two sets, one placement", "one set only", "no value", "zero"}
+    known = {"one source", "one source (hold)", "second source on one set only", "two sets, one placement", "one set only", "no value", "zero"}
     two = {name: n for name, n in classes.items() if name.startswith(("1a ", "1b ", "two placements"))}
     build.require(set(classes) <= known | set(two) and len(two) == 3, "Unknown graph class")
     valued = len(rows) - classes["no value"]
