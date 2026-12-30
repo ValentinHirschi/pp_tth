@@ -1,18 +1,51 @@
 {
   "schema": "pp-tth-progress-v1",
-  "updated_utc": "2026-12-30T02:15:18Z",
-  "overall": "One large part is still missing: two loops without a light-quark loop. The first complete number will be for quarks at 500 GeV, then gluons.",
+  "updated_utc": "2026-12-30T03:50:51Z",
+  "overall": "For quarks at 500 GeV, the two-loop part without a light-quark loop now has its first complete number. It is provisional and holds for one event. The same part for gluons is still missing and comes next.",
+  "result": {
+    "title": "First complete quark number without a light-quark loop",
+    "tag": "Provisional",
+    "text": [
+      "On 30 December at 03:33 UTC we added up and opened, once, the finite two-loop part without a light-quark loop for {process}, at one event at 500 GeV. It covers all powers of the number of colours, with zero, one or two closed top loops.",
+      "The number is provisional. It is one part of one channel at one event. It is not a cross section and we have not adopted it. The process is not finished. The same part for gluons is still missing.",
+      "The value is not shown here. It is with the project owner, who decides on its publication."
+    ],
+    "agreed": [
+      "The inputs and the rules were frozen before the number was opened.",
+      "All 24 pole sums agree with the prediction. The prediction was known, so this was no blind test.",
+      "At the finite order, 266 of 266 second values that were compared agree within the errors.",
+      "A second program, and a third one written separately, give the same sum from the same tables.",
+      "The estimated error is about fifty times below our working goal of {6e-10} GeV⁻²."
+    ],
+    "weak": [
+      "A line is one graph at one power of the number of colours. At the finite order, 364 of the 630 nonzero lines of the 477 graphs without a closed top loop, and 22 of the 205 lines of the 156 graphs with a closed top loop, were not compared with a second value in this run. For most of the 364 an older second value exists. It was not in the list the program used. That comparison is being prepared and can still find a mistake.",
+      "The errors are estimates without proof. For 39 of the 205 lines the paths of integration were not measured.",
+      "This is one event, not a cross section, and not adopted."
+    ],
+    "more": [
+      "72 lines have no visible pole, so no pole test protects them.",
+      "A wrong finite factor on the part with two closed top loops would be seen only by the test at the finite order.",
+      "The other two programs test the adding up, not the tables they read.",
+      "In one family, about 80 integrals in each of the two sets of sample points rest on relations between integrals and on older files. We learned this after the opening. We see no sign of an error. A direct test of their start values is under way."
+    ]
+  },
   "groups": [
     {
       "id": "quark-500",
       "title": "Quarks at 500 GeV",
       "scope": "Two loops, no light-quark loop",
-      "tag": "Next result"
+      "tag": "Provisional number"
     },
     {
       "id": "gluon-500",
       "title": "Gluons at 500 GeV",
       "scope": "Two loops, no light-quark loop",
+      "tag": "Next result"
+    },
+    {
+      "id": "gluon-checks",
+      "title": "Two checks of the gluon values",
+      "scope": "Single graphs and integrals, not a sum",
       "tag": ""
     },
     {
@@ -44,16 +77,16 @@
     {
       "id": "quark-entries",
       "group": "quark-500",
-      "name": "Entries without a closed quark loop",
+      "name": "First values of all 418 quark entries at 500 GeV",
       "unit": "entries",
       "total": 418,
-      "done": 402,
-      "running": 16,
-      "missing_text": "Every entry has a value. 16 are being calculated again with a better method.",
-      "expected_text": "these 16 about 04:30 UTC on 30 December, the first complete number between the evening of 30 December and 31 December.",
-      "state": "running",
+      "done": 418,
+      "running": 0,
+      "missing_text": "Every entry has a value.",
+      "expected_text": "",
+      "state": "done",
       "source": "List of quark entries at 500 GeV",
-      "updated_utc": "2026-12-30T02:15:18Z"
+      "updated_utc": "2026-12-30T03:42:47Z"
     },
     {
       "id": "quark-steps",
@@ -64,6 +97,10 @@
       "done": null,
       "running": null,
       "steps": [
+        {
+          "text": "All 418 entries without a closed quark loop have a value from the better method",
+          "state": "done"
+        },
         {
           "text": "Graphs with a closed top loop: 156 of 156 computed",
           "state": "done"
@@ -81,23 +118,27 @@
           "state": "done"
         },
         {
-          "text": "Adding everything up",
-          "state": "waiting"
+          "text": "Adding everything up (03:33 UTC, 30 December)",
+          "state": "done"
         },
         {
           "text": "Two independent tables of all values compared",
-          "state": "waiting"
+          "state": "done"
         },
         {
-          "text": "Opening the number",
+          "text": "Opening the number (03:33 UTC, 30 December)",
+          "state": "done"
+        },
+        {
+          "text": "Compare the remaining lines with the second values that already exist",
           "state": "waiting"
         }
       ],
-      "missing_text": "",
-      "expected_text": "",
-      "state": "running",
+      "missing_text": "The number is provisional. Its limits stand in the card above.",
+      "expected_text": "no date yet.",
+      "state": "waiting",
       "source": "Coordinator, 30 December",
-      "updated_utc": "2026-12-30T01:45:51Z"
+      "updated_utc": "2026-12-30T03:42:30Z"
     },
     {
       "id": "gluon-values",
@@ -105,27 +146,27 @@
       "name": "Graphs with a value",
       "unit": "graphs",
       "total": 3077,
-      "done": 2866,
+      "done": 2891,
       "running": 0,
-      "missing_text": "211 graphs have no value yet. In 76 others the value may be wrong and is being tested.",
-      "expected_text": "the first value for all graphs between the afternoon of 31 December and the morning of 1 January, for about 20 graphs perhaps later. Second calculations and the first finite number come after that. There is no date for the finite number.",
+      "missing_text": "186 graphs have no value yet. In 1 other the value may be wrong and is being tested.",
+      "expected_text": "the last graphs get their first value about 04:00 UTC on 1 January, a few perhaps later.",
       "state": "running",
-      "source": "Gluon graph table at 500 GeV, version 103",
-      "updated_utc": "2026-12-30T02:15:18Z"
+      "source": "Gluon graph table at 500 GeV, version 139",
+      "updated_utc": "2026-12-30T03:42:47Z"
     },
     {
       "id": "gluon-second",
       "group": "gluon-500",
       "name": "Nonzero values with a second calculation",
       "unit": "graphs",
-      "total": 2815,
-      "done": 2627,
+      "total": 2840,
+      "done": 2632,
       "running": 0,
-      "missing_text": "188 graphs still rest on one calculation. A second one uses another method or another setup. For 833 graphs both could share a mistake, and for 659 each of the two sets of sample points was calculated only once.",
+      "missing_text": "208 graphs still rest on one calculation. A second one uses another method or another setup. For 829 graphs both could share a mistake, and for 668 each of the two sets of sample points was calculated only once.",
       "expected_text": "no date yet.",
       "state": "running",
-      "source": "Gluon graph table at 500 GeV, version 103",
-      "updated_utc": "2026-12-30T02:15:18Z"
+      "source": "Gluon graph table at 500 GeV, version 139",
+      "updated_utc": "2026-12-30T03:42:47Z"
     },
     {
       "id": "gluon-poles",
@@ -153,11 +194,93 @@
           "state": "waiting"
         }
       ],
-      "missing_text": "Limits of the two PASS results of 30 December, at 500 and 693 GeV: poles only, nothing about the finite part, and no blind test, because the prediction was known. The two tests are not independent of each other, both programs read the same input values, and errors that cancel in the sum are not seen. Of the entries with new values, 283 of 350 at 500 GeV and 154 of 338 at 693 GeV had no usable test against an older value. We widened the limits for the errors and extended the list of entries after the sizes of the errors were known and before the new differences from the prediction were formed.",
+      "missing_text": "Limits of the two PASS results of 30 December, at 500 and 693 GeV: poles only, nothing about the finite part, and no blind test, because the prediction was known (the blind tests concern one light-quark loop). The two tests are not independent of each other, both programs read the same input values, and errors that cancel in the sum are not seen. Of the entries with new values, 283 of 350 at 500 GeV and 154 of 338 at 693 GeV had no usable test against an older value; 64 of the 154 were compared, but with a value calculated in the same way. We widened the limits for the errors and extended the list of entries after the sizes of the errors were known and before the new differences from the prediction were formed.",
       "expected_text": "",
       "state": "running",
       "source": "Coordinator, 30 December, and list of opened tests",
-      "updated_utc": "2026-12-30T02:15:00Z"
+      "updated_utc": "2026-12-30T03:42:30Z"
+    },
+    {
+      "id": "gluon-number",
+      "group": "gluon-500",
+      "name": "Steps to the first complete number",
+      "unit": "",
+      "total": null,
+      "done": null,
+      "running": null,
+      "steps": [
+        {
+          "text": "The number is defined, before anybody has seen it",
+          "state": "done"
+        },
+        {
+          "text": "First complete number: program ready in one of two versions",
+          "state": "running"
+        },
+        {
+          "text": "A value for every graph, and pole tests at every power",
+          "state": "waiting"
+        },
+        {
+          "text": "Opening the number",
+          "state": "waiting"
+        }
+      ],
+      "missing_text": "The second version of the program is being written separately.",
+      "expected_text": "on 1 or 2 January at the earliest, if nothing goes wrong.",
+      "state": "running",
+      "source": "State of 30 December",
+      "updated_utc": "2026-12-30T03:42:30Z"
+    },
+    {
+      "id": "gluon-released",
+      "group": "gluon-checks",
+      "name": "Comparison with graphs released earlier",
+      "unit": "",
+      "total": null,
+      "done": null,
+      "running": null,
+      "steps": [
+        {
+          "text": "1,257 single graphs compared, all agree",
+          "state": "done"
+        }
+      ],
+      "missing_text": "For 1,257 of the 2,866 graphs that had a value at the time we had already released a value at 500 GeV, in packages up to 14 December. All agree, for the poles and the finite order, in the sum of both colour orders at N = 3. The usual relative difference is {1e-18}, the largest {7e-8}. This compares single graphs, not a sum, and is not a result for the process.",
+      "expected_text": "",
+      "fold": [
+        "How the released values were made: 266 graphs use the published canonical integrals of arXiv:2312.08131 instead of our own, and 98 belong to packages that use AMFlow. For 540 the method is of the same kind as ours, with other programs. The other 353 are products and insertions, whose method we did not look up one by one. Eight graphs are exactly zero in both calculations.",
+        "This comparison tests only the sum of both colour orders at N = 3. We therefore checked the colour factors separately: a second, independent colour calculation agrees with every power of N and both colour orders of all graphs that had a value at the time, and for 22 graphs the released packages give the colour parts one by one and agree with ours.",
+        "The 693 GeV point is not tested. Old and new share the phase-space point, the definition of the graphs and the treatment of the external gluons. For 22 graphs the released value is coarse, so the test is weak. For 127 graphs the difference is larger than the stated errors, although it is at most {5e-17} of the value. The stated errors are too small there, which is a fault in the error statement and not in the value. The remaining 1,609 graphs have no released value that we could compare."
+      ],
+      "state": "done",
+      "source": "Comparison of 30 December",
+      "updated_utc": "2026-12-30T03:42:30Z"
+    },
+    {
+      "id": "gluon-files",
+      "group": "gluon-checks",
+      "name": "Test of the integral files",
+      "unit": "",
+      "total": null,
+      "done": null,
+      "running": null,
+      "steps": [
+        {
+          "text": "1,187 files at 500 GeV and 340 at 693 GeV tested, all tested values agree",
+          "state": "done"
+        }
+      ],
+      "missing_text": "A separate program tested the files with relations between integrals and with the same integral calculated in another graph or in another way. Not every integral can be reached like this. At 500 GeV 4,346 integrals are untested, at 693 GeV 3,242, and a few more are named below.",
+      "expected_text": "",
+      "fold": [
+        "Also untested are 369 interpolated entries of combined files at 500 GeV, and four further files at 693 GeV with 162 integrals each.",
+        "The 340 files at 693 GeV are those behind the pole test at the highest colour power. The same integral was compared at the first and the last value of ε only, not at those between.",
+        "An error common to all files, for example in a convention, would not be seen. How the integrals are put together into graphs is not tested here."
+      ],
+      "state": "done",
+      "source": "Test reports of 30 December",
+      "updated_utc": "2026-12-30T03:42:30Z"
     },
     {
       "id": "gluon-693",

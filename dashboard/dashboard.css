@@ -972,6 +972,14 @@ header>h1{margin:22px 0 4px}
 .card h3{font-size:22px;display:flex;align-items:center;flex-wrap:wrap;gap:6px 12px}
 .card h3 .tag{margin:0;font-size:14px;letter-spacing:0;font-weight:600;color:var(--link);border:1px solid var(--link);border-radius:20px;padding:3px 11px}
 .about{color:var(--sub);margin-top:3px}
+.process{white-space:nowrap}
+.result{height:auto;margin-top:16px;border-color:var(--link)}
+.result>p{margin-top:8px;max-width:95ch}
+.sides{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 34px;margin-top:14px}
+.sides h4{font-size:17px;margin-bottom:4px}
+.sides ul{list-style:disc;padding-left:19px}
+.sides li{padding:3px 0}
+.card details{margin-top:8px;font-size:15px}
 .piece{margin-top:16px}
 .piece h4{font-size:17px;margin-bottom:4px}
 .piece h4:has(+.steps){margin-bottom:7px}
@@ -1004,7 +1012,8 @@ header>h1{margin:22px 0 4px}
 .older>summary{font-size:17px;min-height:52px}
 .older>aside{margin:4px 0 20px}
 .older>section{padding-top:8px}
-@media screen and (max-width:900px){.cards{grid-template-columns:minmax(0,1fr)}}
+@media screen and (min-width:901px){#g-gluon-500{grid-row:span 2}.cards{grid-template-rows:auto 1fr}}
+@media screen and (max-width:900px){.cards,.sides{grid-template-columns:minmax(0,1fr)}}
 @media screen and (max-width:760px){
   header>h1{font-size:30px;margin-top:16px}
   #progress{padding-top:12px}

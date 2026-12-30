@@ -37,7 +37,7 @@ TERMS.update({name: f"<code>{name}</code>" for name in ("source_digits", "warm_d
                                                         "anchor", "quark-nl1", "--digits")})
 SCIENTIFIC = re.compile(r"[1-9](?:\.\d+)?e-\d+")
 FINAL = '<i>t</i> <i class="bar top" aria-label="antitop">t</i> <i>H</i>'
-TERMS.update(final=FINAL,
+TERMS.update(final=FINAL, process=f'<span class="process">{Q} → {FINAL}</span>',
              stt='<i>s</i><sub><i>t</i><i class="bar top" aria-label="antitop">t</i></sub>',
              mh="<i>m</i><sub>H</sub>")
 
@@ -736,7 +736,7 @@ def validate_gluon_poles(p):
                        "own size can underestimate"),
         "suspension": ("Result of 30 December, 01:41 UTC", "all four poles", "1,214 entries", "54 of them exactly zero",
                        "less than a hundred-thousandth of the allowed difference", "poles only", "nothing about the finite part",
-                       "500 GeV alone", "195 were not compared with their older value", "88 more", "other 67 agree within the errors", "same tables of values", "raised the limits for the errors to a third",
+                       "about 500 GeV only", "195 were not compared with their older value", "88 more", "other 67 agree within the errors", "same tables of values", "raised the limits for the errors to a third",
                        "after the sizes of the errors were known", "before the new difference", "extended the list of entries", "ten times the largest difference", "far above the limit",
                        "stated errors are larger, up to {1.4e-5}", "same lists of entries and the same prediction", "not these inputs apart",
                        "Errors that cancel in the sum are not seen", "suspended at both energies", "path checks",
@@ -886,7 +886,9 @@ def validate_finite(d):
         "sample": ("693 GeV", "24 of 142", "no accuracy"),
     })
     require_copy(d.get("finite_plan"), {
-        "scope": ("639 graphs", "No finite sum"),
+        "result": ("30 December, 03:33 UTC", "first complete finite number", "500 GeV", "provisional", "one event", "not a cross section",
+                   "not adopted", "value is not shown", "limits stand at the top", "older"),
+        "scope": ("State of 29 December", "639 graphs", "No finite sum"),
         "light": ("477 without closed quark loops",),
         "table": ("Two programs", "shared stored values", "658/674", "16 from 11 graphs"),
         "withdrawal": ("withdrew the sum of stated errors", "No replacement"),
@@ -2018,6 +2020,7 @@ def stored(d):
       </article>
       <article id="qq-finite">
       <h3>Quark finite part <span>No light loops · 500 GeV</span></h3>
+      <p><strong>{words(f["result"])}</strong></p>
       <p class="verdict">{words(f["scope"])}</p>
       <p><strong>{words(f["withdrawal"])}</strong></p>
       <p>{words(f["lines"])}</p>
@@ -2257,12 +2260,22 @@ STEPS = {"done": "Done", "running": "Running", "waiting": "Waiting"}
 ACCURACY = "Errors of unfinished parts are estimates from repeated calculations, not proven bounds."
 ITEM = {"id", "group", "name", "unit", "total", "done", "running", "missing_text", "expected_text",
         "state", "source", "updated_utc"}
+# The first complete number: what must always stand beside it. The value itself is not published.
+RESULT = {"text": ("one event at 500 GeV", "provisional", "one part of one channel", "not a cross section", "not adopted",
+                   "process is not finished", "gluons is still missing", "value is not shown", "project owner"),
+          "agreed": ("frozen before", "24 pole sums", "no blind test", "266 of 266", "same tables", "estimated error", "fifty times below"),
+          "weak": ("one graph at one power", "364 of the 630 nonzero lines", "22 of the 205 lines", "were not compared with a second value",
+                   "For most of the 364 an older second value exists", "not in the list the program used", "can still find a mistake",
+                   "estimates without proof", "39 of the 205", "not measured", "one event", "not a cross section", "not adopted"),
+          "more": ("72 lines", "no pole test protects", "two closed top loops", "only by the test at the finite order",
+                   "not the tables", "about 80 integrals", "after the opening", "under way")}
+
 
 
 def validate_items(p, now=None):
     """Check progress.json. Counts belong to bars, work without a fair count is a list of steps."""
     now = now or datetime.now(UTC)
-    require(set(p) == {"schema", "updated_utc", "overall", "groups", "items", "finished"}
+    require(set(p) == {"schema", "updated_utc", "overall", "result", "groups", "items", "finished"}
             and p["schema"] == "pp-tth-progress-v1", "Unknown progress file")
     for value in strings(p):
         require(not INTERNAL.search(value), "Internal name in the progress block")
@@ -2271,16 +2284,24 @@ def validate_items(p, now=None):
     require(updated <= now + timedelta(minutes=5), "Progress update in the future")
     require(isinstance(p["overall"], str) and p["overall"].strip(), "Give the overall state")
     require(p["finished"] and all(isinstance(x, str) and x.strip() for x in p["finished"]), "Name the finished pieces")
+    result = p["result"]
+    require(set(result) == {"title", "tag", *RESULT} and result["title"].strip() and result["tag"] == "Provisional",
+            "Check the fields of the first number")
+    for name, terms in RESULT.items():
+        require(isinstance(result[name], list) and all(isinstance(x, str) and x.strip() for x in result[name])
+                and all(term in " ".join(result[name]) for term in terms), f"Keep the limits of the first number: {name}")
     groups = [g["id"] for g in p["groups"]]
     require(len(set(groups)) == len(groups) and all(set(g) == {"id", "title", "scope", "tag"} for g in p["groups"]),
             "Check the progress groups")
     ids = [item["id"] for item in p["items"]]
     require(len(set(ids)) == len(ids) and {i["group"] for i in p["items"]} == set(groups), "Check the progress items")
     for item in p["items"]:
-        require(set(item) - {"steps"} == ITEM and item["state"] in STEPS, f"Check the fields of {item['id']}")
+        require(set(item) - {"steps", "fold"} == ITEM and item["state"] in STEPS, f"Check the fields of {item['id']}")
         require(all(isinstance(item[k], str) for k in ("name", "missing_text", "expected_text", "source"))
                 and item["name"].strip() and item["source"].strip(), f"Name and source needed for {item['id']}")
         require(instant(item["updated_utc"]) <= updated, f"{item['id']} is newer than the page")
+        require("fold" not in item or isinstance(item["fold"], list) and item["fold"]
+                and all(isinstance(x, str) and x.strip() for x in item["fold"]), f"Check the fold of {item['id']}")
         if "steps" in item:
             require(item["total"] is item["done"] is item["running"] is None and item["steps"]
                     and all(set(step) == {"text", "state"} and step["state"] in STEPS and step["text"].strip()
@@ -2300,6 +2321,8 @@ def progress_item(item):
         notes += f'<p>{words(item["missing_text"])}</p>'
     if item["expected_text"]:
         notes += f'<p class="when"><strong>Expected:</strong> {words(item["expected_text"])}</p>'
+    if "fold" in item:
+        notes += details("Method and limits", "".join(f"<p>{words(text)}</p>" for text in item["fold"]))
     # A card with nothing but steps needs no second heading.
     heading = f'<h4>{words(item["name"])}</h4>' if item["name"] != "Steps" else ""
     if "steps" in item:
@@ -2315,6 +2338,16 @@ def progress_item(item):
       <p class="amount"><span class="num">{amount}</span><strong>{100 * done // total}%</strong>{checking}</p>
       <div class="meter" role="progressbar" aria-label="{escape(item["name"])}" aria-valuemin="0" aria-valuemax="{total}" aria-valuenow="{done}" aria-valuetext="{escape(spoken)}"><span class="did" style="width:{100 * done / total:.2f}%"></span><span class="now" style="width:{100 * running / total:.2f}%"></span></div>
       {notes}</div>'''
+
+
+def result_card(r):
+    """The first complete number: what it is, what agreed and what is weak. Never its value."""
+    def points(name):
+        return "".join(f"<li>{words(text)}</li>" for text in r[name])
+    return f'''<article class="card result" id="first-number"><h3>{words(r["title"])}<span class="tag">{escape(r["tag"])}</span></h3>
+      {"".join(f"<p>{words(text)}</p>" for text in r["text"])}
+      <div class="sides"><div><h4>What agreed</h4><ul>{points("agreed")}</ul></div>
+      <div><h4>What is weak</h4><ul>{points("weak")}</ul>{details("More limits", f"<ul>{points('more')}</ul>")}</div></div></article>'''
 
 
 def progress_block(p):
@@ -2333,6 +2366,7 @@ def progress_block(p):
     <div class="overall"><h2>Progress</h2><p class="stamp">Updated <time id="as-of" datetime="{p["updated_utc"]}">{stamp.strftime("%d %b %Y · %H:%M UTC")}</time>
     <span id="stale" hidden>Over 36 hours old</span></p></div>
     <p class="lead">{words(p["overall"])}</p>
+    {result_card(p["result"])}
     <p class="legend-row" aria-hidden="true"><span><b class="did"></b>Done</span><span><b class="now"></b>Being computed or checked</span><span><b></b>Missing</span></p>
     <div class="cards">{cards}</div>
     <div class="ticks"><h3>Finished</h3><ul>{ticks}</ul></div>
@@ -2406,7 +2440,7 @@ def render(data, perf=None, now=None, progress=None):
     corrected = ""
     if data.get("corrected_utc"):
         when = instant(data["corrected_utc"])
-        corrected = (f' The results of the {TERMS["N5"]} gluon pole test are of 30 Dec 2026, 01:41 UTC (500 GeV) and 02:11 UTC (693 GeV). '
+        corrected = (f' The first complete quark number is of 30 Dec 2026, 03:33 UTC. The results of the {TERMS["N5"]} gluon pole test are of 30 Dec 2026, 01:41 UTC (500 GeV) and 02:11 UTC (693 GeV). '
                      f'The text about them was changed on <time datetime="{data["corrected_utc"]}">'
                      f'{when.strftime("%d %b %Y · %H:%M UTC")}</time>.')
     return f'''<!doctype html>

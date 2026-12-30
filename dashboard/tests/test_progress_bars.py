@@ -96,7 +96,7 @@ class Progress(unittest.TestCase):
     def test_highest_power_pole_test_is_shown_with_its_limits(self):
         poles = self.item("gluon-poles")
         self.assertIn(dict(text="No closed top loop, highest power: PASS on 30 December, all four poles", state="done"), poles["steps"])
-        for term in ("500 and 693 GeV", "poles only", "nothing about the finite part", "no blind test", "not independent of each other", "same input values",
+        for term in ("500 and 693 GeV", "poles only", "nothing about the finite part", "no blind test", "blind tests concern one light-quark loop", "64 of the 154 were compared", "calculated in the same way", "not independent of each other", "same input values",
                      "errors that cancel in the sum are not seen", "283 of 350", "154 of 338", "widened the limits",
                      "after the sizes of the errors were known", "before the new differences"):
             self.assertIn(term, poles["missing_text"])
@@ -104,6 +104,44 @@ class Progress(unittest.TestCase):
         self.assertTrue(any("693" in g["title"] and g["id"] == "gluon-693" for g in self.page["groups"]))
         self.assertIn(dict(text="Pole test without a closed top loop, highest colour power: PASS on 30 December, all four poles", state="done"), self.item("gluon-693")["steps"])
         self.assertIn("poles only", self.item("gluon-693")["missing_text"])
+
+    def test_first_number_stands_with_its_limits_and_without_its_value(self):
+        card = self.block.split('id="first-number"')[1].split("</article>")[0]
+        visible, fold = card.split("<details", 1)
+        for name, where in (("text", visible), ("agreed", visible), ("weak", visible), ("more", fold)):
+            for text in self.page["result"][name]:
+                self.assertIn(build.words(text), where)
+            for term in build.RESULT[name]:
+                page = deepcopy(self.page)
+                page["result"][name] = [text.replace(term, "") for text in page["result"][name]]
+                with self.subTest(term=term), self.assertRaises(ValueError):
+                    build.validate_items(page)
+        self.assertNotRegex(card, "have no second value|none that is usable")
+        self.assertEqual(self.item("quark-steps")["steps"][-1],
+                         dict(text="Compare the remaining lines with the second values that already exist", state="waiting"))
+        self.assertLess(self.block.index("not a cross section"), self.block.index('class="cards"'))
+        # Numbers in powers of ten: the working goal is the only one, so no value or size of the sum is given.
+        self.assertEqual(re.findall(r"\{[^{}]*\d[^{}]*\}", json.dumps(self.page["result"])), ["{6e-10}"])
+        for word in ("sign", "positive", "negative", "Re ", "Im "):
+            self.assertNotRegex(json.dumps(self.page["result"]).replace("no sign of an error", ""), rf"\b{word}")
+
+    def test_gluon_comparisons_keep_their_limits(self):
+        for name, shown, folded in (
+                ("gluon-released", ("1,257 of the 2,866", "single graphs, not a sum", "not a result for the process"),
+                 ("266 graphs", "98 belong", "540", "353", "only the sum of both colour orders", "22 graphs", "127 graphs", "693 GeV point is not tested", "1,609")),
+                ("gluon-files", ("Not every integral can be reached", "4,346", "3,242"), ("369", "162 integrals each", "highest colour power", "common to all files"))):
+            item = self.item(name)
+            for term in shown:
+                self.assertIn(term, item["missing_text"])
+            for term in folded:
+                self.assertIn(term, " ".join(item["fold"]))
+            piece = self.block.split(f'id="p-{name}"')[1]
+            for text in item["fold"]:
+                self.assertIn(build.words(text), piece.split("<details")[1].split("</details>")[0])
+        page = deepcopy(self.page)
+        self.item("gluon-files", page)["fold"] = []
+        with self.assertRaises(ValueError):
+            build.validate_items(page)
 
     def test_public_language(self):
         text = unescape(re.sub(r"<[^>]*>", " ", self.block))
@@ -116,12 +154,16 @@ class Progress(unittest.TestCase):
                 build.validate_items(page)
 
     def test_bad_items_are_refused(self):
+        good = dict(total=418, done=338, running=36, state="running", expected_text="later")
+        page = deepcopy(self.page)
+        self.item("quark-entries", page).update(good)
+        build.validate_items(page)
         for changes in (dict(running=81), dict(done=-1), dict(done=True), dict(total=0), dict(state="done"), dict(state="open"),
                         dict(unit=""), dict(missing_text=""), dict(expected_text=""), dict(group="other"),
                         dict(source=""), dict(updated_utc="2999-01-01T00:00:00Z"), dict(extra=1)):
             page = deepcopy(self.page)
             item = self.item("quark-entries", page)
-            item.update(dict(total=418, done=338, running=36), **changes)
+            item.update(good, **changes)
             with self.subTest(changes=changes), self.assertRaises(ValueError):
                 build.validate_items(page)
         for changes in (dict(done=1), dict(steps=[]), dict(steps=[dict(text="x", state="failed")])):
@@ -189,7 +231,9 @@ class Progress(unittest.TestCase):
             (d / "CLASS11-x.tsv").write_text(GLUONS)
             (d / "s.json").write_text(json.dumps(sources))
             target = d / "progress.json"
-            before = json.dumps(self.page)
+            start = deepcopy(self.page)
+            self.item("quark-entries", start)["expected_text"] = "later"
+            before = json.dumps(start)
             target.write_text(before)
             with mock.patch.object(progress, "FILE", target), redirect_stdout(io.StringIO()):
                 with mock.patch.object(sys, "argv", ["progress.py", "--sources", str(d / "s.json")]), self.assertRaises(SystemExit):

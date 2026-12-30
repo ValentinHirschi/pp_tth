@@ -70,7 +70,7 @@ def gluons(sources):
         "gluon-values": dict(
             total=len(rows), done=valued, running=0, source=source,
             missing_text=f"{classes['no value']:,} graphs have no value yet{easy}. "
-                         f"In {doubt:,} others the value may be wrong and is being tested."),
+                         f"In {doubt:,} other{'' if doubt == 1 else 's'} the value may be wrong and is being tested."),
         "gluon-second": dict(
             total=nonzero, done=sum(two.values()), running=0, source=source,
             missing_text=f"{nonzero - sum(two.values()):,} graphs still rest on one calculation. "
