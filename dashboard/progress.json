@@ -1,6 +1,6 @@
 {
   "schema": "pp-tth-progress-v1",
-  "updated_utc": "2026-12-30T00:42:10Z",
+  "updated_utc": "2026-12-30T00:45:44Z",
   "overall": "One large part is still missing: two loops without a light-quark loop. The first complete number will be for quarks at 500 GeV, then gluons.",
   "groups": [
     {
@@ -47,13 +47,13 @@
       "name": "Entries without a closed quark loop",
       "unit": "entries",
       "total": 418,
-      "done": 338,
-      "running": 36,
-      "missing_text": "44 entries have no finished value. 36 more have one that is being checked. Some error estimates are being checked again.",
+      "done": 398,
+      "running": 20,
+      "missing_text": "Every entry has a value. 16 are being calculated again with a better method, 4 are in the last check.",
       "expected_text": "first complete number between the evening of 30 December and 31 December.",
       "state": "running",
-      "source": "Quark entry table at 500 GeV",
-      "updated_utc": "2026-12-30T00:42:10Z"
+      "source": "List of quark entries at 500 GeV",
+      "updated_utc": "2026-12-30T00:45:44Z"
     },
     {
       "id": "quark-steps",
@@ -70,7 +70,11 @@
         },
         {
           "text": "Error estimates of these 156, measured again",
-          "state": "running"
+          "state": "done"
+        },
+        {
+          "text": "Signs of the last six untested graphs checked with a separate program",
+          "state": "done"
         },
         {
           "text": "Final program, being corrected until about 06:00 UTC on 30 December",
@@ -78,6 +82,10 @@
         },
         {
           "text": "Adding everything up",
+          "state": "waiting"
+        },
+        {
+          "text": "Two independent tables of all values compared",
           "state": "waiting"
         },
         {
@@ -89,7 +97,7 @@
       "expected_text": "",
       "state": "running",
       "source": "Coordinator, 30 December",
-      "updated_utc": "2026-12-30T00:28:00Z"
+      "updated_utc": "2026-12-30T00:43:00Z"
     },
     {
       "id": "gluon-values",
@@ -99,11 +107,11 @@
       "total": 3077,
       "done": 2690,
       "running": 0,
-      "missing_text": "387 graphs have no value yet. In 123 others the value may be wrong and is being replaced.",
+      "missing_text": "387 graphs have no value yet; 56 of them can probably be completed from finished calculations. In 123 others the value may be wrong and is being tested.",
       "expected_text": "all graph values on 3 to 4 January, the first finite number after that.",
       "state": "running",
       "source": "Gluon graph table at 500 GeV, version 78",
-      "updated_utc": "2026-12-30T00:42:10Z"
+      "updated_utc": "2026-12-30T00:45:44Z"
     },
     {
       "id": "gluon-second",
@@ -117,7 +125,7 @@
       "expected_text": "no date yet.",
       "state": "running",
       "source": "Gluon graph table at 500 GeV, version 78",
-      "updated_utc": "2026-12-30T00:42:10Z"
+      "updated_utc": "2026-12-30T00:45:44Z"
     },
     {
       "id": "gluon-poles",
@@ -245,7 +253,7 @@
       "running": null,
       "steps": [
         {
-          "text": "Fast transport of integrals merged in GammaLoop",
+          "text": "Fast transport of integrals merged in RustFlow (29 December)",
           "state": "done"
         },
         {
@@ -257,7 +265,7 @@
       "expected_text": "no date yet.",
       "state": "running",
       "source": "Coordinator, 30 December",
-      "updated_utc": "2026-12-30T00:28:00Z"
+      "updated_utc": "2026-12-30T00:43:00Z"
     }
   ],
   "finished": [

@@ -1,13 +1,13 @@
 """Refresh progress.json from the campaign tables. See README.md, "Progress bars".
 
-    python3 -B progress.py --sources SOURCES.json [--checking N] [--allow-lower]
+    python3 -B progress.py --sources SOURCES.json [--allow-lower]
 
 SOURCES.json stays outside the repository because it holds local paths:
 
     {"gluons": "path/to/CLASS*-N3-P500.tsv",      graph table, the highest version is used
-     "quarks": "path/to/LINES-v13i.tsv",          entries with a value and an error estimate
-     "quarks_open": "path/to/LINES-WITHOUT-ERROR-v13i.tsv",
-     "checking": 36}                              open quark entries whose value is being checked
+     "completable": 56,                            graphs without a value that finished calculations may complete
+     "quarks": "path/to/QUARK-LINES-500-v*.tsv",   list of quark entries, the highest version is used
+     "finished_since": 12}                         last checks finished after that list was written, 0 for a new list
 
 Only names and classes are read from the tables, never a value. All other text in
 progress.json (steps, expected dates, overall state, finished pieces) is edited there by hand.
@@ -27,9 +27,11 @@ FILE = Path(__file__).resolve().parent / "progress.json"
 
 
 def newest(pattern):
-    """The file with the highest version number in its name."""
+    """The file with the highest version number, where the pattern has its star."""
+    start = len(Path(pattern).name.split("*")[0])
+
     def version(path):
-        found = re.search(r"\d+", Path(path).name)
+        found = re.match(r"\d+", Path(path).name[start:])
         return int(found[0]) if found else -1
     paths = glob(pattern)
     build.require(paths, "A source table is missing")
@@ -60,11 +62,14 @@ def gluons(sources):
     halves = sum(n for name, n in two.items() if name.startswith("two placements"))
     source = f"Gluon graph table at 500 GeV, version {re.search(r'[0-9]+', Path(path).name)[0]}"
     nonzero = valued - classes["zero"]
+    ready = sources["completable"]
+    build.require(build.count(ready) and ready <= classes["no value"], "More graphs to complete than missing")
+    easy = f"; {ready:,} of them can probably be completed from finished calculations" if ready else ""
     return {
         "gluon-values": dict(
             total=len(rows), done=valued, running=0, source=source,
-            missing_text=f"{classes['no value']:,} graphs have no value yet. "
-                         f"In {doubt:,} others the value may be wrong and is being replaced."),
+            missing_text=f"{classes['no value']:,} graphs have no value yet{easy}. "
+                         f"In {doubt:,} others the value may be wrong and is being tested."),
         "gluon-second": dict(
             total=nonzero, done=sum(two.values()), running=0, source=source,
             missing_text=f"{nonzero - sum(two.values()):,} graphs still rest on one calculation. "
@@ -74,15 +79,20 @@ def gluons(sources):
 
 
 def quarks(sources):
-    done, open_ = (table(sources[key], "line") for key in ("quarks", "quarks_open"))
-    build.require(len(set(done + open_)) == len(done) + len(open_), "A quark entry appears twice")
-    running = sources["checking"]
-    build.require(build.count(running) and running <= len(open_), "More quark entries being checked than open")
-    rest = len(open_) - running
-    return {"quark-entries": dict(
-        total=len(done) + len(open_), done=len(done), running=running, source="Quark entry table at 500 GeV",
-        missing_text=f"{rest:,} entries have no finished value. {running:,} more have one that is being checked."
-                     " Some error estimates are being checked again.")}
+    path = newest(sources["quarks"])
+    rows = table(path, "graph", "power", "state")
+    build.require(len({row[:2] for row in rows}) == len(rows), "A quark entry appears twice")
+    states = Counter(state for _, _, state in rows)
+    again = states["older carried value only"]
+    last = states["value exists, seal pending"] - sources["finished_since"]
+    build.require(build.count(sources["finished_since"]) and last >= 0, "More quark checks finished than pending")
+    done, running = states["value"] + sources["finished_since"], again + last
+    missing = len(rows) - done - running
+    text = f"{missing:,} entries have no value yet." if missing else "Every entry has a value."
+    if running:
+        text += f" {again:,} are being calculated again with a better method, {last:,} are in the last check."
+    return {"quark-entries": dict(total=len(rows), done=done, running=running, missing_text=text,
+                                  source="List of quark entries at 500 GeV")}
 
 
 def refresh(page, counts, now, allow_lower=False):
@@ -104,14 +114,11 @@ def refresh(page, counts, now, allow_lower=False):
 def main():
     parser = argparse.ArgumentParser(description="Refresh progress.json from the campaign tables.")
     parser.add_argument("--sources", type=Path, required=True, help="JSON file with the local table paths")
-    parser.add_argument("--checking", type=int, help="open quark entries being checked, in place of the number in SOURCES")
     parser.add_argument("--allow-lower", action="store_true", help="accept a count that falls")
     args = parser.parse_args()
     now = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     try:
         sources = json.loads(args.sources.read_text(encoding="utf-8"))
-        if args.checking is not None:
-            sources["checking"] = args.checking
         page = refresh(json.loads(FILE.read_text(encoding="utf-8")), {**quarks(sources), **gluons(sources)},
                        now, args.allow_lower)
     except (KeyError, ValueError, TypeError) as exc:

@@ -144,17 +144,29 @@ class Progress(unittest.TestCase):
             d = Path(folder)
             (d / "CLASS9-x.tsv").write_text("wrong\n")
             (d / "CLASS10-x.tsv").write_text(GLUONS)
-            (d / "q.tsv").write_text("line\tsize\nA\t1\nB\t2\n")
-            (d / "o.tsv").write_text("line\tchart\nC\tx\nD\tx\n")
-            sources = dict(gluons=str(d / "CLASS*-x.tsv"), quarks=str(d / "q.tsv"), quarks_open=str(d / "o.tsv"), checking=1)
+            states = ("value", "value", "value exists, seal pending", "value exists, seal pending", "older carried value only")
+            quarks = "graph\tpower\tstate\n" + "".join(f"A\t{k}\t{state}\n" for k, state in enumerate(states))
+            (d / "Q-500-v9.tsv").write_text("wrong\n")
+            (d / "Q-500-v10.tsv").write_text(quarks)
+            sources = dict(gluons=str(d / "CLASS*-x.tsv"), completable=1, quarks=str(d / "Q-500-v*.tsv"), finished_since=1)
             g = progress.gluons(sources)
             self.assertEqual([(g[k]["done"], g[k]["total"]) for k in ("gluon-values", "gluon-second")], [(6, 7), (3, 5)])
+            self.assertIn("no value yet; 1 of them", g["gluon-values"]["missing_text"])
             self.assertIn("In 1 others", g["gluon-values"]["missing_text"])
+            self.assertNotIn("of them", progress.gluons(dict(sources, completable=0))["gluon-values"]["missing_text"])
+            with self.assertRaises(ValueError):
+                progress.gluons(dict(sources, completable=2))
             self.assertIn("version 10", g["gluon-values"]["source"])
             q = progress.quarks(sources)["quark-entries"]
-            self.assertEqual((q["done"], q["running"], q["total"]), (2, 1, 4))
+            self.assertEqual((q["done"], q["running"], q["total"]), (3, 2, 5))
+            self.assertEqual(q["missing_text"], "Every entry has a value. 1 are being calculated again with a better method, "
+                                                "1 are in the last check.")
             with self.assertRaises(ValueError):
-                progress.quarks(dict(sources, checking=3))
+                progress.quarks(dict(sources, finished_since=3))
+            (d / "Q-500-v11.tsv").write_text(quarks + "B\t0\tnothing\n")
+            q = progress.quarks(sources)["quark-entries"]
+            self.assertEqual((q["done"], q["running"], q["total"]), (3, 2, 6))
+            self.assertIn("1 entries have no value yet.", q["missing_text"])
             (d / "CLASS11-x.tsv").write_text(GLUONS.replace("1a two", "2z two"))
             with self.assertRaisesRegex(ValueError, "Unknown graph class"):
                 progress.gluons(sources)
