@@ -2269,6 +2269,7 @@ ITEM = {"id", "group", "name", "unit", "total", "done", "running", "missing_text
 RESULT = {"text": ("one event at 500 GeV", "provisional", "one part of one channel", "not a cross section", "not adopted",
                    "process is not finished", "gluons is still missing", "value is not shown", "project owner",
                    "after renormalisation and infrared subtraction in the minimal scheme"),
+          "short": ("Weak points", "89 of the 630 lines", "share older parts of two programs", "estimates without proof"),
           "agreed": ("frozen before", "24 pole sums", "no blind test", "one graph at one power", "For 541 of the 630 nonzero lines the finite part agrees within the errors with a second value that was calculated separately", "477 graphs without a closed top loop",
                      "248 when the number was opened", "229 and 64 in two comparisons made afterwards", "No comparison at the finite order disagreed",
                      "Correction, 30 December", "553 lines", "For 18 of these that was wrong", "for most of the others it was checked only afterwards or not one by one", "about 04:30 UTC", "386 lines (364 and 22)", "all four poles", "absolute size", "same tables"),
@@ -2280,12 +2281,47 @@ RESULT = {"text": ("one event at 500 GeV", "provisional", "one part of one chann
           "more": ("72 lines", "no pole test protects", "may be too small", "two closed top loops", "only by the test at the finite order",
                    "not the tables", "about 80 integrals", "after the opening", "all 366", "weakest to 9 digits", "rest, on the way from the start to the event, on relations")}
 
+# The overview at the top: one row for each open piece, before every other text.
+OVERVIEW = {"done": "Done", "provisional": "Provisional", "running": "Running", "waiting": "Waiting",
+            "problem": "Open problem", "none": "Not started"}
+
+
+def overview_count(p, bar):
+    """The count behind a bar of the overview. A bar names an item, a list of steps or its own two numbers."""
+    items = {item["id"]: item for item in p["items"]}
+    if set(bar) == {"item"}:
+        item = items[bar["item"]]
+        return item["done"], item["total"]
+    if set(bar) == {"steps"}:
+        steps = items[bar["steps"]]["steps"]
+        return sum(step["state"] == "done" for step in steps), len(steps)
+    require(set(bar) == {"done", "total"}, "Check the bars of the overview")
+    return bar["done"], bar["total"]
+
+
+def validate_overview(p):
+    view = p["overview"]
+    require(set(view) == {"rows", "limit"} and "not the way to a cross section" in view["limit"] and view["rows"], "Keep the limit of the overview")
+    places = {"first-number", *(f"g-{g['id']}" for g in p["groups"]), *(f"p-{i['id']}" for i in p["items"])}
+    for row in view["rows"]:
+        require(set(row) == {"name", "link", "state", "bar", "text", "next"} and row["state"] in OVERVIEW and row["link"] in places
+                and all(row[k].strip() for k in ("name", "text", "next")), "Check the rows of the overview")
+        if row["bar"] is None:
+            continue
+        require(row["state"] not in ("problem", "none"), "No bar for an open problem or for work that has not started")
+        done, total = overview_count(p, row["bar"])
+        require(count(done) and count(total) and done <= total and total and (row["state"] == "done") <= (done == total), "A bar of the overview does not add up")
+        if "total" in row["bar"]:
+            require(f"For {done} of the {total} nonzero lines" in " ".join(p["result"]["agreed"]), "The overview and the first number differ")
+    light = [row for row in view["rows"] if row["link"] == "g-gluon-light"]
+    require(len(light) == 1 and light[0]["state"] == "problem" and "first blind test FAILED, second INCOMPLETE" in light[0]["text"],
+            "The overview must show the open blind tests")
 
 
 def validate_items(p, now=None):
     """Check progress.json. Counts belong to bars, work without a fair count is a list of steps."""
     now = now or datetime.now(UTC)
-    require(set(p) == {"schema", "updated_utc", "overall", "result", "groups", "items", "finished"}
+    require(set(p) == {"schema", "updated_utc", "overview", "overall", "result", "groups", "items", "finished"}
             and p["schema"] == "pp-tth-progress-v1", "Unknown progress file")
     for value in strings(p):
         require(not INTERNAL.search(value), "Internal name in the progress block")
@@ -2314,7 +2350,7 @@ def validate_items(p, now=None):
                 and all(isinstance(x, str) and x.strip() for x in item["fold"]), f"Check the fold of {item['id']}")
         if "forecast" in item:
             f = item["forecast"]
-            require("steps" not in item and set(f) == {"title", "total", "now", "rows"} and "Forecast" in f["title"] and count(f["total"]) and f["total"]
+            require("steps" not in item and set(f) == {"title", "total", "now", "rows", "note"} and "Forecast" in f["title"] and "delays are not included" in f["note"] and count(f["total"]) and f["total"]
                     and f["rows"] and all(len(row) == 2 and row[0].strip() and count(row[1]) for row in [f["now"], *f["rows"]]), f"Check the forecast of {item['id']}")
             numbers = [n for _, n in [f["now"], *f["rows"]]]
             require(numbers == sorted(numbers) and numbers[-1] == f["total"], f"The forecast of {item['id']} does not add up")
@@ -2329,6 +2365,7 @@ def validate_items(p, now=None):
                     f"Check unit and state of {item['id']}")
             require(item["state"] == "done" or item["missing_text"].strip() and item["expected_text"].strip(),
                     f"Say what is missing and when {item['id']} is expected")
+    validate_overview(p)
 
 
 def progress_item(item):
@@ -2343,7 +2380,7 @@ def progress_item(item):
                        f'<td aria-hidden="true"><b{" class=did" if k == 0 else ""} style="width:{100 * n / f["total"]:.1f}%"></b></td></tr>'
                        for k, (when, n) in enumerate([f["now"], *f["rows"]]))
         notes += (f'<table class="forecast"><caption>{words(f["title"])}</caption><thead><tr><th scope="col">By (UTC)</th>'
-                  f'<th scope="col">First values</th><td aria-hidden="true"></td></tr></thead><tbody>{rows}</tbody></table>')
+                  f'<th scope="col">First values</th><td aria-hidden="true"></td></tr></thead><tbody>{rows}</tbody></table><p>{words(f["note"])}</p>')
     if "fold" in item:
         notes += details("Method and limits", "".join(f"<p>{words(text)}</p>" for text in item["fold"]))
     # A card with nothing but steps needs no second heading.
@@ -2367,10 +2404,30 @@ def result_card(r):
     """The first complete number: what it is, what agreed and what is weak. Never its value."""
     def points(name):
         return "".join(f"<li>{words(text)}</li>" for text in r[name])
+    sides = (f'<div class="sides"><div><h4>What agreed</h4><ul>{points("agreed")}</ul></div>'
+             f'<div><h4>What is weak</h4><ul>{points("weak")}</ul><h4>More limits</h4><ul>{points("more")}</ul></div></div>')
     return f'''<article class="card result" id="first-number"><h3>{words(r["title"])}<span class="tag">{escape(r["tag"])}</span></h3>
       {"".join(f"<p>{words(text)}</p>" for text in r["text"])}
-      <div class="sides"><div><h4>What agreed</h4><ul>{points("agreed")}</ul></div>
-      <div><h4>What is weak</h4><ul>{points("weak")}</ul>{details("More limits", f"<ul>{points('more')}</ul>")}</div></div></article>'''
+      {"".join(f"<p>{words(text)}</p>" for text in r["short"])}
+      {details("What agreed, what is weak, and the correction of 04:30 UTC", sides)}</article>'''
+
+
+def overview_block(p):
+    """One row for each open piece: name, word of state, bar with its number, next date."""
+    rows = ""
+    for row in p["overview"]["rows"]:
+        text, share, bar = words(row["text"]), "", ""
+        if row["bar"] is not None:
+            done, total = overview_count(p, row["bar"])
+            amount = f"{done:,} of {total:,} {row['text']}"
+            text, share = words(amount), f"<strong>{100 * done // total}%</strong>"
+            bar = (f'<div class="meter" role="progressbar" aria-label="{escape(row["name"])}" aria-valuemin="0" aria-valuemax="{total}" '
+                   f'aria-valuenow="{done}" aria-valuetext="{escape(amount)}"><span class="did" style="width:{100 * done / total:.2f}%"></span></div>')
+        elif row["state"] != "none":
+            bar = '<div class="meter empty" aria-hidden="true"></div>'
+        rows += (f'<li class="{row["state"]}"><div class="what"><a href="#{row["link"]}">{words(row["name"])}</a><b>{OVERVIEW[row["state"]]}</b></div>'
+                 f'<div class="much">{bar}<p>{text}{share}</p></div><p class="next">{words(row["next"])}</p></li>')
+    return f'<div class="overview"><ul>{rows}</ul><p>{words(p["overview"]["limit"])}</p></div>'
 
 
 def progress_block(p):
@@ -2388,6 +2445,7 @@ def progress_block(p):
     return f'''<section id="progress">
     <div class="overall"><h2>Progress</h2><p class="stamp">Updated <time id="as-of" datetime="{p["updated_utc"]}">{stamp.strftime("%d %b %Y · %H:%M UTC")}</time>
     <span id="stale" hidden>Over 36 hours old</span></p></div>
+    {overview_block(p)}
     <p class="lead">{words(p["overall"])}</p>
     {result_card(p["result"])}
     <p class="legend-row" aria-hidden="true"><span><b class="did"></b>Done</span><span><b class="now"></b>Being computed or checked</span><span><b></b>Missing</span></p>

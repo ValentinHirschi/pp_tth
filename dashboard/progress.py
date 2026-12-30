@@ -77,13 +77,13 @@ def gluons(sources):
             missing_text=(f"{classes['no value']:,} graphs have no value yet{easy}. "
                          + (f"Of these, {waiting:,} {'is' if waiting == 1 else 'are'} set aside: a test failed and a direct calculation is needed. " if waiting else "")
                          + (f"In {doubt:,} other{'' if doubt == 1 else 's'} the value may be wrong and is being tested. " if doubt else "")
-                         + ("" if doubt else "None is set aside because its value may be wrong.")).strip()),
+                         + ("" if doubt else "No graph with a value is set aside because the value may be wrong.")).strip()),
         "gluon-second": dict(
             total=nonzero, done=sum(two.values()), running=0, source=source,
             missing_text=f"{single - apart:,} graphs still rest on one calculation{aside}. "
                          f"A second one uses another method or another setup. For {shared:,} graphs both could share a mistake, "
                          f"and for {halves:,} each of the two sets of sample points was calculated only once. "
-                         "Some second calculations only repeat the first with more digits. The count stands below."),
+                         "Some second calculations only repeat the first with more digits. For the count see “Method and limits”."),
     }
 
 

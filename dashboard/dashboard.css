@@ -962,6 +962,21 @@ header>h1{margin:22px 0 4px}
 .overall h2{margin:0}
 .overall .stamp{font-size:15px}
 .lead{font-size:18px;line-height:1.45;color:var(--ink);margin-top:8px;max-width:80ch}
+.overview{margin-top:10px}
+.overview ul{border:1px solid var(--edge);border-radius:14px;padding:4px 18px}
+.overview li{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1.35fr) minmax(0,1.25fr);gap:2px 28px;padding:11px 0;align-items:start;font-size:15px;line-height:1.35}
+.overview li+li{border-top:1px solid var(--grid)}
+.overview .what{display:flex;flex-direction:column;gap:1px 12px}
+.overview .what a{font-size:16px}
+.overview .what b{font-weight:600;color:var(--sub);white-space:nowrap}
+.overview :is(.running,.provisional) .what b{color:var(--link)}
+.overview .problem .what b,.overview .problem .much p{color:var(--warm)}
+.overview .meter{height:14px;margin:3px 0 4px}
+.overview .empty{background:none;box-shadow:none;border:1px dashed var(--sub)}
+.overview .problem .empty{border:1px solid var(--warm);background:repeating-linear-gradient(135deg,var(--now) 0 3px,transparent 3px 9px)}
+.overview .much p{display:flex;justify-content:space-between;gap:12px;color:var(--ink)}
+.overview .much strong{font-variant-numeric:tabular-nums}
+.overview>p{margin-top:8px;font-size:15px;color:var(--sub);max-width:none}
 .legend-row{display:flex;flex-wrap:wrap;gap:6px 22px;font-size:15px;margin-top:14px;max-width:none}
 .legend-row span{display:flex;align-items:center;gap:8px}
 .legend-row b{width:26px;height:13px;border-radius:3px;border:1px solid var(--sub);background:var(--grid)}
@@ -999,6 +1014,7 @@ header>h1{margin:22px 0 4px}
 .forecast td:last-child{width:40%;padding-right:0}
 .forecast b{display:block;height:9px;border-radius:3px;background:repeating-linear-gradient(135deg,var(--sub) 0 2px,transparent 2px 5px);box-shadow:inset 0 0 0 1px var(--sub)}
 .forecast .did{background:var(--did);box-shadow:none}
+.forecast+p{margin-top:4px}
 .steps li{display:grid;grid-template-columns:16px 66px 1fr;gap:9px;align-items:start;padding:4px 0}
 .steps b{width:14px;height:14px;margin-top:5px;border:2px solid var(--sub);border-radius:50%;position:relative}
 .steps .label{color:var(--sub);font-weight:560}
@@ -1026,6 +1042,10 @@ header>h1{margin:22px 0 4px}
   header>h1{font-size:30px;margin-top:16px}
   #progress{padding-top:12px}
   .lead{font-size:17px}
+  .overview ul{padding:0 13px}
+  .overview li{grid-template-columns:minmax(0,1fr);gap:1px;padding:8px 0}
+  .overview .what{flex-direction:row;align-items:baseline;justify-content:space-between}
+  .overview .what a{font-size:15px}
   .card{padding:15px 15px 17px}
   .ticks{display:block}
   .checking{grid-area:2/1/auto/4}
