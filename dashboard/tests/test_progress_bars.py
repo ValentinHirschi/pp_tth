@@ -116,14 +116,16 @@ class Progress(unittest.TestCase):
                 page["result"][name] = [text.replace(term, "") for text in page["result"][name]]
                 with self.subTest(term=term), self.assertRaises(ValueError):
                     build.validate_items(page)
-        self.assertNotRegex(card, "have no second value|none that is usable|[Tt]wo independent tables|364 of the 630|135 ")
+        self.assertNotRegex(card, "have no second value|none that is usable|[Tt]wo independent tables|364 of the 630|135 |77 of the 630|553 of the 630|under way")
         self.assertNotIn("estimated error", " ".join(self.page["result"]["agreed"]))
-        self.assertEqual(266 + 229 + 58, 553)
-        self.assertEqual(553 + 26 + 51, 630)
-        self.assertIn(dict(text="Table of the values made twice from the files, by two people: the same in all 678 lines", state="done"),
+        self.assertEqual(248 + 229 + 64, 541)
+        self.assertEqual(110 + 75 + 137 + 219, 541)
+        self.assertEqual(541 - 6 + 18, 553)
+        self.assertEqual(541 + 20 + 51 + 18, 630)
+        self.assertIn(dict(text="Table of the first values put together twice, separately: the same in all 678 lines", state="done"),
                       self.item("quark-steps")["steps"])
         self.assertEqual(self.item("quark-steps")["steps"][-1],
-                         dict(text="Better second values for the 77 lines where the present ones do not count", state="waiting"))
+                         dict(text="Better second values for the 89 lines where the present ones do not count", state="waiting"))
         self.assertLess(self.block.index("not a cross section"), self.block.index('class="cards"'))
         # Numbers in powers of ten: the working goal is the only one, so no value or size of the sum is given.
         self.assertEqual(re.findall(r"\{[^{}]*\d[^{}]*\}", json.dumps(self.page["result"])), ["{6e-10}"])
@@ -215,10 +217,14 @@ class Progress(unittest.TestCase):
             self.assertIn("no value yet; 1 of them", g["gluon-values"]["missing_text"])
             self.assertIn("Of these, 1 is set aside", g["gluon-values"]["missing_text"])
             self.assertIn("In 2 others", g["gluon-values"]["missing_text"])
+            checks = "1 graph with a value from one source may count in the first number only if it passes three checks, which are running."
+            self.assertIn(checks, g["gluon-values"]["missing_text"])
+            self.assertIn("only repeat the first with more digits. How many is being counted.", g["gluon-second"]["missing_text"])
             self.assertIn("3 graphs still rest on one calculation, and 1 more is set aside.", g["gluon-second"]["missing_text"])
             (d / "CLASS10-x.tsv").write_text(re.sub("HOLD: [wy].*", "-", GLUONS))
             free = progress.gluons(sources)
-            self.assertIn("No graph with a value is set aside.", free["gluon-values"]["missing_text"])
+            self.assertIn(checks, free["gluon-values"]["missing_text"])
+            self.assertNotIn("No graph with a value is set aside.", free["gluon-values"]["missing_text"])
             self.assertIn("4 graphs still rest on one calculation. ", free["gluon-second"]["missing_text"])
             (d / "CLASS10-x.tsv").write_text(GLUONS)
             self.assertNotIn("of them", progress.gluons(dict(sources, completable=0))["gluon-values"]["missing_text"])

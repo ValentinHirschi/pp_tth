@@ -1977,7 +1977,7 @@ def stored(d):
     repeats = d["repeats"]
     checks = d["checks"]
     comparison = dict(a, **checks, day=date.fromisoformat(checks["date"]).strftime("%d %b"))
-    covered = ("Every graph with a sealed first value has an accepted second value."
+    covered = ("State of 26 December · Every graph with a sealed first value has an accepted second value."
                if checks["graphs"] == a["complete"] else
                f'Awaiting a blind repeat · {checks["reruns"]}. Without a valid second value · {checks["missing"]}.')
     missing = (f'<p><strong>No valid second value at {escape(checks["time"])} UTC</strong> '
@@ -2269,14 +2269,16 @@ ITEM = {"id", "group", "name", "unit", "total", "done", "running", "missing_text
 RESULT = {"text": ("one event at 500 GeV", "provisional", "one part of one channel", "not a cross section", "not adopted",
                    "process is not finished", "gluons is still missing", "value is not shown", "project owner",
                    "after renormalisation and infrared subtraction in the minimal scheme"),
-          "agreed": ("frozen before", "24 pole sums", "no blind test", "one graph at one power", "553 of the 630 nonzero lines", "477 graphs without a closed top loop",
-                     "own starting values", "266 of 266", "then 229 and 58 in two comparisons made afterwards", "No comparison disagreed", "all four poles", "absolute size", "same tables"),
-          "weak": ("77 of the 630 lines", "do not count", "For 26 the error", "too wide", "For 51 the other value", "unknown origin", "205 lines", "22 were not compared", "no usable second value",
+          "agreed": ("frozen before", "24 pole sums", "no blind test", "one graph at one power", "For 541 of the 630 nonzero lines the finite part agrees within the errors with a second value that was calculated separately", "477 graphs without a closed top loop",
+                     "248 when the number was opened", "229 and 64 in two comparisons made afterwards", "No comparison at the finite order disagreed",
+                     "Correction, 30 December", "553 lines", "For 18 of these that was wrong", "for 212 it was checked only afterwards", "386 lines (364 and 22)", "all four poles", "absolute size", "same tables"),
+          "weak": ("89 of the 630 lines", "do not count", "20 because the error", "too wide", "51 because it has the same starting values", "unknown origin", "18 because the second value repeats", "only the rounding",
+                   "Of the 541, 110 are repeats", "calculated separately", "75 bubble graphs", "same idea", "137 products", "another method", "other 219", "in the transport and the arithmetic", "For 19 of the 64", "have not recorded", "repeated for all quark runs only after", "205 lines", "22 were not compared", "no usable second value",
                    "compared after the opening", "fixed by 26 December", "rules were fixed before", "has not seen the number",
-                   "share older parts of two programs", "common mistake would not be seen", "Earlier states of the first values", "52 of the 58", "weaker than that of the 229", "share their coefficients",
+                   "share older parts of two programs", "common mistake would not be seen there", "Earlier states of the first values", "share their coefficients",
                    "estimated error", "fifty times below", "estimates without proof", "39 of the 205", "not measured", "one event", "not a cross section", "not adopted"),
           "more": ("72 lines", "no pole test protects", "may be too small", "two closed top loops", "only by the test at the finite order",
-                   "not the tables", "about 80 integrals", "after the opening", "under way")}
+                   "not the tables", "about 80 integrals", "after the opening", "all 366", "weakest to 9 digits", "rest, on the way from the start to the event, on relations")}
 
 
 

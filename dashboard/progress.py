@@ -65,6 +65,7 @@ def gluons(sources):
     apart = sum(n for name, n in held.items() if name not in two and name not in ("no value", "zero"))
     shared = sum(n for name, n in two.items() if name.startswith("1b "))
     halves = sum(n for name, n in two.items() if name.startswith("two placements"))
+    alone = classes["one source (hold)"]
     aside = f", and {apart:,} more {'is' if apart == 1 else 'are'} set aside" if apart else ""
     source = f"Gluon graph table at 500 GeV, version {re.search(r'[0-9]+', Path(path).name)[0]}"
     nonzero = valued - classes["zero"]
@@ -74,15 +75,18 @@ def gluons(sources):
     return {
         "gluon-values": dict(
             total=len(rows), done=valued, running=0, source=source,
-            missing_text=f"{classes['no value']:,} graphs have no value yet{easy}. "
+            missing_text=(f"{classes['no value']:,} graphs have no value yet{easy}. "
                          + (f"Of these, {waiting:,} {'is' if waiting == 1 else 'are'} set aside: a test failed and a direct calculation is needed. " if waiting else "")
-                         + (f"In {doubt:,} other{'' if doubt == 1 else 's'} the value may be wrong and is being tested." if doubt
-                            else "No graph with a value is set aside.")),
+                         + (f"In {doubt:,} other{'' if doubt == 1 else 's'} the value may be wrong and is being tested. " if doubt else "")
+                         + (f"{alone:,} graph{'' if alone == 1 else 's'} with a value from one source may count in the first number only if "
+                            f"{'it passes' if alone == 1 else 'they pass'} three checks, which are running." if alone
+                            else "" if doubt else "No graph with a value is set aside.")).strip()),
         "gluon-second": dict(
             total=nonzero, done=sum(two.values()), running=0, source=source,
             missing_text=f"{single - apart:,} graphs still rest on one calculation{aside}. "
                          f"A second one uses another method or another setup. For {shared:,} graphs both could share a mistake, "
-                         f"and for {halves:,} each of the two sets of sample points was calculated only once."),
+                         f"and for {halves:,} each of the two sets of sample points was calculated only once. "
+                         "Some second calculations only repeat the first with more digits. How many is being counted."),
     }
 
 
