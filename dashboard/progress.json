@@ -1,6 +1,6 @@
 {
   "schema": "pp-tth-progress-v1",
-  "updated_utc": "2026-12-30T06:17:02Z",
+  "updated_utc": "2026-12-30T07:16:57Z",
   "overview": {
     "rows": [
       {
@@ -12,7 +12,7 @@
           "total": 630
         },
         "text": "lines agree with a separate second value",
-        "next": "First number, one event. Next: better second values, 30 December (forecast)"
+        "next": "First number, one event. Next: better second values for 27 of the 89 other lines, 30 December (forecast)"
       },
       {
         "name": "Gluons, 500 GeV, no light-quark loop",
@@ -22,16 +22,20 @@
           "item": "gluon-values"
         },
         "text": "graphs have a value",
-        "next": "Next: last graph 31 December about 17:00 UTC (forecast), first number 1 or 2 January at the earliest"
+        "next": "Next: last graph 31 December about 17:00 UTC (forecast), first number 1 or 2 January at the earliest",
+        "also": {
+          "item": "gluon-second",
+          "text": "nonzero values have a second value"
+        }
       },
       {
-        "name": "Gluons, 500 GeV, steps to the number",
+        "name": "Gluons, 500 GeV: steps",
         "link": "p-gluon-number",
         "state": "running",
         "bar": {
           "steps": "gluon-number"
         },
-        "text": "steps done",
+        "text": "steps of different size done",
         "next": "Next: common test of both programs, 30 December (forecast)"
       },
       {
@@ -39,7 +43,7 @@
         "link": "g-gluon-693",
         "state": "running",
         "bar": null,
-        "text": "No reliable graph count yet",
+        "text": "No reliable graph count yet. Highest colour power: pole test PASS. 481 graphs set aside",
         "next": "No date"
       },
       {
@@ -47,7 +51,15 @@
         "link": "g-gluon-light",
         "state": "problem",
         "bar": null,
-        "text": "All 407 graphs computed, but first blind test FAILED, second INCOMPLETE",
+        "text": "First blind test FAILED, second INCOMPLETE. All 407 graphs computed",
+        "next": "Waits for a decision on a third blind test"
+      },
+      {
+        "name": "Quarks with a closed top loop, against published numbers",
+        "link": "g-published",
+        "state": "problem",
+        "bar": null,
+        "text": "Six of nine finite colour structures agree, three open; unexplained {eps1} difference at one event",
         "next": "No date"
       },
       {
@@ -71,7 +83,7 @@
       "The value is not shown here. It is with the project owner, who decides on its publication."
     ],
     "short": [
-      "Weak points: for 89 of the 630 lines no second value counts, first and second values share older parts of two programs, and the errors are estimates without proof."
+      "Weak points: for 89 of the 630 lines no second value counts, 22 of 205 lines with a closed top loop have no usable second value, first and second values share older parts of two programs, and the errors are estimates without proof."
     ],
     "agreed": [
       "The inputs and the rules were frozen before the number was opened.",
@@ -113,7 +125,7 @@
     },
     {
       "id": "gluon-checks",
-      "title": "Two checks of the gluon values",
+      "title": "Checks of the gluon values",
       "scope": "Single graphs and integrals, not a sum",
       "tag": ""
     },
@@ -167,7 +179,7 @@
       "expected_text": "",
       "state": "done",
       "source": "List of quark entries at 500 GeV",
-      "updated_utc": "2026-12-30T06:17:02Z"
+      "updated_utc": "2026-12-30T07:16:57Z"
     },
     {
       "id": "quark-steps",
@@ -227,25 +239,25 @@
       "name": "Graphs with a value",
       "unit": "graphs",
       "total": 3077,
-      "done": 2909,
+      "done": 2911,
       "running": 0,
-      "missing_text": "168 graphs have no value yet. No graph with a value is set aside because the value may be wrong.",
+      "missing_text": "166 graphs have no value yet. No graph with a value is set aside because the value may be wrong.",
       "expected_text": "the last graph on 31 December about 17:00 UTC (forecast). Then come checks, freeze, pole tests and opening: first complete gluon number on 1 or 2 January at the earliest.",
       "state": "running",
-      "source": "Gluon graph table at 500 GeV, version 160",
-      "updated_utc": "2026-12-30T06:17:02Z",
+      "source": "Gluon graph table at 500 GeV, version 161",
+      "updated_utc": "2026-12-30T07:16:57Z",
       "fold": [
         "Ten graphs had a value that uses interpolated integrals. Such a value may not count in the first number before a direct value is there. Four direct values are made and agree with the earlier ones within 5 per cent of the stated error. A second person has read them. Each rests on one set of sample points. The other six are expected by the evening of 30 December (forecast).",
         "100 graphs rest on one source for some of their integrals (table version 157). 90 met three checks and may count; the other 10 are the ten above. For four of the 90 the end values were tested, but not the start values.",
-        "Every path between related families was scanned a second time, because the first fast scan had a fault: no result changed at 500 GeV, and the scan of the main paths, which is being repeated too, has changed nothing so far.",
+        "Every path between related families was scanned a second time, because the first fast scan had a fault: no result changed at 500 GeV. The repeated search for singular points is finished too, for all quark and gluon runs that the faulty search had cleared (since 05:00 UTC, 30 December). No result changed.",
         "For 14 graphs with a value (table version 160) the test of a path used for some of their integrals failed. They are counted as having a value and are not set aside. All 14 have a second calculation. Every value carried along such a path was checked integral by integral: outside the ten graphs above, each has a path test without a fault or a direct number."
       ],
       "forecast": {
         "title": "Forecast of 06:10 UTC, 30 December, for the 174 graphs without a value at 05:50, delays not included",
         "total": 174,
         "now": [
-          "There now (table version 160)",
-          6
+          "There now (table version 161)",
+          8
         ],
         "rows": [
           [
@@ -273,7 +285,7 @@
             174
           ]
         ],
-        "note": "The times rest on new measurements of the running calculations. Twelve graphs come later than in the forecast of 05:50 UTC, and delays are not included. Every graph that is still missing is in this table."
+        "note": "The times rest on new measurements of the running calculations. Some graphs come earlier and some later than in the forecast before; the end is unchanged, and delays are not included. Every graph that is still missing is in this table."
       }
     },
     {
@@ -281,18 +293,32 @@
       "group": "gluon-500",
       "name": "Nonzero values with a second calculation",
       "unit": "graphs",
-      "total": 2858,
-      "done": 2643,
+      "total": 2860,
+      "done": 2645,
       "running": 0,
-      "missing_text": "215 graphs still rest on one calculation. A second one uses another method or another setup. For 850 graphs both could share a mistake, and for 658 each of the two sets of sample points was calculated only once. Some second calculations only repeat the first with more digits. For the count see “Method and limits”.",
+      "missing_text": "215 graphs still rest on one calculation. A second one uses another method or another setup. For 850 graphs both could share a mistake, and for 660 each of the two sets of sample points was calculated only once. Some second calculations only repeat the first with more digits. For the count see “Method and limits”.",
       "expected_text": "no date yet.",
       "state": "running",
-      "source": "Gluon graph table at 500 GeV, version 160",
-      "updated_utc": "2026-12-30T06:17:02Z",
+      "source": "Gluon graph table at 500 GeV, version 161",
+      "updated_utc": "2026-12-30T07:16:57Z",
       "fold": [
         "For 2,019 graphs the integrals were calculated with an auxiliary mass (table version 152). We counted how strong the second value is. 875 graphs have one with the mass on other lines, 199 have this integral by integral, and 190 for a part of the integrals. 722 have a second value only with the mass on the same lines, partly a repeat. 33 rest on one set of sample points. Here a second set of sample points counts as a second value; in the bar above it does not always count, so the numbers differ.",
         "819 of the 2,019 agree with values released earlier. For 291 the protection is weakest: the same lines or one set only, and no value released earlier."
       ]
+    },
+    {
+      "unit": "graphs",
+      "total": 2041,
+      "done": 1804,
+      "running": 0,
+      "id": "gluon-reduction",
+      "group": "gluon-500",
+      "name": "Reduction to basic integrals compared with a second program (RustRed)",
+      "missing_text": "Of the graphs with a value, 2,041 need a reduction. For 1,804 it was compared, and none disagrees. 237 are not compared yet. The comparison works modulo large prime numbers, at three values of ε and at one event; it tests neither the integrals nor the expressions before the reduction.",
+      "expected_text": "no date yet.",
+      "state": "running",
+      "source": "Table of the compared graphs, 30 December",
+      "updated_utc": "2026-12-30T07:16:57Z"
     },
     {
       "id": "gluon-finite-second",
@@ -309,18 +335,41 @@
         },
         {
           "text": "Count, integral by integral, of how independent they are",
-          "state": "running"
-        },
-        {
-          "text": "List of the families not yet compared with a second reduction program",
-          "state": "running"
+          "state": "done"
         }
       ],
-      "missing_text": "For the 363 graphs where poles test little (319 without a pole, 44 with two closed top loops) a list of second calculations at the finite order was made on 30 December. No comparison disagrees. 52 graphs have a fully independent second calculation; 105 have none yet, 92 of them because they have no value yet. For the others it is being counted, integral by integral, how independent the second calculation is. The step from a graph to its basic integrals was compared with a second reduction program for many families; which ones are still missing is being listed.",
-      "expected_text": "no date yet.",
+      "missing_text": "This is the new list of second calculations at the finite order for the 363 graphs where poles test little (319 without a pole, 44 with two closed top loops). The 44 are not among the 3,077 graphs above.",
+      "expected_text": "direct values for four graphs on 30 December (forecast), no date yet for the others.",
       "state": "running",
       "source": "Coordinator, 30 December",
-      "updated_utc": "2026-12-30T06:17:01Z"
+      "updated_utc": "2026-12-30T07:16:57Z",
+      "parts": {
+        "title": "Second calculations of the 363 graphs",
+        "total": 363,
+        "rows": [
+          [
+            "A separate program from the start",
+            52
+          ],
+          [
+            "Every integral has a second calculation (for 48 of these graphs some integrals only by a weaker comparison)",
+            157
+          ],
+          [
+            "Some integrals have none (6,609 of 6,928 have one)",
+            59
+          ],
+          [
+            "Only two sets of sample points compared",
+            5
+          ],
+          [
+            "No value yet",
+            90
+          ]
+        ],
+        "note": "No comparison of those made disagrees. In 12 graphs a large contribution has no second calculation. For four of them direct values are expected on 30 December (forecast). For the other eight we are estimating the effort of a second calculation."
+      }
     },
     {
       "id": "gluon-poles",
@@ -388,7 +437,7 @@
           "state": "running"
         },
         {
-          "text": "A second calculation named for each of the 319 graphs without a pole: list made, gaps open (31 December)",
+          "text": "A second calculation named for each of the 319 graphs without a pole: list made, gaps named; the graphs still without a value follow after 31 December",
           "state": "running"
         },
         {
@@ -408,7 +457,7 @@
       "expected_text": "on 1 or 2 January at the earliest, if nothing goes wrong.",
       "state": "running",
       "source": "State of 30 December",
-      "updated_utc": "2026-12-30T06:17:01Z"
+      "updated_utc": "2026-12-30T07:16:57Z"
     },
     {
       "id": "gluon-released",
@@ -459,6 +508,26 @@
       "state": "done",
       "source": "Test reports of 30 December",
       "updated_utc": "2026-12-30T04:01:07Z"
+    },
+    {
+      "unit": "",
+      "total": null,
+      "done": null,
+      "running": null,
+      "id": "gluon-stored",
+      "group": "gluon-checks",
+      "name": "Stored values read as a whole",
+      "steps": [
+        {
+          "text": "For all 2,860 nonzero values at 500 GeV the sum was formed again from the stored integrals and coefficients, or calculated again, and agrees",
+          "state": "done"
+        }
+      ],
+      "missing_text": "This shows that the parts were put together correctly, not that the integrals are right.",
+      "expected_text": "",
+      "state": "done",
+      "source": "Reading of 30 December",
+      "updated_utc": "2026-12-30T07:16:57Z"
     },
     {
       "id": "pole-errors",
@@ -521,13 +590,13 @@
       "name": "Quarks at 500 GeV: lines with fully tested start values",
       "unit": "lines",
       "total": 89,
-      "done": 36,
+      "done": 56,
       "running": 0,
-      "missing_text": "These are the 89 lines whose second value does not count. For 36, all start values agree with a separate expansion. For 33 more, 43 of 51 start values could be tested. 18 rest on two pairs of runs, of which one is tested. For 2 there is no file. The tested files are repeats of the starts, so this tests the formula and the settings, not the numbers the old runs began with. The count stays 541 of 630.",
+      "missing_text": "These are the 89 lines whose second value does not count. For 56, all start values agree with a separate expansion. For the other 33, 43 of 51 start values could be tested and agree. The tested files are repeats of the starts, so this tests the formula and the settings, not the numbers the old runs began with. The count stays 541 of 630.",
       "expected_text": "no date yet for the rest. A new run with its own start is under way for 27 of the 89 lines.",
       "state": "running",
       "source": "Table of the start values of the 89 lines, 30 December",
-      "updated_utc": "2026-12-30T06:00:57Z"
+      "updated_utc": "2026-12-30T07:16:57Z"
     },
     {
       "id": "gluon-693",
@@ -600,18 +669,18 @@
         },
         {
           "text": "Finite parts: six of nine colour structures agree, three are open",
-          "state": "waiting"
+          "state": "open"
         },
         {
           "text": "Poles agree, except for unexplained differences at {eps1} at one event",
-          "state": "waiting"
+          "state": "open"
         }
       ],
       "missing_text": "The cause of the open differences is not known.",
       "expected_text": "no date yet.",
       "state": "waiting",
       "source": "Coordinator summary, 30 December",
-      "updated_utc": "2026-12-30T00:28:00Z"
+      "updated_utc": "2026-12-30T07:16:57Z"
     },
     {
       "id": "code",

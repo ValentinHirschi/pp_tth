@@ -2262,6 +2262,8 @@ def latest(data, stamp):
 # The progress block. Campaign shorthand never reaches the public page.
 INTERNAL = re.compile(r"\bHOLD\b|\bM[0-9a-f]{4,}|\bD\d{3,}|\b\d+-add\d*|\b(?:sha256|seal(?:s|ed)?)\b", re.I)
 STEPS = {"done": "Done", "running": "Running", "waiting": "Waiting"}
+# A step may also be open: a difference that nobody has explained yet.
+STEP_WORDS = {**STEPS, "open": "Open"}
 ACCURACY = "Errors of unfinished parts are estimates from repeated calculations, not proven bounds."
 ITEM = {"id", "group", "name", "unit", "total", "done", "running", "missing_text", "expected_text",
         "state", "source", "updated_utc"}
@@ -2269,7 +2271,7 @@ ITEM = {"id", "group", "name", "unit", "total", "done", "running", "missing_text
 RESULT = {"text": ("one event at 500 GeV", "provisional", "one part of one channel", "not a cross section", "not adopted",
                    "process is not finished", "gluons is still missing", "value is not shown", "project owner",
                    "after renormalisation and infrared subtraction in the minimal scheme"),
-          "short": ("Weak points", "89 of the 630 lines", "share older parts of two programs", "estimates without proof"),
+          "short": ("Weak points", "89 of the 630 lines", "22 of 205 lines", "no usable second value", "share older parts of two programs", "estimates without proof"),
           "agreed": ("frozen before", "24 pole sums", "no blind test", "one graph at one power", "For 541 of the 630 nonzero lines the finite part agrees within the errors with a second value that was calculated separately", "477 graphs without a closed top loop",
                      "248 when the number was opened", "229 and 64 in two comparisons made afterwards", "No comparison at the finite order disagreed",
                      "Correction, 30 December", "553 lines", "For 18 of these that was wrong", "for most of the others it was checked only afterwards or not one by one", "about 04:30 UTC", "386 lines (364 and 22)", "all four poles", "absolute size", "same tables"),
@@ -2304,8 +2306,12 @@ def validate_overview(p):
     require(set(view) == {"rows", "limit"} and "not the way to a cross section" in view["limit"] and view["rows"], "Keep the limit of the overview")
     places = {"first-number", *(f"g-{g['id']}" for g in p["groups"]), *(f"p-{i['id']}" for i in p["items"])}
     for row in view["rows"]:
-        require(set(row) == {"name", "link", "state", "bar", "text", "next"} and row["state"] in OVERVIEW and row["link"] in places
+        require(set(row) - {"also"} == {"name", "link", "state", "bar", "text", "next"} and row["state"] in OVERVIEW and row["link"] in places
                 and all(row[k].strip() for k in ("name", "text", "next")), "Check the rows of the overview")
+        if "also" in row:
+            require(set(row["also"]) == {"item", "text"} and row["also"]["text"].strip() and row["bar"] is not None, "Check the second count of the overview")
+            done, total = overview_count(p, {"item": row["also"]["item"]})
+            require(count(done) and count(total) and done <= total, "The second count of the overview does not add up")
         if row["bar"] is None:
             continue
         require(row["state"] not in ("problem", "none"), "No bar for an open problem or for work that has not started")
@@ -2314,8 +2320,12 @@ def validate_overview(p):
         if "total" in row["bar"]:
             require(f"For {done} of the {total} nonzero lines" in " ".join(p["result"]["agreed"]), "The overview and the first number differ")
     light = [row for row in view["rows"] if row["link"] == "g-gluon-light"]
-    require(len(light) == 1 and light[0]["state"] == "problem" and "first blind test FAILED, second INCOMPLETE" in light[0]["text"],
+    require(len(light) == 1 and light[0]["state"] == "problem" and "First blind test FAILED, second INCOMPLETE" in light[0]["text"],
             "The overview must show the open blind tests")
+    # A card with an open step is an open problem at the top too.
+    for item in p["items"]:
+        if any(step["state"] == "open" for step in item.get("steps", ())):
+            require(any(row["link"] == f"g-{item['group']}" and row["state"] == "problem" for row in view["rows"]), "The overview must show every open problem")
 
 
 def validate_items(p, now=None):
@@ -2342,7 +2352,7 @@ def validate_items(p, now=None):
     ids = [item["id"] for item in p["items"]]
     require(len(set(ids)) == len(ids) and {i["group"] for i in p["items"]} == set(groups), "Check the progress items")
     for item in p["items"]:
-        require(set(item) - {"steps", "fold", "forecast"} == ITEM and item["state"] in STEPS, f"Check the fields of {item['id']}")
+        require(set(item) - {"steps", "fold", "forecast", "parts"} == ITEM and item["state"] in STEPS, f"Check the fields of {item['id']}")
         require(all(isinstance(item[k], str) for k in ("name", "missing_text", "expected_text", "source"))
                 and item["name"].strip() and item["source"].strip(), f"Name and source needed for {item['id']}")
         require(instant(item["updated_utc"]) <= updated, f"{item['id']} is newer than the page")
@@ -2354,9 +2364,14 @@ def validate_items(p, now=None):
                     and f["rows"] and all(len(row) == 2 and row[0].strip() and count(row[1]) for row in [f["now"], *f["rows"]]), f"Check the forecast of {item['id']}")
             numbers = [n for _, n in [f["now"], *f["rows"]]]
             require(numbers == sorted(numbers) and numbers[-1] == f["total"], f"The forecast of {item['id']} does not add up")
+        if "parts" in item:
+            f = item["parts"]
+            require("steps" in item and set(f) == {"title", "total", "rows", "note"} and f["title"].strip() and f["note"].strip() and count(f["total"])
+                    and all(len(row) == 2 and row[0].strip() and count(row[1]) for row in f["rows"])
+                    and sum(n for _, n in f["rows"]) == f["total"], f"The parts of {item['id']} do not add up")
         if "steps" in item:
             require(item["total"] is item["done"] is item["running"] is None and item["steps"]
-                    and all(set(step) == {"text", "state"} and step["state"] in STEPS and step["text"].strip()
+                    and all(set(step) == {"text", "state"} and step["state"] in STEP_WORDS and step["text"].strip()
                             for step in item["steps"]), f"Check the steps of {item['id']}")
         else:
             require(all(count(item[k]) for k in ("total", "done", "running")) and item["total"]
@@ -2372,6 +2387,11 @@ def progress_item(item):
     notes = ""
     if item["missing_text"]:
         notes += f'<p>{words(item["missing_text"])}</p>'
+    if "parts" in item:
+        f = item["parts"]
+        rows = "".join(f'<tr><th scope="row">{words(name)}</th><td>{n:,}</td></tr>' for name, n in f["rows"])
+        notes += (f'<table class="parts"><caption>{words(f["title"])}</caption><thead><tr><th scope="col">Second calculation</th><th scope="col">Graphs</th></tr></thead>'
+                  f'<tbody>{rows}</tbody></table><p>{words(f["note"])}</p>')
     if item["expected_text"]:
         notes += f'<p class="when"><strong>Expected:</strong> {words(item["expected_text"])}</p>'
     if "forecast" in item:
@@ -2386,7 +2406,7 @@ def progress_item(item):
     # A card with nothing but steps needs no second heading.
     heading = f'<h4>{words(item["name"])}</h4>' if item["name"] != "Steps" else ""
     if "steps" in item:
-        steps = "".join(f'<li class="{step["state"]}"><b aria-hidden="true"></b><span class="label">{STEPS[step["state"]]}</span>'
+        steps = "".join(f'<li class="{step["state"]}"><b aria-hidden="true"></b><span class="label">{STEP_WORDS[step["state"]]}</span>'
                         f'<span>{words(step["text"])}</span></li>' for step in item["steps"])
         return f'<div class="piece" id="p-{item["id"]}">{heading}<ul class="steps">{steps}</ul>{notes}</div>'
     done, running, total = item["done"], item["running"], item["total"]
@@ -2416,17 +2436,20 @@ def overview_block(p):
     """One row for each open piece: name, word of state, bar with its number, next date."""
     rows = ""
     for row in p["overview"]["rows"]:
-        text, share, bar = words(row["text"]), "", ""
+        text, share, bar, also = words(row["text"]), "", "", ""
         if row["bar"] is not None:
             done, total = overview_count(p, row["bar"])
             amount = f"{done:,} of {total:,} {row['text']}"
             text, share = words(amount), f"<strong>{100 * done // total}%</strong>"
             bar = (f'<div class="meter" role="progressbar" aria-label="{escape(row["name"])}" aria-valuemin="0" aria-valuemax="{total}" '
                    f'aria-valuenow="{done}" aria-valuetext="{escape(amount)}"><span class="did" style="width:{100 * done / total:.2f}%"></span></div>')
-        elif row["state"] != "none":
+            if "also" in row:
+                done, total = overview_count(p, {"item": row["also"]["item"]})
+                also = f'<p class="also">{done:,} of {total:,} {words(row["also"]["text"])}</p>'
+        elif row["state"] not in ("none", "problem"):
             bar = '<div class="meter empty" aria-hidden="true"></div>'
         rows += (f'<li class="{row["state"]}"><div class="what"><a href="#{row["link"]}">{words(row["name"])}</a><b>{OVERVIEW[row["state"]]}</b></div>'
-                 f'<div class="much">{bar}<p>{text}{share}</p></div><p class="next">{words(row["next"])}</p></li>')
+                 f'<div class="much">{bar}<p><span>{text}</span>{share}</p>{also}</div><p class="next">{words(row["next"])}</p></li>')
     return f'<div class="overview"><ul>{rows}</ul><p>{words(p["overview"]["limit"])}</p></div>'
 
 

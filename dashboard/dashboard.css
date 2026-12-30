@@ -973,8 +973,8 @@ header>h1{margin:22px 0 4px}
 .overview .problem .what b,.overview .problem .much p{color:var(--warm)}
 .overview .meter{height:14px;margin:3px 0 4px}
 .overview .empty{background:none;box-shadow:none;border:1px dashed var(--sub)}
-.overview .problem .empty{border:1px solid var(--warm);background:repeating-linear-gradient(135deg,var(--now) 0 3px,transparent 3px 9px)}
 .overview .much p{display:flex;justify-content:space-between;gap:12px;color:var(--ink)}
+.overview .much .also{color:var(--sub)}
 .overview .much strong{font-variant-numeric:tabular-nums}
 .overview>p{margin-top:8px;font-size:15px;color:var(--sub);max-width:none}
 .legend-row{display:flex;flex-wrap:wrap;gap:6px 22px;font-size:15px;margin-top:14px;max-width:none}
@@ -1014,7 +1014,12 @@ header>h1{margin:22px 0 4px}
 .forecast td:last-child{width:40%;padding-right:0}
 .forecast b{display:block;height:9px;border-radius:3px;background:repeating-linear-gradient(135deg,var(--sub) 0 2px,transparent 2px 5px);box-shadow:inset 0 0 0 1px var(--sub)}
 .forecast .did{background:var(--did);box-shadow:none}
-.forecast+p{margin-top:4px}
+.forecast+p,.parts+p{margin-top:4px}
+.parts{margin:10px 0 6px;width:100%}
+.parts caption{text-align:left;font-size:15px;color:var(--ink);font-weight:560;padding-bottom:3px}
+.parts :is(th,td){padding:4px 14px 4px 0;font-size:14px;text-align:left;vertical-align:top}
+.parts tbody th{font-weight:460;color:var(--body)}
+.parts :is(td,th:last-child:not(:first-child)){padding-right:0;text-align:right;font-variant-numeric:tabular-nums}
 .steps li{display:grid;grid-template-columns:16px 66px 1fr;gap:9px;align-items:start;padding:4px 0}
 .steps b{width:14px;height:14px;margin-top:5px;border:2px solid var(--sub);border-radius:50%;position:relative}
 .steps .label{color:var(--sub);font-weight:560}
@@ -1023,7 +1028,8 @@ header>h1{margin:22px 0 4px}
 .steps .done b:before{border-color:var(--paper);position:absolute;left:3px;top:0;width:3px;height:6px}
 .steps .running b{border-color:var(--now);background:linear-gradient(90deg,var(--now) 50%,transparent 50%)}
 .steps .done .label{color:var(--link)}
-.steps .running .label{color:var(--warm)}
+.steps .open b{border-color:var(--warm)}
+.steps :is(.running,.open) .label{color:var(--warm)}
 .ticks{display:flex;align-items:baseline;gap:8px 20px;margin-top:20px;font-size:16px}
 .ticks h3{font-size:18px}
 .ticks ul{display:flex;flex-wrap:wrap;gap:5px 22px}
@@ -1043,7 +1049,9 @@ header>h1{margin:22px 0 4px}
   #progress{padding-top:12px}
   .lead{font-size:17px}
   .overview ul{padding:0 13px}
-  .overview li{grid-template-columns:minmax(0,1fr);gap:1px;padding:8px 0}
+  .overview li{grid-template-columns:minmax(0,1fr);gap:0;padding:6px 0;line-height:1.3}
+  .overview .empty{display:none}
+  .overview .also{font-size:13.5px}
   .overview .what{flex-direction:row;align-items:baseline;justify-content:space-between}
   .overview .what a{font-size:15px}
   .card{padding:15px 15px 17px}

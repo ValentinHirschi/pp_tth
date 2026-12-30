@@ -85,7 +85,7 @@ class Progress(unittest.TestCase):
     def test_steps_open_points_and_accuracy(self):
         for i in self.page["items"]:
             for step in i.get("steps", ()):
-                self.assertIn(f'<span class="label">{build.STEPS[step["state"]]}</span><span>{build.words(step["text"])}', self.block)
+                self.assertIn(f'<span class="label">{build.STEP_WORDS[step["state"]]}</span><span>{build.words(step["text"])}', self.block)
         blind = self.item("gluon-light")["missing_text"]
         for word in ("first blind test (24 December) FAILED", "second is INCOMPLETE"):
             self.assertIn(word, blind)
@@ -141,10 +141,10 @@ class Progress(unittest.TestCase):
         self.assertLess(self.block.index('class="overview"'), self.block.index('class="lead"'))
         piece = rest.split('<p class="lead">')[0]
         self.assertNotIn("<details", piece)
-        self.assertLessEqual(len(unescape(re.sub(r"<[^>]*>", " ", piece)).split()), 150)
-        self.assertEqual([row["state"] for row in view["rows"]], ["provisional", "running", "running", "running", "problem", "none"])
+        self.assertLessEqual(len(unescape(re.sub(r"<[^>]*>", " ", piece)).split()), 210)
+        self.assertEqual([row["state"] for row in view["rows"]], ["provisional", "running", "running", "running", "problem", "problem", "none"])
         lines = piece.split("<li ")[1:]
-        self.assertEqual(len(lines), 6)
+        self.assertEqual(len(lines), 7)
         for row, line in zip(view["rows"], lines):
             self.assertIn(f'<a href="#{row["link"]}">{row["name"]}</a><b>{build.OVERVIEW[row["state"]]}</b>', line)
             self.assertEqual(self.html.count(f'id="{row["link"]}"'), 1)
@@ -158,10 +158,19 @@ class Progress(unittest.TestCase):
             self.assertIn(f"{done:,} of {total:,} ", line)
             self.assertIn(f'aria-valuenow="{done}"', line)
             self.assertIn(f'width:{100 * done / total:.2f}%', line)
-        self.assertIn("All 407 graphs computed, but first blind test FAILED, second INCOMPLETE", lines[4])
+        second = self.item("gluon-second")
+        self.assertIn(f'<p class="also">{second["done"]:,} of {second["total"]:,} nonzero values have a second value</p>', lines[1])
+        self.assertIn("steps of different size", lines[2])
+        self.assertIn("Highest colour power: pole test PASS. 481 graphs set aside", lines[3])
+        self.assertIn("First blind test FAILED, second INCOMPLETE. All 407 graphs computed", lines[4])
+        self.assertIn("Waits for a decision on a third blind test", lines[4])
+        self.assertIn("three open; unexplained", lines[5])
+        for line in lines[4:]:
+            self.assertNotIn("meter", line)
+        self.assertEqual([s["state"] for s in self.item("published")["steps"]], ["done", "open", "open"])
         self.assertIn("not the way to a cross section", piece)
         for k, changes in ((0, dict(bar=dict(done=553, total=630))), (0, dict(state="done")), (1, dict(link="nowhere")), (1, dict(state="good")),
-                           (1, dict(next="")), (4, dict(bar=dict(steps="gluon-light"))), (4, dict(state="running")), (4, dict(text="All computed")), (5, dict(bar=dict(done=0, total=1)))):
+                           (1, dict(next="")), (4, dict(bar=dict(steps="gluon-light"))), (4, dict(state="running")), (4, dict(text="All computed")), (5, dict(state="running")), (5, dict(bar=dict(done=6, total=9))), (6, dict(bar=dict(done=0, total=1))), (1, dict(also=dict(item="gluon-second", text=""))), (4, dict(also=dict(item="gluon-second", text="x")))):
             page = deepcopy(self.page)
             page["overview"]["rows"][k].update(changes)
             with self.subTest(row=k, changes=changes), self.assertRaises(ValueError):
@@ -170,12 +179,37 @@ class Progress(unittest.TestCase):
     def test_second_calculations_at_the_finite_order_keep_their_limits(self):
         item = self.item("gluon-finite-second")
         self.assertEqual(319 + 44, 363)
-        for term in ("363 graphs where poles test little (319 without a pole, 44 with two closed top loops)", "No comparison disagrees", "52 graphs have a fully independent",
-                     "105 have none yet, 92 of them", "it is being counted, integral by integral", "for many families", "still missing is being listed"):
+        for term in ("363 graphs where poles test little (319 without a pole, 44 with two closed top loops)", "The 44 are not among the 3,077"):
             self.assertIn(term, item["missing_text"])
-        self.assertNotRegex(json.dumps(item), r"(?:158|124|34|48|62)|calculated twice")
-        self.assertIn(dict(text="A second calculation named for each of the 319 graphs without a pole: list made, gaps open (31 December)", state="running"),
+        self.assertEqual([n for _, n in item["parts"]["rows"]], [52, 157, 59, 5, 90])
+        self.assertEqual(sum(n for _, n in item["parts"]["rows"]), item["parts"]["total"])
+        shown = self.block.split('id="p-gluon-finite-second"')[1].split('id="p-gluon-poles"')[0]
+        for name, n in item["parts"]["rows"]:
+            self.assertIn(f'<th scope="row">{name}</th><td>{n}</td>', shown)
+        self.assertLess(shown.index("</table>"), shown.index("No comparison of those made disagrees"))
+        for term in ("for 48 of these graphs some integrals only by a weaker comparison", "6,609 of 6,928", "In 12 graphs a large contribution has no second calculation", "For the other eight"):
+            self.assertIn(term, shown)
+        self.assertEqual({s["state"] for s in item["steps"]}, {"done"})
+        self.assertNotRegex(json.dumps(item), r"\b(?:105|92|158|124|34|62)\b|calculated twice")
+        for changes in (dict(total=362), dict(rows=[]), dict(note=""), dict(extra=1)):
+            page = deepcopy(self.page)
+            self.item("gluon-finite-second", page)["parts"].update(changes)
+            with self.subTest(changes=changes), self.assertRaises(ValueError):
+                build.validate_items(page)
+        self.assertIn(dict(text="A second calculation named for each of the 319 graphs without a pole: list made, gaps named; the graphs still without a value follow after 31 December", state="running"),
                       self.item("gluon-number")["steps"])
+
+    def test_second_reduction_and_stored_values_keep_their_limits(self):
+        item = self.item("gluon-reduction")
+        self.assertEqual((item["done"], item["total"], item["done"] + 237), (1804, 2041, 2041))
+        self.assertLessEqual(item["total"], self.item("gluon-values")["done"])
+        for term in ("none disagrees", "237 are not compared yet", "modulo large prime numbers", "three values of ε", "one event", "neither the integrals nor the expressions before the reduction"):
+            self.assertIn(term, item["missing_text"])
+        stored = self.item("gluon-stored")
+        self.assertIn(f'all {self.item("gluon-second")["total"]:,} nonzero values', stored["steps"][0]["text"])
+        self.assertIn("not that the integrals are right", stored["missing_text"])
+        self.assertNotRegex(self.block, "being listed|has changed nothing so far")
+        self.assertIn("for all quark and gluon runs that the faulty search had cleared", self.block)
 
     def test_forecast_is_marked_and_adds_up(self):
         item = self.item("gluon-values")
@@ -206,7 +240,7 @@ class Progress(unittest.TestCase):
             self.assertIn(term, " ".join(errors["fold"]))
         for term in ("87 per cent", "at most 15 in a file"):
             self.assertIn(term, gluons["missing_text"])
-        self.assertEqual((quarks["done"], quarks["total"], 36 + 33 + 18 + 2), (36, 89, 89))
+        self.assertEqual((quarks["done"], quarks["total"], 56 + 33), (56, 89, 89))
         for term in ("repeats of the starts", "not the numbers the old runs began with", "541 of 630", "43 of 51"):
             self.assertIn(term, quarks["missing_text"])
         self.assertEqual((875 + 199 + 190 + 722 + 33, 215 + 43 + 33), (2019, 291))
