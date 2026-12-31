@@ -1,6 +1,6 @@
 {
   "as_of": "2026-12-29T22:30:00Z",
-  "corrected_utc": "2026-12-31T15:16:00Z",
+  "corrected_utc": "2026-12-31T16:40:00Z",
   "quark_released": true,
   "gluon_test": {
     "verdict": "FAIL",
@@ -976,6 +976,42 @@
   "log": [
     {
       "date": "2026-12-31",
+      "time": "16:37",
+      "text": "Second event at 500 GeV · Quarks without a light-quark loop: the finite sum was formed at 16:37 UTC on 31 December. All checks passed; the estimated error is {1.2e-11} GeV⁻², below the goal of {6e-10}. The integrals were calculated once at this event. The value is with the project owner. A fourth event, a quarter of a degree away, was calculated for the numbers that stood out. All 29 quark numbers and all 25 gluon parts are smooth curves there; nothing stands out.",
+      "limits": "It shows that the stored equations give a complete new event; it does not confirm the first number. A mistake common to all events would not be seen."
+    },
+    {
+      "date": "2026-12-31",
+      "time": "16:17",
+      "text": "Error estimates · The project owner decided that an estimated error may be about three times too small, as long as it is low, and that nobody has to show a strict upper bound. Work that only sharpened error estimates was stopped.",
+      "limits": "The search for mistakes goes on."
+    },
+    {
+      "date": "2026-12-31",
+      "time": "16:07",
+      "text": "Gluons · Direct integrals. 142 of the integrals that enter only the finite part were also calculated directly by a separate program. None disagrees. In the morning one had disagreed; the cause was found in the direct program. The direct calculations have ended; for the integrals still without a second value two further calculations are running. 91 of the 143 weakest integrals have a second value now, 52 have none yet.",
+      "limits": "“No second value” does not mean wrong. For some integrals the direct value has too few digits for a full test."
+    },
+    {
+      "date": "2026-12-31",
+      "time": "15:52",
+      "text": "Second event at 500 GeV · The third event has the same energy, with the Higgs boson turned by half a degree; it was finished on 31 December, 15:52 UTC. In the finite part all 137 named gluon lines and 55 of 57 named quark numbers are explained as a smooth curve (named: they change more than usual from the first event to the second). 29 other quark numbers stand out and are looked at with a fourth event, the last one. Calculated: 38 of 38 quark groups, 23 of 23 gluon groups and 92 quark graphs with a closed top loop.",
+      "limits": "The count of the gluons is for the named lines only. The finite sums of the second event are not opened."
+    },
+    {
+      "date": "2026-12-31",
+      "time": "15:37",
+      "text": "Gluons · Reductions repeated in a second program (RustRed): complete. 2,197 of 2,197 two-loop graphs are equal, 0 different (12,300 rows compared at 500 GeV, modulo primes). Correction to the entry of 14:32 on the numerators: they were formed again for every graph in the 443 groups. The 20 value files of the graphs that split into two one-loop factors have no such group and are outside that test.",
+      "limits": "This tests the reduction only, neither the integrals nor the expressions before the reduction."
+    },
+    {
+      "date": "2026-12-31",
+      "time": "15:16",
+      "text": "Second event at 500 GeV · Fourth event (a quarter of a degree), running since about 15:00 UTC, only for the groups with numbers that change unusually: ten groups for the quarks without a closed loop, four for the gluons and, decided at 15:55 UTC, seven for the quarks with a closed top loop. End expected in the evening of 31 December.",
+      "limits": "The finite sums of the second event stay closed until this is read."
+    },
+    {
+      "date": "2026-12-31",
       "time": "15:13",
       "text": "Gluons · Direct integrals. One integral had disagreed by 1.5 parts in 10¹¹, more than its stated error (31 December, 11:39 UTC). The cause was found in the direct program: it lost small terms when it added up to 230 million of them. 59 integrals were made again with a repaired sum, and each was compared once more by a rule written before. The offset is gone, and this integral now agrees to 2 parts in 10¹³. The direct result for it still has too few digits to count as a full test. 17 of the 59 repaired values moved by more than their earlier stated error, so the errors stated by the direct program had been too small. State of 15:13 UTC: 108 integrals compared, 71 agree to all digits needed, 37 agree but the direct method has too few digits, none disagrees. 100 integrals in 67 graphs are left without a test.",
       "limits": "Direct integrals test end values only, not whole graphs."
@@ -1005,7 +1041,7 @@
       "time": "13:52",
       "priority": 1,
       "highlight": "Correction: 135, not 138, of the 2,197 two-loop gluon graphs have an integral that enters the finite part but no pole and was calculated one way only.",
-      "text": "Correction: this page said that 138 of the 2,197 two-loop gluon graphs have an integral that enters the finite part but no pole and was calculated one way only. It is 135: a second calculation shared by a few graphs in an older folder had been overlooked. By a stricter rule (auxiliary mass on other lines) it is 155. In 67 of the 135 (page 177: 87, or 82 with the direct integrals) at least one such integral has no test of its end value; these are 100 integrals (15:13 UTC). By a second count, which asks only for the digits the sum needs, it is 82 integrals in 61 graphs. Before the direct integrals it was 84 graphs.",
+      "text": "Correction: this page said that 138 of the 2,197 two-loop gluon graphs have an integral that enters the finite part but no pole and was calculated one way only. It is 135: a second calculation shared by a few graphs in an older folder had been overlooked. By a stricter rule (auxiliary mass on other lines) it is 155. In 67 of the 135 (at 10:29 UTC this page said 87, or 82 with the direct integrals) at least one such integral has no test of its end value; these are 100 integrals (15:13 UTC). By a second count, which asks only for the digits the sum needs, it is 82 integrals in 61 graphs. Before the direct integrals it was 84 graphs.",
       "limits": "“No test” does not mean “wrong”. A count was corrected, no value and no error."
     },
     {

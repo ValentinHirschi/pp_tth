@@ -541,12 +541,14 @@ class Report(unittest.TestCase):
 
     def test_headline_of_the_newest_entry(self):
         latest = build.render(self.data, self.perf).split("<aside>")[1].split("</aside>")[0].split("</li>")
-        direct, new, checks, start, overlooked, event, formula, older, results, entry = self.data["log"][:10]
-        self.assertEqual([e["time"] for e in self.data["log"][:10]], ["15:13", "14:32", "14:32", "14:00", "13:52", "13:51", "10:57", "10:29", "10:29", "06:47"])
+        quarks, owner, integrals, third, reductions, fourth, direct, new, checks, start, overlooked, event, formula, older, results, entry = self.data["log"][:16]
+        self.assertEqual([e["time"] for e in self.data["log"][:16]], ["16:37", "16:17", "16:07", "15:52", "15:37", "15:16", "15:13", "14:32", "14:32", "14:00", "13:52", "13:51", "10:57", "10:29", "10:29", "06:47"])
         self.assertIn('href="#gg">FAIL · 24 Dec blind gluon test. Second test: INCOMPLETE.', latest[0])
         self.assertIn(f'<li><a href="#first-gluon-number">{build.words(new["highlight"])}</a><span class="scope">{build.words(new["limits"])}</span>', latest[1])
         self.assertIn(f'<li><strong class="verdict">{build.words(overlooked["highlight"])}</strong><span class="scope">{build.words(overlooked["limits"])}</span>', latest[2])
-        self.assertEqual([k for k, e in enumerate(self.data["log"][:7]) if "highlight" in e], [1, 4])
+        self.assertEqual([k for k, e in enumerate(self.data["log"][:13]) if "highlight" in e], [7, 10])
+        for new_entry, term in ((quarks, "it does not confirm the first number"), (quarks, "A mistake common to all events would not be seen."), (owner, "The search for mistakes goes on."), (third, "are not opened"), (reductions, "tests the reduction only"), (integrals, "does not mean wrong"), (integrals, "too few digits for a full test"), (fourth, "stay closed until this is read")):
+            self.assertIn(term, new_entry["limits"])
         self.assertIn("The value is not shown.", new["limits"])
         self.assertIn("does not confirm the gluon number", event["limits"])
         self.assertIn("not whole graphs", direct["limits"])
@@ -556,10 +558,10 @@ class Report(unittest.TestCase):
         self.assertIn("The 134 newest gluon values rest on one set of sample points each.", entry["limits"])
         # Only the newest count of the last graphs is a headline. The entry before keeps its text and its limits.
         self.assertNotRegex("".join(latest), "(?:106|114) of the last 134")
-        self.assertIn("Gluons · 114 of the last 134 graphs at 500 GeV have arrived, 20 are missing", self.data["log"][10]["text"])
-        self.assertIn("Forecasts do not include delays.", self.data["log"][10]["limits"])
-        self.assertIn("Gluons · 106 of the last 134 graphs at 500 GeV have arrived", self.data["log"][11]["text"])
-        self.assertIn("two calculations, not two independent programs", self.data["log"][11]["limits"])
+        self.assertIn("Gluons · 114 of the last 134 graphs at 500 GeV have arrived, 20 are missing", self.data["log"][16]["text"])
+        self.assertIn("Forecasts do not include delays.", self.data["log"][16]["limits"])
+        self.assertIn("Gluons · 106 of the last 134 graphs at 500 GeV have arrived", self.data["log"][17]["text"])
+        self.assertIn("two calculations, not two independent programs", self.data["log"][17]["limits"])
 
     def test_dated_correction_moves_only_the_log(self):
         page = build.render(self.data, self.perf)
@@ -569,13 +571,19 @@ class Report(unittest.TestCase):
         self.assertIn("are of 30 Dec 2026, 01:41 UTC (500 GeV) and 02:11 UTC (693 GeV).", page)
         self.assertIn("The first complete quark number is of 30 Dec 2026, 03:33 UTC.", page)
         # One entry for each result since the last page.
-        entries = page.split('id="log">')[1].split("<time>")[1:8]
+        entries = page.split('id="log">')[1].split("<time>")[1:14]
         for shown, entry, terms in zip(entries, self.data["log"], (
+                ("the finite sum was formed at 16:37 UTC on 31 December", "The integrals were calculated once at this event.", "All 29 quark numbers and all 25 gluon parts are smooth curves there"),
+                ("may be about three times too small, as long as it is low", "Work that only sharpened error estimates was stopped."),
+                ("142 of the integrals that enter only the finite part", "None disagrees.", "91 of the 143 weakest integrals have a second value now, 52 have none yet."),
+                ("38 of 38 quark groups, 23 of 23 gluon groups and 92 quark graphs", "all 137 named gluon lines and 55 of 57 named quark numbers", "29 other quark numbers stand out"),
+                ("2,197 of 2,197 two-loop graphs are equal, 0 different", "Correction to the entry of 14:32", "The 20 value files"),
+                ("running since about 15:00 UTC", "ten groups for the quarks without a closed loop, four for the gluons and, decided at 15:55 UTC, seven"),
                 (build.LOST_TERMS, "11:39 UTC", "108 integrals compared, 71 agree", "none disagrees", "100 integrals in 67 graphs"),
                 ("a second number replaces the first as the provisional one", "The 2,163 other graphs keep their values", "128 two-loop graphs still have only one set of ε values.", "32 of 32 rows in one program, 34 of 34 in the other"),
                 ("443 of 443 groups at the first event, 360 of 360 numerators and 358 of 360 labels at the second", "2,193 of 2,197 equal, 0 different, 4 not compared yet (14:49 UTC)"),
                 ("The effect is measured now for 333 graphs", "This page called the same question settled. That was too strong", "for 144 lines both values come from coarser settings", "For 174 of 202 quark contributions"),
-                ("Correction: this page said that 138 of the 2,197", "It is 135", "it is 155", "In 67 of the 135 (page 177: 87, or 82 with the direct integrals)", "these are 100 integrals", "82 integrals in 61 graphs", "it was 84 graphs"),
+                ("Correction: this page said that 138 of the 2,197", "It is 135", "it is 155", "In 67 of the 135 (at 10:29 UTC this page said 87, or 82 with the direct integrals)", "these are 100 integrals", "82 integrals in 61 graphs", "it was 84 graphs"),
                 ("Quarks (13:43 UTC): 24 of 24 cancel within the limit", "up to 200,000 times our stated error", "18 of 32 sets are complete and all 18 cancel"),
                 ("Two complete gluon graphs and two complete quark graphs agree with an exact formula through the finite part",))):
             self.assertTrue(shown.startswith(f'{entry["time"]}</time><span>{build.words(entry["text"])}'))
@@ -597,7 +605,7 @@ class Report(unittest.TestCase):
         del self.data["corrected_utc"]
         with self.assertRaisesRegex(ValueError, "Log in the future"):
             build.render(self.data, self.perf)
-        del self.data["log"][:25]
+        del self.data["log"][:31]
         self.assertNotIn("was changed on", build.render(self.data, self.perf))
 
     def test_gluon_pole_scope_and_limits_are_visible(self):
@@ -1125,7 +1133,7 @@ class Report(unittest.TestCase):
         page = build.render(self.data, self.perf)
         label = self.as_of.strftime("%d %b %Y · %H:%M UTC")
         self.assertIn(f'Text of <time datetime="{self.data["as_of"]}">{label}</time>', page)
-        updated = build.read_progress()["updated_utc"]
+        updated = build.updated(build.read_progress(), build.read_left())
         self.assertIn(f'Updated <time id="as-of" datetime="{updated}">', page)
         self.assertIn("40 events at the default 7-digit target and 10 with 16 digits requested", page)
         self.assertIn("The largest estimate over all 40", page)
@@ -1479,9 +1487,10 @@ class Report(unittest.TestCase):
         opening = "The first three rows were opened together on 28 Dec at 20:30 UTC."
         self.assertEqual(page.count(opening), 1)
         # The hours in the block on what is left may be among the old hours below.
-        block = build.left_block(build.read_progress())
-        self.assertEqual(page.count(block), 1)
-        without_opening = page.replace(opening, "").replace(block, "")
+        without_opening = page.replace(opening, "")
+        for block in (build.left_block(build.read_left()), build.left_details(build.read_progress(), build.read_left())):
+            self.assertEqual(page.count(block), 1)
+            without_opening = without_opening.replace(block, "")
         for phrase in ("before release.", "12:30–14:00", "15:00–17:00", "20:00 UTC", "20:15 UTC", "20:30 UTC", "20:45 UTC",
                        "21:15 UTC", "under heavy load", "still refuses 1", "59 of 63",
                        "138 s CPU", "500 GeV Missing", "graph values below 1 TeV", "independent one is due"):
@@ -1489,12 +1498,13 @@ class Report(unittest.TestCase):
         missed_fault = "Both checks also passed faults that preserve the total,"
         self.assertEqual(page.count(missed_fault), 1)
         page_without_fault = page.replace(missed_fault, "").replace("The allowances are not proven bounds.", "")
-        self.assertEqual(page_without_fault.count(build.ACCURACY), 1)
-        page_without_fault = page_without_fault.replace(build.ACCURACY, "")
-        # The sentence on the direct program stands in the block and in the log. Two weak points of the gluon number use these words, once each.
-        self.assertEqual(page_without_fault.count(build.LOST_TERMS), 2)
+        # The sentence on the direct program stands in the log only. One weak point of the gluon number uses such a word once.
+        self.assertEqual(page_without_fault.count(build.LOST_TERMS), 1)
         page_without_fault = page_without_fault.replace(build.LOST_TERMS, "")
-        for sentence in (build.OPEN_STARTS, build.ONE_SET_ERRORS):
+        # The checks of the finite sum of the quarks at the second event: above the table and in the log.
+        self.assertEqual(page_without_fault.count(build.words(build.NEWS_PASS)), 2)
+        page_without_fault = page_without_fault.replace(build.words(build.NEWS_PASS), "")
+        for sentence in (build.OPEN_STARTS,):
             self.assertEqual(page_without_fault.count(sentence), 1)
             page_without_fault = page_without_fault.replace(sentence, "")
         for word in ("validated", "confirmed", "proven", "repaired", "solved", "passed", "this afternoon", "this evening", "tonight"):
@@ -2703,8 +2713,8 @@ class Report(unittest.TestCase):
         self.assertIn("12:53</time><span>Correction after a full check: "
                       "for nine of the 390 second values no blind calculation was on record.", other)
         self.assertIn("10:14</time><span>Correction: 357/453 second values by our own rule, not 396.", other)
-        self.assertEqual([v.split("</time>")[0] for v in other.split("<time>")[1:161]],
-                         ["14:32", "14:00", "13:52", "13:51", "10:57", "10:29", "10:29", "06:47", "04:37", "03:23", "00:33", "20:39", "17:26", "13:08", "11:21", "07:16", "06:17", "06:00", "04:27", "04:03", "03:33", "02:11", "01:41", "22:30", "11:14", "10:16", "09:23", "04:04", "03:38", "20:30", "20:20", "19:55", "17:56", "13:30", "13:07", "12:49", "12:33", "12:15", "12:13", "12:13", "11:10", "08:03", "", "16:15", "16:10", "15:50", "12:00", "09:15", "23:21", "23:20", "22:43", "22:28", "22:20", "22:02", "21:56", "21:32",
+        self.assertEqual([v.split("</time>")[0] for v in other.split("<time>")[1:167]],
+                         ["16:07", "15:52", "15:37", "15:16", "15:13", "14:32", "14:32", "14:00", "13:52", "13:51", "10:57", "10:29", "10:29", "06:47", "04:37", "03:23", "00:33", "20:39", "17:26", "13:08", "11:21", "07:16", "06:17", "06:00", "04:27", "04:03", "03:33", "02:11", "01:41", "22:30", "11:14", "10:16", "09:23", "04:04", "03:38", "20:30", "20:20", "19:55", "17:56", "13:30", "13:07", "12:49", "12:33", "12:15", "12:13", "12:13", "11:10", "08:03", "", "16:15", "16:10", "15:50", "12:00", "09:15", "23:21", "23:20", "22:43", "22:28", "22:20", "22:02", "21:56", "21:32",
                           "19:55", "18:00", "17:58", "17:12", "16:58", "16:55", "16:44", "16:26", "16:25", "16:12", "16:06", "15:56", "15:47", "13:19", "13:07", "12:51", "12:50", "12:33", "12:31", "12:14", "12:03", "11:43", "11:41", "11:12",
                           "10:51", "10:47", "10:36", "10:32", "10:10", "09:56", "09:48", "09:45", "09:26", "08:45", "08:43", "08:40", "08:38", "07:12", "06:55", "06:55", "06:33", "06:26", "06:11", "05:34", "05:28", "05:10", "05:02", "04:48", "04:42", "04:08", "03:47", "03:35", "02:43",
                           "02:27", "01:43", "01:04", "23:57", "23:36", "23:12", "22:35", "22:03", "22:01",
@@ -2767,12 +2777,12 @@ class Report(unittest.TestCase):
         remaining = page.replace("So far the exact check has found no wrong value in our real integrals. That is no proof.", "", 1)
         remaining = remaining.replace("These are estimates, not bounds or evidence of wrong values.", "", 1)
         # Wrong values in the second event, found before anything was built on them.
-        found = "The three groups with wrong values of page 177 were calculated again and are in these counts."
+        found = "The three groups that had wrong values at 10:29 UTC, 31 December, were calculated again and are in these counts."
         self.assertEqual(remaining.count(found), 1)
         remaining = remaining.replace(found, "")
         self.assertNotIn("wrong value", remaining.lower())
-        # The sentence on the direct program stands in the block and in the log.
-        self.assertEqual(page.count(build.LOST_TERMS), 2)
+        # The sentence on the direct program stands in the log only.
+        self.assertEqual(page.count(build.LOST_TERMS), 1)
         page = page.replace(build.LOST_TERMS, "")
         for phrase in ("repaired", "05:05", "may slip", "rerunning that step", "13 faulty sets"):
             self.assertNotIn(phrase, page.lower())

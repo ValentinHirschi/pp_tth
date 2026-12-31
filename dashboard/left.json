@@ -1,0 +1,51 @@
+{
+  "schema": "pp-tth-left-v1",
+  "now": "2026-12-31T16:37:00Z",
+  "running": [
+    {"id": "second-4", "name": "Second calculation for the 4 graphs that carry about half of the error", "state": "running",
+     "done": 123, "total": 302, "unit": "steps", "at": "2026-12-31T16:37:00Z",
+     "end": "1 January; at the earliest in the night to 1 January", "note": null},
+    {"id": "second-8", "name": "Second calculation for 8 more graphs", "state": "running",
+     "done": 93, "total": 355, "unit": "steps", "at": "2026-12-31T16:37:00Z",
+     "end": "1 January", "note": null},
+    {"id": "second-12", "name": "Second calculation for the last 12 graphs", "state": "running",
+     "done": 77, "total": 306, "unit": "steps", "at": "2026-12-31T16:37:00Z",
+     "end": "2 January at the latest, 1 January at the earliest", "note": null},
+    {"id": "small", "name": "Small second calculations, 19 graphs", "state": "running",
+     "done": 8, "total": 19, "unit": "graphs", "at": "2026-12-31T16:37:00Z",
+     "end": "in the night to 1 January", "note": "1 more waits for its check, 10 are running."},
+    {"id": "event-gluons", "name": "Second event, gluons", "state": "running",
+     "done": 358, "total": 360, "unit": "groups of integrals", "at": "2026-12-31T16:37:00Z",
+     "end": "one in the evening of 31 December, one in the night or on 1 January", "note": "{rest} still running; the first of them has one of its two sets done."},
+    {"id": "routine", "name": "New events as routine", "state": "running",
+     "done": 2, "total": 3, "unit": "scripts working", "at": "2026-12-31T16:37:00Z",
+     "end": null, "note": "Being tested. With them a new event near the first one should take 4 to 6 hours on 40 processors in place of a day (forecast)."},
+    {"id": "weakest", "name": "Weakest integrals with a second value", "state": "running",
+     "done": 92, "total": 143, "unit": "integrals", "at": "2026-12-31T16:37:00Z",
+     "end": null, "note": "{rest} have no usable second value, which does not mean wrong; about 28 of them stay when the running calculations end."}
+  ],
+  "waiting": [
+    {"id": "event-poles", "name": "Second event, gluon pole sums", "state": "waiting",
+     "done": 18, "total": 32, "unit": "sets", "at": "2026-12-31T13:51:00Z",
+     "end": "the last two groups of gluon integrals", "note": "All {done} cancel; the other {rest} wait."},
+    {"id": "event-finite", "name": "Second event, finite sum of the gluons", "state": "waiting",
+     "done": null, "total": null, "unit": null, "at": null,
+     "end": "the last two groups of integrals", "note": "Expected on 1 January."},
+    {"id": "third-number", "name": "Third gluon number", "state": "waiting",
+     "done": null, "total": null, "unit": null, "at": null,
+     "end": "the second calculations for the 4, 8 and 12 graphs", "note": null}
+  ],
+  "open": [
+    {"name": "Gluons at 693 GeV", "state": "running", "more": "no reliable count yet", "link": "g-gluon-693"},
+    {"name": "Gluons with one light-quark loop", "state": "problem", "more": "first blind test FAILED, second INCOMPLETE", "link": "g-gluon-light"},
+    {"name": "One published number that differs from ours", "state": "problem", "more": null, "link": "g-published"},
+    {"name": "More events, and the integration for a cross section", "state": "none", "more": null, "link": "g-cross-section"}
+  ],
+  "finished": [
+    "four of the seven second calculations (34 graphs)",
+    "numerators and labels at the first event",
+    "reductions repeated in RustRed",
+    "integrals, pole sums and finite sum of the quarks at the second event",
+    "the two extra events for numbers that change unusually"
+  ]
+}

@@ -963,8 +963,11 @@ header>h1{margin:22px 0 4px}
 .overall .stamp{font-size:15px}
 .lead{font-size:18px;line-height:1.45;color:var(--ink);margin-top:8px;max-width:80ch}
 .overview{margin-top:10px}
-.overview .headline{margin:4px 0 8px;font-size:20px;line-height:1.35}
-.overview .made{margin:0 0 10px;color:var(--ink)}
+.top{margin-top:8px}
+.top .headline{margin:2px 0 0;font-size:18px;line-height:1.35;max-width:none}
+.overview h3{margin:22px 0 6px}
+.overview .made{margin:0 0 10px;color:var(--sub)}
+.overview .news{margin:0 0 8px;color:var(--ink)}
 .overview ul{border:1px solid var(--edge);border-radius:14px;padding:4px 18px}
 .overview li{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1.35fr) minmax(0,1.25fr);gap:2px 28px;padding:11px 0;align-items:start;font-size:15px;line-height:1.35}
 .overview li+li{border-top:1px solid var(--grid)}
@@ -978,15 +981,34 @@ header>h1{margin:22px 0 4px}
 .overview .much p{display:flex;justify-content:space-between;gap:12px;color:var(--ink)}
 .overview .much .also{color:var(--sub)}
 .overview .much strong{font-variant-numeric:tabular-nums}
-.overview>.more{color:var(--ink)}
-.overview>.weak{color:var(--ink);border-left:3px solid var(--warm);padding-left:12px}
 .overview>p{margin-top:8px;font-size:15px;color:var(--sub);max-width:none}
 .left{height:auto;margin-top:16px}
 .left>p{max-width:none;margin-top:6px}
 .left .amount{display:flex;flex-wrap:wrap;gap:0 10px;margin-top:8px}
 .left .amount .num{font-family:inherit;font-size:19px;font-weight:620;letter-spacing:0}
-.left>.meter{height:26px}
-.left h4{margin-top:24px;padding-top:16px;border-top:1px solid var(--edge);font-size:19px}
+#what-is-left{border:2px solid var(--link);padding-bottom:14px}
+.left h4{margin-top:16px;font-size:17px;color:var(--sub)}
+.left details{border-top:1px solid var(--grid)}
+.left details p{max-width:none;margin-top:6px;font-size:15px}
+.todo{list-style:none;padding:0;margin:2px 0 0}
+.todo>li{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1.1fr) minmax(0,1.2fr);grid-template-rows:auto 1fr;gap:0 26px;align-items:start;padding:9px 0;border-top:1px solid var(--grid);color:var(--ink);line-height:1.35}
+.todo>li:first-child{border-top:0}
+.todo strong{font-weight:600}
+.todo .meter{height:18px;margin:2px 0 3px}
+.todo .count{display:flex;justify-content:space-between;gap:10px;font-size:15px;font-variant-numeric:tabular-nums}
+.todo .count span+span{color:var(--sub);white-space:nowrap}
+.todo .end{display:grid;grid-template-columns:96px minmax(0,1fr);gap:10px;align-items:start;font-size:15px}
+.todo .end i{font-style:normal;color:var(--sub)}
+.todo .chip{justify-self:start}
+.todo .note{font-size:14.5px;color:var(--sub)}
+.todo>li>.note{grid-area:2/1}
+.todo>li>strong{grid-area:1/1}
+.todo>li>.much{grid-area:1/2/span 2}
+.todo>li>.end{grid-area:1/3/span 2}
+.how{display:flex;gap:9px;font-size:14.5px;color:var(--sub);line-height:1.4}
+.how b{flex:0 0 26px;height:13px;margin-top:4px;border-radius:3px;border:1px solid var(--sub)}
+:is(.meter,.how) .run{background:repeating-linear-gradient(135deg,var(--did) 0 7px,color-mix(in srgb,var(--did) 48%,var(--paper)) 7px 12px)}
+.left>.ready{margin-top:12px;padding-top:10px;border-top:1px solid var(--grid);font-size:14px;color:var(--sub)}
 .road{list-style:none;padding:0;margin:8px 0 12px;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:3px}
 .road li{display:grid;grid-template-rows:38px auto;gap:7px;color:var(--ink);font-size:15px;line-height:1.3}
 .road b{display:grid;place-items:center;background:var(--grid);box-shadow:inset 0 0 0 1px var(--sub)}
@@ -1012,7 +1034,6 @@ header>h1{margin:22px 0 4px}
 .left :is(.runs,.later) li:first-child{border-top:0}
 .runs .meter{height:16px;margin:3px 0 3px}
 .left .at{color:var(--sub);font-weight:400}
-.left h4 .at{font-size:15px}
 .runs strong{font-weight:600}
 .runs strong span{display:block;font-weight:400;color:var(--sub)}
 .keys{list-style:none;padding:0;margin:2px 0 0;display:grid;gap:2px}
@@ -1021,17 +1042,15 @@ header>h1{margin:22px 0 4px}
 .keys .did{background:var(--did)}
 .keys .check{background:var(--check)}
 :is(.keys,.meter) .no{background:var(--warm)}
-:is(.keys,.meter) .todo{background:var(--now)}
 .runs .failed p{color:var(--warm)}
 .staged{position:relative}
 .staged:after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 calc(100%/var(--n) - 1px),var(--sub) calc(100%/var(--n) - 1px) calc(100%/var(--n)))}
 .left .legend-row{margin:4px 0 8px}
 .later li{display:flex;align-items:center;justify-content:space-between;gap:4px 20px;padding:7px 0;border-top:1px solid var(--grid);color:var(--ink)}
-.later span span{display:block;color:var(--sub)}
+.later span span{color:var(--sub);margin-left:12px}
 .chip{flex-shrink:0;font-size:14px;font-weight:600;border:1px solid var(--sub);color:var(--sub);border-radius:20px;padding:2px 11px;white-space:nowrap}
-.chip:is(.prepared,.ordered,.running){border-color:var(--link);color:var(--link)}
+.chip.running{border-color:var(--link);color:var(--link)}
 .chip.running{background:color-mix(in srgb,var(--link) 14%,var(--paper))}
-.chip.preparation{border-style:dashed;border-color:var(--link);color:var(--link)}
 .chip.problem{border-color:var(--warm);color:var(--warm)}
 @media screen and (max-width:900px){
   .road{grid-template-columns:minmax(0,1fr)}
@@ -1095,7 +1114,6 @@ header>h1{margin:22px 0 4px}
 .ticks ul{display:flex;flex-wrap:wrap;gap:5px 22px}
 .ticks li{display:flex;align-items:center;gap:9px}
 .ticks li:before{color:var(--good);width:6px;height:11px;margin-top:-4px}
-.accuracy{margin-top:14px;font-size:15px;color:var(--sub);max-width:none}
 #results p{font-size:16px;line-height:1.5}
 .dated{color:var(--sub);font-size:15px;margin-bottom:8px}
 .older{border-top:1px solid var(--edge)}
@@ -1108,6 +1126,12 @@ header>h1{margin:22px 0 4px}
   header>h1{font-size:30px;margin-top:16px}
   #progress{padding-top:12px}
   .lead{font-size:17px}
+  .top .headline{font-size:16px}
+  .todo>li{display:block;padding:9px 0 10px}
+  .later span span{display:block;margin-left:0}
+  .todo .meter{margin-top:4px}
+  .todo .end{display:flex;gap:9px;align-items:baseline;margin-top:3px}
+  .todo .chip{font-size:13px;padding:1px 8px}
   .overview ul{padding:0 13px}
   .overview li{grid-template-columns:minmax(0,1fr);gap:0;padding:6px 0;line-height:1.3}
   .overview .empty{display:none}
@@ -1122,4 +1146,4 @@ header>h1{margin:22px 0 4px}
   .runs strong span{display:inline;margin-left:8px}
   .ticks ul{margin-top:8px}
 }
-@media print{.road b,.keys b,.chip,.meter,.legend-row b,.steps b{print-color-adjust:exact}}
+@media print{.road b,.how b,.keys b,.chip,.meter,.legend-row b,.steps b{print-color-adjust:exact}}
