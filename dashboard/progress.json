@@ -1,9 +1,14 @@
 {
   "schema": "pp-tth-progress-v1",
-  "updated_utc": "2026-12-31T16:40:00Z",
+  "updated_utc": "2026-12-31T18:22:00Z",
   "overview": {
     "headline": "Since 31 December, 14:32 UTC, a second number replaces the first as the provisional one; its estimated error is about {3.0e-11} GeV⁻².",
-    "news": "Second event, quarks without a light-quark loop: the finite sum was formed at 16:37 UTC on 31 December. All checks passed; the estimated error is {1.2e-11} GeV⁻², below the goal of {6e-10}. The integrals were calculated once at this event. The value is with the project owner. It shows that the stored equations give a complete new event; it does not confirm the first number.",
+    "news": [
+      "Second event, gluons without a light-quark loop: the finite sum was formed once, at 18:13 UTC on 31 December. Two separate programs agree in all 188 numbers. A blind check against the first event, made before anybody read the total, found no disagreement in any of the 12 groups of graphs. The estimated error is {2.3e-11} GeV⁻², below the goal of {6e-10}. The value is with the project owner. With this the second event is complete in both channels without a light-quark loop: integrals, pole sums and finite sums.",
+      "Limits of this sum: six graphs rest on equations made the same day, and 34 of the 362 integrals of their group have no other test yet. A direct calculation ends about midnight; if it disagrees, the result is withdrawn and formed again. Most integrals were calculated once at this event. The blind check does not see a fault that both events share. The 32 pole sums agree in two programs, but four of them and the two totals are weaker tests at the lowest pole, and the poles do not test the finite part.",
+      "Two gluon graphs were calculated again from the Feynman rules. The finite part agrees with the stored value: for the first to about nine digits, for the second to 7.6 digits, within its stated error. Both calculations share the written rules and the event. Both graphs are without poles, and they are two of about 3,000; for the other graphs this is no proof.",
+      "Second event, quarks without a light-quark loop: the finite sum was formed at 16:37 UTC on 31 December. All checks passed; some numbers changed too little to be judged (details). The estimated error is {1.2e-11} GeV⁻², below the goal of {6e-10}. The integrals were calculated once at this event. The value is with the project owner. It shows that the stored equations give a complete new event; it does not confirm the first number."
+    ],
     "made": "The programs, calculations and checks on this page were made by sessions of an AI model, directed by the project owner. A separate check means another session, nearly always of the same model, so both can share its mistakes.",
     "rows": [
       {
@@ -60,7 +65,7 @@
         "link": "g-cross-section",
         "state": "none",
         "bar": null,
-        "text": "More events and the integration",
+        "text": "Two more events have been started; many more events and the integration have not",
         "next": "No date"
       }
     ],
@@ -116,7 +121,7 @@
       ]
     },
     "weakest": {
-      "at": "2026-12-31T16:37:00Z",
+      "at": "2026-12-31T18:00:00Z",
       "bars": [
         {
           "row": "weakest",
@@ -124,16 +129,27 @@
         }
       ],
       "text": [
-        "142 of the integrals that enter only the finite part were also calculated directly by a separate program. None disagrees. In the morning one had disagreed; the cause was found in the direct program. The direct calculations have ended; for the integrals still without a second value two further calculations are running.",
+        "148 of the integrals that enter only the finite part were also calculated directly by a separate program. None disagrees. In the morning one had disagreed; the cause was found in the direct program. The direct calculations have ended; for the integrals still without a second value two further calculations are running.",
+        "The bar follows a rule of counting that changed on 31 December; before that, this page counted by a stricter rule. For some of the 98 the second value has fewer digits than the error would need. The other 45 integrals, in 35 graphs, have no usable second value: 38 have none, and seven have a direct value with fewer than five digits. If the two running calculations end well, 22 integrals in 19 graphs stay. For two more integrals, outside the 45, the direct value agrees to three digits only.",
         "For some integrals the direct value has too few digits for a full test, and one comparison is not decided. The direct program shares nothing with our equations. All false values planted in the comparison were refused. “No second value” does not mean wrong."
       ]
     },
     "event": {
-      "at": "2026-12-31T16:37:00Z",
+      "at": "2026-12-31T18:16:00Z",
       "bars": [
         {
-          "row": "event-gluons",
-          "note": "15 graphs are missing."
+          "name": "Gluons",
+          "total": 360,
+          "unit": "groups of integrals",
+          "parts": [
+            [
+              "did",
+              360,
+              "done"
+            ]
+          ],
+          "note": null,
+          "so_far": false
         },
         {
           "name": "Quarks without a closed loop",
@@ -178,24 +194,46 @@
           "so_far": false
         },
         {
-          "row": "event-poles",
-          "note": null
+          "name": "Pole sums, gluons",
+          "total": 32,
+          "unit": "sums",
+          "parts": [
+            [
+              "did",
+              32,
+              "cancel within the limit"
+            ]
+          ],
+          "note": null,
+          "so_far": false
         },
         {
-          "row": "event-finite",
-          "note": null
+          "name": "Finite sums, quarks and gluons",
+          "total": 2,
+          "unit": "sums",
+          "parts": [
+            [
+              "did",
+              2,
+              "formed"
+            ]
+          ],
+          "note": null,
+          "so_far": false
         }
       ],
       "text": [
         "Same energy (500 GeV), with the Higgs boson turned by one degree. It is meant to show that our stored equations give a complete new event within hours, and it tests the cancellation of the poles at a second place. It does not confirm the gluon number.",
-        "The finite sum of the quarks was formed on 31 December, 16:37 UTC; that of the gluons waits for the last two groups of integrals. In some quark graphs and in 33 gluon graphs a part changes more than usual from the first event to the second; for such numbers two extra events were calculated first (see “The third and the fourth event”).",
+        "Gluons: the integrals and the pole sums are complete since 31 December, 17:57 UTC. All 360 groups were read by another session. All 32 pole sums agree in two programs; the largest difference is about 2 per cent of the limit set before. Four of the sums and the two totals are weaker tests at the lowest pole ({eps1}), because the stated errors added up are above the limit there. The poles do not test the finite part.",
+        "The last group of gluon integrals (six graphs) rests on equations of the same day. 34 of its 362 integrals have no other test yet; a direct calculation of them ends about midnight. If it disagrees, the finite sum of the gluons is withdrawn and formed again.",
+        "The finite sum of the quarks was formed on 31 December, 16:37 UTC, that of the gluons at 18:13 UTC. For the gluons two separate programs agree in all 188 numbers, and a blind check against the first event, made before anybody read the total, found no disagreement in any of the 12 groups of graphs. It does not see a fault that both events share. The estimated error is {2.3e-11} GeV⁻². Most integrals were calculated once at this event. In some quark graphs and in 33 gluon graphs a part changes more than usual from the first event to the second; for such numbers two extra events were calculated first (see “The third and the fourth event”).",
         "In five of the 24 quark pole sums what is left is far below the limit but up to 200,000 times our stated error, because the stated errors there are very small. The cause is a rounding in the files of the event, at most 1.3 per cent of the tolerance; the limit is one third of the tolerance.",
         "The three groups that had wrong values at 10:29 UTC, 31 December, were calculated again and are in these counts."
       ]
     },
     "after": {
       "text": [
-        "The order of this work is decided: first a short trial of a second event, then more second calculations, then direct integrals, then gluons with one light-quark loop. The 693 GeV event, the published number that differs, and more events have no place in this order yet. By now the second event, the second calculations and the direct integrals run side by side."
+        "The order of this work is decided: first a short trial of a second event, then more second calculations, then direct integrals, then gluons with one light-quark loop. The 693 GeV event and the published number that differs have no place in this order yet. By now the direct integrals have ended, the second event is complete in both channels without a light-quark loop, and the second calculations are running. Two more events were started on 31 December: one near the known one and one drawn at random. For more events after these there is no date."
       ]
     },
     "graphs": {
@@ -256,7 +294,7 @@
       ]
     },
     "small": {
-      "at": "2026-12-31T16:37:00Z",
+      "at": "2026-12-31T18:00:00Z",
       "bars": [
         {
           "row": "small",
@@ -264,11 +302,11 @@
         }
       ],
       "text": [
-        "For 19 graphs, with the auxiliary mass on other lines; a second session does six of them. 8 are finished and checked, 1 waits for its check, 10 are running. In the first four the integral the graph needs agrees to 60 digits or more."
+        "For 19 graphs, with the auxiliary mass on other lines; a second session does six of them. At 16:37 UTC, 31 December, 8 of the 19 were finished and checked. By now the five calculations of one session have all ended and agree; two calculations of the other session are running (18:00 UTC). In the first four the integral the graph needs agrees to 60 digits or more."
       ]
     },
     "checks": {
-      "at": "2026-12-31T15:37:00Z",
+      "at": "2026-12-31T18:16:00Z",
       "bars": [
         {
           "name": "Numerators and labels, first event",
@@ -321,11 +359,17 @@
           ],
           "note": null,
           "so_far": false
+        },
+        {
+          "row": "feynman",
+          "note": null
         }
       ],
       "text": [
         "Numerators and labels: 443 of 443 groups at the first event, 360 of 360 numerators and 358 of 360 labels at the second. Another session formed the numerator of every graph in these groups again from the Feynman rules; all agree exactly at random momenta modulo a prime, and each integral that is read is the one that is meant. This does not test the reduction, the integrals, the list of graphs, or a convention both sides share. The 20 value files of the graphs that split into two one-loop factors have no such group and are outside this test.",
-        "Reductions: complete since 31 December, 15:37 UTC. 2,197 of 2,197 two-loop graphs are equal in a second program (RustRed), 0 different (12,300 rows compared at 500 GeV, modulo primes)."
+        "Reductions: complete since 31 December, 15:37 UTC. 2,197 of 2,197 two-loop graphs are equal in a second program (RustRed), 0 different (12,300 rows compared at 500 GeV, modulo primes).",
+        "Six gluon graphs again from the Feynman rules: two of the six two-loop graphs are done. The finite part of the first agrees with the stored value to about nine digits, in two complex numbers. That of the second agrees to 7.6 digits, within its stated error of about {1e-7}. The second holds a finite term that comes from a pole times a term that vanishes in four dimensions; this piece is tested too, and it is not small. The rule for the comparison of the first was fixed before. A new sum at tree level agrees with ours to 15 digits. The new calculation shares the written rules, the event and the algebra program FORM with ours, nothing else. The first is the strongest single test of the finite part so far. Both graphs are without poles, and they are two of about 3,000; for the other graphs this is no proof.",
+        "Closed formula: two two-loop graphs with two top loops in a row agree with a separate closed formula in all eight lines, to 14 or 15 digits. This tests only the simple program for products."
       ]
     },
     "extra": {
@@ -389,9 +433,27 @@
         }
       ],
       "text": [
-        "The third event has the same energy, with the Higgs boson turned by half a degree; it was finished on 31 December, 15:52 UTC. In the finite part all 137 named gluon lines and 55 of 57 named quark numbers are explained as a smooth curve (named: they change more than usual from the first event to the second).",
-        "29 other quark numbers stood out at the third event: 16 without a closed loop and 13 with a closed top loop (12 of these 13 only in the poles). For 87 more numbers with a closed top loop the change is too small to be judged; that is not the same as explained. The two named quark numbers that are left cannot be judged either. The 137 gluon lines are the named ones only.",
-        "A fourth event, a quarter of a degree away, was calculated for the numbers that stood out. All 29 quark numbers and all 25 gluon parts are smooth curves there; nothing stands out. A mistake common to all events would not be seen."
+        "The third event has the same energy, with the Higgs boson turned by half a degree; it was finished on 31 December, 15:52 UTC. In the finite part all 137 named gluon lines and 55 of 57 named quark numbers are explained as a smooth curve (named: they change more than usual from the first event to the second). Ten of these gluon lines stand out only at {eps1}.",
+        "29 other quark numbers stood out at the third event: 16 without a closed loop and 13 with a closed top loop (12 of these 13 only in the poles). For 87 more numbers with a closed top loop the change is too small to be judged; that is not the same as explained. The two named quark numbers that are left cannot be judged either. 25 gluon parts stood out at the third event too. The 137 gluon lines are the named ones only.",
+        "A fourth event, a quarter of a degree away, was calculated for the numbers that stood out. All 29 quark numbers and all 25 gluon parts are smooth curves there; nothing stands out. 8 more gluon parts are open, far below {1e-10} GeV⁻². A mistake common to all events would not be seen."
+      ]
+    },
+    "trials": {
+      "at": "2026-12-31T18:22:00Z",
+      "bars": [
+        {
+          "row": "near",
+          "note": null
+        },
+        {
+          "row": "random",
+          "note": null
+        }
+      ],
+      "text": [
+        "The new event near the known one: for 461 of 462 calculations the straight path is free by the rule fixed before. One passes nearer to a singular point than the rule allows; it is calculated with smaller steps. The calculation has been running since 31 December, 17:30 UTC.",
+        "The event drawn at random, also at 500 GeV: all 42 groups of a sample can be reached on a straight path. From this alone, at most about 7 per cent of all groups cannot (95 per cent confidence). The path check now runs over all 462 groups. Of the 65 judged so far 64 can be reached on a straight path; one passes too close to a singular point for the rule and needs smaller steps.",
+        "On some of the straight paths the equations have a singular point on the path itself, at a place where no physical threshold lies: 7 of 461 groups at the near event, 26 of the first 63 at the random event. The integrals should be smooth there. This is being tested by passing the point on both sides and comparing the two results; the tests are not finished. “Free” and “can be reached” mean here only that no physical threshold is in the way."
       ]
     }
   },
@@ -407,15 +469,15 @@
       "The number is provisional. It is one part of the two-loop term of one channel at one event. It is not a cross section and we have not adopted it.",
       "The value is not shown here, nor its size or its sign. It is with the project owner, who decides on its publication."
     ],
-    "signs": "How a single wrong sign would be seen: at one event only, by the poles for 13,494 of 15,166 lines, or by the comparison of the two events for 15,088. The same wrong sign at both events in the other 1,672 lines (319 graphs), or a mistake in the finite part alone, is seen by neither; there the test of the numerators and labels and the second calculations are the check.",
+    "signs": "How a single wrong sign would be seen: at one event only, by the poles for 13,494 of 15,166 lines, or by the comparison of the two events for 15,088. The same wrong sign at both events in the other 1,672 lines (319 graphs), or the same mistake in the finite part at both events, is seen by neither. There the test of the numerators and labels and the second calculations are the check, with gaps: 20 value files are outside the first, and most graphs have no part in the new second calculations.",
     "agreed": [
       "All pole sums cancel: 32 of 32 rows in one program, 34 of 34 in the other. The largest difference is 3.4 per cent of the limit. At 5 of 128 places the stated errors add up to more than the limit. The prediction was known, so this is no blind test.",
       "The two programs were written separately by two AI sessions and read the same input values. Their agreement tests the adding up, not the input values: an error in the value of a graph would be in both."
     ],
     "weak": [
       "The start values were tested together for 24 graphs of three families. There the poles do not limit the start error. If their open start integrals (start values without another calculation) are as good as the confirmed ones (start values that agree with another calculation), the effect on the finite part is below {1.7e-15} GeV⁻². The other graphs were not tested in this way.",
-      "Of the 2,197 two-loop graphs, 117 have an integral that enters the finite part but no pole and was calculated one way only (a direct calculation counts as a second one here); by a stricter rule (auxiliary mass on other lines) it is 146 (31 December, 16:07 UTC). 51 of these integrals have no usable second value (16:37 UTC). “No second value” does not mean “wrong”. See “Weakest integrals” under “Details of what is left”; the log names the earlier counts.",
-      "Some integrals were calculated with coarser settings; the effect, measured for 333 graphs and assumed for the others, is far below the error.",
+      "Of the 2,197 two-loop graphs, 117 have an integral that enters the finite part but no pole and was calculated one way only (a direct calculation counts as a second one here); by a stricter rule (auxiliary mass on other lines) it is 146 (31 December, 16:07 UTC). Without the direct calculations it is 135 and 155, as before. 45 of the weakest integrals have no usable second value (18:00 UTC). “No second value” does not mean “wrong”. See “Weakest integrals” under “Details of what is left”; the log names the earlier counts.",
+      "Some integrals were calculated with coarser settings; the effect, measured for 333 graphs and assumed for 1,838 others (26 are in neither group), is far below the error.",
       "A common factor that is wrong only from the fourth order in ε on would not be seen by the poles. Two complete gluon graphs agree with an exact formula through the finite part, so such a factor is excluded up to the single graphs; the step from the graphs to the sum is tested separately.",
       "At 5 of 128 pole places our stated errors add up to more than the limit; the poles agree there within the limit as well.",
       "128 two-loop graphs still have only one set of ε values. There the errors rest on one set.",
@@ -507,7 +569,7 @@
     {
       "id": "published",
       "title": "Checks against published numbers",
-      "scope": "Quarks with a closed top loop, at three other events",
+      "scope": "Quarks with a closed top loop, at three other events; gluons at leading colour, being calculated",
       "tag": "Corrected on 30 December"
     },
     {
@@ -665,16 +727,16 @@
       "source": "Gluon graph table at 500 GeV, version 192",
       "updated_utc": "2026-12-31T15:16:02Z",
       "fold": [
+        "Large contributions, counted by a separate AI session: all 2,197 nonzero two-loop graphs with a value were looked at integral by integral. For the first gluon number (state of 31 December, 06:00 UTC): in 1,766 every integral that can matter by the rule below was calculated twice. In 398 some of these integrals were calculated once, none of them with a large contribution. In 33 an integral with a large contribution (above a tenth of the largest) was calculated once. At 08:03 UTC it was 1,770, 403 and 24. For the second gluon number, with the second calculations finished by 14:32 UTC, it is 1,794, 385 and 18. Before 10:29 UTC this page had the first two counts for the first number wrong; the log names them.",
+        "“Calculated twice” includes weaker comparisons: in 641 of the 1,766 graphs some integral has only such a one (645 of 1,770 at 08:03 UTC, not counted again since). In most cases the second value is then the same integral calculated at other values of ε, compared through the fit in ε; in the others it was carried over from a calculation with the auxiliary mass on other lines. In 46 of the 1,766 graphs (50 of 1,770 at 08:03 UTC) some integrals have their second value from an exact relation to other finished calculations. A separate AI session checked on 30 December that no integral counts as calculated twice only because of a relation inside one and the same calculation.",
+        "Correction, 30 December, 17:26 UTC: until now this page said that in 1,727 of 2,063 graphs every integral was calculated twice, in 290 only integrals with small contributions once, and in 46 one with a large contribution once. The first number was too high, because the rule was too narrow. An integral was left out when its part was tiny beside the largest part of the graph; but the parts of a graph cancel strongly, so such a part can still matter in the result. Now an integral also counts when its part at the finite order is above a millionth of the finished finite part. At the same time a wider search found some more second calculations. A count was corrected, no value and no error. For one and the same state of 2,069 graphs, the old rule gave 1,731 and the new one 1,688.",
         "For 2,019 graphs the integrals were calculated with an auxiliary mass (table version 152). We counted how strong the second value is. 875 graphs have one with the mass on other lines, 199 have this integral by integral, and 190 for a part of the integrals. 722 have a second value only with the mass on the same lines, partly a repeat. 33 rest on one set of sample points. Here a second set of sample points counts as a second value; in the bar above it does not always count, so the numbers differ.",
         "819 of the 2,019 agree with values released earlier. For 291 the protection is weakest: the same lines or one set only, and no value released earlier."
       ],
       "note": [
         "Of the 134 new values from the last 134 graphs, of 30 and 31 December, 114 still have no second value (31 December, 14:14 UTC). Each of these rests on one set of sample points. For the 20 that came between 04:17 and 05:40 UTC, 31 December, the errors are estimated. For eight graphs the errors rest on an assumption: that the start values of some integrals, for which there is no other calculation, are as exact as their own program states. Of the 267, 128 have one set of sample points only.",
         "Second calculations finished on 30 December: for four groups of related graphs (20, 2, 8 and 4 graphs) both sets of sample points now exist and agree, and a second reader (a separate AI session) has read them. Until then the groups with 2 and 8 graphs together had carried about 85 per cent of the estimated error of the graphs with one set only; of what was left, the last group had carried about three quarters.",
-        "Stated errors: for 269 graphs without a pole the last step (the fit in ε) was repeated with the poles held at zero; no graph moved by more than three times its stated error, 11 by about as much as that error and most by far less, so many stated errors are much too large. This does not test start values, path, reduction or numerators.",
-        "Large contributions, counted by a separate AI session: all 2,197 nonzero two-loop graphs with a value were looked at integral by integral. For the first gluon number (state of 31 December, 06:00 UTC): in 1,766 every integral that can matter by the rule below was calculated twice. In 398 some of these integrals were calculated once, none of them with a large contribution. In 33 an integral with a large contribution (above a tenth of the largest) was calculated once. At 08:03 UTC it was 1,770, 403 and 24. For the second gluon number, with the second calculations finished by 14:32 UTC, it is 1,794, 385 and 18. Before 10:29 UTC this page had the first two counts for the first number wrong; the log names them.",
-        "“Calculated twice” includes weaker comparisons: in 641 of the 1,766 graphs some integral has only such a one (645 of 1,770 at 08:03 UTC, not counted again since). In most cases the second value is then the same integral calculated at other values of ε, compared through the fit in ε; in the others it was carried over from a calculation with the auxiliary mass on other lines. In 46 of the 1,766 graphs (50 of 1,770 at 08:03 UTC) some integrals have their second value from an exact relation to other finished calculations. A separate AI session checked on 30 December that no integral counts as calculated twice only because of a relation inside one and the same calculation.",
-        "Correction, 30 December, 17:26 UTC: until now this page said that in 1,727 of 2,063 graphs every integral was calculated twice, in 290 only integrals with small contributions once, and in 46 one with a large contribution once. The first number was too high, because the rule was too narrow. An integral was left out when its part was tiny beside the largest part of the graph; but the parts of a graph cancel strongly, so such a part can still matter in the result. Now an integral also counts when its part at the finite order is above a millionth of the finished finite part. At the same time a wider search found some more second calculations. A count was corrected, no value and no error. For one and the same state of 2,069 graphs, the old rule gave 1,731 and the new one 1,688."
+        "Stated errors: for 269 graphs without a pole the last step (the fit in ε) was repeated with the poles held at zero; no graph moved by more than three times its stated error, 11 by about as much as that error and most by far less, so many stated errors are much too large. This does not test start values, path, reduction or numerators."
       ]
     },
     {
@@ -769,12 +831,15 @@
           "state": "done"
         }
       ],
-      "missing_text": "Limits of the two PASS results of 30 December, at 500 and 693 GeV: poles only, nothing about the finite part, and no blind test, because the prediction was known (the blind tests concern one light-quark loop). The two tests are not independent of each other, both programs read the same input values, and errors that cancel in the sum are not seen. Of the entries with new values, 283 of 350 at 500 GeV and 154 of 338 at 693 GeV had no usable test against an older value; 64 of the 154 were compared, but with a value calculated in the same way. We widened the limits for the errors and extended the list of entries after the sizes of the errors were known and before the new differences from the prediction were formed.",
+      "missing_text": "Poles only, and no blind test. The full limits of the two PASS results of 30 December are in the fold.",
       "expected_text": "",
       "state": "done",
       "source": "Coordinator, 30 and 31 December, and list of opened tests",
       "updated_utc": "2026-12-31T06:47:30Z",
-      "note": "The test at 693 GeV without a closed top loop, state of 31 December: the PASS covers the poles only. On integral files at this energy that are less exact than others see “Test of the integral files”; the PASS stays."
+      "note": "The test at 693 GeV without a closed top loop, state of 31 December: the PASS covers the poles only. On integral files at this energy that are less exact than others see “Test of the integral files”; the PASS stays.",
+      "fold": [
+        "Limits of the two PASS results of 30 December, at 500 and 693 GeV: poles only, nothing about the finite part, and no blind test, because the prediction was known (the blind tests concern one light-quark loop). The two tests are not independent of each other, both programs read the same input values, and errors that cancel in the sum are not seen. Of the entries with new values, 283 of 350 at 500 GeV and 154 of 338 at 693 GeV had no usable test against an older value; 64 of the 154 were compared, but with a value calculated in the same way. We widened the limits for the errors and extended the list of entries after the sizes of the errors were known and before the new differences from the prediction were formed."
+      ]
     },
     {
       "id": "gluon-number",
@@ -1210,6 +1275,38 @@
       "note": "The poles were compared with a prediction made from one-loop amplitudes. For the {CF} and {CA} poles this prediction uses constants from the same paper, so there it is not independent of the paper. The sums of our graphs agree with it for all poles at all three events. For the {eps1} pole our cautious error bound is above the limit of the test in five of nine cases ({d33} at each event, {CA} at the first two), so there the agreement is seen but not secured. One published pole, {d33} at {eps2} at the second event, misses the prediction by 7 times its quoted error, which is still only 2 per cent of our general tolerance; at {eps1} no published pole misses it by more than 2.7 quoted errors."
     },
     {
+      "id": "published-gluon",
+      "group": "published",
+      "name": "Gluons at leading colour: a published two-loop value",
+      "unit": "",
+      "total": null,
+      "done": null,
+      "running": null,
+      "steps": [
+        {
+          "text": "Born and one-loop values at three of the four points of the paper: they agree with ours in all printed digits (six)",
+          "state": "done"
+        },
+        {
+          "text": "Two-loop part at one point, without the part with a light-quark loop",
+          "state": "running"
+        },
+        {
+          "text": "The part with a light-quark loop: calculated separately, needs a changed program",
+          "state": "waiting"
+        },
+        {
+          "text": "Our number is fixed, then compared with the published one",
+          "state": "waiting"
+        }
+      ],
+      "missing_text": "The paper is arXiv:2612.27112. It gives the finite two-loop part of {gluon_process} at leading colour (only the highest power of the number of colours) at four points. The published two-loop value is kept from everybody who calculates until our number is fixed. If the two disagree, this page will report that too. The agreement so far says nothing about the two-loop part.",
+      "expected_text": "see the first row of “What is left”.",
+      "state": "running",
+      "source": "Coordinator, 31 December",
+      "updated_utc": "2026-12-31T18:00:00Z"
+    },
+    {
       "id": "code",
       "group": "code",
       "name": "Steps",
@@ -1243,6 +1340,10 @@
       "running": null,
       "steps": [
         {
+          "text": "Two more events: one near the known one, one drawn at random",
+          "state": "running"
+        },
+        {
           "text": "Two-loop numbers at many more events",
           "state": "waiting"
         },
@@ -1251,11 +1352,11 @@
           "state": "waiting"
         }
       ],
-      "missing_text": "Not started. All numbers above are for one or two events.",
+      "missing_text": "The integration has not started. All numbers above are for one or two events.",
       "expected_text": "no date yet.",
-      "state": "waiting",
-      "source": "Coordinator, 30 December",
-      "updated_utc": "2026-12-30T06:17:01Z"
+      "state": "running",
+      "source": "Coordinator, 31 December",
+      "updated_utc": "2026-12-31T18:00:00Z"
     }
   ],
   "finished": [

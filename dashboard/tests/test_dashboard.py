@@ -541,13 +541,14 @@ class Report(unittest.TestCase):
 
     def test_headline_of_the_newest_entry(self):
         latest = build.render(self.data, self.perf).split("<aside>")[1].split("</aside>")[0].split("</li>")
-        quarks, owner, integrals, third, reductions, fourth, direct, new, checks, start, overlooked, event, formula, older, results, entry = self.data["log"][:16]
-        self.assertEqual([e["time"] for e in self.data["log"][:16]], ["16:37", "16:17", "16:07", "15:52", "15:37", "15:16", "15:13", "14:32", "14:32", "14:00", "13:52", "13:51", "10:57", "10:29", "10:29", "06:47"])
+        rules, finite, published, closed, slip, second, more, quarks, owner, integrals, third, reductions, fourth, direct, new, checks, start, overlooked, event, formula, older, results, entry = self.data["log"][:23]
+        self.assertEqual([e["time"] for e in self.data["log"][:23]], ["18:16", "18:13", "18:00", "18:00", "18:00", "17:57", "17:30", "16:37", "16:17", "16:07", "15:52", "15:37", "15:16", "15:13", "14:32", "14:32", "14:00", "13:52", "13:51", "10:57", "10:29", "10:29", "06:47"])
         self.assertIn('href="#gg">FAIL · 24 Dec blind gluon test. Second test: INCOMPLETE.', latest[0])
         self.assertIn(f'<li><a href="#first-gluon-number">{build.words(new["highlight"])}</a><span class="scope">{build.words(new["limits"])}</span>', latest[1])
         self.assertIn(f'<li><strong class="verdict">{build.words(overlooked["highlight"])}</strong><span class="scope">{build.words(overlooked["limits"])}</span>', latest[2])
-        self.assertEqual([k for k, e in enumerate(self.data["log"][:13]) if "highlight" in e], [7, 10])
-        for new_entry, term in ((quarks, "it does not confirm the first number"), (quarks, "A mistake common to all events would not be seen."), (owner, "The search for mistakes goes on."), (third, "are not opened"), (reductions, "tests the reduction only"), (integrals, "does not mean wrong"), (integrals, "too few digits for a full test"), (fourth, "stay closed until this is read")):
+        self.assertEqual([k for k, e in enumerate(self.data["log"][:20]) if "highlight" in e], [14, 17])
+        for new_entry, term in ((published, "kept from everybody who calculates until our number is fixed. A disagreement will be reported too."), (rules, "they are two of about 3,000; for the other graphs this is no proof."), (finite, "is withdrawn and formed again"), (finite, "does not see a fault that both events share"), (finite, "34 of the 362 integrals"), (rules, "only the simple program for products"), (closed, "does not mean wrong"), (closed, "fewer digits than the error would need"),
+                                (slip, "Nobody is known to have read the two copies."), (second, "The poles do not test the finite part."), (second, "weaker tests at the lowest pole"), (more, "the tests are not finished"), (more, "26 of the first 63 at the random event"), (quarks, "it does not confirm the first number"), (quarks, "A mistake common to all events would not be seen."), (owner, "The search for mistakes goes on."), (third, "are not opened"), (reductions, "tests the reduction only"), (integrals, "does not mean wrong"), (integrals, "too few digits for a full test"), (fourth, "stay closed until this is read")):
             self.assertIn(term, new_entry["limits"])
         self.assertIn("The value is not shown.", new["limits"])
         self.assertIn("does not confirm the gluon number", event["limits"])
@@ -558,10 +559,10 @@ class Report(unittest.TestCase):
         self.assertIn("The 134 newest gluon values rest on one set of sample points each.", entry["limits"])
         # Only the newest count of the last graphs is a headline. The entry before keeps its text and its limits.
         self.assertNotRegex("".join(latest), "(?:106|114) of the last 134")
-        self.assertIn("Gluons · 114 of the last 134 graphs at 500 GeV have arrived, 20 are missing", self.data["log"][16]["text"])
-        self.assertIn("Forecasts do not include delays.", self.data["log"][16]["limits"])
-        self.assertIn("Gluons · 106 of the last 134 graphs at 500 GeV have arrived", self.data["log"][17]["text"])
-        self.assertIn("two calculations, not two independent programs", self.data["log"][17]["limits"])
+        self.assertIn("Gluons · 114 of the last 134 graphs at 500 GeV have arrived, 20 are missing", self.data["log"][23]["text"])
+        self.assertIn("Forecasts do not include delays.", self.data["log"][23]["limits"])
+        self.assertIn("Gluons · 106 of the last 134 graphs at 500 GeV have arrived", self.data["log"][24]["text"])
+        self.assertIn("two calculations, not two independent programs", self.data["log"][24]["limits"])
 
     def test_dated_correction_moves_only_the_log(self):
         page = build.render(self.data, self.perf)
@@ -571,8 +572,15 @@ class Report(unittest.TestCase):
         self.assertIn("are of 30 Dec 2026, 01:41 UTC (500 GeV) and 02:11 UTC (693 GeV).", page)
         self.assertIn("The first complete quark number is of 30 Dec 2026, 03:33 UTC.", page)
         # One entry for each result since the last page.
-        entries = page.split('id="log">')[1].split("<time>")[1:14]
+        entries = page.split('id="log">')[1].split("<time>")[1:21]
         for shown, entry, terms in zip(entries, self.data["log"], (
+                ("the first two of six", "to about nine digits, in two complex numbers", "for the second to 7.6 digits, within its stated error", "in all eight lines, to 14 or 15 digits"),
+                ("the finite sum was formed once, at 18:13 UTC", "agree in all 188 numbers", "before anybody read the total", "The value is with the project owner."),
+                ("arXiv:2612.27112", "agree at three points in all printed digits (six)", "9 of 33 groups of integrals are done"),
+                ("148 compared, none disagrees", "98 have a second value; 45, in 35 graphs, have no usable one", "22 in 19 graphs stay"),
+                ("a program test copied a folder that held the closed file with the second gluon value", "removed after about ten minutes", "one of them was printed in a session of our own", "only from a written list of single files"),
+                ("360 of 360 groups of integrals, and 32 of 32 pole sums agree in two programs", "34 of its 362 integrals have no other test yet"),
+                ("for 461 of 462 calculations", "1,744 of 1,755 jobs", "all 42 groups of a sample", "65 are judged (18:22 UTC)"),
                 ("the finite sum was formed at 16:37 UTC on 31 December", "The integrals were calculated once at this event.", "All 29 quark numbers and all 25 gluon parts are smooth curves there"),
                 ("may be about three times too small, as long as it is low", "Work that only sharpened error estimates was stopped."),
                 ("142 of the integrals that enter only the finite part", "None disagrees.", "91 of the 143 weakest integrals have a second value now, 52 have none yet."),
@@ -605,7 +613,7 @@ class Report(unittest.TestCase):
         del self.data["corrected_utc"]
         with self.assertRaisesRegex(ValueError, "Log in the future"):
             build.render(self.data, self.perf)
-        del self.data["log"][:31]
+        del self.data["log"][:38]
         self.assertNotIn("was changed on", build.render(self.data, self.perf))
 
     def test_gluon_pole_scope_and_limits_are_visible(self):
@@ -1502,9 +1510,11 @@ class Report(unittest.TestCase):
         self.assertEqual(page_without_fault.count(build.LOST_TERMS), 1)
         page_without_fault = page_without_fault.replace(build.LOST_TERMS, "")
         # The checks of the finite sum of the quarks at the second event: above the table and in the log.
+        page_without_fault = page_without_fault.replace('(<a href="#left-details">details</a>)', "(details)")
         self.assertEqual(page_without_fault.count(build.words(build.NEWS_PASS)), 2)
         page_without_fault = page_without_fault.replace(build.words(build.NEWS_PASS), "")
-        for sentence in (build.OPEN_STARTS,):
+        # The block on what is left carries its own day and hour, so this one sentence may say "tonight".
+        for sentence in (build.OPEN_STARTS, "The price of an event is being measured tonight."):
             self.assertEqual(page_without_fault.count(sentence), 1)
             page_without_fault = page_without_fault.replace(sentence, "")
         for word in ("validated", "confirmed", "proven", "repaired", "solved", "passed", "this afternoon", "this evening", "tonight"):
@@ -2713,8 +2723,8 @@ class Report(unittest.TestCase):
         self.assertIn("12:53</time><span>Correction after a full check: "
                       "for nine of the 390 second values no blind calculation was on record.", other)
         self.assertIn("10:14</time><span>Correction: 357/453 second values by our own rule, not 396.", other)
-        self.assertEqual([v.split("</time>")[0] for v in other.split("<time>")[1:167]],
-                         ["16:07", "15:52", "15:37", "15:16", "15:13", "14:32", "14:32", "14:00", "13:52", "13:51", "10:57", "10:29", "10:29", "06:47", "04:37", "03:23", "00:33", "20:39", "17:26", "13:08", "11:21", "07:16", "06:17", "06:00", "04:27", "04:03", "03:33", "02:11", "01:41", "22:30", "11:14", "10:16", "09:23", "04:04", "03:38", "20:30", "20:20", "19:55", "17:56", "13:30", "13:07", "12:49", "12:33", "12:15", "12:13", "12:13", "11:10", "08:03", "", "16:15", "16:10", "15:50", "12:00", "09:15", "23:21", "23:20", "22:43", "22:28", "22:20", "22:02", "21:56", "21:32",
+        self.assertEqual([v.split("</time>")[0] for v in other.split("<time>")[1:174]],
+                         ["18:00", "18:00", "18:00", "17:57", "17:30", "16:37", "16:17", "16:07", "15:52", "15:37", "15:16", "15:13", "14:32", "14:32", "14:00", "13:52", "13:51", "10:57", "10:29", "10:29", "06:47", "04:37", "03:23", "00:33", "20:39", "17:26", "13:08", "11:21", "07:16", "06:17", "06:00", "04:27", "04:03", "03:33", "02:11", "01:41", "22:30", "11:14", "10:16", "09:23", "04:04", "03:38", "20:30", "20:20", "19:55", "17:56", "13:30", "13:07", "12:49", "12:33", "12:15", "12:13", "12:13", "11:10", "08:03", "", "16:15", "16:10", "15:50", "12:00", "09:15", "23:21", "23:20", "22:43", "22:28", "22:20", "22:02", "21:56", "21:32",
                           "19:55", "18:00", "17:58", "17:12", "16:58", "16:55", "16:44", "16:26", "16:25", "16:12", "16:06", "15:56", "15:47", "13:19", "13:07", "12:51", "12:50", "12:33", "12:31", "12:14", "12:03", "11:43", "11:41", "11:12",
                           "10:51", "10:47", "10:36", "10:32", "10:10", "09:56", "09:48", "09:45", "09:26", "08:45", "08:43", "08:40", "08:38", "07:12", "06:55", "06:55", "06:33", "06:26", "06:11", "05:34", "05:28", "05:10", "05:02", "04:48", "04:42", "04:08", "03:47", "03:35", "02:43",
                           "02:27", "01:43", "01:04", "23:57", "23:36", "23:12", "22:35", "22:03", "22:01",
@@ -3551,7 +3561,8 @@ class Report(unittest.TestCase):
             day = older.split(">26 Dec 2026</h4>")[1].split("</ul>")[0]
             self.assertIn(term, day.split(f"<time>{t}</time>")[1].split("</li>")[0])
         for name in ("status.json", "index.html", "DATA.md"):
-            text = (build.ROOT / name).read_text()
+            # The block on what is left says with its own hour that the price of an event is being measured.
+            text = (build.ROOT / name).read_text().replace("The price of an event is being measured tonight.", "")
             for stale in ("67,000 CPU", "18,500 CPU", "being measured", "reproduced all 442", "78/80", "138/138",
                           "3 of 17 public events", "two of the 17", "Restart trial since", "used the preceding version"):
                 self.assertNotIn(stale, text)
