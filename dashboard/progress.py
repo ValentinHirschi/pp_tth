@@ -74,7 +74,7 @@ def gluons(sources):
     return {
         "gluon-values": dict(
             total=len(rows), done=valued, running=0, source=source,
-            missing_text=(f"{classes['no value']:,} graphs have no value yet{easy}. "
+            missing_text=((f"{classes['no value']:,} graphs have no value yet{easy}. " if classes["no value"] else "Every graph has a value. ")
                          + (f"Of these, {waiting:,} {'is' if waiting == 1 else 'are'} set aside: a test failed and a direct calculation is needed. " if waiting else "")
                          + (f"In {doubt:,} other{'' if doubt == 1 else 's'} the value may be wrong and is being tested. " if doubt else "")
                          + ("" if doubt else "No graph with a value is set aside because the value may be wrong.")).strip()),
