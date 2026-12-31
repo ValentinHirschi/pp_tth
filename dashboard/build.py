@@ -2274,13 +2274,13 @@ ITEM = {"id", "group", "name", "unit", "total", "done", "running", "missing_text
 RESULT = {"text": ("one event at 500 GeV", "provisional", "one part of one channel", "not a cross section", "not adopted",
                    "process is not finished", "gluons is still missing", "value is not shown", "project owner",
                    "after renormalisation and infrared subtraction in the minimal scheme"),
-          "short": ("Weak points", "20 of the 630 lines", "too weak to count", "22 of 205 lines", "no usable second value", "share older parts of two programs", "estimates without proof", "unexplained difference from published numbers", "one of nine finite parts does not agree"),
-          "agreed": ("frozen before", "24 pole sums", "no blind test", "one graph at one power", "For 610 of the 630 nonzero lines the finite part agrees within the errors with a second value that was calculated separately", "477 graphs without a closed top loop",
-                     "248 when the number was opened", "362 in comparisons made afterwards", "No comparison at the finite order disagreed",
+          "short": ("Weak points", "Limits of the 630 second values", "288 come from different equations", "212 lines are products or simple integrals", "130 use the same equations and the same added mass", "114 of them", "weakest kind", "For 157 lines", "150 of its 256 integrals (to about 37 digits)", "comparison of its own two sets of sample points", "says nothing about the error of the whole sum", "22 of 205 lines", "no usable second value", "share older parts of two programs", "estimates without proof", "unexplained difference from published numbers", "one of nine finite parts does not agree"),
+          "agreed": ("frozen before", "24 pole sums", "no blind test", "one graph at one power", "For 630 of the 630 nonzero lines, that is all of them, the finite part agrees within the errors with a second value that was calculated separately", "477 graphs without a closed top loop",
+                     "248 when the number was opened", "382 in comparisons made afterwards", "No comparison at the finite order disagreed",
                      "Correction, 30 December", "553 lines", "For 18 of these that was wrong", "for most of the others it was checked only afterwards or not one by one", "about 04:30 UTC", "386 lines (364 and 22)", "all four poles", "absolute size", "same tables"),
-          "weak": ("the other 20 of the 630 lines", "too weak to count", "too wide", "69 more lines", "51 because it had the same starting values", "unknown origin", "18 because the second value repeated", "only the rounding", "These 69 have one now",
-                   "Of the 610, 268 have", "other equations", "For 130 it comes from the same equations", "114 of these 130", "weakest check", "157 lines", "fit in ε", "weaker test", "may share a mistake", "75 lines of 50 bubble graphs", "same idea", "15 of these lines", "same textbook formula", "137 lines of 90 graphs", "another method", "Four of the lines", "with a reservation", "in the transport and the arithmetic", "For 19 of the 64", "have not recorded", "repeated for all quark runs only after", "205 lines", "22 were not compared", "no usable second value",
-                   "362 lines were compared after the opening", "The last 69", "fixed by 26 December", "rules were fixed before", "for them too the rule for “agree” was written down", "has not seen the number",
+          "weak": ("The last 20 of the 630 lines", "too weak to count", "too wide", "69 more lines", "51 because it had the same starting values", "unknown origin", "18 because the second value repeated", "only the rounding", "These 69 have one now",
+                   "Of the 630, 288 have", "other equations", "For 130 it comes from the same equations", "114 of these 130", "weakest check", "157 lines", "fit in ε", "weaker test", "may share a mistake", "75 lines of 50 bubble graphs", "same idea", "15 of these lines", "same textbook formula", "137 lines of 90 graphs", "another method", "Four of the lines", "with a reservation", "in the transport and the arithmetic", "For 19 of the 64", "have not recorded", "repeated for all quark runs only after", "205 lines", "22 were not compared", "no usable second value",
+                   "382 lines were compared after the opening", "A further 69", "the last 20 at midnight", "fixed by 26 December", "rules were fixed before", "for them too the rule for “agree” was written down", "has not seen the number",
                    "share older parts of two programs", "common mistake would not be seen there", "Earlier states of the first values", "share their coefficients",
                    "estimated error", "fifty times below", "estimates without proof", "39 of the 205", "not measured", "one event", "not a cross section", "not adopted"),
           "more": ("72 lines", "no pole test protects", "may be too small", "two closed top loops", "only by the test at the finite order",
@@ -2322,6 +2322,7 @@ def validate_overview(p):
         require(count(done) and count(total) and done <= total and total and (row["state"] == "done") <= (done == total), "A bar of the overview does not add up")
         if "total" in row["bar"]:
             require(f"For {done} of the {total} nonzero lines" in " ".join(p["result"]["agreed"]), "The overview and the first number differ")
+    require(all(row["state"] == "provisional" for row in view["rows"] if row["link"] == "first-number"), "A full bar does not finish the first number: it stays provisional")
     light = [row for row in view["rows"] if row["link"] == "g-gluon-light"]
     require(len(light) == 1 and light[0]["state"] == "problem" and "First blind test FAILED, second INCOMPLETE" in light[0]["text"],
             "The overview must show the open blind tests")
@@ -2339,9 +2340,9 @@ def day_time(moment, short=False):
 
 
 def arrivals(r):
-    """How many graphs are expected to have arrived at each time, in the slower case (full) and in the faster one (early)."""
+    """How many graphs are expected to have arrived at each time, in the slow case (late), the middle one (full) and the fast one (early)."""
     start = r["total"] - sum(row["graphs"] for row in r["rows"])
-    return start, [(instant(t), *(start + sum(row["graphs"] for row in r["rows"] if instant(row[case]) <= instant(t)) for case in ("full", "early")))
+    return start, [(instant(t), *(start + sum(row["graphs"] for row in r["rows"] if instant(row[case]) <= instant(t)) for case in ("late", "full", "early")))
                    for t in r["times"]]
 
 
@@ -2351,14 +2352,14 @@ def validate_running(p):
     require(set(r) == {"total", "now", "cases", "times", "rows", "finished", "direct", "text", "quarks", "after", "limit"} and count(r["total"]) and r["rows"] and r["times"]
             and isinstance(r["text"], list) and all(isinstance(x, str) and x.strip() for x in [*r["text"], r["after"], r["limit"]])
             and "Delays are not included" in r["limit"] and "at the earliest" in r["after"], "Check the block of running calculations")
-    require(set(r["cases"]) == {"full", "early"} and all(set(c) == {"name", "short"} and all(x.strip() for x in c.values()) for c in r["cases"].values()),
-            "Name both cases of the forecast")
+    require(set(r["cases"]) == {"late", "full", "early"} and all(set(c) == {"name", "short"} and all(x.strip() for x in c.values()) for c in r["cases"].values()),
+            "Name the three cases of the forecast")
     now = instant(r["now"])
     require(now <= instant(p["updated_utc"]), "The running calculations are newer than the page")
     for row in r["rows"]:
-        require(set(row) == {"graphs", "stage", "stages", "phase", "steps", "state_utc", "early", "full", "test"} and row["phase"] in ("way", "stages", "checks")
+        require(set(row) == {"graphs", "stage", "stages", "phase", "steps", "state_utc", "early", "full", "late", "test"} and row["phase"] in ("way", "stages", "checks")
                 and all(count(row[k]) for k in ("graphs", "stage", "stages")) and row["graphs"] and row["stage"] < row["stages"] + (row["phase"] == "checks")
-                and instant(row["state_utc"]) <= now < instant(row["early"]) <= instant(row["full"]), "Check the rows of the running calculations")
+                and instant(row["state_utc"]) <= now < instant(row["early"]) <= instant(row["full"]) <= instant(row["late"]), "Check the rows of the running calculations")
         require(row["test"] is None if row["phase"] == "checks" else isinstance(row["test"], str) and row["test"].strip(), "Name the next test of every running calculation")
         require(row["phase"] == "way" and row["stage"] == 0 or row["steps"] is None, "Steps belong to the way to the first stage")
         require(row["steps"] is None or len(row["steps"]) == 2 and all(map(count, row["steps"])) and 0 < row["steps"][0] <= row["steps"][1], "Check the steps of the running calculations")
@@ -2370,10 +2371,12 @@ def validate_running(p):
     f = r["direct"]
     require(f is None or set(f) == {"graphs", "early", "full"} and count(f["graphs"]) and f["graphs"] and now < instant(f["early"]) <= instant(f["full"]),
             "Check the direct values for graphs with interpolated integrals")
-    require(points == sorted(points) and len({t for t, _, _ in points}) == len(points) and points[0][0] > now and points[-1][1] == r["total"], "The times must end with the last graph")
+    require(points == sorted(points) and len({t for t, *_ in points}) == len(points) and points[0][0] > now and points[-1][1] == r["total"], "The times must end with the last graph")
     q = r["quarks"]
     require(set(q) == {"lines", "arrived", "checks", "stage", "stages", "state_utc", "early", "full"} and all(count(q[k]) for k in ("lines", "arrived", "checks", "stage", "stages"))
-            and q["arrived"] + q["checks"] <= q["lines"] and 0 < q["stage"] <= q["stages"] and instant(q["state_utc"]) <= now < instant(q["early"]) <= instant(q["full"]),
+            and q["arrived"] + q["checks"] <= q["lines"] and 0 < q["stage"] <= q["stages"] and instant(q["state_utc"]) <= now
+            # Nothing is calculated any more: then no hour for the end, and only then.
+            and (q["early"] is q["full"] is None if q["arrived"] + q["checks"] == q["lines"] else q["early"] and q["full"] and now < instant(q["early"]) <= instant(q["full"])),
             "Check the open quark lines")
 
 
@@ -2384,7 +2387,7 @@ def validate_open_work(p):
     require(sum(row["graphs"] for row in r["rows"]) <= values["total"] - values["done"] <= r["total"], "The running calculations and the missing graphs differ")
     lines = p["overview"]["rows"][0]["bar"]
     require(r["quarks"]["lines"] - r["quarks"]["arrived"] == lines["total"] - lines["done"], "The running calculations and the open quark lines differ")
-    ends = [day_time(max(instant(row[case]) for row in r["rows"])) for case in ("early", "full")]
+    ends = [day_time(max(instant(row[case]) for row in r["rows"])) for case in ("early", "full", "late")]
     row = next(row for row in p["overview"]["rows"] if row["bar"] == {"item": "gluon-values"})
     require(all(end in text for end in ends for text in (row["next"], values["expected_text"])), "The forecast dates in the texts differ from the running calculations")
 
@@ -2412,9 +2415,15 @@ def day_span(early, full):
     return f"between {first} and {last.split(', ')[1] if first.split(', ')[0] == last.split(', ')[0] else last}"
 
 
+def hour_of(value, now):
+    """'17:55', with the day in front if it is another day than that of the table."""
+    when = instant(value)
+    return when.strftime("%H:%M") if when.date() == instant(now).date() else day_time(when)
+
+
 def ready_time(row):
     """'31 Dec, 04:15' or 'between 18:00 and 23:30, 30 Dec'."""
-    early, full = instant(row["early"]), instant(row["full"])
+    early, full = instant(row["early"]), instant(row["late"])
     first, last = day_time(early, True), day_time(full, True)
     day, hour = last.split(", ")
     if early == full:
@@ -2423,6 +2432,17 @@ def ready_time(row):
         return f"between {first.split(', ')[1]} and {hour}, {day}"
     first, last = (x.replace(" ", " ") for x in (first, last))
     return f"between {first} and {last}"
+
+
+def quark_text(q, now):
+    """One sentence or two on the open quark lines: still calculated, being compared, or all there."""
+    at = hour_of(q["state_utc"], now)
+    if q["arrived"] == q["lines"]:
+        return f"All {q['lines']} lines now have a better second value, and it agrees with the first one under tests fixed before (since {at}). Nothing is being calculated here any more. The limits of this comparison stand in the card of the first quark number."
+    if q["early"] is None:
+        return f"They wait for a better second value. Both calculations met their end test at {at}. The new values are being compared with the first ones; until then they do not count."
+    return (f"They wait for a better second value. Both calculations were in stage {q['stage']} of at most {q['stages']} at {at}. "
+            f"They are expected to end {day_span(q['early'], q['full'])} (UTC, forecast). Then come checks.")
 
 
 def waiting(row):
@@ -2458,13 +2478,13 @@ def running_block(p):
     r = p["running"]
     start, points = arrivals(r)
     total, now = r["total"], instant(r["now"]).strftime("%H:%M")
-    def line(when, full, early):
+    def line(when, late, full, early):
         # Work that is done has the colour for finished. What is only expected looks different.
         parts = "".join(f'<span class="{name}" style="width:{100 * n / total:.1f}%"></span>'
-                        for name, n in (("did", start), ("full", full - start), ("early", early - full)) if n)
-        return f'<tr><th scope="row">{when}</th><td aria-hidden="true"><div class="meter">{parts}</div></td><td>{early}</td><td>{full}</td></tr>'
-    chart = line("Now", start, start) + "".join(line(day_time(t, True), full, early) for t, full, early in points)
-    ends = [day_time(max(instant(row[case]) for row in r["rows"])) for case in ("early", "full")]
+                        for name, n in (("did", start), ("late", late - start), ("full", full - late), ("early", early - full)) if n)
+        return f'<tr><th scope="row">{when}</th><td aria-hidden="true"><div class="meter">{parts}</div></td><td>{early}</td><td>{full}</td><td>{late}</td></tr>'
+    chart = line("Now", start, start, start) + "".join(line(day_time(t, True), *counts) for t, *counts in points)
+    ends = [day_time(max(instant(row[case]) for row in r["rows"])) for case in ("early", "full", "late")]
     rows = "".join(running_row(k, row) for k, row in enumerate(sorted((row for row in r["rows"] if row["phase"] != "checks"),
                                                                        key=lambda row: (-row["graphs"], row["full"], row["early"])), 1))
     ended = sorted((row for row in r["rows"] if row["phase"] == "checks"), key=lambda row: (row["full"], row["early"], -row["graphs"]))
@@ -2476,7 +2496,7 @@ def running_block(p):
         check = f'<h4>In the last step and final checks</h4><ul class="checks">{"".join(map(checks_row, ended))}</ul>'
     if start:
         many = f["calculations"]
-        over = f'<p>Finished since {instant(f["since"]).strftime("%H:%M")}: {many} calculation{"s" if many != 1 else ""}, {start} graph{"s" if start != 1 else ""} arrived.'
+        over = f'<p>Finished since {hour_of(f["since"], r["now"])}: {many} calculation{"s" if many != 1 else ""}, {start} graph{"s" if start != 1 else ""} arrived.'
         over += "</p>"
     if d:
         first, last = day_time(instant(d["early"])), day_time(instant(d["full"]))
@@ -2487,18 +2507,19 @@ def running_block(p):
     late = values["total"] - values["done"] - sum(row["graphs"] for row in r["rows"])
     if late:
         later = f"<p>The number of graphs with a value in the overview comes from an earlier table. {late} of the graphs that have arrived are not in it yet.</p>"
-    fast, slow = r["cases"]["early"], r["cases"]["full"]
+    fast, middle, slow = (r["cases"][k] for k in ("early", "full", "late"))
     return f'''<article class="card still" id="still-running"><h3>Still running: what is left of the last {total} gluon graphs and {q["lines"]} quark lines</h3>
     <p class="amount"><span class="num">Arrived {start} of {total}, {total - start} still missing</span><span>({day_time(instant(r["now"]))} UTC)</span></p>
     {left_bar("gluon graphs", left_parts(r))}{over}{later}
     <p class="amount lines"><span class="num">Quark lines: arrived {q["arrived"]} of {q["lines"]}, {q["lines"] - q["arrived"]} still missing</span></p>
     {left_bar("quark lines", (q["arrived"], q["checks"], q["lines"] - q["arrived"] - q["checks"]))}
-    <p>They wait for a better second value. Both calculations were in stage {q["stage"]} of at most {q["stages"]} at {instant(q["state_utc"]).strftime("%H:%M")}. They are expected to end {day_span(q['early'], q['full'])} (UTC, forecast). Then come checks.</p>
+    <p>{quark_text(q, r["now"])}</p>
     <div class="arrive"><table><caption>Gluon graphs that are expected to have arrived, of {total}</caption>
-      <thead><tr><th scope="col">By (UTC)</th><td aria-hidden="true"></td><th scope="col">{words(fast["short"])}</th><th scope="col">{words(slow["short"])}</th></tr></thead><tbody>{chart}</tbody></table>
+      <thead><tr><th scope="col">By (UTC)</th><td aria-hidden="true"></td><th scope="col">{words(fast["short"])}</th><th scope="col">{words(middle["short"])}</th><th scope="col">{words(slow["short"])}</th></tr></thead><tbody>{chart}</tbody></table>
     <div class="say"><p class="case"><b class="did" aria-hidden="true"></b><span><strong>Arrived</strong> by now.</span></p>
       <p class="case"><b class="early" aria-hidden="true"></b><span><strong>{words(fast["short"])}</strong>: {words(fast["name"])}. All there by {ends[0]}.</span></p>
-      <p class="case"><b class="full" aria-hidden="true"></b><span><strong>{words(slow["short"])}</strong>: {words(slow["name"])}. All there by {ends[1]}.</span></p>
+      <p class="case"><b class="full" aria-hidden="true"></b><span><strong>{words(middle["short"])}</strong>: {words(middle["name"])}. All there by {ends[1]}.</span></p>
+      <p class="case"><b class="late" aria-hidden="true"></b><span><strong>{words(slow["short"])}</strong>: {words(slow["name"])}. All there by {ends[2]}.</span></p>
       {"".join(f"<p>{words(text)}</p>" for text in r["text"])}</div></div>
     {check}{details(f"The calculations that are still running ({len(r['rows']) - len(ended)})", f'{legend}<ol class="runs">{rows}</ol>')}{also}
     <p>{words(r["after"])}</p>

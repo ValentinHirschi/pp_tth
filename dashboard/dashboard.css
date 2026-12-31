@@ -1009,7 +1009,8 @@ header>h1{margin:22px 0 4px}
 .arrive :is(td,th):nth-child(n+3){width:92px;white-space:normal;text-align:right;font-family:inherit;letter-spacing:0;font-variant-numeric:tabular-nums}
 .arrive .meter{margin:0;height:18px}
 .arrive .did{background:var(--did)}
-.arrive .full{background:color-mix(in srgb,var(--did) 42%,var(--paper))}
+.arrive .late{background:color-mix(in srgb,var(--did) 64%,var(--paper))}
+.arrive .full{background:color-mix(in srgb,var(--did) 32%,var(--paper))}
 .arrive .early{background:repeating-linear-gradient(135deg,color-mix(in srgb,var(--did) 60%,var(--paper)) 0 1.5px,var(--paper) 1.5px 7px)}
 .say p+p{margin-top:9px}
 .case{display:grid;grid-template-columns:26px 1fr;gap:10px;color:var(--ink)}
@@ -1101,7 +1102,7 @@ header>h1{margin:22px 0 4px}
   .arrive :is(th,td){font-size:14px}
   .arrive thead th{font-size:12.5px}
   .arrive :is(td,th):nth-child(1){width:100px}
-  .arrive :is(td,th):nth-child(n+3){width:58px}
+  .arrive :is(td,th):nth-child(n+3){width:51px}
   .split-key{flex-direction:column}
   .runs li{grid-template-columns:minmax(0,1fr)}
   .runs .who{display:flex;justify-content:space-between}

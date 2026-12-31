@@ -540,14 +540,14 @@ class Report(unittest.TestCase):
         self.assertIn("are of 30 Dec 2026, 01:41 UTC (500 GeV) and 02:11 UTC (693 GeV).", page)
         self.assertIn("The first complete quark number is of 30 Dec 2026, 03:33 UTC.", page)
         first = page.split('id="log">')[1].split("</li>")[0]
-        for term in (f"<time>{self.data['log'][0]['time']}</time>", "of the last 134 graphs at 500 GeV have arrived", "2,995 of 3,077 have a value", "2,721 of 2,944 nonzero values", "The forecast for the last graph has moved again", "In 1,715 of 2,113 two-loop graphs", "in 350 only small contributions", "2,019 of 2,113; none disagrees", "Two graphs, no longer four", "poles held at zero", "we cannot show afterwards which version of our program made the path"):
+        for term in (f"<time>{self.data['log'][0]['time']}</time>", "of the last 134 graphs at 500 GeV have arrived", "98 of the last 134 graphs", "3,041 of 3,077 have a value", "2,725 of 2,990 nonzero values", "No value rests on interpolated integrals any more", "In 1,721 of 2,161 two-loop graphs", "in 395 only small contributions", "2,061 of 2,161; none disagrees", "Of 128 sums of stated errors at 500 GeV, 3 are above the tolerance", "for 108 of 111", "two calculations with 24 graphs ended early", "all 24 have arrived", "All 630 lines at 500 GeV now have a second value and agree under tests fixed before", "5×10<sup>−11</sup></span> GeV⁻² at the finite order"):
             self.assertIn(term, first)
         self.refuses(("log", 0, "time"), (self.now + timedelta(minutes=1)).strftime("%H:%M"))
         self.refuses(("corrected_utc",), (self.now - timedelta(minutes=1)).strftime("%Y-%m-%dT%H:%M:%SZ"), (self.now + timedelta(minutes=1)).strftime("%Y-%m-%dT%H:%M:%SZ"))
         del self.data["corrected_utc"]
         with self.assertRaisesRegex(ValueError, "Log in the future"):
             build.render(self.data, self.perf)
-        del self.data["log"][:12]
+        del self.data["log"][:13]
         self.assertNotIn("was changed on", build.render(self.data, self.perf))
 
     def test_gluon_pole_scope_and_limits_are_visible(self):
@@ -837,7 +837,7 @@ class Report(unittest.TestCase):
         self.refuses(("no_light", "gg", "open"), -1)
 
     def test_dates_and_last_day(self):
-        future = self.as_of + timedelta(days=1)
+        future = self.now + timedelta(days=1)
         self.refuses(("as_of",), future.strftime("%Y-%m-%dT%H:%M:%SZ"))
         self.refuses(("log", 0, "date"), (self.now + timedelta(days=1)).date().isoformat())
         self.refuses(("history", "gg"), {future.date().isoformat(): self.data["work"]["gg"]["calculated"]})
@@ -1120,7 +1120,7 @@ class Report(unittest.TestCase):
         perf["rows"][0]["setting"] = "digits=16"
         with self.assertRaises(ValueError):
             build.render(self.data, perf)
-        self.perf["quark_sample"]["measured_utc"] = (self.as_of + timedelta(days=1)).strftime("%Y-%m-%dT%H:%M:%SZ")
+        self.perf["quark_sample"]["measured_utc"] = (self.now + timedelta(days=1)).strftime("%Y-%m-%dT%H:%M:%SZ")
         with self.assertRaises(ValueError):
             build.render(self.data, self.perf, now=self.now)
 
@@ -1168,7 +1168,9 @@ class Report(unittest.TestCase):
         self.assertEqual(data["map"]["qqbar"]["n1"], "Released")
         self.assertIn(data["release"]["commit"], data["work"]["qqbar"]["next"])
         page = build.render(data, self.perf)
-        for text in ("In audit", "Under test", "not drawn yet", "24 Dec evening", "overnight into 26 Dec", "starting calculations",
+        for source in ((build.ROOT / "status.json").read_text(), page):
+            self.assertNotRegex(source.lower(), r"\bunder test\b")
+        for text in ("In audit", "not drawn yet", "24 Dec evening", "overnight into 26 Dec", "starting calculations",
                      "Package under audit", "No complete finite", "accepted with conditions", "both calculations running",
                      "No result before 26 Dec", "reserved for the gluon", "14:06 UTC", "21:00 UTC", "independent test"):
             for source in ((build.ROOT / "status.json").read_text(), page):
@@ -2600,9 +2602,10 @@ class Report(unittest.TestCase):
         self.assertIn("02:41</time><span>At 500 GeV, 111 of 126 new graphs had first values.", log)
         self.assertIn("05:28</time><span>All 40 blind quark repeats agreed.", log)
         self.assertEqual([v.split("</time>")[0] for v in visible.split("<time>")[1:]],
-                         [self.data["log"][0]["time"], "17:26"])
-        self.assertIn("17:26</time><span>Correction, 30 December: this page said that in 1,727 of 2,063", visible)
-        self.assertIn("The numerators of 2,199 graphs were formed a second time, and all agree modulo two large prime numbers.", visible)
+                         [self.data["log"][0]["time"], "20:39"])
+        self.assertIn("20:39</time><span>Gluons · 52 of the last 134 graphs at 500 GeV have arrived", visible)
+        self.assertIn("17:26</time><span>Correction, 30 December: this page said that in 1,727 of 2,063", log)
+        self.assertIn("The numerators of 2,199 graphs were formed a second time, and all agree modulo two large prime numbers.", log)
         self.assertIn("13:08</time><span>Correction, 30 December: this page said that six of nine finite parts agree", log)
         self.assertIn("11:21</time><span>Correction, 30 December: one of the two programs", log)
         self.assertIn("07:16</time><span>Gluons · 2,911 of 3,077 graphs", log)
@@ -2636,8 +2639,8 @@ class Report(unittest.TestCase):
         self.assertIn("12:53</time><span>Correction after a full check: "
                       "for nine of the 390 second values no blind calculation was on record.", other)
         self.assertIn("10:14</time><span>Correction: 357/453 second values by our own rule, not 396.", other)
-        self.assertEqual([v.split("</time>")[0] for v in other.split("<time>")[1:148]],
-                         ["13:08", "11:21", "07:16", "06:17", "06:00", "04:27", "04:03", "03:33", "02:11", "01:41", "22:30", "11:14", "10:16", "09:23", "04:04", "03:38", "20:30", "20:20", "19:55", "17:56", "13:30", "13:07", "12:49", "12:33", "12:15", "12:13", "12:13", "11:10", "08:03", "", "16:15", "16:10", "15:50", "12:00", "09:15", "23:21", "23:20", "22:43", "22:28", "22:20", "22:02", "21:56", "21:32",
+        self.assertEqual([v.split("</time>")[0] for v in other.split("<time>")[1:149]],
+                         ["17:26", "13:08", "11:21", "07:16", "06:17", "06:00", "04:27", "04:03", "03:33", "02:11", "01:41", "22:30", "11:14", "10:16", "09:23", "04:04", "03:38", "20:30", "20:20", "19:55", "17:56", "13:30", "13:07", "12:49", "12:33", "12:15", "12:13", "12:13", "11:10", "08:03", "", "16:15", "16:10", "15:50", "12:00", "09:15", "23:21", "23:20", "22:43", "22:28", "22:20", "22:02", "21:56", "21:32",
                           "19:55", "18:00", "17:58", "17:12", "16:58", "16:55", "16:44", "16:26", "16:25", "16:12", "16:06", "15:56", "15:47", "13:19", "13:07", "12:51", "12:50", "12:33", "12:31", "12:14", "12:03", "11:43", "11:41", "11:12",
                           "10:51", "10:47", "10:36", "10:32", "10:10", "09:56", "09:48", "09:45", "09:26", "08:45", "08:43", "08:40", "08:38", "07:12", "06:55", "06:55", "06:33", "06:26", "06:11", "05:34", "05:28", "05:10", "05:02", "04:48", "04:42", "04:08", "03:47", "03:35", "02:43",
                           "02:27", "01:43", "01:04", "23:57", "23:36", "23:12", "22:35", "22:03", "22:01",
@@ -3330,7 +3333,7 @@ class Report(unittest.TestCase):
                     altered = deepcopy(perf)
                     altered["rows"][0][field] = values
                     build.render(self.data, altered)
-        perf["measured_utc"] = (self.as_of + timedelta(days=1)).strftime("%Y-%m-%dT%H:%M:%SZ")
+        perf["measured_utc"] = (self.now + timedelta(days=1)).strftime("%Y-%m-%dT%H:%M:%SZ")
         with self.assertRaises(ValueError):
             build.render(self.data, perf, now=self.now)
 
