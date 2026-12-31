@@ -978,6 +978,7 @@ header>h1{margin:22px 0 4px}
 .overview .much p{display:flex;justify-content:space-between;gap:12px;color:var(--ink)}
 .overview .much .also{color:var(--sub)}
 .overview .much strong{font-variant-numeric:tabular-nums}
+.overview>.weak{color:var(--ink);border-left:3px solid var(--warm);padding-left:12px}
 .overview>p{margin-top:8px;font-size:15px;color:var(--sub);max-width:none}
 .left{height:auto;margin-top:16px}
 .left>p{max-width:none;margin-top:6px}
@@ -1006,10 +1007,19 @@ header>h1{margin:22px 0 4px}
 .left dt{color:var(--sub)}
 .left dd{margin:0}
 .runs,.later{list-style:none;padding:0;margin:8px 0 0}
-.runs li{display:grid;grid-template-columns:130px minmax(0,1fr);gap:2px 20px;align-items:start;padding:8px 0;border-top:1px solid var(--grid);color:var(--ink)}
+.runs>li{display:grid;grid-template-columns:200px minmax(0,1fr);gap:2px 20px;align-items:start;padding:8px 0;border-top:1px solid var(--grid);color:var(--ink)}
 .left :is(.runs,.later) li:first-child{border-top:0}
 .runs .meter{height:16px;margin:3px 0 3px}
-.runs .at{color:var(--sub)}
+.left .at{color:var(--sub);font-weight:400}
+.left h4 .at{font-size:15px}
+.runs strong{font-weight:600}
+.runs strong span{display:block;font-weight:400;color:var(--sub)}
+.keys{list-style:none;padding:0;margin:2px 0 0;display:grid;gap:2px}
+.runs .keys li{display:grid;grid-template-columns:18px minmax(0,1fr);gap:9px;padding:0;border:0}
+.keys b{width:18px;height:12px;margin-top:6px;border-radius:3px;border:1px solid var(--sub);background:var(--grid)}
+.keys .did{background:var(--did)}
+.keys .check{background:var(--check)}
+:is(.keys,.meter) .no{background:var(--warm)}
 .runs .failed p{color:var(--warm)}
 .staged{position:relative}
 .staged:after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 calc(100%/var(--n) - 1px),var(--sub) calc(100%/var(--n) - 1px) calc(100%/var(--n)))}
@@ -1017,7 +1027,7 @@ header>h1{margin:22px 0 4px}
 .later li{display:flex;align-items:center;justify-content:space-between;gap:4px 20px;padding:7px 0;border-top:1px solid var(--grid);color:var(--ink)}
 .later span span{display:block;color:var(--sub)}
 .chip{flex-shrink:0;font-size:14px;font-weight:600;border:1px solid var(--sub);color:var(--sub);border-radius:20px;padding:2px 11px;white-space:nowrap}
-.chip:is(.prepared,.running){border-color:var(--link);color:var(--link)}
+.chip:is(.prepared,.ordered,.running){border-color:var(--link);color:var(--link)}
 .chip.running{background:color-mix(in srgb,var(--link) 14%,var(--paper))}
 .chip.preparation{border-style:dashed;border-color:var(--link);color:var(--link)}
 .chip.problem{border-color:var(--warm);color:var(--warm)}
@@ -1106,7 +1116,8 @@ header>h1{margin:22px 0 4px}
   .ticks{display:block}
   .checking{grid-area:2/1/auto/4}
   .runs li,.later li{gap:3px 14px}
-  .runs li{grid-template-columns:minmax(0,1fr)}
+  .runs>li{grid-template-columns:minmax(0,1fr)}
+  .runs strong span{display:inline;margin-left:8px}
   .ticks ul{margin-top:8px}
 }
-@media print{.road b,.chip,.meter,.legend-row b,.steps b{print-color-adjust:exact}}
+@media print{.road b,.keys b,.chip,.meter,.legend-row b,.steps b{print-color-adjust:exact}}
