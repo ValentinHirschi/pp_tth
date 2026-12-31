@@ -532,6 +532,20 @@ class Report(unittest.TestCase):
                        "Loaded only", "Other measured rows · 40/40", "Unmeasured · 16 requested, 15–16 target."):
             self.assertIn(phrase, chart.split('class="plot"')[0])
 
+    def page_of_last_night(self):
+        """The log at 00:33 UTC on 31 December, when the headlines of 30 December were less than 24 hours old."""
+        data = deepcopy(self.data)
+        data["log"] = [e for e in data["log"] if (e["date"], e.get("time", "")) <= ("2026-12-31", "00:33")]
+        data["corrected_utc"] = "2026-12-31T00:33:00Z"
+        return data
+
+    def test_headline_of_the_newest_entry(self):
+        latest = build.render(self.data, self.perf).split("<aside>")[1].split("</aside>")[0].split("</li>")
+        entry = self.data["log"][0]
+        self.assertIn('href="#gg">FAIL · 24 Dec blind gluon test. Second test: INCOMPLETE.', latest[0])
+        self.assertIn(f'<li>{build.words(entry["highlight"])}<span class="scope">{build.words(entry["limits"])}</span>', latest[1])
+        self.assertIn("two calculations, not two independent programs", entry["limits"])
+
     def test_dated_correction_moves_only_the_log(self):
         page = build.render(self.data, self.perf)
         self.assertGreater(self.now, self.as_of)
@@ -540,19 +554,19 @@ class Report(unittest.TestCase):
         self.assertIn("are of 30 Dec 2026, 01:41 UTC (500 GeV) and 02:11 UTC (693 GeV).", page)
         self.assertIn("The first complete quark number is of 30 Dec 2026, 03:33 UTC.", page)
         first = page.split('id="log">')[1].split("</li>")[0]
-        for term in (f"<time>{self.data['log'][0]['time']}</time>", "of the last 134 graphs at 500 GeV have arrived", "98 of the last 134 graphs", "3,041 of 3,077 have a value", "2,725 of 2,990 nonzero values", "No value rests on interpolated integrals any more", "In 1,721 of 2,161 two-loop graphs", "in 395 only small contributions", "2,061 of 2,161; none disagrees", "Of 128 sums of stated errors at 500 GeV, 3 are above the tolerance", "for 108 of 111", "two calculations with 24 graphs ended early", "all 24 have arrived", "All 630 lines at 500 GeV now have a second value and agree under tests fixed before", "5×10<sup>−11</sup></span> GeV⁻² at the finite order"):
+        for term in (f"<time>{self.data['log'][0]['time']}</time>", "of the last 134 graphs at 500 GeV have arrived", "106 of the last 134 graphs", "3,049 of 3,077 have a value", "2,725 of 2,998 nonzero values", "Of 128 sums of stated errors at 500 GeV, 4 are above the tolerance", "5×10<sup>−11</sup></span> GeV⁻² at the finite order", "no value got worse", "93 older result files", "Thirteen integrals were calculated directly", "This tests these integrals only", "8 are in the last step and final checks and 20 are still being calculated", "between about 05:45 and 13:00 UTC on 31 December", "the earlier counts were too low", "55 of 340 gluon files are less exact", "In 1,765 of 2,169 two-loop graphs", "in 374 only small contributions"):
             self.assertIn(term, first)
         self.refuses(("log", 0, "time"), (self.now + timedelta(minutes=1)).strftime("%H:%M"))
         self.refuses(("corrected_utc",), (self.now - timedelta(minutes=1)).strftime("%Y-%m-%dT%H:%M:%SZ"), (self.now + timedelta(minutes=1)).strftime("%Y-%m-%dT%H:%M:%SZ"))
         del self.data["corrected_utc"]
         with self.assertRaisesRegex(ValueError, "Log in the future"):
             build.render(self.data, self.perf)
-        del self.data["log"][:13]
+        del self.data["log"][:14]
         self.assertNotIn("was changed on", build.render(self.data, self.perf))
 
     def test_gluon_pole_scope_and_limits_are_visible(self):
         p = self.data["no_light"]["gluon_poles"]
-        page = build.render(self.data, self.perf)
+        page = build.render(self.page_of_last_night(), self.perf)
         news = page.split("<aside>")[1].split("</aside>")[0]
         self.assertLess(news.index("FAIL"), news.index('href="#gg-n5"'))
         self.assertIn(build.words("Gluon poles · {N5} (no closed top loop) · PASS at 500 and 693 GeV on 30 December."), news)
@@ -647,7 +661,7 @@ class Report(unittest.TestCase):
             self.assertIn(build.words(d[key]), fold)
         for key, term in (("last_check", "{1.7e-33}"), ("last_check", "16 entries"),
                           ("last_limit", "D535, set B"), ("last_limit", "modulo a prime"),
-                          ("stored_693", "25 more graphs"), ("stored_693", "Four results are sealed")):
+                          ("stored_693", "25 more graphs"), ("stored_693", "Four results are sealed"), ("stored_693", "stated errors may be too small"), ("stored_693", "At least 20 of its results"), ("stored_693", "{1e-21}"), ("stored_693", "Not all results of the second set"), ("stored_693", "The poles of the first set were not examined")):
             self.refuses(("no_light", key), d[key].replace(term, ""))
         for text in (fold, (build.ROOT / "DATA.md").read_text()):
             self.assertIn("Four results are sealed, with no comparison reported", text)
@@ -2477,7 +2491,7 @@ class Report(unittest.TestCase):
             self.assertNotIn(text, page)
 
     def test_published_third_event(self):
-        page = build.render(self.data, self.perf)
+        page = build.render(self.page_of_last_night(), self.perf)
         self.assertNotIn("Third event in calculation", page)
         latest = page.split("<aside>")[1].split("</aside>")[0].split("</li>")
         self.assertIn("FAIL", latest[0])
@@ -2547,7 +2561,7 @@ class Report(unittest.TestCase):
                 self.assertEqual(news.count("FAIL ·"), 1)
 
     def test_first_screen_news(self):
-        data = deepcopy(self.data)
+        data = self.page_of_last_night()
         data["log"].insert(0, dict(date="2026-12-24", time="20:44", priority=2, highlight="Later", text="Later"))
         page = build.render(data, self.perf)
         latest = page.split("<aside>")[1].split("</aside>")[0]
@@ -2602,8 +2616,9 @@ class Report(unittest.TestCase):
         self.assertIn("02:41</time><span>At 500 GeV, 111 of 126 new graphs had first values.", log)
         self.assertIn("05:28</time><span>All 40 blind quark repeats agreed.", log)
         self.assertEqual([v.split("</time>")[0] for v in visible.split("<time>")[1:]],
-                         [self.data["log"][0]["time"], "20:39"])
-        self.assertIn("20:39</time><span>Gluons · 52 of the last 134 graphs at 500 GeV have arrived", visible)
+                         [self.data["log"][0]["time"], "00:33"])
+        self.assertIn("00:33</time><span>Gluons · 98 of the last 134 graphs at 500 GeV have arrived", visible)
+        self.assertIn("20:39</time><span>Gluons · 52 of the last 134 graphs at 500 GeV have arrived", log)
         self.assertIn("17:26</time><span>Correction, 30 December: this page said that in 1,727 of 2,063", log)
         self.assertIn("The numerators of 2,199 graphs were formed a second time, and all agree modulo two large prime numbers.", log)
         self.assertIn("13:08</time><span>Correction, 30 December: this page said that six of nine finite parts agree", log)
@@ -2639,8 +2654,8 @@ class Report(unittest.TestCase):
         self.assertIn("12:53</time><span>Correction after a full check: "
                       "for nine of the 390 second values no blind calculation was on record.", other)
         self.assertIn("10:14</time><span>Correction: 357/453 second values by our own rule, not 396.", other)
-        self.assertEqual([v.split("</time>")[0] for v in other.split("<time>")[1:149]],
-                         ["17:26", "13:08", "11:21", "07:16", "06:17", "06:00", "04:27", "04:03", "03:33", "02:11", "01:41", "22:30", "11:14", "10:16", "09:23", "04:04", "03:38", "20:30", "20:20", "19:55", "17:56", "13:30", "13:07", "12:49", "12:33", "12:15", "12:13", "12:13", "11:10", "08:03", "", "16:15", "16:10", "15:50", "12:00", "09:15", "23:21", "23:20", "22:43", "22:28", "22:20", "22:02", "21:56", "21:32",
+        self.assertEqual([v.split("</time>")[0] for v in other.split("<time>")[1:150]],
+                         ["20:39", "17:26", "13:08", "11:21", "07:16", "06:17", "06:00", "04:27", "04:03", "03:33", "02:11", "01:41", "22:30", "11:14", "10:16", "09:23", "04:04", "03:38", "20:30", "20:20", "19:55", "17:56", "13:30", "13:07", "12:49", "12:33", "12:15", "12:13", "12:13", "11:10", "08:03", "", "16:15", "16:10", "15:50", "12:00", "09:15", "23:21", "23:20", "22:43", "22:28", "22:20", "22:02", "21:56", "21:32",
                           "19:55", "18:00", "17:58", "17:12", "16:58", "16:55", "16:44", "16:26", "16:25", "16:12", "16:06", "15:56", "15:47", "13:19", "13:07", "12:51", "12:50", "12:33", "12:31", "12:14", "12:03", "11:43", "11:41", "11:12",
                           "10:51", "10:47", "10:36", "10:32", "10:10", "09:56", "09:48", "09:45", "09:26", "08:45", "08:43", "08:40", "08:38", "07:12", "06:55", "06:55", "06:33", "06:26", "06:11", "05:34", "05:28", "05:10", "05:02", "04:48", "04:42", "04:08", "03:47", "03:35", "02:43",
                           "02:27", "01:43", "01:04", "23:57", "23:36", "23:12", "22:35", "22:03", "22:01",
@@ -2737,7 +2752,7 @@ class Report(unittest.TestCase):
         self.refuses(("log", 0, "time"), "24:00", "00:60")
 
     def test_new_day_headlines_and_dated_observations(self):
-        page = build.render(self.data, self.perf)
+        page = build.render(self.page_of_last_night(), self.perf)
         latest = page.split("<aside>")[1].split("</aside>")[0]
         self.assertIn("Latest developments", latest)
         self.assertNotIn("Last 24 hours", latest)

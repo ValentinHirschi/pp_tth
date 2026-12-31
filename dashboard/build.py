@@ -573,7 +573,7 @@ def validate(data, now):
         "stored_693": ("12:31 UTC", "all colour powers", "442 graphs", "658 results", "693 GeV",
                        "13:12–16:06 UTC", "All 52 repeats agree", "all powers and ε orders",
                        "{4.3e-17} of the largest order", "preset limit {1e-6}", "{7.4e-18}",
-                       "25 more graphs", "Four results are sealed", "no comparison reported"),
+                       "25 more graphs", "Four results are sealed", "no comparison reported", "no longer used for new work", "turned out less exact, by up to {5e-20} of the integral", "stated errors may be too small", "At least 20 of its results need larger errors too", "at the finite order is about {1e-21} GeV⁻². Not all results", "Not all results of the second set", "The poles of the first set were not examined"),
         "repeat_693": ("First sample", "cost and size", "not randomly", "42%",
                        "Shared code, graph list and conventions", "earlier leading-colour reports",
                        "even when values agree", "A search of the author's log",
@@ -2272,10 +2272,10 @@ ITEM = {"id", "group", "name", "unit", "total", "done", "running", "missing_text
         "state", "source", "updated_utc"}
 # The first complete number: what must always stand beside it. The value itself is not published.
 RESULT = {"text": ("one event at 500 GeV", "provisional", "one part of one channel", "not a cross section", "not adopted",
-                   "process is not finished", "gluons is still missing", "value is not shown", "project owner",
+                   "process is not finished", "gluons is still missing", "both the part without light-quark loops", "Closed top loops are included", "scheme and scale are the same for both", "not yet the physical result", "value is not shown", "project owner",
                    "after renormalisation and infrared subtraction in the minimal scheme"),
-          "short": ("Weak points", "Limits of the 630 second values", "288 come from different equations", "212 lines are products or simple integrals", "130 use the same equations and the same added mass", "114 of them", "weakest kind", "For 157 lines", "150 of its 256 integrals (to about 37 digits)", "comparison of its own two sets of sample points", "says nothing about the error of the whole sum", "22 of 205 lines", "no usable second value", "share older parts of two programs", "estimates without proof", "unexplained difference from published numbers", "one of nine finite parts does not agree"),
-          "agreed": ("frozen before", "24 pole sums", "no blind test", "one graph at one power", "For 630 of the 630 nonzero lines, that is all of them, the finite part agrees within the errors with a second value that was calculated separately", "477 graphs without a closed top loop",
+          "short": ("Weak points", "Limits of the 630 second values", "288 come from different equations", "212 lines are products or simple integrals", "130 use the same equations and the same added mass", "114 of them", "weakest kind", "For 157 lines", "all 114 integrals of the second calculation agree with the first one to about 37 digits; 91 of them also agree with calculations of other graphs, to 31 digits or better", "two calculations, not two independent programs", "for 343 of the 418 lines", "for the other 75 it is very probable", "212 products and simple integrals were not examined", "parts of the programs have a common origin", "says nothing about the error of the whole sum", "22 of 205 lines", "no usable second value", "share older parts of two programs", "estimates without proof", "unexplained difference from published numbers", "one of nine finite parts does not agree"),
+          "agreed": ("frozen before", "24 pole sums", "no blind test", "one graph at one power", "For all 630 nonzero lines the finite part agrees within the errors with a second value that was calculated separately", "477 graphs without a closed top loop",
                      "248 when the number was opened", "382 in comparisons made afterwards", "No comparison at the finite order disagreed",
                      "Correction, 30 December", "553 lines", "For 18 of these that was wrong", "for most of the others it was checked only afterwards or not one by one", "about 04:30 UTC", "386 lines (364 and 22)", "all four poles", "absolute size", "same tables"),
           "weak": ("The last 20 of the 630 lines", "too weak to count", "too wide", "69 more lines", "51 because it had the same starting values", "unknown origin", "18 because the second value repeated", "only the rounding", "These 69 have one now",
@@ -2284,7 +2284,7 @@ RESULT = {"text": ("one event at 500 GeV", "provisional", "one part of one chann
                    "share older parts of two programs", "common mistake would not be seen there", "Earlier states of the first values", "share their coefficients",
                    "estimated error", "fifty times below", "estimates without proof", "39 of the 205", "not measured", "one event", "not a cross section", "not adopted"),
           "more": ("72 lines", "no pole test protects", "may be too small", "two closed top loops", "only by the test at the finite order",
-                   "not the tables", "about 80 integrals", "after the opening", "all 366", "weakest to 9 digits", "rest, on the way from the start to the event, on relations")}
+                   "not the tables", "about 80 integrals", "after the opening", "One older run behind the second value of eight lines", "25 of them only to 14 digits", "all 366", "weakest to 9 digits", "rest, on the way from the start to the event, on relations")}
 
 # The overview at the top: one row for each open piece, before every other text.
 OVERVIEW = {"done": "Done", "provisional": "Provisional", "running": "Running", "waiting": "Waiting",
@@ -2321,7 +2321,8 @@ def validate_overview(p):
         done, total = overview_count(p, row["bar"])
         require(count(done) and count(total) and done <= total and total and (row["state"] == "done") <= (done == total), "A bar of the overview does not add up")
         if "total" in row["bar"]:
-            require(f"For {done} of the {total} nonzero lines" in " ".join(p["result"]["agreed"]), "The overview and the first number differ")
+            lines = f"For all {total} nonzero lines" if done == total else f"For {done} of the {total} nonzero lines"
+            require(lines in " ".join(p["result"]["agreed"]), "The overview and the first number differ")
     require(all(row["state"] == "provisional" for row in view["rows"] if row["link"] == "first-number"), "A full bar does not finish the first number: it stays provisional")
     light = [row for row in view["rows"] if row["link"] == "g-gluon-light"]
     require(len(light) == 1 and light[0]["state"] == "problem" and "First blind test FAILED, second INCOMPLETE" in light[0]["text"],
@@ -2438,7 +2439,7 @@ def quark_text(q, now):
     """One sentence or two on the open quark lines: still calculated, being compared, or all there."""
     at = hour_of(q["state_utc"], now)
     if q["arrived"] == q["lines"]:
-        return f"All {q['lines']} lines now have a better second value, and it agrees with the first one under tests fixed before (since {at}). Nothing is being calculated here any more. The limits of this comparison stand in the card of the first quark number."
+        return f"All {q['lines']} lines now have a better second value, and it agrees with the first one under tests fixed before the comparison (since {at}). Nothing is being calculated here any more. The limits of this comparison stand in the card of the first quark number."
     if q["early"] is None:
         return f"They wait for a better second value. Both calculations met their end test at {at}. The new values are being compared with the first ones; until then they do not count."
     return (f"They wait for a better second value. Both calculations were in stage {q['stage']} of at most {q['stages']} at {at}. "
