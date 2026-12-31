@@ -1,6 +1,6 @@
 {
   "as_of": "2026-12-29T22:30:00Z",
-  "corrected_utc": "2026-12-31T20:33:00Z",
+  "corrected_utc": "2026-12-31T22:52:00Z",
   "quark_released": true,
   "gluon_test": {
     "verdict": "FAIL",
@@ -976,11 +976,55 @@
   "log": [
     {
       "date": "2026-12-31",
-      "time": "19:59",
-      "text": "Fifth event, near the first one · Gluons without a light-quark loop: the blind check of the finite sum FAILED in three of twelve groups of graphs. The sum was formed once, at 19:27 UTC; both programs agree. The check allows each group only a small change from the first event; nine groups stayed within it. Nobody has read the total or the size of a change, and the sum is not used for now. All 32 pole sums match the prediction; five of them and both totals are weaker tests. A prediction of the change from the threshold of the top pair fits for all five groups without a closed quark loop, the three failed ones among them; its author knew which groups had failed, but no size. A second test is not sharp for two of the three. The explanation is not finished: a third test, at an event half way between the two, decides.",
-      "limits": "The poles do not test the finite part. Most integrals were calculated once. If the third test does not fit, the finite sum of this event is not used.",
-      "highlight": "Fifth event, near the first one · The blind check of the finite sum FAILED in three of twelve groups of graphs. The explanation is not finished.",
+      "time": "22:40",
+      "text": "Near event, the fifth one · Without a light-quark loop, the finite two-loop parts of gluons and quarks may now be used inside this project. The blind checks FAILED there in 3 of 12 gluon groups and 3 of 6 quark groups. Predictions from the threshold of the top pair explain this. The gluon and quark predictions for the near event were both made after the blind checks had failed; those for the event half way were fixed before any sum there existed. They fit at both events. Each part was formed once, and nobody has read them. Not seen: an error that all these events share, or one that changes smoothly between them. The poles do not test the finite part.",
+      "limits": "Not seen: an error that all these events share, or one that changes smoothly between them. The poles do not test the finite part. Most integrals were calculated once.",
+      "highlight": "Near event, gluons and quarks · The blind checks FAILED in 3 of 12 and 3 of 6 groups of graphs. A prediction from the top-pair threshold explains this and fits at two events, so both finite parts may be used inside this project.",
       "priority": 1
+    },
+    {
+      "date": "2026-12-31",
+      "time": "22:40",
+      "text": "Near event · Quarks without a light-quark loop: the blind check FAILED in three of six groups of graphs. “Three of six groups failed the blind check at this event; a prediction from the threshold, sealed before its author knew which, fits; a half-way event shows a smooth change.” “Calculated once at this event. The poles are the test. The integrals were carried to this event from the first event by differential equations, so an error common to both events is not seen here.” Two tests were run once at 22:39 UTC, at the event half way. The change is smooth in all five groups that can be tested and in all 835 single contributions; in two of the six groups the change is so small that this says little. The prediction fits in all six groups at both events: the change lies inside the predicted band. For one of the three failed groups the prediction lay too near the limit to say whether it would fail. At the event half way the blind check FAILED in two groups, as predicted. All 24 pole sums lie within the limit at both events, two of them weak tests each time.",
+      "limits": "A mistake that grows evenly along the way, that all three events share, or that is small beside the change is not seen by the test of the smooth change."
+    },
+    {
+      "date": "2026-12-31",
+      "time": "22:52",
+      "text": "Checks of single steps · All seven gluon graphs that were calculated again from the Feynman rules agree with the stored values: five to between about six and nine digits, the last two to about four and a half (22:52 UTC). One number differs by 1.6 times its stated error. The last two exclude a mistake in rules, colour, sign or factor, not a deviation below one part in ten thousand. They are seven of about 3,000 graphs, at one event, and no proof for the others.",
+      "limits": "Both calculations share the written rules, the event and the algebra program.",
+      "folded": true
+    },
+    {
+      "date": "2026-12-31",
+      "time": "22:49",
+      "text": "Event drawn at random · All 32 pole sums of the gluons match the prediction in both programs (22:48 UTC). Nine of them and both totals are weaker tests. This is a good result at a far event, and still no test of the finite part, which is not formed yet: it waits for a cross-check by a second route. For the quarks 16 of 24 pole sums are formed (22:49 UTC), and all 16 match; two of them test nothing, and the other 8 wait for two direct test calculations. Two rules for the error estimates were wrong, the first too optimistic for single integrals, the second far too pessimistic for sums. Both were found before any use, and no value changed.",
+      "limits": "The poles do not test the finite part. In 144 of 360 groups the stated error is an estimate taken from the near event. In 5 of 214 test cases the real change was not smaller than the new error estimate.",
+      "folded": true
+    },
+    {
+      "date": "2026-12-31",
+      "time": "22:31",
+      "text": "Event half way between the first and the near one · Gluons without a light-quark loop: the test that decides was made at 22:28 UTC, and the prediction fits. Its rule was fixed at 19:45 and the prediction at 20:00, both UTC, before any two-loop result existed there. The change of all five groups without a closed quark loop is as predicted from the threshold of the top pair, in the real and the imaginary part and in both programs. “Three of twelve groups failed the blind check; one explaining test was not sharp for two of them; a prediction from the threshold, fixed before, fits at two events.” The prediction covers five of the twelve groups; the other seven stayed within the limit. In the blind check at this event one of 12 groups FAILED, as predicted. All 32 pole sums match; four of them and both totals are weaker tests.",
+      "limits": "The poles do not test the finite part. The prediction covers five of twelve groups. An error common to all events, or one that changes smoothly between them, would not be seen."
+    },
+    {
+      "date": "2026-12-31",
+      "time": "22:31",
+      "text": "Gluons with one light-quark loop · The pole sums at the second, the near and the random event agree with a prediction fixed before, 14 of 14 rows. The two blind tests of the finite part stay as they are: the first FAILED, the second is INCOMPLETE. Whether there will be a third test is not decided.",
+      "limits": "The poles do not test the finite part."
+    },
+    {
+      "date": "2026-12-31",
+      "time": "22:31",
+      "text": "More events · A trial says what an event costs: about 75 hours on one processor core for a random event, about half of that near a calculated one. More than half of it goes into error estimates and safety checks. About one random event in five lies near the edge of phase space and needs a look.",
+      "limits": "An estimate from a trial. The integration has not started."
+    },
+    {
+      "date": "2026-12-31",
+      "time": "19:59",
+      "text": "Fifth event, near the first one · Gluons without a light-quark loop: the blind check of the finite sum FAILED in three of twelve groups of graphs. The sum was formed once, at 19:27 UTC; both programs agree. The check allows each group only a small change from the first event; nine groups stayed within it. Nobody has read the total or the size of a change, and the sum is not used for now. All 32 pole sums match the prediction; five of them and both totals are weaker tests. A prediction of the change from the threshold of the top pair fits for all five groups without a closed quark loop, the three failed ones among them; its author knew which groups had failed, but no size. A second test is not sharp for two of the three. A third test, at an event half way between the two, was still to decide; it was made at 22:28 UTC and fits.",
+      "limits": "The poles do not test the finite part. Most integrals were calculated once. Without the third test the finite sum of this event was not to be used."
     },
     {
       "date": "2026-12-31",
@@ -1003,7 +1047,7 @@
     {
       "date": "2026-12-31",
       "time": "19:45",
-      "text": "Quarks without a light-quark loop · The pole sums were tested again with the strict limit, one third of the tolerance: 24 of 24 agree at the first event and at the second. For 8 and 2 of these sums the stated error is wider than the limit, so they are weaker tests. At the near event all integrals without a closed top loop are calculated; the part with one closed top loop is missing, so there is no complete quark sum there.",
+      "text": "Quarks without a light-quark loop · The pole sums were tested again with the strict limit, one third of the tolerance: 24 of 24 agree at the first event and at the second. For 8 and 2 of these sums the stated error is wider than the limit, so they are weaker tests. At this hour the part with one closed top loop was still missing at the near event; it is complete since the evening.",
       "limits": "The poles do not test the finite part."
     },
     {
