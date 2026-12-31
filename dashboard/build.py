@@ -73,6 +73,11 @@ PRIVATE = re.compile(
 # Two weak points of the first gluon number use a word that is refused everywhere else.
 OPEN_STARTS = "If their open start integrals (start values without another calculation) are as good as the confirmed ones (start values that agree with another calculation),"
 ONE_SET_ERRORS = "No error on this page is proven."
+# One sentence on the limit of the change uses a word of our files, one on the direct program a word that is refused everywhere else.
+SEALED_LIMIT = "A limit for the change was formed from the stated errors and sealed before the opening; the change is inside it."
+LOST_TERMS = ("One integral had disagreed by 1.5 parts in 10¹¹, more than its stated error (31 December, 11:39 UTC). The cause was found in the direct program: it lost small terms when it added up to 230 million of them. "
+              "59 integrals were made again with a repaired sum, and each was compared once more by a rule written before. The offset is gone, and this integral now agrees to 2 parts in 10¹³. The direct result for it still has too few digits to count as a full test. "
+              "17 of the 59 repaired values moved by more than their earlier stated error, so the errors stated by the direct program had been too small.")
 OVERCLAIM = re.compile(r"\b(?:prov(?:en|ed)|certifi(?:ed|cation)|validat(?:ed|ion)|confirmed|guaranteed|repaired|solved)\b", re.I)
 
 
@@ -94,8 +99,8 @@ def screen(data):
         if ("The allowances are not proven bounds." in line and isinstance(data, dict)
                 and value in data.get("work", {}).get("gg", {}).get("verdict_lines", [])):
             line = line.replace("The allowances are not proven bounds.", "", 1)
-        for sentence in (OPEN_STARTS, ONE_SET_ERRORS):
-            line = line.replace(sentence, "", 1)
+        for sentence in (OPEN_STARTS, ONE_SET_ERRORS, LOST_TERMS):
+            line = line.replace(unicodedata.normalize("NFKC", sentence), "", 1)
         require(not OVERCLAIM.search(line) and not re.search(r"(?<!\bnot )\bpassed\b", line, re.I),
                 "Unsupported claim")
 
@@ -2265,7 +2270,7 @@ def latest(data, stamp):
             label = f'<a href="#gg-poles">{label}</a>'
         elif label.startswith("Correction:"):
             label = f'<strong class="verdict">{label}</strong>'
-        elif label.startswith("For gluons at 500 GeV"):
+        elif label.startswith(("For gluons at 500 GeV", "Gluons at 500 GeV · Since")):
             label = f'<a href="#first-gluon-number">{label}</a>'
         elif label.startswith("Quarks ·"):
             label = f'<a href="#qq-finite">{label}</a>'
@@ -2282,17 +2287,31 @@ STEP_WORDS = {**STEPS, "open": "Open"}
 ACCURACY = "Errors of unfinished parts are estimates from repeated calculations, not proven bounds."
 ITEM = {"id", "group", "name", "unit", "total", "done", "running", "missing_text", "expected_text",
         "state", "source", "updated_utc"}
-# A weak point of both numbers, and one of the first gluon number that also stands in the overview. Word for word.
-COMMON_FACTOR = "A common factor that is wrong only from the fourth order in ε on would not be seen by the poles. It has been tested for the integrals and for single graphs, not for a complete graph against a formula. Such a test is being made."
-COARSE = ("Some integrals were stated more exactly than they are, because they were calculated with coarser settings (140 bits, 150 orders). If every integral of these calculations is wrong by {1e-38}, about twenty times what was seen in the one group tested, "
-          "the sum moves by at most {1e-16} GeV⁻²; the stated error is {6.9e-11}. For calculations with a coarser series cut the effect is being measured; first measurements in two groups (24 graphs) show start values off by up to {1e-29} of their size, "
-          "and what this does to the graphs is being worked out. An answer is expected on 31 December. The error stays estimated, no bound.")
+# Weak points of both numbers. Word for word.
+def common_factor(kind):
+    return (f"A common factor that is wrong only from the fourth order in ε on would not be seen by the poles. Two complete {kind} graphs agree with an exact formula through the finite part, "
+            "so such a factor is excluded up to the single graphs; the step from the graphs to the sum is tested separately.")
+
+
+COARSE = ("Some integrals were stated more exactly than they are, because they were calculated with coarser settings. The effect is measured now for 333 graphs; for 1,838 graphs an error of {1e-38} of the integral's size is assumed, not measured; 26 graphs are left out. "
+          "All these movements added in absolute size give {8e-17} GeV⁻², about a millionth of the error of the first number. A strict bound, which adds absolute values only, would be larger than the stated error, nearly all of it in two graphs. "
+          "It is a limit and no estimate, but it is not excluded by a measurement.")
+# The second gluon number, word for word: what it is, its error, the sets of ε values, the poles.
+SECOND_NUMBER = (
+    "Since 31 December, 14:32 UTC, a second number replaces the first as the provisional one. 34 of the 2,197 two-loop graphs have a second calculation in it; for 30 of them the auxiliary mass lies on other lines, for 4 on the same lines. "
+    "Two programs, each started once, give the same 47 sums. " + SEALED_LIMIT + " The 2,163 other graphs keep their values, so this says nothing about them.",
+    "The estimated error falls from {6.9e-11} to {3.0e-11} GeV⁻². It is an estimate, no bound. About half of it comes from four graphs whose second calculation is expected on 1 January. "
+    "About 4 per cent of the fall comes from two graphs whose error was estimated anew without a new value.",
+    "128 two-loop graphs still have only one set of ε values.",
+    "All pole sums cancel: 32 of 32 rows in one program, 34 of 34 in the other. The largest difference is 3.4 per cent of the limit. At 5 of 128 places the stated errors add up to more than the limit.")
+NUMBER_OF = "Gluons at 500 GeV, two loops, no light-quark loop, one event"
+HEADLINE, SECOND_REST = SECOND_NUMBER[0].split("one. ", 1)[0] + "one.", SECOND_NUMBER[0].split("one. ", 1)[1]
 # The first complete number: what must always stand beside it. The value itself is not published.
 RESULT = {"text": ("one event at 500 GeV", "provisional", "one part of one channel", "not a cross section", "not adopted",
-                   "process is not finished", "The same part for gluons has its first number since 31 December, 06:27 UTC", "both the part without light-quark loops", "Closed top loops are included", "scheme and scale are the same for both", "not yet the physical result", "value is not shown", "project owner",
+                   "process is not finished", "The same part for gluons has a second number since 31 December, 14:32 UTC", "both the part without light-quark loops", "Closed top loops are included", "scheme and scale are the same for both", "not yet the physical result", "value is not shown", "project owner",
                    "after renormalisation and infrared subtraction in the minimal scheme"),
-          "short": ("Weak points", "Limits of the 630 second values", "288 come from different equations", "212 lines are products or simple integrals", "130 use the same equations and the same added mass", "114 of them", "weakest kind", "For 157 lines", "all 114 integrals of the second calculation agree with the first one to about 37 digits; 91 of them also agree with calculations of other graphs, to 31 digits or better", "two calculations, not two independent programs", "for 343 of the 418 lines", "for the other 75 it is very probable", "212 products and simple integrals were not examined", "parts of the programs have a common origin", "says nothing about the error of the whole sum", "22 of 205 lines", "no usable second value", "share older parts of two programs", "estimates without proof", "unexplained difference from published numbers", "one of nine finite parts does not agree", COMMON_FACTOR,
-                    "The same question is settled for the quark number: where such settings were used, the two calculations of a contribution differ by amounts that together are 0.0003 per cent of the stated error.", "For 174 of 202 quark contributions", "within the limit of the comparison"),
+          "short": ("Weak points", "Limits of the 630 second values", "288 come from different equations", "212 lines are products or simple integrals", "130 use the same equations and the same added mass", "114 of them", "weakest kind", "For 157 lines", "all 114 integrals of the second calculation agree with the first one to about 37 digits; 91 of them also agree with calculations of other graphs, to 31 digits or better", "two calculations, not two independent programs", "for 343 of the 418 lines", "for the other 75 it is very probable", "212 products and simple integrals were not examined", "parts of the programs have a common origin", "says nothing about the error of the whole sum", "22 of 205 lines", "no usable second value", "share older parts of two programs", "estimates without proof", "unexplained difference from published numbers", "one of nine finite parts does not agree", common_factor("quark"),
+                    "an error of {1e-38} of the integral's size is an assumption, not a measurement", "The effect on the second values was not calculated.", "For 144 lines both values come from coarser settings.", "together are 0.0003 per cent of the stated error.", "For 174 of 202 quark contributions", "within the limit of the comparison"),
           "agreed": ("frozen before", "24 pole sums", "no blind test", "one graph at one power", "For all 630 nonzero lines the finite part agrees within the errors with a second value that was calculated separately", "477 graphs without a closed top loop",
                      "248 when the number was opened", "382 in comparisons made afterwards", "No comparison at the finite order disagreed",
                      "Correction, 30 December", "553 lines", "For 18 of these that was wrong", "for most of the others it was checked only afterwards or not one by one", "about 04:30 UTC", "386 lines (364 and 22)", "all four poles", "absolute size", "same tables"),
@@ -2328,8 +2347,8 @@ def overview_count(p, bar):
 
 def validate_overview(p):
     view = p["overview"]
-    require(set(view) == {"headline", "made", "rows", "weak", "limit"} and all(term in view["headline"] for term in HEADLINE) and all(term in view["made"] for term in MADE), "Say who made the calculations and what a separate check is")
-    require(view["weak"] == COARSE, "The overview must name the newest weak point word for word")
+    require(set(view) == {"headline", "made", "rows", "number", "weak", "limit"} and view["headline"] == HEADLINE and view["number"] == [SECOND_REST, *SECOND_NUMBER[1:]] and all(term in view["made"] for term in MADE), "Say which number is the provisional one, who made the calculations and what a separate check is")
+    require(view["weak"] == COARSE, "The overview must name the weak point word for word")
     require("not the way to a cross section" in view["limit"] and view["rows"], "Keep the limit of the overview")
     places = {"first-number", "first-gluon-number", "what-is-left", *(f"g-{g['id']}" for g in p["groups"]), *(f"p-{i['id']}" for i in p["items"])}
     for row in view["rows"]:
@@ -2366,25 +2385,22 @@ def day_time(moment, short=False):
 
 # The block "What is left". Every piece of work has a word for its state, not only a colour.
 PIECES = {"done": "Done", "now": "Now", "waiting": "Not started", "failed": "Failed"}
-RUNS = ("done", "running", "way")
+SECOND_WORDS = {"done": "Finished", "running": "Running"}
+RUNS = tuple(SECOND_WORDS)
 CHIPS = {"ordered": "Ordered", "prepared": "Prepared", "preparation": "In preparation", "running": "Running", "none": "Not started", "problem": "Open problem"}
 MADE = ("made by sessions of an AI model, directed by the project owner", "A separate check means another session, nearly always of the same model, so both can share its mistakes.")
 
 
-HEADLINE = ("first complete number (31 December, 06:27 UTC)", "It is provisional and holds for one event.")
-# The first gluon number: its weak points stand word for word. The value, its size and its sign are not published.
+# The gluon number: its weak points stand word for word. The value, its size and its sign are not published.
 GLUON_RESULT = {
-    "text": ("one event at 500 GeV", "3,121 graphs count", "3,070 have a value and 51 are exactly zero", "all powers of the number of colours, with zero, one or two closed top loops", "after renormalisation and infrared subtraction in the minimal scheme",
-             "scale and scheme are the same for both", "provisional", "one part of the two-loop term of one channel at one event", "not a cross section", "not adopted", "value is not shown", "nor its size or its sign", "project owner", "an estimate and no bound", "Its share of the number is not given"),
-    "agreed": ("fixed at 06:06 UTC, before any pole of this sum was tested", "All 128 pole sums (32 combinations at four powers of 1/ε)", "within a limit that was set before", "no blind test", "written separately by two AI sessions", "all 47 finite sums from the same input values", "39 digits",
-               "tests the adding up, not the input values: an error in the value of a graph would be in both"),
+    "text": (SECOND_NUMBER[0], SECOND_NUMBER[1], "one event at 500 GeV", "3,121 graphs count", "3,070 have a value and 51 are exactly zero", "all powers of the number of colours, with zero, one or two closed top loops", "after renormalisation and infrared subtraction in the minimal scheme",
+             "scale and scheme are the same for both", "The number is provisional", "one part of the two-loop term of one channel at one event", "not a cross section", "not adopted", "value is not shown", "nor its size or its sign", "project owner", "Its share of the number is not given"),
+    "agreed": (SECOND_NUMBER[3], "no blind test", "written separately by two AI sessions", "tests the adding up, not the input values: an error in the value of a graph would be in both"),
     "weak": ("The start values were tested together for 24 graphs of three families. There the poles do not limit the start error. " + OPEN_STARTS + " the effect on the finite part is below {1.7e-15} GeV⁻². The other graphs were not tested in this way.",
-             "Of the 2,197 two-loop graphs, 138 have an integral that enters the finite part but no pole and was calculated one way only. In 87 of them at least one such integral has no test of its end value at all: no closed form, no relation, no other calculation. The search for further tests is finished (31 December, 08:20 UTC).",
-             "This count includes the three second calculations finished this morning, which are not in the first number yet.", "Direct calculations of these integrals by another method are running",
-             "it is 136 graphs, and 82 of them have at least one integral without any test of its end value", "126 integrals (before: 140)",
-             "All twelve agree, to 5.7 to 13.9 digits (31 December, 06:41 UTC). The direct calculation itself claimed only 3 digits for two of them and 5 digits for ten, and the limits of the test followed from that. This excludes gross errors in these twelve only.",
-             COARSE, COMMON_FACTOR,
-             "At 6 of 128 pole places our stated errors add up to more than the limit; the poles agree there within the limit as well.", "162 graphs have one set of sample points: here the errors rest on one set. " + ONE_SET_ERRORS, "301 values have no second value.", "Most of the programs and checks come from sessions of one AI model.")}
+             "Of the 2,197 two-loop graphs, 135 have an integral that enters the finite part but no pole and was calculated one way only; by a stricter rule (auxiliary mass on other lines) it is 155.",
+             "In 67 of the 135 at least one such integral has no test of its end value; these are 100 integrals; by a second count, which asks only for the digits the sum needs, it is 82 integrals in 61 graphs. “No test” does not mean “wrong”.",
+             COARSE, common_factor("gluon"), "At 5 of 128 pole places our stated errors add up to more than the limit; the poles agree there within the limit as well.",
+             SECOND_NUMBER[2] + " There the errors rest on one set. " + ONE_SET_ERRORS, "267 values have no second value.", "Most of the programs and checks come from sessions of one AI model.")}
 
 
 def validate_gluon_result(r):
@@ -2394,7 +2410,7 @@ def validate_gluon_result(r):
 
 
 def gluon_result_card(r):
-    """The first gluon number: what was added, what agreed and what is weak, all visible. Never its value."""
+    """The gluon number: what was added, what agreed and what is weak, all visible. Never its value."""
     def points(name):
         return "".join(f"<li>{words(text)}</li>" for text in r[name])
     return f'''<article class="card result" id="first-gluon-number"><h3>{words(r["title"])}<span class="tag">{escape(r["tag"])}</span></h3>
@@ -2408,36 +2424,37 @@ def validate_bars(part, now):
     for b in part["bars"]:
         require(set(b) == {"name", "total", "about", "unit", "parts", "note"} and b["name"].strip() and b["unit"].strip() and count(b["total"]) and b["total"]
                 and type(b["about"]) is bool and (b["note"] is None or b["note"].strip()) and b["parts"]
-                and all(len(x) == 3 and x[0] in ("did", "check", "no", "open") and count(x[1]) and x[2].strip() for x in b["parts"]), "Check the bars of the block on what is left")
+                and all(len(x) == 3 and x[0] in ("did", "check", "no", "todo", "open") and count(x[1]) and x[2].strip() for x in b["parts"]), "Check the bars of the block on what is left")
         n = sum(x[1] for x in b["parts"])
         require(n == b["total"] if any(x[0] == "open" for x in b["parts"]) else n <= b["total"], f"The parts do not add up: {b['name']}")
     require(instant(part["at"]) <= now, "A state of the block on what is left is in the future")
 
 
 def validate_left(p):
-    """What is left: second calculations, checks of the weakest integrals, the second event, later work; then what is done."""
+    """What is left: second calculations, checks of the weakest integrals, the second event, checks of the whole, open work; then what is done."""
     r = p["left"]
-    require(set(r) == {"now", "second", "weakest", "event", "after", "graphs", "quarks", "number"} and isinstance(r["quarks"], str) and r["quarks"].strip(), "Check the block on what is left")
+    require(set(r) == {"now", "second", "small", "weakest", "event", "checks", "after", "graphs", "quarks", "number"} and isinstance(r["quarks"], str) and r["quarks"].strip(), "Check the block on what is left")
     now = instant(r["now"])
     require(now <= instant(p["updated_utc"]), "The block on what is left is newer than the page")
     def texts(part, *terms):
-        require(isinstance(part["text"], list) and part["text"] and all(isinstance(x, str) and x.strip() for x in part["text"])
+        require(isinstance(part["text"], list) and all(isinstance(x, str) and x.strip() for x in part["text"])
                 and all(term in " ".join(part["text"]) for term in terms), "Keep the limits in the block on what is left")
     s = r["second"]
     require(set(s) == {"rows", "at", "text"} and s["rows"] and instant(s["at"]) <= now, "Check the second calculations")
     for row in s["rows"]:
-        require(set(row) == {"graphs", "state", "stage", "stages", "note"} and row["state"] in RUNS and count(row["graphs"]) and row["graphs"]
-                and (row["note"] is None or row["note"].strip()) and (row["state"] == "running") == (row["stage"] is not None) == (row["stages"] is not None)
-                and (row["state"] != "running" or count(row["stage"]) and count(row["stages"]) and 1 <= row["stage"] <= row["stages"]), "Check the rows of the second calculations")
+        require(set(row) == {"graphs", "state", "note"} and row["state"] in RUNS and count(row["graphs"]) and row["graphs"]
+                and (row["note"] is None or row["note"].strip()) and (row["state"] == "done" or "expected on" in (row["note"] or "")), "Check the rows of the second calculations")
     require(any("the same lines for the auxiliary mass" in (row["note"] or "") and "no second calculation in another setup" in row["note"] for row in s["rows"]), "Say which second calculation uses the same setup")
-    texts(s, "one set of sample points only", "did not wait for them", "meant to make its error smaller", "a result outside the stated errors would show a mistake", "share of the stages, not of the time",
-          "in 2 graphs it differs by 1.3 times that error", "17 of the 30 differ by more than the error in use", "An error common to both calculations would not be seen", "the first number and its estimated error stand")
-    w, e = r["weakest"], r["event"]
-    for part in (w, e):
-        require(set(part) == {"bars", "at", "text"}, "Check the parts of the block on what is left")
-        validate_bars(part, now)
-    texts(w, "shares nothing with our equations", "All false values planted in the comparison were refused", "the error of the direct program, not ours", "have no test of their end value", "calculated one way only")
-    texts(e, "the equations of a mirrored group", "could not be completed yet", "There is no time for “one event” yet", "it does not confirm the first number")
+    ready = sum(row["graphs"] for row in s["rows"] if row["state"] == "done")
+    texts(s, f"All {ready} graphs of the finished calculations are in the second number.", "A third number is formed once", "one set of sample points only", "a result outside the stated errors would show a mistake",
+          "An error common to both calculations would not be seen", "forecasts")
+    for name in ("small", "weakest", "event", "checks"):
+        require(set(r[name]) == {"bars", "at", "text"}, "Check the parts of the block on what is left")
+        validate_bars(r[name], now)
+    texts(r["small"])
+    texts(r["weakest"], "shares nothing with our equations", "All false values planted in the comparison were refused", "the error of the direct program, not ours", LOST_TERMS, "stay without a test")
+    texts(r["event"], "It does not confirm the gluon number.", "The finite sums are not opened.", "none that all share", "times our stated error", "were calculated again")
+    texts(r["checks"], "This does not test the reduction, the integrals, the list of graphs, or a convention both sides share.")
     a = r["after"]
     places = {"first-gluon-number", *(f"g-{g['id']}" for g in p["groups"])}
     require(set(a) == {"rows", "text"} and a["rows"] and all(set(x) == {"text", "state", "more", "link"} and x["text"].strip() and x["state"] in CHIPS and (x["more"] is None or x["more"].strip())
@@ -2480,32 +2497,19 @@ def clock(moment):
 
 
 def second_row(k, row):
-    """One second calculation: finished, in a stage, or on the way to the first one."""
-    did = now = 0
-    if row["state"] == "done":
-        text, did = "Finished, accepted by both readers", 100
-    elif row["state"] == "way":
-        text = "Running, on the way to the first stage"
-    else:
-        text = f"Running, stage {row['stage']} of at most {row['stages']}"
-        did, now = 100 * (row["stage"] - 1) / row["stages"], 100 / row["stages"]
-    parts = "".join(f'<span class="{name}" style="width:{width:.2f}%"></span>' for name, width in (("did", did), ("now", now)) if width)
-    staged = f' staged" style="--n:{row["stages"]}' if row["state"] == "running" else ""
+    """One second calculation: a full bar when it is finished, an empty one while it runs."""
+    text = SECOND_WORDS[row["state"]]
+    part = '<span class="did" style="width:100.00%"></span>' if row["state"] == "done" else ""
     note = f'<p class="at">{words(row["note"])}</p>' if row["note"] else ""
-    return (f'<li class="{row["state"]}"><strong>Calculation {k}<span>{row["graphs"]} graphs</span></strong><div><div class="meter{staged}" role="img" aria-label="{escape(text)}">{parts}</div>'
+    return (f'<li class="{row["state"]}"><strong>Calculation {k}<span>{row["graphs"]} graphs</span></strong><div><div class="meter" role="img" aria-label="{escape(text)}">{part}</div>'
             f'<p>{text}</p>{note}</div></li>')
 
 
 def second_calculations(s):
     done = [row for row in s["rows"] if row["state"] == "done"]
     rows = "".join(second_row(k, row) for k, row in enumerate(s["rows"], 1))
-    # The legend shows only what occurs in the bars.
-    states = {row["state"] for row in s["rows"]}
-    keys = (("did", "Done", "done" in states or any(row["state"] == "running" and row["stage"] > 1 for row in s["rows"])), ("now", "Stage running", "running" in states),
-            ("", "Stages not started", "way" in states or any(row["state"] == "running" and row["stage"] < row["stages"] for row in s["rows"])))
-    legend = "".join(f'<span><b{f" class={chr(34)}{name}{chr(34)}" if name else ""}></b>{text}</span>' for name, text, shown in keys if shown)
-    return (f'<h4>Second calculations that are meant to make the error smaller</h4><p class="amount"><span class="num">{len(done)} of {len(s["rows"])} finished, for {sum(row["graphs"] for row in done)} graphs</span><span>{clock(s["at"])}</span></p>'
-            f'<ol class="runs">{rows}</ol><p class="legend-row" aria-hidden="true">{legend}</p>' + "".join(f"<p>{words(text)}</p>" for text in s["text"]))
+    return (f'<h4>Second calculations that make the error smaller</h4><p class="amount"><span class="num">{len(done)} of {len(s["rows"])} finished, for {sum(row["graphs"] for row in done)} graphs</span><span>{clock(s["at"])}</span></p>'
+            f'<ol class="runs">{rows}</ol>' + "".join(f"<p>{words(text)}</p>" for text in s["text"]))
 
 
 def counted_bar(b):
@@ -2531,7 +2535,7 @@ def later_work(a):
     def name(x):
         return f'<a href="#{x["link"]}">{words(x["text"])}</a>' if x["link"] else f'<strong>{words(x["text"])}</strong>'
     rows = "".join(f'<li><span>{name(x)}{"<span>" + words(x["more"]) + "</span>" if x["more"] else ""}</span><b class="chip {x["state"]}">{CHIPS[x["state"]]}</b></li>' for x in a["rows"])
-    return f'<h4>After the first gluon number</h4><ul class="later">{rows}</ul>' + "".join(f"<p>{words(text)}</p>" for text in a["text"])
+    return f'<h4>Open or not started</h4><ul class="later">{rows}</ul>' + "".join(f"<p>{words(text)}</p>" for text in a["text"])
 
 
 def last_graphs(g):
@@ -2562,8 +2566,10 @@ def left_block(p):
     return f'''<article class="card left" id="what-is-left"><h3>What is left</h3>
     <p class="about">State of {day_time(instant(r["now"]))}. All times are UTC.</p>
     {second_calculations(r["second"])}
+    {counted_bars("Small second calculations on other lines, for graphs with a large or untested integral", r["small"])}
     {counted_bars("Checks of the weakest integrals", r["weakest"])}
     {counted_bars("A second event", r["event"])}
+    {counted_bars("Checks of the whole calculation that are finished", r["checks"])}
     {later_work(r["after"])}
     <h4>Done</h4>
     {road(r["number"])}
@@ -2577,7 +2583,7 @@ def validate_items(p, now=None):
     require(set(p) == {"schema", "updated_utc", "overview", "left", "overall", "result", "gluon_result", "groups", "items", "finished"}
             and p["schema"] == "pp-tth-progress-v1", "Unknown progress file")
     for value in strings(p):
-        require(not INTERNAL.search(value), "Internal name in the progress block")
+        require(not INTERNAL.search(value.replace(SEALED_LIMIT, "", 1)), "Internal name in the progress block")
     screen(p)
     updated = instant(p["updated_utc"])
     require(updated <= now + timedelta(minutes=5), "Progress update in the future")
@@ -2697,7 +2703,7 @@ def overview_block(p):
         rows += (f'<li class="{row["state"]}"><div class="what"><a href="#{row["link"]}">{words(row["name"])}</a><b>{OVERVIEW[row["state"]]}</b></div>'
                  f'<div class="much">{bar}<p><span>{text}</span>{share}</p>{also}</div><p class="next">{words(row["next"])}</p></li>')
     ready = ", ".join(name if name[:2].isupper() or name.startswith("QCD") else name[0].lower() + name[1:] for name in p["finished"])
-    return (f'<div class="overview"><p class="headline"><a href="#first-gluon-number">{words(p["overview"]["headline"])}</a></p><p class="made">{words(p["overview"]["made"])}</p><ul>{rows}</ul><p class="weak"><strong>New weak point of the first gluon number:</strong> {words(p["overview"]["weak"])}</p><p>{words(p["overview"]["limit"])}</p>'
+    return (f'<div class="overview"><p class="about">{NUMBER_OF}</p><p class="headline"><a href="#first-gluon-number">{words(p["overview"]["headline"])}</a></p><p class="more">{words(p["overview"]["number"][0])}</p><p class="made">{words(p["overview"]["made"])}</p><ul>{rows}</ul>{"".join(f'<p class="more">{words(text)}</p>' for text in p["overview"]["number"][1:])}<p class="weak"><strong>Weak point of the gluon number:</strong> {words(p["overview"]["weak"])}</p><p>{words(p["overview"]["limit"])}</p>'
             f'<p><a href="#finished">Finished</a>: {words(ready)}.</p></div>')
 
 

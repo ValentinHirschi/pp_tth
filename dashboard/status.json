@@ -1,6 +1,6 @@
 {
   "as_of": "2026-12-29T22:30:00Z",
-  "corrected_utc": "2026-12-31T10:29:00Z",
+  "corrected_utc": "2026-12-31T15:16:00Z",
   "quark_released": true,
   "gluon_test": {
     "verdict": "FAIL",
@@ -974,6 +974,52 @@
     }
   },
   "log": [
+    {
+      "date": "2026-12-31",
+      "time": "15:13",
+      "text": "Gluons · Direct integrals. One integral had disagreed by 1.5 parts in 10¹¹, more than its stated error (31 December, 11:39 UTC). The cause was found in the direct program: it lost small terms when it added up to 230 million of them. 59 integrals were made again with a repaired sum, and each was compared once more by a rule written before. The offset is gone, and this integral now agrees to 2 parts in 10¹³. The direct result for it still has too few digits to count as a full test. 17 of the 59 repaired values moved by more than their earlier stated error, so the errors stated by the direct program had been too small. State of 15:13 UTC: 108 integrals compared, 71 agree to all digits needed, 37 agree but the direct method has too few digits, none disagrees. 100 integrals in 67 graphs are left without a test.",
+      "limits": "Direct integrals test end values only, not whole graphs."
+    },
+    {
+      "date": "2026-12-31",
+      "time": "14:32",
+      "priority": 1,
+      "highlight": "Gluons at 500 GeV · Since 31 December, 14:32 UTC, a second number replaces the first as the provisional one.",
+      "text": "Gluons at 500 GeV · Since 31 December, 14:32 UTC, a second number replaces the first as the provisional one. 34 of the 2,197 two-loop graphs have a second calculation in it; for 30 of them the auxiliary mass lies on other lines, for 4 on the same lines. Two programs, each started once, give the same 47 sums. A limit for the change was formed from the stated errors and sealed before the opening; the change is inside it. The 2,163 other graphs keep their values, so this says nothing about them. The estimated error falls from {6.9e-11} to {3.0e-11} GeV⁻². It is an estimate, no bound. About half of it comes from four graphs whose second calculation is expected on 1 January. About 4 per cent of the fall comes from two graphs whose error was estimated anew without a new value. 128 two-loop graphs still have only one set of ε values. All pole sums cancel: 32 of 32 rows in one program, 34 of 34 in the other. The largest difference is 3.4 per cent of the limit. At 5 of 128 places the stated errors add up to more than the limit.",
+      "limits": "One part of the two-loop term at one event, not a cross section, not adopted. The value is not shown."
+    },
+    {
+      "date": "2026-12-31",
+      "time": "14:32",
+      "text": "Checks of the whole gluon calculation · Numerators and labels: 443 of 443 groups at the first event, 360 of 360 numerators and 358 of 360 labels at the second. Another session formed the numerator of every graph again from the Feynman rules; all agree exactly at random momenta modulo a prime, and each integral that is read is the one that is meant. This does not test the reduction, the integrals, the list of graphs, or a convention both sides share. Reductions repeated in a second program (RustRed): 2,193 of 2,197 equal, 0 different, 4 not compared yet (14:49 UTC).",
+      "limits": "The labels of two groups at the second event wait for their integrals."
+    },
+    {
+      "date": "2026-12-31",
+      "time": "14:00",
+      "text": "Weak point of the gluon number · Some integrals were stated more exactly than they are, because they were calculated with coarser settings. The effect is measured now for 333 graphs; for 1,838 graphs an error of {1e-38} of the integral's size is assumed, not measured; 26 graphs are left out. All these movements added in absolute size give {8e-17} GeV⁻², about a millionth of the error of the first number. A strict bound, which adds absolute values only, would be larger than the stated error, nearly all of it in two graphs. It is a limit and no estimate, but it is not excluded by a measurement. Quark number · This page called the same question settled. That was too strong: an error of {1e-38} of the integral's size is an assumption there too, the effect on the second values was not calculated, and for 144 lines both values come from coarser settings. For 174 of 202 quark contributions with a second value from the coarse calculations, the two values differ by more than the error stated for this contribution, but within the limit of the comparison.",
+      "limits": "No value and no stated error changes."
+    },
+    {
+      "date": "2026-12-31",
+      "time": "13:52",
+      "priority": 1,
+      "highlight": "Correction: 135, not 138, of the 2,197 two-loop gluon graphs have an integral that enters the finite part but no pole and was calculated one way only.",
+      "text": "Correction: this page said that 138 of the 2,197 two-loop gluon graphs have an integral that enters the finite part but no pole and was calculated one way only. It is 135: a second calculation shared by a few graphs in an older folder had been overlooked. By a stricter rule (auxiliary mass on other lines) it is 155. In 67 of the 135 (page 177: 87, or 82 with the direct integrals) at least one such integral has no test of its end value; these are 100 integrals (15:13 UTC). By a second count, which asks only for the digits the sum needs, it is 82 integrals in 61 graphs. Before the direct integrals it was 84 graphs.",
+      "limits": "“No test” does not mean “wrong”. A count was corrected, no value and no error."
+    },
+    {
+      "date": "2026-12-31",
+      "time": "13:51",
+      "text": "Second event at 500 GeV · Pole sums. Quarks (13:43 UTC): 24 of 24 cancel within the limit. In five of them what is left is up to 200,000 times our stated error, because the stated errors there are very small; the cause is a rounding in the files of the event. Gluons, first run (13:51 UTC): 18 of 32 sets are complete and all 18 cancel; 14 wait for the last two of 360 groups of integrals. The three groups with a fault named at 10:29 were calculated again and are in these counts.",
+      "limits": "The finite sums are not opened. The second event does not confirm the gluon number."
+    },
+    {
+      "date": "2026-12-31",
+      "time": "10:57",
+      "text": "Both numbers · Two complete gluon graphs and two complete quark graphs agree with an exact formula through the finite part. A common factor that is wrong only from the fourth order in ε on would not be seen by the poles; now it is excluded up to the single graphs.",
+      "limits": "The step from the graphs to the sum is tested separately."
+    },
     {
       "date": "2026-12-31",
       "time": "10:29",

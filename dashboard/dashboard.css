@@ -978,6 +978,7 @@ header>h1{margin:22px 0 4px}
 .overview .much p{display:flex;justify-content:space-between;gap:12px;color:var(--ink)}
 .overview .much .also{color:var(--sub)}
 .overview .much strong{font-variant-numeric:tabular-nums}
+.overview>.more{color:var(--ink)}
 .overview>.weak{color:var(--ink);border-left:3px solid var(--warm);padding-left:12px}
 .overview>p{margin-top:8px;font-size:15px;color:var(--sub);max-width:none}
 .left{height:auto;margin-top:16px}
@@ -1020,6 +1021,7 @@ header>h1{margin:22px 0 4px}
 .keys .did{background:var(--did)}
 .keys .check{background:var(--check)}
 :is(.keys,.meter) .no{background:var(--warm)}
+:is(.keys,.meter) .todo{background:var(--now)}
 .runs .failed p{color:var(--warm)}
 .staged{position:relative}
 .staged:after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 calc(100%/var(--n) - 1px),var(--sub) calc(100%/var(--n) - 1px) calc(100%/var(--n)))}
