@@ -1,6 +1,6 @@
 {
   "schema": "pp-tth-progress-v1",
-  "updated_utc": "2026-12-31T03:23:59Z",
+  "updated_utc": "2026-12-31T04:37:39Z",
   "overview": {
     "rows": [
       {
@@ -12,7 +12,7 @@
           "total": 630
         },
         "text": "lines agree with a second value under tests fixed before the comparison",
-        "next": "First number, one event. No calculation running"
+        "next": "First number, one event. Table of 31 December, 00:00"
       },
       {
         "name": "Gluons, 500 GeV, no light-quark loop",
@@ -22,10 +22,10 @@
           "item": "gluon-values"
         },
         "text": "graphs have a value",
-        "next": "Next: last graph between 31 December, 05:45 and 13:00 (UTC, forecast), more likely late morning (31 December, 11:15). First number: earliest 1 January, more likely 2 January or later. Estimated error without the 28 missing graphs: about {5e-11} GeV⁻²",
+        "next": "Last graph between 06:15 and 12:00, 31 December (UTC, forecast of 04:17), more likely around 10:00. First number: earliest 1 January, more likely 2 January or later. Estimated error without the 20 missing graphs: about {6.4e-11} GeV⁻²",
         "also": {
           "item": "gluon-second",
-          "text": "nonzero values have a second value"
+          "text": "nonzero values have a second value (table 188, 04:13 UTC)"
         }
       },
       {
@@ -36,14 +36,14 @@
           "steps": "gluon-number"
         },
         "text": "steps of different size",
-        "next": "Next: rehearsal of the final sum without values, 31 December (forecast)"
+        "next": "Rehearsal of the final sum without values, 31 December (forecast)"
       },
       {
         "name": "Gluons, 693 GeV, no light-quark loop",
         "link": "g-gluon-693",
         "state": "running",
         "bar": null,
-        "text": "No reliable graph count yet. Highest colour power: pole test PASS (poles only). 481 graphs set aside",
+        "text": "No reliable graph count yet. Highest colour power: pole test PASS (poles only). 481 graphs set aside (30 December)",
         "next": "No date"
       },
       {
@@ -75,7 +75,7 @@
   },
   "running": {
     "total": 134,
-    "now": "2026-12-31T03:13:00Z",
+    "now": "2026-12-31T04:17:00Z",
     "cases": {
       "early": {
         "short": "Fast case",
@@ -83,15 +83,14 @@
       },
       "full": {
         "short": "Middle case",
-        "name": "no early test says yes, at the speed since 02:00"
+        "name": "no early test says yes, at the mean speed since 02:00"
       },
       "late": {
         "short": "Slow case",
-        "name": "no early test says yes, at the slower speed of the evening"
+        "name": "no early test says yes, and the machine is fuller (500 seconds per point, set by hand, not measured)"
       }
     },
     "times": [
-      "2026-12-31T05:00:00Z",
       "2026-12-31T06:00:00Z",
       "2026-12-31T07:00:00Z",
       "2026-12-31T09:00:00Z",
@@ -100,79 +99,50 @@
     ],
     "rows": [
       {
-        "graphs": 2,
-        "stage": 6,
-        "stages": 15,
-        "phase": "checks",
-        "steps": null,
-        "state_utc": "2026-12-31T03:13:00Z",
-        "early": "2026-12-31T04:45:00Z",
-        "full": "2026-12-31T06:00:00Z",
-        "late": "2026-12-31T06:00:00Z",
-        "test": null
-      },
-      {
-        "graphs": 2,
-        "stage": 9,
-        "stages": 16,
-        "phase": "checks",
-        "steps": null,
-        "state_utc": "2026-12-31T03:13:00Z",
-        "early": "2026-12-31T05:45:00Z",
-        "full": "2026-12-31T06:45:00Z",
-        "late": "2026-12-31T06:45:00Z",
-        "test": null
-      },
-      {
-        "graphs": 4,
-        "stage": 8,
-        "stages": 12,
-        "phase": "checks",
-        "steps": null,
-        "state_utc": "2026-12-31T03:13:00Z",
-        "early": "2026-12-31T04:30:00Z",
-        "full": "2026-12-31T07:00:00Z",
-        "late": "2026-12-31T07:00:00Z",
-        "test": null
-      },
-      {
         "graphs": 12,
-        "stage": 11,
+        "stage": 12,
         "stages": 15,
         "phase": "stages",
         "steps": null,
-        "state_utc": "2026-12-31T03:13:00Z",
-        "early": "2026-12-31T04:45:00Z",
-        "full": "2026-12-31T09:15:00Z",
-        "late": "2026-12-31T10:15:00Z",
-        "test": "Early tests after stages 4 to 11 said no (the last one 02:20). Next one about 03:45, after stage 12."
+        "points": [
+          204,
+          240
+        ],
+        "state_utc": "2026-12-31T04:17:00Z",
+        "early": "2026-12-31T05:45:00Z",
+        "full": "2026-12-31T08:45:00Z",
+        "late": "2026-12-31T11:15:00Z",
+        "test": "Early tests after stages 4 to 12 said no (the last one 03:30). Next one about 04:30, after stage 13."
       },
       {
         "graphs": 8,
-        "stage": 11,
+        "stage": 12,
         "stages": 15,
         "phase": "stages",
         "steps": null,
-        "state_utc": "2026-12-31T03:13:00Z",
-        "early": "2026-12-31T05:15:00Z",
-        "full": "2026-12-31T11:15:00Z",
-        "late": "2026-12-31T11:15:00Z",
-        "test": "Early tests after stages 4 to 11 said no (the last one 02:14). Next one about 04:00, after stage 12."
+        "points": [
+          199,
+          240
+        ],
+        "state_utc": "2026-12-31T04:17:00Z",
+        "early": "2026-12-31T06:15:00Z",
+        "full": "2026-12-31T10:00:00Z",
+        "late": "2026-12-31T12:00:00Z",
+        "test": "Early tests after stages 4 to 12 said no (the last one 03:40). Next one about 05:15, after stage 13."
       }
     ],
     "finished": {
       "since": "2026-12-30T11:00:00Z",
-      "calculations": 17,
-      "graphs": 106
+      "calculations": 20,
+      "graphs": 114
     },
     "direct": null,
     "text": [
-      "“Arrived” means that a value exists after its final checks. It does not mean a separate check: none of these 106 graphs has a second value yet.",
-      "In short: the last graph is expected between about 05:45 and 13:00 on 31 December, more likely in the late morning (state of 03:13). The next early tests come about 03:45 (12 graphs) and between 04:00 and 04:10 (8 graphs). Every such test of these two calculations has said no so far.",
-      "The middle and the slow case end at the same hour, because the calculation that comes last was not slower in the evening. If the machine gets fuller, the last graph may come about 12:45.",
-      "This is earlier than on the last page, which gave 31 December, 14:45, to 1 January, 03:30. There are two reasons: several calculations could stop early, among them the one that set the end on the last page, and the points take less time than in the slow hours before midnight. Correction: the last page also gave two calculations that had ended early as a reason for its own earlier end; the main reason was the speed of the machine.",
-      "Early tests since the last page (31 December, 00:33) that said yes: 8 graphs after stage 7 of 13 (01:11), and all eight arrived at 02:31; 2 graphs after stage 6 of 15 (02:00), the last step ended at 02:38 and the result file has met its test; 4 graphs after stage 8 of 12 (02:53), the last step ended at 02:59; 2 graphs after stage 9 of 16 (02:54), the last step is running.",
-      "Early tests that said no: 12 graphs after stages 10 (01:07) and 11 (02:20) of 15; 8 graphs after stages 10 (00:43) and 11 (02:14) of 15; and, before their yes, 4 graphs after stage 7 (01:43) and 2 graphs after stage 8 (01:43)."
+      "“Arrived” means that a value exists after its final checks. It does not mean a separate check: none of these 114 graphs has a second value yet.",
+      "In short: the last graph is expected between about 06:15 and 12:00 on 31 December, more likely around 10:00 (state of 04:17).",
+      "Since the last page eight graphs arrived: five at 03:40 and three at 04:13. The two calculations that are left have said no at every early test so far, nine times each.",
+      "In the middle case the 12 graphs come about 08:45 and the last 8 about 10:00. The hours include about two hours for the last step, the tests and the reading by a second person (one and a quarter hours in the fast case).",
+      "The last page gave about 11:15, and 12:45 on a fuller machine. It is earlier now because the points took less time than that forecast assumed."
     ],
     "quarks": {
       "lines": 20,
@@ -298,7 +268,7 @@
       "expected_text": "",
       "state": "done",
       "source": "List of quark entries at 500 GeV",
-      "updated_utc": "2026-12-31T03:23:59Z"
+      "updated_utc": "2026-12-31T04:37:39Z"
     },
     {
       "id": "quark-steps",
@@ -366,12 +336,32 @@
       "total": null,
       "done": null,
       "running": null,
-      "missing_text": "At the leading order in ε one agrees to 18 digits, eleven to between 7 and 10 digits, and one to 5 digits; for that last one the next order was compared too, to 4 digits. The rules were written before the comparison, and at least five deliberately wrong candidates were refused each time. These integrals enter 188 of the 418 lines that were calculated with differential equations, 63 of the 114 lines with the weakest kind of second value, and 22 of the 29 families of integrals.",
+      "missing_text": "At the leading order in ε one agrees to 18 digits, eleven to between 7 and 10 digits, and one to 5 digits; for that last one the next order was compared too, to 4 digits. For the last twelve the direct calculation itself claimed only 3 to 5 digits, and the limits of the test followed from that. The rules were written before the comparison, and at least five deliberately wrong candidates were refused each time. These integrals enter 188 of the 418 lines that were calculated with differential equations, 63 of the 114 lines with the weakest kind of second value, and 22 of the 29 families of integrals.",
       "note": "Limits: this tests the start values, the equations, the path and the normalization for these integrals only. It does not test the reduction, the numerators, the fit in ε or the other integrals of a line. About 50 of the 114 weakest lines cannot be reached in this way.",
       "expected_text": "",
       "state": "done",
       "source": "Direct calculation of integrals, 31 December",
-      "updated_utc": "2026-12-31T03:23:59Z"
+      "updated_utc": "2026-12-31T04:37:39Z"
+    },
+    {
+      "id": "quark-reduction",
+      "group": "quark-500",
+      "name": "Reduction step of the quark entries: compared with a second program (RustRed)",
+      "steps": [
+        {
+          "text": "All 418 entries that were calculated with differential equations: the second program gives the same reduced coefficients, at five samples modulo a prime number",
+          "state": "done"
+        }
+      ],
+      "unit": "",
+      "total": null,
+      "done": null,
+      "running": null,
+      "missing_text": "Not covered by this: the decimal coefficients, the projector, the colour factors and the integrals.",
+      "expected_text": "",
+      "state": "done",
+      "source": "Comparison of the reduction, 31 December",
+      "updated_utc": "2026-12-31T04:37:39Z"
     },
     {
       "id": "gluon-values",
@@ -379,13 +369,13 @@
       "name": "Graphs with a value",
       "unit": "graphs",
       "total": 3077,
-      "done": 3049,
+      "done": 3057,
       "running": 0,
-      "missing_text": "28 graphs have no value yet. No graph with a value is set aside because the value may be wrong.",
-      "expected_text": "the last graph between about 31 December, 05:45 and 13:00 (UTC, forecast, see “Still running” above), more likely in the late morning (31 December, 11:15). The early end needs a yes at every next early test. Then come the final checks, the tables are fixed, pole tests follow, and the number is looked at for the first time: first complete gluon number on 1 January at the earliest, more likely 2 January or later.",
+      "missing_text": "20 graphs have no value yet. No graph with a value is set aside because the value may be wrong.",
+      "expected_text": "the last graph between about 06:15 and 12:00 on 31 December (UTC, forecast of 04:17, see “Still running” above), more likely around 10:00. The early end needs a yes at every next early test; the late end is a fuller machine. Then come the final checks, the tables are fixed, pole tests follow, and the number is looked at for the first time: first complete gluon number on 1 January at the earliest, more likely 2 January or later.",
       "state": "running",
-      "source": "Gluon graph table at 500 GeV, version 186",
-      "updated_utc": "2026-12-31T03:23:59Z",
+      "source": "Gluon graph table at 500 GeV, version 188",
+      "updated_utc": "2026-12-31T04:37:39Z",
       "fold": [
         "Ten graphs had a value that uses interpolated integrals, which may not count in the first number. All ten have direct values now, the last two since 30 December, 22:57 UTC, so no value rests on interpolated integrals any more. The first four direct values agree with the earlier ones within 5 per cent of the stated error. A second person has read these four. Each of them rests on one set of sample points.",
         "100 graphs rest on one source for some of their integrals (table version 157). 90 met three checks and may count; the other 10 are the ten above. For four of the 90 the end values were tested, but not the start values.",
@@ -398,40 +388,40 @@
       "group": "gluon-500",
       "name": "Nonzero values with a second calculation",
       "unit": "graphs",
-      "total": 2998,
+      "total": 3006,
       "done": 2725,
       "running": 0,
-      "missing_text": "273 graphs still rest on one calculation. A second one uses another method or another setup. For 886 graphs both could share a mistake, and for 704 each of the two sets of sample points was calculated only once. Some second calculations only repeat the first with more digits. For the count see “Method and limits”.",
+      "missing_text": "281 graphs still rest on one calculation. A second one uses another method or another setup. For 886 graphs both could share a mistake, and for 704 each of the two sets of sample points was calculated only once. Some second calculations only repeat the first with more digits. For the count see “Method and limits”.",
       "expected_text": "no date yet.",
       "state": "running",
-      "source": "Gluon graph table at 500 GeV, version 186",
-      "updated_utc": "2026-12-31T03:23:59Z",
+      "source": "Gluon graph table at 500 GeV, version 188",
+      "updated_utc": "2026-12-31T04:37:39Z",
       "fold": [
         "For 2,019 graphs the integrals were calculated with an auxiliary mass (table version 152). We counted how strong the second value is. 875 graphs have one with the mass on other lines, 199 have this integral by integral, and 190 for a part of the integrals. 722 have a second value only with the mass on the same lines, partly a repeat. 33 rest on one set of sample points. Here a second set of sample points counts as a second value; in the bar above it does not always count, so the numbers differ.",
         "819 of the 2,019 agree with values released earlier. For 291 the protection is weakest: the same lines or one set only, and no value released earlier."
       ],
       "note": [
-        "The 106 new values from the last 134 graphs, of 30 December and the first hours of 31 December, are among the 273 graphs without a second value. Each rests on one set of sample points. For the 8 that came since the last page the errors are estimated, mostly the error of the fit in ε.",
+        "The 114 new values from the last 134 graphs, of 30 December and the first hours of 31 December, are among the 281 graphs without a second value. Each rests on one set of sample points. For the 8 that came since the last page the errors are estimated. For four of them the errors rest on an assumption about the start values of 41 integrals, which is named in our table. Of the 281, 142 have one set of sample points only.",
         "Second calculations finished on 30 December: for four groups of related graphs (20, 2, 8 and 4 graphs) both sets of sample points now exist and agree, and the second person has read them. Until then the groups with 2 and 8 graphs together had carried about 85 per cent of the estimated error of the graphs with one set only; of what was left, the last group had carried about three quarters.",
         "Stated errors: for 269 graphs without a pole the last step (the fit in ε) was repeated with the poles held at zero; no graph moved by more than three times its stated error, 11 by about as much as that error and most by far less, so many stated errors are much too large. This does not test start values, path, reduction or numerators.",
-        "Large contributions, counted by a second person, state of 31 December, 02:37 UTC: all 2,169 nonzero two-loop graphs with a value were looked at integral by integral. In 1,765 every integral that can matter by the rule below was calculated twice. In 374 some of these integrals were calculated once, none of them with a large contribution. In 30 an integral with a large contribution (above a tenth of the largest) was calculated once. The earlier numbers were too low: the search of 30 December did not know the calculations finished since. The last page had 1,721, 395 and 45 of 2,161 graphs; with some of the newer calculations it was 1,751, 378 and 32 of the same 2,161. No value and no error depends on this.",
-        "“Calculated twice” includes weaker comparisons: in 640 of the 1,765 graphs some integral has only such a one. In most cases the second value is then the same integral calculated at other values of ε, compared through the fit in ε; in the others it was carried over from a calculation with the auxiliary mass on other lines. In 48 of the 1,765 graphs some integrals have their second value from an exact relation to other finished calculations. A second person checked on 30 December that no integral counts as calculated twice only because of a relation inside one and the same calculation.",
+        "Large contributions, counted by a second person, state of 31 December, 04:12 UTC: all 2,177 nonzero two-loop graphs with a value were looked at integral by integral. In 1,765 every integral that can matter by the rule below was calculated twice. In 380 some of these integrals were calculated once, none of them with a large contribution. In 32 an integral with a large contribution (above a tenth of the largest) was calculated once. On the last page it was 1,765, 374 and 30 of 2,169: in none of the eight new graphs was every one of these integrals calculated twice.",
+        "“Calculated twice” includes weaker comparisons: in 640 of the 1,765 graphs some integral has only such a one (count for the table of 02:31 UTC). In most cases the second value is then the same integral calculated at other values of ε, compared through the fit in ε; in the others it was carried over from a calculation with the auxiliary mass on other lines. In 48 of the 1,765 graphs some integrals have their second value from an exact relation to other finished calculations. A second person checked on 30 December that no integral counts as calculated twice only because of a relation inside one and the same calculation.",
         "Correction, 30 December, 17:26 UTC: until now this page said that in 1,727 of 2,063 graphs every integral was calculated twice, in 290 only integrals with small contributions once, and in 46 one with a large contribution once. The first number was too high, because the rule was too narrow. An integral was left out when its part was tiny beside the largest part of the graph; but the parts of a graph cancel strongly, so such a part can still matter in the result. Now an integral also counts when its part at the finite order is above a millionth of the finished finite part. At the same time a wider search found some more second calculations. A count was corrected, no value and no error. For one and the same state of 2,069 graphs, the old rule gave 1,731 and the new one 1,688."
       ]
     },
     {
       "unit": "graphs",
-      "total": 2161,
-      "done": 2061,
+      "total": 2177,
+      "done": 2113,
       "running": 0,
       "id": "gluon-reduction",
       "group": "gluon-500",
       "name": "Reduction step only: compared with a second program (RustRed)",
-      "missing_text": "Count of 31 December, 00:24 UTC, for the 2,161 nonzero two-loop graphs that had a value then. For 2,061 the reduction was compared, and none disagrees. 100 are not compared yet. The comparison works modulo large prime numbers, at three values of ε and at one event; it tests neither the integrals nor the expressions before the reduction.",
+      "missing_text": "Count of 31 December, 04:15 UTC, for the 2,177 nonzero two-loop graphs that have a value. For 2,113 the reduction was compared, and none disagrees. 64 are not compared yet. The second person has not read this newest count yet. The comparison works modulo large prime numbers, at three values of ε and at one event; it tests neither the integrals nor the expressions before the reduction.",
       "expected_text": "no date yet.",
       "state": "running",
-      "source": "Table of the compared graphs, 30 December",
-      "updated_utc": "2026-12-31T00:33:22Z"
+      "source": "Table of the compared graphs, 31 December",
+      "updated_utc": "2026-12-31T04:37:39Z"
     },
     {
       "id": "gluon-finite-second",
@@ -452,10 +442,10 @@
         }
       ],
       "missing_text": "This is the new list of second calculations at the finite order for the 363 graphs where poles test little (319 without a pole, 44 with two closed top loops). The 44 are not among the 3,077 graphs above; all 44 have a value and a second one from a separate program.",
-      "expected_text": "the 6 graphs without a value come with the last graphs (see “Still running” above); no date yet for the other gaps.",
+      "expected_text": "the 4 graphs without a value come with the last graphs (see “Still running” above); no date yet for the other gaps.",
       "state": "running",
       "source": "Coordinator, 30 December",
-      "updated_utc": "2026-12-31T03:23:59Z",
+      "updated_utc": "2026-12-31T04:37:39Z",
       "parts": {
         "title": "Second calculations of the 363 graphs",
         "total": 363,
@@ -469,8 +459,8 @@
             161
           ],
           [
-            "Some of these integrals have none (35,043 of 38,721 have one)",
-            139
+            "Some of these integrals have none (36,001 of 39,875 have one)",
+            141
           ],
           [
             "Only the large contributions looked at: each has a second calculation",
@@ -482,10 +472,10 @@
           ],
           [
             "No value yet",
-            6
+            4
           ]
         ],
-        "note": "State of 31 December, 02:37 UTC, counted with the new rule (see the correction above): more integrals count now and more graphs have a value, so more graphs than before have some integrals without a second calculation. No comparison of those made disagrees. In 4 of these graphs an integral with a large contribution was calculated once. They belong to the 30 of 2,169 two-loop graphs counted above, with the second values."
+        "note": "State of 31 December, 04:12 UTC, counted with the new rule (see the correction above): more integrals count now and more graphs have a value, so more graphs than before have some integrals without a second calculation. No comparison of those made disagrees. In 4 of these graphs an integral with a large contribution was calculated once. They belong to the 32 of 2,177 two-loop graphs counted above, with the second values."
       }
     },
     {
@@ -518,8 +508,8 @@
       "expected_text": "",
       "state": "running",
       "source": "Coordinator, 30 December, and list of opened tests",
-      "updated_utc": "2026-12-31T03:23:59Z",
-      "note": "The test at 693 GeV without a closed top loop, state of 31 December: the 55 less exact files (see “Test of the integral files”) give no value to it. For 174 of its 1,214 lines two files differ by at most {3e-21} of an integral, and we do not know yet which one is less exact. We expect no change, but have not calculated it line by line."
+      "updated_utc": "2026-12-31T04:37:39Z",
+      "note": "The test at 693 GeV without a closed top loop, state of 31 December: no line of the pole test at the highest colour power takes a value from one of the less exact files. For 58 of its lines two files differ slightly and we do not know which one is less exact; the next table takes the difference as their error. The PASS stays. For the files see “Test of the integral files”. The PASS covers the poles only."
     },
     {
       "id": "gluon-number",
@@ -615,7 +605,7 @@
         {
           "text": "1,187 files at 500 GeV and 340 at 693 GeV tested, all tested values agree",
           "state": "done",
-          "below": "At 693 GeV “agree” means to better than {9e-19} of the integral. A closer look on 31 December found 55 of the 340 files less exact than the others, by at most {5e-20}. We are calculating what this means for the graphs."
+          "below": "At 693 GeV “agree” means to better than {9e-19} of the integral. A new count of 31 December: 48 of the 340 files are less exact than others, by at most {1.8e-19} of an integral. For 67 more there is a difference of at most {5e-22}, and we do not know which side is less exact. For 225 no difference above {1e-27} was found. None of these numbers reaches the limit of the old test, {9e-19}. This replaces the count of the last page (55 files, at most {5e-20}). We are calculating what this means for the graphs."
         },
         {
           "text": "93 older result files of gluon graphs got the full test of today, because their first test had been weaker: all meet it (31 December)",
@@ -626,12 +616,12 @@
       "expected_text": "",
       "fold": [
         "The 369 entries at 500 GeV stand in combined files. At 693 GeV, four of the 340 files, with 162 integrals each, could not be tested at first. They have been tested since, and all their integrals agree. The 3,242 untested integrals stand in 108 other files.",
-        "The 340 files at 693 GeV are those behind the pole test at the highest colour power. The same integral was compared at the first and the last value of ε only, not at those between.",
+        "No line of the pole test at the highest colour power takes a value from one of the less exact files. For 58 of its lines two files differ slightly and we do not know which one is less exact; the next table takes the difference as their error. The PASS of the test stays; it covers the poles only. Correction, 31 December: until now this page said here that the 340 files are those behind this test. That was wrong. The same integral was compared at the first and the last value of ε only, not at those between.",
         "An error common to all files, for example in a convention, would not be seen. How the integrals are put together into graphs is not tested here."
       ],
       "state": "done",
       "source": "Test reports of 30 and 31 December",
-      "updated_utc": "2026-12-31T03:23:59Z"
+      "updated_utc": "2026-12-31T04:37:39Z"
     },
     {
       "unit": "",
@@ -667,11 +657,11 @@
           "state": "done"
         }
       ],
-      "missing_text": "All 2,085 two-loop graphs that had a value from directly calculated integrals at 16:53 UTC, 30 December, are among them. For these graphs the colour factors, sign included, were also calculated a second time, and they agree. A further 873 graphs contain no two-loop integral; their whole value was calculated by two separate programs of this campaign. No pole test sees a mistake that begins at the finite order, so this check matters most there. It says nothing about the integrals. Two lists are in use, and their counts must not be added. The larger one has 3,313 entries: the 3,077 graphs above, 44 graphs with two closed top loops, and graphs that are zero for a reason we have shown. On the list of 3,077, 3,049 graphs have a value, zeros included. On the larger list 3,042 have a value that is not zero; the 44 are among them.",
+      "missing_text": "A second person formed the numerators and the colour factors, sign included, again with their own rules for all 2,169 two-loop graphs that had a value at 02:31 UTC, 31 December. All agree. A further 873 graphs contain no two-loop integral; their whole value was calculated by two separate programs of this campaign. No pole test sees a mistake that begins at the finite order, so this check matters most there. It says nothing about the integrals. Two lists are in use, and their counts must not be added. The larger one has 3,313 entries: the 3,077 graphs above, 44 graphs with two closed top loops, and graphs that are zero for a reason we have shown. On the list of 3,077, 3,057 graphs have a value, zeros included. On the larger list 3,050 have a value that is not zero; the 44 are among them.",
       "expected_text": "",
       "state": "done",
-      "source": "Coordinator, 30 December, and gluon graph table",
-      "updated_utc": "2026-12-31T03:23:59Z"
+      "source": "Second person, 30 and 31 December, and gluon graph table",
+      "updated_utc": "2026-12-31T04:37:39Z"
     },
     {
       "unit": "",
@@ -795,11 +785,11 @@
           "state": "done"
         }
       ],
-      "missing_text": "With the error used for the test (ten times the measured difference where one exists) every total is far below the limit of one third of the tolerance. The largest is 0.09 per cent of the tolerance (highest colour power, 693 GeV); at 500 GeV it is 0.0065 per cent. With the errors stated for each graph today, 4 of 128 sums of errors at 500 GeV are above the tolerance (state of 31 December, 02:31 UTC; on the last page it was 3), and such a pole test would test little. These are sums of stated errors, not failed pole tests. All 4 are without a closed top loop and at the pole {eps1}: at {N3} and at {N1}, each for both colour orders at tree level. The largest is about 3 times the tolerance. None of the four has a test yet. There are two reasons for the change. The error of the fit in ε now counts three times in every graph that has one set of sample points. And one of the eight new graphs has a large stated error of this kind; its real error is probably far smaller, as a second fit suggests. At 693 GeV, with the older, much wider error tables, the largest sum of one colour order is about 210 times the tolerance, and 6 of 72 sums are above the limit, all in the test at the highest colour power without a closed top loop. The earlier PASS results do not change.",
+      "missing_text": "With the error used for the test (ten times the measured difference where one exists) every total is far below the limit of one third of the tolerance. The largest is 0.09 per cent of the tolerance (highest colour power, 693 GeV); at 500 GeV it is 0.0065 per cent. With the errors stated for each graph today, 4 of 128 sums of errors at 500 GeV are above the tolerance (state of 31 December, 04:13 UTC; it was 4 on the last page too), and such a pole test would test little. These are sums of stated errors, not failed pole tests. All 4 are without a closed top loop and at the pole {eps1}: at {N3} and at {N1}, each for both colour orders at tree level. The largest is 5.6 times the tolerance; on the last page it was about 3 times. It rose because two of the new graphs have large stated errors. None of the four has a test yet. The error of the fit in ε counts three times in every graph that has one set of sample points. At 693 GeV, with the older, much wider error tables, the largest sum of one colour order is about 210 times the tolerance, and 6 of 72 sums are above the limit, all in the test at the highest colour power without a closed top loop. The earlier PASS results do not change.",
       "expected_text": "",
       "state": "done",
       "source": "Two separate sums of the errors, 30 December",
-      "updated_utc": "2026-12-31T03:23:59Z",
+      "updated_utc": "2026-12-31T04:37:39Z",
       "fold": [
         "Where the two people differ, the larger number stands here. Only errors were added, no values.",
         "For the four graphs that we looked at one by one, the measured difference is only that of the fit through both sets of sample points. It would not see a mistake common to both sets.",
@@ -814,11 +804,11 @@
       "name": "Estimated error of the first complete gluon number",
       "steps": [
         {
-          "text": "Errors of the 3,049 graphs that have a value, added up",
+          "text": "Errors of the 3,057 graphs that have a value, added up",
           "state": "done"
         },
         {
-          "text": "The 28 missing graphs: not in the sum yet",
+          "text": "The 20 missing graphs: not in the sum yet",
           "state": "waiting"
         }
       ],
@@ -826,11 +816,11 @@
       "total": null,
       "done": null,
       "running": null,
-      "missing_text": "The estimated error at the finite order, for the part without a closed top loop, is about {5e-11} GeV⁻² (all errors added linearly over the 3,049 graphs that have a value; state of 31 December, 02:31 UTC). The 28 missing graphs are not in it. The last page said {4e-11} to {5e-11}, because ten graphs counted the error of the fit in ε less strictly than the others. Now every graph with one set of sample points counts it by the same, stricter rule. No value got worse. In the afternoon of 30 December it was {7.9e-9} GeV⁻². At 23:11 UTC it was still {1.5e-10} GeV⁻². The fall after that came from one graph: its rounding error had been assumed and has now been measured; no value changed. A second calculation of that graph from another start agrees in every order; the reduction and the program for the coefficients, among other parts, are common to both. Nearly all of the rest comes from graphs with one set of sample points. These are estimates without proof, not bounds, and an error common to both calculations of a graph would not be seen. Our own working goal is {6e-10} GeV⁻²; the project owner has not said yet whether this is the right goal.",
+      "missing_text": "The estimated error at the finite order is about {6.4e-11} GeV⁻² (all errors added linearly over all 3,057 graphs that have a value; state of 31 December, 04:13 UTC). The 20 missing graphs are not in it. It is the error of the whole part without light-quark loops: the graphs without a closed top loop give practically all of it, those with one closed top loop only {1.6e-14} GeV⁻². The largest contributions are errors of the fit in ε in graphs with one set of sample points. For four of the new graphs the errors rest on an assumption about the start values of 41 integrals, which is named in our table. On the last page the error was {5e-11} GeV⁻². The page of 00:33 UTC said {4e-11} to {5e-11}, because ten graphs counted the error of the fit in ε less strictly than the others. Now every graph with one set of sample points counts it by the same, stricter rule. No value got worse. In the afternoon of 30 December it was {7.9e-9} GeV⁻². At 23:11 UTC it was still {1.5e-10} GeV⁻². The fall after that came from one graph: its rounding error had been assumed and has now been measured; no value changed. A second calculation of that graph from another start agrees in every order; the reduction and the program for the coefficients, among other parts, are common to both. Nearly all of the rest comes from graphs with one set of sample points. These are estimates without proof, not bounds, and an error common to both calculations of a graph would not be seen. Our own working goal is {6e-10} GeV⁻²; the project owner has not said yet whether this is the right goal.",
       "expected_text": "",
       "state": "running",
       "source": "Sum of the estimated errors, 31 December",
-      "updated_utc": "2026-12-31T03:23:59Z"
+      "updated_utc": "2026-12-31T04:37:39Z"
     },
     {
       "id": "gluon-starts",
@@ -899,11 +889,11 @@
           "state": "waiting"
         }
       ],
-      "missing_text": "The PASS covers the poles only. The 55 less exact files (see “Test of the integral files”) give no value to this test. For 174 of its 1,214 lines two files differ by at most {3e-21} of an integral, and we do not know yet which one is less exact. We expect no change, but have not calculated it line by line. Its other limits stand beside the pole tests at 500 GeV. 481 gluon graphs are set aside at this energy for now, down from 700 the night before.",
+      "missing_text": "The PASS covers the poles only. No line of the pole test at the highest colour power takes a value from one of the less exact files. For 58 of its lines two files differ slightly and we do not know which one is less exact; the next table takes the difference as their error. The PASS stays. For the files see “Test of the integral files”. Its other limits stand beside the pole tests at 500 GeV. 481 gluon graphs are set aside at this energy for now, down from 700 the night before.",
       "expected_text": "no date yet.",
       "state": "running",
       "source": "Coordinator, 30 December, and list of opened tests",
-      "updated_utc": "2026-12-31T03:23:59Z"
+      "updated_utc": "2026-12-31T04:37:39Z"
     },
     {
       "id": "gluon-light",

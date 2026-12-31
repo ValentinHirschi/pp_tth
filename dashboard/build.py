@@ -573,7 +573,7 @@ def validate(data, now):
         "stored_693": ("12:31 UTC", "all colour powers", "442 graphs", "658 results", "693 GeV",
                        "13:12–16:06 UTC", "All 52 repeats agree", "all powers and ε orders",
                        "{4.3e-17} of the largest order", "preset limit {1e-6}", "{7.4e-18}",
-                       "25 more graphs", "Four results are sealed", "no comparison reported", "no longer used for new work", "turned out less exact, by up to {5e-20} of the integral", "stated errors may be too small", "At least 20 of its results need larger errors too", "at the finite order is about {1e-21} GeV⁻². Not all results", "Not all results of the second set", "The poles of the first set were not examined"),
+                       "25 more graphs", "were running then (28 December)", "Four results are sealed", "no comparison reported", "no longer used for new work", "turned out less exact, by up to {5e-20} of the integral", "stated errors may be too small", "At least 20 of its results need larger errors too", "at the finite order is about {1e-21} GeV⁻². Not all results", "Not all results of the second set", "The poles of the first set were not examined"),
         "repeat_693": ("First sample", "cost and size", "not randomly", "42%",
                        "Shared code, graph list and conventions", "earlier leading-colour reports",
                        "even when values agree", "A search of the author's log",
@@ -2358,10 +2358,14 @@ def validate_running(p):
     now = instant(r["now"])
     require(now <= instant(p["updated_utc"]), "The running calculations are newer than the page")
     for row in r["rows"]:
-        require(set(row) == {"graphs", "stage", "stages", "phase", "steps", "state_utc", "early", "full", "late", "test"} and row["phase"] in ("way", "stages", "checks")
+        require(set(row) == {"graphs", "stage", "stages", "phase", "steps", "state_utc", "early", "full", "late", "test", "points"} and row["phase"] in ("way", "stages", "checks")
                 and all(count(row[k]) for k in ("graphs", "stage", "stages")) and row["graphs"] and row["stage"] < row["stages"] + (row["phase"] == "checks")
                 and instant(row["state_utc"]) <= now < instant(row["early"]) <= instant(row["full"]) <= instant(row["late"]), "Check the rows of the running calculations")
         require(row["test"] is None if row["phase"] == "checks" else isinstance(row["test"], str) and row["test"].strip(), "Name the next test of every running calculation")
+        if row["points"] is not None:
+            # Points of all stages: the stages that are done count in full, the running one in part.
+            require(row["phase"] == "stages" and len(row["points"]) == 2 and all(map(count, row["points"])) and row["points"][1] and row["points"][1] % row["stages"] == 0
+                    and row["stage"] <= row["points"][0] * row["stages"] / row["points"][1] <= row["stage"] + 1, "Check the points of the running calculations")
         require(row["phase"] == "way" and row["stage"] == 0 or row["steps"] is None, "Steps belong to the way to the first stage")
         require(row["steps"] is None or len(row["steps"]) == 2 and all(map(count, row["steps"])) and 0 < row["steps"][0] <= row["steps"][1], "Check the steps of the running calculations")
     start, points = arrivals(r)
@@ -2390,7 +2394,8 @@ def validate_open_work(p):
     require(r["quarks"]["lines"] - r["quarks"]["arrived"] == lines["total"] - lines["done"], "The running calculations and the open quark lines differ")
     ends = [day_time(max(instant(row[case]) for row in r["rows"])) for case in ("early", "full", "late")]
     row = next(row for row in p["overview"]["rows"] if row["bar"] == {"item": "gluon-values"})
-    require(all(end in text for end in ends for text in (row["next"], values["expected_text"])), "The forecast dates in the texts differ from the running calculations")
+    # The day may stand once for several hours.
+    require(all(part in text for end in ends for part in end.split(", ") for text in (row["next"], values["expected_text"])), "The forecast dates in the texts differ from the running calculations")
 
 
 def left_parts(r):
@@ -2403,8 +2408,8 @@ def left_bar(what, parts):
     """One wide bar in three parts, with every number in words below it."""
     total = sum(parts)
     names = (("did", "arrived"), ("check", "in the last step and final checks"), ("run", "still being calculated"))
-    # A narrow part has its number only below the bar.
-    bar = "".join(f'<span class="{name}" style="flex:{n}" title="{n} {text}">{n if n / total > .06 else ""}</span>' for (name, text), n in zip(names, parts) if n)
+    # Every part that is not empty has its number in it; the style sheet keeps a narrow part wide enough for that.
+    bar = "".join(f'<span class="{name}" style="flex:{n}" title="{n} {text}">{n}</span>' for (name, text), n in zip(names, parts) if n)
     keys = "".join(f'<li><b class="{name}" aria-hidden="true"></b><span><strong>{n}</strong> {text}</span></li>' for (name, text), n in zip(names, parts))
     spoken = f"Of the last {total} {what}: " + ", ".join(f"{n} {text}" for (_, text), n in zip(names, parts))
     return f'<div class="split" role="img" aria-label="{spoken}">{bar}</div><ul class="split-key">{keys}</ul>'
@@ -2468,8 +2473,13 @@ def running_row(k, row):
         text += f", then at most {row['stages']} stages"
     else:
         text = f"Stage {row['stage']} of at most {row['stages']} done" if row["stage"] else f"Stage 1 of at most {row['stages']} running"
-        bar = (f'<div class="meter staged" style="--n:{row["stages"]}" aria-hidden="true"><span class="did" style="width:{100 * row["stage"] / row["stages"]:.2f}%"></span>'
-               f'<span class="now" style="width:{100 / row["stages"]:.2f}%"></span></div>').replace('<span class="did" style="width:0.00%"></span>', "")
+        did, end = 100 * row["stage"] / row["stages"], 100 * (row["stage"] + 1) / row["stages"]
+        if row["points"]:
+            at, of = row["points"]
+            text = f"Stage {row['stage'] + 1} of at most {row['stages']} is running, {at} of {of} points done"
+            did = 100 * at / of
+        bar = (f'<div class="meter staged" style="--n:{row["stages"]}" aria-hidden="true"><span class="did" style="width:{did:.2f}%"></span>'
+               f'<span class="now" style="width:{end - did:.2f}%"></span></div>').replace('<span class="did" style="width:0.00%"></span>', "")
     return (f'<li><p class="who"><strong>Calculation {k}</strong><span>{waiting(row)}</span></p>'
             f'<div>{bar}<p>{text} <span class="at">({state})</span></p><p class="at">{words(row["test"])}</p></div><p>Ready {ready_time(row)}</p></li>')
 
@@ -2490,7 +2500,7 @@ def running_block(p):
                                                                        key=lambda row: (-row["graphs"], row["full"], row["early"])), 1))
     ended = sorted((row for row in r["rows"] if row["phase"] == "checks"), key=lambda row: (row["full"], row["early"], -row["graphs"]))
     legend = ('<p>A calculation runs in stages and may stop early after stage 4 or later. A stage is one full round of the calculation around the point of zero auxiliary mass. All times are UTC; the time in brackets is that of the last report.</p>'
-              '<p class="legend-row" aria-hidden="true"><span><b class="did"></b>Stages done</span><span><b class="now"></b>Stage running</span><span><b class="way"></b>Steps before the first stage</span></p>')
+              '<p class="legend-row" aria-hidden="true"><span><b class="did"></b>Done</span><span><b class="now"></b>Stage running</span><span><b class="way"></b>Steps before the first stage</span></p>')
     q, f, d = r["quarks"], r["finished"], r["direct"]
     over = also = later = check = ""
     if ended:
@@ -2509,9 +2519,16 @@ def running_block(p):
     if late:
         later = f"<p>The number of graphs with a value in the overview comes from an earlier table. {late} of the graphs that have arrived are not in it yet.</p>"
     fast, middle, slow = (r["cases"][k] for k in ("early", "full", "late"))
+    going = len(r["rows"]) - len(ended)
+    if any(row["points"] for row in r["rows"]):
+        legend += '<p>The bar shows the share of the points, not of the time to the last graph.</p>'
+    title, few = f"The calculations that are still running ({going})", 0 < going <= 3
+    # The last few calculations are what a reader looks for: they stand open below the bar.
+    opened = f'<h4>{title}</h4><ol class="runs">{rows}</ol>{legend}' if few else ""
+    folded = details(title, f'{legend}<ol class="runs">{rows}</ol>') if going and not few else ""
     return f'''<article class="card still" id="still-running"><h3>Still running: what is left of the last {total} gluon graphs and {q["lines"]} quark lines</h3>
     <p class="amount"><span class="num">Arrived {start} of {total}, {total - start} still missing</span><span>({day_time(instant(r["now"]))} UTC)</span></p>
-    {left_bar("gluon graphs", left_parts(r))}{over}{later}
+    {left_bar("gluon graphs", left_parts(r))}{opened}{over}{later}
     <p class="amount lines"><span class="num">Quark lines: arrived {q["arrived"]} of {q["lines"]}, {q["lines"] - q["arrived"]} still missing</span></p>
     {left_bar("quark lines", (q["arrived"], q["checks"], q["lines"] - q["arrived"] - q["checks"]))}
     <p>{quark_text(q, r["now"])}</p>
@@ -2521,8 +2538,7 @@ def running_block(p):
       <p class="case"><b class="early" aria-hidden="true"></b><span><strong>{words(fast["short"])}</strong>: {words(fast["name"])}. All there by {ends[0]}.</span></p>
       <p class="case"><b class="full" aria-hidden="true"></b><span><strong>{words(middle["short"])}</strong>: {words(middle["name"])}. All there by {ends[1]}.</span></p>
       <p class="case"><b class="late" aria-hidden="true"></b><span><strong>{words(slow["short"])}</strong>: {words(slow["name"])}. All there by {ends[2]}.</span></p>
-      {"".join(f"<p>{words(text)}</p>" for text in r["text"])}</div></div>
-    {check}{details(f"The calculations that are still running ({len(r['rows']) - len(ended)})", f'{legend}<ol class="runs">{rows}</ol>')}{also}
+      {"".join(f"<p>{words(text)}</p>" for text in r["text"])}</div></div>{check}{folded}{also}
     <p>{words(r["after"])}</p>
     <p class="note">{words(r["limit"])}</p></article>'''
 

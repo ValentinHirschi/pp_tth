@@ -105,11 +105,18 @@ class Progress(unittest.TestCase):
         self.assertIn(dict(text="Pole test without a closed top loop, highest colour power: PASS on 30 December, all four poles", state="done"), self.item("gluon-693")["steps"])
         self.assertIn("poles only", self.item("gluon-693")["missing_text"])
         for name, key in (("gluon-693", "missing_text"), ("gluon-poles", "note")):
-            for term in ("55 less exact files", "give no value to", "For 174 of its 1,214 lines two files differ by at most {3e-21} of an integral", "We expect no change, but have not calculated it line by line."):
+            for term in ("o line of the pole test at the highest colour power takes a value from one of the less exact files. For 58 of its lines two files differ slightly and we do not know which one is less exact; the next table takes the difference as their error.", "The PASS stays", "covers the poles only"):
                 self.assertIn(term, self.item(name)[key])
         files = self.item("gluon-files")["steps"][0]["below"]
-        for term in ("to better than {9e-19} of the integral", "55 of the 340 files less exact", "at most {5e-20}", "calculating what this means for the graphs"):
+        for term in ("to better than {9e-19} of the integral", "48 of the 340 files are less exact than others, by at most {1.8e-19} of an integral", "For 67 more there is a difference of at most {5e-22}, and we do not know which side is less exact", "For 225 no difference above {1e-27} was found", "None of these numbers reaches the limit of the old test, {9e-19}", "calculating what this means for the graphs"):
             self.assertIn(term, files)
+        self.assertEqual(48 + 67 + 225, 340)
+        # The old sentence was wrong. It is named as a correction and stands nowhere as a fact.
+        self.assertNotIn("The 340 files at 693 GeV are those behind", self.block)
+        self.assertNotRegex(self.block, "174 of its 1,214|55 less exact files|line by line\\. ?For")
+        fold = " ".join(self.item("gluon-files")["fold"])
+        for term in ("No line of the pole test at the highest colour power takes a value from one of the less exact files. For 58 of its lines two files differ slightly and we do not know which one is less exact; the next table takes the difference as their error.", "The PASS of the test stays; it covers the poles only.", "Correction, 31 December: until now this page said here that the 340 files are those behind this test. That was wrong."):
+            self.assertIn(term, fold)
 
     def test_first_number_stands_with_its_limits_and_without_its_value(self):
         card = self.block.split('id="first-number"')[1].split("</article>")[0]
@@ -136,13 +143,21 @@ class Progress(unittest.TestCase):
         self.assertEqual((1 + 11 + 1, direct["state"], direct["group"]), (13, "done", "quark-500"))
         for term in ("by another person with another program", "without the differential equations and without knowing our values", "all thirteen agree"):
             self.assertIn(term, direct["steps"][0]["text"])
-        for term in ("one agrees to 18 digits, eleven to between 7 and 10 digits, and one to 5 digits", "the next order was compared too, to 4 digits", "rules were written before the comparison", "deliberately wrong candidates were refused each time", "188 of the 418 lines", "63 of the 114 lines", "22 of the 29 families"):
+        for term in ("one agrees to 18 digits, eleven to between 7 and 10 digits, and one to 5 digits", "the next order was compared too, to 4 digits", "For the last twelve the direct calculation itself claimed only 3 to 5 digits, and the limits of the test followed from that.", "rules were written before the comparison", "deliberately wrong candidates were refused each time", "188 of the 418 lines", "63 of the 114 lines", "22 of the 29 families"):
             self.assertIn(term, direct["missing_text"])
         for term in ("for these integrals only", "does not test the reduction, the numerators, the fit in ε or the other integrals of a line", "About 50 of the 114 weakest lines cannot be reached"):
             self.assertIn(term, direct["note"])
         # The limit stands beside the result, in the same size and outside every fold.
         shown = self.block.split('id="p-quark-direct"')[1].split("</div>")[0]
         self.assertIn(f'<p>{build.words(direct["missing_text"])}</p><p>{build.words(direct["note"])}</p>', shown)
+        self.assertNotIn("<details", shown)
+        reduction = self.item("quark-reduction")
+        self.assertEqual((reduction["state"], reduction["group"]), ("done", "quark-500"))
+        for term in ("All 418 entries that were calculated with differential equations", "the same reduced coefficients, at five samples modulo a prime number"):
+            self.assertIn(term, reduction["steps"][0]["text"])
+        self.assertEqual(reduction["missing_text"], "Not covered by this: the decimal coefficients, the projector, the colour factors and the integrals.")
+        shown = self.block.split('id="p-quark-reduction"')[1].split("</div>")[0]
+        self.assertIn(f'<p>{reduction["missing_text"]}</p>', shown)
         self.assertNotIn("<details", shown)
         # What both numbers mean stands in both cards.
         self.assertIn("not yet the physical result", visible)
@@ -210,7 +225,7 @@ class Progress(unittest.TestCase):
             self.assertIn(f'aria-valuenow="{done}"', line)
             self.assertIn(f'width:{100 * done / total:.2f}%', line)
         second = self.item("gluon-second")
-        self.assertIn(f'<p class="also">{second["done"]:,} of {second["total"]:,} nonzero values have a second value</p>', lines[1])
+        self.assertIn(f'<p class="also">{second["done"]:,} of {second["total"]:,} nonzero values have a second value (table 188, 04:13 UTC)</p>', lines[1])
         self.assertIn("steps of different size", lines[2])
         self.assertIn("Highest colour power: pole test PASS (poles only). 481 graphs set aside", lines[3])
         self.assertIn("First blind test FAILED, second INCOMPLETE. All 407 graphs computed", lines[4])
@@ -232,13 +247,13 @@ class Progress(unittest.TestCase):
         self.assertEqual(319 + 44, 363)
         for term in ("363 graphs where poles test little (319 without a pole, 44 with two closed top loops)", "The 44 are not among the 3,077"):
             self.assertIn(term, item["missing_text"])
-        self.assertEqual([n for _, n in item["parts"]["rows"]], [52, 161, 139, 2, 3, 6])
+        self.assertEqual([n for _, n in item["parts"]["rows"]], [52, 161, 141, 2, 3, 4])
         self.assertEqual(sum(n for _, n in item["parts"]["rows"]), item["parts"]["total"])
         shown = self.block.split('id="p-gluon-finite-second"')[1].split('id="p-gluon-poles"')[0]
         for name, n in item["parts"]["rows"]:
             self.assertIn(f'<th scope="row">{name}</th><td>{n}</td>', shown)
         self.assertLess(shown.index("</table>"), shown.index("No comparison of those made disagrees"))
-        for term in ("Every integral that can matter by the rule above has a second calculation", "for 68 of these graphs some integrals only by a weaker comparison", "35,043 of 38,721", "In 4 of these graphs an integral with a large contribution was calculated once", "30 of 2,169 two-loop graphs", "counted with the new rule"):
+        for term in ("Every integral that can matter by the rule above has a second calculation", "for 68 of these graphs some integrals only by a weaker comparison", "36,001 of 39,875", "In 4 of these graphs an integral with a large contribution was calculated once", "32 of 2,177 two-loop graphs", "counted with the new rule"):
             self.assertIn(term, shown)
         self.assertEqual({s["state"] for s in item["steps"]}, {"done"})
         self.assertNotRegex(json.dumps(item), r"(?<![,\d])(?:105|92|158|124|64|62|157|155|97|176|60|70|90)\b|calculated twice|In 12 graphs|four graphs")
@@ -252,9 +267,9 @@ class Progress(unittest.TestCase):
 
     def test_second_reduction_and_stored_values_keep_their_limits(self):
         item = self.item("gluon-reduction")
-        self.assertEqual((item["done"], item["total"], item["done"] + 100), (2061, 2161, 2161))
+        self.assertEqual((item["done"], item["total"], item["done"] + 64), (2113, 2177, 2177))
         self.assertLessEqual(item["total"], self.item("gluon-values")["done"])
-        for term in ("none disagrees", "100 are not compared yet", "Count of 31 December, 00:24 UTC, for the 2,161 nonzero two-loop graphs that had a value then.", "modulo large prime numbers", "three values of ε", "one event", "neither the integrals nor the expressions before the reduction"):
+        for term in ("none disagrees", "64 are not compared yet", "Count of 31 December, 04:15 UTC, for the 2,177 nonzero two-loop graphs that have a value.", "The second person has not read this newest count yet.", "modulo large prime numbers", "three values of ε", "one event", "neither the integrals nor the expressions before the reduction"):
             self.assertIn(term, item["missing_text"])
         stored = self.item("gluon-stored")
         self.assertIn('all 2,860 nonzero values that existed at 500 GeV at 07:16 UTC', stored["steps"][0]["text"])
@@ -267,8 +282,11 @@ class Progress(unittest.TestCase):
         piece = self.block.split('id="still-running"')[1].split("</article>")[0]
         self.assertLess(self.block.index('class="overview"'), self.block.index('id="still-running"'))
         self.assertLess(self.block.index('id="still-running"'), self.block.index('class="lead"'))
-        shown, fold = piece.split("<details", 1)
-        fold, rest = fold.split("</details>")
+        self.assertNotIn("<details", piece)
+        shown = rest = piece
+        fold = piece.split("<h4>The calculations that are still running")[1].split("</p><p>Finished since")[0]
+        self.assertLess(piece.index('class="split"'), piece.index("<h4>The calculations that are still running"))
+        self.assertLess(piece.index("<h4>The calculations that are still running"), piece.index("Quark lines: arrived"))
         values = self.item("gluon-values")
         waiting = sum(row["graphs"] for row in r["rows"])
         here = r["total"] - waiting
@@ -327,21 +345,20 @@ class Progress(unittest.TestCase):
         self.assertLess(shown.index(fast), shown.index(middle))
         self.assertLess(shown.index(middle), shown.index(slow))
         self.assertEqual([(c["short"], c["name"]) for c in (r["cases"][k] for k in ("early", "full", "late"))],
-                         [('Fast case', 'every next early test says yes'), ('Middle case', 'no early test says yes, at the speed since 02:00'), ('Slow case', 'no early test says yes, at the slower speed of the evening')])
+                         [('Fast case', 'every next early test says yes'), ('Middle case', 'no early test says yes, at the mean speed since 02:00'), ('Slow case', 'no early test says yes, and the machine is fuller (500 seconds per point, set by hand, not measured)')])
         self.assertLess(shown.index(f">{r['cases']['early']['short']}</th>"), shown.index(f">{r['cases']['full']['short']}</th>"))
         self.assertLess(shown.index(f">{r['cases']['full']['short']}</th>"), shown.index(f">{r['cases']['late']['short']}</th>"))
         # The three parts as the picture must show them at one glance, and the quark side full.
-        self.assertEqual((here, checks, waiting - checks, q["arrived"], q["lines"]), (106, 8, 20, 20, 20))
-        for term in ('none of these 106 graphs has a second value yet', 'between about 05:45 and 13:00 on 31 December, more likely in the late morning (state of 03:13)', 'Every such test of these two calculations has said no so far.', 'was not slower in the evening. If the machine gets fuller, the last graph may come about 12:45.', 'which gave 31 December, 14:45, to 1 January, 03:30', 'the main reason was the speed of the machine', '8 graphs after stage 7 of 13 (01:11), and all eight arrived at 02:31', '4 graphs after stage 8 of 12 (02:53)', '12 graphs after stages 10 (01:07) and 11 (02:20) of 15; 8 graphs after stages 10 (00:43) and 11 (02:14) of 15'):
+        self.assertEqual((here, checks, waiting - checks, q["arrived"], q["lines"]), (114, 0, 20, 20, 20))
+        for term in ('“Arrived” means that a value exists after its final checks. It does not mean a separate check: none of these 114 graphs has a second value yet.', 'In short: the last graph is expected between about 06:15 and 12:00 on 31 December, more likely around 10:00 (state of 04:17).', 'Since the last page eight graphs arrived: five at 03:40 and three at 04:13. The two calculations that are left have said no at every early test so far, nine times each.', 'In the middle case the 12 graphs come about 08:45 and the last 8 about 10:00. The hours include about two hours for the last step, the tests and the reading by a second person (one and a quarter hours in the fast case).', 'The last page gave about 11:15, and 12:45 on a fuller machine. It is earlier now because the points took less time than that forecast assumed.'):
             self.assertIn(term, shown)
         self.assertNotRegex(piece, "truth|this morning|overloaded|freeze|opening|Bad case|Good case")
         for term in ("First complete gluon number at the earliest one day after the last graph: 1 January at the very earliest, more likely 2 January or later.", "A pole test that fails would delay it further.", "the tables are fixed", "looked at for the first time", "Forecasts, not promises. Delays are not included."):
             self.assertIn(term, rest)
         # The overview names the realistic range beside the fastest case.
         for text in (self.page["overview"]["rows"][1]["next"], values["expected_text"]):
-            self.assertRegex(text, r"last graph between (about )?31 December, 05:45 and 13:00 \(UTC, forecast")
-            self.assertIn("late morning (31 December, 11:15)", text)
-            self.assertIn("more likely", text)
+            self.assertRegex(text, r"[Ll]ast graph between (about )?06:15 and 12:00(,| on) 31 December \(UTC, forecast of 04:17")
+            self.assertIn("more likely around 10:00", text)
         self.assertEqual("Also running: direct values for" in rest, r["direct"] is not None)
         # Calculations in the final checks have a list of their own, with no bar.
         ended = [row for row in r["rows"] if row["phase"] == "checks"]
@@ -352,7 +369,7 @@ class Progress(unittest.TestCase):
             self.assertEqual(short.count("<span>expected "), len(ended))
             self.assertNotIn("meter", short)
         going = [row for row in r["rows"] if row["phase"] != "checks"]
-        self.assertIn(f"<summary>The calculations that are still running ({len(going)})</summary>", fold)
+        self.assertTrue(fold.startswith(f" ({len(going)})</h4>"))
         rows = fold.split("<li>")[1:]
         self.assertEqual(len(rows), len(going))
         ordered = sorted(going, key=lambda row: (-row["graphs"], row["full"], row["early"]))
@@ -369,6 +386,15 @@ class Progress(unittest.TestCase):
             self.assertEqual('class="meter staged"' in line, row["phase"] == "stages")
             self.assertNotIn("final checks", line)
             self.assertNotIn("width:0", line)
+            at, of = row["points"]
+            self.assertIn(f"Stage {row['stage'] + 1} of at most {row['stages']} is running, {at} of {of} points done", line)
+            self.assertIn(f'<span class="did" style="width:{100 * at / of:.2f}%">', line)
+        self.assertEqual([(row["graphs"], row["points"]) for row in ordered], [(12, [204, 240]), (8, [199, 240])])
+        self.assertIn("The bar shows the share of the points, not of the time to the last graph.", fold)
+        # More than three calculations go into a fold, as before.
+        page = deepcopy(self.page)
+        page["running"]["rows"] = [dict(row, graphs=1) for row in going for _ in range(2)]
+        self.assertIn("<summary>The calculations that are still running (4)</summary>", build.running_block(page))
         self.assertIn("may stop early after stage 4 or later", fold)
         self.assertEqual(fold.count("A stage is one full round of the calculation around the point of zero auxiliary mass."), 1)
         self.assertNotRegex(piece, r"\bturns?\b")
@@ -376,10 +402,12 @@ class Progress(unittest.TestCase):
         page["running"]["rows"].reverse()
         self.assertEqual(sorted(build.running_block(page)), sorted(build.running_block(self.page)))
 
-    def test_a_narrow_part_has_its_number_only_below_the_bar(self):
+    def test_every_part_of_the_bar_has_its_number_and_an_empty_one_is_left_out(self):
         bar, keys = build.left_bar("gluon graphs", (130, 2, 2)).split("</div>")
         self.assertIn(">130</span>", bar)
-        self.assertEqual(re.findall(r">(\d*)</span>", bar), ["130", "", ""])
+        self.assertEqual(re.findall(r">(\d*)</span>", bar), ["130", "2", "2"])
+        self.assertEqual(re.findall(r">(\d*)</span>", build.left_bar("gluon graphs", (114, 0, 20)).split("</div>")[0]), ["114", "20"])
+        self.assertIn("min-width:1.6em", (build.ROOT / "dashboard.css").read_text().split(".split span{")[1].split("}")[0])
         self.assertIn("<strong>2</strong> in the last step and final checks", keys)
 
     def test_direct_values_and_a_newer_table_are_shown_apart(self):
@@ -394,7 +422,7 @@ class Progress(unittest.TestCase):
                 build.validate_items(page)
         page = deepcopy(self.page)
         row = next(x for x in page["running"]["rows"] if x["phase"] == "stages")
-        row.update(phase="checks", stage=row["stages"], test=None)
+        row.update(phase="checks", stage=row["stages"], test=None, points=None)
         build.validate_items(page)
         self.assertIn(f'<strong>{row["graphs"]} graphs</strong></span><span>expected ', build.running_block(page))
         page = deepcopy(self.page)
@@ -417,7 +445,7 @@ class Progress(unittest.TestCase):
         check(self.page)
         at = next(k for k, row in enumerate(self.page["running"]["rows"]) if row["phase"] == "stages")
         row = self.page["running"]["rows"][at]
-        for changes in (dict(graphs=row["graphs"] + 1), dict(graphs=0), dict(stage=row["stages"]), dict(phase="turns"), dict(steps=[1, 2]), dict(name="x"), dict(test=None), dict(test=" "),
+        for changes in (dict(graphs=row["graphs"] + 1), dict(graphs=0), dict(stage=row["stages"]), dict(phase="turns"), dict(steps=[1, 2]), dict(points=[191, 240]), dict(points=[209, 240]), dict(points=[204, 239]), dict(points=[204]), dict(name="x"), dict(test=None), dict(test=" "),
                         dict(early="2027-01-02T23:00:00Z"), dict(full="2027-01-02T20:00:00Z"), dict(late="2026-12-31T00:30:00Z"), dict(state_utc="2027-01-02T11:11:00Z")):
             page = deepcopy(self.page)
             page["running"]["rows"][at].update(changes)
@@ -440,10 +468,10 @@ class Progress(unittest.TestCase):
         self.assertIn("2,199 of the 3,313 graphs", numerators["steps"][0]["text"])
         self.assertIn("modulo two large prime numbers, at the 500 GeV event", numerators["steps"][0]["text"])
         nonzero = self.item("gluon-second")["total"]
-        for term in ("All 2,085 two-loop graphs that had a value from directly calculated integrals at 16:53 UTC, 30 December, are among them", "the colour factors, sign included, were also calculated a second time", "further 873 graphs", "No pole test sees", "says nothing about the integrals", "must not be added", "3,313 entries", "44 graphs with two closed top loops", f"{nonzero + 51:,} graphs have a value", f"{nonzero + 44:,} have a value that is not zero; the 44 are among them"):
+        for term in ("A second person formed the numerators and the colour factors, sign included, again with their own rules for all 2,169 two-loop graphs that had a value at 02:31 UTC, 31 December. All agree.", "further 873 graphs", "No pole test sees", "says nothing about the integrals", "must not be added", "3,313 entries", "44 graphs with two closed top loops", f"{nonzero + 51:,} graphs have a value", f"{nonzero + 44:,} have a value that is not zero; the 44 are among them"):
             self.assertIn(term, numerators["missing_text"])
         self.assertEqual(nonzero + 51, self.item("gluon-values")["done"])
-        self.assertEqual(873 + 2169, nonzero + 44)
+        self.assertEqual(873 + 2177, nonzero + 44)
         self.assertEqual((3313 - 236, 2059 + 829 + 44, 829 + 44), (self.item("gluon-values")["total"], 2932, 873))
         self.assertEqual(gap["steps"][0]["state"], "done")
         lengths = self.item("gluon-steps")
@@ -460,13 +488,13 @@ class Progress(unittest.TestCase):
         new, today, stated, count, weaker, correction = self.item("gluon-second")["note"]
         here = self.page["running"]["finished"]["graphs"]
         self.assertIn(f"The {here} new values from the last 134 graphs, of 30 December and the first hours of 31 December,", new)
-        for term in ("For the 8 that came since the last page the errors are estimated, mostly the error of the fit in ε.",):
+        for term in ("For the 8 that came since the last page the errors are estimated.", "For four of them the errors rest on an assumption about the start values of 41 integrals, which is named in our table.", "142 have one set of sample points only.",):
             self.assertIn(term, new)
         self.assertIn(f"among the {self.item('gluon-second')['total'] - self.item('gluon-second')['done']} graphs without a second value. Each rests on one set of sample points.", new)
-        for term in ("02:37 UTC", "all 2,169 nonzero two-loop graphs with a value were looked at integral by integral", "In 30 an integral with a large contribution", "In 374 some of these integrals", "In 1,765 every integral that can matter by the rule below was calculated twice"):
+        for term in ("04:12 UTC", "all 2,177 nonzero two-loop graphs with a value were looked at integral by integral", "In 32 an integral with a large contribution", "In 380 some of these integrals", "In 1,765 every integral that can matter by the rule below was calculated twice"):
             self.assertIn(term, count)
-        self.assertEqual((30 + 374 + 1765, 51 + 273 + 2725), (2169, 3049))
-        for term in ("includes weaker comparisons", "in 640 of the 1,765", "other values of ε", "auxiliary mass on other lines", "In 48 of the 1,765 graphs", "exact relation to other finished calculations", "relation inside one and the same calculation"):
+        self.assertEqual((32 + 380 + 1765, 51 + 281 + 2725), (2177, 3057))
+        for term in ("includes weaker comparisons", "in 640 of the 1,765", "count for the table of 02:31 UTC", "other values of ε", "auxiliary mass on other lines", "In 48 of the 1,765 graphs", "exact relation to other finished calculations", "relation inside one and the same calculation"):
             self.assertIn(term, weaker)
         for term in ("Correction, 30 December", "1,727 of 2,063", "in 290", "in 46", "too high", "rule was too narrow", "cancel strongly", "above a millionth of the finished finite part", "wider search", "A count was corrected, no value and no error.",
                      "For one and the same state of 2,069 graphs, the old rule gave 1,731 and the new one 1,688."):
@@ -515,17 +543,18 @@ class Progress(unittest.TestCase):
 
     def test_errors_and_start_values_keep_their_limits(self):
         errors, gluons, quarks = (self.item(x) for x in ("pole-errors", "gluon-starts", "quark-starts"))
-        for term in ("error used for the test", "0.09 per cent", "0.0065 per cent", "older, much wider error tables", "4 of 128 sums of errors at 500 GeV are above the tolerance", "on the last page it was 3", "would test little", "These are sums of stated errors, not failed pole tests.", "All 4 are without a closed top loop and at the pole {eps1}: at {N3} and at {N1}, each for both colour orders at tree level", "about 3 times the tolerance", "None of the four has a test yet",
-                     "now counts three times in every graph that has one set of sample points", "one of the eight new graphs has a large stated error of this kind", "probably far smaller", "210 times", "PASS results do not change"):
+        for term in ("error used for the test", "0.09 per cent", "0.0065 per cent", "older, much wider error tables", "4 of 128 sums of errors at 500 GeV are above the tolerance", "it was 4 on the last page too", "would test little", "These are sums of stated errors, not failed pole tests.", "All 4 are without a closed top loop and at the pole {eps1}: at {N3} and at {N1}, each for both colour orders at tree level", "The largest is 5.6 times the tolerance; on the last page it was about 3 times. It rose because two of the new graphs have large stated errors.", "None of the four has a test yet",
+                     "counts three times in every graph that has one set of sample points", "210 times", "PASS results do not change"):
             self.assertIn(term, errors["missing_text"])
         self.assertNotRegex(self.block, "12 of 128|being calculated again\\.")
         total = self.item("gluon-error")
         self.assertEqual((total["state"], [s["state"] for s in total["steps"]]), ("running", ["done", "waiting"]))
         self.assertIn(f"{self.item('gluon-values')['done']:,} graphs that have a value", total["steps"][0]["text"])
-        for term in ("is about {5e-11} GeV⁻² (all errors added linearly over the 3,049 graphs that have a value", "The 28 missing graphs are not in it.", "{7.9e-9} GeV⁻²", "because ten graphs counted the error of the fit in ε less strictly than the others", "by the same, stricter rule. No value got worse.", "{1.5e-10} GeV⁻²", "its rounding error had been assumed and has now been measured; no value changed", "Nearly all of the rest comes from graphs with one set of sample points", "A second calculation of that graph from another start agrees in every order", "estimates without proof, not bounds", "an error common to both calculations of a graph would not be seen", "working goal is {6e-10} GeV⁻²", "the project owner has not said yet whether this is the right goal"):
+        for term in ("is about {6.4e-11} GeV⁻² (all errors added linearly over all 3,057 graphs that have a value", "The 20 missing graphs are not in it.", "the whole part without light-quark loops", "only {1.6e-14} GeV⁻²", "The largest contributions are errors of the fit in ε in graphs with one set of sample points.", "an assumption about the start values of 41 integrals", "On the last page the error was {5e-11} GeV⁻²", "{7.9e-9} GeV⁻²", "because ten graphs counted the error of the fit in ε less strictly than the others", "by the same, stricter rule. No value got worse.", "{1.5e-10} GeV⁻²", "its rounding error had been assumed and has now been measured; no value changed", "Nearly all of the rest comes from graphs with one set of sample points", "A second calculation of that graph from another start agrees in every order", "estimates without proof, not bounds", "an error common to both calculations of a graph would not be seen", "working goal is {6e-10} GeV⁻²", "the project owner has not said yet whether this is the right goal"):
             self.assertIn(term, total["missing_text"])
         self.assertIn("not in the sum yet", total["steps"][1]["text"])
-        self.assertIn("Estimated error without the 28 missing graphs: about {5e-11} GeV⁻²", self.page["overview"]["rows"][1]["next"])
+        self.assertNotIn("for the part without a closed top loop", total["missing_text"])
+        self.assertIn("Estimated error without the 20 missing graphs: about {6.4e-11} GeV⁻²", self.page["overview"]["rows"][1]["next"])
         for term in ("only that of the fit", "common to both sets", "less complete", "larger number"):
             self.assertIn(term, " ".join(errors["fold"]))
         self.assertEqual(errors["steps"][-1], dict(text="693 GeV: added up by the second person", state="done"))
