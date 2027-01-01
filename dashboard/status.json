@@ -1,6 +1,6 @@
 {
   "as_of": "2026-12-29T22:30:00Z",
-  "corrected_utc": "2027-01-01T11:05:00Z",
+  "corrected_utc": "2027-01-01T12:30:00Z",
   "quark_released": true,
   "gluon_test": {
     "verdict": "FAIL",
@@ -976,6 +976,20 @@
   "log": [
     {
       "date": "2027-01-01",
+      "time": "11:35",
+      "text": "Direct calculation given up · The direct calculation of a large group of 316 gluon integrals at one of the 500 GeV events ended without result. After a restart it ran in the wrong direction, because a setting was missing, and the good state was overwritten. About 5.4 core hours were spent. So no gluon group was calculated directly at that event. In its place six other gluon graphs are calculated blind at 600 GeV, two of them from the same family of integrals.",
+      "limits": "Until that test has an outcome there is no blind and no direct check at 600 GeV."
+    },
+    {
+      "date": "2027-01-01",
+      "time": "11:30",
+      "text": "Blind test of eight gluon graphs at 693 GeV · All eight agree with ours (11:30 UTC). It is the first blind check at a second energy. Counts and all limits stand under “Finished”.",
+      "limits": "Chosen graphs, no random sample and no bound on faulty graphs; bare graphs, no proof of the sum.",
+      "highlight": "Blind test of eight gluon graphs passed at 693 GeV · All eight agree, the first blind check at a second energy.",
+      "priority": 0.03
+    },
+    {
+      "date": "2027-01-01",
       "time": "11:05",
       "text": "Correction · Two published numbers for quarks differ from ours, not one. Both stand in arXiv:2402.03301, and for both the cause is not known. One of nine finite parts with one closed top loop differs by 3.1 summed errors (as stated on 24 December); one of 15 numbers with one light-quark loop, at another Higgs mass, differs by 3.6. Earlier summaries of this page and our posts 442 to 444 named only the first, although the second has stood in a detail of this page since December.",
       "limits": "The blind test of 117 quark graphs was made at another event and explains neither.",
@@ -1073,9 +1087,9 @@
       "date": "2027-01-01",
       "time": "04:33",
       "text": "Gluons at 500 GeV · Since 1 January, 04:33 UTC, a third number replaces the second as the provisional one. In 24 of the 2,197 two-loop graphs, integrals that had been calculated once were replaced by integrals calculated twice. Two programs agree in all 188 numbers. A limit for the change was formed from the stated errors and sealed before the opening; the change is inside it. This says nothing about the graphs that did not change. The estimated error is about {9e-12} GeV⁻², 0.30 of that of the second number. The error is an estimate, not a strict bound; it may be too small by a factor of a few, which would still be well below the goal. Not in it: five integrals of the finite part have no second value (05:12 UTC, 1 January); when the number was formed, ten were not protected in this way. Both sets of integrals come from the same program and author. 104 two-loop graphs still have only one set of ε values. All pole sums cancel: 32 of 32 rows in one program, 34 of 34 in the other. The largest difference is 1.4 per cent of the limit. At 3 of 128 places the stated errors add up to more than the limit; these sums test little. It is the bare amplitude at one event, no cross section. Every integral was calculated twice in 1,823 graphs, only small ones once in 367, a large one once in 7; before it was 1,799, 389 and 9.",
-      "limits": "Bare amplitude, one event, no cross section. Five integrals of the finite part have no second value (05:12 UTC, 1 January) and are not in the estimated error. Both sets of integrals come from the same program and author. The value is not shown.",
+      "limits": "Bare amplitude, one event, no cross section. Five integrals of the finite part had no second value at that time (05:12 UTC, 1 January; three since 07:03 UTC) and are not in the estimated error. Both sets of integrals come from the same program and author. The value is not shown.",
       "highlight": "Gluons at 500 GeV · Since 1 January, 04:33 UTC, a third number replaces the second as the provisional one. Estimated error about {9e-12} GeV⁻².",
-      "priority": 0.3
+      "priority": 2
     },
     {
       "date": "2027-01-01",
