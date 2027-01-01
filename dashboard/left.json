@@ -1,20 +1,32 @@
 {
  "schema": "pp-tth-left-v2",
- "now": "2027-01-01T19:53:00Z",
+ "now": "2027-01-01T20:53:00Z",
  "running": [
   {
-   "id": "rehearsal",
-   "name": "Rehearsal of the whole chain at the stored 600 GeV event",
+   "id": "chain",
+   "name": "One program for the whole chain of an event",
    "state": "running",
+   "done": 57,
+   "total": 71,
+   "unit": "steps by program",
+   "at": "2027-01-01T20:48:00Z",
+   "end": "1 January, about 23:45",
+   "note": "Plan of a full event; 20 of the 57 are one step cut into parts. Six steps are still by hand; programs for them are being written. At eight the program stops on purpose, because a result would be opened. Only three cheap cases have run."
+  }
+ ],
+ "waiting": [
+  {
+   "id": "chain-reading",
+   "name": "Independent reading of this program",
+   "state": "waiting",
    "done": null,
    "total": null,
    "unit": null,
    "at": null,
-   "end": "1 January, about 22:30",
-   "note": "From one settings file, to list every step decided by hand. No new event; no result is opened."
+   "end": "the programs for the six steps",
+   "note": null
   }
  ],
- "waiting": [],
  "open": [
   {
    "name": "Gluons with one light-quark loop",
@@ -48,10 +60,11 @@
   }
  ],
  "finished": [
+  "One program runs a stored event from one settings file (1 January, 20:48 UTC). Until now every new event needed many sessions: in 69 of the 73 steps written down for the 600 GeV event something had been decided or typed by hand, in 36 without a written rule. The program stops at a fault and never passes the points where a result would be opened. With the old answers hidden it ran the stored 600 GeV event and, with only the settings file changed, the stored 693 GeV event: all compared results are the same, a few minutes each. Limits: only three cheap cases an event (one gluon group, one quark group, one closed top loop); no event has run in full; before the second event worked, seven places typed for the first had to be taken out; nobody else has read the program; six pieces have no program yet, among them light-quark loops, the squared one-loop part, second and direct calculations. This is no new test of the physics. One further event would need about 37 CPU hours (forecast)",
   "Blind calculation of all 85 quark graphs with one light-quark loop at the first event of arXiv:2402.03301 (1 January, 14:10 UTC), again from the Feynman rules, by a session that did not know our numbers; the rule was fixed before. 220 of 220 numbers agree with ours, both sums and all eight groups of graphs, also the group that only one program had calculated. Every planted fault was seen. The blind number does not fit the printed one, 3.6 quoted errors away; our test of 24 December against the printed number stays FAILED. Limits: our renormalisation and infrared terms and the step between two schemes stand on both sides; definitions are shared; one event; the same AI model on both sides",
-  "Blind test of six gluon graphs passed at 600 GeV (1 January, 12:43 UTC). All six agree: 160 of 160 nonzero numbers; two poles lie between 2 and 3 times the summed errors, none above. A session that did not know our numbers calculated them from the Feynman rules. Two belong to the large family of integrals whose direct calculation was given up, four were drawn by lot. Limits: six of about 3,000 graphs, no bound on faulty graphs; in four of the six a fault below one to three parts in a thousand of a graph is not seen; two have no second way of another kind on the other side; a definition wrong on both sides would not be seen. Bare graphs only, without a light-quark loop; no proof of the sum. Together: forty and ten graphs at one 500 GeV event, eight at 693 GeV, six at 600 GeV: no disagreement",
   "Blind test of 117 quark graphs at one 500 GeV event, failed at first (1 January, 09:22 and 09:26 UTC). It failed on the first run, because the other session had written its numbers with too few digits; passed on the second run with the same numbers written out in full. All 85 graphs with one light-quark loop agree in both runs; of thirty others, drawn by lot, first 21 agree and 8 fail, then 29 agree and none fails; one is undecided. Bare graphs only; no proof for the sum",
   "Near event: both finite two-loop parts (no light-quark loop), closed; nobody had read them at 22:52 UTC, 31 December. Blind checks FAILED in 3 of 12 and 3 of 6 groups, explained by predictions made afterwards; an error common to these events would not be seen",
+  "Blind test of six gluon graphs passed at 600 GeV (1 January, 12:43 UTC). All six agree: 160 of 160 nonzero numbers; two poles lie between 2 and 3 times the summed errors, none above. A session that did not know our numbers calculated them from the Feynman rules. Two belong to the large family of integrals whose direct calculation was given up, four were drawn by lot. Limits: six of about 3,000 graphs, no bound on faulty graphs; in four of the six a fault below one to three parts in a thousand of a graph is not seen; two have no second way of another kind on the other side; a definition wrong on both sides would not be seen. Bare graphs only, without a light-quark loop; no proof of the sum. Together: forty and ten graphs at one 500 GeV event, eight at 693 GeV, six at 600 GeV: no disagreement",
   "Blind test of forty gluon graphs passed at one event (the one drawn at random; 1 January, 08:42 UTC). They were drawn by lot from the 3,105 without a light-quark loop and calculated from the Feynman rules by a session that did not know our numbers. 39 agree, the fortieth is zero on both sides. This excludes more than about 7 per cent of faulty graphs at 95 per cent confidence, for faults that show at this event and at this accuracy. It is no second calculation of the sum, and the rare symmetry factors 4 and 6 are not in it. The blind tests with one light-quark loop concern another part",
   "Blind test of eight gluon graphs passed at 693 GeV (1 January, 11:30 UTC), the first blind check at a second energy. All eight agree: 190 of 190 nonzero numbers, none off by more than twice the summed errors. Two of seven graphs with interpolated integrals and two of 17 from the largest systems are among them; all eight have symmetry factor 1. No random sample and no bound on faulty graphs: four were known from the test at 500 GeV, four were chosen because they are demanding. For most of them the other session had no good second way of its own. In some a fault below one or two parts in a thousand of a graph is not seen. Bare graphs only, without a light-quark loop; no proof of the sum",
   "Event at 600 GeV: complete two-loop result for gluons and quarks (1 January, 08:30 UTC). Two programs agree in 32 of 32 numbers; this tests the adding, not the parts. Provisional; no cross section, no real radiation; the finite parts without a light-quark loop were calculated only once, in both channels; six single graphs agree in a blind test, no group of integrals was calculated directly; all events start from the same values at the first 500 GeV event, so an error common to all would not be seen. All pole sums agree; 13 of 128 gluon sums test little",
@@ -60,13 +73,14 @@
   "Blind test of ten gluon graphs with symmetry factors 4 and 6 passed at one event (1 January, 09:38 UTC). Six agree, four are zero on both sides. 36 of our gluon graphs have such a factor, and thirty of them are zero in the sum; so every one that adds to the sum is compared, at this event. They are simple graphs in closed form: this tests symmetry factor, sign, colour and vertices, not hard integrals. The rule was fixed after the result of the other side and before the comparison",
   "Finite weight at all six events: two programs put the squared one-loop part and the two-loop part together, 72 of 72 numbers equal. Both read the same input files, so this tests the putting together, not the inputs. Virtual part only, in one subtraction scheme; no cross section",
   "Form for giving the numbers of the six events to other groups (1 January), with format, conventions, a reader program and an example with invented numbers. It has fields for the five lower-order numbers, the conversion and the scheme; a second reader read the words and formulas, not the numbers, and found nothing wrong. Still open: contact, licence, date, and the word of the project owner. Nothing was given away. No value is published",
-  "List of what is needed to repeat the six complete results, with a guide (1 January, 12:50 UTC): none of the 8,114 input files of the 600 GeV result is missing. This counts the originals, not the copy. Then lacking: a second copy and a new build; see the next two entries",
+  "List of what is needed to repeat the six complete results, with a guide (1 January, 12:50 UTC): none of the 8,114 original input files of the 600 GeV result is missing. On a new build and a copy see the next three entries",
   "New build of the program that carries integrals, from its source, compared with the old one (1 January, 14:36 UTC). On twelve of 860 stored calculations of the 600 GeV event (eleven different ones), chosen by a rule written first, both give the same numbers to the last digit. Only the first settings were run, not the second ones nor the direct ways with more digits. This says that the two builds do the same, not that the integrals are right",
-  "Second copy of the files (1 January, 19:50 UTC): about 600,000 files, 55 GB. The whole result has not been made again from the copy. It is on the same disk: it helps against deletion, not against a disk failure. Files were missing for all six events: first about 20,000 that two checks on paper had missed (seen at 18:21, when programs were started with only the copy visible); then, with the original hidden (19:02), about 200 small record files without which no integral can be carried again, 56 for closed top loops, one program, and seven small files for the quark part of the four 500 GeV events. About 5,300 coefficient files of the other events were left out on purpose and can be made again. In the last test, with only the part meant for the 600 GeV result visible (about 274,000 files, with all additions), no file was missing. Over both tests 3 of 360 gluon groups of integrals and 2 of 77 quark groups at 600 GeV (a small share) were calculated again from their settings to the final numbers, and one or a few cases of most other steps, among them the predictions, the light-quark loop part and single calculations at 500 and 693 GeV; all agree with the stored numbers. Not tried: the last steps, which open the result, and anything that needs the reductions at 500 GeV, which are not in the copy",
+  "Second copy of the files (1 January, 19:50 UTC): about 600,000 files, 55 GB. The whole result has not been made again from the copy. It is on the same disk: it helps against deletion, not against a disk failure. In the last test, with only the part for the 600 GeV result visible, no file was missing. Over the last two tests 3 of 360 gluon groups of integrals and 2 of 77 quark groups at 600 GeV (a small share) were calculated again from their settings to the final numbers, and one or a few cases of most other steps; all agree with the stored numbers. Programs and inputs are the same, so this tests the copy, not the physics. Not tried: the last steps, which open the result. Not in the copy: the reductions at 500 GeV, without which the start values cannot be made again, and compilers, libraries and the algebra program",
+  "What the second copy had lacked, for all six events: two checks on paper had missed about 16,000 files (found at 18:21, when programs were started with only the copy visible). With the original hidden (19:02) about 200 small record files and seven for the quarks at 500 GeV were missing; one program and 56 files for closed top loops lay in the wrong part of the copy. A search found about 4,700 more. All were added. About 5,300 coefficient files of other events were left out on purpose and can be made again",
   "What a program for the cross section needs from us (1 January, 16:59 UTC). Two published calculations (arXiv:2210.07846, arXiv:2411.15340), as one session reads them, take the two-loop part at the mass of the whole final state; ours stands at the top mass. This is a choice of scale and no error; our numbers do not change. The conversion takes five lower-order numbers per event, all calculated for the six events. The program must use the same strong coupling, top Yukawa coupling and subtraction as we do. Calculated directly at the new scale, the one-loop part agrees with the conversion, and so does the change of the two-loop part (for this change 24 of 24 sums, limit {1e-8} fixed before). This tests the conversion, not our two-loop numbers; both ways take the same constants from the literature. Tried with a program only on invented numbers; no cross section is chosen or calculated",
   "Direct check at the event drawn at random (1 January, 06:57 UTC): ten of ten groups of integrals, drawn by lot, agree with the carried ones, three of them with fewer digits. These are 10 of 360 groups; three costly ones were replaced, so none has more than 361 integrals. The reduction and the expressions for the graphs are common to both sides",
   "List of all pieces at the event drawn at random, from the graphs to the input files of the complete result: no piece was found missing, double or wrongly weighted. Quark graphs with one light-quark loop were followed only as eight groups; signs of loops and symmetry factors are not tested by it",
-  "Squared one-loop part at all six events, gluons and quarks (1 January): two ways agree in the totals. Single powers of N rest on one way only; for the quarks without light-quark loops they equal those of an older program",
+  "Squared one-loop part at all six events, gluons and quarks (1 January): two ways agree in the totals. Single powers of N rest on one way only",
   "Constants of the renormalisation, derived again: none differs from those in our programs. Not blind, the session knew them; the bare graphs and the subtraction are not tested by this",
   "Third gluon number at 500 GeV, provisional (1 January, 04:33 UTC): 24 graphs with integrals calculated twice in place of once. Bare amplitude at one event, no cross section; three integrals have no second value",
   "One light-quark loop, gluons, after renormalisation and infrared subtraction: the finite sum after renormalisation passed a blind test at one event (1 January, 03:59 UTC). Continuation of the third test on the same bare sums, so the integrals were not tested again; no single graphs. The first test FAILED, the second was INCOMPLETE",
@@ -89,7 +103,7 @@
   {
    "name": "All two-loop parts together at six events",
    "state": "provisional",
-   "text": "There since 08:30 UTC, provisional"
+   "text": "There since 1 January, 08:30 UTC, provisional"
   },
   {
    "name": "A routine for new events",
