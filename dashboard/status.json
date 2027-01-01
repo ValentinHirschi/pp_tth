@@ -1,6 +1,6 @@
 {
   "as_of": "2026-12-29T22:30:00Z",
-  "corrected_utc": "2027-01-01T12:30:00Z",
+  "corrected_utc": "2027-01-01T12:56:00Z",
   "quark_released": true,
   "gluon_test": {
     "verdict": "FAIL",
@@ -273,7 +273,7 @@
         "limits": "One effect · 4.7 to 16 times the summed errors, limit 3.",
         "coverage": "Full finite check at 1 event. Another 120 stayed closed."
       },
-      "published": "Separate check at another Higgs mass · 14 of 15 published values agree within 3 summed errors. One differs by 3.6 for an unknown reason. A second published number that differs, with a closed top loop, stands in “Checks against published numbers”.",
+      "published": "Separate check at another Higgs mass · 14 of 15 published values agree within 3 summed errors. One differs by 3.6 for an unknown reason. Two more lie beyond three quoted errors, one with a closed top loop (cause unknown) and one with two light-quark loops; they stand in “Checks against published numbers”.",
       "notes": [
         "arXiv:2402.03301 · 3 events within 0.3%. The difference concerns one colour component."
       ],
@@ -893,7 +893,7 @@
       "detail": "Both programs select from the same stored values and errors. Neither recalculates the graphs. The table for the 477 selects values and errors. It is not a sum of the 477 graphs. The programs matched in all 7,896 fields. That agreement concerns the selection alone. The older family sum now differs by 0.572 and 0.539 of the revised limits. The specific integral responsible remains unknown.",
       "top": "Two derivations agree on subtraction terms for both top-loop groups. For the 156, both sums were sealed before comparison. The largest difference was 1.84 summed errors. The prediction and subtraction share known pole formulas. This does not check the finite part. For the six graphs the poles cancel to {4e-15} in a nonblind check. The two subtraction calculations agree within {1.3e-14} relative.",
       "addition": "State of 29 December · Both programs for the final sum agreed in a joint test on invented numbers. A check that four graphs vanish exactly is still missing. The 20:38 UTC report covered one of the two planned cross-checks of the final programs. It used invented values, a changed stopping limit in a copy and a partly known answer.",
-      "costs": "We measured 253 s on 16 cores with tables and start values loaded. The 11 excluded graphs lack start values. Most sets missed the requested 36 digits. The 600 GeV measurement without the repeat covers 71/77 charts and 658/674 entries. The repeat tests values by transporting them a second time. The starting values were too imprecise for a usable stated error. No independent calculation at this energy. The estimate with the repeat rises to 6–10 minutes including the last 11 graphs, still excluding the 162 with closed top loops. The two-minute estimate assumes closer, better starts, repeating just one ε set and faster coefficients, with the longest product job split in three. Omitting one repeat would lose a check and still needs review. The gluon estimate assumes about 30,000 CPU s. There is no measured gluon precision for this estimate. Some events above 693 GeV remain out of reach.",
+      "costs": "We measured 253 s on 16 cores with tables and start values loaded. The 11 excluded graphs lack start values. Most sets missed the requested 36 digits. The 600 GeV measurement without the repeat covers 71/77 charts and 658/674 entries. The repeat tests values by transporting them a second time. The starting values were too imprecise for a usable stated error. No independent calculation at this energy. The estimate with the repeat was 6–10 minutes including the last 11 graphs, about two with only one ε set repeated, which would lose a check. For the gluons it was about 30,000 CPU s, without a measured precision. Some events above 693 GeV remain out of reach.",
       "gluon_cost": "Gluons · about 30 min (a factor of two either way). Most start values are missing.",
       "withdrawal": "State of 29 December · We withdrew the sum of stated errors. No replacement yet.",
       "lines": "State of 29 December · The count of finished numbers is also withdrawn. We are recalculating the estimates without changing the values.",
@@ -976,6 +976,22 @@
   "log": [
     {
       "date": "2027-01-01",
+      "time": "12:46",
+      "text": "Published quark numbers · All 27 finite numbers of arXiv:2402.03301 that were compared with ours stand in one table now (about 25 are independent). Three lie beyond three quoted errors, all at the same event of the paper: 3.3 with two light-quark loops, 3.6 with one light-quark loop, 3.1 with one closed top loop. For the first an exact formula exists and ours follows it, so there the paper's error is too small. Besides, one pole whose value is known from lower orders lies 7.0 quoted errors away. So some quoted errors of the paper are too small. This makes an explanation outside our calculation likely for the other two; it does not show it. The number with 3.3 has stood in a file of this project for weeks, and no page and no post had named it.",
+      "limits": "Two differences stay open, cause unknown.",
+      "highlight": "Correction: three of 27 published quark numbers lie beyond three quoted errors, not two · The third, with two light-quark loops, had not been named; there the paper's error is too small.",
+      "priority": 0.025
+    },
+    {
+      "date": "2027-01-01",
+      "time": "12:43",
+      "text": "Blind test of six gluon graphs at 600 GeV · All six agree with ours (12:43 UTC). It is the first check at this event that does not start from our carried integrals. Counts and limits stand under “Finished”.",
+      "limits": "Six of about 3,000 graphs, two chosen and four drawn by lot: no bound on faulty graphs, no proof of the sum. Bare graphs.",
+      "highlight": "Blind test of six gluon graphs passed at 600 GeV · All six agree with ours.",
+      "priority": 0.02
+    },
+    {
+      "date": "2027-01-01",
       "time": "11:35",
       "text": "Direct calculation given up · The direct calculation of a large group of 316 gluon integrals at one of the 500 GeV events ended without result. After a restart it ran in the wrong direction, because a setting was missing, and the good state was overwritten. About 5.4 core hours were spent. So no gluon group was calculated directly at that event. In its place six other gluon graphs are calculated blind at 600 GeV, two of them from the same family of integrals.",
       "limits": "Until that test has an outcome there is no blind and no direct check at 600 GeV."
@@ -994,7 +1010,7 @@
       "text": "Correction · Two published numbers for quarks differ from ours, not one. Both stand in arXiv:2402.03301, and for both the cause is not known. One of nine finite parts with one closed top loop differs by 3.1 summed errors (as stated on 24 December); one of 15 numbers with one light-quark loop, at another Higgs mass, differs by 3.6. Earlier summaries of this page and our posts 442 to 444 named only the first, although the second has stood in a detail of this page since December.",
       "limits": "The blind test of 117 quark graphs was made at another event and explains neither.",
       "highlight": "Correction: two published numbers for quarks differ from ours, not one · One with a closed top loop, one with a light-quark loop, cause unknown. Earlier summaries named only the first.",
-      "priority": 0.04
+      "priority": 2
     },
     {
       "date": "2027-01-01",
@@ -1032,7 +1048,7 @@
       "text": "All two-loop parts at 600 GeV · A sixth event has the complete two-loop result for gluon and quark collisions (08:30 UTC). Two programs agree in all 32 numbers; this tests the adding, not the parts. It is provisional and no cross section, and its values are not published. The finite parts without a light-quark loop were calculated only once, in both channels, and nothing was compared with a direct calculation at this event. All events start from the same values at the first event at 500 GeV, so an error common to all would not be seen. All pole sums agree; 13 of 128 gluon sums test little. No integral was interpolated. The event was chosen, not drawn. What it is and what it does not show stands once, in the card “Complete two-loop result at six events”.",
       "limits": "One event at 600 GeV, provisional, no cross section, no real radiation. The finite parts without a light-quark loop were calculated only once, in both channels; no direct check and no blind test. All events start from the same values at the first 500 GeV event, so an error common to all would not be seen. The values are not published.",
       "highlight": "All two-loop parts at 600 GeV · A sixth event has the complete two-loop result for gluon and quark collisions. Two programs agree in 32 of 32 numbers; this tests the adding, not the parts.",
-      "priority": 0.1
+      "priority": 2
     },
     {
       "date": "2027-01-01",
