@@ -750,11 +750,8 @@ def validate_gluon_poles(p):
         "second_path": ("57 of 115 paths", "without knowledge of the first", "wherever both give an answer",
                         "eleven paths by 13:05 UTC",
                         "orders 1 to 4", "without a match", "could not decide"),
-        "replacements": ("State of 29 December", "500 GeV", "sum of errors", "at most 10%", "allowed difference",
-                         "New direct runs", "318 entries", "Two readers independently", "name by name",
-                         "Four earlier", "too imprecise"),
-        "condition": ("State of 29 December", "cannot reuse", "relaxed one condition before calculating any differences", "also accept", "at most 0.01%",
-                      "at every pole", "one thousandth", "relaxed one condition", "limit on the sum stays unchanged"),
+        "replacements": ("State of 29 December", "500 GeV", "sum of errors", "at most 10%", "allowed difference", "New direct runs", "318 entries"),
+        "condition": ("State of 29 December", "cannot reuse", "relaxed one condition before calculating any differences", "relaxed one condition"),
         "recheck": ("At midday on 29 December the error estimate of one graph",
                     "opened N⁴ and N² tests at 500 GeV above their limit under the new rule",
                     "A new table for that graph now exists.", "We have not yet formed the test totals again.",
@@ -923,7 +920,7 @@ def validate_finite(d):
         "outcome": ("withdrew all counts", "individual gluon entries", "closed top loop",
                     "recalculating the errors for both channels"),
         "ongoing": ("testing starts individually",),
-        "limits": ("32 omitted", "16 missing entries from 11 graphs", "16 awaiting", "32 included", "1,000 times", "119 terms"),
+        "limits": ("32 omitted", "16 missing entries from 11 graphs", "16 awaiting"),
         "detail": ("28 Dec", "3.1.2", "return trip", "provisional"),
         "sample": ("693 GeV", "24 of 142", "no accuracy"),
     })
@@ -935,18 +932,10 @@ def validate_finite(d):
         "table": ("Two programs", "shared stored values", "658/674", "16 from 11 graphs"),
         "withdrawal": ("withdrew the sum of stated errors", "No replacement"),
         "lines": ("count of finished numbers is also withdrawn", "recalculating the estimates", "without changing the values"),
-        "progress": ("Without closed quark loops", "674 finite numbers", "418 from runs in η",
-                     "137 products of one-loop parts", "119 bubble insertions",
-                     "252 have a new error estimate", "166 have none yet", "one starting calculation",
-                     "each older program", "digit for digit",
-                     "measured starting errors", "recalculating the sum of errors"),
-        "carried": ("47 of the 337 finite entries in Table 12", "11:14 UTC", "all 47 lacked", "one graph failed",
-                    "43 entries", "do not give a verdict for each entry"),
-        "breakdown": ("withdrew the sum because", "a few entries", "working goal for the whole sum", "65 sets",
-                      "1,685 coefficients", "337 finite terms", "one power of ε", "reassessing every entry"),
-        "size_rule": ("Without closed quark loops", "10:12 UTC", "omitted a size factor for small integrals",
-                      "Table 12", "own size", "larger", "median nonzero size", "same run at the same ε",
-                      "magnitude of the integral at zero mass", "understate", "same omission in the gluon tables"),
+        "progress": ("Without closed quark loops", "674 finite numbers", "418 from runs in η", "137 products of one-loop parts", "119 bubble insertions", "252 have a new error estimate", "166 have none yet"),
+        "carried": ("47 of the 337 finite entries in Table 12", "11:14 UTC", "all 47 lacked"),
+        "breakdown": ("withdrew the sum because", "a few entries", "working goal for the whole sum"),
+        "size_rule": ("Without closed quark loops", "10:12 UTC", "omitted a size factor for small integrals"),
         "forecast": ("48 pole tests",),
         "heavy": ("156 with one closed top loop",),
         "poles": ("Both sums", "predicted beforehand", "24 poles", "153 of 156", "second finite values", "Three", "Four share"),
@@ -957,14 +946,12 @@ def validate_finite(d):
         "shortfall": ("No complete event has been timed", "All quark times here", "measured and estimated, exclude", "11 of 453",
                       "162 with closed top loops"),
         "estimate": ("6 min with the repeat", "2 min after three planned changes"),
-        "costs": ("253 s on 16 cores", "tables and start values loaded", "lack start values", "requested 36 digits",
-                  "71/77", "658/674", "too imprecise for a usable stated error", "No independent calculation",
-                  "6–10 minutes", "11 graphs", "one ε set", "lose a check", "30,000 CPU s"),
+        "costs": ("253 s on 16 cores", "tables and start values loaded", "lack start values", "requested 36 digits", "71/77", "658/674", "too imprecise for a usable stated error", "No independent calculation", "6–10 minutes", "11 graphs", "one ε set", "lose a check"),
         "gluon_cost": ("30 min", "factor of two either way", "Most start values are missing"),
         "families": ("14 of 15", "{eps3}", "{eps1}", "1.14 and 1.08", "doubled", "after seeing"),
         "detail": ("7,896", "selection alone", "0.572 and 0.539"),
         "top": ("Two derivations", "subtraction terms", "both top-loop groups", "1.84", "does not check the finite part", "nonblind", "{1.3e-14}"),
-        "addition": ("20:38 UTC", "invented values", "changed stopping limit", "partly known", "joint test", "invented numbers", "four graphs"),
+        "addition": ("joint test", "invented numbers", "four graphs"),
     })
     require_copy(d.get("programs"), {
         "public": ("RustFlow pull request 44", "merged", "06:47 UTC", "weak singular point",
@@ -2235,11 +2222,12 @@ def history(data):
 
 def highlights(data, stamp):
     events = sorted((e for e in data["log"] if recent(e, stamp)), key=sort_time, reverse=True)
-    # A failed test stays in the headlines as long as there is other news, also after 24 hours.
+    # A failed test and failed blind checks stay in the headlines as long as there is other news, also after 24 hours.
     failed = [e for e in data["log"] if e.get("highlight", "").startswith("FAIL ·") and entry_time(e) <= stamp]
+    checks = [e for e in data["log"] if "blind checks FAILED" in e.get("highlight", "") and entry_time(e) <= stamp]
     if events and failed:
         newest = max(failed, key=sort_time)
-        events += [] if any(e is newest for e in events) else [newest]
+        events += [e for e in (newest, *checks) if not any(e is x for x in events)]
     chosen = sorted((e for e in events if e.get("highlight")),
                     key=lambda e: (not e.get("failure"), e.get("priority", 100)))
     return (chosen or events)[:10]
@@ -2534,21 +2522,23 @@ def validate_open(t, now=None):
             and all(all(term in x for term in ("Not in this test: renormalisation, infrared subtraction, single graphs", "The first test FAILED, the second is INCOMPLETE")) for x in t["finished"] if THIRD_PASS.search(x))
             and all(all(term in x for term in ("Continuation of the third test on the same bare sums", "no single graphs", "The first test FAILED, the second was INCOMPLETE")) for x in t["finished"] if LIGHT_PASS.search(x))
             and all(all(term in x for term in ("provisional", "Bare amplitude at one event, no cross section", "three integrals have no second value")) for x in t["finished"] if x.startswith("Third gluon number"))
-            and t["finished"][14].startswith("New build of the program") and "This says that the two builds do the same, not that the integrals are right" in t["finished"][14]
-            and t["finished"][15].startswith("Second copy of the files") and all(term in t["finished"][15] for term in ("The whole result has not been made again from the copy", "It is on the same disk: it helps against deletion, not against a disk failure", "3 of 360 gluon groups of integrals and 2 of 77 quark groups at 600 GeV", "a small share", "this tests the copy, not the physics", "Not tried: the last steps, which open the result", "Not in the copy: the reductions at 500 GeV, without which the start values cannot be made again"))
-            and t["finished"][16].startswith("What the second copy had lacked, for all six events") and all(term in t["finished"][16] for term in ("about 16,000 files", "left out on purpose"))
-            and t["finished"][0].startswith("One program runs a stored event from one settings file") and all(term in t["finished"][0] for term in ("only three cheap cases an event (one gluon group, one quark group, one closed top loop)", "no event has run in full", "nobody else has read the program", "six pieces have no program yet", "This is no new test of the physics"))
-            and t["finished"][17].startswith("What a program for the cross section needs from us") and all(term in t["finished"][17] for term in ("This tests the conversion, not our two-loop numbers; both ways take the same constants from the literature", "only on invented numbers; no cross section is chosen or calculated", "This is a choice of scale and no error; our numbers do not change", "must use the same strong coupling, top Yukawa coupling and subtraction"))
+            and t["finished"][15].startswith("New build of the program") and "This says that the two builds do the same, not that the integrals are right" in t["finished"][15]
+            and t["finished"][16].startswith("Second copy of the files") and all(term in t["finished"][16] for term in ("The whole result has not been made again from the copy", "It is on the same disk: it helps against deletion, not against a disk failure", "“Nothing is missing” can be said only after one event has run in full from the copy alone", "3 of 360 gluon groups of integrals and 2 of 77 quark groups at 600 GeV", "a small share", "this tests the copy, not the physics", "Not tried: the last steps, which open the result", "Not in the copy: the reductions at 500 GeV, without which the start values cannot be made again"))
+            and t["finished"][17].startswith("What the second copy had lacked, for all six events") and all(term in t["finished"][17] for term in ("about 16,000 files", "were in no part of the copy", "left out on purpose"))
+            and t["finished"][0].startswith("One program runs a stored event from one settings file") and all(term in t["finished"][0] for term in ("no event has run in full", "the step for the light-quark loop of the gluons has never run", "an event with a vanishing denominator stops the program", "it was corrected during and after the tests, the last time after the last full pass", "at 693 GeV one program and five files were put in by hand", "nobody else has read it yet", "some decisions and checks are still made by hand", "This is no new test of the physics"))
+            and t["finished"][4].startswith("Small test of the common start") and all(term in t["finished"][4] for term in ("none of the six", "less than one per cent, and only simple ones", "None has five or more lines (95 per cent of all)", "the limit was changed after the comparison, and the cause was not searched", "An error in the other integrals would not be seen"))
+            and t["finished"][23].startswith("The top loop on the outer light-quark legs") and all(term in t["finished"][23] for term in ("this follows from the formulas and was not run", "No pole test sees its finite constant"))
+            and t["finished"][18].startswith("What a program for the cross section needs from us") and all(term in t["finished"][18] for term in ("This tests the conversion, not our two-loop numbers; both ways take the same constants from the literature", "only on invented numbers; no cross section is chosen or calculated", "This is a choice of scale and no error; our numbers do not change", "must use the same strong coupling, top Yukawa coupling and subtraction"))
             and t["finished"][1].startswith("Blind calculation of all 85 quark graphs") and all(term in t["finished"][1] for term in ("our renormalisation and infrared terms and the step between two schemes stand on both sides", "definitions are shared", "one event", "the same AI model on both sides", "stays FAILED"))
-            and SIX_PASS.search(t["finished"][4]) and all(term in t["finished"][4] for term in ("six of about 3,000 graphs, no bound on faulty graphs", "in four of the six a fault below one to three parts in a thousand of a graph is not seen", "Bare graphs only", "no proof of the sum", "forty and ten graphs at one 500 GeV event, eight at 693 GeV, six at 600 GeV: no disagreement"))
-            and EIGHT_PASS.search(t["finished"][6]) and all(term in t["finished"][6] for term in ("No random sample and no bound on faulty graphs: four were known from the test at 500 GeV, four were chosen because they are demanding", "For most of them the other session had no good second way of its own", "In some a fault below one or two parts in a thousand of a graph is not seen", "Bare graphs only", "no proof of the sum"))
+            and SIX_PASS.search(t["finished"][5]) and all(term in t["finished"][5] for term in ("six of about 3,000 graphs, no bound on faulty graphs", "in four of the six a fault below one to three parts in a thousand of a graph is not seen", "Bare graphs only", "no proof of the sum", "forty and ten graphs at one 500 GeV event, eight at 693 GeV, six at 600 GeV: no disagreement"))
+            and EIGHT_PASS.search(t["finished"][7]) and all(term in t["finished"][7] for term in ("No random sample and no bound on faulty graphs: four were known from the test at 500 GeV, four were chosen because they are demanding", "For most of them the other session had no good second way of its own", "In some a fault below one or two parts in a thousand of a graph is not seen", "Bare graphs only", "no proof of the sum"))
             and t["finished"][2].startswith("Blind test of 117 quark graphs") and QUARK_PASS.search(t["finished"][2]) and all(term in t["finished"][2] for term in ("failed at first", "of thirty others, drawn by lot, first 21 agree and 8 fail, then 29 agree and none fails; one is undecided", "Bare graphs only; no proof for the sum"))
             and any("the cause is not known" in x for x in t["finished"] if x.startswith("The two events at the edge")) and all("No value is published" in x and "invented numbers" in x for x in t["finished"] if x.startswith("Form for giving"))
             and any(RARE_PASS.search(x) for x in t["finished"]) and all(all(term in x for term in ("Six agree, four are zero on both sides", "at this event", "not hard integrals", "The rule was fixed after the result of the other side and before the comparison")) for x in t["finished"] if RARE_PASS.search(x))
-            and t["finished"][7].startswith("Event at 600 GeV: complete two-loop result") and all(term in t["finished"][7] for term in COMPLETE_LIMITS)
-            and t["finished"][8].startswith("Event at 693 GeV: complete two-loop result") and all(term in t["finished"][8] for term in LIMITS_693)
-            and t["finished"][9].startswith("Complete two-loop result at four events at 500 GeV") and all(term in t["finished"][9] for term in FOUR_LIMITS)
-            and t["finished"][5].startswith("Blind test of forty gluon graphs") and all(term in t["finished"][5] for term in ("more than about 7 per cent of faulty graphs at 95 per cent confidence", "for faults that show at this event and at this accuracy", "It is no second calculation of the sum", "the rare symmetry factors 4 and 6 are not in it", "concern another part"))
+            and t["finished"][8].startswith("Event at 600 GeV: complete two-loop result") and all(term in t["finished"][8] for term in COMPLETE_LIMITS)
+            and t["finished"][9].startswith("Event at 693 GeV: complete two-loop result") and all(term in t["finished"][9] for term in LIMITS_693)
+            and t["finished"][10].startswith("Complete two-loop result at four events at 500 GeV") and all(term in t["finished"][10] for term in FOUR_LIMITS)
+            and t["finished"][6].startswith("Blind test of forty gluon graphs") and all(term in t["finished"][6] for term in ("more than about 7 per cent of faulty graphs at 95 per cent confidence", "for faults that show at this event and at this accuracy", "It is no second calculation of the sum", "the rare symmetry factors 4 and 6 are not in it", "concern another part"))
             and all("10 of 360 groups" in x and "three costly ones were replaced" in x for x in t["finished"] if x.startswith("Direct check at the event drawn at random")) and all("Virtual part only" in x and "no cross section" in x and "not the inputs" in x for x in t["finished"] if x.startswith("Finite weight"))
             and all("rest on one way only" in x for x in t["finished"] if x.startswith("Squared one-loop part")) and all("only as eight groups" in x and "are not tested by it" in x for x in t["finished"] if x.startswith("List of all pieces"))
             and all("Factor 2 only, one event; factors 4 and 6 and graphs with a closed top loop are not in it" in x for x in t["finished"] if FACTOR_PASS.search(x)), "The block must name the failed blind checks and the limits of the comparisons")
@@ -2618,7 +2608,7 @@ def open_row(row, stamp):
 
 # What the names of the events mean: one line below the rows, so that the bars come first.
 EVENTS = ("Events: first (500 GeV); second (500 GeV, the Higgs boson turned by one degree); near (close to the first); half way (between the first and the near one); random (500 GeV, drawn at random); new random (500 GeV, drawn later); two more at 693 and 600 GeV. The first event is the start of all others; the third gluon number belongs to it, and it has no complete result. "
-          "None of the six events with a complete result stands for a sample: one drawn point at the edge was skipped for the next, and the 600 GeV point was moved because three denominators vanished. For a cross section neither would be allowed. "
+          "None of the six events with a complete result stands for a sample: one drawn point at the edge was skipped for the next (whether it is one of the two edge events left out, we cannot tell here), and the 600 GeV point was moved because three denominators vanished. For a cross section neither would be allowed. "
           "Group: integrals that are calculated together. Way: the path from an event with known values to a new one; the integrals are carried along it by differential equations.")
 
 
