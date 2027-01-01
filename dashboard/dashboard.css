@@ -975,7 +975,7 @@ header>h1{margin:22px 0 4px}
 .overview .what a{font-size:16px}
 .overview .what b{font-weight:600;color:var(--sub);white-space:nowrap}
 .overview :is(.running,.provisional) .what b{color:var(--link)}
-.overview .problem .what b,.overview .problem .much p{color:var(--warm)}
+.overview :is(.problem,.blind) .what b,.overview .problem .much p{color:var(--warm)}
 .overview .meter{height:14px;margin:3px 0 4px}
 .overview .empty{background:none;box-shadow:none;border:1px dashed var(--sub)}
 .overview .much p{display:flex;justify-content:space-between;gap:12px;color:var(--ink)}
@@ -1005,6 +1005,8 @@ header>h1{margin:22px 0 4px}
 .todo .note{font-size:14.5px;color:var(--sub)}
 .ready ul{list-style:disc;margin:4px 0 8px;padding-left:19px;columns:2 340px;column-gap:34px}
 .ready li{break-inside:avoid;margin:0;padding-bottom:4px}
+.left .ready details{border-top:0;margin:0 0 8px}
+.left .ready>ul{color:var(--ink)}
 .todo>li>.note{grid-area:2/1}
 .todo>li>strong{grid-area:1/1}
 .todo>li>.much{grid-area:1/2/span 2}

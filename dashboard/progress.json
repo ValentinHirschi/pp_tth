@@ -1,14 +1,14 @@
 {
   "schema": "pp-tth-progress-v1",
-  "updated_utc": "2026-12-31T22:52:00Z",
+  "updated_utc": "2027-01-01T00:53:00Z",
   "overview": {
-    "headline": "Since 31 December, 14:32 UTC, a second number replaces the first as the provisional one; its estimated error is about {3.0e-11} GeV⁻².",
+    "headline": "Our finite two-loop gluon value agrees with a published one in all six printed digits (1 January, 00:10 UTC). Only the leading power of N was compared, at one event.",
     "news": [
-      "The finite two-loop parts of gluons and quarks (no light-quark loop) at the near event may be used inside this project; nobody has read them. Blind checks FAILED in 3 of 12 and 3 of 6 groups, explained by top-pair threshold predictions. These were made after the failure, those half way before any sum there existed.",
-      "Gluons: “Three of twelve groups failed the blind check; one explaining test was not sharp for two of them; a prediction from the threshold, fixed before, fits at two events.” The prediction covers five of twelve groups.",
-      "Quarks: “Three of six groups failed the blind check at this event; a prediction from the threshold, sealed before its author knew which, fits; a half-way event shows a smooth change.” For one of the three failed groups the prediction lay too near the limit to say whether it would fail.",
-      "Not seen: an error common to these events or changing smoothly between them (details).",
-      "Seven gluon graphs, recalculated from Feynman rules, agree to 4–9 digits, one number within 1.6 stated errors; no proof for others."
+      "Our finite two-loop gluon value agrees with a published one (arXiv:2612.27112) in all six printed digits. Our number, its error and the rule for yes and no were fixed before the comparison. No session that calculated knew the published number; the coordinating session, which did not calculate, did.",
+      "Its limits: leading power of N (the number of colours), five light flavours, no closed top loop. Other powers of N, closed top loops, quarks and the carrying between events are not tested. Two mistakes that cancel would not be seen.",
+      "Near event: blind checks FAILED in 3 of 12 gluon and 3 of 6 quark groups, explained by predictions made after the failure. Half way, 1 and 2 groups fail again, as predicted.",
+      "Random event: 352 of 360 gluon groups agree by a second route, which tests the carrying only. Both finite parts are formed; nobody had read them at 00:53 UTC (details).",
+      "No gluon graph of our sum is missing, doubled or wrongly weighted; values were not compared."
     ],
     "made": "The programs, calculations and checks on this page were made by sessions of an AI model, directed by the project owner. A separate check means another session, nearly always of the same model, so both can share its mistakes.",
     "rows": [
@@ -51,7 +51,15 @@
         "state": "problem",
         "bar": null,
         "text": "First blind test FAILED, second INCOMPLETE. All 407 graphs computed",
-        "next": "Waits for a decision on a third blind test"
+        "next": "A third blind test is running"
+      },
+      {
+        "name": "Gluons, leading power of N, against a published value",
+        "link": "p-published-gluon",
+        "state": "compared",
+        "bar": null,
+        "text": "All six printed digits agree, at one event",
+        "next": "Not tested: other powers of N, closed top loops, quarks, the carrying between events"
       },
       {
         "name": "Quarks with a closed top loop, against published numbers",
@@ -63,18 +71,18 @@
       },
       {
         "name": "Near event, finite parts of gluons and quarks",
-        "link": "g-cross-section",
+        "link": "near-event",
         "state": "blind",
         "bar": null,
-        "text": "Blind checks FAILED in 3 of 12 gluon groups and 3 of 6 quark groups. Predictions from the top-pair threshold explain this",
-        "next": "May be used inside the project; nobody has read them"
+        "text": "Blind checks FAILED in 3 of 12 gluon groups and 3 of 6 quark groups. Predictions from the top-pair threshold explain this; an error common to these events would not be seen",
+        "next": "May be used inside the project; nobody had read them at 22:52 UTC, 31 December"
       },
       {
         "name": "Cross section",
         "link": "g-cross-section",
         "state": "none",
         "bar": null,
-        "text": "Three more events have been started; many more events and the integration have not",
+        "text": "Two more events are calculated. At one drawn at random the direct check is not finished, and the first of five others has begun. The integration has not started",
         "next": "No date"
       }
     ],
@@ -105,9 +113,8 @@
         },
         {
           "graphs": 4,
-          "state": "running",
-          "note": "These graphs carry about half of the error.",
-          "row": "second-4"
+          "state": "done",
+          "note": "These graphs carry about half of the error. The second calculation agreed in both sets of sample points. It is not in the second number yet."
         },
         {
           "graphs": 8,
@@ -122,9 +129,9 @@
           "row": "second-12"
         }
       ],
-      "at": "2026-12-31T14:32:00Z",
+      "at": "2027-01-01T00:53:00Z",
       "text": [
-        "All 34 graphs of the finished calculations are in the second number: each has a new second calculation that enters the number. A third number is formed once, when the three others are finished, or earlier only if a mistake is found.",
+        "All 34 graphs of the first four calculations are in the second number: each has a new second calculation that enters the number. The fifth one is finished too, but it came later and is not in the second number. A third number is formed once, when the two others are finished, or earlier only if a mistake is found.",
         "The graphs with the largest stated errors were calculated with one set of sample points only. For such graphs these seven second calculations were started. Each is meant to make its error smaller, and it can also move a value inside its error; a result outside the stated errors would show a mistake. An error common to both calculations would not be seen.",
         "Two of the seven, those with 8 and 12 graphs that are still running, are for the last 20 graphs. They use other equations, so they test the start values too. The end times are forecasts."
       ]
@@ -243,7 +250,7 @@
     },
     "after": {
       "text": [
-        "The order of this work is decided: first a short trial of a second event, then more second calculations, then direct integrals, then gluons with one light-quark loop. The 693 GeV event and the published number that differs have no place in this order yet. By now the direct integrals have ended, the second event is complete in both channels without a light-quark loop, and the second calculations are running. Three more events were started on 31 December: one near the first one, one half way to it and one drawn at random. For more events after these there is no date."
+        "The order of this work is decided: first a short trial of a second event, then more second calculations, then direct integrals, then gluons with one light-quark loop. The 693 GeV event and the published number that differs have no place in this order yet. By now the direct integrals have ended, the second event is complete in both channels without a light-quark loop, and the second calculations are running. Three more events were started on 31 December: one near the first one, one half way to it and one drawn at random. The first of five more random events was started at 23:58 UTC, 31 December. For more events after these there is no date."
       ]
     },
     "graphs": {
@@ -331,7 +338,7 @@
       ]
     },
     "checks": {
-      "at": "2026-12-31T22:52:00Z",
+      "at": "2027-01-01T00:53:00Z",
       "bars": [
         {
           "name": "Numerators and labels, first event",
@@ -398,13 +405,33 @@
           ],
           "note": null,
           "so_far": false
+        },
+        {
+          "name": "Gluon graphs of our sum against a second list",
+          "total": 3512,
+          "unit": "graphs",
+          "parts": [
+            [
+              "did",
+              3105,
+              "without a light-quark loop: equal"
+            ],
+            [
+              "did",
+              407,
+              "with one light-quark loop: equal"
+            ]
+          ],
+          "note": null,
+          "so_far": false
         }
       ],
       "text": [
         "Numerators and labels: 443 of 443 groups at the first event, 360 of 360 numerators and 358 of 360 labels at the second; the labels of the last two groups there are not tested yet. Another session formed the numerator of every graph in these groups again from the Feynman rules; all agree exactly at random momenta modulo a prime, and each integral that is read is the one that is meant. This does not test the reduction, the integrals, the list of graphs, or a convention both sides share. The 20 value files of the graphs that split into two one-loop factors have no such group and are outside this test.",
         "Reductions: complete since 31 December, 15:37 UTC. 2,197 of 2,197 two-loop graphs are equal in a second program (RustRed), 0 different (12,300 rows compared at 500 GeV, modulo primes).",
         "Gluon graphs again from the Feynman rules: all seven two-loop graphs are done, and their finite parts agree with the stored values: five to about nine, 7.6, about six, 7.3 and 7.2 digits, the last two to about four and a half (the last one compared at 22:52 UTC, 31 December). These two exclude a mistake in rules, colour, sign or factor, not a deviation below one part in ten thousand. One number of the third graph differs by 1.6 times its stated error, all others of the first five lie within it. The rule for the comparison of the first was fixed before. The second holds a finite term that comes from a pole times a term that vanishes in four dimensions; this piece is tested too, and it is not small. A new sum at tree level agrees with ours to 15 digits. The new calculation shares the written rules, the event and the algebra program FORM with ours, nothing else. The first five graphs are without poles, and all together they are seven of about 3,000, at one event; for the other graphs this is no proof. The fourth and the fifth have the same powers of the number of colours as the three gluon groups that failed the blind check at the near event. That is a good sign for the method, no proof for the other graphs. A seventh graph was added to the first six on 31 December.",
-        "Closed formula: two two-loop graphs with two top loops in a row agree with a separate closed formula in all eight lines, to 14 or 15 digits. This tests only the simple program for products."
+        "Closed formula: two two-loop graphs with two top loops in a row agree with a separate closed formula in all eight lines, to 14 or 15 digits. This tests only the simple program for products.",
+        "List of all gluon graphs: a second session made all 22,298 two-loop gluon diagrams from the Feynman rules with its own generator; they equal those of a known public generator. A third session compared this list with ours: no graph of our sum is missing, doubled or wrongly weighted (3,105 without a light-quark loop, 407 with one). It compares names, weights and signs, not values. Not in it: the factors for the outer legs and the counterterms. A rule missing in both lists would not be seen. It was done for the gluons only; for the quarks it is still to be done."
       ]
     },
     "extra": {
@@ -474,7 +501,7 @@
       ]
     },
     "trials": {
-      "at": "2026-12-31T22:52:00Z",
+      "at": "2027-01-01T00:53:00Z",
       "bars": [
         {
           "name": "Near event, pole sums of the gluons",
@@ -590,6 +617,25 @@
           "so_far": false
         },
         {
+          "name": "Event half way, blind check of the finite sum, quarks",
+          "total": 6,
+          "unit": "groups of graphs",
+          "parts": [
+            [
+              "did",
+              4,
+              "within the small change that the check allows"
+            ],
+            [
+              "no",
+              2,
+              "FAILED, as predicted"
+            ]
+          ],
+          "note": null,
+          "so_far": false
+        },
+        {
           "name": "Event drawn at random, path check",
           "total": 462,
           "unit": "groups",
@@ -628,11 +674,49 @@
           "so_far": false
         },
         {
-          "row": "random-quarks",
+          "name": "Event drawn at random, pole sums of the quarks",
+          "total": 24,
+          "unit": "sums",
+          "parts": [
+            [
+              "did",
+              24,
+              "match the prediction"
+            ]
+          ],
+          "note": null,
+          "so_far": false
+        },
+        {
+          "name": "Event drawn at random, cross-check by a second route, gluons",
+          "total": 360,
+          "unit": "groups",
+          "parts": [
+            [
+              "did",
+              352,
+              "agree within the stated errors"
+            ],
+            [
+              "open",
+              4,
+              "refused by a rule on files; compared beside the count, with agreement"
+            ],
+            [
+              "open",
+              4,
+              "without a second route"
+            ]
+          ],
+          "note": null,
+          "so_far": false
+        },
+        {
+          "row": "random-direct",
           "note": null
         },
         {
-          "row": "random-cross",
+          "row": "five-more",
           "note": null
         },
         {
@@ -648,24 +732,32 @@
           ],
           "note": null,
           "so_far": false
+        },
+        {
+          "row": "light-third",
+          "note": null
         }
       ],
       "text": [
         "Fifth event, near the first one, gluons without a light-quark loop: all integrals are calculated. For 461 of the 462 calculations the straight path was free by the rule fixed before. One passes nearer to a singular point than the rule allows; it was calculated with smaller steps. All 32 pole sums match the prediction in both programs; the largest difference is about 3 per cent of the limit, which is one third of the tolerance. Five of the sums and both totals are weaker tests. Most integrals were calculated once. 598 lines carry a wide error estimate, because the fit of the error is large there. The poles do not test the finite part.",
-        "Blind check of this event: the finite sum was formed once, on 31 December at 19:27 UTC, by both programs, which agree. The check allows each group of graphs only a small change from the first event. Nine of the twelve groups stayed within it, three FAILED. Nobody has read the total or the size of a change.",
+        "Blind check of this event: the finite sum was formed once, on 31 December at 19:27 UTC, by both programs, which agree. The check allows each group of graphs only a small change from the first event. Nine of the twelve groups stayed within it, three FAILED. Nobody had read the total or the size of a change at 22:52 UTC, 31 December.",
         "What explains the failed check. The event lies nearer to the threshold of the top pair than the first one. First test: a prediction of the change from this threshold, fixed before the comparison, fits for all five groups without a closed quark loop, the three failed ones among them, in the real and the imaginary part and in both programs. Its author knew which groups had failed, but no size. A first version tested only the real part; the author completed it without knowing how the first run had ended.",
         "Second test: the graphs are split into those with and those without this threshold. This fits for one of the three groups. For the other two the test is not sharp, because a list of graphs drawn by chance would do as well too often. Third test, which decided: a new prediction had to fit at an event half way between the two; otherwise the finite part of the near event would not have been used. The rule was fixed at 19:45 UTC and the prediction at 20:00 UTC, 31 December, before any two-loop result existed there. The test was made at 22:28 UTC: the change of all five groups without a closed quark loop is as predicted, in the real and the imaginary part and in both programs.",
-        "Event half way, gluons without a light-quark loop: all integrals are calculated. All 32 pole sums match the prediction in both programs; the largest difference is under 3 per cent of the limit, which is one third of the tolerance. For four of the sums and both totals the stated error is wider than the limit, so they are weaker tests. The finite part was formed once by both programs, which agree. Nobody has read it. In the blind check 11 of 12 groups stayed within the limit and one FAILED. It is one of the three that failed at the near event, and the prediction says that it fails here too. All 15,166 single contributions were compared over the three events: none was found that is not smooth, 38 miss a tighter limit slightly, and 6 change too little to be judged.",
+        "Event half way, gluons without a light-quark loop: all integrals are calculated. All 32 pole sums match the prediction in both programs; the largest difference is under 3 per cent of the limit, which is one third of the tolerance. For four of the sums and both totals the stated error is wider than the limit, so they are weaker tests. The finite part was formed once by both programs, which agree. Nobody had read it at 22:52 UTC, 31 December. In the blind check 11 of 12 groups stayed within the limit and one FAILED. It is one of the three that failed at the near event, and the prediction says that it fails here too. All 15,166 single contributions were compared over the three events: none was found that is not smooth, 38 miss a tighter limit slightly, and 6 change too little to be judged.",
         "The gluon and quark predictions for the near event were both made after the blind checks had failed; those for the event half way were fixed before any sum there existed. What follows: by the rule fixed before, the finite gluon part at the near event may now be used inside this project. “Three of twelve groups failed the blind check; one explaining test was not sharp for two of them; a prediction from the threshold, fixed before, fits at two events.” The prediction covers five of the twelve groups; the other seven stayed within the limit at both events. Not excluded: an error that all these events share, or one that changes smoothly between them. The integrals at the new events start from the values at the first event.",
         "Gluon integrals that occur in more than one group were compared at the near event: of 8,726 integrals 8,695 agree within three times the stated errors, and the other 31 differ by at most {6e-26} of their size. Nearly all of these come from one group whose stated errors are up to about 100 times too small; in the worst case this moves the finite part of a graph by less than {2e-15} GeV⁻² per line, more than 100,000 times below what the sum needs. The groups share programs, so this is no independent check.",
         "Quarks at the near event: all integrals are calculated, in all three parts. All 24 pole sums lie within the limit, one third of the tolerance; two of them are weak tests, because their stated error is wider. For the six graphs with two closed top loops there are four pole sums: the program for them has been read by a second session since, and two of the four still test nothing, because they are zero on both sides.",
-        "Blind check of the quarks at the near event: three of the six groups FAILED. A prediction from the same threshold, fixed before its author knew which groups had failed, fits for all six groups, here and at the event half way: the change lies inside the predicted band. For one of the three failed groups the prediction lay too near the limit to say whether it would fail. So, by a rule fixed before, the finite quark part at the near event may be used inside this project, like the gluon part. It was formed once, at 22:40 UTC, 31 December, and nobody has read it. “Three of six groups failed the blind check at this event; a prediction from the threshold, sealed before its author knew which, fits; a half-way event shows a smooth change.” “Calculated once at this event. The poles are the test. The integrals were carried to this event from the first event by differential equations, so an error common to both events is not seen here.” For 18 small lines the poles here would not show a wrong sign; at the first event all 18 agree with a second value.",
-        "Event half way, quarks without a light-quark loop: all integrals were finished at 22:38 UTC, 31 December. All 24 pole sums lie within the limit, one third of the tolerance; two of them are weak tests. Two tests were run once, at 22:39 UTC, both by rules fixed before. First: the change from the first event is smooth in all five groups that can be tested and in all 835 single contributions. In two of the six groups the change is so small that this test says little; they had stayed within the blind check. It does not see a mistake that grows evenly along the way, that all three events share, or that is small beside the change. Second: the prediction from the threshold fits in all six groups. The blind check itself FAILED here in two groups, as predicted.",
-        "Event drawn at random, also at 500 GeV: the path check is finished, and no group is blocked. The calculation is slower than hoped, because the machine is shared and some error estimates for the quarks got stuck and were started again (20:31 UTC). One group was called blocked until 19:55 UTC, 31 December; it can be reached in two straight pieces. “Straight path” means here only that no physical threshold is in the way. On some paths the equations have a singular point where no threshold lies: 7 of 461 at the near event, 152 of 460 at the random event, of three kinds. The integrals should be smooth there. Paths on both sides of such a point give the same result: all seven at the near event, and five at the random event (13,208 values), which cover all three kinds, two of them by one path each. Seven more had been ordered and were left out because of their computing time, before any result.",
-        "The random event so far (22:49 UTC, 31 December): all 32 pole sums of the gluons match the prediction in both programs. The largest difference is about 1 per cent of the limit, which is one third of the tolerance. Nine of the sums and both totals are weaker tests, because their stated error at the lowest pole is wider than the limit. In 144 of 360 groups the stated error is an estimate taken from the near event. This is a good result at a far event, and still no test of the finite part. The finite part is not formed yet; it waits for the cross-check by a second route. The quark integrals are calculated, all 77 groups without a closed top loop since 22:44 UTC. 16 of the 24 pole sums of the quarks are formed, and all 16 match the prediction: 12 for the 477 graphs without a closed top loop and 4 for the six graphs with two closed top loops; two of these four test nothing. The other 8, for the 156 graphs with one closed top loop, wait for two direct test calculations. Two rules for the error estimates were wrong, and both were found before any use: the first was too optimistic for single integrals, the second far too pessimistic for sums, by a typical factor of 10¹⁴. No value changed. The new rule takes 100 times the error of the same contribution at the near event; in 209 of 214 test cases the real change was smaller. For the part with a closed top loop 14 of 16 families of integrals were calculated directly, without the first event: all 818 integrals compared agree. Two families are missing.",
-        "At so distant an event the blind check of the groups says nothing. Two tests stand in its place, fixed before any value there was read: every group is carried there a second time by way of the near event, and 10 of 356 groups, drawn by a fixed rule, are calculated directly without the first event.",
+        "Blind check of the quarks at the near event: three of the six groups FAILED. A prediction from the same threshold, fixed before its author knew which groups had failed, fits for all six groups here: the change lies inside the predicted band. For one of the three failed groups the prediction lay too near the limit to say whether it would fail. So, by a rule fixed before, the finite quark part at the near event may be used inside this project, like the gluon part. It was formed once, at 22:40 UTC, 31 December, and nobody had read it at 22:52 UTC. “Three of six groups failed the blind check at this event; a prediction from the threshold, sealed before its author knew which, fits; a half-way event shows a smooth change.” “Calculated once at this event. The poles are the test. The integrals were carried to this event from the first event by differential equations, so an error common to both events is not seen here.” For 18 small lines the poles here would not show a wrong sign; at the first event all 18 agree with a second value.",
+        "Event half way, quarks without a light-quark loop: all integrals were finished at 22:38 UTC, 31 December. All 24 pole sums lie within the limit, one third of the tolerance; two of them are weak tests. Two tests were run once, at 22:39 UTC, both by rules fixed before. First: the change from the first event is smooth in all five groups that can be tested and in all 835 single contributions. For two of the six groups this test says little; they had stayed within the blind check. It does not see a mistake that grows evenly along the way, that all three events share, or that is small beside the change. Second: the prediction from the threshold fits in all six groups. The blind check itself FAILED here in two groups, as predicted.",
+        "Event drawn at random, also at 500 GeV: the path check is finished, and no group is blocked. The calculation was slower than hoped, because the machine is shared and some error estimates for the quarks got stuck and were started again (20:31 UTC, 31 December). One group was called blocked until 19:55 UTC, 31 December; it can be reached in two straight pieces. “Straight path” means here only that no physical threshold is in the way. On some paths the equations have a singular point where no threshold lies: 7 of 461 at the near event, 152 of 460 at the random event, of three kinds. The integrals should be smooth there. Paths on both sides of such a point give the same result: all seven at the near event, and five at the random event (13,208 values), which cover all three kinds, two of them by one path each. Seven more had been ordered and were left out because of their computing time, before any result.",
+        "Random event, gluons: all 32 pole sums of the gluons match the prediction in both programs. The largest difference is about 1 per cent of the limit, which is one third of the tolerance. Nine of the sums and both totals are weaker tests, because their stated error at the lowest pole is wider than the limit. In 144 of 360 groups the stated error is an estimate taken from the near event. This is a good result at a far event, and still no test of the finite part. For one group of integrals the test at one pole is weak. The finite part was formed once, at 00:09 UTC on 1 January, by two programs that agree. It is closed, and nobody had read it at 00:53 UTC, 1 January. The direct check at this event has begun and is not finished.",
+        "Random event, cross-check by a second route: 352 of 360 groups are compared. 115,175 numbers agree within their stated errors, and none fails. In 8,830 of them the stated error is too large to prove the accuracy asked for. 8 groups are not in the count: 4 were refused by a rule on files and compared beside it, with agreement, and 4 have no second route. This tests the carrying only.",
+        "Random event, quarks: all integrals are calculated. All 24 pole sums match the prediction (00:47 UTC, 1 January): 12 for the 477 graphs without a closed top loop, 8 for the 156 graphs with one and 4 for the six graphs with two. Two of them test little, because their stated error is large, and two of the last four test nothing. For the part with a closed top loop 16 groups of integrals, one of each of 16 families, were calculated directly there, without the first event: all 1,148 integrals agree. Three families have no usable direct test. A new event at the same energy needs under two minutes for this part. The finite part was formed once, at 00:49 UTC on 1 January, after the pole check on the final lists (24 of 24). It is closed, and nobody had read it at 00:53 UTC, 1 January. The errors of the part with a closed top loop are estimates taken over from the first event.",
+        "Random event, error estimates. Two rules for the error estimates were wrong, and both were found before any use: the first was too optimistic for single integrals, the second far too pessimistic for sums, by a typical factor of 10¹⁴. No value changed. The new rule takes 100 times the error of the same contribution at the near event; in 209 of 214 test cases the real change was smaller.",
+        "At so distant an event the blind check of the groups says nothing, so there is none. Two tests stand in its place, fixed before any value there was read: every group is carried there a second time by way of the near event, and 10 of 356 groups, drawn by a fixed rule, are calculated directly without the first event. The first of the two is the cross-check above, without the 8 groups named there. The direct one began at 00:05 UTC, 1 January. Its first group agrees: 75 of 75 contributions, by a rule fixed before it was opened (00:40 UTC). It is one of the smaller groups. This check tests the starting values and the coefficients there too; both sides share the equations, the colour factors and the recorded numerators. Its three costliest drawn groups were replaced, so it says nothing about the largest systems.",
         "What an event costs (trial finished on 31 December, 22:20 UTC): about 75 hours on one processor core for a random event, about half of that near a calculated one. More than half of it goes into error estimates and safety checks. About one random event in five lies near the edge of phase space and needs a look; one small group of integrals calculated there showed no trouble, three large ones are being tried. A second starting event would save at most a tenth, so none is made.",
-        "Gluons with one light-quark loop: the pole sums at the second, the near and the random event agree with a prediction fixed before, 14 of 14 rows. The poles do not test the finite part. The two blind tests of this part stay FAILED and INCOMPLETE. The pole sums are done at three more events. Whether there will be a third blind test of the finite part is not decided."
+        "Five more random events: the first of them was started at 23:58 UTC, 31 December, as a trial of the price and the failures of a routine. Its first run carried 230 of 462 groups of integrals and ended at 00:36 UTC, 1 January; a second run with 209 more has begun, and 23 large ones are to come. The cost so far is about 11 hours on one processor core, two thirds of it for checks of a cheaper error estimate, which a routine event would not need. The program that will form its sums was tested with planted mistakes by a second session: the answer was no at first, and yes after nine corrections (00:38 UTC). Those of the five that lie at the edge of the physical region come last. They wait for a test of the error estimate there, and without an answer they are left out.",
+        "Gluons with one light-quark loop: the pole sums at the second, the near and the random event agree with a prediction fixed before, 14 of 14 rows. The poles do not test the finite part. The two blind tests of this part stay FAILED and INCOMPLETE. The pole sums are done at three more events. A third blind test of the finite part is running at the random event: a second session calculates this part again from the Feynman rules."
       ]
     }
   },
@@ -675,7 +767,7 @@
     "tag": "Provisional",
     "text": [
       "Since 31 December, 14:32 UTC, a second number replaces the first as the provisional one. 34 of the 2,197 two-loop graphs have a second calculation in it; for 30 of them the auxiliary mass lies on other lines, for 4 on the same lines. Two programs, each started once, give the same 47 sums. A limit for the change was formed from the stated errors and sealed before the opening; the change is inside it. The 2,163 other graphs keep their values, so this says nothing about them.",
-      "The estimated error falls from {6.9e-11} to {3.0e-11} GeV⁻². The error is an estimate, not a strict bound; it may be too small by a factor of a few, which would still be well below the goal. About half of it comes from four graphs whose second calculation is expected on 1 January. Its share of the number is not given.",
+      "The estimated error falls from {6.9e-11} to {3.0e-11} GeV⁻². The error is an estimate, not a strict bound; it may be too small by a factor of a few, which would still be well below the goal. About half of it comes from four graphs whose second calculation is finished since and is not in this number yet. Its share of the number is not given.",
       "The number is the finite two-loop part without a light-quark loop for {gluon_process}, at one event at 500 GeV. 3,121 graphs count: 3,077, and the 44 with two closed top loops. 3,070 have a value and 51 are exactly zero. The sum covers all powers of the number of colours, with zero, one or two closed top loops. It is the finite part after renormalisation and infrared subtraction in the minimal scheme.",
       "It is the same part as in the card of the quark number below: the widths of the top quark and the Higgs boson are zero, and scale and scheme are the same for both.",
       "The number is provisional. It is one part of the two-loop term of one channel at one event. It is not a cross section and we have not adopted it.",
@@ -781,7 +873,7 @@
     {
       "id": "published",
       "title": "Checks against published numbers",
-      "scope": "Quarks with a closed top loop, at three other events; gluons at leading colour, being calculated",
+      "scope": "Quarks with a closed top loop, at three other events; gluons at the leading power of N, at one more event",
       "tag": "Corrected on 30 December"
     },
     {
@@ -1450,15 +1542,16 @@
           "state": "done"
         },
         {
-          "text": "Decision on a third blind test",
-          "state": "waiting"
+          "text": "Third blind test, at the random event",
+          "state": "running"
         }
       ],
       "missing_text": "Open point: the first blind test (24 December) FAILED and the second is INCOMPLETE.",
-      "expected_text": "no date yet.",
-      "state": "waiting",
-      "source": "Fixed text of the second blind test",
-      "updated_utc": "2026-12-30T00:28:00Z"
+      "expected_text": "between 06:00 and 14:00 on 1 January.",
+      "state": "running",
+      "source": "Fixed text of the second blind test; coordinator, 1 January",
+      "updated_utc": "2027-01-01T00:53:00Z",
+      "note": "A third blind test is running since the night to 1 January: a second session calculates all 407 graphs again from the Feynman rules, our side and the rules for pass and fail were fixed before it began, and the two outcomes above stay as they are."
     },
     {
       "id": "published",
@@ -1507,19 +1600,23 @@
           "state": "done"
         },
         {
-          "text": "The part without a light-quark loop at this point",
-          "state": "running"
+          "text": "The part without a light-quark loop at this point: calculated directly there",
+          "state": "done"
         },
         {
-          "text": "Our number is fixed, then compared with the published one",
-          "state": "waiting"
+          "text": "Our number was fixed, then compared once with the published one: all six printed digits agree (1 January, 00:10 UTC)",
+          "state": "done"
         }
       ],
-      "missing_text": "The paper is arXiv:2612.27112. It gives the finite two-loop part of {gluon_process} at leading colour (only the highest power of the number of colours) at four points. The published two-loop value is kept from everybody who calculates until our number is fixed; only the session that coordinates the work knows it. If the two disagree, this page will report that too. No two-loop comparison exists yet. The agreement so far says nothing about the two-loop part.",
-      "expected_text": "see “What is left”.",
-      "state": "running",
-      "source": "Coordinator, 31 December",
-      "updated_utc": "2026-12-31T19:59:00Z"
+      "missing_text": "Our finite two-loop value of {gluon_process} agrees with a published one in all six printed digits (arXiv:2612.27112, Table 7, two-loop row, the fourth of its points). It is the first agreement of our gluon part without a closed top loop with a value made by others. Our number, its error and the rule for yes and no were fixed before the comparison, and the comparison was run once. No session that calculated knew the published number; the coordinating session, which did not calculate, did.",
+      "expected_text": "",
+      "state": "done",
+      "source": "Coordinator, 1 January",
+      "updated_utc": "2027-01-01T00:12:00Z",
+      "note": [
+        "What this does not test: it is the leading power of N (the number of colours) only, with five light flavours and no closed top loop. The value was calculated directly at that event, so the carrying between events is not tested. The other powers of N, closed top loops and quarks are not tested. Two mistakes that cancel would not be seen. Six digits are tested, no more. Neither number stands on this page.",
+        "The leading power of N of the part with one light-quark loop was inside this comparison; its other powers were not."
+      ]
     },
     {
       "id": "code",
@@ -1555,7 +1652,15 @@
       "running": null,
       "steps": [
         {
-          "text": "Three more events: one near the first one, one half way to it, one drawn at random",
+          "text": "Two more events: one near the first one, one half way to it",
+          "state": "done"
+        },
+        {
+          "text": "One event drawn at random: direct check not finished",
+          "state": "running"
+        },
+        {
+          "text": "Five more random events: the first has begun",
           "state": "running"
         },
         {
@@ -1571,7 +1676,7 @@
       "expected_text": "no date yet.",
       "state": "running",
       "source": "Coordinator, 31 December",
-      "updated_utc": "2026-12-31T22:52:00Z"
+      "updated_utc": "2027-01-01T00:53:00Z"
     }
   ],
   "finished": [

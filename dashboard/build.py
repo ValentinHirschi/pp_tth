@@ -77,18 +77,20 @@ SEALED_LIMIT = "A limit for the change was formed from the stated errors and sea
 # Two sentences that always stand with the finite quark part of the near event, word for word. The first uses the same word of our files.
 QUARK_WORDS = ("“Three of six groups failed the blind check at this event; a prediction from the threshold, sealed before its author knew which, fits; a half-way event shows a smooth change.”",
                "“Calculated once at this event. The poles are the test. The integrals were carried to this event from the first event by differential equations, so an error common to both events is not seen here.”")
+# One sentence on the third blind test of the gluons with one light-quark loop uses it too.
+THIRD_TEST = "Our side and the rules for pass and fail were sealed before it began."
 LOST_TERMS = ("One integral had disagreed by 1.5 parts in 10¹¹, more than its stated error (31 December, 11:39 UTC). The cause was found in the direct program: it lost small terms when it added up to 230 million of them. "
               "59 integrals were made again with a repaired sum, and each was compared once more by a rule written before. The offset is gone, and this integral now agrees to 2 parts in 10¹³. The direct result for it still has too few digits to count as a full test. "
               "17 of the 59 repaired values moved by more than their earlier stated error, so the errors stated by the direct program had been too small.")
 # The finite sum of the quarks at the second event: an entry in the log. "Passed" stands for the checks of this sum only.
 NEWS_PASS = "All checks passed; some numbers changed too little to be judged (details). The estimated error is {1.2e-11} GeV⁻², below the goal of {6e-10}."
-# The newest results, word for word: at most 180 words. A failed blind check stands as openly as a passed test.
+# The newest results, word for word: at most 170 words. What a good comparison does not test stands beside it, and a failed blind check as openly.
 NEWS = [
-    "The finite two-loop parts of gluons and quarks (no light-quark loop) at the near event may be used inside this project; nobody has read them. Blind checks FAILED in 3 of 12 and 3 of 6 groups, explained by top-pair threshold predictions. These were made after the failure, those half way before any sum there existed.",
-    "Gluons: “Three of twelve groups failed the blind check; one explaining test was not sharp for two of them; a prediction from the threshold, fixed before, fits at two events.” The prediction covers five of twelve groups.",
-    "Quarks: “Three of six groups failed the blind check at this event; a prediction from the threshold, sealed before its author knew which, fits; a half-way event shows a smooth change.” For one of the three failed groups the prediction lay too near the limit to say whether it would fail.",
-    "Not seen: an error common to these events or changing smoothly between them (details).",
-    "Seven gluon graphs, recalculated from Feynman rules, agree to 4–9 digits, one number within 1.6 stated errors; no proof for others."]
+    "Our finite two-loop gluon value agrees with a published one (arXiv:2612.27112) in all six printed digits. Our number, its error and the rule for yes and no were fixed before the comparison. No session that calculated knew the published number; the coordinating session, which did not calculate, did.",
+    "Its limits: leading power of N (the number of colours), five light flavours, no closed top loop. Other powers of N, closed top loops, quarks and the carrying between events are not tested. Two mistakes that cancel would not be seen.",
+    "Near event: blind checks FAILED in 3 of 12 gluon and 3 of 6 quark groups, explained by predictions made after the failure. Half way, 1 and 2 groups fail again, as predicted.",
+    "Random event: 352 of 360 gluon groups agree by a second route, which tests the carrying only. Both finite parts are formed; nobody had read them at 00:53 UTC (details).",
+    "No gluon graph of our sum is missing, doubled or wrongly weighted; values were not compared."]
 OVERCLAIM = re.compile(r"\b(?:prov(?:en|ed)|certifi(?:ed|cation)|validat(?:ed|ion)|confirmed|guaranteed|repaired|solved)\b", re.I)
 
 
@@ -2279,6 +2281,8 @@ def latest(data, stamp):
             label = f'<a href="#start-errors">{label}</a>'
         elif label.startswith("Gluon poles ·"):
             label = f'<a href="#gg-poles">{label}</a>'
+        elif label.startswith("Comparison with a published value ·"):
+            label = f'<a href="#p-published-gluon">{label}</a>'
         elif label.startswith("Correction:"):
             label = f'<strong class="verdict">{label}</strong>'
         elif label.startswith(("For gluons at 500 GeV", "Gluons at 500 GeV · Since")):
@@ -2310,12 +2314,12 @@ COARSE = "Some integrals were calculated with coarser settings; the effect, meas
 SECOND_NUMBER = (
     "Since 31 December, 14:32 UTC, a second number replaces the first as the provisional one. 34 of the 2,197 two-loop graphs have a second calculation in it; for 30 of them the auxiliary mass lies on other lines, for 4 on the same lines. "
     "Two programs, each started once, give the same 47 sums. " + SEALED_LIMIT + " The 2,163 other graphs keep their values, so this says nothing about them.",
-    "The estimated error falls from {6.9e-11} to {3.0e-11} GeV⁻². " + ESTIMATE + " About half of it comes from four graphs whose second calculation is expected on 1 January.",
+    "The estimated error falls from {6.9e-11} to {3.0e-11} GeV⁻². " + ESTIMATE + " About half of it comes from four graphs whose second calculation is finished since and is not in this number yet.",
     "128 two-loop graphs still have only one set of ε values.",
     "All pole sums cancel: 32 of 32 rows in one program, 34 of 34 in the other. The largest difference is 3.4 per cent of the limit. At 5 of 128 places the stated errors add up to more than the limit.")
-NUMBER_OF = "Gluons at 500 GeV, two loops, no light-quark loop, one event"
+NUMBER_OF = "Gluons, two loops, comparison with a published value. N is the number of colours"
 HEADLINE = SECOND_NUMBER[0].split("one. ", 1)[0] + "one."
-TOP_LINE = HEADLINE[:-1] + "; its estimated error is about {3.0e-11} GeV⁻²."
+TOP_LINE = "Our finite two-loop gluon value agrees with a published one in all six printed digits (1 January, 00:10 UTC). Only the leading power of N was compared, at one event."
 # How a wrong sign would be seen. Word for word.
 SIGNS = ("How a single wrong sign would be seen: at one event only, by the poles for 13,494 of 15,166 lines, or by the comparison of the two events for 15,088. "
          "The same wrong sign at both events in the other 1,672 lines (319 graphs), or the same mistake in the finite part at both events, is seen by neither. "
@@ -2339,7 +2343,7 @@ RESULT = {"text": (ESTIMATE, "one event at 500 GeV", "provisional", "one part of
 
 # The overview at the top: one row for each open piece, before every other text.
 OVERVIEW = {"done": "Done", "provisional": "Provisional", "running": "Running", "waiting": "Waiting", "open": "Open", "blind": "Blind checks failed",
-            "problem": "Open problem", "none": "Not started"}
+            "compared": "Compared once", "problem": "Open problem", "none": "Not started"}
 
 
 def overview_count(p, bar):
@@ -2357,9 +2361,9 @@ def overview_count(p, bar):
 
 def validate_overview(p):
     view = p["overview"]
-    require(set(view) == {"headline", "news", "made", "rows", "limit"} and view["headline"] == TOP_LINE and view["news"] == NEWS and sum(len(text.split()) for text in NEWS) <= 180 and all(term in view["made"] for term in MADE), "Say which number is the provisional one, who made the calculations and what a separate check is")
+    require(set(view) == {"headline", "news", "made", "rows", "limit"} and view["headline"] == TOP_LINE and view["news"] == NEWS and sum(len(text.split()) for text in NEWS) <= 170 and all(term in view["made"] for term in MADE), "Say which number is the provisional one, who made the calculations and what a separate check is")
     require("not the way to a cross section" in view["limit"] and "an estimate that may be too small, not a hard limit" in view["limit"] and "about three times larger" in view["limit"] and view["rows"], "Keep the limit of the overview")
-    places = {"first-number", "first-gluon-number", *(f"g-{g['id']}" for g in p["groups"]), *(f"p-{i['id']}" for i in p["items"])}
+    places = {"first-number", "first-gluon-number", "near-event", *(f"g-{g['id']}" for g in p["groups"]), *(f"p-{i['id']}" for i in p["items"])}
     for row in view["rows"]:
         require(set(row) - {"also"} == {"name", "link", "state", "bar", "text", "next"} and row["state"] in OVERVIEW and row["link"] in places
                 and all(row[k].strip() for k in ("name", "text", "next")), "Check the rows of the overview")
@@ -2369,7 +2373,7 @@ def validate_overview(p):
             require(count(done) and count(total) and done <= total, "The second count of the overview does not add up")
         if row["bar"] is None:
             continue
-        require(row["state"] not in ("problem", "open", "blind", "none"), "No bar for an open problem or for work that has not started")
+        require(row["state"] not in ("problem", "open", "blind", "compared", "none"), "No bar for an open problem or for work that has not started")
         done, total = overview_count(p, row["bar"])
         require(count(done) and count(total) and done <= total and total and (row["state"] == "done") <= (done == total), "A bar of the overview does not add up")
         if "total" in row["bar"]:
@@ -2379,7 +2383,9 @@ def validate_overview(p):
     light = [row for row in view["rows"] if row["link"] == "g-gluon-light"]
     require(len(light) == 1 and light[0]["state"] == "problem" and "First blind test FAILED, second INCOMPLETE" in light[0]["text"],
             "The overview must show the open blind tests")
-    require(any(row["state"] == "blind" and "FAILED in 3 of 12 gluon groups and 3 of 6 quark groups" in row["text"] for row in view["rows"]), "The overview must show the blind checks that failed at the near event")
+    require(any(row["state"] == "blind" and "FAILED in 3 of 12 gluon groups and 3 of 6 quark groups" in row["text"] and "an error common to these events would not be seen" in row["text"] for row in view["rows"]), "The overview must show the blind checks that failed at the near event")
+    require(all(row["state"] == "compared" and all(term in row["name"] + row["text"] + row["next"] for term in ("leading power of N", "at one event", "Not tested: other powers of N, closed top loops, quarks, the carrying between events"))
+                for row in view["rows"] if row["link"] == "p-published-gluon") and any(row["link"] == "p-published-gluon" for row in view["rows"]), "The comparison with a published value stands with its limits")
     # A card with an open step is an open problem at the top too.
     for item in p["items"]:
         if any(step["state"] == "open" for step in item.get("steps", ())):
@@ -2440,7 +2446,7 @@ def validate_open(t, now=None):
     now = now or datetime.now(UTC)
     require(set(t) == {"schema", "now", "finished", *OPEN_STATES} and t["schema"] == "pp-tth-left-v1", "Unknown file on what is left")
     for value in strings(t):
-        require(not INTERNAL.search(value), "Internal name in the block on what is left")
+        require(not INTERNAL.search(value.replace(THIRD_TEST, "", 1)), "Internal name in the block on what is left")
     screen(t)
     stamp = instant(t["now"])
     require(stamp <= now + timedelta(minutes=5), "The block on what is left is in the future")
@@ -2463,7 +2469,8 @@ def validate_open(t, now=None):
                 and not any(DATED.search(str(x)) for x in row.values()), "No bar, no share and no date for an open problem or work without a count")
     near = [row for row in t["waiting"] if row["id"] == "near-finite"]
     require(all("failed" in row.get("word", "") for row in near), "The block must show the blind check that failed at the near event")
-    require(any(row["link"] == "g-gluon-light" and row["state"] == "problem" and row["more"] == "first blind test FAILED, second INCOMPLETE" for row in t["open"]), "The block must show the open blind tests")
+    require(any(row["link"] == "g-gluon-light" and row["state"] == "problem" and row["more"] == "first blind test FAILED, second INCOMPLETE, third running" for row in t["open"]), "The block must show the open blind tests")
+    require(any("blind checks FAILED in 3 of 12 and 3 of 6 groups".lower() in x.lower() and "FAILED" in x for x in t["finished"][:4]) and all("Not tested" in x and "Leading power of N only" in x for x in t["finished"] if "agrees with a published one" in x), "The block must name the failed blind checks and the limits of the comparison")
     require(t["finished"] and all(isinstance(x, str) and x.strip() for x in t["finished"]), "Name what is finished in a short list")
 
 
@@ -2507,6 +2514,18 @@ def open_row(row, stamp):
             f'<p class="end{" long" if "word" in row else ""}"><b class="chip {"problem" if "word" in row else row["state"]}">{words(row.get("word", CHIPS[row["state"]]))}</b><span><i>{label}:</i> {end}</span></p>{note}</li>')
 
 
+# What the names of the events mean: one line above the rows.
+EVENTS = ("Events: first (500 GeV); second (500 GeV, the Higgs boson turned by one degree); near (close to the first); half way (between the first and the near one); random (500 GeV, drawn at random). "
+          "The event at 693 GeV is a separate one.")
+
+
+def finished_list(names):
+    """The first four entries stand open, the others in a closed fold."""
+    def points(part):
+        return f'<ul>{"".join(f"<li>{words(x)}</li>" for x in part)}</ul>'
+    return points(names[:4]) + (details(f"More that is finished ({len(names) - 4})", points(names[4:])) if names[4:] else "")
+
+
 def left_block(t):
     """What is unfinished, at one glance, before every table and every longer text."""
     stamp = instant(t["now"])
@@ -2517,11 +2536,12 @@ def left_block(t):
     waiting = f'<h4>Waiting</h4><ul class="todo">{rows("waiting")}</ul>{pale}' if t["waiting"] else ""
     return f'''<article class="card left" id="what-is-left"><h3>What is left</h3>
     <p class="about">State of {day_time(stamp)}. All times are UTC. End times are forecasts.</p>
+    <p class="about">{EVENTS}</p>
     <h4>Running</h4><ul class="todo">{rows("running")}</ul>
-    <p class="how"><b class="run" aria-hidden="true"></b><span>Striped: running, filled by what is done so far. Steps are counted against the most that can be needed. A calculation may end earlier, because it stops as soon as its result no longer changes.</span></p>
+    <p class="how"><b class="run" aria-hidden="true"></b><span>Striped: running; steps are counted against the most that can be needed, so a calculation may end earlier.</span></p>
     {waiting}
     <h4>Open or not started</h4><ul class="later">{later}</ul>
-    <div class="ready"><b>Finished:</b><ul>{"".join(f"<li>{words(x)}</li>" for x in t["finished"])}</ul><a href="#left-details">Details of what is left</a></div></article>'''
+    <div class="ready"><b>Finished:</b>{finished_list(t["finished"])}<a href="#left-details">Details of what is left</a></div></article>'''
 
 
 def validate_bars(part, now, rows):
@@ -2555,7 +2575,8 @@ def validate_left(p, t):
                 and (row["note"] is None or row["note"].strip()) and ((row["state"] == "running") == ("row" in row)) and ("row" not in row or row["row"] in rows), "Check the rows of the second calculations")
     require(any("the same lines for the auxiliary mass" in (row["note"] or "") and "no second calculation in another setup" in row["note"] for row in s["rows"]), "Say which second calculation uses the same setup")
     ready = sum(row["graphs"] for row in s["rows"] if row["state"] == "done")
-    texts(s, f"All {ready} graphs of the finished calculations are in the second number", "A third number is formed once", "one set of sample points only", "a result outside the stated errors would show a mistake",
+    require(ready >= 38, "Five second calculations are finished")
+    texts(s, f"All {sum(row['graphs'] for row in s['rows'][:4])} graphs of the first four calculations are in the second number", "it came later and is not in the second number", "A third number is formed once", "one set of sample points only", "a result outside the stated errors would show a mistake",
           "An error common to both calculations would not be seen", "forecasts")
     for name in ("small", "weakest", "event", "extra", "trials", "checks"):
         require(set(r[name]) == {"bars", "at", "text"}, "Check the parts of the details")
@@ -2564,13 +2585,14 @@ def validate_left(p, t):
     texts(r["weakest"], "shares nothing with our equations", "All false values planted in the comparison were refused", "None disagrees.", "“No second value” does not mean wrong", "too few digits for a full test", "a rule of counting that changed on 31 December", "the second value has fewer digits than the error would need")
     texts(r["event"], "It does not confirm the gluon number.", "It does not see a fault that both events share.", "for one set of ε values", "The other set has no direct calculation", "so they are weaker tests", "Most integrals were calculated once at this event.", "The poles do not test the finite part.", "weaker tests at the lowest pole", "times our stated error", "were calculated again")
     texts(r["extra"], "A mistake common to all events would not be seen.", "nothing stands out. 8 more gluon parts are open", "stand out only at {eps1}", "that is not the same as explained", "The 137 gluon lines are the named ones only.")
-    texts(r["checks"], "This does not test the reduction, the integrals, the list of graphs, or a convention both sides share.", "are outside this test", "they are seven of about 3,000, at one event; for the other graphs this is no proof.", "not a deviation below one part in ten thousand", "One number of the third graph differs by 1.6 times its stated error", "no proof for the other graphs", "labels of the last two groups there are not tested yet", "This tests only the simple program for products.")
-    texts(r["trials"], "One passes nearer to a singular point than the rule allows", "no physical threshold is in the way", "Nine of the twelve groups stayed within it, three FAILED.", "Nobody has read the total or the size of a change.", "The prediction covers five of the twelve groups", "one explaining test was not sharp for two of them", "Not excluded: an error that all these events share, or one that changes smoothly between them.", "11 of 12 groups stayed within the limit and one FAILED",
-          "three of the six groups FAILED", "nobody has read it", QUARK_WORDS[0], QUARK_WORDS[1], "this test says little", "It does not see a mistake that grows evenly along the way", "FAILED here in two groups, as predicted", "This is a good result at a far event, and still no test of the finite part.", "In 144 of 360 groups the stated error is an estimate taken from the near event", "wait for two direct test calculations", "Two rules for the error estimates were wrong", "Two families are missing.",
+    texts(r["checks"], "This does not test the reduction, the integrals, the list of graphs, or a convention both sides share.", "are outside this test", "they are seven of about 3,000, at one event; for the other graphs this is no proof.", "not a deviation below one part in ten thousand", "One number of the third graph differs by 1.6 times its stated error", "no proof for the other graphs", "labels of the last two groups there are not tested yet", "This tests only the simple program for products.", "It compares names, weights and signs, not values.", "A rule missing in both lists would not be seen.", "for the quarks it is still to be done")
+    texts(r["trials"], "One passes nearer to a singular point than the rule allows", "no physical threshold is in the way", "Nine of the twelve groups stayed within it, three FAILED.", "Nobody had read the total or the size of a change at 22:52 UTC, 31 December.", "The prediction covers five of the twelve groups", "one explaining test was not sharp for two of them", "Not excluded: an error that all these events share, or one that changes smoothly between them.", "11 of 12 groups stayed within the limit and one FAILED",
+          "three of the six groups FAILED", "nobody had read it at 22:52 UTC", QUARK_WORDS[0], QUARK_WORDS[1], "this test says little", "It does not see a mistake that grows evenly along the way", "FAILED here in two groups, as predicted", "This is a good result at a far event, and still no test of the finite part.", "In 144 of 360 groups the stated error is an estimate taken from the near event", "Two of them test little, because their stated error is large", "both sides share the equations, the colour factors and the recorded numerators", "Two rules for the error estimates were wrong", "Three families have no usable direct test.", "estimates taken over from the first event",
           "Its author knew which groups had failed, but no size.", "For the other two the test is not sharp", "the finite part of the near event would not have been used", "The poles do not test the finite part.", "weaker tests", "two of the four still test nothing", "so this is no independent check", "two of them by one path each", "left out because of their computing time, before any result",
-          "the blind check of the groups says nothing", "stay FAILED and INCOMPLETE")
+          "the blind check of the groups says nothing, so there is none", "stay FAILED and INCOMPLETE",
+          "352 of 360 groups are compared", "In 8,830 of them the stated error is too large to prove the accuracy asked for.", "8 groups are not in the count", "This tests the carrying only.", "It is closed, and nobody had read it at ", "it says nothing about the largest systems", "The direct check at this event has begun and is not finished.")
     shown = [[x[:2] for x in b.get("parts", ())] for b in r["trials"]["bars"]]
-    require(all(parts in shown for parts in ([["did", 9], ["no", 3]], [["did", 3], ["no", 3]], [["did", 11], ["no", 1]])), "Show the groups that failed in the bars of the blind checks")
+    require(all(parts in shown for parts in ([["did", 9], ["no", 3]], [["did", 3], ["no", 3]], [["did", 11], ["no", 1]], [["did", 4], ["no", 2]])), "Show the groups that failed in the bars of the blind checks")
     require(set(r["after"]) == {"text"}, "Check the order of the work")
     texts(r["after"], "order of this work is decided")
     links = {f"g-{g['id']}" for g in p["groups"]}
@@ -2687,7 +2709,7 @@ def left_details(p, t):
               ("Weakest integrals: the direct calculations", counted_bars(r["weakest"], rows)),
               ("The second event", counted_bars(r["event"], rows)),
               ("The third and the fourth event, for numbers that change unusually", counted_bars(r["extra"], rows)),
-              ("Three more events: the fifth one near the first, one half way to it, one drawn at random", counted_bars(r["trials"], rows)),
+              ("Three more events: the fifth one near the first, one half way to it, one drawn at random", f'<div id="near-event">{counted_bars(r["trials"], rows)}</div>'),
               ("Checks of single steps", counted_bars(r["checks"], rows)),
               ("The order of the work", "".join(f"<p>{words(text)}</p>" for text in r["after"]["text"])),
               ("Done: the way to the first gluon number", f'''{road(r["number"])}
@@ -2837,7 +2859,7 @@ def overview_block(p):
             if "also" in row:
                 done, total = overview_count(p, {"item": row["also"]["item"]})
                 also = f'<p class="also">{done:,} of {total:,} {words(row["also"]["text"])}</p>'
-        elif row["state"] not in ("none", "problem", "open", "blind"):
+        elif row["state"] not in ("none", "problem", "open", "blind", "compared"):
             bar = '<div class="meter empty" aria-hidden="true"></div>'
         rows += (f'<li class="{row["state"]}"><div class="what"><a href="#{row["link"]}">{words(row["name"])}</a><b>{OVERVIEW[row["state"]]}</b></div>'
                  f'<div class="much">{bar}<p><span>{text}</span>{share}</p>{also}</div><p class="next">{words(row["next"])}</p></li>')
@@ -2864,7 +2886,7 @@ def progress_block(p, t=None):
     return f'''<section id="progress">
     <div class="overall"><h2>Progress</h2><p class="stamp">Updated <time id="as-of" datetime="{when}">{stamp.strftime("%d %b %Y · %H:%M UTC")}</time>
     <span id="stale" hidden>Over 36 hours old</span></p></div>
-    <div class="top"><p class="about">{NUMBER_OF}</p><p class="headline"><a href="#first-gluon-number">{words(p["overview"]["headline"])}</a></p></div>
+    <div class="top"><p class="about">{NUMBER_OF}</p><p class="headline"><a href="#p-published-gluon">{words(p["overview"]["headline"])}</a></p></div>
     {left_block(t)}
     {overview_block(p)}
     {left_details(p, t)}

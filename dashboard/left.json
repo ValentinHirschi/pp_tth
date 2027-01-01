@@ -1,34 +1,139 @@
 {
-  "schema": "pp-tth-left-v1",
-  "now": "2026-12-31T22:52:00Z",
-  "running": [
-    {"id": "random-quarks", "name": "Event drawn at random, quarks: pole sums", "state": "running", "done": 16, "total": 24, "unit": "pole sums", "at": "2026-12-31T22:49:00Z", "end": "in the night to 1 January", "note": "All 16 match the prediction; two of them test nothing. The other 8 wait for two direct test calculations."},
-    {"id": "random-cross", "name": "Event drawn at random: cross-check by a second route", "state": "running", "done": null, "total": null, "unit": null, "at": null, "end": null, "note": "More than 750 of 835 paths were done at 22:30. The finite part of the gluons waits for it."},
-    {"id": "published", "name": "Our number for the comparison with a published two-loop gluon value", "state": "running", "done": 31, "total": 33, "unit": "groups of integrals", "at": "2026-12-31T22:15:00Z", "end": "the groups about 00:30 on 1 January", "note": "One of the paper’s four points. Then a second reader, the sum and the comparison, in the morning of 1 January."},
-    {"id": "second-4", "name": "Second calculation for the 4 graphs that carry about half of the error", "state": "running", "done": 234, "total": 302, "unit": "steps", "at": "2026-12-31T22:40:00Z", "end": "in the night to 1 January", "note": "Its early test is good (22:48): the long part is over after the running step."},
-    {"id": "second-8", "name": "Second calculation for 8 more graphs", "state": "running", "done": 201, "total": 355, "unit": "steps", "at": "2026-12-31T22:40:00Z", "end": "about 02:45 on 1 January if it stops early, else about 05:30", "note": null},
-    {"id": "second-12", "name": "Second calculation for the last 12 graphs", "state": "running", "done": 164, "total": 306, "unit": "steps", "at": "2026-12-31T22:40:00Z", "end": "about 01:15 on 1 January if it stops early, else about 04:30", "note": null},
-    {"id": "weakest", "name": "Weakest integrals with a second value", "state": "running", "done": 106, "total": 143, "unit": "integrals", "at": "2026-12-31T22:31:00Z", "end": null, "note": "{rest} have no usable second value, which does not mean wrong."}
-  ],
-  "waiting": [
-    {"id": "third-number", "name": "Third gluon number", "state": "waiting", "done": null, "total": null, "unit": null, "at": null, "end": "the second calculations for the 4, 8 and 12 graphs", "note": "Expected in the morning or afternoon of 1 January."}
-  ],
-  "open": [
-    {"name": "Gluons at 693 GeV", "state": "open", "more": "no reliable count yet", "link": "g-gluon-693"},
-    {"name": "Gluons with one light-quark loop", "state": "problem", "more": "first blind test FAILED, second INCOMPLETE", "link": "g-gluon-light"},
-    {"name": "One published number that differs from ours", "state": "problem", "more": null, "link": "g-published"},
-    {"name": "More events, and the integration for a cross section", "state": "open", "more": "A trial says what an event costs: about 75 hours on one processor core for a random one, half of that near a calculated one. The integration has not started.", "link": "g-cross-section"}
-  ],
-  "finished": [
-    "Both finite two-loop parts at the near event (no light-quark loop), closed: nobody has read them",
-    "Event half way between the first and the near one: all integrals and pole sums, and the deciding tests (the predictions fit)",
-    "Near event: all pole sums, gluons and quarks. Random event: all pole sums of the gluons",
-    "One light-quark loop, gluons: pole sums at three more events",
-    "Seven gluon graphs again from the Feynman rules, all agree (seven of about 3,000, at one event)",
-    "Trial of the price of an event",
-    "Second event: finite sums of both channels",
-    "Four of the seven second calculations (34 graphs)",
-    "First event: numerators, labels, and all reductions a second time",
-    "Tests on both sides of singular points (seven ordered ones were left out)"
-  ]
+ "schema": "pp-tth-left-v1",
+ "now": "2027-01-01T00:53:00Z",
+ "running": [
+  {
+   "id": "five-more",
+   "name": "Five more random events, the first of them",
+   "state": "running",
+   "done": 230,
+   "total": 462,
+   "unit": "groups of integrals carried",
+   "at": "2027-01-01T00:36:00Z",
+   "end": null,
+   "note": "A trial of the price and the failures of a routine."
+  },
+  {
+   "id": "light-third",
+   "name": "Gluons with one light-quark loop, third blind test",
+   "state": "running",
+   "done": null,
+   "total": null,
+   "unit": null,
+   "at": null,
+   "end": "between 06:00 and 14:00 on 1 January",
+   "note": "A second session calculates all 407 graphs again, at the random event. Our side and the rules for pass and fail were sealed before it began."
+  },
+  {
+   "id": "random-direct",
+   "name": "Event drawn at random, direct check without carrying",
+   "state": "running",
+   "done": 1,
+   "total": 10,
+   "unit": "groups of integrals",
+   "at": "2027-01-01T00:40:00Z",
+   "end": null,
+   "note": "The first one agrees; it is one of the smaller ones. The three costliest drawn groups were replaced, so it says nothing about the largest systems."
+  },
+  {
+   "id": "second-8",
+   "name": "Second calculation for 8 more graphs",
+   "state": "running",
+   "done": 249,
+   "total": 355,
+   "unit": "steps",
+   "at": "2027-01-01T00:42:00Z",
+   "end": "about 03:20 on 1 January if it stops early, else about 07:15",
+   "note": null
+  },
+  {
+   "id": "second-12",
+   "name": "Second calculation for the last 12 graphs",
+   "state": "running",
+   "done": 212,
+   "total": 306,
+   "unit": "steps",
+   "at": "2027-01-01T00:42:00Z",
+   "end": "about 01:30 on 1 January if it stops early, else about 06:15",
+   "note": null
+  },
+  {
+   "id": "weakest",
+   "name": "Weakest integrals with a second value",
+   "state": "running",
+   "done": 106,
+   "total": 143,
+   "unit": "integrals",
+   "at": "2027-01-01T00:47:00Z",
+   "end": null,
+   "note": "Part of the {rest} may stay without one, which does not mean wrong; so the bar may never be full."
+  }
+ ],
+ "waiting": [
+  {
+   "id": "third-number",
+   "name": "Third gluon number",
+   "state": "waiting",
+   "done": null,
+   "total": null,
+   "unit": null,
+   "at": null,
+   "end": "the second calculations for 8 and 12 graphs",
+   "note": "Expected in the course of 1 January."
+  },
+  {
+   "id": "edge",
+   "name": "The last of the five events, those at the edge of the physical region",
+   "state": "waiting",
+   "done": null,
+   "total": null,
+   "unit": null,
+   "at": null,
+   "end": "a test of the error estimate there",
+   "note": "Without an answer they are left out."
+  }
+ ],
+ "open": [
+  {
+   "name": "Gluons at 693 GeV",
+   "state": "open",
+   "more": "no reliable count yet",
+   "link": "g-gluon-693"
+  },
+  {
+   "name": "Gluons with one light-quark loop",
+   "state": "problem",
+   "more": "first blind test FAILED, second INCOMPLETE, third running",
+   "link": "g-gluon-light"
+  },
+  {
+   "name": "One published number that differs from ours",
+   "state": "problem",
+   "more": "quarks, the part with one closed top loop: one of nine finite parts",
+   "link": "g-published"
+  },
+  {
+   "name": "More events, and the integration for a cross section",
+   "state": "open",
+   "more": "A trial says what an event costs: about 75 hours on one processor core for a random one, half of that near a calculated one. The integration has not started. How many events a cross section needs is not known yet.",
+   "link": "g-cross-section"
+  }
+ ],
+ "finished": [
+  "Our finite two-loop gluon value agrees with a published one in all six printed digits (1 January, 00:10 UTC). Leading power of N only, five light flavours, no closed top loop, one event. Not tested: other powers of N, closed top loops, quarks, the carrying between events",
+  "Near event: both finite two-loop parts (no light-quark loop), closed; nobody had read them at 22:52 UTC, 31 December. Blind checks FAILED in 3 of 12 and 3 of 6 groups, explained by a prediction",
+  "Random event: all pole sums, the cross-check of the gluons by a second route and both finite two-loop parts (no light-quark loop), closed; nobody had read them at 00:53 UTC, 1 January. No blind check by groups at this distance; the direct check is at 1 of 10 groups for the gluons and agrees for the quark integrals with a closed top loop",
+  "List of all gluon graphs: none of our sum is missing, doubled or wrongly weighted (names, weights and signs, not values)",
+  "Event half way between the first and the near one: all integrals and pole sums, and the deciding tests (the predictions fit)",
+  "Near event: all pole sums, gluons and quarks",
+  "One light-quark loop, gluons: pole sums at three more events",
+  "Seven gluon graphs again from the Feynman rules, all agree (seven of about 3,000, at one event)",
+  "Trial of the price of an event",
+  "Second event: finite sums of both channels",
+  "Random event, quarks: all 24 pole sums match the prediction; two of them test little",
+  "Random event, quark integrals with a closed top loop: 16 groups, one of each of 16 families, calculated directly there, all agree (1,148 integrals); three families have no usable direct test. A new event at the same energy needs under two minutes for this part",
+  "Five of the seven second calculations (38 graphs). The newest one, for 4 graphs, agreed in both sets",
+  "First event: numerators, labels, and all reductions a second time",
+  "Tests on both sides of singular points (seven ordered ones were left out)"
+ ]
 }
