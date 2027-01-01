@@ -92,12 +92,11 @@ LOST_TERMS = ("One integral had disagreed by 1.5 parts in 10¹¹, more than its 
 NEWS_PASS = "All checks passed; some numbers changed too little to be judged (details). The estimated error is {1.2e-11} GeV⁻², below the goal of {6e-10}."
 # The newest results, word for word: at most 170 words. What a good comparison does not test stands beside it, and a failed blind check as openly.
 NEWS = [
-    "Complete two-loop result at four events at 500 GeV, gluons and quarks: provisional, no cross section, values not shown. At the three new events the finite parts were calculated only once, and all events start from the same values at the first 500 GeV event, so an error common to all would not be seen. Two programs agree; this tests the adding, not the parts.",
-    "Gluons at 500 GeV, bare: third provisional number. Estimated error {9e-12} GeV⁻²; five integrals have no second value.",
-    "Gluons with one light-quark loop: the finite sum after renormalisation passed a blind test at one event; same bare sums as before, no single graphs. Earlier tests: first FAILED, second INCOMPLETE.",
-    "Leading power of N, no closed top loop: gluon value agrees with a published one (arXiv:2612.27112) in all six digits, at another event.",
-    "Near event: blind checks FAILED in 3 of 12 gluon and 3 of 6 quark groups, explained by predictions made afterwards.",
-    "Squared one-loop part: there at these events and at 693 GeV (details)."]
+    "Complete two-loop result at five events, gluons and quarks: four at 500 GeV and, since 07:02 UTC, one at 693 GeV. Provisional, no cross section, values not shown. At the four new events the finite gluon parts were calculated only once, and at all five the finite quark parts, except one part at 693 GeV. All events start from the same values at the first 500 GeV event, so an error common to all would not be seen. Two programs agree in all 32 numbers; this tests the adding, not the parts.",
+    "First event, gluons, bare: third provisional number. Estimated error {9e-12} GeV⁻²; three integrals have no second value.",
+    "Gluons with one light-quark loop: the finite sum after renormalisation passed a blind test at one event. Earlier tests: first FAILED, second INCOMPLETE.",
+    "Random event, direct check: ten of ten groups of integrals agree (of 360, no large ones).",
+    "Near event: blind checks FAILED in 3 of 12 gluon and 3 of 6 quark groups, explained by predictions made afterwards (details)."]
 OVERCLAIM = re.compile(r"\b(?:prov(?:en|ed)|certifi(?:ed|cation)|validat(?:ed|ion)|confirmed|guaranteed|repaired|solved)\b", re.I)
 
 
@@ -2293,7 +2292,7 @@ def latest(data, stamp):
             label = f'<a href="#p-published-gluon">{label}</a>'
         elif label.startswith(("Gluons with one light-quark loop · The third", "Gluons with one light-quark loop · The finite sum after")):
             label = f'<a href="#p-gluon-light">{label}</a>'
-        elif label.startswith("All two-loop parts at four events ·"):
+        elif label.startswith("All two-loop parts at 693 GeV ·"):
             label = f'<a href="#p-complete-event">{label}</a>'
         elif label.startswith("Correction:"):
             label = f'<strong class="verdict">{label}</strong>'
@@ -2334,7 +2333,7 @@ NUMBER_OF = "Two loops, 1 January. N is the number of colours"
 HEADLINE = NUMBER[0].split("one. ", 1)[0] + "one."
 # Two pieces of news, each with its main limit.
 TOP_LINES = [
-    "Complete two-loop result at four events, gluons and quarks: provisional, no cross section. At the three new events the finite parts were calculated only once.",
+    "Complete two-loop result at five events, also at 693 GeV, gluons and quarks: provisional, no cross section. Most finite parts calculated once; all events share start values.",
     "Gluons with one light-quark loop: bare and renormalised sums passed a blind test at one event. Earlier tests: one FAILED, one INCOMPLETE."]
 # How a wrong sign would be seen. Word for word.
 SIGNS = ("How a single wrong sign would be seen: at one event only, by the poles for 13,494 of 15,166 lines, or by the comparison of the two events for 15,088. "
@@ -2452,18 +2451,12 @@ def gluon_result_card(r):
 
 
 # The block "What is left" at the top. All its counts, times and states stand in left.json, and only there.
-# The complete result at four events: what always stands beside it.
-COMPLETE_LIMITS = ("Provisional", "no cross section", "no real radiation", "this tests the adding, not the parts", "at the three new events the finite parts were calculated only once", "an error common to all would not be seen")
+# The complete result at five events: what always stands beside it.
+COMPLETE_LIMITS = ("Provisional", "no cross section", "no real radiation", "this tests the adding, not the parts", "the finite gluon part was calculated only once", "an error common to all would not be seen")
+FOUR_LIMITS = ("Provisional", "no cross section", "this tests the adding, not the parts", "At the three new ones: no second calculation of the finite parts, no direct check, no second way by another event", "at the event drawn at random the finite quark part was calculated only once", "poles say nothing about the finite part")
 COMPLETE = (
-    "At four events at 500 GeV all two-loop parts of gluon and quark collisions are added: at the event drawn at random (1 January, 05:06 UTC) and at three new random events (05:57, 06:02 and 06:10 UTC). The parts are graphs without a light-quark loop, with one and with two, with and without closed top loops, renormalised and with the infrared poles subtracted, for three colours and five light flavours. Two programs, written by two sessions that did not see each other's, each formed every sum once; all 32 numbers agree at each event. Both add the same input files, so this tests the adding, not the parts. Before that all pole sums agreed with predictions at each event; in 22, 4 and 9 of 128 gluon sums at the three new events the stated errors are too large for a sharp test.",
-    "It is the interference of the two-loop and the lowest-order amplitude, each time at one event. Not in it are the squared one-loop amplitude, which is there as a separate result, and real radiation. It is not a cross section. It is provisional, and its values are not published. At the three new events the finite parts were calculated only once; there is no direct check and no second way by another event, and only a few groups were carried a second time (three, three and twelve). The integrals of all four events start from the same values at the first event at 500 GeV, so an error common to all would not be seen. At the event drawn at random the finite quark part was calculated only once too; a blind second calculation runs. The errors are estimates, not bounds.")
-NEW_LIMITS = ("No second calculation of the finite parts, no direct check, no second way by another event", "poles say nothing about the finite part")
-# Event, time, estimated relative error for gluons and for quarks, one digit. Never a value.
-COMPLETE_ERRORS = (
-    ("Drawn at random", "05:06", "{9e-7}", "{4e-6}"),
-    ("First new event", "05:57", "{7e-6}", "{3e-6}"),
-    ("Second new event", "06:02", "{2e-7}", "{4e-6}"),
-    ("Third new event", "06:10", "{7e-7}", "{1e-5}"))
+    "At five events all two-loop parts of gluon and quark collisions are added (1 January): at 500 GeV at the event drawn at random (05:06 UTC) and at three new random events (05:57, 06:02 and 06:10 UTC), and at one event at 693 GeV (07:02 UTC). The parts are graphs without a light-quark loop, with one and with two, with and without closed top loops, renormalised and with the infrared poles subtracted, for three colours and five light flavours. Two programs, written by two sessions that did not see each other's, each formed every sum once; all 32 numbers agree at each event. Both add the same input files, so this tests the adding, not the parts. Before that all pole sums agreed with predictions at each event. The stated errors are too large for a sharp test in 22, 4 and 9 of 128 gluon sums at the three new random events and in 6 at 693 GeV; there one quark sum tests little too.",
+    "It is the interference of the two-loop and the lowest-order amplitude, each time at one event. Not in it are the squared one-loop amplitude, which is there as a separate result, and real radiation. It is not a cross section. It is provisional, and its values are not published. At the three new random events the finite parts were calculated only once; there is no direct check and no second way by another event, and only a few groups were carried a second time (three, three and twelve). At 693 GeV the finite gluon part was calculated only once, with no direct check of its integrals and no blind test; nine groups count as carried a second time, and the integrals of one large pair of groups were interpolated from eight points near the event. One finite part of the quarks there, the leading power of N without closed loops, agrees with a sum made there in December by another way, by a rule fixed before anybody looked; both share the expressions for the graphs. At the event drawn at random the finite quark part was calculated only once; a blind second calculation runs. The integrals of all five events start from the same values at the first event at 500 GeV, so an error common to all would not be seen. The estimated relative errors are about 1 in 60,000 or smaller at all five events.")
 # A waiting row may have a word of its own in place of "Waiting", for example for a check that failed. It has the colour of an open problem.
 # A running row may have a second count with its own bar (`also`), at the same time as the first.
 OPEN_ROW = {"id", "name", "state", "done", "total", "unit", "at", "end", "note"}
@@ -2521,9 +2514,11 @@ def validate_open(t, now=None):
     require(any("blind checks FAILED in 3 of 12 and 3 of 6 groups".lower() in x.lower() and "FAILED" in x for x in t["finished"][:4]) and all("Not tested" in x and "Leading power of N only" in x for x in t["finished"] if "agrees with a published one" in x)
             and all(all(term in x for term in ("Not in this test: renormalisation, infrared subtraction, single graphs", "The first test FAILED, the second is INCOMPLETE")) for x in t["finished"] if THIRD_PASS.search(x))
             and all(all(term in x for term in ("Same bare sums as the test before", "no single graphs", "The first test FAILED, the second was INCOMPLETE")) for x in t["finished"] if LIGHT_PASS.search(x))
-            and all(all(term in x for term in ("provisional", "Bare amplitude at one event, no cross section", "five integrals have no second value")) for x in t["finished"] if x.startswith("Third gluon number"))
-            and t["finished"][0].startswith("Complete two-loop result at four events at 500 GeV, the one drawn at random and three new ones") and all(term in t["finished"][0] for term in COMPLETE_LIMITS)
-            and all(all(term in x for term in NEW_LIMITS) for x in t["finished"] if x.startswith("Three new random events")) and all("rest on one way only" in x and "no older quark calculation" in x for x in t["finished"] if x.startswith("Squared one-loop part"))
+            and all(all(term in x for term in ("provisional", "Bare amplitude at one event, no cross section", "three integrals have no second value")) for x in t["finished"] if x.startswith("Third gluon number"))
+            and t["finished"][0].startswith("Event at 693 GeV: complete two-loop result") and all(term in t["finished"][0] for term in COMPLETE_LIMITS)
+            and t["finished"][1].startswith("Complete two-loop result at four events at 500 GeV") and all(term in t["finished"][1] for term in FOUR_LIMITS)
+            and all("10 of 360 groups" in x and "three costly ones were replaced" in x for x in t["finished"] if x.startswith("Direct check at the event drawn at random")) and all("Virtual part only" in x and "no cross section" in x for x in t["finished"] if x.startswith("Finite weight"))
+            and all("rest on one way only" in x and "no older quark calculation" in x for x in t["finished"] if x.startswith("Squared one-loop part"))
             and all("Factor 2 only, one event; factors 4 and 6 and graphs with a closed top loop are not in it" in x for x in t["finished"] if FACTOR_PASS.search(x)), "The block must name the failed blind checks and the limits of the comparisons")
     require(t["finished"] and all(isinstance(x, str) and x.strip() for x in t["finished"]), "Name what is finished in a short list")
 
@@ -2590,8 +2585,8 @@ def open_row(row, stamp):
 
 
 # What the names of the events mean: one line below the rows, so that the bars come first.
-EVENTS = ("Events: first (500 GeV); second (500 GeV, the Higgs boson turned by one degree); near (close to the first); half way (between the first and the near one); random (500 GeV, drawn at random); new random (drawn later, also at random). "
-          "The event at 693 GeV is a separate one. Group: integrals that are calculated together. Way: the path from an event with known values to a new one; the integrals are carried along it by differential equations.")
+EVENTS = ("Events: first (500 GeV); second (500 GeV, the Higgs boson turned by one degree); near (close to the first); half way (between the first and the near one); random (500 GeV, drawn at random); new random (500 GeV, drawn later); two more at 693 and 600 GeV. The first event is the start of all others; the third gluon number belongs to it, and it has no complete result. "
+          "Group: integrals that are calculated together. Way: the path from an event with known values to a new one; the integrals are carried along it by differential equations.")
 
 
 def finished_list(names):
@@ -2671,8 +2666,8 @@ def validate_left(p, t):
           "three of the six groups FAILED", "nobody had read it at 22:52 UTC", QUARK_WORDS[0], QUARK_WORDS[1], "this test says little", "It does not see a mistake that grows evenly along the way", "FAILED here in two groups, as predicted", "This is a good result at a far event, and still no test of the finite part.", "In 144 of 360 groups the stated error is an estimate taken from the near event", "Two of them test little, because their stated error is large", "both sides share the equations, the colour factors and the recorded numerators", "Two rules for the error estimates were wrong", "Three families have no usable direct test.", "estimates taken over from the first event",
           "Its author knew which groups had failed, but no size.", "For the other two the test is not sharp", "the finite part of the near event would not have been used", "The poles do not test the finite part.", "weaker tests", "two of the four still test nothing", "so this is no independent check", "two of them by one path each", "left out because of their computing time, before any result",
           "the blind check of the groups says nothing, so there is none", "stay FAILED and INCOMPLETE",
-          "352 of 360 groups are compared", "In 8,830 of them the stated error is too large to prove the accuracy asked for.", "8 groups are not in the count", "This tests the carrying only.", "It is closed, and nobody had read it at ", "it says nothing about the largest systems", "The direct check at this event has begun and is not finished.",
-          "where 3 was allowed", "still acts 6 and 60 times more strongly on one way, and why is not known", "was wrong: a finer setting gives the same", "In 22 of 128 gluon sums and 2 of 12 quark sums the stated errors are larger than the limit, so these test less than wanted", "refused by the step control", "11, 8 and 16 of 72 pole sums there test less than wanted", "462 counted ways, 457 counts groups of integrals", *COMPLETE, "said FAIL for two of the twelve sums", "The first result stays on record.", "The single powers of N and of the numbers of quark flavours rest on the first way only", "There is no complete two-loop result at this event yet.", "Poles say nothing about the finite part, nor about an error common to all events.", "five gave no result; these are the harder ones, so they are not covered by this test", "3 of 13 groups did not arrive", "are left out: the way there works, but the test of the error estimate gives no answer, and the cause is not known", "What these tests do not say stands in the card")
+          "352 of 360 groups are compared", "In 8,830 of them the stated error is too large to prove the accuracy asked for.", "8 groups are not in the count", "This tests the carrying only.", "It is closed, and nobody had read it at ", "it says nothing about the largest systems", "The direct check at this event is complete since 06:57 UTC, 1 January.", "these are 10 of 360 groups, and none has more than 361 integrals", "It is the virtual part only, in one subtraction scheme, and no cross section.",
+          "where 3 was allowed", "still acts 6 and 60 times more strongly on one way, and why is not known", "was wrong: a finer setting gives the same", "In 22 of 128 gluon sums and 2 of 12 quark sums the stated errors are larger than the limit, so these test less than wanted", "refused by the step control", "11, 8 and 16 of 72 pole sums there test less than wanted", "462 counted ways, 457 counts groups of integrals", *COMPLETE, "said FAIL for two of the twelve sums", "The first result stays on record.", "The single powers of N and of the numbers of quark flavours rest on the first way only", "This was not blind: the session knew the constants.", "Poles say nothing about the finite part, nor about an error common to all events.", "five gave no result; these are the harder ones, so they are not covered by this test", "3 of 13 groups did not arrive", "are left out: the way there works, but the test of the error estimate gives no answer, and the cause is not known", "What these tests do not say stands in the card")
     shown = [[x[:2] for x in b.get("parts", ())] for b in r["trials"]["bars"]]
     require(all(parts in shown for parts in ([["did", 9], ["no", 3]], [["did", 3], ["no", 3]], [["did", 11], ["no", 1]], [["did", 4], ["no", 2]])), "Show the groups that failed in the bars of the blind checks")
     require(set(r["after"]) == {"text"}, "Check the order of the work")
@@ -2881,10 +2876,6 @@ def progress_item(item):
         notes += f'<p>{words(item["missing_text"])}</p>'
     if "note" in item:
         notes += "".join(f"<p>{words(text)}</p>" for text in paragraphs(item["note"]))
-    if item["id"] == "complete-event":
-        rows = "".join(f'<tr><th scope="row">{name}</th><td>{since}</td><td>{words(gluons)}</td><td>{words(quarks)}</td></tr>' for name, since, gluons, quarks in COMPLETE_ERRORS)
-        notes = (f'<table class="parts four"><caption>Estimated relative errors of the complete result. These are estimates, not bounds.</caption><thead><tr><th scope="col">Event</th><th scope="col">There since, 1 January</th>'
-                 f'<th scope="col">Gluons</th><th scope="col">Quarks</th></tr></thead><tbody>{rows}</tbody></table>') + notes
     if "parts" in item:
         f = item["parts"]
         rows = "".join(f'<tr><th scope="row">{words(name)}</th><td>{n:,}</td></tr>' for name, n in f["rows"])
