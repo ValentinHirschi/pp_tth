@@ -1,28 +1,28 @@
 {
  "schema": "pp-tth-left-v2",
- "now": "2027-01-01T12:56:00Z",
+ "now": "2027-01-01T14:30:00Z",
  "running": [
   {
-   "id": "quarks-85",
-   "name": "85 quark graphs with one light-quark loop, blind",
+   "id": "second-copy",
+   "name": "Second copy of the input files, with digests",
    "state": "running",
    "done": null,
    "total": null,
    "unit": null,
    "at": null,
-   "end": "1 January, about 17:30",
-   "note": "All such graphs again from the Feynman rules, by another session, at the event of arXiv:2402.03301 where one number differs by 3.6 errors. In our value one group of eight graphs was calculated by one program only."
+   "end": "1 January, about 16:30",
+   "note": "On the same disks: it helps against deletion, not against a disk failure."
   },
   {
-   "id": "repeat-list",
-   "name": "List of what is needed to repeat the six complete results, with a guide",
+   "id": "new-build",
+   "name": "Test of a new build of the program that carries integrals",
    "state": "running",
    "done": null,
    "total": null,
    "unit": null,
    "at": null,
    "end": "1 January, about 16:00",
-   "note": "A description, no new calculation."
+   "note": "Since 14:25 UTC it can be built again from its source. On invented systems of equations it gives the same numbers as the old build; now about a dozen stored calculations of the 600 GeV event are compared."
   }
  ],
  "waiting": [],
@@ -34,9 +34,9 @@
    "link": "g-gluon-light"
   },
   {
-   "name": "Two published numbers that differ from ours",
+   "name": "One published number that differs from ours",
    "state": "problem",
-   "more": "both for quarks, both in arXiv:2402.03301, cause unknown: one of nine finite parts with one closed top loop; one of 15 numbers with one light-quark loop, at another Higgs mass; some quoted errors there are too small, which makes an explanation outside likely but does not show it",
+   "more": "quarks with one closed top loop (arXiv:2402.03301): one of nine finite parts, 3.1 errors away, cause unknown. Our 16 graph values were calculated twice, none of them blind; a mistake of ours is not excluded. For the second number that differs (one of 15 with one light-quark loop) a blind calculation agrees with ours; its test against the printed number stays FAILED",
    "link": "g-published"
   },
   {
@@ -53,17 +53,19 @@
   }
  ],
  "finished": [
-  "Blind test of six gluon graphs passed at 600 GeV (1 January, 12:43 UTC). All six agree: 160 of 160 nonzero numbers; two poles lie between 2 and 3 times the summed errors, none above. A session that did not know our numbers calculated them from the Feynman rules. Two belong to the large family of integrals whose direct calculation was given up, four were drawn by lot. Limits: six of about 3,000 graphs, no bound on faulty graphs; in four of the six a fault below one to three parts in a thousand of a graph is not seen. Bare graphs only, without a light-quark loop; no proof of the sum. Together: forty and ten graphs at one 500 GeV event, eight at 693 GeV, six at 600 GeV: no disagreement",
+  "Blind calculation of all 85 quark graphs with one light-quark loop at the first event of arXiv:2402.03301 (1 January, 14:10 UTC), again from the Feynman rules, by a session that did not know our numbers; the rule was fixed before. 220 of 220 numbers agree with ours, both sums and all eight groups of graphs, also the group that only one program had calculated. Every planted fault was seen. The blind number does not fit the printed one, 3.6 quoted errors away; our test of 24 December against the printed number stays FAILED. Limits: our renormalisation and infrared terms and the step between two schemes stand on both sides; definitions are shared; one event; the same AI model on both sides",
+  "Blind test of six gluon graphs passed at 600 GeV (1 January, 12:43 UTC). All six agree: 160 of 160 nonzero numbers; two poles lie between 2 and 3 times the summed errors, none above. A session that did not know our numbers calculated them from the Feynman rules. Two belong to the large family of integrals whose direct calculation was given up, four were drawn by lot. Limits: six of about 3,000 graphs, no bound on faulty graphs; in four of the six a fault below one to three parts in a thousand of a graph is not seen; two have no second way of another kind on the other side; a definition wrong on both sides would not be seen. Bare graphs only, without a light-quark loop; no proof of the sum. Together: forty and ten graphs at one 500 GeV event, eight at 693 GeV, six at 600 GeV: no disagreement",
   "Blind test of 117 quark graphs at one 500 GeV event, failed at first (1 January, 09:22 and 09:26 UTC). It failed on the first run, because the other session had written its numbers with too few digits; passed on the second run with the same numbers written out in full. All 85 graphs with one light-quark loop agree in both runs; of thirty others, drawn by lot, first 21 agree and 8 fail, then 29 agree and none fails; one is undecided. Bare graphs only; no proof for the sum",
+  "Near event: both finite two-loop parts (no light-quark loop), closed; nobody had read them at 22:52 UTC, 31 December. Blind checks FAILED in 3 of 12 and 3 of 6 groups, explained by predictions made afterwards; an error common to these events would not be seen",
   "Blind test of forty gluon graphs passed at one event (the one drawn at random; 1 January, 08:42 UTC). They were drawn by lot from the 3,105 without a light-quark loop and calculated from the Feynman rules by a session that did not know our numbers. 39 agree, the fortieth is zero on both sides. This excludes more than about 7 per cent of faulty graphs at 95 per cent confidence, for faults that show at this event and at this accuracy. It is no second calculation of the sum, and the rare symmetry factors 4 and 6 are not in it. The blind tests with one light-quark loop concern another part",
-  "Near event: both finite two-loop parts (no light-quark loop), closed; nobody had read them at 22:52 UTC, 31 December. Blind checks FAILED in 3 of 12 and 3 of 6 groups, explained by a prediction; an error common to these events would not be seen",
-  "Blind test of eight gluon graphs passed at 693 GeV (1 January, 11:30 UTC), the first blind check at a second energy. All eight agree: 190 of 190 nonzero numbers, none off by more than twice the summed errors. Two of seven graphs with interpolated integrals and two of 17 from the largest systems are among them; all eight have symmetry factor 1. No random sample and no bound on faulty graphs: four were known from the test at 500 GeV, four were chosen because they are demanding. For most of them the other session had no good second way of its own. In some a fault below about one part in a thousand of a graph is not seen. Bare graphs only, without a light-quark loop; no proof of the sum",
+  "Blind test of eight gluon graphs passed at 693 GeV (1 January, 11:30 UTC), the first blind check at a second energy. All eight agree: 190 of 190 nonzero numbers, none off by more than twice the summed errors. Two of seven graphs with interpolated integrals and two of 17 from the largest systems are among them; all eight have symmetry factor 1. No random sample and no bound on faulty graphs: four were known from the test at 500 GeV, four were chosen because they are demanding. For most of them the other session had no good second way of its own. In some a fault below one or two parts in a thousand of a graph is not seen. Bare graphs only, without a light-quark loop; no proof of the sum",
   "Event at 600 GeV: complete two-loop result for gluons and quarks (1 January, 08:30 UTC). Two programs agree in 32 of 32 numbers; this tests the adding, not the parts. Provisional; no cross section, no real radiation; the finite parts without a light-quark loop were calculated only once, in both channels; six single graphs agree in a blind test, no group of integrals was calculated directly; all events start from the same values at the first 500 GeV event, so an error common to all would not be seen. All pole sums agree; 13 of 128 gluon sums test little",
   "Event at 693 GeV: complete two-loop result for gluons and quarks (1 January, 07:02 UTC). Provisional; the finite gluon part was calculated only once. One finite part of the quarks agrees with our own earlier sum of December, the others were calculated only once; both share the expressions for the graphs. Direct checks with a closed top loop: two of 28 groups, both agree. 6 of 128 gluon sums and one quark sum test little",
   "Complete two-loop result at four events at 500 GeV, for gluons and quarks (1 January, 05:06 to 06:10 UTC): the event drawn at random and three new random ones. Provisional. At the three new ones: no second calculation of the finite parts, no direct check, no second way by another event; at the event drawn at random the finite quark part without a light-quark loop was calculated only once. All pole sums agree; some test little (see its card); poles say nothing about the finite part",
   "Blind test of ten gluon graphs with symmetry factors 4 and 6 passed at one event (1 January, 09:38 UTC). Six agree, four are zero on both sides. 36 of our gluon graphs have such a factor, and thirty of them are zero in the sum; so every one that adds to the sum is compared, at this event. They are simple graphs in closed form: this tests symmetry factor, sign, colour and vertices, not hard integrals. The rule was fixed after the result of the other side and before the comparison",
   "Finite weight at all six events: two programs put the squared one-loop part and the two-loop part together, 72 of 72 numbers equal. Both read the same input files, so this tests the putting together, not the inputs. Virtual part only, in one subtraction scheme; no cross section",
   "Form for giving the numbers of the six events to other groups: ready (1 January), with format, conventions, a reader program and an example with invented numbers; the outcomes of some tests are still to be filled in. A second session read words and formulas, not the numbers: some words were corrected, one missing fact was added, no formula was wrong. No value is published; the project owner decides on that",
+  "List of what is needed to repeat the six complete results, with a guide (1 January, 12:50 UTC): none of the 8,114 input files of the 600 GeV result is missing. But only one copy of them was found, for 3,413 no digest was found, and one program, which carries integrals from event to event, could not be built again, because libraries were cleaned away",
   "Direct check at the event drawn at random (1 January, 06:57 UTC): ten of ten groups of integrals, drawn by lot, agree with the carried ones, three of them with fewer digits. These are 10 of 360 groups; three costly ones were replaced, so none has more than 361 integrals. The reduction and the expressions for the graphs are common to both sides",
   "List of all pieces at the event drawn at random, from the graphs to the input files of the complete result: no piece was found missing, double or wrongly weighted. Quark graphs with one light-quark loop were followed only as eight groups; signs of loops and symmetry factors are not tested by it",
   "Squared one-loop part at all six events, gluons and quarks (1 January): two ways agree in the totals. Single powers of N rest on one way only; for the quarks without light-quark loops they equal those of an older program",
@@ -75,14 +77,11 @@
   "Symmetry factor of gluon graphs, blind: passed for three graphs (1 January, 03:22 UTC). Factor 2 only, one event; factors 4 and 6 and graphs with a closed top loop are not in it",
   "Our finite two-loop gluon value agrees with a published one in all six printed digits. Leading power of N only, no closed top loop, one event. Not tested: other powers of N, closed top loops, quarks, the carrying between events",
   "Random event: all pole sums, the cross-check of the gluons by a second route and both finite two-loop parts (no light-quark loop), closed; nobody had read them at 00:53 UTC, 1 January. No blind check by groups at this distance; the direct checks agree, for ten gluon groups and for the quark integrals with a closed top loop",
-  "All seven second calculations that make the error smaller (58 graphs); all are in the third gluon number",
   "The two events at the edge of the physical region are left out: the way there works, but the test of the error estimate gives no answer, and the cause is not known",
   "List of all gluon graphs: none of our sum is missing, doubled or wrongly weighted (names, weights and signs, not values)",
   "Event half way between the first and the near one: all integrals and pole sums, and the deciding tests (the predictions fit)",
-  "Near event: all pole sums, gluons and quarks",
   "One light-quark loop, gluons: pole sums at three more events",
   "Seven gluon graphs again from the Feynman rules, all agree (seven of about 3,000, at one event)",
-  "Second event: finite sums of both channels",
   "Random event, quark integrals with a closed top loop: 16 groups, one of each of 16 families, calculated directly there, all agree (1,148 integrals); three families have no usable direct test",
   "First event: numerators, labels, and all reductions a second time",
   "Tests on both sides of singular points (seven ordered ones were left out)"

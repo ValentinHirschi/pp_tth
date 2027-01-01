@@ -1,6 +1,6 @@
 {
   "as_of": "2026-12-29T22:30:00Z",
-  "corrected_utc": "2027-01-01T12:56:00Z",
+  "corrected_utc": "2027-01-01T14:30:00Z",
   "quark_released": true,
   "gluon_test": {
     "verdict": "FAIL",
@@ -273,7 +273,7 @@
         "limits": "One effect · 4.7 to 16 times the summed errors, limit 3.",
         "coverage": "Full finite check at 1 event. Another 120 stayed closed."
       },
-      "published": "Separate check at another Higgs mass · 14 of 15 published values agree within 3 summed errors. One differs by 3.6 for an unknown reason. Two more lie beyond three quoted errors, one with a closed top loop (cause unknown) and one with two light-quark loops; they stand in “Checks against published numbers”.",
+      "published": "Separate check at another Higgs mass · 14 of 15 published values agree within 3 summed errors. One differs by 3.6; this test stays FAILED, but a blind calculation of 1 January agrees with ours. Two more lie beyond three quoted errors, one with a closed top loop (cause unknown) and one with two light-quark loops; they stand in “Checks against published numbers”.",
       "notes": [
         "arXiv:2402.03301 · 3 events within 0.3%. The difference concerns one colour component."
       ],
@@ -976,11 +976,31 @@
   "log": [
     {
       "date": "2027-01-01",
+      "time": "14:14",
+      "text": "Correction · The limit of about 10 per cent for faulty quark graphs that pages 189 and 190 and post #445 stated is withdrawn: the thirty graphs came from two draws, and one stayed undecided. The direct calculation that was lost (11:35 UTC) was our handling mistake; a safeguard existed and was not used.",
+      "limits": "No such limit is stated for quark graphs now."
+    },
+    {
+      "date": "2027-01-01",
+      "time": "14:10",
+      "text": "Blind recalculation · An AI session that did not know our numbers calculated all 85 quark graphs with one light-quark loop at the first event of arXiv:2402.03301 again (14:10 UTC). It agrees with ours in both sums and in every group of graphs, and it does not fit the printed number. So the error quoted there is probably too small, as for the number with 3.3; why, we do not know. Counts and limits stand under “Finished”.",
+      "limits": "One event; our renormalisation and infrared terms stand on both sides. Our test against the printed number stays FAILED. One number with a closed top loop differs, cause unknown.",
+      "highlight": "Three of 27 published quark numbers differ, one unexplained · A blind recalculation of all 85 graphs with one light-quark loop agrees with ours, not with the printed number.",
+      "priority": 0.01
+    },
+    {
+      "date": "2027-01-01",
+      "time": "12:50",
+      "text": "List for repeating the six results · Ready, with a guide (12:50 UTC). No input file of the 600 GeV result is missing, but only one copy was found; what else is lacking stands under “Finished”.",
+      "limits": "Nothing was calculated again for it."
+    },
+    {
+      "date": "2027-01-01",
       "time": "12:46",
       "text": "Published quark numbers · All 27 finite numbers of arXiv:2402.03301 that were compared with ours stand in one table now (about 25 are independent). Three lie beyond three quoted errors, all at the same event of the paper: 3.3 with two light-quark loops, 3.6 with one light-quark loop, 3.1 with one closed top loop. For the first an exact formula exists and ours follows it, so there the paper's error is too small. Besides, one pole whose value is known from lower orders lies 7.0 quoted errors away. So some quoted errors of the paper are too small. This makes an explanation outside our calculation likely for the other two; it does not show it. The number with 3.3 has stood in a file of this project for weeks, and no page and no post had named it.",
       "limits": "Two differences stay open, cause unknown.",
       "highlight": "Correction: three of 27 published quark numbers lie beyond three quoted errors, not two · The third, with two light-quark loops, had not been named; there the paper's error is too small.",
-      "priority": 0.025
+      "priority": 2
     },
     {
       "date": "2027-01-01",
