@@ -1,6 +1,6 @@
 {
   "as_of": "2026-12-29T22:30:00Z",
-  "corrected_utc": "2027-01-01T16:30:00Z",
+  "corrected_utc": "2027-01-01T17:45:00Z",
   "quark_released": true,
   "gluon_test": {
     "verdict": "FAIL",
@@ -481,7 +481,7 @@
       "Two mass placements agree to {3e-24} for unreleased D1327. Its numerator is untested."
     ],
     "top_plan": "The comparison covers 156 graphs at published events only (arXiv:2402.03301). There is no public call for a new event.",
-    "top_notes": "{d33} denotes the coefficient of that name in arXiv:2402.03301. At each event the 24 poles agree with our own predictions made from one-loop amplitudes. At the second, to {2e-14} of the largest coefficient. At {eps1} our error bound is too large in five of nine cases to secure this agreement. For the first two events the team making the first sums had not seen the published values. One comparison each, with program and rule fixed in advance.",
+    "top_notes": "{d33} denotes the coefficient of that name in arXiv:2402.03301. For the first two events the team making the first sums had not seen the published values. One comparison each, with program and rule fixed in advance.",
     "survey": {
       "total": 99,
       "groups": [
@@ -531,7 +531,7 @@
       "zero": 24
     },
     "colours": "Independent code matched all {total} factors and signs, each graph once. Exactly {leading} have leading colour.",
-    "top_check": "At event 1 all 16 graphs that enter {d33} were calculated a second time with another method. They agree to {1.4e-9} of the largest coefficient or better, and a second assembly gives the same {d33}. So a second program gives the same value. Both calculations share the event, the list of graphs and the formulas. The cause of the difference to the paper is not known. The author of the second assembly had seen the published values but not our first sum. The assembly used independent weights and agrees to {5e-10} of the largest coefficient. These checks cannot rule out a convention shared by both calculations.",
+    "top_check": "At event 1 all 16 graphs that enter {d33} were calculated a second time with another method. They agree to {1.4e-9} of the largest coefficient or better, and a second assembly gives the same {d33}. The author of the second assembly had seen the published values but not our first sum. The assembly used independent weights and agrees to {5e-10} of the largest coefficient. These checks cannot rule out a convention shared by both calculations.",
     "top_limit": "Page 158 gave our earlier relative error estimates as at most {1.1e-8}. They were too small. A small integral can inherit errors from larger ones, and our list of solution types near zero mass was incomplete. We used only the integral’s own size and omitted the allowance for missing types. We are recalculating the errors. The published digits limit the comparison. The second event cannot resolve the first difference because its published {d33} error is larger.",
     "finite": [
       [
@@ -976,14 +976,26 @@
   "log": [
     {
       "date": "2027-01-01",
+      "time": "17:29",
+      "text": "Correction · The second copy of the files had more gaps than the line of 15:46 says. Two checks on paper found files missing that the 600 GeV result needs; they were added at 17:16 and 17:29 UTC. Nobody has made a result again from a copy. More stands under “Finished” and in post #447.",
+      "limits": "On the same disk: no help against a disk failure."
+    },
+    {
+      "date": "2027-01-01",
+      "time": "16:59",
+      "text": "Scale of a cross section program · Calculated directly at the new scale, the one-loop part and the change of our two-loop part agree with the conversion, at all six events (16:59 UTC). This tests the conversion, not our two-loop numbers. More stands under “Finished”.",
+      "limits": "Both ways take the same constants from the literature."
+    },
+    {
+      "date": "2027-01-01",
       "time": "15:46",
-      "text": "Second copy of the files · About 501,000 files, each with the same digest as the original (15:46 UTC). A gap in its first part was found and closed the same afternoon.",
+      "text": "Second copy of the files · corrected at 17:29, see there · About 501,000 files, each with the same digest as the original (15:46 UTC). A gap in its first part was found and closed the same afternoon.",
       "limits": "On the same disk: no help against a disk failure. Nobody has made a result again from it."
     },
     {
       "date": "2027-01-01",
       "time": "14:36",
-      "text": "New build of the program that carries integrals · On twelve stored calculations of the 600 GeV event it gives the same numbers as the old build, to the last digit (14:36 UTC).",
+      "text": "New build of the program that carries integrals · On twelve stored calculations of the 600 GeV event it gives the same numbers as the old build, to the last digit (14:36 UTC). Limits stand under “Finished”.",
       "limits": "The two builds do the same; this does not say that the integrals are right."
     },
     {
