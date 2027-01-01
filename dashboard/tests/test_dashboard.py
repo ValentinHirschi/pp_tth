@@ -541,14 +541,17 @@ class Report(unittest.TestCase):
 
     def test_headline_of_the_newest_entry(self):
         latest = build.render(self.data, self.perf).split("<aside>")[1].split("</aside>")[0].split("</li>")
-        now_1, now_0, now_x, now_2, now_3, today_0, today_1, today_2, today_3, new_0, new_1, new_2, new_3, new_4, new_5, six, drawn, main, quark, half, light, price, failed, five, eight, path, strict, stands, rules, finite, published, closed, slip, second, more, quarks, owner, integrals, third, reductions, fourth, direct, new, checks, start, overlooked, event, formula, older, results, entry = self.data["log"][:51]
-        self.assertEqual([e["time"] for e in self.data["log"][:51]], ["05:29", "05:06", "05:02", "04:33", "03:59", "03:40", "03:22", "03:04", "02:57", "00:49", "00:10", "00:09", "23:58", "23:49", "23:30", "22:52", "22:49", "22:40", "22:40", "22:31", "22:31", "22:31", "19:59", "19:59", "19:59", "19:55", "19:45", "19:05", "18:16", "18:13", "18:00", "18:00", "18:00", "17:57", "17:30", "16:37", "16:17", "16:07", "15:52", "15:37", "15:16", "15:13", "14:32", "14:32", "14:00", "13:52", "13:51", "10:57", "10:29", "10:29", "06:47"])
+        top, square, now_1, now_0, now_x, now_2, now_3, today_0, today_1, today_2, today_3, new_0, new_1, new_2, new_3, new_4, new_5, six, drawn, main, quark, half, light, price, failed, five, eight, path, strict, stands, rules, finite, published, closed, slip, second, more, quarks, owner, integrals, third, reductions, fourth, direct, new, checks, start, overlooked, event, formula, older, results, entry = self.data["log"][:53]
+        self.assertEqual([e["time"] for e in self.data["log"][:53]], ["06:10", "06:07", "05:29", "05:06", "05:02", "04:33", "03:59", "03:40", "03:22", "03:04", "02:57", "00:49", "00:10", "00:09", "23:58", "23:49", "23:30", "22:52", "22:49", "22:40", "22:40", "22:31", "22:31", "22:31", "19:59", "19:59", "19:59", "19:55", "19:45", "19:05", "18:16", "18:13", "18:00", "18:00", "18:00", "17:57", "17:30", "16:37", "16:17", "16:07", "15:52", "15:37", "15:16", "15:13", "14:32", "14:32", "14:00", "13:52", "13:51", "10:57", "10:29", "10:29", "06:47"])
         self.assertIn('href="#gg">FAIL · 24 Dec blind gluon test. Second test: INCOMPLETE.', latest[0])
         # The news stand next with their limits, newest results first, then the failed blind checks of both parts with theirs.
-        for k, e, link in ((1, now_0, "p-complete-event"), (2, now_2, "first-gluon-number"), (3, now_3, "p-gluon-light"), (4, today_2, "p-gluon-light"), (6, new_1, "p-published-gluon")):
+        for k, e, link in ((1, top, "p-complete-event"), (2, now_2, "first-gluon-number"), (3, now_3, "p-gluon-light"), (4, today_2, "p-gluon-light"), (6, new_1, "p-published-gluon")):
             self.assertIn(f'<li><a href="#{link}">{build.words(e["highlight"])}</a><span class="scope">{build.words(e["limits"])}</span>', latest[k])
-        for term in ("One event, provisional, no cross section. Not in it: the squared one-loop amplitude and real radiation.", "this does not show that each part is right. The finite quark part has been calculated only once so far."):
+        for term in ("Four single events at 500 GeV, provisional, no cross section, no real radiation.", "the finite parts were calculated only once, with no direct check and no second way by another event", "so an error common to all would not be seen", "this tests the adding, not the parts", "The values are not published."):
             self.assertIn(term, latest[1])
+        # The result at one event is history: its entry keeps its words and its limits, in the fold, and is no headline.
+        self.assertTrue(now_0["text"].startswith("All two-loop parts at one event · At the event drawn at random") and now_0["folded"] and "highlight" not in now_0)
+        self.assertIn("One event, provisional, no cross section.", now_0["limits"])
         for term in ("Bare amplitude, one event, no cross section.", "Five integrals of the finite part have no second value (05:12 UTC, 1 January) and are not in the estimated error."):
             self.assertIn(term, latest[2])
         for term in ("It uses the same bare sums as the test before, so it is no second test of the integrals.", "The first blind test FAILED and the second was INCOMPLETE; both stay on record."):
@@ -560,7 +563,7 @@ class Report(unittest.TestCase):
         self.assertIn("The other powers of N, closed top loops and quarks are not tested.", latest[6])
         self.assertIn("The blind checks FAILED in 3 of 12 and 3 of 6 groups of graphs.", latest[7])
         self.assertIn(f'<li>{build.words(main["highlight"])}<span class="scope">{build.words(main["limits"])}</span>', latest[7])
-        self.assertEqual([k for k, e in enumerate(self.data["log"][:48]) if "highlight" in e], [1, 3, 4, 6, 7, 10, 17, 42, 45])
+        self.assertEqual([k for k, e in enumerate(self.data["log"][:50]) if "highlight" in e], [0, 5, 6, 8, 9, 12, 19, 44, 47])
         for new_entry, term in ((published, "kept from everybody who calculates until our number is fixed. A disagreement will be reported too."), (rules, "they are two of about 3,000; for the other graphs this is no proof."), (half, "The prediction covers five of twelve groups. An error common to all events, or one that changes smoothly between them, would not be seen."), (main, "Not seen: an error that all these events share, or one that changes smoothly between them. The poles do not test the finite part."), (quark, "is not seen by the test of the smooth change"), (drawn, "was not smaller than the new error estimate"), (light, "The poles do not test the finite part."), (six, "share the written rules, the event and the algebra program"), (price, "The integration has not started."), (failed, "If the third test does not fit, the finite sum of this event is not used."), (failed, "The poles do not test the finite part."), (five, "no proof for the other graphs"), (path, "two kinds by one path each"), (strict, "The poles do not test the finite part."), (stands, "does not see a fault that both events share"), (finite, "does not see a fault that both events share"), (rules, "only the simple program for products"), (closed, "does not mean wrong"), (closed, "fewer digits than the error would need"),
                                 (slip, "Nobody is known to have read the two copies."), (second, "The poles do not test the finite part."), (second, "weaker tests at the lowest pole"), (more, "the tests are not finished"), (more, "26 of the first 63 at the random event"), (quarks, "it does not confirm the first number"), (quarks, "A mistake common to all events would not be seen."), (owner, "The search for mistakes goes on."), (third, "are not opened"), (reductions, "tests the reduction only"), (integrals, "does not mean wrong"), (integrals, "too few digits for a full test"), (fourth, "stay closed until this is read")):
             self.assertIn(term, new_entry["limits"])
@@ -573,10 +576,10 @@ class Report(unittest.TestCase):
         self.assertIn("The 134 newest gluon values rest on one set of sample points each.", entry["limits"])
         # Only the newest count of the last graphs is a headline. The entry before keeps its text and its limits.
         self.assertNotRegex("".join(latest), "(?:106|114) of the last 134")
-        self.assertIn("Gluons · 114 of the last 134 graphs at 500 GeV have arrived, 20 are missing", self.data["log"][51]["text"])
-        self.assertIn("Forecasts do not include delays.", self.data["log"][51]["limits"])
-        self.assertIn("Gluons · 106 of the last 134 graphs at 500 GeV have arrived", self.data["log"][52]["text"])
-        self.assertIn("two calculations, not two independent programs", self.data["log"][52]["limits"])
+        self.assertIn("Gluons · 114 of the last 134 graphs at 500 GeV have arrived, 20 are missing", self.data["log"][53]["text"])
+        self.assertIn("Forecasts do not include delays.", self.data["log"][53]["limits"])
+        self.assertIn("Gluons · 106 of the last 134 graphs at 500 GeV have arrived", self.data["log"][54]["text"])
+        self.assertIn("two calculations, not two independent programs", self.data["log"][54]["limits"])
 
     def test_dated_correction_moves_only_the_log(self):
         page = build.render(self.data, self.perf)
@@ -586,13 +589,15 @@ class Report(unittest.TestCase):
         self.assertIn("are of 30 Dec 2026, 01:41 UTC (500 GeV) and 02:11 UTC (693 GeV).", page)
         self.assertIn("The first complete quark number is of 30 Dec 2026, 03:33 UTC.", page)
         # One entry for each result since the last page.
-        entries = page.split('id="log">')[1].split("<time>")[1:49]
-        # Two entries are folded, so that the complete result and the third number stand open.
-        self.assertEqual([e.get("folded", False) for e in self.data["log"][:5]], [True, False, True, False, False])
-        entries[:4] = [entries[2], entries[0], entries[3], entries[1]]
+        entries = page.split('id="log">')[1].split("<time>")[1:51]
+        # Four entries are folded, so that the complete result and the third number stand open.
+        self.assertEqual([e.get("folded", False) for e in self.data["log"][:7]], [False, True, True, True, True, False, False])
+        entries[:6] = [entries[0], *entries[2:6], entries[1]]
         for shown, entry, terms in zip(entries, self.data["log"], (
+                (*map(build.words, build.COMPLETE), "All two-loop parts at four events"),
+                (build.words("Squared one-loop part: it is there at the same four events (05:57 UTC, 1 January) and at 693 GeV (06:06 UTC), for gluons and quarks. Two independent ways agree in the totals to 12 digits or better. The single powers of N and of the numbers of quark flavours rest on the first way only; for quarks without light-quark loops they agree with older calculations at the four events. At 693 GeV there is no older quark calculation to compare with. The values are not published."), "t 06:07 UTC, 1 January, the coefficients of all gluon and quark groups were done, 463 ways were chosen, and none is blocked; 350 of 360 gluon groups and 74 of 77 quark groups were finished. Eight gluon groups are held back until a second way, from 500 GeV, agrees. The part of the quarks with a closed top loop waits for a test of its equations at another energy. There is no complete two-loop result at this event yet.", "The gluon pole sums at the third new event agree too (06:02 UTC)"),
                 ("32 of 32 in one program and 34 of 34 in a second one", "said FAIL for two of the twelve sums", "The first result stays on record.", "1.7 per cent of the limit", "At these events there is no second way by another event, no direct check and no blind test", "an error that enters only the finite part would not be seen", "so this is not yet a complete result there", "Poles say nothing about the finite part", "the values agree on both ways to 28 digits at all unmoved points", "why is not known", "a setting that was too coarse, was wrong", "one of its four runs refused by the step control"),
-                (*map(build.words, build.COMPLETE), "all 32 numbers agree", "It is not a cross section."),
+                ("were added for the first time (1 January, 05:06 UTC)", "each formed it once; all 32 numbers agree", "Not in it are the squared one-loop amplitude and real radiation.", "It is not a cross section.", "not that each part is right"),
                 ("none of ours is missing or doubled, signs and symmetry factors are equal for all 728, and each is in the sum once or exactly zero.", "nine of ten groups of integrals are done, and all nine agree, one of them with fewer digits", "a full event is not decided"),
                 (build.words(build.NUMBER[0]), build.words(build.NUMBER[1]), "It is the bare amplitude at one event, no cross section.", "1,823 graphs, only small ones once in 367, a large one once in 7; before it was 1,799, 389 and 9"),
                 ("the finite sum after renormalisation passed a blind test at one event, the one drawn at random", "the 14 finite results to 3.5 in 10,000 or better", "The rule was fixed before, and the comparison was run once."),
@@ -658,7 +663,7 @@ class Report(unittest.TestCase):
         del self.data["corrected_utc"]
         with self.assertRaisesRegex(ValueError, "Log in the future"):
             build.render(self.data, self.perf)
-        del self.data["log"][:66]
+        del self.data["log"][:68]
         self.assertNotIn("was changed on", build.render(self.data, self.perf))
 
     def test_gluon_pole_scope_and_limits_are_visible(self):
@@ -2777,8 +2782,8 @@ class Report(unittest.TestCase):
         self.assertIn("12:53</time><span>Correction after a full check: "
                       "for nine of the 390 second values no blind calculation was on record.", other)
         self.assertIn("10:14</time><span>Correction: 357/453 second values by our own rule, not 396.", other)
-        self.assertEqual([v.split("</time>")[0] for v in other.split("<time>")[1:202]],
-                         ["05:29", "05:02", "03:59", "03:40", "03:22", "03:04", "02:57", "00:49", "00:10", "00:09", "23:58", "23:49", "23:30", "22:52", "22:49", "22:40", "22:40", "22:31", "22:31", "22:31", "19:59", "19:59", "19:59", "19:55", "19:45", "19:05", "18:16", "18:13", "18:00", "18:00", "18:00", "17:57", "17:30", "16:37", "16:17", "16:07", "15:52", "15:37", "15:16", "15:13", "14:32", "14:32", "14:00", "13:52", "13:51", "10:57", "10:29", "10:29", "06:47", "04:37", "03:23", "00:33", "20:39", "17:26", "13:08", "11:21", "07:16", "06:17", "06:00", "04:27", "04:03", "03:33", "02:11", "01:41", "22:30", "11:14", "10:16", "09:23", "04:04", "03:38", "20:30", "20:20", "19:55", "17:56", "13:30", "13:07", "12:49", "12:33", "12:15", "12:13", "12:13", "11:10", "08:03", "", "16:15", "16:10", "15:50", "12:00", "09:15", "23:21", "23:20", "22:43", "22:28", "22:20", "22:02", "21:56", "21:32",
+        self.assertEqual([v.split("</time>")[0] for v in other.split("<time>")[1:204]],
+                         ["06:07", "05:29", "05:06", "05:02", "03:59", "03:40", "03:22", "03:04", "02:57", "00:49", "00:10", "00:09", "23:58", "23:49", "23:30", "22:52", "22:49", "22:40", "22:40", "22:31", "22:31", "22:31", "19:59", "19:59", "19:59", "19:55", "19:45", "19:05", "18:16", "18:13", "18:00", "18:00", "18:00", "17:57", "17:30", "16:37", "16:17", "16:07", "15:52", "15:37", "15:16", "15:13", "14:32", "14:32", "14:00", "13:52", "13:51", "10:57", "10:29", "10:29", "06:47", "04:37", "03:23", "00:33", "20:39", "17:26", "13:08", "11:21", "07:16", "06:17", "06:00", "04:27", "04:03", "03:33", "02:11", "01:41", "22:30", "11:14", "10:16", "09:23", "04:04", "03:38", "20:30", "20:20", "19:55", "17:56", "13:30", "13:07", "12:49", "12:33", "12:15", "12:13", "12:13", "11:10", "08:03", "", "16:15", "16:10", "15:50", "12:00", "09:15", "23:21", "23:20", "22:43", "22:28", "22:20", "22:02", "21:56", "21:32",
                           "19:55", "18:00", "17:58", "17:12", "16:58", "16:55", "16:44", "16:26", "16:25", "16:12", "16:06", "15:56", "15:47", "13:19", "13:07", "12:51", "12:50", "12:33", "12:31", "12:14", "12:03", "11:43", "11:41", "11:12",
                           "10:51", "10:47", "10:36", "10:32", "10:10", "09:56", "09:48", "09:45", "09:26", "08:45", "08:43", "08:40", "08:38", "07:12", "06:55", "06:55", "06:33", "06:26", "06:11", "05:34", "05:28", "05:10", "05:02", "04:48", "04:42", "04:08", "03:47", "03:35", "02:43",
                           "02:27", "01:43", "01:04", "23:57", "23:36", "23:12", "22:35", "22:03", "22:01",

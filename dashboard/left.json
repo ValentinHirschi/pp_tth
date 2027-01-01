@@ -1,110 +1,7 @@
 {
  "schema": "pp-tth-left-v2",
- "now": "2027-01-01T05:30:00Z",
+ "now": "2027-01-01T06:20:00Z",
  "running": [
-  {
-   "id": "new-first",
-   "name": "First new random event",
-   "state": "running",
-   "done": 5,
-   "total": 5,
-   "unit": "steps",
-   "at": "2027-01-01T05:15:00Z",
-   "end": null,
-   "note": "First event made by the routine. Finite parts only without light-quark loops; the others are being calculated. No blind test and no direct check here.",
-   "steps": [
-    {
-     "name": "integrals",
-     "state": "done"
-    },
-    {
-     "name": "read and closed",
-     "state": "done"
-    },
-    {
-     "name": "gluon pole sums",
-     "state": "done"
-    },
-    {
-     "name": "quark pole sums",
-     "state": "done"
-    },
-    {
-     "name": "finite parts",
-     "state": "done",
-     "word": "done, in part"
-    }
-   ]
-  },
-  {
-   "id": "new-second",
-   "name": "Second new random event",
-   "state": "running",
-   "done": 5,
-   "total": 5,
-   "unit": "steps",
-   "at": "2027-01-01T05:28:00Z",
-   "end": null,
-   "note": "Finite parts only without light-quark loops; the others are being calculated. No blind test and no direct check here.",
-   "steps": [
-    {
-     "name": "integrals",
-     "state": "done"
-    },
-    {
-     "name": "read and closed",
-     "state": "done"
-    },
-    {
-     "name": "gluon pole sums",
-     "state": "done"
-    },
-    {
-     "name": "quark pole sums",
-     "state": "done"
-    },
-    {
-     "name": "finite parts",
-     "state": "done",
-     "word": "done, in part"
-    }
-   ]
-  },
-  {
-   "id": "new-third",
-   "name": "Third new random event",
-   "state": "running",
-   "done": 2,
-   "total": 5,
-   "unit": "steps",
-   "at": "2027-01-01T05:26:00Z",
-   "end": null,
-   "note": "Before the gluon pole sums the start values of four groups of integrals get a short test.",
-   "steps": [
-    {
-     "name": "integrals",
-     "state": "done"
-    },
-    {
-     "name": "read and closed",
-     "state": "running",
-     "word": "in part"
-    },
-    {
-     "name": "gluon pole sums",
-     "state": "open"
-    },
-    {
-     "name": "quark pole sums",
-     "state": "done"
-    },
-    {
-     "name": "finite parts",
-     "state": "running",
-     "word": "quarks only"
-    }
-   ]
-  },
   {
    "id": "quark-blind",
    "name": "Blind test of the quark numbers",
@@ -136,7 +33,7 @@
    "unit": "groups of integrals",
    "at": "2027-01-01T05:00:00Z",
    "end": null,
-   "note": "All nine agree, one of them with fewer digits. The three costliest drawn groups were replaced, so it says nothing about the largest systems."
+   "note": "All nine agree, one of them with fewer digits; the last one runs. The three costliest drawn groups were replaced, so it says nothing about the largest systems."
   },
   {
    "id": "weakest",
@@ -151,14 +48,19 @@
   },
   {
    "id": "energy-693",
-   "name": "Gluons at 693 GeV: ways for all groups",
+   "name": "New event at 693 GeV: integrals",
    "state": "running",
-   "done": null,
-   "total": null,
-   "unit": null,
-   "at": null,
+   "done": 350,
+   "total": 360,
+   "unit": "gluon groups",
+   "at": "2027-01-01T06:07:00Z",
    "end": "2 January, about 06:00",
-   "note": "All 30 missing ways were found. A full event is not decided."
+   "note": "No way is blocked. Eight gluon groups are held back until a second way, from 500 GeV, agrees. The quark part with a closed top loop waits for a test of its equations at another energy.",
+   "also": {
+    "done": 74,
+    "total": 77,
+    "unit": "quark groups"
+   }
   }
  ],
  "waiting": [],
@@ -166,7 +68,7 @@
   {
    "name": "Gluons at 693 GeV",
    "state": "open",
-   "more": "no reliable count yet",
+   "more": "no reliable count of graphs yet",
    "link": "g-gluon-693"
   },
   {
@@ -189,17 +91,18 @@
   }
  ],
  "finished": [
-  "First complete two-loop result at one event, the one drawn at random, for gluon and quark collisions (1 January, 05:06 UTC): two programs agree in all 32 numbers. Provisional; no cross section, no squared one-loop part, no real radiation; the finite quark part was calculated only once",
+  "Complete two-loop result at four events at 500 GeV, the one drawn at random and three new ones, for gluon and quark collisions (1 January, 05:06 to 06:10 UTC). Two programs agree in all 32 numbers at each event; this tests the adding, not the parts. Provisional; no cross section, no real radiation; at the three new events the finite parts were calculated only once; all four start from the same values at the first 500 GeV event, so an error common to all would not be seen",
+  "Three new random events, each from the drawn point to the complete two-loop result (1 January, 05:57, 06:02 and 06:10 UTC). No second calculation of the finite parts, no direct check, no second way by another event. All pole sums agree; 22, 4 and 9 of 128 gluon sums and two quark sums at each test little; poles say nothing about the finite part",
+  "Near event: both finite two-loop parts (no light-quark loop), closed; nobody had read them at 22:52 UTC, 31 December. Blind checks FAILED in 3 of 12 and 3 of 6 groups, explained by a prediction; an error common to these events would not be seen",
+  "Squared one-loop part at the same four events and at 693 GeV, gluons and quarks (1 January): two ways agree in the totals. Single powers of N rest on one way only; at 693 GeV there is no older quark calculation to compare with",
   "Third gluon number at 500 GeV, provisional (1 January, 04:33 UTC): 24 graphs with integrals calculated twice in place of once. Bare amplitude at one event, no cross section; five integrals have no second value",
   "One light-quark loop, gluons, after renormalisation and infrared subtraction: the finite sum after renormalisation passed a blind test at one event (1 January, 03:59 UTC). Same bare sums as the test before, so the integrals were not tested again; no single graphs. The first test FAILED, the second was INCOMPLETE",
-  "Near event: both finite two-loop parts (no light-quark loop), closed; nobody had read them at 22:52 UTC, 31 December. Blind checks FAILED in 3 of 12 and 3 of 6 groups, explained by a prediction; an error common to these events would not be seen",
   "List of all quark graphs: none of ours is missing or doubled, signs and symmetry factors equal for all 728, each in the sum once or exactly zero (1 January; names, signs and factors, not values)",
   "One light-quark loop, gluons: third blind test passed for the bare sum at one event (1 January, 03:04 UTC). All 407 graphs again from the Feynman rules; 14 finite and 56 pole sums agree. Not in this test: renormalisation, infrared subtraction, single graphs. The first test FAILED, the second is INCOMPLETE",
   "Symmetry factor of gluon graphs, blind: passed for three graphs (1 January, 03:22 UTC). Factor 2 only, one event; factors 4 and 6 and graphs with a closed top loop are not in it",
   "Our finite two-loop gluon value agrees with a published one in all six printed digits. Leading power of N only, no closed top loop, one event. Not tested: other powers of N, closed top loops, quarks, the carrying between events",
   "Random event: all pole sums, the cross-check of the gluons by a second route and both finite two-loop parts (no light-quark loop), closed; nobody had read them at 00:53 UTC, 1 January. No blind check by groups at this distance; the direct check is at 9 of 10 groups for the gluons and agrees for the quark integrals with a closed top loop",
   "All seven second calculations that make the error smaller (58 graphs); all are in the third gluon number",
-  "New random events: all pole sums at the first and the second and those of the quarks at the third agree (04:56 to 05:25 UTC, 1 January). Two quark sums at each, 22 of 128 gluon sums at the first and 4 at the second test little; poles say nothing about the finite part",
   "The two events at the edge of the physical region are left out: the way there works, but the test of the error estimate gives no answer, and the cause is not known",
   "List of all gluon graphs: none of our sum is missing, doubled or wrongly weighted (names, weights and signs, not values)",
   "Event half way between the first and the near one: all integrals and pole sums, and the deciding tests (the predictions fit)",
@@ -220,14 +123,14 @@
    "text": "There, provisional"
   },
   {
-   "name": "All two-loop parts together at one event",
+   "name": "All two-loop parts together at four events",
    "state": "provisional",
-   "text": "There since 05:06 UTC, provisional"
+   "text": "There since 06:10 UTC, provisional"
   },
   {
    "name": "A routine for new events",
-   "state": "running",
-   "text": "Running, three trial events"
+   "state": "provisional",
+   "text": "There, provisional: three new events from start to end; a fourth at another energy is running"
   },
   {
    "name": "Integration over many events",
