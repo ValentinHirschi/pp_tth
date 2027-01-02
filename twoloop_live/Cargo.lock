@@ -3777,6 +3777,17 @@ dependencies = [
 ]
 
 [[package]]
+name = "twoloop_grid"
+version = "0.1.0"
+dependencies = [
+ "blake3",
+ "serde",
+ "serde_json",
+ "tar",
+ "twoloop_data",
+]
+
+[[package]]
 name = "twoloop_live"
 version = "0.1.0"
 dependencies = [
@@ -3791,6 +3802,7 @@ dependencies = [
  "symbolica",
  "symbolica-amflow",
  "twoloop_data",
+ "twoloop_grid",
  "twoloop_scheme",
 ]
 

@@ -8,9 +8,11 @@ Every contribution goes the same way: **event → charts → coefficients → in
 | chart | `Chart::load(folder)`, `chart.evaluate(&event, &options, &context) -> Evaluation`, `Description` (= `chart.json`) | `chart.rs` |
 | coefficients | trait `CoefficientSource`, result `Coefficients`; `Replayed` is the fast one for all charts, `Recorded` the generic one | `coefficients.rs`, `replayed.rs` (`replay.rs`, `wide.rs`) |
 | node | `NodeValues`: the integrals of one chart at a stored event | `integrals.rs` |
-| transport | `Transport::carry(&node, &target, &eps, digits, threads, &context) -> Integrals` | `integrals.rs` |
-| integrals of a chart | trait `IntegralSource`: `nodes`, `transports(&carry) -> Vec<TransportKey>`, `carry(&key, &carry)`, `at(&carry) -> ChartIntegrals` | `integrals.rs` |
-| stored data | `stored::Library::open(data folder, folder for records)`, `library.chart("gg", "Md8dda5b17e-FamBeam")`, `names`, `nodes` | `stored.rs`, `rewriting.rs` |
+| transport | `Transport::carry(&node, &target, &eps, digits, threads, &context) -> Integrals`; `carry_line` gives several places of the way | `integrals.rs` |
+| integrals of a chart | trait `IntegralSource`: `nodes`, `transports(&carry) -> Vec<TransportKey>`, `carry(&key, &carry)`, `at(&carry) -> ChartIntegrals`, `along(&line)` for events on a line | `integrals.rs` |
+| stored data | `stored::Library::open(data folder, folder for records)`, `library.chart("gg", "Md8dda5b17e-FamBeam")`, `names`, `nodes`, `keep` | `stored.rs`, `rewriting.rs` |
+| start | `grid::NEAREST`, `grid::NEXT_NEAREST` in place of the name of a stored event | `grid.rs` |
+| many events | `scan::prepare(&charts, &events, …)`, `scan::rotations` | `scan.rs` |
 | Laurent series | `Fit::new(eps, highest, bits)`, `eps^-4 … eps^0` from 16 values of eps, 8 for some charts | `laurent.rs` |
 | all charts of an event | `calculator::evaluate(&charts, …)`, `TransportCache`: charts with the same equations, node, placement, eps and digits share one transport, across both channels | `calculator.rs` |
 | pole test | `poles::compare(channel, &event, &evaluations)`: the poles of the sum against the prediction of `twoloop_scheme`, by powers of n_l, n_h and N; only a complete part can pass | `poles.rs` |
@@ -69,7 +71,28 @@ Numbers are sums of 3 doubles, eight values of eps side by side (AVX-512, AVX2 o
 
 The numerators come from `numerators::sums_at`: sums of stored numerators with factors, rounded to about 380 bits, eight times faster than `Numerator::at` and equal to 110 digits. The exact ones are formed only for the test modulo a prime.
 
+## The stored event to start from
+Charts of `stored::Library` start at `grid::NEAREST` unless `Options::start` names a stored event: every way (system and exchange of momenta) takes the stored event, and the image of it under the exchanges, from which the forecast of the samples is smallest. `grid::NEXT_NEAREST` is the best one at another stored event, for `Options::second_start`. The choice belongs to the way and not to the chart, so charts that share a way still share its transport; the key in the `TransportCache` holds the digest of the block that was chosen. At a stored event itself nothing is carried.
+
+The forecast (crate `twoloop_grid`) follows from the thresholds alone and is a lower bound: it orders the starts, runs need up to twice as many samples. All stored events of the release descend from one of them, so two starts test the transport, not that origin.
+
+`library.keep(name, &event, &cache, &GrowthRule::default())` makes a new stored event from the results of a run, for the ways that it carried. The run needs `Options::check`, errors carried in full. A block is taken only if it was guarded or if the run had a second start and both results agree for every integral; then `twoloop_grid::GrowthRule` decides. It is used from the next `Library::open` on.
+
+## Many events
+```rust
+let cache = TransportCache::default();
+let found = scan::prepare(&charts, &events, &options, &context, &cache)?; // lines in the list, each carried once
+for event in &events { for chart in &charts { chart.evaluate_with(event, &options, &context, &cache)?; } }
+```
+The solution of a transport is known at every place of its line. `scan::prepare` finds the events of a list that lie exactly on a straight line in the invariants (three or more), carries every way to one end of the line and then once across, where the forecast says that this is cheaper, and leaves the results in the cache under the keys that `evaluate_with` looks for. Events on no line are carried as always. `scan::rotations(&event, &cosines)` makes such events: the top pair turns about the direction of the Higgs, all energies stay. Invariants that were rounded one by one, as by `Event::from_momenta`, lie on no common line.
+
+If a line cannot be carried, each of its events goes its own way. An event where top and antitop have the same energy lies on a pole of the equations of some charts, and with it the whole line of its rotations; the call refuses there (seen for `M50201ed2d8-FamBeam`). Move such a scan a little.
+
+Results before the end of a line are not `guarded`, because RustFlow tests the growth of errors at the end only. `Options::second_start` gives every event a second way of its own, which does not use the line.
+
 ## Poles close to the way
+If the test points of a way find a defect above the goal (RustFlow: `Shortfall::Samples`), the way is carried once more with as many points as the report asks for, before the call refuses; `TransportReport::samples` counts both.
+
 RustFlow does not know the zeros of the denominators of a recorded system. `TransportReport::close_poles` says `NotTested`. Without a test the call **refuses**. The test that exists here is `Options::second_start`: the same point from another node; the call refuses if the two results differ by more than three times their errors. `TransportReport::guarded` becomes true as soon as RustFlow itself tests poles *and* growth of errors; then no second node is needed. `Options::unguarded` is for tests of the program only.
 
 ## Changes
@@ -81,6 +104,7 @@ RustFlow does not know the zeros of the denominators of a recorded system. `Tran
 - 0, 2 January: `Coefficients::relative_errors` is now `Coefficients::errors`, absolute, one for all values of eps: a coefficient that nearly vanishes at one value of eps no longer blows up the error at the others. `twoloop-live` takes `"CHANNEL/*"` for every chart of a folder and lists under `"left_out"` the charts of the channel that a request did not take.
 - 0, 2 January: `TransportReport` and `Evaluation` have `cpu_seconds` (of their thread). The answer of `twoloop-live` has `"cost"`: CPU and elapsed seconds, largest memory, CPU seconds by step (load, transports, charts, products of loops, known parts, and what none of them explains).
 - 0, 2 January: `calculator::evaluate` asks `Options::accuracy` of the sums by part (`sum::judge`), errors added up, and no longer of every line; `Chart::evaluate` and `evaluate_each` still ask it of every line. `twoloop-live` asks again with the products of loops in the sums.
+- 0, 2 January: start at the nearest stored event, each way for itself; events on a line (`scan`).
 
 ## Compared so far (2 January 2027)
 - N600, one gluon chart (Md8dda5b17e-FamBeam, 4 lines) and one quark chart (M50201ed2d8-FamBeam, 6 lines): equal to the values of the earlier programs in double precision. Same start event and same method, so this tests the program, not the method.
