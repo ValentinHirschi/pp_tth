@@ -19,7 +19,7 @@ use serde_json::{Value, json};
 use twoloop_live::known::{Known, known};
 use twoloop_live::loops::Factors;
 use twoloop_live::stored::Library;
-use twoloop_live::{Channel, Chart, Error, Event, Options, Result, RunContext, calculator, sum};
+use twoloop_live::{Channel, Chart, Error, Event, Options, Result, RunContext, calculator, poles, sum};
 
 #[derive(Deserialize)]
 #[serde(deny_unknown_fields)]
@@ -52,6 +52,9 @@ struct Request {
     /// For tests of the program only: no test of poles close to the way.
     #[serde(default)]
     unguarded: bool,
+    /// Compare the poles of the sums with the prediction; only a complete part can pass.
+    #[serde(default)]
+    poles: bool,
     accuracy: Option<f64>,
 }
 
@@ -164,8 +167,16 @@ fn run() -> Result<Value> {
         json!({"part": part, "lines": s.lines,
                "series": series(&s.values, &s.errors)})
     });
+    let mut poles = vec![];
+    for channel in [Channel::Gluons, Channel::Quarks] {
+        if request.poles && evaluations.iter().any(|e| e.channel == channel) {
+            let found = poles::compare(channel, &event, &evaluations)?;
+            let good = found.iter().all(|p| p.agrees());
+            poles.push(json!({"channel": channel, "agree": good, "poles": found}));
+        }
+    }
     Ok(json!({
-        "invariants": event.invariants.iter().map(|x| x.to_string()).collect::<Vec<_>>(),
+        "poles": poles, "invariants": event.invariants.iter().map(|x| x.to_string()).collect::<Vec<_>>(),
         "meaning": "bare Born projections of single graphs, 2 conj(M0) M2 summed over spins and colours, (alpha_s/(4 pi))^2 and couplings taken out, in GeV^-2; poles of a part do not cancel",
         "load_seconds": load, "charts": charts, "sums": sums.collect::<Vec<_>>(),
         "renormalised_parts": apart,

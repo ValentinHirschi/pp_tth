@@ -20,6 +20,8 @@ symbolica = { version = "3.1.0", default-features = false, features = ["integer-
 factor_live = { path = "../factor_live" }
 oneloop_live = { path = "../oneloop_live" }
 quark_nl1 = { path = "../quark_nl1", default-features = false, features = ["gmp"] }
+# Renormalisation and infrared subtraction; predicts the poles of the bare sum.
+twoloop_scheme = { path = "../twoloop_scheme" }
 rustflow = { package = "symbolica-amflow", git = "https://github.com/alphal00p/RustFlow", rev = "c5822d43" }
 
 [patch.crates-io]

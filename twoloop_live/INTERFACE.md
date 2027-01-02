@@ -13,7 +13,8 @@ Every contribution goes the same way: **event → charts → coefficients → in
 | stored data | `stored::Library::open(data folder, folder for records)`, `library.chart("gg", "Md8dda5b17e-FamBeam")`, `names`, `nodes` | `stored.rs`, `rewriting.rs` |
 | Laurent series | `Fit::new(eps, highest, bits)`, `eps^-4 … eps^0` from 16 values of eps, 8 for some charts | `laurent.rs` |
 | all charts of an event | `calculator::evaluate(&charts, …)`, `TransportCache`: charts with the same equations, node, placement, eps and digits share one transport, across both channels | `calculator.rs` |
-| order of jobs | `schedule::run(&needs, threads, memory, …)`: longest first under a memory limit; the calculator does not use it yet | `schedule.rs` |
+| pole test | `poles::compare(channel, &event, &evaluations)`: the poles of the sum against the prediction of `twoloop_scheme`, by powers of n_l, n_h and N; only a complete part can pass | `poles.rs` |
+| order of jobs | `schedule::run(&needs, threads, memory, …)`: transports first, then charts, both the longest first, under a memory limit | `schedule.rs` |
 | line, sum | `Line`, `LineName`, `sum::sum_by(evaluations, key) -> Series`, `sum::by_part` (channel, interference or square, n_h, n_l, power of N) | `chart.rs`, `sum.rs` |
 | products and insertions | `loops::Factors::load(&folders)`, `.evaluate(&event, threads, accuracy, &context) -> Evaluation`: the same lines as a chart, no node, no transport; crate `factor_live` | `loops.rs` |
 | parts of other crates | `known::known(part, channel, &event, n_light, digits)`: squared one loop, `n_l^2` of both channels, light loop of the quarks; **renormalised** sums, not bare lines | `known.rs` |

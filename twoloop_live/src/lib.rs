@@ -20,6 +20,7 @@ pub mod known;
 pub mod laurent;
 pub mod loops;
 pub mod numerators;
+pub mod poles;
 pub mod record;
 pub mod replay;
 pub mod replayed;
