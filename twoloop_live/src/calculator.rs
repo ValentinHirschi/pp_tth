@@ -95,7 +95,7 @@ fn run(charts: &[Chart], event: &Event, options: &Options, context: &RunContext,
             let found = charts[job - transports.len()].evaluate_with(event, &each, context, &cache);
             return if stop { found.map(|e| Some(Ok(e))) } else { Ok(Some(found)) };
         };
-        let ask = Carry { event, node, digits: options.integral_digits, threads: each.threads, context, cache: &cache };
+        let ask = Carry { event, node, digits: options.integral_digits, check: options.check, threads: each.threads, context, cache: &cache };
         // The cache keeps a failure for the charts that need this transport.
         match charts[*number].carry(key, &ask) {
             Err(error) if stop => Err(error),

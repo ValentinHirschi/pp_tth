@@ -111,6 +111,9 @@ pub struct Options {
     /// Give a result although no test of poles close to the way was made. For tests of the
     /// program only; [`Evaluation::guarded`] says it.
     pub unguarded: bool,
+    /// Errors of the stored integrals carried in full, one solution for every integral, and not
+    /// as an estimate. About a quarter more time; for tests and for new stored points.
+    pub check: bool,
     /// Largest error of a line over its largest order. Above it the call refuses.
     pub accuracy: f64,
     /// Bytes that the jobs running side by side may need together, by estimate; a job that
@@ -120,7 +123,7 @@ pub struct Options {
 
 impl Default for Options {
     fn default() -> Self {
-        Self { integral_digits: 28, threads: 1, start: None, second_start: None, unguarded: false, accuracy: 1e-6, memory: 32 << 30 }
+        Self { integral_digits: 28, threads: 1, start: None, second_start: None, unguarded: false, check: false, accuracy: 1e-6, memory: 32 << 30 }
     }
 }
 
@@ -204,7 +207,7 @@ impl FolderIntegrals {
         let target = key.target.clone();
         ask.cache.get(key, || {
             let node = self.node(ask.node)?;
-            self.transport.carry(&node, &target, &self.eps, ask.digits, ask.threads, ask.context)
+            self.transport.carry(&node, &target, &self.eps, ask.digits, ask.check, ask.threads, ask.context)
         })
     }
 }
@@ -314,7 +317,7 @@ impl Chart {
     pub fn transports(&self, event: &Event, options: &Options, context: &RunContext, cache: &TransportCache) -> Result<Vec<(String, TransportKey)>> {
         let mut all = vec![];
         for node in self.starts(options)? {
-            let keys = self.integrals.transports(&Carry { event, node: &node, digits: options.integral_digits, threads: 1, context, cache })?;
+            let keys = self.integrals.transports(&Carry { event, node: &node, digits: options.integral_digits, check: options.check, threads: 1, context, cache })?;
             all.extend(keys.into_iter().map(|key| (node.clone(), key)));
         }
         Ok(all)
@@ -356,7 +359,7 @@ impl Chart {
         let threads = options.threads.max(1);
         let (coefficients, integrals) = if threads == 1 {
             let coefficients = self.coefficients.at(event, &self.eps, 1, context)?;
-            let carried = starts.iter().map(|s| self.carried(&Carry { event, node: s, digits: options.integral_digits, threads: 1, context, cache }));
+            let carried = starts.iter().map(|s| self.carried(&Carry { event, node: s, digits: options.integral_digits, check: options.check, threads: 1, context, cache }));
             (coefficients, carried.collect::<Result<Vec<_>>>()?)
         } else {
             // Side by side: the coefficients need at most one thread for every group of lanes.
@@ -366,7 +369,7 @@ impl Chart {
                 let coefficients = scope.spawn(|| self.coefficients.at(event, &self.eps, groups, context));
                 let at_once = (threads - groups).min(starts.len()).max(1);
                 let carried = parallel(at_once, starts.len(), |i| {
-                    self.carried(&Carry { event, node: &starts[i], digits: options.integral_digits, threads: each, context, cache })
+                    self.carried(&Carry { event, node: &starts[i], digits: options.integral_digits, check: options.check, threads: each, context, cache })
                 });
                 let coefficients = coefficients.join().expect("no panic")?;
                 Ok::<_, Error>((coefficients, carried.into_iter().collect::<Result<Vec<_>>>()?))

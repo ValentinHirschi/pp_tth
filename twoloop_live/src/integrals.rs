@@ -61,6 +61,8 @@ pub struct Carry<'a> {
     pub node: &'a str,
     /// Relative digits of the transport.
     pub digits: u32,
+    /// See [`crate::chart::Options::check`].
+    pub check: bool,
     pub threads: usize,
     pub context: &'a RunContext,
     /// Transports that other charts at this event may have made.
@@ -112,7 +114,7 @@ impl Transport {
     ///
     /// Errors of the node become part of the errors of the result. What nobody knows about
     /// poles between the points of the transport is written in the report, no more.
-    pub fn carry(&self, node: &NodeValues, target: &[Rational; 5], eps: &[Rational], digits: u32, threads: usize, context: &RunContext) -> Result<Integrals> {
+    pub fn carry(&self, node: &NodeValues, target: &[Rational; 5], eps: &[Rational], digits: u32, check: bool, threads: usize, context: &RunContext) -> Result<Integrals> {
         let begin = Instant::now();
         let stored = node;
         let name = &node.event;
@@ -154,7 +156,7 @@ impl Transport {
             // As many as fit into 192 bits, three words of 64: no restart with longer numbers.
             guard_digits: 54u32.saturating_sub(digits).max(16),
             max_points: 400,
-            start_errors: StartErrors::SumOfModuli,
+            start_errors: if check { StartErrors::SumOfModuli } else { StartErrors::Estimated },
             threads,
             ..Default::default()
         };

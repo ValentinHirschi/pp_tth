@@ -403,7 +403,7 @@ impl StoredIntegrals {
             if target == [a?, b?, c?, d?, e?] {
                 return standing(&values);
             }
-            system.transport.carry(&values, &target, &eps, ask.digits, threads, ask.context)
+            system.transport.carry(&values, &target, &eps, ask.digits, ask.check, threads, ask.context)
         })
     }
 }

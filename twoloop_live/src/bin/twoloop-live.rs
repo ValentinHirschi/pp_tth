@@ -59,6 +59,9 @@ struct Request {
     /// For tests: a refusal ends one chart only, and the sums lack it.
     #[serde(default)]
     keep_going: bool,
+    /// Errors of the stored integrals carried in full.
+    #[serde(default)]
+    check: bool,
 }
 
 fn top_mass() -> f64 {
@@ -131,6 +134,7 @@ fn run() -> Result<Value> {
         start: request.start.clone(),
         second_start: request.second_start.clone(),
         unguarded: request.unguarded,
+        check: request.check,
         accuracy: request.accuracy.unwrap_or(Options::default().accuracy),
         integral_digits: request.integral_digits.unwrap_or(Options::default().integral_digits),
         memory: request.memory.map_or(Options::default().memory, |m| m << 30),
