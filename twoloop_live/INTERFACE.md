@@ -65,6 +65,8 @@ Numbers are sums of 3 doubles, eight values of eps side by side (AVX-512, AVX2 o
 
 `Replayed::with_combinations(..)` adds sums of integrals after the numerators, for a chart whose transported integrals are not its masters (family `Md553a7978f`, five integrals with another numerator). Their factors are linear in the invariants after `placement`, so all crossings have the same combinations.
 
+`Replayed::with_sums(..)` reduces sums of numerators with constant factors in place of the single numerators; `values` then has one entry for every sum. For graphs that enter with the same colour and the same tree.
+
 The numerators come from `numerators::sums_at`: sums of stored numerators with factors, rounded to about 380 bits, eight times faster than `Numerator::at` and equal to 110 digits. The exact ones are formed only for the test modulo a prime.
 
 ## Poles close to the way
@@ -74,7 +76,7 @@ RustFlow does not know the zeros of the denominators of a recorded system. `Tran
 - 0: first version.
 - 0, same day, after a review: fit tested with orders 9 and 10 (values of eps in pairs: 9 tests odd orders only); `LineName` has `kind`, `heavy_loops`, `light_loops`; sums keep them apart; refusal without a guard; `Coefficients::relative_errors`, rounding counted before terms cancel; `Options::accuracy`.
 - 0, same day: products and insertions (`loops.rs`), parts of other crates (`known.rs`), generators for quark graphs with closed loops, 8 values of eps. With two starts a line is the result with the smaller error.
-- 0, 2 January: `Replayed`, a second `CoefficientSource`. Later `numerators::sums_at`, `Replayed::memory` and `Replayed::with_combinations`.
+- 0, 2 January: `Replayed`, a second `CoefficientSource`. Later `numerators::sums_at`, `Replayed::memory`, `Replayed::with_combinations` and `Replayed::with_sums`.
 
 ## Compared so far (2 January 2027)
 - N600, one gluon chart (Md8dda5b17e-FamBeam, 4 lines) and one quark chart (M50201ed2d8-FamBeam, 6 lines): equal to the values of the earlier programs in double precision. Same start event and same method, so this tests the program, not the method.
