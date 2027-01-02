@@ -1,0 +1,25 @@
+[package]
+name = "twoloop_live"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.96"
+description = "Two-loop QCD contributions to top-pair plus Higgs production at any event: numerators, reduction and transport in one call"
+
+# A package of its own, like oneloop_live: it needs RustFlow main and Symbolica 3.1, the
+# main crate still uses older commits of both.
+[workspace]
+
+[dependencies]
+blake3 = "1"
+rug = { version = "1.28", default-features = false, features = ["float", "integer", "rational", "complex"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["float_roundtrip"] }
+flate2 = "1"
+symbolica = { version = "3.1.0", default-features = false, features = ["integer-gmp", "float-mpfr"] }
+rustflow = { package = "symbolica-amflow", git = "https://github.com/alphal00p/RustFlow", rev = "c5822d43" }
+
+[patch.crates-io]
+symbolica = { git = "https://github.com/symbolica-dev/symbolica", branch = "main" }
+numerica = { git = "https://github.com/symbolica-dev/symbolica", branch = "main" }
+graphica = { git = "https://github.com/symbolica-dev/symbolica", branch = "main" }
+symbolica-typst-plugin = { git = "https://github.com/symbolica-dev/symbolica-typst-plugin", rev = "57b7455b37c30f4f87353c0073e49f5225e937ab" }
