@@ -97,6 +97,7 @@ mod tests {
             seconds_coefficients: 0.0,
             seconds_total: 0.0,
             cpu_seconds: 0.0,
+            around: None,
         };
         charts.into_iter().map(one).collect()
     }

@@ -1109,7 +1109,7 @@ impl Record {
                 }
                 if doubles == 5 {
                     let left = format!("relative error {:.1e} with five doubles", found.worst());
-                    return Err(Fault::Accuracy(format!("the coefficients lose too many digits at this event: {left}")));
+                    return Err(Fault::Accuracy(format!("{}: {left}", crate::error::DIGITS)));
                 }
             }
             doubles = (doubles + 1).min(5);

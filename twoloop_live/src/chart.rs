@@ -17,6 +17,7 @@ use crate::laurent::{Fits, ORDERS};
 use crate::needs;
 use crate::paths;
 use crate::numerators::Numerator;
+use crate::zeros::Around;
 use rug::float::Constant;
 use rug::{Complex, Float, Rational};
 use rustflow::RunContext;
@@ -186,6 +187,8 @@ pub struct Evaluation {
     /// Of the thread that made the chart, with a transport only if no other job carried it;
     /// complete if the chart had one thread.
     pub cpu_seconds: f64,
+    /// Set if the chart comes from neighbours, because a denominator vanishes at the event.
+    pub around: Option<Around>,
 }
 
 /// The largest error of a line, infinite if one is no number.
@@ -332,7 +335,7 @@ impl Chart {
     }
 
     /// Names of the stored events that an evaluation starts from, one or two.
-    fn starts(&self, options: &Options) -> Result<Vec<String>> {
+    pub(crate) fn starts(&self, options: &Options) -> Result<Vec<String>> {
         let first = match &options.start {
             Some(name) => name.clone(),
             None => self.nodes().into_iter().next().ok_or_else(|| Error::Data(format!("chart {}: no node", self.description.name)))?,
@@ -378,7 +381,8 @@ impl Chart {
         self.integrals.along(line)
     }
 
-    fn carried(&self, ask: &Carry) -> Result<ChartIntegrals> {
+    /// The integrals alone, in the order of the masters and values of eps of [`Chart::description`].
+    pub fn carried(&self, ask: &Carry) -> Result<ChartIntegrals> {
         let found = self.integrals.at(ask)?;
         let (masters, count) = (self.description.masters.len(), self.eps.len());
         let good = found.values.len() == masters
@@ -506,6 +510,7 @@ impl Chart {
             seconds_coefficients: coefficients.seconds_reduction,
             seconds_total: begin.elapsed().as_secs_f64(),
             cpu_seconds: thread_seconds() - cpu,
+            around: None,
         })
     }
 

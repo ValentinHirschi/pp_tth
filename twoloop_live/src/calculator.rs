@@ -7,6 +7,7 @@ use crate::kinematics::Event;
 use crate::saved::Saved;
 use crate::schedule::{self, Need};
 use crate::stored::Library;
+use crate::zeros;
 use crate::sum::{self, Series};
 use rustflow::RunContext;
 use std::borrow::Borrow;
@@ -147,7 +148,28 @@ impl<'a> Call<'a> {
 
 /// Every chart once, with no look at the accuracy of the sums.
 pub fn evaluate_once(charts: &[Chart], call: &Call) -> Result<Vec<Evaluation>> {
-    run(charts, call, call.options, Refusal::EndsTheCall)?.into_iter().collect()
+    let found = run(charts, call, call.options, Refusal::EndsTheCallUnlessAtAZero)?;
+    beside_zeros(charts, call, call.options, found)?.into_iter().collect()
+}
+
+/// Charts that lie on a zero of a denominator, or have no digits left beside one, come from neighbours
+/// of the event, all such charts together ([`zeros::evaluate`]). All others stay as they are.
+fn beside_zeros<C: Borrow<Chart>>(charts: &[C], call: &Call, options: &Options, mut found: Vec<Result<Evaluation>>) -> Result<Vec<Result<Evaluation>>> {
+    let why = |found: &Result<Evaluation>| match found {
+        Ok(found) => zeros::no_digits_left(found),
+        Err(error) => error.is_at_a_zero().then(|| error.clone()),
+    };
+    let places: Vec<(usize, Error)> = found.iter().enumerate().filter_map(|(i, found)| Some((i, why(found)?))).collect();
+    let (some, refusals): (Vec<&Chart>, Vec<Error>) = places.iter().map(|(i, why)| (charts[*i].borrow(), why.clone())).unzip();
+    for ((i, _), better) in places.into_iter().zip(zeros::evaluate(&some, &refusals, call, options)?) {
+        match (&found[i], &better) {
+            // The result at the event stays, with its errors.
+            (Ok(_), Err(_)) => {}
+            (Ok(before), Ok(better)) if sum::largest_error(before) <= sum::largest_error(better) => {}
+            _ => found[i] = better,
+        }
+    }
+    Ok(found)
 }
 
 /// A chart that was calculated once more, and what came of it.
@@ -240,6 +262,7 @@ pub fn repeat<C: Borrow<Chart> + Sync>(charts: &[C], call: &Call, found: &mut [E
             let again = group.iter().map(|i| tried[i].fuller.as_ref().unwrap_or(charts[*i].borrow())).collect::<Vec<_>>();
             let counts = again.iter().map(|c| c.description().eps.len()).collect::<Vec<_>>();
             let results = run(&again, call, &options, Refusal::EndsTheChart)?;
+            let results = beside_zeros(&again, call, &options, results)?;
             for ((place, values_of_eps), better) in group.into_iter().zip(counts).zip(results) {
                 let before = &mut found[place];
                 let error_before = sum::largest_error(before);
@@ -267,7 +290,8 @@ pub fn repeat<C: Borrow<Chart> + Sync>(charts: &[C], call: &Call, found: &mut [E
 /// The same as [`evaluate_once`], but a refused chart does not stop the others. The caller has to
 /// say that a sum lacks it.
 pub fn evaluate_once_each(charts: &[Chart], call: &Call) -> Result<Vec<Result<Evaluation>>> {
-    run(charts, call, call.options, Refusal::EndsTheChart)
+    let found = run(charts, call, call.options, Refusal::EndsTheChart)?;
+    beside_zeros(charts, call, call.options, found)
 }
 
 /// Charts for themselves: a refusal ends one chart only, and the accuracy is asked of every line.
@@ -380,7 +404,8 @@ fn used() -> (f64, f64) {
 /// What a refused chart does to the others, and whether the accuracy is asked of every line.
 #[derive(Clone, Copy, PartialEq)]
 enum Refusal {
-    EndsTheCall,
+    /// [`zeros::evaluate`] can do something about a zero.
+    EndsTheCallUnlessAtAZero,
     EndsTheChart,
     /// [`Options::accuracy`] is asked of every line, as in [`Chart::evaluate`].
     EndsTheChartAlsoForALine,
@@ -443,14 +468,17 @@ fn run<C: Borrow<Chart> + Sync>(charts: &[C], call: &Call, options: &Options, re
                 keep(job - transports.len(), found);
             }
             log(job, from, cpu, found.as_ref().err());
-            return if refusal == Refusal::EndsTheCall { found.map(|e| Some(Ok(e))) } else { Ok(Some(found)) };
+            return match found {
+                Err(error) if refusal == Refusal::EndsTheCallUnlessAtAZero && !error.is_at_a_zero() => Err(error),
+                found => Ok(Some(found)),
+            };
         };
         let ask = Carry { event, node, digits: options.integral_digits, check: options.check, threads: each.threads, context, cache };
         // The cache keeps a failure for the charts that need this transport.
         let carried = charts[*number].carry(key, &ask);
         log(job, from, cpu, carried.as_ref().err());
         match carried {
-            Err(error) if refusal == Refusal::EndsTheCall => Err(error),
+            Err(error) if refusal == Refusal::EndsTheCallUnlessAtAZero && !error.is_at_a_zero() => Err(error),
             _ => Ok(None),
         }
     });

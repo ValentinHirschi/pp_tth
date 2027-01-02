@@ -115,6 +115,7 @@ mod tests {
             seconds_coefficients: 0.0,
             seconds_total: 0.0,
             cpu_seconds: 0.0,
+            around: None,
         };
         let squared = known(Known::LightSquared, Channel::Quarks, &event, 5, 10).unwrap();
         // The linear part takes a minute: its number from the same answer.

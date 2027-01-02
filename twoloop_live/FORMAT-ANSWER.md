@@ -73,6 +73,7 @@ What to quote with the number, so that it can be found again:
 | `channels_at_n_3_with_5_light_flavours` | The bare sum with its poles from `eps^-4` on. Much larger than `value`, so its digits are not those of `value`. |
 | `weak_parts` | Single powers of `N` or `n_h` that are less accurate than asked while the whole channel can be good. For information. |
 | `calculated_again` | Charts that were calculated once more: number of values of eps, digits, error before and after, or why it was refused (the first result stays then). |
+| `from_neighbours` | Charts that cannot be calculated at the event, because it lies on a zero of a denominator where the amplitude is smooth, and were interpolated from neighbours: how many, the step, the change with other neighbours over the size of the chart (it is part of the errors), and the reason. Empty for most events. |
 | `sums`, `charts` | The bare sums by part, and every chart with its lines, its transports (start, samples, errors, `saved`) and its time. A line is the contribution of one graph to one power of `N`; its poles do not cancel. |
 | `cost` | CPU seconds, also by step, elapsed seconds, largest memory in GiB. |
 | `meaning`, `load_seconds` | The normalisation of the bare lines in words; time to read the data. |
@@ -80,4 +81,4 @@ What to quote with the number, so that it can be found again:
 Every series is a list of `{"eps": power, "re", "im", "abs_error"}`.
 
 ## What it costs, and where it was compared
-A whole quark channel at a new event took 3,400 to 4,000 CPU seconds, 13 to 20 minutes on 7 cores, and 14 to 15 GiB. Compared so far: `INTERFACE.md`, last section. Refused: a top or antitop that has with the Higgs boson a squared mass of `9 m_t^2` or more. An event that lies exactly on a zero of a denominator of the equations is refused, also where the amplitude itself is smooth (for example `t14 + t24 = -s12/2`); move it a little.
+A whole quark channel at a new event took 3,400 to 4,000 CPU seconds, 13 to 20 minutes on 7 cores, and 14 to 15 GiB. Compared so far: `INTERFACE.md`, last section. Refused: a top or antitop that has with the Higgs boson a squared mass of `9 m_t^2` or more. An event on a zero of a denominator of the equations, where the amplitude itself is smooth (for example `t14 + t24 = -s12/2`; symmetrical events always), needs nothing from you: the charts that cannot be calculated there come from neighbours of the event, and `from_neighbours` lists them (`INTERFACE.md`, "Events on a zero"). Refused is an event on a true singularity.

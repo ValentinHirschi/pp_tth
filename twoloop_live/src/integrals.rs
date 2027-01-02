@@ -196,6 +196,10 @@ pub trait IntegralSource: Send + Sync {
     }
 }
 
+/// How far a way runs past a target where the equations have a zero: this part of its length. The
+/// second one is for a true singular point close behind the target.
+const PAST: [u32; 2] = [20, 200];
+
 /// The differential equations of a chart as a record.
 pub struct Transport {
     /// Name of the system, which decides its guard digits.
@@ -210,9 +214,56 @@ impl Transport {
     ///
     /// Errors of the node become part of the errors of the result. What nobody knows about
     /// poles between the points of the transport is written in the report, no more.
+    ///
+    /// If a denominator of the equations vanishes at `target`, the integrals are regular there
+    /// as a rule, but a way cannot end there. Then it runs a little past the target, and the result is read inside
+    /// of it, where RustFlow takes its points beside a zero.
     pub fn carry(&self, node: &NodeValues, target: &[Rational; 5], eps: &[Rational], digits: u32, check: bool, threads: usize, context: &RunContext) -> Result<Integrals> {
-        let mut all = self.carry_line(node, target, &[Rational::from(1)], eps, digits, check, threads, context)?;
-        Ok(all.remove(0))
+        let direct = if self.has_a_zero_at(target, &eps[0]) {
+            Err(Error::at_a_zero("the matrix has a pole at the end of the way"))
+        } else {
+            self.carry_line(node, target, &[Rational::from(1)], eps, digits, check, threads, context).map(|mut all| all.remove(0))
+        };
+        match direct {
+            // The second kind: so close to a zero that no digits are left. If it is something
+            // else, the other way fails as well, and the first refusal counts.
+            Err(why) if why.is_at_a_zero() || matches!(why, Error::Accuracy(_)) => {
+                let mut second = None;
+                for past in PAST {
+                    match self.carry_past(node, target, past, eps, digits, check, threads, context) {
+                        Err(Error::Interrupted) => return Err(Error::Interrupted),
+                        Err(error) => second = second.or(Some(error)),
+                        found => return found,
+                    }
+                }
+                Err(match (why, second) {
+                    (Error::Unsupported(why), Some(second)) => Error::Unsupported(format!("{why}; a way past the event: {second}")),
+                    (why, _) => why,
+                })
+            }
+            other => other,
+        }
+    }
+
+    /// Whether a pivot of the record vanishes at this point, exactly (modulo two primes). Costs a
+    /// tenth of one sample.
+    fn has_a_zero_at(&self, target: &[Rational; 5], eps: &Rational) -> bool {
+        self.record.control(&point(target), eps).is_err_and(|e| e.to_string().contains("vanishes at the point"))
+    }
+
+    /// A way that ends past the target by one part in `past`, read at the target.
+    #[allow(clippy::too_many_arguments)]
+    fn carry_past(&self, node: &NodeValues, target: &[Rational; 5], past: u32, eps: &[Rational], digits: u32, check: bool, threads: usize, context: &RunContext) -> Result<Integrals> {
+        let mut end = target.clone();
+        for (x, from) in end.iter_mut().zip(&node.invariants) {
+            let step = (Rational::from(&*x) - fraction(from)?) / past;
+            *x += step;
+        }
+        let place = Rational::from((past, past + 1));
+        let mut all = self.carry_line(node, &end, &[place], eps, digits, check, threads, context)?;
+        let mut found = all.remove(0);
+        found.report.close_poles = format!("a zero of the equations at the event; read inside of a way that runs past it by 1/{past}");
+        Ok(found)
     }
 
     /// One transport, several results: the integrals at `places`, parts of the straight way from
