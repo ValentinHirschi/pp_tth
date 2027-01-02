@@ -127,7 +127,7 @@ pub struct Options {
 
 impl Default for Options {
     fn default() -> Self {
-        Self { integral_digits: 28, threads: 1, start: None, second_start: None, unguarded: false, check: false, accuracy: 1e-6, memory: 32 << 30, log: false }
+        Self { integral_digits: 14, threads: 1, start: None, second_start: None, unguarded: false, check: false, accuracy: 1e-6, memory: 32 << 30, log: false }
     }
 }
 

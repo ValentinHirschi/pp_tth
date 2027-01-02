@@ -6,10 +6,11 @@
 //! ```
 //!
 //! `"charts"` are folders, or, with `"records": "FOLDER"` for the eliminations that are made on
-//! the way, charts of the data folder by channel and name: `"qqbar/NAME"`. `"qqbar"` alone
-//! stands for all charts of the channel that have a line without closed loops, `"qqbar/*"` for all
-//! charts of this folder. Charts of the channel that are not taken (also those of `qqbar-top` or
-//! `gg-light`) are listed in the answer as `"left_out"`. The data folder is `"data"`, or else the
+//! the way, charts of the data folder by channel and name: `"qqbar/NAME"`. `"qqbar"` or
+//! `"gg"` alone is the whole channel: all charts, products of loops, squares of one loop, closed
+//! top and light loops, and the test of the poles, which ends the call if it fails. Parts:
+//! `"qqbar/*"` for all charts, `"qqbar/no-closed-loops"` for those that have a line without closed
+//! loops. Charts of the channel that are not taken are listed in the answer as `"left_out"`. The data folder is `"data"`, or else the
 //! usual place.
 //!
 //! `"invariants": ["12", "-147/50", ...]` in units of the top mass squared can stand in
@@ -106,7 +107,6 @@ fn series(values: &[rug::Complex], errors: &[f64]) -> Value {
     values.iter().zip(errors).enumerate().map(order).collect()
 }
 
-/// The charts, and the names of those of the same channels that were not asked for.
 /// CPU seconds of the program so far and the largest memory in GiB, as Linux tells them.
 fn used() -> (f64, f64) {
     let read = |name: &str| std::fs::read_to_string(format!("/proc/self/{name}")).unwrap_or_default();
@@ -132,9 +132,21 @@ fn steps(evaluations: &[twoloop_live::chart::Evaluation], [load, work, factors, 
            "not_assigned": work - transports - charts, "factors": factors, "known": known})
 }
 
-fn charts(request: &Request) -> Result<(Vec<Chart>, Vec<String>)> {
+/// What a request asks for.
+#[derive(Default)]
+struct Asked {
+    charts: Vec<Chart>,
+    /// Products of loops of the whole channels.
+    products: Vec<Factors>,
+    /// Channels of which everything was asked.
+    whole: Vec<Channel>,
+    /// Charts of the same channels that were not asked for.
+    left_out: Vec<String>,
+}
+
+fn asked(request: &Request) -> Result<Asked> {
     let Some(records) = &request.records else {
-        return Ok((request.charts.iter().map(Chart::load).collect::<Result<_>>()?, vec![]));
+        return Ok(Asked { charts: request.charts.iter().map(Chart::load).collect::<Result<_>>()?, ..Default::default() });
     };
     let place = twoloop_data::place::directory(request.data.as_ref().map(|d| d.as_ref()))?;
     let mut library = Library::open(&place, records.as_ref())?;
@@ -143,32 +155,39 @@ fn charts(request: &Request) -> Result<(Vec<Chart>, Vec<String>)> {
     }
     let library = library;
     let mut names: Vec<(String, String)> = vec![];
+    let mut whole = vec![];
     for asked in &request.charts {
-        match asked.split_once('/') {
-            Some((channel, "*")) => {
-                names.extend(library.names().filter(|n| n.0 == channel).map(|(c, n)| (c.to_string(), n.to_string())));
-            }
-            Some((channel, name)) => names.push((channel.into(), name.into())),
-            None => {
-                for (channel, name) in library.names().filter(|n| n.0 == asked) {
-                    let chart = library.entry(channel, name)?;
-                    if chart.lines.iter().any(|l| l.heavy_loops == 0 && l.light_loops == 0) {
+        let (channel, name) = asked.split_once('/').unwrap_or((asked, "everything"));
+        let all = library.names().filter(|n| n.0 == channel);
+        let before = names.len();
+        match name {
+            "everything" | "*" => names.extend(all.map(|(c, n)| (c.to_string(), n.to_string()))),
+            "no-closed-loops" => {
+                for (channel, name) in all {
+                    if library.entry(channel, name)?.lines.iter().any(|l| l.heavy_loops == 0 && l.light_loops == 0) {
                         names.push((channel.into(), name.into()));
                     }
                 }
             }
+            _ => names.push((channel.into(), name.into())),
+        }
+        if names.len() == before {
+            return Err(Error::Unsupported(format!("no chart {asked:?}")));
+        }
+        if name == "everything" {
+            whole.push(if channel == "gg" { Channel::Gluons } else { Channel::Quarks });
         }
     }
-    if names.is_empty() {
-        return Err(Error::Unsupported("no chart of this name".into()));
+    if !whole.is_empty() && (!request.factors.is_empty() || request.known.is_some()) {
+        return Err(Error::Unsupported("a channel by its name alone is the whole channel: no \"factors\" and no \"known\" beside it".into()));
     }
     names.sort();
     names.dedup();
-    let whole = |channel: &str| channel.split('-').next().unwrap_or_default().to_string();
+    whole.sort();
+    whole.dedup();
     let left_out = library.names().filter(|(channel, name)| {
-        names.iter().any(|n| whole(&n.0) == whole(channel)) && !names.iter().any(|n| n.0 == *channel && n.1 == *name)
+        names.iter().any(|n| n.0 == *channel) && !names.iter().any(|n| n.0 == *channel && n.1 == *name)
     });
-    let left_out = left_out.map(|(channel, name)| format!("{channel}/{name}")).collect();
     // Side by side: a few charts need an elimination here.
     let next = std::sync::atomic::AtomicUsize::new(0);
     let made: Vec<std::sync::OnceLock<Result<Chart>>> = names.iter().map(|_| Default::default()).collect();
@@ -184,7 +203,12 @@ fn charts(request: &Request) -> Result<(Vec<Chart>, Vec<String>)> {
         }
     });
     let charts = made.into_iter().map(|c| c.into_inner().unwrap_or_else(|| Err(Error::Internal("a chart was not read".into())))).collect::<Result<_>>()?;
-    Ok((charts, left_out))
+    Ok(Asked {
+        left_out: left_out.map(|(channel, name)| format!("{channel}/{name}")).collect(),
+        charts,
+        products: whole.iter().map(|c| library.factors(*c)).collect::<Result<_>>()?,
+        whole,
+    })
 }
 
 fn run() -> Result<Value> {
@@ -215,7 +239,7 @@ fn run() -> Result<Value> {
         log: request.log,
     };
     let begin = std::time::Instant::now();
-    let (charts, left_out) = charts(&request)?;
+    let Asked { charts, products, whole, left_out } = asked(&request)?;
     let load = begin.elapsed().as_secs_f64();
     if request.plan {
         return Ok(json!({"load_seconds": load, "jobs": calculator::plan(&charts, &event, &options)?}));
@@ -239,19 +263,22 @@ fn run() -> Result<Value> {
         let factors = Factors::load(&request.factors)?;
         evaluations.push(factors.evaluate(&event, options.threads, options.accuracy, &context)?);
     }
+    for factors in &products {
+        evaluations.push(factors.evaluate(&event, options.threads, options.accuracy, &context)?);
+    }
     if !request.keep_going {
         sum::judge(&evaluations, options.accuracy)?;
     }
     let multiplied = used().0;
     let mut apart = Vec::new();
-    if let Some(channel) = request.known {
+    for channel in request.known.into_iter().chain(whole.iter().copied()) {
         let light = (channel == Channel::Quarks).then_some((Known::QuarkLight, "n_l"));
         for (part, name) in [(Known::OneLoopSquared, "one_loop_squared"), (Known::LightSquared, "n_l^2")].into_iter().chain(light) {
             let begin = std::time::Instant::now();
             let sums = known(part, channel, &event, request.light_flavours, 10)?;
             let sums = sums.iter().map(|s| json!({"name": s.name, "first_power_of_eps": s.first, "values": s.values, "abs_errors": s.errors}));
             let sums = sums.collect::<Vec<_>>();
-            apart.push(json!({"part": name, "sums": sums, "seconds": begin.elapsed().as_secs_f64()}));
+            apart.push(json!({"channel": channel, "part": name, "sums": sums, "seconds": begin.elapsed().as_secs_f64()}));
         }
     }
     let steps = steps(&evaluations, [loaded, worked - loaded, multiplied - worked, used().0 - multiplied]);
@@ -272,9 +299,16 @@ fn run() -> Result<Value> {
     });
     let (mut poles, mut finite) = (vec![], vec![]);
     for channel in [Channel::Gluons, Channel::Quarks] {
-        if request.poles && evaluations.iter().any(|e| e.channel == channel) {
+        let whole = whole.contains(&channel);
+        if (request.poles || whole) && evaluations.iter().any(|e| e.channel == channel) {
             let found = poles::compare(channel, &event, &evaluations)?;
             let good = found.iter().all(|p| p.agrees());
+            if let Some(bad) = found.iter().find(|p| !p.agrees())
+                && whole
+                && !request.keep_going
+            {
+                return Err(Error::Accuracy(format!("the poles of the sum are not the predicted ones: {bad:?}")));
+            }
             poles.push(json!({"channel": channel, "agree": good, "poles": found}));
             // A sum that lacks a power of N has no remainder; the lines are still good.
             finite.push(match poles::finite(channel, &event, &evaluations) {
