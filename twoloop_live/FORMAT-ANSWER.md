@@ -43,7 +43,7 @@ Look at these five, in this order:
 | `guarded`, `way` | `false`: the ways from the stored event were not tested for poles close by. Such a pole can spoil digits that the stated error does not know of. The sentence says how many charts. |
 | `refused`, `left_out` | Charts that gave no result (only with `keep_going`), and charts of the channel that were not asked for. Both empty for a whole channel. |
 | `results` | The number for the user, see below. |
-| `poles` | For each power of `1/eps`, `n_l`, `n_h` and `N`: found, predicted from one loop, difference. `agree` must be `true`. This tests the sum and not `eps^0`. |
+| `poles` | For each power of `1/eps`, `n_l`, `n_h` and `N`: found, predicted from one loop, difference. `agree` must be `true`: no difference above three errors **and** above a thousandth of `accuracy` times the largest order of its row. This tests the sum and not `eps^0`. |
 
 ### `results`
 For each whole channel: `channel`, `light_flavours`, `value`, `error`, `by_light_flavours` `[F0, F1, F2]` and their `errors`, `allowed_error` (what was asked for, as a plain number) and `near_a_zero` (`true`: the second measure of `accuracy` was taken; read `error` as it stands and not over `value`).
@@ -53,7 +53,7 @@ For each whole channel: `channel`, `light_flavours`, `value`, `error`, `by_light
 - `g_s^8` and the square of the coupling `y = m_t/v` of the Higgs boson are taken out, the `(1/(16 pi^2))^2` of two loops is inside. So the term in the averaged square of the amplitude is `g_s^8 y^2 value`;
 - **without the square of one loop**, which is the other part of the same order, and without real radiation and parton densities. `value` is not a cross section.
 
-`error` is an estimate and absolute. It has two parts. The errors of the integrals and coefficients of all lines are added without regard to signs: often too large, seldom too small. `cut` is the other part, from the end of the series in eps. It is estimated from the sum of all charts and not added up, since what cancels between charts cancels in this error too. Compared with sixteen values of eps (gluons and quarks at N600, gluons at 874 GeV) it was 1.0 to 1.9 times the true difference for the part without light loops of a whole channel, and 0.3 to 74 times for single powers of `N`; it is no bound. The errors under `charts` are those of single charts: their `cut` parts are stated with care and are far too large, so do not add them up.
+`error` is an estimate and absolute. It has two parts. The errors of the integrals and coefficients of all lines are added without regard to signs: often too large, seldom too small. `cut` is the other part, from the end of the series in eps. It is estimated from the sum of all charts and not added up, since what cancels between charts cancels in this error too. Compared with sixteen values of eps (gluons and quarks at N600, gluons at 874 GeV) it was 1.0 to 1.9 times the true difference for the part without light loops of a whole channel, and 0.3 to 74 times for single powers of `N`; it is no bound. The poles are known exactly and show when it is too small: if one differs by more than its error, all errors of the channel are multiplied by that factor (`errors_raised_by`, and a sentence in `about_the_error`), and the test against `accuracy` takes the raised error. The errors under `charts` are those of single charts: their `cut` parts are stated with care and are far too large, so do not add them up.
 
 ### The rest, for a closer look
 | word | meaning |

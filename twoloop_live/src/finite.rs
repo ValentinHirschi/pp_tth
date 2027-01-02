@@ -26,6 +26,14 @@ pub struct Finite {
 }
 
 impl Finite {
+    /// The same with its errors multiplied by `factor`, see [`poles::raise`].
+    pub fn raised(mut self, factor: f64) -> Self {
+        for error in self.errors.iter_mut().chain([&mut self.error, &mut self.cut]) {
+            *error *= factor;
+        }
+        self
+    }
+
     /// The error that is allowed for `accuracy`, and whether `value` is near a zero. There its own
     /// size is no measure, and a tenth of `accuracy` of the largest power of `n_l` takes its place.
     pub fn goal(&self, accuracy: f64) -> (f64, bool) {

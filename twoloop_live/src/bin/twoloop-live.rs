@@ -311,15 +311,21 @@ fn run() -> Result<Value> {
     let mut again = vec![];
     let mut refused = vec![];
     let mut evaluations = vec![];
+    // The charts that have a result.
+    let mut kept: Vec<&Chart> = vec![];
     if request.keep_going {
-        for (chart, found) in charts.iter().zip(calculator::evaluate_each(&charts, &event, &options, &context)?) {
+        for (chart, found) in charts.iter().zip(calculator::evaluate_once_each(&charts, &call)?) {
             match found {
-                Ok(found) => evaluations.push(found),
+                Ok(found) => {
+                    kept.push(chart);
+                    evaluations.push(found);
+                }
                 Err(error) => refused.push(json!({"chart": chart.description().name, "why": error.to_string()})),
             }
         }
     } else {
         evaluations = calculator::evaluate_once(&charts, &call)?;
+        kept.extend(&charts);
     }
     let single = evaluations.len();
     evaluations.extend(products_done);
@@ -330,13 +336,17 @@ fn run() -> Result<Value> {
         finite::finite(channel, &event, request.light_flavours, evaluations, squared, part(Known::QuarkLight))
     };
     let of_result = request.accuracy.unwrap_or(1e-5);
-    if !request.keep_going {
+    {
         // A whole channel is measured by its finite remainder, which can be much smaller than
-        // the bare sum; parts have no other measure than their sum.
-        let goals = whole.iter().filter_map(|c| Some((*c, remainder(*c, &evaluations).ok()?.allowed_in_the_sum(of_result))));
+        // the bare sum; parts have no other measure than their sum. Errors that the poles show to
+        // be too small have to be smaller by as much.
+        let goal = |c: Channel| -> Result<f64> {
+            Ok(remainder(c, &evaluations)?.allowed_in_the_sum(of_result) / poles::raise(&poles::compare(c, &event, &evaluations)?, of_result))
+        };
+        let goals = whole.iter().filter_map(|c| Some((*c, goal(*c).ok()?)));
         let goals = goals.collect::<std::collections::BTreeMap<_, _>>();
         let allowed = |channel: Channel, sum: &sum::Series| goals.get(&channel).copied().unwrap_or(options.accuracy * sum::size(sum));
-        again = calculator::repeat(&charts, &call, &mut evaluations[..single], &allowed)?;
+        again = calculator::repeat(&kept, &call, &mut evaluations[..single], &allowed)?;
     }
     // Nothing that was made is thrown away: what is not good is named in the answer, on standard
     // error and by the exit code.
@@ -376,12 +386,13 @@ fn run() -> Result<Value> {
         not_met.extend(faults.iter().map(|f| format!("the channel {channel:?} is not complete, its sum cannot be used: {f}")));
     }
     let (mut poles, mut remainders) = (vec![], vec![]);
+    let mut raised = std::collections::BTreeMap::new();
     for channel in [Channel::Gluons, Channel::Quarks] {
         let whole = whole.contains(&channel);
         if (request.poles || whole) && evaluations.iter().any(|e| e.channel == channel) {
-            let found = poles::compare(channel, &event, &evaluations)?;
-            let good = found.iter().all(|p| p.agrees());
-            if let Some(bad) = found.iter().find(|p| !p.agrees())
+            let mut found = poles::compare(channel, &event, &evaluations)?;
+            let good = found.iter().all(|p| p.agrees(of_result));
+            if let Some(bad) = found.iter().find(|p| !p.agrees(of_result))
                 && whole
                 // Of a channel that is not complete the poles must differ: that says nothing new.
                 && !unsound.contains(&channel)
@@ -389,12 +400,16 @@ fn run() -> Result<Value> {
                 unsound.push(channel);
                 not_met.push(format!("the poles of the sum are not the predicted ones, no number of this channel can be used: {bad:?}"));
             }
-            poles.push(json!({"channel": channel, "agree": good, "poles": found}));
+            let factor = poles::raise(&found, of_result);
+            raised.insert(channel, factor);
+            found.iter_mut().for_each(|p| p.error *= factor);
+            poles.push(json!({"channel": channel, "agree": good, "errors_raised_by": factor, "poles": found}));
             // A sum that lacks a power of N has no remainder; the lines are still good.
             if unsound.contains(&channel) {
                 remainders.push(json!({"channel": channel, "refused": "the channel is not complete or its poles are wrong"}));
                 continue;
             }
+            let raise = factor;
             remainders.push(match poles::finite(channel, &event, &evaluations) {
                 Ok(found) => {
                     let mut parts = std::collections::BTreeMap::<u8, [f64; 2]>::new();
@@ -402,8 +417,9 @@ fn run() -> Result<Value> {
                         let (v, factor) = (v[4], 3f64.powi(row.power_of_n));
                         let part = parts.entry(row.n_l).or_default();
                         part[0] += factor * v.re;
-                        part[1] += factor * v.error;
-                        json!({"light_loops": row.n_l, "heavy_loops": row.n_h, "power_of_n": row.power_of_n, "born_order": row.born_order, "re": v.re, "im": v.im, "abs_error": v.error})
+                        let error = v.error * raise;
+                        part[1] += factor * error;
+                        json!({"light_loops": row.n_l, "heavy_loops": row.n_h, "power_of_n": row.power_of_n, "born_order": row.born_order, "re": v.re, "im": v.im, "abs_error": error})
                     });
                     let rows = rows.collect::<Vec<_>>();
                     let parts = parts.iter().map(|(n, [re, error])| json!({"power_of_n_l": n, "re": re, "abs_error": error}));
@@ -416,13 +432,18 @@ fn run() -> Result<Value> {
     // A number for the user only from a channel that is complete and has the right poles.
     let mut results = vec![];
     for channel in whole.iter().filter(|c| !unsound.contains(c)) {
-        let found = remainder(*channel, &evaluations)?;
+        let factor = raised.get(channel).copied().unwrap_or(1.0);
+        let found = remainder(*channel, &evaluations)?.raised(factor);
         let (goal, near_a_zero) = found.goal(of_result);
         if !(found.error <= goal) {
             not_met.push(format!("the finite remainder of {channel:?} is {:.6e} with an error of {:.1e}, asked for {goal:.1e}", found.value, found.error));
         }
         let mut found = json!(found);
         found["allowed_error"] = json!(goal);
+        found["errors_raised_by"] = json!(factor);
+        if factor > 1.0 {
+            found["about_the_error"] = json!(format!("errors raised by {factor:.1} from the poles: these are known exactly, and one differs by so many errors"));
+        }
         found["near_a_zero"] = json!(near_a_zero);
         results.push(found);
     }
