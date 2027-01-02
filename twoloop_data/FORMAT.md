@@ -61,7 +61,7 @@ Many ways hold the same integral. The index gives every integral of every way th
 ```
 {"format":"pp_tth-slots-1","mh2_over_mt2":"a/b","slots":n,"ways":[{"system","placement","masters","functions"},…]}
 ```
-and a line feed, then for each way in this order `masters` numbers (u16) in the order of `SYSTEM.system`. `functions` as in a node. The digest is the BLAKE3 of the unpacked file. New charts with new ways need a new index, which gets a new name; the old one stays as long as a node names it. `install` never removes an index, because own nodes can name it.
+and a line feed, then for each way in this order `masters` numbers (u16) in the order of `SYSTEM.system`. `functions` as in a node. The digest is the BLAKE3 of the unpacked file. The ways stand in the order of the names of system and placement, and the slots are numbered in this order. New charts with new ways need a new index (`make-slots`, see the README of the repository), which gets a new name; the old one stays as long as a node names it. `install` never removes an index, because own nodes can name it.
 
 ## NAME.node
 There are two versions. The library reads both, and nothing outside `node.rs` and `once.rs` of this crate knows which one a file has.

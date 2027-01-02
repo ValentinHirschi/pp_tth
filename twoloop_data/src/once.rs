@@ -58,20 +58,17 @@ struct SlotsWay {
 impl Slots {
     /// From the lists of integrals of the ways with the slot of each integral.
     pub fn new(mh2_over_mt2: &str, ways: &[(&str, Placement, &[Index], Vec<u16>)]) -> Result<Self> {
-        let mut head = SlotsHead { format: SLOTS.into(), mh2_over_mt2: mh2_over_mt2.into(), slots: 0, ways: vec![] };
-        let mut numbers = vec![];
+        let mut all = Self { mh2_over_mt2: mh2_over_mt2.into(), slots: 0, ways: BTreeMap::new(), digest: String::new() };
         for (system, placement, masters, slots) in ways {
             if masters.len() != slots.len() {
                 return Err(Error::Input(format!("index: {system} has not one slot for each integral")));
             }
-            head.slots = slots.iter().map(|s| usize::from(*s) + 1).fold(head.slots, usize::max);
-            head.ways.push(SlotsWay { system: (*system).into(), placement: *placement, masters: masters.len(), functions: digest_of_masters(masters) });
-            numbers.extend(slots.iter().flat_map(|s| s.to_le_bytes()));
+            all.slots = slots.iter().map(|s| usize::from(*s) + 1).fold(all.slots, usize::max);
+            if all.ways.insert(((*system).to_owned(), *placement), (digest_of_masters(masters), slots.clone())).is_some() {
+                return Err(Error::Input(format!("index: {system} is there twice")));
+            }
         }
-        let mut bytes = serde_json::to_vec(&head).map_err(|e| Error::Input(e.to_string()))?;
-        bytes.push(b'\n');
-        bytes.extend(numbers);
-        Self::from_bytes(&bytes)
+        Self::from_bytes(&all.to_bytes())
     }
 
     /// From the unpacked file.
@@ -95,17 +92,20 @@ impl Slots {
         Ok(Self { mh2_over_mt2: head.mh2_over_mt2, slots: head.slots, ways, digest: blake3::hash(bytes).to_hex().to_string() })
     }
 
+    /// The ways stand in the order of their names, so the same index has the same digest.
     fn to_bytes(&self) -> Vec<u8> {
-        let way = |((system, placement), (functions, slots)): (&(String, Placement), &(String, Vec<u16>))| SlotsWay {
+        let mut ways: Vec<_> = self.ways.iter().collect();
+        ways.sort_by_key(|((system, placement), _)| (system, placement.name()));
+        let way = |((system, placement), (functions, slots)): &(&(String, Placement), &(String, Vec<u16>))| SlotsWay {
             system: system.clone(),
             placement: *placement,
             masters: slots.len(),
             functions: functions.clone(),
         };
-        let head = SlotsHead { format: SLOTS.into(), mh2_over_mt2: self.mh2_over_mt2.clone(), slots: self.slots, ways: self.ways.iter().map(way).collect() };
+        let head = SlotsHead { format: SLOTS.into(), mh2_over_mt2: self.mh2_over_mt2.clone(), slots: self.slots, ways: ways.iter().map(way).collect() };
         let mut bytes = serde_json::to_vec(&head).expect("plain data");
         bytes.push(b'\n');
-        bytes.extend(self.ways.values().flat_map(|(_, s)| s).flat_map(|s| s.to_le_bytes()));
+        bytes.extend(ways.iter().flat_map(|(_, (_, s))| s).flat_map(|s| s.to_le_bytes()));
         bytes
     }
 
