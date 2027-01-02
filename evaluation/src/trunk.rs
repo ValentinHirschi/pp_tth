@@ -5,7 +5,7 @@ use crate::error::{Error, Result};
 use crate::monitor::Monitor;
 use crate::terms::{Base, Channel, Scheme, Term};
 use crate::two_loop::{Coefficient, Request, State, TwoLoop, not_compared};
-use oneloop_live::num::{Real, Wide};
+use oneloop_live::num::Wide;
 use rug::{Float, Rational, float::Constant, ops::Pow};
 use std::collections::BTreeMap;
 use std::path::PathBuf;
@@ -144,6 +144,7 @@ fn refused(e: live::Error) -> Error {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use oneloop_live::num::Real;
     use rug::Complex;
 
     fn part(kind: Kind, heavy_loops: u8, light_loops: u8, power_of_n: i32, size: f64) -> (Part, Series) {

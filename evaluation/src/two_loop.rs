@@ -15,7 +15,7 @@
 //! that they can share their work. It gives the coefficients of `(alpha_s/(4 pi))^2` with `g_s = 1` and the top-Higgs vertex 1,
 //! summed over spins and colours and not averaged, in GeV^-2. It looks at `Monitor::flag` in its long loops and returns
 //! `Error::Cancelled` when that is set. A panic is caught by the caller and becomes `Error::Internal`.
-use super::error::{Error, Result};
+use super::error::Result;
 use super::monitor::Monitor;
 use super::parameters::Parameters;
 use super::terms::{Channel, Scheme, Term};
@@ -96,6 +96,6 @@ impl TwoLoop for NotThere {
     }
     fn evaluate(&self, request: &Request, _: &Monitor) -> Result<Vec<Vec<Coefficient>>> {
         let names: Vec<String> = request.terms.iter().map(Term::name).collect();
-        Err(Error::Unsupported(format!("{} not there yet", names.join(", "))))
+        Err(super::error::Error::Unsupported(format!("{} not there yet", names.join(", "))))
     }
 }
