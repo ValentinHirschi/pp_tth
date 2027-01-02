@@ -23,6 +23,7 @@ use serde::Deserialize;
 use serde_json::{Value, json};
 use twoloop_live::known::{Known, known};
 use twoloop_live::loops::Factors;
+use twoloop_live::paths::Paths;
 use twoloop_live::stored::Library;
 use twoloop_data::compared::Version;
 use twoloop_live::{Channel, Chart, Error, Event, Options, Result, RunContext, calculator, finite, parts, poles, sum, version};
@@ -61,9 +62,12 @@ struct Request {
     integral_digits: Option<u32>,
     start: Option<String>,
     second_start: Option<String>,
-    /// For tests of the program only: no test of poles close to the way.
+    /// For tests: give an answer also over a way that is known to be bad.
     #[serde(default)]
     unguarded: bool,
+    /// Refuse an answer over ways that were not tested for singular points.
+    #[serde(default)]
+    require_guarded: bool,
     /// Compare the poles of the sums with the prediction, and give the finite remainders; only a
     /// complete part can pass.
     #[serde(default)]
@@ -76,18 +80,31 @@ struct Request {
     #[serde(default)]
     check: bool,
     /// All values of eps that the data have, for every chart from the start. Without it every
-    /// chart starts with one set of eight, and takes the others if its error is too large.
+    /// chart has one set of eight.
     #[serde(default)]
     all_sets: bool,
+    /// `auto`, the usual way: charts whose error is too large for the sum take their other values
+    /// of eps as well. `never`: they keep their error.
+    second_set: Option<SecondSet>,
     /// For tests: one set of eight values and no other, the `smaller` or the `larger` ones where
     /// the data have both.
     one_set: Option<OneSet>,
     /// A line on standard error after every job.
     #[serde(default)]
     log: bool,
+    /// Writes the values of every line at the values of eps into the answer, with 60 digits.
+    #[serde(default)]
+    points: bool,
     /// Only list the jobs with their expected time and memory.
     #[serde(default)]
     plan: bool,
+}
+
+#[derive(Deserialize, Clone, Copy, PartialEq)]
+#[serde(rename_all = "lowercase")]
+enum SecondSet {
+    Never,
+    Auto,
 }
 
 #[derive(Deserialize, Clone, Copy, PartialEq)]
@@ -184,10 +201,11 @@ fn asked(request: &Request) -> Result<Asked> {
     };
     let place = twoloop_data::place::directory(request.data.as_ref().map(|d| d.as_ref()))?;
     let mut library = if request.own_data { Library::open_own(&place, records.as_ref())? } else { Library::open(&place, records.as_ref())? };
-    if request.all_sets && request.one_set.is_some() {
-        return Err(Error::Unsupported("\"all_sets\" and \"one_set\" exclude each other".into()));
+    if [request.all_sets, request.one_set.is_some(), request.second_set == Some(SecondSet::Auto)].into_iter().filter(|x| *x).count() > 1 {
+        return Err(Error::Unsupported("\"all_sets\", \"one_set\" and \"second_set\": \"auto\" exclude each other".into()));
     }
-    let fuller = (!request.all_sets && request.one_set.is_none()).then(|| library.clone());
+    let second = !request.all_sets && request.one_set.is_none() && request.second_set != Some(SecondSet::Never);
+    let fuller = second.then(|| library.clone());
     if !request.all_sets {
         library.one_set(request.one_set == Some(OneSet::Larger))?;
     }
@@ -275,6 +293,7 @@ fn run() -> Result<Value> {
         start: request.start.clone(),
         second_start: request.second_start.clone(),
         unguarded: request.unguarded,
+        require_guarded: request.require_guarded,
         check: request.check,
         accuracy: request.accuracy.unwrap_or(Options::default().accuracy),
         integral_digits: request.integral_digits.unwrap_or(Options::default().integral_digits),
@@ -359,8 +378,14 @@ fn run() -> Result<Value> {
     let steps = steps(&evaluations, [loaded, used().0 - known_done, multiplied - loaded, known_done - multiplied]);
     let charts = evaluations.iter().map(|e| {
         let lines = e.lines.iter().map(|l| {
-            json!({"line": l.name, "series": series(&l.values, &l.errors),
-                   "second_start_difference": l.second_start_difference})
+            let mut line = json!({"line": l.name, "series": series(&l.values, &l.errors),
+                   "second_start_difference": l.second_start_difference});
+            if request.points {
+                let digits = |x: &rug::Float| x.to_string_radix(10, Some(60));
+                line["points"] = l.points.iter().flat_map(|p| p.fits.eps.iter().zip(&p.values).zip(&p.errors)).map(|((eps, z), e)| json!([eps.to_string(), digits(z.real()), digits(z.imag()), e])).collect();
+                line["series_in_full"] = l.values.iter().map(|z| json!([digits(z.real()), digits(z.imag())])).collect();
+            }
+            line
         });
         json!({"chart": e.chart, "channel": e.channel, "guarded": e.guarded, "lines": lines.collect::<Vec<_>>(),
                "transports": e.transports, "seconds": {"numerators": e.seconds_numerators,
@@ -432,33 +457,41 @@ fn run() -> Result<Value> {
         found["near_a_zero"] = json!(near_a_zero);
         results.push(found);
     }
-    let unguarded = evaluations.iter().filter(|e| !e.guarded).count();
-    let way = match unguarded {
-        0 => "every way from a stored event was tested, or there was none".into(),
-        n => format!("UNGUARDED: {n} of {} charts came over ways that were not tested for poles close by", evaluations.len()),
-    };
+    let paths = Paths::of(&evaluations);
+    let way = paths.warning();
+    let mut in_full = vec![];
+    if request.points {
+        for channel in &whole {
+            in_full.push(json!({"channel": channel, "two_ways": poles::text_in_full(*channel, &event)?}));
+        }
+    }
     let (cpu, peak) = used();
     let starts = version::stored_points(evaluations.iter().flat_map(|e| &e.transports).map(|t| t.start.as_str()), &nodes);
-    Ok(json!({
+    let mut answer = json!({
         "version": {"program": version::program(), "data": data, "stored_points": starts},
-        "guarded": unguarded == 0, "way": way,
+        "guarded": evaluations.iter().all(|e| e.guarded), "paths": paths,
         "results": results,
         "not_met": not_met, "weak_parts": weak,
         "channels_at_n_3_with_5_light_flavours": whole_sums.iter().map(|(c, s)| json!({"channel": c, "series": series(&s.values, &s.errors)})).collect::<Vec<_>>(),
         "cost": {"cpu_seconds": cpu, "elapsed_seconds": begin.elapsed().as_secs_f64(), "peak_gib": peak, "threads": options.threads, "cpu_by_step": steps},
-        "calculated_again": again, "refused": refused, "left_out": left_out, "poles": poles, "finite_remainders": remainders, "invariants": event.invariants.iter().map(|x| x.to_string()).collect::<Vec<_>>(),
+        "predicted_poles_in_full": in_full, "calculated_again": again, "refused": refused, "left_out": left_out, "poles": poles, "finite_remainders": remainders, "invariants": event.invariants.iter().map(|x| x.to_string()).collect::<Vec<_>>(),
         "meaning": "bare Born projections of single graphs, 2 conj(M0) M2 summed over spins and colours, in GeV^-2; g_s^8 (g_s^4 of the Born square and g_s^4 of two loops) and the Yukawa coupling squared are taken out, the factor (16 pi^2)^-2 of two loops is inside; poles of a part do not cancel",
         "load_seconds": load, "charts": charts, "sums": sums.collect::<Vec<_>>(),
         "renormalised_parts": apart,
-    }))
+    });
+    if let Some(way) = way {
+        // Capitals come first in the answer.
+        answer["WARNING"] = json!(way);
+    }
+    Ok(answer)
 }
 
 fn main() {
     match run() {
         Ok(answer) => {
             println!("{answer:#}");
-            if answer["guarded"] == json!(false) {
-                eprintln!("twoloop-live: {}", answer["way"].as_str().unwrap_or_default());
+            if let Some(warning) = answer["WARNING"].as_str() {
+                eprintln!("twoloop-live: WARNING: {warning}");
             }
             let data = &answer["version"]["data"];
             if data["compared"] == json!(false) {

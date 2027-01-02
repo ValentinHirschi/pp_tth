@@ -23,13 +23,16 @@ loops/NAME/index.json, tables.gz           graphs that are products of one-loop 
 slots/DIGEST.slots.zst                     which integrals of different ways are the same; DIGEST: first 16 hex digits
 nodes/NAME.node                            points of a release
 nodes/grown/NAME.node                      points added on this machine; never touched by fetch, install or a new release
+nodes/NAME.ways.json, nodes/grown/NAME.ways.json   what is known of the ways of the blocks (may be missing)
 ```
 `CHANNEL` is `gg` or `qqbar`. Every `.zst` is one zstd frame, so that a chart is read without the others. `loops/` holds the files of the crate `factor_live`, unchanged. All numbers are little-endian.
 
 Recorded eliminations follow from the equations. Those for the coefficients are in the data, because a record serves all exchanges of a family and is small; the list `reductions/CHANNEL.json` gives for each chart the file and the exchange from the chart to the recorded one (not that of its transport). The list also names charts of parts that may not be installed. Without them a program makes its own. Records of the differential equations are not in the data: a program makes one in some seconds when it first needs it.
 
 ## What a run compares
-Every file that a run opens is compared with the index, size and SHA-256, when it is read (`compared::Data`); the bytes that were compared are the bytes that are used. The run refuses, and names the file, if one is changed, missing, exchanged with another or in no index, and it refuses a folder without `index/` or with a damaged one. Reason: some charts have no poles, so a changed sign in them leaves every test of the sum good. Not in this comparison are the stored points and the index of their integrals (`nodes/`, `slots/`), because they have digests of their own that are tested at every reading. Whoever puts another good node in place of a node is not refused, but the answer names the digest of every node it started from.
+Every file that a run opens is compared with the index, size and SHA-256, when it is read (`compared::Data`); the bytes that were compared are the bytes that are used. The run refuses, and names the file, if one is changed, missing, exchanged with another or in no index, and it refuses a folder without `index/` or with a damaged one. Reason: some charts have no poles, so a changed sign in them leaves every test of the sum good. Not in this comparison are the stored points and the index of their integrals (`nodes/`, `slots/`), because they have digests of their own that are tested at every reading. Whoever puts another good node in place of a node is not refused, but the answer names the digest of every node it started from, and under `not_in_index` the nodes that no part has.
+
+`NAME.ways.json` beside a node may be missing. If a part has it, it is compared like the others; if none has it, it is read as it is, and the answer names it under `not_in_index`.
 
 The comparison finds damage and mix-ups, not intent: who writes the index anew as well gets past it. Then the part is not one that the program knows (`official: false` in the answer, `status` says so too).
 
@@ -158,3 +161,9 @@ Further graphs for a family that is already there come as charts with a name of 
 
 ## Commands
 `pp_tth data fetch [--channel gg|qqbar]`, `status`, `verify [--deep]`, `install FILE`; see `pp_tth data --help`. A download that was cut goes on where it stopped. A part is unpacked beside its place, every file is checked against the index, and only then the files are renamed into place; the index comes last. `make-node` writes a node from the files of a transport program.
+
+## `NAME.ways.json`
+
+Beside a node, and may be missing. For every block the way on which it was carried: where it started (name, invariants and the digest of the values there), and for each straight piece a word. From best to worst: `own flow` (not carried), `clear` (no singular surface is crossed), `regular by a second way` (crossed, and another way gave the same values; the largest difference is in `crossed`), `not tested`, `crossed` (no physical threshold, the way converged, nobody has shown that the values are regular), `stopped` (a physical threshold, no convergence, or another way gave other values).
+
+The word that counts for a block is the worst one back to a block that was not carried. If `own_flow` is there, a flow at the node itself gave the same values for all integrals of the block, and the ways before no longer matter: the block counts as `regular by a second way`. Only the own way stands in the file. An entry belongs to a block only if `functions` and `values` are those of the head of the node. What is missing, unknown or does not fit is `not tested`. Blocks of a node of version 2 are `not tested` for now, because they mix integrals of several ways. The reader is `src/verdicts.rs`.

@@ -182,6 +182,30 @@ fn own_files_with_the_switch() {
     assert!(!version.compared && version.statement == "data not compared with the index" && version.sha256.is_none());
 }
 
+/// What stands beside a stored point may be missing, and may be there without a part. If a part
+/// has it, it must be that file.
+#[test]
+fn what_stands_beside_a_point() {
+    let (_folder, place, _, release) = installed("beside");
+    let other = "nodes/X.ways.json";
+    let mut data = Data::open(&place, &release).unwrap();
+    assert!(data.read_if_there(other).unwrap().is_none() && data.version().not_in_index.is_empty());
+    twoloop_data::place::write(&place.join(other), b"{}").unwrap();
+    assert_eq!(data.read_if_there(other).unwrap().unwrap(), b"{}");
+    assert!(!data.in_index("nodes/X.node") && data.in_index("systems/A.system.zst"));
+    assert_eq!(data.version().not_in_index, [other, "nodes/X.node"]);
+    // A file of a part: compared, and not allowed to be missing.
+    let known = "loops/factors-gg/index.json";
+    assert_eq!(data.read_if_there(known).unwrap().unwrap(), b"{}");
+    std::fs::write(place.join(known), "[]").unwrap();
+    assert!(data.read_if_there(known).unwrap_err().to_string().contains("changed or damaged"));
+    std::fs::remove_file(place.join(known)).unwrap();
+    assert!(data.read_if_there(known).unwrap_err().to_string().contains("is missing"));
+    let mut own = Data::own(&place);
+    assert!(own.read_if_there(known).unwrap().is_none() && own.read_if_there(other).unwrap().is_some());
+    assert!(own.version().not_in_index.is_empty());
+}
+
 /// What the comparison costs: every file of a channel read twice with it and twice without.
 /// `PP_TTH_DATA_DIR=... cargo test --release --test compared -- --ignored --nocapture`
 #[test]

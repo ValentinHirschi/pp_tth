@@ -86,7 +86,7 @@ impl Factors {
                 },
                 values: numbers.collect::<Result<_>>()?,
                 errors: value.errors.to_vec(),
-                cut: vec![], second_start_difference: None,
+                cut: vec![], second_start_difference: None, points: None,
             });
         }
         Ok(Evaluation {

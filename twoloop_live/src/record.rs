@@ -209,6 +209,7 @@ pub fn make(settings: &Settings, target: &Path, say: &dyn Fn(String)) -> Result<
             invariants: node.invariants.clone(),
             values,
             relative_errors,
+            ways: vec![],
         };
         let text = serde_json::to_vec(&node).map_err(|e| Error::Internal(e.to_string()))?;
         folder.save(&format!("node-{}.json.gz", node.event), &text)?;

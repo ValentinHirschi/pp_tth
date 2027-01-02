@@ -24,6 +24,9 @@ pub struct Version {
     /// all files together.
     pub sha256: Option<String>,
     pub parts: Vec<PartVersion>,
+    /// Stored points, and files with what is known of their ways, that were read and are in no
+    /// index: own points, or from elsewhere.
+    pub not_in_index: Vec<String>,
 }
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize)]
@@ -82,6 +85,7 @@ impl Data {
             release: (parts.iter().all(|p| p.official) && !release.version.is_empty()).then(|| release.version.clone()),
             sha256: Some(hex(&all.finalize())),
             parts,
+            not_in_index: vec![],
         };
         Ok(Self { directory: directory.to_owned(), known: Some(known), version })
     }
@@ -89,7 +93,7 @@ impl Data {
     /// A folder with the user's own files: nothing is compared, and [`Data::version`] says so.
     pub fn own(directory: &Path) -> Self {
         let statement = "data not compared with the index";
-        let version = Version { compared: false, statement, release: None, sha256: None, parts: vec![] };
+        let version = Version { compared: false, statement, release: None, sha256: None, parts: vec![], not_in_index: vec![] };
         Self { directory: directory.to_owned(), known: None, version }
     }
 
@@ -123,6 +127,29 @@ impl Data {
             }
         }
         Ok(names.into_iter().collect())
+    }
+
+    /// Whether a part has this file; if not, [`Data::version`] names it from now on. For files that
+    /// may stand in the folder without a part: stored points and what belongs to them. With own
+    /// files nothing is in an index and nothing is named.
+    pub fn in_index(&mut self, path: &str) -> bool {
+        let Some(known) = &self.known else { return false };
+        let found = known.contains_key(path);
+        if !found && !self.version.not_in_index.iter().any(|p| p == path) {
+            self.version.not_in_index.push(path.to_owned());
+        }
+        found
+    }
+
+    /// Reads a file that may be missing. One that a part has must be there and is compared; another
+    /// one is read as it is, and [`Data::version`] names it.
+    pub fn read_if_there(&mut self, path: &str) -> Result<Option<Vec<u8>>> {
+        let place = self.directory.join(path);
+        let expected = self.known.as_ref().is_some_and(|k| k.contains_key(path));
+        if !expected && !place.exists() {
+            return Ok(None);
+        }
+        if self.in_index(path) { self.read(path) } else { crate::place::read(&place) }.map(Some)
     }
 
     /// Reads a file; `.zst` is unpacked. Refused if it is not the file of the index.

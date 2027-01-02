@@ -64,11 +64,13 @@ pub struct GrowthRule {
     pub most_hops: u32,
     /// Stated digits that the worst integral has to keep.
     pub least_digits: f64,
+    /// Keep also values over ways that were not tested for singular points, with this word.
+    pub untested: bool,
 }
 
 impl Default for GrowthRule {
     fn default() -> Self {
-        Self { least_gain: 4, most_hops: 3, least_digits: 16.0 }
+        Self { least_gain: 4, most_hops: 3, least_digits: 16.0, untested: false }
     }
 }
 

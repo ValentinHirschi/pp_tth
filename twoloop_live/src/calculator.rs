@@ -26,6 +26,9 @@ pub struct TransportKey {
     pub target: [rug::Rational; 5],
     pub eps: Vec<String>,
     pub digits: u32,
+    /// Digest of what was known of the ways before the start, and the number of the test of the
+    /// last way: a saved result with an older word is not found again.
+    pub guard: String,
     /// Errors of the stored integrals in full ([`Options::check`]).
     pub check: bool,
     /// Number of integrals, for the order of the jobs.
@@ -134,7 +137,7 @@ impl<'a> Call<'a> {
 
 /// Every chart once, with no look at the accuracy of the sums.
 pub fn evaluate_once(charts: &[Chart], call: &Call) -> Result<Vec<Evaluation>> {
-    run(charts, call, call.options, true)?.into_iter().collect()
+    run(charts, call, call.options, Refusal::EndsTheCall)?.into_iter().collect()
 }
 
 /// A chart that was calculated once more, and what came of it.
@@ -178,7 +181,7 @@ pub fn repeat(charts: &[Chart], call: &Call, found: &mut [Evaluation], allowed: 
         let spoilers = sum::spoilers(found, allowed);
         for place in &spoilers {
             tried.entry(*place).or_insert_with(|| {
-                let (cut, rest) = sum::cut_and_rest(&found[*place]);
+                let (cut, rest) = sum::cut_and_rest([&found[*place]]);
                 Tried { fuller: None, all_eps: call.fuller.is_none(), more_digits: false, cut, rest }
             });
         }
@@ -217,7 +220,7 @@ pub fn repeat(charts: &[Chart], call: &Call, found: &mut [Evaluation], allowed: 
             let options = Options { integral_digits: digits, ..call.options.clone() };
             let again = group.iter().map(|i| tried[i].fuller.as_ref().unwrap_or(&charts[*i])).collect::<Vec<_>>();
             let counts = again.iter().map(|c| c.description().eps.len()).collect::<Vec<_>>();
-            let results = run(&again, call, &options, false)?;
+            let results = run(&again, call, &options, Refusal::EndsTheChart)?;
             for ((place, values_of_eps), better) in group.into_iter().zip(counts).zip(results) {
                 let before = &mut found[place];
                 let error_before = sum::largest_error(before);
@@ -226,7 +229,7 @@ pub fn repeat(charts: &[Chart], call: &Call, found: &mut [Evaluation], allowed: 
                     Ok(better) => {
                         let error = sum::largest_error(&better);
                         let state = tried.get_mut(&place).expect("entered above");
-                        (state.cut, state.rest) = sum::cut_and_rest(&better);
+                        (state.cut, state.rest) = sum::cut_and_rest([&better]);
                         // One that is not better leaves the result before, with its stated errors.
                         if error < error_before {
                             *before = better;
@@ -244,7 +247,7 @@ pub fn repeat(charts: &[Chart], call: &Call, found: &mut [Evaluation], allowed: 
 
 /// The same, but a refusal ends one chart only. For tests: a sum needs all charts.
 pub fn evaluate_each(charts: &[Chart], event: &Event, options: &Options, context: &RunContext) -> Result<Vec<Result<Evaluation>>> {
-    run(charts, &Call::new(event, options, context)?, options, false)
+    run(charts, &Call::new(event, options, context)?, options, Refusal::EndsTheChartAlsoForALine)
 }
 
 /// A job of a call, for a look at it before it runs.
@@ -313,8 +316,17 @@ fn used() -> (f64, f64) {
     (cpu, first("/proc/self/statm", 1).unwrap_or(0.0) * 4096.0 / (1u64 << 30) as f64)
 }
 
+/// What a refused chart does to the others, and whether the accuracy is asked of every line.
+#[derive(Clone, Copy, PartialEq)]
+enum Refusal {
+    EndsTheCall,
+    EndsTheChart,
+    /// [`Options::accuracy`] is asked of every line, as in [`Chart::evaluate`].
+    EndsTheChartAlsoForALine,
+}
+
 /// `options` stand in place of those of the call.
-fn run<C: Borrow<Chart> + Sync>(charts: &[C], call: &Call, options: &Options, stop: bool) -> Result<Vec<Result<Evaluation>>> {
+fn run<C: Borrow<Chart> + Sync>(charts: &[C], call: &Call, options: &Options, refusal: Refusal) -> Result<Vec<Result<Evaluation>>> {
     let begin = Instant::now();
     let Call { event, context, cache, .. } = call;
     let threads = options.threads.max(1);
@@ -334,16 +346,20 @@ fn run<C: Borrow<Chart> + Sync>(charts: &[C], call: &Call, options: &Options, st
         let (from, cpu) = (begin.elapsed().as_secs_f64(), if options.log { used().0 } else { 0.0 });
         let Some((number, node, key)) = transports.get(job) else {
             let chart = charts[job - transports.len()].borrow();
-            let found = if stop { chart.evaluate_open(event, &each, context, cache) } else { chart.evaluate_with(event, &each, context, cache) };
+            let found = if refusal == Refusal::EndsTheChartAlsoForALine {
+                chart.evaluate_with(event, &each, context, cache)
+            } else {
+                chart.evaluate_open(event, &each, context, cache)
+            };
             log(job, from, cpu, found.as_ref().err());
-            return if stop { found.map(|e| Some(Ok(e))) } else { Ok(Some(found)) };
+            return if refusal == Refusal::EndsTheCall { found.map(|e| Some(Ok(e))) } else { Ok(Some(found)) };
         };
         let ask = Carry { event, node, digits: options.integral_digits, check: options.check, threads: each.threads, context, cache };
         // The cache keeps a failure for the charts that need this transport.
         let carried = charts[*number].borrow().carry(key, &ask);
         log(job, from, cpu, carried.as_ref().err());
         match carried {
-            Err(error) if stop => Err(error),
+            Err(error) if refusal == Refusal::EndsTheCall => Err(error),
             _ => Ok(None),
         }
     });

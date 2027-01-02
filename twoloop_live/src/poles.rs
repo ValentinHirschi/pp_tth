@@ -6,8 +6,10 @@
 use crate::chart::{Channel, Evaluation, Kind};
 use crate::error::{Error, Result};
 use crate::kinematics::{Event, higgs_mass_squared};
+use crate::common::WORKING_BITS;
 use crate::laurent::ORDERS;
 use crate::sum::{Series, sum_by};
+use rug::{Complex, Float};
 use serde::Serialize;
 use std::collections::{BTreeMap, BTreeSet};
 use twoloop_scheme::{Form, Interference, LowerOrders, Row, Value};
@@ -62,8 +64,64 @@ fn lower_orders(channel: Channel, event: &Event) -> Result<LowerOrders> {
     LowerOrders::new(other, invariants, &higgs_mass_squared().to_string(), &event.top_mass.to_string()).map_err(failed)
 }
 
+/// `eps^-4` to `eps^-1` of every row.
+pub(crate) type Poles = BTreeMap<Row, [Complex; ORDERS - 1]>;
+
+/// The poles of the complete bare sum at the scale of the top mass with all working digits, in
+/// two ways: what the ways differ by is their error. For a sum at finite eps, where the highest
+/// pole is larger than `eps^0` by many orders. After KK's `few.rs`.
+pub(crate) fn in_full(channel: Channel, event: &Event) -> Result<[Poles; 2]> {
+    let text = event.invariants.clone().map(|x| x.to_string());
+    let invariants = [0, 1, 2, 3, 4].map(|i| text[i].as_str());
+    let other = match channel {
+        Channel::Gluons => twoloop_scheme::Channel::Gg,
+        Channel::Quarks => twoloop_scheme::Channel::Qqbar,
+    };
+    let (higgs, top) = (higgs_mass_squared().to_string(), event.top_mass.to_string());
+    let number = |x: &String| -> Result<Float> {
+        let parsed = Float::parse(x).map_err(|_| Error::Internal(format!("{x:?} is no number")))?;
+        Ok(Float::with_val(WORKING_BITS, parsed))
+    };
+    let read = |found: LowerOrders| -> Result<Poles> {
+        let rows = found.bare_poles_in_full().into_iter().map(|(row, orders)| {
+            let mut out = [(); ORDERS - 1].map(|()| Complex::new(WORKING_BITS));
+            for (x, [re, im]) in out.iter_mut().zip(&orders) {
+                *x = Complex::with_val(WORKING_BITS, (number(re)?, number(im)?));
+            }
+            Ok((row, out))
+        });
+        rows.collect()
+    };
+    Ok([
+        read(LowerOrders::new(other, invariants, &higgs, &top).map_err(failed)?)?,
+        read(LowerOrders::second_way(other, invariants, &higgs, &top).map_err(failed)?)?,
+    ])
+}
+
+/// [`in_full`] as text, 60 digits: `[n_l, n_h, power of N, colour order, [[re, im]; 4]]`.
+pub fn text_in_full(channel: Channel, event: &Event) -> Result<[Vec<serde_json::Value>; 2]> {
+    let digits = |x: &Float| x.to_string_radix(10, Some(60));
+    let rows = |p: Poles| {
+        let row = |(r, v): (&Row, &[Complex; ORDERS - 1])| {
+            serde_json::json!([r.n_l, r.n_h, r.power_of_n, r.born_order, v.iter().map(|z| [digits(z.real()), digits(z.imag())]).collect::<Vec<_>>()])
+        };
+        p.iter().map(row).collect()
+    };
+    Ok(in_full(channel, event)?.map(rows))
+}
+
 fn failed(error: twoloop_scheme::Error) -> Error {
     Error::Internal(format!("twoloop_scheme: {error}"))
+}
+
+/// The part of the errors of [`finite`] that comes from the end of the series in eps, at `N = 3`,
+/// by powers of `n_l`.
+pub(crate) fn cut(channel: Channel, evaluations: &[Evaluation]) -> Result<BTreeMap<u8, f64>> {
+    let mut out = BTreeMap::new();
+    for ((n_l, _, power_of_n, _), sum) in rows(channel, evaluations)? {
+        *out.entry(n_l).or_insert(0.0) += 3f64.powi(power_of_n) * sum.cut[ORDERS - 1];
+    }
+    Ok(out)
 }
 
 /// The finite remainder of the sums at the scale of the top mass: all counterterms added, the

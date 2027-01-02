@@ -265,6 +265,11 @@ impl Node {
         self.digest.clone()
     }
 
+    /// Version 2: every different integral once.
+    pub(crate) fn is_once(&self) -> bool {
+        self.once.is_some()
+    }
+
     /// The block of a system at a placement and set of eps, if the node has it.
     pub fn find(&self, system: &str, placement: Placement, eps: &str) -> Option<&Entry> {
         self.head.ways.iter().find(|w| w.system == system && w.placement == placement && w.eps == eps)

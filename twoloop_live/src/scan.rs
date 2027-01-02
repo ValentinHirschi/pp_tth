@@ -129,8 +129,8 @@ pub struct Prepared {
 /// them there and carries the rest. One cache serves all events, lines or not.
 ///
 /// With [`Options::second_start`] every event has a second way of its own that does not use the
-/// line. Without it, `evaluate_with` needs [`Options::unguarded`], for RustFlow does not test the
-/// growth of errors before the end of a way.
+/// line. Without it the results are not guarded, for RustFlow does not test the growth of errors
+/// before the end of a way.
 pub fn prepare(charts: &[Chart], events: &[Event], options: &Options, context: &RunContext, cache: &TransportCache) -> Result<Prepared> {
     let chords = common_lines(events, 3);
     let threads = options.threads.max(1);
