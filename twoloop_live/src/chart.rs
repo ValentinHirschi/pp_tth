@@ -11,7 +11,7 @@ use crate::coefficients::{CoefficientSource, Coefficients, LANES, Recorded};
 use crate::common::{WORKING_BITS, distance, fraction, modulus, parallel, read, thread_seconds};
 use crate::equations::Index;
 use crate::error::{Error, Result};
-use crate::integrals::{Along, Carry, ChartIntegrals, IntegralSource, Integrals, NodeValues, Transport, TransportReport, MISSING};
+use crate::integrals::{guard, Along, Carry, ChartIntegrals, IntegralSource, Integrals, NodeValues, Transport, TransportReport, MISSING};
 use crate::kinematics::{Event, Placement};
 use crate::laurent::{Fits, ORDERS};
 use crate::needs;
@@ -216,6 +216,7 @@ impl FolderIntegrals {
             target: ask.event.placed(self.description.placement),
             eps: self.description.eps.clone(),
             digits: needs::digits(&self.description.name, ask.digits),
+            guard: guard(&[]),
             check: ask.check,
             functions: self.description.masters.len(),
         }

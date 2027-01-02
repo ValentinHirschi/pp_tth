@@ -11,7 +11,7 @@ use crate::common::{fraction, parallel};
 use crate::equations::{Family, Index, sector};
 use crate::error::{Error, Result};
 use crate::grid::{self, Limits, NEAREST, Starts};
-use crate::integrals::{Along, Carry, ChartIntegrals, IntegralSource, Integrals, MISSING, NodeValues, Transport, TransportReport};
+use crate::integrals::{guard, Along, Carry, ChartIntegrals, IntegralSource, Integrals, MISSING, NodeValues, Transport, TransportReport};
 use crate::kinematics::{Event, Placement, higgs_mass_squared};
 use crate::loops::Factors;
 use crate::needs;
@@ -26,6 +26,7 @@ use std::path::{Path, PathBuf};
 use std::sync::{Arc, Mutex, OnceLock};
 use twoloop_data::charts::{self, Charts, Reductions};
 use twoloop_data::node::{Entry, LANES, Node};
+use twoloop_data::verdicts::{Chains, Link, Word};
 use twoloop_data::{place, system};
 
 /// Part of the name of every record: changes when the equations are written in another way.
@@ -68,6 +69,7 @@ pub(crate) struct Shared {
     /// Values of eps by the name of the set.
     pub(crate) eps: BTreeMap<String, Vec<String>>,
     pub(crate) nodes: Vec<Node>,
+    chains: Chains,
     starts: Starts,
     systems: Mutex<HashMap<String, Slot>>,
     /// Digests of the equations by the name of the system.
@@ -89,7 +91,7 @@ impl Library {
         if fraction(&list.mh2_over_mt2)? != higgs_mass_squared() {
             return Err(Error::Data("the data belong to another ratio of the masses".into()));
         }
-        let mut nodes: Vec<Node> = vec![];
+        let (mut nodes, mut chains): (Vec<Node>, Chains) = Default::default();
         for path in twoloop_data::install::nodes(directory) {
             let node = Node::open(&path)?;
             if fraction(&node.head.mh2_over_mt2)? != higgs_mass_squared() {
@@ -98,10 +100,11 @@ impl Library {
             if nodes.iter().any(|n| n.head.name == node.head.name) {
                 return Err(Error::Data(format!("{}: a second point with the name {}", path.display(), node.head.name)));
             }
+            chains.read(&node, &path);
             nodes.push(node);
         }
         let starts = Starts::new(&nodes)?;
-        let shared = Shared { directory: directory.into(), records: records.into(), eps: list.eps, nodes, starts, systems: Mutex::default(), digests: Mutex::default() };
+        let shared = Shared { directory: directory.into(), records: records.into(), eps: list.eps, nodes, chains, starts, systems: Mutex::default(), digests: Mutex::default() };
         Ok(Self { shared: Arc::new(shared), charts: list.charts })
     }
 
@@ -398,6 +401,16 @@ impl Shared {
         Ok(digest)
     }
 
+    /// The ways on which a block came to its node, the last one first.
+    pub(crate) fn ways(&self, node: &Node, entry: &Entry) -> Vec<Link> {
+        self.chains.of(&self.nodes, node, entry)
+    }
+
+    /// The integrals of a block with what is known of its ways.
+    fn values(&self, node: &Node, entry: &Entry, masters: &[Index]) -> Result<NodeValues> {
+        stored_values(node, entry, masters, self.ways(node, entry))
+    }
+
     fn node(&self, name: &str) -> Result<&Node> {
         let found = self.nodes.iter().find(|n| n.head.name == name);
         found.ok_or_else(|| Error::Data(format!("no stored point {name:?}")))
@@ -447,6 +460,7 @@ impl StoredIntegrals {
             target,
             eps: eps.clone(),
             digits,
+            guard: guard(&self.shared.ways(node, entry)),
             check: ask.check,
             functions: entry.masters,
         };
@@ -466,7 +480,7 @@ impl StoredIntegrals {
                 return standing(&stored_values(node, entry, &masters)?);
             }
             let system = self.shared.system(&way.system)?;
-            let values = stored_values(node, entry, &system.family.masters)?;
+            let values = self.shared.values(node, entry, &system.family.masters)?;
             let eps = eps.iter().map(|e| fraction(e)).collect::<Result<Vec<_>>>()?;
             system.transport.carry(&values, &target, &eps, digits, ask.check, threads, ask.context)
         })
@@ -479,7 +493,7 @@ pub(crate) fn standing_at(node: &Node, entry: &Entry) -> Result<[Rational; 5]> {
     Ok([a?, b?, c?, d?, e?])
 }
 
-fn stored_values(node: &Node, entry: &Entry, masters: &[Index]) -> Result<NodeValues> {
+fn stored_values(node: &Node, entry: &Entry, masters: &[Index], ways: Vec<Link>) -> Result<NodeValues> {
     let stored = node.values(entry, masters)?;
     let text = |[re, im]: &[twoloop_data::node::Number; 2]| [re.to_hexadecimal(), im.to_hexadecimal()];
     Ok(NodeValues {
@@ -487,6 +501,7 @@ fn stored_values(node: &Node, entry: &Entry, masters: &[Index]) -> Result<NodeVa
         invariants: entry.placement.order().map(|i| node.head.invariants[i].clone()),
         values: stored.numbers.iter().map(|m| m.iter().map(text).collect()).collect(),
         relative_errors: stored.relative_errors.iter().map(|m| m.iter().map(|e| f64::from(*e)).collect()).collect(),
+        ways,
     })
 }
 
@@ -513,7 +528,10 @@ fn standing(node: &NodeValues) -> Result<Integrals> {
         inherited_error: worst,
         close_poles: "nothing carried".into(),
         error_growth: "nothing carried".into(),
-        guarded: true,
+        way: Word::OwnFlow,
+        start_ways: node.ways.clone(),
+        start_guarded: node.is_good(),
+        guarded: node.is_good(),
         saved: false,
     };
     Ok(Integrals { values, errors, report })
@@ -552,7 +570,7 @@ impl StoredIntegrals {
             line.context.cancellation.check()?;
             let system = self.shared.system(&first.system)?;
             let eps = first.eps.iter().map(|e| fraction(e)).collect::<Result<Vec<_>>>()?;
-            let stored = stored_values(node, entry, &system.family.masters)?;
+            let stored = self.shared.values(node, entry, &system.family.masters)?;
             let carry = |digits| system.transport.carry(&stored, &first.target, &eps, digits, line.check, line.threads, line.context);
             let others: Vec<usize> = (0..=last).filter(|place| *place != near && single[*place] > 0).collect();
             let across = || {

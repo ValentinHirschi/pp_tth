@@ -17,6 +17,7 @@ use rustflow::linear_source::SystemSource;
 use serde::{Deserialize, Serialize};
 use std::collections::HashMap;
 use std::time::Instant;
+use twoloop_data::verdicts::{Link, Word, worst};
 
 /// The master integrals of one chart at a stored event, `node-NAME.json.gz`. A node of the
 /// grid is the same event for all charts.
@@ -29,6 +30,28 @@ pub struct NodeValues {
     pub values: Vec<Vec<[String; 2]>>,
     /// `relative_errors[master][eps]`, estimates.
     pub relative_errors: Vec<Vec<f64>>,
+    /// The ways on which the values came here, the last one first; empty: nothing is known.
+    #[serde(default)]
+    pub ways: Vec<Link>,
+}
+
+impl NodeValues {
+    /// Every way on which the values came here was tested and is good.
+    pub fn is_good(&self) -> bool {
+        worst(&self.ways).is_good()
+    }
+}
+
+/// Number of the test of a way in [`Transport::carry`]; to be changed with the test.
+const WAY_TEST: &str = "1";
+
+/// [`TransportKey::guard`] for values that came on `ways`.
+pub(crate) fn guard(ways: &[Link]) -> String {
+    let mut text = WAY_TEST.to_owned();
+    for Link { from, to, word } in ways {
+        text += &format!("\n{from:?} {to:?} {word}");
+    }
+    blake3::hash(text.as_bytes()).to_hex()[..16].to_owned()
 }
 
 /// What a transport reports.
@@ -49,7 +72,14 @@ pub struct TransportReport {
     pub close_poles: String,
     /// Whether it tested how errors grow between its points.
     pub error_growth: String,
-    /// Both tests were made and passed. If not, this transport alone is no result.
+    /// The word of this transport alone.
+    pub way: Word,
+    /// The ways before it, on which the stored values came to the start, the last one first.
+    pub start_ways: Vec<Link>,
+    /// All of these are good.
+    pub start_guarded: bool,
+    /// Both tests were made and passed, and `start_guarded`. If not, this transport alone is no
+    /// result.
     pub guarded: bool,
     /// Read from a folder of finished transports ([`Saved`](crate::saved::Saved)); the times are
     /// those of the run that made it.
@@ -65,6 +95,13 @@ pub struct Integrals {
 }
 
 impl Integrals {
+    /// All ways on which these values came to `event`, the last one first.
+    pub fn ways(&self, event: &str) -> Vec<Link> {
+        let own = Link { from: Some(self.report.start.clone()), to: event.to_owned(), word: self.report.way };
+        let own = (self.report.steps > 0).then_some(own);
+        own.into_iter().chain(self.report.start_ways.iter().cloned()).collect()
+    }
+
     /// The same numbers as the start of another transport. `invariants` as the system sees them.
     pub fn as_start(&self, event: &str, invariants: &[Rational; 5]) -> NodeValues {
         let text = |x: &rug::Float| x.to_string_radix(16, None);
@@ -77,6 +114,7 @@ impl Integrals {
             invariants: invariants.each_ref().map(ToString::to_string),
             values: self.values.iter().map(|m| m.iter().map(|z| [text(z.real()), text(z.imag())]).collect()).collect(),
             relative_errors: self.values.iter().zip(&self.errors).map(|(m, e)| m.iter().zip(e).map(relative).collect()).collect(),
+            ways: self.ways(event),
         }
     }
 }
@@ -268,6 +306,8 @@ impl Transport {
             Some(Shortfall::Samples | Shortfall::Points) if !check && own <= 10f64.powi(-(digits as i32) / 2) => {}
             Some(why) => return refuse(&format!("misses {digits} digits ({why:?})")),
         }
+        let tested = matches!(report.close_poles, ClosePoles::Tested | ClosePoles::Resolved)
+            && matches!(report.error_growth, ErrorGrowth::Tested);
         let summary = TransportReport {
             start: name.clone(),
             seconds: 0.0,
@@ -279,8 +319,10 @@ impl Transport {
             inherited_error: largest(&report.inherited),
             close_poles: format!("{:?}", report.close_poles),
             error_growth: format!("{:?}", report.error_growth),
-            guarded: matches!(report.close_poles, ClosePoles::Tested | ClosePoles::Resolved)
-                && matches!(report.error_growth, ErrorGrowth::Tested),
+            way: if tested { Word::Clear } else { Word::NotTested },
+            start_ways: stored.ways.clone(),
+            start_guarded: stored.is_good(),
+            guarded: tested && stored.is_good(),
             saved: false,
         };
         let summary = TransportReport { seconds: begin.elapsed().as_secs_f64(), cpu_seconds: thread_seconds() - cpu, ..summary };
@@ -292,10 +334,51 @@ impl Transport {
             let mut report = summary.clone();
             if *place != 1 {
                 report.guarded = false;
+                report.way = Word::NotTested;
                 report.error_growth = "tested at the end of the way only".into();
             }
             Ok(Integrals { values: values.collect(), errors: errors.collect(), report })
         };
         places.iter().map(result).collect()
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn a_result_carries_all_ways_before_it() {
+        let link = |from: Option<&str>, to: &str, word| Link { from: from.map(String::from), to: to.into(), word };
+        let report = |way: Word, before: Vec<Link>| TransportReport {
+            start: "T2".into(),
+            seconds: 0.0,
+            cpu_seconds: 0.0,
+            samples: 1,
+            cells: 1,
+            steps: 1,
+            own_error: 0.0,
+            inherited_error: 0.0,
+            close_poles: String::new(),
+            error_growth: String::new(),
+            way,
+            start_guarded: worst(&before).is_good(),
+            guarded: way.is_good() && worst(&before).is_good(),
+            start_ways: before,
+            saved: false,
+        };
+        let place = [1, 2, 3, 4, 5].map(Rational::from);
+        let start = |way, before| Integrals { values: vec![], errors: vec![], report: report(way, before) }.as_start("X", &place);
+        let own = link(None, "T2", Word::OwnFlow);
+        let next = start(Word::Clear, vec![own.clone()]);
+        assert_eq!(next.ways, [link(Some("T2"), "X", Word::Clear), own.clone()]);
+        assert!(next.is_good());
+        // A bad way is not forgotten behind a good one, and no history is no good one.
+        assert!(!start(Word::NotTested, vec![own]).is_good());
+        assert!(!start(Word::Clear, vec![link(Some("P"), "T2", Word::Crossed)]).is_good());
+        assert!(!NodeValues { ways: vec![], ..next.clone() }.is_good());
+        // The key of a saved transport changes with a word.
+        let other = start(Word::Clear, vec![link(None, "T2", Word::NotTested)]);
+        assert_ne!(guard(&next.ways), guard(&other.ways));
     }
 }
