@@ -232,36 +232,41 @@ fn a_run_leaves_a_node_that_the_next_run_starts_from() {
     std::fs::remove_dir_all(&data).unwrap();
 }
 
-/// Words for all blocks of a node: compared with an own flow there, or on a way from one at P500.
-fn words(data: &Path, name: &str, from_p500: bool) {
-    let path = data.join("nodes").join(format!("{name}.node"));
-    let node = Node::open(&path).unwrap();
+/// Words for all blocks of a node: compared with an own flow there, or on converged ways from the
+/// node that the block names, or from an own flow at P500 if it names none.
+fn words(data: &Path, name: &str, own_flow: bool) {
+    let path = |name: &str| data.join("nodes").join(format!("{name}.node"));
+    let open = |name: &str| Node::open(&path(name)).unwrap();
+    let node = open(name);
     let convergence = Convergence { cells: 1, samples: 50, own_error: 1e-30, pair: None };
     let piece = Segment { from: "0".into(), to: "1".into(), answer: Word::Converged, nearest: None, surfaces: String::new(), crossed: vec![], convergence: Some(convergence) };
-    let way = |entry: &Entry| Way {
-        system: entry.system.clone(),
-        placement: entry.placement,
-        eps: entry.eps.clone(),
-        functions: entry.functions.clone(),
-        values: entry.blake3.clone(),
-        from: None,
-        start: None,
-        start_values: None,
-        segments: if from_p500 { vec![piece.clone()] } else { vec![] },
-        origin: from_p500.then(|| "P500".into()),
-        own_flow: (!from_p500).then(|| Compared { difference: 0.0, reason: "for a test".into() }),
+    let way = |entry: &Entry| {
+        let start = entry.from.as_ref().filter(|_| !own_flow).map(|from| open(from));
+        Way {
+            system: entry.system.clone(),
+            placement: entry.placement,
+            eps: entry.eps.clone(),
+            functions: entry.functions.clone(),
+            values: entry.blake3.clone(),
+            from: start.as_ref().map(|n| n.head.name.clone()),
+            start: start.as_ref().map(|n| n.head.invariants.clone()),
+            start_values: start.as_ref().and_then(|n| Some(n.find(&entry.system, entry.placement, &entry.eps)?.blake3.clone())),
+            segments: if own_flow { vec![] } else { vec![piece.clone()] },
+            origin: (!own_flow && start.is_none()).then(|| "P500".into()),
+            own_flow: own_flow.then(|| Compared { difference: 0.0, reason: "for a test".into() }),
+        }
     };
     let ways = node.head.ways.iter().map(way).collect();
     let all = Verdicts { format: verdicts::FORMAT.into(), node: node.head.name.clone(), invariants: node.head.invariants.clone(), ways };
-    std::fs::write(verdicts::path(&path), serde_json::to_vec(&all).unwrap()).unwrap();
+    std::fs::write(verdicts::path(&path(name)), serde_json::to_vec(&all).unwrap()).unwrap();
 }
 
 #[test]
 #[ignore = "needs data"]
 fn a_strict_request_wants_two_starts_of_different_origin() {
     let (data, context) = (copy_of_data(), RunContext::default());
-    words(&data, "N600", false);
-    words(&data, "T2", true);
+    words(&data, "N600", true);
+    words(&data, "T2", false);
     let library = library(&data);
     let new = event(["137/10", "-31/10", "-43/10", "-21/5", "-33/10"]);
     let strict = |start: &str, second| Options { require_guarded: true, ..options(Some(start), second) };
@@ -285,7 +290,7 @@ fn a_strict_request_wants_two_starts_of_different_origin() {
         assert!(chart.evaluate(&n600(), &strict("N600", None), &context).unwrap().guarded);
     }
     // Both from P500: the two starts agree, and that is not enough.
-    words(&data, "N600", true);
+    words(&data, "N600", false);
     let library = self::library(&data);
     let chart = library.chart(CHARTS[0].0, CHARTS[0].1).unwrap();
     let found = chart.evaluate(&new, &options(Some("N600"), Some("T2")), &context).unwrap();
