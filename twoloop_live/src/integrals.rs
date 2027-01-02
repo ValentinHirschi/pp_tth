@@ -207,8 +207,8 @@ impl Transport {
                 boundary.errors[lane][function] = size * stored.relative_errors[place][lane];
             }
         }
-        let choice = CollocationOptions {
-            digits: digits,
+        let mut choice = CollocationOptions {
+            digits,
             // As many as fit into 192 bits, three words of 64: no restart with longer numbers.
             guard_digits: 54u32.saturating_sub(digits).max(16),
             max_points: 400,
@@ -216,8 +216,20 @@ impl Transport {
             threads,
             ..Default::default()
         };
-        let plan = plan(&self.record, &boundary, &point(target), &choice)?;
-        let carried = transport(&self.record, &boundary, &plan, context)?;
+        let (mut spent, mut again) = (0, false);
+        let carried = loop {
+            let plan = plan(&self.record, &boundary, &point(target), &choice)?;
+            let carried = transport(&self.record, &boundary, &plan, context)?;
+            spent += carried.report.samples;
+            if again || carried.report.shortfall != Some(Shortfall::Samples) {
+                break carried;
+            }
+            // Errors of the start values above the goal end the search for more points early, and
+            // the test points then find a defect that is larger still. Once more with the reserve
+            // that RustFlow found to be needed, and three digits for its unevenness.
+            choice.reserve_digits = choice.reserve_digits.max(carried.report.reserve_digits.ceil() as u32) + 3;
+            again = true;
+        };
         let report = &carried.report;
         match &report.shortfall {
             // Only one shortfall is named, and it can hide another. Errors of the start values
@@ -234,7 +246,7 @@ impl Transport {
         let summary = TransportReport {
             start: name.clone(),
             seconds: 0.0,
-            samples: report.samples,
+            samples: spent,
             cells: report.cells,
             steps: 1,
             own_error: own,

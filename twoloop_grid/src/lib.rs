@@ -16,7 +16,7 @@ mod node;
 mod walls;
 
 pub use error::{Error, Result};
-pub use grid::{Goal, Grid, GrowthRule, Kept, Start, Wanted};
+pub use grid::{Goal, Grid, GrowthRule, Kept, Start, Wanted, second};
 pub use node::{point, read_head, verify};
 pub use twoloop_data::charts::Placement;
 pub use walls::{Line, Walls, placed};

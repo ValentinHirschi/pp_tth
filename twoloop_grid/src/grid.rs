@@ -40,10 +40,14 @@ pub struct Start {
     pub placement: Placement,
     /// The blocks that hold the values of eps asked for, by the names of their sets.
     pub sets: Vec<String>,
+    /// The invariants of the block as the system sees them.
+    pub from: [f64; 5],
     /// Digits for each sample, see [`Walls::rate`].
     pub rate: f64,
     /// Forecast of the samples: those of the first round, a lower bound.
     pub samples: usize,
+    /// The node stands at the target itself, up to the rounding of doubles.
+    pub there: bool,
     /// Of the block that was carried most often.
     pub hops: u32,
     /// Of the worst block.
@@ -165,7 +169,7 @@ impl Grid {
     }
 
     /// The starts for a system at `target`, the invariants **as the system sees them**, the
-    /// cheapest first. Nodes behind a threshold are left out. Every image of a node counts: one
+    /// cheapest first, a node at the target itself before all. Nodes behind a threshold are left out. Every image of a node counts: one
     /// node stands at up to four points. At equal cost fewer hops, then more digits go first.
     ///
     /// A node with other masses, another list of masters or other values of eps is no start.
@@ -178,7 +182,9 @@ impl Grid {
             for placement in Placement::ALL {
                 let blocks = node.blocks(want, placement);
                 let Some(hops) = blocks.iter().map(|w| w.hops).max() else { continue };
-                let Some(rate) = walls.rate(&placed(&node.point, placement), target) else { continue };
+                let from = placed(&node.point, placement);
+                let Some(rate) = walls.rate(&from, target) else { continue };
+                let same = |(a, b): (&f64, &f64)| (a - b).abs() <= 4.0 * f64::EPSILON * b.abs();
                 starts.push(Start {
                     node: node.head.name.clone(),
                     path: node.path.clone(),
@@ -186,20 +192,33 @@ impl Grid {
                     sets: blocks.iter().map(|w| w.eps.clone()).collect(),
                     rate,
                     samples: goal.samples(rate),
+                    from,
+                    there: from.iter().zip(target).all(same),
                     hops,
                     digits: blocks.iter().map(|w| w.digits).fold(f64::INFINITY, f64::min),
                 });
             }
         }
+        // No way at all is cheaper than the shortest one, though both have the same forecast.
         starts.sort_by(|a, b| {
-            (a.samples, a.hops)
-                .cmp(&(b.samples, b.hops))
+            (!a.there, a.samples, a.hops)
+                .cmp(&(!b.there, b.samples, b.hops))
                 .then(b.digits.total_cmp(&a.digits))
                 .then(b.rate.total_cmp(&a.rate))
                 .then_with(|| a.node.cmp(&b.node))
         });
         starts
     }
+}
+
+/// Two points between which a transport gains more digits a sample than this are almost the same.
+const ALIKE: f64 = 2.0;
+
+/// The best start for a second way that tests the first one, `starts[0]`: from another node, and
+/// not from one that stands almost at the same point, for then both ways pass the same poles.
+pub fn second<'a>(starts: &'a [Start], walls: &Walls) -> Option<&'a Start> {
+    let (first, others) = starts.split_first()?;
+    others.iter().find(|s| s.node != first.node && walls.rate(&first.from, &s.from).is_none_or(|rate| rate < ALIKE))
 }
 
 /// The integrals that are needed.

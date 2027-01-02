@@ -109,48 +109,79 @@ fn two_nodes_agree_at_a_new_event() {
     }
 }
 
+/// Five events on a line and another one between them in the list.
+fn scan() -> Vec<Event> {
+    let mut events = rotations(&event(["127/10", "-3", "-4", "-21/5", "-29/10"]), &[-0.9, -0.4, 0.0, 0.5, 0.9]).unwrap();
+    events.insert(2, event(["13", "-31/10", "-7/2", "-4", "-3"]));
+    events
+}
+
+/// Lines for a chart, then every event. Gives the results and the number of transports.
+fn scanned(chart: &[Chart], events: &[Event], options: &Options) -> (Vec<Evaluation>, usize, usize) {
+    let (context, cache, begin) = (RunContext::default(), TransportCache::default(), Instant::now());
+    let found = prepare(chart, events, options, &context, &cache).unwrap();
+    println!("{} samples saved by forecast, {:.1} s for the line", found.saved_samples, begin.elapsed().as_secs_f64());
+    assert_eq!(found.chords.iter().map(|c| c.places.len()).collect::<Vec<_>>(), [5]);
+    assert!(found.saved_samples > 0);
+    let made = cache.len();
+    let results: Vec<Evaluation> = events.iter().map(|e| chart[0].evaluate_with(e, options, &context, &cache).unwrap()).collect();
+    println!("{:.1} s in all", begin.elapsed().as_secs_f64());
+    let from_line = |r: &&Evaluation| r.transports[0].start.ends_with("line");
+    assert!(!from_line(&&results[2]), "the single event is on no line");
+    assert_eq!(results.iter().filter(from_line).count(), 4, "all but the end at which the line begins");
+    (results, made, cache.len() - made)
+}
+
+fn a_line_agrees_with_single_ways(chart: usize) {
+    let (events, chart) = (scan(), &charts()[chart..=chart]);
+    let options = options(None, None);
+    let (results, made, added) = scanned(chart, &events, &options);
+    assert_eq!(added * 5, made, "nothing was carried twice: only the single event was added");
+    for (event, result) in events.iter().zip(&results) {
+        let single = chart[0].evaluate(event, &options, &RunContext::default()).unwrap();
+        let samples: usize = single.transports.iter().map(|t| t.samples).sum();
+        println!("{}: from {}, apart {:.1e}, single way {samples} samples, {:.1} s", result.chart, result.transports[0].start, compare(result, &single), single.seconds_total);
+    }
+}
+
 #[test]
 #[ignore = "needs data"]
-fn events_on_a_line_share_their_transports() {
-    let context = RunContext::default();
-    let charts = charts();
-    let mut events = rotations(&event(["127/10", "-3", "-4", "-41/10", "-31/10"]), &[-0.9, -0.4, 0.0, 0.5, 0.9]).unwrap();
-    events.insert(2, event(["13", "-3", "-7/2", "-4", "-3"]));
-    for second in [None, Some(NEXT_NEAREST)] {
-        let options = options(None, second);
-        let cache = TransportCache::default();
-        let begin = Instant::now();
-        let found = prepare(&charts, &events, &options, &context, &cache).unwrap();
-        println!("{} samples saved by forecast, {:.1} s for the lines", found.saved_samples, begin.elapsed().as_secs_f64());
-        assert_eq!(found.chords.len(), 1);
-        assert_eq!(found.chords[0].places.len(), 5);
-        assert!(found.saved_samples > 0);
-        let made = cache.len();
-        let mut from_line = 0;
-        for (number, event) in events.iter().enumerate() {
-            for chart in &charts {
-                let result = chart.evaluate_with(event, &options, &context, &cache).unwrap();
-                let single = chart.evaluate(event, &self::options(None, None), &context).unwrap();
-                let samples = |r: &Evaluation| r.transports.iter().map(|t| t.samples).sum::<usize>();
-                println!("event {number}, {}: from {}, apart {:.1e}, single way {} samples", result.chart, result.transports[0].start, compare(&result, &single), samples(&single));
-                from_line += usize::from(result.transports[0].start.ends_with("line"));
-                assert!(number != 2 || !result.transports[0].start.ends_with("line"), "the single event is on no line");
-            }
-        }
-        assert_eq!(from_line, 4 * charts.len(), "all but the end at which the line begins");
-        if second.is_none() {
-            // Nothing was carried twice: only the single event was added.
-            let added = cache.len() - made;
-            assert!(added * 5 == made, "{made} results from lines, {added} more");
-        }
+fn a_line_agrees_with_single_ways_gluons() {
+    a_line_agrees_with_single_ways(0);
+}
+
+#[test]
+#[ignore = "needs data"]
+fn a_line_agrees_with_single_ways_quarks() {
+    a_line_agrees_with_single_ways(1);
+}
+
+/// `evaluate_with` compares every event of the line with a way of its own.
+fn a_line_passes_the_second_start(chart: usize) {
+    let (results, ..) = scanned(&charts()[chart..=chart], &scan(), &options(None, Some(NEXT_NEAREST)));
+    for result in &results {
+        assert!(result.guarded);
+        say(result);
     }
+}
+
+#[test]
+#[ignore = "needs data"]
+fn a_line_passes_the_second_start_gluons() {
+    a_line_passes_the_second_start(0);
+}
+
+#[test]
+#[ignore = "needs data"]
+fn a_line_passes_the_second_start_quarks() {
+    a_line_passes_the_second_start(1);
 }
 
 #[test]
 #[ignore = "needs data"]
 fn a_run_leaves_a_node_that_the_next_run_starts_from() {
     let data = copy_of_data();
-    let new = event(["137/10", "-31/10", "-43/10", "-21/5", "-33/10"]);
+    let new = event(["15", "-33/10", "-26/5", "-51/10", "-39/10"]);
     let context = RunContext::default();
     let (library, rule) = (library(&data), GrowthRule::default());
     let (channel, name) = CHARTS[0];
@@ -158,25 +189,46 @@ fn a_run_leaves_a_node_that_the_next_run_starts_from() {
 
     let untested = TransportCache::default();
     chart.evaluate_with(&new, &options(None, None), &context, &untested).unwrap();
-    let growth = library.keep("E641", &new, &untested, &rule).unwrap();
+    let growth = library.keep("E671", &new, &untested, &rule).unwrap();
     assert!(growth.file.is_none() && growth.untested > 0, "one way without a guard makes no node: {growth:?}");
 
     let cache = TransportCache::default();
     let first = chart.evaluate_with(&new, &options(None, Some(NEXT_NEAREST)), &context, &cache).unwrap();
-    let growth = library.keep("E641", &new, &cache, &rule).unwrap();
+    let growth = library.keep("E671", &new, &cache, &rule).unwrap();
+    assert_eq!((growth.blocks, growth.near_already), (0, cache.len() / 2), "N600 is at the floor for this small system");
+    let rule = GrowthRule { least_gain: 0, ..rule };
+    let growth = library.keep("E671", &new, &cache, &rule).unwrap();
     println!("{growth:?}");
     assert_eq!((growth.blocks, growth.untested), (cache.len() / 2, 0));
-    assert!(library.keep("E641", &new, &cache, &rule).is_err(), "no node is replaced");
-    assert_eq!(twoloop_grid::verify(growth.file.as_ref().unwrap()).unwrap().name, "E641");
+    assert!(library.keep("E671", &new, &cache, &rule).is_err(), "no node is replaced");
+    assert_eq!(twoloop_grid::verify(growth.file.as_ref().unwrap()).unwrap().name, "E671");
 
     let library = self::library(&data);
     let chart = library.chart(channel, name).unwrap();
     let again = chart.evaluate(&new, &options(None, None), &context).unwrap();
-    assert!(again.transports.iter().all(|t| t.samples == 0 && t.start.starts_with("E641 ")), "{:?}", again.transports);
+    assert!(again.transports.iter().all(|t| t.samples == 0 && t.start.starts_with("E671 ")), "{:?}", again.transports);
     println!("the node itself: apart {:.1e}", compare(&first, &again));
-    let near = event(["136/10", "-31/10", "-42/10", "-21/5", "-33/10"]);
+    let near = event(["149/10", "-33/10", "-257/50", "-51/10", "-39/10"]);
     let result = chart.evaluate(&near, &options(None, Some(NEXT_NEAREST)), &context).unwrap();
     say(&result);
-    assert!(result.transports[0].start.starts_with("E641 "));
+    // At equal cost N600 goes first, for it was carried fewer times.
+    assert!(result.transports.iter().any(|t| t.start.starts_with("E671 ")));
     std::fs::remove_dir_all(&data).unwrap();
+}
+
+#[test]
+#[ignore = "needs data"]
+fn a_line_that_cannot_be_carried_leaves_its_events_alone() {
+    // Top and antitop have the same energy: the equations have a pole on the whole line.
+    let events = rotations(&event(["127/10", "-3", "-4", "-41/10", "-31/10"]), &[-0.5, 0.0, 0.5]).unwrap();
+    let (context, cache, options) = (RunContext::default(), TransportCache::default(), options(None, None));
+    let charts = &charts()[1..];
+    match prepare(charts, &events, &options, &context, &cache) {
+        Ok(found) => assert_eq!(found.saved_samples, 0),
+        Err(error) => println!("{error}"),
+    }
+    for event in &events {
+        let error = charts[0].evaluate_with(event, &options, &context, &cache).unwrap_err();
+        println!("{error}");
+    }
 }

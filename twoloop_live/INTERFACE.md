@@ -69,9 +69,13 @@ for event in &events { for chart in &charts { chart.evaluate_with(event, &option
 ```
 The solution of a transport is known at every place of its line. `scan::prepare` finds the events of a list that lie exactly on a straight line in the invariants (three or more), carries every way to one end of the line and then once across, where the forecast says that this is cheaper, and leaves the results in the cache under the keys that `evaluate_with` looks for. Events on no line are carried as always. `scan::rotations(&event, &cosines)` makes such events: the top pair turns about the direction of the Higgs, all energies stay. Invariants that were rounded one by one, as by `Event::from_momenta`, lie on no common line.
 
+If a line cannot be carried, each of its events goes its own way. An event where top and antitop have the same energy lies on a pole of the equations of some charts, and with it the whole line of its rotations; the call refuses there (seen for `M50201ed2d8-FamBeam`). Move such a scan a little.
+
 Results before the end of a line are not `guarded`, because RustFlow tests the growth of errors at the end only. `Options::second_start` gives every event a second way of its own, which does not use the line.
 
 ## Poles close to the way
+If the test points of a way find a defect above the goal (RustFlow: `Shortfall::Samples`), the way is carried once more with as many points as the report asks for, before the call refuses; `TransportReport::samples` counts both.
+
 RustFlow does not know the zeros of the denominators of a recorded system. `TransportReport::close_poles` says `NotTested`. Without a test the call **refuses**. The test that exists here is `Options::second_start`: the same point from another node; the call refuses if the two results differ by more than three times their errors. `TransportReport::guarded` becomes true as soon as RustFlow itself tests poles *and* growth of errors; then no second node is needed. `Options::unguarded` is for tests of the program only.
 
 ## Changes

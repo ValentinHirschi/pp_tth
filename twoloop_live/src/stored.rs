@@ -487,30 +487,48 @@ impl StoredIntegrals {
             return Ok(0);
         }
         let (node, entry, first) = &asked[near];
+        let mut saved = 0;
         line.cache.get(first.clone(), || {
             line.context.cancellation.check()?;
             let system = self.shared.system(&first.system)?;
             let eps = first.eps.iter().map(|e| fraction(e)).collect::<Result<Vec<_>>>()?;
             let stored = stored_values(node, entry, &system.family.masters)?;
-            let carry = |from: &NodeValues, digits| system.transport.carry(from, &first.target, &eps, digits, line.threads, line.context);
-            let begin_steps = u32::from(single[near] > 0);
-            let end = if single[near] == 0 { standing(&stored)? } else { carry(&stored, line.digits + MORE_DIGITS)? };
-            let begin = if single[near] == 0 { stored } else { end.as_start(&format!("{}, line", stored.event), &first.target) };
+            let carry = |digits| system.transport.carry(&stored, &first.target, &eps, digits, line.threads, line.context);
             let others: Vec<usize> = (0..=last).filter(|place| *place != near && single[*place] > 0).collect();
-            let along = |place: &usize| {
-                let x = &line.chord.places[*place].1;
-                if near == 0 { x.clone() } else { Rational::from(1 - x) }
+            let across = || {
+                let (end, begin) = if single[near] == 0 {
+                    (standing(&stored)?, None)
+                } else {
+                    let end = carry(line.digits + MORE_DIGITS)?;
+                    let begin = end.as_start(&format!("{}, line", stored.event), &first.target);
+                    (end, Some(begin))
+                };
+                let places = others.iter().map(|place| {
+                    let x = &line.chord.places[*place].1;
+                    if near == 0 { x.clone() } else { Rational::from(1 - x) }
+                });
+                let places: Vec<Rational> = places.collect();
+                let from = begin.as_ref().unwrap_or(&stored);
+                let found = system.transport.carry_line(from, &asked[far].2.target, &places, &eps, line.digits, line.threads, line.context)?;
+                Ok((end, found))
             };
-            let places: Vec<Rational> = others.iter().map(along).collect();
-            let found = system.transport.carry_line(&begin, &asked[far].2.target, &places, &eps, line.digits, line.threads, line.context)?;
-            let steps = begin_steps + 1;
-            for (place, mut integrals) in others.into_iter().zip(found) {
-                integrals.report.steps = steps;
-                line.cache.get(asked[place].2.clone(), || Ok(integrals))?;
+            match across() {
+                Ok((end, found)) => {
+                    for (place, mut integrals) in others.iter().zip(found) {
+                        integrals.report.steps = end.report.steps + 1;
+                        line.cache.get(asked[*place].2.clone(), || Ok(integrals))?;
+                    }
+                    saved = separate - together;
+                    Ok(end)
+                }
+                Err(Error::Interrupted) => Err(Error::Interrupted),
+                // One event can spoil a line, for example on a pole of the equations at its end:
+                // then every event goes its own way.
+                Err(_) if single[near] == 0 => standing(&stored),
+                Err(_) => carry(line.digits),
             }
-            Ok(end)
         })?;
-        Ok(separate - together)
+        Ok(saved)
     }
 }
 

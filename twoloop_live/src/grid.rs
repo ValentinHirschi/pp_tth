@@ -16,7 +16,8 @@ use twoloop_grid::{Goal, Grid, Start, Walls, Wanted};
 /// In place of the name of a stored event: every way starts where it is cheapest.
 pub const NEAREST: &str = "nearest";
 
-/// The same with the best start at another stored event than [`NEAREST`], for a second way.
+/// The same with the best start at another stored event than [`NEAREST`], and not at almost the
+/// same point, for a second way that tests the first one.
 pub const NEXT_NEAREST: &str = "next nearest";
 
 /// Digits for each sample that the transport of RustFlow counts on at most, its reserve and the
@@ -82,13 +83,9 @@ impl Starts {
         let Limits { system, functions, mh2_over_mt2, walls } = limits;
         let wanted = Wanted { system, functions, eps, mh2_over_mt2 };
         let double = target.each_ref().map(Rational::to_f64);
-        let mut starts = self.grid.starts(&wanted, walls, &double, &goal(digits)).into_iter();
-        let nearest = starts.next();
-        let found = match (name, nearest) {
-            (NEXT_NEAREST, Some(nearest)) => starts.find(|s| s.node != nearest.node),
-            (_, nearest) => nearest,
-        };
-        found.ok_or_else(|| Error::Data(format!("no {name} stored event with the integrals of {system} on this side of its thresholds")))
+        let starts = self.grid.starts(&wanted, walls, &double, &goal(digits));
+        let found = if name == NEXT_NEAREST { twoloop_grid::second(&starts, walls) } else { starts.first() };
+        found.cloned().ok_or_else(|| Error::Data(format!("no {name} stored event with the integrals of {system} on this side of its thresholds")))
     }
 }
 

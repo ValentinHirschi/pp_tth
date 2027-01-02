@@ -5,7 +5,7 @@ use std::path::{Path, PathBuf};
 use twoloop_data::digest_of_masters;
 use twoloop_data::node::{Block, Head, Number, Values, Writer};
 use twoloop_data::system::Index;
-use twoloop_grid::{Error, Goal, Grid, GrowthRule, Kept, Placement, Wanted, Walls, archive, placed, read_head, verify};
+use twoloop_grid::{Error, Goal, Grid, GrowthRule, Kept, Placement, Wanted, Walls, archive, placed, read_head, second, verify};
 
 const MH2: &str = "2343056035488559/4503599627370496";
 const GOAL: Goal = Goal { digits: 20, reserve: 9, largest_rate: 8.0, check: 2 };
@@ -127,6 +127,31 @@ fn of_two_equal_starts_the_one_with_fewer_hops_goes_first() {
     let eps = eps("e3001");
     let starts = Grid::open(&[&f.0]).unwrap().starts(&want(&eps), &walls(), &[11.0, -1.0, -2.0, -3.0, -4.0], &GOAL);
     assert_eq!(starts.iter().map(|s| s.node.as_str()).collect::<Vec<_>>(), ["B", "A"]);
+}
+
+#[test]
+fn a_node_at_the_target_goes_before_all_others() {
+    let f = Folder::new("same");
+    put(&f.0, "A", &node("A", A, &ALL[..1], 2));
+    put(&f.0, "B", &node("B", ["10001/1000", "-1", "-2", "-3", "-4"], &ALL[..1], 0));
+    let eps = eps("e3001");
+    let starts = Grid::open(&[&f.0]).unwrap().starts(&want(&eps), &walls(), &[10.0, -1.0, -2.0, -3.0, -4.0], &GOAL);
+    assert_eq!(starts[0].samples, starts[1].samples, "both at the floor");
+    assert_eq!(starts[0].node, "A");
+}
+
+#[test]
+fn a_second_start_is_really_another_one() {
+    let f = Folder::new("second");
+    put(&f.0, "A", &node("A", A, &ALL[..1], 0));
+    put(&f.0, "B", &node("B", ["10", "-1001/1000", "-2001/1000", "-3001/1000", "-4"], &ALL[..1], 0));
+    let (eps, target) = (eps("e3001"), [10.5, -1.5, -2.0, -3.0, -4.0]);
+    let starts = Grid::open(&[&f.0]).unwrap().starts(&want(&eps), &walls(), &target, &GOAL);
+    assert_eq!(starts.len(), 2);
+    assert_eq!(second(&starts, &walls()), None, "B is A again");
+    put(&f.0, "C", &node("C", ["14", "-5", "-1", "-6", "-2"], &ALL[..1], 0));
+    let starts = Grid::open(&[&f.0]).unwrap().starts(&want(&eps), &walls(), &target, &GOAL);
+    assert_eq!(second(&starts, &walls()).unwrap().node, "C");
 }
 
 #[test]
