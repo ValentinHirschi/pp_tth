@@ -3,6 +3,7 @@
 //! Stored is only which equations, in which order, and where an entry is exactly zero. The
 //! pattern of the elimination is found again while the numbers are calculated, because the
 //! columns are always taken from the most difficult integral down.
+use crate::order::{PRIME, order};
 #[cfg(target_arch = "x86_64")]
 use crate::wide::{Avx2, Avx512};
 use crate::wide::{LANES, Modular, Number, Plain, Simd, Wide};
@@ -72,10 +73,14 @@ fn pack(n: &Index) -> u64 {
     n.iter().fold(0, |a, &x| a << 4 | (x + 8) as u64)
 }
 
+fn unpack(key: u64) -> Index {
+    std::array::from_fn(|i| ((key >> (4 * (10 - i))) & 15) as i8 - 8)
+}
+
 /// The order of the integrals: number of lines, sector, dots and numerators together,
 /// numerators, dots, indices. Basis integrals come first in their sector.
 fn weight(key: u64, basis: bool) -> u128 {
-    let n: Index = std::array::from_fn(|i| ((key >> (4 * (10 - i))) & 15) as i8 - 8);
+    let n = unpack(key);
     let m = sector(&n);
     let dots: i32 = n[..8].iter().map(|&x| (x as i32 - 1).max(0)).sum();
     let rank: i32 = n.iter().map(|&x| (-x as i32).max(0)).sum();
@@ -85,6 +90,16 @@ fn weight(key: u64, basis: bool) -> u128 {
         w = w << 4 | (8 - x as i32) as u128 & 15;
     }
     w
+}
+
+/// Where [`Record::reordered`] looks for the next pivot.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum Search {
+    Everywhere,
+    /// Among the integrals with the most lines.
+    Lines,
+    /// In one sector after the other, the highest first.
+    Sectors,
 }
 
 /// Family and chosen equations of a chart.
@@ -97,19 +112,25 @@ pub struct Equations {
     pub masters: Vec<Index>,
     /// Seed and number of the operator, in the order of the elimination.
     pub rows: Vec<(Index, u8)>,
+    /// The integrals that the rows give, one after the other, if that is not always the
+    /// highest one in the order of [`weight`].
+    pub pivots: Vec<Index>,
 }
 
 /// The equations of a chart, ready for the elimination at any event.
+#[derive(Clone)]
 pub struct Record {
     pub equations: Equations,
     /// For every row, as `(row, place)`: at this place of its entries, counted from the
     /// most difficult one down, the number is exactly zero.
     pub zeros: Vec<(u32, u32)>,
-    /// Number of entries of all finished rows, to reserve the memory at once.
-    pub entries: usize,
-    /// Equations that follow from the others at a general event, with the number of the row
-    /// before which they stood. At a special event one of them can be needed.
-    pub spare: Vec<(u32, (Index, u8))>,
+    /// The last row that needs a row.
+    pub last: Vec<u32>,
+    /// Entries of finished rows that are needed at the same time, for [`Record::memory`].
+    pub live: usize,
+    /// Equations that follow from the others at a general event. At a special event one of them
+    /// can be needed.
+    pub spare: Vec<(Index, u8)>,
     /// Doubles of the numbers to begin with, 3 to 5: what the chart needed at the events
     /// tested so far. The loss is measured at every event all the same.
     pub doubles: u8,
@@ -347,6 +368,11 @@ fn layout(e: &Equations, ops: &[Operator]) -> Layout {
     let mut order: Vec<(u128, u32)> =
         keys.iter().enumerate().map(|(i, k)| (weight(*k, basis.contains(k)), i as u32)).collect();
     order.sort_unstable();
+    if !e.pivots.is_empty() {
+        // What is never a pivot comes first, then the pivots, the first one last.
+        let own: HashMap<u64, usize> = e.pivots.iter().enumerate().map(|(i, n)| (pack(n), i)).collect();
+        order.sort_by_key(|x| own.get(&keys[x.1 as usize]).map_or(0, |i| e.pivots.len() - i));
+    }
     let mut rank = vec![0; keys.len()];
     order.iter().enumerate().for_each(|(r, x)| rank[x.1 as usize] = r as u32);
     columns.values_mut().for_each(|c| *c = rank[*c as usize]);
@@ -359,22 +385,31 @@ fn layout(e: &Equations, ops: &[Operator]) -> Layout {
 trait Sheet: Send {
     fn begin(&mut self);
     fn terms(&mut self, slots: &[u32], terms: &[(u32, u16)], locals: usize);
-    fn word(&mut self, word: usize);
-    /// Subtracts the finished row `from..to` times the number at `slot`.
-    fn subtract(&mut self, slot: u32, from: usize, to: usize, slots: &[u32], locals: usize);
+    /// Subtracts a finished row times the number at `slot`.
+    fn subtract(&mut self, slot: u32, row: usize, slots: &[u32], locals: usize);
     fn is_zero(&self, slot: u32) -> bool;
     /// False if an exact number shows that it is not zero.
     fn may_be_zero(&self, slot: u32) -> bool;
     /// False if the number is zero or none at all in one of the lanes.
     fn may_be_pivot(&self, slot: u32) -> bool;
     fn finish(&mut self, pivot: u32, slots: &[u32]);
-    fn results(&mut self, columns: &[u32], slots: &[u32]);
+    /// The row has nothing left.
+    fn finish_nothing(&mut self);
+    /// No row needs this finished row any more.
+    fn release(&mut self, row: usize);
+    /// A word at the beginning, at its slots.
+    fn word(&mut self, word: usize, slots: &[u32], locals: usize);
+    /// Writes zeros where another column of the word stood.
+    fn empty(&mut self, word: usize, slot: u32);
+    fn subtract_from_word(&mut self, word: usize, slot: u32, row: usize, slots: &[u32], locals: usize);
+    fn results(&mut self, word: usize, columns: &[u32], slots: &[u32]);
 }
 
 struct Numbers<T: Number> {
     table: Vec<T>,
     words: Vec<Vec<T>>,
-    done: Vec<T>,
+    /// Finished rows, empty once they are released.
+    done: Vec<Vec<T>>,
     row: Vec<T>,
     out: Vec<Vec<(u32, T)>>,
     wide: u8,
@@ -486,11 +521,8 @@ impl<T: Number> Sheet for Numbers<T> {
     fn terms(&mut self, slots: &[u32], terms: &[(u32, u16)], locals: usize) {
         best!(self.wide, add, &mut self.row, &self.table, slots, terms, locals)
     }
-    fn word(&mut self, word: usize) {
-        self.row.extend_from_slice(&self.words[word]);
-    }
-    fn subtract(&mut self, slot: u32, from: usize, to: usize, slots: &[u32], locals: usize) {
-        best!(self.wide, subtract, &mut self.row, &self.done[from..to], slot, slots, locals)
+    fn subtract(&mut self, slot: u32, row: usize, slots: &[u32], locals: usize) {
+        best!(self.wide, subtract, &mut self.row, &self.done[row], slot, slots, locals)
     }
     fn is_zero(&self, slot: u32) -> bool {
         self.row[slot as usize].is_zero()
@@ -502,12 +534,33 @@ impl<T: Number> Sheet for Numbers<T> {
         self.row[slot as usize].can_divide()
     }
     fn finish(&mut self, pivot: u32, slots: &[u32]) {
-        best!(self.wide, finish, &self.row, &mut self.done, pivot, slots)
+        let mut done = Vec::with_capacity(slots.len());
+        best!(self.wide, finish, &self.row, &mut done, pivot, slots);
+        self.done.push(done);
     }
-    fn results(&mut self, columns: &[u32], slots: &[u32]) {
+    fn finish_nothing(&mut self) {
+        self.done.push(vec![]);
+    }
+    fn release(&mut self, row: usize) {
+        self.done[row] = vec![];
+    }
+    fn word(&mut self, word: usize, slots: &[u32], locals: usize) {
+        let mut row = vec![T::zero(); locals];
+        self.words[word].iter().zip(slots).for_each(|(x, s)| row[*s as usize] = *x);
+        self.words[word] = row;
+    }
+    fn empty(&mut self, word: usize, slot: u32) {
+        if let Some(x) = self.words[word].get_mut(slot as usize) {
+            *x = T::zero();
+        }
+    }
+    fn subtract_from_word(&mut self, word: usize, slot: u32, row: usize, slots: &[u32], locals: usize) {
+        best!(self.wide, subtract, &mut self.words[word], &self.done[row], slot, slots, locals)
+    }
+    fn results(&mut self, word: usize, columns: &[u32], slots: &[u32]) {
         let value = |s: &u32| {
             let mut x = T::zero();
-            x.store::<Plain>(T::normal(self.row[*s as usize].load()));
+            x.store::<Plain>(T::normal(self.words[word][*s as usize].load()));
             x
         };
         self.out.push(columns.iter().zip(slots).map(|(c, s)| (*c, value(s))).collect());
@@ -562,6 +615,10 @@ fn test_eps() -> Vec<Rational> {
 struct Found {
     zeros: Vec<(u32, u32)>,
     dependent: Vec<u32>,
+    /// Row of every column that is a pivot.
+    pivots: Vec<u32>,
+    /// The last row that needs a row.
+    last: Vec<u32>,
 }
 
 /// Work of a sweep.
@@ -572,14 +629,43 @@ pub struct Work {
     pub products: u64,
     pub products_words: u64,
     pub steps: u64,
+    /// Most entries of finished rows at the same time, and the same for the words.
+    pub live: usize,
+    pub open: usize,
 }
 
 struct Sweep<'a> {
     layout: &'a Layout,
     zeros: &'a [(u32, u32)],
+    /// The last row that needs a row; nothing while recording.
+    last: &'a [u32],
     /// Columns of every word.
     words: &'a [Vec<u32>],
     record: bool,
+}
+
+/// A word, which is reduced in step with the rows: as soon as a row is finished, its integral
+/// is replaced in all words. That needs rows in the order of their integrals, the most
+/// difficult one first.
+struct Word {
+    /// Slot of every column that stands in the word.
+    place: Vec<u32>,
+    free: Vec<u32>,
+    count: usize,
+}
+impl Word {
+    /// The slot, and whether it has to be emptied first.
+    #[inline(always)]
+    fn slot(&mut self, c: u32) -> (u32, bool) {
+        let place = &mut self.place[c as usize];
+        if *place != NONE {
+            return (*place, false);
+        }
+        let free = self.free.pop();
+        *place = free.unwrap_or(self.count as u32);
+        self.count += free.is_none() as usize;
+        (*place, free.is_some())
+    }
 }
 
 impl Sweep<'_> {
@@ -587,20 +673,29 @@ impl Sweep<'_> {
         let l = self.layout;
         let n = l.keys.len();
         let rows = l.start.len() - 1;
-        let mut found = Found::default();
+        let mut found = Found { last: (0..rows as u32).collect(), ..Default::default() };
         let mut work = Work { columns: n, ..Default::default() };
         let mut live = Columns::new(n);
         let (mut pivot, mut local, mut seen) = (vec![NONE; n], vec![0u32; n], vec![0u32; n]);
-        let mut offset = vec![0usize];
-        let mut entries: Vec<u32> = vec![];
+        let mut entries: Vec<Vec<u32>> = Vec::with_capacity(rows);
         let (mut slots, mut left): (Vec<u32>, Vec<u32>) = (vec![], vec![]);
         let mut zeros = self.zeros.iter().peekable();
-        for r in 0..rows + self.words.len() {
+        // Rows by the row that needs them last.
+        let mut ending: Vec<u32> = (0..self.last.len() as u32).collect();
+        ending.sort_by_key(|k| self.last[*k as usize]);
+        let mut ending = ending.into_iter().peekable();
+        let mut now = 0;
+        let word = || Word { place: vec![NONE; n], free: vec![], count: 0 };
+        let mut words: Vec<Word> = self.words.iter().map(|_| word()).collect();
+        for (w, columns) in self.words.iter().enumerate() {
+            let first: Vec<u32> = columns.iter().map(|&c| words[w].slot(c).0).collect();
+            sheets.iter_mut().for_each(|s| s.word(w, &first, words[w].count));
+        }
+        for r in 0..rows {
             if r % 1024 == 0 && stop() {
                 return Err(Fault::Stopped);
             }
             let mark = r as u32 + 1;
-            let word = r.checked_sub(rows);
             let mut locals = 0u32;
             live.top = live.summary.len() - 1;
             slots.clear();
@@ -618,24 +713,14 @@ impl Sweep<'_> {
                 }
             };
             sheets.iter_mut().for_each(|s| s.begin());
-            let mut count;
-            if let Some(w) = word {
-                for &c in &self.words[w] {
-                    slot_of(c, &mut live);
-                }
-                sheets.iter_mut().for_each(|s| s.word(w));
-                count = self.words[w].len();
-            } else {
-                let terms = &l.terms[l.start[r] as usize..l.start[r + 1] as usize];
-                slots.extend(terms.iter().map(|t| slot_of(t.0, &mut live)));
-                count = slots.iter().max().map_or(0, |m| *m as usize + 1);
-                sheets.iter_mut().for_each(|s| s.terms(&slots, terms, count));
-            }
+            let terms = &l.terms[l.start[r] as usize..l.start[r + 1] as usize];
+            slots.extend(terms.iter().map(|t| slot_of(t.0, &mut live)));
+            let mut count = slots.iter().max().map_or(0, |m| *m as usize + 1);
+            sheets.iter_mut().for_each(|s| s.terms(&slots, terms, count));
             let mut place = 0;
-            let mut own = NONE;
+            let mut own = None;
             left.clear();
-            let first = entries.len();
-            let mut ends: Vec<u32> = vec![];
+            let mut mine: Vec<u32> = vec![];
             while let Some(c) = live.pop() {
                 // The slot is known: the column was seen in this row.
                 let slot = slot_of(c, &mut live);
@@ -643,41 +728,33 @@ impl Sweep<'_> {
                 place += 1;
                 if self.record {
                     if sheets[0].is_zero(slot) {
-                        if word.is_none() {
-                            found.zeros.push((r as u32, here));
-                        }
+                        found.zeros.push((r as u32, here));
                         continue;
                     }
-                } else if word.is_none() && zeros.next_if(|z| **z == (r as u32, here)).is_some() {
+                } else if zeros.next_if(|z| **z == (r as u32, here)).is_some() {
                     if !sheets.iter().all(|s| s.may_be_zero(slot)) {
                         return Err(format!("row {r}: a zero of the record is none at this event").into());
                     }
                     continue;
                 }
                 let k = pivot[c as usize];
-                if own != NONE || word.is_some() && k == NONE {
+                if own.is_some() {
                     left.push(slot);
-                    if word.is_some() { ends.push(c) } else { entries.push(c) }
+                    mine.push(c);
                 } else if k == NONE {
-                    own = slot;
-                    pivot[c as usize] = r as u32;
+                    own = Some((c, slot));
                 } else {
-                    let (a, b) = (offset[k as usize], offset[k as usize + 1]);
                     slots.clear();
-                    slots.extend(entries[a..b].iter().map(|&c| slot_of(c, &mut live)));
+                    slots.extend(entries[k as usize].iter().map(|&c| slot_of(c, &mut live)));
                     // The slots so far: one more than the largest.
                     count = count.max(slots.iter().fold(0, |m, s| m.max(*s as usize + 1)));
-                    sheets.iter_mut().for_each(|s| s.subtract(slot, a, b, &slots, count));
+                    sheets.iter_mut().for_each(|s| s.subtract(slot, k as usize, &slots, count));
+                    found.last[k as usize] = r as u32;
                     work.steps += 1;
-                    work.products += (b - a) as u64;
-                    if word.is_some() {
-                        work.products_words += (b - a) as u64;
-                    }
+                    work.products += slots.len() as u64;
                 }
             }
-            if word.is_some() {
-                sheets.iter_mut().for_each(|s| s.results(&ends, &left));
-            } else if own == NONE {
+            let Some((c, slot)) = own else {
                 if !self.record {
                     return Err(format!("row {r} has nothing left").into());
                 }
@@ -686,16 +763,50 @@ impl Sweep<'_> {
                     found.zeros.pop();
                 }
                 found.dependent.push(r as u32);
-                offset.push(first);
-            } else {
-                if !sheets.iter().all(|s| s.may_be_pivot(own)) {
-                    return Err(Fault::Pivot(r));
+                entries.push(vec![]);
+                sheets.iter_mut().for_each(|s| s.finish_nothing());
+                continue;
+            };
+            if !sheets.iter().all(|s| s.may_be_pivot(slot)) {
+                return Err(Fault::Pivot(r));
+            }
+            pivot[c as usize] = r as u32;
+            sheets.iter_mut().for_each(|s| s.finish(slot, &left));
+            work.entries += mine.len();
+            now += mine.len();
+            work.live = work.live.max(now);
+            for (w, word) in words.iter_mut().enumerate() {
+                let here = std::mem::replace(&mut word.place[c as usize], NONE);
+                if here == NONE {
+                    continue;
                 }
-                sheets.iter_mut().for_each(|s| s.finish(own, &left));
-                offset.push(entries.len());
+                slots.clear();
+                for &c in &mine {
+                    let (slot, used) = word.slot(c);
+                    if used {
+                        sheets.iter_mut().for_each(|s| s.empty(w, slot));
+                    }
+                    slots.push(slot);
+                }
+                sheets.iter_mut().for_each(|s| s.subtract_from_word(w, here, r, &slots, word.count));
+                word.free.push(here);
+                work.products += mine.len() as u64;
+                work.products_words += mine.len() as u64;
+            }
+            entries.push(mine);
+            while let Some(k) = ending.next_if(|k| self.last[*k as usize] <= r as u32) {
+                now -= entries[k as usize].len();
+                entries[k as usize] = vec![];
+                sheets.iter_mut().for_each(|s| s.release(k as usize));
             }
         }
-        work.entries = entries.len();
+        for (w, word) in words.iter().enumerate() {
+            let columns: Vec<u32> = (0..n as u32).filter(|c| word.place[*c as usize] != NONE).collect();
+            let slots: Vec<u32> = columns.iter().map(|c| word.place[*c as usize]).collect();
+            sheets.iter_mut().for_each(|s| s.results(w, &columns, &slots));
+            work.open += word.count;
+        }
+        found.pivots = pivot;
         Ok((work, found))
     }
 }
@@ -731,33 +842,36 @@ fn word_columns(layout: &Layout, sectors: &[bool], words: &[Vec<Request>]) -> Re
     words.iter().map(|w| w.iter().filter(|r| sectors[sector(&r.0)]).map(column).collect()).collect()
 }
 
-fn numbers<T: Number>(r: &Record, ops: &[Operator], l: &Layout, words: &[Vec<Request>], eps: &[Rational]) -> Numbers<T> {
+fn numbers<T: Number>(e: &Equations, ops: &[Operator], l: &Layout, words: &[Vec<Request>], eps: &[Rational]) -> Numbers<T> {
     assert!(!eps.is_empty() && eps.len() <= LANES);
     let value = |[a, b, c]: &[Rational; 3]| {
         let x: Vec<Rational> = eps.iter().map(|e| (Rational::from(c * e) + b) * e + a).collect();
         T::from_rationals(&x)
     };
-    let alive = |x: &&Request| r.equations.sectors[sector(&x.0)];
+    let alive = |x: &&Request| e.sectors[sector(&x.0)];
     Numbers {
         table: table(ops, l, eps),
         words: words.iter().map(|w| w.iter().filter(alive).map(|x| value(&x.1)).collect()).collect(),
-        done: Vec::with_capacity(r.entries),
+        done: Vec::with_capacity(e.rows.len()),
         row: Vec::with_capacity(4096),
         out: vec![],
         wide: vectors(),
     }
 }
 
-/// `[word][k] = (master, value in eight lanes)`, for one group of values of eps.
+/// `[word][k] = (master, value in eight lanes)`, for one group of values of eps. A number after
+/// the last master stands for other integrals, which must cancel.
 pub type Values<T> = Vec<Vec<(usize, T)>>;
 
 impl Record {
-    /// Bytes that the coefficients need at `eps` values of eps, if the width to begin with is
-    /// enough; one double more takes a third more. Within 5 % of the peak of 90 charts.
-    pub fn memory(&self, eps: usize) -> usize {
+    /// Bytes that the coefficients of so many numerators need at `eps` values of eps, if the
+    /// width to begin with is enough; one double more takes a third more. Peaks of 437 charts at
+    /// 8 and 16 values of eps were at most 1.14 times this, in the middle 0.8 times.
+    pub fn memory(&self, eps: usize, words: usize) -> usize {
         let doubles = self.doubles as usize;
-        let numbers = eps.div_ceil(LANES) * doubles + doubles - 1;
-        self.entries * (numbers * size_of::<[f64; LANES]>() + 4) + 1500 * self.equations.rows.len()
+        let number = (eps.div_ceil(LANES) * doubles + doubles - 1) * size_of::<[f64; LANES]>();
+        let rows = self.equations.rows.len();
+        self.live * (number + 4) + words * (rows / 8) * number + 1300 * rows
     }
 
     /// Leaves out the dependent equations of the list and notes the zeros, modulo a prime at a
@@ -767,44 +881,91 @@ impl Record {
     }
 
     /// The same at a given event, where a pivot of the general record may vanish.
-    fn make_at(mut equations: Equations, point: &Point) -> Res<(Self, Work)> {
-        let ops = operators(&equations, point)?;
-        let l = layout(&equations, &ops);
-        let empty = Record { equations: equations.clone(), zeros: vec![], entries: 0, spare: vec![], doubles: 3, bits: 100 };
-        let mut n = numbers::<First>(&empty, &ops, &l, &[], &test_eps());
-        let sweep = Sweep { layout: &l, zeros: &[], words: &[], record: true };
-        let (work, found) = sweep.run(&mut [Box::new(&mut n)], &|| false)?;
-        let mut number = vec![];
-        let mut spare = vec![];
-        let mut next = 0;
-        let mut dependent = found.dependent.iter().peekable();
-        for (r, row) in equations.rows.iter().enumerate() {
-            if dependent.next_if(|d| **d == r as u32).is_some() {
-                spare.push((next, *row));
-                number.push(NONE);
-            } else {
-                number.push(next);
-                next += 1;
-            }
+    fn make_at(equations: Equations, point: &Point) -> Res<(Self, Work)> {
+        let (l, _, found) = Self::recorded(&equations, point)?;
+        // The same elimination with the rows in the order of the integrals that they give, so
+        // that the words can go along and rows can be forgotten.
+        let mut order: Vec<(u32, u32)> = vec![];
+        order.extend(found.pivots.iter().enumerate().filter(|x| *x.1 != NONE).map(|(c, r)| (c as u32, *r)));
+        order.reverse();
+        let spare = found.dependent.iter().map(|r| equations.rows[*r as usize]).collect();
+        let mut sorted = equations.clone();
+        sorted.rows = order.iter().map(|x| equations.rows[x.1 as usize]).collect();
+        sorted.pivots = order.iter().map(|x| unpack(l.keys[x.0 as usize])).collect();
+        let (_, work, found) = Self::recorded(&sorted, point)?;
+        if !found.dependent.is_empty() {
+            return Err("the sorted equations are not independent".into());
         }
-        let zeros = found.zeros.iter().map(|z| (number[z.0 as usize], z.1)).collect();
-        let mut keep = number.iter().map(|n| *n != NONE);
-        equations.rows.retain(|_| keep.next().expect("one for every row"));
-        Ok((Self { equations, zeros, entries: work.entries, spare, doubles: 3, bits: 100 }, work))
+        let mut record = Self { equations: sorted, zeros: found.zeros, last: found.last, live: 0, spare, doubles: 3, bits: 100 };
+        record.live = record.reduce::<First, First>(point, &[], &[&test_eps()], false, &|| false)?.2.live;
+        Ok((record, work))
+    }
+
+    fn recorded(equations: &Equations, point: &Point) -> Res<(Layout, Work, Found)> {
+        let ops = operators(equations, point)?;
+        let l = layout(equations, &ops);
+        let mut n = numbers::<First>(equations, &ops, &l, &[], &test_eps());
+        let sweep = Sweep { layout: &l, zeros: &[], last: &[], words: &[], record: true };
+        let (work, found) = sweep.run(&mut [Box::new(&mut n)], &|| false)?;
+        Ok((l, work, found))
+    }
+
+    /// The same record in today's form, if it comes from a file of the first one.
+    pub fn renewed(self, higgs: &Rational) -> Res<Self> {
+        if !self.last.is_empty() {
+            return Ok(self);
+        }
+        let (mut new, _) = Self::make(self.equations, higgs)?;
+        new.spare.extend(self.spare);
+        (new.doubles, new.bits) = (self.doubles, self.bits);
+        Ok(new)
+    }
+
+    /// The same equations and basis in an order that makes fewer products; whether it does depends
+    /// on the chart and on the search. The results are the same, the lost digits are not.
+    pub fn reordered(&self, higgs: &Rational, search: Search) -> Res<(Self, Work)> {
+        let point = Point { invariants: &generic(), higgs };
+        let ops = operators(&self.equations, &point)?;
+        let l = layout(&self.equations, &ops);
+        let mut n = numbers::<First>(&self.equations, &ops, &l, &[], &test_eps());
+        let sweep = Sweep { layout: &l, zeros: &self.zeros, last: &self.last, words: &[], record: false };
+        let (_, found) = sweep.run(&mut [Box::new(&mut n)], &|| false)?;
+        let allowed: Vec<bool> = found.pivots.iter().map(|p| *p != NONE).collect();
+        let factors: Vec<u64> = table::<First>(&ops, &l, &test_eps()).iter().map(|x| x.residue(0) % PRIME).collect();
+        let rows = l.start.windows(2).map(|s| {
+            let mut row: HashMap<u32, u64> = HashMap::new();
+            for (c, place) in &l.terms[s[0] as usize..s[1] as usize] {
+                let x = row.entry(*c).or_default();
+                *x = (*x + factors[*place as usize]) % PRIME;
+            }
+            row.into_iter().filter(|x| x.1 != 0).collect()
+        });
+        let names: Vec<Index> = l.keys.iter().map(|k| unpack(*k)).collect();
+        // Only now the order of `weight` matters: higher sectors have their turn first.
+        let class = |n: &Index| match search {
+            Search::Everywhere => 0,
+            Search::Lines => sector(n).count_ones(),
+            Search::Sectors => sector(n).count_ones() << 16 | sector(n) as u32,
+        };
+        let mut classes: Vec<u32> = names.iter().map(class).collect();
+        classes.sort_unstable();
+        classes.dedup();
+        let group = |n| classes.binary_search(&class(n)).expect("listed") as u32;
+        let groups: Vec<u32> = names.iter().map(group).collect();
+        let order = order(rows.collect(), &allowed, &groups).ok_or("a row without a pivot")?;
+        let mut e = self.equations.clone();
+        e.rows = order.iter().map(|x| self.equations.rows[x.0 as usize]).collect();
+        e.pivots = order.iter().map(|x| names[x.1 as usize]).collect();
+        let (mut new, work) = Self::make_at(e, &point)?;
+        new.spare.extend(&self.spare);
+        (new.doubles, new.bits) = (self.doubles, self.bits);
+        Ok((new, work))
     }
 
     /// The record for an event at which this one divides by zero.
     fn special(&self, point: &Point) -> Res<Self> {
         let mut all = self.equations.clone();
-        let mut spare = self.spare.iter().peekable();
-        all.rows.clear();
-        for (r, row) in self.equations.rows.iter().enumerate() {
-            while let Some(x) = spare.next_if(|x| x.0 == r as u32) {
-                all.rows.push(x.1);
-            }
-            all.rows.push(*row);
-        }
-        all.rows.extend(spare.map(|x| x.1));
+        all.rows.extend(&self.spare);
         Ok(Self::make_at(all, point)?.0)
     }
 
@@ -827,12 +988,13 @@ impl Record {
 
     fn named<T: Number>(&self, l: &Layout, out: Vec<Vec<(u32, T)>>) -> Res<Values<T>> {
         let place: HashMap<u64, usize> = self.equations.masters.iter().enumerate().map(|(i, m)| (pack(m), i)).collect();
-        // While recording, other integrals are an error; afterwards they are rounding errors
-        // of numbers that were exactly zero in the record.
+        // With exact numbers other integrals are an error. Otherwise they must be rounding errors;
+        // `judged` looks at their size, under the number after the last basis integral.
         let name = |(c, v): (u32, T)| match place.get(&l.keys[c as usize]) {
             Some(p) => Some(Ok((*p, v))),
             None if T::EXACT && !v.is_zero() => Some(Err("a word does not end on the basis integrals".into())),
-            None => None,
+            None if T::EXACT => None,
+            None => Some(Ok((place.len(), v))),
         };
         out.into_iter().map(|w| w.into_iter().filter_map(name).collect()).collect()
     }
@@ -843,9 +1005,9 @@ impl Record {
         let ops = operators(&self.equations, point)?;
         let l = layout(&self.equations, &ops);
         let columns = word_columns(&l, &self.equations.sectors, words)?;
-        let mut all: Vec<Numbers<T>> = groups.iter().map(|e| numbers(self, &ops, &l, words, e)).collect();
-        let mut second = guard.then(|| numbers::<G>(self, &ops, &l, words, groups[0]));
-        let sweep = Sweep { layout: &l, zeros: &self.zeros, words: &columns, record: false };
+        let mut all: Vec<Numbers<T>> = groups.iter().map(|e| numbers(&self.equations, &ops, &l, words, e)).collect();
+        let mut second = guard.then(|| numbers::<G>(&self.equations, &ops, &l, words, groups[0]));
+        let sweep = Sweep { layout: &l, zeros: &self.zeros, last: &self.last, words: &columns, record: false };
         let mut sheets: Vec<Box<dyn Sheet + '_>> = vec![];
         sheets.extend(all.iter_mut().map(|s| Box::new(s) as Box<dyn Sheet>));
         sheets.extend(second.iter_mut().map(|s| Box::new(s) as Box<dyn Sheet>));
@@ -952,14 +1114,19 @@ impl Record {
 
     fn judged<T: Number, G: Number>(&self, v: &[Values<T>], guard: &Values<G>, groups: &[&[Rational]]) -> Coefficients {
         let (words, masters) = (guard.len(), self.equations.masters.len());
-        let mut out = Coefficients { values: vec![vec![None; masters]; words], errors: vec![vec![0.0; masters]; words], sizes: vec![0.0; words], doubles: T::BITS.div_ceil(53), special: false };
-        let safety = if T::BITS > Wide::<3>::BITS { 16.0 * SAFETY } else { SAFETY };
+        let mut out = Coefficients { values: vec![vec![None; masters]; words], errors: vec![vec![0.0; masters]; words], sizes: vec![0.0; words], open: vec![0.0; words], doubles: T::BITS.div_ceil(53), special: false };
+        let safety = if T::BITS > Wide::<3>::BITS { 64.0 * SAFETY } else { SAFETY };
         for w in 0..words {
             let mut largest = 0f64;
             for (k, (master, g)) in guard[w].iter().enumerate() {
                 let number = |group: usize, lane: usize| v[group][w][k].1.float(lane);
                 let all: Vec<Float> = (0..groups.len()).flat_map(|i| (0..groups[i].len()).map(move |l| (i, l))).map(|(i, l)| number(i, l)).collect();
                 let size = all.iter().fold(0f64, |m, x| m.max(x.to_f64().abs()));
+                if *master == masters {
+                    let size = if size.is_finite() { size } else { f64::INFINITY };
+                    out.open[w] = out.open[w].max(size);
+                    continue;
+                }
                 let mut lost = 0f64;
                 for lane in 0..groups[0].len() {
                     let d = (g.float(lane) - &all[lane]).to_f64().abs();
@@ -984,7 +1151,7 @@ impl Record {
 }
 
 /// The estimated errors are larger than the differences they are made of by this factor; with
-/// four doubles by 16 times more. Measured over all charts at two events.
+/// four doubles by 64 times more. Measured over all charts at two events.
 const SAFETY: f64 = 256.0;
 /// The shorter numbers must be this good, relative to the largest coefficient.
 const GUARD_LOSS: f64 = 1e-3;
@@ -998,6 +1165,9 @@ pub struct Coefficients {
     pub errors: Vec<Vec<f64>>,
     /// The largest coefficient of every word.
     pub sizes: Vec<f64>,
+    /// What is left of every word in front of other integrals than the basis. Zero once exact
+    /// numbers have shown that it cancels.
+    open: Vec<f64>,
     pub doubles: u32,
     /// A pivot of the record vanishes at this event; another one was made for it.
     pub special: bool,
@@ -1011,18 +1181,20 @@ impl Coefficients {
                 self.values[w][master] = None;
                 self.errors[w][master] = 0.0;
             }
+            self.open[w] = 0.0;
             let all = self.values[w].iter().flatten().flatten();
             self.sizes[w] = all.fold(0f64, |m, x| m.max(x.to_f64().abs()));
         }
     }
 
-    /// Largest error relative to the largest coefficient of the same word.
+    /// Largest error relative to the largest coefficient of the same word. Integrals outside the
+    /// basis that do not cancel count as errors.
     pub fn worst(&self) -> f64 {
-        let relative = |(errors, size): (&Vec<f64>, &f64)| {
-            let error = errors.iter().fold(0f64, |m, e| if e.is_nan() { f64::INFINITY } else { m.max(*e) });
+        let relative = |((errors, size), open): ((&Vec<f64>, &f64), &f64)| {
+            let error = errors.iter().fold(*open, |m, e| if e.is_nan() { f64::INFINITY } else { m.max(*e) });
             if error == 0.0 { 0.0 } else { error / size }
         };
-        self.errors.iter().zip(&self.sizes).map(relative).fold(0.0, f64::max)
+        self.errors.iter().zip(&self.sizes).zip(&self.open).map(relative).fold(0.0, f64::max)
     }
 }
 
@@ -1067,7 +1239,9 @@ impl Reader<'_> {
         Ok(n)
     }
 }
-const MAGIC: &[u8; 8] = b"ttHred03";
+const MAGIC: &[u8; 8] = b"ttHred05";
+/// The first form, without the order of the integrals: see [`Record::renewed`].
+const MAGIC_OLD: &[u8; 8] = b"ttHred03";
 
 impl Record {
     pub fn to_bytes(&self) -> Vec<u8> {
@@ -1082,7 +1256,7 @@ impl Record {
         put(&mut out, e.masters.len() as u64);
         e.masters.iter().for_each(|m| out.extend(m.iter().map(|x| (x + 8) as u8)));
         put(&mut out, e.rows.len() as u64);
-        put(&mut out, self.entries as u64);
+        put(&mut out, self.live as u64);
         // Line by line, which packs better.
         for i in 0..LINES {
             out.extend(e.rows.iter().map(|r| (r.0[i] + 8) as u8));
@@ -1102,16 +1276,19 @@ impl Record {
         out.extend(counts);
         out.extend(gaps);
         put(&mut out, self.spare.len() as u64);
-        for (place, (n, o)) in &self.spare {
-            put(&mut out, *place as u64);
+        for (n, o) in &self.spare {
             out.extend(n.iter().map(|x| (x + 8) as u8));
             out.push(*o);
         }
+        (0..LINES).for_each(|i| out.extend(e.pivots.iter().map(|n| (n[i] + 8) as u8)));
+        self.last.iter().enumerate().for_each(|(r, last)| put(&mut out, *last as u64 - r as u64));
         out
     }
 
     pub fn from_bytes(bytes: &[u8]) -> Res<Self> {
-        let mut r = Reader(bytes.strip_prefix(MAGIC).ok_or("no record of a reduction")?);
+        let old = bytes.starts_with(MAGIC_OLD);
+        let start = if old { MAGIC_OLD } else { MAGIC };
+        let mut r = Reader(bytes.strip_prefix(start).ok_or("no record of a reduction")?);
         let (doubles, bits) = (r.byte()?, r.byte()?);
         if !(3..=5).contains(&doubles) || bits > 200 {
             return Err("a damaged record".into());
@@ -1128,7 +1305,7 @@ impl Record {
         let sectors = (0..1 << PROPAGATORS).map(|_| Ok(r.byte()? != 0)).collect::<Res<Vec<_>>>()?;
         let masters = (0..r.count()?).map(|_| r.index()).collect::<Res<Vec<_>>>()?;
         let n = r.count()?;
-        let entries = r.count()?;
+        let live = r.count()?;
         let mut rows = vec![([0i8; LINES], 0u8); n];
         for i in 0..LINES {
             for row in &mut rows {
@@ -1155,16 +1332,32 @@ impl Record {
         }
         let mut spare = vec![];
         for _ in 0..r.count()? {
-            let (place, n, o) = (r.count()? as u32, r.index()?, r.byte()?);
-            if place as usize > rows.len() || o as usize >= OPERATORS {
+            if old {
+                r.count()?; // the place where it once stood
+            }
+            let (n, o) = (r.index()?, r.byte()?);
+            if o as usize >= OPERATORS {
                 return Err("a damaged record".into());
             }
-            spare.push((place, (n, o)));
+            spare.push((n, o));
+        }
+        let mut pivots = vec![[0i8; LINES]; if old { 0 } else { n }];
+        for i in 0..LINES {
+            for n in &mut pivots {
+                n[i] = r.byte()? as i8 - 8;
+            }
+        }
+        let mut last = vec![];
+        for row in 0..if old { 0 } else { n } {
+            last.push((row + r.count()?) as u32);
+        }
+        if last.iter().any(|x| *x as usize >= n) {
+            return Err("a damaged record".into());
         }
         if !r.0.is_empty() {
             return Err("a record is too long".into());
         }
-        Ok(Self { equations: Equations { lines, sectors, masters, rows }, zeros, entries, spare, doubles, bits })
+        Ok(Self { equations: Equations { lines, sectors, masters, rows, pivots }, zeros, last, live, spare, doubles, bits })
     }
 }
 
@@ -1175,11 +1368,8 @@ impl<S: Sheet + ?Sized> Sheet for &mut S {
     fn terms(&mut self, slots: &[u32], terms: &[(u32, u16)], locals: usize) {
         (**self).terms(slots, terms, locals)
     }
-    fn word(&mut self, word: usize) {
-        (**self).word(word)
-    }
-    fn subtract(&mut self, slot: u32, from: usize, to: usize, slots: &[u32], locals: usize) {
-        (**self).subtract(slot, from, to, slots, locals)
+    fn subtract(&mut self, slot: u32, row: usize, slots: &[u32], locals: usize) {
+        (**self).subtract(slot, row, slots, locals)
     }
     fn is_zero(&self, slot: u32) -> bool {
         (**self).is_zero(slot)
@@ -1193,7 +1383,22 @@ impl<S: Sheet + ?Sized> Sheet for &mut S {
     fn finish(&mut self, pivot: u32, slots: &[u32]) {
         (**self).finish(pivot, slots)
     }
-    fn results(&mut self, columns: &[u32], slots: &[u32]) {
-        (**self).results(columns, slots)
+    fn finish_nothing(&mut self) {
+        (**self).finish_nothing()
+    }
+    fn release(&mut self, row: usize) {
+        (**self).release(row)
+    }
+    fn word(&mut self, word: usize, slots: &[u32], locals: usize) {
+        (**self).word(word, slots, locals)
+    }
+    fn empty(&mut self, word: usize, slot: u32) {
+        (**self).empty(word, slot)
+    }
+    fn subtract_from_word(&mut self, word: usize, slot: u32, row: usize, slots: &[u32], locals: usize) {
+        (**self).subtract_from_word(word, slot, row, slots, locals)
+    }
+    fn results(&mut self, word: usize, columns: &[u32], slots: &[u32]) {
+        (**self).results(word, columns, slots)
     }
 }

@@ -382,7 +382,8 @@ impl<const K: usize> Number for Wide<K> {
         self.0[0] == [0.0; LANES]
     }
     fn can_divide(&self) -> bool {
-        self.0[0].iter().all(|x| x.is_finite() && *x != 0.0)
+        // The first double alone may have cancelled to zero, with the number in the others.
+        Self::normal::<Plain>(self.load())[0].0.iter().all(|x| x.is_finite() && *x != 0.0)
     }
     fn from_rationals(x: &[Rational]) -> Self {
         let mut o = Self::zero();

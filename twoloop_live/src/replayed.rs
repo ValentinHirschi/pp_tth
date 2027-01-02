@@ -41,7 +41,7 @@ impl Replayed {
         let mut bytes = vec![];
         let unpacked = flate2::read::GzDecoder::new(packed).read_to_end(&mut bytes);
         unpacked.map_err(|e| Error::Data(format!("record of a reduction: {e}")))?;
-        let record = Record::from_bytes(&bytes)?;
+        let record = Record::from_bytes(&bytes)?.renewed(&higgs_mass_squared())?;
         let own = record.equations.masters.iter().enumerate();
         let own: HashMap<&Index, usize> = own.map(|(i, m)| (m, i)).collect();
         let places = masters.iter().map(|m| own.get(m).copied()).collect::<Vec<Option<usize>>>();
@@ -79,7 +79,8 @@ impl Replayed {
     /// Estimated peak of the memory, in bytes, at `eps` values of eps, for the order of the jobs
     /// under a limit. See [`Record::memory`].
     pub fn memory(&self, eps: usize) -> usize {
-        self.record.memory(eps)
+        let numerators = if self.sums.is_empty() { self.numerators.len() } else { self.sums.len() };
+        self.record.memory(eps, numerators + self.combinations.len())
     }
 }
 
