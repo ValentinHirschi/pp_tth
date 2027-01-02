@@ -4,7 +4,9 @@
 //! numerators. In one family (`Md553a7978f`) the system that was transported has other ones
 //! than the charts. An integral with a power of such a line is then not the chart's integral
 //! with the same powers. Each of them is written in the lines of the chart, reduced to the
-//! masters `M` of the chart, `W = A M`, and the equations are solved for the masters.
+//! masters `M` of the chart, `W = A M`, and the equations are solved for the masters. Some of
+//! the masters in the list of the chart depend on others and never have a coefficient, so there
+//! are more equations than unknowns. Those left over are a test.
 use crate::coefficients::COEFFICIENT_BITS;
 use crate::common::{WORKING_BITS, modulus};
 use crate::equations::{Family, Index, lanes, point, sector};
@@ -119,33 +121,58 @@ fn expand(index: &Index, way: &[Line], chart: &[Line], twice: &[[Rational; 4]; 4
     Ok(sum)
 }
 
-/// The inverse of a small matrix.
-fn inverse(mut m: Vec<Vec<Float>>) -> Result<Vec<Vec<Float>>> {
-    let n = m.len();
-    for (i, row) in m.iter_mut().enumerate() {
-        row.extend((0..n).map(|j| Float::with_val(WORKING_BITS, (i == j) as u32)));
-    }
-    for c in 0..n {
-        let pivot = (c..n).max_by(|&a, &b| m[a][c].cmp_abs(&m[b][c]).unwrap_or(std::cmp::Ordering::Equal)).unwrap_or(c);
-        m.swap(c, pivot);
-        if m[c][c].is_zero() {
-            return Err(Error::Data("the integrals with other numerators do not determine the masters".into()));
-        }
-        let factor = Float::with_val(WORKING_BITS, m[c][c].recip_ref());
-        for x in &mut m[c] {
-            *x *= &factor;
-        }
-        let row = m[c].clone();
-        for (r, other) in m.iter_mut().enumerate() {
-            if r != c && !other[c].is_zero() {
-                let factor = other[c].clone();
-                for (x, y) in other.iter_mut().zip(&row) {
+/// Largest ratio of what an equation leaves over and its error.
+const LEFT_OVER: f64 = 10.0;
+
+/// One equation: factors of the unknowns, the right side and its error.
+type Equation = (Vec<Float>, Complex, f64);
+
+/// Solves the equations for `unknowns` numbers, each with its error. `None` is an unknown that
+/// the equations do not fix. Every unknown is taken from the equation that gives it best; the
+/// equations that remain must hold within their errors.
+fn solve(mut equations: Vec<Equation>, unknowns: usize) -> Result<Vec<Option<(Complex, f64)>>> {
+    let mut row_of = vec![None; unknowns];
+    let mut used = vec![false; equations.len()];
+    for c in 0..unknowns {
+        let quality = |e: &Equation| e.0[c].to_f64().abs() / e.2.max(f64::MIN_POSITIVE);
+        let free = (0..equations.len()).filter(|&r| !used[r] && !equations[r].0[c].is_zero());
+        let Some(pivot) = free.max_by(|&a, &b| quality(&equations[a]).total_cmp(&quality(&equations[b]))) else {
+            continue;
+        };
+        (used[pivot], row_of[c]) = (true, Some(pivot));
+        let (mut row, mut value, mut error) = equations[pivot].clone();
+        let factor = Float::with_val(WORKING_BITS, row[c].recip_ref());
+        row.iter_mut().for_each(|x| *x *= &factor);
+        value *= &factor;
+        error *= factor.to_f64().abs();
+        row[c] = Float::with_val(WORKING_BITS, 1);
+        for (r, other) in equations.iter_mut().enumerate() {
+            if r != pivot && !other.0[c].is_zero() {
+                let factor = std::mem::replace(&mut other.0[c], Float::new(WORKING_BITS));
+                for (x, y) in other.0.iter_mut().zip(&row).skip(c + 1) {
                     *x -= Float::with_val(WORKING_BITS, &factor * y);
                 }
+                other.1 -= Complex::with_val(WORKING_BITS, &value * &factor);
+                other.2 += factor.to_f64().abs() * error;
             }
         }
+        equations[pivot] = (row, value, error);
     }
-    Ok(m.into_iter().map(|row| row[n..].to_vec()).collect())
+    for (equation, _) in equations.iter().zip(&used).filter(|(_, used)| !**used) {
+        let left = modulus(&equation.1);
+        if left > LEFT_OVER * equation.2 {
+            return Err(Error::Accuracy(format!(
+                "integrals with different numerators contradict each other: {left:.1e} with an error of {:.1e}",
+                equation.2
+            )));
+        }
+    }
+    let fixed = |c: usize| {
+        let (row, value, error) = &equations[row_of[c]?];
+        let open = (0..unknowns).any(|d| row_of[d].is_none() && !row[d].is_zero());
+        (!open).then(|| (value.clone(), *error))
+    };
+    Ok((0..unknowns).map(fixed).collect())
 }
 
 impl Rewriting {
@@ -195,16 +222,15 @@ impl Rewriting {
         });
         let places = places.collect::<Result<Vec<usize>>>()?;
         let rounding = 2f64.powi(2 - COEFFICIENT_BITS as i32);
-        let order: HashMap<usize, usize> = known.iter().enumerate().map(|(i, (k, _))| (*k, i)).collect();
-        for &k in self.others.iter().filter(|k| from[**k].is_none()) {
-            out.errors[k][first..first + eps.len()].fill(MISSING);
-        }
+        // Masters that depend on others have no place and never a coefficient.
+        let wanted: Vec<usize> = self.others.iter().copied().filter(|k| places.contains(k)).collect();
+        let order: HashMap<usize, usize> = wanted.iter().enumerate().map(|(i, k)| (*k, i)).collect();
         for lane in 0..eps.len() {
             let at = first + lane;
-            let mut square = vec![vec![Float::new(WORKING_BITS); known.len()]; known.len()];
-            let mut right = vec![];
+            let mut equations = vec![];
             for (i, &(k, _)) in known.iter().enumerate() {
                 // W - A M over the masters that are the same in both.
+                let mut factors = vec![Float::new(WORKING_BITS); wanted.len()];
                 let (mut value, mut error) = (out.values[k][at].clone(), out.errors[k][at]);
                 for (function, &m) in places.iter().enumerate() {
                     let a = &rows[i][function][lane];
@@ -212,24 +238,19 @@ impl Rewriting {
                         continue;
                     }
                     if let Some(&j) = order.get(&m) {
-                        square[i][j] = Float::with_val(WORKING_BITS, a);
+                        factors[j] = Float::with_val(WORKING_BITS, a);
                         error += a.to_f64().abs() * rounding * modulus(&out.values[m][at]);
                     } else {
                         value -= Complex::with_val(WORKING_BITS, &out.values[m][at] * a);
                         error += a.to_f64().abs() * (out.errors[m][at] + rounding * modulus(&out.values[m][at]));
                     }
                 }
-                right.push((value, error));
+                equations.push((factors, value, error));
             }
-            let inverse = inverse(square)?;
-            for (row, &(k, _)) in inverse.iter().zip(&known) {
-                let (mut value, mut error) = (Complex::new(WORKING_BITS), 0.0);
-                for (a, (w, e)) in row.iter().zip(&right) {
-                    value += Complex::with_val(WORKING_BITS, w * a);
-                    error += a.to_f64().abs() * e;
-                }
-                out.values[k][at] = value;
-                out.errors[k][at] = error;
+            let solved = solve(equations, wanted.len())?;
+            for &k in &self.others {
+                let found = order.get(&k).and_then(|&j| solved[j].clone());
+                (out.values[k][at], out.errors[k][at]) = found.unwrap_or_else(|| (Complex::new(WORKING_BITS), MISSING));
             }
         }
         Ok(())
@@ -288,15 +309,32 @@ mod tests {
         }
     }
 
+    fn equation(factors: [i32; 3], value: f64, error: f64) -> Equation {
+        (factors.map(|x| Float::with_val(WORKING_BITS, x)).to_vec(), Complex::with_val(WORKING_BITS, (value, -value)), error)
+    }
+
     #[test]
-    fn an_inverse_is_one() {
-        let m = [[0, 2, 1], [3, 1, -4], [5, 0, 2]].map(|r| r.map(|x| Float::with_val(WORKING_BITS, x)).to_vec()).to_vec();
-        let n = inverse(m.clone()).unwrap();
-        for i in 0..3 {
-            for j in 0..3 {
-                let sum = (0..3).map(|k| Float::with_val(WORKING_BITS, &m[i][k] * &n[k][j])).fold(Float::new(WORKING_BITS), |a, b| a + b);
-                assert!((sum - (i == j) as u32).to_f64().abs() < 1e-100);
-            }
+    fn more_equations_than_unknowns() {
+        // x = 2, y = -3; z is not fixed by anything.
+        let good = vec![
+            equation([1, 1, 0], -1.0, 1e-3),
+            equation([2, 0, 0], 4.0, 1e-9),
+            equation([0, 5, 0], -15.0, 1e-8),
+            equation([1, 0, 0], 2.0 + 1e-3, 1e-3),
+        ];
+        let found = solve(good.clone(), 3).unwrap();
+        for (x, (right, error)) in found.iter().zip([(2.0, 5e-10), (-3.0, 2e-9)]) {
+            let (value, own) = x.as_ref().unwrap();
+            assert!((value.real().to_f64() - right).abs() < 1e-12 && (value.imag().to_f64() + right).abs() < 1e-12);
+            assert!((own / error - 1.0).abs() < 1e-6);
         }
+        assert!(found[2].is_none());
+        // A wrong equation is seen.
+        let mut wrong = good.clone();
+        wrong[0].1 += 0.1;
+        assert!(matches!(solve(wrong, 3), Err(Error::Accuracy(_))));
+        // x + z = 2 alone fixes neither.
+        let open = solve(vec![equation([1, 0, 1], 2.0, 1e-9)], 3).unwrap();
+        assert!(open.iter().all(Option::is_none));
     }
 }
