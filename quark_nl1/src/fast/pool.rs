@@ -55,6 +55,7 @@ pub fn run<const N: usize, const M: usize>(cx: &Ctx<N>, tp: &[T], other: bool) -
     // Taylor steps x -> x/2
     let kt = bits + 8; let mut buf: Vec<Vec<Ser<N, M>>> = vec![Vec::with_capacity(kt as usize + 1); nt];
     while lx > lend {
+        oneloop_live::stop::check();
         let x0 = xpt(lx); let h = -x0.shl(-1);
         for i in 0..nt {
             let n = tp[i].n as i64; let d = (x0 - Cx::real(xs[i])).recip(); let hd = -(h * d); let mut v = std::mem::take(&mut buf[i]); v.clear(); v.push(val[i]); let mut s = val[i]; let mut big = s.mag(); let mut low = 0;

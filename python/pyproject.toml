@@ -6,7 +6,17 @@ build-backend = "maturin"
 name = "pp-tth"
 version = "0.1.0"
 requires-python = ">=3.10"
-description = "Rust one-loop QCD amplitudes for top-pair plus Higgs production"
+description = "QCD matrix elements of p p > t t~ H: tree, one loop and two-loop parts"
+dependencies = ["numpy>=1.21"]
+
+[project.optional-dependencies]
+test = ["pytest"]
 
 [tool.maturin]
-module-name = "pp_tth"
+# The package is in python/pp_tth, with stubs and py.typed. This crate is its extension pp_tth._one_event, the calls for one event;
+# the calculator is the distribution pp-tth-evaluation (evaluation/python), which `just dev-install` builds too.
+python-source = "python"
+module-name = "pp_tth._one_event"
+strip = true
+# A checkout that was used has byte code next to the sources: not for a wheel.
+exclude = ["**/__pycache__/**", "**/*.pyc"]

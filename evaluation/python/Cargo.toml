@@ -1,0 +1,16 @@
+[package]
+name = "pp_tth_evaluation_python"
+version = "0.1.0"
+edition = "2024"
+license = "0BSD"
+publish = false
+
+[lib]
+name = "pp_tth_evaluation"
+crate-type = ["cdylib"]
+test = false
+doctest = false
+
+[dependencies]
+evaluation = { package = "pp_tth_evaluation", path = ".." }
+pyo3 = { version = "0.28", features = ["abi3-py310", "extension-module"] }

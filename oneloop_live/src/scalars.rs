@@ -324,6 +324,7 @@ pub fn evaluate_with<T: Real, const L: usize>(plan: &Plan, inv: &[T; 32], path: 
     if let Some((i, r)) = fault { j0[i] = j0[i].scale(T::from_f64(1.0 + r)); }
     let mut value: Vec<[Eps<T, L>; SHIFTS]> = vec![[Eps::ZERO; SHIFTS]; plan.nodes.len()];
     for id in 0..plan.nodes.len() {
+        crate::stop::check();
         value[id][0] = j0[id];
         for j in 1..SHIFTS { value[id][j] = raise(plan, &geo, &value, id, j).0; }
     }
@@ -337,7 +338,7 @@ fn solve_system<T: Real, const L: usize>(plan: &Plan, geo: &[Geometry<T>], (lo, 
     let mut val = start::<T, L>(plan, geo, T::from_f64(ya), terms, dim, &path.constants());
     let steps = (ya / yb).log2().ceil() as usize + path.extra_steps;
     let ys: Vec<f64> = (0..=steps).map(|i| if i == steps { yb } else { ya * (yb / ya).powf(i as f64 / steps as f64) }).collect();
-    for w in ys.windows(2) { step(plan, geo, &mut val, T::from_f64(w[0]), T::from_f64(w[1]), terms, dim); }
+    for w in ys.windows(2) { crate::stop::check(); step(plan, geo, &mut val, T::from_f64(w[0]), T::from_f64(w[1]), terms, dim); }
     Ok((finish(plan, geo, &val, T::from_f64(yb), terms, dim, path.strict)?, steps))
 }
 

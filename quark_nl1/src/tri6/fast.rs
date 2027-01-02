@@ -12,7 +12,7 @@ pub struct Fast<R> { pub bs: Base<R>, pub rg: RGeo<R>, pub mo: Mon, pub fnm: Fnu
 pub struct Info { pub steps: usize, pub nodes: usize, pub pole: f64, pub clear: f64, pub tail: f64, pub size: [f64; NG], pub po: [(f64, f64); NG] }
 impl<R: Real> Fast<R> {
     pub fn make(geo: &crate::tri6::ordinary::Geo<8>, nums: &[Num], k: &Kexp, lam: &[Vec<((u8, u8, u8), Hp, Hp)>], o: Opt) -> Self { let j = o.jit; let mo = Mon::new(); let fnm = fnum(&mo, nums, j); Fast { bs: base(geo, k, j), rg: rgeo(geo, j), fnm, mo, lam: lam.iter().map(|v| v.iter().map(|(k, a, b)| (*k, R::hpj(a, j), R::hpj(b, j))).collect()).collect(), cx: Ctx::get(), ru: rules(&o), inv: (0..=o.nt + 1).map(|n| if n == 0 { R::zero() } else { R::f(n as f64).recip() }).collect(), o } }
-    pub fn at_y(&self, y: R, yb: R) -> ([Cx<R>; NG], Info) {
+    pub fn at_y(&self, y: R, yb: R) -> ([Cx<R>; NG], Info) { oneloop_live::stop::check();
         let (bs, o) = (&self.bs, &self.o); let s = system(bs, y, yb); let red = reduce(&self.mo, bs, &self.rg, &self.fnm, y, yb, o.alt); let mm = red.iter().map(|x| x.1).max().unwrap(); let mom = moments(bs, &s, mm.max(1));
         let am0 = -s.m0; let m0f = am0.to_f64(); let rmax = s.roots.iter().map(|r| r.0.hypot(r.1)).fold(0.0, f64::max).max(m0f); let tmax = o.far * rmax / m0f; let lr = Cx::real(R::f(rmax)).ln(self.cx).re; let inf = infinity(bs, &s, &mom, rmax, lr, o.ninf);
         // reference: lambda at this y as polynomial in b

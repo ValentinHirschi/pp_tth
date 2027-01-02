@@ -85,6 +85,7 @@ impl Family {
         }
         let half = Rational::from((1, 2));
         while let Some((key, c)) = work.pop_last() {
+            oneloop_live::stop::check();
             let (deg, s, sh, n) = key;
             if c.is_zero() || self.scaleless(s) {
                 continue;

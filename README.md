@@ -10,6 +10,55 @@ The native calculation uses Rust, HEPKit, Symbolica, RustRed and RustFlow. An in
 
 For the complete two-loop gluon-fusion calculation, generation with five labelled massless flavours and one massive top gives 5,678 diagrams. Amputating external self energies and removing provably scaleless integrals leaves 5,370 candidates in 1,844 fixed-label denominator families. The all-flavour infrared poles and the finite contributions described below are available. The full finite gluon-fusion amplitude is still in progress. [Graph inventory](benchmarks/two-loop-gg-full-family-inventory.json) · [Signed eight-line family matches](benchmarks/two-loop-eight-line-classification.json)
 
+## All terms from one call
+
+The Python module has the form of [pp_hj](https://github.com/ValentinHirschi/pp_hj): a calculator, points, names of terms, numpy arrays. Rust 1.96 or newer, a C compiler, `m4` and `make` are needed.
+
+```sh
+just dev-install          # the program and the module, in the active environment or in .venv
+source .venv/bin/activate
+just test                 # the Rust and the Python tests
+python example/steer.py   # every term of today at the five published points and at a random one, with its time
+```
+
+```python
+import pp_tth
+
+calc = pp_tth.Calculator(pp_tth.Parameters(mt=173.3, mh=125), precision=1e-8, threads=4, progress=True)
+out = calc.evaluate(momenta, channel="gg", terms=["|tree|^2", "2Re(1loop tree*)"], scheme="bare", detailed=True)
+out["values"]["2Re(1loop tree*)"]      # one row per point, one column per power of eps: out.powers
+out.to_csv("numbers.csv")              # also to_json, to_text, and a table in Jupyter and marimo
+
+point = ["12", "-147/50", "-19/5", "-399/100", "-73/25"]
+calc.evaluate(invariants=point, channel="qq~", terms="2Re(2loop tree*)[nl^1]", scheme="subtracted")
+pp_tth.terms()                         # every term, and what is there for which channel and scheme
+```
+
+`momenta` have the shape (n, 5, 4): (E, px, py, pz) in GeV of beam, beam, top, antitop, Higgs. `invariants` have the shape (n, 5): s12, t13, t14, t23, t24 in units of m_t². Texts, fractions and decimal numbers are taken exactly. Without `detailed` only the arrays come back: a point that fails raises `KinematicsError` or `AccuracyError`, a missed precision gives `PrecisionWarning`, and a term that is not there raises `UnsupportedError`. Ctrl-C and the interrupt button of a notebook stop a call within two seconds.
+
+| Term | Where it is there |
+| --- | --- |
+| `\|tree\|^2`, `2Re(1loop tree*)`, `\|1loop\|^2` and their light-flavour parts | both channels, every scheme, any masses and scale |
+| `2Re(2loop tree*)[nl^2]` | the same |
+| `2Re(2loop tree*)[poles]`, the four poles | gluons, renormalised, `n_light=5` |
+| `2Re(2loop tree*)[nl^1 poles]` | both channels, renormalised |
+| `2Re(2loop tree*)[nl^1]`, also split by `nh^0` and `nh^1` | quarks, subtracted, m_H/m_t = 125/173.3, mu = m_t |
+| `2Re(2loop tree*)`, its parts without light-quark loops and by powers of N | not there yet; [`evaluation/src/two_loop.rs`](evaluation/src/two_loop.rs) is the one place where that calculation is put in |
+
+The numbers are the coefficients of g_s⁴ (m_t/v)² (α_s/4π)^loops, summed over spins and colours, in GeV⁻²; `normalization="matrix-element"` gives them with the couplings and the average over the beams. `evaluate` explains all arguments. No term of today needs a Symbolica licence.
+
+The package has two extension modules. The calculator is the crate [`evaluation`](evaluation) with a workspace of its own and no Symbolica in it; it is built in minutes. The calls for one event are the crate [`python`](python) in the workspace of the repository, which is bound to Symbolica 3.0. The complete two-loop part will need 3.1, and RustFlow for 3.1 comes with a version of gammaloop to which the main crate is not ported.
+
+The program does the same. Points come from a file or standard input, as JSON or as lines of 5 or 20 numbers.
+
+```sh
+pp_tth eval --channel gg --term "2Re(1loop tree*)" --invariants "12 -147/50 -19/5 -399/100 -73/25" --csv
+pp_tth terms
+pp_tth licence
+```
+
+The calls for one event below are as they were. The program without a subcommand reads JSON; `just dev-install` also puts that program under the name `pp_tth_one_event`.
+
 ## All-flavour two-loop poles in gluon fusion
 
 Use the JSON contribution `full_gluon_poles` with `channel="gg"` and `n_light=5`, or the Python function `pp_tth.full_gluon_poles(momenta, mt, mh, mu_squared)`. Both return signed \(2\langle M^{(0)}|M^{(2)}\rangle\) in GeV⁻² with \((\alpha_s^{(5)}(\mu)/(4\pi))^2\) stripped, a decoupled massive top and on-shell top mass, Yukawa and residue. Each spin result reports its highest complete Laurent power: ε⁻¹ in HV, ε⁻² in CDR. The one-loop input is computed at every event ([example](#all-gluon-poles-in-one-call)). The first three real CDR poles agree with the published totals at seven events, including 2, 5 and 10 TeV. [Published-point checks](benchmarks/full-gluon-ir-poles.json)
@@ -176,7 +225,7 @@ For the native gluon CDR simple pole, set `last_epsilon_power=1` and request `na
 
 ## Python
 
-From the checkout, run `python -m pip install ./python` to build the PyO3 extension. Python calls the same Rust entry points and accepts the same momenta. The following calls take the first entry of the example’s `points` array as `momenta`.
+These are the calls for one event; for the calculator see [All terms from one call](#all-terms-from-one-call). From the checkout, `just dev-install` or `python -m pip install ./python` builds the module. Python calls the same Rust entry points and accepts the same momenta. The following calls take the first entry of the example’s `points` array as `momenta`.
 
 ```python
 import pp_tth

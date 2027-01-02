@@ -534,6 +534,42 @@ fn once<T: Real, const L: usize, U: Real, const M: usize>(r: &Request, p: &Point
     Ok(answer)
 }
 
+/// The sum of |tree|^2 over helicities and colours, without any loop: value, error, and the change under the rounding of the input.
+/// Two frames, the second with the longer number type; longer types until the digits asked for are there. The loop entries of `r` are not used.
+pub fn tree(r: &Request) -> Result<(Wide, f64, f64), Refusal> {
+    check_digits(r.digits).map_err(Refusal::Input)?;
+    let p = r.point().map_err(Refusal::Input)?;
+    fn sum<T: Real>(r: &Request, p: &[[Wide; 4]; 5], rotated: bool) -> Result<Wide, Refusal> {
+        let ev = event::<T>(r, p, rotated)?;
+        let s = crate::amplitude::born(&ev).iter().fold(C::<T>::ZERO, |s, b| s + colour_product(r.channel, b, b));
+        let m = r.top_mass.to::<T>();
+        Ok((s.re / (m * m)).wide())
+    }
+    fn pair<T: Real, U: Real>(r: &Request, p: &Point) -> Result<(Wide, f64), Refusal> {
+        let (a, b) = (sum::<T>(r, &p.momenta, false)?, sum::<U>(r, &p.momenta, true)?);
+        Ok((a, 10.0 * (a - b).to_f64().abs() + 2f64.powi(3 - T::BITS as i32) * a.to_f64().abs()))
+    }
+    let enough = |x: &(Wide, f64)| x.1 <= 10f64.powi(-(r.digits as i32)) * x.0.to_f64().abs();
+    let mut x = (Wide::ZERO, f64::INFINITY);
+    for level in match r.digits { 0..=23 => 0, 24..=62 => 1, 63..=100 => 2, _ => 3 }..4 {
+        x = match level { 0 => pair::<Dd, Q256>(r, &p)?, 1 => pair::<Q256, Fl<6>>(r, &p)?, 2 => pair::<Fl<6>, Fl<8>>(r, &p)?, _ => pair::<Fl<8>, Wide>(r, &p)? };
+        if enough(&x) { break; }
+    }
+    if !x.1.is_finite() { return Err(Refusal::Unstable { difference: f64::INFINITY, limit: api::LIMIT_NORMAL, smallest_gram: 0.0 }); }
+    let mut input = 0f64;
+    if p.size.iter().flatten().any(|x| *x > 0.0) {
+        // Enlarged until doubles of doubles resolve it; the change is linear.
+        let (top, largest) = (p.momenta.iter().map(|v| v[0].to_f64()).fold(0.0, f64::max), p.size.iter().flatten().fold(0.0f64, |a, b| a.max(*b)));
+        let gain = (1e-12 * top / largest).max(1.0);
+        for sample in 0..2 {
+            let mut sign = api::signs(sample);
+            let q: [[Wide; 4]; 5] = std::array::from_fn(|i| std::array::from_fn(|m| p.momenta[i][m] + Wide::from_f64_any(p.size[i][m] * gain * sign())));
+            input = input.max((sum::<Q256>(r, &q, false)? - x.0).to_f64().abs() / gain);
+        }
+    }
+    Ok((x.0, x.1, api::INPUT_SAFETY * input))
+}
+
 /// The answer for the amplitudes in the form of `api`: doubles, whose errors contain the last bit of a double.
 pub fn as_doubles(r: &Request, x: &Answer) -> Option<OneLoop> {
     if r.contribution != Contribution::FullVirtual { return None; }

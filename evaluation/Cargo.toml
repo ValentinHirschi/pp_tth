@@ -1,0 +1,34 @@
+[package]
+name = "pp_tth_evaluation"
+version = "0.1.0"
+edition = "2024"
+license = "0BSD"
+rust-version = "1.96"
+description = "One call for all terms of p p > t t~ H, and the program pp_tth"
+publish = false
+
+# A workspace of its own: the workspace of the repository is bound to Symbolica 3.0, the complete two-loop part will need 3.1.
+# Nothing here uses Symbolica yet.
+[workspace]
+members = ["python"]
+default-members = [".", "python"]
+resolver = "3"
+
+[lib]
+name = "evaluation"
+
+# Installed as `pp_tth`; the program for one event has that name in the other workspace and is installed as `pp_tth_one_event`.
+[[bin]]
+name = "pp_tth_eval"
+path = "src/bin/pp_tth_eval.rs"
+
+[dependencies]
+oneloop_live = { path = "../oneloop_live" }
+quark_nl1 = { path = "../quark_nl1", default-features = false, features = ["gmp"] }
+rug = { version = "1.28", default-features = false, features = ["float", "integer", "rational"] }
+
+[profile.release]
+debug = false
+
+[profile.test]
+opt-level = 3

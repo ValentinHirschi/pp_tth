@@ -1,3 +1,5 @@
+//! The calls for one event. In the Python package `pp_tth` they are the module `_one_event`, which the package exports again;
+//! the calculator for all terms is the crate in `evaluation/python`.
 use core_calculation::amplitude::C64;
 use core_calculation::calculator::{
     ComplexWaypoint, FULL_VIRTUAL_COUPLING_SCHEME, FULL_VIRTUAL_N_LIGHT,
@@ -571,8 +573,8 @@ impl FullCalculator {
     }
 }
 
-#[pymodule]
-fn pp_tth(module: &Bound<'_, PyModule>) -> PyResult<()> {
+/// The calls for one event.
+fn register(module: &Bound<'_, PyModule>) -> PyResult<()> {
     module.add_class::<Calculator>()?;
     module.add_class::<FullCalculator>()?;
     module.add_function(wrap_pyfunction!(published_anchor, module)?)?;
@@ -582,4 +584,16 @@ fn pp_tth(module: &Bound<'_, PyModule>) -> PyResult<()> {
     module.add_function(wrap_pyfunction!(full_gluon_poles, module)?)?;
     module.add_function(wrap_pyfunction!(two_loop_light_poles, module)?)?;
     module.add_function(wrap_pyfunction!(born_and_poles, module)?)
+}
+
+/// The library itself as a module, as scripts load it that take `libpp_tth.so` by its path.
+#[pymodule]
+fn pp_tth(module: &Bound<'_, PyModule>) -> PyResult<()> {
+    register(module)
+}
+
+/// The module inside the package.
+#[pymodule]
+fn _one_event(module: &Bound<'_, PyModule>) -> PyResult<()> {
+    register(module)
 }

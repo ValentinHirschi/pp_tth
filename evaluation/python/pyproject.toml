@@ -1,0 +1,14 @@
+[build-system]
+requires = ["maturin>=1.9,<2"]
+build-backend = "maturin"
+
+[project]
+name = "pp-tth-evaluation"
+version = "0.1.0"
+requires-python = ">=3.10"
+description = "The calculator of the Python package pp_tth"
+dependencies = ["numpy>=1.21"]
+
+[tool.maturin]
+module-name = "pp_tth_evaluation"
+strip = true
