@@ -226,3 +226,12 @@ fn the_complete_part_says_what_is_missing() {
     let x = heavier.evaluate(&ask(Channel::Gluons, &["loop2_tree"], Scheme::Subtracted), &Monitor::new()).unwrap();
     assert!(matches!(&x.failures[0][..], [(0, Error::Unsupported(m))] if m.contains("1250/1733")), "{:?}", x.failures);
 }
+
+/// A path that only converged is told in the table, without a warning.
+#[test]
+fn only_bad_or_unknown_paths_give_a_warning() {
+    let report = |guarded, warn, way: &str| Some(two_loop::Report { guarded, warn, way: way.into(), ..Default::default() });
+    let reports = vec![report(true, false, "checked"), report(false, false, "path check: converged"), report(false, true, "not checked"), None];
+    let x = Evaluation { terms: vec![], invariants: vec![], mu_r: vec![], failures: vec![], reports, seconds: 0.0 };
+    assert_eq!(x.warnings(), ["point 2: not checked"]);
+}

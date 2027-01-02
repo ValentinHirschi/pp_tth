@@ -36,7 +36,7 @@ pub struct Settings {
     pub all_sets: bool,
     /// What happens to families whose error is too large for the precision.
     pub second_set: SecondSet,
-    /// Refuse a number whose path from the stored event has not been checked for singular points. Without it there is a warning.
+    /// Refuse every path that is not known to be regular, also those that only converged.
     pub require_guarded: bool,
     /// For tests: give a number also over a path that is known to be bad.
     pub unguarded: bool,

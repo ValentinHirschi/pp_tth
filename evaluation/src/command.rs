@@ -27,11 +27,11 @@ pp_tth eval [FILE] --channel CHANNEL --term TERM [options]
     --save FOLDER          for finished parts; the same call again takes them (default ~/.cache/pp_tth). Ctrl-C loses no finished part
     --data FOLDER          of the data (default $PP_TTH_DATA_DIR, else ~/.local/share/pp_tth)
     --start NAME           the stored event to start from (default: the nearest for each part)
-    --second-start         carry the integrals over a second way too and compare; twice the time
+    --second-start         carry the integrals over a second way too and compare; twice the time. A proof only if the values at the two stored events were calculated independently
     --second-set never     do not calculate families of graphs again whose error is too large for the precision (default: auto)
     --all-sets             take all values of eps for all families from the start: about twice the time
-    --require-guarded      refuse a number whose path has not been checked for singular points, in place of a warning
-    --unguarded            give a number although its path is known to cross a singular point
+    --require-guarded      refuse every path that is not known to be regular, also those that only converged
+    --unguarded            give a number although its path crosses a threshold or another way gave other values
     --csv | --json         instead of a table
     --output FILE          write there instead of standard output
 pp_tth terms [--csv]       the terms, and what is there for which channel and scheme
