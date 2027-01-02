@@ -172,8 +172,8 @@ fn eval(arguments: &[String]) -> Done {
 fn watched(calculator: &Calculator, request: &Request) -> Result<Evaluation> {
     let monitor = Monitor::new();
     std::thread::scope(|scope| {
-        let caller = std::thread::current();
-        let work = scope.spawn(|| { let x = calculator.evaluate(request, &monitor); caller.unpark(); x });
+        let (caller, monitor) = (std::thread::current(), &monitor);
+        let work = scope.spawn(move || { let x = calculator.evaluate(request, monitor); caller.unpark(); x });
         let mut next = Instant::now() + Duration::from_secs(10);
         while !work.is_finished() {
             std::thread::park_timeout(next.saturating_duration_since(Instant::now()).max(Duration::from_millis(1)));

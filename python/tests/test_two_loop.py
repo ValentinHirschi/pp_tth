@@ -73,7 +73,7 @@ def through_python(channel, name, point, save):
     # Another scheme and another scale of the same point cost nothing more, and the poles are those predicted from one loop.
     for scheme, mu in (("bare", 173.3), ("renormalised", 250)):
         more = calc.evaluate(**{**ask, "terms": [WHOLE, f"{WHOLE}[poles]"]}, scheme=scheme, mu_r=mu, detailed=True)
-        assert more.seconds < 120
+        assert more["two_loop"] == out["two_loop"]  # the same calculation
         a, b = (more["values"][t][0, :4] for t in more.powers)
         np.testing.assert_allclose(a, b, rtol=1e-6)
 

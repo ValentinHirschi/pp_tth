@@ -1,6 +1,5 @@
 //! The number that a user asks for: the finite remainder of a whole channel.
 use crate::chart::Channel;
-use crate::kinematics::Event;
 use crate::laurent::ORDERS;
 use crate::whole::Part;
 use serde::Serialize;
@@ -63,6 +62,7 @@ fn average(channel: Channel) -> f64 {
 mod tests {
     use super::*;
     use crate::chart::{Evaluation, Kind, Line, LineName};
+    use crate::kinematics::Event;
     use crate::known::{Known, KnownSum, known};
     use crate::whole::{ALL, Whole};
     use rug::{Complex, Rational};

@@ -48,5 +48,5 @@ pub use rustflow::{CancellationToken, RunContext};
 /// Whether Symbolica has a licence. Without one it allows one thread in one program, and the
 /// calculator needs more.
 pub fn licensed() -> bool {
-    symbolica::LicenseManager::is_licensed()
+    symbolica::license::LicenseManager::is_licensed()
 }
