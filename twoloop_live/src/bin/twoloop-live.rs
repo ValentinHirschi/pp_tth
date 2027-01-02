@@ -69,8 +69,12 @@ struct Request {
     /// Errors of the stored integrals carried in full.
     #[serde(default)]
     check: bool,
-    /// Eight values of eps for every chart of the data folder and not sixteen: `smaller` or
-    /// `larger` ones where the data have both.
+    /// All values of eps that the data have, for every chart from the start. Without it every
+    /// chart starts with one set of eight, and takes the others if its error is too large.
+    #[serde(default)]
+    all_sets: bool,
+    /// For tests: one set of eight values and no other, the `smaller` or the `larger` ones where
+    /// the data have both.
     one_set: Option<OneSet>,
     /// A line on standard error after every job.
     #[serde(default)]
@@ -145,6 +149,8 @@ struct Asked {
     whole: Vec<Channel>,
     /// Charts of the same channels that were not asked for.
     left_out: Vec<String>,
+    /// The data with all values of eps, if the charts have a part of them.
+    fuller: Option<Library>,
 }
 
 fn asked(request: &Request) -> Result<Asked> {
@@ -156,8 +162,12 @@ fn asked(request: &Request) -> Result<Asked> {
     };
     let place = twoloop_data::place::directory(request.data.as_ref().map(|d| d.as_ref()))?;
     let mut library = Library::open(&place, records.as_ref())?;
-    if let Some(set) = request.one_set {
-        library.one_set(set == OneSet::Larger)?;
+    if request.all_sets && request.one_set.is_some() {
+        return Err(Error::Unsupported("\"all_sets\" and \"one_set\" exclude each other".into()));
+    }
+    let fuller = (!request.all_sets && request.one_set.is_none()).then(|| library.clone());
+    if !request.all_sets {
+        library.one_set(request.one_set == Some(OneSet::Larger))?;
     }
     let library = library;
     library.check_nodes()?;
@@ -213,6 +223,7 @@ fn asked(request: &Request) -> Result<Asked> {
     Ok(Asked {
         left_out: left_out.map(|(channel, name)| format!("{channel}/{name}")).collect(),
         charts,
+        fuller,
         products: whole.iter().map(|c| library.factors(*c)).collect::<Result<_>>()?,
         whole,
     })
@@ -248,7 +259,7 @@ fn run() -> Result<Value> {
         save: request.save.as_ref().map(Into::into),
     };
     let begin = std::time::Instant::now();
-    let Asked { charts, products, whole, left_out } = asked(&request)?;
+    let Asked { charts, products, whole, left_out, fuller } = asked(&request)?;
     let load = begin.elapsed().as_secs_f64();
     if request.plan {
         return Ok(json!({"load_seconds": load, "jobs": calculator::plan(&charts, &event, &options)?}));
@@ -281,6 +292,9 @@ fn run() -> Result<Value> {
         }
     }
     let known_done = used().0;
+    let mut call = calculator::Call::new(&event, &options, &context)?;
+    call.fuller = fuller.as_ref();
+    let mut again = vec![];
     let mut refused = vec![];
     let mut evaluations = vec![];
     if request.keep_going {
@@ -291,7 +305,7 @@ fn run() -> Result<Value> {
             }
         }
     } else {
-        evaluations = calculator::evaluate_once(&charts, &event, &options, &context)?;
+        evaluations = calculator::evaluate_once(&charts, &call)?;
     }
     let single = evaluations.len();
     evaluations.extend(products_done);
@@ -308,7 +322,7 @@ fn run() -> Result<Value> {
         let goals = whole.iter().filter_map(|c| Some((*c, remainder(*c, &evaluations).ok()?.allowed_in_the_sum(of_result))));
         let goals = goals.collect::<std::collections::BTreeMap<_, _>>();
         let allowed = |channel: Channel, sum: &sum::Series| goals.get(&channel).copied().unwrap_or(options.accuracy * sum::size(sum));
-        calculator::repeat(&charts, &event, &options, &context, &mut evaluations[..single], &allowed)?;
+        again = calculator::repeat(&charts, &call, &mut evaluations[..single], &allowed)?;
     }
     // Nothing that was made is thrown away: what is not good is named in the answer, on standard
     // error and by the exit code.
@@ -404,7 +418,7 @@ fn run() -> Result<Value> {
         "not_met": not_met, "weak_parts": weak,
         "channels_at_n_3_with_5_light_flavours": whole_sums.iter().map(|(c, s)| json!({"channel": c, "series": series(&s.values, &s.errors)})).collect::<Vec<_>>(),
         "cost": {"cpu_seconds": cpu, "elapsed_seconds": begin.elapsed().as_secs_f64(), "peak_gib": peak, "threads": options.threads, "cpu_by_step": steps},
-        "refused": refused, "left_out": left_out, "poles": poles, "finite_remainders": remainders, "invariants": event.invariants.iter().map(|x| x.to_string()).collect::<Vec<_>>(),
+        "calculated_again": again, "refused": refused, "left_out": left_out, "poles": poles, "finite_remainders": remainders, "invariants": event.invariants.iter().map(|x| x.to_string()).collect::<Vec<_>>(),
         "meaning": "bare Born projections of single graphs, 2 conj(M0) M2 summed over spins and colours, in GeV^-2; g_s^8 (g_s^4 of the Born square and g_s^4 of two loops) and the Yukawa coupling squared are taken out, the factor (16 pi^2)^-2 of two loops is inside; poles of a part do not cancel",
         "load_seconds": load, "charts": charts, "sums": sums.collect::<Vec<_>>(),
         "renormalised_parts": apart,
