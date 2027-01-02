@@ -180,7 +180,7 @@ struct Tried {
 /// series is the larger part of their error and [`Call::fuller`] has more, with more digits of
 /// the integrals if the rest is the larger part, since large terms cancel in a few charts; then
 /// with both if the other part is the larger one now. `found` are the results of `charts` in the same order. What still misses after that is left so.
-pub fn repeat(charts: &[Chart], call: &Call, found: &mut [Evaluation], allowed: &dyn Fn(Channel, &Series) -> f64) -> Result<Vec<Again>> {
+pub fn repeat<C: Borrow<Chart> + Sync>(charts: &[C], call: &Call, found: &mut [Evaluation], allowed: &dyn Fn(Channel, &Series) -> f64) -> Result<Vec<Again>> {
     if charts.len() != found.len() {
         return Err(Error::Internal("a result for every chart is needed".into()));
     }
@@ -199,16 +199,25 @@ pub fn repeat(charts: &[Chart], call: &Call, found: &mut [Evaluation], allowed: 
         let wants = |t: &Tried| !t.all_eps && t.cut >= t.rest;
         let read = spoilers.iter().copied().filter(|i| wants(&tried[i])).collect::<Vec<_>>();
         let fuller = parallel(call.options.threads.max(1), read.len(), |i| {
-            let chart = charts[read[i]].description();
+            let chart = charts[read[i]].borrow().description();
             call.fuller.map_or(Ok(None), |library| library.fuller(chart.channel, &chart.name, chart.eps.len()))
         });
         let mut now = vec![];
         for (place, chart) in read.iter().zip(fuller) {
             let state = tried.get_mut(place).expect("entered above");
             state.all_eps = true;
-            state.fuller = chart?;
-            if state.fuller.is_some() {
-                now.push(*place);
+            match chart {
+                Ok(Some(chart)) => {
+                    state.fuller = Some(chart);
+                    now.push(*place);
+                }
+                Ok(None) => {}
+                // The data of the other values of eps cannot be read: the result there is stays.
+                Err(why) => {
+                    let Evaluation { chart, channel, .. } = &found[*place];
+                    let before = sum::largest_error(&found[*place]);
+                    log.push(Again { chart: chart.clone(), channel: *channel, values_of_eps: 0, integral_digits: 0, error_before: before, error: None, refused: Some(why.to_string()) });
+                }
             }
         }
         for place in spoilers {
@@ -228,7 +237,7 @@ pub fn repeat(charts: &[Chart], call: &Call, found: &mut [Evaluation], allowed: 
             }
             let digits = call.options.integral_digits + if more_digits { MORE_DIGITS } else { 0 };
             let options = Options { integral_digits: digits, ..call.options.clone() };
-            let again = group.iter().map(|i| tried[i].fuller.as_ref().unwrap_or(&charts[*i])).collect::<Vec<_>>();
+            let again = group.iter().map(|i| tried[i].fuller.as_ref().unwrap_or(charts[*i].borrow())).collect::<Vec<_>>();
             let counts = again.iter().map(|c| c.description().eps.len()).collect::<Vec<_>>();
             let results = run(&again, call, &options, Refusal::EndsTheChart)?;
             for ((place, values_of_eps), better) in group.into_iter().zip(counts).zip(results) {
@@ -255,7 +264,12 @@ pub fn repeat(charts: &[Chart], call: &Call, found: &mut [Evaluation], allowed: 
     Ok(log)
 }
 
-/// The same, but a refusal ends one chart only. For tests: a sum needs all charts.
+/// The same as [`evaluate_once`], but a refusal ends one chart only. For tests: a sum needs all charts.
+pub fn evaluate_once_each(charts: &[Chart], call: &Call) -> Result<Vec<Result<Evaluation>>> {
+    run(charts, call, call.options, Refusal::EndsTheChart)
+}
+
+/// Charts for themselves: a refusal ends one chart only, and the accuracy is asked of every line.
 pub fn evaluate_each(charts: &[Chart], event: &Event, options: &Options, context: &RunContext) -> Result<Vec<Result<Evaluation>>> {
     run(charts, &Call::new(event, options, context)?, options, Refusal::EndsTheChartAlsoForALine)
 }

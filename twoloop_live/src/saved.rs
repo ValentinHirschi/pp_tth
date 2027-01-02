@@ -220,12 +220,14 @@ mod tests {
         bytes[middle] ^= 1;
         std::fs::write(&path, bytes).unwrap();
         assert!(saved.read(&key(14)).is_none());
+        let eps = (1..=4).flat_map(|n| [Rational::from((n, 701)), Rational::from((-n, 701))]).collect::<Vec<_>>();
+        let points = Points { fits: Arc::new(Fits::new(eps.clone(), WORKING_BITS).unwrap()), values: vec![found.values[0][0].clone(); 8], errors: vec![0.3; 8] };
         let line = Line {
             name: LineName { graph: "D1".into(), kind: crate::chart::Kind::TwoLoopTree, power_of_n: -2, heavy_loops: 0, light_loops: 1, born_order: None },
             values: found.values[0].clone(),
             errors: vec![0.1],
             cut: vec![0.05],
-            points: None,
+            points: Some(points.clone()),
             second_start_difference: None,
         };
         let chart = Evaluation {
@@ -243,6 +245,8 @@ mod tests {
         saved.write_chart("key", &chart).unwrap();
         let back = saved.read_chart("key").unwrap();
         assert_eq!((&back.chart, &back.lines[0].name, &back.lines[0].values, back.guarded), (&chart.chart, &chart.lines[0].name, &chart.lines[0].values, false));
+        let same = back.lines[0].points.as_ref().unwrap();
+        assert_eq!((&same.fits.eps, &same.values, &same.errors, &back.lines[0].cut), (&eps, &points.values, &points.errors, &vec![0.05]));
         assert!(back.transports[0].saved && back.cpu_seconds == 0.0);
         std::fs::remove_dir_all(folder).unwrap();
     }

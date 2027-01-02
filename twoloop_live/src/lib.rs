@@ -38,6 +38,7 @@ pub mod schedule;
 pub mod stored;
 pub mod sum;
 pub mod traces;
+pub mod version;
 pub mod whole;
 mod wide;
 

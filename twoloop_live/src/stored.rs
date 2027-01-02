@@ -25,6 +25,8 @@ use std::collections::{BTreeMap, BTreeSet, HashMap};
 use std::path::{Path, PathBuf};
 use std::sync::{Arc, Mutex, OnceLock};
 use twoloop_data::charts::{self, Charts, Reductions};
+use twoloop_data::compared::{Data, Version};
+use twoloop_data::install::Release;
 use twoloop_data::node::{Entry, LANES, Node};
 use twoloop_data::verdicts::{Chains, Link, Word};
 use twoloop_data::{place, system};
@@ -64,7 +66,7 @@ type Slot = Arc<OnceLock<Result<Arc<WaySystem>>>>;
 
 /// What the charts share.
 pub(crate) struct Shared {
-    pub(crate) directory: PathBuf,
+    pub(crate) data: Data,
     records: PathBuf,
     /// Values of eps by the name of the set.
     pub(crate) eps: BTreeMap<String, Vec<String>>,
@@ -85,14 +87,26 @@ pub struct Library {
 
 impl Library {
     /// `directory` is the data folder, see [`twoloop_data::place::directory`]. Records are
-    /// kept in `records`; the folder is made when it is needed.
+    /// kept in `records`; the folder is made when it is needed. Every file is compared with the
+    /// index of the installation when it is read, and refused by name if it differs.
     pub fn open(directory: &Path, records: &Path) -> Result<Self> {
-        let list = Charts::open(directory)?;
+        Self::with(Data::open(directory, &Release::known()?)?, records)
+    }
+
+    /// The same for a folder with own files that no index knows: nothing is compared, and
+    /// [`Library::version`] says so.
+    pub fn open_own(directory: &Path, records: &Path) -> Result<Self> {
+        Self::with(Data::own(directory), records)
+    }
+
+    fn with(mut data: Data, records: &Path) -> Result<Self> {
+        let directory = data.directory().to_owned();
+        let list = Charts::open(&data)?;
         if fraction(&list.mh2_over_mt2)? != higgs_mass_squared() {
             return Err(Error::Data("the data belong to another ratio of the masses".into()));
         }
         let (mut nodes, mut chains): (Vec<Node>, Chains) = Default::default();
-        for path in twoloop_data::install::nodes(directory) {
+        for path in twoloop_data::install::nodes(&directory) {
             let node = Node::open(&path)?;
             if fraction(&node.head.mh2_over_mt2)? != higgs_mass_squared() {
                 return Err(Error::Data(format!("{}: made for another ratio of the masses", path.display())));
@@ -100,11 +114,17 @@ impl Library {
             if nodes.iter().any(|n| n.head.name == node.head.name) {
                 return Err(Error::Data(format!("{}: a second point with the name {}", path.display(), node.head.name)));
             }
-            chains.read(&node, &path);
+            // The blocks have digests of their own. What is known of their ways has none: if a part
+            // has the file, it must be that one.
+            let inside = |path: &Path| path.strip_prefix(&directory).unwrap_or(path).to_string_lossy().into_owned();
+            data.in_index(&inside(&path));
+            if let Some(ways) = data.read_if_there(&inside(&twoloop_data::verdicts::path(&path)))? {
+                chains.take(&node, &ways);
+            }
             nodes.push(node);
         }
         let starts = Starts::new(&nodes)?;
-        let shared = Shared { directory: directory.into(), records: records.into(), eps: list.eps, nodes, chains, starts, systems: Mutex::default(), digests: Mutex::default() };
+        let shared = Shared { data, records: records.into(), eps: list.eps, nodes, chains, starts, systems: Mutex::default(), digests: Mutex::default() };
         Ok(Self { shared: Arc::new(shared), charts: list.charts })
     }
 
@@ -152,6 +172,16 @@ impl Library {
         })
     }
 
+    /// Which data these are, and whether they are compared with the index.
+    pub fn version(&self) -> &Version {
+        self.shared.data.version()
+    }
+
+    /// Names of the stored points with the digest of their content ([`Node::digest`]).
+    pub fn node_digests(&self) -> impl Iterator<Item = (&str, String)> {
+        self.shared.nodes.iter().map(|n| (n.head.name.as_str(), n.digest()))
+    }
+
     /// Names and invariants (not exchanged) of the stored points.
     pub fn nodes(&self) -> impl Iterator<Item = (&str, &[String; 5])> {
         self.shared.nodes.iter().map(|n| (n.head.name.as_str(), &n.head.invariants))
@@ -160,10 +190,10 @@ impl Library {
     /// The products of loops and insertions of a channel, closed loops included.
     pub fn factors(&self, channel: Channel) -> Result<Factors> {
         let names = match channel {
-            Channel::Gluons => ["factors-gg", "factors-gg-light"],
-            Channel::Quarks => ["factors-qq", "factors-qq-top"],
+            Channel::Gluons => ["loops/factors-gg", "loops/factors-gg-light"],
+            Channel::Quarks => ["loops/factors-qq", "loops/factors-qq-top"],
         };
-        Factors::load(&names.map(|n| self.shared.directory.join("loops").join(n)))
+        Factors::of_data(&self.shared.data, &names)
     }
 
     /// The entry of a chart in the list.
@@ -181,7 +211,7 @@ impl Library {
     pub fn numerators(&self, channel: &str, name: &str) -> Result<Vec<Numerator>> {
         let chart = self.entry(channel, name)?;
         let files = (0..chart.numerators.len()).map(|n| chart.numerator(n));
-        files.map(|f| Numerator::from_bytes(&place::read(&self.shared.directory.join(f))?)).collect()
+        files.map(|f| Numerator::from_bytes(&self.shared.data.read(&f)?)).collect()
     }
 
     /// A chart whose coefficients come from the recorded reduction in the data, or, if the data
@@ -198,11 +228,11 @@ impl Library {
         let chart = self.entry(channel, name)?;
         let mut files = vec![chart.equations()];
         files.extend((0..chart.numerators.len()).map(|n| chart.numerator(n)));
-        if let Some(found) = Reductions::open(&self.shared.directory, channel)?.and_then(|l| l.charts.get(name).map(|c| c.record.clone())) {
+        if let Some(found) = Reductions::open(&self.shared.data, channel)?.and_then(|l| l.charts.get(name).map(|c| c.record.clone())) {
             files.push(format!("reductions/{found}"));
         }
         let digest = |file: String| {
-            let bytes = std::fs::read(self.shared.directory.join(&file)).map_err(|e| Error::Data(format!("{file}: {e}")))?;
+            let bytes = self.shared.data.read(&file)?;
             Ok((file, blake3::hash(&bytes).to_hex().to_string()))
         };
         let files = files.into_iter().map(digest).collect::<Result<_>>()?;
@@ -211,10 +241,9 @@ impl Library {
 
     /// The recorded reduction of a chart, if the data have it.
     pub fn replayed(&self, channel: &str, name: &str) -> Result<Option<Replayed>> {
-        let list = Reductions::open(&self.shared.directory, channel)?;
+        let list = Reductions::open(&self.shared.data, channel)?;
         let Some(found) = list.as_ref().and_then(|l| l.charts.get(name)) else { return Ok(None) };
-        let path = self.shared.directory.join("reductions").join(&found.record);
-        let packed = place::read(&path)?;
+        let packed = self.shared.data.read(&format!("reductions/{}", found.record))?;
         let masters = &self.entry(channel, name)?.masters;
         Ok(Some(Replayed::new(self.numerators(channel, name)?, &packed, found.placement.into(), masters)?))
     }
@@ -328,7 +357,7 @@ fn exchanged(lines: &[(bool, [i64; 6])], placement: Placement) -> Vec<(bool, [i6
 impl Shared {
     /// A file with equations and its digest.
     fn system_file(&self, file: &str) -> Result<(system::System, String)> {
-        let bytes = place::read(&self.directory.join(file))?;
+        let bytes = self.data.read(file)?;
         let system = system::System::from_bytes(&bytes)?;
         if fraction(&system.mh2_over_mt2)? != higgs_mass_squared() {
             return Err(Error::Data(format!("{file}: made for another ratio of the masses")));
@@ -415,7 +444,7 @@ impl Shared {
         if let Some(found) = self.digests.lock().expect("no panic with the list of digests").get(name) {
             return Ok(found.clone());
         }
-        let bytes = place::read(&self.directory.join(way_file(name)))?;
+        let bytes = self.data.read(&way_file(name))?;
         let digest = blake3::hash(&bytes).to_hex().to_string();
         self.digests.lock().expect("no panic with the list of digests").insert(name.into(), digest.clone());
         Ok(digest)

@@ -181,8 +181,14 @@ pub struct Chains(HashMap<String, HashMap<(String, Placement, String), Vec<Way>>
 impl Chains {
     /// Takes the file beside `path` if it is there and belongs to this node.
     pub fn read(&mut self, node: &Node, path: &Path) {
-        let Ok(bytes) = std::fs::read(self::path(path)) else { return };
-        if let Ok(found) = serde_json::from_slice::<Verdicts>(&bytes) {
+        if let Ok(bytes) = std::fs::read(self::path(path)) {
+            self.take(node, &bytes);
+        }
+    }
+
+    /// The same with the content of the file.
+    pub fn take(&mut self, node: &Node, bytes: &[u8]) {
+        if let Ok(found) = serde_json::from_slice::<Verdicts>(bytes) {
             self.add(node, found);
         }
     }

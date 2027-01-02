@@ -90,7 +90,7 @@ impl Library {
     /// carried too often or has lost too many digits.
     pub fn keep(&self, name: &str, event: &Event, cache: &TransportCache, rule: &GrowthRule) -> Result<Growth> {
         let shared = &self.shared;
-        let path = shared.directory.join("nodes/grown").join(format!("{name}.node"));
+        let path = shared.data.directory().join("nodes/grown").join(format!("{name}.node"));
         if path.exists() || shared.nodes.iter().any(|n| n.head.name == name) {
             return Err(Error::Data(format!("a stored point with the name {name} exists")));
         }

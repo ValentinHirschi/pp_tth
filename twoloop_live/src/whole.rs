@@ -55,6 +55,18 @@ impl Cost {
     }
 }
 
+/// What is asked for.
+#[derive(Clone, Copy)]
+pub struct Ask<'a> {
+    pub channel: Channel,
+    pub loops: &'a BTreeSet<Loops>,
+    /// The library with all its values of eps, if the other one has a part of them ([`Library::one_set`])
+    /// and charts that spoil the accuracy may take the rest.
+    pub fuller: Option<&'a Library>,
+    /// Go on after a refused chart. There is no number then, but the finished parts.
+    pub keep_going: bool,
+}
+
 /// What a call found.
 pub struct Whole {
     pub channel: Channel,
@@ -63,7 +75,12 @@ pub struct Whole {
     pub evaluations: Vec<Evaluation>,
     /// The parts of other crates.
     pub known: Vec<(Known, Vec<KnownSum>)>,
+    /// With the errors as estimated, not raised.
     pub poles: Vec<Pole>,
+    /// The errors of all numbers are multiplied by this, see [`poles::raise`].
+    pub raised: f64,
+    /// Names of refused charts, and why; only with [`Ask::keep_going`].
+    pub refused: Vec<(String, String)>,
     /// Why no number can be used: a part is missing or double, or the poles are wrong.
     pub unsound: Vec<String>,
     /// What was asked for and not reached; the numbers are there with their errors.
@@ -105,15 +122,13 @@ pub fn load(library: &Library, names: &[(String, String)], threads: usize) -> Re
     parallel(threads.clamp(1, names.len().max(1)), names.len(), |i| library.chart(&names[i].0, &names[i].1)).into_iter().collect()
 }
 
-/// Everything of `channel` with the closed loops `loops`. The cheap parts come first: if one of
+/// Everything of a channel with the wanted closed loops. The cheap parts come first: if one of
 /// them is refused, nothing dear is lost. `options.accuracy` is that of the finite remainder
 /// ([`Finite::goal`]), which can be much smaller than the bare sum.
 ///
-/// A `library` with one set of eps ([`Library::one_set`]) halves the time. `fuller` is then the one
-/// with all of them, if charts whose end of the series in eps spoils the accuracy may take the others.
-///
 /// Nothing that was made is thrown away: what is not good is named in `unsound` and `not_met`.
-pub fn evaluate(library: &Library, fuller: Option<&Library>, channel: Channel, loops: &BTreeSet<Loops>, event: &Event, options: &Options, context: &RunContext) -> Result<Whole> {
+pub fn evaluate(library: &Library, ask: &Ask, event: &Event, options: &Options, context: &RunContext) -> Result<Whole> {
+    let Ask { channel, loops, fuller, keep_going } = *ask;
     let begin = Instant::now();
     let step = |name: &str| {
         if let Some(Watching(watch)) = &options.watch {
@@ -164,14 +179,34 @@ pub fn evaluate(library: &Library, fuller: Option<&Library>, channel: Channel, l
     };
     let mut call = Call::new(event, options, context)?;
     call.fuller = fuller;
-    let mut made = calculator::evaluate_once(&charts, &call)?;
+    let (mut made, mut kept, mut refused) = (vec![], vec![], vec![]);
+    if keep_going {
+        for (chart, found) in charts.iter().zip(calculator::evaluate_once_each(&charts, &call)?) {
+            match found {
+                Ok(found) => {
+                    made.push(found);
+                    kept.push(chart);
+                }
+                Err(why) => refused.push((chart.description().name.clone(), why.to_string())),
+            }
+        }
+    } else {
+        made = calculator::evaluate_once(&charts, &call)?;
+        kept.extend(&charts);
+    }
     let single = made.len();
     made.extend(evaluations);
     keep(&mut made);
     let mut all = Whole::of(channel, event, loops, made, others)?;
-    let goal = all.finite(FLAVOURS).ok().map(|f| f.allowed_in_the_sum(options.accuracy));
+    all.refused = refused;
+    // Errors that the poles show to be too small have to be smaller by as much.
+    let goal = |all: &Whole| -> Result<f64> {
+        let raised = poles::raise(&poles::compare(channel, event, &all.evaluations)?, options.accuracy);
+        Ok(all.finite(FLAVOURS)?.allowed_in_the_sum(options.accuracy) / raised)
+    };
+    let goal = goal(&all).ok();
     let allowed = |_, sum: &sum::Series| goal.unwrap_or(options.accuracy * sum::size(sum));
-    all.again = calculator::repeat(&charts, &call, &mut all.evaluations[..single], &allowed)?;
+    all.again = calculator::repeat(&kept, &call, &mut all.evaluations[..single], &allowed)?;
     keep(&mut all.evaluations);
     cost.charts = spent();
     step("poles")?;
@@ -180,10 +215,11 @@ pub fn evaluate(library: &Library, fuller: Option<&Library>, channel: Channel, l
     if all.evaluations.iter().any(|e| !e.lines.is_empty()) {
         all.poles = poles::compare(channel, event, &all.evaluations)?;
         // Of a channel that is not complete the poles must differ: that says nothing new.
-        if let Some(bad) = all.poles.iter().find(|p| !p.agrees()).filter(|_| all.unsound.is_empty()) {
+        if let Some(bad) = all.poles.iter().find(|p| !p.agrees(options.accuracy)).filter(|_| all.unsound.is_empty()) {
             all.unsound.push(format!("the poles of the sum are not the predicted ones, no number of this channel can be used: {bad:?}"));
         }
     }
+    all.raised = poles::raise(&all.poles, options.accuracy);
     if all.unsound.is_empty() {
         let found = all.finite(FLAVOURS)?;
         let goal = found.goal(options.accuracy).0;
@@ -231,12 +267,13 @@ impl Whole {
     pub(crate) fn of(channel: Channel, event: &Event, loops: &BTreeSet<Loops>, evaluations: Vec<Evaluation>, known: Vec<(Known, Vec<KnownSum>)>) -> Result<Self> {
         let lower = poles::lower_orders(channel, event)?;
         let (loops, top_mass) = (loops.clone(), event.top_mass.to_f64());
-        Ok(Self { channel, loops, evaluations, known, poles: vec![], unsound: vec![], not_met: vec![], again: vec![], cost: Cost::default(), lower, top_mass })
+        Ok(Self { channel, loops, evaluations, known, poles: vec![], raised: 1.0, refused: vec![], unsound: vec![], not_met: vec![], again: vec![], cost: Cost::default(), lower, top_mass })
     }
 
     /// The number for the user: the finite remainder at the scale `m_t`, averaged, of the parts that were asked for.
     pub fn finite(&self, light_flavours: u32) -> Result<Finite> {
-        let cut = poles::cut(self.channel, &self.evaluations)?;
+        let mut cut = poles::cut(self.channel, &self.evaluations)?;
+        cut.values_mut().for_each(|c| *c *= self.raised);
         Ok(Finite::of(self.channel, light_flavours, &self.parts(Form::Subtracted, self.top_mass)?, &cut))
     }
 
@@ -248,6 +285,7 @@ impl Whole {
         let bare = poles::interference(self.channel, &self.evaluations)?;
         let top = self.top_mass;
         let mut out = by_power(&self.lower.convert(&bare, (Form::Bare, top), (form, mu)).map_err(poles::failed)?);
+        out.iter_mut().flat_map(|p| &mut p.values).for_each(|v| v.error *= self.raised);
         for (loops, part, name) in from_elsewhere(self.channel).iter().filter(|e| self.loops.contains(&e.0)) {
             let sums = self.known.iter().find(|k| k.0 == *part).map(|k| &k.1[..]).unwrap_or_default();
             let (value, error) = finite_order(sums, name)?;

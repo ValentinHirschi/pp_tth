@@ -14,7 +14,8 @@
 //! usual place.
 //!
 //! `"invariants": ["12", "-147/50", ...]` in units of the top mass squared can stand in
-//! place of the momenta. What each word of the answer means stands in `FORMAT-ANSWER.md`. The answer is JSON; a refusal is a line on standard error and exit
+//! place of the momenta. Every file of the data folder is compared with the index of the
+//! installation before its use; `"own_data": true` is for folders with own files. What each word of the answer means stands in `FORMAT-ANSWER.md`. The answer is JSON; a refusal is a line on standard error and exit
 //! code 3. If a channel misses the accuracy or the poles are wrong, the answer comes with exit code 4,
 //! and `"not_met"` says what cannot be used.
 use rug::Rational;
@@ -24,8 +25,9 @@ use twoloop_live::known::{Known, KnownSum, known};
 use twoloop_live::loops::Factors;
 use twoloop_live::paths::Paths;
 use twoloop_live::stored::Library;
-use twoloop_live::whole::used;
-use twoloop_live::{Channel, Chart, Error, Event, Options, Result, RunContext, calculator, poles, sum, whole};
+use twoloop_data::compared::Version;
+use twoloop_live::whole::{Ask, used};
+use twoloop_live::{Channel, Chart, Error, Event, Options, Result, RunContext, calculator, poles, sum, version, whole};
 
 #[derive(Deserialize)]
 #[serde(deny_unknown_fields)]
@@ -34,6 +36,10 @@ struct Request {
     charts: Vec<String>,
     data: Option<String>,
     records: Option<String>,
+    /// The data folder holds files of the user: they are not compared with the index of the
+    /// installation, and the answer says so.
+    #[serde(default)]
+    own_data: bool,
     /// GiB, for the jobs side by side.
     memory: Option<u64>,
     /// A folder for finished transports: a repeated call takes what is there.
@@ -153,8 +159,24 @@ struct Asked {
     library: Option<Library>,
     /// Charts of the same channels that were not asked for.
     left_out: Vec<String>,
+    /// `None`: no data folder was used.
+    data: Option<Version>,
+    /// Names and digests of the stored points.
+    nodes: Vec<(String, String)>,
     /// The data with all values of eps, if the charts have a part of them.
     fuller: Option<Library>,
+}
+
+/// What the answer says about the data.
+fn about_data(asked: Option<Version>, request: &Request) -> Value {
+    let Some(mut version) = asked else {
+        return json!({"compared": false, "statement": "data not compared with the index: folders of the request, no data folder"});
+    };
+    if version.compared && !request.factors.is_empty() {
+        version.compared = false;
+        version.statement = "data not compared with the index: \"factors\" are folders of the request";
+    }
+    json!(version)
 }
 
 fn asked(request: &Request) -> Result<Asked> {
@@ -165,7 +187,7 @@ fn asked(request: &Request) -> Result<Asked> {
         return Ok(Asked { charts: request.charts.iter().map(Chart::load).collect::<Result<_>>()?, ..Default::default() });
     };
     let place = twoloop_data::place::directory(request.data.as_ref().map(|d| d.as_ref()))?;
-    let mut library = Library::open(&place, records.as_ref())?;
+    let mut library = if request.own_data { Library::open_own(&place, records.as_ref())? } else { Library::open(&place, records.as_ref())? };
     if [request.all_sets, request.one_set.is_some(), request.second_set == Some(SecondSet::Auto)].into_iter().filter(|x| *x).count() > 1 {
         return Err(Error::Unsupported("\"all_sets\", \"one_set\" and \"second_set\": \"auto\" exclude each other".into()));
     }
@@ -217,6 +239,8 @@ fn asked(request: &Request) -> Result<Asked> {
     }
     let charts = whole::load(&library, &names, request.threads)?;
     Ok(Asked {
+        data: Some(library.version().clone()),
+        nodes: library.node_digests().map(|(name, digest)| (name.to_owned(), digest)).collect(),
         left_out,
         charts,
         library: Some(library),
@@ -257,10 +281,12 @@ fn run() -> Result<Value> {
         ..Options::default()
     };
     let begin = std::time::Instant::now();
-    let Asked { charts, whole, library, fuller, left_out } = asked(&request)?;
+    let Asked { charts, whole, library, fuller, left_out, data, nodes } = asked(&request)?;
+    let data = about_data(data, &request);
     let load = begin.elapsed().as_secs_f64();
     if request.plan {
-        return Ok(json!({"load_seconds": load, "jobs": calculator::plan(&charts, &event, &options)?}));
+        let version = json!({"program": version::program(), "data": data});
+        return Ok(json!({"version": version, "load_seconds": load, "jobs": calculator::plan(&charts, &event, &options)?}));
     }
     // A stored point or an integral that is missing is found here and not after the other work.
     calculator::plan(&charts, &event, &options)?;
@@ -298,18 +324,27 @@ fn run() -> Result<Value> {
     let mut again = vec![];
     let mut refused = vec![];
     let mut evaluations = vec![];
+    // The charts that have a result.
+    let mut kept: Vec<&Chart> = vec![];
     if request.keep_going {
-        for (chart, found) in charts.iter().zip(calculator::evaluate_each(&charts, &event, &options, &context)?) {
+        for (chart, found) in charts.iter().zip(calculator::evaluate_once_each(&charts, &call)?) {
             match found {
-                Ok(found) => evaluations.push(found),
+                Ok(found) => {
+                    kept.push(chart);
+                    evaluations.push(found);
+                }
                 Err(error) => refused.push(json!({"chart": chart.description().name, "why": error.to_string()})),
             }
         }
     } else {
         evaluations = calculator::evaluate_once(&charts, &call)?;
-        again = calculator::repeat(&charts, &call, &mut evaluations, &|_, sum| options.accuracy * sum::size(sum))?;
+        kept.extend(&charts);
     }
     evaluations.extend(products_done);
+    if !evaluations.is_empty() {
+        let charts = kept.len();
+        again = calculator::repeat(&kept, &call, &mut evaluations[..charts], &|_, sum| options.accuracy * sum::size(sum))?;
+    }
     let mut not_met = sum::misses(&evaluations, options.accuracy).iter().map(ToString::to_string).collect::<Vec<_>>();
     let parts_done = used().0;
     let mut cost = json!({"load": loaded, "factors": multiplied - loaded, "known": known_done - multiplied, "charts": parts_done - known_done});
@@ -319,7 +354,8 @@ fn run() -> Result<Value> {
     for channel in &whole {
         let library = library.as_ref().ok_or_else(|| Error::Internal("no data for a whole channel".into()))?;
         let options = Options { accuracy: of_result, ..options.clone() };
-        let found = whole::evaluate(library, fuller.as_ref(), *channel, &whole::ALL.into(), &event, &options, &context)?;
+        let found = whole::evaluate(library, &Ask { channel: *channel, loops: &whole::ALL.into(), fuller: fuller.as_ref(), keep_going: request.keep_going }, &event, &options, &context)?;
+        refused.extend(found.refused.iter().map(|(chart, why)| json!({"chart": chart, "why": why})));
         found.known.iter().for_each(|(part, sums)| add(*channel, *part, sums));
         cost[channel.name()] = json!(found.cost);
         not_met.extend(found.unsound.iter().chain(&found.not_met).cloned());
@@ -355,13 +391,17 @@ fn run() -> Result<Value> {
     for channel in [Channel::Gluons, Channel::Quarks] {
         let whole = wholes.iter().find(|w| w.channel == channel);
         if (request.poles || whole.is_some()) && evaluations.iter().any(|e| e.channel == channel) {
-            let found = whole.map_or_else(|| poles::compare(channel, &event, &evaluations), |w| Ok(w.poles.clone()))?;
-            poles.push(json!({"channel": channel, "agree": found.iter().all(|p| p.agrees()), "poles": found}));
+            let mut found = whole.map_or_else(|| poles::compare(channel, &event, &evaluations), |w| Ok(w.poles.clone()))?;
+            let good = found.iter().all(|p| p.agrees(of_result));
+            let factor = poles::raise(&found, of_result);
+            found.iter_mut().for_each(|p| p.error *= factor);
+            poles.push(json!({"channel": channel, "agree": good, "errors_raised_by": factor, "poles": found}));
             // A sum that lacks a power of N has no remainder; the lines are still good.
             if whole.is_some_and(|w| !w.unsound.is_empty()) {
                 remainders.push(json!({"channel": channel, "refused": "the channel is not complete or its poles are wrong"}));
                 continue;
             }
+            let raise = factor;
             remainders.push(match poles::finite(channel, &event, &evaluations) {
                 Ok(found) => {
                     let mut parts = std::collections::BTreeMap::<u8, [f64; 2]>::new();
@@ -369,8 +409,9 @@ fn run() -> Result<Value> {
                         let (v, factor) = (v[4], 3f64.powi(row.power_of_n));
                         let part = parts.entry(row.n_l).or_default();
                         part[0] += factor * v.re;
-                        part[1] += factor * v.error;
-                        json!({"light_loops": row.n_l, "heavy_loops": row.n_h, "power_of_n": row.power_of_n, "born_order": row.born_order, "re": v.re, "im": v.im, "abs_error": v.error})
+                        let error = v.error * raise;
+                        part[1] += factor * error;
+                        json!({"light_loops": row.n_l, "heavy_loops": row.n_h, "power_of_n": row.power_of_n, "born_order": row.born_order, "re": v.re, "im": v.im, "abs_error": error})
                     });
                     let rows = rows.collect::<Vec<_>>();
                     let parts = parts.iter().map(|(n, [re, error])| json!({"power_of_n_l": n, "re": re, "abs_error": error}));
@@ -384,9 +425,14 @@ fn run() -> Result<Value> {
     let mut results = vec![];
     for whole in wholes.iter().filter(|w| w.unsound.is_empty()) {
         let found = whole.finite(request.light_flavours)?;
+        let factor = whole.raised;
         let (goal, near_a_zero) = found.goal(of_result);
         let mut found = json!(found);
         found["allowed_error"] = json!(goal);
+        found["errors_raised_by"] = json!(factor);
+        if factor > 1.0 {
+            found["about_the_error"] = json!(format!("errors raised by {factor:.1} from the poles: these are known exactly, and one differs by so many errors"));
+        }
         found["near_a_zero"] = json!(near_a_zero);
         results.push(found);
     }
@@ -399,7 +445,9 @@ fn run() -> Result<Value> {
         }
     }
     let (cpu, peak) = used();
+    let starts = version::stored_points(evaluations.iter().flat_map(|e| &e.transports).map(|t| t.start.as_str()), &nodes);
     let mut answer = json!({
+        "version": {"program": version::program(), "data": data, "stored_points": starts},
         "guarded": evaluations.iter().all(|e| e.guarded), "paths": paths,
         "results": results,
         "not_met": not_met, "weak_parts": weak,
@@ -423,6 +471,10 @@ fn main() {
             println!("{answer:#}");
             if let Some(warning) = answer["WARNING"].as_str() {
                 eprintln!("twoloop-live: WARNING: {warning}");
+            }
+            let data = &answer["version"]["data"];
+            if data["compared"] == json!(false) {
+                eprintln!("twoloop-live: {}", data["statement"].as_str().unwrap_or_default());
             }
             let not_met = answer["not_met"].as_array().map_or(&[][..], |v| v);
             for miss in not_met {

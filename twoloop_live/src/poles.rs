@@ -34,10 +34,20 @@ pub struct Pole {
 }
 
 impl Pole {
-    /// The sum has this pole within three times the errors.
-    pub fn agrees(&self) -> bool {
-        self.difference <= 3.0 * self.error
+    /// The sum has this pole: within three times the errors, or to a thousandth of the `accuracy`
+    /// that is asked of the result, over the largest order. Right sums with one set of eps stayed
+    /// below 1e-11 of it. What lies between raises the errors, see [`raise`].
+    pub fn agrees(&self, accuracy: f64) -> bool {
+        self.difference <= (3.0 * self.error).max(1e-3 * accuracy * self.size)
     }
+}
+
+/// By how much the errors of a channel are too small: the largest difference over its error of all
+/// poles that are not wrong, at least one. The poles are known exactly, so they measure what the
+/// errors only estimate, above all the end of the series in eps.
+pub fn raise(poles: &[Pole], accuracy: f64) -> f64 {
+    let good = poles.iter().filter(|p| p.agrees(accuracy) && p.difference > 0.0);
+    good.map(|p| p.difference / p.error).fold(1.0, f64::max)
 }
 
 const COLOUR_ORDERS: [&str; 2] = ["T1T2", "T2T1"];
@@ -177,4 +187,45 @@ pub fn compare(channel: Channel, event: &Event, evaluations: &[Evaluation]) -> R
         }
     }
     Ok(out)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    const ACCURACY: f64 = 1e-5;
+
+    fn pole(size: f64, difference: f64, error: f64) -> Pole {
+        Pole {
+            light_loops: 0, heavy_loops: 0, power_of_n: 5, born_order: Some("T1T2"), power_of_eps: -1,
+            found: [size, 0.0], predicted: [size, 0.0], difference, error, size,
+        }
+    }
+
+    /// Right gluon poles with one set of eps, and what planted faults left in the quarks.
+    #[test]
+    fn only_a_large_difference_is_wrong() {
+        for (size, difference, error) in [(3.6e-8, 7.3e-20, 1.7e-20), (1e-7, 1.6e-19, 1.7e-20)] {
+            assert!(pole(size, difference, error).agrees(ACCURACY));
+        }
+        // The sign of a chart with a top loop; one digit in the integrals of a chart.
+        for of_size in [7.7e-2, 4.4e-5, 2e-8] {
+            assert!(!pole(1e-7, 1e-7 * of_size, 1e-20).agrees(ACCURACY));
+        }
+        assert!(!pole(1e-7, f64::NAN, 1e-20).agrees(ACCURACY));
+        // A chart with large errors does not hide behind the size.
+        assert!(pole(1e-7, 2e-10, 1e-10).agrees(ACCURACY));
+    }
+
+    #[test]
+    fn the_poles_raise_the_errors() {
+        let good = pole(1e-7, 1e-20, 1.7e-20);
+        assert_eq!(raise(&[good.clone()], ACCURACY), 1.0);
+        let low = pole(1e-7, 1.6e-19, 1.7e-20);
+        assert!((raise(&[good.clone(), low], ACCURACY) / 9.41 - 1.0).abs() < 1e-2);
+        // A small fault, 1e-9 of the size: no wrong pole, but no small error is left either.
+        assert!(raise(&[good.clone(), pole(1e-7, 1e-16, 1.7e-20)], ACCURACY) > 5e3);
+        // A wrong pole is refused and does not count here.
+        assert_eq!(raise(&[good, pole(1e-7, 1e-9, 1.7e-20)], ACCURACY), 1.0);
+    }
 }

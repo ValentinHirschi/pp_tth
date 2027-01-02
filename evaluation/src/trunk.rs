@@ -11,7 +11,7 @@ use std::path::PathBuf;
 use std::sync::{Arc, Mutex};
 use twoloop_live::calculator::{Job, Watch, Watching};
 use twoloop_live::stored::Library;
-use twoloop_live::whole::{self, Form, Loops, ORDERS, Part, Whole};
+use twoloop_live::whole::{self, Ask, Form, Loops, ORDERS, Part, Whole};
 use twoloop_live::{self as live, CancellationToken, Event, Options, RunContext, grid};
 
 /// The top mass of `twoloop_live`; at fixed invariants everything is proportional to m_t^-2.
@@ -112,7 +112,7 @@ impl Trunk {
             return Err(missing("the data of this channel are not installed".into()));
         }
         let context = RunContext { cancellation: CancellationToken::from_flag(monitor.flag().clone()), ..RunContext::default() };
-        let found = whole::evaluate(&library, fuller.as_ref(), channel, wanted, event, &options, &context).map_err(|e| match e {
+        let found = whole::evaluate(&library, &Ask { channel, loops: wanted, fuller: fuller.as_ref(), keep_going: false }, event, &options, &context).map_err(|e| match e {
             live::Error::Data(why) => missing(why),
             e => refused(e),
         })?;
@@ -159,6 +159,7 @@ fn said(x: &Whole, threads: usize, save: &str) -> Report {
         },
         not_met: x.not_met.clone(),
         poles_compared: x.poles.len(),
+        errors_raised_by: x.raised,
         cpu_seconds: x.cost.cpu_seconds(),
         elapsed_seconds: x.cost.elapsed_seconds,
         peak_gib: x.cost.peak_gib,

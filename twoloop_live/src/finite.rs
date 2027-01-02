@@ -25,7 +25,7 @@ pub struct Finite {
 
 impl Finite {
     /// From the finite remainders of all parts that belong to it, summed over spins and colours.
-    /// `cut`: the part of the errors from the end of the series in eps, by powers of `n_l` (`poles::cut`).
+    /// `cut`: the part of their errors from the end of the series in eps, by powers of `n_l` (`poles::cut`).
     pub(crate) fn of(channel: Channel, light_flavours: u32, parts: &[Part], cut: &BTreeMap<u8, f64>) -> Self {
         let (mut values, mut errors) = ([0.0; 3], [0.0; 3]);
         for part in parts {

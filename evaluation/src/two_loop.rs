@@ -108,6 +108,8 @@ pub struct Report {
     /// Number of poles in eps, by powers of N, n_l and n_h, that were compared with those predicted from one loop. All agree, or there
     /// is no number.
     pub poles_compared: usize,
+    /// All errors are multiplied by this, because a pole differs from its exact value by so many errors.
+    pub errors_raised_by: f64,
     /// CPU seconds of the program during the calculation, elapsed seconds, and its largest memory in GiB so far.
     pub cpu_seconds: f64,
     pub elapsed_seconds: f64,
@@ -139,6 +141,7 @@ impl Report {
             ("way", Field::Text(self.way.clone())),
             ("not_met", Field::List(self.not_met.clone())),
             ("poles_compared", Field::Number(self.poles_compared as f64)),
+            ("errors_raised_by", Field::Number(self.errors_raised_by)),
             ("cpu_seconds", Field::Number(self.cpu_seconds)),
             ("elapsed_seconds", Field::Number(self.elapsed_seconds)),
             ("peak_gib", Field::Number(self.peak_gib)),
