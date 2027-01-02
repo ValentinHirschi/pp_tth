@@ -110,6 +110,7 @@ RustFlow does not know the zeros of the denominators of a recorded system. `Tran
 - 0, 2 January: `TransportReport` and `Evaluation` have `cpu_seconds` (of their thread). The answer of `twoloop-live` has `"cost"`: CPU and elapsed seconds, largest memory, CPU seconds by step (load, transports, charts, products of loops, known parts, and what none of them explains).
 - 0, 2 January: `calculator::evaluate` asks `Options::accuracy` of the sums by part (`sum::judge`), errors added up, and no longer of every line; `Chart::evaluate` and `evaluate_each` still ask it of every line. `twoloop-live` asks again with the products of loops in the sums.
 - 0, 2 January: start at the nearest stored event, each way for itself; events on a line (`scan`).
+- 0, 2 January: in `twoloop-live` a channel by its name alone (`"qqbar"`, `"gg"`) is the whole channel, with products of loops, closed top and light loops, squares of one loop and the pole test; the call ends if the poles are wrong. Parts only on request: `"CHANNEL/no-closed-loops"` is what the name alone meant before. `Library::factors` gives the products of a channel.
 
 ## Compared so far (2 January 2027)
 - N600, one gluon chart (Md8dda5b17e-FamBeam, 4 lines) and one quark chart (M50201ed2d8-FamBeam, 6 lines): equal to the values of the earlier programs in double precision. Same start event and same method, so this tests the program, not the method.

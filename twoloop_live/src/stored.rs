@@ -5,7 +5,7 @@
 //! the recorded eliminations that follow from them are made when they are first needed and
 //! kept in a folder of this machine. Several programs can do that at the same time.
 use crate::calculator::TransportKey;
-use crate::chart::{Chart, Description};
+use crate::chart::{Channel, Chart, Description};
 use crate::coefficients::{CoefficientSource, Recorded};
 use crate::common::{fraction, parallel};
 use crate::equations::{Family, Index, sector};
@@ -13,6 +13,7 @@ use crate::error::{Error, Result};
 use crate::grid::{self, Limits, NEAREST, Starts};
 use crate::integrals::{Along, Carry, ChartIntegrals, IntegralSource, Integrals, MISSING, NodeValues, Transport, TransportReport};
 use crate::kinematics::{Event, Placement, higgs_mass_squared};
+use crate::loops::Factors;
 use crate::numerators::Numerator;
 use crate::replayed::Replayed;
 use crate::rewriting::Rewriting;
@@ -110,6 +111,15 @@ impl Library {
     /// Names and invariants (not exchanged) of the stored points.
     pub fn nodes(&self) -> impl Iterator<Item = (&str, &[String; 5])> {
         self.shared.nodes.iter().map(|n| (n.head.name.as_str(), &n.head.invariants))
+    }
+
+    /// The products of loops and insertions of a channel, closed loops included.
+    pub fn factors(&self, channel: Channel) -> Result<Factors> {
+        let names = match channel {
+            Channel::Gluons => ["factors-gg", "factors-gg-light"],
+            Channel::Quarks => ["factors-qq", "factors-qq-top"],
+        };
+        Factors::load(&names.map(|n| self.shared.directory.join("loops").join(n)))
     }
 
     /// The entry of a chart in the list.
