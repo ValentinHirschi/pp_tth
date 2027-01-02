@@ -70,9 +70,12 @@ struct Request {
     #[serde(default)]
     check: bool,
     /// All values of eps that the data have, for every chart from the start. Without it every
-    /// chart starts with one set of eight, and takes the others if its error is too large.
+    /// chart has one set of eight.
     #[serde(default)]
     all_sets: bool,
+    /// `auto`: charts whose error is too large for the sum take their other values of eps as well.
+    #[serde(default)]
+    second_set: SecondSet,
     /// For tests: one set of eight values and no other, the `smaller` or the `larger` ones where
     /// the data have both.
     one_set: Option<OneSet>,
@@ -82,6 +85,14 @@ struct Request {
     /// Only list the jobs with their expected time and memory.
     #[serde(default)]
     plan: bool,
+}
+
+#[derive(Deserialize, Clone, Copy, PartialEq, Default)]
+#[serde(rename_all = "lowercase")]
+enum SecondSet {
+    #[default]
+    Never,
+    Auto,
 }
 
 #[derive(Deserialize, Clone, Copy, PartialEq)]
@@ -162,10 +173,11 @@ fn asked(request: &Request) -> Result<Asked> {
     };
     let place = twoloop_data::place::directory(request.data.as_ref().map(|d| d.as_ref()))?;
     let mut library = Library::open(&place, records.as_ref())?;
-    if request.all_sets && request.one_set.is_some() {
-        return Err(Error::Unsupported("\"all_sets\" and \"one_set\" exclude each other".into()));
+    let second = request.second_set == SecondSet::Auto;
+    if [request.all_sets, request.one_set.is_some(), second].into_iter().filter(|x| *x).count() > 1 {
+        return Err(Error::Unsupported("\"all_sets\", \"one_set\" and \"second_set\": \"auto\" exclude each other".into()));
     }
-    let fuller = (!request.all_sets && request.one_set.is_none()).then(|| library.clone());
+    let fuller = second.then(|| library.clone());
     if !request.all_sets {
         library.one_set(request.one_set == Some(OneSet::Larger))?;
     }
