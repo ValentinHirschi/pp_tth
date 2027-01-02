@@ -15,6 +15,7 @@ pub mod equations;
 pub mod error;
 pub mod graphs;
 pub mod grid;
+pub mod finite;
 pub mod growth;
 pub mod integrals;
 pub mod kinematics;

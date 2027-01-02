@@ -14,7 +14,7 @@
 //! usual place.
 //!
 //! `"invariants": ["12", "-147/50", ...]` in units of the top mass squared can stand in
-//! place of the momenta. The answer is JSON; a refusal is a line on standard error and exit
+//! place of the momenta. What each word of the answer means stands in `FORMAT-ANSWER.md`. The answer is JSON; a refusal is a line on standard error and exit
 //! code 3. If a channel misses the accuracy or the poles are wrong, the answer comes with exit code 4,
 //! and `"not_met"` says what cannot be used.
 use rug::Rational;
@@ -86,6 +86,9 @@ enum OneSet {
     Smaller,
     Larger,
 }
+
+/// `(4 m_t)^2` over `m_t^2`, the energy squared up to which the gluons have been compared.
+const FOUR_TOPS: u32 = 16;
 
 fn top_mass() -> f64 {
     173.3
@@ -220,6 +223,7 @@ fn run() -> Result<Value> {
     let event = match (&request.momenta, &request.invariants) {
         (Some(momenta), None) => Event::from_momenta(momenta, request.top_mass, request.higgs_mass)?,
         (None, Some(text)) => {
+            twoloop_live::kinematics::known_masses(request.top_mass, request.higgs_mass)?;
             let fraction = |x: &String| -> Result<Rational> {
                 x.parse().map_err(|_| Error::Kinematics(format!("{x:?} is not a fraction")))
             };
@@ -262,14 +266,16 @@ fn run() -> Result<Value> {
     }
     let multiplied = used().0;
     let mut apart = Vec::new();
+    let mut known_sums = Vec::new();
     for channel in request.known.into_iter().chain(whole.iter().copied()) {
         let light = (channel == Channel::Quarks).then_some((Known::QuarkLight, "n_l"));
         for (part, name) in [(Known::OneLoopSquared, "one_loop_squared"), (Known::LightSquared, "n_l^2")].into_iter().chain(light) {
             let begin = std::time::Instant::now();
-            let sums = known(part, channel, &event, request.light_flavours, 10)?;
-            let sums = sums.iter().map(|s| json!({"name": s.name, "first_power_of_eps": s.first, "values": s.values, "abs_errors": s.errors}));
+            let found = known(part, channel, &event, request.light_flavours, 10)?;
+            let sums = found.iter().map(|s| json!({"name": s.name, "first_power_of_eps": s.first, "values": s.values, "abs_errors": s.errors}));
             let sums = sums.collect::<Vec<_>>();
             apart.push(json!({"channel": channel, "part": name, "sums": sums, "seconds": begin.elapsed().as_secs_f64()}));
+            known_sums.push((channel, part, found));
         }
     }
     let known_done = used().0;
@@ -307,10 +313,17 @@ fn run() -> Result<Value> {
         json!({"part": part, "lines": s.lines,
                "series": series(&s.values, &s.errors)})
     });
+    let mut unsound = vec![];
     for channel in &whole {
         let others = apart.iter().filter(|a| a["channel"] == json!(channel)).filter_map(|a| a["part"].as_str()).collect::<Vec<_>>();
         let faults = parts::faults(*channel, &evaluations, &others);
+        if !faults.is_empty() {
+            unsound.push(*channel);
+        }
         not_met.extend(faults.iter().map(|f| format!("the channel {channel:?} is not complete, its sum cannot be used: {f}")));
+    }
+    if whole.contains(&Channel::Gluons) && event.invariants[0] > FOUR_TOPS {
+        not_met.push("above 4 m_t no whole gluon channel has been compared with anything yet".into());
     }
     let (mut poles, mut finite) = (vec![], vec![]);
     for channel in [Channel::Gluons, Channel::Quarks] {
@@ -321,10 +334,15 @@ fn run() -> Result<Value> {
             if let Some(bad) = found.iter().find(|p| !p.agrees())
                 && whole
             {
+                unsound.push(channel);
                 not_met.push(format!("the poles of the sum are not the predicted ones, no number of this channel can be used: {bad:?}"));
             }
             poles.push(json!({"channel": channel, "agree": good, "poles": found}));
             // A sum that lacks a power of N has no remainder; the lines are still good.
+            if unsound.contains(&channel) {
+                finite.push(json!({"channel": channel, "refused": "the channel is not complete or its poles are wrong"}));
+                continue;
+            }
             finite.push(match poles::finite(channel, &event, &evaluations) {
                 Ok(found) => {
                     let mut parts = std::collections::BTreeMap::<u8, [f64; 2]>::new();
@@ -343,8 +361,22 @@ fn run() -> Result<Value> {
             });
         }
     }
+    // A number for the user only from a channel that is complete and has the right poles.
+    let mut results = vec![];
+    for channel in whole.iter().filter(|c| !unsound.contains(c)) {
+        let part = |part: Known| known_sums.iter().find(|k| k.0 == *channel && k.1 == part).map(|k| &k.2[..]);
+        let squared = part(Known::LightSquared).ok_or_else(|| Error::Internal("no part n_l^2".into()))?;
+        results.push(twoloop_live::finite::finite(*channel, &event, request.light_flavours, &evaluations, squared, part(Known::QuarkLight))?);
+    }
+    let unguarded = evaluations.iter().filter(|e| !e.guarded).count();
+    let way = match unguarded {
+        0 => "every way from a stored event was tested, or there was none".into(),
+        n => format!("UNGUARDED: {n} of {} charts came over ways that were not tested for poles close by", evaluations.len()),
+    };
     let (cpu, peak) = used();
     Ok(json!({
+        "guarded": unguarded == 0, "way": way,
+        "results": results,
         "not_met": not_met, "weak_parts": weak,
         "channels_at_n_3_with_5_light_flavours": whole_sums.iter().map(|(c, s)| json!({"channel": c, "series": series(&s.values, &s.errors)})).collect::<Vec<_>>(),
         "cost": {"cpu_seconds": cpu, "elapsed_seconds": begin.elapsed().as_secs_f64(), "peak_gib": peak, "threads": options.threads, "cpu_by_step": steps},
@@ -359,6 +391,9 @@ fn main() {
     match run() {
         Ok(answer) => {
             println!("{answer:#}");
+            if answer["guarded"] == json!(false) {
+                eprintln!("twoloop-live: {}", answer["way"].as_str().unwrap_or_default());
+            }
             let not_met = answer["not_met"].as_array().map_or(&[][..], |v| v);
             for miss in not_met {
                 eprintln!("twoloop-live: NOT MET: {miss}");
