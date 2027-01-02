@@ -104,9 +104,10 @@ pub fn moments<T: Real, const L: usize>(plan: &TensorPlan, ev: &Event<T>, sc: &S
             let gram: Vec<Vec<T>> = q.iter().enumerate().map(|(a, x)| q.iter().enumerate().map(|(b, y)| if a == b { q2(others[a]) } else { mdot(x, y) }).collect()).collect();
             let rhs: Vec<Vec<T>> = (0..4).map(|m| q.iter().map(|x| x[m]).collect()).collect();
             let (v, _) = solve(&gram, &rhs).ok_or("singular Gram determinant in the tensor reduction")?;
-            let m0 = T::int(r.lines[base].1 as i64);
+            let sq = |m: u8| { let x = T::line_mass(m); x * x };
+            let m0 = sq(r.lines[base].1);
             for (a, &i) in others.iter().enumerate() {
-                let f = T::int(r.lines[i].1 as i64) - m0 - q2(i);
+                let f = sq(r.lines[i].1) - m0 - q2(i);
                 for m in 0..4 {
                     let h = v[m][a].half();
                     c0[m] += h * f;

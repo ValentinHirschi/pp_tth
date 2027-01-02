@@ -1,0 +1,19 @@
+[package]
+name = "twoloop_scheme"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.96"
+description = "Two-loop interference for top-pair plus Higgs production: bare, renormalised, infrared subtracted, at any scale"
+publish = false
+
+# No dependence on the two-loop integrals: everything here follows from one-loop amplitudes.
+[workspace]
+
+[dependencies]
+oneloop_live = { path = "../oneloop_live" }
+
+[profile.release]
+debug = false
+
+[profile.test]
+opt-level = 3

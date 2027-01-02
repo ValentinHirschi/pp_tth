@@ -199,7 +199,7 @@ pub struct Parts<T, const L: usize> {
 }
 
 /// Weights of the colour dipoles 12, 13, 14, 23, 24, 34 (Becher and Neubert, arXiv:0904.1021, eq. 10).
-pub(crate) fn dipoles<T: Real>(ev: &Event<T>, l_mu: T, pi: T, cut_log: bool) -> [C<T>; 6] {
+pub fn dipoles<T: Real>(ev: &Event<T>, l_mu: T, pi: T, cut_log: bool) -> [C<T>; 6] {
     let leg = |i: usize| &ev.sum[1usize << i];
     let two = |i: usize, j: usize| mdot(leg(i), leg(j)).abs().mul_pow2(1);
     let mixed = |i, j| { let l = two(i, j).ln(); C::real(l_mu.half() - if cut_log { cut(l) } else { l }) };
