@@ -10,7 +10,7 @@ use std::time::Instant;
 use rustflow::collocation::{ConnectionSource, ExactPoint, LaneBoundary, LaneSet};
 use rustflow::linear_source::SystemSource;
 use symbolica::symbol;
-use twoloop_data::{charts::Charts, place};
+use twoloop_data::{charts::Charts, compared::Data, place};
 use twoloop_live::replayed::Replayed;
 use twoloop_live::stored::Library;
 use twoloop_live::{Event, RunContext};
@@ -39,8 +39,8 @@ fn main() -> Anything<()> {
     let (part, parts): (usize, usize) = (part.parse()?, parts.parse()?);
     // ALL: the coefficients also where the equations have a pole; ENDS: no coefficients.
     let (all, ends_only) = (std::env::var("ALL").is_ok(), std::env::var("ENDS").is_ok());
-    let library = Library::open(data.as_ref(), records.as_ref())?;
-    let list = Charts::open(data.as_ref())?;
+    let library = Library::open_own(data.as_ref(), records.as_ref())?;
+    let list = Charts::open(&Data::own(data.as_ref()))?;
     let context = RunContext::default();
     let names = [symbol!("pp_tth::s12"), symbol!("pp_tth::t13"), symbol!("pp_tth::t14"), symbol!("pp_tth::t23"), symbol!("pp_tth::t24")];
     let mut lines = vec![];

@@ -9,7 +9,7 @@ use twoloop_live::{Event, RunContext};
 fn main() -> Result<(), Box<dyn std::error::Error>> {
     let a: Vec<String> = std::env::args().skip(1).collect();
     let [data, records, channel, start, digits, threads, event, names] = &a[..] else { return Err("arguments".into()) };
-    let library = Library::open(data.as_ref(), records.as_ref())?;
+    let library = Library::open_own(data.as_ref(), records.as_ref())?;
     let x = event.split(',').map(|x| x.parse::<Rational>()).collect::<Result<Vec<_>, _>>()?;
     let event = Event { invariants: x.try_into().expect("five"), top_mass: Rational::from(1) };
     let (context, cache) = (RunContext::default(), TransportCache::default());
