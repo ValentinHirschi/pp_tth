@@ -1,11 +1,11 @@
 //! Many charts at one event.
-use crate::chart::{Chart, Evaluation, Options};
+use crate::chart::{Channel, Chart, Evaluation, Options};
 use crate::error::{Error, Result};
 use crate::integrals::{Carry, Integrals};
 use crate::kinematics::Event;
 use crate::saved::Saved;
 use crate::schedule::{self, Need};
-use crate::sum;
+use crate::sum::{self, Series};
 use rustflow::RunContext;
 use std::borrow::Borrow;
 use std::collections::{HashMap, HashSet};
@@ -116,9 +116,24 @@ pub fn evaluate(charts: &[Chart], event: &Event, options: &Options, context: &Ru
 /// The same without the test of the accuracy, so that one bad part does not take the others with
 /// it. The caller has to ask [`sum::misses`] and to show what it says.
 pub fn evaluate_open(charts: &[Chart], event: &Event, options: &Options, context: &RunContext) -> Result<Vec<Evaluation>> {
-    let mut found = run(charts, event, options, context, true)?.into_iter().collect::<Result<Vec<_>>>()?;
-    // In a few charts large terms cancel, and the usual digits leave too little. Only these again.
-    let again = sum::spoilers(&found, options.accuracy);
+    let mut found = evaluate_once(charts, event, options, context)?;
+    repeat(charts, event, options, context, &mut found, &|_, sum| options.accuracy * sum::size(sum))?;
+    Ok(found)
+}
+
+/// Every chart once, with no look at the accuracy of the sums.
+pub fn evaluate_once(charts: &[Chart], event: &Event, options: &Options, context: &RunContext) -> Result<Vec<Evaluation>> {
+    run(charts, event, options, context, true)?.into_iter().collect()
+}
+
+/// In a few charts large terms cancel, and the usual digits leave too little. Those that keep their
+/// channel from the `allowed` error (absolute, of the sum of [`sum::by_channel`]) are calculated
+/// once more with more digits. `found` are the results of `charts` in the same order.
+pub fn repeat(charts: &[Chart], event: &Event, options: &Options, context: &RunContext, found: &mut [Evaluation], allowed: &dyn Fn(Channel, &Series) -> f64) -> Result<()> {
+    if charts.len() != found.len() {
+        return Err(Error::Internal("a result for every chart is needed".into()));
+    }
+    let again = sum::spoilers(found, allowed);
     if !again.is_empty() {
         let charts = again.iter().map(|i| &charts[*i]).collect::<Vec<_>>();
         let more = Options { integral_digits: options.integral_digits + MORE_DIGITS, ..options.clone() };
@@ -129,7 +144,7 @@ pub fn evaluate_open(charts: &[Chart], event: &Event, options: &Options, context
             }
         }
     }
-    Ok(found)
+    Ok(())
 }
 
 /// The same, but a refusal ends one chart only. For tests: a sum needs all charts.

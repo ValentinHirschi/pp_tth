@@ -107,12 +107,17 @@ fn largest(sum: &Series) -> f64 {
     sum.errors.iter().map(|e| if e.is_nan() { f64::INFINITY } else { *e }).fold(0.0, f64::max)
 }
 
-/// The evaluations that keep a channel from `accuracy`, the worst first: without their errors the
-/// rest would take half of what is allowed. Empty if all channels are good.
-pub(crate) fn spoilers(evaluations: &[Evaluation], accuracy: f64) -> Vec<usize> {
+/// Largest order of a sum.
+pub fn size(sum: &Series) -> f64 {
+    sum.values.iter().map(modulus).fold(0.0, f64::max)
+}
+
+/// The evaluations that keep a channel from the error that is `allowed`, the worst first: without
+/// their errors the rest would take half of it. Empty if all channels are good.
+pub(crate) fn spoilers(evaluations: &[Evaluation], allowed: &dyn Fn(Channel, &Series) -> f64) -> Vec<usize> {
     let mut out = vec![];
     for (channel, sum) in by_channel(evaluations) {
-        let allowed = accuracy * sum.values.iter().map(modulus).fold(0.0, f64::max);
+        let allowed = allowed(channel, &sum);
         if largest(&sum) <= allowed {
             continue;
         }
@@ -132,7 +137,6 @@ pub(crate) fn spoilers(evaluations: &[Evaluation], accuracy: f64) -> Vec<usize> 
 }
 
 fn above<K: std::fmt::Debug>(sums: &BTreeMap<K, Series>, accuracy: f64) -> impl Iterator<Item = String> {
-    let size = |s: &Series| s.values.iter().map(modulus).fold(0.0, f64::max);
     let top = sums.values().map(size).fold(0.0, f64::max);
     sums.iter().filter_map(move |(name, sum)| {
         // What vanishes is measured by the largest one and not by rounding.
@@ -209,8 +213,9 @@ mod tests {
         assert!(judge(&[good(), weak.clone()], 1e-6).is_ok());
         assert_eq!(weak_parts(&[good(), weak], 1e-6).len(), 1);
         // Only what spoils the sum is made again, the worst first.
-        assert_eq!(spoilers(&[chart(1.0, 1e-7), chart(1.0, 1e-3), chart(1.0, 1e-9), chart(1.0, f64::NAN), chart(1.0, 4e-6)], 1e-6), [3, 1, 4]);
-        assert!(spoilers(&[good(), good()], 1e-6).is_empty());
+        let allowed = |_, sum: &Series| 1e-6 * size(sum);
+        assert_eq!(spoilers(&[chart(1.0, 1e-7), chart(1.0, 1e-3), chart(1.0, 1e-9), chart(1.0, f64::NAN), chart(1.0, 4e-6)], &allowed), [3, 1, 4]);
+        assert!(spoilers(&[good(), good()], &allowed).is_empty());
         // Two large lines that cancel leave their errors behind.
         assert!(judge(&[chart(1.0, 1e-8), chart(-0.999, 1e-8)], 1e-6).is_err());
     }

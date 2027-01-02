@@ -23,6 +23,30 @@ pub struct Finite {
     pub errors: [f64; 3],
 }
 
+impl Finite {
+    /// The error that is allowed for `accuracy`, and whether `value` is near a zero. There its own
+    /// size is no measure, and a tenth of `accuracy` of the largest power of `n_l` takes its place.
+    pub fn goal(&self, accuracy: f64) -> (f64, bool) {
+        let n = f64::from(self.light_flavours);
+        let largest = self.by_light_flavours.iter().zip([1.0, n, n * n]).map(|(x, n)| (x * n).abs()).fold(0.0, f64::max);
+        let (own, other) = (accuracy * self.value.abs(), 0.1 * accuracy * largest);
+        (own.max(other), other > own)
+    }
+
+    /// The same for the sum over spins and colours, which the lines give.
+    pub fn allowed_in_the_sum(&self, accuracy: f64) -> f64 {
+        self.goal(accuracy).0 * average(self.channel)
+    }
+}
+
+/// `(4 m_t)^2` over `m_t^2`.
+const FOUR_TOPS: u32 = 16;
+
+/// Why a whole channel at this event would be a number that nothing like it was compared with.
+pub fn not_compared(channel: Channel, event: &Event) -> Option<&'static str> {
+    (channel == Channel::Gluons && event.invariants[0] > FOUR_TOPS).then_some("above 4 m_t no whole gluon channel has been compared with anything yet")
+}
+
 /// Spins and colours of the incoming partons.
 fn average(channel: Channel) -> f64 {
     match channel {
@@ -67,6 +91,27 @@ mod tests {
     use crate::chart::{Kind, Line, LineName};
     use crate::known::{Known, known};
     use rug::{Complex, Rational};
+
+    #[test]
+    fn near_a_zero_the_largest_part_is_the_measure() {
+        let at = |f0: f64| {
+            let parts = [f0, -1.0, 0.1];
+            Finite { channel: Channel::Quarks, light_flavours: 5, value: f0 - 5.0 + 2.5, error: 0.0, by_light_flavours: parts, errors: [0.0; 3] }
+        };
+        let (goal, near) = at(12.5).goal(1e-5);
+        assert!((goal / 1e-4 - 1.0).abs() < 1e-12 && !near);
+        let (goal, near) = at(2.5).goal(1e-5);
+        assert!((goal / 5e-6 - 1.0).abs() < 1e-12 && near);
+    }
+
+    #[test]
+    fn gluons_above_four_tops_are_named() {
+        let event = |x: [&str; 5]| Event::new(x.map(|x| x.parse().unwrap()), Rational::from_f64(173.3).unwrap()).unwrap();
+        let low = event(["12", "-147/50", "-19/5", "-399/100", "-73/25"]);
+        let high = event(["509/20", "-15031/1740", "-271/29", "-172/15", "-97683/13340"]);
+        assert!(not_compared(Channel::Gluons, &high).is_some());
+        assert!(not_compared(Channel::Gluons, &low).is_none() && not_compared(Channel::Quarks, &high).is_none());
+    }
 
     /// Bare sums of the quarks at N600 against the published finite remainder.
     #[test]
