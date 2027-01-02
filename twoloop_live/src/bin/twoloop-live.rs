@@ -23,7 +23,7 @@ use serde_json::{Value, json};
 use twoloop_live::known::{Known, known};
 use twoloop_live::loops::Factors;
 use twoloop_live::stored::Library;
-use twoloop_live::{Channel, Chart, Error, Event, Options, Result, RunContext, calculator, poles, sum};
+use twoloop_live::{Channel, Chart, Error, Event, Options, Result, RunContext, calculator, parts, poles, sum};
 
 #[derive(Deserialize)]
 #[serde(deny_unknown_fields)]
@@ -58,7 +58,8 @@ struct Request {
     /// For tests of the program only: no test of poles close to the way.
     #[serde(default)]
     unguarded: bool,
-    /// Compare the poles of the sums with the prediction; only a complete part can pass.
+    /// Compare the poles of the sums with the prediction, and give the finite remainders; only a
+    /// complete part can pass.
     #[serde(default)]
     poles: bool,
     accuracy: Option<f64>,
@@ -68,6 +69,22 @@ struct Request {
     /// Errors of the stored integrals carried in full.
     #[serde(default)]
     check: bool,
+    /// Eight values of eps for every chart of the data folder and not sixteen: `smaller` or
+    /// `larger` ones where the data have both.
+    one_set: Option<OneSet>,
+    /// A line on standard error after every job.
+    #[serde(default)]
+    log: bool,
+    /// Only list the jobs with their expected time and memory.
+    #[serde(default)]
+    plan: bool,
+}
+
+#[derive(Deserialize, Clone, Copy, PartialEq)]
+#[serde(rename_all = "lowercase")]
+enum OneSet {
+    Smaller,
+    Larger,
 }
 
 fn top_mass() -> f64 {
@@ -135,7 +152,11 @@ fn asked(request: &Request) -> Result<Asked> {
         return Ok(Asked { charts: request.charts.iter().map(Chart::load).collect::<Result<_>>()?, ..Default::default() });
     };
     let place = twoloop_data::place::directory(request.data.as_ref().map(|d| d.as_ref()))?;
-    let library = Library::open(&place, records.as_ref())?;
+    let mut library = Library::open(&place, records.as_ref())?;
+    if let Some(set) = request.one_set {
+        library.one_set(set == OneSet::Larger)?;
+    }
+    let library = library;
     let mut names: Vec<(String, String)> = vec![];
     let mut whole = vec![];
     for asked in &request.charts {
@@ -170,9 +191,24 @@ fn asked(request: &Request) -> Result<Asked> {
     let left_out = library.names().filter(|(channel, name)| {
         names.iter().any(|n| n.0 == *channel) && !names.iter().any(|n| n.0 == *channel && n.1 == *name)
     });
+    // Side by side: a few charts need an elimination here.
+    let next = std::sync::atomic::AtomicUsize::new(0);
+    let made: Vec<std::sync::OnceLock<Result<Chart>>> = names.iter().map(|_| Default::default()).collect();
+    std::thread::scope(|scope| {
+        for _ in 0..request.threads.clamp(1, names.len()) {
+            scope.spawn(|| {
+                loop {
+                    let place = next.fetch_add(1, std::sync::atomic::Ordering::Relaxed);
+                    let Some((channel, name)) = names.get(place) else { return };
+                    let _ = made[place].set(library.chart(channel, name));
+                }
+            });
+        }
+    });
+    let charts = made.into_iter().map(|c| c.into_inner().unwrap_or_else(|| Err(Error::Internal("a chart was not read".into())))).collect::<Result<_>>()?;
     Ok(Asked {
         left_out: left_out.map(|(channel, name)| format!("{channel}/{name}")).collect(),
-        charts: names.iter().map(|(channel, name)| library.chart(channel, name)).collect::<Result<_>>()?,
+        charts,
         products: whole.iter().map(|c| library.factors(*c)).collect::<Result<_>>()?,
         whole,
     })
@@ -203,11 +239,15 @@ fn run() -> Result<Value> {
         accuracy: request.accuracy.unwrap_or(Options::default().accuracy),
         integral_digits: request.integral_digits.unwrap_or(Options::default().integral_digits),
         memory: request.memory.map_or(Options::default().memory, |m| m << 30),
+        log: request.log,
         save: request.save.as_ref().map(Into::into),
     };
     let begin = std::time::Instant::now();
     let Asked { charts, products, whole, left_out } = asked(&request)?;
     let load = begin.elapsed().as_secs_f64();
+    if request.plan {
+        return Ok(json!({"load_seconds": load, "jobs": calculator::plan(&charts, &event, &options)?}));
+    }
     let loaded = used().0;
     let context = RunContext::default();
     // The cheap parts first: if one of them is refused, nothing dear is lost.
@@ -266,7 +306,12 @@ fn run() -> Result<Value> {
         json!({"part": part, "lines": s.lines,
                "series": series(&s.values, &s.errors)})
     });
-    let mut poles = vec![];
+    for channel in &whole {
+        let others = apart.iter().filter(|a| a["channel"] == json!(channel)).filter_map(|a| a["part"].as_str()).collect::<Vec<_>>();
+        let faults = parts::faults(*channel, &evaluations, &others);
+        not_met.extend(faults.iter().map(|f| format!("the channel {channel:?} is not complete, its sum cannot be used: {f}")));
+    }
+    let (mut poles, mut finite) = (vec![], vec![]);
     for channel in [Channel::Gluons, Channel::Quarks] {
         let whole = whole.contains(&channel);
         if (request.poles || whole) && evaluations.iter().any(|e| e.channel == channel) {
@@ -278,6 +323,23 @@ fn run() -> Result<Value> {
                 not_met.push(format!("the poles of the sum are not the predicted ones, no number of this channel can be used: {bad:?}"));
             }
             poles.push(json!({"channel": channel, "agree": good, "poles": found}));
+            // A sum that lacks a power of N has no remainder; the lines are still good.
+            finite.push(match poles::finite(channel, &event, &evaluations) {
+                Ok(found) => {
+                    let mut parts = std::collections::BTreeMap::<u8, [f64; 2]>::new();
+                    let rows = found.0.iter().map(|(row, v)| {
+                        let (v, factor) = (v[4], 3f64.powi(row.power_of_n));
+                        let part = parts.entry(row.n_l).or_default();
+                        part[0] += factor * v.re;
+                        part[1] += factor * v.error;
+                        json!({"light_loops": row.n_l, "heavy_loops": row.n_h, "power_of_n": row.power_of_n, "born_order": row.born_order, "re": v.re, "im": v.im, "abs_error": v.error})
+                    });
+                    let rows = rows.collect::<Vec<_>>();
+                    let parts = parts.iter().map(|(n, [re, error])| json!({"power_of_n_l": n, "re": re, "abs_error": error}));
+                    json!({"channel": channel, "at_three_colours": parts.collect::<Vec<_>>(), "rows": rows})
+                }
+                Err(error) => json!({"channel": channel, "refused": error.to_string()}),
+            });
         }
     }
     let (cpu, peak) = used();
@@ -285,8 +347,8 @@ fn run() -> Result<Value> {
         "not_met": not_met, "weak_parts": weak,
         "channels_at_n_3_with_5_light_flavours": whole_sums.iter().map(|(c, s)| json!({"channel": c, "series": series(&s.values, &s.errors)})).collect::<Vec<_>>(),
         "cost": {"cpu_seconds": cpu, "elapsed_seconds": begin.elapsed().as_secs_f64(), "peak_gib": peak, "threads": options.threads, "cpu_by_step": steps},
-        "refused": refused, "left_out": left_out, "poles": poles, "invariants": event.invariants.iter().map(|x| x.to_string()).collect::<Vec<_>>(),
-        "meaning": "bare Born projections of single graphs, 2 conj(M0) M2 summed over spins and colours, (alpha_s/(4 pi))^2 and couplings taken out, in GeV^-2; poles of a part do not cancel",
+        "refused": refused, "left_out": left_out, "poles": poles, "finite_remainders": finite, "invariants": event.invariants.iter().map(|x| x.to_string()).collect::<Vec<_>>(),
+        "meaning": "bare Born projections of single graphs, 2 conj(M0) M2 summed over spins and colours, in GeV^-2; g_s^8 (g_s^4 of the Born square and g_s^4 of two loops) and the Yukawa coupling squared are taken out, the factor (16 pi^2)^-2 of two loops is inside; poles of a part do not cancel",
         "load_seconds": load, "charts": charts, "sums": sums.collect::<Vec<_>>(),
         "renormalised_parts": apart,
     }))

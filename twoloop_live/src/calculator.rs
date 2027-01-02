@@ -1,6 +1,6 @@
 //! Many charts at one event.
 use crate::chart::{Chart, Evaluation, Options};
-use crate::error::Result;
+use crate::error::{Error, Result};
 use crate::integrals::{Carry, Integrals};
 use crate::kinematics::Event;
 use crate::saved::Saved;
@@ -11,6 +11,7 @@ use std::borrow::Borrow;
 use std::collections::{HashMap, HashSet};
 use std::path::Path;
 use std::sync::{Arc, Mutex, OnceLock};
+use std::time::Instant;
 
 /// What decides the result of a transport: digests of the equations and of the stored
 /// integrals, the end point (exchanged as the system sees it), the values of eps and the digits.
@@ -126,13 +127,44 @@ pub fn evaluate_each(charts: &[Chart], event: &Event, options: &Options, context
     run(charts, event, options, context, false)
 }
 
-fn run<C: Borrow<Chart> + Sync>(charts: &[C], event: &Event, options: &Options, context: &RunContext, stop: bool) -> Result<Vec<Result<Evaluation>>> {
-    let cache = options.save.as_ref().map_or_else(|| Ok(TransportCache::default()), |folder| TransportCache::with_folder(folder))?;
-    let threads = options.threads.max(1);
+/// A job of a call, for a look at it before it runs.
+#[derive(Debug, Clone, serde::Serialize)]
+pub struct Job {
+    /// `transport` or `chart`.
+    pub kind: &'static str,
+    /// The chart, or the system, its number of integrals, the start and the first value of eps.
+    pub name: String,
+    /// Roughly expected CPU seconds and bytes, as the order of the jobs uses them.
+    pub cpu_seconds: f64,
+    pub memory: u64,
+}
+
+/// The jobs of [`evaluate`] in the order in which they are listed; nothing is calculated.
+pub fn plan(charts: &[Chart], event: &Event, options: &Options) -> Result<Vec<Job>> {
+    let (transports, needs) = jobs(charts, event, options, &RunContext::default(), &TransportCache::default())?;
+    let count = transports.len();
+    let name = |i: usize| transports.get(i).map_or_else(|| charts[i - count].description().name.clone(), transport_name);
+    let job = |(i, need): (usize, &Need)| Job { kind: kind(i, count), name: name(i), cpu_seconds: need.cost, memory: need.memory };
+    Ok(needs.iter().enumerate().map(job).collect())
+}
+
+fn kind(job: usize, transports: usize) -> &'static str {
+    if job < transports { "transport" } else { "chart" }
+}
+
+/// Number of a chart that needs it, start, key.
+type Wanted = (usize, String, TransportKey);
+
+fn transport_name((_, node, key): &Wanted) -> String {
+    format!("{}/{}/{node}/{}/{}", key.system, key.functions, &key.node[..8.min(key.node.len())], key.eps[0])
+}
+
+/// All different transports, and what they and after them the charts need.
+fn jobs<C: Borrow<Chart>>(charts: &[C], event: &Event, options: &Options, context: &RunContext, cache: &TransportCache) -> Result<(Vec<Wanted>, Vec<Need>)> {
     let mut transports = vec![];
     let mut known = HashSet::new();
     for (number, chart) in charts.iter().enumerate() {
-        for (node, key) in chart.borrow().transports(event, options, context, &cache)? {
+        for (node, key) in chart.borrow().transports(event, options, context, cache)? {
             if known.insert(key.clone()) {
                 transports.push((number, node, key));
             }
@@ -148,19 +180,48 @@ fn run<C: Borrow<Chart> + Sync>(charts: &[C], event: &Event, options: &Options, 
         let memory = chart.borrow().memory();
         needs.push(Need { urgent: false, cost: memory as f64 * REDUCTION_SECONDS, memory });
     }
+    Ok((transports, needs))
+}
+
+/// CPU seconds of this thread, and resident GiB of the program; zero where the system does not
+/// tell.
+fn used() -> (f64, f64) {
+    let first = |file: &str, field: usize| -> Option<f64> {
+        std::fs::read_to_string(file).ok()?.split_whitespace().nth(field)?.parse().ok()
+    };
+    let cpu = first("/proc/thread-self/schedstat", 0).unwrap_or(0.0) / 1e9;
+    (cpu, first("/proc/self/statm", 1).unwrap_or(0.0) * 4096.0 / (1u64 << 30) as f64)
+}
+
+fn run<C: Borrow<Chart> + Sync>(charts: &[C], event: &Event, options: &Options, context: &RunContext, stop: bool) -> Result<Vec<Result<Evaluation>>> {
+    let begin = Instant::now();
+    let cache = options.save.as_ref().map_or_else(|| Ok(TransportCache::default()), |folder| TransportCache::with_folder(folder))?;
+    let threads = options.threads.max(1);
+    let (transports, needs) = jobs(charts, event, options, context, &cache)?;
     let each = Options { threads: (threads / needs.len().max(1)).max(1), ..options.clone() };
+    let log = |job: usize, from: f64, cpu: f64, refused: Option<&Error>| {
+        if options.log {
+            let (now, memory) = used();
+            let name = transports.get(job).map_or_else(|| charts[job - transports.len()].borrow().description().name.clone(), transport_name);
+            let end = begin.elapsed().as_secs_f64();
+            let expected = needs[job].memory as f64 / (1u64 << 30) as f64;
+            let (kind, state) = (kind(job, transports.len()), refused.map_or_else(|| "done".into(), |e| format!("refused ({e})")));
+            eprintln!("{kind} {name} {state} cpu {:.2} elapsed {:.2} expected {expected:.2} resident {memory:.2} at {end:.1}", now - cpu, end - from);
+        }
+    };
     let found = schedule::run(&needs, threads, options.memory, context, |job| {
+        let (from, cpu) = (begin.elapsed().as_secs_f64(), if options.log { used().0 } else { 0.0 });
         let Some((number, node, key)) = transports.get(job) else {
             let chart = charts[job - transports.len()].borrow();
-            return if stop {
-                chart.evaluate_open(event, &each, context, &cache).map(|e| Some(Ok(e)))
-            } else {
-                Ok(Some(chart.evaluate_with(event, &each, context, &cache)))
-            };
+            let found = if stop { chart.evaluate_open(event, &each, context, &cache) } else { chart.evaluate_with(event, &each, context, &cache) };
+            log(job, from, cpu, found.as_ref().err());
+            return if stop { found.map(|e| Some(Ok(e))) } else { Ok(Some(found)) };
         };
         let ask = Carry { event, node, digits: options.integral_digits, check: options.check, threads: each.threads, context, cache: &cache };
         // The cache keeps a failure for the charts that need this transport.
-        match charts[*number].borrow().carry(key, &ask) {
+        let carried = charts[*number].borrow().carry(key, &ask);
+        log(job, from, cpu, carried.as_ref().err());
+        match carried {
             Err(error) if stop => Err(error),
             _ => Ok(None),
         }

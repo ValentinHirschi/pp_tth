@@ -2,15 +2,15 @@
 //!
 //! This is the test of a whole part of the amplitude: a missing graph, a wrong factor, a wrong
 //! coefficient or integral at any chart leaves a pole. It says nothing about a mistake
-//! in `eps^0` alone.
+//! in `eps^0` alone. [`finite`] goes one step further, from the sum to the finite remainder.
 use crate::chart::{Channel, Evaluation, Kind};
 use crate::error::{Error, Result};
 use crate::kinematics::{Event, higgs_mass_squared};
 use crate::laurent::ORDERS;
-use crate::sum::sum_by;
+use crate::sum::{Series, sum_by};
 use serde::Serialize;
-use std::collections::BTreeSet;
-use twoloop_scheme::{LowerOrders, Row};
+use std::collections::{BTreeMap, BTreeSet};
+use twoloop_scheme::{Form, Interference, LowerOrders, Row, Value};
 
 /// One pole of one power of `n_l`, `n_h` and `N`; gluons also by colour order of the Born
 /// amplitude.
@@ -40,6 +40,45 @@ impl Pole {
 
 const COLOUR_ORDERS: [&str; 2] = ["T1T2", "T2T1"];
 
+/// Sums by powers of `n_l`, `n_h`, `N` and by the colour order of the Born amplitude.
+fn rows(channel: Channel, evaluations: &[Evaluation]) -> Result<BTreeMap<(u8, u8, i32, u8), Series>> {
+    let own = evaluations.iter().filter(|e| e.channel == channel).cloned().collect::<Vec<_>>();
+    if own.iter().flat_map(|e| &e.lines).any(|l| l.name.kind != Kind::TwoLoopTree) {
+        return Err(Error::Unsupported("only interferences of two loops with the Born amplitude have these poles".into()));
+    }
+    Ok(sum_by(&own, |_, name| {
+        let order = name.born_order.as_ref().and_then(|o| COLOUR_ORDERS.iter().position(|x| x == o));
+        (name.light_loops, name.heavy_loops, name.power_of_n, order.unwrap_or(0) as u8)
+    }))
+}
+
+fn lower_orders(channel: Channel, event: &Event) -> Result<LowerOrders> {
+    let text = event.invariants.clone().map(|x| x.to_string());
+    let invariants = [0, 1, 2, 3, 4].map(|i| text[i].as_str());
+    let other = match channel {
+        Channel::Gluons => twoloop_scheme::Channel::Gg,
+        Channel::Quarks => twoloop_scheme::Channel::Qqbar,
+    };
+    LowerOrders::new(other, invariants, &higgs_mass_squared().to_string(), &event.top_mass.to_string()).map_err(failed)
+}
+
+fn failed(error: twoloop_scheme::Error) -> Error {
+    Error::Internal(format!("twoloop_scheme: {error}"))
+}
+
+/// The finite remainder of the sums at the scale of the top mass: all counterterms added, the
+/// infrared poles subtracted at amplitude level, as `twoloop_scheme` describes it. Only powers
+/// of `n_l` and `n_h` that have lines are converted, and only complete sums give a remainder.
+pub fn finite(channel: Channel, event: &Event, evaluations: &[Evaluation]) -> Result<Interference> {
+    let value = |s: &Series, k: usize| Value { re: s.values[k].real().to_f64(), im: s.values[k].imag().to_f64(), error: s.errors[k] };
+    let sums = rows(channel, evaluations)?;
+    let bare = sums.iter().map(|(&(n_l, n_h, power_of_n, born_order), s)| {
+        (Row { n_l, n_h, power_of_n, born_order }, std::array::from_fn(|k| value(s, k)))
+    });
+    let top = event.top_mass.to_f64();
+    lower_orders(channel, event)?.convert(&Interference(bare.collect()), (Form::Bare, top), (Form::Subtracted, top)).map_err(failed)
+}
+
 /// Compares the two-loop lines of `channel` with the prediction, for those powers of `n_l` and
 /// `n_h` that have lines. The caller knows whether the lines are complete; if they are not,
 /// the poles differ and that is right.
@@ -47,23 +86,8 @@ const COLOUR_ORDERS: [&str; 2] = ["T1T2", "T2T1"];
 /// The prediction is made from the same exact invariants and mass ratio as the lines: an
 /// `Event` holds both, and there is no way to give others here.
 pub fn compare(channel: Channel, event: &Event, evaluations: &[Evaluation]) -> Result<Vec<Pole>> {
-    let own = evaluations.iter().filter(|e| e.channel == channel).cloned().collect::<Vec<_>>();
-    if own.iter().flat_map(|e| &e.lines).any(|l| l.name.kind != Kind::TwoLoopTree) {
-        return Err(Error::Unsupported("only interferences of two loops with the Born amplitude have these poles".into()));
-    }
-    let sums = sum_by(&own, |_, name| {
-        let order = name.born_order.as_ref().and_then(|o| COLOUR_ORDERS.iter().position(|x| x == o));
-        (name.light_loops, name.heavy_loops, name.power_of_n, order.unwrap_or(0) as u8)
-    });
-    let text = event.invariants.clone().map(|x| x.to_string());
-    let invariants = [0, 1, 2, 3, 4].map(|i| text[i].as_str());
-    let other = match channel {
-        Channel::Gluons => twoloop_scheme::Channel::Gg,
-        Channel::Quarks => twoloop_scheme::Channel::Qqbar,
-    };
-    let failed = |e: twoloop_scheme::Error| Error::Internal(format!("predicted poles: {e}"));
-    let lower = LowerOrders::new(other, invariants, &higgs_mass_squared().to_string(), &event.top_mass.to_string()).map_err(failed)?;
-    let predicted = lower.bare_poles(event.top_mass.to_f64()).map_err(failed)?;
+    let sums = rows(channel, evaluations)?;
+    let predicted = lower_orders(channel, event)?.bare_poles(event.top_mass.to_f64()).map_err(failed)?;
     let parts = sums.keys().map(|k| (k.0, k.1)).collect::<BTreeSet<_>>();
     let mut rows = sums.keys().copied().collect::<BTreeSet<_>>();
     rows.extend(predicted.0.keys().map(|r| (r.n_l, r.n_h, r.power_of_n, r.born_order)).filter(|r| parts.contains(&(r.0, r.1))));
