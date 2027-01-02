@@ -1,13 +1,17 @@
 //! Many charts at one event.
 use crate::chart::{Chart, Evaluation, Options};
-use crate::error::Result;
+use crate::error::{Error, Result};
 use crate::integrals::{Carry, Integrals};
 use crate::kinematics::Event;
+use crate::saved::Saved;
 use crate::schedule::{self, Need};
 use crate::sum;
 use rustflow::RunContext;
+use std::borrow::Borrow;
 use std::collections::{HashMap, HashSet};
+use std::path::Path;
 use std::sync::{Arc, Mutex, OnceLock};
+use std::time::Instant;
 
 /// What decides the result of a transport: digests of the equations and of the stored
 /// integrals, the end point (exchanged as the system sees it), the values of eps and the digits.
@@ -31,13 +35,30 @@ type Slot = Arc<OnceLock<Result<Arc<Integrals>>>>;
 /// The transports of one call. Charts that share equations, node and placement share them
 /// too, across both channels.
 #[derive(Default)]
-pub struct TransportCache(Mutex<HashMap<TransportKey, Slot>>);
+pub struct TransportCache(Mutex<HashMap<TransportKey, Slot>>, Option<Saved>);
 
 impl TransportCache {
+    /// Every finished transport is written to `folder` at once, and one that is there is taken.
+    pub fn with_folder(folder: &Path) -> Result<Self> {
+        Ok(Self(Mutex::default(), Some(Saved::open(folder)?)))
+    }
+
     /// The stored result, or that of `carry`; a second asker waits for the first one.
     pub(crate) fn get(&self, key: TransportKey, carry: impl FnOnce() -> Result<Integrals>) -> Result<Arc<Integrals>> {
-        let slot = self.0.lock().expect("no panic in a transport").entry(key).or_default().clone();
-        slot.get_or_init(|| carry().map(Arc::new)).clone()
+        let slot = self.0.lock().expect("no panic in a transport").entry(key.clone()).or_default().clone();
+        let make = || {
+            let Some(saved) = &self.1 else { return carry() };
+            if let Some(found) = saved.read(&key) {
+                return Ok(found);
+            }
+            let found = carry()?;
+            // The result is good without the file. A full disk costs the saving and not the run.
+            if found.report.steps > 0 && let Err(why) = saved.write(&key, &found) {
+                eprintln!("a transport of {} was not saved: {why}", key.system);
+            }
+            Ok(found)
+        };
+        slot.get_or_init(|| make().map(Arc::new)).clone()
     }
 
     /// Whether a result or a refusal is stored.
@@ -61,6 +82,9 @@ impl TransportCache {
     }
 }
 
+/// Further digits of the integrals of a chart whose first result is not good enough for the sum.
+const MORE_DIGITS: u32 = 14;
+
 /// CPU seconds and bytes of a transport of `functions` integrals for eight values of eps, and
 /// CPU seconds of a reduction for a byte of its memory. Rough: they only set the order of the jobs.
 const TRANSPORT_SECONDS: f64 = 8e-4;
@@ -71,11 +95,30 @@ const REDUCTION_SECONDS: f64 = 8e-9;
 ///
 /// Every different transport and every chart is a job of its own. All transports start before
 /// the first chart, both the longest first, so a chart waits at the end for running transports
-/// only. The accuracy is asked of the sums ([`sum::judge`]) and not of every line: a small line
+/// only. The accuracy is asked of the whole channel ([`sum::judge`]) and not of every line: a small line
 /// can have a larger error of its own size. `options.memory` limits what the running jobs are expected to need.
 pub fn evaluate(charts: &[Chart], event: &Event, options: &Options, context: &RunContext) -> Result<Vec<Evaluation>> {
-    let found = run(charts, event, options, context, true)?.into_iter().collect::<Result<Vec<_>>>()?;
+    let found = evaluate_open(charts, event, options, context)?;
     sum::judge(&found, options.accuracy)?;
+    Ok(found)
+}
+
+/// The same without the test of the accuracy, so that one bad part does not take the others with
+/// it. The caller has to ask [`sum::misses`] and to show what it says.
+pub fn evaluate_open(charts: &[Chart], event: &Event, options: &Options, context: &RunContext) -> Result<Vec<Evaluation>> {
+    let mut found = run(charts, event, options, context, true)?.into_iter().collect::<Result<Vec<_>>>()?;
+    // In a few charts large terms cancel, and the usual digits leave too little. Only these again.
+    let again = sum::spoilers(&found, options.accuracy);
+    if !again.is_empty() {
+        let charts = again.iter().map(|i| &charts[*i]).collect::<Vec<_>>();
+        let more = Options { integral_digits: options.integral_digits + MORE_DIGITS, ..options.clone() };
+        for (place, better) in again.into_iter().zip(run(&charts, event, &more, context, false)?) {
+            // One that fails or is not better leaves the first result, with its stated errors.
+            if let Ok(better) = better && sum::largest_error(&better) < sum::largest_error(&found[place]) {
+                found[place] = better;
+            }
+        }
+    }
     Ok(found)
 }
 
@@ -84,13 +127,44 @@ pub fn evaluate_each(charts: &[Chart], event: &Event, options: &Options, context
     run(charts, event, options, context, false)
 }
 
-fn run(charts: &[Chart], event: &Event, options: &Options, context: &RunContext, stop: bool) -> Result<Vec<Result<Evaluation>>> {
-    let cache = TransportCache::default();
-    let threads = options.threads.max(1);
+/// A job of a call, for a look at it before it runs.
+#[derive(Debug, Clone, serde::Serialize)]
+pub struct Job {
+    /// `transport` or `chart`.
+    pub kind: &'static str,
+    /// The chart, or the system, its number of integrals, the start and the first value of eps.
+    pub name: String,
+    /// Roughly expected CPU seconds and bytes, as the order of the jobs uses them.
+    pub cpu_seconds: f64,
+    pub memory: u64,
+}
+
+/// The jobs of [`evaluate`] in the order in which they are listed; nothing is calculated.
+pub fn plan(charts: &[Chart], event: &Event, options: &Options) -> Result<Vec<Job>> {
+    let (transports, needs) = jobs(charts, event, options, &RunContext::default(), &TransportCache::default())?;
+    let count = transports.len();
+    let name = |i: usize| transports.get(i).map_or_else(|| charts[i - count].description().name.clone(), transport_name);
+    let job = |(i, need): (usize, &Need)| Job { kind: kind(i, count), name: name(i), cpu_seconds: need.cost, memory: need.memory };
+    Ok(needs.iter().enumerate().map(job).collect())
+}
+
+fn kind(job: usize, transports: usize) -> &'static str {
+    if job < transports { "transport" } else { "chart" }
+}
+
+/// Number of a chart that needs it, start, key.
+type Wanted = (usize, String, TransportKey);
+
+fn transport_name((_, node, key): &Wanted) -> String {
+    format!("{}/{}/{node}/{}/{}", key.system, key.functions, &key.node[..8.min(key.node.len())], key.eps[0])
+}
+
+/// All different transports, and what they and after them the charts need.
+fn jobs<C: Borrow<Chart>>(charts: &[C], event: &Event, options: &Options, context: &RunContext, cache: &TransportCache) -> Result<(Vec<Wanted>, Vec<Need>)> {
     let mut transports = vec![];
     let mut known = HashSet::new();
     for (number, chart) in charts.iter().enumerate() {
-        for (node, key) in chart.transports(event, options, context, &cache)? {
+        for (node, key) in chart.borrow().transports(event, options, context, cache)? {
             if known.insert(key.clone()) {
                 transports.push((number, node, key));
             }
@@ -103,22 +177,51 @@ fn run(charts: &[Chart], event: &Event, options: &Options, context: &RunContext,
         needs.push(Need { urgent: true, cost: n as f64 * TRANSPORT_SECONDS, memory: n as u64 * TRANSPORT_BYTES });
     }
     for chart in charts {
-        let memory = chart.memory();
+        let memory = chart.borrow().memory();
         needs.push(Need { urgent: false, cost: memory as f64 * REDUCTION_SECONDS, memory });
     }
+    Ok((transports, needs))
+}
+
+/// CPU seconds of this thread, and resident GiB of the program; zero where the system does not
+/// tell.
+fn used() -> (f64, f64) {
+    let first = |file: &str, field: usize| -> Option<f64> {
+        std::fs::read_to_string(file).ok()?.split_whitespace().nth(field)?.parse().ok()
+    };
+    let cpu = first("/proc/thread-self/schedstat", 0).unwrap_or(0.0) / 1e9;
+    (cpu, first("/proc/self/statm", 1).unwrap_or(0.0) * 4096.0 / (1u64 << 30) as f64)
+}
+
+fn run<C: Borrow<Chart> + Sync>(charts: &[C], event: &Event, options: &Options, context: &RunContext, stop: bool) -> Result<Vec<Result<Evaluation>>> {
+    let begin = Instant::now();
+    let cache = options.save.as_ref().map_or_else(|| Ok(TransportCache::default()), |folder| TransportCache::with_folder(folder))?;
+    let threads = options.threads.max(1);
+    let (transports, needs) = jobs(charts, event, options, context, &cache)?;
     let each = Options { threads: (threads / needs.len().max(1)).max(1), ..options.clone() };
+    let log = |job: usize, from: f64, cpu: f64, refused: Option<&Error>| {
+        if options.log {
+            let (now, memory) = used();
+            let name = transports.get(job).map_or_else(|| charts[job - transports.len()].borrow().description().name.clone(), transport_name);
+            let end = begin.elapsed().as_secs_f64();
+            let expected = needs[job].memory as f64 / (1u64 << 30) as f64;
+            let (kind, state) = (kind(job, transports.len()), refused.map_or_else(|| "done".into(), |e| format!("refused ({e})")));
+            eprintln!("{kind} {name} {state} cpu {:.2} elapsed {:.2} expected {expected:.2} resident {memory:.2} at {end:.1}", now - cpu, end - from);
+        }
+    };
     let found = schedule::run(&needs, threads, options.memory, context, |job| {
+        let (from, cpu) = (begin.elapsed().as_secs_f64(), if options.log { used().0 } else { 0.0 });
         let Some((number, node, key)) = transports.get(job) else {
-            let chart = &charts[job - transports.len()];
-            return if stop {
-                chart.evaluate_open(event, &each, context, &cache).map(|e| Some(Ok(e)))
-            } else {
-                Ok(Some(chart.evaluate_with(event, &each, context, &cache)))
-            };
+            let chart = charts[job - transports.len()].borrow();
+            let found = if stop { chart.evaluate_open(event, &each, context, &cache) } else { chart.evaluate_with(event, &each, context, &cache) };
+            log(job, from, cpu, found.as_ref().err());
+            return if stop { found.map(|e| Some(Ok(e))) } else { Ok(Some(found)) };
         };
         let ask = Carry { event, node, digits: options.integral_digits, check: options.check, threads: each.threads, context, cache: &cache };
         // The cache keeps a failure for the charts that need this transport.
-        match charts[*number].carry(key, &ask) {
+        let carried = charts[*number].borrow().carry(key, &ask);
+        log(job, from, cpu, carried.as_ref().err());
+        match carried {
             Err(error) if stop => Err(error),
             _ => Ok(None),
         }

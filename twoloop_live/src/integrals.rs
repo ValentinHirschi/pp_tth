@@ -31,7 +31,7 @@ pub struct NodeValues {
 }
 
 /// What a transport reports.
-#[derive(Debug, Clone, Serialize)]
+#[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct TransportReport {
     pub start: String,
     pub seconds: f64,
@@ -50,6 +50,9 @@ pub struct TransportReport {
     pub error_growth: String,
     /// Both tests were made and passed. If not, this transport alone is no result.
     pub guarded: bool,
+    /// Read from a folder of finished transports ([`Saved`](crate::saved::Saved)); the times are
+    /// those of the run that made it.
+    pub saved: bool,
 }
 
 /// Values and absolute errors, `[master][eps]`.
@@ -267,6 +270,7 @@ impl Transport {
             error_growth: format!("{:?}", report.error_growth),
             guarded: matches!(report.close_poles, ClosePoles::Tested | ClosePoles::Resolved)
                 && matches!(report.error_growth, ErrorGrowth::Tested),
+            saved: false,
         };
         let summary = TransportReport { seconds: begin.elapsed().as_secs_f64(), cpu_seconds: thread_seconds() - cpu, ..summary };
         let result = |place: &Rational| {

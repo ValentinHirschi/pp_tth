@@ -11,7 +11,7 @@ use crate::coefficients::{CoefficientSource, Coefficients, LANES, Recorded};
 use crate::common::{WORKING_BITS, distance, fraction, modulus, parallel, read, thread_seconds};
 use crate::equations::Index;
 use crate::error::{Error, Result};
-use crate::integrals::{Along, Carry, ChartIntegrals, IntegralSource, Integrals, NodeValues, Transport, TransportReport};
+use crate::integrals::{Along, Carry, ChartIntegrals, IntegralSource, Integrals, NodeValues, Transport, TransportReport, MISSING};
 use crate::kinematics::{Event, Placement};
 use crate::laurent::{Fit, ORDERS};
 use crate::numerators::Numerator;
@@ -120,11 +120,16 @@ pub struct Options {
     /// Bytes that the jobs running side by side may need together, by estimate; a job that
     /// needs more runs alone.
     pub memory: u64,
+    /// One line on standard error after every job of [`crate::calculator`]: kind, name, CPU
+    /// seconds, elapsed seconds, expected and resident GiB of memory, end in seconds.
+    pub log: bool,
+    /// A folder for finished transports: a call that is repeated takes what is there.
+    pub save: Option<std::path::PathBuf>,
 }
 
 impl Default for Options {
     fn default() -> Self {
-        Self { integral_digits: 14, threads: 1, start: None, second_start: None, unguarded: false, check: false, accuracy: 1e-6, memory: 32 << 30 }
+        Self { integral_digits: 14, threads: 1, start: None, second_start: None, unguarded: false, check: false, accuracy: 1e-6, memory: 32 << 30, save: None, log: false }
     }
 }
 
@@ -132,7 +137,8 @@ impl Default for Options {
 #[derive(Debug, Clone)]
 pub struct Line {
     pub name: LineName,
-    /// In units of the inverse mass squared, `(alpha_s/(4 pi))^2` and all couplings taken out.
+    /// In units of the inverse mass squared, all couplings taken out. The factor `(16 pi^2)^-2` of
+    /// two loops is **inside**: what was taken out of it is `g_s^4` and not `(alpha_s/(4 pi))^2`.
     pub values: Vec<Complex>,
     /// Estimates, no bounds.
     pub errors: Vec<f64>,
@@ -464,6 +470,7 @@ impl Chart {
         let unit = Float::with_val(WORKING_BITS, rug::Rational::from(&event.top_mass * &event.top_mass));
         let factor = Float::with_val(WORKING_BITS, 2) / (Float::with_val(WORKING_BITS, &loops * &loops) * unit);
         let count = self.eps.len();
+        let largest = (0..count).map(|lane| integrals.values.iter().map(|v| modulus(&v[lane])).fold(0.0, f64::max)).collect::<Vec<_>>();
         self.description
             .lines
             .iter()
@@ -487,6 +494,13 @@ impl Chart {
                             }
                         }
                         let size = modulus(&integrals.values[master][lane]);
+                        // An integral that the data do not have stands at a coefficient that
+                        // vanishes. If this one does so within its error, only noise is left of it;
+                        // it counts with the largest integral of the chart.
+                        if integrals.errors[master][lane] == MISSING && sum.to_f64().abs() <= rounding {
+                            errors[lane] += rounding * largest[lane];
+                            continue;
+                        }
                         errors[lane] += sum.to_f64().abs() * integrals.errors[master][lane] + rounding * size;
                         values[lane] += Complex::with_val(WORKING_BITS, &integrals.values[master][lane] * &sum);
                     }

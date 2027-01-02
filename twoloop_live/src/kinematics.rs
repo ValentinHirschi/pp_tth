@@ -8,6 +8,17 @@ pub fn higgs_mass_squared() -> Rational {
     Rational::from((2343056035488559i64, 4503599627370496i64))
 }
 
+/// Refuses another ratio of the masses than that of the data.
+pub fn known_masses(top_mass: f64, higgs_mass: f64) -> Result<()> {
+    let ratio = (higgs_mass / top_mass).powi(2) / higgs_mass_squared().to_f64();
+    // Also for a ratio that is no number.
+    if (ratio - 1.0).abs() <= 1e-12 {
+        return Ok(());
+    }
+    let ratio = higgs_mass / top_mass;
+    Err(Error::Unsupported(format!("m_H/m_t = {ratio:.10}; the recorded eliminations belong to 125/173.3")))
+}
+
 /// Threshold of three top quarks in the squared mass of a top quark and the Higgs boson. A
 /// transport from the stored points, which are below, would have to go around it.
 const THREE_TOPS: u32 = 9;
@@ -89,13 +100,7 @@ impl Event {
                 return bad("a momentum is off its mass shell");
             }
         }
-        let ratio = (higgs_mass / top_mass).powi(2) / higgs_mass_squared().to_f64();
-        if (ratio - 1.0).abs() > 1e-12 {
-            return Err(Error::Unsupported(format!(
-                "m_H/m_t = {:.10}; the recorded eliminations belong to 125/173.3",
-                higgs_mass / top_mass
-            )));
-        }
+        known_masses(top_mass, higgs_mass)?;
         let top = Rational::from_f64(top_mass).expect("finite");
         let unit = Rational::from(&top * &top);
         let pair = |a: usize, b: usize, sign: i32| {

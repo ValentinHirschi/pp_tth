@@ -27,6 +27,12 @@ fn closed_top_loops_of_the_quarks() {
     close(sum[0], -1.000306726065384609e-7);
     close(sum[1], 3.665062232224413996e-7);
 
+    // Its double pole is that of two renormalisations of the coupling, 2 B (2/3)^2/(16 pi^2)^2 with
+    // the Born square B without couplings: this fixes that (16 pi^2)^-2 is inside.
+    let double = all.lines.iter().filter(|l| l.name.heavy_loops == 2).map(|l| l.values[2].real().to_f64()).sum::<f64>();
+    let born = 0.0008167525476869868;
+    close(double, 2.0 * born * (4.0 / 9.0) / (16.0 * std::f64::consts::PI.powi(2)).powi(2));
+
     // One graph with one closed top loop, eps^-2, calculated with two-loop integrals.
     let graph = all.lines.iter().filter(|l| l.name.graph == "D073");
     let at_three = graph.map(|l| 3f64.powi(l.name.power_of_n) * l.values[2].real().to_f64()).sum();
