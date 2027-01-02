@@ -460,12 +460,14 @@ impl StoredIntegrals {
         let (target, eps, digits) = (key.target.clone(), key.eps.clone(), key.digits);
         ask.cache.get(key, || {
             ask.context.cancellation.check()?;
+            if target == standing_at(node, entry)? {
+                // No transport, so no record of the equations: that would take a second or more.
+                let masters = self.shared.system_file(&way_file(&way.system))?.0.masters;
+                return standing(&stored_values(node, entry, &masters)?);
+            }
             let system = self.shared.system(&way.system)?;
             let values = stored_values(node, entry, &system.family.masters)?;
             let eps = eps.iter().map(|e| fraction(e)).collect::<Result<Vec<_>>>()?;
-            if target == standing_at(node, entry)? {
-                return standing(&values);
-            }
             system.transport.carry(&values, &target, &eps, digits, ask.check, threads, ask.context)
         })
     }
