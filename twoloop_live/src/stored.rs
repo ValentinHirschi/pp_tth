@@ -13,6 +13,7 @@ use crate::error::{Error, Result};
 use crate::integrals::{Carry, ChartIntegrals, IntegralSource, Integrals, MISSING, NodeValues, Transport, TransportReport};
 use crate::kinematics::{Event, Placement, higgs_mass_squared};
 use crate::numerators::Numerator;
+use crate::replayed::Replayed;
 use crate::rewriting::Rewriting;
 use rug::{Complex, Rational};
 use rustflow::linear_source::{RecordOptions, SystemSource};
@@ -20,7 +21,7 @@ use serde::{Serialize, de::DeserializeOwned};
 use std::collections::{BTreeMap, BTreeSet, HashMap};
 use std::path::{Path, PathBuf};
 use std::sync::{Arc, Mutex, OnceLock};
-use twoloop_data::charts::{self, Charts};
+use twoloop_data::charts::{self, Charts, Reductions};
 use twoloop_data::node::{Entry, LANES, Node};
 use twoloop_data::{place, system};
 
@@ -126,10 +127,23 @@ impl Library {
         files.map(|f| Numerator::from_bytes(&place::read(&self.shared.directory.join(f))?)).collect()
     }
 
-    /// A chart whose coefficients come from a recorded elimination.
+    /// A chart whose coefficients come from the recorded reduction in the data, or, if the data
+    /// have none, from one that is made here from the equations.
     pub fn chart(&self, channel: &str, name: &str) -> Result<Chart> {
-        let source = self.recorded(channel, name)?;
-        self.chart_with(channel, name, Box::new(source))
+        match self.replayed(channel, name)? {
+            Some(source) => self.chart_with(channel, name, Box::new(source)),
+            None => self.chart_with(channel, name, Box::new(self.recorded(channel, name)?)),
+        }
+    }
+
+    /// The recorded reduction of a chart, if the data have it.
+    pub fn replayed(&self, channel: &str, name: &str) -> Result<Option<Replayed>> {
+        let list = Reductions::open(&self.shared.directory, channel)?;
+        let Some(found) = list.as_ref().and_then(|l| l.charts.get(name)) else { return Ok(None) };
+        let path = self.shared.directory.join("reductions").join(&found.record);
+        let packed = place::read(&path)?;
+        let masters = &self.entry(channel, name)?.masters;
+        Ok(Some(Replayed::new(self.numerators(channel, name)?, &packed, found.placement.into(), masters)?))
     }
 
     /// A chart with another source of the coefficients; they must be in the order of

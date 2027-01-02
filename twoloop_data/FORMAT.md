@@ -16,6 +16,7 @@ charts/PART.json.zst                       charts of the part; the reader joins 
 systems/SYSTEM.system.zst                  equations of the differential equations of a system
 coefficients/CHANNEL/CHART.system.zst      equations of the coefficients of a chart
 numerators/CHANNEL/CHART/NAME.bin.zst      one numerator
+reductions/CHANNEL.json, CHANNEL/NAME.rec.gz   recorded eliminations for the coefficients
 loops/NAME/index.json, tables.gz           graphs that are products of one-loop integrals or hold a self-energy: NAME is factors-gg,
                                            factors-gg-light (closed light loop), factors-qq, factors-qq-top (closed top loop)
 nodes/NAME.node                            points of a release
@@ -23,7 +24,7 @@ nodes/grown/NAME.node                      points added on this machine; never t
 ```
 `CHANNEL` is `gg` or `qqbar`. Every `.zst` is one zstd frame, so that a chart is read without the others. `loops/` holds the files of the crate `factor_live`, unchanged. All numbers are little-endian.
 
-Recorded eliminations are not part of the data: they follow from the equations, and a program makes them when it needs them. If they are published later they come as parts of their own.
+Recorded eliminations follow from the equations. Those for the coefficients are in the data, because a record serves all exchanges of a family and is small; the list `reductions/CHANNEL.json` gives for each chart the file and the exchange from the chart to the recorded one (not that of its transport). Without them a program makes its own. Records of the differential equations are not in the data: a program makes one in some seconds when it first needs it.
 
 ## charts/PART.json
 ```
@@ -86,6 +87,7 @@ A part is one tar file, uncompressed because its files are. It starts with `inde
 |---|---|---|
 | `qqbar`, `gg` | the channel | charts, systems, numerators |
 | `qqbar-coefficients`, `gg-coefficients` | the channel | equations of the coefficients; apart, so that another form can replace them |
+| `qqbar-reductions`, `gg-reductions` | the channel | recorded eliminations for the coefficients, in the form of `replay.rs` of `twoloop_live` |
 | `qqbar-top` | quarks | charts with a closed top loop |
 | `gg-factors` | gluons | tables of the graphs that are products of one-loop integrals or hold a self-energy |
 | `qqbar-factors` | quarks | the same for quarks; `factors-qq-top` holds all products with a closed top loop, which are therefore no charts of `qqbar-top` |

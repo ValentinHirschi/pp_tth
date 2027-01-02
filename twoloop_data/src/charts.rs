@@ -94,6 +94,40 @@ impl Chart {
     }
 }
 
+pub const REDUCTIONS: &str = "pp_tth-reductions-1";
+
+/// A recorded reduction and the exchange from the chart to the one that was recorded. It is
+/// not the placement of a transport.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct Reduction {
+    /// File below `reductions/`.
+    pub record: String,
+    pub placement: Placement,
+}
+
+/// `reductions/CHANNEL.json`: the recorded reductions of a channel by the name of the chart.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct Reductions {
+    pub format: String,
+    pub charts: BTreeMap<String, Reduction>,
+}
+
+impl Reductions {
+    /// `None` if this part is not installed.
+    pub fn open(directory: &Path, channel: &str) -> Result<Option<Self>> {
+        let path = directory.join("reductions").join(format!("{channel}.json"));
+        if !path.exists() {
+            return Ok(None);
+        }
+        let list: Self = serde_json::from_slice(&place::read(&path)?).map_err(|e| data(format!("{}: {e}", path.display())))?;
+        if list.format != REDUCTIONS {
+            return Err(data(format!("{}: unknown format {:?}", path.display(), list.format)));
+        }
+        list.charts.values().try_for_each(|r| place::inside(&r.record))?;
+        Ok(Some(list))
+    }
+}
+
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct Charts {
     pub format: String,
