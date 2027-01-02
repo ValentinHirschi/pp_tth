@@ -84,7 +84,8 @@ class Calculator(_core.Calculator):
         a float invariant, mass or scale as the shortest decimal number that gives it back.
 
         ``channel``: ``"gg"``, ``"qq~"`` (beam 1 is the quark) or ``"q~q"``; a process such as ``"u u~ > t t~ h"`` works too.
-        ``terms``: one name or a list; ``pp_tth.terms()`` shows them.
+        ``terms``: one name or a list; ``pp_tth.terms()`` shows them. In the quark terms by powers of N (``N^c`` in the bracket) the colour
+        sum of the Born amplitude, (N^2-1)/4, stands as the number 2: for N other than 3 multiply them by (N^2-1)/8.
         ``scheme``: ``"bare"``, ``"renormalised"`` (alpha_s MS-bar with the top decoupled; mass, top field and Yukawa coupling on shell) or
         ``"subtracted"`` (renormalised, and the infrared poles taken out minimally: M_fin = Z^-1 M).
         ``mu_r``: scale in GeV, one number or one per point; None is m_t.

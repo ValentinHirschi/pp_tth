@@ -107,7 +107,7 @@ pub fn run(arguments: impl IntoIterator<Item = String>) -> Result<bool> {
             } else {
                 println!("{}", status.directory.display());
                 for p in &status.parts {
-                    println!("  {:<16} {:<10} {:>6} files {:>8.1} MB  {}", p.part, p.state, p.files, p.bytes as f64 / 1e6, p.problem.as_ref().unwrap_or(&p.about));
+                    println!("  {:<18} {:<10} {:>6} files {:>8.1} MB  {}", p.part, p.state, p.files, p.bytes as f64 / 1e6, p.problem.as_ref().unwrap_or(&p.about));
                 }
                 println!("  stored points: {}", if status.nodes.is_empty() { "none".into() } else { status.nodes.join(", ") });
             }

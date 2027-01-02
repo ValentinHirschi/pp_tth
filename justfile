@@ -24,7 +24,7 @@ _environment:
     fi
     "{{ python }}" -m pip install --quiet "maturin>=1.9,<2" "numpy>=1.21"
 
-# Build the calculator, program and Python package, into the environment (the active one, else .venv); CPU-TIME-BUILD
+# Build the calculator, program and Python package, into the environment (the active one, else .venv); the first build takes about two CPU hours
 dev-install: _environment
     #!/usr/bin/env bash
     set -euo pipefail

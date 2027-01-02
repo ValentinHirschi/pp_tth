@@ -268,7 +268,7 @@ pub fn install(directory: &Path, release: &Release, file: &Path, sha256: Option<
 /// Downloads to `target` through `target.part`, which a later call continues.
 fn download(url: &str, target: &Path, bytes: u64) -> Result<()> {
     if !(url.starts_with("https://") || url.starts_with("http://")) || url.chars().any(char::is_control) {
-        return Err(Error::Input(format!("{url:?} is no address of a download")));
+        return Err(Error::Input(format!("{url:?} is neither a file here nor the address of a download")));
     }
     let size = |p: &Path| std::fs::metadata(p).map(|m| m.len()).ok();
     if size(target) == Some(bytes) {
