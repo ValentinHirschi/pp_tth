@@ -99,6 +99,23 @@ impl Library {
         Ok(Self { shared: Arc::new(shared), charts: list.charts })
     }
 
+    /// Takes one set of eight values of eps for every chart: the smaller values, or with `larger`
+    /// the larger ones where a chart has both. Half the transports; the fit then has no order
+    /// to spare, and [`Chart`] estimates what it leaves out.
+    pub fn one_set(&mut self, larger: bool) -> Result<()> {
+        for chart in &mut self.charts {
+            let mut sizes = vec![];
+            for (number, set) in chart.eps.iter().enumerate() {
+                sizes.push((fraction(&self.shared.eps[set][0])?.abs(), number));
+            }
+            let chosen = if larger { sizes.into_iter().max() } else { sizes.into_iter().min() };
+            let Some((_, number)) = chosen else { continue };
+            chart.eps = vec![chart.eps.swap_remove(number)];
+            chart.integrals = vec![chart.integrals.swap_remove(number)];
+        }
+        Ok(())
+    }
+
     /// Channel (`gg`, `qqbar`) and name of every chart.
     pub fn names(&self) -> impl Iterator<Item = (&str, &str)> {
         self.charts.iter().map(|c| (c.channel.as_str(), c.name.as_str()))

@@ -119,11 +119,14 @@ pub struct Options {
     /// Bytes that the jobs running side by side may need together, by estimate; a job that
     /// needs more runs alone.
     pub memory: u64,
+    /// One line on standard error after every job of [`crate::calculator`]: kind, name, CPU
+    /// seconds, elapsed seconds, expected and resident GiB of memory, end in seconds.
+    pub log: bool,
 }
 
 impl Default for Options {
     fn default() -> Self {
-        Self { integral_digits: 28, threads: 1, start: None, second_start: None, unguarded: false, check: false, accuracy: 1e-6, memory: 32 << 30 }
+        Self { integral_digits: 28, threads: 1, start: None, second_start: None, unguarded: false, check: false, accuracy: 1e-6, memory: 32 << 30, log: false }
     }
 }
 

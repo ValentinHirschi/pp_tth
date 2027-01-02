@@ -52,7 +52,8 @@ struct Request {
     /// For tests of the program only: no test of poles close to the way.
     #[serde(default)]
     unguarded: bool,
-    /// Compare the poles of the sums with the prediction; only a complete part can pass.
+    /// Compare the poles of the sums with the prediction, and give the finite remainders; only a
+    /// complete part can pass.
     #[serde(default)]
     poles: bool,
     accuracy: Option<f64>,
@@ -62,6 +63,22 @@ struct Request {
     /// Errors of the stored integrals carried in full.
     #[serde(default)]
     check: bool,
+    /// Eight values of eps for every chart of the data folder and not sixteen: `smaller` or
+    /// `larger` ones where the data have both.
+    one_set: Option<OneSet>,
+    /// A line on standard error after every job.
+    #[serde(default)]
+    log: bool,
+    /// Only list the jobs with their expected time and memory.
+    #[serde(default)]
+    plan: bool,
+}
+
+#[derive(Deserialize, Clone, Copy, PartialEq)]
+#[serde(rename_all = "lowercase")]
+enum OneSet {
+    Smaller,
+    Larger,
 }
 
 fn top_mass() -> f64 {
@@ -92,7 +109,11 @@ fn charts(request: &Request) -> Result<Vec<Chart>> {
         return request.charts.iter().map(Chart::load).collect();
     };
     let place = twoloop_data::place::directory(request.data.as_ref().map(|d| d.as_ref()))?;
-    let library = Library::open(&place, records.as_ref())?;
+    let mut library = Library::open(&place, records.as_ref())?;
+    if let Some(set) = request.one_set {
+        library.one_set(set == OneSet::Larger)?;
+    }
+    let library = library;
     let mut names: Vec<(String, String)> = vec![];
     for asked in &request.charts {
         match asked.split_once('/') {
@@ -110,7 +131,21 @@ fn charts(request: &Request) -> Result<Vec<Chart>> {
     if names.is_empty() {
         return Err(Error::Unsupported("no chart of this name".into()));
     }
-    names.iter().map(|(channel, name)| library.chart(channel, name)).collect()
+    // Side by side: a few charts need an elimination here.
+    let next = std::sync::atomic::AtomicUsize::new(0);
+    let made: Vec<std::sync::OnceLock<Result<Chart>>> = names.iter().map(|_| Default::default()).collect();
+    std::thread::scope(|scope| {
+        for _ in 0..request.threads.clamp(1, names.len()) {
+            scope.spawn(|| {
+                loop {
+                    let place = next.fetch_add(1, std::sync::atomic::Ordering::Relaxed);
+                    let Some((channel, name)) = names.get(place) else { return };
+                    let _ = made[place].set(library.chart(channel, name));
+                }
+            });
+        }
+    });
+    made.into_iter().map(|c| c.into_inner().unwrap_or_else(|| Err(Error::Internal("a chart was not read".into())))).collect()
 }
 
 fn run() -> Result<Value> {
@@ -138,10 +173,14 @@ fn run() -> Result<Value> {
         accuracy: request.accuracy.unwrap_or(Options::default().accuracy),
         integral_digits: request.integral_digits.unwrap_or(Options::default().integral_digits),
         memory: request.memory.map_or(Options::default().memory, |m| m << 30),
+        log: request.log,
     };
     let begin = std::time::Instant::now();
     let charts = charts(&request)?;
     let load = begin.elapsed().as_secs_f64();
+    if request.plan {
+        return Ok(json!({"load_seconds": load, "jobs": calculator::plan(&charts, &event, &options)?}));
+    }
     let context = RunContext::default();
     let mut refused = vec![];
     let mut evaluations = vec![];
@@ -185,16 +224,33 @@ fn run() -> Result<Value> {
         json!({"part": part, "lines": s.lines,
                "series": series(&s.values, &s.errors)})
     });
-    let mut poles = vec![];
+    let (mut poles, mut finite) = (vec![], vec![]);
     for channel in [Channel::Gluons, Channel::Quarks] {
         if request.poles && evaluations.iter().any(|e| e.channel == channel) {
             let found = poles::compare(channel, &event, &evaluations)?;
             let good = found.iter().all(|p| p.agrees());
             poles.push(json!({"channel": channel, "agree": good, "poles": found}));
+            // A sum that lacks a power of N has no remainder; the lines are still good.
+            finite.push(match poles::finite(channel, &event, &evaluations) {
+                Ok(found) => {
+                    let mut parts = std::collections::BTreeMap::<u8, [f64; 2]>::new();
+                    let rows = found.0.iter().map(|(row, v)| {
+                        let (v, factor) = (v[4], 3f64.powi(row.power_of_n));
+                        let part = parts.entry(row.n_l).or_default();
+                        part[0] += factor * v.re;
+                        part[1] += factor * v.error;
+                        json!({"light_loops": row.n_l, "heavy_loops": row.n_h, "power_of_n": row.power_of_n, "born_order": row.born_order, "re": v.re, "im": v.im, "abs_error": v.error})
+                    });
+                    let rows = rows.collect::<Vec<_>>();
+                    let parts = parts.iter().map(|(n, [re, error])| json!({"power_of_n_l": n, "re": re, "abs_error": error}));
+                    json!({"channel": channel, "at_three_colours": parts.collect::<Vec<_>>(), "rows": rows})
+                }
+                Err(error) => json!({"channel": channel, "refused": error.to_string()}),
+            });
         }
     }
     Ok(json!({
-        "refused": refused, "poles": poles, "invariants": event.invariants.iter().map(|x| x.to_string()).collect::<Vec<_>>(),
+        "refused": refused, "poles": poles, "finite_remainders": finite, "invariants": event.invariants.iter().map(|x| x.to_string()).collect::<Vec<_>>(),
         "meaning": "bare Born projections of single graphs, 2 conj(M0) M2 summed over spins and colours, (alpha_s/(4 pi))^2 and couplings taken out, in GeV^-2; poles of a part do not cancel",
         "load_seconds": load, "charts": charts, "sums": sums.collect::<Vec<_>>(),
         "renormalised_parts": apart,

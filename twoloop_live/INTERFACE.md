@@ -78,6 +78,7 @@ RustFlow does not know the zeros of the denominators of a recorded system. `Tran
 - 0, same day: products and insertions (`loops.rs`), parts of other crates (`known.rs`), generators for quark graphs with closed loops, 8 values of eps. With two starts a line is the result with the smaller error.
 - 0, 2 January: `Replayed`, a second `CoefficientSource`. Later `numerators::sums_at`, `Replayed::memory`, `Replayed::with_combinations` and `Replayed::with_sums`.
 - 0, 2 January: errors of the stored integrals are estimated unless `Options::check` asks for the full sum. An event is refused if a top quark and the Higgs boson have a squared mass of 9 m_t² or more (threshold of three top quarks), no longer by its energy; above 693 GeV no transport has been compared yet.
+- 0, 2 January: `Library::one_set` takes 8 values of eps for every chart (request `"one_set": "smaller"` or `"larger"`); `calculator::plan` lists the jobs with expected time and memory (`"plan": true`); `Options::log` writes a line for every finished job (`"log": true`); `poles::finite` turns the sums into the finite remainder, in the answer as `finite_remainders` next to the pole test.
 
 ## Compared so far (2 January 2027)
 - N600, one gluon chart (Md8dda5b17e-FamBeam, 4 lines) and one quark chart (M50201ed2d8-FamBeam, 6 lines): equal to the values of the earlier programs in double precision. Same start event and same method, so this tests the program, not the method.
