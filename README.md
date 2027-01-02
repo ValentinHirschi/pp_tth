@@ -2,16 +2,18 @@
 
 ## What you can calculate today
 
-As of 2 January 2027. Times are CPU seconds per point on one core of an AMD EPYC 9754, medians of 40 random points between 0.5 and 5.5 TeV, called from the loaded library, measured on 23 and 24 December 2026.
+As of 2 January 2027. Times are CPU seconds per point on one core of an AMD EPYC 9754, medians of 40 random points between 0.5 and 5.5 TeV, called from the loaded library, measured on 23 and 24 December 2026. The squared one-loop amplitude was measured on 2 January 2027 at 20 of these points, as a program of its own.
 
 | Quantity | Points | In the library | Time per point |
 |---|---|---|---|
 | Born and one-loop poles | any | yes | 0.2 ms |
 | Complete one loop, $q\bar q$ and $gg$ | any | yes | 0.36 s and 1.6 s |
+| Squared one-loop amplitude, $q\bar q$ and $gg$ | any | yes | 2.2 s and 7.9 s |
 | All four two-loop poles, $gg$ | any | yes | 2.8 s |
 | Two-loop finite part with two light-quark loops ($n_l^2$) | any | yes | 0.3 ms |
 | Two-loop finite part with one light-quark loop ($n_l$), $q\bar q$ | any, at $m_t=\mu=173.3$ GeV and $m_H=125$ GeV | yes | 3.6 s; with 16 digits 66 s (10 points) |
-| **Complete two-loop finite part, $gg$ and $q\bar q$** | **only five points, 500 to 600 GeV** | **no, only the results** | about 37 CPU hours for one point with both channels (forecast from measured parts) |
+| **Complete two-loop finite part, $gg$ and $q\bar q$** | **only five points, 500 to 600 GeV** | **no, only the results** | about 37 CPU hours for one point with both channels (forecast from measured parts); with the programs of 2 January about 3.1 hours, also a forecast |
+| Programs for it at any point, branch `two-loop-any-point` | being tested | **not released** | no complete point has been calculated this way yet. The whole quark sum at 600 GeV has: 12 of 12 poles as predicted, finite part equal to the stored one; 2.1 CPU hours with older, slower settings, in two calls, added up outside the program |
 
 The time also depends on how busy the machine is: the same $n_l$ calls took 5.8 s and 109 s when it was busier. Starting the program itself costs less than 0.1 s per call. A point close to an edge of phase space can take longer or be refused, with a reason.
 

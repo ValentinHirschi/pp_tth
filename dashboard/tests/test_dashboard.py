@@ -790,7 +790,7 @@ class Report(unittest.TestCase):
             self.assertIn(build.words(d[key]), fold)
         for key, term in (("last_check", "{1.7e-33}"), ("last_check", "16 entries"),
                           ("last_limit", "D535, set B"), ("last_limit", "modulo a prime"),
-                          ("stored_693", "25 more graphs"), ("stored_693", "were running then (28 December)"), ("stored_693", "Four results are sealed"), ("stored_693", "by our earlier count by up to {5e-20} of the integral"), ("stored_693", "stated errors may be too small"), ("stored_693", "At least 20 of its results"), ("stored_693", "{1e-21}"), ("stored_693", "Not all results of the second set"), ("stored_693", "The poles of the first set were not examined")):
+                          ("stored_693", "25 more graphs"), ("stored_693", "were running then (28 December)"), ("stored_693", "Four results are sealed"), ("stored_693", "by our earlier count by up to {5e-20} of the integral"), ("stored_693", "stated errors may be too small"), ("stored_693", "At least 20 of its results"), ("stored_693", "Not all results of the second set"), ("stored_693", "The poles of the first set were not examined")):
             self.refuses(("no_light", key), d[key].replace(term, ""))
         for text in (fold, (build.ROOT / "DATA.md").read_text()):
             self.assertIn("Four results are sealed, with no comparison reported", text)
