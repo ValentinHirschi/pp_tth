@@ -12,14 +12,14 @@ As of 2 January 2027. Times are CPU seconds per point on one core of an AMD EPYC
 | All four two-loop poles, $gg$ | any | yes | 2.8 s |
 | Two-loop finite part with two light-quark loops ($n_l^2$) | any | yes | 0.3 ms |
 | Two-loop finite part with one light-quark loop ($n_l$), $q\bar q$ | any, at $m_t=\mu=173.3$ GeV and $m_H=125$ GeV | yes | 3.6 s; with 16 digits 66 s (10 points) |
-| **Complete two-loop finite part, $gg$ and $q\bar q$** | **only five points, 500 to 600 GeV** | **no, only the results** | about 37 CPU hours for one point with both channels (forecast from measured parts); with the programs of 2 January about 3.1 hours, also a forecast |
-| Programs for it at any point, branch `two-loop-any-point` | being tested | **not released** | no complete point has been calculated this way yet. The whole quark sum at 600 GeV has: 12 of 12 poles as predicted, finite part equal to the stored one; 2.1 CPU hours with older, slower settings, in two calls, added up outside the program |
+| **Complete two-loop finite part, $gg$ and $q\bar q$**, older programs | only [five points](results/two-loop-500-600/README.md), 500 to 600 GeV | no, only the results | about 37 CPU hours for one point with both channels (forecast from measured parts); with the programs of 2 January about 3.1 hours, also a forecast |
+| **The same with one call, branch `python-two-loop`** | points with $(p_t+p_H)^2$ and $(p_{\bar t}+p_H)^2$ below $9m_t^2$, $m_H/m_t=125/173.3$ | **yes, [provisional](#the-complete-two-loop-part)** | 10 CPU minutes to 6 CPU hours |
 
 Everything that is in the library can be called from Python and from the command line with [one calculator](#all-terms-from-one-call). The time also depends on how busy the machine is: the same $n_l$ calls took 5.8 s and 109 s when it was busier. Starting the program itself costs less than 0.1 s per call. A point close to an edge of phase space can take longer or be refused, with a reason.
 
-The [five complete results](results/two-loop-500-600/README.md) are provisional: no independent method has recalculated their finite parts in full. The programs that made them are not in this repository yet, and a new point still needs work by hand.
+The [five complete results](results/two-loop-500-600/README.md) are provisional: no independent method has recalculated their finite parts in full. The programs that made them are not in this repository.
 
-**Goal:** the complete two-loop matrix elements at any point, with one call, as in [pp_hj](https://github.com/ValentinHirschi/pp_hj) for Higgs plus jet: one workflow for all contributions from the Born up, and a grid of stored points, so that a new point near one of them is fast. Cross sections are not a goal. For the complete two-loop part neither the call nor the grid exists yet.
+**Goal:** the complete two-loop matrix elements at any point, with one call, as in [pp_hj](https://github.com/ValentinHirschi/pp_hj) for Higgs plus jet: one workflow for all contributions from the Born up, and a grid of stored points, so that a new point near one of them is fast. Cross sections are not a goal. The call is there on this branch; the grid has four stored points, so most new points are far from one and slow.
 
 This project computes the Born and complete one-loop QCD helicity amplitudes for q q̄ → t t̄ H and gg → t t̄ H. Both channels reproduce signed complex MadLoop interferences through the finite term at six events each. At the published gluon-fusion benchmark, the spin sum reproduces all five printed coefficients from ε⁻² through ε². [Helicity comparisons](benchmarks/oneloop-full-amplitude.md) · [Published benchmark replay](benchmarks/full-virtual-buccioni.json)
 
@@ -29,17 +29,17 @@ The two-closed-top coefficient of the NNLO double virtual is available through t
 
 The native calculation uses Rust, HEPKit, Symbolica, RustRed and RustFlow. An index-parametric recurrence reduces new events to a shared scalar basis. At an event with a matching finite-field Laporta table the calculator can use its reconstructed rational functions of ε directly. RustFlow transports a physical auxiliary-mass-flow boundary, and all helicities use the same transported masters. The validation runs identify whether the source came from native AMF, the authors’ published AMFlow calculation, or independent scalar libraries. [Reduction workspace](reduction/README.md) · [Validation inputs](benchmarks/oracle/README.md)
 
-For the complete two-loop gluon-fusion calculation, generation with five labelled massless flavours and one massive top gives 5,678 diagrams. Amputating external self energies and removing provably scaleless integrals leaves 5,370 candidates in 1,844 fixed-label denominator families. The all-flavour infrared poles and the finite contributions described below are available. The complete finite part, interfered with the Born and summed over spins and colours, exists at [five points](results/two-loop-500-600/README.md), provisional. The library cannot calculate it at a new point yet. [Graph inventory](benchmarks/two-loop-gg-full-family-inventory.json) · [Signed eight-line family matches](benchmarks/two-loop-eight-line-classification.json)
+For the complete two-loop gluon-fusion calculation, generation with five labelled massless flavours and one massive top gives 5,678 diagrams. Amputating external self energies and removing provably scaleless integrals leaves 5,370 candidates in 1,844 fixed-label denominator families. The all-flavour infrared poles and the finite contributions described below are available. The complete finite part, interfered with the Born and summed over spins and colours, exists at [five points](results/two-loop-500-600/README.md), provisional, and at new points with [one call](#the-complete-two-loop-part). [Graph inventory](benchmarks/two-loop-gg-full-family-inventory.json) · [Signed eight-line family matches](benchmarks/two-loop-eight-line-classification.json)
 
 ## All terms from one call
 
-The Python module has the form of [pp_hj](https://github.com/ValentinHirschi/pp_hj): a calculator, points, names of terms, numpy arrays. Rust 1.96 or newer, a C compiler, `m4` and `make` are needed.
+The Python module has the form of [pp_hj](https://github.com/ValentinHirschi/pp_hj): a calculator, points, names of terms, numpy arrays. You need Rust 1.96 or newer, a C compiler, `m4`, `make`, Python 3.10 or newer and [`just`](https://github.com/casey/just#installation).
 
 ```sh
-just dev-install          # the program and the module, in the active environment or in .venv; 10 to 15 CPU minutes
+just dev-install                     # the program and the module, in the active environment or in .venv: about two CPU hours, nearly all for Symbolica and RustFlow; less than one hour on 4 free cores
 source .venv/bin/activate
-just test                 # the Rust and the Python tests
-python example/steer.py   # every term of today at the five published points and at a random one, with its time
+pp_tth eval --channel gg --term "2Re(1loop tree*)" --invariants "12 -147/50 -19/5 -399/100 -73/25"    # the first number
+pp_tth terms                         # all terms
 ```
 
 ```python
@@ -49,36 +49,78 @@ calc = pp_tth.Calculator(pp_tth.Parameters(mt=173.3, mh=125), precision=1e-8, th
 out = calc.evaluate(momenta, channel="gg", terms=["|tree|^2", "2Re(1loop tree*)"], scheme="bare", detailed=True)
 out["values"]["2Re(1loop tree*)"]      # one row per point, one column per power of eps: out.powers
 out.to_csv("numbers.csv")              # also to_json, to_text, and a table in Jupyter and marimo
-
-point = ["12", "-147/50", "-19/5", "-399/100", "-73/25"]
-calc.evaluate(invariants=point, channel="qq~", terms="2Re(2loop tree*)[nl^1]", scheme="subtracted")
-pp_tth.terms()                         # every term, and what is there for which channel and scheme
 ```
 
-`momenta` have the shape (n, 5, 4): (E, px, py, pz) in GeV of beam, beam, top, antitop, Higgs. `invariants` have the shape (n, 5): s12, t13, t14, t23, t24 in units of m_t². Texts, fractions and decimal numbers are taken exactly. Without `detailed` only the arrays come back: a point that fails raises `KinematicsError` or `AccuracyError`, a missed precision gives `PrecisionWarning`, and a term that is not there raises `UnsupportedError`. Ctrl-C and the interrupt button of a notebook stop a call within two seconds.
+`momenta` have the shape (n, 5, 4): (E, px, py, pz) in GeV of beam, beam, top, antitop, Higgs. `invariants` have the shape (n, 5): s12, t13, t14, t23, t24 in units of m_t². Texts, fractions and decimal numbers are taken exactly. Ordinary floating-point momenta are enough: the library moves them within their rounding so that momentum conservation and the masses hold exactly, and makes the five invariants from them with 60 decimals; momenta that miss this by more than 1e-9 of the largest energy are refused. Without `detailed` only the arrays come back: a point that fails raises an exception with the reason, a missed precision gives `PrecisionWarning`. The program `pp_tth eval` does the same with points from a file, standard input or `--invariants`, and prints a table, `--csv` or `--json`.
 
-| Term | Where it is there |
-| --- | --- |
-| `\|tree\|^2`, `2Re(1loop tree*)`, `\|1loop\|^2` and their light-flavour parts | both channels, every scheme, any masses and scale |
-| `2Re(2loop tree*)[nl^2]` | the same |
-| `2Re(2loop tree*)[poles]`, the four poles | gluons, renormalised, `n_light=5` |
-| `2Re(2loop tree*)[nl^1 poles]` | both channels, renormalised |
-| `2Re(2loop tree*)[nl^1]`, also split by `nh^0` and `nh^1` | quarks, subtracted, m_H/m_t = 125/173.3, mu = m_t |
-| `2Re(2loop tree*)`, its parts without light-quark loops and by powers of N | not there yet: [`twoloop_live`](twoloop_live/INTERFACE.md) is connected in [`evaluation/src/two_loop.rs`](evaluation/src/two_loop.rs), but no number of it has been compared with a stored result |
+### The complete two-loop part
 
-The numbers are the coefficients of g_s⁴ (m_t/v)² (α_s/4π)^loops, summed over spins and colours, in GeV⁻²; `normalization="matrix-element"` gives them with the couplings and the average over the beams. `evaluate` explains all arguments. No term of today needs a Symbolica licence.
-
-The package has two extension modules, and `just dev-install` builds only the first. It is the calculator: the crate [`evaluation`](evaluation) with a workspace of its own and no Symbolica in it. The second has the older calls for one event and needs Symbolica and RustFlow, about two CPU hours to build: `just dev-install-one-event`. No term of the table needs it. It is the crate [`python`](python) in the workspace of the repository, which is bound to Symbolica 3.0. The complete two-loop part needs 3.1, and RustFlow for 3.1 comes with a version of gammaloop to which the main crate is not ported. The feature `two-loop` of `evaluation` builds that part in (`cd evaluation && cargo build --release --locked --features two-loop`); its terms still say "not there yet".
-
-The program does the same. Points come from a file or standard input, as JSON or as lines of 5 or 20 numbers.
+It needs data, a Symbolica licence and CPU time: ten minutes to an hour at a stored point, up to some hours at others.
 
 ```sh
-pp_tth eval --channel gg --term "2Re(1loop tree*)" --invariants "12 -147/50 -19/5 -399/100 -73/25" --csv
-pp_tth terms
-pp_tth licence
+export SYMBOLICA_LICENSE=<your key>               # https://symbolica.io/license; no other term needs it
+pp_tth data fetch --channel qqbar                 # 94 MB; --channel gg: 615 MB
+pp_tth data status
+pp_tth eval --channel qq~ --term "2Re(2loop tree*)" --scheme subtracted --normalization averaged \
+    --invariants "12 -147/50 -19/5 -399/100 -73/25" --threads 8 --memory 32
 ```
 
-The calls for one event below are as they were. The program without a subcommand reads JSON, once `just dev-install-one-event` has put that program next to it under the name `pp_tth_one_event`.
+**The data are not published yet.** Until then `fetch` needs a copy of the release: `--url FOLDER`.
+
+A point that is not stored, at 640 GeV, as a user has it, with momenta:
+
+```python
+import pp_tth
+
+momenta = [[320, 0, 0, 320], [320, 0, 0, -320],
+           [253.83812712294042, -95.48061935423833, -41.10143774452227, 153.60673137706655],
+           [176.70205016313068, 34.27739579490229, -2.328469480267188, -3.219145733361799],
+           [209.45982271392887, 61.20322355933603, 43.42990722478946, -150.38758564370474]]
+whole = "2Re(2loop tree*)"
+calc = pp_tth.Calculator(threads=4, memory=32, save="parts", progress=True)
+out = calc.evaluate([momenta], channel="qq~", terms=[whole, whole + "[nl^0]"], scheme="subtracted", normalization="averaged", detailed=True)
+out["values"][whole][0, -1]            # 3.1122543e-08 +- 2.0e-13, after 1,400 CPU seconds
+out["two_loop"][0]                     # start, paths, what was not reached, CPU seconds, memory
+```
+
+This is the finite remainder F = F0 + 5 F1 + 25 F2 in the normalisation of [results/two-loop-500-600](results/two-loop-500-600/README.md), in GeV⁻².
+
+- **Time and memory** of one point with all parts of a channel, in CPU seconds on a loaded AMD EPYC 9754:
+
+| Point | quarks | gluons |
+| --- | --- | --- |
+| one of the four stored points | 600, with 5 GiB; 12 minutes on 2 threads | 2,600, with 16 GiB; 18 minutes on 4 threads |
+| the example above, 640 GeV | 1,400, with 9 GiB; 11 minutes on 4 threads | |
+| other points | 1,400 to 3,500 | 11,000 to 20,000, with up to 45 GiB on 17 threads; so far only with the program `twoloop-live` |
+| the same call again, all parts saved | 45 | |
+
+- **Symbolica licence.** Only the complete two-loop part needs one. Without a key every other term runs, on any number of threads and in any number of programs, and a call for the complete two-loop part stops at once with `LicenceError: no valid licence of Symbolica was found` and the address for a key, which is free for students and hobbyists. The key is needed for small steps, not for the long calculation: the names and polynomials of the equations when they are set up, and the search for poles on the way. Without a key Symbolica allows one thread in one program, and these steps run on several threads.
+- **Long calls.** The display shows the finished jobs and a forecast of the time left. The program writes a line every minute. Every finished part is saved at once in `save` (`--save`, default `~/.cache/pp_tth`). After Ctrl-C the same call goes on from there. `memory` limits by estimate what runs side by side; the program itself needs some GiB more.
+- **Points.** m_H/m_t must be 125/173.3, and top and antitop must each have with the Higgs boson a squared mass below 9 m_t². Other points are refused with the reason, and so is a point that lies exactly on a zero of a denominator of the equations, for example t14 + t24 = -s12/2. Exactly symmetrical events, with the Higgs boson at rest and equal energies of top and antitop, are refused today; take a point close by.
+- **Paths.** At a point that is not stored the integrals are carried there from a stored one. Two things are said about this path. If nothing is known of it, or it crosses a singular surface and nothing shows that it stayed on the right values, the number comes with a warning: digits can be wrong that the stated error does not know of. If it crossed such a surface and converged, which is strong evidence and no proof, there is no warning but a line "path check: ..." in the table and in `out["two_loop"][0]["way"]`. In both cases `out["two_loop"][0]["guarded"]` is `False`. `require_guarded=True` (`--require-guarded`) refuses every path that is not known to be regular, also those that only converged. A path over a threshold, or with a second way to other values, is refused unless you say `unguarded=True` (`--unguarded`). `second_start=True` (`--second-start`) takes a second way and compares, at twice the time; it confirms a path only if the values at the two stored points were calculated independently of each other.
+- **Errors.** Every family of graphs first takes eight values of eps. Against the published numbers F was then off by at most 6e-6 of itself. Families whose error is too large for `precision` (1e-5) are calculated again with more values; `second_set="never"` (`--second-set never`) leaves that out, `all_sets=True` (`--all-sets`) takes all values from the start, at about twice the time. What misses the precision is marked, and the call warns.
+- **Another scheme, scale or split** of the same point costs about a second in the same Python session. In a new session the finished parts are read, and the cheap ones made again: about 45 CPU seconds for the quarks.
+
+### Terms
+
+| Term | Where it is there | CPU seconds per point, $q\bar q$ / $gg$ |
+| --- | --- | --- |
+| `\|tree\|^2` | any masses | 0.0002 / 0.0002 |
+| `2Re(1loop tree*)`, also `[nl^1]` | any masses and scale | 0.36 / 1.6 |
+| `\|1loop\|^2`, also `[nl^2]` | any masses and scale | 2.2 / 7.9 |
+| `2Re(2loop tree*)[poles]`, also `[nl^1 poles]` | the four poles; `gg` renormalised at any masses | 2.8 for `gg` |
+| `2Re(2loop tree*)[nl^2]` | any masses and scale | 0.0003 |
+| `2Re(2loop tree*)[nl^1]`, also split by `nh` | `qq~`: m_H/m_t = 125/173.3; `gg`: as the complete part | 3.6 / long |
+| `2Re(2loop tree*)[nl^0]`, also split by `nh`; `[nl^0 nh^0 N^c]` | as the complete part | long |
+| `2Re(2loop tree*)` | $(p_t+p_H)^2$ and $(p_{\bar t}+p_H)^2$ below 9 m_t², m_H/m_t = 125/173.3 | long, see above |
+
+In the bracket `nl` counts closed loops of light quarks, `nh` those of top quarks, and `N^c` picks a power of the number of colours: for gluons together with `nl^0` or `nl^1`, for quarks with `nl^0`. In the quark terms by powers of N the colour sum of the Born amplitude, (N²-1)/4, stands as the number 2: for N other than 3 multiply them by (N²-1)/8. Every term is there in the schemes `bare`, `renormalised` and `subtracted` and at every scale `mu_r`.
+
+The numbers are coefficients of g_s⁴ (m_t/v)² (α_s/4π)^loops, summed over spins and colours, in GeV⁻². `normalization="averaged"` gives coefficients of g_s^(4 + 2 loops) (m_t/v)², averaged over the beams, as in [results/two-loop-500-600](results/two-loop-500-600/README.md); `"matrix-element"` puts the couplings in as well.
+
+`just test` runs the quick tests, `just test-two-loop` compares the complete two-loop part with the published numbers, and `python example/steer.py` shows every quick term at six points with its time.
+
+The package has two extension modules, and `just dev-install` builds only the first. It is the calculator: the crate [`evaluation`](evaluation) with a workspace of its own and Symbolica 3.1. Without its feature `two-loop` (`--no-default-features`) it has no Symbolica in it and builds in 10 to 15 CPU minutes. The second extension has the older calls for one event; it is the crate [`python`](python) in the workspace of the repository, which is bound to Symbolica 3.0, and takes about two CPU hours to build: `just dev-install-one-event`. The program without a subcommand reads JSON for these calls.
 
 ## All-flavour two-loop poles in gluon fusion
 

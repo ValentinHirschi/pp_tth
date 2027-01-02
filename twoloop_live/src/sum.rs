@@ -241,6 +241,7 @@ mod tests {
             doubles: 0,
             seconds_total: 0.0,
             cpu_seconds: 0.0,
+            around: None,
         };
         use Channel::*;
         use Kind::*;
@@ -273,6 +274,7 @@ mod tests {
             doubles: 0,
             seconds_total: 0.0,
             cpu_seconds: 0.0,
+            around: None,
         };
         let good = || chart(1.0, 1e-12);
         // Good to five digits only, but small.
@@ -333,6 +335,7 @@ mod tests {
                 doubles: 0,
                 seconds_total: 0.0,
                 cpu_seconds: 0.0,
+                around: None,
             }
         };
         let (near, far) = (fits(3001), fits(701));

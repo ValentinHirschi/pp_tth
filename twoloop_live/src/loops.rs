@@ -101,6 +101,7 @@ impl Factors {
             doubles: 0,
             seconds_total: begin.elapsed().as_secs_f64(),
             cpu_seconds: thread_seconds() - cpu,
+            around: None,
         })
     }
 }

@@ -28,11 +28,14 @@ class Calculator(_core.Calculator):
     ``save``: folder for finished parts, by default ``~/.cache/pp_tth``. The same call again takes them, also after Ctrl-C.
     ``data``: folder of the data, by default ``$PP_TTH_DATA_DIR`` or ``~/.local/share/pp_tth``; ``pp_tth.data("fetch")`` fills it.
     ``start``: name of the stored event from which the integrals are carried to the point; by default the nearest for each part.
-    ``second_start``: carry them over a second way too and compare; twice the time.
+    ``second_start``: carry them over a second way too and compare; twice the time. This confirms a way only if the values at the two
+    stored events were calculated independently of each other.
     ``all_sets``: all values of eps that the data have, for every family of graphs, in place of one set of eight: about twice the time.
     ``second_set``: by default, ``"auto"``, families whose error is too large for ``precision`` take all values; with ``"never"`` they keep it.
-    A number whose path has not been checked for singular points is given with a warning and ``guarded = False`` in ``out["two_loop"]``.
-    ``require_guarded`` refuses it. ``unguarded``, for tests, gives a number also over a path that is known to be bad.
+    A number over a path of which nothing is known, or that crosses a singular surface and is not known to have converged, comes with a warning.
+    If the path converged there, which is strong evidence and no proof, ``out["two_loop"][i]["way"]`` says so without a warning. In both cases
+    ``guarded`` is False there. ``require_guarded`` refuses every path that is not known to be regular, also those that only converged.
+    ``unguarded``, for tests, gives a number also over a path that is known to be bad.
     """
 
     @overload
@@ -84,7 +87,8 @@ class Calculator(_core.Calculator):
         a float invariant, mass or scale as the shortest decimal number that gives it back.
 
         ``channel``: ``"gg"``, ``"qq~"`` (beam 1 is the quark) or ``"q~q"``; a process such as ``"u u~ > t t~ h"`` works too.
-        ``terms``: one name or a list; ``pp_tth.terms()`` shows them.
+        ``terms``: one name or a list; ``pp_tth.terms()`` shows them. In the quark terms by powers of N (``N^c`` in the bracket) the colour
+        sum of the Born amplitude, (N^2-1)/4, stands as the number 2: for N other than 3 multiply them by (N^2-1)/8.
         ``scheme``: ``"bare"``, ``"renormalised"`` (alpha_s MS-bar with the top decoupled; mass, top field and Yukawa coupling on shell) or
         ``"subtracted"`` (renormalised, and the infrared poles taken out minimally: M_fin = Z^-1 M).
         ``mu_r``: scale in GeV, one number or one per point; None is m_t.

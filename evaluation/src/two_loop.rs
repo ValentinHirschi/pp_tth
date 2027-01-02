@@ -36,7 +36,7 @@ pub struct Settings {
     pub all_sets: bool,
     /// What happens to families whose error is too large for the precision.
     pub second_set: SecondSet,
-    /// Refuse a number whose path from the stored event has not been checked for singular points. Without it there is a warning.
+    /// Refuse every path that is not known to be regular, also those that only converged.
     pub require_guarded: bool,
     /// For tests: give a number also over a path that is known to be bad.
     pub unguarded: bool,
@@ -101,6 +101,8 @@ pub struct Report {
     pub start: Vec<String>,
     /// Every path from a stored event, and those to the stored events, was checked for singular points and is good.
     pub guarded: bool,
+    /// `way` has something worse than a way that converged.
+    pub warn: bool,
     /// The same in words, with the numbers of systems of equations; the text of the warning.
     pub way: String,
     /// What was asked for and not reached.

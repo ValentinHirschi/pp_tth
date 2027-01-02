@@ -4,9 +4,12 @@
 use rug::{Complex, Rational};
 use std::path::{Path, PathBuf};
 use std::time::Instant;
+use twoloop_data::node::{Entry, Node};
+use twoloop_data::verdicts::{self, Compared, Convergence, Segment, Verdicts, Way, Word};
 use twoloop_live::calculator::TransportCache;
 use twoloop_live::grid::{NEAREST, NEXT_NEAREST};
 use twoloop_grid::GrowthRule;
+use twoloop_live::paths::Paths;
 use twoloop_live::scan::{prepare, rotations};
 use twoloop_live::stored::Library;
 use twoloop_live::{Chart, Evaluation, Event, Options, RunContext};
@@ -102,7 +105,7 @@ fn two_nodes_agree_at_a_new_event() {
     for chart in charts() {
         let result = chart.evaluate(&new, &options(None, Some(NEXT_NEAREST)), &context).unwrap();
         // The stored points of the test data have no word on their own ways.
-        assert!(result.transports.iter().all(|t| t.way.is_good() && t.guarded == t.start_guarded));
+        assert!(result.transports.iter().all(|t| t.way <= Word::Converged && t.two_starts.is_some()));
         say(&result);
         let farther = chart.evaluate(&new, &options(Some("P500"), None), &context).unwrap();
         say(&farther);
@@ -162,7 +165,7 @@ fn a_line_passes_the_second_start(chart: usize) {
     let (results, ..) = scanned(&charts()[chart..=chart], &scan(), &options(None, Some(NEXT_NEAREST)));
     for result in &results {
         // The stored points of the test data have no word on their own ways.
-        assert!(result.transports.iter().all(|t| t.way.is_good() && t.guarded == t.start_guarded));
+        assert!(result.transports.iter().all(|t| t.way <= Word::Converged && t.two_starts.is_some()));
         say(result);
     }
 }
@@ -226,6 +229,71 @@ fn a_run_leaves_a_node_that_the_next_run_starts_from() {
     say(&result);
     // At equal cost N600 goes first, for it was carried fewer times.
     assert!(result.transports.iter().any(|t| t.start.starts_with("E671 ")));
+    std::fs::remove_dir_all(&data).unwrap();
+}
+
+/// Words for all blocks of a node: compared with an own flow there, or on a way from one at P500.
+fn words(data: &Path, name: &str, from_p500: bool) {
+    let path = data.join("nodes").join(format!("{name}.node"));
+    let node = Node::open(&path).unwrap();
+    let convergence = Convergence { cells: 1, samples: 50, own_error: 1e-30, pair: None };
+    let piece = Segment { from: "0".into(), to: "1".into(), answer: Word::Converged, nearest: None, surfaces: String::new(), crossed: vec![], convergence: Some(convergence) };
+    let way = |entry: &Entry| Way {
+        system: entry.system.clone(),
+        placement: entry.placement,
+        eps: entry.eps.clone(),
+        functions: entry.functions.clone(),
+        values: entry.blake3.clone(),
+        from: None,
+        start: None,
+        start_values: None,
+        segments: if from_p500 { vec![piece.clone()] } else { vec![] },
+        origin: from_p500.then(|| "P500".into()),
+        own_flow: (!from_p500).then(|| Compared { difference: 0.0, reason: "for a test".into() }),
+    };
+    let ways = node.head.ways.iter().map(way).collect();
+    let all = Verdicts { format: verdicts::FORMAT.into(), node: node.head.name.clone(), invariants: node.head.invariants.clone(), ways };
+    std::fs::write(verdicts::path(&path), serde_json::to_vec(&all).unwrap()).unwrap();
+}
+
+#[test]
+#[ignore = "needs data"]
+fn a_strict_request_wants_two_starts_of_different_origin() {
+    let (data, context) = (copy_of_data(), RunContext::default());
+    words(&data, "N600", false);
+    words(&data, "T2", true);
+    let library = library(&data);
+    let new = event(["137/10", "-31/10", "-43/10", "-21/5", "-33/10"]);
+    let strict = |start: &str, second| Options { require_guarded: true, ..options(Some(start), second) };
+    for (channel, name) in CHARTS {
+        let chart = library.chart(channel, name).unwrap();
+        let once = chart.evaluate(&new, &options(Some("N600"), None), &context).unwrap();
+        assert!(!once.guarded && once.transports.iter().all(|t| t.way == Word::Converged && t.start_guarded && !t.guarded));
+        let paths = Paths::of([&once]);
+        assert!(paths.converged == paths.systems && paths.warning().is_none());
+        for start in ["N600", "T2"] {
+            let error = chart.evaluate(&new, &strict(start, None), &context).unwrap_err().to_string();
+            println!("{error}");
+            assert!(error.contains("only converged") && error.contains("second_start"), "{error}");
+        }
+        let twice = chart.evaluate(&new, &strict("N600", Some("T2")), &context).unwrap();
+        let paths = Paths::of([&twice]);
+        assert!(twice.guarded && paths.regular_by_second_way == paths.systems && paths.pieces.is_empty());
+        println!("{name}: apart {:.1e}", compare(&once, &twice));
+        say(&twice);
+        // At N600 itself nothing is carried.
+        assert!(chart.evaluate(&n600(), &strict("N600", None), &context).unwrap().guarded);
+    }
+    // Both from P500: the two starts agree, and that is not enough.
+    words(&data, "N600", true);
+    let library = self::library(&data);
+    let chart = library.chart(CHARTS[0].0, CHARTS[0].1).unwrap();
+    let found = chart.evaluate(&new, &options(Some("N600"), Some("T2")), &context).unwrap();
+    let paths = Paths::of([&found]);
+    assert!(!found.guarded && paths.converged == paths.systems && paths.two_starts_agree == paths.systems);
+    let error = chart.evaluate(&new, &strict("N600", Some("T2")), &context).unwrap_err().to_string();
+    println!("{error}");
+    assert!(error.contains("two starts of one origin agree"), "{error}");
     std::fs::remove_dir_all(&data).unwrap();
 }
 

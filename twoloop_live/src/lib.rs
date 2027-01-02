@@ -42,6 +42,7 @@ pub mod traces;
 pub mod version;
 pub mod whole;
 mod wide;
+pub mod zeros;
 
 pub use chart::{Channel, Chart, Evaluation, Line, LineName, Options};
 pub use error::{Error, Result};

@@ -382,6 +382,8 @@ fn run() -> Result<Value> {
     let weak = sum::weak_parts(&evaluations, options.accuracy);
     let whole_sums = sum::by_channel(&evaluations);
     cost["transports_and_charts"] = steps(&evaluations);
+    let from_neighbours = evaluations.iter().filter_map(|e| Some(json!({"chart": e.chart, "channel": e.channel, "how": e.around.as_ref()?})));
+    let from_neighbours = from_neighbours.collect::<Vec<_>>();
     let charts = evaluations.iter().map(|e| {
         let lines = e.lines.iter().map(|l| {
             let mut line = json!({"line": l.name, "series": series(&l.values, &l.errors),
@@ -464,12 +466,12 @@ fn run() -> Result<Value> {
     let starts = version::stored_points(evaluations.iter().flat_map(|e| &e.transports).map(|t| t.start.as_str()), &nodes);
     let mut answer = json!({
         "version": {"program": version::program(), "data": data, "stored_points": starts},
-        "guarded": evaluations.iter().all(|e| e.guarded), "paths": paths,
+        "guarded": evaluations.iter().all(|e| e.guarded), "path_check": paths.check(), "paths": paths,
         "results": results,
         "not_met": not_met, "weak_parts": weak,
         "channels_at_n_3_with_5_light_flavours": whole_sums.iter().map(|(c, s)| json!({"channel": c, "complete": !incomplete.contains_key(c), "series": series(&s.values, &s.errors)})).collect::<Vec<_>>(),
         "cost": {"cpu_seconds": cpu, "elapsed_seconds": begin.elapsed().as_secs_f64(), "peak_gib": peak, "threads": options.threads, "cpu_by_step": cost},
-        "predicted_poles_in_full": in_full, "calculated_again": again, "refused": refused, "left_out": left_out, "poles": poles, "finite_remainders": remainders, "invariants": event.invariants.iter().map(|x| x.to_string()).collect::<Vec<_>>(),
+        "predicted_poles_in_full": in_full, "calculated_again": again, "from_neighbours": from_neighbours, "refused": refused, "left_out": left_out, "poles": poles, "finite_remainders": remainders, "invariants": event.invariants.iter().map(|x| x.to_string()).collect::<Vec<_>>(),
         "meaning": "bare Born projections of single graphs, 2 conj(M0) M2 summed over spins and colours, in GeV^-2; g_s^8 (g_s^4 of the Born square and g_s^4 of two loops) and the Yukawa coupling squared are taken out, the factor (16 pi^2)^-2 of two loops is inside; poles of a part do not cancel",
         "load_seconds": load, "charts": charts, "sums": sums.collect::<Vec<_>>(),
         "renormalised_parts": apart,
@@ -491,6 +493,9 @@ fn main() {
             let data = &answer["version"]["data"];
             if data["compared"] == json!(false) {
                 eprintln!("twoloop-live: {}", data["statement"].as_str().unwrap_or_default());
+            }
+            if let Some(check) = answer["path_check"].as_str() {
+                eprintln!("twoloop-live: {check}");
             }
             let not_met = answer["not_met"].as_array().map_or(&[][..], |v| v);
             for miss in not_met {

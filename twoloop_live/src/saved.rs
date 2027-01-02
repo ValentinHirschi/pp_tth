@@ -127,6 +127,8 @@ impl Saved {
             doubles: file.doubles,
             seconds_total: 0.0,
             cpu_seconds: 0.0,
+            // Charts from neighbours are not saved.
+            around: None,
         })
     }
 
@@ -204,6 +206,10 @@ mod tests {
             close_poles: "NotTested".into(),
             error_growth: "NotTested".into(),
             way: Default::default(),
+            convergence: None,
+            outside: false,
+            two_starts: None,
+            difference: None,
             start_ways: vec![],
             start_guarded: false,
             guarded: false,
@@ -244,6 +250,7 @@ mod tests {
             doubles: 10,
             seconds_total: 1.0,
             cpu_seconds: 1.0,
+            around: None,
         };
         assert!(saved.read_chart("key").is_none());
         saved.write_chart("key", &chart).unwrap();

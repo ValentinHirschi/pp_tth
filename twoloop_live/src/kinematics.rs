@@ -27,6 +27,12 @@ const THREE_TOPS: u32 = 9;
 /// relative to the energy.
 const MOMENTUM_TOLERANCE: f64 = 1e-9;
 
+/// How far rounding may put an event beyond the edge of phase space, where all momenta lie in one plane (Higgs
+/// at rest or along the beam, for example) or a top quark goes along the beam: in the squares of the transverse
+/// momenta, or the determinant of their products, over the energy squared, or its square. As
+/// loose as the momenta may be. The amplitude goes smoothly over the edge.
+const EDGE_TOLERANCE: f64 = 1e-9;
+
 /// A physical point.
 #[derive(Debug, Clone, PartialEq)]
 pub struct Event {
@@ -150,8 +156,9 @@ impl Event {
         let antitop = Rational::from(&b * &d) / &s - 1u32;
         let mixed = (Rational::from(&a * &d) + Rational::from(&b * &c)) / (s.clone() * 2u32) - tt / 2u32;
         let angle = Rational::from(&top * &antitop) - Rational::from(&mixed * &mixed);
-        if top <= 0 || antitop <= 0 || angle <= 0 {
-            return bad("no real momenta have these invariants, or the event lies in a plane");
+        let least = -EDGE_TOLERANCE * s.to_f64();
+        if top.to_f64() < least || antitop.to_f64() < least || angle.to_f64() < least * s.to_f64() {
+            return bad("no real momenta have these invariants");
         }
         // (t + H)^2 and (tbar + H)^2; the recoiling quark has 2 (p1 + p2).p = b + d or a + c.
         for (name, recoil) in [("top quark", Rational::from(&b + &d)), ("antitop quark", Rational::from(&a + &c))] {
@@ -166,6 +173,85 @@ impl Event {
         }
         Ok(())
     }
+}
+
+/// Twice the scalar products of `p1, p2, t, tbar`, in units of `m_t^2`.
+fn twice_the_products(v: &[Rational; 5]) -> [[Rational; 4]; 4] {
+    let [s, t13, t14, t23, t24] = v;
+    let [a, b, c, d] = [t13, t14, t23, t24].map(|t| Rational::from(1 - t));
+    // (p1 + p2 - t - tbar)^2 = m_H^2.
+    let tops = higgs_mass_squared() - 2u32 - s + &a + &b + &c + &d;
+    let (zero, two) = (Rational::new(), Rational::from(2));
+    [
+        [zero.clone(), s.clone(), a.clone(), b.clone()],
+        [s.clone(), zero, c.clone(), d.clone()],
+        [a, c, two.clone(), tops.clone()],
+        [b, d, tops, two],
+    ]
+}
+
+fn determinant(mut m: [[Rational; 4]; 4]) -> Rational {
+    let mut product = Rational::from(1);
+    for k in 0..4 {
+        let Some(pivot) = (k..4).find(|i| m[*i][k] != 0) else { return Rational::new() };
+        if pivot != k {
+            m.swap(pivot, k);
+            product = -product;
+        }
+        product *= &m[k][k];
+        let row = m[k].clone();
+        for other in &mut m[k + 1..] {
+            let factor = Rational::from(&other[k] / &row[k]);
+            for (x, y) in other.iter_mut().zip(&row) {
+                *x -= Rational::from(&factor * y);
+            }
+        }
+    }
+    product
+}
+
+/// Whether the straight way between two physical points stays in the physical region, which is
+/// not convex in the five invariants. Its border is where the Gram determinant of the momenta is
+/// zero; inside it is negative. On the way it is a polynomial of degree four, and its sign is
+/// decided exactly.
+pub(crate) fn stays_physical(from: &[Rational; 5], to: &[Rational; 5]) -> bool {
+    let at = |x: Rational| {
+        let place: [Rational; 5] = std::array::from_fn(|i| Rational::from(&to[i] - &from[i]) * &x + &from[i]);
+        determinant(twice_the_products(&place))
+    };
+    let values: [Rational; 5] = std::array::from_fn(|k| at(Rational::from((k as u32, 4u32))));
+    negative(&in_bernstein_form(&values), 60)
+}
+
+/// Coefficients of the polynomial of degree four with these values at 0, 1/4, ... 1 in the Bernstein
+/// polynomials on [0, 1].
+fn in_bernstein_form(v: &[Rational; 5]) -> [Rational; 5] {
+    // The inverse of the matrix of the Bernstein polynomials at the five places, times 36.
+    const INVERSE: [[i32; 5]; 5] =
+        [[36, 0, 0, 0, 0], [-39, 144, -108, 48, -9], [26, -128, 240, -128, 26], [-9, 48, -108, 144, -39], [0, 0, 0, 0, 36]];
+    INVERSE.map(|row| {
+        let sum = row.iter().zip(v).fold(Rational::new(), |sum, (c, x)| sum + Rational::from(x * *c));
+        sum / 36u32
+    })
+}
+
+/// Whether a polynomial is negative on its whole interval: it lies between its smallest and its
+/// largest coefficient. Halves of the interval where this does not decide; a zero that only
+/// touches is never decided and counts as not negative.
+fn negative(b: &[Rational; 5], halvings: u32) -> bool {
+    if b.iter().all(|x| *x < 0) {
+        return true;
+    }
+    if halvings == 0 || b[0] >= 0 || b[4] >= 0 {
+        return false;
+    }
+    let (mut left, mut right, mut row) = (b.clone(), b.clone(), b.to_vec());
+    for k in 1..5 {
+        row = row.windows(2).map(|w| Rational::from(&w[0] + &w[1]) / 2u32).collect();
+        left[k] = row[0].clone();
+        right[4 - k] = row[4 - k].clone();
+    }
+    negative(&left, halvings - 1) && negative(&right, halvings - 1)
 }
 
 /// The nearest fraction with a denominator `2^56`.
@@ -204,6 +290,20 @@ mod tests {
     }
 
     #[test]
+    fn a_straight_way_between_physical_points_can_leave_the_physical_region() {
+        let point = |x: [&str; 5]| x.map(|x| x.parse::<Rational>().unwrap());
+        let stored = point(["12", "-147/50", "-19/5", "-399/100", "-73/25"]);
+        let other = point(["509/20", "-15031/1740", "-271/29", "-172/15", "-97683/13340"]);
+        assert!(stays_physical(&stored, &other) && stays_physical(&other, &stored));
+        let (a, b) = (point(["1721/50", "-1319/50", "-419/100", "-209/100", "-77/4"]), point(["618/25", "-333/50", "-1433/100", "-667/100", "-251/50"]));
+        assert!(!stays_physical(&a, &b) && !stays_physical(&b, &a));
+        // Each of them is inside, and the largest value between them is above zero.
+        let size = |x: &[Rational; 5]| determinant(twice_the_products(x)).to_f64();
+        let middle: [Rational; 5] = std::array::from_fn(|i| Rational::from(&a[i] + &b[i]) / 2u32);
+        assert!(size(&a) < 0.0 && size(&b) < 0.0 && size(&middle) > 0.0);
+    }
+
+    #[test]
     fn exchanged_momenta_are_exchanged_invariants() {
         let plain = event(&MOMENTA).unwrap();
         let [a, b, t, u, h] = MOMENTA;
@@ -217,6 +317,26 @@ mod tests {
         ] {
             assert!(same(&plain.placed(placement), &event(&momenta).unwrap().invariants), "{placement:?}");
         }
+    }
+
+    #[test]
+    fn events_in_a_plane_are_accepted_on_both_sides_of_rounding() {
+        // Higgs at rest and top pairs in several directions, with what a file of ten digits leaves of the momenta.
+        let (root, top, higgs) = (640.0f64, 173.3f64, 125.0f64);
+        let e = (root - higgs) / 2.0;
+        let p = (e * e - top * top).sqrt();
+        let ten = |x: f64| (x * 1e7).round() / 1e7;
+        for cos in [0.0, 0.1, 0.3, 0.5, -0.7, 0.95, 1.0f64] {
+            let (x, z) = (p * (1.0 - cos * cos).sqrt(), p * cos);
+            for round in [|x: f64| x, ten] {
+                let (x, z) = (round(x), round(z));
+                let momenta = [[320.0, 0.0, 0.0, 320.0], [320.0, 0.0, 0.0, -320.0], [e, x, 0.0, z], [e, -x, 0.0, -z], [higgs, 0.0, 0.0, 0.0]];
+                assert!(event(&momenta).is_ok(), "{cos}: {:?}", event(&momenta));
+            }
+        }
+        // Clearly beyond the edge.
+        let beyond = ["12", "-147/50", "-19/5", "-399/100", "-1/100"].map(|x| x.parse().unwrap());
+        assert!(matches!(Event::new(beyond, 1.into()), Err(Error::Kinematics(_))));
     }
 
     #[test]

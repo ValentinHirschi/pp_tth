@@ -12,7 +12,7 @@ use crate::equations::{Family, Index, sector};
 use crate::error::{Error, Result};
 use crate::grid::{self, Limits, NEAREST, Starts};
 use crate::integrals::{guard, Along, Carry, ChartIntegrals, IntegralSource, Integrals, MISSING, NodeValues, Transport, TransportReport};
-use crate::kinematics::{Event, Placement, higgs_mass_squared};
+use crate::kinematics::{Event, Placement, higgs_mass_squared, stays_physical};
 use crate::loops::Factors;
 use crate::needs;
 use crate::numerators::Numerator;
@@ -531,7 +531,10 @@ impl StoredIntegrals {
             let system = self.shared.system(&way.system)?;
             let values = self.shared.values(node, entry, &system.family.masters)?;
             let eps = eps.iter().map(|e| fraction(e)).collect::<Result<Vec<_>>>()?;
-            system.transport.carry(&values, &target, &eps, digits, ask.check, threads, ask.context)
+            let found = system.transport.carry(&values, &target, &eps, digits, ask.check, threads, ask.context)?;
+            let from = standing_at(node, entry)?;
+            let free = self.shared.limits(&way.system)?.samples(&from, &target, digits).is_some();
+            Ok(if free && stays_physical(&from, &target) { found.inside() } else { found.outside() })
         })
     }
 }
@@ -578,6 +581,10 @@ fn standing(node: &NodeValues) -> Result<Integrals> {
         close_poles: "nothing carried".into(),
         error_growth: "nothing carried".into(),
         way: Word::OwnFlow,
+        convergence: None,
+        outside: false,
+        two_starts: None,
+        difference: None,
         start_ways: node.ways.clone(),
         start_guarded: node.is_good(),
         guarded: node.is_good(),
@@ -620,7 +627,13 @@ impl StoredIntegrals {
             let system = self.shared.system(&first.system)?;
             let eps = first.eps.iter().map(|e| fraction(e)).collect::<Result<Vec<_>>>()?;
             let stored = self.shared.values(node, entry, &system.family.masters)?;
-            let carry = |digits| system.transport.carry(&stored, &first.target, &eps, digits, line.check, line.threads, line.context);
+            // No threshold lies between any two of these points, or the forecast would be missing.
+            let judged = |found: Integrals, from, to| if stays_physical(from, to) { found.inside() } else { found.outside() };
+            let start = standing_at(node, entry)?;
+            let carry = |digits| {
+                let found = system.transport.carry(&stored, &first.target, &eps, digits, line.check, line.threads, line.context)?;
+                Ok::<_, Error>(judged(found, &start, &first.target))
+            };
             let others: Vec<usize> = (0..=last).filter(|place| *place != near && single[*place] > 0).collect();
             let across = || {
                 let (end, begin) = if single[near] == 0 {
@@ -641,7 +654,8 @@ impl StoredIntegrals {
             };
             match across() {
                 Ok((end, found)) => {
-                    for (place, mut integrals) in others.iter().zip(found) {
+                    for (place, integrals) in others.iter().zip(found) {
+                        let mut integrals = judged(integrals, &first.target, &asked[far].2.target);
                         integrals.report.steps = end.report.steps + 1;
                         line.cache.get(asked[*place].2.clone(), || Ok(integrals))?;
                     }
@@ -696,9 +710,14 @@ impl IntegralSource for StoredIntegrals {
 
         let masters = self.chart.masters.len();
         let bits = crate::common::WORKING_BITS;
+        // An integral that is calculated from others needs the digits of all of them.
+        let digits = |way: usize| needs::digits(&self.chart.ways[way].system, ask.digits);
+        let most = needed.iter().map(|(_, way)| digits(*way)).max().unwrap_or(ask.digits);
+        let of = |master: usize| self.chart.integrals.iter().filter_map(|list| list[master].map(|(way, _)| digits(way))).max();
         let mut out = ChartIntegrals {
             values: vec![vec![Complex::new(bits); LANES * self.chart.eps.len()]; masters],
             errors: vec![vec![MISSING; LANES * self.chart.eps.len()]; masters],
+            digits: (0..masters).map(|master| of(master).unwrap_or(most)).collect(),
             reports: carried.iter().map(|c| c.report.clone()).collect(),
         };
         for (set, list) in self.chart.integrals.iter().enumerate() {

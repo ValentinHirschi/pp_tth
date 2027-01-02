@@ -152,10 +152,11 @@ fn said(x: &Whole, threads: usize, save: &str) -> Report {
     Report {
         start: x.starts().into_iter().map(Into::into).collect(),
         guarded: x.evaluations.iter().all(|e| e.guarded),
-        way: match (paths.warning(), ways) {
-            (Some(warning), _) => warning,
-            (None, 0) => "nothing had to be carried from a stored event".into(),
-            (None, _) => "every path from a stored event was checked for singular points".into(),
+        warn: paths.warning().is_some(),
+        way: match ([paths.warning(), paths.check()].into_iter().flatten().collect::<Vec<_>>().join("; "), ways) {
+            (text, _) if !text.is_empty() => text,
+            (_, 0) => "nothing had to be carried from a stored event".into(),
+            _ => "every path from a stored event was checked for singular points".into(),
         },
         not_met: x.not_met.clone(),
         poles_compared: x.poles.len(),

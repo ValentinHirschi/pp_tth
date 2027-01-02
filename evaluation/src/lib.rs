@@ -143,9 +143,10 @@ pub struct Evaluation {
 }
 
 impl Evaluation {
-    /// What a caller must hear beside the numbers: ways to a point that were not tested.
+    /// What a caller must hear beside the numbers: ways to a point of which nothing is known, or that are bad. Ways
+    /// that only converged are named in [`Report::way`].
     pub fn warnings(&self) -> Vec<String> {
-        let open = self.reports.iter().enumerate().filter_map(|(i, r)| r.as_ref().filter(|r| !r.guarded).map(|r| (i, r)));
+        let open = self.reports.iter().enumerate().filter_map(|(i, r)| r.as_ref().filter(|r| r.warn).map(|r| (i, r)));
         open.map(|(i, r)| format!("point {i}: {}", r.way)).collect()
     }
     /// What a caller without an eye for failures must hear: the first failure, and a coefficient without a correct digit.
