@@ -64,8 +64,6 @@ pub struct Ask<'a> {
     /// The library with all its values of eps, if the other one has a part of them ([`Library::one_set`])
     /// and charts that spoil the accuracy may take the rest.
     pub fuller: Option<&'a Library>,
-    /// Go on after a refused chart. There is no number then, but the finished parts.
-    pub keep_going: bool,
 }
 
 /// What a call found.
@@ -80,7 +78,7 @@ pub struct Whole {
     pub poles: Vec<Pole>,
     /// The errors of all numbers are multiplied by this, see [`poles::raise`].
     pub raised: f64,
-    /// Names of refused charts, and why; only with [`Ask::keep_going`].
+    /// Names of refused charts, and why: there is no number then, but the finished parts.
     pub refused: Vec<(String, String)>,
     /// Why no number can be used: a part is missing or double, or the poles are wrong.
     pub unsound: Vec<String>,
@@ -131,7 +129,7 @@ pub fn load(library: &Library, names: &[(String, String)], threads: usize) -> Re
 ///
 /// Nothing that was made is thrown away: what is not good is named in `unsound` and `not_met`.
 pub fn evaluate(library: &Library, ask: &Ask, event: &Event, options: &Options, context: &RunContext) -> Result<Whole> {
-    let Ask { channel, loops, fuller, keep_going } = *ask;
+    let Ask { channel, loops, fuller } = *ask;
     let begin = Instant::now();
     let step = |name: &str| {
         if let Some(Watching(watch)) = &options.watch {
@@ -183,19 +181,23 @@ pub fn evaluate(library: &Library, ask: &Ask, event: &Event, options: &Options, 
     let mut call = Call::new(event, options, context)?;
     call.fuller = fuller;
     let (mut made, mut kept, mut refused) = (vec![], vec![], vec![]);
-    if keep_going {
+    if options.require_guarded {
+        // What is refused for its ways is refused for all charts alike, so the first one ends it.
+        made = calculator::evaluate_once(&charts, &call)?;
+        kept.extend(&charts);
+    } else {
         for (chart, found) in charts.iter().zip(calculator::evaluate_once_each(&charts, &call)?) {
             match found {
                 Ok(found) => {
                     made.push(found);
                     kept.push(chart);
                 }
-                Err(why) => refused.push((chart.description().name.clone(), why.to_string())),
+                // Without a single chart there is no answer.
+                Err(error) if refused.len() + 1 == charts.len() => return Err(error),
+                Err(error) => refused.push((chart.description().name.clone(), error.to_string())),
             }
         }
-    } else {
-        made = calculator::evaluate_once(&charts, &call)?;
-        kept.extend(&charts);
+        context.cancellation.check()?;
     }
     let single = made.len();
     made.extend(evaluations);
@@ -208,14 +210,20 @@ pub fn evaluate(library: &Library, ask: &Ask, event: &Event, options: &Options, 
         let raised = poles::raise(&poles::compare(channel, event, &all.evaluations)?, options.accuracy);
         Ok(all.finite(FLAVOURS)?.allowed_in_the_sum(options.accuracy) / raised)
     };
-    let goal = goal(&all).ok();
-    let allowed = |_, sum: &sum::Series| goal.unwrap_or(options.accuracy * sum::size(sum));
-    all.again = calculator::repeat(&kept, &call, &mut all.evaluations[..single], &allowed)?;
-    keep(&mut all.evaluations);
+    // Without all charts there is no result, and nothing is repeated.
+    if all.refused.is_empty() {
+        let goal = goal(&all).ok();
+        let allowed = |_, sum: &sum::Series| goal.unwrap_or(options.accuracy * sum::size(sum));
+        all.again = calculator::repeat(&kept, &call, &mut all.evaluations[..single], &allowed)?;
+        keep(&mut all.evaluations);
+    }
     cost.charts = spent();
     step("poles")?;
+    if let Some((name, why)) = all.refused.first() {
+        all.unsound.push(format!("{} of {} charts of {channel:?} gave no result, so there is no sum; the other charts are finished. The chart {name}: {why}", all.refused.len(), charts.len()));
+    }
     let faults = parts::faults_of_graphs(channel, &all.evaluations, &wanted);
-    all.unsound = faults.iter().map(|f| format!("the channel {channel:?} is not complete, its sum cannot be used: {f}")).collect();
+    all.unsound.extend(faults.iter().map(|f| format!("the channel {channel:?} is not complete, its sum cannot be used: {f}")));
     if all.evaluations.iter().any(|e| !e.lines.is_empty()) {
         all.poles = poles::compare(channel, event, &all.evaluations)?;
         // Of a channel that is not complete the poles must differ: that says nothing new.

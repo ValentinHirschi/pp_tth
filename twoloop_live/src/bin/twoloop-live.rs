@@ -16,7 +16,7 @@
 //! `"invariants": ["12", "-147/50", ...]` in units of the top mass squared can stand in
 //! place of the momenta. Every file of the data folder is compared with the index of the
 //! installation before its use; `"own_data": true` is for folders with own files. What each word of the answer means stands in `FORMAT-ANSWER.md`. The answer is JSON; a refusal is a line on standard error and exit
-//! code 3. If a channel misses the accuracy or the poles are wrong, the answer comes with exit code 4,
+//! code 3. If a chart is refused, a channel misses the accuracy or the poles are wrong, the answer comes with exit code 4,
 //! and `"not_met"` says what cannot be used.
 use rug::Rational;
 use serde::Deserialize;
@@ -74,9 +74,9 @@ struct Request {
     #[serde(default)]
     poles: bool,
     accuracy: Option<f64>,
-    /// For tests: a refusal ends one chart only, and the sums lack it.
-    #[serde(default)]
-    keep_going: bool,
+    /// Without effect and for old requests: a refused chart never stops the others.
+    #[serde(default, rename = "keep_going")]
+    _keep_going: bool,
     /// Errors of the stored integrals carried in full.
     #[serde(default)]
     check: bool,
@@ -326,19 +326,28 @@ fn run() -> Result<Value> {
     let mut evaluations = vec![];
     // The charts that have a result.
     let mut kept: Vec<&Chart> = vec![];
-    if request.keep_going {
+    // Channels of which a chart was refused: their sums are no result.
+    let mut incomplete: std::collections::BTreeMap<Channel, usize> = Default::default();
+    if request.require_guarded {
+        // What is refused for its ways is refused for all charts alike, so the first one ends it.
+        evaluations = calculator::evaluate_once(&charts, &call)?;
+        kept.extend(&charts);
+    } else {
         for (chart, found) in charts.iter().zip(calculator::evaluate_once_each(&charts, &call)?) {
             match found {
                 Ok(found) => {
                     kept.push(chart);
                     evaluations.push(found);
                 }
-                Err(error) => refused.push(json!({"chart": chart.description().name, "why": error.to_string()})),
+                // Without a single chart there is no answer.
+                Err(error) if refused.len() + 1 == charts.len() => return Err(error),
+                Err(error) => {
+                    let chart = chart.description();
+                    *incomplete.entry(chart.channel).or_default() += 1;
+                    refused.push(json!({"chart": chart.name, "channel": chart.channel, "why": error.to_string()}));
+                }
             }
         }
-    } else {
-        evaluations = calculator::evaluate_once(&charts, &call)?;
-        kept.extend(&charts);
     }
     evaluations.extend(products_done);
     if !evaluations.is_empty() {
@@ -346,6 +355,10 @@ fn run() -> Result<Value> {
         again = calculator::repeat(&kept, &call, &mut evaluations[..charts], &|_, sum| options.accuracy * sum::size(sum))?;
     }
     let mut not_met = sum::misses(&evaluations, options.accuracy).iter().map(ToString::to_string).collect::<Vec<_>>();
+    for (channel, count) in &incomplete {
+        let of = charts.iter().filter(|c| c.description().channel == *channel).count();
+        not_met.push(format!("{count} of {of} charts of {channel:?} gave no result, so its sums are not complete; the reasons stand under \"refused\""));
+    }
     let parts_done = used().0;
     let mut cost = json!({"load": loaded, "factors": multiplied - loaded, "known": known_done - multiplied, "charts": parts_done - known_done});
     // Every whole channel in one call, measured by its finite remainder.
@@ -354,8 +367,11 @@ fn run() -> Result<Value> {
     for channel in &whole {
         let library = library.as_ref().ok_or_else(|| Error::Internal("no data for a whole channel".into()))?;
         let options = Options { accuracy: of_result, ..options.clone() };
-        let found = whole::evaluate(library, &Ask { channel: *channel, loops: &whole::ALL.into(), fuller: fuller.as_ref(), keep_going: request.keep_going }, &event, &options, &context)?;
-        refused.extend(found.refused.iter().map(|(chart, why)| json!({"chart": chart, "why": why})));
+        let found = whole::evaluate(library, &Ask { channel: *channel, loops: &whole::ALL.into(), fuller: fuller.as_ref() }, &event, &options, &context)?;
+        refused.extend(found.refused.iter().map(|(chart, why)| json!({"chart": chart, "channel": channel, "why": why})));
+        if !found.refused.is_empty() {
+            incomplete.insert(*channel, found.refused.len());
+        }
         found.known.iter().for_each(|(part, sums)| add(*channel, *part, sums));
         cost[channel.name()] = json!(found.cost);
         not_met.extend(found.unsound.iter().chain(&found.not_met).cloned());
@@ -384,7 +400,7 @@ fn run() -> Result<Value> {
     let charts = charts.collect::<Vec<_>>();
     let sums = sum::by_part(&evaluations);
     let sums = sums.iter().map(|(part, s)| {
-        json!({"part": part, "lines": s.lines,
+        json!({"part": part, "lines": s.lines, "complete": !incomplete.contains_key(&part.channel),
                "series": series(&s.values, &s.errors)})
     });
     let (mut poles, mut remainders) = (vec![], vec![]);
@@ -451,7 +467,7 @@ fn run() -> Result<Value> {
         "guarded": evaluations.iter().all(|e| e.guarded), "paths": paths,
         "results": results,
         "not_met": not_met, "weak_parts": weak,
-        "channels_at_n_3_with_5_light_flavours": whole_sums.iter().map(|(c, s)| json!({"channel": c, "series": series(&s.values, &s.errors)})).collect::<Vec<_>>(),
+        "channels_at_n_3_with_5_light_flavours": whole_sums.iter().map(|(c, s)| json!({"channel": c, "complete": !incomplete.contains_key(c), "series": series(&s.values, &s.errors)})).collect::<Vec<_>>(),
         "cost": {"cpu_seconds": cpu, "elapsed_seconds": begin.elapsed().as_secs_f64(), "peak_gib": peak, "threads": options.threads, "cpu_by_step": cost},
         "predicted_poles_in_full": in_full, "calculated_again": again, "refused": refused, "left_out": left_out, "poles": poles, "finite_remainders": remainders, "invariants": event.invariants.iter().map(|x| x.to_string()).collect::<Vec<_>>(),
         "meaning": "bare Born projections of single graphs, 2 conj(M0) M2 summed over spins and colours, in GeV^-2; g_s^8 (g_s^4 of the Born square and g_s^4 of two loops) and the Yukawa coupling squared are taken out, the factor (16 pi^2)^-2 of two loops is inside; poles of a part do not cancel",

@@ -264,7 +264,8 @@ pub fn repeat<C: Borrow<Chart> + Sync>(charts: &[C], call: &Call, found: &mut [E
     Ok(log)
 }
 
-/// The same as [`evaluate_once`], but a refusal ends one chart only. For tests: a sum needs all charts.
+/// The same as [`evaluate_once`], but a refused chart does not stop the others. The caller has to
+/// say that a sum lacks it.
 pub fn evaluate_once_each(charts: &[Chart], call: &Call) -> Result<Vec<Result<Evaluation>>> {
     run(charts, call, call.options, Refusal::EndsTheChart)
 }
@@ -433,7 +434,11 @@ fn run<C: Borrow<Chart> + Sync>(charts: &[C], call: &Call, options: &Options, re
         let (from, cpu) = (begin.elapsed().as_secs_f64(), if measured { used().0 } else { 0.0 });
         let Some((number, node, key)) = transports.get(job) else {
             let chart = charts[job - transports.len()];
-            let found = if refusal != Refusal::EndsTheChartAlsoForALine { chart.evaluate_open(event, &each, context, cache) } else { chart.evaluate_with(event, &each, context, cache) };
+            let found = if refusal == Refusal::EndsTheChartAlsoForALine {
+                chart.evaluate_with(event, &each, context, cache)
+            } else {
+                chart.evaluate_open(event, &each, context, cache)
+            };
             if let Ok(found) = &found {
                 keep(job - transports.len(), found);
             }
@@ -450,7 +455,7 @@ fn run<C: Borrow<Chart> + Sync>(charts: &[C], call: &Call, options: &Options, re
         }
     });
     let mut made = found?.into_iter().flatten();
-    let judged = |i: usize, e: Evaluation| if refusal != Refusal::EndsTheChartAlsoForALine { Ok(e) } else { given[i].borrow().judge(e, options.accuracy) };
+    let judged = |i: usize, e: Evaluation| if refusal == Refusal::EndsTheChartAlsoForALine { given[i].borrow().judge(e, options.accuracy) } else { Ok(e) };
     let all = ready.iter_mut().enumerate().map(|(i, r)| r.take().map(|e| judged(i, e)).or_else(|| made.next()));
     all.collect::<Option<Vec<_>>>().ok_or_else(|| Error::Internal("a chart was lost".into()))
 }

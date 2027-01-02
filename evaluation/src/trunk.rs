@@ -112,7 +112,7 @@ impl Trunk {
             return Err(missing("the data of this channel are not installed".into()));
         }
         let context = RunContext { cancellation: CancellationToken::from_flag(monitor.flag().clone()), ..RunContext::default() };
-        let found = whole::evaluate(&library, &Ask { channel, loops: wanted, fuller: fuller.as_ref(), keep_going: false }, event, &options, &context).map_err(|e| match e {
+        let found = whole::evaluate(&library, &Ask { channel, loops: wanted, fuller: fuller.as_ref() }, event, &options, &context).map_err(|e| match e {
             live::Error::Data(why) => missing(why),
             e => refused(e),
         })?;
