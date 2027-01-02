@@ -30,7 +30,7 @@ pub struct Replayed {
     record: Record,
     placement: Placement,
     /// Place of every master of the chart in the record.
-    places: Vec<usize>,
+    places: Vec<Option<usize>>,
 }
 
 impl Replayed {
@@ -44,10 +44,13 @@ impl Replayed {
         let record = Record::from_bytes(&bytes)?;
         let own = record.equations.masters.iter().enumerate();
         let own: HashMap<&Index, usize> = own.map(|(i, m)| (m, i)).collect();
-        let places = masters.iter().map(|m| own.get(m).copied()).collect::<Option<Vec<usize>>>();
-        match places {
-            Some(places) if places.len() == own.len() => Ok(Self { numerators, sums: vec![], combinations: vec![], record, placement, places }),
-            _ => Err(Error::Data("the record of the reduction has other masters than the chart".into())),
+        let places = masters.iter().map(|m| own.get(m).copied()).collect::<Vec<Option<usize>>>();
+        // A chart can list masters that none of its numerators needs: their coefficients are
+        // zero. The other way round an integral would be lost.
+        if places.iter().flatten().count() == own.len() {
+            Ok(Self { numerators, sums: vec![], combinations: vec![], record, placement, places })
+        } else {
+            Err(Error::Data("the record of the reduction has other masters than the chart".into()))
         }
     }
 }
@@ -165,7 +168,8 @@ impl Replayed {
         let mut relative_errors = vec![];
         for (word, errors) in found.values.into_iter().zip(&found.errors) {
             let mut word = word;
-            let sizes = self.places.iter().map(|&p| {
+            let sizes = self.places.iter().map(|p| {
+                let Some(p) = *p else { return 0.0 };
                 // The smallest of all values of eps, so that the error is never too small.
                 let least = |v: &Vec<rug::Float>| {
                     let sizes = v.iter().map(|x| x.to_f64().abs()).filter(|x| *x > 0.0);
@@ -173,8 +177,8 @@ impl Replayed {
                 };
                 word[p].as_ref().map_or(0.0, least)
             });
-            relative_errors.push(sizes.zip(&self.places).map(|(s, &p)| if s > 0.0 { errors[p] / s } else { 0.0 }).collect());
-            values.push(self.places.iter().map(|&p| word[p].take()).collect());
+            relative_errors.push(sizes.zip(&self.places).map(|(s, p)| p.filter(|_| s > 0.0).map_or(0.0, |p| errors[p] / s)).collect());
+            values.push(self.places.iter().map(|p| p.and_then(|p| word[p].take())).collect());
         }
         let coefficients = Coefficients {
             values,
