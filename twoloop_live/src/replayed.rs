@@ -177,6 +177,7 @@ impl Replayed {
             errors,
             seconds_numerators: numerators,
             seconds_reduction: begin.elapsed().as_secs_f64() - numerators,
+            doubles: needed.doubles,
         };
         Ok((coefficients, needed))
     }

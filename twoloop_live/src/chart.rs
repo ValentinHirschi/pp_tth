@@ -165,6 +165,9 @@ pub struct Evaluation {
     pub guarded: bool,
     pub seconds_numerators: f64,
     pub seconds_coefficients: f64,
+    /// Length of the numbers of the coefficients in doubles of 53 bits: 3 to 5, or 10 and more where
+    /// the event is close to a zero of the equations. Zero if it was not measured.
+    pub doubles: u32,
     pub seconds_total: f64,
     /// Of the thread that made the chart, with a transport only if no other job carried it;
     /// complete if the chart had one thread.
@@ -461,6 +464,7 @@ impl Chart {
             transports: integrals.iter().flat_map(|i| i.reports.iter().cloned()).collect(),
             seconds_numerators: coefficients.seconds_numerators,
             seconds_coefficients: coefficients.seconds_reduction,
+            doubles: coefficients.doubles,
             seconds_total: begin.elapsed().as_secs_f64(),
             cpu_seconds: thread_seconds() - cpu,
         })
