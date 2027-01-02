@@ -68,21 +68,25 @@ def main():
             term, scheme = row["name"], row["schemes"][channel][-1]
             if options.fast and row["id"].startswith("loop2_tree_nl1") and "poles" not in row["id"]:
                 continue
+            # CPU time of all threads: the same on a busy machine. `seconds_per_term` of a result is the time on the clock.
+            start = time.process_time()
             five = calc.evaluate(invariants=published, channel=channel, terms=term, scheme=scheme, detailed=True)
+            between = time.process_time()
             one = calc.evaluate(momenta, channel=channel, terms=term, scheme=scheme, detailed=True)
+            end = time.process_time()
             print(f"\n{channel}  {term}  ({scheme})")
             print("  " + "".join(f"{f'eps^{p}':>17}" for p in five.powers[term]))
             for name, out in (("published", five), ("random", one)):
                 for i, failure in enumerate(out["failures"]):
                     numbers = failure[term] if failure else "".join(f"{x:>17.8e}" for x in out["values"][term][i])
                     print(f"  {numbers}  {name} {i + 1 if out is five else ''}")
-            times.append((channel, term, scheme, five.seconds_per_term[term] / len(published), one.seconds_per_term[term], five.all_met and one.all_met))
+            times.append((channel, term, scheme, (between - start) / len(published), end - between, five.all_met and one.all_met))
             if options.csv:
                 options.csv.mkdir(parents=True, exist_ok=True)
                 for name, out in (("published", five), ("random", one)):
                     out.to_csv(options.csv / f"{'gg' if channel == 'gg' else 'qqbar'}-{row['id']}-{name}.csv")
 
-    print(f"\nSeconds per point on one thread, precision {options.precision:.0e}")
+    print(f"\nCPU seconds per point, precision {options.precision:.0e}")
     width = max(len(t[1]) for t in times)
     print(f"{'':4}  {'term':<{width}}  {'scheme':<12}  {'published':>9}  {'random':>9}  precision")
     for channel, term, scheme, a, b, met in times:
