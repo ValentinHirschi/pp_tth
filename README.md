@@ -13,7 +13,7 @@ As of 2 January 2027. Times are CPU seconds per point on one core of an AMD EPYC
 | Two-loop finite part with one light-quark loop ($n_l$), $q\bar q$ | any, at $m_t=\mu=173.3$ GeV and $m_H=125$ GeV | yes | 3.6 s; with 16 digits 66 s (10 points) |
 | **Complete two-loop finite part, $gg$ and $q\bar q$** | **only five points, 500 to 600 GeV** | **no, only the results** | about 37 CPU hours for one point with both channels (forecast from measured parts) |
 
-As a program of its own a call costs a few ms more, for the $n_l$ part 5.8 s and 109 s. A point close to an edge of phase space can take longer or be refused, with a reason.
+The time also depends on how busy the machine is: the same $n_l$ calls took 5.8 s and 109 s when it was busier. Starting the program itself costs less than 0.1 s per call. A point close to an edge of phase space can take longer or be refused, with a reason.
 
 The [five complete results](results/two-loop-500-600/README.md) are provisional: no independent method has recalculated their finite parts in full. The programs that made them are not in this repository yet, and a new point still needs work by hand.
 

@@ -1,13 +1,69 @@
 {
  "schema": "pp-tth-library-at-five-points-v1",
  "unit": "GeV^-2",
- "what": "Interferences 2 <M0|M1> and 2 <M0|M2>, summed over spins and colours, five light flavours, mu = m_t = 173.3 GeV, m_H = 125 GeV, g_s = 1, ttH vertex 1, loop factors (16 pi^2)^-1 and (16 pi^2)^-2 inside. Keys of a series are powers of epsilon. two_loop_nl2 and two_loop_nl1 are the coefficients of n_l^2 and n_l. A real number has no entry imaginary.",
+ "what": "Interferences 2 <M0|M1> and 2 <M0|M2>, summed over spins and colours, five light flavours, mu = m_t = 173.3 GeV, m_H = 125 GeV, g_s = 1, ttH vertex 1, loop factors (16 pi^2)^-1 and (16 pi^2)^-2 inside. Keys of a series are powers of epsilon. one_loop_squared is <M1|M1> after the subtraction, call one_loop_squared with n_light 5; it is not part of F. two_loop_nl2 and two_loop_nl1 are the coefficients of n_l^2 and n_l. A real number has no entry imaginary.",
  "contributions": [
   "full_virtual",
   "full_gluon_poles",
   "light_squared_double_virtual",
-  "two_loop_light_finite"
+  "two_loop_light_finite",
+  "one_loop_squared"
  ],
+ "program": {
+  "two_loop_nl1": "quark_nl1 built on 2 January 2027 from commit 597bac90",
+  "all_other_numbers": "pp_tth built on 24 December 2026 from commit ceb3bea7"
+ },
+ "pole_test_point_1": {
+  "what": "Poles of the renormalised 2 <M0|M2> at point 1, summed, n_l = 5, GeV^-2, from the formula in README.md: real and imaginary part, keys are powers of epsilon. our_diagrams_within: our two-loop diagrams plus counterterms give the same pole within this distance, real and imaginary part.",
+  "source": {
+   "gg": "this library, full_gluon_poles",
+   "qqbar": "a separate evaluation of the same formula; the library has no such call"
+  },
+  "gg": {
+   "-4": {
+    "value": "4.4383922192240784877e-6",
+    "imaginary": "0",
+    "our_diagrams_within": "4.5e-27"
+   },
+   "-3": {
+    "value": "4.4597718230403947884e-6",
+    "imaginary": "2.2555396626114467709e-5",
+    "our_diagrams_within": "1.6e-21"
+   },
+   "-2": {
+    "value": "-7.5994737607830180583e-5",
+    "imaginary": "-3.4918589378525317476e-5",
+    "our_diagrams_within": "3.9e-20"
+   },
+   "-1": {
+    "value": "1.3232044568011347513e-4",
+    "imaginary": "-1.9446375801747856919e-4",
+    "our_diagrams_within": "1.2e-19"
+   }
+  },
+  "qqbar": {
+   "-4": {
+    "value": "4.7107286587658261280e-7",
+    "imaginary": "0",
+    "our_diagrams_within": "6.0e-19"
+   },
+   "-3": {
+    "value": "2.7026324935244354834e-6",
+    "imaginary": "-1.1533542678680750219e-6",
+    "our_diagrams_within": "7.7e-19"
+   },
+   "-2": {
+    "value": "4.8681915831442254161e-6",
+    "imaginary": "1.2756479276035887714e-6",
+    "our_diagrams_within": "2.6e-18"
+   },
+   "-1": {
+    "value": "4.1822071752141255514e-6",
+    "imaginary": "-1.4605569445702171189e-6",
+    "our_diagrams_within": "7.9e-15"
+   }
+  }
+ },
  "points": [
   {
    "point": 1,
@@ -41,6 +97,10 @@
      "value": "-4.986578227328013191359181e-9",
      "error": "2.5e-31",
      "imaginary": "3.4620460046960972371592670e-8"
+    },
+    "one_loop_squared_finite_after_subtraction": {
+     "value": "2.0338075203521997831796056545e-4",
+     "error": "1.4e-30"
     },
     "two_loop_poles_renormalised": {
      "-4": {
@@ -95,6 +155,10 @@
      "error": "6.5e-33",
      "imaginary": "-1.6741626363663997070456718115e-7"
     },
+    "one_loop_squared_finite_after_subtraction": {
+     "value": "2.06459292969627819068842449817e-5",
+     "error": "9.0e-32"
+    },
     "two_loop_nl1_finite_after_subtraction": {
      "value": "2.039054435135181851e-6",
      "error": "4.4770051e-24"
@@ -133,6 +197,10 @@
      "value": "-4.97075721863806117207933e-9",
      "error": "3.5e-30",
      "imaginary": "3.451061907499920293485670e-8"
+    },
+    "one_loop_squared_finite_after_subtraction": {
+     "value": "2.166146590085343617344443469e-4",
+     "error": "1.7e-29"
     },
     "two_loop_poles_renormalised": {
      "-4": {
@@ -187,6 +255,10 @@
      "error": "1.8e-32",
      "imaginary": "-1.846894647361097986611508519e-7"
     },
+    "one_loop_squared_finite_after_subtraction": {
+     "value": "2.0395380091507122120067561722e-5",
+     "error": "5.2e-31"
+    },
     "two_loop_nl1_finite_after_subtraction": {
      "value": "1.269160824686151672e-6",
      "error": "4.9223381e-24"
@@ -225,6 +297,10 @@
      "value": "-5.067804109426611009700244e-9",
      "error": "3.3e-31",
      "imaginary": "3.5184389314241409641346352e-8"
+    },
+    "one_loop_squared_finite_after_subtraction": {
+     "value": "2.9806303893881952659030717684e-4",
+     "error": "4.5e-30"
     },
     "two_loop_poles_renormalised": {
      "-4": {
@@ -279,6 +355,10 @@
      "error": "1.0e-32",
      "imaginary": "-1.590093767310964910905777010e-7"
     },
+    "one_loop_squared_finite_after_subtraction": {
+     "value": "2.06429541090640552525304639640e-5",
+     "error": "5.2e-32"
+    },
     "two_loop_nl1_finite_after_subtraction": {
      "value": "5.019764005997180567e-6",
      "error": "4.2498080e-24"
@@ -317,6 +397,10 @@
      "value": "-4.48403191861265363310674e-9",
      "error": "5.3e-30",
      "imaginary": "3.113141733882110701505175e-8"
+    },
+    "one_loop_squared_finite_after_subtraction": {
+     "value": "2.243976730490135232884605857e-4",
+     "error": "8.3e-29"
     },
     "two_loop_poles_renormalised": {
      "-4": {
@@ -371,6 +455,10 @@
      "error": "8.9e-32",
      "imaginary": "-1.675276363493377741465085764e-7"
     },
+    "one_loop_squared_finite_after_subtraction": {
+     "value": "1.9465888519164944849256935314e-5",
+     "error": "5.8e-31"
+    },
     "two_loop_nl1_finite_after_subtraction": {
      "value": "3.607301751630056049e-6",
      "error": "4.4705221e-24"
@@ -409,6 +497,10 @@
      "value": "-4.02210214049656233066895799e-9",
      "error": "5.7e-33",
      "imaginary": "1.544266571815529055947792493e-8"
+    },
+    "one_loop_squared_finite_after_subtraction": {
+     "value": "1.362486027458551418760204716392e-4",
+     "error": "4.2e-32"
     },
     "two_loop_poles_renormalised": {
      "-4": {
@@ -462,6 +554,10 @@
      "value": "-2.67849282938708960173091233176e-7",
      "error": "2.4e-34",
      "imaginary": "-1.49678383787961181549969875513e-7"
+    },
+    "one_loop_squared_finite_after_subtraction": {
+     "value": "9.96705715918853150047740931474e-6",
+     "error": "6.6e-33"
     },
     "two_loop_nl1_finite_after_subtraction": {
      "value": "-2.785849623904331474e-7",
