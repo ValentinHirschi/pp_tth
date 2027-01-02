@@ -24,6 +24,7 @@ pub use oneloop_live::point::Number;
 use oneloop_live::point::{Point, certified};
 use oneloop_live::{api::Refusal, stop};
 use parameters::fraction;
+pub use two_loop::{Report, Settings};
 pub use rug::Rational;
 use std::collections::BTreeMap;
 use std::panic::{AssertUnwindSafe, catch_unwind};
@@ -62,6 +63,9 @@ pub enum Normalization {
     /// Coefficient of `g_s^4 (m_t/v)^2 (alpha_s/(4 pi))^loops`, summed over the spins and colours of all particles; GeV^-2.
     #[default]
     Coefficient,
+    /// Coefficient of `g_s^(4 + 2 loops) (m_t/v)^2`, averaged over the spins and colours of the beams; GeV^-2. The finite remainder of
+    /// two loops is published like this: `1/(16 pi^2)` per loop is inside.
+    Averaged,
     /// With the couplings of the parameters, averaged over the spins and colours of the beams; GeV^-2, without flux factor.
     MatrixElement,
 }
@@ -70,13 +74,15 @@ impl Normalization {
     pub fn parse(text: &str) -> Result<Self> {
         match text {
             "coefficient" => Ok(Self::Coefficient),
+            "averaged" => Ok(Self::Averaged),
             "matrix-element" => Ok(Self::MatrixElement),
-            _ => Err(Error::InvalidInput(format!("unknown normalization {text:?}: coefficient or matrix-element expected"))),
+            _ => Err(Error::InvalidInput(format!("unknown normalization {text:?}: coefficient, averaged or matrix-element expected"))),
         }
     }
     pub fn name(self) -> &'static str {
         match self {
             Self::Coefficient => "coefficient",
+            Self::Averaged => "averaged",
             Self::MatrixElement => "matrix-element",
         }
     }
@@ -131,10 +137,17 @@ pub struct Evaluation {
     pub mu_r: Vec<f64>,
     /// Per point, which term failed and why.
     pub failures: Vec<Vec<(usize, Error)>>,
+    /// Per point what the complete two-loop part says about its calculation, if it was asked for one.
+    pub reports: Vec<Option<Report>>,
     pub seconds: f64,
 }
 
 impl Evaluation {
+    /// What a caller must hear beside the numbers: ways to a point that were not tested.
+    pub fn warnings(&self) -> Vec<String> {
+        let open = self.reports.iter().enumerate().filter_map(|(i, r)| r.as_ref().filter(|r| !r.guarded).map(|r| (i, r)));
+        open.map(|(i, r)| format!("point {i}: {}; second_start tests them, at twice the time", r.way)).collect()
+    }
     /// What a caller without an eye for failures must hear: the first failure, and a coefficient without a correct digit.
     pub fn first_failure(&self) -> Option<Error> {
         let n = self.failures.len();
@@ -173,17 +186,17 @@ impl Evaluation {
 pub enum Availability {
     There,
     OtherScheme(Scheme),
-    NotThereYet(String),
+    NotThere(String),
 }
 
 pub fn availability(term: &Term, channel: Channel, scheme: Scheme) -> Availability {
     let order = if channel == Channel::QuarksExchanged { Channel::Quarks } else { channel };
     match term.find(order, scheme) {
         Found::There(..) => Availability::There,
-        Found::OtherScheme(s) => Availability::OtherScheme(s),
-        Found::Complete => match two_loop::provider().state(term, order, scheme) {
-            two_loop::State::There => Availability::There,
-            two_loop::State::NotThereYet(why) => Availability::NotThereYet(why),
+        other => match (two_loop::provider().state(term, order, scheme), other) {
+            (two_loop::State::There, _) => Availability::There,
+            (_, Found::OtherScheme(s)) => Availability::OtherScheme(s),
+            (two_loop::State::NotThere(why), _) => Availability::NotThere(why),
         },
     }
 }
@@ -195,6 +208,8 @@ pub struct Calculator {
     /// Relative goal for every coefficient.
     pub precision: f64,
     pub threads: usize,
+    /// Only for the complete two-loop part.
+    pub settings: Settings,
 }
 
 /// A point, ready for the programs for one event.
@@ -207,6 +222,8 @@ struct Event {
 }
 
 type Coefficients = Vec<two_loop::Coefficient>;
+/// Per term, and what the complete two-loop part says about itself.
+type Answer = (Vec<Coefficients>, Option<Report>);
 
 impl Calculator {
     pub fn new(parameters: Parameters, precision: f64, threads: usize) -> Result<Self> {
@@ -217,7 +234,7 @@ impl Calculator {
         if threads == 0 {
             return Err(Error::InvalidInput("threads must be at least 1".into()));
         }
-        Ok(Self { parameters, precision, threads })
+        Ok(Self { parameters, precision, threads, settings: Settings::default() })
     }
 
     /// Refuses what cannot be calculated at any point.
@@ -240,7 +257,7 @@ impl Calculator {
                 Availability::OtherScheme(s) => {
                     return Err(Error::Unsupported(format!("{} for {} exists only in the scheme {:?}, not in {:?}", t.name(), r.channel.name(), s.name(), r.scheme.name())));
                 }
-                Availability::NotThereYet(why) => return Err(Error::Unsupported(why)),
+                Availability::NotThere(why) => return Err(Error::Unsupported(why)),
             }
             let Found::There(calculation, _) = self.find(t, r) else { continue };
             if calculation == Calculation::GluonPoles && self.parameters.n_light != 5 {
@@ -261,8 +278,16 @@ impl Calculator {
         Ok(())
     }
 
+    /// The calculation for a term. What the cheaper ones cannot do is done by the complete two-loop part, if it can.
     fn find(&self, t: &Term, r: &Request) -> Found {
-        t.find(r.channel, r.scheme)
+        let found = t.find(r.channel, r.scheme);
+        let narrow = match found {
+            Found::OtherScheme(_) => true,
+            Found::There(Calculation::LightFinite, _) => r.mu_r.iter().any(|x| *x != self.parameters.mt),
+            Found::There(Calculation::GluonPoles, _) => self.parameters.n_light != 5,
+            _ => false,
+        };
+        if narrow && two_loop::provider().state(t, r.channel, r.scheme) == two_loop::State::There { Found::Complete } else { found }
     }
 
     /// All terms at all points. What fails at a point is listed in `failures`; a request that cannot work at any point is an error.
@@ -284,17 +309,20 @@ impl Calculator {
                 plan.get_mut(&c).expect("found above").extend(tree);
             }
         }
+        // One light-quark loop comes with the complete sum.
+        let whole = |rows: &Vec<(usize, &'static str)>| rows.iter().any(|(i, _)| !r.terms[*i].poles && matches!(r.terms[*i].light, None | Some(1)));
+        if plan.get(&Calculation::Complete).is_some_and(whole) {
+            if let Some(rows) = plan.remove(&Calculation::LightFinite) {
+                plan.entry(Calculation::Complete).or_default().extend(rows);
+            }
+        }
         let events: Vec<Result<Event>> = (0..n).map(|i| self.event(r, i)).collect();
         // Long calculations first, so that the threads end together.
         let jobs: Vec<(Calculation, usize)> = plan.keys().rev().flat_map(|c| (0..n).filter(|i| events[*i].is_ok()).map(|i| (*c, i))).collect();
         monitor.plan(n, jobs.len());
-        let workers = self.threads.min(jobs.len()).max(1);
-        // A calculation that can use threads itself gets what is left.
-        let inner = (self.threads / workers).max(1);
-        let next = AtomicUsize::new(0);
-        type Done = (Calculation, usize, f64, Result<Vec<Coefficients>>);
+        type Done = (Calculation, usize, f64, Result<Answer>);
         let done: Mutex<Vec<Done>> = Mutex::default();
-        let work = || {
+        let work = |jobs: &[(Calculation, usize)], next: &AtomicUsize| {
             while let Some(&(c, i)) = jobs.get(next.fetch_add(1, Ordering::Relaxed)) {
                 if monitor.is_cancelled() {
                     return;
@@ -302,7 +330,7 @@ impl Calculator {
                 monitor.started(format!("{}, point {i}", c.name()));
                 let begin = Instant::now();
                 let event = events[i].as_ref().expect("only good points are planned");
-                let caught = catch_unwind(AssertUnwindSafe(|| stop::run(monitor.flag(), || self.calculate(c, r, event, &plan[&c], inner, monitor))));
+                let caught = catch_unwind(AssertUnwindSafe(|| stop::run(monitor.flag(), || self.calculate(c, r, event, &plan[&c], monitor))));
                 let result = match caught {
                     Ok(Ok(x)) => x,
                     Ok(Err(stop::Stopped)) => return,
@@ -316,7 +344,12 @@ impl Calculator {
             }
         };
         // Always on threads of their own: what a stopped calculation leaves in thread-local state goes with them.
-        std::thread::scope(|s| (0..workers).for_each(|_| { s.spawn(work); }));
+        // The complete two-loop part uses all threads itself and comes last, one point after the other.
+        let (long, short): (Vec<_>, Vec<_>) = jobs.iter().copied().partition(|j| j.0 == Calculation::Complete);
+        for (jobs, workers) in [(short, self.threads), (long, 1)] {
+            let next = AtomicUsize::new(0);
+            std::thread::scope(|s| (0..workers.min(jobs.len())).for_each(|_| { s.spawn(|| work(&jobs, &next)); }));
+        }
         if monitor.is_cancelled() {
             return Err(Error::Cancelled);
         }
@@ -335,11 +368,13 @@ impl Calculator {
                 failures[i].extend((0..terms.len()).map(|k| (k, e.clone())));
             }
         }
-        for (c, i, seconds, result) in done.into_inner().unwrap_or_else(|e| e.into_inner()) {
+        let mut reports = vec![None; n];
+        for (c, i, seconds, mut result) in done.into_inner().unwrap_or_else(|e| e.into_inner()) {
+            if let Ok((_, report @ Some(_))) = &mut result { reports[i] = report.take(); }
             for (k, (t, _)) in plan[&c].iter().enumerate() {
                 terms[*t].seconds += seconds;
                 match &result {
-                    Ok(x) => {
+                    Ok((x, _)) => {
                         let factor = self.factor(r, &r.terms[*t]);
                         let powers = terms[*t].powers;
                         for v in x[k].iter().filter(|v| (powers.0..=powers.1).contains(&v.power)) {
@@ -355,13 +390,14 @@ impl Calculator {
             Ok(e) => (invariants(&e.point, r.channel), nearest(&e.mu)),
             Err(_) => ([f64::NAN; 5], nearest(scale(r, i).unwrap_or(&self.parameters.mt))),
         }).unzip();
-        Ok(Evaluation { terms, invariants, mu_r, failures, seconds: start.elapsed().as_secs_f64() })
+        Ok(Evaluation { terms, invariants, mu_r, failures, reports, seconds: start.elapsed().as_secs_f64() })
     }
 
     /// The factor of the normalisation, apart from the powers of 16 pi^2 that `calculate` has taken out.
     fn factor(&self, r: &Request, t: &Term) -> f64 {
         match r.normalization {
             Normalization::Coefficient => 1.0,
+            Normalization::Averaged => (16.0 * std::f64::consts::PI.powi(2)).powi(-t.base.loops()) / r.channel.average(),
             Normalization::MatrixElement => {
                 let (p, pi) = (&self.parameters, std::f64::consts::PI);
                 let alpha = nearest(&p.alpha_s);
@@ -412,7 +448,7 @@ impl Calculator {
     }
 
     /// One calculation at one point: the coefficients of `rows`, in units of (alpha_s/(4 pi))^loops.
-    fn calculate(&self, c: Calculation, r: &Request, event: &Event, rows: &[(usize, &'static str)], threads: usize, monitor: &Monitor) -> Result<Vec<Coefficients>> {
+    fn calculate(&self, c: Calculation, r: &Request, event: &Event, rows: &[(usize, &'static str)], monitor: &Monitor) -> Result<Answer> {
         let digits = (-self.precision.log10()).ceil().max(1.0) as u32;
         let gluons = r.channel == Channel::Gluons;
         let mu_squared = Rational::from(&event.mu * &event.mu);
@@ -423,15 +459,16 @@ impl Calculator {
             Calculation::LightSquared => Contribution::LightSquared,
             Calculation::GluonPoles => Contribution::GluonPoles,
             Calculation::LightPoles => Contribution::LightPoles,
-            Calculation::LightFinite => return self.light_finite(event, rows, digits),
+            Calculation::LightFinite => return Ok((self.light_finite(event, rows, digits)?, None)),
             Calculation::Complete => {
                 let terms: Vec<Term> = rows.iter().map(|x| r.terms[x.0]).collect();
                 let invariants = event.invariants.clone().map_or_else(|| exact_invariants(&event.point, digits), Ok)?;
                 let x = two_loop::provider().evaluate(&two_loop::Request {
                     channel: if gluons { Channel::Gluons } else { Channel::Quarks },
-                    scheme: r.scheme, invariants: &invariants, parameters: &self.parameters, mu_squared: &mu_squared, precision: self.precision, threads, terms: &terms,
+                    scheme: r.scheme, invariants: &invariants, parameters: &self.parameters, mu_squared: &mu_squared, precision: self.precision, threads: self.threads,
+                    settings: &self.settings, terms: &terms,
                 }, monitor)?;
-                return if x.len() == rows.len() { Ok(x) } else { Err(Error::Internal("the two-loop part gave another number of terms than asked for".into())) };
+                return if x.0.len() == rows.len() { Ok(x) } else { Err(Error::Internal("the two-loop part gave another number of terms than asked for".into())) };
             }
         };
         let n_light = if c == Calculation::LightPoles { 1 } else { self.parameters.n_light };
@@ -443,12 +480,12 @@ impl Calculator {
         ask.summed = true;
         if c == Calculation::Tree {
             let (value, error, input) = digits::tree(&ask).map_err(refused)?;
-            return Ok(rows.iter().map(|_| vec![two_loop::Coefficient { power: 0, value, error: error + input, zero: false }]).collect());
+            return Ok((rows.iter().map(|_| vec![two_loop::Coefficient { power: 0, value, error: error + input, zero: false }]).collect(), None));
         }
         let answer = digits::evaluate(&ask).map_err(refused)?;
         // The poles of two loops are in units of alpha_s/(4 pi) already, the others contain 1/(16 pi^2) per loop.
         let unit = <Wide as Real>::pi() * <Wide as Real>::pi() * Wide::from_i64(16);
-        rows.iter().map(|(t, name)| {
+        let found: Result<Vec<Coefficients>> = rows.iter().map(|(t, name)| {
             let loops = if matches!(c, Calculation::GluonPoles | Calculation::LightPoles) { 0 } else { r.terms[*t].base.loops() };
             let factor = (0..loops).fold(Wide::one(), |f, _| f * unit);
             let s = answer.sums.iter().find(|s| s.name == *name).ok_or_else(|| Error::Internal(format!("no sum {name} in the answer")))?;
@@ -458,7 +495,8 @@ impl Calculator {
                 error: (s.error[o] + s.input[o]) * factor.to_f64(),
                 zero: s.zero[o],
             }).collect())
-        }).collect()
+        }).collect();
+        Ok((found?, None))
     }
 
     fn light_finite(&self, event: &Event, rows: &[(usize, &'static str)], digits: u32) -> Result<Vec<Coefficients>> {
@@ -480,7 +518,10 @@ impl Calculator {
         rows.iter().map(|(_, name)| {
             let q = x.results.iter().find(|q| q.name == *name).ok_or_else(|| Error::Internal(format!("no result {name} in the answer")))?;
             let error: f64 = q.error.parse().map_err(|_| Error::Internal(format!("the error of {name} is not a number")))?;
-            Ok(vec![two_loop::Coefficient { power: 0, value: Wide::parse(&q.value) * factor, error: error * factor.to_f64(), zero: false }])
+            // The subtraction takes the poles out.
+            let poles = (-4..0).map(|power| two_loop::Coefficient { power, value: Wide::from_i64(0), error: 0.0, zero: true });
+            let finite = two_loop::Coefficient { power: 0, value: Wide::parse(&q.value) * factor, error: error * factor.to_f64(), zero: false };
+            Ok(poles.chain([finite]).collect())
         }).collect()
     }
 }

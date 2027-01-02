@@ -154,6 +154,8 @@ pub struct Job {
 /// Is told what a call does, for a display with the time left. All methods are called from
 /// the threads of the call and must return at once.
 pub trait Watch: Send + Sync {
+    /// A step of a whole channel begins ([`crate::whole`]).
+    fn step(&self, _name: &str) {}
     /// Before the first job. Charts that are repeated with more digits come as a second list.
     fn planned(&self, _jobs: &[Job]) {}
     /// Job number `job` of the last list is done; CPU seconds of its thread.

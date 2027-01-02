@@ -215,7 +215,6 @@ impl Term {
             (Base::OneLoopSquared, Some(_)) => (-2, 0),
             (Base::TwoLoopTree, _) if self.poles => (-4, -1),
             (Base::TwoLoopTree, Some(2)) => (-2, 0),
-            (Base::TwoLoopTree, _) if matches!(self.find(Channel::Quarks, Scheme::Subtracted), Found::There(Calculation::LightFinite, _)) => (0, 0),
             (Base::TwoLoopTree, _) => (-4, 0),
         }
     }
@@ -246,6 +245,11 @@ impl Term {
             _ => Found::Complete,
         }
     }
+}
+
+/// Whether the finite part of this term needs the complete two-loop part: CPU hours and data.
+pub fn long(term: &Term, channel: Channel) -> bool {
+    !term.poles && term.find(channel, Scheme::Subtracted) == Found::Complete
 }
 
 /// One run of a program for one point; it gives several terms at once.
@@ -282,7 +286,7 @@ impl Calculation {
 pub enum Found {
     /// This calculation, and the name of the sum in its answer.
     There(Calculation, &'static str),
-    /// Only in another scheme.
+    /// Only in another scheme, apart from the complete two-loop part.
     OtherScheme(Scheme),
     /// Only from the complete two-loop part, see `two_loop.rs`.
     Complete,
@@ -297,19 +301,20 @@ pub struct Listed {
 }
 
 const TWO: Term = Term::of(Base::TwoLoopTree);
-/// The list that `pp_tth terms` shows. Further parts of the two-loop interference, by powers of N for example, can be named too.
+/// The list that `pp_tth terms` shows. Terms of two loops without a note on masses need m_H/m_t = 1250/1733.
+/// Further parts of the two-loop interference, by powers of N for example, can be named too.
 pub static ALL: [Listed; 16] = [
     Listed { term: Term::of(Base::Tree), id: "tree2", text: "tree, any masses" },
     Listed { term: Term::of(Base::OneLoopTree), id: "loop1_tree", text: "one loop, n_light flavours and the top; any masses and scale" },
     Listed { term: Term::of(Base::OneLoopTree).light(1), id: "loop1_tree_nl1", text: "one loop, one light flavour; any masses and scale" },
     Listed { term: Term::of(Base::OneLoopSquared), id: "loop1_loop1", text: "one loop squared; any masses and scale" },
     Listed { term: Term::of(Base::OneLoopSquared).light(2), id: "loop1_loop1_nl2", text: "one loop squared, coefficient of nl^2; any masses and scale" },
-    Listed { term: TWO.poles(), id: "loop2_tree_poles", text: "the four infrared poles, n_light = 5; any masses and scale" },
-    Listed { term: TWO.light(1).poles(), id: "loop2_tree_nl1_poles", text: "the four infrared poles, coefficient of nl^1; any masses and scale" },
+    Listed { term: TWO.poles(), id: "loop2_tree_poles", text: "the four poles; gg renormalised: any masses" },
+    Listed { term: TWO.light(1).poles(), id: "loop2_tree_nl1_poles", text: "the four poles, coefficient of nl^1; renormalised: any masses" },
     Listed { term: TWO.light(2), id: "loop2_tree_nl2", text: "two light-quark loops, coefficient of nl^2; any masses and scale" },
-    Listed { term: TWO.light(1), id: "loop2_tree_nl1", text: "one light-quark loop, coefficient of nl^1, top loops included; m_H/m_t = 1250/1733, mu_r = m_t" },
-    Listed { term: TWO.light(1).heavy(0), id: "loop2_tree_nl1_nh0", text: "one light-quark loop and no top loop; m_H/m_t = 1250/1733, mu_r = m_t" },
-    Listed { term: TWO.light(1).heavy(1), id: "loop2_tree_nl1_nh1", text: "one light-quark loop and one top loop; m_H/m_t = 1250/1733, mu_r = m_t" },
+    Listed { term: TWO.light(1), id: "loop2_tree_nl1", text: "one light-quark loop, coefficient of nl^1, top loops included" },
+    Listed { term: TWO.light(1).heavy(0), id: "loop2_tree_nl1_nh0", text: "one light-quark loop and no top loop" },
+    Listed { term: TWO.light(1).heavy(1), id: "loop2_tree_nl1_nh1", text: "one light-quark loop and one top loop" },
     Listed { term: TWO.light(0), id: "loop2_tree_nl0", text: "all without a light-quark loop" },
     Listed { term: TWO.light(0).heavy(0), id: "loop2_tree_nl0_nh0", text: "no closed quark loop; by powers of N with N^c in the bracket" },
     Listed { term: TWO.light(0).heavy(1), id: "loop2_tree_nl0_nh1", text: "one closed top loop" },

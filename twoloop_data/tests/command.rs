@@ -36,6 +36,18 @@ fn pack_install_status_verify() {
     assert!(good.status.success(), "{}", String::from_utf8_lossy(&good.stderr));
     assert_eq!(std::fs::read_to_string(place.join("loops/a/two")).unwrap(), "22");
 
+    // from a folder of this machine that brings its own list
+    let mut listed = part.clone();
+    listed["about"] = "a small part".into();
+    listed["channels"] = serde_json::json!(["gg"]);
+    std::fs::write(folder.join("release-list.json"), serde_json::json!({ "format": "pp_tth-release-1", "url": "", "parts": [listed] }).to_string()).unwrap();
+    let second = folder.join("second");
+    let address = format!("file://{}", folder.display());
+    let fetched = run(&second, &["fetch", "--channel", "gg", "--url", &address], "");
+    assert!(fetched.status.success(), "{}", String::from_utf8_lossy(&fetched.stderr));
+    assert_eq!(std::fs::read_to_string(second.join("loops/a/one")).unwrap(), "1");
+    assert!(std::path::Path::new(tar).exists(), "the copy stays as it is");
+
     let status: serde_json::Value = serde_json::from_slice(&run(&place, &["status", "--json"], "").stdout).unwrap();
     assert!(status["parts"].as_array().unwrap().iter().any(|p| p["part"] == "small" && p["files"] == 2));
     assert!(run(&place, &["verify", "--deep"], "").status.success());

@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""All terms of today at the five published points and at a random one, with the time per term.
+"""All terms but the long ones at the five published points and at a random one, with the time per term.
 
     python example/steer.py                       # every term for both channels
-    python example/steer.py --fast                # without the two-loop part with one light-quark loop, the slow one
+    python example/steer.py --fast                # without the two-loop part with one light-quark loop, the slowest here
     python example/steer.py --seed 7 --threads 4 --csv results
 
 A line on standard error shows how far it is; Ctrl-C stops it.
@@ -65,6 +65,8 @@ def main():
     for channel in ("gg", "qq~"):
         # Every term in the most subtracted scheme in which it is there.
         for row in pp_tth.terms(channel=channel):
+            if channel in row["long"]:
+                continue  # the complete two-loop part: CPU hours per point, see README.md
             term, scheme = row["name"], row["schemes"][channel][-1]
             if options.fast and row["id"].startswith("loop2_tree_nl1") and "poles" not in row["id"]:
                 continue
@@ -91,8 +93,10 @@ def main():
     print(f"{'':4}  {'term':<{width}}  {'scheme':<12}  {'published':>9}  {'random':>9}  precision")
     for channel, term, scheme, a, b, met in times:
         print(f"{channel:4}  {term:<{width}}  {scheme:<12}  {a:>9.3f}  {b:>9.3f}  {'reached' if met else 'missed'}")
-    missing = [row["name"] for row in pp_tth.terms() if row["reason"] and not any(row["schemes"].values())]
-    print("\nNot there yet: " + ", ".join(missing))
+    print("\nLeft out, because they need CPU hours per point and data:")
+    for row in pp_tth.terms():
+        if row["long"]:
+            print(f"  {row['name']} for {' and '.join(row['long'])}")
 
 
 if __name__ == "__main__":

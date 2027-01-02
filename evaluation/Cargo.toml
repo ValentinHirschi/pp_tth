@@ -8,7 +8,7 @@ description = "One call for all terms of p p > t t~ H, and the program pp_tth"
 publish = false
 
 # A workspace of its own: the workspace of the repository is bound to Symbolica 3.0, the complete two-loop part needs 3.1.
-# Without the feature `two-loop` nothing here uses Symbolica.
+# Without the feature `two-loop` nothing here uses Symbolica, and the build takes a few minutes.
 [workspace]
 members = ["python"]
 default-members = [".", "python"]
@@ -26,10 +26,12 @@ path = "src/bin/pp_tth_eval.rs"
 oneloop_live = { path = "../oneloop_live" }
 quark_nl1 = { path = "../quark_nl1", default-features = false, features = ["gmp"] }
 rug = { version = "1.28", default-features = false, features = ["float", "integer", "rational"] }
+twoloop_data = { path = "../twoloop_data" }
 twoloop_live = { path = "../twoloop_live", optional = true }
 
-# The complete two-loop part, not compared yet: src/two_loop.rs. Build it inside this directory: .cargo/config.toml belongs to it.
+# The complete two-loop part: src/two_loop.rs. Build it inside this directory: .cargo/config.toml belongs to it.
 [features]
+default = ["two-loop"]
 two-loop = ["dep:twoloop_live"]
 
 # As in twoloop_live.

@@ -3,6 +3,7 @@
 from collections.abc import Callable
 from decimal import Decimal
 from fractions import Fraction
+from os import PathLike
 from typing import Any, final
 
 _Number = float | int | str | Fraction | Decimal
@@ -53,6 +54,11 @@ class Calculator:
         *,
         precision: float = 1e-5,
         threads: int = 1,
+        memory: float = 32.0,
+        save: str | PathLike[str] | None = None,
+        data: str | PathLike[str] | None = None,
+        start: str | None = None,
+        second_start: bool = False,
         progress: _Progress = None,
     ) -> None: ...
     @property
@@ -61,6 +67,8 @@ class Calculator:
     def precision(self) -> float: ...
     @property
     def threads(self) -> int: ...
+    @property
+    def memory(self) -> float: ...
     def _evaluate(
         self,
         momenta: Any,
@@ -75,5 +83,6 @@ class Calculator:
     ) -> tuple[dict[str, Any], dict[str, Any]]: ...
 
 def _terms() -> list[dict[str, Any]]: ...
+def _data(arguments: list[str]) -> int: ...
 def term_name(term: str) -> str: ...
 def licence_status() -> dict[str, Any]: ...

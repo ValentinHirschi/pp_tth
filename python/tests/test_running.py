@@ -52,7 +52,7 @@ def test_a_stopped_slow_term_leaves_nothing_behind():
     calc = pp_tth.Calculator(precision=1e-5)
     term = "2Re(2loop tree*)[nl^1]"
     ask = {"invariants": T2, "channel": "qq~", "terms": term, "scheme": "subtracted"}
-    before = calc.evaluate(**ask)[term][0, 0]
+    before = calc.evaluate(**ask)[term].tolist()
 
     def stop(state):
         if state["elapsed"] > 1.0 and not state["finished"]:
@@ -60,7 +60,7 @@ def test_a_stopped_slow_term_leaves_nothing_behind():
 
     with pytest.raises(RuntimeError, match="enough"):
         calc.evaluate(progress=stop, **{**ask, "invariants": [T2] * 50})
-    assert calc.evaluate(**ask)[term][0, 0] == before
+    assert calc.evaluate(**ask)[term].tolist() == before
 
 
 def test_threads_give_the_same_numbers():
@@ -82,6 +82,12 @@ def test_progress():
     assert "calculations" in line.getvalue() or len(log.states) == 1
     with pytest.raises(pp_tth.KinematicsError):
         pp_tth.Calculator(progress=log).evaluate(invariants=["5", *T2[1:]], channel="gg", terms=TREE)
+
+
+def test_a_forecast_goes_before_the_share_of_the_calculations():
+    state = {"calculations_done": 1, "calculations_total": 2, "fraction": 0.25, "elapsed": 100.0, "left": 300.0, "status": "running", "detail": "charts, 3 of 90 jobs"}
+    assert pp_tth.progress.eta(state) == 300.0
+    assert pp_tth.progress.describe(state) == "1/2 calculations · charts, 3 of 90 jobs · 1 min 40 s · about 5 min 00 s left"
 
 
 def test_calls_from_several_threads():

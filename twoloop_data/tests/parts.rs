@@ -188,7 +188,9 @@ fn another_file_is_refused() {
     // A release that is not published, and an address that is none.
     let other = Folder::new("damaged-other");
     assert!(matches!(install::fetch(&other.0, &release(&[&p]), &[&p], None, &quiet), Err(Error::Input(_))));
-    assert!(matches!(install::fetch(&other.0, &release(&[&p]), &[&p], Some("file:///etc"), &quiet), Err(Error::Input(_))));
+    assert!(matches!(install::fetch(&other.0, &release(&[&p]), &[&p], Some("ftp://nowhere"), &quiet), Err(Error::Input(_))));
+    // A folder of this machine is a copy only if it has the file.
+    assert!(install::fetch(&other.0, &release(&[&p]), &[&p], Some("file:///etc"), &quiet).is_err());
 }
 
 #[test]

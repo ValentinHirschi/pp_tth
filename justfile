@@ -7,7 +7,7 @@ venv := env_var_or_default("VIRTUAL_ENV", justfile_directory() / ".venv")
 python := venv / "bin" / "python"
 
 export PATH := venv / "bin" + ":" + env_var("PATH")
-# Not needed by any term of today; keeps Symbolica's greeting out of the output of the older calls.
+# Keeps Symbolica's greeting out of the output.
 export SYMBOLICA_HIDE_BANNER := "1"
 
 # List the recipes
@@ -24,7 +24,7 @@ _environment:
     fi
     "{{ python }}" -m pip install --quiet "maturin>=1.9,<2" "numpy>=1.21"
 
-# Build the calculator, program and Python package, into the environment (the active one, else .venv); no Symbolica, 10 to 15 CPU minutes
+# Build the calculator, program and Python package, into the environment (the active one, else .venv); CPU-TIME-BUILD
 dev-install: _environment
     #!/usr/bin/env bash
     set -euo pipefail
@@ -34,6 +34,7 @@ dev-install: _environment
     echo
     echo "The program pp_tth and the Python module pp_tth are installed in {{ venv }}."
     echo "The older calls for one event (full_virtual and others) are not needed for any term of 'pp_tth terms'; 'just dev-install-one-event' adds them."
+    echo "The complete two-loop part needs data: pp_tth data status"
     if [ "${VIRTUAL_ENV:-}" != "{{ venv }}" ]; then
         echo "Activate it with: source {{ venv }}/bin/activate"
     fi
@@ -57,6 +58,7 @@ test: test-rust test-python
 # The Rust tests of the calculator and of the crates below it
 test-rust:
     cargo test --release --locked --manifest-path evaluation/Cargo.toml -p pp_tth_evaluation
+    cargo test --release --locked --manifest-path twoloop_data/Cargo.toml
     cargo test --release --locked --manifest-path oneloop_live/Cargo.toml
     cargo test --release --locked --manifest-path quark_nl1/Cargo.toml
 
@@ -76,6 +78,10 @@ test-one-event:
         "{{ python }}" -B "tests/$script.py" "{{ venv }}/bin/pp_tth_one_event" "$extension"
     done
 
-# All terms of today at the five published points and a random one, with the time per term
+# The complete two-loop part against published numbers, after `just dev-install` and `pp_tth data fetch`; about 5,000 CPU seconds, 32 GiB
+test-two-loop cases="quarks-T2,quarks-N600,gluons-N600":
+    PP_TTH_TWO_LOOP_TESTS="{{ cases }}" "{{ python }}" -B -m pytest -p no:cacheprovider -s python/tests/test_two_loop.py
+
+# All terms but the long ones at the five published points and a random one, with the time per term
 examples:
     "{{ python }}" -B example/steer.py

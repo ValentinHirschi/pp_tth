@@ -65,15 +65,16 @@ fn two_loops_with_a_light_quark_loop_are_the_stored_ones_and_scale_with_the_mass
     let x = run(&c, &r);
     let unit = (16.0 * std::f64::consts::PI.powi(2)).powi(2);
     for (t, stored) in x.terms.iter().zip([1.683649972907705299e-7, 5.988322958607478905e-7, -4.304672985699773606e-7]) {
-        assert_eq!(t.powers, (0, 0));
-        same(&t.values[0][0], stored * unit, 0.0, &t.term.name());
+        assert!(t.powers == (-4, 0) && t.values[0][..4].iter().all(|v| v.zero && v.met));
+        same(&t.values[0][4], stored * unit, 0.0, &t.term.name());
     }
     // Twice the masses: a quarter of everything at the same invariants.
     let two = Rational::from(2);
     let p = Parameters { mt: c.parameters.mt.clone() * &two, mh: c.parameters.mh.clone() * &two, ..c.parameters.clone() };
     let y = run(&Calculator { parameters: p, ..c }, &r);
     for (a, b) in x.terms.iter().zip(&y.terms) {
-        same(&b.values[0][0], a.values[0][0].value / 4.0, a.values[0][0].error, &a.term.name());
+        let (a, b, name) = (a.values[0].last().unwrap(), b.values[0].last().unwrap(), a.term.name());
+        same(b, a.value / 4.0, a.error, &name);
     }
 }
 
@@ -111,7 +112,11 @@ fn a_matrix_element_has_couplings_and_average() {
     let a = run(&calculator(5), &r);
     r.normalization = Normalization::MatrixElement;
     let b = run(&calculator(5), &r);
+    r.normalization = Normalization::Averaged;
+    let c = run(&calculator(5), &r);
     let (pi, alpha) = (std::f64::consts::PI, 0.118);
+    same(&c.terms[0].values[0][0], a.terms[0].values[0][0].value / 36.0, 0.0, "tree");
+    same(&c.terms[1].values[0][2], a.terms[1].values[0][2].value / 36.0 / (16.0 * pi * pi), 0.0, "one loop");
     let tree = (4.0 * pi * alpha).powi(2) * 173.3f64.powi(2) * 2f64.sqrt() * 1.16639e-5 / 36.0;
     same(&b.terms[0].values[0][0], a.terms[0].values[0][0].value * tree, 0.0, "tree");
     for k in 0..4 {
@@ -128,14 +133,19 @@ fn what_is_not_there_is_refused_with_its_reason() {
         x => panic!("{word}: {:?}", x.map(|_| ())),
     };
     for channel in [Channel::Gluons, Channel::Quarks] {
-        for term in ["loop2_tree", "loop2_tree_nl0", "2Re(2loop tree*)[nl^0 nh^0 N^2]"] {
-            refuse(&c, ask(channel, &["tree2", term], Scheme::Subtracted), "not there yet");
-        }
+        refuse(&c, ask(channel, &["tree2", "2Re(2loop tree*)[N^1]"], Scheme::Subtracted), if cfg!(feature = "two-loop") { "only together with" } else { "not in this build" });
     }
-    refuse(&c, ask(Channel::Quarks, &["loop2_tree_nl1"], Scheme::Bare), "only in the scheme \"subtracted\"");
-    refuse(&c, ask(Channel::Gluons, &["loop2_tree_poles"], Scheme::Subtracted), "only in the scheme \"renormalised\"");
-    refuse(&calculator(4), ask(Channel::Gluons, &["loop2_tree_poles"], Scheme::Renormalised), "n_light = 5");
-    refuse(&c, Request { mu_r: vec![exact("250").unwrap()], ..ask(Channel::Quarks, &["loop2_tree_nl1"], Scheme::Subtracted) }, "mu_r = m_t");
+    if cfg!(not(feature = "two-loop")) {
+        for channel in [Channel::Gluons, Channel::Quarks] {
+            for term in ["loop2_tree", "loop2_tree_nl0", "2Re(2loop tree*)[nl^0 nh^0 N^2]"] {
+                refuse(&c, ask(channel, &["tree2", term], Scheme::Subtracted), "not in this build");
+            }
+        }
+        refuse(&c, ask(Channel::Quarks, &["loop2_tree_nl1"], Scheme::Bare), "only in the scheme \"subtracted\"");
+        refuse(&c, ask(Channel::Gluons, &["loop2_tree_poles"], Scheme::Subtracted), "only in the scheme \"renormalised\"");
+        refuse(&calculator(4), ask(Channel::Gluons, &["loop2_tree_poles"], Scheme::Renormalised), "n_light = 5");
+        refuse(&c, Request { mu_r: vec![exact("250").unwrap()], ..ask(Channel::Quarks, &["loop2_tree_nl1"], Scheme::Subtracted) }, "mu_r = m_t");
+    }
     let heavier = Calculator { parameters: Parameters { mt: exact("172.5").unwrap(), ..Parameters::default() }, ..c };
     refuse(&heavier, ask(Channel::Quarks, &["loop2_tree_nl1"], Scheme::Subtracted), "1250/1733");
 }
@@ -178,4 +188,41 @@ fn a_stop_gives_cancelled_and_the_next_call_works() {
         assert_eq!(c.evaluate(&r, &m).map(|_| ()), Err(Error::Cancelled));
     });
     run(&c, &r);
+}
+
+/// The predicted poles against those that other calculations give for every mass.
+#[cfg(feature = "two-loop")]
+#[test]
+fn poles_of_both_ways_agree() {
+    for (channel, term) in [(Channel::Gluons, "loop2_tree_poles"), (Channel::Gluons, "loop2_tree_nl1_poles"), (Channel::Quarks, "loop2_tree_nl1_poles")] {
+        let mu = vec![exact("250").unwrap()];
+        let c = calculator(5);
+        let r = Request { mu_r: mu, ..ask(channel, &[term], Scheme::Renormalised) };
+        let direct = run(&c, &r);
+        assert_ne!(direct.terms[0].calculation, Calculation::Complete);
+        let event = c.event(&r, 0).unwrap();
+        let (predicted, report) = c.calculate(Calculation::Complete, &r, &event, &[(0, "")], &Monitor::new()).unwrap();
+        assert!(report.is_none(), "poles need no data");
+        for (a, b) in direct.terms[0].values[0].iter().zip(&predicted[0]) {
+            let b = c.value(b, 1.0);
+            assert!((a.value - b.value).abs() <= 1e-8 * a.value.abs() + 2.0 * (a.error + b.error), "{} {term}: {} and {}", channel.name(), a.value, b.value);
+        }
+    }
+    let poles = run(&calculator(5), &ask(Channel::Quarks, &["loop2_tree_poles"], Scheme::Subtracted));
+    assert!(poles.terms[0].values[0].iter().all(|v| v.zero));
+}
+
+/// Without data and without other masses there is a reason and no number.
+#[cfg(feature = "two-loop")]
+#[test]
+fn the_complete_part_says_what_is_missing() {
+    let folder = std::env::temp_dir().join(format!("pp-tth-no-data-{}", std::process::id()));
+    let settings = Settings { data: Some(folder.clone()), save: Some(folder), ..Settings::default() };
+    let c = Calculator { settings, ..calculator(5) };
+    let x = c.evaluate(&ask(Channel::Quarks, &["tree2", "loop2_tree"], Scheme::Subtracted), &Monitor::new()).unwrap();
+    assert!(x.terms[0].values[0][0].met, "the tree is there all the same");
+    assert!(matches!(&x.failures[0][..], [(1, Error::MissingData(m))] if m.contains("pp_tth data fetch --channel qqbar")), "{:?}", x.failures);
+    let heavier = Calculator { parameters: Parameters { mt: exact("172.5").unwrap(), ..Parameters::default() }, ..c };
+    let x = heavier.evaluate(&ask(Channel::Gluons, &["loop2_tree"], Scheme::Subtracted), &Monitor::new()).unwrap();
+    assert!(matches!(&x.failures[0][..], [(0, Error::Unsupported(m))] if m.contains("1250/1733")), "{:?}", x.failures);
 }

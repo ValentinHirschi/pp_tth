@@ -10,8 +10,11 @@
 
 ``pp_tth.terms()`` lists the terms and what is there for which channel and scheme. ``evaluate(..., detailed=True)`` gives errors, all
 digits and the failures point by point. Results show themselves as tables in Jupyter and marimo and have ``to_text``, ``to_json`` and
-``to_csv``. Ctrl-C and the interrupt button of a notebook stop a calculation within two seconds; the calculator stays usable.
+``to_csv``. Ctrl-C and the interrupt button of a notebook stop a calculation within two seconds, the complete two-loop part when its running parts allow it; the calculator stays usable.
 ``progress=True`` shows how far a call is.
+
+The complete two-loop part, ``"2Re(2loop tree*)"`` and its split by light (nl) and top (nh) loops, takes CPU hours per point and needs
+data: ``pp_tth.data("fetch", "--channel", "qqbar")``. Finished parts are saved, and the same call again goes on from them.
 
 The older calls for one event (``full_virtual``, ``with_digits``, ``two_loop_light_finite``, ``full_gluon_poles``,
 ``two_loop_light_poles``, ``born_and_poles``, ``FullVirtualCalculator``, ``LightQuarkCalculator``) return dicts per helicity and colour.
@@ -48,6 +51,7 @@ _CALCULATOR = [
     "UnsupportedError",
     "Values",
     "__version__",
+    "data",
     "licence_status",
     "progress",
     "results",
@@ -58,7 +62,7 @@ __all__ = []
 
 if _find("pp_tth._evaluation") is not None:
     from . import progress, results
-    from ._calculator import Calculator, terms
+    from ._calculator import Calculator, data, terms
     from ._evaluation import (
         AccuracyError,
         BudgetError,

@@ -1,4 +1,4 @@
-//! `pp_tth eval`, `pp_tth terms`, `pp_tth licence`. Everything else goes to the program for one event, which reads JSON from
+//! `pp_tth eval`, `pp_tth terms`, `pp_tth data`, `pp_tth licence`. Everything else goes to the program for one event, which reads JSON from
 //! standard input; it is a program of its own because it is built with another version of Symbolica.
 use evaluation::{command, licence};
 use std::process::{Command, ExitCode};
@@ -14,7 +14,7 @@ fn main() -> ExitCode {
             print!("{}", command::HELP);
             ExitCode::SUCCESS
         }
-        Some("eval" | "terms") => ExitCode::from(command::run(&arguments)),
+        Some("eval" | "terms" | "data") => ExitCode::from(command::run(&arguments)),
         Some("licence") => {
             println!("{}", licence::status().summary);
             ExitCode::SUCCESS

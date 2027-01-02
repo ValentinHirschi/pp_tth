@@ -6,13 +6,14 @@
 //! for signals, so that Ctrl-C and the interrupt button of a notebook stop the work, and feeds the progress display.
 use evaluation::{
     Availability, Calculator as Core, Channel, Error, Evaluation, Monitor, Normalization, Number, Parameters as Inputs, Points, Rational,
-    Request, Scheme, Snapshot, Term, exact, nearest, shortest, terms::ALL,
+    Request, Scheme, Settings, Snapshot, Term, exact, nearest, shortest, terms::{ALL, long}, two_loop::Field,
 };
 use pyo3::create_exception;
 use pyo3::exceptions::{PyException, PyKeyboardInterrupt, PyRuntimeError, PyTypeError, PyUserWarning, PyValueError};
 use pyo3::prelude::*;
 use pyo3::sync::PyOnceLock;
 use pyo3::types::{PyBool, PyBytes, PyDict, PyFloat, PyList, PyString, PyTuple, PyType};
+use std::path::PathBuf;
 use std::time::Duration;
 
 create_exception!(pp_tth, PpTthError, PyException, "A calculation of pp_tth failed. Base of the exceptions below; KinematicsError is a ValueError as in pp_hj.");
@@ -36,7 +37,7 @@ fn licence_error(py: Python<'_>) -> PyResult<&Bound<'_, PyType>> {
         .get_or_try_init(py, || {
             let bases = PyTuple::new(py, [py.get_type::<UnsupportedError>().into_any(), py.get_type::<PyRuntimeError>().into_any()])?;
             let space = PyDict::new(py);
-            space.set_item("__doc__", "Symbolica's licence does not allow the work. No term that is there today needs a licence.")?;
+            space.set_item("__doc__", "Symbolica's licence does not allow the work; see licence_status().")?;
             space.set_item("__module__", "pp_tth")?;
             Ok(py.import("builtins")?.getattr("type")?.call1(("LicenceError", bases, space))?.cast_into::<PyType>()?.unbind())
         })
@@ -231,7 +232,8 @@ impl<'py> Report<'py> {
         d.set_item("calculations_total", s.total)?;
         d.set_item("cancelled", s.cancelled)?;
         d.set_item("elapsed", s.elapsed)?;
-        d.set_item("fraction", (s.total > 0).then(|| s.done as f64 / s.total as f64))?;
+        d.set_item("left", s.left)?;
+        d.set_item("fraction", s.fraction())?;
         display.call1((d,)).map(|_| ())
     }
 }
@@ -292,15 +294,28 @@ struct Calculator {
 #[pymethods]
 impl Calculator {
     #[new]
-    #[pyo3(signature = (parameters=None, *, precision=1e-5, threads=1, progress=None))]
-    fn new(py: Python<'_>, parameters: Option<&Bound<'_, Parameters>>, precision: f64, threads: usize, progress: Option<Py<PyAny>>) -> PyResult<Self> {
+    #[pyo3(signature = (parameters=None, *, precision=1e-5, threads=1, memory=32.0, save=None, data=None, start=None, second_start=false, progress=None))]
+    #[allow(clippy::too_many_arguments)]
+    fn new(
+        py: Python<'_>,
+        parameters: Option<&Bound<'_, Parameters>>,
+        precision: f64,
+        threads: usize,
+        memory: f64,
+        save: Option<PathBuf>,
+        data: Option<PathBuf>,
+        start: Option<String>,
+        second_start: bool,
+        progress: Option<Py<PyAny>>,
+    ) -> PyResult<Self> {
         let parameters = parameters.map_or_else(Inputs::default, |p| p.get().0.clone());
         // A wrong `progress` is refused here and not in the first call.
         if let Some(x) = &progress {
             let x = x.bind(py);
             if !(x.is_none() || x.is_callable() || x.is_instance_of::<PyBool>()) { Report::of(py, Some(x), String::new())?; }
         }
-        Ok(Self { core: Core::new(parameters, precision, threads).map_err(|e| raise(py, e))?, progress })
+        let core = Core::new(parameters, precision, threads).map_err(|e| raise(py, e))?;
+        Ok(Self { core: Core { settings: Settings { data, save, memory, start, second_start }, ..core }, progress })
     }
     #[getter]
     fn parameters(&self) -> Parameters { Parameters(self.core.parameters.clone()) }
@@ -309,6 +324,9 @@ impl Calculator {
     fn precision(&self) -> f64 { self.core.precision }
     #[getter]
     fn threads(&self) -> usize { self.core.threads }
+    /// GiB that the parts of the complete two-loop part running side by side may need together.
+    #[getter]
+    fn memory(&self) -> f64 { self.core.settings.memory }
     fn __repr__(&self) -> String {
         format!("Calculator({}, precision={:e}, threads={})", Parameters(self.core.parameters.clone()).__repr__(), self.core.precision, self.core.threads)
     }
@@ -361,7 +379,7 @@ impl Calculator {
         let result = waiting(py, &report, &monitor, || self.core.evaluate(&request, &monitor))?;
         if !detailed {
             if let Some(e) = result.first_failure() { return Err(raise(py, e)); }
-            if let Some(text) = result.shortfall(self.core.precision) {
+            for text in result.warnings().into_iter().chain(result.shortfall(self.core.precision)) {
                 let text = std::ffi::CString::new(text).unwrap_or_default();
                 PyErr::warn(py, py.get_type::<PrecisionWarning>().as_any(), &text, 2)?;
             }
@@ -393,6 +411,22 @@ fn data<'py>(py: Python<'py>, names: &[String], x: &Evaluation) -> PyResult<Boun
     let out = PyDict::new(py);
     for (name, d) in [("values", values), ("errors", errors), ("met", met), ("zero", zero), ("digits", digits)] { out.set_item(name, d)?; }
     out.set_item("failures", failures)?;
+    let reports = PyList::empty(py);
+    for r in &x.reports {
+        let Some(r) = r else { reports.append(py.None())?; continue };
+        let d = PyDict::new(py);
+        for (name, v) in r.fields() {
+            match v {
+                Field::Number(x) if x.fract() == 0.0 && !name.ends_with("seconds") => d.set_item(name, x as u64)?,
+                Field::Number(x) => d.set_item(name, x)?,
+                Field::Flag(x) => d.set_item(name, x)?,
+                Field::Text(x) => d.set_item(name, x)?,
+                Field::List(x) => d.set_item(name, x)?,
+            }
+        }
+        reports.append(d)?;
+    }
+    out.set_item("two_loop", reports)?;
     Ok(out)
 }
 
@@ -435,7 +469,7 @@ fn _terms(py: Python<'_>) -> PyResult<Bound<'_, PyList>> {
             let there = Scheme::ALL.iter().filter(|s| match evaluation::availability(&x.term, channel, **s) {
                 Availability::There => true,
                 Availability::OtherScheme(_) => false,
-                Availability::NotThereYet(why) => { reason.get_or_insert(why); false }
+                Availability::NotThere(why) => { reason.get_or_insert(why); false }
             });
             schemes.set_item(channel.name(), there.map(|s| s.name()).collect::<Vec<_>>())?;
         }
@@ -446,6 +480,7 @@ fn _terms(py: Python<'_>) -> PyResult<Bound<'_, PyList>> {
         d.set_item("powers", (a..=b).collect::<Vec<_>>())?;
         d.set_item("schemes", schemes)?;
         d.set_item("reason", reason)?;
+        d.set_item("long", [Channel::Gluons, Channel::Quarks].iter().filter(|c| long(&x.term, **c)).map(|c| c.name()).collect::<Vec<_>>())?;
         list.append(d)?;
     }
     Ok(list)
@@ -457,7 +492,13 @@ fn term_name(py: Python<'_>, term: &str) -> PyResult<String> {
     Term::parse(term).map(|t| t.name()).map_err(|e| raise(py, e))
 }
 
-/// What needs a licence of Symbolica: {"needed", "key_set", "summary"}. No term that is there today does.
+/// The command `pp_tth data ...`: _data(["status"]). Returns its exit code.
+#[pyfunction]
+fn _data(py: Python<'_>, arguments: Vec<String>) -> u8 {
+    py.detach(|| evaluation::command::data(&arguments))
+}
+
+/// What needs a licence of Symbolica: {"needed", "key_set", "summary"}.
 #[pyfunction]
 fn licence_status(py: Python<'_>) -> PyResult<Bound<'_, PyDict>> {
     let s = evaluation::licence::status();
@@ -483,6 +524,7 @@ fn _evaluation(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add("MissingDataError", py.get_type::<MissingDataError>())?;
     m.add("PrecisionWarning", py.get_type::<PrecisionWarning>())?;
     m.add_function(wrap_pyfunction!(_terms, m)?)?;
+    m.add_function(wrap_pyfunction!(_data, m)?)?;
     m.add_function(wrap_pyfunction!(term_name, m)?)?;
     m.add_function(wrap_pyfunction!(licence_status, m)?)
 }

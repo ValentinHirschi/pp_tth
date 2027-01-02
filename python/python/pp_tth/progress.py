@@ -4,7 +4,8 @@
 line on a terminal, a bar in marimo, a line in Jupyter) or a callable. The callable gets the state about ten times a second, a dict:
 ``title``, ``status`` (``"running"``, ``"cancelling"`` after an interrupt, then once ``"done"``, ``"failed"`` or ``"cancelled"``),
 ``finished``, ``detail`` (the calculation begun last), ``points_total``, ``calculations_done`` and ``calculations_total`` (one for each point
-and kind of term), ``fraction`` (None at the beginning) and ``elapsed`` in seconds. An exception of the callable stops the call like Ctrl-C.
+and kind of term), ``fraction`` (None at the beginning), ``elapsed`` in seconds and ``left``, the forecast of the seconds left in the
+complete two-loop part (None before there is one). An exception of the callable stops the call like Ctrl-C.
 
 >>> log = pp_tth.progress.Recorder()                                                     # doctest: +SKIP
 >>> calc.evaluate(points, channel="gg", terms="2Re(1loop tree*)", progress=log)          # doctest: +SKIP
@@ -23,7 +24,9 @@ DELAY = 0.4
 
 
 def eta(state: dict) -> float | None:
-    """Seconds left, from the share of the calculations done; None if unknown."""
+    """Seconds left: the forecast of a long calculation, else from the share of the calculations done; None if unknown."""
+    if state.get("left") is not None:
+        return state["left"]
     fraction, elapsed = state.get("fraction"), state.get("elapsed", 0.0)
     if fraction is None or not 0.02 < fraction < 1.0 or elapsed < 1.0:
         return None
@@ -119,7 +122,7 @@ class MarimoDisplay:
             if state.get("elapsed", 0.0) < self.delay:
                 return
             self._context = mo.status.progress_bar(
-                total=max(1, state.get("calculations_total", 0)),
+                total=1000,
                 title=self.title,
                 subtitle=describe(state),
                 show_rate=False,
@@ -127,7 +130,7 @@ class MarimoDisplay:
                 remove_on_exit=True,
             )
             self._bar = self._context.__enter__()
-        done = state.get("calculations_done", 0)
+        done = max(self._shown, int(1000 * (state.get("fraction") or 0.0)))
         step, self._shown = done - self._shown, done
         self._bar.update(increment=step, subtitle=describe(state))
 

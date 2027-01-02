@@ -41,7 +41,8 @@ def test_the_numbers_are_those_of_the_calls_for_one_event():
 def test_the_light_quark_term_is_the_stored_one():
     name = "2Re(2loop tree*)[nl^1]"
     out = pp_tth.Calculator(precision=1e-7).evaluate(invariants=STORED, channel="qq~", terms=name, scheme="subtracted")
-    assert out[name][0, 0] == pytest.approx(1.683649972907705299e-7 * (16 * np.pi**2) ** 2, rel=1e-7)
+    assert out.powers[name] == [-4, -3, -2, -1, 0] and not out[name][0, :4].any()
+    assert out[name][0, 4] == pytest.approx(1.683649972907705299e-7 * (16 * np.pi**2) ** 2, rel=1e-7)
 
 
 def test_the_light_quark_terms_are_those_of_the_published_results():
@@ -105,9 +106,7 @@ def test_exceptions():
 
     refused(pp_tth.KinematicsError, "point 0 of 1", invariants=["5", *T2[1:]])
     assert issubclass(pp_tth.KinematicsError, ValueError) and issubclass(pp_tth.LicenceError, RuntimeError)
-    for term in ("loop2_tree", "2Re(2loop tree*)[nl^0 nh^0 N^2]"):
-        refused(pp_tth.UnsupportedError, "not there yet", terms=term)
-    refused(pp_tth.UnsupportedError, "only in the scheme", terms="loop2_tree_poles", scheme="bare")
+    refused(pp_tth.UnsupportedError, "only together with", terms="2Re(2loop tree*)[N^1]")
     refused(ValueError, "unknown term", terms="tree")
     refused(ValueError, "unknown channel", channel="qg")
     refused(ValueError, "unknown scheme", scheme="x")
@@ -148,4 +147,16 @@ def test_parameters():
 
 def test_licence_status():
     status = pp_tth.licence_status()
-    assert status["needed"] is False and "No term" in status["summary"]
+    assert status["needed"] is True and "complete two-loop part" in status["summary"]
+
+
+def test_the_complete_two_loop_part_says_which_data_it_needs(tmp_path):
+    empty = pp_tth.Calculator(data=tmp_path / "none", save=tmp_path / "save", memory=8)
+    with pytest.raises(pp_tth.MissingDataError, match="pp_tth data fetch --channel qqbar"):
+        empty.evaluate(invariants=N600, channel="qq~", terms="2Re(2loop tree*)", scheme="subtracted")
+    # Another mass is refused before the data are looked for.
+    other = pp_tth.Calculator(pp_tth.Parameters(mt="172.5"), data=tmp_path / "none")
+    with pytest.raises(pp_tth.UnsupportedError, match="1250/1733"):
+        other.evaluate(invariants=N600, channel="qq~", terms="2Re(2loop tree*)", scheme="subtracted")
+    with pytest.raises(pp_tth.MissingDataError):
+        pp_tth.data("install", str(tmp_path / "no.tar"))

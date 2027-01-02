@@ -52,7 +52,7 @@ fn rows(channel: Channel, evaluations: &[Evaluation]) -> Result<BTreeMap<(u8, u8
     }))
 }
 
-fn lower_orders(channel: Channel, event: &Event) -> Result<LowerOrders> {
+pub(crate) fn lower_orders(channel: Channel, event: &Event) -> Result<LowerOrders> {
     let text = event.invariants.clone().map(|x| x.to_string());
     let invariants = [0, 1, 2, 3, 4].map(|i| text[i].as_str());
     let other = match channel {
@@ -62,21 +62,25 @@ fn lower_orders(channel: Channel, event: &Event) -> Result<LowerOrders> {
     LowerOrders::new(other, invariants, &higgs_mass_squared().to_string(), &event.top_mass.to_string()).map_err(failed)
 }
 
-fn failed(error: twoloop_scheme::Error) -> Error {
+pub(crate) fn failed(error: twoloop_scheme::Error) -> Error {
     Error::Internal(format!("twoloop_scheme: {error}"))
+}
+
+/// The bare sums as `twoloop_scheme` takes them.
+pub(crate) fn interference(channel: Channel, evaluations: &[Evaluation]) -> Result<Interference> {
+    let value = |s: &Series, k: usize| Value { re: s.values[k].real().to_f64(), im: s.values[k].imag().to_f64(), error: s.errors[k] + 4.0 * f64::EPSILON * s.values[k].real().to_f64().hypot(s.values[k].imag().to_f64()) };
+    let sums = rows(channel, evaluations)?;
+    Ok(Interference(sums.iter().map(|(&(n_l, n_h, power_of_n, born_order), s)| {
+        (Row { n_l, n_h, power_of_n, born_order }, std::array::from_fn(|k| value(s, k)))
+    }).collect()))
 }
 
 /// The finite remainder of the sums at the scale of the top mass: all counterterms added, the
 /// infrared poles subtracted at amplitude level, as `twoloop_scheme` describes it. Only powers
 /// of `n_l` and `n_h` that have lines are converted, and only complete sums give a remainder.
 pub fn finite(channel: Channel, event: &Event, evaluations: &[Evaluation]) -> Result<Interference> {
-    let value = |s: &Series, k: usize| Value { re: s.values[k].real().to_f64(), im: s.values[k].imag().to_f64(), error: s.errors[k] + 4.0 * f64::EPSILON * s.values[k].real().to_f64().hypot(s.values[k].imag().to_f64()) };
-    let sums = rows(channel, evaluations)?;
-    let bare = sums.iter().map(|(&(n_l, n_h, power_of_n, born_order), s)| {
-        (Row { n_l, n_h, power_of_n, born_order }, std::array::from_fn(|k| value(s, k)))
-    });
     let top = event.top_mass.to_f64();
-    lower_orders(channel, event)?.convert(&Interference(bare.collect()), (Form::Bare, top), (Form::Subtracted, top)).map_err(failed)
+    lower_orders(channel, event)?.convert(&interference(channel, evaluations)?, (Form::Bare, top), (Form::Subtracted, top)).map_err(failed)
 }
 
 /// Compares the two-loop lines of `channel` with the prediction, for those powers of `n_l` and

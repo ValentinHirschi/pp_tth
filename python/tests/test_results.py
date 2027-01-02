@@ -62,11 +62,10 @@ def test_context_and_pickle():
 def test_the_list_of_terms():
     everything = pp_tth.terms()
     assert len(everything) == 16 and everything["tree2"]["name"] == "|tree|^2" == everything["|tree|^2"]["name"]
-    missing = [t for t in everything if not any(t["schemes"].values())]
-    assert "2Re(2loop tree*)" in [t["name"] for t in missing] and all("not there yet" in t["reason"] for t in missing)
+    assert all(t["schemes"] == {"gg": ["bare", "renormalised", "subtracted"], "qq~": ["bare", "renormalised", "subtracted"]} and t["reason"] is None for t in everything)
     for row in everything:
         assert pp_tth.term_name(row["id"]) == row["name"] and row["powers"] == list(range(row["powers"][0], row["powers"][-1] + 1))
-    assert "2Re(2loop tree*)[poles]" in pp_tth.terms("gg").names and "2Re(2loop tree*)[poles]" not in pp_tth.terms("qq~").names
+    assert pp_tth.terms("gg", "bare").names == everything.names
     assert "2Re(2loop tree*)[nl^1]" in pp_tth.terms("u u~ > t t~ h", "hard").names
     assert len(json.loads(everything.to_json())) == len(rows(everything.to_csv())) == 16
 

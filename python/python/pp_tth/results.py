@@ -1,8 +1,10 @@
 """What the calls return: dicts of numpy arrays that know their context and show themselves as tables.
 
 ``Values`` (``evaluate(...)``) is ``{term: array of the shape (points, powers of eps)}``. ``Evaluation`` (``evaluate(..., detailed=True)``)
-has such dicts under ``values``, ``errors``, ``met`` and ``zero``, the numbers with all digits as text under ``digits``, and under ``failures`` for
-each point None or ``{term: message}``. ``Terms`` is the list of ``pp_tth.terms()``. All have ``to_text``, ``to_json`` and ``to_csv``; the
+has such dicts under ``values``, ``errors``, ``met`` and ``zero``, the numbers with all digits as text under ``digits``, under ``failures`` for
+each point None or ``{term: message}``, and under ``two_loop`` for each point None or a dict with what the complete two-loop part says:
+``start``, ``guarded`` and ``way``, ``not_met``, ``poles_compared``, ``cpu_seconds``, ``elapsed_seconds``, ``peak_gib``, ``threads``, ``charts``,
+``ways`` and ``ways_saved``, and ``save``, the folder of the finished parts. ``Terms`` is the list of ``pp_tth.terms()``. All have ``to_text``, ``to_json`` and ``to_csv``; the
 last two return the text and write it to a file if a path is given.
 """
 
@@ -134,6 +136,8 @@ class _Result(_Table, dict):
     def _note(self) -> str:
         if self.normalization == "coefficient":
             return "Coefficients of g_s^4 (m_t/v)^2 (alpha_s/(4 pi))^loops, summed over spins and colours, in GeV^-2."
+        if self.normalization == "averaged":
+            return "Coefficients of g_s^(4 + 2 loops) (m_t/v)^2, averaged over the spins and colours of the beams, in GeV^-2."
         return "With couplings, averaged over the spins and colours of the beams, in GeV^-2; no flux factor."
 
     def _context(self) -> dict:
@@ -176,7 +180,7 @@ class Values(_Result):
 
 
 class Evaluation(_Result):
-    """``values``, ``errors``, ``met``, ``zero``, ``digits`` (each ``{term: (points, powers of eps)}``) and ``failures`` per point."""
+    """``values``, ``errors``, ``met``, ``zero``, ``digits`` (each ``{term: (points, powers of eps)}``), ``failures`` and ``two_loop`` per point."""
 
     def _values(self) -> dict:
         return self["values"]
@@ -185,6 +189,19 @@ class Evaluation(_Result):
     def all_met(self) -> bool:
         """Whether every coefficient was calculated and is within the precision asked for."""
         return not any(self["failures"]) and all(bool(np.all(m)) for m in self["met"].values())
+
+    def _report(self, i: int) -> list[str]:
+        """Lines about the complete two-loop part at a point."""
+        r = self["two_loop"][i]
+        if r is None:
+            return []
+        return [
+            f"complete two-loop part: {r['charts']} charts, start {', '.join(r['start']) or 'none'}; {r['way']}",
+            f"{r['poles_compared']} poles agree with those predicted from one loop",
+            f"{r['cpu_seconds']:.0f} CPU s, {r['elapsed_seconds']:.0f} s on {r['threads']} threads, {r['peak_gib']:.1f} GiB; "
+            f"{r['ways_saved']} of {r['ways']} ways were saved already, all parts are in {r['save']}",
+            *(f"not met: {m}" for m in r["not_met"]),
+        ]
 
     def _state(self, i: int, term: str, k: int) -> str:
         if term in (self["failures"][i] or {}):
@@ -217,6 +234,7 @@ class Evaluation(_Result):
                     state = self._state(i, term, k)
                     note = {"met": "", "zero": "  zero by theory"}.get(state, f"  {state}")
                     lines.append(f"    eps^{p:<+3d} {self['values'][term][i, k]: .15e} +- {self['errors'][term][i, k]:.1e}{note}")
+            lines += [f"  {line}" for line in self._report(i)]
         return "\n".join(lines)
 
     def _body(self) -> str:
@@ -243,6 +261,9 @@ class Evaluation(_Result):
                     cells += H.td(f'{H.sci(value, H.digits_for(value, error))}{mark}<span class="e">{note}</span>')
                 first = H.td(str(i), "m") + H.td(f"{self.sqrt_s[i]:.6g}") if j == 0 else H.td("") + H.td("")
                 rows.append(f"<tr>{first}{H.td(H.esc(term), 'l')}{cells}</tr>")
+            if self._report(i):
+                text = "<br>".join(H.esc(line) for line in self._report(i))
+                rows.append(f"<tr>{H.td('')}{H.td('')}{H.td(text, 'wrap', span=1 + len(columns))}</tr>")
         head = [H.th("#"), H.th("√s [GeV]"), H.th("term", "l"), *(H.th(H.eps(p)) for p in columns)]
         return (
             H.header(H.esc(self.meta["process"]), f"{H.esc(self._subtitle())} · precision {H.sci(self.meta['precision'], 1)}", badge)
@@ -270,22 +291,26 @@ class Terms(_Table, list):
     @staticmethod
     def _state(row: dict) -> str:
         there = "; ".join(f"{c}: {', '.join(s)}" for c, s in row["schemes"].items() if s)
-        return there or "not there yet"
+        return there or "not in this build"
+
+    @staticmethod
+    def _text(row: dict) -> str:
+        return row["text"] + (f"; long for {' and '.join(row['long'])}: CPU hours per point, and data" if row["long"] else "")
 
     def to_json(self, path=None) -> str:
         return _write(json.dumps(list(self), indent=1) + "\n", path)
 
     def to_csv(self, path=None) -> str:
-        return _write(_csv(["id", "name", "state", "text"], ([r["id"], r["name"], self._state(r), r["text"]] for r in self)), path)
+        return _write(_csv(["id", "name", "state", "long", "text"], ([r["id"], r["name"], self._state(r), " ".join(r["long"]), r["text"]] for r in self)), path)
 
     def to_text(self) -> str:
         width = max((len(r["name"]) for r in self), default=0)
         short = max((len(r["id"]) for r in self), default=0)
-        return "\n".join(f"{r['name']:<{width}}  {r['id']:<{short}}  {self._state(r)}\n{'':<{width}}  {r['text']}" for r in self)
+        return "\n".join(f"{r['name']:<{width}}  {r['id']:<{short}}  {self._state(r)}\n{'':<{width}}  {self._text(r)}" for r in self)
 
     def _body(self) -> str:
         rows = []
         for r in self:
-            state = H.esc(self._state(r)) if any(r["schemes"].values()) else H.badge("n", "not there yet")
-            rows.append(f"<tr>{H.td(H.esc(r['name']), 'l')}{H.td(H.esc(r['id']), 'l m')}{H.td(state, 'l')}{H.td(H.esc(r['text']), 'wrap')}</tr>")
+            state = H.esc(self._state(r)) if any(r["schemes"].values()) else H.badge("n", "not in this build")
+            rows.append(f"<tr>{H.td(H.esc(r['name']), 'l')}{H.td(H.esc(r['id']), 'l m')}{H.td(state, 'l')}{H.td(H.esc(self._text(r)), 'wrap')}</tr>")
         return H.header("pp_tth · terms") + H.table([H.th("term", "l"), H.th("identifier", "l"), H.th("schemes per channel", "l"), H.th("what it is", "l")], rows)

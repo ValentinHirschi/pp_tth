@@ -1,8 +1,10 @@
-//! `pp_tth eval` and `pp_tth terms`. The program is in `bin/pp_tth_eval.rs`.
-use super::{Availability, Calculator, Channel, Error, Evaluation, Monitor, Normalization, Number, Parameters, Points, Request, Result, Scheme, Term, availability, exact, shortest, terms::ALL};
+//! `pp_tth eval`, `pp_tth terms` and `pp_tth data`. The program is in `bin/pp_tth_eval.rs`.
+use super::{Availability, Calculator, Channel, Error, Evaluation, Monitor, Normalization, Number, Parameters, Points, Request, Report, Result, Scheme, Settings, Term, availability, exact, shortest, terms::{ALL, long}};
+use crate::two_loop::Field;
 use oneloop_live::json::Json;
 use std::fmt::Write as _;
 use std::io::Read as _;
+use std::time::{Duration, Instant};
 
 pub const HELP: &str = "\
 pp_tth eval [FILE] --channel CHANNEL --term TERM [options]
@@ -18,11 +20,19 @@ pp_tth eval [FILE] --channel CHANNEL --term TERM [options]
     --threads N            (default 1)
     --mt GEV --mh GEV --alpha-s X --gf X --n-light N
     --normalization NAME   coefficient (default): coefficient of g_s^4 (m_t/v)^2 (alpha_s/(4 pi))^loops, summed over spins and colours;
+                           averaged: coefficient of g_s^(4 + 2 loops) (m_t/v)^2, averaged over the beams;
                            matrix-element: with these couplings, averaged over the beams
+  For the complete two-loop part, which takes CPU hours per point and uses all threads on one point after the other:
+    --memory GIB           what the parts running side by side may need together (default 32)
+    --save FOLDER          for finished parts; the same call again takes them (default ~/.cache/pp_tth). Ctrl-C loses no finished part
+    --data FOLDER          of the data (default $PP_TTH_DATA_DIR, else ~/.local/share/pp_tth)
+    --start NAME           the stored event to start from (default: the nearest for each part)
+    --second-start         carry the integrals over a second way too and compare; twice the time
     --csv | --json         instead of a table
     --output FILE          write there instead of standard output
 pp_tth terms [--csv]       the terms, and what is there for which channel and scheme
-pp_tth licence             what needs a licence of Symbolica: no term of today
+pp_tth data status | fetch [--channel gg|qqbar] | ...   the data of the complete two-loop part; see pp_tth data --help
+pp_tth licence             what needs a licence of Symbolica
 pp_tth                     without a subcommand: the program for one event, JSON on standard input (see README.md)
 Exit code: 0; 1 if a point failed or the request is refused; 2 for a wrong command line; 4 if a number misses the precision.
 ";
@@ -32,7 +42,8 @@ pub fn run(arguments: &[String]) -> u8 {
     let result = match arguments.first().map(String::as_str) {
         Some("terms") => terms(&arguments[1..]),
         Some("eval") => eval(&arguments[1..]),
-        _ => Err((2, "eval or terms expected".into())),
+        Some("data") => return data(&arguments[1..]),
+        _ => Err((2, "eval, terms or data expected".into())),
     };
     match result {
         Ok((text, output, code)) => match output {
@@ -51,21 +62,34 @@ pub fn run(arguments: &[String]) -> u8 {
     }
 }
 
+/// `pp_tth data ...`
+pub fn data(arguments: &[String]) -> u8 {
+    match twoloop_data::cli::run(arguments.iter().cloned()) {
+        Ok(good) => !good as u8,
+        Err(e) => { eprintln!("pp_tth: {e}"); 1 }
+    }
+}
+
 /// Text, where to write it, and the exit code; or an exit code and a reason.
 type Done = std::result::Result<(String, Option<String>, u8), (u8, String)>;
 
 fn terms(arguments: &[String]) -> Done {
     let csv = match arguments { [] => false, [x] if x == "--csv" => true, _ => return Err((2, "pp_tth terms takes only --csv".into())) };
-    let mut out = if csv { "id,name,state,text\n".to_string() } else { String::new() };
+    let mut out = if csv { "id,name,state,long,text\n".to_string() } else { String::new() };
     for x in &ALL {
         let there: Vec<String> = [Channel::Gluons, Channel::Quarks].iter().filter_map(|c| {
             let s: Vec<_> = Scheme::ALL.iter().filter(|s| availability(&x.term, *c, **s) == Availability::There).map(|s| s.name()).collect();
             (!s.is_empty()).then(|| format!("{}: {}", c.name(), s.join(", ")))
         }).collect();
-        let state = if there.is_empty() { "not there yet".to_string() } else { there.join("; ") };
-        let _ = if csv { writeln!(out, "{},{},{},{}", x.id, field(&x.term.name()), field(&state), field(x.text)) }
-            else { writeln!(out, "{:<30}  {:<20}  {state}\n{:<30}  {}", x.term.name(), x.id, "", x.text) };
+        let state = if there.is_empty() { "not in this build".to_string() } else { there.join("; ") };
+        let long: Vec<&str> = [Channel::Gluons, Channel::Quarks].iter().filter(|c| long(&x.term, **c)).map(|c| c.name()).collect();
+        let _ = if csv { writeln!(out, "{},{},{},{},{}", x.id, field(&x.term.name()), field(&state), long.join(" "), field(x.text)) }
+            else {
+                let note = if long.is_empty() { String::new() } else { format!("; long for {}", long.join(" and ")) };
+                writeln!(out, "{:<30}  {:<20}  {state}\n{:<30}  {}{note}", x.term.name(), x.id, "", x.text)
+            };
     }
+    if !csv { out += "\nlong: needs the complete two-loop part, CPU hours per point and its data (pp_tth data fetch)\n"; }
     Ok((out, None, 0))
 }
 
@@ -79,6 +103,7 @@ enum Format { Text, Csv, Json }
 fn eval(arguments: &[String]) -> Done {
     let usage = |m: String| (2, format!("{m}; see pp_tth --help"));
     let (mut p, mut precision, mut threads) = (Parameters::default(), 1e-5, 1);
+    let mut settings = Settings::default();
     let (mut file, mut output, mut channel, mut format) = (None, None, None, Format::Text);
     let (mut names, mut given, mut scheme, mut mu_r, mut normalization) = (vec![], vec![], Scheme::Renormalised, vec![], Normalization::default());
     let mut rest = arguments.iter();
@@ -102,6 +127,11 @@ fn eval(arguments: &[String]) -> Done {
             "--threads" => threads = value()?.parse().map_err(|_| usage("--threads: a whole number expected".into()))?,
             "--precision" => precision = value()?.parse().map_err(|_| usage("--precision: a number expected".into()))?,
             "--invariants" => given.push(value()?),
+            "--memory" => settings.memory = value()?.parse().map_err(|_| usage("--memory: a number of GiB expected".into()))?,
+            "--save" => settings.save = Some(value()?.into()),
+            "--data" => settings.data = Some(value()?.into()),
+            "--start" => settings.start = Some(value()?),
+            "--second-start" if attached.is_none() => settings.second_start = true,
             "--output" => output = Some(value()?),
             "--csv" if attached.is_none() => format = Format::Csv,
             "--json" if attached.is_none() => format = Format::Json,
@@ -126,8 +156,9 @@ fn eval(arguments: &[String]) -> Done {
     };
     let terms = names.iter().map(|t| Term::parse(t)).collect::<Result<Vec<_>>>().map_err(|e| usage(e.message().to_string()))?;
     let request = Request { points, channel, terms, scheme, mu_r, normalization };
-    let calculator = Calculator::new(p, precision, threads).map_err(|e| usage(e.message().to_string()))?;
-    let x = calculator.evaluate(&request, &Monitor::new()).map_err(refused)?;
+    let calculator = Calculator { settings, ..Calculator::new(p, precision, threads).map_err(|e| usage(e.message().to_string()))? };
+    let x = watched(&calculator, &request).map_err(refused)?;
+    for m in x.warnings() { eprintln!("pp_tth: {m}"); }
     let text = match format { Format::Text => table(&request, &calculator, &x), Format::Csv => csv(&x), Format::Json => json(&request, &calculator, &x) };
     let failed = x.failures.iter().any(|f| !f.is_empty());
     for (i, f) in x.failures.iter().enumerate() {
@@ -135,6 +166,31 @@ fn eval(arguments: &[String]) -> Done {
     }
     if let (false, Some(m)) = (failed, x.shortfall(precision)) { eprintln!("pp_tth: {m}"); return Ok((text, output, 4)); }
     Ok((text, output, failed as u8))
+}
+
+/// With a line on standard error after ten seconds and then every minute.
+fn watched(calculator: &Calculator, request: &Request) -> Result<Evaluation> {
+    let monitor = Monitor::new();
+    std::thread::scope(|scope| {
+        let caller = std::thread::current();
+        let work = scope.spawn(|| { let x = calculator.evaluate(request, &monitor); caller.unpark(); x });
+        let mut next = Instant::now() + Duration::from_secs(10);
+        while !work.is_finished() {
+            std::thread::park_timeout(next.saturating_duration_since(Instant::now()).max(Duration::from_millis(1)));
+            if Instant::now() >= next && !work.is_finished() {
+                next += Duration::from_secs(60);
+                let s = monitor.snapshot();
+                let left = s.left.map_or_else(String::new, |x| format!(", about {} left", duration(x)));
+                eprintln!("pp_tth: {} since the start, {}{left}", duration(s.elapsed), s.detail);
+            }
+        }
+        work.join().unwrap_or_else(|_| Err(Error::Internal("the calculation ended without a result".into())))
+    })
+}
+
+fn duration(seconds: f64) -> String {
+    let s = seconds.round() as u64;
+    match s { 0..60 => format!("{s} s"), 60..3600 => format!("{} min {:02} s", s / 60, s % 60), _ => format!("{} h {:02} min", s / 3600, s % 3600 / 60) }
 }
 
 /// JSON or lines of numbers.
@@ -208,6 +264,7 @@ fn table(r: &Request, c: &Calculator, x: &Evaluation) -> String {
     let mut out = format!("{}, {}, precision {:.0e}, {:.2} s\n", r.channel.process(), r.scheme.name(), c.precision, x.seconds);
     out += match r.normalization {
         Normalization::Coefficient => "Coefficients of g_s^4 (m_t/v)^2 (alpha_s/(4 pi))^loops, summed over spins and colours, in GeV^-2.\n",
+        Normalization::Averaged => "Coefficients of g_s^(4 + 2 loops) (m_t/v)^2, averaged over the spins and colours of the beams, in GeV^-2.\n",
         Normalization::MatrixElement => "With couplings, averaged over the spins and colours of the beams, in GeV^-2; no flux factor.\n",
     };
     for i in 0..x.failures.len() {
@@ -220,7 +277,17 @@ fn table(r: &Request, c: &Calculator, x: &Evaluation) -> String {
                 let _ = writeln!(out, "    eps^{:<+3} {: >24} +- {:.1e}{note}", t.powers.0 + o as i32, format!("{:.15e}", v.value), v.error);
             }
         }
+        if let Some(r) = &x.reports[i] { out += &report(r); }
     }
+    out
+}
+
+/// What the complete two-loop part says about its calculation.
+fn report(r: &Report) -> String {
+    let mut out = format!("  complete two-loop part: {} charts, start {}; {}\n", r.charts, if r.start.is_empty() { "none".into() } else { r.start.join(", ") }, r.way);
+    let _ = writeln!(out, "    {} poles agree with those predicted from one loop", r.poles_compared);
+    let _ = writeln!(out, "    {:.0} CPU s, {} on {} threads, {:.1} GiB; {} of {} ways were saved already, all parts are in {}", r.cpu_seconds, duration(r.elapsed_seconds), r.threads, r.peak_gib, r.ways_saved, r.ways, r.save);
+    for m in &r.not_met { let _ = writeln!(out, "    not met: {m}"); }
     out
 }
 
@@ -240,6 +307,12 @@ fn json(r: &Request, c: &Calculator, x: &Evaluation) -> String {
             ("seconds", number(t.seconds)),
         ])
     });
+    let reports = x.reports.iter().map(|r| r.as_ref().map_or(Json::Null, |r| object(r.fields().into_iter().map(|(k, v)| (k, match v {
+        Field::Number(x) => number(x),
+        Field::Flag(x) => Json::Bool(x),
+        Field::Text(x) => text(&x),
+        Field::List(x) => Json::List(x.iter().map(|x| text(x)).collect()),
+    })).collect())));
     let failures = x.failures.iter().enumerate().flat_map(|(i, f)| f.iter().map(move |(t, e)| (i, *t, e)));
     let out = object(vec![
         ("channel", text(r.channel.name())),
@@ -252,6 +325,7 @@ fn json(r: &Request, c: &Calculator, x: &Evaluation) -> String {
         ("mu_r", Json::List(x.mu_r.iter().map(|v| number(*v)).collect())),
         ("terms", Json::List(terms.collect())),
         ("failures", Json::List(failures.map(|(i, t, e)| object(vec![("point", Json::Number(i as f64)), ("term", text(&x.terms[t].term.name())), ("reason", text(&e.to_string()))])).collect())),
+        ("two_loop", Json::List(reports.collect())),
         ("seconds", number(x.seconds)),
     ]);
     let mut s = String::new();
@@ -307,12 +381,13 @@ mod tests {
         for (x, code) in [
             (vec!["eval", "--term", "tree2", "--invariants", LINE], 2), (vec!["eval", "--channel", "gg", "--invariants", LINE], 2),
             (vec!["eval", "--channel", "gg", "--term", "x", "--invariants", LINE], 2), (vec!["eval", "--channel", "gg", "--term"], 2),
-            (vec!["eval", "--what"], 2), (vec!["eval", "--channel", "gg", "--term", "loop2_tree", "--invariants", LINE], 1),
+            (vec!["eval", "--what"], 2), (vec!["eval", "--channel", "gg", "--term", "2Re(2loop tree*)[N^1]", "--invariants", LINE], 1),
             (vec!["eval", "--channel", "gg", "--term", "tree2", "--threads", "0", "--invariants", LINE], 2), (vec!["terms", "x"], 2),
         ] {
             assert_eq!(call(&x).unwrap_err().0, code, "{x:?}");
         }
-        assert!(call(&["terms"]).unwrap().0.contains("not there yet"));
+        assert_eq!(call(&["terms"]).unwrap().0.contains("not in this build"), cfg!(not(feature = "two-loop")));
+        assert_eq!([7.4, 61.0, 3700.0].map(duration), ["7 s", "1 min 01 s", "1 h 01 min"]);
         assert_eq!(call(&["terms", "--csv"]).unwrap().0.lines().count(), ALL.len() + 1);
     }
 }

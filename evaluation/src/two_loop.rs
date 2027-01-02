@@ -1,33 +1,42 @@
-//! THE PLACE OF THE COMPLETE TWO-LOOP PART.
+//! The complete two-loop part: what it is asked, and what it says beside its numbers.
 //!
-//! Everything else of the interface (names of the terms, Python, command line, tables, errors, Ctrl-C) is ready for it.
-//! The package is `twoloop_live`. It is connected in `trunk.rs`, a type that implements [`TwoLoop`]: `state` says what it can
-//! calculate, `evaluate` does it for one point. The feature `two-loop` builds it in; it is off, because it brings Symbolica 3.1 and
-//! RustFlow, which take long to build, and because its numbers have not been compared with stored results yet.
-//!
-//! To switch the terms on, after that comparison:
-//!
-//! 1. Set `COMPARED` in `trunk.rs` to true, and do the two things listed there.
-//! 2. Put `two-loop` into the default features of `evaluation` and `evaluation/python`.
-//! 3. Change the line about the licence in `licence.rs`.
-//!
-//! Nothing else has to change. `evaluate` gets the exact invariants, and all terms that are asked for at a point in one call, so
-//! that they can share their work. It gives the coefficients of `(alpha_s/(4 pi))^2` with `g_s = 1` and the top-Higgs vertex 1,
-//! summed over spins and colours and not averaged, in GeV^-2. It looks at `Monitor::flag` in its long loops and returns
-//! `Error::Cancelled` when that is set. A panic is caught by the caller and becomes `Error::Internal`.
+//! The work is done by `twoloop_live`, connected in `trunk.rs`. The feature `two-loop` builds it in (default); without it the
+//! program is built in a quarter of the time and says for these terms that they are not in this build.
 use super::error::Result;
 use super::monitor::Monitor;
 use super::parameters::Parameters;
 use super::terms::{Channel, Scheme, Term};
 use oneloop_live::num::Wide;
 use rug::Rational;
+use std::path::PathBuf;
 
 /// Whether a term can be calculated.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub enum State {
     There,
     /// With the reason, for the message of `UnsupportedError`.
-    NotThereYet(String),
+    NotThere(String),
+}
+
+/// How the calculation runs; nothing here changes a number beyond its error.
+#[derive(Clone, Debug)]
+pub struct Settings {
+    /// Folder of the data; none: `$PP_TTH_DATA_DIR`, else `$XDG_DATA_HOME/pp_tth`, else `~/.local/share/pp_tth`.
+    pub data: Option<PathBuf>,
+    /// Folder for finished parts, which a repeated call takes; none: `$XDG_CACHE_HOME/pp_tth`, else `~/.cache/pp_tth`.
+    pub save: Option<PathBuf>,
+    /// GiB that the parts running side by side may need together, by estimate; one that needs more runs alone.
+    pub memory: f64,
+    /// Name of the stored event to start from; none: the nearest for each part.
+    pub start: Option<String>,
+    /// Carry the integrals over a second way too, from the next nearest stored event, and compare. Twice the time.
+    pub second_start: bool,
+}
+
+impl Default for Settings {
+    fn default() -> Self {
+        Self { data: None, save: None, memory: 32.0, start: None, second_start: false }
+    }
 }
 
 /// One point and what is asked for at it.
@@ -42,8 +51,8 @@ pub struct Request<'a> {
     pub mu_squared: &'a Rational,
     /// Relative goal for every coefficient.
     pub precision: f64,
-    /// The threads of the calculator that this point may use.
     pub threads: usize,
+    pub settings: &'a Settings,
     pub terms: &'a [Term],
 }
 
@@ -58,11 +67,70 @@ pub struct Coefficient {
     pub zero: bool,
 }
 
+/// What a detailed answer says about the complete two-loop part at a point.
+#[derive(Clone, Debug, Default, PartialEq)]
+pub struct Report {
+    /// Stored events from which the integrals were carried to the point.
+    pub start: Vec<String>,
+    /// Every way from there was tested for poles close by, or nothing had to be carried.
+    pub guarded: bool,
+    /// The same in words.
+    pub way: String,
+    /// What was asked for and not reached.
+    pub not_met: Vec<String>,
+    /// Number of poles in eps, by powers of N, n_l and n_h, that were compared with those predicted from one loop. All agree, or there
+    /// is no number.
+    pub poles_compared: usize,
+    /// CPU seconds of the program during the calculation, elapsed seconds, and its largest memory in GiB so far.
+    pub cpu_seconds: f64,
+    pub elapsed_seconds: f64,
+    pub peak_gib: f64,
+    pub threads: usize,
+    /// Ways of integrals and how many of them were taken from an earlier call; families of graphs.
+    pub ways: usize,
+    pub ways_saved: usize,
+    pub charts: usize,
+    /// Where the finished parts are.
+    pub save: String,
+}
+
+/// A field of a report, for JSON and Python.
+pub enum Field {
+    Number(f64),
+    Flag(bool),
+    Text(String),
+    List(Vec<String>),
+}
+
+impl Report {
+    pub fn fields(&self) -> Vec<(&'static str, Field)> {
+        vec![
+            ("start", Field::List(self.start.clone())),
+            ("guarded", Field::Flag(self.guarded)),
+            ("way", Field::Text(self.way.clone())),
+            ("not_met", Field::List(self.not_met.clone())),
+            ("poles_compared", Field::Number(self.poles_compared as f64)),
+            ("cpu_seconds", Field::Number(self.cpu_seconds)),
+            ("elapsed_seconds", Field::Number(self.elapsed_seconds)),
+            ("peak_gib", Field::Number(self.peak_gib)),
+            ("threads", Field::Number(self.threads as f64)),
+            ("charts", Field::Number(self.charts as f64)),
+            ("ways", Field::Number(self.ways as f64)),
+            ("ways_saved", Field::Number(self.ways_saved as f64)),
+            ("save", Field::Text(self.save.clone())),
+        ]
+    }
+}
+
 pub trait TwoLoop: Sync {
     /// Asked before anything is calculated.
     fn state(&self, term: &Term, channel: Channel, scheme: Scheme) -> State;
-    /// One list of coefficients per term, in the order of `request.terms`, with the powers of `Term::powers`.
-    fn evaluate(&self, request: &Request, monitor: &Monitor) -> Result<Vec<Vec<Coefficient>>>;
+    /// One list of coefficients per term, in the order of `request.terms`, with the powers of `Term::powers`; and the report, unless the
+    /// terms need neither charts nor data.
+    ///
+    /// The coefficients are those of `(alpha_s/(4 pi))^2` with `g_s = 1` and the top-Higgs vertex 1, summed over spins and colours and
+    /// not averaged, in GeV^-2.
+    fn evaluate(&self, request: &Request, monitor: &Monitor) -> Result<(Vec<Vec<Coefficient>>, Option<Report>)>;
 }
 
 /// The package that calculates the complete two-loop part.
@@ -76,15 +144,6 @@ pub fn provider() -> &'static dyn TwoLoop {
     &NotThere
 }
 
-/// The reason in both builds.
-pub(super) fn not_compared(term: &Term, channel: Channel) -> State {
-    State::NotThereYet(format!(
-        "{} for {} is not there yet: the package that calculates it at any point, twoloop_live, has not been compared with a stored result",
-        term.name(),
-        channel.name()
-    ))
-}
-
 /// A build without the package.
 #[cfg(not(feature = "two-loop"))]
 struct NotThere;
@@ -92,10 +151,10 @@ struct NotThere;
 #[cfg(not(feature = "two-loop"))]
 impl TwoLoop for NotThere {
     fn state(&self, term: &Term, channel: Channel, _: Scheme) -> State {
-        not_compared(term, channel)
+        State::NotThere(format!("{} for {} is not in this build: it was made without the feature two-loop", term.name(), channel.name()))
     }
-    fn evaluate(&self, request: &Request, _: &Monitor) -> Result<Vec<Vec<Coefficient>>> {
+    fn evaluate(&self, request: &Request, _: &Monitor) -> Result<(Vec<Vec<Coefficient>>, Option<Report>)> {
         let names: Vec<String> = request.terms.iter().map(Term::name).collect();
-        Err(super::error::Error::Unsupported(format!("{} not there yet", names.join(", "))))
+        Err(super::error::Error::Unsupported(format!("{}: not in this build", names.join(", "))))
     }
 }

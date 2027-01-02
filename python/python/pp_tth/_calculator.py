@@ -22,6 +22,13 @@ class Calculator(_core.Calculator):
     ``precision``: relative precision asked for, for every coefficient; more than 15 digits are in ``digits`` of a detailed result.
     ``threads``: the calculations of a call, one per point and kind of term, are shared among so many threads.
     ``progress``: the default of ``evaluate(progress=)``.
+
+    The complete two-loop part takes CPU hours per point. It uses all threads on one point after the other, and has settings of its own:
+    ``memory``: GiB that the parts running side by side may need together, by estimate; one that needs more runs alone.
+    ``save``: folder for finished parts, by default ``~/.cache/pp_tth``. The same call again takes them, also after Ctrl-C.
+    ``data``: folder of the data, by default ``$PP_TTH_DATA_DIR`` or ``~/.local/share/pp_tth``; ``pp_tth.data("fetch")`` fills it.
+    ``start``: name of the stored event from which the integrals are carried to the point; by default the nearest for each part.
+    ``second_start``: carry them over a second way too and compare; twice the time. Without it a call warns "way not guarded".
     """
 
     @overload
@@ -78,11 +85,13 @@ class Calculator(_core.Calculator):
         ``"subtracted"`` (renormalised, and the infrared poles taken out minimally: M_fin = Z^-1 M).
         ``mu_r``: scale in GeV, one number or one per point; None is m_t.
         ``normalization``: ``"coefficient"`` is the coefficient of g_s^4 (m_t/v)^2 (alpha_s/(4 pi))^loops, summed over all spins and
-        colours, in GeV^-2; ``"matrix-element"`` contains these couplings and the average over the spins and colours of the beams.
+        colours, in GeV^-2; ``"averaged"`` is the coefficient of g_s^(4 + 2 loops) (m_t/v)^2, averaged over the spins and colours of the
+        beams, as the finite remainder of two loops is published; ``"matrix-element"`` contains these couplings and the average over the spins and colours of the beams.
 
         Returns ``Values``, a dict of arrays (n, powers of eps). If a point fails, or a coefficient has no correct digit, the matching
         exception is raised; if a coefficient misses the precision, ``PrecisionWarning`` is given. With ``detailed=True`` an
-        ``Evaluation`` comes back in any case, which has errors, flags, all digits and the failures per point.
+        ``Evaluation`` comes back in any case, which has errors, flags, all digits and the failures per point, and under ``two_loop`` what
+        the complete two-loop part says about its calculation.
         """
         names = [terms] if isinstance(terms, str) else list(terms)
         data, meta = self._evaluate(momenta, invariants, channel, names, scheme, mu_r, normalization, detailed, progress)
@@ -95,7 +104,8 @@ class Calculator(_core.Calculator):
 
 def terms(channel: str | None = None, scheme: str | None = None) -> Terms:
     """All terms, each a dict: ``name``, ``id`` (a short name that works too), ``text``, ``powers`` of eps, ``schemes`` per channel in which
-    it is there, and ``reason`` if it is not there yet. With ``channel`` or ``scheme`` only the terms that are there for it."""
+    it is there, ``reason`` if it is not in this build, and ``long``, the channels
+    for which it needs the complete two-loop part: CPU hours per point, and data. With ``channel`` or ``scheme`` only the terms that are there for it."""
     rows = _core._terms()
     if channel is not None:
         # "q~q" and the processes by name have the terms of "qq~" or "gg".
@@ -111,3 +121,9 @@ def terms(channel: str | None = None, scheme: str | None = None) -> Terms:
     if channel is not None or scheme is not None:
         rows = [row for row in rows if any(row["schemes"].values())]
     return Terms(rows)
+
+
+def data(*arguments: str) -> None:
+    """The data of the complete two-loop part, as the command ``pp_tth data``: ``data("status")``, ``data("fetch", "--channel", "qqbar")``."""
+    if _core._data([str(a) for a in arguments or ("status",)]):
+        raise _core.MissingDataError("pp_tth data " + " ".join(map(str, arguments)) + " failed; the reason is on standard error")

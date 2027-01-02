@@ -153,8 +153,14 @@ fn lock(directory: &Path) -> Result<File> {
     std::fs::create_dir_all(&work).map_err(at(&work))?;
     let path = work.join("lock");
     let file = File::create(&path).map_err(at(&path))?;
-    file.try_lock().map_err(|_| Error::Io(format!("{}: another process installs data there", directory.display())))?;
-    Ok(file)
+    // A program that this one is just starting can hold the lock of a finished installation for a moment.
+    for _ in 0..20 {
+        if file.try_lock().is_ok() {
+            return Ok(file);
+        }
+        std::thread::sleep(std::time::Duration::from_millis(50));
+    }
+    Err(Error::Io(format!("{}: another process installs data there", directory.display())))
 }
 
 /// What [`fetch`] or [`install`] did with a part.
