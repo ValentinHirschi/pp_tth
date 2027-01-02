@@ -52,7 +52,7 @@ For each whole channel: `channel`, `light_flavours`, `value`, `error`, `by_light
 - `g_s^8` and the square of the coupling `y = m_t/v` of the Higgs boson are taken out, the `(1/(16 pi^2))^2` of two loops is inside. So the term in the averaged square of the amplitude is `g_s^8 y^2 value`;
 - **without the square of one loop**, which is the other part of the same order, and without real radiation and parton densities. `value` is not a cross section.
 
-`error` is an estimate and absolute: errors of all lines added without regard to signs. It is often far too large, seldom too small.
+`error` is an estimate and absolute. It has two parts. The errors of the integrals and coefficients of all lines are added without regard to signs: often too large, seldom too small. `cut` is the other part, from the end of the series in eps. It is estimated from the sum of all charts and not added up, since what cancels between charts cancels in this error too. Compared with sixteen values of eps (gluons and quarks at N600, gluons at 874 GeV) it was 1.0 to 1.9 times the true difference for the part without light loops of a whole channel, and 0.3 to 74 times for single powers of `N`; it is no bound. The errors under `charts` are those of single charts: their `cut` parts are stated with care and are far too large, so do not add them up.
 
 ### The rest, for a closer look
 | word | meaning |

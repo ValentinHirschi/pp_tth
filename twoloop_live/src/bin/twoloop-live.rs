@@ -79,6 +79,9 @@ struct Request {
     /// A line on standard error after every job.
     #[serde(default)]
     log: bool,
+    /// Writes the values of every line at the values of eps into the answer, with 60 digits.
+    #[serde(default)]
+    points: bool,
     /// Only list the jobs with their expected time and memory.
     #[serde(default)]
     plan: bool,
@@ -333,8 +336,14 @@ fn run() -> Result<Value> {
     let steps = steps(&evaluations, [loaded, used().0 - known_done, multiplied - loaded, known_done - multiplied]);
     let charts = evaluations.iter().map(|e| {
         let lines = e.lines.iter().map(|l| {
-            json!({"line": l.name, "series": series(&l.values, &l.errors),
-                   "second_start_difference": l.second_start_difference})
+            let mut line = json!({"line": l.name, "series": series(&l.values, &l.errors),
+                   "second_start_difference": l.second_start_difference});
+            if request.points {
+                let digits = |x: &rug::Float| x.to_string_radix(10, Some(60));
+                line["points"] = l.points.iter().flat_map(|p| p.fits.eps.iter().zip(&p.values).zip(&p.errors)).map(|((eps, z), e)| json!([eps.to_string(), digits(z.real()), digits(z.imag()), e])).collect();
+                line["series_in_full"] = l.values.iter().map(|z| json!([digits(z.real()), digits(z.imag())])).collect();
+            }
+            line
         });
         json!({"chart": e.chart, "channel": e.channel, "guarded": e.guarded, "lines": lines.collect::<Vec<_>>(),
                "transports": e.transports, "seconds": {"numerators": e.seconds_numerators,
@@ -411,6 +420,12 @@ fn run() -> Result<Value> {
         0 => "every way from a stored event was tested, or there was none".into(),
         n => format!("UNGUARDED: {n} of {} charts came over ways that were not tested for poles close by", evaluations.len()),
     };
+    let mut in_full = vec![];
+    if request.points {
+        for channel in &whole {
+            in_full.push(json!({"channel": channel, "two_ways": poles::text_in_full(*channel, &event)?}));
+        }
+    }
     let (cpu, peak) = used();
     Ok(json!({
         "guarded": unguarded == 0, "way": way,
@@ -418,7 +433,7 @@ fn run() -> Result<Value> {
         "not_met": not_met, "weak_parts": weak,
         "channels_at_n_3_with_5_light_flavours": whole_sums.iter().map(|(c, s)| json!({"channel": c, "series": series(&s.values, &s.errors)})).collect::<Vec<_>>(),
         "cost": {"cpu_seconds": cpu, "elapsed_seconds": begin.elapsed().as_secs_f64(), "peak_gib": peak, "threads": options.threads, "cpu_by_step": steps},
-        "calculated_again": again, "refused": refused, "left_out": left_out, "poles": poles, "finite_remainders": remainders, "invariants": event.invariants.iter().map(|x| x.to_string()).collect::<Vec<_>>(),
+        "predicted_poles_in_full": in_full, "calculated_again": again, "refused": refused, "left_out": left_out, "poles": poles, "finite_remainders": remainders, "invariants": event.invariants.iter().map(|x| x.to_string()).collect::<Vec<_>>(),
         "meaning": "bare Born projections of single graphs, 2 conj(M0) M2 summed over spins and colours, in GeV^-2; g_s^8 (g_s^4 of the Born square and g_s^4 of two loops) and the Yukawa coupling squared are taken out, the factor (16 pi^2)^-2 of two loops is inside; poles of a part do not cancel",
         "load_seconds": load, "charts": charts, "sums": sums.collect::<Vec<_>>(),
         "renormalised_parts": apart,

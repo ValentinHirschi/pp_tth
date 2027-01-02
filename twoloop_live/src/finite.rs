@@ -19,6 +19,8 @@ pub struct Finite {
     pub value: f64,
     /// Estimated; the errors of all parts add up.
     pub error: f64,
+    /// The part of `error` from the end of the series in eps, see [`crate::sum::Series::cut`].
+    pub cut: f64,
     pub by_light_flavours: [f64; 3],
     pub errors: [f64; 3],
 }
@@ -74,7 +76,8 @@ pub fn finite(channel: Channel, event: &Event, light_flavours: u32, evaluations:
     }
     let n = f64::from(light_flavours);
     let total = |x: [f64; 3]| x[0] + n * (x[1] + n * x[2]);
-    Ok(Finite { channel, light_flavours, value: total(values), error: total(errors), by_light_flavours: values, errors })
+    let cut = poles::cut(channel, evaluations)?.iter().map(|(n_l, cut)| n.powi((*n_l).into()) * cut).sum::<f64>() / average(channel);
+    Ok(Finite { channel, light_flavours, value: total(values), error: total(errors), cut, by_light_flavours: values, errors })
 }
 
 #[cfg(test)]
@@ -88,7 +91,7 @@ mod tests {
     fn near_a_zero_the_largest_part_is_the_measure() {
         let at = |f0: f64| {
             let parts = [f0, -1.0, 0.1];
-            Finite { channel: Channel::Quarks, light_flavours: 5, value: f0 - 5.0 + 2.5, error: 0.0, by_light_flavours: parts, errors: [0.0; 3] }
+            Finite { channel: Channel::Quarks, light_flavours: 5, value: f0 - 5.0 + 2.5, error: 0.0, cut: 0.0, by_light_flavours: parts, errors: [0.0; 3] }
         };
         let (goal, near) = at(12.5).goal(1e-5);
         assert!((goal / 1e-4 - 1.0).abs() < 1e-12 && !near);
@@ -115,7 +118,7 @@ mod tests {
             let mut values = vec![Complex::new(100); ORDERS];
             values[ORDERS - 1] = Complex::with_val(100, value);
             let name = LineName { graph: "D1".into(), kind: Kind::TwoLoopTree, power_of_n, heavy_loops, light_loops: 0, born_order: None };
-            Line { name, values, errors: vec![1e-18; ORDERS], cut: vec![], second_start_difference: None }
+            Line { name, values, errors: vec![1e-18; ORDERS], cut: vec![], second_start_difference: None, points: None }
         };
         let all = Evaluation {
             chart: String::new(),
