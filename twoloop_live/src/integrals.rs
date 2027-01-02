@@ -3,7 +3,7 @@
 //! [`IntegralSource`] is the interface. A chart can take its integrals from several systems
 //! of differential equations; one [`Transport`] belongs to one of them.
 use crate::calculator::{TransportCache, TransportKey};
-use crate::common::{WORKING_BITS, fraction, hexadecimal, modulus, thread_seconds};
+use crate::common::{WORKING_BITS, distance, fraction, hexadecimal, modulus, thread_seconds};
 use crate::equations::{lanes, point};
 use crate::error::{Error, Result};
 use crate::grid;
@@ -17,7 +17,7 @@ use rustflow::linear_source::SystemSource;
 use serde::{Deserialize, Serialize};
 use std::collections::HashMap;
 use std::time::Instant;
-use twoloop_data::verdicts::{Link, Word, worst};
+use twoloop_data::verdicts::{Convergence, Link, Word, worst};
 
 /// The master integrals of one chart at a stored event, `node-NAME.json.gz`. A node of the
 /// grid is the same event for all charts.
@@ -42,7 +42,7 @@ impl NodeValues {
     }
 }
 
-/// Number of the test of a way in [`Transport::carry`]; to be changed with the test.
+/// Number of the test of a way in [`Transport::carry`]; to be changed if an earlier word could be too good.
 const WAY_TEST: &str = "1";
 
 /// [`TransportKey::guard`] for values that came on `ways`.
@@ -52,6 +52,16 @@ pub(crate) fn guard(ways: &[Link]) -> String {
         text += &format!("\n{from:?} {to:?} {word}");
     }
     blake3::hash(text.as_bytes()).to_hex()[..16].to_owned()
+}
+
+/// What a calculation from a second stored event, which gave the same values, says of a way.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+pub enum TwoStarts {
+    /// Nothing new about the ways before the two stored points: they begin at the same own flow, or
+    /// that is not known.
+    Agree,
+    /// The stored values rest on two different own flows, so the agreement tests all ways of both.
+    AgreeFromTwoOrigins,
 }
 
 /// What a transport reports.
@@ -74,16 +84,60 @@ pub struct TransportReport {
     pub error_growth: String,
     /// The word of this transport alone.
     pub way: Word,
+    /// How it converged; `None` if nothing was carried or if the errors were not tested here.
+    #[serde(default)]
+    pub convergence: Option<Convergence>,
+    /// It crosses a physical threshold or leaves the physical region: a second real way is no test.
+    #[serde(default)]
+    pub outside: bool,
+    /// With a second start event.
+    #[serde(default)]
+    pub two_starts: Option<TwoStarts>,
+    /// Largest relative difference of an integral of this chart between the two starts, if it was above
+    /// three times its errors. It is small enough for the chart and part of the stated errors now.
+    #[serde(default)]
+    pub difference: Option<f64>,
     /// The ways before it, on which the stored values came to the start, the last one first.
     pub start_ways: Vec<Link>,
     /// All of these are good.
     pub start_guarded: bool,
-    /// Both tests were made and passed, and `start_guarded`. If not, this transport alone is no
-    /// result.
+    /// The way is known to be regular, and `start_guarded`; or two starts of different origin agree.
     pub guarded: bool,
     /// Read from a folder of finished transports ([`Saved`](crate::saved::Saved)); the times are
     /// those of the run that made it.
     pub saved: bool,
+}
+
+impl TransportReport {
+    /// The own flow on which the start values rest, and whether they came from another one and were
+    /// only compared with it.
+    fn origin(&self) -> Option<(&str, bool)> {
+        let first = self.start_ways.last().filter(|link| link.from.is_none())?;
+        match first.word {
+            Word::OwnFlow => Some((&first.to, false)),
+            Word::Regular => Some((&first.to, true)),
+            _ => None,
+        }
+    }
+
+    /// For the two transports of one system from two stored events whose results agree.
+    pub(crate) fn agree(one: &mut Self, other: &mut Self) {
+        let usable = |r: &Self| !r.outside && r.way != Word::Stopped && worst(&r.start_ways) != Word::Stopped;
+        if !usable(one) || !usable(other) {
+            return;
+        }
+        // Values that were compared with an own flow rest on that one and on the one they came from.
+        let two_origins = match (one.origin(), other.origin()) {
+            (Some((a, a_two)), Some((b, b_two))) => a != b || a_two || b_two,
+            _ => false,
+        };
+        let good = two_origins || one.start_guarded && other.start_guarded;
+        for report in [one, other] {
+            report.two_starts = Some(if two_origins { TwoStarts::AgreeFromTwoOrigins } else { TwoStarts::Agree });
+            report.way = report.way.min(if good { Word::Regular } else { Word::Converged });
+            report.guarded = good;
+        }
+    }
 }
 
 /// Values and absolute errors, `[master][eps]`.
@@ -100,6 +154,24 @@ impl Integrals {
         let own = Link { from: Some(self.report.start.clone()), to: event.to_owned(), word: self.report.way };
         let own = (self.report.steps > 0).then_some(own);
         own.into_iter().chain(self.report.start_ways.iter().cloned()).collect()
+    }
+
+    /// For a way inside the physical region on which no physical threshold lies. It converged, or there
+    /// would be no result. Nobody looked for singular surfaces on it, so it is not good.
+    pub(crate) fn inside(mut self) -> Self {
+        if self.report.way == Word::NotTested && self.report.convergence.is_some() {
+            self.report.way = Word::Converged;
+        }
+        self
+    }
+
+    /// For a way that crosses a threshold or leaves the physical region: whatever was tested on it
+    /// does not make it good.
+    pub(crate) fn outside(mut self) -> Self {
+        self.report.way = self.report.way.max(Word::NotTested);
+        self.report.guarded = false;
+        self.report.outside = true;
+        self
     }
 
     /// The same numbers as the start of another transport. `invariants` as the system sees them.
@@ -164,8 +236,61 @@ pub struct ChartIntegrals {
     pub values: Vec<Vec<Complex>>,
     /// Absolute, each integral with its own; [`MISSING`] for one that the data do not have.
     pub errors: Vec<Vec<f64>>,
+    /// Relative digits that were asked of each integral, more for the systems that need more.
+    pub digits: Vec<u32>,
     /// One for every transport.
     pub reports: Vec<TransportReport>,
+}
+
+/// A relative error of `10^-(digits - 3)` of an integral is small enough for a line: 1e-11 with the
+/// usual 14 digits. Measured: lines then have 1e-9 and less.
+const SPARE_DIGITS: u32 = 3;
+
+impl ChartIntegrals {
+    /// Compares the integrals from two stored events. A difference above three times the errors
+    /// goes into the errors of both; the largest relative one is returned. It is refused if it is
+    /// also above what the chart needs: integral, relative difference.
+    pub(crate) fn compare(&mut self, other: &mut Self) -> std::result::Result<Option<f64>, (usize, f64)> {
+        let (mut largest, mut refused) = (None, None);
+        for (master, (x, y)) in self.values.iter().zip(&other.values).enumerate() {
+            let enough = 10f64.powi(SPARE_DIGITS as i32 - self.digits[master].min(other.digits[master]) as i32);
+            for (lane, (x, y)) in x.iter().zip(y).enumerate() {
+                let (a, b) = (&mut self.errors[master][lane], &mut other.errors[master][lane]);
+                let apart = distance(x, y);
+                if apart <= 3.0 * (*a + *b) {
+                    continue;
+                }
+                let relative = apart / modulus(x).max(modulus(y));
+                (*a, *b) = (a.max(apart), b.max(apart));
+                largest = largest.max(Some(Largest(relative)));
+                if !(relative <= enough) {
+                    refused = refused.max(Some((Largest(relative), master)));
+                }
+            }
+        }
+        match refused {
+            Some((Largest(relative), master)) => Err((master, relative)),
+            None => Ok(largest.map(|l| l.0)),
+        }
+    }
+}
+
+/// For the largest of some numbers; one that is no number is larger than all.
+#[derive(Clone, Copy, PartialEq)]
+struct Largest(f64);
+
+impl Eq for Largest {}
+
+impl PartialOrd for Largest {
+    fn partial_cmp(&self, other: &Self) -> Option<std::cmp::Ordering> {
+        Some(self.cmp(other))
+    }
+}
+
+impl Ord for Largest {
+    fn cmp(&self, other: &Self) -> std::cmp::Ordering {
+        self.0.abs().total_cmp(&other.0.abs())
+    }
 }
 
 /// Error of an integral that the data do not have because no numerator needs it. Should a
@@ -320,6 +445,10 @@ impl Transport {
             close_poles: format!("{:?}", report.close_poles),
             error_growth: format!("{:?}", report.error_growth),
             way: if tested { Word::Clear } else { Word::NotTested },
+            convergence: Some(Convergence { cells: report.cells, samples: report.samples, own_error: own, pair: None }),
+            outside: false,
+            two_starts: None,
+            difference: None,
             start_ways: stored.ways.clone(),
             start_guarded: stored.is_good(),
             guarded: tested && stored.is_good(),
@@ -335,6 +464,7 @@ impl Transport {
             if *place != 1 {
                 report.guarded = false;
                 report.way = Word::NotTested;
+                report.convergence = None;
                 report.error_growth = "tested at the end of the way only".into();
             }
             Ok(Integrals { values: values.collect(), errors: errors.collect(), report })
@@ -362,6 +492,10 @@ mod tests {
             close_poles: String::new(),
             error_growth: String::new(),
             way,
+            convergence: None,
+            outside: false,
+            two_starts: None,
+            difference: None,
             start_guarded: worst(&before).is_good(),
             guarded: way.is_good() && worst(&before).is_good(),
             start_ways: before,
@@ -380,5 +514,54 @@ mod tests {
         // The key of a saved transport changes with a word.
         let other = start(Word::Clear, vec![link(None, "T2", Word::NotTested)]);
         assert_ne!(guard(&next.ways), guard(&other.ways));
+
+        // Two starts whose results agree.
+        let (old, new, known) = (link(None, "P500", Word::OwnFlow), link(None, "N600", Word::Regular), link(None, "T2", Word::OwnFlow));
+        let chain = |name: &str, first: &Link| vec![link(Some(&first.to), name, Word::Converged), first.clone()];
+        let pair = |a: TransportReport, b: TransportReport| {
+            let (mut a, mut b) = (a, b);
+            TransportReport::agree(&mut a, &mut b);
+            assert_eq!((a.two_starts, a.guarded), (b.two_starts, b.guarded));
+            (a.two_starts, a.way, a.guarded)
+        };
+        let from = |before: Vec<Link>| report(Word::Converged, before);
+        let two = (Some(TwoStarts::AgreeFromTwoOrigins), Word::Regular, true);
+        let same = (Some(TwoStarts::Agree), Word::Converged, false);
+        // N600 was compared with an own flow there; Q874 came from it and T2 from P500.
+        assert_eq!(pair(from(vec![new.clone()]), from(chain("T2", &old))), two);
+        assert_eq!(pair(from(vec![new.clone()]), from(chain("Q874", &new))), two);
+        assert_eq!(pair(from(chain("M1", &known)), from(chain("T2", &old))), two);
+        assert_eq!(pair(from(chain("D05", &old)), from(chain("T2", &old))), same);
+        assert_eq!(pair(report(Word::NotTested, vec![]), from(chain("T2", &old))), same);
+        // Two good starts of one origin: the last ways test each other.
+        assert_eq!(pair(from(vec![old.clone()]), from(vec![link(Some("P500"), "M1", Word::Clear), old.clone()])), (Some(TwoStarts::Agree), Word::Regular, true));
+        // Nothing is said of a way over a threshold, nor of values that are known to be wrong.
+        let outside = TransportReport { outside: true, ..report(Word::NotTested, vec![new.clone()]) };
+        assert_eq!(pair(outside, from(chain("T2", &old))), (None, Word::NotTested, false));
+        assert_eq!(pair(from(vec![new]), from(vec![link(Some("P500"), "T2", Word::Stopped), old])), (None, Word::Converged, false));
+    }
+
+    #[test]
+    fn a_small_difference_of_two_starts_goes_into_the_errors_and_a_large_one_is_refused() {
+        let chart = |x: f64, digits| ChartIntegrals {
+            values: vec![vec![Complex::with_val(WORKING_BITS, 2)], vec![Complex::with_val(WORKING_BITS, 2.0 + x)], vec![Complex::new(WORKING_BITS)]],
+            errors: vec![vec![1e-15], vec![1e-15], vec![MISSING]],
+            digits: vec![14, digits, 14],
+            reports: vec![],
+        };
+        let errors = |x: f64, digits| {
+            let (mut a, mut b) = (chart(0.0, digits), chart(x, digits));
+            let found = a.compare(&mut b);
+            assert_eq!(a.errors[0][0], 1e-15);
+            assert_eq!(a.errors, b.errors);
+            (found, a.errors[1][0])
+        };
+        assert_eq!(errors(4e-15, 14), (Ok(None), 1e-15));
+        let (found, error) = errors(2e-12, 14);
+        assert!(found.unwrap().unwrap() < 1.1e-12 && (1.9e-12..2.1e-12).contains(&error));
+        // Above 1e-11, and above 1e-15 for a system that has four digits more.
+        assert!(matches!(errors(2e-10, 14).0, Err((1, x)) if x > 0.9e-10));
+        assert!(errors(2e-12, 18).0.is_err());
+        assert!(errors(f64::NAN, 14).0.is_err());
     }
 }

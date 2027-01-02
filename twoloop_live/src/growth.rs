@@ -180,7 +180,7 @@ impl Library {
             let masters = &shared.system(&system)?.family.masters;
             writer.add(&Block { system: &system, placement, eps: &set, masters, values: &values, from: Some(&source.head.name), hops })?;
             growth.blocks += 1;
-            let segment = Segment { from: "0".into(), to: "1".into(), answer: word, nearest: None, surfaces: String::new(), crossed };
+            let segment = Segment { from: "0".into(), to: "1".into(), answer: word, nearest: None, surfaces: String::new(), crossed, convergence: best.report.convergence };
             ways.push(Way {
                 system: system.clone(),
                 placement,
@@ -191,6 +191,7 @@ impl Library {
                 start: Some(source.head.invariants.clone()),
                 start_values: Some(entry.blake3.clone()),
                 segments: vec![segment],
+                origin: None,
                 own_flow: None,
             });
         }

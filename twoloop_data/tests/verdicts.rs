@@ -4,7 +4,7 @@ use std::collections::BTreeMap;
 use twoloop_data::Index;
 use twoloop_data::charts::Placement;
 use twoloop_data::node::{Block, Head, LANES, Node, Number, Values, Writer};
-use twoloop_data::verdicts::{Chains, Compared, Crossed, FORMAT, Segment, Verdicts, Way, Word, path, worst};
+use twoloop_data::verdicts::{Chains, Convergence, Compared, Crossed, FORMAT, Segment, Verdicts, Way, Word, path, worst};
 
 const NEAR: [&str; 5] = ["12", "-147/50", "-19/5", "-399/100", "-73/25"];
 const FAR: [&str; 5] = ["20", "-5", "-6", "-7", "-8"];
@@ -37,10 +37,12 @@ fn node(name: &str, place: [&str; 5], from: Option<&str>, digit: u32) -> Node {
     node
 }
 
+const CONVERGENCE: Convergence = Convergence { cells: 1, samples: 100, own_error: 1e-30, pair: Some(0.05) };
+
 fn piece(from: &str, to: &str, answer: Word) -> Segment {
     let crossed = Crossed { place: 0.5, surface: "s12-4".into(), difference: 1e-27, reason: "test".into() };
     let crossed = if matches!(answer, Word::Regular | Word::Crossed | Word::Stopped) { vec![crossed] } else { vec![] };
-    Segment { from: from.into(), to: to.into(), answer, nearest: None, surfaces: "0".into(), crossed }
+    Segment { from: from.into(), to: to.into(), answer, nearest: None, surfaces: "0".into(), crossed, convergence: Some(CONVERGENCE) }
 }
 
 /// The way of the block at `Identity`, from that of `start`.
@@ -57,6 +59,7 @@ fn way(node: &Node, start: Option<&Node>, segments: Vec<Segment>) -> Way {
         start: start.map(|n| n.head.invariants.clone()),
         start_values: start.map(|n| entry(n).blake3),
         segments,
+        origin: None,
         own_flow: None,
     }
 }
@@ -185,7 +188,42 @@ fn a_file_beside_the_node() {
     let good = serde_json::to_string(&verdicts(&x, vec![way(&x, None, vec![])])).unwrap();
     assert_eq!(read(Some(&good)), Word::OwnFlow);
     assert_eq!(read(Some("{")), Word::NotTested);
-    let words: Vec<Word> = serde_json::from_str(r#"["own flow","clear","regular by a second way","not tested","crossed","stopped","fine"]"#).unwrap();
-    assert_eq!(words, [Word::OwnFlow, Word::Clear, Word::Regular, Word::NotTested, Word::Crossed, Word::Stopped, Word::NotTested]);
+    let words: Vec<Word> = serde_json::from_str(r#"["own flow","clear","regular by a second way","converged","not tested","crossed","stopped","fine"]"#).unwrap();
+    assert_eq!(words, [Word::OwnFlow, Word::Clear, Word::Regular, Word::Converged, Word::NotTested, Word::Crossed, Word::Stopped, Word::NotTested]);
     std::fs::remove_file(path(&place)).unwrap();
+}
+
+#[test]
+fn convergence_is_told_and_makes_nothing_good() {
+    use Word::*;
+    let near = |a: f64, b: f64| assert!((a / b - 1.0).abs() < 1e-6, "{a:e} {b:e}");
+    // pi e N^4, and 2 pi e / (7 d) for a pair that is close enough.
+    near(CONVERGENCE.harm(), 3.1415926e-22);
+    near(Convergence { pair: None, ..CONVERGENCE }.harm(), 3.1415926e-22);
+    near(Convergence { pair: Some(1e-12), ..CONVERGENCE }.harm(), 8.975979e-19);
+    let node = node("X5", NEAR, None, 3);
+    let with = |answer, convergence| way(&node, None, vec![Segment { convergence, ..piece("0", "1", answer) }]).word();
+    assert_eq!((with(Converged, Some(CONVERGENCE)), with(Converged, None)), (Converged, NotTested));
+    for word in [Clear, Regular, Crossed, NotTested] {
+        assert_eq!((with(word, None), with(word, Some(CONVERGENCE))), (word, word));
+    }
+    assert!(Regular.is_good() && !Converged.is_good() && Regular < Converged && Converged < NotTested);
+}
+
+#[test]
+fn a_way_can_start_at_an_own_flow_that_is_no_node() {
+    use Word::*;
+    let (own, carried) = (node("X6", NEAR, None, 3), node("X7", FAR, Some("X6"), 5));
+    let chain = |node: &Node, origin: Option<&str>, segments| {
+        let mut chains = Chains::default();
+        chains.add(node, verdicts(node, vec![Way { origin: origin.map(String::from), ..way(node, None, segments) }]));
+        chains.of(&[], node, node.find("A", Placement::Identity, "e601").unwrap())
+    };
+    let pieces = || vec![piece("0", "1/2", Converged), piece("1/2", "1", Regular)];
+    let found = chain(&own, Some("P"), pieces());
+    assert_eq!(found.iter().map(|l| (l.from.as_deref(), l.to.as_str(), l.word)).collect::<Vec<_>>(), [(Some("P"), "X6", Converged), (None, "P", OwnFlow)]);
+    assert_eq!(worst(&chain(&own, Some("P"), vec![piece("0", "1/2", Converged)])), NotTested);
+    // Without a name, without a piece or against the head of the node nothing is known.
+    assert_eq!(worst(&chain(&own, None, pieces())), NotTested);
+    assert_eq!(worst(&chain(&carried, Some("P"), pieces())), NotTested);
 }
