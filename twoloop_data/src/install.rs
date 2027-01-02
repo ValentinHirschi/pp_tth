@@ -147,14 +147,24 @@ pub fn digest(path: &Path) -> Result<(u64, String)> {
     through(&mut file, &mut std::io::sink()).map_err(at(path))
 }
 
-/// Only one process installs at a time. The lock goes with the process.
-fn lock(directory: &Path) -> Result<File> {
+/// Only one process installs at a time. The lock goes with this value or with the process.
+struct Lock(File);
+
+impl Drop for Lock {
+    /// To close the file is not enough: a program that another thread starts at this moment has
+    /// a copy of it until it runs, and would keep the lock that long.
+    fn drop(&mut self) {
+        let _ = self.0.unlock();
+    }
+}
+
+fn lock(directory: &Path) -> Result<Lock> {
     let work = directory.join(WORK);
     std::fs::create_dir_all(&work).map_err(at(&work))?;
     let path = work.join("lock");
     let file = File::create(&path).map_err(at(&path))?;
     file.try_lock().map_err(|_| Error::Io(format!("{}: another process installs data there", directory.display())))?;
-    Ok(file)
+    Ok(Lock(file))
 }
 
 /// What [`fetch`] or [`install`] did with a part.
@@ -505,4 +515,31 @@ pub fn pack(folder: &Path, part: &str, files: &[String], output: &Path) -> Resul
     std::fs::rename(&beside, output).map_err(at(output))?;
     let (bytes, sha256) = digest(output)?;
     Ok(Part { name: part.into(), file: name, bytes, sha256, index_sha256: hex(&Sha256::digest(&text)), channels: vec![], about: String::new() })
+}
+
+#[cfg(all(test, unix))]
+mod tests {
+    use super::*;
+    use std::os::unix::process::CommandExt;
+    use std::time::Duration;
+
+    /// Another thread starts a program: until that runs, it holds copies of all open files, and
+    /// with them the lock. Here this moment lasts a second.
+    #[test]
+    fn the_lock_goes_though_another_thread_starts_a_program() {
+        let folder = std::env::temp_dir().join(format!("twoloop-data-lock-{}", std::process::id()));
+        let held = lock(&folder).unwrap();
+        assert!(lock(&folder).is_err());
+        let other = std::thread::spawn(|| {
+            let mut slow = Command::new("true");
+            // SAFETY: the new process only sleeps before it runs the program.
+            unsafe { slow.pre_exec(|| Ok(std::thread::sleep(Duration::from_secs(1)))) };
+            slow.status().unwrap()
+        });
+        std::thread::sleep(Duration::from_millis(300));
+        drop(held);
+        lock(&folder).unwrap();
+        assert!(other.join().unwrap().success());
+        std::fs::remove_dir_all(&folder).unwrap();
+    }
 }
