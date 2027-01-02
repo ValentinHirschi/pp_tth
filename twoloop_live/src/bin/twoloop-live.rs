@@ -438,8 +438,7 @@ fn run() -> Result<Value> {
         n => format!("UNGUARDED: {n} of {} charts came over ways that were not tested for poles close by", evaluations.len()),
     };
     let (cpu, peak) = used();
-    let starts = evaluations.iter().flat_map(|e| &e.transports).map(|t| t.start.as_str()).collect::<std::collections::BTreeSet<_>>();
-    let starts = starts.into_iter().map(|s| json!({"name": s, "blake3": nodes.iter().find(|n| n.0 == s).map(|n| &n.1)})).collect::<Vec<_>>();
+    let starts = version::stored_points(evaluations.iter().flat_map(|e| &e.transports).map(|t| t.start.as_str()), &nodes);
     Ok(json!({
         "version": {"program": version::program(), "data": data, "stored_points": starts},
         "guarded": unguarded == 0, "way": way,
