@@ -457,7 +457,7 @@ impl Chart {
                 let mut values = vec![Complex::new(WORKING_BITS); count];
                 let mut errors = vec![0.0; count];
                 let terms = line.terms.iter().map(|(n, f)| {
-                    Ok((&coefficients.values[*n], &coefficients.relative_errors[*n], fraction(f)?))
+                    Ok((&coefficients.values[*n], &coefficients.errors[*n], fraction(f)?))
                 });
                 let terms = terms.collect::<Result<Vec<_>>>()?;
                 for master in 0..self.description.masters.len() {
@@ -465,11 +465,11 @@ impl Chart {
                         let mut sum = Float::new(WORKING_BITS);
                         // Rounding before the terms cancel, not after.
                         let mut rounding = 0.0;
-                        for (word, relative, f) in &terms {
+                        for (word, errors, f) in &terms {
                             if let Some(c) = &word[master] {
-                                let term = Float::with_val(WORKING_BITS, &c[lane] * f) * &factor;
-                                rounding += term.to_f64().abs() * relative[master];
-                                sum += term;
+                                let f = Float::with_val(WORKING_BITS, &factor * f);
+                                rounding += f.to_f64().abs() * errors[master];
+                                sum += f * &c[lane];
                             }
                         }
                         let size = modulus(&integrals.values[master][lane]);

@@ -7,8 +7,10 @@
 //!
 //! `"charts"` are folders, or, with `"records": "FOLDER"` for the eliminations that are made on
 //! the way, charts of the data folder by channel and name: `"qqbar/NAME"`. `"qqbar"` alone
-//! stands for all charts of the channel that have a line without closed loops. The data folder is
-//! `"data"`, or else the usual place.
+//! stands for all charts of the channel that have a line without closed loops, `"qqbar/*"` for all
+//! charts of this folder. Charts of the channel that are not taken (also those of `qqbar-top` or
+//! `gg-light`) are listed in the answer as `"left_out"`. The data folder is `"data"`, or else the
+//! usual place.
 //!
 //! `"invariants": ["12", "-147/50", ...]` in units of the top mass squared can stand in
 //! place of the momenta. The answer is JSON; a refusal is a line on standard error and exit
@@ -87,15 +89,19 @@ fn series(values: &[rug::Complex], errors: &[f64]) -> Value {
     values.iter().zip(errors).enumerate().map(order).collect()
 }
 
-fn charts(request: &Request) -> Result<Vec<Chart>> {
+/// The charts, and the names of those of the same channels that were not asked for.
+fn charts(request: &Request) -> Result<(Vec<Chart>, Vec<String>)> {
     let Some(records) = &request.records else {
-        return request.charts.iter().map(Chart::load).collect();
+        return Ok((request.charts.iter().map(Chart::load).collect::<Result<_>>()?, vec![]));
     };
     let place = twoloop_data::place::directory(request.data.as_ref().map(|d| d.as_ref()))?;
     let library = Library::open(&place, records.as_ref())?;
     let mut names: Vec<(String, String)> = vec![];
     for asked in &request.charts {
         match asked.split_once('/') {
+            Some((channel, "*")) => {
+                names.extend(library.names().filter(|n| n.0 == channel).map(|(c, n)| (c.to_string(), n.to_string())));
+            }
             Some((channel, name)) => names.push((channel.into(), name.into())),
             None => {
                 for (channel, name) in library.names().filter(|n| n.0 == asked) {
@@ -110,7 +116,15 @@ fn charts(request: &Request) -> Result<Vec<Chart>> {
     if names.is_empty() {
         return Err(Error::Unsupported("no chart of this name".into()));
     }
-    names.iter().map(|(channel, name)| library.chart(channel, name)).collect()
+    names.sort();
+    names.dedup();
+    let whole = |channel: &str| channel.split('-').next().unwrap_or_default().to_string();
+    let left_out = library.names().filter(|(channel, name)| {
+        names.iter().any(|n| whole(&n.0) == whole(channel)) && !names.iter().any(|n| n.0 == *channel && n.1 == *name)
+    });
+    let left_out = left_out.map(|(channel, name)| format!("{channel}/{name}")).collect();
+    let charts = names.iter().map(|(channel, name)| library.chart(channel, name)).collect::<Result<_>>()?;
+    Ok((charts, left_out))
 }
 
 fn run() -> Result<Value> {
@@ -140,7 +154,7 @@ fn run() -> Result<Value> {
         memory: request.memory.map_or(Options::default().memory, |m| m << 30),
     };
     let begin = std::time::Instant::now();
-    let charts = charts(&request)?;
+    let (charts, left_out) = charts(&request)?;
     let load = begin.elapsed().as_secs_f64();
     let context = RunContext::default();
     let mut refused = vec![];
@@ -194,7 +208,7 @@ fn run() -> Result<Value> {
         }
     }
     Ok(json!({
-        "refused": refused, "poles": poles, "invariants": event.invariants.iter().map(|x| x.to_string()).collect::<Vec<_>>(),
+        "refused": refused, "left_out": left_out, "poles": poles, "invariants": event.invariants.iter().map(|x| x.to_string()).collect::<Vec<_>>(),
         "meaning": "bare Born projections of single graphs, 2 conj(M0) M2 summed over spins and colours, (alpha_s/(4 pi))^2 and couplings taken out, in GeV^-2; poles of a part do not cancel",
         "load_seconds": load, "charts": charts, "sums": sums.collect::<Vec<_>>(),
         "renormalised_parts": apart,
