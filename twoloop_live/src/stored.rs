@@ -76,7 +76,8 @@ pub(crate) struct Shared {
     digests: Mutex<HashMap<String, String>>,
 }
 
-/// The data folder, open.
+/// The data folder, open. A copy shares what was read.
+#[derive(Clone)]
 pub struct Library {
     pub(crate) shared: Arc<Shared>,
     charts: Vec<charts::Chart>,
@@ -133,6 +134,16 @@ impl Library {
             chart.integrals = vec![chart.integrals.swap_remove(number)];
         }
         Ok(())
+    }
+
+    /// The chart `name` with all its values of eps, if they are more than `count`.
+    pub(crate) fn fuller(&self, channel: Channel, name: &str, count: usize) -> Result<Option<Chart>> {
+        let channel = match channel {
+            Channel::Gluons => "gg",
+            Channel::Quarks => "qqbar",
+        };
+        let all = self.entry(channel, name)?.eps.iter().map(|set| self.shared.eps[set].len()).sum::<usize>();
+        if all > count { self.chart(channel, name).map(Some) } else { Ok(None) }
     }
 
     /// Channel (`gg`, `qqbar`) and name of every chart.

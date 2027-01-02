@@ -1,10 +1,12 @@
 //! Many charts at one event.
 use crate::chart::{Channel, Chart, Evaluation, Options};
+use crate::common::parallel;
 use crate::error::{Error, Result};
 use crate::integrals::{Carry, Integrals};
 use crate::kinematics::Event;
 use crate::saved::Saved;
 use crate::schedule::{self, Need};
+use crate::stored::Library;
 use crate::sum::{self, Series};
 use rustflow::RunContext;
 use std::borrow::Borrow;
@@ -106,40 +108,143 @@ pub fn evaluate(charts: &[Chart], event: &Event, options: &Options, context: &Ru
 /// The same without the test of the accuracy, so that one bad part does not take the others with
 /// it. The caller has to ask [`sum::misses`] and to show what it says.
 pub fn evaluate_open(charts: &[Chart], event: &Event, options: &Options, context: &RunContext) -> Result<Vec<Evaluation>> {
-    let mut found = evaluate_once(charts, event, options, context)?;
-    repeat(charts, event, options, context, &mut found, &|_, sum| options.accuracy * sum::size(sum))?;
+    let call = Call::new(event, options, context)?;
+    let mut found = evaluate_once(charts, &call)?;
+    repeat(charts, &call, &mut found, &|_, sum| options.accuracy * sum::size(sum))?;
     Ok(found)
 }
 
-/// Every chart once, with no look at the accuracy of the sums.
-pub fn evaluate_once(charts: &[Chart], event: &Event, options: &Options, context: &RunContext) -> Result<Vec<Evaluation>> {
-    run(charts, event, options, context, true)?.into_iter().collect()
+/// What the steps of one call share. The transports stay in it, so none is carried twice.
+pub struct Call<'a> {
+    pub event: &'a Event,
+    pub options: &'a Options,
+    pub context: &'a RunContext,
+    /// Where [`repeat`] finds the charts with all their values of eps, if the first step took
+    /// one set of them ([`Library::one_set`]).
+    pub fuller: Option<&'a Library>,
+    cache: TransportCache,
 }
 
-/// In a few charts large terms cancel, and the usual digits leave too little. Those that keep their
-/// channel from the `allowed` error (absolute, of the sum of [`sum::by_channel`]) are calculated
-/// once more with more digits. `found` are the results of `charts` in the same order.
-pub fn repeat(charts: &[Chart], event: &Event, options: &Options, context: &RunContext, found: &mut [Evaluation], allowed: &dyn Fn(Channel, &Series) -> f64) -> Result<()> {
+impl<'a> Call<'a> {
+    pub fn new(event: &'a Event, options: &'a Options, context: &'a RunContext) -> Result<Self> {
+        let cache = options.save.as_ref().map_or_else(|| Ok(TransportCache::default()), |folder| TransportCache::with_folder(folder))?;
+        Ok(Self { event, options, context, fuller: None, cache })
+    }
+}
+
+/// Every chart once, with no look at the accuracy of the sums.
+pub fn evaluate_once(charts: &[Chart], call: &Call) -> Result<Vec<Evaluation>> {
+    run(charts, call, call.options, true)?.into_iter().collect()
+}
+
+/// A chart that was calculated once more, and what came of it.
+#[derive(Debug, Clone, serde::Serialize)]
+pub struct Again {
+    pub chart: String,
+    pub channel: Channel,
+    /// Number of values of eps, and digits asked of the integrals.
+    pub values_of_eps: usize,
+    pub integral_digits: u32,
+    /// Largest error in the sum of the channel before, and now.
+    pub error_before: f64,
+    pub error: Option<f64>,
+    /// Why there is no new result. The one before stays, with its errors.
+    pub refused: Option<String>,
+}
+
+/// What was tried for a chart, and the two parts of the error of the last try.
+struct Tried {
+    fuller: Option<Chart>,
+    /// All values of eps are taken, or there are no more.
+    all_eps: bool,
+    more_digits: bool,
+    cut: f64,
+    rest: f64,
+}
+
+/// Charts that keep their channel from the `allowed` error (absolute, of the sum of
+/// [`sum::by_channel`]) are calculated once more: with all their values of eps if the end of the
+/// series is the larger part of their error and [`Call::fuller`] has more, with more digits of
+/// the integrals if the rest is the larger part, since large terms cancel in a few charts; then
+/// with both if the other part is the larger one now. `found` are the results of `charts` in the same order. What still misses after that is left so.
+pub fn repeat(charts: &[Chart], call: &Call, found: &mut [Evaluation], allowed: &dyn Fn(Channel, &Series) -> f64) -> Result<Vec<Again>> {
     if charts.len() != found.len() {
         return Err(Error::Internal("a result for every chart is needed".into()));
     }
-    let again = sum::spoilers(found, allowed);
-    if !again.is_empty() {
-        let charts = again.iter().map(|i| &charts[*i]).collect::<Vec<_>>();
-        let more = Options { integral_digits: options.integral_digits + MORE_DIGITS, ..options.clone() };
-        for (place, better) in again.into_iter().zip(run(&charts, event, &more, context, false)?) {
-            // One that fails or is not better leaves the first result, with its stated errors.
-            if let Ok(better) = better && sum::largest_error(&better) < sum::largest_error(&found[place]) {
-                found[place] = better;
+    let mut tried: HashMap<usize, Tried> = HashMap::new();
+    let mut log = vec![];
+    // Every round changes one of two things in a chart, so two rounds do all there is.
+    for _ in 0..2 {
+        let spoilers = sum::spoilers(found, allowed);
+        for place in &spoilers {
+            tried.entry(*place).or_insert_with(|| {
+                let (cut, rest) = sum::cut_and_rest(&found[*place]);
+                Tried { fuller: None, all_eps: call.fuller.is_none(), more_digits: false, cut, rest }
+            });
+        }
+        // The charts that want more values of eps, read side by side.
+        let wants = |t: &Tried| !t.all_eps && t.cut >= t.rest;
+        let read = spoilers.iter().copied().filter(|i| wants(&tried[i])).collect::<Vec<_>>();
+        let fuller = parallel(call.options.threads.max(1), read.len(), |i| {
+            let chart = charts[read[i]].description();
+            call.fuller.map_or(Ok(None), |library| library.fuller(chart.channel, &chart.name, chart.eps.len()))
+        });
+        let mut now = vec![];
+        for (place, chart) in read.iter().zip(fuller) {
+            let state = tried.get_mut(place).expect("entered above");
+            state.all_eps = true;
+            state.fuller = chart?;
+            if state.fuller.is_some() {
+                now.push(*place);
+            }
+        }
+        for place in spoilers {
+            let state = tried.get_mut(&place).expect("entered above");
+            if !now.contains(&place) && !state.more_digits && !(state.cut > state.rest) {
+                state.more_digits = true;
+                now.push(place);
+            }
+        }
+        if now.is_empty() {
+            break;
+        }
+        for more_digits in [false, true] {
+            let group = now.iter().copied().filter(|i| tried[i].more_digits == more_digits).collect::<Vec<_>>();
+            if group.is_empty() {
+                continue;
+            }
+            let digits = call.options.integral_digits + if more_digits { MORE_DIGITS } else { 0 };
+            let options = Options { integral_digits: digits, ..call.options.clone() };
+            let again = group.iter().map(|i| tried[i].fuller.as_ref().unwrap_or(&charts[*i])).collect::<Vec<_>>();
+            let counts = again.iter().map(|c| c.description().eps.len()).collect::<Vec<_>>();
+            let results = run(&again, call, &options, false)?;
+            for ((place, values_of_eps), better) in group.into_iter().zip(counts).zip(results) {
+                let before = &mut found[place];
+                let error_before = sum::largest_error(before);
+                let (chart, channel) = (before.chart.clone(), before.channel);
+                let (error, refused) = match better {
+                    Ok(better) => {
+                        let error = sum::largest_error(&better);
+                        let state = tried.get_mut(&place).expect("entered above");
+                        (state.cut, state.rest) = sum::cut_and_rest(&better);
+                        // One that is not better leaves the result before, with its stated errors.
+                        if error < error_before {
+                            *before = better;
+                        }
+                        (Some(error), None)
+                    }
+                    Err(why) => (None, Some(why.to_string())),
+                };
+                log.push(Again { chart, channel, values_of_eps, integral_digits: digits, error_before, error, refused });
             }
         }
     }
-    Ok(())
+    Ok(log)
 }
 
 /// The same, but a refusal ends one chart only. For tests: a sum needs all charts.
 pub fn evaluate_each(charts: &[Chart], event: &Event, options: &Options, context: &RunContext) -> Result<Vec<Result<Evaluation>>> {
-    run(charts, event, options, context, false)
+    run(charts, &Call::new(event, options, context)?, options, false)
 }
 
 /// A job of a call, for a look at it before it runs.
@@ -208,11 +313,12 @@ fn used() -> (f64, f64) {
     (cpu, first("/proc/self/statm", 1).unwrap_or(0.0) * 4096.0 / (1u64 << 30) as f64)
 }
 
-fn run<C: Borrow<Chart> + Sync>(charts: &[C], event: &Event, options: &Options, context: &RunContext, stop: bool) -> Result<Vec<Result<Evaluation>>> {
+/// `options` stand in place of those of the call.
+fn run<C: Borrow<Chart> + Sync>(charts: &[C], call: &Call, options: &Options, stop: bool) -> Result<Vec<Result<Evaluation>>> {
     let begin = Instant::now();
-    let cache = options.save.as_ref().map_or_else(|| Ok(TransportCache::default()), |folder| TransportCache::with_folder(folder))?;
+    let Call { event, context, cache, .. } = call;
     let threads = options.threads.max(1);
-    let (transports, needs) = jobs(charts, event, options, context, &cache)?;
+    let (transports, needs) = jobs(charts, event, options, context, cache)?;
     let each = Options { threads: (threads / needs.len().max(1)).max(1), ..options.clone() };
     let log = |job: usize, from: f64, cpu: f64, refused: Option<&Error>| {
         if options.log {
@@ -228,11 +334,11 @@ fn run<C: Borrow<Chart> + Sync>(charts: &[C], event: &Event, options: &Options, 
         let (from, cpu) = (begin.elapsed().as_secs_f64(), if options.log { used().0 } else { 0.0 });
         let Some((number, node, key)) = transports.get(job) else {
             let chart = charts[job - transports.len()].borrow();
-            let found = if stop { chart.evaluate_open(event, &each, context, &cache) } else { chart.evaluate_with(event, &each, context, &cache) };
+            let found = if stop { chart.evaluate_open(event, &each, context, cache) } else { chart.evaluate_with(event, &each, context, cache) };
             log(job, from, cpu, found.as_ref().err());
             return if stop { found.map(|e| Some(Ok(e))) } else { Ok(Some(found)) };
         };
-        let ask = Carry { event, node, digits: options.integral_digits, check: options.check, threads: each.threads, context, cache: &cache };
+        let ask = Carry { event, node, digits: options.integral_digits, check: options.check, threads: each.threads, context, cache };
         // The cache keeps a failure for the charts that need this transport.
         let carried = charts[*number].borrow().carry(key, &ask);
         log(job, from, cpu, carried.as_ref().err());

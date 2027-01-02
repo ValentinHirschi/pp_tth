@@ -102,6 +102,19 @@ pub(crate) fn largest_error(evaluation: &Evaluation) -> f64 {
     by_channel(std::slice::from_ref(evaluation)).values().map(largest).fold(0.0, f64::max)
 }
 
+/// The same for the part of the errors that more values of eps make smaller, and for the rest.
+pub(crate) fn cut_and_rest(evaluation: &Evaluation) -> (f64, f64) {
+    let of = |error: &dyn Fn(f64, f64) -> f64| {
+        let mut part = evaluation.clone();
+        for line in &mut part.lines {
+            let cut = |k: usize| line.cut.get(k).copied().unwrap_or(0.0);
+            line.errors = line.errors.iter().enumerate().map(|(k, e)| error(*e, cut(k))).collect();
+        }
+        largest_error(&part)
+    };
+    (of(&|_, cut| cut), of(&|all, cut| all - cut))
+}
+
 /// Largest error of a sum; one that is no number counts as the largest.
 fn largest(sum: &Series) -> f64 {
     sum.errors.iter().map(|e| if e.is_nan() { f64::INFINITY } else { *e }).fold(0.0, f64::max)
@@ -157,7 +170,7 @@ mod tests {
             name: LineName { graph: "D1".into(), kind, power_of_n: 1, heavy_loops, light_loops, born_order: None },
             values: vec![Complex::with_val(100, value); ORDERS],
             errors: vec![value / 8.0; ORDERS],
-            second_start_difference: None,
+            cut: vec![], second_start_difference: None,
         };
         let chart = |channel, lines| Evaluation {
             chart: String::new(),
@@ -192,7 +205,7 @@ mod tests {
                 name: LineName { graph: "D1".into(), kind: Kind::TwoLoopTree, power_of_n: 1, heavy_loops: 0, light_loops: 0, born_order: None },
                 values: vec![Complex::with_val(100, value); ORDERS],
                 errors: vec![error; ORDERS],
-                second_start_difference: None,
+                cut: vec![], second_start_difference: None,
             }],
             transports: vec![],
             guarded: true,
@@ -216,6 +229,11 @@ mod tests {
         let allowed = |_, sum: &Series| 1e-6 * size(sum);
         assert_eq!(spoilers(&[chart(1.0, 1e-7), chart(1.0, 1e-3), chart(1.0, 1e-9), chart(1.0, f64::NAN), chart(1.0, 4e-6)], &allowed), [3, 1, 4]);
         assert!(spoilers(&[good(), good()], &allowed).is_empty());
+        // The end of the series in eps apart from the rest.
+        let mut cut = chart(1.0, 4e-6);
+        cut.lines[0].cut = vec![3e-6; ORDERS];
+        let (end, rest) = cut_and_rest(&cut);
+        assert!((end / rest - 3.0).abs() < 1e-9);
         // Two large lines that cancel leave their errors behind.
         assert!(judge(&[chart(1.0, 1e-8), chart(-0.999, 1e-8)], 1e-6).is_err());
     }

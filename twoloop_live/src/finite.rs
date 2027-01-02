@@ -115,7 +115,7 @@ mod tests {
             let mut values = vec![Complex::new(100); ORDERS];
             values[ORDERS - 1] = Complex::with_val(100, value);
             let name = LineName { graph: "D1".into(), kind: Kind::TwoLoopTree, power_of_n, heavy_loops, light_loops: 0, born_order: None };
-            Line { name, values, errors: vec![1e-18; ORDERS], second_start_difference: None }
+            Line { name, values, errors: vec![1e-18; ORDERS], cut: vec![], second_start_difference: None }
         };
         let all = Evaluation {
             chart: String::new(),
