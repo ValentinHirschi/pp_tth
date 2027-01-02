@@ -1,7 +1,12 @@
 //! Master integrals of a chart at an event, carried from a stored one.
+//!
+//! [`IntegralSource`] is the interface. A chart can take its integrals from several systems
+//! of differential equations; one [`Transport`] belongs to one of them.
+use crate::calculator::{TransportCache, TransportKey};
 use crate::common::{WORKING_BITS, fraction, hexadecimal, modulus};
 use crate::equations::{lanes, point};
 use crate::error::{Error, Result};
+use crate::kinematics::Event;
 use rug::{Complex, Rational};
 use rustflow::RunContext;
 use rustflow::collocation::{ClosePoles, CollocationOptions, ErrorGrowth, Shortfall, StartErrors, plan, transport};
@@ -47,6 +52,52 @@ pub struct Integrals {
     pub values: Vec<Vec<Complex>>,
     pub errors: Vec<Vec<f64>>,
     pub report: TransportReport,
+}
+
+/// What a chart asks for.
+pub struct Carry<'a> {
+    pub event: &'a Event,
+    /// Name of the stored event to start from.
+    pub node: &'a str,
+    /// Relative digits of the transport.
+    pub digits: u32,
+    pub threads: usize,
+    pub context: &'a RunContext,
+    /// Transports that other charts at this event may have made.
+    pub cache: &'a TransportCache,
+}
+
+/// The integrals of a chart at an event, in the order of its masters.
+#[derive(Debug, Clone)]
+pub struct ChartIntegrals {
+    /// `values[master][eps]`.
+    pub values: Vec<Vec<Complex>>,
+    /// Absolute, each integral with its own; [`MISSING`] for one that the data do not have.
+    pub errors: Vec<Vec<f64>>,
+    /// One for every transport.
+    pub reports: Vec<TransportReport>,
+}
+
+/// Error of an integral that the data do not have because no numerator needs it. Should a
+/// coefficient need it after all, the error of the line is so large that the call refuses. It
+/// is finite so that a coefficient zero leaves nothing behind.
+pub const MISSING: f64 = 1e200;
+
+/// Gives the integrals of a chart at an event.
+pub trait IntegralSource: Send + Sync {
+    /// Stored events from which this chart can start, the preferred one first.
+    fn nodes(&self) -> Vec<String>;
+
+    /// The transports that [`IntegralSource::at`] will take from the cache, each once. Nothing is
+    /// carried here. Equal keys of two charts mean the same transport.
+    fn transports(&self, ask: &Carry) -> Result<Vec<TransportKey>>;
+
+    /// Makes one of them and leaves it in the cache.
+    fn carry(&self, key: &TransportKey, ask: &Carry) -> Result<()>;
+
+    /// The integrals for all values of eps of the chart. Transports that are not in the cache
+    /// are made.
+    fn at(&self, ask: &Carry) -> Result<ChartIntegrals>;
 }
 
 /// The differential equations of a chart as a record.

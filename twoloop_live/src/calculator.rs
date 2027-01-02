@@ -8,10 +8,12 @@ use rustflow::RunContext;
 use std::collections::HashMap;
 use std::sync::{Arc, Mutex, OnceLock};
 
-/// What decides the result of a transport: digests of the equations and of the node, the
-/// end point, the values of eps and the digits.
+/// What decides the result of a transport: digests of the equations and of the stored
+/// integrals, the end point (exchanged as the system sees it), the values of eps and the digits.
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
-pub(crate) struct TransportKey {
+pub struct TransportKey {
+    /// Name of the system, for people.
+    pub system: String,
     pub equations: String,
     pub node: String,
     pub target: [rug::Rational; 5],

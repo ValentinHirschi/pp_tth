@@ -11,7 +11,7 @@ use crate::coefficients::{CoefficientSource, Coefficients, LANES, Recorded};
 use crate::common::{WORKING_BITS, distance, fraction, modulus, parallel, read};
 use crate::equations::Index;
 use crate::error::{Error, Result};
-use crate::integrals::{Integrals, NodeValues, Transport, TransportReport};
+use crate::integrals::{Carry, ChartIntegrals, IntegralSource, Integrals, NodeValues, Transport, TransportReport};
 use crate::kinematics::{Event, Placement};
 use crate::laurent::{Fit, ORDERS};
 use crate::numerators::Numerator;
@@ -26,9 +26,12 @@ use std::sync::Arc;
 use std::time::Instant;
 
 /// Highest powers of eps of the fit that is given and of those that test it. The values of
-/// eps come in pairs of both signs, so even and odd orders do not see each other: 9 tests the
-/// odd ones only, 10 the even ones too.
-const HIGHEST: [i32; 3] = [8, 9, 10];
+/// eps come in pairs of both signs, so even and odd orders do not see each other: one order
+/// less or more tests the one kind only, two orders the other one too. Charts with a closed
+/// top loop have 8 values of eps and not 16; there the given fit goes through all points.
+fn highest(count: usize) -> [i32; 3] {
+    if count < 14 { [3, 2, 1] } else { [8, 9, 10] }
+}
 
 /// The two production channels.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash, Serialize, Deserialize)]
@@ -147,14 +150,90 @@ pub struct Evaluation {
 /// A chart with its records in memory.
 pub struct Chart {
     description: Description,
-    folder: PathBuf,
     eps: Vec<Rational>,
     coefficients: Box<dyn CoefficientSource>,
-    transport: Transport,
+    integrals: Box<dyn IntegralSource>,
     fits: [Fit; 3],
 }
 
+/// The integrals of a chart folder: one transport for all of them.
+struct FolderIntegrals {
+    description: Description,
+    folder: PathBuf,
+    eps: Vec<Rational>,
+    transport: Transport,
+}
+
+impl FolderIntegrals {
+    fn node(&self, name: &str) -> Result<NodeValues> {
+        if !self.description.nodes.iter().any(|s| s == name) {
+            return Err(Error::Data(format!("chart {} has no node {name:?}", self.description.name)));
+        }
+        let file = format!("node-{name}.json.gz");
+        let bytes = read(&self.folder, &file, self.description.files.get(&file))?;
+        serde_json::from_slice(&bytes).map_err(|e| Error::Data(format!("{file}: {e}")))
+    }
+}
+
+impl FolderIntegrals {
+    fn key(&self, ask: &Carry) -> TransportKey {
+        let digest = |file: &str| self.description.files.get(file).cloned().unwrap_or_default();
+        TransportKey {
+            system: self.description.name.clone(),
+            equations: digest("transport.record.gz"),
+            node: digest(&format!("node-{}.json.gz", ask.node)),
+            target: ask.event.placed(self.description.placement),
+            eps: self.description.eps.clone(),
+            digits: ask.digits,
+        }
+    }
+
+    fn carried(&self, ask: &Carry) -> Result<Arc<Integrals>> {
+        let key = self.key(ask);
+        let target = key.target.clone();
+        ask.cache.get(key, || {
+            let node = self.node(ask.node)?;
+            self.transport.carry(&node, &target, &self.eps, ask.digits, ask.threads, ask.context)
+        })
+    }
+}
+
+impl IntegralSource for FolderIntegrals {
+    fn nodes(&self) -> Vec<String> {
+        self.description.nodes.clone()
+    }
+
+    fn transports(&self, ask: &Carry) -> Result<Vec<TransportKey>> {
+        Ok(vec![self.key(ask)])
+    }
+
+    fn carry(&self, _key: &TransportKey, ask: &Carry) -> Result<()> {
+        self.carried(ask).map(drop)
+    }
+
+    fn at(&self, ask: &Carry) -> Result<ChartIntegrals> {
+        let carried = self.carried(ask)?;
+        Ok(ChartIntegrals { values: carried.values.clone(), errors: carried.errors.clone(), reports: vec![carried.report.clone()] })
+    }
+}
+
 impl Chart {
+    /// A chart from its parts. `coefficients` and `integrals` give their numbers in the order
+    /// of the masters, numerators and values of eps in `description`.
+    pub fn from_parts(description: Description, coefficients: Box<dyn CoefficientSource>, integrals: Box<dyn IntegralSource>) -> Result<Self> {
+        let eps = description.eps.iter().map(|e| fraction(e)).collect::<Result<Vec<_>>>()?;
+        let highest = highest(eps.len());
+        let fits = [
+            Fit::new(&eps, highest[0], WORKING_BITS)?,
+            Fit::new(&eps, highest[1], WORKING_BITS)?,
+            Fit::new(&eps, highest[2], WORKING_BITS)?,
+        ];
+        if description.lines.iter().flat_map(|l| &l.terms).any(|t| t.0 >= description.numerators.len()) {
+            return Err(Error::Data(format!("chart {}: a line asks for a numerator that is not there", description.name)));
+        }
+        Ok(Self { description, eps, coefficients, integrals, fits })
+    }
+
     /// Reads a chart folder. Every file is compared with its digest.
     pub fn load(folder: impl AsRef<Path>) -> Result<Self> {
         let folder = folder.as_ref().to_owned();
@@ -175,14 +254,7 @@ impl Chart {
         let numerators = description.numerators.iter().map(|n| Numerator::from_bytes(&file(n)?));
         let numerators = numerators.collect::<Result<Vec<_>>>()?;
         let eps = description.eps.iter().map(|e| fraction(e)).collect::<Result<Vec<_>>>()?;
-        let fits = [
-            Fit::new(&eps, HIGHEST[0], WORKING_BITS)?,
-            Fit::new(&eps, HIGHEST[1], WORKING_BITS)?,
-            Fit::new(&eps, HIGHEST[2], WORKING_BITS)?,
-        ];
-        let sizes = description.transport_functions.len() == description.masters.len()
-            && description.lines.iter().flat_map(|l| &l.terms).all(|t| t.0 < numerators.len());
-        if !sizes {
+        if description.transport_functions.len() != description.masters.len() {
             return Err(Error::Data("chart.json: sizes do not agree".into()));
         }
         let recorded = Recorded {
@@ -193,7 +265,8 @@ impl Chart {
             masters: description.masters.clone(),
         };
         let transport = Transport { record: transport, functions: description.transport_functions.clone() };
-        Ok(Self { description, folder, eps, coefficients: Box::new(recorded), transport, fits })
+        let integrals = FolderIntegrals { description: description.clone(), folder, eps, transport };
+        Self::from_parts(description, Box::new(recorded), Box::new(integrals))
     }
 
     /// Takes another source of the coefficients, a compiled one for example.
@@ -202,30 +275,48 @@ impl Chart {
         self
     }
 
-    /// The integrals of the chart at a stored event.
-    pub fn node(&self, name: &str) -> Result<NodeValues> {
-        if !self.description.nodes.iter().any(|s| s == name) {
-            return Err(Error::Data(format!("chart {} has no node {name:?}", self.description.name)));
-        }
-        let file = format!("node-{name}.json.gz");
-        let bytes = read(&self.folder, &file, self.description.files.get(&file))?;
-        serde_json::from_slice(&bytes).map_err(|e| Error::Data(format!("{file}: {e}")))
+    /// Stored events from which the chart can start, the preferred one first.
+    pub fn nodes(&self) -> Vec<String> {
+        self.integrals.nodes()
     }
 
-    fn carried(&self, event: &Event, node: &str, options: &Options, threads: usize, context: &RunContext, cache: &TransportCache) -> Result<Arc<Integrals>> {
-        let target = event.placed(self.description.placement);
-        let digest = |file: &str| self.description.files.get(file).cloned().unwrap_or_default();
-        let key = TransportKey {
-            equations: digest("transport.record.gz"),
-            node: digest(&format!("node-{node}.json.gz")),
-            target: target.clone(),
-            eps: self.description.eps.clone(),
-            digits: options.integral_digits,
+    /// Names of the stored events that an evaluation starts from, one or two.
+    fn starts(&self, options: &Options) -> Result<Vec<String>> {
+        let first = match &options.start {
+            Some(name) => name.clone(),
+            None => self.nodes().into_iter().next().ok_or_else(|| Error::Data(format!("chart {}: no node", self.description.name)))?,
         };
-        cache.get(key, || {
-            let node = self.node(node)?;
-            self.transport.carry(&node, &target, &self.eps, options.integral_digits, threads, context)
-        })
+        if options.second_start.as_ref() == Some(&first) {
+            return Err(Error::Unsupported("the second start event is the first one".into()));
+        }
+        Ok(std::iter::once(first).chain(options.second_start.clone()).collect())
+    }
+
+    /// The transports that [`Chart::evaluate_with`] will take from the cache, each with the
+    /// stored event it starts from. Nothing is carried here. To share the work, make each
+    /// different key once with [`Chart::carry`] and evaluate with the same cache then.
+    pub fn transports(&self, event: &Event, options: &Options, context: &RunContext, cache: &TransportCache) -> Result<Vec<(String, TransportKey)>> {
+        let mut all = vec![];
+        for node in self.starts(options)? {
+            let keys = self.integrals.transports(&Carry { event, node: &node, digits: options.integral_digits, threads: 1, context, cache })?;
+            all.extend(keys.into_iter().map(|key| (node.clone(), key)));
+        }
+        Ok(all)
+    }
+
+    /// Makes one transport of [`Chart::transports`] and leaves it in `ask.cache`.
+    pub fn carry(&self, key: &TransportKey, ask: &Carry) -> Result<()> {
+        self.integrals.carry(key, ask)
+    }
+
+    fn carried(&self, ask: &Carry) -> Result<ChartIntegrals> {
+        let found = self.integrals.at(ask)?;
+        let (masters, count) = (self.description.masters.len(), self.eps.len());
+        let good = found.values.len() == masters
+            && found.errors.len() == masters
+            && found.values.iter().all(|v| v.len() == count)
+            && found.errors.iter().all(|v| v.len() == count);
+        if good { Ok(found) } else { Err(Error::Internal(format!("chart {}: the integrals have other sizes", self.description.name))) }
     }
 
     pub fn description(&self) -> &Description {
@@ -240,18 +331,11 @@ impl Chart {
     /// The same with transports that other charts at this event can use too.
     pub fn evaluate_with(&self, event: &Event, options: &Options, context: &RunContext, cache: &TransportCache) -> Result<Evaluation> {
         let begin = Instant::now();
-        let first = match &options.start {
-            Some(name) => name,
-            None => self.description.nodes.first().ok_or_else(|| Error::Data("no node".into()))?,
-        };
-        let starts: Vec<&String> = std::iter::once(first).chain(&options.second_start).collect();
-        if options.second_start.as_ref() == Some(first) {
-            return Err(Error::Unsupported("the second start event is the first one".into()));
-        }
+        let starts = self.starts(options)?;
         let threads = options.threads.max(1);
         let (coefficients, integrals) = if threads == 1 {
             let coefficients = self.coefficients.at(event, &self.eps, 1, context)?;
-            let carried = starts.iter().map(|s| self.carried(event, s, options, 1, context, cache));
+            let carried = starts.iter().map(|s| self.carried(&Carry { event, node: s, digits: options.integral_digits, threads: 1, context, cache }));
             (coefficients, carried.collect::<Result<Vec<_>>>()?)
         } else {
             // Side by side: the coefficients need at most one thread for every group of lanes.
@@ -261,19 +345,23 @@ impl Chart {
                 let coefficients = scope.spawn(|| self.coefficients.at(event, &self.eps, groups, context));
                 let at_once = (threads - groups).min(starts.len()).max(1);
                 let carried = parallel(at_once, starts.len(), |i| {
-                    self.carried(event, starts[i], options, each, context, cache)
+                    self.carried(&Carry { event, node: &starts[i], digits: options.integral_digits, threads: each, context, cache })
                 });
                 let coefficients = coefficients.join().expect("no panic")?;
                 Ok::<_, Error>((coefficients, carried.into_iter().collect::<Result<Vec<_>>>()?))
             })?
         };
         context.cancellation.check()?;
-        let guarded = integrals[0].report.guarded || integrals.len() > 1;
-        if !guarded && !options.unguarded {
+        let open = integrals[0].reports.iter().find(|r| !r.guarded);
+        let guarded = open.is_none() || integrals.len() > 1;
+        if let Some(open) = open
+            && !guarded
+            && !options.unguarded
+        {
             return Err(Error::Accuracy(format!(
                 "chart {}: poles of the equations close to the way were not tested (poles: {}, growth of errors: {}); \
                  give a second start event",
-                self.description.name, integrals[0].report.close_poles, integrals[0].report.error_growth
+                self.description.name, open.close_poles, open.error_growth
             )));
         }
         let mut lines = self.lines(event, &coefficients, &integrals[0])?;
@@ -309,14 +397,14 @@ impl Chart {
             chart: self.description.name.clone(),
             channel: self.description.channel,
             lines,
-            transports: integrals.iter().map(|i| i.report.clone()).collect(),
+            transports: integrals.iter().flat_map(|i| i.reports.iter().cloned()).collect(),
             seconds_numerators: coefficients.seconds_numerators,
             seconds_coefficients: coefficients.seconds_reduction,
             seconds_total: begin.elapsed().as_secs_f64(),
         })
     }
 
-    fn lines(&self, event: &Event, coefficients: &Coefficients, integrals: &Integrals) -> Result<Vec<Line>> {
+    fn lines(&self, event: &Event, coefficients: &Coefficients, integrals: &ChartIntegrals) -> Result<Vec<Line>> {
         // 2/((16 pi^2)^2 m_t^2)
         let pi = Float::with_val(WORKING_BITS, Constant::Pi);
         let loops = Float::with_val(WORKING_BITS, &pi * &pi) * 16u32;
