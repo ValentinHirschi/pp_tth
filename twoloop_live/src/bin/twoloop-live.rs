@@ -396,7 +396,7 @@ fn run() -> Result<Value> {
             line
         });
         json!({"chart": e.chart, "channel": e.channel, "guarded": e.guarded, "lines": lines.collect::<Vec<_>>(),
-               "transports": e.transports, "seconds": {"numerators": e.seconds_numerators,
+               "transports": e.transports, "doubles": e.doubles, "seconds": {"numerators": e.seconds_numerators,
                "coefficients": e.seconds_coefficients, "total": e.seconds_total, "cpu": e.cpu_seconds}})
     });
     let charts = charts.collect::<Vec<_>>();

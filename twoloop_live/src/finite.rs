@@ -113,6 +113,7 @@ mod tests {
             guarded: true,
             seconds_numerators: 0.0,
             seconds_coefficients: 0.0,
+            doubles: 0,
             seconds_total: 0.0,
             cpu_seconds: 0.0,
             around: None,

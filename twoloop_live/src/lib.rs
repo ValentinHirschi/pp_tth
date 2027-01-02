@@ -21,6 +21,7 @@ pub mod integrals;
 pub mod kinematics;
 pub mod known;
 pub mod laurent;
+mod long;
 pub mod loops;
 mod needs;
 pub mod numerators;

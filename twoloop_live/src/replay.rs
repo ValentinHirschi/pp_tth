@@ -3,6 +3,7 @@
 //! Stored is only which equations, in which order, and where an entry is exactly zero. The
 //! pattern of the elimination is found again while the numbers are calculated, because the
 //! columns are always taken from the most difficult integral down.
+use crate::long::Long;
 use crate::order::{PRIME, order};
 #[cfg(target_arch = "x86_64")]
 use crate::wide::{Avx2, Avx512};
@@ -148,7 +149,7 @@ pub struct Record {
 }
 
 /// An operator with numbers at an event: `a[i][k] = (j, factor)` and `b[i]`.
-struct Operator {
+pub(crate) struct Operator {
     a: Vec<Vec<(usize, Rational)>>,
     b: Vec<Rational>,
     /// Whether `b[i]` is different from zero at a general event.
@@ -272,7 +273,7 @@ fn terms_at(e: &Equations, v: &[Rational; 5], higgs: &Rational) -> Res<Vec<Opera
 }
 
 /// Columns and terms of the equations, the same at every event.
-struct Layout {
+pub(crate) struct Layout {
     keys: Vec<u64>,
     columns: HashMap<u64, u32, Mix>,
     /// Column and number in the table of factors, row by row.
@@ -389,7 +390,7 @@ fn layout(e: &Equations, ops: &[Operator]) -> Layout {
 }
 
 /// One set of numbers that goes through the elimination.
-trait Sheet: Send {
+pub(crate) trait Sheet: Send {
     fn begin(&mut self);
     fn terms(&mut self, slots: &[u32], terms: &[(u32, u16)], locals: usize);
     /// Subtracts a finished row times the number at `slot`.
@@ -823,20 +824,28 @@ impl Sweep<'_> {
     }
 }
 
-/// The factors of the equations at an event and eight values of eps.
-fn table<T: Number>(ops: &[Operator], layout: &Layout, eps: &[Rational]) -> Vec<T> {
-    let dimension: Vec<Rational> = eps.iter().map(|e| 4 - Rational::from(e * 2)).collect();
-    let mut out = vec![T::from_rationals(&dimension)];
+/// The factors of the equations at an event in the order of their places, without the first one,
+/// the dimension. They do not depend on eps.
+pub(crate) fn factors(ops: &[Operator], layout: &Layout, mut put: impl FnMut(Rational)) {
+    let mut next = 1;
     for (op, places) in ops.iter().zip(&layout.places) {
         for i in 0..LINES {
             let factors = std::iter::once(&op.b[i]).chain(op.a[i].iter().map(|x| &x.1));
             let places = std::iter::once(&places[i].0).chain(&places[i].1);
             for (x, place) in factors.zip(places) {
-                debug_assert_eq!(out.len(), *place as usize);
-                out.extend((-8i32..8).map(|n| T::from_rationals(&[Rational::from(x * -n)])));
+                debug_assert_eq!(next, *place as usize);
+                (-8i32..8).for_each(|n| put(Rational::from(x * -n)));
+                next += VALUES as usize;
             }
         }
     }
+}
+
+/// All factors, for eight values of eps.
+fn table<T: Number>(ops: &[Operator], layout: &Layout, eps: &[Rational]) -> Vec<T> {
+    let dimension: Vec<Rational> = eps.iter().map(|e| 4 - Rational::from(e * 2)).collect();
+    let mut out = vec![T::from_rationals(&dimension)];
+    factors(ops, layout, |x| out.push(T::from_rationals(&[x])));
     out
 }
 
@@ -874,6 +883,21 @@ fn numbers<T: Number>(e: &Equations, ops: &[Operator], l: &Layout, words: &[Vec<
 /// `[word][k] = (master, value in eight lanes)`, for one group of values of eps. A number after
 /// the last master stands for other integrals, which must cancel.
 pub type Values<T> = Vec<Vec<(usize, T)>>;
+
+/// What [`Record::judged`] reads of a number with several lanes.
+trait Lane {
+    fn lane(&self, lane: usize) -> Float;
+}
+impl<T: Number> Lane for T {
+    fn lane(&self, lane: usize) -> Float {
+        self.float(lane)
+    }
+}
+impl Lane for Vec<Float> {
+    fn lane(&self, lane: usize) -> Float {
+        self[lane].clone()
+    }
+}
 
 impl Record {
     /// Bytes that the coefficients of so many numerators need at `eps` values of eps, if the
@@ -1059,6 +1083,9 @@ impl Record {
     /// done with four and three doubles, and with five and four. A record can say that its
     /// chart begins with more than three.
     ///
+    /// What five doubles do not reach is done with [`Long`] numbers, which have as many bits as
+    /// needed: an event close to a zero of a pivot, but not on it, can cost more than sixty digits.
+    ///
     /// `words` may be rounded (to 300 bits or more); `exact` is asked for them only where
     /// exact numbers are needed.
     pub fn coefficients(&self, point: &Point, words: &[Vec<Request>], exact: Exact, eps: &[Rational], threads: usize, stop: Stop) -> Res<Coefficients> {
@@ -1072,14 +1099,14 @@ impl Record {
         let attempt = |record: &Self, doubles: u8| -> Res<Coefficients> {
             if doubles == 3 {
                 let (v, g) = record.shared::<Wide<3>, Wide<2>>(point, words, &groups, threads, stop)?;
-                return Ok(record.judged(&v, &g, &groups));
+                return Ok(record.judged(&v, &g, &groups, Wide::<3>::BITS, Wide::<2>::BITS));
             }
             if doubles == 4 {
                 let (v, g) = record.shared::<Wide<4>, Wide<3>>(point, words, &groups, threads, stop)?;
-                return Ok(record.judged(&v, &g, &groups));
+                return Ok(record.judged(&v, &g, &groups, Wide::<4>::BITS, Wide::<3>::BITS));
             }
             let (v, g) = record.shared::<Wide<5>, Wide<4>>(point, words, &groups, threads, stop)?;
-            Ok(record.judged(&v, &g, &groups))
+            Ok(record.judged(&v, &g, &groups, Wide::<5>::BITS, Wide::<4>::BITS))
         };
         let in_order = |mut found: Coefficients, special: bool| {
             let mut places = vec![0; eps.len()];
@@ -1092,22 +1119,31 @@ impl Record {
             found
         };
         let mut doubles = self.doubles;
+        // Once five doubles were not enough: the bits, and the numerators without rounding.
+        let mut long: Option<u32> = None;
+        let mut full: Option<Vec<Vec<Request>>> = None;
         let mut special: Option<Self> = None;
         let mut zero: Option<Vec<Vec<bool>>> = None;
         loop {
-            let found = match attempt(special.as_ref().unwrap_or(self), doubles) {
-                Err(Fault::Pivot(_)) if zero.is_none() => None,
+            let record = special.as_ref().unwrap_or(self);
+            let found = match long {
+                None => attempt(record, doubles),
+                Some(bits) => record.long(point, full.as_ref().expect("made before"), &groups, bits, stop),
+            };
+            let found = match found {
+                // Too large or too small for a double, if it is not a zero.
+                Err(Fault::Pivot(_)) if long.is_none() => None,
                 other => Some(other?),
             };
             if zero.is_none() && found.as_ref().is_none_or(|f| f.worst() > goal) {
                 // Exact numbers: which coefficients vanish, and whether a pivot does.
-                let words = exact()?;
-                match self.vanishing(point, &words) {
+                let words = &*full.insert(exact()?);
+                match self.vanishing(point, words) {
                     Ok(z) => zero = Some(z),
                     Err(Fault::Stopped) => return Err(Fault::Stopped),
                     Err(_) => {
                         let own = self.special(point, stop)?;
-                        zero = Some(own.vanishing(point, &words)?);
+                        zero = Some(own.vanishing(point, words)?);
                         special = Some(own);
                         continue;
                     }
@@ -1118,23 +1154,50 @@ impl Record {
                 if found.worst() <= goal {
                     return Ok(in_order(found, special.is_some()));
                 }
-                if doubles == 5 {
-                    let left = format!("relative error {:.1e} with five doubles", found.worst());
+                if let Some(bits) = long.filter(|b| *b >= MOST_BITS) {
+                    let left = format!("relative error {:.1e} with {bits} bits", found.worst());
                     return Err(Fault::Accuracy(format!("{}: {left}", crate::error::DIGITS)));
                 }
             }
-            doubles = (doubles + 1).min(5);
+            if doubles < 5 {
+                doubles += 1;
+            } else {
+                long = Some(long.map_or(FIRST_BITS, |bits| 2 * bits));
+            }
         }
     }
 
-    fn judged<T: Number, G: Number>(&self, v: &[Values<T>], guard: &Values<G>, groups: &[&[Rational]]) -> Coefficients {
+    /// The coefficients with `bits` bits, and with one limb less beside them for the first group.
+    fn long(&self, point: &Point, words: &[Vec<Request>], groups: &[&[Rational]], bits: u32, stop: Stop) -> Res<Coefficients> {
+        let ops = operators(&self.equations, point)?;
+        let l = layout(&self.equations, &ops);
+        let columns = word_columns(&l, &self.equations.sectors, words)?;
+        let alive = |x: &&Request| self.equations.sectors[sector(&x.0)];
+        let words: Vec<Vec<&Request>> = words.iter().map(|w| w.iter().filter(alive).collect()).collect();
+        let less = bits - 64;
+        let all = groups.iter().map(|e| (bits, *e)).chain([(less, groups[0])]);
+        let mut all: Vec<Long> = all.map(|(bits, e)| Long::new(bits, &ops, &l, &words, e)).collect();
+        let sweep = Sweep { layout: &l, zeros: &self.zeros, last: &self.last, words: &columns, record: false, most: u64::MAX };
+        let mut sheets: Vec<Box<dyn Sheet + '_>> = all.iter_mut().map(|s| Box::new(s) as Box<dyn Sheet>).collect();
+        sweep.run(&mut sheets, stop)?;
+        drop(sheets);
+        let place: HashMap<u64, usize> = self.equations.masters.iter().enumerate().map(|(i, m)| (pack(m), i)).collect();
+        let name = |c: u32| place.get(&l.keys[c as usize]).copied().unwrap_or(place.len());
+        let named = |s: Long| s.out.into_iter().map(|w| w.into_iter().map(|(c, v)| (name(c), v)).collect()).collect();
+        let mut all: Vec<Values<Vec<Float>>> = all.into_iter().map(named).collect();
+        let guard = all.pop().expect("the last one");
+        Ok(self.judged(&all, &guard, groups, bits, less))
+    }
+
+    /// `v` with `bits` bits against `guard` with `less`.
+    fn judged<T: Lane, G: Lane>(&self, v: &[Values<T>], guard: &Values<G>, groups: &[&[Rational]], bits: u32, less: u32) -> Coefficients {
         let (words, masters) = (guard.len(), self.equations.masters.len());
-        let mut out = Coefficients { values: vec![vec![None; masters]; words], errors: vec![vec![0.0; masters]; words], sizes: vec![0.0; words], open: vec![0.0; words], doubles: T::BITS.div_ceil(53), special: false };
-        let safety = if T::BITS > Wide::<3>::BITS { 64.0 * SAFETY } else { SAFETY };
+        let mut out = Coefficients { values: vec![vec![None; masters]; words], errors: vec![vec![0.0; masters]; words], sizes: vec![0.0; words], open: vec![0.0; words], doubles: bits.div_ceil(53), special: false };
+        let safety = if bits > Wide::<3>::BITS { 64.0 * SAFETY } else { SAFETY };
         for w in 0..words {
             let mut largest = 0f64;
             for (k, (master, g)) in guard[w].iter().enumerate() {
-                let number = |group: usize, lane: usize| v[group][w][k].1.float(lane);
+                let number = |group: usize, lane: usize| v[group][w][k].1.lane(lane);
                 let all: Vec<Float> = (0..groups.len()).flat_map(|i| (0..groups[i].len()).map(move |l| (i, l))).map(|(i, l)| number(i, l)).collect();
                 let size = all.iter().fold(0f64, |m, x| m.max(x.to_f64().abs()));
                 if *master == masters {
@@ -1144,11 +1207,11 @@ impl Record {
                 }
                 let mut lost = 0f64;
                 for lane in 0..groups[0].len() {
-                    let d = (g.float(lane) - &all[lane]).to_f64().abs();
+                    let d = (g.lane(lane) - &all[lane]).to_f64().abs();
                     lost = if d.is_finite() && size.is_finite() { lost.max(d) } else { f64::INFINITY };
                 }
                 largest = largest.max(lost);
-                let error = (lost + size * 2f64.powi(-(G::BITS as i32))) * 2f64.powi(-53) * safety;
+                let error = (lost + size * 2f64.powi(-(less as i32))) * 2f64.powi(less as i32 - bits as i32) * safety;
                 out.sizes[w] = out.sizes[w].max(size);
                 out.errors[w][*master] = error;
                 if size > 0.0 || !error.is_finite() {
@@ -1168,6 +1231,10 @@ impl Record {
 /// The estimated errors are larger than the differences they are made of by this factor; with
 /// four doubles by 64 times more. Measured over all charts at two events.
 const SAFETY: f64 = 256.0;
+/// The bits after five doubles, doubled until they are enough.
+const FIRST_BITS: u32 = 512;
+/// More would take hours: a loss of thousands of digits is a damaged record.
+const MOST_BITS: u32 = 1 << 14;
 /// So many times the usual products may a record for one event have. Five neighbours cost five times as much as a chart.
 const LONG: u64 = 3;
 /// The shorter numbers must be this good, relative to the largest coefficient.
@@ -1417,5 +1484,94 @@ impl<S: Sheet + ?Sized> Sheet for &mut S {
     }
     fn results(&mut self, word: usize, columns: &[u32], slots: &[u32]) {
         (**self).results(word, columns, slots)
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    const ROWS: usize = 6;
+    const COLUMNS: usize = 10;
+
+    /// Full rows; the second pivot is `small` once the first column is out.
+    fn rows(small: &Rational) -> Vec<Vec<Rational>> {
+        let mut seed = 7u64;
+        let mut next = || {
+            seed = seed.wrapping_mul(0x5851_f42d_4c95_7f2d).wrapping_add(1);
+            Rational::from(((seed >> 40) as i64 - (1 << 23), 1_299_709))
+        };
+        let mut a: Vec<Vec<Rational>> = (0..=ROWS).map(|_| (0..COLUMNS).map(|_| next()).collect()).collect();
+        let (first, second) = (COLUMNS - 1, COLUMNS - 2);
+        a[1][second] = Rational::from(&a[1][first] * &a[0][second]) / &a[0][first] + small;
+        a
+    }
+    /// The last row without the columns of the others, the highest first.
+    fn exact(mut a: Vec<Vec<Rational>>) -> Vec<Rational> {
+        for r in 0..ROWS {
+            let (done, rest) = a.split_at_mut(r + 1);
+            let pivot = COLUMNS - 1 - r;
+            for row in rest {
+                let c = Rational::from(&row[pivot] / &done[r][pivot]);
+                row.iter_mut().zip(&done[r]).for_each(|(x, y)| *x -= Rational::from(&c * y));
+            }
+        }
+        a.pop().expect("the word")[..COLUMNS - ROWS].to_vec()
+    }
+    fn eliminate(a: &[Vec<Rational>], sheet: &mut dyn Sheet) {
+        let layout = Layout {
+            keys: vec![0; COLUMNS],
+            columns: Default::default(),
+            terms: (0..ROWS * COLUMNS).map(|k| ((k % COLUMNS) as u32, k as u16)).collect(),
+            start: (0..=ROWS).map(|r| (r * COLUMNS) as u32).collect(),
+            places: vec![],
+        };
+        assert_eq!(a.len(), ROWS + 1);
+        let words = [(0..COLUMNS as u32).collect()];
+        let sweep = Sweep { layout: &layout, zeros: &[], last: &[], words: &words, record: false, most: u64::MAX };
+        sweep.run(&mut [Box::new(sheet)], &|| false).expect("no pivot vanishes");
+    }
+    /// Largest error relative to the largest number.
+    fn worst(exact: &[Rational], found: impl Fn(usize) -> Float) -> f64 {
+        let size = exact.iter().map(|x| x.to_f64().abs()).fold(0.0, f64::max);
+        let error = |(k, x): (usize, &Rational)| (found(k) - x).to_f64().abs() / size;
+        exact.iter().enumerate().map(error).fold(0.0, f64::max)
+    }
+    fn long(a: &[Vec<Rational>], bits: u32) -> f64 {
+        // The second lane has the same equations times three.
+        let two = |x: &Rational, f: i32| [Float::with_val(bits, x), Float::with_val(bits, Rational::from(x * f))];
+        let table = a[..ROWS].iter().flatten().flat_map(|x| two(x, 3)).collect();
+        let mut sheet = Long::of(bits, 2, table, vec![a[ROWS].iter().flat_map(|x| two(x, 1)).collect()]);
+        eliminate(a, &mut sheet);
+        let exact = exact(a.to_vec());
+        let out = &sheet.out[0];
+        assert!(out.iter().enumerate().all(|(k, x)| x.0 == k as u32) && out.len() == exact.len());
+        (0..2).map(|lane| worst(&exact, |k| out[k].1[lane].clone())).fold(0.0, f64::max)
+    }
+    fn five(a: &[Vec<Rational>]) -> f64 {
+        let number = |x: &Rational| Wide::<5>::from_rationals(std::slice::from_ref(x));
+        let mut sheet = Numbers {
+            table: a[..ROWS].iter().flatten().map(number).collect(),
+            words: vec![a[ROWS].iter().map(number).collect()],
+            done: vec![],
+            row: vec![],
+            out: vec![],
+            wide: vectors(),
+        };
+        eliminate(a, &mut sheet);
+        worst(&exact(a.to_vec()), |k| sheet.out[0][k].1.float(0))
+    }
+
+    #[test]
+    fn long_numbers_reach_what_five_doubles_do_not() {
+        let easy = rows(&Rational::from((3, 7)));
+        assert!(five(&easy) < 1e-70);
+        assert!(long(&easy, 512) < 1e-140);
+        // A pivot close to zero costs its size, more than once.
+        let small = Rational::from((1, rug::Integer::from(rug::Integer::u_pow_u(10, 60))));
+        let close = rows(&small);
+        assert!(five(&close) > 1e-30);
+        assert!(long(&close, 512) < 1e-80);
+        assert!(long(&close, 1024) < 1e-230);
     }
 }

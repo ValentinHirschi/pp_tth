@@ -38,6 +38,8 @@ struct ChartFile {
     guarded: bool,
     /// Values of eps of the points of all lines that have some.
     eps: Vec<String>,
+    /// Length of the numbers of the coefficients.
+    doubles: u32,
     lines: Vec<LineFile>,
     transports: Vec<TransportReport>,
 }
@@ -122,6 +124,7 @@ impl Saved {
             guarded: file.guarded,
             seconds_numerators: 0.0,
             seconds_coefficients: 0.0,
+            doubles: file.doubles,
             seconds_total: 0.0,
             cpu_seconds: 0.0,
             // Charts from neighbours are not saved.
@@ -142,7 +145,7 @@ impl Saved {
         // All lines of a chart share their values of eps.
         let eps = found.lines.iter().find_map(|l| l.points.as_ref()).map_or_else(Vec::new, |p| p.fits.eps.iter().map(ToString::to_string).collect());
         let lines = found.lines.iter().map(line).collect();
-        self.put(key, &ChartFile { chart: key.into(), name: found.chart.clone(), channel: found.channel, guarded: found.guarded, eps, lines, transports: found.transports.clone() })
+        self.put(key, &ChartFile { chart: key.into(), name: found.chart.clone(), channel: found.channel, guarded: found.guarded, eps, doubles: found.doubles, lines, transports: found.transports.clone() })
     }
 
     fn take<T: serde::de::DeserializeOwned>(&self, name: &str) -> Option<T> {
@@ -244,6 +247,7 @@ mod tests {
             guarded: false,
             seconds_numerators: 1.0,
             seconds_coefficients: 1.0,
+            doubles: 10,
             seconds_total: 1.0,
             cpu_seconds: 1.0,
             around: None,
@@ -254,7 +258,7 @@ mod tests {
         assert_eq!((&back.chart, &back.lines[0].name, &back.lines[0].values, back.guarded), (&chart.chart, &chart.lines[0].name, &chart.lines[0].values, false));
         let same = back.lines[0].points.as_ref().unwrap();
         assert_eq!((&same.fits.eps, &same.values, &same.errors, &back.lines[0].cut), (&eps, &points.values, &points.errors, &vec![0.05]));
-        assert!(back.transports[0].saved && back.cpu_seconds == 0.0);
+        assert!(back.transports[0].saved && back.cpu_seconds == 0.0 && back.doubles == 10);
         std::fs::remove_dir_all(folder).unwrap();
     }
 }
