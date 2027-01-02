@@ -96,3 +96,17 @@ def test_calls_from_several_threads():
     [w.start() for w in workers]
     [w.join() for w in workers]
     assert len(set(out)) == 1 and len(out) == 4
+
+
+def test_lines_for_a_file():
+    file = io.StringIO()
+    display = pp_tth.progress.LineDisplay(stream=file)
+    state = {"calculations_done": 0, "calculations_total": 1, "fraction": 0.1, "status": "running", "detail": "charts", "title": "x"}
+    for elapsed in (1, 9.9, 10, 30, 69.9, 70.1, 100):
+        display({**state, "elapsed": elapsed})
+    display({**state, "elapsed": 101, "status": "done", "finished": True})
+    assert len(file.getvalue().splitlines()) == 3
+    # A short call says nothing.
+    file = io.StringIO()
+    pp_tth.progress.LineDisplay(stream=file)({**state, "elapsed": 1, "status": "done", "finished": True})
+    assert file.getvalue() == ""

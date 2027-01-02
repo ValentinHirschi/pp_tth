@@ -1,7 +1,7 @@
 """Live displays of a running call, as in pp_hj.
 
 ``Calculator.evaluate`` takes ``progress=``: None (that of the calculator, by default none), False (none), True (``default_display``: one
-line on a terminal, a bar in marimo, a line in Jupyter) or a callable. The callable gets the state about ten times a second, a dict:
+line on a terminal, one every minute in a file, a bar in marimo, a line in Jupyter) or a callable. The callable gets the state about ten times a second, a dict:
 ``title``, ``status`` (``"running"``, ``"cancelling"`` after an interrupt, then once ``"done"``, ``"failed"`` or ``"cancelled"``),
 ``finished``, ``detail`` (the calculation begun last), ``points_total``, ``calculations_done`` and ``calculations_total`` (one for each point
 and kind of term), ``fraction`` (None at the beginning), ``elapsed`` in seconds and ``left``, the forecast of the seconds left in the
@@ -17,7 +17,7 @@ import shutil
 import sys
 import time
 
-__all__ = ["JupyterDisplay", "MarimoDisplay", "Recorder", "TerminalDisplay", "default_display", "describe", "eta"]
+__all__ = ["JupyterDisplay", "LineDisplay", "MarimoDisplay", "Recorder", "TerminalDisplay", "default_display", "describe", "eta"]
 
 # A display appears only for calls that take longer than this.
 DELAY = 0.4
@@ -100,6 +100,26 @@ class TerminalDisplay:
             line = line[: max(columns - 2, 10)] + "…"
         self.stream.write("\r\x1b[2K" + line)
         self.stream.flush()
+
+
+class LineDisplay:
+    """For a file or a batch job: a line on standard error after ten seconds and then every minute, and a closing line."""
+
+    def __init__(self, title: str = "pp_tth", stream=None, first: float = 10.0, every: float = 60.0):
+        self.title, self.next, self.every = title, first, every
+        self.stream = stream if stream is not None else sys.stderr
+        self.shown = False
+
+    def __call__(self, state: dict) -> None:
+        elapsed = state.get("elapsed", 0.0)
+        if state.get("finished"):
+            line = _summary(state) if self.shown else None
+        else:
+            line = f"pp_tth: {describe(state)}" if elapsed >= self.next else None
+        if line is not None:
+            self.shown, self.next = True, elapsed + self.every
+            self.stream.write(line + "\n")
+            self.stream.flush()
 
 
 class MarimoDisplay:
@@ -191,12 +211,12 @@ def _in_jupyter() -> bool:
 
 
 def default_display(title: str = "pp_tth"):
-    """The display for ``progress=True``; None if standard error is no terminal and there is no notebook."""
+    """The display for ``progress=True``; None if there is no standard error and no notebook."""
     if _in_marimo():
         return MarimoDisplay(title)
     if _in_jupyter():
         return JupyterDisplay(title)
     stream = sys.stderr
-    if stream is not None and hasattr(stream, "isatty") and stream.isatty():
-        return TerminalDisplay(title)
-    return None
+    if stream is None:
+        return None
+    return TerminalDisplay(title) if hasattr(stream, "isatty") and stream.isatty() else LineDisplay(title)
