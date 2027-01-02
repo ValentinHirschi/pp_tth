@@ -24,7 +24,7 @@ nodes/grown/NAME.node                      points added on this machine; never t
 ```
 `CHANNEL` is `gg` or `qqbar`. Every `.zst` is one zstd frame, so that a chart is read without the others. `loops/` holds the files of the crate `factor_live`, unchanged. All numbers are little-endian.
 
-Recorded eliminations follow from the equations. Those for the coefficients are in the data, because a record serves all exchanges of a family and is small; the list `reductions/CHANNEL.json` gives for each chart the file and the exchange from the chart to the recorded one (not that of its transport). Without them a program makes its own. Records of the differential equations are not in the data: a program makes one in some seconds when it first needs it.
+Recorded eliminations follow from the equations. Those for the coefficients are in the data, because a record serves all exchanges of a family and is small; the list `reductions/CHANNEL.json` gives for each chart the file and the exchange from the chart to the recorded one (not that of its transport). The list also names charts of parts that may not be installed. Without them a program makes its own. Records of the differential equations are not in the data: a program makes one in some seconds when it first needs it.
 
 ## charts/PART.json
 ```
@@ -91,7 +91,7 @@ A part is one tar file, uncompressed because its files are. It starts with `inde
 | `qqbar-top` | quarks | charts with a closed top loop |
 | `gg-factors` | gluons | tables of the graphs that are products of one-loop integrals or hold a self-energy |
 | `qqbar-factors` | quarks | the same for quarks; `factors-qq-top` holds all products with a closed top loop, which are therefore no charts of `qqbar-top` |
-| later: `gg-light` | gluons | further numerators with a closed light loop |
+| `gg-light` | gluons | eleven charts `light-NAME` with a closed light loop: families, masters and ways of the charts `NAME`, other numerators; the other graphs with a light loop are in `factors-gg-light` |
 | `node-T2` | both | the first node |
 
 Further graphs for a family that is already there come as charts with a name of their own, with their numerators and a copy of the equations; nothing in the older part changes. Two parts may hold the same file with the same content, for example a system that both channels use. The library knows name, size and SHA-256 of every part (`src/release.json`).
