@@ -24,7 +24,7 @@ quark_nl1 = { path = "../quark_nl1", default-features = false, features = ["gmp"
 # Renormalisation and infrared subtraction; predicts the poles of the bare sum.
 twoloop_scheme = { path = "../twoloop_scheme" }
 # Without "automatic": its reductions need rustred, which alone compiles for half an hour.
-rustflow = { package = "symbolica-amflow", git = "https://github.com/alphal00p/RustFlow", rev = "4fc3ca9f", default-features = false, features = ["native"] }
+rustflow = { package = "symbolica-amflow", git = "https://github.com/alphal00p/RustFlow", rev = "f545561eb94214aae0609e06f06c0edaec64ae42", default-features = false, features = ["native"] }
 
 [patch.crates-io]
 symbolica = { git = "https://github.com/symbolica-dev/symbolica", branch = "main" }

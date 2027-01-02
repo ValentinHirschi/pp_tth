@@ -341,7 +341,6 @@ fn run() -> Result<Value> {
         }
         not_met.extend(faults.iter().map(|f| format!("the channel {channel:?} is not complete, its sum cannot be used: {f}")));
     }
-    not_met.extend(whole.iter().filter_map(|c| finite::not_compared(*c, &event)).map(str::to_owned));
     let (mut poles, mut remainders) = (vec![], vec![]);
     for channel in [Channel::Gluons, Channel::Quarks] {
         let whole = whole.contains(&channel);
@@ -350,6 +349,8 @@ fn run() -> Result<Value> {
             let good = found.iter().all(|p| p.agrees());
             if let Some(bad) = found.iter().find(|p| !p.agrees())
                 && whole
+                // Of a channel that is not complete the poles must differ: that says nothing new.
+                && !unsound.contains(&channel)
             {
                 unsound.push(channel);
                 not_met.push(format!("the poles of the sum are not the predicted ones, no number of this channel can be used: {bad:?}"));

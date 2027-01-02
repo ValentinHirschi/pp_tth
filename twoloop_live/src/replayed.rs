@@ -108,7 +108,8 @@ impl From<Fault> for Error {
     fn from(fault: Fault) -> Self {
         match fault {
             Fault::Stopped => Self::Interrupted,
-            Fault::Pivot(_) | Fault::Accuracy(_) => Self::Accuracy(fault.to_string()),
+            Fault::Pivot(_) | Fault::Unfinished => Self::at_a_zero(&fault.to_string()),
+            Fault::Accuracy(_) => Self::Accuracy(fault.to_string()),
             Fault::Data(why) => Self::Data(why),
         }
     }

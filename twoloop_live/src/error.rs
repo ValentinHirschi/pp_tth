@@ -35,10 +35,21 @@ impl std::fmt::Display for Error {
 
 impl std::error::Error for Error {}
 
+impl Error {
+    /// The event lies where a denominator of the equations vanishes. `why` is what was seen.
+    pub(crate) fn at_a_zero(why: &str) -> Self {
+        Self::Unsupported(format!(
+            "the event lies on a zero of a denominator of the equations, most likely a removable one, where the amplitude \
+             itself is smooth: move it a little, for example one invariant by 1e-6 of its value ({why})"
+        ))
+    }
+}
+
 impl From<rustflow::Error> for Error {
     fn from(error: rustflow::Error) -> Self {
         match error {
             rustflow::Error::Cancelled => Self::Interrupted,
+            other if other.to_string().contains("a zero of a denominator, at the end of the way") => Self::at_a_zero(&other.to_string()),
             other => Self::Internal(other.to_string()),
         }
     }

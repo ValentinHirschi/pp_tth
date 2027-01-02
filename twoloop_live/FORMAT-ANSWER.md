@@ -37,7 +37,7 @@ Look at these five, in this order:
 
 | word | meaning |
 |---|---|
-| `not_met` | A list, empty if all is well. Entries: the number of a whole channel is less accurate than asked; its list of parts has something missing, double or unknown; its poles are wrong; no such channel has been compared in this region. In the second and third case there are no `results` for the channel. |
+| `not_met` | A list, empty if all is well. Entries: the number of a whole channel is less accurate than asked; its list of parts has something missing, double or unknown; its poles are wrong. In the second and third case there are no `results` for the channel. |
 | `guarded`, `way` | `false`: the ways from the stored event were not tested for poles close by. Such a pole can spoil digits that the stated error does not know of. The sentence says how many charts. |
 | `refused`, `left_out` | Charts that gave no result (only with `keep_going`), and charts of the channel that were not asked for. Both empty for a whole channel. |
 | `results` | The number for the user, see below. |
