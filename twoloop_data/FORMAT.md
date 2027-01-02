@@ -87,7 +87,7 @@ A part is one tar file, uncompressed because its files are. It starts with `inde
 |---|---|---|
 | `qqbar`, `gg` | the channel | charts, systems, numerators |
 | `qqbar-coefficients`, `gg-coefficients` | the channel | equations of the coefficients; apart, so that another form can replace them |
-| `qqbar-reductions`, `gg-reductions` | the channel | recorded eliminations for the coefficients, in the form of `replay.rs` of `twoloop_live` |
+| `qqbar-reductions`, `gg-reductions` | the channel | recorded eliminations for the coefficients, in the form `ttHred05` of `replay.rs` of `twoloop_live`. Programs from before 2 January 2027, 06:52 UTC, read only the older form `ttHred03`; newer ones read both, but convert the older at every load |
 | `qqbar-top` | quarks | charts with a closed top loop |
 | `gg-factors` | gluons | tables of the graphs that are products of one-loop integrals or hold a self-energy |
 | `qqbar-factors` | quarks | the same for quarks; `factors-qq-top` holds all products with a closed top loop, which are therefore no charts of `qqbar-top` |
