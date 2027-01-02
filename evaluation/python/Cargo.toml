@@ -11,6 +11,9 @@ crate-type = ["cdylib"]
 test = false
 doctest = false
 
+[features]
+two-loop = ["evaluation/two-loop"]
+
 [dependencies]
 evaluation = { package = "pp_tth_evaluation", path = ".." }
 pyo3 = { version = "0.28", features = ["abi3-py310", "extension-module"] }

@@ -8,6 +8,8 @@ pub mod licence;
 pub mod monitor;
 pub mod parameters;
 pub mod terms;
+#[cfg(feature = "two-loop")]
+pub mod trunk;
 pub mod two_loop;
 
 pub use error::{Error, Result};

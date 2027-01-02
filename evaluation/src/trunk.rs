@@ -4,7 +4,7 @@
 use crate::error::{Error, Result};
 use crate::monitor::Monitor;
 use crate::terms::{Base, Channel, Scheme, Term};
-use crate::two_loop::{Coefficient, Request, State, TwoLoop};
+use crate::two_loop::{Coefficient, Request, State, TwoLoop, not_compared};
 use oneloop_live::num::{Real, Wide};
 use rug::{Float, Rational, float::Constant, ops::Pow};
 use std::collections::BTreeMap;
@@ -24,7 +24,6 @@ pub const DATA: &str = "PP_TTH_TWO_LOOP_DATA";
 
 const BITS: u32 = 400;
 
-#[derive(Default)]
 pub struct Trunk {
     /// The charts of a channel, read once.
     charts: Mutex<BTreeMap<live::Channel, Arc<Vec<Chart>>>>,
@@ -33,11 +32,7 @@ pub struct Trunk {
 impl TwoLoop for Trunk {
     fn state(&self, term: &Term, channel: Channel, scheme: Scheme) -> State {
         if !COMPARED {
-            return State::NotThereYet(format!(
-                "{} for {} is not there yet: the package twoloop_live is connected, but none of its numbers has been compared with a stored result",
-                term.name(),
-                channel.name()
-            ));
+            return not_compared(term, channel);
         }
         if scheme != Scheme::Bare || term.base != Base::TwoLoopTree {
             return State::NotThereYet(format!("{} for {} is there only in the scheme \"bare\" so far", term.name(), channel.name()));
@@ -73,6 +68,10 @@ impl TwoLoop for Trunk {
 }
 
 impl Trunk {
+    pub const fn new() -> Self {
+        Self { charts: Mutex::new(BTreeMap::new()) }
+    }
+
     fn charts(&self, channel: live::Channel) -> Result<Arc<Vec<Chart>>> {
         let mut known = self.charts.lock().unwrap_or_else(|e| e.into_inner());
         if let Some(x) = known.get(&channel) {
@@ -183,7 +182,7 @@ mod tests {
     #[test]
     fn nothing_is_given_before_the_comparison() {
         for scheme in Scheme::ALL {
-            assert!(matches!(Trunk::default().state(&Term::parse("loop2_tree").unwrap(), Channel::Gluons, scheme), State::NotThereYet(_)));
+            assert!(matches!(Trunk::new().state(&Term::parse("loop2_tree").unwrap(), Channel::Gluons, scheme), State::NotThereYet(_)));
         }
     }
 }

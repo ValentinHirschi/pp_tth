@@ -1,12 +1,15 @@
 //! THE PLACE OF THE COMPLETE TWO-LOOP PART.
 //!
 //! Everything else of the interface (names of the terms, Python, command line, tables, errors, Ctrl-C) is ready for it.
-//! To put a package in, for example `twoloop_live`:
+//! The package is `twoloop_live`. It is connected in `trunk.rs`, a type that implements [`TwoLoop`]: `state` says what it can
+//! calculate, `evaluate` does it for one point. The feature `two-loop` builds it in; it is off, because it brings Symbolica 3.1 and
+//! RustFlow, which take long to build, and because its numbers have not been compared with stored results yet.
 //!
-//! The crate has a workspace of its own, without Symbolica, so a package with Symbolica 3.1 can be added to its `Cargo.toml`.
+//! To switch the terms on, after that comparison:
 //!
-//! 1. Write a type that implements [`TwoLoop`]: `state` says what it can calculate, `evaluate` does it for one point.
-//! 2. Return it from [`provider`] instead of [`NotThere`].
+//! 1. Set `COMPARED` in `trunk.rs` to true, and do the two things listed there.
+//! 2. Put `two-loop` into the default features of `evaluation` and `evaluation/python`.
+//! 3. Change the line about the licence in `licence.rs`.
 //!
 //! Nothing else has to change. `evaluate` gets the exact invariants, and all terms that are asked for at a point in one call, so
 //! that they can share their work. It gives the coefficients of `(alpha_s/(4 pi))^2` with `g_s = 1` and the top-Higgs vertex 1,
@@ -63,20 +66,33 @@ pub trait TwoLoop: Sync {
 }
 
 /// The package that calculates the complete two-loop part.
+#[cfg(feature = "two-loop")]
+pub fn provider() -> &'static dyn TwoLoop {
+    static TRUNK: super::trunk::Trunk = super::trunk::Trunk::new();
+    &TRUNK
+}
+#[cfg(not(feature = "two-loop"))]
 pub fn provider() -> &'static dyn TwoLoop {
     &NotThere
 }
 
-/// As long as there is none.
-pub struct NotThere;
+/// The reason in both builds.
+pub(super) fn not_compared(term: &Term, channel: Channel) -> State {
+    State::NotThereYet(format!(
+        "{} for {} is not there yet: the package that calculates it at any point, twoloop_live, has not been compared with a stored result",
+        term.name(),
+        channel.name()
+    ))
+}
 
+/// A build without the package.
+#[cfg(not(feature = "two-loop"))]
+struct NotThere;
+
+#[cfg(not(feature = "two-loop"))]
 impl TwoLoop for NotThere {
     fn state(&self, term: &Term, channel: Channel, _: Scheme) -> State {
-        State::NotThereYet(format!(
-            "{} for {} is not there yet: the complete two-loop part is calculated only by a chain of separate programs so far and is being put into this library",
-            term.name(),
-            channel.name()
-        ))
+        not_compared(term, channel)
     }
     fn evaluate(&self, request: &Request, _: &Monitor) -> Result<Vec<Vec<Coefficient>>> {
         let names: Vec<String> = request.terms.iter().map(Term::name).collect();
