@@ -6,7 +6,7 @@
 //! 3. [`rustflow::collocation::transport`]: the master integrals, carried from a stored
 //!    start event to this one by their differential equations.
 //! 4. [`Fit`]: the Laurent series in eps of the sum of products, from 16 values of eps.
-use crate::calculator::{TransportCache, TransportKey};
+use crate::calculator::{TransportCache, TransportKey, Watching};
 use crate::coefficients::{CoefficientSource, Coefficients, LANES, Recorded};
 use crate::common::{WORKING_BITS, distance, fraction, modulus, parallel, read, thread_seconds};
 use crate::equations::Index;
@@ -35,6 +35,16 @@ pub enum Channel {
     Gluons,
     #[serde(rename = "qqbar")]
     Quarks,
+}
+
+impl Channel {
+    /// As in the data.
+    pub fn name(self) -> &'static str {
+        match self {
+            Self::Gluons => "gg",
+            Self::Quarks => "qqbar",
+        }
+    }
 }
 
 /// Interference of two loops with the Born amplitude, or the square of one loop.
@@ -121,13 +131,15 @@ pub struct Options {
     /// One line on standard error after every job of [`crate::calculator`]: kind, name, CPU
     /// seconds, elapsed seconds, expected and resident GiB of memory, end in seconds.
     pub log: bool,
+    /// Is told the list of the jobs and every finished one.
+    pub watch: Option<Watching>,
     /// A folder for finished transports and charts: a call that is repeated takes what is there.
     pub save: Option<std::path::PathBuf>,
 }
 
 impl Default for Options {
     fn default() -> Self {
-        Self { integral_digits: 14, threads: 1, start: None, second_start: None, unguarded: false, require_guarded: false, check: false, accuracy: 1e-6, memory: 32 << 30, save: None, log: false }
+        Self { integral_digits: 14, threads: 1, start: None, second_start: None, unguarded: false, require_guarded: false, check: false, accuracy: 1e-6, memory: 32 << 30, save: None, log: false, watch: None }
     }
 }
 

@@ -83,6 +83,11 @@ impl Saved {
         self.folder.join(format!("{}.gz", &blake3::hash(name.as_bytes()).to_hex()[..40]))
     }
 
+    /// Whether there is a file with its name.
+    pub(crate) fn has(&self, key: &TransportKey) -> bool {
+        self.path(&Self::name(key)).is_file()
+    }
+
     /// The transport if it is there and whole. One that is damaged is carried again.
     pub(crate) fn read(&self, key: &TransportKey) -> Option<Integrals> {
         let name = Self::name(key);

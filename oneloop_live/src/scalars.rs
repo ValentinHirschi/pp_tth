@@ -137,6 +137,7 @@ fn start<T: Real, const L: usize>(plan: &Plan, geo: &[Geometry<T>], y0: T, terms
     for i in 0..=dim { vac = vac.div_lin(-T::int(1 + i), T::one()).cmul(x0); }
     let mut all: Vec<Vec<Eps<T, L>>> = Vec::with_capacity(plan.nodes.len());
     for (node, g) in plan.nodes.iter().zip(geo) {
+        crate::stop::check();
         let n = node.lines.len() as i64;
         let mut a: Vec<Eps<T, L>> = Vec::with_capacity(terms);
         let ts = inv.scale(g.xs);
@@ -163,6 +164,7 @@ fn step<T: Real, const L: usize>(plan: &Plan, geo: &[Geometry<T>], val: &mut [Ep
     let quot: Vec<T> = (0..=terms + 1).map(|n| if n == 0 { T::ZERO } else { T::ratio(1, n as i64) }).collect();
     let mut all: Vec<Vec<Eps<T, L>>> = Vec::with_capacity(plan.nodes.len());
     for (id, (node, g)) in plan.nodes.iter().zip(geo).enumerate() {
+        crate::stop::check();
         let n = node.lines.len();
         let mut a = Vec::with_capacity(terms + 2);
         if g.pair {
@@ -197,6 +199,7 @@ fn finish<T: Real, const L: usize>(plan: &Plan, geo: &[Geometry<T>], val: &[Eps<
     let len = terms + 8;
     let mut all: Vec<Local<T, L>> = Vec::with_capacity(plan.nodes.len());
     for (id, (node, g)) in plan.nodes.iter().zip(geo).enumerate() {
+        crate::stop::check();
         let n = node.lines.len();
         let mut a: Local<T, L> = std::array::from_fn(|_| vec![Eps::ZERO; len]);
         // Exponent lambda = n + h/2 - e_on * e.
@@ -324,6 +327,7 @@ pub fn evaluate_with<T: Real, const L: usize>(plan: &Plan, inv: &[T; 32], path: 
     if let Some((i, r)) = fault { j0[i] = j0[i].scale(T::from_f64(1.0 + r)); }
     let mut value: Vec<[Eps<T, L>; SHIFTS]> = vec![[Eps::ZERO; SHIFTS]; plan.nodes.len()];
     for id in 0..plan.nodes.len() {
+        crate::stop::check();
         value[id][0] = j0[id];
         for j in 1..SHIFTS { value[id][j] = raise(plan, &geo, &value, id, j).0; }
     }

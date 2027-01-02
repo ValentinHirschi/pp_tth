@@ -40,9 +40,16 @@ pub mod stored;
 pub mod sum;
 pub mod traces;
 pub mod version;
+pub mod whole;
 mod wide;
 
 pub use chart::{Channel, Chart, Evaluation, Line, LineName, Options};
 pub use error::{Error, Result};
 pub use kinematics::{Event, Placement};
 pub use rustflow::{CancellationToken, RunContext};
+
+/// Whether Symbolica has a licence. Without one it allows one thread in one program, and the
+/// calculator needs more.
+pub fn licensed() -> bool {
+    symbolica::license::LicenseManager::is_licensed()
+}

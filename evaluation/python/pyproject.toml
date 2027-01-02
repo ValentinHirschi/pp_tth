@@ -1,0 +1,23 @@
+[build-system]
+requires = ["maturin>=1.9,<2"]
+build-backend = "maturin"
+
+[project]
+name = "pp-tth-evaluation"
+version = "0.1.0"
+requires-python = ">=3.10"
+license = "0BSD"
+description = "QCD matrix elements of p p > t t~ H: the Python package pp_tth with its calculator"
+dependencies = ["numpy>=1.21"]
+
+[project.optional-dependencies]
+test = ["pytest"]
+
+[tool.maturin]
+# The Python files are those of python/, where the extension for the calls for one event is built. Both distributions have them; the
+# extension of this one is pp_tth._evaluation.
+python-source = "../../python/python"
+module-name = "pp_tth._evaluation"
+strip = true
+# What a used checkout has next to the sources.
+exclude = ["**/__pycache__/**", "**/*.pyc", "**/_one_event*.so"]

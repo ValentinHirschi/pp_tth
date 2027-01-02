@@ -1183,3 +1183,73 @@ header>h1{margin:22px 0 4px}
   .ticks ul{margin-top:8px}
 }
 @media print{.road b,.parted b,.way b,.how b,.keys b,.chip,.meter,.legend-row b,.steps b{print-color-adjust:exact}}
+
+/* First part: what can be calculated, the cost of a complete point, the results and the goal. */
+:root{--one:light-dark(#257de0,#338ced);--two:light-dark(#f47230,#e76624);--three:light-dark(#00b894,#00a888)}
+#today{padding-top:14px}
+#today h2,#five h2,#goal h2,#speed h2{margin:0}
+#today h3,#five h3{margin-top:20px}
+.today,.five{font-size:15px}
+.today :is(th,td),.five :is(th,td){padding:7px 9px}
+.today tbody th{font-weight:560;min-width:17em}
+.today td:last-child{white-space:nowrap}
+.today td:last-child small{display:block}
+.today .process{white-space:nowrap}
+:is(.today,.five) tbody td{font-family:inherit;letter-spacing:0;color:var(--ink);font-variant-numeric:tabular-nums}
+:is(.today,.five) small{color:var(--sub);font-size:13px}
+.today .whole :is(th,td){background:var(--back);border-bottom:2px solid var(--edge)}
+.today .whole th{font-weight:680;padding-left:9px}
+.yes{color:var(--good);font-weight:650}
+.not{color:var(--warm);font-weight:650}
+.cost{display:flex;height:20px;margin:3px 0 9px;border-radius:5px;overflow:hidden}
+.cost span{flex:none;border-right:2px solid var(--paper)}
+header>.first{font-size:17px;line-height:1.4;color:var(--ink);margin-top:8px;max-width:88ch}
+#speed{padding-top:14px}
+.versus{margin-top:8px}
+.versus span{color:var(--sub)}
+.versus span.not,.speed small.not{color:var(--warm);font-weight:650}
+.speed{font-size:15px;margin-top:10px}
+.speed :is(th,td){padding:6px 9px;text-align:left;vertical-align:top}
+.speed tbody th{font-weight:560;min-width:15em}
+.speed tbody td{font-family:inherit;letter-spacing:0;color:var(--ink);font-variant-numeric:tabular-nums}
+.speed small{display:block;color:var(--sub);font-size:13px;line-height:1.3}
+.speed .source{color:var(--body);font-size:14px;line-height:1.35}
+.speed th b{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:8px}
+.speed .whole :is(th,td){background:var(--back);font-weight:650}
+.speed .whole .source{font-weight:400}
+.fix{margin-top:20px;border-left:4px solid var(--warm);padding:2px 0 2px 16px;max-width:95ch}
+.fix p{margin-top:6px}
+#goal .fix h3{margin:0}
+:is(.cost,.speed) .one{background:var(--one)}
+:is(.cost,.speed) .two{background:var(--two)}
+:is(.cost,.speed) .three{background:var(--three)}
+:is(.cost,.speed) .rest{background:var(--sub)}
+.five{max-width:760px}
+.unknown{display:grid;gap:6px;margin-top:8px;max-width:95ch}
+.unknown li{padding-left:16px;position:relative}
+.unknown li:before{content:"";position:absolute;left:2px;top:.65em;width:6px;height:6px;border-radius:50%;background:var(--sub)}
+.goal-bars{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 34px;margin-top:16px}
+.goal-bars .piece{margin:0;padding:0;border:0}
+.goal-bars h4{font-size:17px}
+.goal-bars .meter{height:14px;margin:4px 0}
+.goal-bars .about{font-size:14px}
+#record{scroll-margin:10px}
+#record>summary{font-size:20px;min-height:64px}
+@media screen and (max-width:1000px){
+  .today,.today tbody,.today tr,.today th,.today td{display:block;min-width:0}
+  .today thead{position:absolute;clip-path:inset(50%);height:1px;width:1px;overflow:hidden}
+  .today tr{padding:9px 0;border-bottom:1px solid var(--edge)}
+  .today :is(th,td){border:0;padding:1px 0}
+  .today td{display:grid;grid-template-columns:9.5em 1fr;gap:10px}
+  .today td:before{content:attr(data-head);color:var(--sub);font-size:13px}
+  .speed,.speed tbody,.speed tr,.speed th{display:block;min-width:0}
+  .speed thead{position:absolute;clip-path:inset(50%);height:1px;width:1px;overflow:hidden}
+  .speed tr{display:grid;grid-template-columns:1fr 1fr;gap:1px 12px;padding:8px 0;border-bottom:1px solid var(--edge)}
+  .speed :is(th,td){display:block;border:0;padding:0}
+  .speed :is(tbody th,.source){grid-column:1/-1;min-width:0}
+  .speed td[data-head]:before{content:attr(data-head) " ";color:var(--sub);font-size:13px}
+  .speed .whole{background:var(--back);padding-inline:10px}
+  .today .whole{background:var(--back);padding-inline:10px}
+  .today .whole :is(th,td){border:0;padding-left:0}
+  .goal-bars{grid-template-columns:minmax(0,1fr)}
+}

@@ -19,7 +19,7 @@ impl Half {
     fn text(self) -> &'static str { match self { Half::Undressed => "undressed parts", Half::Dressed => "dressed parts", Half::Triangle => "triangle6" } }
 }
 pub fn guard<T>(f: impl FnOnce() -> Result<T, String>) -> Result<T, String> {
-    match catch_unwind(AssertUnwindSafe(f)) { Ok(r) => r, Err(e) => Err(e.downcast_ref::<String>().cloned().or_else(|| e.downcast_ref::<&str>().map(|s| s.to_string())).unwrap_or_else(|| "failed without a message".into())) }
+    match catch_unwind(AssertUnwindSafe(f)) { Ok(r) => r, Err(e) if oneloop_live::stop::is_stop(&*e) => std::panic::resume_unwind(e), Err(e) => Err(e.downcast_ref::<String>().cloned().or_else(|| e.downcast_ref::<&str>().map(|s| s.to_string())).unwrap_or_else(|| "failed without a message".into())) }
 }
 
 /// half a unit of the last printed digit

@@ -207,7 +207,7 @@ pub struct Done {
 }
 
 /// Downloads and installs parts that are not there yet. `mirror` replaces the address of
-/// the release. `say` gets a line for every step.
+/// the release; it can be a folder of this machine, whose files stay as they are. `say` gets a line for every step.
 pub fn fetch(directory: &Path, release: &Release, parts: &[&Part], mirror: Option<&str>, say: &dyn Fn(String)) -> Result<Vec<Done>> {
     let _lock = lock(directory)?;
     let here = Index::installed(directory)?;
@@ -222,6 +222,17 @@ pub fn fetch(directory: &Path, release: &Release, parts: &[&Part], mirror: Optio
         let url = mirror.unwrap_or(&release.url);
         if url.is_empty() {
             return Err(Error::Input(format!("the part {} is not published yet; give the address of a copy or install its file", part.name)));
+        }
+        let folder = Path::new(url.strip_prefix("file://").unwrap_or(url));
+        if folder.is_dir() {
+            let file = folder.join(&part.file);
+            say(format!("{}: {} ({:.1} MB)", part.name, file.display(), part.bytes as f64 / 1e6));
+            let (bytes, sha256) = digest(&file)?;
+            if (bytes, &sha256) != (part.bytes, &part.sha256) {
+                return Err(data(format!("{}: {bytes} bytes, SHA-256 {sha256}; expected {} bytes, {}. Nothing was installed", file.display(), part.bytes, part.sha256)));
+            }
+            done.push(unpack(directory, &file, Some(part), say)?);
+            continue;
         }
         let url = format!("{}/{}", url.trim_end_matches('/'), part.file);
         let file = directory.join(WORK).join(format!("{}-{}", &part.sha256[..16], part.file));

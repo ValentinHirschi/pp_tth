@@ -13,7 +13,7 @@ pub struct Stamp(Instant, f64);
 pub fn thread_cpu() -> f64 { std::fs::read_to_string("/proc/thread-self/schedstat").ok().and_then(|t| t.split(' ').next()?.parse::<f64>().ok()).unwrap_or(0.0) * 1e-9 }
 impl Times {
     pub fn now(&self) -> Stamp { Stamp(Instant::now(), thread_cpu()) }
-    pub fn lap(&mut self, n: &str, t: &mut Stamp) { let s = self.now(); let (w, c) = ((s.0 - t.0).as_secs_f64(), s.1 - t.1); *t = s; if let Some(x) = self.v.iter_mut().find(|x| x.0 == n) { x.1 += w; x.2 += c; } else { self.v.push((n.into(), w, c)); } }
+    pub fn lap(&mut self, n: &str, t: &mut Stamp) { oneloop_live::stop::check(); let s = self.now(); let (w, c) = ((s.0 - t.0).as_secs_f64(), s.1 - t.1); *t = s; if let Some(x) = self.v.iter_mut().find(|x| x.0 == n) { x.1 += w; x.2 += c; } else { self.v.push((n.into(), w, c)); } }
 }
 /// precision setting without a requested number of digits. Normal: 128-bit numbers. Rescue: the same code with more bits and nodes
 #[derive(Clone, Copy, Debug, PartialEq)]

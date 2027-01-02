@@ -66,6 +66,16 @@ impl TransportCache {
         slot.get_or_init(|| make().map(Arc::new)).clone()
     }
 
+    /// Empty, with the folder of [`Options::save`] if there is one.
+    pub(crate) fn of(options: &Options) -> Result<Self> {
+        options.save.as_ref().map_or_else(|| Ok(Self::default()), |folder| Self::with_folder(folder))
+    }
+
+    /// Whether the folder has a file for this transport. It is read and tested only when it is taken.
+    fn is_saved(&self, key: &TransportKey) -> bool {
+        self.1.as_ref().is_some_and(|saved| saved.has(key))
+    }
+
     /// Whether a result or a refusal is stored.
     pub(crate) fn has(&self, key: &TransportKey) -> bool {
         self.0.lock().expect("no panic in a transport").get(key).is_some_and(|slot| slot.get().is_some())
@@ -130,7 +140,7 @@ pub struct Call<'a> {
 
 impl<'a> Call<'a> {
     pub fn new(event: &'a Event, options: &'a Options, context: &'a RunContext) -> Result<Self> {
-        let cache = options.save.as_ref().map_or_else(|| Ok(TransportCache::default()), |folder| TransportCache::with_folder(folder))?;
+        let cache = TransportCache::of(options)?;
         Ok(Self { event, options, context, fuller: None, cache })
     }
 }
@@ -275,15 +285,51 @@ pub struct Job {
     /// Roughly expected CPU seconds and bytes, as the order of the jobs uses them.
     pub cpu_seconds: f64,
     pub memory: u64,
+    /// A transport that [`Options::save`] has already: it costs next to nothing.
+    pub saved: bool,
+}
+
+/// Is told what a call does, for a display with the time left. All methods are called from
+/// the threads of the call and must return at once.
+pub trait Watch: Send + Sync {
+    /// A step of a whole channel begins ([`crate::whole`]).
+    fn step(&self, _name: &str) {}
+    /// Before the first job. Charts that are repeated with more digits come as a second list.
+    fn planned(&self, _jobs: &[Job]) {}
+    /// Job number `job` of the last list is done; CPU seconds of its thread.
+    fn finished(&self, _job: usize, _cpu_seconds: f64) {}
+}
+
+/// A [`Watch`] as it stands in [`Options`].
+#[derive(Clone)]
+pub struct Watching(pub Arc<dyn Watch>);
+
+impl std::fmt::Debug for Watching {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str("Watching")
+    }
 }
 
 /// The jobs of [`evaluate`] in the order in which they are listed; nothing is calculated.
 pub fn plan(charts: &[Chart], event: &Event, options: &Options) -> Result<Vec<Job>> {
-    let (transports, needs) = jobs(charts, event, options, &RunContext::default(), &TransportCache::default())?;
-    let count = transports.len();
-    let name = |i: usize| transports.get(i).map_or_else(|| charts[i - count].description().name.clone(), transport_name);
-    let job = |(i, need): (usize, &Need)| Job { kind: kind(i, count), name: name(i), cpu_seconds: need.cost, memory: need.memory };
-    Ok(needs.iter().enumerate().map(job).collect())
+    let cache = TransportCache::of(options)?;
+    let (transports, needs) = jobs(charts, event, options, &RunContext::default(), &cache)?;
+    Ok(listed(charts, &transports, &needs, &cache))
+}
+
+fn listed<C: Borrow<Chart>>(charts: &[C], transports: &[Wanted], needs: &[Need], cache: &TransportCache) -> Vec<Job> {
+    let job = |(i, need): (usize, &Need)| Job {
+        kind: kind(i, transports.len()),
+        name: name(charts, transports, i),
+        cpu_seconds: need.cost,
+        memory: need.memory,
+        saved: transports.get(i).is_some_and(|t| cache.is_saved(&t.2)),
+    };
+    needs.iter().enumerate().map(job).collect()
+}
+
+fn name<C: Borrow<Chart>>(charts: &[C], transports: &[Wanted], job: usize) -> String {
+    transports.get(job).map_or_else(|| charts[job - transports.len()].borrow().description().name.clone(), transport_name)
 }
 
 fn kind(job: usize, transports: usize) -> &'static str {
@@ -364,10 +410,20 @@ fn run<C: Borrow<Chart> + Sync>(charts: &[C], call: &Call, options: &Options, re
     let threads = options.threads.max(1);
     let (transports, needs) = jobs(&charts, event, options, context, cache)?;
     let each = Options { threads: (threads / needs.len().max(1)).max(1), ..options.clone() };
+    if let Some(Watching(watch)) = &options.watch {
+        watch.planned(&listed(&charts, &transports, &needs, cache));
+    }
+    let measured = options.log || options.watch.is_some();
     let log = |job: usize, from: f64, cpu: f64, refused: Option<&Error>| {
+        if !measured {
+            return;
+        }
+        let (now, memory) = used();
+        if let Some(Watching(watch)) = &options.watch {
+            watch.finished(job, now - cpu);
+        }
         if options.log {
-            let (now, memory) = used();
-            let name = transports.get(job).map_or_else(|| charts[job - transports.len()].description().name.clone(), transport_name);
+            let name = name(&charts, &transports, job);
             let end = begin.elapsed().as_secs_f64();
             let expected = needs[job].memory as f64 / (1u64 << 30) as f64;
             let (kind, state) = (kind(job, transports.len()), refused.map_or_else(|| "done".into(), |e| format!("refused ({e})")));
@@ -375,7 +431,7 @@ fn run<C: Borrow<Chart> + Sync>(charts: &[C], call: &Call, options: &Options, re
         }
     };
     let found = schedule::run(&needs, threads, options.memory, context, |job| {
-        let (from, cpu) = (begin.elapsed().as_secs_f64(), if options.log { used().0 } else { 0.0 });
+        let (from, cpu) = (begin.elapsed().as_secs_f64(), if measured { used().0 } else { 0.0 });
         let Some((number, node, key)) = transports.get(job) else {
             let chart = charts[job - transports.len()];
             let found = if refusal == Refusal::EndsTheChartAlsoForALine {

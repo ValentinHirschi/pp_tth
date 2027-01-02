@@ -15,4 +15,5 @@ pub mod point;
 pub mod poles;
 pub mod poly;
 pub mod scalars;
+pub mod stop;
 pub mod tensors;

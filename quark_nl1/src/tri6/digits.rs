@@ -205,6 +205,7 @@ pub fn refine(
         }));
         let x = match result {
             Ok(x) => x,
+            Err(err) if oneloop_live::stop::is_stop(&*err) => std::panic::resume_unwind(err),
             Err(err) => {
                 let reason = err
                     .downcast_ref::<String>()

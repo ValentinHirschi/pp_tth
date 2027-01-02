@@ -2561,5 +2561,218 @@
    "how": "random events, sqrt(s) logarithmically uniform between 1.05 and 12 times the threshold 2 m_t + m_H; digits=16 at 10 of them spread over the energies",
    "seed": 9930017
   }
+ },
+ "today": {
+  "updated_utc": "2027-01-02T06:17:00Z",
+  "rows": [
+   {
+    "name": "Born and one-loop poles, {qq} and {gg}",
+    "points": "any",
+    "library": true,
+    "rows": [
+     {
+      "id": "born_poles",
+      "channel": "qqbar",
+      "setting": "default",
+      "call": "loaded library"
+     },
+     {
+      "id": "born_poles",
+      "channel": "gg",
+      "setting": "default",
+      "call": "loaded library"
+     }
+    ]
+   },
+   {
+    "name": "Complete one loop, {qq}",
+    "points": "any",
+    "library": true,
+    "rows": [
+     {
+      "id": "one_loop",
+      "channel": "qqbar",
+      "setting": "default",
+      "call": "loaded library"
+     }
+    ]
+   },
+   {
+    "name": "Complete one loop, {gg}",
+    "points": "any",
+    "library": true,
+    "rows": [
+     {
+      "id": "one_loop",
+      "channel": "gg",
+      "setting": "default",
+      "call": "loaded library"
+     }
+    ]
+   },
+   {
+    "name": "Squared one-loop amplitude, {qq} and {gg}",
+    "points": "any",
+    "library": true,
+    "measured": [
+     {
+      "channel": "qqbar",
+      "points": 20,
+      "refused": 0,
+      "cpu_s": {
+       "median": 2.229,
+       "max": 2.938
+      },
+      "wall_s": {
+       "median": 2.688,
+       "max": 3.318
+      },
+      "stated_rel_error": {
+       "median": 2.22e-16,
+       "max": 2.22e-16
+      },
+      "note": "Squared one-loop amplitude through the finite part, default settings, one program call for each point, every second of the 40 points. Measured 2027-01-02."
+     },
+     {
+      "channel": "gg",
+      "points": 20,
+      "refused": 0,
+      "cpu_s": {
+       "median": 7.939,
+       "max": 9.295
+      },
+      "wall_s": {
+       "median": 9.417,
+       "max": 11.127
+      },
+      "stated_rel_error": {
+       "median": 2.22e-16,
+       "max": 2.22e-16
+      },
+      "note": "Squared one-loop amplitude through the finite part, default settings, one program call for each point, every second of the 40 points. Measured 2027-01-02."
+     }
+    ]
+   },
+   {
+    "name": "Two loops, {gg}: all four poles",
+    "points": "any",
+    "library": true,
+    "rows": [
+     {
+      "id": "two_loop_poles",
+      "channel": "gg",
+      "setting": "normal",
+      "call": "loaded library"
+     }
+    ]
+   },
+   {
+    "name": "Two loops, finite part with two light-quark loops ({n2}), {gg} and {qq}",
+    "points": "any",
+    "library": true,
+    "rows": [
+     {
+      "id": "two_light",
+      "channel": "both",
+      "setting": "default",
+      "call": "loaded library"
+     }
+    ]
+   },
+   {
+    "name": "Two loops, {qq}: finite part with one light-quark loop ({nl})",
+    "points": "any, fixed masses",
+    "library": true,
+    "rows": [
+     {
+      "id": "quark_nl1",
+      "channel": "qqbar",
+      "setting": "default",
+      "call": "loaded library"
+     }
+    ]
+   },
+   {
+    "name": "The same with 16 digits",
+    "points": "any, fixed masses",
+    "library": true,
+    "rows": [
+     {
+      "id": "quark_nl1",
+      "channel": "qqbar",
+      "setting": "digits=16",
+      "call": "loaded library"
+     }
+    ]
+   }
+  ],
+  "complete": {
+   "name": "Complete two-loop finite part, {gg} and {qq} together",
+   "points": "only five, 500 to 600 GeV",
+   "library": false,
+   "cpu_s": 133000,
+   "cpu_kind": "forecast from measured parts",
+   "elapsed_min": 95,
+   "elapsed_kind": "measured once, at 600 GeV, with waiting and steps by hand",
+   "cores": 40,
+   "date": "2027-01-01",
+   "parts": [
+    {
+     "name": "Search for a safe path to the new point",
+     "cpu_s": 53400,
+     "kind": "measured",
+     "now": {
+      "cpu_s": 20,
+      "kind": "forecast",
+      "how": "0.04 s for each path, measured with exact singular surfaces. They are there for 54 of 177 systems of integrals; the large systems are not through yet."
+     }
+    },
+    {
+     "name": "Coefficients of the integrals",
+     "cpu_s": 33600,
+     "kind": "measured for the gluons, as elapsed time of 360 jobs",
+     "now": {
+      "cpu_s": 2700,
+      "kind": "half of a measurement",
+      "how": "5,454 s measured at 600 GeV for all 437 systems and twice the samples in ε that one point needs. A second point took 5,883 s."
+     }
+    },
+    {
+     "name": "Carrying the integrals to the new point",
+     "cpu_s": 30200,
+     "kind": "measured",
+     "now": {
+      "cpu_s": 7750,
+      "kind": "nearly all measured",
+      "how": "7,505 s measured for 392 of the 393 gluon paths. The last one was refused at these settings; it and the quark paths are scaled."
+     }
+    },
+    {
+     "name": "Closed loops, products, everything else",
+     "cpu_s": 15800,
+     "kind": "partly forecast",
+     "now": {
+      "cpu_s": 700,
+      "kind": "measured in parts",
+      "how": "Closed top and light-quark loops and products. Second calculations and tests are left out."
+     }
+    }
+   ],
+   "now": {
+    "cpu_s": 11200,
+    "kind": "forecast",
+    "complete_points": 0,
+    "warning": "The new sum is a FORECAST: no complete point has been calculated this way yet.",
+    "how": "One set of samples in ε, one start, no second calculation.",
+    "left_out": "Not all of the gain is speed: second calculations, fits and tests, 6,000 to 8,000 s of the old sum, are not in the new one. The machine was busy; the same step varies by 10 to 50%."
+   },
+   "quark_sum": {
+    "name": "Measured: the first whole {qq} sum with the library, at 600 GeV",
+    "cpu_s": 7453,
+    "elapsed_min": 34,
+    "cores": 7,
+    "kind": "still with the older, slower settings."
+   }
+  }
  }
 }

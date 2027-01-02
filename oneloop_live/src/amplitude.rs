@@ -121,6 +121,7 @@ pub fn sum_diagrams<T: Real, const L: usize>(ev: &Event<T>, l: &Loops<T, L>) -> 
     let one = T::one();
     let ds = if fault == Fault::GluonDimension { T::ZERO } else { T::int(-2) };
     for (id, d) in proc.diagrams.iter().enumerate() {
+        crate::stop::check();
         let w = &l.weights[d.routed];
         let col = prefactor::<T>(channel, id, d, fault);
         let is_light = matches!(d.kind, Kind::Quarks { heavy: false, .. });
@@ -143,16 +144,25 @@ pub fn sum_diagrams<T: Real, const L: usize>(ev: &Event<T>, l: &Loops<T, L>) -> 
             }
         }
     }
+    let (born, insertion) = trees(&proc.trees, channel, &mut ext);
+    Bare { born, insertion, rest, light, four, triangles, bubbles, smallest_gram: l.scalars.smallest_gram, smallest_xs: l.scalars.smallest_xs, event: ev.clone(), fault, path: l.path }
+}
+
+/// The tree amplitudes and their top mass insertions.
+fn trees<T: Real>(list: &[(Vec<Leg>, [(i64, i64); 3])], channel: Channel, ext: &mut Externals<T>) -> (Vec<Colours<C<T>>>, Vec<Colours<C<T>>>) {
     let mut born = vec![[C::ZERO; 3]; 16];
     let mut insertion = born.clone();
-    for (legs, c) in &proc.trees {
+    for (legs, c) in list {
         let sign = (2 * (legs.len() as u8 + 1) + global_phase(channel)) & 3;
         for (h, (b, m)) in ext.tree(legs).into_iter().enumerate() {
             for k in 0..3 { let c = colour::<T>(c[k]).mul_i(sign); born[h][k] += b * c; insertion[h][k] += m * c; }
         }
     }
-    Bare { born, insertion, rest, light, four, triangles, bubbles, smallest_gram: l.scalars.smallest_gram, smallest_xs: l.scalars.smallest_xs, event: ev.clone(), fault, path: l.path }
+    (born, insertion)
 }
+
+/// The tree amplitudes alone, without any loop.
+pub fn born<T: Real>(ev: &Event<T>) -> Vec<Colours<C<T>>> { trees(&process(ev.channel).trees, ev.channel, &mut Externals::new(ev)).0 }
 
 /// Sum over all loop gluons of all q qbar diagrams with K^mu K^nu instead of the propagator, per helicity and colour,
 /// and the largest single contribution per order.

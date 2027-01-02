@@ -307,6 +307,7 @@ impl<'a, const N: usize> Flow<'a, N> {
             v
         };
         for (si, s) in self.num.iter().enumerate() {
+            oneloop_live::stop::check();
             let l = len(s.n);
             match s.kind {
                 Kind::Tad => {
@@ -423,6 +424,7 @@ impl<'a, const N: usize> Flow<'a, N> {
         let mulv = |v: &Vec<C<N>>, f: &C<N>, l: usize| -> Vec<C<N>> { v[..l].iter().map(|x| *x * *f).collect() };
         let mut ser: Vec<Ser<N>> = Vec::with_capacity(ns);
         for (si, s) in self.num.iter().enumerate() {
+            oneloop_live::stop::check();
             let l = len(s.n);
             let mut o = Ser::default();
             match s.kind {
@@ -609,6 +611,7 @@ impl<'a, const N: usize> Flow<'a, N> {
             t * low * fac[c]
         };
         for (si, s) in self.num.iter().enumerate() {
+            oneloop_live::stop::check();
             let len = tot(s.n);
             let mut cl: Vec<Cl<N>> = (0..5).map(|_| empty(len)).collect();
             match s.kind {
@@ -914,6 +917,7 @@ impl<'a, const N: usize> Flow<'a, N> {
             // alpha' = alpha - k + 1; I(alpha'-1) = lev[k]
             let ap = &self.al - &q(k as i64 - 1);
             for (si, s) in self.num.iter().enumerate() {
+                oneloop_live::stop::check();
                 let sx = &self.sys.secs[si];
                 match s.kind {
                     Kind::Full => {

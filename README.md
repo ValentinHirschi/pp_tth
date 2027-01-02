@@ -1,5 +1,26 @@
 # One- and two-loop QCD for top-pair plus Higgs production
 
+## What you can calculate today
+
+As of 2 January 2027. Times are CPU seconds per point on one core of an AMD EPYC 9754, medians of 40 random points between 0.5 and 5.5 TeV, called from the loaded library, measured on 23 and 24 December 2026. The squared one-loop amplitude was measured on 2 January 2027 at 20 of these points, as a program of its own.
+
+| Quantity | Points | In the library | Time per point |
+|---|---|---|---|
+| Born and one-loop poles | any | yes | 0.2 ms |
+| Complete one loop, $q\bar q$ and $gg$ | any | yes | 0.36 s and 1.6 s |
+| Squared one-loop amplitude, $q\bar q$ and $gg$ | any | yes | 2.2 s and 7.9 s |
+| All four two-loop poles, $gg$ | any | yes | 2.8 s |
+| Two-loop finite part with two light-quark loops ($n_l^2$) | any | yes | 0.3 ms |
+| Two-loop finite part with one light-quark loop ($n_l$), $q\bar q$ | any, at $m_t=\mu=173.3$ GeV and $m_H=125$ GeV | yes | 3.6 s; with 16 digits 66 s (10 points) |
+| **Complete two-loop finite part, $gg$ and $q\bar q$** | **only five points, 500 to 600 GeV** | **no, only the results** | about 37 CPU hours for one point with both channels (forecast from measured parts); with the programs of 2 January about 3.1 hours, also a forecast |
+| Programs for it at any point, branch `two-loop-any-point` | being tested | **not released** | no complete point has been calculated this way yet. The whole quark sum at 600 GeV has: 12 of 12 poles as predicted, finite part equal to the stored one; 2.1 CPU hours with older, slower settings, in two calls, added up outside the program |
+
+Everything that is in the library can be called from Python and from the command line with [one calculator](#all-terms-from-one-call). The time also depends on how busy the machine is: the same $n_l$ calls took 5.8 s and 109 s when it was busier. Starting the program itself costs less than 0.1 s per call. A point close to an edge of phase space can take longer or be refused, with a reason.
+
+The [five complete results](results/two-loop-500-600/README.md) are provisional: no independent method has recalculated their finite parts in full. The programs that made them are not in this repository yet, and a new point still needs work by hand.
+
+**Goal:** the complete two-loop matrix elements at any point, with one call, as in [pp_hj](https://github.com/ValentinHirschi/pp_hj) for Higgs plus jet: one workflow for all contributions from the Born up, and a grid of stored points, so that a new point near one of them is fast. Cross sections are not a goal. For the complete two-loop part neither the call nor the grid exists yet.
+
 This project computes the Born and complete one-loop QCD helicity amplitudes for q q̄ → t t̄ H and gg → t t̄ H. Both channels reproduce signed complex MadLoop interferences through the finite term at six events each. At the published gluon-fusion benchmark, the spin sum reproduces all five printed coefficients from ε⁻² through ε². [Helicity comparisons](benchmarks/oneloop-full-amplitude.md) · [Published benchmark replay](benchmarks/full-virtual-buccioni.json)
 
 **Status, 23 December 2026.** `full_virtual` without an anchor computes any new event of both channels directly, through ε¹, for any top and Higgs mass. `full_gluon_poles` gives all four two-loop poles of a new gluon event. The older call with an anchor still does not accept the stored starting integrals of the release. [New call](#full-virtual-at-any-event) · [Older call](#full-virtual-with-an-anchor)
@@ -8,7 +29,56 @@ The two-closed-top coefficient of the NNLO double virtual is available through t
 
 The native calculation uses Rust, HEPKit, Symbolica, RustRed and RustFlow. An index-parametric recurrence reduces new events to a shared scalar basis. At an event with a matching finite-field Laporta table the calculator can use its reconstructed rational functions of ε directly. RustFlow transports a physical auxiliary-mass-flow boundary, and all helicities use the same transported masters. The validation runs identify whether the source came from native AMF, the authors’ published AMFlow calculation, or independent scalar libraries. [Reduction workspace](reduction/README.md) · [Validation inputs](benchmarks/oracle/README.md)
 
-For the complete two-loop gluon-fusion calculation, generation with five labelled massless flavours and one massive top gives 5,678 diagrams. Amputating external self energies and removing provably scaleless integrals leaves 5,370 candidates in 1,844 fixed-label denominator families. The all-flavour infrared poles and the finite contributions described below are available. The full finite gluon-fusion amplitude is still in progress. [Graph inventory](benchmarks/two-loop-gg-full-family-inventory.json) · [Signed eight-line family matches](benchmarks/two-loop-eight-line-classification.json)
+For the complete two-loop gluon-fusion calculation, generation with five labelled massless flavours and one massive top gives 5,678 diagrams. Amputating external self energies and removing provably scaleless integrals leaves 5,370 candidates in 1,844 fixed-label denominator families. The all-flavour infrared poles and the finite contributions described below are available. The complete finite part, interfered with the Born and summed over spins and colours, exists at [five points](results/two-loop-500-600/README.md), provisional. The library cannot calculate it at a new point yet. [Graph inventory](benchmarks/two-loop-gg-full-family-inventory.json) · [Signed eight-line family matches](benchmarks/two-loop-eight-line-classification.json)
+
+## All terms from one call
+
+The Python module has the form of [pp_hj](https://github.com/ValentinHirschi/pp_hj): a calculator, points, names of terms, numpy arrays. Rust 1.96 or newer, a C compiler, `m4` and `make` are needed.
+
+```sh
+just dev-install          # the program and the module, in the active environment or in .venv; 10 to 15 CPU minutes
+source .venv/bin/activate
+just test                 # the Rust and the Python tests
+python example/steer.py   # every term of today at the five published points and at a random one, with its time
+```
+
+```python
+import pp_tth
+
+calc = pp_tth.Calculator(pp_tth.Parameters(mt=173.3, mh=125), precision=1e-8, threads=4, progress=True)
+out = calc.evaluate(momenta, channel="gg", terms=["|tree|^2", "2Re(1loop tree*)"], scheme="bare", detailed=True)
+out["values"]["2Re(1loop tree*)"]      # one row per point, one column per power of eps: out.powers
+out.to_csv("numbers.csv")              # also to_json, to_text, and a table in Jupyter and marimo
+
+point = ["12", "-147/50", "-19/5", "-399/100", "-73/25"]
+calc.evaluate(invariants=point, channel="qq~", terms="2Re(2loop tree*)[nl^1]", scheme="subtracted")
+pp_tth.terms()                         # every term, and what is there for which channel and scheme
+```
+
+`momenta` have the shape (n, 5, 4): (E, px, py, pz) in GeV of beam, beam, top, antitop, Higgs. `invariants` have the shape (n, 5): s12, t13, t14, t23, t24 in units of m_t². Texts, fractions and decimal numbers are taken exactly. Without `detailed` only the arrays come back: a point that fails raises `KinematicsError` or `AccuracyError`, a missed precision gives `PrecisionWarning`, and a term that is not there raises `UnsupportedError`. Ctrl-C and the interrupt button of a notebook stop a call within two seconds.
+
+| Term | Where it is there |
+| --- | --- |
+| `\|tree\|^2`, `2Re(1loop tree*)`, `\|1loop\|^2` and their light-flavour parts | both channels, every scheme, any masses and scale |
+| `2Re(2loop tree*)[nl^2]` | the same |
+| `2Re(2loop tree*)[poles]`, the four poles | gluons, renormalised, `n_light=5` |
+| `2Re(2loop tree*)[nl^1 poles]` | both channels, renormalised |
+| `2Re(2loop tree*)[nl^1]`, also split by `nh^0` and `nh^1` | quarks, subtracted, m_H/m_t = 125/173.3, mu = m_t |
+| `2Re(2loop tree*)`, its parts without light-quark loops and by powers of N | not there yet: [`twoloop_live`](twoloop_live/INTERFACE.md) is connected in [`evaluation/src/two_loop.rs`](evaluation/src/two_loop.rs), but no number of it has been compared with a stored result |
+
+The numbers are the coefficients of g_s⁴ (m_t/v)² (α_s/4π)^loops, summed over spins and colours, in GeV⁻²; `normalization="matrix-element"` gives them with the couplings and the average over the beams. `evaluate` explains all arguments. No term of today needs a Symbolica licence.
+
+The package has two extension modules, and `just dev-install` builds only the first. It is the calculator: the crate [`evaluation`](evaluation) with a workspace of its own and no Symbolica in it. The second has the older calls for one event and needs Symbolica and RustFlow, about two CPU hours to build: `just dev-install-one-event`. No term of the table needs it. It is the crate [`python`](python) in the workspace of the repository, which is bound to Symbolica 3.0. The complete two-loop part needs 3.1, and RustFlow for 3.1 comes with a version of gammaloop to which the main crate is not ported. The feature `two-loop` of `evaluation` builds that part in (`cd evaluation && cargo build --release --locked --features two-loop`); its terms still say "not there yet".
+
+The program does the same. Points come from a file or standard input, as JSON or as lines of 5 or 20 numbers.
+
+```sh
+pp_tth eval --channel gg --term "2Re(1loop tree*)" --invariants "12 -147/50 -19/5 -399/100 -73/25" --csv
+pp_tth terms
+pp_tth licence
+```
+
+The calls for one event below are as they were. The program without a subcommand reads JSON, once `just dev-install-one-event` has put that program next to it under the name `pp_tth_one_event`.
 
 ## All-flavour two-loop poles in gluon fusion
 
@@ -32,7 +102,7 @@ Your own `cdr_hard_epsilon_one` is the inclusive CDR coefficient of $2\langle B|
 
 The Rust function `two_loop_ir::full_gluon::gluon_flavour_components` resolves the flavour polynomial into the constant, \(n_l\), \(n_h\), \(n_l^2\), \(n_l n_h\) and \(n_h^2\) coefficients. Here \(n_h\) counts closed top loops. The external top pair is massive in every coefficient. An independently measured closed-top finite interference separates the constant and one-heavy double poles and the mixed single pole. [Flavour decomposition](src/two_loop_ir/full_gluon/flavours.rs)
 
-The two-loop UV counterterm linear in $n_h$ is complete through its finite coefficient in HV at the archived 500 GeV and authors’ 1 TeV gluon-fusion events. It includes the internal-mass derivative of all 26 closed-top one-loop diagrams. The bare two-loop $n_h$ interference remains a missing input to the renormalized result. [Signed coefficients, uncertainties and fixed-event replay](benchmarks/renormalization/gg-heavy-mass-insertion/README.md)
+The two-loop UV counterterm linear in $n_h$ is complete through its finite coefficient in HV at the archived 500 GeV and authors’ 1 TeV gluon-fusion events. It includes the internal-mass derivative of all 26 closed-top one-loop diagrams. The bare two-loop $n_h$ interference is still missing at these two events. At the [five points](results/two-loop-500-600/README.md) with a complete result it is contained in $F_0$ and not given separately. [Signed coefficients, uncertainties and fixed-event replay](benchmarks/renormalization/gg-heavy-mass-insertion/README.md)
 
 At the first Wang point (2 TeV) the native real CDR simple pole differs from the converted reference by $-352.50363$. Independent evaluations of the linear and quadratic light-flavour terms agree with the published values at 2, 5 and 10 TeV. Within printing, the difference lies in the published colour coefficients $B$ and $C$ with no closed quark. Without a fitted parameter, it matches, at 2, 5 and 10 TeV, the change from evaluating the two-loop massive cusp on the unphysical side of its cut. The native branch is the one selected by the Feynman prescription and by Chen et al.'s published poles. The difference is therefore attributed to those published entries. How they were produced is not known. [Results by flavour, colour analysis and reproduction](benchmarks/oracle/two_loop_gg/cdr_direct_scales.md#reference-discrepancy-at-the-wang-2-tev-point)
 
@@ -46,7 +116,7 @@ The ε² heavy-numerator holdout on which the HV and CDR five-flavour UV radii o
 
 The coefficient of $n_l^2$ from two closed massless-quark loops is complete through the finite term for both channels. The Rust projection returns signed helicities and HV and CDR spin sums. The physical five-flavour contribution is 25 times the tabulated coefficient. The gluon channel has 50 bubble–bubble and 100 triangle–bubble diagrams at five flavours. [Calculation and independent checks](benchmarks/two-loop-light-squared.md)
 
-The two-loop calculation extracts the coefficient linear in the number of massless quark flavours, with one massive top. The physical result multiplies this coefficient by five. In quark annihilation the complete mixed light–top term, proportional to $n_l n_h$, has been checked through the finite part at three published points. The UV-renormalized poles of the full linear-light term have also been checked in both channels at four physical points. The other finite colour structures are in progress. [Two-loop results and conventions](TWO_LOOP_LIGHT_FLAVOUR.md)
+The two-loop calculation extracts the coefficient linear in the number of massless quark flavours, with one massive top. The physical result multiplies this coefficient by five. In quark annihilation the complete mixed light–top term, proportional to $n_l n_h$, has been checked through the finite part at three published points. The UV-renormalized poles of the full linear-light term have also been checked in both channels at four physical points. The other finite colour structures are contained in the complete results at [five points](results/two-loop-500-600/README.md); the library does not calculate them at a new point. [Two-loop results and conventions](TWO_LOOP_LIGHT_FLAVOUR.md)
 
 The finite $n_l^1$ part for quark annihilation, $n_l$ and $n_l n_h$ terms, can be computed at a new event with one call, at $m_t=\mu=173.3$ GeV and $m_H=125$ GeV; events too close to an edge of phase space are refused. At eight random events it agrees with separately written programs. An earlier, much stricter test was not passed, and the new comparison does not explain that. A separate review of the program on 24 December 2026 found no error in it, but did not derive the formulas again. This term alone is not a cross section. [Call](#finite-light-flavour-part-for-quark-annihilation) · [Definition and limits](quark_nl1/README.md) · [Tests passed and not passed](quark_nl1/README.md#what-is-known-and-what-is-not)
 
@@ -92,7 +162,7 @@ The example below uses the 500 GeV reference point. Run `cargo run --release --l
 
 Use `"channel": "qqbar"` for quark annihilation. The `born_and_poles` result includes the full signed complex interferences 2⟨M₀|M₁⟩ at ε⁻² and ε⁻¹, along with the UV additions through ε². The coupling uses nₗ active light flavours with the top decoupled. The heavy mass, residue and Yukawa coupling use the on-shell scheme. The finite UV addition is only one part of the finite virtual amplitude.
 
-Set `"contribution": "light_quark"` to evaluate the loop diagrams containing a closed massless flavour, including the real and absorptive parts. The returned ε powers run from −2 to +2 and include the loop factor 1/(16π²). Set `n_light` to 1 for a per-flavour result. The RustFlow boundary at `s_hat/mt² = 16` is shared across the batch. Add `"boundary_cache": "checks/boundaries"` to keep its verified coefficients and uncertainties across invocations. A cache belongs to one build: after a change of the Cargo files of this project, as on 23 December 2026, start with a new cache directory. The cache identity includes the differential system, master order, loop normalization, physical sheet and exact anchor coordinate. Per-point timing separates the Born calculation, path setup, transport and projection.
+Set `"contribution": "light_quark"` to evaluate the loop diagrams containing a closed massless flavour, including the real and absorptive parts. The returned ε powers run from −2 to +2 and include the loop factor 1/(16π²). Set `n_light` to 1 for a per-flavour result. The RustFlow boundary at `s_hat/mt² = 16` is shared across the batch. Add `"boundary_cache": "checks/boundaries"` to keep its verified coefficients and uncertainties across invocations. A cache belongs to one build: after a change of the Cargo files of this project, as on 23 December 2026 and 2 January 2027, start with a new cache directory. The cache identity includes the differential system, master order, loop normalization, physical sheet and exact anchor coordinate. Per-point timing separates the Born calculation, path setup, transport and projection.
 
 ### Full virtual at any event
 
@@ -149,7 +219,7 @@ To test a clean copy with one new event per channel, run `bash oneloop_live/test
 
 This older route moves scalar integrals that are stored, or first solved at the anchor. It cannot compute a new event by itself, and says so on standard error.
 
-> **Status, 23 December 2026.** At present the call with an anchor does not accept the stored starting integrals of the release (quark channel, 500 GeV). The solver ties stored integrals to the exact build. Their identity also covers the Cargo files of this project, which changed on 11 December and again on 23 December with the call without an anchor, and the Cargo configuration of the user. The version of the solver has not changed. For gluon fusion at $m_t=173.3$ GeV and $m_H=125$ GeV the release has no stored integrals. If the stored integrals of another build are present, the call stops with an error. Without them it calculates the starting integrals from the beginning. In a test in the quark channel this was not finished after 600 CPU seconds. Two-loop gluon poles with an anchor are affected too. The text below describes the call with usable starting integrals. The comparison with MadLoop at six events per channel used scalar integrals of an independent library, not starting integrals of this call.
+> **Status, 23 December 2026.** At present the call with an anchor does not accept the stored starting integrals of the release (quark channel, 500 GeV). The solver ties stored integrals to the exact build. Their identity also covers the Cargo files of this project, which changed on 11 December, on 23 December with the call without an anchor and on 2 January 2027 with the licence entry, and the Cargo configuration of the user. The version of the solver has not changed. For gluon fusion at $m_t=173.3$ GeV and $m_H=125$ GeV the release has no stored integrals. If the stored integrals of another build are present, the call stops with an error. Without them it calculates the starting integrals from the beginning. In a test in the quark channel this was not finished after 600 CPU seconds. Two-loop gluon poles with an anchor are affected too. The text below describes the call with usable starting integrals. The comparison with MadLoop at six events per channel used scalar integrals of an independent library, not starting integrals of this call.
 
 Set `contribution` to `full_virtual` and supply an explicit physical `anchor` in the same five-momentum format. The generated process includes five light flavours, so set `n_light` to 5. For example, the following command uses the event in `point.json` as the anchor and requests the quark-channel finite coefficient and both poles.
 
@@ -188,7 +258,7 @@ The same input gives the same file: `cargo test --release --test same -- --ignor
 
 ## Python
 
-From the checkout, run `python -m pip install ./python` to build the PyO3 extension. Python calls the same Rust entry points and accepts the same momenta. The following calls take the first entry of the example’s `points` array as `momenta`.
+These are the calls for one event; for the calculator see [All terms from one call](#all-terms-from-one-call). From the checkout, `just dev-install-one-event` or `python -m pip install ./python` builds them. Python calls the same Rust entry points and accepts the same momenta. The following calls take the first entry of the example’s `points` array as `momenta`.
 
 ```python
 import pp_tth
@@ -241,3 +311,11 @@ The generated gluon channel has 87 scalar corners after local IBP reduction. Fiv
 | From the Buccioni event to four Chen and three Wang events | Exact signed Gram and Landau tests certify all 14 straight routes for the two channels, simultaneously varying the Higgs-to-top mass ratio and the five scattering invariants. These are path certificates. Scalar transport and amplitude validation at the destinations are separate calculations. [Route proofs and replay](benchmarks/transport/varying-mass-routes.md) |
 
 To exercise the full native AMF calculation on the two 500 GeV quark events, run `cargo run --release --locked --example full_virtual -- qqbar checks/full-qqbar-bank 0 12`. The final arguments select the highest output power of ε and the requested source precision in digits. Nine reduced columns need one additional scalar order for the finite amplitude. For a faster independent replay using the bundled scalar reference tables, run `cargo run --release --locked --example full_oneloop -- both all`. [Full comparison and replay settings](benchmarks/oneloop-full-amplitude.md)
+
+## Licence
+
+pp_tth and its own data are released under the [BSD Zero Clause License](LICENSE) (0BSD). Sentences in older folders that no licence is given no longer hold for our own work.
+
+**Symbolica licence.** pp_tth uses [Symbolica](https://symbolica.io), which has its own licence terms. A licence is free for one core. For several cores or parallel jobs, request a trial licence on the same website.
+
+**Data of other authors.** Some files under `benchmarks/` hold numbers or tables from publications, among them arXiv:2402.03301, the files of [TTH](https://github.com/Philipp-Alexander-Kreer/TTH) (which names no licence) and tables for PentagonFunctions++. They stay under the terms of their authors. The source is named beside them.

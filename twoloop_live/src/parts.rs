@@ -33,8 +33,23 @@ fn expected(channel: Channel) -> Vec<Key> {
 
 /// What is missing, double or unknown in a whole channel, in words; empty if nothing is.
 pub fn faults(channel: Channel, evaluations: &[Evaluation], others: &[&str]) -> Vec<String> {
+    let mut words = faults_of_graphs(channel, evaluations, &|_, _| true);
+    let wanted = apart(channel);
+    for part in wanted {
+        match others.iter().filter(|o| *o == part).count() {
+            1 => {}
+            n => words.push(format!("the part {part} is there {n} times")),
+        }
+    }
+    words.extend(others.iter().filter(|o| !wanted.contains(o)).map(|o| format!("unknown: the part {o}")));
+    words
+}
+
+/// The same for the graphs with chosen closed loops, `wanted(light, top)`; the lines must have no
+/// others.
+pub fn faults_of_graphs(channel: Channel, evaluations: &[Evaluation], wanted: &dyn Fn(u8, u8) -> bool) -> Vec<String> {
     let mut count: BTreeMap<Key, (usize, usize)> = BTreeMap::new();
-    for key in expected(channel) {
+    for key in expected(channel).into_iter().filter(|k| wanted(k.2, k.1)) {
         count.entry(key).or_default().0 += 1;
     }
     for evaluation in evaluations.iter().filter(|e| e.channel == channel) {
@@ -57,14 +72,6 @@ pub fn faults(channel: Channel, evaluations: &[Evaluation], others: &[&str]) -> 
             words.push(format!("{what}: {} of {} lines, the first one {first:?}", all.len(), count.len()));
         }
     }
-    let wanted = apart(channel);
-    for part in wanted {
-        match others.iter().filter(|o| *o == part).count() {
-            1 => {}
-            n => words.push(format!("the part {part} is there {n} times")),
-        }
-    }
-    words.extend(others.iter().filter(|o| !wanted.contains(o)).map(|o| format!("unknown: the part {o}")));
     words
 }
 
