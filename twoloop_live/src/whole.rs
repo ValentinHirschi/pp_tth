@@ -14,6 +14,7 @@ use crate::stored::Library;
 use crate::{parts, sum};
 use rustflow::RunContext;
 use std::collections::{BTreeMap, BTreeSet};
+use twoloop_data::compared::Version;
 use std::time::Instant;
 pub use twoloop_scheme::{Form, ORDERS, Value};
 use twoloop_scheme::{Interference, LowerOrders, Row};
@@ -87,6 +88,8 @@ pub struct Whole {
     pub not_met: Vec<String>,
     /// Charts that kept the channel from its accuracy and were calculated once more.
     pub again: Vec<Again>,
+    /// The data; `None` without a library.
+    pub data: Option<Version>,
     pub cost: Cost,
     lower: LowerOrders,
     top_mass: f64,
@@ -199,6 +202,7 @@ pub fn evaluate(library: &Library, ask: &Ask, event: &Event, options: &Options, 
     keep(&mut made);
     let mut all = Whole::of(channel, event, loops, made, others)?;
     all.refused = refused;
+    all.data = Some(library.version().clone());
     // Errors that the poles show to be too small have to be smaller by as much.
     let goal = |all: &Whole| -> Result<f64> {
         let raised = poles::raise(&poles::compare(channel, event, &all.evaluations)?, options.accuracy);
@@ -267,7 +271,7 @@ impl Whole {
     pub(crate) fn of(channel: Channel, event: &Event, loops: &BTreeSet<Loops>, evaluations: Vec<Evaluation>, known: Vec<(Known, Vec<KnownSum>)>) -> Result<Self> {
         let lower = poles::lower_orders(channel, event)?;
         let (loops, top_mass) = (loops.clone(), event.top_mass.to_f64());
-        Ok(Self { channel, loops, evaluations, known, poles: vec![], raised: 1.0, refused: vec![], unsound: vec![], not_met: vec![], again: vec![], cost: Cost::default(), lower, top_mass })
+        Ok(Self { channel, loops, evaluations, known, poles: vec![], raised: 1.0, refused: vec![], unsound: vec![], not_met: vec![], again: vec![], data: None, cost: Cost::default(), lower, top_mass })
     }
 
     /// The number for the user: the finite remainder at the scale `m_t`, averaged, of the parts that were asked for.

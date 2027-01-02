@@ -168,6 +168,8 @@ fn said(x: &Whole, threads: usize, save: &str) -> Report {
         ways_saved,
         charts: x.evaluations.iter().filter(|e| !e.chart.ends_with("-factors")).count(),
         repeated: x.again.iter().map(|a| a.chart.clone()).collect::<BTreeSet<_>>().into_iter().collect(),
+        data: x.data.as_ref().map_or_else(String::new, |d| format!("{}; digest {}", d.statement, d.sha256.as_deref().unwrap_or("none"))),
+        program: live::version::program().commit.map_or_else(String::new, |c| format!("{c}{}", if live::version::program().changed { ", changed" } else { "" })),
         save: save.into(),
     }
 }

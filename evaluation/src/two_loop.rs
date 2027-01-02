@@ -121,6 +121,10 @@ pub struct Report {
     pub charts: usize,
     /// Families that were calculated once more, because their error was too large.
     pub repeated: Vec<String>,
+    /// Whether every file of the data was compared with its index, and one digest for all of them.
+    pub data: String,
+    /// The commit of the program, if it was built with git.
+    pub program: String,
     /// Where the finished parts are.
     pub save: String,
 }
@@ -150,6 +154,8 @@ impl Report {
             ("repeated", Field::List(self.repeated.clone())),
             ("ways", Field::Number(self.ways as f64)),
             ("ways_saved", Field::Number(self.ways_saved as f64)),
+            ("data", Field::Text(self.data.clone())),
+            ("program", Field::Text(self.program.clone())),
             ("save", Field::Text(self.save.clone())),
         ]
     }

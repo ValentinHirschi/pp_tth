@@ -3,8 +3,9 @@
 ``Values`` (``evaluate(...)``) is ``{term: array of the shape (points, powers of eps)}``. ``Evaluation`` (``evaluate(..., detailed=True)``)
 has such dicts under ``values``, ``errors``, ``met`` and ``zero``, the numbers with all digits as text under ``digits``, under ``failures`` for
 each point None or ``{term: message}``, and under ``two_loop`` for each point None or a dict with what the complete two-loop part says:
-``start``, ``guarded`` and ``way``, ``not_met``, ``poles_compared``, ``cpu_seconds``, ``elapsed_seconds``, ``peak_gib``, ``threads``, ``charts``,
-``ways`` and ``ways_saved``, and ``save``, the folder of the finished parts. ``Terms`` is the list of ``pp_tth.terms()``. All have ``to_text``, ``to_json`` and ``to_csv``; the
+``start``, ``guarded`` and ``way``, ``not_met``, ``poles_compared``, ``errors_raised_by`` (the factor by which the poles show the errors to be too
+small; it is in all errors), ``repeated``, ``cpu_seconds``, ``elapsed_seconds``, ``peak_gib``, ``threads``, ``charts``, ``ways`` and ``ways_saved``,
+``data`` and ``program`` (which ones gave the number), and ``save``, the folder of the finished parts. ``Terms`` is the list of ``pp_tth.terms()``. All have ``to_text``, ``to_json`` and ``to_csv``; the
 last two return the text and write it to a file if a path is given.
 """
 

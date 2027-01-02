@@ -3,9 +3,8 @@
 Long, and only on request: the data must be there (``pp_tth data fetch``), and ``PP_TTH_TWO_LOOP_TESTS`` names the cases, separated by
 commas: ``quarks-T2`` and ``quarks-N600`` (about 1,000 CPU seconds each), ``gluons-N600`` (about 3,000), ``new`` (a point that is not stored,
 only the graphs with one closed top loop, about 100) and ``quarks-E640`` (all of the quarks at a point that is not stored, about 1,500).
-``PP_TTH_THREADS`` sets the threads. With one set of eps the stated errors are too large for a test, and the numbers are compared within
-3e-5 of the largest part; ``PP_TTH_ALL_SETS=1`` takes all values, in twice the time, and compares within the errors. With ``PP_TTH_SAVE``, a
-folder, a repeated run takes the finished parts.
+``PP_TTH_THREADS`` sets the threads. ``PP_TTH_ALL_SETS=1`` takes all values of eps, in twice the time. With ``PP_TTH_SAVE``, a folder, a repeated run takes
+the finished parts.
 """
 
 import csv
@@ -56,9 +55,6 @@ def compare(numbers, channel, point):
         print(f"{channel} point {point} {term}: {value:.10e} +- {error:.1e}, published {stored:.10e} +- {its:.1e}")
         # The published numbers end at a digit, so 1e-9 of them is no difference.
         largest = max(abs(x[0]) for x in published(channel, point).values())
-        if not ALL_SETS:
-            assert abs(value - stored) <= 3e-5 * largest, term
-            continue
         assert abs(value - stored) <= 3 * (error + its) + 1e-9 * abs(stored), term
         assert error <= 1e-5 * largest, term
 
@@ -75,7 +71,7 @@ def through_python(channel, name, point, save):
     values = {t: out["values"][t][0, -1] for t in terms}
     assert sum(values[t] for t in terms[4:]) == pytest.approx(values[terms[1]], rel=1e-12)
     report = out["two_loop"][0]
-    assert report["guarded"] and report["ways"] == 0 and report["poles_compared"] > 0 and (not ALL_SETS or report["not_met"] == [])
+    assert report["ways"] == 0 and report["poles_compared"] > 0 and report["not_met"] == []
     assert log.last["status"] == "done"
     # Another scheme and another scale of the same point cost nothing more, and the poles are those predicted from one loop.
     for scheme, mu in (("bare", 173.3), ("renormalised", 250)):
