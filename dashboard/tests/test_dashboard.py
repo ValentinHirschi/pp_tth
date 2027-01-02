@@ -1594,6 +1594,9 @@ class Report(unittest.TestCase):
         for sentence in (build.OPEN_STARTS,):
             self.assertEqual(page_without_fault.count(sentence), 1)
             page_without_fault = page_without_fault.replace(sentence, "")
+        # The second word on the four blind quark graphs, in one fixed form; the first word, FAILED, stands before it.
+        self.assertEqual(page_without_fault.count(build.BLIND_SECOND), 1)
+        page_without_fault = page_without_fault.replace(build.BLIND_SECOND, "")
         # The third blind test has one fixed form; every other use of the word stays refused.
         page_without_fault = build.SIX_PASS.sub("", build.EIGHT_PASS.sub("", build.RARE_PASS.sub("", build.QUARK_PASS.sub("", build.SAMPLE_PASS.sub("", build.LIGHT_PASS.sub("", build.FACTOR_PASS.sub("", build.THIRD_PASS.sub("", page_without_fault))))))))
         build.screen("The third blind test passed for the bare sum at one event.")

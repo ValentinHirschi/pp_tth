@@ -1210,26 +1210,35 @@ header>h1{margin:22px 0 4px}
 .first strong.not{font-weight:700}
 .fresh{margin-top:10px;max-width:900px}
 .fresh strong{font-weight:680}
-.runs-table tr.at-new{background:var(--back)}
-.runs-table td:nth-child(n+4),.runs-table td:nth-child(2){white-space:nowrap}
 #goal .goal-bars+.about{margin-top:18px}
-#point h2,#unsettled h2{margin:0}
+:is(#point,#python,#tests,#mended,#above) h2{margin:0}
+:is(#tests,#above)>p{margin-top:6px;max-width:95ch}
+#region h3{margin-top:18px}
+#region p{margin-top:4px;max-width:95ch}
+.terms{margin-top:10px;max-width:95ch}
+.calls-cost{margin-top:12px}
+.calls-cost .group>th{color:var(--sub);font-size:13px;font-weight:650;padding-top:12px}
+.calls-cost .both :is(th,td){background:var(--back);color:var(--ink);font-size:15px;padding-top:9px}
+.calls-cost tbody th{min-width:13em}
+.calls-cost th small{display:block;font-weight:400}
+.calls-cost td{white-space:nowrap}
+.calls-cost td small{white-space:normal}
+.finite-tests{margin-top:10px;max-width:1160px}
+.finite-tests td{vertical-align:top}
+.finite-tests td:last-child{white-space:normal}
+.finite-tests tbody th{min-width:13em;vertical-align:top}
+.legend-line{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:8px;color:var(--sub);font-size:14px}
+.legend-line b{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px}
+.legend-line .one{background:var(--one)}
+.legend-line .two{background:var(--two)}
+.legend-line .three{background:var(--three)}
+.legend-line .rest{background:var(--sub)}
+#python pre{max-width:1000px}
 #point>p:not(.about){margin-top:8px;max-width:95ch}
-.numbers{display:flex;flex-wrap:wrap;gap:10px 44px;margin:12px 0 0}
-.numbers :is(dt,dd){margin:0}
-.numbers dt{color:var(--sub);font-size:14px}
-.numbers strong{font-size:32px;line-height:1.15;font-weight:680;color:var(--ink);font-variant-numeric:tabular-nums}
-.numbers span{color:var(--sub);font-size:15px}
-.steps-of-call th b{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:8px}
-.steps-of-call .two{background:var(--two)}
-.steps-of-call .three{background:var(--three)}
-.steps-of-call .rest{background:var(--sub)}
-.steps-of-call :is(td,thead th:nth-child(n+2)){text-align:right;white-space:nowrap}
 .all-runs{margin-top:14px}
 .unknown strong{font-weight:650;color:var(--ink)}
 #energies{margin-top:18px}
 #energies h3{margin:0}
-.shares{margin:8px 0}
 .versus .yes{color:var(--good);font-weight:650}
 #speed{padding-top:14px}
 .versus{margin-top:8px}
@@ -1276,18 +1285,7 @@ header>h1{margin:22px 0 4px}
   .speed :is(tbody th,.source){grid-column:1/-1;min-width:0}
   .speed td[data-head]:before{content:attr(data-head);display:block;color:var(--sub);font-size:13px}
   .speed .whole{background:var(--back);padding-inline:10px}
-  .runs-table tr{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1.25fr) minmax(0,.6fr);gap:1px 10px}
-  .runs-table tr.at-new{padding-inline:10px}
-  .runs-table :is(th,td:nth-child(3)){grid-column:1/-1}
-  .runs-table td:nth-child(2){grid-column:2/-1;grid-row:1}
-  .runs-table td:nth-child(2):before{content:none}
-  .runs-table td:nth-child(2):after{content:" poles right"}
-  .runs-table td{display:block;white-space:normal!important}
-  .runs-table tbody th{grid-column:1;grid-row:1;min-width:0}
-  .runs-table td:nth-child(n+3):before{content:attr(data-head) " "}
-  .runs-table td:nth-child(n+4):before{display:block}
   .fresh,.fresh tbody,.fresh tr,.fresh :is(th,td){display:block;min-width:0}
-  .runs-table th small{display:block;white-space:normal}
   .fresh thead{position:absolute;clip-path:inset(50%);height:1px;width:1px;overflow:hidden}
   .fresh tr{padding:6px 0;border-bottom:1px solid var(--edge)}
   .fresh :is(th,td){border:0;padding:0}
@@ -1297,8 +1295,19 @@ header>h1{margin:22px 0 4px}
   .today .whole{background:var(--back);padding-inline:10px}
   .today .whole :is(th,td){border:0;padding-left:0}
   .goal-bars{grid-template-columns:minmax(0,1fr)}
-  .numbers{gap:8px 16px}
   .speed .whole td{font-size:14px}
-  .numbers strong{font-size:27px}
-  .numbers span{display:block;font-size:13px}
+}
+@media screen and (max-width:1000px){
+  .calls-cost tr{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:3px 10px}
+  .calls-cost tbody th{grid-column:1/-1;min-width:0}
+  .calls-cost td{display:block;white-space:normal}
+  .calls-cost td:before{display:block}
+  .calls-cost tr:not(.group) td:nth-child(-n+3) small{display:block}
+  .calls-cost td:nth-child(5){grid-column:span 2}
+  .calls-cost .group{padding-bottom:3px;border:0}
+  .calls-cost .both{background:var(--back);padding:9px 10px}
+  .calls-cost .both td{grid-column:1/-1}
+  .calls-cost .both td:before{content:none}
+  .finite-tests td{display:block}
+  .finite-tests td:before{content:attr(data-head) ": "}
 }

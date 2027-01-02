@@ -1,64 +1,111 @@
 {
  "schema": "pp-tth-goal-v1",
- "updated_utc": "2027-01-02T11:16:00Z",
- "first": "What is released: at any point, in seconds, the Born and one-loop amplitudes, all {gg} poles of two loops and parts of the two-loop finite part. The COMPLETE two-loop part is not in a release yet; its programs are on the branch two-loop-any-point.",
- "goal": "The goal is the complete two-loop matrix elements at any point, with one call, and a few stored points to start from. Cross sections are not a goal.",
- "speed_note": "One core, both channels: older programs, 874 GeV in two calls a channel, 600 GeV in one call.",
+ "updated_utc": "2027-01-02T13:45:00Z",
+ "first": "Released today: at any point, in seconds, the Born and one-loop amplitudes, all {gg} poles of two loops and parts of the two-loop finite part. The COMPLETE two-loop part is not in a release yet; its programs are on the branch two-loop-any-point.",
+ "goal": "The goal is the complete part at any point, with one call. Cross sections are not a goal.",
+ "python": "The quarks at 640 GeV, as in the table. No complete gluon call at a point that is not stored has been made through Python yet. The data files are not published yet; they come with the release.",
+ "tests": {
+  "sum": "None of these tests has found a wrong number so far, and no complete second calculation exists.",
+  "rows": [
+   {
+    "test": "Top and antitop exchanged, with two colours in place of three",
+    "sees": "wrong quark terms, also those without poles",
+    "result": "The sum must not change. All 101 quark terms at 600 GeV: the same to 14 digits in the finite part. With three colours the exchange changes it by 1.7%.",
+    "blind": "37 of 515 graphs and sums; the same mistake in both partners. Quarks only."
+   },
+   {
+    "test": "Last step, from the bare sum to F, built again from printed constants",
+    "sees": "wrong constants or signs of renormalisation and pole subtraction",
+    "result": "By another session, from arXiv:1312.6279 (top constants also hep-ph/0005131): all 29 rows by colour and flavour agree, to 2 parts in 10¹⁵.",
+    "blind": "The one-loop amplitudes are shared; a second program of this project gives them at 500 GeV to 1.5 parts in 10¹³."
+   },
+   {
+    "test": "Integrals from a separate start",
+    "sees": "wrong start values and wrong paths",
+    "result": "At 600 GeV five of the largest single quark terms, each 0.47 to 0.84 of F in size, calculated again with other auxiliary masses and paths: their integrals agree, the finite parts to 12 digits or better. Whole sets: see the bars.",
+    "blind": "Shared: reduction, coefficients, definition of the integrals, kinematics and the program that carries them."
+   },
+   {
+    "test": "Threshold of the top pair",
+    "sees": "a wrong size of the quark part without closed loops",
+    "result": "Predicted before: 32.47 for the coefficient of 1/β². Found from two points: 32.52. Still running.",
+    "blind": "What stays finite at the threshold."
+   },
+   {
+    "test": "Four of the largest quark graphs once more from the Feynman rules, blind",
+    "sees": "a wrong whole graph, its factor included, where no pole test helps",
+    "result": "At 500 GeV, by a session that knew none of our numbers, without reduction and without our integrals. The first comparison FAILED by the rule written before: one of 25 numbers, a zero, had an error stated smaller than the rounding of the computer. The blind side then showed with exact fractions, at random points, that it is zero. With its error corrected, the second comparison PASSED. The finite parts agree to 3 parts in 10⁷, 8 in 10⁵, 9 in 10⁴ and 3 in 1,000 of themselves.",
+    "blind": "Anything below that, the definitions both sides share, renormalisation and subtraction, other events."
+   },
+   {
+    "test": "Poles",
+    "sees": "wrong signs, factors and integrals in most graphs",
+    "result": "152 of 152 for gluons, 24 of 24 for quarks, in every call above.",
+    "blind": "Graphs without poles, among them the largest quark graph."
+   }
+  ],
+  "bars": [
+   {
+    "name": "Separate start, quarks",
+    "done": 16,
+    "total": 100,
+    "unit": "sets of integrals at 600 GeV",
+    "note": "All equal so far. An error of 10⁻¹⁸ put in on purpose is seen."
+   },
+   {
+    "name": "Separate start, gluons",
+    "done": 10,
+    "total": 360,
+    "unit": "sets of integrals at 600 GeV",
+    "note": "All equal so far; in the largest sets only a part is compared."
+   }
+  ]
+ },
+ "mended": [
+  [
+   "Error estimate.",
+   "Too small for single poles, so right gluon results would have been refused. Mended the same hour: the errors are raised to what the poles, known exactly, show."
+  ],
+  [
+   "Symmetrical events.",
+   "Top and antitop with equal energies: the library refuses them today. Cured for quarks, not yet merged: one whole channel has nothing refused and 24 of 24 poles, for 3,682 CPU s, about 3.2 times a normal event. Its F lies on the line between two events moved by 1 part in 10,000 to both sides, to 5 parts in 10 billion; no independent source. Gluons are open. Of 100 events written with one decimal 56 are refused today, with two decimals 6 (quarks, counted from the equations)."
+  ],
+  [
+   "Digits.",
+   "Near a flat event, gluons at 640 GeV, one term ran out of digits; more digits cured that. The call states an error of 2%, because errors of the start values grow on the way, and ends with an error code. The four worst terms, calculated again from the older start at 500 GeV, leave F unchanged to 1 part in 10¹⁶ and bring the error to 1.7 parts in 10,000, put together by hand. So the number holds to far more digits than the program states, but the limit of 1 in 100,000 is still not met. The start at 600 GeV itself came from 500 GeV: this tests the paths and the growth of errors, not the values at 500 GeV. The estimate is being improved."
+  ],
+  [
+   "Paths.",
+   "On the steps between our stored points 145, 167 and 126 of 460 straight paths cross a known singular surface; 9 more in each step have no searched surfaces. We wanted to call a path checked when its series converges; an outside review found the argument wrong. So it is called “converged”: strong evidence and no proof. Where a crossed path was compared with a second way, the values were the same."
+  ]
+ ],
+ "above": {
+  "title": "Above the threshold: quarks only",
+  "text": [
+   "At 1,004 GeV the whole quark channel has been calculated twice, at the stored point and as a new point from 600 GeV around the threshold: both times 24 of 24 poles, the worst to 2 parts in 10¹⁵, and the same finite part within the errors. Both runs share start, coefficients and program, so this is no independent value. The 39 sets of integrals around the threshold agree with a second way across it, to 3 parts in 10²³ or better.",
+   "Such a new point takes 20,863 CPU s today with two sets of ε values (110 min on 6 cores, 12 GiB), 18,890 s of it for these 39 ways; with one set about 10,500 s, an estimate, not run. At the stored point: 510 to 770 s.",
+   "At 1,293 GeV, from a stored point, 24 of 24 poles are right, but the stated error, 7 in 100,000 of F, misses the limit: not finished. Gluons are not calculated above the threshold. All this is on a separate branch and not part of the first release.",
+   "Correction: the 3,734 CPU s that this page gave at 11:16 UTC were not the time of a new point. 103 of the 177 sets of integrals were already stored there."
+  ]
+ },
  "bars": [
   {
-   "name": "Path guard, last pieces of the paths to 874 GeV",
-   "done": 72,
-   "total": 460,
-   "unit": "pieces judged",
-   "percent": false,
-   "note": "Judged means: nothing singular found in the way, or a singular surface is crossed and a second way gives the same values. The ones judged so far are a selection; what the straight paths cross stands under “What is not settled”. The library does not use the guard yet."
+   "name": "First release",
+   "done": 10,
+   "total": 20,
+   "unit": "points of our list done",
+   "note": "Open: one call for both channels from nothing with the final programs, at a stored and at an unstored point; a check that each path stays inside the physical region; plain words on the paths in every answer; the data files with their list, installed from nothing; a whole channel stopped and taken up again; the last audit round; the final word of the coordinator."
   },
   {
    "name": "Stored start points",
    "done": 4,
    "total": 5,
-   "unit": "points complete",
-   "note": "The fifth, at 874 GeV, is filled; most of it waits for the path guard. The guard has not judged how the four were made either."
-  },
-  {
-   "name": "Data for download",
-   "done": 14,
-   "total": 14,
-   "unit": "parts packed",
-   "note": "659 MB, installed from nothing as a test. Not published: nothing can be downloaded yet."
-  },
-  {
-   "name": "Python call for the complete part",
-   "done": 0,
-   "total": 1,
-   "unit": "call for whole channels",
-   "note": "The first two-loop number came through Python: the quark part with a closed top loop at 600 GeV, 23 groups of graphs, the same as on the command line in all digits. Nothing had to be carried there. Whole channels not yet."
-  },
-  {
-   "name": "Audit of the library",
-   "done": 0,
-   "total": 1,
-   "unit": "audit finished",
-   "note": "By a session that wrote none of it. Its first answer: no fault that stops the release, two small ones."
+   "unit": "points with both channels",
+   "note": "Two at 500 GeV, one at 600 and one at 874 GeV. The fifth, at 1,004 GeV, has the quarks only, and the library does not use it yet."
   }
  ],
- "correction": {
-  "title": "Correction: 693 GeV is not the limit",
-  "text": [
-   "This page (2 January, 02:28 UTC) and post 451 said that points above 693 GeV need new start values. That was wrong: what counts is the invariant mass of the top and the Higgs, or of the antitop and the Higgs, and there the limit is 520 GeV. The point at 874.3 GeV lies below the limit (483 and 361 GeV)."
-  ]
- },
- "unknown": [
-  "The five results are provisional: no independent method has calculated their finite parts again in full, and most integrals were calculated once. The new one at 874 GeV is less tested still.",
-  "All five start from one set of start values at 500 GeV; a mistake there would be in all of them.",
-  "The errors are estimates, not strict bounds.",
-  "Of three blind tests of the {gg} diagrams with one light-quark loop, the first FAILED, the second was INCOMPLETE and the third, at point 1, agreed.",
-  "At one point of arXiv:2402.03301 three quark numbers differ from ours by 3.6, 3.3 and 3.1 quoted errors. For the 3.3 we have an exact formula; for the others we take the quoted errors as too small, but have not shown it.",
-  "Another point, at 693 GeV, is calculated and held back as a blind test."
- ],
- "rustflow": "RustFlow, the program that carries the integrals, has the faster replay and the guards for programs that run in steps on its main branch since 2 January.",
- "energies": {
-  "title": "Events that are refused",
+ "region": {
+  "title": "Which events it will accept",
   "shares": [
    [
     750,
@@ -77,28 +124,17 @@
     9
    ]
   ],
-  "text": [
-   "For the complete two-loop part, the largest gap for a user today: events in which the top and the Higgs, or the antitop and the Higgs, have an invariant mass of 520 GeV (three top masses) or more are refused. What is left, as a share of flat phase space (all momenta equally likely, so not the share of events at the LHC):",
-   "Above that line the integrals of 16 of 177 systems were carried around the threshold as a test. Where a direct calculation exists, it agrees; for the large gluon systems two different ways agree. An argument now settles on which side to pass the threshold, for all 311 paths to a test point at 957 GeV. It does not show that no other singular surface lies close by. A cheaper way with real numbers works only as a prototype, without an error estimate. None of this is built into the library yet.",
-   "New: the first whole channel above the limit, the quarks at 1,004 GeV, with the antitop and the Higgs at 713 GeV. All 24 predicted poles are right, to 1 part in 10¹⁶. It took 3,734 CPU s, 22 minutes on 9 threads. Its finite part has not been compared with anything, and the programs on the branch still refuse such points."
-  ]
+  "text": "Top and Higgs, and antitop and Higgs, must each have an invariant mass below 520 GeV (three top masses). The rest is refused. Of flat phase space (not the share of events at the LHC) this leaves",
+  "masses": "The masses are fixed: top 173.3 GeV, Higgs 125 GeV."
  },
- "unsettled": [
-  [
-   "Paths.",
-   "The guard looks so far only at the last piece of a path. The stored points were made one from another: 500 GeV, a second point at 500, then 600, then 874 GeV. In these three steps 145, 167 and 126 of 460 straight paths cross a known singular surface for certain. Where such a crossing was compared with a second way, the values were the same every time; but for the step to 600 GeV, 794 of 817 stored blocks have no independent second path. A test is running whether the convergence of a path already shows that nothing singular was met. The library will carry the verdict along with the integrals."
-  ],
-  [
-   "No independent second calculation of a whole finite part.",
-   "In work: the exchange of top and antitop for two colours, and four large quark graphs once more from the Feynman rules, blind."
-  ],
-  [
-   "Integrals from a separate start: a first part agrees.",
-   "The quark graph with the largest share that has no poles (about 84% of the quark result, before the graphs cancel): its 40 integrals at 600 GeV were calculated again without any path, and all agree to 27 digits or better. So do all 253 integrals of one gluon system chosen by lot, to 31 digits. The reduction equations and the coefficients are shared, so they are not tested."
-  ],
-  [
-   "Threshold of the top pair: a first part agrees.",
-   "For the quark part with one light loop the singular terms come out as one-loop physics predicts: 4.3863 against 4.3865 for the logarithm over β, 0.0670 against 0.0662 for 1/β, and no 1/β². The large part without light loops is still running."
-  ]
+ "correction": {
+  "title": "Correction: 693 GeV is not the limit",
+  "text": "This page (2 January, 02:28 UTC) and post 451 said that points above 693 GeV need new start values. That was wrong: the limit is the 520 GeV above, and the point at 874.3 GeV lies below it (483 and 361 GeV)."
+ },
+ "unknown": [
+  "The five results are provisional. Most integrals were calculated once, and all go back to one set of start values at 500 GeV. The errors are estimates, not strict bounds.",
+  "Of three blind tests of the {gg} diagrams with one light-quark loop, the first FAILED, the second was INCOMPLETE and the third, at point 1, agreed.",
+  "At one point of arXiv:2402.03301 three quark numbers differ from ours by 3.6, 3.3 and 3.1 quoted errors. For the 3.3 we have an exact formula; for the others we take the quoted errors as too small, but have not shown it.",
+  "Another point, at 693 GeV, is calculated and held back as a blind test."
  ]
 }

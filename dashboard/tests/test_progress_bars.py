@@ -68,18 +68,15 @@ class Progress(unittest.TestCase):
         self.assertEqual((build.ROOT / "index.html").read_text(encoding="utf-8"), self.html)
 
     def test_block_comes_first_and_old_text_is_folded(self):
-        places = [self.html.index(x) for x in ("<h1>", '<section id="news">', '<p class="first">', '<section id="speed">', '<section id="point">', '<section id="unsettled">', 'id="correction"', '<section id="goal">', '<section id="today">', '<section id="five">', 'id="record"', '<section id="progress">', '<section id="results">',
+        places = [self.html.index(x) for x in ("<h1>", '<section id="news">', '<p class="first">', '<section id="speed">', '<section id="python">', '<section id="tests">', '<section id="mended">', '<section id="above">', '<section id="goal">', 'id="correction"', '<section id="point">', '<section id="today">', '<section id="five">', 'id="record"', '<section id="progress">', '<section id="results">',
                                                '<aside>', '<section id="works">', '<section id="underway">')]
         self.assertEqual(places, sorted(places))
-        # The run time comes first, its conditions in the same paragraph as the news, and the status of the new point before its numbers.
-        numbers = self.html.split('<dl class="numbers">')[1].split("</dl>")[0]
-        for text in ("3.0 h", "10,852 s", "17 min", "17 cores", "45 GiB"):
-            self.assertIn(text, numbers)
-        first = self.html.split('<p class="first">')[1].split("</p>")[0]
-        for text in ("600.3 GeV", "nothing came from an older run", "All 176 predicted poles come out right", "Conditions:", "one set of 8 values", "limit on the stated error switched off", "crowded", "167 of the 460 straight paths of this step cross a known singular surface", "Not released yet"):
-            self.assertIn(text, first)
+        # The run time comes first, its conditions in the same section, and the status of the new point before its numbers.
+        news = self.html.split('<section id="news">')[1].split("</section>")[0]
+        for text in ("about 3 CPU hours", "normal settings", "limit of 1 in 100,000", "Conditions:", "separate calls", "quarks at 640 and gluons at 600 GeV", "with that limit switched off", "busy", "not all cleared", "Not released yet"):
+            self.assertIn(text, news)
         point = self.html.split('<section id="point">')[1]
-        for text in ("PRELIMINARY:", "one start point", "path guard has not checked all paths", "no second calculation"):
+        for text in ("PRELIMINARY:", "one start point", "not all paths are cleared", "no second calculation"):
             self.assertIn(text, point.split("<table")[0])
         self.assertIn("The COMPLETE two-loop part is not in a release yet", self.front())
         folds = Folds()
@@ -90,7 +87,7 @@ class Progress(unittest.TestCase):
         # Since 2 January all of the earlier page stands in one closed record.
         for name in ("progress", "results", "details", "finished"):
             self.assertTrue(folds.hidden[name], name)
-        for name in ("news", "speed", "point", "unsettled", "correction", "goal", "today", "five"):
+        for name in ("news", "speed", "python", "tests", "mended", "above", "goal", "correction", "point", "today", "five"):
             self.assertFalse(folds.hidden[name], name)
 
     def front(self):
@@ -110,7 +107,7 @@ class Progress(unittest.TestCase):
             self.assertIn(build.time_span([r["cpu_s"]["median"] for r in rows]), line)
             self.assertIn(">yes<", line)
         self.assertIn("1.6 s", lines[2])
-        for part in (">no<", "3.0 h", "10,852 s, measured in one call", "new point 7.5 h, measured; older programs about 37 h, forecast", "17 min, 17 cores", "95 min, 40 cores", "five published", "one preliminary"):
+        for part in (">no<", "about 3 h", "11,084 s in separate calls", "10,852 s in one call at 600 GeV, without a limit on the error", "older programs about 37 h, forecast", "17 min, 17 cores", "95 min, 40 cores", "five published", "one preliminary"):
             self.assertIn(part, lines[8])
         faster = deepcopy(perf)
         row = next(r for r in faster["rows"] if (r["id"], r["channel"], r["setting"], r["call"]) == ("one_loop", "gg", "default", "loaded library"))
@@ -123,28 +120,71 @@ class Progress(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, message):
             self.changed(perf=wrong)
 
-    def test_one_call(self):
-        call = build.read_inputs()[1]["one_call"]
+    def test_what_one_call_costs(self):
+        calls = build.read_inputs()[1]["calls"]
         part = self.front().split('<section id="news">')[1].split("</section>")[0]
-        self.assertEqual([s["cpu_s"] for s in call["steps"]], [6657, 3599, 370, 113, 51, 37, 25])
-        for step in call["steps"]:
-            self.assertIn(f'{build.words(step["name"])}</th><td>{step["cpu_s"]:,} s</td>', part)
-        for text in ("−50.763162", "−50.763158 <small>± 0.000078", "4.904237", "4.904264 <small>± 0.000035", "1 in 1,000", "3 in 100", "152 of 152", "24 of 24", "not the start values"):
+        groups = part.split("<tbody>")[1].split('<tr class="group')[1:]
+        self.assertEqual(len(groups), 4)
+        self.assertIn("11,084 s", groups[2])
+        self.assertIn("separate calls", groups[2])
+        for text in ("with AVX-512", "about eleven times more"):
             self.assertIn(text, part)
-        self.assertNotIn("forecast", part)
-        for change, message in ((lambda p: p["one_call"]["steps"][0].update(cpu_s=6000), "do not give its run time"), (lambda p: p["one_call"].update(conditions="None."), "with its conditions"),
-                                (lambda p: p["one_call"]["channels"]["gg"].update(F="-5.1e-7"), "does not agree"), (lambda p: p["one_call"]["channels"]["qq"].update(poles=[23, 24]), "wrong pole")):
+        rows = [row for group in (*groups[:2], groups[3]) for row in group.split("</tr>")[1:-1]]
+        self.assertIn("Not accurate enough yet", groups[3])
+        self.assertIn("−23.69 <small>± 0.50", groups[3])
+        self.assertEqual(len(rows), len(calls["rows"]))
+        for c, row in zip(sorted(calls["rows"], key=lambda c: ("short_of" in c, c["carried"])), rows):
+            for text in (f'{c["cpu_s"]:,} s', f'{c["memory_GiB"]} GiB', f'{c["threads"]} threads', f'{c["poles"][0]} of {c["poles"][1]}', f'{c["energy"]:,} GeV'):
+                self.assertIn(text, row)
+        for text in ("3.112254 <small>± 0.000020", "−50.763162 <small>± 0.000063", "−71.33201 <small>± 0.00013", "+ 6,517 s before"):
+            self.assertIn(text, part)
+        self.assertIn("no independent value", next(row for row in rows if "1,004 GeV" in row))
+        for change, message in ((lambda p: p["calls"]["rows"][1].update(cpu_s=1000), "do not give the sum"), (lambda p: p["calls"].update(conditions="None."), "with its conditions"),
+                                (lambda p: p["calls"]["rows"][0].update(F="-5.1e-7"), "does not agree"), (lambda p: p["calls"]["rows"][0].update(poles=[23, 24]), "wrong pole"),
+                                (lambda p: p["calls"]["rows"][3].update(error="1e-11"), "misses the limit"), (lambda p: p["calls"]["rows"][-1].pop("short_of"), "do not give the sum|misses the limit")):
             self.refused(change, message)
+
+    def test_finite_part_tests_say_what_they_cannot_see(self):
+        goal = build.read_goal()
+        part = self.front().split('<section id="tests">')[1].split("</section>")[0]
+        self.assertEqual(part.split("<tbody>")[1].count("<tr>"), len(goal["tests"]["rows"]))
+        self.assertEqual(part.count('data-head="What it cannot see"'), len(goal["tests"]["rows"]))
+        for text in ("no complete second calculation exists", "14 digits", "37 of 515", "same mistake in both partners", "all 29 rows", "one-loop amplitudes are shared", "Shared: reduction, coefficients", "32.47", "32.52", "Graphs without poles"):
+            self.assertIn(text, part)
+        # The word of the rule comes first and is never left out.
+        blind = next(row["result"] for row in goal["tests"]["rows"] if "Feynman rules" in row["test"])
+        self.assertIn("The first comparison FAILED by the rule written before: one of 25 numbers", blind)
+        self.assertIn("The finite parts agree to", blind)
+        self.assertLess(blind.index("FAILED"), blind.index("With its error corrected, the second comparison PASSED."))
+        self.assertLess(part.index("FAILED"), part.index("None of these tests has found a wrong number"))
+        for change in (lambda g: g["tests"]["rows"][0].pop("blind"), lambda g: g["tests"]["rows"][0].update(blind=""), lambda g: g["tests"].update(sum="All is well."),
+                       lambda g: g["tests"]["rows"][4].update(result=g["tests"]["rows"][4]["result"].replace("FAILED", "ended"))):
+            wrong = deepcopy(goal)
+            change(wrong)
+            with self.assertRaisesRegex(ValueError, "cannot see|not a second calculation|Both words"):
+                self.changed(goal=wrong)
+        above = self.front().split('<section id="above">')[1].split("</section>")[0]
+        for text in ("24 of 24 poles", "no independent value", "20,863 CPU s", "an estimate, not run", "not finished", "Gluons are not calculated above the threshold", "not part of the first release", "Correction: the 3,734 CPU s", "103 of the 177"):
+            self.assertIn(text, above)
+        mended = self.front().split('<section id="mended">')[1].split("</section>")[0]
+        for text in ("145, 167 and 126 of 460", "9 more in each step", "strong evidence and no proof", "not yet merged", "about 3.2 times a normal event", "no independent source", "put together by hand", "1.7 parts in 10,000", "still not met", "not the values at 500 GeV"):
+            self.assertIn(text, mended)
+
+    def test_python_call_is_the_measured_one(self):
+        part = self.front().split('<section id="python">')[1].split("</section>")[0]
+        quark = build.read_inputs()[1]["calls"]["rows"][1]
+        shown = re.search(r"# (\d\.\d+e-\d+) \+- (\S+),", part)
+        self.assertAlmostEqual(float(shown[1]) * 1e8, float(quark["F"]) * 1e8, places=6)
+        self.assertEqual(float(shown[2]), float(quark["error"]))
+        self.assertIn("not published yet", part)
+        self.assertIn("No complete gluon call at a point that is not stored has been made through Python yet", part)
 
     def test_new_point(self):
         point = build.read_inputs()[1]["new_point"]
         part = self.front().split('<section id="point">')[1].split("</section>")[0]
-        for text in ("−71.33201", "± 0.00052", "3.6% of F", "would not see a wrong path", "not the start point", "states 5 in 10,000", "2.536216", "± 0.000012", "s12 = 509/20", "3 the top, 4 the antitop", "24 of 24", "152 of 152", "not covered by the pole test", "one origin at 500 GeV"):
+        for text in ("−71.33201", "± 0.00013", "3.6% of F", "would not see a mistake", "2.536216", "± 0.000012", "s12 = 509/20", "3 the top, 4 the antitop"):
             self.assertIn(text, part)
-        self.assertEqual(part.split("runs-table")[1].split("<tbody>")[1].count("<tr"), len(point["runs"]))
-        self.assertEqual(len(point["runs"]), 7)
-        for change, message in ((lambda p: p["new_point"].update(state="final"), "is preliminary"), (lambda p: p["new_point"]["channels"]["gg"].update(F0="-7.7e-7"), "do not give its sum"),
-                                (lambda p: p["new_point"]["runs"][5].update(cpu_s=20000), "do not give the measured total"), (lambda p: p["new_point"]["runs"][4].update(poles=[23, 24]), "wrong pole")):
+        for change, message in ((lambda p: p["new_point"].update(state="final"), "is preliminary"), (lambda p: p["new_point"]["channels"]["gg"].update(F0="-7.7e-7"), "do not give its sum")):
             self.refused(change, message)
         self.assertEqual(point["invariants"], dict(s12="509/20", t13="-15031/1740", t14="-271/29", t23="-172/15", t24="-97683/13340"))
 
@@ -160,7 +200,7 @@ class Progress(unittest.TestCase):
                 self.assertIn(text, row)
         for text in ("133,000 s, 37 h <small>forecast", "27,150 s, 7.5 h <small>measured</small>", "10,852 s, 3.0 h <small>measured</small>"):
             self.assertIn(text, rows[4])
-        for text in ("without the search for safe paths 22 h", "Not all of the gain is speed. Neither new run searched for safe paths", "two sets of ε values", "used one set", "18,249 s before, 7,505 s now", "4,682 s there, and 5,799 s", "22,700 s once"):
+        for text in ("without the search for safe paths 22 h, also a forecast", "Not all of the gain is speed", "do not search for safe paths", "two sets of ε values", "no limit on the stated error"):
             self.assertIn(text, part)
         for change, message in ((lambda p: p["today"]["complete"]["parts"][0].update(cpu_s=53401), "do not give the total"),
                                 (lambda p: p["today"]["complete"]["parts"][1].update(one_call_cpu_s=2000), "do not give its run time"),
@@ -169,11 +209,11 @@ class Progress(unittest.TestCase):
 
     def test_correction_on_693_GeV(self):
         fix = self.front().split('id="correction"')[1].split("</section>")[0]
-        for text in ("693 GeV is not the limit", "That was wrong:", "520 GeV", "invariant mass", "lies below the limit"):
+        for text in ("693 GeV is not the limit", "That was wrong:", "520 GeV", "lies below it"):
             self.assertIn(text, fix)
-        energies = self.front().split('id="energies"')[1].split("</div>")[0]
-        for text in ("the largest gap for a user today", "are refused", "not the share of events at the LHC", "16 of 177 systems", "750 GeV", "<td>69%</td><td>43%</td><td>23%</td><td>9%</td>", "None of this is built into the library yet"):
-            self.assertIn(text, energies)
+        region = self.front().split('id="region"')[1].split("</div>")[0]
+        for text in ("below 520 GeV", "is refused", "not the share of events at the LHC", "69% at 750 GeV, 43% at 800 GeV, 23% at 874 GeV, 9% at 1,000 GeV", "top 173.3 GeV, Higgs 125 GeV"):
+            self.assertIn(text, region)
         self.assertNotIn("groups of integrals with a way around", self.front())
 
     def test_five_results_come_from_the_results_folder(self):
@@ -216,15 +256,12 @@ class Progress(unittest.TestCase):
         goal = build.read_goal()
         part = self.front().split('<section id="goal">')[1]
         self.assertEqual(part.count('role="progressbar"'), len(goal["bars"]))
-        self.assertIn("37 → 7.5 → 3.0 CPU hours", part)
         self.assertIn("Cross sections are not a goal", part)
-        guard = part.split("Path guard, last pieces")[1].split("</h4>")[1].split("</div>")[0]
-        self.assertIn("72 of 460", guard)
-        self.assertNotIn("%</strong>", guard)
-        open_points = self.front().split('<section id="unsettled">')[1].split("</section>")[0]
-        for text in ("145, 167 and 126 of 460", "794 of 817", "no independent second path", "All 24 predicted poles are right", "has not been compared with anything", "still refuse such points", "all agree to 27 digits", "so they are not tested", "4.3863 against 4.3865", "still running"):
-            self.assertIn(text, open_points)
-        for change in (lambda g: g["bars"][0].update(done=461), lambda g: g["unknown"].append("Seventh."), lambda g: g.update(goal="This is proven."),
+        self.assertEqual(self.front().count('role="progressbar"'), len(goal["bars"]) + len(goal["tests"]["bars"]))
+        for b in goal["bars"]:
+            self.assertIn(f'{b["done"]} of {b["total"]}</span>', part)
+        self.assertIn("not in a release yet", part)
+        for change in (lambda g: g["bars"][0].update(done=461, total=460), lambda g: g["unknown"].extend(["One more."] * 3), lambda g: g.update(goal="This is proven."),
                        lambda g: g.update(updated_utc="2099-01-01T00:00:00Z")):
             wrong = deepcopy(goal)
             change(wrong)
