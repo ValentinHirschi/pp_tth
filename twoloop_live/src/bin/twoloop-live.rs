@@ -148,6 +148,9 @@ struct Asked {
 }
 
 fn asked(request: &Request) -> Result<Asked> {
+    if request.charts.is_empty() && request.factors.is_empty() && request.known.is_none() {
+        return Err(Error::Unsupported("nothing was asked for: \"charts\" is empty".into()));
+    }
     let Some(records) = &request.records else {
         return Ok(Asked { charts: request.charts.iter().map(Chart::load).collect::<Result<_>>()?, ..Default::default() });
     };
@@ -157,6 +160,7 @@ fn asked(request: &Request) -> Result<Asked> {
         library.one_set(set == OneSet::Larger)?;
     }
     let library = library;
+    library.check_nodes()?;
     let mut names: Vec<(String, String)> = vec![];
     let mut whole = vec![];
     for asked in &request.charts {
@@ -195,7 +199,7 @@ fn asked(request: &Request) -> Result<Asked> {
     let next = std::sync::atomic::AtomicUsize::new(0);
     let made: Vec<std::sync::OnceLock<Result<Chart>>> = names.iter().map(|_| Default::default()).collect();
     std::thread::scope(|scope| {
-        for _ in 0..request.threads.clamp(1, names.len()) {
+        for _ in 0..request.threads.clamp(1, names.len().max(1)) {
             scope.spawn(|| {
                 loop {
                     let place = next.fetch_add(1, std::sync::atomic::Ordering::Relaxed);
@@ -249,6 +253,8 @@ fn run() -> Result<Value> {
     if request.plan {
         return Ok(json!({"load_seconds": load, "jobs": calculator::plan(&charts, &event, &options)?}));
     }
+    // A stored point or an integral that is missing is found here and not after the other work.
+    calculator::plan(&charts, &event, &options)?;
     let loaded = used().0;
     let context = RunContext::default();
     // The cheap parts first: if one of them is refused, nothing dear is lost.

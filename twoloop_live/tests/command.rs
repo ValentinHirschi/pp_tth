@@ -34,4 +34,7 @@ fn what_is_no_event_and_what_is_no_word() {
     refused(r#""invariants": ["12", "x", "-1", "-1", "-1"]"#, "not a fraction");
     refused(&format!("{N600}, \"no_such_word\": 1"), "unknown field");
     refused("\"threads\": 1", "either momenta or invariants");
+    let (code, _, error) = ask(&format!("{{\"charts\": [], \"records\": \"none\", {N600}}}"));
+    assert_eq!(code, Some(3), "{error}");
+    assert!(error.contains("nothing was asked for"), "{error}");
 }

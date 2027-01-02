@@ -49,8 +49,10 @@ fn n600() -> Event {
     event(["12", "-147/50", "-19/5", "-399/100", "-73/25"])
 }
 
+/// More digits than a user's call: every line is judged alone here, and in M50201ed2d8 large terms
+/// cancel. `calculator::evaluate` would repeat such a chart, a chart by itself does not.
 fn options(start: Option<&str>, second: Option<&str>) -> Options {
-    Options { start: start.map(Into::into), second_start: second.map(Into::into), unguarded: second.is_none(), ..Default::default() }
+    Options { integral_digits: 28, start: start.map(Into::into), second_start: second.map(Into::into), unguarded: second.is_none(), ..Default::default() }
 }
 
 fn modulus(x: &Complex) -> f64 {
