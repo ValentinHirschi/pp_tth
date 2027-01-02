@@ -35,6 +35,17 @@ impl TransportCache {
         slot.get_or_init(|| carry().map(Arc::new)).clone()
     }
 
+    /// Whether a result or a refusal is stored.
+    pub(crate) fn has(&self, key: &TransportKey) -> bool {
+        self.0.lock().expect("no panic in a transport").get(key).is_some_and(|slot| slot.get().is_some())
+    }
+
+    /// All results that are there.
+    pub(crate) fn results(&self) -> Vec<(TransportKey, Arc<Integrals>)> {
+        let all = self.0.lock().expect("no panic in a transport");
+        all.iter().filter_map(|(key, slot)| Some((key.clone(), slot.get()?.as_ref().ok()?.clone()))).collect()
+    }
+
     /// Number of different transports.
     pub fn len(&self) -> usize {
         self.0.lock().expect("no panic in a transport").len()

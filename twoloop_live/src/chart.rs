@@ -11,7 +11,7 @@ use crate::coefficients::{CoefficientSource, Coefficients, LANES, Recorded};
 use crate::common::{WORKING_BITS, distance, fraction, modulus, parallel, read};
 use crate::equations::Index;
 use crate::error::{Error, Result};
-use crate::integrals::{Carry, ChartIntegrals, IntegralSource, Integrals, NodeValues, Transport, TransportReport};
+use crate::integrals::{Along, Carry, ChartIntegrals, IntegralSource, Integrals, NodeValues, Transport, TransportReport};
 use crate::kinematics::{Event, Placement};
 use crate::laurent::{Fit, ORDERS};
 use crate::numerators::Numerator;
@@ -102,7 +102,8 @@ pub struct Options {
     /// between integrals take about 16 of them.
     pub integral_digits: u32,
     pub threads: usize,
-    /// The stored event to start from; the first one of the chart if `None`.
+    /// The stored event to start from; the first one of the chart if `None`, which is
+    /// [`NEAREST`](crate::grid::NEAREST) for the charts of a [`Library`](crate::stored::Library).
     pub start: Option<String>,
     /// Carry the integrals from a second stored event as well, another way to the same
     /// point, and refuse the result if the two disagree. The transport cannot see a pole of its
@@ -307,6 +308,11 @@ impl Chart {
     /// Makes one transport of [`Chart::transports`] and leaves it in `ask.cache`.
     pub fn carry(&self, key: &TransportKey, ask: &Carry) -> Result<()> {
         self.integrals.carry(key, ask)
+    }
+
+    /// For a list of events use [`scan::prepare`](crate::scan::prepare), which calls this.
+    pub fn along(&self, line: &Along) -> Result<usize> {
+        self.integrals.along(line)
     }
 
     fn carried(&self, ask: &Carry) -> Result<ChartIntegrals> {
