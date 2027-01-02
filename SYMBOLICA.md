@@ -7,6 +7,7 @@
 | `reduction`, `benchmarks/qqbar-light-s-channel36`, `benchmarks/qqbar-nl1-livered/q44` | `b03bee306b8374b6be81ad4c18dd3bb980bd1586`, on `community` |
 | `benchmarks/qqbar-nl1-livered/core`, `benchmarks/qqbar-nl1-livered/finalize`, `benchmarks/qqbar-nl1-livered/crossline8` (Numerica only) | the same |
 | `.` with `python`, `benchmarks/qqbar-nl1-livered/lower` | `4b15efef7baa286e41eddf02f72b1088eed0a26b`, no longer on `community` |
+| `twoloop_live`; `evaluation`, which without its feature `two-loop` takes only Numerica from it | `1548cdd3b9457cf28e09f403b79e89525ec45297`, version 3.1.0, on `main`, named in the lock files |
 
 The manifests name commits, not the branch, because upstream rewrites the branch. `4b15efef` was its tip before such a rewrite. The former pin of `reduction` and `q44`, `394f6e16`, was a fork whose sparse-solver patches `community` has since merged (#171, #172, #175).
 
@@ -14,7 +15,9 @@ The manifests name commits, not the branch, because upstream rewrites the branch
 
 Both link RustFlow `8e5cb6cf`, the tip of its `main`. It pins RustRed `7142e80e`, which needs `symbolica::utils::resources`, and gammaloop `cd79757a`, which needs `conj` in Numerica's trait `Real`. No commit on `community` or `main` has both. RustRed `e2ceeafd` and gammaloop `3a254401` do build on `community`, but RustFlow does not compile with them.
 
-When RustFlow is ported, move the root and `lower` to its new revision, to the gammaloop revision it uses and to the community commit in one step. That gammaloop removed `GenerationOptions` and moved `external_momentum`, so the FeynKit calls in `src/families.rs`, `src/exact/graphs.rs`, `src/two_loop/inventory.rs`, `src/numerator.rs`, `src/numerator/projector.rs` and `examples/numerator_probe/validation.rs` need porting too. Until then leave both manifests alone: RustFlow hashes the bytes of the root `Cargo.toml` and `Cargo.lock` into the identity of its persistent caches.
+When RustFlow is ported, move the root and `lower` to its new revision, to the gammaloop revision it uses and to the community commit in one step. That gammaloop removed `GenerationOptions` and moved `external_momentum`, so the FeynKit calls in `src/families.rs`, `src/exact/graphs.rs`, `src/two_loop/inventory.rs`, `src/numerator.rs`, `src/numerator/projector.rs` and `examples/numerator_probe/validation.rs` need porting too. A trial on 2 January 2027 with Symbolica `1548cdd3`, RustFlow `c5822d43` and gammaloop `6f218a35`: all dependencies compile, the root stops with 45 errors in the modules `families`, `numerator`, `contraction`, `exact`, `two_loop::inventory`, `two_loop_ir::full_gluon` and `virtual_amplitude`. Besides the two changes above, the names of graphs are optional, a diagram number can be refused, and spenso's products changed. That is why the Python package has two extension modules.
+
+Until the root is ported leave both manifests alone: RustFlow hashes the bytes of the root `Cargo.toml` and `Cargo.lock` into the identity of its persistent caches.
 
 ## One kernel per build
 

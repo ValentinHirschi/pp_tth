@@ -97,11 +97,11 @@ fn momenta(x: &Bound<'_, PyAny>) -> PyResult<Points> {
     const SHAPE: &str = "momenta must have the shape (n, 5, 4) or (5, 4): (E, px, py, pz) in GeV of beam, beam, top, antitop, Higgs";
     let bad = || PyValueError::new_err(SHAPE);
     let point = |p: &Bound<'_, PyAny>| -> PyResult<[[Number; 4]; 5]> {
-        let rows = items(p)?.iter().map(|v| {
+        let rows = items(p)?;
+        rows.iter().map(|v| {
             if !is_list(v) { return Err(bad()); }
             items(v)?.iter().map(component).collect::<PyResult<Vec<_>>>()?.try_into().map_err(|_| bad())
-        });
-        rows.collect::<PyResult<Vec<[Number; 4]>>>()?.try_into().map_err(|_| bad())
+        }).collect::<PyResult<Vec<[Number; 4]>>>()?.try_into().map_err(|_| bad())
     };
     let x = lists(x)?;
     if !is_list(&x) { return Err(bad()); }

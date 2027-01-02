@@ -1,3 +1,5 @@
 [env]
 # RustFlow fingerprints the dependency graph resolved by the package that embeds it.
 RUSTFLOW_WORKSPACE_MANIFEST = { value = "Cargo.toml", relative = true }
+# The features with which RustFlow is in the build; without it nothing reads this.
+RUSTFLOW_WORKSPACE_FEATURES = "two-loop"

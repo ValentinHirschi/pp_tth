@@ -13,7 +13,7 @@ As of 2 January 2027. Times are CPU seconds per point on one core of an AMD EPYC
 | Two-loop finite part with one light-quark loop ($n_l$), $q\bar q$ | any, at $m_t=\mu=173.3$ GeV and $m_H=125$ GeV | yes | 3.6 s; with 16 digits 66 s (10 points) |
 | **Complete two-loop finite part, $gg$ and $q\bar q$** | **only five points, 500 to 600 GeV** | **no, only the results** | about 37 CPU hours for one point with both channels (forecast from measured parts) |
 
-As a program of its own a call costs a few ms more, for the $n_l$ part 5.8 s and 109 s. A point close to an edge of phase space can take longer or be refused, with a reason.
+Everything that is in the library can be called from Python and from the command line with [one calculator](#all-terms-from-one-call). As a program of its own a call costs a few ms more, for the $n_l$ part 5.8 s and 109 s. A point close to an edge of phase space can take longer or be refused, with a reason.
 
 The [five complete results](results/two-loop-500-600/README.md) are provisional: no independent method has recalculated their finite parts in full. The programs that made them are not in this repository yet, and a new point still needs work by hand.
 
@@ -62,11 +62,11 @@ pp_tth.terms()                         # every term, and what is there for which
 | `2Re(2loop tree*)[poles]`, the four poles | gluons, renormalised, `n_light=5` |
 | `2Re(2loop tree*)[nl^1 poles]` | both channels, renormalised |
 | `2Re(2loop tree*)[nl^1]`, also split by `nh^0` and `nh^1` | quarks, subtracted, m_H/m_t = 125/173.3, mu = m_t |
-| `2Re(2loop tree*)`, its parts without light-quark loops and by powers of N | not there yet; [`evaluation/src/two_loop.rs`](evaluation/src/two_loop.rs) is the one place where that calculation is put in |
+| `2Re(2loop tree*)`, its parts without light-quark loops and by powers of N | not there yet: [`twoloop_live`](twoloop_live/INTERFACE.md) is connected in [`evaluation/src/two_loop.rs`](evaluation/src/two_loop.rs), but no number of it has been compared with a stored result |
 
 The numbers are the coefficients of g_s⁴ (m_t/v)² (α_s/4π)^loops, summed over spins and colours, in GeV⁻²; `normalization="matrix-element"` gives them with the couplings and the average over the beams. `evaluate` explains all arguments. No term of today needs a Symbolica licence.
 
-The package has two extension modules. The calculator is the crate [`evaluation`](evaluation) with a workspace of its own and no Symbolica in it; it is built in minutes. The calls for one event are the crate [`python`](python) in the workspace of the repository, which is bound to Symbolica 3.0. The complete two-loop part will need 3.1, and RustFlow for 3.1 comes with a version of gammaloop to which the main crate is not ported.
+The package has two extension modules. The calculator is the crate [`evaluation`](evaluation) with a workspace of its own and no Symbolica in it, built in minutes. The calls for one event are the crate [`python`](python) in the workspace of the repository, which is bound to Symbolica 3.0. The complete two-loop part needs 3.1, and RustFlow for 3.1 comes with a version of gammaloop to which the main crate is not ported. The feature `two-loop` of `evaluation` builds that part in (`cd evaluation && cargo build --release --locked --features two-loop`); its terms still say "not there yet".
 
 The program does the same. Points come from a file or standard input, as JSON or as lines of 5 or 20 numbers.
 
