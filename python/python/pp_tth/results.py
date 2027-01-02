@@ -199,7 +199,7 @@ class Evaluation(_Result):
         return [
             f"complete two-loop part: {r['charts']} charts, start {', '.join(r['start']) or 'none'}; {r['way']}",
             f"{r['poles_compared']} poles agree with those predicted from one loop",
-            f"{r['cpu_seconds']:.0f} CPU s, {r['elapsed_seconds']:.0f} s on {r['threads']} threads, {r['peak_gib']:.1f} GiB; "
+            f"{r['cpu_seconds']:.0f} CPU s, {r['elapsed_seconds']:.0f} s on {r['threads']} thread{'s' if r['threads'] != 1 else ''}, {r['peak_gib']:.1f} GiB; "
             f"{r['ways_saved']} of {r['ways']} ways were saved already, all parts are in {r['save']}",
             *([f"{len(r['repeated'])} charts were calculated once more, as their errors were too large"] if r["repeated"] else []),
             *([f"{len(r['from_neighbours'])} charts were interpolated from points close by, as a denominator of the equations vanishes at this point"] if r["from_neighbours"] else []),

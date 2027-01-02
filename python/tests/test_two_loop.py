@@ -2,7 +2,8 @@
 
 Long, and only on request: the data must be there (``pp_tth data fetch``), and ``PP_TTH_TWO_LOOP_TESTS`` names the cases, separated by
 commas: ``quarks-T2`` and ``quarks-N600`` (about 1,000 CPU seconds each), ``gluons-N600`` (about 3,000), ``new`` (a point that is not stored,
-only the graphs with one closed top loop, about 100), ``symmetric`` (the same graphs at a point with charts from neighbours, about 300) and ``quarks-E640`` (all of the quarks at a point that is not stored, about 1,500).
+only the graphs with one closed top loop, about 100), ``symmetric`` (the same graphs at a point with charts from neighbours, about 300),
+``second-start`` (the same graphs with two starts) and ``quarks-E640`` (all of the quarks at a point that is not stored, about 1,500).
 ``PP_TTH_THREADS`` sets the threads. ``PP_TTH_ALL_SETS=1`` takes all values of eps, in twice the time. With ``PP_TTH_SAVE``, a folder, a repeated run takes
 the finished parts.
 """
@@ -125,6 +126,22 @@ def test_a_new_point_with_the_graphs_of_one_top_loop(save):
     full = calc.evaluate(invariants=point, channel="qq~", terms=term, scheme="subtracted", detailed=True)
     print(full.to_text())
     assert not full["two_loop"][0]["guarded"]
+
+
+@case("second-start")
+def test_a_second_start_is_another_stored_point_or_the_call_refuses(save):
+    # N600 is the nearest stored point of some of these graphs. First without, then in a new process with the finished parts.
+    term = f"{WHOLE}[nl^0 nh^1]"
+    command = [Path(sys.executable).with_name("pp_tth"), "eval", "--channel", "qq~", "--term", term, "--scheme", "subtracted", "--json", "--threads", str(THREADS)]
+    command += ["--invariants", "509/20 -15031/1740 -271/29 -172/15 -97683/13340", "--start", "N600", "--second-start", "--require-guarded", "--save", save]
+    for _ in range(2):
+        done = subprocess.run(command, capture_output=True, text=True)
+        print(done.stderr)
+        report = json.loads(done.stdout)["two_loop"][0]
+        if done.returncode == 1:
+            assert report is None and "require_guarded" in done.stderr
+        else:
+            assert done.returncode == 0 and len(set(report["start"])) > 1 and report["guarded"]
 
 
 @case("symmetric")

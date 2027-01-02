@@ -297,7 +297,7 @@ fn table(r: &Request, c: &Calculator, x: &Evaluation) -> String {
 fn report(r: &Report) -> String {
     let mut out = format!("  complete two-loop part: {} charts, start {}; {}\n", r.charts, if r.start.is_empty() { "none".into() } else { r.start.join(", ") }, r.way);
     let _ = writeln!(out, "    {} poles agree with those predicted from one loop", r.poles_compared);
-    let _ = writeln!(out, "    {:.0} CPU s, {} on {} threads, {:.1} GiB; {} of {} ways were saved already, all parts are in {}", r.cpu_seconds, duration(r.elapsed_seconds), r.threads, r.peak_gib, r.ways_saved, r.ways, r.save);
+    let _ = writeln!(out, "    {:.0} CPU s, {} on {} thread{}, {:.1} GiB; {} of {} ways were saved already, all parts are in {}", r.cpu_seconds, duration(r.elapsed_seconds), r.threads, if r.threads == 1 { "" } else { "s" }, r.peak_gib, r.ways_saved, r.ways, r.save);
     if !r.repeated.is_empty() { let _ = writeln!(out, "    {} charts were calculated once more, as their errors were too large", r.repeated.len()); }
     if !r.from_neighbours.is_empty() { let _ = writeln!(out, "    {} charts were interpolated from points close by, as a denominator of the equations vanishes at this point", r.from_neighbours.len()); }
     for m in &r.not_met { let _ = writeln!(out, "    not met: {m}"); }
