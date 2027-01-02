@@ -17,7 +17,7 @@
 | `light_flavours` | 5 if left out. |
 | `data`, `records` | The data of `pp_tth data fetch`, and a folder in which the program may keep what it prepares. |
 | `own_data` | `true`: the data folder holds files of your own. They are not compared with the index of the installation, and the answer says so. Left out: every file is compared before its use, and a changed, missing or unknown one is refused by name. |
-| `save` | A folder for finished transports. The same call after a break takes what is there. Worth it: they are most of the time. |
+| `save` | A folder for finished transports and finished charts. The same call after a break or a refusal takes what is there and needs no transport for a finished chart. |
 | `threads`, `memory` | Threads, and GiB for the jobs that run side by side; a wish by estimate, no hard limit. |
 | `accuracy` | For a whole channel: error over size of `value` in `results`, 1e-5 if left out. Charts that spoil it are calculated once more with more digits where that helps; for more values of eps see `second_set`. Near a zero of `value` its own size is no measure; then a tenth of `accuracy` of the largest of `F0`, `n_l F1`, `n_l^2 F2` is enough. For parts: of the largest order of their sum, 1e-6 if left out. |
 | `require_guarded` | `true`: refuse an answer over ways that were not tested for singular points. Left out: the answer comes with a `WARNING`. With `second_start` the last ways test each other, at about twice the time; the ways on which the stored points were made keep their own word. |

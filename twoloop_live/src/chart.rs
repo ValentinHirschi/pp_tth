@@ -121,7 +121,7 @@ pub struct Options {
     /// One line on standard error after every job of [`crate::calculator`]: kind, name, CPU
     /// seconds, elapsed seconds, expected and resident GiB of memory, end in seconds.
     pub log: bool,
-    /// A folder for finished transports: a call that is repeated takes what is there.
+    /// A folder for finished transports and charts: a call that is repeated takes what is there.
     pub save: Option<std::path::PathBuf>,
 }
 
@@ -343,6 +343,19 @@ impl Chart {
         Ok(all)
     }
 
+    /// Everything that decides the numbers of the chart, for [`Saved`](crate::saved::Saved); `None`
+    /// if the digests of its files are not known. To be changed with the formulas of this file.
+    pub(crate) fn key(&self, event: &Event, options: &Options, context: &RunContext, cache: &TransportCache) -> Result<Option<String>> {
+        if self.description.files.is_empty() {
+            return Ok(None);
+        }
+        let description = serde_json::to_vec(&self.description).map_err(|e| Error::Internal(e.to_string()))?;
+        let keys = self.transports(event, options, context, cache)?;
+        // With the choices that can turn a number into a refusal.
+        let choice = (&options.second_start, options.unguarded, options.require_guarded);
+        Ok(Some(format!("chart 3 {} {:?} {} {choice:?} {keys:?}", blake3::hash(&description).to_hex(), event.invariants, event.top_mass)))
+    }
+
     /// Makes one transport of [`Chart::transports`] and leaves it in `ask.cache`.
     pub fn carry(&self, key: &TransportKey, ask: &Carry) -> Result<()> {
         self.integrals.carry(key, ask)
@@ -378,7 +391,7 @@ impl Chart {
     }
 
     /// Refuses lines with an error above `accuracy` times their largest order.
-    fn judge(&self, found: Evaluation, accuracy: f64) -> Result<Evaluation> {
+    pub(crate) fn judge(&self, found: Evaluation, accuracy: f64) -> Result<Evaluation> {
         let size = |line: &Line| line.values.iter().map(modulus).fold(0.0, f64::max);
         let largest = found.lines.iter().map(size).fold(0.0, f64::max);
         for line in &found.lines {

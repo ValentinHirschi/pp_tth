@@ -218,9 +218,25 @@ impl Library {
     /// have none, from one that is made here from the equations.
     pub fn chart(&self, channel: &str, name: &str) -> Result<Chart> {
         match self.replayed(channel, name)? {
-            Some(source) => self.chart_with(channel, name, Box::new(source)),
-            None => self.chart_with(channel, name, Box::new(self.recorded(channel, name)?)),
+            Some(source) => self.with_digests(channel, name, Box::new(source)),
+            None => self.with_digests(channel, name, Box::new(self.recorded(channel, name)?)),
         }
+    }
+
+    /// With the digests of the files that decide the coefficients, so that its results can be saved.
+    fn with_digests(&self, channel: &str, name: &str, coefficients: Box<dyn CoefficientSource>) -> Result<Chart> {
+        let chart = self.entry(channel, name)?;
+        let mut files = vec![chart.equations()];
+        files.extend((0..chart.numerators.len()).map(|n| chart.numerator(n)));
+        if let Some(found) = Reductions::open(&self.shared.data, channel)?.and_then(|l| l.charts.get(name).map(|c| c.record.clone())) {
+            files.push(format!("reductions/{found}"));
+        }
+        let digest = |file: String| {
+            let bytes = self.shared.data.read(&file)?;
+            Ok((file, blake3::hash(&bytes).to_hex().to_string()))
+        };
+        let files = files.into_iter().map(digest).collect::<Result<_>>()?;
+        self.made(channel, name, coefficients, files)
     }
 
     /// The recorded reduction of a chart, if the data have it.
@@ -235,6 +251,10 @@ impl Library {
     /// A chart with another source of the coefficients; they must be in the order of
     /// `masters` and `numerators` of [`Library::entry`].
     pub fn chart_with(&self, channel: &str, name: &str, coefficients: Box<dyn CoefficientSource>) -> Result<Chart> {
+        self.made(channel, name, coefficients, BTreeMap::new())
+    }
+
+    fn made(&self, channel: &str, name: &str, coefficients: Box<dyn CoefficientSource>, files: BTreeMap<String, String>) -> Result<Chart> {
         let chart = self.entry(channel, name)?.clone();
         let parsed = |value: serde_json::Result<serde_json::Value>| value.map_err(|e| Error::Data(format!("chart {name}: {e}")));
         let equations = self.equations(channel, name)?;
@@ -250,7 +270,7 @@ impl Library {
             numerators: chart.numerators.clone(),
             lines: from_json(name, parsed(serde_json::to_value(&chart.lines))?)?,
             nodes: vec![],
-            files: BTreeMap::new(),
+            files,
         };
         if equations.masters != chart.masters {
             return Err(Error::Data(format!("chart {name}: the equations of the coefficients have other masters")));

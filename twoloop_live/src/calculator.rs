@@ -344,13 +344,30 @@ enum Refusal {
 fn run<C: Borrow<Chart> + Sync>(charts: &[C], call: &Call, options: &Options, refusal: Refusal) -> Result<Vec<Result<Evaluation>>> {
     let begin = Instant::now();
     let Call { event, context, cache, .. } = call;
+    // Finished charts of an earlier call need neither their transports nor a job.
+    let keys = match &cache.1 {
+        Some(_) => charts.iter().map(|c| c.borrow().key(event, options, context, cache)).collect::<Result<Vec<_>>>()?,
+        None => charts.iter().map(|_| None).collect(),
+    };
+    let take = |key: &Option<String>| cache.1.as_ref()?.read_chart(key.as_ref()?);
+    let mut ready = keys.iter().map(take).collect::<Vec<Option<Evaluation>>>();
+    let open = (0..charts.len()).filter(|i| ready[*i].is_none()).collect::<Vec<_>>();
+    let given = charts;
+    let charts = open.iter().map(|i| given[*i].borrow()).collect::<Vec<&Chart>>();
+    let keep = |chart: usize, found: &Evaluation| {
+        if let (Some(saved), Some(key)) = (&cache.1, &keys[open[chart]])
+            && let Err(why) = saved.write_chart(key, found)
+        {
+            eprintln!("the chart {} was not saved: {why}", found.chart);
+        }
+    };
     let threads = options.threads.max(1);
-    let (transports, needs) = jobs(charts, event, options, context, cache)?;
+    let (transports, needs) = jobs(&charts, event, options, context, cache)?;
     let each = Options { threads: (threads / needs.len().max(1)).max(1), ..options.clone() };
     let log = |job: usize, from: f64, cpu: f64, refused: Option<&Error>| {
         if options.log {
             let (now, memory) = used();
-            let name = transports.get(job).map_or_else(|| charts[job - transports.len()].borrow().description().name.clone(), transport_name);
+            let name = transports.get(job).map_or_else(|| charts[job - transports.len()].description().name.clone(), transport_name);
             let end = begin.elapsed().as_secs_f64();
             let expected = needs[job].memory as f64 / (1u64 << 30) as f64;
             let (kind, state) = (kind(job, transports.len()), refused.map_or_else(|| "done".into(), |e| format!("refused ({e})")));
@@ -360,23 +377,29 @@ fn run<C: Borrow<Chart> + Sync>(charts: &[C], call: &Call, options: &Options, re
     let found = schedule::run(&needs, threads, options.memory, context, |job| {
         let (from, cpu) = (begin.elapsed().as_secs_f64(), if options.log { used().0 } else { 0.0 });
         let Some((number, node, key)) = transports.get(job) else {
-            let chart = charts[job - transports.len()].borrow();
+            let chart = charts[job - transports.len()];
             let found = if refusal == Refusal::EndsTheChartAlsoForALine {
                 chart.evaluate_with(event, &each, context, cache)
             } else {
                 chart.evaluate_open(event, &each, context, cache)
             };
+            if let Ok(found) = &found {
+                keep(job - transports.len(), found);
+            }
             log(job, from, cpu, found.as_ref().err());
             return if refusal == Refusal::EndsTheCall { found.map(|e| Some(Ok(e))) } else { Ok(Some(found)) };
         };
         let ask = Carry { event, node, digits: options.integral_digits, check: options.check, threads: each.threads, context, cache };
         // The cache keeps a failure for the charts that need this transport.
-        let carried = charts[*number].borrow().carry(key, &ask);
+        let carried = charts[*number].carry(key, &ask);
         log(job, from, cpu, carried.as_ref().err());
         match carried {
             Err(error) if refusal == Refusal::EndsTheCall => Err(error),
             _ => Ok(None),
         }
     });
-    Ok(found?.into_iter().flatten().collect())
+    let mut made = found?.into_iter().flatten();
+    let judged = |i: usize, e: Evaluation| if refusal == Refusal::EndsTheChartAlsoForALine { given[i].borrow().judge(e, options.accuracy) } else { Ok(e) };
+    let all = ready.iter_mut().enumerate().map(|(i, r)| r.take().map(|e| judged(i, e)).or_else(|| made.next()));
+    all.collect::<Option<Vec<_>>>().ok_or_else(|| Error::Internal("a chart was lost".into()))
 }
