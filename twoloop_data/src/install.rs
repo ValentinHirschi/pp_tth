@@ -345,11 +345,12 @@ fn staged(directory: &Path, archive: &Path, staging: &Path, part: Option<&Part>,
     }
     let bytes = std::fs::read(staging.join(&index_name)).map_err(at(&place))?;
     write_whole(&place, &bytes)?;
-    // What an older form of this part had and no part has now.
+    // What an older form of this part had and no part has now. An index of integrals stays: the
+    // user's own nodes can name it.
     let kept: BTreeSet<&str> = others.iter().filter(|(o, _)| o.part != index.part).flat_map(|(o, _)| &o.files).chain(&index.files).map(|f| f.path.as_str()).collect();
     for f in others.iter().filter(|(o, _)| o.part == index.part).flat_map(|(o, _)| &o.files) {
         let old = directory.join(&f.path);
-        if !kept.contains(f.path.as_str()) && old.exists() {
+        if !kept.contains(f.path.as_str()) && !f.path.starts_with("slots/") && old.exists() {
             std::fs::remove_file(&old).map_err(at(&old))?;
         }
     }

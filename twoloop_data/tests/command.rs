@@ -44,3 +44,25 @@ fn pack_install_status_verify() {
     assert_eq!(run(&place, &["verify", "--no-such-option"], "").status.code(), Some(2));
     std::fs::remove_dir_all(&folder).unwrap();
 }
+
+/// A new form of a part takes its old files away, but not an index that own nodes can name.
+#[test]
+fn an_index_of_integrals_stays() {
+    let folder = std::env::temp_dir().join(format!("twoloop-data-index-{}", std::process::id()));
+    let (source, place, tar) = (folder.join("source"), folder.join("place"), folder.join("part.tar"));
+    for name in ["slots/old", "slots/new", "loops/a/old", "loops/a/new"] {
+        std::fs::create_dir_all(source.join(name).parent().unwrap()).unwrap();
+        std::fs::write(source.join(name), name).unwrap();
+    }
+    for age in ["old", "new"] {
+        let list = format!("slots/{age}\nloops/a/{age}\n");
+        let packed = run(&place, &["pack", source.to_str().unwrap(), "small", tar.to_str().unwrap(), "-"], &list);
+        let part: serde_json::Value = serde_json::from_slice(&packed.stdout).unwrap();
+        let done = run(&place, &["install", tar.to_str().unwrap(), "--sha256", part["sha256"].as_str().unwrap()], "");
+        assert!(done.status.success(), "{}", String::from_utf8_lossy(&done.stderr));
+        std::fs::remove_file(&tar).unwrap();
+    }
+    assert!(place.join("loops/a/new").exists() && !place.join("loops/a/old").exists());
+    assert!(place.join("slots/new").exists() && place.join("slots/old").exists());
+    std::fs::remove_dir_all(&folder).unwrap();
+}

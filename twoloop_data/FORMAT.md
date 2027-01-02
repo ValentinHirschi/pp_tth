@@ -19,6 +19,7 @@ numerators/CHANNEL/CHART/NAME.bin.zst      one numerator
 reductions/CHANNEL.json, CHANNEL/NAME.rec.gz   recorded eliminations for the coefficients
 loops/NAME/index.json, tables.gz           graphs that are products of one-loop integrals or hold a self-energy: NAME is factors-gg,
                                            factors-gg-light (closed light loop), factors-qq, factors-qq-top (closed top loop)
+slots/DIGEST.slots.zst                     which integrals of different ways are the same; DIGEST: first 16 hex digits
 nodes/NAME.node                            points of a release
 nodes/grown/NAME.node                      points added on this machine; never touched by fetch, install or a new release
 ```
@@ -55,7 +56,17 @@ then `n` rows of 12 bytes: the seed (11 signed bytes) and the number of the oper
 ## NAME.bin
 A line of JSON and binary tables, as `Numerator::from_bytes` of the library reads them.
 
+## DIGEST.slots
+Many ways hold the same integral. The index gives every integral of every way the number of its *slot*: two integrals have the same slot if they are the same function of the five invariants, each in the order of the event. It does not change with the point, so all nodes share one file.
+```
+{"format":"pp_tth-slots-1","mh2_over_mt2":"a/b","slots":n,"ways":[{"system","placement","masters","functions"},…]}
+```
+and a line feed, then for each way in this order `masters` numbers (u16) in the order of `SYSTEM.system`. `functions` as in a node. The digest is the BLAKE3 of the unpacked file. New charts with new ways need a new index, which gets a new name; the old one stays as long as a node names it. `install` never removes an index, because own nodes can name it.
+
 ## NAME.node
+There are two versions. The library reads both, and nothing outside `node.rs` and `once.rs` of this crate knows which one a file has.
+
+### Version 1: every way for itself
 ```
 8 bytes   PPTTHND1
 4 bytes   length of the head (u32)
@@ -75,9 +86,43 @@ Head: `format`, `name`, `invariants` (`s12, t13, t14, t23, t24` in units of `m_t
 
 A block holds `masters x 8` complex numbers, then `masters x 8` relative errors (f32, rounded up). A real number has `bits/8 + 3` bytes: exponent (i16), sign (0 or 1), mantissa `m` of `bits` bits with the highest bit set; the value is `±m · 2^(exponent − bits)`. Zero has only zero bytes. An error of 0 means that the integral is exactly zero. The errors are estimates. `bits` is a multiple of 8 from 64 to 256.
 
+### Version 2: every integral once
+`PPTTHND2`, then head, digest and blocks as above, but one block for each set of eps. The head has the keys of version 1 up to `made_by`, then
+
+| key | meaning |
+|---|---|
+| `index` | the whole BLAKE3 digest (64 hex digits) of the unpacked index. The file is looked for in `slots/` of the data folder; a node without it, or with another one under this name, is refused |
+| `sources` | the ways that the writer was given: `system`, `placement`, `eps`, `from`, `hops` |
+| `ways` | all ways that can be read: every one in the index whose integrals are all there, also if it was not among the sources. `from` and `hops` of the source that was carried most often, `digits` as above |
+| `blocks` | `eps`, `slots` (their number), `offset`, `bytes`, `blake3` |
+
+A block is a table by columns, with `n` slots and the numbers of version 1:
+
+| bytes | content |
+|---|---|
+| `n x 2` | slot, rising |
+| `n x 2` | number of the source whose copy was taken |
+| `n x 2` | number of copies that were compared |
+| `n x 8 x 2` numbers | real and imaginary part for the eight eps |
+| `n x 8 x 4` | stated relative errors of the copy taken (f32) |
+| `n x 4` | spread: largest relative distance of a copy from the one taken, over all eps (f32, rounded up) |
+
+**Error.** A chart receives the larger of the stated error and the spread.
+
+**Which copy.** A stated error can be far too small, so it does not decide alone. Systems of one family (the name up to the first `.` or `-`) start from the same calculation and have one vote. For a copy each other family votes the smallest distance to one of its own copies beyond the stated error of that one; the own family votes 0. The middle vote counts, or the stated error of the copy if it is larger. The smallest wins. With only two families the smaller stated error wins, and the spread covers the other value.
+
+**Free test of a point.** The writer prints the systems that differ from the copy taken by more than three times both stated errors, and names both systems and both integrals of the worst case (`once::Report`; `Growth::comparison` for `library.keep`). Copies further apart than `1e-12` and a thousand times their errors are no longer the same integral: then the index or a value is wrong, and nothing is written.
+
+**What is missing.** A node may lack any integrals. A way with a missing one is not in `ways`; to ask for it gives an error with the name of the first missing integral.
+
+`Writer::finish` writes version 2 if an index in `slots/` has all ways it was given, else version 1. `make-node once NODE OUTPUT` converts a node.
+
+### Both
 A node may lack ways. A new file is written beside its place and then renamed, so a reader never sees half a node.
 
 ## Parts of a release
+A part with a node of version 2 holds its index as well; two parts may hold the same file.
+
 A part is one tar file, uncompressed because its files are. It starts with `index/PART.json`:
 ```
 {"format":"pp_tth-part-1","part":…,"files":[{"path","bytes","sha256","unpacked":[bytes,"sha256"]},…]}
