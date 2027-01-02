@@ -5,18 +5,28 @@
 //!  "top_mass": 173.3, "higgs_mass": 125, "threads": 1, "second_start": "D05"}
 //! ```
 //!
+//! `"charts"` are folders, or, with `"records": "FOLDER"` for the eliminations that are made on
+//! the way, charts of the data folder by channel and name: `"qqbar/NAME"`. `"qqbar"` alone
+//! stands for all charts of the channel without closed loops. The data folder is
+//! `"data"`, or else the usual place.
+//!
 //! `"invariants": ["12", "-147/50", ...]` in units of the top mass squared can stand in
 //! place of the momenta. The answer is JSON; a refusal is a line on standard error and exit
 //! code 3.
 use rug::Rational;
 use serde::Deserialize;
 use serde_json::{Value, json};
+use twoloop_live::stored::Library;
 use twoloop_live::{Chart, Error, Event, Options, Result, RunContext, calculator, sum};
 
 #[derive(Deserialize)]
 #[serde(deny_unknown_fields)]
 struct Request {
     charts: Vec<String>,
+    data: Option<String>,
+    records: Option<String>,
+    /// GiB, for the jobs side by side.
+    memory: Option<u64>,
     momenta: Option<[[f64; 4]; 5]>,
     invariants: Option<[String; 5]>,
     #[serde(default = "top_mass")]
@@ -53,6 +63,32 @@ fn series(values: &[rug::Complex], errors: &[f64]) -> Value {
     values.iter().zip(errors).enumerate().map(order).collect()
 }
 
+fn charts(request: &Request) -> Result<Vec<Chart>> {
+    let Some(records) = &request.records else {
+        return request.charts.iter().map(Chart::load).collect();
+    };
+    let place = twoloop_data::place::directory(request.data.as_ref().map(|d| d.as_ref()))?;
+    let library = Library::open(&place, records.as_ref())?;
+    let mut names: Vec<(String, String)> = vec![];
+    for asked in &request.charts {
+        match asked.split_once('/') {
+            Some((channel, name)) => names.push((channel.into(), name.into())),
+            None => {
+                for (channel, name) in library.names().filter(|n| n.0 == asked) {
+                    let chart = library.entry(channel, name)?;
+                    if chart.lines.iter().all(|l| l.heavy_loops == 0 && l.light_loops == 0) {
+                        names.push((channel.into(), name.into()));
+                    }
+                }
+            }
+        }
+    }
+    if names.is_empty() {
+        return Err(Error::Unsupported("no chart of this name".into()));
+    }
+    names.iter().map(|(channel, name)| library.chart(channel, name)).collect()
+}
+
 fn run() -> Result<Value> {
     let request: Request = serde_json::from_reader(std::io::stdin().lock())
         .map_err(|e| Error::Unsupported(format!("request: {e}")))?;
@@ -71,14 +107,15 @@ fn run() -> Result<Value> {
     };
     let options = Options {
         threads: request.threads,
-        start: request.start,
-        second_start: request.second_start,
+        start: request.start.clone(),
+        second_start: request.second_start.clone(),
         unguarded: request.unguarded,
         accuracy: request.accuracy.unwrap_or(Options::default().accuracy),
         integral_digits: request.integral_digits.unwrap_or(Options::default().integral_digits),
+        memory: request.memory.map_or(Options::default().memory, |m| m << 30),
     };
     let begin = std::time::Instant::now();
-    let charts = request.charts.iter().map(Chart::load).collect::<Result<Vec<_>>>()?;
+    let charts = charts(&request)?;
     let load = begin.elapsed().as_secs_f64();
     let evaluations = calculator::evaluate(&charts, &event, &options, &RunContext::default())?;
     let charts = evaluations.iter().map(|e| {
