@@ -36,7 +36,7 @@ For the complete two-loop gluon-fusion calculation, generation with five labelle
 The Python module has the form of [pp_hj](https://github.com/ValentinHirschi/pp_hj): a calculator, points, names of terms, numpy arrays. Rust 1.96 or newer, a C compiler, `m4` and `make` are needed.
 
 ```sh
-just dev-install          # the program and the module, in the active environment or in .venv; about nine CPU minutes
+just dev-install          # the program and the module, in the active environment or in .venv; 10 to 15 CPU minutes
 source .venv/bin/activate
 just test                 # the Rust and the Python tests
 python example/steer.py   # every term of today at the five published points and at a random one, with its time
