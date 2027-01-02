@@ -23,7 +23,7 @@ use serde_json::{Value, json};
 use twoloop_live::known::{Known, known};
 use twoloop_live::loops::Factors;
 use twoloop_live::stored::Library;
-use twoloop_live::{Channel, Chart, Error, Event, Options, Result, RunContext, calculator, parts, poles, sum};
+use twoloop_live::{Channel, Chart, Error, Event, Options, Result, RunContext, calculator, finite, parts, poles, sum};
 
 #[derive(Deserialize)]
 #[serde(deny_unknown_fields)]
@@ -86,9 +86,6 @@ enum OneSet {
     Smaller,
     Larger,
 }
-
-/// `(4 m_t)^2` over `m_t^2`, the energy squared up to which the gluons have been compared.
-const FOUR_TOPS: u32 = 16;
 
 fn top_mass() -> f64 {
     173.3
@@ -288,12 +285,29 @@ fn run() -> Result<Value> {
             }
         }
     } else {
-        evaluations = calculator::evaluate_open(&charts, &event, &options, &context)?;
+        evaluations = calculator::evaluate_once(&charts, &event, &options, &context)?;
     }
+    let single = evaluations.len();
     evaluations.extend(products_done);
+    // The number of a whole channel from all its parts.
+    let remainder = |channel: Channel, evaluations: &[twoloop_live::chart::Evaluation]| {
+        let part = |part: Known| known_sums.iter().find(|k| k.0 == channel && k.1 == part).map(|k| &k.2[..]);
+        let squared = part(Known::LightSquared).ok_or_else(|| Error::Internal("no part n_l^2".into()))?;
+        finite::finite(channel, &event, request.light_flavours, evaluations, squared, part(Known::QuarkLight))
+    };
+    let of_result = request.accuracy.unwrap_or(1e-5);
+    if !request.keep_going {
+        // A whole channel is measured by its finite remainder, which can be much smaller than
+        // the bare sum; parts have no other measure than their sum.
+        let goals = whole.iter().filter_map(|c| Some((*c, remainder(*c, &evaluations).ok()?.allowed_in_the_sum(of_result))));
+        let goals = goals.collect::<std::collections::BTreeMap<_, _>>();
+        let allowed = |channel: Channel, sum: &sum::Series| goals.get(&channel).copied().unwrap_or(options.accuracy * sum::size(sum));
+        calculator::repeat(&charts, &event, &options, &context, &mut evaluations[..single], &allowed)?;
+    }
     // Nothing that was made is thrown away: what is not good is named in the answer, on standard
     // error and by the exit code.
-    let mut not_met = sum::misses(&evaluations, options.accuracy).iter().map(ToString::to_string).collect::<Vec<_>>();
+    let parts_only = evaluations.iter().filter(|e| !whole.contains(&e.channel)).cloned().collect::<Vec<_>>();
+    let mut not_met = sum::misses(&parts_only, options.accuracy).iter().map(ToString::to_string).collect::<Vec<_>>();
     let weak = sum::weak_parts(&evaluations, options.accuracy);
     let whole_sums = sum::by_channel(&evaluations);
     let steps = steps(&evaluations, [loaded, used().0 - known_done, multiplied - loaded, known_done - multiplied]);
@@ -321,10 +335,8 @@ fn run() -> Result<Value> {
         }
         not_met.extend(faults.iter().map(|f| format!("the channel {channel:?} is not complete, its sum cannot be used: {f}")));
     }
-    if whole.contains(&Channel::Gluons) && event.invariants[0] > FOUR_TOPS {
-        not_met.push("above 4 m_t no whole gluon channel has been compared with anything yet".into());
-    }
-    let (mut poles, mut finite) = (vec![], vec![]);
+    not_met.extend(whole.iter().filter_map(|c| finite::not_compared(*c, &event)).map(str::to_owned));
+    let (mut poles, mut remainders) = (vec![], vec![]);
     for channel in [Channel::Gluons, Channel::Quarks] {
         let whole = whole.contains(&channel);
         if (request.poles || whole) && evaluations.iter().any(|e| e.channel == channel) {
@@ -339,10 +351,10 @@ fn run() -> Result<Value> {
             poles.push(json!({"channel": channel, "agree": good, "poles": found}));
             // A sum that lacks a power of N has no remainder; the lines are still good.
             if unsound.contains(&channel) {
-                finite.push(json!({"channel": channel, "refused": "the channel is not complete or its poles are wrong"}));
+                remainders.push(json!({"channel": channel, "refused": "the channel is not complete or its poles are wrong"}));
                 continue;
             }
-            finite.push(match poles::finite(channel, &event, &evaluations) {
+            remainders.push(match poles::finite(channel, &event, &evaluations) {
                 Ok(found) => {
                     let mut parts = std::collections::BTreeMap::<u8, [f64; 2]>::new();
                     let rows = found.0.iter().map(|(row, v)| {
@@ -363,9 +375,15 @@ fn run() -> Result<Value> {
     // A number for the user only from a channel that is complete and has the right poles.
     let mut results = vec![];
     for channel in whole.iter().filter(|c| !unsound.contains(c)) {
-        let part = |part: Known| known_sums.iter().find(|k| k.0 == *channel && k.1 == part).map(|k| &k.2[..]);
-        let squared = part(Known::LightSquared).ok_or_else(|| Error::Internal("no part n_l^2".into()))?;
-        results.push(twoloop_live::finite::finite(*channel, &event, request.light_flavours, &evaluations, squared, part(Known::QuarkLight))?);
+        let found = remainder(*channel, &evaluations)?;
+        let (goal, near_a_zero) = found.goal(of_result);
+        if !(found.error <= goal) {
+            not_met.push(format!("the finite remainder of {channel:?} is {:.6e} with an error of {:.1e}, asked for {goal:.1e}", found.value, found.error));
+        }
+        let mut found = json!(found);
+        found["allowed_error"] = json!(goal);
+        found["near_a_zero"] = json!(near_a_zero);
+        results.push(found);
     }
     let unguarded = evaluations.iter().filter(|e| !e.guarded).count();
     let way = match unguarded {
@@ -379,7 +397,7 @@ fn run() -> Result<Value> {
         "not_met": not_met, "weak_parts": weak,
         "channels_at_n_3_with_5_light_flavours": whole_sums.iter().map(|(c, s)| json!({"channel": c, "series": series(&s.values, &s.errors)})).collect::<Vec<_>>(),
         "cost": {"cpu_seconds": cpu, "elapsed_seconds": begin.elapsed().as_secs_f64(), "peak_gib": peak, "threads": options.threads, "cpu_by_step": steps},
-        "refused": refused, "left_out": left_out, "poles": poles, "finite_remainders": finite, "invariants": event.invariants.iter().map(|x| x.to_string()).collect::<Vec<_>>(),
+        "refused": refused, "left_out": left_out, "poles": poles, "finite_remainders": remainders, "invariants": event.invariants.iter().map(|x| x.to_string()).collect::<Vec<_>>(),
         "meaning": "bare Born projections of single graphs, 2 conj(M0) M2 summed over spins and colours, in GeV^-2; g_s^8 (g_s^4 of the Born square and g_s^4 of two loops) and the Yukawa coupling squared are taken out, the factor (16 pi^2)^-2 of two loops is inside; poles of a part do not cancel",
         "load_seconds": load, "charts": charts, "sums": sums.collect::<Vec<_>>(),
         "renormalised_parts": apart,

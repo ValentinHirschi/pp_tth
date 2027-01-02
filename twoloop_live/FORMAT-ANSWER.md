@@ -18,7 +18,7 @@
 | `data`, `records` | The data of `pp_tth data fetch`, and a folder in which the program may keep what it prepares. |
 | `save` | A folder for finished transports. The same call after a break takes what is there. Worth it: they are most of the time. |
 | `threads`, `memory` | Threads, and GiB for the jobs that run side by side; a wish by estimate, no hard limit. |
-| `accuracy` | Error of the whole channel over its size that is asked for, 1e-6 if left out. |
+| `accuracy` | For a whole channel: error over size of `value` in `results`, 1e-5 if left out. Charts that spoil it are calculated once more with more digits. Near a zero of `value` its own size is no measure; then a tenth of `accuracy` of the largest of `F0`, `n_l F1`, `n_l^2 F2` is enough. For parts: of the largest order of their sum, 1e-6 if left out. |
 | `unguarded` | `true` is needed at every event that is not stored, until the test for poles close to the way is in the library. With `second_start` a second way takes its place, at about twice the time. |
 | `start`, `second_start` | Name of the stored event to start from. Left out: the nearest. |
 | `log`, `plan` | A line for every finished job; only a list of the jobs. |
@@ -37,14 +37,14 @@ Look at these five, in this order:
 
 | word | meaning |
 |---|---|
-| `not_met` | A list, empty if all is well. Entries: a whole channel is less accurate than asked; its list of parts has something missing, double or unknown; its poles are wrong; no such channel has been compared in this region. In the second and third case there are no `results` for the channel. |
+| `not_met` | A list, empty if all is well. Entries: the number of a whole channel is less accurate than asked; its list of parts has something missing, double or unknown; its poles are wrong; no such channel has been compared in this region. In the second and third case there are no `results` for the channel. |
 | `guarded`, `way` | `false`: the ways from the stored event were not tested for poles close by. Such a pole can spoil digits that the stated error does not know of. The sentence says how many charts. |
 | `refused`, `left_out` | Charts that gave no result (only with `keep_going`), and charts of the channel that were not asked for. Both empty for a whole channel. |
 | `results` | The number for the user, see below. |
 | `poles` | For each power of `1/eps`, `n_l`, `n_h` and `N`: found, predicted from one loop, difference. `agree` must be `true`. This tests the sum and not `eps^0`. |
 
 ### `results`
-For each whole channel: `channel`, `light_flavours`, `value`, `error`, `by_light_flavours` `[F0, F1, F2]` and their `errors`.
+For each whole channel: `channel`, `light_flavours`, `value`, `error`, `by_light_flavours` `[F0, F1, F2]` and their `errors`, `allowed_error` (what was asked for, as a plain number) and `near_a_zero` (`true`: the second measure of `accuracy` was taken; read `error` as it stands and not over `value`).
 
 `value = F0 + n_l F1 + n_l^2 F2` is `2 Re sum conj(M0) M2` in GeV^-2, averaged over spins and colours of the incoming partons (256 for gluons, 36 for quarks), after renormalisation and minimal subtraction of the infrared poles from the amplitude:
 - alpha_s with `n_l` flavours, the top decoupled; top mass, field and Yukawa coupling on shell; 't Hooft-Veltman scheme; `mu = m_t` for both subtractions; `exp(gamma_E eps)` per loop;
@@ -59,7 +59,7 @@ For each whole channel: `channel`, `light_flavours`, `value`, `error`, `by_light
 | `invariants` | The event as the program used it. |
 | `finite_remainders` | The finite remainder by powers of `N`, `n_l`, `n_h` and, for gluons, the colour order of the Born amplitude; `at_three_colours` sums them. Summed over spins and colours, **not averaged**, and without the parts from other crates (`n_l^2`; `n_l` of the quarks). |
 | `renormalised_parts` | Those parts, and the square of one loop: `one_loop_squared` has `born` (`sum abs(M0)^2`) and `hard` (after subtraction). Summed, not averaged. |
-| `channels_at_n_3_with_5_light_flavours` | The bare sum with its poles from `eps^-4` on; the size that `accuracy` is measured against. |
+| `channels_at_n_3_with_5_light_flavours` | The bare sum with its poles from `eps^-4` on. Much larger than `value`, so its digits are not those of `value`. |
 | `weak_parts` | Single powers of `N` or `n_h` that are less accurate than asked while the whole channel can be good. For information. |
 | `sums`, `charts` | The bare sums by part, and every chart with its lines, its transports (start, samples, errors, `saved`) and its time. A line is the contribution of one graph to one power of `N`; its poles do not cancel. |
 | `cost` | CPU seconds, also by step, elapsed seconds, largest memory in GiB. |
