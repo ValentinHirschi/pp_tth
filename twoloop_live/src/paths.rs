@@ -3,19 +3,30 @@
 //! A way that crosses a singular surface of its equations can end on other values. An answer over
 //! ways that nobody has tested is given, and says so; see `ways.json` in `twoloop_data/FORMAT.md`.
 use crate::chart::Evaluation;
-use crate::integrals::TransportReport;
+use crate::integrals::{TransportReport, TwoStarts};
 use serde::Serialize;
 use std::collections::{BTreeMap, BTreeSet};
 use twoloop_data::verdicts::{Link, Word};
 
 /// The ways of an answer, back to points where the integrals were not carried. A system counts
 /// with its worst word.
-#[derive(Debug, Clone, PartialEq, Eq, Default, Serialize)]
+#[derive(Debug, Clone, PartialEq, Default, Serialize)]
 pub struct Paths {
     pub systems: usize,
+    /// Nothing was carried, or no singular surface is crossed.
+    pub clear: usize,
+    pub regular_by_second_way: usize,
+    /// A singular surface is crossed, or nobody looked for one, and the way converged: strong evidence
+    /// and no proof, so not good.
+    pub converged: usize,
+    /// Of these, systems for which two start events gave the same values; their origin is the same or not
+    /// known, so this is no proof either.
+    pub two_starts_agree: usize,
+    /// Largest relative difference of an integral between two starts that was above three times its
+    /// errors; it was small enough and is part of the stated errors.
+    pub largest_difference: Option<f64>,
     pub not_tested: usize,
-    /// A singular surface is crossed, the way converged, and nobody has shown that the values are
-    /// regular there.
+    /// A singular surface is crossed, and the convergence is not known or says nothing.
     pub crossed: usize,
     /// Only with [`Options::unguarded`](crate::chart::Options::unguarded).
     pub stopped: usize,
@@ -47,19 +58,30 @@ fn links(report: &TransportReport) -> impl Iterator<Item = (Option<&str>, Option
 
 /// The worst word of a report; nothing known is not tested.
 pub(crate) fn word(report: &TransportReport) -> Word {
+    if report.two_starts == Some(TwoStarts::AgreeFromTwoOrigins) { return Word::Regular }
     if report.start_ways.is_empty() { return Word::NotTested.max(report.way) }
     links(report).map(|l| l.2).max().unwrap_or_default()
 }
 
 impl Paths {
     pub fn of<'a>(evaluations: impl IntoIterator<Item = &'a Evaluation>) -> Self {
+        Self::of_reports(evaluations.into_iter().flat_map(|e| &e.transports))
+    }
+
+    pub(crate) fn of_reports<'a>(reports: impl IntoIterator<Item = &'a TransportReport>) -> Self {
         let mut words: BTreeMap<&str, Word> = BTreeMap::new();
         let mut pieces: BTreeMap<_, BTreeSet<&str>> = BTreeMap::new();
-        for report in evaluations.into_iter().flat_map(|e| &e.transports) {
+        let mut alone: BTreeSet<&str> = BTreeSet::new();
+        let mut largest_difference: Option<f64> = None;
+        for report in reports {
             let system = system(report);
+            largest_difference = report.difference.map(|x| x.max(largest_difference.unwrap_or(0.0))).or(largest_difference);
             let worst = words.entry(system).or_insert(Word::OwnFlow);
             *worst = word(report).max(*worst);
-            for (from, to, word) in links(report).filter(|l| !l.2.is_good()) {
+            if report.two_starts.is_none() {
+                alone.insert(system);
+            }
+            for (from, to, word) in links(report).filter(|l| !l.2.is_good() && !self::word(report).is_good()) {
                 pieces.entry((from, to, word)).or_default().insert(system);
             }
         }
@@ -72,11 +94,34 @@ impl Paths {
         };
         Self {
             systems: words.len(),
+            clear: count(Word::OwnFlow) + count(Word::Clear),
+            regular_by_second_way: count(Word::Regular),
+            converged: count(Word::Converged),
+            two_starts_agree: words.iter().filter(|(system, word)| **word == Word::Converged && !alone.contains(*system)).count(),
+            largest_difference,
             not_tested: count(Word::NotTested),
             crossed: count(Word::Crossed),
             stopped: count(Word::Stopped),
             pieces: pieces.into_iter().map(piece).collect(),
         }
+    }
+
+    /// Why a request that wants only good ways is refused, and what would help.
+    pub(crate) fn refusal(&self) -> String {
+        let all = self.systems;
+        let parts = [
+            (self.converged, "only converged, which is strong evidence and no proof"),
+            (self.not_tested, "were not tested"),
+            (self.crossed, "cross a singular surface and nothing says that they converged"),
+            (self.stopped, "cross a threshold or have another way with other values"),
+        ];
+        let parts = parts.iter().filter(|p| p.0 > 0).map(|(n, text)| format!("{n} of {all} systems {text}"));
+        let parts = parts.collect::<Vec<_>>().join(", ");
+        let agree = if self.two_starts_agree > 0 { format!(" (for {} of them two starts of one origin agree)", self.two_starts_agree) } else { String::new() };
+        format!(
+            "the request wants only ways that are known to be regular (`require_guarded`), and {parts}{agree}; what would confirm them is \
+             `second_start`: a second stored point whose values rest on another own flow than those of the first, at the price of the transports once more"
+        )
     }
 
     /// One line for the top of an answer; `None` if every way is good.
@@ -104,7 +149,7 @@ mod tests {
         TransportReport {
             start: start.into(), seconds: 0.0, cpu_seconds: 0.0, samples: 0, cells: 0, steps, own_error: 0.0, inherited_error: 0.0,
             close_poles: String::new(), error_growth: String::new(), way, start_ways, start_guarded,
-            guarded: way.is_good() && start_guarded, saved: false,
+            guarded: way.is_good() && start_guarded, saved: false, convergence: None, outside: false, two_starts: None, difference: None,
         }
     }
 
@@ -129,5 +174,24 @@ mod tests {
         assert!(text.contains("regular: 1 of 4 systems") && text.contains("singular points: 2 of 4 systems"), "{text}");
         let crossed = Piece { from: Some("T2".into()), to: Some("N600".into()), word: "crossed".into(), systems: 1 };
         assert!(found.pieces.contains(&crossed), "{:?}", found.pieces);
+        assert_eq!((found.clear, found.regular_by_second_way, found.converged), (1, 0, 0));
+        // Not good, and counted apart from everything else.
+        let all = [chart(vec![report("T2 M1 Identity a", 1, Converged, &[own]), report("T2 M2 Identity a", 1, Regular, &[own])])];
+        let found = Paths::of(&all);
+        assert_eq!((found.clear, found.regular_by_second_way, found.converged, found.not_tested), (0, 1, 1, 0));
+        assert!(!all[0].guarded && found.pieces.len() == 1 && found.pieces[0].word == "converged" && found.warning().is_none());
+        let text = found.refusal();
+        assert!(text.contains("1 of 2 systems only converged") && text.contains("second_start") && !text.contains("agree"), "{text}");
+        // Two starts that agree, of one origin and of two.
+        let pair = |first: &[(Option<&str>, &str, Word)]| {
+            let (mut a, mut b) = (report("N600 M1 Identity a", 1, Converged, first), report("T2 M1 Identity a", 1, Converged, &[(Some("P500"), "T2", Converged), (None, "P500", OwnFlow)]));
+            TransportReport::agree(&mut a, &mut b);
+            Paths::of_reports(&[a, b])
+        };
+        let one = pair(&[(Some("T2"), "N600", Converged), (Some("P500"), "T2", Converged), (None, "P500", OwnFlow)]);
+        assert_eq!((one.systems, one.converged, one.two_starts_agree), (1, 1, 1));
+        assert!(one.refusal().contains("for 1 of them two starts of one origin agree"), "{}", one.refusal());
+        let two = pair(&[(None, "N600", Regular)]);
+        assert!((two.regular_by_second_way, two.converged) == (1, 0) && two.pieces.is_empty());
     }
 }

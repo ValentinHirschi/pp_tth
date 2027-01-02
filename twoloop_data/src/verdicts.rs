@@ -23,15 +23,19 @@ const LONGEST: usize = 32;
 pub enum Word {
     /// Made at the node, not carried.
     OwnFlow,
-    /// No singular surface is crossed.
+    /// No singular surface is crossed, and the way stays in the physical region.
     Clear,
     /// Surfaces are crossed, and a second way around them gave the same values.
     Regular,
+    /// Surfaces are crossed or close to the way, or were not looked for, and the calculation
+    /// converged. Strong evidence and no proof, so not good.
+    Converged,
     /// Nothing is known.
     #[default]
     NotTested,
-    /// A surface is crossed that is no physical threshold, the way converged, and nobody has
-    /// shown that the values are regular there.
+    /// A surface is crossed that is no physical threshold, and either nothing says that the way
+    /// converged or the convergence says nothing: the surface only touches the way, or several
+    /// meet there.
     Crossed,
     /// A physical threshold is crossed, or the way did not converge, or a second way gave other
     /// values.
@@ -51,6 +55,7 @@ impl fmt::Display for Word {
             Self::OwnFlow => "own flow",
             Self::Clear => "clear",
             Self::Regular => "regular by a second way",
+            Self::Converged => "converged",
             Self::NotTested => "not tested",
             Self::Crossed => "crossed",
             Self::Stopped => "stopped",
@@ -60,7 +65,7 @@ impl fmt::Display for Word {
 
 impl From<String> for Word {
     fn from(text: String) -> Self {
-        let all = [Self::OwnFlow, Self::Clear, Self::Regular, Self::Crossed, Self::Stopped];
+        let all = [Self::OwnFlow, Self::Clear, Self::Regular, Self::Converged, Self::Crossed, Self::Stopped];
         all.into_iter().find(|w| w.to_string() == text).unwrap_or_default()
     }
 }
@@ -68,6 +73,36 @@ impl From<String> for Word {
 impl From<Word> for String {
     fn from(word: Word) -> Self {
         word.to_string()
+    }
+}
+
+/// How a transport converged. The solution is a polynomial on the whole piece, and the own error
+/// is what this polynomial misses in the equations at some places between its points.
+///
+/// This is evidence and no proof. Close singular points can hide between all these places, and on a
+/// line that only touches a surface the other sheet of the solution solves the same equations.
+#[derive(Debug, Clone, Copy, PartialEq, Serialize, Deserialize)]
+pub struct Convergence {
+    pub cells: usize,
+    pub samples: usize,
+    /// Largest relative error that the transport itself added.
+    pub own_error: f64,
+    /// Distance of the nearest known pair of singular points, as a part of the piece; pairs beyond
+    /// its ends count. `None` if none is known or if a surface has no formula.
+    #[serde(default)]
+    pub pair: Option<f64>,
+}
+
+impl Convergence {
+    /// What a singular surface can change without being seen, for the singularities that were
+    /// planted in tests. No bound: a large number says that the way needs more digits, a small one
+    /// does not make it good. First for a crossed surface, where a solution like
+    /// `|x - a|^(m + k eps)` harms at most `pi e N^(m + 1)`, here with `m = 3`; the largest `m` that was
+    /// found is 1. Then for a known pair at the distance `d`, `2 pi e / (7 d)`.
+    pub fn harm(&self) -> f64 {
+        use std::f64::consts::PI;
+        let crossing = PI * self.own_error * (self.samples as f64).powi(4);
+        self.pair.map_or(crossing, |d| crossing.max(2.0 * PI * self.own_error / (7.0 * d)))
     }
 }
 
@@ -98,6 +133,8 @@ pub struct Segment {
     pub surfaces: String,
     #[serde(default)]
     pub crossed: Vec<Crossed>,
+    #[serde(default)]
+    pub convergence: Option<Convergence>,
 }
 
 /// The own way of a block.
@@ -117,6 +154,10 @@ pub struct Way {
     #[serde(default)]
     pub start_values: Option<String>,
     pub segments: Vec<Segment>,
+    /// Name of the point of an own flow that is no stored node; `from` is `None` then, and the pieces
+    /// are all from there to this node, with a corner where the values were carried in between.
+    #[serde(default)]
+    pub origin: Option<String>,
     /// An own flow at this node gave the same values for **all** integrals of the block. Then the
     /// ways on which they came do not matter.
     #[serde(default)]
@@ -141,6 +182,7 @@ impl Way {
         let word = |s: &Segment| match s.answer {
             Word::OwnFlow => Word::NotTested,
             Word::Regular if s.crossed.is_empty() => Word::NotTested,
+            Word::Converged if s.convergence.is_none() => Word::NotTested,
             word => word,
         };
         let worst = self.segments.iter().map(word).max().unwrap_or_default();
@@ -224,6 +266,11 @@ impl Chains {
                 return chain;
             }
             let Some(from) = &way.from else {
+                if let Some(origin) = way.origin.as_ref().filter(|_| !way.segments.is_empty() && entry.from.is_none()) {
+                    chain.push(Link { from: Some(origin.clone()), to, word: way.word() });
+                    chain.push(Link { from: None, to: origin.clone(), word: Word::OwnFlow });
+                    return chain;
+                }
                 let word = if way.segments.is_empty() && entry.from.is_none() { Word::OwnFlow } else { Word::NotTested };
                 chain.push(Link { from: None, to, word });
                 return chain;

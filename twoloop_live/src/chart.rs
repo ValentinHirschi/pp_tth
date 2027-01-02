@@ -15,7 +15,7 @@ use crate::integrals::{guard, Along, Carry, ChartIntegrals, IntegralSource, Inte
 use crate::kinematics::{Event, Placement};
 use crate::laurent::{Fits, ORDERS};
 use crate::needs;
-use crate::paths;
+use crate::paths::{self, Paths};
 use crate::numerators::Numerator;
 use rug::float::Constant;
 use rug::{Complex, Float, Rational};
@@ -117,7 +117,7 @@ pub struct Options {
     pub second_start: Option<String>,
     /// Give a result also over a way that is known to be bad (`stopped`). For tests only.
     pub unguarded: bool,
-    /// Refuse a result over ways that were not tested for singular points. Without this the
+    /// Refuse a result over ways that are not known to be regular. Without this the
     /// result is given, and [`Evaluation::guarded`] and [`Paths`](crate::paths::Paths) say it.
     pub require_guarded: bool,
     /// Errors of the stored integrals carried in full, one solution for every integral, and not
@@ -264,7 +264,7 @@ impl IntegralSource for FolderIntegrals {
 
     fn at(&self, ask: &Carry) -> Result<ChartIntegrals> {
         let carried = self.carried(ask)?;
-        Ok(ChartIntegrals { values: carried.values.clone(), errors: carried.errors.clone(), reports: vec![carried.report.clone()] })
+        Ok(ChartIntegrals { values: carried.values.clone(), errors: carried.errors.clone(), digits: vec![needs::digits(&self.description.name, ask.digits); carried.values.len()], reports: vec![carried.report.clone()] })
     }
 }
 
@@ -430,7 +430,7 @@ impl Chart {
         let (begin, cpu) = (Instant::now(), thread_seconds());
         let starts = self.starts(options)?;
         let threads = options.threads.max(1);
-        let (coefficients, integrals) = if threads == 1 {
+        let (coefficients, mut integrals) = if threads == 1 {
             let coefficients = self.coefficients.at(event, &self.eps, 1, context)?;
             let carried = starts.iter().map(|s| self.carried(&Carry { event, node: s, digits: options.integral_digits, check: options.check, threads: 1, context, cache }));
             (coefficients, carried.collect::<Result<Vec<_>>>()?)
@@ -449,6 +449,16 @@ impl Chart {
             })?
         };
         context.cancellation.check()?;
+        let mut difference = None;
+        if let [first, second] = &mut integrals[..] {
+            difference = first.compare(second).map_err(|(master, difference)| {
+                Error::Accuracy(format!(
+                    "chart {}, integral {master}: the values from the start events {} and {} differ by {difference:.1e} of their size, more than \
+                     their errors and more than the chart can bear: a pole of the equations close to one of the ways",
+                    self.description.name, starts[0], starts[1]
+                ))
+            })?;
+        }
         let mut lines = self.lines(event, &coefficients, &integrals[0])?;
         if let Some(second) = integrals.get(1) {
             for (line, other) in lines.iter_mut().zip(self.lines(event, &coefficients, second)?) {
@@ -474,13 +484,11 @@ impl Chart {
         }
         let mut transports: Vec<_> = integrals.iter().flat_map(|i| i.reports.iter().cloned()).collect();
         if integrals.len() > 1 {
-            // Two ways to the event gave the same: that is a test of both. It says nothing of the
-            // ways before the stored points, which can be the same for both.
-            for report in &mut transports {
-                if !report.way.is_good() && report.way != Word::Stopped {
-                    report.way = Word::Regular;
-                    report.guarded = report.start_guarded;
-                }
+            // Two ways to the event gave the same. Both lists have the systems in one order.
+            let (first, second) = transports.split_at_mut(integrals[0].reports.len());
+            for (one, other) in first.iter_mut().zip(second) {
+                TransportReport::agree(one, other);
+                (one.difference, other.difference) = (difference, difference);
             }
         }
         let guarded = transports.iter().all(|t| t.guarded);
@@ -492,9 +500,9 @@ impl Chart {
                     "{} is stopped: it crosses a threshold, or another way gave other values (the file `.ways.json` beside the stored point has the surface)", text()
                 )));
             }
-            if options.require_guarded && !report.guarded {
-                return Err(Error::Accuracy(format!("{} is {word}, and the request wants only ways that are tested for singular points", text())));
-            }
+        }
+        if options.require_guarded && !guarded {
+            return Err(Error::Accuracy(format!("chart {}: {}", self.description.name, Paths::of_reports(&transports).refusal())));
         }
         Ok(Evaluation {
             guarded,
@@ -567,4 +575,3 @@ impl Chart {
             .collect()
     }
 }
-

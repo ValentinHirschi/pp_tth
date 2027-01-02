@@ -164,6 +164,20 @@ Further graphs for a family that is already there come as charts with a name of 
 
 ## `NAME.ways.json`
 
-Beside a node, and may be missing. For every block the way on which it was carried: where it started (name, invariants and the digest of the values there), and for each straight piece a word. From best to worst: `own flow` (not carried), `clear` (no singular surface is crossed), `regular by a second way` (crossed, and another way gave the same values; the largest difference is in `crossed`), `not tested`, `crossed` (no physical threshold, the way converged, nobody has shown that the values are regular), `stopped` (a physical threshold, no convergence, or another way gave other values).
+Beside a node, and may be missing. For every block the way on which it was carried: where it started (name, invariants and the digest of the values there), and for each straight piece a word. From best to worst:
 
-The word that counts for a block is the worst one back to a block that was not carried. If `own_flow` is there, a flow at the node itself gave the same values for all integrals of the block, and the ways before no longer matter: the block counts as `regular by a second way`. Only the own way stands in the file. An entry belongs to a block only if `functions` and `values` are those of the head of the node. What is missing, unknown or does not fit is `not tested`. Blocks of a node of version 2 are `not tested` for now, because they mix integrals of several ways. The reader is `src/verdicts.rs`.
+- `own flow`: not carried.
+- `clear`: no singular surface of the equations is crossed, and the way stays in the physical region.
+- `regular by a second way`: surfaces are crossed, and another way gave the same values; the largest difference is in `crossed`.
+- `converged`: surfaces are crossed or close to the way, or nobody looked for them, and the calculation converged. Strong evidence and no proof.
+- `not tested`: nothing is known.
+- `crossed`: surfaces are crossed that are no physical thresholds, and nothing says that the way converged, or the convergence says nothing because a surface only touches the way or several meet there.
+- `stopped`: a physical threshold, no convergence, or another way gave other values.
+
+Only the first three are good.
+
+A call from two stored points whose results agree is good whatever the ways before them, if their values rest on two different own flows. Which own flow that is follows from the chain: the one at its end (`origin`, or a block that was not carried), and for a block with `own_flow` the one at its node besides.
+
+**`convergence`** of a piece: `cells`, `samples` `N`, `own_error` `e` (the largest relative error that the transport itself added) and `pair` `d` (distance of the nearest known pair of singular points as a part of the piece, pairs beyond its ends too; missing if none is known or if a surface has no formula). Without it `converged` is read as `not tested`. The solution is one polynomial on the whole piece, and a singular point that it does not follow usually shows in `e`; but close singular points can hide between all points of the calculation, and where a surface only touches the line the other sheet solves the same equations. `pi e N^4` and `2 pi e / (7 d)` are what the singularities that were planted in tests can change without being seen. They are no bound: if one is large, the way needs more digits; if they are small, the way is still only `converged`. An error that a block hides can grow on the next way like its stated error.
+
+The word that counts for a block is the worst one back to a block that was not carried. If `own_flow` is there, a flow at the node itself gave the same values for all integrals of the block, and the ways before no longer matter: the block counts as `regular by a second way`. `origin` names the point of an own flow that is no stored node (`from` is null then): the pieces go from there to this node, with a corner where the values were carried in between, and the chain ends there. Only the own way stands in the file. An entry belongs to a block only if `functions` and `values` are those of the head of the node. What is missing, unknown or does not fit is `not tested`. Blocks of a node of version 2 are `not tested` for now, because they mix integrals of several ways. The reader is `src/verdicts.rs`.
