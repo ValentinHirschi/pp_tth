@@ -18,10 +18,11 @@
 | `data`, `records` | The data of `pp_tth data fetch`, and a folder in which the program may keep what it prepares. |
 | `save` | A folder for finished transports. The same call after a break takes what is there. Worth it: they are most of the time. |
 | `threads`, `memory` | Threads, and GiB for the jobs that run side by side; a wish by estimate, no hard limit. |
-| `accuracy` | For a whole channel: error over size of `value` in `results`, 1e-5 if left out. Every chart starts with eight values of eps; charts that spoil the accuracy are calculated once more, with all values of eps or with more digits, whichever part of their error is the larger one. Near a zero of `value` its own size is no measure; then a tenth of `accuracy` of the largest of `F0`, `n_l F1`, `n_l^2 F2` is enough. For parts: of the largest order of their sum, 1e-6 if left out. |
+| `accuracy` | For a whole channel: error over size of `value` in `results`, 1e-5 if left out. Charts that spoil it are calculated once more with more digits where that helps; for more values of eps see `second_set`. Near a zero of `value` its own size is no measure; then a tenth of `accuracy` of the largest of `F0`, `n_l F1`, `n_l^2 F2` is enough. For parts: of the largest order of their sum, 1e-6 if left out. |
 | `unguarded` | `true` is needed at every event that is not stored, until the test for poles close to the way is in the library. With `second_start` a second way takes its place, at about twice the time. |
 | `start`, `second_start` | Name of the stored event to start from. Left out: the nearest. |
-| `all_sets` | `true`: all values of eps for every chart from the start. Smaller errors, about twice the time. |
+| `all_sets` | `true`: all values of eps that the data have, for every chart. Left out: one set of eight. The true error is then still small, but the **stated** one of `value` is at present a thousand times too large and more (N600: quarks 2.8e-2 of `value` stated, 5.5e-6 true; gluons 1.0e-3 stated, about 1e-7 true), so the call ends with exit code 4 and a word in `not_met` although the number is good. With `all_sets` the error is stated well, for about twice the time. |
+| `second_set` | `"auto"`: start with one set, and take all values of eps for the charts that keep `value` from its accuracy. `"never"` if left out. |
 | `log`, `plan` | A line for every finished job; only a list of the jobs. |
 
 The remaining words are for tests and stand in `src/bin/twoloop-live.rs`. An unknown word is refused.
