@@ -14,10 +14,10 @@ dependencies = ["numpy>=1.21"]
 test = ["pytest"]
 
 [tool.maturin]
-# The package is in python/pp_tth, with stubs and py.typed. This crate is its extension pp_tth._one_event, the calls for one event;
-# the calculator is the distribution pp-tth-evaluation (evaluation/python), which `just dev-install` builds too.
+# The package is in python/pp_tth, with stubs and py.typed. This crate is its extension pp_tth._one_event, the calls for one event.
+# The distribution pp-tth-evaluation (evaluation/python) has the same files and the calculator; installed together they make one package.
 python-source = "python"
 module-name = "pp_tth._one_event"
 strip = true
 # A checkout that was used has byte code next to the sources: not for a wheel.
-exclude = ["**/__pycache__/**", "**/*.pyc"]
+exclude = ["**/__pycache__/**", "**/*.pyc", "**/_evaluation*.so"]

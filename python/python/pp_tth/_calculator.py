@@ -7,7 +7,7 @@ from decimal import Decimal
 from fractions import Fraction
 from typing import Any, Literal, Union, overload
 
-import pp_tth_evaluation as _core
+from . import _evaluation as _core
 
 from .results import Evaluation, Terms, Values
 

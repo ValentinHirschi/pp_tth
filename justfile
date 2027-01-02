@@ -14,8 +14,8 @@ export SYMBOLICA_HIDE_BANNER := "1"
 default:
     @just --list
 
-# Build the programs and the Python package into the environment (the active one, else .venv)
-dev-install:
+# The environment, with what the builds need
+_environment:
     #!/usr/bin/env bash
     set -euo pipefail
     if [ ! -x "{{ python }}" ]; then
@@ -23,40 +23,53 @@ dev-install:
         python3 -m venv "{{ venv }}"
     fi
     "{{ python }}" -m pip install --quiet "maturin>=1.9,<2" "numpy>=1.21"
-    # the calculator: about nine CPU minutes, no Symbolica
+
+# Build the calculator, program and Python package, into the environment (the active one, else .venv); no Symbolica, about nine CPU minutes
+dev-install: _environment
+    #!/usr/bin/env bash
+    set -euo pipefail
     cargo build --release --locked --manifest-path evaluation/Cargo.toml --bin pp_tth_eval
     (cd evaluation/python && VIRTUAL_ENV="{{ venv }}" "{{ venv }}/bin/maturin" develop --release --locked)
     ln -sfn "$(just _target evaluation)/release/pp_tth_eval" "{{ venv }}/bin/pp_tth"
-    # the calls for one event: with Symbolica, about two CPU hours
-    cargo build --release --locked --bin pp_tth
-    (cd python && VIRTUAL_ENV="{{ venv }}" "{{ venv }}/bin/maturin" develop --release --locked)
-    ln -sfn "$(just _target .)/release/pp_tth" "{{ venv }}/bin/pp_tth_one_event"
     echo
-    echo "The programs pp_tth and pp_tth_one_event and the Python module pp_tth are installed in {{ venv }}."
+    echo "The program pp_tth and the Python module pp_tth are installed in {{ venv }}."
+    echo "The older calls for one event (full_virtual and others) are not needed for any term of 'pp_tth terms'; 'just dev-install-one-event' adds them."
     if [ "${VIRTUAL_ENV:-}" != "{{ venv }}" ]; then
         echo "Activate it with: source {{ venv }}/bin/activate"
     fi
+
+# Add the older calls for one event; with Symbolica, about two CPU hours
+dev-install-one-event: _environment
+    #!/usr/bin/env bash
+    set -euo pipefail
+    cargo build --release --locked --bin pp_tth
+    (cd python && VIRTUAL_ENV="{{ venv }}" "{{ venv }}/bin/maturin" develop --release --locked)
+    ln -sfn "$(just _target .)/release/pp_tth" "{{ venv }}/bin/pp_tth_one_event"
+    echo "The program pp_tth_one_event and the calls for one event in the module pp_tth are installed in {{ venv }}."
 
 # The target directory of a workspace as cargo sees it ($CARGO_TARGET_DIR, a configured one, or ./target)
 _target workspace:
     @cargo metadata --format-version 1 --no-deps --manifest-path "{{ workspace }}/Cargo.toml" | "{{ python }}" -c 'import json, sys; print(json.load(sys.stdin)["target_directory"])'
 
-# Run the Rust and the Python tests
+# Run the Rust and the Python tests of the calculator
 test: test-rust test-python
 
-# The tests of the library, of the program and of the crates below them
+# The Rust tests of the calculator and of the crates below it
 test-rust:
     cargo test --release --locked --manifest-path evaluation/Cargo.toml -p pp_tth_evaluation
-    cargo test --release --locked -p pp-tth --lib --bins --tests
     cargo test --release --locked --manifest-path oneloop_live/Cargo.toml
     cargo test --release --locked --manifest-path quark_nl1/Cargo.toml
 
-# The tests of the Python package and of the calls for one event, after `just dev-install`
+# The tests of the Python package, after `just dev-install`
 test-python:
-    #!/usr/bin/env bash
-    set -euo pipefail
     "{{ python }}" -m pip install --quiet pytest
     "{{ python }}" -B -m pytest -p no:cacheprovider python/tests
+
+# The Rust and the Python tests of the calls for one event, after `just dev-install-one-event`; long
+test-one-event:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    cargo test --release --locked -p pp-tth --lib --bins --tests
     extension=$("{{ python }}" -c 'import pp_tth._one_event as m; print(m.__file__)')
     for script in digits bad_requests two_loop_light_finite full_gluon_poles_one_call; do
         echo "tests/$script.py"

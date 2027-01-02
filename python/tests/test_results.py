@@ -9,11 +9,10 @@ import pickle
 from pathlib import Path
 
 import numpy as np
-import pp_tth_evaluation
 import pytest
 
 import pp_tth
-from pp_tth import _one_event
+from pp_tth import _evaluation
 
 T2 = ["2343056035488559/281474976710656", "-759/625", "-11531/5000", "-57999/20000", "-4131/2500"]
 TERMS = ["|tree|^2", "2Re(1loop tree*)[nl^1]"]
@@ -72,11 +71,10 @@ def test_the_list_of_terms():
     assert len(json.loads(everything.to_json())) == len(rows(everything.to_csv())) == 16
 
 
-@pytest.mark.parametrize("module", [_one_event, pp_tth_evaluation])
-def test_stubs_have_what_the_extension_has(module):
-    name = module.__name__.split(".")[-1]
-    path = Path(pp_tth.__file__).with_name("_one_event.pyi") if module is _one_event else Path(module.__file__).with_name("__init__.pyi")
-    tree = ast.parse(path.read_text())
+@pytest.mark.parametrize("name", ["_evaluation", "_one_event"])
+def test_stubs_have_what_the_extension_has(name):
+    module = pytest.importorskip(f"pp_tth.{name}")
+    tree = ast.parse(Path(pp_tth.__file__).with_name(f"{name}.pyi").read_text())
     stubs = {n.name: n for n in tree.body if isinstance(n, (ast.ClassDef, ast.FunctionDef))}
     assert set(stubs) == {n for n in dir(module) if not n.startswith("__") and n != name}
 

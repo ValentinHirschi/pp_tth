@@ -3,7 +3,7 @@
 use evaluation::{command, licence};
 use std::process::{Command, ExitCode};
 
-/// The name under which `just dev-install` puts the program for one event next to this one.
+/// The name under which `just dev-install-one-event` puts the program for one event next to this one.
 const ONE_EVENT: &str = "pp_tth_one_event";
 
 fn main() -> ExitCode {
@@ -34,7 +34,7 @@ fn one_event() -> ExitCode {
     match Command::new(beside.unwrap_or_else(|| ONE_EVENT.into())).status() {
         Ok(status) => status.code().and_then(|c| u8::try_from(c).ok()).map_or(ExitCode::FAILURE, ExitCode::from),
         Err(e) => {
-            eprintln!("pp_tth: without a subcommand the program {ONE_EVENT} reads JSON from standard input, but it cannot be started ({e}); `just dev-install` installs it. See pp_tth --help");
+            eprintln!("pp_tth: without a subcommand the program {ONE_EVENT} reads JSON from standard input, but it cannot be started ({e}); `just dev-install-one-event` installs it. See pp_tth --help");
             ExitCode::FAILURE
         }
     }

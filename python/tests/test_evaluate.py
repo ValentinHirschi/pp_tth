@@ -20,13 +20,13 @@ TREE, LOOP = "|tree|^2", "2Re(1loop tree*)"
 calc = pp_tth.Calculator(precision=1e-8)
 
 
-def momenta_of(line):
-    """Momenta of an event, from the call for one event."""
-    out = pp_tth.full_virtual("gg", "NL1v1 " + " ".join(line) + " 1", "173.3", 125, "30032.89", digits=20)
-    return out["digits"]["event_used"]["momenta"]
+ROOT = Path(__file__).parents[2]
+# The first published point: momenta with 45 digits
+T2_MOMENTA = list(json.loads((ROOT / "results/two-loop-500-600/events.json").read_text())["points"][0]["momenta_GeV"].values())
 
 
 def test_the_numbers_are_those_of_the_calls_for_one_event():
+    pytest.importorskip("pp_tth._one_event")
     for channel, old in (("gg", "gg"), ("qq~", "qqbar")):
         out = calc.evaluate(invariants=T2, channel=channel, terms=[TREE, LOOP], scheme="renormalised")
         one = pp_tth.full_virtual(old, "NL1v1 " + " ".join(T2) + " 1", "173.3", 125, "30032.89", last_epsilon_power=1, digits=12)["digits"]["sums"]
@@ -45,9 +45,8 @@ def test_the_light_quark_term_is_the_stored_one():
 
 
 def test_the_light_quark_terms_are_those_of_the_published_results():
-    root = Path(__file__).parents[2]
-    points = json.loads((root / "example/points.json").read_text())["points"]
-    with open(root / "results/two-loop-500-600/results.tsv") as file:
+    points = json.loads((ROOT / "example/points.json").read_text())["points"]
+    with open(ROOT / "results/two-loop-500-600/results.tsv") as file:
         stored = {(r["channel"], r["quantity"], int(r["point"])): float(r["value_GeV^-2"]) for r in csv.DictReader(file, delimiter="\t") if r["average"] == "1"}
     for channel, old, term, quantity in (
         ("gg", "gg", "2Re(2loop tree*)[nl^2]", "F2"),
@@ -65,7 +64,7 @@ def test_every_kind_of_number_and_shape():
     assert a.shape == (2, 1) and a.dtype == np.float64
     b = calc.evaluate(invariants=np.array([12, -2.94, -3.8, -3.99, -2.92]), channel="g g > t t~ h", terms=[TREE])[TREE]
     assert b[0, 0] == a[1, 0]  # a float is the decimal number it shows
-    m = momenta_of(T2)
+    m = T2_MOMENTA
     texts = calc.evaluate(m, channel="gg", terms=TREE)[TREE]
     floats = calc.evaluate(np.array(m, dtype=float)[None], channel="gg", terms=TREE)[TREE]
     for x in (texts, floats):
@@ -73,7 +72,7 @@ def test_every_kind_of_number_and_shape():
 
 
 def test_exchanged_beams():
-    m = momenta_of(T2)
+    m = T2_MOMENTA
     swapped = [m[1], m[0], *m[2:]]
     a = calc.evaluate(m, channel="qq~", terms=LOOP)[LOOP]
     b = calc.evaluate(swapped, channel="q~q", terms=LOOP)[LOOP]
@@ -132,7 +131,7 @@ def test_exceptions():
 
 def test_a_missed_precision_is_a_warning():
     # Doubles have 16 digits: with momenta that are so rounded, 20 digits cannot be there.
-    m = np.array(momenta_of(T2), dtype=float)
+    m = np.array(T2_MOMENTA, dtype=float)
     with pytest.warns(pp_tth.PrecisionWarning, match="miss the relative precision") as caught:
         pp_tth.Calculator(precision=1e-20).evaluate(m, channel="gg", terms=TREE)
     assert caught[0].filename == __file__

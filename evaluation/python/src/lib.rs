@@ -469,7 +469,7 @@ fn licence_status(py: Python<'_>) -> PyResult<Bound<'_, PyDict>> {
 }
 
 #[pymodule]
-fn pp_tth_evaluation(m: &Bound<'_, PyModule>) -> PyResult<()> {
+fn _evaluation(m: &Bound<'_, PyModule>) -> PyResult<()> {
     let py = m.py();
     m.add("__version__", env!("CARGO_PKG_VERSION"))?;
     m.add_class::<Parameters>()?;

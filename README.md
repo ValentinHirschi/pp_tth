@@ -34,7 +34,7 @@ For the complete two-loop gluon-fusion calculation, generation with five labelle
 The Python module has the form of [pp_hj](https://github.com/ValentinHirschi/pp_hj): a calculator, points, names of terms, numpy arrays. Rust 1.96 or newer, a C compiler, `m4` and `make` are needed.
 
 ```sh
-just dev-install          # the program and the module, in the active environment or in .venv
+just dev-install          # the program and the module, in the active environment or in .venv; about nine CPU minutes
 source .venv/bin/activate
 just test                 # the Rust and the Python tests
 python example/steer.py   # every term of today at the five published points and at a random one, with its time
@@ -66,7 +66,7 @@ pp_tth.terms()                         # every term, and what is there for which
 
 The numbers are the coefficients of g_s⁴ (m_t/v)² (α_s/4π)^loops, summed over spins and colours, in GeV⁻²; `normalization="matrix-element"` gives them with the couplings and the average over the beams. `evaluate` explains all arguments. No term of today needs a Symbolica licence.
 
-The package has two extension modules. The calculator is the crate [`evaluation`](evaluation) with a workspace of its own and no Symbolica in it; it takes about nine CPU minutes to build, the other module about two CPU hours. The calls for one event are the crate [`python`](python) in the workspace of the repository, which is bound to Symbolica 3.0. The complete two-loop part needs 3.1, and RustFlow for 3.1 comes with a version of gammaloop to which the main crate is not ported. The feature `two-loop` of `evaluation` builds that part in (`cd evaluation && cargo build --release --locked --features two-loop`); its terms still say "not there yet".
+The package has two extension modules, and `just dev-install` builds only the first. It is the calculator: the crate [`evaluation`](evaluation) with a workspace of its own and no Symbolica in it. The second has the older calls for one event and needs Symbolica and RustFlow, about two CPU hours to build: `just dev-install-one-event`. No term of the table needs it. It is the crate [`python`](python) in the workspace of the repository, which is bound to Symbolica 3.0. The complete two-loop part needs 3.1, and RustFlow for 3.1 comes with a version of gammaloop to which the main crate is not ported. The feature `two-loop` of `evaluation` builds that part in (`cd evaluation && cargo build --release --locked --features two-loop`); its terms still say "not there yet".
 
 The program does the same. Points come from a file or standard input, as JSON or as lines of 5 or 20 numbers.
 
@@ -76,7 +76,7 @@ pp_tth terms
 pp_tth licence
 ```
 
-The calls for one event below are as they were. The program without a subcommand reads JSON; `just dev-install` also puts that program under the name `pp_tth_one_event`.
+The calls for one event below are as they were. The program without a subcommand reads JSON, once `just dev-install-one-event` has put that program next to it under the name `pp_tth_one_event`.
 
 ## All-flavour two-loop poles in gluon fusion
 
@@ -244,7 +244,7 @@ For the native gluon CDR simple pole, set `last_epsilon_power=1` and request `na
 
 ## Python
 
-These are the calls for one event; for the calculator see [All terms from one call](#all-terms-from-one-call). From the checkout, `just dev-install` or `python -m pip install ./python` builds the module. Python calls the same Rust entry points and accepts the same momenta. The following calls take the first entry of the example’s `points` array as `momenta`.
+These are the calls for one event; for the calculator see [All terms from one call](#all-terms-from-one-call). From the checkout, `just dev-install-one-event` or `python -m pip install ./python` builds them. Python calls the same Rust entry points and accepts the same momenta. The following calls take the first entry of the example’s `points` array as `momenta`.
 
 ```python
 import pp_tth
