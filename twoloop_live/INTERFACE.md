@@ -92,9 +92,19 @@ for event in &events { for chart in &charts { chart.evaluate_with(event, &option
 ```
 The solution of a transport is known at every place of its line. `scan::prepare` finds the events of a list that lie exactly on a straight line in the invariants (three or more), carries every way to one end of the line and then once across, where the forecast says that this is cheaper, and leaves the results in the cache under the keys that `evaluate_with` looks for. Events on no line are carried as always. `scan::rotations(&event, &cosines)` makes such events: the top pair turns about the direction of the Higgs, all energies stay. Invariants that were rounded one by one, as by `Event::from_momenta`, lie on no common line.
 
-If a line cannot be carried, each of its events goes its own way. An event where top and antitop have the same energy lies on a pole of the equations of some charts, and with it the whole line of its rotations; the call refuses there (seen for `M50201ed2d8-FamBeam`). Move such a scan a little.
+If a line cannot be carried, each of its events goes its own way. An event where top and antitop have the same energy lies on a pole of the equations of some charts, and with it the whole line of its rotations; its events then go one by one and are treated as in the next section.
 
 Results before the end of a line are not `guarded`, because RustFlow tests the growth of errors at the end only. `Options::second_start` gives every event a second way of its own, which does not use the line.
+
+## Events on a zero
+Denominators of the equations and of the reductions vanish on surfaces inside the physical region, where the integrals chosen as basis are none. Nothing happens to the amplitude there. Events with round numbers hit some of these surfaces; an event with a symmetry (tops of equal energy, Higgs at 90 degrees, Higgs at rest) hits them in most charts. Nothing has to be asked for:
+
+- A zero of the equations at the event (`Transport::carry`): the way runs past the event by 1/20 of its length, 1/200 if that fails, and the integrals are read inside of it. It costs the same as any way. `TransportReport::close_poles` says so; such a way is tested at its end only and not `guarded`.
+- A zero in the coefficients, or so close to the event that no digits are left (module `zeros`): the chart is calculated at five neighbours on one straight line through the event, seven if they are not good enough, and every order in eps of every line is interpolated. One transport leads to the line and a short one along it. `Evaluation::around` has the number of neighbours, the step, the reason, and the change with another choice of neighbours, which is part of the errors.
+- Where pivots of the recorded elimination vanish but the basis is a basis, the program makes an elimination for this event. If that is more than three times as long as the usual one, the chart comes from neighbours as well.
+- If two choices of neighbours do not fit together (1e-4 of the chart), nor in a second direction, the event lies on a true singularity and the chart is refused. A way that meets a threshold is refused before that: events exactly on a threshold have no answer. `Error::is_at_a_zero` tells the first kind of refusal from all others.
+
+`evaluate_once` and `evaluate` do this; `Chart::evaluate` for a single chart does only the first.
 
 ## Poles close to the way
 If the test points of a way find a defect above the goal (RustFlow: `Shortfall::Samples`), the way is carried once more with as many points as the report asks for, before the call refuses; `TransportReport::samples` counts both.

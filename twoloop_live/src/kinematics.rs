@@ -27,6 +27,12 @@ const THREE_TOPS: u32 = 9;
 /// relative to the energy.
 const MOMENTUM_TOLERANCE: f64 = 1e-9;
 
+/// How far rounding may put an event beyond the edge of phase space, where all momenta lie in one plane (Higgs
+/// at rest or along the beam, for example) or a top quark goes along the beam: in the squares of the transverse
+/// momenta, or the determinant of their products, over the energy squared, or its square. As
+/// loose as the momenta may be. The amplitude goes smoothly over the edge.
+const EDGE_TOLERANCE: f64 = 1e-9;
+
 /// A physical point.
 #[derive(Debug, Clone, PartialEq)]
 pub struct Event {
@@ -150,8 +156,9 @@ impl Event {
         let antitop = Rational::from(&b * &d) / &s - 1u32;
         let mixed = (Rational::from(&a * &d) + Rational::from(&b * &c)) / (s.clone() * 2u32) - tt / 2u32;
         let angle = Rational::from(&top * &antitop) - Rational::from(&mixed * &mixed);
-        if top <= 0 || antitop <= 0 || angle <= 0 {
-            return bad("no real momenta have these invariants, or the event lies in a plane");
+        let least = -EDGE_TOLERANCE * s.to_f64();
+        if top.to_f64() < least || antitop.to_f64() < least || angle.to_f64() < least * s.to_f64() {
+            return bad("no real momenta have these invariants");
         }
         // (t + H)^2 and (tbar + H)^2; the recoiling quark has 2 (p1 + p2).p = b + d or a + c.
         for (name, recoil) in [("top quark", Rational::from(&b + &d)), ("antitop quark", Rational::from(&a + &c))] {
@@ -310,6 +317,26 @@ mod tests {
         ] {
             assert!(same(&plain.placed(placement), &event(&momenta).unwrap().invariants), "{placement:?}");
         }
+    }
+
+    #[test]
+    fn events_in_a_plane_are_accepted_on_both_sides_of_rounding() {
+        // Higgs at rest and top pairs in several directions, with what a file of ten digits leaves of the momenta.
+        let (root, top, higgs) = (640.0f64, 173.3f64, 125.0f64);
+        let e = (root - higgs) / 2.0;
+        let p = (e * e - top * top).sqrt();
+        let ten = |x: f64| (x * 1e7).round() / 1e7;
+        for cos in [0.0, 0.1, 0.3, 0.5, -0.7, 0.95, 1.0f64] {
+            let (x, z) = (p * (1.0 - cos * cos).sqrt(), p * cos);
+            for round in [|x: f64| x, ten] {
+                let (x, z) = (round(x), round(z));
+                let momenta = [[320.0, 0.0, 0.0, 320.0], [320.0, 0.0, 0.0, -320.0], [e, x, 0.0, z], [e, -x, 0.0, -z], [higgs, 0.0, 0.0, 0.0]];
+                assert!(event(&momenta).is_ok(), "{cos}: {:?}", event(&momenta));
+            }
+        }
+        // Clearly beyond the edge.
+        let beyond = ["12", "-147/50", "-19/5", "-399/100", "-1/100"].map(|x| x.parse().unwrap());
+        assert!(matches!(Event::new(beyond, 1.into()), Err(Error::Kinematics(_))));
     }
 
     #[test]
