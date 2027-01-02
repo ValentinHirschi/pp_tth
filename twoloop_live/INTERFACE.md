@@ -101,7 +101,8 @@ Denominators of the equations and of the reductions vanish on surfaces inside th
 
 - A zero of the equations at the event (`Transport::carry`): the way runs past the event by 1/20 of its length, 1/200 if that fails, and the integrals are read inside of it. It costs the same as any way. `TransportReport::close_poles` says so; such a way is tested at its end only and not `guarded`.
 - A zero in the coefficients, or so close to the event that no digits are left (module `zeros`): the chart is calculated at five neighbours on one straight line through the event, seven if they are not good enough, and every order in eps of every line is interpolated. One transport leads to the line and a short one along it. `Evaluation::around` has the number of neighbours, the step, the reason, and the change with another choice of neighbours, which is part of the errors.
-- If two choices of neighbours do not fit together (1e-4 of the chart), nor in a second direction, the event lies on a true singularity and the call is refused. `Error::is_at_a_zero` tells the first kind of refusal from all others.
+- Where pivots of the recorded elimination vanish but the basis is a basis, the program makes an elimination for this event. If that is more than three times as long as the usual one, the chart comes from neighbours as well.
+- If two choices of neighbours do not fit together (1e-4 of the chart), nor in a second direction, the event lies on a true singularity and the chart is refused. A way that meets a threshold is refused before that: events exactly on a threshold have no answer. `Error::is_at_a_zero` tells the first kind of refusal from all others.
 
 `evaluate_once` and `evaluate` do this; `Chart::evaluate` for a single chart does only the first.
 

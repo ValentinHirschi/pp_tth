@@ -30,6 +30,8 @@ pub enum Fault {
     /// An integral outside the basis stays although the numbers are exact: a coefficient of the
     /// equations vanishes at the event.
     Unfinished,
+    /// The elimination made for this event is so much longer than the usual one.
+    Long,
     /// Too many digits are lost, also with the widest numbers.
     Accuracy(String),
     /// The record is damaged or does not fit to the numerators.
@@ -51,6 +53,7 @@ impl std::fmt::Display for Fault {
             Self::Stopped => write!(f, "stopped"),
             Self::Pivot(r) => write!(f, "the pivot of row {r} vanishes at this event"),
             Self::Unfinished => write!(f, "a word does not end on the basis integrals"),
+            Self::Long => write!(f, "pivots vanish at this event, and an elimination made for it is too long"),
             Self::Accuracy(x) | Self::Data(x) => write!(f, "{x}"),
         }
     }
@@ -646,6 +649,8 @@ struct Sweep<'a> {
     /// Columns of every word.
     words: &'a [Vec<u32>],
     record: bool,
+    /// More products than this end it with [`Fault::Long`].
+    most: u64,
 }
 
 /// A word, which is reduced in step with the rows: as soon as a row is finished, its integral
@@ -698,6 +703,9 @@ impl Sweep<'_> {
         for r in 0..rows {
             if r % 1024 == 0 && stop() {
                 return Err(Fault::Stopped);
+            }
+            if work.products > self.most {
+                return Err(Fault::Long);
             }
             let mark = r as u32 + 1;
             let mut locals = 0u32;
@@ -881,12 +889,13 @@ impl Record {
     /// Leaves out the dependent equations of the list and notes the zeros, modulo a prime at a
     /// general event.
     pub fn make(equations: Equations, higgs: &Rational) -> Res<(Self, Work)> {
-        Self::make_at(equations, &Point { invariants: &generic(), higgs })
+        Self::make_at(equations, &Point { invariants: &generic(), higgs }, u64::MAX, &|| false)
     }
 
-    /// The same at a given event, where a pivot of the general record may vanish.
-    fn make_at(equations: Equations, point: &Point) -> Res<(Self, Work)> {
-        let (l, _, found) = Self::recorded(&equations, point)?;
+    /// The same at a given event, where a pivot of the general record may vanish. With more products than `most` it is
+    /// given up; the first elimination, in the order of the list and with the dependent equations, may have twice as many.
+    fn make_at(equations: Equations, point: &Point, most: u64, stop: Stop) -> Res<(Self, Work)> {
+        let (l, _, found) = Self::recorded(&equations, point, most.saturating_mul(2), stop)?;
         // The same elimination with the rows in the order of the integrals that they give, so
         // that the words can go along and rows can be forgotten.
         let mut order: Vec<(u32, u32)> = vec![];
@@ -896,7 +905,7 @@ impl Record {
         let mut sorted = equations.clone();
         sorted.rows = order.iter().map(|x| equations.rows[x.1 as usize]).collect();
         sorted.pivots = order.iter().map(|x| unpack(l.keys[x.0 as usize])).collect();
-        let (_, work, found) = Self::recorded(&sorted, point)?;
+        let (_, work, found) = Self::recorded(&sorted, point, most, stop)?;
         if !found.dependent.is_empty() {
             return Err("the sorted equations are not independent".into());
         }
@@ -905,12 +914,12 @@ impl Record {
         Ok((record, work))
     }
 
-    fn recorded(equations: &Equations, point: &Point) -> Res<(Layout, Work, Found)> {
+    fn recorded(equations: &Equations, point: &Point, most: u64, stop: Stop) -> Res<(Layout, Work, Found)> {
         let ops = operators(equations, point)?;
         let l = layout(equations, &ops);
         let mut n = numbers::<First>(equations, &ops, &l, &[], &test_eps());
-        let sweep = Sweep { layout: &l, zeros: &[], last: &[], words: &[], record: true };
-        let (work, found) = sweep.run(&mut [Box::new(&mut n)], &|| false)?;
+        let sweep = Sweep { layout: &l, zeros: &[], last: &[], words: &[], record: true, most };
+        let (work, found) = sweep.run(&mut [Box::new(&mut n)], stop)?;
         Ok((l, work, found))
     }
 
@@ -932,7 +941,7 @@ impl Record {
         let ops = operators(&self.equations, &point)?;
         let l = layout(&self.equations, &ops);
         let mut n = numbers::<First>(&self.equations, &ops, &l, &[], &test_eps());
-        let sweep = Sweep { layout: &l, zeros: &self.zeros, last: &self.last, words: &[], record: false };
+        let sweep = Sweep { layout: &l, zeros: &self.zeros, last: &self.last, words: &[], record: false, most: u64::MAX };
         let (_, found) = sweep.run(&mut [Box::new(&mut n)], &|| false)?;
         let allowed: Vec<bool> = found.pivots.iter().map(|p| *p != NONE).collect();
         let factors: Vec<u64> = table::<First>(&ops, &l, &test_eps()).iter().map(|x| x.residue(0) % PRIME).collect();
@@ -960,17 +969,19 @@ impl Record {
         let mut e = self.equations.clone();
         e.rows = order.iter().map(|x| self.equations.rows[x.0 as usize]).collect();
         e.pivots = order.iter().map(|x| names[x.1 as usize]).collect();
-        let (mut new, work) = Self::make_at(e, &point)?;
+        let (mut new, work) = Self::make_at(e, &point, u64::MAX, &|| false)?;
         new.spare.extend(&self.spare);
         (new.doubles, new.bits) = (self.doubles, self.bits);
         Ok((new, work))
     }
 
-    /// The record for an event at which this one divides by zero.
-    fn special(&self, point: &Point) -> Res<Self> {
+    /// The record for an event at which this one divides by zero. At events with a symmetry many pivots vanish, and some
+    /// of these records fill up: then another way to the chart is cheaper ([`crate::zeros`]).
+    fn special(&self, point: &Point, stop: Stop) -> Res<Self> {
+        let usual = self.reduce::<First, First>(&Point { invariants: &generic(), higgs: point.higgs }, &[], &[&test_eps()], false, stop)?.2.products;
         let mut all = self.equations.clone();
         all.rows.extend(&self.spare);
-        Ok(Self::make_at(all, point)?.0)
+        Ok(Self::make_at(all, point, LONG * usual, stop)?.0)
     }
 
     /// Exact test modulo a prime: `words`, the numerators at the event `point`, end on the
@@ -1011,7 +1022,7 @@ impl Record {
         let columns = word_columns(&l, &self.equations.sectors, words)?;
         let mut all: Vec<Numbers<T>> = groups.iter().map(|e| numbers(&self.equations, &ops, &l, words, e)).collect();
         let mut second = guard.then(|| numbers::<G>(&self.equations, &ops, &l, words, groups[0]));
-        let sweep = Sweep { layout: &l, zeros: &self.zeros, last: &self.last, words: &columns, record: false };
+        let sweep = Sweep { layout: &l, zeros: &self.zeros, last: &self.last, words: &columns, record: false, most: u64::MAX };
         let mut sheets: Vec<Box<dyn Sheet + '_>> = vec![];
         sheets.extend(all.iter_mut().map(|s| Box::new(s) as Box<dyn Sheet>));
         sheets.extend(second.iter_mut().map(|s| Box::new(s) as Box<dyn Sheet>));
@@ -1095,7 +1106,7 @@ impl Record {
                     Ok(z) => zero = Some(z),
                     Err(Fault::Stopped) => return Err(Fault::Stopped),
                     Err(_) => {
-                        let own = self.special(point)?;
+                        let own = self.special(point, stop)?;
                         zero = Some(own.vanishing(point, &words)?);
                         special = Some(own);
                         continue;
@@ -1157,6 +1168,8 @@ impl Record {
 /// The estimated errors are larger than the differences they are made of by this factor; with
 /// four doubles by 64 times more. Measured over all charts at two events.
 const SAFETY: f64 = 256.0;
+/// So many times the usual products may a record for one event have. Five neighbours cost five times as much as a chart.
+const LONG: u64 = 3;
 /// The shorter numbers must be this good, relative to the largest coefficient.
 const GUARD_LOSS: f64 = 1e-3;
 
