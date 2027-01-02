@@ -59,6 +59,7 @@ impl TwoLoop for Trunk {
             second_start: Some(second_start),
             unguarded: false,
             accuracy: (r.precision * 0.1).min(Options::default().accuracy),
+            ..Options::default()
         };
         let context = RunContext { cancellation: CancellationToken::from_flag(monitor.flag().clone()), ..RunContext::default() };
         let evaluations = calculator::evaluate(&charts, &event, &options, &context).map_err(refused)?;
