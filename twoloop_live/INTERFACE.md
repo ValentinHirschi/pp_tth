@@ -6,7 +6,7 @@ Every contribution goes the same way: **event → charts → coefficients → in
 |---|---|---|
 | event | `Event { invariants: [Rational; 5], top_mass }`, `Event::from_momenta`, `Placement` | `kinematics.rs` |
 | chart | `Chart::load(folder)`, `chart.evaluate(&event, &options, &context) -> Evaluation`, `Description` (= `chart.json`) | `chart.rs` |
-| coefficients | trait `CoefficientSource`, result `Coefficients`; `Recorded` is the one that exists | `coefficients.rs` |
+| coefficients | trait `CoefficientSource`, result `Coefficients`; `Replayed` is the fast one for all charts, `Recorded` the generic one | `coefficients.rs`, `replayed.rs` (`replay.rs`, `wide.rs`) |
 | node | `NodeValues`: the integrals of one chart at a stored event | `integrals.rs` |
 | transport | `Transport::carry(&node, &target, &eps, digits, threads, &context) -> Integrals` | `integrals.rs` |
 | Laurent series | `Fit::new(eps, highest, bits)`, `eps^-4 … eps^0` from 16 values of eps | `laurent.rs` |
@@ -30,9 +30,15 @@ Every contribution goes the same way: **event → charts → coefficients → in
 ## A chart folder
 `chart.json` (names, masters, eps, lines, digests), `transport.record.gz`, `reduction.record.gz`, `numerator-*.bin.gz`, `node-EVENT.json.gz`. Every file but `chart.json` is compared with its BLAKE3 digest when it is read. A node of the grid is one event name that all charts have.
 
+## Coefficients by replay
+`Replayed::new(numerators, packed, placement, masters)` takes one file a family and channel: the chosen equations in their order and where a number is exactly zero, 0.5 MB packed on average; no pattern of the elimination, which is found again on the way. The same file serves all crossings: `placement` is the exchange of momenta from the chart to the crossing that was recorded, and is **not** the placement of the transport. `m_H/m_t` enters only through the event, but the zeros were found at 125/173.3.
+
+Numbers are sums of 3 doubles, eight values of eps side by side (AVX-512, AVX2 or plain, same results). Beside them runs a replay with one double less for the group with the smallest eps; the difference is the measured loss and gives the errors. If they miss the goal written in the file (good bits relative to the largest coefficient of a numerator, for six digits of every line), exact numbers modulo a prime tell which coefficients vanish and whether a pivot does; then another record is made, or 4 and 5 doubles are used, and after that the call refuses. `at_with_report` says what was needed.
+
 ## Poles close to the way
 RustFlow does not know the zeros of the denominators of a recorded system. `TransportReport::close_poles` says `NotTested`. Without a test the call **refuses**. The test that exists here is `Options::second_start`: the same point from another node; the call refuses if the two results differ by more than three times their errors. `TransportReport::guarded` becomes true as soon as RustFlow itself tests poles *and* growth of errors; then no second node is needed. `Options::unguarded` is for tests of the program only.
 
 ## Changes
 - 0: first version.
 - 0, same day, after a review: fit tested with orders 9 and 10 (values of eps in pairs: 9 tests odd orders only); `LineName` has `kind`, `heavy_loops`, `light_loops`; sums keep them apart; refusal without a guard; `Coefficients::relative_errors`, rounding counted before terms cancel; `Options::accuracy`.
+- 0, 2 January: `Replayed`, a second `CoefficientSource`. Nothing else changed.

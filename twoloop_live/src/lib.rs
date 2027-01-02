@@ -17,7 +17,10 @@ pub mod kinematics;
 pub mod laurent;
 pub mod numerators;
 pub mod record;
+pub mod replay;
+pub mod replayed;
 pub mod sum;
+mod wide;
 
 pub use chart::{Channel, Chart, Evaluation, Line, LineName, Options};
 pub use error::{Error, Result};
