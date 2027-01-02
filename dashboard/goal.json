@@ -1,0 +1,60 @@
+{
+ "schema": "pp-tth-goal-v1",
+ "updated_utc": "2027-01-02T06:17:00Z",
+ "first": "At any point the library gives the Born and one-loop amplitudes, all {gg} poles of two loops and parts of the two-loop finite part in seconds; the COMPLETE two-loop part is not in a release yet, and results are published for five points only.",
+ "goal": "The goal is the complete two-loop matrix elements at any point, with one call, and a few stored points to start from. Cross sections are not a goal. In the library already, for any point: the two-loop poles for {gg}, the part with two light-quark loops for both channels and the part with one for {qq}. The new programs are on the branch two-loop-any-point and are not released.",
+ "speed_note": "Carrying the integrals is now the largest step, about two thirds. Spread evenly over 8 cores the forecast would be about 25 minutes.",
+ "bars": [
+  {
+   "name": "Whole sums calculated by the library",
+   "done": 1,
+   "total": 3,
+   "unit": "sums",
+   "note": "{qq} at 600 GeV is there: 77 systems of integrals, 12 of 12 poles as predicted, finite part equal to the stored one. It took two calls, because a too strict error refused two systems at first, was added up outside the program, and had one start and no path guard. {gg} at 600 GeV and a new point are being calculated."
+  },
+  {
+   "name": "Path guard",
+   "done": 54,
+   "total": 177,
+   "unit": "systems with all singular surfaces known",
+   "note": "The guard refuses a path that passes a singular surface on the wrong side. On the small systems tested it found every harmful point. Large systems are missing, and the library does not use it yet."
+  },
+  {
+   "name": "Above 693 GeV",
+   "done": 0,
+   "total": 2,
+   "unit": "channels calculated in full by the library",
+   "note": "Tested on small systems only, with good agreement. See the correction below."
+  },
+  {
+   "name": "Start points packed for download",
+   "done": 4,
+   "total": 4,
+   "unit": "points ready",
+   "note": "Complete with all integrals, but not published: nothing can be downloaded yet."
+  },
+  {
+   "name": "Guide",
+   "done": 0,
+   "total": 1,
+   "unit": "guide for the complete call",
+   "note": "Pages for the new call exist only on the branch. The released parts have a guide."
+  }
+ ],
+ "correction": {
+  "title": "Correction: 693 GeV is not the limit",
+  "text": [
+   "This page (2 January, 02:28 UTC) and post 451 said that points above 693 GeV need new start values. That was wrong.",
+   "What counts is not the collision energy but the mass of a top quark and the Higgs boson together, or of the antitop and the Higgs: the limit is three top masses, 520 GeV. 693 GeV, four top masses, is only the lowest collision energy at which a point can reach it. Below the limit no new start values are needed as far as we can count: none of 860 paths from the 600 GeV point to 300 random points up to 1,566 GeV crosses it (counted, not calculated).",
+   "Tested above 693 GeV: 20 small systems of integrals at 800 and 874 GeV, each from two starts, agree, and four groups of integrals agree with values calculated directly at 874 GeV. No whole channel and no poles have been calculated there by this way yet. Beyond the limit itself two groups agree with direct values; this is still being tested."
+  ]
+ },
+ "unknown": [
+  "The five results are provisional: no independent method has calculated their finite parts again in full, and most integrals were calculated once.",
+  "All five start from one set of start values at 500 GeV; a mistake there would be in all of them.",
+  "The errors are estimates, not strict bounds.",
+  "Of three blind tests of the {gg} diagrams with one light-quark loop, the first FAILED, the second was INCOMPLETE and the third, at point 1, agreed.",
+  "At one point of arXiv:2402.03301 three quark numbers differ from ours by 3.6, 3.3 and 3.1 quoted errors. For the 3.3 we have an exact formula; for the others we take the quoted errors as too small, but have not shown it.",
+  "A sixth point, at 693 GeV, is calculated and held back as a blind test."
+ ]
+}

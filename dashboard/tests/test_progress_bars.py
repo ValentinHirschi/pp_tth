@@ -68,17 +68,126 @@ class Progress(unittest.TestCase):
         self.assertEqual((build.ROOT / "index.html").read_text(encoding="utf-8"), self.html)
 
     def test_block_comes_first_and_old_text_is_folded(self):
-        places = [self.html.index(x) for x in ("<h1>", '<section id="progress">', '<section id="results">',
+        places = [self.html.index(x) for x in ("<h1>", '<p class="first">', '<section id="speed">', '<section id="goal">', 'id="correction"', '<section id="today">', '<section id="five">', 'id="record"', '<section id="progress">', '<section id="results">',
                                                '<aside>', '<section id="works">', '<section id="underway">')]
         self.assertEqual(places, sorted(places))
-        self.assertNotIn("<p", self.html.split("<h1>")[1].split('<section id="progress">')[0])
+        # One sentence between the heading and the first table.
+        top = self.html.split("<h1>")[1].split('<section id="speed">')[0]
+        self.assertEqual(top.count("<p"), 1)
+        for text in ("at any point", "in seconds", "the COMPLETE two-loop part is not in a release yet"):
+            self.assertIn(text.lower(), top.lower())
         folds = Folds()
         folds.feed(self.html)
         self.assertEqual((folds.depth, folds.opened), (0, 0))
         for name in ("works", "underway", "gg", "blind-verdict", "start-errors", "log"):
             self.assertTrue(folds.hidden[name], name)
-        for name in ("progress", "results", "details"):
+        # Since 2 January all of the earlier page stands in one closed record.
+        for name in ("progress", "results", "details", "finished"):
+            self.assertTrue(folds.hidden[name], name)
+        for name in ("speed", "goal", "correction", "today", "five"):
             self.assertFalse(folds.hidden[name], name)
+
+    def front(self):
+        return self.html.split("<main>")[1].split('id="record"')[0]
+
+    def changed(self, **new):
+        """The page with one of its data files changed."""
+        data, perf = build.read_inputs()
+        return build.render(data, new.pop("perf", perf), **new)
+
+    def test_first_table_follows_the_measurements(self):
+        perf = build.read_inputs()[1]
+        table = self.front().split('<table class="today">')[1].split("</table>")[0]
+        lines = table.split("<tbody>")[1].split("</tr>")[:-1]
+        self.assertEqual(len(lines), 9)
+        for entry, rows, line in zip(perf["today"]["rows"], build.today_rows(perf), lines):
+            self.assertIn(build.time_span([r["cpu_s"]["median"] for r in rows]), line)
+            self.assertIn(">yes<", line)
+        self.assertIn("1.6 s", lines[2])
+        for part in (">no<", "about 37 h", "133,000 s, forecast", "new programs 3.1 h, forecast", "95 min, 40 cores", "only five"):
+            self.assertIn(part, lines[8])
+        faster = deepcopy(perf)
+        row = next(r for r in faster["rows"] if (r["id"], r["channel"], r["setting"], r["call"]) == ("one_loop", "gg", "default", "loaded library"))
+        row["cpu_s"] = dict(median=.5, p95=.6, max=.7)
+        self.assertIn("0.50 s", self.changed(perf=faster).split('<table class="today">')[1].split("</tr>")[3])
+
+    def test_before_and_now(self):
+        perf = build.read_inputs()[1]
+        whole = perf["today"]["complete"]
+        self.assertEqual([p["cpu_s"] for p in whole["parts"]], [53400, 33600, 30200, 15800])
+        self.assertEqual([p["now"]["cpu_s"] for p in whole["parts"]], [20, 2700, 7750, 700])
+        part = self.front().split('<section id="speed">')[1].split("</section>")[0]
+        rows = part.split('<table class="speed">')[1].split("<tbody>")[1].split("</tr>")[:-1]
+        self.assertEqual(len(rows), 5)
+        for p, row in zip(whole["parts"], rows):
+            for text in (f'{p["cpu_s"]:,} s', f'{p["now"]["cpu_s"]:,} s', build.words(p["kind"]), build.words(p["now"]["kind"]), build.words(p["now"]["how"])):
+                self.assertIn(text, row)
+        for text in ("133,000 s, 37 h", "about 11,200 s, 3.1 h", '<small class="not">forecast</small>'):
+            self.assertIn(text, rows[4])
+        self.assertIn("FORECAST: no complete point has been calculated this way yet", part)
+        self.assertIn("7,453 CPU seconds, 34 minutes on 7 shared cores", part)
+        for change, message in ((lambda w: w["parts"][0].update(cpu_s=53401), "do not give the total"),
+                                (lambda w: w["parts"][1]["now"].update(cpu_s=2000), "do not give the new total"),
+                                (lambda w: w["now"].update(kind="measured"), "is a forecast")):
+            wrong = deepcopy(perf)
+            change(wrong["today"]["complete"])
+            with self.assertRaisesRegex(ValueError, message):
+                self.changed(perf=wrong)
+
+    def test_correction_on_693_GeV(self):
+        fix = self.front().split('id="correction"')[1].split("</section>")[0]
+        for text in ("693 GeV is not the limit", "That was wrong.", "520 GeV", "20 small systems", "No whole channel and no poles"):
+            self.assertIn(text, fix)
+        self.assertNotIn("groups of integrals with a way around", self.front())
+
+    def test_five_results_come_from_the_results_folder(self):
+        five = build.read_five()
+        table = self.front().split('<table class="five">')[1].split("</table>")[0]
+        rows = table.split("<tbody>")[1].split("</tr>")[:-1]
+        self.assertEqual(len(rows), 5)
+        for p, row in zip(five["points"], rows):
+            for channel in ("gg", "qqbar"):
+                shown = [float(x.replace("−", "-")) for x in re.findall(r"<td>(−?\d+\.\d+) <small>", row)][channel == "qqbar"]
+                self.assertAlmostEqual(shown, float(p[channel]["averaged"]["F"]["value"]) * 1e8, delta=float(p[channel]["averaged"]["F"]["error"]) * 1e8)
+        self.assertIn(build.RESULTS, self.front())
+        self.assertIn("provisional", self.front())
+        for text in ("held back as a blind test", "FAILED", "INCOMPLETE", "not strict bounds"):
+            self.assertIn(text, self.front())
+        more = deepcopy(five)
+        more["points"].append(dict(more["points"][0], point=6, sqrt_s_GeV_nominal=693))
+        with self.assertRaisesRegex(ValueError, "five results"):
+            self.changed(five=more)
+
+    def test_results_folder_is_consistent(self):
+        from decimal import Decimal
+        folder = build.ROOT.parent / "results" / "two-loop-500-600"
+        rows = {tuple(line.split("\t")[i] for i in (0, 3, 4, 5)): line.split("\t")[6:] for line in (folder / "results.tsv").read_text().splitlines()[1:]}
+        self.assertEqual(len(rows), 80)
+        for p in build.read_five()["points"]:
+            for channel, average in (("gg", 256), ("qqbar", 36)):
+                for name, n in (("summed", 1), ("averaged", average)):
+                    v = {q: Decimal(p[channel][name][q]["value"]) for q in ("F0", "F1", "F2", "F")}
+                    e = {q: Decimal(p[channel][name][q]["error"]) for q in v}
+                    self.assertLess(abs(v["F0"] + 5 * v["F1"] + 25 * v["F2"] - v["F"]), e["F"] / 10)
+                    self.assertLess(abs(v["F"] * n - Decimal(p[channel]["summed"]["F"]["value"])), e["F"] * n / 10)
+                    for q in v:
+                        self.assertEqual(rows[str(p["point"]), channel, "1" if n == 1 else f"1/{n}", q], [p[channel][name][q]["value"], p[channel][name][q]["error"]])
+        library = json.loads((folder / "library.json").read_text())
+        self.assertEqual(len(library["comparison_with_results_json"]), 15)
+        self.assertTrue(all(c["within_errors"] for c in library["comparison_with_results_json"]))
+
+    def test_goal_bars_and_their_checks(self):
+        goal = build.read_goal()
+        part = self.front().split('<section id="goal">')[1]
+        self.assertEqual(part.count('role="progressbar"'), len(goal["bars"]))
+        self.assertIn("37 → 3.1 CPU hours", part)
+        self.assertIn("Cross sections are not a goal", part)
+        for change in (lambda g: g["bars"][0].update(done=4), lambda g: g["unknown"].append("Seventh."), lambda g: g.update(goal="This is proven."),
+                       lambda g: g.update(updated_utc="2099-01-01T00:00:00Z")):
+            wrong = deepcopy(goal)
+            change(wrong)
+            with self.assertRaises(ValueError):
+                self.changed(goal=wrong)
 
     def test_bars_say_the_same_in_numbers_and_to_readers(self):
         bars = [i for i in self.page["items"] if "steps" not in i and (i["state"] != "done" or {"fold", "note"} & set(i))]
