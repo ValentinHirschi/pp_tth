@@ -55,7 +55,7 @@ impl TwoLoop for Trunk {
         if !wanted.is_empty() {
             let (found, settings) = self.whole(channel, &wanted, &event, r, monitor)?;
             parts = found.parts(form, mu).map_err(refused)?;
-            report = Some(said(&found, r.threads, &settings));
+            report = Some(said(&found, live::threads(r.threads).0, &settings));
         }
         let mass = Rational::from(TOP) / &p.mt;
         let scale = nearest(&Rational::from(&mass * &mass));
@@ -77,8 +77,10 @@ impl Trunk {
         }
         let save = save.clone().map_or_else(place_of_parts, Ok)?;
         let data = twoloop_data::place::directory(data.as_deref()).map_err(|e| Error::MissingData(e.to_string()))?;
+        // Without a key one thread, and a line that says so.
+        let (threads, line) = live::threads(r.threads);
         let options = Options {
-            threads: r.threads,
+            threads,
             start: start.clone(),
             second_start: second_start.then(|| if start.is_some() { grid::NEAREST } else { grid::NEXT_NEAREST }.to_owned()),
             unguarded: *unguarded,
@@ -99,9 +101,7 @@ impl Trunk {
         if !data.join("charts").is_dir() {
             return Err(missing("no data".into()));
         }
-        if !live::licensed() {
-            return Err(Error::Licence(format!("no valid licence of Symbolica was found. {}", crate::licence::status().summary)));
-        }
+        if let Some(line) = line { monitor.say(line); }
         let mut library = Library::open(&data, &save.join("records")).map_err(|e| missing(e.to_string()))?;
         // For families whose error is too large with one set.
         let fuller = (!all_sets && *second_set == SecondSet::Auto).then(|| library.clone());
@@ -169,6 +169,7 @@ fn said(x: &Whole, threads: usize, save: &str) -> Report {
         ways_saved,
         charts: x.evaluations.iter().filter(|e| !e.chart.ends_with("-factors")).count(),
         repeated: x.again.iter().map(|a| a.chart.clone()).collect::<BTreeSet<_>>().into_iter().collect(),
+        from_neighbours: x.evaluations.iter().filter_map(|e| e.around.as_ref().map(|a| format!("{}: {} points, difference {:.0e} of the chart", e.chart, a.neighbours, a.difference))).collect(),
         data: x.data.as_ref().map_or_else(String::new, |d| format!("{}; digest {}", d.statement, d.sha256.as_deref().unwrap_or("none"))),
         program: live::version::program().commit.map_or_else(String::new, |c| format!("{c}{}", if live::version::program().changed { ", changed" } else { "" })),
         save: save.into(),

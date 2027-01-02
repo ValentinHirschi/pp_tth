@@ -145,6 +145,18 @@ def test_parameters():
     assert pp_tth.Calculator(p).parameters == p and "n_light=4" in repr(pp_tth.Calculator(p))
 
 
+def test_an_event_in_one_plane_is_refused_with_a_sentence():
+    energy, higgs = 693.2, 125.0
+    top = (energy - higgs) / 2
+    x = (top**2 - 173.3**2) ** 0.5
+    rest = [[energy / 2, 0, 0, energy / 2], [energy / 2, 0, 0, -energy / 2], [top, 0.8 * x, 0, 0.6 * x], [top, -0.8 * x, 0, -0.6 * x], [higgs, 0, 0, 0]]
+    calc = pp_tth.Calculator()
+    assert calc.evaluate(rest, channel="qq~", terms="|tree|^2")["|tree|^2"][0, 0] > 0
+    for term, text in [("2Re(1loop tree*)", "momenta in one plane"), ("2Re(2loop tree*)", "all momenta lie in one plane.*take one close by")]:
+        with pytest.raises(pp_tth.KinematicsError, match=text):
+            calc.evaluate(rest, channel="qq~", terms=term, scheme="subtracted")
+
+
 def test_licence_status():
     status = pp_tth.licence_status()
     assert status["needed"] is True and "complete two-loop part" in status["summary"]

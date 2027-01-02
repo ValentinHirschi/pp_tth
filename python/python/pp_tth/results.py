@@ -4,7 +4,7 @@
 has such dicts under ``values``, ``errors``, ``met`` and ``zero``, the numbers with all digits as text under ``digits``, under ``failures`` for
 each point None or ``{term: message}``, and under ``two_loop`` for each point None or a dict with what the complete two-loop part says:
 ``start``, ``guarded`` and ``way``, ``not_met``, ``poles_compared``, ``errors_raised_by`` (the factor by which the poles show the errors to be too
-small; it is in all errors), ``repeated``, ``cpu_seconds``, ``elapsed_seconds``, ``peak_gib``, ``threads``, ``charts``, ``ways`` and ``ways_saved``,
+small; it is in all errors), ``repeated``, ``from_neighbours`` (charts interpolated from points close by), ``cpu_seconds``, ``elapsed_seconds``, ``peak_gib``, ``threads``, ``charts``, ``ways`` and ``ways_saved``,
 ``data`` and ``program`` (which ones gave the number), and ``save``, the folder of the finished parts. ``Terms`` is the list of ``pp_tth.terms()``. All have ``to_text``, ``to_json`` and ``to_csv``; the
 last two return the text and write it to a file if a path is given.
 """
@@ -202,6 +202,7 @@ class Evaluation(_Result):
             f"{r['cpu_seconds']:.0f} CPU s, {r['elapsed_seconds']:.0f} s on {r['threads']} threads, {r['peak_gib']:.1f} GiB; "
             f"{r['ways_saved']} of {r['ways']} ways were saved already, all parts are in {r['save']}",
             *([f"{len(r['repeated'])} charts were calculated once more, as their errors were too large"] if r["repeated"] else []),
+            *([f"{len(r['from_neighbours'])} charts were interpolated from points close by, as a denominator of the equations vanishes at this point"] if r["from_neighbours"] else []),
             *(f"not met: {m}" for m in r["not_met"]),
         ]
 

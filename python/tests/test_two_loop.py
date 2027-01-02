@@ -2,7 +2,7 @@
 
 Long, and only on request: the data must be there (``pp_tth data fetch``), and ``PP_TTH_TWO_LOOP_TESTS`` names the cases, separated by
 commas: ``quarks-T2`` and ``quarks-N600`` (about 1,000 CPU seconds each), ``gluons-N600`` (about 3,000), ``new`` (a point that is not stored,
-only the graphs with one closed top loop, about 100) and ``quarks-E640`` (all of the quarks at a point that is not stored, about 1,500).
+only the graphs with one closed top loop, about 100), ``symmetric`` (the same graphs at a point with charts from neighbours, about 300) and ``quarks-E640`` (all of the quarks at a point that is not stored, about 1,500).
 ``PP_TTH_THREADS`` sets the threads. ``PP_TTH_ALL_SETS=1`` takes all values of eps, in twice the time. With ``PP_TTH_SAVE``, a folder, a repeated run takes
 the finished parts.
 """
@@ -125,6 +125,21 @@ def test_a_new_point_with_the_graphs_of_one_top_loop(save):
     full = calc.evaluate(invariants=point, channel="qq~", terms=term, scheme="subtracted", detailed=True)
     print(full.to_text())
     assert not full["two_loop"][0]["guarded"]
+
+
+@case("symmetric")
+def test_a_symmetrical_point_takes_charts_from_its_neighbours(save):
+    # Top and antitop with equal energies, the Higgs boson at right angles to the beams. By powers of N, from the run of the complete
+    # channel with the program twoloop-live on 2 January 2027; summed, with 1/(16 pi^2)^2.
+    point = ["12", "-3", "-4", "-4", "-3"]
+    stored = {-1: -1.628032937851093e-06, 1: 1.3785530410260514e-06}
+    term = f"{WHOLE}[nl^0 nh^1]"
+    calc = pp_tth.Calculator(threads=THREADS, save=save, all_sets=ALL_SETS)
+    out = calc.evaluate(invariants=point, channel="qq~", terms=term, scheme="subtracted", normalization="averaged", detailed=True)
+    print(out.to_text())
+    value, error = out["values"][term][0, -1], out["errors"][term][0, -1]
+    assert abs(value - sum(3.0**n * v for n, v in stored.items()) / 36) < 3 * error + 1e-8 * abs(value)
+    assert out["two_loop"][0]["from_neighbours"] and "interpolated from points close by" in out.to_text()
 
 
 @case("quarks-E640")
