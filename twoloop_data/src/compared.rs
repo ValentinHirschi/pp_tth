@@ -81,7 +81,7 @@ impl Data {
         parts.iter().for_each(|p| all.update(format!("{}  {}\n", p.index_sha256, p.part)));
         let version = Version {
             compared: true,
-            statement: "every data file was compared with the installed index when it was read",
+            statement: "every data file of the installed parts was compared with the index when it was read; stored points have digests of their own, and files of no part stand under not_in_index",
             release: (parts.iter().all(|p| p.official) && !release.version.is_empty()).then(|| release.version.clone()),
             sha256: Some(hex(&all.finalize())),
             parts,
