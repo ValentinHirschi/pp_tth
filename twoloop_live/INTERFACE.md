@@ -10,7 +10,7 @@ Every contribution goes the same way: **event → charts → coefficients → in
 | node | `NodeValues`: the integrals of one chart at a stored event | `integrals.rs` |
 | transport | `Transport::carry(&node, &target, &eps, digits, threads, &context) -> Integrals` | `integrals.rs` |
 | integrals of a chart | trait `IntegralSource`: `nodes`, `transports(&carry) -> Vec<TransportKey>`, `carry(&key, &carry)`, `at(&carry) -> ChartIntegrals` | `integrals.rs` |
-| stored data | `stored::Library::open(data folder, folder for records)`, `library.chart("gg/Md8dda5b17e-FamBeam")`, `names`, `nodes` | `stored.rs`, `rewriting.rs` |
+| stored data | `stored::Library::open(data folder, folder for records)`, `library.chart("gg", "Md8dda5b17e-FamBeam")`, `names`, `nodes` | `stored.rs`, `rewriting.rs` |
 | Laurent series | `Fit::new(eps, highest, bits)`, `eps^-4 … eps^0` from 16 values of eps, 8 for some charts | `laurent.rs` |
 | all charts of an event | `calculator::evaluate(&charts, …)`, `TransportCache`: charts with the same equations, node, placement, eps and digits share one transport, across both channels | `calculator.rs` |
 | order of jobs | `schedule::run(&needs, threads, memory, …)`: longest first under a memory limit; the calculator does not use it yet | `schedule.rs` |
