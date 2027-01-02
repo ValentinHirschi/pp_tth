@@ -13,7 +13,7 @@ use crate::equations::Index;
 use crate::error::{Error, Result};
 use crate::integrals::{Along, Carry, ChartIntegrals, IntegralSource, Integrals, NodeValues, Transport, TransportReport, MISSING};
 use crate::kinematics::{Event, Placement};
-use crate::laurent::{Fit, ORDERS};
+use crate::laurent::{Fits, ORDERS};
 use crate::needs;
 use crate::numerators::Numerator;
 use rug::float::Constant;
@@ -25,14 +25,6 @@ use std::collections::BTreeMap;
 use std::path::{Path, PathBuf};
 use std::sync::Arc;
 use std::time::Instant;
-
-/// Highest powers of eps of the fit that is given and of those that test it. The values of
-/// eps come in pairs of both signs, so even and odd orders do not see each other: one order
-/// less or more tests the one kind only, two orders the other one too. Charts with a closed
-/// top loop have 8 values of eps and not 16; there the given fit goes through all points.
-fn highest(count: usize) -> [i32; 3] {
-    if count < 14 { [3, 2, 1] } else { [8, 9, 10] }
-}
 
 /// The two production channels.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash, Serialize, Deserialize)]
@@ -135,6 +127,14 @@ impl Default for Options {
     }
 }
 
+/// The values of a line at some eps, in the units of the line, and the fits for these eps.
+#[derive(Debug, Clone)]
+pub struct Points {
+    pub fits: Arc<Fits>,
+    pub values: Vec<Complex>,
+    pub errors: Vec<f64>,
+}
+
 /// A Laurent series from `eps^-4` to `eps^0` with estimated errors.
 #[derive(Debug, Clone)]
 pub struct Line {
@@ -149,6 +149,9 @@ pub struct Line {
     pub cut: Vec<f64>,
     /// Largest difference of the results from both start events, by order.
     pub second_start_difference: Option<Vec<f64>>,
+    /// What the series was fitted to. A sum of lines estimates its `cut` from the sum of these,
+    /// see [`crate::sum::sum_by`]. None where nothing was fitted.
+    pub points: Option<Points>,
 }
 
 /// The numbers of a chart at an event.
@@ -179,7 +182,7 @@ pub struct Chart {
     eps: Vec<Rational>,
     coefficients: Box<dyn CoefficientSource>,
     integrals: Box<dyn IntegralSource>,
-    fits: [Fit; 3],
+    fits: Arc<Fits>,
     /// Size of the orders in eps that no fit has over those that the tests leave out.
     missing: f64,
 }
@@ -252,12 +255,7 @@ impl Chart {
     /// of the masters, numerators and values of eps in `description`.
     pub fn from_parts(description: Description, coefficients: Box<dyn CoefficientSource>, integrals: Box<dyn IntegralSource>) -> Result<Self> {
         let eps = description.eps.iter().map(|e| fraction(e)).collect::<Result<Vec<_>>>()?;
-        let highest = highest(eps.len());
-        let fits = [
-            Fit::new(&eps, highest[0], WORKING_BITS)?,
-            Fit::new(&eps, highest[1], WORKING_BITS)?,
-            Fit::new(&eps, highest[2], WORKING_BITS)?,
-        ];
+        let fits = Arc::new(Fits::new(eps.clone(), WORKING_BITS)?);
         if description.lines.iter().flat_map(|l| &l.terms).any(|t| t.0 >= description.numerators.len()) {
             return Err(Error::Data(format!("chart {}: a line asks for a numerator that is not there", description.name)));
         }
@@ -510,18 +508,17 @@ impl Chart {
                         values[lane] += Complex::with_val(WORKING_BITS, &integrals.values[master][lane] * &sum);
                     }
                 }
-                let given = self.fits[0].apply(&values);
-                let tests = self.fits[1..].iter().map(|fit| fit.apply(&values)).collect::<Vec<_>>();
-                let carried = self.fits.iter().map(|fit| fit.errors(&errors)).collect::<Vec<_>>();
-                let cut = (0..ORDERS).map(|k| tests.iter().map(|test| distance(&given[k], &test[k])).fold(0.0, f64::max) * self.missing);
-                let cut = cut.collect::<Vec<_>>();
-                let errors = (0..ORDERS).map(|k| carried.iter().map(|e| e[k]).fold(0.0, f64::max) + cut[k]);
+                let given = self.fits.apply(&values);
+                // One line alone is no complete sum, so its statement stays the careful one.
+                let cut = self.fits.differences(&values).iter().map(|d| d * self.missing).collect::<Vec<_>>();
+                let all = self.fits.errors(&errors).iter().zip(&cut).map(|(carried, cut)| carried + cut).collect();
                 Ok(Line {
                     name: line.name.clone(),
-                    errors: errors.collect(),
+                    errors: all,
                     cut,
                     values: given,
                     second_start_difference: None,
+                    points: Some(Points { fits: self.fits.clone(), values, errors }),
                 })
             })
             .collect()
