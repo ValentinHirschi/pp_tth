@@ -52,7 +52,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             };
             for (x, y) in x.iter().zip(y) {
                 let d = Float::with_val(400, x - y).to_f64().abs();
-                let error = x.to_f64().abs() * (a.relative_errors[n][m] + b.relative_errors[n][m]);
+                let error = a.errors[n][m] + b.errors[n][m];
                 worst = worst.max(d / size);
                 stated = stated.max(error / size);
                 count += 1;

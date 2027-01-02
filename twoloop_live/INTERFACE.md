@@ -26,7 +26,7 @@ Every contribution goes the same way: **event → charts → coefficients → in
 - Invariants `(p1+p2)², (p1−t)², (p1−t̄)², (p2−t)², (p2−t̄)²` over `m_t²`, exact fractions. `m_H/m_t = 125/173.3` is part of every record. `m_t` only sets the scale of the result; `mu = m_t`.
 - `values[master][eps]` everywhere, masters in the order of `chart.json`; coefficients `values[numerator][master][eps]`, `None` = exactly zero.
 - A line is `2/((16π²)² m_t²) Σ coefficient × integral`: bare, Born-projected, summed over spins and colours, not averaged, coefficient of one power of N. A factor `e^{γ eps}` per loop is taken out of the integrals, which carry no other normalisation.
-- Integrals are `WORKING_BITS = 400` long, coefficients good to `COEFFICIENT_BITS = 120` relative to themselves. Errors are estimates and absolute (`f64`).
+- Integrals are `WORKING_BITS = 400` long, recorded coefficients good to `COEFFICIENT_BITS = 120`. `Coefficients::errors` is absolute, one number for all values of eps. Errors are estimates and absolute (`f64`).
 
 ## What a replacement must keep
 1. **Never a number that is known to be rough.** If a goal is missed, return an `Error`.
@@ -78,6 +78,7 @@ RustFlow does not know the zeros of the denominators of a recorded system. `Tran
 - 0, same day: products and insertions (`loops.rs`), parts of other crates (`known.rs`), generators for quark graphs with closed loops, 8 values of eps. With two starts a line is the result with the smaller error.
 - 0, 2 January: `Replayed`, a second `CoefficientSource`. Later `numerators::sums_at`, `Replayed::memory`, `Replayed::with_combinations` and `Replayed::with_sums`.
 - 0, 2 January: errors of the stored integrals are estimated unless `Options::check` asks for the full sum. An event is refused if a top quark and the Higgs boson have a squared mass of 9 m_t² or more (threshold of three top quarks), no longer by its energy; above 693 GeV no transport has been compared yet.
+- 0, 2 January: `Coefficients::relative_errors` is now `Coefficients::errors`, absolute, one for all values of eps: a coefficient that nearly vanishes at one value of eps no longer blows up the error at the others. `twoloop-live` takes `"CHANNEL/*"` for every chart of a folder and lists under `"left_out"` the charts of the channel that a request did not take.
 
 ## Compared so far (2 January 2027)
 - N600, one gluon chart (Md8dda5b17e-FamBeam, 4 lines) and one quark chart (M50201ed2d8-FamBeam, 6 lines): equal to the values of the earlier programs in double precision. Same start event and same method, so this tests the program, not the method.
