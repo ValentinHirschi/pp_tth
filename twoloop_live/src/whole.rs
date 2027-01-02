@@ -6,6 +6,7 @@ use crate::chart::{Channel, Chart, Evaluation, Options};
 use crate::common::parallel;
 use crate::error::{Error, Result};
 use crate::finite::Finite;
+use crate::integrals::TransportReport;
 use crate::kinematics::Event;
 use crate::known::{Known, KnownSum, known};
 use crate::paths::Paths;
@@ -236,12 +237,32 @@ pub fn evaluate(library: &Library, ask: &Ask, event: &Event, options: &Options, 
         let found = all.finite(FLAVOURS)?;
         let goal = found.goal(options.accuracy).0;
         if !(found.error <= goal) {
-            all.not_met.push(format!("the finite remainder of {channel:?} is {:.6e} with an error of {:.1e}, asked for {goal:.1e}", found.value, found.error));
+            all.not_met.push(format!("the finite remainder of {channel:?} is {:.6e} with an error of {:.1e}, asked for {goal:.1e}{}", found.value, found.error, if found.error > 2.0 * found.cut { inherited(&all.evaluations) } else { String::new() }));
         }
     }
     (cost.elapsed_seconds, cost.peak_gib) = (begin.elapsed().as_secs_f64(), used().1);
     all.cost = cost;
     Ok(all)
+}
+
+/// Which charts bring errors that were in the stored values already and grew on the way, and what can help. Empty if
+/// the chart with the largest error has it from elsewhere. The end of the series in eps does not count here.
+fn inherited(evaluations: &[Evaluation]) -> String {
+    let mut all: Vec<(f64, &Evaluation)> = evaluations.iter().map(|e| (sum::cut_and_rest([e]).1, e)).collect();
+    all.sort_by(|a, b| b.0.total_cmp(&a.0));
+    let old = |e: &Evaluation| {
+        let largest = |of: &dyn Fn(&TransportReport) -> f64| e.transports.iter().map(of).fold(0.0, f64::max);
+        largest(&|t| t.inherited_error) > largest(&|t| t.own_error)
+    };
+    let Some((most, _)) = all.first().filter(|x| old(x.1)) else { return String::new() };
+    let named: Vec<&Evaluation> = all.iter().filter(|x| x.0 >= 0.1 * most && old(x.1)).map(|x| x.1).take(4).collect();
+    let starts: BTreeSet<&str> = named.iter().flat_map(|e| &e.transports).filter_map(|t| t.start.split(' ').next()).collect();
+    let list = |x: &mut dyn Iterator<Item = &str>| x.collect::<Vec<_>>().join(", ");
+    format!(
+        "; most of it is inherited from the stored point ({}) and grew on the way, in the charts {}: another stored point can be better, \
+         for example the start \"next nearest\"",
+        list(&mut starts.into_iter()), list(&mut named.iter().map(|e| e.chart.as_str()))
+    )
 }
 
 /// The poles alone, predicted from one loop without any chart: bare or renormalised. `eps^0` is zero
@@ -362,6 +383,41 @@ mod tests {
     fn event() -> Event {
         let invariants = ["12", "-147/50", "-19/5", "-399/100", "-73/25"].map(|x| x.parse().unwrap());
         Event::new(invariants, Rational::from((1733, 10))).unwrap()
+    }
+
+    /// The charts whose errors came with the stored values are named, and only if they are the worst.
+    #[test]
+    fn inherited_errors_are_named() {
+        use crate::chart::{Kind, Line, LineName};
+        let report = |own: f64, old: f64| -> TransportReport {
+            serde_json::from_value(serde_json::json!({
+                "start": "N600 M1 Identity e701", "seconds": 0.0, "cpu_seconds": 0.0, "samples": 1, "cells": 1, "steps": 1, "own_error": own,
+                "inherited_error": old, "close_poles": "", "error_growth": "", "way": "converged", "start_ways": [], "start_guarded": false,
+                "guarded": false, "saved": false
+            })).unwrap()
+        };
+        let chart = |name: &str, error: f64, own: f64, old: f64| Evaluation {
+            chart: name.into(),
+            channel: Channel::Gluons,
+            lines: vec![Line {
+                name: LineName { graph: "D1".into(), kind: Kind::TwoLoopTree, power_of_n: 0, heavy_loops: 0, light_loops: 0, born_order: None },
+                values: vec![rug::Complex::with_val(100, 1); ORDERS],
+                errors: vec![error; ORDERS],
+                cut: vec![], second_start_difference: None, points: None,
+            }],
+            transports: vec![report(own, old)],
+            guarded: false,
+            seconds_numerators: 0.0,
+            seconds_coefficients: 0.0,
+            doubles: 3,
+            seconds_total: 0.0,
+            cpu_seconds: 0.0,
+            around: None,
+        };
+        let (a, b, small) = (chart("A", 1e-3, 1e-30, 1e-16), chart("B", 2e-3, 1e-28, 1e-13), chart("C", 1e-9, 1e-30, 1e-16));
+        let text = inherited(&[a.clone(), b, small]);
+        assert!(text.contains("stored point (N600)") && text.contains("charts B, A:") && text.contains("next nearest"), "{text}");
+        assert!(inherited(&[a, chart("D", 1e-2, 1e-10, 1e-20)]).is_empty());
     }
 
     /// The part with two light loops is known in every form from another crate, by another way.
