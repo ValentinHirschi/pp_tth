@@ -2,7 +2,7 @@
 use crate::error::{Error, Result};
 use crate::install::{self, Release};
 use crate::place;
-use std::path::PathBuf;
+use std::path::{Path, PathBuf};
 
 pub const HELP: &str = "\
 pp_tth data COMMAND: the stored data for two-loop amplitudes at any point
@@ -16,8 +16,9 @@ pp_tth data COMMAND: the stored data for two-loop amplitudes at any point
   --dir FOLDER        default: $PP_TTH_DATA_DIR, else $XDG_DATA_HOME/pp_tth,
                       else ~/.local/share/pp_tth
   --channel gg|qqbar  fetch: only what this channel needs
-  --url ADDRESS       fetch: folder of another copy of the release
-  --release FILE      another list of parts than the one of this version
+  --url ADDRESS       fetch: folder of another copy of the release, on the web or on this machine
+  --release FILE      another list of parts than the one of this version; a folder given with
+                      --url that has a release-list.json brings its own
   --sha256 DIGEST     install: what the file must have
   --deep              verify: also unpack every file
   --json              status, fetch, install: print JSON
@@ -58,6 +59,8 @@ pub fn run(arguments: impl IntoIterator<Item = String>) -> Result<bool> {
         };
         *slot = Some(arguments.next().ok_or_else(|| Error::Input(format!("{a} needs a value")))?);
     }
+    let own = url.as_ref().map(|u: &String| Path::new(u.strip_prefix("file://").unwrap_or(u)).join("release-list.json"));
+    let list = list.or_else(|| own.filter(|f| f.is_file()).map(|f| f.to_string_lossy().into_owned()));
     let release = match list {
         Some(file) => Release::from_json(&std::fs::read_to_string(&file).map_err(|e| Error::Io(format!("{file}: {e}")))?)?,
         None => Release::known()?,

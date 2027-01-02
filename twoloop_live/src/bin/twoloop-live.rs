@@ -241,6 +241,7 @@ fn run() -> Result<Value> {
         memory: request.memory.map_or(Options::default().memory, |m| m << 30),
         log: request.log,
         save: request.save.as_ref().map(Into::into),
+        ..Options::default()
     };
     let begin = std::time::Instant::now();
     let Asked { charts, products, whole, left_out } = asked(&request)?;

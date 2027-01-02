@@ -6,7 +6,7 @@
 //! 3. [`rustflow::collocation::transport`]: the master integrals, carried from a stored
 //!    start event to this one by their differential equations.
 //! 4. [`Fit`]: the Laurent series in eps of the sum of products, from 16 values of eps.
-use crate::calculator::{TransportCache, TransportKey};
+use crate::calculator::{TransportCache, TransportKey, Watching};
 use crate::coefficients::{CoefficientSource, Coefficients, LANES, Recorded};
 use crate::common::{WORKING_BITS, distance, fraction, modulus, parallel, read, thread_seconds};
 use crate::equations::Index;
@@ -123,13 +123,15 @@ pub struct Options {
     /// One line on standard error after every job of [`crate::calculator`]: kind, name, CPU
     /// seconds, elapsed seconds, expected and resident GiB of memory, end in seconds.
     pub log: bool,
-    /// A folder for finished transports: a call that is repeated takes what is there.
+    /// Is told the list of the jobs and every finished one.
+    pub watch: Option<Watching>,
+    /// A folder for finished transports and charts: a call that is repeated takes what is there.
     pub save: Option<std::path::PathBuf>,
 }
 
 impl Default for Options {
     fn default() -> Self {
-        Self { integral_digits: 14, threads: 1, start: None, second_start: None, unguarded: false, check: false, accuracy: 1e-6, memory: 32 << 30, save: None, log: false }
+        Self { integral_digits: 14, threads: 1, start: None, second_start: None, unguarded: false, check: false, accuracy: 1e-6, memory: 32 << 30, save: None, log: false, watch: None }
     }
 }
 
@@ -334,6 +336,19 @@ impl Chart {
         Ok(all)
     }
 
+    /// Everything that decides the numbers of the chart, for [`Saved`](crate::saved::Saved); `None`
+    /// if the digests of its files are not known. To be changed with the formulas of this file.
+    pub(crate) fn key(&self, event: &Event, options: &Options, context: &RunContext, cache: &TransportCache) -> Result<Option<String>> {
+        if self.description.files.is_empty() {
+            return Ok(None);
+        }
+        let description = serde_json::to_vec(&self.description).map_err(|e| Error::Internal(e.to_string()))?;
+        let keys = self.transports(event, options, context, cache)?;
+        // With the choices that can turn a number into a refusal.
+        let choice = (&options.second_start, options.unguarded);
+        Ok(Some(format!("chart 1 {} {:?} {} {choice:?} {keys:?}", blake3::hash(&description).to_hex(), event.invariants, event.top_mass)))
+    }
+
     /// Makes one transport of [`Chart::transports`] and leaves it in `ask.cache`.
     pub fn carry(&self, key: &TransportKey, ask: &Carry) -> Result<()> {
         self.integrals.carry(key, ask)
@@ -369,7 +384,7 @@ impl Chart {
     }
 
     /// Refuses lines with an error above `accuracy` times their largest order.
-    fn judge(&self, found: Evaluation, accuracy: f64) -> Result<Evaluation> {
+    pub(crate) fn judge(&self, found: Evaluation, accuracy: f64) -> Result<Evaluation> {
         let size = |line: &Line| line.values.iter().map(modulus).fold(0.0, f64::max);
         let largest = found.lines.iter().map(size).fold(0.0, f64::max);
         for line in &found.lines {
