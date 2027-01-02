@@ -1,6 +1,7 @@
 //! `twoloop-node SETTINGS.json NODE EVENT.json OUT.json [record]`: the lines of a chart at a
 //! stored event, without a transport, from the same settings as `twoloop-record`. A test of
-//! numerators and equations alone; `transport` can be missing in the settings.
+//! numerators and equations alone; `transport` can be missing in the settings. With
+//! `"replay": {"record": PATH, "placement": ..}` the coefficients come from that file.
 use rug::{Complex, Float, Rational};
 use rustflow::linear_source::{RecordOptions, SystemSource};
 use serde_json::{Value, json};
@@ -10,6 +11,7 @@ use twoloop_live::coefficients::{CoefficientSource, Recorded};
 use twoloop_live::equations::{Family, Index, sector};
 use twoloop_live::laurent::Fit;
 use twoloop_live::numerators::Numerator;
+use twoloop_live::replayed::Replayed;
 use twoloop_live::{Event, RunContext};
 
 type Outcome<T> = Result<T, Box<dyn std::error::Error>>;
@@ -44,6 +46,7 @@ fn main() -> Outcome<()> {
     )?;
     let placement: twoloop_live::Placement = serde_json::from_value(settings["placement"].clone())?;
 
+    let replay = settings.get("replay").filter(|r| !r.is_null());
     let begin = Instant::now();
     let mut system = family.system()?;
     for row in &mut system.system.derivatives.rows {
@@ -68,15 +71,6 @@ fn main() -> Outcome<()> {
         }
         numerators.push(numerator);
     }
-    wanted.sort_unstable();
-    wanted.dedup();
-    let record = SystemSource::record(&system.system, &RecordOptions { words: wanted, ..Default::default() })?;
-    println!(
-        "{}: equations {} given, {} used; {} integrals of the numerators, {} open; {:.1} s",
-        settings["name"], record.report().rows[0], record.report().rows[1], asked.len(), record.report().open.len(),
-        begin.elapsed().as_secs_f64()
-    );
-
     // The integrals at the node.
     let node = settings["nodes"].as_array().ok_or("no nodes")?;
     let node = node.iter().find(|n| n["event"] == arguments[2].as_str()).ok_or("no such node")?;
@@ -104,12 +98,26 @@ fn main() -> Outcome<()> {
         }
     }
 
-    let source = Recorded {
-        numerators,
-        record,
-        unknowns: asked.into_iter().collect(),
-        sectors: family.sectors.clone(),
-        masters: family.masters.clone(),
+    let source: Box<dyn CoefficientSource> = if let Some(replay) = replay {
+        let path = replay["record"].as_str().ok_or("no path")?;
+        let exchange = serde_json::from_value(replay["placement"].clone())?;
+        Box::new(Replayed::new(numerators, &std::fs::read(path)?, exchange, &family.masters)?)
+    } else {
+        wanted.sort_unstable();
+        wanted.dedup();
+        let record = SystemSource::record(&system.system, &RecordOptions { words: wanted, ..Default::default() })?;
+        println!(
+            "{}: equations {} given, {} used; {} integrals of the numerators, {} open; {:.1} s",
+            settings["name"], record.report().rows[0], record.report().rows[1], asked.len(), record.report().open.len(),
+            begin.elapsed().as_secs_f64()
+        );
+        Box::new(Recorded {
+            numerators,
+            record,
+            unknowns: asked.into_iter().collect(),
+            sectors: family.sectors.clone(),
+            masters: family.masters.clone(),
+        })
     };
     let _ = placement;
     let coefficients = source.at(&event, &eps, 1, &RunContext::default()).map_err(|error| {

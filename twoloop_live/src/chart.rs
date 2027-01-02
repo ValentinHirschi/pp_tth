@@ -147,6 +147,11 @@ pub struct Evaluation {
     pub seconds_total: f64,
 }
 
+/// The largest error of a line.
+fn worst(line: &Line) -> f64 {
+    line.errors.iter().fold(0.0, |a: f64, b| a.max(*b))
+}
+
 /// A chart with its records in memory.
 pub struct Chart {
     description: Description,
@@ -302,12 +307,17 @@ impl Chart {
                         )));
                     }
                 }
+                // Both are good: the one with the smaller error. The errors of a stored node grow
+                // along the way, so the nearer node is often the better one.
+                if worst(&other) < worst(line) {
+                    *line = other;
+                }
                 line.second_start_difference = Some(difference);
             }
         }
         for line in &lines {
             let size = line.values.iter().map(modulus).fold(0.0, f64::max);
-            let error = line.errors.iter().fold(0.0, |a: f64, b| a.max(*b));
+            let error = worst(line);
             if !(error <= options.accuracy * size) {
                 return Err(Error::Accuracy(format!(
                     "chart {}, graph {}: error {error:.1e} of a line of size {size:.1e}, asked for {:.0e} of it",
