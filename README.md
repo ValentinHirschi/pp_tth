@@ -19,7 +19,7 @@ Everything that is in the library can be called from Python and from the command
 
 The [five complete results](results/two-loop-500-600/README.md) are provisional: no independent method has recalculated their finite parts in full. The programs that made them are not in this repository.
 
-**Goal:** the complete two-loop matrix elements at any point, with one call, as in [pp_hj](https://github.com/ValentinHirschi/pp_hj) for Higgs plus jet: one workflow for all contributions from the Born up, and a grid of stored points, so that a new point near one of them is fast. Cross sections are not a goal. The call is there; the grid has four stored points, so most new points are far from one and slow.
+**Goal:** the complete two-loop matrix elements at any point, with one call, as in [pp_hj](https://github.com/ValentinHirschi/pp_hj) for Higgs plus jet: one workflow for all contributions from the Born up, and a grid of stored points, so that a new point near one of them is fast. Cross sections are not a goal. The call is there; the grid has five stored points, so most new points are far from one and slow.
 
 ## All terms from one call
 
@@ -50,13 +50,13 @@ It needs data and CPU time: ten minutes to an hour at a stored point, up to some
 
 ```sh
 export SYMBOLICA_LICENSE=<your key>               # for more than one thread; https://symbolica.io/license
-pp_tth data fetch --channel qqbar                 # 94 MB; --channel gg: 615 MB
+pp_tth data fetch --channel qqbar                 # 328 MB; --channel gg: 848 MB; both: 893 MB
 pp_tth data status
 pp_tth eval --channel qq~ --term "2Re(2loop tree*)" --scheme subtracted --normalization averaged \
     --invariants "12 -147/50 -19/5 -399/100 -73/25" --threads 8 --memory 32
 ```
 
-**The data are not published yet.** Until then `fetch` needs a copy of the release: `--url FOLDER`.
+The data are the pre-release [two-loop-data-1](https://github.com/ValentinHirschi/pp_tth/releases/tag/two-loop-data-1). `--url FOLDER` takes them from a copy.
 
 A point that is not stored, at 640 GeV, as a user has it, with momenta:
 
@@ -80,7 +80,7 @@ This is the finite remainder F = F0 + 5 F1 + 25 F2 in the normalisation of [resu
 
 | Point | quarks | gluons |
 | --- | --- | --- |
-| one of the four stored points | 600, with 5 GiB; 12 minutes on 2 threads | 2,600, with 16 GiB; 18 minutes on 4 threads |
+| one of the five stored points | 600, with 5 GiB; 12 minutes on 2 threads | 2,600, with 16 GiB; 18 minutes on 4 threads |
 | the example above, 640 GeV | 1,400, with 9 GiB; 11 minutes on 4 threads | |
 | other points | 1,400 to 3,500 | 11,000 to 20,000, with up to 45 GiB on 17 threads; so far only with the program `twoloop-live` |
 | the same call again, all parts saved | 45 | |

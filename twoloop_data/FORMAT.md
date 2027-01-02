@@ -155,7 +155,7 @@ A part is one tar file, uncompressed because its files are. It starts with `inde
 | `qqbar-factors` | quarks | the same for quarks; `factors-qq-top` holds all products with a closed top loop, which are therefore no charts of `qqbar-top` |
 | `gg-light` | gluons | eleven charts `light-NAME` with a closed light loop: families, masters and ways of the charts `NAME`, other numerators; the other graphs with a light loop are in `factors-gg-light` |
 | `node-T2` | both | the first node, 500 GeV |
-| `node-N600`, `node-M1`, `node-D05` | both | further nodes at 600, 500 and 500 GeV. `T2`, `N600` and `M1` are each enough alone; `D05` lacks 23 of the 817 blocks |
+| `node-N600`, `node-M1`, `node-D05`, `node-Q874` | both | further nodes at 600, 500, 500 and 874 GeV. `T2`, `N600`, `M1` and `Q874` are each enough alone; `D05` lacks 23 of the 817 blocks. Each node part holds `NAME.ways.json` too; the words of a node need those of the nodes that it was carried from (`Q874` from `N600`, `N600` from `T2`) |
 
 Further graphs for a family that is already there come as charts with a name of their own, with their numerators and a copy of the equations; nothing in the older part changes. Two parts may hold the same file with the same content, for example a system that both channels use. The library knows name, size and SHA-256 of every part (`src/release.json`); `version` there is the name of the release, which the answers give if all installed parts are of it.
 
