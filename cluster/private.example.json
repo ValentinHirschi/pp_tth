@@ -1,0 +1,13 @@
+{
+  "ways": {
+    "free":     {"words": ["--account=ACCOUNT", "--partition=QUEUE"], "max_hours": 96},
+    "killable": {"words": ["--account=ACCOUNT", "--partition=QUEUE", "--qos=NAME"]},
+    "paid":     {"words": ["--account=ACCOUNT", "--partition=QUEUE"], "paid": true},
+    "reserved": {"words": ["--account=ACCOUNT", "--nodelist=NODE"]}
+  },
+  "price_core_hour_chf": null,
+  "gb_per_core": null,
+  "limit_chf": null,
+  "count_from": "YYYY-MM-DD",
+  "book": "/PRIVATE/FOLDER/costs.jsonl"
+}
