@@ -147,20 +147,24 @@ pub fn digest(path: &Path) -> Result<(u64, String)> {
     through(&mut file, &mut std::io::sink()).map_err(at(path))
 }
 
-/// Only one process installs at a time. The lock goes with the process.
-fn lock(directory: &Path) -> Result<File> {
+/// Only one process installs at a time. The lock goes with this value or with the process.
+struct Lock(File);
+
+impl Drop for Lock {
+    /// To close the file is not enough: a program that another thread starts at this moment has
+    /// a copy of it until it runs, and would keep the lock that long.
+    fn drop(&mut self) {
+        let _ = self.0.unlock();
+    }
+}
+
+fn lock(directory: &Path) -> Result<Lock> {
     let work = directory.join(WORK);
     std::fs::create_dir_all(&work).map_err(at(&work))?;
     let path = work.join("lock");
     let file = File::create(&path).map_err(at(&path))?;
-    // A program that this one is just starting can hold the lock of a finished installation for a moment.
-    for _ in 0..20 {
-        if file.try_lock().is_ok() {
-            return Ok(file);
-        }
-        std::thread::sleep(std::time::Duration::from_millis(50));
-    }
-    Err(Error::Io(format!("{}: another process installs data there", directory.display())))
+    file.try_lock().map_err(|_| Error::Io(format!("{}: another process installs data there", directory.display())))?;
+    Ok(Lock(file))
 }
 
 /// What [`fetch`] or [`install`] did with a part.
@@ -175,7 +179,7 @@ pub struct Done {
 }
 
 /// Downloads and installs parts that are not there yet. `mirror` replaces the address of
-/// the release; it can be a folder of this machine, whose files stay as they are. `say` gets a line for every step.
+/// the release. `say` gets a line for every step.
 pub fn fetch(directory: &Path, release: &Release, parts: &[&Part], mirror: Option<&str>, say: &dyn Fn(String)) -> Result<Vec<Done>> {
     let _lock = lock(directory)?;
     let here = Index::installed(directory)?;
@@ -190,17 +194,6 @@ pub fn fetch(directory: &Path, release: &Release, parts: &[&Part], mirror: Optio
         let url = mirror.unwrap_or(&release.url);
         if url.is_empty() {
             return Err(Error::Input(format!("the part {} is not published yet; give the address of a copy or install its file", part.name)));
-        }
-        let folder = Path::new(url.strip_prefix("file://").unwrap_or(url));
-        if folder.is_dir() {
-            let file = folder.join(&part.file);
-            say(format!("{}: {} ({:.1} MB)", part.name, file.display(), part.bytes as f64 / 1e6));
-            let (bytes, sha256) = digest(&file)?;
-            if (bytes, &sha256) != (part.bytes, &part.sha256) {
-                return Err(data(format!("{}: {bytes} bytes, SHA-256 {sha256}; expected {} bytes, {}. Nothing was installed", file.display(), part.bytes, part.sha256)));
-            }
-            done.push(unpack(directory, &file, Some(part), say)?);
-            continue;
         }
         let url = format!("{}/{}", url.trim_end_matches('/'), part.file);
         let file = directory.join(WORK).join(format!("{}-{}", &part.sha256[..16], part.file));
@@ -362,11 +355,12 @@ fn staged(directory: &Path, archive: &Path, staging: &Path, part: Option<&Part>,
     }
     let bytes = std::fs::read(staging.join(&index_name)).map_err(at(&place))?;
     write_whole(&place, &bytes)?;
-    // What an older form of this part had and no part has now.
+    // What an older form of this part had and no part has now. An index of integrals stays: the
+    // user's own nodes can name it.
     let kept: BTreeSet<&str> = others.iter().filter(|(o, _)| o.part != index.part).flat_map(|(o, _)| &o.files).chain(&index.files).map(|f| f.path.as_str()).collect();
     for f in others.iter().filter(|(o, _)| o.part == index.part).flat_map(|(o, _)| &o.files) {
         let old = directory.join(&f.path);
-        if !kept.contains(f.path.as_str()) && old.exists() {
+        if !kept.contains(f.path.as_str()) && !f.path.starts_with("slots/") && old.exists() {
             std::fs::remove_file(&old).map_err(at(&old))?;
         }
     }
@@ -521,4 +515,31 @@ pub fn pack(folder: &Path, part: &str, files: &[String], output: &Path) -> Resul
     std::fs::rename(&beside, output).map_err(at(output))?;
     let (bytes, sha256) = digest(output)?;
     Ok(Part { name: part.into(), file: name, bytes, sha256, index_sha256: hex(&Sha256::digest(&text)), channels: vec![], about: String::new() })
+}
+
+#[cfg(all(test, unix))]
+mod tests {
+    use super::*;
+    use std::os::unix::process::CommandExt;
+    use std::time::Duration;
+
+    /// Another thread starts a program: until that runs, it holds copies of all open files, and
+    /// with them the lock. Here this moment lasts a second.
+    #[test]
+    fn the_lock_goes_though_another_thread_starts_a_program() {
+        let folder = std::env::temp_dir().join(format!("twoloop-data-lock-{}", std::process::id()));
+        let held = lock(&folder).unwrap();
+        assert!(lock(&folder).is_err());
+        let other = std::thread::spawn(|| {
+            let mut slow = Command::new("true");
+            // SAFETY: the new process only sleeps before it runs the program.
+            unsafe { slow.pre_exec(|| Ok(std::thread::sleep(Duration::from_secs(1)))) };
+            slow.status().unwrap()
+        });
+        std::thread::sleep(Duration::from_millis(300));
+        drop(held);
+        lock(&folder).unwrap();
+        assert!(other.join().unwrap().success());
+        std::fs::remove_dir_all(&folder).unwrap();
+    }
 }

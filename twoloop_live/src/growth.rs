@@ -31,6 +31,9 @@ pub struct Growth {
     pub near_already: usize,
     pub too_many_hops: usize,
     pub too_few_digits: usize,
+    /// How well systems with the same integral agree at the new event, in words: a test of the
+    /// run that costs nothing. Empty if the data folder has no index of the integrals.
+    pub comparison: String,
 }
 
 /// Whether two results agree within three times their errors, every integral by itself.
@@ -156,7 +159,8 @@ impl Library {
             growth.blocks += 1;
         }
         if growth.blocks > 0 {
-            writer.finish(&path)?;
+            let (_, report) = writer.finish_and_tell(&path)?;
+            growth.comparison = report.map(|r| r.to_string()).unwrap_or_default();
             growth.file = Some(path);
         }
         Ok(growth)

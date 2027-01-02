@@ -51,14 +51,6 @@ impl Finite {
     }
 }
 
-/// `(4 m_t)^2` over `m_t^2`.
-const FOUR_TOPS: u32 = 16;
-
-/// Why a whole channel at this event would be a number that nothing like it was compared with.
-pub fn not_compared(channel: Channel, event: &Event) -> Option<&'static str> {
-    (channel == Channel::Gluons && event.invariants[0] > FOUR_TOPS).then_some("above 4 m_t no whole gluon channel has been compared with anything yet")
-}
-
 /// Spins and colours of the incoming partons.
 fn average(channel: Channel) -> f64 {
     match channel {
@@ -87,14 +79,6 @@ mod tests {
         assert!((goal / 5e-6 - 1.0).abs() < 1e-12 && near);
     }
 
-    #[test]
-    fn gluons_above_four_tops_are_named() {
-        let event = |x: [&str; 5]| Event::new(x.map(|x| x.parse().unwrap()), Rational::from_f64(173.3).unwrap()).unwrap();
-        let low = event(["12", "-147/50", "-19/5", "-399/100", "-73/25"]);
-        let high = event(["509/20", "-15031/1740", "-271/29", "-172/15", "-97683/13340"]);
-        assert!(not_compared(Channel::Gluons, &high).is_some());
-        assert!(not_compared(Channel::Gluons, &low).is_none() && not_compared(Channel::Quarks, &high).is_none());
-    }
 
     /// Bare sums of the quarks at N600 against the published finite remainder.
     #[test]

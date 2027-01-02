@@ -14,6 +14,7 @@ use crate::error::{Error, Result};
 use crate::integrals::{Along, Carry, ChartIntegrals, IntegralSource, Integrals, NodeValues, Transport, TransportReport, MISSING};
 use crate::kinematics::{Event, Placement};
 use crate::laurent::{Fit, ORDERS};
+use crate::needs;
 use crate::numerators::Numerator;
 use rug::float::Constant;
 use rug::{Complex, Float, Rational};
@@ -110,6 +111,7 @@ pub struct Description {
 pub struct Options {
     /// Relative digits of the transported integrals. The fit in eps and the cancellation
     /// between integrals take about 16 of them.
+    /// Systems known for it get more.
     pub integral_digits: u32,
     pub threads: usize,
     /// The stored event to start from; the first one of the chart if `None`, which is
@@ -219,7 +221,7 @@ impl FolderIntegrals {
             node: digest(&format!("node-{}.json.gz", ask.node)),
             target: ask.event.placed(self.description.placement),
             eps: self.description.eps.clone(),
-            digits: ask.digits,
+            digits: needs::digits(&self.description.name, ask.digits),
             check: ask.check,
             functions: self.description.masters.len(),
         }
@@ -227,10 +229,10 @@ impl FolderIntegrals {
 
     fn carried(&self, ask: &Carry) -> Result<Arc<Integrals>> {
         let key = self.key(ask);
-        let target = key.target.clone();
+        let (target, digits) = (key.target.clone(), key.digits);
         ask.cache.get(key, || {
             let node = self.node(ask.node)?;
-            self.transport.carry(&node, &target, &self.eps, ask.digits, ask.check, ask.threads, ask.context)
+            self.transport.carry(&node, &target, &self.eps, digits, ask.check, ask.threads, ask.context)
         })
     }
 }
@@ -306,7 +308,7 @@ impl Chart {
             sectors: description.sectors.clone(),
             masters: description.masters.clone(),
         };
-        let transport = Transport { record: transport, functions: description.transport_functions.clone() };
+        let transport = Transport { system: description.name.clone(), record: transport, functions: description.transport_functions.clone() };
         let integrals = FolderIntegrals { description: description.clone(), folder, eps, transport };
         Self::from_parts(description, Box::new(recorded), Box::new(integrals))
     }

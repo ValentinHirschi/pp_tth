@@ -1,5 +1,9 @@
 //! `make-node SETTINGS OUTPUT`: writes a node from the files of a transport program, one
-//! file for each way and set of eps.
+//! file for each way and set of eps. If the data folder of OUTPUT has an index of the integrals
+//! (`slots/`), each different integral is written once, and a comparison of its copies printed.
+//!
+//! `make-node once NODE OUTPUT`: the same from a node that exists. The data folder of OUTPUT
+//! needs the index and the systems.
 //!
 //! SETTINGS is JSON: `name`, `invariants`, `mh2_over_mt2`, `energy_GeV`, `bits`, `eps`,
 //! `made_by`, `level` and `ways`, a list of `system`, `placement`, `eps`, `from`, `hops`,
@@ -10,8 +14,10 @@ use serde_json::Value;
 use std::collections::{BTreeMap, HashMap};
 use std::path::Path;
 use twoloop_data::charts::Placement;
-use twoloop_data::node::{Block, Head, LANES, Number, Values, Writer, upwards};
-use twoloop_data::{Error, Index, Result};
+use twoloop_data::node::{Block, Head, LANES, Node, Number, Values, Writer, upwards};
+use twoloop_data::once::{self, Report};
+use twoloop_data::system::System;
+use twoloop_data::{Error, Index, Result, place};
 
 #[derive(Deserialize)]
 struct Settings {
@@ -104,18 +110,53 @@ fn run(settings: &str, output: &Path) -> Result<()> {
         let Way { system, placement, eps, masters, from, hops, .. } = way;
         writer.add(&Block { system, placement: *placement, eps, masters, values: &values, from: from.as_deref(), hops: *hops })?;
     }
-    let head = writer.finish(output)?;
+    tell(writer.finish_and_tell(output)?);
+    Ok(())
+}
+
+fn tell((head, report): (Head, Option<Report>)) {
+    if let Some(report) = report {
+        println!("Integrals with copies that differ beyond their errors, with the distance from the copy taken:");
+        report.disputed.iter().for_each(|d| println!("  {d}"));
+        println!("{report}");
+    }
     println!("{} ways, {} integrals, worst {} digits", head.ways.len(), head.ways.iter().map(|w| w.masters).sum::<usize>(), head.ways.iter().map(|w| w.digits).fold(99.0, f64::min));
+}
+
+/// Writes a node again with each integral once.
+fn once(from: &Path, output: &Path) -> Result<()> {
+    let folder = once::data_folder(output).ok_or_else(|| Error::Input(format!("{}: lies in no data folder with an index", output.display())))?;
+    let node = Node::open(from)?;
+    let mut writer = Writer::new(Head { ways: vec![], ..node.head.clone() }, 19)?;
+    let mut systems: HashMap<&str, Vec<Index>> = HashMap::new();
+    for way in &node.head.ways {
+        if !systems.contains_key(way.system.as_str()) {
+            let file = folder.join("systems").join(format!("{}.system.zst", way.system));
+            systems.insert(&way.system, System::from_bytes(&place::read(&file)?)?.masters);
+        }
+        let masters = &systems[way.system.as_str()];
+        let values = node.values(way, masters)?;
+        writer.add(&Block { system: &way.system, placement: way.placement, eps: &way.eps, masters, values: &values, from: way.from.as_deref(), hops: way.hops })?;
+    }
+    let (head, report) = writer.finish_and_tell(output)?;
+    if report.is_none() {
+        return Err(Error::Data(format!("{}: no index has all ways of this node; it was written way by way", output.display())));
+    }
+    tell((head, report));
     Ok(())
 }
 
 fn main() -> std::process::ExitCode {
     let words: Vec<String> = std::env::args().skip(1).collect();
-    let [settings, output] = &words[..] else {
-        eprintln!("make-node SETTINGS OUTPUT");
-        return std::process::ExitCode::from(2);
+    let done = match &words[..] {
+        [settings, output] => run(settings, output.as_ref()),
+        [word, node, output] if word == "once" => once(node.as_ref(), output.as_ref()),
+        _ => {
+            eprintln!("make-node SETTINGS OUTPUT\nmake-node once NODE OUTPUT");
+            return std::process::ExitCode::from(2);
+        }
     };
-    match run(settings, output.as_ref()) {
+    match done {
         Ok(()) => std::process::ExitCode::SUCCESS,
         Err(error) => {
             eprintln!("{error}");

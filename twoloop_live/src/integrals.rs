@@ -8,10 +8,11 @@ use crate::equations::{lanes, point};
 use crate::error::{Error, Result};
 use crate::grid;
 use crate::kinematics::Event;
+use crate::needs;
 use crate::scan::Chord;
 use rug::{Complex, Rational};
 use rustflow::RunContext;
-use rustflow::collocation::{ClosePoles, CollocationOptions, ErrorGrowth, Shortfall, StartErrors, plan, transport};
+use rustflow::collocation::{ClosePoles, CollocationOptions, ErrorGrowth, Shortfall, StartErrors, ValueTest, plan, transport};
 use rustflow::linear_source::SystemSource;
 use serde::{Deserialize, Serialize};
 use std::collections::HashMap;
@@ -159,6 +160,8 @@ pub trait IntegralSource: Send + Sync {
 
 /// The differential equations of a chart as a record.
 pub struct Transport {
+    /// Name of the system, which decides its guard digits.
+    pub system: String,
     pub record: SystemSource,
     /// Numbers of the masters in the record.
     pub functions: Vec<u32>,
@@ -218,7 +221,7 @@ impl Transport {
         }
         let mut choice = CollocationOptions {
             digits,
-            guard_digits: 16,
+            guard_digits: needs::guard(&self.system, digits),
             // With these a transport takes its first number of points (measured, 392 ways).
             reserve_digits: grid::RESERVE,
             // RustFlow's default of 16 costs 14 samples more, near a third of all. With two the stated
@@ -242,21 +245,29 @@ impl Transport {
             // the test points then find a defect that is larger still. Once more with the reserve
             // that RustFlow found to be needed, and three digits for its unevenness.
             choice.reserve_digits = choice.reserve_digits.max(carried.report.reserve_digits.ceil() as u32) + 3;
+            // The other reason for this shortfall is rounding.
+            choice.guard_digits += 8;
             again = true;
         };
         let report = &carried.report;
-        match &report.shortfall {
-            // Only one shortfall is named, and it can hide another. Errors of the start values
-            // are part of the errors of the result. Poles and growth are judged by `guarded`.
-            None | Some(Shortfall::StartValues | Shortfall::ClosePoles) => {}
-            Some(why) => {
-                return Err(Error::Accuracy(format!(
-                    "the transport from {name} misses {digits} digits ({why:?})"
-                )));
-            }
-        }
         let largest = |v: &[f64]| v.iter().fold(0.0, |a: f64, b| a.max(*b));
         let own = report.defect.iter().zip(&report.last_coefficients).map(|(a, b)| a + b).fold(0.0, f64::max);
+        let refuse = |why: &str| Err(Error::Accuracy(format!("the transport from {name} {why}; its own error is {own:.1e}, {spent} samples")));
+        // Only one shortfall is named, and it can hide another: these two say that the stated errors
+        // mean nothing.
+        if report.error_growth == ErrorGrowth::BeyondBinary64 || matches!(report.value_test, ValueTest::NotSettled | ValueTest::RepeatFailed(_)) {
+            return refuse("has errors that cannot be stated");
+        }
+        match &report.shortfall {
+            // Errors of the start values are part of the errors of the result. Poles and growth are
+            // judged by `guarded`.
+            None | Some(Shortfall::StartValues | Shortfall::ClosePoles) => {}
+            // So are those of the transport itself. Whether they matter is seen in the sum of the
+            // channel; a chart that spoils it is calculated again with more digits. Numbers that
+            // will be stored have to reach what was asked for.
+            Some(Shortfall::Samples | Shortfall::Points) if !check && own <= 10f64.powi(-(digits as i32) / 2) => {}
+            Some(why) => return refuse(&format!("misses {digits} digits ({why:?})")),
+        }
         let summary = TransportReport {
             start: name.clone(),
             seconds: 0.0,

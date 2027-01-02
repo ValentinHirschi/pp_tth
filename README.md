@@ -244,6 +244,18 @@ The public CLI matched 408 signed MadLoop coefficients at the exact ancillary an
 
 For the native gluon CDR simple pole, set `last_epsilon_power=1` and request `native_cdr=true` in JSON or `native_cdr=True` in `FullVirtualCalculator.full_gluon_poles`. At the 1 TeV published anchor, omitting precision overrides selects five source digits and two transport digits. The CLI and Python returned the same 336 signed binary64 components, including the CDR single pole $0.2364539016+0.4185372126i$ GeV⁻². Python restored six cached kernels spanning all 82 masters and five kinematic directions. Preparation took 94.9 s and evaluation took 127.1 s. [Public-entry-point measurement](benchmarks/renormalization/public-full-gluon-cdr-default.json) · [Reproduction script](tests/full_gluon_cdr_calculator.py)
 
+## Stored two-loop points: when a new index is needed
+
+A stored point (`nodes/NAME.node`, version 2) holds each different integral once. Which integrals of different systems are the same says the index `slots/DIGEST.slots.zst`, one file for all points. It depends on the charts and systems, not on the point.
+
+- **No new index** for a new point, better values or smaller errors in an old one, or new charts that use the systems and exchanges of momenta that are there.
+- **A new index** if charts bring a new system, a known system at a new exchange, or another list of integrals of a system. Until then points with such a way are written in version 1, which still works: `make-node` says `no index has all ways of this node`.
+- Make it from points in version 1 at two energies or more that have the new ways, in `twoloop_data`: `cargo run --release --bin make-slots -- DATA NODE...` (about 10 s). It reads `charts/` and `systems/` of DATA and writes `DATA/slots/`.
+- Then write the points again: `cargo run --release --bin make-node -- once OLD.node DATA/nodes/NAME.node`. It compares all copies and refuses an index that joins different integrals.
+- Keep the old index as long as a point names it. Every part of a release with a point brings its index.
+
+The same input gives the same file: `cargo test --release --test same -- --ignored` makes the index of the release again, byte for byte. The form of the files is in `twoloop_data/FORMAT.md`.
+
 ## Python
 
 These are the calls for one event; for the calculator see [All terms from one call](#all-terms-from-one-call). From the checkout, `just dev-install-one-event` or `python -m pip install ./python` builds them. Python calls the same Rust entry points and accepts the same momenta. The following calls take the first entry of the example’s `points` array as `momenta`.

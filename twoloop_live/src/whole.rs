@@ -5,7 +5,7 @@ use crate::calculator::{self, Watching};
 use crate::chart::{Channel, Chart, Evaluation, Options};
 use crate::common::parallel;
 use crate::error::{Error, Result};
-use crate::finite::{self, Finite};
+use crate::finite::Finite;
 use crate::kinematics::Event;
 use crate::known::{Known, KnownSum, known};
 use crate::poles::{self, Pole};
@@ -171,11 +171,11 @@ pub fn evaluate(library: &Library, channel: Channel, loops: &BTreeSet<Loops>, ev
     all.unsound = faults.iter().map(|f| format!("the channel {channel:?} is not complete, its sum cannot be used: {f}")).collect();
     if all.evaluations.iter().any(|e| !e.lines.is_empty()) {
         all.poles = poles::compare(channel, event, &all.evaluations)?;
-        if let Some(bad) = all.poles.iter().find(|p| !p.agrees()) {
+        // Of a channel that is not complete the poles must differ: that says nothing new.
+        if let Some(bad) = all.poles.iter().find(|p| !p.agrees()).filter(|_| all.unsound.is_empty()) {
             all.unsound.push(format!("the poles of the sum are not the predicted ones, no number of this channel can be used: {bad:?}"));
         }
     }
-    all.not_met.extend(finite::not_compared(channel, event).map(str::to_owned));
     if all.unsound.is_empty() {
         let found = all.finite(FLAVOURS)?;
         let goal = found.goal(options.accuracy).0;

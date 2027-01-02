@@ -65,6 +65,8 @@ impl Saved {
     }
 
     fn name(key: &TransportKey) -> String {
+        // The table of digits by system changes the digits in the key. More guard digits do not make
+        // an earlier result wrong: its stated errors hold.
         format!("1 {} {} {key:?}", grid::RESERVE, grid::CHECK)
     }
 

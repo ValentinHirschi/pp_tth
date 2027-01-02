@@ -27,6 +27,9 @@ pub enum Fault {
     Stopped,
     /// The pivot of this row vanishes at the event.
     Pivot(usize),
+    /// An integral outside the basis stays although the numbers are exact: a coefficient of the
+    /// equations vanishes at the event.
+    Unfinished,
     /// Too many digits are lost, also with the widest numbers.
     Accuracy(String),
     /// The record is damaged or does not fit to the numerators.
@@ -47,6 +50,7 @@ impl std::fmt::Display for Fault {
         match self {
             Self::Stopped => write!(f, "stopped"),
             Self::Pivot(r) => write!(f, "the pivot of row {r} vanishes at this event"),
+            Self::Unfinished => write!(f, "a word does not end on the basis integrals"),
             Self::Accuracy(x) | Self::Data(x) => write!(f, "{x}"),
         }
     }
@@ -992,7 +996,7 @@ impl Record {
         // `judged` looks at their size, under the number after the last basis integral.
         let name = |(c, v): (u32, T)| match place.get(&l.keys[c as usize]) {
             Some(p) => Some(Ok((*p, v))),
-            None if T::EXACT && !v.is_zero() => Some(Err("a word does not end on the basis integrals".into())),
+            None if T::EXACT && !v.is_zero() => Some(Err(Fault::Unfinished)),
             None if T::EXACT => None,
             None => Some(Ok((place.len(), v))),
         };
