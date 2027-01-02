@@ -66,7 +66,7 @@ pp_tth.terms()                         # every term, and what is there for which
 
 The numbers are the coefficients of g_s⁴ (m_t/v)² (α_s/4π)^loops, summed over spins and colours, in GeV⁻²; `normalization="matrix-element"` gives them with the couplings and the average over the beams. `evaluate` explains all arguments. No term of today needs a Symbolica licence.
 
-The package has two extension modules. The calculator is the crate [`evaluation`](evaluation) with a workspace of its own and no Symbolica in it, built in minutes. The calls for one event are the crate [`python`](python) in the workspace of the repository, which is bound to Symbolica 3.0. The complete two-loop part needs 3.1, and RustFlow for 3.1 comes with a version of gammaloop to which the main crate is not ported. The feature `two-loop` of `evaluation` builds that part in (`cd evaluation && cargo build --release --locked --features two-loop`); its terms still say "not there yet".
+The package has two extension modules. The calculator is the crate [`evaluation`](evaluation) with a workspace of its own and no Symbolica in it; it takes about nine CPU minutes to build, the other module about two CPU hours. The calls for one event are the crate [`python`](python) in the workspace of the repository, which is bound to Symbolica 3.0. The complete two-loop part needs 3.1, and RustFlow for 3.1 comes with a version of gammaloop to which the main crate is not ported. The feature `two-loop` of `evaluation` builds that part in (`cd evaluation && cargo build --release --locked --features two-loop`); its terms still say "not there yet".
 
 The program does the same. Points come from a file or standard input, as JSON or as lines of 5 or 20 numbers.
 

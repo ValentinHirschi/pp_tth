@@ -137,6 +137,7 @@ fn start<T: Real, const L: usize>(plan: &Plan, geo: &[Geometry<T>], y0: T, terms
     for i in 0..=dim { vac = vac.div_lin(-T::int(1 + i), T::one()).cmul(x0); }
     let mut all: Vec<Vec<Eps<T, L>>> = Vec::with_capacity(plan.nodes.len());
     for (node, g) in plan.nodes.iter().zip(geo) {
+        crate::stop::check();
         let n = node.lines.len() as i64;
         let mut a: Vec<Eps<T, L>> = Vec::with_capacity(terms);
         let ts = inv.scale(g.xs);
@@ -163,6 +164,7 @@ fn step<T: Real, const L: usize>(plan: &Plan, geo: &[Geometry<T>], val: &mut [Ep
     let quot: Vec<T> = (0..=terms + 1).map(|n| if n == 0 { T::ZERO } else { T::ratio(1, n as i64) }).collect();
     let mut all: Vec<Vec<Eps<T, L>>> = Vec::with_capacity(plan.nodes.len());
     for (id, (node, g)) in plan.nodes.iter().zip(geo).enumerate() {
+        crate::stop::check();
         let n = node.lines.len();
         let mut a = Vec::with_capacity(terms + 2);
         if g.pair {
@@ -197,6 +199,7 @@ fn finish<T: Real, const L: usize>(plan: &Plan, geo: &[Geometry<T>], val: &[Eps<
     let len = terms + 8;
     let mut all: Vec<Local<T, L>> = Vec::with_capacity(plan.nodes.len());
     for (id, (node, g)) in plan.nodes.iter().zip(geo).enumerate() {
+        crate::stop::check();
         let n = node.lines.len();
         let mut a: Local<T, L> = std::array::from_fn(|_| vec![Eps::ZERO; len]);
         // Exponent lambda = n + h/2 - e_on * e.
@@ -338,7 +341,7 @@ fn solve_system<T: Real, const L: usize>(plan: &Plan, geo: &[Geometry<T>], (lo, 
     let mut val = start::<T, L>(plan, geo, T::from_f64(ya), terms, dim, &path.constants());
     let steps = (ya / yb).log2().ceil() as usize + path.extra_steps;
     let ys: Vec<f64> = (0..=steps).map(|i| if i == steps { yb } else { ya * (yb / ya).powf(i as f64 / steps as f64) }).collect();
-    for w in ys.windows(2) { crate::stop::check(); step(plan, geo, &mut val, T::from_f64(w[0]), T::from_f64(w[1]), terms, dim); }
+    for w in ys.windows(2) { step(plan, geo, &mut val, T::from_f64(w[0]), T::from_f64(w[1]), terms, dim); }
     Ok((finish(plan, geo, &val, T::from_f64(yb), terms, dim, path.strict)?, steps))
 }
 

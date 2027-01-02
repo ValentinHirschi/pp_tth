@@ -23,11 +23,11 @@ dev-install:
         python3 -m venv "{{ venv }}"
     fi
     "{{ python }}" -m pip install --quiet "maturin>=1.9,<2" "numpy>=1.21"
-    # the calculator: a minute or two, no Symbolica
+    # the calculator: about nine CPU minutes, no Symbolica
     cargo build --release --locked --manifest-path evaluation/Cargo.toml --bin pp_tth_eval
     (cd evaluation/python && VIRTUAL_ENV="{{ venv }}" "{{ venv }}/bin/maturin" develop --release --locked)
     ln -sfn "$(just _target evaluation)/release/pp_tth_eval" "{{ venv }}/bin/pp_tth"
-    # the calls for one event: with Symbolica, much longer
+    # the calls for one event: with Symbolica, about two CPU hours
     cargo build --release --locked --bin pp_tth
     (cd python && VIRTUAL_ENV="{{ venv }}" "{{ venv }}/bin/maturin" develop --release --locked)
     ln -sfn "$(just _target .)/release/pp_tth" "{{ venv }}/bin/pp_tth_one_event"

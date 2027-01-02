@@ -42,7 +42,7 @@ impl<R: Real> Fast<R> {
                 for i in 0..K0 as usize + 2 { if ab[i] > 0.0 { tail = tail.max((co[i][0].abs() + co[i][1].abs()) / ab[i]); } }
                 let im = mu.recip(); let mut pw = im; for k in 2..kn as i64 { let c = co[(k + K0) as usize]; let h = R::f((k - 1) as f64).recip(); act[f] += pw * ((c[0] + c[1] * lmu).sc(h) + c[1].sc(h * h)); pw = pw * im; } } }
         let mut cur = tm; let mut st = inf.eval(mu, lmu); let mut steps = 0; let mut fail = false;
-        while cur.to_f64() > 0.0 { steps += 1; if steps > 200 { fail = true; break; } let m = at(cur); let rad = radius(&s, m.f()); let rho = R::f(rad); let ir = rho.recip(); let ta = taylor(bs, &s, &self.inv, m, &st, o.nt, rho); let mut nx = cur - R::f(o.frac * rad / m0f);
+        while cur.to_f64() > 0.0 { oneloop_live::stop::check(); steps += 1; if steps > 200 { fail = true; break; } let m = at(cur); let rad = radius(&s, m.f()); let rho = R::f(rad); let ir = rho.recip(); let ta = taylor(bs, &s, &self.inv, m, &st, o.nt, rho); let mut nx = cur - R::f(o.frac * rad / m0f);
             if nx.to_f64() < 0.0 { nx = R::zero(); } let len = cur - nx; for (x, w) in &self.ru.gl { let t = nx + len * *x; add(t, len * *w, &ta.eval(at(t), ir), &mut nodes); } if nx.is_zero() { break; } st = ta.eval(at(nx), ir); cur = nx; }
         if fail { acc = [Cx::real(R::f(f64::NAN)); NG]; } for f in 0..NG { acc[f] += act[f]; size[f] += act[f].abs(); }
         (acc, Info { steps, nodes, pole: pole / (1e-300 + size.iter().sum::<f64>()), clear: sb, tail, size, po: pc.map(|x| x.f()) })
