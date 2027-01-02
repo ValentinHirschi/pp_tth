@@ -1194,6 +1194,29 @@ impl Record {
         Ok(self.judged(&all, &guard, groups, bits, less))
     }
 
+    /// The largest distance between a coefficient with 512 bits and with five doubles, over the largest one of its
+    /// word, and the largest estimated error of the doubles; `own`: with a record made for this event.
+    #[cfg(test)]
+    pub(crate) fn long_against_five(&self, point: &Point, words: &[Vec<Request>], eps: &[Rational], own: bool) -> Res<[f64; 2]> {
+        let go_on = || false;
+        let own = if own { Some(self.special(point, &go_on)?) } else { None };
+        let record = own.as_ref().unwrap_or(self);
+        record.vanishing(point, words)?;
+        let groups: Vec<&[Rational]> = eps.chunks(LANES).collect();
+        let (v, g) = record.shared::<Wide<5>, Wide<4>>(point, words, &groups, 1, &go_on)?;
+        let five = record.judged(&v, &g, &groups, Wide::<5>::BITS, Wide::<4>::BITS);
+        let long = record.long(point, words, &groups, FIRST_BITS, &go_on)?;
+        let mut apart = 0f64;
+        for (w, size) in long.sizes.iter().enumerate().filter(|x| *x.1 > 0.0) {
+            for (a, b) in long.values[w].iter().zip(&five.values[w]) {
+                let all = a.as_ref().or(b.as_ref()).map_or(0, Vec::len);
+                let number = |x: &Option<Vec<Float>>, k: usize| x.as_ref().map_or(Float::new(FIRST_BITS), |x| x[k].clone());
+                (0..all).for_each(|k| apart = apart.max((number(a, k) - number(b, k)).to_f64().abs() / size));
+            }
+        }
+        Ok([apart, five.worst()])
+    }
+
     /// `v` with `bits` bits against `guard` with `less`.
     fn judged<T: Lane, G: Lane>(&self, v: &[Values<T>], guard: &Values<G>, groups: &[&[Rational]], bits: u32, less: u32) -> Coefficients {
         let (words, masters) = (guard.len(), self.equations.masters.len());

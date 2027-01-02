@@ -49,6 +49,10 @@ impl Long {
     }
 }
 
+/// How often a row with nothing beside its pivot was subtracted, in lanes after the first.
+#[cfg(test)]
+pub(crate) static ALONE: std::sync::atomic::AtomicUsize = std::sync::atomic::AtomicUsize::new(0);
+
 fn subtract(row: &mut [Float], done: &[Float], slot: u32, slots: &[u32], lanes: usize) {
     for lane in 0..lanes {
         let c = row[slot as usize * lanes + lane].clone();
@@ -56,6 +60,10 @@ fn subtract(row: &mut [Float], done: &[Float], slot: u32, slots: &[u32], lanes: 
             continue;
         }
         // A row can have nothing beside its pivot.
+        #[cfg(test)]
+        if slots.is_empty() && lane > 0 {
+            ALONE.fetch_add(1, std::sync::atomic::Ordering::Relaxed);
+        }
         for (k, s) in slots.iter().enumerate() {
             row[*s as usize * lanes + lane] -= &c * &done[k * lanes + lane];
         }

@@ -182,3 +182,37 @@ impl Replayed {
         Ok((coefficients, needed))
     }
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::long::ALONE;
+    use crate::stored::Library;
+    use std::sync::atomic::Ordering;
+
+    /// Small quark charts at an event where top and antitop, and the beams, can be exchanged together, with a record made
+    /// for it, and beside it with their usual record. That of top-T01 has rows with nothing beside their pivot.
+    #[test]
+    #[ignore = "needs data"]
+    fn long_numbers_agree_with_five_doubles() {
+        let folder = |name| std::path::PathBuf::from(std::env::var(name).expect(name));
+        let library = Library::open_own(&folder("PP_TTH_DATA_DIR"), &folder("PP_TTH_RECORDS")).unwrap();
+        let event = Event { invariants: [12, -3, -4, -4, -3].map(Rational::from), top_mass: Rational::from(1) };
+        let v = crate::zeros::DIRECTIONS[0];
+        let beside = Event { invariants: std::array::from_fn(|i| Rational::from((v[i], 1024 * 400)) + &event.invariants[i]), top_mass: Rational::from(1) };
+        let eps: Vec<Rational> = (1..=4).flat_map(|k| [Rational::from((k, 2003)), Rational::from((-k, 2003))]).collect();
+        let higgs = higgs_mass_squared();
+        for (name, at, own) in [("top-T03-Heavy", &event, true), ("top-T14-direct", &event, true), ("top-T01-direct", &beside, false)] {
+            let chart = library.replayed("qqbar", name).unwrap().expect("a record");
+            let invariants = at.placed(chart.placement);
+            let all: Vec<Vec<Request>> = chart.numerators.iter().map(|n| n.at(at).unwrap()).collect();
+            let words: Vec<Vec<Request>> = if chart.sums.is_empty() { all } else { chart.sums.iter().map(|s| summed(s, &all)).collect() };
+            ALONE.store(0, Ordering::Relaxed);
+            let [apart, stated] = chart.record.long_against_five(&Point { invariants: &invariants, higgs: &higgs }, &words, &eps, own).unwrap();
+            let alone = ALONE.load(Ordering::Relaxed);
+            eprintln!("{name}: apart {apart:.1e}, error of the doubles {stated:.1e}, rows with only a pivot subtracted {alone} times");
+            assert!(apart <= 1e-30 && stated <= 1e-30);
+            assert!(name != "top-T01-direct" || alone > 0, "this record does not test rows with only a pivot");
+        }
+    }
+}
