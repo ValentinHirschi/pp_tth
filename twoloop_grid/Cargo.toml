@@ -1,0 +1,16 @@
+[package]
+name = "twoloop_grid"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.96"
+description = "Grid of stored kinematic points for the two-loop integrals of pp -> t tbar H: nearest node, growth, archives"
+
+# A package of its own until the main crate and twoloop_live share one version of Symbolica.
+[workspace]
+
+[dependencies]
+blake3 = "1"
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["float_roundtrip"] }
+twoloop_data = { path = "../twoloop_data" }
+tar = { version = "0.4", default-features = false }

@@ -90,6 +90,31 @@ fn series(values: &[rug::Complex], errors: &[f64]) -> Value {
 }
 
 /// The charts, and the names of those of the same channels that were not asked for.
+/// CPU seconds of the program so far and the largest memory in GiB, as Linux tells them.
+fn used() -> (f64, f64) {
+    let read = |name: &str| std::fs::read_to_string(format!("/proc/self/{name}")).unwrap_or_default();
+    let stat = read("stat");
+    // User and system time in hundredths of a second, after the name in brackets.
+    let ticks = stat.rsplit(')').next().unwrap_or_default().split_whitespace().skip(11).take(2);
+    let cpu = ticks.filter_map(|x| x.parse::<f64>().ok()).sum::<f64>() / 100.0;
+    let status = read("status");
+    let peak = status.lines().find_map(|l| l.strip_prefix("VmHWM:")?.split_whitespace().next()?.parse::<f64>().ok());
+    (cpu, peak.unwrap_or(0.0) / 1048576.0)
+}
+
+/// CPU seconds by step. The transports and charts are measured by thread, all others as a
+/// difference of the whole program.
+fn steps(evaluations: &[twoloop_live::chart::Evaluation], [load, work, factors, known]: [f64; 4]) -> Value {
+    let mut seen = std::collections::HashSet::new();
+    let transports = evaluations.iter().flat_map(|e| &e.transports);
+    // Charts share transports.
+    let transports = transports.filter(|t| seen.insert((t.start.clone(), t.cpu_seconds.to_bits())));
+    let (count, transports) = transports.fold((0, 0.0), |(n, s), t| (n + 1, s + t.cpu_seconds));
+    let charts = evaluations.iter().filter(|e| !e.chart.ends_with("-factors")).map(|e| e.cpu_seconds).sum::<f64>();
+    json!({"load": load, "transports": transports, "different_transports": count, "charts": charts,
+           "not_assigned": work - transports - charts, "factors": factors, "known": known})
+}
+
 fn charts(request: &Request) -> Result<(Vec<Chart>, Vec<String>)> {
     let Some(records) = &request.records else {
         return Ok((request.charts.iter().map(Chart::load).collect::<Result<_>>()?, vec![]));
@@ -156,6 +181,7 @@ fn run() -> Result<Value> {
     let begin = std::time::Instant::now();
     let (charts, left_out) = charts(&request)?;
     let load = begin.elapsed().as_secs_f64();
+    let loaded = used().0;
     let context = RunContext::default();
     let mut refused = vec![];
     let mut evaluations = vec![];
@@ -169,10 +195,15 @@ fn run() -> Result<Value> {
     } else {
         evaluations = calculator::evaluate(&charts, &event, &options, &context)?;
     }
+    let worked = used().0;
     if !request.factors.is_empty() {
         let factors = Factors::load(&request.factors)?;
         evaluations.push(factors.evaluate(&event, options.threads, options.accuracy, &context)?);
     }
+    if !request.keep_going {
+        sum::judge(&evaluations, options.accuracy)?;
+    }
+    let multiplied = used().0;
     let mut apart = Vec::new();
     if let Some(channel) = request.known {
         let light = (channel == Channel::Quarks).then_some((Known::QuarkLight, "n_l"));
@@ -184,6 +215,7 @@ fn run() -> Result<Value> {
             apart.push(json!({"part": name, "sums": sums, "seconds": begin.elapsed().as_secs_f64()}));
         }
     }
+    let steps = steps(&evaluations, [loaded, worked - loaded, multiplied - worked, used().0 - multiplied]);
     let charts = evaluations.iter().map(|e| {
         let lines = e.lines.iter().map(|l| {
             json!({"line": l.name, "series": series(&l.values, &l.errors),
@@ -191,7 +223,7 @@ fn run() -> Result<Value> {
         });
         json!({"chart": e.chart, "channel": e.channel, "guarded": e.guarded, "lines": lines.collect::<Vec<_>>(),
                "transports": e.transports, "seconds": {"numerators": e.seconds_numerators,
-               "coefficients": e.seconds_coefficients, "total": e.seconds_total}})
+               "coefficients": e.seconds_coefficients, "total": e.seconds_total, "cpu": e.cpu_seconds}})
     });
     let charts = charts.collect::<Vec<_>>();
     let sums = sum::by_part(&evaluations);
@@ -207,7 +239,9 @@ fn run() -> Result<Value> {
             poles.push(json!({"channel": channel, "agree": good, "poles": found}));
         }
     }
+    let (cpu, peak) = used();
     Ok(json!({
+        "cost": {"cpu_seconds": cpu, "elapsed_seconds": begin.elapsed().as_secs_f64(), "peak_gib": peak, "threads": options.threads, "cpu_by_step": steps},
         "refused": refused, "left_out": left_out, "poles": poles, "invariants": event.invariants.iter().map(|x| x.to_string()).collect::<Vec<_>>(),
         "meaning": "bare Born projections of single graphs, 2 conj(M0) M2 summed over spins and colours, (alpha_s/(4 pi))^2 and couplings taken out, in GeV^-2; poles of a part do not cancel",
         "load_seconds": load, "charts": charts, "sums": sums.collect::<Vec<_>>(),
