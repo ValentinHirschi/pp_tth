@@ -3043,14 +3043,12 @@ def validate_front(perf, goal, five):
             "First part of the page: unknown format or a date in the future")
     require(sum(part["cpu_s"] for part in whole["parts"]) == whole["cpu_s"] and len(whole["parts"]) == len(COST_COLOURS),
             "The parts of the cost do not give the total")
-    new, made = whole["now"], whole["measured"]
-    require(abs(sum(part["measured_cpu_s"] for part in whole["parts"]) - made["cpu_s"]) <= 50 and new["cpu_s"] < made["cpu_s"] < whole["cpu_s"],
+    made, call = whole["measured"], perf["one_call"]
+    require(abs(sum(part["measured_cpu_s"] for part in whole["parts"]) - made["cpu_s"]) <= 50 and call["cpu_s"] < made["cpu_s"] < whole["cpu_s"],
             "The measured parts do not give the measured total")
     check_new_point(perf["new_point"], made)
-    require(abs(sum(part["now"]["cpu_s"] for part in whole["parts"]) - new["cpu_s"]) <= 50 and new["cpu_s"] < whole["cpu_s"],
-            "The new parts of the cost do not give the new total")
-    require(new["complete_points"] == 0 and new["kind"] == "forecast", "A cost without a complete point is a forecast")
-    require(whole["library"] is False or not any(b["name"] == "Whole channels right in the library" and b["done"] < b["total"] for b in goal["bars"]),
+    check_one_call(call, whole, five)
+    require(whole["library"] is False or not any(b["name"] == "Python call for the complete part" and b["done"] < b["total"] for b in goal["bars"]),
             "The complete part cannot be in the library while its bar is not full")
     for lines in today_rows(perf):
         require(lines and all(row["cpu_s"]["median"] > 0 for row in lines), "A line without a measurement")
@@ -3060,6 +3058,17 @@ def validate_front(perf, goal, five):
     require(five["schema"] == "pp-tth-two-loop-results-v1" and five["state"] == "provisional"
             and [p["point"] for p in five["points"]] == [1, 2, 3, 4, 5]
             and all(p["sqrt_s_GeV_nominal"] < 650 for p in five["points"]), "Check the five results")
+
+
+def check_one_call(call, whole, five):
+    """One measured call: its steps give its time, its values lie within the stated errors of the published ones, its conditions stand beside it."""
+    require(call["kind"] == "measured" and all(word in call["conditions"] for word in ("one set", "limit on the stated error switched off", "crowded", "not cleared", "Not released")), "A run time stands with its conditions")
+    require(sum(step["cpu_s"] for step in call["steps"]) == call["cpu_s"] == sum(part["one_call_cpu_s"] for part in whole["parts"]), "The steps of the call do not give its run time")
+    point = next(p for p in five["points"] if abs(p["sqrt_s_GeV_nominal"] - call["sqrt_s_GeV"]) < .1)
+    for key, channel in (("gg", "gg"), ("qq", "qqbar")):
+        value, stated = (Decimal(call["channels"][key][k]) for k in ("F", "stated"))
+        require(0 < stated and abs(value - Decimal(point[channel]["averaged"]["F"]["value"])) <= stated, "The call does not agree with the published value")
+        require(call["channels"][key]["poles"][0] == call["channels"][key]["poles"][1] > 0, "A channel with a wrong pole is not a result")
 
 
 def check_new_point(point, made):
@@ -3133,10 +3142,81 @@ def in_digits(value, error):
     return f"{v.quantize(Decimal(1).scaleb(last)):f}".replace("-", "−"), f"{e.quantize(Decimal(1).scaleb(last), rounding=ROUND_CEILING):f}"
 
 
-def news_block(perf, goal):
-    """The first complete result at a new point, its status beside it."""
-    point, when = perf["new_point"], perf["today"]["updated_utc"]
+def bar_of(parts, whole):
+    """One bar of CPU time to scale; parts are (colour, name, seconds)."""
+    return '<div class="cost" aria-hidden="true">' + "".join(
+        f'<span class="{colour}" style="width:{100 * seconds / whole:.2f}%" title="{escape(name)}: {seconds:,} CPU seconds"></span>' for colour, name, seconds in parts if seconds >= whole / 1000) + "</div>"
+
+
+def news_block(perf, goal, five):
+    """One call for one complete point: its time first, then its conditions, where the time goes, and its values beside the published ones."""
+    call, when = perf["one_call"], perf["today"]["updated_utc"]
     names = {"gg": G, "qq": Q}
+    point = next(p for p in five["points"] if abs(p["sqrt_s_GeV_nominal"] - call["sqrt_s_GeV"]) < .1)
+    numbers = "".join(f"<div><dt>{words(name)}</dt><dd><strong>{value}</strong> <span>{words(more)}</span></dd></div>" for name, value, more in (
+        ("CPU time", f'{hours(call["cpu_s"])} h', f'on one core ({call["cpu_s"]:,} s)'),
+        ("Elapsed", plain_time(call["elapsed_s"]), f'on {call["cores"]} cores'),
+        ("Memory", f'{call["memory_GiB"]} GiB', "at most")))
+    steps = "".join(f'<tr><th scope="row"><b class="{s["colour"]}"></b>{words(s["name"])}</th><td>{s["cpu_s"]:,} s</td><td>{100 * s["cpu_s"] / call["cpu_s"]:.{0 if s["cpu_s"] > 1000 else 1}f}%</td></tr>' for s in call["steps"])
+    # The small steps share one colour and one piece of the bar; the table has each of them.
+    groups = [(s["colour"], s["name"], s["cpu_s"]) for s in call["steps"] if s["colour"] != "rest"]
+    groups.append(("rest", "Everything else", sum(s["cpu_s"] for s in call["steps"] if s["colour"] == "rest")))
+    values = ""
+    for key, channel in (("gg", "gg"), ("qq", "qqbar")):
+        c, p = call["channels"][key], point[channel]["averaged"]["F"]
+        old, error = in_digits(p["value"], p["error"])
+        new = f'{Decimal(c["F"]).scaleb(8).quantize(Decimal(old.replace("−", "-"))):f}'.replace("-", "−")
+        values += (f'<tr><th scope="row">{names[key]}</th><td data-head="This call"><strong>{new}</strong></td><td data-head="published">{old} <small>± {error}</small></td>'
+                   f'<td data-head="difference">{words(c["off"])}</td><td data-head="stated error">{words(c["stated_words"])}</td><td data-head="poles right">{c["poles"][0]} of {c["poles"][1]}</td></tr>')
+    return f"""<section id="news">
+    <div class="overall"><h2>{words(call["title"])}</h2><p class="stamp">Updated <time id="as-of" datetime="{when}">{instant(when).strftime("%d %b %Y · %H:%M UTC")}</time>
+    <span id="stale" hidden>Over 36 hours old</span></p></div>
+    <dl class="numbers">{numbers}</dl>
+    <p class="first">{words(call["news"])} <strong class="not">Conditions:</strong> {words(call["conditions"])}</p>
+    <h3>Where the time goes</h3>
+    {bar_of(groups, call["cpu_s"])}
+    <table class="five steps-of-call"><thead><tr><th scope="col">Step</th><th scope="col">CPU time</th><th scope="col">Share</th></tr></thead><tbody>{steps}</tbody></table>
+    <h3>Its values beside the published ones</h3>
+    <table class="five fresh"><thead><tr><th scope="col">{call["sqrt_s_GeV"]} GeV</th><th scope="col">F, 10<sup>−8</sup> GeV<sup>−2</sup></th><th scope="col">Published</th><th scope="col">Difference</th><th scope="col">Error the call states</th><th scope="col">Poles right</th></tr></thead><tbody>{values}</tbody></table>
+    <p class="about">{words(call["about_values"])}</p>
+    <p class="about">{words(goal["first"])}</p>
+  </section>"""
+
+
+def speed_block(perf):
+    """One complete point before, without its search for paths, at 874 GeV and in one call. A measured number and a forecast never look the same."""
+    whole, call = perf["today"]["complete"], perf["one_call"]
+    made, parts = whole["measured"], whole["parts"]
+    total = whole["cpu_s"]
+    bare = total - parts[0]["cpu_s"]
+
+    def bar(key, first=0):
+        return bar_of([(colour, part["name"], part[key]) for colour, part in list(zip(COST_COLOURS, parts))[first:]], total)
+
+    def cell(head, seconds):
+        return f'<td data-head="{head}">{f"{seconds:,} s <small>measured</small>" if seconds else "not done"}</td>'
+    rows = ""
+    for colour, part in zip(COST_COLOURS, parts):
+        rows += (f'<tr><th scope="row"><b class="{colour}"></b>{words(part["name"])}</th><td data-head="Older programs">{part["cpu_s"]:,} s <small>{words(part["kind"])}</small></td>'
+                 + cell("At 874 GeV", part["measured_cpu_s"]) + cell("At 600 GeV", part["one_call_cpu_s"]) + "</tr>")
+    rows += (f'<tr class="whole"><th scope="row">Sum</th><td data-head="Older programs">{total:,} s, {hours(total)} h <small>{words(whole["cpu_kind"])}</small></td>'
+             f'<td data-head="At 874 GeV">{made["cpu_s"]:,} s, {hours(made["cpu_s"])} h <small>measured</small></td><td data-head="At 600 GeV">{call["cpu_s"]:,} s, {hours(call["cpu_s"])} h <small>measured</small></td></tr>')
+    return f"""<section id="speed">
+    <h2>CPU hours for one complete point</h2>
+    <p>{words("{gg} and {qq} together, one core:")}</p>
+    <div class="versus"><p><strong>Older programs {hours(total)} h</strong> <span class="not">forecast</span> <span>from measured parts; without the search for safe paths {hours(bare)} h</span></p>{bar("cpu_s")}
+    <p><strong>At 874 GeV {hours(made["cpu_s"])} h</strong> <span class="yes">measured</span>, <span>{words(made["how"])}</span></p>{bar("measured_cpu_s")}
+    <p><strong>At 600 GeV {hours(call["cpu_s"])} h</strong> <span class="yes">measured</span>, <span>{words(call["how"])}</span></p>{bar("one_call_cpu_s")}</div>
+    <p class="about">{words(whole["like"])}</p>
+    <table class="speed"><thead><tr><th scope="col">Step, CPU seconds</th><th scope="col">Older programs</th><th scope="col">At 874 GeV, two calls a channel</th><th scope="col">At 600 GeV, one call</th></tr></thead><tbody>{rows}</tbody></table>
+    <p class="about">{words(whole["at_stored"])}</p>
+  </section>"""
+
+
+def point_block(perf):
+    """The preliminary result at the new point, its status beside it, and all whole channels."""
+    point = perf["new_point"]
+    names = {"gg": G, "qq": Q, "both": words("{gg} and {qq}")}
 
     def small(text):
         return f"{Decimal(text).scaleb(8).normalize():f}".replace("-", "−")
@@ -3147,53 +3227,33 @@ def news_block(perf, goal):
                    + "".join(f'<td data-head="F{"₀₁₂"[n]}">{small(c[f"F{n}"])}</td>' for n in range(3)) + "</tr>")
     runs = ""
     for r in point["runs"]:
-        runs += (f'<tr{" class=at-new" if r["new_point"] or r.get("stored") else ""}><th scope="row">{r["energy"]} GeV, {names[r["channel"]]}{" <small>from the stored point</small>" if r.get("stored") else ""}</th><td data-head="Poles right">{r["poles"][0]} of {r["poles"][1]}</td>'
+        runs += (f'<tr{" class=at-new" if r["new_point"] or r.get("stored") else ""}><th scope="row">{r["energy"]} GeV, {names[r["channel"]]}{f" <small>{words(r["more"])}</small>" if "more" in r else ""}</th><td data-head="Poles right">{r["poles"][0]} of {r["poles"][1]}</td>'
                  f'<td data-head="Finite part compared with">{words(r["compared"])}</td><td data-head="CPU time">{r["cpu_s"]:,} s, {hours(r["cpu_s"])} h</td>'
                  f'<td data-head="Elapsed">{plain_time(60 * r["elapsed_min"])}, {r["cores"]} cores</td><td data-head="Memory">{r["memory_GiB"]} GiB</td></tr>')
-    five = ", ".join(f'<span class="process">{name} = {value.replace("-", "−")}</span>' for name, value in point["invariants"].items())
-    return f"""<section id="news">
-    <div class="overall"><h2>{words(point["title"])}</h2><p class="stamp">Updated <time id="as-of" datetime="{when}">{instant(when).strftime("%d %b %Y · %H:%M UTC")}</time>
-    <span id="stale" hidden>Over 36 hours old</span></p></div>
-    <p class="first">{words(point["news"])} <strong class="not">{point["state"]}:</strong> {words(point["status"])}</p>
+    where = ", ".join(f'<span class="process">{name} = {value.replace("-", "−")}</span>' for name, value in point["invariants"].items())
+    return f"""<section id="point">
+    <h2>{words(point["title"])}</h2>
+    <p>{words(point["news"])} <strong class="not">{point["state"]}:</strong> {words(point["status"])}</p>
     <table class="five fresh"><thead><tr><th scope="col">{point["sqrt_s_GeV"]} GeV</th><th scope="col">F, 10<sup>−8</sup> GeV<sup>−2</sup></th><th scope="col">F<sub>0</sub></th><th scope="col">F<sub>1</sub></th><th scope="col">F<sub>2</sub></th></tr></thead><tbody>{values}</tbody></table>
-    <p class="about">{words(point["about_values"])} {words("Invariants in units of {mt}²:")} {five}.</p>
-    <p class="about">{words(goal["first"])}</p>
-    <h3>Whole channels calculated by the library</h3>
+    <p class="about">{words(point["about_values"])}</p>
+    <p class="about">{words(point["about_point"])} {where}.</p>
+    <details class="all-runs"><summary>{words(f'All {len(point["runs"])} runs of whole channels: poles, comparison, time, memory')}</summary>
     <table class="today runs-table"><thead><tr>{"".join(f'<th scope="col">{h}</th>' for h in ("Energy, channel", "Poles right", "Finite part compared with", "CPU time", "Elapsed", "Memory"))}</tr></thead><tbody>{runs}</tbody></table>
-    <p class="about">{words(point["about_runs"])}</p>
+    <p class="about">{words(point["about_runs"])}</p></details>
   </section>"""
 
 
-def speed_block(perf):
-    """One complete point before, as measured at the new point, and as forecast now. A measured number and a forecast never look the same."""
-    whole = perf["today"]["complete"]
-    new, made = whole["now"], whole["measured"]
-
-    def bar(side):
-        spans = ""
-        for colour, part in zip(COST_COLOURS, whole["parts"]):
-            seconds = dict(before=part["cpu_s"], measured=part["measured_cpu_s"], now=part["now"]["cpu_s"])[side]
-            if seconds < whole["cpu_s"] / 1000:
-                continue
-            spans += f'<span class="{colour}" style="width:{100 * seconds / whole["cpu_s"]:.2f}%" title="{escape(part["name"])}: {seconds:,} CPU seconds"></span>'
-        return f'<div class="cost" aria-hidden="true">{spans}</div>'
-    rows = ""
-    for colour, part in zip(COST_COLOURS, whole["parts"]):
-        rows += (f'<tr><th scope="row"><b class="{colour}"></b>{words(part["name"])}</th><td data-head="Before">{part["cpu_s"]:,} s <small>{words(part["kind"])}</small></td>'
-                 f'<td data-head="At 874 GeV">{f"""{part["measured_cpu_s"]:,} s <small>measured</small>""" if part["measured_cpu_s"] else "not done"}</td>'
-                 f'<td data-head="Forecast">{"about " if part["now"]["cpu_s"] < 100 else ""}{part["now"]["cpu_s"]:,} s <small>{words(part["now"]["kind"])}</small></td><td class="source">{words(part["now"]["how"])}</td></tr>')
-    rows += (f'<tr class="whole"><th scope="row">Sum</th><td data-head="Before">{whole["cpu_s"]:,} s, {hours(whole["cpu_s"])} h <small>{words(whole["cpu_kind"])}</small></td>'
-             f'<td data-head="At 874 GeV">{made["cpu_s"]:,} s, {hours(made["cpu_s"])} h <small>measured</small></td>'
-             f'<td data-head="Forecast">about {new["cpu_s"]:,} s, {hours(new["cpu_s"])} h <small class="not">{words(new["kind"])}</small></td><td class="source">{words(new["how"])}</td></tr>')
-    return f"""<section id="speed">
-    <h2>CPU hours for one complete point</h2>
-    <p>{words("{gg} and {qq} together, one core:")}</p>
-    <div class="versus"><p><strong>Before {hours(whole["cpu_s"])} h</strong> <span>{words(whole["cpu_kind"])}</span></p>{bar("before")}
-    <p><strong>At 874 GeV {hours(made["cpu_s"])} h</strong> <span class="yes">measured</span>, <span>{words(made["how"])}</span></p>{bar("measured")}
-    <p><strong>With today’s settings {hours(new["cpu_s"])} h</strong> <span class="not">{words(new["kind"])}</span></p>{bar("now")}</div>
-    <table class="speed"><thead><tr><th scope="col">Step, CPU seconds</th><th scope="col">Before</th><th scope="col">At 874 GeV</th><th scope="col">Forecast</th><th scope="col">Where the forecast comes from</th></tr></thead><tbody>{rows}</tbody></table>
-    <p class="about">{words(whole["at_stored"])}</p>
-    <p class="about">{words(new["left_out"])}</p>
+def unsettled_block(goal):
+    """What is open: the paths, a second calculation, and the events that are refused."""
+    fix, energies = goal["correction"], goal["energies"]
+    return f"""<section id="unsettled">
+    <h2>What is not settled</h2>
+    <ul class="unknown">{"".join(f"<li><strong>{words(head)}</strong> {words(text)}</li>" for head, text in goal["unsettled"])}</ul>
+    <div id="energies"><h3>{words(energies["title"])}</h3><p class="about">{words(energies["text"][0])}</p>
+    <table class="five shares"><thead><tr><th scope="col">Collision energy</th>{"".join(f'<th scope="col">{e:,} GeV</th>' for e, _ in energies["shares"])}</tr></thead>
+    <tbody><tr><th scope="row">Can be calculated</th>{"".join(f"<td>{s}%</td>" for _, s in energies["shares"])}</tr></tbody></table>
+    {"".join(f'<p class="about">{words(text)}</p>' for text in energies["text"][1:])}</div>
+    <div class="fix" id="correction"><h3>{words(fix["title"])}</h3>{"".join(f"<p>{words(text)}</p>" for text in fix["text"])}</div>
   </section>"""
 
 
@@ -3214,9 +3274,10 @@ def today_block(perf, five):
                       time_span([r["cpu_s"]["median"] for r in lines]), time_span([r["wall_s"]["median"] for r in lines]) + ", 1 core",
                       accuracy_of(lines), " and ".join(sorted({day_of(measured_on(r, perf)) for r in lines})) + digits_on(lines)))
     errors = [abs(float(p[c]["summed"]["F"]["error"]) / float(p[c]["summed"]["F"]["value"])) for p in five["points"] for c in ("gg", "qqbar")]
+    call = perf["one_call"]
     rows += line((kept(words(whole["name"])), whole["points"], '<b class="not">no</b>',
-                  f'about {whole["cpu_s"] // 3600 + (whole["cpu_s"] % 3600 >= 1800)} h <small>({whole["cpu_s"]:,} s, {whole["cpu_kind"]}); new point {hours(whole["measured"]["cpu_s"])} h, measured; today’s settings {hours(whole["now"]["cpu_s"])} h, {whole["now"]["kind"]}</small>',
-                  f'{whole["elapsed_min"]} min, {whole["cores"]} cores <small>({whole["elapsed_kind"]})</small>',
+                  f'{hours(call["cpu_s"])} h <small>({call["cpu_s"]:,} s, measured in one call at 600 GeV); new point {hours(whole["measured"]["cpu_s"])} h, measured; older programs about {hours(whole["cpu_s"])} h, {whole["cpu_kind"]}</small>',
+                  f'{plain_time(call["elapsed_s"])}, {call["cores"]} cores <small>(one call; older programs {whole["elapsed_min"]} min, {whole["cores"]} cores, {whole["elapsed_kind"]})</small>',
                   f'{about_power(min(errors))} to {about_power(max(errors))} <small>(estimate, the five)</small>', day_of(whole["date"])), ' class="whole"')
     squared = next(entry for entry in today["rows"] if "measured" in entry)["measured"][0]
     light = next(row for row in perf["rows"] if (row["id"], row["setting"], row["call"]) == ("quark_nl1", "default", "loaded library"))
@@ -3251,23 +3312,17 @@ def five_block(five, goal):
 def goal_block(goal, perf):
     whole = perf["today"]["complete"]
     bars = [f'''<div class="piece"><h4>{words(b["name"])}</h4>
-      <p class="amount"><span class="num">{b["done"]:,} of {b["total"]:,}</span> <span>{words(b["unit"])}</span><strong>{100 * b["done"] // b["total"]}%</strong></p>
+      <p class="amount"><span class="num">{b["done"]:,} of {b["total"]:,}</span> <span>{words(b["unit"])}</span>{f"""<strong>{100 * b["done"] // b["total"]}%</strong>""" if b.get("percent", True) else ""}</p>
       <div class="meter" role="progressbar" aria-label="{escape(b["name"])}" aria-valuemin="0" aria-valuemax="{b["total"]}" aria-valuenow="{b["done"]}"><span class="did" style="width:{100 * b["done"] / b["total"]:.2f}%"></span></div>
       <p class="about">{words(b["note"])}</p></div>''' for b in goal["bars"]]
     speed = f'''<div class="piece"><h4>Hours for one complete point</h4>
-      <p class="amount"><span class="num">{hours(whole["cpu_s"])} → {hours(whole["measured"]["cpu_s"])} → {hours(whole["now"]["cpu_s"])} CPU hours</span> <span>before, measured, <span class="not">{words(whole["now"]["kind"])}</span></span></p>
+      <p class="amount"><span class="num">{hours(whole["cpu_s"])} → {hours(whole["measured"]["cpu_s"])} → {hours(perf["one_call"]["cpu_s"])} CPU hours</span> <span><span class="not">forecast</span>, measured, measured</span></p>
       <p class="about">{words(goal["speed_note"])}</p></div>'''
-    fix = goal["correction"]
     return f'''<section id="goal">
     <div class="overall"><h2>How far it is to one call for any point</h2><p class="stamp">State of <time datetime="{goal["updated_utc"]}">{instant(goal["updated_utc"]).strftime("%d %b %Y · %H:%M UTC")}</time></p></div>
     <p class="about">{words(goal["goal"])}</p>
-    <div class="goal-bars">{"".join([bars[0], speed, *bars[1:]])}</div>
+    <div class="goal-bars">{"".join([speed, *bars])}</div>
     <p class="about">{words(goal["rustflow"])}</p>
-    <div id="energies"><h3>{words(goal["energies"]["title"])}</h3><p class="about">{words(goal["energies"]["text"][0])}</p>
-    <table class="five shares"><thead><tr><th scope="col">Collision energy</th>{"".join(f'<th scope="col">{e:,} GeV</th>' for e, _ in goal["energies"]["shares"])}</tr></thead>
-    <tbody><tr><th scope="row">Can be calculated</th>{"".join(f"<td>{s}%</td>" for _, s in goal["energies"]["shares"])}</tr></tbody></table>
-    <p class="about">{words(goal["energies"]["text"][1])}</p></div>
-    <div class="fix" id="correction"><h3>{words(fix["title"])}</h3>{"".join(f"<p>{words(text)}</p>" for text in fix["text"])}</div>
   </section>'''
 
 
@@ -3283,7 +3338,7 @@ def render(data, perf=None, now=None, progress=None, left=None, goal=None, five=
         if "today" in perf:
             goal, five = goal or read_goal(), five or read_five()
             validate_front(perf, goal, five)
-            front = news_block(perf, goal) + speed_block(perf) + goal_block(goal, perf) + today_block(perf, five) + five_block(five, goal)
+            front = news_block(perf, goal, five) + speed_block(perf) + point_block(perf) + unsettled_block(goal) + goal_block(goal, perf) + today_block(perf, five) + five_block(five, goal)
     rows = measurements(data, perf)
     stamp = instant(data["as_of"])
     # An editorial update may retain the previous physics headlines. Its
@@ -3356,13 +3411,13 @@ def render(data, perf=None, now=None, progress=None, left=None, goal=None, five=
 <script src="dashboard.js"></script>
 </head>
 <body id="top">
-<a class="skip" href="#news">Skip to the new result</a>
+<a class="skip" href="#news">Skip to the new run time</a>
 <header>
   <div class="nav">
     <a class="brand" href="{REPO}" aria-label="pp_tth repository">
       <svg viewBox="0 0 42 36" aria-hidden="true"><path d="M2 5 19 18 2 31M36 2 19 18 36 34M19 18H40"/>
       <circle cx="19" cy="18" r="4"/></svg>pp_tth</a>
-    <nav aria-label="Report"><a href="#news">New</a><a href="#speed">Speed</a><a href="#goal">Goal</a><a href="#today">Run times</a><a href="#five">Results</a><a href="#record">Record</a></nav>
+    <nav aria-label="Report"><a href="#news">New</a><a href="#speed">Speed</a><a href="#unsettled">Open</a><a href="#goal">Goal</a><a href="#today">Run times</a><a href="#five">Results</a><a href="#record">Record</a></nav>
     <button type="button" id="theme" hidden aria-label="Dark mode" aria-pressed="false">
       <svg viewBox="0 0 24 24" class="moon" aria-hidden="true"><path d="M20.5 14A9 9 0 0 1 10 3.5 9 9 0 1 0 20.5 14Z"/></svg>
       <svg viewBox="0 0 24 24" class="sun" aria-hidden="true"><circle cx="12" cy="12" r="4"/>

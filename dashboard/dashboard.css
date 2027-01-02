@@ -1213,6 +1213,20 @@ header>h1{margin:22px 0 4px}
 .runs-table tr.at-new{background:var(--back)}
 .runs-table td:nth-child(n+4),.runs-table td:nth-child(2){white-space:nowrap}
 #goal .goal-bars+.about{margin-top:18px}
+#point h2,#unsettled h2{margin:0}
+#point>p:not(.about){margin-top:8px;max-width:95ch}
+.numbers{display:flex;flex-wrap:wrap;gap:10px 44px;margin:12px 0 0}
+.numbers :is(dt,dd){margin:0}
+.numbers dt{color:var(--sub);font-size:14px}
+.numbers strong{font-size:32px;line-height:1.15;font-weight:680;color:var(--ink);font-variant-numeric:tabular-nums}
+.numbers span{color:var(--sub);font-size:15px}
+.steps-of-call th b{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:8px}
+.steps-of-call .two{background:var(--two)}
+.steps-of-call .three{background:var(--three)}
+.steps-of-call .rest{background:var(--sub)}
+.steps-of-call :is(td,thead th:nth-child(n+2)){text-align:right;white-space:nowrap}
+.all-runs{margin-top:14px}
+.unknown strong{font-weight:650;color:var(--ink)}
 #energies{margin-top:18px}
 #energies h3{margin:0}
 .shares{margin:8px 0}
@@ -1232,7 +1246,7 @@ header>h1{margin:22px 0 4px}
 .speed .whole .source{font-weight:400}
 .fix{margin-top:20px;border-left:4px solid var(--warm);padding:2px 0 2px 16px;max-width:95ch}
 .fix p{margin-top:6px}
-#goal .fix h3{margin:0}
+.fix h3{margin:0}
 :is(.cost,.speed) .one{background:var(--one)}
 :is(.cost,.speed) .two{background:var(--two)}
 :is(.cost,.speed) .three{background:var(--three)}
@@ -1283,4 +1297,8 @@ header>h1{margin:22px 0 4px}
   .today .whole{background:var(--back);padding-inline:10px}
   .today .whole :is(th,td){border:0;padding-left:0}
   .goal-bars{grid-template-columns:minmax(0,1fr)}
+  .numbers{gap:8px 16px}
+  .speed .whole td{font-size:14px}
+  .numbers strong{font-size:27px}
+  .numbers span{display:block;font-size:13px}
 }

@@ -2446,7 +2446,7 @@ class Report(unittest.TestCase):
                            "four further checks are running", "we plan to finish second values by 28 dec",
                            "compare sums on 30 dec", "earliest result 27 dec", "the claim will name them"):
                 self.assertNotIn(phrase, source.lower())
-        self.assertNotIn("423", page.split("Methods and costs")[0].replace("423 sample points", ""))
+        self.assertNotRegex(page.split("Methods and costs")[0].replace("423 sample points", ""), r"(?<![\d.])423(?!\d)")
 
     def test_event_cost_and_limits(self):
         section = build.stored(self.data["no_light"])

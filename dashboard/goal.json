@@ -1,30 +1,24 @@
 {
  "schema": "pp-tth-goal-v1",
- "updated_utc": "2027-01-02T09:41:00Z",
+ "updated_utc": "2027-01-02T11:16:00Z",
  "first": "What is released: at any point, in seconds, the Born and one-loop amplitudes, all {gg} poles of two loops and parts of the two-loop finite part. The COMPLETE two-loop part is not in a release yet; its programs are on the branch two-loop-any-point.",
  "goal": "The goal is the complete two-loop matrix elements at any point, with one call, and a few stored points to start from. Cross sections are not a goal.",
- "speed_note": "One core, both channels.",
+ "speed_note": "One core, both channels: older programs, 874 GeV in two calls a channel, 600 GeV in one call.",
  "bars": [
   {
-   "name": "Whole channels right in the library",
-   "done": 5,
-   "total": 6,
-   "unit": "channels at three energies",
-   "note": "Both at 600 and 874 GeV, the quarks at 640 GeV. “Right” means all predicted poles; the finite part has a comparison at 600 and 640 GeV only."
-  },
-  {
-   "name": "Path guard, paths to 874 GeV",
-   "done": 55,
+   "name": "Path guard, last pieces of the paths to 874 GeV",
+   "done": 72,
    "total": 460,
-   "unit": "paths found clear",
-   "note": "65 of the 460 paths from 600 to 874 GeV are judged: 55 are clear. On 10 the guard stops, because the path crosses a singular surface. 8 of these, all for gluons, were carried a second way: 2 along a path that crosses nothing, 6 around the surface in the complex plane. All 8 agree with the straight path to 24 digits or better, so the crossing does no harm there. The other 2 are new and not examined yet. The surfaces are searched for 170 of 177 systems. The library does not use the guard yet."
+   "unit": "pieces judged",
+   "percent": false,
+   "note": "Judged means: nothing singular found in the way, or a singular surface is crossed and a second way gives the same values. The ones judged so far are a selection; what the straight paths cross stands under “What is not settled”. The library does not use the guard yet."
   },
   {
    "name": "Stored start points",
    "done": 4,
    "total": 5,
-   "unit": "points final",
-   "note": "The fifth, at 874 GeV, is filled: 817 blocks of integrals. 38 of them are final, the others wait for the path guard."
+   "unit": "points complete",
+   "note": "The fifth, at 874 GeV, is filled; most of it waits for the path guard. The guard has not judged how the four were made either."
   },
   {
    "name": "Data for download",
@@ -37,8 +31,8 @@
    "name": "Python call for the complete part",
    "done": 0,
    "total": 1,
-   "unit": "call",
-   "note": "In work. A page for users of the new call is on the branch."
+   "unit": "call for whole channels",
+   "note": "The first two-loop number came through Python: the quark part with a closed top loop at 600 GeV, 23 groups of graphs, the same as on the command line in all digits. Nothing had to be carried there. Whole channels not yet."
   },
   {
    "name": "Audit of the library",
@@ -51,8 +45,7 @@
  "correction": {
   "title": "Correction: 693 GeV is not the limit",
   "text": [
-   "This page (2 January, 02:28 UTC) and post 451 said that points above 693 GeV need new start values. That was wrong.",
-   "What counts is the invariant mass of the top quark and the Higgs boson, or of the antitop and the Higgs: the limit is three top masses, 520 GeV. 693 GeV is only the lowest collision energy at which a point can reach it. The new point at 874.3 GeV lies below the limit (483 and 361 GeV) and was calculated from our old start values."
+   "This page (2 January, 02:28 UTC) and post 451 said that points above 693 GeV need new start values. That was wrong: what counts is the invariant mass of the top and the Higgs, or of the antitop and the Higgs, and there the limit is 520 GeV. The point at 874.3 GeV lies below the limit (483 and 361 GeV)."
   ]
  },
  "unknown": [
@@ -65,7 +58,7 @@
  ],
  "rustflow": "RustFlow, the program that carries the integrals, has the faster replay and the guards for programs that run in steps on its main branch since 2 January.",
  "energies": {
-  "title": "Which events the new programs can take today",
+  "title": "Events that are refused",
   "shares": [
    [
     750,
@@ -85,8 +78,27 @@
    ]
   ],
   "text": [
-   "The largest gap for a user today: events in which the top and the Higgs, or the antitop and the Higgs, have an invariant mass of 520 GeV (three top masses) or more are refused. Share of events that can be calculated, flat phase space:",
-   "Above that line the integrals were carried around the threshold for 16 systems. Where a direct calculation exists, it agrees; for the large gluon systems two different ways agree. This is not built into the library yet; it is being done now."
+   "For the complete two-loop part, the largest gap for a user today: events in which the top and the Higgs, or the antitop and the Higgs, have an invariant mass of 520 GeV (three top masses) or more are refused. What is left, as a share of flat phase space (all momenta equally likely, so not the share of events at the LHC):",
+   "Above that line the integrals of 16 of 177 systems were carried around the threshold as a test. Where a direct calculation exists, it agrees; for the large gluon systems two different ways agree. An argument now settles on which side to pass the threshold, for all 311 paths to a test point at 957 GeV. It does not show that no other singular surface lies close by. A cheaper way with real numbers works only as a prototype, without an error estimate. None of this is built into the library yet.",
+   "New: the first whole channel above the limit, the quarks at 1,004 GeV, with the antitop and the Higgs at 713 GeV. All 24 predicted poles are right, to 1 part in 10¹⁶. It took 3,734 CPU s, 22 minutes on 9 threads. Its finite part has not been compared with anything, and the programs on the branch still refuse such points."
   ]
- }
+ },
+ "unsettled": [
+  [
+   "Paths.",
+   "The guard looks so far only at the last piece of a path. The stored points were made one from another: 500 GeV, a second point at 500, then 600, then 874 GeV. In these three steps 145, 167 and 126 of 460 straight paths cross a known singular surface for certain. Where such a crossing was compared with a second way, the values were the same every time; but for the step to 600 GeV, 794 of 817 stored blocks have no independent second path. A test is running whether the convergence of a path already shows that nothing singular was met. The library will carry the verdict along with the integrals."
+  ],
+  [
+   "No independent second calculation of a whole finite part.",
+   "In work: the exchange of top and antitop for two colours, and four large quark graphs once more from the Feynman rules, blind."
+  ],
+  [
+   "Integrals from a separate start: a first part agrees.",
+   "The quark graph with the largest share that has no poles (about 84% of the quark result, before the graphs cancel): its 40 integrals at 600 GeV were calculated again without any path, and all agree to 27 digits or better. So do all 253 integrals of one gluon system chosen by lot, to 31 digits. The reduction equations and the coefficients are shared, so they are not tested."
+  ],
+  [
+   "Threshold of the top pair: a first part agrees.",
+   "For the quark part with one light loop the singular terms come out as one-loop physics predicts: 4.3863 against 4.3865 for the logarithm over β, 0.0670 against 0.0662 for 1/β, and no 1/β². The large part without light loops is still running."
+  ]
+ ]
 }
