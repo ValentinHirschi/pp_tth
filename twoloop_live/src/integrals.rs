@@ -355,7 +355,7 @@ impl Transport {
             && stored.values.iter().all(|v| v.len() == count)
             && stored.relative_errors.iter().all(|v| v.len() == count);
         if !sizes {
-            return Err(Error::Data(format!("{name}: sizes do not agree with the chart")));
+            return Err(Error::Data(format!("the stored values at {name} have other sizes than the equations of this system; if the data are whole, a file in the folder for records belongs to another system: remove that folder, it is made again")));
         }
         let mut values = vec![Vec::with_capacity(masters); count];
         for master in &stored.values {
