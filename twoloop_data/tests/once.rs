@@ -161,6 +161,8 @@ fn a_bad_copy_with_a_small_error_does_not_win() {
     let told = &report.disagreements[0];
     assert_eq!((told.way.as_str(), told.integrals, told.outvoted), ("D Identity e601", 3, 3));
     assert!(told.distance > 1e-21 && told.distance < 1e-19 && told.stated < 1e-27, "{told:?}");
+    assert_eq!(report.disputed.len(), 6);
+    assert!(report.disputed.iter().all(|d| d.contains(" taken, not D Identity e")), "{:?}", report.disputed);
     let text = report.to_string();
     let line = text.lines().find(|l| l.trim().starts_with("D ")).expect("the bad system has a line");
     assert!(line.split_whitespace().take(4).eq(["D", "2", "6", "6"]) && line.contains(" against "), "{text}");
@@ -183,6 +185,26 @@ fn two_that_disagree_are_both_named() {
     assert!(text.contains(" 2         2        0 ") && text.contains("A Identity e601") && text.contains("B Tops e601"), "{text}");
     for (way, place) in [(&ways[0], 1), (&ways[1], 0)] {
         assert!(read(&node, way, "e601").relative_errors[place].iter().all(|e| f64::from(*e) >= report.largest * 0.1 && *e > 1e-23));
+    }
+}
+
+/// Two families agree, one does not, and two bad copies lie on both sides: the error covers the
+/// distance of the two that are furthest apart, though a middle vote would be zero.
+#[test]
+fn the_error_covers_any_two_copies() {
+    let folder = Folder::new("pairs");
+    let mut ways = usual();
+    ways.push(Way("D", Identity, &[3], GOOD, Some(66)));
+    let (node, one) = write(&folder, &ways, 168);
+    let alone = read(&node, &ways[1], "e601").relative_errors[0];
+    assert!(alone.iter().all(|e| f64::from(*e) >= one.largest));
+    ways.push(Way("F", Identity, &[3], GOOD, Some(62)));
+    let (node, both) = write(&folder, &ways, 168);
+    assert!(both.largest > 10.0 * one.largest);
+    let good = values(&ways[1], 168, 0).numbers[0].clone();
+    for way in &ways[..4] {
+        let (place, got) = (way.2.iter().position(|s| *s == 3).unwrap(), read(&node, way, "e601"));
+        assert!(got.numbers[place] == good && got.relative_errors[place].iter().all(|e| f64::from(*e) >= both.largest));
     }
 }
 

@@ -105,13 +105,13 @@ A block is a table by columns, with `n` slots and the numbers of version 1:
 | `n x 2` | number of copies that were compared |
 | `n x 8 x 2` numbers | real and imaginary part for the eight eps |
 | `n x 8 x 4` | stated relative errors of the copy taken (f32) |
-| `n x 4` | spread: largest relative distance of a copy from the one taken, over all eps (f32, rounded up) |
+| `n x 4` | spread: largest relative distance between any two copies, also outvoted ones, over all eps (f32, rounded up) |
 
 **Error.** A chart receives the larger of the stated error and the spread.
 
-**Which copy.** A stated error can be far too small, so it does not decide alone. Systems of one family (the name up to the first `.` or `-`) start from the same calculation and have one vote. For a copy each other family votes the smallest distance to one of its own copies beyond the stated error of that one; the own family votes 0. The middle vote counts, or the stated error of the copy if it is larger. The smallest wins. With only two families the smaller stated error wins, and the spread covers the other value.
+**Which copy.** A stated error can be far too small, so it does not decide alone. Systems of one family (the name up to the first `.` or `-`) start from the same calculation and have one vote. For a copy each other family votes the smallest distance to one of its own copies beyond the stated error of that one; the own family votes 0. The middle vote counts, or the stated error of the copy if it is larger. The smallest wins. With only two families the smaller stated error wins, and the spread covers the other value. Votes choose the value only, never the error.
 
-**Free test of a point.** The writer prints the systems that differ from the copy taken by more than three times both stated errors, and names both systems and both integrals of the worst case (`once::Report`; `Growth::comparison` for `library.keep`). Copies further apart than `1e-12` and a thousand times their errors are no longer the same integral: then the index or a value is wrong, and nothing is written.
+**Free test of a point.** The writer prints the systems that differ from the copy taken by more than three times both stated errors, and names both systems and both integrals of the worst case; `make-node` also lists every such integral (`once::Report`; `Growth::comparison` for `library.keep`). Copies further apart than `1e-12` and a thousand times their errors are no longer the same integral: then the index or a value is wrong, and nothing is written.
 
 **What is missing.** A node may lack any integrals. A way with a missing one is not in `ways`; to ask for it gives an error with the name of the first missing integral.
 
@@ -121,7 +121,7 @@ A block is a table by columns, with `n` slots and the numbers of version 1:
 A node may lack ways. A new file is written beside its place and then renamed, so a reader never sees half a node.
 
 ## Parts of a release
-A part with a node of version 2 holds its index as well; two parts may hold the same file.
+A part with a node of version 2 holds its index as well; two parts may hold the same file. An archive of `pp_tth-grid` holds nodes only: where the index is missing, its installation is refused and the index named.
 
 A part is one tar file, uncompressed because its files are. It starts with `index/PART.json`:
 ```

@@ -429,16 +429,18 @@ pub struct Report {
     pub compared: usize,
     /// Of these, with a copy that is further from the one taken than three times both errors.
     pub disagree: usize,
-    /// Largest relative distance of a copy from the one taken.
+    /// Largest relative distance between two copies.
     pub largest: f64,
     /// By way, the most integrals first.
     pub disagreements: Vec<Disagreement>,
+    /// Every one of the integrals that disagree, in words, by set of eps and slot.
+    pub disputed: Vec<String>,
 }
 
 impl std::fmt::Display for Report {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         writeln!(f, "{} places hold {} different integrals; {} of them come from two or more ways.", self.places, self.integrals, self.compared)?;
-        writeln!(f, "Largest relative distance of a copy from the one taken: {:.1e}.", self.largest)?;
+        writeln!(f, "Largest relative distance between two copies: {:.1e}.", self.largest)?;
         if self.disagree == 0 {
             return write!(f, "All copies agree within three times their stated errors.");
         }
@@ -639,7 +641,8 @@ pub(crate) fn file(head: &Head, ways: &[Offered], index: &Slots, level: i32) -> 
             }
             let best = taken(&copies, ways, &table);
             let chosen = &copies[best];
-            let spread = table[best].iter().flatten().copied().fold(0.0, f64::max);
+            // Between any two copies, also those that were outvoted: votes choose the value only.
+            let spread = table.iter().flatten().flatten().copied().fold(0.0, f64::max);
             report.integrals += 1;
             report.compared += (copies.len() > 1) as usize;
             report.largest = report.largest.max(spread);
@@ -650,6 +653,11 @@ pub(crate) fn file(head: &Head, ways: &[Offered], index: &Slots, level: i32) -> 
             };
             let far: Vec<(usize, usize)> = (0..copies.len()).filter_map(|j| Some((j, beyond(j)?))).collect();
             report.disagree += !far.is_empty() as usize;
+            if !far.is_empty() {
+                let name = |c: &Copy| format!("{} {:?}", label(&ways[c.way]), ways[c.way].masters[c.place]);
+                let others: Vec<String> = far.iter().map(|(j, l)| format!("{} ({:.1e})", name(&copies[*j]), table[best][*j][*l])).collect();
+                report.disputed.push(format!("slot {slot}, error {spread:.1e}: {} taken, not {}", name(chosen), others.join(", ")));
+            }
             let near: BTreeSet<&str> = (0..copies.len()).filter(|j| far.iter().all(|f| f.0 != *j)).map(|j| family(&ways[copies[j].way].system)).collect();
             for (j, l) in far {
                 let (w, t) = (&ways[copies[j].way], &ways[chosen.way]);

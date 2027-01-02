@@ -116,6 +116,8 @@ fn run(settings: &str, output: &Path) -> Result<()> {
 
 fn tell((head, report): (Head, Option<Report>)) {
     if let Some(report) = report {
+        println!("Integrals with copies that differ beyond their errors, with the distance from the copy taken:");
+        report.disputed.iter().for_each(|d| println!("  {d}"));
         println!("{report}");
     }
     println!("{} ways, {} integrals, worst {} digits", head.ways.len(), head.ways.iter().map(|w| w.masters).sum::<usize>(), head.ways.iter().map(|w| w.digits).fold(99.0, f64::min));
