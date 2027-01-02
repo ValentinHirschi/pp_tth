@@ -5,6 +5,7 @@ use crate::calculator::{self, Watching};
 use crate::chart::{Channel, Chart, Evaluation, Options};
 use crate::common::parallel;
 use crate::error::{Error, Result};
+use crate::finite::{self, Finite};
 use crate::kinematics::Event;
 use crate::known::{Known, KnownSum, known};
 use crate::poles::{self, Pole};
@@ -71,6 +72,9 @@ pub struct Whole {
     top_mass: f64,
 }
 
+/// Number of light flavours for the measure of the accuracy.
+const FLAVOURS: u32 = 5;
+
 /// A part of the two-loop interference `2 sum conj(M0) M2`, summed over spins and colours.
 #[derive(Debug, Clone, Copy)]
 pub struct Part {
@@ -99,7 +103,10 @@ pub fn load(library: &Library, names: &[(String, String)], threads: usize) -> Re
 }
 
 /// Everything of `channel` with the closed loops `loops`. The cheap parts come first: if one of
-/// them is refused, nothing dear is lost.
+/// them is refused, nothing dear is lost. `options.accuracy` is that of the finite remainder
+/// ([`Finite::goal`]), which can be much smaller than the bare sum.
+///
+/// Nothing that was made is thrown away: what is not good is named in `unsound` and `not_met`.
 pub fn evaluate(library: &Library, channel: Channel, loops: &BTreeSet<Loops>, event: &Event, options: &Options, context: &RunContext) -> Result<Whole> {
     let begin = Instant::now();
     let step = |name: &str| {
@@ -116,22 +123,23 @@ pub fn evaluate(library: &Library, channel: Channel, loops: &BTreeSet<Loops>, ev
     };
     let wanted = |light: u8, heavy: u8| loops.contains(&(light, heavy));
     step("reading the data")?;
-    let text = if channel == Channel::Gluons { "gg" } else { "qqbar" };
     let mut names = vec![];
-    for (c, name) in library.names().filter(|n| n.0 == text) {
+    for (c, name) in library.names().filter(|n| n.0 == channel.name()) {
         if library.entry(c, name)?.lines.iter().any(|l| wanted(l.light_loops, l.heavy_loops)) {
             names.push((c.to_owned(), name.to_owned()));
         }
     }
+    // Data that are missing or damaged are found here and not after the other work.
+    library.check_nodes()?;
     let charts = load(library, &names, options.threads)?;
-    let lower = poles::lower_orders(channel, event)?;
+    calculator::plan(&charts, event, options)?;
     cost.load = spent();
     let elsewhere = from_elsewhere(channel);
     let mut evaluations = vec![];
     // Only loops that no graph has need no products.
     if loops.iter().any(|l| !elsewhere.iter().any(|e| e.0 == *l)) {
         step("products of one-loop integrals")?;
-        evaluations.push(library.factors(channel)?.evaluate(event, options.threads, options.accuracy, context)?);
+        evaluations.push(library.factors(channel)?.evaluate(event, options.threads, 0.1 * options.accuracy, context)?);
     }
     cost.products = spent();
     let mut others: Vec<(Known, Vec<KnownSum>)> = vec![];
@@ -143,26 +151,41 @@ pub fn evaluate(library: &Library, channel: Channel, loops: &BTreeSet<Loops>, ev
     }
     cost.known = spent();
     step("charts")?;
-    evaluations.extend(calculator::evaluate_open(&charts, event, options, context)?);
-    for evaluation in &mut evaluations {
-        evaluation.lines.retain(|l| wanted(l.name.light_loops, l.name.heavy_loops));
-    }
+    let keep = |evaluations: &mut [Evaluation]| {
+        for evaluation in evaluations {
+            evaluation.lines.retain(|l| wanted(l.name.light_loops, l.name.heavy_loops));
+        }
+    };
+    let mut made = calculator::evaluate_once(&charts, event, options, context)?;
+    let single = made.len();
+    made.extend(evaluations);
+    keep(&mut made);
+    let mut all = Whole::of(channel, event, loops, made, others)?;
+    let goal = all.finite(FLAVOURS).ok().map(|f| f.allowed_in_the_sum(options.accuracy));
+    let allowed = |_, sum: &sum::Series| goal.unwrap_or(options.accuracy * sum::size(sum));
+    calculator::repeat(&charts, event, options, context, &mut all.evaluations[..single], &allowed)?;
+    keep(&mut all.evaluations);
     cost.charts = spent();
     step("poles")?;
-    let mut unsound = parts::faults_of_graphs(channel, &evaluations, &wanted);
-    for fault in &mut unsound {
-        *fault = format!("the channel is not complete: {fault}");
-    }
-    let mut poles = vec![];
-    if unsound.is_empty() && evaluations.iter().any(|e| !e.lines.is_empty()) {
-        poles = poles::compare(channel, event, &evaluations)?;
-        if let Some(bad) = poles.iter().find(|p| !p.agrees()) {
-            unsound.push(format!("the poles of the sum are not the predicted ones: {bad:?}"));
+    let faults = parts::faults_of_graphs(channel, &all.evaluations, &wanted);
+    all.unsound = faults.iter().map(|f| format!("the channel {channel:?} is not complete, its sum cannot be used: {f}")).collect();
+    if all.evaluations.iter().any(|e| !e.lines.is_empty()) {
+        all.poles = poles::compare(channel, event, &all.evaluations)?;
+        if let Some(bad) = all.poles.iter().find(|p| !p.agrees()) {
+            all.unsound.push(format!("the poles of the sum are not the predicted ones, no number of this channel can be used: {bad:?}"));
         }
     }
-    let not_met = sum::misses(&evaluations, options.accuracy).iter().map(ToString::to_string).collect();
+    all.not_met.extend(finite::not_compared(channel, event).map(str::to_owned));
+    if all.unsound.is_empty() {
+        let found = all.finite(FLAVOURS)?;
+        let goal = found.goal(options.accuracy).0;
+        if !(found.error <= goal) {
+            all.not_met.push(format!("the finite remainder of {channel:?} is {:.6e} with an error of {:.1e}, asked for {goal:.1e}", found.value, found.error));
+        }
+    }
     (cost.elapsed_seconds, cost.peak_gib) = (begin.elapsed().as_secs_f64(), used().1);
-    Ok(Whole { channel, loops: loops.clone(), evaluations, known: others, poles, unsound, not_met, cost, lower, top_mass: event.top_mass.to_f64() })
+    all.cost = cost;
+    Ok(all)
 }
 
 /// The poles alone, predicted from one loop without any chart: bare or renormalised. `eps^0` is zero
@@ -196,6 +219,18 @@ fn by_power(x: &Interference) -> Vec<Part> {
 }
 
 impl Whole {
+    /// From parts that were calculated elsewhere, without a test.
+    pub(crate) fn of(channel: Channel, event: &Event, loops: &BTreeSet<Loops>, evaluations: Vec<Evaluation>, known: Vec<(Known, Vec<KnownSum>)>) -> Result<Self> {
+        let lower = poles::lower_orders(channel, event)?;
+        let (loops, top_mass) = (loops.clone(), event.top_mass.to_f64());
+        Ok(Self { channel, loops, evaluations, known, poles: vec![], unsound: vec![], not_met: vec![], cost: Cost::default(), lower, top_mass })
+    }
+
+    /// The number for the user: the finite remainder at the scale `m_t`, averaged, of the parts that were asked for.
+    pub fn finite(&self, light_flavours: u32) -> Result<Finite> {
+        Ok(Finite::of(self.channel, light_flavours, &self.parts(Form::Subtracted, self.top_mass)?))
+    }
+
     /// All parts in a form and at a scale in GeV, or why there is no number.
     pub fn parts(&self, form: Form, mu: f64) -> Result<Vec<Part>> {
         if let Some(why) = self.unsound.first() {

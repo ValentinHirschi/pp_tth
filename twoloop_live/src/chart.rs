@@ -42,6 +42,16 @@ pub enum Channel {
     Quarks,
 }
 
+impl Channel {
+    /// As in the data.
+    pub fn name(self) -> &'static str {
+        match self {
+            Self::Gluons => "gg",
+            Self::Quarks => "qqbar",
+        }
+    }
+}
+
 /// Interference of two loops with the Born amplitude, or the square of one loop.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash, Serialize, Deserialize)]
 #[serde(rename_all = "snake_case")]

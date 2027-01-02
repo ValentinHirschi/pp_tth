@@ -92,7 +92,7 @@ impl Trunk {
         if let Some((_, found)) = last().iter().find(|x| x.0 == key && x.1.loops.is_superset(wanted)) {
             return Ok((found.clone(), save.display().to_string()));
         }
-        let name = if channel == live::Channel::Gluons { "gg" } else { "qqbar" };
+        let name = channel.name();
         let missing = |why: String| Error::MissingData(format!("{why}. The two-loop part of {name} needs the data of `pp_tth data fetch --channel {name}`; looked for them in {}", data.display()));
         if !data.join("charts").is_dir() {
             return Err(missing("no data".into()));

@@ -20,10 +20,11 @@
 use rug::Rational;
 use serde::Deserialize;
 use serde_json::{Value, json};
-use twoloop_live::known::{Known, known};
+use twoloop_live::known::{Known, KnownSum, known};
 use twoloop_live::loops::Factors;
 use twoloop_live::stored::Library;
-use twoloop_live::{Channel, Chart, Error, Event, Options, Result, RunContext, calculator, finite, parts, poles, sum};
+use twoloop_live::whole::used;
+use twoloop_live::{Channel, Chart, Error, Event, Options, Result, RunContext, calculator, poles, sum, whole};
 
 #[derive(Deserialize)]
 #[serde(deny_unknown_fields)]
@@ -110,44 +111,33 @@ fn series(values: &[rug::Complex], errors: &[f64]) -> Value {
     values.iter().zip(errors).enumerate().map(order).collect()
 }
 
-/// CPU seconds of the program so far and the largest memory in GiB, as Linux tells them.
-fn used() -> (f64, f64) {
-    let read = |name: &str| std::fs::read_to_string(format!("/proc/self/{name}")).unwrap_or_default();
-    let stat = read("stat");
-    // User and system time in hundredths of a second, after the name in brackets.
-    let ticks = stat.rsplit(')').next().unwrap_or_default().split_whitespace().skip(11).take(2);
-    let cpu = ticks.filter_map(|x| x.parse::<f64>().ok()).sum::<f64>() / 100.0;
-    let status = read("status");
-    let peak = status.lines().find_map(|l| l.strip_prefix("VmHWM:")?.split_whitespace().next()?.parse::<f64>().ok());
-    (cpu, peak.unwrap_or(0.0) / 1048576.0)
-}
-
-/// CPU seconds by step. The transports and charts are measured by thread, all others as a
-/// difference of the whole program.
-fn steps(evaluations: &[twoloop_live::chart::Evaluation], [load, work, factors, known]: [f64; 4]) -> Value {
+/// CPU seconds of the transports and charts, measured by thread.
+fn steps(evaluations: &[twoloop_live::chart::Evaluation]) -> Value {
     let mut seen = std::collections::HashSet::new();
     let transports = evaluations.iter().flat_map(|e| &e.transports).filter(|t| !t.saved);
     // Charts share transports.
     let transports = transports.filter(|t| seen.insert((t.start.clone(), t.cpu_seconds.to_bits())));
     let (count, transports) = transports.fold((0, 0.0), |(n, s), t| (n + 1, s + t.cpu_seconds));
     let charts = evaluations.iter().filter(|e| !e.chart.ends_with("-factors")).map(|e| e.cpu_seconds).sum::<f64>();
-    json!({"load": load, "transports": transports, "different_transports": count, "charts": charts,
-           "not_assigned": work - transports - charts, "factors": factors, "known": known})
+    json!({"transports": transports, "different_transports": count, "charts": charts})
 }
 
 /// What a request asks for.
 #[derive(Default)]
 struct Asked {
     charts: Vec<Chart>,
-    /// Products of loops of the whole channels.
-    products: Vec<Factors>,
-    /// Channels of which everything was asked.
+    /// Channels of which everything was asked; their charts are not in `charts`.
     whole: Vec<Channel>,
+    /// For the whole channels.
+    library: Option<Library>,
     /// Charts of the same channels that were not asked for.
     left_out: Vec<String>,
 }
 
 fn asked(request: &Request) -> Result<Asked> {
+    if request.charts.is_empty() && request.factors.is_empty() && request.known.is_none() {
+        return Err(Error::Unsupported("nothing was asked for: \"charts\" is empty".into()));
+    }
     let Some(records) = &request.records else {
         return Ok(Asked { charts: request.charts.iter().map(Chart::load).collect::<Result<_>>()?, ..Default::default() });
     };
@@ -191,25 +181,17 @@ fn asked(request: &Request) -> Result<Asked> {
     let left_out = library.names().filter(|(channel, name)| {
         names.iter().any(|n| n.0 == *channel) && !names.iter().any(|n| n.0 == *channel && n.1 == *name)
     });
-    // Side by side: a few charts need an elimination here.
-    let next = std::sync::atomic::AtomicUsize::new(0);
-    let made: Vec<std::sync::OnceLock<Result<Chart>>> = names.iter().map(|_| Default::default()).collect();
-    std::thread::scope(|scope| {
-        for _ in 0..request.threads.clamp(1, names.len()) {
-            scope.spawn(|| {
-                loop {
-                    let place = next.fetch_add(1, std::sync::atomic::Ordering::Relaxed);
-                    let Some((channel, name)) = names.get(place) else { return };
-                    let _ = made[place].set(library.chart(channel, name));
-                }
-            });
-        }
-    });
-    let charts = made.into_iter().map(|c| c.into_inner().unwrap_or_else(|| Err(Error::Internal("a chart was not read".into())))).collect::<Result<_>>()?;
+    let left_out = left_out.map(|(channel, name)| format!("{channel}/{name}")).collect();
+    // Those of the whole channels are read with them, and here only for a plan.
+    names.retain(|n| request.plan || !whole.iter().any(|c| n.0 == c.name()));
+    if !names.is_empty() {
+        library.check_nodes()?;
+    }
+    let charts = whole::load(&library, &names, request.threads)?;
     Ok(Asked {
-        left_out: left_out.map(|(channel, name)| format!("{channel}/{name}")).collect(),
+        left_out,
         charts,
-        products: whole.iter().map(|c| library.factors(*c)).collect::<Result<_>>()?,
+        library: Some(library),
         whole,
     })
 }
@@ -245,11 +227,13 @@ fn run() -> Result<Value> {
         ..Options::default()
     };
     let begin = std::time::Instant::now();
-    let Asked { charts, products, whole, left_out } = asked(&request)?;
+    let Asked { charts, whole, library, left_out } = asked(&request)?;
     let load = begin.elapsed().as_secs_f64();
     if request.plan {
         return Ok(json!({"load_seconds": load, "jobs": calculator::plan(&charts, &event, &options)?}));
     }
+    // A stored point or an integral that is missing is found here and not after the other work.
+    calculator::plan(&charts, &event, &options)?;
     let loaded = used().0;
     let context = RunContext::default();
     // The cheap parts first: if one of them is refused, nothing dear is lost.
@@ -258,21 +242,23 @@ fn run() -> Result<Value> {
         let factors = Factors::load(&request.factors)?;
         products_done.push(factors.evaluate(&event, options.threads, options.accuracy, &context)?);
     }
-    for factors in &products {
-        products_done.push(factors.evaluate(&event, options.threads, options.accuracy, &context)?);
-    }
     let multiplied = used().0;
     let mut apart = Vec::new();
-    let mut known_sums = Vec::new();
+    let mut add = |channel: Channel, part: Known, found: &[KnownSum]| {
+        let name = match part {
+            Known::OneLoopSquared => "one_loop_squared",
+            Known::LightSquared => "n_l^2",
+            Known::QuarkLight => "n_l",
+        };
+        let sums = found.iter().map(|s| json!({"name": s.name, "first_power_of_eps": s.first, "values": s.values, "abs_errors": s.errors}));
+        apart.push(json!({"channel": channel, "part": name, "sums": sums.collect::<Vec<_>>()}));
+    };
     for channel in request.known.into_iter().chain(whole.iter().copied()) {
-        let light = (channel == Channel::Quarks).then_some((Known::QuarkLight, "n_l"));
-        for (part, name) in [(Known::OneLoopSquared, "one_loop_squared"), (Known::LightSquared, "n_l^2")].into_iter().chain(light) {
-            let begin = std::time::Instant::now();
-            let found = known(part, channel, &event, request.light_flavours, 10)?;
-            let sums = found.iter().map(|s| json!({"name": s.name, "first_power_of_eps": s.first, "values": s.values, "abs_errors": s.errors}));
-            let sums = sums.collect::<Vec<_>>();
-            apart.push(json!({"channel": channel, "part": name, "sums": sums, "seconds": begin.elapsed().as_secs_f64()}));
-            known_sums.push((channel, part, found));
+        // The other parts of a whole channel come with it.
+        let light = (channel == Channel::Quarks).then_some(Known::QuarkLight);
+        let others = [Known::LightSquared].into_iter().chain(light).filter(|_| request.known.is_some());
+        for part in [Known::OneLoopSquared].into_iter().chain(others) {
+            add(channel, part, &known(part, channel, &event, request.light_flavours, 10)?);
         }
     }
     let known_done = used().0;
@@ -286,32 +272,28 @@ fn run() -> Result<Value> {
             }
         }
     } else {
-        evaluations = calculator::evaluate_once(&charts, &event, &options, &context)?;
+        evaluations = calculator::evaluate_open(&charts, &event, &options, &context)?;
     }
-    let single = evaluations.len();
     evaluations.extend(products_done);
-    // The number of a whole channel from all its parts.
-    let remainder = |channel: Channel, evaluations: &[twoloop_live::chart::Evaluation]| {
-        let part = |part: Known| known_sums.iter().find(|k| k.0 == channel && k.1 == part).map(|k| &k.2[..]);
-        let squared = part(Known::LightSquared).ok_or_else(|| Error::Internal("no part n_l^2".into()))?;
-        finite::finite(channel, &event, request.light_flavours, evaluations, squared, part(Known::QuarkLight))
-    };
+    let mut not_met = sum::misses(&evaluations, options.accuracy).iter().map(ToString::to_string).collect::<Vec<_>>();
+    let parts_done = used().0;
+    let mut cost = json!({"load": loaded, "factors": multiplied - loaded, "known": known_done - multiplied, "charts": parts_done - known_done});
+    // Every whole channel in one call, measured by its finite remainder.
     let of_result = request.accuracy.unwrap_or(1e-5);
-    if !request.keep_going {
-        // A whole channel is measured by its finite remainder, which can be much smaller than
-        // the bare sum; parts have no other measure than their sum.
-        let goals = whole.iter().filter_map(|c| Some((*c, remainder(*c, &evaluations).ok()?.allowed_in_the_sum(of_result))));
-        let goals = goals.collect::<std::collections::BTreeMap<_, _>>();
-        let allowed = |channel: Channel, sum: &sum::Series| goals.get(&channel).copied().unwrap_or(options.accuracy * sum::size(sum));
-        calculator::repeat(&charts, &event, &options, &context, &mut evaluations[..single], &allowed)?;
+    let mut wholes = vec![];
+    for channel in &whole {
+        let library = library.as_ref().ok_or_else(|| Error::Internal("no data for a whole channel".into()))?;
+        let options = Options { accuracy: of_result, ..options.clone() };
+        let found = whole::evaluate(library, *channel, &whole::ALL.into(), &event, &options, &context)?;
+        found.known.iter().for_each(|(part, sums)| add(*channel, *part, sums));
+        cost[channel.name()] = json!(found.cost);
+        not_met.extend(found.unsound.iter().chain(&found.not_met).cloned());
+        evaluations.extend(found.evaluations.iter().cloned());
+        wholes.push(found);
     }
-    // Nothing that was made is thrown away: what is not good is named in the answer, on standard
-    // error and by the exit code.
-    let parts_only = evaluations.iter().filter(|e| !whole.contains(&e.channel)).cloned().collect::<Vec<_>>();
-    let mut not_met = sum::misses(&parts_only, options.accuracy).iter().map(ToString::to_string).collect::<Vec<_>>();
     let weak = sum::weak_parts(&evaluations, options.accuracy);
     let whole_sums = sum::by_channel(&evaluations);
-    let steps = steps(&evaluations, [loaded, used().0 - known_done, multiplied - loaded, known_done - multiplied]);
+    cost["transports_and_charts"] = steps(&evaluations);
     let charts = evaluations.iter().map(|e| {
         let lines = e.lines.iter().map(|l| {
             json!({"line": l.name, "series": series(&l.values, &l.errors),
@@ -327,31 +309,14 @@ fn run() -> Result<Value> {
         json!({"part": part, "lines": s.lines,
                "series": series(&s.values, &s.errors)})
     });
-    let mut unsound = vec![];
-    for channel in &whole {
-        let others = apart.iter().filter(|a| a["channel"] == json!(channel)).filter_map(|a| a["part"].as_str()).collect::<Vec<_>>();
-        let faults = parts::faults(*channel, &evaluations, &others);
-        if !faults.is_empty() {
-            unsound.push(*channel);
-        }
-        not_met.extend(faults.iter().map(|f| format!("the channel {channel:?} is not complete, its sum cannot be used: {f}")));
-    }
-    not_met.extend(whole.iter().filter_map(|c| finite::not_compared(*c, &event)).map(str::to_owned));
     let (mut poles, mut remainders) = (vec![], vec![]);
     for channel in [Channel::Gluons, Channel::Quarks] {
-        let whole = whole.contains(&channel);
-        if (request.poles || whole) && evaluations.iter().any(|e| e.channel == channel) {
-            let found = poles::compare(channel, &event, &evaluations)?;
-            let good = found.iter().all(|p| p.agrees());
-            if let Some(bad) = found.iter().find(|p| !p.agrees())
-                && whole
-            {
-                unsound.push(channel);
-                not_met.push(format!("the poles of the sum are not the predicted ones, no number of this channel can be used: {bad:?}"));
-            }
-            poles.push(json!({"channel": channel, "agree": good, "poles": found}));
+        let whole = wholes.iter().find(|w| w.channel == channel);
+        if (request.poles || whole.is_some()) && evaluations.iter().any(|e| e.channel == channel) {
+            let found = whole.map_or_else(|| poles::compare(channel, &event, &evaluations), |w| Ok(w.poles.clone()))?;
+            poles.push(json!({"channel": channel, "agree": found.iter().all(|p| p.agrees()), "poles": found}));
             // A sum that lacks a power of N has no remainder; the lines are still good.
-            if unsound.contains(&channel) {
+            if whole.is_some_and(|w| !w.unsound.is_empty()) {
                 remainders.push(json!({"channel": channel, "refused": "the channel is not complete or its poles are wrong"}));
                 continue;
             }
@@ -375,12 +340,9 @@ fn run() -> Result<Value> {
     }
     // A number for the user only from a channel that is complete and has the right poles.
     let mut results = vec![];
-    for channel in whole.iter().filter(|c| !unsound.contains(c)) {
-        let found = remainder(*channel, &evaluations)?;
+    for whole in wholes.iter().filter(|w| w.unsound.is_empty()) {
+        let found = whole.finite(request.light_flavours)?;
         let (goal, near_a_zero) = found.goal(of_result);
-        if !(found.error <= goal) {
-            not_met.push(format!("the finite remainder of {channel:?} is {:.6e} with an error of {:.1e}, asked for {goal:.1e}", found.value, found.error));
-        }
         let mut found = json!(found);
         found["allowed_error"] = json!(goal);
         found["near_a_zero"] = json!(near_a_zero);
@@ -397,7 +359,7 @@ fn run() -> Result<Value> {
         "results": results,
         "not_met": not_met, "weak_parts": weak,
         "channels_at_n_3_with_5_light_flavours": whole_sums.iter().map(|(c, s)| json!({"channel": c, "series": series(&s.values, &s.errors)})).collect::<Vec<_>>(),
-        "cost": {"cpu_seconds": cpu, "elapsed_seconds": begin.elapsed().as_secs_f64(), "peak_gib": peak, "threads": options.threads, "cpu_by_step": steps},
+        "cost": {"cpu_seconds": cpu, "elapsed_seconds": begin.elapsed().as_secs_f64(), "peak_gib": peak, "threads": options.threads, "cpu_by_step": cost},
         "refused": refused, "left_out": left_out, "poles": poles, "finite_remainders": remainders, "invariants": event.invariants.iter().map(|x| x.to_string()).collect::<Vec<_>>(),
         "meaning": "bare Born projections of single graphs, 2 conj(M0) M2 summed over spins and colours, in GeV^-2; g_s^8 (g_s^4 of the Born square and g_s^4 of two loops) and the Yukawa coupling squared are taken out, the factor (16 pi^2)^-2 of two loops is inside; poles of a part do not cancel",
         "load_seconds": load, "charts": charts, "sums": sums.collect::<Vec<_>>(),

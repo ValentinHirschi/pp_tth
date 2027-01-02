@@ -125,6 +125,18 @@ impl Library {
         self.charts.iter().map(|c| (c.channel.as_str(), c.name.as_str()))
     }
 
+    /// Reads every number of every stored point and compares it with its digest: some seconds
+    /// before a long calculation, in place of an error in the middle of it.
+    pub fn check_nodes(&self) -> Result<()> {
+        std::thread::scope(|scope| {
+            let checks = self.shared.nodes.iter().map(|n| scope.spawn(|| n.check())).collect::<Vec<_>>();
+            for check in checks {
+                check.join().map_err(|_| Error::Internal("the check of a stored point broke off".into()))??;
+            }
+            Ok(())
+        })
+    }
+
     /// Names and invariants (not exchanged) of the stored points.
     pub fn nodes(&self) -> impl Iterator<Item = (&str, &[String; 5])> {
         self.shared.nodes.iter().map(|n| (n.head.name.as_str(), &n.head.invariants))

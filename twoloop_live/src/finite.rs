@@ -1,10 +1,8 @@
 //! The number that a user asks for: the finite remainder of a whole channel.
-use crate::chart::{Channel, Evaluation};
-use crate::error::{Error, Result};
+use crate::chart::Channel;
 use crate::kinematics::Event;
-use crate::known::KnownSum;
 use crate::laurent::ORDERS;
-use crate::poles;
+use crate::whole::Part;
 use serde::Serialize;
 
 /// `2 Re sum conj(M0) M2`, averaged over spins and colours of the incoming partons, in GeV^-2, at
@@ -24,6 +22,20 @@ pub struct Finite {
 }
 
 impl Finite {
+    /// From the finite remainders of all parts that belong to it, summed over spins and colours.
+    pub(crate) fn of(channel: Channel, light_flavours: u32, parts: &[Part]) -> Self {
+        let (mut values, mut errors) = ([0.0; 3], [0.0; 3]);
+        for part in parts {
+            let weight = part.power_of_n.map_or(1.0, |n| 3f64.powi(n)) / average(channel);
+            let (power, last) = (usize::from(part.loops.0), part.values[ORDERS - 1]);
+            values[power] += weight * last.re;
+            errors[power] += weight * last.error;
+        }
+        let n = f64::from(light_flavours);
+        let total = |x: [f64; 3]| x[0] + n * (x[1] + n * x[2]);
+        Self { channel, light_flavours, value: total(values), error: total(errors), by_light_flavours: values, errors }
+    }
+
     /// The error that is allowed for `accuracy`, and whether `value` is near a zero. There its own
     /// size is no measure, and a tenth of `accuracy` of the largest power of `n_l` takes its place.
     pub fn goal(&self, accuracy: f64) -> (f64, bool) {
@@ -55,41 +67,12 @@ fn average(channel: Channel) -> f64 {
     }
 }
 
-/// From the lines of a **whole** channel (see [`parts::faults`](crate::parts::faults)) and the
-/// sums of [`known`](crate::known::known) for `n_l^2` and, for the quarks, `n_l`.
-pub fn finite(channel: Channel, event: &Event, light_flavours: u32, evaluations: &[Evaluation], squared: &[KnownSum], linear: Option<&[KnownSum]>) -> Result<Finite> {
-    let hard = poles::finite(channel, event, evaluations)?;
-    let (mut values, mut errors) = ([0.0; 3], [0.0; 3]);
-    for (row, series) in &hard.0 {
-        let weight = 3f64.powi(row.power_of_n) / average(channel);
-        let power = usize::from(row.n_l);
-        let (value, error) = (values.get_mut(power), errors.get_mut(power));
-        let (Some(value), Some(error)) = (value, error) else { return Err(Error::Internal("more than two light loops".into())) };
-        *value += weight * series[ORDERS - 1].re;
-        *error += weight * series[ORDERS - 1].error;
-    }
-    let mut add = |power: usize, sums: &[KnownSum], name: &str| {
-        let sum = sums.iter().find(|s| s.name == name).ok_or_else(|| Error::Internal(format!("no sum {name}")))?;
-        let place = usize::try_from(-sum.first).map_err(|_| Error::Internal(format!("no eps^0 in {name}")))?;
-        let (Some(value), Some(error)) = (sum.values.get(place), sum.errors.get(place)) else { return Err(Error::Internal(format!("no eps^0 in {name}"))) };
-        values[power] += value[0] / average(channel);
-        errors[power] += (error + f64::EPSILON * value[0].abs()) / average(channel);
-        Ok(())
-    };
-    add(2, squared, "born_two_loop_hard")?;
-    if let Some(linear) = linear {
-        add(1, linear, "interference")?;
-    }
-    let n = f64::from(light_flavours);
-    let total = |x: [f64; 3]| x[0] + n * (x[1] + n * x[2]);
-    Ok(Finite { channel, light_flavours, value: total(values), error: total(errors), by_light_flavours: values, errors })
-}
-
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::chart::{Kind, Line, LineName};
-    use crate::known::{Known, known};
+    use crate::chart::{Evaluation, Kind, Line, LineName};
+    use crate::known::{Known, KnownSum, known};
+    use crate::whole::{ALL, Whole};
     use rug::{Complex, Rational};
 
     #[test]
@@ -146,8 +129,11 @@ mod tests {
         };
         let squared = known(Known::LightSquared, Channel::Quarks, &event, 5, 10).unwrap();
         // The linear part takes a minute: its number from the same answer.
-        let linear = [KnownSum { name: "interference".into(), first: 0, values: vec![[-2.785849623905e-7, 0.0]], errors: vec![3e-18] }];
-        let found = finite(Channel::Quarks, &event, 5, &[all], &squared, Some(&linear)).unwrap();
+        let sum = |name: &str, value| KnownSum { name: name.into(), first: 0, values: vec![[value, 0.0]], errors: vec![3e-18] };
+        let linear = vec![sum("interference_light", -2.785849623905e-7), sum("interference_light_heavy", 0.0)];
+        let known = vec![(Known::LightSquared, squared), (Known::QuarkLight, linear)];
+        let whole = Whole::of(Channel::Quarks, &event, &ALL.into(), vec![all], known).unwrap();
+        let found = whole.finite(5).unwrap();
         for (own, published) in found.by_light_flavours.iter().zip([27.374144e-8, -0.773847118e-8, -0.744025786e-8]) {
             assert!((own / published - 1.0).abs() < 1e-7, "{own:e} against {published:e}");
         }
